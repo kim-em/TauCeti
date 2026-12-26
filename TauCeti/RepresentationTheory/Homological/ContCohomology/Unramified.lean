@@ -7,23 +7,25 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
 
+set_option doc.verso true
+
 /-!
 # Unramified local conditions and coefficient injections
 
-For a subgroup `I` of a group `G`, the unramified condition on `H¹(G, M)` is the kernel of
-restriction to `H¹(I, M)`. When `I` acts trivially on the coefficients, a cocycle has
-unramified class exactly when it vanishes on `I`. Consequently an injective coefficient map
+For a subgroup $`I` of a group $`G`, the unramified condition on $`H^1(G, M)` is the kernel of
+restriction to $`H^1(I, M)`. When $`I` acts trivially on the coefficients, a cocycle has
+unramified class exactly when it vanishes on $`I`. Consequently an injective coefficient map
 detects unramified classes: the condition on the source is the inverse image of the condition
 on the target. This is the cartesian property of the unramified local condition.
 
 The statements use arbitrary subgroups and topological coefficient groups, so they apply to
 inertia and to both finite and compact coefficients. Only the target is required to have
 trivial inertia action in the coefficient-injection theorem: equivariance and injectivity
-then imply the same property for the source. No injectivity on the full `H¹(G, -)` is claimed.
+then imply the same property for the source. No injectivity on the full $`H^1(G, -)` is claimed.
 
 ## References
 
-* B. Mazur and K. Rubin, *Kolyvagin systems*, Mem. Amer. Math. Soc. 168 (2004), no. 799,
+* B. Mazur and K. Rubin, _Kolyvagin systems_, Mem. Amer. Math. Soc. 168 (2004), no. 799,
   Definition 1.1.4 and Lemma 1.1.9.
 -/
 
@@ -37,8 +39,8 @@ variable {G : Type u} [Group G] [TopologicalSpace G]
   {M : Type v} [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
   [DistribMulAction G M] [ContinuousSMul G M]
 
-/-- If `I` acts trivially, a cocycle has unramified class if and only if it vanishes on `I`.
-In particular, this condition is independent of the choice of cocycle representative. -/
+/-- If {lean}`I` acts trivially, a cocycle has unramified class if and only if it vanishes on
+{lean}`I`. In particular, this condition is independent of the choice of cocycle representative. -/
 -- Not a simp lemma: `explicitRes1_mk` already simplifies restriction of a cocycle class.
 theorem _root_.Subgroup.explicitRes1_mk_eq_zero_iff_of_smul_eq_self (I : Subgroup G)
     (hI : ∀ (g : I) (m : M), (g : G) • m = m) (z : Z1 G M) :
@@ -50,7 +52,7 @@ theorem _root_.Subgroup.explicitRes1_mk_eq_zero_iff_of_smul_eq_self (I : Subgrou
 variable {N : Type w} [AddCommGroup N] [TopologicalSpace N] [IsTopologicalAddGroup N]
   [DistribMulAction G N] [ContinuousSMul G N]
 
-/-- An injective coefficient map into a module with trivial `I`-action detects unramified
+/-- An injective coefficient map into a module with trivial {lean}`I`-action detects unramified
 classes. This is the elementwise cartesian property of the unramified condition. -/
 @[simp]
 theorem _root_.Subgroup.explicitRes1_explicitCoeff1_eq_zero_iff (I : Subgroup G)

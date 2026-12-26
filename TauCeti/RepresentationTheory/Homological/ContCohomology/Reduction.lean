@@ -8,31 +8,39 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree
 public import Mathlib.RepresentationTheory.Basic
 public import Mathlib.Topology.LocallyConstant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Reduction of `1`-cocycles modulo a scalar
+# Reduction of $`1`-cocycles modulo a scalar
 
-This file provides ring-agnostic reduction lemmas for `1`-cocycles of a representation
-`ρ : Representation R Γ T`:
+This file provides ring-agnostic reduction lemmas for $`1`-cocycles of a representation
+$`\rho`, an element of {name}`Representation` for $`R`, $`\Gamma` and $`T`:
 
-* `Representation.isLocallyConstant_comp_of_eventually_smul` and
-  `Representation.comp_mem_Z1_of_eventually_smul`: if a `1`-cocycle `c : Γ → T` is
-  eventually divisible by `a : R` near `1` and `q : T →+ V` kills `a • T`, then `q ∘ c` is locally
-  constant (and lies in `Z1 Γ V` when `q` is `Γ`-equivariant).
-* `TauCeti.ContCohomology.comp_eq_zero_iff_exists_smul` and
-  `TauCeti.ContCohomology.comp_eq_zero_iff_exists_pow_smul`: on an `a`-saturated `R`-submodule
-  `Z ≤ (Γ → T)`, the kernel of `c ↦ q ∘ c` for `q.ker = a • T` (resp. `a ^ m • T`) is `a • Z`
-  (resp. `a ^ m • Z`).
-* `Representation.d0_mem_image_comp`: surjective `Γ`-equivariant reduction hits every
-  coboundary `d0 Γ V v`.
+* {forward}`Representation.isLocallyConstant_comp_of_eventually_smul` and
+  {forward}`Representation.comp_mem_Z1_of_eventually_smul`: if a $`1`-cocycle $`c : \Gamma \to T` is
+  eventually divisible by $`a : R` near $`1` and $`q`, an additive group homomorphism
+  ({name}`AddMonoidHom`) from $`T` to $`V` kills $`a \cdot T`, then $`q \circ c` is locally constant
+  (and lies in $`Z_1 \Gamma V` when $`q` is $`\Gamma`-equivariant).
+* {forward}`TauCeti.ContCohomology.comp_eq_zero_iff_exists_smul` and
+  {forward}`TauCeti.ContCohomology.comp_eq_zero_iff_exists_pow_smul`: on an $`a`-saturated
+  $`R`-submodule $`Z \le (\Gamma \to T)`, the kernel of $`c \mapsto q \circ c` for
+  $`\ker q = a \cdot T` (resp. $`a^m \cdot T`) is $`a \cdot Z` (resp. $`a^m \cdot Z`).
+* {forward}`Representation.d0_mem_image_comp`: surjective $`\Gamma`-equivariant reduction hits every
+  coboundary $`d_0 \Gamma V v`.
 
 ## Provenance
 
 Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicHodge/BlochKato.lean` (`New.Period.crysCocycles.continuous_comp`,
-`New.Period.IsPotentiallyCrystalline.comp_mem_Z1`,
-`New.Period.IsPotentiallyCrystalline.ker_reducedCocycle`).
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicHodge/BlochKato.lean][BlochKato] (the source's lemma on continuity of
+composed crystalline cocycles, the source's lemma that composing a potentially crystalline cocycle
+lands in $`Z_1`, the source's lemma on the kernel of the reduced cocycle map for potentially
+crystalline representations).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[BlochKato]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/BlochKato.lean
 -/
 
 public section
@@ -45,8 +53,8 @@ open TauCeti.ContCohomology
 
 variable {R Γ T V : Type*} [AddCommGroup T] [AddCommGroup V]
 
-/-- If `c : Γ → T` is a `1`-cocycle eventually divisible by `a : R` near `1` and `q : T →+ V`
-kills `a • T`, then `q ∘ c` is locally constant. -/
+/-- If $`c : \Gamma \to T` is a $`1`-cocycle eventually divisible by $`a : R` near $`1` and
+{lean}`q : T →+ V` kills $`a \cdot T`, then $`q \circ c` is locally constant. -/
 theorem isLocallyConstant_comp_of_eventually_smul
     [Semiring R] [Module R T] [Group Γ] [TopologicalSpace Γ] [SeparatelyContinuousMul Γ]
     (ρ : Representation R Γ T) {c : Γ → T} (hc : ∀ g h : Γ, c (g * h) = c g + ρ g (c h))
@@ -61,8 +69,8 @@ theorem isLocallyConstant_comp_of_eventually_smul
   have hgh : h = g * (g⁻¹ * h) := by simp
   rw [Function.comp_apply, Function.comp_apply, hgh, hc, hy, map_add, map_smul, hq, add_zero]
 
-/-- An equivariant reduction killing `a • T` sends an eventually `a`-divisible `1`-cocycle into
-`TauCeti.ContCohomology.Z1 Γ V`. -/
+/-- An equivariant reduction killing $`a \cdot T` sends an eventually {lean}`a`-divisible
+$`1`-cocycle into {lean}`TauCeti.ContCohomology.Z1 Γ V`. -/
 theorem comp_mem_Z1_of_eventually_smul
     [Semiring R] [Module R T] [Group Γ] [TopologicalSpace Γ] [SeparatelyContinuousMul Γ]
     [TopologicalSpace V] [IsTopologicalAddGroup V] [DistribMulAction Γ V]
@@ -81,8 +89,8 @@ namespace TauCeti.ContCohomology
 
 variable {R Γ T V : Type*} [AddCommGroup T] [AddCommGroup V]
 
-/-- On an `a`-saturated `R`-submodule `Z ≤ (Γ → T)`, a map `c ∈ Z` is killed by `q : T →+ V`
-with kernel `a • T` if and only if `c ∈ a • Z`. -/
+/-- On an {lean}`a`-saturated {lean}`R`-submodule $`Z \le (\Gamma \to T)`, a map $`c \in Z` is
+killed by {lean}`q : T →+ V` with kernel $`a \cdot T` if and only if $`c \in a \cdot Z`. -/
 theorem comp_eq_zero_iff_exists_smul
     [CommRing R] [Module R T]
     {Z : Submodule R (Γ → T)} {a : R} (hZ : ∀ c : Γ → T, a • c ∈ Z → c ∈ Z)
@@ -104,8 +112,8 @@ theorem comp_eq_zero_iff_exists_smul
     rw [Function.comp_apply, Pi.zero_apply, ← AddMonoidHom.mem_ker, hq]
     exact ⟨b g, rfl⟩
 
-/-- On an `a`-saturated `R`-submodule `Z ≤ (Γ → T)`, a map `c ∈ Z` is killed by `q : T →+ V`
-with kernel `a ^ m • T` if and only if `c ∈ a ^ m • Z`. -/
+/-- On an {lean}`a`-saturated {lean}`R`-submodule $`Z \le (\Gamma \to T)`, a map $`c \in Z` is
+killed by {lean}`q : T →+ V` with kernel $`a^m \cdot T` if and only if $`c \in a^m \cdot Z`. -/
 theorem comp_eq_zero_iff_exists_pow_smul
     [CommRing R] [Module R T]
     {Z : Submodule R (Γ → T)} {a : R} (hZ : ∀ c : Γ → T, a • c ∈ Z → c ∈ Z)
@@ -126,7 +134,8 @@ open TauCeti.ContCohomology
 
 variable {R Γ T V : Type*} [AddCommGroup T] [AddCommGroup V]
 
-/-- Surjective `Γ`-equivariant reduction sends coboundaries of `ρ` onto all coboundaries of `V`. -/
+/-- Surjective {lean}`Γ`-equivariant reduction sends coboundaries of {lean}`ρ` onto all coboundaries
+of {lean}`V`. -/
 theorem d0_mem_image_comp [Semiring R] [Module R T] [Group Γ] [DistribMulAction Γ V]
     (ρ : Representation R Γ T) {Z : Set (Γ → T)}
     (hZ : ∀ x : T, (fun g : Γ ↦ ρ g x - x) ∈ Z)

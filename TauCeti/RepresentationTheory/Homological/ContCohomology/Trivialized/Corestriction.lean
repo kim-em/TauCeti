@@ -7,36 +7,46 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Trivialized
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Corestriction of trivialised cocycles
 
-A trivialised cocycle `(f, z)` for a `G`-set `X` and a set `I ⊆ G` is a continuous `z : G → M`
-vanishing on `I` together with `f : X → M` satisfying `g • f x = f (g • x) + z g`
-(`TauCeti.ContCohomology.trivializedCocycles`).
+A trivialised cocycle $`(f, z)` for a $`G`-set $`X` and a set $`I \subseteq G` is a continuous
+$`z : G \to M` vanishing on $`I` together with $`f : X \to M` satisfying
+$`g \cdot f x = f (g \cdot x) + z g` ({name}`TauCeti.ContCohomology.trivializedCocycles`).
 
-Let `P` be an open subgroup of finite index, `t : G ⧸ P → G` a transversal and `ℓᵗ_u(g)` the
-transversal word `TauCeti.lWord`. A trivialised cocycle `(f, c)` of `P` gives the trivialised
-cocycle `(y ↦ ∑ u, t u • f ((t u)⁻¹ • y), cor¹_t c)` of `G`, with `cor¹_t` the degree-one
-corestriction cochain `TauCeti.ContCohomology.cochainsCor1`. For the vanishing on `I`, the set `I`
-must lie in `P` and be stable under conjugation; then every `g ∈ I` fixes each coset of `P`, and
-each transversal word of `g` is a conjugate of `g`.
+Let $`P` be an open subgroup of finite index, $`t : G / P \to G` a transversal and
+$`\mathcal{l}^t_u(g)` the transversal word {name}`TauCeti.lWord`. A trivialised cocycle $`(f, c)` of
+$`P` gives the trivialised cocycle
+$`(y \mapsto \sum_u t(u) \cdot f(t(u)^{-1} \cdot y), \operatorname{cor}^1_t(c))` of $`G`, with
+$`\operatorname{cor}^1_t` the degree-one corestriction cochain
+{name}`TauCeti.ContCohomology.cochainsCor1`. For the vanishing on $`I`, the set $`I` must lie in
+$`P` and be stable under conjugation; then every $`g \in I` fixes each coset of $`P`, and each
+transversal word of $`g` is a conjugate of $`g`.
 
 ## Main results
 
-* `TauCeti.ContCohomology.TrivializedCocycles.cor`: corestriction of trivialised cocycles from an
-  open subgroup of finite index, as an additive map.
-* `TauCeti.ContCohomology.TrivializedCocycles.val_cor`: its two components.
+* {forward}`TauCeti.ContCohomology.TrivializedCocycles.cor`: corestriction of trivialised cocycles
+  from an open subgroup of finite index, as an additive map.
+* {forward}`TauCeti.ContCohomology.TrivializedCocycles.val_cor`: its two components.
 
 ## Provenance
 
-The construction is adapted from `New.DiscreteModule.trivialisedCocycles.corestrict_mem` in
-`grh/src/Lib/ClassField/GreenbergWiles/SplitPrimeReciprocity.lean` of
-https://github.com/lsernau/grh-lean at commit `72fead1` (Apache 2.0, Copyright 2026 Anthropic,
-PBC). There the coefficients are discrete modules and `G` is a topological group. Here the
-coefficients are topological abelian groups, and continuity of the corestricted cocycle needs only
-`SeparatelyContinuousMul G`, openness of `P` and continuity of each translation `m ↦ g • m`. The
-coset lemma `out_inv_mul_mul_out_mem` of the source is `TauCeti.lWord_mem`.
+The construction is adapted from the source's corestriction lemma for trivialised cocycles of
+discrete modules in
+[grh/src/Lib/ClassField/GreenbergWiles/SplitPrimeReciprocity.lean][SplitPrimeReciprocity] of
+https://github.com/lsernau/grh-lean at commit [72fead1][grhlean-72fead1] (Apache 2.0, Copyright 2026
+Anthropic, PBC). There the coefficients are discrete modules and $`G` is a topological group. Here
+the coefficients are topological abelian groups, and continuity of the corestricted cocycle needs
+only {name}`SeparatelyContinuousMul` for $`G`, openness of $`P` and continuity of each translation
+$`m \mapsto g \cdot m`. The coset lemma used for the transversal words of the source is
+{name}`TauCeti.lWord_mem`.
+
+[SplitPrimeReciprocity]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/GreenbergWiles/SplitPrimeReciprocity.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -56,8 +66,8 @@ variable (P : Subgroup G) [P.FiniteIndex] (hP : IsOpen (P : Set G)) (t : G ⧸ P
   (hI : ∀ g ∈ I, ∀ s : G, s⁻¹ * g * s ∈ I)
 
 include hP hIP hI in
-/-- The two components of the corestriction of a trivialised cocycle of `P` form a trivialised
-cocycle of `G`. -/
+/-- The two components of the corestriction of a trivialised cocycle of {lean}`P` form a trivialised
+cocycle of {lean}`G`. -/
 private theorem cor_mem {p : (X → M) × (P → M)}
     (hp : p ∈ trivializedCocycles X (Subtype.val ⁻¹' I) M) :
     (fun y ↦ ∑ u : G ⧸ P, t u • p.1 ((t u)⁻¹ • y), cochainsCor1 G M P t ht p.2) ∈
@@ -84,10 +94,11 @@ private theorem cor_mem {p : (X → M) × (P → M)}
     rw [toPerm_apply, smul_smul g, ← transversal_mul_lWord P t v g, mul_smul, hw, smul_add]
 
 include hP hIP hI in
-/-- **Corestriction of trivialised cocycles.** Let `P` be an open subgroup of finite index with a
-transversal `t`, and let `I ⊆ P` be stable under conjugation. A trivialised cocycle `(f, c)` of `P`
-for `I` goes to the trivialised cocycle of `G` for `I` whose components are
-`y ↦ ∑ u, t u • f ((t u)⁻¹ • y)` and the corestriction `cor¹_t c`. -/
+/-- *Corestriction of trivialised cocycles.* Let {lean}`P` be an open subgroup of finite index with
+a transversal {lean}`t`, and let $`I \subseteq P` be stable under conjugation. A trivialised cocycle
+$`(f, c)` of {lean}`P` for {lean}`I` goes to the trivialised cocycle of {lean}`G` for {lean}`I`
+whose components are $`y \mapsto \sum_u t(u) \cdot f(t(u)^{-1} \cdot y)` and the corestriction
+$`\operatorname{cor}^1_t(c)`. -/
 noncomputable def cor :
     trivializedCocycles X (Subtype.val ⁻¹' I : Set P) M →+ trivializedCocycles X I M where
   toFun p := ⟨(fun y ↦ ∑ u : G ⧸ P, t u • p.val.1 ((t u)⁻¹ • y),

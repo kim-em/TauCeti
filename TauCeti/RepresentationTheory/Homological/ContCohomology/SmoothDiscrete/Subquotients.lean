@@ -7,17 +7,20 @@ module
 
 public import TauCeti.RepresentationTheory.Continuous.TopRep.Subquotients
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subrepresentations and quotients of smooth discrete representations
 
-An invariant submodule of a smooth discrete representation inherits its topology and action, and
-the quotient by an invariant submodule carries the quotient topology and descended action. Both
-remain smooth discrete representations. The quotient of an arbitrary topological representation
-by an *open* invariant submodule is smooth discrete as soon as its orbit maps are continuous
-(`TopRep.isSmoothDiscrete_quotient_of_isOpen`, bundled as `TopRep.quotientSmoothDiscrete`).
-These constructions supply the subgroup and quotient coefficient modules used with continuous
-cohomology.
+An invariant submodule of a smooth discrete representation inherits its topology and action, and the
+quotient by an invariant submodule carries the quotient topology and descended action. Both remain
+smooth discrete representations. The quotient of an arbitrary topological representation by an
+_open_ invariant submodule is smooth discrete as soon as its orbit maps are continuous
+({forward}`TopRep.isSmoothDiscrete_quotient_of_isOpen`, bundled as
+{forward}`TopRep.quotientSmoothDiscrete`). These constructions supply the subgroup and quotient
+coefficient modules used with continuous cohomology.
 -/
 
 public section
@@ -37,10 +40,11 @@ theorem IsSmoothDiscrete.subrepresentation (hX : IsSmoothDiscrete R X)
     (TopRep.subrepresentationι_injective X W hW)
 
 /-- The quotient of a topological representation by an open invariant submodule is smooth discrete
-once every orbit map `g ↦ X.ρ g x` is continuous: the quotient is discrete, and the stabilizer of
-the class of `x` is the preimage of the open submodule under `g ↦ X.ρ g x - x`. The ambient
-representation need not be discrete; for instance `V/T` is smooth discrete for an open invariant
-lattice `T` in a continuous `p`-adic representation `V`. -/
+once every orbit map $`g \mapsto \rho_X(g)(x)` is continuous: the quotient is discrete, and the
+stabilizer of the class of $`x` is the preimage of the open submodule under
+$`g \mapsto \rho_X(g)(x) - x`. The ambient representation need not be discrete; for instance $`V/T`
+is smooth discrete for an open invariant lattice $`T` in a continuous $`p`-adic representation
+{name}`V`. -/
 theorem _root_.TopRep.isSmoothDiscrete_quotient_of_isOpen (X : TopRep R G) (W : Submodule R X.V)
     (hW : ∀ g x, x ∈ W → X.ρ g x ∈ W) (hWo : IsOpen (W : Set X.V))
     (hρ : ∀ x : X.V, Continuous fun g : G ↦ X.ρ g x) :
@@ -55,7 +59,7 @@ theorem _root_.TopRep.isSmoothDiscrete_quotient_of_isOpen (X : TopRep R G) (W : 
   exact hWo.preimage ((hρ x).sub continuous_const)
 
 /-- The quotient of a topological representation by an open invariant submodule, as a smooth
-discrete representation, when every orbit map `g ↦ X.ρ g x` is continuous. -/
+discrete representation, when every orbit map $`g \mapsto \rho_X(g)(x)` is continuous. -/
 abbrev _root_.TopRep.quotientSmoothDiscrete (X : TopRep R G) (W : Submodule R X.V)
     (hW : ∀ g x, x ∈ W → X.ρ g x ∈ W) (hWo : IsOpen (W : Set X.V))
     (hρ : ∀ x : X.V, Continuous fun g : G ↦ X.ρ g x) : SmoothDiscreteTopRep R G :=

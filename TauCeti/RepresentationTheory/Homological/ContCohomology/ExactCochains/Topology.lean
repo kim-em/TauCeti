@@ -8,24 +8,29 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ExactCochains.Basic
 public import TauCeti.Algebra.Homology.HomologicalComplex.Homology
 
+set_option doc.verso true
+
 /-!
 # Short exact sequences of continuous cochains with their topologies
 
-A topologically short exact sequence of coefficients (`CategoryTheory.ShortComplex.TopShortExact`:
-an embedding followed by a map with a continuous section, with a jointly continuous action on the
-middle term) induces a categorical short exact sequence of homogeneous continuous-cochain complexes
-in `TopModuleCat R`, over any locally compact topological group. Short exact sequences of discrete
-coefficients are the instance used most often. The cochains retain their compact-open and
-subspace topologies; these need not be discrete when the group is not compact.
+A topologically short exact sequence of coefficients
+({name}`CategoryTheory.ShortComplex.TopShortExact`: an embedding followed by a map with a continuous
+section, with a jointly continuous action on the middle term) induces a categorical short exact
+sequence of homogeneous continuous-cochain complexes in {name}`TopModuleCat` (over the ring $`R`),
+over any locally compact topological group. Short exact sequences of discrete coefficients are the
+instance used most often.
+The cochains retain their compact-open and subspace topologies; these need not be discrete when the
+group is not compact.
 
-The elementwise input is the cochain-lifting and exactness API in `ExactCochains.Basic`.
-Mathlib's forgetful functor from topological modules to modules preserves homology
-because it has both adjoints. Its faithfulness reflects exactness, so no new model of
-homology or topological lifting argument is required.
+The elementwise input is the cochain-lifting and exactness API in
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.ExactCochains.Basic`. Mathlib's
+forgetful functor from topological modules to modules preserves homology because it has both
+adjoints. Its faithfulness reflects exactness, so no new model of homology or topological lifting
+argument is required.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, second edition,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, second edition,
   (1.3.2) and Lemma 2.7.2, for the cochain sequence underlying the long exact sequence.
 -/
 
@@ -77,7 +82,7 @@ theorem continuousCochainsShortExact_shortExact [LocallyCompactSpace G]
     [ContinuousSMul G B] : S.continuousCochainsShortExact.ShortExact :=
   S.topShortExact.cochains_shortExact
 
-/-- The canonical continuous-cochain sequence is short exact in `TopModuleCat ℤ` in every
+/-- The canonical continuous-cochain sequence is short exact in {lean}`TopModuleCat ℤ` in every
 degree, for a locally compact group acting continuously on the discrete middle coefficient
 module. The compact-open and subspace topologies on the cochains are retained. -/
 theorem continuousCochainsShortExact_degreewise_shortExact [LocallyCompactSpace G]

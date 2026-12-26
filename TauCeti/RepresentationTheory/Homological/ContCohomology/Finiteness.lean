@@ -11,50 +11,55 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Continuous
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Devissage
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.HomologySequence
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Shapiro.AllDegrees
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of continuous cohomology with finite coefficients, from an open normal subgroup
 
-Let `G` be a profinite group, `V` an open normal subgroup of `G` and `N` a natural number. This
-file reduces the finiteness of the continuous cohomology `Hⁱ(G, A)` of the finite discrete
-`G`-modules `A` killed by `N` on which `V` acts trivially to the finiteness of `Hʲ(V, M)`, for
-`0 < j ≤ i`, on the trivial `V`-modules `M` of prime order dividing `N`. Over a field this is the
-step from an absolute Galois group to that of a finite Galois extension over which the
+Let $`G` be a profinite group, $`V` an open normal subgroup of $`G` and $`N` a natural number. This
+file reduces the finiteness of the continuous cohomology $`H^i(G, A)` of the finite discrete
+$`G`-modules $`A` killed by $`N` on which $`V` acts trivially to the finiteness of $`H^j(V, M)`, for
+$`0 < j \le i`, on the trivial $`V`-modules $`M` of prime order dividing $`N`. Over a field this is
+the step from an absolute Galois group to that of a finite Galois extension over which the
 coefficients become constant and which contains the relevant roots of unity; this is how the
 finiteness of the local Galois cohomology of a finite module is proved.
 
 There are two steps.
 
-* **Coinduction.** The unit `A ↪ Coind_V^G A` of coinduction embeds `A` into a finite module with
-  `Hʲ(G, Coind_V^G A) ≅ Hʲ(V, A)` by Shapiro's lemma, and the cokernel `C` of the short exact
-  sequence `TauCeti.ContCohomology.coindShortExact` is again a finite module killed by `N` on which
-  `V` acts trivially, because `V` is normal
-  (`TauCeti.ContCohomology.CoindQuotient.smul_eq_self_of_forall_smul_eq_self`).
-  Exactness of `Hⁱ(G, C) → Hⁱ⁺¹(G, A) → Hⁱ⁺¹(G, Coind_V^G A)` then gives finiteness of
-  `Hⁱ⁺¹(G, A)` by induction on the degree, starting from `H⁰(G, A) ⊆ A`
-  (`TauCeti.ContCohomology.finite_continuousCohomology_zero`,
-  `TauCeti.ContinuousCohomology.finite_continuousCohomology_of_isOpen_of_normal`).
-* **Dévissage of trivial modules.** A finite trivial module killed by `N` is an iterated extension
-  of trivial modules of prime order dividing `N`, by Cauchy's theorem and the dévissage induction
-  principle `TauCeti.ContCohomology.finite_induction_of_exists_addSubgroup`; exactness of
-  `Hʲ(V, P) → Hʲ(V, M) → Hʲ(V, M ⧸ P)` passes finiteness along each extension
-  (`TauCeti.ContinuousCohomology.finite_continuousCohomology_of_forall_natCard_prime`).
+* *Coinduction.* The unit $`A \hookrightarrow \operatorname{Coind}_V^G A` of coinduction embeds $`A`
+  into a finite module with $`H^j(G, \operatorname{Coind}_V^G A) \cong H^j(V, A)` by Shapiro's
+  lemma, and the cokernel $`C` of the short exact sequence
+  {name}`TauCeti.ContCohomology.coindShortExact` is again a finite module killed by $`N` on which
+  $`V` acts trivially, because $`V` is normal
+  ({name}`TauCeti.ContCohomology.CoindQuotient.smul_eq_self_of_forall_smul_eq_self`). Exactness of
+  $`H^i(G, C) \to H^{i+1}(G, A) \to H^{i+1}(G, \operatorname{Coind}_V^G A)` then gives finiteness of
+  $`H^{i+1}(G, A)` by induction on the degree, starting from $`H^0(G, A) \subseteq A`
+  ({name}`TauCeti.ContCohomology.finite_continuousCohomology_zero`,
+  {forward}`TauCeti.ContinuousCohomology.finite_continuousCohomology_of_isOpen_of_normal`).
+* *Dévissage of trivial modules.* A finite trivial module killed by $`N` is an iterated extension
+  of trivial modules of prime order dividing $`N`, by Cauchy's theorem and the dévissage induction
+  principle {name}`TauCeti.ContCohomology.finite_induction_of_exists_addSubgroup`; exactness of
+  $`H^j(V, P) \to H^j(V, M) \to H^j(V, M / P)` passes finiteness along each extension
+  ({forward}`TauCeti.ContinuousCohomology.finite_continuousCohomology_of_forall_natCard_prime`).
 
 ## Main results
 
-* `TauCeti.ContinuousCohomology.finite_continuousCohomology_of_forall_natCard_prime`: finiteness of
-  `Hⁿ` on the trivial modules of prime order dividing `N` gives finiteness on every finite trivial
-  module killed by `N`.
-* `TauCeti.ContinuousCohomology.finite_continuousCohomology_of_isOpen_of_normal`: finiteness of
-  `Hʲ(V, -)`, `0 < j ≤ i`, on the finite trivial modules killed by `N` gives finiteness of
-  `Hⁱ(G, A)` for every finite discrete `A` killed by `N` on which `V` acts trivially.
-* `TauCeti.ContinuousCohomology.finite_continuousCohomology_of_isOpen_of_normal_of_prime`: the
-  same, with the trivial modules of prime order dividing `N` as test class.
+* {forward}`TauCeti.ContinuousCohomology.finite_continuousCohomology_of_forall_natCard_prime`:
+  finiteness of $`H^n` on the trivial modules of prime order dividing $`N` gives finiteness on every
+  finite trivial module killed by $`N`.
+* {forward}`TauCeti.ContinuousCohomology.finite_continuousCohomology_of_isOpen_of_normal`:
+  finiteness of $`H^j(V, -)`, $`0 < j \le i`, on the finite trivial modules killed by $`N` gives
+  finiteness of $`H^i(G, A)` for every finite discrete $`A` killed by $`N` on which $`V` acts
+  trivially.
+* {forward}`TauCeti.ContinuousCohomology.finite_continuousCohomology_of_isOpen_of_normal_of_prime`:
+  the same, with the trivial modules of prime order dividing $`N` as test class.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Ch. II, §5.2, proof of Proposition 14.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.6.4) for
+* J.-P. Serre, _Galois Cohomology_, Ch. II, §5.2, proof of Proposition 14.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.6.4) for
   Shapiro's lemma and Ch. VII, §1 for the local finiteness theorem.
 -/
 
@@ -70,10 +75,11 @@ universe u
 
 variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- **Dévissage of finite trivial coefficients.** Let `G` be a locally compact group, `n` a degree
-and `N` a natural number. If `Hⁿ(G, A)` is finite for every discrete `G`-module `A` of prime order
-dividing `N` on which `G` acts trivially, then `Hⁿ(G, M)` is finite for every finite discrete
-`G`-module `M` killed by `N` on which `G` acts trivially. -/
+/-- *Dévissage of finite trivial coefficients.* Let {lean}`G` be a locally compact group, {lean}`n`
+a degree and {lean}`N` a natural number. If $`H^n(G, A)` is finite for every discrete
+{lean}`G`-module $`A` of prime order dividing {lean}`N` on which {lean}`G` acts trivially, then
+$`H^n(G, M)` is finite for every finite discrete {lean}`G`-module {lean}`M` killed by {lean}`N` on
+which {lean}`G` acts trivially. -/
 theorem finite_continuousCohomology_of_forall_natCard_prime [LocallyCompactSpace G] {N n : ℕ}
     (h : ∀ (A : Type u) [AddCommGroup A] [TopologicalSpace A] [DiscreteTopology A]
       [DistribMulAction G A] [ContinuousSMul G A] [Finite A], (Nat.card A).Prime →
@@ -112,11 +118,12 @@ theorem finite_continuousCohomology_of_forall_natCard_prime [LocallyCompactSpace
 
 variable [CompactSpace G] [TotallyDisconnectedSpace G]
 
-/-- **Finiteness through an open normal subgroup.** Let `G` be a profinite group, `V` an open
-normal subgroup, `N` a natural number and `i` a degree. Suppose that for every `0 < j ≤ i`,
-`Hʲ(V, M)` is finite for every finite discrete `V`-module `M` killed by `N` on which `V` acts
-trivially. Then `Hⁱ(G, A)` is finite for every finite discrete `G`-module `A` killed by `N` on which
-`V` acts trivially. Degree zero needs no hypothesis, `H⁰(G, A)` being a subgroup of `A`. -/
+/-- *Finiteness through an open normal subgroup.* Let {lean}`G` be a profinite group, {lean}`V` an
+open normal subgroup, {lean}`N` a natural number and {lean}`i` a degree. Suppose that for every
+$`0 < j \le i`, $`H^j(V, M)` is finite for every finite discrete {lean}`V`-module $`M` killed by
+{lean}`N` on which {lean}`V` acts trivially. Then $`H^i(G, A)` is finite for every finite discrete
+{lean}`G`-module {lean}`A` killed by {lean}`N` on which {lean}`V` acts trivially. Degree zero needs
+no hypothesis, $`H^0(G, A)` being a subgroup of {lean}`A`. -/
 theorem finite_continuousCohomology_of_isOpen_of_normal {V : Subgroup G} [V.Normal]
     (hV : IsOpen (V : Set G)) {N : ℕ} (i : ℕ)
     (h : ∀ j, 0 < j → j ≤ i → ∀ (M : Type u) [AddCommGroup M] [TopologicalSpace M]
@@ -148,11 +155,12 @@ theorem finite_continuousCohomology_of_isOpen_of_normal {V : Subgroup G} [V.Norm
       (shapiroIso V (V.isClosed_of_isOpen hV) A (i + 1)).symm.toContinuousLinearEquiv.toEquiv
   exact (S.longExact_exact₁ i).finite
 
-/-- **Finiteness through an open normal subgroup, prime test class.** Let `G` be a profinite
-group, `V` an open normal subgroup, `N` a natural number and `i` a degree. Suppose that for every
-`0 < j ≤ i`, `Hʲ(V, M)` is finite for every discrete `V`-module `M` of prime order dividing `N` on
-which `V` acts trivially. Then `Hⁱ(G, A)` is finite for every finite discrete `G`-module `A` killed
-by `N` on which `V` acts trivially. -/
+/-- *Finiteness through an open normal subgroup, prime test class.* Let {lean}`G` be a profinite
+group, {lean}`V` an open normal subgroup, {lean}`N` a natural number and {lean}`i` a degree. Suppose
+that for every $`0 < j \le i`, $`H^j(V, M)` is finite for every discrete {lean}`V`-module $`M` of
+prime order dividing {lean}`N` on which {lean}`V` acts trivially. Then $`H^i(G, A)` is finite for
+every finite discrete {lean}`G`-module {lean}`A` killed by {lean}`N` on which {lean}`V` acts
+trivially. -/
 theorem finite_continuousCohomology_of_isOpen_of_normal_of_prime {V : Subgroup G} [V.Normal]
     (hV : IsOpen (V : Set G)) {N : ℕ} (i : ℕ)
     (h : ∀ j, 0 < j → j ≤ i → ∀ (M : Type u) [AddCommGroup M] [TopologicalSpace M]

@@ -8,47 +8,52 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Product.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Evens.Class
 public import TauCeti.Topology.Algebra.Group.OpenSubgroup.IndexTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Evens graph class of a restricted class
 
-Let `U` be an open subgroup of index two in a topological group `G`, with character
-`χ_U : G → 𝔽₂` (`Subgroup.indexTwoCharacter`, the homomorphism with kernel `U`), and let
-`y : G → 𝔽₂` be a continuous homomorphism, that is a continuous `1`-cocycle of `G` with trivial
-`𝔽₂` coefficients. This file evaluates the index-two Evens graph class on the restriction of `y`
-to `U`: in the explicit inhomogeneous model,
+Let $`U` be an open subgroup of index two in a topological group $`G`, with character
+$`\chi_U : G \to \mathbb{F}_2` ({name}`Subgroup.indexTwoCharacter`, the homomorphism with kernel
+$`U`), and let $`y : G \to \mathbb{F}_2` be a continuous homomorphism, that is a continuous
+$`1`-cocycle of $`G` with trivial $`\mathbb{F}_2` coefficients. This file evaluates the index-two
+Evens graph class on the restriction of $`y` to $`U`: in the explicit inhomogeneous model,
 
-```text
+```
 N^{Ev}(res_U [y]) = [y] ⌣ [y] + [χ_U] ⌣ [y]   in H²(G, 𝔽₂),
 ```
 
-where `⌣` is the `(1,1)` cup product for the multiplication pairing of `𝔽₂`. Restriction of the
-class of `y` is the class of `y|_U` (`TauCeti.ContCohomology.explicitRes1_evensHomCocycle`), so
-the left-hand side is the graph class of `y|_U`.
+where $`\smile` is the $`(1,1)` cup product for the multiplication pairing of $`\mathbb{F}_2`.
+Restriction of the class of $`y` is the class of $`y|_U`
+({forward}`TauCeti.ContCohomology.explicitRes1_evensHomCocycle`), so the left-hand side is the graph
+class of $`y|_U`.
 
 The identity is not determined by the restriction and polarization identities of the graph class,
-which fix it only up to the kernel of restriction in degree two. On cochains both Shapiro
-components of `y|_U` are `b = y + y(s) · χ_U`, and the graph cochain is `b ⌣ b + χ_U ⌣ b`
-(`TauCeti.ContCohomology.evensGraphCochain_comp_subtype`). Expanding it leaves the two
-`χ_U ⌣ χ_U` terms, which cancel in characteristic two, and `y(s) · (y ⌣ χ_U + χ_U ⌣ y)`, which is
-the coboundary of `γ ↦ y(s) · y(γ) · χ_U(γ)`: the two orders of a `(1,1)` cup agree on classes
-with `𝔽₂` coefficients, although not on cochains.
+which fix it only up to the kernel of restriction in degree two. On cochains both Shapiro components
+of $`y|_U` are $`b = y + y(s) \cdot \chi_U`, and the graph cochain is
+$`b \smile b + \chi_U \smile b` ({name}`TauCeti.ContCohomology.evensGraphCochain_comp_subtype`).
+Expanding it leaves the two $`\chi_U \smile \chi_U` terms, which cancel in characteristic two, and
+$`y(s) \cdot (y \smile \chi_U + \chi_U \smile y)`, which is the coboundary of
+$`\gamma \mapsto y(s) \cdot y(\gamma) \cdot \chi_U(\gamma)`: the two orders of a $`(1,1)` cup agree
+on classes with $`\mathbb{F}_2` coefficients, although not on cochains.
 
 ## Main results
 
-* `TauCeti.ContCohomology.explicitRes1_evensHomCocycle`: restriction of the class of `y` is the
-  class of `y|_U`.
-* `TauCeti.ContCohomology.evensGraphCocycle_comp_subtype`: the identity above for the
-  graph-cocycle class formed with a chosen `s ∉ U`.
-* `TauCeti.ContCohomology.explicitGraphClass_comp_subtype`: the same identity for the choice-free
-  graph class.
+* {forward}`TauCeti.ContCohomology.explicitRes1_evensHomCocycle`: restriction of the class of $`y`
+  is the class of $`y|_U`.
+* {forward}`TauCeti.ContCohomology.evensGraphCocycle_comp_subtype`: the identity above for the
+  graph-cocycle class formed with a chosen $`s \notin U`.
+* {forward}`TauCeti.ContCohomology.explicitGraphClass_comp_subtype`: the same identity for the
+  choice-free graph class.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*, Trans. Amer.
-  Math. Soc. **108** (1963), 54–65.
-* A. Kozlowski, *The Evens–Kahn formula for the total Stiefel–Whitney class*, Proc. Amer. Math.
-  Soc. **91** (1984), 309–313, Lemma 2.4.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_, Trans. Amer.
+  Math. Soc. *108* (1963), 54–65.
+* A. Kozlowski, _The Evens–Kahn formula for the total Stiefel–Whitney class_, Proc. Amer. Math.
+  Soc. *91* (1984), 309–313, Lemma 2.4.
 -/
 
 public section
@@ -60,7 +65,7 @@ universe u
 variable {G : Type u} [Group G]
 
 /-- The difference of the two sides of the identity, on cochains, is the coboundary of
-`γ ↦ y(s) · y(γ) · χ_U(γ)`, with every factor read additively. -/
+$`\gamma \mapsto y(s) \cdot y(\gamma) \cdot \chi_U(\gamma)`, with every factor read additively. -/
 private theorem evensGraphCochain_comp_subtype_sub {U : Subgroup G} (hU : U.index = 2) {s : G}
     (hs : s ∉ U) (y : G →* Multiplicative (ZMod 2)) (γ η : G) :
     (y s).toAdd * (y η).toAdd * (U.indexTwoCharacter hU η).toAdd -
@@ -85,8 +90,8 @@ attribute [local instance] TopRep.distribMulAction TopRep.smulCommClass
 
 section Restriction
 
-/-- **Restriction of the class of a homomorphism** `y : G → 𝔽₂` to a subgroup `U` is the class of
-the restricted homomorphism `y|_U`, in explicit `H¹(U, 𝔽₂)`. -/
+/-- *Restriction of the class of a homomorphism* $`y : G \to \mathbb{F}_2` to a subgroup {lean}`U`
+is the class of the restricted homomorphism $`y|_U`, in explicit $`H^1(U, \mathbb{F}_2)`. -/
 theorem explicitRes1_evensHomCocycle (U : Subgroup G) (y : G →* Multiplicative (ZMod 2))
     (hy : Continuous y) :
     explicitRes1 G (trivialF2 G).V U (evensHomCocycle y hy : H1 G (trivialF2 G).V) =
@@ -100,10 +105,11 @@ end Restriction
 
 variable [IsTopologicalGroup G]
 
-/-- **The graph-cocycle class of a restricted homomorphism.** For an open subgroup `U` of index
-two, an element `s ∉ U` and a continuous homomorphism `y : G → 𝔽₂`, the class of the graph cocycle
-of `y|_U` is `[y] ⌣ [y] + [χ_U] ⌣ [y]` in explicit `H²(G, 𝔽₂)`, with `χ_U` the character of `U`
-and `⌣` the `(1,1)` cup product for the multiplication pairing of `𝔽₂`. -/
+/-- *The graph-cocycle class of a restricted homomorphism.* For an open subgroup {lean}`U` of index
+two, an element $`s \notin U` and a continuous homomorphism $`y : G \to \mathbb{F}_2`, the class of
+the graph cocycle of $`y|_U` is $`[y] \smile [y] + [\chi_U] \smile [y]` in explicit
+$`H^2(G, \mathbb{F}_2)`, with $`\chi_U` the character of {lean}`U` and $`\smile` the $`(1,1)` cup
+product for the multiplication pairing of $`\mathbb{F}_2`. -/
 theorem evensGraphCocycle_comp_subtype (U : OpenSubgroup G) (hU : U.toSubgroup.index = 2)
     {s : G} (hs : s ∉ U) (y : G →* Multiplicative (ZMod 2)) (hy : Continuous y) :
     (evensGraphCocycle U s (y.comp U.toSubgroup.subtype) hU hs (hy.comp continuous_subtypeVal) :
@@ -129,11 +135,12 @@ theorem evensGraphCocycle_comp_subtype (U : OpenSubgroup G) (hU : U.toSubgroup.i
     Pi.add_apply, coe_evensGraphCocycle, coe_evensHomCocycle, trivialF2Pairing_apply]
   exact evensGraphCochain_comp_subtype_sub hU hs y γ η
 
-/-- **The Evens graph class of a restricted class.** For an open subgroup `U` of index two and a
-continuous homomorphism `y : G → 𝔽₂`, the choice-free graph class of `y|_U`, which is the
-restriction of `[y]` by `TauCeti.ContCohomology.explicitRes1_evensHomCocycle`, is
-`[y] ⌣ [y] + [χ_U] ⌣ [y]` in explicit `H²(G, 𝔽₂)`, with `χ_U` the character of `U` and `⌣` the
-`(1,1)` cup product for the multiplication pairing of `𝔽₂`. -/
+/-- *The Evens graph class of a restricted class.* For an open subgroup {lean}`U` of index two and a
+continuous homomorphism $`y : G \to \mathbb{F}_2`, the choice-free graph class of $`y|_U`, which is
+the restriction of $`[y]` by {name}`TauCeti.ContCohomology.explicitRes1_evensHomCocycle`, is
+$`[y] \smile [y] + [\chi_U] \smile [y]` in explicit $`H^2(G, \mathbb{F}_2)`, with $`\chi_U` the
+character of {lean}`U` and $`\smile` the $`(1,1)` cup product for the multiplication pairing of
+$`\mathbb{F}_2`. -/
 theorem explicitGraphClass_comp_subtype (U : OpenSubgroup G) (hU : U.toSubgroup.index = 2)
     (y : G →* Multiplicative (ZMod 2)) (hy : Continuous y) :
     explicitGraphClass U hU (y.comp U.toSubgroup.subtype) (hy.comp continuous_subtypeVal) =

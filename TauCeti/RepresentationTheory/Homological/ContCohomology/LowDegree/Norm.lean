@@ -6,14 +6,17 @@ Authors: Codex
 module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm bounds for low-degree cochain differentials
 
-`TauCeti.ContCohomology.norm_d1_apply_sub_le` bounds the difference of two degree-one
+{forward}`TauCeti.ContCohomology.norm_d1_apply_sub_le` bounds the difference of two degree-one
 differentials at a pair. Pointwise bounds on the cochain error and its translate therefore
 bound the differential error without requiring an isometric action. The estimate uses the
-formula `TauCeti.ContCohomology.d1_apply`.
+formula {name}`TauCeti.ContCohomology.d1_apply`.
 -/
 
 public section

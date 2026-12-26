@@ -8,23 +8,26 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.ClassModule.Extension
 public import TauCeti.Topology.Algebra.GroupExtension.Cohomology
 import TauCeti.Algebra.GroupAction.TypeTags
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cohomology class of the pro-p class-module extension
 
-For an open normal subgroup `V` of a profinite group `G`, the bundled extension
-`1 → Vᵃᵇ(p) → G / ker(V → Vᵃᵇ(p)) → G/V → 1` has class `abelianizationProPClass`.
-This identifies the class used in extension lifting with the explicit cocycle built from
-quotient representatives. In particular, generation results about the explicit class apply to
-the actual profinite extension.
+For an open normal subgroup $`V` of a profinite group $`G`, the bundled extension
+$`1 \to V^{\mathrm{ab}}(p) \to G / \ker(V \to V^{\mathrm{ab}}(p)) \to G/V \to 1` has class
+{forward_lean (ns := TauCeti)}`abelianizationProPClass`. This identifies the class used in extension
+lifting with the explicit cocycle built from quotient representatives. In particular, generation
+results about the explicit class apply to the actual profinite extension.
 
-The quotient representatives need not send `1` to `1`. Their section still gives the explicit
+The quotient representatives need not send $`1` to $`1`. Their section still gives the explicit
 cocycle, and comparison with a normalized continuous section changes it by a continuous
 coboundary.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (3.6.2)
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (3.6.2)
   and the proof of (7.4.1).
 -/
 
@@ -39,8 +42,8 @@ variable (p : ℕ) (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGrou
 
 variable [CompactSpace G] [TotallyDisconnectedSpace G]
 
-/-- The continuous cohomology class of the bundled pro-`p` class-module extension is the
-explicit class `u_{G/V}(p)` defined by quotient representatives. -/
+/-- The continuous cohomology class of the bundled pro-{lean}`p` class-module extension is the
+explicit class $`u_{G/V}(p)` defined by quotient representatives. -/
 @[simp]
 theorem abelianizationProPProfiniteExtension_contCohomologyClass
     (hV : IsOpen (V : Set G)) :

@@ -7,26 +7,30 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.ClassModule.Extension
 
+set_option doc.verso true
+
 /-!
 # Functoriality of the pro-p class-module extension
 
-A continuous homomorphism `f : G → H` carrying a normal subgroup `V` into `W` descends to
-`G / ker(V → Vᵃᵇ(p)) → H / ker(W → Wᵃᵇ(p))`. The descended map commutes with the projections
-to `G/V` and `H/W`. No surjectivity of `f`, or of its restriction to `V`, is required.
+A continuous homomorphism $`f : G \to H` carrying a normal subgroup $`V` into $`W` descends to
+$`G / \ker(V \to V^{\mathrm{ab}}(p)) \to H / \ker(W \to W^{\mathrm{ab}}(p))`. The descended map
+commutes with the projections to $`G/V` and $`H/W`. No surjectivity of $`f`, or of its restriction
+to $`V`, is required.
 
 In particular, a lift from a free profinite presentation to an arithmetic Galois group gives
 a comparison between their class-module extensions. This comparison can detect a generating
 extension class independently of a separately constructed surjection on the kernels.
 
-If `f` maps `V` onto `W`, its map on class modules is surjective. For normal subgroups,
+If $`f` maps $`V` onto $`W`, its map on class modules is surjective. For normal subgroups,
 that map intertwines the quotient conjugation actions.
 
-The construction uses `TopologicalAbelianization.map` followed by `maximalProPQuotient.map`
-to show that the extension kernels are preserved.
+The construction uses {name}`TopologicalAbelianization.map` followed by
+{name (full := TauCeti.maximalProPQuotient.map)}`maximalProPQuotient.map` to show that the extension
+kernels are preserved.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   proof of (7.4.1).
 -/
 
@@ -41,8 +45,8 @@ variable (p : ℕ) {G H J : Type*}
   {V : Subgroup G} {W : Subgroup H} {U : Subgroup J}
   (f : G →* H) (hf : Continuous f) (hVW : V ≤ W.comap f)
 
-/-- The map on pro-`p` class modules induced by a continuous homomorphism
-carrying `V` into `W`. -/
+/-- The map on pro-{lean}`p` class modules induced by a continuous homomorphism
+carrying {lean}`V` into {lean}`W`. -/
 noncomputable def abelianizationProPMap :
     abelianizationProP p G V →* abelianizationProP p H W := by
   let r : V →* W := (f.comp V.subtype).codRestrict W
@@ -51,12 +55,12 @@ noncomputable def abelianizationProPMap :
   exact maximalProPQuotient.map (p := p) (TopologicalAbelianization.map r hr)
     (TopologicalAbelianization.continuous_map r hr)
 
-/-- The induced map on pro-`p` class modules is continuous. -/
+/-- The induced map on pro-{lean}`p` class modules is continuous. -/
 theorem continuous_abelianizationProPMap : Continuous (abelianizationProPMap p f hf hVW) := by
   unfold abelianizationProPMap
   exact maximalProPQuotient.continuous_map _ _
 
-/-- The induced class-module map sends the class of `v` to the class of `f v`. -/
+/-- The induced class-module map sends the class of {lean}`v` to the class of {lean}`f v`. -/
 @[simp]
 theorem abelianizationProPMap_mk (v : V) :
     abelianizationProPMap p f hf hVW (abelianizationProPMk p G V v) =
@@ -70,7 +74,7 @@ theorem abelianizationProPMap_mk (v : V) :
     congrArg (maximalProPQuotient.mk p (TopologicalAbelianization W))
       (TopologicalAbelianization.map_mk r hr v)
 
-/-- Surjectivity on the specified subgroups implies surjectivity on their pro-`p`
+/-- Surjectivity on the specified subgroups implies surjectivity on their pro-{lean}`p`
 class modules. Surjectivity on the ambient groups is not required. -/
 theorem abelianizationProPMap_surjective (hWV : W ≤ V.map f) :
     Function.Surjective (abelianizationProPMap p f hf hVW) := by
@@ -82,7 +86,7 @@ theorem abelianizationProPMap_surjective (hWV : W ≤ V.map f) :
   congr 1
   exact Subtype.ext hvw
 
-/-- The identity induces the identity on a pro-`p` class module. -/
+/-- The identity induces the identity on a pro-{lean}`p` class module. -/
 @[simp]
 theorem abelianizationProPMap_id :
     abelianizationProPMap p (MonoidHom.id G) continuous_id
@@ -92,8 +96,8 @@ theorem abelianizationProPMap_id :
   ext v
   simp
 
-/-- Composition of ambient homomorphisms induces composition on pro-`p` class modules.
-The intermediate subgroup `W` must be specified when rewriting this identity. -/
+/-- Composition of ambient homomorphisms induces composition on pro-{lean}`p` class modules.
+The intermediate subgroup {lean}`W` must be specified when rewriting this identity. -/
 theorem abelianizationProPMap_comp (g : H →* J) (hg : Continuous g)
     (hWU : W ≤ U.comap g) :
     abelianizationProPMap p (g.comp f) (hg.comp hf) (by
@@ -108,7 +112,7 @@ theorem abelianizationProPMap_comp (g : H →* J) (hg : Continuous g)
 
 include hf hVW in
 /-- A continuous homomorphism preserving the specified subgroups also preserves the
-kernels killed in their pro-`p` class-module extensions. -/
+kernels killed in their pro-{lean}`p` class-module extensions. -/
 theorem abelianizationProPExtensionKernel_le_comap :
     abelianizationProPExtensionKernel p G V ≤
       (abelianizationProPExtensionKernel p H W).comap f := by
@@ -131,8 +135,8 @@ theorem abelianizationProPMap_smul (g : G) (a : abelianizationProP p G V) :
   ext
   simp [MulAut.conjNormal_apply]
 
-/-- The continuous map on total groups of pro-`p` class-module extensions induced by a
-continuous homomorphism carrying `V` into `W`. -/
+/-- The continuous map on total groups of pro-{lean}`p` class-module extensions induced by a
+continuous homomorphism carrying {lean}`V` into {lean}`W`. -/
 noncomputable def abelianizationProPExtensionMap :
     abelianizationProPExtensionGroup p G V →ₜ* abelianizationProPExtensionGroup p H W where
   toMonoidHom := QuotientGroup.map _ _ f
@@ -140,7 +144,7 @@ noncomputable def abelianizationProPExtensionMap :
   continuous_toFun := (QuotientGroup.isQuotientMap_mk _).continuous_iff.mpr
     (QuotientGroup.continuous_mk.comp hf)
 
-/-- The induced total-group map sends the class of `x` to the class of `f x`. -/
+/-- The induced total-group map sends the class of {lean}`x` to the class of {lean}`f x`. -/
 @[simp]
 theorem abelianizationProPExtensionMap_mk (x : G) :
     abelianizationProPExtensionMap p f hf hVW (QuotientGroup.mk x) =
@@ -196,7 +200,7 @@ theorem abelianizationProPExtensionMap_id :
       (abelianizationProPExtensionKernel_le_comap p (MonoidHom.id G) continuous_id (by simp))
 
 /-- Composition of ambient homomorphisms induces composition on class-module extensions.
-The intermediate subgroup `W` must be specified when rewriting this identity. -/
+The intermediate subgroup {lean}`W` must be specified when rewriting this identity. -/
 theorem abelianizationProPExtensionMap_comp (g : H →* J) (hg : Continuous g)
     (hWU : W ≤ U.comap g) :
     abelianizationProPExtensionMap p (g.comp f) (hg.comp hf) (by

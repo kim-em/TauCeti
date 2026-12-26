@@ -8,28 +8,32 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.ClassModule.Basic
 public import TauCeti.Topology.Algebra.Group.Transfer
 import TauCeti.Topology.Algebra.Group.TopologicalAbelianization.MaximalProP
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transfer to the pro-p class module
 
-For a finite-index subgroup `V` of a topological group `G`, the transfer to `V^ab(p)` is
-Mathlib's `MonoidHom.transfer` applied to the canonical map `V → V^ab(p)`. It is continuous
-when `V` is open; for profinite `G` it then kills the kernel of `G → G^ab(p)`. For normal
-`V`, its restriction to `V` is the norm for the conjugation action of `G ⧸ V`. Its value on a
-quotient representative is the sum of the factor set `abelianizationProPFactorSet` in the first
-variable.
+For a finite-index subgroup $`V` of a topological group $`G`, the transfer to $`V^{\mathrm{ab}}(p)`
+is Mathlib's {name}`MonoidHom.transfer` applied to the canonical map $`V \to V^{\mathrm{ab}}(p)`. It
+is continuous when $`V` is open; for profinite $`G` it then kills the kernel of
+$`G \to G^{\mathrm{ab}}(p)`. For normal $`V`, its restriction to $`V` is the norm for the
+conjugation action of $`G / V`. Its value on a quotient representative is the sum of the factor set
+{forward_lean (ns := TauCeti)}`abelianizationProPFactorSet` in the first variable.
 
 These formulas connect the group-theoretic transfer with the extension class
-`abelianizationProPClass`: in particular, they identify the norm and the representative sum
-that occur in the cyclic-quotient calculation of that class. No cohomological-dimension
-hypothesis is needed for the formulas, and no claim of injectivity or surjectivity is made.
+{forward_lean (ns := TauCeti)}`abelianizationProPClass`: in particular, they identify the norm and
+the representative sum that occur in the cyclic-quotient calculation of that class. No
+cohomological-dimension hypothesis is needed for the formulas, and no claim of injectivity or
+surjectivity is made.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   (1.5.9) and the transfer diagram (3.6.2).
-* Transfer API: `TauCeti.transfer_eq_prod_lWord`, `TauCeti.continuous_transfer`, and
-  `MonoidHom.transfer_eq_prod_mul_out`.
+* Transfer API: {name}`TauCeti.transfer_eq_prod_lWord`, {name}`TauCeti.continuous_transfer`, and
+  {name}`MonoidHom.transfer_eq_prod_mul_out`.
 -/
 
 public section
@@ -43,11 +47,13 @@ variable (p : ℕ) (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGrou
 
 attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
-/-- The transfer `G → V^ab(p)` induced by the canonical map `V → V^ab(p)`. -/
+/-- The transfer $`G \to V^{\mathrm{ab}}(p)` induced by the canonical map
+$`V \to V^{\mathrm{ab}}(p)`. -/
 noncomputable def abelianizationProPTransfer : G →* abelianizationProP p G V :=
   MonoidHom.transfer (abelianizationProPMk p G V)
 
-/-- The transfer to `V^ab(p)` is Mathlib's transfer of the canonical map `V → V^ab(p)`. -/
+/-- The transfer to $`V^{\mathrm{ab}}(p)` is Mathlib's transfer of the canonical map
+$`V \to V^{\mathrm{ab}}(p)`. -/
 theorem abelianizationProPTransfer_def :
     abelianizationProPTransfer p G V = MonoidHom.transfer (abelianizationProPMk p G V) :=
   (rfl)
@@ -61,17 +67,18 @@ theorem abelianizationProPTransfer_eq_prod_lWord (t : G ⧸ V → G)
   unfold abelianizationProPTransfer
   exact transfer_eq_prod_lWord t ht _ g
 
-/-- Transfer to `V^ab(p)` is continuous when `V` is open. Compactness and primality of `p`
-are not required. -/
+/-- Transfer to $`V^{\mathrm{ab}}(p)` is continuous when {lean}`V` is open. Compactness and
+primality of {lean}`p` are not required. -/
 theorem continuous_abelianizationProPTransfer (hV : IsOpen (V : Set G)) :
     Continuous (abelianizationProPTransfer p G V) := by
   unfold abelianizationProPTransfer
   exact continuous_transfer hV (continuous_abelianizationProPMk p G V)
 
 variable {p G V} in
-/-- The transfer `Ver : G → V^ab(p)` kills the kernel of the canonical map `G → G^ab(p)`. It is a
-continuous homomorphism to the abelian pro-`p` group `V^ab(p)`, so it factors through `G^ab(p)`. No
-hypothesis on the cohomological dimension of `G` is needed. -/
+/-- The transfer $`\operatorname{Ver} : G \to V^{\mathrm{ab}}(p)` kills the kernel of the canonical
+map $`G \to G^{\mathrm{ab}}(p)`. It is a continuous homomorphism to the abelian pro-{lean}`p` group
+$`V^{\mathrm{ab}}(p)`, so it factors through $`G^{\mathrm{ab}}(p)`. No hypothesis on the
+cohomological dimension of {lean}`G` is needed. -/
 theorem abelianizationProPTransfer_eq_one_of_mk_eq_one [CompactSpace G]
     [TotallyDisconnectedSpace G] (hV : IsOpen (V : Set G)) {g : G}
     (hg : maximalProPQuotient.mk p (TopologicalAbelianization G)
@@ -85,7 +92,7 @@ theorem abelianizationProPTransfer_eq_one_of_mk_eq_one [CompactSpace G]
 
 variable [V.Normal]
 
-/-- On `V`, transfer is the norm of the conjugation action of `G ⧸ V`. -/
+/-- On {lean}`V`, transfer is the norm of the conjugation action of $`G / V`. -/
 theorem abelianizationProPTransfer_apply_of_mem (v : V) :
     abelianizationProPTransfer p G V v =
       ∏ q : G ⧸ V, q • abelianizationProPMk p G V v := by
@@ -101,7 +108,7 @@ theorem abelianizationProPTransfer_out (q : G ⧸ V) :
   rw [abelianizationProPTransfer, MonoidHom.transfer_eq_prod_mul_out]
   simp [abelianizationProPFactorSet_apply]
 
-/-- The image of transfer is fixed by the conjugation action of `G ⧸ V`. This is a containment
+/-- The image of transfer is fixed by the conjugation action of $`G / V`. This is a containment
 in the invariants; equality with the invariants requires additional cohomological hypotheses. -/
 @[simp]
 theorem smul_abelianizationProPTransfer (q : G ⧸ V) (g : G) :
@@ -112,7 +119,7 @@ theorem smul_abelianizationProPTransfer (q : G ⧸ V) (g : G) :
       (MulDistribMulAction.toMonoidHom (abelianizationProP p G V) (a : G ⧸ V))
       (fun v ↦ abelianizationProPMk_conj p G V a v) g
 
-/-- Transfer from the whole group is the canonical map to its pro-`p` abelianization. -/
+/-- Transfer from the whole group is the canonical map to its pro-{lean}`p` abelianization. -/
 @[simp]
 theorem abelianizationProPTransfer_top (g : G) :
     abelianizationProPTransfer p G ⊤ g =

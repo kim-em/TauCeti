@@ -8,38 +8,40 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.TraceShortExact
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.AllDegrees
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.HomologySequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The image of corestriction
 
-Let `U` be an open subgroup of a profinite group `G` and `M` a discrete `G`-module. Corestriction
-`cor : Hⁿ(U, M) ⟶ Hⁿ(G, M)` is the inverse of Shapiro's isomorphism
-`Hⁿ(G, Coind_U^G M) ≅ Hⁿ(U, M)` followed by the coefficient map of the trace `Coind_U^G M → M`.
-The trace is the surjection of the trace short exact sequence
+Let $`U` be an open subgroup of a profinite group $`G` and $`M` a discrete $`G`-module.
+Corestriction $`\operatorname{cor} : H^n(U, M) \longrightarrow H^n(G, M)` is the inverse of
+Shapiro's isomorphism $`H^n(G, \operatorname{Coind}_U^G M) \cong H^n(U, M)` followed by the
+coefficient map of the trace $`\operatorname{Coind}_U^G M \to M`. The trace is the surjection of the
+trace short exact sequence
 
-```text
-0 → traceKer G U M → Coind_U^G M → M → 0
-```
+$$`0 \to \operatorname{traceKer}(G, U, M) \to \operatorname{Coind}_U^G M \to M \to 0`
 
-(`TauCeti.DiscreteCoind.traceShortExact`), so its long exact sequence describes the image of
+({name}`TauCeti.DiscreteCoind.traceShortExact`), so its long exact sequence describes the image of
 corestriction: the sequence
 
-```text
+```
 Hⁿ(U, M) --cor--> Hⁿ(G, M) --δ--> Hⁿ⁺¹(G, traceKer G U M)
 ```
 
-is exact. A class of `Hⁿ(G, M)` is therefore a corestriction exactly when its connecting image
+is exact. A class of $`H^n(G, M)` is therefore a corestriction exactly when its connecting image
 vanishes. This is the first step of the proof that, for a group of strict cohomological
-dimension `n`, corestriction onto the `p`-primary part of `Hⁿ` is surjective (NSW (3.3.11)).
+dimension $`n`, corestriction onto the $`p`-primary part of $`H^n` is surjective (NSW (3.3.11)).
 
 ## Main results
 
-* `TauCeti.ContinuousCohomology.exact_corestriction_delta`: corestriction followed by the
+* {forward}`TauCeti.ContinuousCohomology.exact_corestriction_delta`: corestriction followed by the
   connecting map of the trace short exact sequence is exact.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.6.4) and the
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.6.4) and the
   proof of (3.3.11).
 -/
 
@@ -56,10 +58,11 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Com
   [TopologicalSpace M] [DiscreteTopology M] [DistribMulAction G M] [ContinuousSMul G M]
   (hU : IsOpen (U : Set G))
 
-/-- **The image of corestriction is the kernel of the trace connecting map.** For an open subgroup
-`U` of a profinite group `G` and a discrete `G`-module `M`, the sequence
-`Hⁿ(U, M) ⟶ Hⁿ(G, M) ⟶ Hⁿ⁺¹(G, traceKer G U M)` formed by corestriction and the connecting map of
-the trace short exact sequence `0 → traceKer G U M → Coind_U^G M → M → 0` is exact. -/
+/-- *The image of corestriction is the kernel of the trace connecting map.* For an open subgroup
+{lean}`U` of a profinite group {lean}`G` and a discrete {lean}`G`-module {lean}`M`, the sequence
+$`H^n(U, M) \longrightarrow H^n(G, M) \longrightarrow H^{n+1}(G, \operatorname{traceKer}(G, U, M))`
+formed by corestriction and the connecting map of the trace short exact sequence
+$`0 \to \operatorname{traceKer}(G, U, M) \to \operatorname{Coind}_U^G M \to M \to 0` is exact. -/
 theorem exact_corestriction_delta (n : ℕ) :
     Function.Exact (corestriction U M hU n) ((DiscreteCoind.traceShortExact G U M hU).delta n) := by
   intro x

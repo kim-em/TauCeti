@@ -7,18 +7,21 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Inflation.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.TrivialFp.Explicit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Inflation with trivial `𝔽_p` coefficients
+# Inflation with trivial $`\mathbb{F}_p` coefficients
 
 This file compares the canonical map on continuous cohomology along a quotient with explicit
-inflation in degree two. The comparison identifies trivial `𝔽_p` coefficients on the quotient
-with the fixed points of the subgroup action.
+inflation in degree two. The comparison identifies trivial $`\mathbb{F}_p` coefficients on the
+quotient with the fixed points of the subgroup action.
 
 ## Main results
 
-* `TauCeti.cohomFpAddEquivH2_cohomFpMap_quotientMk_eq_explicitInfl2`: the canonical degree-two
-  map along a quotient is explicit inflation under the cocycle comparison.
+* {forward}`TauCeti.cohomFpAddEquivH2_cohomFpMap_quotientMk_eq_explicitInfl2`: the canonical
+  degree-two map along a quotient is explicit inflation under the cocycle comparison.
 -/
 
 public section

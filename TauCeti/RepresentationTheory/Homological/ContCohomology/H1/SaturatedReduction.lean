@@ -8,73 +8,80 @@ module
 public import TauCeti.LinearAlgebra.Dual.SaturatedSubmodule
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle.Selmer.Relations
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.H1.RelationValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reductions of saturated modules of classes, cut out by relations
 
-Let a topological monoid `G` act continuously on a topological module `X` over a commutative
-ring `O`, and let `L` be an `O`-submodule of `H¹(G, X)`. The continuous cocycles of the classes
-of `L` form an `O`-submodule `Z_L` of the maps `G → X`. A *relation* is a finitely supported
-`f : G →₀ End_O X`; a map `c : G → X` *obeys* it when `∑_g f(g) (c g) = 0`, and the relation
-*holds on* `Z_L` when every member of `Z_L` obeys it. The cocycle rule
-`δ_{gh} - δ_g - g δ_h` is such a relation.
+Let a topological monoid $`G` act continuously on a topological module $`X` over a commutative
+ring $`O`, and let $`L` be an $`O`-submodule of $`H^1(G, X)`. The continuous cocycles of the classes
+of $`L` form an $`O`-submodule $`Z_L` of the maps $`G \to X`. A _relation_ is a finitely supported
+$`f : G \to_0 \operatorname{End}_O X`; a map $`c : G \to X` _obeys_ it when
+$`\sum_g f(g) (c g) = 0`, and the relation
+_holds on_ $`Z_L` when every member of $`Z_L` obeys it. The cocycle rule
+$`\delta_{gh} - \delta_g - g \delta_h` is such a relation.
 
-If `H¹(G, X) / L` is torsion-free and multiplication by every nonzero divisor of `O` is a
-topological embedding of `X`, then `Z_L` is saturated: `r • c ∈ Z_L` with `r` a nonzero divisor
-forces `c ∈ Z_L`.
+If $`H^1(G, X) / L` is torsion-free and multiplication by every nonzero divisor of $`O` is a
+topological embedding of $`X`, then $`Z_L` is saturated: $`r \cdot c \in Z_L` with $`r` a nonzero
+divisor forces $`c \in Z_L`.
 
-Now let `O` be a discrete valuation ring, `X` finite free over `O`, `Z_L` finitely generated,
-and `q : X → N` a surjective equivariant map onto a module `N` with continuous `G`-action, whose
-kernel is `a • X` for some `a ≠ 0` and which is compatible with the action of `End_O X` on `N`
-(the reduction `X → X / a X`). A relation `f` that holds on `Z_L` vanishes on the coboundaries
-with values in `N`, so that its value `λ_f(x) = ∑_g f(g) • z(g)`, for any cocycle `z` of `x`, is
-defined on `H¹(G, N)` (`TauCeti.ContCohomology.H1.relationValue`). Then:
+Now let $`O` be a discrete valuation ring, $`X` finite free over $`O`, $`Z_L` finitely generated,
+and $`q : X \to N` a surjective equivariant map onto a module $`N` with continuous $`G`-action,
+whose kernel is $`a \cdot X` for some $`a \ne 0` and which is compatible with the action of
+$`\operatorname{End}_O X` on $`N` (the reduction $`X \to X / a X`). A relation $`f` that holds on
+$`Z_L` vanishes on the coboundaries with values in $`N`, so that its value
+$`\lambda_f(x) = \sum_g f(g) \cdot z(g)`, for any cocycle $`z` of $`x`, is defined on $`H^1(G, N)`
+({name}`TauCeti.ContCohomology.H1.relationValue`). Then:
 
-* the maps `w : G → N` that obey every relation holding on `Z_L` are the reductions `q ∘ z` of
-  the members `z` of `Z_L`; equivalently, they are the continuous cocycles whose classes lie in
-  the image `L(N)` of `L` in `H¹(G, N)`;
-* `L(N)` is the common kernel of the `λ_f` over the relations `f` that hold on `Z_L`.
+* the maps $`w : G \to N` that obey every relation holding on $`Z_L` are the reductions $`q \circ z`
+  of the members $`z` of $`Z_L`; equivalently, they are the continuous cocycles whose classes lie in
+  the image $`L(N)` of $`L` in $`H^1(G, N)`;
+* $`L(N)` is the common kernel of the $`\lambda_f` over the relations $`f` that hold on $`Z_L`.
 
 ## Main definitions
 
-* `TauCeti.ContCohomology.H1.cocyclesOf`: the module `Z_L` of the continuous cocycles of the
-  classes of `L`.
+* {forward}`TauCeti.ContCohomology.H1.cocyclesOf`: the module $`Z_L` of the continuous cocycles of
+  the classes of $`L`.
 
 ## Main results
 
-* `TauCeti.ContCohomology.linearCombination_single_mul_sub_eq_zero_of_mem_Z1`: the cocycle rule
-  holds on every continuous cocycle, in particular on `Z_L`.
-* `TauCeti.ContCohomology.H1.exists_comp_mem_Z1_mem_map_explicitCoeff1`: for a continuous
-  equivariant `q` and `z ∈ Z_L`, `q ∘ z` is a continuous cocycle whose class lies in `L(N)`.
-* `TauCeti.ContCohomology.H1.exists_mem_cocyclesOf_comp_eq_iff_mem_map_explicitCoeff1`: for a
-  surjective `q`, the reductions `q ∘ z` of the members of `Z_L` are the continuous cocycles whose
-  classes lie in `L(N)`.
-* `TauCeti.ContCohomology.H1.relationValue_eq_zero_of_mem_iSup_map_explicitCoeff1`: for
-  continuous equivariant `q_i : X → N` compatible with the action of `End_O X`, the value `λ_f`
-  of a relation that holds on `Z_L` and vanishes on the coboundaries of `N` vanishes on the
-  supremum of the images of `L` under the coefficient maps of the `q_i`.
-* `TauCeti.ContCohomology.H1.isClosed_saturation_cocyclesOf`: `Z_L` is saturated when `H¹ / L`
-  is torsion-free and the nonzero divisors of `O` act on `X` by embeddings.
-* `TauCeti.ContCohomology.H1.linearCombination_comp_eq_zero_of_mem_cocyclesOf`: for `q`
-  compatible with the coefficients, `q ∘ c` obeys every relation that holds on `Z_L`, `c ∈ Z_L`.
-* `TauCeti.ContCohomology.H1.linearCombination_d0_eq_zero`: a relation that holds on `Z_L`
-  vanishes on the coboundaries with values in `N`; the case of one surjective map of
-  `TauCeti.ContCohomology.H1.linearCombination_d0_eq_zero_of_forall_exists_mem_range`, for maps
-  `q_i : X → N` whose ranges cover `N`.
-* `TauCeti.ContCohomology.H1.exists_mem_cocyclesOf_comp_eq_iff`: a map `w : G → N` obeys every
-  relation that holds on `Z_L` if and only if `w = q ∘ z` for some `z ∈ Z_L`.
-* `TauCeti.ContCohomology.H1.forall_linearCombination_cocyclesOf_iff_mem_map_explicitCoeff1`: a
-  map `w : G → N` obeys every relation that holds on `Z_L` if and only if it is a continuous
-  cocycle whose class lies in `L(N)`.
-* `TauCeti.ContCohomology.H1.mem_map_explicitCoeff1_iff_forall_relationValue_eq_zero`: `L(N)` is
-  the common kernel of the values `λ_f` of the relations `f` that hold on `Z_L`.
+* {forward}`TauCeti.ContCohomology.linearCombination_single_mul_sub_eq_zero_of_mem_Z1`: the cocycle
+  rule holds on every continuous cocycle, in particular on $`Z_L`.
+* {forward}`TauCeti.ContCohomology.H1.exists_comp_mem_Z1_mem_map_explicitCoeff1`: for a continuous
+  equivariant $`q` and $`z \in Z_L`, $`q \circ z` is a continuous cocycle whose class lies in
+  $`L(N)`.
+* {forward}`TauCeti.ContCohomology.H1.exists_mem_cocyclesOf_comp_eq_iff_mem_map_explicitCoeff1`: for
+  a surjective $`q`, the reductions $`q \circ z` of the members of $`Z_L` are the continuous
+  cocycles whose classes lie in $`L(N)`.
+* {forward}`TauCeti.ContCohomology.H1.relationValue_eq_zero_of_mem_iSup_map_explicitCoeff1`: for
+  continuous equivariant $`q_i : X \to N` compatible with the action of $`\operatorname{End}_O X`,
+  the value $`\lambda_f` of a relation that holds on $`Z_L` and vanishes on the coboundaries of $`N`
+  vanishes on the supremum of the images of $`L` under the coefficient maps of the $`q_i`.
+* {forward}`TauCeti.ContCohomology.H1.isClosed_saturation_cocyclesOf`: $`Z_L` is saturated when
+  $`H^1 / L` is torsion-free and the nonzero divisors of $`O` act on $`X` by embeddings.
+* {forward}`TauCeti.ContCohomology.H1.linearCombination_comp_eq_zero_of_mem_cocyclesOf`: for $`q`
+  compatible with the coefficients, $`q \circ c` obeys every relation that holds on $`Z_L`,
+  $`c \in Z_L`.
+* {forward}`TauCeti.ContCohomology.H1.linearCombination_d0_eq_zero`: a relation that holds on $`Z_L`
+  vanishes on the coboundaries with values in $`N`; the case of one surjective map of
+  {forward}`TauCeti.ContCohomology.H1.linearCombination_d0_eq_zero_of_forall_exists_mem_range`, for
+  maps $`q_i : X \to N` whose ranges cover $`N`.
+* {forward}`TauCeti.ContCohomology.H1.exists_mem_cocyclesOf_comp_eq_iff`: a map $`w : G \to N` obeys
+  every relation that holds on $`Z_L` if and only if $`w = q \circ z` for some $`z \in Z_L`.
+* {forward}`TauCeti.ContCohomology.H1.forall_linearCombination_cocyclesOf_iff_mem_map_explicitCoeff1`:
+  a map $`w : G \to N` obeys every relation that holds on $`Z_L` if and only if it is a continuous
+  cocycle whose class lies in $`L(N)`.
+* {forward}`TauCeti.ContCohomology.H1.mem_map_explicitCoeff1_iff_forall_relationValue_eq_zero`:
+  $`L(N)` is the common kernel of the values $`\lambda_f` of the relations $`f` that hold on $`Z_L`.
 
 ## References
 
-* S. Bloch and K. Kato, *L-functions and Tamagawa numbers of motives*, The Grothendieck
+* S. Bloch and K. Kato, _L-functions and Tamagawa numbers of motives_, The Grothendieck
   Festschrift, Vol. I, Progress in Mathematics 86, Birkhäuser, 1990: the source of the finite
-  local condition `H¹_f`, a saturated module of classes of this kind.
-* The folder `grh` of https://github.com/lsernau/grh-lean at commit
+  local condition $`H^1_f`, a saturated module of classes of this kind.
+* The folder grh of https://github.com/lsernau/grh-lean at commit
   72fead102f663d5c7a407964a13dc0cf9d977207: the formal proof whose route these results follow.
 -/
 
@@ -90,8 +97,9 @@ variable {G : Type*} [Monoid G] [TopologicalSpace G] {O X : Type*} [Semiring O] 
   [Module O X] [TopologicalSpace X] [IsTopologicalAddGroup X] [DistribMulAction G X]
   [ContinuousSMul G X] [SMulCommClass G O X] [ContinuousConstSMul O X]
 
-/-- **The cocycles of a module of classes.** For an `O`-submodule `L` of `H¹(G, X)`, the
-`O`-submodule `Z_L` of the maps `G → X` that are continuous cocycles whose classes lie in `L`. -/
+/-- *The cocycles of a module of classes.* For an {lean}`O`-submodule {lean}`L` of $`H^1(G, X)`, the
+{lean}`O`-submodule $`Z_L` of the maps $`G \to X` that are continuous cocycles whose classes lie in
+{lean}`L`. -/
 def H1.cocyclesOf (L : Submodule O (H1 G X)) : Submodule O (G → X) where
   carrier := {c | ∃ hc : c ∈ Z1 G X, ((⟨c, hc⟩ : Z1 G X) : H1 G X) ∈ L}
   add_mem' := fun ⟨hc, hL⟩ ⟨hc', hL'⟩ ↦ ⟨add_mem hc hc', L.add_mem hL hL'⟩
@@ -101,18 +109,18 @@ def H1.cocyclesOf (L : Submodule O (H1 G X)) : Submodule O (G → X) where
 
 variable {L L' : Submodule O (H1 G X)}
 
-/-- A map lies in `Z_L` exactly when it is a continuous cocycle whose class lies in `L`. -/
+/-- A map lies in $`Z_L` exactly when it is a continuous cocycle whose class lies in {lean}`L`. -/
 theorem H1.mem_cocyclesOf_iff {c : G → X} :
     c ∈ H1.cocyclesOf L ↔ ∃ hc : c ∈ Z1 G X, ((⟨c, hc⟩ : Z1 G X) : H1 G X) ∈ L :=
   Iff.rfl
 
-/-- A continuous cocycle lies in `Z_L` exactly when its class lies in `L`. -/
+/-- A continuous cocycle lies in $`Z_L` exactly when its class lies in {lean}`L`. -/
 @[simp]
 theorem H1.coe_mem_cocyclesOf_iff (z : Z1 G X) :
     (z : G → X) ∈ H1.cocyclesOf L ↔ (z : H1 G X) ∈ L :=
   H1.mem_cocyclesOf_iff.trans ⟨fun ⟨_, h⟩ ↦ h, fun h ↦ ⟨z.property, h⟩⟩
 
-/-- `Z_L` grows with `L`. -/
+/-- $`Z_L` grows with {lean}`L`. -/
 theorem H1.cocyclesOf_mono (h : L ≤ L') : H1.cocyclesOf L ≤ H1.cocyclesOf L' := fun _ hc ↦
   have ⟨hc, hL⟩ := H1.mem_cocyclesOf_iff.1 hc
   H1.mem_cocyclesOf_iff.2 ⟨hc, h hL⟩
@@ -123,14 +131,14 @@ theorem H1.mem_cocyclesOf_top {c : G → X} :
     c ∈ H1.cocyclesOf (⊤ : Submodule O (H1 G X)) ↔ c ∈ Z1 G X :=
   H1.mem_cocyclesOf_iff.trans ⟨fun ⟨hc, _⟩ ↦ hc, fun hc ↦ ⟨hc, mem_top⟩⟩
 
-/-- The cocycles of the class `0` are the coboundaries. -/
+/-- The cocycles of the class $`0` are the coboundaries. -/
 @[simp]
 theorem H1.mem_cocyclesOf_bot {c : G → X} :
     c ∈ H1.cocyclesOf (⊥ : Submodule O (H1 G X)) ↔ c ∈ B1 G X :=
   H1.mem_cocyclesOf_iff.trans ⟨fun ⟨_, h⟩ ↦ H1pi_eq_zero_iff.1 ((mem_bot O).1 h),
     fun hc ↦ ⟨B1_le_Z1 G X hc, (mem_bot O).2 (H1pi_eq_zero_iff.2 hc)⟩⟩
 
-/-- The coboundaries lie in `Z_L`: their class is `0`. -/
+/-- The coboundaries lie in $`Z_L`: their class is $`0`. -/
 theorem H1.d0_mem_cocyclesOf (L : Submodule O (H1 G X)) (m : X) :
     d0 G X m ∈ H1.cocyclesOf L := by
   refine H1.mem_cocyclesOf_iff.2 ⟨B1_le_Z1 G X (d0_mem_B1 m), ?_⟩
@@ -138,9 +146,9 @@ theorem H1.d0_mem_cocyclesOf (L : Submodule O (H1 G X)) (m : X) :
   exact L.zero_mem
 
 omit [ContinuousSMul G X] [ContinuousConstSMul O X] in
-/-- **The cocycle rule holds on continuous cocycles.** Every continuous cocycle `c`, in
-particular every member of `Z_L`, obeys the relation `δ_{gh} - δ_g - g δ_h`, that is
-`c (g * h) - c g - g • c h = 0`. -/
+/-- *The cocycle rule holds on continuous cocycles.* Every continuous cocycle {lean}`c`, in
+particular every member of $`Z_L`, obeys the relation $`\delta_{gh} - \delta_g - g \delta_h`, that
+is {lean}`c (g * h) - c g - g • c h = 0`. -/
 theorem linearCombination_single_mul_sub_eq_zero_of_mem_Z1 {c : G → X} (hc : c ∈ Z1 G X)
     (g h : G) :
     Finsupp.linearCombination (Module.End O X) c (Finsupp.single (g * h) 1 -
@@ -148,9 +156,9 @@ theorem linearCombination_single_mul_sub_eq_zero_of_mem_Z1 {c : G → X} (hc : c
   linearCombination_single_mul_sub_eq_zero_of_apply_mul
     (fun g h ↦ ((mem_Z1_iff.1 hc).2 g h).trans (add_comm _ _)) g h
 
-/-- **Reductions of members of `Z_L` obey the relations that hold on `Z_L`.** Let `q : X → N` be
-an additive map compatible with actions of a semiring `A` on `X` and `N`. If a relation
-`f : G →₀ A` holds on `Z_L`, then `q ∘ c` obeys it for every `c ∈ Z_L`. -/
+/-- *Reductions of members of $`Z_L` obey the relations that hold on $`Z_L`.* Let $`q : X \to N` be
+an additive map compatible with actions of a semiring {lean}`A` on {lean}`X` and {lean}`N`. If a
+relation {lean}`f : G →₀ A` holds on $`Z_L`, then $`q \circ c` obeys it for every $`c \in Z_L`. -/
 theorem H1.linearCombination_comp_eq_zero_of_mem_cocyclesOf {N A : Type*} [AddCommGroup N]
     [Semiring A] [Module A X] [Module A N] (q : X →+ N)
     (hqA : ∀ (e : A) (x : X), q (e • x) = e • q x) {f : G →₀ A}
@@ -161,10 +169,10 @@ theorem H1.linearCombination_comp_eq_zero_of_mem_cocyclesOf {N A : Type*} [AddCo
     { toFun := q, map_add' := map_add q, map_smul' := hqA } c f).symm
   rwa [hf c hc, map_zero] at h
 
-/-- **Relations holding on `Z_L` vanish on the coboundaries of `N`, for a family of maps.** Let
-`q_i : X → N` be equivariant additive maps, compatible with actions of a semiring `A` on `X` and
-`N`, whose ranges cover `N`. A relation `f : G →₀ A` that holds on `Z_L` vanishes on every
-coboundary `g ↦ g • n - n` of `N`. -/
+/-- *Relations holding on $`Z_L` vanish on the coboundaries of {lean}`N`, for a family of maps.* Let
+$`q_i : X \to N` be equivariant additive maps, compatible with actions of a semiring {lean}`A` on
+{lean}`X` and {lean}`N`, whose ranges cover {lean}`N`. A relation {lean}`f : G →₀ A` that holds on
+$`Z_L` vanishes on every coboundary $`g \mapsto g \cdot n - n` of {lean}`N`. -/
 theorem H1.linearCombination_d0_eq_zero_of_forall_exists_mem_range {N A ι : Type*}
     [AddCommGroup N] [DistribMulAction G N] [Semiring A] [Module A X] [Module A N]
     (q : ι → X →+[G] N) (hqA : ∀ i (e : A) (x : X), q i (e • x) = e • q i x)
@@ -178,10 +186,10 @@ theorem H1.linearCombination_d0_eq_zero_of_forall_exists_mem_range {N A ι : Typ
   exact H1.linearCombination_comp_eq_zero_of_mem_cocyclesOf (q i : X →+ N) (hqA i) hf
     (H1.d0_mem_cocyclesOf L m)
 
-/-- **Relations holding on `Z_L` vanish on the coboundaries of `N`.** Let `q : X → N` be a
-surjective equivariant additive map, compatible with actions of a semiring `A` on `X` and `N`.
-A relation `f : G →₀ A` that holds on `Z_L` vanishes on every coboundary `g ↦ g • n - n` of
-`N`. -/
+/-- *Relations holding on $`Z_L` vanish on the coboundaries of {lean}`N`.* Let $`q : X \to N` be a
+surjective equivariant additive map, compatible with actions of a semiring {lean}`A` on {lean}`X`
+and {lean}`N`. A relation {lean}`f : G →₀ A` that holds on $`Z_L` vanishes on every coboundary
+$`g \mapsto g \cdot n - n` of {lean}`N`. -/
 theorem H1.linearCombination_d0_eq_zero {N A : Type*} [AddCommGroup N] [DistribMulAction G N]
     [Semiring A] [Module A X] [Module A N] (q : X →+[G] N) (hq : Function.Surjective q)
     (hqA : ∀ (e : A) (x : X), q (e • x) = e • q x) {f : G →₀ A}
@@ -200,9 +208,9 @@ variable {G : Type*} [Monoid G] [TopologicalSpace G] {O X : Type*} [Ring O] [Add
   {L : Submodule O (H1 G X)} {N : Type*} [AddCommGroup N] [TopologicalSpace N]
   [IsTopologicalAddGroup N] [DistribMulAction G N] [ContinuousSMul G N]
 
-/-- **Reductions of members of `Z_L` are cocycles of classes of the image of `L`.** For a
-continuous equivariant `q : X → N` and `z ∈ Z_L`, the map `q ∘ z` is a continuous cocycle whose
-class lies in the image `L(N)` of `L` under the coefficient map of `q`. -/
+/-- *Reductions of members of $`Z_L` are cocycles of classes of the image of {lean}`L`.* For a
+continuous equivariant $`q : X \to N` and $`z \in Z_L`, the map $`q \circ z` is a continuous cocycle
+whose class lies in the image $`L(N)` of {lean}`L` under the coefficient map of {lean}`q`. -/
 theorem H1.exists_comp_mem_Z1_mem_map_explicitCoeff1 (q : X →+[G] N) (hqc : Continuous q)
     {z : G → X} (hz : z ∈ H1.cocyclesOf L) :
     ∃ hw : ⇑q ∘ z ∈ Z1 G N, ((⟨⇑q ∘ z, hw⟩ : Z1 G N) : H1 G N) ∈
@@ -214,10 +222,10 @@ theorem H1.exists_comp_mem_Z1_mem_map_explicitCoeff1 (q : X →+[G] N) (hqc : Co
   rw [explicitCoeff1_mk]
   exact congrArg _ (Subtype.ext hc)
 
-/-- **The reductions of `Z_L` are the cocycles of the image of `L`.** For a surjective,
-continuous, equivariant `q : X → N`, a map `w : G → N` is `q ∘ z` for some `z ∈ Z_L` if and
-only if it is a continuous cocycle whose class lies in the image `L(N)` of `L` under the
-coefficient map of `q`. -/
+/-- *The reductions of $`Z_L` are the cocycles of the image of {lean}`L`.* For a surjective,
+continuous, equivariant $`q : X \to N`, a map $`w : G \to N` is $`q \circ z` for some $`z \in Z_L`
+if and only if it is a continuous cocycle whose class lies in the image $`L(N)` of {lean}`L` under
+the coefficient map of {lean}`q`. -/
 theorem H1.exists_mem_cocyclesOf_comp_eq_iff_mem_map_explicitCoeff1 (q : X →+[G] N)
     (hqc : Continuous q) (hq : Function.Surjective q) (w : G → N) :
     (∃ z ∈ H1.cocyclesOf L, ⇑q ∘ z = w) ↔
@@ -253,10 +261,11 @@ variable {G : Type*} [Monoid G] [TopologicalSpace G] {O X : Type*} [Ring O] [Add
   (hqA : ∀ i (e : Module.End O X) (x : X), q i (e • x) = e • q i x)
 
 include hqA in
-/-- **The values of the relations vanish on the images of `L`.** Let `q_i : X → N` be continuous
-equivariant additive maps compatible with the action of `End_O X`, and `f` a relation that holds
-on `Z_L` and vanishes on the coboundaries with values in `N` (`hd`). Then its value `λ_f`
-vanishes on the supremum of the images of `L` under the coefficient maps of the `q_i`. -/
+/-- *The values of the relations vanish on the images of {lean}`L`.* Let $`q_i : X \to N` be
+continuous equivariant additive maps compatible with the action of $`\operatorname{End}_O X`, and
+{lean}`f` a relation that holds on $`Z_L` and vanishes on the coboundaries with values in {lean}`N`
+({lean}`hd`). Then its value $`\lambda_f` vanishes on the supremum of the images of {lean}`L` under
+the coefficient maps of the $`q_i`. -/
 theorem H1.relationValue_eq_zero_of_mem_iSup_map_explicitCoeff1 {f : G →₀ Module.End O X}
     (hf : ∀ c ∈ H1.cocyclesOf L, Finsupp.linearCombination (Module.End O X) c f = 0)
     (hd : ∀ n : N, Finsupp.linearCombination (Module.End O X) (d0 G N n) f = 0)
@@ -283,8 +292,9 @@ variable {G : Type*} [Monoid G] [TopologicalSpace G] {O X : Type*} [CommRing O] 
   [ContinuousSMul G X] [SMulCommClass G O X] [ContinuousConstSMul O X]
   {L : Submodule O (H1 G X)} {N : Type*} [AddCommGroup N]
 
-/-- **`Z_L` is saturated.** If `H¹(G, X) / L` is torsion-free and every nonzero divisor `r` of
-`O` acts on `X` by a topological embedding, then `r • c ∈ Z_L` forces `c ∈ Z_L`. -/
+/-- *$`Z_L` is saturated.* If $`H^1(G, X) / L` is torsion-free and every nonzero divisor {lean}`r`
+of {lean}`O` acts on {lean}`X` by a topological embedding, then $`r \cdot c \in Z_L` forces
+$`c \in Z_L`. -/
 theorem H1.isClosed_saturation_cocyclesOf
     (hX : ∀ r ∈ nonZeroDivisors O, Topology.IsEmbedding fun x : X ↦ r • x)
     [Module.IsTorsionFree O (H1 G X ⧸ L)] :
@@ -305,11 +315,12 @@ variable [IsDomain O] [IsDiscreteValuationRing O] [Module.Free O X] [Module.Fini
   [Module (Module.End O X) N] {a : O} (ha : a ≠ 0)
 
 include hX hfg ha in
-/-- **The maps obeying the relations are the reductions of `Z_L`.** Let `O` be a discrete
-valuation ring, `X` finite free with every nonzero divisor of `O` acting by an embedding,
-`H¹(G, X) / L` torsion-free and `Z_L` finitely generated. Let `q : X → N` be surjective, with
-kernel `a • X` for some `a ≠ 0` and `q (e x) = e • q x` for `e : End_O X`. A map `w : G → N`
-obeys every relation that holds on `Z_L` if and only if `w = q ∘ z` for some `z ∈ Z_L`. -/
+/-- *The maps obeying the relations are the reductions of $`Z_L`.* Let {lean}`O` be a discrete
+valuation ring, {lean}`X` finite free with every nonzero divisor of {lean}`O` acting by an
+embedding, $`H^1(G, X) / L` torsion-free and $`Z_L` finitely generated. Let $`q : X \to N` be
+surjective, with kernel $`a \cdot X` for some $`a \ne 0` and $`q(e x) = e \cdot q(x)` for
+$`e : \operatorname{End}_O X`. A map $`w : G \to N` obeys every relation that holds on $`Z_L` if and
+only if $`w = q \circ z` for some $`z \in Z_L`. -/
 theorem H1.exists_mem_cocyclesOf_comp_eq_iff (q : X →+ N) (hq : Function.Surjective q)
     (hqA : ∀ (e : Module.End O X) (x : X), q (e • x) = e • q x)
     (hker : ∀ x, q x = 0 ↔ x ∈ a • (⊤ : Submodule O X)) (w : G → N) :
@@ -341,11 +352,11 @@ variable [TopologicalSpace N] [IsTopologicalAddGroup N] [DistribMulAction G N]
   (hker : ∀ x, q x = 0 ↔ x ∈ a • (⊤ : Submodule O X))
 
 include hX hfg ha hq hqA hker in
-/-- **The maps obeying the relations are the cocycles of the classes of `L(N)`.** Under the
-hypotheses of `TauCeti.ContCohomology.H1.exists_mem_cocyclesOf_comp_eq_iff`, with `q`
-equivariant and continuous and `N` carrying a continuous action of `G`, a map `w : G → N` obeys
-every relation that holds on `Z_L` if and only if it is a continuous cocycle whose class lies in
-the image `L(N)` of `L` in `H¹(G, N)`. -/
+/-- *The maps obeying the relations are the cocycles of the classes of $`L(N)`.* Under the
+hypotheses of {name}`TauCeti.ContCohomology.H1.exists_mem_cocyclesOf_comp_eq_iff`, with {lean}`q`
+equivariant and continuous and {lean}`N` carrying a continuous action of {lean}`G`, a map
+$`w : G \to N` obeys every relation that holds on $`Z_L` if and only if it is a continuous cocycle
+whose class lies in the image $`L(N)` of {lean}`L` in $`H^1(G, N)`. -/
 theorem H1.forall_linearCombination_cocyclesOf_iff_mem_map_explicitCoeff1 (w : G → N) :
     (∀ f : G →₀ Module.End O X,
       (∀ c ∈ H1.cocyclesOf L, Finsupp.linearCombination (Module.End O X) c f = 0) →
@@ -357,12 +368,12 @@ theorem H1.forall_linearCombination_cocyclesOf_iff_mem_map_explicitCoeff1 (w : G
   exact H1.exists_mem_cocyclesOf_comp_eq_iff_mem_map_explicitCoeff1 q hqc hq w
 
 include hX hfg ha hq hqA hker in
-/-- **The image of `L` is the common kernel of the relation values.** Under the hypotheses of
-`TauCeti.ContCohomology.H1.forall_linearCombination_cocyclesOf_iff_mem_map_explicitCoeff1`, a
-class `x ∈ H¹(G, N)` lies in the image `L(N)` of `L` if and only if `λ_f(x) = 0` for every
-relation `f` that holds on `Z_L`, where `λ_f(x) = ∑_g f(g) • z(g)` for any cocycle `z` of `x`
-(`TauCeti.ContCohomology.H1.relationValue`, made well defined by
-`TauCeti.ContCohomology.H1.linearCombination_d0_eq_zero`). -/
+/-- *The image of {lean}`L` is the common kernel of the relation values.* Under the hypotheses of
+{name}`TauCeti.ContCohomology.H1.forall_linearCombination_cocyclesOf_iff_mem_map_explicitCoeff1`, a
+class $`x \in H^1(G, N)` lies in the image $`L(N)` of {lean}`L` if and only if $`\lambda_f(x) = 0`
+for every relation $`f` that holds on $`Z_L`, where $`\lambda_f(x) = \sum_g f(g) \cdot z(g)` for any
+cocycle $`z` of {lean}`x` ({name}`TauCeti.ContCohomology.H1.relationValue`, made well defined by
+{name}`TauCeti.ContCohomology.H1.linearCombination_d0_eq_zero`). -/
 theorem H1.mem_map_explicitCoeff1_iff_forall_relationValue_eq_zero (x : H1 G N) :
     x ∈ L.toAddSubgroup.map (explicitCoeff1 G X q hqc) ↔ ∀ f : G →₀ Module.End O X,
       ∀ hf : ∀ c ∈ H1.cocyclesOf L, Finsupp.linearCombination (Module.End O X) c f = 0,

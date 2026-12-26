@@ -10,76 +10,85 @@ public import TauCeti.RepresentationTheory.Continuous.TopRep.HomologicalComplex
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.DegreeZero
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Functoriality
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.Comparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous cohomology computed from a contracted complex
 
-Let `J` be a complex of topological `G`-representations with a contraction
-`c : TopRep.ResolutionContraction X J` onto `X`, whose maps need not be equivariant. The comparison
-`c.comparison : J ⟶ TopRep.resolution' X` induces a map on the cohomology of invariants
+Let $`J` be a complex of topological $`G`-representations with a contraction $`c` :
+{name}`TopRep.ResolutionContraction` $`X` $`J` onto $`X`, whose maps need not be equivariant. The
+comparison {name}`TopRep.ResolutionContraction.comparison` $`c : J \longrightarrow`
+{name}`TopRep.resolution'` $`X` induces a map on the cohomology of invariants
 
-```text
+```
 c.cohomologyMap n : Hⁿ(Jᴳ) ⟶ Hⁿ(G, X),
 ```
 
-and every `G`-invariant cocycle `z` of `J` has a class `c.cohomologyClass z` in Mathlib's
-continuous cohomology: the class of the homogeneous cocycle into which the comparison carries `z`,
-which is also the image of the class of `z` under `c.cohomologyMap`
-(`TopRep.ResolutionContraction.cohomologyMap_homologyπ`). This is how a cocycle on a complex built
-from other resolutions, such as the diagonal tensor of a cocycle on the tensor-induced resolution
-of an open subgroup in Evens' multiplicative transfer, is read as a continuous cohomology class.
+and every $`G`-invariant cocycle $`z` of $`J` has a class
+{forward}`TopRep.ResolutionContraction.cohomologyClass` of $`c` and $`z` in Mathlib's continuous
+cohomology: the class of the homogeneous cocycle into which the comparison carries $`z`, which is
+also the image of the class of $`z` under {forward}`TopRep.ResolutionContraction.cohomologyMap` of
+$`c` ({forward}`TopRep.ResolutionContraction.cohomologyMap_homologyπ`). This is how a cocycle on a
+complex built from other resolutions, such as the diagonal tensor of a cocycle on the tensor-induced
+resolution of an open subgroup in Evens' multiplicative transfer, is read as a continuous cohomology
+class.
 
 Over a locally compact group the comparison is unique up to homotopy, which makes these maps
 canonical:
 
 * they do not depend on the contraction, only on its augmentation
-  (`TopRep.ResolutionContraction.cohomologyMap_eq_of_ι_eq`);
-* more generally, two maps of degree `n` from `J` into the coinduced resolution of any `Z`,
+  ({forward}`TopRep.ResolutionContraction.cohomologyMap_eq_of_ι_eq`);
+* more generally, two maps of degree $`n` from $`J` into the coinduced resolution of any $`Z`,
   commuting with the differentials and agreeing on the augmentation, give an invariant cocycle the
-  same class (`TopRep.ResolutionContraction.cochainClass_eq_of_ι_comp_eq`); such maps carry
-  invariant cocycles to homogeneous cocycles (`TopRep.d_mapInvariants_apply_of_comm`);
+  same class ({forward}`TopRep.ResolutionContraction.cochainClass_eq_of_ι_comp_eq`); such maps carry
+  invariant cocycles to homogeneous cocycles ({forward}`TopRep.d_mapInvariants_apply_of_comm`);
 * they are natural in chain maps of contracted complexes lying over a coefficient morphism
-  (`TopRep.ResolutionContraction.cohomologyMap_comp_coeffMap`); in particular a chain map over
-  the identity of `X` preserves classes (`TopRep.ResolutionContraction.cohomologyClass_map`);
-* for the coinduced resolution contracted by evaluation at `1`, they are the identity and the
-  ordinary class map (`TopRep.cohomologyMap_resolutionContraction`,
-  `TopRep.cohomologyClass_resolutionContraction`).
+  ({forward}`TopRep.ResolutionContraction.cohomologyMap_comp_coeffMap`); in particular a chain map
+  over the identity of $`X` preserves classes
+  ({forward}`TopRep.ResolutionContraction.cohomologyClass_map`);
+* for the coinduced resolution contracted by evaluation at $`1`, they are the identity and the
+  ordinary class map ({forward}`TopRep.cohomologyMap_resolutionContraction`,
+  {forward}`TopRep.cohomologyClass_resolutionContraction`).
 
 Already without local compactness, the class is linear in the cocycle and cohomologous invariant
-cocycles have the same class (`TopRep.ResolutionContraction.cohomologyClass_eq_of_sub_eq_d`). In
-degree zero a cocycle is the augmentation of its retraction, so its class is the degree-zero class
-of that invariant vector (`TopRep.ResolutionContraction.cohomologyClass_eq_degreeZeroClass`).
+cocycles have the same class
+({forward}`TopRep.ResolutionContraction.cohomologyClass_eq_of_sub_eq_d`). In degree zero a cocycle
+is the augmentation of its retraction, so its class is the degree-zero class of that invariant
+vector ({forward}`TopRep.ResolutionContraction.cohomologyClass_eq_degreeZeroClass`).
 
 ## Main definitions
 
-* `TopRep.ResolutionContraction.cohomologyMap`: the map `Hⁿ(Jᴳ) ⟶ Hⁿ(G, X)` induced by the
-  comparison.
-* `TopRep.ResolutionContraction.cohomologyClass`: the class in `Hⁿ(G, X)` of an invariant cocycle
-  of `J`.
+* {forward}`TopRep.ResolutionContraction.cohomologyMap`: the map
+  $`H^n(J^G) \longrightarrow H^n(G, X)` induced by the comparison.
+* {forward}`TopRep.ResolutionContraction.cohomologyClass`: the class in $`H^n(G, X)` of an invariant
+  cocycle of $`J`.
 
 ## Main results
 
-* `TopRep.ResolutionContraction.cohomologyMap_homologyπ`: the class of an invariant cocycle is the
-  image of its class in `Hⁿ(Jᴳ)`.
-* `TopRep.ResolutionContraction.cohomologyClass_eq_of_sub_eq_d`: cohomologous invariant cocycles
-  have the same class.
-* `TopRep.ResolutionContraction.cohomologyClass_eq_degreeZeroClass`: classes in degree zero are
-  degree-zero classes of invariant vectors.
-* `TopRep.ResolutionContraction.cohomologyMap_eq_of_ι_eq` and
-  `TopRep.ResolutionContraction.cohomologyClass_eq_of_ι_eq`: independence of the contraction.
-* `TopRep.ResolutionContraction.cochainClass_eq_of_ι_comp_eq`: maps of degree `n` from a
+* {forward}`TopRep.ResolutionContraction.cohomologyMap_homologyπ`: the class of an invariant cocycle
+  is the image of its class in $`H^n(J^G)`.
+* {forward}`TopRep.ResolutionContraction.cohomologyClass_eq_of_sub_eq_d`: cohomologous invariant
+  cocycles have the same class.
+* {forward}`TopRep.ResolutionContraction.cohomologyClass_eq_degreeZeroClass`: classes in degree zero
+  are degree-zero classes of invariant vectors.
+* {forward}`TopRep.ResolutionContraction.cohomologyMap_eq_of_ι_eq` and
+  {forward}`TopRep.ResolutionContraction.cohomologyClass_eq_of_ι_eq`: independence of the
+  contraction.
+* {forward}`TopRep.ResolutionContraction.cochainClass_eq_of_ι_comp_eq`: maps of degree $`n` from a
   contracted complex into the coinduced resolution, commuting with the differentials and agreeing
   on the augmentation, give invariant cocycles the same class.
-* `TopRep.ResolutionContraction.cohomologyMap_comp_coeffMap`,
-  `TopRep.ResolutionContraction.homologyMap_comp_cohomologyMap`,
-  `TopRep.ResolutionContraction.coeffMap_cohomologyClass` and
-  `TopRep.ResolutionContraction.cohomologyClass_map`: naturality in the contracted complex and in
-  the coefficients.
+* {forward}`TopRep.ResolutionContraction.cohomologyMap_comp_coeffMap`,
+  {forward}`TopRep.ResolutionContraction.homologyMap_comp_cohomologyMap`,
+  {forward}`TopRep.ResolutionContraction.coeffMap_cohomologyClass` and
+  {forward}`TopRep.ResolutionContraction.cohomologyClass_map`: naturality in the contracted complex
+  and in the coefficients.
 
 ## References
 
-* C. A. Weibel, *An Introduction to Homological Algebra*, Comparison Theorem 2.3.7.
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*, Trans. Amer. Math.
+* C. A. Weibel, _An Introduction to Homological Algebra_, Comparison Theorem 2.3.7.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_, Trans. Amer. Math.
   Soc. 108 (1963), §§2–5.
 -/
 
@@ -98,15 +107,15 @@ section Shift
 
 variable {Z : TopRep.{max v w} k G} {J : CochainComplex (TopRep.{max v w} k G) ℕ}
 
-/-- The coinduced resolution of `Z` with its degrees lowered by `n`: its degree-`p` term is the
-degree-`(p + n)` term `C(G, Cᵖ⁺ⁿ)` of `TopRep.resolution' Z`. -/
+/-- The coinduced resolution of {lean}`Z` with its degrees lowered by {lean}`n`: its degree-$`p`
+term is the degree-$`(p + n)` term $`C(G, C^{p+n})` of {lean}`TopRep.resolution' Z`. -/
 private noncomputable abbrev shiftedResolution (Z : TopRep.{max v w} k G) (n : ℕ) :
     CochainComplex (TopRep.{max v w} k G) ℕ :=
   CochainComplex.of (fun p ↦ coind₁ (resolutionX Z (p + n)))
     (fun p ↦ (resolution' Z).d (p + n) (p + 1 + n))
     (fun _ ↦ (resolution' Z).d_comp_d _ _ _)
 
-/-- A family of maps of degree `n` commuting with the differentials, as a chain map into the
+/-- A family of maps of degree {lean}`n` commuting with the differentials, as a chain map into the
 shifted resolution. -/
 private noncomputable def shiftedHom {n : ℕ} (φ : ∀ p, J.X p ⟶ (resolution' Z).X (p + n))
     (hφ : ∀ p, φ p ≫ (resolution' Z).d (p + n) (p + 1 + n) = J.d p (p + 1) ≫ φ (p + 1)) :
@@ -116,9 +125,9 @@ private noncomputable def shiftedHom {n : ℕ} (φ : ∀ p, J.X p ⟶ (resolutio
     obtain rfl : i + 1 = j := hij
     simpa only [shiftedResolution, CochainComplex.of_d] using hφ i
 
-/-- A family of maps `Jᵖ ⟶ C^{p + n}` into the coinduced resolution of `Z`, raising degrees by
-`n` and commuting with the differentials, carries an invariant cocycle of `J` to a homogeneous
-cocycle of `Z`. -/
+/-- A family of maps $`J^p \longrightarrow C^{p + n}` into the coinduced resolution of {lean}`Z`,
+raising degrees by {lean}`n` and commuting with the differentials, carries an invariant cocycle of
+{lean}`J` to a homogeneous cocycle of {lean}`Z`. -/
 theorem d_mapInvariants_apply_of_comm {n : ℕ} (φ : ∀ p, J.X p ⟶ (resolution' Z).X (p + n))
     (hφ : ∀ p, φ p ≫ (resolution' Z).d (p + n) (p + 1 + n) = J.d p (p + 1) ≫ φ (p + 1))
     {p : ℕ} (a : (J.X p).ρ.invariants) (ha : (J.d p (p + 1)).hom (a : (J.X p).V) = 0) :
@@ -138,22 +147,23 @@ namespace ResolutionContraction
 variable {X : TopRep.{max v w} k G} {J : CochainComplex (TopRep.{max v w} k G) ℕ}
   (c : ResolutionContraction X J)
 
-/-- The **map `Hⁿ(Jᴳ) ⟶ Hⁿ(G, X)` of a contracted complex**: the map induced by the comparison
-`c.comparison : J ⟶ TopRep.resolution' X` on the cohomology of invariants. -/
+/-- The *map $`H^n(J^G) \longrightarrow H^n(G, X)` of a contracted complex*: the map induced by the
+comparison {lean}`c.comparison : J ⟶ TopRep.resolution' X` on the cohomology of invariants. -/
 noncomputable def cohomologyMap (n : ℕ) :
     (((invariantsFunctor k G).mapHomologicalComplex _).obj J).homology n ⟶
       continuousCohomology n X :=
   HomologicalComplex.homologyMap
     (((invariantsFunctor k G).mapHomologicalComplex _).map c.comparison) n
 
-/-- The defining equation of `cohomologyMap`: it is the map on the cohomology of invariants
+/-- The defining equation of {name}`cohomologyMap`: it is the map on the cohomology of invariants
 induced by the comparison. -/
 theorem cohomologyMap_def (n : ℕ) :
     c.cohomologyMap n = HomologicalComplex.homologyMap
       (((invariantsFunctor k G).mapHomologicalComplex _).map c.comparison) n :=
   (rfl)
 
-/-- The comparison carries an invariant cocycle of `J` to a homogeneous cocycle of `X`. -/
+/-- The comparison carries an invariant cocycle of {lean}`J` to a homogeneous cocycle of {lean}`X`.
+-/
 theorem d_mapInvariants_comparison_f {n : ℕ} (z : (J.X n).ρ.invariants)
     (hz : (J.d n (n + 1)).hom (z : (J.X n).V) = 0) :
     ((homogeneousCochains X).d n (n + 1)).hom ((c.comparison.f n).hom.mapInvariants z) = 0 := by
@@ -161,13 +171,13 @@ theorem d_mapInvariants_comparison_f {n : ℕ} (z : (J.X n).ρ.invariants)
   rw [homogeneousCochains.d_apply, ContIntertwiningMap.mapInvariants_apply, d_comparison_f_apply,
     hz, map_zero, ZeroMemClass.coe_zero]
 
-/-- The **class in `Hⁿ(G, X)` of an invariant cocycle** `z` of the contracted complex `J`: the
-class of the homogeneous cocycle into which the comparison carries `z`. -/
+/-- The *class in $`H^n(G, X)` of an invariant cocycle* {lean}`z` of the contracted complex
+{lean}`J`: the class of the homogeneous cocycle into which the comparison carries {lean}`z`. -/
 noncomputable def cohomologyClass {n : ℕ} (z : (J.X n).ρ.invariants)
     (hz : (J.d n (n + 1)).hom (z : (J.X n).V) = 0) : continuousCohomology n X :=
   X.cochainClass n ((c.comparison.f n).hom.mapInvariants z) (c.d_mapInvariants_comparison_f z hz)
 
-/-- The defining equation of `cohomologyClass`. -/
+/-- The defining equation of {name}`cohomologyClass`. -/
 theorem cohomologyClass_def {n : ℕ} (z : (J.X n).ρ.invariants)
     (hz : (J.d n (n + 1)).hom (z : (J.X n).V) = 0) :
     c.cohomologyClass z hz =
@@ -175,8 +185,8 @@ theorem cohomologyClass_def {n : ℕ} (z : (J.X n).ρ.invariants)
         (c.d_mapInvariants_comparison_f z hz) :=
   (rfl)
 
-/-- **The class of an invariant cocycle is its image under the cohomology map**: `cohomologyMap`
-sends the class of `z` in `Hⁿ(Jᴳ)` to `c.cohomologyClass z`. -/
+/-- *The class of an invariant cocycle is its image under the cohomology map*: {name}`cohomologyMap`
+sends the class of {lean}`z` in $`H^n(J^G)` to {lean}`c.cohomologyClass z`. -/
 @[simp]
 theorem cohomologyMap_homologyπ {n : ℕ} (z : (J.X n).ρ.invariants)
     (hz : (J.d n (n + 1)).hom (z : (J.X n).V) = 0) :
@@ -217,8 +227,9 @@ theorem cohomologyClass_smul {n : ℕ} (r : k) (z : (J.X n).ρ.invariants)
   congr 1
   simp only [map_smul]
 
-/-- **Cohomologous invariant cocycles have the same class**: if `z - z'` is the differential of
-an invariant element of `J`, then `z` and `z'` have the same class in `Hⁿ⁺¹(G, X)`. -/
+/-- *Cohomologous invariant cocycles have the same class*: if $`z - z'` is the differential of an
+invariant element of {lean}`J`, then {lean}`z` and {lean}`z'` have the same class in
+$`H^{n+1}(G, X)`. -/
 theorem cohomologyClass_eq_of_sub_eq_d {n : ℕ} (z z' : (J.X (n + 1)).ρ.invariants)
     (hz : (J.d (n + 1) (n + 2)).hom (z : (J.X (n + 1)).V) = 0)
     (hz' : (J.d (n + 1) (n + 2)).hom (z' : (J.X (n + 1)).V) = 0) (y : (J.X n).ρ.invariants)
@@ -230,9 +241,9 @@ theorem cohomologyClass_eq_of_sub_eq_d {n : ℕ} (z z' : (J.X (n + 1)).ρ.invari
     Submodule.coe_sub, ContIntertwiningMap.mapInvariants_apply,
     ContIntertwiningMap.mapInvariants_apply, ← map_sub, hy]
 
-/-- **The class of an invariant degree-zero cocycle is the degree-zero class of its retraction.**
-In degree zero a cocycle `z` of the contracted complex is `ι (proj z)`, so its class in
-`H⁰(G, X) = X^G` is the invariant vector `proj z`. -/
+/-- *The class of an invariant degree-zero cocycle is the degree-zero class of its retraction.* In
+degree zero a cocycle {lean}`z` of the contracted complex is $`\iota(\operatorname{proj}(z))`, so
+its class in $`H^0(G, X) = X^G` is the invariant vector $`\operatorname{proj}(z)`. -/
 theorem cohomologyClass_eq_degreeZeroClass (z : (J.X 0).ρ.invariants)
     (hz : (J.d 0 (0 + 1)).hom (z : (J.X 0).V) = 0) :
     c.cohomologyClass z hz = TauCeti.ContinuousCohomology.degreeZeroClass X (c.proj z)
@@ -246,7 +257,7 @@ section Homotopy
 
 variable [LocallyCompactSpace G]
 
-/-- **Independence of the contraction.** Two contractions of `J` onto `X` with the same
+/-- *Independence of the contraction.* Two contractions of {lean}`J` onto {lean}`X` with the same
 augmentation induce the same map on cohomology. -/
 theorem cohomologyMap_eq_of_ι_eq (c' : ResolutionContraction X J) (h : c.ι = c'.ι) (n : ℕ) :
     c.cohomologyMap n = c'.cohomologyMap n := by
@@ -254,9 +265,11 @@ theorem cohomologyMap_eq_of_ι_eq (c' : ResolutionContraction X J) (h : c.ι = c
   exact (c.homologyMap_eq_homologyMap_comparison c'.comparison
     (by rw [h, ι_comp_comparison_f_zero]) n).symm
 
-/-- **Naturality of the cohomology map.** For contractions `c` of `J` onto `X` and `c'` of `J'`
-onto `Y`, a coefficient morphism `g : X ⟶ Y` and a chain map `f : J ⟶ J'` lying over it give a
-commutative square: `Hⁿ(Jᴳ) ⟶ Hⁿ(G, X) ⟶ Hⁿ(G, Y)` equals `Hⁿ(Jᴳ) ⟶ Hⁿ(J'ᴳ) ⟶ Hⁿ(G, Y)`. -/
+/-- *Naturality of the cohomology map.* For contractions {lean}`c` of {lean}`J` onto {lean}`X` and
+{lean}`c'` of {lean}`J'` onto {lean}`Y`, a coefficient morphism $`g : X \longrightarrow Y` and a
+chain map $`f : J \longrightarrow J'` lying over it give a commutative square:
+$`H^n(J^G) \longrightarrow H^n(G, X) \longrightarrow H^n(G, Y)` equals
+$`H^n(J^G) \longrightarrow H^n({J'}^G) \longrightarrow H^n(G, Y)`. -/
 @[reassoc]
 theorem cohomologyMap_comp_coeffMap {Y : TopRep.{max v w} k G}
     {J' : CochainComplex (TopRep.{max v w} k G) ℕ} (c' : ResolutionContraction Y J') (g : X ⟶ Y)
@@ -276,9 +289,9 @@ theorem cohomologyMap_comp_coeffMap {Y : TopRep.{max v w} k G}
   -- commutation of coefficient maps with the resolution differentials in degree zero.
   exact (ContinuousCohomology.resolutionMap_comp_d g 0).symm
 
-/-- **Naturality of the cohomology map in the complex.** A chain map `f : J ⟶ J'` of complexes
-contracted onto the same `X`, lying over the identity of `X`, commutes with the cohomology
-maps. -/
+/-- *Naturality of the cohomology map in the complex.* A chain map $`f : J \longrightarrow J'` of
+complexes contracted onto the same {lean}`X`, lying over the identity of {lean}`X`, commutes with
+the cohomology maps. -/
 @[reassoc]
 theorem homologyMap_comp_cohomologyMap {J' : CochainComplex (TopRep.{max v w} k G) ℕ}
     (c' : ResolutionContraction X J') (f : J ⟶ J') (hf : c.ι ≫ f.f 0 = c'.ι) (n : ℕ) :
@@ -290,17 +303,18 @@ theorem homologyMap_comp_cohomologyMap {J' : CochainComplex (TopRep.{max v w} k 
   exact c.homologyMap_eq_homologyMap_comparison _ (by
     rw [HomologicalComplex.comp_f, reassoc_of% hf, ι_comp_comparison_f_zero]) n
 
-/-- **Classes are independent of the contraction.** Two contractions of `J` onto `X` with the
-same augmentation give every invariant cocycle the same class. -/
+/-- *Classes are independent of the contraction.* Two contractions of {lean}`J` onto {lean}`X` with
+the same augmentation give every invariant cocycle the same class. -/
 theorem cohomologyClass_eq_of_ι_eq (c' : ResolutionContraction X J) (h : c.ι = c'.ι) {n : ℕ}
     (z : (J.X n).ρ.invariants) (hz : (J.d n (n + 1)).hom (z : (J.X n).V) = 0) :
     c.cohomologyClass z hz = c'.cohomologyClass z hz := by
   rw [← c.cohomologyMap_homologyπ z hz, ← c'.cohomologyMap_homologyπ z hz,
     c.cohomologyMap_eq_of_ι_eq c' h]
 
-/-- **A chain map over the identity preserves classes.** If `f : J ⟶ J'` lies over the identity
-of `X` for contractions `c` of `J` and `c'` of `J'`, then an invariant cocycle `z` of `J` and its
-image `f z` have the same class in `Hⁿ(G, X)`. -/
+/-- *A chain map over the identity preserves classes.* If $`f : J \longrightarrow J'` lies over the
+identity of {lean}`X` for contractions {lean}`c` of {lean}`J` and {lean}`c'` of {lean}`J'`, then an
+invariant cocycle {lean}`z` of {lean}`J` and its image $`f(z)` have the same class in $`H^n(G, X)`.
+-/
 theorem cohomologyClass_map {J' : CochainComplex (TopRep.{max v w} k G) ℕ}
     (c' : ResolutionContraction X J') (f : J ⟶ J') (hf : c.ι ≫ f.f 0 = c'.ι) {n : ℕ}
     (z : (J.X n).ρ.invariants) (hz : (J.d n (n + 1)).hom (z : (J.X n).V) = 0) :
@@ -311,9 +325,9 @@ theorem cohomologyClass_map {J' : CochainComplex (TopRep.{max v w} k G) ℕ}
     ConcreteCategory.comp_apply, HomologicalComplex.homologyMap_homologyπ_cyclesMkOfEq]
   simp only [Functor.mapHomologicalComplex_map_f, invariantsFunctor_map_hom (f.f n)]
 
-/-- **Naturality of classes in the coefficients.** For a chain map `f : J ⟶ J'` lying over a
-coefficient morphism `g : X ⟶ Y`, the coefficient map of `g` carries the class of an invariant
-cocycle `z` of `J` to the class of `f z`. -/
+/-- *Naturality of classes in the coefficients.* For a chain map $`f : J \longrightarrow J'` lying
+over a coefficient morphism $`g : X \longrightarrow Y`, the coefficient map of {lean}`g` carries the
+class of an invariant cocycle {lean}`z` of {lean}`J` to the class of $`f(z)`. -/
 theorem coeffMap_cohomologyClass {Y : TopRep.{max v w} k G}
     {J' : CochainComplex (TopRep.{max v w} k G) ℕ} (c' : ResolutionContraction Y J') (g : X ⟶ Y)
     (f : J ⟶ J') (hf : c.ι ≫ f.f 0 = g ≫ c'.ι) {n : ℕ} (z : (J.X n).ρ.invariants)
@@ -326,10 +340,11 @@ theorem coeffMap_cohomologyClass {Y : TopRep.{max v w} k G}
     HomologicalComplex.homologyMap_homologyπ_cyclesMkOfEq]
   simp only [Functor.mapHomologicalComplex_map_f, invariantsFunctor_map_hom (f.f n)]
 
-/-- **Uniqueness of comparisons of degree `n`.** Let `φ` and `ψ` be families of equivariant maps
-`Jᵖ ⟶ C^{p + n}` into the coinduced resolution of `Z`, raising degrees by `n` and commuting with
-the differentials, that agree on the augmentation of a contraction `c` of `J`. Then they carry an
-invariant cocycle of `J` to cohomologous homogeneous cocycles of `Z`. -/
+/-- *Uniqueness of comparisons of degree {lean}`n`.* Let {lean}`φ` and {lean}`ψ` be families of
+equivariant maps $`J^p \longrightarrow C^{p + n}` into the coinduced resolution of {lean}`Z`,
+raising degrees by {lean}`n` and commuting with the differentials, that agree on the augmentation of
+a contraction {lean}`c` of {lean}`J`. Then they carry an invariant cocycle of {lean}`J` to
+cohomologous homogeneous cocycles of {lean}`Z`. -/
 theorem cochainClass_eq_of_ι_comp_eq {Z : TopRep.{max v w} k G} {n : ℕ}
     (φ ψ : ∀ p, J.X p ⟶ (resolution' Z).X (p + n))
     (hφ : ∀ p, φ p ≫ (resolution' Z).d (p + n) (p + 1 + n) = J.d p (p + 1) ≫ φ (p + 1))
@@ -375,15 +390,15 @@ section ResolutionContraction
 
 variable [LocallyCompactSpace G] (X : TopRep.{max v w} k G)
 
-/-- For the coinduced resolution contracted by evaluation at `1`, the cohomology map is the
-identity of `Hⁿ(G, X)`. -/
+/-- For the coinduced resolution contracted by evaluation at $`1`, the cohomology map is the
+identity of $`H^n(G, X)`. -/
 @[simp]
 theorem cohomologyMap_resolutionContraction (n : ℕ) :
     (resolutionContraction X).cohomologyMap n = 𝟙 (continuousCohomology n X) := by
   rw [ResolutionContraction.cohomologyMap_def, comparison_resolutionContraction,
     CategoryTheory.Functor.map_id, HomologicalComplex.homologyMap_id]
 
-/-- For the coinduced resolution contracted by evaluation at `1`, the class of an invariant
+/-- For the coinduced resolution contracted by evaluation at $`1`, the class of an invariant
 cocycle is its class in continuous cohomology. -/
 @[simp]
 theorem cohomologyClass_resolutionContraction {n : ℕ}

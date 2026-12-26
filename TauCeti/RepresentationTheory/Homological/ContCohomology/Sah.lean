@@ -7,54 +7,61 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologyComparison
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Sah
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The scalar trick: restriction to a subgroup is injective on `H¹`
+# The scalar trick: restriction to a subgroup is injective on $`H^1`
 
-Let `G` be a topological group acting continuously on a topological abelian group `M`, and let
-`z : G` act on `M` by a map commuting with the action of `G` and with `m ↦ z • m - m` bijective, for
-instance by a scalar `r` of a coefficient ring with `r - 1` a unit. If `L` is a subgroup of `G`
-modulo which `z` is central, in the sense that `g * z ∈ z * g * L` for every `g : G`, then
-restriction `H¹(G, M) → H¹(L, M)` is injective. For `L = ⊥`, that is for `z` central in `G`, this is
-Sah's lemma `H¹(G, M) = 0`.
+Let $`G` be a topological group acting continuously on a topological abelian group $`M`, and let
+$`z : G` act on $`M` by a map commuting with the action of $`G` and with $`m \mapsto z \cdot m - m`
+bijective, for instance by a scalar $`r` of a coefficient ring with $`r - 1` a unit. If $`L` is a
+subgroup of $`G` modulo which $`z` is central, in the sense that $`g \cdot z \in z \cdot g \cdot L`
+for every $`g : G`, then restriction $`H^1(G, M) \to H^1(L, M)` is injective. For $`L = \bot`, that
+is for $`z` central in $`G`, this is Sah's lemma $`H^1(G, M) = 0`.
 
 The proof is the cocycle computation of
-`TauCeti/RepresentationTheory/Homological/GroupCohomology/Sah.lean`: if the restriction of a
-continuous cocycle `c` to `L` is the coboundary of `m`, then `c - d⁰ m` vanishes on `L`, in
-particular at every `(z * g)⁻¹ * (g * z)`, so it is a coboundary
-(`groupCohomology.IsCocycle₁.isCoboundary₁_of_bijective`), and hence so is `c`. Neither normality
-nor openness of `L` is needed, and no inflation from `G ⧸ L` is used.
+{module}`TauCeti.RepresentationTheory.Homological.GroupCohomology.Sah`: if the restriction of a
+continuous cocycle $`c` to $`L` is the coboundary of $`m`, then $`c - d^0 m` vanishes on $`L`, in
+particular at every $`(z \cdot g)^{-1} \cdot (g \cdot z)`, so it is a coboundary
+({name}`groupCohomology.IsCocycle₁.isCoboundary₁_of_bijective`), and hence so is $`c`. Neither
+normality nor openness of $`L` is needed, and no inflation from $`G / L` is used.
 
-The motivating case is an absolute Galois group `G` of a CM field, an open subgroup `L` modulo
-which an element `z` is central, and coefficients on which `z` acts by a scalar `[ϑ]` or
-`[ϑ]⁻¹` of a group ring, with `[ϑ]^{±1} - 1` a unit; the theorems below are stated for an
-arbitrary continuous module.
+The motivating case is an absolute Galois group $`G` of a CM field, an open subgroup $`L` modulo
+which an element $`z` is central, and coefficients on which $`z` acts by a scalar $`[\vartheta]` or
+$`[\vartheta]^{-1}` of a group ring, with $`[\vartheta]^{\pm1} - 1` a unit; the theorems below are
+stated for an arbitrary continuous module.
 
 ## Main statements
 
-* `TauCeti.ContCohomology.explicitRes1_injective_of_bijective`: restriction to `L` is injective
-  on explicit `H¹` when `z` is central modulo `L`, its action commutes with `G`, and
-  `m ↦ z • m - m` is bijective.
-* `TauCeti.ContCohomology.explicitRes1_injective_of_smul_eq`: the same when `z` acts by a scalar
-  `r` with `r - 1` a unit.
-* `TauCeti.ContCohomology.subsingleton_H1_of_commute`: Sah's lemma, `H¹(G, M) = 0` for central
-  `z` with `m ↦ z • m - m` bijective.
-* `TauCeti.ContinuousCohomology.res_injective_of_bijective` and `res_injective_of_smul_eq`: the
-  same injectivity for Mathlib's canonical `continuousCohomology 1` of a discrete module, through
-  `TauCeti.ContCohomology.explicitH1AddEquivContinuousCohomology_res`.
+* {forward}`TauCeti.ContCohomology.explicitRes1_injective_of_bijective`: restriction to $`L` is
+  injective on explicit $`H^1` when $`z` is central modulo $`L`, its action commutes with $`G`, and
+  $`m \mapsto z \cdot m - m` is bijective.
+* {forward}`TauCeti.ContCohomology.explicitRes1_injective_of_smul_eq`: the same when $`z` acts by a
+  scalar $`r` with $`r - 1` a unit.
+* {forward}`TauCeti.ContCohomology.subsingleton_H1_of_commute`: Sah's lemma, $`H^1(G, M) = 0` for
+  central $`z` with $`m \mapsto z \cdot m - m` bijective.
+* {forward}`TauCeti.ContinuousCohomology.res_injective_of_bijective` and
+  {forward (full := TauCeti.ContinuousCohomology.res_injective_of_smul_eq)}`res_injective_of_smul_eq`:
+  the same injectivity for Mathlib's canonical $`\operatorname{continuousCohomology}(1)` of a
+  discrete module, through
+  {name}`TauCeti.ContCohomology.explicitH1AddEquivContinuousCohomology_res`.
 
 ## Provenance
 
 The cocycle argument is adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0,
-Copyright 2026 Anthropic, PBC), file `src/New/Congruences/Selmer/SelmerData.lean`, declarations
-`New.Selmer.SelmerDatum.cocycle_commutator_γ` and
-`New.Selmer.SelmerDatum.cocycle_eq_zero_of_sahGroup`, where classes of a matrix representation are
+Copyright 2026 Anthropic, PBC), file
+[src/New/Congruences/Selmer/SelmerData.lean](https://github.com/lsernau/grh-lean/blob/main/src/New/Congruences/Selmer/SelmerData.lean),
+declarations the source's lemma on the cocycle evaluated at commutators with γ (in the namespace
+New.Selmer.SelmerDatum) and the source's lemma that the cocycle vanishes when it vanishes on the Sah
+group (in the namespace New.Selmer.SelmerDatum), where classes of a matrix representation are
 detected on the subgroup generated by the commutators with an element acting by a scalar.
 
 ## References
 
-* C.-H. Sah, *Automorphisms of finite groups*, J. Algebra 10 (1968), 47–68.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.6.7): the
+* C.-H. Sah, _Automorphisms of finite groups_, J. Algebra 10 (1968), 47–68.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.6.7): the
   inflation-restriction sequence, which is the usual route to the statement and is bypassed here.
 -/
 
@@ -68,9 +75,10 @@ variable {G : Type*} [Group G] [TopologicalSpace G]
   {M : Type*} [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
   [DistribMulAction G M] [ContinuousSMul G M]
 
-/-- **The scalar trick.** Let `z : G` act on `M` by a map commuting with the action of `G`, with
-`m ↦ z • m - m` bijective, and let `L` be a subgroup modulo which `z` is central:
-`(z * g)⁻¹ * (g * z) ∈ L` for every `g`. Then restriction `H¹(G, M) → H¹(L, M)` is injective. -/
+/-- *The scalar trick.* Let $`z : G` act on {lean}`M` by a map commuting with the action of
+{lean}`G`, with $`m \mapsto z \cdot m - m` bijective, and let {lean}`L` be a subgroup modulo which
+{lean}`z` is central: $`(z \cdot g)^{-1} \cdot (g \cdot z) \in L` for every $`g`. Then restriction
+$`H^1(G, M) \to H^1(L, M)` is injective. -/
 theorem explicitRes1_injective_of_bijective (L : Subgroup G) {z : G}
     (hzL : ∀ g, (z * g)⁻¹ * (g * z) ∈ L) (hz : ∀ (g : G) (m : M), z • g • m = g • z • m)
     (hbij : Function.Bijective fun m : M => z • m - m) :
@@ -96,9 +104,9 @@ theorem explicitRes1_injective_of_bijective (L : Subgroup G) {z : G}
     simp only [hc', AddSubgroup.coe_sub, Pi.sub_apply, d0_apply] at h
     rw [smul_add, add_sub_add_comm, h, sub_add_cancel]
 
-/-- **The scalar trick for a scalar.** If `z` acts on `M` by a scalar `r` of a ring acting
-compatibly with `G`, with `r - 1` a unit, and `z` is central modulo `L`, then restriction
-`H¹(G, M) → H¹(L, M)` is injective. -/
+/-- *The scalar trick for a scalar.* If {lean}`z` acts on {lean}`M` by a scalar {lean}`r` of a ring
+acting compatibly with {lean}`G`, with $`r - 1` a unit, and {lean}`z` is central modulo {lean}`L`,
+then restriction $`H^1(G, M) \to H^1(L, M)` is injective. -/
 theorem explicitRes1_injective_of_smul_eq {R : Type*} [Ring R] [Module R M] [SMulCommClass G R M]
     (L : Subgroup G) {z : G} (hzL : ∀ g, (z * g)⁻¹ * (g * z) ∈ L) {r : R}
     (hzr : ∀ m : M, z • m = r • m) (hr : IsUnit (r - 1)) :
@@ -106,8 +114,8 @@ theorem explicitRes1_injective_of_smul_eq {R : Type*} [Ring R] [Module R M] [SMu
   explicitRes1_injective_of_bijective L hzL (smul_comm_of_smul_eq hzr)
     (bijective_smul_sub_of_smul_eq hzr hr)
 
-/-- **Sah's lemma in degree one.** If `z` is central in `G` and `m ↦ z • m - m` is bijective, then
-`H¹(G, M) = 0`. -/
+/-- *Sah's lemma in degree one.* If {lean}`z` is central in {lean}`G` and $`m \mapsto z \cdot m - m`
+is bijective, then $`H^1(G, M) = 0`. -/
 theorem subsingleton_H1_of_commute {z : G} (hzG : ∀ g, Commute z g)
     (hbij : Function.Bijective fun m : M => z • m - m) :
     Subsingleton (H1 G M) := by
@@ -129,10 +137,10 @@ variable {G M : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M]
   [DistribMulAction G M] [ContinuousSMul G M]
 
-/-- **The scalar trick, canonical form.** For a discrete `G`-module `M`, an element `z` acting by
-a map commuting with `G` with `m ↦ z • m - m` bijective, and a subgroup `L` modulo which `z` is
-central, restriction `H¹(G, M) → H¹(L, M)` on Mathlib's canonical continuous cohomology is
-injective. -/
+/-- *The scalar trick, canonical form.* For a discrete {lean}`G`-module {lean}`M`, an element
+{lean}`z` acting by a map commuting with {lean}`G` with $`m \mapsto z \cdot m - m` bijective, and a
+subgroup {lean}`L` modulo which {lean}`z` is central, restriction $`H^1(G, M) \to H^1(L, M)` on
+Mathlib's canonical continuous cohomology is injective. -/
 theorem res_injective_of_bijective (L : Subgroup G) {z : G}
     (hzL : ∀ g, (z * g)⁻¹ * (g * z) ∈ L) (hz : ∀ (g : G) (m : M), z • g • m = g • z • m)
     (hbij : Function.Bijective fun m : M => z • m - m) :
@@ -145,9 +153,9 @@ theorem res_injective_of_bijective (L : Subgroup G) {z : G}
   exact congrArg _ (explicitRes1_injective_of_bijective L hzL hz hbij
     ((explicitH1AddEquivContinuousCohomology L M).injective hab))
 
-/-- **The scalar trick for a scalar, canonical form.** For a discrete `G`-module `M` on which `z`
-acts by a scalar `r` with `r - 1` a unit, and a subgroup `L` modulo which `z` is central,
-restriction on Mathlib's canonical `H¹` is injective. -/
+/-- *The scalar trick for a scalar, canonical form.* For a discrete {lean}`G`-module {lean}`M` on
+which {lean}`z` acts by a scalar {lean}`r` with $`r - 1` a unit, and a subgroup {lean}`L` modulo
+which {lean}`z` is central, restriction on Mathlib's canonical $`H^1` is injective. -/
 theorem res_injective_of_smul_eq {R : Type*} [Ring R] [Module R M] [SMulCommClass G R M]
     (L : Subgroup G) {z : G} (hzL : ∀ g, (z * g)⁻¹ * (g * z) ∈ L) {r : R}
     (hzr : ∀ m : M, z • m = r • m) (hr : IsUnit (r - 1)) :

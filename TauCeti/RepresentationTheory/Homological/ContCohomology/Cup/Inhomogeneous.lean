@@ -11,25 +11,28 @@ public import TauCeti.Algebra.DirectSum.Ring
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Product.Basic
 import Mathlib.Data.List.OfFn
 import TauCeti.Topology.ContinuousMap.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cup product on continuous inhomogeneous cochains
 
-For a topological monoid `G` acting continuously by ring endomorphisms on `R`, the cup
-product of continuous cochains of degrees `p` and `q` is given on concatenated tuples by
+For a topological monoid $`G` acting continuously by ring endomorphisms on $`R`, the cup
+product of continuous cochains of degrees $`p` and $`q` is given on concatenated tuples by
 
-`(f ∪ g)(x ++ y) = f(x) * ((x₁ ⋯ xₚ) • g(y))`.
+$`(f \cup g)(x ++ y) = f(x) \cdot ((x_1 \cdots x_p) \cdot g(y))`.
 
-The translating element is the ordered product of the first block. Concatenation multiplies
-these elements in the same order, giving associativity already on cochains. The constant
-one in degree zero is the unit. The resulting `DirectSum.GRing` equips the direct sum of
-the groups of continuous cochains with its cup product ring structure, via
-`TauCeti.DirectSum.gRingOfMul`. In bidegree `(1,1)`, `ContinuousMap.H2pi_inhomogeneousCup`
-identifies the class of the product with `TauCeti.ContCohomology.explicitCup11`.
+The translating element is the ordered product of the first block. Concatenation multiplies these
+elements in the same order, giving associativity already on cochains. The constant one in degree
+zero is the unit. The resulting {name}`DirectSum.GRing` equips the direct sum of the groups of
+continuous cochains with its cup product ring structure, via {name}`TauCeti.DirectSum.gRingOfMul`.
+In bidegree $`(1,1)`, {forward}`ContinuousMap.H2pi_inhomogeneousCup` identifies the class of the
+product with {name}`TauCeti.ContCohomology.explicitCup11`.
 
 The translated cup formula is the inhomogeneous version of the Alexander–Whitney product.
-See Neukirch, Schmidt and Wingberg, *Cohomology of Number Fields*, Ch. I §4, and
-Y. Harpaz and O. Wittenberg, *The Massey vanishing conjecture for number fields*,
+See Neukirch, Schmidt and Wingberg, _Cohomology of Number Fields_, Ch. I §4, and
+Y. Harpaz and O. Wittenberg, _The Massey vanishing conjecture for number fields_,
 Remark 7.1, for its use with nontrivial coefficient actions.
 -/
 
@@ -69,7 +72,7 @@ theorem inhomogeneousCup_append (f : C(Fin p → G, R)) (g : C(Fin q → G, R))
     f.inhomogeneousCup g (Fin.append x y) = f x * ((List.ofFn x).prod • g y) := by
   simp [inhomogeneousCup_apply, Function.comp_def]
 
-/-- In bidegree `(1,1)` the first argument acts on the second cochain value. -/
+/-- In bidegree $`(1,1)` the first argument acts on the second cochain value. -/
 @[simp]
 theorem inhomogeneousCup_one_one_apply (f g : C(Fin 1 → G, R)) (a b : G) :
     f.inhomogeneousCup g ![a, b] = f ![a] * (a • g ![b]) := by
@@ -333,7 +336,7 @@ variable {G R : Type*} [Monoid G] [TopologicalSpace G] [ContinuousMul G]
   (hf : (fun a ↦ f ![a]) ∈ Z1 G R) (hg : (fun b ↦ g ![b]) ∈ Z1 G R)
 
 include hf hg in
-/-- In bidegree `(1,1)` the cup of continuous cocycles is an explicit continuous two-cocycle. -/
+/-- In bidegree $`(1,1)` the cup of continuous cocycles is an explicit continuous two-cocycle. -/
 theorem inhomogeneousCup_mem_Z2 :
     (fun x : G × G ↦ f.inhomogeneousCup g ![x.1, x.2]) ∈ Z2 G R := by
   simpa only [inhomogeneousCup_one_one_apply, AddMonoidHom.mul_apply] using

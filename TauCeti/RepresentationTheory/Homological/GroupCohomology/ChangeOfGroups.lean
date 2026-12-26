@@ -9,60 +9,71 @@ public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoria
 public import TauCeti.Algebra.Homology.LinearYoneda
 public import TauCeti.RepresentationTheory.Homological.ChangeOfGroups
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Resolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of groups for group cohomology computed by resolutions
 
-Let `f : G →* H` be a group homomorphism and `φ : Res(f)(A) ⟶ B` a compatible map of coefficient
-representations. A chain map `α : P ⟶ Res(f)(Q)` from a complex of `G`-representations to the
-restriction of a complex of `H`-representations induces the cochain map
-`MonoidHom.linearYonedaObjMap f φ α : Hom_H(Q, A) ⟶ Hom_G(P, B)`, which sends `g : Q ⟶ A` to
-`φ ∘ g ∘ α`. This cochain map and its composition and homotopy lemmas only need `G` and `H` to be
-monoids.
+Let $`f \colon G \to H` be a group homomorphism and
+$`\varphi : \operatorname{Res}(f)(A) \longrightarrow B` a compatible map of coefficient
+representations. A chain map $`\alpha : P \longrightarrow \operatorname{Res}(f)(Q)` from a complex
+of $`G`-representations to the restriction of a complex of $`H`-representations induces the cochain
+map
+$`\operatorname{linearYonedaObjMap}(f, \varphi, \alpha) : \operatorname{Hom}_H(Q, A) \longrightarrow \operatorname{Hom}_G(P, B)`,
+which sends $`g : Q \longrightarrow A` to $`\varphi \circ g \circ \alpha`. This cochain map and its
+composition and homotopy lemmas only need $`G` and $`H` to be monoids.
 
-When `P` and `Q` are projective resolutions of the trivial representations and `α` lies over the
-identity of `k`, Mathlib's identifications `groupCohomologyIso` of group cohomology with the
-cohomology of `Hom_H(Q, A)` and `Hom_G(P, B)` carry Mathlib's change-of-group map
-`groupCohomology.map f φ n` to the map induced by `linearYonedaObjMap f φ α`
-(`MonoidHom.groupCohomologyIso_inv_naturality`). No hypothesis on `f` is needed. Restriction
-along `f` need not preserve projective representations, so `α` is in general not a map of
-projective resolutions in `Rep k G`; only the exactness of the restricted target is used. This
-computes change-of-group maps with geometric resolutions, such as the singular chains of a
-contractible free `G`-space, without passing through the bar resolution. Specializing to the
-identity homomorphism shows that any augmentation-preserving chain map between two projective
-resolutions of the trivial representation of a fixed group intertwines their `groupCohomologyIso`
-identifications (`Rep.groupCohomologyIso_hom_comp_homologyMap`).
+When $`P` and $`Q` are projective resolutions of the trivial representations and $`\alpha` lies over
+the identity of $`k`, Mathlib's identifications {name}`groupCohomologyIso` of group cohomology with
+the cohomology of $`\operatorname{Hom}_H(Q, A)` and $`\operatorname{Hom}_G(P, B)` carry Mathlib's
+change-of-group map {name}`groupCohomology.map` (for $`f`, $`\varphi` and degree $`n`) to the map
+induced by $`\operatorname{linearYonedaObjMap}(f, \varphi, \alpha)`
+({forward}`MonoidHom.groupCohomologyIso_inv_naturality`). No hypothesis on $`f` is needed.
+Restriction along $`f` need not preserve projective representations, so $`\alpha` is in general not
+a map of projective resolutions in {name}`Rep` of $`k`-linear representations of $`G`; only the
+exactness of the restricted target is used. This computes change-of-group maps with geometric
+resolutions, such as the singular chains of a contractible free $`G`-space, without passing through
+the bar resolution. Specializing to the identity homomorphism shows that any augmentation-preserving
+chain map between two projective resolutions of the trivial representation of a fixed group
+intertwines their {name}`groupCohomologyIso` identifications
+({forward}`Rep.groupCohomologyIso_hom_comp_homologyMap`).
 
-The proof computes `groupCohomologyIso` through comparison maps from the bar resolutions
-(`TauCeti.Rep.groupCohomologyIso_inv_eq_homologyMap`), uses that the two composites from the bar
-resolution of `G` to `Res(f)(Q)` are homotopic (`MonoidHom.barResolutionComparisonHomotopy`), and
-that on the bar resolutions the cochain map is Mathlib's inhomogeneous `groupCohomology.cochainsMap`
-(`MonoidHom.inhomogeneousCochainsIso_hom_linearYonedaObjMap_resChainMap`).
+The proof computes {name}`groupCohomologyIso` through comparison maps from the bar resolutions
+({name}`TauCeti.Rep.groupCohomologyIso_inv_eq_homologyMap`), uses that the two composites from the
+bar resolution of $`G` to $`\operatorname{Res}(f)(Q)` are homotopic
+({name}`MonoidHom.barResolutionComparisonHomotopy`), and that on the bar resolutions the cochain map
+is Mathlib's inhomogeneous {name}`groupCohomology.cochainsMap`
+({forward}`MonoidHom.inhomogeneousCochainsIso_hom_linearYonedaObjMap_resChainMap`).
 
 ## Main definitions
 
-* `MonoidHom.linearYonedaObjMap`: the cochain map `Hom_H(Q, A) ⟶ Hom_G(P, B)` induced by `f`,
-  `φ` and `α`.
+* {forward}`MonoidHom.linearYonedaObjMap`: the cochain map
+  $`\operatorname{Hom}_H(Q, A) \longrightarrow \operatorname{Hom}_G(P, B)` induced by $`f`,
+  $`\varphi` and $`\alpha`.
 
 ## Main results
 
-* `MonoidHom.groupCohomologyIso_hom_naturality`, `MonoidHom.groupCohomologyIso_inv_naturality`:
-  group cohomology computed by projective resolutions is natural in the group.
-* `Rep.groupCohomologyIso_hom_comp_homologyMap`, `Rep.homologyMap_comp_groupCohomologyIso_inv`: two
-  projective resolutions of the trivial representation compute group cohomology compatibly along any
-  augmentation-preserving chain map.
-* `MonoidHom.inhomogeneousCochainsIso_hom_linearYonedaObjMap_resChainMap`: on bar resolutions the
-  cochain map is Mathlib's inhomogeneous change of groups.
-* `MonoidHom.homologyMap_linearYonedaObjMap_eq_of_homotopy`: homotopic chain maps induce the same
-  map on cohomology.
+* {forward}`MonoidHom.groupCohomologyIso_hom_naturality`,
+  {forward}`MonoidHom.groupCohomologyIso_inv_naturality`: group cohomology computed by projective
+  resolutions is natural in the group.
+* {forward}`Rep.groupCohomologyIso_hom_comp_homologyMap`,
+  {forward}`Rep.homologyMap_comp_groupCohomologyIso_inv`: two projective resolutions of the trivial
+  representation compute group cohomology compatibly along any augmentation-preserving chain map.
+* {forward}`MonoidHom.inhomogeneousCochainsIso_hom_linearYonedaObjMap_resChainMap`: on bar
+  resolutions the cochain map is Mathlib's inhomogeneous change of groups.
+* {forward}`MonoidHom.homologyMap_linearYonedaObjMap_eq_of_homotopy`: homotopic chain maps induce
+  the same map on cohomology.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer, 1982, Chapter III, §8, and Chapter I, §7.
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer, 1982, Chapter III, §8, and Chapter I, §7.
 
 The group cohomology comparisons and change-of-group maps used here are Mathlib's constructions by
 Amelia Livingston; no alternative group cohomology is introduced. This file is the cohomological
-counterpart of `TauCeti.RepresentationTheory.Homological.GroupHomology.ChangeOfGroups`.
+counterpart of
+{module -checked}`TauCeti.RepresentationTheory.Homological.GroupHomology.ChangeOfGroups`.
 -/
 
 public section
@@ -80,9 +91,11 @@ section CochainMap
 variable {k G H : Type u} [CommRing k] [Monoid G] [Monoid H] {A : Rep.{u} k H} {B : Rep.{u} k G}
   (f : G →* H) (φ : res f A ⟶ B)
 
-/-- **Change of groups on morphism complexes.** For `f : G →* H`, a compatible coefficient map
-`φ : Res(f)(A) ⟶ B` and a chain map `α : P ⟶ Res(f)(Q)`, this is the cochain map
-`Hom_H(Q, A) ⟶ Hom_G(P, B)` sending `g : Q ⟶ A` to `φ ∘ g ∘ α`. -/
+/-- *Change of groups on morphism complexes.* For {lean}`f : G →* H`, a compatible coefficient map
+$`\varphi : \operatorname{Res}(f)(A) \longrightarrow B` and a chain map
+$`\alpha : P \longrightarrow \operatorname{Res}(f)(Q)`, this is the cochain map
+$`\operatorname{Hom}_H(Q, A) \longrightarrow \operatorname{Hom}_G(P, B)` sending
+$`g : Q \longrightarrow A` to $`\varphi \circ g \circ \alpha`. -/
 def linearYonedaObjMap {P : ChainComplex (Rep.{u} k G) ℕ} {Q : ChainComplex (Rep.{u} k H) ℕ}
     (α : P ⟶ ((resFunctor f).mapHomologicalComplex _).obj Q) :
     Q.linearYonedaObj k A ⟶ P.linearYonedaObj k B where
@@ -102,15 +115,15 @@ def linearYonedaObjMap {P : ChainComplex (Rep.{u} k G) ℕ} {Q : ChainComplex (R
 variable {P P' : ChainComplex (Rep.{u} k G) ℕ} {Q Q' : ChainComplex (Rep.{u} k H) ℕ}
   (α : P ⟶ ((resFunctor f).mapHomologicalComplex _).obj Q)
 
-/-- The cochain map sends `g : Q ⟶ A` to `φ ∘ g ∘ α`. -/
+/-- The cochain map sends $`g : Q \longrightarrow A` to $`\varphi \circ g \circ \alpha`. -/
 @[simp]
 theorem linearYonedaObjMap_f_apply (n : ℕ) (g : Q.X n ⟶ A) :
     dsimp% only [ChainComplex.linearYonedaObj_X, CategoryTheory.linearYoneda_obj_obj_carrier]
     (f.linearYonedaObjMap φ α).f n g = α.f n ≫ (resFunctor f).map g ≫ φ :=
   (rfl)
 
-/-- Postcomposing with the map induced by a chain map `β : P' ⟶ P` amounts to precomposing `α`
-with `β`. -/
+/-- Postcomposing with the map induced by a chain map $`\beta : P' \longrightarrow P` amounts to
+precomposing {lean}`α` with {lean}`β`. -/
 @[reassoc]
 theorem linearYonedaObjMap_comp_linearYonedaFunctor_map (β : P' ⟶ P) :
     f.linearYonedaObjMap φ α ≫ (TauCeti.ChainComplex.linearYonedaFunctor k B).map β.op =
@@ -121,8 +134,8 @@ theorem linearYonedaObjMap_comp_linearYonedaFunctor_map (β : P' ⟶ P) :
   HomologicalComplex.hom_ext _ _ fun n ↦ ModuleCat.hom_ext <| LinearMap.ext fun (g : Q.X n ⟶ A) ↦
     (Category.assoc (β.f n) (α.f n) ((resFunctor f).map g ≫ φ)).symm
 
-/-- Precomposing with the map induced by a chain map `γ : Q ⟶ Q'` amounts to postcomposing `α`
-with the restriction of `γ`. -/
+/-- Precomposing with the map induced by a chain map $`\gamma : Q \longrightarrow Q'` amounts to
+postcomposing {lean}`α` with the restriction of {lean}`γ`. -/
 @[reassoc]
 theorem linearYonedaFunctor_map_comp_linearYonedaObjMap (γ : Q ⟶ Q') :
     (TauCeti.ChainComplex.linearYonedaFunctor k A).map γ.op ≫ f.linearYonedaObjMap φ α =
@@ -150,8 +163,8 @@ theorem homologyMap_linearYonedaObjMap_eq_of_homotopy
     (HomologicalComplex.homologyMap_comp _ _ n).symm.trans
       (congrArg (HomologicalComplex.homologyMap · n) hβ)
 
-/-- For the identity homomorphism and identity coefficient map, `linearYonedaObjMap` is
-precomposition via `TauCeti.ChainComplex.linearYonedaFunctor`. -/
+/-- For the identity homomorphism and identity coefficient map, {name}`linearYonedaObjMap` is
+precomposition via {name}`TauCeti.ChainComplex.linearYonedaFunctor`. -/
 @[simp]
 theorem linearYonedaObjMap_id {M : Rep.{u} k G} {P Q : ChainComplex (Rep.{u} k G) ℕ}
     (α : P ⟶ Q) :
@@ -168,7 +181,8 @@ variable {k G H : Type u} [CommRing k] [Group G] [Group H] {A : Rep.{u} k H} {B 
 section Bar
 
 /-- On the bar resolutions, the cochain map of the relabelling chain map
-`TauCeti.Rep.barComplex.resChainMap` is Mathlib's change of groups on inhomogeneous cochains. -/
+{name}`TauCeti.Rep.barComplex.resChainMap` is Mathlib's change of groups on inhomogeneous cochains.
+-/
 @[reassoc]
 theorem inhomogeneousCochainsIso_hom_linearYonedaObjMap_resChainMap :
     (groupCohomology.inhomogeneousCochainsIso A).hom ≫
@@ -188,7 +202,7 @@ theorem inhomogeneousCochainsIso_hom_linearYonedaObjMap_resChainMap :
   simp only [res_obj_ρ, ConcreteCategory.hom_ofHom, map_one,
     Representation.freeLift_single_single, one_apply_eq_self, one_smul]
 
-/-- The inverse form of `inhomogeneousCochainsIso_hom_linearYonedaObjMap_resChainMap`. -/
+/-- The inverse form of {name}`inhomogeneousCochainsIso_hom_linearYonedaObjMap_resChainMap`. -/
 @[reassoc]
 theorem linearYonedaObjMap_resChainMap_inhomogeneousCochainsIso_inv :
     f.linearYonedaObjMap φ (TauCeti.Rep.barComplex.resChainMap f) ≫
@@ -207,7 +221,7 @@ variable (P : ProjectiveResolution (Rep.trivial k G k))
   (hα : α.f 0 ≫ (resFunctor f).map (Q.π.f 0) = P.π.f 0)
 
 /-- The naturality square, for arbitrary comparison maps from the bar resolutions lying over the
-identity and a homotopy between the two composites into the restriction of `Q`. -/
+identity and a homotopy between the two composites into the restriction of {lean}`Q`. -/
 private theorem groupCohomologyIso_inv_naturality_of_homotopy (n : ℕ)
     (β : Rep.barComplex k G ⟶ P.complex) (hβ : β.f 0 ≫ P.π.f 0 = (Rep.barResolution k G).π.f 0)
     (γ : Rep.barComplex k H ⟶ Q.complex) (hγ : γ.f 0 ≫ Q.π.f 0 = (Rep.barResolution k H).π.f 0)
@@ -258,12 +272,14 @@ private theorem groupCohomologyIso_inv_naturality_of_homotopy (n : ℕ)
           (HomologicalComplex.homologyMap_comp _ _ n)
 
 include hα in
-/-- **Group cohomology computed by resolutions is natural in the group.** For `f : G →* H`, a
-compatible coefficient map `φ : Res(f)(A) ⟶ B`, projective resolutions `P` and `Q` of the trivial
-representations and an augmentation-preserving chain map `α : P ⟶ Res(f)(Q)`, the identifications
-`groupCohomologyIso` carry the map induced on cohomology by `g ↦ φ ∘ g ∘ α` to Mathlib's
-change-of-group map `groupCohomology.map f φ n`. No hypothesis on `f` is needed: restriction along
-`f` need not preserve projective representations. -/
+/-- *Group cohomology computed by resolutions is natural in the group.* For {lean}`f : G →* H`, a
+compatible coefficient map $`\varphi : \operatorname{Res}(f)(A) \longrightarrow B`, projective
+resolutions {lean}`P` and {lean}`Q` of the trivial representations and an augmentation-preserving
+chain map $`\alpha : P \longrightarrow \operatorname{Res}(f)(Q)`, the identifications
+{name}`groupCohomologyIso` carry the map induced on cohomology by
+$`g \mapsto \varphi \circ g \circ \alpha` to Mathlib's change-of-group map
+{lean}`groupCohomology.map f φ n`. No hypothesis on {lean}`f` is needed: restriction along {lean}`f`
+need not preserve projective representations. -/
 @[reassoc]
 theorem groupCohomologyIso_inv_naturality (n : ℕ) :
     HomologicalComplex.homologyMap (f.linearYonedaObjMap φ α) n ≫
@@ -297,9 +313,10 @@ variable {k G : Type u} [CommRing k] [Group G] (A : Rep.{u} k G)
   (α : P.complex ⟶ Q.complex) (hα : α.f 0 ≫ Q.π.f 0 = P.π.f 0)
 
 include hα in
-/-- **Two projective resolutions compute group cohomology compatibly**, inverse form: an
-augmentation-preserving chain map `α : P ⟶ Q` between projective resolutions of the trivial
-representation intertwines the inverses of Mathlib's identifications `groupCohomologyIso`. -/
+/-- *Two projective resolutions compute group cohomology compatibly*, inverse form: an
+augmentation-preserving chain map $`\alpha : P \longrightarrow Q` between projective resolutions of
+the trivial representation intertwines the inverses of Mathlib's identifications
+{name}`groupCohomologyIso`. -/
 @[reassoc]
 theorem homologyMap_comp_groupCohomologyIso_inv (n : ℕ) :
     HomologicalComplex.homologyMap
@@ -310,9 +327,9 @@ theorem homologyMap_comp_groupCohomologyIso_inv (n : ℕ) :
     (MonoidHom.id G).groupCohomologyIso_inv_naturality (𝟙 A) P Q α hα n
 
 include hα in
-/-- **Two projective resolutions compute group cohomology compatibly**: an augmentation-preserving
-chain map `α : P ⟶ Q` between projective resolutions of the trivial representation intertwines
-Mathlib's identifications `groupCohomologyIso`. -/
+/-- *Two projective resolutions compute group cohomology compatibly*: an augmentation-preserving
+chain map $`\alpha : P \longrightarrow Q` between projective resolutions of the trivial
+representation intertwines Mathlib's identifications {name}`groupCohomologyIso`. -/
 @[reassoc]
 theorem groupCohomologyIso_hom_comp_homologyMap (n : ℕ) :
     (groupCohomologyIso A n Q).hom ≫

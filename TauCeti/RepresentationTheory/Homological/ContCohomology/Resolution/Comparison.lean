@@ -8,75 +8,84 @@ module
 public import Mathlib.Algebra.Homology.Homotopy
 public import TauCeti.RepresentationTheory.Continuous.Coinduced
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing a contractible complex with the coinduced resolution
 
 Mathlib computes continuous cohomology from the shifted coinduced resolution
-`TopRep.resolution' X`, the complex `C(G, X) → C(G, C(G, X)) → ⋯` augmented by the constant
-functions `X → C(G, X)`. Each of its terms is coinduced, so equivariant maps into it are determined
-by linear maps evaluated at `1` (`ContRepresentation.coind₁Lift`). This file records the
-consequence that makes it the target of comparison maps: every complex `J` of topological
-representations augmented by `X` and contractible by maps that need **not** be equivariant maps
-equivariantly into it, over the identity of `X`, and uniquely up to homotopy.
+{name}`TopRep.resolution'` of $`X`, the complex $`C(G, X) \to C(G, C(G, X)) \to \cdots` augmented by
+the constant functions $`X \to C(G, X)`. Each of its terms is coinduced, so equivariant maps into it
+are determined by linear maps evaluated at $`1` ({name}`ContRepresentation.coind₁Lift`). This file
+records the consequence that makes it the target of comparison maps: every complex $`J` of
+topological representations augmented by $`X` and contractible by maps that need *not* be
+equivariant maps equivariantly into it, over the identity of $`X`, and uniquely up to homotopy.
 
-The contraction data is `TopRep.ResolutionContraction X J`: an equivariant augmentation
-`ι : X ⟶ J⁰`, linear maps `proj : J⁰ → X` and `hom n : Jⁿ⁺¹ → Jⁿ` with
-`proj ∘ ι = id`, `ι ∘ proj + hom 0 ∘ d = id` and `d ∘ hom n + hom (n + 1) ∘ d = id`, together with
-joint continuity of their conjugates `x • hom n (x⁻¹ • v)` in `v` and `x`. For smooth discrete
-representations the continuity is automatic (`TauCeti.IsSmoothDiscrete.continuous_conj`, in the
-smooth discrete module).
+The contraction data is {forward}`TopRep.ResolutionContraction` of $`X` and $`J`: an equivariant
+augmentation $`\iota : X \longrightarrow J^0`, linear maps $`\operatorname{proj} : J^0 \to X` and
+$`\hom n : J^{n+1} \to J^n` with $`\operatorname{proj} \circ \iota = \operatorname{id}`,
+$`\iota \circ \operatorname{proj} + \hom 0 \circ d = \operatorname{id}` and
+$`d \circ \hom n + \hom (n + 1) \circ d = id`, together with joint continuity of their conjugates
+$`x \cdot \hom n (x^{-1} \cdot v)` in $`v` and $`x`. For smooth discrete representations the
+continuity is automatic
+({name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic")}`TauCeti.IsSmoothDiscrete.continuous_conj`,
+in the smooth discrete module).
 
-The comparison `TopRep.ResolutionContraction.comparison` is built degree by degree from the lift
-into a coinduced representation: `F⁰ v x = x • proj (x⁻¹ • v)` and
-`Fⁿ⁺¹ v x = Fⁿ (x • hom n (x⁻¹ • v))`. The conjugate `x • hom n (x⁻¹ • -)` of the contraction is
-again a contraction, and this is what makes `F` commute with the differentials. For a locally
-compact group, any two chain maps from `J` into a coinduced resolution `TopRep.resolution' Z`
-agreeing on the augmentation are homotopic (`TopRep.ResolutionContraction.homotopy`), for any
-`Z`: an equivariant map into a coinduced term that vanishes on the image of the previous
-differential extends along the next one
-(`TopRep.ResolutionContraction.desc`), which builds the homotopy degree by degree. Consequently the
-map `Hⁿ(Jᴳ) → Hⁿ(G, X)` on the cohomology of invariants does not depend on the choice of comparison.
+The comparison {forward}`TopRep.ResolutionContraction.comparison` is built degree by degree from the
+lift into a coinduced representation: $`F^0(v, x) = x \cdot \operatorname{proj}(x^{-1} \cdot v)` and
+$`F^{n+1} v x = F^n (x \cdot \hom n (x^{-1} \cdot v))`. The conjugate
+$`x \cdot \hom n (x^{-1} \cdot -)` of the contraction is again a contraction, and this is what makes
+$`F` commute with the differentials. For a locally compact group, any two chain maps from $`J` into
+a coinduced resolution {name}`TopRep.resolution'` of $`Z` agreeing on the augmentation are homotopic
+({forward}`TopRep.ResolutionContraction.homotopy`), for any $`Z`: an equivariant map into a
+coinduced term that vanishes on the image of the previous differential extends along the next one
+({forward}`TopRep.ResolutionContraction.desc`), which builds the homotopy degree by degree.
+Consequently the map $`H^n(J^G) \to H^n(G, X)` on the cohomology of invariants does not depend on
+the choice of comparison.
 
-The coinduced resolution is itself contracted by evaluation at `1`
-(`TopRep.resolutionContraction`), and the comparison it produces is the identity
-(`TopRep.comparison_resolutionContraction`).
+The coinduced resolution is itself contracted by evaluation at $`1`
+({forward}`TopRep.resolutionContraction`), and the comparison it produces is the identity
+({forward}`TopRep.comparison_resolutionContraction`).
 
 A cocycle on a complex built from other resolutions, such as the tensor-induced resolution of an
 open subgroup in Evens' multiplicative transfer, defines a class in continuous cohomology through
 this comparison; the resulting maps and classes are in
-`TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.Cohomology`.
+{module -checked}`TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.Cohomology`.
 
 ## Main definitions
 
-* `TopRep.ResolutionContraction X J`: a non-equivariant contraction of a complex `J` of
-  topological representations onto the augmentation `X → J⁰`.
-* `TopRep.ResolutionContraction.comparison`: the equivariant comparison map from `J` to the
-  shifted coinduced resolution of `X`.
-* `TopRep.ResolutionContraction.homotopy`: two chain maps into a coinduced resolution agreeing
-  on the augmentation are homotopic.
-* `TopRep.resolutionContraction`: the contraction of the coinduced resolution by evaluation at `1`.
+* {forward}`TopRep.ResolutionContraction` of $`X` and $`J`: a non-equivariant contraction of a
+  complex $`J` of topological representations onto the augmentation $`X \to J^0`.
+* {forward}`TopRep.ResolutionContraction.comparison`: the equivariant comparison map from $`J` to
+  the shifted coinduced resolution of $`X`.
+* {forward}`TopRep.ResolutionContraction.homotopy`: two chain maps into a coinduced resolution
+  agreeing on the augmentation are homotopic.
+* {forward}`TopRep.resolutionContraction`: the contraction of the coinduced resolution by evaluation
+  at $`1`.
 
 ## Main results
 
-* `TopRep.ResolutionContraction.ι_proj_of_d_eq_zero` and
-  `TopRep.ResolutionContraction.ρ_proj_of_d_eq_zero`: a degree-zero cocycle is the augmentation of
-  its retraction, and the retraction of an invariant one is invariant.
-* `TopRep.ResolutionContraction.ι_comp_comparison_f_zero`: the comparison lies over the identity
-  of `X`, carrying the augmentation `ι` to the constant functions.
-* `TopRep.ResolutionContraction.comparison_f_zero_apply_apply` and
-  `TopRep.ResolutionContraction.comparison_f_succ_apply_apply`: the pointwise formulas, and
-  `TopRep.ResolutionContraction.d_comparison_f_apply`: commutation with the differentials.
-* `TopRep.ResolutionContraction.homologyMap_eq_homologyMap_comparison`: every chain map over the
-  identity of `X` induces the same map on the cohomology of invariants as the comparison.
-* `TopRep.comparison_resolutionContraction`: evaluation at `1` compares the coinduced resolution
-  with itself by the identity.
+* {forward}`TopRep.ResolutionContraction.ι_proj_of_d_eq_zero` and
+  {forward}`TopRep.ResolutionContraction.ρ_proj_of_d_eq_zero`: a degree-zero cocycle is the
+  augmentation of its retraction, and the retraction of an invariant one is invariant.
+* {forward}`TopRep.ResolutionContraction.ι_comp_comparison_f_zero`: the comparison lies over the
+  identity of $`X`, carrying the augmentation {forward (full := TopRep.ResolutionContraction.ι)}`ι`
+  to the constant functions.
+* {forward}`TopRep.ResolutionContraction.comparison_f_zero_apply_apply` and
+  {forward}`TopRep.ResolutionContraction.comparison_f_succ_apply_apply`: the pointwise formulas, and
+  {forward}`TopRep.ResolutionContraction.d_comparison_f_apply`: commutation with the differentials.
+* {forward}`TopRep.ResolutionContraction.homologyMap_eq_homologyMap_comparison`: every chain map
+  over the identity of $`X` induces the same map on the cohomology of invariants as the comparison.
+* {forward}`TopRep.comparison_resolutionContraction`: evaluation at $`1` compares the coinduced
+  resolution with itself by the identity.
 
 ## References
 
-* C. A. Weibel, *An Introduction to Homological Algebra*, Comparison Theorem 2.2.6 and its dual
+* C. A. Weibel, _An Introduction to Homological Algebra_, Comparison Theorem 2.2.6 and its dual
   2.3.7, for the comparison of a resolution with one by relatively injective objects.
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*, Trans. Amer. Math.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_, Trans. Amer. Math.
   Soc. 108 (1963), §§2–5, for the comparison of tensor-induced resolutions.
 -/
 
@@ -90,31 +99,37 @@ universe u v w
 
 variable {k : Type u} [Ring k] [TopologicalSpace k] {G : Type v} [Group G] [TopologicalSpace G]
 
-/-- A **contraction of a complex `J` of topological representations onto `X`**: an equivariant
-augmentation `ι : X ⟶ J⁰` together with linear maps `proj : J⁰ → X` and `hom n : Jⁿ⁺¹ → Jⁿ`, not
-assumed equivariant, satisfying `proj ∘ ι = id`, `ι ∘ proj + hom 0 ∘ d = id` on `J⁰` and
-`d ∘ hom n + hom (n + 1) ∘ d = id` on `Jⁿ⁺¹`. The conjugates `x • proj (x⁻¹ • v)` and
-`x • hom n (x⁻¹ • v)` are required to be jointly continuous in `v` and `x`. Such a contraction
-makes `X → J` exact, and gives the equivariant comparison
-`TopRep.ResolutionContraction.comparison` from `J` to the coinduced resolution of `X`. -/
+/-- A *contraction of a complex {lean}`J` of topological representations onto {lean}`X`*: an
+equivariant augmentation $`\iota : X \longrightarrow J^0` together with linear maps
+$`\operatorname{proj} : J^0 \to X` and $`\hom n : J^{n+1} \to J^n`, not assumed equivariant,
+satisfying $`\operatorname{proj} \circ \iota = \operatorname{id}`,
+$`\iota \circ \operatorname{proj} + \hom 0 \circ d = \operatorname{id}` on $`J^0` and
+$`d \circ \hom n + \hom (n + 1) \circ d = id` on $`J^{n+1}`. The conjugates
+$`x \cdot \operatorname{proj}(x^{-1} \cdot v)` and $`x \cdot \hom n (x^{-1} \cdot v)` are required
+to be jointly continuous in $`v` and $`x`. Such a contraction makes $`X \to J` exact, and gives the
+equivariant comparison {forward}`TopRep.ResolutionContraction.comparison` from {lean}`J` to the
+coinduced resolution of {lean}`X`. -/
 structure ResolutionContraction (X : TopRep.{max v w} k G)
     (J : CochainComplex (TopRep.{max v w} k G) ℕ) where
-  /-- The equivariant augmentation `X ⟶ J⁰`. -/
+  /-- The equivariant augmentation $`X \longrightarrow J^0`. -/
   ι : X ⟶ J.X 0
-  /-- The retraction `J⁰ → X` of the augmentation, which need not be equivariant. -/
+  /-- The retraction $`J^0 \to X` of the augmentation, which need not be equivariant. -/
   proj : (J.X 0).V →ₗ[k] X.V
-  /-- The contracting homotopy `Jⁿ⁺¹ → Jⁿ`, which need not be equivariant. -/
+  /-- The contracting homotopy $`J^{n+1} \to J^n`, which need not be equivariant. -/
   hom (n : ℕ) : (J.X (n + 1)).V →ₗ[k] (J.X n).V
   /-- The retraction is a left inverse of the augmentation. -/
   proj_ι (x : X.V) : proj (ι.hom x) = x
-  /-- The contraction identity on `J⁰`: `ι ∘ proj + hom 0 ∘ d = id`. -/
+  /-- The contraction identity on $`J^0`:
+  $`\iota \circ \operatorname{proj} + \hom 0 \circ d = \operatorname{id}`. -/
   ι_proj_add_hom_d (v : (J.X 0).V) : ι.hom (proj v) + hom 0 ((J.d 0 1).hom v) = v
-  /-- The contraction identity on `Jⁿ⁺¹`: `d ∘ hom n + hom (n + 1) ∘ d = id`. -/
+  /-- The contraction identity on $`J^{n+1}`: $`d \circ \hom n + \hom (n + 1) \circ d = id`. -/
   d_hom_add_hom_d (n : ℕ) (v : (J.X (n + 1)).V) :
     (J.d n (n + 1)).hom (hom n v) + hom (n + 1) ((J.d (n + 1) (n + 2)).hom v) = v
-  /-- The conjugates `x • proj (x⁻¹ • v)` of the retraction are jointly continuous. -/
+  /-- The conjugates $`x \cdot \operatorname{proj}(x^{-1} \cdot v)` of the retraction are jointly
+  continuous. -/
   continuous_proj : Continuous fun p : (J.X 0).V × G ↦ X.ρ p.2 (proj ((J.X 0).ρ p.2⁻¹ p.1))
-  /-- The conjugates `x • hom n (x⁻¹ • v)` of the contracting homotopy are jointly continuous. -/
+  /-- The conjugates $`x \cdot \hom n (x^{-1} \cdot v)` of the contracting homotopy are jointly
+  continuous. -/
   continuous_hom (n : ℕ) :
     Continuous fun p : (J.X (n + 1)).V × G ↦ (J.X n).ρ p.2 (hom n ((J.X (n + 1)).ρ p.2⁻¹ p.1))
 
@@ -123,14 +138,14 @@ namespace ResolutionContraction
 variable {X : TopRep.{max v w} k G} {J : CochainComplex (TopRep.{max v w} k G) ℕ}
   (c : ResolutionContraction X J)
 
-/-- The conjugate of the degree-zero contraction identity by `x : G`. -/
+/-- The conjugate of the degree-zero contraction identity by $`x : G`. -/
 private theorem ι_proj_add_hom_d_conj (x : G) (v : (J.X 0).V) :
     c.ι.hom (X.ρ x (c.proj ((J.X 0).ρ x⁻¹ v))) +
       (J.X 0).ρ x (c.hom 0 ((J.X 1).ρ x⁻¹ ((J.d 0 1).hom v))) = v := by
   rw [c.ι.hom.isIntertwining, ← (J.d 0 1).hom.isIntertwining, ← map_add, c.ι_proj_add_hom_d]
   exact Representation.self_inv_apply (J.X 0).ρ.toRepresentation x v
 
-/-- The conjugate of the positive-degree contraction identity by `x : G`. -/
+/-- The conjugate of the positive-degree contraction identity by $`x : G`. -/
 private theorem d_hom_add_hom_d_conj (n : ℕ) (x : G) (v : (J.X (n + 1)).V) :
     (J.d n (n + 1)).hom ((J.X n).ρ x (c.hom n ((J.X (n + 1)).ρ x⁻¹ v))) +
       (J.X (n + 1)).ρ x
@@ -144,8 +159,8 @@ section DegreeZero
 variable {v : (J.X 0).V} (hv : (J.d 0 1).hom v = 0)
 include hv
 
-/-- **A degree-zero cocycle is the augmentation of its retraction**: if `d v = 0` in degree zero,
-then `v = ι (proj v)`. -/
+/-- *A degree-zero cocycle is the augmentation of its retraction*: if {lean}`(J.d 0 1).hom v = 0` in
+degree zero, then $`v = \iota(\operatorname{proj}(v))`. -/
 theorem ι_proj_of_d_eq_zero : c.ι.hom (c.proj v) = v := by
   simpa only [hv, map_zero, add_zero] using c.ι_proj_add_hom_d v
 
@@ -158,7 +173,7 @@ end DegreeZero
 
 variable [IsTopologicalGroup G]
 
-/-- The components of the comparison map `TopRep.ResolutionContraction.comparison`. -/
+/-- The components of the comparison map {forward}`TopRep.ResolutionContraction.comparison`. -/
 private noncomputable def comparisonF : (n : ℕ) → J.X n ⟶ (resolution' X).X n
   | 0 => ofHom (coind₁Lift c.proj c.continuous_proj)
   | n + 1 => ofHom (coind₁Lift ((comparisonF n).hom.toLinearMap ∘ₗ c.hom n) <|
@@ -197,11 +212,13 @@ private theorem d_comparisonF (n : ℕ) (v : (J.X n).V) :
       sub_eq_iff_eq_add', ← map_add]
     exact congrArg _ (c.d_hom_add_hom_d_conj n x v).symm
 
-/-- The **comparison map** from a complex contracted onto `X` to the shifted coinduced resolution
-of `X`. It is equivariant, commutes with the differentials, and lies over the identity of `X`
-(`TopRep.ResolutionContraction.ι_comp_comparison_f_zero`). In degree `0` it is
-`v ↦ (x ↦ x • proj (x⁻¹ • v))`, and in degree `n + 1` it is
-`v ↦ (x ↦ Fⁿ (x • hom n (x⁻¹ • v)))` for the degree-`n` component `Fⁿ`. -/
+/-- The *comparison map* from a complex contracted onto {lean}`X` to the shifted coinduced
+resolution of {lean}`X`. It is equivariant, commutes with the differentials, and lies over the
+identity of {lean}`X` ({forward}`TopRep.ResolutionContraction.ι_comp_comparison_f_zero`). In degree
+$`0` it is $`v \mapsto (x \mapsto x \cdot \operatorname{proj}(x^{-1} \cdot v))`, and in degree
+$`n + 1` it is $`v \mapsto (x \mapsto F^n (x \cdot \hom n (x^{-1} \cdot v)))` for the degree-$`n`
+component $`F^n`.
+-/
 noncomputable def comparison : J ⟶ resolution' X where
   f := c.comparisonF
   comm' i j hij := by
@@ -212,21 +229,23 @@ noncomputable def comparison : J ⟶ resolution' X where
       CochainComplex.of_d, resolution'd_eq]
     exact c.d_comparisonF i v
 
-/-- The comparison in degree `0`, at a point: `F⁰ v x = x • proj (x⁻¹ • v)`. -/
+/-- The comparison in degree $`0`, at a point:
+$`F^0(v, x) = x \cdot \operatorname{proj}(x^{-1} \cdot v)`. -/
 @[simp]
 theorem comparison_f_zero_apply_apply (v : (J.X 0).V) (x : G) :
     (c.comparison.f 0).hom v x = X.ρ x (c.proj ((J.X 0).ρ x⁻¹ v)) :=
   c.comparisonF_zero_apply_apply v x
 
-/-- The comparison in degree `n + 1`, at a point: `Fⁿ⁺¹ v x = Fⁿ (x • hom n (x⁻¹ • v))`. -/
+/-- The comparison in degree $`n + 1`, at a point:
+$`F^{n+1} v x = F^n (x \cdot \hom n (x^{-1} \cdot v))`. -/
 @[simp]
 theorem comparison_f_succ_apply_apply (n : ℕ) (v : (J.X (n + 1)).V) (x : G) :
     (c.comparison.f (n + 1)).hom v x =
       (c.comparison.f n).hom ((J.X n).ρ x (c.hom n ((J.X (n + 1)).ρ x⁻¹ v))) :=
   c.comparisonF_succ_apply_apply n v x
 
-/-- The comparison lies over the identity of `X`: it carries the augmentation `ι` to the
-augmentation `d X 0` of the coinduced resolution by constant functions. -/
+/-- The comparison lies over the identity of {lean}`X`: it carries the augmentation {name}`ι` to the
+augmentation {lean}`d X 0` of the coinduced resolution by constant functions. -/
 @[reassoc (attr := simp)]
 theorem ι_comp_comparison_f_zero : c.ι ≫ c.comparison.f 0 = d X 0 := by
   ext a : 3
@@ -244,10 +263,11 @@ section Homotopy
 
 variable [LocallyCompactSpace G] {Y Z : TopRep.{max v w} k G}
 
-/-- The extension of an equivariant map `r : Jⁿ ⟶ C(G, Y)` along the differential
-`Jⁿ → Jⁿ⁺¹`: the lift to the coinduced representation of `v ↦ r (hom n v) 1`. When `r` vanishes
-on the image of the previous differential, or on the augmentation if `n = 0`, it is an extension
-(`TopRep.ResolutionContraction.d_comp_desc_zero`, `TopRep.ResolutionContraction.d_comp_desc_succ`).
+/-- The extension of an equivariant map $`r : J^n \longrightarrow C(G, Y)` along the differential
+$`J^n \to J^{n+1}`: the lift to the coinduced representation of $`v \mapsto r(\hom n (v), 1)`. When
+{lean}`r` vanishes on the image of the previous differential, or on the augmentation if $`n = 0`, it
+is an extension ({forward}`TopRep.ResolutionContraction.d_comp_desc_zero`,
+{forward}`TopRep.ResolutionContraction.d_comp_desc_succ`).
 -/
 noncomputable def desc (n : ℕ) (r : J.X n ⟶ coind₁ Y) : J.X (n + 1) ⟶ coind₁ Y :=
   ofHom (coind₁Lift
@@ -261,12 +281,14 @@ noncomputable def desc (n : ℕ) (r : J.X n ⟶ coind₁ Y) : J.X (n + 1) ⟶ co
           -- `toContinuousLinearMap` and `LinearMap.comp` in the goal, directly in `h`.
           exact h)
 
-/-- The extension `desc` at the point `1`: `desc n r v 1 = r (hom n v) 1`. -/
+/-- The extension {name}`desc` at the point $`1`:
+{lean}`(c.desc n r).hom v 1 = r.hom (c.hom n v) 1`. -/
 theorem desc_apply_one (n : ℕ) (r : J.X n ⟶ coind₁ Y) (v : (J.X (n + 1)).V) :
     (c.desc n r).hom v 1 = r.hom (c.hom n v) 1 :=
   coind₁Lift_apply_one _ _ v
 
-/-- In degree `0`, `desc` extends a map killing the augmentation along the first differential. -/
+/-- In degree $`0`, {name}`desc` extends a map killing the augmentation along the first
+differential. -/
 theorem d_comp_desc_zero (r : J.X 0 ⟶ coind₁ Y) (hr : c.ι ≫ r = 0) :
     J.d 0 1 ≫ c.desc 0 r = r := by
   ext1
@@ -278,7 +300,7 @@ theorem d_comp_desc_zero (r : J.X 0 ⟶ coind₁ Y) (hr : c.ι ≫ r = 0) :
         c.desc_apply_one 0 r _
     _ = r.hom v 1 := by rw [h, map_sub, hr', sub_zero]
 
-/-- In positive degree, `desc` extends a map killing the image of the previous differential
+/-- In positive degree, {name}`desc` extends a map killing the image of the previous differential
 along the next one. -/
 theorem d_comp_desc_succ (n : ℕ) (r : J.X (n + 1) ⟶ coind₁ Y) (hr : J.d n (n + 1) ≫ r = 0) :
     J.d (n + 1) (n + 2) ≫ c.desc (n + 1) r = r := by
@@ -293,10 +315,10 @@ theorem d_comp_desc_succ (n : ℕ) (r : J.X (n + 1) ⟶ coind₁ Y) (hr : J.d n 
         c.desc_apply_one (n + 1) r _
     _ = r.hom v 1 := by rw [h, map_sub, hr', sub_zero]
 
-/-- **A chain map into a complex of coinduced representations killing the augmentation is
-null-homotopic**, by an equivariant homotopy whose components are built degree by degree with
-`desc`. The target is any complex whose terms are coinduced, `Kᵖ = C(G, Yₚ)`: the coinduced
-resolution of any `Z`, not only of `X`, and its shifts. -/
+/-- *A chain map into a complex of coinduced representations killing the augmentation is
+null-homotopic*, by an equivariant homotopy whose components are built degree by degree with
+{name}`desc`. The target is any complex whose terms are coinduced, $`K^p = C(G, Y_p)`: the coinduced
+resolution of any $`Z`, not only of {lean}`X`, and its shifts. -/
 noncomputable def nullHomotopy {Y : ℕ → TopRep.{max v w} k G}
     {δ : ∀ p, coind₁ (Y p) ⟶ coind₁ (Y (p + 1))} {hδ : ∀ p, δ p ≫ δ (p + 1) = 0}
     (e : J ⟶ CochainComplex.of (fun p ↦ coind₁ (Y p)) δ hδ) (he : c.ι ≫ e.f 0 = 0) :
@@ -316,24 +338,24 @@ noncomputable def nullHomotopy {Y : ℕ → TopRep.{max v w} k G}
         zero_add]
       exact sub_self _⟩
 
-/-- **Uniqueness of comparisons up to homotopy.** Two chain maps from `J` to the coinduced
-resolution of `Z` that agree on the augmentation `ι` are homotopic. Taking `Z = X` gives
-uniqueness of the comparison; other `Z` compare chain maps lying over a coefficient morphism
-`X ⟶ Z`. -/
+/-- *Uniqueness of comparisons up to homotopy.* Two chain maps from {lean}`J` to the coinduced
+resolution of {lean}`Z` that agree on the augmentation {name}`ι` are homotopic. Taking $`Z = X`
+gives uniqueness of the comparison; other {lean}`Z` compare chain maps lying over a coefficient
+morphism $`X \longrightarrow Z`. -/
 noncomputable def homotopy (φ ψ : J ⟶ resolution' Z) (h : c.ι ≫ φ.f 0 = c.ι ≫ ψ.f 0) :
     Homotopy φ ψ :=
   Homotopy.equivSubZero.symm <| c.nullHomotopy (Y := resolutionX Z) (φ - ψ) <| by
     rw [HomologicalComplex.sub_f_apply, Preadditive.comp_sub, h, sub_self]
 
-/-- Every chain map from `J` to the coinduced resolution of `X` over the identity of `X` is
-homotopic to the comparison. -/
+/-- Every chain map from {lean}`J` to the coinduced resolution of {lean}`X` over the identity of
+{lean}`X` is homotopic to the comparison. -/
 noncomputable def homotopyComparison (φ : J ⟶ resolution' X) (hφ : c.ι ≫ φ.f 0 = d X 0) :
     Homotopy φ c.comparison :=
   c.homotopy φ c.comparison (by rw [hφ, ι_comp_comparison_f_zero])
 
-/-- **The comparison is canonical on cohomology.** On the cohomology of the invariants, every chain
-map from `J` to the coinduced resolution of `X` over the identity of `X` induces the same map
-`Hⁿ(Jᴳ) → Hⁿ(G, X)` as the comparison. -/
+/-- *The comparison is canonical on cohomology.* On the cohomology of the invariants, every chain
+map from {lean}`J` to the coinduced resolution of {lean}`X` over the identity of {lean}`X` induces
+the same map $`H^n(J^G) \to H^n(G, X)` as the comparison. -/
 theorem homologyMap_eq_homologyMap_comparison (φ : J ⟶ resolution' X)
     (hφ : c.ι ≫ φ.f 0 = d X 0) (n : ℕ) :
     HomologicalComplex.homologyMap
@@ -348,10 +370,10 @@ end ResolutionContraction
 
 variable [IsTopologicalGroup G]
 
-/-- The **contraction of the coinduced resolution by evaluation at `1`**: the augmentation is the
+/-- The *contraction of the coinduced resolution by evaluation at $`1`*: the augmentation is the
 inclusion of constant functions, and both the retraction and the contracting homotopy evaluate
-the outermost variable at `1`. Its conjugates are evaluations at other points, which are jointly
-continuous because `G` is locally compact. -/
+the outermost variable at $`1`. Its conjugates are evaluations at other points, which are jointly
+continuous because {lean}`G` is locally compact. -/
 noncomputable def resolutionContraction [LocallyCompactSpace G] (X : TopRep.{max v w} k G) :
     ResolutionContraction X (resolution' X) where
   ι := d X 0
@@ -387,20 +409,20 @@ variable [LocallyCompactSpace G] (X : TopRep.{max v w} k G)
 theorem resolutionContraction_ι : (resolutionContraction X).ι = d X 0 :=
   (rfl)
 
-/-- The retraction of the coinduced resolution evaluates at `1`. -/
+/-- The retraction of the coinduced resolution evaluates at $`1`. -/
 @[simp]
 theorem resolutionContraction_proj_apply (v : ((resolution' X).X 0).V) :
     (resolutionContraction X).proj v = v 1 :=
   (rfl)
 
-/-- The contracting homotopy of the coinduced resolution evaluates at `1`. -/
+/-- The contracting homotopy of the coinduced resolution evaluates at $`1`. -/
 @[simp]
 theorem resolutionContraction_hom_apply (n : ℕ) (v : ((resolution' X).X (n + 1)).V) :
     (resolutionContraction X).hom n v = v 1 :=
   (rfl)
 
-/-- **The coinduced resolution compares with itself by the identity**: the comparison map given by
-its contraction by evaluation at `1` is the identity. -/
+/-- *The coinduced resolution compares with itself by the identity*: the comparison map given by
+its contraction by evaluation at $`1` is the identity. -/
 theorem comparison_resolutionContraction :
     (resolutionContraction X).comparison = 𝟙 (resolution' X) := by
   have h (n : ℕ) (v : ((resolution' X).X n).V) :

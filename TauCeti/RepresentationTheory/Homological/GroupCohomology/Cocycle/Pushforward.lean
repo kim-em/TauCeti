@@ -12,50 +12,57 @@ public import TauCeti.RepresentationTheory.QuotSMulTop
 
 import TauCeti.RingTheory.Ideal.ArtinRees
 
+set_option doc.verso true
+
 /-!
 # Ribet classes are push-forwards of a universal class
 
-Let `σ` be a representation of a group `G` on an `O`-module `P`, `z : G → P` a cocycle,
-`𝔐` the span of its values, `W` a subrepresentation and `I` an ideal with `W ∩ 𝔐 ⊆ I • 𝔐`, and
-let `ρ` be a representation on an `O`-module `V` killed by `I`. The *Ribet classes*
-(`TauCeti.ribetClasses`) are the classes in `H¹(G, V)` of the Ribet cocycles
-(`TauCeti.ribetCocycles`), and the class of the universal cocycle (`TauCeti.universalClass`) lies
-in `H¹(G, 𝔐 + W)`. The Ribet classes are exactly the push-forwards of the universal class along
-the equivariant maps `𝔐 + W → V` vanishing on `W`; this is the description of the Ribet cocycles
-in `TauCeti.mem_ribetCocycles_iff_exists_intertwiningMap`, passed to classes. Over a noetherian
-ring and for a finite module `P`, the Artin–Rees lemma gives `k` with `I ^ k P ∩ 𝔐 ⊆ I • 𝔐`, so
-that `W = I ^ k P` serves for every Ribet class at once. For a family of homomorphisms
-`u_x : G →* GL_n(O)`, acting on `P = ∏_x M_n(O)` by left multiplication, `z(g) = (u_x(g) - 1)_x`
-is such a cocycle.
+Let $`\sigma` be a representation of a group $`G` on an $`O`-module $`P`, $`z : G \to P` a
+cocycle, $`\mathfrak{M}` the span of its values, $`W` a subrepresentation and $`I` an ideal with
+$`W \cap \mathfrak{M} \subseteq I \cdot \mathfrak{M}`, and let $`\rho` be a representation on an
+$`O`-module $`V` killed by $`I`. The _Ribet classes_ ({forward}`TauCeti.ribetClasses`) are the
+classes in $`H^1(G, V)` of the Ribet cocycles ({name}`TauCeti.ribetCocycles`), and the class of
+the universal cocycle ({forward}`TauCeti.universalClass`) lies in $`H^1(G, \mathfrak{M} + W)`. The
+Ribet classes are exactly the push-forwards of the universal class along the equivariant maps
+$`\mathfrak{M} + W \to V` vanishing on $`W`; this is the description of the Ribet cocycles in
+{name}`TauCeti.mem_ribetCocycles_iff_exists_intertwiningMap`, passed to classes. Over a noetherian
+ring and for a finite module $`P`, the Artin–Rees lemma gives $`k` with
+$`I^k P \cap \mathfrak{M} \subseteq I \cdot \mathfrak{M}`, so that $`W = I^k P` serves for every
+Ribet class at once. For a family of homomorphisms $`u_x : G \to \mathrm{GL}_n(O)`, acting on
+$`P = \prod_x M_n(O)` by left multiplication, $`z(g) = (u_x(g) - 1)_x` is such a cocycle.
 
-The definition of `TauCeti.ribetCocycles` and its provenance are documented in the module
-`TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle.Ribet` (its Provenance
+The definition of {name}`TauCeti.ribetCocycles` and its provenance are documented in the module
+{module}`TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle.Ribet` (its Provenance
 section).
 
 ## Main definitions
 
-* `TauCeti.ribetClasses`: the classes of the Ribet cocycles, a submodule of `H¹(G, V)`.
-* `TauCeti.universalClass`: the class of the universal cocycle (`TauCeti.universalClass_def`).
+* {forward}`TauCeti.ribetClasses`: the classes of the Ribet cocycles, a submodule of $`H^1(G, V)`.
+* {forward}`TauCeti.universalClass`: the class of the universal cocycle
+  ({forward}`TauCeti.universalClass_def`).
 
 ## Main results
 
-* `TauCeti.mem_ribetClasses_iff_exists_map_universalClass`: if `W ∩ 𝔐 ⊆ I • 𝔐` and `I` kills
-  `V`, the Ribet classes are the push-forwards of the universal class along the equivariant maps
-  `𝔐 + W → V` vanishing on `W`.
-* `TauCeti.exists_smul_top_inf_le_and_mem_ribetClasses_iff`: over a noetherian ring and for a
-  finite module `P`, some `k` has `I ^ k P ∩ 𝔐 ⊆ I • 𝔐`, and then the Ribet classes are the
-  push-forwards of the universal class of `𝔐 + I ^ k P` along the equivariant maps vanishing on
-  `I ^ k P`.
-* `TauCeti.mem_ribetClasses_iff_exists_map_universalClass_ofGL`: for `u_x : G →* GL_n(O)`,
-  `ρ : G →* GL_d(O)` and an ideal `I`, if `I ^ k ∏_x M_n(O) ∩ 𝔐 ⊆ I 𝔐` then the Ribet classes in
-  `H¹(G, O^d / I O^d)` are the push-forwards of the class of `g ↦ (u_x(g) - 1)_x` in
-  `H¹(G, 𝔐 + I ^ k ∏_x M_n(O))` along the equivariant maps vanishing on `I ^ k ∏_x M_n(O)`.
+* {forward}`TauCeti.mem_ribetClasses_iff_exists_map_universalClass`: if
+  $`W \cap \mathfrak{M} \subseteq I \cdot \mathfrak{M}` and $`I` kills $`V`, the Ribet classes are
+  the push-forwards of the universal class along the equivariant maps $`\mathfrak{M} + W \to V`
+  vanishing on $`W`.
+* {forward}`TauCeti.exists_smul_top_inf_le_and_mem_ribetClasses_iff`: over a noetherian ring and
+  for a finite module $`P`, some $`k` has $`I^k P \cap \mathfrak{M} \subseteq I \cdot \mathfrak{M}`,
+  and then the Ribet classes are the push-forwards of the universal class of
+  $`\mathfrak{M} + I^k P` along the equivariant maps vanishing on $`I^k P`.
+* {forward}`TauCeti.mem_ribetClasses_iff_exists_map_universalClass_ofGL`: for homomorphisms
+  $`u_x : G \to \mathrm{GL}_n(O)`, $`\rho : G \to \mathrm{GL}_d(O)` and an ideal $`I`, if
+  $`I^k \prod_x M_n(O) \cap \mathfrak{M} \subseteq I \mathfrak{M}` then the Ribet classes in
+  $`H^1(G, O^d / I O^d)` are the push-forwards of the class of $`g \mapsto (u_x(g) - 1)_x` in
+  $`H^1(G, \mathfrak{M} + I^k \prod_x M_n(O))` along the equivariant maps vanishing on
+  $`I^k \prod_x M_n(O)`.
 
 ## References
 
-* K. A. Ribet, *A modular construction of unramified p-extensions of Q(μ_p)*, Invent. Math. 34
+* K. A. Ribet, _A modular construction of unramified p-extensions of Q(μ\_p)_, Invent. Math. 34
   (1976), 151–162.
-* M. F. Atiyah and I. G. Macdonald, *Introduction to Commutative Algebra*, Addison-Wesley, 1969,
+* M. F. Atiyah and I. G. Macdonald, _Introduction to Commutative Algebra_, Addison-Wesley, 1969,
   Chapter 10 (the Artin–Rees lemma).
 -/
 
@@ -73,12 +80,12 @@ variable {G O P V : Type u} [Group G] [CommRing O] [AddCommGroup P] [Module O P]
   [AddCommGroup V] [Module O V] {σ : Representation O G P} {ρ : Representation O G V}
   {z : G → P} (hz : ∀ g h, z (g * h) = z g + σ g (z h)) (W : Subrepresentation σ)
 
-/-- The **Ribet classes** relative to `z : G → M` for a representation `ρ` on `V`: the classes in
-`H¹(G, V)` of the Ribet cocycles (`TauCeti.ribetCocycles`), the `1`-cocycles `c` with
-`∑_g θ_g • c(g) = 0` whenever `∑_g θ_g • z(g) = 0`. For `z(g) = (u_x(g) - 1)_x` Ribet's method
-describes them as the classes of extensions of the trivial module by `V` in which a lift of `1` is
-killed by every `∑_g θ_g (g - 1)` with `∑_g θ_g (u_x(g) - 1) = 0` for all `x`; here they are
-defined through their cocycles. -/
+/-- The *Ribet classes* relative to $`z : G \to M` for a representation {lean}`ρ` on {lean}`V`: the
+classes in $`H^1(G, V)` of the Ribet cocycles ({name}`TauCeti.ribetCocycles`), the $`1`-cocycles
+$`c` with $`\sum_g \theta_g \cdot c(g) = 0` whenever $`\sum_g \theta_g \cdot z(g) = 0`. For
+$`z(g) = (u_x(g) - 1)_x` Ribet's method describes them as the classes of extensions of the trivial
+module by {lean}`V` in which a lift of $`1` is killed by every $`\sum_g \theta_g (g - 1)` with
+$`\sum_g \theta_g (u_x(g) - 1) = 0` for all $`x`; here they are defined through their cocycles. -/
 noncomputable def ribetClasses {M : Type*} [AddCommMonoid M] [Module O M] (z : G → M)
     (ρ : Representation O G V) : Submodule O (H1 (Rep.of ρ)) :=
   ((ribetCocycles O V z (fun g ↦ ρ g) ∅).comap (cocycles₁ (Rep.of ρ)).subtype).map
@@ -90,14 +97,14 @@ theorem mem_ribetClasses_iff {M : Type*} [AddCommMonoid M] [Module O M] {z : G �
       ∃ c : cocycles₁ (Rep.of ρ), ⇑c ∈ ribetCocycles O V z (fun g ↦ ρ g) ∅ ∧ H1π _ c = x :=
   Iff.rfl
 
-/-- The universal cocycle is a `1`-cocycle of the representation on `𝔐 + W`. -/
+/-- The universal cocycle is a $`1`-cocycle of the representation on $`\mathfrak{M} + W`. -/
 theorem universalCocycle_mem_cocycles₁ :
     universalCocycle hz W ∈ cocycles₁ (Rep.of (cocycleSpan hz ⊔ W).toRepresentation) :=
   (mem_cocycles₁_iff _).mpr fun g h ↦ by
     rw [universalCocycle_mul, add_comm]
 
-/-- The **universal class**: the class in `H¹(G, 𝔐 + W)` of the cocycle `z`, with values in the
-sum of the span `𝔐` of its values and a subrepresentation `W`. -/
+/-- The *universal class*: the class in $`H^1(G, \mathfrak{M} + W)` of the cocycle {lean}`z`, with
+values in the sum of the span $`\mathfrak{M}` of its values and a subrepresentation {lean}`W`. -/
 noncomputable def universalClass : H1 (Rep.of (cocycleSpan hz ⊔ W).toRepresentation) :=
   H1π _ ⟨universalCocycle hz W, universalCocycle_mem_cocycles₁ hz W⟩
 
@@ -106,7 +113,7 @@ theorem universalClass_def :
     universalClass hz W = H1π _ ⟨universalCocycle hz W, universalCocycle_mem_cocycles₁ hz W⟩ :=
   (rfl)
 
-/-- The push-forward of the universal class along `β` is the class of `β ∘ z`. -/
+/-- The push-forward of the universal class along {lean}`β` is the class of $`\beta \circ z`. -/
 theorem map_universalClass (β : (cocycleSpan hz ⊔ W).toRepresentation.IntertwiningMap ρ) :
     map (MonoidHom.id G) (Rep.ofHom β) 1 (universalClass hz W) =
       H1π (Rep.of ρ) (mapCocycles₁ (MonoidHom.id G) (Rep.ofHom β)
@@ -114,7 +121,7 @@ theorem map_universalClass (β : (cocycleSpan hz ⊔ W).toRepresentation.Intertw
           cocycles₁ (Rep.of (cocycleSpan hz ⊔ W).toRepresentation))) :=
   H1π_comp_map_apply _ _ _
 
-/-- The push-forward along `β` of the universal cocycle is `β ∘ z`. -/
+/-- The push-forward along {lean}`β` of the universal cocycle is $`\beta \circ z`. -/
 theorem coe_mapCocycles₁_universalCocycle
     (β : (cocycleSpan hz ⊔ W).toRepresentation.IntertwiningMap ρ) :
     ⇑(mapCocycles₁ (MonoidHom.id G) (Rep.ofHom β)
@@ -125,11 +132,12 @@ theorem coe_mapCocycles₁_universalCocycle
   ext g
   simpa using congrArg β (congrFun (cocycles₁.coe_mk _ (universalCocycle_mem_cocycles₁ hz W)) g)
 
-/-- **Ribet classes are the push-forwards of the universal class.** Let `z` be a cocycle for `σ`,
-`𝔐` the span of its values, `W` a subrepresentation and `I` an ideal with `W ∩ 𝔐 ⊆ I • 𝔐`, and
-let `I` kill `V`. Then the Ribet classes in `H¹(G, V)` are exactly the classes `β_*(d)`, for `d`
-the universal class in `H¹(G, 𝔐 + W)` and `β : 𝔐 + W → V` a `G`-equivariant linear map that
-vanishes on `W`. -/
+/-- *Ribet classes are the push-forwards of the universal class.* Let {lean}`z` be a cocycle for
+{lean}`σ`, $`\mathfrak{M}` the span of its values, {lean}`W` a subrepresentation and {lean}`I` an
+ideal with $`W \cap \mathfrak{M} \subseteq I \cdot \mathfrak{M}`, and let {lean}`I` kill {lean}`V`.
+Then the Ribet classes in $`H^1(G, V)` are exactly the classes $`\beta_*(d)`, for $`d` the universal
+class in $`H^1(G, \mathfrak{M} + W)` and $`\beta : \mathfrak{M} + W \to V` a {lean}`G`-equivariant
+linear map that vanishes on {lean}`W`. -/
 theorem mem_ribetClasses_iff_exists_map_universalClass {I : Ideal O}
     (hW : W.toSubmodule ⊓ Submodule.span O (Set.range z) ≤ I • Submodule.span O (Set.range z))
     (hV : Module.IsTorsionBySet O V I) {x : H1 (Rep.of ρ)} :
@@ -153,12 +161,13 @@ theorem mem_ribetClasses_iff_exists_map_universalClass {I : Ideal O}
     exact (mem_ribetCocycles_iff_exists_intertwiningMap hz W hW hV).mpr
       ⟨β, hβW, fun g ↦ Function.comp_apply, fun _ hg ↦ hg.elim⟩
 
-/-- **One power of `I` serves every Ribet class.** Over a noetherian ring, let `z` be a cocycle
-for `σ` with values in a finite module `P`, `𝔐` the span of its values, and `I` an ideal killing
-`V`. Then some `k` has `I ^ k P ∩ 𝔐 ⊆ I • 𝔐` (the Artin–Rees lemma), and for this `k` the Ribet
-classes in `H¹(G, V)` are exactly the classes `β_*(d)`, for `d` the universal class in
-`H¹(G, 𝔐 + I ^ k P)` and `β : 𝔐 + I ^ k P → V` a `G`-equivariant linear map vanishing on
-`I ^ k P`. -/
+/-- *One power of {lean}`I` serves every Ribet class.* Over a noetherian ring, let {lean}`z` be a
+cocycle for {lean}`σ` with values in a finite module {lean}`P`, $`\mathfrak{M}` the span of its
+values, and {lean}`I` an ideal killing {lean}`V`. Then some $`k` has
+$`I^k P \cap \mathfrak{M} \subseteq I \cdot \mathfrak{M}` (the Artin–Rees lemma), and for this $`k`
+the Ribet classes in $`H^1(G, V)` are exactly the classes $`\beta_*(d)`, for $`d` the universal
+class in $`H^1(G, \mathfrak{M} + I^k P)` and $`\beta : \mathfrak{M} + I^k P \to V` a
+{lean}`G`-equivariant linear map vanishing on $`I^k P`. -/
 theorem exists_smul_top_inf_le_and_mem_ribetClasses_iff [IsNoetherianRing O] [Module.Finite O P]
     {I : Ideal O} (hV : Module.IsTorsionBySet O V I) :
     ∃ k : ℕ, I ^ k • ⊤ ⊓ Submodule.span O (Set.range z) ≤ I • Submodule.span O (Set.range z) ∧
@@ -181,13 +190,15 @@ section Matrix
 variable {G X O n d : Type u} [Group G] [CommRing O] [Fintype n] [DecidableEq n] [Fintype d]
   [DecidableEq d]
 
-/-- **Ribet classes of a family of matrix representations.** Let `I` be an ideal of `O`,
-`u_x : G →* GL_n(O)` and `ρ : G →* GL_d(O)` homomorphisms, and `𝔐 ⊆ ∏_x M_n(O)` the span of the
-families `(u_x(g) - 1)_x`. If `I ^ k ∏_x M_n(O) ∩ 𝔐 ⊆ I 𝔐`, the Ribet classes in
-`H¹(G, O^d / I O^d)` are exactly the classes `β_*(d_k)`, for `d_k` the class of
-`g ↦ (u_x(g) - 1)_x` in `H¹(G, 𝔐 + I ^ k ∏_x M_n(O))` and `β` a `G`-equivariant linear map to
-`O^d / I O^d` vanishing on `I ^ k ∏_x M_n(O)`. For `O` noetherian and `X` finite such a `k`
-exists, by `TauCeti.exists_smul_top_inf_le_and_mem_ribetClasses_iff`. -/
+/-- *Ribet classes of a family of matrix representations.* Let {lean}`I` be an ideal of {lean}`O`,
+$`u_x` from $`G` to $`\operatorname{GL}_n(O)` and $`\rho` from $`G` to $`\operatorname{GL}_d(O)`
+homomorphisms, and $`\mathfrak{M} \subseteq \prod_x M_n(O)` the span of the families
+$`(u_x(g) - 1)_x`. If $`I^k \prod_x M_n(O) \cap \mathfrak{M} \subseteq I \mathfrak{M}`, the Ribet
+classes in $`H^1(G, O^d / I O^d)` are exactly the classes $`\beta_*(d_k)`, for $`d_k` the class of
+$`g \mapsto (u_x(g) - 1)_x` in $`H^1(G, \mathfrak{M} + I^k \prod_x M_n(O))` and $`\beta` a
+{lean}`G`-equivariant linear map to $`O^d / I O^d` vanishing on $`I^k \prod_x M_n(O)`. For {lean}`O`
+noetherian and {lean}`X` finite such a {lean}`k` exists, by
+{name}`TauCeti.exists_smul_top_inf_le_and_mem_ribetClasses_iff`. -/
 theorem mem_ribetClasses_iff_exists_map_universalClass_ofGL (u : X → G →* GL n O)
     (ρ : G →* GL d O) {I : Ideal O} {k : ℕ}
     (hk : I ^ k • ⊤ ⊓ Submodule.span O (Set.range fun g x ↦ (u x g : Matrix n n O) - 1) ≤

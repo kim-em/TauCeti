@@ -10,23 +10,26 @@ public import TauCeti.Algebra.GroupAction.Trivial
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Duality.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.H2ZMod
 import Mathlib.LinearAlgebra.Dimension.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation duality with cyclic coefficients
 
-In degree two, evaluation of an invariant endomorphism of `ZMod n` acts on cohomology by
-multiplication by its value at one. Evaluating at the identity endomorphism recovers the class,
-so `TauCeti.ContCohomology.dualityMap2_zmod_bijective` applies to every continuous additive
-action on `ZMod n`, including when `n = 0`.
+In degree two, evaluation of an invariant endomorphism of {forward_lean}`ZMod n` acts on cohomology
+by multiplication by its value at one. Evaluating at the identity endomorphism recovers the class,
+so {forward}`TauCeti.ContCohomology.dualityMap2_zmod_bijective` applies to every continuous additive
+action on {forward_lean}`ZMod n`, including when $`n = 0`.
 
-For a trivial action, evaluation at one identifies the internal hom with `ZMod n` as a
-`G`-module for every `n`. For finite cyclic coefficients the degree-zero duality map is
+For a trivial action, evaluation at one identifies the internal hom with {forward_lean}`ZMod n` as a
+$`G`-module for every $`n`. For finite cyclic coefficients the degree-zero duality map is
 scalar multiplication on second cohomology, and the degree-one map is the cup product of
 multiplication. These give the cyclic-coefficient case of local Tate duality.
 
 ## References
 
-* J.-P. Serre, *Structure de certains pro-p-groupes (d'après Demuškin)*, Séminaire Bourbaki 8
+* J.-P. Serre, _Structure de certains pro-p-groupes (d'après Demuškin)_, Séminaire Bourbaki 8
   (1962/63), exposé 252, §9.1.
 -/
 
@@ -46,11 +49,12 @@ variable [TopologicalSpace G]
 
 section ContinuousMul
 
-/-! The two statements about `α₂` need only continuous multiplication on `G`. -/
+/-! The two statements about $`\alpha_2` need only continuous multiplication on $`G`. -/
 
 variable [ContinuousMul G] [ContinuousSMul G (ZMod n)]
 
-/-- **`α₂` at `ZMod n` coefficients is scalar multiplication**: `α₂ b φ = φ 1 • b`. -/
+/-- *$`\alpha_2` at {lean}`ZMod n` coefficients is scalar multiplication*:
+$`\alpha_2 b \varphi = \varphi 1 \cdot b`. -/
 theorem dualityMap2_zmod (b : H2 G (ZMod n)) (φ : H0 G (InternalHom G (ZMod n) (ZMod n))) :
     dualityMap2 G (ZMod n) (ZMod n) b φ =
       InternalHom.zmodEquiv G (φ : InternalHom G (ZMod n) (ZMod n)) • b := by
@@ -64,9 +68,10 @@ theorem dualityMap2_zmod (b : H2 G (ZMod n)) (φ : H0 G (InternalHom G (ZMod n) 
       InternalHom.evalPairing_apply, InternalHom.toAddMonoidHom_apply_eq_smul]
     simp [zsmul_eq_mul, mul_comm]
 
-/-- **`α₂` at `ZMod n` coefficients is bijective**, for every group `G` with continuous
-multiplication acting continuously on `ZMod n`: under evaluation at `1` it sends `b` to `c ↦ c • b`,
-and a homomorphism out of `ZMod n` into a group killed by `n` is determined by its value at `1`. -/
+/-- *$`\alpha_2` at {lean}`ZMod n` coefficients is bijective*, for every group {lean}`G` with
+continuous multiplication acting continuously on {lean}`ZMod n`: under evaluation at $`1` it sends
+$`b` to $`c \mapsto c \cdot b`, and a homomorphism out of {lean}`ZMod n` into a group killed by
+{lean}`n` is determined by its value at $`1`. -/
 theorem dualityMap2_zmod_bijective : Function.Bijective (dualityMap2 G (ZMod n) (ZMod n)) := by
   -- the identity of `ZMod n` is an invariant element of the internal hom, with value `1` at `1`
   have hid : InternalHom.of G (AddMonoidHom.id (ZMod n)) ∈
@@ -103,24 +108,24 @@ section Evaluation
 
 variable [ContinuousSMul G (InternalHom G (ZMod n) (ZMod n))]
 
-/-- For a trivial action on `ZMod n`, the first cohomology of `InternalHom G (ZMod n) (ZMod n)` is
-that of `ZMod n`, along evaluation at `1`. -/
+/-- For a trivial action on {lean}`ZMod n`, the first cohomology of
+{lean}`InternalHom G (ZMod n) (ZMod n)` is that of {lean}`ZMod n`, along evaluation at $`1`. -/
 noncomputable def H1InternalHomZModEquiv :
     H1 G (InternalHom G (ZMod n) (ZMod n)) ≃+ H1 G (ZMod n) :=
   explicitCoeff1Equiv G (InternalHom G (ZMod n) (ZMod n)) (InternalHom.zmodEquiv G)
     continuous_of_discreteTopology continuous_of_discreteTopology (InternalHom.zmodEquiv_smul htriv)
 
-/-- For a trivial action on `ZMod n`, the second cohomology of `InternalHom G (ZMod n) (ZMod n)` is
-that of `ZMod n`, along evaluation at `1`. -/
+/-- For a trivial action on {lean}`ZMod n`, the second cohomology of
+{lean}`InternalHom G (ZMod n) (ZMod n)` is that of {lean}`ZMod n`, along evaluation at $`1`. -/
 noncomputable def H2InternalHomZModEquiv [ContinuousMul G] :
     H2 G (InternalHom G (ZMod n) (ZMod n)) ≃+ H2 G (ZMod n) :=
   explicitCoeff2Equiv G (InternalHom G (ZMod n) (ZMod n)) (InternalHom.zmodEquiv G)
     continuous_of_discreteTopology continuous_of_discreteTopology
     (InternalHom.zmodEquiv_smul htriv)
 
-/-- On cocycle classes, `H1InternalHomZModEquiv` evaluates the cocycle at `1` pointwise: it is the
-cocycle pushforward along `TauCeti.InternalHom.zmodEquiv`, whose values are given by
-`cocyclesMap1_apply`. -/
+/-- On cocycle classes, {name}`H1InternalHomZModEquiv` evaluates the cocycle at $`1` pointwise: it
+is the cocycle pushforward along {name}`TauCeti.InternalHom.zmodEquiv`, whose values are given by
+{name}`cocyclesMap1_apply`. -/
 theorem H1InternalHomZModEquiv_mk (c : Z1 G (InternalHom G (ZMod n) (ZMod n))) :
     H1InternalHomZModEquiv htriv (c : H1 G (InternalHom G (ZMod n) (ZMod n))) =
       (cocyclesMap1 G (InternalHom G (ZMod n) (ZMod n)) G (ZMod n) (ContinuousMonoidHom.id G)
@@ -130,9 +135,9 @@ theorem H1InternalHomZModEquiv_mk (c : Z1 G (InternalHom G (ZMod n) (ZMod n))) :
   rw [H1InternalHomZModEquiv, explicitCoeff1Equiv_mk]
   rfl
 
-/-- On cocycle classes, `H2InternalHomZModEquiv` evaluates the cocycle at `1` pointwise: it is the
-cocycle pushforward along `TauCeti.InternalHom.zmodEquiv`, whose values are given by
-`cocyclesMap2_apply`. -/
+/-- On cocycle classes, {name}`H2InternalHomZModEquiv` evaluates the cocycle at $`1` pointwise: it
+is the cocycle pushforward along {name}`TauCeti.InternalHom.zmodEquiv`, whose values are given by
+{name}`cocyclesMap2_apply`. -/
 theorem H2InternalHomZModEquiv_mk [ContinuousMul G]
     (c : Z2 G (InternalHom G (ZMod n) (ZMod n))) :
     H2InternalHomZModEquiv htriv (c : H2 G (InternalHom G (ZMod n) (ZMod n))) =
@@ -151,8 +156,9 @@ section Finite
 
 variable [NeZero n]
 
-/-- **`α₀` at trivial `ZMod n` coefficients is scalar multiplication**: `α₀ m b = m • b`, reading
-`b` in `H²(G, ZMod n)` through evaluation at `1`. -/
+/-- *$`\alpha_0` at trivial {lean}`ZMod n` coefficients is scalar multiplication*:
+$`\alpha_0 m b = m \cdot b`, reading {lean}`b` in $`H^2(G, \operatorname{ZMod}(n))` through
+evaluation at $`1`. -/
 theorem dualityMap0_zmod (m : H0 G (ZMod n)) (b : H2 G (InternalHom G (ZMod n) (ZMod n))) :
     dualityMap0 G (ZMod n) (ZMod n) m b = (m : ZMod n) • H2InternalHomZModEquiv htriv b := by
   induction b using QuotientAddGroup.induction_on with
@@ -166,8 +172,9 @@ theorem dualityMap0_zmod (m : H0 G (ZMod n)) (b : H2 G (InternalHom G (ZMod n) (
       InternalHom.toAddMonoidHom_apply_eq_smul]
     simp [zsmul_eq_mul]
 
-/-- **`α₁` at trivial `ZMod n` coefficients is the cup product of multiplication**:
-`α₁ a b = a ⌣ b`, reading `b` in `H¹(G, ZMod n)` through evaluation at `1`. -/
+/-- *$`\alpha_1` at trivial {lean}`ZMod n` coefficients is the cup product of multiplication*:
+$`\alpha_1(a, b) = a \smile b`, reading {lean}`b` in $`H^1(G, \operatorname{ZMod}(n))` through
+evaluation at $`1`. -/
 theorem dualityMap1_zmod (a : H1 G (ZMod n)) (b : H1 G (InternalHom G (ZMod n) (ZMod n))) :
     dualityMap1 G (ZMod n) (ZMod n) a b =
       explicitCup11 G (ZMod n) (ZMod n) (ZMod n) AddMonoidHom.mul continuous_mul
@@ -189,9 +196,11 @@ theorem dualityMap1_zmod (a : H1 G (ZMod n)) (b : H1 G (InternalHom G (ZMod n) (
         InternalHom.evalPairing_apply, InternalHom.toAddMonoidHom_apply_eq_smul]
       simp [htriv]
 
-/-- **`α₁` at trivial `ZMod n` coefficients is bijective exactly when the cup product of
-multiplication is a perfect pairing on `H¹(G, ZMod n)`**: by `dualityMap1_zmod`, `α₁` is
-`a ↦ a ⌣ -`, read on `H¹(G, Hom(ZMod n, ZMod n))` through evaluation at `1`. -/
+/-- *$`\alpha_1` at trivial {lean}`ZMod n` coefficients is bijective exactly when the cup product of
+multiplication is a perfect pairing on $`H^1(G, \operatorname{ZMod}(n))`*: by
+{name}`dualityMap1_zmod`, $`\alpha_1` is $`a \mapsto a \smile -`, read on
+$`H^1(G, \operatorname{Hom}(\operatorname{ZMod}(n), \operatorname{ZMod}(n)))` through evaluation at
+$`1`. -/
 theorem dualityMap1_zmod_bijective_iff :
     Function.Bijective (dualityMap1 G (ZMod n) (ZMod n)) ↔
       Function.Bijective (explicitCup11 G (ZMod n) (ZMod n) (ZMod n) AddMonoidHom.mul
@@ -203,9 +212,9 @@ theorem dualityMap1_zmod_bijective_iff :
     funext fun a => AddMonoidHom.ext fun b => by simp [dualityMap1_zmod htriv]
   rw [h, EquivLike.comp_bijective]
 
-/-- **`α₀` at trivial `ZMod n` coefficients is bijective when `H²(G, ZMod n)` is `ZMod n`**:
-under evaluation at `1` it sends `c` to multiplication by `c`, and every additive endomorphism of
-`ZMod n` is a multiplication. -/
+/-- *$`\alpha_0` at trivial {lean}`ZMod n` coefficients is bijective when
+$`H^2(G, \operatorname{ZMod}(n))` is {lean}`ZMod n`*: under evaluation at $`1` it sends $`c` to
+multiplication by $`c`, and every additive endomorphism of {lean}`ZMod n` is a multiplication. -/
 theorem dualityMap0_zmod_bijective_of_addEquiv (e : H2 G (ZMod n) ≃+ ZMod n) :
     Function.Bijective (dualityMap0 G (ZMod n) (ZMod n)) := by
   -- the class `w` of `H²(G, Hom(ZMod n, ZMod n))` whose invariant is `1`
@@ -227,8 +236,9 @@ theorem dualityMap0_zmod_bijective_of_addEquiv (e : H2 G (ZMod n) ≃+ ZMod n) :
     rw [dualityMap0_zmod htriv, ZMod.map_smul e, hk]
     simp only [map_nsmul, hw, smul_eq_mul, nsmul_eq_mul, mul_one, mul_comm]
 
-/-- **`α₀` at trivial `ZMod n` coefficients is bijective when `H²(G, ZMod n)` is free of rank one**:
-apply `dualityMap0_zmod_bijective_of_addEquiv` to the resulting additive equivalence. -/
+/-- *$`\alpha_0` at trivial {lean}`ZMod n` coefficients is bijective when
+$`H^2(G, \operatorname{ZMod}(n))` is free of rank one*: apply
+{name}`dualityMap0_zmod_bijective_of_addEquiv` to the resulting additive equivalence. -/
 theorem dualityMap0_zmod_bijective_of_finrank_eq_one [Module.Free (ZMod n) (H2 G (ZMod n))]
     (hrank : Module.finrank (ZMod n) (H2 G (ZMod n)) = 1) :
     Function.Bijective (dualityMap0 G (ZMod n) (ZMod n)) := by

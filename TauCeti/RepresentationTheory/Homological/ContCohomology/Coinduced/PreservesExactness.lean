@@ -10,25 +10,34 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.MonoEpi
 
 import all TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exactness of the smooth discrete coinduction functor
 
-For a closed subgroup of a profinite group, the functor `coindFunctor` sends a short exact
-sequence of smooth discrete representations to a short exact sequence. Exactness is expressed
-on the underlying modules: the first map is injective, the second is surjective, and the range
-of the first is the kernel of the second. This is the functorial form of the coefficient-level
-exactness in `ContCohomology.DiscreteShortExact.coind`.
+For a closed subgroup of a profinite group, the functor {forward_lean (ns := TauCeti)}`coindFunctor`
+sends a short exact sequence of smooth discrete representations to a short exact sequence. Exactness
+is expressed on the underlying modules: the first map is injective, the second is surjective, and
+the range of the first is the kernel of the second. This is the functorial form of the
+coefficient-level exactness in
+{name (full := TauCeti.ContCohomology.DiscreteShortExact.coind)}`ContCohomology.DiscreteShortExact.coind`.
 
-Read in the category, through `SmoothDiscreteTopRep.mono_iff_injective` and
-`SmoothDiscreteTopRep.epi_iff_surjective`: coinduction preserves monomorphisms from any subgroup
-(`coindFunctor_preservesMonomorphisms`), and epimorphisms from a closed one
-(`coindFunctor_preservesEpimorphisms`). Preservation of monomorphisms and epimorphisms alone does
-not recover exactness in the middle, which is why `coindFunctor_map_shortExact` is stated on
-underlying maps.
+Read in the category, through
+{name (full := TauCeti.SmoothDiscreteTopRep.mono_iff_injective)}`SmoothDiscreteTopRep.mono_iff_injective`
+and
+{name (full := TauCeti.SmoothDiscreteTopRep.epi_iff_surjective)}`SmoothDiscreteTopRep.epi_iff_surjective`:
+coinduction preserves monomorphisms from any subgroup
+({forward (full := TauCeti.coindFunctor_preservesMonomorphisms)}`coindFunctor_preservesMonomorphisms`),
+and epimorphisms from a closed one
+({forward (full := TauCeti.coindFunctor_preservesEpimorphisms)}`coindFunctor_preservesEpimorphisms`).
+Preservation of monomorphisms and epimorphisms alone does not recover exactness in the middle, which
+is why {forward (full := TauCeti.coindFunctor_map_shortExact)}`coindFunctor_map_shortExact` is
+stated on underlying maps.
 
 This exactness supplies the coinduced coefficient sequences used in continuous Shapiro's lemma
-and dimension shifting. See Ribes–Zalesskii, *Profinite Groups*, Theorem 6.10.5.
+and dimension shifting. See Ribes–Zalesskii, _Profinite Groups_, Theorem 6.10.5.
 -/
 
 public section

@@ -9,38 +9,44 @@ public import Mathlib.Topology.Algebra.IsUniformGroup.DiscreteSubgroup
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.ClassModule.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
 public import TauCeti.Topology.Algebra.Group.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The class module under change of group
 
-Let `V ≤ W` be subgroups of a topological group `G`, with `V` open and normal in `G`. The pair
-`V.subgroupOf W ◁ W`, computed inside the group `W`, has its own class module
-`(V.subgroupOf W)^ab(p)` with the conjugation action of `W ⧸ V.subgroupOf W`, and its own class
-`u_{W/V}(p)`. This file identifies these with the restriction of the data of the pair `V ◁ G` to the
-subgroup `W.map (mk' V)` of `G ⧸ V`:
+Let $`V \le W` be subgroups of a topological group $`G`, with $`V` open and normal in $`G`. The pair
+$`\operatorname{subgroupOf}(V, W) \triangleleft W`, computed inside the group $`W`, has its own
+class module $`\operatorname{subgroupOf}(V, W)^{\mathrm{ab}}(p)` with the conjugation action of
+$`W / \operatorname{subgroupOf}(V, W)`, and its own class $`u_{W/V}(p)`. This file identifies these
+with the restriction of the data of the pair $`V \triangleleft G` to the subgroup
+$`\operatorname{map}(\operatorname{mk}'(V), W)` of $`G / V`:
 
-* the groups are identified by `Subgroup.quotientSubgroupOfEquivMap`,
-  `W ⧸ V.subgroupOf W ≃ₜ* W.map (mk' V)`;
-* the coefficients are identified by `TauCeti.abelianizationProPSubgroupOfEquiv`,
-  `(V.subgroupOf W)^ab(p) ≃ₜ* V^ab(p)`, which intertwines the two conjugation actions
-  (`TauCeti.abelianizationProPSubgroupOfEquiv_smul`);
+* the groups are identified by {name}`Subgroup.quotientSubgroupOfEquivMap`,
+  $`W / \operatorname{subgroupOf}(V, W) \simeq_{t*} \operatorname{map}(\operatorname{mk}'(V), W)`;
+* the coefficients are identified by {forward}`TauCeti.abelianizationProPSubgroupOfEquiv`,
+  $`\operatorname{subgroupOf}(V, W)^{\mathrm{ab}}(p) \simeq_{t*} V^{\mathrm{ab}}(p)`, which
+  intertwines the two conjugation actions
+  ({forward}`TauCeti.abelianizationProPSubgroupOfEquiv_smul`);
 * the compatible-pair pullbacks along this pair are additive equivalences
-  `TauCeti.abelianizationProPSubgroupOfH1Equiv` and `TauCeti.abelianizationProPSubgroupOfH2Equiv`
-  on explicit `H¹` and `H²`;
-* the latter carries `u_{W/V}(p)` to the restriction of `u_{G/V}(p)` to `W.map (mk' V)`
-  (`TauCeti.abelianizationProPSubgroupOfH2Equiv_class`).
+  {forward}`TauCeti.abelianizationProPSubgroupOfH1Equiv` and
+  {forward}`TauCeti.abelianizationProPSubgroupOfH2Equiv` on explicit $`H^1` and $`H^2`;
+* the latter carries $`u_{W/V}(p)` to the restriction of $`u_{G/V}(p)` to
+  $`\operatorname{map}(\operatorname{mk}'(V), W)`
+  ({forward}`TauCeti.abelianizationProPSubgroupOfH2Equiv_class`).
 
 The last statement is not a tautology: the two classes are defined by factor sets built from
-different representatives, chosen by `Quotient.out` in `W ⧸ V.subgroupOf W` and in `G ⧸ V`
-respectively. If `a_s = c_s * b_s` relates the two choices of representatives of `s`, with
-`c_s ∈ V`, the two factor sets differ by the coboundary of `s ↦ [c_s]`.
+different representatives, chosen by {name}`Quotient.out` in $`W / \operatorname{subgroupOf}(V, W)`
+and in $`G / V` respectively. If $`a_s = c_s \cdot b_s` relates the two choices of representatives
+of $`s`, with $`c_s \in V`, the two factor sets differ by the coboundary of $`s \mapsto [c_s]`.
 
-This is how statements about the class module of a pair `V ◁ W` with `W` an open subgroup of `G`
-are read off from statements about the pair `V ◁ G`, and conversely.
+This is how statements about the class module of a pair $`V \triangleleft W` with $`W` an open
+subgroup of $`G` are read off from statements about the pair $`V \triangleleft G`, and conversely.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   Proposition (3.6.1)(i).
 -/
 
@@ -60,16 +66,18 @@ section Coefficients
 
 variable {V W : Subgroup G} (hVW : V ≤ W)
 
-/-- For subgroups `V ≤ W`, the maximal pro-`p` abelian quotient of `V`, computed inside `W`, is
-the one computed inside `G`: the isomorphism `(V.subgroupOf W)^ab(p) ≃ₜ* V^ab(p)` induced by
-`Subgroup.subgroupOfContinuousMulEquivOfLe`. -/
+/-- For subgroups $`V \le W`, the maximal pro-{lean}`p` abelian quotient of {lean}`V`, computed
+inside {lean}`W`, is the one computed inside {lean}`G`: the isomorphism
+$`\operatorname{subgroupOf}(V, W)^{\mathrm{ab}}(p) \simeq_{t*} V^{\mathrm{ab}}(p)` induced by
+{name}`Subgroup.subgroupOfContinuousMulEquivOfLe`.
+-/
 noncomputable def abelianizationProPSubgroupOfEquiv :
     abelianizationProP p W (V.subgroupOf W) ≃ₜ* abelianizationProP p G V :=
   let e := (Subgroup.subgroupOfContinuousMulEquivOfLe hVW).topologicalAbelianizationCongr
   e.quotientCongr _ _ (map_proPKernel_eq (p := p) e)
 
-/-- `abelianizationProPSubgroupOfEquiv` sends the class of an element of `V.subgroupOf W` to the
-class of the same element of `V`. -/
+/-- {name}`abelianizationProPSubgroupOfEquiv` sends the class of an element of
+{lean}`V.subgroupOf W` to the class of the same element of {lean}`V`. -/
 @[simp]
 theorem abelianizationProPSubgroupOfEquiv_mk (w : W) (hw : w ∈ V.subgroupOf W) :
     abelianizationProPSubgroupOfEquiv p hVW (abelianizationProPMk p W (V.subgroupOf W) ⟨w, hw⟩) =
@@ -78,8 +86,9 @@ theorem abelianizationProPSubgroupOfEquiv_mk (w : W) (hw : w ∈ V.subgroupOf W)
   exact (ContinuousMulEquiv.quotientCongr_mk _ _ _ _ _).trans
     (congrArg _ (ContinuousMulEquiv.topologicalAbelianizationCongr_mk _ _))
 
-/-- `abelianizationProPSubgroupOfEquiv` intertwines conjugation by `w : W` on
-`(V.subgroupOf W)^ab(p)` with conjugation by `w` on `V^ab(p)`. -/
+/-- {name}`abelianizationProPSubgroupOfEquiv` intertwines conjugation by $`w : W` on
+$`\operatorname{subgroupOf}(V, W)^{\mathrm{ab}}(p)` with conjugation by {lean}`w` on
+$`V^{\mathrm{ab}}(p)`. -/
 theorem abelianizationProPSubgroupOfEquiv_mk_smul [V.Normal] (w : W)
     (x : abelianizationProP p W (V.subgroupOf W)) :
     abelianizationProPSubgroupOfEquiv p hVW ((w : W ⧸ V.subgroupOf W) • x) =
@@ -91,9 +100,10 @@ theorem abelianizationProPSubgroupOfEquiv_mk_smul [V.Normal] (w : W)
 
 variable [V.Normal] (hV : IsOpen (V : Set G))
 
-/-- `abelianizationProPSubgroupOfEquiv` intertwines the action of `W ⧸ V.subgroupOf W` on
-`(V.subgroupOf W)^ab(p)` with the action of its image in `G ⧸ V` on `V^ab(p)`, the two quotients
-being identified by `Subgroup.quotientSubgroupOfEquivMap`. -/
+/-- {name}`abelianizationProPSubgroupOfEquiv` intertwines the action of {lean}`W ⧸ V.subgroupOf W`
+on $`\operatorname{subgroupOf}(V, W)^{\mathrm{ab}}(p)` with the action of its image in $`G / V` on
+$`V^{\mathrm{ab}}(p)`, the two quotients being identified by
+{name}`Subgroup.quotientSubgroupOfEquivMap`. -/
 theorem abelianizationProPSubgroupOfEquiv_smul (q : W ⧸ V.subgroupOf W)
     (x : abelianizationProP p W (V.subgroupOf W)) :
     abelianizationProPSubgroupOfEquiv p hVW (q • x) =
@@ -102,9 +112,9 @@ theorem abelianizationProPSubgroupOfEquiv_smul (q : W ⧸ V.subgroupOf W)
   induction q using QuotientGroup.induction_on with
   | H w => rw [abelianizationProPSubgroupOfEquiv_mk_smul, coe_quotientSubgroupOfEquivMap_mk]
 
-/-- On the additive coefficient modules, `abelianizationProPSubgroupOfEquiv` carries the action of
-`(quotientSubgroupOfEquivMap V W hV).symm s` to the action of `s`. This is the compatibility
-under which the pair of these two isomorphisms induces maps on explicit cohomology. -/
+/-- On the additive coefficient modules, {name}`abelianizationProPSubgroupOfEquiv` carries the
+action of {lean}`(quotientSubgroupOfEquivMap V W hV).symm s` to the action of {lean}`s`. This is the
+compatibility under which the pair of these two isomorphisms induces maps on explicit cohomology. -/
 theorem abelianizationProPSubgroupOfEquiv_toAdditive_smul (s : W.map (QuotientGroup.mk' V))
     (x : Additive (abelianizationProP p W (V.subgroupOf W))) :
     (abelianizationProPSubgroupOfEquiv p hVW).toMulEquiv.toAdditive
@@ -121,9 +131,11 @@ section Cohomology
 
 variable {V W : Subgroup G} [V.Normal] (hVW : V ≤ W) (hV : IsOpen (V : Set G))
 
-/-- The change of group on explicit `H¹`: the compatible-pair pullback along
-`(quotientSubgroupOfEquivMap V W hV).symm` and `abelianizationProPSubgroupOfEquiv p hVW`, an
-isomorphism `H¹(W ⧸ V.subgroupOf W, (V.subgroupOf W)^ab(p)) ≃+ H¹(W.map (mk' V), V^ab(p))`. -/
+/-- The change of group on explicit $`H^1`: the compatible-pair pullback along
+{lean}`(quotientSubgroupOfEquivMap V W hV).symm` and
+{lean}`abelianizationProPSubgroupOfEquiv p hVW`, an isomorphism
+$`H^1(W / \operatorname{subgroupOf}(V, W), \operatorname{subgroupOf}(V, W)^{\mathrm{ab}}(p)) \simeq_{+} H^1(\operatorname{map}(\operatorname{mk}'(V), W), V^{\mathrm{ab}}(p))`.
+-/
 noncomputable def abelianizationProPSubgroupOfH1Equiv :
     H1 (W ⧸ V.subgroupOf W) (Additive (abelianizationProP p W (V.subgroupOf W))) ≃+
       H1 (W.map (QuotientGroup.mk' V)) (Additive (abelianizationProP p G V)) :=
@@ -135,7 +147,8 @@ noncomputable def abelianizationProPSubgroupOfH1Equiv :
     (by exact (abelianizationProPSubgroupOfEquiv p hVW).symm.continuous)
     (abelianizationProPSubgroupOfEquiv_toAdditive_smul p hVW hV)
 
-/-- `abelianizationProPSubgroupOfH1Equiv` is `explicitMap1Equiv` along its compatible pair. -/
+/-- {name}`abelianizationProPSubgroupOfH1Equiv` is {name}`explicitMap1Equiv` along its compatible
+pair. -/
 theorem abelianizationProPSubgroupOfH1Equiv_def :
     abelianizationProPSubgroupOfH1Equiv p hVW hV =
       explicitMap1Equiv (W ⧸ V.subgroupOf W)
@@ -148,9 +161,11 @@ theorem abelianizationProPSubgroupOfH1Equiv_def :
         (abelianizationProPSubgroupOfEquiv_toAdditive_smul p hVW hV) :=
   (rfl)
 
-/-- The change of group on explicit `H²`: the compatible-pair pullback along
-`(quotientSubgroupOfEquivMap V W hV).symm` and `abelianizationProPSubgroupOfEquiv p hVW`, an
-isomorphism `H²(W ⧸ V.subgroupOf W, (V.subgroupOf W)^ab(p)) ≃+ H²(W.map (mk' V), V^ab(p))`. -/
+/-- The change of group on explicit $`H^2`: the compatible-pair pullback along
+{lean}`(quotientSubgroupOfEquivMap V W hV).symm` and
+{lean}`abelianizationProPSubgroupOfEquiv p hVW`, an isomorphism
+$`H^2(W / \operatorname{subgroupOf}(V, W), \operatorname{subgroupOf}(V, W)^{\mathrm{ab}}(p)) \simeq_{+} H^2(\operatorname{map}(\operatorname{mk}'(V), W), V^{\mathrm{ab}}(p))`.
+-/
 noncomputable def abelianizationProPSubgroupOfH2Equiv :
     H2 (W ⧸ V.subgroupOf W) (Additive (abelianizationProP p W (V.subgroupOf W))) ≃+
       H2 (W.map (QuotientGroup.mk' V)) (Additive (abelianizationProP p G V)) :=
@@ -162,7 +177,8 @@ noncomputable def abelianizationProPSubgroupOfH2Equiv :
     (by exact (abelianizationProPSubgroupOfEquiv p hVW).symm.continuous)
     (abelianizationProPSubgroupOfEquiv_toAdditive_smul p hVW hV)
 
-/-- `abelianizationProPSubgroupOfH2Equiv` is `explicitMap2Equiv` along its compatible pair. -/
+/-- {name}`abelianizationProPSubgroupOfH2Equiv` is {name}`explicitMap2Equiv` along its compatible
+pair. -/
 theorem abelianizationProPSubgroupOfH2Equiv_def :
     abelianizationProPSubgroupOfH2Equiv p hVW hV =
       explicitMap2Equiv (W ⧸ V.subgroupOf W)
@@ -175,9 +191,9 @@ theorem abelianizationProPSubgroupOfH2Equiv_def :
         (abelianizationProPSubgroupOfEquiv_toAdditive_smul p hVW hV) :=
   (rfl)
 
-/-- **NSW (3.6.1)(i).** The change of group carries the class `u_{W/V}(p)` of the pair
-`V.subgroupOf W ◁ W` to the restriction of the class `u_{G/V}(p)` to the subgroup `W.map (mk' V)`
-of `G ⧸ V`. -/
+/-- *NSW (3.6.1)(i).* The change of group carries the class $`u_{W/V}(p)` of the pair
+$`\operatorname{subgroupOf}(V, W) \triangleleft W` to the restriction of the class $`u_{G/V}(p)` to
+the subgroup $`\operatorname{map}(\operatorname{mk}'(V), W)` of $`G / V`. -/
 theorem abelianizationProPSubgroupOfH2Equiv_class :
     abelianizationProPSubgroupOfH2Equiv p hVW hV
         (abelianizationProPClass p W (V.subgroupOf W) (W.subgroupOf_isOpen V hV)) =

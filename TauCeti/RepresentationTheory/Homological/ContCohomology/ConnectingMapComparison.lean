@@ -8,20 +8,27 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologyComparison
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ContinuousCohomologyIso
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.HomologySequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The explicit and canonical connecting maps agree
 
-A short exact sequence `0 → A → B → C → 0` of discrete modules over a compact group `G` has two
-connecting maps in low degrees: the explicit ones
-`TauCeti.ContCohomology.DiscreteShortExact.explicitDelta0 : H⁰(G, C) → H¹(G, A)` and
-`explicitDelta1 : H¹(G, C) → H²(G, A)`, defined on inhomogeneous cochains, and the canonical
-`TauCeti.ContCohomology.DiscreteShortExact.delta`, defined in every degree by the snake lemma on
-Mathlib's homogeneous cochains. This file proves that the comparison isomorphisms
-`explicitH0IsoContinuousCohomology`, `explicitH1IsoContinuousCohomology` and
-`explicitH2IsoContinuousCohomology` carry the first to the second in degrees zero and one:
+A short exact sequence $`0 \to A \to B \to C \to 0` of discrete modules over a compact group $`G`
+has two connecting maps in low degrees: the explicit ones
+{name}`TauCeti.ContCohomology.DiscreteShortExact.explicitDelta0` $`: H^0(G, C) \to H^1(G, A)` and
+{name}`TauCeti.ContCohomology.DiscreteShortExact.explicitDelta1` $`: H^1(G, C) \to H^2(G, A)`,
+defined on inhomogeneous cochains, and the canonical
+{name}`TauCeti.ContCohomology.DiscreteShortExact.delta`, defined in every degree by the snake lemma
+on Mathlib's homogeneous cochains. This file proves that the comparison isomorphisms
+{forward_lean (ns := TauCeti.ContCohomology.DiscreteShortExact)}`explicitH0IsoContinuousCohomology`,
+{forward_lean (ns := TauCeti.ContCohomology.DiscreteShortExact)}`explicitH1IsoContinuousCohomology`
+and
+{forward_lean (ns := TauCeti.ContCohomology.DiscreteShortExact)}`explicitH2IsoContinuousCohomology`
+carry the first to the second in degrees zero and one:
 
-```text
+```
 H⁰(G, C) --explicitDelta0--> H¹(G, A)        H¹(G, C) --explicitDelta1--> H²(G, A)
     |                            |                |                            |
     ≅                            ≅                ≅                            ≅
@@ -31,20 +38,20 @@ H⁰_cont(G, C) ----delta 0--> H¹_cont(G, A)   H¹_cont(G, C) ----delta 1--> H�
 
 So a statement about the long exact sequence proved on explicit cocycles, such as the Kummer
 description of the connecting map, is a statement about the canonical long exact sequence.
-Conversely, exactness of the canonical sequence at `H²(G, C)` transports to the explicit model,
-where no `H³` exists: if `H³(G, A)` vanishes, the explicit coefficient map `H²(G, B) → H²(G, C)`
-is surjective.
+Conversely, exactness of the canonical sequence at $`H^2(G, C)` transports to the explicit model,
+where no $`H^3` exists: if $`H^3(G, A)` vanishes, the explicit coefficient map
+$`H^2(G, B) \to H^2(G, C)` is surjective.
 
 ## Main results
 
-* `TauCeti.ContCohomology.DiscreteShortExact.explicitIso_delta0`: the degree-zero square.
-* `TauCeti.ContCohomology.DiscreteShortExact.explicitIso_delta1`: the degree-one square.
-* `TauCeti.ContCohomology.DiscreteShortExact.explicitCoeff2_proj_surjective_of_subsingleton`:
-  vanishing of `H³(G, A)` makes the explicit `H²(G, B) → H²(G, C)` surjective.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.explicitIso_delta0`: the degree-zero square.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.explicitIso_delta1`: the degree-one square.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.explicitCoeff2_proj_surjective_of_subsingleton`:
+  vanishing of $`H^3(G, A)` makes the explicit $`H^2(G, B) \to H^2(G, C)` surjective.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Springer (2008),
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Springer (2008),
   (1.3.2) for the long exact sequence, and Ch. I, §2 for the comparison of inhomogeneous and
   homogeneous cochains.
 -/
@@ -74,9 +81,9 @@ variable [CompactSpace G]
 -- lemmas of `ComparisonDegreeTwo.lean` do: the carriers of the cohomology objects in the implicit
 -- arguments of the applied morphism are beta-reduced by `simp` before it looks a term up, so the
 -- plain form is never found.
-/-- **The explicit and canonical connecting maps agree in degree zero.** Under the comparisons of
-`H⁰` and `H¹` with Mathlib's continuous cohomology, the explicit connecting map
-`explicitDelta0 : H⁰(G, C) → H¹(G, A)` is the canonical `delta 0`. -/
+/-- *The explicit and canonical connecting maps agree in degree zero.* Under the comparisons of
+$`H^0` and $`H^1` with Mathlib's continuous cohomology, the explicit connecting map
+{name}`explicitDelta0` $`: H^0(G, C) \to H^1(G, A)` is the canonical $`\operatorname{delta}(0)`. -/
 @[simp]
 theorem explicitIso_delta0 (x : H0 G C) :
     (dsimp% only (S.delta 0).hom ((explicitH0IsoContinuousCohomology G C).hom x)) =
@@ -131,9 +138,9 @@ theorem explicitIso_delta0 (x : H0 G C) :
           explicitH1IsoContinuousCohomology_hom_apply, AddEquiv.apply_symm_apply,
           QuotientAddGroup.mk'_apply]
 
-/-- **The explicit and canonical connecting maps agree in degree one.** Under the comparisons of
-`H¹` and `H²` with Mathlib's continuous cohomology, the explicit connecting map
-`explicitDelta1 : H¹(G, C) → H²(G, A)` is the canonical `delta 1`. -/
+/-- *The explicit and canonical connecting maps agree in degree one.* Under the comparisons of
+$`H^1` and $`H^2` with Mathlib's continuous cohomology, the explicit connecting map
+{name}`explicitDelta1` $`: H^1(G, C) \to H^2(G, A)` is the canonical $`\operatorname{delta}(1)`. -/
 @[simp]
 theorem explicitIso_delta1 (x : DiscreteH1 G C) :
     (dsimp% only (S.delta 1).hom ((explicitH1IsoContinuousCohomology G C).hom x)) =
@@ -187,9 +194,9 @@ theorem explicitIso_delta1 (x : DiscreteH1 G C) :
         rw [hδ, explicitH2IsoContinuousCohomology_hom_apply, AddEquiv.apply_symm_apply]
 
 omit [ContinuousSMul G A] in
-/-- **Vanishing of `H³(G, A)` makes `H²(G, B) → H²(G, C)` surjective** on the explicit second
-cohomology. The canonical connecting map `H²(G, C) → H³(G, A)` is zero, so exactness of the
-canonical long exact sequence at `H²(G, C)` makes the canonical coefficient map onto, and the
+/-- *Vanishing of $`H^3(G, A)` makes $`H^2(G, B) \to H^2(G, C)` surjective* on the explicit second
+cohomology. The canonical connecting map $`H^2(G, C) \to H^3(G, A)` is zero, so exactness of the
+canonical long exact sequence at $`H^2(G, C)` makes the canonical coefficient map onto, and the
 degree-two comparison carries it to the explicit coefficient map. -/
 theorem explicitCoeff2_proj_surjective_of_subsingleton
     [Subsingleton (continuousCohomology 3 (ofDiscreteModule ℤ G A))] :

@@ -9,49 +9,53 @@ public import Mathlib.Algebra.Module.LocalizedModule.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Topology.Homology
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Additive
 public import TauCeti.Topology.Algebra.Module.ContinuousMapLocalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous cohomology commutes with localization of the coefficients
 
-Let `G` be a compact group, `S` a submonoid of the coefficient ring `k` and `f : X ⟶ Y` a
-morphism of topological representations of `G` which is a localization at `S` in the following
-topological sense:
+Let $`G` be a compact group, $`S` a submonoid of the coefficient ring $`k` and
+$`f : X \longrightarrow Y` a morphism of topological representations of $`G` which is a localization
+at $`S` in the following topological sense:
 
-* its kernel is killed by a single `s₀ ∈ S`;
-* it lifts continuous maps from compact spaces up to `S`: for every continuous `y : Z → Y` with
-  `Z` compact there are `s ∈ S` and a continuous `x : Z → X` with `f ∘ x = s • y`;
-* every `s ∈ S` acts invertibly on `Y`, through a morphism of representations.
+* its kernel is killed by a single $`s_0 \in S`;
+* it lifts continuous maps from compact spaces up to $`S`: for every continuous $`y : Z \to Y` with
+  $`Z` compact there are $`s \in S` and a continuous $`x : Z \to X` with $`f \circ x = s \cdot y`;
+* every $`s \in S` acts invertibly on $`Y`, through a morphism of representations.
 
-Then `Hⁿ(G, f) : Hⁿ(G, X) → Hⁿ(G, Y)` is a localization at `S`
-(`TauCeti.ContinuousCohomology.isLocalizedModule_coeffMap`).
+Then $`H^n(G, f) : H^n(G, X) \to H^n(G, Y)` is a localization at $`S`
+({forward}`TauCeti.ContinuousCohomology.isLocalizedModule_coeffMap`).
 
-The two lifting conditions pass from `X → Y` to every term `C(G, C(G, …, X)) → C(G, C(G, …, Y))`
-of Mathlib's coinduced resolution, with the same `s₀`. For the kernel this is pointwise. For the
-lifting this is currying: a continuous map `Z → C(G, Y)` is a continuous map `Z × G → Y`, and
-`Z × G` is again compact. On the homogeneous cochains, the `G`-invariant elements of the
-resolution, a lift `x` of `s • y` need not be invariant, but `g • x - x` lies in the kernel, so
-`s₀ • x` is invariant. The same device turns a lift of a cocycle into a cocycle and a lift of a
-coboundary relation into one. Neither flatness of the localization nor any comparison of
-complexes is used.
+The two lifting conditions pass from $`X \to Y` to every term
+$`C(G, C(G, \ldots, X)) \to C(G, C(G, \ldots, Y))` of Mathlib's coinduced resolution, with the same
+$`s_0`. For the kernel this is pointwise. For the lifting this is currying: a continuous map
+$`Z \to C(G, Y)` is a continuous map $`Z \times G \to Y`, and $`Z \times G` is again compact. On the
+homogeneous cochains, the $`G`-invariant elements of the resolution, a lift $`x` of $`s \cdot y`
+need not be invariant, but $`g \cdot x - x` lies in the kernel, so $`s_0 \cdot x` is invariant. The
+same device turns a lift of a cocycle into a cocycle and a lift of a coboundary relation into one.
+Neither flatness of the localization nor any comparison of complexes is used.
 
-For a compact space `X`, `C(X, T) → C(X, V)` is a localization when `T` is an open absorbing
-submodule of `V` (`TauCeti.isLocalizedModule_compLeftContinuous_subtypeL`).
-`TopRep.exists_map_eq_smul_of_isOpen` supplies the lifting hypothesis in
-that situation, given a continuous section of `f` over the open submodule.
+For a compact space $`X`, $`C(X, T) \to C(X, V)` is a localization when $`T` is an open absorbing
+submodule of $`V` ({name}`TauCeti.isLocalizedModule_compLeftContinuous_subtypeL`).
+{forward}`TopRep.exists_map_eq_smul_of_isOpen` supplies the lifting hypothesis in
+that situation, given a continuous section of $`f` over the open submodule.
 
 ## Main results
 
-* `TauCeti.ContinuousCohomology.exists_coeffMap_eq_smul`: every class of `Hⁿ(G, Y)` times some
-  `s ∈ S` comes from `Hⁿ(G, X)`.
-* `TauCeti.ContinuousCohomology.exists_smul_eq_zero_of_coeffMap_eq_zero`: a class of `Hⁿ(G, X)`
-  mapping to zero is killed by some `s ∈ S`.
-* `TauCeti.ContinuousCohomology.isLocalizedModule_coeffMap`: `Hⁿ(G, f)` is a localization at `S`.
-* `TopRep.exists_map_eq_smul_of_isOpen`: the lifting hypothesis from a
+* {forward}`TauCeti.ContinuousCohomology.exists_coeffMap_eq_smul`: every class of $`H^n(G, Y)` times
+  some $`s \in S` comes from $`H^n(G, X)`.
+* {forward}`TauCeti.ContinuousCohomology.exists_smul_eq_zero_of_coeffMap_eq_zero`: a class of
+  $`H^n(G, X)` mapping to zero is killed by some $`s \in S`.
+* {forward}`TauCeti.ContinuousCohomology.isLocalizedModule_coeffMap`: $`H^n(G, f)` is a localization
+  at $`S`.
+* {forward}`TopRep.exists_map_eq_smul_of_isOpen`: the lifting hypothesis from a
   continuous section over an open absorbing submodule.
 
 ## References
 
-* K. Rubin, *Euler Systems*, Appendix B, §2, Proposition 2.4.
+* K. Rubin, _Euler Systems_, Appendix B, §2, Proposition 2.4.
 -/
 
 public section
@@ -70,8 +74,8 @@ variable {k : Type*} [Ring k] [TopologicalSpace k] (S : Submonoid k)
   {G : Type v} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   {X Y : TopRep.{v} k G} (f : X ⟶ Y)
 
-/-- If a single `s ∈ S` kills the kernel of `f`, it kills the kernel of the map induced by `f` on
-every term of the coinduced resolution. -/
+/-- If a single $`s \in S` kills the kernel of {lean}`f`, it kills the kernel of the map induced by
+{lean}`f` on every term of the coinduced resolution. -/
 private theorem exists_smul_eq_zero_of_resolutionMap_eq_zero
     (hker : ∃ s ∈ S, ∀ a, f.hom a = 0 → s • a = 0) :
     ∃ s ∈ S, ∀ (n : ℕ) (a : (resolutionX X n).V),
@@ -87,8 +91,8 @@ private theorem exists_smul_eq_zero_of_resolutionMap_eq_zero
 
 variable [CompactSpace G]
 
-/-- If `f` lifts continuous maps from compact spaces up to `S`, so does the map it induces on
-every term of the coinduced resolution of a compact group. -/
+/-- If {lean}`f` lifts continuous maps from compact spaces up to {lean}`S`, so does the map it
+induces on every term of the coinduced resolution of a compact group. -/
 private theorem exists_resolutionMap_eq_smul
     (hlift : ∀ (Z : Type v) [TopologicalSpace Z] [CompactSpace Z] (y : C(Z, Y.V)),
       ∃ s ∈ S, ∃ x : C(Z, X.V), ∀ z, f.hom (x z) = s • y z) (n : ℕ)
@@ -107,8 +111,9 @@ private theorem exists_resolutionMap_eq_smul
 
 variable {S f}
 
-/-- **Homogeneous cochains lift up to `S`.** Under the two lifting hypotheses on `f`, every
-homogeneous cochain of `Y` times some `s ∈ S` is the image of a homogeneous cochain of `X`. -/
+/-- *Homogeneous cochains lift up to {lean}`S`.* Under the two lifting hypotheses on {lean}`f`,
+every homogeneous cochain of {lean}`Y` times some $`s \in S` is the image of a homogeneous cochain
+of {lean}`X`. -/
 theorem exists_cochainsMap_eq_smul (hker : ∃ s ∈ S, ∀ a, f.hom a = 0 → s • a = 0)
     (hlift : ∀ (Z : Type v) [TopologicalSpace Z] [CompactSpace Z] (y : C(Z, Y.V)),
       ∃ s ∈ S, ∃ x : C(Z, X.V), ∀ z, f.hom (x z) = s • y z) (n : ℕ)
@@ -134,8 +139,8 @@ theorem exists_cochainsMap_eq_smul (hker : ∃ s ∈ S, ∀ a, f.hom a = 0 → s
   refine (coe_cochainsMap_f_apply (ContinuousMonoidHom.id G) f n ⟨s₀ • F, hinv⟩).trans ?_
   rw [Submodule.coe_smul, _root_.map_smul, hF, smul_smul]
 
-/-- **Classes lift up to `S`.** Under the two lifting hypotheses on `f`, every class of
-`Hⁿ(G, Y)` times some `s ∈ S` is the image of a class of `Hⁿ(G, X)`. -/
+/-- *Classes lift up to {lean}`S`.* Under the two lifting hypotheses on {lean}`f`, every class of
+$`H^n(G, Y)` times some $`s \in S` is the image of a class of $`H^n(G, X)`. -/
 theorem exists_coeffMap_eq_smul (hker : ∃ s ∈ S, ∀ a, f.hom a = 0 → s • a = 0)
     (hlift : ∀ (Z : Type v) [TopologicalSpace Z] [CompactSpace Z] (y : C(Z, Y.V)),
       ∃ s ∈ S, ∃ x : C(Z, X.V), ∀ z, f.hom (x z) = s • y z) (n : ℕ)
@@ -167,8 +172,8 @@ theorem exists_coeffMap_eq_smul (hker : ∃ s ∈ S, ∀ a, f.hom a = 0 → s �
   rw [HomologicalComplex.iCycles_cyclesMkOfEq, _root_.map_smul, _root_.map_smul,
     _root_.map_smul, hx]
 
-/-- **The kernel is `S`-torsion.** Under the two lifting hypotheses on `f`, every class of
-`Hⁿ(G, X)` mapping to zero in `Hⁿ(G, Y)` is killed by some `s ∈ S`. -/
+/-- *The kernel is {lean}`S`-torsion.* Under the two lifting hypotheses on {lean}`f`, every class of
+$`H^n(G, X)` mapping to zero in $`H^n(G, Y)` is killed by some $`s \in S`. -/
 theorem exists_smul_eq_zero_of_coeffMap_eq_zero (hker : ∃ s ∈ S, ∀ a, f.hom a = 0 → s • a = 0)
     (hlift : ∀ (Z : Type v) [TopologicalSpace Z] [CompactSpace Z] (y : C(Z, Y.V)),
       ∃ s ∈ S, ∃ x : C(Z, X.V), ∀ z, f.hom (x z) = s • y z) {n : ℕ}
@@ -210,9 +215,9 @@ section CommRing
 variable {k : Type*} [CommRing k] [TopologicalSpace k] {S : Submonoid k}
   {G : Type v} [Group G] {X Y : TopRep.{v} k G} {f : X ⟶ Y}
 
-/-- **The lifting hypothesis from an open section.** If `W` is an open submodule of `Y` absorbing
-`Y` along `S`, and `f` has a continuous section over `W`, then `f` lifts continuous maps from
-compact spaces up to `S`. -/
+/-- *The lifting hypothesis from an open section.* If {lean}`W` is an open submodule of {lean}`Y`
+absorbing {lean}`Y` along {lean}`S`, and {lean}`f` has a continuous section over {lean}`W`, then
+{lean}`f` lifts continuous maps from compact spaces up to {lean}`S`. -/
 theorem _root_.TopRep.exists_map_eq_smul_of_isOpen [ContinuousConstSMul k Y.V] (W : Submodule k Y.V)
     (hW : IsOpen (W : Set Y.V)) (habs : ∀ y, ∃ s ∈ S, s • y ∈ W) (σ : C(W, X.V))
     (hσ : ∀ w, f.hom (σ w) = w) (Z : Type*) [TopologicalSpace Z] [CompactSpace Z]
@@ -223,11 +228,11 @@ theorem _root_.TopRep.exists_map_eq_smul_of_isOpen [ContinuousConstSMul k Y.V] (
 
 variable [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
 
-/-- **Continuous cohomology commutes with localization of the coefficients.** Let `G` be compact
-and `f : X ⟶ Y` a morphism of topological representations whose kernel is killed by one element
-of `S`, which lifts continuous maps from compact spaces up to `S`, and such that every `s ∈ S`
-acts invertibly on `Y` through a morphism `u` with `s • u = 𝟙 Y`. Then
-`Hⁿ(G, f) : Hⁿ(G, X) → Hⁿ(G, Y)` is a localization at `S`. -/
+/-- *Continuous cohomology commutes with localization of the coefficients.* Let {lean}`G` be compact
+and $`f : X \longrightarrow Y` a morphism of topological representations whose kernel is killed by
+one element of {lean}`S`, which lifts continuous maps from compact spaces up to {lean}`S`, and such
+that every $`s \in S` acts invertibly on {lean}`Y` through a morphism $`u` with $`s \cdot u = 𝟙 Y`.
+Then $`H^n(G, f) : H^n(G, X) \to H^n(G, Y)` is a localization at {lean}`S`. -/
 theorem isLocalizedModule_coeffMap (hker : ∃ s ∈ S, ∀ a, f.hom a = 0 → s • a = 0)
     (hlift : ∀ (Z : Type v) [TopologicalSpace Z] [CompactSpace Z] (y : C(Z, Y.V)),
       ∃ s ∈ S, ∃ x : C(Z, X.V), ∀ z, f.hom (x z) = s • y z)

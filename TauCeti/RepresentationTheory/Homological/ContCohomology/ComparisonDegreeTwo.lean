@@ -7,25 +7,30 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologyComparison
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.InnerConjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the degree-two comparison
 
-The isomorphism between explicit `H²` and Mathlib's continuous cohomology is natural for
+The isomorphism between explicit $`H^2` and Mathlib's continuous cohomology is natural for
 compatible pairs. In particular, it transports restriction to a subgroup and maps of discrete
 coefficient modules. These squares let calculations on continuous two-cocycles be read as
 statements about the canonical cohomology object, as in the restriction formula for the
 index-two Evens graph class.
 
-The additive comparison and its compatible-pair naturality are in `CohomologyComparison.lean`.
-Here the equations are stated on the discrete carriers of the explicit groups and the
-`TopModuleCat ℤ` isomorphisms. For restriction the subgroup has to be compact, so the degree-two
-comparison exists on both sides. Read through the comparison, the triviality of inner
-conjugation on canonical cohomology, `TauCeti.ContinuousCohomology.map_eq_id_of_inner`, becomes
-the triviality of inner conjugation on explicit `H²` (`explicitMap2_eq_self_of_inner`).
+The additive comparison and its compatible-pair naturality are in
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologyComparison`. Here the
+equations are stated on the discrete carriers of the explicit groups and the {lean}`TopModuleCat ℤ`
+isomorphisms. For restriction the subgroup has to be compact, so the degree-two comparison exists on
+both sides. Read through the comparison, the triviality of inner conjugation on canonical
+cohomology, {name}`TauCeti.ContinuousCohomology.map_eq_id_of_inner`, becomes the triviality of inner
+conjugation on explicit $`H^2`
+({forward (full := TauCeti.ContCohomology.explicitMap2_eq_self_of_inner)}`explicitMap2_eq_self_of_inner`).
 
 The identification of inhomogeneous and homogeneous continuous cohomology follows
-J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Ch. I, §2.
+J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Ch. I, §2.
 -/
 
 public section
@@ -44,7 +49,7 @@ variable (G M : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 -- function-type arguments of the `TopModuleCat` morphisms applied there carry carrier redexes
 -- `(fun X ↦ …) _`, which `simp` beta-reduces before it looks a term up, so the plain form is
 -- never found.
-/-- The degree-two comparison in `TopModuleCat ℤ` commutes with pullback along a compatible
+/-- The degree-two comparison in {lean}`TopModuleCat ℤ` commutes with pullback along a compatible
 pair of a continuous group homomorphism and an equivariant coefficient map. -/
 @[simp]
 theorem explicitIso_map2
@@ -102,10 +107,10 @@ theorem explicitIso_coeffMap2
     (fun g m ↦ map_smul f g m) x
 
 omit [CompactSpace G] in
-/-- **Inner automorphisms act trivially on explicit `H²`.** For `g : G`, pullback along the
-compatible pair of the inner automorphism `x ↦ g⁻¹ * x * g` and the action of `g` on the
-coefficients is the identity of `H²(G, M)`. This is
-`TauCeti.ContinuousCohomology.map_eq_id_of_inner`, read through the degree-two comparison. -/
+/-- *Inner automorphisms act trivially on explicit $`H^2`.* For $`g : G`, pullback along the
+compatible pair of the inner automorphism $`x \mapsto g^{-1} \cdot x \cdot g` and the action of
+{lean}`g` on the coefficients is the identity of $`H^2(G, M)`. This is
+{name}`TauCeti.ContinuousCohomology.map_eq_id_of_inner`, read through the degree-two comparison. -/
 theorem explicitMap2_eq_self_of_inner [LocallyCompactSpace G] (g : G) (φ : G →ₜ* G)
     (hφ : ∀ x, φ x = g⁻¹ * x * g)
     (f : M →+ M) (hf : ∀ m, f m = g • m) (hfc : Continuous f)

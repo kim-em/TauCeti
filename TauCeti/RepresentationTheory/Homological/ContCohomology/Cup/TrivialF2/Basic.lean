@@ -12,39 +12,51 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Graded
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.TrivialF2
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.TrivialF2
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ProjectionFormula
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The coefficient pairing of trivial `𝔽₂` coefficients
+# The coefficient pairing of trivial $`\mathbb{F}_2` coefficients
 
-Multiplication in `𝔽₂` is a `G`-equivariant biadditive map of the lifted carrier of the trivial
-`𝔽₂` coefficient object (`TauCeti.trivialF2Pairing`). This file reads it as a coefficient pairing
-`TauCeti.TopPairing` of `TauCeti.trivialF2` itself, which is what the `𝔽₂`-valued cup products of
-continuous cohomology are formed from. It is the `ℤ`-coefficient counterpart of
-`TauCeti.fpPairing`, whose coefficient object `TauCeti.trivialFp` is a `ZMod p`-module.
+Multiplication in $`\mathbb{F}_2` is a $`G`-equivariant biadditive map of the lifted carrier of the
+trivial $`\mathbb{F}_2` coefficient object ({name}`TauCeti.trivialF2Pairing`). This file reads it as
+a coefficient pairing {name}`TauCeti.TopPairing` of {name}`TauCeti.trivialF2` itself, which is what
+the $`\mathbb{F}_2`-valued cup products of continuous cohomology are formed from. It is the
+$`\mathbb{Z}`-coefficient counterpart of
+{name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.TrivialFp.Basic")}`TauCeti.fpPairing`,
+whose coefficient object
+{name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.TrivialFp")}`TauCeti.trivialFp`
+is a {forward_lean}`ZMod p`-module.
 
 ## Main definitions
 
-* `TauCeti.trivialF2TopPairing`: multiplication on the trivial integral `𝔽₂` coefficient object.
-* `TauCeti.cohomF2.one`: the degree-zero unit class, with `TauCeti.cohomF2.one_def` its value.
+* {forward}`TauCeti.trivialF2TopPairing`: multiplication on the trivial integral $`\mathbb{F}_2`
+  coefficient object.
+* {forward}`TauCeti.cohomF2.one`: the degree-zero unit class, with
+  {forward}`TauCeti.cohomF2.one_def` its value.
 
 ## Main results
 
-* `TauCeti.trivialF2TopPairing_bil_apply`: the pairing multiplies the underlying values in
-  `ZMod 2`.
-* `TauCeti.trivialF2TopPairing_flip`: the opposite of the multiplication pairing is itself.
-* `TauCeti.trivialF2TopPairing_bil_one_left`, `TauCeti.trivialF2TopPairing_bil_one_right`,
-  `TauCeti.trivialF2TopPairing_bil_assoc`: the lift of `1` is a two-sided unit, and the
+* {forward}`TauCeti.trivialF2TopPairing_bil_apply`: the pairing multiplies the underlying values in
+  {lean}`ZMod 2`.
+* {forward}`TauCeti.trivialF2TopPairing_flip`: the opposite of the multiplication pairing is itself.
+* {forward}`TauCeti.trivialF2TopPairing_bil_one_left`,
+  {forward}`TauCeti.trivialF2TopPairing_bil_one_right`,
+  {forward}`TauCeti.trivialF2TopPairing_bil_assoc`: the lift of $`1` is a two-sided unit, and the
   multiplication is associative.
-* `TauCeti.trivialF2TopPairing_cup_comm`: the mod-two cup product is commutative in every
-  bidegree, without the Koszul sign; `TauCeti.trivialF2TopPairing_cup_one_one_comm` is the
+* {forward}`TauCeti.trivialF2TopPairing_cup_comm`: the mod-two cup product is commutative in every
+  bidegree, without the Koszul sign; {forward}`TauCeti.trivialF2TopPairing_cup_one_one_comm` is the
   degree-one case.
-* `TauCeti.trivialF2Map_cup`: pullback preserves cup products with trivial `𝔽₂` coefficients.
-* `TauCeti.trivialF2TopPairing_cup_one_one_explicitH1`: on explicit cocycles, the cup product of
-  two classes of `H¹(G, 𝔽₂)` is the class of the product cocycle `(g, h) ↦ a g * b h`;
-  `TauCeti.trivialF2TopPairing_cup_one_one_explicitH1_subgroup` is the same statement for classes
-  of a subgroup with values in the ambient carrier.
-* `TauCeti.trivialF2CorMap_cup_one_one`: corestriction satisfies the projection formula for the
-  cup product of two degree-one classes.
+* {forward}`TauCeti.trivialF2Map_cup`: pullback preserves cup products with trivial $`\mathbb{F}_2`
+  coefficients.
+* {forward}`TauCeti.trivialF2TopPairing_cup_one_one_explicitH1`: on explicit cocycles, the cup
+  product of two classes of $`H^1(G, \mathbb{F}_2)` is the class of the product cocycle
+  $`(g, h) \mapsto a(g) \cdot b(h)`;
+  {forward}`TauCeti.trivialF2TopPairing_cup_one_one_explicitH1_subgroup` is the same statement for
+  classes of a subgroup with values in the ambient carrier.
+* {forward}`TauCeti.trivialF2CorMap_cup_one_one`: corestriction satisfies the projection formula for
+  the cup product of two degree-one classes.
 -/
 
 public section
@@ -59,17 +71,17 @@ variable (G : Type u) [Monoid G]
 
 attribute [local instance] TopRep.distribMulAction
 
-/-- Multiplication on the trivial `𝔽₂` coefficient object, as a continuous equivariant pairing
-over `ℤ`. It is the generic discrete-module pairing `TauCeti.ofDiscreteModulePairing` of
-`TauCeti.trivialF2Pairing`, read on the coefficient object itself along
-`TauCeti.ofDiscreteModule_trivialF2`. This is the coefficient pairing used by the mod-two Kummer
-cup. -/
+/-- Multiplication on the trivial $`\mathbb{F}_2` coefficient object, as a continuous equivariant
+pairing over $`\mathbb{Z}`. It is the generic discrete-module pairing
+{name}`TauCeti.ofDiscreteModulePairing` of {name}`TauCeti.trivialF2Pairing`, read on the coefficient
+object itself along {name}`TauCeti.ofDiscreteModule_trivialF2`. This is the coefficient pairing used
+by the mod-two Kummer cup. -/
 noncomputable def trivialF2TopPairing :
     TopPairing (trivialF2 G) (trivialF2 G) (trivialF2 G) :=
   cast (congrArg (fun X ↦ TopPairing X X X) (ofDiscreteModule_trivialF2 G))
     (ofDiscreteModulePairing (trivialF2Pairing G) (trivialF2Pairing_smul_smul G))
 
-/-- The coefficient pairing multiplies the underlying values in `ZMod 2`. -/
+/-- The coefficient pairing multiplies the underlying values in {lean}`ZMod 2`. -/
 @[simp]
 theorem trivialF2TopPairing_bil_apply (x y : (trivialF2 G).V) :
     (trivialF2TopPairing G).bil x y =
@@ -80,31 +92,33 @@ theorem trivialF2TopPairing_bil_apply (x y : (trivialF2 G).V) :
     eqToHom_ofDiscreteModule_trivialF2_symm_apply, ofDiscreteModulePairing_bil_apply,
     eqToHom_ofDiscreteModule_trivialF2_apply, trivialF2Pairing_apply]
 
-/-- Multiplication on the trivial `𝔽₂` coefficient object is symmetric. -/
+/-- Multiplication on the trivial $`\mathbb{F}_2` coefficient object is symmetric. -/
 theorem trivialF2TopPairing_bil_comm (x y : (trivialF2 G).V) :
     (trivialF2TopPairing G).bil x y = (trivialF2TopPairing G).bil y x := by
   simp only [trivialF2TopPairing_bil_apply, mul_comm]
 
-/-- The lift of `1` is a left unit for multiplication on the trivial `𝔽₂` coefficient object. -/
+/-- The lift of $`1` is a left unit for multiplication on the trivial $`\mathbb{F}_2` coefficient
+object. -/
 theorem trivialF2TopPairing_bil_one_left (x : (trivialF2 G).V) :
     (trivialF2TopPairing G).bil ((trivialF2Equiv G).symm 1) x = x := by
   apply (trivialF2Equiv G).injective
   simp
 
-/-- The lift of `1` is a right unit for multiplication on the trivial `𝔽₂` coefficient object. -/
+/-- The lift of $`1` is a right unit for multiplication on the trivial $`\mathbb{F}_2` coefficient
+object. -/
 theorem trivialF2TopPairing_bil_one_right (x : (trivialF2 G).V) :
     (trivialF2TopPairing G).bil x ((trivialF2Equiv G).symm 1) = x := by
   apply (trivialF2Equiv G).injective
   simp
 
-/-- Multiplication on the trivial `𝔽₂` coefficient object is associative. -/
+/-- Multiplication on the trivial $`\mathbb{F}_2` coefficient object is associative. -/
 theorem trivialF2TopPairing_bil_assoc (x y z : (trivialF2 G).V) :
     (trivialF2TopPairing G).bil ((trivialF2TopPairing G).bil x y) z =
       (trivialF2TopPairing G).bil x ((trivialF2TopPairing G).bil y z) := by
   simp only [trivialF2TopPairing_bil_apply, AddEquiv.apply_symm_apply, mul_assoc]
 
-/-- The opposite of the multiplication pairing is itself, because multiplication in `ZMod 2` is
-commutative. -/
+/-- The opposite of the multiplication pairing is itself, because multiplication in {lean}`ZMod 2`
+is commutative. -/
 @[simp]
 theorem trivialF2TopPairing_flip : (trivialF2TopPairing G).flip = trivialF2TopPairing G :=
   -- `DFunLike.ext` rather than `LinearMap.ext₂`: the latter would synthesize the `ℤ`-module
@@ -112,7 +126,8 @@ theorem trivialF2TopPairing_flip : (trivialF2TopPairing G).flip = trivialF2TopPa
   TopPairing.ext (DFunLike.ext _ _ fun x ↦ DFunLike.ext _ _ fun y ↦ by
     rw [TopPairing.flip_bil, trivialF2TopPairing_bil_comm])
 
-/-- Pullback with trivial `𝔽₂` coefficients preserves the cup product in every bidegree. -/
+/-- Pullback with trivial $`\mathbb{F}_2` coefficients preserves the cup product in every bidegree.
+-/
 @[simp]
 theorem trivialF2Map_cup {G H : Type u} [Group G] [Group H]
     [TopologicalSpace G] [TopologicalSpace H] [IsTopologicalGroup G] [IsTopologicalGroup H]
@@ -134,8 +149,8 @@ section Unit
 
 variable (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- **The mod-two cup product is commutative** in every bidegree: the Koszul sign of
-`TauCeti.TopPairing.cup_gradedComm` acts trivially because every class is killed by `2`. -/
+/-- *The mod-two cup product is commutative* in every bidegree: the Koszul sign of
+{name}`TauCeti.TopPairing.cup_gradedComm` acts trivially because every class is killed by $`2`. -/
 theorem trivialF2TopPairing_cup_comm (m n : ℕ) (x : cohomF2 G m) (y : cohomF2 G n) :
     (trivialF2TopPairing G).cup m n x y =
       (ContinuousCohomology.degreeCast (trivialF2 G) (Nat.add_comm n m)).hom
@@ -151,19 +166,20 @@ theorem trivialF2TopPairing_cup_comm (m n : ℕ) (x : cohomF2 G m) (y : cohomF2 
   · rw [neg_one_zsmul]
     exact ZModModule.neg_eq_self _
 
-/-- **The mod-two cup product of two degree-one classes is symmetric**: `x ∪ y = y ∪ x`. -/
+/-- *The mod-two cup product of two degree-one classes is symmetric*: $`x \cup y = y \cup x`. -/
 theorem trivialF2TopPairing_cup_one_one_comm (x y : cohomF2 G 1) :
     (trivialF2TopPairing G).cup 1 1 x y = (trivialF2TopPairing G).cup 1 1 y x := by
   rw [trivialF2TopPairing_cup_comm, ContinuousCohomology.degreeCast_rfl, Iso.refl_hom,
     ConcreteCategory.id_apply]
 
-/-- The unit class of continuous cohomology with trivial `𝔽₂` coefficients: the degree-zero class
-of the lift of `1`, a two-sided unit for the cup product along `TauCeti.trivialF2TopPairing`. -/
+/-- The unit class of continuous cohomology with trivial $`\mathbb{F}_2` coefficients: the
+degree-zero class of the lift of $`1`, a two-sided unit for the cup product along
+{name}`TauCeti.trivialF2TopPairing`. -/
 noncomputable def cohomF2.one : cohomF2 G 0 :=
   ContinuousCohomology.degreeZeroClass (trivialF2 G) ((trivialF2Equiv G).symm 1)
     fun g ↦ trivialF2_ρ_apply_apply G g _
 
-/-- The unit class is the degree-zero class of the lift of `1`. -/
+/-- The unit class is the degree-zero class of the lift of $`1`. -/
 theorem cohomF2.one_def : cohomF2.one G =
     ContinuousCohomology.degreeZeroClass (trivialF2 G) ((trivialF2Equiv G).symm 1)
       (fun g ↦ trivialF2_ρ_apply_apply G g _) :=
@@ -185,8 +201,8 @@ attribute [local instance] TopRep.distribMulAction
 
 variable (G : Type u) [Group G]
 
-/-- The transport along `ofDiscreteModule_trivialF2` intertwines multiplication on the discrete
-module `𝔽₂` with the coefficient pairing `trivialF2TopPairing`. -/
+/-- The transport along {name}`ofDiscreteModule_trivialF2` intertwines multiplication on the
+discrete module $`\mathbb{F}_2` with the coefficient pairing {name}`trivialF2TopPairing`. -/
 private theorem eqToHom_ofDiscreteModulePairing_bil (x y : (trivialF2 G).V) :
     eqToHom (ofDiscreteModule_trivialF2 G)
         ((ofDiscreteModulePairing (trivialF2Pairing G) (trivialF2Pairing_smul_smul G)).bil x y) =
@@ -199,7 +215,7 @@ private theorem eqToHom_ofDiscreteModulePairing_bil (x y : (trivialF2 G).V) :
 variable [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G]
 
 omit [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G] in
-/-- The multiplication pairing transported from the ambient trivial `𝔽₂` carrier to a
+/-- The multiplication pairing transported from the ambient trivial $`\mathbb{F}_2` carrier to a
 subgroup's canonical trivial coefficient object. -/
 private theorem eqToHom_ofDiscreteModuleSubgroupPairing_bil (S : Subgroup G)
     (x y : (trivialF2 G).V) :
@@ -221,11 +237,12 @@ private theorem eqToHom_ofDiscreteModuleSubgroupPairing_bil (S : Subgroup G)
     (trivialF2Equiv_eqToHom_ofDiscreteModule_subgroup_trivialF2 G S y).symm
 
 omit [LocallyCompactSpace G] in
-/-- **The cup product of two classes of `H¹(S, 𝔽₂)` on explicit cocycles, for a subgroup `S`.**
-For explicit classes `x` and `y` of `S` valued in the carrier of the ambient trivial `𝔽₂` object,
-read in `H¹(S, 𝔽₂)` through the comparison with continuous cohomology and the transport
-`ofDiscreteModule_subgroup_trivialF2`, their cup product along `trivialF2TopPairing` is the
-explicit `(1, 1)` cup product of multiplication in `𝔽₂`, read in `H²(S, 𝔽₂)` the same way. -/
+/-- *The cup product of two classes of $`H^1(S, \mathbb{F}_2)` on explicit cocycles, for a subgroup
+{lean}`S`.* For explicit classes {lean}`x` and {lean}`y` of {lean}`S` valued in the carrier of the
+ambient trivial $`\mathbb{F}_2` object, read in $`H^1(S, \mathbb{F}_2)` through the comparison with
+continuous cohomology and the transport {name}`ofDiscreteModule_subgroup_trivialF2`, their cup
+product along {name}`trivialF2TopPairing` is the explicit $`(1, 1)` cup product of multiplication in
+$`\mathbb{F}_2`, read in $`H^2(S, \mathbb{F}_2)` the same way. -/
 theorem trivialF2TopPairing_cup_one_one_explicitH1_subgroup (S : Subgroup G)
     [LocallyCompactSpace S] (x y : H1 S (trivialF2 G).V) :
     (trivialF2TopPairing S).cup 1 1
@@ -252,11 +269,12 @@ theorem trivialF2TopPairing_cup_one_one_explicitH1_subgroup (S : Subgroup G)
     TauCeti.ContinuousCohomology.coeffMap_eqToHom] at key
   convert key.symm using 2
 
-/-- **The cup product of two classes of `H¹(G, 𝔽₂)` on explicit cocycles.** For explicit classes
-`x` and `y`, read in `H¹(G, 𝔽₂)` through the comparison with continuous cohomology and the
-transport `ofDiscreteModule_trivialF2`, their cup product along `trivialF2TopPairing` is the
-explicit `(1, 1)` cup product of multiplication in `𝔽₂`, `(a ⌣ b) (g, h) = a g * b h`, read in
-`H²(G, 𝔽₂)` the same way. -/
+/-- *The cup product of two classes of $`H^1(G, \mathbb{F}_2)` on explicit cocycles.* For explicit
+classes {lean}`x` and {lean}`y`, read in $`H^1(G, \mathbb{F}_2)` through the comparison with
+continuous cohomology and the transport {name}`ofDiscreteModule_trivialF2`, their cup product along
+{name}`trivialF2TopPairing` is the explicit $`(1, 1)` cup product of multiplication in
+$`\mathbb{F}_2`, $`(a \smile b)(g, h) = a(g) \cdot b(h)`, read in $`H^2(G, \mathbb{F}_2)` the same
+way. -/
 theorem trivialF2TopPairing_cup_one_one_explicitH1 (x y : H1 G (trivialF2 G).V) :
     (trivialF2TopPairing G).cup 1 1
       ((eqToHom (congrArg (continuousCohomology 1) (ofDiscreteModule_trivialF2 G))).hom
@@ -281,7 +299,7 @@ theorem trivialF2TopPairing_cup_one_one_explicitH1 (x y : H1 G (trivialF2 G).V) 
   convert key.symm using 2
 
 omit [LocallyCompactSpace G] in
-/-- **The `(1,1)` projection formula with trivial `𝔽₂` coefficients**: degree-two
+/-- *The $`(1,1)` projection formula with trivial $`\mathbb{F}_2` coefficients*: degree-two
 corestriction of the cup of a restricted ambient class with a subgroup class is the cup of the
 ambient class with its degree-one corestriction. -/
 theorem trivialF2CorMap_cup_one_one [CompactSpace G] [TotallyDisconnectedSpace G]

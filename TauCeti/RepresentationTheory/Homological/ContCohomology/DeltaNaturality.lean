@@ -7,17 +7,21 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ShortExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the low-degree connecting maps, and their compatibility with corestriction
 
-The connecting maps `δ⁰ : H⁰(G, C) → H¹(G, A)` and `δ¹ : H¹(G, C) → H²(G, A)` of a short exact
-sequence `0 → A → B → C → 0` of discrete `G`-modules are natural in the sequence and in the group.
-Both statements are instances of a single square: a continuous homomorphism `φ : H →ₜ* G` together
-with coefficient maps `fA`, `fB`, `fC` that are equivariant along `φ` and commute with the two
-maps of the sequences carries `δ` for the sequence over `G` to `δ` for a sequence over `H`.
+The connecting maps $`\delta^0 : H^0(G, C) \to H^1(G, A)` and $`\delta^1 : H^1(G, C) \to H^2(G, A)`
+of a short exact sequence $`0 \to A \to B \to C \to 0` of discrete $`G`-modules are natural in the
+sequence and in the group. Both statements are instances of a single square: a continuous
+homomorphism $`\varphi : H \to G` together with coefficient maps $`f_A`, $`f_B`,
+$`\operatorname{fC}` that are equivariant along $`\varphi` and commute with the two maps of the
+sequences carries $`\delta` for the sequence over $`G` to $`\delta` for a sequence over $`H`.
 
-```text
+```
 H⁰(G, C) --δ⁰--> H¹(G, A)          H¹(G, C) --δ¹--> H²(G, A)
    |                 |                 |                |
    fC                fA                fC               fA
@@ -25,27 +29,35 @@ H⁰(G, C) --δ⁰--> H¹(G, A)          H¹(G, C) --δ¹--> H²(G, A)
 H⁰(H, C') -δ⁰-> H¹(H, A')          H¹(H, C') -δ¹-> H²(H, A')
 ```
 
-Taking `φ` to be the inclusion of a subgroup and the three coefficient maps to be the identity
-gives naturality of `δ` under restriction, and taking `φ` to be the identity of `G` gives its
-naturality in a morphism of short exact sequences. Inflation is the same square at the quotient
-homomorphism `G → G ⧸ N`, but this file exports no inflation theorem: the invariants of a short
-exact sequence need not be exact, so the sequence over `G ⧸ N` is data a caller supplies rather
-than something constructible here, and inflation is left as a direct specialization of the two
-general squares.
+Taking $`\varphi` to be the inclusion of a subgroup and the three coefficient maps to be the
+identity gives naturality of $`\delta` under restriction, and taking $`\varphi` to be the identity
+of $`G` gives its naturality in a morphism of short exact sequences. Inflation is the same square at
+the quotient homomorphism $`G \to G / N`, but this file exports no inflation theorem: the invariants
+of a short exact sequence need not be exact, so the sequence over $`G / N` is data a caller supplies
+rather than something constructible here, and inflation is left as a direct specialization of the
+two general squares.
 
-There is no compatible-pair map in degree zero to state the left-hand leg against: the
-degree-zero carrier `H⁰(G, C) = C^G` has the two named maps `explicitRes0` and `explicitCoeff0`
-and no general one. Only `explicitDelta0_naturality` is affected: it takes the image `c'` of the
-invariant `c` as an argument, together with the hypothesis `(c' : C') = fC c` identifying it, and
-so does not assume `fC` equivariant at all; each named degree-zero instance discharges that
-hypothesis by the `coe_` lemma of its own degree-zero map. In degree one both legs are
-compatible-pair maps, so `explicitDelta1_naturality` takes only the class `x : H¹(G, C)`.
+There is no compatible-pair map in degree zero to state the left-hand leg against: the degree-zero
+carrier $`H^0(G, C) = C^G` has the two named maps
+{forward_lean (ns := TauCeti.ContCohomology.DiscreteShortExact)}`explicitRes0` and
+{forward_lean (ns := TauCeti.ContCohomology.DiscreteShortExact)}`explicitCoeff0` and no general one.
+Only
+{forward (full := TauCeti.ContCohomology.DiscreteShortExact.explicitDelta0_naturality)}`explicitDelta0_naturality`
+is affected: it takes the image $`c'` of the invariant $`c` as an argument, together with the
+hypothesis $`(c' : C') = \operatorname{fC}(c)` identifying it, and so does not assume
+$`\operatorname{fC}` equivariant at all; each named degree-zero instance discharges that hypothesis
+by the coercion lemma of its own degree-zero map
+({name}`TauCeti.ContCohomology.coe_explicitRes0` or
+{name}`TauCeti.ContCohomology.coe_explicitCoeff0`). In degree one both legs are compatible-pair
+maps, so
+{forward (full := TauCeti.ContCohomology.DiscreteShortExact.explicitDelta1_naturality)}`explicitDelta1_naturality`
+takes only the class $`x : H^1(G, C)`.
 
-Corestriction along a finite-index open subgroup `U ≤ G` is not a compatible-pair map, so it is
+Corestriction along a finite-index open subgroup $`U \le G` is not a compatible-pair map, so it is
 not a specialization of the two squares. It commutes with the connecting maps nonetheless: for the
-sequence over `G` and its restriction to `U`,
+sequence over $`G` and its restriction to $`U`,
 
-```text
+```
 H⁰(U, C) --δ⁰--> H¹(U, A)          H¹(U, C) --δ¹--> H²(U, A)
    |                 |                 |                |
   cor⁰             cor¹              cor¹             cor²
@@ -53,39 +65,55 @@ H⁰(U, C) --δ⁰--> H¹(U, A)          H¹(U, C) --δ¹--> H²(U, A)
 H⁰(G, C) --δ⁰--> H¹(G, A)          H¹(G, C) --δ¹--> H²(G, A)
 ```
 
-commute. The upper row is the connecting map of the restricted sequence `S.restrict U`, so both
-rows are taken for the same two coefficient maps, and `U` is open of finite index, as
+commute. The upper row is the connecting map of the restricted sequence $`S` restricted to $`U`, so
+both rows are taken for the same two coefficient maps, and $`U` is open of finite index, as
 corestriction requires.
 
 Continuity of a coefficient map is never a hypothesis here: every module in sight is discrete.
 
-Mathlib's discrete `groupCohomology.δ_naturality` is the corresponding statement for `Rep k G`; it
-keeps the group fixed and varies only the short complex, so it covers the `explicitDelta0_coeffMap`
-and `explicitDelta1_coeffMap` half and not the change of group.
+Mathlib's discrete
+{name (scope := "Mathlib.RepresentationTheory.Homological.GroupCohomology.LongExactSequence")}`groupCohomology.δ_naturality`
+is the corresponding statement for {name (scope := "Mathlib.RepresentationTheory.Rep")}`Rep` of $`k`
+and $`G`; it keeps the group fixed and varies only the short complex, so it covers the
+{forward (full := TauCeti.ContCohomology.DiscreteShortExact.explicitDelta0_coeffMap)}`explicitDelta0_coeffMap`
+and
+{forward (full := TauCeti.ContCohomology.DiscreteShortExact.explicitDelta1_coeffMap)}`explicitDelta1_coeffMap`
+half and not the change of group.
 
 ## Main statements
 
-* `TauCeti.ContCohomology.DiscreteShortExact.explicitDelta0_naturality` and
-  `explicitDelta1_naturality`: the two compatible-pair squares above.
-* `TauCeti.ContCohomology.DiscreteShortExact.explicitDelta0_res` and
-  `explicitDelta1_res`: restriction to a subgroup commutes with the connecting maps.
-* `TauCeti.ContCohomology.DiscreteShortExact.explicitDelta0_coeffMap` and
-  `explicitDelta1_coeffMap`: a morphism of short exact sequences commutes with the connecting
-  maps.
-* `TauCeti.ContCohomology.DiscreteShortExact.explicitCor_delta0` and `explicitCor_delta1`:
-  corestriction commutes with the connecting maps, `cor ∘ δ = δ ∘ cor`.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.explicitDelta0_naturality` and
+  {forward (full := TauCeti.ContCohomology.DiscreteShortExact.explicitDelta1_naturality)}`explicitDelta1_naturality`:
+  the two compatible-pair squares above.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.explicitDelta0_res` and
+  {forward (full := TauCeti.ContCohomology.DiscreteShortExact.explicitDelta1_res)}`explicitDelta1_res`:
+  restriction to a subgroup commutes with the connecting maps.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.explicitDelta0_coeffMap` and
+  {forward (full := TauCeti.ContCohomology.DiscreteShortExact.explicitDelta1_coeffMap)}`explicitDelta1_coeffMap`:
+  a morphism of short exact sequences commutes with the connecting maps.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.explicitCor_delta0` and
+  {forward (full := TauCeti.ContCohomology.DiscreteShortExact.explicitCor_delta1)}`explicitCor_delta1`:
+  corestriction commutes with the connecting maps,
+  $`\operatorname{cor} \circ \delta = \delta \circ \operatorname{cor}`.
 
 ## Implementation notes
 
 The two general squares are stated for arbitrary compatible pairs. The named maps
-`explicitRes1`, `explicitRes2`, `explicitCoeff1`, and `explicitCoeff2` are rewritten into that
-form using the public `explicitRes1_eq_explicitMap1`, `explicitRes2_eq_explicitMap2`,
-`explicitCoeff1_eq_explicitMap1`, and `explicitCoeff2_eq_explicitMap2` lemmas from
-`TauCeti/RepresentationTheory/Homological/ContCohomology/ExplicitFunctoriality.lean`.
+{forward_lean (ns := TauCeti.ContCohomology.DiscreteShortExact)}`explicitRes1`,
+{forward_lean (ns := TauCeti.ContCohomology.DiscreteShortExact)}`explicitRes2`,
+{forward_lean (ns := TauCeti.ContCohomology.DiscreteShortExact)}`explicitCoeff1`, and
+{forward_lean (ns := TauCeti.ContCohomology.DiscreteShortExact)}`explicitCoeff2` are rewritten into
+that form using the public
+{name (full := TauCeti.ContCohomology.explicitRes1_eq_explicitMap1)}`explicitRes1_eq_explicitMap1`,
+{name (full := TauCeti.ContCohomology.explicitRes2_eq_explicitMap2)}`explicitRes2_eq_explicitMap2`,
+{name (full := TauCeti.ContCohomology.explicitCoeff1_eq_explicitMap1)}`explicitCoeff1_eq_explicitMap1`,
+and
+{name (full := TauCeti.ContCohomology.explicitCoeff2_eq_explicitMap2)}`explicitCoeff2_eq_explicitMap2`
+lemmas from {module}`TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.3.2) and
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.3.2) and
   (1.5.2): the low-degree long exact sequence and the naturality of its connecting maps.
 -/
 
@@ -116,11 +144,11 @@ variable {G : Type uG} [Monoid G] [TopologicalSpace G]
   (S : DiscreteShortExact G A B C) (S' : DiscreteShortExact H A' B' C')
   (φ : H →ₜ* G) (fA : A →+ A') (fB : B →+ B') (fC : C →+ C')
 
-/-- **`δ⁰` is natural in compatible pairs.** For a continuous homomorphism `φ : H →ₜ* G` and
-coefficient maps `fA` and `fB` equivariant along it and commuting with the two maps of the
-sequences, the square
+/-- *$`\delta^0` is natural in compatible pairs.* For a continuous homomorphism {lean}`φ : H →ₜ* G`
+and coefficient maps {lean}`fA` and {lean}`fB` equivariant along it and commuting with the two maps
+of the sequences, the square
 
-```text
+```
 H⁰(G, C) --δ⁰--> H¹(G, A)
    |                 |
  c ↦ c'              fA
@@ -128,9 +156,10 @@ H⁰(G, C) --δ⁰--> H¹(G, A)
 H⁰(H, C') -δ⁰-> H¹(H, A')
 ```
 
-commutes. Degree zero carries no general compatible-pair map, so the left-hand leg is not `fC` but
-an invariant `c'` of `C'` supplied together with the relation `(c' : C') = fC c`. Only `fA` and
-`fB` are assumed equivariant; `fC` enters through that relation alone. -/
+commutes. Degree zero carries no general compatible-pair map, so the left-hand leg is not {lean}`fC`
+but an invariant {lean}`c'` of {lean}`C'` supplied together with the relation
+{lean}`(c' : C') = fC c`. Only {lean}`fA` and {lean}`fB` are assumed equivariant; {lean}`fC` enters
+through that relation alone. -/
 theorem explicitDelta0_naturality
     (hfA : ∀ (h : H) (a : A), fA (φ h • a) = h • fA a)
     (hfB : ∀ (h : H) (b : B), fB (φ h • b) = h • fB b)
@@ -151,9 +180,10 @@ theorem explicitDelta0_naturality
     QuotientAddGroup.mk'_apply, QuotientAddGroup.mk'_apply, explicitMap1_mk]
   exact congrArg (fun z : Z1 H A' => (z : H1 H A')) (Subtype.ext (by ext h; simp))
 
-/-- **`δ¹` is natural in compatible pairs**, the degree-one counterpart of
-`TauCeti.ContCohomology.DiscreteShortExact.explicitDelta0_naturality`. Both legs are
-compatible-pair pullbacks here, `explicitMap1` on the source and `explicitMap2` on the target. -/
+/-- *$`\delta^1` is natural in compatible pairs*, the degree-one counterpart of
+{name}`TauCeti.ContCohomology.DiscreteShortExact.explicitDelta0_naturality`. Both legs are
+compatible-pair pullbacks here, {name}`explicitMap1` on the source and {name}`explicitMap2` on the
+target. -/
 theorem explicitDelta1_naturality [ContinuousMul G] [ContinuousMul H]
     [ContinuousSMul G C] [ContinuousSMul H C']
     (hfA : ∀ (h : H) (a : A), fA (φ h • a) = h • fA a)
@@ -203,9 +233,9 @@ variable {G : Type uG} [Group G] [TopologicalSpace G]
     [DistribMulAction G C]
   (S : DiscreteShortExact G A B C) (T : Subgroup G)
 
-/-- **Restriction commutes with `δ⁰`.** The compatible pair is the inclusion of `T` together with
-the identity on the coefficients, and the sequence over `T` is
-`TauCeti.ContCohomology.DiscreteShortExact.restrict`. -/
+/-- *Restriction commutes with $`\delta^0`.* The compatible pair is the inclusion of {lean}`T`
+together with the identity on the coefficients, and the sequence over {lean}`T` is
+{name}`TauCeti.ContCohomology.DiscreteShortExact.restrict`. -/
 @[simp]
 theorem explicitDelta0_res (c : H0 G C) :
     explicitRes1 G A T (S.explicitDelta0 c) =
@@ -217,8 +247,8 @@ theorem explicitDelta0_res (c : H0 G C) :
     (ContinuousMonoidHom.id_subgroupSubtype_smul B T) (fun _ => by simp)
     (fun _ => by simp) c _ (by simp)
 
-/-- **Restriction commutes with `δ¹`**, the degree-one counterpart of
-`TauCeti.ContCohomology.DiscreteShortExact.explicitDelta0_res`. -/
+/-- *Restriction commutes with $`\delta^1`*, the degree-one counterpart of
+{name}`TauCeti.ContCohomology.DiscreteShortExact.explicitDelta0_res`. -/
 @[simp]
 theorem explicitDelta1_res [ContinuousMul G] [ContinuousMul T] [ContinuousSMul G C]
     (x : H1 G C) :
@@ -251,9 +281,9 @@ variable {G : Type uG} [Group G] [TopologicalSpace G]
   (S : DiscreteShortExact G A B C) (S' : DiscreteShortExact G A' B' C')
   (fA : A →+[G] A') (fB : B →+[G] B') (fC : C →+[G] C')
 
-/-- **A morphism of short exact sequences commutes with `δ⁰`.** This is
-`TauCeti.ContCohomology.DiscreteShortExact.explicitDelta0_naturality` at the identity
-homomorphism of `G`, where the two legs of the square are the named coefficient maps. -/
+/-- *A morphism of short exact sequences commutes with $`\delta^0`.* This is
+{name}`TauCeti.ContCohomology.DiscreteShortExact.explicitDelta0_naturality` at the identity
+homomorphism of {lean}`G`, where the two legs of the square are the named coefficient maps. -/
 theorem explicitDelta0_coeffMap
     (hincl : ∀ a : A, fB (S.incl a) = S'.incl (fA a))
     (hproj : ∀ b : B, fC (S.proj b) = S'.proj (fB b))
@@ -265,8 +295,8 @@ theorem explicitDelta0_coeffMap
     (fB : B →+ B') (fC : C →+ C') (fun g a => fA.map_smul g a)
     (fun g b => fB.map_smul g b) hincl hproj c _ (by simp)
 
-/-- **A morphism of short exact sequences commutes with `δ¹`**, the degree-one counterpart of
-`TauCeti.ContCohomology.DiscreteShortExact.explicitDelta0_coeffMap`. -/
+/-- *A morphism of short exact sequences commutes with $`\delta^1`*, the degree-one counterpart of
+{name}`TauCeti.ContCohomology.DiscreteShortExact.explicitDelta0_coeffMap`. -/
 theorem explicitDelta1_coeffMap [ContinuousMul G] [ContinuousSMul G C] [ContinuousSMul G C']
     (hincl : ∀ a : A, fB (S.incl a) = S'.incl (fA a))
     (hproj : ∀ b : B, fC (S.proj b) = S'.proj (fB b))
@@ -293,9 +323,10 @@ variable {G : Type uG} [Group G] [TopologicalSpace G]
 
 attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
-/-- **Corestriction commutes with `δ⁰`**: `cor¹ ∘ δ⁰ = δ⁰ ∘ cor⁰` (Neukirch–Schmidt–Wingberg
-(1.5.2)). The connecting map on the left is that of the sequence restricted to `U`, so both sides
-name the same two coefficient maps. -/
+/-- *Corestriction commutes with $`\delta^0`*:
+$`\operatorname{cor}^1 \circ \delta^0 = \delta^0 \circ \operatorname{cor}^0`
+(Neukirch–Schmidt–Wingberg (1.5.2)). The connecting map on the left is that of the sequence
+restricted to {lean}`U`, so both sides name the same two coefficient maps. -/
 @[simp]
 theorem explicitCor_delta0 [ContinuousMul G] (x : H0 U C) :
     explicitCor1 G A U hU ((S.restrict U).explicitDelta0 x) =
@@ -323,9 +354,10 @@ theorem explicitCor_delta0 [ContinuousMul G] (x : H0 U C) :
     explicitCor1_mk, S.explicitDelta0_apply _ hproj hincl,
     QuotientAddGroup.mk'_apply]
 
-/-- **Corestriction commutes with `δ¹`**: `cor² ∘ δ¹ = δ¹ ∘ cor¹`, the degree-one counterpart of
-`TauCeti.ContCohomology.DiscreteShortExact.explicitCor_delta0`. The connecting map on the left is
-that of `S.restrict U`, where `U` is open and has finite index. -/
+/-- *Corestriction commutes with $`\delta^1`*:
+$`\operatorname{cor}^2 \circ \delta^1 = \delta^1 \circ \operatorname{cor}^1`, the degree-one
+counterpart of {name}`TauCeti.ContCohomology.DiscreteShortExact.explicitCor_delta0`. The connecting
+map on the left is that of {lean}`S.restrict U`, where {lean}`U` is open and has finite index. -/
 @[simp]
 theorem explicitCor_delta1 [IsTopologicalGroup G] [ContinuousSMul G C] (y : H1 U C) :
     explicitCor2 G A U hU ((S.restrict U).explicitDelta1 y) =

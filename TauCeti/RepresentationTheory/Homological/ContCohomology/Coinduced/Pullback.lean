@@ -7,18 +7,20 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.Discrete
 
+set_option doc.verso true
+
 /-!
 # Pullback of locally constant coinduced functions
 
 A commuting square of subgroup inclusions, together with a compatible additive coefficient
-map, pulls back locally constant coinduced functions by `a ↦ (h ↦ f (a (φ h)))`.
+map, pulls back locally constant coinduced functions by $`a \mapsto (h \mapsto f(a(\varphi(h))))`.
 This includes coefficient maps and restriction from an ambient group to an intermediate
-subgroup. Evaluation at `1` commutes with this pullback, which gives the naturality and
+subgroup. Evaluation at $`1` commutes with this pullback, which gives the naturality and
 restriction squares for Shapiro's lemma.
 
 The right-translation actions and evaluation convention are those of
-Neukirch–Schmidt–Wingberg, *Cohomology of Number Fields*, second edition, (1.6.4)
-(and the footnote on p. 61, where their `Ind` denotes coinduction).
+Neukirch–Schmidt–Wingberg, _Cohomology of Number Fields_, second edition, (1.6.4)
+(and the footnote on p. 61, where their $`\operatorname{Ind}` denotes coinduction).
 -/
 
 public section
@@ -47,7 +49,7 @@ def pullback : DiscreteCoind G U A →+ DiscreteCoind H V B where
 theorem pullback_apply (a : DiscreteCoind G U A) (h : H) :
     pullback φ ψ hcomm f hf a h = f (a (φ h)) := (rfl)
 
-/-- Evaluation at `1` commutes with pullback. -/
+/-- Evaluation at $`1` commutes with pullback. -/
 @[simp]
 theorem eval_comp_pullback :
     (eval H V B).comp (pullback φ ψ hcomm f hf) = f.comp (eval G U A) := by

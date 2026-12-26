@@ -13,32 +13,35 @@ import TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.Pairing
 import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.ConnectingMap.AllDegrees
 import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Unit
 import TauCeti.RepresentationTheory.Homological.ContCohomology.ConnectingMapComparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index-two cup--restriction exact sequence
 
-For an open subgroup `U` of index two in a profinite group `G`, let `χ_U` be the associated
-class in `H¹(G, 𝔽₂)`. This file identifies every connecting map of the coinduced
-coefficient sequence with cup product by `χ_U`. The long exact sequence then gives
+For an open subgroup $`U` of index two in a profinite group $`G`, let $`\chi_U` be the associated
+class in $`H^1(G, \mathbb{F}_2)`. This file identifies every connecting map of the coinduced
+coefficient sequence with cup product by $`\chi_U`. The long exact sequence then gives
 
-```text
+```
 Hⁿ(U, 𝔽₂) --cor→ Hⁿ(G, 𝔽₂) --(- ⌣ χ_U)→ Hⁿ⁺¹(G, 𝔽₂) --res→ Hⁿ⁺¹(U, 𝔽₂).
 ```
 
 ## Main results
 
-* `OpenSubgroup.indexTwoDelta0_one`: the degree-zero connecting morphism sends `1` to the
+* {forward}`OpenSubgroup.indexTwoDelta0_one`: the degree-zero connecting morphism sends $`1` to the
   subgroup character.
-* `OpenSubgroup.indexTwoDelta_eq_cup_character`: every connecting morphism is cup product
+* {forward}`OpenSubgroup.indexTwoDelta_eq_cup_character`: every connecting morphism is cup product
   by the subgroup character.
-* `OpenSubgroup.exact_cor_cup_of_index_two` and `OpenSubgroup.exact_cup_res_of_index_two`:
-  the displayed sequence is exact.
+* {forward}`OpenSubgroup.exact_cor_cup_of_index_two` and
+  {forward}`OpenSubgroup.exact_cup_res_of_index_two`: the displayed sequence is exact.
 
 ## References
 
-* J. Kr. Arason, *Cohomologische Invarianten quadratischer Formen*, J. Algebra **36** (1975),
+* J. Kr. Arason, _Cohomologische Invarianten quadratischer Formen_, J. Algebra *36* (1975),
   448--491.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   (1.4.5) and (1.6.5).
 -/
 
@@ -83,8 +86,8 @@ private theorem explicitDelta0_f2One (U : OpenSubgroup G) (hU : U.toSubgroup.ind
   · simp [indexTwoConnectingCocycle_apply, hg, f2One]
   · simp [indexTwoConnectingCocycle_apply, hg, f2One]
 
-/-- Transport of the unit class along `ofDiscreteModule_trivialF2` is the explicit unit
-`f2One`, read in canonical continuous cohomology. -/
+/-- Transport of the unit class along {name}`ofDiscreteModule_trivialF2` is the explicit unit
+{name}`f2One`, read in canonical continuous cohomology. -/
 private theorem eqToHom_cohomF2_one :
     (eqToHom (congrArg (continuousCohomology 0) (ofDiscreteModule_trivialF2 G).symm)).hom
         (cohomF2.one G) =
@@ -144,9 +147,9 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 attribute [local instance] TopRep.distribMulAction TopRep.smulCommClass
 
 variable [CompactSpace G] in
-/-- **The degree-zero connecting map of the index-two coinduced sequence sends `1` to the
-subgroup character.** The unit class of `H⁰(G, 𝔽₂)` is sent to `χ_U ∈ H¹(G, 𝔽₂)`; the transports
-identify the discrete coefficient module with `trivialF2 G`. -/
+/-- *The degree-zero connecting map of the index-two coinduced sequence sends $`1` to the subgroup
+character.* The unit class of $`H^0(G, \mathbb{F}_2)` is sent to $`\chi_U \in H^1(G, \mathbb{F}_2)`;
+the transports identify the discrete coefficient module with {lean}`trivialF2 G`. -/
 theorem indexTwoDelta0_one (U : OpenSubgroup G) (hU : U.toSubgroup.index = 2) :
     letI : U.toSubgroup.FiniteIndex := ⟨by omega⟩
     (eqToHom (congrArg (continuousCohomology 1) (ofDiscreteModule_trivialF2 G))).hom
@@ -206,9 +209,9 @@ private theorem indexTwoShortExact_pairing_proj (U : OpenSubgroup G)
 
 variable [CompactSpace G]
 
-/-- **The connecting map of the index-two coinduced sequence is cup product by the subgroup
-character in every degree.** The transports identify the discrete coefficient module with
-`trivialF2 G`. Placing the character on the right keeps the resulting degree `n + 1`. -/
+/-- *The connecting map of the index-two coinduced sequence is cup product by the subgroup
+character in every degree.* The transports identify the discrete coefficient module with
+{lean}`trivialF2 G`. Placing the character on the right keeps the resulting degree $`n + 1`. -/
 theorem indexTwoDelta_eq_cup_character (U : OpenSubgroup G)
     (hU : U.toSubgroup.index = 2) (n : ℕ)
     (x : continuousCohomology n (ofDiscreteModule ℤ G (trivialF2 G).V)) :
@@ -252,9 +255,9 @@ theorem indexTwoDelta_eq_cup_character (U : OpenSubgroup G)
 
 variable [TotallyDisconnectedSpace G]
 
-/-- **The index-two cup--restriction sequence is exact in every degree.** A class in
-`Hⁿ⁺¹(G, 𝔽₂)` restricts to zero on `U` exactly when it is the cup product of a class in
-`Hⁿ(G, 𝔽₂)` with the subgroup character. -/
+/-- *The index-two cup--restriction sequence is exact in every degree.* A class in
+$`H^{n+1}(G, \mathbb{F}_2)` restricts to zero on {lean}`U` exactly when it is the cup product of a
+class in $`H^n(G, \mathbb{F}_2)` with the subgroup character. -/
 theorem exact_cup_res_of_index_two (U : OpenSubgroup G) (hU : U.toSubgroup.index = 2) (n : ℕ) :
     letI : U.toSubgroup.FiniteIndex := ⟨by omega⟩
     Function.Exact
@@ -303,8 +306,8 @@ theorem exact_cup_res_of_index_two (U : OpenSubgroup G) (hU : U.toSubgroup.index
     have hy' := (h y).2 ⟨x, (hf x).trans hxy⟩
     simp only [trivialF2ResMap_def, ConcreteCategory.comp_apply, hy', map_zero]
 
-/-- **The index-two corestriction--cup sequence is exact in every degree.** The kernel of
-cupping with the subgroup character consists exactly of the corestrictions from `U`. -/
+/-- *The index-two corestriction--cup sequence is exact in every degree.* The kernel of
+cupping with the subgroup character consists exactly of the corestrictions from {lean}`U`. -/
 theorem exact_cor_cup_of_index_two (U : OpenSubgroup G) (hU : U.toSubgroup.index = 2) (n : ℕ) :
     letI : U.toSubgroup.FiniteIndex := ⟨by omega⟩
     Function.Exact (trivialF2CorMap G U.toSubgroup U.isOpen' n)

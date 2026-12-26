@@ -8,57 +8,63 @@ module
 public import TauCeti.RepresentationTheory.Continuous.Restriction
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Functoriality
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.Graded.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classes of contracted complexes under change of group
 
-Let `J` be a complex of topological `G`-representations with a contraction `c` onto `X`, in the
-sense of `TopRep.ResolutionContraction`. Every `G`-invariant cocycle `z` of `J` has a class
-`c.cohomologyClass z` in `Hⁿ(G, X)`. This file computes the image of that class under the map
-`ContinuousCohomology.resMap φ f` of a compatible pair, a continuous homomorphism `φ : H →ₜ* G`
-together with a morphism `f : res φ X ⟶ Y` of `H`-representations.
+Let $`J` be a complex of topological $`G`-representations with a contraction $`c` onto $`X`, in the
+sense of {name}`TopRep.ResolutionContraction`. Every $`G`-invariant cocycle $`z` of $`J` has a class
+{name}`TopRep.ResolutionContraction.cohomologyClass` of $`c` and $`z` in $`H^n(G, X)`. This file
+computes the image of that class under the map $`\operatorname{resMap}(\varphi, f)` of a compatible
+pair, a continuous homomorphism $`\varphi` from $`H` to $`G` together with a morphism
+$`f : \operatorname{res}(\varphi, X) \longrightarrow Y` of $`H`-representations.
 
-The contraction maps of `c` need not be equivariant, so they contract the restriction of `J` along
-`φ` onto the restriction of `X` as well (`TopRep.ResolutionContraction.res`). Restricting along `φ`
-then sends the class of `z` to the class of the same cocycle in the restricted complex, now
-invariant under `H` (`TopRep.ResolutionContraction.map_cohomologyClass_res`). More generally, a
-chain map from the restricted complex to a complex contracted onto `Y` lying over `f` carries `z`
-to a cocycle whose class is the image of the class of `z`
-(`TopRep.ResolutionContraction.map_cohomologyClass`). Restriction to a subgroup is the special case
-`TopRep.ResolutionContraction.res_cohomologyClass`. For complexes assembled from graded
-representations, a morphism of degree zero commuting with the differentials gives such a chain map
-(`TopRep.gradedCochainComplexResMap`), and the statement becomes one about homogeneous cocycles on
-the total modules (`TopRep.ResolutionContraction.map_gradedCohomologyClass`). On the total
-coinduced resolution itself, the chain map is `TopRep.gradedResolutionMap φ f`
-(`TopRep.map_gradedResolutionContraction_gradedCohomologyClass`).
+The contraction maps of $`c` need not be equivariant, so they contract the restriction of $`J` along
+$`\varphi` onto the restriction of $`X` as well ({forward}`TopRep.ResolutionContraction.res`).
+Restricting along $`\varphi` then sends the class of $`z` to the class of the same cocycle in the
+restricted complex, now invariant under $`H`
+({forward}`TopRep.ResolutionContraction.map_cohomologyClass_res`). More generally, a chain map from
+the restricted complex to a complex contracted onto $`Y` lying over $`f` carries $`z` to a cocycle
+whose class is the image of the class of $`z`
+({forward}`TopRep.ResolutionContraction.map_cohomologyClass`). Restriction to a subgroup is the
+special case {forward}`TopRep.ResolutionContraction.res_cohomologyClass`. For complexes assembled
+from graded representations, a morphism of degree zero commuting with the differentials gives such a
+chain map ({name}`TopRep.gradedCochainComplexResMap`), and the statement becomes one about
+homogeneous cocycles on the total modules
+({forward}`TopRep.ResolutionContraction.map_gradedCohomologyClass`). On the total coinduced
+resolution itself, the chain map is $`\operatorname{gradedResolutionMap}(\varphi, f)`
+({forward}`TopRep.map_gradedResolutionContraction_gradedCohomologyClass`).
 
 So restriction and inflation of a class built on a contracted complex, such as the class of the
 diagonal tensor of a cocycle on the tensor-induced resolution of an open subgroup in Evens'
 multiplicative transfer, are computed on the complex itself, without passing through the
 coinduced resolution. As for the independence of these classes from the comparison map, the group
-`H` is assumed locally compact.
+$`H` is assumed locally compact.
 
 ## Main definitions
 
-* `TopRep.ResolutionContraction.res`: the restriction of a contraction along a continuous
+* {forward}`TopRep.ResolutionContraction.res`: the restriction of a contraction along a continuous
   homomorphism.
 
 ## Main results
 
-* `TopRep.ResolutionContraction.map_cohomologyClass_res`: restriction along `φ` of the class of an
-  invariant cocycle is its class in the restricted complex.
-* `TopRep.ResolutionContraction.map_cohomologyClass`: naturality of the classes of contracted
-  complexes in compatible pairs.
-* `TopRep.ResolutionContraction.res_cohomologyClass`: the restriction to a subgroup.
-* `TopRep.ResolutionContraction.map_gradedCohomologyClass`: naturality of the classes of
+* {forward}`TopRep.ResolutionContraction.map_cohomologyClass_res`: restriction along $`\varphi` of
+  the class of an invariant cocycle is its class in the restricted complex.
+* {forward}`TopRep.ResolutionContraction.map_cohomologyClass`: naturality of the classes of
+  contracted complexes in compatible pairs.
+* {forward}`TopRep.ResolutionContraction.res_cohomologyClass`: the restriction to a subgroup.
+* {forward}`TopRep.ResolutionContraction.map_gradedCohomologyClass`: naturality of the classes of
   homogeneous cocycles in compatible pairs.
-* `TopRep.map_gradedResolutionContraction_gradedCohomologyClass`: naturality of the classes of
-  cocycles of the total coinduced resolution in compatible pairs.
+* {forward}`TopRep.map_gradedResolutionContraction_gradedCohomologyClass`: naturality of the classes
+  of cocycles of the total coinduced resolution in compatible pairs.
 
 ## References
 
-* C. A. Weibel, *An Introduction to Homological Algebra*, Comparison Theorem 2.3.7.
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*, Trans. Amer. Math.
+* C. A. Weibel, _An Introduction to Homological Algebra_, Comparison Theorem 2.3.7.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_, Trans. Amer. Math.
   Soc. 108 (1963), §6, for the restriction and inflation of the multiplicative transfer.
 -/
 
@@ -77,9 +83,10 @@ variable {k : Type u} [Ring k] [TopologicalSpace k]
   {X : TopRep.{max v w} k G} {J : CochainComplex (TopRep.{max v w} k G) ℕ}
   (c : ResolutionContraction X J)
 
-/-- The **restriction of a contraction** along a continuous homomorphism `φ : H →ₜ* G`. The
-augmentation, retraction and homotopy of `c` are unchanged; since they were never required to be
-equivariant, they contract the restriction of `J` along `φ` onto the restriction of `X`. -/
+/-- The *restriction of a contraction* along a continuous homomorphism {lean}`φ : H →ₜ* G`. The
+augmentation, retraction and homotopy of {lean}`c` are unchanged; since they were never required to
+be equivariant, they contract the restriction of {lean}`J` along {lean}`φ` onto the restriction of
+{lean}`X`. -/
 noncomputable def res : ResolutionContraction (TopRep.res (φ : H →* G) X)
     (((resFunctor (φ : H →* G)).mapHomologicalComplex _).obj J) where
   ι := (resFunctor (φ : H →* G)).map c.ι
@@ -100,12 +107,12 @@ noncomputable def res : ResolutionContraction (TopRep.res (φ : H →* G) X)
 theorem res_ι : (c.res φ).ι = (resFunctor (φ : H →* G)).map c.ι :=
   (rfl)
 
-/-- The retraction of the restricted contraction is the retraction of `c`. -/
+/-- The retraction of the restricted contraction is the retraction of {lean}`c`. -/
 @[simp]
 theorem res_proj : (c.res φ).proj = c.proj :=
   (rfl)
 
-/-- The homotopy of the restricted contraction is the homotopy of `c`. -/
+/-- The homotopy of the restricted contraction is the homotopy of {lean}`c`. -/
 @[simp]
 theorem res_hom (n : ℕ) : (c.res φ).hom n = c.hom n :=
   (rfl)
@@ -114,10 +121,10 @@ section Homotopy
 
 variable [IsTopologicalGroup G] [IsTopologicalGroup H] [LocallyCompactSpace H]
 
-/-- **Restriction of the class of a contracted complex.** Restricting along `φ : H →ₜ* G` the
-class in `Hⁿ(G, X)` of a `G`-invariant cocycle `z` of `J` gives the class in
-`Hⁿ(H, res φ X)` of the same cocycle, which is invariant under `H`, in the restricted complex
-contracted by `c.res φ`. -/
+/-- *Restriction of the class of a contracted complex.* Restricting along {lean}`φ : H →ₜ* G` the
+class in $`H^n(G, X)` of a {lean}`G`-invariant cocycle {lean}`z` of {lean}`J` gives the class in
+$`H^n(H, \operatorname{res}(\varphi, X))` of the same cocycle, which is invariant under {lean}`H`,
+in the restricted complex contracted by {lean}`c.res φ`. -/
 theorem map_cohomologyClass_res {n : ℕ} (z : (J.X n).ρ.invariants)
     (hz : (J.d n (n + 1)).hom (z : (J.X n).V) = 0) :
     _root_.ContinuousCohomology.resMap φ (𝟙 (TopRep.res (φ : H →* G) X)) n
@@ -146,11 +153,13 @@ theorem map_cohomologyClass_res {n : ℕ} (z : (J.X n).ρ.invariants)
     shiftedResolutionResMap_f]
   rfl
 
-/-- **Naturality of the classes of contracted complexes in compatible pairs.** Let `c` contract
-`J` onto `X` over `G`, let `c'` contract `J'` onto `Y` over `H`, and let `F` be a chain map from
-the restriction of `J` along `φ : H →ₜ* G` to `J'` lying over `f : res φ X ⟶ Y`. Then the map of
-the compatible pair `(φ, f)` carries the class of a `G`-invariant cocycle `z` of `J` to the class
-of `F z`. -/
+/-- *Naturality of the classes of contracted complexes in compatible pairs.* Let {lean}`c` contract
+{lean}`J` onto {lean}`X` over {lean}`G`, let {lean}`c'` contract {lean}`J'` onto {lean}`Y` over
+{lean}`H`, and let {lean}`F` be a chain map from the restriction of {lean}`J` along
+{lean}`φ : H →ₜ* G` to {lean}`J'` lying over
+$`f : \operatorname{res}(\varphi, X) \longrightarrow Y`. Then the map of the compatible pair
+$`(\varphi, f)` carries the class of a {lean}`G`-invariant cocycle {lean}`z` of {lean}`J` to the
+class of {lean}`F` applied to {lean}`z`. -/
 theorem map_cohomologyClass {Y : TopRep.{max v w} k H}
     {J' : CochainComplex (TopRep.{max v w} k H) ℕ} (c' : ResolutionContraction Y J')
     (f : TopRep.res (φ : H →* G) X ⟶ Y)
@@ -172,9 +181,9 @@ theorem map_cohomologyClass {Y : TopRep.{max v w} k H}
   -- both `F z`, with the invariance proof that `ContIntertwiningMap` supplies.
   exact coeffMap_cohomologyClass (c.res φ) c' f F hF _ _
 
-/-- **Restriction to a subgroup of the class of a contracted complex.** For a subgroup `S` of `G`,
-the restriction to `S` of the class of a `G`-invariant cocycle `z` of `J` is the class of `z` in
-the restricted complex. -/
+/-- *Restriction to a subgroup of the class of a contracted complex.* For a subgroup {lean}`S` of
+{lean}`G`, the restriction to {lean}`S` of the class of a {lean}`G`-invariant cocycle {lean}`z` of
+{lean}`J` is the class of {lean}`z` in the restricted complex. -/
 theorem res_cohomologyClass (S : Subgroup G) [LocallyCompactSpace S] {n : ℕ}
     (z : (J.X n).ρ.invariants) (hz : (J.d n (n + 1)).hom (z : (J.X n).V) = 0) :
     TauCeti.ContinuousCohomology.res S X n (c.cohomologyClass z hz) =
@@ -196,12 +205,14 @@ variable {k : Type u} [Ring k] [TopologicalSpace k]
   [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [LocallyCompactSpace H] (φ : H →ₜ* G)
   {X : TopRep.{max v w} k G} {Y : TopRep.{max v w} k H}
 
-/-- **Naturality of the classes of homogeneous cocycles in compatible pairs.** Let `c` contract the
-complex of a graded `G`-representation `M` onto `X`, and `c'` the complex of a graded
-`H`-representation `M'` onto `Y`. Let `F : res φ M ⟶ M'` be of degree zero, commute with the
-differentials and carry the augmentation of `c` to that of `c'` over `f : res φ X ⟶ Y`. Then the
-map of the compatible pair `(φ, f)` carries the class of a homogeneous cocycle `z` of `M` fixed by
-`G` to the class of `F z`. -/
+/-- *Naturality of the classes of homogeneous cocycles in compatible pairs.* Let {lean}`c` contract
+the complex of a graded {lean}`G`-representation {lean}`M` onto {lean}`X`, and {lean}`c'` the
+complex of a graded {lean}`H`-representation {lean}`M'` onto {lean}`Y`. Let
+$`F : \operatorname{res}(\varphi, M) \longrightarrow M'` be of degree zero, commute with the
+differentials and carry the augmentation of {lean}`c` to that of {lean}`c'` over
+$`f : \operatorname{res}(\varphi, X) \longrightarrow Y`. Then the map of the compatible pair
+$`(\varphi, f)` carries the class of a homogeneous cocycle {lean}`z` of {lean}`M` fixed by {lean}`G`
+to the class of {lean}`F z`. -/
 theorem map_gradedCohomologyClass {M : TopRep.{max v w} k G} {ℳ : ℤ → Submodule k M.V}
     {hρ : ∀ n g x, x ∈ ℳ n → M.ρ g x ∈ ℳ n} {d : M ⟶ M}
     {hd : LinearMap.IsHomogeneous d.hom.toLinearMap ℳ ℳ 1} {hdd : d ≫ d = 0}
@@ -244,10 +255,11 @@ variable {k : Type u} [Ring k] [TopologicalSpace k] [DiscreteTopology k]
   [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [CompactSpace H] (φ : H →ₜ* G)
   {X : TopRep.{max v w} k G} {Y : TopRep.{max v w} k H}
 
-/-- **Naturality of the classes of cocycles of the total coinduced resolution.** For smooth
-discrete coefficients, the map of a compatible pair `(φ, f)` carries the class of a homogeneous
-cocycle `z` of the total resolution of `X` to the class of its image
-`TopRep.gradedResolutionMap φ f z`, the cochain `F ↦ f ∘ F ∘ φ` in each degree. -/
+/-- *Naturality of the classes of cocycles of the total coinduced resolution.* For smooth discrete
+coefficients, the map of a compatible pair $`(\varphi, f)` carries the class of a homogeneous
+cocycle {lean}`z` of the total resolution of {lean}`X` to the class of its image
+{lean}`TopRep.gradedResolutionMap φ f z`, the cochain $`F \mapsto f \circ F \circ \varphi` in each
+degree. -/
 theorem map_gradedResolutionContraction_gradedCohomologyClass (hX : TauCeti.IsSmoothDiscrete k X)
     (hY : TauCeti.IsSmoothDiscrete k Y) (f : TopRep.res (φ : H →* G) X ⟶ Y) {n : ℕ}
     {z : X.gradedResolutionModule} (hz : z ∈ X.gradedResolutionPiece n)

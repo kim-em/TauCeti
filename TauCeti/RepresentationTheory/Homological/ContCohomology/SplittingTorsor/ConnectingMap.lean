@@ -13,59 +13,65 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.SplittingT
 import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Functoriality
 import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Graded.Comm
 import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Unit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The connecting map is the cup product with the splitting class
 
-Let `0 → A → B → C → 0` be a short exact sequence of discrete `G`-modules over a compact group, and
-suppose that it splits additively. An additive section `s : C → B` defines the splitting cocycle
-`γ(g) = g • s -ᵥ s` with values in `Hom_pt(C, A)`, the additive maps `C → A` with the topology of
-pointwise convergence (`TauCeti.ContCohomology.DiscreteShortExact.splittingCocycle`). This file
-proves that in every degree `m` the connecting map `δ : Hᵐ(G, C) → Hᵐ⁺¹(G, A)` of continuous
-cohomology is the cup product with the class of `γ`, formed with the evaluation pairing
-`Hom_pt(C, A) × C → A`:
+Let $`0 \to A \to B \to C \to 0` be a short exact sequence of discrete $`G`-modules over a compact
+group, and suppose that it splits additively. An additive section $`s : C \to B` defines the
+splitting cocycle $`\gamma(g) = g \cdot s -_v s` with values in
+$`\operatorname{Hom}_{\mathrm{pt}}(C, A)`, the additive maps $`C \to A` with the topology of
+pointwise convergence ({name}`TauCeti.ContCohomology.DiscreteShortExact.splittingCocycle`). This
+file proves that in every degree $`m` the connecting map $`\delta : H^m(G, C) \to H^{m+1}(G, A)` of
+continuous cohomology is the cup product with the class of $`\gamma`, formed with the evaluation
+pairing $`\operatorname{Hom}_{\mathrm{pt}}(C, A) \times C \to A`:
 
-```text
+```
 δ x = [γ] ⌣ x.
 ```
 
-No finiteness is assumed on `C`. The degree-zero case is
-`TauCeti.ContCohomology.DiscreteShortExact.explicitDelta0_eq_explicitCup10_explicitSplittingClass`.
+No finiteness is assumed on $`C`. The degree-zero case is
+{name}`TauCeti.ContCohomology.DiscreteShortExact.explicitDelta0_eq_explicitCup10_explicitSplittingClass`.
 
-The class of `γ` lives on the canonical carrier: it is the class
-`TauCeti.ContCohomology.DiscreteShortExact.splittingClass` in
-`continuousCohomology 1 (TauCeti.PointwiseHom.topRep G C A)` of the homogeneous cochain
-`(g₀, g₁) ↦ g₁ • s -ᵥ g₀ • s`, whose value at `g₀ = 1` is `γ(g₁)`; it does not depend on `s`.
-The class of `γ` itself in the explicit inhomogeneous `H1` is
-`TauCeti.ContCohomology.DiscreteShortExact.explicitSplittingClass`.
+The class of $`\gamma` lives on the canonical carrier: it is the class
+{forward}`TauCeti.ContCohomology.DiscreteShortExact.splittingClass` in
+$`\operatorname{continuousCohomology}(1, \operatorname{topRep}(G, C, A))` of the homogeneous cochain
+$`(g_0, g_1) \mapsto g_1 \cdot s -_v g_0 \cdot s`, whose value at $`g_0 = 1` is $`\gamma(g_1)`; it
+does not depend on $`s`. The class of $`\gamma` itself in the explicit inhomogeneous $`H_1` is
+{name}`TauCeti.ContCohomology.DiscreteShortExact.explicitSplittingClass`.
 
-The proof lifts a cocycle `c` on `C` to the cochain `c ⌣ σ` on `B`, where `σ` is the homogeneous
-`0`-cochain `g ↦ g • s` with values in `Hom_pt(C, B)` and the cup product is formed with evaluation:
-it lifts `c` because `s` is a section, and its differential is `(-1)ᵐ c ⌣ dσ` by the Leibniz rule,
-where `dσ` is the image of the splitting cochain. This identifies `δ [c]` with
-`(-1)ᵐ [c] ⌣ [γ]`, and graded commutativity of the cup product moves `[γ]` to the left.
+The proof lifts a cocycle $`c` on $`C` to the cochain $`c \smile \sigma` on $`B`, where $`\sigma` is
+the homogeneous $`0`-cochain $`g \mapsto g \cdot s` with values in
+$`\operatorname{Hom}_{\mathrm{pt}}(C, B)` and the cup product is formed with evaluation: it lifts
+$`c` because $`s` is a section, and its differential is $`(-1)^m c \smile d\sigma` by the Leibniz
+rule, where $`d\sigma` is the image of the splitting cochain. This identifies $`\delta [c]` with
+$`(-1)^m [c] \smile [\gamma]`, and graded commutativity of the cup product moves $`[\gamma]` to the
+left.
 
 ## Main definitions
 
-* `TauCeti.ContCohomology.DiscreteShortExact.splittingCochain`: the homogeneous splitting cochain
-  of an additive section.
-* `TauCeti.ContCohomology.DiscreteShortExact.splittingClass`: its class in
-  `H¹(G, Hom_pt(C, A))`.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.splittingCochain`: the homogeneous splitting
+  cochain of an additive section.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.splittingClass`: its class in
+  $`H^1(G, \operatorname{Hom}_{\mathrm{pt}}(C, A))`.
 
 ## Main statements
 
-* `TauCeti.ContCohomology.DiscreteShortExact.splittingClass_eq`: the class is that of the
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.splittingClass_eq`: the class is that of the
   splitting cochain of any additive section.
-* `TauCeti.ContCohomology.DiscreteShortExact.splittingClass_eq_zero_iff`: the class vanishes
-  exactly when there is an equivariant additive section.
-* `TauCeti.ContCohomology.DiscreteShortExact.delta_eq_cup_splittingClass`:
-  `δ x = [γ] ⌣ x` in every degree.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.splittingClass_eq_zero_iff`: the class
+  vanishes exactly when there is an equivariant additive section.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.delta_eq_cup_splittingClass`:
+  $`\delta x = [\gamma] \smile x` in every degree.
 
 ## References
 
-* Y. Harpaz, O. Wittenberg, *The Massey vanishing conjecture for number fields*, §5, Lemma 5.5.
-  The source states the formula with the discrete topology on `Hom(C, A)`, which is correct for
-  finitely generated `C`.
+* Y. Harpaz, O. Wittenberg, _The Massey vanishing conjecture for number fields_, §5, Lemma 5.5. The
+  source states the formula with the discrete topology on $`\operatorname{Hom}(C, A)`, which is
+  correct for finitely generated $`C`.
 -/
 
 public section
@@ -88,8 +94,9 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [ContinuousSMul G C]
   (S : DiscreteShortExact G A B C)
 
-/-- The homogeneous form `(g₀, g₁) ↦ g₁ • s -ᵥ g₀ • s` of the splitting cocycle of `s`, as a
-homogeneous `1`-cochain with values in `Hom_pt(C, A)`. -/
+/-- The homogeneous form $`(g_0, g_1) \mapsto g_1 \cdot s -_v g_0 \cdot s` of the splitting cocycle
+of {lean}`s`, as a homogeneous $`1`-cochain with values in
+$`\operatorname{Hom}_{\mathrm{pt}}(C, A)`. -/
 noncomputable def splittingCochain (s : S.AddSection) :
     (TopRep.homogeneousCochains (PointwiseHom.topRep G C A)).X 1 :=
   ⟨ContinuousMap.curry ⟨fun p : G × G => (p.2 • s -ᵥ p.1 • s : PointwiseHom G C A), by
@@ -109,12 +116,12 @@ noncomputable def splittingCochain (s : S.AddSection) :
     -- the right side is the defining formula `p ↦ p.2 • s -ᵥ p.1 • s` evaluated at `(h, k)`
     rfl⟩
 
-/-- The homogeneous splitting cochain takes the value `g₁ • s -ᵥ g₀ • s` at `(g₀, g₁)`. -/
+/-- The homogeneous splitting cochain takes the value {lean}`g₁ • s -ᵥ g₀ • s` at $`(g_0, g_1)`. -/
 @[simp]
 theorem splittingCochain_apply (s : S.AddSection) (g₀ g₁ : G) :
     (S.splittingCochain s).val g₀ g₁ = (g₁ • s -ᵥ g₀ • s : PointwiseHom G C A) := (rfl)
 
-/-- At `g₀ = 1` the homogeneous splitting cochain is the splitting cocycle. -/
+/-- At $`g_0 = 1` the homogeneous splitting cochain is the splitting cocycle. -/
 theorem splittingCochain_one_apply (s : S.AddSection) (g : G) :
     (S.splittingCochain s).val 1 g = S.splittingCocycle s g := by
   rw [splittingCochain_apply, one_smul, splittingCocycle_apply]
@@ -131,8 +138,9 @@ theorem d_splittingCochain (s : S.AddSection) :
   -- the subtraction above is that of the carrier of the coefficients, which is `Hom_pt(C, A)`
   exact (congrArg _ (vsub_sub_vsub_cancel_right _ _ _)).trans (sub_self _)
 
-/-- In the presence of an additive section `s`, the orbit maps `g ↦ g • u` of `Hom_pt(C, A)` are
-continuous: `g • u - u = γ_{u +ᵥ s}(g) - γ_s(g)` is a difference of splitting cocycles. -/
+/-- In the presence of an additive section {lean}`s`, the orbit maps $`g \mapsto g \cdot u` of
+$`\operatorname{Hom}_{\mathrm{pt}}(C, A)` are continuous:
+$`g \cdot u - u = \gamma_{u +_v s}(g) - \gamma_s(g)` is a difference of splitting cocycles. -/
 private theorem continuous_topRep_ρ_apply_of_addSection (s : S.AddSection)
     (u : PointwiseHom G C A) : Continuous fun g => (PointwiseHom.topRep G C A).ρ g u := by
   have h : (fun g : G => g • u) =
@@ -145,8 +153,8 @@ private theorem continuous_topRep_ρ_apply_of_addSection (s : S.AddSection)
   exact ((S.continuous_splittingCocycle _).sub (S.continuous_splittingCocycle s)).add
     continuous_const
 
-/-- Translating the section by `u` changes its homogeneous splitting cochain by the differential
-of the homogeneous `0`-cochain `g ↦ g • u`. -/
+/-- Translating the section by {lean}`u` changes its homogeneous splitting cochain by the
+differential of the homogeneous $`0`-cochain $`g \mapsto g \cdot u`. -/
 private theorem splittingCochain_vadd_sub (u : PointwiseHom G C A) (s : S.AddSection) :
     S.splittingCochain (u +ᵥ s) - S.splittingCochain s =
       ((TopRep.homogeneousCochains (PointwiseHom.topRep G C A)).d 0 1).hom
@@ -164,11 +172,13 @@ private theorem splittingCochain_vadd_sub (u : PointwiseHom G C A) (s : S.AddSec
     rw [AddSection.smul_vadd, AddSection.smul_vadd, vadd_vsub_vadd_comm, add_sub_cancel_right]
   exact key
 
-/-- **The splitting class in continuous cohomology** `[γ] ∈ H¹(G, Hom_pt(C, A))`: the class of
-the homogeneous splitting cochain `(g₀, g₁) ↦ g₁ • s -ᵥ g₀ • s` of an additive section `s`, which
-does not depend on `s` (`TauCeti.ContCohomology.DiscreteShortExact.splittingClass_eq`).
-Its representative at `g₀ = 1` is the splitting cocycle
-`TauCeti.ContCohomology.DiscreteShortExact.splittingCocycle`. -/
+/-- *The splitting class in continuous cohomology*
+$`[\gamma] \in H^1(G, \operatorname{Hom}_{\mathrm{pt}}(C, A))`: the class of the homogeneous
+splitting cochain $`(g_0, g_1) \mapsto g_1 \cdot s -_v g_0 \cdot s` of an additive section $`s`,
+which does not depend on $`s`
+({forward}`TauCeti.ContCohomology.DiscreteShortExact.splittingClass_eq`). Its representative at
+$`g_0 = 1` is the splitting cocycle
+{name}`TauCeti.ContCohomology.DiscreteShortExact.splittingCocycle`. -/
 noncomputable def splittingClass [Nonempty S.AddSection] :
     continuousCohomology 1 (PointwiseHom.topRep G C A) :=
   (PointwiseHom.topRep G C A).cochainClass 1 (S.splittingCochain (Classical.arbitrary _))
@@ -183,8 +193,8 @@ theorem splittingClass_eq [Nonempty S.AddSection] (s : S.AddSection) :
   rw [vsub_vadd] at h
   exact TopRep.cochainClass_eq_of_sub_eq_d rfl _ _ _ h
 
-/-- **The splitting class vanishes exactly when the sequence has an equivariant additive
-section.** -/
+/-- *The splitting class vanishes exactly when the sequence has an equivariant additive
+section.* -/
 theorem splittingClass_eq_zero_iff [Nonempty S.AddSection] :
     S.splittingClass = 0 ↔ ∃ s : S.AddSection, ∀ (g : G) (c : C), s (g • c) = g • s c := by
   simp_rw [← AddSection.smul_eq_self_iff]
@@ -214,12 +224,13 @@ theorem splittingClass_eq_zero_iff [Nonempty S.AddSection] :
     -- the right side is the zero cochain, evaluated
     rfl
 
-/-- The section `s` as the homogeneous `0`-cochain `g ↦ g • s` with values in `Hom_pt(C, B)`. -/
+/-- The section {lean}`s` as the homogeneous $`0`-cochain $`g \mapsto g \cdot s` with values in
+$`\operatorname{Hom}_{\mathrm{pt}}(C, B)`. -/
 private noncomputable def sectionCochain (s : S.AddSection) :
     (TopRep.homogeneousCochains (PointwiseHom.topRep G C B)).X 0 :=
   orbitCochain _ (PointwiseHom.of G s.toAddMonoidHom) (PointwiseHom.continuous_topRep_ρ_apply _)
 
-/-- `a ⌣ σ` lifts `a`, because `s` is a section. -/
+/-- $`a \smile \sigma` lifts {lean}`a`, because {lean}`s` is a section. -/
 private theorem proj_cupCochain_sectionCochain (s : S.AddSection) (m : ℕ)
     (a : (TopRep.homogeneousCochains (ofDiscreteModule ℤ G C)).X m) :
     (S.continuousCochainsShortExact.g.f m).hom
@@ -254,7 +265,8 @@ private theorem proj_cupCochain_sectionCochain (s : S.AddSection) (m : ℕ)
   rw [orbitCochain_eq_iCycles_degreeZeroCocycle _ _ hw hinv]
   exact TopPairing.cupCochain_degreeZeroCocycle_right _ _ hunit hinv m a
 
-/-- The image of the splitting cochain in `Hom_pt(C, B)` is the differential of `σ`. -/
+/-- The image of the splitting cochain in $`\operatorname{Hom}_{\mathrm{pt}}(C, B)` is the
+differential of $`\sigma`. -/
 private theorem cochainsMap_incl_splittingCochain (s : S.AddSection) :
     (cochainsResMap (ContinuousMonoidHom.id G)
       (PointwiseHom.topRepMap S.incl S.incl_equivariant)).f 1 (S.splittingCochain s) =
@@ -277,7 +289,8 @@ private theorem cochainsMap_incl_splittingCochain (s : S.AddSection) :
 
 variable [CompactSpace G]
 
-/-- The connecting map with the splitting class on the right: `δ [c] = (-1)ᵐ [c] ⌣ [γ]`. -/
+/-- The connecting map with the splitting class on the right:
+$`\delta [c] = (-1)^m [c] \smile [\gamma]`. -/
 private theorem delta_π_eq_flip_cup (s : S.AddSection) (m : ℕ)
     (c : cocycles (ofDiscreteModule ℤ G C) m) :
     (S.delta m).hom (π _ m c) = (-1 : ℤ) ^ m • (PointwiseHom.evalTopPairing G C A).flip.cup m 1
@@ -311,10 +324,12 @@ private theorem delta_π_eq_flip_cup (s : S.AddSection) (m : ℕ)
   rw [TopRep.cochainClass_def, TopPairing.cup_π,
     S.delta_apply m c _ (S.proj_cupCochain_sectionCochain s m _) _ hz, map_zsmul]
 
-/-- **The connecting map is the cup product with the splitting class** (Harpaz–Wittenberg,
-Lemma 5.5): for a short exact sequence `0 → A → B → C → 0` of discrete `G`-modules that splits
-additively, the connecting map `δ : Hᵐ(G, C) → Hᵐ⁺¹(G, A)` is `x ↦ [γ] ⌣ x`, the cup product formed
-with the evaluation pairing `Hom_pt(C, A) × C → A`, transported from degree `1 + m` to `m + 1`. -/
+/-- *The connecting map is the cup product with the splitting class* (Harpaz–Wittenberg, Lemma 5.5):
+for a short exact sequence $`0 \to A \to B \to C \to 0` of discrete {lean}`G`-modules that splits
+additively, the connecting map $`\delta : H^m(G, C) \to H^{m+1}(G, A)` is
+$`x \mapsto [\gamma] \smile x`, the cup product formed with the evaluation pairing
+$`\operatorname{Hom}_{\mathrm{pt}}(C, A) \times C \to A`, transported from degree $`1 + m` to
+$`m + 1`. -/
 theorem delta_eq_cup_splittingClass [Nonempty S.AddSection] (m : ℕ)
     (x : continuousCohomology m (ofDiscreteModule ℤ G C)) :
     (S.delta m).hom x = (degreeCast (ofDiscreteModule ℤ G A) (Nat.add_comm 1 m)).hom

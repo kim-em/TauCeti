@@ -6,46 +6,53 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologyComparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Canonical first continuous cohomology along compatible pairs in independent universes
 
-Mathlib's `ContinuousCohomology.resMap` pulls continuous cohomology back along a compatible pair
-`(φ : H →ₜ* G, f : res φ X ⟶ Y)`, but it is a morphism in a single category of topological
-modules, so it binds both groups to one universe and both coefficient objects to one universe.
-For discrete coefficient modules this file constructs the same pullback on Mathlib's
-`continuousCohomology 1` with the universes of `G` and `M` independent of those of `H` and `N`.
-This is what a field isomorphism `K ≃+* L` between fields in different universes, such as
-`K ≃+* ULift K`, induces on the canonical first Galois cohomology groups, where the Kummer
-classes live.
+Mathlib's {name}`ContinuousCohomology.resMap` pulls continuous cohomology back along a compatible
+pair ($`\varphi`, $`f`), with $`\varphi` a continuous group homomorphism from $`H` to $`G` and $`f`
+a morphism from $`\operatorname{res}(\varphi, X)` to $`Y`, but it is a morphism in a single category
+of topological modules, so it binds both groups to one universe and both coefficient objects to one
+universe. For discrete coefficient modules this file constructs the same pullback on Mathlib's
+$`\operatorname{continuousCohomology}(1)` with the universes of $`G` and $`M` independent of those
+of $`H` and $`N`. This is what a field isomorphism $`K \simeq_{+*} L` between fields in different
+universes, such as $`K \simeq_{+*} \operatorname{ULift}(K)`, induces on the canonical first Galois
+cohomology groups, where the Kummer classes live.
 
 The construction passes through the explicit inhomogeneous model, in which cochains are plain
 functions and pullback needs no common universe: the explicit pullback
-`TauCeti.ContCohomology.explicitMap1` is read through the degree-one comparison
-`TauCeti.ContCohomology.explicitH1AddEquivContinuousCohomology` at both ends. Unlike degree two, no
-local compactness is needed, because the degree-one comparison holds over every topological group.
-When all four types share one universe it is Mathlib's map
-(`TauCeti.ContCohomology.continuousCohomologyMap1_eq_map`).
+{name}`TauCeti.ContCohomology.explicitMap1` is read through the degree-one comparison
+{name}`TauCeti.ContCohomology.explicitH1AddEquivContinuousCohomology` at both ends. Unlike degree
+two, no local compactness is needed, because the degree-one comparison holds over every topological
+group. When all four types share one universe it is Mathlib's map
+({forward}`TauCeti.ContCohomology.continuousCohomologyMap1_eq_map`).
 
 ## Main definitions
 
-* `TauCeti.ContCohomology.continuousCohomologyMap1`: the induced map on `continuousCohomology 1`.
-* `TauCeti.ContCohomology.continuousCohomologyMap1Equiv`: the additive equivalence induced by a
-  compatible pair of equivalences.
+* {forward}`TauCeti.ContCohomology.continuousCohomologyMap1`: the induced map on
+  $`\operatorname{continuousCohomology}(1)`.
+* {forward}`TauCeti.ContCohomology.continuousCohomologyMap1Equiv`: the additive equivalence induced
+  by a compatible pair of equivalences.
 
 ## Main results
 
-* `TauCeti.ContCohomology.explicitH1AddEquivContinuousCohomology_continuousCohomologyMap1`: the
-  comparison with the explicit model carries `explicitMap1` to `continuousCohomologyMap1`.
-* `TauCeti.ContCohomology.continuousCohomologyMap1_eq_map`: in a single universe this is
-  Mathlib's `ContinuousCohomology.resMap`.
-* `TauCeti.ContCohomology.continuousCohomologyMap1_id` and
-  `TauCeti.ContCohomology.continuousCohomologyMap1_comp`: functoriality, with the three groups in
-  independent universes.
+* {forward}`TauCeti.ContCohomology.explicitH1AddEquivContinuousCohomology_continuousCohomologyMap1`:
+  the comparison with the explicit model carries
+  {forward_lean (ns := TauCeti.ContCohomology)}`explicitMap1` to
+  {forward (full := TauCeti.ContCohomology.continuousCohomologyMap1)}`continuousCohomologyMap1`.
+* {forward}`TauCeti.ContCohomology.continuousCohomologyMap1_eq_map`: in a single universe this is
+  Mathlib's {name}`ContinuousCohomology.resMap`.
+* {forward}`TauCeti.ContCohomology.continuousCohomologyMap1_id` and
+  {forward}`TauCeti.ContCohomology.continuousCohomologyMap1_comp`: functoriality, with the three
+  groups in independent universes.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Ch. I, §2 and
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Ch. I, §2 and
   §5: compatible pairs and the induced maps on inhomogeneous cochains.
 -/
 
@@ -64,11 +71,12 @@ variable (G M : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [AddCommGroup N] [TopologicalSpace N] [DiscreteTopology N]
   [DistribMulAction H N] [ContinuousSMul H N]
 
-/-- Pullback along a compatible pair on Mathlib's `continuousCohomology 1`, with the universes
-of `G` and `M` independent of those of `H` and `N`. On the explicit model it is
-`TauCeti.ContCohomology.explicitMap1`
-(`explicitH1AddEquivContinuousCohomology_continuousCohomologyMap1`), and in a single universe it
-is Mathlib's `ContinuousCohomology.resMap` (`continuousCohomologyMap1_eq_map`). -/
+/-- Pullback along a compatible pair on Mathlib's $`\operatorname{continuousCohomology}(1)`, with
+the universes of {lean}`G` and {lean}`M` independent of those of {lean}`H` and {lean}`N`. On the
+explicit model it is {name}`TauCeti.ContCohomology.explicitMap1`
+({forward}`explicitH1AddEquivContinuousCohomology_continuousCohomologyMap1`), and in a single
+universe it is Mathlib's {name}`ContinuousCohomology.resMap`
+({forward}`continuousCohomologyMap1_eq_map`). -/
 def continuousCohomologyMap1 (φ : H →ₜ* G) (f : M →+ N)
     (hf : ∀ (h : H) (m : M), f (φ h • m) = h • f m) :
     continuousCohomology 1 (ofDiscreteModule ℤ G M) →+
@@ -77,8 +85,8 @@ def continuousCohomologyMap1 (φ : H →ₜ* G) (f : M →+ N)
     ((explicitMap1 G M H N φ f continuous_of_discreteTopology hf).comp
       (explicitH1AddEquivContinuousCohomology G M).symm.toAddMonoidHom)
 
-/-- The comparison with the explicit model carries the explicit pullback `explicitMap1` to
-`continuousCohomologyMap1`. -/
+/-- The comparison with the explicit model carries the explicit pullback {name}`explicitMap1` to
+{name}`continuousCohomologyMap1`. -/
 @[simp]
 theorem explicitH1AddEquivContinuousCohomology_continuousCohomologyMap1 (φ : H →ₜ* G)
     (f : M →+ N) (hf : ∀ (h : H) (m : M), f (φ h • m) = h • f m) (x : H1 G M) :
@@ -87,7 +95,7 @@ theorem explicitH1AddEquivContinuousCohomology_continuousCohomologyMap1 (φ : H 
         (explicitMap1 G M H N φ f continuous_of_discreteTopology hf x) := by
   simp [continuousCohomologyMap1]
 
-/-- **The map on classes is induced by the map on cocycles.** The canonical class of an explicit
+/-- *The map on classes is induced by the map on cocycles.* The canonical class of an explicit
 one-cocycle goes to the canonical class of its pullback. -/
 @[simp]
 theorem continuousCohomologyMap1_homologyπ (φ : H →ₜ* G) (f : M →+ N)
@@ -107,8 +115,8 @@ variable (H N : Type u) [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
   [AddCommGroup N] [TopologicalSpace N] [DiscreteTopology N]
   [DistribMulAction H N] [ContinuousSMul H N]
 
-/-- In a single universe, `continuousCohomologyMap1` is Mathlib's `ContinuousCohomology.resMap`
-along the same compatible pair. -/
+/-- In a single universe, {name}`continuousCohomologyMap1` is Mathlib's
+{name}`ContinuousCohomology.resMap` along the same compatible pair. -/
 theorem continuousCohomologyMap1_eq_map (φ : H →ₜ* G) (f : M →+ N)
     (hf : ∀ (h : H) (m : M), f (φ h • m) = h • f m)
     (x : continuousCohomology 1 (ofDiscreteModule ℤ G M)) :
@@ -152,11 +160,11 @@ theorem continuousCohomologyMap1_comp (φ : H →ₜ* G) (f : M →+ N)
     explicitMap1_comp G M H N φ f continuous_of_discreteTopology hf K P ψ q
       continuous_of_discreteTopology hq, AddMonoidHom.comp_apply]
 
-/-- The additive equivalence of canonical first continuous cohomology groups induced by a
-compatible pair of a continuous multiplicative equivalence `φ : H ≃ₜ* G` and an additive
-equivalence `e : M ≃+ N`, with the universes of `G` and `M` independent of those of `H` and
-`N`. Its forward and inverse maps are `continuousCohomologyMap1` along the pair and along its
-inverse. -/
+/-- The additive equivalence of canonical first continuous cohomology groups induced by a compatible
+pair of a continuous multiplicative equivalence {lean}`φ : H ≃ₜ* G` and an additive equivalence
+{lean}`e : M ≃+ N`, with the universes of {lean}`G` and {lean}`M` independent of those of {lean}`H`
+and {lean}`N`. Its forward and inverse maps are {name}`continuousCohomologyMap1` along the pair and
+along its inverse. -/
 def continuousCohomologyMap1Equiv (φ : H ≃ₜ* G) (e : M ≃+ N)
     (he : ∀ (h : H) (m : M), e (φ h • m) = h • e m) :
     continuousCohomology 1 (ofDiscreteModule ℤ G M) ≃+

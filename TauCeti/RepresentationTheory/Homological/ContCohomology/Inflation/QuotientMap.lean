@@ -7,38 +7,44 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
 import TauCeti.RepresentationTheory.Homological.ContCohomology.Unramified
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Descent of continuous `1`-cocycles along a quotient map
+# Descent of continuous $`1`-cocycles along a quotient map
 
-Let `r : G →ₜ* H` be a quotient map of topological groups and let `H` act on `M` compatibly,
-`r g • m = g • m`. A continuous `1`-cocycle `z` on `G` vanishing on the kernel of `r` descends to a
-continuous `1`-cocycle on `H` (`TauCeti.ContCohomology.descendZ1Along`), and pulling it back along
-`r` returns the class of `z` (`TauCeti.ContCohomology.explicitMap1_descendZ1Along`). This is the
-counterpart of `TauCeti.ContCohomology.descendZ1` for a quotient `H` given by a map rather than as
-`G ⧸ N`, with `M` itself as coefficients.
+Let $`r`, a continuous monoid homomorphism from $`G` to $`H`, be a quotient map of topological
+groups and let $`H` act on $`M` compatibly, $`r g \cdot m = g \cdot m`. A continuous $`1`-cocycle
+$`z` on $`G` vanishing on the kernel of $`r` descends to a continuous $`1`-cocycle on $`H`
+({forward}`TauCeti.ContCohomology.descendZ1Along`), and pulling it back along $`r` returns the class
+of $`z` ({forward}`TauCeti.ContCohomology.explicitMap1_descendZ1Along`). This is the counterpart of
+{name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Inflation.Basic")}`TauCeti.ContCohomology.descendZ1`
+for a quotient $`H` given by a map rather than as $`G / N`, with $`M` itself as coefficients.
 
-Consequently pulling back along a quotient map `r` is injective in degree one, and its image is
-the kernel of restriction to the kernel of `r`: the degree-one inflation–restriction sequence for
-a quotient given by a map. For the restriction `G_K → G_{K,S}` from the absolute Galois group of a
-number field, this identifies `H¹(G_{K,S}, M)` with the classes of `H¹(G_K, M)` unramified outside
-`S` (`TauCeti.RestrictedRamification.range_explicitMap1_restrictionS`).
+Consequently pulling back along a quotient map $`r` is injective in degree one, and its image is the
+kernel of restriction to the kernel of $`r`: the degree-one inflation–restriction sequence for a
+quotient given by a map. For the restriction $`G_K \to G_{K,S}` from the absolute Galois group of a
+number field, this identifies $`H^1(G_{K,S}, M)` with the classes of $`H^1(G_K, M)` unramified
+outside $`S`
+({name (scope := "TauCeti.NumberTheory.NumberField.RestrictedRamification.Unramified.Inflation")}`TauCeti.RestrictedRamification.range_explicitMap1_restrictionS`).
 
 ## Main definitions
 
-* `TauCeti.ContCohomology.descendZ1Along`: the descent of a cocycle along a quotient map.
+* {forward}`TauCeti.ContCohomology.descendZ1Along`: the descent of a cocycle along a quotient map.
 
 ## Main results
 
-* `TauCeti.ContCohomology.smul_eq_self_of_map_eq_one`: if `G` acts through `r`, the elements `r`
-  sends to `1` act trivially.
-* `TauCeti.ContCohomology.descendZ1Along_apply`: the descent takes the value `z g` at `r g`.
-* `TauCeti.ContCohomology.explicitMap1_descendZ1Along`: pulling the descent back along `r` returns
-  the class of `z`.
-* `TauCeti.ContCohomology.explicitMap1_injective_of_surjective`: pulling back along a surjection
-  is injective on `H¹`.
-* `TauCeti.ContCohomology.range_explicitMap1_eq_ker_explicitRes1`: the classes pulled back along
-  a quotient map are those restricting to zero on its kernel.
+* {forward}`TauCeti.ContCohomology.smul_eq_self_of_map_eq_one`: if $`G` acts through $`r`, the
+  elements $`r` sends to $`1` act trivially.
+* {forward}`TauCeti.ContCohomology.descendZ1Along_apply`: the descent takes the value $`z(g)` at
+  $`r(g)`.
+* {forward}`TauCeti.ContCohomology.explicitMap1_descendZ1Along`: pulling the descent back along $`r`
+  returns the class of $`z`.
+* {forward}`TauCeti.ContCohomology.explicitMap1_injective_of_surjective`: pulling back along a
+  surjection is injective on $`H^1`.
+* {forward}`TauCeti.ContCohomology.range_explicitMap1_eq_ker_explicitRes1`: the classes pulled back
+  along a quotient map are those restricting to zero on its kernel.
 -/
 
 public section
@@ -47,8 +53,8 @@ open Topology
 
 namespace TauCeti.ContCohomology
 
-/-- If `G` acts on `M` through `r`, that is `r g • m = g • m`, then every element of `G` that `r`
-sends to `1` acts trivially on `M`. -/
+/-- If {lean}`G` acts on {lean}`M` through {lean}`r`, that is {lean}`r g • m = g • m`, then every
+element of {lean}`G` that {lean}`r` sends to $`1` acts trivially on {lean}`M`. -/
 theorem smul_eq_self_of_map_eq_one {F G H M : Type*} [Monoid H] [MulAction H M] [SMul G M]
     [FunLike F G H] {r : F} (hsmul : ∀ (g : G) (m : M), r g • m = g • m) {g : G} (hg : r g = 1)
     (m : M) : g • m = m := by
@@ -62,7 +68,8 @@ variable {G : Type*} [Group G] [TopologicalSpace G] {H : Type*} [Group H] [Topol
   {r : G →ₜ* H} (hr : IsQuotientMap r) (hsmul : ∀ (g : G) (m : M), r g • m = g • m)
 
 omit [DistribMulAction H M] in
-/-- A continuous `1`-cocycle vanishing on the kernel of `r` is constant on the fibres of `r`. -/
+/-- A continuous $`1`-cocycle vanishing on the kernel of {lean}`r` is constant on the fibres of
+{lean}`r`. -/
 private theorem factorsThrough_of_apply_eq_zero (z : Z1 G M)
     (hz : ∀ g : G, r g = 1 → (z : G → M) g = 0) :
     Function.FactorsThrough (z : G → M) r.toContinuousMap := fun g g' h ↦ by
@@ -71,7 +78,8 @@ private theorem factorsThrough_of_apply_eq_zero (z : Z1 G M)
     (hz _ (MonoidHom.mem_ker.mp ((r : G →* H).eq_iff.mp h.symm))), mul_inv_cancel_left]
 
 omit [DistribMulAction H M] in
-/-- The lift of a continuous `1`-cocycle `z` along `r` takes the value `z g` at `r g`. -/
+/-- The lift of a continuous $`1`-cocycle {lean}`z` along {lean}`r` takes the value $`z(g)` at
+{lean}`r g`. -/
 private theorem lift_toContinuousMap_apply (z : Z1 G M)
     (hz : ∀ g : G, r g = 1 → (z : G → M) g = 0) (g : G) :
     -- `⇑r.toContinuousMap` is `⇑r` by `rfl` (`ContinuousMonoidHom.coe_toContinuousMap`).
@@ -81,9 +89,10 @@ private theorem lift_toContinuousMap_apply (z : Z1 G M)
   DFunLike.congr_fun ((show IsQuotientMap r.toContinuousMap from hr).lift_comp
     ⟨(z : G → M), (mem_Z1_iff.1 z.property).1⟩ (factorsThrough_of_apply_eq_zero z hz)) g
 
-/-- The descent along a quotient map `r : G →ₜ* H` of a continuous `1`-cocycle `z` vanishing on
-the kernel of `r`, a continuous `1`-cocycle on `H` whose value at `σ` is the value of `z` at any
-preimage of `σ`. Its underlying map is the lift `Topology.IsQuotientMap.lift` of `z` along `r`. -/
+/-- The descent along a quotient map {lean}`r : G →ₜ* H` of a continuous $`1`-cocycle {lean}`z`
+vanishing on the kernel of {lean}`r`, a continuous $`1`-cocycle on {lean}`H` whose value at
+$`\sigma` is the value of {lean}`z` at any preimage of $`\sigma`. Its underlying map is the lift
+{name}`Topology.IsQuotientMap.lift` of {lean}`z` along {lean}`r`. -/
 noncomputable def descendZ1Along (z : Z1 G M) (hz : ∀ g : G, r g = 1 → (z : G → M) g = 0) :
     Z1 H M :=
   -- `⇑r.toContinuousMap` is `⇑r` by `rfl` (`ContinuousMonoidHom.coe_toContinuousMap`).
@@ -95,13 +104,13 @@ noncomputable def descendZ1Along (z : Z1 G M) (hz : ∀ g : G, r g = 1 → (z : 
     simp only [← map_mul, lift_toContinuousMap_apply hr z hz, hsmul,
       (mem_Z1_iff.1 z.property).2 g h]⟩
 
-/-- The descent takes at `r g` the value the original cocycle takes at `g`. -/
+/-- The descent takes at {lean}`r g` the value the original cocycle takes at {lean}`g`. -/
 @[simp]
 theorem descendZ1Along_apply (z : Z1 G M) (hz : ∀ g : G, r g = 1 → (z : G → M) g = 0) (g : G) :
     (descendZ1Along hr hsmul z hz : H → M) (r g) = (z : G → M) g :=
   lift_toContinuousMap_apply hr z hz g
 
-/-- Pulling the descent of `z` back along `r` returns the class of `z`. -/
+/-- Pulling the descent of {lean}`z` back along {lean}`r` returns the class of {lean}`z`. -/
 theorem explicitMap1_descendZ1Along [ContinuousSMul G M] [ContinuousSMul H M] (z : Z1 G M)
     (hz : ∀ g : G, r g = 1 → (z : G → M) g = 0) :
     explicitMap1 H M G M r (AddMonoidHom.id M) continuous_id hsmul
@@ -120,9 +129,10 @@ variable {G : Type*} [Monoid G] [TopologicalSpace G] {H : Type*} [Monoid H] [Top
   {r : G →ₜ* H} (hsmul : ∀ (g : G) (m : M), r g • m = g • m)
 
 include hsmul in
-/-- **Inflation along a surjection is injective in degree one.** If `r : G →ₜ* H` is surjective
-and `G` acts on `M` through `r`, pulling back along `r` is injective on `H¹(H, M)`: a cocycle on
-`H` whose pullback is the coboundary of `m` is itself the coboundary of `m`. -/
+/-- *Inflation along a surjection is injective in degree one.* If {lean}`r : G →ₜ* H` is surjective
+and {lean}`G` acts on {lean}`M` through {lean}`r`, pulling back along {lean}`r` is injective on
+$`H^1(H, M)`: a cocycle on {lean}`H` whose pullback is the coboundary of $`m` is itself the
+coboundary of $`m`. -/
 theorem explicitMap1_injective_of_surjective (hr : Function.Surjective r) :
     Function.Injective (explicitMap1 H M G M r (AddMonoidHom.id M) continuous_id hsmul) := by
   rw [injective_iff_map_eq_zero]
@@ -146,9 +156,9 @@ variable {G : Type*} [Group G] [TopologicalSpace G] {H : Type*} [Group H] [Topol
   {r : G →ₜ* H} (hsmul : ∀ (g : G) (m : M), r g • m = g • m)
 
 include hsmul in
-/-- **Inflation–restriction along a quotient map in degree one.** If `r : G →ₜ* H` is a quotient
-map and `G` acts on `M` through `r`, the classes of `H¹(G, M)` pulled back from `H¹(H, M)` are
-exactly those whose restriction to the kernel of `r` vanishes. -/
+/-- *Inflation–restriction along a quotient map in degree one.* If {lean}`r : G →ₜ* H` is a quotient
+map and {lean}`G` acts on {lean}`M` through {lean}`r`, the classes of $`H^1(G, M)` pulled back from
+$`H^1(H, M)` are exactly those whose restriction to the kernel of {lean}`r` vanishes. -/
 theorem range_explicitMap1_eq_ker_explicitRes1 (hr : IsQuotientMap r) :
     (explicitMap1 H M G M r (AddMonoidHom.id M) continuous_id hsmul).range =
       (explicitRes1 G M r.toMonoidHom.ker).ker := by

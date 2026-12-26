@@ -8,23 +8,25 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.Pullback
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Shapiro.Basic
 
+set_option doc.verso true
+
 /-!
 # Naturality and restriction compatibility of explicit Shapiro maps
 
 The explicit Shapiro maps commute with a commuting square of subgroup inclusions and
 compatible coefficient maps. The square on coinduced coefficients uses
-`TauCeti.DiscreteCoind.pullback`, so coefficient naturality and restriction to an
+{name}`TauCeti.DiscreteCoind.pullback`, so coefficient naturality and restriction to an
 intermediate subgroup are instances of the same theorem in each of degrees zero, one and two.
 
-The forward maps restrict to the subgroup and evaluate at `1`. Consequently the squares
+The forward maps restrict to the subgroup and evaluate at $`1`. Consequently the squares
 hold before any closedness hypothesis is imposed; closedness and profiniteness are needed
 only when interpreting these maps as Shapiro isomorphisms.
 
 ## References
 
-* Neukirch–Schmidt–Wingberg, *Cohomology of Number Fields*, second edition, (1.6.4),
-  with the footnote on p. 61 distinguishing their `Ind` from genuine induction.
-* Ribes–Zalesskii, *Profinite Groups*, second edition, Theorem 6.10.5.
+* Neukirch–Schmidt–Wingberg, _Cohomology of Number Fields_, second edition, (1.6.4),
+  with the footnote on p. 61 distinguishing their $`\operatorname{Ind}` from genuine induction.
+* Ribes–Zalesskii, _Profinite Groups_, second edition, Theorem 6.10.5.
 -/
 
 public section

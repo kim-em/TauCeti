@@ -14,50 +14,55 @@ public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LongExact
 public import TauCeti.Topology.Algebra.MulAction.Discrete
 import TauCeti.RepresentationTheory.Rep.TensorShortExact
 import TauCeti.RepresentationTheory.Coinduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous cohomology of a finite discrete group in every degree
 
-Let `G` be a finite group with the discrete topology and `M` a discrete `G`-module. In every
-degree `n` the canonical continuous cohomology `Hⁿ(G, M)` is isomorphic to Mathlib's discrete
-group cohomology of the representation `Rep.ofDistribMulAction ℤ G M`
-(`TauCeti.ContCohomology.nonempty_continuousCohomology_addEquiv_groupCohomology`).
+Let $`G` be a finite group with the discrete topology and $`M` a discrete $`G`-module. In every
+degree $`n` the canonical continuous cohomology $`H^n(G, M)` is isomorphic to Mathlib's discrete
+group cohomology of the representation {name}`Rep.ofDistribMulAction` built from ℤ, $`G` and $`M`
+({forward}`TauCeti.ContCohomology.nonempty_continuousCohomology_addEquiv_groupCohomology`).
 
-In degrees `0` and `1` this is the composite of the explicit low-degree comparisons on both sides.
+In degrees $`0` and $`1` this is the composite of the explicit low-degree comparisons on both sides.
 The higher degrees follow by dimension shifting, run in parallel in the two theories along the
 same short exact sequence
 
-```text
-0 → M → Coind_1^G M → Coind_1^G M ⧸ M → 0.
-```
+$$`0 \to M \to \operatorname{Coind}_1^G M \to \operatorname{Coind}_1^G M / M \to 0.`
 
 Its middle term is acyclic in positive degrees for continuous cohomology
-(`TauCeti.ContCohomology.dimensionShiftIso`) and, being the representation `coindBot ℤ G M`
-coinduced from the trivial subgroup, for group cohomology (`groupCohomology.isZero_coindBot_succ`).
-So the two connecting maps identify `Hⁿ⁺²(G, M)` with `Hⁿ⁺¹(G, Coind_1^G M ⧸ M)` in both
-theories, and induction on the degree, over all coefficient modules at once, finishes.
+({name}`TauCeti.ContCohomology.dimensionShiftIso`) and, being the representation
+$`\operatorname{coindBot}(\mathbb{Z}, G, M)` coinduced from the trivial subgroup, for group
+cohomology ({name}`groupCohomology.isZero_coindBot_succ`). So the two connecting maps identify
+$`H^{n+2}(G, M)` with $`H^{n+1}(G, \operatorname{Coind}_1^G M / M)` in both theories, and induction
+on the degree, over all coefficient modules at once, finishes.
 
 This is what lets a vanishing statement about the cohomology of the finite layers of a profinite
-group, proved in Mathlib's `groupCohomology` (for instance by Tate's theorem), be read in the
+group, proved in Mathlib's {name}`groupCohomology` (for instance by Tate's theorem), be read in the
 finite-quotient colimit description of continuous cohomology.
 
 ## Main results
 
-* `TauCeti.ContCohomology.nonempty_continuousCohomology_addEquiv_groupCohomology`: an additive
-  equivalence `Hⁿ(G, M) ≃+ groupCohomology (Rep.ofDistribMulAction ℤ G M) n` exists for every `n`.
+* {forward}`TauCeti.ContCohomology.nonempty_continuousCohomology_addEquiv_groupCohomology`: an
+  additive equivalence
+  $`H^n(G, M) \simeq_{+} H^n(G, \operatorname{Rep.ofDistribMulAction}(\mathbb{Z}, G, M))`
+  between continuous cohomology and Mathlib's {name}`groupCohomology` of the representation
+  {name}`Rep.ofDistribMulAction` built from ℤ, $`G` and $`M` exists for every $`n`.
 
 ## Implementation notes
 
-The isomorphism is assembled from the connecting maps of the two long exact sequences and from
-the low-degree comparisons; its naturality is not proved here, so it is stated as the existence of
-an additive equivalence, which is the form vanishing and finiteness statements consume.
-Finiteness of `G` enters only through the acyclicity of `Coind_1^G M` in continuous cohomology,
+The isomorphism is assembled from the connecting maps of the two long exact sequences and from the
+low-degree comparisons; its naturality is not proved here, so it is stated as the existence of an
+additive equivalence, which is the form vanishing and finiteness statements consume. Finiteness of
+$`G` enters only through the acyclicity of $`\operatorname{Coind}_1^G M` in continuous cohomology,
 which is proved for compact groups.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Ch. I, §2.2.
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §7 (dimension shifting).
+* J.-P. Serre, _Galois Cohomology_, Ch. I, §2.2.
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §7 (dimension shifting).
 -/
 
 public section
@@ -71,13 +76,14 @@ namespace TauCeti.ContCohomology
 variable (G : Type) [Group G] [TopologicalSpace G] [DiscreteTopology G]
   (M : Type) [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M] [DistribMulAction G M]
 
-/-! ### The dimension-shifting sequence in `Rep ℤ G` -/
+/-! ### The dimension-shifting sequence in {lean}`Rep ℤ G` -/
 
 section ShortComplex
 
-/-- The projection `Coind_⊥^G M → Coind_1^G M ⧸ M` from the representation coinduced from the
-trivial subgroup onto the cokernel of the unit of coinduction. Every function on the discrete group
-`G` is continuous, so it reads a function `G → M` as an element of `Coind_1^G M`. -/
+/-- The projection $`\operatorname{Coind}_\bot^G M \to \operatorname{Coind}_1^G M / M` from the
+representation coinduced from the trivial subgroup onto the cokernel of the unit of coinduction.
+Every function on the discrete group {lean}`G` is continuous, so it reads a function $`G \to M` as
+an element of $`\operatorname{Coind}_1^G M`. -/
 private def coindBotToCoindQuotient :
     Rep.coindBot ℤ G M ⟶ Rep.ofDistribMulAction ℤ G (CoindQuotient G ⊥ M) :=
   Rep.ofHom
@@ -91,17 +97,20 @@ private def coindBotToCoindQuotient :
           simp)).trans
           (CoindQuotient.mk_smul g _) }
 
-/-- The projection reads a function `f : G → M` as the class of `f` in `Coind_1^G M ⧸ M`. -/
+/-- The projection reads a function $`f : G \to M` as the class of {lean}`f` in
+$`\operatorname{Coind}_1^G M / M`.
+-/
 private theorem coindBotToCoindQuotient_hom_apply (f : Rep.coindBot ℤ G M) :
     (coindBotToCoindQuotient G M).hom f =
       CoindQuotient.mk G ⊥ M
         (DiscreteCoind.ofContinuousMap G M ⟨f.val, continuous_of_discreteTopology⟩) :=
   (rfl)
 
-/-- **The dimension-shifting sequence** `0 → M → Coind_⊥^G M → Coind_1^G M ⧸ M → 0` in `Rep ℤ G`,
-for a discrete group `G`: the canonical embedding into the representation coinduced from the
-trivial subgroup, followed by the projection onto the cokernel of the unit of coinduction, the
-module on which continuous dimension shifting runs. -/
+/-- *The dimension-shifting sequence*
+$`0 \to M \to \operatorname{Coind}_\bot^G M \to \operatorname{Coind}_1^G M / M \to 0` in
+{lean}`Rep ℤ G`, for a discrete group {lean}`G`: the canonical embedding into the representation
+coinduced from the trivial subgroup, followed by the projection onto the cokernel of the unit of
+coinduction, the module on which continuous dimension shifting runs. -/
 private def coindBotShortComplex : ShortComplex (Rep ℤ G) :=
   ShortComplex.mk (Rep.coindBotUnit (Rep.ofDistribMulAction ℤ G M)) (coindBotToCoindQuotient G M)
     (by
@@ -138,9 +147,9 @@ private theorem coindBotShortComplex_shortExact : (coindBotShortComplex G M).Sho
     rw [DiscreteCoind.ofContinuousMap_apply, ContinuousMap.coe_mk,
       Rep.coindBotEquivPi_symm_apply_coe]
 
-/-- **Dimension shifting in group cohomology along the continuous dimension-shifting module**:
-`Hⁿ⁺¹(G, Coind_1^G M ⧸ M) ≅ Hⁿ⁺²(G, M)`, the connecting map of `coindBotShortComplex`, whose middle
-term has no cohomology in positive degrees. -/
+/-- *Dimension shifting in group cohomology along the continuous dimension-shifting module*:
+$`H^{n+1}(G, \operatorname{Coind}_1^G M / M) \cong H^{n+2}(G, M)`, the connecting map of
+{name}`coindBotShortComplex`, whose middle term has no cohomology in positive degrees. -/
 private def groupCohomologyDimensionShiftIso (n : ℕ) :
     groupCohomology (Rep.ofDistribMulAction ℤ G (CoindQuotient G ⊥ M)) (n + 1) ≅
       groupCohomology (Rep.ofDistribMulAction ℤ G M) (n + 2) :=
@@ -156,10 +165,10 @@ section Comparison
 
 variable [Finite G]
 
-/-- **The continuous cohomology of a finite discrete group is its group cohomology**, in every
-degree: for a finite group `G` with the discrete topology and a discrete `G`-module `M`,
-`Hⁿ(G, M)` is additively isomorphic to Mathlib's `groupCohomology` of
-`Rep.ofDistribMulAction ℤ G M`. -/
+/-- *The continuous cohomology of a finite discrete group is its group cohomology*, in every degree:
+for a finite group {lean}`G` with the discrete topology and a discrete {lean}`G`-module {lean}`M`,
+$`H^n(G, M)` is additively isomorphic to Mathlib's {name}`groupCohomology` of
+{lean}`Rep.ofDistribMulAction ℤ G M`. -/
 theorem nonempty_continuousCohomology_addEquiv_groupCohomology (n : ℕ) :
     Nonempty (continuousCohomology n (ofDiscreteModule ℤ G M) ≃+
       groupCohomology (Rep.ofDistribMulAction ℤ G M) n) := by

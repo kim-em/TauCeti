@@ -9,71 +9,90 @@ public import Mathlib.Algebra.FiveLemma
 public import TauCeti.Algebra.Module.ZMod.Extend
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Duality.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.LongExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tate's duality maps along a short exact sequence
 
-Let `G` be a topological group, let `N` be a discrete `G`-module, and for a finite discrete
-`G`-module `M` write `M' = InternalHom G M N` for its dual and
-`αᵢ : Hⁱ(G, M) → Hom(H²⁻ⁱ(G, M'), H²(G, N))`, `i = 0, 1, 2`, for Tate's duality maps
-(`TauCeti.ContCohomology.dualityMap0`, `dualityMap1`, `dualityMap2`). This file compares the
-duality maps of the three terms of a short exact sequence `0 → A → B → C → 0` of finite discrete
-`G`-modules. The compatibilities with the connecting maps (`dualityMap1_explicitDelta0`,
-`dualityMap2_explicitDelta1`) need only the dual sequence `DiscreteShortExact.dual`, hence only the
-extension hypothesis that precomposition with the inclusion is surjective; the four lemmas assume
-in addition that the sequence is killed by a natural number `n` and that `H²(G, N)` satisfies
-Baer's criterion over `ℤ/nℤ`, which makes the `Hom(-, H²(G, N))`-dual bottom row exact
-(`Function.Exact.compHom'_of_baer`). For the coefficient system `N = I(χ)/pⁱ` of a Demushkin group
-and `n = pⁱ`, the group `H²(G, N)` is `ℤ/pⁱ`, which is self-injective; for `n = p` prime and
-`N = 𝔽_p`, it is an `𝔽_p`-vector space.
+Let $`G` be a topological group, let $`N` be a discrete $`G`-module, and for a finite discrete
+$`G`-module $`M` write $`M' = \operatorname{InternalHom}(G, M, N)` for its dual and
+$`\alpha_i : H^i(G, M) \to \operatorname{Hom}(H^{2-i}(G, M'), H^2(G, N))`, $`i = 0, 1, 2`, for
+Tate's duality maps ({name}`TauCeti.ContCohomology.dualityMap0`,
+{forward_lean (ns := TauCeti.ContCohomology.DiscreteShortExact)}`dualityMap1`,
+{forward_lean (ns := TauCeti.ContCohomology.DiscreteShortExact)}`dualityMap2`). This file compares
+the duality maps of the three terms of a short exact sequence $`0 \to A \to B \to C \to 0` of finite
+discrete $`G`-modules. The compatibilities with the connecting maps
+({forward (full := TauCeti.ContCohomology.DiscreteShortExact.dualityMap1_explicitDelta0)}`dualityMap1_explicitDelta0`,
+{forward (full := TauCeti.ContCohomology.DiscreteShortExact.dualityMap2_explicitDelta1)}`dualityMap2_explicitDelta1`)
+need only the dual sequence
+{name (full := TauCeti.ContCohomology.DiscreteShortExact.dual)}`DiscreteShortExact.dual`, hence only
+the extension hypothesis that precomposition with the inclusion is surjective; the four lemmas
+assume in addition that the sequence is killed by a natural number $`n` and that $`H^2(G, N)`
+satisfies Baer's criterion over $`\mathbb{Z}/n\mathbb{Z}`, which makes the
+$`\operatorname{Hom}(-, H^2(G, N))`-dual bottom row exact ({name}`Function.Exact.compHom'_of_baer`).
+For the coefficient system $`N = I(\chi)/p^i` of a Demushkin group and $`n = p^i`, the group
+$`H^2(G, N)` is $`\mathbb{Z}/p^i`, which is self-injective; for $`n = p` prime and
+$`N = \mathbb{F}_p`, it is an $`\mathbb{F}_p`-vector space.
 
-The long exact cohomology sequence of `S` and the `Hom(-, H²(G, N))`-dual of the long exact
-sequence of the dual sequence `0 → C' → B' → A' → 0` form a ladder
+The long exact cohomology sequence of $`S` and the $`\operatorname{Hom}(-, H^2(G, N))`-dual of the
+long exact sequence of the dual sequence $`0 \to C' \to B' \to A' \to 0` form a ladder
 
-```text
+```
 H⁰(A) → H⁰(B) → H⁰(C) → H¹(A) → H¹(B) → H¹(C) → H²(A) → H²(B) → H²(C)
   ↓α₀     ↓α₀     ↓α₀     ↓α₁     ↓α₁     ↓α₁     ↓α₂     ↓α₂     ↓α₂
 H²(A')ᵛ → H²(B')ᵛ → H²(C')ᵛ → H¹(A')ᵛ → H¹(B')ᵛ → H¹(C')ᵛ → H⁰(A')ᵛ → H⁰(B')ᵛ → H⁰(C')ᵛ
 ```
 
-whose squares commute, up to the Leibniz sign in the square at `δ⁰`, by the naturality of the
-duality maps in the module (`dualityMap0_explicitCoeff0`, `dualityMap1_explicitCoeff1`,
-`dualityMap2_explicitCoeff2` in
-`TauCeti/RepresentationTheory/Homological/ContCohomology/Cup/Duality/Basic.lean`) and their
+whose squares commute, up to the Leibniz sign in the square at $`\delta^0`, by the naturality of the
+duality maps in the module
+({name (full := TauCeti.ContCohomology.dualityMap0_explicitCoeff0)}`dualityMap0_explicitCoeff0`,
+{name (full := TauCeti.ContCohomology.dualityMap1_explicitCoeff1)}`dualityMap1_explicitCoeff1`,
+{name (full := TauCeti.ContCohomology.dualityMap2_explicitCoeff2)}`dualityMap2_explicitCoeff2` in
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Duality.Basic`) and their
 compatibility with the connecting maps
-(`DiscreteShortExact.dualityMap1_explicitDelta0`, `DiscreteShortExact.dualityMap2_explicitDelta1`).
-The bottom row is exact because `Hom(-, H²(G, N))` is exact on groups killed by `n` when
-`H²(G, N)` is a Baer `ℤ/nℤ`-module (`Function.Exact.compHom'_of_baer`). The four lemmas then give
-the dévissage steps of Tate's duality
-argument (Serre's exposé, §9.1): from `α₀` surjective, `α₁` bijective and `α₂` injective on `A`
-and on `C`, the same follows on `B`
-(`DiscreteShortExact.dualityMap0_surjective`, `DiscreteShortExact.dualityMap1_injective`,
-`DiscreteShortExact.dualityMap1_surjective`, `DiscreteShortExact.dualityMap2_injective`). Read the
-other way, they are the steps of dimension shifting: for `i = 0, 1`, if `αᵢ` is surjective on `B`
-and `αᵢ₊₁` is injective on `B`, injectivity of `αᵢ` on `C` gives injectivity of `αᵢ₊₁` on `A`
-(`DiscreteShortExact.dualityMap1_injective_left`, `DiscreteShortExact.dualityMap2_injective_left`).
-Finally, the injectivity of `α₀` on `C` follows from that of `α₁` on `A` when `H⁰(G, B) → H⁰(G, C)`
-vanishes (`DiscreteShortExact.dualityMap0_injective_of_explicitCoeff0_eq_zero`), with no hypothesis
-on `H²(G, N)` beyond the extension hypothesis of the dual sequence.
+({forward (full := TauCeti.ContCohomology.DiscreteShortExact.dualityMap1_explicitDelta0)}`DiscreteShortExact.dualityMap1_explicitDelta0`,
+{forward (full := TauCeti.ContCohomology.DiscreteShortExact.dualityMap2_explicitDelta1)}`DiscreteShortExact.dualityMap2_explicitDelta1`).
+The bottom row is exact because $`\operatorname{Hom}(-, H^2(G, N))` is exact on groups killed by
+$`n` when $`H^2(G, N)` is a Baer $`\mathbb{Z}/n\mathbb{Z}`-module
+({name}`Function.Exact.compHom'_of_baer`). The four lemmas then give the dévissage steps of Tate's
+duality argument (Serre's exposé, §9.1): from $`\alpha_0` surjective, $`\alpha_1` bijective and
+$`\alpha_2` injective on $`A` and on $`C`, the same follows on $`B`
+({forward (full := TauCeti.ContCohomology.DiscreteShortExact.dualityMap0_surjective)}`DiscreteShortExact.dualityMap0_surjective`,
+{forward (full := TauCeti.ContCohomology.DiscreteShortExact.dualityMap1_injective)}`DiscreteShortExact.dualityMap1_injective`,
+{forward (full := TauCeti.ContCohomology.DiscreteShortExact.dualityMap1_surjective)}`DiscreteShortExact.dualityMap1_surjective`,
+{forward (full := TauCeti.ContCohomology.DiscreteShortExact.dualityMap2_injective)}`DiscreteShortExact.dualityMap2_injective`).
+Read the other way, they are the steps of dimension shifting: for $`i = 0, 1`, if $`\alpha_i` is
+surjective on $`B` and $`\alpha_{i+1}` is injective on $`B`, injectivity of $`\alpha_i` on $`C`
+gives injectivity of $`\alpha_{i+1}` on $`A`
+({forward (full := TauCeti.ContCohomology.DiscreteShortExact.dualityMap1_injective_left)}`DiscreteShortExact.dualityMap1_injective_left`,
+{forward (full := TauCeti.ContCohomology.DiscreteShortExact.dualityMap2_injective_left)}`DiscreteShortExact.dualityMap2_injective_left`).
+Finally, the injectivity of $`\alpha_0` on $`C` follows from that of $`\alpha_1` on $`A` when
+$`H^0(G, B) \to H^0(G, C)` vanishes
+({forward (full := TauCeti.ContCohomology.DiscreteShortExact.dualityMap0_injective_of_explicitCoeff0_eq_zero)}`DiscreteShortExact.dualityMap0_injective_of_explicitCoeff0_eq_zero`),
+with no hypothesis on $`H^2(G, N)` beyond the extension hypothesis of the dual sequence.
 
 ## Main results
 
-* `TauCeti.ContCohomology.DiscreteShortExact.dualityMap1_explicitDelta0`,
-  `DiscreteShortExact.dualityMap2_explicitDelta1`: the duality maps against the connecting maps of
-  a short exact sequence and of its dual.
-* `TauCeti.ContCohomology.DiscreteShortExact.dualityMap0_surjective`,
-  `DiscreteShortExact.dualityMap1_injective`, `DiscreteShortExact.dualityMap1_surjective`,
-  `DiscreteShortExact.dualityMap2_injective`: the four lemmas along a short exact sequence killed
-  by `n`, for `H²(G, N)` a Baer `ℤ/nℤ`-module.
-* `TauCeti.ContCohomology.DiscreteShortExact.dualityMap1_injective_left`,
-  `DiscreteShortExact.dualityMap2_injective_left`: the four lemmas concluding injectivity on the
-  submodule `A`, the steps of dimension shifting.
-* `TauCeti.ContCohomology.DiscreteShortExact.dualityMap0_injective_of_explicitCoeff0_eq_zero`:
-  injectivity of `α₀` from a sequence whose map on invariants vanishes.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.dualityMap1_explicitDelta0`,
+  {forward (full := TauCeti.ContCohomology.DiscreteShortExact.dualityMap2_explicitDelta1)}`DiscreteShortExact.dualityMap2_explicitDelta1`:
+  the duality maps against the connecting maps of a short exact sequence and of its dual.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.dualityMap0_surjective`,
+  {forward (full := TauCeti.ContCohomology.DiscreteShortExact.dualityMap1_injective)}`DiscreteShortExact.dualityMap1_injective`,
+  {forward (full := TauCeti.ContCohomology.DiscreteShortExact.dualityMap1_surjective)}`DiscreteShortExact.dualityMap1_surjective`,
+  {forward (full := TauCeti.ContCohomology.DiscreteShortExact.dualityMap2_injective)}`DiscreteShortExact.dualityMap2_injective`:
+  the four lemmas along a short exact sequence killed by $`n`, for $`H^2(G, N)` a Baer
+  $`\mathbb{Z}/n\mathbb{Z}`-module.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.dualityMap1_injective_left`,
+  {forward (full := TauCeti.ContCohomology.DiscreteShortExact.dualityMap2_injective_left)}`DiscreteShortExact.dualityMap2_injective_left`:
+  the four lemmas concluding injectivity on the submodule $`A`, the steps of dimension shifting.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.dualityMap0_injective_of_explicitCoeff0_eq_zero`:
+  injectivity of $`\alpha_0` from a sequence whose map on invariants vanishes.
 
 ## References
 
-* J.-P. Serre, *Structure de certains pro-p-groupes (d'après Demuškin)*, Séminaire Bourbaki 8
+* J.-P. Serre, _Structure de certains pro-p-groupes (d'après Demuškin)_, Séminaire Bourbaki 8
   (1962/63), exposé 252, §9.1.
 -/
 
@@ -97,7 +116,8 @@ variable {G : Type uG} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [DistribMulAction G N] [ContinuousSMul G N]
   (hsurj : Function.Surjective (InternalHom.precomp G S.inclDistribMulActionHom (N := N)))
 
-/-- `α₁ (δ⁰ x) b = - α₀ x (δ¹ b)` for the connecting maps of `S` and of its dual sequence. -/
+/-- $`\alpha_1(\delta^0(x))(b) = -\alpha_0(x)(\delta^1(b))` for the connecting maps of {lean}`S` and
+of its dual sequence. -/
 theorem DiscreteShortExact.dualityMap1_explicitDelta0 (x : H0 G C)
     (b : H1 G (InternalHom G A N)) :
     dualityMap1 G A N (S.explicitDelta0 x) b =
@@ -106,7 +126,8 @@ theorem DiscreteShortExact.dualityMap1_explicitDelta0 (x : H0 G C)
     explicitDualityPairing20_explicitDelta1_dual_eq_explicitDualityPairing11_explicitDelta0]
 
 omit [Finite A] in
-/-- `α₂ (δ¹ x) b = α₁ x (δ⁰ b)` for the connecting maps of `S` and of its dual sequence. -/
+/-- $`\alpha_2(\delta^1(x))(b) = \alpha_1(x)(\delta^0(b))` for the connecting maps of {lean}`S` and
+of its dual sequence. -/
 theorem DiscreteShortExact.dualityMap2_explicitDelta1 (x : H1 G C)
     (b : H0 G (InternalHom G A N)) :
     dualityMap2 G A N (S.explicitDelta1 x) b =
@@ -121,7 +142,7 @@ section FourLemma
 
 /-! ### The four lemmas
 
-The sign in the square at `δ⁰` is absorbed by negating the vertical map at the end of the
+The sign in the square at $`\delta^0` is absorbed by negating the vertical map at the end of the
 four-term ladder that contains it, which changes neither injectivity nor surjectivity. -/
 
 variable {G : Type uG} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
@@ -140,8 +161,8 @@ variable {G : Type uG} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 include S hsurj hB hH2
 
-/-- **The first four lemma for `α₁`.** If `α₀(C)` is surjective and `α₁(A)`, `α₁(C)` are injective,
-then `α₁(B)` is injective. -/
+/-- *The first four lemma for $`\alpha_1`.* If $`\alpha_0(C)` is surjective and $`\alpha_1(A)`,
+$`\alpha_1(C)` are injective, then $`\alpha_1(B)` is injective. -/
 theorem DiscreteShortExact.dualityMap1_injective (h₀C : Function.Surjective (dualityMap0 G C N))
     (h₁A : Function.Injective (dualityMap1 G A N)) (h₁C : Function.Injective (dualityMap1 G C N)) :
     Function.Injective (dualityMap1 G B N) := by
@@ -171,8 +192,8 @@ theorem DiscreteShortExact.dualityMap1_injective (h₀C : Function.Surjective (d
     simp only [AddMonoidHom.comp_apply, AddMonoidHom.compHom'_apply_apply]
     rw [dualityMap1_explicitCoeff1, DiscreteShortExact.dual_inclDistribMulActionHom]
 
-/-- **The second four lemma for `α₁`.** If `α₁(A)`, `α₁(C)` are surjective and `α₂(A)` is injective,
-then `α₁(B)` is surjective. -/
+/-- *The second four lemma for $`\alpha_1`.* If $`\alpha_1(A)`, $`\alpha_1(C)` are surjective and
+$`\alpha_2(A)` is injective, then $`\alpha_1(B)` is surjective. -/
 theorem DiscreteShortExact.dualityMap1_surjective (h₁A : Function.Surjective (dualityMap1 G A N))
     (h₁C : Function.Surjective (dualityMap1 G C N)) (h₂A : Function.Injective (dualityMap2 G A N)) :
     Function.Surjective (dualityMap1 G B N) := by
@@ -200,8 +221,8 @@ theorem DiscreteShortExact.dualityMap1_surjective (h₁A : Function.Surjective (
     simp only [AddMonoidHom.comp_apply, AddMonoidHom.compHom'_apply_apply]
     rw [S.dualityMap2_explicitDelta1 hsurj]
 
-/-- **The four lemma for `α₀`.** If `α₀(A)`, `α₀(C)` are surjective and `α₁(A)` is injective, then
-`α₀(B)` is surjective. -/
+/-- *The four lemma for $`\alpha_0`.* If $`\alpha_0(A)`, $`\alpha_0(C)` are surjective and
+$`\alpha_1(A)` is injective, then $`\alpha_0(B)` is surjective. -/
 theorem DiscreteShortExact.dualityMap0_surjective (h₀A : Function.Surjective (dualityMap0 G A N))
     (h₀C : Function.Surjective (dualityMap0 G C N)) (h₁A : Function.Injective (dualityMap1 G A N)) :
     Function.Surjective (dualityMap0 G B N) := by
@@ -231,8 +252,8 @@ theorem DiscreteShortExact.dualityMap0_surjective (h₀A : Function.Surjective (
     rw [S.dualityMap1_explicitDelta0 hsurj, neg_neg]
 
 omit [Finite A] in
-/-- **The four lemma for `α₂`.** If `α₁(C)` is surjective and `α₂(A)`, `α₂(C)` are injective, then
-`α₂(B)` is injective. -/
+/-- *The four lemma for $`\alpha_2`.* If $`\alpha_1(C)` is surjective and $`\alpha_2(A)`,
+$`\alpha_2(C)` are injective, then $`\alpha_2(B)` is injective. -/
 theorem DiscreteShortExact.dualityMap2_injective (h₁C : Function.Surjective (dualityMap1 G C N))
     (h₂A : Function.Injective (dualityMap2 G A N)) (h₂C : Function.Injective (dualityMap2 G C N)) :
     Function.Injective (dualityMap2 G B N) := by
@@ -258,9 +279,10 @@ theorem DiscreteShortExact.dualityMap2_injective (h₁C : Function.Surjective (d
     simp only [AddMonoidHom.comp_apply, AddMonoidHom.compHom'_apply_apply]
     rw [dualityMap2_explicitCoeff2, DiscreteShortExact.dual_inclDistribMulActionHom]
 
-/-- **The four lemma for `α₁` on the submodule.** If `α₀(B)` is surjective and `α₀(C)`, `α₁(B)` are
-injective, then `α₁(A)` is injective. This is the step of dimension shifting that reads the duality
-of `A` off that of a module `B` containing it. -/
+/-- *The four lemma for $`\alpha_1` on the submodule.* If $`\alpha_0(B)` is surjective and
+$`\alpha_0(C)`, $`\alpha_1(B)` are injective, then $`\alpha_1(A)` is injective. This is the step of
+dimension shifting that reads the duality of {lean}`A` off that of a module {lean}`B` containing it.
+-/
 theorem DiscreteShortExact.dualityMap1_injective_left
     (h₀B : Function.Surjective (dualityMap0 G B N)) (h₀C : Function.Injective (dualityMap0 G C N))
     (h₁B : Function.Injective (dualityMap1 G B N)) : Function.Injective (dualityMap1 G A N) := by
@@ -292,9 +314,10 @@ theorem DiscreteShortExact.dualityMap1_injective_left
     rw [dualityMap1_explicitCoeff1, DiscreteShortExact.dual_projDistribMulActionHom]
 
 omit [Finite A] in
-/-- **The four lemma for `α₂` on the submodule.** If `α₁(B)` is surjective and `α₁(C)`, `α₂(B)` are
-injective, then `α₂(A)` is injective. This is the step of dimension shifting that reads the duality
-of `A` off that of a module `B` containing it. -/
+/-- *The four lemma for $`\alpha_2` on the submodule.* If $`\alpha_1(B)` is surjective and
+$`\alpha_1(C)`, $`\alpha_2(B)` are injective, then $`\alpha_2(A)` is injective. This is the step of
+dimension shifting that reads the duality of {lean}`A` off that of a module {lean}`B` containing it.
+-/
 theorem DiscreteShortExact.dualityMap2_injective_left
     (h₁B : Function.Surjective (dualityMap1 G B N)) (h₁C : Function.Injective (dualityMap1 G C N))
     (h₂B : Function.Injective (dualityMap2 G B N)) : Function.Injective (dualityMap2 G A N) := by
@@ -322,9 +345,10 @@ theorem DiscreteShortExact.dualityMap2_injective_left
     rw [dualityMap2_explicitCoeff2, DiscreteShortExact.dual_projDistribMulActionHom]
 
 omit hB hH2 in
-/-- **Injectivity of `α₀` from a co-effacing sequence.** If `H⁰(G, B) → H⁰(G, C)` is zero and
-`α₁(A)` is injective, then `α₀(C)` is injective: a class of `H⁰(G, C)` killed by `α₀` has a
-connecting image killed by `α₁`, hence zero, and `δ⁰` is injective on `H⁰(G, C)`. -/
+/-- *Injectivity of $`\alpha_0` from a co-effacing sequence.* If $`H^0(G, B) \to H^0(G, C)` is zero
+and $`\alpha_1(A)` is injective, then $`\alpha_0(C)` is injective: a class of $`H^0(G, C)` killed by
+$`\alpha_0` has a connecting image killed by $`\alpha_1`, hence zero, and $`\delta^0` is injective
+on $`H^0(G, C)`. -/
 theorem DiscreteShortExact.dualityMap0_injective_of_explicitCoeff0_eq_zero
     (h : explicitCoeff0 G B S.projDistribMulActionHom = 0)
     (h₁A : Function.Injective (dualityMap1 G A N)) : Function.Injective (dualityMap0 G C N) := by

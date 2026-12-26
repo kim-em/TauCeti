@@ -7,38 +7,45 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.AllDegrees
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.TrivialF2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Corestriction with trivial `𝔽₂` coefficients
+# Corestriction with trivial $`\mathbb{F}_2` coefficients
 
-For an open subgroup `U` of finite index in a profinite group `G`, all-degree corestriction
-`TauCeti.ContinuousCohomology.corestriction` is stated for the coefficient object
-`ofDiscreteModule ℤ U M` of a discrete `G`-module `M`. With `M` the carrier of the trivial `𝔽₂`
-object, both ends of that map are the trivial `𝔽₂` objects `trivialF2 U` and `trivialF2 G`, but
-only up to propositional equalities of coefficient objects. This file reads corestriction through
-those equalities, giving the map `Hⁿ(U, 𝔽₂) ⟶ Hⁿ(G, 𝔽₂)` that pairs with the trivial-coefficient
-restriction `TauCeti.trivialF2ResMap`, and transports the identity `cor ∘ res = [G : U]`.
+For an open subgroup $`U` of finite index in a profinite group $`G`, all-degree corestriction
+{name}`TauCeti.ContinuousCohomology.corestriction` is stated for the coefficient object
+$`\operatorname{ofDiscreteModule}(\mathbb{Z}, U, M)` of a discrete $`G`-module $`M`. With $`M` the
+carrier of the trivial $`\mathbb{F}_2` object, both ends of that map are the trivial $`\mathbb{F}_2`
+objects $`\operatorname{trivialF2}(U)` and $`\operatorname{trivialF2}(G)`, but only up to
+propositional equalities of coefficient objects. This file reads corestriction through those
+equalities, giving the map $`H^n(U, \mathbb{F}_2) \longrightarrow H^n(G, \mathbb{F}_2)` that pairs
+with the trivial-coefficient restriction {name}`TauCeti.trivialF2ResMap`, and transports the
+identity $`\operatorname{cor} \circ \operatorname{res} = [G : U]`.
 
 ## Main definitions
 
-* `TauCeti.trivialF2CorMap`: corestriction `Hⁿ(U, 𝔽₂) ⟶ Hⁿ(G, 𝔽₂)` with trivial coefficients.
+* {forward}`TauCeti.trivialF2CorMap`: corestriction
+  $`H^n(U, \mathbb{F}_2) \longrightarrow H^n(G, \mathbb{F}_2)` with trivial coefficients.
 
 ## Main results
 
-* `TauCeti.ofDiscreteModule_subgroup_trivialF2`: over a subgroup `U`, the coefficient dictionary
-  recovers the trivial `𝔽₂` object of `U`.
-* `TauCeti.trivialF2ResMap_comp_trivialF2CorMap`, `TauCeti.trivialF2CorMap_trivialF2ResMap`:
-  restriction followed by corestriction is multiplication by the index `[G : U]`.
-* `TauCeti.trivialF2ResMap_explicitH1AddEquivContinuousCohomology`,
-  `TauCeti.trivialF2ResMap_explicitH2AddEquivContinuousCohomology`: in degrees one and two,
+* {forward}`TauCeti.ofDiscreteModule_subgroup_trivialF2`: over a subgroup $`U`, the coefficient
+  dictionary recovers the trivial $`\mathbb{F}_2` object of $`U`.
+* {forward}`TauCeti.trivialF2ResMap_comp_trivialF2CorMap`,
+  {forward}`TauCeti.trivialF2CorMap_trivialF2ResMap`: restriction followed by corestriction is
+  multiplication by the index $`[G : U]`.
+* {forward}`TauCeti.trivialF2ResMap_explicitH1AddEquivContinuousCohomology`,
+  {forward}`TauCeti.trivialF2ResMap_explicitH2AddEquivContinuousCohomology`: in degrees one and two,
   restriction is explicit restriction of cocycles.
-* `TauCeti.trivialF2CorMap_explicitH1AddEquivContinuousCohomology`,
-  `TauCeti.trivialF2CorMap_explicitH2AddEquivContinuousCohomology`: in degrees one and two,
+* {forward}`TauCeti.trivialF2CorMap_explicitH1AddEquivContinuousCohomology`,
+  {forward}`TauCeti.trivialF2CorMap_explicitH2AddEquivContinuousCohomology`: in degrees one and two,
   corestriction is the explicit transversal formula on cocycles.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.5.7).
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.5.7).
 -/
 
 public section
@@ -57,11 +64,12 @@ attribute [local instance] TopRep.distribMulAction TopRep.smulCommClass
 
 omit [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [TotallyDisconnectedSpace G]
   [U.FiniteIndex] in
-/-- Over a subgroup `U`, the coefficient object of the carrier of `trivialF2 G` is `trivialF2 U`:
-it is the restriction of `ofDiscreteModule ℤ G (trivialF2 G).V = trivialF2 G`
-(`res_ofDiscreteModule`, `ofDiscreteModule_trivialF2`, `res_trivialF2_hom`). This types the
-transport of an operation stated for `ofDiscreteModule ℤ U M`, such as corestriction, to trivial
-`𝔽₂` coefficients. -/
+/-- Over a subgroup {lean}`U`, the coefficient object of the carrier of {lean}`trivialF2 G` is
+{lean}`trivialF2 U`: it is the restriction of
+{lean}`ofDiscreteModule ℤ G (trivialF2 G).V = trivialF2 G` ({name}`res_ofDiscreteModule`,
+{name}`ofDiscreteModule_trivialF2`, {name}`res_trivialF2_hom`). This types the transport of an
+operation stated for $`\operatorname{ofDiscreteModule}(\mathbb{Z}, U, M)`, such as corestriction, to
+trivial $`\mathbb{F}_2` coefficients. -/
 -- Not `@[simp]`: this is an equation between objects, used to type transports rather than to
 -- rewrite inside them.
 theorem ofDiscreteModule_subgroup_trivialF2 :
@@ -70,8 +78,8 @@ theorem ofDiscreteModule_subgroup_trivialF2 :
 
 omit [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [TotallyDisconnectedSpace G]
   [U.FiniteIndex] in
-/-- Transport along `ofDiscreteModule_subgroup_trivialF2` preserves the underlying `ZMod 2`
-value. -/
+/-- Transport along {name}`ofDiscreteModule_subgroup_trivialF2` preserves the underlying
+{lean}`ZMod 2` value. -/
 theorem trivialF2Equiv_eqToHom_ofDiscreteModule_subgroup_trivialF2
     (x : (ofDiscreteModule ℤ U (trivialF2 G).V).V) :
     trivialF2Equiv U (eqToHom (ofDiscreteModule_subgroup_trivialF2 G U) x) =
@@ -79,17 +87,18 @@ theorem trivialF2Equiv_eqToHom_ofDiscreteModule_subgroup_trivialF2
   rw [TopRep.eqToHom_hom_apply]
   exact trivialF2Equiv_cast G (H := U) _ x
 
-/-- **Corestriction with trivial `𝔽₂` coefficients**, `Hⁿ(U, 𝔽₂) ⟶ Hⁿ(G, 𝔽₂)`, for an open
-finite-index subgroup `U` of a profinite group `G`: all-degree corestriction
-`TauCeti.ContinuousCohomology.corestriction` at the carrier of `trivialF2 G`, read through the
-identifications of both coefficient objects with the trivial `𝔽₂` objects. -/
+/-- *Corestriction with trivial $`\mathbb{F}_2` coefficients*,
+$`H^n(U, \mathbb{F}_2) \longrightarrow H^n(G, \mathbb{F}_2)`, for an open finite-index subgroup
+{lean}`U` of a profinite group {lean}`G`: all-degree corestriction
+{name}`TauCeti.ContinuousCohomology.corestriction` at the carrier of {lean}`trivialF2 G`, read
+through the identifications of both coefficient objects with the trivial $`\mathbb{F}_2` objects. -/
 noncomputable def trivialF2CorMap (n : ℕ) :
     continuousCohomology n (trivialF2 U) ⟶ continuousCohomology n (trivialF2 G) :=
   eqToHom (congrArg (continuousCohomology n) (ofDiscreteModule_subgroup_trivialF2 G U).symm) ≫
     ContinuousCohomology.corestriction U (trivialF2 G).V hU n ≫
       eqToHom (congrArg (continuousCohomology n) (ofDiscreteModule_trivialF2 G))
 
-/-- The defining equation of corestriction with trivial `𝔽₂` coefficients. -/
+/-- The defining equation of corestriction with trivial $`\mathbb{F}_2` coefficients. -/
 theorem trivialF2CorMap_def (n : ℕ) :
     trivialF2CorMap G U hU n =
       eqToHom (congrArg (continuousCohomology n) (ofDiscreteModule_subgroup_trivialF2 G U).symm) ≫
@@ -97,7 +106,8 @@ theorem trivialF2CorMap_def (n : ℕ) :
           eqToHom (congrArg (continuousCohomology n) (ofDiscreteModule_trivialF2 G)) :=
   (rfl)
 
-/-- **`cor ∘ res = [G : U]` with trivial `𝔽₂` coefficients**, in every degree (NSW (1.5.7)). -/
+/-- *$`\operatorname{cor} \circ \operatorname{res} = [G : U]` with trivial $`\mathbb{F}_2`
+coefficients*, in every degree (NSW (1.5.7)). -/
 theorem trivialF2ResMap_comp_trivialF2CorMap (n : ℕ) :
     trivialF2ResMap G U n ≫ trivialF2CorMap G U hU n =
       U.index • 𝟙 (continuousCohomology n (trivialF2 G)) := by
@@ -121,8 +131,8 @@ theorem trivialF2ResMap_comp_trivialF2CorMap (n : ℕ) :
   rw [trivialF2ResMap_def, trivialF2CorMap_def, Category.assoc, eqToHom_trans_assoc]
   exact key _ (ofDiscreteModule_trivialF2 G)
 
-/-- **`cor (res x) = [G : U] • x`** with trivial `𝔽₂` coefficients, for every class
-`x ∈ Hⁿ(G, 𝔽₂)`. -/
+/-- *$`\operatorname{cor}(\operatorname{res}(x)) = [G : U] \cdot x`* with trivial $`\mathbb{F}_2`
+coefficients, for every class $`x \in H^n(G, \mathbb{F}_2)`. -/
 @[simp]
 theorem trivialF2CorMap_trivialF2ResMap (n : ℕ)
     (x : continuousCohomology n (trivialF2 G)) :
@@ -133,11 +143,11 @@ theorem trivialF2CorMap_trivialF2ResMap (n : ℕ)
 
 omit [CompactSpace G] [TotallyDisconnectedSpace G] [U.FiniteIndex] in
 open ContCohomology in
-/-- **Degree-one restriction with trivial `𝔽₂` coefficients is explicit restriction of
-cocycles.** A class of `H¹(G, 𝔽₂)` presented by an explicit cocycle valued in the carrier of
-`trivialF2 G` is sent to the class of its restriction `TauCeti.ContCohomology.explicitRes1` to
-`U`, both read in continuous cohomology through the identifications of the coefficient objects
-with the trivial `𝔽₂` objects. -/
+/-- *Degree-one restriction with trivial $`\mathbb{F}_2` coefficients is explicit restriction of
+cocycles.* A class of $`H^1(G, \mathbb{F}_2)` presented by an explicit cocycle valued in the carrier
+of {lean}`trivialF2 G` is sent to the class of its restriction
+{name}`TauCeti.ContCohomology.explicitRes1` to {lean}`U`, both read in continuous cohomology through
+the identifications of the coefficient objects with the trivial $`\mathbb{F}_2` objects. -/
 theorem trivialF2ResMap_explicitH1AddEquivContinuousCohomology (x : H1 G (trivialF2 G).V) :
     trivialF2ResMap G U 1
         ((eqToHom (congrArg (continuousCohomology 1) (ofDiscreteModule_trivialF2 G))).hom
@@ -165,11 +175,11 @@ theorem trivialF2ResMap_explicitH1AddEquivContinuousCohomology (x : H1 G (trivia
 
 omit [CompactSpace G] [TotallyDisconnectedSpace G] [U.FiniteIndex] in
 open ContCohomology in
-/-- **Degree-two restriction with trivial `𝔽₂` coefficients is explicit restriction of
-cocycles.** A class of `H²(G, 𝔽₂)` presented by an explicit cocycle valued in the carrier of
-`trivialF2 G` is sent to the class of its restriction `TauCeti.ContCohomology.explicitRes2` to
-`U`, both read in continuous cohomology through the identifications of the coefficient objects
-with the trivial `𝔽₂` objects. -/
+/-- *Degree-two restriction with trivial $`\mathbb{F}_2` coefficients is explicit restriction of
+cocycles.* A class of $`H^2(G, \mathbb{F}_2)` presented by an explicit cocycle valued in the carrier
+of {lean}`trivialF2 G` is sent to the class of its restriction
+{name}`TauCeti.ContCohomology.explicitRes2` to {lean}`U`, both read in continuous cohomology through
+the identifications of the coefficient objects with the trivial $`\mathbb{F}_2` objects. -/
 theorem trivialF2ResMap_explicitH2AddEquivContinuousCohomology [LocallyCompactSpace G]
     [LocallyCompactSpace U] (x : H2 G (trivialF2 G).V) :
     trivialF2ResMap G U 2
@@ -196,11 +206,11 @@ theorem trivialF2ResMap_explicitH2AddEquivContinuousCohomology [LocallyCompactSp
   exact happ
 
 open ContCohomology in
-/-- **Degree-one corestriction with trivial `𝔽₂` coefficients is the explicit transversal
-formula.** A class of `H¹(U, 𝔽₂)` presented by an explicit cocycle valued in the carrier of
-`trivialF2 G` is sent to the class of its explicit corestriction
-`TauCeti.ContCohomology.explicitCor1`, both read in continuous cohomology through the
-identifications of the coefficient objects with the trivial `𝔽₂` objects. -/
+/-- *Degree-one corestriction with trivial $`\mathbb{F}_2` coefficients is the explicit transversal
+formula.* A class of $`H^1(U, \mathbb{F}_2)` presented by an explicit cocycle valued in the carrier
+of {lean}`trivialF2 G` is sent to the class of its explicit corestriction
+{name}`TauCeti.ContCohomology.explicitCor1`, both read in continuous cohomology through the
+identifications of the coefficient objects with the trivial $`\mathbb{F}_2` objects. -/
 theorem trivialF2CorMap_explicitH1AddEquivContinuousCohomology (x : H1 U (trivialF2 G).V) :
     trivialF2CorMap G U hU 1
         ((eqToHom (congrArg (continuousCohomology 1) (ofDiscreteModule_subgroup_trivialF2 G U))).hom
@@ -213,8 +223,8 @@ theorem trivialF2CorMap_explicitH1AddEquivContinuousCohomology (x : H1 U (trivia
     ContinuousCohomology.explicitH1AddEquivContinuousCohomology_corestriction]
 
 open ContCohomology in
-/-- **Degree-two corestriction with trivial `𝔽₂` coefficients is the explicit transversal
-formula**, under the degree-two comparison and the canonical coefficient identifications. -/
+/-- *Degree-two corestriction with trivial $`\mathbb{F}_2` coefficients is the explicit transversal
+formula*, under the degree-two comparison and the canonical coefficient identifications. -/
 theorem trivialF2CorMap_explicitH2AddEquivContinuousCohomology (x : H2 U (trivialF2 G).V) :
     let _ : LocallyCompactSpace U := (U.isClosed_of_isOpen hU).locallyCompactSpace
     trivialF2CorMap G U hU 2

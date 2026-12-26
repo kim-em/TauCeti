@@ -8,49 +8,57 @@ module
 public import TauCeti.RepresentationTheory.Continuous.TopRep.Coinduced
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.Functor
 public import TauCeti.Topology.CompactOpen
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally constant and continuous coinduction agree on compact groups
 
-There are two models of the module coinduced from a subgroup `U` of a topological group `G`:
+There are two models of the module coinduced from a subgroup $`U` of a topological group $`G`:
 
-* the locally constant model `TauCeti.DiscreteCoind G U A` of a discrete `U`-module `A`, with the
-  discrete topology imposed, bundled for a compact group `G` and a smooth discrete `A` as
-  `TauCeti.coindTopRep R G U A`, whose counit is evaluation at `1` (`TauCeti.coindCounit`);
-* Mathlib's continuous coinduction `ContRepresentation.coindV φ` along a continuous homomorphism
-  `φ`, on the space of continuous maps `f : G → A` with `f (φ u * g) = u • f g` and the
-  compact-open topology, bundled as `TopRep.coind φ A`, whose counit is `TopRep.coindEvalOne`.
+* the locally constant model $`\operatorname{DiscreteCoind}(G, U, A)` of a discrete $`U`-module
+  $`A`, with the discrete topology imposed, bundled for a compact group $`G` and a smooth discrete
+  $`A` as {name}`TauCeti.coindTopRep` of $`R`, $`G`, $`U` and $`A`, whose counit is evaluation at
+  $`1` ({name}`TauCeti.coindCounit`);
+* Mathlib's continuous coinduction {name}`ContRepresentation.coindV` of φ along a continuous
+  homomorphism $`\varphi`, on the space of continuous maps $`f : G \to A` with
+  $`f(\varphi(u) \cdot g) = u \cdot f(g)` and the compact-open topology, bundled as
+  {name}`TopRep.coind` of φ and $`A`, whose counit is {name}`TopRep.coindEvalOne`.
 
-This file shows that they agree. A map `G → A` into a discrete space is continuous exactly when it
-is locally constant, so the identity on underlying functions is a linear equivalence
-`TauCeti.discreteCoindEquivCoindV` for every discrete `A`. For a compact group `G` the compact-open
-topology on `C(G, A)` is discrete (`ContinuousMap.discreteTopology`), so for a smooth discrete `A`
-the same map is an isomorphism `TauCeti.coindTopRepIsoCoind` of topological `G`-representations,
-and it carries evaluation at `1` to evaluation at `1`
-(`TauCeti.coindTopRepIsoCoind_hom_comp_coindEvalOne`). The consequence for the two Shapiro maps is
-in `TauCeti.RepresentationTheory.Homological.ContCohomology.Shapiro.Comparison`.
+This file shows that they agree. A map $`G \to A` into a discrete space is continuous exactly when
+it is locally constant, so the identity on underlying functions is a linear equivalence
+{forward}`TauCeti.discreteCoindEquivCoindV` for every discrete $`A`. For a compact group $`G` the
+compact-open topology on $`C(G, A)` is discrete ({name}`ContinuousMap.discreteTopology`), so for a
+smooth discrete $`A` the same map is an isomorphism {forward}`TauCeti.coindTopRepIsoCoind` of
+topological $`G`-representations, and it carries evaluation at $`1` to evaluation at $`1`
+({forward}`TauCeti.coindTopRepIsoCoind_hom_comp_coindEvalOne`). The consequence for the two Shapiro
+maps is in
+{module -checked}`TauCeti.RepresentationTheory.Homological.ContCohomology.Shapiro.Comparison`.
 
-The construction follows the formal pattern of `TauCeti.topologicalCoindIsoAlgebraic` and its
-counit compatibility `TauCeti.topologicalCoindIsoAlgebraic_hom_comp_counit` in
-`TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.Functor`, which compare the
-locally constant model with Mathlib's algebraic coinduction `Representation.coind`.
+The construction follows the formal pattern of {name}`TauCeti.topologicalCoindIsoAlgebraic` and its
+counit compatibility {name}`TauCeti.topologicalCoindIsoAlgebraic_hom_comp_counit` in
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.Functor`, which compare
+the locally constant model with Mathlib's algebraic coinduction {name}`Representation.coind`.
 
 ## Main definitions
 
-* `TauCeti.discreteCoindEquivCoindV`: the linear equivalence between the locally constant
-  coinduced module and Mathlib's `ContRepresentation.coindV`, the identity on functions.
-* `TauCeti.coindTopRepEquivCoind`: the same map as an equivalence of continuous representations.
-* `TauCeti.coindTopRepIsoCoind`: the isomorphism `(coindTopRep R G U A).obj ≅ TopRep.coind ι A.obj`
-  in `TopRep R G`, for the inclusion `ι : U → G`.
+* {forward}`TauCeti.discreteCoindEquivCoindV`: the linear equivalence between the locally constant
+  coinduced module and Mathlib's {name}`ContRepresentation.coindV`, the identity on functions.
+* {forward}`TauCeti.coindTopRepEquivCoind`: the same map as an equivalence of continuous
+  representations.
+* {forward}`TauCeti.coindTopRepIsoCoind`: the isomorphism from the object of
+  {name}`TauCeti.coindTopRep` of $`R`, $`G`, $`U`, $`A` to {name}`TopRep.coind` of $`\iota` and
+  $`A` in {name}`TopRep` of $`R` and $`G`, for the inclusion $`\iota : U \to G`.
 
 ## Main results
 
-* `TauCeti.coindTopRepIsoCoind_hom_comp_coindEvalOne`: the isomorphism intertwines the two
-  evaluations at `1`.
+* {forward}`TauCeti.coindTopRepIsoCoind_hom_comp_coindEvalOne`: the isomorphism intertwines the two
+  evaluations at $`1`.
 
 ## References
 
-* P. Fust, *Continuous group cohomology and Ext-groups*, Münster J. Math. 15 (2022), 279–304,
+* P. Fust, _Continuous group cohomology and Ext-groups_, Münster J. Math. 15 (2022), 279–304,
   the continuous coinduction convention on p. 281.
 -/
 
@@ -73,11 +81,11 @@ section Carrier
 
 variable (A : TopRep.{w} R U) [DiscreteTopology A.V]
 
-/-- For a discrete `U`-representation `A`, the locally constant coinduced module is linearly
-equivalent to Mathlib's continuous coinduction
-`ContRepresentation.coindV` along the inclusion `U → G`. Both directions keep the underlying
-function on `G`: a locally constant function is continuous, and a continuous function into the
-discrete space `A` is locally constant. -/
+/-- For a discrete {lean}`U`-representation {lean}`A`, the locally constant coinduced module is
+linearly equivalent to Mathlib's continuous coinduction {name}`ContRepresentation.coindV` along the
+inclusion $`U \to G`. Both directions keep the underlying function on {lean}`G`: a locally constant
+function is continuous, and a continuous function into the discrete space {lean}`A` is locally
+constant. -/
 def discreteCoindEquivCoindV :
     DiscreteCoind G U A.V ≃ₗ[R] A.ρ.coindV (ContinuousMonoidHom.subgroupSubtype U) where
   toFun f := ⟨⟨f, f.isLocallyConstant.continuous⟩, fun u g ↦
@@ -103,7 +111,7 @@ theorem discreteCoindEquivCoindV_symm_apply_apply
 
 variable [IsTopologicalGroup G]
 
-/-- The comparison intertwines the right-translation actions of `G`. -/
+/-- The comparison intertwines the right-translation actions of {lean}`G`. -/
 @[simp]
 theorem discreteCoindEquivCoindV_smul (g : G) (f : DiscreteCoind G U A.V) :
     discreteCoindEquivCoindV U A (g • f) =
@@ -120,9 +128,10 @@ section Iso
 
 variable [CompactSpace G] (A : SmoothDiscreteTopRep.{u, v, w} R U)
 
-/-- The comparison `discreteCoindEquivCoindV` as an equivalence of continuous representations.
+/-- The comparison {name}`discreteCoindEquivCoindV` as an equivalence of continuous representations.
 Both carriers are discrete: the locally constant model by construction, and continuous coinduction
-as a subspace of `C(G, A)`, which is discrete for compact `G` (`ContinuousMap.discreteTopology`). -/
+as a subspace of $`C(G, A)`, which is discrete for compact {lean}`G`
+({name}`ContinuousMap.discreteTopology`). -/
 noncomputable def coindTopRepEquivCoind :
     (coindTopRep R G U A).obj.ρ.Equiv
       (A.obj.ρ.coind (ContinuousMonoidHom.subgroupSubtype U)) where
@@ -131,7 +140,7 @@ noncomputable def coindTopRepEquivCoind :
   continuous_invFun := continuous_of_discreteTopology
   isIntertwining' g := ContinuousLinearMap.ext fun f ↦ discreteCoindEquivCoindV_smul U A.obj g f
 
-/-- The equivalence `coindTopRepEquivCoind` keeps the value of a coinduced function at every
+/-- The equivalence {name}`coindTopRepEquivCoind` keeps the value of a coinduced function at every
 point. -/
 @[simp]
 theorem coindTopRepEquivCoind_apply_val_apply (f : DiscreteCoind G U A.obj.V) (g : G) :
@@ -140,7 +149,7 @@ theorem coindTopRepEquivCoind_apply_val_apply (f : DiscreteCoind G U A.obj.V) (g
 -- The carrier `(coindTopRep R G U A).obj.V` is `DiscreteCoind` only up to unfolding the
 -- `toSmoothDiscrete` dictionary, and no lemma can rewrite a type; the `show` names that carrier
 -- so that evaluation at `g` elaborates, as in `topologicalCoindIsoAlgebraic_inv_hom_hom_apply_coe`.
-/-- The inverse of `coindTopRepEquivCoind` keeps the value of a coinduced function at every
+/-- The inverse of {name}`coindTopRepEquivCoind` keeps the value of a coinduced function at every
 point. -/
 @[simp]
 theorem coindTopRepEquivCoind_symm_apply_apply
@@ -148,10 +157,11 @@ theorem coindTopRepEquivCoind_symm_apply_apply
     (show DiscreteCoind G U A.obj.V from (coindTopRepEquivCoind U A).symm f) g = f.val g :=
   (rfl)
 
-/-- **The locally constant and the continuous coinduced representations agree** for a compact group
-`G` and a smooth discrete `U`-representation `A`: the identity on underlying functions is an
-isomorphism `(coindTopRep R G U A).obj ≅ TopRep.coind ι A.obj` in `TopRep R G`, for the inclusion
-`ι : U → G`. -/
+/-- *The locally constant and the continuous coinduced representations agree* for a compact group
+{lean}`G` and a smooth discrete {lean}`U`-representation {lean}`A`: the identity on underlying
+functions is an isomorphism
+{lean}`(coindTopRep R G U A).obj ≅ TopRep.coind (ContinuousMonoidHom.subgroupSubtype U) A.obj`
+in {lean}`TopRep R G`, for the inclusion $`\iota : U \to G`. -/
 noncomputable def coindTopRepIsoCoind :
     (coindTopRep R G U A).obj ≅ TopRep.coind (ContinuousMonoidHom.subgroupSubtype U) A.obj where
   hom := TopRep.ofHom (coindTopRepEquivCoind U A).toContIntertwiningMap
@@ -159,7 +169,7 @@ noncomputable def coindTopRepIsoCoind :
   hom_inv_id := TopRep.hom_ext <| DFunLike.ext _ _ (coindTopRepEquivCoind U A).symm_apply_apply
   inv_hom_id := TopRep.hom_ext <| DFunLike.ext _ _ (coindTopRepEquivCoind U A).apply_symm_apply
 
-/-- The forward map of `coindTopRepIsoCoind` keeps the value of a coinduced function at every
+/-- The forward map of {name}`coindTopRepIsoCoind` keeps the value of a coinduced function at every
 point. -/
 @[simp]
 theorem coindTopRepIsoCoind_hom_apply_val_apply (f : DiscreteCoind G U A.obj.V) (g : G) :
@@ -167,7 +177,7 @@ theorem coindTopRepIsoCoind_hom_apply_val_apply (f : DiscreteCoind G U A.obj.V) 
 
 -- The `show` names the `DiscreteCoind` carrier of `(coindTopRep R G U A).obj.V`, for the reason
 -- given at `coindTopRepEquivCoind_symm_apply_apply`.
-/-- The inverse map of `coindTopRepIsoCoind` keeps the value of a coinduced function at every
+/-- The inverse map of {name}`coindTopRepIsoCoind` keeps the value of a coinduced function at every
 point. -/
 @[simp]
 theorem coindTopRepIsoCoind_inv_apply_apply
@@ -177,14 +187,15 @@ theorem coindTopRepIsoCoind_inv_apply_apply
 
 end Iso
 
-/-! ### Compatibility with evaluation at `1` -/
+/-! ### Compatibility with evaluation at $`1` -/
 
 section Counit
 
 variable [CompactSpace G] (A : SmoothDiscreteTopRep.{u, v, max v w} R U)
 
-/-- The isomorphism `coindTopRepIsoCoind` carries the locally constant counit `coindCounit` to
-Mathlib's evaluation at `1` on continuous coinduction, `TopRep.coindEvalOne`. -/
+/-- The isomorphism {name}`coindTopRepIsoCoind` carries the locally constant counit
+{name}`coindCounit` to Mathlib's evaluation at $`1` on continuous coinduction,
+{name}`TopRep.coindEvalOne`. -/
 @[reassoc]
 theorem coindTopRepIsoCoind_hom_comp_coindEvalOne :
     (TopRep.resFunctor ((ContinuousMonoidHom.subgroupSubtype U : U →ₜ* G) : U →* G)).map

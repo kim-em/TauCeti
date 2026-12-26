@@ -7,28 +7,34 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Shapiro
 public import TauCeti.RepresentationTheory.Induction.IndHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology of the maps out of an induced representation
 
-Let `S` be a subgroup of a group `G`, let `X` be a representation of `S`, and let `M` be a
-representation of `G`. The isomorphism `Hom(Ind_S^G X, M) ≅ Coind_S^G Hom(X, Res M)` and Shapiro's
-lemma identify `Hⁿ(G, Hom(Ind_S^G X, M))` with `Hⁿ(S, Hom(X, Res M))`. This file makes the
-identification explicit: it is the map induced by the inclusion of `S` and by
-`F ↦ (x ↦ F ⟦1 ⊗ x⟧)` (`MonoidHom.indHomEval`).
+Let $`S` be a subgroup of a group $`G`, let $`X` be a representation of $`S`, and let $`M` be a
+representation of $`G`. The isomorphism
+$`\operatorname{Hom}(\operatorname{Ind}_S^G X, M) \cong \operatorname{Coind}_S^G \operatorname{Hom}(X, \operatorname{Res} M)`
+and Shapiro's lemma identify $`H^n(G, \operatorname{Hom}(\operatorname{Ind}_S^G X, M))` with
+$`H^n(S, \operatorname{Hom}(X, \operatorname{Res} M))`. This file makes the identification explicit:
+it is the map induced by the inclusion of $`S` and by $`F \mapsto (x \mapsto F⟦1 \otimes x⟧)`
+({name}`MonoidHom.indHomEval`).
 
-This is the cohomological form of `TauCeti.groupHomology.indTensorIso`.
+This is the cohomological form of
+{name (scope := "TauCeti.RepresentationTheory.Homological.GroupHomology.Induced.Tensor")}`TauCeti.groupHomology.indTensorIso`.
 
 ## Main definitions and results
 
-* `TauCeti.groupCohomology.ihomIndIso`: the isomorphism
-  `Hⁿ(G, Hom(Ind_S^G X, M)) ≅ Hⁿ(S, Hom(X, Res M))`.
-* `TauCeti.groupCohomology.isIso_map_indHomEval`: the explicit map is an isomorphism.
-* `TauCeti.groupCohomology.map_ihom_map_comp_map_indHomEval`: it is natural in `M`.
+* {forward}`TauCeti.groupCohomology.ihomIndIso`: the isomorphism
+  $`H^n(G, \operatorname{Hom}(\operatorname{Ind}_S^G X, M)) \cong H^n(S, \operatorname{Hom}(X, \operatorname{Res} M))`.
+* {forward}`TauCeti.groupCohomology.isIso_map_indHomEval`: the explicit map is an isomorphism.
+* {forward}`TauCeti.groupCohomology.map_ihom_map_comp_map_indHomEval`: it is natural in $`M`.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Graduate Texts in Mathematics 87, Springer, 1982,
+* K. S. Brown, _Cohomology of Groups_, Graduate Texts in Mathematics 87, Springer, 1982,
   Chapter III, §§5–6.
 -/
 
@@ -46,23 +52,27 @@ universe u
 
 variable {k G : Type u} [CommRing k] [Group G] (S : Subgroup G) (X : Rep.{u} k S) (M : Rep.{u} k G)
 
-/-- **Shapiro's lemma for the maps out of an induced representation.** The map
-`Hⁿ(G, Hom(Ind_S^G X, M)) ⟶ Hⁿ(S, Hom(X, Res M))` induced by the inclusion of `S` and by
-`F ↦ (x ↦ F ⟦1 ⊗ x⟧)` is an isomorphism. -/
+/-- *Shapiro's lemma for the maps out of an induced representation.* The map
+$`H^n(G, \operatorname{Hom}(\operatorname{Ind}_S^G X, M)) \longrightarrow H^n(S, \operatorname{Hom}(X, \operatorname{Res} M))`
+induced by the inclusion of {lean}`S` and by $`F \mapsto (x \mapsto F⟦1 \otimes x⟧)` is an
+isomorphism. -/
 instance isIso_map_indHomEval (n : ℕ) : IsIso (map S.subtype (S.subtype.indHomEval X M) n) := by
   rw [← map_resCoindToHom_comp_coindIso_hom, MonoidHom.resCoindToHom_indHomEval]
   exact IsIso.comp_isIso' ((functor k G n).map_isIso (S.subtype.indHomCoindIso X M).hom)
     inferInstance
 
-/-- **Shapiro's lemma for the maps out of an induced representation**, as an isomorphism
-`Hⁿ(G, Hom(Ind_S^G X, M)) ≅ Hⁿ(S, Hom(X, Res M))`. It is the map induced by the inclusion of `S`
-and by `F ↦ (x ↦ F ⟦1 ⊗ x⟧)` (`TauCeti.groupCohomology.ihomIndIso_hom`). -/
+/-- *Shapiro's lemma for the maps out of an induced representation*, as an isomorphism
+$`H^n(G, \operatorname{Hom}(\operatorname{Ind}_S^G X, M)) \cong H^n(S, \operatorname{Hom}(X, \operatorname{Res} M))`.
+It is the map induced by the inclusion of {lean}`S` and by $`F \mapsto (x \mapsto F⟦1 \otimes x⟧)`
+({forward}`TauCeti.groupCohomology.ihomIndIso_hom`). -/
 def ihomIndIso (n : ℕ) :
     groupCohomology ((Rep.ihom (ind S.subtype X)).obj M) n ≅
       groupCohomology ((Rep.ihom X).obj (res S.subtype M)) n :=
   asIso (map S.subtype (S.subtype.indHomEval X M) n)
 
-/-- The isomorphism is the map induced by the inclusion of `S` and by `F ↦ (x ↦ F ⟦1 ⊗ x⟧)`. -/
+/-- The isomorphism is the map induced by the inclusion of {lean}`S` and by
+$`F \mapsto (x \mapsto F⟦1 \otimes x⟧)`.
+-/
 @[simp]
 theorem ihomIndIso_hom (n : ℕ) :
     (ihomIndIso S X M n).hom = map S.subtype (S.subtype.indHomEval X M) n :=
@@ -70,7 +80,9 @@ theorem ihomIndIso_hom (n : ℕ) :
 
 variable {M}
 
-/-- The map `Hⁿ(G, Hom(Ind_S^G X, M)) ⟶ Hⁿ(S, Hom(X, Res M))` is natural in `M`. -/
+/-- The map
+$`H^n(G, \operatorname{Hom}(\operatorname{Ind}_S^G X, M)) \longrightarrow H^n(S, \operatorname{Hom}(X, \operatorname{Res} M))`
+is natural in {lean}`M`. -/
 @[reassoc]
 theorem map_ihom_map_comp_map_indHomEval {M' : Rep.{u} k G} (g : M ⟶ M') (n : ℕ) :
     map (MonoidHom.id G) ((Rep.ihom (ind S.subtype X)).map g) n ≫

@@ -10,16 +10,18 @@ import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.Basic
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
 
+set_option doc.verso true
+
 /-!
 # Prime-to-p restriction for the pro-p class module
 
-Power maps of exponent prime to `p` are automorphisms of the pro-`p` class module. Consequently,
-restriction from a finite quotient to a subgroup of index prime to `p` is injective in degrees one
+Power maps of exponent prime to $`p` are automorphisms of the pro-$`p` class module. Consequently,
+restriction from a finite quotient to a subgroup of index prime to $`p` is injective in degrees one
 and two.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   (3.6.3) and (3.6.4), (i) ⇒ (iii).
 -/
 
@@ -34,7 +36,8 @@ universe u
 variable {p : ℕ} {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [TotallyDisconnectedSpace G]
 
-/-- The `m`-th power map on `V^ab(p)` is bijective when `m` is prime to `p`. -/
+/-- The {lean}`m`-th power map on $`V^{\mathrm{ab}}(p)` is bijective when {lean}`m` is prime to
+{lean}`p`. -/
 theorem abelianizationProP_pow_bijective (hp : p.Prime) (V : Subgroup G)
     (hV : IsOpen (V : Set G)) (m : ℕ) (hm : Nat.Coprime m p) :
     Function.Bijective fun a : abelianizationProP p G V ↦ a ^ m := by
@@ -162,8 +165,8 @@ private theorem abelianizationProPNsmulH2Equiv_apply {V : Subgroup G} [V.Normal]
   intro a
   rfl
 
-/-- Restriction to a subgroup of index prime to `p` is injective on the first cohomology of the
-pro-`p` class module. -/
+/-- Restriction to a subgroup of index prime to {lean}`p` is injective on the first cohomology of
+the pro-{lean}`p` class module. -/
 theorem abelianizationProPRes1_injective (hp : p.Prime) (V : Subgroup G) [V.Normal]
     (hV : IsOpen (V : Set G)) (S : Subgroup (G ⧸ V)) (hS : ¬p ∣ S.index) :
     Function.Injective
@@ -188,8 +191,8 @@ theorem abelianizationProPRes1_injective (hp : p.Prime) (V : Subgroup G) [V.Norm
     _ = S.index • y := explicitCor1_comp_res1 (G ⧸ V)
       (Additive (abelianizationProP p G V)) S (isOpen_discrete (S : Set (G ⧸ V))) y
 
-/-- Restriction to a subgroup of index prime to `p` is injective on the second cohomology of the
-pro-`p` class module. -/
+/-- Restriction to a subgroup of index prime to {lean}`p` is injective on the second cohomology of
+the pro-{lean}`p` class module. -/
 theorem abelianizationProPRes2_injective (hp : p.Prime) (V : Subgroup G) [V.Normal]
     (hV : IsOpen (V : Set G)) (S : Subgroup (G ⧸ V)) (hS : ¬p ∣ S.index) :
     Function.Injective

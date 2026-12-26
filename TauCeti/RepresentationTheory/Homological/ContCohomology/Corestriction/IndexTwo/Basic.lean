@@ -8,48 +8,63 @@ module
 public import Mathlib.GroupTheory.IndexNormal
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Conjugation.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Corestriction at index two, and the conjugation `res ∘ cor - id`
+# Corestriction at index two, and the conjugation
+$`\operatorname{res} \circ \operatorname{cor} - \operatorname{id}`
 
-Let `U` be an open subgroup of index two in a topological group `G` and let `M` be a topological
-`G`-module. On explicit `H¹(U, M)`, the composite `res_U ∘ cor_U` of degree-one corestriction and
-restriction is `1 + s` for any element `s` of the nontrivial coset: computed on the transversal
-`{1, s}`, the corestriction sum has two terms, the first restricts to the identity and the second to
-conjugation by `s`. The difference `res ∘ cor - id` is therefore the conjugation action of the
-nontrivial coset on explicit `H¹(U, M)`, defined without choosing an element of that coset.
+Let $`U` be an open subgroup of index two in a topological group $`G` and let $`M` be a topological
+$`G`-module. On explicit $`H^1(U, M)`, the composite
+$`\operatorname{res}_U \circ \operatorname{cor}_U` of degree-one corestriction and restriction is
+$`1 + s` for any element $`s` of the nontrivial coset: computed on the transversal $`\{1, s\}`, the
+corestriction sum has two terms, the first restricts to the identity and the second to conjugation
+by $`s`. The difference $`\operatorname{res} \circ \operatorname{cor} - \operatorname{id}` is
+therefore the conjugation action of the nontrivial coset on explicit $`H^1(U, M)`, defined without
+choosing an element of that coset.
 
-This is the conjugation `evensConj` of the index-two Evens norm, hence the name `evensConj1`; it
-is stated for an arbitrary topological coefficient module and uses only the corestriction and
-conjugation APIs. It supplies the conjugate class in the graph-cocycle restriction computation of
-`TauCeti.RepresentationTheory.Homological.ContCohomology.Evens.Restriction`. The theorem
-`evensConj1_eq_explicitConj1` identifies it with conjugation by **every** element outside `U`,
-providing the comparison needed for computations using a chosen coset representative.
+This is the conjugation evensConj of the index-two Evens norm, hence the name
+{forward (full := TauCeti.ContCohomology.evensConj1)}`evensConj1`; it is stated for an arbitrary
+topological coefficient module and uses only the corestriction and conjugation APIs. It supplies the
+conjugate class in the graph-cocycle restriction computation of
+{module -checked}`TauCeti.RepresentationTheory.Homological.ContCohomology.Evens.Restriction`. The
+theorem
+{forward (full := TauCeti.ContCohomology.evensConj1_eq_explicitConj1)}`evensConj1_eq_explicitConj1`
+identifies it with conjugation by *every* element outside $`U`, providing the comparison needed for
+computations using a chosen coset representative.
 
 The computation is carried out on cochains for an arbitrary coefficient module, with no topology:
-`cochainsCor1_indexTwoTransversal_apply_coe` is the two-term formula for the corestriction cochain
-on the elements of `U`. The simp rule `sum_indexTwoTransversal_smul_lWord` evaluates the sum
-produced by `cochainsCor1_apply`; it only needs an additive commutative monoid of coefficients,
-and the named corestriction formula is also available for rewriting.
+{forward (full := TauCeti.ContCohomology.cochainsCor1_indexTwoTransversal_apply_coe)}`cochainsCor1_indexTwoTransversal_apply_coe`
+is the two-term formula for the corestriction cochain on the elements of $`U`. The simp rule
+{forward (full := TauCeti.ContCohomology.sum_indexTwoTransversal_smul_lWord)}`sum_indexTwoTransversal_smul_lWord`
+evaluates the sum produced by
+{name (full := TauCeti.ContCohomology.cochainsCor1_apply)}`cochainsCor1_apply`; it only needs an
+additive commutative monoid of coefficients, and the named corestriction formula is also available
+for rewriting.
 
 ## Main definitions
 
-* `TauCeti.ContCohomology.evensConj1`: the map `res ∘ cor - id` on explicit `H¹(U, M)` for an open
-  subgroup `U` of index two.
+* {forward}`TauCeti.ContCohomology.evensConj1`: the map
+  $`\operatorname{res} \circ \operatorname{cor} - \operatorname{id}` on explicit $`H^1(U, M)` for an
+  open subgroup $`U` of index two.
 
 ## Main results
 
-* `TauCeti.ContCohomology.cochainsCor1_indexTwoTransversal_apply_coe`: on `γ ∈ U`, the
-  corestriction cochain over the transversal `{1, s}` is `f γ + s • f (s⁻¹ γ s)`.
-* `TauCeti.ContCohomology.evensConj1_eq_explicitConj1`: `evensConj1` is conjugation by every element
-  outside `U`.
+* {forward}`TauCeti.ContCohomology.cochainsCor1_indexTwoTransversal_apply_coe`: on $`\gamma \in U`,
+  the corestriction cochain over the transversal $`\{1, s\}` is
+  $`f(\gamma) + s \cdot f(s^{-1} \gamma s)`.
+* {forward}`TauCeti.ContCohomology.evensConj1_eq_explicitConj1`:
+  {forward (full := TauCeti.ContCohomology.evensConj1)}`evensConj1` is conjugation by every element
+  outside $`U`.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*, Trans. Amer.
-  Math. Soc. **108** (1963), 54–65.
-* A. Kozlowski, *The Evens–Kahn formula for the total Stiefel–Whitney class*, Proc. Amer. Math.
-  Soc. **91** (1984), 309–313, Lemma 2.4.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_, Trans. Amer.
+  Math. Soc. *108* (1963), 54–65.
+* A. Kozlowski, _The Evens–Kahn formula for the total Stiefel–Whitney class_, Proc. Amer. Math.
+  Soc. *91* (1984), 309–313, Lemma 2.4.
 -/
 
 public section
@@ -64,8 +79,8 @@ variable {G : Type u} [Group G] {M : Type v} {U : Subgroup G}
 
 attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
-/-- The corestriction sum on the transversal `{1, s}`, evaluated on an element of `U`, has the
-two terms `f γ` and `s • f (s⁻¹ γ s)`. -/
+/-- The corestriction sum on the transversal $`\{1, s\}`, evaluated on an element of {lean}`U`, has
+the two terms $`f \gamma` and $`s \cdot f(s^{-1} \gamma s)`. -/
 @[simp]
 theorem sum_indexTwoTransversal_smul_lWord [AddCommMonoid M] [DistribMulAction G M]
     (hU : U.index = 2) {s : G} (hs : s ∉ U) (f : U → M) (γ : G) (hγ : γ ∈ U) :
@@ -86,9 +101,11 @@ theorem sum_indexTwoTransversal_smul_lWord [AddCommMonoid M] [DistribMulAction G
     Subgroup.indexTwoTransversal_mk_one, one_smul,
     Subgroup.indexTwoTransversal_of_ne s (mk_ne_mk_one_of_notMem hs)]
 
-/-- **The corestriction cochain over the transversal `{1, s}`, on the subgroup.** For `U` of index
-two, `s ∉ U` and `γ ∈ U`, the two terms of the corestriction sum of `f : U → M` are `f γ` at the
-trivial coset and `s • f (s⁻¹ γ s)` at the coset of `s`. -/
+/-- *The corestriction cochain over the transversal $`\{1, s\}`, on the subgroup.* For {lean}`U` of
+index two, $`s \notin U` and $`\gamma \in U`, the two terms of the corestriction sum of
+$`f : U \to M` are {lean}`f γ` at the trivial coset and $`s \cdot f(s^{-1} \gamma s)` at the coset
+of {lean}`s`.
+-/
 theorem cochainsCor1_indexTwoTransversal_apply_coe [AddCommGroup M] [DistribMulAction G M]
     (hU : U.index = 2) {s : G} (hs : s ∉ U) (f : U → M) (γ : U) :
     letI : U.FiniteIndex := ⟨by omega⟩
@@ -106,26 +123,29 @@ variable (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [DistribMulAction G M] [ContinuousSMul G M]
   (U : Subgroup G)
 
-/-- **The conjugation on `H¹(U, M)` of an open subgroup of index two, defined choice-free** as
-`res ∘ cor - id`, with `cor` the degree-one corestriction `TauCeti.ContCohomology.explicitCor1`.
+/-- *The conjugation on $`H^1(U, M)` of an open subgroup of index two, defined choice-free* as
+$`\operatorname{res} \circ \operatorname{cor} - \operatorname{id}`, with $`\operatorname{cor}` the
+degree-one corestriction {name}`TauCeti.ContCohomology.explicitCor1`.
 
-At index two `res ∘ cor` is `1 + s` for every element `s` outside `U`, so this difference is
-conjugation by `s` for every `s ∉ U` (`evensConj1_eq_explicitConj1`) and depends on `U` alone. It
-is the conjugate `α ↦ s · α` appearing in the identities of the index-two Evens norm. -/
+At index two $`\operatorname{res} \circ \operatorname{cor}` is $`1 + s` for every element $`s`
+outside {lean}`U`, so this difference is conjugation by $`s` for every $`s \notin U`
+({forward}`evensConj1_eq_explicitConj1`) and depends on {lean}`U` alone. It is the conjugate
+$`\alpha \mapsto s \cdot \alpha` appearing in the identities of the index-two Evens norm. -/
 noncomputable def evensConj1 (hU : U.index = 2) (hUo : IsOpen (U : Set G)) : H1 U M →+ H1 U M :=
   haveI : U.FiniteIndex := ⟨by omega⟩
   (explicitRes1 G M U).comp (explicitCor1 G M U hUo) - AddMonoidHom.id (H1 U M)
 
-/-- The defining formula of `evensConj1`: restriction of the corestriction, minus the identity. -/
+/-- The defining formula of {name}`evensConj1`: restriction of the corestriction, minus the
+identity. -/
 @[simp]
 theorem evensConj1_apply (hU : U.index = 2) (hUo : IsOpen (U : Set G)) (x : H1 U M) :
     letI : U.FiniteIndex := ⟨by omega⟩
     evensConj1 G M U hU hUo x = explicitRes1 G M U (explicitCor1 G M U hUo x) - x :=
   (rfl)
 
-/-- **The choice-free conjugation is conjugation by every element outside `U`.** For `s ∉ U`,
-`evensConj1` is the conjugation map `TauCeti.ContCohomology.explicitConj1 U s` of the normal
-subgroup `U`. -/
+/-- *The choice-free conjugation is conjugation by every element outside {lean}`U`.* For
+$`s \notin U`, {name}`evensConj1` is the conjugation map
+{name}`TauCeti.ContCohomology.explicitConj1` at $`s` of the normal subgroup {lean}`U`. -/
 theorem evensConj1_eq_explicitConj1 (hU : U.index = 2) (hUo : IsOpen (U : Set G)) {s : G}
     (hs : s ∉ U) :
     letI := Subgroup.normal_of_index_eq_two hU

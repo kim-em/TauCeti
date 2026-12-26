@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.Comparison
 
+set_option doc.verso true
+
 /-!
 # Transporting contractions along isomorphisms of complexes
 

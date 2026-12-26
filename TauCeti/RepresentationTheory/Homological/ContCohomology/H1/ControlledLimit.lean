@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Normed.Group.Ultra
 
 import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
 import Mathlib.Topology.ContinuousMap.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of controlled cocycle primitives
@@ -18,14 +21,16 @@ For an action with continuous scalar maps on a complete ultrametric additive gro
 corrections tending to zero can be summed without increasing their common norm bound. If the
 coboundaries of the partial sums converge pointwise to a cochain, their sum is its exact primitive.
 
-`summable_and_d0_tsum_eq_and_norm_le` certifies summability, exactness and the bound on the sum.
-It needs neither a topology on the acting type nor compactness.
+{forward (full := TauCeti.ContCohomology.summable_and_d0_tsum_eq_and_norm_le)}`summable_and_d0_tsum_eq_and_norm_le`
+certifies summability, exactness and the bound on the sum. It needs neither a topology on the acting
+type nor compactness.
 
-`exists_controlled_corrections` constructs geometrically controlled corrections from a one-step
-approximation estimate. `exists_d0_eq_and_norm_le_of_approx_preimage_norm_le` turns a uniformly
-contracting one-step estimate into an exact bounded primitive.
-`subsingleton_H1_of_approx_preimage_norm_le` gives the resulting vanishing criterion when the
-acting monoid is compact.
+{forward (full := TauCeti.ContCohomology.exists_controlled_corrections)}`exists_controlled_corrections`
+constructs geometrically controlled corrections from a one-step approximation estimate.
+{forward (full := TauCeti.ContCohomology.exists_d0_eq_and_norm_le_of_approx_preimage_norm_le)}`exists_d0_eq_and_norm_le_of_approx_preimage_norm_le`
+turns a uniformly contracting one-step estimate into an exact bounded primitive.
+{forward (full := TauCeti.ContCohomology.subsingleton_H1_of_approx_preimage_norm_le)}`subsingleton_H1_of_approx_preimage_norm_le`
+gives the resulting vanishing criterion when the acting monoid is compact.
 
 This is the completeness argument used in Tate's calculation of continuous first cohomology.
 It applies to successive corrections of a cocycle; independently chosen primitives of
@@ -33,10 +38,11 @@ approximating cochains need not form a Cauchy sequence.
 
 ## References
 
-* O. Brinon and B. Conrad, *CMI summer school notes on p-adic Hodge theory* (2009), §14.3,
+* O. Brinon and B. Conrad, _CMI summer school notes on p-adic Hodge theory_ (2009), §14.3,
   Lemma 14.3.1 and Proposition 14.3.2.
-* `ContinuousLinearMap.exists_preimage_norm_le` in `Mathlib.Analysis.Normed.Operator.Banach`
-  is the Banach-space analogue of the successive-residual iteration and correction sum.
+* {name (scope := "Mathlib.Analysis.Normed.Operator.Banach")}`ContinuousLinearMap.exists_preimage_norm_le`
+  in {module -checked}`Mathlib.Analysis.Normed.Operator.Banach` is the Banach-space analogue of the
+  successive-residual iteration and correction sum.
 -/
 
 public section
@@ -49,9 +55,9 @@ section Limits
 
 variable {G E : Type*} [NormedAddCommGroup E] [DistribSMul G E] [IsUltrametricDist E]
 
-/-- Bounded corrections tending to zero in complete ultrametric coefficients are summable.
-If their partial coboundaries converge pointwise to `f`, the sum has coboundary `f` and norm
-at most their common bound `B`. Only continuity of each scalar map is required. -/
+/-- Bounded corrections tending to zero in complete ultrametric coefficients are summable. If their
+partial coboundaries converge pointwise to {lean}`f`, the sum has coboundary {lean}`f` and norm at
+most their common bound {lean}`B`. Only continuity of each scalar map is required. -/
 theorem summable_and_d0_tsum_eq_and_norm_le [CompleteSpace E] [ContinuousConstSMul G E]
     {f : G → E} {u : ℕ → E} {B : ℝ} (hu₀ : Tendsto u atTop (𝓝 0))
     (hu : ∀ n, ‖u n‖ ≤ B)
@@ -76,9 +82,9 @@ section Approximation
 variable {G E : Type*} [SeminormedAddCommGroup E]
   [Mul G] [Nonempty G] [TopologicalSpace G] [DistribSMul G E] [IsScalarTower G G E]
 
-/-- A one-step estimate with primitive bound `C * R` and residual bound `R * q` constructs
-corrections whose norms are bounded by `(C * B) * q^n` and whose partial-sum residuals are
-bounded uniformly by `B * q^n`, for a cocycle initially bounded by `B`.
+/-- A one-step estimate with primitive bound $`C \cdot R` and residual bound $`R \cdot q` constructs
+corrections whose norms are bounded by $`(C \cdot B) \cdot q^n` and whose partial-sum residuals are
+bounded uniformly by $`B \cdot q^n`, for a cocycle initially bounded by {lean}`B`.
 Only continuity of each orbit is required, and the coefficients may be seminormed. -/
 theorem exists_controlled_corrections (hcont : ∀ b : E, Continuous (fun g : G ↦ g • b))
     {f : G → E} (hf : f ∈ Z1 G E) {q C B : ℝ} (hfB : ∀ g, ‖f g‖ ≤ B)
@@ -131,10 +137,10 @@ section ExactApproximation
 variable {G E : Type*} [NormedAddCommGroup E] [IsUltrametricDist E]
   [Mul G] [Nonempty G] [TopologicalSpace G] [DistribSMul G E] [IsScalarTower G G E]
 
-/-- A uniform one-step estimate with primitive bound `C * R` and residual bound `R * q`, for
-fixed `q < 1`, gives an exact primitive of norm at most `C * B` for any continuous cocycle
-bounded by `B`. Completeness and the ultrametric inequality preserve the primitive bound.
-The action need only have continuous orbits and continuous scalar maps. -/
+/-- A uniform one-step estimate with primitive bound $`C \cdot R` and residual bound $`R \cdot q`,
+for fixed $`q < 1`, gives an exact primitive of norm at most $`C \cdot B` for any continuous cocycle
+bounded by {lean}`B`. Completeness and the ultrametric inequality preserve the primitive bound. The
+action need only have continuous orbits and continuous scalar maps. -/
 theorem exists_d0_eq_and_norm_le_of_approx_preimage_norm_le [CompleteSpace E]
     [ContinuousConstSMul G E] (hcont : ∀ b : E, Continuous (fun g : G ↦ g • b))
     {q C : ℝ} (hq : q < 1)
@@ -166,8 +172,8 @@ variable {G E : Type*} [NormedAddCommGroup E] [IsUltrametricDist E]
   [Monoid G] [TopologicalSpace G] [DistribMulAction G E] [ContinuousSMul G E]
 
 /-- On a compact monoid acting continuously on complete ultrametric coefficients, a uniform
-one-step estimate with primitive bound `C * R` that shrinks residual bounds by a fixed factor
-`q < 1` forces first continuous cohomology to vanish. Compactness bounds every continuous
+one-step estimate with primitive bound $`C \cdot R` that shrinks residual bounds by a fixed factor
+$`q < 1` forces first continuous cohomology to vanish. Compactness bounds every continuous
 cocycle. -/
 theorem subsingleton_H1_of_approx_preimage_norm_le [CompleteSpace E] [CompactSpace G]
     {q C : ℝ} (hq : q < 1)

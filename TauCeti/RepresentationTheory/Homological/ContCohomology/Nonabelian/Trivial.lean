@@ -10,32 +10,36 @@ public import TauCeti.Topology.Algebra.ContinuousMulEquiv
 -- Unfold the non-exposed `NonabelianH1` and `mk` locally: `equivOfTrivial` applies
 -- `Quotient.congr` to the underlying quotient so that its `mk` lemmas hold by `rfl`.
 import all TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous nonabelian first cohomology for the trivial action
 
-When `G` acts trivially on `A`, a continuous cocycle `f : G → A` satisfies
-`f (g * h) = f g * f h`, so cocycles are continuous homomorphisms, and the cohomology relation
-`f' g = a⁻¹ * f g * a` is conjugacy by `A`. Hence `H¹(G, A)` is the set of continuous
-homomorphisms `G → A` modulo conjugation by `A`, and for commutative `A` the set of continuous
-homomorphisms `G → A`. A topological isomorphism `A ≃ₜ* B` identifies the conjugacy classes of
-continuous homomorphisms into `A` and into `B`.
+When $`G` acts trivially on $`A`, a continuous cocycle $`f : G \to A` satisfies
+$`f(g \cdot h) = f(g) \cdot f(h)`, so cocycles are continuous homomorphisms, and the cohomology
+relation $`f'(g) = a^{-1} \cdot f(g) \cdot a` is conjugacy by $`A`. Hence $`H^1(G, A)` is the set of
+continuous homomorphisms $`G \to A` modulo conjugation by $`A`, and for commutative $`A` the set of
+continuous homomorphisms $`G \to A`. A topological isomorphism $`A \simeq_{t*} B` identifies the
+conjugacy classes of continuous homomorphisms into $`A` and into $`B`.
 
 ## Main definitions
 
-* `TauCeti.NonabelianH1.Cocycle.equivOfTrivial`: for the trivial action, cocycles are continuous
-  homomorphisms.
-* `TauCeti.NonabelianH1.conjSetoid`: conjugacy of continuous homomorphisms `G → A`.
-* `TauCeti.NonabelianH1.equivOfTrivial`: for the trivial action, `H¹(G, A)` is the set of
+* {forward}`TauCeti.NonabelianH1.Cocycle.equivOfTrivial`: for the trivial action, cocycles are
+  continuous homomorphisms.
+* {forward}`TauCeti.NonabelianH1.conjSetoid`: conjugacy of continuous homomorphisms $`G \to A`.
+* {forward}`TauCeti.NonabelianH1.equivOfTrivial`: for the trivial action, $`H^1(G, A)` is the set of
   continuous homomorphisms modulo conjugacy.
-* `TauCeti.NonabelianH1.quotientConjSetoidEquiv`: for commutative `A`, conjugacy is equality, so
-  this quotient is the set of continuous homomorphisms.
-* `TauCeti.NonabelianH1.quotientConjSetoidCongr`: conjugacy classes of continuous homomorphisms
-  `G → A` and `G → B` correspond under a topological isomorphism `A ≃ₜ* B`.
+* {forward}`TauCeti.NonabelianH1.quotientConjSetoidEquiv`: for commutative $`A`, conjugacy is
+  equality, so this quotient is the set of continuous homomorphisms.
+* {forward}`TauCeti.NonabelianH1.quotientConjSetoidCongr`: conjugacy classes of continuous
+  homomorphisms $`G \to A` and $`G \to B` correspond under a topological isomorphism
+  $`A \simeq_{t*} B`.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Springer, 1997, I.5.
+* J.-P. Serre, _Galois Cohomology_, Springer, 1997, I.5.
 -/
 
 public section
@@ -47,8 +51,8 @@ namespace NonabelianH1
 variable {G A : Type*} [Group G] [TopologicalSpace G] [Group A] [TopologicalSpace A]
 
 variable (G A) in
-/-- **Conjugacy of continuous homomorphisms**: `φ'` is conjugate to `φ` when
-`φ' g = a⁻¹ * φ g * a` for one `a : A` and all `g`. -/
+/-- *Conjugacy of continuous homomorphisms*: $`\varphi'` is conjugate to $`\varphi` when
+$`\varphi'(g) = a^{-1} \cdot \varphi(g) \cdot a` for one $`a : A` and all $`g`. -/
 def conjSetoid : Setoid (G →ₜ* A) where
   r φ φ' := ∃ a : A, ∀ g, φ' g = a⁻¹ * φ g * a
   iseqv := by
@@ -65,7 +69,7 @@ theorem conjSetoid_apply {φ φ' : G →ₜ* A} :
 
 variable [MulDistribMulAction G A]
 
-/-- **Cocycles for the trivial action are continuous homomorphisms.** -/
+/-- *Cocycles for the trivial action are continuous homomorphisms.* -/
 def Cocycle.equivOfTrivial (h : ∀ (g : G) (a : A), g • a = a) : Cocycle G A ≃ (G →ₜ* A) where
   toFun f :=
     { toFun := f
@@ -90,8 +94,8 @@ theorem Cocycle.equiv_iff_of_trivial (h : ∀ (g : G) (a : A), g • a = a) {f f
     f ≈ f' ↔ conjSetoid G A (Cocycle.equivOfTrivial h f) (Cocycle.equivOfTrivial h f') := by
   simp only [Cocycle.equiv_iff, conjSetoid_apply, Cocycle.equivOfTrivial_apply, h]
 
-/-- **`H¹` for the trivial action**: when `G` acts trivially on `A`, `H¹(G, A)` is the set of
-continuous homomorphisms `G → A` modulo conjugation by `A`. -/
+/-- *$`H^1` for the trivial action*: when {lean}`G` acts trivially on {lean}`A`, $`H^1(G, A)` is the
+set of continuous homomorphisms $`G \to A` modulo conjugation by {lean}`A`. -/
 def equivOfTrivial (h : ∀ (g : G) (a : A), g • a = a) :
     NonabelianH1 G A ≃ Quotient (conjSetoid G A) :=
   Quotient.congr (Cocycle.equivOfTrivial h) fun _ _ ↦ Cocycle.equiv_iff_of_trivial h
@@ -136,9 +140,9 @@ section Congr
 variable {G A B : Type*} [Group G] [TopologicalSpace G] [Group A] [TopologicalSpace A] [Group B]
   [TopologicalSpace B]
 
-/-- A topological isomorphism `e : A ≃ₜ* B` identifies conjugacy classes of continuous
-homomorphisms `G → A` with conjugacy classes of continuous homomorphisms `G → B`, by
-postcomposition with `e`. -/
+/-- A topological isomorphism {lean}`e : A ≃ₜ* B` identifies conjugacy classes of continuous
+homomorphisms $`G \to A` with conjugacy classes of continuous homomorphisms $`G \to B`, by
+postcomposition with {lean}`e`. -/
 def quotientConjSetoidCongr (e : A ≃ₜ* B) :
     Quotient (conjSetoid G A) ≃ Quotient (conjSetoid G B) :=
   Quotient.congr e.continuousMonoidHomCongrRightEquiv fun φ φ' ↦ by

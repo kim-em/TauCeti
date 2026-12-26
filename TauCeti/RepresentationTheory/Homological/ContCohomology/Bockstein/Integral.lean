@@ -10,37 +10,41 @@ public import TauCeti.Data.ZMod.MulCastHom
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.ConnectingMap
 public import Mathlib.Topology.Instances.ZMod
 public import Mathlib.GroupTheory.Torsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral Bockstein maps and finite-order characters
 
-For a compact group and `n ≠ 0`, the connecting map of the trivial coefficient sequence
-`0 → ℤ → ℤ → ℤ/n → 0`, with multiplication by `n` followed by reduction, identifies
-`H¹(G, ℤ/n)` with the `n`-torsion in `H²(G, ℤ)`. Indeed, a continuous character into the
-integers is zero, and the long exact sequence identifies the image with the kernel of
-multiplication by `n` on cohomology.
+For a compact group and $`n \ne 0`, the connecting map of the trivial coefficient sequence
+$`0 \to \mathbb{Z} \to \mathbb{Z} \to \mathbb{Z}/n \to 0`, with multiplication by $`n` followed by
+reduction, identifies $`H^1(G, \mathbb{Z}/n)` with the $`n`-torsion in $`H^2(G, \mathbb{Z})`.
+Indeed, a continuous character into the integers is zero, and the long exact sequence identifies the
+image with the kernel of multiplication by $`n` on cohomology.
 
-Consequently, for `p ≠ 0`, every `p`-primary class in `H²(G, ℤ)` comes from a finite-order
-character.
-This is the character interpretation of integral degree-two cohomology used to study
-corestriction and the transfer. All coefficients are lifted to the universe of `G`, and
+Consequently, for $`p \ne 0`, every $`p`-primary class in $`H^2(G, \mathbb{Z})` comes from a
+finite-order character. This is the character interpretation of integral degree-two cohomology used
+to study corestriction and the transfer. All coefficients are lifted to the universe of $`G`, and
 all cohomology groups are Mathlib's canonical continuous cohomology.
 
-In every degree, the `p`-primary part of `Hⁱ⁺¹(G, ℤ)` vanishes as soon as `Hⁱ⁺¹(G, ℤ/pᵐ) = 0`
-and `pᵐ` kills every `Hⁱ(G, ℤ/pᵏ)` (`TauCeti.primaryComponent_continuousCohomology_int_eq_bot`):
-this is how the integral cohomology in the criterion for the strict cohomological dimension is
-computed from finite coefficients.
+In every degree, the $`p`-primary part of $`H^{i+1}(G, \mathbb{Z})` vanishes as soon as
+$`H^{i+1}(G, \mathbb{Z}/p^m) = 0` and $`p^m` kills every $`H^i(G, \mathbb{Z}/p^k)`
+({forward}`TauCeti.primaryComponent_continuousCohomology_int_eq_bot`): this is how the integral
+cohomology in the criterion for the strict cohomological dimension is computed from finite
+coefficients.
 
-The formal construction uses `TauCeti.ContCohomology.DiscreteShortExact.delta` and its long
+The formal construction uses {name}`TauCeti.ContCohomology.DiscreteShortExact.delta` and its long
 exact sequence, and the character identification uses
-`TauCeti.ContCohomology.explicitH1AddEquivContinuousCohomology`.
+{name}`TauCeti.ContCohomology.explicitH1AddEquivContinuousCohomology`.
 
 Compactness is essential for injectivity: for the discrete infinite cyclic group,
-`H¹(ℤ, ℤ/n)` is nonzero when `n > 1`, whereas `H²(ℤ, ℤ) = 0`.
+$`H^1(\mathbb{Z}, \mathbb{Z}/n)` is nonzero when $`n > 1`, whereas
+$`H^2(\mathbb{Z}, \mathbb{Z}) = 0`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   the proof of (3.6.4), (i) ⇒ (ii), using the integral connecting maps.
 -/
 
@@ -55,7 +59,7 @@ universe u
 attribute [local instance 2000] Ring.toAddCommGroup
 attribute [local instance] trivialZModAction
 
-/-- The trivial action on the integers, viewed as `ZMod 0`. -/
+/-- The trivial action on the integers, viewed as {lean}`ZMod 0`. -/
 local instance integralAction (G : Type u) [Monoid G] : DistribMulAction G ℤ :=
   trivialZModAction 0 G
 
@@ -67,9 +71,9 @@ section Coefficients
 
 variable (G : Type u) [Monoid G]
 
-/-- The trivial coefficient sequence `0 → ℤ → ℤ → ℤ/n → 0`, with multiplication by `n`
-and reduction modulo `n`. The universe lifts make its canonical connecting maps available
-over groups in any universe. -/
+/-- The trivial coefficient sequence $`0 \to \mathbb{Z} \to \mathbb{Z} \to \mathbb{Z}/n \to 0`, with
+multiplication by {lean}`n` and reduction modulo {lean}`n`. The universe lifts make its canonical
+connecting maps available over groups in any universe. -/
 def integralBocksteinShortExact (n : ℕ) [NeZero n] :
     DiscreteShortExact G (ULift.{u} ℤ) (ULift.{u} ℤ) (ULift.{u} (ZMod n)) where
   incl := nsmulAddMonoidHom n
@@ -95,12 +99,12 @@ def integralBocksteinShortExact (n : ℕ) [NeZero n] :
       change ((n • a.down : ℤ) : ZMod n) = 0
       simp
 
-/-- The inclusion in the integral coefficient sequence is multiplication by `n`. -/
+/-- The inclusion in the integral coefficient sequence is multiplication by {lean}`n`. -/
 @[simp]
 theorem integralBocksteinShortExact_incl (n : ℕ) [NeZero n] :
     (integralBocksteinShortExact G n).incl = nsmulAddMonoidHom n := (rfl)
 
-/-- The projection in the integral coefficient sequence is reduction modulo `n`. -/
+/-- The projection in the integral coefficient sequence is reduction modulo {lean}`n`. -/
 @[simp]
 theorem integralBocksteinShortExact_proj_apply (n : ℕ) [NeZero n] (x : ULift.{u} ℤ) :
     (integralBocksteinShortExact G n).proj x = ULift.up (x.down : ZMod n) := (rfl)
@@ -137,8 +141,8 @@ theorem subsingleton_continuousCohomology_one_int :
   have := subsingleton_H1_of_isAddTorsionFree (G := G) (M := ULift.{u} ℤ) (fun _ _ ↦ rfl)
   exact (explicitH1AddEquivContinuousCohomology G (ULift.{u} ℤ)).symm.injective.subsingleton
 
-/-- The integral Bockstein in degree `i`, defined by the canonical connecting map of
-multiplication by `n` followed by reduction modulo `n`. -/
+/-- The integral Bockstein in degree {lean}`i`, defined by the canonical connecting map of
+multiplication by {lean}`n` followed by reduction modulo {lean}`n`. -/
 noncomputable def integralBockstein (n : ℕ) [NeZero n] (i : ℕ) :
     continuousCohomology i (ofDiscreteModule ℤ G (ULift.{u} (ZMod n))) ⟶
       continuousCohomology (i + 1) (ofDiscreteModule ℤ G (ULift.{u} ℤ)) :=
@@ -159,7 +163,7 @@ theorem integralBockstein_one_injective (n : ℕ) [NeZero n] :
 
 omit [CompactSpace G] in
 /-- The coefficient inclusion in the integral sequence acts on canonical cohomology as
-multiplication by `n`. -/
+multiplication by {lean}`n`. -/
 theorem coeffMap_integralBocksteinShortExact_incl (n : ℕ) [NeZero n] (i : ℕ) :
     coeffMap (ofDiscreteModuleMap (integralBocksteinShortExact G n).incl.toIntLinearMap
       (integralBocksteinShortExact G n).incl_equivariant) i =
@@ -167,8 +171,8 @@ theorem coeffMap_integralBocksteinShortExact_incl (n : ℕ) [NeZero n] (i : ℕ)
   simpa only [integralBocksteinShortExact_incl] using
     (coeffMap_nsmulAddMonoidHom (G := G) (M := ULift.{u} ℤ) n i)
 
-/-- A class in integral degree `i + 1` comes from the integral Bockstein exactly when it is
-annihilated by `n`. -/
+/-- A class in integral degree $`i + 1` comes from the integral Bockstein exactly when it is
+annihilated by {lean}`n`. -/
 theorem mem_range_integralBockstein_iff (n : ℕ) [NeZero n] (i : ℕ)
     (x : continuousCohomology (i + 1) (ofDiscreteModule ℤ G (ULift.{u} ℤ))) :
     x ∈ Set.range (integralBockstein G n i) ↔ n • x = 0 := by
@@ -183,7 +187,7 @@ section
 variable (n : ℕ) [NeZero n] (i : ℕ)
     (x : continuousCohomology (i + 1) (ofDiscreteModule ℤ G (ULift.{u} ℤ)))
 
-/-- A preimage under the integral Bockstein exists exactly for classes annihilated by `n`. -/
+/-- A preimage under the integral Bockstein exists exactly for classes annihilated by {lean}`n`. -/
 @[simp]
 theorem exists_integralBockstein_eq_iff :
     (∃ y, integralBockstein G n i y = x) ↔ n • x = 0 := by
@@ -191,8 +195,8 @@ theorem exists_integralBockstein_eq_iff :
 
 end
 
-/-- The degree-one integral connecting map identifies `ℤ/n`-valued first cohomology with the
-`n`-torsion subgroup of integral second cohomology. -/
+/-- The degree-one integral connecting map identifies $`\mathbb{Z}/n`-valued first cohomology with
+the {lean}`n`-torsion subgroup of integral second cohomology. -/
 noncomputable def integralBocksteinH1Equiv (n : ℕ) [NeZero n] :
     continuousCohomology 1 (ofDiscreteModule ℤ G (ULift.{u} (ZMod n))) ≃+
       (nsmulAddMonoidHom n :
@@ -219,8 +223,8 @@ theorem integralBocksteinH1Equiv_symm_apply (n : ℕ) [NeZero n]
     integralBockstein G n 1 ((integralBocksteinH1Equiv G n).symm x) = x.val :=
   congrArg Subtype.val ((integralBocksteinH1Equiv G n).apply_symm_apply x)
 
-/-- The `p`-primary part of integral second cohomology consists exactly of classes of
-finite-order characters under the integral connecting maps for powers of `p`. -/
+/-- The {lean}`p`-primary part of integral second cohomology consists exactly of classes of
+finite-order characters under the integral connecting maps for powers of {lean}`p`. -/
 theorem mem_primaryComponent_iff_exists_integralBockstein (p : ℕ) [NeZero p]
     (x : continuousCohomology 2 (ofDiscreteModule ℤ G (ULift.{u} ℤ))) :
     x ∈ AddCommGroup.primaryComponent _ p ↔
@@ -234,9 +238,10 @@ theorem mem_primaryComponent_iff_exists_integralBockstein (p : ℕ) [NeZero p]
   · rintro ⟨k, y, rfl⟩
     exact ⟨k, (mem_range_integralBockstein_iff G (p ^ k) 1 _).1 ⟨y, rfl⟩⟩
 
-/-- **Vanishing of the `p`-primary part of integral cohomology.** Let `G` be a compact, locally
-compact group, all coefficients carrying the trivial action. If `Hⁱ⁺¹(G, ℤ/pᵐ)` vanishes and `pᵐ`
-kills `Hⁱ(G, ℤ/pᵏ)` for every `k`, then the `p`-primary component of `Hⁱ⁺¹(G, ℤ)` vanishes. -/
+/-- *Vanishing of the {lean}`p`-primary part of integral cohomology.* Let {lean}`G` be a compact,
+locally compact group, all coefficients carrying the trivial action. If
+$`H^{i+1}(G, \mathbb{Z}/p^m)` vanishes and $`p^m` kills $`H^i(G, \mathbb{Z}/p^k)` for every $`k`,
+then the {lean}`p`-primary component of $`H^{i+1}(G, \mathbb{Z})` vanishes. -/
 theorem primaryComponent_continuousCohomology_int_eq_bot [LocallyCompactSpace G] (p : ℕ) [NeZero p]
     (m i : ℕ)
     [Subsingleton (continuousCohomology (i + 1)
@@ -278,9 +283,9 @@ theorem integralBockstein_zero (n : ℕ) [NeZero n] : integralBockstein G n 0 = 
   intro x
   exact Subsingleton.elim _ _
 
-/-- Increasing the modulus from `n` to `m = n * k` by multiplication by `k` on cyclic coefficients
-preserves the integral connecting class. In particular, the character descriptions of the
-`p`-primary part are compatible as the exponent increases. -/
+/-- Increasing the modulus from {lean}`n` to $`m = n \cdot k` by multiplication by {lean}`k` on
+cyclic coefficients preserves the integral connecting class. In particular, the character
+descriptions of the $`p`-primary part are compatible as the exponent increases. -/
 theorem integralBockstein_mulCastHom (n k : ℕ) {m : ℕ} [NeZero n] [NeZero m] (h : n * k = m)
     (i : ℕ) :
     coeffMap (ofDiscreteModuleMap

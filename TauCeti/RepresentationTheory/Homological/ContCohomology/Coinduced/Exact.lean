@@ -8,14 +8,16 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.Discrete
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ShortExact
 
+set_option doc.verso true
+
 /-!
 # Exactness of discrete coinduction
 
-Coinduction from a closed subgroup of a profinite group takes a short exact sequence of
-discrete modules to a short exact sequence. This packages the injectivity, middle exactness,
-and surjectivity of `TauCeti.coindMap` in the coefficient format used by continuous cohomology.
-This is the exact coefficient sequence used in the coinduced proof of Shapiro's lemma
-(Ribes–Zalesskii, *Profinite Groups*, Theorem 6.10.5).
+Coinduction from a closed subgroup of a profinite group takes a short exact sequence of discrete
+modules to a short exact sequence. This packages the injectivity, middle exactness, and surjectivity
+of {name}`TauCeti.coindMap` in the coefficient format used by continuous cohomology. This is the
+exact coefficient sequence used in the coinduced proof of Shapiro's lemma (Ribes–Zalesskii,
+_Profinite Groups_, Theorem 6.10.5).
 -/
 
 public section

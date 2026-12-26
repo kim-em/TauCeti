@@ -17,121 +17,138 @@ import TauCeti.LinearAlgebra.Finsupp.LinearCombination
 import TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle
 import TauCeti.RingTheory.Ideal.ArtinRees
 
+set_option doc.verso true
+
 /-!
 # Ribet cocycles
 
-Let `G` be a group (a type with a multiplication suffices), `O` a commutative ring, `A` an
-`O`-algebra acting on an `O`-module `V`, and `ρ : G → A` a map; typically `ρ : G → M_d(O)` acts on
-`V = B^d` for an `O`-module `B`. Let `z : G → M` be a map to an `O`-module. A *scalar relation* of
-`z` is a finitely supported `θ : G →₀ O` with `∑_g θ_g • z(g) = 0`. For a set `T ⊆ G`, the
-**Ribet cocycles** `TauCeti.ribetCocycles O V z ρ T` are the `ρ`-cocycles `c : G → V`,
-`c (g * h) = c g + ρ g • c h`, that vanish on `T` and obey every scalar relation of `z`: whenever
-`∑_g θ_g • z(g) = 0`, also `∑_g θ_g • c(g) = 0`.
+Let $`G` be a group (a type with a multiplication suffices), $`O` a commutative ring, $`A` an
+$`O`-algebra acting on an $`O`-module $`V`, and $`\rho : G \to A` a map; typically
+$`\rho : G \to M_d(O)` acts on $`V = B^d` for an $`O`-module $`B`. Let $`z : G \to M` be a map to
+an $`O`-module. A _scalar relation_ of $`z` is a finitely supported $`\theta : G \to_0 O` with
+$`\sum_g \theta_g \cdot z(g) = 0`. For a set $`T \subseteq G`, the *Ribet cocycles*
+{forward}`TauCeti.ribetCocycles` of $`z`, $`\rho` and $`T` are the $`\rho`-cocycles
+$`c : G \to V`, $`c(g h) = c(g) + \rho(g) \cdot c(h)`, that vanish on $`T` and obey every scalar
+relation of $`z`: whenever $`\sum_g \theta_g \cdot z(g) = 0`, also $`\sum_g \theta_g \cdot c(g) = 0`.
 
-The case of interest is a finite family of representations `u_x : G → M_n(O)` and
-`z(g) = (u_x(g) - 1)_x` in `∏_x M_n(O)`: the Ribet cocycles are then the cocycles that obey every
-linear relation `∑_g θ_g (u_x(g) - 1) = 0` (for all `x`) among the `u_x(g) - 1`. A cocycle of the
-form `g ↦ f((u_x(g) - 1)_x)` for a linear map `f`, such as one read off from the entries of the
-`u_x(g)` in Ribet's method, obeys all of them. The cocycles vanishing on `T` and at `γ ∈ G` form
-`TauCeti.ribetCocycles O V z ρ (insert γ T)`.
+The case of interest is a finite family of representations $`u_x : G \to M_n(O)` and
+$`z(g) = (u_x(g) - 1)_x` in $`\prod_x M_n(O)`: the Ribet cocycles are then the cocycles that obey
+every linear relation $`\sum_g \theta_g (u_x(g) - 1) = 0` (for all $`x`) among the
+$`u_x(g) - 1`. A cocycle of the form $`g \mapsto f((u_x(g) - 1)_x)` for a linear map $`f`, such
+as one read off from the entries of the $`u_x(g)` in Ribet's method, obeys all of them. The
+cocycles vanishing on $`T` and at $`\gamma \in G` form {forward}`TauCeti.ribetCocycles` of
+$`z`, $`\rho` and $`\{\gamma\} \cup T`.
 
-No topology is involved, so the definition makes sense for any group. For a topological `G`, the
-locally constant Ribet cocycles form the Selmer module `TauCeti.cocycleSelmerModule` whose relations
-are the scalar relations of `z`, read in `A` through `algebraMap O A`.
+No topology is involved, so the definition makes sense for any group. For a topological $`G`, the
+locally constant Ribet cocycles form the Selmer module {name}`TauCeti.cocycleSelmerModule` whose
+relations are the scalar relations of $`z`, read in $`A` through {name}`algebraMap` $`O` $`A`.
 
-The main result is a converse up to a power of an ideal. Let `O` be noetherian, `z` a cocycle for
-`σ : G → End_O(M)` with values in a finite module `M`, and `I` an ideal killing `V`. Then a Ribet
-cocycle `c` is, up to `I ^ k M`, the graph of an equivariant map on a subrepresentation: there is a
-submodule `Y ⊆ M × V`, stable under `(σ(g), ρ(g))` for every `g`, on which the first projection is
-injective, with `(z(g) + w, c(g)) ∈ Y` for every `g` and every `w ∈ I ^ k M`. The submodule is
-spanned by the pairs `(z(g), c(g))` and by `I ^ k M × 0`; it is stable because both coordinates are
-cocycles. The first projection is injective on it by the Artin–Rees lemma for `I` and the span `N`
-of the `z(g)`: for `k` large, an element of `N ∩ I ^ k M` is a combination `∑_g θ_g • z(g)` with all
-`θ_g ∈ I`, so the corresponding combination of the `c(g)` lies in `I • V = 0`. In particular `c(g)`
-depends only on `z(g)` modulo `I ^ k M`.
+The main result is a converse up to a power of an ideal. Let $`O` be noetherian, $`z` a cocycle
+for $`\sigma : G \to \operatorname{End}_O(M)` with values in a finite module $`M`, and $`I` an
+ideal killing $`V`. Then a Ribet cocycle $`c` is, up to $`I^k M`, the graph of an equivariant map
+on a subrepresentation: there is a submodule $`Y \subseteq M \times V`, stable under
+$`(\sigma(g), \rho(g))` for every $`g`, on which the first projection is injective, with
+$`(z(g) + w, c(g)) \in Y` for every $`g` and every $`w \in I^k M`. The submodule is spanned by the
+pairs $`(z(g), c(g))` and by $`I^k M \times 0`; it is stable because both coordinates are
+cocycles. The first projection is injective on it by the Artin–Rees lemma for $`I` and the span
+$`N` of the $`z(g)`: for $`k` large, an element of $`N \cap I^k M` is a combination
+$`\sum_g \theta_g \cdot z(g)` with all $`\theta_g \in I`, so the corresponding combination of the
+$`c(g)` lies in $`I \cdot V = 0`. In particular $`c(g)` depends only on $`z(g)` modulo $`I^k M`.
 
-Ribet cocycles also arise from the rows of Ribet's method. Let `G` be a monoid, `R` an
-`O`-algebra, `𝔞` a left ideal of `R[G]`, and let the rows `z g ∈ R[G]^ι` be coordinates of the
-`g - 1` in the `gen i - 1` modulo `𝔞`. For an `O`-algebra map `f : R[G] → M_r(O)` and a solution
-`v ∈ (E^r)^ι` of the rows tied modulo `𝔞` through `f` (`TauCeti.blockSolutions` of
-`TauCeti.MonoidAlgebra.tiedRows`), the map `g ↦ ∑ i, f (z g i) • v i` is a Ribet cocycle for
-`g ↦ f(g)`: the cocycle rows and the rows of the relations in `𝔞` are tied. It takes the value
-`v i` at `gen i`, so the solution module is no longer than the module of Ribet cocycles.
+Ribet cocycles also arise from the rows of Ribet's method. Let $`G` be a monoid, $`R` an
+$`O`-algebra, $`\mathfrak{a}` a left ideal of $`R[G]`, and let the rows $`z_g \in R[G]^\iota` be
+coordinates of the $`g - 1` in the $`\operatorname{gen}_i - 1` modulo $`\mathfrak{a}`. For an
+$`O`-algebra map $`f : R[G] \to M_r(O)` and a solution $`v \in (E^r)^\iota` of the rows tied
+modulo $`\mathfrak{a}` through $`f` ({name}`TauCeti.blockSolutions` of
+{name}`TauCeti.MonoidAlgebra.tiedRows`), the map $`g \mapsto \sum_i f(z_{g,i}) \cdot v_i` is a
+Ribet cocycle for $`g \mapsto f(g)`: the cocycle rows and the rows of the relations in
+$`\mathfrak{a}` are tied. It takes the value $`v_i` at $`\operatorname{gen}_i`, so the solution
+module is no longer than the module of Ribet cocycles.
 
 ## Main definitions
 
-* `TauCeti.ribetCocycles O V z ρ T`: the `ρ`-cocycles `G → V` vanishing on `T` that obey every
-  scalar relation of `z`.
+* {forward}`TauCeti.ribetCocycles` of $`O`, $`V`, $`z`, $`\rho` and $`T`: the $`\rho`-cocycles
+  $`G \to V` vanishing on $`T` that obey every scalar relation of $`z`.
 
 ## Main results
 
-* `TauCeti.mem_ribetCocycles_iff`: the defining conditions.
-* `TauCeti.apply_eq_zero_of_mem_ribetCocycles_of_eq_zero`: a Ribet cocycle vanishes wherever
-  `z` does.
-* `TauCeti.ribetCocycles_anti`: fewer vanishing conditions give a larger module.
-* `TauCeti.comp_mem_ribetCocycles`, `TauCeti.comp_mem_ribetCocycles_iff`: a linear map of
-  coefficients preserves Ribet cocycles, and an injective one reflects them.
-* `TauCeti.ribetCocycles_comp_of_injective`: the Ribet cocycles relative to `z` depend only on the
-  scalar relations of `z`, which an injective linear map does not change.
-* `TauCeti.mem_cocycleSelmerModule_iff_isLocallyConstant_and_mem_ribetCocycles`: on a topological
-  group, the locally constant Ribet cocycles form a Selmer module of cocycles.
-* `TauCeti.functionModule_le_ribetCocycles`: a module of relations containing the cocycle rows,
-  the rows at the points of `T` and the rows `∑_g θ_g • z g` of the scalar relations of `w` has a
-  module of functions (`Submodule.functionModule`) made of Ribet cocycles.
-* `TauCeti.linearCombination_eq_zero_of_mem_smul_span`: a map obeying the scalar relations of `z`,
-  with values killed by `I`, kills every combination `θ` with `∑_g θ_g • z(g)` in `I` times the
-  span of the values of `z`.
-* `TauCeti.exists_mem_forall_smul_eq_zero_of_isTorsion'`: for `M` noetherian and `V` an
-  `S`-torsion module, a map obeying the scalar relations of `z` has all its values killed by one
-  `s ∈ S`.
-* `TauCeti.exists_forall_linearCombination_eq_zero_of_mem_pow_smul_top`: over a noetherian ring and
-  for `z` in a finite module, there is `k` such that every map `c` obeying the scalar relations of
-  `z`, with values killed by `I`, kills every combination `θ` with `∑_g θ_g • z(g) ∈ I ^ k M`.
-* `TauCeti.exists_forall_apply_eq_apply_of_sub_mem_pow_smul_top`: in particular `c(g) = c(h)`
-  whenever `z(g) - z(h) ∈ I ^ k M`.
-* `TauCeti.exists_forall_apply_eq_apply_of_isTorsion'`: the same for `V` killed elementwise by
-  powers of `p`, with `I ^ k M` replaced by `p ^ k M` for some `k`.
-* `TauCeti.exists_submodule_injOn_fst_of_mem_ribetCocycles`: for a cocycle `z` in a finite module
-  over a noetherian ring, a Ribet cocycle with values killed by `I` lies, up to `I ^ k M`, on a
-  stable submodule of `M × V` on which the first projection is injective.
-* `TauCeti.exists_submodule_injOn_fst_of_mem_ribetCocycles_matrix`: the same for a finite family of
-  matrix representations `u_x`, with `z(g) = (u_x(g) - 1)_x`, and a Ribet cocycle with values in
-  `(O / a)^d`.
-* `TauCeti.mem_ribetCocycles_of_mem_blockSolutions_tiedRows`: a solution of the tied rows
-  through `f` defines a Ribet cocycle for `g ↦ f(g)`.
-* `TauCeti.sum_smul_eq_of_mem_blockSolutions_tiedRows`: that cocycle takes the value `v i` at
-  `gen i`.
-* `TauCeti.length_blockSolutions_tiedRows_le_length_ribetCocycles`: the solution module of the
-  tied rows is no longer than the module of Ribet cocycles.
+* {forward}`TauCeti.mem_ribetCocycles_iff`: the defining conditions.
+* {forward}`TauCeti.apply_eq_zero_of_mem_ribetCocycles_of_eq_zero`: a Ribet cocycle vanishes
+  wherever $`z` does.
+* {forward}`TauCeti.ribetCocycles_anti`: fewer vanishing conditions give a larger module.
+* {forward}`TauCeti.comp_mem_ribetCocycles`, {forward}`TauCeti.comp_mem_ribetCocycles_iff`: a
+  linear map of coefficients preserves Ribet cocycles, and an injective one reflects them.
+* {forward}`TauCeti.ribetCocycles_comp_of_injective`: the Ribet cocycles relative to $`z` depend
+  only on the scalar relations of $`z`, which an injective linear map does not change.
+* {forward}`TauCeti.mem_cocycleSelmerModule_iff_isLocallyConstant_and_mem_ribetCocycles`
+  states that, on a topological group, the locally constant Ribet cocycles form a Selmer module of
+  cocycles.
+* {forward}`TauCeti.functionModule_le_ribetCocycles`: a module of relations containing the cocycle
+  rows, the rows at the points of $`T` and the rows $`\sum_g \theta_g \cdot z_g` of the scalar
+  relations of $`w` has a module of functions ({name}`Submodule.functionModule`) made of Ribet
+  cocycles.
+* {forward}`TauCeti.linearCombination_eq_zero_of_mem_smul_span`: a map obeying the scalar
+  relations of $`z`, with values killed by $`I`, kills every combination $`\theta` with
+  $`\sum_g \theta_g \cdot z(g)` in $`I` times the span of the values of $`z`.
+* {forward}`TauCeti.exists_mem_forall_smul_eq_zero_of_isTorsion'`: for $`M` noetherian and $`V`
+  an $`S`-torsion module, a map obeying the scalar relations of $`z` has all its values killed by
+  one $`s \in S`.
+* {forward}`TauCeti.exists_forall_linearCombination_eq_zero_of_mem_pow_smul_top`: over a
+  noetherian ring and for $`z` in a finite module, there is $`k` such that every map $`c` obeying
+  the scalar relations of $`z`, with values killed by $`I`, kills every combination $`\theta` with
+  $`\sum_g \theta_g \cdot z(g) \in I^k M`.
+* {forward}`TauCeti.exists_forall_apply_eq_apply_of_sub_mem_pow_smul_top`: in particular
+  $`c(g) = c(h)` whenever $`z(g) - z(h) \in I^k M`.
+* {forward}`TauCeti.exists_forall_apply_eq_apply_of_isTorsion'`: the same for $`V` killed
+  elementwise by powers of $`p`, with $`I^k M` replaced by $`p^k M` for some $`k`.
+* {forward}`TauCeti.exists_submodule_injOn_fst_of_mem_ribetCocycles`: for a cocycle $`z` in a
+  finite module over a noetherian ring, a Ribet cocycle with values killed by $`I` lies, up to
+  $`I^k M`, on a stable submodule of $`M \times V` on which the first projection is injective.
+* {forward}`TauCeti.exists_submodule_injOn_fst_of_mem_ribetCocycles_matrix`: the same for a finite
+  family of matrix representations $`u_x`, with $`z(g) = (u_x(g) - 1)_x`, and a Ribet cocycle with
+  values in $`(O / a)^d`.
+* {forward}`TauCeti.mem_ribetCocycles_of_mem_blockSolutions_tiedRows`: a solution of the tied rows
+  through $`f` defines a Ribet cocycle for $`g \mapsto f(g)`.
+* {forward}`TauCeti.sum_smul_eq_of_mem_blockSolutions_tiedRows`: that cocycle takes the value
+  $`v_i` at $`\operatorname{gen}_i`.
+* {forward}`TauCeti.length_blockSolutions_tiedRows_le_length_ribetCocycles`: the solution module
+  of the tied rows is no longer than the module of Ribet cocycles.
 
 ## References
 
-* K. A. Ribet, *A modular construction of unramified p-extensions of Q(μ_p)*, Invent. Math. 34
+* K. A. Ribet, _A modular construction of unramified p-extensions of Q(μ\_p)_, Invent. Math. 34
   (1976), 151–162: cocycles read off from a residually reducible representation.
-* J. Bellaïche and G. Chenevier, *Families of Galois representations and Selmer groups*,
+* J. Bellaïche and G. Chenevier, _Families of Galois representations and Selmer groups_,
   Astérisque 324 (2009), Chapter 1: Ribet's method for pseudocharacters and generalized matrix
   algebras.
-* M. F. Atiyah and I. G. Macdonald, *Introduction to Commutative Algebra*, Addison-Wesley, 1969,
+* M. F. Atiyah and I. G. Macdonald, _Introduction to Commutative Algebra_, Addison-Wesley, 1969,
   Chapter 10 (the Artin–Rees lemma).
 
 ## Provenance
 
-The definition follows `New.Selmer.ribetCocycles`, and the statement of
-`TauCeti.exists_submodule_injOn_fst_of_mem_ribetCocycles_matrix` and the route of its proof (the
-submodule spanned by the pairs `(z(g), c(g))` and the Artin–Rees lemma) follow
-`New.Selmer.ribetCocycles.exists_graph_subrepresentation` (file
-`src/New/Congruences/LocalLoss/Basic.lean`) in grh-lean (https://github.com/lsernau/grh-lean,
-Apache 2.0, Copyright 2026 Anthropic, PBC). Here the family of matrix representations is
-generalised to any cocycle with values in a finite module, the element `a` to an ideal killing the
-coefficients, and the group to a type with a multiplication.
+The definition follows [New.Selmer.ribetCocycles][grh-374], and the statement of
+{forward}`TauCeti.exists_submodule_injOn_fst_of_mem_ribetCocycles_matrix` and the route of its
+proof (the submodule spanned by the pairs $`(z(g), c(g))` and the Artin–Rees lemma) follow
+[New.Selmer.ribetCocycles.exists\_graph\_subrepresentation][grh-394] (file
+[src/New/Congruences/LocalLoss/Basic.lean][grh-basic]) in grh-lean
+([https://github.com/lsernau/grh-lean](https://github.com/lsernau/grh-lean), Apache 2.0,
+Copyright 2026 Anthropic, PBC). Here the family of matrix representations is generalised to any
+cocycle with values in a finite module, the element $`a` to an ideal killing the coefficients, and
+the group to a type with a multiplication.
 
 The cocycle of a solution of the tied rows, its values at the generators and the resulting length
-bound follow the proof of `New.Selmer.exists_block_rows` (file
-`src/New/Congruences/FirstOrder/FittingBlock.lean`) in grh-lean, at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, where the cocycle is `Ψ ∘ z` for the linear form `Ψ`
-defined by a solution. Here the rows are tied modulo any left ideal of `R[G]`, the vanishing set is
-any set of points whose rows agree through `f` with tied rows, and the bound is between the two
-lengths.
+bound follow the proof of [New.Selmer.exists\_block\_rows][grh-619] (file
+[src/New/Congruences/FirstOrder/FittingBlock.lean][grh-fitting]) in grh-lean, at commit
+72fead102f663d5c7a407964a13dc0cf9d977207, where the cocycle is $`\Psi \circ z` for the linear form
+$`\Psi` defined by a solution. Here the rows are tied modulo any left ideal of $`R[G]`, the
+vanishing set is any set of points whose rows agree through $`f` with tied rows, and the bound is
+between the two lengths.
+
+[grh-374]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/LocalLoss/Basic.lean#L374
+[grh-394]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/LocalLoss/Basic.lean#L394
+[grh-basic]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/LocalLoss/Basic.lean
+[grh-619]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/FittingBlock.lean#L619
+[grh-fitting]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/FittingBlock.lean
 -/
 
 public section
@@ -144,11 +161,12 @@ variable {G : Type*} [Mul G] (O : Type*) {A M : Type*} [CommSemiring O] [Semirin
   [Algebra O A] (V : Type*) [AddCommMonoid V] [Module A V] [Module O V] [IsScalarTower O A V]
   [AddCommMonoid M] [Module O M]
 
-/-- **Ribet cocycles** relative to a map `z : G → M`: the `O`-module of the maps `c : G → V` with
-`c (g * h) = c g + ρ g • c h` (`ρ`-cocycles) that vanish on `T` and obey every scalar relation of
-`z`, that is `∑_g θ_g • c(g) = 0` whenever `θ : G →₀ O` has `∑_g θ_g • z(g) = 0`. For a family of
-representations `u_x` and `z(g) = (u_x(g) - 1)_x`, these are the cocycles that obey every linear
-relation among the `u_x(g) - 1`. -/
+/-- *Ribet cocycles* relative to a map $`z : G \to M`: the {lean}`O`-module of the maps
+$`c : G \to V` with $`c(g \cdot h) = c(g) + \rho(g) \cdot c(h)` ({lean}`ρ`-cocycles) that vanish on
+{lean}`T` and obey every scalar relation of {lean}`z`, that is $`\sum_g \theta_g \cdot c(g) = 0`
+whenever $`\theta` in {lean}`G →₀ O` has $`\sum_g \theta_g \cdot z(g) = 0`. For a family of
+representations $`u_x` and $`z(g) = (u_x(g) - 1)_x`, these are the cocycles that obey every linear
+relation among the $`u_x(g) - 1`. -/
 def ribetCocycles (z : G → M) (ρ : G → A) (T : Set G) : Submodule O (G → V) where
   carrier := {c | (∀ g h, c (g * h) = c g + ρ g • c h) ∧ (∀ g ∈ T, c g = 0) ∧
     ∀ θ : G →₀ O, Finsupp.linearCombination O z θ = 0 → Finsupp.linearCombination O c θ = 0}
@@ -174,44 +192,45 @@ def ribetCocycles (z : G → M) (ρ : G → A) (T : Set G) : Submodule O (G → 
 
 variable {O V} {z : G → M} {ρ : G → A} {T : Set G} {c : G → V}
 
-/-- Membership in the Ribet cocycles: `c` is a `ρ`-cocycle vanishing on `T` and obeying every
-scalar relation of `z`. -/
+/-- Membership in the Ribet cocycles: {lean}`c` is a {lean}`ρ`-cocycle vanishing on {lean}`T` and
+obeying every scalar relation of {lean}`z`. -/
 @[simp]
 theorem mem_ribetCocycles_iff :
     c ∈ ribetCocycles O V z ρ T ↔ (∀ g h, c (g * h) = c g + ρ g • c h) ∧ (∀ g ∈ T, c g = 0) ∧
       ∀ θ : G →₀ O, Finsupp.linearCombination O z θ = 0 → Finsupp.linearCombination O c θ = 0 :=
   Iff.rfl
 
-/-- A Ribet cocycle is a `ρ`-cocycle. -/
+/-- A Ribet cocycle is a {lean}`ρ`-cocycle. -/
 theorem apply_mul_of_mem_ribetCocycles (hc : c ∈ ribetCocycles O V z ρ T) (g h : G) :
     c (g * h) = c g + ρ g • c h :=
   hc.1 g h
 
-/-- A Ribet cocycle vanishes on `T`. -/
+/-- A Ribet cocycle vanishes on {lean}`T`. -/
 theorem apply_eq_zero_of_mem_ribetCocycles (hc : c ∈ ribetCocycles O V z ρ T) {g : G}
     (hg : g ∈ T) : c g = 0 :=
   hc.2.1 g hg
 
-/-- A Ribet cocycle obeys every scalar relation of `z`. -/
+/-- A Ribet cocycle obeys every scalar relation of {lean}`z`. -/
 theorem linearCombination_eq_zero_of_mem_ribetCocycles (hc : c ∈ ribetCocycles O V z ρ T)
     {θ : G →₀ O} (hθ : Finsupp.linearCombination O z θ = 0) :
     Finsupp.linearCombination O c θ = 0 :=
   hc.2.2 θ hθ
 
-/-- A Ribet cocycle relative to `z` vanishes at every `g` with `z g = 0`. -/
+/-- A Ribet cocycle relative to {lean}`z` vanishes at every {lean}`g` with {lean}`z g = 0`. -/
 theorem apply_eq_zero_of_mem_ribetCocycles_of_eq_zero (hc : c ∈ ribetCocycles O V z ρ T)
     {g : G} (hg : z g = 0) : c g = 0 := by
   simpa using linearCombination_eq_zero_of_mem_ribetCocycles hc (θ := Finsupp.single g 1)
     (by simpa using hg)
 
-/-- **The Ribet cocycles are antitone in the vanishing set**: dropping vanishing conditions gives a
+/-- *The Ribet cocycles are antitone in the vanishing set*: dropping vanishing conditions gives a
 larger module. -/
 theorem ribetCocycles_anti {T' : Set G} (hT : T' ⊆ T) :
     ribetCocycles O V z ρ T ≤ ribetCocycles O V z ρ T' :=
   fun _ ⟨hcoc, hT₀, hrel⟩ ↦ ⟨hcoc, fun g hg ↦ hT₀ g (hT hg), hrel⟩
 
-/-- **Congruence for the Ribet cocycles**: equal maps `z` and actions `ρ`, `ρ'` (possibly through
-different algebras) that agree on every vector give the same module of Ribet cocycles. -/
+/-- *Congruence for the Ribet cocycles*: equal maps {lean}`z` and actions {lean}`ρ`, {lean}`ρ'`
+(possibly through different algebras) that agree on every vector give the same module of Ribet
+cocycles. -/
 theorem ribetCocycles_congr {A' : Type*} [Semiring A'] [Algebra O A'] [Module A' V]
     [IsScalarTower O A' V] {z' : G → M} {ρ' : G → A'} (hz : z = z')
     (hρ : ∀ g (v : V), ρ g • v = ρ' g • v) :
@@ -225,7 +244,7 @@ section Map
 variable {W : Type*} [AddCommMonoid W] [Module A W] [Module O W] [IsScalarTower O A W]
   {f : V →ₗ[A] W}
 
-/-- **Composition with an `A`-linear map of coefficients preserves Ribet cocycles.** -/
+/-- *Composition with an {lean}`A`-linear map of coefficients preserves Ribet cocycles.* -/
 theorem comp_mem_ribetCocycles (hc : c ∈ ribetCocycles O V z ρ T) :
     f ∘ c ∈ ribetCocycles O W z ρ T := by
   obtain ⟨hcoc, hT, hrel⟩ := hc
@@ -234,8 +253,8 @@ theorem comp_mem_ribetCocycles (hc : c ∈ ribetCocycles O V z ρ T) :
   rw [hrel θ hθ, map_zero] at h
   simpa using h.symm
 
-/-- **An injective map of coefficients preserves and reflects Ribet cocycles**: for `f`
-injective, `f ∘ c` is a Ribet cocycle exactly when `c` is. -/
+/-- *An injective map of coefficients preserves and reflects Ribet cocycles*: for {lean}`f`
+injective, $`f \circ c` is a Ribet cocycle exactly when {lean}`c` is. -/
 theorem comp_mem_ribetCocycles_iff (hf : Function.Injective f) :
     f ∘ c ∈ ribetCocycles O W z ρ T ↔ c ∈ ribetCocycles O V z ρ T := by
   refine ⟨fun ⟨hcoc, hT, hrel⟩ ↦ ⟨fun g h ↦ hf ?_, fun g hg ↦ hf ?_, fun θ hθ ↦ hf ?_⟩,
@@ -248,17 +267,18 @@ theorem comp_mem_ribetCocycles_iff (hf : Function.Injective f) :
 
 end Map
 
-/-- **Ribet cocycles depend only on the scalar relations of `z`**: composing `z` with an injective
-linear map does not change them. -/
+/-- *Ribet cocycles depend only on the scalar relations of {lean}`z`*: composing {lean}`z` with an
+injective linear map does not change them. -/
 theorem ribetCocycles_comp_of_injective {M' : Type*} [AddCommMonoid M'] [Module O M']
     {f : M →ₗ[O] M'} (hf : Function.Injective f) :
     ribetCocycles O V (f ∘ z) ρ T = ribetCocycles O V z ρ T := by
   ext c
   simp only [mem_ribetCocycles_iff, ← Finsupp.apply_linearCombination, map_eq_zero_iff f hf]
 
-/-- **Locally constant Ribet cocycles are a Selmer module.** On a topological `G`, the Selmer module
-of cocycles vanishing on `T` whose relations are the scalar relations of `z`, read in `A` through
-`algebraMap O A`, consists of the locally constant Ribet cocycles. -/
+/-- *Locally constant Ribet cocycles are a Selmer module.* On a topological {lean}`G`, the Selmer
+module of cocycles vanishing on {lean}`T` whose relations are the scalar relations of {lean}`z`,
+read in {lean}`A` through {lean}`algebraMap O A`, consists of the locally constant Ribet cocycles.
+-/
 theorem mem_cocycleSelmerModule_iff_isLocallyConstant_and_mem_ribetCocycles [TopologicalSpace G] :
     c ∈ cocycleSelmerModule O V ρ T (Finsupp.mapRange.linearMap (Algebra.linearMap O A) ''
         LinearMap.ker (Finsupp.linearCombination O z)) ↔
@@ -275,12 +295,13 @@ variable {G : Type*} [Mul G] {O R F E M : Type*} [CommRing O] [Semiring R] [AddC
   [Module O F] [Module R F] [SMul O R] [IsScalarTower O R F] [AddCommGroup E] [Module O E]
   [AddCommMonoid M] [Module O M]
 
-/-- **Modules of functions of cocycle relations consist of Ribet cocycles.** Let `N ⊆ F` be a
-module of relations along `Φ : E → F` and `z : G → E`, and let `χ : G → O` and `w : G → M`. If
-`N` contains the images under `Φ` of the cocycle rows `z (g h) - z g - χ g • z h`, of the `z t`
-for `t ∈ T`, and of every combination `∑_g θ_g • z g` with `∑_g θ_g • w g = 0`, then every member
-of the module of functions of `N` with values in `O ⧸ (p)` is a Ribet cocycle for `χ` relative to
-`w` that vanishes on `T`. -/
+/-- *Modules of functions of cocycle relations consist of Ribet cocycles.* Let $`N \subseteq F` be a
+module of relations along $`\Phi : E \to F` and $`z : G \to E`, and let $`\chi : G \to O` and
+$`w : G \to M`. If {lean}`N` contains the images under {lean}`Φ` of the cocycle rows
+{lean}`fun g h : G => z (g * h) - z g - χ g • z h`, of the $`z(t)` for $`t \in T`, and of every
+combination $`\sum_g \theta_g \cdot z g` with $`\sum_g \theta_g \cdot w g = 0`, then every member of
+the module of functions of {lean}`N` with values in $`O / (p)` is a Ribet cocycle for {lean}`χ`
+relative to {lean}`w` that vanishes on {lean}`T`. -/
 theorem functionModule_le_ribetCocycles {N : Submodule R F} {Φ : E →ₗ[O] F} {z : G → E}
     {χ : G → O} {w : G → M} {T : Set G}
     (h_cocycle : ∀ g h, Φ (z (g * h) - z g - χ g • z h) ∈ N) (h_T : ∀ t ∈ T, Φ (z t) ∈ N)
@@ -303,9 +324,10 @@ section SmulSpan
 variable {G O M V : Type*} [CommRing O] [AddCommGroup M] [Module O M] [AddCommGroup V]
   [Module O V]
 
-/-- **Combinations in `I • 𝔐` vanish for maps obeying the scalar relations.** If `c : G → V`
-obeys every scalar relation of `z : G → M` and `I` kills `V`, then `∑_g θ_g • c(g) = 0` whenever
-`∑_g θ_g • z(g)` lies in `I` times the span of the values of `z`. -/
+/-- *Combinations in $`I \cdot \mathfrak{M}` vanish for maps obeying the scalar relations.* If
+$`c : G \to V` obeys every scalar relation of $`z : G \to M` and {lean}`I` kills {lean}`V`, then
+$`\sum_g \theta_g \cdot c(g) = 0` whenever $`\sum_g \theta_g \cdot z(g)` lies in {lean}`I` times the
+span of the values of {lean}`z`. -/
 theorem linearCombination_eq_zero_of_mem_smul_span {z : G → M} {c : G → V} {I : Ideal O}
     (hV : Module.IsTorsionBySet O V I)
     (hrel : ∀ θ : G →₀ O, Finsupp.linearCombination O z θ = 0 →
@@ -330,9 +352,10 @@ section Bound
 variable {G O M V : Type*} [CommRing O] [AddCommGroup M] [Module O M] [AddCommGroup V]
   [Module O V] {z : G → M} {c : G → V}
 
-/-- **The values of a map obeying the scalar relations are killed by one scalar.** If `M` is a
-noetherian `O`-module, `V` is an `S`-torsion module for a submonoid `S` of `O`, and `c : G → V`
-obeys every scalar relation of `z : G → M`, then a single `s ∈ S` kills every value of `c`. -/
+/-- *The values of a map obeying the scalar relations are killed by one scalar.* If {lean}`M` is a
+noetherian {lean}`O`-module, {lean}`V` is an {lean}`S`-torsion module for a submonoid {lean}`S` of
+{lean}`O`, and $`c : G \to V` obeys every scalar relation of $`z : G \to M`, then a single
+$`s \in S` kills every value of {lean}`c`. -/
 theorem exists_mem_forall_smul_eq_zero_of_isTorsion' [IsNoetherian O M] {S : Submonoid O}
     (hV : Module.IsTorsion' V S)
     (hrel : ∀ θ : G →₀ O, Finsupp.linearCombination O z θ = 0 →
@@ -361,10 +384,11 @@ section ArtinRees
 variable {G : Type*} {O : Type*} [CommRing O] [IsNoetherianRing O] {M V : Type*}
   [AddCommGroup V] [Module O V] [AddCommGroup M] [Module O M] [Module.Finite O M]
 
-/-- **Combinations deep in the `I`-adic filtration vanish for maps obeying the scalar relations.**
-Over a noetherian ring, for `z` with values in a finite module `M` and an ideal `I` killing `V`,
-there is `k` such that every `c : G → V` obeying the scalar relations of `z` has
-`∑_g θ_g • c(g) = 0` whenever `∑_g θ_g • z(g) ∈ I ^ k M`. The same `k` serves every such `c`. -/
+/-- *Combinations deep in the {lean}`I`-adic filtration vanish for maps obeying the scalar
+relations.* Over a noetherian ring, for {lean}`z` with values in a finite module {lean}`M` and an
+ideal {lean}`I` killing {lean}`V`, there is $`k` such that every $`c : G \to V` obeying the scalar
+relations of {lean}`z` has $`\sum_g \theta_g \cdot c(g) = 0` whenever
+$`\sum_g \theta_g \cdot z(g) \in I^k M`. The same $`k` serves every such $`c`. -/
 theorem exists_forall_linearCombination_eq_zero_of_mem_pow_smul_top {z : G → M} {I : Ideal O}
     (hV : Module.IsTorsionBySet O V I) :
     ∃ k : ℕ, ∀ c : G → V,
@@ -383,10 +407,10 @@ theorem exists_forall_linearCombination_eq_zero_of_mem_pow_smul_top {z : G → M
   rw [← Finsupp.range_linearCombination, ← Submodule.map_top, ← Submodule.map_smul'']
   exact ⟨θ', by rwa [pow_one] at hθ', congrArg Subtype.val hθ'θ⟩
 
-/-- **A map obeying the scalar relations of `z` depends only on `z` modulo a power of the ideal.**
-Over a noetherian ring, for `z` with values in a finite module `M` and an ideal `I` killing `V`,
-there is `k` such that every `c : G → V` obeying the scalar relations of `z` has `c(g) = c(h)`
-whenever `z(g) - z(h) ∈ I ^ k M`. -/
+/-- *A map obeying the scalar relations of {lean}`z` depends only on {lean}`z` modulo a power of the
+ideal.* Over a noetherian ring, for {lean}`z` with values in a finite module {lean}`M` and an ideal
+{lean}`I` killing {lean}`V`, there is $`k` such that every $`c : G \to V` obeying the scalar
+relations of {lean}`z` has $`c(g) = c(h)` whenever $`z(g) - z(h) \in I^k M`. -/
 theorem exists_forall_apply_eq_apply_of_sub_mem_pow_smul_top {z : G → M} {I : Ideal O}
     (hV : Module.IsTorsionBySet O V I) :
     ∃ k : ℕ, ∀ c : G → V,
@@ -397,10 +421,11 @@ theorem exists_forall_apply_eq_apply_of_sub_mem_pow_smul_top {z : G → M} {I : 
   have := hk c hrel (Finsupp.single g 1 - Finsupp.single h 1) (by simpa using hgh)
   simpa [sub_eq_zero] using this
 
-/-- **A map obeying the scalar relations depends only on `z` modulo a power of `p`.** Over a
-noetherian ring, for `z` with values in a finite module `M`, `V` an `O`-module whose elements are
-each killed by some power of `p`, and `c : G → V` obeying every scalar relation of `z`, there is
-`k` with `c(g) = c(h)` whenever `z(g) - z(h) ∈ p ^ k M`. -/
+/-- *A map obeying the scalar relations depends only on {lean}`z` modulo a power of {lean}`p`.* Over
+a noetherian ring, for {lean}`z` with values in a finite module {lean}`M`, {lean}`V` an
+{lean}`O`-module whose elements are each killed by some power of {lean}`p`, and $`c : G \to V`
+obeying every scalar relation of {lean}`z`, there is $`k` with $`c(g) = c(h)` whenever
+$`z(g) - z(h) \in p^k M`. -/
 theorem exists_forall_apply_eq_apply_of_isTorsion' {z : G → M} {c : G → V} {p : O}
     (hV : Module.IsTorsion' V (Submonoid.powers p))
     (hrel : ∀ θ : G →₀ O, Finsupp.linearCombination O z θ = 0 →
@@ -427,13 +452,15 @@ variable {G : Type*} [Mul G] {O : Type*} [CommRing O] [IsNoetherianRing O] {A M 
   [Semiring A] [Algebra O A] [AddCommGroup V] [Module A V] [Module O V] [IsScalarTower O A V]
   [AddCommGroup M] [Module O M] [Module.Finite O M]
 
-/-- **Ribet cocycles are graphs up to a power of the ideal.** Let `O` be noetherian, `z : G → M` a
-cocycle for `σ : G → End_O(M)` with values in a finite `O`-module, and `c` a Ribet cocycle relative
-to `z` (for `ρ : G → A`) whose values are killed by an ideal `I`. Then there are `k` and a submodule
-`Y ⊆ M × V`, stable under `(m, v) ↦ (σ(g) m, ρ(g) • v)` for every `g`, on which the first
-projection is injective, with `(z(g) + w, c(g)) ∈ Y` for every `g` and every `w ∈ I ^ k M`. So, on
-the first projection of `Y`, which contains every `z(g) + w`, there is an `O`-linear map whose graph
-is `Y`; it intertwines `σ` and `ρ` and sends `z(g) + w` to `c(g)`. -/
+/-- *Ribet cocycles are graphs up to a power of the ideal.* Let {lean}`O` be noetherian,
+$`z : G \to M` a cocycle for $`\sigma : G \to \operatorname{End}_O(M)` with values in a finite
+{lean}`O`-module, and {lean}`c` a Ribet cocycle relative to {lean}`z` (for $`\rho : G \to A`) whose
+values are killed by an ideal {lean}`I`. Then there are $`k` and a submodule
+$`Y \subseteq M \times V`, stable under $`(m, v) \mapsto (\sigma(g) m, \rho(g) \cdot v)` for every
+$`g`, on which the first projection is injective, with $`(z(g) + w, c(g)) \in Y` for every $`g` and
+every $`w \in I^k M`. So, on the first projection of $`Y`, which contains every $`z(g) + w`, there
+is an {lean}`O`-linear map whose graph is $`Y`; it intertwines {lean}`σ` and {lean}`ρ` and sends
+$`z(g) + w` to $`c(g)`. -/
 theorem exists_submodule_injOn_fst_of_mem_ribetCocycles {σ : G → Module.End O M} {z : G → M}
     (hz : ∀ g h, z (g * h) = z g + σ g (z h)) {ρ : G → A} {T : Set G} {c : G → V}
     (hc : c ∈ ribetCocycles O V z ρ T) {I : Ideal O} (hV : Module.IsTorsionBySet O V I) :
@@ -493,13 +520,13 @@ open scoped Matrix.Module
 variable {G X O : Type*} [Mul G] [Finite X] [CommRing O] [IsNoetherianRing O] {n d : Type*}
   [Fintype n] [DecidableEq n] [Fintype d] [DecidableEq d]
 
-/-- **Ribet cocycles of a family of matrix representations are graphs up to `a ^ k`.** Let `O` be
-noetherian, `a ∈ O`, `X` finite, `u_x : G → M_n(O)` (`x ∈ X`) multiplicative maps, `ρ : G → M_d(O)`
-any map, and `c : G → (O / a)^d` a Ribet cocycle of `ρ` relative to the family `(u_x(g) - 1)_x`.
-Then there are `k` and a submodule `Y` of `(∏_x M_n(O)) × (O / a)^d`, stable under left
-multiplication by `(u_x(g))_x` on the first factor and by `ρ(g)` on the second, on which the first
-projection is injective, such that `((u_x(g) - 1)_x + a ^ k v, c(g)) ∈ Y` for every `g ∈ G` and
-every `v ∈ ∏_x M_n(O)`. -/
+/-- *Ribet cocycles of a family of matrix representations are graphs up to $`a^k`.* Let {lean}`O` be
+noetherian, $`a \in O`, {lean}`X` finite, $`u_x : G \to M_n(O)` ($`x \in X`) multiplicative maps,
+$`\rho : G \to M_d(O)` any map, and $`c : G \to (O / a)^d` a Ribet cocycle of {lean}`ρ` relative to
+the family $`(u_x(g) - 1)_x`. Then there are $`k` and a submodule $`Y` of
+$`(\prod_x M_n(O)) \times (O / a)^d`, stable under left multiplication by $`(u_x(g))_x` on the first
+factor and by $`\rho(g)` on the second, on which the first projection is injective, such that
+$`((u_x(g) - 1)_x + a^k v, c(g)) \in Y` for every $`g \in G` and every $`v \in \prod_x M_n(O)`. -/
 theorem exists_submodule_injOn_fst_of_mem_ribetCocycles_matrix {u : X → G → Matrix n n O}
     (hu : ∀ x g h, u x (g * h) = u x g * u x h) {ρ : G → Matrix d d O} {T : Set G} {a : O}
     {c : G → d → O ⧸ Ideal.span {a}}
@@ -536,7 +563,8 @@ variable {O R G ι r E M : Type*} [CommRing O] [Ring R] [Algebra O R] [Monoid G]
   [Module O M] {gen : ι → G} {𝔞 : Ideal R[G]} {z : G → ι → R[G]} (f : R[G] →ₐ[O] Matrix r r O)
   {v : ι → r → E}
 
-/-- Pairing rows with `v` through `f`, `s ↦ ∑ i, f (s i) • v i`, as an `O`-linear map. -/
+/-- Pairing rows with {lean}`v` through {lean}`f`, {lean}`fun s : ι → R[G] => ∑ i, f (s i) • v i`,
+as an {lean}`O`-linear map. -/
 private def pairing (v : ι → r → E) : (ι → R[G]) →ₗ[O] r → E where
   toFun s := ∑ i, f (s i) • v i
   map_add' s s' := by simp [add_smul, Finset.sum_add_distrib]
@@ -545,15 +573,16 @@ private def pairing (v : ι → r → E) : (ι → R[G]) →ₗ[O] r → E where
 private theorem pairing_apply (s : ι → R[G]) : pairing f v s = ∑ i, f (s i) • v i :=
   (rfl)
 
-/-- A solution of the tied rows pairs every tied row to `0`. -/
+/-- A solution of the tied rows pairs every tied row to $`0`. -/
 private theorem pairing_eq_zero (hv : v ∈ blockSolutions f (MonoidAlgebra.tiedRows gen 𝔞) E)
     {s : ι → R[G]} (hs : s ∈ MonoidAlgebra.tiedRows gen 𝔞) : pairing f v s = 0 := by
   rw [pairing_apply]
   exact (mem_blockSolutions_iff_sum_smul_eq_zero f _).mp hv s hs
 
-/-- **A solution of the tied rows takes its own values at the generators.** If the rows `z g` are
-coordinates of the `g - 1` in the `gen i - 1` modulo `𝔞` and `v` is a solution of the rows tied
-modulo `𝔞` through `f`, then `∑ j, f (z (gen i) j) • v j = v i`. -/
+/-- *A solution of the tied rows takes its own values at the generators.* If the rows $`z(g)` are
+coordinates of the $`g - 1` in the $`\operatorname{gen}(i) - 1` modulo {lean}`𝔞` and {lean}`v` is a
+solution of the rows tied modulo {lean}`𝔞` through {lean}`f`, then
+{lean}`∑ j, f (z (gen i) j) • v j = v i`. -/
 theorem sum_smul_eq_of_mem_blockSolutions_tiedRows
     (hz : ∀ g, ∑ i, z g i * (single (gen i) 1 - 1) - (single g 1 - 1) ∈ 𝔞)
     (hv : v ∈ blockSolutions f (MonoidAlgebra.tiedRows gen 𝔞) E) (i : ι) :
@@ -565,12 +594,13 @@ theorem sum_smul_eq_of_mem_blockSolutions_tiedRows
   rw [h, Finset.sum_eq_single i (fun j _ hj ↦ by simp [hj]) (by simp)]
   simp
 
-/-- **Solutions of tied rows are Ribet cocycles.** Let the rows `z g` be coordinates of the `g - 1`
-in the `gen i - 1` modulo a left ideal `𝔞` of `R[G]` which contains `∑_g θ_g • (g - 1)` for every
-scalar relation `∑_g θ_g • w g = 0` of `w`. Let `T` consist of points `t` such that some tied row
-has, through the `O`-algebra map `f : R[G] → M_r(O)`, the image of `z t`. Then for every solution
-`v` of the tied rows through `f`, the map `g ↦ ∑ i, f (z g i) • v i` is a Ribet cocycle for
-`g ↦ f(g)` relative to `w` that vanishes on `T`. -/
+/-- *Solutions of tied rows are Ribet cocycles.* Let the rows $`z(g)` be coordinates of the $`g - 1`
+in the $`\operatorname{gen}(i) - 1` modulo a left ideal {lean}`𝔞` of $`R[G]` which contains
+$`\sum_g \theta_g \cdot (g - 1)` for every scalar relation $`\sum_g \theta_g \cdot w g = 0` of
+{lean}`w`. Let {lean}`T` consist of points $`t` such that some tied row has, through the
+{lean}`O`-algebra map $`f : R[G] \to M_r(O)`, the image of $`z(t)`. Then for every solution
+{lean}`v` of the tied rows through {lean}`f`, the map {lean}`fun g => ∑ i, f (z g i) • v i` is a
+Ribet cocycle for $`g \mapsto f(g)` relative to {lean}`w` that vanishes on {lean}`T`. -/
 theorem mem_ribetCocycles_of_mem_blockSolutions_tiedRows
     (hz : ∀ g, ∑ i, z g i * (single (gen i) 1 - 1) - (single g 1 - 1) ∈ 𝔞)
     {w : G → M} (h_rel : ∀ θ : G →₀ O, Finsupp.linearCombination O w θ = 0 →
@@ -598,10 +628,10 @@ theorem mem_ribetCocycles_of_mem_blockSolutions_tiedRows
       Finsupp.support_mapRange (fun g _ ↦ hz g)
       (by rw [Finsupp.linearCombination_mapRange_algebraMap]; exact h_rel θ hθ))
 
-/-- **The solutions of the tied rows are no longer than the Ribet cocycles.** Under the hypotheses
-of `TauCeti.mem_ribetCocycles_of_mem_blockSolutions_tiedRows`, the solution module of the tied
-rows through `f` is no longer than the module of Ribet cocycles for `g ↦ f(g)` relative to `w`
-that vanish on `T`. -/
+/-- *The solutions of the tied rows are no longer than the Ribet cocycles.* Under the hypotheses of
+{name}`TauCeti.mem_ribetCocycles_of_mem_blockSolutions_tiedRows`, the solution module of the tied
+rows through {lean}`f` is no longer than the module of Ribet cocycles for $`g \mapsto f(g)` relative
+to {lean}`w` that vanish on {lean}`T`. -/
 theorem length_blockSolutions_tiedRows_le_length_ribetCocycles
     (hz : ∀ g, ∑ i, z g i * (single (gen i) 1 - 1) - (single g 1 - 1) ∈ 𝔞)
     {w : G → M} (h_rel : ∀ θ : G →₀ O, Finsupp.linearCombination O w θ = 0 →

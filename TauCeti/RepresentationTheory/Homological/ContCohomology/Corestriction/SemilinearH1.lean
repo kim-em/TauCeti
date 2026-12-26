@@ -9,23 +9,25 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestrict
 public import TauCeti.RepresentationTheory.GaloisDescent.Finite
 public import Mathlib.LinearAlgebra.TensorProduct.Lift
 
+set_option doc.verso true
+
 /-!
 # Finite Galois descent for continuous first cohomology
 
-Suppose a finite Galois group `Γ` acts on a field extension `L/k`, and an open normal
-subgroup `U` of `G` is the kernel of a surjective homomorphism to `Γ`. The index of `U`
-must be invertible in `k`. When the ambient group acts `k`-linearly and semilinearly over
-`L` through that quotient, and `U` acts `L`-linearly, restriction identifies the first
-cohomology over `U` with scalar extension of the first cohomology over `G`.
+Suppose a finite Galois group $`\Gamma` acts on a field extension $`L/k`, and an open normal
+subgroup $`U` of $`G` is the kernel of a surjective homomorphism to $`\Gamma`. The index of $`U`
+must be invertible in $`k`. When the ambient group acts $`k`-linearly and semilinearly over
+$`L` through that quotient, and $`U` acts $`L`-linearly, restriction identifies the first
+cohomology over $`U` with scalar extension of the first cohomology over $`G`.
 
 The construction uses restriction and corestriction, followed by ordinary finite Galois
 descent on the conjugation-invariant classes.
 
 ## References
 
-* O. Brinon and B. Conrad, *CMI Summer School Notes on p-adic Hodge Theory*, §14.3,
+* O. Brinon and B. Conrad, _CMI Summer School Notes on p-adic Hodge Theory_, §14.3,
   Proposition 14.3.3 and Theorem 14.3.4, pp. 253–254.
-* J. S. Milne, *Algebraic Groups* (2017), Appendix A.64 (Galois descent).
+* J. S. Milne, _Algebraic Groups_ (2017), Appendix A.64 (Galois descent).
 -/
 
 open TauCeti ContCohomology
@@ -53,10 +55,11 @@ variable {k L Γ : Type*} [Field k] [Field L] [Algebra k L]
 variable (hU : IsOpen (U : Set G)) (hindex : IsUnit (U.index : k))
   (hsemi : ∀ (g : G) (a : L) (m : M), g • (a • m) = (γ g • a) • (g • m))
 
-/-- For a finite Galois group acting on `L/k`, a surjection from `G` onto that group with open
-kernel `U` of index invertible in `k`, and coefficients on which `G` acts `k`-linearly and
-semilinearly over `L` and `U` acts `L`-linearly, restriction and scalar extension identify
-first cohomology over `U` with scalar extension of first cohomology over `G`. -/
+/-- For a finite Galois group acting on $`L/k`, a surjection from {lean}`G` onto that group with
+open kernel {lean}`U` of index invertible in {lean}`k`, and coefficients on which {lean}`G` acts
+{lean}`k`-linearly and semilinearly over {lean}`L` and {lean}`U` acts {lean}`L`-linearly,
+restriction and scalar extension identify first cohomology over {lean}`U` with scalar extension of
+first cohomology over {lean}`G`. -/
 noncomputable def _root_.Subgroup.h1FiniteGaloisDescentEquiv : L ⊗[k] H1 G M ≃ₗ[L] H1 U M := by
   letI : U.Normal := hker.symm ▸ (inferInstance : γ.ker.Normal)
   letI : U.FiniteIndex := hker.symm ▸ (inferInstance : γ.ker.FiniteIndex)

@@ -6,63 +6,82 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Scalar actions on the explicit `H¹` and `H²`
+# Scalar actions on the explicit $`H^1` and $`H^2`
 
-The explicit groups `H¹(G, M) = Z¹/B¹` and `H²(G, M) = Z²/B²` of
-`TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree` are defined for a bare
-topological abelian group `M` with a continuous action of `G`; no coefficient ring enters the
-definition. When `M` is moreover a module over a semiring `R`, the action of `G` commutes with
-that of `R` and each scalar acts continuously, the scalar `r` acts on `H¹(G, M)` and `H²(G, M)`
-through the coefficient map of the equivariant endomorphism `r • ·` of `M`, that is, by
-`r • [z] = [r • z]` on the class of a cocycle `z`. This file installs these actions as instances,
-so that the explicit groups, not a copy of them, carry the `R`-module structure.
+The explicit groups $`H^1(G, M) = Z^1/B^1` and $`H^2(G, M) = Z^2/B^2` of
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree` are defined for a bare
+topological abelian group $`M` with a continuous action of $`G`; no coefficient ring enters the
+definition. When $`M` is moreover a module over a semiring $`R`, the action of $`G` commutes with
+that of $`R` and each scalar acts continuously, the scalar $`r` acts on $`H^1(G, M)` and
+$`H^2(G, M)` through the coefficient map of the equivariant endomorphism $`r \cdot \cdot` of $`M`,
+that is, by $`r \cdot [z] = [r \cdot z]` on the class of a cocycle $`z`. This file installs these
+actions as instances, so that the explicit groups, not a copy of them, carry the $`R`-module
+structure.
 
 ## Main definitions
 
-* `TauCeti.ContCohomology.H1.smulRingHom` and `TauCeti.ContCohomology.H2.smulRingHom`: the
-  scalar `r` acting by the coefficient map `explicitMap1`/`explicitMap2` of `r • ·`, as a ring
-  homomorphism into the additive endomorphisms.
-* `TauCeti.ContCohomology.H1.instModule` and `TauCeti.ContCohomology.H2.instModule`: `H¹(G, M)`
-  and `H²(G, M)` are `R`-modules.
-* `Subgroup.explicitRes1Linear`: restriction in first cohomology is a linear map.
+* {forward}`TauCeti.ContCohomology.H1.smulRingHom` and
+  {forward}`TauCeti.ContCohomology.H2.smulRingHom`: the scalar $`r` acting by the coefficient map
+  {forward_lean (ns := TauCeti.ContCohomology.H2)}`explicitMap1` (in degree one) or
+  {forward_lean (ns := TauCeti.ContCohomology.H2)}`explicitMap2` (in degree two) of
+  $`r \cdot \cdot`, as a ring homomorphism into the additive endomorphisms.
+* {forward}`TauCeti.ContCohomology.H1.instModule` and
+  {forward}`TauCeti.ContCohomology.H2.instModule`: $`H^1(G, M)` and $`H^2(G, M)` are $`R`-modules.
+* {forward}`Subgroup.explicitRes1Linear`: restriction in first cohomology is a linear map.
 
 ## Main results
 
-* `TauCeti.ContCohomology.H1.smul_def` and `TauCeti.ContCohomology.H2.smul_def`: a scalar acts
-  as the coefficient map of `r • ·`.
-* `TauCeti.ContCohomology.H1.smul_mk` and `TauCeti.ContCohomology.H2.smul_mk`: a scalar acts on
-  the class of a cocycle as on the cocycle.
-* `TauCeti.ContCohomology.H1.isScalarTower`: first cohomology inherits a coefficient scalar tower.
-* `TauCeti.ContCohomology.smul_mem_Z1`, `smul_mem_B1`, `smul_mem_Z2`, `smul_mem_B2`: cocycles and
-  coboundaries are stable under the scalars. They are proved from the cocycle and coboundary
-  identities, so that, like `B1`, `Z1`, `Z2` and `B2` themselves, they need no multiplication on
-  `G` in degree `0` and only a multiplication in the higher degrees; the coefficient-map lemmas
-  `cochainsMap1_mem_Z1`, `cochainsMap1_mem_B1`, `cochainsMap2_mem_Z2` and `cochainsMap2_mem_B2`
-  would give them only for a monoid `G`.
+* {forward}`TauCeti.ContCohomology.H1.smul_def` and {forward}`TauCeti.ContCohomology.H2.smul_def`: a
+  scalar acts as the coefficient map of $`r \cdot \cdot`.
+* {forward}`TauCeti.ContCohomology.H1.smul_mk` and {forward}`TauCeti.ContCohomology.H2.smul_mk`: a
+  scalar acts on the class of a cocycle as on the cocycle.
+* {forward}`TauCeti.ContCohomology.H1.isScalarTower`: first cohomology inherits a coefficient scalar
+  tower.
+* {forward}`TauCeti.ContCohomology.smul_mem_Z1`,
+  {forward (full := TauCeti.ContCohomology.smul_mem_B1)}`smul_mem_B1`,
+  {forward (full := TauCeti.ContCohomology.smul_mem_Z2)}`smul_mem_Z2`,
+  {forward (full := TauCeti.ContCohomology.smul_mem_B2)}`smul_mem_B2`: cocycles and coboundaries are
+  stable under the scalars. They are proved from the cocycle and coboundary identities, so that,
+  like $`B_1`, $`Z_1`, $`Z_2` and $`B_2` themselves, they need no multiplication on $`G` in degree
+  $`0` and only a multiplication in the higher degrees; the coefficient-map lemmas
+  {name (full := TauCeti.ContCohomology.cochainsMap1_mem_Z1)}`cochainsMap1_mem_Z1`,
+  {name (full := TauCeti.ContCohomology.cochainsMap1_mem_B1)}`cochainsMap1_mem_B1`,
+  {name (full := TauCeti.ContCohomology.cochainsMap2_mem_Z2)}`cochainsMap2_mem_Z2` and
+  {name (full := TauCeti.ContCohomology.cochainsMap2_mem_B2)}`cochainsMap2_mem_B2` would give them
+  only for a monoid $`G`.
 
 ## Implementation notes
 
-The scalar `r` acts through the existing functoriality `explicitMap1`/`explicitMap2` of
-`TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality`, applied to the
-identity of `G` and the equivariant coefficient map `r • ·`, and the module structure is
-`Module.compHom` of the resulting ring homomorphism. The instances in the case `R = ZMod n` are
-found through `TauCeti.ZMod.smulCommClass'` and `TauCeti.ZMod.continuousConstSMul`.
+The scalar $`r` acts through the existing functoriality
+{forward_lean (ns := TauCeti.ContCohomology.H2)}`explicitMap1` and
+{forward_lean (ns := TauCeti.ContCohomology.H2)}`explicitMap2`
+of {module}`TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality`, applied
+to the identity of $`G` and the equivariant coefficient map $`r \cdot \cdot`, and the module
+structure is {name}`Module.compHom` of the resulting ring homomorphism. The instances in the case
+{forward_lean}`R = ZMod n` are found through
+{name (scope := "TauCeti.Algebra.Module.ZMod.SMulCommClass")}`TauCeti.ZMod.smulCommClass'` and
+{name (scope := "TauCeti.Topology.Algebra.ConstMulAction.ZMod")}`TauCeti.ZMod.continuousConstSMul`.
 
-At `R = ℤ` the instances differ from the `ℤ`-module structure `AddCommGroup.toIntModule` that
-every abelian group carries: the two agree only propositionally, by Mathlib's `int_smul_eq_zsmul`
-or `AddCommGroup.uniqueIntModule`. The instances therefore have low priority, so that
-`Module ℤ (H1 G M)` and `ℤ`-scalar multiplication keep resolving to the structure of the abelian
-group.
+At $`R = \mathbb{Z}` the instances differ from the $`\mathbb{Z}`-module structure
+{name}`AddCommGroup.toIntModule` that every abelian group carries: the two agree only
+propositionally, by Mathlib's {name}`int_smul_eq_zsmul` or {name}`AddCommGroup.uniqueIntModule`. The
+instances therefore have low priority, so that
+$`\operatorname{Module}(\mathbb{Z}, \operatorname{H1}(G, M))` and $`\mathbb{Z}`-scalar
+multiplication keep resolving to the structure of the abelian group.
 
 ## References
 
-The design, in which the cohomology is defined once for abelian groups and the `R`-module
-structure is supplied by instances where it exists, follows David Loeffler's advice in
-[#Riemann-Hypothesis > Library design discrepancies between RH/Mathlib/TauCeti](https://leanprover.zulipchat.com/#narrow/channel/658556-Riemann-Hypothesis/topic/Library.20design.20discrepancies.20between.20RH.2FMathlib.2FTauCeti/near/643780293).
+The design, in which the cohomology is defined once for abelian groups and the $`R`-module structure
+is supplied by instances where it exists, follows David Loeffler's advice in [#Riemann-Hypothesis >
+Library design discrepancies between
+RH/Mathlib/TauCeti](https://leanprover.zulipchat.com/#narrow/channel/658556-Riemann-Hypothesis/topic/Library.20design.20discrepancies.20between.20RH.2FMathlib.2FTauCeti/near/643780293).
 It builds on the explicit groups of the existing Tau Ceti file
-`TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree`.
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree`.
 -/
 
 public section
@@ -77,21 +96,21 @@ section Stability
 
 variable {R : Type w} {G : Type u} {M : Type v} [AddCommGroup M] [DistribSMul R M]
 
-/-- Pulling a `1`-cochain back along the identity of `G` and the coefficient map `r • ·` is
-multiplication by `r`. -/
+/-- Pulling a $`1`-cochain back along the identity of {lean}`G` and the coefficient map
+$`r \cdot \cdot` is multiplication by {lean}`r`. -/
 theorem cochainsMap1_smul [Monoid G] (r : R) (f : G → M) :
     cochainsMap1 (MonoidHom.id G) (DistribSMul.toAddMonoidHom M r) f = r • f :=
   funext fun g ↦ cochainsMap1_apply _ _ f g
 
-/-- Pulling a `2`-cochain back along the identity of `G` and the coefficient map `r • ·` is
-multiplication by `r`. -/
+/-- Pulling a $`2`-cochain back along the identity of {lean}`G` and the coefficient map
+$`r \cdot \cdot` is multiplication by {lean}`r`. -/
 theorem cochainsMap2_smul [Monoid G] (r : R) (f : G × G → M) :
     cochainsMap2 (MonoidHom.id G) (DistribSMul.toAddMonoidHom M r) f = r • f :=
   funext fun ⟨g, h⟩ ↦ cochainsMap2_apply _ _ f g h
 
 variable [DistribSMul G M] [SMulCommClass G R M]
 
-/-- The `1`-coboundaries are stable under the scalars. -/
+/-- The $`1`-coboundaries are stable under the scalars. -/
 theorem smul_mem_B1 (r : R) {f : G → M} (hf : f ∈ B1 G M) : r • f ∈ B1 G M := by
   obtain ⟨m, hm⟩ := mem_B1_iff.1 hf
   refine mem_B1_iff.2 ⟨r • m, fun g ↦ ?_⟩
@@ -100,19 +119,19 @@ theorem smul_mem_B1 (r : R) {f : G → M} (hf : f ∈ B1 G M) : r • f ∈ B1 G
 variable [Mul G] [TopologicalSpace G] [TopologicalSpace M] [IsTopologicalAddGroup M]
   [ContinuousConstSMul R M]
 
-/-- The continuous `1`-cocycles are stable under continuous scalars. -/
+/-- The continuous $`1`-cocycles are stable under continuous scalars. -/
 theorem smul_mem_Z1 (r : R) {f : G → M} (hf : f ∈ Z1 G M) : r • f ∈ Z1 G M := by
   obtain ⟨hc, hf⟩ := mem_Z1_iff.1 hf
   refine mem_Z1_iff.2 ⟨hc.const_smul r, fun g h ↦ ?_⟩
   simp only [Pi.smul_apply, hf g h, smul_add, smul_comm g r]
 
-/-- The continuous `2`-cocycles are stable under continuous scalars. -/
+/-- The continuous $`2`-cocycles are stable under continuous scalars. -/
 theorem smul_mem_Z2 (r : R) {f : G × G → M} (hf : f ∈ Z2 G M) : r • f ∈ Z2 G M := by
   obtain ⟨hc, hf⟩ := mem_Z2_iff.1 hf
   refine mem_Z2_iff.2 ⟨hc.const_smul r, fun g h j ↦ ?_⟩
   simp only [Pi.smul_apply, ← smul_add, hf g h j, smul_comm g r]
 
-/-- The `2`-coboundaries are stable under continuous scalars. -/
+/-- The $`2`-coboundaries are stable under continuous scalars. -/
 theorem smul_mem_B2 (r : R) {f : G × G → M} (hf : f ∈ B2 G M) : r • f ∈ B2 G M := by
   obtain ⟨c, hc, rfl⟩ := mem_B2_iff.1 hf
   refine mem_B2_iff.2 ⟨r • c, hc.const_smul r, funext fun ⟨g, h⟩ ↦ ?_⟩
@@ -129,9 +148,9 @@ variable {R : Type w} [Semiring R] {G : Type u} [Monoid G] [TopologicalSpace G]
   [DistribMulAction G M] [ContinuousSMul G M] [SMulCommClass G R M] [ContinuousConstSMul R M]
 
 variable (R G M) in
-/-- The action of the scalars on `H¹(G, M)`: the scalar `r` acts by the coefficient map
-`explicitMap1` of the equivariant map `r • ·`, as a ring homomorphism into the additive
-endomorphisms. -/
+/-- The action of the scalars on $`H^1(G, M)`: the scalar $`r` acts by the coefficient map
+{name}`explicitMap1` of the equivariant map $`r \cdot \cdot`, as a ring homomorphism into the
+additive endomorphisms. -/
 def H1.smulRingHom : R →+* AddMonoid.End (H1 G M) where
   toFun r := explicitMap1 G M G M (ContinuousMonoidHom.id G) (DistribSMul.toAddMonoidHom M r)
     (continuous_const_smul r) fun g m ↦ (smul_comm g r m).symm
@@ -159,18 +178,18 @@ def H1.smulRingHom : R →+* AddMonoid.End (H1 G M) where
         (add_smul r s)).trans (congrArg₂ (· + ·) (explicitCoeff1_eq_explicitMap1 G M (f r) (hf r))
           (explicitCoeff1_eq_explicitMap1 G M (f s) (hf s))))
 
-/-- **`H¹(G, M)` is an `R`-module** when `M` is one, with continuous scalars commuting with the
-action of `G`: `r` acts by the coefficient map of `r • ·`. -/
+/-- *$`H^1(G, M)` is an {lean}`R`-module* when {lean}`M` is one, with continuous scalars commuting
+with the action of {lean}`G`: $`r` acts by the coefficient map of $`r \cdot \cdot`. -/
 instance (priority := 100) H1.instModule : Module R (H1 G M) :=
   Module.compHom _ (H1.smulRingHom R G M)
 
-/-- A scalar acts on `H¹(G, M)` as the coefficient map of `r • ·`. -/
+/-- A scalar acts on $`H^1(G, M)` as the coefficient map of $`r \cdot \cdot`. -/
 theorem H1.smul_def (r : R) (x : H1 G M) :
     r • x = explicitMap1 G M G M (ContinuousMonoidHom.id G) (DistribSMul.toAddMonoidHom M r)
       (continuous_const_smul r) (fun g m ↦ (smul_comm g r m).symm) x :=
   (rfl)
 
-/-- A scalar acts on the class of a `1`-cocycle as on the cocycle. -/
+/-- A scalar acts on the class of a $`1`-cocycle as on the cocycle. -/
 @[simp]
 theorem H1.smul_mk (r : R) (z : Z1 G M) :
     r • (z : H1 G M) = ((⟨r • (z : G → M), smul_mem_Z1 r z.property⟩ : Z1 G M) : H1 G M) :=
@@ -181,9 +200,9 @@ theorem H1.smul_mk (r : R) (z : Z1 G M) :
 variable [ContinuousMul G]
 
 variable (R G M) in
-/-- The action of the scalars on `H²(G, M)`: the scalar `r` acts by the coefficient map
-`explicitMap2` of the equivariant map `r • ·`, as a ring homomorphism into the additive
-endomorphisms. -/
+/-- The action of the scalars on $`H^2(G, M)`: the scalar $`r` acts by the coefficient map
+{name}`explicitMap2` of the equivariant map $`r \cdot \cdot`, as a ring homomorphism into the
+additive endomorphisms. -/
 def H2.smulRingHom : R →+* AddMonoid.End (H2 G M) where
   toFun r := explicitMap2 G M G M (ContinuousMonoidHom.id G) (DistribSMul.toAddMonoidHom M r)
     (continuous_const_smul r) fun g m ↦ (smul_comm g r m).symm
@@ -212,18 +231,18 @@ def H2.smulRingHom : R →+* AddMonoid.End (H2 G M) where
         (cocyclesMap2_apply G M G M _ (DistribSMul.toAddMonoidHom M r) _ _ z g h).symm
         (cocyclesMap2_apply G M G M _ (DistribSMul.toAddMonoidHom M s) _ _ z g h).symm))
 
-/-- **`H²(G, M)` is an `R`-module** when `M` is one, with continuous scalars commuting with the
-action of `G`: `r` acts by the coefficient map of `r • ·`. -/
+/-- *$`H^2(G, M)` is an {lean}`R`-module* when {lean}`M` is one, with continuous scalars commuting
+with the action of {lean}`G`: $`r` acts by the coefficient map of $`r \cdot \cdot`. -/
 instance (priority := 100) H2.instModule : Module R (H2 G M) :=
   Module.compHom _ (H2.smulRingHom R G M)
 
-/-- A scalar acts on `H²(G, M)` as the coefficient map of `r • ·`. -/
+/-- A scalar acts on $`H^2(G, M)` as the coefficient map of $`r \cdot \cdot`. -/
 theorem H2.smul_def (r : R) (x : H2 G M) :
     r • x = explicitMap2 G M G M (ContinuousMonoidHom.id G) (DistribSMul.toAddMonoidHom M r)
       (continuous_const_smul r) (fun g m ↦ (smul_comm g r m).symm) x :=
   (rfl)
 
-/-- A scalar acts on the class of a `2`-cocycle as on the cocycle. -/
+/-- A scalar acts on the class of a $`2`-cocycle as on the cocycle. -/
 @[simp]
 theorem H2.smul_mk (r : R) (z : Z2 G M) :
     r • (z : H2 G M) = ((⟨r • (z : G × G → M), smul_mem_Z2 r z.property⟩ : Z2 G M) : H2 G M) :=

@@ -9,21 +9,24 @@ public import Mathlib.CategoryTheory.Limits.Types.Colimits
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.Inflation
 import Mathlib.CategoryTheory.Limits.Types.Filtered
 
+set_option doc.verso true
+
 /-!
 # The finite-quotient colimit of continuous nonabelian first cohomology
 
-The open normal subgroups of a group `G` with a topology, ordered by reverse inclusion,
-index a diagram whose stage at `N` is `H¹(G ⧸ N, Aᴺ)`. Its arrows refine the quotient
+The open normal subgroups of a group $`G` with a topology, ordered by reverse inclusion,
+index a diagram whose stage at $`N` is $`H^1(G / N, A^N)`. Its arrows refine the quotient
 and include the fixed coefficient subgroups. The legs of its inflation cocone land in
-`H¹(G, A)`.
+$`H^1(G, A)`.
 
-For a compact topological group `G` and discrete coefficients `A`, inflation makes the
+For a compact topological group $`G` and discrete coefficients $`A`, inflation makes the
 ambient class set the colimit. Every class is represented at a finite stage. Two such
 representatives of the same class agree after refining to the intersection, by injectivity of
 inflation from that stage.
 
-The finite-stage input is the nonabelian inflation theorem in Serre, *Galois Cohomology*,
-I.2.2. The colimit construction uses Mathlib's `Types.FilteredColimit.isColimitOf'`.
+The finite-stage input is the nonabelian inflation theorem in Serre, _Galois Cohomology_, I.2.2. The
+colimit construction uses Mathlib's
+{name (full := CategoryTheory.Limits.Types.FilteredColimit.isColimitOf')}`Types.FilteredColimit.isColimitOf'`.
 -/
 
 public section
@@ -55,7 +58,7 @@ theorem finiteQuotientDiagram_obj (U : (OpenNormalSubgroup G)ᵒᵖ) :
       NonabelianH1 (G ⧸ U.unop.toSubgroup) (FixedPoints.subgroup U.unop.toSubgroup A) :=
   rfl
 
-/-- The diagram arrow from `U` to `V` applies refinement along `V ≤ U`. -/
+/-- The diagram arrow from {lean}`U` to {lean}`V` applies refinement along $`V \le U`. -/
 @[simp]
 theorem finiteQuotientDiagram_map_apply {U V : (OpenNormalSubgroup G)ᵒᵖ} (f : U ⟶ V)
     (a : (finiteQuotientDiagram G A).obj U) :

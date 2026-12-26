@@ -8,14 +8,17 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Evens.Norm.Basic
 public import TauCeti.RepresentationTheory.Tensor.Induction.TrivialF2.Pairing
 import TauCeti.RepresentationTheory.Tensor.Induction.Cup.DiagonalClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicativity of the Evens norm
 
-For a compact open subgroup `U` of finite index `l`, the all-degree Evens norm preserves
-cup products with trivial `𝔽₂` coefficients:
-`N_U^G (x ⌣ y) = N_U^G x ⌣ N_U^G y`, with the degree transport
-`l m + l n = l (m + n)` explicit. This holds in every bidegree, including degree zero.
+For a compact open subgroup $`U` of finite index $`l`, the all-degree Evens norm preserves
+cup products with trivial $`\mathbb{F}_2` coefficients:
+$`N_U^G(x \smile y) = N_U^G(x) \smile N_U^G(y)`, with the degree transport
+$`l m + l n = l (m + n)` explicit. This holds in every bidegree, including degree zero.
 
 The cocycle formula follows from the factorwise cup on the tensor-induced resolution.
 The identification of tensor-induced trivial coefficients with trivial coefficients preserves
@@ -24,14 +27,14 @@ The statement is multiplicativity, not additivity: the norm is only a function o
 
 ## Main results
 
-* `OpenSubgroup.tensorNormCocycleClass_cupCochain`: the tensor norm preserves the cup of
+* {forward}`OpenSubgroup.tensorNormCocycleClass_cupCochain`: the tensor norm preserves the cup of
   homogeneous cocycles, for any transversal.
-* `OpenSubgroup.evensNorm_cup`: the Evens norm preserves the canonical cup product.
+* {forward}`OpenSubgroup.evensNorm_cup`: the Evens norm preserves the canonical cup product.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
-  Trans. Amer. Math. Soc. **108** (1963), §6, Proposition 1.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
+  Trans. Amer. Math. Soc. *108* (1963), §6, Proposition 1.
 -/
 
 public section
@@ -49,8 +52,8 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 open scoped TopRep.GradedResolution
 
 /-- The tensor norm of the cup of two homogeneous cocycles is the canonical cup of their tensor
-norms. The formula holds for every transversal, with the degree equality `l m + l n = l (m + n)`
-read through `degreeCast`. -/
+norms. The formula holds for every transversal, with the degree equality $`l m + l n = l (m + n)`
+read through {name}`TauCeti.ContinuousCohomology.degreeCast`. -/
 theorem tensorNormCocycleClass_cupCochain (t : U.toSubgroup.LeftTransversal) {m n : ℕ}
     (a : (TopRep.homogeneousCochains (trivialF2 U.toSubgroup)).X m)
     (ha : ((TopRep.homogeneousCochains (trivialF2 U.toSubgroup)).d m (m + 1)).hom a = 0)
@@ -102,8 +105,8 @@ theorem tensorNormCocycleClass_cupCochain (t : U.toSubgroup.LeftTransversal) {m 
   -- definitionally, so no transport lemma is needed. The cocycle witnesses are proof-irrelevant.
   rfl
 
-/-- **The Evens norm is multiplicative** in every bidegree with trivial `𝔽₂` coefficients.
-The cup of the norms has degree `l m + l n` and is transported to `l (m + n)`, the degree
+/-- *The Evens norm is multiplicative* in every bidegree with trivial $`\mathbb{F}_2` coefficients.
+The cup of the norms has degree $`l m + l n` and is transported to $`l(m + n)`, the degree
 of the norm of the cup. No additivity of the norm is asserted. -/
 @[simp]
 theorem evensNorm_cup {m n : ℕ}

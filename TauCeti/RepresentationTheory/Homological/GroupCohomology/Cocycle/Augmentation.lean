@@ -10,43 +10,49 @@ public import TauCeti.RepresentationTheory.Homological.Augmentation.Basic
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle
 import TauCeti.Algebra.MonoidAlgebra.Basis
 import TauCeti.RepresentationTheory.OfMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-cocycles as homomorphisms on the augmentation ideal
 
-Let `G` be a group, `k` a commutative ring and `A` a representation of `G` over `k`. A one-cocycle
-`c : G → A`, `c (g * h) = ρ g (c h) + c g`, defines the `k`-linear map `φ_c` on the augmentation
-ideal `I_G ⊆ k[G]` with `φ_c (∑_g θ_g [g]) = ∑_g θ_g • c g`, so that `φ_c ([g] - 1) = c g`. As
-`∑_g θ_g = 0` on `I_G`, the identity `c (h * g) = c h + ρ h (c g)` makes `φ_c` commute with the
-action of `G`: `φ_c ([h] ([g] - 1)) = c (h * g) - c h = ρ h (c g)`. Conversely a morphism
-`φ : I_G ⟶ A` of representations gives the cocycle `g ↦ φ ([g] - 1)`. The two constructions are
-inverse to each other, because every element of `I_G` with coefficients `θ_g` is
-`∑_g θ_g • ([g] - 1)` (`TauCeti.AugmentationIdeal.sum_smul_singleSub`). This identifies
-`Z¹(G, A)` with `Hom_{k[G]}(I_G, A)`.
+Let $`G` be a group, $`k` a commutative ring and $`A` a representation of $`G` over $`k`. A
+one-cocycle $`c : G \to A`, $`c(g \cdot h) = \rho(g, c(h)) + c(g)`, defines the $`k`-linear map
+$`\varphi_c` on the augmentation ideal $`I_G \subseteq k[G]` with
+$`\varphi_c (\sum_g \theta_g [g]) = \sum_g \theta_g \cdot c(g)`, so that
+$`\varphi_c ([g] - 1) = c g`. As $`\sum_g \theta_g = 0` on $`I_G`, the identity
+$`c(h \cdot g) = c(h) + \rho(h, c(g))` makes $`\varphi_c` commute with the action of $`G`:
+$`\varphi_c ([h] ([g] - 1)) = c(h \cdot g) - c(h) = \rho(h, c(g))`. Conversely a morphism
+$`\varphi : I_G \longrightarrow A` of representations gives the cocycle
+$`g \mapsto \varphi ([g] - 1)`. The two constructions are inverse to each other, because every
+element of $`I_G` with coefficients $`\theta_g` is $`\sum_g \theta_g \cdot ([g] - 1)`
+({name}`TauCeti.AugmentationIdeal.sum_smul_singleSub`). This identifies $`Z^1(G, A)` with
+$`\operatorname{Hom}_{k[G]}(I_G, A)`.
 
 ## Main definitions
 
-* `groupCohomology.cocycles₁LinearEquivAugmentationIdealHom`: the `k`-linear equivalence
-  `Z¹(G, A) ≃ₗ[k] (I_G ⟶ A)`, `c ↦ φ_c`.
+* {forward}`groupCohomology.cocycles₁LinearEquivAugmentationIdealHom`: the $`k`-linear equivalence
+  $`Z^1(G, A) \simeq_{k} (I_G \longrightarrow A)`, $`c \mapsto \varphi_c`.
 
 ## Main results
 
-* `groupCohomology.cocycles₁LinearEquivAugmentationIdealHom_hom_apply`: the formula
-  `φ_c (∑_g θ_g [g]) = ∑_g θ_g • c g`.
-* `groupCohomology.cocycles₁LinearEquivAugmentationIdealHom_hom_singleSub`:
-  `φ_c (a [g] - a [1]) = a • c g`.
-* `groupCohomology.cocycles₁LinearEquivAugmentationIdealHom_hom_ρ_singleSub`:
-  `φ_c ([h] ([g] - 1)) = c (h * g) - c h`.
-* `groupCohomology.cocycles₁LinearEquivAugmentationIdealHom_hom_linearCombination`:
-  `φ_c (∑_g θ_g ([g] - 1)) = ∑_g θ_g • c g`.
-* `groupCohomology.cocycles₁LinearEquivAugmentationIdealHom_hom_d₀₁ToCocycles₁`: the homomorphism
-  of the coboundary of `v` is `y ↦ y • v`.
-* `groupCohomology.cocycles₁LinearEquivAugmentationIdealHom_symm_apply`: the inverse sends `φ` to
-  `g ↦ φ ([g] - 1)`.
+* {forward}`groupCohomology.cocycles₁LinearEquivAugmentationIdealHom_hom_apply`: the formula
+  $`\varphi_c (\sum_g \theta_g [g]) = \sum_g \theta_g \cdot c(g)`.
+* {forward}`groupCohomology.cocycles₁LinearEquivAugmentationIdealHom_hom_singleSub`:
+  $`\varphi_c (a [g] - a [1]) = a \cdot c g`.
+* {forward}`groupCohomology.cocycles₁LinearEquivAugmentationIdealHom_hom_ρ_singleSub`:
+  $`\varphi_c ([h] ([g] - 1)) = c(h \cdot g) - c(h)`.
+* {forward}`groupCohomology.cocycles₁LinearEquivAugmentationIdealHom_hom_linearCombination`:
+  $`\varphi_c (\sum_g \theta_g ([g] - 1)) = \sum_g \theta_g \cdot c g`.
+* {forward}`groupCohomology.cocycles₁LinearEquivAugmentationIdealHom_hom_d₀₁ToCocycles₁`: the
+  homomorphism of the coboundary of $`v` is $`y \mapsto y \cdot v`.
+* {forward}`groupCohomology.cocycles₁LinearEquivAugmentationIdealHom_symm_apply`: the inverse sends
+  $`\varphi` to $`g \mapsto \varphi ([g] - 1)`.
 
-The augmentation ideal and its elements `[g] - 1` (`TauCeti.AugmentationIdeal.singleSub`) are
-those of `TauCeti.RepresentationTheory.Homological.Augmentation.Basic`; the cocycles are Mathlib's
-`groupCohomology.cocycles₁`.
+The augmentation ideal and its elements $`[g] - 1` ({name}`TauCeti.AugmentationIdeal.singleSub`) are
+those of {module}`TauCeti.RepresentationTheory.Homological.Augmentation.Basic`; the cocycles are
+Mathlib's {name}`groupCohomology.cocycles₁`.
 -/
 
 public section
@@ -59,7 +65,9 @@ namespace groupCohomology
 
 variable {k G : Type u} [CommRing k] [Group G] {A : Rep.{u} k G}
 
-/-- For a cocycle `f`, `∑_g θ_g • f (h * g) = ρ h (∑_g θ_g • f g) + (∑_g θ_g) • f h`. -/
+/-- For a cocycle {lean}`f`,
+$`\sum_g \theta_g \cdot f(h \cdot g) = \rho(h, \sum_g \theta_g \cdot f(g)) + (\sum_g \theta_g) \cdot f(h)`.
+-/
 private theorem basis_constr_single_mul (f : cocycles₁ A) (h : G) (x : MonoidAlgebra k G) :
     (MonoidAlgebra.basis G k).constr k (f : G → A) (MonoidAlgebra.single h 1 * x) =
       A.ρ h ((MonoidAlgebra.basis G k).constr k (f : G → A) x) +
@@ -74,7 +82,8 @@ private theorem basis_constr_single_mul (f : cocycles₁ A) (h : G) (x : MonoidA
       MonoidAlgebra.basis_constr_single, (mem_cocycles₁_iff (f : G → A)).1 f.property, map_smul,
       MonoidAlgebra.augmentation_single, smul_add]
 
-/-- On the augmentation ideal, `∑_g θ_g • f g` commutes with the action of `G`. -/
+/-- On the augmentation ideal, $`\sum_g \theta_g \cdot f g` commutes with the action of {lean}`G`.
+-/
 private theorem basis_constr_augmentationι_ρ (f : cocycles₁ A) (h : G)
     (y : augmentationIdeal k G) :
     (MonoidAlgebra.basis G k).constr k (f : G → A)
@@ -84,7 +93,8 @@ private theorem basis_constr_augmentationι_ρ (f : cocycles₁ A) (h : G)
     basis_constr_single_mul, ← augmentation_hom_apply, augmentationι_comp_augmentation_apply,
     zero_smul, add_zero]
 
-/-- The morphism `I_G ⟶ A` of a cocycle `f`, `∑_g θ_g [g] ↦ ∑_g θ_g • f g`. -/
+/-- The morphism $`I_G \longrightarrow A` of a cocycle {lean}`f`,
+$`\sum_g \theta_g [g] \mapsto \sum_g \theta_g \cdot f g`. -/
 private noncomputable def toAugmentationIdealHom (f : cocycles₁ A) : augmentationIdeal k G ⟶ A :=
   ConcreteCategory.ofHom (C := Rep k G) <|
     LinearMap.intertwiningMap_of_isIntertwiningMap _ _
@@ -104,11 +114,13 @@ private theorem toAugmentationIdealHom_hom_singleSub (f : cocycles₁ A) (a : k)
     smul_zero, sub_zero]
 
 variable (A) in
-/-- **One-cocycles are the homomorphisms on the augmentation ideal.** For a group `G`, a
-commutative ring `k` and a representation `A` of `G` over `k`, the one-cocycles `c : G → A` are in
-`k`-linear bijection with the morphisms of representations (the `k[G]`-linear maps) `I_G ⟶ A` from
-the augmentation ideal: `c` goes to the map `φ_c` with `φ_c (∑_g θ_g [g]) = ∑_g θ_g • c g`, so
-`φ_c ([g] - 1) = c g`, and `φ` goes back to the cocycle `g ↦ φ ([g] - 1)`. -/
+/-- *One-cocycles are the homomorphisms on the augmentation ideal.* For a group {lean}`G`, a
+commutative ring {lean}`k` and a representation {lean}`A` of {lean}`G` over {lean}`k`, the
+one-cocycles $`c : G \to A` are in {lean}`k`-linear bijection with the morphisms of representations
+(the $`k[G]`-linear maps) $`I_G \longrightarrow A` from the augmentation ideal: $`c` goes to the map
+$`\varphi_c` with $`\varphi_c (\sum_g \theta_g [g]) = \sum_g \theta_g \cdot c(g)`, so
+$`\varphi_c ([g] - 1) = c g`, and $`\varphi` goes back to the cocycle
+$`g \mapsto \varphi ([g] - 1)`. -/
 noncomputable def cocycles₁LinearEquivAugmentationIdealHom :
     cocycles₁ A ≃ₗ[k] (augmentationIdeal k G ⟶ A) where
   toFun := toAugmentationIdealHom
@@ -140,7 +152,8 @@ noncomputable def cocycles₁LinearEquivAugmentationIdealHom :
     conv_rhs => rw [← sum_smul_singleSub k G y]
     simp [map_finsuppSum]
 
-/-- The homomorphism `φ_c` of a one-cocycle `c` sends `∑_g θ_g [g] ∈ I_G` to `∑_g θ_g • c g`. -/
+/-- The homomorphism $`\varphi_c` of a one-cocycle $`c` sends $`\sum_g \theta_g [g] \in I_G` to
+$`\sum_g \theta_g \cdot c g`. -/
 theorem cocycles₁LinearEquivAugmentationIdealHom_hom_apply (f : cocycles₁ A)
     (y : augmentationIdeal k G) :
     (cocycles₁LinearEquivAugmentationIdealHom A f).hom y =
@@ -148,21 +161,22 @@ theorem cocycles₁LinearEquivAugmentationIdealHom_hom_apply (f : cocycles₁ A)
   (toAugmentationIdealHom_hom_apply f y).trans <| by
     rw [Module.Basis.constr_apply, MonoidAlgebra.basis_repr]
 
-/-- The homomorphism `φ_c` of a one-cocycle `c` sends `a [g] - a [1]` to `a • c g`. -/
+/-- The homomorphism $`\varphi_c` of a one-cocycle $`c` sends $`a [g] - a [1]` to $`a \cdot c g`. -/
 @[simp]
 theorem cocycles₁LinearEquivAugmentationIdealHom_hom_singleSub (f : cocycles₁ A) (a : k)
     (g : G) : (cocycles₁LinearEquivAugmentationIdealHom A f).hom (singleSub k G a g) = a • f g :=
   toAugmentationIdealHom_hom_singleSub f a g
 
-/-- The homomorphism `φ_c` of a one-cocycle `c` sends `[h] ([g] - 1)` to `c (h * g) - c h`, which is
-`ρ h (c g)` by the cocycle identity. -/
+/-- The homomorphism $`\varphi_c` of a one-cocycle $`c` sends $`[h] ([g] - 1)` to
+$`c(h \cdot g) - c(h)`, which is $`\rho(h, c(g))` by the cocycle identity. -/
 theorem cocycles₁LinearEquivAugmentationIdealHom_hom_ρ_singleSub (f : cocycles₁ A) (h g : G) :
     (cocycles₁LinearEquivAugmentationIdealHom A f).hom
         ((augmentationIdeal k G).ρ h (singleSub k G 1 g)) = f (h * g) - f h := by
   rw [ρ_singleSub, map_sub, cocycles₁LinearEquivAugmentationIdealHom_hom_singleSub,
     cocycles₁LinearEquivAugmentationIdealHom_hom_singleSub, one_smul, one_smul]
 
-/-- The homomorphism `φ_c` of a one-cocycle `c` sends `∑_g θ_g ([g] - 1)` to `∑_g θ_g • c g`. -/
+/-- The homomorphism $`\varphi_c` of a one-cocycle $`c` sends $`\sum_g \theta_g ([g] - 1)` to
+$`\sum_g \theta_g \cdot c g`. -/
 theorem cocycles₁LinearEquivAugmentationIdealHom_hom_linearCombination (f : cocycles₁ A)
     (θ : G →₀ k) :
     (cocycles₁LinearEquivAugmentationIdealHom A f).hom
@@ -174,7 +188,8 @@ theorem cocycles₁LinearEquivAugmentationIdealHom_hom_linearCombination (f : co
   rw [Function.comp_apply, Representation.IntertwiningMap.toLinearMap_apply,
     cocycles₁LinearEquivAugmentationIdealHom_hom_singleSub, one_smul]
 
-/-- The homomorphism of the coboundary `g ↦ ρ g v - v` sends `y ∈ I_G` to `y • v`. -/
+/-- The homomorphism of the coboundary $`g \mapsto \rho g v - v` sends $`y \in I_G` to $`y \cdot v`.
+-/
 theorem cocycles₁LinearEquivAugmentationIdealHom_hom_d₀₁ToCocycles₁ (v : A)
     (y : augmentationIdeal k G) :
     (cocycles₁LinearEquivAugmentationIdealHom A (d₀₁ToCocycles₁ A v)).hom y =
@@ -195,7 +210,8 @@ theorem cocycles₁LinearEquivAugmentationIdealHom_hom_d₀₁ToCocycles₁ (v :
       simp
   exact LinearMap.congr_fun h y
 
-/-- The cocycle of a homomorphism `φ : I_G ⟶ A` is `g ↦ φ ([g] - 1)`. -/
+/-- The cocycle of a homomorphism $`\varphi : I_G \longrightarrow A` is
+$`g \mapsto \varphi ([g] - 1)`. -/
 @[simp]
 theorem cocycles₁LinearEquivAugmentationIdealHom_symm_apply (φ : augmentationIdeal k G ⟶ A)
     (g : G) :

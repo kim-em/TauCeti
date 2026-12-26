@@ -10,47 +10,54 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Conjugatio
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Evens.Norm.Naturality
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
 public import TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of the Evens norm along a single double coset, and conjugation
 
-Let `U` be a compact open subgroup of finite index in a topological group `G`, with Evens norm
-`N_U^G : Hⁿ(U, 𝔽₂) → H^{[G : U] n}(G, 𝔽₂)`. The double-coset formula of Evens (1963), §6, expresses
-the pullback of `N_U^G x` along a continuous homomorphism `φ : H → G` as a cup product over the
-double cosets `φ(H) \ G / U`, with one Evens norm for each. This file proves the formula when there
-is only one double coset `φ(H) s U = G`: then
+Let $`U` be a compact open subgroup of finite index in a topological group $`G`, with Evens norm
+$`N_U^G : H^n(U, \mathbb{F}_2) \to H^{[G : U] n}(G, \mathbb{F}_2)`. The double-coset formula of
+Evens (1963), §6, expresses the pullback of $`N_U^G x` along a continuous homomorphism
+$`\varphi : H \to G` as a cup product over the double cosets $`\varphi(H) \backslash G / U`, with
+one Evens norm for each. This file proves the formula when there is only one double coset
+$`\varphi(H) s U = G`: then
 
 ```
 φ^* (N_U^G x) = N_{H_s}^H (ψ_s^* x)      in H^{[G : U] n}(H, 𝔽₂),
 ```
 
-where `ψ_s : H → G` is the conjugate `h ↦ s⁻¹ φ(h) s` of `φ`, and `H_s = ψ_s⁻¹(U)`, restricted
-along which `ψ_s` maps into `U` (`OpenSubgroup.trivialF2Map_evensNorm_of_surjective`). The
-condition `φ(H) s U = G` says that `H` acts transitively on `G ⧸ U` through `ψ_s`; then `ψ_s`
-induces a bijection `H ⧸ H_s ≃ G ⧸ U`
-(`TauCeti.QuotientGroup.congrComapOfSurjectiveMk`), so `[H : H_s] = [G : U]` and the
-naturality of the norm in the group (`OpenSubgroup.trivialF2Map_evensNorm`) applies to `ψ_s`.
-Pulling back along `φ` and along `ψ_s` agree on `H^*(G, 𝔽₂)`, because inner automorphisms act
-trivially on cohomology (`TauCeti.trivialF2Map_eq_of_conj`).
+where $`\psi_s : H \to G` is the conjugate $`h \mapsto s^{-1} \varphi(h) s` of $`\varphi`, and
+$`H_s = \psi_s^{-1}(U)`, restricted along which $`\psi_s` maps into $`U`
+({forward}`OpenSubgroup.trivialF2Map_evensNorm_of_surjective`). The condition $`\varphi(H) s U = G`
+says that $`H` acts transitively on $`G / U` through $`\psi_s`; then $`\psi_s` induces a bijection
+$`H / H_s \simeq G / U` ({name}`TauCeti.QuotientGroup.congrComapOfSurjectiveMk`), so
+$`[H : H_s] = [G : U]` and the naturality of the norm in the group
+({name}`OpenSubgroup.trivialF2Map_evensNorm`) applies to $`\psi_s`. Pulling back along $`\varphi`
+and along $`\psi_s` agree on $`H^*(G, \mathbb{F}_2)`, because inner automorphisms act trivially on
+cohomology ({name}`TauCeti.trivialF2Map_eq_of_conj`).
 
-For the inclusion `φ` of a subgroup `K` with `KsU = G`, where pulling back along `φ` is
-restriction (`TauCeti.trivialF2Map_subgroupSubtype`), this is the restriction formula
-`res_K (N_U^G x) = N_{K ∩ sUs⁻¹}^K (ψ_s^* x)`, with `ψ_s : K ∩ sUs⁻¹ → U`, `k ↦ s⁻¹ k s`. For the
-identity of `G` and `s = g`, it is the invariance of the norm under conjugation: for
-`V = gUg⁻¹`, the norm from `V` of the conjugate of `x` is the norm of `x`
-(`OpenSubgroup.evensNorm_trivialF2Map_conjHom`), the multiplicative counterpart of
-`TauCeti.ContinuousCohomology.conjMap_comp_corestriction` for corestriction.
+For the inclusion $`\varphi` of a subgroup $`K` with $`KsU = G`, where pulling back along $`\varphi`
+is restriction ({name}`TauCeti.trivialF2Map_subgroupSubtype`), this is the restriction formula
+$`\operatorname{res}_K (N_U^G x) = N_{K \cap sUs^{-1}}^K (\psi_s^* x)`, with
+$`\psi_s : K \cap sUs^{-1} \to U`, $`k \mapsto s^{-1} k s`. For the identity of $`G` and $`s = g`,
+it is the invariance of the norm under conjugation: for $`V = gUg^{-1}`, the norm from $`V` of the
+conjugate of $`x` is the norm of $`x` ({forward}`OpenSubgroup.evensNorm_trivialF2Map_conjHom`), the
+multiplicative counterpart of {name}`TauCeti.ContinuousCohomology.conjMap_comp_corestriction` for
+corestriction.
 
 ## Main results
 
-* `OpenSubgroup.trivialF2Map_evensNorm_of_surjective`: the double-coset formula for the Evens norm
-  along a continuous homomorphism, when there is a single double coset.
-* `OpenSubgroup.evensNorm_trivialF2Map_conjHom`: the Evens norm is invariant under conjugation.
+* {forward}`OpenSubgroup.trivialF2Map_evensNorm_of_surjective`: the double-coset formula for the
+  Evens norm along a continuous homomorphism, when there is a single double coset.
+* {forward}`OpenSubgroup.evensNorm_trivialF2Map_conjHom`: the Evens norm is invariant under
+  conjugation.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
-  Trans. Amer. Math. Soc. **108** (1963), Sections 2–6.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
+  Trans. Amer. Math. Soc. *108* (1963), Sections 2–6.
 -/
 
 public section
@@ -66,12 +73,13 @@ variable {G H : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   (U : OpenSubgroup G) [U.toSubgroup.FiniteIndex] [CompactSpace U.toSubgroup]
   [Fintype (G ⧸ U.toSubgroup)]
 
-/-- **The double-coset formula for the Evens norm with a single double coset.** Let
-`φ : H → G` be a continuous homomorphism, `s : G`, and `ψ h = s⁻¹ φ(h) s` the conjugate of `φ`.
-If `H` acts transitively on `G ⧸ U` through `ψ`, that is, `φ(H) s U = G`, then pulling back the
-norm `N_U^G x` along `φ` gives the norm from `ψ⁻¹(U)` of the pullback of `x` along `ψ`:
-`φ^* (N_U^G x) = N_{ψ⁻¹(U)}^H (ψ^* x)`, after transporting the degree `[H : ψ⁻¹(U)] n` to
-`[G : U] n`. -/
+/-- *The double-coset formula for the Evens norm with a single double coset.* Let
+$`\varphi : H \to G` be a continuous homomorphism, $`s : G`, and $`\psi h = s^{-1} \varphi(h) s` the
+conjugate of {lean}`φ`. If {lean}`H` acts transitively on $`G / U` through {lean}`ψ`, that is,
+$`\varphi(H) s U = G`, then pulling back the norm $`N_U^G x` along {lean}`φ` gives the norm from
+$`\psi^{-1}(U)` of the pullback of {lean}`x` along {lean}`ψ`:
+$`\varphi^* (N_U^G x) = N_{\psi^{-1}(U)}^H (\psi^* x)`, after transporting the degree
+$`[H : \psi^{-1}(U)] n` to $`[G : U] n`. -/
 theorem trivialF2Map_evensNorm_of_surjective (φ ψ : H →ₜ* G) (s : G)
     (hψ : ∀ h, ψ h = s⁻¹ * φ h * s)
     (hsurj : Function.Surjective fun h : H ↦ (ψ h : G ⧸ U.toSubgroup))
@@ -97,10 +105,11 @@ theorem trivialF2Map_evensNorm_of_surjective (φ ψ : H →ₜ* G) (s : G)
     (e := QuotientGroup.congrComapOfSurjectiveMk (ψ : H →* G) U.toSubgroup hsurj)
     (fun h ↦ QuotientGroup.congrComapOfSurjectiveMk_mk _ _ hsurj h) x
 
-/-- **The Evens norm is invariant under conjugation.** For `g : G` and the conjugate
-`V = gUg⁻¹` of `U`, the norm from `V` of the conjugate `(g)_* x` of `x ∈ Hⁿ(U, 𝔽₂)`, pulled back
-along `ContinuousCohomology.conjHom`, `v ↦ g⁻¹ v g`, is the norm of `x`:
-`N_V^G ((g)_* x) = N_U^G x`, after transporting the degree `[G : U] n` to `[G : V] n`. -/
+/-- *The Evens norm is invariant under conjugation.* For $`g : G` and the conjugate $`V = gUg^{-1}`
+of {lean}`U`, the norm from {lean}`V` of the conjugate $`(g)_* x` of $`x \in H^n(U, \mathbb{F}_2)`,
+pulled back along {name}`ContinuousCohomology.conjHom`, $`v \mapsto g^{-1} v g`, is the norm of
+{lean}`x`: $`N_V^G ((g)_* x) = N_U^G x`, after transporting the degree $`[G : U] n` to $`[G : V] n`.
+-/
 theorem evensNorm_trivialF2Map_conjHom (V : OpenSubgroup G) [V.toSubgroup.FiniteIndex]
     [CompactSpace V.toSubgroup] [Fintype (G ⧸ V.toSubgroup)] (g : G)
     (hVU : V.toSubgroup = U.toSubgroup.map (MulAut.conj g).toMonoidHom) {n : ℕ}

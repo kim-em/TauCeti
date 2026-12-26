@@ -8,23 +8,26 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Bockstein.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.Demushkin.CyclicTwo
 
+set_option doc.verso true
+
 /-!
 # The Bockstein of the cyclic order-two character
 
-The identity character of `ℤ/2` has Bockstein equal to the non-split extension class of `ℤ/4`.
-This computes a nonzero value of the mod-two connecting map, using the existing cup-square
-calculation and extension class. In particular, the Bockstein is not the zero operation.
+The identity character of $`\mathbb{Z}/2` has Bockstein equal to the non-split extension class of
+$`\mathbb{Z}/4`. This computes a nonzero value of the mod-two connecting map, using the existing
+cup-square calculation and extension class. In particular, the Bockstein is not the zero operation.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Springer (1997), Chapter I, §4.5.
+* J.-P. Serre, _Galois Cohomology_, Springer (1997), Chapter I, §4.5.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The Bockstein of the identity character of `ℤ/2` is the class of the extension `ℤ/4`. -/
+/-- The Bockstein of the identity character of $`\mathbb{Z}/2` is the class of the extension
+$`\mathbb{Z}/4`. -/
 @[simp]
 theorem bockstein1_cyclicTwoClass_eq_zmodFourExtensionClass :
     bockstein1 (Multiplicative (ZMod 2)) cyclicTwoClass = zmodFourExtensionClass := by

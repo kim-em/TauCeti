@@ -11,6 +11,8 @@ import TauCeti.RepresentationTheory.Homological.ContCohomology.TrivialGroup
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 import Mathlib.Algebra.DirectSum.Finsupp
 
+set_option doc.verso true
+
 /-!
 # The mod-two cohomology algebra of a group of order two
 
@@ -21,14 +23,14 @@ is the polynomial algebra on that degree-one character.
 The calculation uses the index-two restriction–corestriction exact sequence for the trivial
 subgroup. Positive cohomology of that subgroup vanishes, and degree-zero corestriction is
 multiplication by two. The resulting degreewise equivalences give the polynomial-algebra
-identification, with its generator and homogeneous monomials explicitly normalized.
-The forward equations involving `DirectSum.of` retain the caller's equality decision on degrees;
-the algebra equivalence itself is independent of that decision.
+identification, with its generator and homogeneous monomials explicitly normalized. The forward
+equations involving {name}`DirectSum.of` retain the caller's equality decision on degrees; the
+algebra equivalence itself is independent of that decision.
 
-The classical polynomial-ring calculation is A. Hatcher, *Algebraic Topology*,
-Theorem 3.19, p. 220, via the classifying space `ℝP∞ = BC₂`. The formal proof here instead
-uses the index-two coefficient sequence. The cup identities are from K. S. Brown,
-*Cohomology of Groups*, Chapter V, §3.
+The classical polynomial-ring calculation is A. Hatcher, _Algebraic Topology_, Theorem 3.19, p. 220,
+via the classifying space $`\mathbb{R}P^\infty = BC_2`. The formal proof here instead uses the
+index-two coefficient sequence. The cup identities are from K. S. Brown, _Cohomology of Groups_,
+Chapter V, §3.
 -/
 
 public section
@@ -128,7 +130,7 @@ theorem cyclicTwoCupLinearEquiv_apply (hG : Nat.card G = 2) (n : ℕ) (x : cohom
   (rfl)
 
 /-- The canonical generator in every degree, obtained by iterated cup product with the
-nontrivial character, identifies that degree with `ZMod 2`. -/
+nontrivial character, identifies that degree with {lean}`ZMod 2`. -/
 def cyclicTwoCohomLinearEquiv (hG : Nat.card G = 2) :
     (n : ℕ) → ZMod 2 ≃ₗ[ZMod 2] cohomF2 G n
   | 0 => (cohomF2ZeroLinearEquiv G).symm
@@ -201,7 +203,7 @@ private theorem cyclicTwoPolynomialLinearEquiv_eq_aeval (hG : Nat.card G = 2)
       ← map_smul, smul_eq_mul, mul_one]
 
 /-- The canonical graded mod-two cohomology algebra of an order-two discrete group is a
-polynomial algebra, with `X` sent to its nontrivial character in degree one. -/
+polynomial algebra, with {name}`X` sent to its nontrivial character in degree one. -/
 def cyclicTwoCohomPolynomialEquiv (hG : Nat.card G = 2) :
     (ZMod 2)[X] ≃ₐ[ZMod 2] gradedCohomF2 G :=
   AlgEquiv.ofBijective

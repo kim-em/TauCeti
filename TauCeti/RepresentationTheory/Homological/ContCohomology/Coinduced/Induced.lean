@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.FiniteIndex
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.Functor
 
+set_option doc.verso true
+
 /-!
 # Smooth discrete induction from an open subgroup
 
@@ -16,14 +18,15 @@ continuous action on its discrete carrier. The finite-index comparison identifie
 algebraic coinduction, and hence with locally constant topological coinduction. In particular,
 this comparison allows continuous Shapiro's lemma to be stated on genuine induced coefficients.
 
-The underlying carrier is Mathlib's `Representation.IndV`, and the representation is exactly
-`Representation.ind`. The construction transports continuity through
-`Representation.indCoindEquiv`, which packages Amelia Livingston's comparison maps
-`Rep.indToCoind` and `Rep.coindToInd` from `Mathlib.RepresentationTheory.FiniteIndex`; it does
-not introduce another algebraic induction model. The coefficient universe contains both the group
-and ring universes, as required by the categorical comparisons `Rep.indCoindIso` and
-`Rep.indCoindNatIso` used in the later lemmas. The group and ring universes remain independent,
-while the coefficient carrier may lie in any larger universe.
+The underlying carrier is Mathlib's {name}`Representation.IndV`, and the representation is exactly
+{name}`Representation.ind`. The construction transports continuity through
+{name}`Representation.indCoindEquiv`, which packages Amelia Livingston's comparison maps
+{name}`Rep.indToCoind` and {name}`Rep.coindToInd` from
+{module}`Mathlib.RepresentationTheory.FiniteIndex`; it does not introduce another algebraic
+induction model. The coefficient universe contains both the group and ring universes, as required by
+the categorical comparisons {name}`Rep.indCoindIso` and {name}`Rep.indCoindNatIso` used in the later
+lemmas. The group and ring universes remain independent, while the coefficient carrier may lie in
+any larger universe.
 -/
 
 public section
@@ -140,7 +143,7 @@ theorem algebraicIndCoindIso_inv_apply
     (Rep.of (Representation.ofDistribMulAction R U.toSubgroup A.obj.V))) f).symm
 
 /-- On a tensor generator, the comparison is the equivariant function supported on its
-right coset, with value `a` at `g`. -/
+right coset, with value {lean}`a` at {lean}`g`. -/
 -- Use this auxiliary-function formula for explicit rewriting: `simp` already rewrites the
 -- comparison through `algebraicIndCoindIso_hom_apply`, and the formula exposes decidability.
 theorem algebraicIndCoindIso_hom_mk_apply (g h : G) (a : A.obj.V) :
@@ -196,8 +199,9 @@ theorem topologicalIndCoindIso_hom_mk_apply (g h : G) (a : A.obj.V) :
         (Representation.ofDistribMulAction R U.toSubgroup A.obj.V) g a)) h).trans
           (algebraicIndCoindIso_hom_mk_apply.{u, v, w} R G U A g h a)
 
-/-- The tensor generator at `g` maps to a locally constant function taking value `a` at `g`.
-This computation avoids exposing the decidability instance in Mathlib's auxiliary function. -/
+/-- The tensor generator at {lean}`g` maps to a locally constant function taking value {lean}`a` at
+{lean}`g`. This computation avoids exposing the decidability instance in Mathlib's auxiliary
+function. -/
 @[simp]
 theorem topologicalIndCoindIso_hom_mk_self (g : G) (a : A.obj.V) :
     -- Normalize the generator and name the locally constant carrier, as above.
@@ -211,7 +215,7 @@ theorem topologicalIndCoindIso_hom_mk_self (g : G) (a : A.obj.V) :
       (Representation.ofDistribMulAction R U.toSubgroup A.obj.V)) g a)
 
 /-- The induced-coefficient Shapiro counit is finite-index comparison followed by evaluation
-at `1`, after restriction to the subgroup. -/
+at $`1`, after restriction to the subgroup. -/
 noncomputable def algebraicIndCounit :
     TopRep.res U.toSubgroup.subtype (algebraicIndAsSmooth.{u, v, w} R G U A).obj ⟶ A.obj :=
   (TopRep.resFunctor U.toSubgroup.subtype).map (algebraicIndCoindIso.{u, v, w} R G U A).hom.hom ≫
@@ -225,7 +229,7 @@ theorem algebraicIndCounit_def :
         (algebraicIndCoindIso.{u, v, w} R G U A).hom.hom ≫
         TopRep.ofHom (algebraicCoindCounit R G U A) := (rfl)
 
-/-- The induced counit evaluates the finite-index comparison at `1`. -/
+/-- The induced counit evaluates the finite-index comparison at $`1`. -/
 @[simp]
 theorem algebraicIndCounit_apply
     (x : Representation.IndV U.toSubgroup.subtype
@@ -239,8 +243,8 @@ theorem algebraicIndCounit_apply
   exact (algebraicCoindCounit_apply R G U A _).trans
     (congrArg (fun f ↦ f.val 1) (algebraicIndCoindIso_hom_apply.{u, v, w} R G U A x))
 
-/-- Evaluation of the induced counit on the generator `⟦1 ⊗ a⟧` returns `a`. This fixes the
-normalization of induced Shapiro even when the coefficient action is nontrivial. -/
+/-- Evaluation of the induced counit on the generator $`[\![ 1 \otimes a ]\!]` returns {lean}`a`.
+This fixes the normalization of induced Shapiro even when the coefficient action is nontrivial. -/
 -- Use this generator equation for explicit rewriting: `simp` already rewrites the counit
 -- through `algebraicIndCounit_apply`, so this equation is not in simp normal form.
 theorem algebraicIndCounit_mk_one (a : A.obj.V) :
@@ -268,7 +272,7 @@ private def coefficientMap (f : A ⟶ B) :
       isIntertwining' := fun g ↦ LinearMap.ext fun x ↦ f.hom.hom.isIntertwining g x }
 
 /-- The morphism on smooth discrete induced representations induced by a coefficient
-morphism, on the same underlying module as Mathlib's `Rep.indMap`. -/
+morphism, on the same underlying module as Mathlib's {name}`Rep.indMap`. -/
 noncomputable def algebraicIndMap (f : A ⟶ B) :
     algebraicIndAsSmooth.{u, v, w} R G U A ⟶ algebraicIndAsSmooth.{u, v, w} R G U B := by
   letI := (algebraicIndDiscreteRep.{u, v, w} R G U A).topologicalSpace
@@ -294,7 +298,8 @@ noncomputable def algebraicIndMap (f : A ⟶ B) :
         exact Rep.hom_comm_apply (Rep.indMap U.toSubgroup.subtype
           (coefficientMap.{u, v, w} R G U f)) g x })
 
-/-- The induced coefficient morphism sends `⟦g ⊗ a⟧` to `⟦g ⊗ f(a)⟧`. -/
+/-- The induced coefficient morphism sends $`[\![ g \otimes a ]\!]` to $`[\![ g \otimes f(a) ]\!]`.
+-/
 @[simp]
 theorem algebraicIndMap_mk (f : A ⟶ B) (g : G) (a : A.obj.V) :
     (dsimp% only [Representation.IndV.mk, LinearMap.coe_comp,

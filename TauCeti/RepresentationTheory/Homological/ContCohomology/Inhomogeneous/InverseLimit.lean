@@ -8,34 +8,37 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Inhomogeneous.Map
 public import TauCeti.RepresentationTheory.Continuous.TopRep.Limits
 public import Mathlib.Algebra.Homology.HomologicalComplexLimits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous inhomogeneous cochains into a limit
 
-Let `F : J ⥤ TopRep k G` be a diagram of topological representations of a topological group `G`
-whose action maps `G × F j → F j` are jointly continuous, for instance a tower `T = lim Tₙ` of
-topological `G`-modules. A limit of `F` carries the topology induced by its projections, so its
-action map is jointly continuous as well (`TopRep.continuous_ρ_of_isLimit`). Postcomposition with
-the transition maps makes the complexes `C(G•, F j)` of continuous inhomogeneous cochains into a
-diagram of cochain complexes (`TopRep.continuousInhomogeneousCochainsDiagram`), and
-postcomposition with the projections of a limit cone gives a cone over it
-(`TopRep.continuousInhomogeneousCochainsCone`).
+Let $`F : J \to \operatorname{TopRep}(k, G)` be a diagram of topological representations of a
+topological group $`G` whose action maps $`G \times F j \to F j` are jointly continuous, for
+instance a tower $`T = \lim T_n` of topological $`G`-modules. A limit of $`F` carries the topology
+induced by its projections, so its action map is jointly continuous as well
+({name}`TopRep.continuous_ρ_of_isLimit`). Postcomposition with the transition maps makes the
+complexes $`C(G\cdot, F j)` of continuous inhomogeneous cochains into a diagram of cochain complexes
+({forward}`TopRep.continuousInhomogeneousCochainsDiagram`), and postcomposition with the projections
+of a limit cone gives a cone over it ({forward}`TopRep.continuousInhomogeneousCochainsCone`).
 
-The main result, `TopRep.isLimitContinuousInhomogeneousCochainsCone`, says that this cone is a
-limit cone of cochain complexes: `Cⁿ(G, lim F) = lim Cⁿ(G, F j)` compatibly with the
-differentials. In degree `n` this is the statement that a continuous map `Gⁿ → lim F` is the same
-as a compatible family of continuous maps `Gⁿ → F j`, because the limit carries the topology
-induced by its projections. No compactness of `G` and no discreteness of the coefficients is
-needed.
+The main result, {forward}`TopRep.isLimitContinuousInhomogeneousCochainsCone`, says that this cone
+is a limit cone of cochain complexes: $`C^n(G, \lim F) = \lim C^n(G, F j)` compatibly with the
+differentials. In degree $`n` this is the statement that a continuous map $`G^n \to \lim F` is the
+same as a compatible family of continuous maps $`G^n \to F j`, because the limit carries the
+topology induced by its projections. No compactness of $`G` and no discreteness of the coefficients
+is needed.
 
 For a tower of finite discrete modules with surjective transitions, the tower of cochain modules
 has surjective transitions as well, by
-`TopRep.continuousInhomogeneousCochainsMap_f_surjective_of_discrete` in
-`TauCeti/RepresentationTheory/Homological/ContCohomology/Inhomogeneous/Map.lean`.
+{name}`TopRep.continuousInhomogeneousCochainsMap_f_surjective_of_discrete` in
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.Inhomogeneous.Map`.
 
 ## References
 
-* K. Rubin, *Euler Systems*, Appendix B, §2, Definition 2.1 and Remark 2.2.
+* K. Rubin, _Euler Systems_, Appendix B, §2, Definition 2.1 and Remark 2.2.
 -/
 
 public section
@@ -56,10 +59,10 @@ variable [TopologicalSpace G] [IsTopologicalGroup G]
 /-! ### The diagram and the cone of cochain complexes -/
 
 variable (F) in
-/-- The diagram of complexes of continuous inhomogeneous cochains `C(G•, F j)` of a diagram of
+/-- The diagram of complexes of continuous inhomogeneous cochains $`C(G\cdot, F j)` of a diagram of
 topological representations with jointly continuous action maps, with transition maps given by
-postcomposition. The body is exposed so that the object at `j` is, definitionally, the complex
-`TopRep.continuousInhomogeneousCochains (F.obj j)`. -/
+postcomposition. The body is exposed so that the object at $`j` is, definitionally, the complex
+{lean}`fun j ↦ TopRep.continuousInhomogeneousCochains (F.obj j) (hF j)`. -/
 @[expose] def continuousInhomogeneousCochainsDiagram
     (hF : ∀ j, Continuous fun p : G × (F.obj j).V ↦ (F.obj j).ρ p.1 p.2) :
     J ⥤ CochainComplex (ModuleCat.{max v w} k) ℕ where
@@ -75,8 +78,8 @@ postcomposition. The body is exposed so that the object at `j` is, definitionall
     exact continuousInhomogeneousCochainsMap_comp (ContinuousMonoidHom.id G)
       (ContinuousMonoidHom.id G) (F.map u) (F.map u') (hF _) (hF _) (hF _)
 
-/-- The object of `TopRep.continuousInhomogeneousCochainsDiagram` at `j` is the complex of
-continuous inhomogeneous cochains of `F.obj j`. -/
+/-- The object of {name}`TopRep.continuousInhomogeneousCochainsDiagram` at {lean}`j` is the complex
+of continuous inhomogeneous cochains of {lean}`F.obj j`. -/
 @[simp]
 theorem continuousInhomogeneousCochainsDiagram_obj
     (hF : ∀ j, Continuous fun p : G × (F.obj j).V ↦ (F.obj j).ρ p.1 p.2) (j : J) :
@@ -84,8 +87,8 @@ theorem continuousInhomogeneousCochainsDiagram_obj
       continuousInhomogeneousCochains (F.obj j) (hF j) :=
   (rfl)
 
-/-- The transition maps of `TopRep.continuousInhomogeneousCochainsDiagram` postcompose with the
-transition maps of the diagram. -/
+/-- The transition maps of {name}`TopRep.continuousInhomogeneousCochainsDiagram` postcompose with
+the transition maps of the diagram. -/
 @[simp]
 theorem continuousInhomogeneousCochainsDiagram_map
     (hF : ∀ j, Continuous fun p : G × (F.obj j).V ↦ (F.obj j).ρ p.1 p.2) {i j : J} (u : i ⟶ j) :
@@ -94,10 +97,10 @@ theorem continuousInhomogeneousCochainsDiagram_map
   (rfl)
 
 variable (F) in
-/-- The cone of complexes of continuous inhomogeneous cochains of a cone `c` over `F` whose point
-has a jointly continuous action map: its point is `C(G•, c.pt)`, and its projections postcompose
-with the projections of `c`. The body is exposed so that its point is, definitionally, the complex
-`TopRep.continuousInhomogeneousCochains c.pt`. -/
+/-- The cone of complexes of continuous inhomogeneous cochains of a cone {lean}`c` over {lean}`F`
+whose point has a jointly continuous action map: its point is $`C(G\cdot, c.\mathrm{pt})`, and its
+projections postcompose with the projections of {lean}`c`. The body is exposed so that its point is,
+definitionally, the complex {lean}`TopRep.continuousInhomogeneousCochains c.pt`. -/
 @[expose] def continuousInhomogeneousCochainsCone
     (hF : ∀ j, Continuous fun p : G × (F.obj j).V ↦ (F.obj j).ρ p.1 p.2) (c : Cone F)
     (hc : Continuous fun p : G × c.pt.V ↦ c.pt.ρ p.1 p.2) :
@@ -116,7 +119,7 @@ with the projections of `c`. The body is exposed so that its point is, definitio
               (ContinuousMonoidHom.id G) (c.π.app i : c.pt ⟶ F.obj i) (F.map u) hc (hF i)
               (hF j)) }
 
-/-- The point of `TopRep.continuousInhomogeneousCochainsCone` is the complex of continuous
+/-- The point of {name}`TopRep.continuousInhomogeneousCochainsCone` is the complex of continuous
 inhomogeneous cochains of the point of the cone. -/
 @[simp]
 theorem continuousInhomogeneousCochainsCone_pt
@@ -125,7 +128,7 @@ theorem continuousInhomogeneousCochainsCone_pt
     (continuousInhomogeneousCochainsCone F hF c hc).pt = continuousInhomogeneousCochains c.pt hc :=
   (rfl)
 
-/-- The projections of `TopRep.continuousInhomogeneousCochainsCone` postcompose with the
+/-- The projections of {name}`TopRep.continuousInhomogeneousCochainsCone` postcompose with the
 projections of the cone. -/
 @[simp]
 theorem continuousInhomogeneousCochainsCone_π_app
@@ -138,8 +141,9 @@ theorem continuousInhomogeneousCochainsCone_π_app
 
 /-! ### Continuous cochains into a limit -/
 
-/-- A factorisation `φ ≫ ψ = χ` of maps of modules, where `ψ` is the degree-`n` component of the
-cochain map induced by `f` at the identity of `G`, says pointwise that `χ m = f ∘ φ m`. -/
+/-- A factorisation $`\varphi \gg \psi = \chi` of maps of modules, where $`\psi` is the
+degree-{lean}`n` component of the cochain map induced by {lean}`f` at the identity of {lean}`G`,
+says pointwise that {lean}`χ m = f ∘ φ m`. -/
 private theorem hom_apply_apply_of_comp_continuousInhomogeneousCochainsMap_f_eq
     {X Y : TopRep.{max v w} k G} {f : X ⟶ Y} {hX : Continuous fun p : G × X.V ↦ X.ρ p.1 p.2}
     {hY : Continuous fun p : G × Y.V ↦ Y.ρ p.1 p.2} {n : ℕ} {M : ModuleCat.{max v w} k}
@@ -152,8 +156,9 @@ private theorem hom_apply_apply_of_comp_continuousInhomogeneousCochainsMap_f_eq
   exact (continuousInhomogeneousCochainsMap_f_apply (ContinuousMonoidHom.id G) f hX hY n
     (φ.hom m) g).symm
 
-/-- In each degree, the cone of continuous inhomogeneous cochains of a limit cone is a limit cone
-of modules: a continuous map `Gⁿ → c.pt` is a compatible family of continuous maps `Gⁿ → F j`. -/
+/-- In each degree, the cone of continuous inhomogeneous cochains of a limit cone is a limit cone of
+modules: a continuous map $`G^n \to c.\mathrm{pt}` is a compatible family of continuous maps
+$`G^n \to F j`. -/
 private def isLimitEvalContinuousInhomogeneousCochainsCone [UnivLE.{t₂, max v w}]
     (hF : ∀ j, Continuous fun p : G × (F.obj j).V ↦ (F.obj j).ρ p.1 p.2) (hc : IsLimit c)
     (hcρ : Continuous fun p : G × c.pt.V ↦ c.pt.ρ p.1 p.2) (n : ℕ) :
@@ -177,12 +182,12 @@ private def isLimitEvalContinuousInhomogeneousCochainsCone [UnivLE.{t₂, max v 
       (hom_apply_apply_of_comp_continuousInhomogeneousCochainsMap_f_eq (hφ j) m g).trans
         (π_linearMapLiftOfIsLimit hc (fun j ↦ (s.π.app j).hom) _ j m g).symm
 
-/-- **Continuous cochains into a limit are the limit of continuous cochains.** For a limit cone
-`c` of topological representations, `C(G•, c.pt)` is the limit of the complexes `C(G•, F j)` of
-continuous inhomogeneous cochains, with projections given by postcomposition, as cochain complexes.
-In each degree this says that a continuous map `Gⁿ → c.pt` is a compatible family of continuous
-maps `Gⁿ → F j`. The joint continuity of the action on `c.pt` is supplied by
-`TopRep.continuous_ρ_of_isLimit`. -/
+/-- *Continuous cochains into a limit are the limit of continuous cochains.* For a limit cone
+{lean}`c` of topological representations, $`C(G\cdot, c.\mathrm{pt})` is the limit of the complexes
+$`C(G\cdot, F j)` of continuous inhomogeneous cochains, with projections given by postcomposition,
+as cochain complexes. In each degree this says that a continuous map $`G^n \to c.\mathrm{pt}` is a
+compatible family of continuous maps $`G^n \to F j`. The joint continuity of the action on
+{lean}`c.pt` is supplied by {name}`TopRep.continuous_ρ_of_isLimit`. -/
 def isLimitContinuousInhomogeneousCochainsCone [UnivLE.{t₂, max v w}]
     (hF : ∀ j, Continuous fun p : G × (F.obj j).V ↦ (F.obj j).ρ p.1 p.2) (hc : IsLimit c)
     (hcρ : Continuous fun p : G × c.pt.V ↦ c.pt.ρ p.1 p.2) :

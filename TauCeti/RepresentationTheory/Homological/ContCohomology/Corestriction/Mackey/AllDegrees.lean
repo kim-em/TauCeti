@@ -10,59 +10,67 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestrict
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.Mackey.Basic
 import TauCeti.Algebra.BigOperators.RightInverse
 import TauCeti.Algebra.Group.Subgroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mackey double-coset formula in every degree
 
-Let `U` be an open subgroup and `V` a closed subgroup of a profinite group `G`, and `M` a discrete
-`G`-module. The Mackey double-coset formula (NSW (1.5.6)) computes restriction to `V` of the
-corestriction from `U` on Mathlib's canonical continuous cohomology, in every degree `n`:
+Let $`U` be an open subgroup and $`V` a closed subgroup of a profinite group $`G`, and $`M` a
+discrete $`G`-module. The Mackey double-coset formula (NSW (1.5.6)) computes restriction to $`V` of
+the corestriction from $`U` on Mathlib's canonical continuous cohomology, in every degree $`n`:
 
-```text
+```
 res^G_V ∘ cor^G_U = ∑_{VsU ∈ V \ G / U} cor^V_{V ⊓ sUs⁻¹} ∘ (s)_* ∘ res^U_{U ⊓ s⁻¹Vs},
 ```
 
-for any choice `r` of representatives `s = r D` of the double cosets. As in degrees `0`, `1`, `2`
-(`TauCeti.ContCohomology.explicitCor0_mackey` and its companions), the composite
-`(s)_* ∘ res^U_{U ⊓ s⁻¹Vs}` is the single compatible-pair map along
-`Subgroup.continuousMackeyToH : V ⊓ sUs⁻¹ → U`, `y ↦ s⁻¹ y s`, with coefficient map `m ↦ s • m`,
-and the summand `TauCeti.ContinuousCohomology.mackeyTerm` follows it with the all-degree
-corestriction from the Mackey subgroup `V ⊓ sUs⁻¹`, which is open in the profinite group `V`.
+for any choice $`r` of representatives $`s = r(D)` of the double cosets. As in degrees $`0`, $`1`,
+$`2` ({name}`TauCeti.ContCohomology.explicitCor0_mackey` and its companions), the composite
+$`(s)_* \circ \operatorname{res}^U_{U \sqcap s^{-1}Vs}` is the single compatible-pair map along the
+Mackey map $`V \sqcap sUs^{-1} \to U`, $`y \mapsto s^{-1} y s`, with coefficient map
+$`m \mapsto s \cdot m`, and the summand {forward}`TauCeti.ContinuousCohomology.mackeyTerm` follows
+it with the all-degree corestriction from the Mackey subgroup $`V \sqcap sUs^{-1}`, which is open in
+the profinite group $`V`.
 
 There is no cochain formula in arbitrary degree; the formula is read off from coinduced modules.
 Corestriction is the inverse of Shapiro's isomorphism followed by the coefficient map of the trace
-`Coind_U^G M → M`, so after Shapiro's isomorphism for `U` both sides become coefficient maps
-`Hⁿ(G, Coind_U^G M) ⟶ Hⁿ(G, Coind_V^G M)` followed by the Shapiro map of `V`:
+$`\operatorname{Coind}_U^G M \to M`, so after Shapiro's isomorphism for $`U` both sides become
+coefficient maps
+$`H^n(G, \operatorname{Coind}_U^G M) \longrightarrow H^n(G, \operatorname{Coind}_V^G M)` followed by
+the Shapiro map of $`V`:
 
-* on the left, by `TauCeti.ContinuousCohomology.coeffMap_unit_comp_shapiroMap`, the coefficient
-  map of the trace followed by the unit `M → Coind_V^G M`;
-* on the right, the coefficient map of `Φ ↦ (x ↦ ∑_w w s • Φ (s⁻¹ w⁻¹ x))`, the sum over
-  `V ⧸ (V ⊓ sUs⁻¹)`: conjugation of coinduced modules
-  (`TauCeti.ContinuousCohomology.shapiroMap_comp_map_of_conj`, which rests on inner automorphisms
-  acting trivially), transitivity of the Shapiro map
-  (`TauCeti.ContinuousCohomology.shapiroMap_trans`) and its naturality move the summand there.
+* on the left, by {name}`TauCeti.ContinuousCohomology.coeffMap_unit_comp_shapiroMap`, the
+  coefficient map of the trace followed by the unit $`M \to \operatorname{Coind}_V^G M`;
+* on the right, the coefficient map of
+  $`\Phi \mapsto (x \mapsto \sum_w w s \cdot \Phi(s^{-1} w^{-1} x))`, the sum over
+  $`V / (V \sqcap sUs^{-1})`: conjugation of coinduced modules
+  ({name}`TauCeti.ContinuousCohomology.shapiroMap_comp_map_of_conj`, which rests on inner
+  automorphisms acting trivially), transitivity of the Shapiro map
+  ({name}`TauCeti.ContinuousCohomology.shapiroMap_trans`) and its naturality move the summand there.
 
-The two module maps agree by the double-coset splitting of `G ⧸ U`
-(`TauCeti.mackeyQuotientEquiv`), the trace being computed along the adapted transversal
-`Subgroup.mackeyTransversal`. This follows the coinduced-module treatment of the transfer in
-Brown, *Cohomology of Groups*, III §9.
+The two module maps agree by the double-coset splitting of $`G / U`
+({name}`TauCeti.mackeyQuotientEquiv`), the trace being computed along the adapted transversal
+{name}`Subgroup.mackeyTransversal`. This follows the coinduced-module treatment of the transfer in
+Brown, _Cohomology of Groups_, III §9.
 
 ## Main definitions
 
-* `TauCeti.ContinuousCohomology.mackeyTerm`: the summand `cor^V_{V ⊓ sUs⁻¹} ∘ (s)_* ∘ res`
-  attached to `s`, in every degree.
+* {forward}`TauCeti.ContinuousCohomology.mackeyTerm`: the summand
+  $`\operatorname{cor}^V_{V \sqcap sUs^{-1}} \circ (s)_* \circ \operatorname{res}` attached to $`s`,
+  in every degree.
 
 ## Main results
 
-* `TauCeti.ContinuousCohomology.corestriction_mackey`: **the Mackey double-coset formula** in
+* {forward}`TauCeti.ContinuousCohomology.corestriction_mackey`: *the Mackey double-coset formula* in
   every degree, for any choice of double-coset representatives.
-* `TauCeti.ContinuousCohomology.mackeyTerm_eq_of_mk_eq`: each summand depends only on the double
-  coset of its representative.
+* {forward}`TauCeti.ContinuousCohomology.mackeyTerm_eq_of_mk_eq`: each summand depends only on the
+  double coset of its representative.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.5.6).
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §9.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.5.6).
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §9.
 -/
 
 public section
@@ -83,11 +91,13 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [DistribMulAction G M] [ContinuousSMul G M]
   (hU : IsOpen (U : Set G)) (hV : IsClosed (V : Set G)) [U.FiniteIndex]
 
-/-- **One summand of the Mackey double-coset formula**, `cor^V_{V ⊓ sUs⁻¹} ∘ (s)_* ∘ res`, in
-every degree: the map of the compatible pair of `V ⊓ sUs⁻¹ → U`, `y ↦ s⁻¹ y s`, and of the action
-of `s` on `M`, followed by corestriction from the Mackey subgroup `V ⊓ sUs⁻¹` up to `V`. The
-subgroup `U` is open and `V` is closed in the profinite group `G`, so that `V` is profinite and the
-Mackey subgroup is open in `V`. -/
+/-- *One summand of the Mackey double-coset formula*,
+$`\operatorname{cor}^V_{V \sqcap sUs^{-1}} \circ (s)_* \circ \operatorname{res}`, in every degree:
+the map of the compatible pair of $`V \sqcap sUs^{-1} \to U`, $`y \mapsto s^{-1} y s`, and of the
+action of {lean}`s` on {lean}`M`, followed by corestriction from the Mackey subgroup
+$`V \sqcap sUs^{-1}` up to {lean}`V`. The subgroup {lean}`U` is open and {lean}`V` is closed in the
+profinite group {lean}`G`, so that {lean}`V` is profinite and the Mackey subgroup is open in
+{lean}`V`. -/
 noncomputable def mackeyTerm (s : G) (n : ℕ) :
     continuousCohomology n (ofDiscreteModule ℤ U M) ⟶
       continuousCohomology n (ofDiscreteModule ℤ V M) :=
@@ -101,8 +111,9 @@ noncomputable def mackeyTerm (s : G) (n : ℕ) :
       (U.isOpen_mackeySubgroup_subgroupOf V hU s) n
 
 -- Not `@[simp]`: `mackeyTerm` is the intended normal form, and this lemma unfolds it.
-/-- The defining equation of `mackeyTerm`: the map of the compatible pair of conjugation by `s`
-and the action of `s`, followed by corestriction from the Mackey subgroup up to `V`. -/
+/-- The defining equation of {name}`mackeyTerm`: the map of the compatible pair of conjugation by
+{lean}`s` and the action of {lean}`s`, followed by corestriction from the Mackey subgroup up to
+{lean}`V`. -/
 theorem mackeyTerm_def (s : G) (n : ℕ) :
     letI : CompactSpace V := isCompact_iff_compactSpace.mp hV.isCompact
     mackeyTerm U V M hU hV s n =
@@ -115,10 +126,13 @@ theorem mackeyTerm_def (s : G) (n : ℕ) :
           (U.isOpen_mackeySubgroup_subgroupOf V hU s) n :=
   (rfl)
 
-/-- The `G`-equivariant map `Coind_U^G M → Coind_V^G M` underlying the summand of `s`: conjugation
-`Coind_U^G M → Coind_{V ⊓ sUs⁻¹}^G M`, the transitivity identification with
-`Coind_V^G (Coind_{V ⊓ sUs⁻¹}^V M)`, and the coinduction of the trace from the Mackey subgroup to
-`V`. It sends `Φ` to `x ↦ ∑_{w} w • s • Φ (s⁻¹ w⁻¹ x)`, the sum over `V ⧸ (V ⊓ sUs⁻¹)`. -/
+/-- The {lean}`G`-equivariant map $`\operatorname{Coind}_U^G M \to \operatorname{Coind}_V^G M`
+underlying the summand of {lean}`s`: conjugation
+$`\operatorname{Coind}_U^G M \to \operatorname{Coind}_{V \sqcap sUs^{-1}}^G M`, the transitivity
+identification with $`\operatorname{Coind}_V^G (\operatorname{Coind}_{V \sqcap sUs^{-1}}^V M)`, and
+the coinduction of the trace from the Mackey subgroup to {lean}`V`. It sends $`\Phi` to
+$`x \mapsto \sum_{w} w \cdot s \cdot \Phi(s^{-1} w^{-1} x)`, the sum over
+$`V / (V \sqcap sUs^{-1})`. -/
 private noncomputable def mackeyCoindMap (s : G) :
     ofDiscreteModule ℤ G (DiscreteCoind G U M) ⟶ ofDiscreteModule ℤ G (DiscreteCoind G V M) :=
   ofDiscreteModuleMap (DiscreteCoind.conj U (mackeySubgroup s U V) M s
@@ -135,9 +149,9 @@ private noncomputable def mackeyCoindMap (s : G) :
           v φ)).toAddMonoidHom.toIntLinearMap
       (fun g φ => DiscreteCoind.map_smul _ _ g φ)
 
-/-- **The Shapiro map turns a Mackey summand into a coefficient map**: the Shapiro map of `U`
-followed by the summand of `s` is the coefficient map of `mackeyCoindMap` followed by the Shapiro
-map of `V`. -/
+/-- *The Shapiro map turns a Mackey summand into a coefficient map*: the Shapiro map of {lean}`U`
+followed by the summand of {lean}`s` is the coefficient map of {name}`mackeyCoindMap` followed by
+the Shapiro map of {lean}`V`. -/
 private theorem shapiroMap_comp_mackeyTerm (s : G) (n : ℕ) :
     shapiroMap U M n ≫ mackeyTerm U V M hU hV s n =
       coeffMap (mackeyCoindMap U V M s) n ≫ shapiroMap V M n := by
@@ -190,8 +204,9 @@ private theorem shapiroMap_comp_mackeyTerm (s : G) (n : ℕ) :
 
 omit [TotallyDisconnectedSpace G] [TopologicalSpace M] [DiscreteTopology M]
   [ContinuousSMul G M] in
-/-- `mackeyCoindMap` sends `Φ` to `x ↦ ∑_{w} w • s • Φ (s⁻¹ w⁻¹ x)`, the sum over the canonical
-transversal of the Mackey subgroup in `V`. -/
+/-- {name}`mackeyCoindMap` sends {lean}`Φ` to
+$`x \mapsto \sum_{w} w \cdot s \cdot \Phi(s^{-1} w^{-1} x)`, the sum over the canonical transversal
+of the Mackey subgroup in {lean}`V`. -/
 private theorem mackeyCoindMap_apply (s : G) (Φ : DiscreteCoind G U M) (x : G) :
     DFunLike.coe (F := DiscreteCoind G V M) ((mackeyCoindMap U V M s).hom Φ) x =
       ∑ w : V ⧸ (mackeySubgroup s U V).subgroupOf V,
@@ -229,8 +244,10 @@ variable (r : DoubleCoset.Quotient (V : Set G) (U : Set G) → G)
 
 omit [TotallyDisconnectedSpace G] in
 include hr in
-/-- **The Mackey formula for coinduced modules**: the trace `Coind_U^G M → M` followed by the unit
-`M → Coind_V^G M` is the sum of the maps `mackeyCoindMap` over the double cosets `V \ G / U`. -/
+/-- *The Mackey formula for coinduced modules*: the trace $`\operatorname{Coind}_U^G M \to M`
+followed by the unit $`M \to \operatorname{Coind}_V^G M` is the sum of the maps
+{name}`mackeyCoindMap` over the double cosets $`V \backslash G / U`.
+-/
 private theorem trace_comp_unit_eq_sum :
     letI := Fintype.ofFinite (DoubleCoset.Quotient (V : Set G) (U : Set G))
     ofDiscreteModuleMap (DiscreteCoind.trace G U M).toAddMonoidHom.toIntLinearMap
@@ -265,13 +282,14 @@ private theorem trace_comp_unit_eq_sum :
     mul_inv_rev, mul_assoc]
 
 include hr in
-/-- **The Mackey double-coset formula in every degree** (NSW (1.5.6)). For an open subgroup `U`
-of finite index and a closed subgroup `V` of a profinite group `G`, and a discrete `G`-module `M`,
-restriction to `V` of the corestriction from `U` is the sum over the double cosets `V \ G / U` of
-the summands `cor^V_{V ⊓ sUs⁻¹} ∘ (s)_* ∘ res`, for any choice `r` of representatives `s = r D` of
-the double cosets:
+/-- *The Mackey double-coset formula in every degree* (NSW (1.5.6)). For an open subgroup {lean}`U`
+of finite index and a closed subgroup {lean}`V` of a profinite group {lean}`G`, and a discrete
+{lean}`G`-module {lean}`M`, restriction to {lean}`V` of the corestriction from {lean}`U` is the sum
+over the double cosets $`V \backslash G / U` of the summands
+$`\operatorname{cor}^V_{V \sqcap sUs^{-1}} \circ (s)_* \circ \operatorname{res}`, for any choice
+{lean}`r` of representatives $`s = r(D)` of the double cosets:
 
-```text
+```
 res^G_V ∘ cor^G_U = ∑_{VsU ∈ V \ G / U} cor^V_{V ⊓ sUs⁻¹} ∘ (s)_* ∘ res^U_{U ⊓ s⁻¹Vs}.
 ```
 -/
@@ -283,7 +301,7 @@ theorem corestriction_mackey (n : ℕ) :
   exact corestriction_comp_res_eq_sum_of_trace_comp_unit U M hU V n _ _
     (trace_comp_unit_eq_sum U V M r hr) fun D => shapiroMap_comp_mackeyTerm U V M hU hV (r D) n
 
-/-- **Each summand of the Mackey formula depends only on the double coset** `VsU` of `s`, in
+/-- *Each summand of the Mackey formula depends only on the double coset* $`VsU` of {lean}`s`, in
 every degree. -/
 theorem mackeyTerm_eq_of_mk_eq {s s' : G} (h : DoubleCoset.mk V U s = DoubleCoset.mk V U s')
     (n : ℕ) : mackeyTerm U V M hU hV s n = mackeyTerm U V M hU hV s' n := by

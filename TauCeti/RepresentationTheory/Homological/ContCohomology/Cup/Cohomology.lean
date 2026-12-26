@@ -8,52 +8,55 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Topology.Homology
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Graded.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cup product on continuous cohomology
 
-Let `P : TopPairing X Y Z` be an equivariant jointly continuous bilinear pairing of topological
-representations of a topological group `G`. The Alexander–Whitney cup product of homogeneous
-cochains `TauCeti.TopPairing.cupCochain` satisfies the Leibniz rule
-`d (a ⌣ b) = d a ⌣ b + (-1)^m (a ⌣ d b)`, so a cocycle cupped with a cocycle is a cocycle, and a
-coboundary cupped with a cocycle, or a cocycle with a coboundary, is a coboundary. This file
-descends the cup product accordingly, first to the cocycles and then to Mathlib's continuous
-cohomology, giving the bilinear map
+Let $`P`, a {name}`TauCeti.TopPairing` of $`X`, $`Y` and $`Z`, be an equivariant jointly continuous
+bilinear pairing of topological representations of a topological group $`G`. The Alexander–Whitney
+cup product of homogeneous cochains {name}`TauCeti.TopPairing.cupCochain` satisfies the Leibniz rule
+$`d(a \smile b) = d(a) \smile b + (-1)^m (a \smile d(b))`, so a cocycle cupped with a cocycle is a
+cocycle, and a coboundary cupped with a cocycle, or a cocycle with a coboundary, is a coboundary.
+This file descends the cup product accordingly, first to the cocycles and then to Mathlib's
+continuous cohomology, giving the bilinear map
 
-```text
+```
 cup P m n : Hᵐ(G, X) →ₗ[R] Hⁿ(G, Y) →ₗ[R] Hᵐ⁺ⁿ(G, Z),
 ```
 
-determined by `cup P m n [a] [b] = [a ⌣ b]` on classes of cocycles (`TauCeti.TopPairing.cup_π`).
-Biadditivity, and more generally `R`-bilinearity, is carried by the type: additivity in either
-argument is `LinearMap.map_add₂` and `map_add`.
+determined by $`\operatorname{cup}(P, m, n, [a], [b]) = [a \smile b]` on classes of cocycles
+({forward}`TauCeti.TopPairing.cup_π`). Biadditivity, and more generally $`R`-bilinearity, is carried
+by the type: additivity in either argument is {name}`LinearMap.map_add₂` and {name}`map_add`.
 
-The descent runs through `HomologicalComplex.descHomologyₗ`, the elementwise universal property of
-homology in `TopModuleCat R`: a linear map out of the cycles that vanishes on the kernel of the
-class map factors through the homology. It is applied twice, once in each variable, which is why
-that universal property is stated for linear maps into an arbitrary module rather than for
-morphisms of `TopModuleCat R`.
+The descent runs through {name}`HomologicalComplex.descHomologyₗ`, the elementwise universal
+property of homology in {name}`TopModuleCat` over $`R`: a linear map out of the cycles that vanishes
+on the kernel of the class map factors through the homology. It is applied twice, once in each
+variable, which is why that universal property is stated for linear maps into an arbitrary module
+rather than for morphisms of {name}`TopModuleCat` over $`R`.
 
 ## Main definitions
 
-* `TauCeti.TopPairing.cupCocycles`: the cup product of cocycles.
-* `TauCeti.TopPairing.cup`: the cup product on continuous cohomology.
+* {forward}`TauCeti.TopPairing.cupCocycles`: the cup product of cocycles.
+* {forward}`TauCeti.TopPairing.cup`: the cup product on continuous cohomology.
 
 ## Main results
 
-* `TauCeti.TopPairing.iCycles_cupCocycles`: the cup product of cocycles is, on underlying
+* {forward}`TauCeti.TopPairing.iCycles_cupCocycles`: the cup product of cocycles is, on underlying
   cochains, the cup product of cochains.
-* `TauCeti.TopPairing.homologyπ_cupCocycles_eq_zero_of_left_eq_zero` and
-  `TauCeti.TopPairing.homologyπ_cupCocycles_eq_zero_of_right_eq_zero`: the cup product of a
+* {forward}`TauCeti.TopPairing.homologyπ_cupCocycles_eq_zero_of_left_eq_zero` and
+  {forward}`TauCeti.TopPairing.homologyπ_cupCocycles_eq_zero_of_right_eq_zero`: the cup product of a
   coboundary with a cocycle, in either order, is a coboundary.
-* `TauCeti.TopPairing.cup_π`: the cup product of the classes of two cocycles is the class of their
-  cup product; `TauCeti.TopPairing.cup_cochainClass` is the same statement for the classes
-  `TopRep.cochainClass` of homogeneous cochains whose differential vanishes.
+* {forward}`TauCeti.TopPairing.cup_π`: the cup product of the classes of two cocycles is the class
+  of their cup product; {forward}`TauCeti.TopPairing.cup_cochainClass` is the same statement for the
+  classes {name}`TopRep.cochainClass` of homogeneous cochains whose differential vanishes.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer (1982), Chapter V, §3.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Springer (2008),
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer (1982), Chapter V, §3.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Springer (2008),
   Chapter I, §4, (1.4.1).
 -/
 
@@ -73,7 +76,7 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R]
 
 /-! ### The cup product of cocycles -/
 
-/-- **The cup product of cocycles**: the cup product `TauCeti.TopPairing.cupCochain` of the
+/-- *The cup product of cocycles*: the cup product {name}`TauCeti.TopPairing.cupCochain` of the
 underlying homogeneous cochains, which is a cocycle by the Leibniz rule. -/
 noncomputable def cupCocycles (m n : ℕ) :
     cocycles X m →ₗ[R] cocycles Y n →ₗ[R] cocycles Z (m + n) :=
@@ -105,8 +108,8 @@ theorem iCycles_cupCocycles (m n : ℕ) (a : cocycles X m) (b : cocycles Y n) :
 
 /-! ### Coboundaries cup to coboundaries -/
 
-/-- **A coboundary cupped with a cocycle is a coboundary**: the class of `a ⌣ b` vanishes when the
-class of `a` does. -/
+/-- *A coboundary cupped with a cocycle is a coboundary*: the class of $`a \smile b` vanishes when
+the class of {lean}`a` does. -/
 theorem homologyπ_cupCocycles_eq_zero_of_left_eq_zero (m n : ℕ) (a : cocycles X m)
     (ha : π X m a = 0) (b : cocycles Y n) : π Z (m + n) (P.cupCocycles m n a b) = 0 := by
   set K := homogeneousCochains X
@@ -133,8 +136,8 @@ theorem homologyπ_cupCocycles_eq_zero_of_left_eq_zero (m n : ℕ) (a : cocycles
     rw [L.iCycles_toCycles_apply, iCycles_cupCocycles, K.iCycles_toCycles_apply, ← hcast, hd]
     exact Iso.hom_inv_id_apply _ _
 
-/-- **A cocycle cupped with a coboundary is a coboundary**: the class of `a ⌣ b` vanishes when the
-class of `b` does. -/
+/-- *A cocycle cupped with a coboundary is a coboundary*: the class of $`a \smile b` vanishes when
+the class of {lean}`b` does. -/
 theorem homologyπ_cupCocycles_eq_zero_of_right_eq_zero (m n : ℕ) (a : cocycles X m)
     (b : cocycles Y n) (hb : π Y n b = 0) : π Z (m + n) (P.cupCocycles m n a b) = 0 := by
   set K := homogeneousCochains Y
@@ -163,9 +166,10 @@ theorem homologyπ_cupCocycles_eq_zero_of_right_eq_zero (m n : ℕ) (a : cocycle
 
 /-! ### The cup product on continuous cohomology -/
 
-/-- **The cup product on continuous cohomology**, `Hᵐ(G, X) →ₗ[R] Hⁿ(G, Y) →ₗ[R] Hᵐ⁺ⁿ(G, Z)`, for
-a coefficient pairing `P : TopPairing X Y Z`: the class of `a ⌣ b` on the classes of the cocycles
-`a` and `b` (`cup_π`). -/
+/-- *The cup product on continuous cohomology*, an $`R`-linear map from $`H^m(G, X)` to the
+$`R`-linear maps from $`H^n(G, Y)` to $`H^{m+n}(G, Z)`, for a coefficient pairing
+{lean}`P : TopPairing X Y Z`: the class of $`a \smile b` on the classes of the cocycles $`a` and
+$`b` ({forward}`cup_π`). -/
 noncomputable def cup (m n : ℕ) :
     continuousCohomology m X →ₗ[R] continuousCohomology n Y →ₗ[R] continuousCohomology (m + n) Z :=
   (homogeneousCochains X).descHomologyₗ
@@ -179,7 +183,7 @@ noncomputable def cup (m n : ℕ) :
         LinearMap.compr₂_apply, LinearMap.zero_apply]
       exact P.homologyπ_cupCocycles_eq_zero_of_left_eq_zero m n a ha b)
 
-/-- **The cup product on classes**: the cup product of the classes of two cocycles is the class of
+/-- *The cup product on classes*: the cup product of the classes of two cocycles is the class of
 their cup product. -/
 @[simp]
 theorem cup_π (m n : ℕ) (a : cocycles X m) (b : cocycles Y n) :
@@ -188,8 +192,9 @@ theorem cup_π (m n : ℕ) (a : cocycles X m) (b : cocycles Y n) :
     HomologicalComplex.descHomologyₗ_π, LinearMap.flip_apply, LinearMap.compr₂_apply]
   rfl
 
-/-- **The cup product on classes of cochains**: the cup product of the classes `TopRep.cochainClass`
-of two homogeneous cocycles is the class of their cup product of cochains. -/
+/-- *The cup product on classes of cochains*: the cup product of the classes
+{name}`TopRep.cochainClass` of two homogeneous cocycles is the class of their cup product of
+cochains. -/
 theorem cup_cochainClass (m n : ℕ) (a : (homogeneousCochains X).X m)
     (ha : ((homogeneousCochains X).d m (m + 1)).hom a = 0) (b : (homogeneousCochains Y).X n)
     (hb : ((homogeneousCochains Y).d n (n + 1)).hom b = 0)

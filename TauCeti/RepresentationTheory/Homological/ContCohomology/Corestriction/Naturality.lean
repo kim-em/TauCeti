@@ -6,23 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient naturality of degree-two corestriction
 
-For an open finite-index subgroup `U` of a group `G` with continuous multiplication, degree-two
-corestriction commutes with every continuous `G`-equivariant additive coefficient map. This lets
+For an open finite-index subgroup $`U` of a group $`G` with continuous multiplication, degree-two
+corestriction commutes with every continuous $`G`-equivariant additive coefficient map. This lets
 coefficient identifications and changes of coefficients pass through the explicit transversal
 construction, including when the coefficients are topological rather than discrete.
 
-`explicitCor2Transversal_explicitMap2_id` gives the identity for any transversal;
-`explicitCor2_explicitMap2_id` gives it for the canonical corestriction. Together with
-`map_explicitCor0` and `explicitCor1_explicitMap1_id` in `Corestriction.Basic`, this supplies
-coefficient naturality in all three explicit degrees.
+{forward (full := TauCeti.ContCohomology.explicitCor2Transversal_explicitMap2_id)}`explicitCor2Transversal_explicitMap2_id`
+gives the identity for any transversal;
+{forward (full := TauCeti.ContCohomology.explicitCor2_explicitMap2_id)}`explicitCor2_explicitMap2_id`
+gives it for the canonical corestriction. Together with
+{name (full := TauCeti.ContCohomology.map_explicitCor0)}`map_explicitCor0` and
+{name (full := TauCeti.ContCohomology.explicitCor1_explicitMap1_id)}`explicitCor1_explicitMap1_id`
+in {module}`TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.Basic`, this
+supplies coefficient naturality in all three explicit degrees.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Chapter I,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Chapter I,
   §5, for corestriction and its functoriality.
 -/
 

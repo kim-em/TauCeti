@@ -8,62 +8,70 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.Central.Defect
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.ExactSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The obstruction map `H¹(G, C) → H²(G, M)` of a central extension
+# The obstruction map $`H^1(G, C) \to H^2(G, M)` of a central extension
 
-Let `1 → M → B → C → 1` be a short exact sequence of topological `G`-groups
-(`TauCeti.NonabelianH1.IsGroupExtension`), where `M` is an additive `G`-module, embedded in `B`
-through `i : Multiplicative M →ₜ* B` with central image. Suppose that every continuous cocycle of
-`C` has a continuous lift to `B`, as happens when the projection `p : B →ₜ* C` has a continuous
-set-theoretic section
-(`TauCeti.NonabelianH1.Cocycle.exists_continuous_lift_of_rightInverse`).
-The **obstruction map**
+Let $`1 \to M \to B \to C \to 1` be a short exact sequence of topological $`G`-groups
+({name}`TauCeti.NonabelianH1.IsGroupExtension`), where $`M` is an additive $`G`-module, embedded in
+$`B` through $`i`, a continuous monoid homomorphism from $`\operatorname{Multiplicative}(M)` to
+$`B`, with central image. Suppose that every continuous cocycle of $`C` has a continuous lift to
+$`B`, as happens when the projection $`p`, a continuous monoid homomorphism from $`B` to $`C`, has a
+continuous set-theoretic section
+({forward}`TauCeti.NonabelianH1.Cocycle.exists_continuous_lift_of_rightInverse`). The *obstruction
+map*
 
-`δ : H¹(G, C) → H²(G, M)`
+$`\delta : H^1(G, C) \to H^2(G, M)`
 
-(`TauCeti.NonabelianH1.IsGroupExtension.obstruction`) sends the class of a cocycle `c` to the class
-in continuous `H²` of the defect `(g, h) ↦ b g * g • b h * (b (g * h))⁻¹` of a continuous lift `b`
-of `c`, read in `M`. The class depends neither on the representative `c` nor on the lift `b`
-(`TauCeti.NonabelianH1.IsGroupExtension.obstruction_mk_eq`): two lifts of one cocycle differ by a
-continuous central cochain, which changes the defect by a coboundary, and gauging `c` by an element
-of `C` is matched by conjugating the lift by a preimage in `B`, which leaves the central defect
-unchanged. In particular, when `p` has continuous sections `s`, the class of the defect of `s ∘ c`
-does not depend on `s`.
+({forward}`TauCeti.NonabelianH1.IsGroupExtension.obstruction`) sends the class of a cocycle $`c` to
+the class in continuous $`H^2` of the defect
+$`(g, h) \mapsto b(g) \cdot g \bullet b(h) \cdot b(g h)^{-1}` of a continuous lift $`b` of $`c`,
+read in $`M`. The class depends neither on the representative $`c` nor on the lift $`b`
+({forward}`TauCeti.NonabelianH1.IsGroupExtension.obstruction_mk_eq`): two lifts of one cocycle
+differ by a continuous central cochain, which changes the defect by a coboundary, and gauging $`c`
+by an element of $`C` is matched by conjugating the lift by a preimage in $`B`, which leaves the
+central defect unchanged. In particular, when $`p` has continuous sections $`s`, the class of the
+defect of $`s \circ c` does not depend on $`s`.
 
-The map `δ` sends the base point to `0`, and its zero fibre is exactly the image of
-`H¹(G, B) → H¹(G, C)` (`TauCeti.NonabelianH1.IsGroupExtension.obstruction_eq_zero_iff`): this is
-the continuation of the exact sequence of pointed sets of
-`TauCeti/RepresentationTheory/Homological/ContCohomology/Nonabelian/ExactSequence.lean` one step
+The map $`\delta` sends the base point to $`0`, and its zero fibre is exactly the image of
+$`H^1(G, B) \to H^1(G, C)`
+({forward}`TauCeti.NonabelianH1.IsGroupExtension.obstruction_eq_zero_iff`): this is the continuation
+of the exact sequence of pointed sets of
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.ExactSequence` one step
 to the right. It is natural for morphisms of central extensions along compatible pairs
-(`TauCeti.NonabelianH1.IsGroupExtension.obstruction_map`).
+({forward}`TauCeti.NonabelianH1.IsGroupExtension.obstruction_map`).
 
-The sign is the positive one, matching `ContCohomology.d1`. The boundary used by Kim,
-`b (g * h) * (g • b h)⁻¹ * (b g)⁻¹`, is the inverse of the defect, and has class `-δ`
-(`TauCeti.NonabelianH1.IsGroupExtension.obstruction_mk_eq_neg`); its zero locus is the same.
+The sign is the positive one, matching
+{name (full := TauCeti.ContCohomology.d1)}`ContCohomology.d1`. The boundary used by Kim,
+$`b(g h) \cdot (g \bullet b(h))^{-1} \cdot b(g)^{-1}`, is the inverse of the defect, and has class
+$`-\delta` ({forward}`TauCeti.NonabelianH1.IsGroupExtension.obstruction_mk_eq_neg`); its zero locus
+is the same.
 
 ## Main definitions
 
-* `TauCeti.NonabelianH1.IsGroupExtension.obstruction`: the obstruction map
-  `H¹(G, C) → H²(G, M)` of a central extension.
+* {forward}`TauCeti.NonabelianH1.IsGroupExtension.obstruction`: the obstruction map
+  $`H^1(G, C) \to H^2(G, M)` of a central extension.
 
 ## Main results
 
-* `TauCeti.NonabelianH1.IsGroupExtension.exists_Z2_eq_defect`: the defect of a continuous lift
-  of a cocycle, read in `M`, is a continuous `2`-cocycle.
-* `TauCeti.NonabelianH1.IsGroupExtension.obstruction_mk_eq`: `δ` of a class is the class of the
-  defect of any continuous lift of any representative.
-* `TauCeti.NonabelianH1.IsGroupExtension.obstruction_eq_zero_iff`: a class lies in the zero fibre
-  of `δ` exactly when it comes from `H¹(G, B)`.
-* `TauCeti.NonabelianH1.IsGroupExtension.obstruction_mk_eq_neg`: Kim's sign convention gives
-  `-δ`.
-* `TauCeti.NonabelianH1.IsGroupExtension.obstruction_map`: naturality of `δ`.
+* {forward}`TauCeti.NonabelianH1.IsGroupExtension.exists_Z2_eq_defect`: the defect of a continuous
+  lift of a cocycle, read in $`M`, is a continuous $`2`-cocycle.
+* {forward}`TauCeti.NonabelianH1.IsGroupExtension.obstruction_mk_eq`: $`\delta` of a class is the
+  class of the defect of any continuous lift of any representative.
+* {forward}`TauCeti.NonabelianH1.IsGroupExtension.obstruction_eq_zero_iff`: a class lies in the zero
+  fibre of $`\delta` exactly when it comes from $`H^1(G, B)`.
+* {forward}`TauCeti.NonabelianH1.IsGroupExtension.obstruction_mk_eq_neg`: Kim's sign convention
+  gives $`-\delta`.
+* {forward}`TauCeti.NonabelianH1.IsGroupExtension.obstruction_map`: naturality of $`\delta`.
 
 ## References
 
-* M. Kim, *The motivic fundamental group of `P¹ ∖ {0, 1, ∞}` and the theorem of Siegel*,
-  Invent. Math. **161** (2005), §1 (the boundary map and the proof of Proposition 2).
-* J.-P. Serre, *Galois Cohomology*, Springer, 1997, I.5.7.
+* M. Kim, _The motivic fundamental group of $`P^1 \setminus \{0, 1, \infty\}` and the theorem of
+  Siegel_, Invent. Math. *161* (2005), §1 (the boundary map and the proof of Proposition 2).
+* J.-P. Serre, _Galois Cohomology_, Springer, 1997, I.5.7.
 -/
 
 public section
@@ -79,8 +87,8 @@ variable {G B C M : Type*} [Group G] [TopologicalSpace G]
   {i : Multiplicative M →ₜ* B} {p : B →ₜ* C}
 
 omit [MulDistribMulAction G B] in
-/-- A continuous set-theoretic section `s` of `p` lifts every continuous cocycle `c` of `C` to the
-continuous function `s ∘ c`. -/
+/-- A continuous set-theoretic section {lean}`s` of {lean}`p` lifts every continuous cocycle
+{lean}`c` of {lean}`C` to the continuous function $`s \circ c`. -/
 theorem Cocycle.exists_continuous_lift_of_rightInverse {s : C → B}
     (hs : Continuous s) (hps : Function.RightInverse s p) (c : Cocycle G C) :
     ∃ b : G → B, Continuous b ∧ ∀ g, p (b g) = c g :=
@@ -89,7 +97,7 @@ theorem Cocycle.exists_continuous_lift_of_rightInverse {s : C → B}
 namespace IsGroupExtension
 
 omit [MulDistribMulAction G B] in
-/-- The continuous lift of `c` chosen by `hlift`. -/
+/-- The continuous lift of {lean}`c` chosen by {lean}`hlift`. -/
 private noncomputable def chosenLift
     (hlift : ∀ c : Cocycle G C, ∃ b : G → B, Continuous b ∧ ∀ g, p (b g) = c g)
     (c : Cocycle G C) : G → B :=
@@ -114,8 +122,8 @@ variable [ContinuousMul G] [IsTopologicalGroup B] [ContinuousSMul G B] [IsTopolo
 include hE hcent
 
 omit [ContinuousSMul G M] in
-/-- The defect of a continuous lift of a cocycle of `C` is, read in `M`, a continuous
-`2`-cocycle. -/
+/-- The defect of a continuous lift of a cocycle of {lean}`C` is, read in {lean}`M`, a continuous
+$`2`-cocycle. -/
 theorem exists_Z2_eq_defect {c : Cocycle G C} {b : G → B} (hb : Continuous b)
     (hbc : ∀ g, p (b g) = c g) :
     ∃ f : ContCohomology.Z2 G M, ∀ x, i (ofAdd ((f : G × G → M) x)) = defect b x := by
@@ -129,8 +137,9 @@ theorem exists_Z2_eq_defect {c : Cocycle G C} {b : G → B} (hb : Continuous b)
     (continuous_of_forall_eq_defect (i := i.toMonoidHom) hE.isEmbedding hb hf) hf⟩, hf⟩
 
 omit [ContinuousMul G] [ContinuousSMul G M] in
-/-- The class of the defect of a continuous lift depends only on the class of the cocycle it
-lifts: lifts `b`, `b'` of cohomologous cocycles `c ≈ c'` have defects with the same class. -/
+/-- The class of the defect of a continuous lift depends only on the class of the cocycle it lifts:
+lifts {lean}`b`, {lean}`b'` of cohomologous cocycles $`c \approx c'` have defects with the same
+class. -/
 private theorem H2pi_eq_of_equiv {c c' : Cocycle G C} (hcc' : c ≈ c') {b b' : G → B}
     (hb : Continuous b) (hb' : Continuous b') (hbc : ∀ g, p (b g) = c g)
     (hbc' : ∀ g, p (b' g) = c' g) {f f' : ContCohomology.Z2 G M}
@@ -158,7 +167,8 @@ private theorem H2pi_eq_of_equiv {c c' : Cocycle G C} (hcc' : c ≈ c') {b b' : 
 variable (hlift : ∀ c : Cocycle G C, ∃ b : G → B, Continuous b ∧ ∀ g, p (b g) = c g)
 
 omit [ContinuousSMul G M] in
-/-- The `2`-cocycle reading in `M` the defect of the lift of `c` chosen by `hlift`. -/
+/-- The $`2`-cocycle reading in {lean}`M` the defect of the lift of {lean}`c` chosen by
+{lean}`hlift`. -/
 private noncomputable def chosenZ2 (c : Cocycle G C) : ContCohomology.Z2 G M :=
   (hE.exists_Z2_eq_defect hcent (continuous_chosenLift hlift c) (map_chosenLift hlift c)).choose
 
@@ -168,21 +178,21 @@ private theorem chosenZ2_spec (c : Cocycle G C) (x : G × G) :
   (hE.exists_Z2_eq_defect hcent (continuous_chosenLift hlift c)
     (map_chosenLift hlift c)).choose_spec x
 
-/-- The **obstruction map** `δ : H¹(G, C) → H²(G, M)` of a central extension
-`1 → M → B → C → 1` in which every continuous cocycle of `C` has a continuous lift to `B`: the
-class of a cocycle `c` goes to the class in continuous `H²` of the defect
-`(g, h) ↦ b g * g • b h * (b (g * h))⁻¹` of a continuous lift `b` of `c`, read in `M`
-(`TauCeti.NonabelianH1.IsGroupExtension.obstruction_mk_eq`). -/
+/-- The *obstruction map* $`\delta : H^1(G, C) \to H^2(G, M)` of a central extension
+$`1 \to M \to B \to C \to 1` in which every continuous cocycle of {lean}`C` has a continuous lift to
+{lean}`B`: the class of a cocycle $`c` goes to the class in continuous $`H^2` of the defect
+$`(g, h) \mapsto b(g) \cdot g \bullet b(h) \cdot b(g h)^{-1}` of a continuous lift $`b` of $`c`,
+read in {lean}`M` ({forward}`TauCeti.NonabelianH1.IsGroupExtension.obstruction_mk_eq`). -/
 noncomputable def obstruction : NonabelianH1 G C → ContCohomology.H2 G M :=
   lift (fun c ↦ (hE.chosenZ2 hcent hlift c : ContCohomology.H2 G M)) fun c c' hcc' ↦
     hE.H2pi_eq_of_equiv hcent hcc' (continuous_chosenLift hlift c) (continuous_chosenLift hlift c')
       (map_chosenLift hlift c) (map_chosenLift hlift c') (hE.chosenZ2_spec hcent hlift c)
       (hE.chosenZ2_spec hcent hlift c')
 
-/-- **The obstruction map on a class**: if `b` is a continuous lift of a cocycle `c` and `f`
-reads its defect in `M`, then `δ` sends the class of `c` to the class of `f`. In particular the
-value does not depend on the lift, nor on the section when lifts are given by a continuous
-section. -/
+/-- *The obstruction map on a class*: if {lean}`b` is a continuous lift of a cocycle {lean}`c` and
+{lean}`f` reads its defect in {lean}`M`, then $`\delta` sends the class of {lean}`c` to the class of
+{lean}`f`. In particular the value does not depend on the lift, nor on the section when lifts are
+given by a continuous section. -/
 theorem obstruction_mk_eq {c : Cocycle G C} {b : G → B} (hb : Continuous b)
     (hbc : ∀ g, p (b g) = c g) {f : ContCohomology.Z2 G M}
     (hf : ∀ x, i (ofAdd ((f : G × G → M) x)) = defect b x) :
@@ -191,9 +201,11 @@ theorem obstruction_mk_eq {c : Cocycle G C} {b : G → B} (hb : Continuous b)
     (continuous_chosenLift hlift c) hb (map_chosenLift hlift c) hbc
     (hE.chosenZ2_spec hcent hlift c) hf
 
-/-- **The opposite sign convention**: if `f` reads in `M` the inverse
-`b (g * h) * (g • b h)⁻¹ * (b g)⁻¹` of the defect of a continuous lift `b` of `c`, as in Kim's
-boundary formula, then `δ` sends the class of `c` to minus the class of `f`. -/
+/-- *The opposite sign convention*: if {lean}`f` reads in {lean}`M` the inverse
+$`b(g h) \cdot (g \bullet b(h))^{-1} \cdot b(g)^{-1}` of the defect of a continuous lift {lean}`b`
+of {lean}`c`, as in Kim's boundary formula, then $`\delta` sends the class of {lean}`c` to minus the
+class of {lean}`f`.
+-/
 theorem obstruction_mk_eq_neg {c : Cocycle G C} {b : G → B} (hb : Continuous b)
     (hbc : ∀ g, p (b g) = c g) {f : ContCohomology.Z2 G M}
     (hf : ∀ g h, i (ofAdd ((f : G × G → M) (g, h))) = b (g * h) * (g • b h)⁻¹ * (b g)⁻¹) :
@@ -202,15 +214,15 @@ theorem obstruction_mk_eq_neg {c : Cocycle G C} {b : G → B} (hb : Continuous b
   refine hE.obstruction_mk_eq hcent hlift hb hbc fun ⟨g, h⟩ ↦ ?_
   simp [hf, mul_assoc]
 
-/-- The obstruction map sends the base point to `0`. -/
+/-- The obstruction map sends the base point to $`0`. -/
 @[simp]
 theorem obstruction_one : hE.obstruction hcent hlift 1 = 0 := by
   rw [one_def, ← QuotientAddGroup.mk_zero]
   exact hE.obstruction_mk_eq hcent hlift continuous_const (fun _ ↦ _root_.map_one p)
     fun ⟨g, h⟩ ↦ by simp
 
-/-- **Exactness at `H¹(G, C)`**: a class has obstruction `0` exactly when it comes from
-`H¹(G, B)`. -/
+/-- *Exactness at $`H^1(G, C)`*: a class has obstruction $`0` exactly when it comes from
+$`H^1(G, B)`. -/
 theorem obstruction_eq_zero_iff {x : NonabelianH1 G C} :
     hE.obstruction hcent hlift x = 0 ↔
       x ∈ Set.range (map (ContinuousMonoidHom.id G) p hE.compatible_right) := by
@@ -232,17 +244,17 @@ theorem obstruction_eq_zero_iff {x : NonabelianH1 G C} :
     obtain ⟨u, rfl⟩ := hE.surjective a
     exact ⟨c'.twist u, fun g ↦ by simp [ha, hE.map_smul_right]⟩
 
-/-- The composite `H¹(G, B) → H¹(G, C) → H²(G, M)` is zero. -/
+/-- The composite $`H^1(G, B) \to H^1(G, C) \to H^2(G, M)` is zero. -/
 @[simp]
 theorem obstruction_map_eq_zero (y : NonabelianH1 G B) :
     hE.obstruction hcent hlift (map (ContinuousMonoidHom.id G) p hE.compatible_right y) = 0 :=
   (hE.obstruction_eq_zero_iff hcent hlift).2 ⟨y, rfl⟩
 
-/-- **Naturality of the obstruction map**: let a compatible pair `ψ : G' →ₜ* G`, together with
-continuous maps `α : B → B'`, `β : C → C'` and `μ : M → M'`, form a morphism from the central
-extension `1 → M → B → C → 1` to `1 → M' → B' → C' → 1` of `G'`-groups. Then the obstruction map
-of the target, applied to the image of a class under `β`, is the image under `μ` of its
-obstruction. -/
+/-- *Naturality of the obstruction map*: let a compatible pair {lean}`ψ : G' →ₜ* G`, together with
+continuous maps $`\alpha : B \to B'`, $`\beta : C \to C'` and $`\mu : M \to M'`, form a morphism
+from the central extension $`1 \to M \to B \to C \to 1` to $`1 \to M' \to B' \to C' \to 1` of
+{lean}`G'`-groups. Then the obstruction map of the target, applied to the image of a class under
+{lean}`β`, is the image under {lean}`μ` of its obstruction. -/
 theorem obstruction_map {G' B' C' M' : Type*} [Group G'] [TopologicalSpace G'] [ContinuousMul G']
     [Group B'] [TopologicalSpace B'] [IsTopologicalGroup B'] [MulDistribMulAction G' B']
     [ContinuousSMul G' B'] [Group C'] [TopologicalSpace C'] [MulDistribMulAction G' C']

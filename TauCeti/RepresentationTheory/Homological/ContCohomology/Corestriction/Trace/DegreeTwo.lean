@@ -6,36 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.Trace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Corestriction through the coinduced trace in degree two
 
-For an open subgroup `U` of a profinite group `G`, the trace `Coind_U^G M → M` induces the same
-map on second cohomology as Shapiro's isomorphism followed by corestriction. Thus
-degree-two corestriction `TauCeti.ContCohomology.explicitCor2` can be computed by inverse Shapiro
-followed by the coefficient map of the trace, exactly as in degrees zero and one.
+For an open subgroup $`U` of a profinite group $`G`, the trace $`\operatorname{Coind}_U^G M \to M`
+induces the same map on second cohomology as Shapiro's isomorphism followed by corestriction. Thus
+degree-two corestriction {name}`TauCeti.ContCohomology.explicitCor2` can be computed by inverse
+Shapiro followed by the coefficient map of the trace, exactly as in degrees zero and one.
 
 Unlike degree one, no coboundary appears once the transversal is adapted to the inverse Shapiro
-cochain. The inverse Shapiro cochain `TauCeti.ContCohomology.coindCochain2` of a `2`-cochain `c`
-of `U` is built from a right-coset factorization `w : G → U`, and its value at `(γ, η)` is the
-function `y ↦ homogeneous2 c (w y) (w (y γ)) (w (y γ η))`. For the adapted transversal
-`t = TauCeti.factorizationTransversal w`, with `w (t x)⁻¹ = 1` for every coset `x`, the
-factorization sends `(t x)⁻¹ γ` to the transversal word `ℓᵗ_x(γ)`, so the trace of that value is
-the degree-two corestriction cochain `∑ x, t x • c (ℓᵗ_x γ, ℓᵗ_{γ⁻¹ • x} η)` on the nose. The
-general statement then follows from the independence of `explicitCor2` of the transversal.
+cochain. The inverse Shapiro cochain {name}`TauCeti.ContCohomology.coindCochain2` of a $`2`-cochain
+$`c` of $`U` is built from a right-coset factorization $`w : G \to U`, and its value at
+$`(\gamma, \eta)` is the function
+$`y \mapsto \operatorname{homogeneous2}(c, w(y), w(y \gamma), w(y \gamma \eta))`. For the adapted
+transversal $`t`, namely {name}`TauCeti.factorizationTransversal` of $`w`, with $`w (t x)^{-1} = 1`
+for every coset $`x`, the factorization sends $`(t x)^{-1} \gamma` to the transversal word
+$`\mathcal{l}^t_x(\gamma)`, so the trace of that value is the degree-two corestriction cochain
+$`\sum_x t(x) \cdot c(\ell^t_x(\gamma), \ell^t_{\gamma^{-1} \cdot x}(\eta))` on the nose. The
+general statement then follows from the independence of
+{forward_lean (ns := TauCeti.ContCohomology)}`explicitCor2` of the transversal.
 
 ## Main declarations
 
-* `TauCeti.ContCohomology.trace_coindCochain2`: the trace of the inverse Shapiro cochain is the
-  corestriction cochain for the transversal adapted to the factorization.
-* `TauCeti.ContCohomology.explicitCor2_eq_explicitCoeff2_trace`: degree-two corestriction is
-  inverse Shapiro followed by the coefficient map of the trace.
+* {forward}`TauCeti.ContCohomology.trace_coindCochain2`: the trace of the inverse Shapiro cochain is
+  the corestriction cochain for the transversal adapted to the factorization.
+* {forward}`TauCeti.ContCohomology.explicitCor2_eq_explicitCoeff2_trace`: degree-two corestriction
+  is inverse Shapiro followed by the coefficient map of the trace.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §9, for the coinduced construction of the
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §9, for the coinduced construction of the
   transfer.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.5.7), for the
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.5.7), for the
   transversal normalization of corestriction.
 -/
 
@@ -56,10 +62,11 @@ variable (w : G → U) (hw : Continuous w) (hwmul : ∀ (u : U) (g : G), w ((u :
   {c : U × U → M} (hc : Continuous c)
 
 omit [ContinuousSMul G M] in
-/-- **The trace of the inverse Shapiro cochain is the corestriction cochain.** For the transversal
-adapted to the factorization `w`, the trace `Coind_U^G M → M` of the inverse Shapiro `2`-cochain
-of `c` is, at every pair `(γ, η)`, the degree-two corestriction cochain of `c`. No cocycle
-condition on `c` is needed, and only the action of `U` on `M` has to be continuous. -/
+/-- *The trace of the inverse Shapiro cochain is the corestriction cochain.* For the transversal
+adapted to the factorization {lean}`w`, the trace $`\operatorname{Coind}_U^G M \to M` of the inverse
+Shapiro $`2`-cochain of {lean}`c` is, at every pair $`(\gamma, \eta)`, the degree-two corestriction
+cochain of {lean}`c`. No cocycle condition on {lean}`c` is needed, and only the action of {lean}`U`
+on {lean}`M` has to be continuous. -/
 theorem trace_coindCochain2 [ContinuousSMul U M] (γ η : G) :
     DiscreteCoind.trace G U M (coindCochain2 w c hw hwmul hc (γ, η)) =
       cochainsCor2 G M U (factorizationTransversal w) (factorizationTransversal_mk w) c (γ, η) := by
@@ -80,7 +87,7 @@ section Cohomology
 
 variable [CompactSpace G] [TotallyDisconnectedSpace G] (hU : IsOpen (U : Set G))
 
-/-- **Degree-two corestriction is inverse Shapiro followed by the coefficient map of the trace.**
+/-- *Degree-two corestriction is inverse Shapiro followed by the coefficient map of the trace.*
 The subgroup is open, and the Shapiro isomorphism uses its resulting closedness. -/
 theorem explicitCor2_eq_explicitCoeff2_trace :
     explicitCor2 G M U hU =

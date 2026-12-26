@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.SelmerStructure.Basic
 public import TauCeti.Topology.Algebra.RestrictedProduct.Diagonal
 
+set_option doc.verso true
+
 /-!
 # Restricted localization of a Selmer structure
 

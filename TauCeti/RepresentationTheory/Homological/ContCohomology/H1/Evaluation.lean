@@ -7,11 +7,13 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
 
+set_option doc.verso true
+
 /-!
 # Naturality of evaluation on continuous first cohomology
 
-An equivariant map sends differences `g • m - m` to differences, hence acts on the
-quotients by `g - 1`. This action commutes with evaluating cocycles at `g`, even when
+An equivariant map sends differences $`g \cdot m - m` to differences, hence acts on the
+quotients by $`g - 1`. This action commutes with evaluating cocycles at $`g`, even when
 evaluation fails to be bijective. In particular, this compares procyclic evaluation
 isomorphisms for different classes of coefficients.
 -/
@@ -26,7 +28,7 @@ variable {G : Type*} [Monoid G]
 
 namespace DistribMulActionHom
 
-/-- The map on quotients by `g - 1` induced by an equivariant additive map. -/
+/-- The map on quotients by $`g - 1` induced by an equivariant additive map. -/
 def mapQuotientSmulSubId (f : M →+[G] N) (g : G) :
     M ⧸ (DistribSMul.toAddMonoidHom M g - AddMonoidHom.id M).range →+
       N ⧸ (DistribSMul.toAddMonoidHom N g - AddMonoidHom.id N).range :=

@@ -57,7 +57,7 @@ functions ({name}`TauCeti.hermiteMatrixElement`) satisfy two families of identit
   and (4.127), pp. 124–125.
 
 The proof of the orthogonality relations is adapted from the file
-SFVK/AffineHeisenberg/Schrodinger.lean (`memLp_hermiteMatrixElement`,
+SFVK/AffineHeisenberg/Schrodinger.lean ({lit}`memLp_hermiteMatrixElement`,
 {forward (full := TauCeti.integral_hermiteMatrixElement)}`integral_hermiteMatrixElement`) of B.
 Braams, [bjbraams/lean-SFVK](https://github.com/bjbraams/lean-SFVK),
 {url}`https://github.com/bjbraams/lean-SFVK`.

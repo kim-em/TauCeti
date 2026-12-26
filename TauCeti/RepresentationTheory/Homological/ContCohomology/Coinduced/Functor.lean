@@ -12,45 +12,49 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDisc
 import all TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.Discrete
 import TauCeti.RepresentationTheory.Continuous.TopRep.EqToHom
 import TauCeti.Topology.Algebra.GroupAction.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coinduction as a functor of smooth discrete representations
 
-For a compact topological group `G` and a subgroup `U`, this file packages the discrete coinduced
-module `TauCeti.DiscreteCoind` in the categorical language of smooth discrete representations,
-and compares it with Mathlib's algebraic coinduction `Representation.coind`. The unbundled module
-`TauCeti.coind` is transported to the categorical language through the smooth-discrete dictionary
-(`TauCeti.toSmoothDiscrete`, `TauCeti.ofSmoothDiscrete`).
-The local-constancy criterion and linear comparison with algebraic coinduction only need
-separately continuous multiplication on `G`; the linear comparison works over a semiring with no
-topology on the scalars.
+For a compact topological group $`G` and a subgroup $`U`, this file packages the discrete coinduced
+module {name}`TauCeti.DiscreteCoind` in the categorical language of smooth discrete representations,
+and compares it with Mathlib's algebraic coinduction {name}`Representation.coind`. The unbundled
+module {name}`TauCeti.coind` is transported to the categorical language through the smooth-discrete
+dictionary ({name}`TauCeti.toSmoothDiscrete`, {name}`TauCeti.ofSmoothDiscrete`). The local-constancy
+criterion and linear comparison with algebraic coinduction only need separately continuous
+multiplication on $`G`; the linear comparison works over a semiring with no topology on the scalars.
 
 ## Main definitions
 
-* `TauCeti.coindDiscreteFunctor`: coinduction from discrete `U`-representations to discrete
-  `G`-representations, with objects `TauCeti.coindDiscreteRep`;
-* `TauCeti.coindFunctor`: coinduction from smooth discrete `U`-representations to smooth discrete
-  `G`-representations, with objects `TauCeti.coindTopRep`;
-* `TauCeti.coindCounit` and `TauCeti.coindCounitNatTrans`: evaluation at `1` as the counit of
-  coinduction, objectwise and natural in the coefficient representation;
-* `TauCeti.coindTraceHom`: for finite-index `U`, the trace as a morphism of smooth discrete
-  `G`-representations;
-* `TauCeti.discreteCoindEquivAlgebraic`: for an open subgroup `U`, the linear equivalence between
-  locally constant coinduction and Mathlib's `Representation.coindV`;
-* `TauCeti.discreteCoindAddEquivAlgebraic`: for a discrete group `G`, a subgroup `U`, and an
-  arbitrary `DistribMulAction U M`, the additive equivalence
-  `DiscreteCoind G U M ≃+ Rep.coind U.subtype (Rep.ofDistribMulAction ℤ U M)`; the coefficient
-  action need not be restricted from `G`;
-* `TauCeti.algebraicCoindCounit`: evaluation at `1` on algebraic coinduction with its discrete
-  topology, for comparing the two restriction–evaluation Shapiro maps.
+* {forward}`TauCeti.coindDiscreteFunctor`: coinduction from discrete $`U`-representations to
+  discrete $`G`-representations, with objects {forward}`TauCeti.coindDiscreteRep`;
+* {forward}`TauCeti.coindFunctor`: coinduction from smooth discrete $`U`-representations to smooth
+  discrete $`G`-representations, with objects {forward}`TauCeti.coindTopRep`;
+* {forward}`TauCeti.coindCounit` and {forward}`TauCeti.coindCounitNatTrans`: evaluation at $`1` as
+  the counit of coinduction, objectwise and natural in the coefficient representation;
+* {forward}`TauCeti.coindTraceHom`: for finite-index $`U`, the trace as a morphism of smooth
+  discrete $`G`-representations;
+* {forward}`TauCeti.discreteCoindEquivAlgebraic`: for an open subgroup $`U`, the linear equivalence
+  between locally constant coinduction and Mathlib's {name}`Representation.coindV`;
+* {forward}`TauCeti.discreteCoindAddEquivAlgebraic`: for a discrete group $`G`, a subgroup $`U`, and
+  an arbitrary {name}`DistribMulAction` of $`U` on $`M`, the additive equivalence ($`\simeq_{+}`)
+  from {name}`TauCeti.DiscreteCoind` to {name}`Rep.coind` along {name}`Subgroup.subtype` of the
+  $`\mathbb{Z}`-representation {name}`Rep.ofDistribMulAction` of $`U` on $`M`; the coefficient
+  action need not be restricted from $`G`;
+* {forward}`TauCeti.algebraicCoindCounit`: evaluation at $`1` on algebraic coinduction with its
+  discrete topology, for comparing the two restriction–evaluation Shapiro maps.
 
 ## Main results
 
-* `TauCeti.isLocallyConstant_representationCoindV`: for an open subgroup, every algebraically
-  coinduced function is automatically locally constant;
-* `TauCeti.topologicalCoindIsoAlgebraic`: for an open subgroup, `TauCeti.coindTopRep` is
-  isomorphic to Mathlib's `Representation.coind` regarded as a smooth discrete representation
-  (`TauCeti.algebraicCoindAsSmooth`), by the identity on underlying functions.
+* {forward}`TauCeti.isLocallyConstant_representationCoindV`: for an open subgroup, every
+  algebraically coinduced function is automatically locally constant;
+* {forward}`TauCeti.topologicalCoindIsoAlgebraic`: for an open subgroup,
+  {forward}`TauCeti.coindTopRep` is isomorphic to Mathlib's {name}`Representation.coind` regarded as
+  a smooth discrete representation ({forward}`TauCeti.algebraicCoindAsSmooth`), by the identity on
+  underlying functions.
 -/
 
 public section
@@ -69,14 +73,14 @@ variable (R : Type u) [Ring R] [TopologicalSpace R]
   (G : Type v) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
   (U : Subgroup G)
 
-/-- The locally constant coinduced module, bundled as a discrete representation of `G`. -/
+/-- The locally constant coinduced module, bundled as a discrete representation of {lean}`G`. -/
 noncomputable abbrev coindDiscreteRep (A : DiscreteRep.{u, v, w} R U) :
     DiscreteRep.{u, v, max v w} R G where
   V := DiscreteCoind G U A.V
   smulCommClass := DiscreteCoind.instSMulCommClass
   continuousSMulRing := DiscreteCoind.instContinuousSMulScalar
 
-/-- Coinduction from discrete `U`-representations to discrete `G`-representations. -/
+/-- Coinduction from discrete {lean}`U`-representations to discrete {lean}`G`-representations. -/
 noncomputable def coindDiscreteFunctor :
     DiscreteRep.{u, v, w} R U ⥤ DiscreteRep.{u, v, max v w} R G where
   obj := coindDiscreteRep R G U
@@ -112,7 +116,7 @@ private theorem coindDiscreteFunctor_map_apply_impl {A B : DiscreteRep.{u, v, w}
 -- `TopRep.res` in implicit type arguments before it looks a term up, so the `simp` lemmas below
 -- that evaluate on them state their left-hand sides through `dsimp% only`, as in #8315.
 /-- Discrete coinduction maps act pointwise on their locally constant functions. The explicit
-object transports identify the opaque functor's objects with `coindDiscreteRep`. -/
+object transports identify the opaque functor's objects with {name}`coindDiscreteRep`. -/
 @[simp]
 theorem coindDiscreteFunctor_map_apply {A B : DiscreteRep.{u, v, w} R U}
     (f : A ⟶ B) (a : DiscreteCoind G U A.V) (g : G) :
@@ -130,12 +134,13 @@ theorem coindDiscreteFunctor_map_apply {A B : DiscreteRep.{u, v, w} R U}
     Representation.IntertwiningMap.coe_toLinearMap, Function.comp_apply] using
       coindDiscreteFunctor_map_apply_impl R G U f a g
 
-/-- The locally constant coinduced module, bundled as a smooth discrete representation of `G`. -/
+/-- The locally constant coinduced module, bundled as a smooth discrete representation of {lean}`G`.
+-/
 noncomputable abbrev coindTopRep (A : SmoothDiscreteTopRep.{u, v, w} R U) :
     SmoothDiscreteTopRep.{u, v, max v w} R G :=
   (toSmoothDiscrete R G).obj (coindDiscreteRep R G U ((ofSmoothDiscrete R U).obj A))
 
-/-- Evaluation at `1` as the coinduction counit, from the restriction of the coinduced
+/-- Evaluation at $`1` as the coinduction counit, from the restriction of the coinduced
 representation to its coefficient representation. -/
 noncomputable def coindCounit (A : SmoothDiscreteTopRep.{u, v, w} R U) :
     ContIntertwiningMap (TopRep.res (U.subtype : U →* G) (coindTopRep R G U A).obj).ρ
@@ -153,8 +158,8 @@ theorem coindCounit_apply (A : SmoothDiscreteTopRep.{u, v, w} R U)
     (f : DiscreteCoind G U A.obj.V) : (dsimp% only (coindCounit R G U A f)) = f 1 :=
   DiscreteCoind.evalLinear_apply f
 
-/-- The trace packaged as a morphism of smooth discrete `G`-representations for a finite-index
-subgroup `U`. -/
+/-- The trace packaged as a morphism of smooth discrete {lean}`G`-representations for a finite-index
+subgroup {lean}`U`. -/
 noncomputable def coindTraceHom [U.FiniteIndex]
     (A : SmoothDiscreteTopRep.{u, v, max v w} R G) :
     (coindTopRep R G U (smoothDiscreteResTopRep U A)).obj ⟶ A.obj :=
@@ -165,7 +170,8 @@ noncomputable def coindTraceHom [U.FiniteIndex]
         ext f
         exact map_smul (DiscreteCoind.trace G U A.obj.V) g f }
 
-/-- The trace morphism `coindTraceHom` acts on underlying functions as `DiscreteCoind.trace`. -/
+/-- The trace morphism {name}`coindTraceHom` acts on underlying functions as
+{name}`DiscreteCoind.trace`. -/
 @[simp]
 theorem coindTraceHom_apply [U.FiniteIndex]
     (A : SmoothDiscreteTopRep.{u, v, max v w} R G) (f : DiscreteCoind G U A.obj.V) :
@@ -175,8 +181,8 @@ theorem coindTraceHom_apply [U.FiniteIndex]
   change DiscreteCoind.traceLinear (R := R) G U A.obj.V f = _
   exact DiscreteCoind.traceLinear_apply f
 
-/-- Coinduction from smooth discrete `U`-representations to smooth discrete
-`G`-representations. -/
+/-- Coinduction from smooth discrete {lean}`U`-representations to smooth discrete
+{lean}`G`-representations. -/
 noncomputable def coindFunctor :
     SmoothDiscreteTopRep.{u, v, w} R U ⥤ SmoothDiscreteTopRep.{u, v, max v w} R G :=
   ofSmoothDiscrete R U ⋙ coindDiscreteFunctor R G U ⋙ toSmoothDiscrete R G
@@ -209,7 +215,7 @@ private theorem coindFunctor_map_apply_impl {A B : SmoothDiscreteTopRep.{u, v, w
   exact htop'.trans h'
 
 /-- Smooth discrete coinduction maps act pointwise on their locally constant functions. The
-object transports identify the opaque composite functor's objects with `coindTopRep`. -/
+object transports identify the opaque composite functor's objects with {name}`coindTopRep`. -/
 @[simp]
 theorem coindFunctor_map_apply {A B : SmoothDiscreteTopRep.{u, v, w} R U}
     (f : A ⟶ B) (a : DiscreteCoind G U A.obj.V) (g : G) :
@@ -242,7 +248,7 @@ private theorem coindCounitApp_naturality {A B : SmoothDiscreteTopRep.{u, v, max
   -- Both composites send `a` to `f (a 1)` by definition: the counit evaluates at `1`.
   rfl
 
-/-- Evaluation at `1`, natural in the smooth discrete coefficient representation. -/
+/-- Evaluation at $`1`, natural in the smooth discrete coefficient representation. -/
 noncomputable def coindCounitNatTrans :
     coindFunctor.{u, v, max v w} R G U ⋙ smoothDiscreteResFunctor R G U ⟶
       𝟭 (SmoothDiscreteTopRep.{u, v, max v w} R U) where
@@ -254,8 +260,8 @@ noncomputable def coindCounitNatTrans :
 -- A pre-lemma (`simp↓`): otherwise `Functor.comp_obj` and `Functor.id_obj` rewrite the implicit
 -- source and target of the component first, and the left-hand side no longer matches. `dsimp%` does
 -- not help here, since it also rewrites the dependent implicit arguments that `simp` leaves alone.
-/-- The components of the coinduction counit evaluate at `1`. The object transport identifies the
-restricted opaque coinduced object with the restriction of `coindTopRep`. -/
+/-- The components of the coinduction counit evaluate at $`1`. The object transport identifies the
+restricted opaque coinduced object with the restriction of {name}`coindTopRep`. -/
 @[simp↓]
 theorem coindCounitNatTrans_app_apply (A : SmoothDiscreteTopRep.{u, v, max v w} R U)
     (f : DiscreteCoind G U A.obj.V) :
@@ -302,12 +308,12 @@ variable (U : OpenSubgroup G)
   [ContinuousSMul U.toSubgroup A]
 
 /-- For an open subgroup, locally constant coinduction is linearly equivalent to Mathlib's
-algebraic `Representation.coindV`, which carries the action `Representation.coind`. Both
-directions preserve the underlying function on `G`.
+algebraic {name}`Representation.coindV`, which carries the action {name}`Representation.coind`. Both
+directions preserve the underlying function on {lean}`G`.
 
 Openness is used only in the inverse direction: it makes every algebraically coinduced function
-locally constant. Only separately continuous multiplication on `G` is needed; no topology on the
-scalar semiring is required. -/
+locally constant. Only separately continuous multiplication on {lean}`G` is needed; no topology on
+the scalar semiring is required. -/
 def discreteCoindEquivAlgebraic :
     DiscreteCoind G U.toSubgroup A ≃ₗ[R]
       Representation.coindV U.toSubgroup.subtype
@@ -335,7 +341,7 @@ theorem discreteCoindEquivAlgebraic_symm_apply
     (discreteCoindEquivAlgebraic R G U A).symm f g = f.val g := (rfl)
 
 /-- The locally constant/algebraic coinduction comparison intertwines the right-translation
-actions of `G`. -/
+actions of {lean}`G`. -/
 @[simp]
 theorem discreteCoindEquivAlgebraic_smul (g : G)
     (f : DiscreteCoind G U.toSubgroup A) :
@@ -389,8 +395,8 @@ noncomputable abbrev algebraicCoindDiscreteRep : DiscreteRep.{u, v, max v w} R G
       exact e.symm_apply_apply _
   exact { V := V }
 
-/-- The representation carried by `algebraicCoindDiscreteRep` is Mathlib's
-`Representation.coind`, not merely an abstractly isomorphic action. -/
+/-- The representation carried by {name}`algebraicCoindDiscreteRep` is Mathlib's
+{name}`Representation.coind`, not merely an abstractly isomorphic action. -/
 @[simp]
 theorem algebraicCoindDiscreteRep_ρ :
     (algebraicCoindDiscreteRep R G U A).ρ =
@@ -408,7 +414,7 @@ representation. -/
 noncomputable abbrev algebraicCoindAsSmooth : SmoothDiscreteTopRep.{u, v, max v w} R G :=
   (toSmoothDiscrete R G).obj (algebraicCoindDiscreteRep R G U A)
 
-/-- Evaluation at `1` on algebraic coinduction, with the discrete topology. Over a commutative
+/-- Evaluation at $`1` on algebraic coinduction, with the discrete topology. Over a commutative
 ring this is the counit of Mathlib's restriction–coinduction adjunction. -/
 noncomputable def algebraicCoindCounit :
     ContIntertwiningMap
@@ -429,7 +435,7 @@ noncomputable def algebraicCoindCounit :
     simpa only [one_mul, mul_one, Subgroup.coe_subtype] using
       (f'.property u 1).trans (TopRep.distribMulAction_smul A.obj u (f'.val 1))
 
-/-- The algebraic counit evaluates the underlying equivariant function at `1`. -/
+/-- The algebraic counit evaluates the underlying equivariant function at $`1`. -/
 @[simp]
 theorem algebraicCoindCounit_apply
     (f : Representation.coindV U.toSubgroup.subtype
@@ -541,10 +547,11 @@ universe u v
 variable (G : Type u) (M : Type v) [Group G] [TopologicalSpace G] [DiscreteTopology G]
   [AddCommGroup M] (U : Subgroup G) [DistribMulAction U M]
 
-/-- For a discrete group `G`, a subgroup `U`, and an arbitrary `DistribMulAction U M`, the
-additive equivalence `DiscreteCoind G U M ≃+ Rep.coind U.subtype (Rep.ofDistribMulAction ℤ U M)`.
-The coefficient action need not be restricted from `G`, and `M` needs no topology: every function
-on the discrete group `G` is locally constant. -/
+/-- For a discrete group {lean}`G`, a subgroup {lean}`U`, and an arbitrary
+{lean}`DistribMulAction U M`, the additive equivalence
+{lean}`DiscreteCoind G U M ≃+ Rep.coind U.subtype (Rep.ofDistribMulAction ℤ U M)`. The coefficient
+action need not be restricted from {lean}`G`, and {lean}`M` needs no topology: every function on the
+discrete group {lean}`G` is locally constant. -/
 noncomputable def discreteCoindAddEquivAlgebraic :
     DiscreteCoind G U M ≃+ Rep.coind U.subtype
       (Rep.ofDistribMulAction ℤ U M) :=

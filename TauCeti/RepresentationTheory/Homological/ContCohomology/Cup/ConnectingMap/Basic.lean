@@ -9,88 +9,102 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Produc
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.DeltaNaturality
 
 import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Product.Comm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The connecting maps and the explicit low-degree cup products
 
-The Leibniz rule `δ (x ⌣ y) = δ x ⌣ y + (-1)^p (x ⌣ δ y)` is not a statement until one says
-*which* short exact sequences of coefficients the two connecting maps belong to, and how the
-pairing relates them. Cupping with a fixed class in the second variable and cupping with a fixed
-class in the first variable are two different constructions, each attached to a short exact
-sequence in its own variable, so this file proves two families of identities rather than one sum
-rule.
+The Leibniz rule $`\delta(x \smile y) = \delta x \smile y + (-1)^p (x \smile \delta y)` is not a
+statement until one says _which_ short exact sequences of coefficients the two connecting maps
+belong to, and how the pairing relates them. Cupping with a fixed class in the second variable and
+cupping with a fixed class in the first variable are two different constructions, each attached to a
+short exact sequence in its own variable, so this file proves two families of identities rather than
+one sum rule.
 
-In the **first variable** the input is a short exact sequence `0 → A' → A → A'' → 0` of discrete
-`G`-modules, a topological `G`-module `B`, a short exact sequence `0 → C' → C → C'' → 0`, and
-three `G`-equivariant biadditive pairings
+In the *first variable* the input is a short exact sequence $`0 \to A' \to A \to A'' \to 0` of
+discrete $`G`-modules, a topological $`G`-module $`B`, a short exact sequence
+$`0 \to C' \to C \to C'' \to 0`, and three $`G`-equivariant biadditive pairings
 
-```text
+```
 μ  : A  →+ B →+ C,      μ' : A' →+ B →+ C',      μ'' : A'' →+ B →+ C''
 ```
 
-with `μ (incl a') b = incl (μ' a' b)` and `μ'' (proj a) b = proj (μ a b)`, that is a map of short
-exact sequences after pairing with `B`. For `x ∈ H^p(G, A'')` and `y ∈ H^q(G, B)` the identity is
+with $`\mu(\operatorname{incl}(a'), b) = \operatorname{incl}(\mu'(a', b))` and
+$`\mu''(\operatorname{proj}(a), b) = \operatorname{proj}(\mu(a, b))`, that is a map of short exact
+sequences after pairing with $`B`. For $`x \in H^p(G, A'')` and $`y \in H^q(G, B)` the identity is
 
-```text
+```
 δ (x ⌣ y) = δ x ⌣ y     in H^{p+q+1}(G, C').
 ```
 
-In the **second variable** the sequence is `0 → B' → B → B'' → 0`, the fixed module is `A`, the
-pairings are `μ : A →+ B →+ C`, `μ' : A →+ B' →+ C'` and `μ'' : A →+ B'' →+ C''`, and for
-`x ∈ H^p(G, A)` and `y ∈ H^q(G, B'')` the identity carries the sign of the degree it moves past:
+In the *second variable* the sequence is $`0 \to B' \to B \to B'' \to 0`, the fixed module is $`A`,
+the pairings are $`\mu`, an additive map from $`A` to the additive maps from $`B` to $`C`, $`\mu'`,
+an additive map from $`A` to the additive maps from $`B'` to $`C'` and $`\mu''`, an additive map
+from $`A` to the additive maps from $`B''` to $`C''`, and for $`x \in H^p(G, A)` and
+$`y \in H^q(G, B'')` the identity carries the sign of the degree it moves past:
 
-```text
+```
 δ (x ⌣ y) = (-1)^p (x ⌣ δ y)   in H^{p+q+1}(G, C').
 ```
 
-Six instances have all three of `p`, `q` and `p + q + 1` at most `2`, so six theorems exhaust what
-the low-degree model can state.
+Six instances have all three of $`p`, $`q` and $`p + q + 1` at most $`2`, so six theorems exhaust
+what the low-degree model can state.
 
-The third family moves a connecting map from one variable to the other. Its input is a **pair**
-of short exact sequences `0 → A₁ → A → A₂ → 0` and `0 → B₂ → B → B₁ → 0` of discrete
-`G`-modules, compatibly paired into one topological `G`-module `C` by `μ : A →+ B →+ C`,
-`μ₁ : A₁ →+ B₁ →+ C` and `μ₂ : A₂ →+ B₂ →+ C` with
+The third family moves a connecting map from one variable to the other. Its input is a *pair* of
+short exact sequences $`0 \to A_1 \to A \to A_2 \to 0` and $`0 \to B_2 \to B \to B_1 \to 0` of
+discrete $`G`-modules, compatibly paired into one topological $`G`-module $`C` by $`\mu`, an
+additive map from $`A` to the additive maps from $`B` to $`C`, $`\mu_1`, an additive map from $`A_1`
+to the additive maps from $`B_1` to $`C` and $`\mu_2`, an additive map from $`A_2` to the additive
+maps from $`B_2` to $`C` with
 
-```text
+```
 μ (incl a₁) b = μ₁ a₁ (proj b),      μ a (incl b₂) = μ₂ (proj a) b₂,
 ```
 
-so that the sub-object `A₁` is orthogonal to the sub-object `B₂` and pairs with the quotient
-`B₁`, while the quotient `A₂` pairs with the sub-object `B₂`. No nondegeneracy is assumed; the
+so that the sub-object $`A_1` is orthogonal to the sub-object $`B_2` and pairs with the quotient
+$`B_1`, while the quotient $`A_2` pairs with the sub-object $`B_2`. No nondegeneracy is assumed; the
 motivating instance is a short exact sequence and its dual sequence under an evaluation pairing.
-For `x ∈ H^p(G, A₂)` and
-`y ∈ H^q(G, B₁)` the two connecting maps are adjoint up to the Leibniz sign:
+For $`x \in H^p(G, A_2)` and
+$`y \in H^q(G, B_1)` the two connecting maps are adjoint up to the Leibniz sign:
 
-```text
+```
 δ x ⌣ y = (-1)^(p+1) (x ⌣ δ y)   in H^{p+q+1}(G, C),
 ```
 
-because `δ x ⌣ y + (-1)^p (x ⌣ δ y)` is the coboundary of the cup of lifts. Three bidegrees
-have `p + q + 1 ≤ 2`, so three theorems exhaust this family too. These are the identities that
-make the duality maps `H^i(G, M) → H^{2-i}(G, M')^∨` of a Demushkin group commute with the long
-exact sequences, the step of Tate's argument that Serre records.
+because $`\delta x \smile y + (-1)^p (x \smile \delta y)` is the coboundary of the cup of lifts.
+Three bidegrees have $`p + q + 1 \le 2`, so three theorems exhaust this family too. These are the
+identities that make the duality maps $`H^i(G, M) \to H^{2-i}(G, M')^\vee` of a Demushkin group
+commute with the long exact sequences, the step of Tate's argument that Serre records.
 
 ## Main statements
 
-* `TauCeti.ContCohomology.explicitDelta0_explicitCup00_left`,
-  `explicitDelta1_explicitCup01_left` and `explicitDelta1_explicitCup10_left`: the three
-  first-variable identities, in bidegrees `(0,0)`, `(0,1)` and `(1,0)`.
-* `TauCeti.ContCohomology.explicitDelta0_explicitCup00_right`,
-  `explicitDelta1_explicitCup01_right` and `explicitDelta1_explicitCup10_right`: the three
-  second-variable identities, in bidegrees `(0,0)`, `(0,1)` and `(1,0)`, the last with its sign.
-* `TauCeti.ContCohomology.explicitCup10_explicitDelta0_eq_neg_explicitCup01_explicitDelta0`,
-  `explicitCup11_explicitDelta0_eq_neg_explicitCup02_explicitDelta1` and
-  `explicitCup20_explicitDelta1_eq_explicitCup11_explicitDelta0`: the three adjointness
-  identities for a pair of compatibly paired short exact sequences, in bidegrees `(0,0)`, `(0,1)`
-  and `(1,0)`.
+* {forward}`TauCeti.ContCohomology.explicitDelta0_explicitCup00_left`,
+  {forward (full := TauCeti.ContCohomology.explicitDelta1_explicitCup01_left)}`explicitDelta1_explicitCup01_left`
+  and
+  {forward (full := TauCeti.ContCohomology.explicitDelta1_explicitCup10_left)}`explicitDelta1_explicitCup10_left`:
+  the three first-variable identities, in bidegrees $`(0,0)`, $`(0,1)` and $`(1,0)`.
+* {forward}`TauCeti.ContCohomology.explicitDelta0_explicitCup00_right`,
+  {forward (full := TauCeti.ContCohomology.explicitDelta1_explicitCup01_right)}`explicitDelta1_explicitCup01_right`
+  and
+  {forward (full := TauCeti.ContCohomology.explicitDelta1_explicitCup10_right)}`explicitDelta1_explicitCup10_right`:
+  the three second-variable identities, in bidegrees $`(0,0)`, $`(0,1)` and $`(1,0)`, the last with
+  its sign.
+* {forward}`TauCeti.ContCohomology.explicitCup10_explicitDelta0_eq_neg_explicitCup01_explicitDelta0`,
+  {forward (full := TauCeti.ContCohomology.explicitCup11_explicitDelta0_eq_neg_explicitCup02_explicitDelta1)}`explicitCup11_explicitDelta0_eq_neg_explicitCup02_explicitDelta1`
+  and
+  {forward (full := TauCeti.ContCohomology.explicitCup20_explicitDelta1_eq_explicitCup11_explicitDelta0)}`explicitCup20_explicitDelta1_eq_explicitCup11_explicitDelta0`:
+  the three adjointness identities for a pair of compatibly paired short exact sequences, in
+  bidegrees $`(0,0)`, $`(0,1)` and $`(1,0)`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.4.3) and
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.4.3) and
   (1.4.5): the compatibility of the cup product with the connecting homomorphisms.
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., I §0, the cup-product properties
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., I §0, the cup-product properties
   (0.1.1)-(0.1.6), stated with the same sign conventions.
-* J.-P. Serre, *Structure de certains pro-p-groupes (d'après Demuškin)*, Séminaire Bourbaki 8
+* J.-P. Serre, _Structure de certains pro-p-groupes (d'après Demuškin)_, Séminaire Bourbaki 8
   (1962/63), exposé 252, §9.1: Tate's duality argument, which uses the adjointness identities
   to compare the long exact sequences of a finite module and of its dual.
 -/
@@ -131,9 +145,10 @@ variable {G : Type*} [Group G] [TopologicalSpace G]
 
 include hequiv hincl hproj
 
-/-- **`δ⁰` passes through the `(0,0)` cup in the first variable.** For an invariant `x` of `A''`
-and an invariant `y` of `B`, the class `δ⁰ (x ⌣ y) ∈ H¹(G, C')` is `δ⁰ x ⌣ y`, the `(1,0)` cup
-against the pairing `μ'` of the sub-objects. -/
+/-- *$`\delta^0` passes through the $`(0,0)` cup in the first variable.* For an invariant {lean}`x`
+of {lean}`A''` and an invariant {lean}`y` of {lean}`B`, the class
+$`\delta^0(x \smile y) \in H^1(G, C')` is $`\delta^0 x \smile y`, the $`(1,0)` cup against the
+pairing {lean}`μ'` of the sub-objects. -/
 theorem explicitDelta0_explicitCup00_left (x : H0 G A'') (y : H0 G B) :
     SC.explicitDelta0 (explicitCup00 G A'' B C'' μ'' hequiv'' x y) =
       explicitCup10 G A' B C' μ' hμ' hequiv' (SA.explicitDelta0 x) y := by
@@ -147,9 +162,9 @@ theorem explicitDelta0_explicitCup00_left (x : H0 G A'') (y : H0 G B) :
 
 variable [ContinuousMul G] [ContinuousSMul G C'']
 
-/-- **`δ¹` passes through the `(1,0)` cup in the first variable.** For a class `x ∈ H¹(G, A'')`
-and an invariant `y` of `B`, the class `δ¹ (x ⌣ y) ∈ H²(G, C')` is the `(2,0)` cup
-`δ¹ x ⌣ y`. -/
+/-- *$`\delta^1` passes through the $`(1,0)` cup in the first variable.* For a class
+$`x \in H^1(G, A'')` and an invariant {lean}`y` of {lean}`B`, the class
+$`\delta^1(x \smile y) \in H^2(G, C')` is the $`(2,0)` cup $`\delta^1 x \smile y`. -/
 theorem explicitDelta1_explicitCup10_left [ContinuousSMul G A''] (x : H1 G A'') (y : H0 G B) :
     SC.explicitDelta1 (explicitCup10 G A'' B C'' μ'' hμ'' hequiv'' x y) =
       explicitCup20 G A' B C' μ' hμ' hequiv' (SA.explicitDelta1 x) y := by
@@ -161,8 +176,9 @@ theorem explicitDelta1_explicitCup10_left [ContinuousSMul G A''] (x : H1 G A'') 
 
 include hμ
 
-/-- **`δ¹` passes through the `(0,1)` cup in the first variable.** For an invariant `x` of `A''`
-and a class `y ∈ H¹(G, B)`, the class `δ¹ (x ⌣ y) ∈ H²(G, C')` is the `(1,1)` cup `δ⁰ x ⌣ y`. -/
+/-- *$`\delta^1` passes through the $`(0,1)` cup in the first variable.* For an invariant {lean}`x`
+of {lean}`A''` and a class $`y \in H^1(G, B)`, the class $`\delta^1(x \smile y) \in H^2(G, C')` is
+the $`(1,1)` cup $`\delta^0 x \smile y`. -/
 theorem explicitDelta1_explicitCup01_left [IsTopologicalAddGroup B] [ContinuousSMul G B]
     (x : H0 G A'') (y : H1 G B) :
     SC.explicitDelta1 (explicitCup01 G A'' B C'' μ'' hμ'' hequiv'' x y) =
@@ -229,9 +245,10 @@ variable {G : Type*} [Group G] [TopologicalSpace G]
 
 include hequiv hincl hproj
 
-/-- **`δ⁰` passes through the `(0,0)` cup in the second variable.** For an invariant `x` of `A`
-and an invariant `y` of `B''`, the class `δ⁰ (x ⌣ y) ∈ H¹(G, C')` is the `(0,1)` cup
-`x ⌣ δ⁰ y`; the sign `(-1)^p` is `1` because `x` has degree `0`. -/
+/-- *$`\delta^0` passes through the $`(0,0)` cup in the second variable.* For an invariant {lean}`x`
+of {lean}`A` and an invariant {lean}`y` of {lean}`B''`, the class
+$`\delta^0(x \smile y) \in H^1(G, C')` is the $`(0,1)` cup $`x \smile \delta^0 y`; the sign
+$`(-1)^p` is $`1` because {lean}`x` has degree $`0`. -/
 theorem explicitDelta0_explicitCup00_right (x : H0 G A) (y : H0 G B'') :
     SC.explicitDelta0 (explicitCup00 G A B'' C'' μ'' hequiv'' x y) =
       explicitCup01 G A B' C' μ' hμ' hequiv' x (SB.explicitDelta0 y) := by
@@ -245,9 +262,9 @@ theorem explicitDelta0_explicitCup00_right (x : H0 G A) (y : H0 G B'') :
 
 variable [ContinuousMul G] [ContinuousSMul G C'']
 
-/-- **`δ¹` passes through the `(0,1)` cup in the second variable.** For an invariant `x` of `A`
-and a class `y ∈ H¹(G, B'')`, the class `δ¹ (x ⌣ y) ∈ H²(G, C')` is the `(0,2)` cup
-`x ⌣ δ¹ y`. -/
+/-- *$`\delta^1` passes through the $`(0,1)` cup in the second variable.* For an invariant {lean}`x`
+of {lean}`A` and a class $`y \in H^1(G, B'')`, the class $`\delta^1(x \smile y) \in H^2(G, C')` is
+the $`(0,2)` cup $`x \smile \delta^1 y`. -/
 theorem explicitDelta1_explicitCup01_right [ContinuousSMul G B''] (x : H0 G A) (y : H1 G B'') :
     SC.explicitDelta1 (explicitCup01 G A B'' C'' μ'' hμ'' hequiv'' x y) =
       explicitCup02 G A B' C' μ' hμ' hequiv' x (SB.explicitDelta1 y) := by
@@ -259,9 +276,10 @@ theorem explicitDelta1_explicitCup01_right [ContinuousSMul G B''] (x : H0 G A) (
 
 include hμ
 
-/-- **`δ¹` passes through the `(1,0)` cup in the second variable, with a sign.** For a class
-`x ∈ H¹(G, A)` and an invariant `y` of `B''`, the class `δ¹ (x ⌣ y) ∈ H²(G, C')` is
-`-(x ⌣ δ⁰ y)`, the sign `(-1)^p` at `p = 1`. -/
+/-- *$`\delta^1` passes through the $`(1,0)` cup in the second variable, with a sign.* For a class
+$`x \in H^1(G, A)` and an invariant {lean}`y` of {lean}`B''`, the class
+$`\delta^1(x \smile y) \in H^2(G, C')` is $`-(x \smile \delta^0 y)`, the sign $`(-1)^p` at $`p = 1`.
+-/
 theorem explicitDelta1_explicitCup10_right [IsTopologicalAddGroup A] [ContinuousSMul G A]
     (x : H1 G A) (y : H0 G B'') :
     SC.explicitDelta1 (explicitCup10 G A B'' C'' μ'' hμ'' hequiv'' x y) =
@@ -289,12 +307,12 @@ section CompatiblyPaired
 
 /-! ### A pair of compatibly paired short exact sequences
 
-The connecting maps of `0 → A₁ → A → A₂ → 0` and of `0 → B₂ → B → B₁ → 0` are adjoint under
-pairings that make `A₁` orthogonal to `B₂`. Every coefficient module of the two sequences is
-discrete here, so the joint continuity of each pairing is automatic and is not taken as a
-hypothesis, and the equivariance of `μ₁` and `μ₂` follows from that of `μ` through the two
-compatibilities, so only `μ` is assumed equivariant; the common target `C` is any topological
-`G`-module. -/
+The connecting maps of $`0 \to A_1 \to A \to A_2 \to 0` and of $`0 \to B_2 \to B \to B_1 \to 0` are
+adjoint under pairings that make $`A_1` orthogonal to $`B_2`. Every coefficient module of the two
+sequences is discrete here, so the joint continuity of each pairing is automatic and is not taken as
+a hypothesis, and the equivariance of $`\mu_1` and $`\mu_2` follows from that of $`\mu` through the
+two compatibilities, so only $`\mu` is assumed equivariant; the common target $`C` is any
+topological $`G`-module. -/
 
 -- As above, the left-hand sides do not determine the second sequence and the other pairings.
 
@@ -319,13 +337,14 @@ section Incl
 
 include hincl
 
-/-- The pairing of the sub-object `A₁` with the quotient `B₁`, read on a preimage in `B`. -/
+/-- The pairing of the sub-object {lean}`A₁` with the quotient {lean}`B₁`, read on a preimage in
+{lean}`B`. -/
 private theorem pairing_incl_smul {a : A₁} {b : B} {y : B₁} (hb : SB.proj b = y) (g : G) :
     μ₁ a (g • y) = μ (SA.incl a) (g • b) := by
   rw [hincl, SB.proj_equivariant, hb]
 
-/-- **The pairing of the sub-object `A₁` with the quotient `B₁` is equivariant.** Lift `b` to
-`B` and read `μ₁` through `μ` on `SA.incl a`. -/
+/-- *The pairing of the sub-object {lean}`A₁` with the quotient {lean}`B₁` is equivariant.* Lift
+{lean}`b` to {lean}`B` and read {lean}`μ₁` through {lean}`μ` on {lean}`SA.incl a`. -/
 theorem equivariant_of_incl [DistribMulAction G C]
     (hequiv : ∀ (g : G) (a : A) (b : B), μ (g • a) (g • b) = g • μ a b)
     (g : G) (a : A₁) (b : B₁) : μ₁ (g • a) (g • b) = g • μ₁ a b := by
@@ -338,13 +357,14 @@ section Proj
 
 include hproj
 
-/-- The pairing of the quotient `A₂` with the sub-object `B₂`, read on a preimage in `A`. -/
+/-- The pairing of the quotient {lean}`A₂` with the sub-object {lean}`B₂`, read on a preimage in
+{lean}`A`. -/
 private theorem pairing_proj_incl {a : A} {x : A₂} (ha : SA.proj a = x) (b : B₂) :
     μ₂ x b = μ a (SB.incl b) := by
   rw [hproj, ha]
 
-/-- **The pairing of the quotient `A₂` with the sub-object `B₂` is equivariant.** Lift `a` to
-`A` and read `μ₂` through `μ` on `SB.incl b`. -/
+/-- *The pairing of the quotient {lean}`A₂` with the sub-object {lean}`B₂` is equivariant.* Lift
+{lean}`a` to {lean}`A` and read {lean}`μ₂` through {lean}`μ` on {lean}`SB.incl b`. -/
 theorem equivariant_of_proj [DistribMulAction G C]
     (hequiv : ∀ (g : G) (a : A) (b : B), μ (g • a) (g • b) = g • μ a b)
     (g : G) (a : A₂) (b : B₂) : μ₂ (g • a) (g • b) = g • μ₂ a b := by
@@ -361,8 +381,9 @@ variable [DistribMulAction G C]
 
 include hequiv hincl hproj
 
-/-- **The two `δ⁰` are anti-adjoint under the `(1,0)` and `(0,1)` cups.** For invariants `x` of `A₂`
-and `y` of `B₁`, the class `δ⁰ x ⌣ y ∈ H¹(G, C)` is `-(x ⌣ δ⁰ y)`. -/
+/-- *The two $`\delta^0` are anti-adjoint under the $`(1,0)` and $`(0,1)` cups.* For invariants
+{lean}`x` of {lean}`A₂` and {lean}`y` of {lean}`B₁`, the class $`\delta^0 x \smile y \in H^1(G, C)`
+is $`-(x \smile \delta^0 y)`. -/
 theorem explicitCup10_explicitDelta0_eq_neg_explicitCup01_explicitDelta0
     (x : H0 G A₂) (y : H0 G B₁) :
     explicitCup10 G A₁ B₁ C μ₁ continuous_of_discreteTopology
@@ -393,8 +414,9 @@ theorem explicitCup10_explicitDelta0_eq_neg_explicitCup01_explicitDelta0
 
 variable [ContinuousMul G]
 
-/-- **`δ⁰` and `δ¹` are anti-adjoint under the `(1,1)` and `(0,2)` cups.** For an invariant `x`
-of `A₂` and a class `y ∈ H¹(G, B₁)`, the class `δ⁰ x ⌣ y ∈ H²(G, C)` is `-(x ⌣ δ¹ y)`. -/
+/-- *$`\delta^0` and $`\delta^1` are anti-adjoint under the $`(1,1)` and $`(0,2)` cups.* For an
+invariant {lean}`x` of {lean}`A₂` and a class $`y \in H^1(G, B_1)`, the class
+$`\delta^0 x \smile y \in H^2(G, C)` is $`-(x \smile \delta^1 y)`. -/
 theorem explicitCup11_explicitDelta0_eq_neg_explicitCup02_explicitDelta1 [ContinuousSMul G B₁]
     (x : H0 G A₂) (y : H1 G B₁) :
     explicitCup11 G A₁ B₁ C μ₁ continuous_of_discreteTopology
@@ -427,9 +449,10 @@ theorem explicitCup11_explicitDelta0_eq_neg_explicitCup02_explicitDelta1 [Contin
       hbi', map_sub, map_add, AddMonoidHom.sub_apply, ← hequiv]
     abel
 
-/-- **`δ¹` and `δ⁰` are adjoint under the `(2,0)` and `(1,1)` cups.** For a class
-`x ∈ H¹(G, A₂)` and an invariant `y` of `B₁`, the class `δ¹ x ⌣ y ∈ H²(G, C)` is `x ⌣ δ⁰ y`;
-the sign `(-1)^(p+1)` is `1` because `x` has degree `1`. -/
+/-- *$`\delta^1` and $`\delta^0` are adjoint under the $`(2,0)` and $`(1,1)` cups.* For a class
+$`x \in H^1(G, A_2)` and an invariant {lean}`y` of {lean}`B₁`, the class
+$`\delta^1 x \smile y \in H^2(G, C)` is $`x \smile \delta^0 y`; the sign $`(-1)^{p+1}` is $`1`
+because {lean}`x` has degree $`1`. -/
 theorem explicitCup20_explicitDelta1_eq_explicitCup11_explicitDelta0 [ContinuousSMul G A₂]
     (x : H1 G A₂) (y : H0 G B₁) :
     explicitCup20 G A₁ B₁ C μ₁ continuous_of_discreteTopology

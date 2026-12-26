@@ -7,61 +7,72 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.CrossedModule.H0
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.CrossedModule.H1
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the continuous cohomology of a crossed module
 
-Let a topological group `G` act on a crossed module `M : T → H` and a topological group `G'` act
-on a crossed module `M' : T' → H'`, compatibly with their structures, with `T` and `T'` discrete.
-A **compatible pair** is a continuous homomorphism `ψ : G' →ₜ* G` together with a morphism of
-crossed modules `f : M.Hom M'` whose components are equivariant along `ψ`:
+Let a topological group $`G` act on a crossed module $`M : T \to H` and a topological group $`G'`
+act on a crossed module $`M' : T' \to H'`, compatibly with their structures, with $`T` and $`T'`
+discrete. A *compatible pair* is a continuous homomorphism $`\psi` from $`G'` to $`G` together with
+a morphism of crossed modules $`f` from $`M` to $`M'` whose components are equivariant along
+$`\psi`:
 
-`f.left (ψ g • t) = g • f.left t` and `f.right (ψ g • h) = g • f.right h`.
+$`f_{\mathrm{left}}(\psi(g) \cdot t) = g \cdot f_{\mathrm{left}}(t)` and
+$`f_{\mathrm{right}}(\psi(g) \cdot h) = g \cdot f_{\mathrm{right}}(h)`.
 
-For `ψ` the identity this is a `G`-equivariant morphism of crossed modules; for `f` the identity
-and `ψ` the inclusion of a subgroup it gives restriction. A compatible pair induces
+For $`\psi` the identity this is a $`G`-equivariant morphism of crossed modules; for $`f` the
+identity and $`\psi` the inclusion of a subgroup it gives restriction. A compatible pair induces
 
-* a homomorphism `H⁰(G, T → H) →* H⁰(G', T' → H')`, `[(h, u)] ↦ [(f.right h, f.left ∘ u ∘ ψ)]`;
-* a map `H¹(G, T → H) → H¹(G', T' → H')` of pointed sets,
-  `[(p, u)] ↦ [(f.right ∘ p ∘ ψ, f.left ∘ u ∘ (ψ × ψ))]`, when `f.right` is continuous.
+* a homomorphism from $`H^0(G, T \to H)` to $`H^0(G', T' \to H')`,
+  $`[(h, u)] \mapsto [(f_{\mathrm{right}}(h), f_{\mathrm{left}} \circ u \circ \psi)]`;
+* a map $`H^1(G, T \to H) \to H^1(G', T' \to H')` of pointed sets,
+  $`[(p, u)] \mapsto [(f_{\mathrm{right}} \circ p \circ \psi, f_{\mathrm{left}} \circ u \circ (\psi \times \psi))]`,
+  when {name}`TauCeti.CrossedModule.Hom.right` of $`f` is continuous.
 
 These maps preserve identities and composition, and they commute with the maps of the exact
 sequence
 
-`Hᴳ → H⁰(G, T → H) → H¹(G, T) → H¹(G, H) → H¹(G, T → H)`
+$`H^G \to H^0(G, T \to H) \to H^1(G, T) \to H^1(G, H) \to H^1(G, T \to H)`
 
-of `TauCeti/RepresentationTheory/Homological/ContCohomology/Nonabelian/CrossedModule/H0.lean` and
-`TauCeti/RepresentationTheory/Homological/ContCohomology/Nonabelian/CrossedModule/H1.lean`, where
-the maps on `H¹(G, T)` and `H¹(G, H)` are those induced on nonabelian cohomology
-(`TauCeti.NonabelianH1.map`). This is the functoriality of the cohomology of crossed modules in
-both the coefficients and the group, used to compare the cohomology of two crossed modules along a
-morphism between them.
+of {module}`TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.CrossedModule.H0` and
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.CrossedModule.H1`, where
+the maps on $`H^1(G, T)` and $`H^1(G, H)` are those induced on nonabelian cohomology
+({name}`TauCeti.NonabelianH1.map`). This is the functoriality of the cohomology of crossed modules
+in both the coefficients and the group, used to compare the cohomology of two crossed modules along
+a morphism between them.
 
 ## Main definitions
 
-* `TauCeti.CrossedModule.ZeroCocycle.map`: the homomorphism of `0`-cocycles induced by a compatible
+* {forward}`TauCeti.CrossedModule.ZeroCocycle.map`: the homomorphism of $`0`-cocycles induced by a
+  compatible pair.
+* {forward}`TauCeti.CrossedModule.H0.map`: the homomorphism from $`H^0(G, T \to H)` to
+  $`H^0(G', T' \to H')`.
+* {forward}`TauCeti.CrossedModule.OneCocycle.map`: the map of $`1`-cocycles induced by a compatible
   pair.
-* `TauCeti.CrossedModule.H0.map`: the homomorphism `H⁰(G, T → H) →* H⁰(G', T' → H')`.
-* `TauCeti.CrossedModule.OneCocycle.map`: the map of `1`-cocycles induced by a compatible pair.
-* `TauCeti.CrossedModule.H1.map`: the map `H¹(G, T → H) → H¹(G', T' → H')`.
+* {forward}`TauCeti.CrossedModule.H1.map`: the map $`H^1(G, T \to H) \to H^1(G', T' \to H')`.
 
 ## Main results
 
-* `TauCeti.CrossedModule.H0.map_id`, `TauCeti.CrossedModule.H0.map_map`,
-  `TauCeti.CrossedModule.H1.map_id`, `TauCeti.CrossedModule.H1.map_map`: the identity pair induces
-  the identity, and the maps induced by compatible pairs compose.
-* `TauCeti.CrossedModule.H0.map_ofFixedPoints`, `TauCeti.CrossedModule.H0.toH1_map`,
-  `TauCeti.CrossedModule.map_continuousBoundary_map`, `TauCeti.CrossedModule.H1.map_ofH1`: the
-  induced maps commute with the maps `Hᴳ → H⁰(G, T → H)`, `H⁰(G, T → H) → H¹(G, T)`,
-  `H¹(G, T) → H¹(G, H)` and `H¹(G, H) → H¹(G, T → H)`.
+* {forward}`TauCeti.CrossedModule.H0.map_id`, {forward}`TauCeti.CrossedModule.H0.map_map`,
+  {forward}`TauCeti.CrossedModule.H1.map_id`, {forward}`TauCeti.CrossedModule.H1.map_map`: the
+  identity pair induces the identity, and the maps induced by compatible pairs compose.
+* {forward}`TauCeti.CrossedModule.H0.map_ofFixedPoints`,
+  {forward}`TauCeti.CrossedModule.H0.toH1_map`,
+  {forward}`TauCeti.CrossedModule.map_continuousBoundary_map`,
+  {forward}`TauCeti.CrossedModule.H1.map_ofH1`: the induced maps commute with the maps
+  $`H^G \to H^0(G, T \to H)`, $`H^0(G, T \to H) \to H^1(G, T)`, $`H^1(G, T) \to H^1(G, H)` and
+  $`H^1(G, H) \to H^1(G, T \to H)`.
 
 ## References
 
-* J.-P. Labesse, *Cohomologie, stabilisation et changement de base*, Astérisque 257 (1999),
+* J.-P. Labesse, _Cohomologie, stabilisation et changement de base_, Astérisque 257 (1999),
   §1.1–1.2.
-* M. Borovoi, *Abelian Galois cohomology of reductive groups*, Mem. Amer. Math. Soc. 626 (1998),
+* M. Borovoi, _Abelian Galois cohomology of reductive groups_, Mem. Amer. Math. Soc. 626 (1998),
   §3.
-* M. Kisin, *Mod p points on Shimura varieties of abelian type*, J. Amer. Math. Soc. 30 (2017),
+* M. Kisin, _Mod p points on Shimura varieties of abelian type_, J. Amer. Math. Soc. 30 (2017),
   §3.2.7.
 -/
 
@@ -86,8 +97,9 @@ variable [DiscreteTopology T] [DiscreteTopology T'] [M.IsEquivariant G] [M'.IsEq
   (ψ : G' →ₜ* G) (f : M.Hom M') (hl : ∀ (g : G') (t : T), f.left (ψ g • t) = g • f.left t)
   (hr : ∀ (g : G') (h : H), f.right (ψ g • h) = g • f.right h)
 
-/-- The homomorphism of `0`-cocycles `(h, u) ↦ (f.right h, f.left ∘ u ∘ ψ)` induced by a compatible
-pair `(ψ, f)`. -/
+/-- The homomorphism of $`0`-cocycles
+$`(h, u) \mapsto (f_{\mathrm{right}}(h), f_{\mathrm{left}} \circ u \circ \psi)` induced by a
+compatible pair $`(\psi, f)`. -/
 def map : ZeroCocycle G M →* ZeroCocycle G' M' where
   toFun z :=
     { elem := f.right z.elem
@@ -108,20 +120,20 @@ theorem map_cocycle (z : ZeroCocycle G M) :
     (map ψ f hl hr z).cocycle = z.cocycle.map ψ f.continuousLeft (f.continuousLeft_smul hl) :=
   (rfl)
 
-/-- A compatible pair sends the coboundary of `t` to the coboundary of `f.left t`. -/
+/-- A compatible pair sends the coboundary of {lean}`t` to the coboundary of {lean}`f.left t`. -/
 @[simp]
 theorem map_coboundary [ContinuousSMul G T] [ContinuousSMul G' T'] (t : T) :
     map ψ f hl hr (coboundary G M t) = coboundary G' M' (f.left t) :=
   ZeroCocycle.ext (by simp) (Cocycle.ext fun g ↦ by simp [hl])
 
-/-- The identity pair induces the identity on `0`-cocycles. -/
+/-- The identity pair induces the identity on $`0`-cocycles. -/
 @[simp]
 theorem map_id :
     map (ContinuousMonoidHom.id G) (Hom.id M) (fun _ _ ↦ by simp) (fun _ _ ↦ by simp) =
       MonoidHom.id (ZeroCocycle G M) :=
   MonoidHom.ext fun _ ↦ ZeroCocycle.ext (by simp) (Cocycle.ext fun _ ↦ by simp)
 
-/-- Mapping a `0`-cocycle twice agrees with mapping along the composite compatible pair. -/
+/-- Mapping a $`0`-cocycle twice agrees with mapping along the composite compatible pair. -/
 theorem map_map {G'' T'' H'' : Type*} [Group G''] [TopologicalSpace G''] [Group T'']
     [TopologicalSpace T''] [DiscreteTopology T''] [Group H''] [MulDistribMulAction G'' T'']
     [MulDistribMulAction G'' H''] {M'' : CrossedModule T'' H''} [M''.IsEquivariant G'']
@@ -142,8 +154,9 @@ variable [DiscreteTopology T] [ContinuousSMul G T] [DiscreteTopology T'] [Contin
   (hl : ∀ (g : G') (t : T), f.left (ψ g • t) = g • f.left t)
   (hr : ∀ (g : G') (h : H), f.right (ψ g • h) = g • f.right h)
 
-/-- The homomorphism `H⁰(G, T → H) →* H⁰(G', T' → H')`, `[(h, u)] ↦ [(f.right h, f.left ∘ u ∘ ψ)]`,
-induced by a compatible pair `(ψ, f)`. -/
+/-- The homomorphism from $`H^0(G, T \to H)` to $`H^0(G', T' \to H')`,
+$`[(h, u)] \mapsto [(f_{\mathrm{right}}(h), f_{\mathrm{left}} \circ u \circ \psi)]`, induced by a
+compatible pair $`(\psi, f)`. -/
 def map : H0 G M →* H0 G' M' :=
   liftHom (mk.comp (ZeroCocycle.map ψ f hl hr)) fun t ↦ by
     rw [MonoidHom.comp_apply, ZeroCocycle.map_coboundary, mk_eq_one_iff]
@@ -153,14 +166,14 @@ def map : H0 G M →* H0 G' M' :=
 theorem map_mk (z : ZeroCocycle G M) : map ψ f hl hr (mk z) = mk (ZeroCocycle.map ψ f hl hr z) :=
   liftHom_mk _ _ z
 
-/-- The identity pair induces the identity on `H⁰(G, T → H)`. -/
+/-- The identity pair induces the identity on $`H^0(G, T \to H)`. -/
 @[simp]
 theorem map_id :
     map (ContinuousMonoidHom.id G) (Hom.id M) (fun _ _ ↦ by simp) (fun _ _ ↦ by simp) =
       MonoidHom.id (H0 G M) :=
   hom_ext <| MonoidHom.ext fun z ↦ by simp
 
-/-- The maps induced on `H⁰` by compatible pairs compose. -/
+/-- The maps induced on $`H^0` by compatible pairs compose. -/
 theorem map_map {G'' T'' H'' : Type*} [Group G''] [TopologicalSpace G''] [Group T'']
     [TopologicalSpace T''] [DiscreteTopology T''] [Group H''] [MulDistribMulAction G'' T'']
     [MulDistribMulAction G'' H''] [ContinuousSMul G'' T''] {M'' : CrossedModule T'' H''}
@@ -173,16 +186,18 @@ theorem map_map {G'' T'' H'' : Type*} [Group G''] [TopologicalSpace G''] [Group 
   induction x using induction_on with | mk z =>
   rw [map_mk, map_mk, map_mk, ZeroCocycle.map_map]
 
-/-- The induced map on `H⁰` commutes with the map `Hᴳ →* H⁰(G, T → H)`: it sends the class of a
-fixed point `h` of `H` to the class of the fixed point `f.right h` of `H'`. -/
+/-- The induced map on $`H^0` commutes with the map $`H^G \to H^0(G, T \to H)` (a group
+homomorphism): it sends the class of a fixed point {lean}`h` of {lean}`H` to the class of the fixed
+point {lean}`f.right h` of {lean}`H'`.
+-/
 theorem map_ofFixedPoints (h : FixedPoints.subgroup G H) (h' : FixedPoints.subgroup G' H')
     (hh : (h' : H') = f.right h) :
     map ψ f hl hr (ofFixedPoints G M h) = ofFixedPoints G' M' h' := by
   rw [ofFixedPoints_apply, ofFixedPoints_apply, map_mk]
   exact congrArg mk (ZeroCocycle.ext (by simp [hh]) (Cocycle.ext fun g ↦ by simp))
 
-/-- The induced map on `H⁰` commutes with the map `H⁰(G, T → H) → H¹(G, T)` and the map induced on
-nonabelian `H¹`. -/
+/-- The induced map on $`H^0` commutes with the map $`H^0(G, T \to H) \to H^1(G, T)` and the map
+induced on nonabelian $`H^1`. -/
 @[simp]
 theorem toH1_map (x : H0 G M) :
     toH1 (map ψ f hl hr x) =
@@ -200,8 +215,8 @@ variable [DiscreteTopology T] [TopologicalSpace H] [TopologicalSpace H'] (ψ : G
   (f : M.Hom M') (hl : ∀ (g : G') (t : T), f.left (ψ g • t) = g • f.left t)
   (hr : ∀ (g : G') (h : H), f.right (ψ g • h) = g • f.right h) (hc : Continuous f.right)
 
-/-- The induced maps on nonabelian `H¹` commute with the maps `H¹(G, T) → H¹(G, H)` given by the
-boundaries. -/
+/-- The induced maps on nonabelian $`H^1` commute with the maps $`H^1(G, T) \to H^1(G, H)` given by
+the boundaries. -/
 theorem map_continuousBoundary_map [DiscreteTopology T'] [M.IsEquivariant G]
     [M'.IsEquivariant G'] (c : NonabelianH1 G T) :
     NonabelianH1.map ψ ⟨f.right, hc⟩ hr
@@ -216,8 +231,9 @@ theorem map_continuousBoundary_map [DiscreteTopology T'] [M.IsEquivariant G]
 
 namespace OneCocycle
 
-/-- The map of `1`-cocycles `(p, u) ↦ (f.right ∘ p ∘ ψ, f.left ∘ u ∘ (ψ × ψ))` induced by a
-compatible pair `(ψ, f)` with `f.right` continuous. -/
+/-- The map of $`1`-cocycles
+$`(p, u) \mapsto (f_{\mathrm{right}} \circ p \circ \psi, f_{\mathrm{left}} \circ u \circ (\psi \times \psi))`
+induced by a compatible pair $`(\psi, f)` with {lean}`f.right` continuous. -/
 def map (z : OneCocycle G M) : OneCocycle G' M' where
   cochain g := f.right (z.cochain (ψ g))
   defect g k := f.left (z.defect (ψ g) (ψ k))
@@ -237,26 +253,26 @@ theorem map_defect (z : OneCocycle G M) (g k : G') :
     (map ψ f hl hr hc z).defect g k = f.left (z.defect (ψ g) (ψ k)) :=
   (rfl)
 
-/-- A compatible pair sends the trivial `1`-cocycle to the trivial `1`-cocycle. -/
+/-- A compatible pair sends the trivial $`1`-cocycle to the trivial $`1`-cocycle. -/
 @[simp]
 theorem map_one : map ψ f hl hr hc (1 : OneCocycle G M) = 1 := by
   ext <;> simp
 
-/-- A compatible pair commutes with passing from a cocycle of `H` to a `1`-cocycle of the crossed
-module. -/
+/-- A compatible pair commutes with passing from a cocycle of {lean}`H` to a $`1`-cocycle of the
+crossed module. -/
 @[simp]
 theorem map_ofCocycle (c : Cocycle G H) :
     map ψ f hl hr hc (ofCocycle c) = ofCocycle (c.map ψ ⟨f.right, hc⟩ hr) := by
   ext <;> simp
 
-/-- The identity pair induces the identity on `1`-cocycles. -/
+/-- The identity pair induces the identity on $`1`-cocycles. -/
 @[simp]
 theorem map_id (z : OneCocycle G M) :
     map (ContinuousMonoidHom.id G) (Hom.id M) (fun _ _ ↦ by simp) (fun _ _ ↦ by simp)
       (by simpa using continuous_id) z = z := by
   ext <;> simp
 
-/-- Mapping a `1`-cocycle twice agrees with mapping along the composite compatible pair. -/
+/-- Mapping a $`1`-cocycle twice agrees with mapping along the composite compatible pair. -/
 theorem map_map [DiscreteTopology T'] {G'' T'' H'' : Type*} [Group G''] [TopologicalSpace G'']
     [Group T''] [TopologicalSpace T''] [Group H''] [TopologicalSpace H'']
     [MulDistribMulAction G'' T''] [MulDistribMulAction G'' H''] {M'' : CrossedModule T'' H''}
@@ -275,9 +291,9 @@ namespace H1
 
 variable [DiscreteTopology T'] [M.IsEquivariant G] [M'.IsEquivariant G']
 
-/-- The map `H¹(G, T → H) → H¹(G', T' → H')` of pointed sets,
-`[(p, u)] ↦ [(f.right ∘ p ∘ ψ, f.left ∘ u ∘ (ψ × ψ))]`, induced by a compatible pair `(ψ, f)` with
-`f.right` continuous. -/
+/-- The map $`H^1(G, T \to H) \to H^1(G', T' \to H')` of pointed sets,
+$`[(p, u)] \mapsto [(f_{\mathrm{right}} \circ p \circ \psi, f_{\mathrm{left}} \circ u \circ (\psi \times \psi))]`,
+induced by a compatible pair $`(\psi, f)` with {lean}`f.right` continuous. -/
 def map : H1 G M → H1 G' M' :=
   lift (fun z ↦ mk (z.map ψ f hl hr hc)) fun z z' h ↦ by
     obtain ⟨a, v, hp, hu⟩ := OneCocycle.equiv_iff.mp h
@@ -296,7 +312,7 @@ theorem map_mk (z : OneCocycle G M) : map ψ f hl hr hc (mk z) = mk (z.map ψ f 
 theorem map_one : map ψ f hl hr hc (1 : H1 G M) = 1 := by
   rw [one_def, map_mk, OneCocycle.map_one, mk_one]
 
-/-- The identity pair induces the identity on `H¹(G, T → H)`. -/
+/-- The identity pair induces the identity on $`H^1(G, T \to H)`. -/
 @[simp]
 theorem map_id :
     map (ContinuousMonoidHom.id G) (Hom.id M) (fun _ _ ↦ by simp) (fun _ _ ↦ by simp)
@@ -305,7 +321,7 @@ theorem map_id :
   induction x using induction_on with | mk z =>
   rw [map_mk, id_eq, OneCocycle.map_id]
 
-/-- The maps induced on `H¹` by compatible pairs compose. -/
+/-- The maps induced on $`H^1` by compatible pairs compose. -/
 theorem map_map {G'' T'' H'' : Type*} [Group G''] [TopologicalSpace G''] [Group T'']
     [TopologicalSpace T''] [DiscreteTopology T''] [Group H''] [TopologicalSpace H'']
     [MulDistribMulAction G'' T''] [MulDistribMulAction G'' H''] {M'' : CrossedModule T'' H''}
@@ -319,8 +335,8 @@ theorem map_map {G'' T'' H'' : Type*} [Group G''] [TopologicalSpace G''] [Group 
   induction x using induction_on with | mk z =>
   rw [map_mk, map_mk, map_mk, OneCocycle.map_map]
 
-/-- The induced map on `H¹(G, T → H)` commutes with the map `H¹(G, H) → H¹(G, T → H)` and the map
-induced on nonabelian `H¹`. -/
+/-- The induced map on $`H^1(G, T \to H)` commutes with the map $`H^1(G, H) \to H^1(G, T \to H)` and
+the map induced on nonabelian $`H^1`. -/
 @[simp]
 theorem map_ofH1 (c : NonabelianH1 G H) :
     map ψ f hl hr hc (ofH1 c) = ofH1 (NonabelianH1.map ψ ⟨f.right, hc⟩ hr c) := by

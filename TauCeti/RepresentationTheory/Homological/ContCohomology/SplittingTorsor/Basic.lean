@@ -9,65 +9,74 @@ public import Mathlib.Algebra.Torsor.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Product.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ShortExact
 public import TauCeti.Topology.Algebra.GroupAction.InternalHom.Pointwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The splitting torsor of a short exact sequence of discrete modules
 
-Let `0 → A → B → C → 0` be a short exact sequence of discrete `G`-modules, carried by
-`TauCeti.ContCohomology.DiscreteShortExact`. Its *additive* sections, the additive maps
-`s : C → B` with `proj ∘ s = id`, need not be equivariant. They form a torsor under the group
-`Hom_pt(C, A)` of additive maps `C → A` (two sections differ by a map `C → A`), and `G` acts on
-them by conjugation, `(g • s)(c) = g • s(g⁻¹ • c)`, compatibly with the conjugation action on
-`Hom_pt(C, A)`. The defect of a section from equivariance is the *splitting cocycle*
+Let $`0 \to A \to B \to C \to 0` be a short exact sequence of discrete $`G`-modules, carried by
+{name}`TauCeti.ContCohomology.DiscreteShortExact`. Its _additive_ sections, the additive maps
+$`s : C \to B` with $`\operatorname{proj} \circ s = \operatorname{id}`, need not be equivariant.
+They form a torsor under the group $`\operatorname{Hom}_{pt}(C, A)` of additive maps $`C \to A` (two
+sections differ by a map $`C \to A`), and $`G` acts on them by conjugation,
+$`(g \cdot s)(c) = g \cdot s(g^{-1} \cdot c)`, compatibly with the conjugation action on
+$`\operatorname{Hom}_{pt}(C, A)`. The defect of a section from equivariance is the _splitting
+cocycle_
 
-```text
+```
 γ(g) = g • s -ᵥ s,    incl (γ(g)(c)) = g • s(g⁻¹ • c) - s(c),
 ```
 
-a continuous `1`-cocycle with values in `TauCeti.PointwiseHom G C A`, the additive maps `C → A`
-with the topology of pointwise convergence. Replacing `s` by `u +ᵥ s` changes `γ` by the coboundary
-`d⁰ u`, so the class `[γ] ∈ H¹(G, Hom_pt(C, A))` depends only on the sequence, and it vanishes
+a continuous $`1`-cocycle with values in {name}`TauCeti.PointwiseHom` $`G` $`C` $`A`, the additive
+maps $`C \to A` with the topology of pointwise convergence. Replacing $`s` by $`u +_v s` changes
+$`\gamma` by the coboundary $`d^0 u`, so the class
+$`[\gamma] \in H^1(G, \operatorname{Hom}_{pt}(C, A))` depends only on the sequence, and it vanishes
 exactly when the sequence has an equivariant additive section.
 
-The pointwise topology matters: for `C` not finitely generated, `γ` is in general not continuous
-for the discrete topology on `Hom(C, A)`, although it always is for the pointwise one, since each
-`g ↦ γ(g)(c)` is continuous. For finitely generated `C` the two topologies agree
-(`TauCeti.PointwiseHom.internalHomHomeomorph`).
+The pointwise topology matters: for $`C` not finitely generated, $`\gamma` is in general not
+continuous for the discrete topology on $`\operatorname{Hom}(C, A)`, although it always is for the
+pointwise one, since each $`g \mapsto \gamma(g)(c)` is continuous. For finitely generated $`C` the
+two topologies agree ({name}`TauCeti.PointwiseHom.internalHomHomeomorph`).
 
-The connecting map `δ⁰ : H⁰(G, C) → H¹(G, A)` of the sequence is the `(1,0)` cup product with
-the splitting class, formed with the evaluation pairing `Hom_pt(C, A) × C → A`.
+The connecting map $`\delta^0 : H^0(G, C) \to H^1(G, A)` of the sequence is the $`(1,0)` cup product
+with the splitting class, formed with the evaluation pairing
+$`\operatorname{Hom}_{pt}(C, A) \times C \to A`.
 
 ## Main definitions
 
-* `TauCeti.ContCohomology.DiscreteShortExact.AddSection`: the additive sections of the projection.
-* The `AddTorsor (TauCeti.PointwiseHom G C A)` structure on additive sections, with
-  `(u +ᵥ s)(c) = s(c) + incl (u c)` and `incl ((s -ᵥ t) c) = s c - t c`, and the conjugation
-  `MulAction` of `G`.
-* `TauCeti.ContCohomology.DiscreteShortExact.splittingCocycle`: the cocycle `g ↦ g • s -ᵥ s`.
-* `TauCeti.ContCohomology.DiscreteShortExact.explicitSplittingClass`: its class in
-  `H¹(G, Hom_pt(C, A))`.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.AddSection`: the additive sections of the
+  projection.
+* The {name}`AddTorsor` ({name}`TauCeti.PointwiseHom` $`G` $`C` $`A`) structure on additive
+  sections, with $`(u +_v s)(c) = s(c) + \operatorname{incl}(u(c))` and
+  $`\operatorname{incl}((s -_v t)(c)) = s(c) - t(c)`, and the conjugation {name}`MulAction` of $`G`.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.splittingCocycle`: the cocycle
+  $`g \mapsto g \cdot s -_v s`.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.explicitSplittingClass`: its class in
+  $`H^1(G, \operatorname{Hom}_{pt}(C, A))`.
 
 ## Main statements
 
-* `TauCeti.ContCohomology.DiscreteShortExact.nonempty_addSection_iff`: additive sections exist
-  exactly when the inclusion `A → B` has an additive retraction.
-* `TauCeti.ContCohomology.DiscreteShortExact.splittingCocycle_mem_Z1`: the splitting cocycle is a
-  continuous `1`-cocycle for the pointwise topology.
-* `TauCeti.ContCohomology.DiscreteShortExact.splittingCocycle_vadd`: translating the section by
-  `u` adds the coboundary `d⁰ u`.
-* `TauCeti.ContCohomology.DiscreteShortExact.explicitSplittingClass_eq`: the class is that of the
-  splitting cocycle of any additive section.
-* `TauCeti.ContCohomology.DiscreteShortExact.explicitSplittingClass_eq_zero_iff`: the class vanishes
-  exactly when there is an equivariant additive section.
-* `δ⁰ c = [γ] ⌣ c`:
-  `TauCeti.ContCohomology.DiscreteShortExact.explicitDelta0_eq_explicitCup10_explicitSplittingClass`
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.nonempty_addSection_iff`: additive sections
+  exist exactly when the inclusion $`A \to B` has an additive retraction.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.splittingCocycle_mem_Z1`: the splitting
+  cocycle is a continuous $`1`-cocycle for the pointwise topology.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.splittingCocycle_vadd`: translating the
+  section by $`u` adds the coboundary $`d^0 u`.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.explicitSplittingClass_eq`: the class is that
+  of the splitting cocycle of any additive section.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.explicitSplittingClass_eq_zero_iff`: the class
+  vanishes exactly when there is an equivariant additive section.
+* $`\delta^0 c = [\gamma] \smile c`:
+  {forward}`TauCeti.ContCohomology.DiscreteShortExact.explicitDelta0_eq_explicitCup10_explicitSplittingClass`
 
 ## References
 
-* Y. Harpaz, O. Wittenberg, *The Massey vanishing conjecture for number fields*, §5, Lemma 5.5:
-  the splitting cocycle and the formula for the connecting map as a cup product with its class.
-  The source works with the discrete topology on `Hom(C, A)`, which is correct for finitely
-  generated `C`; the pointwise topology used here removes that restriction.
+* Y. Harpaz, O. Wittenberg, _The Massey vanishing conjecture for number fields_, §5, Lemma 5.5: the
+  splitting cocycle and the formula for the connecting map as a cup product with its class. The
+  source works with the discrete topology on $`\operatorname{Hom}(C, A)`, which is correct for
+  finitely generated $`C`; the pointwise topology used here removes that restriction.
 -/
 
 public section
@@ -86,14 +95,14 @@ variable {G : Type u} [Monoid G]
   {C : Type vC} [AddCommGroup C] [TopologicalSpace C] [DiscreteTopology C] [DistribMulAction G C]
   (S : DiscreteShortExact G A B C)
 
-/-- An additive section of the projection of a short exact sequence `0 → A → B → C → 0` of
-discrete `G`-modules: an additive homomorphism `s : C → B` with `proj (s c) = c`. It need not be
-`G`-equivariant; `TauCeti.ContCohomology.DiscreteShortExact.splittingCocycle` measures the
-failure. -/
+/-- An additive section of the projection of a short exact sequence $`0 \to A \to B \to C \to 0` of
+discrete {lean}`G`-modules: an additive homomorphism $`s : C \to B` with
+$`\operatorname{proj}(s(c)) = c`. It need not be {lean}`G`-equivariant;
+{forward}`TauCeti.ContCohomology.DiscreteShortExact.splittingCocycle` measures the failure. -/
 structure AddSection where
-  /-- The underlying additive homomorphism `C → B`. -/
+  /-- The underlying additive homomorphism $`C \to B`. -/
   toAddMonoidHom : C →+ B
-  /-- The section lies over the identity of `C`. -/
+  /-- The section lies over the identity of {lean}`C`. -/
   proj_apply' : ∀ c : C, S.proj (toAddMonoidHom c) = c
 
 namespace AddSection
@@ -123,12 +132,13 @@ theorem coe_toAddMonoidHom (s : S.AddSection) : ⇑s.toAddMonoidHom = s := (rfl)
 theorem coe_mk (s : C →+ B) (hs : ∀ c : C, S.proj (s c) = c) :
     ⇑(⟨s, hs⟩ : S.AddSection) = s := (rfl)
 
-/-- A section lies over the identity of `C`. -/
+/-- A section lies over the identity of {lean}`C`. -/
 @[simp]
 theorem proj_apply (s : S.AddSection) (c : C) : S.proj (s c) = c :=
   s.proj_apply' c
 
-/-- The difference `s - t` of two sections takes values in the image of `incl`, by exactness. -/
+/-- The difference $`s - t` of two sections takes values in the image of {name}`incl`, by exactness.
+-/
 theorem sub_mem_range (s t : S.AddSection) (c : C) :
     (s.toAddMonoidHom - t.toAddMonoidHom) c ∈ S.incl.range := by
   rw [← S.exact.addMonoidHom_ker_eq, AddMonoidHom.mem_ker]
@@ -136,9 +146,9 @@ theorem sub_mem_range (s t : S.AddSection) (c : C) :
 
 end AddSection
 
-/-- **Additive sections exist exactly when the sequence splits additively**, that is, when the
-inclusion `A → B` has an additive retraction. This is Mathlib's splitting lemma
-`Function.Exact.split_tfae` over `ℤ`. -/
+/-- *Additive sections exist exactly when the sequence splits additively*, that is, when the
+inclusion $`A \to B` has an additive retraction. This is Mathlib's splitting lemma
+{name}`Function.Exact.split_tfae` over $`\mathbb{Z}`. -/
 theorem nonempty_addSection_iff :
     Nonempty S.AddSection ↔ ∃ r : B →+ A, ∀ a : A, r (S.incl a) = a := by
   have h := (Function.Exact.split_tfae (R := ℤ) (f := S.incl.toIntLinearMap)
@@ -153,7 +163,8 @@ theorem nonempty_addSection_iff :
 
 /-! ### The torsor structure -/
 
-/-- Sections are translated by additive maps `u : C → A`: `(u +ᵥ s)(c) = s(c) + incl (u c)`. -/
+/-- Sections are translated by additive maps $`u : C \to A`:
+$`(u +_v s)(c) = s(c) + \operatorname{incl}(u(c))`. -/
 instance : VAdd (PointwiseHom G C A) S.AddSection where
   vadd u s := ⟨s.toAddMonoidHom + S.incl.comp (PointwiseHom.evalPairing u), fun c => by simp⟩
 
@@ -167,21 +178,21 @@ theorem AddSection.vadd_apply (u : PointwiseHom G C A) (s : S.AddSection) (c : C
   rw [← AddSection.coe_toAddMonoidHom, AddSection.toAddMonoidHom_vadd]
   simp [PointwiseHom.evalPairing_apply]
 
-/-- Two sections differ by an additive map `C → A`, characterized by
-`TauCeti.ContCohomology.DiscreteShortExact.AddSection.incl_vsub_apply`. -/
+/-- Two sections differ by an additive map $`C \to A`, characterized by
+{forward}`TauCeti.ContCohomology.DiscreteShortExact.AddSection.incl_vsub_apply`. -/
 noncomputable instance : VSub (PointwiseHom G C A) S.AddSection where
   vsub s t := PointwiseHom.of G <|
     (AddMonoidHom.ofInjective S.incl_injective).symm.toAddMonoidHom.comp
       ((s.toAddMonoidHom - t.toAddMonoidHom).codRestrict S.incl.range (s.sub_mem_range t))
 
-/-- The difference of two sections, as the preimage under `incl` of `s - t`. -/
+/-- The difference of two sections, as the preimage under {name}`incl` of $`s - t`. -/
 theorem AddSection.vsub_def (s t : S.AddSection) :
     (s -ᵥ t : PointwiseHom G C A) = PointwiseHom.of G
       ((AddMonoidHom.ofInjective S.incl_injective).symm.toAddMonoidHom.comp
         ((s.toAddMonoidHom - t.toAddMonoidHom).codRestrict S.incl.range (s.sub_mem_range t))) :=
   (rfl)
 
-/-- The difference of two sections, viewed in `B`. -/
+/-- The difference of two sections, viewed in {lean}`B`. -/
 @[simp]
 theorem AddSection.incl_vsub_apply (s t : S.AddSection) (c : C) :
     S.incl ((s -ᵥ t : PointwiseHom G C A) c) = s c - t c := by
@@ -193,7 +204,7 @@ instance : AddAction (PointwiseHom G C A) S.AddSection where
   zero_vadd s := AddSection.ext fun c => by simp
   add_vadd u v s := AddSection.ext fun c => by simp [add_assoc, add_comm]
 
-/-- **The additive sections form a torsor** under the additive maps `C → A`, as soon as there is
+/-- *The additive sections form a torsor* under the additive maps $`C \to A`, as soon as there is
 one. -/
 noncomputable instance [Nonempty S.AddSection] :
     AddTorsor (PointwiseHom G C A) S.AddSection where
@@ -212,7 +223,8 @@ variable {G : Type u} [Group G]
   {C : Type vC} [AddCommGroup C] [TopologicalSpace C] [DiscreteTopology C] [DistribMulAction G C]
   (S : DiscreteShortExact G A B C)
 
-/-- `G` acts on additive sections by conjugation, `(g • s)(c) = g • s(g⁻¹ • c)`. -/
+/-- {lean}`G` acts on additive sections by conjugation,
+$`(g \cdot s)(c) = g \cdot s(g^{-1} \cdot c)`. -/
 instance : SMul G S.AddSection where
   smul g s := ⟨homAction g s.toAddMonoidHom, fun c => by
     rw [homAction_apply, S.proj_equivariant, AddSection.coe_toAddMonoidHom,
@@ -232,7 +244,7 @@ instance : MulAction G S.AddSection where
   one_smul s := AddSection.ext fun c => by simp
   mul_smul g h s := AddSection.ext fun c => by simp [mul_smul]
 
-/-- A section is fixed by `g` exactly when it commutes with the action of `g`. -/
+/-- A section is fixed by {lean}`g` exactly when it commutes with the action of {lean}`g`. -/
 theorem AddSection.smul_eq_self_iff {g : G} {s : S.AddSection} :
     g • s = s ↔ ∀ c : C, s (g • c) = g • s c := by
   have hconj := homAction_eq_self_iff (G := G) (g := g) (φ := s.toAddMonoidHom)
@@ -250,28 +262,29 @@ theorem AddSection.smul_vsub (g : G) (s t : S.AddSection) :
     (g • s -ᵥ g • t : PointwiseHom G C A) = g • (s -ᵥ t) :=
   PointwiseHom.ext fun c => S.incl_injective (by simp [S.incl_equivariant, smul_sub])
 
-/-- **The splitting cocycle** of an additive section `s`, `γ(g) = g • s -ᵥ s`: the map
-`c ↦ g • s(g⁻¹ • c) - s(c)`, with values in `A`. -/
+/-- *The splitting cocycle* of an additive section {lean}`s`, $`\gamma(g) = g \cdot s -_v s`: the
+map $`c \mapsto g \cdot s(g^{-1} \cdot c) - s(c)`, with values in {lean}`A`. -/
 noncomputable def splittingCocycle (s : S.AddSection) : G → PointwiseHom G C A :=
   fun g => g • s -ᵥ s
 
 theorem splittingCocycle_apply (s : S.AddSection) (g : G) :
     S.splittingCocycle s g = g • s -ᵥ s := (rfl)
 
-/-- The splitting cocycle, viewed in `B`. -/
+/-- The splitting cocycle, viewed in {lean}`B`. -/
 @[simp]
 theorem incl_splittingCocycle_apply (s : S.AddSection) (g : G) (c : C) :
     S.incl (S.splittingCocycle s g c) = g • s (g⁻¹ • c) - s c := by
   simp [splittingCocycle_apply]
 
-/-- The splitting cocycle satisfies the `1`-cocycle identity `γ(gh) = g • γ(h) + γ(g)`. -/
+/-- The splitting cocycle satisfies the $`1`-cocycle identity
+$`\gamma(gh) = g \cdot \gamma(h) + \gamma(g)`. -/
 theorem isCocycle₁_splittingCocycle (s : S.AddSection) :
     groupCohomology.IsCocycle₁ (S.splittingCocycle s) := fun g h => by
   have : Nonempty S.AddSection := ⟨s⟩
   simp only [splittingCocycle_apply]
   rw [← AddSection.smul_vsub, ← mul_smul, vsub_add_vsub_cancel]
 
-/-- **Translating a section by `u` adds the coboundary `d⁰ u`** to its splitting cocycle. -/
+/-- *Translating a section by {lean}`u` adds the coboundary $`d^0 u`* to its splitting cocycle. -/
 theorem splittingCocycle_vadd (u : PointwiseHom G C A) (s : S.AddSection) :
     S.splittingCocycle (u +ᵥ s) = d0 G (PointwiseHom G C A) u + S.splittingCocycle s := by
   have : Nonempty S.AddSection := ⟨s⟩
@@ -289,25 +302,27 @@ section Topology
 
 variable [TopologicalSpace G] [ContinuousInv G] [ContinuousSMul G B] [ContinuousSMul G C]
 
-/-- **The splitting cocycle is continuous** for the pointwise topology on `Hom_pt(C, A)`: each
-`g ↦ γ(g)(c)` is continuous because `B` and `C` are discrete. -/
+/-- *The splitting cocycle is continuous* for the pointwise topology on
+$`\operatorname{Hom}_{pt}(C, A)`: each $`g \mapsto \gamma(g)(c)` is continuous because {lean}`B` and
+{lean}`C` are discrete. -/
 theorem continuous_splittingCocycle (s : S.AddSection) : Continuous (S.splittingCocycle s) :=
   PointwiseHom.continuous_iff.2 fun c => continuous_of_injective_comp S.incl_injective <| by
     simp only [incl_splittingCocycle_apply]
     exact (continuous_id.smul ((continuous_of_discreteTopology (f := s)).comp
       (continuous_inv.smul continuous_const))).sub continuous_const
 
-/-- The splitting cocycle is a continuous `1`-cocycle with values in `Hom_pt(C, A)`. -/
+/-- The splitting cocycle is a continuous $`1`-cocycle with values in
+$`\operatorname{Hom}_{pt}(C, A)`. -/
 theorem splittingCocycle_mem_Z1 (s : S.AddSection) :
     S.splittingCocycle s ∈ Z1 G (PointwiseHom G C A) :=
   mem_Z1_iff.2 ⟨S.continuous_splittingCocycle s, S.isCocycle₁_splittingCocycle s⟩
 
 variable [ContinuousSMul G A]
 
-/-- **The splitting class** `[γ] ∈ H¹(G, Hom_pt(C, A))` of a sequence that splits additively, in
-the explicit inhomogeneous `H1`: the class of the splitting cocycle of an additive section, which
-does not depend on the section
-(`TauCeti.ContCohomology.DiscreteShortExact.explicitSplittingClass_eq`). -/
+/-- *The splitting class* $`[\gamma] \in H^1(G, \operatorname{Hom}_{pt}(C, A))` of a sequence that
+splits additively, in the explicit inhomogeneous {name}`H1`: the class of the splitting cocycle of
+an additive section, which does not depend on the section
+({forward}`TauCeti.ContCohomology.DiscreteShortExact.explicitSplittingClass_eq`). -/
 noncomputable def explicitSplittingClass [Nonempty S.AddSection] : H1 G (PointwiseHom G C A) :=
   H1pi G _ ⟨S.splittingCocycle (Classical.arbitrary _), S.splittingCocycle_mem_Z1 _⟩
 
@@ -321,8 +336,8 @@ theorem explicitSplittingClass_eq [Nonempty S.AddSection] (s : S.AddSection) :
   rw [h, add_sub_cancel_right]
   exact d0_mem_B1 _
 
-/-- **The splitting class vanishes exactly when the sequence has an equivariant additive
-section.** -/
+/-- *The splitting class vanishes exactly when the sequence has an equivariant additive
+section.* -/
 theorem explicitSplittingClass_eq_zero_iff [Nonempty S.AddSection] :
     S.explicitSplittingClass = 0 ↔ ∃ s : S.AddSection, ∀ (g : G) (c : C), s (g • c) = g • s c := by
   simp_rw [← AddSection.smul_eq_self_iff, ← splittingCocycle_eq_zero_iff]
@@ -338,9 +353,11 @@ theorem explicitSplittingClass_eq_zero_iff [Nonempty S.AddSection] :
     rw [hs]
     exact zero_mem _
 
-/-- **The connecting map `δ⁰` is the cup product with the splitting class**: for an invariant
-`c ∈ H⁰(G, C)`, `δ⁰ c = [γ] ⌣ c`, the `(1,0)` cup product formed with the evaluation pairing
-`Hom_pt(C, A) × C → A`. On representatives, `δ⁰ c` is the class of `g ↦ γ(g)(c)`. -/
+/-- *The connecting map $`\delta^0` is the cup product with the splitting class*: for an invariant
+$`c \in H^0(G, C)`, $`\delta^0 c = [\gamma] \smile c`, the $`(1,0)` cup product formed with the
+evaluation pairing $`\operatorname{Hom}_{pt}(C, A) \times C \to A`. On representatives,
+$`\delta^0 c` is the class of $`g \mapsto \gamma(g)(c)`.
+-/
 theorem explicitDelta0_eq_explicitCup10_explicitSplittingClass [Nonempty S.AddSection]
     (c : H0 G C) :
     S.explicitDelta0 c =

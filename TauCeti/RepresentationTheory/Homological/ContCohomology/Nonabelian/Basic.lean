@@ -8,79 +8,88 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Actions
 public import TauCeti.GroupTheory.CrossedCocycle.Basic
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous nonabelian first cohomology
 
-Let a group `G` with a topology act on a group `A` with a topology by group automorphisms
-(`MulDistribMulAction G A`); `A` need not be commutative. A **continuous `1`-cocycle** is a
-continuous map `f : G → A` with
+Let a group $`G` with a topology act on a group $`A` with a topology by group automorphisms
+({name}`MulDistribMulAction` of $`G` on $`A`); $`A` need not be commutative. A *continuous
+$`1`-cocycle* is a continuous map $`f : G \to A` with
 
-`f (g * h) = f g * g • f h`,
+$`f(g \cdot h) = f(g) \cdot g \cdot f(h)`,
 
-and two cocycles `f, f'` are **cohomologous** when `f' g = a⁻¹ * f g * g • a` for one `a : A`
-and all `g`. The quotient is the pointed set `H¹(G, A)`, whose base point is the class of the
-trivial cocycle. For a commutative `A` the cocycles and the relation are the classical ones of
-abelian first cohomology, written multiplicatively; for a general `A` the quotient carries no group
-structure, and only its base point is distinguished.
+and two cocycles $`f, f'` are *cohomologous* when $`f'(g) = a^{-1} \cdot f(g) \cdot g \cdot a` for
+one $`a : A` and all $`g`. The quotient is the pointed set $`H^1(G, A)`, whose base point is the
+class of the trivial cocycle. For a commutative $`A` the cocycles and the relation are the classical
+ones of abelian first cohomology, written multiplicatively; for a general $`A` the quotient carries
+no group structure, and only its base point is distinguished.
 
-This is the cohomology that classifies forms and twists: for a Galois extension with group `G`
-and an object whose automorphism group is `A`, the twists of the object are classified by
-`H¹(G, A)` (Serre, *Galois Cohomology*, III.1). For the twists of an elliptic curve, `G` is an
-absolute Galois group and `A` the automorphism group of the curve over a separable closure, with
+This is the cohomology that classifies forms and twists: for a Galois extension with group $`G`
+and an object whose automorphism group is $`A`, the twists of the object are classified by
+$`H^1(G, A)` (Serre, _Galois Cohomology_, III.1). For the twists of an elliptic curve, $`G` is an
+absolute Galois group and $`A` the automorphism group of the curve over a separable closure, with
 the discrete topology.
 
-Forgetting continuity, a cocycle is a crossed cocycle `TauCeti.CrossedCocycle α` for any action
-`α : G →* MulAut A` agreeing with `•`, and twisting by `a` is gauge by `a⁻¹`; the identities for
-cocycles at `1` and at inverses, the trivial cocycle and the twist are obtained from those of
-crossed cocycles.
+Forgetting continuity, a cocycle is a crossed cocycle {name}`TauCeti.CrossedCocycle` α for any
+action $`\alpha`, a monoid homomorphism from $`G` to {name}`MulAut` $`A`, agreeing with $`\bullet`,
+and twisting by $`a` is gauge by $`a^{-1}`; the identities for cocycles at $`1` and at inverses, the
+trivial cocycle and the twist are obtained from those of crossed cocycles.
 
-The functoriality is that of *compatible pairs*: a continuous homomorphism `ψ : G' →ₜ* G` and a
-continuous homomorphism `φ : A →ₜ* A'` with `φ (ψ g • a) = g • φ a` send cocycles to cocycles by
-`f ↦ φ ∘ f ∘ ψ`, preserving cohomology. Taking `ψ` to be the inclusion of a subgroup gives
-restriction. Inflation, the other named instance, is in
-`TauCeti/RepresentationTheory/Homological/ContCohomology/Nonabelian/Inflation.lean`.
+The functoriality is that of _compatible pairs_: a continuous homomorphism $`\psi` from $`G'` to
+$`G` and a continuous homomorphism $`\varphi` from $`A` to $`A'` with
+$`\varphi(\psi(g) \cdot a) = g \cdot \varphi(a)` send cocycles to cocycles by
+$`f \mapsto \varphi \circ f \circ \psi`, preserving cohomology. Taking $`\psi` to be the inclusion
+of a subgroup gives restriction. Inflation, the other named instance, is in
+{module -checked}`TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.Inflation`.
 
 ## Main definitions
 
-* `TauCeti.NonabelianH1.Cocycle G A`: the continuous `1`-cocycles of `G` with values in `A`.
-* `TauCeti.NonabelianH1.Cocycle.toCrossedCocycle`: the underlying crossed cocycle of a cocycle.
-* `TauCeti.NonabelianH1.Cocycle.setoid`: the cohomology relation on cocycles.
-* `TauCeti.NonabelianH1.Cocycle.twist`: the twist `g ↦ a⁻¹ * f g * g • a` of a cocycle by
-  `a : A`; two cocycles are cohomologous exactly when one is a twist of the other
-  (`TauCeti.NonabelianH1.Cocycle.equiv_iff_exists_twist_eq`). The left gauge action is
-  `a • f = f.twist a⁻¹`, with orbit relation `TauCeti.NonabelianH1.Cocycle.setoid_eq_orbitRel`.
-* `TauCeti.NonabelianH1.Cocycle.coboundary`: the cocycle `g ↦ u * (g • u)⁻¹`, obtained by
-  twisting the trivial cocycle by `u⁻¹`. Its class is the base point
-  (`TauCeti.NonabelianH1.mk_coboundary`).
-* `TauCeti.NonabelianH1 G A`: the pointed set `H¹(G, A)` of cohomology classes, with
-  `TauCeti.NonabelianH1.mk` the class of a cocycle and `TauCeti.NonabelianH1.lift` the descent of
-  functions of cocycles constant on classes.
-* `TauCeti.NonabelianH1.Cocycle.map` and `TauCeti.NonabelianH1.map`: the maps of cocycles and of
-  classes induced by a compatible pair.
-* `TauCeti.NonabelianH1.congr`: the bijection of classes induced by a bijection of cocycles that
-  preserves and reflects the cohomology relation.
-* `TauCeti.NonabelianH1.Cocycle.mapEquiv` and `TauCeti.NonabelianH1.mapEquiv`: the bijections of
-  cocycles and of classes induced by an equivariant isomorphism of topological coefficient groups.
-* `TauCeti.NonabelianH1.Cocycle.liftOfMemRange`: a cocycle with values in the range of an
+* {forward}`TauCeti.NonabelianH1.Cocycle` $`G` $`A`: the continuous $`1`-cocycles of $`G` with
+  values in $`A`.
+* {forward}`TauCeti.NonabelianH1.Cocycle.toCrossedCocycle`: the underlying crossed cocycle of a
+  cocycle.
+* {forward}`TauCeti.NonabelianH1.Cocycle.setoid`: the cohomology relation on cocycles.
+* {forward}`TauCeti.NonabelianH1.Cocycle.twist`: the twist
+  $`g \mapsto a^{-1} \cdot f(g) \cdot (g \cdot a)` of a cocycle by $`a : A`; two cocycles are
+  cohomologous exactly when one is a twist of the other
+  ({forward}`TauCeti.NonabelianH1.Cocycle.equiv_iff_exists_twist_eq`). The left gauge action is
+  $`a \cdot f`, the {forward}`TauCeti.NonabelianH1.Cocycle.twist` of $`f` by $`a^{-1}`, with orbit
+  relation {forward}`TauCeti.NonabelianH1.Cocycle.setoid_eq_orbitRel`.
+* {forward}`TauCeti.NonabelianH1.Cocycle.coboundary`: the cocycle
+  $`g \mapsto u \cdot (g \cdot u)^{-1}`, obtained by twisting the trivial cocycle by $`u^{-1}`. Its
+  class is the base point ({forward}`TauCeti.NonabelianH1.mk_coboundary`).
+* {forward}`TauCeti.NonabelianH1` $`G` $`A`: the pointed set $`H^1(G, A)` of cohomology classes,
+  with {forward}`TauCeti.NonabelianH1.mk` the class of a cocycle and
+  {forward}`TauCeti.NonabelianH1.lift` the descent of functions of cocycles constant on classes.
+* {forward}`TauCeti.NonabelianH1.Cocycle.map` and {forward}`TauCeti.NonabelianH1.map`: the maps of
+  cocycles and of classes induced by a compatible pair.
+* {forward}`TauCeti.NonabelianH1.congr`: the bijection of classes induced by a bijection of cocycles
+  that preserves and reflects the cohomology relation.
+* {forward}`TauCeti.NonabelianH1.Cocycle.mapEquiv` and {forward}`TauCeti.NonabelianH1.mapEquiv`: the
+  bijections of cocycles and of classes induced by an equivariant isomorphism of topological
+  coefficient groups.
+* {forward}`TauCeti.NonabelianH1.Cocycle.liftOfMemRange`: a cocycle with values in the range of an
   equivariant topological embedding, as a cocycle of its source.
-* `TauCeti.NonabelianH1.res`: restriction to a subgroup.
+* {forward}`TauCeti.NonabelianH1.res`: restriction to a subgroup.
 
 ## Main results
 
-* `TauCeti.NonabelianH1.mk_eq_mk_iff`: two cocycles have the same class exactly when they are
-  cohomologous.
-* `TauCeti.NonabelianH1.mk_eq_one_iff`: the class of a cocycle is the base point exactly when the
-  cocycle is a coboundary `g ↦ a⁻¹ * g • a`.
-* `TauCeti.NonabelianH1.map_one`, `TauCeti.NonabelianH1.map_id` and
-  `TauCeti.NonabelianH1.map_map`: the induced maps are maps of pointed sets, and the construction
-  is functorial.
+* {forward}`TauCeti.NonabelianH1.mk_eq_mk_iff`: two cocycles have the same class exactly when they
+  are cohomologous.
+* {forward}`TauCeti.NonabelianH1.mk_eq_one_iff`: the class of a cocycle is the base point exactly
+  when the cocycle is a coboundary $`g \mapsto a^{-1} \cdot g \cdot a`.
+* {forward}`TauCeti.NonabelianH1.map_one`, {forward}`TauCeti.NonabelianH1.map_id` and
+  {forward}`TauCeti.NonabelianH1.map_map`: the induced maps are maps of pointed sets, and the
+  construction is functorial.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Springer, 1997, I.5 and III.1.
-* M. Kim, *The motivic fundamental group of `P¹ ∖ {0, 1, ∞}` and the theorem of Siegel*,
-  Invent. Math. 161 (2005), §1, gauge action.
+* J.-P. Serre, _Galois Cohomology_, Springer, 1997, I.5 and III.1.
+* M. Kim, _The motivic fundamental group of $`P^1 \setminus \{0, 1, \infty\}` and the theorem of
+  Siegel_, Invent. Math. 161 (2005), §1, gauge action.
 -/
 
 public section
@@ -90,14 +99,14 @@ namespace TauCeti
 variable (G A : Type*) [Group G] [TopologicalSpace G] [Group A] [TopologicalSpace A]
   [MulDistribMulAction G A]
 
-/-- A **continuous `1`-cocycle** of `G` with values in the `G`-group `A`: a continuous map
-`f : G → A` with `f (g * h) = f g * g • f h`. -/
+/-- A *continuous $`1`-cocycle* of {lean}`G` with values in the {lean}`G`-group {lean}`A`: a
+continuous map $`f : G \to A` with $`f(g \cdot h) = f(g) \cdot g \cdot f(h)`. -/
 structure NonabelianH1.Cocycle where
   /-- The underlying function of a cocycle. -/
   toFun : G → A
   /-- A cocycle is continuous. -/
   continuous_toFun : Continuous toFun
-  /-- The cocycle identity `f (g * h) = f g * g • f h`. -/
+  /-- The cocycle identity $`f(g \cdot h) = f(g) \cdot g \cdot f(h)`. -/
   map_mul' : ∀ g h : G, toFun (g * h) = toFun g * g • toFun h
 
 namespace NonabelianH1
@@ -135,8 +144,8 @@ section CrossedCocycle
 
 variable {α : G →* MulAut A} (hα : ∀ g a, α g a = g • a)
 
-/-- The **underlying crossed cocycle** of a cocycle, for an action `α : G →* MulAut A` agreeing
-with `•`. -/
+/-- The *underlying crossed cocycle* of a cocycle, for an action {lean}`α : G →* MulAut A` agreeing
+with $`\bullet`. -/
 def toCrossedCocycle (f : Cocycle G A) : CrossedCocycle α :=
   ⟨f, fun g h ↦ by rw [f.apply_mul, hα]⟩
 
@@ -155,7 +164,7 @@ private theorem toMulAut_apply_eq_smul (g : G) (a : A) :
 
 end CrossedCocycle
 
-/-- A cocycle takes the value `1` at `1`. -/
+/-- A cocycle takes the value $`1` at $`1`. -/
 @[simp]
 theorem apply_one (f : Cocycle G A) : f 1 = 1 :=
   (f.toCrossedCocycle toMulAut_apply_eq_smul).apply_one
@@ -165,8 +174,8 @@ theorem apply_one (f : Cocycle G A) : f 1 = 1 :=
 theorem apply_inv (f : Cocycle G A) (g : G) : f g⁻¹ = g⁻¹ • (f g)⁻¹ :=
   (f.toCrossedCocycle toMulAut_apply_eq_smul).apply_inv g
 
-/-- The trivial cocycle `g ↦ 1`; its underlying crossed cocycle is the unit crossed cocycle
-(`TauCeti.NonabelianH1.Cocycle.toCrossedCocycle_one`). -/
+/-- The trivial cocycle $`g \mapsto 1`; its underlying crossed cocycle is the unit crossed cocycle
+({forward}`TauCeti.NonabelianH1.Cocycle.toCrossedCocycle_one`). -/
 instance : One (Cocycle G A) :=
   ⟨⟨fun _ ↦ 1, continuous_const, fun g _ ↦ by simp⟩⟩
 
@@ -182,8 +191,8 @@ theorem toCrossedCocycle_one {α : G →* MulAut A} (hα : ∀ g a, α g a = g �
 instance : Inhabited (Cocycle G A) :=
   ⟨1⟩
 
-/-- The **cohomology relation** on cocycles: `f ≈ f'` when `f' g = a⁻¹ * f g * g • a` for one
-`a : A` and all `g : G`. -/
+/-- The *cohomology relation* on cocycles: $`f \approx f'` when
+$`f'(g) = a^{-1} \cdot f(g) \cdot g \cdot a` for one $`a : A` and all $`g : G`. -/
 instance setoid : Setoid (Cocycle G A) where
   r f f' := ∃ a : A, ∀ g, f' g = a⁻¹ * f g * g • a
   iseqv := by
@@ -200,9 +209,10 @@ section Twist
 
 variable [ContinuousMul A] [ContinuousSMul G A]
 
-/-- The **twist** `g ↦ a⁻¹ * f g * g • a` of a cocycle `f` by `a : A`, the action of `A` on
-cocycles whose orbits are the cohomology classes. Its underlying crossed cocycle is the gauge by
-`a⁻¹` (`TauCeti.NonabelianH1.Cocycle.toCrossedCocycle_twist`). -/
+/-- The *twist* $`g \mapsto a^{-1} \cdot f(g) \cdot (g \cdot a)` of a cocycle {lean}`f` by $`a : A`,
+the action of {lean}`A` on cocycles whose orbits are the cohomology classes. Its underlying crossed
+cocycle is the gauge by $`a^{-1}` ({forward}`TauCeti.NonabelianH1.Cocycle.toCrossedCocycle_twist`).
+-/
 def twist (f : Cocycle G A) (a : A) : Cocycle G A where
   toFun g := a⁻¹ * f g * g • a
   continuous_toFun := by fun_prop
@@ -218,12 +228,13 @@ def twist (f : Cocycle G A) (a : A) : Cocycle G A where
 theorem twist_apply (f : Cocycle G A) (a : A) (g : G) : f.twist a g = a⁻¹ * f g * g • a :=
   (rfl)
 
-/-- The continuous coboundary `g ↦ u * (g • u)⁻¹` of `u : A`, obtained by twisting the
-trivial cocycle by `u⁻¹`. Multiplication on `A` and the action of `G` are continuous. -/
+/-- The continuous coboundary $`g \mapsto u \cdot (g \cdot u)^{-1}` of $`u : A`, obtained by
+twisting the trivial cocycle by $`u^{-1}`. Multiplication on {lean}`A` and the action of {lean}`G`
+are continuous. -/
 def coboundary (u : A) : Cocycle G A :=
   (1 : Cocycle G A).twist u⁻¹
 
-/-- The value of the coboundary of `u` at `g` is `u * (g • u)⁻¹`. -/
+/-- The value of the coboundary of {lean}`u` at {lean}`g` is $`u \cdot (g \cdot u)^{-1}`. -/
 @[simp]
 theorem coboundary_apply (u : A) (g : G) : coboundary u g = u * (g • u)⁻¹ := by
   calc
@@ -231,7 +242,7 @@ theorem coboundary_apply (u : A) (g : G) : coboundary u g = u * (g • u)⁻¹ :
       rw [coboundary, twist_apply]
     _ = u * (g • u)⁻¹ := by simp only [one_apply, inv_inv, mul_one, smul_inv']
 
-/-- The crossed cocycle underlying a twist by `a` is the gauge by `a⁻¹`. -/
+/-- The crossed cocycle underlying a twist by {lean}`a` is the gauge by $`a^{-1}`. -/
 @[simp]
 theorem toCrossedCocycle_twist {α : G →* MulAut A} (hα : ∀ g a, α g a = g • a)
     (f : Cocycle G A) (a : A) : (f.twist a).toCrossedCocycle hα = a⁻¹ • f.toCrossedCocycle hα :=
@@ -260,9 +271,9 @@ end Cocycle
 
 end NonabelianH1
 
-/-- The **continuous nonabelian first cohomology** `H¹(G, A)`: continuous `1`-cocycles of `G` with
-values in `A`, up to the cohomology relation. It is a pointed set, with base point the class of
-the trivial cocycle. -/
+/-- The *continuous nonabelian first cohomology* $`H^1(G, A)`: continuous $`1`-cocycles of {lean}`G`
+with values in {lean}`A`, up to the cohomology relation. It is a pointed set, with base point the
+class of the trivial cocycle. -/
 def NonabelianH1 : Type _ :=
   Quotient (NonabelianH1.Cocycle.setoid (G := G) (A := A))
 
@@ -298,7 +309,7 @@ theorem lift_mk {B : Sort*} (f : Cocycle G A → B) (hf : ∀ c d, c ≈ d → f
     (c : Cocycle G A) : lift f hf (mk c) = f c :=
   (rfl)
 
-/-- The base point of `H¹(G, A)`, the class of the trivial cocycle. -/
+/-- The base point of $`H^1(G, A)`, the class of the trivial cocycle. -/
 instance : One (NonabelianH1 G A) :=
   ⟨mk 1⟩
 
@@ -312,8 +323,8 @@ theorem one_def : (1 : NonabelianH1 G A) = mk 1 :=
 theorem mk_one : mk (1 : Cocycle G A) = 1 :=
   (rfl)
 
-/-- The class of a cocycle is the base point exactly when the cocycle is a **coboundary**
-`g ↦ a⁻¹ * g • a`. -/
+/-- The class of a cocycle is the base point exactly when the cocycle is a *coboundary*
+$`g \mapsto a^{-1} \cdot g \cdot a`. -/
 theorem mk_eq_one_iff {f : Cocycle G A} : mk f = 1 ↔ ∃ a : A, ∀ g, f g = a⁻¹ * g • a := by
   rw [one_def, eq_comm, mk_eq_mk_iff]
   simp only [Cocycle.one_apply, mul_one]
@@ -324,7 +335,7 @@ theorem mk_twist [ContinuousMul A] [ContinuousSMul G A] (f : Cocycle G A) (a : A
     mk (f.twist a) = mk f :=
   (Quotient.sound (f.equiv_twist a)).symm
 
-/-- The continuous coboundary of `u` represents the base point of `NonabelianH1 G A`. -/
+/-- The continuous coboundary of {lean}`u` represents the base point of {lean}`NonabelianH1 G A`. -/
 @[simp]
 theorem mk_coboundary [ContinuousMul A] [ContinuousSMul G A] (u : A) :
     mk (Cocycle.coboundary u : Cocycle G A) = 1 := by
@@ -335,8 +346,10 @@ section Map
 variable {G' A' : Type*} [Group G'] [TopologicalSpace G'] [Group A'] [TopologicalSpace A']
   [MulDistribMulAction G' A']
 
-/-- The cocycle `φ ∘ f ∘ ψ` induced by a **compatible pair** `(ψ, φ)`: continuous homomorphisms
-`ψ : G' →ₜ* G` and `φ : A →ₜ* A'` with `φ (ψ g • a) = g • φ a`. -/
+/-- The cocycle $`\varphi \circ f \circ \psi` induced by a *compatible pair* $`(\psi, \varphi)`:
+continuous homomorphisms {lean}`ψ : G' →ₜ* G` and {lean}`φ : A →ₜ* A'` with
+$`\varphi(\psi(g) \cdot a) = g \cdot \varphi(a)`.
+-/
 def Cocycle.map (ψ : G' →ₜ* G) (φ : A →ₜ* A') (h : ∀ (g : G') (a : A), φ (ψ g • a) = g • φ a)
     (f : Cocycle G A) : Cocycle G' A' where
   toFun g := φ (f (ψ g))
@@ -374,7 +387,7 @@ theorem Cocycle.map_map {G'' A'' : Type*} [Group G''] [TopologicalSpace G''] [Gr
   ext
   simp
 
-/-- The map `H¹(G, A) → H¹(G', A')` induced by a compatible pair `(ψ, φ)`. -/
+/-- The map $`H^1(G, A) \to H^1(G', A')` induced by a compatible pair $`(\psi, \varphi)`. -/
 def map (ψ : G' →ₜ* G) (φ : A →ₜ* A') (h : ∀ (g : G') (a : A), φ (ψ g • a) = g • φ a) :
     NonabelianH1 G A → NonabelianH1 G' A' :=
   Quotient.map (Cocycle.map ψ φ h) fun _ _ ⟨a, ha⟩ ↦
@@ -410,8 +423,8 @@ theorem map_map {G'' A'' : Type*} [Group G''] [TopologicalSpace G''] [Group A'']
   induction c using induction_on
   simpa only [map_mk] using congrArg mk (Cocycle.map_map _ ψ φ h ψ' φ' h')
 
-/-- The bijection `H¹(G, A) ≃ H¹(G', A')` induced by a bijection of cocycles that preserves and
-reflects the cohomology relation. -/
+/-- The bijection $`H^1(G, A) \simeq H^1(G', A')` induced by a bijection of cocycles that preserves
+and reflects the cohomology relation. -/
 def congr (e : Cocycle G A ≃ Cocycle G' A') (he : ∀ f f' : Cocycle G A, f ≈ f' ↔ e f ≈ e f') :
     NonabelianH1 G A ≃ NonabelianH1 G' A' :=
   Quotient.congr e he
@@ -435,13 +448,13 @@ open _root_.MulAction
 
 variable [ContinuousMul A] [ContinuousSMul G A]
 
-/-- The left gauge action, with inverse parameter relative to `Cocycle.twist`. -/
+/-- The left gauge action, with inverse parameter relative to {name}`Cocycle.twist`. -/
 instance : MulAction A (Cocycle G A) where
   smul a c := c.twist a⁻¹
   one_smul c := (congrArg c.twist inv_one).trans c.twist_one
   mul_smul a b c := (congrArg c.twist (mul_inv_rev a b)).trans (c.twist_twist b⁻¹ a⁻¹).symm
 
-/-- The gauge by `a` is the twist by `a⁻¹`. -/
+/-- The gauge by {lean}`a` is the twist by $`a^{-1}`. -/
 theorem Cocycle.smul_def (a : A) (c : Cocycle G A) : a • c = c.twist a⁻¹ :=
   (rfl)
 
@@ -480,8 +493,8 @@ theorem Cocycle.map_smul {G' B : Type*} [Group G'] [TopologicalSpace G'] [Group 
 end Gauge
 
 /-- An ambient twist between kernel-valued cocycles projects to an invariant. The pointwise
-hypothesis uses the parameter convention of `mk_eq_mk_iff` and needs no continuity of the
-operations on `U`. -/
+hypothesis uses the parameter convention of {name}`mk_eq_mk_iff` and needs no continuity of the
+operations on {lean}`U`. -/
 theorem apply_mem_fixedPoints_of_twist {U V : Type*} [Group U] [TopologicalSpace U]
     [MulDistribMulAction G U] [Group V] [MulDistribMulAction G V]
     {i : A →ₜ* U} {p : U →* V} {c d : Cocycle G A} {x : U}
@@ -497,8 +510,9 @@ section MapEquiv
 variable {A' : Type*} [Group A'] [TopologicalSpace A'] [MulDistribMulAction G A']
   (e : A ≃ₜ* A') (he : ∀ (g : G) (a : A), e (g • a) = g • e a)
 
-/-- An equivariant isomorphism of topological coefficient groups `e : A ≃ₜ* A'` identifies the
-cocycles with values in `A` with those with values in `A'`, by composition with `e`. -/
+/-- An equivariant isomorphism of topological coefficient groups {lean}`e : A ≃ₜ* A'` identifies the
+cocycles with values in {lean}`A` with those with values in {lean}`A'`, by composition with
+{lean}`e`. -/
 def Cocycle.mapEquiv : Cocycle G A ≃ Cocycle G A' where
   toFun := Cocycle.map (ContinuousMonoidHom.id G) e.toContinuousMonoidHom he
   invFun := Cocycle.map (ContinuousMonoidHom.id G) e.symm.toContinuousMonoidHom fun g a ↦
@@ -516,8 +530,8 @@ theorem Cocycle.mapEquiv_symm_apply (f : Cocycle G A') (g : G) :
     (Cocycle.mapEquiv e he).symm f g = e.symm (f g) :=
   (rfl)
 
-/-- The bijection `H¹(G, A) ≃ H¹(G, A')` induced by an equivariant isomorphism of topological
-coefficient groups `e : A ≃ₜ* A'`. -/
+/-- The bijection $`H^1(G, A) \simeq H^1(G, A')` induced by an equivariant isomorphism of
+topological coefficient groups {lean}`e : A ≃ₜ* A'`. -/
 def mapEquiv : NonabelianH1 G A ≃ NonabelianH1 G A' :=
   congr (Cocycle.mapEquiv e he) fun _ _ ↦
     ⟨fun ⟨a, ha⟩ ↦ ⟨e a, fun g ↦ by simp [ha, he]⟩,
@@ -553,11 +567,12 @@ section Lift
 
 variable {A' : Type*} [Group A'] [TopologicalSpace A'] [MulDistribMulAction G A']
 
-/-- **Lifting along an embedding**: a cocycle `f` of `A'` whose values lie in the range of a
-`G`-equivariant topological embedding `φ : A →ₜ* A'` is the image under `φ` of a cocycle of `A`,
-unique by `TauCeti.NonabelianH1.Cocycle.liftOfMemRange_map`. The equivariance of `φ` is stated as
-the compatibility of the pair `(ContinuousMonoidHom.id G, φ)`, the form taken by
-`TauCeti.NonabelianH1.Cocycle.map`. -/
+/-- *Lifting along an embedding*: a cocycle {lean}`f` of {lean}`A'` whose values lie in the range of
+a {lean}`G`-equivariant topological embedding {lean}`φ : A →ₜ* A'` is the image under {lean}`φ` of a
+cocycle of {lean}`A`, unique by {forward}`TauCeti.NonabelianH1.Cocycle.liftOfMemRange_map`. The
+equivariance of {lean}`φ` is stated as the compatibility of the pair
+{lean}`(ContinuousMonoidHom.id G, φ)`, the form taken by {name}`TauCeti.NonabelianH1.Cocycle.map`.
+-/
 noncomputable def Cocycle.liftOfMemRange (φ : A →ₜ* A') (hφ : Topology.IsEmbedding φ)
     (h : ∀ (g : G) (a : A), φ (ContinuousMonoidHom.id G g • a) = g • φ a) (f : Cocycle G A')
     (hf : ∀ g, f g ∈ Set.range φ) : Cocycle G A where
@@ -599,8 +614,8 @@ end Lift
 
 section Res
 
-/-- **Restriction** `H¹(G, A) → H¹(S, A)` to a subgroup `S`, carrying the subspace topology: the
-map induced by the inclusion of `S` and the identity of `A`. -/
+/-- *Restriction* $`H^1(G, A) \to H^1(S, A)` to a subgroup {lean}`S`, carrying the subspace
+topology: the map induced by the inclusion of {lean}`S` and the identity of {lean}`A`. -/
 def res (S : Subgroup G) : NonabelianH1 G A → NonabelianH1 S A :=
   map (ContinuousMonoidHom.subgroupSubtype S) (ContinuousMonoidHom.id A)
     (fun s a ↦ by simp [Subgroup.smul_def])

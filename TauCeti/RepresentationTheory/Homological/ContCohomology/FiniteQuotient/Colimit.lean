@@ -12,88 +12,96 @@ import TauCeti.RepresentationTheory.Homological.ContCohomology.FiniteQuotient.De
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.FiniteQuotient.Explicit
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Inflation.Basic
 public import TauCeti.Topology.Algebra.Group.OpenNormalSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-quotient comparison in degrees zero, one and two
 
-For a profinite group `G` acting continuously on a discrete module `M`, the explicit continuous
+For a profinite group $`G` acting continuously on a discrete module $`M`, the explicit continuous
 cohomology groups in degrees zero, one and two are colimits of the finite-level groups over the open
 normal subgroups:
 
-```text
+```
 Hⁱ(G, M) = colim_U Hⁱ(G ⧸ U, M^U),  i = 0, 1, 2.
 ```
 
-This file names the comparison maps into `Hⁱ(G, M)` for `i = 0, 1, 2` and assembles them into
-cocones on the systems `TauCeti.ContCohomology.explicitFiniteQuotientSystem0`,
-`explicitFiniteQuotientSystem1` and `explicitFiniteQuotientSystem2`. It proves that all three
-cocones are colimiting; those statements are universality of the named maps, not bare
+This file names the comparison maps into $`H^i(G, M)` for $`i = 0, 1, 2` and assembles them into
+cocones on the systems {name}`TauCeti.ContCohomology.explicitFiniteQuotientSystem0`,
+{forward_lean (ns := TauCeti.ContCohomology)}`explicitFiniteQuotientSystem1` and
+{forward_lean (ns := TauCeti.ContCohomology)}`explicitFiniteQuotientSystem2`. It proves that all
+three cocones are colimiting; those statements are universality of the named maps, not bare
 isomorphisms.
 
 ## Main definitions
 
-* `TauCeti.ContCohomology.explicitFiniteQuotientComparison0` and
-  `explicitFiniteQuotientCocone0`: degree-zero inflation assembled as a cocone.
-* `TauCeti.ContCohomology.explicitFiniteQuotientColimit0`: that cocone is colimiting.
-* `TauCeti.ContCohomology.explicitFiniteQuotientComparison1`: the leg family, inflation along
-  `G → G ⧸ U`.
-* `TauCeti.ContCohomology.explicitFiniteQuotientCocone1`: the cocone those legs form, with apex
-  `H¹(G, M)`.
-* `TauCeti.ContCohomology.explicitFiniteQuotientColimit1`: that cocone is colimiting.
-* `TauCeti.ContCohomology.explicitFiniteQuotientComparison2`: the degree-two leg family, again
-  given by inflation.
-* `TauCeti.ContCohomology.explicitFiniteQuotientCocone2`: the degree-two comparison cocone with
-  apex `H²(G, M)`.
-* `TauCeti.ContCohomology.explicitFiniteQuotientColimit2`: that cocone is colimiting.
+* {forward}`TauCeti.ContCohomology.explicitFiniteQuotientComparison0` and
+  {forward (full := TauCeti.ContCohomology.explicitFiniteQuotientCocone0)}`explicitFiniteQuotientCocone0`:
+  degree-zero inflation assembled as a cocone.
+* {forward}`TauCeti.ContCohomology.explicitFiniteQuotientColimit0`: that cocone is colimiting.
+* {forward}`TauCeti.ContCohomology.explicitFiniteQuotientComparison1`: the leg family, inflation
+  along $`G \to G / U`.
+* {forward}`TauCeti.ContCohomology.explicitFiniteQuotientCocone1`: the cocone those legs form, with
+  apex $`H^1(G, M)`.
+* {forward}`TauCeti.ContCohomology.explicitFiniteQuotientColimit1`: that cocone is colimiting.
+* {forward}`TauCeti.ContCohomology.explicitFiniteQuotientComparison2`: the degree-two leg family,
+  again given by inflation.
+* {forward}`TauCeti.ContCohomology.explicitFiniteQuotientCocone2`: the degree-two comparison cocone
+  with apex $`H^2(G, M)`.
+* {forward}`TauCeti.ContCohomology.explicitFiniteQuotientColimit2`: that cocone is colimiting.
 
 ## Main statements
 
-* `TauCeti.ContCohomology.explicitInfl0_comp_explicitFiniteQuotientTransition0`: degree-zero
-  inflation is compatible with the finite-level transitions.
-* `TauCeti.ContCohomology.explicitFiniteQuotientTransition0_bijective`: every degree-zero
+* {forward}`TauCeti.ContCohomology.explicitInfl0_comp_explicitFiniteQuotientTransition0`:
+  degree-zero inflation is compatible with the finite-level transitions.
+* {forward}`TauCeti.ContCohomology.explicitFiniteQuotientTransition0_bijective`: every degree-zero
   transition is bijective.
-* `TauCeti.ContCohomology.explicitInfl1_comp_explicitFiniteQuotientTransition1` and its
-  elementwise form `explicitInfl1_explicitFiniteQuotientTransition1`: inflating through a deeper
-  level is inflating directly, which is the cocone condition.
-* `TauCeti.ContCohomology.exists_openNormalSubgroup_apply_eq_zero`: a continuous `1`-cocycle of a
-  profinite group with discrete coefficients vanishes on an open normal subgroup.
-* `TauCeti.ContCohomology.exists_openNormalSubgroup_explicitRes1_eq_zero`: every continuous
+* {forward}`TauCeti.ContCohomology.explicitInfl1_comp_explicitFiniteQuotientTransition1` and its
+  elementwise form
+  {forward (full := TauCeti.ContCohomology.explicitInfl1_explicitFiniteQuotientTransition1)}`explicitInfl1_explicitFiniteQuotientTransition1`:
+  inflating through a deeper level is inflating directly, which is the cocone condition.
+* {forward}`TauCeti.ContCohomology.exists_openNormalSubgroup_apply_eq_zero`: a continuous
+  $`1`-cocycle of a profinite group with discrete coefficients vanishes on an open normal subgroup.
+* {forward}`TauCeti.ContCohomology.exists_openNormalSubgroup_explicitRes1_eq_zero`: every continuous
   degree-one class with discrete coefficients restricts to zero on some open normal subgroup.
-* `TauCeti.ContCohomology.exists_explicitInfl1_eq`: every class in `H¹(G, M)` is inflated from a
-  finite level.
-* `TauCeti.ContCohomology.subsingleton_H1_of_forall_openNormalSubgroup`: if every finite layer has
-  trivial first cohomology, so does `H¹(G, M)`.
-* `TauCeti.ContCohomology.explicitInfl2_comp_explicitFiniteQuotientTransition2`: degree-two
+* {forward}`TauCeti.ContCohomology.exists_explicitInfl1_eq`: every class in $`H^1(G, M)` is inflated
+  from a finite level.
+* {forward}`TauCeti.ContCohomology.subsingleton_H1_of_forall_openNormalSubgroup`: if every finite
+  layer has trivial first cohomology, so does $`H^1(G, M)`.
+* {forward}`TauCeti.ContCohomology.explicitInfl2_comp_explicitFiniteQuotientTransition2`: degree-two
   inflation is compatible with the finite-level transitions.
-* `TauCeti.ContCohomology.exists_explicitFiniteQuotientTransition2_eq_zero`: a finite-level class
-  which inflates to zero vanishes after transition to a sufficiently deep finite level.
+* {forward}`TauCeti.ContCohomology.exists_explicitFiniteQuotientTransition2_eq_zero`: a finite-level
+  class which inflates to zero vanishes after transition to a sufficiently deep finite level.
 
 ## Implementation notes
 
-The comparison map from the `U`-level is inflation along `G → G ⧸ U`, already built as
-`TauCeti.ContCohomology.explicitInfl0`, `explicitInfl1` or `explicitInfl2`; they are used under
-those names, and the comparison natural transformations assemble the maps rather than introducing
-second names for individual legs.
+The comparison map from the $`U`-level is inflation along $`G \to G / U`, already built as
+{name}`TauCeti.ContCohomology.explicitInfl0`,
+{forward_lean (ns := TauCeti.ContCohomology)}`explicitInfl1` or
+{forward_lean (ns := TauCeti.ContCohomology)}`explicitInfl2`; they are used under those names, and
+the comparison natural transformations assemble the maps rather than introducing second names for
+individual legs.
 
 In degree zero every comparison leg is an additive equivalence: being fixed by the quotient on
-`M^U` is exactly being fixed by `G` on `M`. Every transition is therefore bijective, so the
+$`M^U` is exactly being fixed by $`G` on $`M`. Every transition is therefore bijective, so the
 degree-zero system is eventually constant in the sense of
-`CategoryTheory.Functor.IsEventuallyConstantFrom` and the colimit statement is Mathlib's
-`CategoryTheory.Functor.IsEventuallyConstantFrom.isColimitOfIsIso` applied at the whole-group
+{name}`CategoryTheory.Functor.IsEventuallyConstantFrom` and the colimit statement is Mathlib's
+{name}`CategoryTheory.Functor.IsEventuallyConstantFrom.isColimitOfIsIso` applied at the whole-group
 level. Consequently the degree-zero cocone is already colimiting for any topological group; no
 compactness or discreteness hypothesis enters that proof.
 
-Surjectivity of the comparison is *strict*. The zero set of a continuous `1`-cocycle is an open
-neighbourhood of `1`, so `ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one` puts an open
-normal subgroup `U` inside it, and the cocycle is then the inflation of its descent to `G ⧸ U`
-(`TauCeti.ContCohomology.explicitInfl1_descendZ1`): no coboundary is subtracted. Injectivity of
-each comparison map is `TauCeti.ContCohomology.explicitInfl1_injective`, which holds for an
-arbitrary normal subgroup and needs neither compactness nor discreteness, so the colimit is a
-directed union and the descent of an arbitrary cocone is defined by choosing any level a class
-comes from.
+Surjectivity of the comparison is _strict_. The zero set of a continuous $`1`-cocycle is an open
+neighbourhood of $`1`, so {name}`ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one` puts an
+open normal subgroup $`U` inside it, and the cocycle is then the inflation of its descent to
+$`G / U` ({name}`TauCeti.ContCohomology.explicitInfl1_descendZ1`): no coboundary is subtracted.
+Injectivity of each comparison map is {name}`TauCeti.ContCohomology.explicitInfl1_injective`, which
+holds for an arbitrary normal subgroup and needs neither compactness nor discreteness, so the
+colimit is a directed union and the descent of an arbitrary cocone is defined by choosing any level
+a class comes from.
 
-In the degree-one argument, compactness and total disconnectedness of `G` are used only to put an
-open normal subgroup inside the open zero set supplied by discreteness of `M`.
+In the degree-one argument, compactness and total disconnectedness of $`G` are used only to put an
+open normal subgroup inside the open zero set supplied by discreteness of $`M`.
 
 In degree two, strict descent supplies surjectivity. For injectivity, a continuous primitive of an
 inflated coboundary is uniformly constant on right cosets of some open normal subgroup and has
@@ -101,14 +109,14 @@ finite image. Passing to a still smaller subgroup which fixes that image descend
 so the original finite-level class becomes a coboundary at that deeper level.
 
 The degree-two colimit statement is then read off from
-`TauCeti.AddCommGrpCat.isColimitOfJointlySurjective`: the comparison legs are jointly surjective,
-and two finite-level classes with the same inflation already agree after transition to a common
-deeper level.
+{name}`TauCeti.AddCommGrpCat.isColimitOfJointlySurjective`: the comparison legs are jointly
+surjective, and two finite-level classes with the same inflation already agree after transition to a
+common deeper level.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.2.5).
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Cor. 6.5.6(a).
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.2.5).
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Cor. 6.5.6(a).
 -/
 
 public section
@@ -126,8 +134,8 @@ section DegreeZero
 
 variable {G M}
 
-/-- Inflating from the `U`-level through the `V`-level, for `V ≤ U`, is the same as inflating
-from the `U`-level directly. -/
+/-- Inflating from the {lean}`U`-level through the {lean}`V`-level, for $`V \le U`, is the same as
+inflating from the {lean}`U`-level directly. -/
 theorem explicitInfl0_comp_explicitFiniteQuotientTransition0 (U V : OpenNormalSubgroup G)
     (hVU : V ≤ U) :
     (explicitInfl0 G M V.toSubgroup).comp (explicitFiniteQuotientTransition0 G M U V hVU) =
@@ -147,7 +155,7 @@ theorem explicitInfl0_explicitFiniteQuotientTransition0 {U V : OpenNormalSubgrou
 
 variable (G M)
 
-/-- The degree-zero comparison maps into `H⁰(G, M)`, assembled from inflation at every open
+/-- The degree-zero comparison maps into $`H^0(G, M)`, assembled from inflation at every open
 normal subgroup. -/
 noncomputable def explicitFiniteQuotientComparison0 :
     explicitFiniteQuotientSystem0 G M ⟶
@@ -157,20 +165,20 @@ noncomputable def explicitFiniteQuotientComparison0 :
     AddCommGrpCat.hom_ext (explicitInfl0_comp_explicitFiniteQuotientTransition0
       U.unop V.unop (leOfHom f.unop))
 
-/-- The degree-zero comparison map at `U` is inflation along `G → G ⧸ U`. -/
+/-- The degree-zero comparison map at {lean}`U` is inflation along $`G \to G / U`. -/
 @[simp]
 theorem explicitFiniteQuotientComparison0_app (U : OpenNormalSubgroup G) :
     (explicitFiniteQuotientComparison0 G M).app (Opposite.op U) =
       AddCommGrpCat.ofHom (explicitInfl0 G M U.toSubgroup) := by
   rw [explicitFiniteQuotientComparison0]
 
-/-- The degree-zero finite-quotient cocone, whose point is `H⁰(G, M)`. -/
+/-- The degree-zero finite-quotient cocone, whose point is $`H^0(G, M)`. -/
 @[expose] noncomputable def explicitFiniteQuotientCocone0 :
     Cocone (explicitFiniteQuotientSystem0 G M) where
   pt := AddCommGrpCat.of (H0 G M)
   ι := explicitFiniteQuotientComparison0 G M
 
-/-- The apex of the degree-zero finite-quotient cocone is `H⁰(G, M)`. -/
+/-- The apex of the degree-zero finite-quotient cocone is $`H^0(G, M)`. -/
 @[simp]
 theorem explicitFiniteQuotientCocone0_pt :
     (explicitFiniteQuotientCocone0 G M).pt = AddCommGrpCat.of (H0 G M) :=
@@ -206,12 +214,12 @@ private theorem isEventuallyConstantFrom_explicitFiniteQuotientSystem0 :
   rw [ConcreteCategory.isIso_iff_bijective]
   exact explicitFiniteQuotientTransition0_bijective (leOfHom f.unop)
 
-/-- **The degree-zero finite-quotient colimit theorem**: `H⁰(G, M)` is the colimit of
-`H⁰(G ⧸ U, M^U)` over the open normal subgroups, through the inflation maps.
+/-- *The degree-zero finite-quotient colimit theorem*: $`H^0(G, M)` is the colimit of
+$`H^0(G / U, M^U)` over the open normal subgroups, through the inflation maps.
 
 Every transition is an isomorphism, so the system is eventually constant and the whole-group
 level — where the comparison leg is the equivalence
-`TauCeti.ContCohomology.explicitInfl0Equiv` — already computes the colimit. -/
+{name}`TauCeti.ContCohomology.explicitInfl0Equiv` — already computes the colimit. -/
 noncomputable def explicitFiniteQuotientColimit0 :
     IsColimit (explicitFiniteQuotientCocone0 G M) :=
   haveI : IsIso ((explicitFiniteQuotientCocone0 G M).ι.app
@@ -240,9 +248,9 @@ private theorem cocone_ι_explicitFiniteQuotientTransition1
 
 variable [ContinuousSMul G M]
 
-/-- Inflating from the `U`-level through the `V`-level, for `V ≤ U`, is inflating from the
-`U`-level directly. This is the cocone condition for
-`TauCeti.ContCohomology.explicitFiniteQuotientCocone1`. -/
+/-- Inflating from the {lean}`U`-level through the {lean}`V`-level, for $`V \le U`, is inflating
+from the {lean}`U`-level directly. This is the cocone condition for
+{forward}`TauCeti.ContCohomology.explicitFiniteQuotientCocone1`. -/
 theorem explicitInfl1_comp_explicitFiniteQuotientTransition1 (U V : OpenNormalSubgroup G)
     (hVU : V ≤ U) :
     (explicitInfl1 G M V.toSubgroup).comp (explicitFiniteQuotientTransition1 G M U V hVU) =
@@ -265,7 +273,7 @@ theorem explicitInfl1_comp_explicitFiniteQuotientTransition1 (U V : OpenNormalSu
     (explicitMap1_congr_of_eq _ _ _ _ _ _ _ _ hquot hincl)
 
 /-- Inflating a class from a level to a deeper one does not change it: the elementwise form of
-`TauCeti.ContCohomology.explicitInfl1_comp_explicitFiniteQuotientTransition1`. -/
+{name}`TauCeti.ContCohomology.explicitInfl1_comp_explicitFiniteQuotientTransition1`. -/
 theorem explicitInfl1_explicitFiniteQuotientTransition1 {U V : OpenNormalSubgroup G} (hVU : V ≤ U)
     (y : H1 (G ⧸ U.toSubgroup) (FixedPoints.addSubgroup U.toSubgroup M)) :
     explicitInfl1 G M V.toSubgroup (explicitFiniteQuotientTransition1 G M U V hVU y) =
@@ -274,8 +282,8 @@ theorem explicitInfl1_explicitFiniteQuotientTransition1 {U V : OpenNormalSubgrou
 
 variable (G M)
 
-/-- The degree-one comparison maps into `H¹(G, M)`: inflation along `G → G ⧸ U`, assembled into
-the leg family of a cocone. They are named because the colimit theorem below says that *these*
+/-- The degree-one comparison maps into $`H^1(G, M)`: inflation along $`G \to G / U`, assembled into
+the leg family of a cocone. They are named because the colimit theorem below says that _these_
 maps are universal, not that some isomorphism exists. -/
 noncomputable def explicitFiniteQuotientComparison1 :
     explicitFiniteQuotientSystem1 G M ⟶
@@ -285,14 +293,14 @@ noncomputable def explicitFiniteQuotientComparison1 :
     AddCommGrpCat.hom_ext (explicitInfl1_comp_explicitFiniteQuotientTransition1
       U.unop V.unop (leOfHom f.unop))
 
-/-- The degree-one comparison map at `U` is inflation along `G → G ⧸ U`. -/
+/-- The degree-one comparison map at {lean}`U` is inflation along $`G \to G / U`. -/
 @[simp]
 theorem explicitFiniteQuotientComparison1_app (U : OpenNormalSubgroup G) :
     (explicitFiniteQuotientComparison1 G M).app (Opposite.op U) =
       AddCommGrpCat.ofHom (explicitInfl1 G M U.toSubgroup) := by
   rw [explicitFiniteQuotientComparison1]
 
-/-- The degree-one finite-quotient cocone, whose point is `H¹(G, M)` itself. -/
+/-- The degree-one finite-quotient cocone, whose point is $`H^1(G, M)` itself. -/
 -- The body is exposed because the apex is a dependent object type: the legs and every map out of
 -- the cocone, `explicitFiniteQuotientColimit1.desc` included, are typed by `pt`, so it has to
 -- reduce outside this module.  The comparison transformation above is sealed instead, its
@@ -302,7 +310,7 @@ theorem explicitFiniteQuotientComparison1_app (U : OpenNormalSubgroup G) :
   pt := AddCommGrpCat.of (H1 G M)
   ι := explicitFiniteQuotientComparison1 G M
 
-/-- The apex of the degree-one finite-quotient cocone is `H¹(G, M)`. -/
+/-- The apex of the degree-one finite-quotient cocone is $`H^1(G, M)`. -/
 @[simp]
 theorem explicitFiniteQuotientCocone1_pt :
     (explicitFiniteQuotientCocone1 G M).pt = AddCommGrpCat.of (H1 G M) :=
@@ -335,9 +343,9 @@ private theorem cocone_ι_eq_of_explicitInfl1_eq
 
 /-! ### Degree two -/
 
-/-- Inflating from the `U`-level through the `V`-level, for `V ≤ U`, is inflating from the
-`U`-level directly in degree two. This is the cocone condition for
-`TauCeti.ContCohomology.explicitFiniteQuotientCocone2`. -/
+/-- Inflating from the {lean}`U`-level through the {lean}`V`-level, for $`V \le U`, is inflating
+from the {lean}`U`-level directly in degree two. This is the cocone condition for
+{forward}`TauCeti.ContCohomology.explicitFiniteQuotientCocone2`. -/
 theorem explicitInfl2_comp_explicitFiniteQuotientTransition2 (U V : OpenNormalSubgroup G)
     (hVU : V ≤ U) :
     (explicitInfl2 G M V.toSubgroup).comp (explicitFiniteQuotientTransition2 G M U V hVU) =
@@ -358,7 +366,7 @@ theorem explicitInfl2_comp_explicitFiniteQuotientTransition2 (U V : OpenNormalSu
     (explicitMap2_congr_of_eq _ _ _ _ _ _ _ _ hquot hincl)
 
 /-- Inflating a degree-two class from a level to a deeper one does not change it: the elementwise
-form of `TauCeti.ContCohomology.explicitInfl2_comp_explicitFiniteQuotientTransition2`. -/
+form of {name}`TauCeti.ContCohomology.explicitInfl2_comp_explicitFiniteQuotientTransition2`. -/
 theorem explicitInfl2_explicitFiniteQuotientTransition2 {U V : OpenNormalSubgroup G} (hVU : V ≤ U)
     (y : H2 (G ⧸ U.toSubgroup) (FixedPoints.addSubgroup U.toSubgroup M)) :
     explicitInfl2 G M V.toSubgroup (explicitFiniteQuotientTransition2 G M U V hVU y) =
@@ -367,7 +375,7 @@ theorem explicitInfl2_explicitFiniteQuotientTransition2 {U V : OpenNormalSubgrou
 
 variable (G M)
 
-/-- The degree-two comparison maps into `H²(G, M)`: inflation along `G → G ⧸ U`, assembled into
+/-- The degree-two comparison maps into $`H^2(G, M)`: inflation along $`G \to G / U`, assembled into
 the leg family of a cocone. -/
 noncomputable def explicitFiniteQuotientComparison2 :
     explicitFiniteQuotientSystem2 G M ⟶
@@ -377,14 +385,14 @@ noncomputable def explicitFiniteQuotientComparison2 :
     AddCommGrpCat.hom_ext (explicitInfl2_comp_explicitFiniteQuotientTransition2
       U.unop V.unop (leOfHom f.unop))
 
-/-- The degree-two comparison map at `U` is inflation along `G → G ⧸ U`. -/
+/-- The degree-two comparison map at {lean}`U` is inflation along $`G \to G / U`. -/
 @[simp]
 theorem explicitFiniteQuotientComparison2_app (U : OpenNormalSubgroup G) :
     (explicitFiniteQuotientComparison2 G M).app (Opposite.op U) =
       AddCommGrpCat.ofHom (explicitInfl2 G M U.toSubgroup) := by
   rw [explicitFiniteQuotientComparison2]
 
-/-- The degree-two finite-quotient cocone, whose point is `H²(G, M)` itself. -/
+/-- The degree-two finite-quotient cocone, whose point is $`H^2(G, M)` itself. -/
 -- As in degree one, the apex is a dependent object type, so maps out of the cocone need this
 -- body to reduce outside the module. Its legs are recovered from the component lemma above.
 @[expose] noncomputable def explicitFiniteQuotientCocone2 :
@@ -392,7 +400,7 @@ theorem explicitFiniteQuotientComparison2_app (U : OpenNormalSubgroup G) :
   pt := AddCommGrpCat.of (H2 G M)
   ι := explicitFiniteQuotientComparison2 G M
 
-/-- The apex of the degree-two finite-quotient cocone is `H²(G, M)`. -/
+/-- The apex of the degree-two finite-quotient cocone is $`H^2(G, M)`. -/
 @[simp]
 theorem explicitFiniteQuotientCocone2_pt :
     (explicitFiniteQuotientCocone2 G M).pt = AddCommGrpCat.of (H2 G M) :=
@@ -410,8 +418,9 @@ section DegreeTwoDescent
 
 variable {G M}
 
-/-- Pulling a degree-two cochain back along a finite-level transition and then to `G` is pulling
-it back to `G` directly: the composite pair is the pair defining inflation from `G ⧸ U`. -/
+/-- Pulling a degree-two cochain back along a finite-level transition and then to {lean}`G` is
+pulling it back to {lean}`G` directly: the composite pair is the pair defining inflation from
+$`G / U`. -/
 private theorem cochainsMap2_quotientMk_comp_transition {U V : OpenNormalSubgroup G}
     (hVU : V ≤ U)
     (c : (G ⧸ U.toSubgroup) × (G ⧸ U.toSubgroup) → FixedPoints.addSubgroup U.toSubgroup M) :
@@ -437,7 +446,7 @@ private theorem cochainsMap2_quotientMk_comp_transition {U V : OpenNormalSubgrou
 
 variable [TopologicalSpace M] [IsTopologicalAddGroup M] [DiscreteTopology M]
 
-/-- Naturality of `d1` identifies the descended primitive with the transition of the original
+/-- Naturality of {name}`d1` identifies the descended primitive with the transition of the original
 cocycle. -/
 private theorem d1_descend_eq_cocyclesMap2 {U V : OpenNormalSubgroup G} (hVU : V ≤ U)
     (c : Z2 (G ⧸ U.toSubgroup) (FixedPoints.addSubgroup U.toSubgroup M))
@@ -500,8 +509,8 @@ section Colimit
 variable [TopologicalSpace M] [IsTopologicalAddGroup M] [DiscreteTopology M]
   [CompactSpace G] [TotallyDisconnectedSpace G]
 
-/-- A continuous `1`-cocycle of a profinite group with discrete coefficients vanishes on an open
-normal subgroup: its zero set is open and contains `1`. -/
+/-- A continuous $`1`-cocycle of a profinite group with discrete coefficients vanishes on an open
+normal subgroup: its zero set is open and contains $`1`. -/
 theorem exists_openNormalSubgroup_apply_eq_zero (z : Z1 G M) :
     ∃ U : OpenNormalSubgroup G, ∀ g ∈ U, (z : G → M) g = 0 := by
   have hopen : IsOpen ((z : G → M) ⁻¹' {0}) :=
@@ -515,9 +524,9 @@ variable [ContinuousSMul G M]
 
 variable {G M}
 
-/-- **Strict surjectivity of the comparison maps**: every class in `H¹(G, M)` is inflated from a
-finite level. The representing cocycle itself vanishes on an open normal subgroup `U`, so it *is*
-the inflation of its descent to `G ⧸ U` and no coboundary is subtracted. -/
+/-- *Strict surjectivity of the comparison maps*: every class in $`H^1(G, M)` is inflated from a
+finite level. The representing cocycle itself vanishes on an open normal subgroup $`U`, so it _is_
+the inflation of its descent to $`G / U` and no coboundary is subtracted. -/
 theorem exists_explicitInfl1_eq (x : H1 G M) :
     ∃ (U : OpenNormalSubgroup G)
       (y : H1 (G ⧸ U.toSubgroup) (FixedPoints.addSubgroup U.toSubgroup M)),
@@ -538,7 +547,7 @@ theorem exists_openNormalSubgroup_explicitRes1_eq_zero
   rw [← AddMonoidHom.mem_ker, ← explicitInfRes_exact]
   exact ⟨y, hy⟩
 
-/-- The descent of a cocone to `H¹(G, M)`, as a bare function: a class is inflated from some
+/-- The descent of a cocone to $`H^1(G, M)`, as a bare function: a class is inflated from some
 finite level, and its value is the cocone leg applied to any such witness. -/
 private noncomputable def coconeDescFun (s : Cocone (explicitFiniteQuotientSystem1 G M))
     (x : H1 G M) : s.pt :=
@@ -564,7 +573,7 @@ private theorem coconeDescFun_add (s : Cocone (explicitFiniteQuotientSystem1 G M
     coconeDescFun_explicitInfl1, coconeDescFun_explicitInfl1, coconeDescFun_explicitInfl1]
   exact map_add _ _ _
 
-/-- The descent of a cocone to `H¹(G, M)`, as an additive homomorphism. -/
+/-- The descent of a cocone to $`H^1(G, M)`, as an additive homomorphism. -/
 private noncomputable def coconeDesc (s : Cocone (explicitFiniteQuotientSystem1 G M)) :
     H1 G M →+ s.pt :=
   AddMonoidHom.mk' (coconeDescFun s) (coconeDescFun_add s)
@@ -579,8 +588,8 @@ private theorem coconeDesc_explicitInfl1 (s : Cocone (explicitFiniteQuotientSyst
 
 variable (G M)
 
-/-- **The degree-one finite-quotient colimit theorem**: `H¹(G, M)` is the colimit of the
-finite-level first cohomology groups `H¹(G ⧸ U, M^U)`, through the inflation maps. -/
+/-- *The degree-one finite-quotient colimit theorem*: $`H^1(G, M)` is the colimit of the
+finite-level first cohomology groups $`H^1(G / U, M^U)`, through the inflation maps. -/
 noncomputable def explicitFiniteQuotientColimit1 :
     IsColimit (explicitFiniteQuotientCocone1 G M) where
   desc s := AddCommGrpCat.ofHom (coconeDesc s)
@@ -597,8 +606,8 @@ noncomputable def explicitFiniteQuotientColimit1 :
 
 variable {G M}
 
-/-- **Vanishing descends from the finite levels**: if every finite layer has trivial first
-cohomology, so does `H¹(G, M)`. Every class comes from a finite level, and two classes are
+/-- *Vanishing descends from the finite levels*: if every finite layer has trivial first
+cohomology, so does $`H^1(G, M)`. Every class comes from a finite level, and two classes are
 compared at the intersection of their levels. This is the form in which Hilbert 90 and the Kummer
 isomorphism pass from finite Galois layers to the absolute Galois group. -/
 theorem subsingleton_H1_of_forall_openNormalSubgroup
@@ -666,8 +675,8 @@ private theorem exists_explicitFiniteQuotientTransition2_eq_of_explicitInfl2_eq
 
 variable (G M)
 
-/-- **The degree-two finite-quotient colimit theorem**: `H²(G, M)` is the colimit of the
-finite-level second cohomology groups `H²(G ⧸ U, M^U)`, through the inflation maps. -/
+/-- *The degree-two finite-quotient colimit theorem*: $`H^2(G, M)` is the colimit of the
+finite-level second cohomology groups $`H^2(G / U, M^U)`, through the inflation maps. -/
 noncomputable def explicitFiniteQuotientColimit2 :
     IsColimit (explicitFiniteQuotientCocone2 G M) :=
   AddCommGrpCat.isColimitOfJointlySurjective (explicitFiniteQuotientCocone2 G M)

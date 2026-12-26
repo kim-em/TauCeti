@@ -9,42 +9,47 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.ClosedSubg
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.FiniteIndex
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Shapiro.AllDegrees
 public import TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Right exactness of `Hⁿ` on finite discrete `G`-modules killed by `p` kills `Hⁿ⁺¹`
+# Right exactness of $`H^n` on finite discrete $`G`-modules killed by $`p` kills $`H^{n+1}`
 
-Let `G` be a profinite group, `p` a natural number and `n` a degree. Suppose that the functor
-`Hⁿ(G, -)` is right exact on the finite discrete `G`-modules killed by `p`: for every short exact
-sequence `0 → A → B → C → 0` of such modules the map `Hⁿ(G, B) → Hⁿ(G, C)` is surjective. Then
-`Hⁿ⁺¹(G, M)` vanishes for every finite discrete `G`-module `M` killed by `p`.
+Let $`G` be a profinite group, $`p` a natural number and $`n` a degree. Suppose that the functor
+$`H^n(G, -)` is right exact on the finite discrete $`G`-modules killed by $`p`: for every short
+exact sequence $`0 \to A \to B \to C \to 0` of such modules the map $`H^n(G, B) \to H^n(G, C)` is
+surjective. Then $`H^{n+1}(G, M)` vanishes for every finite discrete $`G`-module $`M` killed by
+$`p`.
 
-The argument is the standard effaceability argument. A class `x` of `Hⁿ⁺¹(G, M)` restricts to zero
-on some open subgroup `V` of `G` (`TauCeti.ContinuousCohomology.exists_openSubgroup_res_eq_zero`).
-The unit `M → Coind_V^G M` of coinduction embeds `M` into a module which is again finite and killed
-by `p`, with a finite quotient `Q` killed by `p`, and under Shapiro's lemma the image of `x` in
-`Hⁿ⁺¹(G, Coind_V^G M) ≅ Hⁿ⁺¹(V, M)` is its restriction to `V`
-(`TauCeti.ContinuousCohomology.coeffMap_unit_comp_shapiroMap`), which is zero. So `x` is the
-image under the connecting map of a class of `Hⁿ(G, Q)`, and right exactness lifts that class to
-`Hⁿ(G, Coind_V^G M)`, where the connecting map kills it. Hence `x = 0`.
+The argument is the standard effaceability argument. A class $`x` of $`H^{n+1}(G, M)` restricts to
+zero on some open subgroup $`V` of $`G`
+({name}`TauCeti.ContinuousCohomology.exists_openSubgroup_res_eq_zero`). The unit
+$`M \to \operatorname{Coind}_V^G M` of coinduction embeds $`M` into a module which is again finite
+and killed by $`p`, with a finite quotient $`Q` killed by $`p`, and under Shapiro's lemma the image
+of $`x` in $`H^{n+1}(G, \operatorname{Coind}_V^G M) \cong H^{n+1}(V, M)` is its restriction to $`V`
+({name}`TauCeti.ContinuousCohomology.coeffMap_unit_comp_shapiroMap`), which is zero. So $`x` is the
+image under the connecting map of a class of $`H^n(G, Q)`, and right exactness lifts that class to
+$`H^n(G, \operatorname{Coind}_V^G M)`, where the connecting map kills it. Hence $`x = 0`.
 
-For a pro-`p` group this bounds the `p`-cohomological dimension: `cd_p G ≤ n`
-(`TauCeti.IsProP.cohomologicalDimensionAt_le_of_forall_coeffMap_proj_surjective`, in
-`TauCeti.Topology.Algebra.Group.Profinite.ProP.CohomologicalDimension`). This is the final step of
-Tate's proof that an infinite Demushkin group has cohomological dimension `2`, recorded in Serre's
-Bourbaki exposé, §9.1: the duality pairings make `H²(G, -)` right exact on the finite
-`𝔽_p[G]`-modules, and right exactness kills `H³`.
+For a pro-$`p` group this bounds the $`p`-cohomological dimension: $`cd_p G \le n`
+({name (scope := "TauCeti.Topology.Algebra.Group.Profinite.ProP.CohomologicalDimension")}`TauCeti.IsProP.cohomologicalDimensionAt_le_of_forall_coeffMap_proj_surjective`,
+in {module -checked}`TauCeti.Topology.Algebra.Group.Profinite.ProP.CohomologicalDimension`). This is
+the final step of Tate's proof that an infinite Demushkin group has cohomological dimension $`2`,
+recorded in Serre's Bourbaki exposé, §9.1: the duality pairings make $`H^2(G, -)` right exact on the
+finite $`\mathbb{F}_p[G]`-modules, and right exactness kills $`H^3`.
 
 ## Main results
 
-* `TauCeti.subsingleton_continuousCohomology_succ_of_forall_coeffMap_proj_surjective`: if
-  `Hⁿ(G, -)` is right exact on the finite discrete `G`-modules killed by `p`, then `Hⁿ⁺¹(G, M)`
-  vanishes for every such module `M`.
+* {forward}`TauCeti.subsingleton_continuousCohomology_succ_of_forall_coeffMap_proj_surjective`: if
+  $`H^n(G, -)` is right exact on the finite discrete $`G`-modules killed by $`p`, then
+  $`H^{n+1}(G, M)` vanishes for every such module $`M`.
 
 ## References
 
-* J.-P. Serre, *Structure de certains pro-`p`-groupes (d'après Demuškin)*, Séminaire Bourbaki,
+* J.-P. Serre, _Structure de certains pro-$`p`-groupes (d'après Demuškin)_, Séminaire Bourbaki,
   exp. 252 (1963), §9.1, for the argument of Tate.
-* J.-P. Serre, *Galois Cohomology*, Ch. I, §3.1, Prop. 11, and §3.3, for the effaceability
+* J.-P. Serre, _Galois Cohomology_, Ch. I, §3.1, Prop. 11, and §3.3, for the effaceability
   arguments.
 -/
 
@@ -59,10 +64,11 @@ universe u
 variable {p : ℕ} {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [TotallyDisconnectedSpace G]
 
-/-- **Right exactness of `Hⁿ` on finite discrete `G`-modules killed by `p` kills `Hⁿ⁺¹`.** Let `G`
-be a profinite group and `p` a natural number. If for every short exact sequence `0 → A → B → C → 0`
-of finite discrete `G`-modules killed by `p` the map `Hⁿ(G, B) → Hⁿ(G, C)` is surjective, then
-`Hⁿ⁺¹(G, M)` vanishes for every finite discrete `G`-module `M` killed by `p`. -/
+/-- *Right exactness of $`H^n` on finite discrete {lean}`G`-modules killed by {lean}`p` kills
+$`H^{n+1}`.* Let {lean}`G` be a profinite group and {lean}`p` a natural number. If for every short
+exact sequence $`0 \to A \to B \to C \to 0` of finite discrete {lean}`G`-modules killed by {lean}`p`
+the map $`H^n(G, B) \to H^n(G, C)` is surjective, then $`H^{n+1}(G, M)` vanishes for every finite
+discrete {lean}`G`-module {lean}`M` killed by {lean}`p`. -/
 theorem subsingleton_continuousCohomology_succ_of_forall_coeffMap_proj_surjective {n : ℕ}
     (h : ∀ (A B C : Type u) [AddCommGroup A] [TopologicalSpace A] [DiscreteTopology A]
       [DistribMulAction G A] [ContinuousSMul G A] [Finite A]

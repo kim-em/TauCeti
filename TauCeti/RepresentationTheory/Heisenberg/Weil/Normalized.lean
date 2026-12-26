@@ -16,35 +16,42 @@ import TauCeti.RepresentationTheory.Heisenberg.Weil.Parity
 import TauCeti.RepresentationTheory.Heisenberg.Weil.Projective
 import TauCeti.RepresentationTheory.Irreducible
 import TauCeti.RepresentationTheory.ProjectiveRepresentation.DeterminantNormalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalized finite Weil representation
 
-Let `B : X × Y → k` be a perfect pairing over a finite field `k` of characteristic different from
-two, with symplectic form `ω((x, y), (x', y')) = B x y' - B x' y` on `X × Y`, and let `ψ` be a
-nontrivial additive character of `k`. Operators on the Schrödinger model `X → K` with Egorov
-covariance for the symplectic group `Sp(ω)` exist and are unique up to scalars, so they form a
-projective representation. Two linearizations `W : Sp(ω) →* GL(X → K)` with Egorov covariance
-differ by a character of `Sp(ω)`, so a linearization is not unique when `Sp(ω)` has nontrivial
-characters, as `Sp₂(𝔽₃)` does.
+Let $`B : X \times Y \to k` be a perfect pairing over a finite field $`k` of characteristic
+different from two, with symplectic form $`\omega((x, y), (x', y')) = B x y' - B x' y` on
+$`X \times Y`, and let $`\psi` be a nontrivial additive character of $`k`. Operators on the
+Schrödinger model $`X \to K` with Egorov covariance for the symplectic group
+$`\operatorname{Sp}(\omega)` exist and are unique up to scalars, so they form a projective
+representation. Two linearizations group homomorphisms $`W` from $`\operatorname{Sp}(\omega)` to
+$`\operatorname{GL}(X \to K)` with Egorov covariance differ by a character of
+$`\operatorname{Sp}(\omega)`, so a linearization is not unique when $`\operatorname{Sp}(\omega)` has
+nontrivial characters, as $`\operatorname{Sp}_2(\mathbb{F}_3)` does.
 
-The **normalized Weil representation** (`LinearMap.IsNormalizedWeil`) is the linearization
-satisfying the parity-determinant identity `det W(g) = (det W(g)|S⁺) ^ 2`, where `S⁺` is the space
-of even functions. There is exactly one (`LinearMap.existsUnique_isNormalizedWeil`), including
-for `Sp₂(𝔽₃)`. Twice the dimension of `S⁺` exceeds `|X|` by one, so rescaling a projective
-lift `μ` by `det μ(g) / (det μ(g)|S⁺) ^ 2` makes it multiplicative, and no other scalar multiple
-satisfies the identity (`LinearMap.eq_det_div_of_det_smul_eq_sq`): the normalized `W(g)` is this
-rescaling of any lift `μ(g)` (`LinearMap.IsNormalizedWeil.apply_eq_smul`).
+The *normalized Weil representation* ({forward}`LinearMap.IsNormalizedWeil`) is the linearization
+satisfying the parity-determinant identity $`\det W(g) = (\det W(g)|S^+)^2`, where $`S^+` is the
+space of even functions. There is exactly one ({forward}`LinearMap.existsUnique_isNormalizedWeil`),
+including for $`\operatorname{Sp}_2(\mathbb{F}_3)`. Twice the dimension of $`S^+` exceeds $`|X|` by
+one, so rescaling a projective lift $`\mu` by $`\det \mu(g) / (\det \mu(g)|S^+)^2` makes it
+multiplicative, and no other scalar multiple satisfies the identity
+({name}`LinearMap.eq_det_div_of_det_smul_eq_sq`): the normalized $`W(g)` is this rescaling of any
+lift $`\mu(g)` ({forward}`LinearMap.IsNormalizedWeil.apply_eq_smul`).
 
-The determinant on `S⁺` is written `det (e * W(g) + 1 - e)` for the even projector
-`e = TauCeti.evenPart`; this equals `det (W(g)|S⁺)` because Egorov covariance makes `W(g)` commute
-with parity. For the evaluation pairing `Module.Dual.eval k X` of `X` with its dual, `ω` is the
-standard form `((x, y), (x', y')) ↦ y' x - y x'` on `X × X*`. The coefficient field `K` may be any
-algebraically closed field of characteristic zero, such as `ℂ`, and `ψ` need not be injective.
+The determinant on $`S^+` is written $`\det (e \cdot W(g) + 1 - e)` for the even projector
+{forward_lean}`e = TauCeti.evenPart`; this equals $`\det (W(g)|S^+)` because Egorov covariance makes
+$`W(g)` commute with parity. For the evaluation pairing {name}`Module.Dual.eval` for $`k` and $`X`
+of $`X` with its dual, $`\omega` is the standard form $`((x, y), (x', y')) \mapsto y' x - y x'` on
+$`X \times X^*`. The coefficient field $`K` may be any algebraically closed field of characteristic
+zero, such as $`\mathbb{C}`, and $`\psi` need not be injective.
 
 ## References
 
-* M. Neuhauser, *An explicit construction of the metaplectic representation over a finite field*,
+* M. Neuhauser, _An explicit construction of the metaplectic representation over a finite field_,
   J. Lie Theory 12 (2002), 15–30, Theorems 4.2 and 4.3.
 -/
 
@@ -64,20 +71,21 @@ section Defs
 variable {k X Y K : Type*} [CommRing k] [AddCommGroup X] [Module k X] [AddCommGroup Y]
   [Module k Y] [CommRing K] [Invertible (2 : k)] [Invertible (2 : K)]
 
-/-- A homomorphism `W` from the symplectic group of `ω((x, y), (x', y')) = B x y' - B x' y` to the
-automorphisms of the Schrödinger model `X → K` is a **normalized Weil representation** for `ψ` if
-it has Egorov covariance, `W(g) π(t, v) W(g)⁻¹ = π(t, g v)`, and satisfies the parity-determinant
-identity `det W(g) = det (e * W(g) + 1 - e) ^ 2` for the even projector `e`. The right-hand side
-is the square of the determinant of `W(g)` on the even functions. -/
+/-- A homomorphism {lean}`W` from the symplectic group of
+$`\omega((x, y), (x', y')) = B x y' - B x' y` to the automorphisms of the Schrödinger model
+$`X \to K` is a *normalized Weil representation* for {lean}`ψ` if it has Egorov covariance,
+$`W(g) \pi(t, v) W(g)^{-1} = \pi(t, g v)`, and satisfies the parity-determinant identity
+$`\det W(g) = \det (e \cdot W(g) + 1 - e)^2` for the even projector $`e`. The right-hand side is the
+square of the determinant of $`W(g)` on the even functions. -/
 structure IsNormalizedWeil (B : X →ₗ[k] Y →ₗ[k] k) (ψ : AddChar k K)
     (W : isometryGroup (B.polarizedForm - B.polarizedForm.flip) →* ((X → K) ≃ₗ[K] (X → K))) :
     Prop where
-  /-- Egorov covariance: `W(g)` conjugates the Schrödinger operator of `(t, v)` into that of
-  `(t, g v)`. -/
+  /-- Egorov covariance: $`W(g)` conjugates the Schrödinger operator of $`(t, v)` into that of
+  $`(t, g(v))`. -/
   apply_schroedinger (g : isometryGroup (B.polarizedForm - B.polarizedForm.flip)) (p) (f : X → K) :
     W g (B.schroedinger ψ K p f) =
       B.schroedinger ψ K ⟨p.left, ofAdd ((g : (X × Y) ≃ₗ[k] (X × Y)) p.right.toAdd)⟩ (W g f)
-  /-- The parity-determinant identity `det W(g) = (det W(g)|S⁺) ^ 2`. -/
+  /-- The parity-determinant identity $`\det W(g) = (\det W(g)|S^+)^2`. -/
   det_eq_sq (g : isometryGroup (B.polarizedForm - B.polarizedForm.flip)) :
     (W g : Module.End K (X → K)).det =
       (evenPart K X K * (W g : Module.End K (X → K)) + 1 - evenPart K X K).det ^ 2
@@ -90,8 +98,8 @@ variable {k X Y K : Type*} [Field k] [AddCommGroup X] [Module k X] [AddCommGroup
   [Finite k] [Finite X] [Field K] [CharZero K] [IsAlgClosed K] [Invertible (2 : k)]
   [Invertible (2 : K)] (B : X →ₗ[k] Y →ₗ[k] k) [B.IsPerfPair] (ψ : AddChar k K)
 
-/-- **Existence of the normalized Weil representation.** For a nontrivial `ψ`, some homomorphism
-from the symplectic group of `B` to the automorphisms of the Schrödinger model has Egorov
+/-- *Existence of the normalized Weil representation.* For a nontrivial {lean}`ψ`, some homomorphism
+from the symplectic group of {lean}`B` to the automorphisms of the Schrödinger model has Egorov
 covariance and satisfies the parity-determinant identity. -/
 theorem exists_isNormalizedWeil (hψ : ψ ≠ 1) : ∃ W, B.IsNormalizedWeil ψ W := by
   obtain ⟨A, α, hA, hcov⟩ := exists_isProjectiveRep_schroedinger B ψ hψ
@@ -101,19 +109,19 @@ theorem exists_isNormalizedWeil (hψ : ψ ≠ 1) : ∃ W, B.IsNormalizedWeil ψ 
   refine ⟨W, fun g p f ↦ ?_, hdet⟩
   rw [hWA, hWA, hcov, map_smul]
 
-/-- A normalized Weil representation commutes with parity: each `W(g)` commutes with the even
-projector, so `det (e * W(g) + 1 - e)` in `LinearMap.IsNormalizedWeil.det_eq_sq` is the
-determinant of `W(g)` on the even functions. -/
+/-- A normalized Weil representation commutes with parity: each $`W(g)` commutes with the even
+projector, so $`\det (e \cdot W(g) + 1 - e)` in {name}`LinearMap.IsNormalizedWeil.det_eq_sq` is the
+determinant of $`W(g)` on the even functions. -/
 theorem IsNormalizedWeil.commute_evenPart (hψ : ψ ≠ 1)
     {W : isometryGroup (B.polarizedForm - B.polarizedForm.flip) →* ((X → K) ≃ₗ[K] (X → K))}
     (hW : B.IsNormalizedWeil ψ W) (g : isometryGroup (B.polarizedForm - B.polarizedForm.flip)) :
     Commute (W g : Module.End K (X → K)) (evenPart K X K) :=
   commute_evenPart_of_schroedinger_intertwines B ψ hψ g (W g) (hW.apply_schroedinger g)
 
-/-- **The normalized Weil representation through any lift.** If `μ` is an automorphism of the
-Schrödinger model with the Egorov covariance of `g`, then the normalized `W(g)` is
-`κ • μ` with `κ = det μ / (det μ|S⁺) ^ 2`. In particular `κ • μ` does not depend on the choice of
-`μ`. -/
+/-- *The normalized Weil representation through any lift.* If {lean}`μ` is an automorphism of the
+Schrödinger model with the Egorov covariance of {lean}`g`, then the normalized $`W(g)` is
+$`\kappa \cdot \mu` with $`\kappa = \det \mu / (\det \mu|S^+)^2`. In particular $`\kappa \cdot \mu`
+does not depend on the choice of {lean}`μ`. -/
 theorem IsNormalizedWeil.apply_eq_smul (hψ : ψ ≠ 1)
     {W : isometryGroup (B.polarizedForm - B.polarizedForm.flip) →* ((X → K) ≃ₗ[K] (X → K))}
     (hW : B.IsNormalizedWeil ψ W) (g : isometryGroup (B.polarizedForm - B.polarizedForm.flip))
@@ -147,8 +155,8 @@ theorem IsNormalizedWeil.apply_eq_smul (hψ : ψ ≠ 1)
   rw [hc', eq_det_div_of_det_smul_eq_sq isIdempotentElem_evenPart
     (finrank_add_one_eq_two_mul_finrank_range_evenPart k) hs hc0 hdet]
 
-/-- **Uniqueness of the normalized Weil representation.** For a nontrivial `ψ`, two normalized
-Weil representations are equal. Egorov covariance alone determines each `W(g)` only up to a
+/-- *Uniqueness of the normalized Weil representation.* For a nontrivial {lean}`ψ`, two normalized
+Weil representations are equal. Egorov covariance alone determines each $`W(g)` only up to a
 nonzero scalar; the parity-determinant identity fixes that scalar. -/
 theorem IsNormalizedWeil.unique (hψ : ψ ≠ 1)
     {W W' : isometryGroup (B.polarizedForm - B.polarizedForm.flip) →* ((X → K) ≃ₗ[K] (X → K))}
@@ -160,11 +168,12 @@ theorem IsNormalizedWeil.unique (hψ : ψ ≠ 1)
   rw [hW.apply_eq_smul B ψ hψ g (W' g) (hW'.apply_schroedinger g), ← hW'.det_eq_sq g,
     div_self h0, one_smul]
 
-/-- **The normalized finite Weil representation.** Over a finite field of characteristic
-different from two, for a perfect pairing `B` and a nontrivial additive character `ψ`, exactly one
-homomorphism from the symplectic group of `B` to the automorphisms of the Schrödinger model has
-Egorov covariance and satisfies `det W(g) = (det W(g)|S⁺) ^ 2`. This includes `Sp₂(𝔽₃)`, where
-twisting by a character of order three gives other linearizations with Egorov covariance. -/
+/-- *The normalized finite Weil representation.* Over a finite field of characteristic different
+from two, for a perfect pairing {lean}`B` and a nontrivial additive character {lean}`ψ`, exactly one
+homomorphism from the symplectic group of {lean}`B` to the automorphisms of the Schrödinger model
+has Egorov covariance and satisfies $`\det W(g) = (\det W(g)|S^+)^2`. This includes
+$`\operatorname{Sp}_2(\mathbb{F}_3)`, where twisting by a character of order three gives other
+linearizations with Egorov covariance. -/
 theorem existsUnique_isNormalizedWeil (hψ : ψ ≠ 1) : ∃! W, B.IsNormalizedWeil ψ W := by
   obtain ⟨W, hW⟩ := exists_isNormalizedWeil B ψ hψ
   exact ⟨W, hW, fun W' hW' ↦ hW'.unique B ψ hψ hW⟩

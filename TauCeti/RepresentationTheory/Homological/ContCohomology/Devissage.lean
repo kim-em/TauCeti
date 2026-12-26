@@ -7,33 +7,37 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ShortExact
 public import TauCeti.Topology.Algebra.GroupAction.QuotientAddGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dévissage induction principle for finite discrete modules
 
-Let `G` be a topological group and `Q` a class of discrete `G`-modules which is closed under
-equivariant surjections. Suppose that every nontrivial finite module in `Q` contains a subgroup
-`P` on which `G` acts trivially and whose order lies in a fixed set `S` of integers `> 1`. Then
-every finite module `M` in `Q` is built from such trivial modules by extensions: `M ⧸ P` is again
-in `Q`, of smaller order. Hence a property of discrete `G`-modules which holds for the zero module
-and passes along each extension `0 → P → M → M ⧸ P → 0` from `M ⧸ P` to `M` holds for every
-finite module in `Q`. This is the **dévissage induction principle**
-`TauCeti.ContCohomology.finite_induction_of_exists_addSubgroup`.
+Let $`G` be a topological group and $`Q` a class of discrete $`G`-modules which is closed under
+equivariant surjections. Suppose that every nontrivial finite module in $`Q` contains a subgroup
+$`P` on which $`G` acts trivially and whose order lies in a fixed set $`S` of integers $`> 1`. Then
+every finite module $`M` in $`Q` is built from such trivial modules by extensions: $`M / P` is again
+in $`Q`, of smaller order. Hence a property of discrete $`G`-modules which holds for the zero module
+and passes along each extension $`0 \to P \to M \to M / P \to 0` from $`M / P` to $`M` holds for
+every finite module in $`Q`. This is the *dévissage induction principle*
+{forward}`TauCeti.ContCohomology.finite_induction_of_exists_addSubgroup`.
 
-It is the common skeleton of two dévissages. For a pro-`p` group and the `p`-primary modules, the
-subgroup `P` of order `p` comes from the trivial-filtration theorem
-(`TauCeti.IsProP.finite_pPrimary_induction`). For the trivial modules killed by `N`, it comes
-from Cauchy's theorem, and has prime order dividing `N`
-(`TauCeti.ContinuousCohomology.finite_continuousCohomology_of_forall_natCard_prime`).
+It is the common skeleton of two dévissages. For a pro-$`p` group and the $`p`-primary modules, the
+subgroup $`P` of order $`p` comes from the trivial-filtration theorem
+({name (scope := "TauCeti.Topology.Algebra.Group.Profinite.ProP.Devissage")}`TauCeti.IsProP.finite_pPrimary_induction`).
+For the trivial modules killed by $`N`, it comes from Cauchy's theorem, and has prime order dividing
+$`N`
+({name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Finiteness")}`TauCeti.ContinuousCohomology.finite_continuousCohomology_of_forall_natCard_prime`).
 
 ## Main results
 
-* `TauCeti.ContCohomology.finite_induction_of_exists_addSubgroup`: the dévissage induction
+* {forward}`TauCeti.ContCohomology.finite_induction_of_exists_addSubgroup`: the dévissage induction
   principle.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Springer (2008),
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Springer (2008),
   Proposition (3.3.2).
 -/
 
@@ -45,14 +49,15 @@ universe u
 
 variable {G : Type u} [Group G] [TopologicalSpace G]
 
-/-- **The dévissage induction principle.** Let `Q` be a class of discrete `G`-modules closed
-under equivariant surjections, and `S` a set of natural numbers `> 1`. Suppose that every
-nontrivial finite discrete `G`-module in `Q` has an additive subgroup of order in `S` on which `G`
-acts trivially. Let `motive` be a property of discrete `G`-modules which holds for the zero module
-and is closed under extensions by such a subgroup: for every short exact sequence `0 → A → B → C →
-0` of finite discrete `G`-modules with `B` and `C` in `Q`, and `A` of order in `S` with trivial
-action, `motive C` implies `motive B`. Then `motive` holds for every finite discrete `G`-module in
-`Q`. -/
+/-- *The dévissage induction principle.* Let {lean}`Q` be a class of discrete {lean}`G`-modules
+closed under equivariant surjections, and {lean}`S` a set of natural numbers $`> 1`. Suppose that
+every nontrivial finite discrete {lean}`G`-module in {lean}`Q` has an additive subgroup of order in
+{lean}`S` on which {lean}`G` acts trivially. Let {lean}`motive` be a property of discrete
+{lean}`G`-modules which holds for the zero module and is closed under extensions by such a subgroup:
+for every short exact sequence $`0 \to A \to B \to C \to 0` of finite discrete {lean}`G`-modules
+with $`B` and $`C` in {lean}`Q`, and $`A` of order in {lean}`S` with trivial action,
+$`\operatorname{motive}(C)` implies $`\operatorname{motive}(B)`. Then {lean}`motive` holds for every
+finite discrete {lean}`G`-module in {lean}`Q`. -/
 theorem finite_induction_of_exists_addSubgroup
     {motive : ∀ (M : Type u) [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M]
       [DistribMulAction G M] [ContinuousSMul G M], Prop}

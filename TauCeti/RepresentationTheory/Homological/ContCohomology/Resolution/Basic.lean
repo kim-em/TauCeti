@@ -8,66 +8,74 @@ module
 public import Mathlib.RepresentationTheory.Homological.ContCohomology.Basic
 public import Mathlib.RepresentationTheory.Homological.ContCohomology.Functoriality
 public import TauCeti.Algebra.Category.ModuleCat.Topology.Homology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coinduced resolution functor, pointwise formulas, and homogeneous cocycle classes
 
-Mathlib computes the continuous cohomology of a topological representation `X` from the coinduced
-resolution `TopRep.resolutionX X n`, the iterated function space `C(G, C(G, …, C(G, X)))`, whose
-differential `TopRep.d` is defined recursively by `d (n + 1) F x = F - d n (F x)`. This file
-records the pointwise formulas that the recursion gives for the action and for the differential on
-a successor level, and their consequence that evaluation at any point `x : G` contracts the
-resolution: `d n (F x) + (d (n + 1) F) x = F`, summed over finitely many points. Evaluation at a
-point is not `G`-equivariant, so the contraction does not descend to the invariants, which are the
-homogeneous cochains; it is nevertheless what drives the acyclicity of coinduced modules, and a sum
-of such contractions over suitably chosen points can descend.
+Mathlib computes the continuous cohomology of a topological representation $`X` from the coinduced
+resolution {name}`TopRep.resolutionX` applied to $`X` and $`n`, the iterated function space
+$`C(G, C(G, \ldots, C(G, X)))`, whose differential {name}`TopRep.d` is defined recursively by
+$`d(n + 1)(F)(x) = F - d(n)(F(x))`. This file records the pointwise formulas that the recursion
+gives for the action and for the differential on a successor level, and their consequence that
+evaluation at any point $`x : G` contracts the resolution: $`d(n)(F(x)) + (d(n + 1)(F))(x) = F`,
+summed over finitely many points. Evaluation at a point is not $`G`-equivariant, so the contraction
+does not descend to the invariants, which are the homogeneous cochains; it is nevertheless what
+drives the acyclicity of coinduced modules, and a sum of such contractions over suitably chosen
+points can descend.
 
 In degree zero, the cocycle equation says that a homogeneous cochain is constant. The formula
-`TopRep.homogeneousCochains.eq_d_zero_apply_of_d_eq_zero` records that the cochain is the constant
-resolution element at its value at `1`.
+{forward}`TopRep.homogeneousCochains.eq_d_zero_apply_of_d_eq_zero` records that the cochain is the
+constant resolution element at its value at $`1`.
 
 A homogeneous cochain killed by the differential has a class in continuous cohomology,
-`TopRep.cochainClass`. Constructions given by a cochain formula reach continuous cohomology through
-it, and two such cocycles have the same class exactly when they differ by a homogeneous coboundary.
+{forward}`TopRep.cochainClass`. Constructions given by a cochain formula reach continuous cohomology
+through it, and two such cocycles have the same class exactly when they differ by a homogeneous
+coboundary.
 
 ## Main definitions
 
-* `TopRep.resolutionFunctor`: a fixed degree of the coinduced resolution, as a functor.
-* `TopRep.cochainClass`: the class in `continuousCohomology n X` of a homogeneous `n`-cochain whose
-  differential vanishes.
+* {forward}`TopRep.resolutionFunctor`: a fixed degree of the coinduced resolution, as a functor.
+* {forward}`TopRep.cochainClass`: the class in $`\operatorname{continuousCohomology}(n, X)` of a
+  homogeneous $`n`-cochain whose differential vanishes.
 
 ## Main results
 
-* `TopRep.resolutionX_succ_ρ_apply_apply` and `TopRep.hom_d_succ_apply_apply`: the action and
-  the differential on a successor level of the resolution, at a point.
-* `TopRep.d_sum_apply_add_sum_d_apply`: evaluation at finitely many points, summed, contracts the
-  coinduced resolution up to the number of points.
-* `TopRep.resolutionX_add_self_eq_zero`: the resolution of coefficients that are their own
+* {forward}`TopRep.resolutionX_succ_ρ_apply_apply` and {forward}`TopRep.hom_d_succ_apply_apply`: the
+  action and the differential on a successor level of the resolution, at a point.
+* {forward}`TopRep.d_sum_apply_add_sum_d_apply`: evaluation at finitely many points, summed,
+  contracts the coinduced resolution up to the number of points.
+* {forward}`TopRep.resolutionX_add_self_eq_zero`: the resolution of coefficients that are their own
   additive inverses has the same property.
-* `TopRep.homogeneousCochains.eq_d_zero_apply_of_d_eq_zero`: a homogeneous zero-cocycle is
+* {forward}`TopRep.homogeneousCochains.eq_d_zero_apply_of_d_eq_zero`: a homogeneous zero-cocycle is
   constant.
-* `TopRep.homogeneousCochains.zero_apply_eq_ρ_apply_one`: a homogeneous zero-cochain is
-  determined by its value at `1`: `a g = g • a 1`.
-* `TopRep.homogeneousCochains.apply_eq_ρ_apply_one`: a homogeneous one-cochain is determined by
-  its values at `(1, g)`: `a g₀ g₁ = g₀ • a 1 (g₀⁻¹ * g₁)`.
-* `TopRep.homogeneousCochains.d_zero_apply`: the differential of a homogeneous zero-cochain,
-  evaluated, is `(d a) g₀ g₁ = a g₁ - a g₀`.
-* `TopRep.homogeneousCochains.d_one_apply`: the differential of a homogeneous one-cochain,
-  evaluated, is `(d a) g₀ g₁ g₂ = a g₁ g₂ - (a g₀ g₂ - a g₀ g₁)`; so a one-cocycle satisfies
-  `a g₀ g₂ = a g₀ g₁ + a g₁ g₂` (`TopRep.homogeneousCochains.apply_eq_add_of_d_eq_zero`).
-* `TopRep.homogeneousCochains.d_two_apply`: the differential of a homogeneous two-cochain,
-  evaluated, is `(d a) g₀ g₁ g₂ g₃ = a g₁ g₂ g₃ - (a g₀ g₂ g₃ - (a g₀ g₁ g₃ - a g₀ g₁ g₂))`.
-* `TopRep.eval_iCycles_eqToHom`: reading a cocycle transported along an equality of coefficient
-  objects is the `cast` of reading the untransported cocycle.
-* `TopRep.eqToHom_π_eq_cochainClass`: the transport of a class along an equality of coefficient
-  objects is the class of the transported cocycle.
-* `TopRep.cochainClass_add`, `TopRep.cochainClass_zero` and `TopRep.cochainClass_smul`: the class
-  map is linear.
-* `TopRep.cochainClass_eq_cochainClass_iff`: two homogeneous cocycles of positive degree have the
-  same class exactly when their difference is a coboundary, and `TopRep.cochainClass_eq_of_sub_eq_d`
-  is the direction that compares two explicit representatives.
-* `TauCeti.ContinuousCohomology.map_cochainClass`: the map of a compatible pair on the class of a
-  homogeneous cocycle.
+* {forward}`TopRep.homogeneousCochains.zero_apply_eq_ρ_apply_one`: a homogeneous zero-cochain is
+  determined by its value at $`1`: $`a g = g \cdot a 1`.
+* {forward}`TopRep.homogeneousCochains.apply_eq_ρ_apply_one`: a homogeneous one-cochain is
+  determined by its values at $`(1, g)`: $`a(g_0, g_1) = g_0 \cdot a(1, g_0^{-1} \cdot g_1)`.
+* {forward}`TopRep.homogeneousCochains.d_zero_apply`: the differential of a homogeneous
+  zero-cochain, evaluated, is $`(d a) g_0 g_1 = a g_1 - a g_0`.
+* {forward}`TopRep.homogeneousCochains.d_one_apply`: the differential of a homogeneous one-cochain,
+  evaluated, is $`(d a) g_0 g_1 g_2 = a g_1 g_2 - (a g_0 g_2 - a g_0 g_1)`; so a one-cocycle
+  satisfies $`a g_0 g_2 = a g_0 g_1 + a g_1 g_2`
+  ({forward}`TopRep.homogeneousCochains.apply_eq_add_of_d_eq_zero`).
+* {forward}`TopRep.homogeneousCochains.d_two_apply`: the differential of a homogeneous two-cochain,
+  evaluated, is
+  $`(d a) g_0 g_1 g_2 g_3 = a g_1 g_2 g_3 - (a g_0 g_2 g_3 - (a g_0 g_1 g_3 - a g_0 g_1 g_2))`.
+* {forward}`TopRep.eval_iCycles_eqToHom`: reading a cocycle transported along an equality of
+  coefficient objects is the {name}`cast` of reading the untransported cocycle.
+* {forward}`TopRep.eqToHom_π_eq_cochainClass`: the transport of a class along an equality of
+  coefficient objects is the class of the transported cocycle.
+* {forward}`TopRep.cochainClass_add`, {forward}`TopRep.cochainClass_zero` and
+  {forward}`TopRep.cochainClass_smul`: the class map is linear.
+* {forward}`TopRep.cochainClass_eq_cochainClass_iff`: two homogeneous cocycles of positive degree
+  have the same class exactly when their difference is a coboundary, and
+  {forward}`TopRep.cochainClass_eq_of_sub_eq_d` is the direction that compares two explicit
+  representatives.
+* {forward}`TauCeti.ContinuousCohomology.map_cochainClass`: the map of a compatible pair on the
+  class of a homogeneous cocycle.
 -/
 
 public section
@@ -102,23 +110,25 @@ variable {k G : Type*} [Ring k] [TopologicalSpace k] [Group G] [TopologicalSpace
   [IsTopologicalGroup G] (X : TopRep k G)
 
 /-- The action on a successor level of the coinduced resolution, at a point:
-`(g • F) x = g • F (g⁻¹ * x)`. -/
+$`(g \cdot F)(x) = g \cdot F(g^{-1} \cdot x)`. -/
 @[simp]
 theorem resolutionX_succ_ρ_apply_apply (n : ℕ) (g : G) (F : (resolutionX X (n + 1)).V) (x : G) :
     ((resolutionX X (n + 1)).ρ g F) x = (resolutionX X n).ρ g (F (g⁻¹ * x)) :=
   ContRepresentation.coind₁_apply_apply (resolutionX X n).ρ g F x
 
 /-- The successor differential of the coinduced resolution, at a point:
-`(d (n + 1) F) x = F - d n (F x)`. -/
+$`(d(n + 1)(F))(x) = F - d(n)(F(x))`. -/
 @[simp]
 theorem hom_d_succ_apply_apply (n : ℕ) (F : (resolutionX X (n + 1)).V) (x : G) :
     ((d X (n + 1)).hom F) x = F - (d X n).hom (F x) :=
   (rfl)
 
-/-- **Summed evaluations contract the coinduced resolution up to a multiple.** For an element
-`F : C(G, Xₘ)` of the degree `m + 1` term of the coinduced resolution and finitely many points
-`σ i` of `G`, `dₘ (∑ᵢ F (σ i)) + ∑ᵢ (dₘ₊₁ F) (σ i) = |ι| • F`. Each summand is the identity
-`dₘ (F x) + (dₘ₊₁ F) x = F` saying that evaluation at a point contracts the resolution. -/
+/-- *Summed evaluations contract the coinduced resolution up to a multiple.* For an element
+$`F : C(G, X_m)` of the degree $`m + 1` term of the coinduced resolution and finitely many points
+$`\sigma i` of {lean}`G`,
+$`d_m\left(\sum_i F(\sigma(i))\right) + \sum_i (d_{m+1}(F))(\sigma(i)) = |\iota| \bullet F`. Each
+summand is the identity $`d_m(F(x)) + (d_{m+1}(F))(x) = F` saying that evaluation at a point
+contracts the resolution. -/
 theorem d_sum_apply_add_sum_d_apply {ι : Type*} [Fintype ι] (σ : ι → G) (m : ℕ)
     (F : (resolutionX X (m + 1)).V) :
     (d X m).hom (∑ i, (F : C(G, (resolutionX X m).V)) (σ i)) +
@@ -137,7 +147,7 @@ theorem resolutionX_add_self_eq_zero (hX : ∀ x : X.V, x + x = 0) :
 
 variable {X}
 
-/-- A homogeneous zero-cocycle is the constant resolution element at its value at `1`. -/
+/-- A homogeneous zero-cocycle is the constant resolution element at its value at $`1`. -/
 theorem homogeneousCochains.eq_d_zero_apply_of_d_eq_zero
     {a : (homogeneousCochains X).X 0}
     (ha : ((homogeneousCochains X).d 0 1).hom a = 0) :
@@ -148,21 +158,21 @@ theorem homogeneousCochains.eq_d_zero_apply_of_d_eq_zero
   rw [hom_d_succ_apply_apply, zero_apply] at h
   exact sub_eq_zero.mp h
 
-/-- A homogeneous zero-cochain is determined by its value at `1`: `a g = g • a 1`, by invariance
-under `g`. -/
+/-- A homogeneous zero-cochain is determined by its value at $`1`: $`a g = g \cdot a 1`, by
+invariance under {lean}`g`. -/
 theorem homogeneousCochains.zero_apply_eq_ρ_apply_one (a : (homogeneousCochains X).X 0) (g : G) :
     a.val g = X.ρ g (a.val 1) := by
   have h := congrArg (fun F : C(G, X.V) ↦ F g) (a.property g)
   simpa only [ContRepresentation.coind₁_apply_apply, inv_mul_cancel] using h.symm
 
-/-- A homogeneous one-cochain is determined by its values at `(1, g)`:
-`a g₀ g₁ = g₀ • a 1 (g₀⁻¹ * g₁)`, by invariance under `g₀`. -/
+/-- A homogeneous one-cochain is determined by its values at $`(1, g)`:
+$`a(g_0, g_1) = g_0 \cdot a(1, g_0^{-1} \cdot g_1)`, by invariance under {lean}`g₀`. -/
 theorem homogeneousCochains.apply_eq_ρ_apply_one (a : (homogeneousCochains X).X 1)
     (g₀ g₁ : G) : a.val g₀ g₁ = X.ρ g₀ (a.val 1 (g₀⁻¹ * g₁)) := by
   have h := congrArg (fun F : C(G, C(G, X.V)) ↦ F g₀ g₁) (a.property g₀)
   simpa only [ContRepresentation.coind₁_apply_apply, inv_mul_cancel] using h.symm
 
-/-- The homogeneous differential of a zero-cochain, evaluated: `(d a) g₀ g₁ = a g₁ - a g₀`. -/
+/-- The homogeneous differential of a zero-cochain, evaluated: $`(d a) g_0 g_1 = a g_1 - a g_0`. -/
 -- Not a `simp` lemma, for the reason given at `TopRep.homogeneousCochains.d_one_apply`.
 theorem homogeneousCochains.d_zero_apply (a : (homogeneousCochains X).X 0) (g₀ g₁ : G) :
     ((((homogeneousCochains X).d 0 1).hom a).val : C(G, C(G, X.V))) g₀ g₁ =
@@ -174,7 +184,7 @@ theorem homogeneousCochains.d_zero_apply (a : (homogeneousCochains X).X 0) (g₀
     ContIntertwiningMap.toContinuousLinearMap_apply]
 
 /-- The homogeneous differential of a one-cochain, evaluated:
-`(d a) g₀ g₁ g₂ = a g₁ g₂ - (a g₀ g₂ - a g₀ g₁)`. -/
+$`(d a) g_0 g_1 g_2 = a g_1 g_2 - (a g_0 g_2 - a g_0 g_1)`. -/
 -- Not a `simp` lemma: `simp` rewrites the differential `(homogeneousCochains X).d 1 (1 + 1)` on
 -- the left-hand side through `CategoryTheory.Functor.mapHomologicalComplex_obj_d` and
 -- `CochainComplex.of_d`, so the statement is not in `simp`-normal form; use it with `rw` or
@@ -188,7 +198,7 @@ theorem homogeneousCochains.d_one_apply (a : (homogeneousCochains X).X 1) (g₀ 
     ContinuousMap.const_apply, ContinuousMap.comp_apply]
   rfl
 
-/-- A homogeneous one-cocycle satisfies `a g₀ g₂ = a g₀ g₁ + a g₁ g₂`. -/
+/-- A homogeneous one-cocycle satisfies $`a g_0 g_2 = a g_0 g_1 + a g_1 g_2`. -/
 theorem homogeneousCochains.apply_eq_add_of_d_eq_zero {a : (homogeneousCochains X).X 1}
     (ha : ((homogeneousCochains X).d 1 (1 + 1)).hom a = 0) (g₀ g₁ g₂ : G) :
     a.val g₀ g₂ = a.val g₀ g₁ + a.val g₁ g₂ := by
@@ -201,7 +211,7 @@ theorem homogeneousCochains.apply_eq_add_of_d_eq_zero {a : (homogeneousCochains 
   rw [← h, add_comm]
 
 /-- The homogeneous differential of a two-cochain, evaluated:
-`(d a) g₀ g₁ g₂ g₃ = a g₁ g₂ g₃ - (a g₀ g₂ g₃ - (a g₀ g₁ g₃ - a g₀ g₁ g₂))`. -/
+$`(d a) g_0 g_1 g_2 g_3 = a g_1 g_2 g_3 - (a g_0 g_2 g_3 - (a g_0 g_1 g_3 - a g_0 g_1 g_2))`. -/
 -- Not a `simp` lemma, for the reason given at `TopRep.homogeneousCochains.d_one_apply`.
 theorem homogeneousCochains.d_two_apply (a : (homogeneousCochains X).X 2) (g₀ g₁ g₂ g₃ : G) :
     ((((homogeneousCochains X).d 2 (2 + 1)).hom a).val : C(G, C(G, C(G, C(G, X.V)))))
@@ -217,15 +227,15 @@ theorem homogeneousCochains.d_two_apply (a : (homogeneousCochains X).X 2) (g₀ 
 
 variable (X) (n : ℕ)
 
-/-- The class in continuous cohomology of a homogeneous `n`-cochain `a` whose differential
-vanishes: the class of the cocycle that `a` determines. -/
+/-- The class in continuous cohomology of a homogeneous {lean}`n`-cochain {lean}`a` whose
+differential vanishes: the class of the cocycle that {lean}`a` determines. -/
 noncomputable def cochainClass (a : (homogeneousCochains X).X n)
     (ha : ((homogeneousCochains X).d n (n + 1)).hom a = 0) : continuousCohomology n X :=
   ContinuousCohomology.π X n
     ((homogeneousCochains X).cyclesMkOfEq a (n + 1) (CochainComplex.next ℕ n) ha)
 
-/-- `cochainClass` is the class map `ContinuousCohomology.π` applied to the cocycle determined by
-the cochain. -/
+/-- {name}`cochainClass` is the class map {name}`ContinuousCohomology.π` applied to the cocycle
+determined by the cochain. -/
 theorem cochainClass_def (a : (homogeneousCochains X).X n)
     (ha : ((homogeneousCochains X).d n (n + 1)).hom a = 0) :
     X.cochainClass n a ha =
@@ -248,7 +258,7 @@ theorem cochainClass_iCycles (z : ContinuousCohomology.cocycles X n) :
   apply (homogeneousCochains X).iCycles_injective n
   rw [HomologicalComplex.iCycles_cyclesMkOfEq]
 
-/-- **The class map is additive**: the class of a sum of homogeneous cocycles is the sum of their
+/-- *The class map is additive*: the class of a sum of homogeneous cocycles is the sum of their
 classes. -/
 @[simp]
 theorem cochainClass_add (a b : (homogeneousCochains X).X n)
@@ -270,7 +280,7 @@ theorem cochainClass_zero : X.cochainClass n 0 (map_zero _) = 0 := by
   apply (homogeneousCochains X).iCycles_injective n
   rw [map_zero, HomologicalComplex.iCycles_cyclesMkOfEq]
 
-/-- **The class map is linear**: the class of a scalar multiple of a homogeneous cocycle is the
+/-- *The class map is linear*: the class of a scalar multiple of a homogeneous cocycle is the
 scalar multiple of its class. -/
 @[simp]
 theorem cochainClass_smul (r : k) (a : (homogeneousCochains X).X n)
@@ -281,10 +291,10 @@ theorem cochainClass_smul (r : k) (a : (homogeneousCochains X).X n)
   apply (homogeneousCochains X).iCycles_injective n
   rw [map_smul, HomologicalComplex.iCycles_cyclesMkOfEq, HomologicalComplex.iCycles_cyclesMkOfEq]
 
-/-- Any reading `ev` of homogeneous cochains, applied to a cocycle transported along an equality
-`X = Y` of coefficient objects, is the `cast` of its reading of the untransported cocycle. Once the
-reading lands in a type that does not depend on the coefficient object up to definitional
-equality, the `cast` is the identity (`cast_eq`). -/
+/-- Any reading {lean}`ev` of homogeneous cochains, applied to a cocycle transported along an
+equality $`X = Y` of coefficient objects, is the {name}`cast` of its reading of the untransported
+cocycle. Once the reading lands in a type that does not depend on the coefficient object up to
+definitional equality, the {name}`cast` is the identity ({name}`cast_eq`). -/
 theorem eval_iCycles_eqToHom {Y : TopRep k G} (h : X = Y) (z : ContinuousCohomology.cocycles X n)
     {T : TopRep k G → Sort*} (ev : ∀ B : TopRep k G, (homogeneousCochains B).X n → T B) :
     ev Y ((homogeneousCochains Y).iCycles n
@@ -293,8 +303,8 @@ theorem eval_iCycles_eqToHom {Y : TopRep k G} (h : X = Y) (z : ContinuousCohomol
   subst h
   simp only [CategoryTheory.eqToHom_refl, CategoryTheory.ConcreteCategory.id_apply, cast_eq]
 
-/-- Transporting the class of a cocycle `z` along an equality `X = Y` of coefficient objects gives
-the class of any homogeneous cochain of `Y` that the transported cocycle presents. -/
+/-- Transporting the class of a cocycle {lean}`z` along an equality $`X = Y` of coefficient objects
+gives the class of any homogeneous cochain of {lean}`Y` that the transported cocycle presents. -/
 theorem eqToHom_π_eq_cochainClass {Y : TopRep k G} (h : X = Y)
     (z : ContinuousCohomology.cocycles X n) (a : (homogeneousCochains Y).X n)
     (ha : ((homogeneousCochains Y).d n (n + 1)).hom a = 0)
@@ -313,9 +323,9 @@ theorem exists_cochainClass_eq (x : continuousCohomology n X) :
   obtain ⟨z, rfl⟩ := (homogeneousCochains X).homologyπ_surjective n x
   exact ⟨_, _, cochainClass_iCycles z⟩
 
-/-- **Cohomologous cocycles, and only they, have the same class.** In degree `n = j + 1`, two
+/-- *Cohomologous cocycles, and only they, have the same class.* In degree $`n = j + 1`, two
 homogeneous cocycles have the same class exactly when their difference is the differential of a
-homogeneous `j`-cochain. -/
+homogeneous {lean}`j`-cochain. -/
 theorem cochainClass_eq_cochainClass_iff {j : ℕ} (hj : j + 1 = n)
     {a b : (homogeneousCochains X).X n}
     (ha : ((homogeneousCochains X).d n (n + 1)).hom a = 0)
@@ -352,8 +362,8 @@ variable {k : Type u} [Ring k] [TopologicalSpace k]
   [Group H] [TopologicalSpace H] [IsTopologicalGroup H] (φ : H →ₜ* G)
   {X : TopRep.{max v w} k G} {Y : TopRep.{max v w} k H}
 
-/-- The map of a compatible pair carries the class of a homogeneous cocycle `a` to the class of
-its image under Mathlib's cochain map `ContinuousCohomology.cochainsResMap φ f`. -/
+/-- The map of a compatible pair carries the class of a homogeneous cocycle {lean}`a` to the class
+of its image under Mathlib's cochain map {lean}`ContinuousCohomology.cochainsResMap φ f`. -/
 @[simp]
 theorem map_cochainClass (f : TopRep.res (φ : H →* G) X ⟶ Y) {n : ℕ}
     (a : (homogeneousCochains X).X n) (ha : ((homogeneousCochains X).d n (n + 1)).hom a = 0) :

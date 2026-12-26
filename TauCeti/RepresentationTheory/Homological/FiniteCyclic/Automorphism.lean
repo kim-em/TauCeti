@@ -9,25 +9,26 @@ public import TauCeti.Algebra.Category.ModuleCat.Int
 public import TauCeti.RepresentationTheory.Cyclic.Affine
 public import Mathlib.RepresentationTheory.Homological.FiniteCyclic
 
+set_option doc.verso true
+
 /-!
 # The periodic short complexes of a finite-order automorphism
 
-For an additive automorphism `A` of period dividing `m`, Mathlib's periodic short
-complexes have differentials `cyclicNormHom m` and `-oneSubPow 1`. We identify
-their maps and give isomorphisms to the convention with differential `1 - A` by
-negating one end of each short complex. The target short complexes use the
-zero-composite laws `AddEquiv.oneSubPow_comp_cyclicNormHom` and
-`AddEquiv.cyclicNormHom_comp_oneSubPow` from
-`TauCeti.RepresentationTheory.Cyclic.Affine`.
+For an additive automorphism $`A` of period dividing $`m`, Mathlib's periodic short complexes have
+differentials $`\operatorname{cyclicNormHom}(m)` and $`-\operatorname{oneSubPow}(1)`. We identify
+their maps and give isomorphisms to the convention with differential $`1 - A` by negating one end of
+each short complex. The target short complexes use the zero-composite laws
+{name}`AddEquiv.oneSubPow_comp_cyclicNormHom` and {name}`AddEquiv.cyclicNormHom_comp_oneSubPow` from
+{module}`TauCeti.RepresentationTheory.Cyclic.Affine`.
 
-The shared complexes are `Rep.FiniteCyclicGroup.normHomCompSub` and
-`Rep.FiniteCyclicGroup.subCompNormHom` from Mathlib's finite-cyclic resolution.
+The shared complexes are {name}`Rep.FiniteCyclicGroup.normHomCompSub` and
+{name}`Rep.FiniteCyclicGroup.subCompNormHom` from Mathlib's finite-cyclic resolution.
 These comparisons require only an additive commutative group, so they also apply
 in the presence of two-torsion; no division by two is involved.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Chapter VI, §2, for the periodic cyclic resolution.
+* K. S. Brown, _Cohomology of Groups_, Chapter VI, §2, for the periodic cyclic resolution.
 -/
 
 public section
@@ -52,7 +53,7 @@ theorem normHomCompSub_cyclicRep_f :
   rw [cyclicNormHom_apply, partialNorm_def]
   exact A.cyclicRep_norm_apply hA x
 
-/-- Mathlib's difference differential is the negative of the convention `1 - A`,
+/-- Mathlib's difference differential is the negative of the convention $`1 - A`,
 for an automorphism of any finite order. -/
 theorem normHomCompSub_cyclicRep_g :
     (normHomCompSub (A.cyclicRep hA) (.ofAdd 1)).g =
@@ -64,7 +65,7 @@ theorem normHomCompSub_cyclicRep_g :
   rw [A.cyclicRep_applyAsHom_sub_apply hA]
   simp
 
-/-- The first map in the other periodic short complex is likewise `-(1 - A)`,
+/-- The first map in the other periodic short complex is likewise $`-(1 - A)`,
 for an automorphism of any finite order. -/
 theorem subCompNormHom_cyclicRep_f :
     (subCompNormHom (A.cyclicRep hA) (.ofAdd 1)).f =
@@ -83,8 +84,8 @@ end FiniteOrder
 
 variable {m : ℕ} [NeZero m] (hA : (⇑A)^[m] = id)
 
-/-- Negating the last object changes the periodic short complex `N_A, A - 1`
-to the convention `N_A, 1 - A`, where `N_A = cyclicNormHom m`. -/
+/-- Negating the last object changes the periodic short complex $`N_A, A - 1`
+to the convention $`N_A, 1 - A`, where $`N_A = \operatorname{cyclicNormHom}(m)`. -/
 noncomputable def normHomCompSubCyclicRepIso :
     normHomCompSub (A.cyclicRep hA) (.ofAdd 1) ≅
       ShortComplex.mk
@@ -99,8 +100,8 @@ noncomputable def normHomCompSubCyclicRepIso :
         Preadditive.comp_neg, Category.comp_id, neg_neg] using
       congrArg Neg.neg (A.normHomCompSub_cyclicRep_g hA).symm)
 
-/-- Negating the first object changes the periodic short complex `A - 1, N_A`
-to the convention `1 - A, N_A`, where `N_A = cyclicNormHom m`. -/
+/-- Negating the first object changes the periodic short complex $`A - 1, N_A`
+to the convention $`1 - A, N_A`, where $`N_A = \operatorname{cyclicNormHom}(m)`. -/
 noncomputable def subCompNormHomCyclicRepIso :
     subCompNormHom (A.cyclicRep hA) (.ofAdd 1) ≅
       ShortComplex.mk

@@ -8,14 +8,16 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
 import TauCeti.Topology.Algebra.Group.Subgroup
 
+set_option doc.verso true
+
 /-!
 # First cohomology of topologically cyclic groups
 
-A continuous cocycle on a topologically cyclic group with `T₁` coefficients is determined by
-its value on a generator. If `g - 1` acts surjectively, this value is the value of a coboundary,
-so `H¹` vanishes. Surjectivity, rather than bijectivity, is useful for divisible torsion
-coefficients, like `ℚ_p/ℤ_p` with a nontrivial scalar action. For finite cyclic groups, see
-`TauCeti.RepresentationTheory.Homological.ContCohomology.FiniteCyclic`.
+A continuous cocycle on a topologically cyclic group with $`T_1` coefficients is determined by its
+value on a generator. If $`g - 1` acts surjectively, this value is the value of a coboundary, so
+$`H^1` vanishes. Surjectivity, rather than bijectivity, is useful for divisible torsion
+coefficients, like $`\mathbb{Q}_p/\mathbb{Z}_p` with a nontrivial scalar action. For finite cyclic
+groups, see {module -checked}`TauCeti.RepresentationTheory.Homological.ContCohomology.FiniteCyclic`.
 
 For a split projection of coefficients, if the image of the generator minus the identity
 contains the kernel of the projection, first cohomology of the coefficients and of the
@@ -23,7 +25,7 @@ retained summand agree.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   (1.7.7) (cohomology of procyclic groups).
 -/
 
@@ -47,8 +49,8 @@ theorem H1_mk_eq_zero_of_dense_zpowers {g : G}
       (fun a ha ↦ (Set.mem_singleton_iff.mp ha).symm ▸ (d0_apply m g).trans hm)
   exact ⟨m, fun a ↦ (d0_apply m a).symm.trans (congrFun heq a)⟩
 
-/-- If `g` topologically generates `G` and `g - 1` acts surjectively on the coefficients,
-then the first continuous cohomology of `G` vanishes. -/
+/-- If {lean}`g` topologically generates {lean}`G` and $`g - 1` acts surjectively on the
+coefficients, then the first continuous cohomology of {lean}`G` vanishes. -/
 theorem subsingleton_H1_of_dense_zpowers_of_surjective {g : G}
     (hg : Dense (Subgroup.zpowers g : Set G))
     (hs : Function.Surjective fun m : M ↦ g • m - m) : Subsingleton (H1 G M) := by

@@ -7,17 +7,19 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.FiniteCoefficients
 
+set_option doc.verso true
+
 /-!
 # Testing cohomological dimension on modules of bounded exponent
 
-For a compact group, the ordinary `p`-cohomological dimension can be tested on discrete modules
-killed by a single power of `p`. Every such module is `p`-primary torsion. Conversely, the
-finite-coefficient test of `TauCeti.cohomologicalDimensionLE_iff_forall_finite` applies: a finite
-`p`-primary torsion group has one power of `p` that kills all its elements. Thus testing bounded
-exponent coefficients suffices even for `p`-primary modules of unbounded exponent.
+For a compact group, the ordinary $`p`-cohomological dimension can be tested on discrete modules
+killed by a single power of $`p`. Every such module is $`p`-primary torsion. Conversely, the
+finite-coefficient test of {name}`TauCeti.cohomologicalDimensionLE_iff_forall_finite` applies: a
+finite $`p`-primary torsion group has one power of $`p` that kills all its elements. Thus testing
+bounded exponent coefficients suffices even for $`p`-primary modules of unbounded exponent.
 
 This is the bounded-exponent reduction in the dévissage of Neukirch--Schmidt--Wingberg,
-*Cohomology of Number Fields*, 2nd ed., (3.3.2).
+_Cohomology of Number Fields_, 2nd ed., (3.3.2).
 -/
 
 public section
@@ -31,8 +33,8 @@ universe v u
 variable {p : ℕ} {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G]
 
-/-- Vanishing above degree `n` on all discrete `p`-primary torsion modules is
-equivalent to vanishing on discrete modules annihilated by one power of `p`. The exponent may
+/-- Vanishing above degree {lean}`n` on all discrete {lean}`p`-primary torsion modules is
+equivalent to vanishing on discrete modules annihilated by one power of {lean}`p`. The exponent may
 depend on the module. -/
 theorem cohomologicalDimensionLE_iff_boundedExponent {n : ℕ} :
     CohomologicalDimensionLE.{v} p G n ↔
@@ -57,8 +59,8 @@ theorem cohomologicalDimensionLE_iff_boundedExponent {n : ℕ} :
     intro M _ _ _ _ _ _ hM i hi
     exact h M (isAddPGroup_iff_exists_pow_nsmul_eq_zero.1 hM) i hi
 
-/-- `cd_p G ≤ n` can be checked using only discrete coefficient modules killed by
-some fixed power of `p`. -/
+/-- $`cd_p G \le n` can be checked using only discrete coefficient modules killed by
+some fixed power of {lean}`p`. -/
 theorem cohomologicalDimensionAt_le_iff_boundedExponent (n : ℕ) :
     cohomologicalDimensionAt.{v} p G ≤ n ↔
       ∀ (M : Type (max u v)) [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M]

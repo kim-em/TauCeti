@@ -16,47 +16,61 @@ public import TauCeti.Topology.Algebra.GroupAction.TypeTags
 -- explicit model of `H²(G, 𝔽_p)` by its dimension.
 import Mathlib.FieldTheory.Finiteness
 import Mathlib.Algebra.Field.ZMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The explicit models of `H¹(G, 𝔽_p)` and `H²(G, 𝔽_p)`
+# The explicit models of $`H^1(G, \mathbb{F}_p)` and $`H^2(G, \mathbb{F}_p)`
 
-The cohomology `cohomFp p G n` with trivial `ZMod p` coefficients is Mathlib's continuous cohomology
-of an object of `TopRep (ZMod p) G`, while the explicit low-degree cohomology `H1 G M` and `H2 G M`
-of `TauCeti.ContCohomology` is computed from inhomogeneous cochains with values in a discrete
-`G`-module, and every rank count of a pro-`p` group is stated for the explicit model. This file
-identifies the two in degrees one and two.
+The cohomology $`\operatorname{cohomFp}(p, G, n)` with trivial {forward_lean}`ZMod p` coefficients
+is Mathlib's continuous cohomology of an object of {name}`TopRep` over $`\operatorname{ZMod}(p)` and
+$`G`, while the explicit low-degree cohomology $`\operatorname{H1}(G, M)` and
+$`\operatorname{H2}(G, M)` of the explicit continuous cohomology development is computed from
+inhomogeneous cochains with values in a discrete $`G`-module, and every rank count of a pro-$`p`
+group is stated for the explicit model. This file identifies the two in degrees one and two.
 
 The comparison for a discrete smooth representation over any scalars is
-`TopRep.explicitH1AddEquivContinuousCohomologyOfDiscrete` and its degree-two counterpart. For
-`X = trivialFp p G` the carrier is the universe lift of `ZMod p`, and a further change of
-coefficients along `trivialFpEquiv p G` lands in `H1 G (ZMod p)` and `H2 G (ZMod p)`, for any
-trivial action of `G` on `ZMod p`. In degree one, the class group of a trivial action is the group
-of continuous characters, so `H¹(G, 𝔽_p)` is the continuous `𝔽_p`-dual of `G`, as an
-`𝔽_p`-vector space. The extensions of a profinite group by `𝔽_p` are written multiplicatively, so
-the degree-two identification is also read on the additive type tag of `Multiplicative (ZMod p)`
-with a trivial action.
+{name}`TopRep.explicitH1AddEquivContinuousCohomologyOfDiscrete` and its degree-two counterpart. For
+$`X = \operatorname{trivialFp}(p, G)` the carrier is the universe lift of {forward_lean}`ZMod p`,
+and a further change of coefficients along $`\operatorname{trivialFpEquiv}(p, G)` lands in
+$`\operatorname{H1}(G, \operatorname{ZMod}(p))` and $`\operatorname{H2}(G, \operatorname{ZMod}(p))`,
+for any trivial action of $`G` on {forward_lean}`ZMod p`. In degree one, the class group of a
+trivial action is the group of continuous characters, so $`H^1(G, \mathbb{F}_p)` is the continuous
+$`\mathbb{F}_p`-dual of $`G`, as an $`\mathbb{F}_p`-vector space. The extensions of a profinite
+group by $`\mathbb{F}_p` are written multiplicatively, so the degree-two identification is also read
+on the additive type tag of {forward_lean}`Multiplicative (ZMod p)` with a trivial action.
 
 ## Main definitions
 
-* `TauCeti.cohomFpAddEquivH1`, `TauCeti.cohomFpAddEquivH2`: `cohomFp p G 1` and `cohomFp p G 2` are
-  the explicit `H1 G (ZMod p)` and `H2 G (ZMod p)` for a trivial action.
-* `TauCeti.cohomFpLinearEquivH2`: the degree-two identification is `𝔽_p`-linear; by
-  `TauCeti.cohomFpAddEquivH2_cohomFpMap` it carries `cohomFpMap` to the explicit pullback, and
-  `TauCeti.natCard_H2_eq_pow_finrank_cohomFp_two` counts the explicit model by the dimension.
-* `TauCeti.cohomFpAddEquivH2Additive`: `cohomFp p G 2` is the explicit `H²(G, Additive 𝔽_p)` of
-  the additive type tag of a multiplicatively written `𝔽_p` with trivial action.
-* `TauCeti.cohomFpLinearEquivContinuousZModDual`: `H¹(G, 𝔽_p)` is the continuous `𝔽_p`-dual of
-  `G`, as an `𝔽_p`-vector space; `TauCeti.cohomFpLinearEquivContinuousZModDual_π_apply` computes
-  it on the class of a homogeneous one-cocycle.
-* `TauCeti.cohomFpTwoLinearEquivOfContinuousMulEquiv`: a topological isomorphism `G ≃ₜ* H` induces
-  `H²(G, 𝔽_p) ≃ₗ[𝔽_p] H²(H, 𝔽_p)`, with no action of either group in its statement; on the
-  explicit models it is the pullback along `e.symm` for any trivial actions
-  (`TauCeti.cohomFpTwoLinearEquivOfContinuousMulEquiv_apply`), so
-  `TauCeti.finrank_cohomFp_two_congr`: the dimension of `H²(-, 𝔽_p)` is an isomorphism invariant.
+* {forward}`TauCeti.cohomFpAddEquivH1`, {forward}`TauCeti.cohomFpAddEquivH2`:
+  $`\operatorname{cohomFp}(p, G, 1)` and $`\operatorname{cohomFp}(p, G, 2)` are the explicit
+  $`\operatorname{H1}(G, \operatorname{ZMod}(p))` and
+  $`\operatorname{H2}(G, \operatorname{ZMod}(p))` for a trivial action.
+* {forward}`TauCeti.cohomFpLinearEquivH2`: the degree-two identification is $`\mathbb{F}_p`-linear;
+  by {forward}`TauCeti.cohomFpAddEquivH2_cohomFpMap` it carries
+  {forward_lean (ns := TauCeti)}`cohomFpMap` to the explicit pullback, and
+  {forward}`TauCeti.natCard_H2_eq_pow_finrank_cohomFp_two` counts the explicit model by the
+  dimension.
+* {forward}`TauCeti.cohomFpAddEquivH2Additive`: $`\operatorname{cohomFp}(p, G, 2)` is the explicit
+  $`H^2(G, \operatorname{Additive}(\mathbb{F}_p))` of the additive type tag of a multiplicatively
+  written $`\mathbb{F}_p` with trivial action.
+* {forward}`TauCeti.cohomFpLinearEquivContinuousZModDual`: $`H^1(G, \mathbb{F}_p)` is the continuous
+  $`\mathbb{F}_p`-dual of $`G`, as an $`\mathbb{F}_p`-vector space;
+  {forward}`TauCeti.cohomFpLinearEquivContinuousZModDual_π_apply` computes it on the class of a
+  homogeneous one-cocycle.
+* {forward}`TauCeti.cohomFpTwoLinearEquivOfContinuousMulEquiv`: a topological isomorphism
+  $`G \simeq_{\mathrm{t}*} H` induces
+  $`H^2(G, \mathbb{F}_p) \simeq_{\mathbb{F}_p} H^2(H, \mathbb{F}_p)`, with no action of either group
+  in its statement; on the explicit models it is the pullback along {name}`ContinuousMulEquiv.symm`
+  of $`e` for any trivial actions
+  ({forward}`TauCeti.cohomFpTwoLinearEquivOfContinuousMulEquiv_apply`), so
+  {forward}`TauCeti.finrank_cohomFp_two_congr`: the dimension of $`H^2(-, \mathbb{F}_p)` is an
+  isomorphism invariant.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, I §2.
+* J.-P. Serre, _Galois Cohomology_, I §2.
 -/
 public section
 
@@ -82,20 +96,23 @@ variable [DistribMulAction G (ZMod p)] [ContinuousSMul G (ZMod p)]
 include htriv
 
 omit [IsTopologicalGroup G] [ContinuousSMul G (ZMod p)] in
-/-- The universe lift `trivialFpEquiv p G` is compatible with the trivial actions on both sides. -/
+/-- The universe lift {lean}`trivialFpEquiv p G` is compatible with the trivial actions on both
+sides. -/
 theorem trivialFpEquiv_smul (g : G) (x : (trivialFp p G).V) :
     trivialFpEquiv p G ((ContinuousMulEquiv.refl G) g • x) = g • trivialFpEquiv p G x := by
   rw [smul_trivialFp_V, htriv]
 
-/-- **`H¹(G, 𝔽_p)` is the explicit `H1 G (ZMod p)`**, for any trivial action of `G` on `ZMod p`. -/
+/-- *$`H^1(G, \mathbb{F}_p)` is the explicit {lean}`H1 G (ZMod p)`*, for any trivial action of
+{lean}`G` on {lean}`ZMod p`. -/
 noncomputable def cohomFpAddEquivH1 : cohomFp p G 1 ≃+ H1 G (ZMod p) :=
   (trivialFp p G).explicitH1AddEquivContinuousCohomologyOfDiscrete.symm.trans
     (explicitMap1Equiv G (trivialFp p G).V G (ZMod p) (ContinuousMulEquiv.refl G)
       (trivialFpEquiv p G).toAddEquiv continuous_of_discreteTopology continuous_of_discreteTopology
       (trivialFpEquiv_smul p G htriv))
 
-/-- On the comparison of the carrier of `trivialFp p G`, the identification `cohomFpAddEquivH1` is
-the change of coefficients along the universe lift `trivialFpEquiv p G`. -/
+/-- On the comparison of the carrier of {lean}`trivialFp p G`, the identification
+{name}`cohomFpAddEquivH1` is the change of coefficients along the universe lift
+{lean}`trivialFpEquiv p G`. -/
 theorem cohomFpAddEquivH1_explicitH1AddEquivContinuousCohomologyOfDiscrete
     (x : H1 G (trivialFp p G).V) :
     cohomFpAddEquivH1 p G htriv
@@ -105,15 +122,17 @@ theorem cohomFpAddEquivH1_explicitH1AddEquivContinuousCohomologyOfDiscrete
         continuous_of_discreteTopology (trivialFpEquiv_smul p G htriv) x := by
   rw [cohomFpAddEquivH1, AddEquiv.trans_apply, AddEquiv.symm_apply_apply]
 
-/-- **`H²(G, 𝔽_p)` is the explicit `H2 G (ZMod p)`**, for any trivial action of `G` on `ZMod p`. -/
+/-- *$`H^2(G, \mathbb{F}_p)` is the explicit {lean}`H2 G (ZMod p)`*, for any trivial action of
+{lean}`G` on {lean}`ZMod p`. -/
 noncomputable def cohomFpAddEquivH2 [LocallyCompactSpace G] : cohomFp p G 2 ≃+ H2 G (ZMod p) :=
   (trivialFp p G).explicitH2AddEquivContinuousCohomologyOfDiscrete.symm.trans
     (explicitMap2Equiv G (trivialFp p G).V G (ZMod p) (ContinuousMulEquiv.refl G)
       (trivialFpEquiv p G).toAddEquiv continuous_of_discreteTopology continuous_of_discreteTopology
       (trivialFpEquiv_smul p G htriv))
 
-/-- On the comparison of the carrier of `trivialFp p G`, the identification `cohomFpAddEquivH2` is
-the change of coefficients along the universe lift `trivialFpEquiv p G`. -/
+/-- On the comparison of the carrier of {lean}`trivialFp p G`, the identification
+{name}`cohomFpAddEquivH2` is the change of coefficients along the universe lift
+{lean}`trivialFpEquiv p G`. -/
 theorem cohomFpAddEquivH2_explicitH2AddEquivContinuousCohomologyOfDiscrete [LocallyCompactSpace G]
     (x : H2 G (trivialFp p G).V) :
     cohomFpAddEquivH2 p G htriv
@@ -123,9 +142,10 @@ theorem cohomFpAddEquivH2_explicitH2AddEquivContinuousCohomologyOfDiscrete [Loca
         continuous_of_discreteTopology (trivialFpEquiv_smul p G htriv) x := by
   rw [cohomFpAddEquivH2, AddEquiv.trans_apply, AddEquiv.symm_apply_apply]
 
-/-- **The degree-two identification is natural.** Under `cohomFpAddEquivH2`, the cohomology map
-`cohomFpMap p φ 2` along a continuous homomorphism `φ : H →ₜ* G` is the explicit pullback of
-two-cocycles along `φ`, for any trivial actions of `G` and `H` on `ZMod p`. -/
+/-- *The degree-two identification is natural.* Under {name}`cohomFpAddEquivH2`, the cohomology map
+{lean}`cohomFpMap p φ 2` along a continuous homomorphism {lean}`φ : H →ₜ* G` is the explicit
+pullback of two-cocycles along {lean}`φ`, for any trivial actions of {lean}`G` and {lean}`H` on
+{lean}`ZMod p`. -/
 theorem cohomFpAddEquivH2_cohomFpMap [LocallyCompactSpace G] {H : Type u} [Group H]
     [TopologicalSpace H] [IsTopologicalGroup H] [LocallyCompactSpace H]
     [DistribMulAction H (ZMod p)] [ContinuousSMul H (ZMod p)]
@@ -159,21 +179,23 @@ theorem cohomFpAddEquivH2_cohomFpMap [LocallyCompactSpace G] {H : Type u} [Group
     refine congrArg _ (Subtype.ext (funext fun ⟨g, h⟩ ↦ ?_))
     simp [f, cocyclesMap2_apply]
 
-/-- **`H²(G, 𝔽_p)` is the explicit `H2 G (ZMod p)` as an `𝔽_p`-vector space**, for any trivial
-action of `G` on `ZMod p`. -/
+/-- *$`H^2(G, \mathbb{F}_p)` is the explicit {lean}`H2 G (ZMod p)` as an $`\mathbb{F}_p`-vector
+space*, for any trivial action of {lean}`G` on {lean}`ZMod p`. -/
 noncomputable def cohomFpLinearEquivH2 [LocallyCompactSpace G] :
     cohomFp p G 2 ≃ₗ[ZMod p] H2 G (ZMod p) :=
   LinearEquiv.ofBijective ((cohomFpAddEquivH2 p G htriv).toAddMonoidHom.toZModLinearMap p)
     (cohomFpAddEquivH2 p G htriv).bijective
 
-/-- The linear identification of `H²(G, 𝔽_p)` with its explicit model is the additive one. -/
+/-- The linear identification of $`H^2(G, \mathbb{F}_p)` with its explicit model is the additive
+one. -/
 @[simp]
 theorem cohomFpLinearEquivH2_apply [LocallyCompactSpace G] (x : cohomFp p G 2) :
     cohomFpLinearEquivH2 p G htriv x = cohomFpAddEquivH2 p G htriv x :=
   (rfl)
 
-/-- **The order of `H²(G, 𝔽_p)`**: a finite-dimensional `H²(G, 𝔽_p)` makes the explicit model
-`H2 G (ZMod p)` of order `p ^ dim H²(G, 𝔽_p)`, for any trivial action of `G` on `ZMod p`. -/
+/-- *The order of $`H^2(G, \mathbb{F}_p)`*: a finite-dimensional $`H^2(G, \mathbb{F}_p)` makes the
+explicit model {lean}`H2 G (ZMod p)` of order $`p^{\dim H^2(G, \mathbb{F}_p)}`, for any trivial
+action of {lean}`G` on {lean}`ZMod p`. -/
 theorem natCard_H2_eq_pow_finrank_cohomFp_two [Fact p.Prime] [LocallyCompactSpace G]
     [Module.Finite (ZMod p) (cohomFp p G 2)] :
     Nat.card (H2 G (ZMod p)) = p ^ Module.finrank (ZMod p) (cohomFp p G 2) := by
@@ -181,8 +203,9 @@ theorem natCard_H2_eq_pow_finrank_cohomFp_two [Fact p.Prime] [LocallyCompactSpac
     Module.natCard_eq_pow_finrank (K := ZMod p), Nat.card_zmod]
 
 omit htriv in
-/-- **`H¹(G, 𝔽_p)` is the continuous `𝔽_p`-dual of `G`**, as an `𝔽_p`-vector space: the classes of
-continuous `1`-cocycles for the trivial action are the continuous characters `G → 𝔽_p`. -/
+/-- *$`H^1(G, \mathbb{F}_p)` is the continuous $`\mathbb{F}_p`-dual of {lean}`G`*, as an
+$`\mathbb{F}_p`-vector space: the classes of continuous $`1`-cocycles for the trivial action are the
+continuous characters $`G \to \mathbb{F}_p`. -/
 noncomputable def cohomFpLinearEquivContinuousZModDual :
     cohomFp p G 1 ≃ₗ[ZMod p] continuousZModDual p G :=
   -- The explicit model `H1 G (ZMod p)` needs an action of `G` on `ZMod p`; the trivial one is
@@ -194,10 +217,10 @@ noncomputable def cohomFpLinearEquivContinuousZModDual :
   LinearEquiv.ofBijective (e.toAddMonoidHom.toZModLinearMap p) e.bijective
 
 omit [DistribMulAction G (ZMod p)] [ContinuousSMul G (ZMod p)] htriv in
-/-- **The defining equation of `cohomFpLinearEquivContinuousZModDual`**: for the trivial action
-`trivialZModAction p G`, it is the identification `cohomFpAddEquivH1` of `H¹(G, 𝔽_p)` with the
-explicit model followed by the identification `H1EquivOfSmulEqSelf` of the explicit classes with
-the continuous characters. -/
+/-- *The defining equation of {name}`cohomFpLinearEquivContinuousZModDual`*: for the trivial action
+{lean}`trivialZModAction p G`, it is the identification {name}`cohomFpAddEquivH1` of
+$`H^1(G, \mathbb{F}_p)` with the explicit model followed by the identification
+{name}`H1EquivOfSmulEqSelf` of the explicit classes with the continuous characters. -/
 -- Not a `simp` lemma: the canonical identification is the intended normal form of a character of
 -- `H¹(G, 𝔽_p)`, and the `simp` lemmas `cohomFpLinearEquivContinuousZModDual_π_characterCocycle` and
 -- `ContinuousMonoidHom.cohomFpLinearEquivContinuousZModDual_zmodFourReductionClass` own its
@@ -210,8 +233,8 @@ theorem cohomFpLinearEquivContinuousZModDual_apply (x : cohomFp p G 1) :
   (rfl)
 
 omit [DistribMulAction G (ZMod p)] [ContinuousSMul G (ZMod p)] htriv in
-/-- The character attached by `cohomFpLinearEquivContinuousZModDual` to the class of a homogeneous
-one-cocycle `z` reads `z` at `(1, g)`. -/
+/-- The character attached by {name}`cohomFpLinearEquivContinuousZModDual` to the class of a
+homogeneous one-cocycle {lean}`z` reads {lean}`z` at $`(1, g)`. -/
 theorem cohomFpLinearEquivContinuousZModDual_π_apply (z : cocycles (trivialFp p G) 1) (g : G) :
     Multiplicative.toAdd
         (Additive.toMul (cohomFpLinearEquivContinuousZModDual p G (π (trivialFp p G) 1 z)) g) =
@@ -260,8 +283,8 @@ variable (p : ℕ) (G : Type u) [Group G] [MulDistribMulAction G (Multiplicative
   (htriv : ∀ (g : G) (m : Multiplicative (ZMod p)), g • m = m)
 include htriv
 
-/-- The identification `Additive (Multiplicative (ZMod p)) ≃+ ZMod p` carries a trivial action of
-`G` on the source to the trivial action `TauCeti.trivialZModAction` on the target. -/
+/-- The identification {lean}`Additive (Multiplicative (ZMod p)) ≃+ ZMod p` carries a trivial action
+of {lean}`G` on the source to the trivial action {name}`TauCeti.trivialZModAction` on the target. -/
 theorem additiveMultiplicative_smul (g : G) (m : Additive (Multiplicative (ZMod p))) :
     letI := trivialZModAction p G
     AddEquiv.additiveMultiplicative (ZMod p) (g • m) =
@@ -274,10 +297,11 @@ theorem additiveMultiplicative_smul (g : G) (m : Additive (Multiplicative (ZMod 
 variable [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G]
   [hcont : ContinuousSMul G (Multiplicative (ZMod p))]
 
-/-- **`H²(G, 𝔽_p)` is the explicit `H²(G, Additive 𝔽_p)`** of the multiplicatively written
-`𝔽_p` with a trivial action of `G`, read additively: the identification `TauCeti.cohomFpAddEquivH2`
-with the explicit `H²(G, ZMod p)` for the trivial action, followed by the change of coefficients
-along `Additive (Multiplicative (ZMod p)) ≃+ ZMod p`. -/
+/-- *$`H^2(G, \mathbb{F}_p)` is the explicit $`H^2(G, \operatorname{Additive}(\mathbb{F}_p))`* of
+the multiplicatively written $`\mathbb{F}_p` with a trivial action of {lean}`G`, read additively:
+the identification {name}`TauCeti.cohomFpAddEquivH2` with the explicit
+$`H^2(G, \operatorname{ZMod}(p))` for the trivial action, followed by the change of coefficients
+along {lean}`Additive (Multiplicative (ZMod p)) ≃+ ZMod p`. -/
 noncomputable def cohomFpAddEquivH2Additive :
     cohomFp p G 2 ≃+ H2 G (Additive (Multiplicative (ZMod p))) :=
   letI := trivialZModAction p G
@@ -288,9 +312,9 @@ noncomputable def cohomFpAddEquivH2Additive :
       continuous_of_discreteTopology continuous_of_discreteTopology
       (additiveMultiplicative_smul p G htriv)).symm
 
-/-- The identification `TauCeti.cohomFpAddEquivH2Additive` is `TauCeti.cohomFpAddEquivH2` for the
-trivial action `TauCeti.trivialZModAction`, followed by the change of coefficients along
-`Additive (Multiplicative (ZMod p)) ≃+ ZMod p`. -/
+/-- The identification {name}`TauCeti.cohomFpAddEquivH2Additive` is
+{name}`TauCeti.cohomFpAddEquivH2` for the trivial action {name}`TauCeti.trivialZModAction`, followed
+by the change of coefficients along {lean}`Additive (Multiplicative (ZMod p)) ≃+ ZMod p`. -/
 theorem cohomFpAddEquivH2Additive_apply (x : cohomFp p G 2) :
     letI := trivialZModAction p G
     haveI : ContinuousSMul G (ZMod p) := ⟨continuous_snd⟩
@@ -308,10 +332,12 @@ section Transport
 variable (p : ℕ) {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [LocallyCompactSpace G] {H : Type v} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
 
-/-- **`H²(-, 𝔽_p)` is invariant under topological isomorphism**: a topological isomorphism
-`G ≃ₜ* H` induces an `𝔽_p`-linear isomorphism `H²(G, 𝔽_p) ≃ₗ[𝔽_p] H²(H, 𝔽_p)`. On the explicit
-models `H2 G (ZMod p)` and `H2 H (ZMod p)`, for any trivial actions of `G` and `H` on `ZMod p`, it
-is the pullback along `e.symm` (`TauCeti.cohomFpTwoLinearEquivOfContinuousMulEquiv_apply`). -/
+/-- *$`H^2(-, \mathbb{F}_p)` is invariant under topological isomorphism*: a topological isomorphism
+{lean}`G ≃ₜ* H` induces an $`\mathbb{F}_p`-linear isomorphism
+$`H^2(G, \mathbb{F}_p) \simeq_{\mathbb{F}_p} H^2(H, \mathbb{F}_p)`. On the explicit models
+$`\operatorname{H2}(G, \operatorname{ZMod}(p))` and $`\operatorname{H2}(H, \operatorname{ZMod}(p))`,
+for any trivial actions of {lean}`G` and {lean}`H` on {lean}`ZMod p`, it is the pullback along
+{lean}`e.symm` ({forward}`TauCeti.cohomFpTwoLinearEquivOfContinuousMulEquiv_apply`). -/
 noncomputable def cohomFpTwoLinearEquivOfContinuousMulEquiv (e : G ≃ₜ* H) :
     cohomFp p G 2 ≃ₗ[ZMod p] cohomFp p H 2 :=
   -- The explicit models need actions of `G` and `H` on `ZMod p`; the trivial ones are installed
@@ -328,8 +354,9 @@ noncomputable def cohomFpTwoLinearEquivOfContinuousMulEquiv (e : G ≃ₜ* H) :
     ((LinearEquiv.ofBijective (f.toAddMonoidHom.toZModLinearMap p) f.bijective).trans
       (cohomFpLinearEquivH2 p H fun _ _ ↦ rfl).symm)
 
-/-- On the explicit models, for any trivial actions of `G` and `H` on `ZMod p`, the transport of
-`H²(-, 𝔽_p)` along `e : G ≃ₜ* H` is the pullback along `e.symm`. -/
+/-- On the explicit models, for any trivial actions of {lean}`G` and {lean}`H` on {lean}`ZMod p`,
+the transport of $`H^2(-, \mathbb{F}_p)` along {lean}`e : G ≃ₜ* H` is the pullback along
+{lean}`e.symm`. -/
 @[simp]
 theorem cohomFpTwoLinearEquivOfContinuousMulEquiv_apply [LocallyCompactSpace H]
     [DistribMulAction G (ZMod p)] [ContinuousSMul G (ZMod p)] [DistribMulAction H (ZMod p)]
@@ -351,7 +378,7 @@ theorem cohomFpTwoLinearEquivOfContinuousMulEquiv_apply [LocallyCompactSpace H]
     (explicitMap2Equiv_apply G (ZMod p) H (ZMod p) e.symm (AddEquiv.refl (ZMod p)) continuous_id
       continuous_id _ (cohomFpLinearEquivH2 p G htG x))
 
-/-- **The dimension of `H²(-, 𝔽_p)` is invariant under topological isomorphism.** -/
+/-- *The dimension of $`H^2(-, \mathbb{F}_p)` is invariant under topological isomorphism.* -/
 theorem finrank_cohomFp_two_congr (e : G ≃ₜ* H) :
     Module.finrank (ZMod p) (cohomFp p G 2) = Module.finrank (ZMod p) (cohomFp p H 2) :=
   (cohomFpTwoLinearEquivOfContinuousMulEquiv p e).finrank_eq

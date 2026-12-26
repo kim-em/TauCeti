@@ -8,42 +8,49 @@ module
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.DegreeThree
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The transgression of a 3-cocycle along conjugation
 
-Let a group `G` act trivially on a commutative group `M`, and let `f` be a multiplicative
-`3`-cocycle of `G` with values in `M`. The transgression of `f` is the function
+Let a group $`G` act trivially on a commutative group $`M`, and let $`f` be a multiplicative
+$`3`-cocycle of $`G` with values in $`M`. The transgression of $`f` is the function
 
-`b_a(h, g) = f(a, h, g) * f(h, h⁻¹ah, g)⁻¹ * f(h, g, (hg)⁻¹ahg)`.
+$`b_a(h, g) = f(a, h, g) \cdot f(h, h^{-1}ah, g)^{-1} \cdot f(h, g, (hg)^{-1}ahg)`.
 
-It satisfies `b_a(g, h) * b_a(gh, l) = b_a(g, hl) * b_{g⁻¹ag}(h, l)`. Thus `b` is a `2`-cocycle of
-`G` with values in the functions on `G`, where `G` acts on itself by conjugation. These scalars
-appear in the multiplication of the twisted double of a finite group. This transgression is not the
-Hochschild–Serre transgression `H¹(N, M)^{G⧸N} → H²(G⧸N, M^N)`.
+It satisfies $`b_a(g, h) \cdot b_a(gh, l) = b_a(g, hl) \cdot b_{g^{-1}ag}(h, l)`. Thus $`b` is a
+$`2`-cocycle of $`G` with values in the functions on $`G`, where $`G` acts on itself by conjugation.
+These scalars appear in the multiplication of the twisted double of a finite group. This
+transgression is not the Hochschild–Serre transgression $`H^1(N, M)^{G/N} \to H^2(G/N, M^N)`.
 
 ## Main definitions
 
-* `TauCeti.groupCohomology.conjTransgression`: the function `b_a(h, g)`.
+* {forward}`TauCeti.groupCohomology.conjTransgression`: the function $`b_a(h, g)`.
 
 ## Main results
 
-* `TauCeti.groupCohomology.IsMulCocycle₃.conjTransgression_mul_conjTransgression`: the twisted
-  `2`-cocycle identity.
-* `TauCeti.groupCohomology.IsMulCocycle₃.conjTransgression_one_left` and `_one_right`: if `f` is
-  normalized, then `b_a(1, g) = 1` and `b_a(h, 1) = 1`.
-* `TauCeti.groupCohomology.conjTransgression_one`, `_mul`, `_inv`, `_div`: the transgression is
-  compatible with the pointwise operations on `f`.
-* `TauCeti.groupCohomology.IsMulCocycle₃.conjTransgression_one_conj`: if `f` is normalized, then
-  `b_1(h, g) = 1`.
+* {forward}`TauCeti.groupCohomology.IsMulCocycle₃.conjTransgression_mul_conjTransgression`: the
+  twisted $`2`-cocycle identity.
+* {forward}`TauCeti.groupCohomology.IsMulCocycle₃.conjTransgression_one_left` and
+  {forward}`TauCeti.groupCohomology.IsMulCocycle₃.conjTransgression_one_right`: if
+  $`f` is normalized, then $`b_a(1, g) = 1` and $`b_a(h, 1) = 1`.
+* {forward}`TauCeti.groupCohomology.conjTransgression_one`,
+  {forward}`TauCeti.groupCohomology.conjTransgression_mul`,
+  {forward}`TauCeti.groupCohomology.conjTransgression_inv`,
+  {forward}`TauCeti.groupCohomology.conjTransgression_div`: the
+  transgression is compatible with the pointwise operations on $`f`.
+* {forward}`TauCeti.groupCohomology.IsMulCocycle₃.conjTransgression_one_conj`: if $`f` is
+  normalized, then $`b_1(h, g) = 1`.
 
 ## References
 
 * R. Dijkgraaf, V. Pasquier and P. Roche, *Quasi Hopf algebras, group cohomology and orbifold
   models*, Nucl. Phys. B Proc. Suppl. 18B (1990), 60–72, for the twisted double.
-* A. Coste, T. Gannon and P. Ruelle, *Finite Group Modular Data*, arXiv:hep-th/0001158v2,
-  equation (5.15), for the function `b` and its cocycle identity.
-* C. Goff and G. Mason, *Generalized Twisted Quantum Doubles and the McKay Correspondence*,
+* A. Coste, T. Gannon and P. Ruelle, _Finite Group Modular Data_, arXiv:hep-th/0001158v2,
+  equation (5.15), for the function $`b` and its cocycle identity.
+* C. Goff and G. Mason, _Generalized Twisted Quantum Doubles and the McKay Correspondence_,
   arXiv:0912.0300 (2009), §2. The denominator printed there has other arguments than the one in
   this file.
 -/
@@ -54,8 +61,9 @@ namespace TauCeti.groupCohomology
 
 variable {G M : Type*} [Group G] [CommGroup M]
 
-/-- The transgression `b_a(h, g) = f(a, h, g) * f(h, h⁻¹ah, g)⁻¹ * f(h, g, (hg)⁻¹ahg)` of a
-function `f` of three group variables along conjugation. -/
+/-- The transgression
+$`b_a(h, g) = f(a, h, g) \cdot f(h, h^{-1}ah, g)^{-1} \cdot f(h, g, (hg)^{-1}ahg)` of a function
+{lean}`f` of three group variables along conjugation. -/
 def conjTransgression (f : G × G × G → M) (a h g : G) : M :=
   f (a, h, g) / f (h, h⁻¹ * a * h, g) * f (h, g, (h * g)⁻¹ * a * (h * g))
 
@@ -65,7 +73,7 @@ theorem conjTransgression_apply (f : G × G × G → M) (a h g : G) :
       f (a, h, g) / f (h, h⁻¹ * a * h, g) * f (h, g, (h * g)⁻¹ * a * (h * g)) := by
   rw [conjTransgression]
 
-/-- The transgression of the constant function `1` is `1`. -/
+/-- The transgression of the constant function $`1` is $`1`. -/
 @[simp]
 theorem conjTransgression_one (a h g : G) : conjTransgression (1 : G × G × G → M) a h g = 1 := by
   simp [conjTransgression_apply]
@@ -93,8 +101,8 @@ namespace IsMulCocycle₃
 
 variable {f : G × G × G → M}
 
-/-- **The transgression is a twisted `2`-cocycle**: for a `3`-cocycle with trivial action on the
-coefficients, `b_a(g, h) * b_a(gh, l) = b_a(g, hl) * b_{g⁻¹ag}(h, l)`. -/
+/-- *The transgression is a twisted $`2`-cocycle*: for a $`3`-cocycle with trivial action on the
+coefficients, $`b_a(g, h) \cdot b_a(gh, l) = b_a(g, hl) \cdot b_{g^{-1}ag}(h, l)`. -/
 theorem conjTransgression_mul_conjTransgression [SMul G M] (hf : IsMulCocycle₃ f)
     (htriv : ∀ (g : G) (x : M), g • x = x) (a g h l : G) :
     conjTransgression f a g h * conjTransgression f a (g * h) l =
@@ -120,21 +128,24 @@ theorem conjTransgression_mul_conjTransgression [SMul G M] (hf : IsMulCocycle₃
   simp only [ofMul_mul, ofMul_div]
   linear_combination (norm := abel) e₂ + e₄ - e₁ - e₃
 
-/-- If the `3`-cocycle `f` is normalized, then its transgression satisfies `b_a(1, g) = 1`. -/
+/-- If the $`3`-cocycle {lean}`f` is normalized, then its transgression satisfies $`b_a(1, g) = 1`.
+-/
 @[simp]
 theorem conjTransgression_one_left [MulDistribMulAction G M] (hf : IsMulCocycle₃ f)
     (h1 : ∀ g j : G, f (g, 1, j) = 1) (a g : G) :
     conjTransgression f a 1 g = 1 := by
   simp [conjTransgression_apply, map_eq_one_of_isMulCocycle₃ hf h1]
 
-/-- If the `3`-cocycle `f` is normalized, then its transgression satisfies `b_a(h, 1) = 1`. -/
+/-- If the $`3`-cocycle {lean}`f` is normalized, then its transgression satisfies $`b_a(h, 1) = 1`.
+-/
 @[simp]
 theorem conjTransgression_one_right [MulDistribMulAction G M] (hf : IsMulCocycle₃ f)
     (h1 : ∀ g j : G, f (g, 1, j) = 1) (a h : G) :
     conjTransgression f a h 1 = 1 := by
   simp [conjTransgression_apply, map_eq_one_of_isMulCocycle₃ hf h1]
 
-/-- If the `3`-cocycle `f` is normalized, then its transgression satisfies `b_1(h, g) = 1`. -/
+/-- If the $`3`-cocycle {lean}`f` is normalized, then its transgression satisfies $`b_1(h, g) = 1`.
+-/
 @[simp]
 theorem conjTransgression_one_conj [MulDistribMulAction G M] (hf : IsMulCocycle₃ f)
     (h1 : ∀ g j : G, f (g, 1, j) = 1) (h g : G) :

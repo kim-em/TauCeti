@@ -7,28 +7,33 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Conjugation.Basic
 import TauCeti.Topology.Algebra.ConstMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction and conjugation in explicit continuous cohomology
 
-For subgroups `U, V ≤ G` and `g : G`, let `κ : V → U` have underlying function
-`v ↦ g⁻¹ * v * g`. The compatible pair of `κ` and the coefficient action of `g` carries
-restriction to `U` to restriction to `V`, in degrees zero, one and two. In particular,
-restriction to conjugate subgroups agrees after identifying their cohomology by conjugation.
-Neither subgroup has to be normal, closed, open or of finite index; even an inclusion
-`V ≤ gUg⁻¹` suffices.
+For subgroups $`U, V \le G` and $`g : G`, let $`\kappa : V \to U` have underlying function
+$`v \mapsto g^{-1} \cdot v \cdot g`. The compatible pair of $`\kappa` and the coefficient action of
+$`g` carries restriction to $`U` to restriction to $`V`, in degrees zero, one and two. In
+particular, restriction to conjugate subgroups agrees after identifying their cohomology by
+conjugation. Neither subgroup has to be normal, closed, open or of finite index; even an inclusion
+$`V \le g U g^{-1}` suffices.
 
-The positive-degree identities hold on classes, not on cochains. In degree one the correction
-is `d⁰(c g)`. In degree two it is `d¹ b`, where
-`b v = c (g, g⁻¹ * v * g) - c (v, g)` is the restriction of
-`inverseConjugationHomotopy2 g c`. Its continuity is essential: the explicit quotient divides
-only by differentials of continuous cochains. The named cochain identity
-`cochainsMap2_res_sub_eq_d1_of_conj` makes this correction available for computations.
+The positive-degree identities hold on classes, not on cochains. In degree one the correction is
+$`d^0(c g)`. In degree two it is $`d^1 b`, where $`b(v) = c(g, g^{-1} \cdot v \cdot g) - c(v, g)` is
+the restriction of $`\operatorname{inverseConjugationHomotopy2}(g, c)`. Its continuity is essential:
+the explicit quotient divides only by differentials of continuous cochains. The named cochain
+identity
+{forward (full := TauCeti.ContCohomology.cochainsMap2_res_sub_eq_d1_of_conj)}`cochainsMap2_res_sub_eq_d1_of_conj`
+makes this correction available for computations.
 
-These are the restriction identities for the conjugation maps of Neukirch, Schmidt and
-Wingberg, *Cohomology of Number Fields*, 2nd ed., Chapter I, §5. The homotopy follows the
-existing `inverseConjugationCochainHomotopy2_of_isCocycle` construction; inner conjugation
-acts trivially as in Milne, *Arithmetic Duality Theorems*, Proposition 0.15.
+These are the restriction identities for the conjugation maps of Neukirch, Schmidt and Wingberg,
+_Cohomology of Number Fields_, 2nd ed., Chapter I, §5. The homotopy follows the existing
+{name (full := TauCeti.ContCohomology.inverseConjugationCochainHomotopy2_of_isCocycle)}`inverseConjugationCochainHomotopy2_of_isCocycle`
+construction; inner conjugation acts trivially as in Milne, _Arithmetic Duality Theorems_,
+Proposition 0.15.
 -/
 
 public section
@@ -50,8 +55,8 @@ theorem inverseConjugation_smul_of_eq (v : V) (m : M) :
     f (κ v • m) = v • f m := by
   simp [hf, Subgroup.smul_def, hκ, smul_smul, mul_assoc]
 
-/-- Conjugation carries restriction to `U` to restriction to `V` in degree zero.
-The group map may identify `V` with any subgroup of `gUg⁻¹`. -/
+/-- Conjugation carries restriction to {lean}`U` to restriction to {lean}`V` in degree zero.
+The group map may identify {lean}`V` with any subgroup of $`g U g^{-1}`. -/
 -- Not `@[simp]`: the conjugating element occurs only in the hypotheses on `κ` and `f`.
 theorem explicitMap0_explicitRes0_of_conj (x : H0 G M) :
     explicitMap0 U M κ f
@@ -73,7 +78,7 @@ variable (G : Type uG) [Group G] [TopologicalSpace G]
   (f : M →+ M) (hf : ∀ m : M, f m = g • m)
 
 omit [ContinuousSMul G M] in
-/-- Conjugating the restriction of a continuous `1`-cocycle changes it by the coboundary of its
+/-- Conjugating the restriction of a continuous $`1`-cocycle changes it by the coboundary of its
 value at the conjugating element. This is the representative-level restriction identity. -/
 theorem smul_inverseConjugation_apply_sub_eq_d0 (c : Z1 G M) (g : G) (v : V) :
     g • (c : G → M) (g⁻¹ * (v : G) * g) - (c : G → M) (v : G) =
@@ -82,8 +87,8 @@ theorem smul_inverseConjugation_apply_sub_eq_d0 (c : Z1 G M) (g : G) (v : V) :
     d0_apply, Subgroup.smul_def]
   abel
 
-/-- Conjugation carries restriction to `U` to restriction to `V` in degree one.
-The equality is on classes; on cocycles the correction is `d⁰(c g)`. -/
+/-- Conjugation carries restriction to {lean}`U` to restriction to {lean}`V` in degree one.
+The equality is on classes; on cocycles the correction is $`d^0(c g)`. -/
 theorem explicitMap1_explicitRes1_of_conj (x : H1 G M) :
     explicitMap1 U M V M κ f (by exact continuous_of_eq_smul g hf)
       (inverseConjugation_smul_of_eq G M U V g κ hκ f hf)
@@ -115,7 +120,7 @@ theorem cochainsMap2_res_sub_eq_d1_of_conj (κ : V →* U)
     d1_apply, Subgroup.smul_def] using h
 
 variable [ContinuousMul G] [ContinuousMul U] [ContinuousMul V] in
-/-- Conjugation carries restriction to `U` to restriction to `V` in degree two.
+/-- Conjugation carries restriction to {lean}`U` to restriction to {lean}`V` in degree two.
 The cochain correction is the differential of a continuous restricted bar homotopy. -/
 theorem explicitMap2_explicitRes2_of_conj (x : H2 G M) :
     explicitMap2 U M V M κ f (by exact continuous_of_eq_smul g hf)

@@ -9,6 +9,8 @@ public import Mathlib.RepresentationTheory.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Conjugation.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree.Module
 
+set_option doc.verso true
+
 /-!
 # Semilinearity of conjugation on first continuous cohomology
 
@@ -102,7 +104,7 @@ noncomputable def h1ConjRepresentation : Representation k (G ⧸ N) (H1 N M) :=
     ⟨fun n ↦ MonoidHom.mem_ker.mp (N.le_ker_conjRepresentation (k := k) (M := M) n.property)⟩
   (N.conjRepresentation (k := k) (M := M)).ofQuotient N
 
-/-- The quotient representation evaluated on the class of `g` is conjugation by `g`. -/
+/-- The quotient representation evaluated on the class of {lean}`g` is conjugation by {lean}`g`. -/
 @[simp]
 theorem h1ConjRepresentation_quotient_mk_apply (g : G) (x : H1 N M) :
     h1ConjRepresentation (k := k) (N := N) (g : G ⧸ N) x = explicitConj1 N g x := by

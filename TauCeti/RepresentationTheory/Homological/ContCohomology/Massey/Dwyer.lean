@@ -10,52 +10,59 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Massey.DefiningSystem
 import TauCeti.Data.Fin.Basic
 import TauCeti.Topology.Algebra.Group.LocallyConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dwyer's criteria for Massey products
 
-Let `Γ` be a topological group, `R` a discrete ring with trivial `Γ`-action, `n ≥ 2`, and
-`χ 0, …, χ (n - 1) : Γ → R`. Write `Uₙ₊₁(R)` for the upper-unitriangular group with rows and
-columns indexed by `0, …, n`, and `Z` for its centre, the corner subgroup `{e₀ₙ(t)}`
-(`TauCeti.UpperUnitriangularGroup.center_eq_superdiagonalSubgroup`).
+Let $`\Gamma` be a topological group, $`R` a discrete ring with trivial $`\Gamma`-action,
+$`n \ge 2`, and $`\chi 0, \ldots, \chi (n - 1) : \Gamma \to R`. Write $`U_{n+1}(R)` for the
+upper-unitriangular group with rows and columns indexed by $`0, \ldots, n`, and $`Z` for its centre,
+the corner subgroup $`\{e_{0n}(t)\}`
+({name}`TauCeti.UpperUnitriangularGroup.center_eq_superdiagonalSubgroup`).
 
 The defining equations of a defining system say exactly that the matrix with these entries off
-the diagonal multiplies like a homomorphism, away from the corner. Since multiplying by `Z` changes
+the diagonal multiplies like a homomorphism, away from the corner. Since multiplying by $`Z` changes
 only the corner, this gives Dwyer's criteria:
 
-* the Massey product of `χ` is defined exactly when there is a continuous homomorphism
-  `Γ → Uₙ₊₁(R) / Z` whose adjacent entries are the `χ i`
-  (`TauCeti.ContCohomology.masseyDefined_iff_exists_lift`);
-* it contains zero exactly when there is a continuous homomorphism `Γ → Uₙ₊₁(R)` whose adjacent
-  entries are the `χ i` (`TauCeti.ContCohomology.masseyContainsZero_iff_exists_lift`). The corner
-  entry of such a lift is a primitive of the value of the defining system formed by its other
-  entries.
+* the Massey product of $`\chi` is defined exactly when there is a continuous homomorphism
+  $`\Gamma \to U_{n+1}(R) / Z` whose adjacent entries are the $`\chi i`
+  ({forward}`TauCeti.ContCohomology.masseyDefined_iff_exists_lift`);
+* it contains zero exactly when there is a continuous homomorphism $`\Gamma \to U_{n+1}(R)` whose
+  adjacent entries are the $`\chi i`
+  ({forward}`TauCeti.ContCohomology.masseyContainsZero_iff_exists_lift`). The corner entry of such a
+  lift is a primitive of the value of the defining system formed by its other entries.
 
 The first criterion comes from Dwyer's correspondence
-(`TauCeti.ContCohomology.DefiningSystem.quotientLiftEquiv`): defining systems correspond bijectively
-to continuous homomorphisms `Γ → Uₙ₊₁(R) / Z` whose adjacent entries are the `χ i`. Its two
-directions are the homomorphism `TauCeti.ContCohomology.DefiningSystem.toQuotientLift` attached to a
-defining system, characterized by `TauCeti.ContCohomology.DefiningSystem.mk_eq_toQuotientLift_iff`,
-and the defining system `TauCeti.ContCohomology.DefiningSystem.ofQuotientLift` formed by the
+({forward}`TauCeti.ContCohomology.DefiningSystem.quotientLiftEquiv`): defining systems correspond
+bijectively to continuous homomorphisms $`\Gamma \to U_{n+1}(R) / Z` whose adjacent entries are the
+$`\chi i`. Its two directions are the homomorphism
+{forward}`TauCeti.ContCohomology.DefiningSystem.toQuotientLift` attached to a defining system,
+characterized by {forward}`TauCeti.ContCohomology.DefiningSystem.mk_eq_toQuotientLift_iff`, and the
+defining system {forward}`TauCeti.ContCohomology.DefiningSystem.ofQuotientLift` formed by the
 entries of representatives, characterized by
-`TauCeti.ContCohomology.DefiningSystem.ofQuotientLift_entry`. The value of a
-defining system is minus the pullback along `toQuotientLift` of the factor set of the corner
-extension `1 → R → Uₙ₊₁(R) → Uₙ₊₁(R) / Z → 1`
-(`TauCeti.ContCohomology.DefiningSystem.value_eq_neg_toAdd_cornerFactorSet`); the class-level form
-of this identity is in `TauCeti.RepresentationTheory.Homological.ContCohomology.Massey.CornerClass`.
-The lift of the
-second criterion is the homomorphism `TauCeti.ContCohomology.DefiningSystem.toLift` attached to a
-defining system and a primitive of its value, whose corner entry is the primitive.
+{forward}`TauCeti.ContCohomology.DefiningSystem.ofQuotientLift_entry`. The value of a defining
+system is minus the pullback along
+{forward (full := TauCeti.ContCohomology.DefiningSystem.toQuotientLift)}`toQuotientLift` of the
+factor set of the corner extension $`1 \to R \to U_{n+1}(R) \to U_{n+1}(R) / Z \to 1`
+({forward}`TauCeti.ContCohomology.DefiningSystem.value_eq_neg_toAdd_cornerFactorSet`); the
+class-level form of this identity is in
+{module -checked}`TauCeti.RepresentationTheory.Homological.ContCohomology.Massey.CornerClass`. The
+lift of the second criterion is the homomorphism
+{forward}`TauCeti.ContCohomology.DefiningSystem.toLift` attached to a defining system and a
+primitive of its value, whose corner entry is the primitive.
 
-Continuity of a homomorphism into the discrete groups `Uₙ₊₁(R)` and `Uₙ₊₁(R) / Z` is written as
-openness of its kernel. Neither criterion assumes that the `χ i` are homomorphisms, nor that the
-lifts are surjective.
+Continuity of a homomorphism into the discrete groups $`U_{n+1}(R)` and $`U_{n+1}(R) / Z` is written
+as openness of its kernel. Neither criterion assumes that the $`\chi i` are homomorphisms, nor that
+the lifts are surjective.
 
 ## References
 
-* W. G. Dwyer, *Homology, Massey products and maps between groups*, J. Pure Appl. Algebra 6
+* W. G. Dwyer, _Homology, Massey products and maps between groups_, J. Pure Appl. Algebra 6
   (1975), Theorem 2.4 (with the opposite sign convention for the value).
-* Y. Harpaz and O. Wittenberg, *The Massey vanishing conjecture for number fields*, Duke Math. J.
+* Y. Harpaz and O. Wittenberg, _The Massey vanishing conjecture for number fields_, Duke Math. J.
   172 (2023), Proposition 2.2 and Corollary 2.3.
 -/
 
@@ -72,8 +79,8 @@ variable {Γ : Type*} [Group Γ] [TopologicalSpace Γ] {R : Type*} [Ring R] [Top
 
 /-! ### From defining systems to matrices -/
 
-/-- The matrix whose diagonal entries are `1`, whose corner entry is `c g` and whose other entries
-are the entries of the defining system `D` at `g`. -/
+/-- The matrix whose diagonal entries are $`1`, whose corner entry is {lean}`c g` and whose other
+entries are the entries of the defining system {lean}`D` at {lean}`g`. -/
 private def liftEntries (D : DefiningSystem Γ R n χ) (c : Γ → R) (g : Γ) :
     Matrix (Fin (n + 1)) (Fin (n + 1)) R :=
   Matrix.of fun i j ↦ if i = j then 1 else if i = 0 ∧ j = Fin.last n then c g else D.entry i j g
@@ -95,9 +102,9 @@ private theorem isUpperUnitriangular_liftEntries (D : DefiningSystem Γ R n χ) 
   have hc : ¬ (i = 0 ∧ j = Fin.last n) := fun h ↦ absurd hji (by rw [h.1]; exact Fin.not_lt_zero j)
   rw [liftEntries_apply_of_ne D c g hji.ne' hc, D.entry_eq_zero i j (Or.inl hji.le), Pi.zero_apply]
 
-/-- An entry strictly above the diagonal of a product of two matrices `liftEntries`: by the
+/-- An entry strictly above the diagonal of a product of two matrices {name}`liftEntries`: by the
 defining equations it is the entry at the product away from the corner, while at the corner it is
-the sum of the two corner entries minus the value of `D`. -/
+the sum of the two corner entries minus the value of {lean}`D`. -/
 private theorem liftEntries_mul_apply (D : DefiningSystem Γ R n χ) (c : Γ → R) (g h : Γ)
     {i j : Fin (n + 1)} (hij : i < j) :
     (liftEntries D c g * liftEntries D c h) i j =
@@ -129,13 +136,14 @@ private theorem continuous_liftEntries_apply (D : DefiningSystem Γ R n χ) {c :
   · simpa only [liftEntries_apply_of_corner D c _ hij hcorner] using hc
   · simpa only [liftEntries_apply_of_ne D c _ hij hcorner] using D.continuous_entry i j
 
-/-- For a continuous corner `c`, the matrices `liftEntries D c g` depend continuously on `g`; for
-a discrete `R` their space is discrete, so the set of `g` where they lie in a given set is open. -/
+/-- For a continuous corner {lean}`c`, the matrices {lean}`fun g ↦ liftEntries D c g` depend
+continuously on $`g`; for a discrete {lean}`R` their space is discrete, so the set of $`g` where
+they lie in a given set is open. -/
 private theorem continuous_liftEntries (D : DefiningSystem Γ R n χ) {c : Γ → R}
     (hc : Continuous c) : Continuous fun g ↦ (liftEntries D c g : Fin (n + 1) → Fin (n + 1) → R) :=
   continuous_pi fun i ↦ continuous_pi fun j ↦ continuous_liftEntries_apply D hc i j
 
-/-- The matrix `liftEntries D c g` as an element of `Uₙ₊₁(R)`. -/
+/-- The matrix {lean}`liftEntries D c g` as an element of $`U_{n+1}(R)`. -/
 private noncomputable def liftMatrix (D : DefiningSystem Γ R n χ) (c : Γ → R) (g : Γ) :
     upperUnitriangularGroup (Fin (n + 1)) R :=
   ⟨(isUpperUnitriangular_liftEntries D c g).toGL,
@@ -146,7 +154,7 @@ private theorem coe_liftMatrix (D : DefiningSystem Γ R n χ) (c : Γ → R) (g 
       liftEntries D c g :=
   IsUpperUnitriangular.coe_toGL _
 
-/-- The adjacent entries of `liftEntries D c g` are the inputs at `g`. -/
+/-- The adjacent entries of {lean}`liftEntries D c g` are the inputs at {lean}`g`. -/
 private theorem liftMatrix_apply_castSucc_succ (D : DefiningSystem Γ R n χ) (hn : 2 ≤ n)
     (c : Γ → R) (g : Γ) (i : Fin n) :
     ((liftMatrix D c g : GL (Fin (n + 1)) R) : Matrix (Fin (n + 1)) (Fin (n + 1)) R)
@@ -158,9 +166,9 @@ private theorem liftMatrix_apply_castSucc_succ (D : DefiningSystem Γ R n χ) (h
 
 omit [Group Γ] in
 /-- The defining system formed by the entries away from the diagonal and the corner of a family
-`L g` of upper-unitriangular matrices, whose entries are continuous, which multiply like a
-homomorphism away from the corner, and whose adjacent entries are the inputs. Its entries are
-described by `TauCeti.ContCohomology.DefiningSystem.ofLift_entry`. -/
+{lean}`fun g ↦ L g` of upper-unitriangular matrices, whose entries are continuous, which multiply
+like a homomorphism away from the corner, and whose adjacent entries are the inputs. Its entries are
+described by {forward}`TauCeti.ContCohomology.DefiningSystem.ofLift_entry`. -/
 def DefiningSystem.ofLift [Mul Γ] (hn : 2 ≤ n) (L : Γ → upperUnitriangularGroup (Fin (n + 1)) R)
     (hcont : ∀ i j, Continuous fun g ↦
       ((L g : GL (Fin (n + 1)) R) : Matrix (Fin (n + 1)) (Fin (n + 1)) R) i j)
@@ -196,8 +204,8 @@ def DefiningSystem.ofLift [Mul Γ] (hn : 2 ≤ n) (L : Γ → upperUnitriangular
     · exact hc ⟨h0, hl⟩
 
 omit [Group Γ] in
-/-- The entries of `DefiningSystem.ofLift` strictly above the diagonal and away from the corner
-are those of the lift. -/
+/-- The entries of {name}`DefiningSystem.ofLift` strictly above the diagonal and away from the
+corner are those of the lift. -/
 theorem DefiningSystem.ofLift_entry [Mul Γ] (hn : 2 ≤ n)
     (L : Γ → upperUnitriangularGroup (Fin (n + 1)) R) (hcont hmul hχ) {i j : Fin (n + 1)}
     (hij : i < j) (hc : ¬ (i = 0 ∧ j = Fin.last n)) (g : Γ) :
@@ -205,8 +213,8 @@ theorem DefiningSystem.ofLift_entry [Mul Γ] (hn : 2 ≤ n)
       ((L g : GL (Fin (n + 1)) R) : Matrix (Fin (n + 1)) (Fin (n + 1)) R) i j :=
   ite_eq_left ⟨hij, hc⟩
 
-/-- The defining system formed by the entries of a homomorphism `β : Γ → Uₙ₊₁(R)` with continuous
-entries. -/
+/-- The defining system formed by the entries of a homomorphism $`\beta : \Gamma \to U_{n+1}(R)`
+with continuous entries. -/
 private def definingSystemOfMonoidHom (hn : 2 ≤ n)
     (β : Γ →* upperUnitriangularGroup (Fin (n + 1)) R)
     (hcont : ∀ i j, Continuous fun g ↦
@@ -226,10 +234,10 @@ private theorem definingSystemOfMonoidHom_entry (hn : 2 ≤ n)
 
 /-! ### Lifts attached to a defining system -/
 
-/-- The homomorphism `Γ → Uₙ₊₁(R) / Z` attached to a defining system `D`: it sends `g` to the
-class modulo the centre of any upper-unitriangular matrix whose entries away from the diagonal and
-the corner are those of `D` at `g`
-(`TauCeti.ContCohomology.DefiningSystem.mk_eq_toQuotientLift_iff`). -/
+/-- The homomorphism $`\Gamma \to U_{n+1}(R) / Z` attached to a defining system {lean}`D`: it sends
+$`g` to the class modulo the centre of any upper-unitriangular matrix whose entries away from the
+diagonal and the corner are those of {lean}`D` at $`g`
+({forward}`TauCeti.ContCohomology.DefiningSystem.mk_eq_toQuotientLift_iff`). -/
 noncomputable def DefiningSystem.toQuotientLift (D : DefiningSystem Γ R n χ) :
     Γ →* upperUnitriangularGroup (Fin (n + 1)) R ⧸
       Subgroup.center (upperUnitriangularGroup (Fin (n + 1)) R) :=
@@ -243,8 +251,8 @@ private theorem toQuotientLift_apply (D : DefiningSystem Γ R n χ) (g : Γ) :
     D.toQuotientLift g = QuotientGroup.mk (liftMatrix D 0 g) := by
   rw [DefiningSystem.toQuotientLift, MonoidHom.mk'_apply]
 
-/-- An element `u` of `Uₙ₊₁(R)` represents `D.toQuotientLift g` exactly when its entries
-strictly above the diagonal and away from the corner are those of `D` at `g`. -/
+/-- An element {lean}`u` of $`U_{n+1}(R)` represents {lean}`D.toQuotientLift g` exactly when its
+entries strictly above the diagonal and away from the corner are those of {lean}`D` at {lean}`g`. -/
 theorem DefiningSystem.mk_eq_toQuotientLift_iff (D : DefiningSystem Γ R n χ) (g : Γ)
     {u : upperUnitriangularGroup (Fin (n + 1)) R} :
     (QuotientGroup.mk u : upperUnitriangularGroup (Fin (n + 1)) R ⧸
@@ -255,10 +263,10 @@ theorem DefiningSystem.mk_eq_toQuotientLift_iff (D : DefiningSystem Γ R n χ) (
   refine forall₄_congr fun i j hij hc ↦ ?_
   rw [coe_liftMatrix, liftEntries_apply_of_ne D 0 g hij.ne hc]
 
-/-- **The value of a defining system is minus the pulled-back corner factor set**
-(Harpaz–Wittenberg, Proposition 2.2): at `(g, h)` it is the negative of the factor set
-`TauCeti.UpperUnitriangularGroup.cornerFactorSet` of the corner extension of `Uₙ₊₁(R) / Z` at the
-classes `D.toQuotientLift g` and `D.toQuotientLift h`. -/
+/-- *The value of a defining system is minus the pulled-back corner factor set* (Harpaz–Wittenberg,
+Proposition 2.2): at $`(g, h)` it is the negative of the factor set
+{name}`TauCeti.UpperUnitriangularGroup.cornerFactorSet` of the corner extension of $`U_{n+1}(R) / Z`
+at the classes {lean}`D.toQuotientLift g` and {lean}`D.toQuotientLift h`. -/
 theorem DefiningSystem.value_eq_neg_toAdd_cornerFactorSet [NeZero n] (D : DefiningSystem Γ R n χ)
     (g h : Γ) :
     D.value (g, h) = -(cornerFactorSet (D.toQuotientLift g, D.toQuotientLift h)).toAdd := by
@@ -271,7 +279,8 @@ theorem DefiningSystem.value_eq_neg_toAdd_cornerFactorSet [NeZero n] (D : Defini
   rw [coe_liftMatrix, coe_liftMatrix, liftEntries_apply_of_ne D 0 g hm.1.ne h1,
     liftEntries_apply_of_ne D 0 h hm.2.ne h2]
 
-/-- For a discrete `R`, the homomorphism `D.toQuotientLift` is continuous: its kernel is open. -/
+/-- For a discrete {lean}`R`, the homomorphism {lean}`D.toQuotientLift` is continuous: its kernel is
+open. -/
 theorem DefiningSystem.isOpen_ker_toQuotientLift [DiscreteTopology R]
     (D : DefiningSystem Γ R n χ) : IsOpen (D.toQuotientLift.ker : Set Γ) := by
   have hker : (D.toQuotientLift.ker : Set Γ) = {g | ∀ i j, (i < j ∧ ¬ (i = 0 ∧ j = Fin.last n)) →
@@ -286,11 +295,11 @@ theorem DefiningSystem.isOpen_ker_toQuotientLift [DiscreteTopology R]
       M i j = (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) R) i j}).preimage
     (continuous_liftEntries D continuous_const)
 
-/-- The homomorphism `Γ → Uₙ₊₁(R)` attached to a defining system `D` and a primitive `f` of its
-value: it sends `g` to the upper-unitriangular matrix whose corner entry is `f g` and whose other
-entries above the diagonal are those of `D` at `g`
-(`TauCeti.ContCohomology.DefiningSystem.toLift_apply_zero_last`,
-`TauCeti.ContCohomology.DefiningSystem.toLift_apply_of_ne`). -/
+/-- The homomorphism $`\Gamma \to U_{n+1}(R)` attached to a defining system {lean}`D` and a
+primitive {lean}`f` of its value: it sends $`g` to the upper-unitriangular matrix whose corner entry
+is $`f(g)` and whose other entries above the diagonal are those of {lean}`D` at $`g`
+({forward}`TauCeti.ContCohomology.DefiningSystem.toLift_apply_zero_last`,
+{forward}`TauCeti.ContCohomology.DefiningSystem.toLift_apply_of_ne`). -/
 noncomputable def DefiningSystem.toLift (D : DefiningSystem Γ R n χ) (f : Γ → R)
     (hval : ∀ g h : Γ, D.value (g, h) = f h - f (g * h) + f g) :
     Γ →* upperUnitriangularGroup (Fin (n + 1)) R :=
@@ -308,7 +317,7 @@ private theorem toLift_apply (D : DefiningSystem Γ R n χ) (f : Γ → R)
     D.toLift f hval g = liftMatrix D f g := by
   rw [DefiningSystem.toLift, MonoidHom.mk'_apply]
 
-/-- The corner entry of `D.toLift f hval g` is `f g`. -/
+/-- The corner entry of {lean}`D.toLift f hval g` is {lean}`f g`. -/
 @[simp]
 theorem DefiningSystem.toLift_apply_zero_last [NeZero n] (D : DefiningSystem Γ R n χ)
     (f : Γ → R) (hval : ∀ g h : Γ, D.value (g, h) = f h - f (g * h) + f g) (g : Γ) :
@@ -316,8 +325,8 @@ theorem DefiningSystem.toLift_apply_zero_last [NeZero n] (D : DefiningSystem Γ 
       (Fin.last n) = f g := by
   rw [toLift_apply, coe_liftMatrix, liftEntries_apply_of_corner D f g Fin.last_pos'.ne ⟨rfl, rfl⟩]
 
-/-- Away from the diagonal and the corner, the entries of `D.toLift f hval g` are those of `D` at
-`g`. -/
+/-- Away from the diagonal and the corner, the entries of {lean}`D.toLift f hval g` are those of
+{lean}`D` at {lean}`g`. -/
 theorem DefiningSystem.toLift_apply_of_ne (D : DefiningSystem Γ R n χ) (f : Γ → R)
     (hval : ∀ g h : Γ, D.value (g, h) = f h - f (g * h) + f g) (g : Γ) {i j : Fin (n + 1)}
     (hij : i ≠ j) (hc : ¬ (i = 0 ∧ j = Fin.last n)) :
@@ -325,8 +334,8 @@ theorem DefiningSystem.toLift_apply_of_ne (D : DefiningSystem Γ R n χ) (f : Γ
       D.entry i j g := by
   rw [toLift_apply, coe_liftMatrix, liftEntries_apply_of_ne D f g hij hc]
 
-/-- For a discrete `R` and a continuous primitive `f`, the homomorphism `D.toLift f hval` is
-continuous: its kernel is open. -/
+/-- For a discrete {lean}`R` and a continuous primitive {lean}`f`, the homomorphism
+{lean}`D.toLift f hval` is continuous: its kernel is open. -/
 theorem DefiningSystem.isOpen_ker_toLift [DiscreteTopology R] (D : DefiningSystem Γ R n χ)
     {f : Γ → R} (hf : Continuous f) (hval : ∀ g h : Γ, D.value (g, h) = f h - f (g * h) + f g) :
     IsOpen ((D.toLift f hval).ker : Set Γ) := by
@@ -351,8 +360,8 @@ private theorem continuous_apply_of_isOpen_ker [SeparatelyContinuousMul Γ]
   ((β.isLocallyConstant_of_isOpen_ker hβ).comp fun u ↦
     ((u : GL (Fin (n + 1)) R) : Matrix (Fin (n + 1)) (Fin (n + 1)) R) i j).continuous
 
-/-- The value of the defining system formed by the entries of a lift `β : Γ → Uₙ₊₁(R)` is the
-coboundary of its corner entry. -/
+/-- The value of the defining system formed by the entries of a lift
+$`\beta : \Gamma \to U_{n+1}(R)` is the coboundary of its corner entry. -/
 private theorem value_definingSystemOfMonoidHom (hn : 2 ≤ n)
     (β : Γ →* upperUnitriangularGroup (Fin (n + 1)) R) (hcont hχ) (g h : Γ) :
     (definingSystemOfMonoidHom (χ := χ) hn β hcont hχ).value (g, h) =
@@ -381,11 +390,12 @@ private theorem value_definingSystemOfMonoidHom (hn : 2 ≤ n)
 
 /-! ### Dwyer's correspondence -/
 
-/-- The defining system attached to a continuous homomorphism `β : Γ → Uₙ₊₁(R) / Z`, `Z` the
-centre, whose adjacent entries are the `χ i`: its entries at `g` away from the diagonal and the
-corner are those of any representative of `β g`
-(`TauCeti.ContCohomology.DefiningSystem.ofQuotientLift_entry`). They are well defined because
-multiplying by `Z` changes only the corner (`TauCeti.UpperUnitriangularGroup.mk_eq_mk_iff`). -/
+/-- The defining system attached to a continuous homomorphism $`\beta : \Gamma \to U_{n+1}(R) / Z`,
+$`Z` the centre, whose adjacent entries are the $`\chi i`: its entries at $`g` away from the
+diagonal and the corner are those of any representative of $`\beta g`
+({forward}`TauCeti.ContCohomology.DefiningSystem.ofQuotientLift_entry`). They are well defined
+because multiplying by $`Z` changes only the corner
+({name}`TauCeti.UpperUnitriangularGroup.mk_eq_mk_iff`). -/
 noncomputable def DefiningSystem.ofQuotientLift [SeparatelyContinuousMul Γ]
     (hn : 2 ≤ n) (β : Γ →* upperUnitriangularGroup (Fin (n + 1)) R ⧸
       Subgroup.center (upperUnitriangularGroup (Fin (n + 1)) R))
@@ -410,9 +420,9 @@ noncomputable def DefiningSystem.ofQuotientLift [SeparatelyContinuousMul Γ]
       exact (mk_eq_mk_iff.1 hout _ _ Fin.castSucc_lt_succ
         (Fin.not_castSucc_eq_zero_and_succ_eq_last hn i)).trans (hχ i))
 
-/-- Away from the diagonal and the corner, the entries at `g` of
-`TauCeti.ContCohomology.DefiningSystem.ofQuotientLift` are the entries of any representative of
-`β g`. -/
+/-- Away from the diagonal and the corner, the entries at {lean}`g` of
+{name}`TauCeti.ContCohomology.DefiningSystem.ofQuotientLift` are the entries of any representative
+of {lean}`β g`. -/
 theorem DefiningSystem.ofQuotientLift_entry [SeparatelyContinuousMul Γ]
     (hn : 2 ≤ n) (β : Γ →* upperUnitriangularGroup (Fin (n + 1)) R ⧸
       Subgroup.center (upperUnitriangularGroup (Fin (n + 1)) R)) (hβ hχ)
@@ -425,7 +435,8 @@ theorem DefiningSystem.ofQuotientLift_entry [SeparatelyContinuousMul Γ]
   refine (DefiningSystem.ofLift_entry hn _ _ _ _ hij hc g).trans (mk_eq_mk_iff.1 ?_ i j hij hc)
   rw [QuotientGroup.out_eq', hu]
 
-/-- The homomorphism attached to the defining system `ofQuotientLift hn β hβ hχ` is `β`. -/
+/-- The homomorphism attached to the defining system
+{lean}`DefiningSystem.ofQuotientLift (χ := χ) hn β hβ hχ` is {lean}`β`. -/
 @[simp]
 theorem DefiningSystem.toQuotientLift_ofQuotientLift [SeparatelyContinuousMul Γ] (hn : 2 ≤ n)
     (β : Γ →* upperUnitriangularGroup (Fin (n + 1)) R ⧸
@@ -435,7 +446,7 @@ theorem DefiningSystem.toQuotientLift_ofQuotientLift [SeparatelyContinuousMul Γ
     g).2 fun _ _ hij hc ↦ (DefiningSystem.ofLift_entry hn _ _ _ _ hij hc g).symm).symm.trans
       (QuotientGroup.out_eq' _))
 
-/-- The defining system attached to `D.toQuotientLift` is `D`. -/
+/-- The defining system attached to {lean}`D.toQuotientLift` is {lean}`D`. -/
 @[simp]
 theorem DefiningSystem.ofQuotientLift_toQuotientLift [SeparatelyContinuousMul Γ] (hn : 2 ≤ n)
     (D : DefiningSystem Γ R n χ) (hβ hχ) :
@@ -451,13 +462,14 @@ theorem DefiningSystem.ofQuotientLift_toQuotientLift [SeparatelyContinuousMul Γ
       · exact Or.inl (not_lt.1 hlt)
     rw [D.entry_eq_zero i j hz, (DefiningSystem.ofQuotientLift hn _ hβ hχ).entry_eq_zero i j hz]
 
-/-- **Dwyer's correspondence** (Harpaz–Wittenberg, Proposition 2.2; Dwyer, Theorem 2.4). Let `R`
-be a discrete ring with trivial action and `n ≥ 2`. Defining systems of the `n`-fold Massey product
-of `χ` correspond bijectively to continuous homomorphisms `β : Γ → Uₙ₊₁(R) / Z`, `Z` the centre,
-whose adjacent entries are the `χ i`. A defining system `D` goes to `D.toQuotientLift`, and `β`
-goes to `TauCeti.ContCohomology.DefiningSystem.ofQuotientLift`
-(`TauCeti.ContCohomology.DefiningSystem.quotientLiftEquiv_apply_coe`,
-`TauCeti.ContCohomology.DefiningSystem.quotientLiftEquiv_symm_apply`). -/
+/-- *Dwyer's correspondence* (Harpaz–Wittenberg, Proposition 2.2; Dwyer, Theorem 2.4). Let {lean}`R`
+be a discrete ring with trivial action and $`n \ge 2`. Defining systems of the {lean}`n`-fold Massey
+product of {lean}`χ` correspond bijectively to continuous homomorphisms
+$`\beta : \Gamma \to U_{n+1}(R) / Z`, $`Z` the centre, whose adjacent entries are the $`\chi i`. A
+defining system $`D` goes to {name}`TauCeti.ContCohomology.DefiningSystem.toQuotientLift` of $`D`,
+and $`\beta` goes to {name}`TauCeti.ContCohomology.DefiningSystem.ofQuotientLift`
+({forward}`TauCeti.ContCohomology.DefiningSystem.quotientLiftEquiv_apply_coe`,
+{forward}`TauCeti.ContCohomology.DefiningSystem.quotientLiftEquiv_symm_apply`). -/
 noncomputable def DefiningSystem.quotientLiftEquiv [SeparatelyContinuousMul Γ]
     [DiscreteTopology R] (hn : 2 ≤ n) (χ : Fin n → Γ → R) :
     DefiningSystem Γ R n χ ≃
@@ -476,7 +488,7 @@ noncomputable def DefiningSystem.quotientLiftEquiv [SeparatelyContinuousMul Γ]
   left_inv D := DefiningSystem.ofQuotientLift_toQuotientLift hn D _ _
   right_inv _ := Subtype.ext (DefiningSystem.toQuotientLift_ofQuotientLift hn _ _ _)
 
-/-- Dwyer's correspondence sends a defining system `D` to `D.toQuotientLift`. -/
+/-- Dwyer's correspondence sends a defining system {lean}`D` to {lean}`D.toQuotientLift`. -/
 @[simp]
 theorem DefiningSystem.quotientLiftEquiv_apply_coe [SeparatelyContinuousMul Γ]
     [DiscreteTopology R] (hn : 2 ≤ n) (χ : Fin n → Γ → R) (D : DefiningSystem Γ R n χ) :
@@ -484,7 +496,8 @@ theorem DefiningSystem.quotientLiftEquiv_apply_coe [SeparatelyContinuousMul Γ]
       Subgroup.center (upperUnitriangularGroup (Fin (n + 1)) R)) = D.toQuotientLift := by
   rw [DefiningSystem.quotientLiftEquiv, Equiv.coe_fn_mk]
 
-/-- The inverse of Dwyer's correspondence is `TauCeti.ContCohomology.DefiningSystem.ofQuotientLift`.
+/-- The inverse of Dwyer's correspondence is
+{name}`TauCeti.ContCohomology.DefiningSystem.ofQuotientLift`.
 -/
 @[simp]
 theorem DefiningSystem.quotientLiftEquiv_symm_apply [SeparatelyContinuousMul Γ]
@@ -503,11 +516,12 @@ theorem DefiningSystem.quotientLiftEquiv_symm_apply [SeparatelyContinuousMul Γ]
 
 /-! ### Dwyer's criteria -/
 
-/-- **Dwyer's criterion for definedness** (Dwyer, Theorem 2.4; Harpaz–Wittenberg, Proposition 2.2
-and Corollary 2.3). Let `R` be a discrete ring with trivial action and `n ≥ 2`. The `n`-fold
-Massey product of `χ` is defined exactly when there is a continuous homomorphism
-`β : Γ → Uₙ₊₁(R) / Z`, `Z` the centre, whose adjacent entries are the `χ i`. The adjacent entries
-of a class modulo `Z` are well defined (`TauCeti.UpperUnitriangularGroup.mk_eq_mk_iff`). -/
+/-- *Dwyer's criterion for definedness* (Dwyer, Theorem 2.4; Harpaz–Wittenberg, Proposition 2.2 and
+Corollary 2.3). Let {lean}`R` be a discrete ring with trivial action and $`n \ge 2`. The
+{lean}`n`-fold Massey product of {lean}`χ` is defined exactly when there is a continuous
+homomorphism $`\beta : \Gamma \to U_{n+1}(R) / Z`, $`Z` the centre, whose adjacent entries are the
+$`\chi i`. The adjacent entries of a class modulo $`Z` are well defined
+({name}`TauCeti.UpperUnitriangularGroup.mk_eq_mk_iff`). -/
 theorem masseyDefined_iff_exists_lift [SeparatelyContinuousMul Γ] [DiscreteTopology R]
     (hn : 2 ≤ n) (χ : Fin n → Γ → R) :
     MasseyDefined χ ↔
@@ -521,10 +535,11 @@ theorem masseyDefined_iff_exists_lift [SeparatelyContinuousMul Γ] [DiscreteTopo
                 i.castSucc i.succ = χ i g := by
   rw [masseyDefined_iff, (DefiningSystem.quotientLiftEquiv hn χ).nonempty_congr, nonempty_subtype]
 
-/-- **Dwyer's criterion for containing zero** (Dwyer, Theorem 2.4; Harpaz–Wittenberg,
-Proposition 2.2 and Corollary 2.3). Let `R` be a discrete ring with trivial action and `n ≥ 2`.
-The `n`-fold Massey product of `χ` contains zero exactly when there is a continuous homomorphism
-`β : Γ → Uₙ₊₁(R)` whose adjacent entries are the `χ i`. No surjectivity is asked of `β`. -/
+/-- *Dwyer's criterion for containing zero* (Dwyer, Theorem 2.4; Harpaz–Wittenberg, Proposition 2.2
+and Corollary 2.3). Let {lean}`R` be a discrete ring with trivial action and $`n \ge 2`. The
+{lean}`n`-fold Massey product of {lean}`χ` contains zero exactly when there is a continuous
+homomorphism $`\beta : \Gamma \to U_{n+1}(R)` whose adjacent entries are the $`\chi i`. No
+surjectivity is asked of $`\beta`. -/
 theorem masseyContainsZero_iff_exists_lift [SeparatelyContinuousMul Γ] [DiscreteTopology R]
     (hn : 2 ≤ n) (χ : Fin n → Γ → R) :
     MasseyContainsZero χ ↔

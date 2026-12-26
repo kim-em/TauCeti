@@ -9,46 +9,54 @@ public import TauCeti.Algebra.GroupAction.Pi
 public import TauCeti.LinearAlgebra.Finsupp.LinearCombination
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.H1.SaturatedReduction
 
+set_option doc.verso true
+
 /-!
 # Saturated modules of classes with product coefficients, cut out by relations
 
-Let a topological monoid `G` act continuously on a finite free module `X` over a discrete
-valuation ring `O`, let `L` be an `O`-submodule of `H¹(G, X)` with torsion-free quotient, and let
-`Z_L` be the module of the continuous cocycles of the classes of `L`
-(`TauCeti.ContCohomology.H1.cocyclesOf`), assumed finitely generated. A *relation* is a finitely
-supported `f : G →₀ End_O X`; it *holds on* `Z_L` when `∑_g f(g) (c g) = 0` for every `c ∈ Z_L`.
+Let a topological monoid $`G` act continuously on a finite free module $`X` over a discrete
+valuation ring $`O`, let $`L` be an $`O`-submodule of $`H^1(G, X)` with torsion-free quotient, and
+let $`Z_L` be the module of the continuous cocycles of the classes of $`L`
+({name}`TauCeti.ContCohomology.H1.cocyclesOf`), assumed finitely generated. A _relation_ is a
+finitely supported $`f : G \to \operatorname{End}_O X`; it _holds on_ $`Z_L` when
+$`\sum_g f(g) (c g) = 0` for every $`c \in Z_L`.
 
-The file `SaturatedReduction` treats coefficients `N ≅ X / a X`, through a surjective
-reduction `q : X → N` with kernel `a • X`, `a ≠ 0`. Here the coefficients are a product
-`∏ i, N i` of such modules, with reductions `q_i : X → N i` of kernels `a_i • X`, on which `G` and
-`End_O X` act coordinatewise. For an `O`-module `B = ⊕ i, O / a_i` with finitely many `i`,
-`X ⊗ B ≅ ∏ i, X / a_i X`, and the image `L(B)` of `L ⊗ B` in `H¹(G, X ⊗ B)` is the sum `L(N)`
-of the images of `L` under the coefficient maps of `Pi.single i ∘ q_i`. Over a discrete
-valuation ring every finitely generated module killed by a power of the maximal ideal is of this
-form, by the structure theorem for finitely generated modules over a principal ideal domain.
+The file {module}`TauCeti.RepresentationTheory.Homological.ContCohomology.H1.SaturatedReduction`
+treats coefficients $`N \cong X / a X`, through a surjective reduction $`q : X \to N` with kernel
+$`a \cdot X`, $`a \ne 0`. Here the coefficients are a product $`\prod_i N_i` of such modules, with
+reductions $`q_i : X \to N_i` of kernels $`a_i \cdot X`, on which $`G` and
+$`\operatorname{End}_O X` act coordinatewise. For an $`O`-module $`B = \bigoplus_i O / a_i` with
+finitely many $`i`, $`X \otimes B \cong \prod_i X / a_i X`, and the image $`L(B)` of $`L \otimes B`
+in $`H^1(G, X \otimes B)` is the sum $`L(N)` of the images of $`L` under the coefficient maps of
+$`\operatorname{Pi.single}_i \circ q_i`. Over a discrete valuation ring every finitely generated
+module killed by a power of the maximal ideal is of this form, by the structure theorem for
+finitely generated modules over a principal ideal domain.
 
 The relations act coordinatewise, so a map into the product obeys a relation exactly when each
-of its components does, which reduces these coefficients to those of `SaturatedReduction`.
+of its components does, which reduces these coefficients to those of
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.H1.SaturatedReduction`.
 
 ## Main results
 
-* `TauCeti.ContCohomology.H1.linearCombination_d0_eq_zero_pi`: a relation that holds on `Z_L`
-  vanishes on the coboundaries with values in `∏ i, N i`, so that its value `λ_f` is defined on
-  `H¹(G, ∏ i, N i)` (`TauCeti.ContCohomology.H1.relationValue`).
-* `TauCeti.ContCohomology.H1.exists_mem_cocyclesOf_comp_eq_iff_pi`: a map
-  `w : G → ∏ i, N i` obeys every relation that holds on `Z_L` if and only if each component
-  `g ↦ w g i` is `q_i ∘ z_i` for some `z_i ∈ Z_L`.
-* `TauCeti.ContCohomology.H1.forall_linearCombination_cocyclesOf_iff_mem_iSup_map_explicitCoeff1_pi`
-  : for finitely many factors, a map `w` obeys every relation that holds on `Z_L` if and only if it
-  is a continuous cocycle whose class lies in `L(N)`.
-* `TauCeti.ContCohomology.H1.mem_iSup_map_explicitCoeff1_iff_forall_relationValue_eq_zero_pi`:
-  for finitely many factors, `L(N)` is the common kernel of the values `λ_f` of the relations `f`
-  that hold on `Z_L`.
+* {forward}`TauCeti.ContCohomology.H1.linearCombination_d0_eq_zero_pi`: a relation that holds on
+  $`Z_L` vanishes on the coboundaries with values in $`\prod_i N_i`, so that its value $`\lambda_f`
+  is defined on $`H^1(G, \prod_i N_i)` ({name}`TauCeti.ContCohomology.H1.relationValue`).
+* {forward}`TauCeti.ContCohomology.H1.exists_mem_cocyclesOf_comp_eq_iff_pi`: a map
+  $`w : G \to \prod_i N_i` obeys every relation that holds on $`Z_L` if and only if each
+  component $`g \mapsto w(g)_i` is $`q_i \circ z_i` for some $`z_i \in Z_L`.
+* {forward}`TauCeti.ContCohomology.H1.forall_linearCombination_cocyclesOf_iff_mem_iSup_map_explicitCoeff1_pi`
+  states that, for finitely many factors, a map $`w` obeys every relation that holds on $`Z_L` if
+  and only if it is a continuous cocycle whose class lies in $`L(N)`.
+* {forward}`TauCeti.ContCohomology.H1.mem_iSup_map_explicitCoeff1_iff_forall_relationValue_eq_zero_pi`:
+  for finitely many factors, $`L(N)` is the common kernel of the values $`\lambda_f` of the
+  relations $`f` that hold on $`Z_L`.
 
 ## References
 
-* The folder `grh` of https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207: related formal work.
+* The folder
+  [grh](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh) of
+  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207: related
+  formal work.
 -/
 
 public section
@@ -64,10 +72,11 @@ variable {G : Type*} [Monoid G] [TopologicalSpace G] {O X : Type*} [Semiring O] 
   [ContinuousSMul G X] [SMulCommClass G O X] [ContinuousConstSMul O X]
   {L : Submodule O (H1 G X)}
 
-/-- **Relations holding on `Z_L` vanish on the coboundaries of a product.** Let `q_i : X → N i` be
-surjective equivariant additive maps, compatible with actions of a semiring `A` on `X` and the
-`N i`. A relation `f : G →₀ A` that holds on `Z_L` vanishes on every coboundary `g ↦ g • n - n`
-of `∏ i, N i`, with `G` and `A` acting coordinatewise. -/
+/-- *Relations holding on $`Z_L` vanish on the coboundaries of a product.* Let $`q_i : X \to N i` be
+surjective equivariant additive maps, compatible with actions of a semiring {lean}`A` on {lean}`X`
+and the $`N(i)`. A relation {lean}`f : G →₀ A` that holds on $`Z_L` vanishes on every coboundary
+$`g \mapsto g \cdot n - n` of {lean}`∀ i, N i`, with {lean}`G` and {lean}`A` acting coordinatewise.
+-/
 theorem H1.linearCombination_d0_eq_zero_pi {ι A : Type*} {N : ι → Type*}
     [∀ i, AddCommGroup (N i)] [∀ i, DistribMulAction G (N i)] [Semiring A] [Module A X]
     [∀ i, Module A (N i)] (q : ∀ i, X →+[G] N i) (hq : ∀ i, Function.Surjective (q i))
@@ -95,12 +104,13 @@ variable {G : Type*} [Monoid G] [TopologicalSpace G] {O X : Type*} [CommRing O] 
   {ι : Type*} {N : ι → Type*} [∀ i, AddCommGroup (N i)] [∀ i, Module (Module.End O X) (N i)]
 
 include hX hfg in
-/-- **The maps into a product that obey the relations.** Let `O` be a discrete valuation ring,
-`X` finite free with every nonzero divisor of `O` acting by an embedding, `H¹(G, X) / L`
-torsion-free and `Z_L` finitely generated, and let `q_i : X → N i` be surjective additive maps
-compatible with the action of `End_O X`, with kernels `a_i • X` for some `a_i ≠ 0`. A map
-`w : G → ∏ i, N i` obeys every relation that holds on `Z_L` if and only if, for every `i`, its
-component `g ↦ w g i` is `q_i ∘ z` for some `z ∈ Z_L`. -/
+/-- *The maps into a product that obey the relations.* Let {lean}`O` be a discrete valuation ring,
+{lean}`X` finite free with every nonzero divisor of {lean}`O` acting by an embedding,
+$`H^1(G, X) / L` torsion-free and $`Z_L` finitely generated, and let $`q_i : X \to N i` be
+surjective additive maps compatible with the action of $`\operatorname{End}_O X`, with kernels
+$`a_i \cdot X` for some $`a_i \ne 0`. A map {lean}`w : G → ∀ i, N i` obeys every relation that holds
+on $`Z_L` if and only if, for every $`i`, its component $`g \mapsto w g i` is $`q_i \circ z` for
+some $`z \in Z_L`. -/
 theorem H1.exists_mem_cocyclesOf_comp_eq_iff_pi (q : ∀ i, X →+ N i)
     (hq : ∀ i, Function.Surjective (q i))
     (hqA : ∀ i (e : Module.End O X) (x : X), q i (e • x) = e • q i x) {a : ι → O}
@@ -137,12 +147,12 @@ variable {G : Type*} [Monoid G] [TopologicalSpace G] {O X : Type*} [CommRing O] 
   (ha : ∀ i, a i ≠ 0) (hker : ∀ i x, q i x = 0 ↔ x ∈ a i • (⊤ : Submodule O X))
 
 include hX hfg hq hqA ha hker in
-/-- **The maps obeying the relations are the cocycles of the classes of `L(N)`.** Under the
-hypotheses of `TauCeti.ContCohomology.H1.exists_mem_cocyclesOf_comp_eq_iff_pi`, with finitely
-many factors, each `q_i` equivariant and continuous and each `N i` carrying a continuous action
-of `G`, a map `w : G → ∏ i, N i` obeys every relation that holds on `Z_L` if and only if it is a
-continuous cocycle whose class lies in the image `L(N)` of `L`, the sum of the images of `L` under
-the coefficient maps of `Pi.single i ∘ q_i`. -/
+/-- *The maps obeying the relations are the cocycles of the classes of $`L(N)`.* Under the
+hypotheses of {name}`TauCeti.ContCohomology.H1.exists_mem_cocyclesOf_comp_eq_iff_pi`, with finitely
+many factors, each $`q_i` equivariant and continuous and each $`N(i)` carrying a continuous action
+of {lean}`G`, a map {lean}`w : G → ∀ i, N i` obeys every relation that holds on $`Z_L` if and only
+if it is a continuous cocycle whose class lies in the image $`L(N)` of {lean}`L`, the sum of the
+images of {lean}`L` under the coefficient maps of {name}`Pi.single` $`i` composed with $`q_i`. -/
 theorem H1.forall_linearCombination_cocyclesOf_iff_mem_iSup_map_explicitCoeff1_pi
     (w : G → ∀ i, N i) :
     (∀ f : G →₀ Module.End O X,
@@ -176,12 +186,13 @@ theorem H1.forall_linearCombination_cocyclesOf_iff_mem_iSup_map_explicitCoeff1_p
       (H1.linearCombination_d0_eq_zero_pi q hq hqA hf) hx
 
 include hX hfg ha hker in
-/-- **The image of `L` is the common kernel of the relation values.** Under the hypotheses of
-`TauCeti.ContCohomology.H1.forall_linearCombination_cocyclesOf_iff_mem_iSup_map_explicitCoeff1_pi`,
-a class `x ∈ H¹(G, ∏ i, N i)` lies in the image `L(N)` of `L` if and only if `λ_f(x) = 0` for
-every relation `f` that holds on `Z_L`, where `λ_f(x) = ∑_g f(g) • z(g)` for any cocycle `z` of
-`x` (`TauCeti.ContCohomology.H1.relationValue`, made well defined by
-`TauCeti.ContCohomology.H1.linearCombination_d0_eq_zero_pi`). -/
+/-- *The image of {lean}`L` is the common kernel of the relation values.* Under the hypotheses of
+{name}`TauCeti.ContCohomology.H1.forall_linearCombination_cocyclesOf_iff_mem_iSup_map_explicitCoeff1_pi`,
+a class $`x \in H^1(G, \prod_i N(i))` lies in the image $`L(N)` of {lean}`L` if and only if
+$`\lambda_f(x) = 0` for every relation $`f` that holds on $`Z_L`, where
+$`\lambda_f(x) = \sum_g f(g) \cdot z(g)` for any cocycle $`z` of {lean}`x`
+({name}`TauCeti.ContCohomology.H1.relationValue`, made well defined by
+{name}`TauCeti.ContCohomology.H1.linearCombination_d0_eq_zero_pi`). -/
 theorem H1.mem_iSup_map_explicitCoeff1_iff_forall_relationValue_eq_zero_pi
     (x : H1 G (∀ i, N i)) :
     x ∈ ⨆ i, L.toAddSubgroup.map (explicitCoeff1 G X

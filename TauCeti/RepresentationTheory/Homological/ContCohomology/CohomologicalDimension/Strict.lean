@@ -9,50 +9,60 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Additive
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.HomologySequence
 public import TauCeti.Topology.Algebra.GroupAction.QuotientAddGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strict cohomological dimension exceeds the ordinary one by at most one
 
-For a compact group `G` and a natural number `p`, the strict `p`-cohomological dimension is at
-most one more than the ordinary one, `scd_p G ≤ cd_p G + 1` (NSW (3.3.3)). Together with
-`TauCeti.cohomologicalDimensionAt_le_strictCohomologicalDimensionAt` this pins `scd_p G` to one
-of the two values `cd_p G` and `cd_p G + 1`; both occur, `ℤ_p` having `cd_p = 1` and `scd_p = 2`.
+For a compact group $`G` and a natural number $`p`, the strict $`p`-cohomological dimension is at
+most one more than the ordinary one, $`\operatorname{scd}_p G \le \operatorname{cd}_p G + 1` (NSW
+(3.3.3)). Together with {name}`TauCeti.cohomologicalDimensionAt_le_strictCohomologicalDimensionAt`
+this pins $`\operatorname{scd}_p G` to one of the two values $`cd_p G` and $`cd_p G + 1`; both
+occur, $`\mathbb{Z}_p` having $`cd_p = 1` and $`\operatorname{scd}_p = 2`.
 
-The argument is Serre's. Suppose `Hⁱ(G, A) = 0` for every `i > n` and every discrete `p`-primary
-torsion `G`-module `A`, and let `M` be an arbitrary discrete `G`-module. Multiplication by `p` on
-`M` factors as `M ↠ pM ↪ M`, which gives two short exact sequences
+The argument is Serre's. Suppose $`H^i(G, A) = 0` for every $`i > n` and every discrete $`p`-primary
+torsion $`G`-module $`A`, and let $`M` be an arbitrary discrete $`G`-module. Multiplication by $`p`
+on $`M` factors as $`M \twoheadrightarrow pM \hookrightarrow M`, which gives two short exact
+sequences
 
-```text
+```
 0 → M[p] → M → pM → 0,        0 → pM → M → M ⧸ pM → 0,
 ```
 
-whose outer terms `M[p]` and `M ⧸ pM` are killed by `p`, hence `p`-primary torsion. For `i > n + 1`
-the long exact sequences make `Hⁱ(G, M) → Hⁱ(G, pM)` injective, because `Hⁱ(G, M[p]) = 0`, and
-`Hⁱ(G, pM) → Hⁱ(G, M)` injective, because `Hⁱ⁻¹(G, M ⧸ pM) = 0`. Their composite is multiplication
-by `p` on `Hⁱ(G, M)`, which is therefore injective, so no nonzero class of `Hⁱ(G, M)` is killed by
-a power of `p`: the `p`-primary component of `Hⁱ(G, M)` vanishes.
+whose outer terms $`M[p]` and $`M / pM` are killed by $`p`, hence $`p`-primary torsion. For
+$`i > n + 1` the long exact sequences make $`H^i(G, M) \to H^i(G, pM)` injective, because
+$`H^i(G, M[p]) = 0`, and $`H^i(G, pM) \to H^i(G, M)` injective, because $`H^{i-1}(G, M / pM) = 0`.
+Their composite is multiplication by $`p` on $`H^i(G, M)`, which is therefore injective, so no
+nonzero class of $`H^i(G, M)` is killed by a power of $`p`: the $`p`-primary component of
+$`H^i(G, M)` vanishes.
 
 The long exact sequence of continuous cohomology is available for coefficients in the universe of
-`G`, so the statements here fix the auxiliary universe parameter of the predicates of
-`TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.Basic` to that of
-`G`, as in `TauCeti.cohomologicalDimensionLE_iff_forall_subsingleton_succ`.
+$`G`, so the statements here fix the auxiliary universe parameter of the predicates of
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.Basic` to
+that of $`G`, as in
+{name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.SingleDegree")}`TauCeti.cohomologicalDimensionLE_iff_forall_subsingleton_succ`.
 
 ## Main results
 
-* `TauCeti.CohomologicalDimensionLE.nsmul_right_injective`: under `CohomologicalDimensionLE p G n`,
-  multiplication by `p` is injective on `Hⁱ(G, M)` for every `i > n + 1` and every discrete `M`.
-* `TauCeti.CohomologicalDimensionLE.strictCohomologicalDimensionLE_add_one`:
-  `CohomologicalDimensionLE p G n` implies `StrictCohomologicalDimensionLE p G (n + 1)`.
-* `TauCeti.strictCohomologicalDimensionAt_le_cohomologicalDimensionAt_add_one`:
-  `scd_p G ≤ cd_p G + 1` in `ℕ∞`, including the case `cd_p G = ⊤`.
-* `TauCeti.StrictCohomologicalDimensionLE.primaryComponent_eq_bot_of_isSmoothDiscrete`: the strict
-  vanishing predicate read on a smooth discrete object of `TopRep ℤ G`, such as the trivial
-  module `ℤ`.
+* {forward}`TauCeti.CohomologicalDimensionLE.nsmul_right_injective`: under
+  {name}`TauCeti.CohomologicalDimensionLE` for $`p`, $`G` and $`n`, multiplication by $`p` is
+  injective on $`H^i(G, M)` for every $`i > n + 1` and every discrete $`M`.
+* {forward}`TauCeti.CohomologicalDimensionLE.strictCohomologicalDimensionLE_add_one`:
+  {name}`TauCeti.CohomologicalDimensionLE` for $`p`, $`G` and $`n` implies
+  {name}`TauCeti.StrictCohomologicalDimensionLE` for $`p`, $`G` and $`n + 1`.
+* {forward}`TauCeti.strictCohomologicalDimensionAt_le_cohomologicalDimensionAt_add_one`:
+  $`\operatorname{scd}_p G \le \operatorname{cd}_p G + 1` in {lean}`ℕ∞`, including the case
+  $`cd_p G = \top`.
+* {forward}`TauCeti.StrictCohomologicalDimensionLE.primaryComponent_eq_bot_of_isSmoothDiscrete`: the
+  strict vanishing predicate read on a smooth discrete object of
+  $`\operatorname{TopRep}(\mathbb{Z}, G)`, such as the trivial module $`\mathbb{Z}`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (3.3.3).
-* J.-P. Serre, *Galois Cohomology*, Ch. I, §3.2, Prop. 13.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (3.3.3).
+* J.-P. Serre, _Galois Cohomology_, Ch. I, §3.2, Prop. 13.
 -/
 
 public section
@@ -68,10 +78,11 @@ variable {p : ℕ} {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGro
 
 omit [CompactSpace G] in
 attribute [local instance] TopRep.distribMulAction in
-/-- **The strict vanishing predicate on a smooth discrete coefficient object.** Under
-`StrictCohomologicalDimensionLE p G n`, the `p`-primary component of `Hⁱ(G, X)` vanishes for every
-`i > n` and every smooth discrete object `X` of `TopRep ℤ G`, not only for the objects
-`ofDiscreteModule ℤ G M` the predicate is stated with. -/
+/-- *The strict vanishing predicate on a smooth discrete coefficient object.* Under
+{lean}`StrictCohomologicalDimensionLE p G n`, the {lean}`p`-primary component of $`H^i(G, X)`
+vanishes for every $`i > n` and every smooth discrete object {lean}`X` of {lean}`TopRep ℤ G`, not
+only for the objects $`\operatorname{ofDiscreteModule}(\mathbb{Z}, G, M)` the predicate is stated
+with. -/
 theorem StrictCohomologicalDimensionLE.primaryComponent_eq_bot_of_isSmoothDiscrete {n : ℕ}
     (h : StrictCohomologicalDimensionLE.{u} p G n) (X : TopRep.{u} ℤ G)
     (hX : IsSmoothDiscrete ℤ X) {i : ℕ} (hi : n < i) :
@@ -86,9 +97,10 @@ theorem StrictCohomologicalDimensionLE.primaryComponent_eq_bot_of_isSmoothDiscre
   rw [← hXX]
   exact strictCohomologicalDimensionLE_iff.1 h X.V i hi
 
-/-- **Multiplication by `p` is injective above `cd_p + 1`.** For a compact group `G` with
-`CohomologicalDimensionLE p G n`, multiplication by `p` is injective on `Hⁱ(G, M)` for every
-`i > n + 1` and every discrete `G`-module `M` with continuous action, `p`-primary or not. -/
+/-- *Multiplication by {lean}`p` is injective above $`cd_p + 1`.* For a compact group {lean}`G` with
+{lean}`CohomologicalDimensionLE p G n`, multiplication by {lean}`p` is injective on $`H^i(G, M)` for
+every $`i > n + 1` and every discrete {lean}`G`-module {lean}`M` with continuous action,
+{lean}`p`-primary or not. -/
 theorem CohomologicalDimensionLE.nsmul_right_injective {n : ℕ}
     (h : CohomologicalDimensionLE.{u} p G n) (M : Type u) [AddCommGroup M] [TopologicalSpace M]
     [DiscreteTopology M] [DistribMulAction G M] [ContinuousSMul G M] {i : ℕ} (hi : n + 1 < i) :
@@ -160,10 +172,10 @@ theorem CohomologicalDimensionLE.nsmul_right_injective {n : ℕ}
   rw [← hcomp, ← hcomp]
   exact hxy
 
-/-- **`cd_p ≤ n` implies `scd_p ≤ n + 1`** (NSW (3.3.3)). For a compact group `G`, if `Hⁱ(G, A)`
-vanishes for every `i > n` and every discrete `p`-primary torsion `G`-module `A`, then the
-`p`-primary component of `Hⁱ(G, M)` vanishes for every `i > n + 1` and every discrete
-`G`-module `M`. -/
+/-- *$`cd_p \le n` implies $`\operatorname{scd}_p \le n + 1`* (NSW (3.3.3)). For a compact group
+{lean}`G`, if $`H^i(G, A)` vanishes for every $`i > n` and every discrete {lean}`p`-primary torsion
+{lean}`G`-module $`A`, then the {lean}`p`-primary component of $`H^i(G, M)` vanishes for every
+$`i > n + 1` and every discrete {lean}`G`-module {lean}`M`. -/
 theorem CohomologicalDimensionLE.strictCohomologicalDimensionLE_add_one {n : ℕ}
     (h : CohomologicalDimensionLE.{u} p G n) : StrictCohomologicalDimensionLE.{u} p G (n + 1) := by
   refine strictCohomologicalDimensionLE_iff.2 fun M _ _ _ _ _ i hi ↦ ?_
@@ -175,9 +187,9 @@ theorem CohomologicalDimensionLE.strictCohomologicalDimensionLE_add_one {n : ℕ
 
 variable (p G)
 
-/-- **`scd_p ≤ cd_p + 1`** (NSW (3.3.3)): over a compact group, the strict `p`-cohomological
-dimension exceeds the `p`-cohomological dimension by at most one. The case `cd_p G = ⊤` is
-included, the right-hand side then being `⊤ + 1 = ⊤`. -/
+/-- *$`\operatorname{scd}_p \le \operatorname{cd}_p + 1`* (NSW (3.3.3)): over a compact group, the
+strict {lean}`p`-cohomological dimension exceeds the {lean}`p`-cohomological dimension by at most
+one. The case $`cd_p G = \top` is included, the right-hand side then being $`\top + 1 = \top`. -/
 theorem strictCohomologicalDimensionAt_le_cohomologicalDimensionAt_add_one :
     strictCohomologicalDimensionAt.{u} p G ≤ cohomologicalDimensionAt.{u} p G + 1 := by
   induction hcd : cohomologicalDimensionAt.{u} p G using ENat.recTopCoe with

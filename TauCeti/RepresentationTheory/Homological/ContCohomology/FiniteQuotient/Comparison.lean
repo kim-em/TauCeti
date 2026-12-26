@@ -9,24 +9,26 @@ public import Mathlib.Topology.AlexandrovDiscrete
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.FiniteQuotient.Canonical
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.FiniteQuotient.Explicit
 
+set_option doc.verso true
+
 /-!
 # Comparing the explicit and canonical finite-quotient systems
 
-The explicit systems `U ↦ Hⁱ(G ⧸ U, M^U)` and the canonical continuous-cohomology systems
-have the same transition maps under the explicit-to-canonical comparisons, for `i = 0, 1, 2`.
-This file packages those comparisons as natural isomorphisms in `AddCommGrpCat`, after forgetting
-the topology and scalar structure on canonical cohomology. The comparison maps from each level
-into the cohomology of `G` also commute with these identifications. Thus the two finite-quotient
-colimit descriptions identify the same classes, not just abstractly isomorphic groups.
+The explicit systems $`U \mapsto H^i(G / U, M^U)` and the canonical continuous-cohomology systems
+have the same transition maps under the explicit-to-canonical comparisons, for $`i = 0, 1, 2`. This
+file packages those comparisons as natural isomorphisms in {name}`AddCommGrpCat`, after forgetting
+the topology and scalar structure on canonical cohomology. The comparison maps from each level into
+the cohomology of $`G` also commute with these identifications. Thus the two finite-quotient colimit
+descriptions identify the same classes, not just abstractly isomorphic groups.
 
 The levelwise comparisons need no compactness: every quotient by an open normal subgroup is
-discrete, hence locally compact. For comparison with the cohomology of `G` in degree two, only
-local compactness of `G` is needed. No comparison with discrete `groupCohomology` is used, so
-all statements remain polymorphic in the universe of `G`.
+discrete, hence locally compact. For comparison with the cohomology of $`G` in degree two, only
+local compactness of $`G` is needed. No comparison with discrete {name}`groupCohomology` is used, so
+all statements remain polymorphic in the universe of $`G`.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   (1.2.5), for the finite-quotient description of continuous cohomology.
 -/
 
@@ -230,7 +232,7 @@ theorem continuousFiniteQuotientComparisonApp_explicitH1AddEquivContinuousCohomo
     _ U.toSubgroup.fixedPoints_subtype_quotientMk_smul x
 
 /-- The degree-two comparison identifies canonical inflation-and-inclusion from a finite level
-with explicit inflation. Local compactness is needed only for the comparison over `G`. -/
+with explicit inflation. Local compactness is needed only for the comparison over {lean}`G`. -/
 @[simp]
 theorem continuousFiniteQuotientComparisonApp_explicitH2AddEquivContinuousCohomology
     [LocallyCompactSpace G]

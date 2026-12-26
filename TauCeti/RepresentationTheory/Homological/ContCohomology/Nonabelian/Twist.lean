@@ -7,66 +7,80 @@ module
 
 public import Mathlib.Algebra.Group.TransferInstance
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisting continuous nonabelian first cohomology by a cocycle
 
-Let a group `G` with a topology act on a topological group `A` by group automorphisms, and let
-`c` be a continuous `1`-cocycle of `G` with values in `A`. The **twist** `₍c₎A` of `A` by `c` is
-the topological group `A` on which `g : G` acts by the inner twist
+Let a group $`G` with a topology act on a topological group $`A` by group automorphisms, and let
+$`c` be a continuous $`1`-cocycle of $`G` with values in $`A`. The *twist* $`{}_{c}A` of $`A` by
+$`c` is the topological group $`A` on which $`g : G` acts by the inner twist
 
-`g ⋆ x = c g * g • x * (c g)⁻¹`.
+$`g \star x = c(g) \cdot g \cdot x \cdot c(g)^{-1}`.
 
-This is again an action by group automorphisms, and continuous when the original action is. For
-`A` the automorphism group of an object `X`, `₍c₎A` is the automorphism group of the form of `X`
-classified by `c` (Serre, I.5.3).
+This is again an action by group automorphisms, and continuous when the original action is. For $`A`
+the automorphism group of an object $`X`, $`{}_{c}A` is the automorphism group of the form of $`X`
+classified by $`c` (Serre, I.5.3).
 
-Right multiplication by `c` turns cocycles of the twist into cocycles of `A`: the map
-`d ↦ (g ↦ d g * c g)` is a bijection `Z¹(G, ₍c₎A) ≃ Z¹(G, A)`, with inverse
-`f ↦ (g ↦ f g * (c g)⁻¹)`.
-It intertwines the gauge actions of `A` on both sides, so it descends to a bijection
+Right multiplication by $`c` turns cocycles of the twist into cocycles of $`A`: the map
+$`d \mapsto (g \mapsto d(g) \cdot c(g))` is a bijection $`Z^1(G, {}_{c}A) \simeq Z^1(G, A)`, with
+inverse $`f \mapsto (g \mapsto f(g) \cdot c(g)^{-1})`. It intertwines the gauge actions of $`A` on
+both sides, so it descends to a bijection
 
-`H¹(G, ₍c₎A) ≃ H¹(G, A)`
+$`H^1(G, {}_{c}A) \simeq H^1(G, A)`
 
-which sends the base point to the class of `c`. It is a bijection of underlying sets only: the
-target is pointed at `[c]` rather than at its own base point. Through it, the fibre of a map of
-`H¹` over the class of a cocycle becomes, after twisting, a fibre over the base point; the
+which sends the base point to the class of $`c`. It is a bijection of underlying sets only: the
+target is pointed at $`[c]` rather than at its own base point. Through it, the fibre of a map of
+$`H^1` over the class of a cocycle becomes, after twisting, a fibre over the base point; the
 compatibility with the maps induced by compatible pairs needed for this is
-`TauCeti.NonabelianH1.map_ofTwistEquiv`.
+{forward}`TauCeti.NonabelianH1.map_ofTwistEquiv`.
 
-The elements of `₍c₎A` form the one-field structure `TauCeti.NonabelianH1.Twist c`, so that the
-twisted action cannot be confused with the original one; `Twist.ofOriginal` and
-`Twist.toOriginal` pass between `A` and `₍c₎A`, and `Twist.continuousMulEquiv c` bundles them as
-an isomorphism of topological groups, which is not `G`-equivariant.
+The elements of $`{}_{c}A` form the one-field structure {forward}`TauCeti.NonabelianH1.Twist`
+applied to $`c`, so that the twisted action cannot be confused with the original one;
+{forward (full := TauCeti.NonabelianH1.Twist.ofOriginal)}`Twist.ofOriginal` and
+{forward (full := TauCeti.NonabelianH1.Twist.toOriginal)}`Twist.toOriginal` pass between $`A` and
+$`{}_{c}A`, and
+{forward (full := TauCeti.NonabelianH1.Twist.continuousMulEquiv)}`Twist.continuousMulEquiv` applied
+to $`c` bundles them as an isomorphism of topological groups, which is not $`G`-equivariant.
 
 ## Main definitions
 
-* `TauCeti.NonabelianH1.Twist c`: the twist `₍c₎A` of `A` by the cocycle `c`, a topological group
-  with the twisted action `g ⋆ x = c g * g • x * (c g)⁻¹`.
-* `TauCeti.NonabelianH1.Twist.continuousMulEquiv c`: the underlying identification `₍c₎A ≃ₜ* A`.
-* `TauCeti.NonabelianH1.Twist.map`: the map `₍c₎A →ₜ* ₍φ ∘ c ∘ ψ₎A'` induced by a compatible
-  pair `(ψ, φ)`.
-* `TauCeti.NonabelianH1.Twist.ker c p h`: the kernel of the map `₍c₎A → ₍p ∘ c₎A''` induced by a
-  `G`-equivariant `p : A →ₜ* A''`, a `G`-stable subgroup of `₍c₎A`.
-* `TauCeti.NonabelianH1.Cocycle.ofTwistEquiv c`: the bijection `Z¹(G, ₍c₎A) ≃ Z¹(G, A)`,
-  `d ↦ (g ↦ d g * c g)`.
-* `TauCeti.NonabelianH1.ofTwistEquiv c`: the induced bijection `H¹(G, ₍c₎A) ≃ H¹(G, A)`.
+* {forward}`TauCeti.NonabelianH1.Twist` applied to $`c`: the twist $`{}_{c}A` of $`A` by the cocycle
+  $`c`, a topological group with the twisted action
+  $`g \star x = c(g) \cdot g \cdot x \cdot c(g)^{-1}`.
+* {forward}`TauCeti.NonabelianH1.Twist.continuousMulEquiv` applied to $`c`: the underlying
+  identification $`{}_{c}A \simeq_{\mathrm{t}*} A`.
+* {forward}`TauCeti.NonabelianH1.Twist.map`: the map
+  $`{}_{c}A \to {}_{\varphi \circ c \circ \psi}A'` (a continuous homomorphism) induced by a
+  compatible pair $`(\psi, \varphi)`.
+* {forward}`TauCeti.NonabelianH1.Twist.ker` applied to $`c`, $`p` and $`h`: the kernel of the map
+  $`{}_{c}A \to {}_{p \circ c}A''` induced by a $`G`-equivariant continuous homomorphism
+  $`p : A \to A''`, a $`G`-stable subgroup of $`{}_{c}A`.
+* {forward}`TauCeti.NonabelianH1.Cocycle.ofTwistEquiv` applied to $`c`: the bijection
+  $`Z^1(G, {}_{c}A) \simeq Z^1(G, A)`, $`d \mapsto (g \mapsto d(g) \cdot c(g))`.
+* {forward}`TauCeti.NonabelianH1.ofTwistEquiv` applied to $`c`: the induced bijection
+  $`H^1(G, {}_{c}A) \simeq H^1(G, A)`.
 
 ## Main results
 
-* `TauCeti.NonabelianH1.Twist.toOriginal_smul`: the twisted action is `c g * g • x * (c g)⁻¹`.
-* `TauCeti.NonabelianH1.Twist.mem_fixedPoints_iff`: the invariants of `₍c₎A` are the elements
-  `x` with `c g * g • x = x * c g` for all `g`.
-* `TauCeti.NonabelianH1.Cocycle.ofTwistEquiv_twist`: twisting intertwines the gauge actions.
-* `TauCeti.NonabelianH1.ofTwistEquiv_one`: the base point of `H¹(G, ₍c₎A)` goes to `[c]`.
-* `TauCeti.NonabelianH1.map_ofTwistEquiv`: twisting commutes with the maps induced by compatible
-  pairs.
+* {forward}`TauCeti.NonabelianH1.Twist.toOriginal_smul`: the twisted action is
+  $`c(g) \cdot g \cdot x \cdot c(g)^{-1}`.
+* {forward}`TauCeti.NonabelianH1.Twist.mem_fixedPoints_iff`: the invariants of $`{}_{c}A` are the
+  elements $`x` with $`c(g) \cdot g \cdot x = x \cdot c(g)` for all $`g`.
+* {forward}`TauCeti.NonabelianH1.Cocycle.ofTwistEquiv_twist`: twisting intertwines the gauge
+  actions.
+* {forward}`TauCeti.NonabelianH1.ofTwistEquiv_one`: the base point of $`H^1(G, {}_{c}A)` goes to
+  $`[c]`.
+* {forward}`TauCeti.NonabelianH1.map_ofTwistEquiv`: twisting commutes with the maps induced by
+  compatible pairs.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Springer, 1997, I.5.3, Proposition 35bis.
-* M. Kim, *The motivic fundamental group of `P¹ ∖ {0, 1, ∞}` and the theorem of Siegel*,
-  Invent. Math. 161 (2005), §1, proof of Proposition 1.
+* J.-P. Serre, _Galois Cohomology_, Springer, 1997, I.5.3, Proposition 35bis.
+* M. Kim, _The motivic fundamental group of $`P^1 \setminus \{0, 1, \infty\}` and the theorem of
+  Siegel_, Invent. Math. 161 (2005), §1, proof of Proposition 1.
 -/
 
 public section
@@ -78,14 +92,15 @@ namespace NonabelianH1
 variable {G A : Type*} [Group G] [TopologicalSpace G] [Group A] [TopologicalSpace A]
   [MulDistribMulAction G A]
 
-/-- The **twist** `₍c₎A` of the `G`-group `A` by a cocycle `c`: a copy of the topological group
-`A`, on which `g : G` acts by `x ↦ c g * g • x * (c g)⁻¹`
-(`TauCeti.NonabelianH1.Twist.toOriginal_smul`). -/
+/-- The *twist* $`{}_{c}A` of the {lean}`G`-group {lean}`A` by a cocycle {lean}`c`: a copy of the
+topological group {lean}`A`, on which $`g : G` acts by
+$`x \mapsto c(g) \cdot g \cdot x \cdot c(g)^{-1}`
+({forward}`TauCeti.NonabelianH1.Twist.toOriginal_smul`). -/
 @[ext]
 structure Twist (c : Cocycle G A) where
-  /-- The element of the twist `₍c₎A` with a given underlying element of `A`. -/
+  /-- The element of the twist $`{}_{c}A` with a given underlying element of {lean}`A`. -/
   ofOriginal ::
-  /-- The underlying element of `A` of an element of the twist `₍c₎A`. -/
+  /-- The underlying element of {lean}`A` of an element of the twist $`{}_{c}A`. -/
   toOriginal : A
 
 namespace Twist
@@ -127,7 +142,7 @@ theorem ofOriginal_mul (a b : A) : (ofOriginal (a * b) : Twist c) = ofOriginal a
 theorem ofOriginal_inv (a : A) : (ofOriginal a⁻¹ : Twist c) = (ofOriginal a)⁻¹ :=
   (rfl)
 
-/-- The twist carries the topology of `A`. -/
+/-- The twist carries the topology of {lean}`A`. -/
 instance : TopologicalSpace (Twist c) :=
   .induced toOriginal ‹_›
 
@@ -140,8 +155,9 @@ theorem continuous_ofOriginal : Continuous (ofOriginal : A → Twist c) :=
   continuous_induced_rng.2 continuous_id
 
 variable (c) in
-/-- The underlying identification `₍c₎A ≃ₜ* A` of topological groups. It need not be
-`G`-equivariant: it carries the twisted action to `x ↦ c g * g • x * (c g)⁻¹`. -/
+/-- The underlying identification $`{}_{c}A \simeq_{\mathrm{t}*} A` of topological groups. It need
+not be {lean}`G`-equivariant: it carries the twisted action to
+$`x \mapsto c(g) \cdot g \cdot x \cdot c(g)^{-1}`. -/
 def continuousMulEquiv : Twist c ≃ₜ* A where
   toFun := toOriginal
   invFun := ofOriginal
@@ -162,11 +178,12 @@ theorem coe_continuousMulEquiv_symm : ⇑(continuousMulEquiv c).symm = ofOrigina
 instance [IsTopologicalGroup A] : IsTopologicalGroup (Twist c) :=
   Topology.IsInducing.isTopologicalGroup (continuousMulEquiv c) ⟨rfl⟩
 
-/-- The twisted action `g ⋆ x = c g * g • x * (c g)⁻¹` of `G` on `₍c₎A`. -/
+/-- The twisted action $`g \star x = c(g) \cdot g \cdot x \cdot c(g)^{-1}` of {lean}`G` on
+$`{}_{c}A`. -/
 instance : SMul G (Twist c) :=
   ⟨fun g x ↦ ofOriginal (c g * g • x.toOriginal * (c g)⁻¹)⟩
 
-/-- The **twisted action**: `g ⋆ x = c g * g • x * (c g)⁻¹`. -/
+/-- The *twisted action*: $`g \star x = c(g) \cdot g \cdot x \cdot c(g)^{-1}`. -/
 @[simp]
 theorem toOriginal_smul (g : G) (x : Twist c) :
     (g • x).toOriginal = c g * g • x.toOriginal * (c g)⁻¹ :=
@@ -186,19 +203,20 @@ instance [IsTopologicalGroup A] [ContinuousSMul G A] : ContinuousSMul G (Twist c
     simp only [Function.comp_def, toOriginal_smul]
     fun_prop
 
-/-- Where `c g` commutes with `g • x`, the twisted action of `g` on `x` is the original one. In
-particular this holds for the trivial cocycle and for commutative `A`. -/
+/-- Where {lean}`c g` commutes with $`g \cdot x`, the twisted action of {lean}`g` on {lean}`x` is
+the original one. In particular this holds for the trivial cocycle and for commutative {lean}`A`. -/
 theorem toOriginal_smul_of_commute {g : G} {x : Twist c} (h : Commute (c g) (g • x.toOriginal)) :
     (g • x).toOriginal = g • x.toOriginal := by
   rw [toOriginal_smul, h.eq, mul_inv_cancel_right]
 
-/-- `x` is fixed by `g` for the twisted action exactly when `c g * g • x = x * c g`. -/
+/-- {lean}`x` is fixed by {lean}`g` for the twisted action exactly when
+$`c(g) \cdot g \cdot x = x \cdot c(g)`. -/
 theorem smul_eq_self_iff {g : G} {x : Twist c} :
     g • x = x ↔ c g * g • x.toOriginal = x.toOriginal * c g := by
   rw [Twist.ext_iff, toOriginal_smul, mul_inv_eq_iff_eq_mul]
 
-/-- The **invariants of the twist**: `x` is fixed by the twisted action exactly when
-`c g * g • x = x * c g` for all `g`. -/
+/-- The *invariants of the twist*: {lean}`x` is fixed by the twisted action exactly when
+$`c(g) \cdot g \cdot x = x \cdot c(g)` for all $`g`. -/
 theorem mem_fixedPoints_iff {x : Twist c} :
     x ∈ MulAction.fixedPoints G (Twist c) ↔ ∀ g, c g * g • x.toOriginal = x.toOriginal * c g := by
   simp only [MulAction.mem_fixedPoints, smul_eq_self_iff]
@@ -209,9 +227,10 @@ variable {G' A' : Type*} [Group G'] [TopologicalSpace G'] [Group A'] [Topologica
   [MulDistribMulAction G' A']
 
 variable (c) in
-/-- The map `₍c₎A →ₜ* ₍φ ∘ c ∘ ψ₎A'` of twists induced by a compatible pair `(ψ, φ)`: continuous
-homomorphisms `ψ : G' →ₜ* G` and `φ : A →ₜ* A'` with `φ (ψ g • a) = g • φ a`. It is compatible
-with the twisted actions (`TauCeti.NonabelianH1.Twist.map_smul`). -/
+/-- The map $`{}_{c}A \to {}_{\varphi \circ c \circ \psi}A'` (a continuous homomorphism) of twists
+induced by a compatible pair $`(\psi, \varphi)`: continuous homomorphisms {lean}`ψ : G' →ₜ* G` and
+{lean}`φ : A →ₜ* A'` with {lean}`∀ (g : G') (a : A), φ (ψ g • a) = g • φ a`. It is compatible with
+the twisted actions ({forward}`TauCeti.NonabelianH1.Twist.map_smul`). -/
 def map (ψ : G' →ₜ* G) (φ : A →ₜ* A') (h : ∀ (g : G') (a : A), φ (ψ g • a) = g • φ a) :
     Twist c →ₜ* Twist (c.map ψ φ h) where
   toFun x := ofOriginal (φ x.toOriginal)
@@ -240,23 +259,24 @@ variable {A'' : Type*} [Group A''] [TopologicalSpace A''] [MulDistribMulAction G
 
 variable (c) (p : A →ₜ* A'') (h : ∀ (g : G) (a : A), p (ContinuousMonoidHom.id G g • a) = g • p a)
 
-/-- The **twisted kernel**: the kernel of the map `₍c₎A → ₍p ∘ c₎A''` of twists induced by a
-`G`-equivariant `p : A →ₜ* A''`. It consists of the elements of `₍c₎A` whose underlying element of
-`A` lies in the kernel of `p` (`TauCeti.NonabelianH1.Twist.mem_ker`), and it is stable under the
-twisted action. For a short exact sequence `1 → A' → A → A'' → 1` it is the twist `₍c₎A'` of `A'`
-by `c`, defined although `c` need not take values in `A'`. -/
+/-- The *twisted kernel*: the kernel of the map $`{}_{c}A \to {}_{p \circ c}A''` of twists induced
+by a {lean}`G`-equivariant {lean}`p : A →ₜ* A''`. It consists of the elements of $`{}_{c}A` whose
+underlying element of {lean}`A` lies in the kernel of {lean}`p`
+({forward}`TauCeti.NonabelianH1.Twist.mem_ker`), and it is stable under the twisted action. For a
+short exact sequence $`1 \to A' \to A \to A'' \to 1` it is the twist $`{}_{c}A'` of $`A'` by
+{lean}`c`, defined although {lean}`c` need not take values in $`A'`. -/
 def ker : Subgroup (Twist c) :=
   (map c (ContinuousMonoidHom.id G) p h).toMonoidHom.ker
 
 variable {c p h}
 
-/-- An element of `₍c₎A` lies in the twisted kernel exactly when its underlying element of `A` lies
-in the kernel of `p`. -/
+/-- An element of $`{}_{c}A` lies in the twisted kernel exactly when its underlying element of
+{lean}`A` lies in the kernel of {lean}`p`. -/
 @[simp]
 theorem mem_ker {x : Twist c} : x ∈ ker c p h ↔ p x.toOriginal = 1 := by
   simp [ker, Twist.ext_iff]
 
-/-- The twisted kernel is the kernel of the map of twists induced by `p`. -/
+/-- The twisted kernel is the kernel of the map of twists induced by {lean}`p`. -/
 theorem map_eq_one_iff_mem_ker {x : Twist c} :
     map c (ContinuousMonoidHom.id G) p h x = 1 ↔ x ∈ ker c p h := by
   simp [Twist.ext_iff]
@@ -267,7 +287,7 @@ theorem smul_mem_ker (g : G) {x : Twist c} (hx : x ∈ ker c p h) : g • x ∈ 
   have hg : p (g • x.toOriginal) = 1 := (h g _).trans (by rw [hx, smul_one])
   simp [hg]
 
-/-- The twisted action of `G` on `₍c₎A` restricts to the twisted kernel. -/
+/-- The twisted action of {lean}`G` on $`{}_{c}A` restricts to the twisted kernel. -/
 instance : MulDistribMulAction G (ker c p h) where
   smul g x := ⟨g • (x : Twist c), smul_mem_ker g x.property⟩
   one_smul x := Subtype.ext (one_smul G (x : Twist c))
@@ -288,8 +308,8 @@ namespace Cocycle
 
 variable [IsTopologicalGroup A] (c : Cocycle G A)
 
-/-- **Twisting by a cocycle** on cocycles: the bijection `Z¹(G, ₍c₎A) ≃ Z¹(G, A)` sending `d` to
-`g ↦ d g * c g`, with inverse `f ↦ (g ↦ f g * (c g)⁻¹)`. -/
+/-- *Twisting by a cocycle* on cocycles: the bijection $`Z^1(G, {}_{c}A) \simeq Z^1(G, A)` sending
+$`d` to $`g \mapsto d(g) \cdot c(g)`, with inverse $`f \mapsto (g \mapsto f(g) \cdot c(g)^{-1})`. -/
 def ofTwistEquiv : Cocycle G (Twist c) ≃ Cocycle G A where
   toFun d :=
     { toFun g := (d g).toOriginal * c g
@@ -312,7 +332,7 @@ theorem toOriginal_ofTwistEquiv_symm_apply (f : Cocycle G A) (g : G) :
     (c.ofTwistEquiv.symm f g).toOriginal = f g * (c g)⁻¹ :=
   (rfl)
 
-/-- Twisting sends the trivial cocycle of `₍c₎A` to `c`. -/
+/-- Twisting sends the trivial cocycle of $`{}_{c}A` to {lean}`c`. -/
 @[simp]
 theorem ofTwistEquiv_one : c.ofTwistEquiv 1 = c := by
   ext
@@ -322,7 +342,7 @@ theorem ofTwistEquiv_one : c.ofTwistEquiv 1 = c := by
 theorem ofTwistEquiv_symm_self : c.ofTwistEquiv.symm c = 1 :=
   c.ofTwistEquiv.symm_apply_eq.2 c.ofTwistEquiv_one.symm
 
-/-- Twisting by `c` preserves and reflects the cohomology relation. -/
+/-- Twisting by {lean}`c` preserves and reflects the cohomology relation. -/
 theorem ofTwistEquiv_equiv_ofTwistEquiv_iff {d d' : Cocycle G (Twist c)} :
     c.ofTwistEquiv d ≈ c.ofTwistEquiv d' ↔ d ≈ d' := by
   simp only [equiv_iff, ofTwistEquiv_apply]
@@ -336,8 +356,8 @@ theorem ofTwistEquiv_equiv_ofTwistEquiv_iff {d d' : Cocycle G (Twist c)} :
   · rintro ⟨b, hb⟩
     exact ⟨b.toOriginal, fun g ↦ by simp [hb g, mul_assoc]⟩
 
-/-- Twisting intertwines the gauge actions: twisting the gauge transform of `d` by `a` is the gauge
-transform by `a` of the twisted cocycle. -/
+/-- Twisting intertwines the gauge actions: twisting the gauge transform of {lean}`d` by {lean}`a`
+is the gauge transform by {lean}`a` of the twisted cocycle. -/
 theorem ofTwistEquiv_twist [ContinuousSMul G A] (d : Cocycle G (Twist c)) (a : Twist c) :
     c.ofTwistEquiv (d.twist a) = (c.ofTwistEquiv d).twist a.toOriginal := by
   ext
@@ -348,7 +368,7 @@ section Map
 variable {G' A' : Type*} [Group G'] [TopologicalSpace G'] [Group A'] [TopologicalSpace A']
   [IsTopologicalGroup A'] [MulDistribMulAction G' A']
 
-/-- Twisting commutes with mapping along a compatible pair `(ψ, φ)`. -/
+/-- Twisting commutes with mapping along a compatible pair $`(\psi, \varphi)`. -/
 theorem map_ofTwistEquiv (ψ : G' →ₜ* G) (φ : A →ₜ* A')
     (h : ∀ (g : G') (a : A), φ (ψ g • a) = g • φ a) (d : Cocycle G (Twist c)) :
     (c.ofTwistEquiv d).map ψ φ h =
@@ -362,10 +382,10 @@ end Cocycle
 
 variable [IsTopologicalGroup A] (c : Cocycle G A)
 
-/-- **Twisting by a cocycle**: the bijection `H¹(G, ₍c₎A) ≃ H¹(G, A)` induced by
-`d ↦ (g ↦ d g * c g)` on cocycles. It sends the base point to the class of `c`
-(`TauCeti.NonabelianH1.ofTwistEquiv_one`), so it preserves base points only when `c` is a
-coboundary. -/
+/-- *Twisting by a cocycle*: the bijection $`H^1(G, {}_{c}A) \simeq H^1(G, A)` induced by
+$`d \mapsto (g \mapsto d(g) \cdot c(g))` on cocycles. It sends the base point to the class of
+{lean}`c` ({forward}`TauCeti.NonabelianH1.ofTwistEquiv_one`), so it preserves base points only when
+{lean}`c` is a coboundary. -/
 def ofTwistEquiv : NonabelianH1 G (Twist c) ≃ NonabelianH1 G A :=
   congr c.ofTwistEquiv fun _ _ ↦ c.ofTwistEquiv_equiv_ofTwistEquiv_iff.symm
 
@@ -378,18 +398,18 @@ theorem ofTwistEquiv_symm_mk (f : Cocycle G A) :
     (ofTwistEquiv c).symm (mk f) = mk (c.ofTwistEquiv.symm f) :=
   congr_symm_mk _ _ f
 
-/-- Twisting by `c` sends the base point of `H¹(G, ₍c₎A)` to the class of `c`. -/
+/-- Twisting by {lean}`c` sends the base point of $`H^1(G, {}_{c}A)` to the class of {lean}`c`. -/
 @[simp]
 theorem ofTwistEquiv_one : ofTwistEquiv c 1 = mk c := by
   rw [one_def, ofTwistEquiv_mk, Cocycle.ofTwistEquiv_one]
 
-/-- The class of `c` corresponds to the base point of `H¹(G, ₍c₎A)`. -/
+/-- The class of {lean}`c` corresponds to the base point of $`H^1(G, {}_{c}A)`. -/
 theorem ofTwistEquiv_symm_mk_self : (ofTwistEquiv c).symm (mk c) = 1 := by
   rw [ofTwistEquiv_symm_mk, Cocycle.ofTwistEquiv_symm_self, mk_one]
 
-/-- Twisting commutes with the maps of `H¹` induced by a compatible pair `(ψ, φ)`: the square
-formed by `H¹(G, ₍c₎A) → H¹(G', ₍φ ∘ c ∘ ψ₎A')` and `H¹(G, A) → H¹(G', A')` commutes. In
-particular twisting commutes with restriction. -/
+/-- Twisting commutes with the maps of $`H^1` induced by a compatible pair $`(\psi, \varphi)`: the
+square formed by $`H^1(G, {}_{c}A) \to H^1(G', {}_{\varphi \circ c \circ \psi}A')` and
+$`H^1(G, A) \to H^1(G', A')` commutes. In particular twisting commutes with restriction. -/
 theorem map_ofTwistEquiv {G' A' : Type*} [Group G'] [TopologicalSpace G'] [Group A']
     [TopologicalSpace A'] [IsTopologicalGroup A'] [MulDistribMulAction G' A'] (ψ : G' →ₜ* G)
     (φ : A →ₜ* A') (h : ∀ (g : G') (a : A), φ (ψ g • a) = g • φ a)

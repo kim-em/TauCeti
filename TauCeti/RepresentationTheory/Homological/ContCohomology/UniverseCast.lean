@@ -10,75 +10,97 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.DegreeZero
 
 import TauCeti.Algebra.Homology.CochainComplex.Basic
 import TauCeti.CategoryTheory.ConcreteCategory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independence of continuous cohomology from the extra coefficient universe
 
-For a topological ring `R : Type u` and a topological group `G : Type v`, Mathlib defines the
-coinduced resolution `TopRep.resolutionX`, the homogeneous cochain complex
-`TopRep.homogeneousCochains`, and continuous cohomology `continuousCohomology` for representations
-`X : TopRep.{max v w} R G` parameterized by an auxiliary universe `w`. The universe of continuous
-maps `C(G, V)` from `G : Type v` into a module `V : Type (max v w)` is already `max v w`, and
-replacing `w` by `max v w` leaves `max v (max v w)` definitionally equal to `max v w`. Thus
-`TopRep.homogeneousCochains.{u, v, max v w} X` and `TopRep.homogeneousCochains.{u, v, w} X` have
-the exact same type `CochainComplex (TopModuleCat.{max v w} R) ℕ`, and
-`continuousCohomology.{u, v, max v w} n X` and `continuousCohomology.{u, v, w} n X` have the exact
-same type `TopModuleCat.{max v w} R`.
+For a topological ring $`R : \operatorname{Type} u` and a topological group
+$`G : \operatorname{Type} v`, Mathlib defines the coinduced resolution {name}`TopRep.resolutionX`,
+the homogeneous cochain complex {name}`TopRep.homogeneousCochains`, and continuous cohomology
+{name}`continuousCohomology` for representations $`X`, a {name}`TopRep` of $`G` over $`R` in
+universe $`\max(v, w)` parameterized by an auxiliary universe $`w`. The universe of continuous maps
+$`C(G, V)` from $`G : \operatorname{Type} v` into a module $`V : \operatorname{Type}(\max(v, w))` is
+already $`\max(v, w)`, and replacing $`w` by $`\max(v, w)` leaves $`\max(v, \max(v, w))`
+definitionally equal to $`\max(v, w)`. Thus the complex {name}`TopRep.homogeneousCochains` of $`X`
+at universe parameters $`u, v, \max(v, w)` and the complex {name}`TopRep.homogeneousCochains` of
+$`X` at universe parameters $`u, v, w` have the exact same type of $`\mathbb{N}`-indexed cochain
+complexes ({name}`CochainComplex`) in {name}`TopModuleCat` over $`R` at universe $`\max(v, w)`, and
+the object {name}`continuousCohomology` in degree $`n` of $`X` at universe parameters
+$`u, v, \max(v, w)` and the object {name}`continuousCohomology` in degree $`n` of $`X` at universe
+parameters $`u, v, w` have the exact same type of objects of {name}`TopModuleCat` over $`R` at
+universe $`\max(v, w)`.
 
-However, the recursive definitions `TopRep.resolutionX` and `TopRep.d` record `w` directly in their
-equation-compiler auxiliaries, so the two complexes and cohomology objects are not definitionally
-equal unless `max v w` and `w` coincide, and Mathlib's `ContinuousCohomology.resMap` requires a
-single shared parameter `w` on both source and target. In particular, for `X : TopRep.{v} R G`
-(such as a discrete `G`-module in `Type v`), the cohomology objects formed at `w = v` and at
-`w = 0` cannot be identified by `rfl`.
+However, the recursive definitions {name}`TopRep.resolutionX` and {name}`TopRep.d` record $`w`
+directly in their equation-compiler auxiliaries, so the two complexes and cohomology objects are not
+definitionally equal unless $`\max(v, w)` and $`w` coincide, and Mathlib's
+{name}`ContinuousCohomology.resMap` requires a single shared parameter $`w` on both source and
+target. In particular, for $`X`, a {name}`TopRep` of $`G` over $`R` in universe $`v` (such as a
+discrete $`G`-module in {forward_lean}`Type v`), the cohomology objects formed at $`w = v` and at
+$`w = 0` cannot be identified by {name}`rfl`.
 
 This file proves the propositional equalities at the level of resolution terms, differentials,
-cochain complexes, cocycles, and continuous cohomology, both in general (`max v w` against `w`) and
-at `w = 0` (`v` against `0`, which avoids higher-order universe unification when rewriting). From
-the equality of homogeneous cochain complexes it packages the canonical chain isomorphism
-`TopRep.homogeneousCochainsUniverseCast` and its induced isomorphisms on cocycles
-(`TauCeti.ContinuousCohomology.cocyclesUniverseCast`) and on continuous cohomology
-(`TauCeti.ContinuousCohomology.universeCast`), and shows that `universeCast` preserves classes of
-cocycles, commutes with `ContinuousCohomology.zeroIso` and `degreeZeroClass`, and is natural with
-respect to compatible-pair maps (`ContinuousCohomology.resMap`, `coeffMap`, `res`, and `infl`).
+cochain complexes, cocycles, and continuous cohomology, both in general ($`\max(v, w)` against $`w`)
+and at $`w = 0` ($`v` against $`0`, which avoids higher-order universe unification when rewriting).
+From the equality of homogeneous cochain complexes it packages the canonical chain isomorphism
+{forward}`TopRep.homogeneousCochainsUniverseCast` and its induced isomorphisms on cocycles
+({forward}`TauCeti.ContinuousCohomology.cocyclesUniverseCast`) and on continuous cohomology
+({forward}`TauCeti.ContinuousCohomology.universeCast`), and shows that
+{forward (full := TauCeti.ContinuousCohomology.universeCast)}`universeCast` preserves classes of
+cocycles, commutes with {name}`ContinuousCohomology.zeroIso` and
+{forward (full := TauCeti.ContinuousCohomology.degreeZeroClass)}`degreeZeroClass`, and is natural
+with respect to compatible-pair maps ({name}`ContinuousCohomology.resMap`,
+{forward (full := TauCeti.ContinuousCohomology.coeffMap)}`coeffMap`,
+{forward (full := TauCeti.ContinuousCohomology.res)}`res`, and
+{forward (full := TauCeti.ContinuousCohomology.infl)}`infl`).
 
-Universe parameters are ordered `w u v` so that `u` and `v` are inferred from `X : TopRep R G` when
-instantiating the extra universe `w` explicitly (for example, `universeCast.{0} X n`).
+Universe parameters are ordered $`w, u, v` so that $`u` and $`v` are inferred from $`X`, a
+{name}`TopRep` of $`G` over $`R` when instantiating the extra universe $`w` explicitly (for example,
+{forward (full := TauCeti.ContinuousCohomology.universeCast)}`universeCast` at $`w = 0` applied to
+$`X` and $`n`).
 
 ## Main definitions
 
-* `TopRep.homogeneousCochainsUniverseCast`: the canonical chain isomorphism
-  `TopRep.homogeneousCochains.{u, v, max v w} X ≅ TopRep.homogeneousCochains.{u, v, w} X`.
-* `TauCeti.ContinuousCohomology.cocyclesUniverseCast`: the induced isomorphism on continuous
-  `n`-cocycles.
-* `TauCeti.ContinuousCohomology.universeCast`: the induced isomorphism
-  `continuousCohomology.{u, v, max v w} n X ≅ continuousCohomology.{u, v, w} n X` in
-  `TopModuleCat R`.
-* `TauCeti.ContinuousCohomology.continuousCohomologyFunctorUniverseCast`: the natural isomorphism
-  between `continuousCohomologyFunctor` at extra universe parameters `max v w` and `w`.
+* {forward}`TopRep.homogeneousCochainsUniverseCast`: the canonical chain isomorphism
+  between {name}`TopRep.homogeneousCochains` of $`X` at extra universe parameters $`\max(v, w)`
+  and $`w`.
+* {forward}`TauCeti.ContinuousCohomology.cocyclesUniverseCast`: the induced isomorphism on
+  continuous $`n`-cocycles.
+* {forward}`TauCeti.ContinuousCohomology.universeCast`: the induced isomorphism
+  between {name}`continuousCohomology` in degree $`n` of $`X` at extra universe parameters
+  $`\max(v, w)` and $`w`, in {name}`TopModuleCat` over $`R`.
+* {forward}`TauCeti.ContinuousCohomology.continuousCohomologyFunctorUniverseCast`: the natural
+  isomorphism between {name}`continuousCohomologyFunctor` at extra universe parameters $`\max(v, w)`
+  and $`w`.
 
 ## Main results
 
-* `TopRep.homogeneousCochains_max_universe_eq`, `TopRep.homogeneousCochains_universe_eq`:
-  propositional independence of the homogeneous cochain complex from the extra universe parameter.
-* `TauCeti.ContinuousCohomology.continuousCohomology_max_universe_eq`,
-  `TauCeti.ContinuousCohomology.continuousCohomology_universe_eq`: propositional independence of
-  `continuousCohomology n X` from the extra universe parameter.
-* `TauCeti.ContinuousCohomology.universeCast_hom_π`,
-  `TauCeti.ContinuousCohomology.universeCast_hom_cochainClass`: `universeCast` sends the class of a
+* {forward}`TopRep.homogeneousCochains_max_universe_eq`,
+  {forward}`TopRep.homogeneousCochains_universe_eq`: propositional independence of the homogeneous
+  cochain complex from the extra universe parameter.
+* {forward}`TauCeti.ContinuousCohomology.continuousCohomology_max_universe_eq`,
+  {forward}`TauCeti.ContinuousCohomology.continuousCohomology_universe_eq`: propositional
+  independence of $`\operatorname{continuousCohomology}(n, X)` from the extra universe parameter.
+* {forward}`TauCeti.ContinuousCohomology.universeCast_hom_π`,
+  {forward}`TauCeti.ContinuousCohomology.universeCast_hom_cochainClass`:
+  {forward (full := TauCeti.ContinuousCohomology.universeCast)}`universeCast` sends the class of a
   homogeneous cocycle to the class of the corresponding cocycle.
-* `TauCeti.ContinuousCohomology.universeCast_hom_comp_zeroIso_hom`,
-  `TauCeti.ContinuousCohomology.universeCast_hom_degreeZeroClass`: compatibility of `universeCast`
-  with degree-zero invariants.
-* `TauCeti.ContinuousCohomology.map_comp_universeCast_hom`,
-  `TauCeti.ContinuousCohomology.coeffMap_comp_universeCast_hom`,
-  `TauCeti.ContinuousCohomology.res_comp_universeCast_hom`,
-  `TauCeti.ContinuousCohomology.infl_comp_universeCast_hom`: compatibility of `universeCast` with
-  compatible-pair functoriality and its named specializations.
-* `TauCeti.ContinuousCohomology.subsingleton_continuousCohomology_max_universe_iff`,
-  `TauCeti.ContinuousCohomology.primaryComponent_continuousCohomology_eq_bot_max_universe_iff`:
-  triviality and `p`-primary component vanishing of `continuousCohomology n X` are independent of
-  the extra universe parameter.
+* {forward}`TauCeti.ContinuousCohomology.universeCast_hom_comp_zeroIso_hom`,
+  {forward}`TauCeti.ContinuousCohomology.universeCast_hom_degreeZeroClass`: compatibility of
+  {forward (full := TauCeti.ContinuousCohomology.universeCast)}`universeCast` with degree-zero
+  invariants.
+* {forward}`TauCeti.ContinuousCohomology.map_comp_universeCast_hom`,
+  {forward}`TauCeti.ContinuousCohomology.coeffMap_comp_universeCast_hom`,
+  {forward}`TauCeti.ContinuousCohomology.res_comp_universeCast_hom`,
+  {forward}`TauCeti.ContinuousCohomology.infl_comp_universeCast_hom`: compatibility of
+  {forward (full := TauCeti.ContinuousCohomology.universeCast)}`universeCast` with compatible-pair
+  functoriality and its named specializations.
+* {forward}`TauCeti.ContinuousCohomology.subsingleton_continuousCohomology_max_universe_iff`,
+  {forward}`TauCeti.ContinuousCohomology.primaryComponent_continuousCohomology_eq_bot_max_universe_iff`:
+  triviality and $`p`-primary component vanishing of $`\operatorname{continuousCohomology}(n, X)`
+  are independent of the extra universe parameter.
 -/
 
 public section
@@ -97,22 +119,22 @@ variable {R : Type u} [Ring R] [TopologicalSpace R]
 -- None of the `*_max_universe_eq` or `*_universe_eq` lemmas below is marked `@[simp]`: at `w = v`
 -- (respectively `v = 0`) the two sides are syntactically identical, so `simp` would loop.
 
-/-- Every term `TopRep.resolutionX X n` of the coinduced resolution is independent of the extra
-universe parameter `w`. -/
+/-- Every term {lean}`TopRep.resolutionX X n` of the coinduced resolution is independent of the
+extra universe parameter $`w`. -/
 theorem resolutionX_max_universe_eq (X : TopRep.{max v w} R G) (n : ℕ) :
     resolutionX.{u, v, max v w} X n = resolutionX.{u, v, w} X n := by
   induction n with
   | zero => rfl
   | succ n ih => exact congrArg coind₁ ih
 
-/-- For `X : TopRep.{v} R G`, every term of `TopRep.resolutionX` at extra universe `v` equals that
-at extra universe `0`. -/
+/-- For {lean}`X : TopRep.{v} R G`, every term of {name}`TopRep.resolutionX` at extra universe $`v`
+equals that at extra universe $`0`. -/
 theorem resolutionX_universe_eq (X : TopRep.{v} R G) (n : ℕ) :
     resolutionX.{u, v, v} X n = resolutionX.{u, v, 0} X n :=
   X.resolutionX_max_universe_eq.{0} n
 
-/-- Every differential `TopRep.d X n` of the coinduced resolution is heterogeneously independent of
-the extra universe parameter `w`. -/
+/-- Every differential {lean}`TopRep.d X n` of the coinduced resolution is heterogeneously
+independent of the extra universe parameter $`w`. -/
 theorem d_max_universe_heq (X : TopRep.{max v w} R G) (n : ℕ) :
     d.{u, v, max v w} X n ≍ d.{u, v, w} X n := by
   induction n with
@@ -124,45 +146,45 @@ theorem d_max_universe_heq (X : TopRep.{max v w} R G) (n : ℕ) :
         ofHom p.1.coind₁.ρ.coind₁ι - (coind₁Functor R G).map p.2)
       (Sigma.ext (X.resolutionX_max_universe_eq.{w} n) ih : ⟨_, _⟩ = ⟨_, _⟩)
 
-/-- For `X : TopRep.{v} R G`, every differential `TopRep.d` at extra universe `v` is
-heterogeneously equal to that at extra universe `0`. -/
+/-- For {lean}`X : TopRep.{v} R G`, every differential {name}`TopRep.d` at extra universe $`v` is
+heterogeneously equal to that at extra universe $`0`. -/
 theorem d_universe_heq (X : TopRep.{v} R G) (n : ℕ) :
     d.{u, v, v} X n ≍ d.{u, v, 0} X n :=
   X.d_max_universe_heq.{0} n
 
-/-- The coinduced resolution `TopRep.resolution X` is independent of the extra universe parameter
-`w`. -/
+/-- The coinduced resolution {lean}`TopRep.resolution X` is independent of the extra universe
+parameter $`w`. -/
 theorem resolution_max_universe_eq (X : TopRep.{max v w} R G) :
     resolution.{u, v, max v w} X = resolution.{u, v, w} X :=
   CochainComplex.of_eq (X.resolutionX_max_universe_eq.{w}) (X.d_max_universe_heq.{w})
 
-/-- For `X : TopRep.{v} R G`, `TopRep.resolution X` at extra universe `v` equals that at extra
-universe `0`. -/
+/-- For {lean}`X : TopRep.{v} R G`, {lean}`TopRep.resolution X` at extra universe $`v` equals that
+at extra universe $`0`. -/
 theorem resolution_universe_eq (X : TopRep.{v} R G) :
     resolution.{u, v, v} X = resolution.{u, v, 0} X :=
   X.resolution_max_universe_eq.{0}
 
-/-- The shifted coinduced resolution `TopRep.resolution' X` is independent of the extra universe
-parameter `w`. -/
+/-- The shifted coinduced resolution {lean}`TopRep.resolution' X` is independent of the extra
+universe parameter $`w`. -/
 theorem resolution'_max_universe_eq (X : TopRep.{max v w} R G) :
     resolution'.{u, v, max v w} X = resolution'.{u, v, w} X :=
   CochainComplex.of_eq (fun n ↦ X.resolutionX_max_universe_eq.{w} (n + 1))
     (fun n ↦ X.d_max_universe_heq.{w} (n + 1))
 
-/-- For `X : TopRep.{v} R G`, `TopRep.resolution' X` at extra universe `v` equals that at extra
-universe `0`. -/
+/-- For {lean}`X : TopRep.{v} R G`, {lean}`TopRep.resolution' X` at extra universe $`v` equals that
+at extra universe $`0`. -/
 theorem resolution'_universe_eq (X : TopRep.{v} R G) :
     resolution'.{u, v, v} X = resolution'.{u, v, 0} X :=
   X.resolution'_max_universe_eq.{0}
 
-/-- The homogeneous cochain complex `TopRep.homogeneousCochains X` is independent of the extra
-universe parameter `w`. -/
+/-- The homogeneous cochain complex {lean}`TopRep.homogeneousCochains X` is independent of the extra
+universe parameter $`w`. -/
 theorem homogeneousCochains_max_universe_eq (X : TopRep.{max v w} R G) :
     homogeneousCochains.{u, v, max v w} X = homogeneousCochains.{u, v, w} X :=
   congrArg ((invariantsFunctor R G).mapHomologicalComplex _).obj (X.resolution'_max_universe_eq.{w})
 
-/-- For `X : TopRep.{v} R G`, `TopRep.homogeneousCochains X` at extra universe `v` equals that at
-extra universe `0`. -/
+/-- For {lean}`X : TopRep.{v} R G`, {lean}`TopRep.homogeneousCochains X` at extra universe $`v`
+equals that at extra universe $`0`. -/
 theorem homogeneousCochains_universe_eq (X : TopRep.{v} R G) :
     homogeneousCochains.{u, v, v} X = homogeneousCochains.{u, v, 0} X :=
   X.homogeneousCochains_max_universe_eq.{0}
@@ -170,28 +192,29 @@ theorem homogeneousCochains_universe_eq (X : TopRep.{v} R G) :
 /-! ### Chain isomorphism on homogeneous cochains -/
 
 /-- The canonical isomorphism of homogeneous cochain complexes comparing extra universe parameters
-`max v w` and `w`. -/
+$`\max(v, w)` and $`w`. -/
 noncomputable def homogeneousCochainsUniverseCast (X : TopRep.{max v w} R G) :
     homogeneousCochains.{u, v, max v w} X ≅ homogeneousCochains.{u, v, w} X :=
   eqToIso (X.homogeneousCochains_max_universe_eq.{w})
 
-/-- `homogeneousCochainsUniverseCast` is `eqToIso` of `homogeneousCochains_max_universe_eq`. -/
+/-- {name}`homogeneousCochainsUniverseCast` is {name}`eqToIso` of
+{name}`homogeneousCochains_max_universe_eq`. -/
 theorem homogeneousCochainsUniverseCast_eq_eqToIso (X : TopRep.{max v w} R G) :
     X.homogeneousCochainsUniverseCast.{w} = eqToIso (X.homogeneousCochains_max_universe_eq.{w}) :=
   (rfl)
 
-/-- At `max v w`, `homogeneousCochainsUniverseCast` is the identity isomorphism. -/
+/-- At $`\max(v, w)`, {name}`homogeneousCochainsUniverseCast` is the identity isomorphism. -/
 theorem homogeneousCochainsUniverseCast_max_self (X : TopRep.{max v w} R G) :
     X.homogeneousCochainsUniverseCast.{max v w} = Iso.refl _ := by
   simp [homogeneousCochainsUniverseCast_eq_eqToIso]
 
-/-- At `w = v`, `homogeneousCochainsUniverseCast` is the identity isomorphism. -/
+/-- At $`w = v`, {name}`homogeneousCochainsUniverseCast` is the identity isomorphism. -/
 @[simp]
 theorem homogeneousCochainsUniverseCast_self (X : TopRep.{v} R G) :
     X.homogeneousCochainsUniverseCast.{v} = Iso.refl _ :=
   X.homogeneousCochainsUniverseCast_max_self.{0}
 
-/-- `homogeneousCochainsUniverseCast` preserves homogeneous cochains in every degree up to
+/-- {name}`homogeneousCochainsUniverseCast` preserves homogeneous cochains in every degree up to
 heterogeneous equality. -/
 theorem homogeneousCochainsUniverseCast_hom_f_apply_heq (X : TopRep.{max v w} R G) (n : ℕ)
     (a : (homogeneousCochains.{u, v, max v w} X).X n) :
@@ -199,8 +222,8 @@ theorem homogeneousCochainsUniverseCast_hom_f_apply_heq (X : TopRep.{max v w} R 
   rw [homogeneousCochainsUniverseCast_eq_eqToIso, eqToIso.hom, HomologicalComplex.eqToHom_f]
   apply TauCeti.eqToHom_apply_heq
 
-/-- The inverse of `homogeneousCochainsUniverseCast` preserves homogeneous cochains in every degree
-up to heterogeneous equality. -/
+/-- The inverse of {name}`homogeneousCochainsUniverseCast` preserves homogeneous cochains in every
+degree up to heterogeneous equality. -/
 theorem homogeneousCochainsUniverseCast_inv_f_apply_heq (X : TopRep.{max v w} R G) (n : ℕ)
     (a : (homogeneousCochains.{u, v, w} X).X n) :
     (X.homogeneousCochainsUniverseCast.{w}).inv.f n a ≍ a := by
@@ -210,39 +233,39 @@ theorem homogeneousCochainsUniverseCast_inv_f_apply_heq (X : TopRep.{max v w} R 
 -- Not `@[simp]`: `simp` rewrites the implicit carrier `(homogeneousCochains X).X k` through
 -- `CategoryTheory.Functor.mapHomologicalComplex_obj_X`, so these statements are for `rw`.
 
-/-- In degree `0`, `homogeneousCochainsUniverseCast` acts as the identity on cochains. -/
+/-- In degree $`0`, {name}`homogeneousCochainsUniverseCast` acts as the identity on cochains. -/
 theorem homogeneousCochainsUniverseCast_hom_f_zero_apply (X : TopRep.{max v w} R G)
     (a : (homogeneousCochains.{u, v, max v w} X).X 0) :
     (X.homogeneousCochainsUniverseCast.{w}).hom.f 0 a = a :=
   eq_of_heq (X.homogeneousCochainsUniverseCast_hom_f_apply_heq.{w} 0 a)
 
-/-- In degree `0`, the inverse of `homogeneousCochainsUniverseCast` acts as the identity on
+/-- In degree $`0`, the inverse of {name}`homogeneousCochainsUniverseCast` acts as the identity on
 cochains. -/
 theorem homogeneousCochainsUniverseCast_inv_f_zero_apply (X : TopRep.{max v w} R G)
     (a : (homogeneousCochains.{u, v, w} X).X 0) :
     (X.homogeneousCochainsUniverseCast.{w}).inv.f 0 a = a :=
   eq_of_heq (X.homogeneousCochainsUniverseCast_inv_f_apply_heq.{w} 0 a)
 
-/-- In degree `1`, `homogeneousCochainsUniverseCast` acts as the identity on cochains. -/
+/-- In degree $`1`, {name}`homogeneousCochainsUniverseCast` acts as the identity on cochains. -/
 theorem homogeneousCochainsUniverseCast_hom_f_one_apply (X : TopRep.{max v w} R G)
     (a : (homogeneousCochains.{u, v, max v w} X).X 1) :
     (X.homogeneousCochainsUniverseCast.{w}).hom.f 1 a = a :=
   eq_of_heq (X.homogeneousCochainsUniverseCast_hom_f_apply_heq.{w} 1 a)
 
-/-- In degree `1`, the inverse of `homogeneousCochainsUniverseCast` acts as the identity on
+/-- In degree $`1`, the inverse of {name}`homogeneousCochainsUniverseCast` acts as the identity on
 cochains. -/
 theorem homogeneousCochainsUniverseCast_inv_f_one_apply (X : TopRep.{max v w} R G)
     (a : (homogeneousCochains.{u, v, w} X).X 1) :
     (X.homogeneousCochainsUniverseCast.{w}).inv.f 1 a = a :=
   eq_of_heq (X.homogeneousCochainsUniverseCast_inv_f_apply_heq.{w} 1 a)
 
-/-- In degree `2`, `homogeneousCochainsUniverseCast` acts as the identity on cochains. -/
+/-- In degree $`2`, {name}`homogeneousCochainsUniverseCast` acts as the identity on cochains. -/
 theorem homogeneousCochainsUniverseCast_hom_f_two_apply (X : TopRep.{max v w} R G)
     (a : (homogeneousCochains.{u, v, max v w} X).X 2) :
     (X.homogeneousCochainsUniverseCast.{w}).hom.f 2 a = a :=
   eq_of_heq (X.homogeneousCochainsUniverseCast_hom_f_apply_heq.{w} 2 a)
 
-/-- In degree `2`, the inverse of `homogeneousCochainsUniverseCast` acts as the identity on
+/-- In degree $`2`, the inverse of {name}`homogeneousCochainsUniverseCast` acts as the identity on
 cochains. -/
 theorem homogeneousCochainsUniverseCast_inv_f_two_apply (X : TopRep.{max v w} R G)
     (a : (homogeneousCochains.{u, v, w} X).X 2) :
@@ -263,85 +286,86 @@ variable {R : Type u} [Ring R] [TopologicalSpace R]
 
 /-! ### Independence and transport of cocycles and continuous cohomology -/
 
-/-- Continuous cocycles `ContinuousCohomology.cocycles X n` are independent of the extra universe
-parameter `w`. -/
+/-- Continuous cocycles {lean}`ContinuousCohomology.cocycles X n` are independent of the extra
+universe parameter $`w`. -/
 theorem cocycles_max_universe_eq (X : TopRep.{max v w} R G) (n : ℕ) :
     cocycles.{u, v, max v w} X n = cocycles.{u, v, w} X n :=
   congrArg (HomologicalComplex.cycles · n) (X.homogeneousCochains_max_universe_eq.{w})
 
-/-- For `X : TopRep.{v} R G`, `ContinuousCohomology.cocycles X n` at extra universe `v` equals that
-at extra universe `0`. -/
+/-- For {lean}`X : TopRep.{v} R G`, {lean}`ContinuousCohomology.cocycles X n` at extra universe $`v`
+equals that at extra universe $`0`. -/
 theorem cocycles_universe_eq (X : TopRep.{v} R G) (n : ℕ) :
     cocycles.{u, v, v} X n = cocycles.{u, v, 0} X n :=
   cocycles_max_universe_eq.{0} X n
 
-/-- Continuous cohomology `continuousCohomology n X` is independent of the extra universe parameter
-`w`. -/
+/-- Continuous cohomology {lean}`continuousCohomology n X` is independent of the extra universe
+parameter $`w`. -/
 theorem continuousCohomology_max_universe_eq (X : TopRep.{max v w} R G) (n : ℕ) :
     continuousCohomology.{u, v, max v w} n X = continuousCohomology.{u, v, w} n X :=
   congrArg (HomologicalComplex.homology · n) (X.homogeneousCochains_max_universe_eq.{w})
 
-/-- For `X : TopRep.{v} R G`, `continuousCohomology n X` at extra universe `v` equals that at extra
-universe `0`. -/
+/-- For {lean}`X : TopRep.{v} R G`, {lean}`continuousCohomology n X` at extra universe $`v` equals
+that at extra universe $`0`. -/
 theorem continuousCohomology_universe_eq (X : TopRep.{v} R G) (n : ℕ) :
     continuousCohomology.{u, v, v} n X = continuousCohomology.{u, v, 0} n X :=
   continuousCohomology_max_universe_eq.{0} X n
 
-/-- The canonical isomorphism of continuous `n`-cocycles comparing extra universe parameters
-`max v w` and `w`, induced by `TopRep.homogeneousCochainsUniverseCast`. -/
+/-- The canonical isomorphism of continuous {lean}`n`-cocycles comparing extra universe parameters
+$`\max(v, w)` and $`w`, induced by {name}`TopRep.homogeneousCochainsUniverseCast`. -/
 noncomputable def cocyclesUniverseCast (X : TopRep.{max v w} R G) (n : ℕ) :
     cocycles.{u, v, max v w} X n ≅ cocycles.{u, v, w} X n :=
   (HomologicalComplex.cyclesFunctor (TopModuleCat R) (ComplexShape.up ℕ) n).mapIso
     (X.homogeneousCochainsUniverseCast.{w})
 
-/-- `cocyclesUniverseCast` agrees with `eqToIso` of `cocycles_max_universe_eq`. -/
+/-- {name}`cocyclesUniverseCast` agrees with {name}`eqToIso` of {name}`cocycles_max_universe_eq`. -/
 theorem cocyclesUniverseCast_eq_eqToIso (X : TopRep.{max v w} R G) (n : ℕ) :
     cocyclesUniverseCast.{w} X n = eqToIso (cocycles_max_universe_eq.{w} X n) := by
   rw [cocyclesUniverseCast, homogeneousCochainsUniverseCast_eq_eqToIso, eqToIso_map]
 
-/-- At `max v w`, `cocyclesUniverseCast` is the identity isomorphism. -/
+/-- At $`\max(v, w)`, {name}`cocyclesUniverseCast` is the identity isomorphism. -/
 theorem cocyclesUniverseCast_max_self (X : TopRep.{max v w} R G) (n : ℕ) :
     cocyclesUniverseCast.{max v w} X n = Iso.refl _ := by
   simp [cocyclesUniverseCast_eq_eqToIso]
 
-/-- At `w = v`, `cocyclesUniverseCast` is the identity isomorphism. -/
+/-- At $`w = v`, {name}`cocyclesUniverseCast` is the identity isomorphism. -/
 @[simp]
 theorem cocyclesUniverseCast_self (X : TopRep.{v} R G) (n : ℕ) :
     cocyclesUniverseCast.{v} X n = Iso.refl _ :=
   cocyclesUniverseCast_max_self.{0} X n
 
-/-- **Transport of continuous cohomology across the extra universe parameter**: the canonical
-isomorphism `continuousCohomology.{u, v, max v w} n X ≅ continuousCohomology.{u, v, w} n X` in
-`TopModuleCat R` induced on homology by `TopRep.homogeneousCochainsUniverseCast`. -/
+/-- *Transport of continuous cohomology across the extra universe parameter*: the canonical
+isomorphism {lean}`continuousCohomology.{u, v, max v w} n X ≅ continuousCohomology.{u, v, w} n X` in
+{lean}`TopModuleCat R` induced on homology by {name}`TopRep.homogeneousCochainsUniverseCast`. -/
 noncomputable def universeCast (X : TopRep.{max v w} R G) (n : ℕ) :
     continuousCohomology.{u, v, max v w} n X ≅ continuousCohomology.{u, v, w} n X :=
   (HomologicalComplex.homologyFunctor (TopModuleCat R) (ComplexShape.up ℕ) n).mapIso
     (X.homogeneousCochainsUniverseCast.{w})
 
-/-- `universeCast` agrees with `eqToIso` of `continuousCohomology_max_universe_eq`. -/
+/-- {name}`universeCast` agrees with {name}`eqToIso` of
+{name}`continuousCohomology_max_universe_eq`. -/
 theorem universeCast_eq_eqToIso (X : TopRep.{max v w} R G) (n : ℕ) :
     universeCast.{w} X n = eqToIso (continuousCohomology_max_universe_eq.{w} X n) := by
   rw [universeCast, homogeneousCochainsUniverseCast_eq_eqToIso, eqToIso_map]
 
-/-- At `max v w`, `universeCast` is the identity isomorphism. -/
+/-- At $`\max(v, w)`, {name}`universeCast` is the identity isomorphism. -/
 theorem universeCast_max_self (X : TopRep.{max v w} R G) (n : ℕ) :
     universeCast.{max v w} X n = Iso.refl _ := by
   simp [universeCast_eq_eqToIso]
 
-/-- At `w = v`, `universeCast` is the identity isomorphism. -/
+/-- At $`w = v`, {name}`universeCast` is the identity isomorphism. -/
 @[simp]
 theorem universeCast_self (X : TopRep.{v} R G) (n : ℕ) :
     universeCast.{v} X n = Iso.refl _ :=
   universeCast_max_self.{0} X n
 
-/-- `universeCast` preserves classes up to heterogeneous equality. -/
+/-- {name}`universeCast` preserves classes up to heterogeneous equality. -/
 theorem universeCast_hom_apply_heq (X : TopRep.{max v w} R G) (n : ℕ)
     (x : continuousCohomology.{u, v, max v w} n X) :
     (universeCast.{w} X n).hom x ≍ x := by
   rw [universeCast_eq_eqToIso, eqToIso.hom]
   apply TauCeti.eqToHom_apply_heq
 
-/-- The inverse of `universeCast` preserves classes up to heterogeneous equality. -/
+/-- The inverse of {name}`universeCast` preserves classes up to heterogeneous equality. -/
 theorem universeCast_inv_apply_heq (X : TopRep.{max v w} R G) (n : ℕ)
     (x : continuousCohomology.{u, v, w} n X) :
     (universeCast.{w} X n).inv x ≍ x := by
@@ -350,22 +374,23 @@ theorem universeCast_inv_apply_heq (X : TopRep.{max v w} R G) (n : ℕ)
 
 /-! ### Compatibility with cocycles and homogeneous cocycle classes -/
 
-/-- `universeCast` commutes with the cohomology class projection `ContinuousCohomology.π`. -/
+/-- {name}`universeCast` commutes with the cohomology class projection
+{name}`ContinuousCohomology.π`. -/
 @[reassoc]
 theorem π_comp_universeCast_hom (X : TopRep.{max v w} R G) (n : ℕ) :
     π.{u, v, max v w} X n ≫ (universeCast.{w} X n).hom =
       (cocyclesUniverseCast.{w} X n).hom ≫ π.{u, v, w} X n :=
   HomologicalComplex.homologyπ_naturality (X.homogeneousCochainsUniverseCast.{w}).hom n
 
-/-- The inverse of `universeCast` commutes with `ContinuousCohomology.π`. -/
+/-- The inverse of {name}`universeCast` commutes with {name}`ContinuousCohomology.π`. -/
 @[reassoc]
 theorem π_comp_universeCast_inv (X : TopRep.{max v w} R G) (n : ℕ) :
     π.{u, v, w} X n ≫ (universeCast.{w} X n).inv =
       (cocyclesUniverseCast.{w} X n).inv ≫ π.{u, v, max v w} X n :=
   HomologicalComplex.homologyπ_naturality (X.homogeneousCochainsUniverseCast.{w}).inv n
 
-/-- `universeCast` sends the class of a cocycle to the class of its image under
-`cocyclesUniverseCast`. -/
+/-- {name}`universeCast` sends the class of a cocycle to the class of its image under
+{name}`cocyclesUniverseCast`. -/
 @[simp]
 theorem universeCast_hom_π (X : TopRep.{max v w} R G) (n : ℕ)
     (z : cocycles.{u, v, max v w} X n) :
@@ -373,8 +398,8 @@ theorem universeCast_hom_π (X : TopRep.{max v w} R G) (n : ℕ)
       π.{u, v, w} X n ((cocyclesUniverseCast.{w} X n).hom z) :=
   ConcreteCategory.congr_hom (π_comp_universeCast_hom.{w} X n) z
 
-/-- The inverse of `universeCast` sends the class of a cocycle to the class of its image under the
-inverse of `cocyclesUniverseCast`. -/
+/-- The inverse of {name}`universeCast` sends the class of a cocycle to the class of its image under
+the inverse of {name}`cocyclesUniverseCast`. -/
 @[simp]
 theorem universeCast_inv_π (X : TopRep.{max v w} R G) (n : ℕ)
     (z : cocycles.{u, v, w} X n) :
@@ -385,8 +410,8 @@ theorem universeCast_inv_π (X : TopRep.{max v w} R G) (n : ℕ)
 -- Not `@[simp]`: `simp` rewrites the implicit carrier `(homogeneousCochains X).X n` through
 -- `CategoryTheory.Functor.mapHomologicalComplex_obj_X`, so these statements are for `rw`.
 
-/-- The underlying homogeneous cochain of a cocycle transported by `cocyclesUniverseCast` is its
-image under `homogeneousCochainsUniverseCast`. -/
+/-- The underlying homogeneous cochain of a cocycle transported by {name}`cocyclesUniverseCast` is
+its image under {name}`homogeneousCochainsUniverseCast`. -/
 theorem iCycles_cocyclesUniverseCast_hom_apply (X : TopRep.{max v w} R G) (n : ℕ)
     (z : cocycles.{u, v, max v w} X n) :
     (homogeneousCochains.{u, v, w} X).iCycles n ((cocyclesUniverseCast.{w} X n).hom z) =
@@ -399,7 +424,8 @@ theorem iCycles_cocyclesUniverseCast_hom_apply (X : TopRep.{max v w} R G) (n : �
   exact h
 
 /-- The underlying homogeneous cochain of a cocycle transported by the inverse of
-`cocyclesUniverseCast` is its image under the inverse of `homogeneousCochainsUniverseCast`. -/
+{name}`cocyclesUniverseCast` is its image under the inverse of
+{name}`homogeneousCochainsUniverseCast`. -/
 theorem iCycles_cocyclesUniverseCast_inv_apply (X : TopRep.{max v w} R G) (n : ℕ)
     (z : cocycles.{u, v, w} X n) :
     (homogeneousCochains.{u, v, max v w} X).iCycles n ((cocyclesUniverseCast.{w} X n).inv z) =
@@ -411,8 +437,8 @@ theorem iCycles_cocyclesUniverseCast_inv_apply (X : TopRep.{max v w} R G) (n : �
   simp only [ConcreteCategory.comp_apply] at h
   exact h
 
-/-- `universeCast` sends the class of a homogeneous cocycle `a` to the class of any heterogeneously
-equal homogeneous cocycle `a'`. -/
+/-- {name}`universeCast` sends the class of a homogeneous cocycle {lean}`a` to the class of any
+heterogeneously equal homogeneous cocycle {lean}`a'`. -/
 theorem universeCast_hom_cochainClass (X : TopRep.{max v w} R G) (n : ℕ)
     (a : (homogeneousCochains.{u, v, max v w} X).X n)
     (ha : ((homogeneousCochains.{u, v, max v w} X).d n (n + 1)).hom a = 0)
@@ -428,8 +454,8 @@ theorem universeCast_hom_cochainClass (X : TopRep.{max v w} R G) (n : ℕ)
   exact HomologicalComplex.homologyMap_homologyπ_cyclesMkOfEq
     (X.homogeneousCochainsUniverseCast.{w}).hom a (n + 1) (CochainComplex.next ℕ n) ha
 
-/-- The inverse of `universeCast` sends the class of a homogeneous cocycle `a'` to the class of any
-heterogeneously equal homogeneous cocycle `a`. -/
+/-- The inverse of {name}`universeCast` sends the class of a homogeneous cocycle {lean}`a'` to the
+class of any heterogeneously equal homogeneous cocycle {lean}`a`. -/
 theorem universeCast_inv_cochainClass (X : TopRep.{max v w} R G) (n : ℕ)
     (a' : (homogeneousCochains.{u, v, w} X).X n)
     (ha' : ((homogeneousCochains.{u, v, w} X).d n (n + 1)).hom a' = 0)
@@ -440,7 +466,7 @@ theorem universeCast_inv_cochainClass (X : TopRep.{max v w} R G) (n : ℕ)
       TopRep.cochainClass.{u, v, max v w} X n a ha := by
   rw [← universeCast_hom_cochainClass.{w} X n a ha a' ha' haa'.symm, Iso.hom_inv_id_apply]
 
-/-- In degree `0`, `universeCast` preserves the class of any homogeneous cocycle. -/
+/-- In degree $`0`, {name}`universeCast` preserves the class of any homogeneous cocycle. -/
 @[simp]
 theorem universeCast_hom_cochainClass_zero (X : TopRep.{max v w} R G)
     (a : (homogeneousCochains.{u, v, w} X).X 0)
@@ -449,7 +475,8 @@ theorem universeCast_hom_cochainClass_zero (X : TopRep.{max v w} R G)
       TopRep.cochainClass.{u, v, w} X 0 a ha :=
   universeCast_hom_cochainClass.{w} X 0 a ha a ha HEq.rfl
 
-/-- In degree `0`, the inverse of `universeCast` preserves the class of any homogeneous cocycle. -/
+/-- In degree $`0`, the inverse of {name}`universeCast` preserves the class of any homogeneous
+cocycle. -/
 @[simp]
 theorem universeCast_inv_cochainClass_zero (X : TopRep.{max v w} R G)
     (a : (homogeneousCochains.{u, v, w} X).X 0)
@@ -458,7 +485,7 @@ theorem universeCast_inv_cochainClass_zero (X : TopRep.{max v w} R G)
       TopRep.cochainClass.{u, v, max v w} X 0 a ha :=
   universeCast_inv_cochainClass.{w} X 0 a ha a ha HEq.rfl
 
-/-- In degree `1`, `universeCast` preserves the class of any homogeneous cocycle. -/
+/-- In degree $`1`, {name}`universeCast` preserves the class of any homogeneous cocycle. -/
 @[simp]
 theorem universeCast_hom_cochainClass_one (X : TopRep.{max v w} R G)
     (a : (homogeneousCochains.{u, v, w} X).X 1)
@@ -467,7 +494,8 @@ theorem universeCast_hom_cochainClass_one (X : TopRep.{max v w} R G)
       TopRep.cochainClass.{u, v, w} X 1 a ha :=
   universeCast_hom_cochainClass.{w} X 1 a ha a ha HEq.rfl
 
-/-- In degree `1`, the inverse of `universeCast` preserves the class of any homogeneous cocycle. -/
+/-- In degree $`1`, the inverse of {name}`universeCast` preserves the class of any homogeneous
+cocycle. -/
 @[simp]
 theorem universeCast_inv_cochainClass_one (X : TopRep.{max v w} R G)
     (a : (homogeneousCochains.{u, v, w} X).X 1)
@@ -476,7 +504,7 @@ theorem universeCast_inv_cochainClass_one (X : TopRep.{max v w} R G)
       TopRep.cochainClass.{u, v, max v w} X 1 a ha :=
   universeCast_inv_cochainClass.{w} X 1 a ha a ha HEq.rfl
 
-/-- In degree `2`, `universeCast` preserves the class of any homogeneous cocycle. -/
+/-- In degree $`2`, {name}`universeCast` preserves the class of any homogeneous cocycle. -/
 @[simp]
 theorem universeCast_hom_cochainClass_two (X : TopRep.{max v w} R G)
     (a : (homogeneousCochains.{u, v, w} X).X 2)
@@ -485,7 +513,8 @@ theorem universeCast_hom_cochainClass_two (X : TopRep.{max v w} R G)
       TopRep.cochainClass.{u, v, w} X 2 a ha :=
   universeCast_hom_cochainClass.{w} X 2 a ha a ha HEq.rfl
 
-/-- In degree `2`, the inverse of `universeCast` preserves the class of any homogeneous cocycle. -/
+/-- In degree $`2`, the inverse of {name}`universeCast` preserves the class of any homogeneous
+cocycle. -/
 @[simp]
 theorem universeCast_inv_cochainClass_two (X : TopRep.{max v w} R G)
     (a : (homogeneousCochains.{u, v, w} X).X 2)
@@ -496,7 +525,8 @@ theorem universeCast_inv_cochainClass_two (X : TopRep.{max v w} R G)
 
 /-! ### Compatibility with degree zero -/
 
-/-- In degree `0`, `universeCast` commutes with Mathlib's `ContinuousCohomology.zeroIso`. -/
+/-- In degree $`0`, {name}`universeCast` commutes with Mathlib's
+{name}`ContinuousCohomology.zeroIso`. -/
 @[reassoc (attr := simp)]
 theorem universeCast_hom_comp_zeroIso_hom (X : TopRep.{max v w} R G) :
     (universeCast.{w} X 0).hom ≫ (zeroIso.{u, v, w} X).hom =
@@ -507,14 +537,16 @@ theorem universeCast_hom_comp_zeroIso_hom (X : TopRep.{max v w} R G) :
   rw [coe_zeroIso_hom_π, coe_zeroIso_hom_π, iCycles_cocyclesUniverseCast_hom_apply,
     homogeneousCochainsUniverseCast_hom_f_zero_apply]
 
-/-- In degree `0`, the inverse of `universeCast` commutes with `ContinuousCohomology.zeroIso`. -/
+/-- In degree $`0`, the inverse of {name}`universeCast` commutes with
+{name}`ContinuousCohomology.zeroIso`. -/
 @[reassoc (attr := simp)]
 theorem universeCast_inv_comp_zeroIso_hom (X : TopRep.{max v w} R G) :
     (universeCast.{w} X 0).inv ≫ (zeroIso.{u, v, max v w} X).hom =
       (zeroIso.{u, v, w} X).hom := by
   rw [Iso.inv_comp_eq, universeCast_hom_comp_zeroIso_hom]
 
-/-- The inverse of `zeroIso` followed by `universeCast` is the inverse of `zeroIso`. -/
+/-- The inverse of {name}`zeroIso` followed by {name}`universeCast` is the inverse of
+{name}`zeroIso`. -/
 @[reassoc (attr := simp)]
 theorem zeroIso_inv_comp_universeCast_hom (X : TopRep.{max v w} R G) :
     (zeroIso.{u, v, max v w} X).inv ≫ (universeCast.{w} X 0).hom =
@@ -522,15 +554,15 @@ theorem zeroIso_inv_comp_universeCast_hom (X : TopRep.{max v w} R G) :
   rw [Iso.inv_comp_eq, ← universeCast_hom_comp_zeroIso_hom, Category.assoc, Iso.hom_inv_id,
     Category.comp_id]
 
-/-- The inverse of `zeroIso` followed by the inverse of `universeCast` is the inverse of
-`zeroIso`. -/
+/-- The inverse of {name}`zeroIso` followed by the inverse of {name}`universeCast` is the inverse of
+{name}`zeroIso`. -/
 @[reassoc (attr := simp)]
 theorem zeroIso_inv_comp_universeCast_inv (X : TopRep.{max v w} R G) :
     (zeroIso.{u, v, w} X).inv ≫ (universeCast.{w} X 0).inv =
       (zeroIso.{u, v, max v w} X).inv := by
   rw [Iso.comp_inv_eq, zeroIso_inv_comp_universeCast_hom]
 
-/-- `universeCast` preserves the degree-zero class of every invariant vector. -/
+/-- {name}`universeCast` preserves the degree-zero class of every invariant vector. -/
 @[simp]
 theorem universeCast_hom_degreeZeroClass (X : TopRep.{max v w} R G) (x : X.V)
     (hx : ∀ g : G, X.ρ g x = x) :
@@ -546,7 +578,8 @@ theorem universeCast_hom_degreeZeroClass (X : TopRep.{max v w} R G) (x : X.V)
   simp only [ConcreteCategory.comp_apply] at h
   rw [h, coe_zeroIso_hom_degreeZeroClass, coe_zeroIso_hom_degreeZeroClass]
 
-/-- The inverse of `universeCast` preserves the degree-zero class of every invariant vector. -/
+/-- The inverse of {name}`universeCast` preserves the degree-zero class of every invariant vector.
+-/
 @[simp]
 theorem universeCast_inv_degreeZeroClass (X : TopRep.{max v w} R G) (x : X.V)
     (hx : ∀ g : G, X.ρ g x = x) :
@@ -556,8 +589,8 @@ theorem universeCast_inv_degreeZeroClass (X : TopRep.{max v w} R G) (x : X.V)
 
 /-! ### Compatibility with functoriality -/
 
-/-- Every degree of `TauCeti.ContinuousCohomology.resolutionResMap` is heterogeneously independent
-of the extra universe parameter `w`. -/
+/-- Every degree of {name}`TauCeti.ContinuousCohomology.resolutionResMap` is heterogeneously
+independent of the extra universe parameter $`w`. -/
 theorem resolutionMap_max_universe_heq (φ : H →ₜ* G)
     {X : TopRep.{max v w} R G} {Y : TopRep.{max v w} R H}
     (f : TopRep.res (φ : H →* G) X ⟶ Y) (n : ℕ) :
@@ -573,17 +606,17 @@ theorem resolutionMap_max_universe_heq (φ : H →ₜ* G)
       (Sigma.ext (Prod.ext (X.resolutionX_max_universe_eq.{w} n)
         (Y.resolutionX_max_universe_eq.{w} n)) ih : ⟨(_, _), _⟩ = ⟨(_, _), _⟩)
 
-/-- For `X : TopRep.{v} R G` and `Y : TopRep.{v} R H`,
-`TauCeti.ContinuousCohomology.resolutionResMap` at extra universe `v` is heterogeneously equal to
-that at extra universe `0`. -/
+/-- For {lean}`X : TopRep.{v} R G` and {lean}`Y : TopRep.{v} R H`,
+{name}`TauCeti.ContinuousCohomology.resolutionResMap` at extra universe $`v` is heterogeneously
+equal to that at extra universe $`0`. -/
 theorem resolutionMap_universe_heq (φ : H →ₜ* G)
     {X : TopRep.{v} R G} {Y : TopRep.{v} R H}
     (f : TopRep.res (φ : H →* G) X ⟶ Y) (n : ℕ) :
     resolutionResMap.{u, v, v} φ f n ≍ resolutionResMap.{u, v, 0} φ f n :=
   resolutionMap_max_universe_heq.{0} φ f n
 
-/-- The compatible-pair chain map `ContinuousCohomology.cochainsResMap` is heterogeneously
-independent of the extra universe parameter `w`. -/
+/-- The compatible-pair chain map {name}`ContinuousCohomology.cochainsResMap` is heterogeneously
+independent of the extra universe parameter $`w`. -/
 theorem cochainsMap_max_universe_heq (φ : H →ₜ* G)
     {X : TopRep.{max v w} R G} {Y : TopRep.{max v w} R H}
     (f : TopRep.res (φ : H →* G) X ⟶ Y) :
@@ -598,8 +631,9 @@ theorem cochainsMap_max_universe_heq (φ : H →ₜ* G)
       Y.resolutionX_max_universe_eq.{w} (n + 1),
       resolutionMap_max_universe_heq.{w} φ f (n + 1)]
 
-/-- For `X : TopRep.{v} R G` and `Y : TopRep.{v} R H`, `ContinuousCohomology.cochainsResMap` at
-extra universe `v` is heterogeneously equal to that at extra universe `0`. -/
+/-- For {lean}`X : TopRep.{v} R G` and {lean}`Y : TopRep.{v} R H`,
+{name}`ContinuousCohomology.cochainsResMap` at extra universe $`v` is heterogeneously equal to that
+at extra universe $`0`. -/
 theorem cochainsMap_universe_heq (φ : H →ₜ* G)
     {X : TopRep.{v} R G} {Y : TopRep.{v} R H}
     (f : TopRep.res (φ : H →* G) X ⟶ Y) :
@@ -607,7 +641,8 @@ theorem cochainsMap_universe_heq (φ : H →ₜ* G)
       _root_.ContinuousCohomology.cochainsResMap.{u, v, 0} φ f :=
   cochainsMap_max_universe_heq.{0} φ f
 
-/-- `homogeneousCochainsUniverseCast` commutes with compatible-pair maps on homogeneous cochains. -/
+/-- {name}`homogeneousCochainsUniverseCast` commutes with compatible-pair maps on homogeneous
+cochains. -/
 @[reassoc]
 theorem cochainsMap_comp_homogeneousCochainsUniverseCast_hom (φ : H →ₜ* G)
     {X : TopRep.{max v w} R G} {Y : TopRep.{max v w} R H}
@@ -620,7 +655,7 @@ theorem cochainsMap_comp_homogeneousCochainsUniverseCast_hom (φ : H →ₜ* G)
     eqToIso.hom, eqToIso.hom, comp_eqToHom_iff, Category.assoc]
   exact (conj_eqToHom_iff_heq' _ _ _ _).2 (cochainsMap_max_universe_heq.{w} φ f)
 
-/-- The inverse of `homogeneousCochainsUniverseCast` commutes with compatible-pair maps on
+/-- The inverse of {name}`homogeneousCochainsUniverseCast` commutes with compatible-pair maps on
 homogeneous cochains. -/
 @[reassoc]
 theorem cochainsMap_comp_homogeneousCochainsUniverseCast_inv (φ : H →ₜ* G)
@@ -633,7 +668,7 @@ theorem cochainsMap_comp_homogeneousCochainsUniverseCast_inv (φ : H →ₜ* G)
   rw [Iso.comp_inv_eq, Category.assoc, Iso.eq_inv_comp,
     cochainsMap_comp_homogeneousCochainsUniverseCast_hom]
 
-/-- `cocyclesUniverseCast` commutes with compatible-pair maps on cocycles. -/
+/-- {name}`cocyclesUniverseCast` commutes with compatible-pair maps on cocycles. -/
 @[reassoc]
 theorem cocyclesMap_comp_cocyclesUniverseCast_hom (φ : H →ₜ* G)
     {X : TopRep.{max v w} R G} {Y : TopRep.{max v w} R H}
@@ -644,7 +679,7 @@ theorem cocyclesMap_comp_cocyclesUniverseCast_hom (φ : H →ₜ* G)
     HomologicalComplex.cyclesFunctor_map, ← HomologicalComplex.cyclesMap_comp,
     cochainsMap_comp_homogeneousCochainsUniverseCast_hom]
 
-/-- The inverse of `cocyclesUniverseCast` commutes with compatible-pair maps on cocycles. -/
+/-- The inverse of {name}`cocyclesUniverseCast` commutes with compatible-pair maps on cocycles. -/
 @[reassoc]
 theorem cocyclesMap_comp_cocyclesUniverseCast_inv (φ : H →ₜ* G)
     {X : TopRep.{max v w} R G} {Y : TopRep.{max v w} R H}
@@ -653,7 +688,7 @@ theorem cocyclesMap_comp_cocyclesUniverseCast_inv (φ : H →ₜ* G)
       (cocyclesUniverseCast.{w} X n).inv ≫ cocyclesResMap.{u, v, max v w} φ f n := by
   rw [Iso.comp_inv_eq, Category.assoc, Iso.eq_inv_comp, cocyclesMap_comp_cocyclesUniverseCast_hom]
 
-/-- **Compatible-pair functoriality commutes with `universeCast`.** -/
+/-- *Compatible-pair functoriality commutes with {name}`universeCast`.* -/
 @[reassoc]
 theorem map_comp_universeCast_hom (φ : H →ₜ* G)
     {X : TopRep.{max v w} R G} {Y : TopRep.{max v w} R H}
@@ -664,7 +699,7 @@ theorem map_comp_universeCast_hom (φ : H →ₜ* G)
     HomologicalComplex.homologyFunctor_map, ← HomologicalComplex.homologyMap_comp,
     cochainsMap_comp_homogeneousCochainsUniverseCast_hom]
 
-/-- Compatible-pair functoriality commutes with the inverse of `universeCast`. -/
+/-- Compatible-pair functoriality commutes with the inverse of {name}`universeCast`. -/
 @[reassoc]
 theorem map_comp_universeCast_inv (φ : H →ₜ* G)
     {X : TopRep.{max v w} R G} {Y : TopRep.{max v w} R H}
@@ -673,7 +708,7 @@ theorem map_comp_universeCast_inv (φ : H →ₜ* G)
       (universeCast.{w} X n).inv ≫ _root_.ContinuousCohomology.resMap.{u, v, max v w} φ f n := by
   rw [Iso.comp_inv_eq, Category.assoc, Iso.eq_inv_comp, map_comp_universeCast_hom]
 
-/-- Coefficient maps commute with `universeCast`. -/
+/-- Coefficient maps commute with {name}`universeCast`. -/
 @[reassoc]
 theorem coeffMap_comp_universeCast_hom {X Y : TopRep.{max v w} R G} (f : X ⟶ Y) (n : ℕ) :
     coeffMap.{u, v, max v w} f n ≫ (universeCast.{w} Y n).hom =
@@ -681,14 +716,14 @@ theorem coeffMap_comp_universeCast_hom {X Y : TopRep.{max v w} R G} (f : X ⟶ Y
   rw [coeffMap_def, coeffMap_def]
   exact map_comp_universeCast_hom.{w} (ContinuousMonoidHom.id G) f n
 
-/-- Coefficient maps commute with the inverse of `universeCast`. -/
+/-- Coefficient maps commute with the inverse of {name}`universeCast`. -/
 @[reassoc]
 theorem coeffMap_comp_universeCast_inv {X Y : TopRep.{max v w} R G} (f : X ⟶ Y) (n : ℕ) :
     coeffMap.{u, v, w} f n ≫ (universeCast.{w} Y n).inv =
       (universeCast.{w} X n).inv ≫ coeffMap.{u, v, max v w} f n := by
   rw [Iso.comp_inv_eq, Category.assoc, Iso.eq_inv_comp, coeffMap_comp_universeCast_hom]
 
-/-- Restriction commutes with `universeCast`. -/
+/-- Restriction commutes with {name}`universeCast`. -/
 @[reassoc]
 theorem res_comp_universeCast_hom (S : Subgroup G) (X : TopRep.{max v w} R G) (n : ℕ) :
     res.{u, v, max v w} S X n ≫ (universeCast.{w} (TopRep.res (S.subtype : S →* G) X) n).hom =
@@ -697,14 +732,14 @@ theorem res_comp_universeCast_hom (S : Subgroup G) (X : TopRep.{max v w} R G) (n
   exact map_comp_universeCast_hom.{w} (ContinuousMonoidHom.subgroupSubtype S)
     (𝟙 (TopRep.res (S.subtype : S →* G) X)) n
 
-/-- Restriction commutes with the inverse of `universeCast`. -/
+/-- Restriction commutes with the inverse of {name}`universeCast`. -/
 @[reassoc]
 theorem res_comp_universeCast_inv (S : Subgroup G) (X : TopRep.{max v w} R G) (n : ℕ) :
     res.{u, v, w} S X n ≫ (universeCast.{w} (TopRep.res (S.subtype : S →* G) X) n).inv =
       (universeCast.{w} X n).inv ≫ res.{u, v, max v w} S X n := by
   rw [Iso.comp_inv_eq, Category.assoc, Iso.eq_inv_comp, res_comp_universeCast_hom]
 
-/-- Inflation commutes with `universeCast`. -/
+/-- Inflation commutes with {name}`universeCast`. -/
 @[reassoc]
 theorem infl_comp_universeCast_hom (N : Subgroup G) [N.Normal] (X : TopRep.{max v w} R G) (n : ℕ) :
     infl.{u, v, max v w} N X n ≫ (universeCast.{w} X n).hom =
@@ -712,7 +747,7 @@ theorem infl_comp_universeCast_hom (N : Subgroup G) [N.Normal] (X : TopRep.{max 
   rw [infl_def, infl_def]
   exact map_comp_universeCast_hom.{w} (Subgroup.quotientMkContinuousMonoidHom N) _ n
 
-/-- Inflation commutes with the inverse of `universeCast`. -/
+/-- Inflation commutes with the inverse of {name}`universeCast`. -/
 @[reassoc]
 theorem infl_comp_universeCast_inv (N : Subgroup G) [N.Normal] (X : TopRep.{max v w} R G) (n : ℕ) :
     infl.{u, v, w} N X n ≫ (universeCast.{w} X n).inv =
@@ -720,51 +755,53 @@ theorem infl_comp_universeCast_inv (N : Subgroup G) [N.Normal] (X : TopRep.{max 
   rw [Iso.comp_inv_eq, Category.assoc, Iso.eq_inv_comp, infl_comp_universeCast_hom]
 
 variable (R G) in
-/-- Natural isomorphism between `continuousCohomologyFunctor` at extra universe parameters
-`max v w` and `w`. -/
+/-- Natural isomorphism between {name}`continuousCohomologyFunctor` at extra universe parameters
+$`\max(v, w)` and $`w`. -/
 noncomputable def continuousCohomologyFunctorUniverseCast (n : ℕ) :
     continuousCohomologyFunctor.{u, v, max v w} R G n ≅
       continuousCohomologyFunctor.{u, v, w} R G n :=
   NatIso.ofComponents (fun X ↦ universeCast.{w} X n)
     (fun f ↦ coeffMap_comp_universeCast_hom.{w} f n)
 
-/-- The forward components of `continuousCohomologyFunctorUniverseCast` are
-`(universeCast X n).hom`. -/
+/-- The forward components of {name}`continuousCohomologyFunctorUniverseCast` are
+{lean}`(universeCast X n).hom`. -/
 @[simp]
 theorem continuousCohomologyFunctorUniverseCast_hom_app (X : TopRep.{max v w} R G) (n : ℕ) :
     (continuousCohomologyFunctorUniverseCast.{w} R G n).hom.app X = (universeCast.{w} X n).hom :=
   (rfl)
 
-/-- The inverse components of `continuousCohomologyFunctorUniverseCast` are
-`(universeCast X n).inv`. -/
+/-- The inverse components of {name}`continuousCohomologyFunctorUniverseCast` are
+{lean}`(universeCast X n).inv`. -/
 @[simp]
 theorem continuousCohomologyFunctorUniverseCast_inv_app (X : TopRep.{max v w} R G) (n : ℕ) :
     (continuousCohomologyFunctorUniverseCast.{w} R G n).inv.app X = (universeCast.{w} X n).inv :=
   (rfl)
 
-/-- Triviality of `continuousCohomology n X` is independent of the extra universe parameter `w`. -/
+/-- Triviality of {lean}`continuousCohomology n X` is independent of the extra universe parameter
+$`w`. -/
 theorem subsingleton_continuousCohomology_max_universe_iff (X : TopRep.{max v w} R G) (n : ℕ) :
     Subsingleton (continuousCohomology.{u, v, max v w} n X) ↔
       Subsingleton (continuousCohomology.{u, v, w} n X) :=
   (universeCast.{w} X n).toContinuousLinearEquiv.toEquiv.subsingleton_congr
 
-/-- For `X : TopRep.{v} R G`, triviality of `continuousCohomology n X` at extra universe `v` is
-equivalent to triviality at extra universe `0`. -/
+/-- For {lean}`X : TopRep.{v} R G`, triviality of {lean}`continuousCohomology n X` at extra universe
+$`v` is equivalent to triviality at extra universe $`0`. -/
 theorem subsingleton_continuousCohomology_universe_iff (X : TopRep.{v} R G) (n : ℕ) :
     Subsingleton (continuousCohomology.{u, v, v} n X) ↔
       Subsingleton (continuousCohomology.{u, v, 0} n X) :=
   subsingleton_continuousCohomology_max_universe_iff.{0} X n
 
-/-- Vanishing of the `p`-primary component of `continuousCohomology n X` is independent of the
-extra universe parameter `w`. -/
+/-- Vanishing of the {lean}`p`-primary component of {lean}`continuousCohomology n X` is independent
+of the extra universe parameter $`w`. -/
 theorem primaryComponent_continuousCohomology_eq_bot_max_universe_iff
     (X : TopRep.{max v w} R G) (p n : ℕ) :
     AddCommGroup.primaryComponent (continuousCohomology.{u, v, max v w} n X) p = ⊥ ↔
       AddCommGroup.primaryComponent (continuousCohomology.{u, v, w} n X) p = ⊥ := by
   rw [continuousCohomology_max_universe_eq.{w} X n]
 
-/-- For `X : TopRep.{v} R G`, vanishing of the `p`-primary component of `continuousCohomology n X`
-at extra universe `v` is equivalent to vanishing at extra universe `0`. -/
+/-- For {lean}`X : TopRep.{v} R G`, vanishing of the {lean}`p`-primary component of
+{lean}`continuousCohomology n X` at extra universe $`v` is equivalent to vanishing at extra universe
+$`0`. -/
 theorem primaryComponent_continuousCohomology_eq_bot_universe_iff
     (X : TopRep.{v} R G) (p n : ℕ) :
     AddCommGroup.primaryComponent (continuousCohomology.{u, v, v} n X) p = ⊥ ↔

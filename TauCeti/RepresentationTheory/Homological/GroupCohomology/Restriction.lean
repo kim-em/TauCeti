@@ -8,42 +8,46 @@ module
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
 public import TauCeti.Algebra.Group.Subgroup.Map
 public import TauCeti.RepresentationTheory.Rep.ChangeOfGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transitivity of restriction in group cohomology
 
-Restriction along a tower of subgroups `K ≤ H ≤ G` is transitive: restriction of `Hⁿ⁺¹(G, M)` to
-`H` and then to `K.subgroupOf H` is restriction to `K`, once `K.subgroupOf H` is identified with `K`
-by the change-of-group map along `Subgroup.subgroupOfEquivOfLe hKH`. This lets the cohomology of a
-small subgroup be computed in stages through an intermediate subgroup; it is what makes Tate
-restriction in positive degrees (`TauCeti.TateCohomology.posRes`) functorial along a tower of
-layers of a class formation.
+Restriction along a tower of subgroups $`K \le H \le G` is transitive: restriction of
+$`H^{n+1}(G, M)` to $`H` and then to `K.subgroupOf H` is restriction to $`K`, once `K.subgroupOf H`
+is identified with $`K` by the change-of-group map along `Subgroup.subgroupOfEquivOfLe hKH`. This
+lets the cohomology of a small subgroup be computed in stages through an intermediate subgroup; it
+is what makes Tate restriction in positive degrees (`TauCeti.TateCohomology.posRes`) functorial
+along a tower of layers of a class formation.
 
-The change-of-group map is unavoidable, because `Rep.res` does not compose: for `K ≤ H ≤ G` the
-composite `Rep.res (K.subgroupOf H).subtype (Rep.res H.subtype M)` and the single restriction
-`Rep.res K.subtype M` are representations of groups with different carrier types
+The change-of-group map is unavoidable, because {name}`Rep.res` does not compose: for
+$`K \le H \le G` the composite `Rep.res (K.subgroupOf H).subtype (Rep.res H.subtype M)` and the
+single restriction `Rep.res K.subtype M` are representations of groups with different carrier types
 (`↥(K.subgroupOf H)` and `↥K`), so the two cannot even be compared as representations. The
-comparison morphism between them is built from
-`Subgroup.subtype_comp_subgroupOfEquivOfLe` and `Rep.isIntertwiningMap_res_res`.
+comparison morphism between them is built from {name}`Subgroup.subtype_comp_subgroupOfEquivOfLe` and
+{name}`Rep.isIntertwiningMap_res_res`.
 
 ## Main results
 
-* `TauCeti.groupCohomology.map_subgroupOf_trans`: restriction along a tower of subgroups is
-  transitive, in every degree `n` for `n : ℕ`.
+* {forward}`TauCeti.groupCohomology.map_subgroupOf_trans`: restriction along a tower of subgroups is
+  transitive, in every degree $`n` for $`n : \mathbb{N}`.
 
 ## References
 
-* E. Artin and J. Tate, *Class Field Theory*, Chapter IV, §6 and Chapter XIV, §4.
-* K. S. Brown, *Cohomology of Groups*, Graduate Texts in Mathematics 87, Springer (1982),
+* E. Artin and J. Tate, _Class Field Theory_, Chapter IV, §6 and Chapter XIV, §4.
+* K. S. Brown, _Cohomology of Groups_, Graduate Texts in Mathematics 87, Springer (1982),
   Chapter I, §5 for the composition law of the maps induced on cohomology by homomorphisms, and
   Chapter III, §9 for the dual transitivity of the transfer in group homology
   (`TauCeti.groupHomology.transfer_trans`).
-* Formally: Mathlib's `groupCohomology.map` and its composition law `groupCohomology.map_comp`, of
-  `Mathlib/RepresentationTheory/Homological/GroupCohomology/Functoriality.lean`, of which this is
+* Formally: Mathlib's {name}`groupCohomology.map` and its composition law
+  {name}`groupCohomology.map_comp`, of
+  {module}`Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality`, of which this is
   the case of two inclusions composed with a change of group; and Tau Ceti's
-  `Rep.isIntertwiningMap_res_res`, of
-  `TauCeti/RepresentationTheory/Rep/ChangeOfGroup.lean`, which is what makes the two restrictions
-  of `M` agree along `Subgroup.subgroupOfEquivOfLe`.
+  {name}`Rep.isIntertwiningMap_res_res`, of
+  {module}`TauCeti.RepresentationTheory.Rep.ChangeOfGroup`, which is what makes the two restrictions
+  of $`M` agree along {name}`Subgroup.subgroupOfEquivOfLe`.
 -/
 
 public noncomputable section
@@ -58,13 +62,14 @@ open _root_.groupCohomology
 
 variable {R G : Type u} [CommRing R] [Group G] (M : Rep.{u} R G)
 
-/-- **Restriction along a tower of subgroups is transitive**: for `K ≤ H ≤ G` and `n : ℕ`, the map
-`Hⁿ(G, M) ⟶ Hⁿ(H, Res_H M)` along `H.subtype` followed by the map along
-`(K.subgroupOf H).subtype` and then the change-of-group map along
-`Subgroup.subgroupOfEquivOfLe hKH` is restriction `Hⁿ(G, M) ⟶ Hⁿ(K, Res_K M)` along
-`K.subtype`. Here `K.subgroupOf H`, which is `K` viewed as a subgroup of `H`, is identified with
-`K` by `Subgroup.subgroupOfEquivOfLe hKH`, under which the two restrictions of `M` agree
-(`Rep.isIntertwiningMap_res_res`). -/
+/-- *Restriction along a tower of subgroups is transitive*: for $`K \le H \le G` and
+$`n : \mathbb{N}`, the map $`H^n(G, M) \longrightarrow H^n(H, \operatorname{Res}_H M)` along
+{lean}`H.subtype` followed by the map along {lean}`(K.subgroupOf H).subtype` and then the
+change-of-group map along {lean}`Subgroup.subgroupOfEquivOfLe hKH` is restriction
+$`H^n(G, M) \longrightarrow H^n(K, \operatorname{Res}_K M)` along {lean}`K.subtype`. Here
+{lean}`K.subgroupOf H`, which is {lean}`K` viewed as a subgroup of {lean}`H`, is identified with
+{lean}`K` by {lean}`Subgroup.subgroupOfEquivOfLe hKH`, under which the two restrictions of {lean}`M`
+agree ({name}`Rep.isIntertwiningMap_res_res`). -/
 @[reassoc]
 theorem map_subgroupOf_trans {K H : Subgroup G} (hKH : K ≤ H) (n : ℕ) :
     map H.subtype (𝟙 (Rep.res H.subtype M)) n ≫

@@ -6,48 +6,60 @@ Authors: Claude
 module
 
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LongExactSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the connecting map in group cohomology under change of group
 
-Mathlib's `groupCohomology.δ` is the connecting map `Hⁱ(G, X₃) ⟶ Hʲ(G, X₁)`, `i + 1 = j`, of the
-long exact sequence of a short exact sequence `X` of `G`-representations, and
-`groupCohomology.δ_naturality` states its naturality for a morphism of short exact sequences of
-`G`-representations — that is, along the identity of `G`. This file removes that restriction.
-Given `f : G →* H`, a short exact sequence `Y` of `H`-representations, a short exact sequence `X`
-of `G`-representations, and a morphism `Φ : Res_f Y ⟶ X` of short complexes, the square
+Mathlib's {name}`groupCohomology.δ` is the connecting map
+$`H^i(G, X_3) \longrightarrow H^j(G, X_1)`, $`i + 1 = j`, of the long exact sequence of a short
+exact sequence $`X` of $`G`-representations, and {name}`groupCohomology.δ_naturality` states its
+naturality for a morphism of short exact sequences of $`G`-representations — that is, along the
+identity of $`G`. This file removes that restriction. Given a group homomorphism $`f` from $`G` to
+$`H`, a short exact sequence $`Y` of $`H`-representations, a short exact sequence $`X` of
+$`G`-representations, and a morphism $`\Phi : \operatorname{Res}_f Y \longrightarrow X` of short
+complexes, the square
 
-`Hⁱ(H, Y₃) ⟶ Hʲ(H, Y₁)`
-`    ↓              ↓`
-`Hⁱ(G, X₃) ⟶ Hʲ(G, X₁)`
+$`H^i(H, Y_3) \longrightarrow H^j(H, Y_1)`
+$`\downarrow \qquad\qquad\qquad \downarrow`
+$`H^i(G, X_3) \longrightarrow H^j(G, X_1)`
 
-formed by the two connecting maps and the change-of-group maps `groupCohomology.map f Φ.τᵢ`
-commutes. Restriction to a subgroup and inflation from a quotient are both change-of-group maps,
-so this contains the compatibility of `δ` with each of them. The file also records the
+formed by the two connecting maps and the change-of-group maps {name}`groupCohomology.map` along
+$`f` of the components $`\Phi.\tau_i` commutes. Restriction to a subgroup and inflation from a quotient are both change-of-group maps,
+so this contains the compatibility of $`\delta` with each of them. The file also records the
 isomorphism criterion for a coefficient map when the adjacent cohomology groups of its kernel
 vanish.
 
 ## Main definitions
 
-* `TauCeti.groupCohomology.cochainsMapShortComplex`: the morphism of short complexes of cochain
-  complexes induced by a morphism `Res_f Y ⟶ X` along `f : G →* H`; its components are
-  `groupCohomology.cochainsMap f Φ.τᵢ` (`cochainsMapShortComplex_τ₁` and its siblings).
+* {forward}`TauCeti.groupCohomology.cochainsMapShortComplex`: the morphism of short complexes of
+  cochain complexes induced by a morphism $`\operatorname{Res}_f Y \longrightarrow X` along a group
+  homomorphism $`f` from $`G` to $`H`; its components are the maps
+  {name}`groupCohomology.cochainsMap` along $`f` of the components $`\Phi.\tau_i`
+  ({forward (full := TauCeti.groupCohomology.cochainsMapShortComplex_τ₁)}`cochainsMapShortComplex_τ₁`
+  and its siblings).
 
 ## Main results
 
-* `TauCeti.groupCohomology.δ_naturality`: the connecting map of group cohomology commutes with
-  change-of-group maps.
-* `TauCeti.groupCohomology.isIso_map_of_shortExact_of_isZero`: vanishing of `Hⁿ` and `Hⁿ⁺¹` of
-  the first term of a short exact sequence makes its projection an isomorphism on `Hⁿ`.
+* {forward}`TauCeti.groupCohomology.δ_naturality`: the connecting map of group cohomology commutes
+  with change-of-group maps.
+* {forward}`TauCeti.groupCohomology.isIso_map_of_shortExact_of_isZero`: vanishing of $`H^n` and
+  $`H^{n+1}` of the first term of a short exact sequence makes its projection an isomorphism on
+  $`H^n`.
 
 ## References
 
-* The restriction and inflation cases are `rest_δ_naturality`
-  (`ClassFieldTheory/Cohomology/Functors/Restriction.lean`) and `infl_δ_naturality`
-  (`ClassFieldTheory/Cohomology/Functors/Inflation.lean`) in `kbuzzard/ClassFieldTheory`, commit
-  `ccc3323c6750abca25b49b35106f54eb3a398509` (Apache-2.0), proved by the same reduction to
-  `HomologicalComplex.HomologySequence.δ_naturality`; this file generalises them to an arbitrary
-  morphism `Φ : Res_f Y ⟶ X`.
+* The restriction and inflation cases are the source's restriction naturality lemma
+  ([ClassFieldTheory/Cohomology/Functors/Restriction.lean](https://github.com/kbuzzard/ClassFieldTheory/blob/ccc3323c6750abca25b49b35106f54eb3a398509/ClassFieldTheory/Cohomology/Functors/Restriction.lean))
+  and the source's inflation naturality lemma
+  ([ClassFieldTheory/Cohomology/Functors/Inflation.lean](https://github.com/kbuzzard/ClassFieldTheory/blob/ccc3323c6750abca25b49b35106f54eb3a398509/ClassFieldTheory/Cohomology/Functors/Inflation.lean))
+  in [kbuzzard/ClassFieldTheory](https://github.com/kbuzzard/ClassFieldTheory), commit
+  [ccc3323c6750abca25b49b35106f54eb3a398509](https://github.com/kbuzzard/ClassFieldTheory/tree/ccc3323c6750abca25b49b35106f54eb3a398509)
+  (Apache-2.0), proved by the same reduction to
+  {name}`HomologicalComplex.HomologySequence.δ_naturality`; this file generalises them to an
+  arbitrary morphism $`\Phi : \operatorname{Res}_f Y \longrightarrow X`.
 -/
 
 public section
@@ -63,9 +75,10 @@ open _root_.groupCohomology
 variable {k G H : Type u} [CommRing k] [Group G] [Group H]
   (f : G →* H) {X : ShortComplex (Rep.{u} k G)} {Y : ShortComplex (Rep.{u} k H)}
 
-/-- A morphism `Φ : Res_f Y ⟶ X` of short complexes of representations, along a group
-homomorphism `f : G →* H`, induces a morphism between the short complexes of inhomogeneous
-cochain complexes, given in each position by `groupCohomology.cochainsMap f`. -/
+/-- A morphism $`\Phi : \operatorname{Res}_f Y \longrightarrow X` of short complexes of
+representations, along a group homomorphism {lean}`f : G →* H`, induces a morphism between the short
+complexes of inhomogeneous cochain complexes, given in each position by
+{name}`groupCohomology.cochainsMap` applied to {lean}`f`. -/
 noncomputable def cochainsMapShortComplex (Φ : Y.map (resFunctor f) ⟶ X) :
     Y.map (cochainsFunctor k H) ⟶ X.map (cochainsFunctor k G) where
   τ₁ := cochainsMap f Φ.τ₁
@@ -84,31 +97,32 @@ noncomputable def cochainsMapShortComplex (Φ : Y.map (resFunctor f) ⟶ X) :
     (cochainsMap_comp f (MonoidHom.id G) Φ.τ₂ X.g).symm.trans
       ((congrArg (cochainsMap f) Φ.comm₂₃).trans (cochainsMap_comp (MonoidHom.id H) f Y.g Φ.τ₃))
 
-/-- The first component of `cochainsMapShortComplex f Φ` is the cochain map induced by the pair
-`(f, Φ.τ₁)`. -/
+/-- The first component of {lean}`cochainsMapShortComplex f Φ` is the cochain map induced by the
+pair {lean}`(f, Φ.τ₁)`. -/
 @[simp]
 theorem cochainsMapShortComplex_τ₁ (Φ : Y.map (resFunctor f) ⟶ X) :
     (cochainsMapShortComplex f Φ).τ₁ = cochainsMap f Φ.τ₁ :=
   (rfl)
 
-/-- The second component of `cochainsMapShortComplex f Φ` is the cochain map induced by the pair
-`(f, Φ.τ₂)`. -/
+/-- The second component of {lean}`cochainsMapShortComplex f Φ` is the cochain map induced by the
+pair {lean}`(f, Φ.τ₂)`. -/
 @[simp]
 theorem cochainsMapShortComplex_τ₂ (Φ : Y.map (resFunctor f) ⟶ X) :
     (cochainsMapShortComplex f Φ).τ₂ = cochainsMap f Φ.τ₂ :=
   (rfl)
 
-/-- The third component of `cochainsMapShortComplex f Φ` is the cochain map induced by the pair
-`(f, Φ.τ₃)`. -/
+/-- The third component of {lean}`cochainsMapShortComplex f Φ` is the cochain map induced by the
+pair {lean}`(f, Φ.τ₃)`. -/
 @[simp]
 theorem cochainsMapShortComplex_τ₃ (Φ : Y.map (resFunctor f) ⟶ X) :
     (cochainsMapShortComplex f Φ).τ₃ = cochainsMap f Φ.τ₃ :=
   (rfl)
 
-/-- **The connecting map of group cohomology is natural with respect to change of group.** For
-short exact sequences `Y` of `H`-representations and `X` of `G`-representations, and a morphism
-`Φ : Res_f Y ⟶ X` along `f : G →* H`, the connecting maps commute with the change-of-group maps
-`groupCohomology.map f`. -/
+/-- *The connecting map of group cohomology is natural with respect to change of group.* For short
+exact sequences {lean}`Y` of {lean}`H`-representations and {lean}`X` of {lean}`G`-representations,
+and a morphism $`\Phi : \operatorname{Res}_f Y \longrightarrow X` along {lean}`f : G →* H`, the
+connecting maps commute with the change-of-group maps {name}`groupCohomology.map` applied to
+{lean}`f`. -/
 @[reassoc]
 theorem δ_naturality (hY : Y.ShortExact) (hX : X.ShortExact) (Φ : Y.map (resFunctor f) ⟶ X)
     (i j : ℕ) (hij : i + 1 = j) :
@@ -116,8 +130,8 @@ theorem δ_naturality (hY : Y.ShortExact) (hX : X.ShortExact) (Φ : Y.map (resFu
   HomologicalComplex.HomologySequence.δ_naturality (cochainsMapShortComplex f Φ)
     (map_cochainsFunctor_shortExact hY) (map_cochainsFunctor_shortExact hX) i j hij
 
-/-- In a short exact sequence `0 → X₁ → X₂ → X₃ → 0`, vanishing of `Hⁿ(G, X₁)` and
-`Hⁿ⁺¹(G, X₁)` makes the coefficient map `Hⁿ(G, X₂) → Hⁿ(G, X₃)` an isomorphism. -/
+/-- In a short exact sequence $`0 \to X_1 \to X_2 \to X_3 \to 0`, vanishing of $`H^n(G, X_1)` and
+$`H^{n+1}(G, X_1)` makes the coefficient map $`H^n(G, X_2) \to H^n(G, X_3)` an isomorphism. -/
 theorem isIso_map_of_shortExact_of_isZero (hX : X.ShortExact) (n : ℕ)
     (hn : Limits.IsZero (groupCohomology X.X₁ n))
     (hn' : Limits.IsZero (groupCohomology X.X₁ (n + 1))) :

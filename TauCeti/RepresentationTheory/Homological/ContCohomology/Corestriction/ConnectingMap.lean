@@ -6,16 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.AllDegrees
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Corestriction and the connecting maps of continuous cohomology
 
-Let `0 → A → B → C → 0` be a short exact sequence of discrete `G`-modules over a profinite group
-`G`, and `U` an open subgroup of finite index. Restricting the sequence to `U` gives a short exact
-sequence of discrete `U`-modules, and corestriction `Hⁿ(U, -) ⟶ Hⁿ(G, -)` commutes with the
-connecting maps of the two long exact sequences, in every degree:
+Let $`0 \to A \to B \to C \to 0` be a short exact sequence of discrete $`G`-modules over a profinite
+group $`G`, and $`U` an open subgroup of finite index. Restricting the sequence to $`U` gives a
+short exact sequence of discrete $`U`-modules, and corestriction
+$`H^n(U, -) \longrightarrow H^n(G, -)` commutes with the connecting maps of the two long exact
+sequences, in every degree:
 
-```text
+```
 Hⁿ(U, C) ---δ---> Hⁿ⁺¹(U, A)
    |                  |
   cor                cor
@@ -23,26 +27,31 @@ Hⁿ(U, C) ---δ---> Hⁿ⁺¹(U, A)
 Hⁿ(G, C) ---δ---> Hⁿ⁺¹(G, A)
 ```
 
-This is Neukirch–Schmidt–Wingberg (1.5.2) in every degree; in degrees `0` and `1` it is the
-explicit statement `TauCeti.ContCohomology.DiscreteShortExact.explicitCor_delta0` and
-`explicitCor_delta1` on inhomogeneous cochains.
+This is Neukirch–Schmidt–Wingberg (1.5.2) in every degree; in degrees $`0` and $`1` it is the
+explicit statement
+{name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.DeltaNaturality")}`TauCeti.ContCohomology.DiscreteShortExact.explicitCor_delta0`
+and
+{name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.DeltaNaturality") (full := TauCeti.ContCohomology.DiscreteShortExact.explicitCor_delta1)}`explicitCor_delta1`
+on inhomogeneous cochains.
 
-Corestriction here is the all-degree map of `Corestriction/AllDegrees.lean`, built through the
-coinduced module `Coind_U^G M` and its trace (Brown, Chapter III, §9), and the statement is the
-counterpart for corestriction of `Inflation/ConnectingMap.lean`.
+Corestriction here is the all-degree map of
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.AllDegrees`, built
+through the coinduced module $`\operatorname{Coind}_U^G M` and its trace (Brown, Chapter III, §9),
+and the statement is the counterpart for corestriction of
+{module -checked}`TauCeti.RepresentationTheory.Homological.ContCohomology.Inflation.ConnectingMap`.
 
 ## Main results
 
-* `TauCeti.ContCohomology.DiscreteShortExact.delta_corestriction`: **corestriction commutes with
-  the connecting map** in every degree, as morphisms of `TopModuleCat ℤ`.
-* `TauCeti.ContCohomology.DiscreteShortExact.delta_corestriction_apply`: the same identity on
-  classes, `cor (δ x) = δ (cor x)`.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.delta_corestriction`: *corestriction commutes
+  with the connecting map* in every degree, as morphisms of {lean}`TopModuleCat ℤ`.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.delta_corestriction_apply`: the same identity
+  on classes, $`\operatorname{cor}(\delta(x)) = \delta(\operatorname{cor}(x))`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Springer (2008),
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Springer (2008),
   (1.5.2) and (1.6.4).
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §9, the coinduced-module construction of the
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §9, the coinduced-module construction of the
   transfer.
 -/
 
@@ -70,12 +79,12 @@ attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
 /-! ### Corestriction commutes with the connecting maps -/
 
-/-- **Corestriction commutes with the connecting map** (NSW (1.5.2)) in every degree: for an open
-finite-index subgroup `U` of a profinite group `G` and a short exact sequence `S` of discrete
-`G`-modules, the connecting map of `S` restricted to `U`, followed by corestriction, is
-corestriction followed by the connecting map of `S`:
+/-- *Corestriction commutes with the connecting map* (NSW (1.5.2)) in every degree: for an open
+finite-index subgroup {lean}`U` of a profinite group {lean}`G` and a short exact sequence {lean}`S`
+of discrete {lean}`G`-modules, the connecting map of {lean}`S` restricted to {lean}`U`, followed by
+corestriction, is corestriction followed by the connecting map of {lean}`S`:
 
-```text
+```
 Hⁿ(U, C) ---δ---> Hⁿ⁺¹(U, A)
    |                  |
   cor                cor
@@ -83,8 +92,8 @@ Hⁿ(U, C) ---δ---> Hⁿ⁺¹(U, A)
 Hⁿ(G, C) ---δ---> Hⁿ⁺¹(G, A)
 ```
 
-The connecting map of `U` needs `U` compact, which follows from its openness in the compact
-group `G`. -/
+The connecting map of {lean}`U` needs {lean}`U` compact, which follows from its openness in the
+compact group {lean}`G`. -/
 @[reassoc]
 theorem delta_corestriction (n : ℕ) :
     haveI : CompactSpace U := isCompact_iff_compactSpace.mp (U.isClosed_of_isOpen hU).isCompact
@@ -110,8 +119,9 @@ theorem delta_corestriction (n : ℕ) :
       simp only [DiscreteCoind.trace_apply, map_sum, coind_proj_apply, restrict_proj,
         S.proj_equivariant]) n
 
-/-- **`cor (δ x) = δ (cor x)`** for every class `x ∈ Hⁿ(U, C)` (NSW (1.5.2)): corestriction
-commutes with the connecting maps in every degree. -/
+/-- *$`\operatorname{cor}(\delta(x)) = \delta(\operatorname{cor}(x))`* for every class
+$`x \in H^n(U, C)` (NSW (1.5.2)): corestriction commutes with the connecting maps in every degree.
+-/
 @[simp]
 theorem delta_corestriction_apply (n : ℕ)
     (x : continuousCohomology n (ofDiscreteModule ℤ U C)) :

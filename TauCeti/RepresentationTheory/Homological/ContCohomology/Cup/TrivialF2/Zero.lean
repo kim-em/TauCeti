@@ -7,12 +7,15 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.TrivialF2.GradedAlgebra
 
+set_option doc.verso true
+
 /-!
 # Degree zero with trivial mod-two coefficients
 
-The invariant-vector interpretation of degree zero identifies `cohomF2 G 0` with `ZMod 2`.
-Unlike `cohomFp`, the coefficient representation here is over `ℤ`; its canonical mod-two scalar
-structure is recovered from its additive group. The equivalence sends the cup-product unit to `1`.
+The invariant-vector interpretation of degree zero identifies $`\operatorname{cohomF2}(G, 0)` with
+{lean}`ZMod 2`. Unlike $`\operatorname{cohomFp}`, the coefficient representation here is over
+$`\mathbb{Z}`; its canonical mod-two scalar structure is recovered from its additive group. The
+equivalence sends the cup-product unit to $`1`.
 -/
 
 public section
@@ -24,7 +27,7 @@ universe u
 variable (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 /-- Zeroth continuous cohomology with the integral trivial mod-two coefficient representation
-is canonically `ZMod 2`. -/
+is canonically {lean}`ZMod 2`. -/
 noncomputable def cohomF2ZeroLinearEquiv : cohomF2 G 0 ≃ₗ[ZMod 2] ZMod 2 :=
   -- Keep the representation’s integral scalar action when forming its invariant subgroup.
   letI : Module ℤ (trivialF2 G).V := (trivialF2 G).hV2

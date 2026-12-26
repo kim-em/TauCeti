@@ -8,48 +8,55 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.SingleDegree
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.Torsion
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Shapiro.AllDegrees
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomological dimension passes to closed subgroups
 
-Let `G` be a profinite group and `U` a closed subgroup. Then `cd_p U ≤ cd_p G` and
-`scd_p U ≤ scd_p G`: both the ordinary and the strict `p`-cohomological dimension are monotone in a
-closed subgroup (NSW (3.3.5)).
+Let $`G` be a profinite group and $`U` a closed subgroup. Then $`cd_p U \le cd_p G` and
+$`scd_p U \le scd_p G`: both the ordinary and the strict $`p`-cohomological dimension are monotone
+in a closed subgroup (NSW (3.3.5)).
 
-For a discrete `p`-primary torsion `U`-module `M`, Shapiro's lemma identifies `Hⁿ⁺¹(U, M)` with
-`Hⁿ⁺¹(G, Coind_U^G M)` in every degree (`TauCeti.ContinuousCohomology.bijective_shapiroMap`), and
-the coinduced module is again a discrete `p`-primary torsion `G`-module
-(`TauCeti.isAddPGroup_discreteCoind`), so `Hⁿ⁺¹(G, Coind_U^G M)` vanishes when `cd_p G ≤ n`.
-Since the `p`-cohomological dimension of a compact group is detected in a single degree
-(`TauCeti.cohomologicalDimensionLE_iff_forall_subsingleton_succ`), this vanishing of `Hⁿ⁺¹(U, -)`
-is the statement `cd_p U ≤ n`. The coinduced module need not be finite when `U` is not open, which
-is why the test on all discrete `p`-primary torsion modules is the one used.
+For a discrete $`p`-primary torsion $`U`-module $`M`, Shapiro's lemma identifies $`H^{n+1}(U, M)`
+with $`H^{n+1}(G, \operatorname{Coind}_U^G M)` in every degree
+({name}`TauCeti.ContinuousCohomology.bijective_shapiroMap`), and the coinduced module is again a
+discrete $`p`-primary torsion $`G`-module ({name}`TauCeti.isAddPGroup_discreteCoind`), so
+$`H^{n+1}(G, \operatorname{Coind}_U^G M)` vanishes when $`cd_p G \le n`. Since the
+$`p`-cohomological dimension of a compact group is detected in a single degree
+({name}`TauCeti.cohomologicalDimensionLE_iff_forall_subsingleton_succ`), this vanishing of
+$`H^{n+1}(U, -)` is the statement $`cd_p U \le n`. The coinduced module need not be finite when $`U`
+is not open, which is why the test on all discrete $`p`-primary torsion modules is the one used.
 
-The case `cd_p G ≤ 1` is what shows that closed subgroups of free pro-`p` groups are free pro-`p`.
+The case $`cd_p G \le 1` is what shows that closed subgroups of free pro-$`p` groups are free
+pro-$`p`.
 
 The strict dimension uses Shapiro's lemma for all discrete coefficients rather than only the
-`p`-primary torsion ones. For an arbitrary discrete `U`-module `M`, the inverse of Shapiro's
-isomorphism `Hⁱ(G, Coind_U^G M) ≅ Hⁱ(U, M)` (`TauCeti.ContinuousCohomology.shapiroIso`) is additive
-and injective, so it carries the `p`-primary component of `Hⁱ(U, M)` injectively into that of
-`Hⁱ(G, Coind_U^G M)`, which vanishes for `i > n` when `scd_p G ≤ n`. Here no single-degree
-reduction is needed, since the strict predicate already ranges over all discrete coefficients.
+$`p`-primary torsion ones. For an arbitrary discrete $`U`-module $`M`, the inverse of Shapiro's
+isomorphism $`H^i(G, \operatorname{Coind}_U^G M) \cong H^i(U, M)`
+({name}`TauCeti.ContinuousCohomology.shapiroIso`) is additive and injective, so it carries the
+$`p`-primary component of $`H^i(U, M)` injectively into that of
+$`H^i(G, \operatorname{Coind}_U^G M)`, which vanishes for $`i > n` when $`scd_p G \le n`. Here no
+single-degree reduction is needed, since the strict predicate already ranges over all discrete
+coefficients.
 
 ## Main results
 
-* `TauCeti.CohomologicalDimensionLE.of_isClosed`: the vanishing predicate `cd_p U ≤ n` for a closed
-  subgroup `U` of a profinite group `G` with `cd_p G ≤ n`.
-* `TauCeti.cohomologicalDimensionAt_le_of_isClosed`: **`cd_p U ≤ cd_p G`** in `ℕ∞`, for `U` closed
-  in the profinite group `G`.
-* `TauCeti.StrictCohomologicalDimensionLE.of_isClosed`: the strict vanishing predicate
-  `scd_p U ≤ n` for a closed subgroup `U` of a profinite group `G` with `scd_p G ≤ n`.
-* `TauCeti.strictCohomologicalDimensionAt_le_of_isClosed`: **`scd_p U ≤ scd_p G`** in `ℕ∞`, for `U`
-  closed in the profinite group `G`; in particular for every open subgroup.
+* {forward}`TauCeti.CohomologicalDimensionLE.of_isClosed`: the vanishing predicate $`cd_p U \le n`
+  for a closed subgroup $`U` of a profinite group $`G` with $`cd_p G \le n`.
+* {forward}`TauCeti.cohomologicalDimensionAt_le_of_isClosed`: *$`cd_p U \le cd_p G`* in {lean}`ℕ∞`,
+  for $`U` closed in the profinite group $`G`.
+* {forward}`TauCeti.StrictCohomologicalDimensionLE.of_isClosed`: the strict vanishing predicate
+  $`scd_p U \le n` for a closed subgroup $`U` of a profinite group $`G` with $`scd_p G \le n`.
+* {forward}`TauCeti.strictCohomologicalDimensionAt_le_of_isClosed`: *$`scd_p U \le scd_p G`* in
+  {lean}`ℕ∞`, for $`U` closed in the profinite group $`G`; in particular for every open subgroup.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Ch. I, §3.3, Prop. 14.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (3.3.5).
-* L. Ribes, P. Zalesskii, *Profinite Groups*, 2nd ed., Thm. 7.3.1.
+* J.-P. Serre, _Galois Cohomology_, Ch. I, §3.3, Prop. 14.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (3.3.5).
+* L. Ribes, P. Zalesskii, _Profinite Groups_, 2nd ed., Thm. 7.3.1.
 -/
 
 public section
@@ -63,8 +70,9 @@ universe u
 variable {p : ℕ} {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [TotallyDisconnectedSpace G]
 
-/-- **`cd_p ≤ n` passes to closed subgroups**, as the vanishing predicate: for `U` closed in a
-profinite group `G` with `CohomologicalDimensionLE p G n`, `CohomologicalDimensionLE p U n`. -/
+/-- *$`cd_p \le n` passes to closed subgroups*, as the vanishing predicate: for {lean}`U` closed in
+a profinite group {lean}`G` with {lean}`CohomologicalDimensionLE p G n`,
+{lean}`CohomologicalDimensionLE p U n`. -/
 theorem CohomologicalDimensionLE.of_isClosed {n : ℕ} (h : CohomologicalDimensionLE.{u} p G n)
     {U : Subgroup G} (hU : IsClosed (U : Set G)) : CohomologicalDimensionLE.{u} p U n := by
   have : CompactSpace U := isCompact_iff_compactSpace.mp hU.isCompact
@@ -75,8 +83,9 @@ theorem CohomologicalDimensionLE.of_isClosed {n : ℕ} (h : CohomologicalDimensi
   have := h (DiscreteCoind G U M) (isAddPGroup_discreteCoind G U M hM)
   exact (subsingleton_continuousCohomology_discreteCoind_iff U hU M (n + 1)).1 this
 
-/-- **`cd_p U ≤ cd_p G` for a closed subgroup `U` of a profinite group `G`**: the `p`-cohomological
-dimension is monotone in a closed subgroup, as an inequality in `ℕ∞`. -/
+/-- *$`cd_p U \le cd_p G` for a closed subgroup {lean}`U` of a profinite group {lean}`G`*: the
+{lean}`p`-cohomological dimension is monotone in a closed subgroup, as an inequality in {lean}`ℕ∞`.
+-/
 theorem cohomologicalDimensionAt_le_of_isClosed {U : Subgroup G} (hU : IsClosed (U : Set G)) :
     cohomologicalDimensionAt.{u} p U ≤ cohomologicalDimensionAt.{u} p G := by
   induction hcd : cohomologicalDimensionAt.{u} p G using ENat.recTopCoe with
@@ -85,9 +94,9 @@ theorem cohomologicalDimensionAt_le_of_isClosed {U : Subgroup G} (hU : IsClosed 
     exact (cohomologicalDimensionAt_le_iff p U n).2
       (((cohomologicalDimensionAt_le_iff p G n).1 hcd.le).of_isClosed hU)
 
-/-- **`scd_p ≤ n` passes to closed subgroups**, as the vanishing predicate: for `U` closed in a
-profinite group `G` with `StrictCohomologicalDimensionLE p G n`,
-`StrictCohomologicalDimensionLE p U n`. -/
+/-- *$`scd_p \le n` passes to closed subgroups*, as the vanishing predicate: for {lean}`U` closed in
+a profinite group {lean}`G` with {lean}`StrictCohomologicalDimensionLE p G n`,
+{lean}`StrictCohomologicalDimensionLE p U n`. -/
 theorem StrictCohomologicalDimensionLE.of_isClosed {n : ℕ}
     (h : StrictCohomologicalDimensionLE.{u} p G n) {U : Subgroup G} (hU : IsClosed (U : Set G)) :
     StrictCohomologicalDimensionLE.{u} p U n := by
@@ -102,9 +111,9 @@ theorem StrictCohomologicalDimensionLE.of_isClosed {n : ℕ}
     at hx
   rw [← e.inv_hom_id_apply x, hx, _root_.map_zero]
 
-/-- **`scd_p U ≤ scd_p G` for a closed subgroup `U` of a profinite group `G`** (NSW (3.3.5)): the
-strict `p`-cohomological dimension is monotone in a closed subgroup, as an inequality in `ℕ∞`. In
-particular it applies to every open subgroup, which is closed. -/
+/-- *$`scd_p U \le scd_p G` for a closed subgroup {lean}`U` of a profinite group {lean}`G`* (NSW
+(3.3.5)): the strict {lean}`p`-cohomological dimension is monotone in a closed subgroup, as an
+inequality in {lean}`ℕ∞`. In particular it applies to every open subgroup, which is closed. -/
 theorem strictCohomologicalDimensionAt_le_of_isClosed {U : Subgroup G}
     (hU : IsClosed (U : Set G)) :
     strictCohomologicalDimensionAt.{u} p U ≤ strictCohomologicalDimensionAt.{u} p G := by

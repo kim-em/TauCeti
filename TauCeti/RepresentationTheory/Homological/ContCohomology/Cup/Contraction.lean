@@ -8,56 +8,61 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Cohomology
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.Cohomology
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.Graded.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cup products of classes of contracted complexes
 
-Let `J₁`, `J₂` and `J₃` be complexes of topological representations of a locally compact group
-`G`, contracted onto `X`, `Y` and `Z` by contractions that need not be equivariant
-(`TopRep.ResolutionContraction`), so that an invariant cocycle of each has a class in continuous
-cohomology through the comparison with the coinduced resolution. Let `μ : J₁ᵖ × J₂^q → J₃^{p+q}`
-be an equivariant bilinear pairing with `d (a · b) = d a · b` whenever `b` is a cocycle, lying over
-a coefficient pairing `P : X × Y → Z` in the following sense: multiplying on the left by an
-augmented element `ι x` commutes with the contractions,
+Let $`J_1`, $`J_2` and $`J_3` be complexes of topological representations of a locally compact group
+$`G`, contracted onto $`X`, $`Y` and $`Z` by contractions that need not be equivariant
+({name}`TopRep.ResolutionContraction`), so that an invariant cocycle of each has a class in
+continuous cohomology through the comparison with the coinduced resolution. Let
+$`\mu : J_1^p \times J_2^q \to J_3^{p+q}` be an equivariant bilinear pairing with
+$`d (a \cdot b) = d a \cdot b` whenever $`b` is a cocycle, lying over a coefficient pairing
+$`P : X \times Y \to Z` in the following sense: multiplying on the left by an augmented element
+$`\iota x` commutes with the contractions,
 
-```text
+```
 proj (ι x · w) = P (x, proj w),        hom (ι x · w) = ι x · hom w.
 ```
 
-Then the class of `a · b` is the cup product `[a] ⌣ [b]` for `P`
-(`TopRep.ResolutionContraction.cohomologyClass_pairing`). The contracting homotopies are not
-required to be multiplicative, which tensor products of contractions are not in general; only
+Then the class of $`a \cdot b` is the cup product $`[a] \smile [b]` for $`P`
+({forward}`TopRep.ResolutionContraction.cohomologyClass_pairing`). The contracting homotopies are
+not required to be multiplicative, which tensor products of contractions are not in general; only
 compatibility with left multiplication by augmented elements is used. This is the tool for
-identifying a product written on a resolution other than the coinduced one, such as the
-factorwise cup pairing of the tensor-induced resolutions on which Evens' multiplicative transfer
-is computed, with the canonical cup product.
+identifying a product written on a resolution other than the coinduced one, such as the factorwise
+cup pairing of the tensor-induced resolutions on which Evens' multiplicative transfer is computed,
+with the canonical cup product.
 
-The proof fixes `b`. Both `a ↦ comparison (a · b)` and `a ↦ comparison a ⌣ comparison b` are
-equivariant maps from `J₁` to the coinduced resolution of `Z` raising degrees by `q` and commuting
-with the differentials. On the augmentation they agree: the comparison of `ι x · w` is the
-Alexander–Whitney product of the constant cochain `x` with the comparison of `w`
-(`TopRep.ResolutionContraction.comparison_f_pairing_ι`). Two such maps are homotopic, by the
-degree-by-degree extension `TopRep.ResolutionContraction.desc` of the comparison theorem, so they
-carry an invariant cocycle to cohomologous cocycles
-(`TopRep.ResolutionContraction.cochainClass_eq_of_ι_comp_eq`).
+The proof fixes $`b`. Both $`a \mapsto \operatorname{comparison}(a \cdot b)` and
+$`a \mapsto \operatorname{comparison}(a) \smile \operatorname{comparison}(b)` are equivariant maps
+from $`J_1` to the coinduced resolution of $`Z` raising degrees by $`q` and commuting with the
+differentials. On the augmentation they agree: the comparison of $`\iota x \cdot w` is the
+Alexander–Whitney product of the constant cochain $`x` with the comparison of $`w`
+({forward}`TopRep.ResolutionContraction.comparison_f_pairing_ι`). Two such maps are homotopic, by
+the degree-by-degree extension {name}`TopRep.ResolutionContraction.desc` of the comparison theorem,
+so they carry an invariant cocycle to cohomologous cocycles
+({name}`TopRep.ResolutionContraction.cochainClass_eq_of_ι_comp_eq`).
 
 ## Main results
 
-* `TopRep.ResolutionContraction.comparison_f_pairing_ι`: the comparison of a left product with an
-  augmented element is an Alexander–Whitney product.
-* `TopRep.ResolutionContraction.cohomologyClass_pairing`: the class of a product of invariant
-  cocycles is the cup product of their classes.
-* `TopRep.ResolutionContraction.gradedCohomologyClass_pairing`: the same for a pairing of graded
-  representations written on their total modules, such as tensor-induced total resolutions.
+* {forward}`TopRep.ResolutionContraction.comparison_f_pairing_ι`: the comparison of a left product
+  with an augmented element is an Alexander–Whitney product.
+* {forward}`TopRep.ResolutionContraction.cohomologyClass_pairing`: the class of a product of
+  invariant cocycles is the cup product of their classes.
+* {forward}`TopRep.ResolutionContraction.gradedCohomologyClass_pairing`: the same for a pairing of
+  graded representations written on their total modules, such as tensor-induced total resolutions.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer (1982), Chapter V, §3, for the cup
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer (1982), Chapter V, §3, for the cup
   product and its independence of the resolution.
-* C. A. Weibel, *An Introduction to Homological Algebra*, Comparison Theorem 2.2.6 and its dual
+* C. A. Weibel, _An Introduction to Homological Algebra_, Comparison Theorem 2.2.6 and its dual
   2.3.7.
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*, Trans. Amer. Math.
-  Soc. **108** (1963), §§2–6, for products on tensor-induced resolutions.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_, Trans. Amer. Math.
+  Soc. *108* (1963), §§2–6, for products on tensor-induced resolutions.
 -/
 
 public section
@@ -80,12 +85,12 @@ variable [CommRing k] [TopologicalSpace k] {X Y Z : TopRep.{max v w} k G}
   (c₃ : ResolutionContraction Z J₃) (P : TauCeti.TopPairing X Y Z)
   (μ : ∀ p q, (J₁.X p).V →ₗ[k] (J₂.X q).V →ₗ[k] (J₃.X (p + q)).V)
 
-/-- **The comparison of a left product with an augmented element.** Let `μ` pair the terms of
-complexes contracted onto `X`, `Y` and `Z`, equivariantly, and suppose that multiplying on the
-left by an augmented element `ι x` commutes with the contractions: the retraction of `ι x · w` is
-`P (x, proj w)` and the contracting homotopy of `ι x · w` is `ι x · hom w`. Then the comparison
-of `ι x · w` is the Alexander–Whitney product of the constant cochain `x` with the comparison of
-`w`. -/
+/-- *The comparison of a left product with an augmented element.* Let {lean}`μ` pair the terms of
+complexes contracted onto {lean}`X`, {lean}`Y` and {lean}`Z`, equivariantly, and suppose that
+multiplying on the left by an augmented element $`\iota x` commutes with the contractions: the
+retraction of $`\iota x \cdot w` is $`P(x, \operatorname{proj}(w))` and the contracting homotopy of
+$`\iota x \cdot w` is $`\iota x \cdot \hom w`. Then the comparison of $`\iota x \cdot w` is the
+Alexander–Whitney product of the constant cochain {lean}`x` with the comparison of {lean}`w`. -/
 theorem comparison_f_pairing_ι
     (hρ : ∀ q g a b, μ 0 q ((J₁.X 0).ρ g a) ((J₂.X q).ρ g b) = (J₃.X (0 + q)).ρ g (μ 0 q a b))
     (hproj : ∀ x w, c₃.proj (μ 0 0 (c₁.ι.hom x) w) = P.bil x (c₂.proj w))
@@ -123,8 +128,9 @@ theorem comparison_f_pairing_ι
     -- definitionally, and the degree proofs are irrelevant
     rfl
 
-/-- The Alexander–Whitney product with a cocycle `β` on the right commutes with the differentials
-of the coinduced resolutions, the target differential read into degree `r + 1 + q`. -/
+/-- The Alexander–Whitney product with a cocycle {lean}`β` on the right commutes with the
+differentials of the coinduced resolutions, the target differential read into degree $`r + 1 + q`.
+-/
 private theorem resolution'_d_resolutionCupPairing {q : ℕ} (β : (resolution'X Y q).V)
     (hβ : (d Y (q + 1)).hom β = 0) (r : ℕ) (v : (resolution'X X r).V) :
     ((resolution' Z).d (r + q) (r + 1 + q)).hom (P.resolutionCupPairing r q v β) =
@@ -142,11 +148,12 @@ private theorem resolution'_d_resolutionCupPairing {q : ℕ} (β : (resolution'X
     P.resolutionCup_leibniz, hβ, ← zero_smul k (0 : (resolutionX Y (q + 1 + 1)).V),
     P.resolutionCup_smul_right, zero_smul, smul_zero, add_zero, P.resolutionCup_cast]
 
-/-- **The class of a product is the cup product of the classes.** Let `μ` be an equivariant
-pairing of complexes contracted onto `X`, `Y` and `Z`, lying over the coefficient pairing `P`,
-continuous in its first argument, and satisfying the Leibniz rule `d (a · b) = d a · b` against
-cocycles `b`. Suppose that multiplying on the left by an augmented element `ι x` commutes with the
-contractions. Then for invariant cocycles `a` and `b`, the class of `a · b` is `[a] ⌣ [b]`. -/
+/-- *The class of a product is the cup product of the classes.* Let {lean}`μ` be an equivariant
+pairing of complexes contracted onto {lean}`X`, {lean}`Y` and {lean}`Z`, lying over the coefficient
+pairing {lean}`P`, continuous in its first argument, and satisfying the Leibniz rule
+$`d (a \cdot b) = d a \cdot b` against cocycles {lean}`b`. Suppose that multiplying on the left by
+an augmented element $`\iota x` commutes with the contractions. Then for invariant cocycles
+{lean}`a` and {lean}`b`, the class of $`a \cdot b` is $`[a] \smile [b]`. -/
 theorem cohomologyClass_pairing [LocallyCompactSpace G]
     (hρ : ∀ p q g a b, μ p q ((J₁.X p).ρ g a) ((J₂.X q).ρ g b) = (J₃.X (p + q)).ρ g (μ p q a b))
     (hcont : ∀ p q b, Continuous fun a ↦ μ p q a b)
@@ -230,14 +237,15 @@ variable [CommRing k] [TopologicalSpace k] {X Y Z : TopRep.{max v w} k G}
   (c₃ : ResolutionContraction Z (M₃.gradedCochainComplex ℳ₃ hρ₃ d₃ hd₃ hdd₃))
   (P : TauCeti.TopPairing X Y Z) (μ : M₁.V →ₗ[k] M₂.V →ₗ[k] M₃.V)
 
-/-- **The class of a product of homogeneous cocycles is the cup product of their classes.** Let
-`μ` be an equivariant bilinear pairing of graded representations whose complexes are contracted
-onto `X`, `Y` and `Z`. Suppose that `μ` adds degrees, is continuous in its first argument, and
-satisfies `d (a · b) = d a · b` whenever `d b = 0`, and that multiplying on the left by an
-augmented element `ι x` commutes with the contractions, lying over the coefficient pairing `P`.
-Then for homogeneous cocycles `a` and `b` fixed by `G`, the class of `a · b` is `[a] ⌣ [b]`. This
-is `TopRep.ResolutionContraction.cohomologyClass_pairing` for products written on total
-modules. -/
+/-- *The class of a product of homogeneous cocycles is the cup product of their classes.* Let
+{lean}`μ` be an equivariant bilinear pairing of graded representations whose complexes are
+contracted onto {lean}`X`, {lean}`Y` and {lean}`Z`. Suppose that {lean}`μ` adds degrees, is
+continuous in its first argument, and satisfies $`d (a \cdot b) = d a \cdot b` whenever $`d b = 0`,
+and that multiplying on the left by an augmented element $`\iota x` commutes with the contractions,
+lying over the coefficient pairing {lean}`P`. Then for homogeneous cocycles {lean}`a` and {lean}`b`
+fixed by {lean}`G`, the class of $`a \cdot b` is $`[a] \smile [b]`. This is
+{name}`TopRep.ResolutionContraction.cohomologyClass_pairing` for products written on total modules.
+-/
 theorem gradedCohomologyClass_pairing [LocallyCompactSpace G]
     (hμ : ∀ {p q : ℤ} {a : M₁.V} {b : M₂.V}, a ∈ ℳ₁ p → b ∈ ℳ₂ q → μ a b ∈ ℳ₃ (p + q))
     (hρ : ∀ g a b, μ (M₁.ρ g a) (M₂.ρ g b) = M₃.ρ g (μ a b))

@@ -10,55 +10,68 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Trivia
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.TrivialFp.Character
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.TrivialFp.Explicit
 public import TauCeti.Topology.Algebra.Group.TopologicalAbelianization.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Cup squares of classes of `H¹(G, 𝔽₂)` that lift to `ℤ/4`
+# Cup squares of classes of $`H^1(G, \mathbb{F}_2)` that lift to $`\mathbb{Z}/4`
 
-Let `G` be a topological group and `φ : G →ₜ* ℤ/4` a continuous character. Its reduction modulo
-`2` is the continuous character `φ.zmodFourReduction : G → 𝔽₂`, and the class of that character in
-`H¹(G, 𝔽₂)` under the identification `TauCeti.cohomFpLinearEquivContinuousZModDual` of
-`H¹(G, 𝔽₂)` with the continuous `𝔽₂`-dual of `G` is `φ.zmodFourReductionClass`; it is represented
-by the homogeneous cocycle `(g₀, g₁) ↦ φ(g₀⁻¹ g₁) mod 2` (`TauCeti.characterCocycle`). The cup
-square of this class vanishes: the carry `ZMod.carryFour = ⌊·/2⌋ : ℤ/4 → 𝔽₂` satisfies
-`⌊(u + v)/2⌋ = ⌊u/2⌋ + ⌊v/2⌋ + (u mod 2)(v mod 2)` (`ZMod.carryFour_add`), so the cup square
-`(g₀, g₁, g₂) ↦ (φ(g₀⁻¹ g₁) mod 2)(φ(g₁⁻¹ g₂) mod 2)` is the coboundary of the homogeneous
-one-cochain `(g₀, g₁) ↦ ⌊φ(g₀⁻¹ g₁)/2⌋`. Conversely, if the cup square of the class of a character
-`χ : G → 𝔽₂` vanishes, then the cup cocycle `(g₀, g₁, g₂) ↦ χ(g₀⁻¹ g₁) χ(g₁⁻¹ g₂)` is the coboundary
-of a homogeneous one-cochain `ψ`, and `g ↦ χ(g) + 2 ψ(1, g)`, with `χ(g) ∈ {0, 1}` lifted to `ℤ/4`,
-is a continuous character `G → ℤ/4` reducing to `χ`: the carry identity makes the two-cocycle
-condition on `ψ` exactly the multiplicativity of this lift. Together these are the classical
-identification of the cup square on `H¹(G, 𝔽₂)` with the Bockstein of `0 → 𝔽₂ → ℤ/4 → 𝔽₂ → 0`,
-whose kernel consists exactly of the classes that lift to `ℤ/4`. The class of a lift is nonzero as
-soon as `φ` takes an odd value.
+Let $`G` be a topological group and $`\varphi : G \to \mathbb{Z}/4` a continuous character. Its
+reduction modulo $`2` is the continuous character $`\varphi \bmod 2 : G \to \mathbb{F}_2`, and the
+class of that character in $`H^1(G, \mathbb{F}_2)` under the identification
+{name}`TauCeti.cohomFpLinearEquivContinuousZModDual` of $`H^1(G, \mathbb{F}_2)` with the continuous
+$`\mathbb{F}_2`-dual of $`G` is the class of the reduction of $`\varphi`; it is represented by the
+homogeneous cocycle $`(g_0, g_1) \mapsto \varphi(g_0^{-1} g_1) \bmod 2`
+({name}`TauCeti.characterCocycle`). The cup square of this class vanishes: the carry
+$`\operatorname{carryFour} = \lfloor \cdot/2 \rfloor : \mathbb{Z}/4 \to \mathbb{F}_2` satisfies
+$`\lfloor (u + v)/2 \rfloor = \lfloor u/2 \rfloor + \lfloor v/2 \rfloor + (u \bmod 2)(v \bmod 2)`
+({name}`ZMod.carryFour_add`), so the cup square
+$`(g_0, g_1, g_2) \mapsto (\varphi(g_0^{-1} g_1) \bmod 2)(\varphi(g_1^{-1} g_2) \bmod 2)` is the
+coboundary of the homogeneous one-cochain
+$`(g_0, g_1) \mapsto \lfloor\varphi(g_0^{-1} g_1)/2\rfloor`. Conversely, if the cup square of the
+class of a character $`\chi : G \to \mathbb{F}_2` vanishes, then the cup cocycle
+$`(g_0, g_1, g_2) \mapsto \chi(g_0^{-1} g_1) \chi(g_1^{-1} g_2)` is the coboundary of a homogeneous
+one-cochain $`\psi`, and $`g \mapsto \chi(g) + 2 \psi(1, g)`, with $`\chi(g) \in \{0, 1\}` lifted to
+$`\mathbb{Z}/4`, is a continuous character $`G \to \mathbb{Z}/4` reducing to $`\chi`: the carry
+identity makes the two-cocycle condition on $`\psi` exactly the multiplicativity of this lift.
+Together these are the classical identification of the cup square on $`H^1(G, \mathbb{F}_2)` with
+the Bockstein of $`0 \to \mathbb{F}_2 \to \mathbb{Z}/4 \to \mathbb{F}_2 \to 0`, whose kernel
+consists exactly of the classes that lift to $`\mathbb{Z}/4`. The class of a lift is nonzero as soon
+as $`\varphi` takes an odd value.
 
-Together with the nonvanishing of the cup square of the generator of `H¹(ℤ/2, 𝔽₂)`, this is what
-distinguishes `ℤ/2` from the cyclic groups `ℤ/2ᵏ`, `k ≥ 2`, whose mod-`2` character lifts to
-`ℤ/4`: the cup pairing on `H¹(ℤ/2ᵏ, 𝔽₂)` vanishes for `k ≥ 2`.
+Together with the nonvanishing of the cup square of the generator of
+$`H^1(\mathbb{Z}/2, \mathbb{F}_2)`, this is what distinguishes $`\mathbb{Z}/2` from the cyclic
+groups $`\mathbb{Z}/2^k`, $`k \ge 2`, whose mod-$`2` character lifts to $`\mathbb{Z}/4`: the cup
+pairing on $`H^1(\mathbb{Z}/2^k, \mathbb{F}_2)` vanishes for $`k \ge 2`.
 
 ## Main declarations
 
-* `ContinuousMonoidHom.zmodFourReduction`: the reduction modulo `2` of a continuous character
-  `φ : G →ₜ* ℤ/4`, a continuous character `G → 𝔽₂`.
-* `ContinuousMonoidHom.zmodFourReductionClass`: the class in `H¹(G, 𝔽₂)` of that reduction;
-  `ContinuousMonoidHom.cohomFpLinearEquivContinuousZModDual_zmodFourReductionClass` recovers the
-  reduction as its character.
-* `ContinuousMonoidHom.zmodFourReductionClass_ne_zero`: the class is nonzero when `φ` takes an
-  odd value.
-* `ContinuousMonoidHom.cupFp_zmodFourReductionClass_self_eq_zero`: **the cup square of the class
-  vanishes**.
-* `TauCeti.exists_zmodFourReductionClass_eq_of_cupFp_self_eq_zero`,
-  `TauCeti.cupFp_self_eq_zero_iff_exists_zmodFourReductionClass_eq`: **a class of `H¹(G, 𝔽₂)` has
-  vanishing cup square exactly when it is the class of the reduction of a character `G → ℤ/4`**.
-* `TauCeti.forall_cupFp_self_eq_zero_iff_forall_exists_zmodFourReduction_eq`: every cup square on
-  `H¹(G, 𝔽₂)` vanishes exactly when every continuous character `G → 𝔽₂` lifts to `ℤ/4`.
-* `TauCeti.forall_exists_zmodFourReduction_eq_iff_of_topologicalAbelianization`: whether every
-  continuous character `G → 𝔽₂` lifts to `ℤ/4` is decided on any model of the topological
-  abelianization of `G`, since both kinds of characters factor through it.
+* {forward}`ContinuousMonoidHom.zmodFourReduction`: the reduction modulo $`2` of a continuous
+  character $`\varphi : G \to \mathbb{Z}/4`, a continuous character $`G \to \mathbb{F}_2`.
+* {forward}`ContinuousMonoidHom.zmodFourReductionClass`: the class in $`H^1(G, \mathbb{F}_2)` of
+  that reduction;
+  {forward}`ContinuousMonoidHom.cohomFpLinearEquivContinuousZModDual_zmodFourReductionClass`
+  recovers the reduction as its character.
+* {forward}`ContinuousMonoidHom.zmodFourReductionClass_ne_zero`: the class is nonzero when
+  $`\varphi` takes an odd value.
+* {forward}`ContinuousMonoidHom.cupFp_zmodFourReductionClass_self_eq_zero`: *the cup square of the
+  class vanishes*.
+* {forward}`TauCeti.exists_zmodFourReductionClass_eq_of_cupFp_self_eq_zero`,
+  {forward}`TauCeti.cupFp_self_eq_zero_iff_exists_zmodFourReductionClass_eq`: *a class of
+  $`H^1(G, \mathbb{F}_2)` has vanishing cup square exactly when it is the class of the reduction of
+  a character $`G \to \mathbb{Z}/4`*.
+* {forward}`TauCeti.forall_cupFp_self_eq_zero_iff_forall_exists_zmodFourReduction_eq`: every cup
+  square on $`H^1(G, \mathbb{F}_2)` vanishes exactly when every continuous character
+  $`G \to \mathbb{F}_2` lifts to $`\mathbb{Z}/4`.
+* {forward}`TauCeti.forall_exists_zmodFourReduction_eq_iff_of_topologicalAbelianization`: whether
+  every continuous character $`G \to \mathbb{F}_2` lifts to $`\mathbb{Z}/4` is decided on any model
+  of the topological abelianization of $`G`, since both kinds of characters factor through it.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Springer (1997), Chapter I, §4.5.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Springer (2008),
+* J.-P. Serre, _Galois Cohomology_, Springer (1997), Chapter I, §4.5.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Springer (2008),
   (3.9.10).
 -/
 
@@ -78,19 +91,19 @@ attribute [local instance 2000] Ring.toAddCommGroup
 variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   (φ : G →ₜ* Multiplicative (ZMod 4))
 
-/-! ### The reduction modulo `2` and its class -/
+/-! ### The reduction modulo $`2` and its class -/
 
 omit [IsTopologicalGroup G] in
-/-- **The reduction modulo `2` of a continuous character `φ : G →ₜ* ℤ/4`**: the continuous
-character `g ↦ φ g mod 2` of `G` with values in `𝔽₂`, as an element of the continuous `𝔽₂`-dual of
-`G`. -/
+/-- *The reduction modulo $`2` of a continuous character {lean}`φ : G →ₜ* ℤ/4`*: the continuous
+character $`g \mapsto \varphi(g) \bmod 2` of {lean}`G` with values in $`\mathbb{F}_2`, as an element
+of the continuous $`\mathbb{F}_2`-dual of {lean}`G`. -/
 def _root_.ContinuousMonoidHom.zmodFourReduction : continuousZModDual 2 G :=
   Additive.ofMul
     ((⟨(ZMod.castHom (by norm_num : (2 : ℕ) ∣ 4) (ZMod 2)).toAddMonoidHom.toMultiplicative,
       continuous_of_discreteTopology⟩ : Multiplicative (ZMod 4) →ₜ* Multiplicative (ZMod 2)).comp φ)
 
 omit [IsTopologicalGroup G] in
-/-- The reduction of `φ` takes the value `φ g mod 2` at `g`. -/
+/-- The reduction of {lean}`φ` takes the value $`\varphi(g) \bmod 2` at {lean}`g`. -/
 @[simp]
 theorem _root_.ContinuousMonoidHom.zmodFourReduction_apply (g : G) :
     Multiplicative.toAdd (Additive.toMul φ.zmodFourReduction g) =
@@ -98,22 +111,22 @@ theorem _root_.ContinuousMonoidHom.zmodFourReduction_apply (g : G) :
   rw [_root_.ContinuousMonoidHom.zmodFourReduction]
   rfl
 
-/-- **The class in `H¹(G, 𝔽₂)` of the reduction modulo `2` of a continuous character
-`φ : G →ₜ* ℤ/4`**: the class attached to the character `φ.zmodFourReduction` by the identification
-`TauCeti.cohomFpLinearEquivContinuousZModDual` of `H¹(G, 𝔽₂)` with the continuous `𝔽₂`-dual of
-`G`. -/
+/-- *The class in $`H^1(G, \mathbb{F}_2)` of the reduction modulo $`2` of a continuous character
+{lean}`φ : G →ₜ* ℤ/4`*: the class attached to the character {lean}`φ.zmodFourReduction` by the
+identification {name}`TauCeti.cohomFpLinearEquivContinuousZModDual` of $`H^1(G, \mathbb{F}_2)` with
+the continuous $`\mathbb{F}_2`-dual of {lean}`G`. -/
 noncomputable def _root_.ContinuousMonoidHom.zmodFourReductionClass : cohomFp 2 G 1 :=
   (cohomFpLinearEquivContinuousZModDual 2 G).symm φ.zmodFourReduction
 
-/-- **The character of the class of the reduction of `φ` is the reduction of `φ`.** -/
+/-- *The character of the class of the reduction of {lean}`φ` is the reduction of {lean}`φ`.* -/
 @[simp]
 theorem _root_.ContinuousMonoidHom.cohomFpLinearEquivContinuousZModDual_zmodFourReductionClass :
     cohomFpLinearEquivContinuousZModDual 2 G φ.zmodFourReductionClass = φ.zmodFourReduction :=
   (cohomFpLinearEquivContinuousZModDual 2 G).apply_symm_apply _
 
 omit [IsTopologicalGroup G] in
-/-- `φ : G →ₜ* ℤ/4` reduces to the character `χ : G → 𝔽₂` exactly when `φ g mod 2 = χ g` for
-every `g`. -/
+/-- {lean}`φ : G →ₜ* ℤ/4` reduces to the character $`\chi : G \to \mathbb{F}_2` exactly when
+$`\varphi(g) \bmod 2 = \chi(g)` for every $`g`. -/
 theorem _root_.ContinuousMonoidHom.zmodFourReduction_eq_iff (χ : continuousZModDual 2 G) :
     φ.zmodFourReduction = χ ↔ ∀ g, ZMod.castHom (by norm_num : (2 : ℕ) ∣ 4) (ZMod 2)
       (Multiplicative.toAdd (φ g)) = Multiplicative.toAdd (Additive.toMul χ g) := by
@@ -123,8 +136,8 @@ theorem _root_.ContinuousMonoidHom.zmodFourReduction_eq_iff (χ : continuousZMod
   apply Multiplicative.toAdd.injective
   rw [φ.zmodFourReduction_apply, h]
 
-/-- **The class of the reduction of `φ` is nonzero when `φ` takes an odd value**: its character
-takes the value `φ g mod 2 ≠ 0` at `g`. -/
+/-- *The class of the reduction of {lean}`φ` is nonzero when {lean}`φ` takes an odd value*: its
+character takes the value $`\varphi(g) \bmod 2 \ne 0` at {lean}`g`. -/
 theorem _root_.ContinuousMonoidHom.zmodFourReductionClass_ne_zero {g : G}
     (hg : ZMod.castHom (by norm_num : (2 : ℕ) ∣ 4) (ZMod 2) (Multiplicative.toAdd (φ g)) ≠ 0) :
     φ.zmodFourReductionClass ≠ 0 := by
@@ -135,8 +148,8 @@ theorem _root_.ContinuousMonoidHom.zmodFourReductionClass_ne_zero {g : G}
 
 /-! ### The cup square -/
 
-/-- The homogeneous one-cochain `(g₀, g₁) ↦ ⌊φ (g₀⁻¹ g₁) / 2⌋` of `G` with trivial `𝔽₂`
-coefficients, the carry of `φ`. -/
+/-- The homogeneous one-cochain $`(g_0, g_1) \mapsto \lfloor \varphi(g_0^{-1} g_1) / 2 \rfloor` of
+{lean}`G` with trivial $`\mathbb{F}_2` coefficients, the carry of {lean}`φ`. -/
 private noncomputable def carryFourCochain : (homogeneousCochains (trivialFp 2 G)).X 1 :=
   ⟨ContinuousMap.curry ⟨fun q : G × G ↦
       (trivialFpEquiv 2 G).symm (ZMod.carryFour (Multiplicative.toAdd (φ (q.1⁻¹ * q.2)))), by
@@ -149,8 +162,8 @@ private noncomputable def carryFourCochain : (homogeneousCochains (trivialFp 2 G
       ContinuousMap.curry_apply, ContinuousMap.coe_mk]
     rw [mul_inv_rev, inv_inv, mul_assoc, mul_inv_cancel_left]⟩
 
-/-- The value of `carryFourCochain φ` at `(g₀, g₁)` is `⌊φ (g₀⁻¹ g₁) / 2⌋`, lifted into the
-coefficient object. -/
+/-- The value of {lean}`carryFourCochain φ` at $`(g_0, g_1)` is
+$`\lfloor \varphi(g_0^{-1} g_1) / 2 \rfloor`, lifted into the coefficient object. -/
 -- Not a `simp` lemma: the carrier of the homogeneous cochains is the iterated function space
 -- `C(G, C(G, X.V))` only after unfolding the coinduction, which `simp` does not do when matching
 -- the left-hand side; use it with `rw`.
@@ -159,9 +172,10 @@ private theorem carryFourCochain_apply (g₀ g₁ : G) :
       (trivialFpEquiv 2 G).symm (ZMod.carryFour (Multiplicative.toAdd (φ (g₀⁻¹ * g₁)))) :=
   (rfl)
 
-/-- **The cup square of a class of `H¹(G, 𝔽₂)` that lifts to `ℤ/4` vanishes.** The cup square of
-the cocycle `(g₀, g₁) ↦ φ (g₀⁻¹ g₁) mod 2` is the coboundary of the homogeneous one-cochain
-`(g₀, g₁) ↦ ⌊φ (g₀⁻¹ g₁) / 2⌋`, by the carry identity `ZMod.carryFour_add`. -/
+/-- *The cup square of a class of $`H^1(G, \mathbb{F}_2)` that lifts to $`\mathbb{Z}/4` vanishes.*
+The cup square of the cocycle $`(g_0, g_1) \mapsto \varphi(g_0^{-1} g_1) \bmod 2` is the coboundary
+of the homogeneous one-cochain $`(g_0, g_1) \mapsto \lfloor \varphi(g_0^{-1} g_1) / 2 \rfloor`, by
+the carry identity {name}`ZMod.carryFour_add`. -/
 @[simp]
 theorem _root_.ContinuousMonoidHom.cupFp_zmodFourReductionClass_self_eq_zero :
     cupFp 2 G φ.zmodFourReductionClass φ.zmodFourReductionClass = 0 := by
@@ -191,13 +205,14 @@ theorem _root_.ContinuousMonoidHom.cupFp_zmodFourReductionClass_self_eq_zero :
     ← ZMod.neg_eq_self_mod_two (ZMod.cast _ * _), ZMod.carryFour_add]
   abel
 
-/-! ### The converse: a class with vanishing cup square lifts to `ℤ/4` -/
+/-! ### The converse: a class with vanishing cup square lifts to $`\mathbb{Z}/4` -/
 
 omit φ in
-/-- **A class of `H¹(G, 𝔽₂)` with vanishing cup square is the class of the reduction of a
-character `G → ℤ/4`.** If the cup square of the class of `χ : G → 𝔽₂` vanishes, its cup cocycle
-`(g₀, g₁, g₂) ↦ χ(g₀⁻¹ g₁) χ(g₁⁻¹ g₂)` is the coboundary of a homogeneous one-cochain `ψ`, and
-`g ↦ χ(g) + 2 ψ(1, g)` is a continuous character `G → ℤ/4` reducing to `χ`. -/
+/-- *A class of $`H^1(G, \mathbb{F}_2)` with vanishing cup square is the class of the reduction of a
+character $`G \to \mathbb{Z}/4`.* If the cup square of the class of $`\chi : G \to \mathbb{F}_2`
+vanishes, its cup cocycle $`(g_0, g_1, g_2) \mapsto \chi(g_0^{-1} g_1) \chi(g_1^{-1} g_2)` is the
+coboundary of a homogeneous one-cochain $`\psi`, and $`g \mapsto \chi(g) + 2 \psi(1, g)` is a
+continuous character $`G \to \mathbb{Z}/4` reducing to $`\chi`. -/
 theorem exists_zmodFourReductionClass_eq_of_cupFp_self_eq_zero {a : cohomFp 2 G 1}
     (h : cupFp 2 G a a = 0) :
     ∃ φ : G →ₜ* Multiplicative (ZMod 4), φ.zmodFourReductionClass = a := by
@@ -252,16 +267,16 @@ theorem exists_zmodFourReductionClass_eq_of_cupFp_self_eq_zero {a : cohomFp 2 G 
   exact fun g ↦ ZMod.cast_cast_add_two_mul_cast _ _
 
 omit φ in
-/-- **Bockstein exactness on `H¹(G, 𝔽₂)`**: a class has vanishing cup square exactly when it is
-the class of the reduction modulo `2` of a continuous character `G → ℤ/4`. -/
+/-- *Bockstein exactness on $`H^1(G, \mathbb{F}_2)`*: a class has vanishing cup square exactly when
+it is the class of the reduction modulo $`2` of a continuous character $`G \to \mathbb{Z}/4`. -/
 theorem cupFp_self_eq_zero_iff_exists_zmodFourReductionClass_eq (a : cohomFp 2 G 1) :
     cupFp 2 G a a = 0 ↔ ∃ φ : G →ₜ* Multiplicative (ZMod 4), φ.zmodFourReductionClass = a :=
   ⟨exists_zmodFourReductionClass_eq_of_cupFp_self_eq_zero,
     fun ⟨φ, hφ⟩ ↦ hφ ▸ φ.cupFp_zmodFourReductionClass_self_eq_zero⟩
 
 omit φ in
-/-- **Every cup square on `H¹(G, 𝔽₂)` vanishes exactly when every continuous character `G → 𝔽₂`
-lifts to a continuous character `G → ℤ/4`.** -/
+/-- *Every cup square on $`H^1(G, \mathbb{F}_2)` vanishes exactly when every continuous character
+$`G \to \mathbb{F}_2` lifts to a continuous character $`G \to \mathbb{Z}/4`.* -/
 theorem forall_cupFp_self_eq_zero_iff_forall_exists_zmodFourReduction_eq :
     (∀ a : cohomFp 2 G 1, cupFp 2 G a a = 0) ↔
       ∀ χ : continuousZModDual 2 G, ∃ φ : G →ₜ* Multiplicative (ZMod 4),
@@ -279,10 +294,11 @@ theorem forall_cupFp_self_eq_zero_iff_forall_exists_zmodFourReduction_eq :
 /-! ### Transport of lifting problems along the abelianization -/
 
 omit φ in
-/-- **Lifting characters from `𝔽₂` to `ℤ/4` is decided on the abelianization.** For a model
-`A ≅ G^{ab}` of the topological abelianization of `G`, every continuous character `G → 𝔽₂` lifts
-to a continuous character `G → ℤ/4` exactly when every continuous character `A → 𝔽₂` does: both
-kinds of characters factor through `G^{ab}`. -/
+/-- *Lifting characters from $`\mathbb{F}_2` to $`\mathbb{Z}/4` is decided on the abelianization.*
+For a model $`A \cong G^{ab}` of the topological abelianization of {lean}`G`, every continuous
+character $`G \to \mathbb{F}_2` lifts to a continuous character $`G \to \mathbb{Z}/4` exactly when
+every continuous character $`A \to \mathbb{F}_2` does: both kinds of characters factor through
+$`G^{ab}`. -/
 theorem forall_exists_zmodFourReduction_eq_iff_of_topologicalAbelianization
     {A : Type*} [Group A] [TopologicalSpace A] (e : TopologicalAbelianization G ≃ₜ* A) :
     (∀ χ : continuousZModDual 2 G, ∃ φ : G →ₜ* Multiplicative (ZMod 4),

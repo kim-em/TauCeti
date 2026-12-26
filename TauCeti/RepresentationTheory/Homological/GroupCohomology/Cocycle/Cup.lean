@@ -9,17 +9,19 @@ public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LongExact
 public import TauCeti.RepresentationTheory.Rep.TensorInvariant
 import TauCeti.RepresentationTheory.Homological.GroupCohomology.Functoriality
 
+set_option doc.verso true
+
 /-!
 # Cup product of two crossed homomorphisms
 
-For representations `M` and `N` of a group `G`, the inhomogeneous cup product sends
-`x ∈ Z¹(G, M)` and `y ∈ Z¹(G, N)` to the two-cocycle `(g, h) ↦ x(g) ⊗ g y(h)`.
+For representations $`M` and $`N` of a group $`G`, the inhomogeneous cup product sends
+$`x \in Z^1(G, M)` and $`y \in Z^1(G, N)` to the two-cocycle $`(g, h) \mapsto x(g) \otimes g y(h)`.
 This representative makes it possible to compare products with connecting maps
 computed by lifting cochains.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Chapter V, §3.
+* K. S. Brown, _Cohomology of Groups_, Chapter V, §3.
 -/
 
 public noncomputable section
@@ -63,9 +65,9 @@ open _root_.groupCohomology
 
 variable {k G : Type u} [CommRing k] [Group G] {S : ShortComplex (Rep k G)} {N : Rep k G}
 
-/-- Suppose an invariant `a` lifts to `b` with coboundary represented by `x` in the first
-term of a short complex. If the sequence tensored with `N` is short exact, its connecting
-map sends the class of `a ⊗ y` to that of `x ∪ y`. -/
+/-- Suppose an invariant {lean}`a` lifts to {lean}`b` with coboundary represented by {lean}`x` in
+the first term of a short complex. If the sequence tensored with {lean}`N` is short exact, its
+connecting map sends the class of $`a \otimes y` to that of $`x \cup y`. -/
 theorem δ₁_tensorInvariant_cup (h : (S.map (tensorRight N)).ShortExact)
     (a : S.X₃.ρ.invariants) (b : S.X₂) (hb : S.g.hom b = a)
     (x : cocycles₁ S.X₁) (hx : S.f.hom ∘ x = d₀₁ S.X₂ b) (y : cocycles₁ N) :

@@ -10,44 +10,54 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Inflation.
 public import TauCeti.RepresentationTheory.Rep.OfDistribMulAction
 
 import TauCeti.RepresentationTheory.Homological.GroupCohomology.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Inflation and restriction against Mathlib's `groupCohomology`
+# Inflation and restriction against Mathlib's {name}`groupCohomology`
 
-Let `N` be a normal subgroup of a discrete group `G` and `M` a `G`-module, and write
-`A = Rep.ofDistribMulAction ℤ G M`. Mathlib's inflation-restriction sequence
-`groupCohomology.HInfRes A N n` runs
+Let $`N` be a normal subgroup of a discrete group $`G` and $`M` a $`G`-module, and write $`A` for
+{name}`Rep.ofDistribMulAction` applied to $`\mathbb{Z}`, $`G` and $`M`. Mathlib's
+inflation-restriction sequence {name}`groupCohomology.HInfRes` for $`A`, $`N` and $`n` runs
 
-```text
+```
 Hⁿ(G ⧸ N, A.quotientToInvariants N) → Hⁿ(G, A) → Hⁿ(N, Rep.res N.subtype A)
 ```
 
-and the explicit five-term sequence of `TauCeti.ContCohomology` runs
-`Hⁿ(G ⧸ N, M ^ N) → Hⁿ(G, M) → Hⁿ(N, M)` for `n = 1, 2`. The coefficients `M ^ N` of the explicit
-quotient cohomology are `FixedPoints.addSubgroup N M`, while Mathlib's are the invariants of the
-restriction of `A` to `N` with the representation `Representation.quotientToInvariants`; both are
-the same elements of `M` (`TauCeti.fixedPointsAddEquivQuotientToInvariants`, in
-`TauCeti.RepresentationTheory.Rep.OfDistribMulAction`). Along
-this identification, `explicitH1AddEquivGroupCohomology` and `explicitH2AddEquivGroupCohomology`
-identify the explicit cohomology of `G ⧸ N` with Mathlib's
-(`TauCeti.ContCohomology.explicitH1QuotientIsoGroupCohomology`,
-`TauCeti.ContCohomology.explicitH2QuotientIsoGroupCohomology`), and the comparisons carry explicit
-inflation `explicitInfl1`, `explicitInfl2` to Mathlib's `(HInfRes A N n).f`. Restriction is
-compared, for any subgroups matched along a compatible pair, by
-`TauCeti.ContCohomology.explicitH1AddEquivGroupCohomology_explicitRes1` and
-`TauCeti.ContCohomology.explicitH2AddEquivGroupCohomology_explicitRes2`.
+and the explicit five-term sequence of the TauCeti.ContCohomology namespace runs
+$`H^n(G / N, M^N) \to H^n(G, M) \to H^n(N, M)` for $`n = 1, 2`. The coefficients $`M^N` of the
+explicit quotient cohomology are {name}`FixedPoints.addSubgroup` applied to $`N` and $`M`, while
+Mathlib's are the invariants of the restriction of $`A` to $`N` with the representation
+{name}`Representation.quotientToInvariants`; both are the same elements of $`M`
+({name}`TauCeti.fixedPointsAddEquivQuotientToInvariants`, in
+{module}`TauCeti.RepresentationTheory.Rep.OfDistribMulAction`). Along this identification,
+{name (full := TauCeti.ContCohomology.explicitH1AddEquivGroupCohomology)}`explicitH1AddEquivGroupCohomology`
+and
+{name (full := TauCeti.ContCohomology.explicitH2AddEquivGroupCohomology)}`explicitH2AddEquivGroupCohomology`
+identify the explicit cohomology of $`G / N` with Mathlib's
+({forward}`TauCeti.ContCohomology.explicitH1QuotientIsoGroupCohomology`,
+{forward}`TauCeti.ContCohomology.explicitH2QuotientIsoGroupCohomology`), and the comparisons carry
+explicit inflation {forward_lean (ns := TauCeti.ContCohomology)}`explicitInfl1`,
+{forward_lean (ns := TauCeti.ContCohomology)}`explicitInfl2` to Mathlib's
+{name (full := CategoryTheory.ShortComplex.f)}`f` of
+{name (full := groupCohomology.HInfRes)}`HInfRes` for $`A`, $`N` and $`n`. Restriction is compared,
+for any subgroups matched along a compatible pair, by
+{name}`TauCeti.ContCohomology.explicitH1AddEquivGroupCohomology_explicitRes1` and
+{name}`TauCeti.ContCohomology.explicitH2AddEquivGroupCohomology_explicitRes2`.
 
 ## Main definitions
 
-* `TauCeti.ContCohomology.explicitH1QuotientIsoGroupCohomology` and
-  `TauCeti.ContCohomology.explicitH2QuotientIsoGroupCohomology`: the explicit `Hⁿ(G ⧸ N, M ^ N)`
-  is Mathlib's `Hⁿ(G ⧸ N, A.quotientToInvariants N)`.
+* {forward}`TauCeti.ContCohomology.explicitH1QuotientIsoGroupCohomology` and
+  {forward}`TauCeti.ContCohomology.explicitH2QuotientIsoGroupCohomology`: the explicit
+  $`H^n(G / N, M^N)` is Mathlib's $`H^n` of $`G / N` with coefficients
+  {name}`Rep.quotientToInvariants` of $`A` and $`N`.
 
 ## Main results
 
-* `TauCeti.ContCohomology.explicitH1IsoGroupCohomology_explicitInfl1` and
-  `TauCeti.ContCohomology.explicitH2IsoGroupCohomology_explicitInfl2`: the comparisons carry
-  explicit inflation to Mathlib's inflation.
+* {forward}`TauCeti.ContCohomology.explicitH1IsoGroupCohomology_explicitInfl1` and
+  {forward}`TauCeti.ContCohomology.explicitH2IsoGroupCohomology_explicitInfl2`: the comparisons
+  carry explicit inflation to Mathlib's inflation.
 -/
 
 public section
@@ -62,40 +72,42 @@ variable (G : Type) [Group G] [TopologicalSpace G] [DiscreteTopology G]
 
 attribute [local instance] TauCeti.continuousSMul_quotient_fixedPoints_of_discreteTopology
 
-/-- **Explicit `H¹(G ⧸ N, M ^ N)` is Mathlib's `H¹(G ⧸ N, A.quotientToInvariants N)`**, along
-`fixedPointsAddEquivQuotientToInvariants`. -/
+/-- *Explicit $`H^1(G / N, M^N)` is Mathlib's $`H^1` of $`G / N` with coefficients
+{name}`Rep.quotientToInvariants` of $`A` and $`N`*, along
+{name}`fixedPointsAddEquivQuotientToInvariants`. -/
 noncomputable def explicitH1QuotientIsoGroupCohomology :
     H1 (G ⧸ N) (FixedPoints.addSubgroup N M) ≃+
       groupCohomology ((Rep.ofDistribMulAction ℤ G M).quotientToInvariants N) 1 :=
   explicitH1AddEquivGroupCohomology (.refl (G ⧸ N)) (fixedPointsAddEquivQuotientToInvariants M N)
     (fixedPointsAddEquivQuotientToInvariants_smul M N)
 
-/-- **Explicit `H²(G ⧸ N, M ^ N)` is Mathlib's `H²(G ⧸ N, A.quotientToInvariants N)`**, along
-`fixedPointsAddEquivQuotientToInvariants`. -/
+/-- *Explicit $`H^2(G / N, M^N)` is Mathlib's $`H^2` of $`G / N` with coefficients
+{name}`Rep.quotientToInvariants` of $`A` and $`N`*, along
+{name}`fixedPointsAddEquivQuotientToInvariants`. -/
 noncomputable def explicitH2QuotientIsoGroupCohomology :
     H2 (G ⧸ N) (FixedPoints.addSubgroup N M) ≃+
       groupCohomology ((Rep.ofDistribMulAction ℤ G M).quotientToInvariants N) 2 :=
   explicitH2AddEquivGroupCohomology (.refl (G ⧸ N)) (fixedPointsAddEquivQuotientToInvariants M N)
     (fixedPointsAddEquivQuotientToInvariants_smul M N)
 
-/-- `explicitH1QuotientIsoGroupCohomology` is the compatible-pair comparison along the identity of
-`G ⧸ N` and `fixedPointsAddEquivQuotientToInvariants`. -/
+/-- {name}`explicitH1QuotientIsoGroupCohomology` is the compatible-pair comparison along the
+identity of $`G / N` and {name}`fixedPointsAddEquivQuotientToInvariants`. -/
 theorem explicitH1QuotientIsoGroupCohomology_def :
     explicitH1QuotientIsoGroupCohomology G M N =
       explicitH1AddEquivGroupCohomology (.refl (G ⧸ N))
         (fixedPointsAddEquivQuotientToInvariants M N)
         (fixedPointsAddEquivQuotientToInvariants_smul M N) := (rfl)
 
-/-- `explicitH2QuotientIsoGroupCohomology` is the compatible-pair comparison along the identity of
-`G ⧸ N` and `fixedPointsAddEquivQuotientToInvariants`. -/
+/-- {name}`explicitH2QuotientIsoGroupCohomology` is the compatible-pair comparison along the
+identity of $`G / N` and {name}`fixedPointsAddEquivQuotientToInvariants`. -/
 theorem explicitH2QuotientIsoGroupCohomology_def :
     explicitH2QuotientIsoGroupCohomology G M N =
       explicitH2AddEquivGroupCohomology (.refl (G ⧸ N))
         (fixedPointsAddEquivQuotientToInvariants M N)
         (fixedPointsAddEquivQuotientToInvariants_smul M N) := (rfl)
 
-/-- `explicitH1QuotientIsoGroupCohomology` sends the class of a cocycle `z` to the class of
-`z` read in the invariants. -/
+/-- {name}`explicitH1QuotientIsoGroupCohomology` sends the class of a cocycle {lean}`z` to the class
+of {lean}`z` read in the invariants. -/
 theorem explicitH1QuotientIsoGroupCohomology_mk (z : Z1 (G ⧸ N) (FixedPoints.addSubgroup N M))
     (c : cocycles₁ ((Rep.ofDistribMulAction ℤ G M).quotientToInvariants N))
     (hc : ∀ q, c q = fixedPointsAddEquivQuotientToInvariants M N ((z : G ⧸ N → _) q)) :
@@ -105,8 +117,8 @@ theorem explicitH1QuotientIsoGroupCohomology_mk (z : Z1 (G ⧸ N) (FixedPoints.a
     (fixedPointsAddEquivQuotientToInvariants M N)
     (fixedPointsAddEquivQuotientToInvariants_smul M N) z c hc
 
-/-- `explicitH2QuotientIsoGroupCohomology` sends the class of a cocycle `z` to the class of
-`z` read in the invariants. -/
+/-- {name}`explicitH2QuotientIsoGroupCohomology` sends the class of a cocycle {lean}`z` to the class
+of {lean}`z` read in the invariants. -/
 theorem explicitH2QuotientIsoGroupCohomology_mk (z : Z2 (G ⧸ N) (FixedPoints.addSubgroup N M))
     (c : cocycles₂ ((Rep.ofDistribMulAction ℤ G M).quotientToInvariants N))
     (hc : ∀ q, c q = fixedPointsAddEquivQuotientToInvariants M N
@@ -117,8 +129,9 @@ theorem explicitH2QuotientIsoGroupCohomology_mk (z : Z2 (G ⧸ N) (FixedPoints.a
     (fixedPointsAddEquivQuotientToInvariants M N)
     (fixedPointsAddEquivQuotientToInvariants_smul M N) z c hc
 
-/-- **Explicit inflation in degree one is Mathlib's inflation**: the comparisons carry
-`explicitInfl1` to `(groupCohomology.HInfRes A N 1).f`. -/
+/-- *Explicit inflation in degree one is Mathlib's inflation*: the comparisons carry
+{name}`explicitInfl1` to {name (full := CategoryTheory.ShortComplex.f)}`f` of
+{name (full := groupCohomology.HInfRes)}`groupCohomology.HInfRes` for $`A`, $`N` and $`1`. -/
 theorem explicitH1IsoGroupCohomology_explicitInfl1
     (x : H1 (G ⧸ N) (FixedPoints.addSubgroup N M)) :
     explicitH1IsoGroupCohomology G M (explicitInfl1 G M N x) =
@@ -140,8 +153,9 @@ theorem explicitH1IsoGroupCohomology_explicitInfl1
     -- `quotientToInvariants_lift` is the abbreviation `Submodule.subtype`.
     exact (fixedPointsAddEquivQuotientToInvariants_apply_coe M N _).symm
 
-/-- **Explicit inflation in degree two is Mathlib's inflation**: the comparisons carry
-`explicitInfl2` to `(groupCohomology.HInfRes A N 2).f`. -/
+/-- *Explicit inflation in degree two is Mathlib's inflation*: the comparisons carry
+{name}`explicitInfl2` to {name (full := CategoryTheory.ShortComplex.f)}`f` of
+{name (full := groupCohomology.HInfRes)}`groupCohomology.HInfRes` for $`A`, $`N` and $`2`. -/
 theorem explicitH2IsoGroupCohomology_explicitInfl2
     (x : H2 (G ⧸ N) (FixedPoints.addSubgroup N M)) :
     explicitH2IsoGroupCohomology G M (explicitInfl2 G M N x) =

@@ -8,43 +8,50 @@ module
 public import TauCeti.GroupTheory.GroupExtension.FactorSetOfSection
 public import TauCeti.GroupTheory.GroupExtension.Quotient.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Transgression.Character
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The transgression of a character is minus the pushforward of the extension class
 
-Let `N` be a normal subgroup of a discrete group `G` and `M` a topological `G`-module on which
-`G` acts trivially. A set-theoretic section `σ` of `G → G ⧸ N` has the factor set
-`α (a, b) = σ a * σ b * (σ (a * b))⁻¹ ∈ N` (`TauCeti.GroupExtension.factorSetFun` for the quotient
-extension `Subgroup.quotientExtension N`), and pushing it forward along a character `χ : N → M`
-invariant under conjugation by `G` gives a `2`-cocycle `χ ∘ α` on `G ⧸ N`
-(`TauCeti.ContCohomology.factorSetCocycle`). When `N` is abelian this is the image under `χ` of a
-cocycle representing the class of the extension `1 → N → G → G ⧸ N → 1`.
+Let $`N` be a normal subgroup of a discrete group $`G` and $`M` a topological $`G`-module on which
+$`G` acts trivially. A set-theoretic section $`\sigma` of $`G \to G / N` has the factor set
+$`\alpha(a, b) = \sigma(a) \sigma(b) (\sigma(a b))^{-1} \in N`
+({name}`TauCeti.GroupExtension.factorSetFun` for the quotient extension
+{name}`Subgroup.quotientExtension` of $`N`), and pushing it forward along a character
+$`\chi : N \to M` invariant under conjugation by $`G` gives a $`2`-cocycle $`\chi \circ \alpha` on
+$`G / N` ({forward}`TauCeti.ContCohomology.factorSetCocycle`). When $`N` is abelian this is the
+image under $`\chi` of a cocycle representing the class of the extension
+$`1 \to N \to G \to G / N \to 1`.
 
 The transgression of an invariant character is minus this class
-(`TauCeti.ContCohomology.discreteTransgression_eq_neg_factorSetCocycle`): the cochain
-`g ↦ χ ((σ (g N))⁻¹ * g)` is a transgression lift of `χ`
-(`TauCeti.ContCohomology.sectionLift` with trivial conjugation primitives), and its coboundary at
-`(σ a, σ b)` is `-χ ((σ (a * b))⁻¹ * σ a * σ b) = -χ (α (a, b))`.
+({forward}`TauCeti.ContCohomology.discreteTransgression_eq_neg_factorSetCocycle`): the cochain
+$`g \mapsto \chi((\sigma(g N))^{-1} g)` is a transgression lift of $`\chi`
+({name}`TauCeti.ContCohomology.sectionLift` with trivial conjugation primitives), and its coboundary
+at $`(\sigma a, \sigma b)` is
+$`-\chi((\sigma(a b))^{-1} \sigma(a) \sigma(b)) = -\chi(\alpha(a, b))`.
 
 ## Main definitions
 
-* `TauCeti.ContCohomology.factorSetCocycle`: the `2`-cocycle `χ ∘ α` of a section and an invariant
-  character.
+* {forward}`TauCeti.ContCohomology.factorSetCocycle`: the $`2`-cocycle $`\chi \circ \alpha` of a
+  section and an invariant character.
 
 ## Main results
 
-* `TauCeti.ContCohomology.discreteTransgression_eq_neg_factorSetCocycle`: the transgression of an
-  invariant character `χ` is minus the class of `χ ∘ α`.
+* {forward}`TauCeti.ContCohomology.discreteTransgression_eq_neg_factorSetCocycle`: the transgression
+  of an invariant character $`\chi` is minus the class of $`\chi \circ \alpha`.
 
 ## References
 
 The statement used is the classical description of the transgression on
-`H¹(N, M)^{G ⧸ N} = Hom(N, M)^G`, for trivial coefficients, as the image of the extension class
-under the character, up to the sign convention; the proof follows the standard cochain argument.
+$`H^1(N, M)^{G / N} = \operatorname{Hom}(N, M)^G`, for trivial coefficients, as the image of the
+extension class under the character, up to the sign convention; the proof follows the standard
+cochain argument.
 
-* G. Hochschild and J.-P. Serre, *Cohomology of group extensions*, Trans. Amer. Math. Soc. 74
+* G. Hochschild and J.-P. Serre, _Cohomology of group extensions_, Trans. Amer. Math. Soc. 74
   (1953), 110–134.
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Ch. I, §6.
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Ch. I, §6.
 -/
 
 public section
@@ -69,7 +76,7 @@ variable (σ : N.quotientExtension.Section) (χ : N →* Multiplicative M)
 
 omit [ContinuousSMul G M] in
 include htriv hχ in
-/-- The pushforward along `χ` of the factor set of `σ` is a `2`-cocycle. -/
+/-- The pushforward along {lean}`χ` of the factor set of {lean}`σ` is a $`2`-cocycle. -/
 theorem factorSetFun_comp_mem_Z2 :
     (fun p : (G ⧸ N) × (G ⧸ N) =>
       (⟨Multiplicative.toAdd (χ (factorSetFun σ p)), fun n => htriv n _⟩ :
@@ -83,10 +90,11 @@ theorem factorSetFun_comp_mem_Z2 :
     quotient_smul_fixedPoints_addSubgroup_eq_of_smul_eq htriv]
   rw [add_comm (Multiplicative.toAdd (χ (factorSetFun σ (a * b, c)))), h]
 
-/-- **The pushforward of the factor set along an invariant character.** For a section `σ` of
-`G → G ⧸ N` and a character `χ : N → M` invariant under conjugation by `G`, the `2`-cocycle
-`(a, b) ↦ χ (σ a * σ b * (σ (a * b))⁻¹)` on `G ⧸ N` with values in `M = M ^ N`. When `N` is
-abelian, its class is the pushforward along `χ` of the class of the extension. -/
+/-- *The pushforward of the factor set along an invariant character.* For a section {lean}`σ` of
+$`G \to G / N` and a character $`\chi : N \to M` invariant under conjugation by {lean}`G`, the
+$`2`-cocycle $`(a, b) \mapsto \chi(\sigma(a) \sigma(b) (\sigma(a b))^{-1})` on $`G / N` with values
+in $`M = M^N`. When {lean}`N` is abelian, its class is the pushforward along {lean}`χ` of the class
+of the extension. -/
 noncomputable def factorSetCocycle : Z2 (G ⧸ N) (FixedPoints.addSubgroup N M) :=
   ⟨_, factorSetFun_comp_mem_Z2 htriv σ χ hχ⟩
 
@@ -97,10 +105,11 @@ theorem coe_factorSetCocycle_apply (p : (G ⧸ N) × (G ⧸ N)) :
       Multiplicative.toAdd (χ (factorSetFun σ p)) :=
   (rfl)
 
-/-- **The transgression of an invariant character is minus the pushforward of the extension
-class.** For a discrete group `G`, trivial coefficients `M` and a section `σ` of `G → G ⧸ N`, the
-transgression of a conjugation-invariant class of `H¹(N, M)`, that is of an invariant character
-`χ : N → M`, is minus the class of the cocycle `(a, b) ↦ χ (σ a * σ b * (σ (a * b))⁻¹)`. -/
+/-- *The transgression of an invariant character is minus the pushforward of the extension class.*
+For a discrete group {lean}`G`, trivial coefficients {lean}`M` and a section {lean}`σ` of
+$`G \to G / N`, the transgression of a conjugation-invariant class of $`H^1(N, M)`, that is of an
+invariant character $`\chi : N \to M`, is minus the class of the cocycle
+$`(a, b) \mapsto \chi(\sigma(a) \sigma(b) (\sigma(a b))^{-1})`. -/
 theorem discreteTransgression_eq_neg_factorSetCocycle (y : H1ConjInvariants G M N) :
     discreteTransgression G M N y =
       -(factorSetCocycle htriv σ

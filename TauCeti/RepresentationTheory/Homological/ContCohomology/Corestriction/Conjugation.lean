@@ -8,81 +8,91 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Conjugation.Restriction
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.TrivialF2
 public import TauCeti.Topology.Algebra.ConstMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Corestriction is invariant under conjugation
 
-Let `U` be an open subgroup of finite index in a profinite group `G`, let `g : G`, and let
-`V = gUg⁻¹`. Conjugation `κ : V → U`, `v ↦ g⁻¹ v g`, together with the action of `g` on a discrete
-`G`-module `M`, is a compatible pair, and so induces a map `(g)_* : Hⁿ(U, M) ⟶ Hⁿ(V, M)`. This file
-proves that corestriction does not see it, in every degree:
+Let $`U` be an open subgroup of finite index in a profinite group $`G`, let $`g : G`, and let
+$`V = gUg^{-1}`. Conjugation $`\kappa : V \to U`, $`v \mapsto g^{-1} v g`, together with the action
+of $`g` on a discrete $`G`-module $`M`, is a compatible pair, and so induces a map
+$`(g)_* : H^n(U, M) \longrightarrow H^n(V, M)`. This file proves that corestriction does not see it,
+in every degree:
 
-```text
+```
 cor_V ∘ (g)_* = cor_U : Hⁿ(U, M) ⟶ Hⁿ(G, M).
 ```
 
 Corestriction from a subgroup therefore depends on that subgroup only through its conjugacy class,
 once the subgroups in the class are identified by conjugation; for instance, corestriction along a
-finite field extension `L/K` does not depend on the embedding of `L` into the separable closure of
-`K` (`TauCeti.galoisCor_embedding_independent`).
+finite field extension $`L/K` does not depend on the embedding of $`L` into the separable closure of
+$`K`
+({name (scope := "TauCeti.FieldTheory.GaloisCohomology.Corestriction.Basic")}`TauCeti.galoisCor_embedding_independent`).
 
 The proof runs through Shapiro's lemma, by which corestriction is the coefficient map of the trace
-`Coind_U^G M → M` read through the Shapiro isomorphism. Conjugation by `g` gives a `G`-equivariant
-map of coinduced modules `TauCeti.DiscreteCoind.conj : Coind_U^G M → Coind_V^G M`,
-`f ↦ (x ↦ g • f (g⁻¹ x))`, which commutes with the traces (`TauCeti.DiscreteCoind.trace_conj`).
-On the Shapiro side, the two ways of passing from `Hⁿ(G, Coind_U^G M)` to `Hⁿ(V, M)` differ by the
-compatible pair of the inner automorphism `x ↦ g⁻¹ x g` of `G` and the action of `g`, which acts
-trivially on cohomology (`TauCeti.ContinuousCohomology.map_eq_id_of_inner`).
+$`\operatorname{Coind}_U^G M \to M` read through the Shapiro isomorphism. Conjugation by $`g` gives
+a $`G`-equivariant map of coinduced modules
+{name}`TauCeti.DiscreteCoind.conj` : $`\operatorname{Coind}_U^G M \to \operatorname{Coind}_V^G M`,
+$`f \mapsto (x \mapsto g \cdot f(g^{-1} x))`, which commutes with the traces
+({name}`TauCeti.DiscreteCoind.trace_conj`). On the Shapiro side, the two ways of passing from
+$`H^n(G, \operatorname{Coind}_U^G M)` to $`H^n(V, M)` differ by the compatible pair of the inner
+automorphism $`x \mapsto g^{-1} x g` of $`G` and the action of $`g`, which acts trivially on
+cohomology ({name}`TauCeti.ContinuousCohomology.map_eq_id_of_inner`).
 
 In degree one the same statement holds in the explicit inhomogeneous model over an arbitrary
-topological group, with no compactness of `G` and no discreteness of `M`
-(`TauCeti.ContCohomology.explicitCor1_explicitMap1_of_conj`). There it is an identity of
-cochains: right multiplication by `g⁻¹` is a bijection `G ⧸ U → G ⧸ V`, a transversal `t` of `U`
-gives the transversal `t' (xg⁻¹V) = t (xU) g⁻¹` of `V`, the transversal words are conjugate,
-`ℓ^{t'}_{xg⁻¹V}(γ) = g ℓᵗ_{xU}(γ) g⁻¹`, and so the corestriction cochain of the conjugated cocycle
-`v ↦ g • c (g⁻¹ v g)` for `t'` is the corestriction cochain of `c` for `t`.
+topological group, with no compactness of $`G` and no discreteness of $`M`
+({forward}`TauCeti.ContCohomology.explicitCor1_explicitMap1_of_conj`). There it is an identity of
+cochains: right multiplication by $`g^{-1}` is a bijection $`G / U \to G / V`, a transversal $`t` of
+$`U` gives the transversal $`t'(x g^{-1} V) = t(xU) \, g^{-1}` of $`V`, the transversal words are
+conjugate, $`\ell^{t'}_{x g^{-1} V}(\gamma) = g \, \ell^{t}_{xU}(\gamma) \, g^{-1}`, and so the
+corestriction cochain of the conjugated cocycle $`v \mapsto g \cdot c(g^{-1} v g)` for $`t'` is the
+corestriction cochain of $`c` for $`t`.
 
-For a normal subgroup `V`, conjugation `v ↦ g⁻¹ v g` of `V` and the action of `g` form a
-compatible pair, which induces the endomorphism `(g)_*` of `Hⁿ(V, M)`
-(`TauCeti.ContinuousCohomology.conjNormalMap`), the conjugation through which NSW (3.3.11)
-describes the kernel of corestriction. Under Shapiro's map it is the coefficient map
-of the conjugation `f ↦ (x ↦ g • f (g⁻¹ x))` of `Coind_V^G M`.
+For a normal subgroup $`V`, conjugation $`v \mapsto g^{-1} v g` of $`V` and the action of $`g` form
+a compatible pair, which induces the endomorphism $`(g)_*` of $`H^n(V, M)`
+({forward}`TauCeti.ContinuousCohomology.conjNormalMap`), the conjugation through which NSW (3.3.11)
+describes the kernel of corestriction. Under Shapiro's map it is the coefficient map of the
+conjugation $`f \mapsto (x \mapsto g \cdot f(g^{-1} x))` of $`\operatorname{Coind}_V^G M`.
 
 ## Main definitions
 
-* `TauCeti.ContinuousCohomology.conjNormalMap`: the conjugation `(g)_*` on `Hⁿ(V, M)` for a normal
-  subgroup `V`, in every degree.
+* {forward}`TauCeti.ContinuousCohomology.conjNormalMap`: the conjugation $`(g)_*` on $`H^n(V, M)`
+  for a normal subgroup $`V`, in every degree.
 
 ## Main results
 
-* `TauCeti.ContinuousCohomology.shapiroMap_comp_map_of_conj`: the Shapiro maps intertwine the
-  conjugation `(g)_*` with the coefficient map of the conjugation of coinduced modules.
-* `TauCeti.ContinuousCohomology.map_comp_corestriction_of_conj`: corestriction from `gUg⁻¹`
-  after conjugation `(g)_*` is corestriction from `U`, in every degree.
-* `TauCeti.trivialF2Map_comp_trivialF2CorMap_of_conj`: the same statement with trivial `𝔽₂`
-  coefficients, where `(g)_*` is pullback along `κ`.
-* `TauCeti.ContCohomology.explicitCor1_explicitMap1_of_conj`: the same statement in degree one
-  for the explicit inhomogeneous model, over any topological group, with the transversal
-  corestriction `explicitCor1`.
-* `TauCeti.ContCohomology.explicitCor2_explicitMap2_of_conj`: the same statement in degree two
-  for the explicit inhomogeneous model, with the transversal corestriction `explicitCor2`.
-* `TauCeti.ContinuousCohomology.shapiroMap_comp_conjNormalMap`: for a normal subgroup, Shapiro's
-  map intertwines `(g)_*` with the conjugation of `Coind_V^G M`.
-* `TauCeti.ContinuousCohomology.conjNormalMap_one`,
-  `TauCeti.ContinuousCohomology.conjNormalMap_comp`: `g ↦ (g)_*` is an action of `G` on
-  `Hⁿ(V, M)`, `(1)_* = 𝟙` and `(g)_* ≫ (h)_* = (h * g)_*`.
-* `TauCeti.ContinuousCohomology.conjNormalMap_naturality`: `(g)_*` is natural in the
+* {forward}`TauCeti.ContinuousCohomology.shapiroMap_comp_map_of_conj`: the Shapiro maps intertwine
+  the conjugation $`(g)_*` with the coefficient map of the conjugation of coinduced modules.
+* {forward}`TauCeti.ContinuousCohomology.map_comp_corestriction_of_conj`: corestriction from
+  $`gUg^{-1}` after conjugation $`(g)_*` is corestriction from $`U`, in every degree.
+* {forward}`TauCeti.trivialF2Map_comp_trivialF2CorMap_of_conj`: the same statement with trivial
+  $`\mathbb{F}_2` coefficients, where $`(g)_*` is pullback along $`\kappa`.
+* {forward}`TauCeti.ContCohomology.explicitCor1_explicitMap1_of_conj`: the same statement in degree
+  one for the explicit inhomogeneous model, over any topological group, with the transversal
+  corestriction {forward_lean (ns := TauCeti.ContCohomology)}`explicitCor1`.
+* {forward}`TauCeti.ContCohomology.explicitCor2_explicitMap2_of_conj`: the same statement in degree
+  two for the explicit inhomogeneous model, with the transversal corestriction
+  {forward_lean (ns := TauCeti.ContCohomology)}`explicitCor2`.
+* {forward}`TauCeti.ContinuousCohomology.shapiroMap_comp_conjNormalMap`: for a normal subgroup,
+  Shapiro's map intertwines $`(g)_*` with the conjugation of $`\operatorname{Coind}_V^G M`.
+* {forward}`TauCeti.ContinuousCohomology.conjNormalMap_one`,
+  {forward}`TauCeti.ContinuousCohomology.conjNormalMap_comp`: $`g \mapsto (g)_*` is an action of
+  $`G` on $`H^n(V, M)`, $`(1)_* = \mathbb{1}` and $`(g)_* \gg (h)_* = (h * g)_*`.
+* {forward}`TauCeti.ContinuousCohomology.conjNormalMap_naturality`: $`(g)_*` is natural in the
   coefficients.
-* `TauCeti.ContinuousCohomology.conjNormalMap_eq_map_of_smul_eq_self`: with trivial coefficients,
-  `(g)_*` is the pullback along conjugation alone.
-* `TauCeti.eqToHom_conjNormalMap_eqToHom`: with trivial `𝔽₂` coefficients, `(g)_*` is
-  `TauCeti.trivialF2Map` along the conjugation `u ↦ g⁻¹ u g` of the normal subgroup.
+* {forward}`TauCeti.ContinuousCohomology.conjNormalMap_eq_map_of_smul_eq_self`: with trivial
+  coefficients, $`(g)_*` is the pullback along conjugation alone.
+* {forward}`TauCeti.eqToHom_conjNormalMap_eqToHom`: with trivial $`\mathbb{F}_2` coefficients,
+  $`(g)_*` is {name}`TauCeti.trivialF2Map` along the conjugation $`u \mapsto g^{-1} u g` of the
+  normal subgroup.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Chapter I, §5,
-  for the conjugation maps `g_*` and their compatibility with corestriction.
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §§8–9, for conjugation on cohomology and the
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Chapter I, §5,
+  for the conjugation maps $`g_*` and their compatibility with corestriction.
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §§8–9, for conjugation on cohomology and the
   coinduced-module construction of the transfer.
 -/
 
@@ -110,11 +120,13 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 omit [CompactSpace G] [TotallyDisconnectedSpace G] [ContinuousSMul G M] in
 include hκ hf in
-/-- **The Shapiro map intertwines conjugation**: Shapiro's map for `U` followed by the conjugation
-`(g)_*` is the coefficient map of the conjugation `Coind_U^G M → Coind_V^G M` followed by Shapiro's
-map for `V`. Both are compatible-pair maps from `Hⁿ(G, Coind_U^G M)` to `Hⁿ(V, M)`; they differ by
-the pair of the inner automorphism `x ↦ g⁻¹ x g` of `G` and the action of `g`, which induces the
-identity (`exists_map_eq_id_conj_smul`, the step that uses local compactness of `G`). -/
+/-- *The Shapiro map intertwines conjugation*: Shapiro's map for {lean}`U` followed by the
+conjugation $`(g)_*` is the coefficient map of the conjugation
+$`\operatorname{Coind}_U^G M \to \operatorname{Coind}_V^G M` followed by Shapiro's map for
+{lean}`V`. Both are compatible-pair maps from $`H^n(G, \operatorname{Coind}_U^G M)` to $`H^n(V, M)`;
+they differ by the pair of the inner automorphism $`x \mapsto g^{-1} x g` of {lean}`G` and the
+action of {lean}`g`, which induces the identity ({name}`exists_map_eq_id_conj_smul`, the step that
+uses local compactness of {lean}`G`). -/
 theorem shapiroMap_comp_map_of_conj [LocallyCompactSpace G] (n : ℕ) :
     shapiroMap U M n ≫ _root_.ContinuousCohomology.resMap κ f n =
       coeffMap (ofDiscreteModuleMap
@@ -179,11 +191,12 @@ theorem shapiroMap_comp_map_of_conj [LocallyCompactSpace G] (n : ℕ) :
       (DiscreteCoind.eval_apply Φ))).trans (hFΦ Φ).symm
 
 include hκ hf in
-/-- **Corestriction is invariant under conjugation**, in every degree: for `g : G`, an open
-subgroup `U` of finite index and `V = gUg⁻¹`, corestriction from `V` after the conjugation
-`(g)_* : Hⁿ(U, M) ⟶ Hⁿ(V, M)` is corestriction from `U`. Here `(g)_*` is the map of the compatible
-pair of `κ : V → U`, `v ↦ g⁻¹ v g`, and the action of `g` on `M`; both are taken as hypotheses on
-their values, so that the statement applies to any presentation of the pair. -/
+/-- *Corestriction is invariant under conjugation*, in every degree: for $`g : G`, an open subgroup
+{lean}`U` of finite index and $`V = gUg^{-1}`, corestriction from {lean}`V` after the conjugation
+$`(g)_* : H^n(U, M) \longrightarrow H^n(V, M)` is corestriction from {lean}`U`. Here $`(g)_*` is the
+map of the compatible pair of $`\kappa : V \to U`, $`v \mapsto g^{-1} v g`, and the action of
+{lean}`g` on {lean}`M`; both are taken as hypotheses on their values, so that the statement applies
+to any presentation of the pair. -/
 @[reassoc]
 theorem map_comp_corestriction_of_conj (hVU : V = U.map (MulAut.conj g).toMonoidHom)
     (hU : IsOpen (U : Set G)) [U.FiniteIndex]
@@ -227,9 +240,9 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   (M : Type u) [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M]
   [DistribMulAction G M]
 
-/-- The compatible pair of conjugation `v ↦ g⁻¹ v g` of the normal subgroup `V`
-(`TauCeti.ContinuousAut.conjNormal g⁻¹`) and the action of `g` on `M`, which induces
-`conjNormalMap`. -/
+/-- The compatible pair of conjugation $`v \mapsto g^{-1} v g` of the normal subgroup {lean}`V`
+({lean}`(TauCeti.ContinuousAut.conjNormal g⁻¹ : ContinuousAut V)`) and the action of {lean}`g` on
+{lean}`M`, which induces {forward}`conjNormalMap`. -/
 noncomputable def conjNormalPair (g : G) :
     TopRep.res (ContinuousMonoidHom.ofClass
         (ContinuousAut.conjNormal g⁻¹ : ContinuousAut V) : V →* V) (ofDiscreteModule ℤ V M) ⟶
@@ -243,13 +256,14 @@ noncomputable def conjNormalPair (g : G) :
     congr 1
     group
 
-/-- The compatible pair `conjNormalPair V M g` acts on `M` as `g`. -/
+/-- The compatible pair {lean}`conjNormalPair V M g` acts on {lean}`M` as {lean}`g`. -/
 @[simp]
 theorem conjNormalPair_hom_apply (g : G) (m : M) : (conjNormalPair V M g).hom m = g • m :=
   ofDiscreteModulePair_hom_apply _ _ _ m
 
-/-- **Conjugation on the cohomology of a normal subgroup**, `(g)_* : Hⁿ(V, M) ⟶ Hⁿ(V, M)` in every
-degree: the map of the compatible pair of `v ↦ g⁻¹ v g` and the action of `g` on `M`. -/
+/-- *Conjugation on the cohomology of a normal subgroup*,
+$`(g)_* : H^n(V, M) \longrightarrow H^n(V, M)` in every degree: the map of the compatible pair of
+$`v \mapsto g^{-1} v g` and the action of {lean}`g` on {lean}`M`. -/
 noncomputable def conjNormalMap (g : G) (n : ℕ) :
     continuousCohomology n (ofDiscreteModule ℤ V M) ⟶
       continuousCohomology n (ofDiscreteModule ℤ V M) :=
@@ -258,7 +272,8 @@ noncomputable def conjNormalMap (g : G) (n : ℕ) :
     (conjNormalPair V M g) n
 
 -- Not `@[simp]`: `conjNormalMap` is the intended normal form, and this lemma unfolds it.
-/-- The defining equation of `conjNormalMap`: the map of the compatible pair `conjNormalPair`. -/
+/-- The defining equation of {name}`conjNormalMap`: the map of the compatible pair
+{name}`conjNormalPair`. -/
 theorem conjNormalMap_def (g : G) (n : ℕ) :
     conjNormalMap V M g n =
       _root_.ContinuousCohomology.resMap
@@ -266,7 +281,7 @@ theorem conjNormalMap_def (g : G) (n : ℕ) :
         (conjNormalPair V M g) n :=
   (rfl)
 
-/-- Conjugation by `1` is the identity of `Hⁿ(V, M)`. -/
+/-- Conjugation by $`1` is the identity of $`H^n(V, M)`. -/
 @[simp]
 theorem conjNormalMap_one (n : ℕ) : conjNormalMap V M 1 n = 𝟙 _ := by
   rw [conjNormalMap_def, ← _root_.ContinuousCohomology.resMap_id (ofDiscreteModule ℤ V M) n]
@@ -279,8 +294,8 @@ theorem conjNormalMap_one (n : ℕ) : conjNormalMap V M 1 n = 𝟙 _ := by
     _ _ (𝟙 (ofDiscreteModule ℤ V M)) fun m => ?_
   exact (one_smul G m).symm
 
-/-- **Conjugation is multiplicative**: conjugation by `g` followed by conjugation by `h` is
-conjugation by `h * g`. -/
+/-- *Conjugation is multiplicative*: conjugation by {lean}`g` followed by conjugation by {lean}`h`
+is conjugation by $`h \cdot g`. -/
 @[reassoc]
 theorem conjNormalMap_comp (g h : G) (n : ℕ) :
     conjNormalMap V M g n ≫ conjNormalMap V M h n = conjNormalMap V M (h * g) n := by
@@ -301,9 +316,9 @@ theorem conjNormalMap_comp (g h : G) (n : ℕ) :
   change (conjNormalPair V M h).hom ((conjNormalPair V M g).hom m) = (h * g) • m
   rw [conjNormalPair_hom_apply, conjNormalPair_hom_apply, smul_smul]
 
-/-- **Shapiro's map intertwines conjugation**: for a normal subgroup `V`, Shapiro's map followed by
-`(g)_*` is the coefficient map of the conjugation of `Coind_V^G M` by `g`, followed by Shapiro's
-map. -/
+/-- *Shapiro's map intertwines conjugation*: for a normal subgroup {lean}`V`, Shapiro's map followed
+by $`(g)_*` is the coefficient map of the conjugation of $`\operatorname{Coind}_V^G M` by {lean}`g`,
+followed by Shapiro's map. -/
 theorem shapiroMap_comp_conjNormalMap [LocallyCompactSpace G] (g : G) (n : ℕ) :
     shapiroMap V M n ≫ conjNormalMap V M g n =
       coeffMap (ofDiscreteModuleMap
@@ -316,8 +331,8 @@ theorem shapiroMap_comp_conjNormalMap [LocallyCompactSpace G] (g : G) (n : ℕ) 
   shapiroMap_comp_map_of_conj V V M g _ (fun v => by simp)
     (conjNormalPair V M g) (conjNormalPair_hom_apply V M g) n
 
-/-- **Conjugation is natural in the coefficients**: for a `G`-equivariant map `f : M → N`, the
-coefficient map of `f` on `Hⁿ(V, -)` commutes with `(g)_*`. -/
+/-- *Conjugation is natural in the coefficients*: for a {lean}`G`-equivariant map $`f : M \to N`,
+the coefficient map of {lean}`f` on $`H^n(V, -)` commutes with $`(g)_*`. -/
 theorem conjNormalMap_naturality (N : Type u) [AddCommGroup N] [TopologicalSpace N]
     [DiscreteTopology N] [DistribMulAction G N] (f : M →+[G] N) (g : G) (n : ℕ) :
     conjNormalMap V M g n ≫
@@ -336,9 +351,9 @@ theorem conjNormalMap_naturality (N : Type u) [AddCommGroup N] [TopologicalSpace
   rw [conjNormalPair_hom_apply, conjNormalPair_hom_apply]
   exact (_root_.map_smul f g m).symm
 
-/-- **Conjugation with trivial coefficients** is the pullback along `v ↦ g⁻¹ v g` alone: when `G`
-acts trivially on `M`, `(g)_*` is the map of the compatible pair of this conjugation and the
-identity of `M`. -/
+/-- *Conjugation with trivial coefficients* is the pullback along $`v \mapsto g^{-1} v g` alone:
+when {lean}`G` acts trivially on {lean}`M`, $`(g)_*` is the map of the compatible pair of this
+conjugation and the identity of {lean}`M`. -/
 theorem conjNormalMap_eq_map_of_smul_eq_self (htriv : ∀ (g : G) (m : M), g • m = m) (g : G)
     (n : ℕ) :
     conjNormalMap V M g n = _root_.ContinuousCohomology.resMap
@@ -353,7 +368,7 @@ theorem conjNormalMap_eq_map_of_smul_eq_self (htriv : ∀ (g : G) (m : M), g •
 
 end ContinuousCohomology
 
-/-! ### Trivial `𝔽₂` coefficients -/
+/-! ### Trivial $`\mathbb{F}_2` coefficients -/
 
 section TrivialF2
 
@@ -362,10 +377,10 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 attribute [local instance] TopRep.distribMulAction TopRep.smulCommClass
 
-/-- **Corestriction with trivial `𝔽₂` coefficients is invariant under conjugation**, in every
-degree: for `g : G`, an open subgroup `U` of finite index and `V = gUg⁻¹`, pullback along any
-continuous `κ : V → U` with `κ v = g⁻¹ v g` followed by corestriction from `V` is corestriction
-from `U`. -/
+/-- *Corestriction with trivial $`\mathbb{F}_2` coefficients is invariant under conjugation*, in
+every degree: for $`g : G`, an open subgroup {lean}`U` of finite index and $`V = gUg^{-1}`, pullback
+along any continuous $`\kappa : V \to U` with $`\kappa v = g^{-1} v g` followed by corestriction
+from {lean}`V` is corestriction from {lean}`U`. -/
 @[reassoc]
 theorem trivialF2Map_comp_trivialF2CorMap_of_conj (hU : IsOpen (U : Set G)) [U.FiniteIndex]
     (hV : IsOpen (V : Set G)) [V.FiniteIndex] (g : G)
@@ -391,9 +406,9 @@ theorem trivialF2Map_comp_trivialF2CorMap_of_conj (hU : IsOpen (U : Set G)) [U.F
     n _
 
 omit [CompactSpace G] [TotallyDisconnectedSpace G] in
-/-- With trivial coefficients, the conjugation `(g)_*` of `Hⁿ(U, 𝔽₂)`, read through the
-identification of `ofDiscreteModule ℤ U (trivialF2 G).V` with `trivialF2 U`, is pullback along
-`u ↦ g⁻¹ u g`. -/
+/-- With trivial coefficients, the conjugation $`(g)_*` of $`H^n(U, \mathbb{F}_2)`, read through the
+identification of {lean}`ofDiscreteModule ℤ U (trivialF2 G).V` with {lean}`trivialF2 U`, is pullback
+along $`u \mapsto g^{-1} u g`. -/
 theorem eqToHom_conjNormalMap_eqToHom (U : Subgroup G) [U.Normal] (g : G) (n : ℕ) :
     eqToHom (congrArg (continuousCohomology n) (ofDiscreteModule_subgroup_trivialF2 G U).symm) ≫
         ContinuousCohomology.conjNormalMap U (trivialF2 G).V g n ≫
@@ -423,10 +438,12 @@ attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
 omit [TopologicalSpace G] [SeparatelyContinuousMul G] [TopologicalSpace M]
   [IsTopologicalAddGroup M] [ContinuousSMul G M] in
-/-- The cochain identity behind `explicitCor1_explicitMap1_of_conj`: if `E : G ⧸ U ≃ G ⧸ V` is
-right multiplication by `g⁻¹` and the transversal `t'` of `V` is `t' (E p) = t p * g⁻¹`, then the
-transversal words are conjugate, `ℓ^{t'}_{E p}(γ) = g * ℓᵗ_p(γ) * g⁻¹`, and the corestriction
-cochain of the conjugated cochain `v ↦ g • c (g⁻¹ v g)` is the corestriction cochain of `c`. -/
+/-- The cochain identity behind {forward}`explicitCor1_explicitMap1_of_conj`: if
+$`E : G / U \simeq G / V` is right multiplication by $`g^{-1}` and the transversal {lean}`t'` of
+{lean}`V` is $`t'(E(p)) = t(p) \cdot g^{-1}`, then the transversal words are conjugate,
+$`\mathcal{l}^{t'}_{E p}(\gamma) = g \cdot \mathcal{l}^t_p(\gamma) \cdot g^{-1}`, and the
+corestriction cochain of the conjugated cochain $`v \mapsto g \cdot c(g^{-1} v g)` is the
+corestriction cochain of {lean}`c`. -/
 private theorem cochainsCor1_conj [U.FiniteIndex] [V.FiniteIndex] (g : G) (κ : V →* U)
     (hκ : ∀ v : V, (κ v : G) = g⁻¹ * v * g) (E : G ⧸ U ≃ G ⧸ V)
     (hE : ∀ x : G, E (x : G ⧸ U) = ((x * g⁻¹ : G) : G ⧸ V))
@@ -450,13 +467,14 @@ private theorem cochainsCor1_conj [U.FiniteIndex] [V.FiniteIndex] (g : G) (κ : 
       c ⟨lWord U t p γ, lWord_mem U t ht _ γ⟩ := congrArg c (Subtype.ext hword)
   rw [hc, htt', smul_smul, inv_mul_cancel_right]
 
-/-- **Degree-one corestriction is invariant under conjugation**, in the explicit inhomogeneous
-model and over any topological group: for `g : G`, an open subgroup `U` of finite index and
-`V = gUg⁻¹`, the explicit corestriction from `V` after the conjugation `(g)_* : H¹(U, M) → H¹(V, M)`
-is the explicit corestriction from `U`. Here `(g)_*` is the map of the compatible pair of
-`κ : V → U`, `v ↦ g⁻¹ v g`, and the action `f` of `g` on `M`, both given through their values, as
-in the degree-two statement `TauCeti.ContCohomology.explicitCor2_explicitMap2_of_conj`; unlike
-that statement, it assumes neither compactness of `G` nor discreteness of `M`. -/
+/-- *Degree-one corestriction is invariant under conjugation*, in the explicit inhomogeneous model
+and over any topological group: for $`g : G`, an open subgroup {lean}`U` of finite index and
+$`V = gUg^{-1}`, the explicit corestriction from {lean}`V` after the conjugation
+$`(g)_* : H^1(U, M) \to H^1(V, M)` is the explicit corestriction from {lean}`U`. Here $`(g)_*` is
+the map of the compatible pair of $`\kappa : V \to U`, $`v \mapsto g^{-1} v g`, and the action
+{lean}`f` of {lean}`g` on {lean}`M`, both given through their values, as in the degree-two statement
+{forward}`TauCeti.ContCohomology.explicitCor2_explicitMap2_of_conj`; unlike that statement, it
+assumes neither compactness of {lean}`G` nor discreteness of {lean}`M`. -/
 theorem explicitCor1_explicitMap1_of_conj (g : G) (κ : V →ₜ* U)
     (hκ : ∀ v : V, (κ v : G) = g⁻¹ * v * g) (f : M →+ M) (hf : ∀ m : M, f m = g • m)
     (hVU : V = U.map (MulAut.conj g).toMonoidHom) (hU : IsOpen (U : Set G)) [U.FiniteIndex]
@@ -495,12 +513,13 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   (U V : Subgroup G) (M : Type u) [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M]
   [DistribMulAction G M] [ContinuousSMul G M]
 
-/-- **Degree-two corestriction is invariant under conjugation**, in the explicit inhomogeneous
-model: for `g : G`, an open subgroup `U` of finite index and `V = gUg⁻¹`, the explicit
-corestriction from `V` after the conjugation `(g)_* : H²(U, M) → H²(V, M)` is the explicit
-corestriction from `U`. As in `TauCeti.ContinuousCohomology.map_comp_corestriction_of_conj`,
-`(g)_*` is the map of the compatible pair of `κ : V → U`, `v ↦ g⁻¹ v g`, and the action `f` of
-`g` on `M`, both given through their values. -/
+/-- *Degree-two corestriction is invariant under conjugation*, in the explicit inhomogeneous model:
+for $`g : G`, an open subgroup {lean}`U` of finite index and $`V = gUg^{-1}`, the explicit
+corestriction from {lean}`V` after the conjugation $`(g)_* : H^2(U, M) \to H^2(V, M)` is the
+explicit corestriction from {lean}`U`. As in
+{name}`TauCeti.ContinuousCohomology.map_comp_corestriction_of_conj`, $`(g)_*` is the map of the
+compatible pair of $`\kappa : V \to U`, $`v \mapsto g^{-1} v g`, and the action {lean}`f` of
+{lean}`g` on {lean}`M`, both given through their values. -/
 theorem explicitCor2_explicitMap2_of_conj (g : G) (κ : V →ₜ* U)
     (hκ : ∀ v : V, (κ v : G) = g⁻¹ * v * g) (f : M →+ M) (hf : ∀ m : M, f m = g • m)
     (hVU : V = U.map (MulAut.conj g).toMonoidHom) (hU : IsOpen (U : Set G)) [U.FiniteIndex]

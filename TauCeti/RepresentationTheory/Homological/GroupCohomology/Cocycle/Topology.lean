@@ -9,25 +9,29 @@ public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle
 public import TauCeti.GroupTheory.GroupAction.Norm
 public import Mathlib.Topology.Algebra.Group.Subgroup
 public import Mathlib.Topology.Separation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuity of `1`-cocycles and their zero loci
+# Continuity of $`1`-cocycles and their zero loci
 
-For a `1`-cocycle `f : G → M` in the sense of Mathlib's unbundled `groupCohomology.IsCocycle₁`,
-`groupCohomology.zeroLocus` is the subgroup `{g | f g = 0}` of `G`. This file records its
-topological properties, and that continuity of a `1`-cocycle is decided at the identity:
+For a $`1`-cocycle $`f : G \to M` in the sense of Mathlib's unbundled
+{name}`groupCohomology.IsCocycle₁`, {name}`groupCohomology.zeroLocus` is the subgroup
+$`\{g \mid f(g) = 0\}` of $`G`. This file records its topological properties, and that continuity of
+a $`1`-cocycle is decided at the identity:
 
-* `groupCohomology.isClosed_zeroLocus`: the zero locus of a continuous `1`-cocycle with values
-  in a `T1` space is closed.
-* `groupCohomology.IsCocycle₁.topologicalClosure_le_zeroLocus`: a continuous `1`-cocycle with
-  values in a `T1` space that vanishes on a subgroup vanishes on its closure.
-* `groupCohomology.eq_zero_of_eqOn_zero_of_topologicalClosure_closure_eq_top`: a continuous
-  `1`-cocycle with values in a `T1` space that vanishes on a set whose generated subgroup is
+* {forward}`groupCohomology.isClosed_zeroLocus`: the zero locus of a continuous $`1`-cocycle with
+  values in a $`T_1` space is closed.
+* {forward}`groupCohomology.IsCocycle₁.topologicalClosure_le_zeroLocus`: a continuous $`1`-cocycle
+  with values in a $`T_1` space that vanishes on a subgroup vanishes on its closure.
+* {forward}`groupCohomology.eq_zero_of_eqOn_zero_of_topologicalClosure_closure_eq_top`: a continuous
+  $`1`-cocycle with values in a $`T_1` space that vanishes on a set whose generated subgroup is
   dense vanishes everywhere.
-* `groupCohomology.IsCocycle₁.continuous_of_continuousAt_one`: a `1`-cocycle that is continuous at
-  `1` is continuous.
-* `TauCeti.continuous_groupNormHom`: the norm of a finite normal subgroup is continuous when the
-  ambient group acts by continuous maps.
+* {forward}`groupCohomology.IsCocycle₁.continuous_of_continuousAt_one`: a $`1`-cocycle that is
+  continuous at $`1` is continuous.
+* {forward}`TauCeti.continuous_groupNormHom`: the norm of a finite normal subgroup is continuous
+  when the ambient group acts by continuous maps.
 -/
 
 public section
@@ -37,22 +41,22 @@ namespace groupCohomology
 variable {G M : Type*} [Group G] [AddCommGroup M] [MulAction G M] [TopologicalSpace G]
   [TopologicalSpace M] [T1Space M]
 
-/-- The zero locus of a continuous `1`-cocycle with values in a `T1` space is closed. -/
+/-- The zero locus of a continuous $`1`-cocycle with values in a $`T_1` space is closed. -/
 theorem isClosed_zeroLocus {f : G → M} (hf : IsCocycle₁ f) (hc : Continuous f) :
     IsClosed (zeroLocus hf : Set G) := by
   rw [coe_zeroLocus]
   exact isClosed_singleton.preimage hc
 
-/-- The zero locus of a continuous `1`-cocycle with values in a `T1` space contains the closure
+/-- The zero locus of a continuous $`1`-cocycle with values in a $`T_1` space contains the closure
 of every subgroup that it contains. -/
 theorem IsCocycle₁.topologicalClosure_le_zeroLocus [IsTopologicalGroup G] {f : G → M}
     (hf : IsCocycle₁ f) (hc : Continuous f) {H : Subgroup G} (hH : H ≤ zeroLocus hf) :
     H.topologicalClosure ≤ zeroLocus hf :=
   Subgroup.topologicalClosure_minimal _ hH (isClosed_zeroLocus hf hc)
 
-/-- **A continuous `1`-cocycle vanishing on a topological generating set vanishes.** A continuous
-`1`-cocycle with values in a `T1` space that vanishes on a set `s` whose generated subgroup is
-dense vanishes everywhere. -/
+/-- *A continuous $`1`-cocycle vanishing on a topological generating set vanishes.* A continuous
+$`1`-cocycle with values in a $`T_1` space that vanishes on a set {lean}`s` whose generated subgroup
+is dense vanishes everywhere. -/
 theorem eq_zero_of_eqOn_zero_of_topologicalClosure_closure_eq_top [IsTopologicalGroup G]
     {f : G → M} (hf : IsCocycle₁ f) (hc : Continuous f) {s : Set G}
     (hs : (Subgroup.closure s).topologicalClosure = ⊤) (h : Set.EqOn f 0 s) : f = 0 := by
@@ -67,9 +71,10 @@ section Continuity
 variable {G M : Type*} [Group G] [TopologicalSpace G] [SeparatelyContinuousMul G]
   [AddCommGroup M] [SMul G M] [TopologicalSpace M] [ContinuousAdd M] [ContinuousConstSMul G M]
 
-/-- **A `1`-cocycle continuous at `1` is continuous.** This is the cocycle analogue of
-`continuous_of_continuousAt_one` for monoid homomorphisms; the action of `G` need only be by
-continuous maps, with no joint continuity. -/
+/-- *A $`1`-cocycle continuous at $`1` is continuous.* This is the cocycle analogue of
+{name (full := groupCohomology.IsCocycle₁.continuous_of_continuousAt_one)}`continuous_of_continuousAt_one`
+for monoid homomorphisms; the action of {lean}`G` need only be by continuous maps, with no joint
+continuity. -/
 theorem IsCocycle₁.continuous_of_continuousAt_one {f : G → M} (hf : IsCocycle₁ f)
     (h₁ : ContinuousAt f 1) : Continuous f := by
   refine continuous_iff_continuousAt.2 fun g ↦ ?_
@@ -86,8 +91,8 @@ end groupCohomology
 
 namespace TauCeti
 
-/-- The norm of a finite normal subgroup `N` of `G` is continuous on a module on which every
-element of `G` acts continuously. -/
+/-- The norm of a finite normal subgroup {lean}`N` of {lean}`G` is continuous on a module on which
+every element of {lean}`G` acts continuously. -/
 theorem continuous_groupNormHom {G : Type*} [Group G] (N : Subgroup G) [N.Normal] [Fintype N]
     (M : Type*) [AddCommMonoid M] [DistribMulAction G M] [TopologicalSpace M] [ContinuousAdd M]
     [ContinuousConstSMul G M] : Continuous (groupNormHom N M) :=

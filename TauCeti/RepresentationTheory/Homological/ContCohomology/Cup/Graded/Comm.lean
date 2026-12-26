@@ -6,83 +6,94 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded commutativity of the cup product
 
-Let `P : TopPairing X Y Z` be a coefficient pairing of topological representations of a
-topological group `G`, and let `P.flip : TopPairing Y X Z` be the opposite pairing
-`TauCeti.TopPairing.flip`, `P.flip.bil y x = P.bil x y`. On continuous cohomology the cup
-products in the two orders are related by graded commutativity,
+Let $`P : \operatorname{TopPairing}(X, Y, Z)` be a coefficient pairing of topological
+representations of a topological group $`G`, and let
+$`\operatorname{flip}(P) : \operatorname{TopPairing}(Y, X, Z)` be the opposite pairing
+{name}`TauCeti.TopPairing.flip`,
+$`\operatorname{bil}_{\operatorname{flip}(P)}(y, x) = \operatorname{bil}_P(x, y)`. On continuous
+cohomology the cup products in the two orders are related by graded commutativity,
 
-```text
+```
 a ⌣_P b = (-1)^(m n) (b ⌣_{P.flip} a),     a ∈ Hᵐ(G, X), b ∈ Hⁿ(G, Y),
 ```
 
-which this file proves in every bidegree (`TauCeti.TopPairing.cup_gradedComm`). In bidegree
-`(1, 1)` it reads `cup P 1 1 a b = - cup P.flip 1 1 b a`, the identity against which the cup
-square `H¹(G, M) × H¹(G, M) → H²(G, M)` of a commutative coefficient ring is stated.
+which this file proves in every bidegree ({forward}`TauCeti.TopPairing.cup_gradedComm`). In bidegree
+$`(1, 1)` it reads
+$`\operatorname{cup}(P, 1, 1, a, b) = -\operatorname{cup}(\operatorname{flip}(P), 1, 1, b, a)`, the
+identity against which the cup square $`H^1(G, M) \times H^1(G, M) \to H^2(G, M)` of a commutative
+coefficient ring is stated.
 
-In bidegree `(0, n)` the identity already holds on cocycles. A homogeneous zero-cocycle is a
+In bidegree $`(0, n)` the identity already holds on cocycles. A homogeneous zero-cocycle is a
 constant function, and the two Alexander–Whitney products therefore pair the same constant
-coefficient with the same value of the `n`-cochain. The recursion on Mathlib's iterated-curried
+coefficient with the same value of the $`n`-cochain. The recursion on Mathlib's iterated-curried
 coinduction resolution is recorded by
-`TauCeti.TopPairing.resolutionCupPairing_zero_eq_flip`; its restrictions to homogeneous cochains
-and cohomology are `TauCeti.TopPairing.cupCochain_zero_eq_flip` and
-`TauCeti.TopPairing.cup_zero_eq_flip`.
+{forward}`TauCeti.TopPairing.resolutionCupPairing_zero_eq_flip`; its restrictions to homogeneous
+cochains and cohomology are {forward}`TauCeti.TopPairing.cupCochain_zero_eq_flip` and
+{forward}`TauCeti.TopPairing.cup_zero_eq_flip`.
 
-In general the identity fails on cochains, and the proof is a homotopy: Steenrod's **cup-one
-product** `TauCeti.TopPairing.cupOne`. For `a` of degree `m` and `b` of degree `n + 1`
-it has degree `m + n` and, in homogeneous coordinates,
+In general the identity fails on cochains, and the proof is a homotopy: Steenrod's *cup-one
+product* {forward}`TauCeti.TopPairing.cupOne`. For $`a` of degree $`m` and $`b` of degree $`n + 1`
+it has degree $`m + n` and, in homogeneous coordinates,
 
-```text
+```
 (a ∪₁ b) (g₀, …, g_{m+n}) =
   ∑_{i < m} (-1)^((m - 1 - i) n) μ (a (g₀, …, gᵢ, g_{i+n+1}, …, g_{m+n})) (b (gᵢ, …, g_{i+n+1})).
 ```
 
-On the curried resolution this is a recursion on the first vertex: `a ∪₁ b = 0` when `a` has
-degree zero, and `(a ∪₁ b) g = (a g) ∪₁ b + (-1)^(m n) ((b g) ⌣_{P.flip} (a g))` when `a` has
-degree `m + 1`, the second term collecting the summand `i = 0`. Its boundary is
-(`TauCeti.TopPairing.d_cupOne`)
+On the curried resolution this is a recursion on the first vertex: $`a \cup_1 b = 0` when $`a` has
+degree zero, and
+$`(a \cup_1 b)(g) = a(g) \cup_1 b + (-1)^{m n} (b(g) \smile_{\operatorname{flip}(P)} a(g))` when
+$`a` has degree $`m + 1`, the second term collecting the summand $`i = 0`. Its boundary is
+({forward}`TauCeti.TopPairing.d_cupOne`)
 
-```text
+```
 d (a ∪₁ b) = (d a) ∪₁ b - (-1)^m (a ∪₁ d b) + (-1)^m (a ⌣ b) - (-1)^(m n) (b ⌣_{P.flip} a),
 ```
 
-For cocycles only the last two terms survive, so `(-1)^m (a ∪₁ b)` is a primitive of
-`(a ⌣ b) - (-1)^(m (n + 1)) (b ⌣_{P.flip} a)`, which is graded commutativity in bidegree
-`(m, n + 1)`. Bidegree `(m, 0)` is the case `(0, m)` for the opposite pairing.
+For cocycles only the last two terms survive, so $`(-1)^m (a \cup_1 b)` is a primitive of
+$`(a \smile b) - (-1)^{m (n + 1)} (b \smile_{\operatorname{flip}(P)} a)`, which is graded
+commutativity in bidegree $`(m, n + 1)`. Bidegree $`(m, 0)` is the case $`(0, m)` for the opposite
+pairing.
 
-The same homotopy in bidegree `(1, 1)` is formalized on the explicit inhomogeneous model of
-`TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Product.Comm` as
-`TauCeti.ContCohomology.cup11_add_cup11_flip_eq_d1`, with descent
-`TauCeti.ContCohomology.explicitCup11_eq_neg_flip`; this file works on Mathlib's
-`continuousCohomology`, so that it applies to `TauCeti.TopPairing.cup`.
+The same homotopy in bidegree $`(1, 1)` is formalized on the explicit inhomogeneous model of
+{module -checked}`TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Product.Comm` as
+{name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Product.Comm")}`TauCeti.ContCohomology.cup11_add_cup11_flip_eq_d1`,
+with descent
+{name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Product.Comm")}`TauCeti.ContCohomology.explicitCup11_eq_neg_flip`;
+this file works on Mathlib's {name}`continuousCohomology`, so that it applies to
+{name}`TauCeti.TopPairing.cup`.
 
 ## Main definitions
 
-* `TauCeti.TopPairing.cupOne`: the cup-one product on the coinduced resolution, with
+* {forward}`TauCeti.TopPairing.cupOne`: the cup-one product on the coinduced resolution, with
   explicit total degree.
-* `TauCeti.TopPairing.cupOneCochain`: the cup-one product of homogeneous cochains, as a
+* {forward}`TauCeti.TopPairing.cupOneCochain`: the cup-one product of homogeneous cochains, as a
   bilinear map.
 
 ## Main results
 
-* `TauCeti.TopPairing.cup_zero_eq_flip`: graded commutativity in bidegree `(0, n)`, without a
-  sign.
-* `TauCeti.TopPairing.d_cupOne`: the boundary of the cup-one product.
-* `TauCeti.TopPairing.d_cupOneCochain`: the boundary of the cup-one product of two
-  cocycles is `(-1)^m (a ⌣ b) - (-1)^(m n) (b ⌣ᵒᵖ a)`.
-* `TauCeti.TopPairing.cup_gradedComm`: **graded commutativity in every bidegree**,
-  `a ⌣_P b = (-1)^(m n) (b ⌣_{P.flip} a)`, with the degree transport between `n + m` and `m + n`
-  explicit.
+* {forward}`TauCeti.TopPairing.cup_zero_eq_flip`: graded commutativity in bidegree $`(0, n)`,
+  without a sign.
+* {forward}`TauCeti.TopPairing.d_cupOne`: the boundary of the cup-one product.
+* {forward}`TauCeti.TopPairing.d_cupOneCochain`: the boundary of the cup-one product of two
+  cocycles is $`(-1)^m (a \smile b) - (-1)^{m n} (b \smile^{\mathrm{op}} a)`.
+* {forward}`TauCeti.TopPairing.cup_gradedComm`: *graded commutativity in every bidegree*,
+  $`a \smile_P b = (-1)^{m n} (b \smile_{\operatorname{flip}(P)} a)`, with the degree transport
+  between $`n + m` and $`m + n` explicit.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer (1982), Chapter V, §3, (3.6).
-* N. E. Steenrod, *Products of cocycles and extensions of mappings*, Ann. of Math. 48 (1947),
-  290–320, for the `∪₁` product.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Springer (2008),
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer (1982), Chapter V, §3, (3.6).
+* N. E. Steenrod, _Products of cocycles and extensions of mappings_, Ann. of Math. 48 (1947),
+  290–320, for the $`\cup_1` product.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Springer (2008),
   Chapter I, §4, (1.4.4).
 -/
 
@@ -104,9 +115,9 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R]
 
 /-! ### Graded commutativity with a degree-zero cocycle -/
 
-/-- Pairing a fixed coefficient pointwise with an `(n + 1)`-fold iterated function is the
+/-- Pairing a fixed coefficient pointwise with an $`(n + 1)`-fold iterated function is the
 Alexander–Whitney pairing in the opposite order against the constant zero-degree resolution
-element. This is the recursive identity behind graded commutativity in bidegree `(0, n)`. -/
+element. This is the recursive identity behind graded commutativity in bidegree $`(0, n)`. -/
 private theorem pointwise_succ_eq_flip_resolutionCup : ∀ (n k : ℕ) (hk : k = n) (x : X.V)
     (b : (TopRep.resolutionX Y (n + 1)).V),
     P.pointwise (n + 1) (k + 1) (congrArg Nat.succ hk) (x, b) =
@@ -120,7 +131,7 @@ private theorem pointwise_succ_eq_flip_resolutionCup : ∀ (n k : ℕ) (hk : k =
       exact pointwise_succ_eq_flip_resolutionCup n k (Nat.succ.inj hk) x (b g)
 
 /-- The Alexander–Whitney pairing of the constant zero-degree resolution element with a degree
-`n` element agrees with the opposite pairing in bidegree `(n, 0)`. -/
+{lean}`n` element agrees with the opposite pairing in bidegree $`(n, 0)`. -/
 private theorem resolutionCup_zero_eq_flip : ∀ (n k : ℕ) (hk : k = n) (x : X.V)
     (b : (TopRep.resolutionX Y (n + 1)).V),
     P.resolutionCup 0 n k (by omega) ((TopRep.d X 0).hom x, b) =
@@ -132,8 +143,8 @@ private theorem resolutionCup_zero_eq_flip : ∀ (n k : ℕ) (hk : k = n) (x : X
       rw [P.resolutionCup_zero_apply, P.flip.resolutionCup_succ_apply]
       exact P.pointwise_succ_eq_flip_resolutionCup n k (Nat.succ.inj hk) x (b g)
 
-/-- **Graded commutativity on the resolution in bidegree `(0, n)`**, for a constant
-zero-degree element. The opposite product is transported from degree `n + 0` to degree `0 + n`.
+/-- *Graded commutativity on the resolution in bidegree $`(0, n)`*, for a constant
+zero-degree element. The opposite product is transported from degree $`n + 0` to degree $`0 + n`.
 -/
 theorem resolutionCupPairing_zero_eq_flip (n : ℕ) (x : X.V)
     (b : (TopRep.resolution'X Y n).V) :
@@ -152,9 +163,9 @@ theorem resolutionCupPairing_zero_eq_flip (n : ℕ) (x : X.V)
       (P.flip.resolutionCup_cast (Nat.add_comm n 0) (by omega)
         (by omega : n + 0 + 1 = 0 + n + 1) (b, (TopRep.d X 0).hom x)).symm
 
-/-- **Graded commutativity of homogeneous cochains in bidegree `(0, n)`**: if `a` is a
-zero-cocycle, then `a ⌣_P b` is the degree transport of `b ⌣_{P.flip} a`. No cocycle condition
-on `b` is needed. -/
+/-- *Graded commutativity of homogeneous cochains in bidegree $`(0, n)`*: if {lean}`a` is a
+zero-cocycle, then $`a \smile_P b` is the degree transport of
+$`b \smile_{\operatorname{flip}(P)} a`. No cocycle condition on {lean}`b` is needed. -/
 theorem cupCochain_zero_eq_flip (n : ℕ) {a : (TopRep.homogeneousCochains X).X 0}
     (ha : ((TopRep.homogeneousCochains X).d 0 1).hom a = 0)
     (b : (TopRep.homogeneousCochains Y).X n) :
@@ -166,10 +177,10 @@ theorem cupCochain_zero_eq_flip (n : ℕ) {a : (TopRep.homogeneousCochains X).X 
     coe_cupCochain, TopRep.homogeneousCochains.eq_d_zero_apply_of_d_eq_zero ha]
   exact P.resolutionCupPairing_zero_eq_flip n (a.val 1) b.val
 
-/-- **Graded commutativity of the cup product in bidegree `(0, n)`**:
-`a ⌣_P b = b ⌣_{P.flip} a`, with the opposite product transported from degree `n + 0` to
-degree `0 + n`. This is the zero-degree base case of the all-bidegree graded-commutativity
-homotopy. -/
+/-- *Graded commutativity of the cup product in bidegree $`(0, n)`*:
+$`a \smile_P b = b \smile_{\operatorname{flip}(P)} a`, with the opposite product transported from
+degree $`n + 0` to degree $`0 + n`. This is the zero-degree base case of the all-bidegree
+graded-commutativity homotopy. -/
 theorem cup_zero_eq_flip (n : ℕ) (a : continuousCohomology 0 X)
     (b : continuousCohomology n Y) :
     P.cup 0 n a b =
@@ -193,16 +204,17 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R]
 
 /-! ### The cup-one product on the resolution -/
 
-/-- **The cup-one product on the coinduced resolution**, Steenrod's `∪₁`, with explicit total
-degree: an element `a` of the `(m + 1)`-st term of the resolution of `X` (a degree-`m` element)
-paired with an element `b` of the `(n + 2)`-nd term of the resolution of `Y` (a degree-`(n + 1)`
-element) gives an element of the `(k + 1)`-st term of the resolution of `Z`, for `k = n + m`.
+/-- *The cup-one product on the coinduced resolution*, Steenrod's $`\cup_1`, with explicit total
+degree: an element $`a` of the $`(m + 1)`-st term of the resolution of {lean}`X` (a degree-{lean}`m`
+element) paired with an element $`b` of the $`(n + 2)`-nd term of the resolution of {lean}`Y` (a
+degree-$`(n + 1)` element) gives an element of the $`(k + 1)`-st term of the resolution of
+{lean}`Z`, for $`k = n + m`.
 
-It vanishes for `m = 0`, and otherwise fixes the first vertex:
-`(a ∪₁ b) g = (a g) ∪₁ b + (-1)^(m n) ((b g) ⌣_{P.flip} (a g))` for `a` of degree `m + 1`. In
-homogeneous coordinates this is Steenrod's sum
-`∑_{i < m} (-1)^((m - 1 - i) n) μ (a (g₀, …, gᵢ, g_{i+n+1}, …, g_{m+n})) (b (gᵢ, …, g_{i+n+1}))`.
-Its boundary is `TauCeti.TopPairing.d_cupOne`. -/
+It vanishes for $`m = 0`, and otherwise fixes the first vertex:
+$`(a \cup_1 b)(g) = a(g) \cup_1 b + (-1)^{m n} (b(g) \smile_{\operatorname{flip}(P)} a(g))` for $`a`
+of degree $`m + 1`. In homogeneous coordinates this is Steenrod's sum
+$`\sum_{i < m} (-1)^{(m - 1 - i) n} \mu (a (g_0, \ldots, g_i, g_{i+n+1}, \ldots, g_{m+n})) (b (g_i, \ldots, g_{i+n+1}))`.
+Its boundary is {forward}`TauCeti.TopPairing.d_cupOne`. -/
 def cupOne : (m n k : ℕ) → k = n + m →
     C((TopRep.resolutionX X (m + 1)).V × (TopRep.resolutionX Y (n + 2)).V,
       (TopRep.resolutionX Z (k + 1)).V)
@@ -221,9 +233,9 @@ def cupOne : (m n k : ℕ) → k = n + m →
 theorem cupOne_zero {n k : ℕ} (hk : k = n + 0) : P.cupOne 0 n k hk = 0 := by
   rw [cupOne]
 
-/-- **The recursion of the cup-one product**: fixing the first vertex `g` leaves the cup-one
-product of `a g` with `b`, plus the signed opposite Alexander–Whitney product of `b g` with
-`a g`. -/
+/-- *The recursion of the cup-one product*: fixing the first vertex {lean}`g` leaves the cup-one
+product of {lean}`a g` with {lean}`b`, plus the signed opposite Alexander–Whitney product of
+{lean}`b g` with {lean}`a g`. -/
 @[simp]
 theorem cupOne_succ_apply {m n k : ℕ} (hk : k + 1 = n + (m + 1))
     (a : C(G, (TopRep.resolutionX X (m + 1)).V)) (b : (TopRep.resolutionX Y (n + 2)).V)
@@ -282,7 +294,7 @@ private theorem cupOne_sub_left (m n k : ℕ) (hk : k = n + m)
   rw [sub_eq_add_neg, sub_eq_add_neg, P.cupOne_add_left, ← neg_one_smul R a',
     P.cupOne_smul_left, neg_one_smul]
 
-/-- **The cup-one product is equivariant.** -/
+/-- *The cup-one product is equivariant.* -/
 theorem cupOne_ρ : ∀ (m n k : ℕ) (hk : k = n + m) (g : G)
     (a : (TopRep.resolutionX X (m + 1)).V) (b : (TopRep.resolutionX Y (n + 2)).V),
     P.cupOne m n k hk
@@ -297,11 +309,11 @@ theorem cupOne_ρ : ∀ (m n k : ℕ) (hk : k = n + m) (g : G)
 
 /-! ### The boundary of the cup-one product -/
 
-/-- **The cup-one boundary formula on the resolution.** For `a` of degree `m` and `b` of degree
-`n + 1`,
-`d (a ∪₁ b) = (d a) ∪₁ b - (-1)^m (a ∪₁ d b) + (-1)^m (a ⌣ b) - (-1)^(m n) (b ⌣_{P.flip} a)`.
+/-- *The cup-one boundary formula on the resolution.* For {lean}`a` of degree {lean}`m` and
+{lean}`b` of degree $`n + 1`,
+$`d(a \cup_1 b) = (d a) \cup_1 b - (-1)^m (a \cup_1 d b) + (-1)^m (a \smile b) - (-1)^{m n} (b \smile_{\operatorname{flip}(P)} a)`.
 On cocycles only the last two terms survive, so the cup-one product is a homotopy between
-`(-1)^m (a ⌣ b)` and `(-1)^(m n) (b ⌣_{P.flip} a)`. -/
+$`(-1)^m (a \smile b)` and $`(-1)^{m n} (b \smile_{\operatorname{flip}(P)} a)`. -/
 theorem d_cupOne : ∀ (m n k : ℕ) (hk : k = n + m)
     (a : (TopRep.resolutionX X (m + 1)).V) (b : (TopRep.resolutionX Y (n + 2)).V),
     (TopRep.d Z (k + 1)).hom (P.cupOne m n k hk (a, b)) =
@@ -360,9 +372,10 @@ theorem d_cupOne : ∀ (m n k : ℕ) (hk : k = n + m)
 
 /-! ### The cup-one product of homogeneous cochains -/
 
-/-- **The cup-one product of homogeneous cochains**, as an `R`-bilinear map from `m`-cochains of
-`X` and `(n + 1)`-cochains of `Y` to `(m + n)`-cochains of `Z`: the cup-one product of the
-underlying elements of the resolution, which is invariant by equivariance. -/
+/-- *The cup-one product of homogeneous cochains*, as an {lean}`R`-bilinear map from
+{lean}`m`-cochains of {lean}`X` and $`(n + 1)`-cochains of {lean}`Y` to $`(m + n)`-cochains of
+{lean}`Z`: the cup-one product of the underlying elements of the resolution, which is invariant by
+equivariance. -/
 def cupOneCochain (m n : ℕ) : (TopRep.homogeneousCochains X).X m →ₗ[R]
     (TopRep.homogeneousCochains Y).X (n + 1) →ₗ[R] (TopRep.homogeneousCochains Z).X (m + n) :=
   LinearMap.mk₂ R
@@ -373,7 +386,7 @@ def cupOneCochain (m n : ℕ) : (TopRep.homogeneousCochains X).X m →ₗ[R]
     (fun a b b' ↦ Subtype.ext (P.cupOne_add_right m n _ _ a.val b.val b'.val))
     (fun r a b ↦ Subtype.ext (P.cupOne_smul_right m n _ _ r a.val b.val))
 
-/-- The underlying resolution element of `cupOneCochain` is `cupOne`. -/
+/-- The underlying resolution element of {name}`cupOneCochain` is {name}`cupOne`. -/
 -- Not a `simp` lemma, for the same reason as `coe_cupCochain`: `simp` rewrites the implicit
 -- carrier `(TopRep.resolution' Z).X (m + n)` on the left-hand side through
 -- `CategoryTheory.Functor.mapHomologicalComplex_obj_X`; use it with `rw`.
@@ -383,9 +396,10 @@ theorem coe_cupOneCochain (m n : ℕ) (a : (TopRep.homogeneousCochains X).X m)
       P.cupOne m n (m + n) (Nat.add_comm m n) (a.val, b.val) := by
   rw [cupOneCochain, LinearMap.mk₂_apply]
 
-/-- **The differential of the cup-one product of two cocycles**: for a cocycle `a` of degree `m`
-and a cocycle `b` of degree `n + 1`, `d (a ∪₁ b) = (-1)^m (a ⌣ b) - (-1)^(m n) (b ⌣ᵒᵖ a)`, both
-products transported to degree `m + n + 1`. -/
+/-- *The differential of the cup-one product of two cocycles*: for a cocycle {lean}`a` of degree
+{lean}`m` and a cocycle {lean}`b` of degree $`n + 1`,
+$`d(a \cup_1 b) = (-1)^m (a \smile b) - (-1)^{m n} (b \smile^{\mathrm{op}} a)`, both products
+transported to degree $`m + n + 1`. -/
 theorem d_cupOneCochain (m n : ℕ) {a : (TopRep.homogeneousCochains X).X m}
     (ha : ((TopRep.homogeneousCochains X).d m (m + 1)).hom a = 0)
     {b : (TopRep.homogeneousCochains Y).X (n + 1)}
@@ -414,9 +428,9 @@ theorem d_cupOneCochain (m n : ℕ) {a : (TopRep.homogeneousCochains X).X m}
 
 /-! ### Graded commutativity on classes -/
 
-/-- After transporting both products to degree `m + n + 1`, the class of `a ⌣ b` is
-`(-1)^(m (n + 1))` times the class of `b ⌣ᵒᵖ a`. This is the cocycle-level descent of
-`d_cupOneCochain`. -/
+/-- After transporting both products to degree $`m + n + 1`, the class of $`a \smile b` is
+$`(-1)^{m (n + 1)}` times the class of $`b \smile^{\mathrm{op}} a`. This is the cocycle-level
+descent of {name}`d_cupOneCochain`. -/
 private theorem π_cocyclesDegreeCast_cupCocycles (m n : ℕ) (a : cocycles X m)
     (b : cocycles Y (n + 1)) :
     π Z (m + n + 1) (ContinuousCohomology.cocyclesDegreeCast (by omega : m + (n + 1) = m + n + 1)
@@ -440,9 +454,10 @@ private theorem π_cocyclesDegreeCast_cupCocycles (m n : ℕ) (a : cocycles X m)
     rw [← pow_add, mul_add_one, add_comm]
   rw [smul_sub, smul_smul, smul_smul, hsign, hsign', one_smul]
 
-/-- **Graded commutativity of the cup product**: `a ⌣_P b = (-1)^(m n) (b ⌣_{P.flip} a)` for
-`a` of degree `m` and `b` of degree `n`, with the opposite product transported from degree
-`n + m` to degree `m + n`. -/
+/-- *Graded commutativity of the cup product*:
+$`a \smile_P b = (-1)^{m n} (b \smile_{\operatorname{flip}(P)} a)` for {lean}`a` of degree {lean}`m`
+and {lean}`b` of degree {lean}`n`, with the opposite product transported from degree $`n + m` to
+degree $`m + n`. -/
 theorem cup_gradedComm (m n : ℕ) (a : continuousCohomology m X)
     (b : continuousCohomology n Y) :
     P.cup m n a b =

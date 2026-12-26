@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Evens.Class
 
+set_option doc.verso true
+
 /-!
 # Nontriviality of an index-two Evens graph class
 
@@ -16,7 +18,7 @@ identities and at the pair of involutions. A two-coboundary has the same value a
 the graph cocycle has values zero and one.
 
 The graph formula is due to L. Evens, *A generalization of the transfer map in the cohomology of
-groups*, Trans. Amer. Math. Soc. **108** (1963), 54–65.
+groups*, Trans. Amer. Math. Soc. *108* (1963), 54–65.
 -/
 
 public section

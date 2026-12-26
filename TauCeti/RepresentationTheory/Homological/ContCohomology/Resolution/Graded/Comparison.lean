@@ -7,63 +7,69 @@ module
 
 public import Mathlib.Algebra.DirectSum.Decomposition
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.Graded.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The comparison of a graded representation with the total coinduced resolution
 
-Let `M` be a discrete topological representation of `G` with a `ℤ`-grading `ℳ` by invariant
-submodules and an equivariant differential `d` of degree one, and let
-`c : TopRep.ResolutionContraction X (M.gradedCochainComplex ℳ hρ d hd hdd)` contract the
-complex it assembles onto `X`. The comparison `c.comparison` maps that complex, degree by degree,
-into the coinduced resolution of `X`. When `M` is the direct sum of its pieces
-(`DirectSum.Decomposition ℳ`), these components add up to a single morphism of representations
-on the total modules,
+Let $`M` be a discrete topological representation of $`G` with a $`\mathbb{Z}`-grading
+$`\mathcal{M}` by invariant submodules and an equivariant differential $`d` of degree one, and let
+$`c` of type {name}`TopRep.ResolutionContraction` from $`X` to the graded cochain complex of $`M`
+built from $`\mathcal{M}`, $`h\rho`, $`d`, $`hd` and $`hdd` contract the complex it assembles onto
+$`X`. The comparison {name}`TopRep.ResolutionContraction.comparison` of $`c` maps that complex,
+degree by degree, into the coinduced resolution of $`X`. When $`M` is the direct sum of its pieces
+(a {name}`DirectSum.Decomposition` of $`\mathcal{M}`), these components add up to a single morphism
+of representations on the total modules,
 
-```text
+```
 κ : M ⟶ X.gradedResolutionTopRep,      κ v = ∑ₙ Fⁿ (vₙ),
 ```
 
-applying the degree-`n` component `Fⁿ` of the comparison to the degree-`n` part `vₙ` of `v` and
-discarding the parts of negative degree (`TopRep.ResolutionContraction.gradedComparison`). It has
-degree zero and lies over the identity of `X`. It commutes with the differentials on the pieces of
-non-negative degree, and on all of `M` as soon as `d` does not leave the negative degrees, that is,
-kills `ℳ (-1)`. For smooth discrete `X` over a compact group, a homogeneous cocycle `z` of `M`
-fixed by `G` and the homogeneous cocycle `κ z` of the total coinduced resolution have the same
-class in `Hⁿ(G, X)` (`TopRep.ResolutionContraction.gradedCohomologyClass_gradedComparison`).
+applying the degree-$`n` component $`F^n` of the comparison to the degree-$`n` part $`v_n` of $`v`
+and discarding the parts of negative degree
+({forward}`TopRep.ResolutionContraction.gradedComparison`). It has degree zero and lies over the
+identity of $`X`. It commutes with the differentials on the pieces of non-negative degree, and on
+all of $`M` as soon as $`d` does not leave the negative degrees, that is, kills $`\mathcal{M} (-1)`.
+For smooth discrete $`X` over a compact group, a homogeneous cocycle $`z` of $`M` fixed by $`G` and
+the homogeneous cocycle $`\kappa z` of the total coinduced resolution have the same class in
+$`H^n(G, X)` ({forward}`TopRep.ResolutionContraction.gradedCohomologyClass_gradedComparison`).
 
-Constructions on total modules, such as tensor induction, act on morphisms of representations
-rather than on families of components, so this is the form in which a contracted graded
-representation, such as a tensor-induced resolution, is compared with the total coinduced
-resolution. In Evens' multiplicative transfer along a tower `V ≤ U ≤ G` of compact open subgroups,
-the norm from `V` to `U` of a cocycle is the class of a cocycle of the tensor-induced resolution
-from `V` to `U`; its image under `κ` is a cocycle of the total coinduced resolution with the same
-class, which is the kind of cocycle the norm from `U` to `G` is computed on.
+Constructions on total modules, such as tensor induction, act on morphisms of representations rather
+than on families of components, so this is the form in which a contracted graded representation,
+such as a tensor-induced resolution, is compared with the total coinduced resolution. In Evens'
+multiplicative transfer along a tower $`V \le U \le G` of compact open subgroups, the norm from $`V`
+to $`U` of a cocycle is the class of a cocycle of the tensor-induced resolution from $`V` to $`U`;
+its image under $`\kappa` is a cocycle of the total coinduced resolution with the same class, which
+is the kind of cocycle the norm from $`U` to $`G` is computed on.
 
 ## Main definitions
 
-* `TopRep.ResolutionContraction.gradedComparison`: the comparison on total modules.
+* {forward}`TopRep.ResolutionContraction.gradedComparison`: the comparison on total modules.
 
 ## Main results
 
-* `TopRep.ResolutionContraction.gradedComparison_apply_of_mem`: on `ℳ n` it is the degree-`n`
-  component of `c.comparison`, included in degree `n`.
-* `TopRep.ResolutionContraction.gradedComparison_apply_of_mem_of_neg`: it vanishes in negative
-  degrees.
-* `TopRep.ResolutionContraction.isHomogeneous_gradedComparison`: it has degree zero.
-* `TopRep.ResolutionContraction.gradedComparison_ι_apply`: it carries the augmentation of `c` to
-  the augmentation of the total resolution.
-* `TopRep.ResolutionContraction.gradedComparison_differential_apply_of_mem`: it commutes with the
-  differentials on the pieces of non-negative degree.
-* `TopRep.ResolutionContraction.gradedComparison_differential`: it commutes with the
-  differentials when `d` kills `ℳ (-1)`.
-* `TopRep.ResolutionContraction.gradedCohomologyClass_gradedComparison`: it preserves classes of
-  homogeneous cocycles.
+* {forward}`TopRep.ResolutionContraction.gradedComparison_apply_of_mem`: on $`\mathcal{M} n` it is
+  the degree-$`n` component of
+  {name}`TopRep.ResolutionContraction.comparison` of $`c`, included in degree $`n`.
+* {forward}`TopRep.ResolutionContraction.gradedComparison_apply_of_mem_of_neg`: it vanishes in
+  negative degrees.
+* {forward}`TopRep.ResolutionContraction.isHomogeneous_gradedComparison`: it has degree zero.
+* {forward}`TopRep.ResolutionContraction.gradedComparison_ι_apply`: it carries the augmentation of
+  $`c` to the augmentation of the total resolution.
+* {forward}`TopRep.ResolutionContraction.gradedComparison_differential_apply_of_mem`: it commutes
+  with the differentials on the pieces of non-negative degree.
+* {forward}`TopRep.ResolutionContraction.gradedComparison_differential`: it commutes with the
+  differentials when $`d` kills $`\mathcal{M} (-1)`.
+* {forward}`TopRep.ResolutionContraction.gradedCohomologyClass_gradedComparison`: it preserves
+  classes of homogeneous cocycles.
 
 ## References
 
-* C. A. Weibel, *An Introduction to Homological Algebra*, Comparison Theorem 2.2.6 and its dual
+* C. A. Weibel, _An Introduction to Homological Algebra_, Comparison Theorem 2.2.6 and its dual
   2.3.7, for the comparison of a resolution with one by relatively injective objects.
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*, Trans. Amer. Math.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_, Trans. Amer. Math.
   Soc. 108 (1963), §§2–5, for the comparison of tensor-induced resolutions.
 -/
 
@@ -84,8 +90,8 @@ variable {k : Type u} [Ring k] [TopologicalSpace k]
   {hd : LinearMap.IsHomogeneous d.hom.toLinearMap ℳ ℳ 1} {hdd : d ≫ d = 0}
   {X : TopRep.{max v w} k G} (c : ResolutionContraction X (M.gradedCochainComplex ℳ hρ d hd hdd))
 
-/-- The comparison on the piece `ℳ p`: the degree-`n` component of `c.comparison`, included in
-degree `n` of the total resolution, for `p = n`, and zero for negative `p`. -/
+/-- The comparison on the piece {lean}`ℳ p`: the degree-$`n` component of {lean}`c.comparison`,
+included in degree $`n` of the total resolution, for $`p = n`, and zero for negative {lean}`p`. -/
 private noncomputable def gradedComparisonPiece :
     (p : ℤ) → ℳ p →ₗ[k] X.gradedResolutionModule
   -- The degree-`n` term of `gradedCochainComplex` is the subrepresentation on `ℳ n`
@@ -108,7 +114,7 @@ private theorem gradedComparisonPiece_of_neg {p : ℤ} (hp : p < 0) (v : ℳ p) 
 
 variable [DirectSum.Decomposition ℳ]
 
-/-- The linear map underlying `gradedComparison`. -/
+/-- The linear map underlying {forward}`gradedComparison`. -/
 private noncomputable def gradedComparisonLinearMap : M.V →ₗ[k] X.gradedResolutionModule :=
   DirectSum.toModule k ℤ _ c.gradedComparisonPiece ∘ₗ
     (DirectSum.decomposeLinearEquiv ℳ).toLinearMap
@@ -141,10 +147,10 @@ private theorem gradedComparisonLinearMap_equivariant (g : G) (v : M.V) :
 
 variable [DiscreteTopology k] [DiscreteTopology M.V]
 
-/-- **The comparison on total modules.** Through the decomposition of `M` into its pieces, the
-degree-`n` components `Fⁿ` of the comparison `c.comparison` assemble to the morphism
-`v ↦ ∑ₙ Fⁿ (vₙ)` from `M` to the total coinduced resolution of `X`, where `vₙ` is the part of `v`
-in `ℳ n`; the parts of negative degree are sent to zero. -/
+/-- *The comparison on total modules.* Through the decomposition of {lean}`M` into its pieces, the
+degree-$`n` components $`F^n` of the comparison {lean}`c.comparison` assemble to the morphism
+$`v \mapsto \sum_n F^n(v_n)` from {lean}`M` to the total coinduced resolution of {lean}`X`, where
+$`v_n` is the part of $`v` in $`\mathcal{M} n`; the parts of negative degree are sent to zero. -/
 noncomputable def gradedComparison : M ⟶ X.gradedResolutionTopRep where
   hom' :=
     { toContinuousLinearMap := ⟨c.gradedComparisonLinearMap, continuous_of_discreteTopology⟩
@@ -153,8 +159,8 @@ noncomputable def gradedComparison : M ⟶ X.gradedResolutionTopRep where
         exact (c.gradedComparisonLinearMap_equivariant g v).trans
           (X.gradedResolutionTopRep_ρ_apply g _).symm }
 
-/-- On the piece `ℳ n`, the comparison on total modules is the degree-`n` component of
-`c.comparison`, included in degree `n` of the total resolution. -/
+/-- On the piece {lean}`ℳ n`, the comparison on total modules is the degree-{lean}`n` component of
+{lean}`c.comparison`, included in degree {lean}`n` of the total resolution. -/
 theorem gradedComparison_apply_of_mem {n : ℕ} {v : M.V} (hv : v ∈ ℳ n) :
     (c.gradedComparison).hom v =
       DirectSum.lof k ℕ (fun n ↦ (resolutionX X (n + 1)).V) n ((c.comparison.f n).hom ⟨v, hv⟩) :=
@@ -177,21 +183,22 @@ theorem isHomogeneous_gradedComparison :
   · obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le hp
     exact (c.gradedComparison_apply_of_mem hv).symm ▸ X.lof_mem_gradedResolutionPiece n _
 
-/-- The comparison on total modules carries `ℳ p` into the piece of degree `p` of the total
-resolution. -/
+/-- The comparison on total modules carries {lean}`ℳ p` into the piece of degree {lean}`p` of the
+total resolution. -/
 theorem gradedComparison_mem_gradedResolutionPiece {p : ℤ} {v : M.V} (hv : v ∈ ℳ p) :
     (c.gradedComparison).hom v ∈ X.gradedResolutionPiece p := by
   have h := c.isHomogeneous_gradedComparison.map_mem hv
   rw [add_zero] at h
   exact h
 
-/-- The comparison on total modules carries a vector fixed by `G` to a vector fixed by `G`. -/
+/-- The comparison on total modules carries a vector fixed by {lean}`G` to a vector fixed by
+{lean}`G`. -/
 theorem gradedResolutionTopRep_ρ_gradedComparison {v : M.V} (hv : ∀ g, M.ρ g v = v) (g : G) :
     X.gradedResolutionTopRep.ρ g ((c.gradedComparison).hom v) = (c.gradedComparison).hom v := by
   rw [← hom_comm_apply, hv]
 
-/-- **The comparison lies over the identity of `X`**: it carries the augmentation of `c` to the
-augmentation of the total coinduced resolution, by constant functions in degree zero. -/
+/-- *The comparison lies over the identity of {lean}`X`*: it carries the augmentation of {lean}`c`
+to the augmentation of the total coinduced resolution, by constant functions in degree zero. -/
 @[simp]
 theorem gradedComparison_ι_apply (x : X.V) :
     (c.gradedComparison).hom (c.ι.hom x).val = X.gradedResolutionAugmentation x := by
@@ -203,7 +210,7 @@ theorem gradedComparison_ι_apply (x : X.V) :
   -- rebuilt from `(c.ι.hom x).1` is `c.ι.hom x` by subtype eta.
   exact congrArg _ (congrArg (c.comparison.f 0).hom (Subtype.eta _ _))
 
-/-- **The comparison commutes with the differentials on the pieces of non-negative degree.** -/
+/-- *The comparison commutes with the differentials on the pieces of non-negative degree.* -/
 theorem gradedComparison_differential_apply_of_mem {n : ℕ} {v : M.V} (hv : v ∈ ℳ n) :
     X.gradedResolutionTopRepDifferential.hom ((c.gradedComparison).hom v) =
       (c.gradedComparison).hom (d.hom v) := by
@@ -223,9 +230,9 @@ theorem gradedResolutionTopRepDifferential_gradedComparison_eq_zero {n : ℕ} {z
     X.gradedResolutionTopRepDifferential.hom ((c.gradedComparison).hom z) = 0 := by
   rw [c.gradedComparison_differential_apply_of_mem hz, hdz, map_zero]
 
-/-- **The comparison commutes with the differentials**, provided `d` kills the piece `ℳ (-1)`,
-so that it does not carry the discarded negative degrees into degree zero. This holds in
-particular when the pieces of negative degree vanish. -/
+/-- *The comparison commutes with the differentials*, provided {name}`d` kills the piece
+{lean}`ℳ (-1)`, so that it does not carry the discarded negative degrees into degree zero. This
+holds in particular when the pieces of negative degree vanish. -/
 theorem gradedComparison_differential (hneg : ∀ v ∈ ℳ (-1), d.hom v = 0) :
     d ≫ c.gradedComparison = c.gradedComparison ≫ X.gradedResolutionTopRepDifferential := by
   classical
@@ -247,10 +254,10 @@ theorem gradedComparison_differential (hneg : ∀ v ∈ ℳ (-1), d.hom v = 0) :
       exact (c.gradedComparison_differential_apply_of_mem hv).symm
   | add v w hv hw => simp only [map_add, hv, hw]
 
-/-- **The comparison preserves classes.** For smooth discrete `X` over a compact group, a
-homogeneous cocycle `z ∈ ℳ n` fixed by `G` has the same class in `Hⁿ(G, X)` through `c` as the
-homogeneous cocycle `κ z` of the total coinduced resolution through its evaluation-at-`1`
-contraction `TopRep.gradedResolutionContraction`. -/
+/-- *The comparison preserves classes.* For smooth discrete {lean}`X` over a compact group, a
+homogeneous cocycle {lean}`z ∈ ℳ n` fixed by {lean}`G` has the same class in $`H^n(G, X)` through
+{lean}`c` as the homogeneous cocycle $`\kappa z` of the total coinduced resolution through its
+evaluation-at-$`1` contraction {name}`TopRep.gradedResolutionContraction`. -/
 theorem gradedCohomologyClass_gradedComparison [CompactSpace G] (hX : TauCeti.IsSmoothDiscrete k X)
     {n : ℕ} {z : M.V} (hz : z ∈ ℳ n) (hinv : ∀ g, M.ρ g z = z) (hdz : d.hom z = 0) :
     (gradedResolutionContraction hX).gradedCohomologyClass ((c.gradedComparison).hom z)

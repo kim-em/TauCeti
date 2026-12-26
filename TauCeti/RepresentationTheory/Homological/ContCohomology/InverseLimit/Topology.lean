@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.InverseLim
 import Mathlib.Topology.Category.TopCat.Limits.Cofiltered
 import TauCeti.RepresentationTheory.Homological.ContCohomology.CompactDiscrete
 
+set_option doc.verso true
+
 /-!
 # The topology on continuous cohomology of an inverse limit
 

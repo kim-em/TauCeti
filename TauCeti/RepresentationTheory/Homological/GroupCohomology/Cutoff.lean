@@ -15,57 +15,64 @@ import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 import TauCeti.Algebra.BigOperators.Finprod
 import TauCeti.Data.Fin.PartialProd
 import TauCeti.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cutoff contraction of the cochains of an action presentation
 
-Let a group `G` act on a type `X` and linearly on a `k`-module `A` through `ρ`, and let
-`c : X → k` be a function whose translates sum to one, `∑ᶠ g, c (g • x) = 1` for every `x`. For a
-proper action of a discrete group on a space, a cutoff function `TauCeti.MulAction.IsCutoff` is
-such a function over `k = ℝ` (its field `finsum_smul_eq_one`). The group need not be finite, and
-its action need not be faithful.
+Let a group $`G` act on a type $`X` and linearly on a $`k`-module $`A` through $`\rho`, and let
+$`c : X \to k` be a function whose translates sum to one, $`\sum_{g} c(g \cdot x) = 1` for every
+$`x`. For a proper action of a discrete group on a space, a cutoff function
+{name (scope := "TauCeti.Topology.Algebra.GroupAction.Cutoff")}`TauCeti.MulAction.IsCutoff` is such
+a function over $`k = \mathbb{R}` (its field
+{name (scope := "TauCeti.Topology.Algebra.GroupAction.Cutoff")}`TauCeti.MulAction.IsCutoff.finsum_smul_eq_one`).
+The group need not be finite, and its action need not be faithful.
 
-The inhomogeneous cochains of `G` with coefficients in the functions `X → A`
-(`Representation.funLeft ρ X`) are the functions `Gⁿ × X → A`. A string of `n` composable arrows
-of the action groupoid `G ⋉ X` is determined by its `n` labels and one of its points, so under this
-identification of the `n`-simplices of the nerve of `G ⋉ X` with `Gⁿ × X`, these are the cochains
-on the nerve of `G ⋉ X` with coefficients in the `G`-equivariant family `X × A`. This file
-constructs an explicit contracting homotopy of this complex in positive degrees, by inserting a
-last arrow weighted by `c`:
-$$(hf)(g_1, \dots, g_n)(x) = \sum_{g \in G} c(g \cdot x)\,
-  f\bigl(g_1, \dots, g_n, (g\, g_1 \cdots g_n)^{-1}\bigr)(x).$$
-For each `x` only finitely many terms are nonzero. With the sign `(-1)^(n+1)` on the component of
-degree `n + 1 → n`, the identity of the cochain complex is homotopic to the chain map that is the
-cutoff average `Representation.cutoffAverage` in degree `0` and zero in positive degrees, the
-projection onto the invariant functions placed in degree `0`. In particular every positive-degree
+The inhomogeneous cochains of $`G` with coefficients in the functions $`X \to A`
+({name}`Representation.funLeft` of $`\rho` and $`X`) are the functions $`G^n \times X \to A`. A
+string of $`n` composable arrows of the action groupoid $`G \ltimes X` is determined by its $`n`
+labels and one of its points, so under this identification of the $`n`-simplices of the nerve of
+$`G \ltimes X` with $`G^n \times X`, these are the cochains on the nerve of $`G \ltimes X` with
+coefficients in the $`G`-equivariant family $`X \times A`. This file constructs an explicit
+contracting homotopy of this complex in positive degrees, by inserting a last arrow weighted by
+$`c`:
+$$`(hf)(g_1, \dots, g_n)(x) = \sum_{g \in G} c(g \cdot x)\, f\bigl(g_1, \dots, g_n, (g\, g_1 \cdots g_n)^{-1}\bigr)(x).`
+For each $`x` only finitely many terms are nonzero. With the sign $`(-1)^{n+1}` on the component of
+degree $`n + 1 \to n`, the identity of the cochain complex is homotopic to the chain map that is the
+cutoff average {name}`Representation.cutoffAverage` in degree $`0` and zero in positive degrees, the
+projection onto the invariant functions placed in degree $`0`. In particular every positive-degree
 cocycle has an explicit primitive, and the positive-degree group cohomology with coefficients in
-`X → A` vanishes. As for averaging, the homotopy and the primitives are assembled from the two
-identities of `h` with the differential by `TauCeti.groupCohomology.homotopyOfDCompEq` and
-`TauCeti.inhomogeneousCochains.d_smul_of_d_comp_eq`.
+$`X \to A` vanishes. As for averaging, the homotopy and the primitives are assembled from the two
+identities of $`h` with the differential by {name}`TauCeti.groupCohomology.homotopyOfDCompEq` and
+{name}`TauCeti.inhomogeneousCochains.d_smul_of_d_comp_eq`.
 
-For a finite group and the constant function `|G|⁻¹`, `h` averages over the inserted label, as in
-`TauCeti.inhomogeneousCochains.averageLast`. The operator is natural for pullback along
-equivariant maps `Y → X`, with the cutoff function pulled back to `Y`; restriction to an invariant
-subset is the case of an inclusion.
+For a finite group and the constant function $`|G|^{-1}`, $`h` averages over the inserted label, as
+in
+{name (scope := "TauCeti.RepresentationTheory.Homological.GroupCohomology.Averaging")}`TauCeti.inhomogeneousCochains.averageLast`.
+The operator is natural for pullback along equivariant maps $`Y \to X`, with the cutoff function
+pulled back to $`Y`; restriction to an invariant subset is the case of an inclusion.
 
 ## Main declarations
 
-* `TauCeti.inhomogeneousCochains.cutoffLast`: the insertion of a last arrow weighted by `c`.
-* `TauCeti.inhomogeneousCochains.d_comp_cutoffLast`: `h ∘ d = d ∘ h + (-1)^n` on
-  `(n + 1)`-cochains.
-* `TauCeti.inhomogeneousCochains.d_zero_comp_cutoffLast`: `h ∘ d = Q - 1` on `0`-cochains, where
-  `Q` is the cutoff average.
-* `TauCeti.inhomogeneousCochains.cutoffLast_hom_comp`: naturality for pullback along equivariant
-  maps.
-* `TauCeti.groupCohomology.cutoffHomotopy`: the homotopy from the identity of the cochain complex
-  to `TauCeti.groupCohomology.cutoffCochainMap`, the cutoff average in degree `0`.
-* `TauCeti.groupCohomology.subsingleton_funLeft_of_finsum_smul_eq_one`: positive-degree group
-  cohomology with coefficients in `X → A` vanishes.
+* {forward}`TauCeti.inhomogeneousCochains.cutoffLast`: the insertion of a last arrow weighted by
+  $`c`.
+* {forward}`TauCeti.inhomogeneousCochains.d_comp_cutoffLast`: $`h \circ d = d \circ h + (-1)^n` on
+  $`(n + 1)`-cochains.
+* {forward}`TauCeti.inhomogeneousCochains.d_zero_comp_cutoffLast`: $`h \circ d = Q - 1` on
+  $`0`-cochains, where $`Q` is the cutoff average.
+* {forward}`TauCeti.inhomogeneousCochains.cutoffLast_hom_comp`: naturality for pullback along
+  equivariant maps.
+* {forward}`TauCeti.groupCohomology.cutoffHomotopy`: the homotopy from the identity of the cochain
+  complex to {forward}`TauCeti.groupCohomology.cutoffCochainMap`, the cutoff average in degree $`0`.
+* {forward}`TauCeti.groupCohomology.subsingleton_funLeft_of_finsum_smul_eq_one`: positive-degree
+  group cohomology with coefficients in $`X \to A` vanishes.
 
 ## References
 
 * M. Crainic, *Differentiable and algebroid cohomology, van Est isomorphisms, and characteristic
-  classes*, Comment. Math. Helv. **78** (2003), Section 2, for the vanishing of the cohomology of
+  classes*, Comment. Math. Helv. *78* (2003), Section 2, for the vanishing of the cohomology of
   proper groupoids by cutoff functions.
 -/
 
@@ -84,8 +91,10 @@ open _root_.inhomogeneousCochains
 variable {k G A X : Type u} [CommRing k] [Group G] [AddCommGroup A] [Module k A] [MulAction G X]
 variable (ρ : Representation k G A) {c : X → k} (hc : ∀ x, ∑ᶠ g : G, c (g • x) = 1)
 
-/-- The insertion `x ↦ ∑ᶠ g, c (g • x) • f (y, (g * y₀ ⋯ yₙ₋₁)⁻¹) x` of a last arrow into an
-`(n + 1)`-cochain `f` with coefficients in `X → A`, weighted by `c`, an `n`-cochain. -/
+/-- The insertion
+$`x \mapsto \sum_{g} c(g \cdot x) \cdot f\bigl(y, (g\, y_0 \cdots y_{n-1})^{-1}\bigr)(x)` of a last
+arrow into an $`(n + 1)`-cochain $`f` with coefficients in $`X \to A`, weighted by {lean}`c`, an
+{lean}`n`-cochain. -/
 def cutoffLast (n : ℕ) :
     ModuleCat.of k ((Fin (n + 1) → G) → Rep.of (ρ.funLeft X)) ⟶
       ModuleCat.of k ((Fin n → G) → Rep.of (ρ.funLeft X)) :=
@@ -109,8 +118,8 @@ theorem cutoffLast_hom_apply (n : ℕ) (f : (Fin (n + 1) → G) → X → A) (y 
       ∑ᶠ g : G, c (g • x) • f (Fin.snoc y (g * Fin.partialProd y (Fin.last n))⁻¹) x :=
   (rfl)
 
-/-- **The weighted insertion of a last arrow is a homotopy relation with the differential.** On
-`(n + 1)`-cochains, `h ∘ d = d ∘ h + (-1)^n`. -/
+/-- *The weighted insertion of a last arrow is a homotopy relation with the differential.* On
+$`(n + 1)`-cochains, $`h \circ d = d \circ h + (-1)^n`. -/
 theorem d_comp_cutoffLast (n : ℕ) :
     d (Rep.of (ρ.funLeft X)) (n + 1) ≫ cutoffLast ρ hc (n + 1) =
       cutoffLast ρ hc n ≫ d (Rep.of (ρ.funLeft X)) n + (-1 : k) ^ n • 𝟙 _ := by
@@ -144,8 +153,8 @@ theorem d_comp_cutoffLast (n : ℕ) :
     smul_comm _ ((-1 : k) ^ _), hlast, Finset.sum_comm (γ := G)]
   abel
 
-/-- **The weighted insertion of a last arrow on a coboundary of degree one.** On `0`-cochains,
-`h ∘ d` is the cutoff average minus the identity. -/
+/-- *The weighted insertion of a last arrow on a coboundary of degree one.* On $`0`-cochains,
+$`h \circ d` is the cutoff average minus the identity. -/
 theorem d_zero_comp_cutoffLast :
     d (Rep.of (ρ.funLeft X)) 0 ≫ cutoffLast ρ hc 0 =
       ModuleCat.ofHom ((ρ.cutoffAverage hc).compLeft (Fin 0 → G)) - 𝟙 _ := by
@@ -166,9 +175,9 @@ theorem d_zero_comp_cutoffLast :
   simp only [hsign, neg_one_smul, smul_add, smul_neg, Finset.sum_add_distrib,
     Finset.sum_neg_distrib, ← Finset.sum_smul, hsum, one_smul, sub_eq_add_neg]
 
-/-- **Naturality of the weighted insertion for pullback.** Pulling a cochain back along an
-equivariant map `π : Y → X` commutes with the weighted insertion of a last arrow, for the
-pulled-back weight `c ∘ π`. For the inclusion of an invariant subset this is restriction. -/
+/-- *Naturality of the weighted insertion for pullback.* Pulling a cochain back along an
+equivariant map $`\pi : Y \to X` commutes with the weighted insertion of a last arrow, for the
+pulled-back weight $`c \circ \pi`. For the inclusion of an invariant subset this is restriction. -/
 theorem cutoffLast_hom_comp {Y : Type u} [MulAction G Y] (π : Y →[G] X)
     (hc' : ∀ y, ∑ᶠ g : G, (c ∘ π) (g • y) = 1) (n : ℕ)
     (f : ModuleCat.of k ((Fin (n + 1) → G) → Rep.of (ρ.funLeft X))) :
@@ -176,8 +185,8 @@ theorem cutoffLast_hom_comp {Y : Type u} [MulAction G Y] (π : Y →[G] X)
   ext z y
   simp [cutoffLast_hom_apply ρ hc, cutoffLast_hom_apply ρ hc', map_smul]
 
-/-- **The explicit primitive of a positive-degree cocycle.** An `(n + 1)`-cocycle `f` is the
-coboundary of `(-1)^(n+1)` times its weighted insertion of a last arrow. -/
+/-- *The explicit primitive of a positive-degree cocycle.* An $`(n + 1)`-cocycle {lean}`f` is the
+coboundary of $`(-1)^{n+1}` times its weighted insertion of a last arrow. -/
 theorem d_smul_cutoffLast_of_d_eq_zero {n : ℕ}
     {f : ModuleCat.of k ((Fin (n + 1) → G) → Rep.of (ρ.funLeft X))}
     (hf : (d (Rep.of (ρ.funLeft X)) (n + 1)).hom f = 0) :
@@ -193,44 +202,44 @@ open _root_.groupCohomology _root_.inhomogeneousCochains TauCeti.inhomogeneousCo
 variable {k G A X : Type u} [CommRing k] [Group G] [AddCommGroup A] [Module k A] [MulAction G X]
 variable (ρ : Representation k G A) {c : X → k} (hc : ∀ x, ∑ᶠ g : G, c (g • x) = 1)
 
-/-- The cutoff average onto the invariant functions placed in degree `0`, as an endomorphism of
-the complex of inhomogeneous cochains with coefficients in `X → A`: it is
-`Representation.cutoffAverage` on `0`-cochains and zero in positive degrees. -/
+/-- The cutoff average onto the invariant functions placed in degree $`0`, as an endomorphism of
+the complex of inhomogeneous cochains with coefficients in $`X \to A`: it is
+{name}`Representation.cutoffAverage` on $`0`-cochains and zero in positive degrees. -/
 def cutoffCochainMap :
     inhomogeneousCochains (Rep.of (ρ.funLeft X)) ⟶ inhomogeneousCochains (Rep.of (ρ.funLeft X)) :=
   CochainComplex.ofDegreeZero _ (ModuleCat.ofHom ((ρ.cutoffAverage hc).compLeft (Fin 0 → G)))
     (comp_d_zero_eq_zero (d_comp_cutoffLast ρ hc) (d_zero_comp_cutoffLast ρ hc))
 
-/-- In degree `0`, `TauCeti.groupCohomology.cutoffCochainMap` is the cutoff average. -/
+/-- In degree $`0`, {name}`TauCeti.groupCohomology.cutoffCochainMap` is the cutoff average. -/
 @[simp]
 theorem cutoffCochainMap_f_zero :
     (cutoffCochainMap ρ hc).f 0 = ModuleCat.ofHom ((ρ.cutoffAverage hc).compLeft (Fin 0 → G)) :=
   CochainComplex.ofDegreeZero_f_zero _
 
-/-- In positive degrees, `TauCeti.groupCohomology.cutoffCochainMap` is zero. -/
+/-- In positive degrees, {name}`TauCeti.groupCohomology.cutoffCochainMap` is zero. -/
 @[simp]
 theorem cutoffCochainMap_f_succ (n : ℕ) : (cutoffCochainMap ρ hc).f (n + 1) = 0 :=
   CochainComplex.ofDegreeZero_f_succ _ n
 
-/-- **The cutoff contraction.** The identity of the complex of inhomogeneous cochains with
-coefficients in `X → A` is homotopic to the cutoff average onto the invariant functions placed in
-degree `0`, through the homotopy whose component from degree `n + 1` to degree `n` is
-`(-1)^(n+1)` times the weighted insertion of a last arrow
-(`TauCeti.groupCohomology.cutoffHomotopy_hom_succ`). -/
+/-- *The cutoff contraction.* The identity of the complex of inhomogeneous cochains with
+coefficients in $`X \to A` is homotopic to the cutoff average onto the invariant functions placed in
+degree $`0`, through the homotopy whose component from degree $`n + 1` to degree $`n` is
+$`(-1)^{n+1}` times the weighted insertion of a last arrow
+({forward}`TauCeti.groupCohomology.cutoffHomotopy_hom_succ`). -/
 def cutoffHomotopy : Homotopy (𝟙 (inhomogeneousCochains (Rep.of (ρ.funLeft X))))
     (cutoffCochainMap ρ hc) :=
   homotopyOfDCompEq (d_comp_cutoffLast ρ hc) (d_zero_comp_cutoffLast ρ hc)
 
-/-- The component of `TauCeti.groupCohomology.cutoffHomotopy` from degree `n + 1` to degree `n` is
-`(-1)^(n+1)` times the weighted insertion of a last arrow. -/
+/-- The component of {name}`TauCeti.groupCohomology.cutoffHomotopy` from degree $`n + 1` to degree
+{lean}`n` is $`(-1)^{n+1}` times the weighted insertion of a last arrow. -/
 @[simp]
 theorem cutoffHomotopy_hom_succ (n : ℕ) :
     (cutoffHomotopy ρ hc).hom (n + 1) n = (-1 : k) ^ (n + 1) • cutoffLast ρ hc n :=
   homotopyOfDCompEq_hom_succ (d_comp_cutoffLast ρ hc) (d_zero_comp_cutoffLast ρ hc) n
 
 include hc in
-/-- **Vanishing of positive-degree cohomology.** If `c : X → k` has translates summing to one,
-then the group cohomology of `G` with coefficients in the functions `X → A` vanishes in positive
+/-- *Vanishing of positive-degree cohomology.* If $`c : X \to k` has translates summing to one, then
+the group cohomology of {lean}`G` with coefficients in the functions $`X \to A` vanishes in positive
 degrees. -/
 theorem subsingleton_funLeft_of_finsum_smul_eq_one (n : ℕ) :
     Subsingleton (groupCohomology (Rep.of (ρ.funLeft X)) (n + 1)) := by

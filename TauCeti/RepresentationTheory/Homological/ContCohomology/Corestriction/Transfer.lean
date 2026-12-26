@@ -7,28 +7,34 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.Basic
 public import TauCeti.Topology.Algebra.Group.Transfer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Corestriction of continuous characters
 
 For trivial coefficients, degree-one corestriction is the character-theoretic transfer.
-`cochainsCor1_eq_transfer` identifies the transversal sum with Mathlib's `MonoidHom.transfer`
-already on cochains, for every transversal. `H1EquivOfSmulEqSelf_explicitCor1_eq_transfer`
-states the commuting square between corestriction on continuous `H¹` and transfer on characters,
-using the existing character equivalence `H1EquivOfSmulEqSelf`.
+{forward (full := TauCeti.ContCohomology.cochainsCor1_eq_transfer)}`cochainsCor1_eq_transfer`
+identifies the transversal sum with Mathlib's {name}`MonoidHom.transfer` already on cochains, for
+every transversal.
+{forward (full := TauCeti.ContCohomology.H1EquivOfSmulEqSelf_explicitCor1_eq_transfer)}`H1EquivOfSmulEqSelf_explicitCor1_eq_transfer`
+states the commuting square between corestriction on continuous $`H^1` and transfer on characters,
+using the existing character equivalence
+{name (full := TauCeti.ContCohomology.H1EquivOfSmulEqSelf)}`H1EquivOfSmulEqSelf`.
 
 In particular, transfer of a character of an abelian quotient of an open subgroup is
-precomposition with the transfer into that quotient, by `MonoidHom.transfer_comp`.
+precomposition with the transfer into that quotient, by {name}`MonoidHom.transfer_comp`.
 This is the bridge from cohomological corestriction to transfer on abelianizations.
-The character obtained by transfer is continuous by `TauCeti.continuous_transfer`.
+The character obtained by transfer is continuous by {name}`TauCeti.continuous_transfer`.
 
-The action must be trivial: otherwise the corestriction sum contains the factors `t q •`,
+The action must be trivial: otherwise the corestriction sum contains the factors $`t q \cdot`,
 and it is not the transfer of an ordinary homomorphism. The coefficients need not be discrete.
 
 ## References
 
-* Neukirch--Schmidt--Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.5.9).
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §9.
+* Neukirch--Schmidt--Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.5.9).
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §9.
 -/
 
 public section
@@ -55,7 +61,7 @@ theorem cochainsCor1_eq_transfer (htriv : ∀ (g : G) (m : M), g • m = m)
 variable [TopologicalSpace G] [SeparatelyContinuousMul G]
   [TopologicalSpace M] [IsTopologicalAddGroup M] [ContinuousSMul G M]
 
-/-- Under the continuous-character description of `H¹` for trivial coefficients,
+/-- Under the continuous-character description of $`H^1` for trivial coefficients,
 corestriction is Mathlib's transfer. This is an equality of homomorphisms, not just classes. -/
 @[simp]
 theorem H1EquivOfSmulEqSelf_explicitCor1_eq_transfer

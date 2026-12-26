@@ -7,73 +7,81 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Product.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projection formula for the explicit low-degree cup products
 
-The corestriction of a finite-index subgroup `U ≤ G` is not linear over the cohomology of `G`, but
-it is a map of modules over it: restricting a class of `G` to `U`, cupping there, and corestricting
-back is the same as cupping with the corestricted class. That is the **projection formula**
+The corestriction of a finite-index subgroup $`U \le G` is not linear over the cohomology of $`G`,
+but it is a map of modules over it: restricting a class of $`G` to $`U`, cupping there, and
+corestricting back is the same as cupping with the corestricted class. That is the *projection
+formula*
 
-```text
+```
 cor (res a ⌣ b) = a ⌣ cor b,        cor (b ⌣ res n) = cor b ⌣ n,
 ```
 
 proved here in all six low-degree shapes.
 
-In the five shapes with a degree-`0` factor that factor is invariant, so partial application of the
-pairing at it is an *equivariant* additive map — `TauCeti.ContCohomology.pairingLeft` in the first
-display and `TauCeti.ContCohomology.pairingRight` in the second — and the cup with a degree-`0`
-class is the coefficient map that equivariant map induces. In positive degrees the projection
-formula is therefore exactly naturality of the corestriction cochain in an equivariant coefficient
-map, `TauCeti.ContCohomology.map_cochainsCor1` and `map_cochainsCor2`, and in those five shapes it
-holds already on cochains, with no coboundary correction. Those two cochain identities are stated
+In the five shapes with a degree-$`0` factor that factor is invariant, so partial application of the
+pairing at it is an _equivariant_ additive map — {name}`TauCeti.ContCohomology.pairingLeft` in the
+first display and {name}`TauCeti.ContCohomology.pairingRight` in the second — and the cup with a
+degree-$`0` class is the coefficient map that equivariant map induces. In positive degrees the
+projection formula is therefore exactly naturality of the corestriction cochain in an equivariant
+coefficient map, {name}`TauCeti.ContCohomology.map_cochainsCor1` and
+{name (full := TauCeti.ContCohomology.map_cochainsCor2)}`map_cochainsCor2`, and in those five shapes
+it holds already on cochains, with no coboundary correction. Those two cochain identities are stated
 for a variable transversal, so the statements below transport to any other transversal through
-`TauCeti.ContCohomology.explicitCor1_eq_transversal` and `explicitCor2_eq_transversal`. In the
-`(1,0)` and `(2,0)` shapes
-the translation factors `g •` and `(g * h) •` of the cup formula are absorbed by the invariance of
-the degree-`0` factor before that naturality is applied; in degree `0` the same absorption is
-`TauCeti.ContCohomology.pairingLeft_smul` applied to each summand of the norm.
+{name}`TauCeti.ContCohomology.explicitCor1_eq_transversal` and
+{name (full := TauCeti.ContCohomology.explicitCor2_eq_transversal)}`explicitCor2_eq_transversal`. In
+the $`(1,0)` and $`(2,0)` shapes the translation factors $`g \cdot` and $`(g \cdot h) \cdot` of the
+cup formula are absorbed by the invariance of the degree-$`0` factor before that naturality is
+applied; in degree $`0` the same absorption is {name}`TauCeti.ContCohomology.pairingLeft_smul`
+applied to each summand of the norm.
 
-The `(1,1)` shape, the one shape of the six without a degree-`0` factor, is the one shape where
-the two sides do *not* agree on cochains: the degree-two corestriction pairs the transversal word
-of the first variable with the *translated* transversal word of the second, so the two sides
-differ by a coboundary. That coboundary is exhibited by the explicit `1`-cochain
-`TauCeti.ContCohomology.cup11ProjectionHomotopy`,
+The $`(1,1)` shape, the one shape of the six without a degree-$`0` factor, is the one shape where
+the two sides do _not_ agree on cochains: the degree-two corestriction pairs the transversal word
+of the first variable with the _translated_ transversal word of the second, so the two sides
+differ by a coboundary. That coboundary is exhibited by the explicit $`1`-cochain
+{forward}`TauCeti.ContCohomology.cup11ProjectionHomotopy`,
 
-```text
+```
 kᵗ(γ) = ∑ u : G ⧸ U, μ (a (t u)) (t u • b (ℓᵗ_u γ)),
 ```
 
-whose `d¹` is the difference of the two sides
-(`TauCeti.ContCohomology.cup11ProjectionHomotopy_spec`); the identity on classes follows.
+whose $`d^1` is the difference of the two sides
+({forward}`TauCeti.ContCohomology.cup11ProjectionHomotopy_spec`); the identity on classes follows.
 
 ## Main statements
 
-* `TauCeti.ContCohomology.explicitCup_projection`: the `(0,1)` shape
-  `cor¹ (res⁰ a ⌣ b) = a ⌣ cor¹ b`. The five companions below carry their bidegree.
-* `TauCeti.ContCohomology.explicitCup_projection00`,
-  `TauCeti.ContCohomology.explicitCup_projection10`,
-  `TauCeti.ContCohomology.explicitCup_projection02` and
-  `TauCeti.ContCohomology.explicitCup_projection20`: the same identity in the four remaining
-  low-degree shapes with a degree-`0` factor.
-* `TauCeti.ContCohomology.explicitCup_projection11`: the `(1,1)` shape
-  `cor² (res¹ a ⌣ b) = a ⌣ cor¹ b`, deduced from
-  `TauCeti.ContCohomology.cup11ProjectionHomotopy_spec`.
-* `TauCeti.ContCohomology.explicitCup_projection10_res_left` and
-  `TauCeti.ContCohomology.explicitCup_projection20_res_left`: the `(1,0)` and `(2,0)` shapes with
-  the restriction on the cocycle factor, `cor (res a ⌣ n) = a ⌣ cor⁰ n`, deduced from the
-  homotopies `TauCeti.ContCohomology.cup10ProjectionHomotopy_spec` and
-  `TauCeti.ContCohomology.cup20ProjectionHomotopy_spec`. With the six shapes above, the projection
-  formula with the restriction on the first factor holds in every bidegree of total degree at most
-  two.
+* {forward}`TauCeti.ContCohomology.explicitCup_projection`: the $`(0,1)` shape
+  $`\operatorname{cor}^1(\operatorname{res}^0 a \smile b) = a \smile \operatorname{cor}^1 b`. The
+  five companions below carry their bidegree.
+* {forward}`TauCeti.ContCohomology.explicitCup_projection00`,
+  {forward}`TauCeti.ContCohomology.explicitCup_projection10`,
+  {forward}`TauCeti.ContCohomology.explicitCup_projection02` and
+  {forward}`TauCeti.ContCohomology.explicitCup_projection20`: the same identity in the four
+  remaining low-degree shapes with a degree-$`0` factor.
+* {forward}`TauCeti.ContCohomology.explicitCup_projection11`: the $`(1,1)` shape
+  $`\operatorname{cor}^2(\operatorname{res}^1 a \smile b) = a \smile \operatorname{cor}^1 b`,
+  deduced from {forward}`TauCeti.ContCohomology.cup11ProjectionHomotopy_spec`.
+* {forward}`TauCeti.ContCohomology.explicitCup_projection10_res_left` and
+  {forward}`TauCeti.ContCohomology.explicitCup_projection20_res_left`: the $`(1,0)` and $`(2,0)`
+  shapes with the restriction on the cocycle factor,
+  $`\operatorname{cor}(\operatorname{res} a \smile n) = a \smile \operatorname{cor}^0 n`, deduced
+  from the homotopies {forward}`TauCeti.ContCohomology.cup10ProjectionHomotopy_spec` and
+  {forward}`TauCeti.ContCohomology.cup20ProjectionHomotopy_spec`. With the six shapes above, the
+  projection formula with the restriction on the first factor holds in every bidegree of total
+  degree at most two.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.5.3)(iv): the
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.5.3)(iv): the
   projection formula for the cup product and the corestriction.
-* L. Ribes, P. Zalesskii, *Profinite Groups*, 2nd ed., 7.9.6 and 7.9.7.
-* K. Brown, *Cohomology of Groups*, V (3.8).
+* L. Ribes, P. Zalesskii, _Profinite Groups_, 2nd ed., 7.9.6 and 7.9.7.
+* K. Brown, _Cohomology of Groups_, V (3.8).
 -/
 
 public section
@@ -86,7 +94,7 @@ section DegreeZero
 
 /-! ### The degree-zero shape
 
-`H⁰` is a subgroup and not a quotient, so neither a topology on `G` nor continuity of the pairing
+$`H^0` is a subgroup and not a quotient, so neither a topology on $`G` nor continuity of the pairing
 is involved. -/
 
 variable (G : Type u) [Group G]
@@ -97,10 +105,12 @@ variable (G : Type u) [Group G]
   (μ : M →+ N →+ P)
   (hequiv : ∀ (g : G) (m : M) (y : N), μ (g • m) (g • y) = g • μ m y)
 
-/-- **The `(0,0)` projection formula**, `cor⁰ (res⁰ a ⌣ n) = a ⌣ cor⁰ n`: the norm of a pairing
-with a `G`-invariant first argument is that pairing applied to the norm. The whole content is that
-the transversal factors cross the pairing, which is
-`TauCeti.ContCohomology.pairingLeft_smul`. -/
+/-- *The $`(0,0)` projection formula*,
+$`\operatorname{cor}^0(\operatorname{res}^0 a \smile n) = a \smile \operatorname{cor}^0 n`: the norm
+of a pairing with a {lean}`G`-invariant first argument is that pairing applied to the norm. The
+whole content is that the transversal factors cross the pairing, which is
+{name}`TauCeti.ContCohomology.pairingLeft_smul`.
+-/
 theorem explicitCup_projection00 (a : H0 G M) (n : H0 U N) :
     explicitCor0 G P U
         (explicitCup00 U M N P μ (fun g m y => hequiv (g : G) m y) (explicitRes0 G M U a) n) =
@@ -116,8 +126,8 @@ section DegreeOne
 
 /-! ### The degree-one shapes
 
-Openness of `U` enters exactly as in `TauCeti.ContCohomology.explicitCor1`: it is what makes the
-corestriction of a continuous cochain continuous. -/
+Openness of $`U` enters exactly as in {name}`TauCeti.ContCohomology.explicitCor1`: it is what makes
+the corestriction of a continuous cochain continuous. -/
 
 section ExplicitCup01
 
@@ -133,8 +143,9 @@ variable (G : Type u) [Group G] [TopologicalSpace G] [SeparatelyContinuousMul G]
 
 include hU hμ hequiv
 
-/-- **The `(0,1)` projection formula**, `cor¹ (res⁰ a ⌣ b) = a ⌣ cor¹ b` for an open subgroup `U`
-of finite index. -/
+/-- *The $`(0,1)` projection formula*,
+$`\operatorname{cor}^1(\operatorname{res}^0 a \smile b) = a \smile \operatorname{cor}^1 b` for an
+open subgroup {lean}`U` of finite index. -/
 theorem explicitCup_projection (a : H0 G M) (b : H1 U N) :
     explicitCor1 G P U hU
         (explicitCup01 U M N P μ hμ (fun g m y => hequiv (g : G) m y)
@@ -169,9 +180,10 @@ variable (G : Type u) [Group G] [TopologicalSpace G] [SeparatelyContinuousMul G]
 
 include hU hμ hequiv
 
-/-- **The `(1,0)` projection formula**, `cor¹ (b ⌣ res⁰ n) = cor¹ b ⌣ n`. The translation factors
-of the `(1,0)` cochain formula act trivially on the invariant `n`, which is what leaves a plain
-naturality statement behind. -/
+/-- *The $`(1,0)` projection formula*,
+$`\operatorname{cor}^1(b \smile \operatorname{res}^0 n) = \operatorname{cor}^1 b \smile n`. The
+translation factors of the $`(1,0)` cochain formula act trivially on the invariant {lean}`n`, which
+is what leaves a plain naturality statement behind. -/
 theorem explicitCup_projection10 (b : H1 U M) (n : H0 G N) :
     explicitCor1 G P U hU
         (explicitCup10 U M N P μ hμ (fun g m y => hequiv (g : G) m y) b
@@ -199,9 +211,10 @@ section DegreeTwo
 
 /-! ### The degree-two shapes
 
-The `2`-cochains of the subgroup are functions on `U × U`, so the cup products over `U` need `U`
-to be a topological group. Degree one needs separately continuous multiplication on `G`;
-degree two uses `[IsTopologicalGroup G]` to obtain the corresponding structure on `U`. -/
+The $`2`-cochains of the subgroup are functions on $`U \times U`, so the cup products over $`U` need
+$`U` to be a topological group. Degree one needs separately continuous multiplication on $`G`;
+degree two uses the instance {name}`IsTopologicalGroup` on $`G` to obtain the corresponding
+structure on $`U`. -/
 
 section ExplicitCup02
 
@@ -217,7 +230,8 @@ variable (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 include hU hμ hequiv
 
-/-- **The `(0,2)` projection formula**, `cor² (res⁰ a ⌣ b) = a ⌣ cor² b`. -/
+/-- *The $`(0,2)` projection formula*,
+$`\operatorname{cor}^2(\operatorname{res}^0 a \smile b) = a \smile \operatorname{cor}^2 b`. -/
 theorem explicitCup_projection02 (a : H0 G M) (b : H2 U N) :
     explicitCor2 G P U hU
         (explicitCup02 U M N P μ hμ (fun g m y => hequiv (g : G) m y)
@@ -251,7 +265,8 @@ variable (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 include hU hμ hequiv
 
-/-- **The `(2,0)` projection formula**, `cor² (b ⌣ res⁰ n) = cor² b ⌣ n`. -/
+/-- *The $`(2,0)` projection formula*,
+$`\operatorname{cor}^2(b \smile \operatorname{res}^0 n) = \operatorname{cor}^2 b \smile n`. -/
 theorem explicitCup_projection20 (b : H2 U M) (n : H0 G N) :
     explicitCor2 G P U hU
         (explicitCup20 U M N P μ hμ (fun g m y => hequiv (g : G) m y) b
@@ -278,12 +293,12 @@ end DegreeTwo
 
 section CupOneOneHomotopy
 
-/-! ### The `(1,1)` homotopy
+/-! ### The $`(1,1)` homotopy
 
-The `(1,1)` shape is the one shape of the six in which neither factor is invariant, and the two
-sides of the projection formula are genuinely different cochains. Their difference is a
-coboundary, and this section writes down a primitive for it. Nothing here needs a topology: the
-identity `TauCeti.ContCohomology.cup11ProjectionHomotopy_spec` is an identity of plain cochains,
+The $`(1,1)` shape is the one shape of the six in which neither factor is invariant, and the two
+sides of the projection formula are genuinely different cochains. Their difference is a coboundary,
+and this section writes down a primitive for it. Nothing here needs a topology: the identity
+{forward}`TauCeti.ContCohomology.cup11ProjectionHomotopy_spec` is an identity of plain cochains,
 just like the corestriction cochain identities it is proved from. -/
 
 section Def
@@ -298,27 +313,29 @@ variable (G : Type u) [Group G]
 
 attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
-/-- **The `(1,1)` projection-formula homotopy** for a transversal `t`,
+/-- *The $`(1,1)` projection-formula homotopy* for a transversal {lean}`t`,
 
-```text
+```
 kᵗ(γ) = ∑ u : G ⧸ U, μ (α (t u)) (t u • β (ℓᵗ_u γ)),
 ```
 
-where `ℓᵗ` is the transversal word `TauCeti.lWord`. It is the corestriction sum of the pairing of
-`α` against `β`, evaluated at the transversal representatives in the first variable and at the
-transversal words in the second. Its `d¹` is the difference of the two sides of the `(1,1)`
-projection formula, `TauCeti.ContCohomology.cup11ProjectionHomotopy_spec`. -/
+where $`\mathcal{l}^t` is the transversal word {name}`TauCeti.lWord`. It is the corestriction sum of
+the pairing of {lean}`α` against {lean}`β`, evaluated at the transversal representatives in the
+first variable and at the transversal words in the second. Its $`d^1` is the difference of the two
+sides of the $`(1,1)` projection formula,
+{forward}`TauCeti.ContCohomology.cup11ProjectionHomotopy_spec`. -/
 noncomputable def cup11ProjectionHomotopy (α : G → M) (β : U → N) (γ : G) : P :=
   ∑ u : G ⧸ U, μ (α (t u)) (t u • β ⟨lWord U t u γ, lWord_mem U t ht u γ⟩)
 
-/-- The defining formula for the `(1,1)` projection-formula homotopy. -/
+/-- The defining formula for the $`(1,1)` projection-formula homotopy. -/
 @[simp]
 theorem cup11ProjectionHomotopy_apply (α : G → M) (β : U → N) (γ : G) :
     cup11ProjectionHomotopy G M N P U μ t ht α β γ =
       ∑ u : G ⧸ U, μ (α (t u)) (t u • β ⟨lWord U t u γ, lWord_mem U t ht u γ⟩) := (rfl)
 
-/-- The homotopy at a product: by the `1`-cocycle law of `β`, `kᵗ(γη)` is `kᵗ(γ)` plus the sum
-pairing `α (t (γ • u))` against `(γ * t u) • β (ℓᵗ_u η)`. -/
+/-- The homotopy at a product: by the $`1`-cocycle law of {lean}`β`, $`k^t(\gamma\eta)` is
+$`k^t(\gamma)` plus the sum pairing $`\alpha (t (\gamma \cdot u))` against
+$`(\gamma \cdot t(u)) \cdot \beta(\mathcal{l}^t_u(\eta))`. -/
 private theorem cup11ProjectionHomotopy_mul (α : G → M) {β : U → N}
     (hβ : groupCohomology.IsCocycle₁ β) (γ η : G) :
     cup11ProjectionHomotopy G M N P U μ t ht α β (γ * η) =
@@ -349,7 +366,8 @@ variable (G : Type u) [Group G]
 
 attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
-/-- Translating the homotopy: `γ • kᵗ(η)` pairs `γ • α (t u)` against `(γ * t u) • β (ℓᵗ_u η)`. -/
+/-- Translating the homotopy: $`\gamma \cdot k^t(\eta)` pairs $`\gamma \cdot \alpha(t(u))` against
+$`(\gamma \cdot t(u)) \cdot \beta(\mathcal{l}^t_u(\eta))`. -/
 private theorem smul_cup11ProjectionHomotopy
     (hequiv : ∀ (g : G) (m : M) (y : N), μ (g • m) (g • y) = g • μ m y) (α : G → M) (β : U → N)
     (γ η : G) :
@@ -357,9 +375,10 @@ private theorem smul_cup11ProjectionHomotopy
       ∑ u : G ⧸ U, μ (γ • α (t u)) ((γ * t u) • β ⟨lWord U t u η, lWord_mem U t ht u η⟩) := by
   simp only [cup11ProjectionHomotopy_apply, Finset.smul_sum, ← hequiv, mul_smul]
 
-/-- The corestriction side of the `(1,1)` projection formula, reindexed by translation by `γ` so
-that its second pairing argument is `(γ * t u) • β (ℓᵗ_u η)`; the cocycle law of `α` then turns
-its first pairing argument into `γ • α (t u) - α (t (γ • u)) + α γ`. -/
+/-- The corestriction side of the $`(1,1)` projection formula, reindexed by translation by {lean}`γ`
+so that its second pairing argument is $`(\gamma \cdot t(u)) \cdot \beta(\mathcal{l}^t_u(\eta))`;
+the cocycle law of {lean}`α` then turns its first pairing argument into
+$`\gamma \cdot \alpha(t(u)) - \alpha(t(\gamma \cdot u)) + \alpha(\gamma)`. -/
 private theorem cochainsCor2_cup11_res_eq_sum
     (hequiv : ∀ (g : G) (m : M) (y : N), μ (g • m) (g • y) = g • μ m y) {α : G → M}
     (hα : groupCohomology.IsCocycle₁ α) (β : U → N) (γ η : G) :
@@ -371,10 +390,10 @@ private theorem cochainsCor2_cup11_res_eq_sum
   simp only [MulAction.toPerm_apply, inv_smul_smul]
   rw [← smul_apply_lWord_of_isCocycle₁ G M U t hα, ← hequiv, smul_smul, transversal_smul_mul_lWord]
 
-/-- **The `(1,1)` projection formula on cochains, up to the explicit coboundary.** For a `1`-cocycle
-`α` of `G` and a `1`-cocycle `β` of `U`, the difference between the corestriction of the cup of
-`α|_U` with `β` and the cup of `α` with the corestriction of `β` is `d¹` of
-`TauCeti.ContCohomology.cup11ProjectionHomotopy`. -/
+/-- *The $`(1,1)` projection formula on cochains, up to the explicit coboundary.* For a $`1`-cocycle
+{lean}`α` of {lean}`G` and a $`1`-cocycle {lean}`β` of {lean}`U`, the difference between the
+corestriction of the cup of $`\alpha|_U` with {lean}`β` and the cup of {lean}`α` with the
+corestriction of {lean}`β` is $`d^1` of {name}`TauCeti.ContCohomology.cup11ProjectionHomotopy`. -/
 theorem cup11ProjectionHomotopy_spec
     (hequiv : ∀ (g : G) (m : M) (y : N), μ (g • m) (g • y) = g • μ m y)
     {α : G → M} (hα : groupCohomology.IsCocycle₁ α)
@@ -403,11 +422,11 @@ end CupOneOneHomotopy
 
 section CupOneOne
 
-/-! ### The `(1,1)` shape
+/-! ### The $`(1,1)` shape
 
-Continuity of the homotopy is what makes it a primitive in `B²`, which is the image of the
-*continuous* `1`-cochains, and it comes — as everywhere in this file — from openness of `U`
-through `TauCeti.continuous_lWord`. -/
+Continuity of the homotopy is what makes it a primitive in $`B^2`, which is the image of the
+_continuous_ $`1`-cochains, and it comes — as everywhere in this file — from openness of $`U`
+through {name}`TauCeti.continuous_lWord`. -/
 
 section ContinuousHomotopy
 
@@ -423,8 +442,8 @@ attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
 include hU hμ
 
-/-- The `(1,1)` projection-formula homotopy of continuous data is continuous. As for the
-corestriction cochains themselves, no continuity is required of the transversal `t`. -/
+/-- The $`(1,1)` projection-formula homotopy of continuous data is continuous. As for the
+corestriction cochains themselves, no continuity is required of the transversal {lean}`t`. -/
 theorem continuous_cup11ProjectionHomotopy (α : G → M) {β : U → N} (hβ : Continuous β) :
     Continuous (cup11ProjectionHomotopy G M N P U μ t ht α β) := by
   -- Put the cochain in the pointwise-sum form `continuous_finsetSum` expects.
@@ -450,10 +469,11 @@ attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
 include hU hμ hequiv
 
-/-- **The `(1,1)` projection formula**, `cor² (res¹ a ⌣ b) = a ⌣ cor¹ b`. Unlike the five shapes
-with a degree-`0` factor, this one is not an identity of cochains: the two sides differ by `d¹` of
-`TauCeti.ContCohomology.cup11ProjectionHomotopy`, which is
-`TauCeti.ContCohomology.cup11ProjectionHomotopy_spec`. -/
+/-- *The $`(1,1)` projection formula*,
+$`\operatorname{cor}^2(\operatorname{res}^1 a \smile b) = a \smile \operatorname{cor}^1 b`. Unlike
+the five shapes with a degree-$`0` factor, this one is not an identity of cochains: the two sides
+differ by $`d^1` of {name}`TauCeti.ContCohomology.cup11ProjectionHomotopy`, which is
+{name}`TauCeti.ContCohomology.cup11ProjectionHomotopy_spec`. -/
 theorem explicitCup_projection11 (a : H1 G M) (b : H1 U N) :
     explicitCor2 G P U hU
         (explicitCup11 U M N P μ hμ (fun g m y => hequiv (g : G) m y)
@@ -481,14 +501,16 @@ section ResLeftHomotopy
 
 /-! ### Restricting the positive-degree factor: the homotopies
 
-In the `(1,0)` and `(2,0)` shapes above the restricted factor is the invariant one. With the
-restriction on the cocycle instead, `cor (res a ⌣ n) = a ⌣ cor⁰ n`, the two sides again differ on
-cochains, and this section writes down the primitives. As for the `(1,1)` homotopy, nothing here
-needs a topology.
+In the $`(1,0)` and $`(2,0)` shapes above the restricted factor is the invariant one. With the
+restriction on the cocycle instead,
+$`\operatorname{cor}(\operatorname{res} a \smile n) = a \smile \operatorname{cor}^0 n`, the two
+sides again differ on cochains, and this section writes down the primitives. As for the $`(1,1)`
+homotopy, nothing here needs a topology.
 
-The invariance of `n` under `U` is what makes every translate `(t u * ℓᵗ_u γ) • n` equal to
-`t u • n`, so that all the sums below have the fixed second pairing argument `t u • n`; what moves
-is only the first argument, and there the cocycle law of `α` does the work. -/
+The invariance of $`n` under $`U` is what makes every translate
+$`(t(u) \cdot \mathcal{l}^t_u(\gamma)) \cdot n` equal to $`t u \cdot n`, so that all the sums below
+have the fixed second pairing argument $`t u \cdot n`; what moves is only the first argument, and
+there the cocycle law of $`\alpha` does the work. -/
 
 section Def
 
@@ -502,31 +524,34 @@ variable (G : Type u) [Group G]
 
 attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
-/-- **The `(1,0)` projection-formula homotopy** for restriction on the cocycle factor and a
-transversal `t`, the `0`-cochain `∑ u : G ⧸ U, μ (α (t u)) (t u • n)`. Its `d⁰` is the difference
-of the two sides of `cor¹ (res¹ α ⌣ n) = α ⌣ cor⁰ n`,
-`TauCeti.ContCohomology.cup10ProjectionHomotopy_spec`. -/
+/-- *The $`(1,0)` projection-formula homotopy* for restriction on the cocycle factor and a
+transversal {lean}`t`, the $`0`-cochain {lean}`∑ u : G ⧸ U, μ (α (t u)) (t u • n)`. Its $`d^0` is
+the difference of the two sides of
+$`\operatorname{cor}^1(\operatorname{res}^1 \alpha \smile n) = \alpha \smile \operatorname{cor}^0 n`,
+{forward}`TauCeti.ContCohomology.cup10ProjectionHomotopy_spec`. -/
 noncomputable def cup10ProjectionHomotopy (α : G → M) (n : N) : P :=
   ∑ u : G ⧸ U, μ (α (t u)) (t u • n)
 
-/-- The defining formula for the `(1,0)` projection-formula homotopy. -/
+/-- The defining formula for the $`(1,0)` projection-formula homotopy. -/
 @[simp]
 theorem cup10ProjectionHomotopy_apply (α : G → M) (n : N) :
     cup10ProjectionHomotopy G M N P U μ t α n = ∑ u : G ⧸ U, μ (α (t u)) (t u • n) := (rfl)
 
-/-- **The `(2,0)` projection-formula homotopy** for restriction on the cocycle factor and a
-transversal `t`,
+/-- *The $`(2,0)` projection-formula homotopy* for restriction on the cocycle factor and a
+transversal {lean}`t`,
 
-```text
+```
 kᵗ(γ) = ∑ u : G ⧸ U, μ (α (t u, ℓᵗ_u γ) - α (γ, t (γ⁻¹ • u))) (t u • n),
 ```
 
-where `ℓᵗ` is the transversal word `TauCeti.lWord`. Its `d¹` is the difference of the two sides of
-`cor² (res² α ⌣ n) = α ⌣ cor⁰ n`, `TauCeti.ContCohomology.cup20ProjectionHomotopy_spec`. -/
+where $`\mathcal{l}^t` is the transversal word {name}`TauCeti.lWord`. Its $`d^1` is the difference
+of the two sides of
+$`\operatorname{cor}^2(\operatorname{res}^2 \alpha \smile n) = \alpha \smile \operatorname{cor}^0 n`,
+{forward}`TauCeti.ContCohomology.cup20ProjectionHomotopy_spec`. -/
 noncomputable def cup20ProjectionHomotopy (α : G × G → M) (n : N) (γ : G) : P :=
   ∑ u : G ⧸ U, μ (α (t u, lWord U t u γ) - α (γ, t (γ⁻¹ • u))) (t u • n)
 
-/-- The defining formula for the `(2,0)` projection-formula homotopy. -/
+/-- The defining formula for the $`(2,0)` projection-formula homotopy. -/
 @[simp]
 theorem cup20ProjectionHomotopy_apply (α : G × G → M) (n : N) (γ : G) :
     cup20ProjectionHomotopy G M N P U μ t α n γ =
@@ -546,8 +571,9 @@ variable (G : Type u) [Group G]
 
 include ht
 
-/-- For a `U`-invariant `n`, the translate `(γ * t (γ⁻¹ • u)) • n` is `t u • n`: the group element
-is `t u * ℓᵗ_u γ`, and the transversal word acts trivially. -/
+/-- For a {lean}`U`-invariant {lean}`n`, the translate {lean}`(γ * t (γ⁻¹ • u)) • n` is
+{lean}`t u • n`: the group element is $`t(u) \cdot \mathcal{l}^t_u(\gamma)`, and the transversal
+word acts trivially. -/
 private theorem mul_transversal_inv_smul_smul {n : N} (hn : n ∈ H0 U N) (u : G ⧸ U) (γ : G) :
     (γ * t (γ⁻¹ • u)) • n = t u • n := by
   rw [← transversal_mul_lWord U t u γ, mul_smul]
@@ -557,9 +583,9 @@ variable [U.FiniteIndex]
 
 attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
-/-- Summing the values `(γ * t u) • n` of a `U`-invariant `n` against coefficients `c u` is
-summing `t u • n` against the reindexed coefficients `c (γ⁻¹ • u)`: the reindexing step shared by
-the two homotopy identities. -/
+/-- Summing the values $`(\gamma \cdot t(u)) \cdot n` of a {lean}`U`-invariant {lean}`n` against
+coefficients $`c(u)` is summing $`t u \cdot n` against the reindexed coefficients
+$`c (\gamma^{-1} \cdot u)`: the reindexing step shared by the two homotopy identities. -/
 private theorem sum_smul_mul_transversal_smul {n : N} (hn : n ∈ H0 U N) (c : G ⧸ U → M) (γ : G) :
     ∑ u : G ⧸ U, μ (c u) ((γ * t u) • n) = ∑ u : G ⧸ U, μ (c (γ⁻¹ • u)) (t u • n) := by
   refine (Fintype.sum_equiv (MulAction.toPerm γ⁻¹) _ _ fun u => ?_).symm
@@ -574,11 +600,13 @@ variable (G : Type u) [Group G]
   (U : Subgroup G)
   (t : G ⧸ U → G)
 
-/-- The `2`-cocycle identity behind the `(2,0)` homotopy: at `x = t u`, `y = ℓᵗ_u γ`,
-`z = ℓᵗ_{γ⁻¹ • u} η`, with `x * y = γ * t (γ⁻¹ • u)` and `y * z = ℓᵗ_u (γη)`, the cocycle law of
-`α` at the three triples `(x, y, z)`, `(γ, t (γ⁻¹ • u), z)` and `(γ, η, t ((γη)⁻¹ • u))` expresses
-`t u • α (y, z) - α (γ, η)` through the values of the homotopy's coefficient
-`c_u(γ) = α (t u, ℓᵗ_u γ) - α (γ, t (γ⁻¹ • u))`. -/
+/-- The $`2`-cocycle identity behind the $`(2,0)` homotopy: at $`x = t(u)`,
+$`y = \mathcal{l}^t_u \gamma`, $`z = \mathcal{l}^t_{\gamma^{-1} \cdot u} \eta`, with
+$`x \cdot y = \gamma \cdot t(\gamma^{-1} \cdot u)` and $`y \cdot z = \ell^t_u(\gamma\eta)`, the
+cocycle law of {lean}`α` at the three triples $`(x, y, z)`, $`(\gamma, t (\gamma^{-1} \cdot u), z)`
+and $`(\gamma, \eta, t((\gamma\eta)^{-1} \cdot u))` expresses
+$`t u \cdot \alpha (y, z) - \alpha (\gamma, \eta)` through the values of the homotopy's coefficient
+$`c_u(\gamma) = \alpha(t(u), \ell^t_u(\gamma)) - \alpha(\gamma, t(\gamma^{-1} \cdot u))`. -/
 private theorem transversal_smul_apply_lWord_sub_of_isCocycle₂ {α : G × G → M}
     (hα : groupCohomology.IsCocycle₂ α) (u : G ⧸ U) (γ η : G) :
     t u • α (lWord U t u γ, lWord U t (γ⁻¹ • u) η) - α (γ, η) =
@@ -619,10 +647,11 @@ attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
 include ht
 
-/-- **The `(1,0)` projection formula with restriction on the cocycle, on cochains, up to the
-explicit coboundary.** For a `1`-cocycle `α` of `G` and a `U`-invariant `n`, the difference between
-the corestriction of the cup of `α|_U` with `n` and the cup of `α` with the norm of `n` is `d⁰` of
-`TauCeti.ContCohomology.cup10ProjectionHomotopy`. -/
+/-- *The $`(1,0)` projection formula with restriction on the cocycle, on cochains, up to the
+explicit coboundary.* For a $`1`-cocycle {lean}`α` of {lean}`G` and a {lean}`U`-invariant {lean}`n`,
+the difference between the corestriction of the cup of $`\alpha|_U` with {lean}`n` and the cup of
+{lean}`α` with the norm of {lean}`n` is $`d^0` of
+{name}`TauCeti.ContCohomology.cup10ProjectionHomotopy`. -/
 theorem cup10ProjectionHomotopy_spec
     (hequiv : ∀ (g : G) (m : M) (y : N), μ (g • m) (g • y) = g • μ m y)
     {α : G → M} (hα : groupCohomology.IsCocycle₁ α) {n : N} (hn : n ∈ H0 U N) (γ : G) :
@@ -655,8 +684,9 @@ theorem cup10ProjectionHomotopy_spec
     Finset.sum_sub_distrib, Finset.sum_add_distrib]
   abel
 
-/-- Translating the `(2,0)` homotopy: `γ • kᵗ(η)` is the sum over `u` of `γ • c_{γ⁻¹ • u}(η)`
-paired against `t u • n`, where `c_u(η) = α (t u, ℓᵗ_u η) - α (η, t (η⁻¹ • u))` is the coefficient
+/-- Translating the $`(2,0)` homotopy: $`\gamma \cdot k^t(\eta)` is the sum over $`u` of
+$`\gamma \cdot c_{\gamma^{-1} \cdot u}(\eta)` paired against $`t u \cdot n`, where
+$`c_u(\eta) = \alpha(t(u), \ell^t_u(\eta)) - \alpha(\eta, t(\eta^{-1} \cdot u))` is the coefficient
 of the homotopy. -/
 private theorem smul_cup20ProjectionHomotopy
     (hequiv : ∀ (g : G) (m : M) (y : N), μ (g • m) (g • y) = g • μ m y) (α : G × G → M) {n : N}
@@ -670,10 +700,11 @@ private theorem smul_cup20ProjectionHomotopy
   rw [← hequiv, smul_smul]
 
 
-/-- **The `(2,0)` projection formula with restriction on the cocycle, on cochains, up to the
-explicit coboundary.** For a `2`-cocycle `α` of `G` and a `U`-invariant `n`, the difference between
-the corestriction of the cup of `α|_U` with `n` and the cup of `α` with the norm of `n` is `d¹` of
-`TauCeti.ContCohomology.cup20ProjectionHomotopy`. -/
+/-- *The $`(2,0)` projection formula with restriction on the cocycle, on cochains, up to the
+explicit coboundary.* For a $`2`-cocycle {lean}`α` of {lean}`G` and a {lean}`U`-invariant {lean}`n`,
+the difference between the corestriction of the cup of $`\alpha|_U` with {lean}`n` and the cup of
+{lean}`α` with the norm of {lean}`n` is $`d^1` of
+{name}`TauCeti.ContCohomology.cup20ProjectionHomotopy`. -/
 theorem cup20ProjectionHomotopy_spec
     (hequiv : ∀ (g : G) (m : M) (y : N), μ (g • m) (g • y) = g • μ m y)
     {α : G × G → M} (hα : groupCohomology.IsCocycle₂ α) {n : N} (hn : n ∈ H0 U N) (γ η : G) :
@@ -709,10 +740,10 @@ section ResLeft
 
 /-! ### Restricting the positive-degree factor
 
-The two shapes `(1,0)` and `(2,0)` of the projection formula with the restriction on the cocycle
-factor, `cor (res a ⌣ n) = a ⌣ cor⁰ n`. Together with the six shapes above these give the
-projection formula with the restriction on the first factor in every bidegree `(p, q)` with
-`p + q ≤ 2`. -/
+The two shapes $`(1,0)` and $`(2,0)` of the projection formula with the restriction on the cocycle
+factor, $`\operatorname{cor}(\operatorname{res} a \smile n) = a \smile \operatorname{cor}^0 n`.
+Together with the six shapes above these give the projection formula with the restriction on the
+first factor in every bidegree $`(p, q)` with $`p + q \le 2`. -/
 
 section ContinuousHomotopy
 
@@ -727,9 +758,9 @@ attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
 include hU hμ
 
-/-- The `(2,0)` projection-formula homotopy of a continuous cocycle is continuous: the transversal
-word is continuous by `TauCeti.continuous_lWord`, and `γ ↦ t (γ⁻¹ • u)` is locally constant because
-`U` is open. -/
+/-- The $`(2,0)` projection-formula homotopy of a continuous cocycle is continuous: the transversal
+word is continuous by {name}`TauCeti.continuous_lWord`, and
+$`\gamma \mapsto t (\gamma^{-1} \cdot u)` is locally constant because {lean}`U` is open. -/
 theorem continuous_cup20ProjectionHomotopy (t : G ⧸ U → G) {α : G × G → M} (hα : Continuous α)
     (n : N) : Continuous (cup20ProjectionHomotopy G M N P U μ t α n) := by
   have : DiscreteTopology (G ⧸ U) := QuotientGroup.discreteTopology hU
@@ -756,10 +787,10 @@ attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
 include hU hμ hequiv
 
-/-- **The `(1,0)` projection formula with restriction on the cocycle**,
-`cor¹ (res¹ a ⌣ n) = a ⌣ cor⁰ n`. The two sides differ on cochains by `d⁰` of
-`TauCeti.ContCohomology.cup10ProjectionHomotopy`, which is
-`TauCeti.ContCohomology.cup10ProjectionHomotopy_spec`. -/
+/-- *The $`(1,0)` projection formula with restriction on the cocycle*,
+$`\operatorname{cor}^1(\operatorname{res}^1 a \smile n) = a \smile \operatorname{cor}^0 n`. The two
+sides differ on cochains by $`d^0` of {name}`TauCeti.ContCohomology.cup10ProjectionHomotopy`, which
+is {name}`TauCeti.ContCohomology.cup10ProjectionHomotopy_spec`. -/
 theorem explicitCup_projection10_res_left (a : H1 G M) (n : H0 U N) :
     explicitCor1 G P U hU
         (explicitCup10 U M N P μ hμ (fun g m y => hequiv (g : G) m y) (explicitRes1 G M U a) n) =
@@ -775,10 +806,10 @@ theorem explicitCup_projection10_res_left (a : H1 G M) (n : H0 U N) :
     exact cup10ProjectionHomotopy_spec G M N P U μ Quotient.out Quotient.out_eq hequiv
       (mem_Z1_iff.1 α.property).2 n.property γ
 
-/-- **The `(2,0)` projection formula with restriction on the cocycle**,
-`cor² (res² a ⌣ n) = a ⌣ cor⁰ n`. The two sides differ on cochains by `d¹` of
-`TauCeti.ContCohomology.cup20ProjectionHomotopy`, which is
-`TauCeti.ContCohomology.cup20ProjectionHomotopy_spec`. -/
+/-- *The $`(2,0)` projection formula with restriction on the cocycle*,
+$`\operatorname{cor}^2(\operatorname{res}^2 a \smile n) = a \smile \operatorname{cor}^0 n`. The two
+sides differ on cochains by $`d^1` of {name}`TauCeti.ContCohomology.cup20ProjectionHomotopy`, which
+is {name}`TauCeti.ContCohomology.cup20ProjectionHomotopy_spec`. -/
 theorem explicitCup_projection20_res_left (a : H2 G M) (n : H0 U N) :
     explicitCor2 G P U hU
         (explicitCup20 U M N P μ hμ (fun g m y => hequiv (g : G) m y) (explicitRes2 G M U a) n) =

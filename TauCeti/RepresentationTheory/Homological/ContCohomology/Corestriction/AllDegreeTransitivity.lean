@@ -10,33 +10,36 @@ public import TauCeti.GroupTheory.Index.Basic
 public import TauCeti.Topology.Algebra.Group.Subgroup
 public import Mathlib.Topology.Algebra.OpenSubgroup
 import TauCeti.Algebra.Group.Subgroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transitivity of all-degree corestriction
 
-For open subgroups `V ≤ U ≤ G` of finite index, corestriction on canonical continuous cohomology
-is transitive in every degree:
+For open subgroups $`V \le U \le G` of finite index, corestriction on canonical continuous
+cohomology is transitive in every degree:
 
-```text
-cor_V^G = cor_U^G ∘ cor_V^U.
-```
+$$`\operatorname{cor}_V^G = \operatorname{cor}_U^G \circ \operatorname{cor}_V^U.`
 
-The relative map `corestrictionLe` first transports cohomology from `V` to its copy
-`V.subgroupOf U` inside `U`, then applies corestriction there. Transitivity gives all-degree
-corestriction coherent transfer maps along subgroup towers: a transfer may be assembled through
-intermediate open subgroups without depending on how the inclusion is factored.
+The relative map {forward (full := TauCeti.ContinuousCohomology.corestrictionLe)}`corestrictionLe`
+first transports cohomology from $`V` to its copy {name}`Subgroup.subgroupOf` of $`V` in $`U` inside
+$`U`, then applies corestriction there. Transitivity gives all-degree corestriction coherent
+transfer maps along subgroup towers: a transfer may be assembled through intermediate open subgroups
+without depending on how the inclusion is factored.
 
 ## Main definitions
 
-* `TauCeti.ContinuousCohomology.subgroupOfMap`: transport from a subgroup to its canonical copy
-  inside an intermediate subgroup.
-* `TauCeti.ContinuousCohomology.corestrictionLe`: all-degree corestriction along an inclusion.
+* {forward}`TauCeti.ContinuousCohomology.subgroupOfMap`: transport from a subgroup to its canonical
+  copy inside an intermediate subgroup.
+* {forward}`TauCeti.ContinuousCohomology.corestrictionLe`: all-degree corestriction along an
+  inclusion.
 
 ## Main results
 
-* `TauCeti.ContinuousCohomology.shapiroMap_trans`: transitivity of the Shapiro map.
-* `TauCeti.ContinuousCohomology.corestriction_trans`: transitivity of corestriction in every
-  degree.
+* {forward}`TauCeti.ContinuousCohomology.shapiroMap_trans`: transitivity of the Shapiro map.
+* {forward}`TauCeti.ContinuousCohomology.corestriction_trans`: transitivity of corestriction in
+  every degree.
 -/
 
 public section
@@ -56,8 +59,8 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   (M : Type u) [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M]
   [DistribMulAction G M]
 
-/-- Transport continuous cohomology from a subgroup `V` to its canonical copy
-`V.subgroupOf U` inside a larger subgroup `U`. -/
+/-- Transport continuous cohomology from a subgroup {lean}`V` to its canonical copy
+{lean}`V.subgroupOf U` inside a larger subgroup {lean}`U`. -/
 noncomputable def subgroupOfMap (n : ℕ) :
     continuousCohomology n (ofDiscreteModule ℤ V M) ⟶
       continuousCohomology n (ofDiscreteModule ℤ (V.subgroupOf U) M) :=
@@ -67,7 +70,7 @@ noncomputable def subgroupOfMap (n : ℕ) :
       (Subgroup.subgroupOfContinuousMulEquivOfLe hVU : V.subgroupOf U →* V)
       (LinearMap.id : M →ₗ[ℤ] M) (Subgroup.subgroupOfContinuousMulEquivOfLe_smul hVU)) n
 
-/-- The defining equation for transport to the canonical copy `V.subgroupOf U`. -/
+/-- The defining equation for transport to the canonical copy {lean}`V.subgroupOf U`. -/
 theorem subgroupOfMap_def (n : ℕ) :
     subgroupOfMap U V hVU M n =
       _root_.ContinuousCohomology.resMap
@@ -87,10 +90,10 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   (M : Type u) [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M]
   [DistribMulAction G M] [ContinuousSMul G M]
 
-/-- **All-degree corestriction along an inclusion** `V ≤ U`: transport the cohomology of `V` to
-its canonical copy `V.subgroupOf U`, then apply corestriction inside `U`. The intermediate subgroup
-`U` need only be closed in the compact group `G`; the lower subgroup is required to be open in
-`U` and of finite index there. -/
+/-- *All-degree corestriction along an inclusion* $`V \le U`: transport the cohomology of {lean}`V`
+to its canonical copy {lean}`V.subgroupOf U`, then apply corestriction inside {lean}`U`. The
+intermediate subgroup {lean}`U` need only be closed in the compact group {lean}`G`; the lower
+subgroup is required to be open in {lean}`U` and of finite index there. -/
 noncomputable def corestrictionLe (hU : IsClosed (U : Set G))
     [(V.subgroupOf U).FiniteIndex]
     (hV : IsOpen ((V.subgroupOf U : Subgroup U) : Set U)) (n : ℕ) :
@@ -100,8 +103,8 @@ noncomputable def corestrictionLe (hU : IsClosed (U : Set G))
   exact subgroupOfMap U V hVU M n ≫
     corestriction (G := U) (V.subgroupOf U) M hV n
 
-/-- The defining equation for relative corestriction: transport to `V.subgroupOf U`, then apply
-corestriction inside `U`. -/
+/-- The defining equation for relative corestriction: transport to {lean}`V.subgroupOf U`, then
+apply corestriction inside {lean}`U`. -/
 theorem corestrictionLe_def (hU : IsClosed (U : Set G))
     [(V.subgroupOf U).FiniteIndex]
     (hV : IsOpen ((V.subgroupOf U : Subgroup U) : Set U)) (n : ℕ) :
@@ -171,14 +174,15 @@ private theorem trace_transEquiv_symm
   rw [mul_inv_rev]
   rfl
 
-/-- The transitivity equivalence `Coind_V^G M ≃ Coind_U^G (Coind_{V ⊓ U}^U M)` of coinduced
-modules, shared by the helpers of `shapiroMap_trans`. -/
+/-- The transitivity equivalence
+$`\operatorname{Coind}_V^G M \simeq \operatorname{Coind}_U^G(\operatorname{Coind}_{V \sqcap U}^U M)`
+of coinduced modules, shared by the helpers of {forward}`shapiroMap_trans`. -/
 private noncomputable def shapiroTransEquiv :=
   DiscreteCoind.transEquiv (A := M) (U := U) (V := V.subgroupOf U) (W := V)
     (Subgroup.map_subgroupOf_eq_of_le hVU) (Subgroup.subgroupOf_smul_eq U V M)
     isClosed_closure.isCompact
 
-/-- The compatible pair of the identity of `G` and the inverse of the transitivity
+/-- The compatible pair of the identity of {lean}`G` and the inverse of the transitivity
 equivalence. -/
 private noncomputable def shapiroTransPair :
     TopRep.res (ContinuousMonoidHom.id G : G →* G) (ofDiscreteModule ℤ G (DiscreteCoind G V M)) ⟶
@@ -189,8 +193,9 @@ private noncomputable def shapiroTransPair :
         (Subgroup.subgroupOf_smul_eq U V M) isClosed_closure.isCompact g φ
 
 /-- The coefficient map of the coinduction-transitivity isomorphism, in the direction
-`Coind_V^G M → Coind_U^G (Coind_{V ⊓ U}^U M)`, is induced by the compatible pair of the identity of
-`G` and the inverse of the transitivity equivalence. -/
+$`\operatorname{Coind}_V^G M \to \operatorname{Coind}_U^G(\operatorname{Coind}_{V \sqcap U}^U M)`,
+is induced by the compatible pair of the identity of {lean}`G` and the inverse of the transitivity
+equivalence. -/
 private theorem coeffMap_transIso_inv_eq_map (n : ℕ) :
     let c := DiscreteCoind.transIso (A := M) (U := U) (V := V.subgroupOf U) (W := V)
       (Subgroup.map_subgroupOf_eq_of_le hVU) (Subgroup.subgroupOf_smul_eq U V M)
@@ -215,9 +220,9 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   (M : Type u) [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M]
   [DistribMulAction G M]
 
-/-- The comparison of the two composites of compatible pairs in the proof of `shapiroMap_trans`
-reduces to their underlying homomorphisms, because both composites have the same group
-homomorphism `V.subgroupOf U → G`. -/
+/-- The comparison of the two composites of compatible pairs in the proof of
+{forward}`shapiroMap_trans` reduces to their underlying homomorphisms, because both composites have
+the same group homomorphism {lean}`V.subgroupOf U → G`. -/
 private theorem shapiroMap_trans_pairs_eq
     (p : TopRep.res (ContinuousMonoidHom.id G : G →* G)
       (ofDiscreteModule ℤ G (DiscreteCoind G V M)) ⟶
@@ -280,8 +285,8 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   (M : Type u) [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M]
   [DistribMulAction G M]
 
-/-- The compatible pair of the inclusion `U ≤ G` and evaluation at `1` on
-`Coind_U^G (Coind_{V ⊓ U}^U M)`. -/
+/-- The compatible pair of the inclusion $`U \le G` and evaluation at $`1` on
+$`\operatorname{Coind}_U^G(\operatorname{Coind}_{V \sqcap U}^U M)`. -/
 private noncomputable def shapiroTransPairU :
     TopRep.res (ContinuousMonoidHom.subgroupSubtype U : U →* G)
       (ofDiscreteModule ℤ G (DiscreteCoind G U (DiscreteCoind U (V.subgroupOf U) M))) ⟶
@@ -290,8 +295,8 @@ private noncomputable def shapiroTransPairU :
     (DiscreteCoind.eval G U (DiscreteCoind U (V.subgroupOf U) M)).toIntLinearMap
       (fun u f => by exact TauCeti.ContCohomology.eval_subgroupSubtype_smul G U _ u f)
 
-/-- The compatible pair of the inclusion `V ⊓ U ≤ U` and evaluation at `1` on
-`Coind_{V ⊓ U}^U M`. -/
+/-- The compatible pair of the inclusion $`V \sqcap U \le U` and evaluation at $`1` on
+$`\operatorname{Coind}_{V \sqcap U}^U M`. -/
 private noncomputable def shapiroTransPairVU :
     TopRep.res (ContinuousMonoidHom.subgroupSubtype (V.subgroupOf U) : V.subgroupOf U →* U)
       (ofDiscreteModule ℤ U (DiscreteCoind U (V.subgroupOf U) M)) ⟶
@@ -302,7 +307,8 @@ private noncomputable def shapiroTransPairVU :
       (fun v f => by
         exact TauCeti.ContCohomology.eval_subgroupSubtype_smul U (V.subgroupOf U) M v f)
 
-/-- The compatible pair of the inclusion `V ≤ G` and evaluation at `1` on `Coind_V^G M`. -/
+/-- The compatible pair of the inclusion $`V \le G` and evaluation at $`1` on
+$`\operatorname{Coind}_V^G M`. -/
 private noncomputable def shapiroTransPairV :
     TopRep.res (ContinuousMonoidHom.subgroupSubtype V : V →* G)
       (ofDiscreteModule ℤ G (DiscreteCoind G V M)) ⟶ ofDiscreteModule ℤ V M :=
@@ -310,7 +316,8 @@ private noncomputable def shapiroTransPairV :
     (DiscreteCoind.eval G V M).toIntLinearMap
       (fun v f => by exact TauCeti.ContCohomology.eval_subgroupSubtype_smul G V M v f)
 
-/-- The compatible pair of the identification `V ⊓ U ≃ V` and the identity of `M`. -/
+/-- The compatible pair of the identification $`V \sqcap U \simeq V` and the identity of {lean}`M`.
+-/
 private noncomputable def shapiroTransPairT :
     TopRep.res
       ((Subgroup.subgroupOfContinuousMulEquivOfLe hVU).toContinuousMonoidHom :
@@ -321,9 +328,9 @@ private noncomputable def shapiroTransPairT :
       V.subgroupOf U →* V)
     (LinearMap.id : M →ₗ[ℤ] M) (Subgroup.subgroupOfContinuousMulEquivOfLe_smul hVU)
 
-/-- The five compatible pairs of `shapiroMap_trans` agree on `f : Coind_V^G M`: both sides equal
-`f 1`, obtained on the left by evaluating `(shapiroTransEquiv U V hVU M).symm f` at `1 : G` and
-then at `1 : U`. -/
+/-- The five compatible pairs of {forward}`shapiroMap_trans` agree on
+$`f : \operatorname{Coind}_V^G M`: both sides equal {lean}`f 1`, obtained on the left by evaluating
+{lean}`(shapiroTransEquiv U V hVU M).symm f` at $`1 : G` and then at $`1 : U`. -/
 private theorem shapiroMap_trans_hom_apply (f : DiscreteCoind G V M) :
     (shapiroTransPairVU U V M).hom ((shapiroTransPairU U V M).hom
       ((shapiroTransPair U V hVU M).hom f)) =
@@ -347,10 +354,12 @@ private theorem shapiroMap_trans_hom_apply (f : DiscreteCoind G V M) :
   rw [hpV_apply, hpT_apply, shapiroTransEquiv, DiscreteCoind.transEquiv_symm_apply]
   simp
 
-/-- **Shapiro's map is transitive.** For subgroups `V ≤ U` of a compact group `G`, the Shapiro
-map of `V` followed by the transport to the copy `V.subgroupOf U` of `V` inside `U` is the
-identification `Coind_V^G M ≅ Coind_U^G (Coind_{V ⊓ U}^U M)` of coinduced modules followed by the
-Shapiro maps of `U` in `G` and of `V.subgroupOf U` in `U`. -/
+/-- *Shapiro's map is transitive.* For subgroups $`V \le U` of a compact group {lean}`G`, the
+Shapiro map of {lean}`V` followed by the transport to the copy {lean}`V.subgroupOf U` of {lean}`V`
+inside {lean}`U` is the identification
+$`\operatorname{Coind}_V^G M \cong \operatorname{Coind}_U^G(\operatorname{Coind}_{V \sqcap U}^U M)`
+of coinduced modules followed by the Shapiro maps of {lean}`U` in {lean}`G` and of
+{lean}`V.subgroupOf U` in {lean}`U`. -/
 theorem shapiroMap_trans (n : ℕ) :
     let c := DiscreteCoind.transIso (A := M) (U := U) (V := V.subgroupOf U) (W := V)
       (Subgroup.map_subgroupOf_eq_of_le hVU) (Subgroup.subgroupOf_smul_eq U V M)
@@ -441,9 +450,9 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   (M : Type u) [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M]
   [DistribMulAction G M] [ContinuousSMul G M]
 
-/-- **Transitivity of corestriction in every degree.** For open finite-index subgroups
-`V ≤ U ≤ G`, direct corestriction from `V` to `G` equals corestriction from `V` to `U` followed by
-corestriction from `U` to `G`. -/
+/-- *Transitivity of corestriction in every degree.* For open finite-index subgroups
+$`V \le U \le G`, direct corestriction from {lean}`V` to {lean}`G` equals corestriction from
+{lean}`V` to {lean}`U` followed by corestriction from {lean}`U` to {lean}`G`. -/
 theorem corestriction_trans (hU : IsOpen (U : Set G)) (hV : IsOpen (V : Set G))
     [U.FiniteIndex] [(V.subgroupOf U).FiniteIndex] (n : ℕ) :
     haveI : V.FiniteIndex := Subgroup.finiteIndex_of_finiteIndex_subgroupOf V U

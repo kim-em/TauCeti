@@ -10,50 +10,55 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution
 import Mathlib.Algebra.Module.Torsion.Basic
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.RingTheory.Ideal.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coboundary shifts of the coinduced resolution by chain endomorphisms
 
-Let `X` be a smooth discrete representation of a compact group `G`, and let `z` and `w` be
-homogeneous elements of the total coinduced resolution `X.gradedResolutionTopRep`, of degrees
-`m + 1` and `m`, both fixed by `G`. If linear maps from the total resolution to its degree `m`
-term take every value at `z`, which holds for every `z ≠ 0` over a field and also, when `X` is
-killed by `2`, over any commutative ring in which `2` generates a maximal ideal, such as `ℤ`, then
-there is an equivariant endomorphism `Φ` of the total resolution, of degree zero, commuting with
-the differential `d` and fixing the augmentation, with
+Let $`X` be a smooth discrete representation of a compact group $`G`, and let $`z` and $`w` be
+homogeneous elements of the total coinduced resolution $`\operatorname{gradedResolutionTopRep}(X)`,
+of degrees $`m + 1` and $`m`, both fixed by $`G`. If linear maps from the total resolution to its
+degree $`m` term take every value at $`z`, which holds for every $`z \ne 0` over a field and also,
+when $`X` is killed by $`2`, over any commutative ring in which $`2` generates a maximal ideal, such
+as $`\mathbb{Z}`, then there is an equivariant endomorphism $`\Phi` of the total resolution, of
+degree zero, commuting with the differential $`d` and fixing the augmentation, with
 
-```text
-Φ z = z + d w.
-```
+$$`\Phi z = z + d w.`
 
-So over a field, or with `𝔽₂` coefficients over `ℤ`, a nonzero invariant cocycle can be moved, by
-a chain endomorphism over the identity of `X`, to any cocycle differing from it by the differential
-of an invariant element. This is useful for constructions on representing cocycles that are not
-additive, such as Evens' multiplicative transfer, the class of the tensor power `z ⊗ ⋯ ⊗ z`: a
-construction that is functorial in chain maps over the identity and whose classes are invariant
-under them (`TopRep.ResolutionContraction.gradedCohomologyClass_map`) then depends on `z` only
-through its class.
+So over a field, or with $`\mathbb{F}_2` coefficients over $`\mathbb{Z}`, a nonzero invariant
+cocycle can be moved, by a chain endomorphism over the identity of $`X`, to any cocycle differing
+from it by the differential of an invariant element. This is useful for constructions on
+representing cocycles that are not additive, such as Evens' multiplicative transfer, the class of
+the tensor power $`z \otimes \cdots \otimes z`: a construction that is functorial in chain maps over
+the identity and whose classes are invariant under them
+({name}`TopRep.ResolutionContraction.gradedCohomologyClass_map`) then depends on $`z` only through
+its class.
 
-The endomorphism is `Φ = 1 + d ∘ h + h ∘ d` for an equivariant `h` of degree `-1` with `h z = w`,
-so `Φ` is homotopic to the identity; what matters is the exact equation `Φ z = z + d w`, not only
-the equality of classes. Such an `h` exists because the degree-`m` term `C(G, Y)` of the resolution
-is coinduced: by Frobenius reciprocity (`ContRepresentation.coind₁Lift`), a linear map `φ` into
-`Y` with `φ z = w 1` lifts to the equivariant map `v ↦ (x ↦ x • φ (x⁻¹ • v))` into `C(G, Y)`,
-which sends the invariant vector `z` to the invariant element `x ↦ x • w 1 = w x`.
+The endomorphism is $`\Phi = 1 + d \circ h + h \circ d` for an equivariant $`h` of degree $`-1` with
+$`h z = w`, so $`\Phi` is homotopic to the identity; what matters is the exact equation
+$`\Phi z = z + d w`, not only the equality of classes. Such an $`h` exists because the degree-$`m`
+term $`C(G, Y)` of the resolution is coinduced: by Frobenius reciprocity
+({name}`ContRepresentation.coind₁Lift`), a linear map $`\varphi` into $`Y` with $`\varphi z = w 1`
+lifts to the equivariant map $`v \mapsto (x \mapsto x \cdot \varphi (x^{-1} \cdot v))` into
+$`C(G, Y)`, which sends the invariant vector $`z` to the invariant element
+$`x \mapsto x \cdot w 1 = w x`.
 
 ## Main results
 
-* `TopRep.exists_gradedResolutionTopRep_hom_apply_eq_add_of_forall_exists_apply_eq`: a chain
-  endomorphism over the identity with `Φ z = z + d w`, for `z` at which linear maps to the degree
-  `m` term take every value.
-* `TopRep.exists_gradedResolutionTopRep_hom_apply_eq_add`: the same over a field, for every
-  `z ≠ 0`.
-* `TopRep.exists_gradedResolutionTopRep_hom_apply_eq_add_of_add_self_eq_zero`: the same for every
-  `z ≠ 0` when `X` is killed by `2` and `2` generates a maximal ideal of the coefficient ring.
+* {forward}`TopRep.exists_gradedResolutionTopRep_hom_apply_eq_add_of_forall_exists_apply_eq`: a
+  chain endomorphism over the identity with $`\Phi z = z + d w`, for $`z` at which linear maps to
+  the degree $`m` term take every value.
+* {forward}`TopRep.exists_gradedResolutionTopRep_hom_apply_eq_add`: the same over a field, for every
+  $`z \ne 0`.
+* {forward}`TopRep.exists_gradedResolutionTopRep_hom_apply_eq_add_of_add_self_eq_zero`: the same for
+  every $`z \ne 0` when $`X` is killed by $`2` and $`2` generates a maximal ideal of the coefficient
+  ring.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*, Trans. Amer. Math.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_, Trans. Amer. Math.
   Soc. 108 (1963), §§2–5, for the multiplicative transfer computed on representing cocycles.
 -/
 
@@ -77,8 +82,8 @@ section Homotopy
 variable (hX : TauCeti.IsSmoothDiscrete R X) (m : ℕ)
   (φ : X.gradedResolutionModule →ₗ[R] (resolutionX X m).V)
 
-/-- The equivariant map from the degree `m + 1` term to the degree `m` term of the total
-resolution lifting `φ` to the coinduced representation. -/
+/-- The equivariant map from the degree $`m + 1` term to the degree {lean}`m` term of the total
+resolution lifting {lean}`φ` to the coinduced representation. -/
 private noncomputable def shiftComponent : resolutionX X (m + 1 + 1) ⟶ resolutionX X (m + 1) :=
   ofHom (ContRepresentation.coind₁Lift
     (φ ∘ₗ DirectSum.lof R ℕ (fun n ↦ (resolutionX X (n + 1)).V) (m + 1))
@@ -90,8 +95,8 @@ private theorem shiftComponent_apply_apply (v : (resolutionX X (m + 1 + 1)).V) (
         ((resolutionX X (m + 1 + 1)).ρ x⁻¹ v))) := by
   simp [shiftComponent]
 
-/-- The degree `-1` map of the total resolution that applies `shiftComponent` to the
-degree `m + 1` component and vanishes on the others. -/
+/-- The degree $`-1` map of the total resolution that applies {name}`shiftComponent` to the
+degree $`m + 1` component and vanishes on the others. -/
 private noncomputable def shiftHomotopyLinear :
     X.gradedResolutionModule →ₗ[R] X.gradedResolutionModule :=
   DirectSum.lof R ℕ (fun n ↦ (resolutionX X (n + 1)).V) m ∘ₗ
@@ -149,14 +154,15 @@ private theorem shiftHomotopyLinear_equivariant (g : G) (v : X.gradedResolutionM
 
 variable [DiscreteTopology R]
 
-/-- `shiftHomotopyLinear` as an endomorphism of the discrete total resolution. -/
+/-- {name}`shiftHomotopyLinear` as an endomorphism of the discrete total resolution. -/
 private noncomputable def shiftHomotopy : X.gradedResolutionTopRep ⟶ X.gradedResolutionTopRep :=
   (TauCeti.discreteTopRepFunctor R G).map <| Rep.ofHom <|
     (shiftHomotopyLinear hX m φ).intertwiningMap_of_isIntertwiningMap
       X.gradedResolutionRepresentation X.gradedResolutionRepresentation
       (shiftHomotopyLinear_equivariant hX m φ)
 
-/-- The chain endomorphism `1 + d ∘ h + h ∘ d` of the total resolution, for `h = shiftHomotopy`. -/
+/-- The chain endomorphism $`1 + d \circ h + h \circ d` of the total resolution, for
+$`h` = {name}`shiftHomotopy`. -/
 private noncomputable def shift : X.gradedResolutionTopRep ⟶ X.gradedResolutionTopRep :=
   𝟙 _ + shiftHomotopy hX m φ ≫ X.gradedResolutionTopRepDifferential +
     X.gradedResolutionTopRepDifferential ≫ shiftHomotopy hX m φ
@@ -201,13 +207,13 @@ private theorem resolutionX_ρ_eq_of_gradedResolutionTopRep_ρ_lof_eq {n : ℕ}
   rw [gradedResolutionTopRep_ρ_lof] at h
   exact DirectSum.of_injective (β := fun n ↦ (resolutionX X (n + 1)).V) n h
 
-/-- **Realizing a coboundary shift by a chain endomorphism.** Let `z` and `w` be homogeneous
-elements of degrees `m + 1` and `m` of the total coinduced resolution of a smooth discrete
-representation `X` of a compact group, both fixed by `G`, and suppose that linear maps from the
-total resolution to its degree `m` term take every value at `z`; a linear functional `f` with
-`f z = 1` gives `v ↦ f v • c` with value `c`. Then some endomorphism `Φ` of the total resolution
-commutes with the differential, fixes the augmentation, has degree zero, and satisfies
-`Φ z = z + d w`. -/
+/-- *Realizing a coboundary shift by a chain endomorphism.* Let {lean}`z` and {lean}`w` be
+homogeneous elements of degrees $`m + 1` and {lean}`m` of the total coinduced resolution of a smooth
+discrete representation {lean}`X` of a compact group, both fixed by {lean}`G`, and suppose that
+linear maps from the total resolution to its degree {lean}`m` term take every value at {lean}`z`; a
+linear functional $`f` with $`f z = 1` gives $`v \mapsto f v \cdot c` with value $`c`. Then some
+endomorphism $`\Phi` of the total resolution commutes with the differential, fixes the augmentation,
+has degree zero, and satisfies $`\Phi z = z + d w`. -/
 theorem exists_gradedResolutionTopRep_hom_apply_eq_add_of_forall_exists_apply_eq
     (hX : TauCeti.IsSmoothDiscrete R X) {m : ℕ}
     {z w : X.gradedResolutionModule} (hz : z ∈ X.gradedResolutionPiece ((m + 1 : ℕ) : ℤ))
@@ -263,11 +269,11 @@ variable {R : Type u} [Field R] [TopologicalSpace R] [DiscreteTopology R]
   {G : Type v} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
   {X : TopRep.{max v w} R G}
 
-/-- **Realizing a coboundary shift by a chain endomorphism, over a field.** Let `z ≠ 0` and `w` be
-homogeneous elements of degrees `m + 1` and `m` of the total coinduced resolution of a smooth
-discrete representation `X` of a compact group, both fixed by `G`. Then some endomorphism `Φ` of
-the total resolution commutes with the differential, fixes the augmentation, has degree zero, and
-satisfies `Φ z = z + d w`. -/
+/-- *Realizing a coboundary shift by a chain endomorphism, over a field.* Let $`z \ne 0` and
+{lean}`w` be homogeneous elements of degrees $`m + 1` and {lean}`m` of the total coinduced
+resolution of a smooth discrete representation {lean}`X` of a compact group, both fixed by
+{lean}`G`. Then some endomorphism $`\Phi` of the total resolution commutes with the differential,
+fixes the augmentation, has degree zero, and satisfies $`\Phi z = z + d w`. -/
 theorem exists_gradedResolutionTopRep_hom_apply_eq_add (hX : TauCeti.IsSmoothDiscrete R X)
     {m : ℕ} {z w : X.gradedResolutionModule} (hz : z ∈ X.gradedResolutionPiece ((m + 1 : ℕ) : ℤ))
     (hzinv : ∀ g, X.gradedResolutionTopRep.ρ g z = z) (hz0 : z ≠ 0)
@@ -309,13 +315,14 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R] [DiscreteTopology R]
   {G : Type v} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
   {X : TopRep.{max v w} R G}
 
-/-- **Realizing a coboundary shift by a chain endomorphism, in characteristic two.** Let `R` be a
-commutative ring in which `2` generates a maximal ideal, such as `ℤ` or a field of characteristic
-two, and let `X` be a smooth discrete representation of a compact group over `R` whose elements are
-their own additive inverses, such as trivial `𝔽₂` coefficients over `ℤ`. Let `z ≠ 0` and `w` be
-homogeneous elements of degrees `m + 1` and `m` of its total coinduced resolution, both fixed by
-`G`. Then some endomorphism `Φ` of the total resolution commutes with the differential, fixes the
-augmentation, has degree zero, and satisfies `Φ z = z + d w`. -/
+/-- *Realizing a coboundary shift by a chain endomorphism, in characteristic two.* Let {lean}`R` be
+a commutative ring in which $`2` generates a maximal ideal, such as $`\mathbb{Z}` or a field of
+characteristic two, and let {lean}`X` be a smooth discrete representation of a compact group over
+{lean}`R` whose elements are their own additive inverses, such as trivial $`\mathbb{F}_2`
+coefficients over $`\mathbb{Z}`. Let $`z \ne 0` and {lean}`w` be homogeneous elements of degrees
+$`m + 1` and {lean}`m` of its total coinduced resolution, both fixed by {lean}`G`. Then some
+endomorphism $`\Phi` of the total resolution commutes with the differential, fixes the augmentation,
+has degree zero, and satisfies $`\Phi z = z + d w`. -/
 theorem exists_gradedResolutionTopRep_hom_apply_eq_add_of_add_self_eq_zero
     (hX : TauCeti.IsSmoothDiscrete R X) (hX₂ : ∀ x : X.V, x + x = 0) {m : ℕ}
     {z w : X.gradedResolutionModule} (hz : z ∈ X.gradedResolutionPiece ((m + 1 : ℕ) : ℤ))

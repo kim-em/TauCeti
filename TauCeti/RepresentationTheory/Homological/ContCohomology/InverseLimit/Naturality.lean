@@ -9,15 +9,18 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.InverseLim
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Milnor.Naturality
 import all TauCeti.RepresentationTheory.Homological.ContCohomology.InverseLimit.Milnor
 
+set_option doc.verso true
+
 /-!
 # Naturality of Tate's inverse-limit sequence
 
-A map of coefficient towers induces a commutative square for the injection of
-`lim¹ Hⁿ(G, Xᵢ)` into `Hⁿ⁺¹(G, lim Xᵢ)`. Together with `cohomologyToLim_naturality`
-this makes Tate's short exact sequence natural even when the preceding cohomology
-tower fails the Mittag-Leffler condition.
+A map of coefficient towers induces a commutative square for the injection of $`\lim^1 H^n(G, X_i)`
+into $`H^{n+1}(G, \lim X_i)`. Together with
+{name (full := TauCeti.ContinuousCohomology.cohomologyToLim_naturality)}`cohomologyToLim_naturality`
+this makes Tate's short exact sequence natural even when the preceding cohomology tower fails the
+Mittag-Leffler condition.
 
-The comparison with `TauCeti.ComplexTower.limOneToHomology_naturality` uses two
+The comparison with {name}`TauCeti.ComplexTower.limOneToHomology_naturality` uses two
 squares, one for forgetting topology levelwise and one for passing to the limit
 of homogeneous cochains. Neither comparison requires discrete coefficients.
 -/
@@ -41,7 +44,7 @@ local notation "C" => continuousCochainsFunctor R G ⋙
   Functor.mapHomologicalComplex U (ComplexShape.up ℕ)
 
 /-- The homology comparison for forgetting topology intertwines the continuous cohomology
-map induced by `g` with the homology map of the underlying cochain map. -/
+map induced by {lean}`g` with the homology map of the underlying cochain map. -/
 theorem coeffMap_commSq {A B : TopRep.{v} R G} (g : A ⟶ B) (n : ℕ) :
     CommSq ((U).map (coeffMap g n))
       ((A.homogeneousCochains.sc n).mapHomologyIso U).inv

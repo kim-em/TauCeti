@@ -9,28 +9,35 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Bockstein.
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Bockstein.Integral
 import TauCeti.RepresentationTheory.Homological.ContCohomology.ConnectingMapComparison
 import TauCeti.RepresentationTheory.Homological.ContCohomology.DeltaNaturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclic Bocksteins in every degree
 
-The coefficient sequence `0 → ℤ/n → ℤ/n² → ℤ/n → 0` defines the Bockstein on
-canonical continuous cohomology of a compact group. The coefficients are lifted to the
-universe of the group and carry the trivial action. `cyclicBockstein G 2 i` is the mod-two
-Bockstein in degree `i`, using the `ℤ`-linear model of cohomology. Its degree-one comparison
-with `explicitBockstein1` crosses the universe lift and recovers the cup-square calculation.
+The coefficient sequence $`0 \to \mathbb{Z}/n \to \mathbb{Z}/n^2 \to \mathbb{Z}/n \to 0` defines the
+Bockstein on canonical continuous cohomology of a compact group. The coefficients are lifted to the
+universe of the group and carry the trivial action. {forward}`TauCeti.cyclicBockstein` applied to
+$`G`, $`2` and $`i` is the mod-two Bockstein in degree $`i`, using the $`\mathbb{Z}`-linear model of
+cohomology. Its degree-one comparison with {forward_lean (ns := TauCeti)}`explicitBockstein1`
+crosses the universe lift and recovers the cup-square calculation.
 
-The cyclic Bockstein is the integral Bockstein followed by reduction modulo `n`.
+The cyclic Bockstein is the integral Bockstein followed by reduction modulo $`n`.
 Consequently its square vanishes: the integral connecting map kills the image of
 reduction. This argument works for every nonzero modulus, not just for two.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Chapter I, §4.5.
+* J.-P. Serre, _Galois Cohomology_, Chapter I, §4.5.
 
-The construction uses `DiscreteShortExact.delta` and the coefficient maps of
-`integralBocksteinShortExact`. The integral comparison uses
-`DiscreteShortExact.delta_naturality`, not a second cochain differential; its square-zero
-consequence uses `DiscreteShortExact.coeffMap_proj_comp_delta`.
+The construction uses
+{name (full := TauCeti.ContCohomology.DiscreteShortExact.delta)}`DiscreteShortExact.delta` and the
+coefficient maps of {forward_lean (ns := TauCeti)}`integralBocksteinShortExact`. The integral
+comparison uses
+{name (full := TauCeti.ContCohomology.DiscreteShortExact.delta_naturality)}`DiscreteShortExact.delta_naturality`,
+not a second cochain differential; its square-zero consequence uses
+{name (full := TauCeti.ContCohomology.DiscreteShortExact.coeffMap_proj_comp_delta)}`DiscreteShortExact.coeffMap_proj_comp_delta`.
 -/
 
 public section
@@ -49,8 +56,8 @@ section Coefficients
 
 variable (G : Type u) [Monoid G] (n : ℕ) [NeZero n]
 
-/-- The trivial cyclic coefficient sequence, with multiplication by `n` into `ℤ/n²`
-and reduction modulo `n`, lifted to the universe of the group. -/
+/-- The trivial cyclic coefficient sequence, with multiplication by {lean}`n` into $`\mathbb{Z}/n^2`
+and reduction modulo {lean}`n`, lifted to the universe of the group. -/
 def cyclicBocksteinShortExact :
     DiscreteShortExact G (ULift.{u} (ZMod n)) (ULift.{u} (ZMod (n * n)))
       (ULift.{u} (ZMod n)) where
@@ -109,7 +116,7 @@ local instance cyclicBocksteinContinuousSMul (n : ℕ) : ContinuousSMul G (ULift
 
 variable [CompactSpace G] (n : ℕ) [NeZero n]
 
-/-- The Bockstein for trivial `ℤ/n` coefficients in every degree, as the connecting map of
+/-- The Bockstein for trivial $`\mathbb{Z}/n` coefficients in every degree, as the connecting map of
 the multiplication-and-reduction sequence. -/
 noncomputable def cyclicBockstein (i : ℕ) :
     continuousCohomology i (ofDiscreteModule ℤ G (ULift.{u} (ZMod n))) ⟶
@@ -120,7 +127,7 @@ noncomputable def cyclicBockstein (i : ℕ) :
 theorem cyclicBockstein_def (i : ℕ) :
     cyclicBockstein G n i = (cyclicBocksteinShortExact G n).delta i := (rfl)
 
-/-- A cyclic Bockstein vanishes exactly on classes that lift to `ℤ/n²` coefficients. -/
+/-- A cyclic Bockstein vanishes exactly on classes that lift to $`\mathbb{Z}/n^2` coefficients. -/
 theorem cyclicBockstein_eq_zero_iff (i : ℕ)
     (x : continuousCohomology i (ofDiscreteModule ℤ G (ULift.{u} (ZMod n)))) :
     cyclicBockstein G n i x = 0 ↔
@@ -129,7 +136,7 @@ theorem cyclicBockstein_eq_zero_iff (i : ℕ)
           (cyclicBocksteinShortExact G n).proj_equivariant) i y = x :=
   (cyclicBocksteinShortExact G n).longExact_exact₃ i x
 
-/-- The cyclic Bockstein is the integral Bockstein followed by reduction modulo `n`. -/
+/-- The cyclic Bockstein is the integral Bockstein followed by reduction modulo {lean}`n`. -/
 theorem cyclicBockstein_eq_integralBockstein_comp_coeffMap (i : ℕ) :
     cyclicBockstein G n i = integralBockstein G n i ≫
       coeffMap (ofDiscreteModuleMap (integralBocksteinShortExact G n).proj.toIntLinearMap
@@ -258,7 +265,7 @@ theorem cyclicBockstein_one_explicit (x : H1 G (ULift.{u} (ZMod n))) :
   simpa only [cyclicBockstein_def] using h
 
 /-- After forgetting the universe lift, the degree-one cyclic Bockstein at modulus two
-agrees with `explicitBockstein1`, and hence with the existing cup-square calculation. -/
+agrees with {name}`explicitBockstein1`, and hence with the existing cup-square calculation. -/
 theorem cyclicBockstein_one_mod_two_eq_explicitBockstein1
     (x : continuousCohomology 1 (ofDiscreteModule ℤ G (ULift.{u} (ZMod 2)))) :
     explicitMap2 G (ULift.{u} (ZMod 2)) G (ZMod 2) (ContinuousMonoidHom.id G)

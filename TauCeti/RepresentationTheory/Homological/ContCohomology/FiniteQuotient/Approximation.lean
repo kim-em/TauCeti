@@ -15,27 +15,30 @@ import TauCeti.RepresentationTheory.Homological.ContCohomology.FiniteQuotient.De
 import TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree.Norm
 import TauCeti.Topology.Algebra.Group.LocallyConstant
 import TauCeti.Topology.Compactness.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-quotient approximation of continuous 1-cochains
 
-`ContinuousMap.exists_finiteQuotient_approx` uniformly approximates a continuous map from a
+{forward}`ContinuousMap.exists_finiteQuotient_approx` uniformly approximates a continuous map from a
 profinite group into a pseudometric space by a map on a finite quotient. The approximant takes
 values in the subgroup invariants of an additive group with an action continuous for the
 discrete topology. The error is measured after applying a dense-range map from those
 coefficients into the pseudometric space. The proof uses cylinder density
-(`TauCeti.dense_setOf_comp_quotientMk`) and discrete descent
-(`TauCeti.ContCohomology.exists_openNormalSubgroup_descendContinuous`).
+({name}`TauCeti.dense_setOf_comp_quotientMk`) and discrete descent
+({name}`TauCeti.ContCohomology.exists_openNormalSubgroup_descendContinuous`).
 
-`ContinuousMap.exists_finiteQuotient_approx_d1` also controls the degree-one differential
-when the comparison map is a dense-range equivariant additive homomorphism and the action on
-the seminormed target is jointly continuous. In particular, a continuous cocycle can be
-replaced by a finite-quotient cochain whose cocycle defect is uniformly small in the target,
-as needed for controlled trace homotopy. The differential comparison uses
-`TauCeti.ContCohomology.cochainsMap2_d1` and `IsCompact.exists_pos_forall_norm_lt` controls
-the translated error.
+{forward}`ContinuousMap.exists_finiteQuotient_approx_d1` also controls the degree-one differential
+when the comparison map is a dense-range equivariant additive homomorphism and the action on the
+seminormed target is jointly continuous. In particular, a continuous cocycle can be replaced by a
+finite-quotient cochain whose cocycle defect is uniformly small in the target, as needed for
+controlled trace homotopy. The differential comparison uses
+{name}`TauCeti.ContCohomology.cochainsMap2_d1` and {name}`IsCompact.exists_pos_forall_norm_lt`
+controls the translated error.
 
-See Brinon–Conrad, *CMI summer school notes on p-adic Hodge theory*, §14.3, Lemma 14.3.1.
+See Brinon–Conrad, _CMI summer school notes on p-adic Hodge theory_, §14.3, Lemma 14.3.1.
 -/
 
 public section
@@ -48,10 +51,10 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [TotallyDisconnectedSpace G]
 
 /-- A continuous map from a profinite group to a pseudometric space is uniformly approximated
-through a dense-range map `φ` by a finite-quotient map valued in the subgroup invariants of a
+through a dense-range map {lean}`φ` by a finite-quotient map valued in the subgroup invariants of a
 coefficient group whose action is continuous for the discrete topology.
 
-See Brinon–Conrad, *CMI summer school notes on p-adic Hodge theory*, §14.3, Lemma 14.3.1. -/
+See Brinon–Conrad, _CMI summer school notes on p-adic Hodge theory_, §14.3, Lemma 14.3.1. -/
 theorem exists_finiteQuotient_approx {A : Type*} [AddGroup A] [DistribMulAction G A]
     [ContinuousSMul G (ForcedDiscrete A)] {X : Type*} [PseudoMetricSpace X]
     (f : C(G, X)) {φ : A → X} (hφ : DenseRange φ) {δ : ℝ} (hδ : 0 < δ) :
@@ -83,12 +86,12 @@ variable {A E : Type*} [AddCommGroup A] [DistribMulAction G A]
   [ContinuousSMul G E]
 
 /-- For a profinite group acting continuously on discrete coefficients and jointly continuously
-on seminormed coefficients, a continuous `1`-cochain into the latter is approximated by a
+on seminormed coefficients, a continuous $`1`-cochain into the latter is approximated by a
 finite-quotient cochain in the subgroup invariants of the former. After pullback along the
-quotient map and application of the dense-range equivariant additive homomorphism `φ`,
+quotient map and application of the dense-range equivariant additive homomorphism {lean}`φ`,
 both cochain and differential errors are strictly below the prescribed positive radius.
 
-See Brinon–Conrad, *CMI summer school notes on p-adic Hodge theory*, §14.3, Lemma 14.3.1. -/
+See Brinon–Conrad, _CMI summer school notes on p-adic Hodge theory_, §14.3, Lemma 14.3.1. -/
 theorem exists_finiteQuotient_approx_d1 (f : C(G, E)) (φ : A →+[G] E)
     (hφ : DenseRange φ) {ε : ℝ} (hε : 0 < ε) :
     ∃ (U : OpenNormalSubgroup G) (a : G ⧸ U.toSubgroup → FixedPoints.addSubgroup U.toSubgroup A),

@@ -12,66 +12,79 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution
 public import TauCeti.RepresentationTheory.Continuous.TopRep.Discrete
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Functoriality
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded module of the coinduced resolution
 
-The shifted canonical resolution has degree-`n` term `C(G, …, C(G, X))`, with `n + 1`
-function-space layers. Its external direct sum carries the canonical square-zero differential
-of degree one and the componentwise `G`-action. The augmentation includes `X` as constant
-functions in degree zero. A compatible pair, a continuous homomorphism `φ : H →ₜ* G` with a
-morphism `f : res φ X ⟶ Y`, acts degreewise through Mathlib's resolution maps `F ↦ f ∘ F ∘ φ`;
-coefficient morphisms are the case `φ = id`. This change of group is how restriction and
-inflation reach cocycles written on the total module.
+The shifted canonical resolution has degree-$`n` term $`C(G, \ldots, C(G, X))`, with $`n + 1`
+function-space layers. Its external direct sum carries the canonical square-zero differential of
+degree one and the componentwise $`G`-action. The augmentation includes $`X` as constant functions
+in degree zero. A compatible pair, a continuous homomorphism $`\varphi` from $`H` to $`G` with a
+morphism $`f : \operatorname{res}(\varphi, X) \longrightarrow Y`, acts degreewise through Mathlib's
+resolution maps $`F \mapsto f \circ F \circ \varphi`; coefficient morphisms are the case
+$`\varphi = id`. This change of group is how restriction and inflation reach cocycles written on the
+total module.
 
-For a compact group, a discrete scalar ring `R`, and smooth discrete coefficients, the total
+For a compact group, a discrete scalar ring $`R`, and smooth discrete coefficients, the total
 module with its discrete topology is again smooth. This provides a graded coefficient module for
 finite tensor induction of resolutions; tensor products can apply the differential on one carrier
 while tracking its degree.
 
-Evaluation at `1` contracts the total module onto the coefficients. The projection `π` evaluates
-the degree-zero component at `1`, and the homotopy `h`, of degree minus one, is the total map of
-the contraction `TopRep.resolutionModuleHomotopy` of the underlying complex. Together with the
-augmentation `ι` they satisfy `π ∘ ι = 1` and `d ∘ h + h ∘ d = 1 - ι ∘ π`. Neither `π` nor `h` is
-equivariant. Being linear data on one carrier, this contraction can be tensored factor by factor
-to contract a tensor power of total resolutions onto the tensor power of the coefficients.
+Evaluation at $`1` contracts the total module onto the coefficients. The projection $`\pi` evaluates
+the degree-zero component at $`1`, and the homotopy $`h`, of degree minus one, is the total map of
+the contraction {name}`TopRep.resolutionModuleHomotopy` of the underlying complex. Together with the
+augmentation $`\iota` they satisfy $`\pi \circ \iota = 1` and
+$`d \circ h + h \circ d = 1 - \iota \circ \pi`. Neither $`\pi` nor $`h` is equivariant. Being linear
+data on one carrier, this contraction can be tensored factor by factor to contract a tensor power of
+total resolutions onto the tensor power of the coefficients.
 
 ## Main results
 
-* `gradedResolutionInternalGrading` bundles the homogeneous pieces and their internality
-  as an `InternalGrading`.
-* `gradedResolutionTopRepDifferential` bundles the square-zero differential as a morphism of
-  discrete topological representations.
-* `gradedResolutionTopRepAugmentation` includes discrete coefficients into the degree-zero term
-  as a morphism of topological representations, naturally in the coefficients.
-* `gradedResolutionMap` is the map of a compatible pair; it commutes with the differentials,
-  the augmentations, the projections and the contracting homotopies, preserves degrees, and
-  composes along composite pairs.
-* `gradedResolutionTopRepMap` bundles coefficient maps, preserving identities, composition,
-  and the differential.
-* `gradedResolutionTopRepResMap` bundles the map of a compatible pair as a morphism from the
-  restricted total resolution, of degree zero and commuting with the differentials and the
-  augmentations.
-* `TauCeti.smoothGradedResolutionFunctor` packages the smooth total resolution functorially.
-* `TauCeti.smoothGradedResolutionAugmentation` is its natural coefficient augmentation, and
-  `TauCeti.smoothGradedResolutionDifferential` its differential.
-* `TauCeti.smoothGradedResolutionResMap` compares the restriction of the smooth total resolution
-  along a continuous homomorphism with the smooth total resolution of the restriction.
-* `gradedResolutionProjection` and `gradedResolutionHomotopy` contract the total resolution:
-  `gradedResolutionProjection_augmentation` and
-  `gradedResolutionDifferential_gradedResolutionHomotopy_add` are the contraction identities, and
-  both maps are natural in the coefficients; `gradedResolutionProjection_eq_zero_of_mem` and
-  `gradedResolutionHomotopy_eq_zero_of_mem_zero` say that they vanish in nonzero and in zero
-  degree.
-* `gradedResolutionModule_add_self_eq_zero`: the total resolution of coefficients that are their
-  own additive inverses has the same property.
+* {forward (full := TopRep.gradedResolutionInternalGrading)}`gradedResolutionInternalGrading`
+  bundles the homogeneous pieces and their internality as an
+  {forward_lean (ns := TauCeti)}`InternalGrading`.
+* {forward (full := TopRep.gradedResolutionTopRepDifferential)}`gradedResolutionTopRepDifferential`
+  bundles the square-zero differential as a morphism of discrete topological representations.
+* {forward (full := TopRep.gradedResolutionTopRepAugmentation)}`gradedResolutionTopRepAugmentation`
+  includes discrete coefficients into the degree-zero term as a morphism of topological
+  representations, naturally in the coefficients.
+* {forward (full := TopRep.gradedResolutionMap)}`gradedResolutionMap` is the map of a compatible
+  pair; it commutes with the differentials, the augmentations, the projections and the contracting
+  homotopies, preserves degrees, and composes along composite pairs.
+* {forward (full := TopRep.gradedResolutionTopRepMap)}`gradedResolutionTopRepMap` bundles
+  coefficient maps, preserving identities, composition, and the differential.
+* {forward (full := TopRep.gradedResolutionTopRepResMap)}`gradedResolutionTopRepResMap` bundles the
+  map of a compatible pair as a morphism from the restricted total resolution, of degree zero and
+  commuting with the differentials and the augmentations.
+* {forward}`TauCeti.smoothGradedResolutionFunctor` packages the smooth total resolution
+  functorially.
+* {forward}`TauCeti.smoothGradedResolutionAugmentation` is its natural coefficient augmentation, and
+  {forward}`TauCeti.smoothGradedResolutionDifferential` its differential.
+* {forward}`TauCeti.smoothGradedResolutionResMap` compares the restriction of the smooth total
+  resolution along a continuous homomorphism with the smooth total resolution of the restriction.
+* {forward (full := TopRep.gradedResolutionProjection)}`gradedResolutionProjection` and
+  {forward (full := TopRep.gradedResolutionHomotopy)}`gradedResolutionHomotopy` contract the total
+  resolution:
+  {forward (full := TopRep.gradedResolutionProjection_augmentation)}`gradedResolutionProjection_augmentation`
+  and
+  {forward (full := TopRep.gradedResolutionDifferential_gradedResolutionHomotopy_add)}`gradedResolutionDifferential_gradedResolutionHomotopy_add`
+  are the contraction identities, and both maps are natural in the coefficients;
+  {forward (full := TopRep.gradedResolutionProjection_eq_zero_of_mem)}`gradedResolutionProjection_eq_zero_of_mem`
+  and
+  {forward (full := TopRep.gradedResolutionHomotopy_eq_zero_of_mem_zero)}`gradedResolutionHomotopy_eq_zero_of_mem_zero`
+  say that they vanish in nonzero and in zero degree.
+* {forward (full := TopRep.gradedResolutionModule_add_self_eq_zero)}`gradedResolutionModule_add_self_eq_zero`:
+  the total resolution of coefficients that are their own additive inverses has the same property.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
   Transactions of the American Mathematical Society 108 (1963), §§2–5.
-* Mathlib's `TopRep.resolution'`, `ContinuousCohomology.resolutionMap`, and
-  `Representation.directSum` supply the resolution, coefficient maps, and total action.
+* Mathlib's {name}`TopRep.resolution'`, {name}`ContinuousCohomology.resolutionMap`, and
+  {name}`Representation.directSum` supply the resolution, coefficient maps, and total action.
 -/
 
 public section
@@ -97,7 +110,7 @@ private theorem resolutionModuleComplex_d_apply (n : ℕ)
   simp only [resolutionModuleComplex, CochainComplex.of_d]
   rfl
 
-/-- The direct sum of the shifted coinduced resolution. Degree zero is `C(G, X)`. -/
+/-- The direct sum of the shifted coinduced resolution. Degree zero is $`C(G, X)`. -/
 abbrev gradedResolutionModule := ⨁ n : ℕ, (resolutionX X (n + 1)).V
 
 namespace GradedResolution
@@ -116,7 +129,8 @@ noncomputable def gradedResolutionDifferential :
     X.gradedResolutionModule →ₗ[R] X.gradedResolutionModule :=
   (resolutionModuleComplex X).directSumDifferential
 
-/-- On degree `n`, the total differential is the original resolution differential `d (n + 1)`. -/
+/-- On degree {lean}`n`, the total differential is the original resolution differential $`d(n + 1)`.
+-/
 theorem gradedResolutionDifferential_lof (n : ℕ) (x : (resolutionX X (n + 1)).V) :
     X.gradedResolutionDifferential
         (DirectSum.lof R ℕ (fun n ↦ (resolutionX X (n + 1)).V) n x) =
@@ -127,8 +141,8 @@ theorem gradedResolutionDifferential_lof (n : ℕ) (x : (resolutionX X (n + 1)).
     resolutionModuleComplex_d_apply] at h
   exact h
 
-/-- The total differential has degree one: the degree-`n + 1` component of `d x` is the original
-resolution differential `d (n + 1)` applied to the degree-`n` component of `x`. -/
+/-- The total differential has degree one: the degree-$`n + 1` component of $`d(x)` is the original
+resolution differential $`d(n + 1)` applied to the degree-{lean}`n` component of {lean}`x`. -/
 @[simp]
 theorem component_gradedResolutionDifferential_succ (n : ℕ) (x : X.gradedResolutionModule) :
     DirectSum.component R ℕ (fun n ↦ (resolutionX X (n + 1)).V) (n + 1)
@@ -176,7 +190,7 @@ noncomputable def gradedResolutionInternalGrading :
   piece := X.gradedResolutionPiece
   isInternal := X.isInternal_gradedResolutionPiece
 
-/-- The bundled grading has the same degree-`p` piece as the total resolution. -/
+/-- The bundled grading has the same degree-{lean}`p` piece as the total resolution. -/
 @[simp]
 theorem gradedResolutionInternalGrading_piece (p : ℤ) :
     X.gradedResolutionInternalGrading.piece p = X.gradedResolutionPiece p :=
@@ -219,7 +233,8 @@ theorem gradedResolutionRepresentation_lof (n : ℕ) (g : G)
   simp [gradedResolutionRepresentation, Representation.directSum,
     ContRepresentation.toMonoidHom_apply]
 
-/-- The degree-`n` component of `g • v` is `g` applied to the degree-`n` component of `v`. -/
+/-- The degree-{lean}`n` component of $`g \cdot v` is {lean}`g` applied to the degree-{lean}`n`
+component of {lean}`v`. -/
 @[simp]
 theorem component_gradedResolutionRepresentation (n : ℕ) (g : G) (v : X.gradedResolutionModule) :
     DirectSum.component R ℕ (fun n ↦ (resolutionX X (n + 1)).V) n
@@ -260,7 +275,7 @@ theorem isHomogeneous_gradedResolutionRepresentation (g : G) :
     obtain ⟨y, rfl⟩ := hx
     exact ⟨_, (X.gradedResolutionRepresentation_lof n g y).symm⟩
 
-/-- The augmentation of `X` into the degree-zero term of the total shifted resolution. -/
+/-- The augmentation of {lean}`X` into the degree-zero term of the total shifted resolution. -/
 def gradedResolutionAugmentation : X.V →ₗ[R] X.gradedResolutionModule :=
   (DirectSum.lof R ℕ (fun n ↦ (resolutionX X (n + 1)).V) 0).comp
     (d X 0).hom.toContinuousLinearMap.toLinearMap
@@ -288,7 +303,7 @@ theorem gradedResolutionDifferential_augmentation (x : X.V) :
     zero_apply, ContIntertwiningMap.toContinuousLinearMap_apply] at h
   rw [gradedResolutionAugmentation_apply, gradedResolutionDifferential_lof, h, map_zero]
 
-/-- The augmentation is equivariant for the original action on `X`. -/
+/-- The augmentation is equivariant for the original action on {lean}`X`. -/
 theorem gradedResolutionAugmentation_equivariant (g : G) (x : X.V) :
     X.gradedResolutionAugmentation (X.ρ g x) =
       X.gradedResolutionRepresentation g (X.gradedResolutionAugmentation x) := by
@@ -333,10 +348,10 @@ private theorem resolutionModuleMap_f_apply (f : TopRep.res (φ : H →* G) X �
     ((resolutionModuleMap φ f).f n).hom x =
       (TauCeti.ContinuousCohomology.resolutionResMap φ f (n + 1)).hom x := rfl
 
-/-- The map of the total shifted resolutions induced by a compatible pair: a continuous
-homomorphism `φ : H →ₜ* G` and a morphism `f : res φ X ⟶ Y`. It is
-`TauCeti.ContinuousCohomology.resolutionResMap φ f`, `F ↦ f ∘ F ∘ φ`, in every degree. At
-`φ = id` it is the map induced by a coefficient morphism. -/
+/-- The map of the total shifted resolutions induced by a compatible pair: a continuous homomorphism
+{lean}`φ : H →ₜ* G` and a morphism {lean}`f : res φ X ⟶ Y`. It is
+{lean}`TauCeti.ContinuousCohomology.resolutionResMap φ f`, $`F \mapsto f \circ F \circ \varphi`, in
+every degree. At $`\varphi = id` it is the map induced by a coefficient morphism. -/
 noncomputable def gradedResolutionMap (f : TopRep.res (φ : H →* G) X ⟶ Y) :
     X.gradedResolutionModule →ₗ[R] Y.gradedResolutionModule :=
   CochainComplex.directSumMap (resolutionModuleMap φ f)
@@ -367,8 +382,8 @@ theorem gradedResolutionMap_differential_eq_zero (f : TopRep.res (φ : H →* G)
   (gradedResolutionMap_differential φ f x).symm.trans
     ((congrArg (gradedResolutionMap φ f) hx).trans (map_zero _))
 
-/-- The map of a compatible pair carries the augmentation of `x` to the augmentation of
-`f x`. -/
+/-- The map of a compatible pair carries the augmentation of {lean}`x` to the augmentation of
+{lean}`f x`. -/
 @[simp↓]
 theorem gradedResolutionMap_augmentation (f : TopRep.res (φ : H →* G) X ⟶ Y) (x : X.V) :
     gradedResolutionMap φ f (X.gradedResolutionAugmentation x) =
@@ -392,8 +407,8 @@ theorem gradedResolutionMap_mem_piece (f : TopRep.res (φ : H →* G) X ⟶ Y)
     gradedResolutionMap φ f x ∈ Y.gradedResolutionPiece n := by
   simpa only [add_zero] using (isHomogeneous_gradedResolutionMap φ f).map_mem hx
 
-/-- The map of a compatible pair intertwines the action of `φ h` on the total resolution of `X`
-with the action of `h` on that of `Y`. -/
+/-- The map of a compatible pair intertwines the action of {lean}`φ h` on the total resolution of
+{lean}`X` with the action of {lean}`h` on that of {lean}`Y`. -/
 theorem gradedResolutionMap_equivariant (f : TopRep.res (φ : H →* G) X ⟶ Y) (h : H)
     (x : X.gradedResolutionModule) :
     gradedResolutionMap φ f (X.gradedResolutionRepresentation (φ h) x) =
@@ -455,13 +470,13 @@ end Maps
 
 section Contraction
 
-/-- The projection of the total shifted resolution onto its coefficients: evaluation at `1` of
+/-- The projection of the total shifted resolution onto its coefficients: evaluation at $`1` of
 the degree-zero component. It retracts the augmentation, but it is not equivariant. -/
 noncomputable def gradedResolutionProjection : X.gradedResolutionModule →ₗ[R] X.V :=
   (ContinuousMap.evalCLM R (1 : G)).toLinearMap ∘ₗ
     DirectSum.component R ℕ (fun n ↦ (resolutionX X (n + 1)).V) 0
 
-/-- The projection evaluates a degree-zero term at `1`. -/
+/-- The projection evaluates a degree-zero term at $`1`. -/
 @[simp]
 theorem gradedResolutionProjection_lof_zero (F : (resolutionX X 1).V) :
     X.gradedResolutionProjection (DirectSum.lof R ℕ (fun n ↦ (resolutionX X (n + 1)).V) 0 F) =
@@ -495,8 +510,8 @@ theorem gradedResolutionProjection_augmentation (x : X.V) :
   simp [d_zero, ContRepresentation.coind₁ι_toFun]
 
 /-- The contracting homotopy of the total shifted resolution: it lowers the degree by one,
-evaluating the outermost variable of a positive-degree term at `1`, and vanishes in degree
-zero. It is the total map of `TopRep.resolutionModuleHomotopy`, and it is not equivariant. -/
+evaluating the outermost variable of a positive-degree term at $`1`, and vanishes in degree
+zero. It is the total map of {name}`TopRep.resolutionModuleHomotopy`, and it is not equivariant. -/
 noncomputable def gradedResolutionHomotopy :
     X.gradedResolutionModule →ₗ[R] X.gradedResolutionModule :=
   (resolutionModuleHomotopy X).directSumHomotopy
@@ -508,7 +523,7 @@ theorem gradedResolutionHomotopy_lof_zero (F : (resolutionX X 1).V) :
       0 :=
   Homotopy.directSumHomotopy_lof_zero (resolutionModuleHomotopy X) F
 
-/-- In positive degree, the contracting homotopy evaluates the outermost variable at `1`. -/
+/-- In positive degree, the contracting homotopy evaluates the outermost variable at $`1`. -/
 @[simp]
 theorem gradedResolutionHomotopy_lof_succ (n : ℕ)
     (F : (resolutionX X (n + 1 + 1)).V) :
@@ -538,8 +553,9 @@ theorem gradedResolutionProjection_differential (x : X.gradedResolutionModule) :
       gradedResolutionProjection_lof_succ]
   | add x y hx hy => simp [hx, hy]
 
-/-- **The contraction identity** of the total shifted resolution:
-`d ∘ h + h ∘ d = 1 - ι ∘ π`, for the augmentation `ι` and the projection `π`. -/
+/-- *The contraction identity* of the total shifted resolution:
+$`d \circ h + h \circ d = 1 - \iota \circ \pi`, for the augmentation $`\iota` and the projection
+$`\pi`. -/
 theorem gradedResolutionDifferential_gradedResolutionHomotopy_add (x : X.gradedResolutionModule) :
     X.gradedResolutionDifferential (X.gradedResolutionHomotopy x) +
         X.gradedResolutionHomotopy (X.gradedResolutionDifferential x) =
@@ -599,8 +615,8 @@ theorem gradedResolutionHomotopy_eq_zero_of_mem_zero {v : X.gradedResolutionModu
 variable {X} {H : Type v} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] (φ : H →ₜ* G)
   {Y : TopRep.{max v w} R H}
 
-/-- The projection is natural in compatible pairs: evaluation at `1` commutes with
-`F ↦ f ∘ F ∘ φ` because `φ 1 = 1`. -/
+/-- The projection is natural in compatible pairs: evaluation at $`1` commutes with
+$`F \mapsto f \circ F \circ \varphi` because {lean}`φ 1 = 1`. -/
 theorem gradedResolutionProjection_map (f : TopRep.res (φ : H →* G) X ⟶ Y)
     (x : X.gradedResolutionModule) :
     Y.gradedResolutionProjection (gradedResolutionMap φ f x) =
@@ -620,7 +636,7 @@ theorem gradedResolutionProjection_map (f : TopRep.res (φ : H →* G) X ⟶ Y)
   | add x y hx hy => simp only [map_add, hx, hy]
 
 /-- The contracting homotopy is natural in compatible pairs: evaluating the outermost variable
-at `1` commutes with `F ↦ f ∘ F ∘ φ` because `φ 1 = 1`. -/
+at $`1` commutes with $`F \mapsto f \circ F \circ \varphi` because {lean}`φ 1 = 1`. -/
 theorem gradedResolutionHomotopy_map (f : TopRep.res (φ : H →* G) X ⟶ Y)
     (x : X.gradedResolutionModule) :
     Y.gradedResolutionHomotopy (gradedResolutionMap φ f x) =
@@ -736,10 +752,11 @@ variable {H K : Type v} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
   [Group K] [TopologicalSpace K] [IsTopologicalGroup K] (φ : H →ₜ* G)
   {Y' : TopRep.{max v w} R H}
 
-/-- **Change of group on the total resolution.** A compatible pair, a continuous homomorphism
-`φ : H →ₜ* G` and a morphism `f : res φ X ⟶ Y'`, induces a morphism from the restriction along `φ`
-of the discrete total resolution of `X` to that of `Y'`, given by `F ↦ f ∘ F ∘ φ` in every
-degree. It has degree zero and commutes with the differentials and the augmentations. -/
+/-- *Change of group on the total resolution.* A compatible pair, a continuous homomorphism
+{lean}`φ : H →ₜ* G` and a morphism {lean}`f : res φ X ⟶ Y'`, induces a morphism from the restriction
+along {lean}`φ` of the discrete total resolution of {lean}`X` to that of {lean}`Y'`, given by
+$`F \mapsto f \circ F \circ \varphi` in every degree. It has degree zero and commutes with the
+differentials and the augmentations. -/
 noncomputable def gradedResolutionTopRepResMap (f : TopRep.res (φ : H →* G) X ⟶ Y') :
     TopRep.res (φ : H →* G) X.gradedResolutionTopRep ⟶ Y'.gradedResolutionTopRep where
   hom' := {
@@ -749,7 +766,7 @@ noncomputable def gradedResolutionTopRepResMap (f : TopRep.res (φ : H →* G) X
       exact gradedResolutionMap_equivariant φ f h x
   }
 
-/-- The change-of-group morphism acts on the total resolution by `gradedResolutionMap`. -/
+/-- The change-of-group morphism acts on the total resolution by {name}`gradedResolutionMap`. -/
 theorem gradedResolutionTopRepResMap_apply (f : TopRep.res (φ : H →* G) X ⟶ Y')
     (x : X.gradedResolutionModule) :
     (gradedResolutionTopRepResMap φ f).hom x = gradedResolutionMap φ f x :=
@@ -769,8 +786,8 @@ theorem gradedResolutionTopRepResMap_differential (f : TopRep.res (φ : H →* G
   ext x
   exact gradedResolutionMap_differential φ f x
 
-/-- The change-of-group morphism lies over `f`: it carries the augmentation of the restricted
-coefficients to the augmentation of `Y'`. -/
+/-- The change-of-group morphism lies over {lean}`f`: it carries the augmentation of the restricted
+coefficients to the augmentation of {lean}`Y'`. -/
 theorem gradedResolutionTopRepResMap_augmentation [DiscreteTopology X.V] [DiscreteTopology Y'.V]
     (f : TopRep.res (φ : H →* G) X ⟶ Y') :
     (TopRep.resFunctor (φ : H →* G)).map X.gradedResolutionTopRepAugmentation ≫
@@ -836,8 +853,8 @@ theorem gradedResolutionTopRepMap_augmentation [DiscreteTopology X.V] [DiscreteT
 
 variable (X)
 
-/-- For a compact group, a discrete scalar ring `R`, and smooth discrete coefficients, the total
-coinduced resolution is smooth: each element has finitely many components, whose open
+/-- For a compact group, a discrete scalar ring {lean}`R`, and smooth discrete coefficients, the
+total coinduced resolution is smooth: each element has finitely many components, whose open
 stabilizers have open intersection. -/
 theorem isSmoothDiscrete_gradedResolutionTopRep [CompactSpace G]
     (hX : TauCeti.IsSmoothDiscrete R X) :
@@ -937,7 +954,7 @@ representations. -/
 coinduced resolution.
 
 This is not a simp lemma: rewriting the objects would take the morphism-evaluation lemmas, such as
-`smoothGradedResolutionAugmentationApp_hom_apply`, out of simp-normal form. -/
+{forward}`smoothGradedResolutionAugmentationApp_hom_apply`, out of simp-normal form. -/
 theorem smoothGradedResolutionFunctor_obj (A : SmoothDiscreteTopRep.{u, v, max v w} R G) :
     (smoothGradedResolutionFunctor (R := R) (G := G)).obj A =
       ⟨A.obj.gradedResolutionTopRep, A.obj.isSmoothDiscrete_gradedResolutionTopRep A.property⟩ :=
@@ -1014,15 +1031,16 @@ section ResMap
 variable {H : Type v} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [CompactSpace H]
   (φ : H →* G) (hφ : Continuous φ)
 
-/-- **Restriction of the smooth total resolution.** The restriction along a continuous
-homomorphism `φ : H →* G` of the total resolution of `A`, compared with the total resolution of
-the restriction of `A`: it pulls back cochains along `φ` (`TopRep.gradedResolutionTopRepResMap`). -/
+/-- *Restriction of the smooth total resolution.* The restriction along a continuous homomorphism
+{lean}`φ : H →* G` of the total resolution of {lean}`A`, compared with the total resolution of the
+restriction of {lean}`A`: it pulls back cochains along {lean}`φ`
+({name}`TopRep.gradedResolutionTopRepResMap`). -/
 noncomputable def smoothGradedResolutionResMap (A : SmoothDiscreteTopRep.{u, v, max v w} R G) :
     (smoothResFunctor R φ hφ).obj ((smoothGradedResolutionFunctor (R := R) (G := G)).obj A) ⟶
       (smoothGradedResolutionFunctor (R := R) (G := H)).obj ((smoothResFunctor R φ hφ).obj A) :=
   ObjectProperty.homMk (TopRep.gradedResolutionTopRepResMap ⟨φ, hφ⟩ (𝟙 _))
 
-/-- The restriction of the smooth total resolution pulls back cochains along `φ`. -/
+/-- The restriction of the smooth total resolution pulls back cochains along {lean}`φ`. -/
 theorem smoothGradedResolutionResMap_hom_hom_apply
     (A : SmoothDiscreteTopRep.{u, v, max v w} R G) (x : A.obj.gradedResolutionModule) :
     (smoothGradedResolutionResMap φ hφ A).hom.hom x =

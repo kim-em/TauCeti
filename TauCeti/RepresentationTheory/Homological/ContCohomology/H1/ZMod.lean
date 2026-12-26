@@ -9,52 +9,58 @@ public import TauCeti.Algebra.Module.ZMod.SMulCommClass
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree.Module
 public import TauCeti.Topology.Algebra.ConstMulAction.ZMod
 public import TauCeti.Topology.Algebra.ContinuousZModDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `ZMod n`-module structure on `H¹` and its continuous-dual interpretation
+# The {forward_lean}`ZMod n`-module structure on $`H^1` and its continuous-dual interpretation
 
-For a topological group `G` acting continuously on a `ZMod n`-module `A`, the quotient
-`H¹(G, A) = Z¹/B¹` carries a `ZMod n`-module structure: a scalar acts on the class of a cocycle
-as on the cocycle. This is the `ZMod n` case of the `R`-module structure
-`TauCeti.ContCohomology.H1.instModule`, available because the scalars of `ZMod n` act through
-integer multiples, so they commute with every action (`TauCeti.ZMod.smulCommClass'`) and act
-continuously (`TauCeti.ZMod.continuousConstSMul`). It needs no
-profiniteness and no pro-`p` hypothesis: it holds for every `n` and every continuous action.
+For a topological group $`G` acting continuously on a {forward_lean}`ZMod n`-module $`A`, the
+quotient $`H^1(G, A) = Z^1/B^1` carries a {forward_lean}`ZMod n`-module structure: a scalar acts on
+the class of a cocycle as on the cocycle. This is the {forward_lean}`ZMod n` case of the $`R`-module
+structure {name}`TauCeti.ContCohomology.H1.instModule`, available because the scalars of
+{forward_lean}`ZMod n` act through integer multiples, so they commute with every action
+({name}`TauCeti.ZMod.smulCommClass'`) and act continuously
+({name}`TauCeti.ZMod.continuousConstSMul`). It needs no profiniteness and no pro-$`p` hypothesis: it
+holds for every $`n` and every continuous action.
 
-When the action is trivial, a continuous `1`-cocycle is a continuous character, so
-`TauCeti.ContCohomology.H1EquivOfSmulEqSelf` identifies `H¹(G, ZMod n)` additively with the
-continuous character group, and `TauCeti.h1EquivContinuousZModDual` upgrades that to an
-isomorphism of `ZMod n`-modules with the continuous `ZMod n`-dual
-`TauCeti.continuousZModDual n G` that the module structure makes meaningful. The modulus `n` is
-arbitrary, so this is a statement about modules; when `n` is prime, `ZMod n` is a field and the
-statement is one about vector spaces. The two application lemmas
-`TauCeti.h1EquivContinuousZModDual_apply_mk` and
-`TauCeti.h1EquivContinuousZModDual_symm_apply` compute the isomorphism in both directions, so the
-identification is usable without unfolding it.
+When the action is trivial, a continuous $`1`-cocycle is a continuous character, so
+{name}`TauCeti.ContCohomology.H1EquivOfSmulEqSelf` identifies $`H^1(G, \operatorname{ZMod}(n))`
+additively with the continuous character group, and {forward}`TauCeti.h1EquivContinuousZModDual`
+upgrades that to an isomorphism of {forward_lean}`ZMod n`-modules with the continuous
+{forward_lean}`ZMod n`-dual {forward}`TauCeti.continuousZModDual` of $`n` and $`G` that the module
+structure makes meaningful. The modulus $`n` is arbitrary, so this is a statement about modules;
+when $`n` is prime, {forward_lean}`ZMod n` is a field and the statement is one about vector spaces.
+The two application lemmas {forward}`TauCeti.h1EquivContinuousZModDual_apply_mk` and
+{forward}`TauCeti.h1EquivContinuousZModDual_symm_apply` compute the isomorphism in both directions,
+so the identification is usable without unfolding it.
 
-Taking `n` to be a prime `p` and `G` a pro-`p` group makes this the coefficient-level input to the
-`H¹` interpretation of such a group: the pro-`p` consequence, the identification of `H¹(G, 𝔽_p)`
-with the continuous `𝔽_p`-dual of the Frattini quotient and the transfer of Burnside's basis
-theorem, is in `TauCeti.Topology.Algebra.Group.Profinite.ProP.H1Dual`.
+Taking $`n` to be a prime $`p` and $`G` a pro-$`p` group makes this the coefficient-level input to
+the $`H^1` interpretation of such a group: the pro-$`p` consequence, the identification of
+$`H^1(G, \mathbb{F}_p)` with the continuous $`\mathbb{F}_p`-dual of the Frattini quotient and the
+transfer of Burnside's basis theorem, is in
+{module -checked}`TauCeti.Topology.Algebra.Group.Profinite.ProP.H1Dual`.
 
 ## Main definitions
 
-* `TauCeti.h1EquivContinuousZModHom`: for a trivial action, `H¹(G, A)` is the module of
-  continuous homomorphisms from `G` to the additive group of `A`.
-* `TauCeti.h1EquivContinuousZModDual`: for a trivial action, `H¹(G, ZMod n)` is the continuous
-  `ZMod n`-dual `TauCeti.continuousZModDual n G` of `G`, as `ZMod n`-modules.
+* {forward}`TauCeti.h1EquivContinuousZModHom`: for a trivial action, $`H^1(G, A)` is the module of
+  continuous homomorphisms from $`G` to the additive group of $`A`.
+* {forward}`TauCeti.h1EquivContinuousZModDual`: for a trivial action,
+  $`H^1(G, \operatorname{ZMod}(n))` is the continuous {forward_lean}`ZMod n`-dual
+  {forward}`TauCeti.continuousZModDual` of $`n` and $`G`, as {forward_lean}`ZMod n`-modules.
 
 ## Main results
 
-* `TauCeti.h1EquivContinuousZModDual_apply_mk`: the class of a continuous `1`-cocycle is sent to the
-  character it defines.
-* `TauCeti.h1EquivContinuousZModDual_symm_apply`: a continuous character is sent to the class of
-  the `1`-cocycle it defines.
+* {forward}`TauCeti.h1EquivContinuousZModDual_apply_mk`: the class of a continuous $`1`-cocycle is
+  sent to the character it defines.
+* {forward}`TauCeti.h1EquivContinuousZModDual_symm_apply`: a continuous character is sent to the
+  class of the $`1`-cocycle it defines.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 2.8.
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, (3.9.1).
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 2.8.
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, (3.9.1).
 -/
 
 public section
@@ -80,22 +86,23 @@ variable {n : ℕ} {G : Type u} [Group G] [TopologicalSpace G]
 
 include htriv
 
-/-- For a trivial action on a `ZMod n`-module `A`, first cohomology is the `ZMod n`-module of
-continuous homomorphisms from `G` to the additive group of `A`. -/
+/-- For a trivial action on a {lean}`ZMod n`-module {lean}`A`, first cohomology is the
+{lean}`ZMod n`-module of continuous homomorphisms from {lean}`G` to the additive group of {lean}`A`.
+-/
 noncomputable def h1EquivContinuousZModHom :
     H1 G A ≃ₗ[ZMod n] Additive (G →ₜ* Multiplicative A) :=
   (H1EquivOfSmulEqSelf htriv).toLinearEquiv
     (ZMod.map_smul (H1EquivOfSmulEqSelf htriv))
 
-/-- The underlying additive equivalence of `h1EquivContinuousZModHom` is
-`H1EquivOfSmulEqSelf`. -/
+/-- The underlying additive equivalence of {name}`h1EquivContinuousZModHom` is
+{name}`H1EquivOfSmulEqSelf`. -/
 @[simp]
 theorem h1EquivContinuousZModHom_apply (x : H1 G A) :
     h1EquivContinuousZModHom (n := n) htriv x = H1EquivOfSmulEqSelf htriv x :=
   congrFun (AddEquiv.coe_toLinearEquiv (H1EquivOfSmulEqSelf htriv)
     (ZMod.map_smul (H1EquivOfSmulEqSelf htriv))) x
 
-/-- Applying `H1EquivOfSmulEqSelf` to the inverse of the linear equivalence recovers the
+/-- Applying {name}`H1EquivOfSmulEqSelf` to the inverse of the linear equivalence recovers the
 continuous homomorphism. -/
 @[simp]
 theorem H1EquivOfSmulEqSelf_h1EquivContinuousZModHom_symm_apply
@@ -114,28 +121,30 @@ variable {n : ℕ} {G : Type u} [Group G] [TopologicalSpace G] [DistribMulAction
 
 include htriv
 
-/-- **`H¹(G, ZMod n)` is the continuous `ZMod n`-dual of `G`.** A class of `H¹(G, ZMod n)` is
-sent to the continuous homomorphism `G → Multiplicative ZMod n` that its cocycle defines, which
-for trivial coefficients is that cocycle itself, as an isomorphism of `ZMod n`-modules. -/
+/-- *$`H^1(G, \operatorname{ZMod}(n))` is the continuous {lean}`ZMod n`-dual of {lean}`G`.* A class
+of $`H^1(G, \operatorname{ZMod}(n))` is sent to the continuous homomorphism
+{lean}`G → Multiplicative (ZMod n)` that its cocycle defines, which for trivial coefficients is that
+cocycle itself, as an isomorphism of {lean}`ZMod n`-modules. -/
 noncomputable def h1EquivContinuousZModDual :
     H1 G (ZMod n) ≃ₗ[ZMod n] continuousZModDual n G :=
   h1EquivContinuousZModHom (n := n) htriv
 
 /-- The continuous-dual equivalence has the same underlying map as
-`H1EquivOfSmulEqSelf`. -/
+{name}`H1EquivOfSmulEqSelf`. -/
 @[simp]
 theorem h1EquivContinuousZModDual_apply (x : H1 G (ZMod n)) :
     h1EquivContinuousZModDual htriv x = H1EquivOfSmulEqSelf htriv x :=
   h1EquivContinuousZModHom_apply htriv x
 
-/-- The image of a class of `H¹(G, ZMod n)` is the character its cocycle defines: evaluated at `g`
-it is the cocycle's value at `g`, read in the multiplicative encoding of `ZMod n`. -/
+/-- The image of a class of $`H^1(G, \operatorname{ZMod}(n))` is the character its cocycle defines:
+evaluated at {lean}`g` it is the cocycle's value at {lean}`g`, read in the multiplicative encoding
+of {lean}`ZMod n`. -/
 theorem h1EquivContinuousZModDual_apply_mk (f : Z1 G (ZMod n)) (g : G) :
     Additive.toMul (h1EquivContinuousZModDual htriv (f : H1 G (ZMod n))) g
       = Multiplicative.ofAdd ((f : G → ZMod n) g) := by
   simp [h1EquivContinuousZModDual]
 
-/-- The inverse image of a continuous character is the class of the `1`-cocycle it defines. -/
+/-- The inverse image of a continuous character is the class of the $`1`-cocycle it defines. -/
 @[simp]
 theorem h1EquivContinuousZModDual_symm_apply (φ : continuousZModDual n G) :
     (h1EquivContinuousZModDual htriv).symm φ

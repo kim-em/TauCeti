@@ -11,45 +11,51 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution
 public import TauCeti.Topology.Algebra.Group.Quotient.Section
 
 import TauCeti.GroupTheory.Coset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classes killed by restriction to an open subgroup are killed by its index
 
-Let `G` be a locally compact group, for instance a profinite group, `U` an open subgroup of finite
-index and `X` a topological representation of `G`. If a class `x ∈ Hⁿ⁺¹(G, X)` restricts to zero
-in `Hⁿ⁺¹(U, X)`, then `[G : U] • x = 0`. Classically this is read off from the identity
-`cor ∘ res = [G : U]` (NSW (1.5.7)). Applied to an open subgroup of index prime to `p`, and to a
-class of `p`-power order, it makes restriction injective. For a profinite group with discrete
-`p`-primary torsion coefficients, every cohomology class has `p`-power order; this is how its
-cohomology is compared with that of a Sylow subgroup.
+Let $`G` be a locally compact group, for instance a profinite group, $`U` an open subgroup of finite
+index and $`X` a topological representation of $`G`. If a class $`x \in H^{n+1}(G, X)` restricts to
+zero in $`H^{n+1}(U, X)`, then $`[G : U] \cdot x = 0`. Classically this is read off from the
+identity $`\operatorname{cor} \circ \operatorname{res} = [G : U]` (NSW (1.5.7)). Applied to an open
+subgroup of index prime to $`p`, and to a class of $`p`-power order, it makes restriction injective.
+For a profinite group with discrete $`p`-primary torsion coefficients, every cohomology class has
+$`p`-power order; this is how its cohomology is compared with that of a Sylow subgroup.
 
 The proof uses no corestriction. It works directly on Mathlib's coinduced resolution
-`C(G, C(G, …, X))`. The right-coset factorization of an open subgroup provides a continuous map
-`w : G → U` with `w (u * g) = u * w g`. Pulling back along `w` in every variable turns a cochain
-of `U` into a `U`-invariant cochain of the resolution of `G`. The operators
+$`C(G, C(G, \ldots, X))`. The right-coset factorization of an open subgroup provides a continuous
+map $`w : G \to U` with $`w(u \cdot g) = u \cdot w(g)`. Pulling back along $`w` in every variable
+turns a cochain of $`U` into a $`U`-invariant cochain of the resolution of $`G`. The operators
 
-```text
+```
 h₀ = 0,   hₙ₊₁ F x = F (w x) x - hₙ (F (w x)),
 ```
 
-form a `U`-equivariant homotopy between the identity and "restrict to `U`, then pull back along
-`w`". So if the restriction of a `G`-cocycle `F` is the coboundary `d v` of a homogeneous cochain
-`v` of `U`, then `F = d W` for the `U`-invariant cochain `W = h F + w^* v`. The coset sum
-`∑_{q ∈ G ⧸ U} q.out • W` is then `G`-invariant, and its coboundary is `[G : U] • F`. Local
-compactness of `G` is what makes `hₙ₊₁ F` continuous, through the continuity of evaluation.
+form a $`U`-equivariant homotopy between the identity and "restrict to $`U`, then pull back along
+$`w`". So if the restriction of a $`G`-cocycle $`F` is the coboundary $`d v` of a homogeneous
+cochain $`v` of $`U`, then $`F = d W` for the $`U`-invariant cochain $`W = h F + w^* v`. The coset
+sum $`\sum_{q \in G / U} \operatorname{out}(q) \cdot W` is then $`G`-invariant, and its coboundary
+is $`[G : U] \cdot F`. Local compactness of $`G` is what makes $`h_{n+1} F` continuous, through the
+continuity of evaluation.
 
-Degree zero is excluded: there restriction `H⁰(G, X) = X^G → X^U = H⁰(U, X)` is simply injective.
+Degree zero is excluded: there restriction $`H^0(G, X) = X^G \to X^U = H^0(U, X)` is simply
+injective.
 
 ## Main results
 
-* `TauCeti.ContinuousCohomology.index_nsmul_eq_zero_of_res_eq_zero`: a class of `Hⁿ⁺¹(G, X)`
-  whose restriction to an open finite-index subgroup `U` vanishes is killed by `[G : U]`.
+* {forward}`TauCeti.ContinuousCohomology.index_nsmul_eq_zero_of_res_eq_zero`: a class of
+  $`H^{n+1}(G, X)` whose restriction to an open finite-index subgroup $`U` vanishes is killed by
+  $`[G : U]`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.5.7) and
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.5.7) and
   (1.6.1).
-* K. S. Brown, *Cohomology of Groups*, Chapter III, (9.5) and (10.1).
+* K. S. Brown, _Cohomology of Groups_, Chapter III, (9.5) and (10.1).
 -/
 
 public section
@@ -69,10 +75,10 @@ open _root_.ContinuousCohomology
 
 variable (X : TopRep k G) {U : Subgroup G} (w : C(G, U))
 
-/-! ### Pulling cochains of `U` back along a map `G → U` -/
+/-! ### Pulling cochains of $`U` back along a map $`G \to U` -/
 
-/-- Pullback along `w : G → U` from the coinduced resolution of the restriction of `X` to `U` to
-the coinduced resolution of `X`: `F ↦ F ∘ w` in every variable. -/
+/-- Pullback along $`w : G \to U` from the coinduced resolution of the restriction of {lean}`X` to
+{lean}`U` to the coinduced resolution of {lean}`X`: $`F \mapsto F \circ w` in every variable. -/
 private noncomputable def resolutionPullback : (n : ℕ) →
     (resolutionX (TopRep.res (U.subtype : U →* G) X) n).V →L[k] (resolutionX X n).V
   | 0 => ContinuousLinearMap.id k X.V
@@ -90,7 +96,7 @@ private theorem resolutionPullback_succ_apply (n : ℕ)
     resolutionPullback X w (n + 1) F x = resolutionPullback X w n (F (w x)) :=
   rfl
 
-/-- Pullback along `w` commutes with the differentials of the two resolutions. -/
+/-- Pullback along {lean}`w` commutes with the differentials of the two resolutions. -/
 private theorem resolutionPullback_d (n : ℕ)
     (v : (resolutionX (TopRep.res (U.subtype : U →* G) X) n).V) :
     resolutionPullback X w (n + 1) ((d (TopRep.res (U.subtype : U →* G) X) n).hom v) =
@@ -106,7 +112,7 @@ private theorem resolutionPullback_d (n : ℕ)
       hom_d_succ_apply_apply, resolutionPullback_succ_apply]
 
 /-- The generic resolution-map equation specialized to restriction, with the representation
-identified through `TopRep.res` on the subgroup inclusion. -/
+identified through {name}`TopRep.res` on the subgroup inclusion. -/
 private theorem resolutionMap_subgroupSubtype_succ_apply (n : ℕ) (F : (resolutionX X (n + 1)).V)
     (u : U) :
     (resolutionResMap (ContinuousMonoidHom.subgroupSubtype U)
@@ -121,9 +127,10 @@ section Homotopy
 
 variable [LocallyCompactSpace G]
 
-/-- The homotopy `hₙ : C(G, Xₙ) → Xₙ` on the coinduced resolution `Xₙ` of `X`: `h₀ = 0` and
-`hₙ₊₁ F x = F (w x) x - hₙ (F (w x))`. It contracts the identity onto restriction to `U` followed
-by pullback along `w` (`TauCeti.ContinuousCohomology.d_resolutionHomotopy_add`). -/
+/-- The homotopy $`h_n : C(G, X_n) \to X_n` on the coinduced resolution $`X_n` of {lean}`X`:
+$`h_0 = 0` and $`h_{n+1}(F)(x) = F(w(x))(x) - h_n(F(w(x)))`. It contracts the identity onto
+restriction to {lean}`U` followed by pullback along {lean}`w`
+({forward}`TauCeti.ContinuousCohomology.d_resolutionHomotopy_add`). -/
 private noncomputable def resolutionHomotopy : (n : ℕ) →
     (resolutionX X (n + 1)).V →L[k] (resolutionX X n).V
   | 0 => 0
@@ -178,7 +185,9 @@ private theorem resolutionHomotopy_zero_step (F : (resolutionX X (0 + 1)).V) :
   simp [d_zero]
   rfl
 
-/-- **The homotopy identity** `d ∘ h + h ∘ d = id - w^* ∘ res_U` on the coinduced resolution. -/
+/-- *The homotopy identity*
+$`d \circ h + h \circ d = \operatorname{id} - w^* \circ \operatorname{res}_U` on the coinduced
+resolution. -/
 private theorem d_resolutionHomotopy_add (n : ℕ) (F : (resolutionX X (n + 1)).V) :
     (d X n).hom (resolutionHomotopy X w n F) +
         resolutionHomotopy X w (n + 1) ((d X (n + 1)).hom F) =
@@ -197,14 +206,14 @@ private theorem d_resolutionHomotopy_add (n : ℕ) (F : (resolutionX X (n + 1)).
 
 end Homotopy
 
-/-! ### Equivariance for a `U`-equivariant `w` -/
+/-! ### Equivariance for a $`U`-equivariant $`w` -/
 
 section Equivariance
 
 variable {w} (hw : ∀ (u : U) (g : G), w ((u : G) * g) = u * w g)
 include hw
 
-/-- Pullback along a `U`-equivariant `w` is `U`-equivariant. -/
+/-- Pullback along a {lean}`U`-equivariant {lean}`w` is {lean}`U`-equivariant. -/
 private theorem resolutionPullback_ρ (n : ℕ) (u : U)
     (v : (resolutionX (TopRep.res (U.subtype : U →* G) X) n).V) :
     resolutionPullback X w n ((resolutionX (TopRep.res (U.subtype : U →* G) X) n).ρ u v) =
@@ -220,7 +229,7 @@ private theorem resolutionPullback_ρ (n : ℕ) (u : U)
 
 variable [LocallyCompactSpace G]
 
-/-- The homotopy attached to a `U`-equivariant `w` is `U`-equivariant. -/
+/-- The homotopy attached to a {lean}`U`-equivariant {lean}`w` is {lean}`U`-equivariant. -/
 private theorem resolutionHomotopy_ρ (n : ℕ) (u : U) (F : (resolutionX X (n + 1)).V) :
     resolutionHomotopy X w n ((resolutionX X (n + 1)).ρ u F) =
       (resolutionX X n).ρ u (resolutionHomotopy X w n F) := by
@@ -234,9 +243,10 @@ private theorem resolutionHomotopy_ρ (n : ℕ) (u : U) (F : (resolutionX X (n +
       resolutionX_succ_ρ_apply_apply, ih, resolutionX_succ_ρ_apply_apply,
       resolutionHomotopy_succ_apply, map_sub, hwx]
 
-/-- **A `G`-invariant cocycle whose restriction to `U` is a coboundary is the coboundary of a
-`U`-invariant cochain**, given a `U`-equivariant continuous `w : G → U`: if `d F = 0` and the
-restriction of `F` to `U` is `d v`, then `F = d W` for `W = h F + w^* v`. -/
+/-- *A {lean}`G`-invariant cocycle whose restriction to {lean}`U` is a coboundary is the coboundary
+of a {lean}`U`-invariant cochain*, given a {lean}`U`-equivariant continuous $`w : G \to U`: if
+$`d F = 0` and the restriction of {lean}`F` to {lean}`U` is $`d v`, then $`F = d W` for
+$`W = h F + w^* v`. -/
 private theorem exists_d_eq_of_resolutionMap_subgroupSubtype_eq_d (n : ℕ)
     {F : (resolutionX X (n + 2)).V} (hFinv : F ∈ (resolutionX X (n + 2)).ρ.invariants)
     (hdF : (d X (n + 2)).hom F = 0)
@@ -257,9 +267,10 @@ end Equivariance
 
 /-! ### The coset sum -/
 
-/-- **The coset sum of a `U`-invariant primitive.** If `W` is invariant under a finite-index
-subgroup `U` and `d W = F` with `F` invariant under `G`, then the sum of `W` over the transversal
-`Quotient.out` of `U` is invariant under `G` and its coboundary is `[G : U] • F`. -/
+/-- *The coset sum of a {lean}`U`-invariant primitive.* If {lean}`W` is invariant under a
+finite-index subgroup {lean}`U` and $`d W = F` with {lean}`F` invariant under {lean}`G`, then the
+sum of {lean}`W` over the transversal {name}`Quotient.out` of {lean}`U` is invariant under {lean}`G`
+and its coboundary is $`[G : U] \cdot F`. -/
 private theorem sum_out_mem_invariants_and_d_eq [Fintype (G ⧸ U)] (n : ℕ)
     {W : (resolutionX X (n + 1)).V} (hWinv : ∀ u : U, (resolutionX X (n + 1)).ρ u W = W)
     {F : (resolutionX X (n + 2)).V} (hFinv : F ∈ (resolutionX X (n + 2)).ρ.invariants)
@@ -281,9 +292,10 @@ private theorem sum_out_mem_invariants_and_d_eq [Fintype (G ⧸ U)] (n : ℕ)
 
 variable {X} [LocallyCompactSpace G]
 
-/-- **A class killed by restriction to an open subgroup is killed by the index.** Let `G` be a
-locally compact group, for instance a profinite group, and `U` an open subgroup of finite index.
-If the restriction to `U` of a class `x ∈ Hⁿ⁺¹(G, X)` vanishes, then `[G : U] • x = 0`. -/
+/-- *A class killed by restriction to an open subgroup is killed by the index.* Let {lean}`G` be a
+locally compact group, for instance a profinite group, and {lean}`U` an open subgroup of finite
+index. If the restriction to {lean}`U` of a class $`x \in H^{n+1}(G, X)` vanishes, then
+$`[G : U] \cdot x = 0`. -/
 theorem index_nsmul_eq_zero_of_res_eq_zero (hU : IsOpen (U : Set G)) [U.FiniteIndex] {n : ℕ}
     {x : continuousCohomology (n + 1) X} (hx : (res U X (n + 1)).hom x = 0) :
     U.index • x = 0 := by

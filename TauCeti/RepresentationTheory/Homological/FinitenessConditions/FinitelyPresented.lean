@@ -8,39 +8,43 @@ module
 public import Mathlib.GroupTheory.FinitelyPresentedGroup
 public import TauCeti.AlgebraicTopology.ClassifyingSpace.PresentedGroupResolution
 public import TauCeti.RepresentationTheory.Homological.FinitenessConditions.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finitely presented groups are of type `FP_2`
+# Finitely presented groups are of type $`FP_2`
 
-A group `G` is of type `FP_2` over a commutative ring `R` (`TauCeti.IsOfTypeFPn R G 2`) when the
-trivial module `R` has a resolution by free `R[G]`-modules whose terms in degrees `0`, `1` and `2`
-are finitely generated. This file shows that every finitely presented group is of type `FP_2`
-over every `R`.
+A group $`G` is of type $`FP_2` over a commutative ring $`R` ({name}`TauCeti.IsOfTypeFPn` applied to
+$`R`, $`G` and $`2`) when the trivial module $`R` has a resolution by free $`R[G]`-modules whose
+terms in degrees $`0`, $`1` and $`2` are finitely generated. This file shows that every finitely
+presented group is of type $`FP_2` over every $`R`.
 
-For a presentation `⟨S | rels⟩`, the cellular chains of the universal cover of the cellular
-classifying space form a projective resolution of the trivial representation of
-`PresentedGroup rels` (`TauCeti.cellularClassifyingSpaceResolution`), free in degree `n` on the
-`n`-cells of the classifying space. In dimensions at most `2` these are the cells of the
-presentation complex (`TauCeti.cellularClassifyingSpaceCellEquiv`): one vertex, one `1`-cell for
-each generator and one `2`-cell for each relator; the cells attached afterwards to kill the higher
-homotopy groups have dimension at least `3`. So for finitely many generators and relators the
-terms of degree at most `2` are finitely generated, and
-`CategoryTheory.ProjectiveResolution.isOfTypeFPn` applies.
+For a presentation $`\langle S \mid \mathit{rels} \rangle`, the cellular chains of the universal
+cover of the cellular classifying space form a projective resolution of the trivial representation
+of $`\operatorname{PresentedGroup}(\mathit{rels})`
+({name}`TauCeti.cellularClassifyingSpaceResolution`), free in degree $`n` on the $`n`-cells of the
+classifying space. In dimensions at most $`2` these are the cells of the presentation complex
+({name}`TauCeti.cellularClassifyingSpaceCellEquiv`): one vertex, one $`1`-cell for each generator
+and one $`2`-cell for each relator; the cells attached afterwards to kill the higher homotopy groups
+have dimension at least $`3`. So for finitely many generators and relators the terms of degree at
+most $`2` are finitely generated, and {name}`CategoryTheory.ProjectiveResolution.isOfTypeFPn`
+applies.
 
 ## Main results
 
-* `TauCeti.isOfTypeFPn_two_presentedGroup`: the group presented by finitely many generators and
-  relators is of type `FP_2` over every `R`.
-* `TauCeti.isOfTypeFPn_two_of_isFinitelyPresented`: a finitely presented group is of type `FP_2`
-  over every `R`.
+* {forward}`TauCeti.isOfTypeFPn_two_presentedGroup`: the group presented by finitely many generators
+  and relators is of type $`FP_2` over every $`R`.
+* {forward}`TauCeti.isOfTypeFPn_two_of_isFinitelyPresented`: a finitely presented group is of type
+  $`FP_2` over every $`R`.
 
 ## References
 
-* R. Bieri and B. Eckmann, *Groups with homological duality generalizing Poincaré duality*,
+* R. Bieri and B. Eckmann, _Groups with homological duality generalizing Poincaré duality_,
   Invent. Math. 20 (1973), §5, sequence (5.1).
-* R. Bieri and B. Eckmann, *Finiteness properties of duality groups*, Comment. Math. Helv. 49
+* R. Bieri and B. Eckmann, _Finiteness properties of duality groups_, Comment. Math. Helv. 49
   (1974), §3.3.
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer, 1982, Sections II.4 and VIII.5.
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer, 1982, Sections II.4 and VIII.5.
 -/
 
 public section
@@ -53,9 +57,9 @@ universe u
 
 variable (R : Type u) [CommRing R]
 
-/-- **A group with finitely many generators and relators is of type `FP_2`** over every
-commutative ring: the cellular resolution of `⟨S | rels⟩` is free on one vertex, the generators
-and the relators in degrees `0`, `1` and `2`. -/
+/-- *A group with finitely many generators and relators is of type $`FP_2`* over every commutative
+ring: the cellular resolution of $`\langle S \mid \mathit{rels} \rangle` is free on one vertex, the
+generators and the relators in degrees $`0`, $`1` and $`2`. -/
 theorem isOfTypeFPn_two_presentedGroup {S : Type u} [Finite S] (rels : Set (FreeGroup S))
     [Finite rels] : IsOfTypeFPn R (PresentedGroup rels) 2 := by
   refine (cellularClassifyingSpaceResolution rels R).isOfTypeFPn fun i hi ↦ ?_
@@ -69,8 +73,8 @@ theorem isOfTypeFPn_two_presentedGroup {S : Type u} [Finite S] (rels : Set (Free
   rw [cellularClassifyingSpaceResolution_complex]
   infer_instance
 
-/-- **A finitely presented group is of type `FP_2`** over every commutative ring (Bieri–Eckmann
-1974, §3.3; Brown, *Cohomology of Groups*, VIII.5). -/
+/-- *A finitely presented group is of type $`FP_2`* over every commutative ring (Bieri–Eckmann
+1974, §3.3; Brown, _Cohomology of Groups_, VIII.5). -/
 theorem isOfTypeFPn_two_of_isFinitelyPresented (G : Type u) [Group G]
     [Group.IsFinitelyPresented G] : IsOfTypeFPn R G 2 := by
   obtain ⟨n, s, hs, ⟨e⟩⟩ := Group.IsFinitelyPresented.exists_mulEquiv_presentedGroup (G := G)

@@ -7,33 +7,36 @@ module
 
 public import TauCeti.LinearAlgebra.SelmerData.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.SelmerStructure.Comparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Discrete Selmer structures as Selmer data over `ℤ`
+# Discrete Selmer structures as Selmer data over $`\mathbb{Z}`
 
-A Selmer structure `𝓕` on a discrete `G`-module `M` localises `H¹(G, M)` to the groups
-`H¹(H i, N i)` and imposes subgroup conditions there. Viewing these abelian groups as
-`ℤ`-modules gives Selmer data over `ℤ` (`TauCeti.SelmerData`) with the same localisation maps
-and conditions, whose Selmer module is the Selmer group of `𝓕`. Replacing the local conditions
-commutes with this passage. So the module-theoretic operations of `TauCeti.SelmerData`
-(relaxed and strict conditions, the kernel description) apply to the discrete Selmer groups
-without a second discrete carrier.
+A Selmer structure $`\mathcal{F}` on a discrete $`G`-module $`M` localises $`H^1(G, M)` to the
+groups $`H^1(H i, N i)` and imposes subgroup conditions there. Viewing these abelian groups as
+$`\mathbb{Z}`-modules gives Selmer data over $`\mathbb{Z}` ({name}`TauCeti.SelmerData`) with the
+same localisation maps and conditions, whose Selmer module is the Selmer group of $`\mathcal{F}`.
+Replacing the local conditions commutes with this passage. So the module-theoretic operations of
+{name}`TauCeti.SelmerData` (relaxed and strict conditions, the kernel description) apply to the
+discrete Selmer groups without a second discrete carrier.
 
 ## Main definitions
 
-* `TauCeti.ContCohomology.SelmerStructure.toSelmerData`: the Selmer data over `ℤ` of a Selmer
-  structure.
+* {forward}`TauCeti.ContCohomology.SelmerStructure.toSelmerData`: the Selmer data over $`\mathbb{Z}`
+  of a Selmer structure.
 
 ## Main results
 
-* `TauCeti.ContCohomology.SelmerStructure.selmerModule_toSelmerData`: its Selmer module is the
-  Selmer group.
-* `TauCeti.ContCohomology.SelmerStructure.toSelmerData_withLocalConditions`: compatibility with
-  replacing the local conditions.
+* {forward}`TauCeti.ContCohomology.SelmerStructure.selmerModule_toSelmerData`: its Selmer module is
+  the Selmer group.
+* {forward}`TauCeti.ContCohomology.SelmerStructure.toSelmerData_withLocalConditions`: compatibility
+  with replacing the local conditions.
 
 ## References
 
-* K. Rubin, *Euler Systems*, Annals of Mathematics Studies 147, Princeton University Press,
+* K. Rubin, _Euler Systems_, Annals of Mathematics Studies 147, Princeton University Press,
   2000, I.5.
 -/
 
@@ -52,26 +55,26 @@ variable {G : Type*} [Monoid G] [TopologicalSpace G]
   [∀ i, ContinuousSMul (H i) (N i)]
   (𝓕 : SelmerStructure G M H N)
 
-/-- **The Selmer data over `ℤ` of a Selmer structure**: the localisation maps
-`H¹(G, M) → H¹(H i, N i)` and the local conditions, viewed as `ℤ`-linear maps and
-`ℤ`-submodules. -/
+/-- *The Selmer data over $`\mathbb{Z}` of a Selmer structure*: the localisation maps
+$`H^1(G, M) \to H^1(H i, N i)` and the local conditions, viewed as $`\mathbb{Z}`-linear maps and
+$`\mathbb{Z}`-submodules. -/
 def toSelmerData : SelmerData ℤ ι (H1 G M) fun i => H1 (H i) (N i) where
   localization i := (𝓕.localization i).toIntLinearMap
   localCondition i := (𝓕.localCondition i).toIntSubmodule
 
-/-- The localisation maps of `𝓕.toSelmerData` are those of `𝓕`. -/
+/-- The localisation maps of {lean}`𝓕.toSelmerData` are those of {lean}`𝓕`. -/
 @[simp]
 theorem toSelmerData_localization (i : ι) :
     𝓕.toSelmerData.localization i = (𝓕.localization i).toIntLinearMap :=
   (rfl)
 
-/-- The local conditions of `𝓕.toSelmerData` are those of `𝓕`. -/
+/-- The local conditions of {lean}`𝓕.toSelmerData` are those of {lean}`𝓕`. -/
 @[simp]
 theorem toSelmerData_localCondition (i : ι) :
     𝓕.toSelmerData.localCondition i = (𝓕.localCondition i).toIntSubmodule :=
   (rfl)
 
-/-- **The Selmer module of the Selmer data of `𝓕` is the Selmer group of `𝓕`.** -/
+/-- *The Selmer module of the Selmer data of {lean}`𝓕` is the Selmer group of {lean}`𝓕`.* -/
 @[simp]
 theorem selmerModule_toSelmerData :
     𝓕.toSelmerData.selmerModule = 𝓕.selmerGroup.toIntSubmodule := by

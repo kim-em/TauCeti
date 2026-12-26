@@ -11,18 +11,22 @@ public import Mathlib.Topology.Algebra.Algebra
 public import TauCeti.RepresentationTheory.Continuous.Restriction
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Functoriality
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Trivial `ZMod p` coefficients for continuous cohomology
+# Trivial {forward_lean}`ZMod p` coefficients for continuous cohomology
 
-This file provides the trivial representation `trivialFp p G` of a group `G` on `ZMod p`.
-When `p` is prime this gives the coefficient object for cohomology of pro-`p` groups over
-the field `𝔽_p`. Mathlib's continuous-cohomology resolution requires coefficients in the universe
-of `G`, so its carrier is the corresponding universe lift of `ZMod p`. The abbreviation
-`cohomFp p G n` is continuous cohomology with these coefficients.
+This file provides the trivial representation {forward}`TauCeti.trivialFp` of $`p` and $`G`,
+of a group $`G` on {forward_lean}`ZMod p`. When $`p` is prime this gives the coefficient object
+for cohomology of pro-$`p` groups over the field $`\mathbb{F}_p`. Mathlib's continuous-cohomology
+resolution requires coefficients in the universe of $`G`, so its carrier is the corresponding
+universe lift of {forward_lean}`ZMod p`. The abbreviation {forward}`TauCeti.cohomFp` of $`p`,
+$`G` and $`n` is continuous cohomology with these coefficients.
 
 The coefficient object is deliberately available for an arbitrary monoid. The
-pro-`p` hypothesis belongs to the theorems which compute this cohomology, not to its definition.
+pro-$`p` hypothesis belongs to the theorems which compute this cohomology, not to its definition.
 The restriction map is named because later rank and cup-product arguments must change groups
 without repeatedly transporting across the definitional equality of trivial representations.
 Restriction of coefficient objects only requires a monoid homomorphism; continuity is needed
@@ -30,29 +34,32 @@ for the induced cohomology maps.
 
 ## Main definitions
 
-* `TauCeti.trivialFp`: trivial `ZMod p` coefficients in the universe of the group.
-* `TauCeti.cohomFp`: continuous cohomology with trivial `ZMod p` coefficients.
-* `TauCeti.trivialFpResMap`: restriction on `cohomFp`.
-* `TauCeti.cohomFpMap`: the map induced by a continuous group homomorphism.
-* `TauCeti.cohomFpLinearEquiv`: invariance under topological group isomorphism.
+* {forward}`TauCeti.trivialFp`: trivial {forward_lean}`ZMod p` coefficients in the universe of the
+  group.
+* {forward}`TauCeti.cohomFp`: continuous cohomology with trivial {forward_lean}`ZMod p`
+  coefficients.
+* {forward}`TauCeti.trivialFpResMap`: restriction on {forward (full := TauCeti.cohomFp)}`cohomFp`.
+* {forward}`TauCeti.cohomFpMap`: the map induced by a continuous group homomorphism.
+* {forward}`TauCeti.cohomFpLinearEquiv`: invariance under topological group isomorphism.
 
 ## Main results
 
-* `TauCeti.trivialFp_ρ_apply_apply`, `TauCeti.smul_trivialFp_V`: the action is trivial.
-* `TauCeti.continuousSMul_trivialFp`: the derived action on the carrier is continuous.
-* `TauCeti.natCard_trivialFp_V`: the `Nat.card` of the carrier is `p`.
-* `TauCeti.nontrivial_cohomFp_zero`: `H⁰(G, ZMod p)` is nontrivial.
-* `TauCeti.res_trivialFp_hom`: restriction preserves trivial coefficients on the nose;
-  `TauCeti.trivialFpEquiv_eqToHom_res_trivialFp_hom`: the transport along this equality
+* {forward}`TauCeti.trivialFp_ρ_apply_apply`, {forward}`TauCeti.smul_trivialFp_V`: the action is
+  trivial.
+* {forward}`TauCeti.continuousSMul_trivialFp`: the derived action on the carrier is continuous.
+* {forward}`TauCeti.natCard_trivialFp_V`: the {name}`Nat.card` of the carrier is $`p`.
+* {forward}`TauCeti.nontrivial_cohomFp_zero`: $`H^0(G, \operatorname{ZMod}(p))` is nontrivial.
+* {forward}`TauCeti.res_trivialFp_hom`: restriction preserves trivial coefficients on the nose;
+  {forward}`TauCeti.trivialFpEquiv_eqToHom_res_trivialFp_hom`: the transport along this equality
   is the identity on the underlying values.
-* `TauCeti.trivialFpQuotientToInvariantsIso`: the quotient representation on the invariants of
-  trivial coefficients is canonically the trivial coefficient object of the quotient group.
+* {forward}`TauCeti.trivialFpQuotientToInvariantsIso`: the quotient representation on the invariants
+  of trivial coefficients is canonically the trivial coefficient object of the quotient group.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, I §4.
-* `TauCeti.RepresentationTheory.Homological.ContCohomology.TrivialF2`, whose coefficient API
-  provides the formal template for this module.
+* J.-P. Serre, _Galois Cohomology_, I §4.
+* {module -checked}`TauCeti.RepresentationTheory.Homological.ContCohomology.TrivialF2`, whose
+  coefficient API provides the formal template for this module.
 -/
 
 public section
@@ -67,23 +74,25 @@ section Monoid
 
 variable (p : ℕ) (G : Type u) [Monoid G]
 
-/-- Trivial `ZMod p` coefficients as an object of `TopRep (ZMod p) G` in the universe of `G`.
+/-- Trivial {lean}`ZMod p` coefficients as an object of {lean}`TopRep (ZMod p) G` in the universe of
+{lean}`G`.
 
 The universe lift is forced by Mathlib's continuous-cohomology resolution. -/
 noncomputable def trivialFp : TopRep (ZMod p) G :=
   TopRep.of (ContRepresentation.trivial (ZMod p) G (ULift.{u} (ZMod p)))
 
-/-- The carrier of `trivialFp p G` is the universe lift of `ZMod p`. -/
+/-- The carrier of {lean}`trivialFp p G` is the universe lift of {lean}`ZMod p`. -/
 @[simp]
 theorem trivialFp_V : (trivialFp p G).V = ULift.{u} (ZMod p) := (rfl)
 
-/-- The `ZMod p`-linear equivalence from the lifted carrier of `trivialFp p G` to `ZMod p`. -/
+/-- The {lean}`ZMod p`-linear equivalence from the lifted carrier of {lean}`trivialFp p G` to
+{lean}`ZMod p`. -/
 noncomputable def trivialFpEquiv : (trivialFp p G).V ≃ₗ[ZMod p] ZMod p :=
   -- The carrier is definitionally `ULift.{u} (ZMod p)`; elaborate `ULift.moduleEquiv` against
   -- that unfolded carrier because `trivialFp_V` is an equality of types.
   ULift.moduleEquiv
 
-/-- `trivialFpEquiv` sends a lifted element to its underlying value. -/
+/-- {name}`trivialFpEquiv` sends a lifted element to its underlying value. -/
 @[simp]
 theorem trivialFpEquiv_apply (x : ULift.{u} (ZMod p)) :
     trivialFpEquiv p G (cast (trivialFp_V p G).symm x) = x.down :=
@@ -91,46 +100,49 @@ theorem trivialFpEquiv_apply (x : ULift.{u} (ZMod p)) :
   -- application rule.
   (rfl)
 
-/-- The inverse of `trivialFpEquiv` lifts a value. -/
+/-- The inverse of {name}`trivialFpEquiv` lifts a value. -/
 @[simp]
 theorem trivialFpEquiv_symm_apply (x : ZMod p) :
     (trivialFpEquiv p G).symm x = cast (trivialFp_V p G).symm (ULift.up x) :=
   -- The inverse likewise reduces definitionally after unfolding the equivalence and cast.
   (rfl)
 
-/-- The lifted carrier of `trivialFp p G` has the discrete topology. -/
+/-- The lifted carrier of {lean}`trivialFp p G` has the discrete topology. -/
 instance : DiscreteTopology (trivialFp p G).V :=
   inferInstanceAs (DiscreteTopology (ULift.{u} (ZMod p)))
 
-/-- The lifted carrier of `trivialFp p G` is finite, for `p ≠ 0`. -/
+/-- The lifted carrier of {lean}`trivialFp p G` is finite, for $`p \ne 0`. -/
 instance [NeZero p] : Finite (trivialFp p G).V :=
   inferInstanceAs (Finite (ULift.{u} (ZMod p)))
 
-/-- The `Nat.card` of the carrier of `trivialFp p G` is `p`. For `p ≠ 0` this says that the carrier
-has `p` elements; for `p = 0` the carrier is infinite, and `Nat.card` is `0` by convention. -/
+/-- The {name}`Nat.card` of the carrier of {lean}`trivialFp p G` is {lean}`p`. For $`p \ne 0` this
+says that the carrier has {lean}`p` elements; for $`p = 0` the carrier is infinite, and
+{name}`Nat.card` is $`0` by convention. -/
 theorem natCard_trivialFp_V : Nat.card (trivialFp p G).V = p :=
   (Nat.card_congr (trivialFpEquiv p G).toEquiv).trans (Nat.card_zmod p)
 
-/-- Every monoid element acts trivially on `trivialFp p G`. -/
+/-- Every monoid element acts trivially on {lean}`trivialFp p G`. -/
 @[simp]
 theorem trivialFp_ρ_apply_apply (g : G) (x : (trivialFp p G).V) :
     (trivialFp p G).ρ g x = x :=
   ContRepresentation.trivial_apply g x
 
 attribute [local instance] TopRep.distribMulAction in
-/-- The derived action of `G` on the carrier of `trivialFp p G` is trivial. Not a simp lemma:
-`simp` already proves it from `TopRep.distribMulAction_smul` and `trivialFp_ρ_apply_apply`. -/
+/-- The derived action of {lean}`G` on the carrier of {lean}`trivialFp p G` is trivial. Not a simp
+lemma: {tactic}`simp` already proves it from {name}`TopRep.distribMulAction_smul` and
+{name}`trivialFp_ρ_apply_apply`. -/
 theorem smul_trivialFp_V (g : G) (x : (trivialFp p G).V) : g • x = x :=
   (TopRep.distribMulAction_smul _ g x).trans (trivialFp_ρ_apply_apply p G g x)
 
 variable [TopologicalSpace G]
 
-/-- The trivial `ZMod p` coefficient object is smooth discrete. -/
+/-- The trivial {lean}`ZMod p` coefficient object is smooth discrete. -/
 theorem isSmoothDiscrete_trivialFp : IsSmoothDiscrete (ZMod p) (trivialFp p G) :=
   isSmoothDiscrete_trivial (ZMod p) (ULift.{u} (ZMod p))
 
 attribute [local instance] TopRep.distribMulAction in
-/-- The derived action on `trivialFp p G` is continuous for any topology on the monoid `G`. -/
+/-- The derived action on {lean}`trivialFp p G` is continuous for any topology on the monoid
+{lean}`G`. -/
 theorem continuousSMul_trivialFp : ContinuousSMul G (trivialFp p G).V :=
   ⟨by
     simpa only [smul_trivialFp_V] using
@@ -192,8 +204,9 @@ variable [TopologicalSpace G] [IsTopologicalGroup G]
 
 variable (N : Subgroup G) [N.Normal]
 
-/-- The carrier of trivial coefficients for `G ⧸ N` is continuously linearly equivalent to the
-`N`-invariants of trivial coefficients for `G`, by preserving the underlying `ZMod p` value. -/
+/-- The carrier of trivial coefficients for $`G / N` is continuously linearly equivalent to the
+{lean}`N`-invariants of trivial coefficients for {lean}`G`, by preserving the underlying
+{lean}`ZMod p` value. -/
 noncomputable def trivialFpQuotientToInvariantsContinuousLinearEquiv :
     (trivialFp p (G ⧸ N)).V ≃L[ZMod p]
       ((trivialFp p G).ρ.restrict N.subtype).invariants where
@@ -207,8 +220,8 @@ noncomputable def trivialFpQuotientToInvariantsContinuousLinearEquiv :
   continuous_toFun := continuous_of_discreteTopology
   continuous_invFun := continuous_of_discreteTopology
 
-/-- Trivial coefficients for `G ⧸ N` are the quotient representation on the `N`-invariants of
-trivial coefficients for `G`. This is the coefficient adapter used by inflation. -/
+/-- Trivial coefficients for $`G / N` are the quotient representation on the {lean}`N`-invariants of
+trivial coefficients for {lean}`G`. This is the coefficient adapter used by inflation. -/
 noncomputable def trivialFpQuotientToInvariantsIso :
     trivialFp p (G ⧸ N) ≅ TopRep.quotientToInvariants (trivialFp p G) N := by
   let e := trivialFpQuotientToInvariantsContinuousLinearEquiv p G N
@@ -237,7 +250,7 @@ noncomputable def trivialFpQuotientToInvariantsIso :
         exact congrArg Subtype.val (ρe.apply_symm_apply x) }
 
 omit [TopologicalSpace G] [IsTopologicalGroup G] in
-/-- The coefficient adapter preserves the underlying `ZMod p` value. -/
+/-- The coefficient adapter preserves the underlying {lean}`ZMod p` value. -/
 @[simp]
 theorem trivialFpEquiv_trivialFpQuotientToInvariantsIso_hom_apply
     (x : (trivialFp p (G ⧸ N)).V) :
@@ -248,11 +261,11 @@ theorem trivialFpEquiv_trivialFpQuotientToInvariantsIso_hom_apply
     ((trivialFpQuotientToInvariantsContinuousLinearEquiv p G N x).val) = _
   simp [trivialFpQuotientToInvariantsContinuousLinearEquiv]
 
-/-- Continuous cohomology with trivial `ZMod p` coefficients. -/
+/-- Continuous cohomology with trivial {lean}`ZMod p` coefficients. -/
 noncomputable abbrev cohomFp (n : ℕ) := continuousCohomology n (trivialFp p G)
 
-/-- `H⁰(G, ZMod p)` is nontrivial: it is the invariants of the trivial representation, that is
-the whole of `ZMod p`. -/
+/-- $`H^0(G, \operatorname{ZMod}(p))` is nontrivial: it is the invariants of the trivial
+representation, that is the whole of {lean}`ZMod p`. -/
 theorem nontrivial_cohomFp_zero [Nontrivial (ZMod p)] : Nontrivial (cohomFp p G 0) := by
   refine (zeroIso (trivialFp p G)).toContinuousLinearEquiv.toEquiv.nontrivial_congr.2
     (Submodule.nontrivial_iff_ne_bot.2 fun h ↦ ?_)
@@ -262,13 +275,13 @@ theorem nontrivial_cohomFp_zero [Nontrivial (ZMod p)] : Nontrivial (cohomFp p G 
   rw [h, Submodule.mem_bot] at hmem
   exact one_ne_zero ((trivialFpEquiv p G).symm.injective (hmem.trans (map_zero _).symm))
 
-/-- Restriction on cohomology with trivial `ZMod p` coefficients. -/
+/-- Restriction on cohomology with trivial {lean}`ZMod p` coefficients. -/
 noncomputable def trivialFpResMap (S : Subgroup G) (n : ℕ) :
     cohomFp p G n ⟶ cohomFp p S n :=
   ContinuousCohomology.res S (trivialFp p G) n ≫
     eqToHom (congrArg (continuousCohomology n) (res_trivialFp_hom p S.subtype))
 
-/-- The defining equation of restriction with trivial `ZMod p` coefficients. -/
+/-- The defining equation of restriction with trivial {lean}`ZMod p` coefficients. -/
 theorem trivialFpResMap_def (S : Subgroup G) (n : ℕ) :
     trivialFpResMap p G S n = ContinuousCohomology.res S (trivialFp p G) n ≫
       eqToHom (congrArg (continuousCohomology n) (res_trivialFp_hom p S.subtype)) :=
@@ -284,7 +297,7 @@ variable (p : ℕ) {G H K : Type u} [Group G] [TopologicalSpace G] [IsTopologica
   [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
   [Group K] [TopologicalSpace K] [IsTopologicalGroup K]
 
-/-- The contravariant map on cohomology with trivial `ZMod p` coefficients. -/
+/-- The contravariant map on cohomology with trivial {lean}`ZMod p` coefficients. -/
 noncomputable def cohomFpMap (φ : H →ₜ* G) (n : ℕ) :
     cohomFp p G n ⟶ cohomFp p H n :=
   ContinuousCohomology.resMap φ (eqToHom (res_trivialFp_hom p φ.toMonoidHom)) n

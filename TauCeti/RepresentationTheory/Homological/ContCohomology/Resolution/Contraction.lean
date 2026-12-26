@@ -9,20 +9,22 @@ public import Mathlib.Algebra.Homology.Homotopy
 public import Mathlib.Algebra.Homology.Single
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.Basic
 
+set_option doc.verso true
+
 /-!
 # A contraction of the coinduced resolution
 
 After forgetting the action and topology, Mathlib's shifted coinduced resolution
-`C(G, X) → C(G, C(G, X)) → ⋯` is homotopy equivalent to `X` concentrated in degree zero.
-The inclusion sends a coefficient to the constant function, the projection evaluates at `1`,
-and evaluation at `1` in each positive degree gives the contracting homotopy.
+$`C(G, X) \to C(G, C(G, X)) \to \cdots` is homotopy equivalent to $`X` concentrated in degree zero.
+The inclusion sends a coefficient to the constant function, the projection evaluates at $`1`,
+and evaluation at $`1` in each positive degree gives the contracting homotopy.
 
 This is the splitting needed when tensoring resolutions: homotopy equivalences can be tensored
 without any flatness assumption. The contraction is on the underlying modules; evaluation at
-`1` is not equivariant and does not contract the complex of invariant cochains.
+$`1` is not equivariant and does not contract the complex of invariant cochains.
 
-The construction follows the recursion of `TopRep.d` and the evaluation identity recorded in
-`TopRep.d_sum_apply_add_sum_d_apply`.
+The construction follows the recursion of {name}`TopRep.d` and the evaluation identity recorded in
+{name}`TopRep.d_sum_apply_add_sum_d_apply`.
 
 ## References
 
@@ -87,8 +89,9 @@ noncomputable def resolutionModuleProj :
       ModuleCat.ofHom (ContinuousMap.evalCLM R (1 : G)).toLinearMap :=
   CochainComplex.toSingle₀Equiv_symm_apply_f_zero _
 
-/-- The projection vanishes in every positive degree. Not `@[simp]`: the general
-`HomologicalComplex.Hom.to_single_f_eq_zero` proves it. -/
+/-- The projection vanishes in every positive degree. Not {attr}`@[simp]`: the general
+{name (scope := "TauCeti.Algebra.Homology.Single.Basic")}`HomologicalComplex.Hom.to_single_f_eq_zero`
+proves it. -/
 theorem resolutionModuleProj_f_succ (n : ℕ) :
     (resolutionModuleProj X).f (n + 1) = 0 :=
   CochainComplex.toSingle₀Equiv_symm_apply_f_succ _ n
@@ -159,7 +162,7 @@ noncomputable def resolutionModuleHomotopy :
         simp only [sub_f_apply, id_f] at h
         simpa only [add_comm] using sub_eq_iff_eq_add.mp h }
 
-/-- The contracting homotopy in every positive degree evaluates the outermost variable at `1`. -/
+/-- The contracting homotopy in every positive degree evaluates the outermost variable at $`1`. -/
 @[simp] theorem resolutionModuleHomotopy_hom_succ (n : ℕ) :
     (resolutionModuleHomotopy X).hom (n + 1) n =
       ModuleCat.ofHom (ContinuousMap.evalCLM R (1 : G)).toLinearMap := by

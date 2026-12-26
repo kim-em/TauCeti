@@ -10,77 +10,87 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cohomology
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ContinuousCohomologyIso
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.HomologySequence
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical Shapiro map in every degree
 
-For a compact group `G`, a subgroup `U` and a discrete `U`-module `A`, the coinduced module
-`Coind_U^G A` of `TauCeti.DiscreteCoind` comes with the compatible pair consisting of the inclusion
-`U ↪ G` and the counit `Coind_U^G A → A`, evaluation at `1`. Mathlib's functoriality of continuous
+For a compact group $`G`, a subgroup $`U` and a discrete $`U`-module $`A`, the coinduced module
+$`\operatorname{Coind}_U^G A` of {name}`TauCeti.DiscreteCoind` comes with the compatible pair
+consisting of the inclusion $`U \hookrightarrow G` and the counit
+$`\operatorname{Coind}_U^G A \to A`, evaluation at $`1`. Mathlib's functoriality of continuous
 cohomology in compatible pairs turns it into a cochain map
-`TauCeti.ContinuousCohomology.shapiroCochainMap` of homogeneous cochain complexes, and so into a
-map in every degree,
+{forward}`TauCeti.ContinuousCohomology.shapiroCochainMap` of homogeneous cochain complexes, and so
+into a map in every degree,
 
-```text
+```
 Hⁿ(G, Coind_U^G A) ⟶ Hⁿ(U, A),
 ```
 
-the **canonical Shapiro map** `TauCeti.ContinuousCohomology.shapiroMap`. It is restriction to `U`
-followed by the coefficient map of the counit, and Shapiro's lemma is the statement that it is
+the *canonical Shapiro map* {forward}`TauCeti.ContinuousCohomology.shapiroMap`. It is restriction to
+$`U` followed by the coefficient map of the counit, and Shapiro's lemma is the statement that it is
 bijective. This file defines the map on the canonical carrier and proves three things about it:
 
-* in degrees `0`, `1` and `2` it is carried by the comparison isomorphisms of the explicit
-  low-degree model to the explicit Shapiro maps `TauCeti.ContCohomology.explicitShapiro0`,
-  `explicitShapiroMap1` and `explicitShapiroMap2`, so it is bijective there for a closed subgroup
-  of a profinite group;
-* it is natural in the coefficient module: for a `U`-equivariant homomorphism `A → B` of discrete
-  `U`-modules, the coefficient maps of the homomorphism and of its coinduction to `G` commute with
-  the Shapiro maps of `A` and `B`;
+* in degrees $`0`, $`1` and $`2` it is carried by the comparison isomorphisms of the explicit
+  low-degree model to the explicit Shapiro maps {name}`TauCeti.ContCohomology.explicitShapiro0`,
+  {forward_lean (ns := TauCeti.ContCohomology.DiscreteShortExact)}`explicitShapiroMap1` and
+  {forward_lean (ns := TauCeti.ContCohomology.DiscreteShortExact)}`explicitShapiroMap2`, so it is
+  bijective there for a closed subgroup of a profinite group;
+* it is natural in the coefficient module: for a $`U`-equivariant homomorphism $`A \to B` of
+  discrete $`U`-modules, the coefficient maps of the homomorphism and of its coinduction to $`G`
+  commute with the Shapiro maps of $`A` and $`B`;
 * it commutes with the connecting maps of the long exact sequence: for a short exact sequence of
-  discrete `U`-modules and its coinduction to `G`, the square of Shapiro maps and connecting maps
+  discrete $`U`-modules and its coinduction to $`G`, the square of Shapiro maps and connecting maps
   commutes in every degree.
 
 Shapiro's lemma in every degree follows from the low-degree bijectivity and the commuting square
-with the connecting maps by induction on the degree, given
-the acyclicity of `Coind_1^G A` in every positive degree: for `n ≥ 1` the connecting maps
-`Hⁿ(-, Q) → Hⁿ⁺¹(-, A)` of `0 → A → Coind_1^U A → Q → 0` and of its coinduction to `G` are then
-bijective (in degree `0` they are only surjective, since `H⁰` of the middle term need not vanish),
-transitivity of coinduction identifies `Coind_U^G (Coind_1^U A)` with `Coind_1^G A`, and the
-commuting square carries bijectivity of the Shapiro map in degree `n ≥ 1` to bijectivity in degree
-`n + 1`. The degrees `0` and `1` proved here directly are the base cases of this induction, which is
-carried out in `TauCeti.RepresentationTheory.Homological.ContCohomology.Shapiro.AllDegrees`.
+with the connecting maps by induction on the degree, given the acyclicity of
+$`\operatorname{Coind}_1^G A` in every positive degree: for $`n \ge 1` the connecting maps
+$`H^n(-, Q) \to H^{n+1}(-, A)` of $`0 \to A \to \operatorname{Coind}_1^U A \to Q \to 0` and of its
+coinduction to $`G` are then bijective (in degree $`0` they are only surjective, since $`H^0` of the
+middle term need not vanish), transitivity of coinduction identifies
+$`\operatorname{Coind}_U^G (\operatorname{Coind}_1^U A)` with $`\operatorname{Coind}_1^G A`, and the
+commuting square carries bijectivity of the Shapiro map in degree $`n \ge 1` to bijectivity in
+degree $`n + 1`. The degrees $`0` and $`1` proved here directly are the base cases of this
+induction, which is carried out in
+{module -checked}`TauCeti.RepresentationTheory.Homological.ContCohomology.Shapiro.AllDegrees`.
 
 ## Main definitions
 
-* `TauCeti.ContinuousCohomology.shapiroCochainMap`: the cochain map
-  `σ ↦ ev₁ ∘ σ ∘ ι` from the homogeneous cochains of `G` with coefficients `Coind_U^G A` to those
-  of `U` with coefficients `A`.
-* `TauCeti.ContinuousCohomology.shapiroMap`: the canonical Shapiro map
-  `Hⁿ(G, Coind_U^G A) ⟶ Hⁿ(U, A)` in `TopModuleCat ℤ`, the map `shapiroCochainMap` induces on
+* {forward}`TauCeti.ContinuousCohomology.shapiroCochainMap`: the cochain map
+  $`\sigma \mapsto ev_1 \circ \sigma \circ \iota` from the homogeneous cochains of $`G` with
+  coefficients $`\operatorname{Coind}_U^G A` to those of $`U` with coefficients $`A`.
+* {forward}`TauCeti.ContinuousCohomology.shapiroMap`: the canonical Shapiro map
+  $`H^n(G, \operatorname{Coind}_U^G A) \to H^n(U, A)` in {lean}`TopModuleCat ℤ`, the map
+  {forward (full := TauCeti.ContinuousCohomology.shapiroCochainMap)}`shapiroCochainMap` induces on
   homology.
 
 ## Main results
 
-* `TauCeti.ContinuousCohomology.shapiroMap_eq_res_comp_coeffMap`: the Shapiro map is restriction
-  followed by the coefficient map of the counit.
-* `TauCeti.ContinuousCohomology.shapiroMap_naturality`: the Shapiro map is natural in the
+* {forward}`TauCeti.ContinuousCohomology.shapiroMap_eq_res_comp_coeffMap`: the Shapiro map is
+  restriction followed by the coefficient map of the counit.
+* {forward}`TauCeti.ContinuousCohomology.shapiroMap_naturality`: the Shapiro map is natural in the
   coefficient module.
-* `TauCeti.ContinuousCohomology.explicitH0Iso_shapiroMap`,
-  `TauCeti.ContinuousCohomology.explicitH1AddEquivContinuousCohomology_shapiroMap`,
-  `TauCeti.ContinuousCohomology.explicitH2AddEquivContinuousCohomology_shapiroMap`: agreement with
-  the explicit Shapiro maps in degrees `0`, `1` and `2` under the comparison isomorphisms.
-* `TauCeti.ContinuousCohomology.bijective_shapiroMap_zero`,
-  `TauCeti.ContinuousCohomology.bijective_shapiroMap_one`,
-  `TauCeti.ContinuousCohomology.bijective_shapiroMap_two`: Shapiro's lemma on the canonical carrier
-  in degrees `0`, `1` and `2`, for a closed subgroup of a profinite group.
-* `TauCeti.ContCohomology.DiscreteShortExact.delta_shapiroMap`: the Shapiro maps commute with
-  the connecting maps.
+* {forward}`TauCeti.ContinuousCohomology.explicitH0Iso_shapiroMap`,
+  {forward}`TauCeti.ContinuousCohomology.explicitH1AddEquivContinuousCohomology_shapiroMap`,
+  {forward}`TauCeti.ContinuousCohomology.explicitH2AddEquivContinuousCohomology_shapiroMap`:
+  agreement with the explicit Shapiro maps in degrees $`0`, $`1` and $`2` under the comparison
+  isomorphisms.
+* {forward}`TauCeti.ContinuousCohomology.bijective_shapiroMap_zero`,
+  {forward}`TauCeti.ContinuousCohomology.bijective_shapiroMap_one`,
+  {forward}`TauCeti.ContinuousCohomology.bijective_shapiroMap_two`: Shapiro's lemma on the canonical
+  carrier in degrees $`0`, $`1` and $`2`, for a closed subgroup of a profinite group.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.delta_shapiroMap`: the Shapiro maps commute
+  with the connecting maps.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Springer (2008),
-  (1.6.4), with the footnote on p. 61 recording that NSW write `Ind` for the coinduced module.
-* L. Ribes, P. Zalesskii, *Profinite Groups*, Thm. 6.10.5.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Springer (2008),
+  (1.6.4), with the footnote on p. 61 recording that NSW write $`\operatorname{Ind}` for the
+  coinduced module.
+* L. Ribes, P. Zalesskii, _Profinite Groups_, Thm. 6.10.5.
 -/
 
 public section
@@ -99,15 +109,17 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   (U : Subgroup G) (A : Type u) [AddCommGroup A] [TopologicalSpace A] [DiscreteTopology A]
   [DistribMulAction U A]
 
-/-- **The Shapiro cochain map**: the map of homogeneous cochain complexes induced by the
-compatible pair of the inclusion `ι : U ↪ G` and the counit `ev₁ : Coind_U^G A → A`, evaluation at
-`1`, sending a homogeneous cochain `σ` of `G` with coefficients `Coind_U^G A` to the homogeneous
-cochain `ev₁ ∘ σ ∘ ι` of `U` with coefficients `A`. Its map on homology is the canonical Shapiro
-map (`homologyMap_shapiroCochainMap`). For a closed subgroup of a profinite group it is a
-quasi-isomorphism (`TauCeti.ContinuousCohomology.quasiIso_shapiroCochainMap`), but in general
-not an isomorphism of complexes: a degree-`0` homogeneous cochain is determined by its value at
-`1`, so for the discrete group `G` of order `2`, `U = ⊥` and `A = ZMod 2` the degree-`0` terms
-have orders `4` and `2`. -/
+/-- *The Shapiro cochain map*: the map of homogeneous cochain complexes induced by the compatible
+pair of the inclusion $`\iota : U \hookrightarrow G` and the counit
+$`ev_1 : \operatorname{Coind}_U^G A \to A`, evaluation at $`1`, sending a homogeneous cochain
+$`\sigma` of {lean}`G` with coefficients $`\operatorname{Coind}_U^G A` to the homogeneous cochain
+$`ev_1 \circ \sigma \circ \iota` of {lean}`U` with coefficients {lean}`A`. Its map on homology is
+the canonical Shapiro map ({forward}`homologyMap_shapiroCochainMap`). For a closed subgroup of a
+profinite group it is a quasi-isomorphism
+({name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Shapiro.AllDegrees")}`TauCeti.ContinuousCohomology.quasiIso_shapiroCochainMap`),
+but in general not an isomorphism of complexes: a degree-$`0` homogeneous cochain is determined by
+its value at $`1`, so for the discrete group {lean}`G` of order $`2`, $`U = \bot` and
+{forward_lean}`A = ZMod 2` the degree-$`0` terms have orders $`4` and $`2`. -/
 noncomputable def shapiroCochainMap :
     TopRep.homogeneousCochains (ofDiscreteModule ℤ G (DiscreteCoind G U A)) ⟶
       TopRep.homogeneousCochains (ofDiscreteModule ℤ U A) :=
@@ -124,13 +136,13 @@ theorem shapiroCochainMap_def :
         (DiscreteCoind.eval G U A).toIntLinearMap fun u f => eval_subgroupSubtype_smul G U A u f) :=
   (rfl)
 
-/-- **The canonical Shapiro map** `Hⁿ(G, Coind_U^G A) ⟶ Hⁿ(U, A)` in every degree: the map on
-continuous cohomology induced by the compatible pair of the inclusion `U ↪ G` and the counit
-`Coind_U^G A → A`, evaluation at `1`, that is, the map `shapiroCochainMap` induces on homology.
-It is defined for any topological group `G` and any subgroup `U`; Shapiro's lemma is the
-statement that it is bijective, proved here in degree `0` in this generality
-(`bijective_shapiroMap_zero`) and in degrees at most `2` for a closed subgroup of a profinite
-group (`bijective_shapiroMap_of_le_two`). -/
+/-- *The canonical Shapiro map* $`H^n(G, \operatorname{Coind}_U^G A) \to H^n(U, A)` in every degree:
+the map on continuous cohomology induced by the compatible pair of the inclusion
+$`U \hookrightarrow G` and the counit $`\operatorname{Coind}_U^G A \to A`, evaluation at $`1`, that
+is, the map {name}`shapiroCochainMap` induces on homology. It is defined for any topological group
+{lean}`G` and any subgroup {lean}`U`; Shapiro's lemma is the statement that it is bijective, proved
+here in degree $`0` in this generality ({forward}`bijective_shapiroMap_zero`) and in degrees at most
+$`2` for a closed subgroup of a profinite group ({forward}`bijective_shapiroMap_of_le_two`). -/
 noncomputable def shapiroMap (n : ℕ) :
     continuousCohomology n (ofDiscreteModule ℤ G (DiscreteCoind G U A)) ⟶
       continuousCohomology n (ofDiscreteModule ℤ U A) :=
@@ -148,10 +160,10 @@ theorem shapiroMap_def (n : ℕ) :
         (DiscreteCoind.eval G U A).toIntLinearMap fun u f => eval_subgroupSubtype_smul G U A u f)
           n := (rfl)
 
-/-- **The Shapiro map is restriction followed by the counit**: restrict from `G` to `U`, then apply
-the coefficient map induced by evaluation at `1`. The two sides compose because the restriction of
-the canonical object of a discrete `G`-module to `U` is the canonical object of the same module
-over `U` (`TauCeti.res_ofDiscreteModule`). -/
+/-- *The Shapiro map is restriction followed by the counit*: restrict from {lean}`G` to {lean}`U`,
+then apply the coefficient map induced by evaluation at $`1`. The two sides compose because the
+restriction of the canonical object of a discrete {lean}`G`-module to {lean}`U` is the canonical
+object of the same module over {lean}`U` ({name}`TauCeti.res_ofDiscreteModule`). -/
 theorem shapiroMap_eq_res_comp_coeffMap (n : ℕ) :
     shapiroMap U A n =
       res U (ofDiscreteModule ℤ G (DiscreteCoind G U A)) n ≫
@@ -178,11 +190,12 @@ theorem shapiroMap_eq_res_comp_coeffMap (n : ℕ) :
     (ofDiscreteModuleMap_hom_apply (G := U) (DiscreteCoind.eval G U A).toIntLinearMap
       (fun u f => DiscreteCoind.eval_smul u f) f)
 
-/-- **The Shapiro map is natural in the coefficient module**: for a `U`-equivariant homomorphism
-`f : A → B` of discrete `U`-modules, the coefficient map of its coinduction
-`Coind_U^G A → Coind_U^G B` followed by the Shapiro map of `B` is the Shapiro map of `A` followed by
-the coefficient map of `f`. The coinduced homomorphism is the one
-`TauCeti.ContCohomology.DiscreteShortExact.coind` applies to the maps of a short exact sequence. -/
+/-- *The Shapiro map is natural in the coefficient module*: for a {lean}`U`-equivariant homomorphism
+$`f : A \to B` of discrete {lean}`U`-modules, the coefficient map of its coinduction
+$`\operatorname{Coind}_U^G A \to \operatorname{Coind}_U^G B` followed by the Shapiro map of
+{lean}`B` is the Shapiro map of {lean}`A` followed by the coefficient map of {lean}`f`. The
+coinduced homomorphism is the one {name}`TauCeti.ContCohomology.DiscreteShortExact.coind` applies to
+the maps of a short exact sequence. -/
 @[reassoc]
 theorem shapiroMap_naturality {B : Type u} [AddCommGroup B] [TopologicalSpace B]
     [DiscreteTopology B] [DistribMulAction U B] (f : A →+ B)
@@ -225,8 +238,9 @@ theorem shapiroMap_naturality {B : Type u} [AddCommGroup B] [TopologicalSpace B]
 
 /-! ### Degree zero -/
 
-/-- In degree zero the canonical Shapiro map is the explicit one, `H⁰(G, Coind_U^G A) ≃+ H⁰(U, A)`
-by evaluation at `1`, under the comparisons with the canonical carrier. -/
+/-- In degree zero the canonical Shapiro map is the explicit one,
+$`H^0(G, \operatorname{Coind}_U^G A) \simeq_{+} H^0(U, A)` by evaluation at $`1`, under the
+comparisons with the canonical carrier. -/
 @[simp]
 theorem explicitH0Iso_shapiroMap (x : H0 G (DiscreteCoind G U A)) :
     shapiroMap U A 0 ((explicitH0IsoContinuousCohomology G (DiscreteCoind G U A)).hom x) =
@@ -235,8 +249,10 @@ theorem explicitH0Iso_shapiroMap (x : H0 G (DiscreteCoind G U A)) :
   exact congrArg _ (Subtype.ext (((coe_explicitMap0 _ _ _ _ _ x).trans
     (DiscreteCoind.eval_apply _)).trans (explicitShapiro0_apply x).symm))
 
-/-- **Shapiro's lemma in degree zero on the canonical carrier**: the canonical Shapiro map
-`H⁰(G, Coind_U^G A) ⟶ H⁰(U, A)` is bijective. No closedness of `U` is needed in this degree. -/
+/-- *Shapiro's lemma in degree zero on the canonical carrier*: the canonical Shapiro map
+$`H^0(G, \operatorname{Coind}_U^G A) \to H^0(U, A)` is bijective. No closedness of {lean}`U` is
+needed in this degree.
+-/
 theorem bijective_shapiroMap_zero : Function.Bijective (shapiroMap U A 0) := by
   -- Precomposing with the source comparison gives the explicit map followed by the target
   -- comparison, a composite of bijections.
@@ -251,7 +267,8 @@ theorem bijective_shapiroMap_zero : Function.Bijective (shapiroMap U A 0) := by
 variable [CompactSpace G] [ContinuousSMul U A]
 
 /-- In degree one the canonical Shapiro map is the explicit forward Shapiro map
-`TauCeti.ContCohomology.explicitShapiroMap1` under the comparisons with the canonical carrier. -/
+{name}`TauCeti.ContCohomology.explicitShapiroMap1` under the comparisons with the canonical carrier.
+-/
 @[simp]
 theorem explicitH1AddEquivContinuousCohomology_shapiroMap
     (x : H1 G (DiscreteCoind G U A)) :
@@ -263,7 +280,8 @@ theorem explicitH1AddEquivContinuousCohomology_shapiroMap
     (eval_subgroupSubtype_smul G U A) x
 
 /-- In degree two the canonical Shapiro map is the explicit forward Shapiro map
-`TauCeti.ContCohomology.explicitShapiroMap2` under the comparisons with the canonical carrier. -/
+{name}`TauCeti.ContCohomology.explicitShapiroMap2` under the comparisons with the canonical carrier.
+-/
 @[simp]
 theorem explicitH2AddEquivContinuousCohomology_shapiroMap [LocallyCompactSpace U]
     (x : H2 G (DiscreteCoind G U A)) :
@@ -276,8 +294,10 @@ theorem explicitH2AddEquivContinuousCohomology_shapiroMap [LocallyCompactSpace U
 
 variable [TotallyDisconnectedSpace G]
 
-/-- **Shapiro's lemma in degree one on the canonical carrier**: for a closed subgroup `U` of a
-profinite group `G`, the canonical Shapiro map `H¹(G, Coind_U^G A) ⟶ H¹(U, A)` is bijective. -/
+/-- *Shapiro's lemma in degree one on the canonical carrier*: for a closed subgroup {lean}`U` of a
+profinite group {lean}`G`, the canonical Shapiro map
+$`H^1(G, \operatorname{Coind}_U^G A) \to H^1(U, A)` is bijective.
+-/
 theorem bijective_shapiroMap_one (hU : IsClosed (U : Set G)) :
     Function.Bijective (shapiroMap U A 1) := by
   rw [← Function.Bijective.of_comp_iff _
@@ -286,8 +306,10 @@ theorem bijective_shapiroMap_one (hU : IsClosed (U : Set G)) :
   exact (explicitH1AddEquivContinuousCohomology U A).bijective.comp
     (bijective_explicitShapiroMap1 G U A hU)
 
-/-- **Shapiro's lemma in degree two on the canonical carrier**: for a closed subgroup `U` of a
-profinite group `G`, the canonical Shapiro map `H²(G, Coind_U^G A) ⟶ H²(U, A)` is bijective. -/
+/-- *Shapiro's lemma in degree two on the canonical carrier*: for a closed subgroup {lean}`U` of a
+profinite group {lean}`G`, the canonical Shapiro map
+$`H^2(G, \operatorname{Coind}_U^G A) \to H^2(U, A)` is bijective.
+-/
 theorem bijective_shapiroMap_two (hU : IsClosed (U : Set G)) :
     Function.Bijective (shapiroMap U A 2) := by
   have : CompactSpace U := isCompact_iff_compactSpace.mp hU.isCompact
@@ -297,9 +319,9 @@ theorem bijective_shapiroMap_two (hU : IsClosed (U : Set G)) :
   exact (explicitH2AddEquivContinuousCohomology U A).bijective.comp
     (bijective_explicitShapiroMap2 G U A hU)
 
-/-- **Shapiro's lemma in degrees at most two on the canonical carrier**, in one statement: for a
-closed subgroup `U` of a profinite group `G` and `n ≤ 2`, the canonical Shapiro map
-`Hⁿ(G, Coind_U^G A) ⟶ Hⁿ(U, A)` is bijective. -/
+/-- *Shapiro's lemma in degrees at most two on the canonical carrier*, in one statement: for a
+closed subgroup {lean}`U` of a profinite group {lean}`G` and $`n \le 2`, the canonical Shapiro map
+$`H^n(G, \operatorname{Coind}_U^G A) \to H^n(U, A)` is bijective. -/
 theorem bijective_shapiroMap_of_le_two (hU : IsClosed (U : Set G)) {n : ℕ} (hn : n ≤ 2) :
     Function.Bijective (shapiroMap U A n) := by
   match n, hn with
@@ -325,11 +347,12 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Com
   {C : Type u} [AddCommGroup C] [TopologicalSpace C] [DiscreteTopology C] [DistribMulAction U C]
   (S : DiscreteShortExact U A B C)
 
-/-- **The Shapiro maps commute with the connecting maps.** For a short exact sequence
-`0 → A → B → C → 0` of discrete `U`-modules and its coinduction
-`0 → Coind A → Coind B → Coind C → 0` to `G`, the square
+/-- *The Shapiro maps commute with the connecting maps.* For a short exact sequence
+$`0 \to A \to B \to C \to 0` of discrete {lean}`U`-modules and its coinduction
+$`0 \to \operatorname{Coind} A \to \operatorname{Coind} B \to \operatorname{Coind} C \to 0` to
+{lean}`G`, the square
 
-```text
+```
 Hⁿ(G, Coind_U^G C) ---δ---> Hⁿ⁺¹(G, Coind_U^G A)
        |                            |
    shapiroMap                   shapiroMap
@@ -337,12 +360,12 @@ Hⁿ(G, Coind_U^G C) ---δ---> Hⁿ⁺¹(G, Coind_U^G A)
     Hⁿ(U, C) ----------δ--------> Hⁿ⁺¹(U, A)
 ```
 
-commutes in every degree. This is the naturality of the connecting map in the compatible pair of
-the inclusion and the counit; once the middle terms are acyclic in every positive degree, it is
-the step that carries bijectivity of the Shapiro map from degree `n ≥ 1` to degree `n + 1` (both
-connecting maps are then bijective; in degree `0` they are only surjective, so the degrees `0` and
-`1` are separate base cases). The connecting map of `U` needs `U` compact, which follows from its
-closedness in the compact group `G`. -/
+commutes in every degree. This is the naturality of the connecting map in the compatible pair of the
+inclusion and the counit; once the middle terms are acyclic in every positive degree, it is the step
+that carries bijectivity of the Shapiro map from degree $`n \ge 1` to degree $`n + 1` (both
+connecting maps are then bijective; in degree $`0` they are only surjective, so the degrees $`0` and
+$`1` are separate base cases). The connecting map of {lean}`U` needs {lean}`U` compact, which
+follows from its closedness in the compact group {lean}`G`. -/
 @[reassoc]
 theorem delta_shapiroMap (hU : IsClosed (U : Set G)) (n : ℕ) :
     haveI : CompactSpace U := isCompact_iff_compactSpace.mp hU.isCompact

@@ -9,55 +9,64 @@ public import Mathlib.Algebra.Homology.ConcreteCategory
 public import Mathlib.Algebra.Homology.HomologySequenceLemmas
 public import TauCeti.Algebra.Category.ModuleCat.Topology.Homology
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ExactCochains.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The long exact sequence of continuous cohomology for topological coefficients
 
-Let `G` be a locally compact group (for instance a profinite group) and let
-`0 → X₁ → X₂ → X₃ → 0` be a topologically short exact sequence of topological representations
-(`CategoryTheory.ShortComplex.TopShortExact`): `X₁ → X₂` is a topological embedding, the sequence
-is exact at `X₂`, `X₂ → X₃` has a continuous set-theoretic section, and `G` acts jointly
-continuously on `X₂`. Then there is a long exact sequence
+Let $`G` be a locally compact group (for instance a profinite group) and let
+$`0 \to X_1 \to X_2 \to X_3 \to 0` be a topologically short exact sequence of topological
+representations ({name}`CategoryTheory.ShortComplex.TopShortExact`): $`X_1 \to X_2` is a topological
+embedding, the sequence is exact at $`X_2`, $`X_2 \to X_3` has a continuous set-theoretic section,
+and $`G` acts jointly continuously on $`X_2`. Then there is a long exact sequence
 
-```text
+```
 ⋯ → Hⁿ(G, X₁) → Hⁿ(G, X₂) → Hⁿ(G, X₃) --δ--> Hⁿ⁺¹(G, X₁) → Hⁿ⁺¹(G, X₂) → ⋯
 ```
 
-of Mathlib's canonical continuous cohomology `continuousCohomology n`, natural in the short exact
-sequence. This applies to compact coefficients, for which the section exists whenever the
-modules are profinite as additive groups
-(`AddMonoidHom.exists_continuous_section_of_surjective`), and to sequences such as
-`0 → T → V → V/T → 0` for a lattice `T` in a `ℚ_p`-vector space, where the quotient is discrete.
-For discrete coefficients it is the long exact sequence of
-`TauCeti.RepresentationTheory.Homological.ContCohomology.HomologySequence`.
+of Mathlib's canonical continuous cohomology $`\operatorname{continuousCohomology}(n)`, natural in
+the short exact sequence. This applies to compact coefficients, for which the section exists
+whenever the modules are profinite as additive groups
+({name (scope := "TauCeti.Topology.Algebra.Group.Profinite.Section")}`AddMonoidHom.exists_continuous_section_of_surjective`),
+and to sequences such as $`0 \to T \to V \to V/T \to 0` for a lattice $`T` in a
+$`\mathbb{Q}_p`-vector space, where the quotient is discrete. For discrete coefficients it is the
+long exact sequence of
+{module -checked}`TauCeti.RepresentationTheory.Homological.ContCohomology.HomologySequence`.
 
-The connecting map `δ` is the snake-lemma connecting map of the short exact sequence of
-homogeneous continuous cochains (`TopShortExact.cochains_shortExact_moduleCat`), after
-forgetting topologies; `CategoryTheory.ShortComplex.mapHomologyIso` identifies the homology of the
-forgotten complexes with the underlying modules of continuous cohomology. For non-discrete
-coefficients the cohomology modules carry non-discrete topologies, and `δ` is stated as a linear
-map, a morphism of `ModuleCat R`, between their underlying modules.
+The connecting map $`\delta` is the snake-lemma connecting map of the short exact sequence of
+homogeneous continuous cochains
+({name (full := CategoryTheory.ShortComplex.TopShortExact.cochains_shortExact_moduleCat)}`TopShortExact.cochains_shortExact_moduleCat`),
+after forgetting topologies; {name}`CategoryTheory.ShortComplex.mapHomologyIso` identifies the
+homology of the forgotten complexes with the underlying modules of continuous cohomology. For
+non-discrete coefficients the cohomology modules carry non-discrete topologies, and $`\delta` is
+stated as a linear map, a morphism of {name}`ModuleCat` over $`R`, between their underlying modules.
 
 ## Main definitions
 
-* `CategoryTheory.ShortComplex.TopShortExact.delta`: the connecting map
-  `Hⁿ(G, X₃) ⟶ Hⁿ⁺¹(G, X₁)` of underlying modules.
+* {forward}`CategoryTheory.ShortComplex.TopShortExact.delta`: the connecting map
+  $`H^n(G, X_3) \longrightarrow H^{n+1}(G, X_1)` of underlying modules.
 
 ## Main results
 
-* `CategoryTheory.ShortComplex.TopShortExact.delta_apply`: `δ` on representatives: lift a cocycle
-  on `X₃` to a cochain on `X₂`, differentiate, and read the result as a cocycle on `X₁`; such
-  representatives exist by `CategoryTheory.ShortComplex.TopShortExact.exists_delta_witness`.
-* `CategoryTheory.ShortComplex.TopShortExact.longExact_exact₁`, `longExact_exact₂` and
-  `longExact_exact₃`: exactness at `Hⁿ⁺¹(G, X₁)`, `Hⁿ(G, X₂)` and `Hⁿ(G, X₃)`.
-* `CategoryTheory.ShortComplex.TopShortExact.delta_naturality`: a morphism of topologically short
-  exact sequences commutes with `δ`.
+* {forward}`CategoryTheory.ShortComplex.TopShortExact.delta_apply`: $`\delta` on representatives:
+  lift a cocycle on $`X_3` to a cochain on $`X_2`, differentiate, and read the result as a cocycle
+  on $`X_1`; such representatives exist by
+  {forward}`CategoryTheory.ShortComplex.TopShortExact.exists_delta_witness`.
+* {forward}`CategoryTheory.ShortComplex.TopShortExact.longExact_exact₁`,
+  {forward (full := CategoryTheory.ShortComplex.TopShortExact.longExact_exact₂)}`longExact_exact₂`
+  and
+  {forward (full := CategoryTheory.ShortComplex.TopShortExact.longExact_exact₃)}`longExact_exact₃`:
+  exactness at $`H^{n+1}(G, X_1)`, $`H^n(G, X_2)` and $`H^n(G, X_3)`.
+* {forward}`CategoryTheory.ShortComplex.TopShortExact.delta_naturality`: a morphism of topologically
+  short exact sequences commutes with $`\delta`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Springer (2008),
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Springer (2008),
   Chapter II, §7, Lemma 2.7.2.
-* K. Rubin, *Euler Systems*, Annals of Mathematics Studies 147, Princeton University Press (2000),
+* K. Rubin, _Euler Systems_, Annals of Mathematics Studies 147, Princeton University Press (2000),
   Appendix B, §2, Definition 2.1.
 -/
 
@@ -75,11 +84,12 @@ variable {R : Type u} [Ring R] [TopologicalSpace R]
   {G : Type v} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G]
   {S : ShortComplex (TopRep.{v} R G)} (hS : S.TopShortExact)
 
-/-- **The connecting map of continuous cohomology** `δ : Hⁿ(G, X₃) ⟶ Hⁿ⁺¹(G, X₁)` attached to a
-topologically short exact sequence `0 → X₁ → X₂ → X₃ → 0`, in every degree `n`, as a linear map
-of the underlying modules. It is the snake-lemma connecting map of the short exact sequence of
-homogeneous continuous cochains (`delta_def`), and is computed on representatives by
-`delta_apply`. -/
+/-- *The connecting map of continuous cohomology*
+$`\delta : H^n(G, X_3) \longrightarrow H^{n+1}(G, X_1)` attached to a topologically short exact
+sequence $`0 \to X_1 \to X_2 \to X_3 \to 0`, in every degree {lean}`n`, as a linear map of the
+underlying modules. It is the snake-lemma connecting map of the short exact sequence of homogeneous
+continuous cochains ({forward}`delta_def`), and is computed on representatives by
+{forward}`delta_apply`. -/
 noncomputable def delta (n : ℕ) :
     (forget₂ (TopModuleCat R) (ModuleCat R)).obj (continuousCohomology n S.X₃) ⟶
       (forget₂ (TopModuleCat R) (ModuleCat R)).obj (continuousCohomology (n + 1) S.X₁) :=
@@ -88,10 +98,10 @@ noncomputable def delta (n : ℕ) :
       ((S.X₁.homogeneousCochains.sc (n + 1)).mapHomologyIso
         (forget₂ (TopModuleCat R) (ModuleCat R))).hom
 
-/-- `δ` is the connecting map of the snake lemma for the forgotten short exact sequence of
+/-- $`\delta` is the connecting map of the snake lemma for the forgotten short exact sequence of
 homogeneous-cochain complexes, conjugated by the identifications
-`CategoryTheory.ShortComplex.mapHomologyIso` of the homology of the forgotten complexes with the
-underlying modules of continuous cohomology. -/
+{name}`CategoryTheory.ShortComplex.mapHomologyIso` of the homology of the forgotten complexes with
+the underlying modules of continuous cohomology. -/
 theorem delta_def (n : ℕ) :
     hS.delta n =
       ((S.X₃.homogeneousCochains.sc n).mapHomologyIso
@@ -101,11 +111,12 @@ theorem delta_def (n : ℕ) :
             (forget₂ (TopModuleCat R) (ModuleCat R))).hom :=
   (rfl)
 
-/-- **The connecting map on representatives.** Let `z₃` be a homogeneous `n`-cocycle with values in
-`X₃`, `x₂` a homogeneous `n`-cochain with values in `X₂` lifting it, and `z₁` a homogeneous
-`(n + 1)`-cocycle with values in `X₁` whose image in `X₂` is the differential of `x₂`. Then `δ`
-sends the class of `z₃` to the class of `z₁`. This is the continuous counterpart of Mathlib's
-`CategoryTheory.ShortComplex.ShortExact.δ_apply`. -/
+/-- *The connecting map on representatives.* Let {lean}`z₃` be a homogeneous {lean}`n`-cocycle with
+values in {name}`X₃`, {lean}`x₂` a homogeneous {lean}`n`-cochain with values in {name}`X₂` lifting
+it, and {lean}`z₁` a homogeneous $`(n + 1)`-cocycle with values in {name}`X₁` whose image in
+{name}`X₂` is the differential of {lean}`x₂`. Then $`\delta` sends the class of {lean}`z₃` to the
+class of {lean}`z₁`. This is the continuous counterpart of Mathlib's
+{name}`CategoryTheory.ShortComplex.ShortExact.δ_apply`. -/
 theorem delta_apply (n : ℕ) (z₃ : cocycles S.X₃ n)
     (x₂ : S.X₂.homogeneousCochains.X n)
     (hx₂ : ((cochainsResMap (ContinuousMonoidHom.id G) S.g).f n).hom x₂ =
@@ -142,9 +153,9 @@ theorem delta_apply (n : ℕ) (z₃ : cocycles S.X₃ n)
     z₃).symm).trans (Iso.hom_inv_id_apply ((S.X₃.homogeneousCochains.sc n).mapHomologyIso F) _)
 
 include hS in
-/-- The data from which `CategoryTheory.ShortComplex.TopShortExact.delta_apply` computes the
-connecting map exists: a lift `x₂` of the cocycle `z` to `X₂`, and a cocycle `z₁` on `X₁` whose
-image is `d x₂`. -/
+/-- The data from which {name}`CategoryTheory.ShortComplex.TopShortExact.delta_apply` computes the
+connecting map exists: a lift $`x_2` of the cocycle {lean}`z` to {name}`X₂`, and a cocycle $`z_1` on
+{name}`X₁` whose image is $`d x_2`. -/
 theorem exists_delta_witness (n : ℕ) (z : cocycles S.X₃ n) :
     ∃ (x₂ : S.X₂.homogeneousCochains.X n) (z₁ : cocycles S.X₁ (n + 1)),
       ((cochainsResMap (ContinuousMonoidHom.id G) S.g).f n).hom x₂ =
@@ -174,8 +185,9 @@ theorem exists_delta_witness (n : ℕ) (z : cocycles S.X₃ n) :
     hdw, hx₂, ?_⟩
   exact (congrArg (f.f (n + 1)).hom (HomologicalComplex.iCycles_cyclesMkOfEq _ _ _ _ _)).trans hw
 
-/-- **Exactness at `Hⁿ⁺¹(G, X₁)`**: the image of the connecting map `Hⁿ(G, X₃) ⟶ Hⁿ⁺¹(G, X₁)` is
-the kernel of the coefficient map induced by `X₁ → X₂`. -/
+/-- *Exactness at $`H^{n+1}(G, X_1)`*: the image of the connecting map
+$`H^n(G, X_3) \longrightarrow H^{n+1}(G, X_1)` is the kernel of the coefficient map induced by
+$`X_1 \to X_2`. -/
 theorem longExact_exact₁ (n : ℕ) :
     Function.Exact (hS.delta n)
       ((forget₂ (TopModuleCat R) (ModuleCat R)).map (coeffMap S.f (n + 1))) := by
@@ -192,15 +204,15 @@ theorem longExact_exact₁ (n : ℕ) :
       ((Iso.inv_comp_eq _).1 (forget₂_map_coeffMap S.f (n + 1)).symm).symm)
 
 include hS in
-/-- **Exactness at `Hⁿ(G, X₂)`**: the image of the coefficient map induced by `X₁ → X₂` is the
-kernel of the coefficient map induced by `X₂ → X₃`. -/
+/-- *Exactness at $`H^n(G, X_2)`*: the image of the coefficient map induced by $`X_1 \to X_2` is the
+kernel of the coefficient map induced by $`X_2 \to X_3`. -/
 theorem longExact_exact₂ (n : ℕ) : Function.Exact (coeffMap S.f n) (coeffMap S.g n) :=
   TopModuleCat.exact_of_forget₂_map_eq (forget₂_map_coeffMap _ _) (forget₂_map_coeffMap _ _)
     ((ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).1
       (hS.cochains_shortExact_moduleCat.homology_exact₂ n))
 
-/-- **Exactness at `Hⁿ(G, X₃)`**: the image of the coefficient map induced by `X₂ → X₃` is the
-kernel of the connecting map `Hⁿ(G, X₃) ⟶ Hⁿ⁺¹(G, X₁)`. -/
+/-- *Exactness at $`H^n(G, X_3)`*: the image of the coefficient map induced by $`X_2 \to X_3` is the
+kernel of the connecting map $`H^n(G, X_3) \longrightarrow H^{n+1}(G, X_1)`. -/
 theorem longExact_exact₃ (n : ℕ) :
     Function.Exact ((forget₂ (TopModuleCat R) (ModuleCat R)).map (coeffMap S.g n))
       (hS.delta n) := by
@@ -214,22 +226,23 @@ theorem longExact_exact₃ (n : ℕ) :
     (congrArg ModuleCat.Hom.hom ((Iso.inv_comp_eq _).1 (forget₂_map_coeffMap S.g n).symm).symm)
     (congrArg ModuleCat.Hom.hom ((Iso.inv_comp_eq _).1 (hS.delta_def n).symm).symm)
 
-/-- The connecting map kills the image of `Hⁿ(G, X₂) → Hⁿ(G, X₃)`. -/
+/-- The connecting map kills the image of $`H^n(G, X_2) \to H^n(G, X_3)`. -/
 @[reassoc (attr := simp)]
 theorem coeffMap_g_comp_delta (n : ℕ) :
     (forget₂ (TopModuleCat R) (ModuleCat R)).map (coeffMap S.g n) ≫ hS.delta n = 0 :=
   ModuleCat.hom_ext <| LinearMap.ext fun x ↦ (hS.longExact_exact₃ n).apply_apply_eq_zero x
 
-/-- The coefficient map `Hⁿ⁺¹(G, X₁) → Hⁿ⁺¹(G, X₂)` kills the image of the connecting map. -/
+/-- The coefficient map $`H^{n+1}(G, X_1) \to H^{n+1}(G, X_2)` kills the image of the connecting
+map. -/
 @[reassoc (attr := simp)]
 theorem delta_comp_coeffMap_f (n : ℕ) :
     hS.delta n ≫ (forget₂ (TopModuleCat R) (ModuleCat R)).map (coeffMap S.f (n + 1)) = 0 :=
   ModuleCat.hom_ext <| LinearMap.ext fun x ↦ (hS.longExact_exact₁ n).apply_apply_eq_zero x
 
-/-- **Naturality of the connecting map.** A morphism `φ` from one topologically short exact
+/-- *Naturality of the connecting map.* A morphism {lean}`φ` from one topologically short exact
 sequence to another carries the connecting map of the first to that of the second:
 
-```text
+```
 Hⁿ(G, X₃) ---δ---> Hⁿ⁺¹(G, X₁)
     |                   |
    φ.τ₃                φ.τ₁

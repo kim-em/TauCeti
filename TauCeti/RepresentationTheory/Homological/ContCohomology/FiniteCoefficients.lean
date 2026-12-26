@@ -10,59 +10,64 @@ public import TauCeti.Algebra.Category.ModuleCat.Topology.Homology
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Functoriality
 public import TauCeti.Topology.Algebra.GroupAction.QuotientAddGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous cohomology of a discrete module is detected on finite sets of values
 
-Let `G` be a compact group and `X` a discrete topological representation of `G`. Mathlib's
-continuous cohomology `Hⁿ(G, X)` is the homology of the homogeneous cochain complex, whose degree
-`n` term consists of the `G`-invariant elements of the iterated function space
-`C(G, C(G, …, C(G, X)))` with `n + 1` arguments. Because `G` is compact and `X` is discrete, every
-such cochain takes only finitely many values in `X` once all its arguments are evaluated. This
-file records that fact and its consequence for cohomology: every class of `Hⁿ(G, X)` is the image
-of a class of `Hⁿ(G, Y)` for any subrepresentation `Y ⊆ X` containing those finitely many values.
-Without further hypotheses `Y` may be infinite, since the values need not generate a finite
-subgroup.
+Let $`G` be a compact group and $`X` a discrete topological representation of $`G`. Mathlib's
+continuous cohomology $`H^n(G, X)` is the homology of the homogeneous cochain complex, whose degree
+$`n` term consists of the $`G`-invariant elements of the iterated function space
+$`C(G, C(G, \ldots, C(G, X)))` with $`n + 1` arguments. Because $`G` is compact and $`X` is
+discrete, every such cochain takes only finitely many values in $`X` once all its arguments are
+evaluated. This file records that fact and its consequence for cohomology: every class of
+$`H^n(G, X)` is the image of a class of $`H^n(G, Y)` for any subrepresentation $`Y \subseteq X`
+containing those finitely many values. Without further hypotheses $`Y` may be infinite, since the
+values need not generate a finite subgroup.
 
-For a discrete **torsion** `G`-module `M` with continuous action, the values of a cocycle generate
-a finite `G`-stable subgroup `N ≤ M`, so every class of `Hⁿ(G, M)` comes from `Hⁿ(G, N)` for a
-finite `N`. In particular the vanishing of `Hⁿ(G, -)` on all finite `p`-primary discrete modules
-implies its vanishing on all `p`-primary discrete modules, which lets the `p`-cohomological
+For a discrete *torsion* $`G`-module $`M` with continuous action, the values of a cocycle generate a
+finite $`G`-stable subgroup $`N \le M`, so every class of $`H^n(G, M)` comes from $`H^n(G, N)` for a
+finite $`N`. In particular the vanishing of $`H^n(G, -)` on all finite $`p`-primary discrete modules
+implies its vanishing on all $`p`-primary discrete modules, which lets the $`p`-cohomological
 dimension be tested on finite coefficient modules alone. This is the coefficient half of the
 dévissage of NSW (3.3.2), the other half being the reduction of the degree through dimension
 shifting.
 
 ## Main definitions
 
-* `TauCeti.ContinuousCohomology.resolutionValues`: the set of values in `X` of an element of the
-  `n`-th term of the coinduced resolution of `X`.
+* {forward}`TauCeti.ContinuousCohomology.resolutionValues`: the set of values in $`X` of an element
+  of the $`n`-th term of the coinduced resolution of $`X`.
 
 ## Main results
 
-* `TauCeti.ContinuousCohomology.finite_resolutionValues`: over a compact group, an element of the
-  resolution of a discrete representation takes finitely many values.
-* `TauCeti.ContinuousCohomology.exists_resolutionMap_eq_of_resolutionValues_subset`: an element
-  of the resolution of `X` whose values lie in the range of an injective morphism `Y ⟶ X` comes
-  from the resolution of `Y`.
-* `TauCeti.ContinuousCohomology.exists_finite_forall_mem_range_coeffMap`: each class of
-  `Hⁿ(G, X)` has a finite set of values `S ⊆ X` such that it lies in the range of `coeffMap ι n`
-  for every injective `ι : Y ⟶ X` whose range contains `S`.
-* `TauCeti.ContinuousCohomology.exists_finite_addSubgroup_coeffMap_eq`: each class of `Hⁿ(G, M)`,
-  for a discrete torsion `G`-module `M`, comes from a finite `G`-stable subgroup of `M`.
-* `TauCeti.ContinuousCohomology.subsingleton_continuousCohomology_of_forall_finite_addSubgroup`:
-  `Hⁿ(G, M)` vanishes as soon as `Hⁿ(G, N)` vanishes for every finite `G`-stable subgroup `N`.
-* `TauCeti.ContinuousCohomology.subsingleton_continuousCohomology_of_forall_finite`: for a
-  discrete `p`-primary torsion `M` and `p ≠ 0`, `Hⁿ(G, M)` vanishes as soon as `Hⁿ(G, N)` vanishes
-  for every finite discrete `p`-primary `G`-module `N`.
-* `TauCeti.cohomologicalDimensionLE_iff_forall_finite`,
-  `TauCeti.cohomologicalDimensionAt_le_iff_forall_finite`: the `p`-cohomological dimension of a
-  compact group is at most `n` exactly when `Hⁱ(G, M)` vanishes for every `i > n` and every
-  **finite** discrete `p`-primary `G`-module `M`.
+* {forward}`TauCeti.ContinuousCohomology.finite_resolutionValues`: over a compact group, an element
+  of the resolution of a discrete representation takes finitely many values.
+* {forward}`TauCeti.ContinuousCohomology.exists_resolutionMap_eq_of_resolutionValues_subset`: an
+  element of the resolution of $`X` whose values lie in the range of an injective morphism
+  $`Y \longrightarrow X` comes from the resolution of $`Y`.
+* {forward}`TauCeti.ContinuousCohomology.exists_finite_forall_mem_range_coeffMap`: each class of
+  $`H^n(G, X)` has a finite set of values $`S \subseteq X` such that it lies in the range of
+  $`\operatorname{coeffMap}(\iota, n)` for every injective $`\iota : Y \longrightarrow X` whose
+  range contains $`S`.
+* {forward}`TauCeti.ContinuousCohomology.exists_finite_addSubgroup_coeffMap_eq`: each class of
+  $`H^n(G, M)`, for a discrete torsion $`G`-module $`M`, comes from a finite $`G`-stable subgroup of
+  $`M`.
+* {forward}`TauCeti.ContinuousCohomology.subsingleton_continuousCohomology_of_forall_finite_addSubgroup`:
+  $`H^n(G, M)` vanishes as soon as $`H^n(G, N)` vanishes for every finite $`G`-stable subgroup $`N`.
+* {forward}`TauCeti.ContinuousCohomology.subsingleton_continuousCohomology_of_forall_finite`: for a
+  discrete $`p`-primary torsion $`M` and $`p \ne 0`, $`H^n(G, M)` vanishes as soon as $`H^n(G, N)`
+  vanishes for every finite discrete $`p`-primary $`G`-module $`N`.
+* {forward}`TauCeti.cohomologicalDimensionLE_iff_forall_finite`,
+  {forward}`TauCeti.cohomologicalDimensionAt_le_iff_forall_finite`: the $`p`-cohomological dimension
+  of a compact group is at most $`n` exactly when $`H^i(G, M)` vanishes for every $`i > n` and every
+  *finite* discrete $`p`-primary $`G`-module $`M`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (3.3.2).
-* J.-P. Serre, *Galois Cohomology*, Ch. I §3.1.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (3.3.2).
+* J.-P. Serre, _Galois Cohomology_, Ch. I §3.1.
 -/
 
 public section
@@ -86,8 +91,9 @@ section Values
 
 variable (X : TopRep.{max v w} k G)
 
-/-- The set of values in `X` of an element of the `n`-th term `C(G, C(G, …, X))` of the coinduced
-resolution of `X`: the values obtained by evaluating all `n` function arguments. -/
+/-- The set of values in {lean}`X` of an element of the {lean}`n`-th term $`C(G, C(G, \ldots, X))`
+of the coinduced resolution of {lean}`X`: the values obtained by evaluating all {lean}`n` function
+arguments. -/
 def resolutionValues : (n : ℕ) → (resolutionX X n).V → Set X.V
   | 0, x => {x}
   | n + 1, f => ⋃ g : G, resolutionValues n ((f : C(G, (resolutionX X n).V)) g)
@@ -129,8 +135,8 @@ section Lift
 variable {Y X : TopRep.{max v w} k G} (ι : Y ⟶ X)
 
 /-- The maps induced on the coinduced resolutions by an inducing morphism of representations are
-inducing in every degree: each term of the resolution of `Y` carries the topology induced from the
-corresponding term of the resolution of `X`. -/
+inducing in every degree: each term of the resolution of {lean}`Y` carries the topology induced from
+the corresponding term of the resolution of {lean}`X`. -/
 theorem resolutionMap_isInducing (hι : IsInducing ι.hom) :
     ∀ n : ℕ, IsInducing (resolutionResMap (ContinuousMonoidHom.id G) ι n).hom
   | 0 => hι
@@ -142,8 +148,9 @@ theorem resolutionMap_isInducing (hι : IsInducing ι.hom) :
 
 variable [DiscreteTopology X.V]
 
-/-- An element of the coinduced resolution of `X` all of whose values lie in the range of an
-injective morphism `ι : Y ⟶ X` comes from the coinduced resolution of `Y`. -/
+/-- An element of the coinduced resolution of {lean}`X` all of whose values lie in the range of an
+injective morphism $`\iota : Y \longrightarrow X` comes from the coinduced resolution of {lean}`Y`.
+-/
 theorem exists_resolutionMap_eq_of_resolutionValues_subset (hι : Function.Injective ι.hom) :
     ∀ (n : ℕ) (x : (resolutionX X n).V), resolutionValues X n x ⊆ Set.range ι.hom →
       ∃ y : (resolutionX Y n).V, (resolutionResMap (ContinuousMonoidHom.id G) ι n).hom y = x
@@ -170,9 +177,9 @@ theorem exists_resolutionMap_eq_of_resolutionValues_subset (hι : Function.Injec
     -- in degree `n + 1` the map is `F ↦ (resolutionResMap _ ι n) ∘ F`, by definition
     exact hy g
 
-/-- An invariant element of the coinduced resolution of `X`, that is a homogeneous cochain, all
-of whose values lie in the range of an injective morphism `ι : Y ⟶ X` is the image of a
-homogeneous cochain of `Y` under the induced cochain map. -/
+/-- An invariant element of the coinduced resolution of {lean}`X`, that is a homogeneous cochain,
+all of whose values lie in the range of an injective morphism $`\iota : Y \longrightarrow X` is the
+image of a homogeneous cochain of {lean}`Y` under the induced cochain map. -/
 theorem exists_cochainsMap_f_eq_of_resolutionValues_subset (hι : Function.Injective ι.hom) (n : ℕ)
     (c : (homogeneousCochains X).X n)
     (hc : resolutionValues X (n + 1) c.val ⊆ Set.range ι.hom) :
@@ -195,10 +202,11 @@ section Cohomology
 
 variable [CompactSpace G] {X : TopRep.{max v w} k G} [DiscreteTopology X.V]
 
-/-- **Every continuous cohomology class of a discrete representation of a compact group comes
-from finitely many values.** For each class `x ∈ Hⁿ(G, X)` there is a finite set `S ⊆ X` such that
-`x` lies in the image of `Hⁿ(G, Y)` under `coeffMap ι n` for every injective morphism `ι : Y ⟶ X`
-from a discrete representation whose range contains `S`. -/
+/-- *Every continuous cohomology class of a discrete representation of a compact group comes from
+finitely many values.* For each class $`x \in H^n(G, X)` there is a finite set $`S \subseteq X` such
+that {lean}`x` lies in the image of $`H^n(G, Y)` under $`\operatorname{coeffMap}(\iota, n)` for
+every injective morphism $`\iota : Y \longrightarrow X` from a discrete representation whose range
+contains $`S`. -/
 theorem exists_finite_forall_mem_range_coeffMap (n : ℕ) (x : continuousCohomology n X) :
     ∃ S : Set X.V, S.Finite ∧ ∀ (Y : TopRep.{max v w} k G) [DiscreteTopology Y.V] (ι : Y ⟶ X),
       Function.Injective ι.hom → S ⊆ Set.range ι.hom → x ∈ Set.range (coeffMap ι n).hom := by
@@ -249,12 +257,12 @@ section DiscreteModule
 variable [CompactSpace G] {M : Type (max v w)} [AddCommGroup M] [TopologicalSpace M]
   [DiscreteTopology M] [DistribMulAction G M] [ContinuousSMul G M]
 
-/-- **Every class of `Hⁿ(G, M)` comes from a finite `G`-stable subgroup.** Let `G` be a compact
-group and `M` a discrete torsion `G`-module with continuous action. Every class of `Hⁿ(G, M)` is
-the image of a class of `Hⁿ(G, N)` for some finite `G`-stable additive subgroup `N ≤ M`, under the
-coefficient map of the inclusion. The subgroup is generated by the finitely many values of a
-representing cocycle and their `G`-translates; it is finite because each orbit is finite and `M`
-is torsion. -/
+/-- *Every class of $`H^n(G, M)` comes from a finite {lean}`G`-stable subgroup.* Let {lean}`G` be a
+compact group and {lean}`M` a discrete torsion {lean}`G`-module with continuous action. Every class
+of $`H^n(G, M)` is the image of a class of $`H^n(G, N)` for some finite {lean}`G`-stable additive
+subgroup $`N \le M`, under the coefficient map of the inclusion. The subgroup is generated by the
+finitely many values of a representing cocycle and their {lean}`G`-translates; it is finite because
+each orbit is finite and {lean}`M` is torsion. -/
 theorem exists_finite_addSubgroup_coeffMap_eq (hM : IsAddTorsion M) (n : ℕ)
     (x : continuousCohomology n (ofDiscreteModule ℤ G M)) :
     ∃ (N : AddSubgroup M) (hN : ∀ g : G, ∀ m ∈ N, g • m ∈ N), Finite N ∧
@@ -291,9 +299,10 @@ theorem exists_finite_addSubgroup_coeffMap_eq (hM : IsAddTorsion M) (n : ℕ)
     (fun a b hab ↦ Subtype.ext hab) fun s hs ↦ ?_
   exact ⟨⟨s, AddSubgroup.subset_closure (Set.mem_iUnion₂.2 ⟨s, hs, 1, one_smul G _⟩)⟩, rfl⟩
 
-/-- **Vanishing of continuous cohomology is detected on finite stable subgroups.** Let `G` be a
-compact group and `M` a discrete torsion `G`-module with continuous action. If `Hⁿ(G, N)` vanishes
-for every finite `G`-stable additive subgroup `N ≤ M`, then `Hⁿ(G, M)` vanishes. -/
+/-- *Vanishing of continuous cohomology is detected on finite stable subgroups.* Let {lean}`G` be a
+compact group and {lean}`M` a discrete torsion {lean}`G`-module with continuous action. If
+$`H^n(G, N)` vanishes for every finite {lean}`G`-stable additive subgroup $`N \le M`, then
+$`H^n(G, M)` vanishes. -/
 theorem subsingleton_continuousCohomology_of_forall_finite_addSubgroup (hM : IsAddTorsion M)
     (n : ℕ)
     (h : ∀ (N : AddSubgroup M) (hN : ∀ g : G, ∀ m ∈ N, g • m ∈ N), Finite N →
@@ -305,10 +314,10 @@ theorem subsingleton_continuousCohomology_of_forall_finite_addSubgroup (hM : IsA
   have := h N hN hfin
   rw [Subsingleton.elim y 0, map_zero]
 
-/-- **Vanishing of continuous cohomology is detected on finite `p`-primary coefficients**, in a
-fixed degree. Let `G` be a compact group, `p ≠ 0`, and `M` a discrete `p`-primary torsion
-`G`-module with continuous action. If `Hⁿ(G, N)` vanishes for every finite discrete `p`-primary
-`G`-module `N`, then `Hⁿ(G, M)` vanishes. -/
+/-- *Vanishing of continuous cohomology is detected on finite {lean}`p`-primary coefficients*, in a
+fixed degree. Let {lean}`G` be a compact group, $`p \ne 0`, and {lean}`M` a discrete
+{lean}`p`-primary torsion {lean}`G`-module with continuous action. If $`H^n(G, N)` vanishes for
+every finite discrete {lean}`p`-primary {lean}`G`-module $`N`, then $`H^n(G, M)` vanishes. -/
 theorem subsingleton_continuousCohomology_of_forall_finite {p : ℕ} (hp : p ≠ 0)
     (hM : IsAddPGroup p M) (n : ℕ)
     (h : ∀ (N : Type (max v w)) [AddCommGroup N] [TopologicalSpace N] [DiscreteTopology N]
@@ -332,10 +341,10 @@ section CohomologicalDimension
 variable {p : ℕ} {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G]
 
-/-- **The finite-coefficient test for the vanishing predicate of cohomological dimension**
-(NSW (3.3.2), coefficient reduction). For a compact group `G` and `p ≠ 0`, the predicate
-`CohomologicalDimensionLE p G n` holds exactly when `Hⁱ(G, M)` vanishes for every `i > n` and
-every **finite** discrete `p`-primary `G`-module `M`. -/
+/-- *The finite-coefficient test for the vanishing predicate of cohomological dimension* (NSW
+(3.3.2), coefficient reduction). For a compact group {lean}`G` and $`p \ne 0`, the predicate
+{lean}`CohomologicalDimensionLE p G n` holds exactly when $`H^i(G, M)` vanishes for every $`i > n`
+and every *finite* discrete {lean}`p`-primary {lean}`G`-module $`M`. -/
 theorem cohomologicalDimensionLE_iff_forall_finite (hp : p ≠ 0) {n : ℕ} :
     CohomologicalDimensionLE.{v} p G n ↔
       ∀ (M : Type (max u v)) [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M]
@@ -346,9 +355,9 @@ theorem cohomologicalDimensionLE_iff_forall_finite (hp : p ≠ 0) {n : ℕ} :
     ContinuousCohomology.subsingleton_continuousCohomology_of_forall_finite hp hM i
       fun N _ _ _ _ _ _ hN ↦ h N hN i hi⟩
 
-/-- **The `p`-cohomological dimension of a compact group is detected on finite coefficients**
-(NSW (3.3.2), coefficient reduction). For `p ≠ 0`, `cd_p G ≤ n` exactly when `Hⁱ(G, M)` vanishes
-for every `i > n` and every **finite** discrete `p`-primary `G`-module `M`. -/
+/-- *The {lean}`p`-cohomological dimension of a compact group is detected on finite coefficients*
+(NSW (3.3.2), coefficient reduction). For $`p \ne 0`, $`cd_p G \le n` exactly when $`H^i(G, M)`
+vanishes for every $`i > n` and every *finite* discrete {lean}`p`-primary {lean}`G`-module $`M`. -/
 theorem cohomologicalDimensionAt_le_iff_forall_finite (hp : p ≠ 0) (n : ℕ) :
     cohomologicalDimensionAt.{v} p G ≤ n ↔
       ∀ (M : Type (max u v)) [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M]

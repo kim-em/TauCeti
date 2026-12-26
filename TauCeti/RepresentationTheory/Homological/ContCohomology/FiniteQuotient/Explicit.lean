@@ -7,60 +7,70 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Invariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The explicit low-degree finite-quotient systems
 
-For a topological group `G` acting on a discrete additive group `M`, the explicit
+For a topological group $`G` acting on a discrete additive group $`M`, the explicit
 cohomology groups in degrees zero, one, and two
 
-```text
+```
 Hⁱ(G ⧸ U, M^U),  i = 0, 1, 2,
 ```
 
-form a directed system as the open normal subgroup `U` shrinks.  If `V ≤ U`, its transition
-map is the compatible-pair pullback along the quotient homomorphism `G ⧸ V → G ⧸ U` and the
-coefficient inclusion `M^U → M^V`.
-When `G` is compact these discrete quotient groups are finite; the construction itself requires
-neither compactness nor continuity of the action of `G` on `M`.
+form a directed system as the open normal subgroup $`U` shrinks.  If $`V \le U`, its transition
+map is the compatible-pair pullback along the quotient homomorphism $`G / V \to G / U` and the
+coefficient inclusion $`M^U \to M^V`.
+When $`G` is compact these discrete quotient groups are finite; the construction itself requires
+neither compactness nor continuity of the action of $`G` on $`M`.
 
-`TauCeti.finiteQuotientSystem` already packages the corresponding system in Mathlib's discrete
-`groupCohomology`.  The systems here are instead constructed directly with
-`TauCeti.ContCohomology.explicitMap0`, `explicitMap1`, and `explicitMap2`. In particular they are
+{name}`TauCeti.finiteQuotientSystem` already packages the corresponding system in Mathlib's discrete
+{name}`groupCohomology`. The systems here are instead constructed directly with
+{name}`TauCeti.ContCohomology.explicitMap0`,
+{forward_lean (ns := TauCeti.ContCohomology)}`explicitMap1`, and
+{forward_lean (ns := TauCeti.ContCohomology)}`explicitMap2`. In particular they are
 universe-polymorphic and do not transport their arrows through the universe-restricted comparison
-with discrete group cohomology.  They are the source diagrams for the explicit finite-quotient
+with discrete group cohomology. They are the source diagrams for the explicit finite-quotient
 colimit theorems in degrees zero, one, and two.
 
 ## Main definitions
 
-* `TauCeti.ContCohomology.explicitFiniteQuotientTransition0`: the transition
-  `H⁰(G ⧸ U, M^U) → H⁰(G ⧸ V, M^V)` for `V ≤ U`.
-* `TauCeti.ContCohomology.explicitFiniteQuotientSystem0`: the resulting functor on
-  `(OpenNormalSubgroup G)ᵒᵖ`.
-* `TauCeti.ContCohomology.explicitFiniteQuotientTransition1`: the transition
-  `H¹(G ⧸ U, M^U) → H¹(G ⧸ V, M^V)` for `V ≤ U`.
-* `TauCeti.ContCohomology.explicitFiniteQuotientSystem1`: the resulting functor on
-  `(OpenNormalSubgroup G)ᵒᵖ`.
-* `TauCeti.ContCohomology.explicitFiniteQuotientTransition2` and
-  `explicitFiniteQuotientSystem2`: the corresponding transition and functor in degree two.
+* {forward}`TauCeti.ContCohomology.explicitFiniteQuotientTransition0`: the transition
+  $`H^0(G / U, M^U) \to H^0(G / V, M^V)` for $`V \le U`.
+* {forward}`TauCeti.ContCohomology.explicitFiniteQuotientSystem0`: the resulting functor on
+  $`\operatorname{OpenNormalSubgroup}(G)^{\mathrm{op}}`.
+* {forward}`TauCeti.ContCohomology.explicitFiniteQuotientTransition1`: the transition
+  $`H^1(G / U, M^U) \to H^1(G / V, M^V)` for $`V \le U`.
+* {forward}`TauCeti.ContCohomology.explicitFiniteQuotientSystem1`: the resulting functor on
+  the opposite category of {name}`OpenNormalSubgroup` $`G`.
+* {forward}`TauCeti.ContCohomology.explicitFiniteQuotientTransition2` and
+  {forward (full := TauCeti.ContCohomology.explicitFiniteQuotientSystem2)}`explicitFiniteQuotientSystem2`:
+  the corresponding transition and functor in degree two.
 
 ## Main statements
 
-* `explicitFiniteQuotientTransition0_eq_explicitMap0` identifies the degree-zero transition with
-  compatible-pair pullback; its identity, composition, object, and arrow lemmas give the same
-  characteristic API as the positive-degree systems.
-* `explicitFiniteQuotientTransition1_eq_explicitMap1` identifies a transition map with the
-  compatible-pair pullback it is built from.
-* `explicitFiniteQuotientTransition1_id` and `explicitFiniteQuotientTransition1_comp` are the
-  identity and composition laws for the transition maps.
-* `explicitFiniteQuotientSystem1_obj` and `explicitFiniteQuotientSystem1_map` identify the
-  objects and arrows of the packaged functor.
-* The corresponding declarations ending in `2` give the same characteristic API in degree two.
+* {forward (full := TauCeti.ContCohomology.explicitFiniteQuotientTransition0_eq_explicitMap0)}`explicitFiniteQuotientTransition0_eq_explicitMap0`
+  identifies the degree-zero transition with compatible-pair pullback; its identity, composition,
+  object, and arrow lemmas give the same characteristic API as the positive-degree systems.
+* {forward (full := TauCeti.ContCohomology.explicitFiniteQuotientTransition1_eq_explicitMap1)}`explicitFiniteQuotientTransition1_eq_explicitMap1`
+  identifies a transition map with the compatible-pair pullback it is built from.
+* {forward (full := TauCeti.ContCohomology.explicitFiniteQuotientTransition1_id)}`explicitFiniteQuotientTransition1_id`
+  and
+  {forward (full := TauCeti.ContCohomology.explicitFiniteQuotientTransition1_comp)}`explicitFiniteQuotientTransition1_comp`
+  are the identity and composition laws for the transition maps.
+* {forward (full := TauCeti.ContCohomology.explicitFiniteQuotientSystem1_obj)}`explicitFiniteQuotientSystem1_obj`
+  and
+  {forward (full := TauCeti.ContCohomology.explicitFiniteQuotientSystem1_map)}`explicitFiniteQuotientSystem1_map`
+  identify the objects and arrows of the packaged functor.
+* The corresponding declarations ending in $`2` give the same characteristic API in degree two.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, (1.2.5).
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Cor. 6.5.6(a).
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, (1.2.5).
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Cor. 6.5.6(a).
 -/
 
 public section
@@ -81,9 +91,10 @@ variable {U V W : OpenNormalSubgroup G}
 
 /-! ### Degree zero -/
 
-/-- The explicit degree-zero transition from the `U`-level to the `V`-level, for `V ≤ U`.
+/-- The explicit degree-zero transition from the {lean}`U`-level to the {lean}`V`-level, for
+$`V \le U`.
 
-It is compatible-pair pullback along `G ⧸ V → G ⧸ U` and the inclusion `M^U → M^V`.
+It is compatible-pair pullback along $`G / V \to G / U` and the inclusion $`M^U \to M^V`.
 On underlying coefficients it is just that inclusion. -/
 def explicitFiniteQuotientTransition0 (U V : OpenNormalSubgroup G) (hVU : V ≤ U) :
     H0 (G ⧸ U.toSubgroup) (FixedPoints.addSubgroup U.toSubgroup M) →+
@@ -126,8 +137,8 @@ theorem explicitFiniteQuotientTransition0_id (U : OpenNormalSubgroup G) :
   exact coe_explicitFiniteQuotientTransition0 G M le_rfl m
 
 omit [TopologicalSpace M] [IsTopologicalAddGroup M] [DiscreteTopology M] in
-/-- For `W ≤ V ≤ U`, the degree-zero transition from the `U`-level to the `W`-level is the
-composite through the `V`-level. -/
+/-- For $`W \le V \le U`, the degree-zero transition from the {lean}`U`-level to the {lean}`W`-level
+is the composite through the {lean}`V`-level. -/
 theorem explicitFiniteQuotientTransition0_comp (U V W : OpenNormalSubgroup G)
     (hVU : V ≤ U) (hWV : W ≤ V) :
     explicitFiniteQuotientTransition0 G M U W (hWV.trans hVU) =
@@ -139,10 +150,11 @@ theorem explicitFiniteQuotientTransition0_comp (U V W : OpenNormalSubgroup G)
 
 /-! ### Degree one -/
 
-/-- The explicit degree-one transition from the `U`-level to the `V`-level, for `V ≤ U`.
+/-- The explicit degree-one transition from the {lean}`U`-level to the {lean}`V`-level, for
+$`V \le U`.
 
 It is defined directly by compatible-pair functoriality from the quotient homomorphism
-`G ⧸ V → G ⧸ U` and the inclusion of invariant coefficients `M^U → M^V`. -/
+$`G / V \to G / U` and the inclusion of invariant coefficients $`M^U \to M^V`. -/
 noncomputable def explicitFiniteQuotientTransition1 (U V : OpenNormalSubgroup G) (hVU : V ≤ U) :
     H1 (G ⧸ U.toSubgroup) (FixedPoints.addSubgroup U.toSubgroup M) →+
       H1 (G ⧸ V.toSubgroup) (FixedPoints.addSubgroup V.toSubgroup M) :=
@@ -167,8 +179,9 @@ theorem explicitFiniteQuotientTransition1_mk (hVU : V ≤ U)
           (fixedPointsInclusion_continuousFiniteQuotientMap_smul G M hVU) c) :=
   explicitMap1_mk _ _ _ _ _ _ _ _ c
 
-/-- The cocycle pullback underlying a degree-one finite-quotient transition takes, at the class
-of `g` in `G ⧸ V`, the value in `M` of the original cocycle at the class of `g` in `G ⧸ U`. -/
+/-- The cocycle pullback underlying a degree-one finite-quotient transition takes, at the class of
+{lean}`g` in $`G / V`, the value in {lean}`M` of the original cocycle at the class of {lean}`g` in
+$`G / U`. -/
 @[simp]
 theorem coe_cocyclesMap1_finiteQuotient_apply (hVU : V ≤ U)
     (c : Z1 (G ⧸ U.toSubgroup) (FixedPoints.addSubgroup U.toSubgroup M)) (g : G) :
@@ -186,7 +199,7 @@ theorem coe_cocyclesMap1_finiteQuotient_apply (hVU : V ≤ U)
     (coe_fixedPointsInclusion hVU _).trans <| by rw [continuousFiniteQuotientMap_mk]
 
 /-- A degree-one finite-quotient transition is the compatible-pair pullback along the quotient
-homomorphism `G ⧸ V → G ⧸ U` and the inclusion of invariant coefficients `M ^ U → M ^ V`. -/
+homomorphism $`G / V \to G / U` and the inclusion of invariant coefficients $`M^U \to M^V`. -/
 -- The pullback is ascribed its type because `fixedPointsInclusion` is stated on
 -- `FixedPoints.addSubmonoid`, so the coefficient instances of the right-hand side are fixed by the
 -- left-hand side rather than synthesized on their own.
@@ -219,8 +232,8 @@ theorem explicitFiniteQuotientTransition1_id (U : OpenNormalSubgroup G) :
       · exact fixedPointsInclusion_self M U.toSubgroup
     _ = AddMonoidHom.id _ := explicitMap1_id _ _ _
 
-/-- For `W ≤ V ≤ U`, the transition from the `U`-level to the `W`-level is the composite
-through the `V`-level. -/
+/-- For $`W \le V \le U`, the transition from the {lean}`U`-level to the {lean}`W`-level is the
+composite through the {lean}`V`-level. -/
 theorem explicitFiniteQuotientTransition1_comp (U V W : OpenNormalSubgroup G)
     (hVU : V ≤ U) (hWV : W ≤ V) :
     explicitFiniteQuotientTransition1 G M U W (hWV.trans hVU) =
@@ -236,9 +249,9 @@ section System
 
 /-! ### Degree zero -/
 
-/-- The explicit degree-zero finite-quotient system. It sends an open normal subgroup `U` to
-`H⁰(G ⧸ U, M^U)` and an inclusion `V ≤ U` to compatible-pair pullback from the `U`-level to
-the `V`-level. -/
+/-- The explicit degree-zero finite-quotient system. It sends an open normal subgroup $`U` to
+$`H^0(G / U, M^U)` and an inclusion $`V \le U` to compatible-pair pullback from the $`U`-level to
+the $`V`-level. -/
 @[expose] def explicitFiniteQuotientSystem0 :
     (OpenNormalSubgroup G)ᵒᵖ ⥤ AddCommGrpCat.{v} where
   obj U :=
@@ -255,7 +268,7 @@ the `V`-level. -/
     rfl
 
 omit [TopologicalSpace M] [IsTopologicalAddGroup M] [DiscreteTopology M] in
-/-- The object at `U` of the degree-zero finite-quotient system is `H⁰(G ⧸ U, M^U)`. -/
+/-- The object at {lean}`U` of the degree-zero finite-quotient system is $`H^0(G / U, M^U)`. -/
 @[simp]
 theorem explicitFiniteQuotientSystem0_obj (U : OpenNormalSubgroup G) :
     (explicitFiniteQuotientSystem0 G M).obj (Opposite.op U) =
@@ -277,9 +290,9 @@ theorem explicitFiniteQuotientSystem0_map
 
 /-! ### Degree one -/
 
-/-- The explicit degree-one finite-quotient system of a discrete module.  It sends an open normal
-subgroup `U` to `H¹(G ⧸ U, M^U)` and an inclusion `V ≤ U` to the direct explicit transition from
-the `U`-level to the `V`-level. -/
+/-- The explicit degree-one finite-quotient system of a discrete module. It sends an open normal
+subgroup $`U` to $`H^1(G / U, M^U)` and an inclusion $`V \le U` to the direct explicit transition
+from the $`U`-level to the $`V`-level. -/
 -- The body is exposed because a cocone on this system is written with `H¹(G ⧸ U, M^U)` for its
 -- source objects and `explicitFiniteQuotientTransition1` for its arrows, so both fields have to
 -- reduce outside this module.
@@ -298,8 +311,8 @@ the `U`-level to the `V`-level. -/
       (leOfHom f.unop) (leOfHom g.unop)]
     rfl
 
-/-- The object at `U` of the explicit degree-one finite-quotient system is
-`H¹(G ⧸ U, M^U)`. -/
+/-- The object at {lean}`U` of the explicit degree-one finite-quotient system is
+$`H^1(G / U, M^U)`. -/
 @[simp]
 theorem explicitFiniteQuotientSystem1_obj (U : OpenNormalSubgroup G) :
     (explicitFiniteQuotientSystem1 G M).obj (Opposite.op U) =
@@ -307,7 +320,7 @@ theorem explicitFiniteQuotientSystem1_obj (U : OpenNormalSubgroup G) :
   by rfl
 
 /-- Under the object identifications above, every arrow of the explicit degree-one finite-quotient
-system is the direct transition built from `explicitMap1`. -/
+system is the direct transition built from {name}`explicitMap1`. -/
 @[simp]
 theorem explicitFiniteQuotientSystem1_map
     {U V : (OpenNormalSubgroup G)ᵒᵖ} (f : U ⟶ V) :
@@ -319,10 +332,11 @@ theorem explicitFiniteQuotientSystem1_map
 
 /-! ### Degree two -/
 
-/-- The explicit degree-two transition from the `U`-level to the `V`-level, for `V ≤ U`.
+/-- The explicit degree-two transition from the {lean}`U`-level to the {lean}`V`-level, for
+$`V \le U`.
 
 It is defined directly by compatible-pair functoriality from the quotient homomorphism
-`G ⧸ V → G ⧸ U` and the inclusion of invariant coefficients `M^U → M^V`. -/
+$`G / V \to G / U` and the inclusion of invariant coefficients $`M^U \to M^V`. -/
 noncomputable def explicitFiniteQuotientTransition2 (U V : OpenNormalSubgroup G) (hVU : V ≤ U) :
     H2 (G ⧸ U.toSubgroup) (FixedPoints.addSubgroup U.toSubgroup M) →+
       H2 (G ⧸ V.toSubgroup) (FixedPoints.addSubgroup V.toSubgroup M) :=
@@ -348,7 +362,7 @@ theorem explicitFiniteQuotientTransition2_mk {U V : OpenNormalSubgroup G} (hVU :
   explicitMap2_mk _ _ _ _ _ _ _ _ c
 
 /-- A degree-two finite-quotient transition is the compatible-pair pullback along the quotient
-homomorphism `G ⧸ V → G ⧸ U` and the inclusion of invariant coefficients `M^U → M^V`. -/
+homomorphism $`G / V \to G / U` and the inclusion of invariant coefficients $`M^U \to M^V`. -/
 theorem explicitFiniteQuotientTransition2_eq_explicitMap2 {U V : OpenNormalSubgroup G}
     (hVU : V ≤ U) :
     explicitFiniteQuotientTransition2 G M U V hVU =
@@ -379,8 +393,8 @@ theorem explicitFiniteQuotientTransition2_id (U : OpenNormalSubgroup G) :
       · exact fixedPointsInclusion_self M U.toSubgroup
     _ = AddMonoidHom.id _ := explicitMap2_id _ _
 
-/-- For `W ≤ V ≤ U`, the degree-two transition from the `U`-level to the `W`-level is the
-composite through the `V`-level. -/
+/-- For $`W \le V \le U`, the degree-two transition from the {lean}`U`-level to the {lean}`W`-level
+is the composite through the {lean}`V`-level. -/
 theorem explicitFiniteQuotientTransition2_comp (U V W : OpenNormalSubgroup G)
     (hVU : V ≤ U) (hWV : W ≤ V) :
     explicitFiniteQuotientTransition2 G M U W (hWV.trans hVU) =
@@ -391,8 +405,8 @@ theorem explicitFiniteQuotientTransition2_comp (U V W : OpenNormalSubgroup G)
       (explicitMap2_comp ..)
 
 /-- The explicit degree-two finite-quotient system of a discrete module. It sends an open normal
-subgroup `U` to `H²(G ⧸ U, M^U)` and an inclusion `V ≤ U` to the direct explicit transition from
-the `U`-level to the `V`-level. -/
+subgroup $`U` to $`H^2(G / U, M^U)` and an inclusion $`V \le U` to the direct explicit transition
+from the $`U`-level to the $`V`-level. -/
 -- The body is exposed because a cocone on this system is written with `H²(G ⧸ U, M^U)` for its
 -- source objects and `explicitFiniteQuotientTransition2` for its arrows, so both fields have to
 -- reduce outside this module.
@@ -411,8 +425,8 @@ the `U`-level to the `V`-level. -/
       (leOfHom f.unop) (leOfHom g.unop)]
     rfl
 
-/-- The object at `U` of the explicit degree-two finite-quotient system is
-`H²(G ⧸ U, M^U)`. -/
+/-- The object at {lean}`U` of the explicit degree-two finite-quotient system is
+$`H^2(G / U, M^U)`. -/
 @[simp]
 theorem explicitFiniteQuotientSystem2_obj (U : OpenNormalSubgroup G) :
     (explicitFiniteQuotientSystem2 G M).obj (Opposite.op U) =
@@ -420,7 +434,7 @@ theorem explicitFiniteQuotientSystem2_obj (U : OpenNormalSubgroup G) :
   by rfl
 
 /-- Under the object identifications above, every arrow of the explicit degree-two finite-quotient
-system is the direct transition built from `explicitMap2`. -/
+system is the direct transition built from {name}`explicitMap2`. -/
 @[simp]
 theorem explicitFiniteQuotientSystem2_map
     {U V : (OpenNormalSubgroup G)ᵒᵖ} (f : U ⟶ V) :

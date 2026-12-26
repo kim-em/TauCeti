@@ -12,83 +12,102 @@ public import TauCeti.Topology.Algebra.Group.TransversalWord
 import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 import Mathlib.GroupTheory.Index
 import TauCeti.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Corestriction in degrees zero, one and two
 
-For a finite-index subgroup `U` of a group `G` acting on an abelian group `M`, the corestriction
-attached to a transversal `t : G ⧸ U → G` is, in the three lowest degrees,
+For a finite-index subgroup $`U` of a group $`G` acting on an abelian group $`M`, the corestriction
+attached to a transversal $`t : G / U \to G` is, in the three lowest degrees,
 
-```text
+```
 cor⁰_t(m) = ∑ u : G ⧸ U, t u • m,
 (cor¹_t f) γ = ∑ u : G ⧸ U, t u • f (ℓᵗ_u γ),
 (cor²_t f) (γ, η) = ∑ u : G ⧸ U, t u • f (ℓᵗ_u γ, ℓᵗ_{γ⁻¹ • u} η),
 ```
 
-where `ℓᵗ_u(γ) = (t u)⁻¹ * γ * t (γ⁻¹ • u)` is the transversal word `TauCeti.lWord`.  In degree
-zero, if `m` is fixed by `U` then the sum is fixed by `G`; in degrees one and two, if `f` is a
-cocycle on `U` then `corⁱ_t f` is a cocycle on `G`, and `corⁱ_t` carries coboundaries to
-coboundaries.  All three therefore descend to additive maps `Hⁱ(U, M) → Hⁱ(G, M)`.  The transversal
-is kept variable until its independence has been proved, and the public maps `explicitCor0`,
-`explicitCor1` and `explicitCor2` then use `Quotient.out`.
+where $`\ell^t_u(\gamma) = t(u)^{-1} \gamma \, t(\gamma^{-1} \cdot u)` is the transversal word
+{name}`TauCeti.lWord`. In degree zero, if $`m` is fixed by $`U` then the sum is fixed by $`G`; in
+degrees one and two, if $`f` is a cocycle on $`U` then $`\operatorname{cor}^i_t(f)` is a cocycle on
+$`G`, and $`\operatorname{cor}^i_t` carries coboundaries to coboundaries. All three therefore
+descend to additive maps $`H^i(U, M) \to H^i(G, M)`. The transversal is kept variable until its
+independence has been proved, and the public maps
+{forward (full := TauCeti.ContCohomology.explicitCor0)}`explicitCor0`,
+{forward (full := TauCeti.ContCohomology.explicitCor1)}`explicitCor1` and
+{forward (full := TauCeti.ContCohomology.explicitCor2)}`explicitCor2` then use {name}`Quotient.out`.
 
-The factor `t u •` is essential for nontrivial coefficient actions.  It is exactly the identity
-`t u * ℓᵗ_u(γ) = γ * t (γ⁻¹ • u)` of `TauCeti.transversal_mul_lWord` that turns the `U`-cocycle
-law for `f` into the `G`-cocycle law for `cor¹_t f`; without the action factor the sums are not
-cocycles.  A trivial-action formula that omits it is correct for trivial coefficients and wrong in
-general.
+The factor $`t u \cdot` is essential for nontrivial coefficient actions. It is exactly the identity
+$`t(u) \cdot \mathcal{l}^t_u(\gamma) = \gamma \cdot t(\gamma^{-1} \cdot u)` of
+{name}`TauCeti.transversal_mul_lWord` that turns the $`U`-cocycle law for $`f` into the $`G`-cocycle
+law for $`\operatorname{cor}^1_t(f)`; without the action factor the sums are not cocycles. A
+trivial-action formula that omits it is correct for trivial coefficients and wrong in general.
 
-Degree one is where the two normalizations start to differ from degree zero.  Independence of the
+Degree one is where the two normalizations start to differ from degree zero. Independence of the
 transversal is no longer an equality of cochains but an explicit coboundary
-(`cochainsCor1_changeTransversal`), and `cor¹ ∘ res¹` is not the index on cochains either: it
-differs from it by the coboundary of `∑ u, c (t u)` (`cochainsCor1_res`).  Only after passing to
-cohomology do the clean statements `explicitCor1_changeTransversal` and `explicitCor1_comp_res1`
-hold.  Degree two repeats that pattern with longer correction terms: the two transversals differ
-by the coboundary of `γ ↦ ∑ u, t u • (f (d_u, ℓᵗ'_u γ) - f (ℓᵗ_u γ, d_{γ⁻¹ • u}))`
-(`cochainsCor2_changeTransversal`), and `cor² ∘ res²` differs from the index by the coboundary of
-`γ ↦ ∑ u, (c (t u, ℓᵗ_u γ) - c (γ, t u))` (`cochainsCor2_res`).
+({forward (full := TauCeti.ContCohomology.cochainsCor1_changeTransversal)}`cochainsCor1_changeTransversal`),
+and $`\operatorname{cor}^1 \circ \operatorname{res}^1` is not the index on cochains either: it
+differs from it by the coboundary of $`\sum_u c(t(u))`
+({forward (full := TauCeti.ContCohomology.cochainsCor1_res)}`cochainsCor1_res`). Only after passing
+to cohomology do the clean statements
+{forward (full := TauCeti.ContCohomology.explicitCor1_changeTransversal)}`explicitCor1_changeTransversal`
+and {forward (full := TauCeti.ContCohomology.explicitCor1_comp_res1)}`explicitCor1_comp_res1` hold.
+Degree two repeats that pattern with longer correction terms: the two transversals differ by the
+coboundary of
+$`\gamma \mapsto \sum_u t(u) \cdot (f(d_u, \ell^{t'}_u(\gamma)) - f(\ell^t_u(\gamma), d_{\gamma^{-1} \cdot u}))`
+({forward (full := TauCeti.ContCohomology.cochainsCor2_changeTransversal)}`cochainsCor2_changeTransversal`),
+and $`\operatorname{cor}^2 \circ \operatorname{res}^2` differs from the index by the coboundary of
+$`\gamma \mapsto \sum_u (c(t(u), \ell^t_u(\gamma)) - c(\gamma, t(u)))`
+({forward (full := TauCeti.ContCohomology.cochainsCor2_res)}`cochainsCor2_res`).
 
-Continuity is needed only for the passage from cochains to `H¹` and `H²`, and only through
-openness of `U`: `TauCeti.continuous_lWord` makes `γ ↦ ℓᵗ_u(γ)` continuous for an open `U` and
-*any* map `t`, and `TauCeti.continuous_lWord_inv_smul` does the same for the second transversal
-word of the degree-two sum, whose coset index moves with the first variable.  So no continuity is
-required of the transversal itself.
+Continuity is needed only for the passage from cochains to $`H^1` and $`H^2`, and only through
+openness of $`U`: {name}`TauCeti.continuous_lWord` makes $`\gamma \mapsto \mathcal{l}^t_u(\gamma)`
+continuous for an open $`U` and _any_ map $`t`, and {name}`TauCeti.continuous_lWord_inv_smul` does
+the same for the second transversal word of the degree-two sum, whose coset index moves with the
+first variable. So no continuity is required of the transversal itself.
 
 The degree-zero formulas and proof organization are adapted from the degree-zero portion of
 [Tau Ceti PR #4061](https://github.com/TauCetiProject/TauCeti/pull/4061).
 
 ## Main declarations
 
-* `TauCeti.ContCohomology.explicitCor0Transversal`: the norm for a variable transversal.
-* `TauCeti.ContCohomology.explicitCor0_changeTransversal`: independence of that transversal.
-* `TauCeti.ContCohomology.explicitCor0`: the canonical degree-zero corestriction.
-* `TauCeti.ContCohomology.explicitCor0_comp_res0`: the normalization
-  `cor⁰ ∘ res⁰ = (G : U) • id`.
-* `TauCeti.ContCohomology.cochainsCor1`: the degree-one corestriction cochain for a variable
-  transversal, with `cochainsCor1_isCocycle₁` and `cochainsCor1_mem_B1`.
-* `TauCeti.ContCohomology.cochainsCor1_changeTransversal` and
-  `TauCeti.ContCohomology.cochainsCor1_res`: the two cochain-level correction terms.
-* `TauCeti.ContCohomology.explicitCor1Transversal` and
-  `TauCeti.ContCohomology.explicitCor1`: degree-one corestriction on `H¹`, for a variable and for
-  the canonical transversal.
-* `TauCeti.ContCohomology.explicitCor1_comp_res1`: the normalization
-  `cor¹ ∘ res¹ = (G : U) • id` on `H¹`.
-* `TauCeti.ContCohomology.explicitCor1_explicitMap1_id`: degree-one corestriction is natural in
-  an equivariant coefficient map.
-* `TauCeti.ContCohomology.cochainsCor2`: the degree-two corestriction cochain for a variable
-  transversal, with `cochainsCor2_isCocycle₂` and `cochainsCor2_mem_B2`.
-* `TauCeti.ContCohomology.cochainsCor2_changeTransversal` and
-  `TauCeti.ContCohomology.cochainsCor2_res`: the two degree-two cochain-level correction terms.
-* `TauCeti.ContCohomology.explicitCor2Transversal` and
-  `TauCeti.ContCohomology.explicitCor2`: degree-two corestriction on `H²`, for a variable and for
-  the canonical transversal.
-* `TauCeti.ContCohomology.explicitCor2_comp_res2`: the normalization
-  `cor² ∘ res² = (G : U) • id` on `H²`.
+* {forward}`TauCeti.ContCohomology.explicitCor0Transversal`: the norm for a variable transversal.
+* {forward}`TauCeti.ContCohomology.explicitCor0_changeTransversal`: independence of that
+  transversal.
+* {forward}`TauCeti.ContCohomology.explicitCor0`: the canonical degree-zero corestriction.
+* {forward}`TauCeti.ContCohomology.explicitCor0_comp_res0`: the normalization
+  $`\operatorname{cor}^0 \circ \operatorname{res}^0 = (G : U) \cdot \operatorname{id}`.
+* {forward}`TauCeti.ContCohomology.cochainsCor1`: the degree-one corestriction cochain for a
+  variable transversal, with
+  {forward (full := TauCeti.ContCohomology.cochainsCor1_isCocycle₁)}`cochainsCor1_isCocycle₁` and
+  {forward (full := TauCeti.ContCohomology.cochainsCor1_mem_B1)}`cochainsCor1_mem_B1`.
+* {forward}`TauCeti.ContCohomology.cochainsCor1_changeTransversal` and
+  {forward}`TauCeti.ContCohomology.cochainsCor1_res`: the two cochain-level correction terms.
+* {forward}`TauCeti.ContCohomology.explicitCor1Transversal` and
+  {forward}`TauCeti.ContCohomology.explicitCor1`: degree-one corestriction on $`H^1`, for a variable
+  and for the canonical transversal.
+* {forward}`TauCeti.ContCohomology.explicitCor1_comp_res1`: the normalization
+  $`\operatorname{cor}^1 \circ \operatorname{res}^1 = (G : U) \cdot \operatorname{id}` on $`H^1`.
+* {forward}`TauCeti.ContCohomology.explicitCor1_explicitMap1_id`: degree-one corestriction is
+  natural in an equivariant coefficient map.
+* {forward}`TauCeti.ContCohomology.cochainsCor2`: the degree-two corestriction cochain for a
+  variable transversal, with
+  {forward (full := TauCeti.ContCohomology.cochainsCor2_isCocycle₂)}`cochainsCor2_isCocycle₂` and
+  {forward (full := TauCeti.ContCohomology.cochainsCor2_mem_B2)}`cochainsCor2_mem_B2`.
+* {forward}`TauCeti.ContCohomology.cochainsCor2_changeTransversal` and
+  {forward}`TauCeti.ContCohomology.cochainsCor2_res`: the two degree-two cochain-level correction
+  terms.
+* {forward}`TauCeti.ContCohomology.explicitCor2Transversal` and
+  {forward}`TauCeti.ContCohomology.explicitCor2`: degree-two corestriction on $`H^2`, for a variable
+  and for the canonical transversal.
+* {forward}`TauCeti.ContCohomology.explicitCor2_comp_res2`: the normalization
+  $`\operatorname{cor}^2 \circ \operatorname{res}^2 = (G : U) \cdot \operatorname{id}` on $`H^2`.
 
 ## References
 
-The normalization is Neukirch--Schmidt--Wingberg, *Cohomology of Number Fields*, 2nd ed.,
-(1.5.7), and Serre, *Local Fields*, VII §7 Proposition 6.  In positive degrees it is an identity
+The normalization is Neukirch--Schmidt--Wingberg, _Cohomology of Number Fields_, 2nd ed.,
+(1.5.7), and Serre, _Local Fields_, VII §7 Proposition 6.  In positive degrees it is an identity
 of cohomology classes; in degree zero, a cocycle is already an invariant element.
 -/
 
@@ -103,7 +122,8 @@ universe u v w
 variable (G : Type u) [Group G] (M : Type v) [AddCommGroup M] [DistribMulAction G M]
   (U : Subgroup G)
 
-/-- A `U`-fixed element is fixed by any element whose underlying value belongs to `U`. -/
+/-- A {lean}`U`-fixed element is fixed by any element whose underlying value belongs to {lean}`U`.
+-/
 private theorem smul_eq_self_of_mem {m : M} (hm : m ∈ H0 U M) {x : G} (hx : x ∈ U) :
     x • m = m :=
   (FixedPoints.mem_addSubgroup U M m).1 hm ⟨x, hx⟩
@@ -114,7 +134,7 @@ variable [U.FiniteIndex] {N : Type w} [AddCommMonoid N]
 
 attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
-/-- Translating the index of a finite sum over `G ⧸ U` permutes its terms. -/
+/-- Translating the index of a finite sum over $`G / U` permutes its terms. -/
 private theorem sum_translate (F : G ⧸ U → N) (γ : G) :
     ∑ u : G ⧸ U, F (γ • u) = ∑ u : G ⧸ U, F u :=
   Fintype.sum_equiv (MulAction.toPerm γ) _ _ fun _ => rfl
@@ -130,7 +150,7 @@ attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
 include ht
 
-/-- The transversal norm of a `U`-invariant element is `G`-invariant. -/
+/-- The transversal norm of a {lean}`U`-invariant element is {lean}`G`-invariant. -/
 theorem sum_transversal_smul_mem_H0 {m : M} (hm : m ∈ H0 U M) :
     ∑ u : G ⧸ U, t u • m ∈ H0 G M := by
   refine (FixedPoints.mem_addSubgroup G M _).2 fun γ => ?_
@@ -142,8 +162,8 @@ theorem sum_transversal_smul_mem_H0 {m : M} (hm : m ∈ H0 U M) :
         smul_eq_self_of_mem G M U hm (lWord_mem U t ht (γ • u) γ)]
     _ = ∑ u : G ⧸ U, t u • m := sum_translate G U (fun u => t u • m) γ
 
-/-- **Corestriction in degree zero for a variable transversal**, the norm
-`m ↦ ∑ u, t u • m : H⁰(U, M) → H⁰(G, M)`. -/
+/-- *Corestriction in degree zero for a variable transversal*, the norm
+$`m \mapsto \sum_u t(u) \cdot m : H^0(U, M) \to H^0(G, M)`. -/
 noncomputable def explicitCor0Transversal : H0 U M →+ H0 G M where
   toFun m := ⟨∑ u : G ⧸ U, t u • (m : M), sum_transversal_smul_mem_H0 G M U t ht m.property⟩
   map_zero' := by ext; simp
@@ -175,7 +195,8 @@ theorem map_explicitCor0Transversal {N : Type w} [AddCommGroup N]
   rw [hfm]
   simp [map_sum]
 
-/-- **`cor⁰_t ∘ res⁰ = (G : U) • id`** for a variable transversal. -/
+/-- *$`\operatorname{cor}^0_t \circ \operatorname{res}^0 = (G : U) \cdot \operatorname{id}`* for a
+variable transversal. -/
 theorem explicitCor0Transversal_comp_res0 (m : H0 G M) :
     explicitCor0Transversal G M U t ht (explicitRes0 G M U m) = U.index • m := by
   have hm : ∀ u : G ⧸ U, t u • (m : M) = m := fun u =>
@@ -189,8 +210,8 @@ variable [U.FiniteIndex]
 
 attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
-/-- **Independence of the transversal in degree zero.** Two transversals differ by a `U`-valued
-factor, which acts trivially on `H⁰(U, M)`, so their norms agree on the nose. -/
+/-- *Independence of the transversal in degree zero.* Two transversals differ by a {lean}`U`-valued
+factor, which acts trivially on $`H^0(U, M)`, so their norms agree on the nose. -/
 theorem explicitCor0_changeTransversal (t t' : G ⧸ U → G)
     (ht : ∀ u : G ⧸ U, (QuotientGroup.mk (t u) : G ⧸ U) = u)
     (ht' : ∀ u : G ⧸ U, (QuotientGroup.mk (t' u) : G ⧸ U) = u) :
@@ -200,13 +221,14 @@ theorem explicitCor0_changeTransversal (t t' : G ⧸ U → G)
   rw [← transversal_mul_transversalDiff U t t' u, ← smul_smul,
     smul_eq_self_of_mem G M U m.property (transversalDiff_mem U t t' ht ht' u)]
 
-/-- **Corestriction in degree zero**, the canonical norm
-`m ↦ ∑ u, Quotient.out u • m : H⁰(U, M) → H⁰(G, M)`. -/
+/-- *Corestriction in degree zero*, the canonical norm
+$`H^0(U, M) \to H^0(G, M)`, $`m \mapsto \sum_u \operatorname{out}(u) \cdot m`, where
+{name}`Quotient.out` picks a representative of each coset. -/
 noncomputable def explicitCor0 : H0 U M →+ H0 G M :=
   explicitCor0Transversal G M U Quotient.out Quotient.out_eq
 
 /-- The underlying coefficient of canonical degree-zero corestriction is the norm over
-`Quotient.out`. -/
+{name}`Quotient.out`. -/
 @[simp]
 theorem coe_explicitCor0 (m : H0 U M) :
     (explicitCor0 G M U m : M) = ∑ u : G ⧸ U, Quotient.out u • (m : M) := (rfl)
@@ -232,7 +254,8 @@ theorem map_explicitCor0 {N : Type w} [AddCommGroup N] [DistribMulAction G N]
       explicitCor0 G N U (f.fixedPointsMap U m) :=
   map_explicitCor0Transversal G M U Quotient.out Quotient.out_eq f m
 
-/-- **`cor⁰ ∘ res⁰ = (G : U) • id`** on `H⁰(G, M)`. -/
+/-- *$`\operatorname{cor}^0 \circ \operatorname{res}^0 = (G : U) \cdot \operatorname{id}`* on
+$`H^0(G, M)`. -/
 theorem explicitCor0_comp_res0 (m : H0 G M) :
     explicitCor0 G M U (explicitRes0 G M U m) = U.index • m :=
   explicitCor0Transversal_comp_res0 G M U Quotient.out Quotient.out_eq m
@@ -241,29 +264,29 @@ section DegreeOneCochain
 
 /-! ### The degree-one corestriction cochain
 
-No topology is needed to write `cor¹_t` down, to check that it carries `1`-cocycles to
-`1`-cocycles and `1`-coboundaries to `1`-coboundaries, or to compare two transversals. Continuity
-enters only in the next section, where the cochain is pushed to `H¹`. -/
+No topology is needed to write $`\operatorname{cor}^1_t` down, to check that it carries
+$`1`-cocycles to $`1`-cocycles and $`1`-coboundaries to $`1`-coboundaries, or to compare two
+transversals. Continuity enters only in the next section, where the cochain is pushed to $`H^1`. -/
 
 variable (t : G ⧸ U → G)
   (ht : ∀ u : G ⧸ U, (QuotientGroup.mk (t u) : G ⧸ U) = u)
 
 omit [U.FiniteIndex] in
-/-- The **Shapiro `1`-cochain** attached to `f : U → M` and a transversal `t : G ⧸ U → G`,
-mapping `γ : G` to the `G ⧸ U`-indexed family `u ↦ t u • f (ℓᵗ_u γ)`. -/
+/-- The *Shapiro $`1`-cochain* attached to $`f : U \to M` and a transversal $`t : G / U \to G`,
+mapping $`\gamma : G` to the $`G / U`-indexed family $`u \mapsto t(u) \cdot f(\ell^t_u(\gamma))`. -/
 noncomputable def shapiroCochain1 (f : U → M) (γ : G) (u : G ⧸ U) : M :=
   t u • f ⟨lWord U t u γ, lWord_mem U t ht u γ⟩
 
 omit [U.FiniteIndex] in
-/-- The defining formula for the Shapiro `1`-cochain. -/
+/-- The defining formula for the Shapiro $`1`-cochain. -/
 @[simp]
 theorem shapiroCochain1_apply (f : U → M) (γ : G) (u : G ⧸ U) :
     shapiroCochain1 G M U t ht f γ u = t u • f ⟨lWord U t u γ, lWord_mem U t ht u γ⟩ := by
   rfl
 
 omit [U.FiniteIndex] in
-/-- For a normalized transversal `t (⟦1⟧) = 1`, evaluating `shapiroCochain1` on `u ∈ U` at `⟦1⟧`
-recovers `f u`. -/
+/-- For a normalized transversal {lean}`t (⟦1⟧) = 1`, evaluating {name}`shapiroCochain1` on
+$`u \in U` at {lean}`⟦1⟧` recovers {lean}`f u`. -/
 theorem shapiroCochain1_apply_mk_one (ht1 : t (QuotientGroup.mk 1) = 1) (f : U → M) (u : U) :
     shapiroCochain1 G M U t ht f u.val (QuotientGroup.mk 1) = f u := by
   have hu : (⟨lWord U t (QuotientGroup.mk 1) u.val,
@@ -272,9 +295,10 @@ theorem shapiroCochain1_apply_mk_one (ht1 : t (QuotientGroup.mk 1) = 1) (f : U �
     simpa [ht1] using lWord_mk_one_of_mem U t u.property
   simp [shapiroCochain1_apply, ht1, hu]
 
-/-- **The degree-one corestriction cochain** for a transversal `t`,
-`(cor¹_t f) γ = ∑ u : G ⧸ U, shapiroCochain1 G M U t ht f γ u`, where `ℓᵗ` is the transversal word
-`TauCeti.lWord`, which lands in `U` by `TauCeti.lWord_mem`. -/
+/-- *The degree-one corestriction cochain* for a transversal {lean}`t`,
+$`(\operatorname{cor}^1_t f)(\gamma) = \sum_{u : G / U} \operatorname{shapiroCochain1}(G, M, U, t, ht, f, \gamma, u)`,
+where $`\mathcal{l}^t` is the transversal word {name}`TauCeti.lWord`, which lands in {lean}`U` by
+{name}`TauCeti.lWord_mem`. -/
 noncomputable def cochainsCor1 : (U → M) →+ (G → M) where
   toFun f γ := ∑ u : G ⧸ U, shapiroCochain1 G M U t ht f γ u
   map_zero' := by ext γ; simp [shapiroCochain1_apply]
@@ -286,12 +310,12 @@ theorem cochainsCor1_apply (f : U → M) (γ : G) :
     cochainsCor1 G M U t ht f γ =
       ∑ u : G ⧸ U, t u • f ⟨lWord U t u γ, lWord_mem U t ht u γ⟩ := (rfl)
 
-/-- Summing `shapiroCochain1` over `G ⧸ U` recovers `cochainsCor1`. -/
+/-- Summing {name}`shapiroCochain1` over $`G / U` recovers {name}`cochainsCor1`. -/
 theorem sum_shapiroCochain1_eq_cochainsCor1 (f : U → M) (γ : G) :
     ∑ u : G ⧸ U, shapiroCochain1 G M U t ht f γ u = cochainsCor1 G M U t ht f γ := by
   simp [cochainsCor1_apply, shapiroCochain1_apply]
 
-/-- For a trivial coefficient action the representative factor `t u •` disappears, and the
+/-- For a trivial coefficient action the representative factor $`t u \cdot` disappears, and the
 degree-one corestriction is the plain sum of the values of the cochain on the transversal words. -/
 theorem cochainsCor1_apply_of_smul_eq_self (htriv : ∀ (g : G) (m : M), g • m = m)
     (f : U → M) (γ : G) :
@@ -306,20 +330,23 @@ theorem map_cochainsCor1 {N : Type w} [AddCommGroup N] [DistribMulAction G N] (�
   simp [map_sum, hφ]
 
 omit [U.FiniteIndex] in
-/-- The `1`-cocycle law of a cochain `c` on `G` at the factorization
-`t (γ • u) * ℓᵗ_{γ • u}(γ) = γ * t u` of `TauCeti.transversal_smul_mul_lWord`: the value of `c` at
-the transversal word `ℓᵗ_{γ • u}(γ)`, translated by `t (γ • u)`, is
-`γ • c (t u) - c (t (γ • u)) + c γ`. -/
+/-- The $`1`-cocycle law of a cochain {lean}`c` on {lean}`G` at the factorization
+$`t(\gamma \cdot u) \cdot \mathcal{l}^t_{\gamma \cdot u}(\gamma) = \gamma \cdot t(u)` of
+{name}`TauCeti.transversal_smul_mul_lWord`: the value of {lean}`c` at the transversal word
+$`\mathcal{l}^t_{\gamma \cdot u}(\gamma)`, translated by {lean}`t (γ • u)`, is
+{lean}`γ • c (t u) - c (t (γ • u)) + c γ`. -/
 theorem smul_apply_lWord_of_isCocycle₁ {c : G → M} (hc : groupCohomology.IsCocycle₁ c) (γ : G)
     (u : G ⧸ U) : t (γ • u) • c (lWord U t (γ • u) γ) = γ • c (t u) - c (t (γ • u)) + c γ := by
   -- Both sides of the rearranged goal are cocycle expansions of `c (γ * t u)`.
   rw [sub_add_eq_add_sub, eq_sub_iff_add_eq, ← hc, ← hc, transversal_smul_mul_lWord]
 
 omit [U.FiniteIndex] in
-/-- The Shapiro `1`-cochain of a `1`-cocycle `f` satisfies the `1`-cocycle law for the induced
-action `(γ • F) u = γ • F (γ⁻¹ • u)`: by the factorization
-`ℓᵗ_u(γ * η) = ℓᵗ_u(γ) * ℓᵗ_{γ⁻¹ • u}(η)` of `TauCeti.lWord_mul_lWord`,
-`shapiroCochain1 f (γ * η) u = shapiroCochain1 f γ u + γ • shapiroCochain1 f η (γ⁻¹ • u)`. -/
+/-- The Shapiro $`1`-cochain of a $`1`-cocycle {lean}`f` satisfies the $`1`-cocycle law for the
+induced action $`(\gamma \cdot F) u = \gamma \cdot F (\gamma^{-1} \cdot u)`: by the factorization
+$`\mathcal{l}^t_u(\gamma \cdot \eta) = \mathcal{l}^t_u(\gamma) \cdot \mathcal{l}^t_{\gamma^{-1} \cdot u}(\eta)`
+of {name}`TauCeti.lWord_mul_lWord`,
+$`\operatorname{shapiroCochain1}(f, \gamma \eta, u) = \operatorname{shapiroCochain1}(f, \gamma, u) + \gamma \cdot \operatorname{shapiroCochain1}(f, \eta, \gamma^{-1} \cdot u)`.
+-/
 theorem shapiroCochain1_mul_apply {f : U → M} (hf : groupCohomology.IsCocycle₁ f)
     (γ η : G) (u : G ⧸ U) :
     shapiroCochain1 G M U t ht f (γ * η) u =
@@ -328,10 +355,12 @@ theorem shapiroCochain1_mul_apply {f : U → M} (hf : groupCohomology.IsCocycle�
   rw [← mk_lWord_mul_mk_lWord U t ht u γ η, hf, Subgroup.smul_def, smul_add, smul_smul,
     transversal_mul_lWord, add_comm]
 
-/-- **The corestriction of a `1`-cocycle is a `1`-cocycle.** The factor `t u •` is what makes this
-true: the transversal identity `t u * ℓᵗ_u(γ) = γ * t (γ⁻¹ • u)` of
-`TauCeti.transversal_mul_lWord` is what converts the `U`-cocycle law for `f` into the `G`-cocycle
-law for `cor¹_t f`, and the reindexed sum is what produces the leading `γ •`. -/
+/-- *The corestriction of a $`1`-cocycle is a $`1`-cocycle.* The factor $`t u \cdot` is what makes
+this true: the transversal identity
+$`t(u) \cdot \mathcal{l}^t_u(\gamma) = \gamma \cdot t(\gamma^{-1} \cdot u)` of
+{name}`TauCeti.transversal_mul_lWord` is what converts the {lean}`U`-cocycle law for {lean}`f` into
+the {lean}`G`-cocycle law for $`\operatorname{cor}^1_t(f)`, and the reindexed sum is what produces
+the leading $`\gamma \cdot`. -/
 theorem cochainsCor1_isCocycle₁ {f : U → M} (hf : groupCohomology.IsCocycle₁ f) :
     groupCohomology.IsCocycle₁ (cochainsCor1 G M U t ht f) := by
   intro γ η
@@ -353,7 +382,7 @@ theorem cochainsCor1_d0 (m : M) :
   rw [Finset.sum_congr rfl fun u _ => key u, Finset.sum_sub_distrib, ← Finset.smul_sum,
     sum_translate G U (fun u => t u • m) γ⁻¹]
 
-/-- The degree-one corestriction cochain preserves `1`-coboundaries. -/
+/-- The degree-one corestriction cochain preserves $`1`-coboundaries. -/
 theorem cochainsCor1_mem_B1 {f : U → M} (hf : f ∈ B1 U M) :
     cochainsCor1 G M U t ht f ∈ B1 G M := by
   obtain ⟨m, hm⟩ := mem_B1_iff.1 hf
@@ -362,9 +391,10 @@ theorem cochainsCor1_mem_B1 {f : U → M} (hf : f ∈ B1 U M) :
   exact d0_mem_B1 _
 
 omit [U.FiniteIndex] in
-/-- The summand identity behind `cochainsCor1_changeTransversal`. For a `1`-cocycle `f` on `U`,
-with `D v ∈ U` the transversal difference `(t v)⁻¹ * t' v`, the `t'`-summand at `u` is the
-`t`-summand plus `γ • (t (γ⁻¹ • u) • f (D (γ⁻¹ • u))) - t u • f (D u)`. -/
+/-- The summand identity behind {forward}`cochainsCor1_changeTransversal`. For a $`1`-cocycle
+{lean}`f` on {lean}`U`, with $`D v \in U` the transversal difference $`t(v)^{-1} t'(v)`, the
+{lean}`t'`-summand at {lean}`u` is the {lean}`t`-summand plus
+{lean}`γ • (t (γ⁻¹ • u) • f (D (γ⁻¹ • u))) - t u • f (D u)`. -/
 private theorem cochainsCor1_changeTransversal_summand (t' : G ⧸ U → G)
     (ht' : ∀ u : G ⧸ U, (QuotientGroup.mk (t' u) : G ⧸ U) = u) (D : G ⧸ U → U)
     (hD : ∀ v, (D v : G) = transversalDiff U t t' v) {f : U → M} (hf : groupCohomology.IsCocycle₁ f)
@@ -385,10 +415,10 @@ private theorem cochainsCor1_changeTransversal_summand (t' : G ⧸ U → G)
     eq_sub_of_add_eq h1.symm, smul_sub, smul_add, Subgroup.mk_smul, smul_smul,
     transversal_mul_lWord, mul_smul]
 
-/-- **Change of transversal in degree one, as an explicit coboundary.** Two transversals give
-corestriction cochains differing by `d⁰` of the degree-zero corestriction of the values of `f` on
-the transversal difference `TauCeti.transversalDiff`. Unlike in degree zero, the two cochains need
-not agree; their classes in `H¹(G, M)` agree. -/
+/-- *Change of transversal in degree one, as an explicit coboundary.* Two transversals give
+corestriction cochains differing by $`d^0` of the degree-zero corestriction of the values of
+{lean}`f` on the transversal difference {name}`TauCeti.transversalDiff`. Unlike in degree zero, the
+two cochains need not agree; their classes in $`H^1(G, M)` agree. -/
 theorem cochainsCor1_changeTransversal (t' : G ⧸ U → G)
     (ht' : ∀ u : G ⧸ U, (QuotientGroup.mk (t' u) : G ⧸ U) = u)
     {f : U → M} (hf : groupCohomology.IsCocycle₁ f) :
@@ -404,10 +434,13 @@ theorem cochainsCor1_changeTransversal (t' : G ⧸ U → G)
     sum_translate G U (fun u => t u • f (D u)) γ⁻¹]
   abel
 
-/-- **`cor¹_t ∘ res¹` on cochains**, with its correction term: for a `1`-cocycle `c` on `G`,
-`cor¹_t (res c) = (G : U) • c + d⁰ (∑ u, c (t u))`. The correction term is genuinely there — unlike
-in degree zero, `cor ∘ res` is *not* multiplication by the index on cochains — and it is a
-coboundary, which is what makes `TauCeti.ContCohomology.explicitCor1_comp_res1` true on classes. -/
+/-- *$`\operatorname{cor}^1_t \circ \operatorname{res}^1` on cochains*, with its correction term:
+for a $`1`-cocycle {lean}`c` on {lean}`G`,
+$`\operatorname{cor}^1_t(\operatorname{res}(c)) = (G : U) \cdot c + d^0(\sum_u c(t(u)))`. The
+correction term is genuinely there — unlike in degree zero,
+$`\operatorname{cor} \circ \operatorname{res}` is _not_ multiplication by the index on cochains —
+and it is a coboundary, which is what makes {forward}`TauCeti.ContCohomology.explicitCor1_comp_res1`
+true on classes. -/
 theorem cochainsCor1_res {c : G → M} (hc : groupCohomology.IsCocycle₁ c) :
     cochainsCor1 G M U t ht (fun x : U => c (x : G)) =
       U.index • c + d0 G M (∑ u : G ⧸ U, c (t u)) := by
@@ -424,10 +457,10 @@ end DegreeOneCochain
 
 section DegreeOne
 
-/-! ### Corestriction on `H¹`
+/-! ### Corestriction on $`H^1`
 
-Openness of `U` makes every corestriction cochain continuous, so the cochain layer above descends
-to `H¹ = Z¹/B¹`. -/
+Openness of $`U` makes every corestriction cochain continuous, so the cochain layer above descends
+to $`H^1 = Z^1/B^1`. -/
 
 section Continuity
 
@@ -439,14 +472,16 @@ variable [TopologicalSpace G] [SeparatelyContinuousMul G]
 include hU
 
 omit [U.FiniteIndex] [ContinuousAdd M] in
-/-- The Shapiro `1`-cochain of a continuous cochain along an open subgroup `U` is continuous. -/
+/-- The Shapiro $`1`-cochain of a continuous cochain along an open subgroup {lean}`U` is continuous.
+-/
 theorem continuous_shapiroCochain1 {f : U → M} (hf : Continuous f) :
     Continuous (shapiroCochain1 G M U t ht f) :=
   continuous_pi fun u => (continuous_const_smul (t u)).comp <|
     hf.comp ((continuous_lWord U t hU u).subtype_mk _)
 
-/-- The corestriction of a continuous cochain along an *open* subgroup is continuous. Continuity
-of the transversal `t` is not required: `TauCeti.continuous_lWord` needs only openness of `U`. -/
+/-- The corestriction of a continuous cochain along an _open_ subgroup is continuous. Continuity of
+the transversal {lean}`t` is not required: {name}`TauCeti.continuous_lWord` needs only openness of
+{lean}`U`. -/
 theorem continuous_cochainsCor1 {f : U → M} (hf : Continuous f) :
     Continuous (cochainsCor1 G M U t ht f) := by
   rw [funext fun γ => (sum_shapiroCochain1_eq_cochainsCor1 G M U t ht f γ).symm]
@@ -464,13 +499,13 @@ variable [TopologicalSpace G] [SeparatelyContinuousMul G]
 
 include hU
 
-/-- The degree-one corestriction cochain preserves continuous `1`-cocycles. -/
+/-- The degree-one corestriction cochain preserves continuous $`1`-cocycles. -/
 theorem cochainsCor1_mem_Z1 {f : U → M} (hf : f ∈ Z1 U M) :
     cochainsCor1 G M U t ht f ∈ Z1 G M :=
   mem_Z1_iff.2 ⟨continuous_cochainsCor1 G M U t ht hU (mem_Z1_iff.1 hf).1,
     cochainsCor1_isCocycle₁ G M U t ht (mem_Z1_iff.1 hf).2⟩
 
-/-- **Corestriction in degree one for a variable transversal, on continuous cocycles.** -/
+/-- *Corestriction in degree one for a variable transversal, on continuous cocycles.* -/
 noncomputable def cocyclesCor1 : Z1 U M →+ Z1 G M :=
   AddMonoidHom.codRestrict ((cochainsCor1 G M U t ht).domRestrict (Z1 U M)) (Z1 G M)
     fun f => cochainsCor1_mem_Z1 G M U t ht hU f.property
@@ -489,12 +524,12 @@ variable [TopologicalSpace G] [SeparatelyContinuousMul G]
 
 include hU
 
-/-- **Corestriction in degree one for a variable transversal.** -/
+/-- *Corestriction in degree one for a variable transversal.* -/
 noncomputable def explicitCor1Transversal : H1 U M →+ H1 G M :=
   QuotientAddGroup.map ((B1 U M).addSubgroupOf (Z1 U M)) ((B1 G M).addSubgroupOf (Z1 G M))
     (cocyclesCor1 G M U t ht hU) fun _ hc => cochainsCor1_mem_B1 G M U t ht hc
 
-/-- Degree-one corestriction sends the class of a continuous `1`-cocycle to the class of its
+/-- Degree-one corestriction sends the class of a continuous $`1`-cocycle to the class of its
 corestriction cochain. -/
 @[simp]
 theorem explicitCor1Transversal_mk (f : Z1 U M) :
@@ -502,9 +537,9 @@ theorem explicitCor1Transversal_mk (f : Z1 U M) :
       (cocyclesCor1 G M U t ht hU f : H1 G M) :=
   QuotientAddGroup.map_mk _ _ _ _ f
 
-/-- **Independence of the transversal in degree one.** Two transversals give the same map on
-`H¹(U, M)`, because by `TauCeti.ContCohomology.cochainsCor1_changeTransversal` their corestriction
-cochains differ by a `1`-coboundary. -/
+/-- *Independence of the transversal in degree one.* Two transversals give the same map on
+$`H^1(U, M)`, because by {name}`TauCeti.ContCohomology.cochainsCor1_changeTransversal` their
+corestriction cochains differ by a $`1`-coboundary. -/
 theorem explicitCor1_changeTransversal (t' : G ⧸ U → G)
     (ht' : ∀ u : G ⧸ U, (QuotientGroup.mk (t' u) : G ⧸ U) = u) :
     explicitCor1Transversal G M U t ht hU = explicitCor1Transversal G M U t' ht' hU := by
@@ -517,7 +552,7 @@ theorem explicitCor1_changeTransversal (t' : G ⧸ U → G)
       sub_add_eq_sub_sub, sub_self, zero_sub]
     exact neg_mem (d0_mem_B1 _)
 
-/-- **Corestriction in degree one**, at the canonical transversal `Quotient.out`. -/
+/-- *Corestriction in degree one*, at the canonical transversal {name}`Quotient.out`. -/
 noncomputable def explicitCor1 : H1 U M →+ H1 G M :=
   explicitCor1Transversal G M U Quotient.out Quotient.out_eq hU
 
@@ -526,16 +561,17 @@ theorem explicitCor1_eq_transversal :
     explicitCor1 G M U hU = explicitCor1Transversal G M U t ht hU :=
   explicitCor1_changeTransversal G M U Quotient.out Quotient.out_eq hU t ht
 
-/-- Canonical degree-one corestriction sends the class of a continuous `1`-cocycle to the class of
-its corestriction cochain over `Quotient.out`. -/
+/-- Canonical degree-one corestriction sends the class of a continuous $`1`-cocycle to the class of
+its corestriction cochain over {name}`Quotient.out`. -/
 @[simp]
 theorem explicitCor1_mk (f : Z1 U M) :
     explicitCor1 G M U hU (f : H1 U M) =
       (cocyclesCor1 G M U Quotient.out Quotient.out_eq hU f : H1 G M) :=
   explicitCor1Transversal_mk G M U Quotient.out Quotient.out_eq hU f
 
-/-- **`cor¹_t ∘ res¹ = (G : U) • id`** on `H¹(G, M)`, for a variable transversal. On cochains the
-two sides differ by the coboundary recorded in `TauCeti.ContCohomology.cochainsCor1_res`. -/
+/-- *$`\operatorname{cor}^1_t \circ \operatorname{res}^1 = (G : U) \cdot \operatorname{id}`* on
+$`H^1(G, M)`, for a variable transversal. On cochains the two sides differ by the coboundary
+recorded in {name}`TauCeti.ContCohomology.cochainsCor1_res`. -/
 theorem explicitCor1Transversal_comp_res1 (x : H1 G M) :
     explicitCor1Transversal G M U t ht hU (explicitRes1 G M U x) = U.index • x := by
   induction x using QuotientAddGroup.induction_on with
@@ -556,14 +592,16 @@ theorem explicitCor1Transversal_comp_res1 (x : H1 G M) :
     rw [hcoe, add_sub_cancel_left]
     exact d0_mem_B1 _
 
-/-- **`cor¹ ∘ res¹ = (G : U) • id`** on `H¹(G, M)`. -/
+/-- *$`\operatorname{cor}^1 \circ \operatorname{res}^1 = (G : U) \cdot \operatorname{id}`* on
+$`H^1(G, M)`. -/
 theorem explicitCor1_comp_res1 (x : H1 G M) :
     explicitCor1 G M U hU (explicitRes1 G M U x) = U.index • x :=
   explicitCor1Transversal_comp_res1 G M U Quotient.out Quotient.out_eq hU x
 
-/-- **Degree-one corestriction is natural in the coefficients**: for a continuous `G`-equivariant
-`f : M →+ N`, applying `f` on `H¹(U, -)` and then corestricting agrees with corestricting and then
-applying `f`. On cochains this is `TauCeti.ContCohomology.map_cochainsCor1`. -/
+/-- *Degree-one corestriction is natural in the coefficients*: for a continuous
+{lean}`G`-equivariant {lean}`f : M →+ N`, applying {lean}`f` on $`H^1(U, -)` and then corestricting
+agrees with corestricting and then applying {lean}`f`. On cochains this is
+{name}`TauCeti.ContCohomology.map_cochainsCor1`. -/
 theorem explicitCor1_explicitMap1_id {N : Type w} [AddCommGroup N] [DistribMulAction G N]
     [TopologicalSpace N] [IsTopologicalAddGroup N] [ContinuousSMul G N]
     (f : M →+ N) (hf : Continuous f) (hequiv : ∀ (g : G) (m : M), f (g • m) = g • f m)
@@ -587,19 +625,20 @@ section DegreeTwoCochain
 
 /-! ### The degree-two corestriction cochain
 
-As in degree one, nothing in this section needs a topology: the `2`-cocycle law for `cor²_t`, the
-comparison of two transversals and the correction term of `cor² ∘ res²` are all identities of
-plain cochains. Continuity enters only in the next section, where the cochain is pushed to `H²`. -/
+As in degree one, nothing in this section needs a topology: the $`2`-cocycle law for
+$`\operatorname{cor}^2_t`, the comparison of two transversals and the correction term of
+$`\operatorname{cor}^2 \circ \operatorname{res}^2` are all identities of plain cochains. Continuity
+enters only in the next section, where the cochain is pushed to $`H^2`. -/
 
 variable (t : G ⧸ U → G)
   (ht : ∀ u : G ⧸ U, (QuotientGroup.mk (t u) : G ⧸ U) = u)
 
-/-- **The degree-two corestriction cochain** for a transversal `t`,
-`(cor²_t f) (γ, η) = ∑ u : G ⧸ U, t u • f (ℓᵗ_u γ, ℓᵗ_{γ⁻¹ • u} η)`.
+/-- *The degree-two corestriction cochain* for a transversal {lean}`t`,
+$`(\operatorname{cor}^2_t f)(\gamma, \eta) = \sum_{u : G / U} t(u) \cdot f(\ell^t_u(\gamma), \ell^t_{\gamma^{-1} \cdot u}(\eta))`.
 
-Both transversal words lie in `U` by `TauCeti.lWord_mem`. The coset index of the *second* one is
-translated by `γ⁻¹`, exactly as in the transversal cocycle law
-`TauCeti.lWord_mul_lWord`; that translation is what makes the sum a `2`-cocycle. -/
+Both transversal words lie in {lean}`U` by {name}`TauCeti.lWord_mem`. The coset index of the
+_second_ one is translated by $`\gamma^{-1}`, exactly as in the transversal cocycle law
+{name}`TauCeti.lWord_mul_lWord`; that translation is what makes the sum a $`2`-cocycle. -/
 noncomputable def cochainsCor2 : (U × U → M) →+ (G × G → M) where
   toFun f q := ∑ u : G ⧸ U, t u • f (⟨lWord U t u q.1, lWord_mem U t ht u q.1⟩,
     ⟨lWord U t (q.1⁻¹ • u) q.2, lWord_mem U t ht (q.1⁻¹ • u) q.2⟩)
@@ -613,7 +652,7 @@ theorem cochainsCor2_apply (f : U × U → M) (γ η : G) :
       ∑ u : G ⧸ U, t u • f (⟨lWord U t u γ, lWord_mem U t ht u γ⟩,
         ⟨lWord U t (γ⁻¹ • u) η, lWord_mem U t ht (γ⁻¹ • u) η⟩) := (rfl)
 
-/-- For a trivial coefficient action the representative factor `t u •` disappears, and the
+/-- For a trivial coefficient action the representative factor $`t u \cdot` disappears, and the
 degree-two corestriction is the plain sum of the values of the cochain on the transversal words. -/
 theorem cochainsCor2_apply_of_smul_eq_self (htriv : ∀ (g : G) (m : M), g • m = m)
     (f : U × U → M) (γ η : G) :
@@ -630,12 +669,13 @@ theorem map_cochainsCor2 {N : Type w} [AddCommGroup N] [DistribMulAction G N] (�
       cochainsCor2 G N U t ht (fun q => φ (f q)) (γ, η) := by
   simp [map_sum, hφ]
 
-/-- **The corestriction of a `2`-cocycle is a `2`-cocycle.** The three arguments to which the
-`U`-cocycle law of `f` is applied are `ℓᵗ_u(γ)`, `ℓᵗ_{γ⁻¹ • u}(η)` and `ℓᵗ_{(γη)⁻¹ • u}(ζ)`; their
-two consecutive products are `ℓᵗ_u(γη)` and `ℓᵗ_{γ⁻¹ • u}(ηζ)` by
-`TauCeti.lWord_mul_lWord`, which is what matches the four terms of the law with the four
-corestriction sums. The leading `γ •` comes, as in degree one, from
-`TauCeti.transversal_mul_lWord` together with a translation of the summation index. -/
+/-- *The corestriction of a $`2`-cocycle is a $`2`-cocycle.* The three arguments to which the
+{lean}`U`-cocycle law of {lean}`f` is applied are $`\mathcal{l}^t_u(\gamma)`,
+$`\mathcal{l}^t_{\gamma^{-1} \cdot u}(\eta)` and $`\ell^t_{(\gamma\eta)^{-1} \cdot u}(\zeta)`; their
+two consecutive products are $`\ell^t_u(\gamma\eta)` and $`\ell^t_{\gamma^{-1} \cdot u}(\eta\zeta)`
+by {name}`TauCeti.lWord_mul_lWord`, which is what matches the four terms of the law with the four
+corestriction sums. The leading $`\gamma \cdot` comes, as in degree one, from
+{name}`TauCeti.transversal_mul_lWord` together with a translation of the summation index. -/
 theorem cochainsCor2_isCocycle₂ {f : U × U → M} (hf : groupCohomology.IsCocycle₂ f) :
     groupCohomology.IsCocycle₂ (cochainsCor2 G M U t ht f) := by
   intro γ η ζ
@@ -662,8 +702,8 @@ theorem cochainsCor2_isCocycle₂ {f : U × U → M} (hf : groupCohomology.IsCoc
     sum_translate G U (fun u : G ⧸ U => t u • f (⟨lWord U t u η, lWord_mem U t ht u η⟩,
       ⟨lWord U t (η⁻¹ • u) ζ, lWord_mem U t ht (η⁻¹ • u) ζ⟩)) γ⁻¹]
 
-/-- **Corestriction commutes with the degree-one differential**: the degree-two corestriction of
-`d¹ c` is `d¹` of the degree-one corestriction of `c`. -/
+/-- *Corestriction commutes with the degree-one differential*: the degree-two corestriction of
+$`d^1 c` is $`d^1` of the degree-one corestriction of {lean}`c`. -/
 theorem cochainsCor2_d1 (c : U → M) :
     cochainsCor2 G M U t ht (d1 U M c) = d1 G M (cochainsCor1 G M U t ht c) := by
   ext q
@@ -686,10 +726,13 @@ theorem cochainsCor2_d1 (c : U → M) :
       (fun u : G ⧸ U => t u • c ⟨lWord U t u η, lWord_mem U t ht u η⟩) γ⁻¹]
 
 omit [U.FiniteIndex] in
-/-- The summand identity behind `cochainsCor2_changeTransversal`. For a `2`-cocycle `f` on `U`,
-with `D v ∈ U` the transversal difference `(t v)⁻¹ * t' v`, the `t'`-summand at `u` is the
-`t`-summand plus the `u`-summand of `d¹` of the correction cochain
-`γ ↦ ∑ v, t v • (f (D v, ℓᵗ'_v γ) - f (ℓᵗ_v γ, D (γ⁻¹ • v)))`, before reindexing. -/
+/-- The summand identity behind {forward}`cochainsCor2_changeTransversal`. For a $`2`-cocycle
+{lean}`f` on {lean}`U`, with $`D v \in U` the transversal difference $`t(v)^{-1} t'(v)`, the
+{lean}`t'`-summand at {lean}`u` is the {lean}`t`-summand plus the {lean}`u`-summand of $`d^1` of the
+correction cochain
+$`\gamma \mapsto \sum_v t(v) \cdot (f(D(v), \ell^{t'}_v(\gamma)) - f(\ell^t_v(\gamma), D(\gamma^{-1} \cdot v)))`,
+before reindexing.
+-/
 private theorem cochainsCor2_changeTransversal_summand (t' : G ⧸ U → G)
     (ht' : ∀ u : G ⧸ U, (QuotientGroup.mk (t' u) : G ⧸ U) = u) (D : G ⧸ U → U)
     (hD : ∀ v, (D v : G) = transversalDiff U t t' v) {f : U × U → M}
@@ -721,15 +764,15 @@ private theorem cochainsCor2_changeTransversal_summand (t' : G ⧸ U → G)
   simp only [smul_add, smul_sub, Subgroup.mk_smul, smul_smul, transversal_mul_lWord]
   abel
 
-/-- **Change of transversal in degree two, as an explicit coboundary.** Two transversals give
-degree-two corestriction cochains differing by `d¹` of the `1`-cochain
+/-- *Change of transversal in degree two, as an explicit coboundary.* Two transversals give
+degree-two corestriction cochains differing by $`d^1` of the $`1`-cochain
 
-```text
+```
 γ ↦ ∑ u, t u • (f (d_u, ℓᵗ'_u γ) - f (ℓᵗ_u γ, d_{γ⁻¹ • u})),
 ```
 
-built from the transversal difference `TauCeti.transversalDiff`. As in degree one the two cochains
-need not agree; their classes in `H²(G, M)` agree. -/
+built from the transversal difference {name}`TauCeti.transversalDiff`. As in degree one the two
+cochains need not agree; their classes in $`H^2(G, M)` agree. -/
 theorem cochainsCor2_changeTransversal (t' : G ⧸ U → G)
     (ht' : ∀ u : G ⧸ U, (QuotientGroup.mk (t' u) : G ⧸ U) = u)
     {f : U × U → M} (hf : groupCohomology.IsCocycle₂ f) :
@@ -752,9 +795,10 @@ theorem cochainsCor2_changeTransversal (t' : G ⧸ U → G)
   abel
 
 omit [U.FiniteIndex] in
-/-- The summand identity behind `cochainsCor2_res`. For a `2`-cocycle `c` on `G`, the `u`-summand
-of `cor²_t (res c)` at `(γ, η)` is `c (γ, η)` plus terms that sum, after reindexing, to `d¹` of the
-correction cochain `γ ↦ ∑ v, (c (t v, ℓᵗ_v γ) - c (γ, t v))`. -/
+/-- The summand identity behind {forward}`cochainsCor2_res`. For a $`2`-cocycle {lean}`c` on
+{lean}`G`, the {lean}`u`-summand of $`\operatorname{cor}^2_t(\operatorname{res}(c))` at
+$`(\gamma, \eta)` is {lean}`c (γ, η)` plus terms that sum, after reindexing, to $`d^1` of the
+correction cochain $`\gamma \mapsto \sum_v (c(t(v), \ell^t_v(\gamma)) - c(\gamma, t(v)))`. -/
 private theorem cochainsCor2_res_summand {c : G × G → M} (hc : groupCohomology.IsCocycle₂ c)
     (γ η : G) (u : G ⧸ U) :
     t u • c (lWord U t u γ, lWord U t (γ⁻¹ • u) η) =
@@ -767,11 +811,12 @@ private theorem cochainsCor2_res_summand {c : G × G → M} (hc : groupCohomolog
     (transversal_mul_lWord U t (γ⁻¹ • u) η), lWord_mul_lWord, mul_inv_rev, mul_smul]
   abel
 
-/-- **`cor²_t ∘ res²` on cochains**, with its correction term: for a `2`-cocycle `c` on
-`G`, `cor²_t (res c) = (G : U) • c + d¹ k` with
-`k γ = ∑ u, (c (t u, ℓᵗ_u γ) - c (γ, t u))`.
-The correction term is a coboundary, which is what makes
-`TauCeti.ContCohomology.explicitCor2_comp_res2` true on classes. -/
+/-- *$`\operatorname{cor}^2_t \circ \operatorname{res}^2` on cochains*, with its correction term:
+for a $`2`-cocycle {lean}`c` on {lean}`G`,
+$`\operatorname{cor}^2_t(\operatorname{res}(c)) = (G : U) \cdot c + d^1(k)` with
+$`k(\gamma) = \sum_u (c(t(u), \ell^t_u(\gamma)) - c(\gamma, t(u)))`. The correction term is a
+coboundary, which is what makes {forward}`TauCeti.ContCohomology.explicitCor2_comp_res2` true on
+classes. -/
 theorem cochainsCor2_res {c : G × G → M} (hc : groupCohomology.IsCocycle₂ c) :
     cochainsCor2 G M U t ht (fun q : U × U => c ((q.1 : G), (q.2 : G))) =
       U.index • c + d1 G M (fun γ => ∑ u : G ⧸ U, (c (t u, lWord U t u γ) - c (γ, t u))) := by
@@ -792,15 +837,15 @@ end DegreeTwoCochain
 
 section DegreeTwo
 
-/-! ### Corestriction on `H²`
+/-! ### Corestriction on $`H^2`
 
-Openness of `U` makes every degree-two corestriction cochain continuous — through
-`TauCeti.continuous_lWord` and `TauCeti.continuous_lWord_inv_smul`, one for each of the two
-transversal words — so the cochain layer above descends to `H² = Z²/B²`.
+Openness of $`U` makes every degree-two corestriction cochain continuous — through
+{name}`TauCeti.continuous_lWord` and {name}`TauCeti.continuous_lWord_inv_smul`, one for each of the
+two transversal words — so the cochain layer above descends to $`H^2 = Z^2/B^2`.
 
-The cochain and cocycle maps need only separately continuous multiplication on `G` and continuity
-of each fixed scalar action on `M`. Passing to `H²` additionally needs jointly continuous
-multiplication on `G` and a jointly continuous action, so that coboundaries are continuous.
+The cochain and cocycle maps need only separately continuous multiplication on $`G` and continuity
+of each fixed scalar action on $`M`. Passing to $`H^2` additionally needs jointly continuous
+multiplication on $`G` and a jointly continuous action, so that coboundaries are continuous.
 Continuity of inversion is unnecessary. -/
 
 section Continuity
@@ -812,8 +857,8 @@ variable [TopologicalSpace G] [SeparatelyContinuousMul G]
 
 include hU
 
-/-- The degree-two corestriction of a continuous cochain along an *open* subgroup is continuous.
-As in degree one, no continuity is required of the transversal `t`. -/
+/-- The degree-two corestriction of a continuous cochain along an _open_ subgroup is continuous.
+As in degree one, no continuity is required of the transversal {lean}`t`. -/
 theorem continuous_cochainsCor2 {f : U × U → M} (hf : Continuous f) :
     Continuous (cochainsCor2 G M U t ht f) := by
   -- Put the cochain in the pointwise-sum form `continuous_finsetSum` expects.
@@ -837,27 +882,27 @@ variable [TopologicalSpace G] [SeparatelyContinuousMul G]
 
 include hU
 
-/-- The degree-two corestriction cochain preserves continuous `2`-cocycles. -/
+/-- The degree-two corestriction cochain preserves continuous $`2`-cocycles. -/
 theorem cochainsCor2_mem_Z2 {f : U × U → M} (hf : f ∈ Z2 U M) :
     cochainsCor2 G M U t ht f ∈ Z2 G M :=
   mem_Z2_iff.2 ⟨continuous_cochainsCor2 G M U t ht hU (mem_Z2_iff.1 hf).1,
     cochainsCor2_isCocycle₂ G M U t ht (mem_Z2_iff.1 hf).2⟩
 
-/-- The degree-two corestriction cochain preserves `2`-coboundaries: by
-`TauCeti.ContCohomology.cochainsCor2_d1` it sends `d¹ c` to `d¹` of the degree-one corestriction of
-`c`, which is continuous because `U` is open. -/
+/-- The degree-two corestriction cochain preserves $`2`-coboundaries: by
+{name}`TauCeti.ContCohomology.cochainsCor2_d1` it sends $`d^1 c` to $`d^1` of the degree-one
+corestriction of $`c`, which is continuous because {lean}`U` is open. -/
 theorem cochainsCor2_mem_B2 {f : U × U → M} (hf : f ∈ B2 U M) :
     cochainsCor2 G M U t ht f ∈ B2 G M := by
   obtain ⟨c, hc, rfl⟩ := mem_B2_iff.1 hf
   rw [cochainsCor2_d1]
   exact mem_B2_iff.2 ⟨_, continuous_cochainsCor1 G M U t ht hU hc, rfl⟩
 
-/-- **Corestriction in degree two for a variable transversal, on continuous cocycles.** -/
+/-- *Corestriction in degree two for a variable transversal, on continuous cocycles.* -/
 noncomputable def cocyclesCor2 : Z2 U M →+ Z2 G M :=
   AddMonoidHom.codRestrict ((cochainsCor2 G M U t ht).domRestrict (Z2 U M)) (Z2 G M)
     fun f => cochainsCor2_mem_Z2 G M U t ht hU f.property
 
-/-- The underlying cochain of the corestriction of a continuous `2`-cocycle. -/
+/-- The underlying cochain of the corestriction of a continuous $`2`-cocycle. -/
 @[simp]
 theorem coe_cocyclesCor2 (f : Z2 U M) :
     (cocyclesCor2 G M U t ht hU f : G × G → M) = cochainsCor2 G M U t ht f := (rfl)
@@ -871,12 +916,12 @@ variable [TopologicalSpace G] [ContinuousMul G]
 
 include hU
 
-/-- **Corestriction in degree two for a variable transversal.** -/
+/-- *Corestriction in degree two for a variable transversal.* -/
 noncomputable def explicitCor2Transversal : H2 U M →+ H2 G M :=
   QuotientAddGroup.map ((B2 U M).addSubgroupOf (Z2 U M)) ((B2 G M).addSubgroupOf (Z2 G M))
     (cocyclesCor2 G M U t ht hU) fun _ hc => cochainsCor2_mem_B2 G M U t ht hU hc
 
-/-- Degree-two corestriction sends the class of a continuous `2`-cocycle to the class of its
+/-- Degree-two corestriction sends the class of a continuous $`2`-cocycle to the class of its
 corestriction cochain. -/
 @[simp]
 theorem explicitCor2Transversal_mk (f : Z2 U M) :
@@ -884,9 +929,9 @@ theorem explicitCor2Transversal_mk (f : Z2 U M) :
       (cocyclesCor2 G M U t ht hU f : H2 G M) :=
   QuotientAddGroup.map_mk _ _ _ _ f
 
-/-- **Independence of the transversal in degree two.** Two transversals give the same map on
-`H²(U, M)`, because by `TauCeti.ContCohomology.cochainsCor2_changeTransversal` their corestriction
-cochains differ by a `2`-coboundary. -/
+/-- *Independence of the transversal in degree two.* Two transversals give the same map on
+$`H^2(U, M)`, because by {name}`TauCeti.ContCohomology.cochainsCor2_changeTransversal` their
+corestriction cochains differ by a $`2`-coboundary. -/
 theorem explicitCor2_changeTransversal (t' : G ⧸ U → G)
     (ht' : ∀ u : G ⧸ U, (QuotientGroup.mk (t' u) : G ⧸ U) = u) :
     explicitCor2Transversal G M U t ht hU = explicitCor2Transversal G M U t' ht' hU := by
@@ -907,7 +952,7 @@ theorem explicitCor2_changeTransversal (t' : G ⧸ U → G)
       ((mem_Z2_iff.1 f.property).1.comp
         (((continuous_lWord U t hU u).subtype_mk _).prodMk (hdiff.subtype_mk _)))
 
-/-- **Corestriction in degree two**, at the canonical transversal `Quotient.out`. -/
+/-- *Corestriction in degree two*, at the canonical transversal {name}`Quotient.out`. -/
 noncomputable def explicitCor2 : H2 U M →+ H2 G M :=
   explicitCor2Transversal G M U Quotient.out Quotient.out_eq hU
 
@@ -916,16 +961,17 @@ theorem explicitCor2_eq_transversal :
     explicitCor2 G M U hU = explicitCor2Transversal G M U t ht hU :=
   explicitCor2_changeTransversal G M U Quotient.out Quotient.out_eq hU t ht
 
-/-- Canonical degree-two corestriction sends the class of a continuous `2`-cocycle to the class of
-its corestriction cochain over `Quotient.out`. -/
+/-- Canonical degree-two corestriction sends the class of a continuous $`2`-cocycle to the class of
+its corestriction cochain over {name}`Quotient.out`. -/
 @[simp]
 theorem explicitCor2_mk (f : Z2 U M) :
     explicitCor2 G M U hU (f : H2 U M) =
       (cocyclesCor2 G M U Quotient.out Quotient.out_eq hU f : H2 G M) :=
   explicitCor2Transversal_mk G M U Quotient.out Quotient.out_eq hU f
 
-/-- **`cor²_t ∘ res² = (G : U) • id`** on `H²(G, M)`, for a variable transversal. On cochains the
-two sides differ by the coboundary recorded in `TauCeti.ContCohomology.cochainsCor2_res`. -/
+/-- *$`\operatorname{cor}^2_t \circ \operatorname{res}^2 = (G : U) \cdot \operatorname{id}`* on
+$`H^2(G, M)`, for a variable transversal. On cochains the two sides differ by the coboundary
+recorded in {name}`TauCeti.ContCohomology.cochainsCor2_res`. -/
 theorem explicitCor2Transversal_comp_res2 (x : H2 G M) :
     explicitCor2Transversal G M U t ht hU (explicitRes2 G M U x) = U.index • x := by
   induction x using QuotientAddGroup.induction_on with
@@ -950,7 +996,8 @@ theorem explicitCor2Transversal_comp_res2 (x : H2 G M) :
         (continuous_const.prodMk (continuous_lWord U t hU u))).sub
       ((mem_Z2_iff.1 c.property).1.comp (continuous_id.prodMk continuous_const))
 
-/-- **`cor² ∘ res² = (G : U) • id`** on `H²(G, M)`. -/
+/-- *$`\operatorname{cor}^2 \circ \operatorname{res}^2 = (G : U) \cdot \operatorname{id}`* on
+$`H^2(G, M)`. -/
 theorem explicitCor2_comp_res2 (x : H2 G M) :
     explicitCor2 G M U hU (explicitRes2 G M U x) = U.index • x :=
   explicitCor2Transversal_comp_res2 G M U Quotient.out Quotient.out_eq hU x

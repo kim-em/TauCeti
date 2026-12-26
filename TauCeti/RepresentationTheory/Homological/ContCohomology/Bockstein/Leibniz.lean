@@ -10,64 +10,70 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Cohomo
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.DegreeCast
 import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Functoriality
 import TauCeti.RepresentationTheory.Homological.ContCohomology.Torsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Leibniz rule for the Bockstein
 
-A short exact sequence `0 → A → B → C → 0` of discrete `G`-modules over a compact group, whose
-middle term carries a multiplication compatible with the sequence, has a connecting map `δ` that
-is a graded derivation of the cup product:
+A short exact sequence $`0 \to A \to B \to C \to 0` of discrete $`G`-modules over a compact group,
+whose middle term carries a multiplication compatible with the sequence, has a connecting map
+$`\delta` that is a graded derivation of the cup product:
 
-```text
+```
 δ (x ⌣ y) = δ x ⌣ y + (-1)^m (x ⌣ δ y)   in H^{m+n+1}(G, A),  for x ∈ Hᵐ(G, C), y ∈ Hⁿ(G, C).
 ```
 
 A derivation rule is not a statement until the products on both sides are named, so the
-multiplicative structure is part of the input. It consists of a multiplication `μ` on `B`, a
-multiplication `μC` on `C` for which the projection is multiplicative, and the two pairings
-`μL : A × C → A` and `μR : C × A → A` through which a product with an element of the kernel
-factors:
+multiplicative structure is part of the input. It consists of a multiplication $`\mu` on $`B`, a
+multiplication $`\mu_C` on $`C` for which the projection is multiplicative, and the two pairings
+$`\mu_L : A \times C \to A` and $`\mu_R : C \times A \to A` through which a product with an element
+of the kernel factors:
 
-```text
+```
 incl a · b = incl (μL a (proj b)),        b · incl a = incl (μR (proj b) a).
 ```
 
-The first summand `δ x ⌣ y` lives in degree `m + 1 + n` and is transported to `m + n + 1` by
-`TauCeti.ContinuousCohomology.degreeCast`.
+The first summand $`\delta x \smile y` lives in degree $`m + 1 + n` and is transported to
+$`m + n + 1` by {name}`TauCeti.ContinuousCohomology.degreeCast`.
 
-The instance the applications use is the cyclic Bockstein `TauCeti.cyclicBockstein` of
-`0 → ℤ/n → ℤ/n² → ℤ/n → 0`, multiplication by `n` followed by reduction, for which all four
-pairings are multiplication of residues. At `n = 2` the sign disappears and the mod-two
-Bockstein is a derivation, `β (x ⌣ y) = β x ⌣ y + x ⌣ β y`, in every pair of degrees. With
-`β ∘ β = 0` (`TauCeti.cyclicBockstein_cyclicBockstein`) this is the structure of the mod-two
-Bockstein on the cohomology ring.
+The instance the applications use is the cyclic Bockstein {name}`TauCeti.cyclicBockstein` of
+$`0 \to \mathbb{Z}/n \to \mathbb{Z}/n^2 \to \mathbb{Z}/n \to 0`, multiplication by $`n` followed by
+reduction, for which all four pairings are multiplication of residues. At $`n = 2` the sign
+disappears and the mod-two Bockstein is a derivation,
+$`\beta(x \smile y) = \beta x \smile y + x \smile \beta y`, in every pair of degrees. With
+$`\beta \circ \beta = 0` ({name}`TauCeti.cyclicBockstein_cyclicBockstein`) this is the structure of
+the mod-two Bockstein on the cohomology ring.
 
 ## Main definitions
 
-* `TauCeti.cyclicMulPairing`: multiplication of `ℤ/n` as a coefficient pairing of the trivial
-  `ℤ/n` coefficients of the cyclic Bockstein.
+* {forward}`TauCeti.cyclicMulPairing`: multiplication of $`\mathbb{Z}/n` as a coefficient pairing of
+  the trivial $`\mathbb{Z}/n` coefficients of the cyclic Bockstein.
 
 ## Main results
 
-* `TauCeti.ContCohomology.DiscreteShortExact.delta_cup`: the connecting map of a multiplicative
-  short exact sequence is a graded derivation.
-* `TauCeti.cyclicBockstein_cup`: the cyclic Bockstein is a graded derivation of the cup product.
-* `TauCeti.cyclicBockstein_two_cup`: the mod-two Bockstein is a derivation.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.delta_cup`: the connecting map of a
+  multiplicative short exact sequence is a graded derivation.
+* {forward}`TauCeti.cyclicBockstein_cup`: the cyclic Bockstein is a graded derivation of the cup
+  product.
+* {forward}`TauCeti.cyclicBockstein_two_cup`: the mod-two Bockstein is a derivation.
 
 ## Implementation notes
 
-The proof is the cochain computation. Lift cocycles `a` and `b` representing `x` and `y` to
-cochains `a₂` and `b₂` with values in `B`, so that `d a₂` and `d b₂` are the images of cocycles
-`a₁` and `b₁` representing `δ x` and `δ y`
-(`TauCeti.ContCohomology.DiscreteShortExact.delta_apply`). Then `a₂ ⌣ b₂` lifts `a ⌣ b`, and by
-the Leibniz rule for cochains (`TauCeti.TopPairing.cupCochain_leibniz`) its differential is the
-image of `a₁ ⌣ b + (-1)^m (a ⌣ b₁)`.
+The proof is the cochain computation. Lift cocycles $`a` and $`b` representing $`x` and $`y` to
+cochains $`a_2` and $`b_2` with values in $`B`, so that $`d a_2` and $`d b_2` are the images of
+cocycles $`a_1` and $`b_1` representing $`\delta x` and $`\delta y`
+({name}`TauCeti.ContCohomology.DiscreteShortExact.delta_apply`). Then $`a_2 \smile b_2` lifts
+$`a \smile b`, and by the Leibniz rule for cochains ({name}`TauCeti.TopPairing.cupCochain_leibniz`)
+its differential is the image of $`a_1 \smile b + (-1)^m (a \smile b_1)`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Chapter I, §4:
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Chapter I, §4:
   the cup product and the connecting homomorphisms.
-* J.-P. Serre, *Galois Cohomology*, Chapter I, §4.5: the Bockstein of `0 → ℤ/p → ℤ/p² → ℤ/p → 0`.
+* J.-P. Serre, _Galois Cohomology_, Chapter I, §4.5: the Bockstein of
+  $`0 \to \mathbb{Z}/p \to \mathbb{Z}/p^2 \to \mathbb{Z}/p \to 0`.
 -/
 
 public section
@@ -86,20 +92,22 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   {C : Type u} [AddCommGroup C] [TopologicalSpace C] [DiscreteTopology C] [DistribMulAction G C]
   (S : DiscreteShortExact G A B C)
 
-/-- The inclusion `A → B` as a coefficient morphism along the identity of `G`. -/
+/-- The inclusion $`A \to B` as a coefficient morphism along the identity of {lean}`G`. -/
 private abbrev inclPair :
     TopRep.res (ContinuousMonoidHom.id G : G →* G) (ofDiscreteModule ℤ G A) ⟶
       ofDiscreteModule ℤ G B :=
   ofDiscreteModulePair (ContinuousMonoidHom.id G : G →* G) S.incl.toIntLinearMap S.incl_equivariant
 
-/-- The projection `B → C` as a coefficient morphism along the identity of `G`. -/
+/-- The projection $`B \to C` as a coefficient morphism along the identity of {lean}`G`. -/
 private abbrev projPair :
     TopRep.res (ContinuousMonoidHom.id G : G →* G) (ofDiscreteModule ℤ G B) ⟶
       ofDiscreteModule ℤ G C :=
   ofDiscreteModulePair (ContinuousMonoidHom.id G : G →* G) S.proj.toIntLinearMap S.proj_equivariant
 
-/-- On cochains, the inclusion carries `α ⌣ proj β` for the pairing `μL` to `incl α ⌣ β` for the
-multiplication `μ` of `B`. Both are images of `α ⌣ β` for the pairing `(a, b) ↦ μL a (proj b)`. -/
+/-- On cochains, the inclusion carries $`\alpha \smile \operatorname{proj}(\beta)` for the pairing
+{lean}`μL` to $`\operatorname{incl}(\alpha) \smile \beta` for the multiplication {lean}`μ` of
+{lean}`B`. Both are images of $`\alpha \smile \beta` for the pairing
+$`(a, b) \mapsto \mu_L(a, \operatorname{proj}(b))`. -/
 private theorem inclPair_cupCochain_left (μ : B →+ B →+ B)
     (hμ : ∀ (g : G) (b b' : B), μ (g • b) (g • b') = g • μ b b')
     (μL : A →+ C →+ A) (hμL : ∀ (g : G) (a : A) (c : C), μL (g • a) (g • c) = g • μL a c)
@@ -138,8 +146,10 @@ private theorem inclPair_cupCochain_left (μ : B →+ B →+ B)
   simp only [HomologicalComplex.id_f, ConcreteCategory.id_apply] at h₁
   rw [← h₁, h₂]
 
-/-- On cochains, the inclusion carries `proj β ⌣ α` for the pairing `μR` to `β ⌣ incl α` for the
-multiplication `μ` of `B`. Both are images of `β ⌣ α` for the pairing `(b, a) ↦ μR (proj b) a`. -/
+/-- On cochains, the inclusion carries $`\operatorname{proj}(\beta) \smile \alpha` for the pairing
+{lean}`μR` to $`\beta \smile \operatorname{incl}(\alpha)` for the multiplication {lean}`μ` of
+{lean}`B`. Both are images of $`\beta \smile \alpha` for the pairing
+$`(b, a) \mapsto \mu_R(\operatorname{proj}(b), a)`. -/
 private theorem inclPair_cupCochain_right (μ : B →+ B →+ B)
     (hμ : ∀ (g : G) (b b' : B), μ (g • b) (g • b') = g • μ b b')
     (μR : C →+ A →+ A) (hμR : ∀ (g : G) (c : C) (a : A), μR (g • c) (g • a) = g • μR c a)
@@ -182,7 +192,7 @@ private theorem inclPair_cupCochain_right (μ : B →+ B →+ B)
 variable [CompactSpace G] [ContinuousSMul G B]
 
 omit [CompactSpace G] [ContinuousSMul G B] in
-/-- The projection carries the `B`-valued cup product to the `C`-valued one. -/
+/-- The projection carries the {lean}`B`-valued cup product to the {lean}`C`-valued one. -/
 private theorem projPair_cupCochain (μ : B →+ B →+ B)
     (hμ : ∀ (g : G) (b b' : B), μ (g • b) (g • b') = g • μ b b')
     (μC : C →+ C →+ C) (hμC : ∀ (g : G) (c c' : C), μC (g • c) (g • c') = g • μC c c')
@@ -205,9 +215,9 @@ private theorem projPair_cupCochain (μ : B →+ B →+ B)
             (hp b').symm) m n a₂ b₂
 
 omit [CompactSpace G] [ContinuousSMul G B] in
-/-- The first term of the Leibniz rule on lifts: if `a₂` lifts `a` and `d a₂` is the image of the
-cocycle `a₁`, and `b₂` lifts `b`, then `d a₂ ⌣ b₂` is the image of `a₁ ⌣ b`, transported from
-degree `m + 1 + n` to `m + n + 1`. -/
+/-- The first term of the Leibniz rule on lifts: if {lean}`a₂` lifts $`a` and $`d a_2` is the image
+of the cocycle {lean}`a₁`, and {lean}`b₂` lifts {lean}`b`, then $`d a_2 \smile b_2` is the image of
+$`a_1 \smile b`, transported from degree $`m + 1 + n` to $`m + n + 1`. -/
 private theorem inclPair_iCycles_eq_d_cupCochain_left (μ : B →+ B →+ B)
     (hμ : ∀ (g : G) (b b' : B), μ (g • b) (g • b') = g • μ b b')
     (μL : A →+ C →+ A) (hμL : ∀ (g : G) (a : A) (c : C), μL (g • a) (g • c) = g • μL a c)
@@ -241,8 +251,9 @@ private theorem inclPair_iCycles_eq_d_cupCochain_left (μ : B →+ B →+ B)
     (cochainsResMap (ContinuousMonoidHom.id G) S.inclPair) (Nat.add_right_comm m 1 n)) _).symm
 
 omit [CompactSpace G] [ContinuousSMul G B] in
-/-- The second term of the Leibniz rule on lifts: if `a₂` lifts `a`, and `b₂` lifts `b` with
-`d b₂` the image of the cocycle `b₁`, then `a₂ ⌣ d b₂` is the image of `a ⌣ b₁`. -/
+/-- The second term of the Leibniz rule on lifts: if {lean}`a₂` lifts {lean}`a`, and {lean}`b₂`
+lifts $`b` with $`d b_2` the image of the cocycle {lean}`b₁`, then $`a_2 \smile d b_2` is the image
+of $`a \smile b_1`. -/
 private theorem inclPair_iCycles_eq_d_cupCochain_right (μ : B →+ B →+ B)
     (hμ : ∀ (g : G) (b b' : B), μ (g • b) (g • b') = g • μ b b')
     (μR : C →+ A →+ A) (hμR : ∀ (g : G) (c : C) (a : A), μR (g • c) (g • a) = g • μR c a)
@@ -268,10 +279,11 @@ private theorem inclPair_iCycles_eq_d_cupCochain_right (μ : B →+ B →+ B)
   exact key
 
 omit [CompactSpace G] [ContinuousSMul G B] in
-/-- **The Leibniz rule on lifts.** If `a₂` and `b₂` lift the cocycles `a` and `b` to `B`, and
-their differentials are the images of the cocycles `a₁` and `b₁`, then the differential of
-`a₂ ⌣ b₂` is the image of `a₁ ⌣ b + (-1)^m (a ⌣ b₁)`, where `w` is `a₁ ⌣ b` transported from
-degree `m + 1 + n` to `m + n + 1`. -/
+/-- *The Leibniz rule on lifts.* If {lean}`a₂` and {lean}`b₂` lift the cocycles {lean}`a` and
+{lean}`b` to {lean}`B`, and their differentials are the images of the cocycles {lean}`a₁` and
+{lean}`b₁`, then the differential of $`a_2 \smile b_2` is the image of
+$`a_1 \smile b + (-1)^m (a \smile b_1)`, where {lean}`w` is $`a_1 \smile b` transported from degree
+$`m + 1 + n` to $`m + n + 1`. -/
 private theorem inclPair_iCycles_eq_d_cupCochain (μ : B →+ B →+ B)
     (hμ : ∀ (g : G) (b b' : B), μ (g • b) (g • b') = g • μ b b')
     (μL : A →+ C →+ A) (hμL : ∀ (g : G) (a : A) (c : C), μL (g • a) (g • c) = g • μL a c)
@@ -313,12 +325,15 @@ private theorem inclPair_iCycles_eq_d_cupCochain (μ : B →+ B →+ B)
   exact congrArg₂ HAdd.hAdd hL ((congrArg (HSMul.hSMul ((-1 : ℤ) ^ m)) hR).trans
     (int_smul_eq_zsmul _ _ _).symm)
 
-/-- **The connecting map of a multiplicative short exact sequence is a graded derivation.** Let
-`μ` be an equivariant multiplication on `B` for which the projection is multiplicative onto `μC`,
-and through which products with the kernel factor as `incl a · b = incl (μL a (proj b))` and
-`b · incl a = incl (μR (proj b) a)`. Then for `x` of degree `m` and `y` of degree `n`,
-`δ (x ⌣ y) = δ x ⌣ y + (-1)^m (x ⌣ δ y)`, the three cup products being those of `μC`, `μL` and
-`μR`, with `δ x ⌣ y` transported from degree `m + 1 + n` to `m + n + 1`. -/
+/-- *The connecting map of a multiplicative short exact sequence is a graded derivation.* Let
+{lean}`μ` be an equivariant multiplication on {lean}`B` for which the projection is multiplicative
+onto {lean}`μC`, and through which products with the kernel factor as
+$`\operatorname{incl}(a) \cdot b = \operatorname{incl}(\mu_L(a, \operatorname{proj}(b)))` and
+$`b \cdot \operatorname{incl}(a) = \operatorname{incl}(\mu_R(\operatorname{proj}(b), a))`. Then for
+{lean}`x` of degree {lean}`m` and {lean}`y` of degree {lean}`n`,
+$`\delta(x \smile y) = \delta x \smile y + (-1)^m (x \smile \delta y)`, the three cup products being
+those of {lean}`μC`, {lean}`μL` and {lean}`μR`, with $`\delta x \smile y` transported from degree
+$`m + 1 + n` to $`m + n + 1`. -/
 theorem delta_cup (μ : B →+ B →+ B) (hμ : ∀ (g : G) (b b' : B), μ (g • b) (g • b') = g • μ b b')
     (μC : C →+ C →+ C) (hμC : ∀ (g : G) (c c' : C), μC (g • c) (g • c') = g • μC c c')
     (μL : A →+ C →+ A) (hμL : ∀ (g : G) (a : A) (c : C), μL (g • a) (g • c) = g • μL a c)
@@ -377,8 +392,9 @@ attribute [local instance] trivialZModAction cyclicContinuousSMul
 
 variable (G : Type u) [Group G] (n : ℕ)
 
-/-- Multiplication of `ℤ/n` as a coefficient pairing of the trivial `ℤ/n` coefficients of the
-cyclic Bockstein `TauCeti.cyclicBockstein`, lifted to the universe of the group. -/
+/-- Multiplication of $`\mathbb{Z}/n` as a coefficient pairing of the trivial $`\mathbb{Z}/n`
+coefficients of the cyclic Bockstein {name}`TauCeti.cyclicBockstein`, lifted to the universe of the
+group. -/
 def cyclicMulPairing :
     TopPairing (ofDiscreteModule ℤ G (ULift.{u} (ZMod n)))
       (ofDiscreteModule ℤ G (ULift.{u} (ZMod n))) (ofDiscreteModule ℤ G (ULift.{u} (ZMod n))) :=
@@ -392,10 +408,12 @@ theorem cyclicMulPairing_bil_apply (x y : ULift.{u} (ZMod n)) :
 
 variable [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [NeZero n]
 
-/-- **The Leibniz rule for the cyclic Bockstein.** The Bockstein `β` of
-`0 → ℤ/n → ℤ/n² → ℤ/n → 0` is a graded derivation of the cup product of trivial `ℤ/n`
-coefficients: `β (x ⌣ y) = β x ⌣ y + (-1)^i (x ⌣ β y)` for `x` of degree `i`, with `β x ⌣ y`
-transported from degree `i + 1 + j` to `i + j + 1`. -/
+/-- *The Leibniz rule for the cyclic Bockstein.* The Bockstein $`\beta` of
+$`0 \to \mathbb{Z}/n \to \mathbb{Z}/n^2 \to \mathbb{Z}/n \to 0` is a graded derivation of the cup
+product of trivial $`\mathbb{Z}/n` coefficients:
+$`\beta(x \smile y) = \beta x \smile y + (-1)^i (x \smile \beta y)` for {lean}`x` of degree
+{lean}`i`, with $`\beta x \smile y` transported from degree $`i + 1 + j` to $`i + j + 1`.
+-/
 theorem cyclicBockstein_cup (i j : ℕ)
     (x : continuousCohomology i (ofDiscreteModule ℤ G (ULift.{u} (ZMod n))))
     (y : continuousCohomology j (ofDiscreteModule ℤ G (ULift.{u} (ZMod n)))) :
@@ -421,10 +439,11 @@ theorem cyclicBockstein_cup (i j : ℕ)
       exact (ZMod.mulCastHom_castHom_mul n rfl b.down a.down).symm))
     i j x y
 
-/-- **The mod-two Bockstein is a derivation**: `β (x ⌣ y) = β x ⌣ y + x ⌣ β y` for the Bockstein
-of `0 → ℤ/2 → ℤ/4 → ℤ/2 → 0` and the cup product of trivial `𝔽₂` coefficients, with `β x ⌣ y`
-transported from degree `i + 1 + j` to `i + j + 1`. In characteristic two the sign of
-`TauCeti.cyclicBockstein_cup` disappears. -/
+/-- *The mod-two Bockstein is a derivation*:
+$`\beta(x \smile y) = \beta x \smile y + x \smile \beta y` for the Bockstein of
+$`0 \to \mathbb{Z}/2 \to \mathbb{Z}/4 \to \mathbb{Z}/2 \to 0` and the cup product of trivial
+$`\mathbb{F}_2` coefficients, with $`\beta x \smile y` transported from degree $`i + 1 + j` to
+$`i + j + 1`. In characteristic two the sign of {name}`TauCeti.cyclicBockstein_cup` disappears. -/
 theorem cyclicBockstein_two_cup (i j : ℕ)
     (x : continuousCohomology i (ofDiscreteModule ℤ G (ULift.{u} (ZMod 2))))
     (y : continuousCohomology j (ofDiscreteModule ℤ G (ULift.{u} (ZMod 2)))) :

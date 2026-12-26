@@ -6,44 +6,52 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Product.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Associativity of explicit low-degree cup products
 
-Typing the two sides of an associativity statement needs four `G`-equivariant biadditive pairings
-`μ₁ : A →+ B →+ D`, `μ₂ : D →+ C →+ E`, `ν₁ : B →+ C →+ F` and `ν₂ : A →+ F →+ E`. The coefficient
-identity `μ₂ (μ₁ a b) c = ν₂ a (ν₁ b c)` is the hypothesis under which the two well-typed
-composites are equal:
+Typing the two sides of an associativity statement needs four $`G`-equivariant biadditive pairings
+$`\mu_1`, an additive map from $`A` to additive maps from $`B` to $`D`, $`\mu_2`, an additive map
+from $`D` to additive maps from $`C` to $`E`, $`\nu_1`, an additive map from $`B` to additive maps
+from $`C` to $`F` and $`\nu_2`, an additive map from $`A` to additive maps from $`F` to $`E`. The
+coefficient identity $`\mu_2(\mu_1(a, b), c) = \nu_2(a, \nu_1(b, c))` is the hypothesis under which
+the two well-typed composites are equal:
 
-```text
+```
 (x ⌣_{μ₁} y) ⌣_{μ₂} z = x ⌣_{ν₂} (y ⌣_{ν₁} z).
 ```
 
-This file proves all ten tridegrees `(p, q, r)` with `p + q + r ≤ 2` on the explicit low-degree
-model built in `TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Product.Basic`, together
-with their specialization to a topological `G`-ring `R` with all four pairings given by
+This file proves all ten tridegrees $`(p, q, r)` with $`p + q + r \le 2` on the explicit low-degree
+model built in {module}`TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Product.Basic`,
+together with their specialization to a topological $`G`-ring $`R` with all four pairings given by
 multiplication.
 
 ## Main statements
 
-* `TauCeti.ContCohomology.explicitCup_assoc000` and its nine siblings: **associativity** in each
-  tridegree `(p, q, r)` with `p + q + r ≤ 2`, the three digits of the name being that tridegree.
-  Each holds already on cochains.
-* `TauCeti.ContCohomology.explicitCup_assoc000_mul` and its nine siblings: the same ten identities
-  for a topological `G`-ring `R`, all four pairings its multiplication.
+* {forward}`TauCeti.ContCohomology.explicitCup_assoc000` and its nine siblings: *associativity* in
+  each tridegree $`(p, q, r)` with $`p + q + r \le 2`, the three digits of the name being that
+  tridegree. Each holds already on cochains.
+* {forward}`TauCeti.ContCohomology.explicitCup_assoc000_mul` and its nine siblings: the same ten
+  identities for a topological $`G`-ring $`R`, all four pairings its multiplication.
 
 ## Implementation notes
 
-Where the right-hand side cups `y` and `z` together first, the left-hand side carries the
-translation factor of the general inhomogeneous formula on `y` and on `z` separately while the
-right-hand side carries a single one on `y ⌣_{ν₁} z`. The equivariance of `ν₁` is what merges
-them, and that is what the proofs of `explicitCup_assoc100`, `explicitCup_assoc200`,
-`explicitCup_assoc110` and `explicitCup_assoc101` use it for.
+Where the right-hand side cups $`y` and $`z` together first, the left-hand side carries the
+translation factor of the general inhomogeneous formula on $`y` and on $`z` separately while the
+right-hand side carries a single one on $`y \smile_{\nu_1} z`. The equivariance of $`\nu_1` is what
+merges them, and that is what the proofs of
+{forward (full := TauCeti.ContCohomology.explicitCup_assoc100)}`explicitCup_assoc100`,
+{forward (full := TauCeti.ContCohomology.explicitCup_assoc200)}`explicitCup_assoc200`,
+{forward (full := TauCeti.ContCohomology.explicitCup_assoc110)}`explicitCup_assoc110` and
+{forward (full := TauCeti.ContCohomology.explicitCup_assoc101)}`explicitCup_assoc101` use it for.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., I §4.
-* K. Brown, *Cohomology of Groups*, V §3, (3.5).
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., I §4.
+* K. Brown, _Cohomology of Groups_, V §3, (3.5).
 -/
 
 public section
@@ -69,7 +77,7 @@ variable (G : Type uG) [Monoid G]
 
 include hassoc
 
-/-- **Associativity of the cup product in tridegree `(0,0,0)`**, where all three classes are
+/-- *Associativity of the cup product in tridegree $`(0,0,0)`*, where all three classes are
 invariant elements and the identity is the coefficient identity itself. -/
 theorem explicitCup_assoc000 (x : H0 G A) (y : H0 G B) (z : H0 G C) :
     explicitCup00 G D C E μ₂ hequiv₂ (explicitCup00 G A B D μ₁ hequiv₁ x y) z =
@@ -85,8 +93,8 @@ variable [TopologicalSpace G]
 
 section FirstZero
 
-/-! The tridegrees `(0,0,r)`: the first two factors are invariant, so `μ₁` is used only through
-the `(0,0)` cup and no continuity of it is needed. -/
+/-! The tridegrees $`(0,0,r)`: the first two factors are invariant, so $`\mu_1` is used only through
+the $`(0,0)` cup and no continuity of it is needed. -/
 
 variable [IsTopologicalAddGroup C] [ContinuousSMul G C]
   [IsTopologicalAddGroup F] [ContinuousSMul G F]
@@ -94,7 +102,7 @@ variable [IsTopologicalAddGroup C] [ContinuousSMul G C]
   (hν₁ : Continuous fun p : B × C => ν₁ p.1 p.2)
   (hν₂ : Continuous fun p : A × F => ν₂ p.1 p.2)
 
-/-- **Associativity of the cup product in tridegree `(0,0,1)`.** -/
+/-- *Associativity of the cup product in tridegree $`(0,0,1)`.* -/
 theorem explicitCup_assoc001 (x : H0 G A) (y : H0 G B) (z : H1 G C) :
     explicitCup01 G D C E μ₂ hμ₂ hequiv₂ (explicitCup00 G A B D μ₁ hequiv₁ x y) z =
       explicitCup01 G A F E ν₂ hν₂ hequiv₄ x (explicitCup01 G B C F ν₁ hν₁ hequiv₃ y z) := by
@@ -104,8 +112,8 @@ theorem explicitCup_assoc001 (x : H0 G A) (y : H0 G B) (z : H1 G C) :
     exact congrArg (fun w : Z1 G E => (w : H1 G E))
       (Subtype.ext (funext fun _ => by simp [hassoc]))
 
-/-- **Associativity of the cup product in tridegree `(0,0,2)`**, the degree-`2` counterpart of
-`TauCeti.ContCohomology.explicitCup_assoc001`. -/
+/-- *Associativity of the cup product in tridegree $`(0,0,2)`*, the degree-$`2` counterpart of
+{name}`TauCeti.ContCohomology.explicitCup_assoc001`. -/
 theorem explicitCup_assoc002 [ContinuousMul G] (x : H0 G A) (y : H0 G B) (z : H2 G C) :
     explicitCup02 G D C E μ₂ hμ₂ hequiv₂ (explicitCup00 G A B D μ₁ hequiv₁ x y) z =
       explicitCup02 G A F E ν₂ hν₂ hequiv₄ x (explicitCup02 G B C F ν₁ hν₁ hequiv₃ y z) := by
@@ -119,7 +127,7 @@ end FirstZero
 
 section Middle
 
-/-! The tridegrees `(0,q,0)`: the outer factors are invariant. -/
+/-! The tridegrees $`(0,q,0)`: the outer factors are invariant. -/
 
 variable [IsTopologicalAddGroup B] [ContinuousSMul G B]
   [IsTopologicalAddGroup D] [ContinuousSMul G D]
@@ -129,7 +137,7 @@ variable [IsTopologicalAddGroup B] [ContinuousSMul G B]
   (hν₁ : Continuous fun p : B × C => ν₁ p.1 p.2)
   (hν₂ : Continuous fun p : A × F => ν₂ p.1 p.2)
 
-/-- **Associativity of the cup product in tridegree `(0,1,0)`.** -/
+/-- *Associativity of the cup product in tridegree $`(0,1,0)`.* -/
 theorem explicitCup_assoc010 (x : H0 G A) (y : H1 G B) (z : H0 G C) :
     explicitCup10 G D C E μ₂ hμ₂ hequiv₂ (explicitCup01 G A B D μ₁ hμ₁ hequiv₁ x y) z =
       explicitCup01 G A F E ν₂ hν₂ hequiv₄ x (explicitCup10 G B C F ν₁ hν₁ hequiv₃ y z) := by
@@ -139,8 +147,8 @@ theorem explicitCup_assoc010 (x : H0 G A) (y : H1 G B) (z : H0 G C) :
     exact congrArg (fun w : Z1 G E => (w : H1 G E))
       (Subtype.ext (funext fun _ => by simp [hassoc]))
 
-/-- **Associativity of the cup product in tridegree `(0,2,0)`**, the degree-`2` counterpart of
-`TauCeti.ContCohomology.explicitCup_assoc010`. -/
+/-- *Associativity of the cup product in tridegree $`(0,2,0)`*, the degree-$`2` counterpart of
+{name}`TauCeti.ContCohomology.explicitCup_assoc010`. -/
 theorem explicitCup_assoc020 [ContinuousMul G] (x : H0 G A) (y : H2 G B) (z : H0 G C) :
     explicitCup20 G D C E μ₂ hμ₂ hequiv₂ (explicitCup02 G A B D μ₁ hμ₁ hequiv₁ x y) z =
       explicitCup02 G A F E ν₂ hν₂ hequiv₄ x (explicitCup20 G B C F ν₁ hν₁ hequiv₃ y z) := by
@@ -154,9 +162,9 @@ end Middle
 
 section LastZero
 
-/-! The tridegrees `(p,0,0)`: the last two factors are invariant, so `ν₁` is used only through the
-`(0,0)` cup. The translation factor of the general formula sits on `ν₁ b c`, and it is
-`hequiv₃` that moves it onto the two factors separately. -/
+/-! The tridegrees $`(p,0,0)`: the last two factors are invariant, so $`\nu_1` is used only through
+the $`(0,0)` cup. The translation factor of the general formula sits on $`\nu_1 b c`, and it is
+the equivariance hypothesis on $`\nu_1` that moves it onto the two factors separately. -/
 
 variable [IsTopologicalAddGroup A] [ContinuousSMul G A]
   [IsTopologicalAddGroup D] [ContinuousSMul G D]
@@ -164,7 +172,7 @@ variable [IsTopologicalAddGroup A] [ContinuousSMul G A]
   (hμ₂ : Continuous fun p : D × C => μ₂ p.1 p.2)
   (hν₂ : Continuous fun p : A × F => ν₂ p.1 p.2)
 
-/-- **Associativity of the cup product in tridegree `(1,0,0)`.** -/
+/-- *Associativity of the cup product in tridegree $`(1,0,0)`.* -/
 theorem explicitCup_assoc100 (x : H1 G A) (y : H0 G B) (z : H0 G C) :
     explicitCup10 G D C E μ₂ hμ₂ hequiv₂ (explicitCup10 G A B D μ₁ hμ₁ hequiv₁ x y) z =
       explicitCup10 G A F E ν₂ hν₂ hequiv₄ x (explicitCup00 G B C F ν₁ hequiv₃ y z) := by
@@ -174,8 +182,8 @@ theorem explicitCup_assoc100 (x : H1 G A) (y : H0 G B) (z : H0 G C) :
     exact congrArg (fun w : Z1 G E => (w : H1 G E))
       (Subtype.ext (funext fun _ => by simp [hassoc, hequiv₃]))
 
-/-- **Associativity of the cup product in tridegree `(2,0,0)`**, the degree-`2` counterpart of
-`TauCeti.ContCohomology.explicitCup_assoc100`. -/
+/-- *Associativity of the cup product in tridegree $`(2,0,0)`*, the degree-$`2` counterpart of
+{name}`TauCeti.ContCohomology.explicitCup_assoc100`. -/
 theorem explicitCup_assoc200 [ContinuousMul G] (x : H2 G A) (y : H0 G B) (z : H0 G C) :
     explicitCup20 G D C E μ₂ hμ₂ hequiv₂ (explicitCup20 G A B D μ₁ hμ₁ hequiv₁ x y) z =
       explicitCup20 G A F E ν₂ hν₂ hequiv₄ x (explicitCup00 G B C F ν₁ hequiv₃ y z) := by
@@ -197,7 +205,7 @@ variable [ContinuousMul G]
   (hν₁ : Continuous fun p : B × C => ν₁ p.1 p.2)
   (hν₂ : Continuous fun p : A × F => ν₂ p.1 p.2)
 
-/-- **Associativity of the cup product in tridegree `(0,1,1)`.** The `(1,1)` cup appears on the
+/-- *Associativity of the cup product in tridegree $`(0,1,1)`.* The $`(1,1)` cup appears on the
 right-hand side and its translation factor is common to both sides, the outer factor being
 invariant. -/
 theorem explicitCup_assoc011 [IsTopologicalAddGroup B] [ContinuousSMul G B]
@@ -213,10 +221,10 @@ theorem explicitCup_assoc011 [IsTopologicalAddGroup B] [ContinuousSMul G B]
       exact congrArg (fun w : Z2 G E => (w : H2 G E))
         (Subtype.ext (funext fun _ => by simp [hassoc]))
 
-/-- **Associativity of the cup product in tridegree `(1,1,0)`.** This is the instance that forces
-the `(1,0)` shape into the family: the right-hand side cups the invariant `z` onto `y` in
-bidegree `(1,0)` before pairing with `x`. The two translation factors match by `mul_smul` and the
-equivariance of `ν₁`. -/
+/-- *Associativity of the cup product in tridegree $`(1,1,0)`.* This is the instance that forces the
+$`(1,0)` shape into the family: the right-hand side cups the invariant {lean}`z` onto {lean}`y` in
+bidegree $`(1,0)` before pairing with {lean}`x`. The two translation factors match by
+{name}`mul_smul` and the equivariance of {lean}`ν₁`. -/
 theorem explicitCup_assoc110 [IsTopologicalAddGroup A] [ContinuousSMul G A]
     [IsTopologicalAddGroup B] [ContinuousSMul G B]
     (x : H1 G A) (y : H1 G B) (z : H0 G C) :
@@ -230,8 +238,8 @@ theorem explicitCup_assoc110 [IsTopologicalAddGroup A] [ContinuousSMul G A]
       exact congrArg (fun w : Z2 G E => (w : H2 G E))
         (Subtype.ext (funext fun _ => by simp [hassoc, mul_smul, hequiv₃]))
 
-/-- **Associativity of the cup product in tridegree `(1,0,1)`**, the last of the ten instances
-with `p + q + r ≤ 2`. -/
+/-- *Associativity of the cup product in tridegree $`(1,0,1)`*, the last of the ten instances
+with $`p + q + r \le 2`. -/
 theorem explicitCup_assoc101 [IsTopologicalAddGroup A] [ContinuousSMul G A]
     [IsTopologicalAddGroup C] [ContinuousSMul G C]
     (x : H1 G A) (y : H0 G B) (z : H1 G C) :
@@ -253,18 +261,18 @@ end Assoc
 
 section AssocRing
 
-/-! ### Associativity for a topological `G`-ring
+/-! ### Associativity for a topological $`G`-ring
 
-One coefficient ring `R` acted on by ring endomorphisms, all four pairings its multiplication
-`AddMonoidHom.mul`, and the coefficient identity `mul_assoc`. The continuity and equivariance a
-pairing has to come with are `continuous_mul` and `smul_mul'`, which apply to `AddMonoidHom.mul`
-as they stand. Each of the ten statements below is the corresponding general statement instantiated
-there. -/
+One coefficient ring $`R` acted on by ring endomorphisms, all four pairings its multiplication
+{name}`AddMonoidHom.mul`, and the coefficient identity {name}`mul_assoc`. The continuity and
+equivariance a pairing has to come with are {name}`continuous_mul` and {name}`smul_mul'`, which
+apply to {name}`AddMonoidHom.mul` as they stand. Each of the ten statements below is the
+corresponding general statement instantiated there. -/
 
 variable (G : Type uG) [Monoid G]
   (R : Type uR) [Ring R] [MulSemiringAction G R]
 
-/-- **Associativity of the ring cup product in tridegree `(0,0,0)`.** -/
+/-- *Associativity of the ring cup product in tridegree $`(0,0,0)`.* -/
 theorem explicitCup_assoc000_mul (x y z : H0 G R) :
     explicitCup00 G R R R AddMonoidHom.mul (fun g a b => (smul_mul' g a b).symm)
         (explicitCup00 G R R R AddMonoidHom.mul (fun g a b => (smul_mul' g a b).symm) x y) z =
@@ -274,7 +282,7 @@ theorem explicitCup_assoc000_mul (x y z : H0 G R) :
 
 variable [TopologicalSpace G] [TopologicalSpace R] [IsTopologicalRing R] [ContinuousSMul G R]
 
-/-- **Associativity of the ring cup product in tridegree `(0,0,1)`.** -/
+/-- *Associativity of the ring cup product in tridegree $`(0,0,1)`.* -/
 theorem explicitCup_assoc001_mul (x y : H0 G R) (z : H1 G R) :
     explicitCup01 G R R R AddMonoidHom.mul continuous_mul
         (fun g a b => (smul_mul' g a b).symm)
@@ -285,7 +293,7 @@ theorem explicitCup_assoc001_mul (x y : H0 G R) (z : H1 G R) :
           (fun g a b => (smul_mul' g a b).symm) y z) :=
   explicitCup_assoc001 G R R R R R R _ _ _ _ _ _ _ _ mul_assoc _ _ _ x y z
 
-/-- **Associativity of the ring cup product in tridegree `(0,1,0)`.** -/
+/-- *Associativity of the ring cup product in tridegree $`(0,1,0)`.* -/
 theorem explicitCup_assoc010_mul (x : H0 G R) (y : H1 G R) (z : H0 G R) :
     explicitCup10 G R R R AddMonoidHom.mul continuous_mul
         (fun g a b => (smul_mul' g a b).symm)
@@ -297,7 +305,7 @@ theorem explicitCup_assoc010_mul (x : H0 G R) (y : H1 G R) (z : H0 G R) :
           (fun g a b => (smul_mul' g a b).symm) y z) :=
   explicitCup_assoc010 G R R R R R R _ _ _ _ _ _ _ _ mul_assoc _ _ _ _ x y z
 
-/-- **Associativity of the ring cup product in tridegree `(1,0,0)`.** -/
+/-- *Associativity of the ring cup product in tridegree $`(1,0,0)`.* -/
 theorem explicitCup_assoc100_mul (x : H1 G R) (y z : H0 G R) :
     explicitCup10 G R R R AddMonoidHom.mul continuous_mul
         (fun g a b => (smul_mul' g a b).symm)
@@ -310,7 +318,7 @@ theorem explicitCup_assoc100_mul (x : H1 G R) (y z : H0 G R) :
 
 variable [ContinuousMul G]
 
-/-- **Associativity of the ring cup product in tridegree `(0,0,2)`.** -/
+/-- *Associativity of the ring cup product in tridegree $`(0,0,2)`.* -/
 theorem explicitCup_assoc002_mul (x y : H0 G R) (z : H2 G R) :
     explicitCup02 G R R R AddMonoidHom.mul continuous_mul
         (fun g a b => (smul_mul' g a b).symm)
@@ -321,7 +329,7 @@ theorem explicitCup_assoc002_mul (x y : H0 G R) (z : H2 G R) :
           (fun g a b => (smul_mul' g a b).symm) y z) :=
   explicitCup_assoc002 G R R R R R R _ _ _ _ _ _ _ _ mul_assoc _ _ _ x y z
 
-/-- **Associativity of the ring cup product in tridegree `(0,2,0)`.** -/
+/-- *Associativity of the ring cup product in tridegree $`(0,2,0)`.* -/
 theorem explicitCup_assoc020_mul (x : H0 G R) (y : H2 G R) (z : H0 G R) :
     explicitCup20 G R R R AddMonoidHom.mul continuous_mul
         (fun g a b => (smul_mul' g a b).symm)
@@ -333,7 +341,7 @@ theorem explicitCup_assoc020_mul (x : H0 G R) (y : H2 G R) (z : H0 G R) :
           (fun g a b => (smul_mul' g a b).symm) y z) :=
   explicitCup_assoc020 G R R R R R R _ _ _ _ _ _ _ _ mul_assoc _ _ _ _ x y z
 
-/-- **Associativity of the ring cup product in tridegree `(2,0,0)`.** -/
+/-- *Associativity of the ring cup product in tridegree $`(2,0,0)`.* -/
 theorem explicitCup_assoc200_mul (x : H2 G R) (y z : H0 G R) :
     explicitCup20 G R R R AddMonoidHom.mul continuous_mul
         (fun g a b => (smul_mul' g a b).symm)
@@ -344,7 +352,7 @@ theorem explicitCup_assoc200_mul (x : H2 G R) (y z : H0 G R) :
         (explicitCup00 G R R R AddMonoidHom.mul (fun g a b => (smul_mul' g a b).symm) y z) :=
   explicitCup_assoc200 G R R R R R R _ _ _ _ _ _ _ _ mul_assoc _ _ _ x y z
 
-/-- **Associativity of the ring cup product in tridegree `(0,1,1)`.** -/
+/-- *Associativity of the ring cup product in tridegree $`(0,1,1)`.* -/
 theorem explicitCup_assoc011_mul (x : H0 G R) (y z : H1 G R) :
     explicitCup11 G R R R AddMonoidHom.mul continuous_mul
         (fun g a b => (smul_mul' g a b).symm)
@@ -356,7 +364,7 @@ theorem explicitCup_assoc011_mul (x : H0 G R) (y z : H1 G R) :
           (fun g a b => (smul_mul' g a b).symm) y z) :=
   explicitCup_assoc011 G R R R R R R _ _ _ _ _ _ _ _ mul_assoc _ _ _ _ x y z
 
-/-- **Associativity of the ring cup product in tridegree `(1,1,0)`.** -/
+/-- *Associativity of the ring cup product in tridegree $`(1,1,0)`.* -/
 theorem explicitCup_assoc110_mul (x y : H1 G R) (z : H0 G R) :
     explicitCup20 G R R R AddMonoidHom.mul continuous_mul
         (fun g a b => (smul_mul' g a b).symm)
@@ -368,7 +376,7 @@ theorem explicitCup_assoc110_mul (x y : H1 G R) (z : H0 G R) :
           (fun g a b => (smul_mul' g a b).symm) y z) :=
   explicitCup_assoc110 G R R R R R R _ _ _ _ _ _ _ _ mul_assoc _ _ _ _ x y z
 
-/-- **Associativity of the ring cup product in tridegree `(1,0,1)`.** -/
+/-- *Associativity of the ring cup product in tridegree $`(1,0,1)`.* -/
 theorem explicitCup_assoc101_mul (x : H1 G R) (y : H0 G R) (z : H1 G R) :
     explicitCup11 G R R R AddMonoidHom.mul continuous_mul
         (fun g a b => (smul_mul' g a b).symm)

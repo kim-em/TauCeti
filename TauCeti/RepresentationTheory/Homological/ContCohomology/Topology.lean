@@ -7,18 +7,22 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree
 import Mathlib.Topology.Algebra.Group.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separation of the pointwise topology on first cohomology
 
 For compact Hausdorff coefficients, the coboundaries form a closed subgroup of the pointwise
 cochains: they are the image of the continuous map sending a coefficient to its coboundary.
-Consequently the pointwise quotient topology on `H1` is Hausdorff. In particular, when `H1` is
+Consequently the pointwise quotient topology on $`H_1` is Hausdorff. In particular, when $`H_1` is
 finite it is discrete. This applies to the finite local cohomology groups used in restricted
 products in arithmetic duality.
 
-This does not assert discreteness for infinite `H1`. The explicitly discrete carrier
-`DiscreteH1` remains the one used for comparison with canonical continuous cohomology.
+This does not assert discreteness for infinite $`H_1`. The explicitly discrete carrier
+{forward_lean (ns := TauCeti.ContCohomology)}`DiscreteH1` remains the one used for comparison with
+canonical continuous cohomology.
 -/
 
 public section
@@ -38,7 +42,7 @@ theorem isClosed_B1 (G M : Type*) [AddCommGroup M] [DistribSMul G M]
     fun_prop
   exact (isCompact_range h).isClosed
 
-/-- The pointwise quotient topology on first cohomology is `T₁` for compact Hausdorff
+/-- The pointwise quotient topology on first cohomology is $`T_1` for compact Hausdorff
 coefficients. As a topological additive group it is therefore also Hausdorff. -/
 instance t1Space_H1 (G : Type*) [Monoid G] [TopologicalSpace G]
     (M : Type*) [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]

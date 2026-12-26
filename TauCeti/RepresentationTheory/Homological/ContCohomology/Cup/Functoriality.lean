@@ -7,55 +7,63 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Cohomology
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the cup product on continuous cohomology
 
-Let `φ : H →ₜ* G` be a continuous homomorphism of topological groups, `P : TopPairing X Y Z` a
-coefficient pairing of topological `G`-representations and `P' : TopPairing X' Y' Z'` one of
-topological `H`-representations. Morphisms `fX : res φ X ⟶ X'`, `fY : res φ Y ⟶ Y'` and
-`fZ : res φ Z ⟶ Z'` intertwining the two pairings, `fZ (P.bil x y) = P'.bil (fX x) (fY y)`, make
-the maps `ContinuousCohomology.resMap φ f` of the three compatible pairs multiplicative for the cup
-products of `TauCeti.TopPairing.cup`:
+Let $`\varphi \colon H \to G` be a continuous homomorphism of topological groups, $`P`, a
+{name}`TauCeti.TopPairing` of $`X`, $`Y`, $`Z`, a coefficient pairing of topological
+$`G`-representations and $`P'`, a {name}`TauCeti.TopPairing` of $`X'`, $`Y'`, $`Z'`, one of
+topological $`H`-representations. Morphisms $`f_X \colon \operatorname{res}_\varphi X \to X'`,
+$`f_Y \colon \operatorname{res}_\varphi Y \to Y'` and
+$`f_Z \colon \operatorname{res}_\varphi Z \to Z'` intertwining the two pairings,
+$`f_Z(\operatorname{bil}_P(x, y)) = \operatorname{bil}_{P'}(f_X(x), f_Y(y))`, make the maps
+$`\operatorname{resMap}(\varphi, f)` of the three compatible pairs multiplicative for the cup
+products of {name}`TauCeti.TopPairing.cup`:
 
-```text
+```
 resMap φ fZ (a ⌣ b) = resMap φ fX a ⌣ resMap φ fY b.
 ```
 
-The identity is available at every level of the construction, not only on cohomology classes:
-on the coinduced resolution, for the Alexander–Whitney pairing `TauCeti.TopPairing.resolutionCup`
-and the map `F ↦ f ∘ F ∘ φ` of the compatible pair; on homogeneous cochains, for
-`TauCeti.TopPairing.cupCochain` and `ContinuousCohomology.cochainsResMap`; and on cocycles, for
-`TauCeti.TopPairing.cupCocycles` and `ContinuousCohomology.cocyclesResMap`. Arguments that work with
-explicit representatives can therefore compare the images of a cup product and the cup product of
-the images before passing to classes.
+The identity is available at every level of the construction, not only on cohomology classes: on the
+coinduced resolution, for the Alexander–Whitney pairing {name}`TauCeti.TopPairing.resolutionCup` and
+the map $`F \mapsto f \circ F \circ \varphi` of the compatible pair; on homogeneous cochains, for
+{name}`TauCeti.TopPairing.cupCochain` and {name}`ContinuousCohomology.cochainsResMap`; and on
+cocycles, for {name}`TauCeti.TopPairing.cupCocycles` and
+{name}`ContinuousCohomology.cocyclesResMap`. Arguments that work with explicit representatives can
+therefore compare the images of a cup product and the cup product of the images before passing to
+classes.
 
-The three named instances of `ContinuousCohomology.resMap` give the three compatibilities of the cup
-product with the change-of-group and change-of-coefficient maps: restriction to a subgroup,
-inflation from a quotient, and a coefficient map. In each, the second pairing is supplied
-together with its defining relation to the first, since restriction leaves the coefficient map
-unchanged while inflation compares the pairings after including the invariants into the ambient
-objects. The restricted pairing `TauCeti.TopPairing.res` is the canonical choice in the first case.
+The three named instances of {name}`ContinuousCohomology.resMap` give the three compatibilities of
+the cup product with the change-of-group and change-of-coefficient maps: restriction to a subgroup,
+inflation from a quotient, and a coefficient map. In each, the second pairing is supplied together
+with its defining relation to the first, since restriction leaves the coefficient map unchanged
+while inflation compares the pairings after including the invariants into the ambient objects. The
+restricted pairing {name}`TauCeti.TopPairing.res` is the canonical choice in the first case.
 
 ## Main results
 
-* `TauCeti.TopPairing.resolutionCup_resolutionMap`, `TauCeti.TopPairing.cupCochain_cochainsMap`,
-  `TauCeti.TopPairing.cupCocycles_cocyclesMap`: naturality on the resolution, on homogeneous
-  cochains and on cocycles.
-* `TauCeti.TopPairing.cup_map`: **naturality of the cup product in compatible pairs**.
-* `TauCeti.TopPairing.cup_res`, `TauCeti.TopPairing.cup_infl`, `TauCeti.TopPairing.cup_coeffMap`:
-  compatibility with restriction, inflation and coefficient maps;
-  `TauCeti.TopPairing.cup_coeffMap_left_id` is the case of a coefficient map on the right factor
-  only.
-* `TauCeti.TopPairing.cupCochain_cochainsMap_right_id`,
-  `TauCeti.TopPairing.cupCochain_cochainsMap_left_id`: naturality on homogeneous cochains in a
-  coefficient map of the left, respectively the right, factor only.
+* {forward}`TauCeti.TopPairing.resolutionCup_resolutionMap`,
+  {forward}`TauCeti.TopPairing.cupCochain_cochainsMap`,
+  {forward}`TauCeti.TopPairing.cupCocycles_cocyclesMap`: naturality on the resolution, on
+  homogeneous cochains and on cocycles.
+* {forward}`TauCeti.TopPairing.cup_map`: *naturality of the cup product in compatible pairs*.
+* {forward}`TauCeti.TopPairing.cup_res`, {forward}`TauCeti.TopPairing.cup_infl`,
+  {forward}`TauCeti.TopPairing.cup_coeffMap`: compatibility with restriction, inflation and
+  coefficient maps; {forward}`TauCeti.TopPairing.cup_coeffMap_left_id` is the case of a coefficient
+  map on the right factor only.
+* {forward}`TauCeti.TopPairing.cupCochain_cochainsMap_right_id`,
+  {forward}`TauCeti.TopPairing.cupCochain_cochainsMap_left_id`: naturality on homogeneous cochains
+  in a coefficient map of the left, respectively the right, factor only.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Springer (2008),
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Springer (2008),
   Chapter I, §4, (1.4.2), and §5, (1.5.3).
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer (1982), Chapter V, §3.
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer (1982), Chapter V, §3.
 -/
 
 public section
@@ -96,8 +104,9 @@ theorem pointwise_resolutionMap : ∀ (n k : ℕ) (hk : k = n) (x : X.V)
       ContinuousCohomology.resolutionMap_succ_apply]
     exact pointwise_resolutionMap n k (Nat.succ.inj hk) x (F (φ h))
 
-/-- **The Alexander–Whitney pairing on the resolution is natural in compatible pairs**: the map
-`F ↦ f ∘ F ∘ φ` induced on the resolution takes `a ⌣ b` to the pairing of the images. -/
+/-- *The Alexander–Whitney pairing on the resolution is natural in compatible pairs*: the map
+$`F \mapsto f \circ F \circ \varphi` induced on the resolution takes $`a \smile b` to the pairing of
+the images. -/
 theorem resolutionCup_resolutionMap : ∀ (m n k : ℕ) (hk : k = n + m)
     (a : (TopRep.resolutionX X (m + 1)).V) (b : (TopRep.resolutionX Y (n + 1)).V),
     (ContinuousCohomology.resolutionResMap φ fZ (k + 1)) (P.resolutionCup m n k hk (a, b)) =
@@ -118,7 +127,7 @@ theorem resolutionCup_resolutionMap : ∀ (m n k : ℕ) (hk : k = n + m)
       resolutionCup_succ_apply, ContinuousCohomology.resolutionMap_succ_apply]
     exact resolutionCup_resolutionMap m n k (Nat.succ.inj hk) (a (φ h)) b
 
-/-- The resolution pairing in degree `m + n` is natural in compatible pairs. -/
+/-- The resolution pairing in degree $`m + n` is natural in compatible pairs. -/
 theorem resolutionCupPairing_resolutionMap (m n : ℕ) (a : (TopRep.resolution'X X m).V)
     (b : (TopRep.resolution'X Y n).V) :
     (ContinuousCohomology.resolutionResMap φ fZ (m + n + 1)) (P.resolutionCupPairing m n a b) =
@@ -127,7 +136,7 @@ theorem resolutionCupPairing_resolutionMap (m n : ℕ) (a : (TopRep.resolution'X
   rw [resolutionCupPairing_apply, resolutionCupPairing_apply]
   exact P.resolutionCup_resolutionMap P' φ fX fY fZ hpair m n (m + n) _ a b
 
-/-- **The cup product of homogeneous cochains is natural in compatible pairs.** -/
+/-- *The cup product of homogeneous cochains is natural in compatible pairs.* -/
 theorem cupCochain_cochainsMap (m n : ℕ) (a : (TopRep.homogeneousCochains X).X m)
     (b : (TopRep.homogeneousCochains Y).X n) :
     (cochainsResMap φ fZ).f (m + n) (P.cupCochain m n a b) =
@@ -137,7 +146,7 @@ theorem cupCochain_cochainsMap (m n : ℕ) (a : (TopRep.homogeneousCochains X).X
     ContinuousCohomology.coe_cochainsMap_f_apply, ContinuousCohomology.coe_cochainsMap_f_apply]
   exact P.resolutionCupPairing_resolutionMap P' φ fX fY fZ hpair m n a.val b.val
 
-/-- **The cup product of cocycles is natural in compatible pairs.** -/
+/-- *The cup product of cocycles is natural in compatible pairs.* -/
 theorem cupCocycles_cocyclesMap (m n : ℕ) (a : cocycles X m) (b : cocycles Y n) :
     cocyclesResMap φ fZ (m + n) (P.cupCocycles m n a b) =
       P'.cupCocycles m n (cocyclesResMap φ fX m a) (cocyclesResMap φ fY n b) := by
@@ -146,10 +155,12 @@ theorem cupCocycles_cocyclesMap (m n : ℕ) (a : cocycles X m) (b : cocycles Y n
     ContinuousCohomology.iCycles_cocyclesMap_apply, ContinuousCohomology.iCycles_cocyclesMap_apply]
   exact P.cupCochain_cochainsMap P' φ fX fY fZ hpair m n _ _
 
-/-- **Naturality of the cup product in compatible pairs** (NSW (1.4.2)): for a continuous
-homomorphism `φ : H →ₜ* G` and morphisms `fX`, `fY`, `fZ` of the coefficients intertwining the
-pairings `P` and `P'`, the induced maps on continuous cohomology satisfy
-`resMap φ fZ (a ⌣ b) = resMap φ fX a ⌣ resMap φ fY b`. -/
+/-- *Naturality of the cup product in compatible pairs* (NSW (1.4.2)): for a continuous homomorphism
+{lean}`φ : H →ₜ* G` and morphisms {lean}`fX`, {lean}`fY`, {lean}`fZ` of the coefficients
+intertwining the pairings {lean}`P` and {lean}`P'`, the induced maps on continuous cohomology
+satisfy
+$`\operatorname{resMap}(\varphi, f_Z)(a \smile b) = \operatorname{resMap}(\varphi, f_X)(a) \smile \operatorname{resMap}(\varphi, f_Y)(b)`.
+-/
 theorem cup_map (m n : ℕ) (a : continuousCohomology m X) (b : continuousCohomology n Y) :
     _root_.ContinuousCohomology.resMap φ fZ (m + n) (P.cup m n a b) =
       P'.cup m n (_root_.ContinuousCohomology.resMap φ fX m a)
@@ -170,9 +181,10 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R]
   {G : Type v} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   {X Y Z : TopRep.{max v w} R G} (P : TopPairing X Y Z)
 
-/-- **Naturality of the cup product in the coefficients** (NSW (1.4.2)): coefficient morphisms
-`f`, `g`, `h` intertwining the pairings `P` and `P'` satisfy
-`coeffMap h (a ⌣ b) = coeffMap f a ⌣ coeffMap g b`. -/
+/-- *Naturality of the cup product in the coefficients* (NSW (1.4.2)): coefficient morphisms
+{lean}`f`, {lean}`g`, {lean}`h` intertwining the pairings {lean}`P` and {lean}`P'` satisfy
+$`\operatorname{coeffMap}(h)(a \smile b) = \operatorname{coeffMap}(f)(a) \smile \operatorname{coeffMap}(g)(b)`.
+-/
 theorem cup_coeffMap {X' Y' Z' : TopRep.{max v w} R G} (P' : TopPairing X' Y' Z')
     (f : X ⟶ X') (g : Y ⟶ Y') (h : Z ⟶ Z')
     (hcompat : ∀ (x : X.V) (y : Y.V), h (P.bil x y) = P'.bil (f x) (g y)) (m n : ℕ)
@@ -183,8 +195,9 @@ theorem cup_coeffMap {X' Y' Z' : TopRep.{max v w} R G} (P' : TopPairing X' Y' Z'
   exact P.cup_map P' (ContinuousMonoidHom.id G) f g h hcompat m n a b
 
 /-- Naturality of the cup product in the coefficients of the right factor only: coefficient
-morphisms `g`, `h` with `h (P.bil x y) = P'.bil x (g y)` satisfy
-`coeffMap h (a ⌣ b) = a ⌣' coeffMap g b`. This is `cup_coeffMap` with `f = 𝟙 X`. -/
+morphisms {lean}`g`, {lean}`h` with {lean}`∀ x y, h (P.bil x y) = P'.bil x (g y)` satisfy
+$`\operatorname{coeffMap}(h)(a \smile b) = a \smile' \operatorname{coeffMap}(g)(b)`. This is
+{name}`cup_coeffMap` with $`f` being {lean}`𝟙 X`. -/
 theorem cup_coeffMap_left_id {Y' Z' : TopRep.{max v w} R G} (P' : TopPairing X Y' Z')
     (g : Y ⟶ Y') (h : Z ⟶ Z')
     (hcompat : ∀ (x : X.V) (y : Y.V), h (P.bil x y) = P'.bil x (g y)) (m n : ℕ)
@@ -195,9 +208,9 @@ theorem cup_coeffMap_left_id {Y' Z' : TopRep.{max v w} R G} (P' : TopPairing X Y
   rwa [ContinuousCohomology.coeffMap_id] at this
 
 /-- Naturality of the cup product of homogeneous cochains in the coefficients of the left factor
-only: coefficient morphisms `f`, `h` with `h (P.bil x y) = P'.bil (f x) y` satisfy
-`h (a ⌣ b) = f a ⌣' b`. This is `cupCochain_cochainsMap` at `φ = ContinuousMonoidHom.id G` and
-`fY = 𝟙 Y`. -/
+only: coefficient morphisms {lean}`f`, {lean}`h` with {lean}`∀ x y, h (P.bil x y) = P'.bil (f x) y`
+satisfy $`h(a \smile b) = f(a) \smile' b`. This is {name}`cupCochain_cochainsMap` at $`\varphi`
+being {lean}`ContinuousMonoidHom.id G` and $`f_Y` being {lean}`𝟙 Y`. -/
 theorem cupCochain_cochainsMap_right_id {X' Z' : TopRep.{max v w} R G} (P' : TopPairing X' Y Z')
     (f : X ⟶ X') (h : Z ⟶ Z')
     (hcompat : ∀ (x : X.V) (y : Y.V), h (P.bil x y) = P'.bil (f x) y) (m n : ℕ)
@@ -210,9 +223,9 @@ theorem cupCochain_cochainsMap_right_id {X' Z' : TopRep.{max v w} R G} (P' : Top
   simpa only [HomologicalComplex.id_f, ConcreteCategory.id_apply] using this
 
 /-- Naturality of the cup product of homogeneous cochains in the coefficients of the right factor
-only: coefficient morphisms `g`, `h` with `h (P.bil x y) = P'.bil x (g y)` satisfy
-`h (a ⌣ b) = a ⌣' g b`. This is `cupCochain_cochainsMap` at `φ = ContinuousMonoidHom.id G` and
-`fX = 𝟙 X`. -/
+only: coefficient morphisms {lean}`g`, {lean}`h` with {lean}`∀ x y, h (P.bil x y) = P'.bil x (g y)`
+satisfy $`h(a \smile b) = a \smile' g(b)`. This is {name}`cupCochain_cochainsMap` at $`\varphi`
+being {lean}`ContinuousMonoidHom.id G` and $`f_X` being {lean}`𝟙 X`. -/
 theorem cupCochain_cochainsMap_left_id {Y' Z' : TopRep.{max v w} R G} (P' : TopPairing X Y' Z')
     (g : Y ⟶ Y') (h : Z ⟶ Z')
     (hcompat : ∀ (x : X.V) (y : Y.V), h (P.bil x y) = P'.bil x (g y)) (m n : ℕ)
@@ -224,9 +237,9 @@ theorem cupCochain_cochainsMap_left_id {Y' Z' : TopRep.{max v w} R G} (P' : TopP
   rw [cochainsResMap_id] at this
   simpa only [HomologicalComplex.id_f, ConcreteCategory.id_apply] using this
 
-/-- **Restriction preserves cup products** (NSW (1.5.3)(i)): for a subgroup `S ≤ G` and a pairing
-`Pres` of the restricted coefficients with the same underlying bilinear map as `P`,
-`res S (a ⌣ b) = res S a ⌣ res S b`. -/
+/-- *Restriction preserves cup products* (NSW (1.5.3)(i)): for a subgroup $`S \le G` and a pairing
+{lean}`Pres` of the restricted coefficients with the same underlying bilinear map as {lean}`P`,
+$`\operatorname{res}_S(a \smile b) = \operatorname{res}_S(a) \smile \operatorname{res}_S(b)`. -/
 theorem cup_res (S : Subgroup G)
     (Pres : TopPairing (TopRep.res S.subtype X) (TopRep.res S.subtype Y) (TopRep.res S.subtype Z))
     (hPres : Pres.bil = P.bil) (m n : ℕ) (a : continuousCohomology m X)
@@ -237,9 +250,10 @@ theorem cup_res (S : Subgroup G)
   exact P.cup_map Pres (ContinuousMonoidHom.subgroupSubtype S) (𝟙 _) (𝟙 _) (𝟙 _)
     (fun x y ↦ by rw [hPres]; rfl) m n a b
 
-/-- **Inflation preserves cup products** (NSW (1.5.3)(iii)): for a normal subgroup `N ≤ G` and a
-pairing `Pinv` of the `N`-invariants that agrees with `P` after inclusion of the invariants into
-the ambient objects, `infl N (a ⌣ b) = infl N a ⌣ infl N b`. -/
+/-- *Inflation preserves cup products* (NSW (1.5.3)(iii)): for a normal subgroup $`N \le G` and a
+pairing {lean}`Pinv` of the {lean}`N`-invariants that agrees with {lean}`P` after inclusion of the
+invariants into the ambient objects,
+$`\operatorname{infl}_N(a \smile b) = \operatorname{infl}_N(a) \smile \operatorname{infl}_N(b)`. -/
 theorem cup_infl (N : Subgroup G) [N.Normal]
     (Pinv : TopPairing (TopRep.quotientToInvariants X N) (TopRep.quotientToInvariants Y N)
       (TopRep.quotientToInvariants Z N))

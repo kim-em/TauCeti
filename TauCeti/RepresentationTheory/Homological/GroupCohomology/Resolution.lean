@@ -8,48 +8,56 @@ module
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LongExactSequence
 public import TauCeti.Algebra.Homology.LinearYoneda
 import TauCeti.Algebra.Homology.Ext.Projective.Resolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Group cohomology from a projective resolution, through a comparison map
 
-For a projective resolution `P` of the trivial representation `k` of `G`, Mathlib's
-`groupCohomologyIso A n P : Hⁿ(G, A) ≅ Hⁿ(Hom(P, A))` is defined through `Ext`. This file makes its
-inverse explicit: given a chain map `φ` from the bar resolution of `G` to `P` lying over the
-identity of `k`, it is the map induced on cohomology by
+For a projective resolution $`P` of the trivial representation $`k` of $`G`, Mathlib's
+$`\operatorname{groupCohomologyIso}(A, n, P) : H^n(G, A) \cong H^n(\operatorname{Hom}(P, A))` is
+defined through {name}`Ext`. This file makes its inverse explicit: given a chain map $`\varphi` from
+the bar resolution of $`G` to $`P` lying over the identity of $`k`, it is the map induced on
+cohomology by
 
 `Hom(P, A) ⟶ Hom(bar, A) ≅ Fun(Gⁿ, A)`,
 
-precomposition with `φ` followed by the identification of `Hom(bar, A)` with the inhomogeneous
-cochains. This is how an explicit comparison map computes a cohomology isomorphism that Mathlib
-constructs abstractly, such as Shapiro's isomorphism or the periodicity isomorphism of a finite
-cyclic group.
+precomposition with $`\varphi` followed by the identification of `Hom(bar, A)` with the
+inhomogeneous cochains. This is how an explicit comparison map computes a cohomology isomorphism
+that Mathlib constructs abstractly, such as Shapiro's isomorphism or the periodicity isomorphism of
+a finite cyclic group.
 
-The explicit form also shows that `groupCohomologyIso A n P` is natural in the coefficients `A`:
-it carries Mathlib's map `groupCohomology.map (MonoidHom.id G) φ n` induced by `φ : A ⟶ B` to the
-map on the cohomology of `Hom(P, -)` given by postcomposition with `φ`. The comparison is natural
-already on cochains, so it is a morphism between the short exact sequences of cochain complexes
-that a short exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` of representations induces on `Hom(P, -)` and on
-the inhomogeneous cochains. Hence `groupCohomologyIso` also carries Mathlib's connecting map
+The explicit form also shows that $`\operatorname{groupCohomologyIso}(A, n, P)` is natural in the
+coefficients $`A`: it carries Mathlib's map `groupCohomology.map (MonoidHom.id G) φ n` induced by
+$`\varphi : A \longrightarrow B` to the map on the cohomology of $`\operatorname{Hom}(P, -)` given
+by postcomposition with $`\varphi`. The comparison is natural already on cochains, so it is a
+morphism between the short exact sequences of cochain complexes that a short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` of
+representations induces on $`\operatorname{Hom}(P, -)` and on the inhomogeneous cochains. Hence
+{name}`groupCohomologyIso` also carries Mathlib's connecting map
 `groupCohomology.δ : Hⁱ(G, X₃) ⟶ Hʲ(G, X₁)` to the connecting map of the long exact cohomology
-sequence of `Hom(P, -)`: the identification respects the long exact sequences.
+sequence of $`\operatorname{Hom}(P, -)`: the identification respects the long exact sequences.
 
 ## Main results
 
-* `TauCeti.Rep.groupCohomologyIso_inv_eq_homologyMap`: the inverse of `groupCohomologyIso A n P` is
-  the map on cohomology induced by a comparison map from the bar resolution to `P`.
-* `Rep.groupCohomologyIso_barResolution_inv`: for the bar resolution, the inverse is induced
-  by the inhomogeneous cochain comparison.
-* `TauCeti.Rep.inhomogeneousCochainsIso_inv_naturality`: the identification of `Hom(bar, A)` with
-  the inhomogeneous cochains is natural in `A`.
-* `TauCeti.Rep.groupCohomologyIso_hom_naturality`, `TauCeti.Rep.groupCohomologyIso_inv_naturality`:
-  `groupCohomologyIso A n P` is natural in `A`.
-* `TauCeti.Rep.δ_comp_groupCohomologyIso_inv`,
-  `TauCeti.Rep.groupCohomology_δ_comp_groupCohomologyIso_hom`: `groupCohomologyIso` intertwines
-  the connecting maps of the two long exact cohomology sequences.
+* {forward}`TauCeti.Rep.groupCohomologyIso_inv_eq_homologyMap`: the inverse of
+  $`\operatorname{groupCohomologyIso}(A, n, P)` is the map on cohomology induced by a comparison map
+  from the bar resolution to $`P`.
+* {forward}`Rep.groupCohomologyIso_barResolution_inv`: for the bar resolution, the inverse is
+  induced by the inhomogeneous cochain comparison.
+* {forward}`TauCeti.Rep.inhomogeneousCochainsIso_inv_naturality`: the identification of
+  `Hom(bar, A)` with the inhomogeneous cochains is natural in $`A`.
+* {forward}`TauCeti.Rep.groupCohomologyIso_hom_naturality`,
+  {forward}`TauCeti.Rep.groupCohomologyIso_inv_naturality`:
+  $`\operatorname{groupCohomologyIso}(A, n, P)` is natural in $`A`.
+* {forward}`TauCeti.Rep.δ_comp_groupCohomologyIso_inv`,
+  {forward}`TauCeti.Rep.groupCohomology_δ_comp_groupCohomologyIso_hom`: {name}`groupCohomologyIso`
+  intertwines the connecting maps of the two long exact cohomology sequences.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Graduate Texts in Mathematics 87, Springer (1982),
+* K. S. Brown, _Cohomology of Groups_, Graduate Texts in Mathematics 87, Springer (1982),
   Chapter I, §7 (comparison of projective resolutions).
 -/
 
@@ -63,11 +71,11 @@ universe u
 
 variable {k G : Type u} [CommRing k] [Group G] (A : Rep.{u} k G)
 
-/-- **Group cohomology from a projective resolution, through a comparison map.** For a projective
-resolution `P` of the trivial representation `k` and a chain map `φ` from the bar resolution to `P`
-lying over the identity of `k`, the inverse of `groupCohomologyIso A n P` is the map on cohomology
-induced by precomposition with `φ`, followed by the identification of `Hom(bar, A)` with the
-inhomogeneous cochains. -/
+/-- *Group cohomology from a projective resolution, through a comparison map.* For a projective
+resolution {lean}`P` of the trivial representation {lean}`k` and a chain map {lean}`φ` from the bar
+resolution to {lean}`P` lying over the identity of {lean}`k`, the inverse of
+{lean}`groupCohomologyIso A n P` is the map on cohomology induced by precomposition with {lean}`φ`,
+followed by the identification of `Hom(bar, A)` with the inhomogeneous cochains. -/
 theorem groupCohomologyIso_inv_eq_homologyMap (P : ProjectiveResolution (Rep.trivial k G k))
     (φ : (Rep.barResolution k G).complex ⟶ P.complex)
     (comm : φ.f 0 ≫ P.π.f 0 = (Rep.barResolution k G).π.f 0) (n : ℕ) :
@@ -113,9 +121,9 @@ theorem _root_.Rep.groupCohomologyIso_barResolution_inv (n : ℕ) :
 
 variable {A} in
 /-- The identification of the inhomogeneous cochains with `Hom(bar, -)` is natural in the
-coefficients: postcomposing a cochain on the bar resolution with `φ : A ⟶ B` corresponds to
-applying `φ` to the values of an inhomogeneous cochain, Mathlib's
-`groupCohomology.cochainsMap (MonoidHom.id G) φ`. -/
+coefficients: postcomposing a cochain on the bar resolution with $`\varphi : A \longrightarrow B`
+corresponds to applying {lean}`φ` to the values of an inhomogeneous cochain, Mathlib's
+{lean}`groupCohomology.cochainsMap (MonoidHom.id G) φ`. -/
 @[reassoc]
 theorem inhomogeneousCochainsIso_inv_naturality {B : Rep.{u} k G} (φ : A ⟶ B) :
     (groupCohomology.inhomogeneousCochainsIso A).inv ≫
@@ -132,10 +140,11 @@ theorem inhomogeneousCochainsIso_inv_naturality {B : Rep.{u} k G} (φ : A ⟶ B)
     ((Rep.barComplex k G).linearYonedaObjMap_f_hom_apply k φ i g).symm
 
 variable {A} in
-/-- The comparison `Hom(P, -) ⟶ Hom(bar, -) ≅ Fun(G^•, -)` of cochain complexes, precomposition
-with the comparison map `ProjectiveResolution.lift` from the bar resolution to `P` followed by the
-identification with the inhomogeneous cochains, is natural in the coefficients: it commutes with
-postcomposition by `φ : A ⟶ B` and with Mathlib's `groupCohomology.cochainsMap (MonoidHom.id G) φ`.
+/-- The comparison `Hom(P, -) ⟶ Hom(bar, -) ≅ Fun(G^•, -)` of cochain complexes, precomposition with
+the comparison map {name}`ProjectiveResolution.lift` from the bar resolution to {lean}`P` followed
+by the identification with the inhomogeneous cochains, is natural in the coefficients: it commutes
+with postcomposition by $`\varphi : A \longrightarrow B` and with Mathlib's
+{lean}`groupCohomology.cochainsMap (MonoidHom.id G) φ`.
 -/
 @[reassoc]
 theorem linearYonedaFunctor_map_lift_comp_inhomogeneousCochainsIso_inv_naturality
@@ -158,11 +167,11 @@ theorem linearYonedaFunctor_map_lift_comp_inhomogeneousCochainsIso_inv_naturalit
     (Category.assoc _ _ _).symm
 
 variable {A} in
-/-- **Group cohomology from a projective resolution is natural in the coefficients**, inverse
-form: for a morphism `φ : A ⟶ B` of representations and a projective resolution `P` of the trivial
-representation `k`, the inverses of the identifications `groupCohomologyIso` carry the map on the
-cohomology of `Hom(P, -)` given by postcomposition with `φ` to Mathlib's map
-`groupCohomology.map (MonoidHom.id G) φ n`. -/
+/-- *Group cohomology from a projective resolution is natural in the coefficients*, inverse form:
+for a morphism $`\varphi : A \longrightarrow B` of representations and a projective resolution
+{lean}`P` of the trivial representation {lean}`k`, the inverses of the identifications
+{name}`groupCohomologyIso` carry the map on the cohomology of $`\operatorname{Hom}(P, -)` given by
+postcomposition with {lean}`φ` to Mathlib's map {lean}`groupCohomology.map (MonoidHom.id G) φ n`. -/
 @[reassoc]
 theorem groupCohomologyIso_inv_naturality {B : Rep.{u} k G} (φ : A ⟶ B)
     (P : ProjectiveResolution (Rep.trivial k G k)) (n : ℕ) :
@@ -179,11 +188,11 @@ theorem groupCohomologyIso_inv_naturality {B : Rep.{u} k G} (φ : A ⟶ B)
       (HomologicalComplex.homologyMap_comp _ _ n))
 
 variable {A} in
-/-- **Group cohomology from a projective resolution is natural in the coefficients**: for a
-morphism `φ : A ⟶ B` of representations and a projective resolution `P` of the trivial
-representation `k`, the identifications `groupCohomologyIso` carry Mathlib's map
+/-- *Group cohomology from a projective resolution is natural in the coefficients*: for a morphism
+$`\varphi : A \longrightarrow B` of representations and a projective resolution {lean}`P` of the
+trivial representation {lean}`k`, the identifications {name}`groupCohomologyIso` carry Mathlib's map
 `groupCohomology.map (MonoidHom.id G) φ n : Hⁿ(G, A) ⟶ Hⁿ(G, B)` to the map on the cohomology of
-`Hom(P, -)` given by postcomposition with `φ`. -/
+$`\operatorname{Hom}(P, -)` given by postcomposition with {lean}`φ`. -/
 @[reassoc]
 theorem groupCohomologyIso_hom_naturality {B : Rep.{u} k G} (φ : A ⟶ B)
     (P : ProjectiveResolution (Rep.trivial k G k)) (n : ℕ) :
@@ -198,12 +207,15 @@ section LongExactSequence
 variable {X : ShortComplex (Rep.{u} k G)} (hX : X.ShortExact)
   (P : ProjectiveResolution (Rep.trivial k G k))
 
-/-- **Group cohomology from a projective resolution respects the long exact sequences**, inverse
-form: for a short exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` of representations and a projective
-resolution `P` of the trivial representation `k`, the inverses of the identifications
-`groupCohomologyIso` carry the connecting map `Hⁱ(Hom(P, X₃)) ⟶ Hʲ(Hom(P, X₁))` of the short exact
-sequence of cochain complexes `Hom(P, X₁) ⟶ Hom(P, X₂) ⟶ Hom(P, X₃)` to Mathlib's connecting map
-`groupCohomology.δ hX i j hij`. -/
+/-- *Group cohomology from a projective resolution respects the long exact sequences*, inverse form:
+for a short exact sequence
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` of
+representations and a projective resolution {lean}`P` of the trivial representation {lean}`k`, the
+inverses of the identifications {name}`groupCohomologyIso` carry the connecting map
+$`H^i(\operatorname{Hom}(P, X_3)) \longrightarrow H^j(\operatorname{Hom}(P, X_1))` of the short
+exact sequence of cochain complexes
+$`\operatorname{Hom}(P, X_1) \longrightarrow \operatorname{Hom}(P, X_2) \longrightarrow \operatorname{Hom}(P, X_3)`
+to Mathlib's connecting map {lean}`groupCohomology.δ hX i j hij`. -/
 @[reassoc]
 theorem δ_comp_groupCohomologyIso_inv (i j : ℕ) (hij : i + 1 = j) :
     (P.complex.shortExact_map_linearYonedaObjFunctor k hX).δ i j hij ≫
@@ -234,12 +246,15 @@ theorem δ_comp_groupCohomologyIso_inv (i j : ℕ) (hij : i + 1 = j) :
     groupCohomologyIso_inv_eq_homologyMap X.X₃ P _ hβ]
   exact HomologicalComplex.HomologySequence.δ_naturality ψ _ _ i j hij
 
-/-- **Group cohomology from a projective resolution respects the long exact sequences**: for a
-short exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` of representations and a projective resolution `P` of
-the trivial representation `k`, the identifications `groupCohomologyIso` carry Mathlib's
-connecting map `groupCohomology.δ hX i j hij` to the connecting map
-`Hⁱ(Hom(P, X₃)) ⟶ Hʲ(Hom(P, X₁))` of the short exact sequence of cochain complexes
-`Hom(P, X₁) ⟶ Hom(P, X₂) ⟶ Hom(P, X₃)`. -/
+/-- *Group cohomology from a projective resolution respects the long exact sequences*: for a short
+exact sequence $`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` of
+representations and a projective resolution {lean}`P` of the trivial representation {lean}`k`, the
+identifications {name}`groupCohomologyIso` carry Mathlib's connecting map
+{lean}`groupCohomology.δ hX i j hij` to the connecting map
+$`H^i(\operatorname{Hom}(P, X_3)) \longrightarrow H^j(\operatorname{Hom}(P, X_1))` of the short
+exact sequence of cochain complexes
+$`\operatorname{Hom}(P, X_1) \longrightarrow \operatorname{Hom}(P, X_2) \longrightarrow \operatorname{Hom}(P, X_3)`.
+-/
 @[reassoc]
 theorem groupCohomology_δ_comp_groupCohomologyIso_hom (i j : ℕ) (hij : i + 1 = j) :
     groupCohomology.δ hX i j hij ≫ (groupCohomologyIso X.X₁ j P).hom =

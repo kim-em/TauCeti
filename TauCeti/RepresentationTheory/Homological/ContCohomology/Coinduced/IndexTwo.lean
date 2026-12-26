@@ -8,32 +8,34 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.FiniteIndex
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ShortExact
 import TauCeti.GroupTheory.TransversalWord
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index-two coefficient sequence in characteristic two
 
-For an open subgroup `U` of index two and a discrete `G`-module `M` killed by two,
+For an open subgroup $`U` of index two and a discrete $`G`-module $`M` killed by two,
 the coinduction unit and trace form the short exact sequence
 
-```text
-0 → M → Coind_U^G M → M → 0.
-```
+$$`0 \to M \to \operatorname{Coind}_U^G M \to M \to 0.`
 
 For trivial coefficients the unit is the inclusion of constant functions and the trace
 is the sum of the two coordinates. This is the coefficient sequence whose long exact
 sequence, under Shapiro's isomorphism, alternates restriction, corestriction and cup
-product with the character of `G/U`.
+product with the character of $`G/U`.
 
-`indexTwoShortExact_explicitDelta0` fixes the connecting-map normalization: an invariant
-`m` maps to the class of the cocycle that is zero on `U` and `m` off `U`. In particular,
-for trivial `𝔽₂` coefficients, the boundary of `1` is the nonzero character with kernel `U`.
-The coefficient sequence works for nontrivial actions as well.
+{forward (full := TauCeti.ContCohomology.indexTwoShortExact_explicitDelta0)}`indexTwoShortExact_explicitDelta0`
+fixes the connecting-map normalization: an invariant $`m` maps to the class of the cocycle that is
+zero on $`U` and $`m` off $`U`. In particular, for trivial $`\mathbb{F}_2` coefficients, the
+boundary of $`1` is the nonzero character with kernel $`U`. The coefficient sequence works for
+nontrivial actions as well.
 
 ## References
 
-* A. Kozlowski, *The Evens–Kahn formula for the total Stiefel–Whitney class*,
-  Proc. Amer. Math. Soc. **91** (1984), Lemma 2.4.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* A. Kozlowski, _The Evens–Kahn formula for the total Stiefel–Whitney class_,
+  Proc. Amer. Math. Soc. *91* (1984), Lemma 2.4.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   (1.3.2), for the connecting-map convention.
 -/
 
@@ -48,7 +50,7 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [ContinuousMul G]
 
 attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
-/-- The trace at index two has the two terms at `1` and at an arbitrary outside representative.
+/-- The trace at index two has the two terms at $`1` and at an arbitrary outside representative.
 The action on the second term is retained even when the coefficients are nontrivial. -/
 theorem trace_eq_add_of_index_two (hU : U.index = 2) {s : G} (hs : s ∉ U)
     (f : DiscreteCoind G U M) : trace G U M f = f 1 + s • f s⁻¹ := by
@@ -85,8 +87,8 @@ theorem trace_eq_zero_iff_exists_unit_of_index_two (hU : U.index = 2)
 
 variable (G U M)
 
-/-- The short exact sequence `0 → M → Coind_U^G M → M → 0` for an open subgroup of
-index two and discrete coefficients killed by two. Its maps are the unit and trace. -/
+/-- The short exact sequence $`0 \to M \to \operatorname{Coind}_U^G M \to M \to 0` for an open
+subgroup of index two and discrete coefficients killed by two. Its maps are the unit and trace. -/
 noncomputable def indexTwoShortExact (hU : U.index = 2) (hUo : IsOpen (U : Set G))
     (hM : ∀ m : M, 2 • m = 0) :
     ContCohomology.DiscreteShortExact G M (DiscreteCoind G U M) M where
@@ -125,8 +127,8 @@ variable {G : Type u} [Group G] [TopologicalSpace G]
 variable [ContinuousMul G] in
 omit [U.FiniteIndex] in
 open Classical in
-/-- The boundary of a single supported on `U`, for an invariant coefficient killed by two,
-is the unit applied to the function which is zero on `U` and that coefficient off `U`. -/
+/-- The boundary of a single supported on {lean}`U`, for an invariant coefficient killed by two, is
+the unit applied to the function which is zero on {lean}`U` and that coefficient off {lean}`U`. -/
 private theorem unit_indicator_eq_smul_single_sub (hU : U.index = 2) (hUo : IsOpen (U : Set G))
     (hM : ∀ m : M, 2 • m = 0) (c : H0 G M) (g : G) :
     unit G U M (if g ∈ U then 0 else (c : M)) =
@@ -151,7 +153,8 @@ private theorem unit_indicator_eq_smul_single_sub (hU : U.index = 2) (hUo : IsOp
 variable [ContinuousMul G] [IsTopologicalAddGroup M] in
 omit [U.FiniteIndex] [DiscreteTopology M] [ContinuousSMul G M] in
 open Classical in
-/-- The index-two connecting cocycle of an invariant `c`: zero on the subgroup, `c` off it. -/
+/-- The index-two connecting cocycle of an invariant {lean}`c`: zero on the subgroup, {lean}`c` off
+it. -/
 noncomputable def indexTwoConnectingCocycle (hU : U.index = 2) (hUo : IsOpen (U : Set G))
     (c : H0 G M) (hc2 : 2 • (c : M) = 0) : Z1 G M := by
   refine ⟨fun g => if g ∈ U then 0 else (c : M), mem_Z1_iff.2 ⟨?_, ?_⟩⟩
@@ -175,7 +178,7 @@ theorem indexTwoConnectingCocycle_apply (hU : U.index = 2) (hUo : IsOpen (U : Se
 variable [IsTopologicalGroup G] [CompactSpace G]
 
 /-- The degree-zero connecting map of the index-two coefficient sequence is the class
-of the cocycle equal to `c` outside the subgroup and zero inside. -/
+of the cocycle equal to {lean}`c` outside the subgroup and zero inside. -/
 theorem indexTwoShortExact_explicitDelta0 (hU : U.index = 2) (hUo : IsOpen (U : Set G))
     (hM : ∀ m : M, 2 • m = 0) (c : H0 G M) :
     (indexTwoShortExact G U M hU hUo hM).explicitDelta0 c =
@@ -186,7 +189,7 @@ theorem indexTwoShortExact_explicitDelta0 (hU : U.index = 2) (hUo : IsOpen (U : 
     (unit_indicator_eq_smul_single_sub hU hUo hM c)
 
 /-- For a trivial action the connecting map is injective: an invariant coefficient has
-zero boundary exactly when it is zero. Thus the boundary of `1` for trivial `𝔽₂`
+zero boundary exactly when it is zero. Thus the boundary of $`1` for trivial $`\mathbb{F}_2`
 coefficients is nonzero, as required for the index-two character. -/
 theorem indexTwoShortExact_explicitDelta0_eq_zero_iff (hU : U.index = 2)
     (hUo : IsOpen (U : Set G)) (hM : ∀ m : M, 2 • m = 0)

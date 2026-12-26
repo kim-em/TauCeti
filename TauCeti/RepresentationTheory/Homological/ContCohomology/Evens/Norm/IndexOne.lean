@@ -9,47 +9,52 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Evens.Norm
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Evens.Norm.CharTwo
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.ChangeOfGroup
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.DegreeCast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Evens norm at index one
 
-For a compact open subgroup `U` of index one in a topological group `G`, the Evens norm
-`N_U^G : Hⁿ(U, A) → H^{1 · n}(G, A)` is the identity, read through restriction to `U`, which is
-then an isomorphism. This holds both for the norm `OpenSubgroup.evensNorm` with trivial `𝔽₂`
-coefficients and for the norm `OpenSubgroup.evensNormCharTwo` with coefficients in a discrete
-commutative `G`-ring `A` in which `2 = 0`: restricting the norm of a class gives the class back
-(`OpenSubgroup.trivialF2ResMap_evensNorm_of_index_eq_one`,
-`OpenSubgroup.res_evensNormCharTwo_of_index_eq_one`), and the norm of the restriction of a class
-is the class itself (`OpenSubgroup.evensNorm_trivialF2ResMap_of_index_eq_one`,
-`OpenSubgroup.evensNormCharTwo_res_of_index_eq_one`). All hold up to the transport of degrees
-`n = 1 · n`. This is the degenerate case of the norm in the index, beside the degree-zero cases
-`OpenSubgroup.tensorNormCocycleClass_eq_degreeZeroClass` and
-`OpenSubgroup.evensNormCharTwo_degreeZeroClass`.
+For a compact open subgroup $`U` of index one in a topological group $`G`, the Evens norm
+$`N_U^G : H^n(U, A) \to H^{1 \cdot n}(G, A)` is the identity, read through restriction to $`U`,
+which is then an isomorphism. This holds both for the norm {name}`OpenSubgroup.evensNorm` with
+trivial $`\mathbb{F}_2` coefficients and for the norm {name}`OpenSubgroup.evensNormCharTwo` with
+coefficients in a discrete commutative $`G`-ring $`A` in which $`2 = 0`: restricting the norm of a
+class gives the class back ({forward}`OpenSubgroup.trivialF2ResMap_evensNorm_of_index_eq_one`,
+{forward}`OpenSubgroup.res_evensNormCharTwo_of_index_eq_one`), and the norm of the restriction of a
+class is the class itself ({forward}`OpenSubgroup.evensNorm_trivialF2ResMap_of_index_eq_one`,
+{forward}`OpenSubgroup.evensNormCharTwo_res_of_index_eq_one`). All hold up to the transport of
+degrees $`n = 1 \cdot n`. This is the degenerate case of the norm in the index, beside the
+degree-zero cases {name}`OpenSubgroup.tensorNormCocycleClass_eq_degreeZeroClass` and
+{name}`OpenSubgroup.evensNormCharTwo_degreeZeroClass`.
 
-With the transversal `{1}`, the tensor-induced total resolution of any coefficients has a single
-tensor factor, on which an element of `U` acts by itself. Reading off that factor is a morphism of
-complexes of `U`-representations from the restriction to `U` of the tensor-induced resolution to
-the total resolution of the coefficients. It carries the diagonal tensor of a cocycle `z` to `z`
-and lies over reading off the single factor of the tensor-induced coefficients. For `𝔽₂` that is
-the identification of the tensor-induced coefficients with `𝔽₂`, and for `A` it is Evens's twisted
-multiplication, since the only representative is `1`. So restriction sends the norm of the class
-of `z` to the class of `z` (`TopRep.ResolutionContraction.map_gradedCohomologyClass`).
+With the transversal $`\{1\}`, the tensor-induced total resolution of any coefficients has a single
+tensor factor, on which an element of $`U` acts by itself. Reading off that factor is a morphism of
+complexes of $`U`-representations from the restriction to $`U` of the tensor-induced resolution to
+the total resolution of the coefficients. It carries the diagonal tensor of a cocycle $`z` to $`z`
+and lies over reading off the single factor of the tensor-induced coefficients. For $`\mathbb{F}_2`
+that is the identification of the tensor-induced coefficients with $`\mathbb{F}_2`, and for $`A` it
+is Evens's twisted multiplication, since the only representative is $`1`. So restriction sends the
+norm of the class of $`z` to the class of $`z`
+({name}`TopRep.ResolutionContraction.map_gradedCohomologyClass`).
 
 ## Main results
 
-* `OpenSubgroup.trivialF2ResMap_evensNorm_of_index_eq_one`: at index one, `res_U ∘ N_U^G` is the
-  identity of `Hⁿ(U, 𝔽₂)`.
-* `OpenSubgroup.evensNorm_trivialF2ResMap_of_index_eq_one`: at index one, `N_U^G ∘ res_U` is the
-  identity of `Hⁿ(G, 𝔽₂)`.
-* `OpenSubgroup.res_evensNormCharTwo_of_index_eq_one`: at index one, `res_U ∘ N_U^G` is the
-  identity of `Hⁿ(U, A)` for a discrete commutative `G`-ring `A` with `2 = 0`.
-* `OpenSubgroup.evensNormCharTwo_res_of_index_eq_one`: at index one, `N_U^G ∘ res_U` is the
-  identity of `Hⁿ(G, A)` for such `A`.
+* {forward}`OpenSubgroup.trivialF2ResMap_evensNorm_of_index_eq_one`: at index one,
+  $`\operatorname{res}_U \circ N_U^G` is the identity of $`H^n(U, \mathbb{F}_2)`.
+* {forward}`OpenSubgroup.evensNorm_trivialF2ResMap_of_index_eq_one`: at index one,
+  $`N_U^G \circ \operatorname{res}_U` is the identity of $`H^n(G, \mathbb{F}_2)`.
+* {forward}`OpenSubgroup.res_evensNormCharTwo_of_index_eq_one`: at index one,
+  $`\operatorname{res}_U \circ N_U^G` is the identity of $`H^n(U, A)` for a discrete commutative
+  $`G`-ring $`A` with $`2 = 0`.
+* {forward}`OpenSubgroup.evensNormCharTwo_res_of_index_eq_one`: at index one,
+  $`N_U^G \circ \operatorname{res}_U` is the identity of $`H^n(G, A)` for such $`A`.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
-  Trans. Amer. Math. Soc. **108** (1963), Sections 2–5.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
+  Trans. Amer. Math. Soc. *108* (1963), Sections 2–5.
 -/
 
 public section
@@ -66,17 +71,17 @@ section Group
 variable {G : Type u} [Group G] [TopologicalSpace G] {U : OpenSubgroup G}
   (hU : U.toSubgroup.index = 1)
 
-/-- The transversal `{1}` of a subgroup of index one. -/
+/-- The transversal $`\{1\}` of a subgroup of index one. -/
 private noncomputable def oneTransversal : U.toSubgroup.LeftTransversal :=
   ⟨{1}, Subgroup.isComplement_singleton_left.2 (by
     rw [Subgroup.index_eq_one.1 hU, Subgroup.coe_top])⟩
 
-/-- Every representative of the transversal `{1}` is `1`. -/
+/-- Every representative of the transversal $`\{1\}` is $`1`. -/
 private theorem leftTransversalRep_oneTransversal (x : G ⧸ U.toSubgroup) :
     Subgroup.leftTransversalRep U.toSubgroup (oneTransversal hU) x = 1 :=
   Set.mem_singleton_iff.1 (Subgroup.leftTransversalRep_mem U.toSubgroup (oneTransversal hU) x)
 
-/-- For the transversal `{1}`, the transversal word of `g` is `g` itself. -/
+/-- For the transversal $`\{1\}`, the transversal word of {lean}`g` is {lean}`g` itself. -/
 private theorem monomialHom_oneTransversal_left (g : G) (x : G ⧸ U.toSubgroup) :
     ((U.toSubgroup.monomialHom (oneTransversal hU) g).left x : G) = g := by
   rw [Subgroup.monomialHom_left]
@@ -89,11 +94,11 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 open scoped TopRep.GradedResolution
 
-/-- The trivial `𝔽₂` coefficients of `U`, as a smooth discrete representation. -/
+/-- The trivial $`\mathbb{F}_2` coefficients of {lean}`U`, as a smooth discrete representation. -/
 private noncomputable abbrev coeffs : SmoothDiscreteTopRep.{0, u, u} ℤ U.toSubgroup :=
   ⟨trivialF2 U.toSubgroup, isSmoothDiscrete_trivialF2 U.toSubgroup⟩
 
-/-- The total resolution of the coefficients `X`, as the discrete representation that is
+/-- The total resolution of the coefficients {lean}`X`, as the discrete representation that is
 tensor-induced. -/
 private noncomputable abbrev resolutionRep (X : SmoothDiscreteTopRep.{0, u, u} ℤ U.toSubgroup) :
     DiscreteRep.{0, u, u} ℤ U.toSubgroup :=
@@ -107,12 +112,12 @@ private noncomputable local instance {X : SmoothDiscreteTopRep.{0, u, u} ℤ U.t
 
 variable (hU : U.toSubgroup.index = 1) (X : SmoothDiscreteTopRep.{0, u, u} ℤ U.toSubgroup)
 
-/-- The tensor-induced total resolution of `X` for the transversal `{1}`. -/
+/-- The tensor-induced total resolution of {lean}`X` for the transversal $`\{1\}`. -/
 private noncomputable abbrev inducedResolution : TopRep ℤ G :=
   ((smoothTensorInducedGradedResolutionFunctor U.toSubgroup U.isOpen' (oneTransversal hU)).obj
     X).obj
 
-/-- An element of `U` acts on the single factor of the tensor-induced resolution by itself. -/
+/-- An element of {lean}`U` acts on the single factor of the tensor-induced resolution by itself. -/
 private theorem subsingletonEquiv_ρ (u : U.toSubgroup) (x : (inducedResolution hU X).V) :
     haveI := QuotientGroup.subsingleton_iff.2 (Subgroup.index_eq_one.1 hU)
     PiTensorProduct.subsingletonEquiv (R := ℤ)
@@ -133,8 +138,8 @@ private theorem subsingletonEquiv_ρ (u : U.toSubgroup) (x : (inducedResolution 
   exact (ofSmoothDiscrete_obj_ρ_apply ℤ U.toSubgroup _ u y).trans
     (smoothGradedResolutionFunctor_obj_obj_ρ_apply _ u y)
 
-/-- Reading off the single tensor factor, as a morphism of `U`-representations from the
-restriction to `U` of the tensor-induced resolution to the total resolution of the
+/-- Reading off the single tensor factor, as a morphism of {lean}`U`-representations from the
+restriction to {lean}`U` of the tensor-induced resolution to the total resolution of the
 coefficients. -/
 private noncomputable def indexOneProj :
     TopRep.res ((ContinuousMonoidHom.subgroupSubtype U.toSubgroup : U.toSubgroup →ₜ* G) :
@@ -223,8 +228,9 @@ private theorem indexOneProj_ι_apply [LinearOrder (G ⧸ U.toSubgroup)]
       (fun _ : G ⧸ U.toSubgroup ↦ a)).symm
 
 omit [CompactSpace U.toSubgroup] [Fintype (G ⧸ U.toSubgroup)] in
-/-- Reading off the single factor of the tensor-induced trivial `𝔽₂` coefficients is their
-identification with the trivial `𝔽₂` coefficients: both multiply out a single factor. -/
+/-- Reading off the single factor of the tensor-induced trivial $`\mathbb{F}_2` coefficients is
+their identification with the trivial $`\mathbb{F}_2` coefficients: both multiply out a single
+factor. -/
 private theorem subsingletonEquiv_eq_smoothTensorInducedTrivialF2Iso
     (x : ((toSmoothDiscrete ℤ G).obj (DiscreteRep.tensorInduced U.toSubgroup U.isOpen'
       (oneTransversal hU) ((ofSmoothDiscrete ℤ U.toSubgroup).obj (coeffs (U := U))))).obj.V) :
@@ -253,8 +259,9 @@ private theorem subsingletonEquiv_eq_smoothTensorInducedTrivialF2Iso
   convert Fintype.prod_subsingleton (fun _ ↦ trivialF2Equiv U.toSubgroup a)
     (QuotientGroup.mk 1 : G ⧸ U.toSubgroup)
 
-/-- **The Evens norm at index one, after restriction**: for a compact open subgroup `U` of index
-one, restricting the norm `N_U^G x ∈ H^{1 · n}(G, 𝔽₂)` back to `U` gives `x`. -/
+/-- *The Evens norm at index one, after restriction*: for a compact open subgroup {lean}`U` of index
+one, restricting the norm $`N_U^G x \in H^{1 \cdot n}(G, \mathbb{F}_2)` back to {lean}`U` gives
+{lean}`x`. -/
 theorem trivialF2ResMap_evensNorm_of_index_eq_one {n : ℕ}
     (x : continuousCohomology n (trivialF2 U.toSubgroup)) :
     trivialF2ResMap G U.toSubgroup (Fintype.card (G ⧸ U.toSubgroup) * n) (U.evensNorm x) =
@@ -291,8 +298,9 @@ theorem trivialF2ResMap_evensNorm_of_index_eq_one {n : ℕ}
   · exact (indexOneProj_apply hU coeffs _).trans
       (PiTensorProduct.subsingletonEquiv_apply_tprod _ _)
 
-/-- **The Evens norm at index one**: for a compact open subgroup `U` of index one, the norm of
-the restriction to `U` of a class `y ∈ Hⁿ(G, 𝔽₂)` is `y`, in degree `1 · n = n`. -/
+/-- *The Evens norm at index one*: for a compact open subgroup {lean}`U` of index one, the norm of
+the restriction to {lean}`U` of a class $`y \in H^n(G, \mathbb{F}_2)` is {lean}`y`, in degree
+$`1 \cdot n = n`. -/
 theorem evensNorm_trivialF2ResMap_of_index_eq_one {n : ℕ}
     (y : continuousCohomology n (trivialF2 G)) :
     U.evensNorm (trivialF2ResMap G U.toSubgroup n y) =
@@ -309,13 +317,13 @@ section CharTwo
 variable (A : Type u) [CommRing A] [TopologicalSpace A] [DiscreteTopology A]
   [MulSemiringAction G A] [ContinuousSMul G A] (hA : ∀ a : A, a + a = 0)
 
-/-- The coefficients `A` of `U`, as a smooth discrete representation. -/
+/-- The coefficients {lean}`A` of {lean}`U`, as a smooth discrete representation. -/
 private noncomputable abbrev ringCoeffs : SmoothDiscreteTopRep.{0, u, u} ℤ U.toSubgroup :=
   ⟨ofDiscreteModule ℤ U.toSubgroup A, ofDiscreteModule_isSmoothDiscrete ℤ U.toSubgroup A⟩
 
 omit [CompactSpace U.toSubgroup] [Fintype (G ⧸ U.toSubgroup)] in
-/-- Reading off the single factor of the tensor-induced ring `⨂_{G ⧸ U} A` is Evens's twisted
-multiplication for the transversal `{1}`: both send `a` to `a`. -/
+/-- Reading off the single factor of the tensor-induced ring $`\bigotimes_{G / U} A` is Evens's
+twisted multiplication for the transversal $`\{1\}`: both send $`a` to $`a`. -/
 private theorem subsingletonEquiv_eq_smoothTensorInducedMulHom
     (x : ((toSmoothDiscrete ℤ G).obj (DiscreteRep.tensorInduced U.toSubgroup U.isOpen'
       (oneTransversal hU) ((ofSmoothDiscrete ℤ U.toSubgroup).obj (ringCoeffs (U := U) A)))).obj.V) :
@@ -339,9 +347,9 @@ private theorem subsingletonEquiv_eq_smoothTensorInducedMulHom
     (PiTensorProduct.subsingletonAlgEquiv_toLinearEquiv (R := ℤ)
       (QuotientGroup.mk 1) (fun _ : G ⧸ U.toSubgroup ↦ A))
 
-/-- **The Evens norm in characteristic two at index one, after restriction**: for a compact open
-subgroup `U` of index one and a discrete commutative `G`-ring `A` with `2 = 0`, restricting the norm
-`N_U^G x ∈ H^{1 · n}(G, A)` back to `U` gives `x`. -/
+/-- *The Evens norm in characteristic two at index one, after restriction*: for a compact open
+subgroup {lean}`U` of index one and a discrete commutative {lean}`G`-ring {lean}`A` with $`2 = 0`,
+restricting the norm $`N_U^G x \in H^{1 \cdot n}(G, A)` back to {lean}`U` gives {lean}`x`. -/
 theorem res_evensNormCharTwo_of_index_eq_one {n : ℕ}
     (x : continuousCohomology n (ofDiscreteModule ℤ U.toSubgroup A)) :
     ContinuousCohomology.res U.toSubgroup (ofDiscreteModule ℤ G A)
@@ -381,9 +389,9 @@ theorem res_evensNormCharTwo_of_index_eq_one {n : ℕ}
   · exact (indexOneProj_apply hU (ringCoeffs A) _).trans
       (PiTensorProduct.subsingletonEquiv_apply_tprod _ _)
 
-/-- **The Evens norm in characteristic two at index one**: for a compact open subgroup `U` of
-index one and a discrete commutative `G`-ring `A` with `2 = 0`, the norm of the restriction to `U`
-of a class `y ∈ Hⁿ(G, A)` is `y`, in degree `1 · n = n`. -/
+/-- *The Evens norm in characteristic two at index one*: for a compact open subgroup {lean}`U` of
+index one and a discrete commutative {lean}`G`-ring {lean}`A` with $`2 = 0`, the norm of the
+restriction to {lean}`U` of a class $`y \in H^n(G, A)` is {lean}`y`, in degree $`1 \cdot n = n`. -/
 theorem evensNormCharTwo_res_of_index_eq_one {n : ℕ}
     (y : continuousCohomology n (ofDiscreteModule ℤ G A)) :
     (U.evensNormCharTwo A hA (ContinuousCohomology.res U.toSubgroup (ofDiscreteModule ℤ G A) n y) :

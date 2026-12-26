@@ -7,26 +7,33 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Functoriality
 public import TauCeti.Algebra.Group.Subgroup.Pointwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation on group cohomology
 
-For a subgroup `H ≤ G` and a `G`-representation `A`, `Subgroup.groupCohomologyConj` is the
-map `c_g : Hⁿ(H, A) → Hⁿ(gHg⁻¹, A)` induced by `x ↦ g⁻¹xg` on groups and by `A.ρ g` on
-coefficients. In degree zero it sends an `H`-invariant vector to its translate by `g`.
+For a subgroup $`H \le G` and a $`G`-representation $`A`, {forward}`Subgroup.groupCohomologyConj` is
+the map $`c_g : H^n(H, A) \to H^n(gHg^{-1}, A)` induced by $`x \mapsto g^{-1}xg` on groups and by
+{name}`Rep.ρ` of $`A` at $`g` on coefficients. In degree zero it sends an $`H`-invariant vector to
+its translate by $`g`.
 
-The identity and composition laws `Subgroup.groupCohomologyConj_one` and
-`Subgroup.groupCohomologyConj_mul` give `c_1 = id` and `c_g ∘ c_h = c_{gh}` after
+The identity and composition laws {forward}`Subgroup.groupCohomologyConj_one` and
+{forward}`Subgroup.groupCohomologyConj_mul` give $`c_1 = id` and $`c_g \circ c_h = c_{gh}` after
 identifying the target subgroups. These laws give the conjugation action on subgroup cohomology.
-Conjugation is also the conjugation-and-restriction map `TauCeti.groupCohomology.conjRes` from `H`
-to `gHg⁻¹` along the inclusion of `gHg⁻¹` (`Subgroup.groupCohomologyConj_eq_conjRes`).
+Conjugation is also the conjugation-and-restriction map {forward}`TauCeti.groupCohomology.conjRes`
+from $`H` to $`gHg^{-1}` along the inclusion of $`gHg^{-1}`
+({forward}`Subgroup.groupCohomologyConj_eq_conjRes`).
 
-For a normal subgroup `N`, conjugation preserves `N`, so every `g ∈ G` acts on `Hⁿ(N, A)` itself:
-`TauCeti.groupCohomology.conjNormalMap N A g n` is the map induced by `n ↦ g⁻¹ n g` on `N` and by
-`A.ρ g` on coefficients (`TauCeti.groupCohomology.conjNormalCoeff`), and
-`TauCeti.groupCohomology.conjNormalRepresentation N A n` makes `Hⁿ(N, A)` a representation of `G`.
-On one-cocycles, `g` acts by `f ↦ (n ↦ g • f(g⁻¹ n g))`
-(`TauCeti.groupCohomology.conjNormalMap_H1π_apply`).
+For a normal subgroup $`N`, conjugation preserves $`N`, so every $`g \in G` acts on $`H^n(N, A)`
+itself: {forward}`TauCeti.groupCohomology.conjNormalMap` applied to $`N`, $`A`, $`g` and $`n` is the
+map induced by $`n \mapsto g^{-1} n g` on $`N` and by {name}`Rep.ρ` of $`A` at $`g` on coefficients
+({forward}`TauCeti.groupCohomology.conjNormalCoeff`), and
+{forward}`TauCeti.groupCohomology.conjNormalRepresentation`
+applied to $`N`, $`A` and $`n` makes $`H^n(N, A)` a representation of $`G`.
+On one-cocycles, $`g` acts by $`f \mapsto (n \mapsto g \cdot f(g^{-1} n g))`
+({forward}`TauCeti.groupCohomology.conjNormalMap_H1π_apply`).
 -/
 
 open CategoryTheory Rep
@@ -40,8 +47,8 @@ namespace Subgroup
 
 variable (H : Subgroup G) (A : Rep k G)
 
-/-- The coefficient morphism for conjugation by `g` acts by `A.ρ g`, from the restriction to
-`H` pulled back along inverse conjugation to the restriction to `gHg⁻¹`. -/
+/-- The coefficient morphism for conjugation by {lean}`g` acts by {lean}`A.ρ g`, from the
+restriction to {lean}`H` pulled back along inverse conjugation to the restriction to $`gHg^{-1}`. -/
 public def groupCohomologyConjCoeff (g : G) :
     res (equivSMul (MulAut.conj g) H).symm.toMonoidHom (res H.subtype A) ⟶
       res (MulAut.conj g • H).subtype A :=
@@ -51,29 +58,29 @@ public def groupCohomologyConjCoeff (g : G) :
     congr 1
     group⟩
 
-/-- The underlying linear map of the conjugation coefficient morphism is the action of `g`. -/
+/-- The underlying linear map of the conjugation coefficient morphism is the action of {lean}`g`. -/
 @[simp]
 public theorem groupCohomologyConjCoeff_hom_toLinearMap (g : G) :
     (groupCohomologyConjCoeff H A g).hom.toLinearMap = A.ρ g :=
   (rfl)
 
-/-- Conjugation by `g` sends the cohomology of `H` to that of `gHg⁻¹` by pulling back along
-inverse conjugation and acting by `A.ρ g` on coefficients. -/
+/-- Conjugation by {lean}`g` sends the cohomology of {lean}`H` to that of $`gHg^{-1}` by pulling
+back along inverse conjugation and acting by {lean}`A.ρ g` on coefficients. -/
 public noncomputable def groupCohomologyConj (g : G) (n : ℕ) :
     groupCohomology (res H.subtype A) n ⟶ groupCohomology (res (MulAut.conj g • H).subtype A) n :=
   groupCohomology.map (equivSMul (MulAut.conj g) H).symm.toMonoidHom
     (groupCohomologyConjCoeff H A g) n
 
 /-- On cohomology, conjugation is the map induced by inverse conjugation and the coefficient
-morphism `groupCohomologyConjCoeff`. -/
+morphism {name}`groupCohomologyConjCoeff`. -/
 public theorem groupCohomologyConj_eq_map (g : G) (n : ℕ) :
     groupCohomologyConj H A g n =
       groupCohomology.map (equivSMul (MulAut.conj g) H).symm.toMonoidHom
         (groupCohomologyConjCoeff H A g) n :=
   (rfl)
 
-/-- Under `groupCohomology.H0Iso`, conjugation in degree zero sends a fixed vector to its
-translate by `g` in the ambient representation. -/
+/-- Under {name}`groupCohomology.H0Iso`, conjugation in degree zero sends a fixed vector to its
+translate by {lean}`g` in the ambient representation. -/
 @[simp]
 public theorem groupCohomologyConj_H0Iso_hom_apply (g : G)
     (x : groupCohomology (res H.subtype A) 0) :
@@ -87,8 +94,8 @@ public theorem groupCohomologyConj_H0Iso_hom_apply (g : G)
     ← Representation.IntertwiningMap.toLinearMap_apply,
     groupCohomologyConjCoeff_hom_toLinearMap] using hx
 
-/-- Conjugation by `1` on group cohomology is the identity after identifying the target subgroup
-with `H`. -/
+/-- Conjugation by $`1` on group cohomology is the identity after identifying the target subgroup
+with {lean}`H`. -/
 @[reassoc]
 public theorem groupCohomologyConj_one (n : ℕ) :
     groupCohomologyConj H A 1 n ≫
@@ -104,8 +111,8 @@ public theorem groupCohomologyConj_one (n : ℕ) :
   · rw [groupCohomologyConjCoeff_hom_toLinearMap, A.ρ.map_one, Module.End.one_eq_id]
     exact (congrArg (fun f ↦ f.toLinearMap) (Rep.hom_id (res H.subtype A))).symm
 
-/-- Conjugating first by `h` and then by `g` agrees with conjugation by `g * h`, followed by
-transport to the iterated conjugate subgroup. -/
+/-- Conjugating first by {lean}`h` and then by {lean}`g` agrees with conjugation by $`g \cdot h`,
+followed by transport to the iterated conjugate subgroup. -/
 @[reassoc]
 public theorem groupCohomologyConj_mul (g h : G) (n : ℕ) :
     groupCohomologyConj H A h n ≫ groupCohomologyConj (MulAut.conj h • H) A g n =
@@ -132,8 +139,9 @@ open _root_.groupCohomology
 
 variable (N : Subgroup G) [N.Normal] (A : Rep k G)
 
-/-- The coefficient morphism of conjugation by `g ∈ G` on the cohomology of the normal subgroup
-`N`: the action of `g`, from the pullback of `A|_N` along `n ↦ g⁻¹ n g` to `A|_N`. -/
+/-- The coefficient morphism of conjugation by $`g \in G` on the cohomology of the normal subgroup
+{lean}`N`: the action of {lean}`g`, from the pullback of $`A|_N` along $`n \mapsto g^{-1} n g` to
+$`A|_N`. -/
 public def conjNormalCoeff (g : G) :
     res (MulAut.conjNormal g⁻¹).toMonoidHom (res N.subtype A) ⟶ res N.subtype A :=
   Rep.ofHom ⟨A.ρ g, fun n ↦ by
@@ -142,26 +150,27 @@ public def conjNormalCoeff (g : G) :
     congr 1
     group⟩
 
-/-- The coefficient morphism of conjugation by `g` acts by `A.ρ g`. -/
+/-- The coefficient morphism of conjugation by {lean}`g` acts by {lean}`A.ρ g`. -/
 @[simp]
 public theorem conjNormalCoeff_hom_apply (g : G) (a : A) :
     (conjNormalCoeff N A g).hom a = A.ρ g a :=
   (rfl)
 
-/-- The action of `g ∈ G` on `Hⁿ(N, A)` for a normal subgroup `N`: the map induced by the
-conjugation `n ↦ g⁻¹ n g` of `N` and the action of `g` on coefficients. -/
+/-- The action of $`g \in G` on $`H^n(N, A)` for a normal subgroup {lean}`N`: the map induced by the
+conjugation $`n \mapsto g^{-1} n g` of {lean}`N` and the action of {lean}`g` on coefficients. -/
 public noncomputable def conjNormalMap (g : G) (n : ℕ) :
     _root_.groupCohomology (res N.subtype A) n ⟶ _root_.groupCohomology (res N.subtype A) n :=
   map (MulAut.conjNormal g⁻¹).toMonoidHom (conjNormalCoeff N A g) n
 
-/-- The action of `g` on `Hⁿ(N, A)` is the map induced by inverse conjugation and the coefficient
-morphism `conjNormalCoeff`. -/
+/-- The action of {lean}`g` on $`H^n(N, A)` is the map induced by inverse conjugation and the
+coefficient morphism {name}`conjNormalCoeff`. -/
 public theorem conjNormalMap_def (g : G) (n : ℕ) :
     conjNormalMap N A g n =
       map (MulAut.conjNormal g⁻¹).toMonoidHom (conjNormalCoeff N A g) n :=
   (rfl)
 
-/-- The representation of `G` on `Hⁿ(N, A)` by conjugation, for a normal subgroup `N`. -/
+/-- The representation of {lean}`G` on $`H^n(N, A)` by conjugation, for a normal subgroup {lean}`N`.
+-/
 public noncomputable def conjNormalRepresentation (n : ℕ) :
     Representation k G (_root_.groupCohomology (res N.subtype A) n) where
   toFun g := (conjNormalMap N A g n).hom
@@ -187,14 +196,15 @@ public noncomputable def conjNormalRepresentation (n : ℕ) :
       rw [conjNormalCoeff_hom_apply, conjNormalCoeff_hom_apply, conjNormalCoeff_hom_apply,
         map_mul, mul_apply_eq_comp]
 
-/-- The representation of `G` on `Hⁿ(N, A)` acts by `conjNormalMap`. -/
+/-- The representation of {lean}`G` on $`H^n(N, A)` acts by {name}`conjNormalMap`. -/
 @[simp]
 public theorem conjNormalRepresentation_apply (n : ℕ) (g : G) :
     conjNormalRepresentation N A n g = (conjNormalMap N A g n).hom :=
   (rfl)
 
 variable {N A} in
-/-- On the class of a one-cocycle `f`, `g ∈ G` acts by `n ↦ g • f(g⁻¹ n g)`. -/
+/-- On the class of a one-cocycle {lean}`f`, $`g \in G` acts by $`n \mapsto g \cdot f(g^{-1} n g)`.
+-/
 @[simp]
 public theorem conjNormalMap_H1π_apply (g : G) (f : cocycles₁ (res N.subtype A)) :
     conjNormalMap N A g 1 (H1π _ f) =
@@ -211,8 +221,8 @@ open _root_.groupCohomology
 variable {B : Type u} [Group B] (M : Rep k G) (A : Subgroup G)
   (β : B →* G) (g : G) (h : ∀ b, g⁻¹ * β b * g ∈ A)
 
-/-- Inverse conjugation followed by the given homomorphism, with values in `A`.
-The homomorphism `β` need not be injective. -/
+/-- Inverse conjugation followed by the given homomorphism, with values in {lean}`A`.
+The homomorphism {lean}`β` need not be injective. -/
 public def conjResHom : B →* A :=
   (((MulAut.conj g).symm.toMonoidHom).comp β).codRestrict A h
 
@@ -221,7 +231,7 @@ public def conjResHom : B →* A :=
 public theorem conjResHom_coe (b : B) :
     (conjResHom A β g h b : G) = g⁻¹ * β b * g := by rfl
 
-/-- The coefficient morphism for conjugation and restriction acts by `g`.
+/-- The coefficient morphism for conjugation and restriction acts by {lean}`g`.
 Inverse conjugation in the group homomorphism makes this map equivariant. -/
 public def conjResCoeff : res (conjResHom A β g h) (res A.subtype M) ⟶ res β M :=
   Rep.ofHom ⟨M.ρ g, fun b ↦ by
@@ -230,14 +240,14 @@ public def conjResCoeff : res (conjResHom A β g h) (res A.subtype M) ⟶ res β
     congr 1
     group⟩
 
-/-- The conjugation and restriction coefficient map acts by `M.ρ g`. -/
+/-- The conjugation and restriction coefficient map acts by {lean}`M.ρ g`. -/
 @[simp]
 public theorem conjResCoeff_hom_toLinearMap :
     (conjResCoeff M A β g h).hom.toLinearMap = M.ρ g := by rfl
 
 /-- Conjugation and restriction along an arbitrary compatible group homomorphism.
-The map sends the cohomology of `A` to that of `B`, pulling back along
-`b ↦ g⁻¹ * β b * g` and acting by `g` on coefficients. -/
+The map sends the cohomology of {lean}`A` to that of {lean}`B`, pulling back along
+{lean}`fun b => g⁻¹ * β b * g` and acting by {lean}`g` on coefficients. -/
 public noncomputable def conjRes (n : ℕ) :
     groupCohomology (res A.subtype M) n ⟶ groupCohomology (res β M) n :=
   map (conjResHom A β g h) (conjResCoeff M A β g h) n
@@ -247,8 +257,8 @@ public theorem conjRes_def (n : ℕ) :
     conjRes M A β g h n = map (conjResHom A β g h) (conjResCoeff M A β g h) n := by
   rfl
 
-/-- In degree zero, conjugation and restriction sends a fixed vector to its translate by `g`.
-This formula also applies when `β` has a nontrivial kernel. -/
+/-- In degree zero, conjugation and restriction sends a fixed vector to its translate by {lean}`g`.
+This formula also applies when {lean}`β` has a nontrivial kernel. -/
 @[simp]
 public theorem _root_.groupCohomology.conjRes_H0Iso_hom_apply
     (x : groupCohomology (res A.subtype M) 0) :
@@ -273,8 +283,8 @@ public theorem conjRes_comp (β' : B' →* B) (n : ℕ) :
     conjResCoeff_hom_toLinearMap, LinearMap.comp_apply]
   rfl
 
-/-- Conjugation and restriction with `g = 1` is the map along the homomorphism with values
-in `A`, with the identity on coefficients. -/
+/-- Conjugation and restriction with $`g = 1` is the map along the homomorphism with values
+in {lean}`A`, with the identity on coefficients. -/
 public theorem conjRes_one (hβ : ∀ b, β b ∈ A) (n : ℕ) :
     conjRes M A β 1 (fun b ↦ by simpa using hβ b) n =
       map (β.codRestrict A hβ) (𝟙 (res β M)) n := by
@@ -289,8 +299,8 @@ namespace Subgroup
 
 variable (H : Subgroup G) (A : Rep k G)
 
-/-- Conjugation by `g` on cohomology is conjugation and restriction from `H` to `gHg⁻¹` along the
-inclusion of `gHg⁻¹`. -/
+/-- Conjugation by {lean}`g` on cohomology is conjugation and restriction from {lean}`H` to
+$`gHg^{-1}` along the inclusion of $`gHg^{-1}`. -/
 public theorem groupCohomologyConj_eq_conjRes (g : G) (n : ℕ) :
     groupCohomologyConj H A g n =
       TauCeti.groupCohomology.conjRes A H (MulAut.conj g • H).subtype g

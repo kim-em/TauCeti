@@ -10,12 +10,15 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cohomology
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.DegreeZero
 import Mathlib.CategoryTheory.Adjunction.Limits
 
+set_option doc.verso true
+
 /-!
 # Filtered coefficient colimits in explicit low-degree cohomology
 
-The explicit groups `H0 G M`, `H1 G M` and `H2 G M` form functors from smooth discrete
-representations to additive groups. Their arrows are the explicit coefficient maps, so their
-image cocones retain the calculational maps on invariant elements and cocycle representatives.
+The explicit groups $`\operatorname{H0}(G, M)`, $`\operatorname{H1}(G, M)` and
+$`\operatorname{H2}(G, M)` form functors from smooth discrete representations to additive groups.
+Their arrows are the explicit coefficient maps, so their image cocones retain the calculational maps
+on invariant elements and cocycle representatives.
 
 The natural comparison isomorphisms identify these functors with canonical continuous
 cohomology after forgetting topology and scalars. The comparisons in degrees zero and one
@@ -28,9 +31,9 @@ assumption is needed.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, second edition,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, second edition,
   (1.5.1).
-* J.-P. Serre, *Galois Cohomology*, Chapter I, §2.2, Proposition 8.
+* J.-P. Serre, _Galois Cohomology_, Chapter I, §2.2, Proposition 8.
 -/
 
 public noncomputable section

@@ -7,38 +7,48 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.GroupCohomologyIso.Basic
 import TauCeti.RepresentationTheory.Homological.GroupCohomology.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compatible pairs in the explicit-to-algebraic cohomology comparison
 
-For discrete groups `G` and `H`, the explicit low-degree cohomology groups are Mathlib's
-`groupCohomology` of `Rep.ofDistribMulAction ℤ`, through `explicitH0IsoGroupCohomology`,
-`explicitH1IsoGroupCohomology` and `explicitH2IsoGroupCohomology`. This file proves that these
-comparisons carry the explicit compatible-pair maps `explicitMap0`, `explicitMap1` and
-`explicitMap2` to Mathlib's `groupCohomology.map`.
+For discrete groups $`G` and $`H`, the explicit low-degree cohomology groups are Mathlib's
+{name}`groupCohomology` of {lean}`Rep.ofDistribMulAction ℤ`, through
+{forward_lean (ns := TauCeti.ContCohomology)}`explicitH0IsoGroupCohomology`,
+{forward_lean (ns := TauCeti.ContCohomology)}`explicitH1IsoGroupCohomology` and
+{forward_lean (ns := TauCeti.ContCohomology)}`explicitH2IsoGroupCohomology`. This file proves that
+these comparisons carry the explicit compatible-pair maps
+{forward_lean (ns := TauCeti.ContCohomology)}`explicitMap0`,
+{forward_lean (ns := TauCeti.ContCohomology)}`explicitMap1` and
+{forward_lean (ns := TauCeti.ContCohomology)}`explicitMap2` to Mathlib's
+{name}`groupCohomology.map`.
 
-A compatible pair consists of a group homomorphism `φ : H → G` and an additive map `f : M →+ N`
-with `f (φ h • m) = h • f m`. On the algebraic side it is a morphism of representations
-`F : Rep.res φ (Rep.ofDistribMulAction ℤ G M) ⟶ Rep.ofDistribMulAction ℤ H N`. The statements
-take any such `F` whose underlying function is `f`, so that a consumer may build `F` in whatever
-form its own representations come in.
+A compatible pair consists of a group homomorphism $`\varphi : H \to G` and an additive map $`f`, an
+additive group homomorphism from $`M` to $`N`, with $`f(\varphi(h) \cdot m) = h \cdot f(m)`. On the
+algebraic side it is a morphism of representations $`F` from {name}`Rep.res` along $`\varphi` of
+{name}`Rep.ofDistribMulAction` over $`\mathbb{Z}` of $`G` acting on $`M`, to
+{name}`Rep.ofDistribMulAction` over $`\mathbb{Z}` of $`H` acting on $`N`. The statements take any
+such $`F` whose underlying function is $`f`, so that a consumer may build $`F` in whatever form its
+own representations come in.
 
 The equations are the discrete-group counterparts of the comparisons of the explicit groups with
 canonical continuous cohomology along compatible pairs,
-`TauCeti.ContCohomology.explicitH1AddEquivContinuousCohomology_map` and its siblings. They are what
-transports an operation defined by compatible pairs, such as the transition maps of the
-finite-quotient system, from one description to the other.
+{name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologyComparison")}`TauCeti.ContCohomology.explicitH1AddEquivContinuousCohomology_map`
+and its siblings. They are what transports an operation defined by compatible pairs, such as the
+transition maps of the finite-quotient system, from one description to the other.
 
 ## Main statements
 
-* `TauCeti.ContCohomology.explicitH0IsoGroupCohomology_map`,
-  `TauCeti.ContCohomology.explicitH1IsoGroupCohomology_map` and
-  `TauCeti.ContCohomology.explicitH2IsoGroupCohomology_map`: the comparison in degrees zero, one
-  and two intertwines `groupCohomology.map` with the explicit compatible-pair map.
+* {forward}`TauCeti.ContCohomology.explicitH0IsoGroupCohomology_map`,
+  {forward}`TauCeti.ContCohomology.explicitH1IsoGroupCohomology_map` and
+  {forward}`TauCeti.ContCohomology.explicitH2IsoGroupCohomology_map`: the comparison in degrees
+  zero, one and two intertwines {name}`groupCohomology.map` with the explicit compatible-pair map.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Ch. I, §5, for
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Ch. I, §5, for
   the functoriality of cohomology in compatible pairs.
 -/
 
@@ -57,8 +67,8 @@ variable {G H : Type} [Group G] [Group H] {M N : Type} [AddCommGroup M] [Distrib
   (hF : ∀ m, F.hom m = f m)
 
 include hF in
-/-- The degree-zero comparison with `groupCohomology` carries the explicit compatible-pair map
-`explicitMap0` to `groupCohomology.map`. -/
+/-- The degree-zero comparison with {name}`groupCohomology` carries the explicit compatible-pair map
+{name}`explicitMap0` to {name}`groupCohomology.map`. -/
 theorem explicitH0IsoGroupCohomology_map (x : H0 G M) :
     groupCohomology.map φ F 0 (explicitH0IsoGroupCohomology G M x) =
       explicitH0IsoGroupCohomology H N (explicitMap0 G M φ f hφf x) := by
@@ -88,8 +98,8 @@ variable {G H : Type} [Group G] [TopologicalSpace G] [DiscreteTopology G]
   (hF : ∀ m, F.hom m = f m)
 
 include hF in
-/-- The degree-one comparison with `groupCohomology` carries the explicit compatible-pair map
-`explicitMap1` to `groupCohomology.map`. -/
+/-- The degree-one comparison with {name}`groupCohomology` carries the explicit compatible-pair map
+{name}`explicitMap1` to {name}`groupCohomology.map`. -/
 theorem explicitH1IsoGroupCohomology_map (x : H1 G M) :
     groupCohomology.map (φ : H →* G) F 1 (explicitH1IsoGroupCohomology G M x) =
       explicitH1IsoGroupCohomology H N (explicitMap1 G M H N φ f hf hφf x) := by
@@ -103,8 +113,8 @@ theorem explicitH1IsoGroupCohomology_map (x : H1 G M) :
     exact hF _
 
 include hF in
-/-- The degree-two comparison with `groupCohomology` carries the explicit compatible-pair map
-`explicitMap2` to `groupCohomology.map`. -/
+/-- The degree-two comparison with {name}`groupCohomology` carries the explicit compatible-pair map
+{name}`explicitMap2` to {name}`groupCohomology.map`. -/
 theorem explicitH2IsoGroupCohomology_map (x : H2 G M) :
     groupCohomology.map (φ : H →* G) F 2 (explicitH2IsoGroupCohomology G M x) =
       explicitH2IsoGroupCohomology H N (explicitMap2 G M H N φ f hf hφf x) := by

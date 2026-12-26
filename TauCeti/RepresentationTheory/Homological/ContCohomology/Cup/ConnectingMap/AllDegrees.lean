@@ -9,15 +9,17 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Cohomo
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.HomologySequence
 import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Functoriality
 
+set_option doc.verso true
+
 /-!
 # Cup products and connecting maps in all degrees
 
-Two short exact sequences of discrete coefficients, together with three pairings intertwining
-their inclusions and projections, give compatibility of their connecting maps with cup products.
-All coefficients are discrete; the pairings are given as `TopPairing` values on the canonical
-coefficient objects over `ℤ`. Pairing in the first variable gives `δ (x ⌣ y) = δ x ⌣ y`,
-with the degree transport made explicit. Pairing in the second gives
-`δ (x ⌣ y) = (-1)^m (x ⌣ δ y)` for a class `x` of degree `m`.
+Two short exact sequences of discrete coefficients, together with three pairings intertwining their
+inclusions and projections, give compatibility of their connecting maps with cup products. All
+coefficients are discrete; the pairings are given as {name}`TauCeti.TopPairing` values on the
+canonical coefficient objects over $`\mathbb{Z}`. Pairing in the first variable gives
+$`\delta(x \smile y) = \delta x \smile y`, with the degree transport made explicit. Pairing in the
+second gives $`\delta(x \smile y) = (-1)^m (x \smile \delta y)` for a class $`x` of degree $`m`.
 
 These are statements about the canonical continuous cohomology and its actual connecting maps,
 for arbitrary bidegrees. The pairings on the middle, subobject and quotient coefficients are
@@ -25,13 +27,13 @@ specified separately, so neither identity assumes a multiplication on one coeffi
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Chapter I,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Chapter I,
   (1.4.3) and (1.4.5).
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., I §0, (0.1.1)-(0.1.6).
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., I §0, (0.1.1)-(0.1.6).
 
 The representative computation follows the existing proof of
-`TauCeti.ContCohomology.DiscreteShortExact.delta_cup`, using the cochain Leibniz rule with one
-factor already a cocycle.
+{name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Bockstein.Leibniz")}`TauCeti.ContCohomology.DiscreteShortExact.delta_cup`,
+using the cochain Leibniz rule with one factor already a cocycle.
 -/
 
 public section
@@ -126,10 +128,10 @@ private theorem incl_cupCochain_right
         (ContinuousMonoidHom.id G : G →* G) SA.incl.toIntLinearMap SA.incl_equivariant y).symm)))
     m n a b
 
-/-- **A connecting map passes through a cup product in the first variable.** The three pairings
+/-- *A connecting map passes through a cup product in the first variable.* The three pairings
 intertwine two short exact coefficient sequences in that variable. The fixed second factor is
-a discrete coefficient module. The right side is transported from degree `m + 1 + n`
-to degree `m + n + 1`. -/
+a discrete coefficient module. The right side is transported from degree $`m + 1 + n`
+to degree $`m + n + 1`. -/
 theorem delta_cup_left
     (P : TopPairing (ofDiscreteModule ℤ G A) (ofDiscreteModule ℤ G M) (ofDiscreteModule ℤ G C))
     (P₁ : TopPairing (ofDiscreteModule ℤ G A₁) (ofDiscreteModule ℤ G M) (ofDiscreteModule ℤ G C₁))
@@ -179,10 +181,10 @@ theorem delta_cup_left
   rw [TopPairing.cup_π, SA.delta_apply m a a₂ ha₂ a₁ ha₁, TopPairing.cup_π,
     SC.delta_apply (m + n) _ _ h₂ w h₁, hw, π_cocyclesDegreeCast]
 
-/-- **A connecting map passes through a cup product in the second variable with the degree
-sign.** The three pairings intertwine the coefficient inclusions and projections in that
+/-- *A connecting map passes through a cup product in the second variable with the degree
+sign.* The three pairings intertwine the coefficient inclusions and projections in that
 variable. The fixed first factor is a discrete coefficient module, and its degree
-`m` supplies the sign `(-1)^m`. -/
+{lean}`m` supplies the sign $`(-1)^m`. -/
 theorem delta_cup_right
     (P : TopPairing (ofDiscreteModule ℤ G M) (ofDiscreteModule ℤ G A) (ofDiscreteModule ℤ G C))
     (P₁ : TopPairing (ofDiscreteModule ℤ G M) (ofDiscreteModule ℤ G A₁) (ofDiscreteModule ℤ G C₁))

@@ -14,34 +14,41 @@ public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle.P
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle.RelationIdeal
 
 import TauCeti.RepresentationTheory.Intertwining
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Ribet classes as `Ext¹` over a quotient of the group algebra
+# Ribet classes as $`\operatorname{Ext}^1` over a quotient of the group algebra
 
-Let `u : G →* R` be a homomorphism to a `k`-algebra and `ρ` a representation of `G` on `V`.
-Write `I = I_G` for the augmentation ideal of `k[G]` and `J = I ∩ ker u` for the elements of
-`k[G]` with coefficient sum `0` killed by the algebra map of `u`. The Ribet cocycles relative to
-`g ↦ u g - 1` (`TauCeti.ribetCocycles`) are the cocycles `c` whose map `φ_c : I → V`,
-`φ_c ([g] - 1) = c g`, kills `J`. This file identifies their classes with `Ext¹` over `k[G] ⧸ J`.
+Let $`u` (a monoid homomorphism from $`G` to $`R`) be a homomorphism to a $`k`-algebra and $`\rho` a
+representation of $`G` on $`V`. Write $`I = I_G` for the augmentation ideal of $`k[G]` and
+$`J = I \cap \ker u` for the elements of $`k[G]` with coefficient sum $`0` killed by the algebra map
+of $`u`. The Ribet cocycles relative to $`g \mapsto u g - 1` ({name}`TauCeti.ribetCocycles`) are the
+cocycles $`c` whose map $`\varphi_c : I \to V`, $`\varphi_c ([g] - 1) = c g`, kills $`J`. This file
+identifies their classes with $`\operatorname{Ext}^1` over $`k[G] / J`.
 
-A Ribet cocycle `c` gives the map `I/J → V[J]` induced by `φ_c`, where `V[J]` is the submodule of
-the elements of `V` killed by `J` (`Representation.groupAlgebraTorsion`); this is a bijection onto
-the maps of modules over `k[G] ⧸ J`. The coboundaries correspond to the maps `x ↦ x • w` that
-extend to `k[G] ⧸ J`, so the Ribet classes are the cokernel of the restriction
-`Hom(k[G] ⧸ J, V[J]) → Hom(I/J, V[J])`. As `k[G] ⧸ J` is projective, the presentation
-`0 → I/J → k[G] ⧸ J → k → 0` (`MonoidAlgebra.quotientPresentation`) identifies that cokernel with
-`Ext¹` (`TauCeti.homCokernelEquivExt`).
+A Ribet cocycle $`c` gives the map $`I/J \to V[J]` induced by $`\varphi_c`, where $`V[J]` is the
+submodule of the elements of $`V` killed by $`J` ({name}`Representation.groupAlgebraTorsion`); this
+is a bijection onto the maps of modules over $`k[G] / J`. The coboundaries correspond to the maps
+$`x \mapsto x \cdot w` that extend to $`k[G] / J`, so the Ribet classes are the cokernel of the
+restriction $`\operatorname{Hom}(k[G] / J, V[J]) \to \operatorname{Hom}(I/J, V[J])`. As $`k[G] / J`
+is projective, the presentation $`0 \to I/J \to k[G] / J \to k \to 0`
+({name}`MonoidAlgebra.quotientPresentation`) identifies that cokernel with $`\operatorname{Ext}^1`
+({name}`TauCeti.homCokernelEquivExt`).
 
 ## Main definitions
 
-* `TauCeti.ribetIdeal`: the ideal `J = I_G ∩ ker u` of `k[G]`.
-* `TauCeti.ribetCocyclesLinearEquivHom`: the Ribet cocycles are the morphisms `I/J ⟶ V[J]`.
-* `TauCeti.ribetClassesLinearEquivExt`: the Ribet classes are `Ext¹_{k[G] ⧸ J}(k, V[J])`.
+* {forward}`TauCeti.ribetIdeal`: the ideal $`J = I_G \cap \ker u` of $`k[G]`.
+* {forward}`TauCeti.ribetCocyclesLinearEquivHom`: the Ribet cocycles are the morphisms
+  $`I/J \longrightarrow V[J]`.
+* {forward}`TauCeti.ribetClassesLinearEquivExt`: the Ribet classes are
+  $`\operatorname{Ext}^1_{k[G] / J}(k, V[J])`.
 
 ## Main results
 
-* `TauCeti.ribetClassesLinearEquivExt_mk`: the class of a Ribet cocycle `c` goes to the
-  push-forward of the extension class of the presentation along the morphism of `c`.
+* {forward}`TauCeti.ribetClassesLinearEquivExt_mk`: the class of a Ribet cocycle $`c` goes to the
+  push-forward of the extension class of the presentation along the morphism of $`c`.
 -/
 
 public section
@@ -62,22 +69,22 @@ section Monoid
 variable [Monoid G] (u : G →* R)
 
 variable (k) in
-/-- The ideal `J = I_G ∩ ker u` of `k[G]`: the elements with coefficient sum `0` that are killed by
-the algebra map `k[G] → R` of `u`. It is two-sided. -/
+/-- The ideal $`J = I_G \cap \ker u` of $`k[G]`: the elements with coefficient sum $`0` that are
+killed by the algebra map $`k[G] \to R` of {lean}`u`. It is two-sided. -/
 noncomputable def ribetIdeal : Ideal (MonoidAlgebra k G) :=
   RingHom.ker (MonoidAlgebra.augmentation k G) ⊓
     RingHom.ker (MonoidAlgebra.lift k R G u : MonoidAlgebra k G →+* R)
 
 variable (k) in
-/-- An element lies in `J = I_G ∩ ker u` exactly when its coefficient sum is `0` and the algebra
-map of `u` kills it. -/
+/-- An element lies in $`J = I_G \cap \ker u` exactly when its coefficient sum is $`0` and the
+algebra map of {lean}`u` kills it. -/
 theorem mem_ribetIdeal_iff {a : MonoidAlgebra k G} :
     a ∈ ribetIdeal k u ↔
       MonoidAlgebra.augmentation k G a = 0 ∧ MonoidAlgebra.lift k R G u a = 0 :=
   Submodule.mem_inf
 
 variable (k) in
-/-- `J = I_G ∩ ker u` lies in the augmentation ideal `I_G`. -/
+/-- $`J = I_G \cap \ker u` lies in the augmentation ideal $`I_G`. -/
 theorem ribetIdeal_le_ker_augmentation :
     ribetIdeal k u ≤ RingHom.ker (MonoidAlgebra.augmentation k G) :=
   inf_le_left
@@ -94,8 +101,8 @@ variable [Group G] (u : G →* R)
 section Hom
 
 variable (k) in
-/-- The map `I_G → I/J`, sending `y` to its class modulo `J = I_G ∩ ker u`, onto the kernel of the
-augmentation of `k[G] ⧸ J`. -/
+/-- The map $`I_G \to I/J`, sending $`y` to its class modulo $`J = I_G \cap \ker u`, onto the kernel
+of the augmentation of $`k[G] / J`. -/
 noncomputable def toRibetAugmentationKer :
     augmentationIdeal k G →ₗ[k] LinearMap.ker
       (quotientAugmentationLinearMap (ribetIdeal k u) (ribetIdeal_le_ker_augmentation k u)) where
@@ -107,7 +114,7 @@ noncomputable def toRibetAugmentationKer :
   map_smul' c y := Subtype.ext <|
     (congrArg _ (map_smul _ c y)).trans (map_smul (Ideal.Quotient.mkₐ k (ribetIdeal k u)) c _)
 
-/-- The class of `y ∈ I_G` modulo `J` is the class of its image in `k[G]`. -/
+/-- The class of $`y \in I_G` modulo $`J` is the class of its image in $`k[G]`. -/
 @[simp]
 theorem coe_toRibetAugmentationKer (y : augmentationIdeal k G) :
     (toRibetAugmentationKer k u y : MonoidAlgebra k G ⧸ ribetIdeal k u) =
@@ -123,7 +130,8 @@ theorem toRibetAugmentationKer_surjective : Function.Surjective (toRibetAugmenta
     (by rwa [augmentation_hom_apply])
   exact ⟨y, Subtype.ext (coe_toRibetAugmentationKer u y)⟩
 
-/-- `I_G → I/J` is `k[G]`-linear: the class of `s • y` is the class of `s` times that of `y`. -/
+/-- $`I_G \to I/J` is $`k[G]`-linear: the class of $`s \cdot y` is the class of {lean}`s` times that
+of {lean}`y`. -/
 theorem toRibetAugmentationKer_asAlgebraHom (s : MonoidAlgebra k G) (y : augmentationIdeal k G) :
     toRibetAugmentationKer k u ((augmentationIdeal k G).ρ.asAlgebraHom s y) =
       Ideal.Quotient.mk (ribetIdeal k u) s • toRibetAugmentationKer k u y := by
@@ -132,7 +140,7 @@ theorem toRibetAugmentationKer_asAlgebraHom (s : MonoidAlgebra k G) (y : augment
     ← map_mul, Representation.IntertwiningMap.apply_asAlgebraHom]
   exact congrArg _ (Representation.asAlgebraHom_ofMulAction_smul_eq_mul s _)
 
-/-- An element of `I_G` lies in `J` exactly when the algebra map of `u` kills it. -/
+/-- An element of $`I_G` lies in $`J` exactly when the algebra map of {lean}`u` kills it. -/
 theorem toRibetAugmentationKer_eq_zero_iff {y : augmentationIdeal k G} :
     toRibetAugmentationKer k u y = 0 ↔ y ∈ LinearMap.ker (AugmentationIdeal.lift k u) := by
   rw [← Subtype.coe_inj, coe_toRibetAugmentationKer, ZeroMemClass.coe_zero,
@@ -144,7 +152,8 @@ variable (ρ : Representation k G V)
       (ribetIdeal_le_ker_augmentation k u)) →ₗ[MonoidAlgebra k G ⧸ ribetIdeal k u]
     ρ.groupAlgebraTorsion (ribetIdeal k u))
 
-/-- The morphism `I_G ⟶ V`, `y ↦ ψ (y mod J)`, of a map `ψ : I/J → V[J]` over `k[G] ⧸ J`. -/
+/-- The morphism $`I_G \longrightarrow V`, $`y \mapsto \psi(y \bmod J)`, of a map
+$`\psi : I/J \to V[J]` over $`k[G] / J`. -/
 private noncomputable def toAugmentationIdealHom : augmentationIdeal k G ⟶ Rep.of ρ :=
   ConcreteCategory.ofHom (C := Rep k G) <|
     LinearMap.intertwiningMap_of_isIntertwiningMap _ _
@@ -183,7 +192,8 @@ private theorem toAugmentationIdealHom_smul (c : k) :
   rw [toAugmentationIdealHom_apply, toAugmentationIdealHom_apply, LinearMap.smul_apply,
     Submodule.coe_smul]
 
-/-- The cocycle `g ↦ ψ ([g] - 1 mod J)` of a map `ψ : I/J → V[J]` over `k[G] ⧸ J`. -/
+/-- The cocycle $`g \mapsto \psi([g] - 1 \bmod J)` of a map $`\psi : I/J \to V[J]` over $`k[G] / J`.
+-/
 private noncomputable def toCocycles :
     (LinearMap.ker (quotientAugmentationLinearMap (ribetIdeal k u)
       (ribetIdeal_le_ker_augmentation k u)) →ₗ[MonoidAlgebra k G ⧸ ribetIdeal k u]
@@ -216,8 +226,8 @@ private theorem toCocycles_injective : Function.Injective (toCocycles u ρ) := b
   rw [toAugmentationIdealHom_apply] at hy
   rw [LinearMap.zero_apply, ← Subtype.coe_inj, hy, ZeroMemClass.coe_zero]
 
-/-- The map `I/J → V` of a Ribet cocycle `c`: `φ_c (y) = ∑_g y_g • c g` on `I_G` vanishes on `J`,
-so it descends to the quotient `I/J`. -/
+/-- The map $`I/J \to V` of a Ribet cocycle $`c`: $`\varphi_c (y) = \sum_g y_g \cdot c g` on $`I_G`
+vanishes on $`J`, so it descends to the quotient $`I/J`. -/
 private noncomputable def descend (φ : augmentationIdeal k G ⟶ Rep.of ρ)
     (hφ : LinearMap.ker (AugmentationIdeal.lift k u) ≤ LinearMap.ker φ.hom.toLinearMap) :
     LinearMap.ker (quotientAugmentationLinearMap (ribetIdeal k u)
@@ -255,7 +265,8 @@ private theorem descend_mem (φ : augmentationIdeal k G ⟶ Rep.of ρ)
     Representation.IntertwiningMap.apply_asAlgebraHom] at h
   exact h
 
-/-- The descended map `I/J → V[J]` of `φ : I_G ⟶ V` vanishing on `J`, over `k[G] ⧸ J`. -/
+/-- The descended map $`I/J \to V[J]` of $`\varphi : I_G \longrightarrow V` vanishing on $`J`, over
+$`k[G] / J`. -/
 private noncomputable def descendHom (φ : augmentationIdeal k G ⟶ Rep.of ρ)
     (hφ : LinearMap.ker (AugmentationIdeal.lift k u) ≤ LinearMap.ker φ.hom.toLinearMap) :
     LinearMap.ker (quotientAugmentationLinearMap (ribetIdeal k u)
@@ -291,7 +302,7 @@ private theorem toCocycles_apply (g : G) :
   rw [← toAugmentationIdealHom_apply, ← cocycles₁LinearEquivAugmentationIdealHom_symm_apply,
     ← cocycles₁LinearEquivAugmentationIdealHom_toCocycles, LinearEquiv.symm_apply_apply]
 
-/-- The map `x ↦ x • w` on `I/J` gives the coboundary of `w`. -/
+/-- The map $`x \mapsto x \cdot w` on $`I/J` gives the coboundary of {lean}`w`. -/
 private theorem toCocycles_toSpanSingleton (w : ρ.groupAlgebraTorsion (ribetIdeal k u)) :
     toCocycles u ρ (LinearMap.toSpanSingleton _ _ w ∘ₗ
       (LinearMap.ker (quotientAugmentationLinearMap (ribetIdeal k u)
@@ -305,8 +316,8 @@ private theorem toCocycles_toSpanSingleton (w : ρ.groupAlgebraTorsion (ribetIde
   simp [← MonoidAlgebra.one_def]
 
 variable (k) in
-/-- The `k`-linear equivalence between the maps `I/J → V[J]` over `k[G] ⧸ J` and the Ribet
-cocycles, `ψ ↦ (g ↦ ψ ([g] - 1 mod J))`. -/
+/-- The {lean}`k`-linear equivalence between the maps $`I/J \to V[J]` over $`k[G] / J` and the Ribet
+cocycles, $`\psi \mapsto (g \mapsto \psi([g] - 1 \bmod J))`. -/
 private noncomputable def homEquivRibetCocycles :
     (LinearMap.ker (quotientAugmentationLinearMap (ribetIdeal k u)
       (ribetIdeal_le_ker_augmentation k u)) →ₗ[MonoidAlgebra k G ⧸ ribetIdeal k u]
@@ -324,11 +335,12 @@ private theorem coe_homEquivRibetCocycles :
     (homEquivRibetCocycles k u ρ ψ : cocycles₁ (Rep.of ρ)) = toCocycles u ρ ψ :=
   (rfl)
 
-/-- The **Ribet cocycles as homomorphisms over `k[G] ⧸ J`**: for `J = I_G ∩ ker u`, the Ribet
-cocycles relative to `g ↦ u g - 1` are `k`-linearly equivalent to the morphisms `I/J ⟶ V[J]` of
-modules over `k[G] ⧸ J`, from the first term of `MonoidAlgebra.quotientPresentation`. A cocycle `c`
-goes to the map induced by `φ_c : I_G → V`, `φ_c ([g] - 1) = c g`
-(`TauCeti.ribetCocyclesLinearEquivHom_apply`). -/
+/-- The *Ribet cocycles as homomorphisms over $`k[G] / J`*: for $`J = I_G \cap \ker u`, the Ribet
+cocycles relative to $`g \mapsto u g - 1` are {lean}`k`-linearly equivalent to the morphisms
+$`I/J \longrightarrow V[J]` of modules over $`k[G] / J`, from the first term of
+{name}`MonoidAlgebra.quotientPresentation`. A cocycle $`c` goes to the map induced by
+$`\varphi_c : I_G \to V`, $`\varphi_c ([g] - 1) = c g`
+({forward}`TauCeti.ribetCocyclesLinearEquivHom_apply`). -/
 noncomputable def ribetCocyclesLinearEquivHom :
     (ribetCocycles k V (fun g ↦ u g - 1) (fun g ↦ ρ g) ∅).comap (cocycles₁ (Rep.of ρ)).subtype ≃ₗ[k]
       ((quotientPresentation (ribetIdeal k u) (ribetIdeal_le_ker_augmentation k u)).X₁ ⟶
@@ -338,8 +350,8 @@ noncomputable def ribetCocyclesLinearEquivHom :
       (ModuleCat.of _ (LinearMap.ker (quotientAugmentationLinearMap (ribetIdeal k u)
         (ribetIdeal_le_ker_augmentation k u))))).symm
 
-/-- The morphism `I/J ⟶ V[J]` of a Ribet cocycle `c` sends the class of `y ∈ I_G` to `φ_c y`,
-where `φ_c ([g] - 1) = c g`. -/
+/-- The morphism $`I/J \longrightarrow V[J]` of a Ribet cocycle {lean}`c` sends the class of
+$`y \in I_G` to $`\varphi_c y`, where $`\varphi_c ([g] - 1) = c g`. -/
 theorem ribetCocyclesLinearEquivHom_apply
     (c : (ribetCocycles k V (fun g ↦ u g - 1) (fun g ↦ ρ g) ∅).comap (cocycles₁ (Rep.of ρ)).subtype)
     (y : augmentationIdeal k G) :
@@ -353,8 +365,8 @@ theorem ribetCocyclesLinearEquivHom_apply
     LinearEquiv.symm_apply_apply, ModuleCat.homLinearEquivOfLinearEquiv_symm_apply]
   simp
 
-/-- A map `ψ : I/J → V[J]` gives a cocycle of class `0` exactly when it is `x ↦ x • w` for some
-`w ∈ V[J]`. -/
+/-- A map $`\psi : I/J \to V[J]` gives a cocycle of class $`0` exactly when it is
+$`x \mapsto x \cdot w` for some $`w \in V[J]`. -/
 private theorem H1π_toCocycles_eq_zero_iff :
     (H1π (Rep.of ρ)).hom (toCocycles u ρ ψ) = 0 ↔ ∃ w : ρ.groupAlgebraTorsion (ribetIdeal k u),
       LinearMap.toSpanSingleton _ _ w ∘ₗ (LinearMap.ker (quotientAugmentationLinearMap
@@ -369,8 +381,8 @@ private theorem H1π_toCocycles_eq_zero_iff :
     refine ⟨w, (ρ.mem_groupAlgebraTorsion_iff _).1 w.prop, ?_⟩
     rw [toCocycles_toSpanSingleton, coe_d₀₁ToCocycles₁]
 
-/-- A morphism `I/J ⟶ V[J]` extends to `k[G] ⧸ J` exactly when it is `x ↦ x • w` for some
-`w ∈ V[J]`. -/
+/-- A morphism $`I/J \longrightarrow V[J]` extends to $`k[G] / J` exactly when it is
+$`x \mapsto x \cdot w` for some $`w \in V[J]`. -/
 private theorem mem_range_leftComp_iff
     (f : (quotientPresentation (ribetIdeal k u) (ribetIdeal_le_ker_augmentation k u)).X₁ ⟶
       ρ.groupAlgebraTorsionModule (ribetIdeal k u)) :
@@ -427,8 +439,8 @@ private theorem range_ribetClassMap :
   · rintro ⟨c, hc, rfl⟩
     exact ⟨⟨c, Submodule.mem_comap.2 hc⟩, ribetClassMap_apply u ρ _⟩
 
-/-- Under `TauCeti.ribetCocyclesLinearEquivHom`, the Ribet cocycles of class `0` are the morphisms
-`I/J ⟶ V[J]` that extend to `k[G] ⧸ J`. -/
+/-- Under {name}`TauCeti.ribetCocyclesLinearEquivHom`, the Ribet cocycles of class $`0` are the
+morphisms $`I/J \longrightarrow V[J]` that extend to $`k[G] / J`. -/
 private theorem map_ker_ribetClassMap :
     (LinearMap.ker (ribetClassMap u ρ)).map (ribetCocyclesLinearEquivHom u ρ :
         _ →ₗ[k] ((quotientPresentation (ribetIdeal k u)
@@ -441,7 +453,7 @@ private theorem map_ker_ribetClassMap :
     ← H1π_toCocycles_eq_zero_iff, ← coe_homEquivRibetCocycles]
   simp [ribetCocyclesLinearEquivHom, ribetClassMap_apply]
 
-/-- The class map on the morphisms `I/J ⟶ V[J]`, through the Ribet cocycles. -/
+/-- The class map on the morphisms $`I/J \longrightarrow V[J]`, through the Ribet cocycles. -/
 private noncomputable def homClassMap :
     ((quotientPresentation (ribetIdeal k u) (ribetIdeal_le_ker_augmentation k u)).X₁ ⟶
       ρ.groupAlgebraTorsionModule (ribetIdeal k u)) →ₗ[k] H1 (Rep.of ρ) :=
@@ -465,13 +477,14 @@ section Ext
 
 variable (ρ : Representation k G V)
 
-/-- **The Ribet classes as `Ext¹` over `k[G] ⧸ J`.** Let `u : G →* R` be a homomorphism to a
-`k`-algebra, `J = I_G ∩ ker u` the elements of `k[G]` with coefficient sum `0` killed by the algebra
-map of `u`, and `ρ` a representation of `G` on `V`. The Ribet classes relative to `g ↦ u g - 1` in
-`H¹(G, V)` are `k`-linearly equivalent to `Ext¹_{k[G] ⧸ J}(k, V[J])`, for `k` with the action
-through the augmentation and `V[J]` the elements of `V` killed by `J`. The class of a Ribet cocycle
-`c` goes to the push-forward of the extension class of `0 → I/J → k[G] ⧸ J → k → 0` along the map
-`I/J → V[J]` of `c` (`TauCeti.ribetClassesLinearEquivExt_mk`). -/
+/-- *The Ribet classes as $`\operatorname{Ext}^1` over $`k[G] / J`.* Let {lean}`u : G →* R` be a
+homomorphism to a {lean}`k`-algebra, $`J = I_G \cap \ker u` the elements of $`k[G]` with coefficient
+sum $`0` killed by the algebra map of {lean}`u`, and {name}`ρ` a representation of {lean}`G` on
+{name}`V`. The Ribet classes relative to $`g \mapsto u g - 1` in $`H^1(G, V)` are {lean}`k`-linearly
+equivalent to $`\operatorname{Ext}^1_{k[G] / J}(k, V[J])`, for {lean}`k` with the action through the
+augmentation and $`V[J]` the elements of {name}`V` killed by $`J`. The class of a Ribet cocycle $`c`
+goes to the push-forward of the extension class of $`0 \to I/J \to k[G] / J \to k \to 0` along the
+map $`I/J \to V[J]` of $`c` ({forward}`TauCeti.ribetClassesLinearEquivExt_mk`). -/
 noncomputable def ribetClassesLinearEquivExt :
     ribetClasses (fun g ↦ u g - 1) ρ ≃ₗ[k]
       Abelian.Ext.{u} (quotientTrivial (ribetIdeal k u) (ribetIdeal_le_ker_augmentation k u))
@@ -482,9 +495,9 @@ noncomputable def ribetClassesLinearEquivExt :
       homCokernelEquivExt k (MonoidAlgebra.quotientPresentation_shortExact _ _)
         (ρ.groupAlgebraTorsionModule (ribetIdeal k u))
 
-/-- The class of a Ribet cocycle `c` goes to the push-forward along the map `I/J ⟶ V[J]` of `c`
-(`TauCeti.ribetCocyclesLinearEquivHom`) of the extension class of the presentation
-`0 → I/J → k[G] ⧸ J → k → 0`. -/
+/-- The class of a Ribet cocycle {lean}`c` goes to the push-forward along the map
+$`I/J \longrightarrow V[J]` of {lean}`c` ({name}`TauCeti.ribetCocyclesLinearEquivHom`) of the
+extension class of the presentation $`0 \to I/J \to k[G] / J \to k \to 0`. -/
 @[simp]
 theorem ribetClassesLinearEquivExt_mk
     (c : (ribetCocycles k V (fun g ↦ u g - 1) (fun g ↦ ρ g) ∅).comap

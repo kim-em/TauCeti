@@ -8,61 +8,66 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.Discrete
 
 import TauCeti.Topology.Algebra.GroupAction.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairings with a coinduced module
 
-Let `U` be an open subgroup of a topological group `G`, let `M` be an additive monoid with a
-`G`-action, and let `N` and `P` be additive `U`-modules. A `U`-equivariant biadditive pairing
-`μ : M →+ N →+ P`, with `P` discrete and its `U`-action continuous, gives a natural pairing
+Let $`U` be an open subgroup of a topological group $`G`, let $`M` be an additive monoid with a
+$`G`-action, and let $`N` and $`P` be additive $`U`-modules. A $`U`-equivariant biadditive pairing
+$`\mu : M \to_{+} N \to_{+} P`, with $`P` discrete and its $`U`-action continuous, gives a
+natural pairing
 
-```text
+```
 M × Coind_U^G N → Coind_U^G P,
     (m, f) ↦ (g ↦ μ (g • m) (f g)).
 ```
 
-The translate `g • m` is forced by equivariance. The resulting function is `U`-equivariant, hence
-locally constant because `U` is open and the stabilizers of `P` are open; no topology on `M` or
-`N` is needed. Neither `N` nor `P` needs an action of all of `G` for this construction.
-Evaluation at `1` recovers `μ`. When the actions on `N` and `P` extend to `G` and `μ` is
-`G`-equivariant, the coinduced pairing also commutes with the trace for finite-index `U`:
+The translate $`g \cdot m` is forced by equivariance. The resulting function is $`U`-equivariant,
+hence locally constant because $`U` is open and the stabilizers of $`P` are open; no topology on
+$`M` or $`N` is needed. Neither $`N` nor $`P` needs an action of all of $`G` for this construction.
+Evaluation at $`1` recovers $`\mu`. When the actions on $`N` and $`P` extend to $`G` and $`\mu` is
+$`G`-equivariant, the coinduced pairing also commutes with the trace for finite-index $`U`:
 
-```text
+```
 ev (m ⋆ f) = μ m (ev f),      tr (m ⋆ f) = μ m (tr f).
 ```
 
 These two identities are the coefficient-level input to the projection formula for
 corestriction and cup products.
 
-A `U`-equivariant biadditive pairing `μ : A →+ B →+ C` of `U`-modules also induces the
-**pointwise pairing** of the coinduced modules,
+A $`U`-equivariant biadditive pairing $`\mu`, additive in $`A` with values additive maps from $`B`
+to $`C`, of $`U`-modules also induces the *pointwise pairing* of the coinduced modules,
 
-```text
+```
 Coind_U^G A × Coind_U^G B → Coind_U^G C,
     (f, f') ↦ (g ↦ μ (f g) (f' g)),
 ```
 
-which is `G`-equivariant for the right-translation action and commutes with evaluation at `1`.
+which is $`G`-equivariant for the right-translation action and commutes with evaluation at $`1`.
 Followed by the trace, the pointwise pairing is the pairing through which the internal hom out of
 a coinduced module is identified with a coinduced module, and the coefficient pairing along which
 Shapiro's isomorphism is multiplicative.
 
 ## Main definitions
 
-* `TauCeti.DiscreteCoind.pairing`: the biadditive pairing with a coinduced module.
-* `TauCeti.DiscreteCoind.pointwisePairing`: the pointwise pairing of two coinduced modules.
+* {forward}`TauCeti.DiscreteCoind.pairing`: the biadditive pairing with a coinduced module.
+* {forward}`TauCeti.DiscreteCoind.pointwisePairing`: the pointwise pairing of two coinduced modules.
 
 ## Main results
 
-* `TauCeti.DiscreteCoind.eval_pairing`: evaluation at `1` commutes with the pairing.
-* `TauCeti.DiscreteCoind.trace_pairing`: the coinduced trace commutes with the pairing.
-* `TauCeti.DiscreteCoind.pointwisePairing_smul`, `TauCeti.DiscreteCoind.eval_pointwisePairing`:
-  the pointwise pairing is `G`-equivariant and commutes with evaluation at `1`.
+* {forward}`TauCeti.DiscreteCoind.eval_pairing`: evaluation at $`1` commutes with the pairing.
+* {forward}`TauCeti.DiscreteCoind.trace_pairing`: the coinduced trace commutes with the pairing.
+* {forward}`TauCeti.DiscreteCoind.pointwisePairing_smul`,
+  {forward}`TauCeti.DiscreteCoind.eval_pointwisePairing`: the pointwise pairing is $`G`-equivariant
+  and commutes with evaluation at $`1`.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer (1982), Chapter V, §3, (3.8).
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Springer (2008),
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer (1982), Chapter V, §3, (3.8).
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Springer (2008),
   Chapter I, §5, (1.5.3)(iv).
 -/
 
@@ -77,7 +82,8 @@ section Pairing
 variable {G : Type u} [Group G] [TopologicalSpace G] (U : Subgroup G)
   {M : Type v} {N : Type w} {P : Type x} [AddCommGroup N] [DistribMulAction U N]
 
-/-- The `U`-equivariance of `g ↦ μ (g • m) (f g)`, the defining law of a coinduced function. -/
+/-- The {lean}`U`-equivariance of $`g \mapsto \mu (g \cdot m) (f g)`, the defining law of a
+coinduced function. -/
 private theorem pairing_apply_mul [AddZero M] [SemigroupAction G M] [AddCommMonoid P] [SMul U P]
     (μ : M →+ N →+ P)
     (hμ : ∀ (u : U) (m : M) (n : N), μ ((u : G) • m) (u • n) = u • μ m n)
@@ -92,9 +98,9 @@ variable [SeparatelyContinuousMul G] (hU : IsOpen (U : Set G))
   (μ : M →+ N →+ P)
   (hμ : ∀ (u : U) (m : M) (n : N), μ ((u : G) • m) (u • n) = u • μ m n)
 
-/-- Pairing an element of an additive `G`-monoid with a coinduced function, using a
-`U`-equivariant biadditive pairing after translating the first argument:
-`pairing U hU μ hμ m f g = μ (g • m) (f g)`. -/
+/-- Pairing an element of an additive {lean}`G`-monoid with a coinduced function, using a
+{lean}`U`-equivariant biadditive pairing after translating the first argument:
+$`\operatorname{pairing}(U, hU, \mu, h\mu, m, f, g) = \mu(g \cdot m)(f(g))`. -/
 def pairing : M →+ DiscreteCoind G U N →+ DiscreteCoind G U P where
   toFun m :=
     { toFun := fun f => mk G U P (fun g => μ (g • m) (f g))
@@ -109,14 +115,14 @@ def pairing : M →+ DiscreteCoind G U N →+ DiscreteCoind G U P where
 theorem pairing_apply (m : M) (f : DiscreteCoind G U N) (g : G) :
     pairing U hU μ hμ m f g = μ (g • m) (f g) := (rfl)
 
-/-- The pairing with a coinduced module is `G`-equivariant. -/
+/-- The pairing with a coinduced module is {lean}`G`-equivariant. -/
 theorem pairing_smul (g : G) (m : M) (f : DiscreteCoind G U N) :
     pairing U hU μ hμ (g • m) (g • f) =
       g • pairing U hU μ hμ m f := by
   ext x
   simp only [pairing_apply, coe_smul, mul_smul]
 
-/-- Evaluation at `1` commutes with the pairing with a coinduced module. -/
+/-- Evaluation at $`1` commutes with the pairing with a coinduced module. -/
 theorem eval_pairing (m : M) (f : DiscreteCoind G U N) :
     eval G U P (pairing U hU μ hμ m f) = μ m (eval G U N f) := by
   simp
@@ -136,8 +142,8 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [SeparatelyContinuousMul G]
   (hμ : ∀ (g : G) (m : M) (n : N), μ (g • m) (g • n) = g • μ m n)
 
 /-- The coinduced trace commutes with the pairing:
-`tr (g ↦ μ (g • m) (f g)) = μ m (tr f)`. This is the coefficient identity behind the
-projection formula in cohomology. -/
+$`\operatorname{tr}(g \mapsto \mu(g \cdot m)(f(g))) = \mu(m)(\operatorname{tr}(f))`. This is the
+coefficient identity behind the projection formula in cohomology. -/
 theorem trace_pairing (m : M) (f : DiscreteCoind G U N) :
     trace G U P (pairing U hU μ (fun u => hμ u) m f) = μ m (trace G U N f) := by
   simp only [trace_apply, pairing_apply, map_sum]
@@ -157,9 +163,9 @@ variable {G : Type u} [Group G] [TopologicalSpace G] (U : Subgroup G)
   (μ : A →+ B →+ C)
   (hμ : ∀ (u : U) (a : A) (b : B), μ (u • a) (u • b) = u • μ a b)
 
-/-- **The pointwise pairing of two coinduced modules**: a `U`-equivariant biadditive pairing
-`μ : A →+ B →+ C` of `U`-modules pairs coinduced functions value by value,
-`pointwisePairing U μ hμ f f' g = μ (f g) (f' g)`. -/
+/-- *The pointwise pairing of two coinduced modules*: a {lean}`U`-equivariant biadditive pairing
+{lean}`μ : A →+ B →+ C` of {lean}`U`-modules pairs coinduced functions value by value,
+$`\operatorname{pointwisePairing}(U, \mu, h\mu, f, f', g) = \mu(f(g))(f'(g))`. -/
 def pointwisePairing : DiscreteCoind G U A →+ DiscreteCoind G U B →+ DiscreteCoind G U C where
   toFun f :=
     { toFun := fun f' => mk G U C (fun g => μ (f g) (f' g))
@@ -174,13 +180,13 @@ def pointwisePairing : DiscreteCoind G U A →+ DiscreteCoind G U B →+ Discret
 theorem pointwisePairing_apply (f : DiscreteCoind G U A) (f' : DiscreteCoind G U B) (g : G) :
     pointwisePairing U μ hμ f f' g = μ (f g) (f' g) := (rfl)
 
-/-- The pointwise pairing of coinduced modules is `G`-equivariant. -/
+/-- The pointwise pairing of coinduced modules is {lean}`G`-equivariant. -/
 theorem pointwisePairing_smul [SeparatelyContinuousMul G] (g : G) (f : DiscreteCoind G U A)
     (f' : DiscreteCoind G U B) :
     pointwisePairing U μ hμ (g • f) (g • f') = g • pointwisePairing U μ hμ f f' :=
   ext fun x => by simp only [pointwisePairing_apply, coe_smul]
 
-/-- Evaluation at `1` commutes with the pointwise pairing of coinduced modules. -/
+/-- Evaluation at $`1` commutes with the pointwise pairing of coinduced modules. -/
 theorem eval_pointwisePairing (f : DiscreteCoind G U A) (f' : DiscreteCoind G U B) :
     eval G U C (pointwisePairing U μ hμ f f') = μ (eval G U A f) (eval G U B f') := by
   simp

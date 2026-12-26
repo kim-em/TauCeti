@@ -8,19 +8,22 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.Quotient
 public import TauCeti.Topology.Algebra.Group.Torsion
 
+set_option doc.verso true
+
 /-!
 # Primary torsion of discrete coinduction
 
-Over a compact group, a locally constant function to a discrete group has finite image.
-Consequently coinduction preserves `p`-primary torsion, even when the source group has unbounded
-`p`-power exponent. The result applies to every subgroup, and passes to the cokernel
-`Coind_U^G M ⧸ M` of the unit of coinduction, in particular to the dimension-shifting quotient
-`Coind_1^G M ⧸ M`. This lets the dimension-shifting sequence stay within the coefficient class used
-to define `p`-cohomological dimension.
+Over a compact group, a locally constant function to a discrete group has finite image. Consequently
+coinduction preserves $`p`-primary torsion, even when the source group has unbounded $`p`-power
+exponent. The result applies to every subgroup, and passes to the cokernel
+$`\operatorname{Coind}_U^G M \mathbin{/} M` of the unit of coinduction, in particular to the
+dimension-shifting quotient $`\operatorname{Coind}_1^G M \mathbin{/} M`. This lets the
+dimension-shifting sequence stay within the coefficient class used to define $`p`-cohomological
+dimension.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Chapter III,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Chapter III,
   §3, (3.3.2).
 -/
 
@@ -36,7 +39,8 @@ section DiscreteCoind
 variable [DistribMulAction U M]
 
 omit [TopologicalSpace M] [DiscreteTopology M] in
-/-- Discrete coinduction from a subgroup preserves `p`-primary torsion over a compact group. -/
+/-- Discrete coinduction from a subgroup preserves {lean}`p`-primary torsion over a compact group.
+-/
 theorem isAddPGroup_discreteCoind (hM : IsAddPGroup p M) :
     IsAddPGroup p (DiscreteCoind G U M) := by
   let _ : TopologicalSpace M := ⊥
@@ -57,8 +61,8 @@ namespace ContCohomology
 
 variable [ContinuousMul G] [DistribMulAction G M] [ContinuousSMul G M]
 
-/-- The quotient `Coind_U^G M ⧸ M` remains `p`-primary torsion whenever `M` is `p`-primary
-torsion. -/
+/-- The quotient $`\operatorname{Coind}_U^G M \mathbin{/} M` remains {lean}`p`-primary torsion
+whenever {lean}`M` is {lean}`p`-primary torsion. -/
 theorem isAddPGroup_coindQuotient (hM : IsAddPGroup p M) :
     IsAddPGroup p (CoindQuotient G U M) :=
   (isAddPGroup_discreteCoind G U M hM).of_surjective

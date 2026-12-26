@@ -8,12 +8,15 @@ module
 import TauCeti.Topology.Algebra.GroupAction.Discrete
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Inflation.Basic
 import TauCeti.Topology.Algebra.Group.LocallyConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of continuous two-cocycles to finite quotients
 
-For a profinite group `G` and a discrete continuous `G`-module `M`, every continuous
-`2`-cocycle on `G` is inflated from a finite quotient. The descent is strict: no coboundary is
+For a profinite group $`G` and a discrete continuous $`G`-module $`M`, every continuous
+$`2`-cocycle on $`G` is inflated from a finite quotient. The descent is strict: no coboundary is
 subtracted from the cocycle. It uses that the cocycle is uniformly locally constant and that an
 open normal subgroup fixes its finitely many values.
 
@@ -22,15 +25,15 @@ degree-two cohomology as a colimit of cohomology groups over finite quotients.
 
 ## Main statement
 
-* `TauCeti.ContCohomology.exists_openNormalSubgroup_descendZ2`: every continuous `2`-cocycle
-  itself descends to a finite quotient, with equality on representatives.
-* `TauCeti.ContCohomology.exists_explicitInfl2_eq`: consequently every class in `H²(G, M)` is
-  in the image of a finite-level inflation map.
+* {forward}`TauCeti.ContCohomology.exists_openNormalSubgroup_descendZ2`: every continuous
+  $`2`-cocycle itself descends to a finite quotient, with equality on representatives.
+* {forward}`TauCeti.ContCohomology.exists_explicitInfl2_eq`: consequently every class in
+  $`H^2(G, M)` is in the image of a finite-level inflation map.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.2.5).
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Cor. 6.5.6(a).
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.2.5).
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Cor. 6.5.6(a).
 -/
 
 public section
@@ -47,7 +50,7 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 variable [CompactSpace G] [TotallyDisconnectedSpace G] [DiscreteTopology M]
 
-/-- Find one open normal subgroup which simultaneously makes a continuous `2`-cocycle constant
+/-- Find one open normal subgroup which simultaneously makes a continuous $`2`-cocycle constant
 on right cosets in both variables and fixes every value of the cocycle. -/
 private theorem exists_openNormalSubgroup_descent_data (z : Z2 G M) :
     ∃ U : OpenNormalSubgroup G,
@@ -86,9 +89,9 @@ private theorem exists_openNormalSubgroup_descent_data (z : Z2 G M) :
     have hnV : (n : G) ∈ V := (inf_le_right : U ≤ V) n.property
     exact hV (n : G) hnV ((z : G × G → M) (g, h)) ⟨(g, h), rfl⟩
 
-/-- **Strict finite-level descent in degree two.** Every continuous `2`-cocycle on a profinite
-group with discrete coefficients is itself the pullback of a `2`-cocycle on `G ⧸ U` with values
-in `M ^ U`, for some open normal subgroup `U`. The equality is on cochain representatives, not
+/-- *Strict finite-level descent in degree two.* Every continuous $`2`-cocycle on a profinite
+group with discrete coefficients is itself the pullback of a $`2`-cocycle on $`G / U` with values
+in $`M^U`, for some open normal subgroup $`U`. The equality is on cochain representatives, not
 only on their classes. -/
 theorem exists_openNormalSubgroup_descendZ2 (z : Z2 G M) :
     ∃ (U : OpenNormalSubgroup G)
@@ -100,8 +103,8 @@ theorem exists_openNormalSubgroup_descendZ2 (z : Z2 G M) :
   obtain ⟨U, hright, hfixed⟩ := exists_openNormalSubgroup_descent_data z
   exact ⟨U, descendZ2 z hright hfixed, coe_descendZ2_apply_mk z hright hfixed⟩
 
-/-- **Surjectivity of the degree-two finite-quotient comparison maps.** Every class in
-`H²(G, M)` is inflated from `H²(G ⧸ U, M ^ U)` for some open normal subgroup `U`. -/
+/-- *Surjectivity of the degree-two finite-quotient comparison maps.* Every class in
+$`H^2(G, M)` is inflated from $`H^2(G / U, M^U)` for some open normal subgroup $`U`. -/
 theorem exists_explicitInfl2_eq (x : H2 G M) :
     ∃ (U : OpenNormalSubgroup G)
       (y : H2 (G ⧸ U.toSubgroup) (FixedPoints.addSubgroup U.toSubgroup M)),

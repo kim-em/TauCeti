@@ -6,41 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.FiniteQuotient.Canonical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the canonical finite-quotient system
 
-An equivariant homomorphism `f : M →+[G] N` restricts at every open normal subgroup `U` to a
-homomorphism `M^U →+ N^U`. Applying continuous cohomology at each finite level gives a natural
-transformation between the canonical finite-quotient systems. This file constructs that
-transformation in every degree, proves its identity and composition laws, and proves that the
-inflation-and-inclusion comparison maps commute with it.
+An equivariant homomorphism $`f` from $`M` to $`N` (a $`G`-equivariant additive map) restricts at
+every open normal subgroup $`U` to a homomorphism of additive groups from $`M^U` to $`N^U`. Applying
+continuous cohomology at each finite level gives a natural transformation between the canonical
+finite-quotient systems. This file constructs that transformation in every degree, proves its
+identity and composition laws, and proves that the inflation-and-inclusion comparison maps commute
+with it.
 
 Thus the finite-quotient presentation
 
-```text
+```
 Hⁿ(G, M) = colim_U Hⁿ(G ⧸ U, M^U)
 ```
 
 is natural in the discrete coefficient module. The construction is the coefficient-functoriality
-of the system in Neukirch–Schmidt–Wingberg, *Cohomology of Number Fields*, (1.2.5).
+of the system in Neukirch–Schmidt–Wingberg, _Cohomology of Number Fields_, (1.2.5).
 
 ## Main definitions
 
-* `TauCeti.ContCohomology.continuousFiniteQuotientCoeffMap`: the coefficient morphism
-  `M^U → N^U` at one level.
-* `TauCeti.ContCohomology.continuousFiniteQuotientSystemMap`: the resulting natural
+* {forward}`TauCeti.ContCohomology.continuousFiniteQuotientCoeffMap`: the coefficient morphism
+  $`M^U \to N^U` at one level.
+* {forward}`TauCeti.ContCohomology.continuousFiniteQuotientSystemMap`: the resulting natural
   transformation of finite-quotient systems.
 
 ## Main statements
 
-* `TauCeti.ContCohomology.continuousFiniteQuotientTransition_naturality`: coefficient maps
+* {forward}`TauCeti.ContCohomology.continuousFiniteQuotientTransition_naturality`: coefficient maps
   commute with transition maps.
-* `TauCeti.ContCohomology.continuousFiniteQuotientSystemMap_id` and
-  `continuousFiniteQuotientSystemMap_comp`: the construction is functorial in the coefficients.
-* `TauCeti.ContCohomology.continuousFiniteQuotientComparisonApp_naturality` and
-  `continuousFiniteQuotientComparison_naturality`: the comparison to `Hⁿ(G, -)` is natural in
-  the coefficients, levelwise and as a natural transformation.
+* {forward}`TauCeti.ContCohomology.continuousFiniteQuotientSystemMap_id` and
+  {forward (full := TauCeti.ContCohomology.continuousFiniteQuotientSystemMap_comp)}`continuousFiniteQuotientSystemMap_comp`:
+  the construction is functorial in the coefficients.
+* {forward}`TauCeti.ContCohomology.continuousFiniteQuotientComparisonApp_naturality` and
+  {forward (full := TauCeti.ContCohomology.continuousFiniteQuotientComparison_naturality)}`continuousFiniteQuotientComparison_naturality`:
+  the comparison to $`H^n(G, -)` is natural in the coefficients, levelwise and as a natural
+  transformation.
 -/
 
 public section
@@ -59,8 +65,8 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 section Level
 
-/-- The canonical coefficient morphism `M^U → N^U` induced by an equivariant homomorphism
-`M →+[G] N`, regarded as a morphism of topological representations of `G ⧸ U`. -/
+/-- The canonical coefficient morphism $`M^U \to N^U` induced by an equivariant homomorphism
+{lean}`M →+[G] N`, regarded as a morphism of topological representations of $`G / U`. -/
 def continuousFiniteQuotientCoeffMap (f : M →+[G] N) (U : OpenNormalSubgroup G) :
     ofDiscreteModule ℤ (G ⧸ U.toSubgroup) (FixedPoints.addSubgroup U.toSubgroup M) ⟶
       ofDiscreteModule ℤ (G ⧸ U.toSubgroup) (FixedPoints.addSubgroup U.toSubgroup N) :=
@@ -71,7 +77,7 @@ def continuousFiniteQuotientCoeffMap (f : M →+[G] N) (U : OpenNormalSubgroup G
     (map_smul (f.fixedPointsQuotientMap U.toSubgroup))
 
 omit [IsTopologicalGroup G] in
-/-- The finite-level coefficient morphism acts as `f` on underlying elements. -/
+/-- The finite-level coefficient morphism acts as {lean}`f` on underlying elements. -/
 @[simp]
 theorem continuousFiniteQuotientCoeffMap_hom_apply (f : M →+[G] N)
     (U : OpenNormalSubgroup G) (m : FixedPoints.addSubgroup U.toSubgroup M) :
@@ -101,7 +107,7 @@ theorem continuousFiniteQuotientCoeffMap_comp (f : M →+[G] N) (g : N →+[G] P
   exact ofDiscreteModuleMap_comp_ofDiscreteModuleMap _ _ _ _
 
 /-- Restriction of an equivariant coefficient map to fixed points commutes with the coefficient
-pairs defining the transition from the `U`-level to a deeper `V`-level. -/
+pairs defining the transition from the {lean}`U`-level to a deeper {lean}`V`-level. -/
 theorem continuousFiniteQuotientCoeffMap_transition_square (f : M →+[G] N)
     {U V : OpenNormalSubgroup G} (hVU : V ≤ U) :
     (TopRep.resFunctor (continuousFiniteQuotientMap G hVU :
@@ -127,8 +133,8 @@ end Level
 
 section System
 
-/-- The map on degree-`n` continuous cohomology induced at the `U`-level by an equivariant
-coefficient homomorphism. -/
+/-- The map on degree-{lean}`n` continuous cohomology induced at the {lean}`U`-level by an
+equivariant coefficient homomorphism. -/
 noncomputable def continuousFiniteQuotientCoeffApp (f : M →+[G] N)
     (U : OpenNormalSubgroup G) (n : ℕ) :
     continuousCohomology n
@@ -144,8 +150,8 @@ theorem continuousFiniteQuotientCoeffApp_eq_coeffMap (f : M →+[G] N)
       TauCeti.ContinuousCohomology.coeffMap (continuousFiniteQuotientCoeffMap f U) n :=
   (rfl)
 
-/-- **Naturality of the canonical transition in the coefficients**: the maps induced by
-`M →+[G] N` commute with passage from the `U`-level to a deeper `V`-level. -/
+/-- *Naturality of the canonical transition in the coefficients*: the maps induced by
+{lean}`M →+[G] N` commute with passage from the {lean}`U`-level to a deeper {lean}`V`-level. -/
 @[reassoc]
 theorem continuousFiniteQuotientTransition_naturality (f : M →+[G] N)
     {U V : OpenNormalSubgroup G} (hVU : V ≤ U) (n : ℕ) :
@@ -243,8 +249,8 @@ end System
 section Comparison
 
 omit [IsTopologicalGroup G] in
-/-- The coefficient square formed by the inclusion `M^U → M`, the inclusion `N^U → N`,
-and an equivariant homomorphism `M →+[G] N` commutes. -/
+/-- The coefficient square formed by the inclusion $`M^U \to M`, the inclusion $`N^U \to N`,
+and an equivariant homomorphism {lean}`M →+[G] N` commutes. -/
 private theorem continuousFiniteQuotientCoeffMap_comparison_square (f : M →+[G] N)
     (U : OpenNormalSubgroup G) :
     (TopRep.resFunctor (Subgroup.quotientMkContinuousMonoidHom U.toSubgroup :
@@ -289,9 +295,9 @@ private theorem continuousFiniteQuotientCoeffMap_comparison_square (f : M →+[G
       ((FixedPoints.addSubgroup U.toSubgroup M).subtype.toIntLinearMap m')]
   exact f.coe_fixedPointsMap U.toSubgroup m'
 
-/-- **Naturality of the finite-quotient comparison in the coefficients**: mapping coefficients at
-a finite level and then comparing with `Hⁿ(G, N)` is the same as first comparing with
-`Hⁿ(G, M)` and then applying the coefficient map induced by `f`. -/
+/-- *Naturality of the finite-quotient comparison in the coefficients*: mapping coefficients at
+a finite level and then comparing with $`H^n(G, N)` is the same as first comparing with
+$`H^n(G, M)` and then applying the coefficient map induced by {lean}`f`. -/
 @[reassoc]
 theorem continuousFiniteQuotientComparisonApp_naturality (f : M →+[G] N)
     (U : OpenNormalSubgroup G) (n : ℕ) :
@@ -319,10 +325,10 @@ theorem continuousFiniteQuotientComparisonApp_naturality (f : M →+[G] N)
       (fun g m ↦ map_smul f g m))
     (continuousFiniteQuotientCoeffMap_comparison_square f U) n).symm
 
-/-- **Naturality of the finite-quotient comparison transformation in the coefficients**: the
-system map induced by `f` followed by the comparison to `Hⁿ(G, N)` is the comparison to
-`Hⁿ(G, M)` followed by the constant coefficient map induced by `f`. Equivalently, the canonical
-cocones `continuousFiniteQuotientCocone` are compatible with the system maps. -/
+/-- *Naturality of the finite-quotient comparison transformation in the coefficients*: the system
+map induced by {lean}`f` followed by the comparison to $`H^n(G, N)` is the comparison to
+$`H^n(G, M)` followed by the constant coefficient map induced by {lean}`f`. Equivalently, the
+canonical cocones {name}`continuousFiniteQuotientCocone` are compatible with the system maps. -/
 @[reassoc]
 theorem continuousFiniteQuotientComparison_naturality (f : M →+[G] N) (n : ℕ) :
     continuousFiniteQuotientSystemMap f n ≫ continuousFiniteQuotientComparison G N n =

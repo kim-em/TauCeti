@@ -10,33 +10,44 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.TypeTags
 public import TauCeti.Topology.Algebra.GroupAction.TypeTags
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Abelian coefficients in continuous nonabelian cohomology
 
-For an additive commutative topological group `M`, reading a continuous nonabelian cocycle
-with coefficients in `Multiplicative M` additively identifies it with the existing continuous
-cocycle group `ContCohomology.Z1 G M`. Gauge equivalence becomes equality modulo additive
-coboundaries, giving `NonabelianH1.additiveEquiv` with target `ContCohomology.H1 G M`.
-The neutral class corresponds to zero. In degree zero, the same change of notation identifies
-the fixed subgroups.
+For an additive commutative topological group $`M`, reading a continuous nonabelian cocycle with
+coefficients in {forward_lean}`Multiplicative M` additively identifies it with the existing
+continuous cocycle group {name}`TauCeti.ContCohomology.Z1` for $`G` and $`M`. Gauge equivalence
+becomes equality modulo additive coboundaries, giving
+{forward (full := TauCeti.NonabelianH1.additiveEquiv)}`NonabelianH1.additiveEquiv` with target
+{name}`TauCeti.ContCohomology.H1` for $`G` and $`M`. The neutral class corresponds to zero. In
+degree zero, the same change of notation identifies the fixed subgroups.
 
-The convention in `Cocycle.twist` is `a⁻¹ * c(g) * g • a`. Its additive form is
-`c(g) + (g • a - a)`, so this twist adds the differential `ContCohomology.d0`.
-These comparisons allow abelian cohomology to be used in nonabelian lifting problems.
+The convention in {name (full := TauCeti.NonabelianH1.Cocycle.twist)}`Cocycle.twist` is
+$`a^{-1} \cdot c(g) \cdot g \cdot a`. Its additive form is $`c(g) + (g \cdot a - a)`, so this twist
+adds the differential {name (full := TauCeti.ContCohomology.d0)}`ContCohomology.d0`. These
+comparisons allow abelian cohomology to be used in nonabelian lifting problems.
 
-The degree-zero identification `NonabelianH1.fixedPointsAdditiveEquiv` is also a homeomorphism,
-`NonabelianH1.fixedPointsAdditiveContinuousMulEquiv`.
+The degree-zero identification
+{forward (full := TauCeti.NonabelianH1.fixedPointsAdditiveEquiv)}`NonabelianH1.fixedPointsAdditiveEquiv`
+is also a homeomorphism,
+{forward (full := TauCeti.NonabelianH1.fixedPointsAdditiveContinuousMulEquiv)}`NonabelianH1.fixedPointsAdditiveContinuousMulEquiv`.
 
-The comparison is natural: `NonabelianH1.additiveEquiv_map` intertwines the map induced by a
-compatible pair on nonabelian `H¹` with the explicit pullback `ContCohomology.explicitMap1`. For a
-general commutative coefficient group `A`, the ordered cocycle identity is Mathlib's commutative
-`groupCohomology.IsMulCocycle₁` (`Cocycle.isMulCocycle₁`, `Cocycle.ofIsMulCocycle₁`), the order of
-the two factors being immaterial.
+The comparison is natural:
+{forward (full := TauCeti.NonabelianH1.additiveEquiv_map)}`NonabelianH1.additiveEquiv_map`
+intertwines the map induced by a compatible pair on nonabelian $`H^1` with the explicit pullback
+{name (full := TauCeti.ContCohomology.explicitMap1)}`ContCohomology.explicitMap1`. For a general
+commutative coefficient group $`A`, the ordered cocycle identity is Mathlib's commutative
+{name}`groupCohomology.IsMulCocycle₁`
+({forward (full := TauCeti.NonabelianH1.Cocycle.isMulCocycle₁)}`Cocycle.isMulCocycle₁`,
+{forward (full := TauCeti.NonabelianH1.Cocycle.ofIsMulCocycle₁)}`Cocycle.ofIsMulCocycle₁`), the
+order of the two factors being immaterial.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Springer, 1997, I.5.1–I.5.2.
+* J.-P. Serre, _Galois Cohomology_, Springer, 1997, I.5.1–I.5.2.
 -/
 
 public section
@@ -50,13 +61,14 @@ section CommGroup
 variable {G A : Type*} [Group G] [TopologicalSpace G] [CommGroup A] [TopologicalSpace A]
   [MulDistribMulAction G A]
 
-/-- For commutative coefficients a cocycle satisfies Mathlib's `groupCohomology.IsMulCocycle₁`,
-`f (g * h) = g • f h * f g`: the ordered cocycle identity with its two factors exchanged. -/
+/-- For commutative coefficients a cocycle satisfies Mathlib's
+{name}`groupCohomology.IsMulCocycle₁`, {lean}`f (g * h) = g • f h * f g`: the ordered cocycle
+identity with its two factors exchanged. -/
 theorem Cocycle.isMulCocycle₁ (f : Cocycle G A) : groupCohomology.IsMulCocycle₁ f :=
   fun g h ↦ by rw [f.apply_mul, mul_comm]
 
 /-- For commutative coefficients, the cocycle given by a continuous map satisfying Mathlib's
-`groupCohomology.IsMulCocycle₁`. -/
+{name}`groupCohomology.IsMulCocycle₁`. -/
 def Cocycle.ofIsMulCocycle₁ (f : G → A) (hf : Continuous f)
     (hcocycle : groupCohomology.IsMulCocycle₁ f) : Cocycle G A where
   toFun := f
@@ -136,8 +148,8 @@ theorem Cocycle.equiv_iff_H1pi_additiveEquiv_eq [ContinuousSMul G M]
 
 variable (G M)
 
-/-- Continuous nonabelian `H¹` with abelian coefficients is the existing additive continuous
-`H¹`, as a pointed set with neutral element corresponding to zero. -/
+/-- Continuous nonabelian $`H^1` with abelian coefficients is the existing additive continuous
+$`H^1`, as a pointed set with neutral element corresponding to zero. -/
 def additiveEquiv [ContinuousSMul G M] :
     NonabelianH1 G (Multiplicative M) ≃ ContCohomology.H1 G M where
   toFun := lift (fun c ↦ ContCohomology.H1pi G M (Cocycle.additiveEquiv G M c))
@@ -179,7 +191,7 @@ theorem additiveEquiv_symm_zero [ContinuousSMul G M] :
     (additiveEquiv G M).symm 0 = 1 :=
   (additiveEquiv G M).symm_apply_eq.mpr additiveEquiv_one.symm
 
-/-- A class is the base point exactly when its image in the additive `H¹` is `0`. -/
+/-- A class is the base point exactly when its image in the additive $`H^1` is $`0`. -/
 @[simp]
 theorem additiveEquiv_eq_zero_iff [ContinuousSMul G M] {c : NonabelianH1 G (Multiplicative M)} :
     additiveEquiv G M c = 0 ↔ c = 1 := by
@@ -190,8 +202,9 @@ section Map
 variable {G' N : Type*} [Group G'] [TopologicalSpace G'] [AddCommGroup N] [TopologicalSpace N]
   [IsTopologicalAddGroup N] [DistribMulAction G' N] [ContinuousSMul G' N]
 
-/-- **Naturality of the comparison**: it intertwines the map induced by a compatible pair on
-nonabelian `H¹` with the explicit pullback `ContCohomology.explicitMap1` on additive `H¹`. -/
+/-- *Naturality of the comparison*: it intertwines the map induced by a compatible pair on
+nonabelian $`H^1` with the explicit pullback {name}`ContCohomology.explicitMap1` on additive $`H^1`.
+-/
 theorem additiveEquiv_map [ContinuousSMul G M] (ψ : G' →ₜ* G) (φ : M →ₜ+ N)
     (h : ∀ (g : G') (m : M), φ (ψ g • m) = g • φ m) (c : NonabelianH1 G (Multiplicative M)) :
     additiveEquiv G' N (map ψ φ.toMultiplicative (φ.toMultiplicative_map_smul ψ h) c) =
@@ -228,7 +241,7 @@ theorem fixedPointsAdditiveEquiv_symm_apply (a : Multiplicative (ContCohomology.
     ((fixedPointsAdditiveEquiv G M).symm a).val = ofAdd a.toAdd.val :=
   (rfl)
 
-/-- `TauCeti.NonabelianH1.fixedPointsAdditiveEquiv` is a homeomorphism for the subspace
+/-- {name}`TauCeti.NonabelianH1.fixedPointsAdditiveEquiv` is a homeomorphism for the subspace
 topologies, so it identifies the two fixed subgroups as topological groups. -/
 def fixedPointsAdditiveContinuousMulEquiv [TopologicalSpace M] :
     FixedPoints.subgroup G (Multiplicative M) ≃ₜ* Multiplicative (ContCohomology.H0 G M) where

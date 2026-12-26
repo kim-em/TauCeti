@@ -10,44 +10,58 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cohomology
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree.FinCochain
 
 import TauCeti.Data.Fin.PartialProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous inhomogeneous cochains with discrete coefficients in low degrees
 
-Let `G` be a topological group and `M` a discrete `G`-module with continuous action. Two cochain
+Let $`G` be a topological group and $`M` a discrete $`G`-module with continuous action. Two cochain
 models of its continuous cohomology are in use. The complex
-`TopRep.continuousInhomogeneousCochains` of continuous functions `C(Gⁿ, M)`, whose cohomology is
-identified with Mathlib's continuous cohomology by dehomogenization over a locally compact group,
-is the one in which explicit descent data are written. The explicit low-degree complex
-`M → C¹(G, M) → C²(G, M)` of `TauCeti.ContCohomology`, with differentials `d0`, `d1`, `d2`, carries
-the explicit groups `H1` and `H2` and their comparisons `cochainEquiv0`, `cochainEquiv1` and
-`cochainEquiv2` with Mathlib's homogeneous cochains. This file shows that the two models agree in
-degrees `0`, `1` and `2`, so that a cocycle of the inhomogeneous complex can be read in the explicit
-model and conversely.
+{name}`TopRep.continuousInhomogeneousCochains` of continuous functions $`C(G^n, M)`, whose
+cohomology is identified with Mathlib's continuous cohomology by dehomogenization over a locally
+compact group, is the one in which explicit descent data are written. The explicit low-degree
+complex $`M \to C^1(G, M) \to C^2(G, M)` of the namespace TauCeti.ContCohomology, with differentials
+$`d_0`, $`d_1`, $`d_2`, carries the explicit groups $`H_1` and $`H_2` and their comparisons
+{forward_lean (ns := TauCeti.ContCohomology)}`cochainEquiv0`,
+{forward_lean (ns := TauCeti.ContCohomology)}`cochainEquiv1` and
+{forward_lean (ns := TauCeti.ContCohomology)}`cochainEquiv2` with Mathlib's homogeneous cochains.
+This file shows that the two models agree in degrees $`0`, $`1` and $`2`, so that a cocycle of the
+inhomogeneous complex can be read in the explicit model and conversely.
 
-The degree-`n` coordinates `finCochainEquiv0`, `finCochainEquiv1` and `finCochainEquiv2` of
-`ContCohomology/LowDegree/FinCochain.lean` identify `M`, `C¹(G, M)` and `C²(G, M)` with
-`C(G⁰, M)`, `C(G¹, M)` and `C(G², M)`. Their evaluation lemmas are restated, as
-`finCochainEquiv0_apply_ofDiscreteModule`, `finCochainEquiv1_apply_ofDiscreteModule` and
-`finCochainEquiv2_apply_ofDiscreteModule`, for cochains valued in the carrier of
-`ofDiscreteModule R G M`, which is only semireducibly `M`. Through them:
+The degree-$`n` coordinates {forward_lean (ns := TauCeti.ContCohomology)}`finCochainEquiv0`,
+{forward_lean (ns := TauCeti.ContCohomology)}`finCochainEquiv1` and
+{forward_lean (ns := TauCeti.ContCohomology)}`finCochainEquiv2` of
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree.FinCochain` identify
+$`M`, $`C^1(G, M)` and $`C^2(G, M)` with $`C(G^0, M)`, $`C(G^1, M)` and $`C(G^2, M)`. Their
+evaluation lemmas are restated, as
+{forward (full := TauCeti.ContCohomology.finCochainEquiv0_apply_ofDiscreteModule)}`finCochainEquiv0_apply_ofDiscreteModule`,
+{forward (full := TauCeti.ContCohomology.finCochainEquiv1_apply_ofDiscreteModule)}`finCochainEquiv1_apply_ofDiscreteModule`
+and
+{forward (full := TauCeti.ContCohomology.finCochainEquiv2_apply_ofDiscreteModule)}`finCochainEquiv2_apply_ofDiscreteModule`,
+for cochains valued in the carrier of $`\operatorname{ofDiscreteModule}(R, G, M)`, which is only
+semireducibly $`M`. Through them:
 
-* the inhomogeneous differential is `d0`, `d1` and `d2`, so the cocycles of the inhomogeneous
-  complex in degrees `0`, `1`, `2` are `H0`, `Z1` and `Z2`, and its coboundaries in degrees `1`
-  and `2` are `B1` and `B2`; these hold over any ring of scalars `R`;
-* dehomogenization (`TopRep.homogeneousCochainsLinearEquiv`) undoes `cochainEquiv0`,
-  `cochainEquiv1` and `cochainEquiv2`;
-* the identification `TopRep.continuousInhomogeneousCochainsHomologyIso` of cohomology sends the
-  class of a `1`- or `2`-cocycle to its class in the explicit `H1` or `H2`, as compared with
-  continuous cohomology by `explicitH1AddEquivContinuousCohomology` and
-  `explicitH2AddEquivContinuousCohomology`.
+* the inhomogeneous differential is $`d_0`, $`d_1` and $`d_2`, so the cocycles of the inhomogeneous
+  complex in degrees $`0`, $`1`, $`2` are $`H_0`, $`Z_1` and $`Z_2`, and its coboundaries in degrees
+  $`1` and $`2` are $`B_1` and $`B_2`; these hold over any ring of scalars $`R`;
+* dehomogenization ({name}`TopRep.homogeneousCochainsLinearEquiv`) undoes
+  {forward_lean (ns := TauCeti.ContCohomology)}`cochainEquiv0`,
+  {forward_lean (ns := TauCeti.ContCohomology)}`cochainEquiv1` and
+  {forward_lean (ns := TauCeti.ContCohomology)}`cochainEquiv2`;
+* the identification {name}`TopRep.continuousInhomogeneousCochainsHomologyIso` of cohomology sends
+  the class of a $`1`- or $`2`-cocycle to its class in the explicit $`H_1` or $`H_2`, as compared
+  with continuous cohomology by
+  {forward_lean (ns := TauCeti.ContCohomology)}`explicitH1AddEquivContinuousCohomology` and
+  {forward_lean (ns := TauCeti.ContCohomology)}`explicitH2AddEquivContinuousCohomology`.
 
-The comparisons with the homogeneous cochains are stated over `ℤ`, the scalars of the explicit
-model, and need `G` locally compact, as dehomogenization does.
+The comparisons with the homogeneous cochains are stated over $`\mathbb{Z}`, the scalars of the
+explicit model, and need $`G` locally compact, as dehomogenization does.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Chapter I §2.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Chapter I §2.
 -/
 
 public section
@@ -71,19 +85,22 @@ variable {R : Type*} [Ring R] [TopologicalSpace R]
 -- bundled carrier `(ofDiscreteModule R G M).V`, which is only semireducibly `M`, so
 -- `finCochainEquiv0_apply`, `finCochainEquiv1_apply` and `finCochainEquiv2_apply` do not fire on
 -- them; the following restate them for that carrier.
-/-- `finCochainEquiv0_apply` for cochains valued in the carrier of `ofDiscreteModule R G M`. -/
+/-- {name}`finCochainEquiv0_apply` for cochains valued in the carrier of
+{lean}`ofDiscreteModule R G M`. -/
 @[simp]
 theorem finCochainEquiv0_apply_ofDiscreteModule (m : M) (g : Fin 0 → G) :
     DFunLike.coe (F := C(Fin 0 → G, (ofDiscreteModule R G M).V)) (finCochainEquiv0 G M m) g =
       m := finCochainEquiv0_apply G M m g
 
-/-- `finCochainEquiv1_apply` for cochains valued in the carrier of `ofDiscreteModule R G M`. -/
+/-- {name}`finCochainEquiv1_apply` for cochains valued in the carrier of
+{lean}`ofDiscreteModule R G M`. -/
 @[simp]
 theorem finCochainEquiv1_apply_ofDiscreteModule (c : C1 G M) (g : Fin 1 → G) :
     DFunLike.coe (F := C(Fin 1 → G, (ofDiscreteModule R G M).V)) (finCochainEquiv1 G M c) g =
       c.val (g 0) := finCochainEquiv1_apply G M c g
 
-/-- `finCochainEquiv2_apply` for cochains valued in the carrier of `ofDiscreteModule R G M`. -/
+/-- {name}`finCochainEquiv2_apply` for cochains valued in the carrier of
+{lean}`ofDiscreteModule R G M`. -/
 @[simp]
 theorem finCochainEquiv2_apply_ofDiscreteModule (c : C2 G M) (g : Fin 2 → G) :
     DFunLike.coe (F := C(Fin 2 → G, (ofDiscreteModule R G M).V)) (finCochainEquiv2 G M c) g =
@@ -98,7 +115,8 @@ variable {R : Type*} [Ring R] [TopologicalSpace R]
   [AddCommGroup M] [Module R M] [TopologicalSpace M] [DiscreteTopology M]
   [DistribMulAction G M] [SMulCommClass G R M] [ContinuousSMul R M] [ContinuousSMul G M]
 
-/-- In degree zero the inhomogeneous differential is `d0`, `m ↦ (g ↦ g • m - m)`. -/
+/-- In degree zero the inhomogeneous differential is {name}`d0`,
+$`m \mapsto (g \mapsto g \cdot m - m)`. -/
 theorem continuousInhomogeneousCochains_d_zero_finCochainEquiv0 (m : M) :
     ((continuousInhomogeneousCochains (ofDiscreteModule R G M)
       (continuous_ofDiscreteModule_ρ G M)).d 0 1).hom (finCochainEquiv0 G M m) =
@@ -111,8 +129,8 @@ theorem continuousInhomogeneousCochains_d_zero_finCochainEquiv0 (m : M) :
   -- `abel` identifies with those of `M`.
   abel
 
-/-- In degree one the inhomogeneous differential is `d1`,
-`c ↦ ((g, h) ↦ g • c h - c (g * h) + c g)`. -/
+/-- In degree one the inhomogeneous differential is {name}`d1`,
+{lean}`fun (c : G → M) (g, h) => g • c h - c (g * h) + c g`. -/
 theorem continuousInhomogeneousCochains_d_one_finCochainEquiv1 (c : C1 G M) :
     ((continuousInhomogeneousCochains (ofDiscreteModule R G M)
       (continuous_ofDiscreteModule_ρ G M)).d 1 2).hom (finCochainEquiv1 G M c) =
@@ -124,7 +142,7 @@ theorem continuousInhomogeneousCochains_d_one_finCochainEquiv1 (c : C1 G M) :
     finCochainEquiv2_apply_ofDiscreteModule, d1_apply]
   abel
 
-/-- In degree two the inhomogeneous differential is `d2`, read at `(g 0, g 1, g 2)`. -/
+/-- In degree two the inhomogeneous differential is {name}`d2`, read at {lean}`(g 0, g 1, g 2)`. -/
 theorem continuousInhomogeneousCochains_d_two_finCochainEquiv2_apply (c : C2 G M)
     (g : Fin 3 → G) :
     ((continuousInhomogeneousCochains (ofDiscreteModule R G M)
@@ -144,7 +162,7 @@ theorem continuousInhomogeneousCochains_d_two_finCochainEquiv2_apply (c : C2 G M
     ofDiscreteModule_ρ_apply_apply, Fin.val_zero, Fin.val_one, Fin.val_two, zero_add, pow_one]
   abel
 
-/-- A degree-zero cochain is a cocycle exactly when it is `G`-invariant. -/
+/-- A degree-zero cochain is a cocycle exactly when it is {lean}`G`-invariant. -/
 theorem continuousInhomogeneousCochains_d_zero_finCochainEquiv0_eq_zero_iff (m : M) :
     ((continuousInhomogeneousCochains (ofDiscreteModule R G M)
       (continuous_ofDiscreteModule_ρ G M)).d 0 1).hom (finCochainEquiv0 G M m) = 0 ↔
@@ -153,7 +171,7 @@ theorem continuousInhomogeneousCochains_d_zero_finCochainEquiv0_eq_zero_iff (m :
   exact (finCochainEquiv1 G M).map_eq_zero_iff.trans (AddSubgroup.mk_eq_zero _)
 
 /-- A degree-one cochain is a cocycle of the inhomogeneous complex exactly when it is a continuous
-`1`-cocycle. -/
+$`1`-cocycle. -/
 theorem continuousInhomogeneousCochains_d_one_finCochainEquiv1_eq_zero_iff (c : C1 G M) :
     ((continuousInhomogeneousCochains (ofDiscreteModule R G M)
       (continuous_ofDiscreteModule_ρ G M)).d 1 2).hom (finCochainEquiv1 G M c) = 0 ↔
@@ -163,7 +181,7 @@ theorem continuousInhomogeneousCochains_d_one_finCochainEquiv1_eq_zero_iff (c : 
   exact (finCochainEquiv2 G M).map_eq_zero_iff.trans (AddSubgroup.mk_eq_zero _)
 
 /-- A degree-two cochain is a cocycle of the inhomogeneous complex exactly when it is a continuous
-`2`-cocycle. -/
+$`2`-cocycle. -/
 theorem continuousInhomogeneousCochains_d_two_finCochainEquiv2_eq_zero_iff (c : C2 G M) :
     ((continuousInhomogeneousCochains (ofDiscreteModule R G M)
       (continuous_ofDiscreteModule_ρ G M)).d 2 3).hom (finCochainEquiv2 G M c) = 0 ↔
@@ -176,7 +194,7 @@ theorem continuousInhomogeneousCochains_d_two_finCochainEquiv2_eq_zero_iff (c : 
       (h (g 0, g 1, g 2))
 
 /-- A degree-one cochain is a coboundary of the inhomogeneous complex exactly when it lies in
-`B1`. -/
+{name}`B1`. -/
 theorem finCochainEquiv1_mem_range_continuousInhomogeneousCochains_d_zero_iff (c : C1 G M) :
     finCochainEquiv1 G M c ∈ LinearMap.range ((continuousInhomogeneousCochains
       (ofDiscreteModule R G M) (continuous_ofDiscreteModule_ρ G M)).d 0 1).hom ↔
@@ -191,7 +209,7 @@ theorem finCochainEquiv1_mem_range_continuousInhomogeneousCochains_d_zero_iff (c
     exact congrArg (finCochainEquiv1 G M) (Subtype.ext hm)
 
 /-- A degree-two cochain is a coboundary of the inhomogeneous complex exactly when it lies in
-`B2`, the `d1`-image of the continuous `1`-cochains. -/
+{name}`B2`, the {name}`d1`-image of the continuous $`1`-cochains. -/
 theorem finCochainEquiv2_mem_range_continuousInhomogeneousCochains_d_one_iff (c : C2 G M) :
     finCochainEquiv2 G M c ∈ LinearMap.range ((continuousInhomogeneousCochains
       (ofDiscreteModule R G M) (continuous_ofDiscreteModule_ρ G M)).d 1 2).hom ↔
@@ -215,7 +233,8 @@ variable (G M : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M]
   [DistribMulAction G M] [ContinuousSMul G M]
 
-/-- Dehomogenization sends the homogeneous `0`-cochain `g ↦ g • m` to the constant `m`. -/
+/-- Dehomogenization sends the homogeneous $`0`-cochain $`g \mapsto g \cdot m` to the constant
+{lean}`m`. -/
 theorem homogeneousCochainsLinearEquiv_cochainEquiv0 (m : M) :
     homogeneousCochainsLinearEquiv (ofDiscreteModule ℤ G M) (continuous_ofDiscreteModule_ρ G M) 0
       (cochainEquiv0 G M m) = finCochainEquiv0 G M m := by
@@ -225,7 +244,8 @@ theorem homogeneousCochainsLinearEquiv_cochainEquiv0 (m : M) :
     finCochainEquiv0_apply_ofDiscreteModule]
   exact (cochainEquiv0_apply G M m 1).trans (one_smul G m)
 
-/-- Dehomogenization sends the homogeneous form of a continuous `1`-cochain `c` back to `c`. -/
+/-- Dehomogenization sends the homogeneous form of a continuous $`1`-cochain {lean}`c` back to
+{lean}`c`. -/
 theorem homogeneousCochainsLinearEquiv_cochainEquiv1 (c : C1 G M) :
     homogeneousCochainsLinearEquiv (ofDiscreteModule ℤ G M) (continuous_ofDiscreteModule_ρ G M) 1
       (cochainEquiv1 G M c) = finCochainEquiv1 G M c := by
@@ -238,7 +258,8 @@ theorem homogeneousCochainsLinearEquiv_cochainEquiv1 (c : C1 G M) :
   -- The sides differ only in the index type, `Fin (0 + 1)` against `Fin 1`, of `0`.
   with_reducible rfl
 
-/-- Dehomogenization sends the homogeneous form of a continuous `2`-cochain `c` back to `c`. -/
+/-- Dehomogenization sends the homogeneous form of a continuous $`2`-cochain {lean}`c` back to
+{lean}`c`. -/
 theorem homogeneousCochainsLinearEquiv_cochainEquiv2 (c : C2 G M) :
     homogeneousCochainsLinearEquiv (ofDiscreteModule ℤ G M) (continuous_ofDiscreteModule_ρ G M) 2
       (cochainEquiv2 G M c) = finCochainEquiv2 G M c := by
@@ -255,9 +276,9 @@ theorem homogeneousCochainsLinearEquiv_cochainEquiv2 (c : C2 G M) :
   -- The sides differ only in the index types, `Fin (1 + 1)` against `Fin 2`, of `0` and `1`.
   with_reducible rfl
 
-/-- **Degree-one classes.** A cocycle of the inhomogeneous complex with underlying cochain the
-continuous `1`-cocycle `c` has, under the identification of cohomology, the class of `c` in the
-explicit `H¹`. -/
+/-- *Degree-one classes.* A cocycle of the inhomogeneous complex with underlying cochain the
+continuous $`1`-cocycle {lean}`c` has, under the identification of cohomology, the class of
+{lean}`c` in the explicit $`H^1`. -/
 theorem continuousInhomogeneousCochainsHomologyIso_hom_homologyπ_one (c : Z1 G M)
     (z : (continuousInhomogeneousCochains (ofDiscreteModule ℤ G M)
       (continuous_ofDiscreteModule_ρ G M)).cycles 1)
@@ -274,9 +295,9 @@ theorem continuousInhomogeneousCochainsHomologyIso_hom_homologyπ_one (c : Z1 G 
   refine hz.trans ((homogeneousCochainsLinearEquiv_cochainEquiv1 G M _).symm.trans ?_)
   exact congrArg _ (iCycles_cocycleEquiv1 G M c).symm
 
-/-- **Degree-two classes.** A cocycle of the inhomogeneous complex with underlying cochain the
-continuous `2`-cocycle `c` has, under the identification of cohomology, the class of `c` in the
-explicit `H²`. -/
+/-- *Degree-two classes.* A cocycle of the inhomogeneous complex with underlying cochain the
+continuous $`2`-cocycle {lean}`c` has, under the identification of cohomology, the class of
+{lean}`c` in the explicit $`H^2`. -/
 theorem continuousInhomogeneousCochainsHomologyIso_hom_homologyπ_two (c : Z2 G M)
     (z : (continuousInhomogeneousCochains (ofDiscreteModule ℤ G M)
       (continuous_ofDiscreteModule_ρ G M)).cycles 2)

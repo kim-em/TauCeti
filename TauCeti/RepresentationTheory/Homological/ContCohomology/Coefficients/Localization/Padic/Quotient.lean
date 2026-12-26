@@ -7,44 +7,52 @@ module
 
 public import TauCeti.NumberTheory.Padics.ContinuousMapLattice
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Coefficients.DirectedUnion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Cohomology of the discrete quotient `W = V/T`
+# Cohomology of the discrete quotient $`W = V/T`
 
-Let `G` be a compact group, `V` a topological `ℚ_p`-vector space with a continuous `G`-action
-(an object of `TopRep ℤ_[p] G` whose underlying module is a `ℚ_p`-module), and `T ⊆ V` an open
-`G`-stable `ℤ_p`-submodule, for instance a lattice. Then `W = V/T`, with the quotient topology,
-is a discrete `p`-primary torsion `G`-module with continuous action: `T` is open, and it absorbs
-`V` because `pⁿ → 0` in `ℚ_p`. Its `pⁿ`-torsion is `W[pⁿ] = p⁻ⁿT/T`, and
+Let $`G` be a compact group, $`V` a topological $`\mathbb{Q}_p`-vector space with a continuous
+$`G`-action (an object of {name}`TopRep` over $`\mathbb{Z}_p` whose underlying module is a
+$`\mathbb{Q}_p`-module), and $`T \subseteq V` an open $`G`-stable $`\mathbb{Z}_p`-submodule, for
+instance a lattice. Then
+$`W = V/T`, with the quotient topology, is a discrete $`p`-primary torsion $`G`-module with
+continuous action: $`T` is open, and it absorbs $`V` because $`p^n \to 0` in $`\mathbb{Q}_p`. Its
+$`p^n`-torsion is $`W[p^n] = p^{-n}T/T`, and
 
-```text
+```
 Hⁱ(G, W) = colim_n Hⁱ(G, W[pⁿ]),
 ```
 
-the colimit taken along the inclusions `W[pⁿ] ⊆ W[pⁿ⁺¹]`, because continuous cohomology of a
-compact group commutes with directed unions of smooth discrete coefficients.
+the colimit taken along the inclusions $`W[p^n] \subseteq W[p^{n+1}]`, because continuous cohomology
+of a compact group commutes with directed unions of smooth discrete coefficients.
 
-Multiplication by `pⁿ` identifies `W[pⁿ]` with `T/pⁿT`: the map `t ↦ p⁻ⁿ t mod T` is an
-isomorphism of representations `T/pⁿT ≅ W[pⁿ]`, and under these isomorphisms the inclusion
-`W[pⁿ] ⊆ W[pⁿ⁺¹]` becomes the map `T/pⁿT → T/pⁿ⁺¹T` induced by multiplication by `p`. Thus `W` is
-a colimit of the finite-level quotients `T/pⁿT`, along multiplication by `p`.
+Multiplication by $`p^n` identifies $`W[p^n]` with $`T/p^nT`: the map $`t \mapsto p^{-n} t \bmod T`
+is an isomorphism of representations $`T/p^nT \cong W[p^n]`, and under these isomorphisms the
+inclusion $`W[p^n] \subseteq W[p^{n+1}]` becomes the map $`T/p^nT \to T/p^{n+1}T` induced by
+multiplication by $`p`. Thus $`W` is a colimit of the finite-level quotients $`T/p^nT`, along
+multiplication by $`p`.
 
 ## Main results
 
-* `TopRep.exists_pow_smul_eq_zero_quotient`: every element of `V/T` is killed by a power of `p`.
-* `TopRep.isColimitContinuousCohomologyQuotientPowTorsionBy`: `Hⁱ(G, V/T)` is the colimit of the
-  `Hⁱ(G, (V/T)[pⁿ])`.
-* `TopRep.quotientPowSMulTopIso`: the isomorphism of representations `T/pⁿT ≅ (V/T)[pⁿ]`,
-  `t ↦ p⁻ⁿ t` (`TopRep.coe_quotientPowSMulTopIso_hom_apply_mk`), with inverse `v ↦ pⁿ v`
-  (`TopRep.quotientPowSMulTopIso_inv_hom_apply_mk`).
-* `TopRep.subrepresentationDiagram_map_quotientPowSMulTopIso_hom_apply_mk`: under these isomorphisms
-  the inclusion `(V/T)[pⁿ] ⊆ (V/T)[pⁿ⁺¹]` is multiplication by `p`.
+* {forward}`TopRep.exists_pow_smul_eq_zero_quotient`: every element of $`V/T` is killed by a power
+  of $`p`.
+* {forward}`TopRep.isColimitContinuousCohomologyQuotientPowTorsionBy`: $`H^i(G, V/T)` is the colimit
+  of the $`H^i(G, (V/T)[p^n])`.
+* {forward}`TopRep.quotientPowSMulTopIso`: the isomorphism of representations
+  $`T/p^nT \cong (V/T)[p^n]`, $`t \mapsto p^{-n} t`
+  ({forward}`TopRep.coe_quotientPowSMulTopIso_hom_apply_mk`), with inverse $`v \mapsto p^n v`
+  ({forward}`TopRep.quotientPowSMulTopIso_inv_hom_apply_mk`).
+* {forward}`TopRep.subrepresentationDiagram_map_quotientPowSMulTopIso_hom_apply_mk`: under these
+  isomorphisms the inclusion $`(V/T)[p^n] \subseteq (V/T)[p^{n+1}]` is multiplication by $`p`.
 
 ## References
 
-* K. Rubin, *Euler Systems*, Annals of Mathematics Studies 147, Princeton University Press (2000),
+* K. Rubin, _Euler Systems_, Annals of Mathematics Studies 147, Princeton University Press (2000),
   Chapter I, §2, Example 2.1.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.5.1).
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.5.1).
 -/
 
 public section
@@ -61,8 +69,8 @@ open _root_.ContinuousCohomology TauCeti TauCeti.SmoothDiscreteTopRep
 variable {p : ℕ} [Fact p.Prime] {G : Type u} [Group G] (X : TopRep.{u} ℤ_[p] G)
   (T : Submodule ℤ_[p] X.V) (hT : ∀ g x, x ∈ T → X.ρ g x ∈ T)
 
-/-- The representation `T/pⁿT`, with the quotient topology, which is discrete when `T` is open in a
-topological `ℚ_[p]`-module (`TauCeti.isOpen_padicInt_pow_smul_top`). -/
+/-- The representation $`T/p^nT`, with the quotient topology, which is discrete when {lean}`T` is
+open in a topological $`\mathbb{Q}_p`-module ({name}`TauCeti.isOpen_padicInt_pow_smul_top`). -/
 noncomputable abbrev quotientPowSMulTop (n : ℕ) : TopRep ℤ_[p] G :=
   quotient (subrepresentation X T hT) ((p : ℤ_[p]) ^ n • ⊤) fun g _ ht ↦
     (subrepresentation X T hT).ρ.toRepresentation.smul_top_le_comap_smul_top _ g ht
@@ -72,8 +80,9 @@ variable [Module ℚ_[p] X.V] [IsScalarTower ℤ_[p] ℚ_[p] X.V]
 variable (hTo : IsOpen (T : Set X.V))
 
 include hTo in
-/-- **`V/T` is `p`-primary torsion.** For an open `ℤ_[p]`-submodule `T` of a topological
-`ℚ_[p]`-module `V`, every element of `V/T` is killed by a power of `p`. -/
+/-- *$`V/T` is {lean}`p`-primary torsion.* For an open $`\mathbb{Z}_p`-submodule {lean}`T` of a
+topological $`\mathbb{Q}_p`-module {name}`V`, every element of $`V/T` is killed by a power of
+{lean}`p`. -/
 theorem exists_pow_smul_eq_zero_quotient [ContinuousSMul ℚ_[p] X.V] (w : (quotient X T hT).V) :
     ∃ n : ℕ, (p : ℤ_[p]) ^ n • w = 0 := by
   obtain ⟨v, rfl⟩ := Submodule.Quotient.mk_surjective T w
@@ -82,10 +91,10 @@ theorem exists_pow_smul_eq_zero_quotient [ContinuousSMul ℚ_[p] X.V] (w : (quot
 
 variable [TopologicalSpace G] (hρ : ∀ v : X.V, Continuous fun g : G ↦ X.ρ g v)
 
-/-- **Cohomology of the discrete quotient `V/T`.** Let `G` be a compact group acting on a
-topological `ℚ_[p]`-module `V` with continuous orbit maps, and `T` an open `G`-stable
-`ℤ_[p]`-submodule. In every degree `n`, the coefficient maps of the inclusions exhibit
-`Hⁿ(G, V/T)` as the colimit of the `Hⁿ(G, (V/T)[pᵏ])` over `k`. -/
+/-- *Cohomology of the discrete quotient $`V/T`.* Let {lean}`G` be a compact group acting on a
+topological $`\mathbb{Q}_p`-module {name}`V` with continuous orbit maps, and {lean}`T` an open
+{lean}`G`-stable $`\mathbb{Z}_p`-submodule. In every degree {lean}`n`, the coefficient maps of the
+inclusions exhibit $`H^n(G, V/T)` as the colimit of the $`H^n(G, (V/T)[p^k])` over $`k`. -/
 noncomputable def isColimitContinuousCohomologyQuotientPowTorsionBy [ContinuousSMul ℚ_[p] X.V]
     [IsTopologicalGroup G] [CompactSpace G] (n : ℕ) :
     IsColimit ((smoothDiscreteι ℤ_[p] G ⋙
@@ -94,10 +103,11 @@ noncomputable def isColimitContinuousCohomologyQuotientPowTorsionBy [ContinuousS
         (powTorsionBy (quotientSmoothDiscrete X T hT hTo hρ) (p : ℤ_[p])))) :=
   isColimitContinuousCohomologyPowTorsionBy _ _ (exists_pow_smul_eq_zero_quotient X T hT hTo) n
 
-/-! ### The isomorphism `T/pⁿT ≅ (V/T)[pⁿ]` -/
+/-! ### The isomorphism $`T/p^nT \cong (V/T)[p^n]` -/
 
-/-- The linear equivalence `T/pⁿT ≃ (V/T)[pⁿ]`: the inverse of the connecting isomorphism
-`TauCeti.torsionByδEquiv` of `0 → T → V → V/T → 0`, as `pⁿ` acts bijectively on `V`. -/
+/-- The linear equivalence $`T/p^nT \simeq (V/T)[p^n]`: the inverse of the connecting isomorphism
+{name}`TauCeti.torsionByδEquiv` of $`0 \to T \to V \to V/T \to 0`, as $`p^n` acts bijectively on
+{name}`V`. -/
 private noncomputable def quotientPowSMulTopLinearEquiv (n : ℕ) :
     (quotientPowSMulTop X T hT n).V ≃ₗ[ℤ_[p]]
       (powTorsionBy (quotientSmoothDiscrete X T hT hTo hρ) (p : ℤ_[p]) n).toSubmodule :=
@@ -121,8 +131,8 @@ private theorem coe_quotientPowSMulTopLinearEquiv_mk (n : ℕ) (t : T) :
   rw [torsionByδEquiv_apply, torsionByδ_eq _ _ _ ⟨_, hx⟩ rfl (z := t)]
   rw [Submodule.subtype_apply, padicInt_pow_smul_eq_padic_pow_smul, smul_inv_smul₀ hp]
 
-/-- The equivalence `T/pⁿT ≃ (V/T)[pⁿ]` commutes with the actions, by naturality of the connecting
-map. -/
+/-- The equivalence $`T/p^nT \simeq (V/T)[p^n]` commutes with the actions, by naturality of the
+connecting map. -/
 private theorem coe_quotientPowSMulTopLinearEquiv_ρ_apply (n : ℕ) (g : G)
     (x : (quotientPowSMulTop X T hT n).V) :
     (quotientPowSMulTopLinearEquiv X T hT hTo hρ n ((quotientPowSMulTop X T hT n).ρ g x) :
@@ -146,9 +156,10 @@ private theorem coe_quotientPowSMulTopLinearEquiv_ρ_apply (n : ℕ) (g : G)
   obtain ⟨t, rfl⟩ := Submodule.Quotient.mk_surjective _ x
   exact ContRepresentation.quotient_apply_mk ..
 
-/-- **`T/pⁿT ≅ (V/T)[pⁿ]`.** For an open `G`-stable `ℤ_[p]`-submodule `T` of a topological
-`ℚ_[p]`-module `V`, the map `t ↦ p⁻ⁿ t mod T` is an isomorphism of topological representations from
-`T/pⁿT` onto the `pⁿ`-torsion `(V/T)[pⁿ] = p⁻ⁿT/T` of `V/T`, both of which are discrete. -/
+/-- *$`T/p^nT \cong (V/T)[p^n]`.* For an open {lean}`G`-stable $`\mathbb{Z}_p`-submodule {lean}`T`
+of a topological $`\mathbb{Q}_p`-module {name}`V`, the map $`t \mapsto p^{-n} t \bmod T` is an
+isomorphism of topological representations from $`T/p^nT` onto the $`p^n`-torsion
+$`(V/T)[p^n] = p^{-n}T/T` of $`V/T`, both of which are discrete. -/
 noncomputable def quotientPowSMulTopIso [ContinuousConstSMul ℚ_[p] X.V] (n : ℕ) :
     quotientPowSMulTop X T hT n ≅ ((subrepresentationDiagram
       (quotientSmoothDiscrete X T hT hTo hρ)
@@ -169,7 +180,8 @@ noncomputable def quotientPowSMulTopIso [ContinuousConstSMul ℚ_[p] X.V] (n : �
     hom_inv_id := by ext x; exact e.symm_apply_apply x
     inv_hom_id := by ext x; exact e.apply_symm_apply x }
 
-/-- The isomorphism `T/pⁿT ≅ (V/T)[pⁿ]` sends the class of `t` to the class of `p⁻ⁿ t`. -/
+/-- The isomorphism $`T/p^nT \cong (V/T)[p^n]` sends the class of {lean}`t` to the class of
+$`p^{-n} t`. -/
 @[simp]
 theorem coe_quotientPowSMulTopIso_hom_apply_mk [ContinuousConstSMul ℚ_[p] X.V] (n : ℕ) (t : T) :
     ((quotientPowSMulTopIso X T hT hTo hρ n).hom.hom (Submodule.Quotient.mk t)).val =
@@ -177,8 +189,8 @@ theorem coe_quotientPowSMulTopIso_hom_apply_mk [ContinuousConstSMul ℚ_[p] X.V]
   -- the underlying map of `quotientPowSMulTopIso` is `quotientPowSMulTopLinearEquiv` by definition
   coe_quotientPowSMulTopLinearEquiv_mk X T hT hTo hρ n t
 
-/-- The inverse of the isomorphism `T/pⁿT ≅ (V/T)[pⁿ]` sends the class of `v`, killed by `pⁿ` in
-`V/T`, to the class of `pⁿ v ∈ T`. -/
+/-- The inverse of the isomorphism $`T/p^nT \cong (V/T)[p^n]` sends the class of {lean}`v`, killed
+by $`p^n` in $`V/T`, to the class of $`p^n v \in T`. -/
 @[simp]
 theorem quotientPowSMulTopIso_inv_hom_apply_mk [ContinuousConstSMul ℚ_[p] X.V] (n : ℕ) (v : X.V)
     (hv : (Submodule.Quotient.mk v : X.V ⧸ T) ∈
@@ -194,9 +206,9 @@ theorem quotientPowSMulTopIso_inv_hom_apply_mk [ContinuousConstSMul ℚ_[p] X.V]
   dsimp only
   rw [padicInt_pow_smul_eq_padic_pow_smul, inv_smul_smul₀ (pow_ne_zero _ (NeZero.ne _))]
 
-/-- **The transition maps are multiplication by `p`.** Under the isomorphisms
-`T/pⁿT ≅ (V/T)[pⁿ]`, the inclusion `(V/T)[pⁿ] ⊆ (V/T)[pⁿ⁺¹]` is the map `T/pⁿT → T/pⁿ⁺¹T` induced
-by multiplication by `p`. -/
+/-- *The transition maps are multiplication by {lean}`p`.* Under the isomorphisms
+$`T/p^nT \cong (V/T)[p^n]`, the inclusion $`(V/T)[p^n] \subseteq (V/T)[p^{n+1}]` is the map
+$`T/p^nT \to T/p^{n+1}T` induced by multiplication by {lean}`p`. -/
 theorem subrepresentationDiagram_map_quotientPowSMulTopIso_hom_apply_mk
     [ContinuousConstSMul ℚ_[p] X.V] (n : ℕ) (t : T) :
     ((subrepresentationDiagram (quotientSmoothDiscrete X T hT hTo hρ)

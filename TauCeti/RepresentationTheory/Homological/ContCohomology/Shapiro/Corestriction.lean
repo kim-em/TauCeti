@@ -11,30 +11,33 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestrict
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.Trace.DegreeTwo
 public import Mathlib.Topology.Algebra.IsUniformGroup.DiscreteSubgroup
 
+set_option doc.verso true
+
 /-!
 # Explicit Shapiro is compatible with corestriction
 
-For subgroups `V ≤ U ≤ G` of a profinite group, with `U` compact and `V` open of
-finite index in `U`, the relative trace `Coind_V^G A → Coind_U^G A` commutes with
-the forward Shapiro maps and corestriction in degrees zero, one and two. Closedness
-identifies these Shapiro maps with isomorphisms; the equations themselves require
-no closedness assumption. The coefficients `A` carry only a `U`-action, with a
-compatible `V`-action; a `G`-action on `A` is not needed.
+For subgroups $`V \le U \le G` of a profinite group, with $`U` compact and $`V` open of finite index
+in $`U`, the relative trace $`\operatorname{Coind}_V^G A \to \operatorname{Coind}_U^G A` commutes
+with the forward Shapiro maps and corestriction in degrees zero, one and two. Closedness identifies
+these Shapiro maps with isomorphisms; the equations themselves require no closedness assumption. The
+coefficients $`A` carry only a $`U`-action, with a compatible $`V`-action; a $`G`-action on $`A` is
+not needed.
 
-The source of the lower transfer is identified with `V.subgroupOf U`, the copy of `V`
-inside `U`, by `Subgroup.subgroupOfContinuousMulEquivOfLe`. The statements retain this
-transport explicitly, so both paths have precisely the same coefficient carriers.
+The source of the lower transfer is identified with {name}`Subgroup.subgroupOf` applied to $`V` and
+$`U`, the copy of $`V` inside $`U`, by {name}`Subgroup.subgroupOfContinuousMulEquivOfLe`. The
+statements retain this transport explicitly, so both paths have precisely the same coefficient
+carriers.
 
 The proof uses restriction of coinduced functions, the naturality of explicit Shapiro,
 and the local trace/corestriction comparisons. Thus the outer group need not admit an
-extension of the coefficient action from `U`.
+extension of the coefficient action from $`U`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, second edition,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, second edition,
   (1.6.4), with the terminology footnote on p. 61.
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §9.
-* L. Ribes, P. Zalesskii, *Profinite Groups*, second edition, Theorem 6.10.5.
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §9.
+* L. Ribes, P. Zalesskii, _Profinite Groups_, second edition, Theorem 6.10.5.
 -/
 
 public section
@@ -82,8 +85,8 @@ private theorem eval_relativeTrace :
 /-! ### Degree zero -/
 
 omit [TotallyDisconnectedSpace G] in
-/-- Shapiro turns the relative coinduced trace into degree-zero corestriction inside `U`,
-after transporting the source from `V` to its copy inside `U`. -/
+/-- Shapiro turns the relative coinduced trace into degree-zero corestriction inside {lean}`U`,
+after transporting the source from {lean}`V` to its copy inside {lean}`U`. -/
 theorem explicitShapiro0_relativeTrace_corestriction (x : H0 G (DiscreteCoind G V A)) :
     explicitShapiro0 G U A (explicitCoeff0 G (DiscreteCoind G V A) t x) =
       explicitCor0 U A (V.subgroupOf U)
@@ -140,7 +143,7 @@ private theorem shapiroMap1_relativeTrace (x : H1 G (DiscreteCoind G V A)) :
 
 omit [TotallyDisconnectedSpace G] in
 /-- In degree one, outer Shapiro intertwines the relative trace of coinduced modules
-with corestriction from `V` to `U`, for an arbitrary discrete `U`-module. -/
+with corestriction from {lean}`V` to {lean}`U`, for an arbitrary discrete {lean}`U`-module. -/
 theorem explicitShapiroMap1_relativeTrace_corestriction
     (hV : IsOpen ((V.subgroupOf U : Subgroup U) : Set U))
     (x : H1 G (DiscreteCoind G V A)) :
@@ -195,7 +198,7 @@ private theorem shapiroMap2_relativeTrace (x : H2 G (DiscreteCoind G V A)) :
     ((DFunLike.congr_fun hcomm x).trans (DFunLike.congr_fun hright x))
 
 /-- In degree two, outer Shapiro intertwines the relative trace of coinduced modules
-with corestriction from `V` to `U`, for an arbitrary discrete `U`-module. -/
+with corestriction from {lean}`V` to {lean}`U`, for an arbitrary discrete {lean}`U`-module. -/
 theorem explicitShapiroMap2_relativeTrace_corestriction
     (hV : IsOpen ((V.subgroupOf U : Subgroup U) : Set U))
     (x : H2 G (DiscreteCoind G V A)) :

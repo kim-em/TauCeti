@@ -9,61 +9,69 @@ public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Corestric
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.InnerConjugation
 
 import TauCeti.GroupTheory.Coset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction to a normal subgroup of finite index
 
-Let `N` be a normal subgroup of finite index in a group `G` and `A` a representation of `G`.
-The group `G` acts on `Hⁿ(N, A)` by conjugation (`TauCeti.groupCohomology.conjNormalMap`), and
-this action factors through `G ⧸ N`. This file proves that restriction after corestriction is
-the norm of this action, in every degree `n`:
+Let $`N` be a normal subgroup of finite index in a group $`G` and $`A` a representation of $`G`. The
+group $`G` acts on $`H^n(N, A)` by conjugation ({name}`TauCeti.groupCohomology.conjNormalMap`), and
+this action factors through $`G / N`. This file proves that restriction after corestriction is the
+norm of this action, in every degree $`n`:
 
-```text
+```
 res ∘ cor = ∑_{gN ∈ G ⧸ N} (g)_* : Hⁿ(N, A) ⟶ Hⁿ(N, A),
 ```
 
-for any choice of representatives `g` of the cosets
-(`TauCeti.groupCohomology.corestriction_comp_map_subtype_eq_sum`). This is the case of a normal
-subgroup in the double coset formula.
+for any choice of representatives $`g` of the cosets
+({forward}`TauCeti.groupCohomology.corestriction_comp_map_subtype_eq_sum`). This is the case of a
+normal subgroup in the double coset formula.
 
-Together with `cor ∘ res = [G : N]` (`TauCeti.groupCohomology.map_subtype_id_comp_corestriction`)
-and the invariance of restricted classes under conjugation
-(`TauCeti.groupCohomology.map_subtype_comp_conjNormalMap`), it gives the standard description of
-cohomology across a finite quotient of invertible order: when multiplication by `[G : N]` is
-bijective on `A`, restriction is an isomorphism of `Hⁿ(G, A)` onto the `G`-invariants of
-`Hⁿ(N, A)` (`TauCeti.groupCohomology.range_map_subtype_eq_invariants`), which are its
-`G ⧸ N`-invariants (`TauCeti.groupCohomology.restrictionInvariantsEquiv`). For instance, the
-cohomology of an arithmetic group `Γ` with coefficients in which `2` is invertible is the
-invariants of the cohomology of a normal subgroup `Γ¹` with `Γ ⧸ Γ¹` a finite elementary abelian
-`2`-group.
+Together with $`\operatorname{cor} \circ \operatorname{res} = [G : N]`
+({name}`TauCeti.groupCohomology.map_subtype_id_comp_corestriction`) and the invariance of restricted
+classes under conjugation ({name}`TauCeti.groupCohomology.map_subtype_comp_conjNormalMap`), it gives
+the standard description of cohomology across a finite quotient of invertible order: when
+multiplication by $`[G : N]` is bijective on $`A`, restriction is an isomorphism of $`H^n(G, A)`
+onto the $`G`-invariants of $`H^n(N, A)`
+({forward}`TauCeti.groupCohomology.range_map_subtype_eq_invariants`), which are its
+$`G / N`-invariants ({forward}`TauCeti.groupCohomology.restrictionInvariantsEquiv`). For instance,
+the cohomology of an arithmetic group $`\Gamma` with coefficients in which $`2` is invertible is the
+invariants of the cohomology of a normal subgroup $`\Gamma^1` with $`\Gamma / \Gamma^1` a finite
+elementary abelian $`2`-group.
 
 ## The argument
 
-Corestriction is the map induced by the trace `Coind_N^G Res_N A ⟶ A` under Shapiro's
-isomorphism, and restriction is the map induced by the unit `A ⟶ Coind_N^G Res_N A`. Their
-composite on `Coind_N^G Res_N A` is the sum of the maps `F ↦ (x ↦ t⁻¹ • F (t * x))` over
-representatives `t` of the cosets (`coindConj`), and Shapiro's isomorphism carries each of them
-to the conjugation `(t⁻¹)_*`, because inner automorphisms of `G` act trivially on the cohomology
-of `G` (`TauCeti.groupCohomology.map_eq_id_of_inner`).
+Corestriction is the map induced by the trace
+$`\operatorname{Coind}_N^G \operatorname{Res}_N A \longrightarrow A` under Shapiro's isomorphism,
+and restriction is the map induced by the unit
+$`A \longrightarrow \operatorname{Coind}_N^G \operatorname{Res}_N A`. Their composite on
+$`\operatorname{Coind}_N^G \operatorname{Res}_N A` is the sum of the maps
+$`F \mapsto (x \mapsto t^{-1} \cdot F(t x))` over representatives $`t` of the cosets
+({forward}`TauCeti.groupCohomology.coindConj`), and Shapiro's isomorphism carries each of them to
+the conjugation $`(t^{-1})_*`, because inner automorphisms of $`G` act trivially on the cohomology
+of $`G` ({name}`TauCeti.groupCohomology.map_eq_id_of_inner`).
 
 ## Main results
 
-* `TauCeti.groupCohomology.corestriction_comp_map_subtype_eq_sum`: `res ∘ cor` is the sum of the
-  conjugations over a transversal of `G ⧸ N`.
-* `TauCeti.groupCohomology.range_map_subtype_eq_invariants`: when `[G : N]` acts bijectively on
-  `A`, the image of restriction is the subspace of `G`-invariants of `Hⁿ(N, A)`.
-* `TauCeti.groupCohomology.restrictionInvariantsEquiv`: in that case restriction is a linear
-  equivalence of `Hⁿ(G, A)` with the `G ⧸ N`-invariants of `Hⁿ(N, A)`.
+* {forward}`TauCeti.groupCohomology.corestriction_comp_map_subtype_eq_sum`:
+  $`\operatorname{res} \circ \operatorname{cor}` is the sum of the conjugations over a transversal
+  of $`G / N`.
+* {forward}`TauCeti.groupCohomology.range_map_subtype_eq_invariants`: when $`[G : N]` acts
+  bijectively on $`A`, the image of restriction is the subspace of $`G`-invariants of $`H^n(N, A)`.
+* {forward}`TauCeti.groupCohomology.restrictionInvariantsEquiv`: in that case restriction is a
+  linear equivalence of $`H^n(G, A)` with the $`G / N`-invariants of $`H^n(N, A)`.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Graduate Texts in Mathematics 87, Springer (1982),
+* K. S. Brown, _Cohomology of Groups_, Graduate Texts in Mathematics 87, Springer (1982),
   Chapter III, Proposition 9.5(ii) and Proposition 10.4.
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Grundlehren
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Grundlehren
   der mathematischen Wissenschaften 323, Springer (2008), (1.5.6).
 * The profinite analogue of the double coset formula is
-  `TauCeti.ContinuousCohomology.corestriction_comp_res_eq_sum_conjNormalMap`, whose proof through
-  a conjugation of the coinduced module this file follows.
+  {name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.Normal")}`TauCeti.ContinuousCohomology.corestriction_comp_res_eq_sum_conjNormalMap`,
+  whose proof through a conjugation of the coinduced module this file follows.
 -/
 
 public section
@@ -78,9 +86,10 @@ universe u
 
 variable {k G : Type u} [CommRing k] [Group G] (N : Subgroup G) [N.Normal] (A : Rep.{u} k G)
 
-/-- The conjugation `F ↦ (x ↦ t⁻¹ • F (t * x))` of `Coind_N^G Res_N A`, for a normal subgroup
-`N`. Shapiro's isomorphism carries the map it induces on cohomology to `(t⁻¹)_*`
-(`map_coindConj_comp_coindIso_hom`). -/
+/-- The conjugation $`F \mapsto (x \mapsto t^{-1} \cdot F(t x))` of
+$`\operatorname{Coind}_N^G \operatorname{Res}_N A`, for a normal subgroup {lean}`N`. Shapiro's
+isomorphism carries the map it induces on cohomology to $`(t^{-1})_*`
+({forward}`TauCeti.groupCohomology.map_coindConj_comp_coindIso_hom`). -/
 private def coindConj (t : G) :
     coind N.subtype (res N.subtype A) ⟶ coind N.subtype (res N.subtype A) :=
   Rep.ofHom
@@ -107,7 +116,7 @@ private theorem coindConj_hom_apply (t : G) (F : coind N.subtype (res N.subtype 
     ((coindConj N A t).hom F).val x = A.ρ t⁻¹ (F.val (t * x)) :=
   (rfl)
 
-/-- **Shapiro's isomorphism carries `coindConj t` to the conjugation by `t⁻¹`.** -/
+/-- *Shapiro's isomorphism carries {lean}`coindConj N A t` to the conjugation by $`t^{-1}`.* -/
 private theorem map_coindConj_comp_coindIso_hom (t : G) (n : ℕ) :
     map (MonoidHom.id G) (coindConj N A t) n ≫ (coindIso (res N.subtype A) n).hom =
       (coindIso (res N.subtype A) n).hom ≫ conjNormalMap N A t⁻¹ n := by
@@ -136,8 +145,9 @@ section FiniteIndex
 variable [N.FiniteIndex]
 
 open Classical in
-/-- On `Coind_N^G Res_N A`, the trace followed by the unit is the sum of the conjugations
-`coindConj q.out` over the right cosets `q = N g`. -/
+/-- On $`\operatorname{Coind}_N^G \operatorname{Res}_N A`, the trace followed by the unit is the sum
+of the conjugations {lean}`fun q : Quotient (QuotientGroup.rightRel N) ↦ coindConj N A q.out` over
+the right cosets $`q = N g`. -/
 private theorem counit_comp_unit_eq_sum :
     (coindResAdjunction.{u, u, u} k N).counit.app A ≫
         (resCoindAdjunction k N.subtype).unit.app A =
@@ -180,7 +190,7 @@ private theorem counit_comp_unit_eq_sum :
 
 open Classical in
 /-- Restriction after corestriction is the sum of the conjugations by the inverses of the
-representatives of the right cosets of `N`. -/
+representatives of the right cosets of {lean}`N`. -/
 private theorem corestriction_comp_map_subtype_eq_sum_rightRel (n : ℕ) :
     corestriction N A n ≫ map N.subtype (𝟙 (res N.subtype A)) n =
       ∑ q : Quotient (QuotientGroup.rightRel N), conjNormalMap N A (q.out)⁻¹ n := by
@@ -193,10 +203,10 @@ private theorem corestriction_comp_map_subtype_eq_sum_rightRel (n : ℕ) :
   refine Finset.sum_congr rfl fun q _ ↦ ?_
   rw [map_coindConj_comp_coindIso_hom, Iso.inv_hom_id_assoc]
 
-/-- **Restriction after corestriction from a normal subgroup is the norm of conjugation.** For a
-normal subgroup `N` of finite index and any transversal `t` of `G ⧸ N`, the composite
-`Hⁿ(N, A) ⟶ Hⁿ(G, A) ⟶ Hⁿ(N, A)` of corestriction and restriction is the sum of the
-conjugations by the `t q`, in every degree `n`. -/
+/-- *Restriction after corestriction from a normal subgroup is the norm of conjugation.* For a
+normal subgroup {lean}`N` of finite index and any transversal {lean}`t` of $`G / N`, the composite
+$`H^n(N, A) \longrightarrow H^n(G, A) \longrightarrow H^n(N, A)` of corestriction and restriction is
+the sum of the conjugations by the $`t(q)`, in every degree {lean}`n`. -/
 theorem corestriction_comp_map_subtype_eq_sum [Fintype (G ⧸ N)] (t : G ⧸ N → G)
     (ht : ∀ q, (t q : G ⧸ N) = q) (n : ℕ) :
     corestriction N A n ≫ map N.subtype (𝟙 (res N.subtype A)) n =
@@ -215,10 +225,10 @@ theorem corestriction_comp_map_subtype_eq_sum [Fintype (G ⧸ N)] (t : G ⧸ N �
 
 end FiniteIndex
 
-/-- **Restriction onto the invariants.** For a normal subgroup `N` such that multiplication by
-the index `[G : N]` is bijective on `A`, the image of restriction
-`Hⁿ(G, A) ⟶ Hⁿ(N, A)` is the subspace of classes invariant under the conjugation action of `G`
-(equivalently, of `G ⧸ N`), in every degree `n`. -/
+/-- *Restriction onto the invariants.* For a normal subgroup {lean}`N` such that multiplication by
+the index $`[G : N]` is bijective on {lean}`A`, the image of restriction
+$`H^n(G, A) \longrightarrow H^n(N, A)` is the subspace of classes invariant under the conjugation
+action of {lean}`G` (equivalently, of $`G / N`), in every degree {lean}`n`. -/
 theorem range_map_subtype_eq_invariants (hA : Function.Bijective fun a : A ↦ N.index • a)
     (n : ℕ) :
     LinearMap.range (map N.subtype (𝟙 (res N.subtype A)) n).hom =
@@ -253,10 +263,11 @@ theorem range_map_subtype_eq_invariants (hA : Function.Bijective fun a : A ↦ N
     refine ⟨w, (nsmul_bijective (A := res N.subtype A) hA n).1 ?_⟩
     simp only [← map_nsmul, hw, hres]
 
-/-- **Restriction to a normal subgroup of invertible index.** For a normal subgroup `N` such that
-multiplication by the index `[G : N]` is bijective on `A`, restriction is a linear
-equivalence of `Hⁿ(G, A)` with the `G ⧸ N`-invariants of `Hⁿ(N, A)` under conjugation, in every
-degree `n`. These are also the `G`-invariants (`invariants_quotientConjNormalRepresentation`). -/
+/-- *Restriction to a normal subgroup of invertible index.* For a normal subgroup {lean}`N` such
+that multiplication by the index $`[G : N]` is bijective on {lean}`A`, restriction is a linear
+equivalence of $`H^n(G, A)` with the $`G / N`-invariants of $`H^n(N, A)` under conjugation, in every
+degree {lean}`n`. These are also the {lean}`G`-invariants
+({name}`invariants_quotientConjNormalRepresentation`). -/
 noncomputable def restrictionInvariantsEquiv (hA : Function.Bijective fun a : A ↦ N.index • a)
     (n : ℕ) :
     groupCohomology A n ≃ₗ[k] (quotientConjNormalRepresentation N A n).invariants :=
@@ -264,7 +275,7 @@ noncomputable def restrictionInvariantsEquiv (hA : Function.Bijective fun a : A 
     (LinearEquiv.ofEq _ _ ((range_map_subtype_eq_invariants N A hA n).trans
       (invariants_quotientConjNormalRepresentation N A n).symm))
 
-/-- The equivalence `restrictionInvariantsEquiv` is restriction. -/
+/-- The equivalence {name}`restrictionInvariantsEquiv` is restriction. -/
 @[simp]
 theorem coe_restrictionInvariantsEquiv_apply
     (hA : Function.Bijective fun a : A ↦ N.index • a) (n : ℕ) {x : groupCohomology A n} :

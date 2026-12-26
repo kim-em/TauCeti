@@ -10,81 +10,90 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Functorial
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
 public import TauCeti.Topology.Algebra.Group.ContinuousAut.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inner automorphisms act trivially on continuous cohomology
 
-Let `G` be a locally compact topological group, `X` a topological representation of `G`
-(without smoothness or discreteness assumptions), and let `g : G`. The compatible pair consisting
-of the inner automorphism `x ↦ g⁻¹ * x * g` of `G` and the
-action `X.ρ g` of `g` on the coefficients induces an endomorphism of `Hⁿ(G, X)`, the conjugation
-map `g_*` of Neukirch–Schmidt–Wingberg (Chapter I, §5). This file proves that it is the identity
-in every degree (`TauCeti.ContinuousCohomology.map_eq_id_of_inner`), for Mathlib's canonical
-`continuousCohomology`.
+Let $`G` be a locally compact topological group, $`X` a topological representation of $`G` (without
+smoothness or discreteness assumptions), and let $`g : G`. The compatible pair consisting of the
+inner automorphism $`x \mapsto g^{-1} \cdot x \cdot g` of $`G` and the action $`\rho_X(g)` of $`g`
+on the coefficients induces an endomorphism of $`H^n(G, X)`, the conjugation map $`g_*` of
+Neukirch–Schmidt–Wingberg (Chapter I, §5). This file proves that it is the identity in every degree
+({forward}`TauCeti.ContinuousCohomology.map_eq_id_of_inner`), for Mathlib's canonical
+{name}`continuousCohomology`.
 
 ## The argument
 
-Mathlib computes `Hⁿ(G, X)` from the coinduced resolution `Xₙ = C(G, C(G, …, C(G, X)))`, whose
-differential is the recursion `(d F) x = F - d (F x)`; the homogeneous `n`-cochains are the
-`G`-invariant elements of `Xₙ₊₁`. On such an invariant element the cochain map of the compatible
-pair is **right translation of every argument** by `g`,
+Mathlib computes $`H^n(G, X)` from the coinduced resolution $`X_n = C(G, C(G, \ldots, C(G, X)))`,
+whose differential is the recursion $`(d(F))(x) = F - d(F(x))`; the homogeneous $`n`-cochains are
+the $`G`-invariant elements of $`X_{n+1}`. On such an invariant element the cochain map of the
+compatible pair is *right translation of every argument* by $`g`,
 
-```text
+```
 F (x₀, …, xₙ) ↦ F (x₀ * g, …, xₙ * g),
 ```
 
-because invariance turns `g • F (g⁻¹ * x₀ * g, …)` into `F (x₀ * g, …)`
-(`TauCeti.ContinuousCohomology.resolutionMap_hom_apply_eq_resolutionTranslate`). Right translation
-by `a` makes sense on the whole resolution, as the `G`-equivariant chain map
-`TauCeti.ContinuousCohomology.resolutionTranslate`, `(T F) x = T (F (x * a))`, and it is
-chain-homotopic to the identity through the **prism operator**
-`TauCeti.ContinuousCohomology.translateHomotopy`,
+because invariance turns $`g \cdot F(g^{-1} \cdot x_0 \cdot g, \ldots)` into
+$`F(x_0 \cdot g, \ldots)`
+({forward}`TauCeti.ContinuousCohomology.resolutionMap_hom_apply_eq_resolutionTranslate`). Right
+translation by $`a` makes sense on the whole resolution, as the $`G`-equivariant chain map
+{forward}`TauCeti.ContinuousCohomology.resolutionTranslate`, $`(T(F))(x) = T(F(x \cdot a))`, and it
+is chain-homotopic to the identity through the *prism operator*
+{forward}`TauCeti.ContinuousCohomology.translateHomotopy`,
 
-```text
+```
 (h F) (x₀, …, xₙ₋₁) = ∑ᵢ (-1)ⁱ F (x₀, …, xᵢ, xᵢ * a, …, xₙ₋₁ * a),
 ```
 
-which on the curried resolution is the recursion `(h F) x = T (F x (x * a)) - h (F x)`. The
-homotopy identity `d (h F) + h (d F) = T F - F`
-(`TauCeti.ContinuousCohomology.d_translateHomotopy_add_translateHomotopy_d`) holds for every
-element of the resolution, invariant or not, and `h` is `G`-equivariant, so for a homogeneous
-cocycle `z` the difference `T z - z` is the coboundary of the homogeneous cochain `h z`.
+which on the curried resolution is the recursion $`(h(F))(x) = T(F(x, x \cdot a)) - h(F(x))`. The
+homotopy identity $`d(h(F)) + h(d(F)) = T(F) - F`
+({forward}`TauCeti.ContinuousCohomology.d_translateHomotopy_add_translateHomotopy_d`) holds for
+every element of the resolution, invariant or not, and $`h` is $`G`-equivariant, so for a
+homogeneous cocycle $`z` the difference $`T(z) - z` is the coboundary of the homogeneous cochain
+$`h(z)`.
 
-The prism operator evaluates a curried cochain along the graph `x ↦ (x, x * a)`, and it is
-continuous in `F` because uncurrying `C(G, C(G, Y)) → C(G × G, Y)` is continuous; that is where
-local compactness of `G` is used, and it is the only hypothesis beyond Mathlib's standing ones.
-Every profinite group is compact, hence locally compact.
+The prism operator evaluates a curried cochain along the graph $`x \mapsto (x, x \cdot a)`, and it
+is continuous in $`F` because uncurrying $`C(G, C(G, Y)) \to C(G \times G, Y)` is continuous; that
+is where local compactness of $`G` is used, and it is the only hypothesis beyond Mathlib's standing
+ones. Every profinite group is compact, hence locally compact.
 
 ## Main definitions
 
-* `TauCeti.ContinuousCohomology.resolutionTranslate`: right translation of every argument by
-  `a`, as an endomorphism of each term of the coinduced resolution.
-* `TauCeti.ContinuousCohomology.translateHomotopy`: the prism operator, a chain homotopy from the
-  identity to `resolutionTranslate`.
-* `TauCeti.ContinuousCohomology.resConjHom`, `TauCeti.ContinuousCohomology.resConjIso`: for
-  homomorphisms `φ ψ : H → G` with `ψ x = a⁻¹ * φ x * a`, the action of `a` as an isomorphism
-  from the restriction of `X` along `ψ` to its restriction along `φ`.
+* {forward}`TauCeti.ContinuousCohomology.resolutionTranslate`: right translation of every argument
+  by $`a`, as an endomorphism of each term of the coinduced resolution.
+* {forward}`TauCeti.ContinuousCohomology.translateHomotopy`: the prism operator, a chain homotopy
+  from the identity to
+  {forward (full := TauCeti.ContinuousCohomology.resolutionTranslate)}`resolutionTranslate`.
+* {forward}`TauCeti.ContinuousCohomology.resConjHom`,
+  {forward}`TauCeti.ContinuousCohomology.resConjIso`: for homomorphisms $`\varphi \psi : H \to G`
+  with $`\psi(x) = a^{-1} \cdot \varphi(x) \cdot a`, the action of $`a` as an isomorphism from the
+  restriction of $`X` along $`\psi` to its restriction along $`\varphi`.
 
 ## Main results
 
-* `TauCeti.ContinuousCohomology.resolutionTranslate_d_apply`: right translation is a chain map.
-* `TauCeti.ContinuousCohomology.d_translateHomotopy_add_translateHomotopy_d`: the homotopy
-  identity `d (h F) + h (d F) = T F - F`.
-* `TauCeti.ContinuousCohomology.translateHomotopy_ρ`: the prism operator is `G`-equivariant.
-* `TauCeti.ContinuousCohomology.map_eq_id_of_inner`: **inner automorphisms act trivially on
-  continuous cohomology in every degree.**
-* `TauCeti.ContinuousCohomology.exists_map_eq_id_conj_smul`: the inner compatible pair on a
-  discrete `G`-module, packaged as an existential for use inside composites of pair maps.
-* `TauCeti.ContinuousCohomology.map_comp_coeffMap_resConjHom`: restrictions along conjugate
-  homomorphisms `ψ = a⁻¹ φ a` agree after the action of `a` on coefficients
-  (`TauCeti.ContinuousCohomology.resConjHom`), and so have the same kernel
-  (`TauCeti.ContinuousCohomology.map_hom_apply_eq_zero_iff_of_conj`).
+* {forward}`TauCeti.ContinuousCohomology.resolutionTranslate_d_apply`: right translation is a chain
+  map.
+* {forward}`TauCeti.ContinuousCohomology.d_translateHomotopy_add_translateHomotopy_d`: the homotopy
+  identity $`d(h(F)) + h(d(F)) = T(F) - F`.
+* {forward}`TauCeti.ContinuousCohomology.translateHomotopy_ρ`: the prism operator is
+  $`G`-equivariant.
+* {forward}`TauCeti.ContinuousCohomology.map_eq_id_of_inner`: *inner automorphisms act trivially on
+  continuous cohomology in every degree.*
+* {forward}`TauCeti.ContinuousCohomology.exists_map_eq_id_conj_smul`: the inner compatible pair on a
+  discrete $`G`-module, packaged as an existential for use inside composites of pair maps.
+* {forward}`TauCeti.ContinuousCohomology.map_comp_coeffMap_resConjHom`: restrictions along conjugate
+  homomorphisms $`\psi = a^{-1} \varphi a` agree after the action of $`a` on coefficients
+  ({forward}`TauCeti.ContinuousCohomology.resConjHom`), and so have the same kernel
+  ({forward}`TauCeti.ContinuousCohomology.map_hom_apply_eq_zero_iff_of_conj`).
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Chapter I, §5,
-  for the conjugation maps `g_*`.
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Chapter III, §8, for the triviality of inner
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Chapter I, §5,
+  for the conjugation maps $`g_*`.
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Chapter III, §8, for the triviality of inner
   conjugation on the cohomology of a discrete group.
 -/
 
@@ -101,10 +110,11 @@ variable {k : Type*} [Ring k] [TopologicalSpace k] {G : Type*} [Group G] [Topolo
 
 /-! ### Right translation on the coinduced resolution -/
 
-/-- **Right translation on the coinduced resolution**: the endomorphism of the `n`-th term
-`C(G, C(G, …, C(G, X)))` translating every argument on the right by `a`,
-`F (x₁, …, xₙ) ↦ F (x₁ * a, …, xₙ * a)`, defined by the recursion `(T F) x = T (F (x * a))`.
-Left and right translations commute, so it is `G`-equivariant. -/
+/-- *Right translation on the coinduced resolution*: the endomorphism of the {lean}`n`-th term
+$`C(G, C(G, \ldots, C(G, X)))` translating every argument on the right by {lean}`a`,
+$`F(x_1, \ldots, x_n) \mapsto F(x_1 \cdot a, \ldots, x_n \cdot a)`, defined by the recursion
+$`(T(F))(x) = T(F(x \cdot a))`. Left and right translations commute, so it is {lean}`G`-equivariant.
+-/
 noncomputable def resolutionTranslate : (n : ℕ) → resolutionX X n ⟶ resolutionX X n
   | 0 => 𝟙 X
   | n + 1 => ofHom
@@ -122,7 +132,7 @@ theorem resolutionTranslate_zero : resolutionTranslate X a 0 = 𝟙 X :=
   (rfl)
 
 /-- Right translation on a successor term of the resolution, at a point:
-`(T F) x = T (F (x * a))`. -/
+$`(T(F))(x) = T(F(x \cdot a))`. -/
 @[simp]
 theorem resolutionTranslate_succ_apply (n : ℕ) (F : (resolutionX X (n + 1)).V) (x : G) :
     ((resolutionTranslate X a (n + 1)).hom F) x = (resolutionTranslate X a n).hom (F (x * a)) :=
@@ -150,7 +160,7 @@ theorem resolutionTranslate_mul (b : G) (n : ℕ) :
       resolutionTranslate_succ_apply, resolutionTranslate_succ_apply, mul_assoc, ih,
       ConcreteCategory.comp_apply]
 
-/-- **Right translation is a chain map**: it commutes with the differential of the coinduced
+/-- *Right translation is a chain map*: it commutes with the differential of the coinduced
 resolution. -/
 theorem resolutionTranslate_d_apply (n : ℕ) (v : (resolutionX X n).V) :
     (resolutionTranslate X a (n + 1)).hom ((d X n).hom v) =
@@ -168,13 +178,13 @@ section Homotopy
 
 variable [LocallyCompactSpace G]
 
-/-- **The prism operator** of right translation by `a`, from the `(n + 1)`-st to the `n`-th term
-of the coinduced resolution. In uncurried form it is
-`(h F) (x₀, …, xₙ₋₁) = ∑ᵢ (-1)ⁱ F (x₀, …, xᵢ, xᵢ * a, …, xₙ₋₁ * a)`; on the curried resolution it
-is the recursion `(h F) x = T (F x (x * a)) - h (F x)` with `T = resolutionTranslate X a`, starting
-from `h = 0`. It is a chain homotopy from the identity to `T`
-(`d_translateHomotopy_add_translateHomotopy_d`). Evaluating along the graph `x ↦ (x, x * a)` is
-continuous in `F` because `G` is locally compact. -/
+/-- *The prism operator* of right translation by {lean}`a`, from the $`(n + 1)`-st to the
+{lean}`n`-th term of the coinduced resolution. In uncurried form it is
+$`(h(F))(x_0, \ldots, x_{n-1}) = \sum_i (-1)^i F(x_0, \ldots, x_i, x_i \cdot a, \ldots, x_{n-1} \cdot a)`;
+on the curried resolution it is the recursion $`(h(F))(x) = T(F(x, x \cdot a)) - h(F(x))` with
+$`T = \operatorname{resolutionTranslate}(X, a)`, starting from $`h = 0`. It is a chain homotopy from
+the identity to $`T` ({forward}`d_translateHomotopy_add_translateHomotopy_d`). Evaluating along the
+graph $`x \mapsto (x, x \cdot a)` is continuous in $`F` because {lean}`G` is locally compact. -/
 noncomputable def translateHomotopy :
     (n : ℕ) → (resolutionX X (n + 1)).V →L[k] (resolutionX X n).V
   | 0 => 0
@@ -204,7 +214,8 @@ noncomputable def translateHomotopy :
 theorem translateHomotopy_zero : translateHomotopy X a 0 = 0 :=
   (rfl)
 
-/-- The prism operator on a successor term, at a point: `(h F) x = T (F x (x * a)) - h (F x)`. -/
+/-- The prism operator on a successor term, at a point: $`(h(F))(x) = T(F(x, x \cdot a)) - h(F(x))`.
+-/
 @[simp]
 theorem translateHomotopy_succ_apply (n : ℕ) (F : (resolutionX X (n + 1 + 1)).V) (x : G) :
     (translateHomotopy X a (n + 1) F) x =
@@ -229,7 +240,7 @@ private theorem translateHomotopy_identity_succ_apply (n : ℕ)
     hcancel]
   abel
 
-/-- **The homotopy identity** `d (h F) + h (d F) = T F - F`: the prism operator is a chain homotopy
+/-- *The homotopy identity* $`d(h(F)) + h(d(F)) = T(F) - F`: the prism operator is a chain homotopy
 from the identity to right translation. It holds for every element of the resolution, invariant or
 not. -/
 theorem d_translateHomotopy_add_translateHomotopy_d (n : ℕ) (F : (resolutionX X (n + 1)).V) :
@@ -246,7 +257,7 @@ theorem d_translateHomotopy_add_translateHomotopy_d (n : ℕ) (F : (resolutionX 
   | succ n ih =>
     exact ContinuousMap.ext fun x => translateHomotopy_identity_succ_apply X a n F x ih
 
-/-- **The prism operator is `G`-equivariant**, because left and right translations commute. -/
+/-- *The prism operator is {lean}`G`-equivariant*, because left and right translations commute. -/
 theorem translateHomotopy_ρ (n : ℕ) (g : G) (F : (resolutionX X (n + 1)).V) :
     translateHomotopy X a n ((resolutionX X (n + 1)).ρ g F) =
       (resolutionX X n).ρ g (translateHomotopy X a n F) := by
@@ -258,7 +269,7 @@ theorem translateHomotopy_ρ (n : ℕ) (g : G) (F : (resolutionX X (n + 1)).V) :
       resolutionX_succ_ρ_apply_apply, resolutionX_succ_ρ_apply_apply,
       translateHomotopy_succ_apply, map_sub, ih, mul_assoc, hom_comm_apply]
 
-/-- The prism operator preserves `G`-invariant elements, that is, homogeneous cochains. -/
+/-- The prism operator preserves {lean}`G`-invariant elements, that is, homogeneous cochains. -/
 theorem translateHomotopy_mem_invariants {n : ℕ} {F : (resolutionX X (n + 1)).V}
     (hF : F ∈ (resolutionX X (n + 1)).ρ.invariants) :
     translateHomotopy X a n F ∈ (resolutionX X n).ρ.invariants :=
@@ -283,9 +294,9 @@ variable {X} (g : G) (φ : G →ₜ* G) (hφ : ∀ x, φ x = g⁻¹ * x * g)
 
 include hφ hf
 
-/-- On the coinduced resolution, the map of the inner compatible pair `(x ↦ g⁻¹ * x * g, X.ρ g)`
-is right translation by `g` after the action of `g`. In particular it is right translation by `g`
-on `G`-invariant elements. -/
+/-- On the coinduced resolution, the map of the inner compatible pair
+{lean}`(fun x => g⁻¹ * x * g, X.ρ g)` is right translation by {lean}`g` after the action of
+{lean}`g`. In particular it is right translation by {lean}`g` on {lean}`G`-invariant elements. -/
 theorem resolutionMap_hom_apply_eq_resolutionTranslate (n : ℕ) (F : (resolutionX X n).V) :
     (resolutionResMap φ f n).hom F =
       (resolutionTranslate X g n).hom ((resolutionX X n).ρ g F) := by
@@ -298,12 +309,12 @@ theorem resolutionMap_hom_apply_eq_resolutionTranslate (n : ℕ) (F : (resolutio
 
 variable [LocallyCompactSpace G]
 
-/-- **Inner automorphisms act trivially on continuous cohomology.** For `g : G`, the compatible
-pair consisting of the inner automorphism `x ↦ g⁻¹ * x * g` of `G` and the action of `g` on the
-coefficients, which is NSW's conjugation `g_*`, induces the identity of `Hⁿ(G, X)` in every degree.
-The homomorphism and the coefficient map are taken as hypotheses on their values, so that the
-statement applies to any presentation of the pair. No smoothness or discreteness of the
-coefficient representation is needed. -/
+/-- *Inner automorphisms act trivially on continuous cohomology.* For $`g : G`, the compatible pair
+consisting of the inner automorphism $`x \mapsto g^{-1} \cdot x \cdot g` of {lean}`G` and the action
+of {lean}`g` on the coefficients, which is NSW's conjugation $`g_*`, induces the identity of
+$`H^n(G, X)` in every degree. The homomorphism and the coefficient map are taken as hypotheses on
+their values, so that the statement applies to any presentation of the pair. No smoothness or
+discreteness of the coefficient representation is needed. -/
 theorem map_eq_id_of_inner (n : ℕ) :
     resMap φ f n = 𝟙 (continuousCohomology n X) := by
   classical
@@ -368,10 +379,11 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [LocallyCompactSpace G] (N : Type u) [AddCommGroup N] [TopologicalSpace N] [DiscreteTopology N]
   [DistribMulAction G N]
 
-/-- **The inner compatible pair on a discrete `G`-module**: the pair `(x ↦ g⁻¹ x g, m ↦ g • m)`
-consisting of conjugation on `G` and the action of `g` on `N` induces the identity on `Hⁿ(G, N)`.
-This packages `TauCeti.ContinuousCohomology.map_eq_id_of_inner` for this pair, for use when the
-pair must be inserted into a composite of compatible-pair maps. -/
+/-- *The inner compatible pair on a discrete {lean}`G`-module*: the pair
+$`(x \mapsto g^{-1} x g, m \mapsto g \cdot m)` consisting of conjugation on {lean}`G` and the action
+of {lean}`g` on {lean}`N` induces the identity on $`H^n(G, N)`. This packages
+{name}`TauCeti.ContinuousCohomology.map_eq_id_of_inner` for this pair, for use when the pair must be
+inserted into a composite of compatible-pair maps. -/
 theorem exists_map_eq_id_conj_smul (g : G) (n : ℕ) :
     ∃ (c : G →ₜ* G) (B : TopRep.res (c : G →* G) (ofDiscreteModule ℤ G N) ⟶
         ofDiscreteModule ℤ G N),
@@ -407,9 +419,9 @@ universe u v
 variable {k : Type u} [Ring k] [TopologicalSpace k] {G H : Type v} [Group G] [Group H]
   (X : TopRep k G) {φ ψ : H →* G} (a : G)
 
-/-- **The action of `a` between restrictions along conjugate homomorphisms.** If
-`ψ x = a⁻¹ * φ x * a` for every `x`, then `m ↦ a • m` intertwines the restriction of `X` along `ψ`
-with its restriction along `φ`. -/
+/-- *The action of {lean}`a` between restrictions along conjugate homomorphisms.* If
+$`\psi(x) = a^{-1} \cdot \varphi(x) \cdot a` for every $`x`, then $`m \mapsto a \cdot m` intertwines
+the restriction of {lean}`X` along {lean}`ψ` with its restriction along {lean}`φ`. -/
 def resConjHom (h : ∀ x, ψ x = a⁻¹ * φ x * a) : TopRep.res ψ X ⟶ TopRep.res φ X :=
   TopRep.ofHom
     { toContinuousLinearMap := X.ρ a
@@ -425,7 +437,7 @@ theorem resConjHom_hom_apply (h : ∀ x, ψ x = a⁻¹ * φ x * a) (m : X) :
     (resConjHom X a h).hom m = X.ρ a m :=
   (rfl)
 
-/-- `resConjHom` is an isomorphism, with inverse the action of `a⁻¹`. -/
+/-- {name}`resConjHom` is an isomorphism, with inverse the action of $`a^{-1}`. -/
 def resConjIso (h : ∀ x, ψ x = a⁻¹ * φ x * a) : TopRep.res ψ X ≅ TopRep.res φ X where
   hom := resConjHom X a h
   inv := resConjHom X a⁻¹ fun x ↦ by rw [h]; group
@@ -450,10 +462,11 @@ theorem resConjIso_inv (h : ∀ x, ψ x = a⁻¹ * φ x * a) :
 variable [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G] [TopologicalSpace H]
   [IsTopologicalGroup H]
 
-/-- **Conjugate homomorphisms induce the same map on cohomology**, up to the coefficient
-isomorphism `resConjHom`: if `ψ x = a⁻¹ * φ x * a` for every `x`, then the restriction
-`Hⁿ(G, X) → Hⁿ(H, X)` along `ψ`, followed by the action of `a` on coefficients, is the restriction
-along `φ`. This is NSW's conjugation `a_*` (Chapter I, §5) acting trivially on `Hⁿ(G, X)`. -/
+/-- *Conjugate homomorphisms induce the same map on cohomology*, up to the coefficient isomorphism
+{name}`resConjHom`: if $`\psi(x) = a^{-1} \cdot \varphi(x) \cdot a` for every $`x`, then the
+restriction $`H^n(G, X) \to H^n(H, X)` along {lean}`ψ`, followed by the action of {lean}`a` on
+coefficients, is the restriction along {lean}`φ`. This is NSW's conjugation $`a_*` (Chapter I, §5)
+acting trivially on $`H^n(G, X)`. -/
 @[reassoc]
 theorem map_comp_coeffMap_resConjHom (φ ψ : H →ₜ* G) (h : ∀ x, ψ x = a⁻¹ * φ x * a) (n : ℕ) :
     _root_.ContinuousCohomology.resMap ψ (𝟙 _) n ≫ coeffMap (resConjHom X a h) n =
@@ -472,7 +485,7 @@ theorem map_comp_coeffMap_resConjHom (φ ψ : H →ₜ* G) (h : ∀ x, ψ x = a�
     ← _root_.ContinuousCohomology.resMap_comp c φ f (𝟙 _) n]
   exact map_congr_of_hom_apply hψ _ _ (fun _ ↦ rfl) n
 
-/-- The restrictions along conjugate homomorphisms have the same kernel on `Hⁿ(G, X)`. -/
+/-- The restrictions along conjugate homomorphisms have the same kernel on $`H^n(G, X)`. -/
 theorem map_hom_apply_eq_zero_iff_of_conj (φ ψ : H →ₜ* G) (h : ∀ x, ψ x = a⁻¹ * φ x * a)
     {n : ℕ} (x : continuousCohomology n X) :
     (_root_.ContinuousCohomology.resMap ψ (𝟙 _) n).hom x = 0 ↔

@@ -7,33 +7,37 @@ module
 
 public import TauCeti.RepresentationTheory.Continuous.TopRep.Res
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous cohomology along an isomorphism of topological groups
 
-For an isomorphism of topological groups `e : H ≃ₜ* G` and a topological representation `X` of
-`G`, the compatible pair `(e, 𝟙)` induces an isomorphism
+For an isomorphism of topological groups $`e : H \simeq_{\mathrm{t}*} G` and a topological
+representation $`X` of $`G`, the compatible pair $`(e, 𝟙)` induces an isomorphism
 
-```text
+```
 Hⁿ(G, X) ≅ Hⁿ(H, Res_e X),
 ```
 
-whose inverse is the compatible pair `(e⁻¹, 𝟙)`: restricting along `e` and then along `e⁻¹` gives
-back `X` (`TopRep.res_symm_res`). This is how a cohomology group computed for one model of a
-profinite group, such as an open subgroup of an absolute Galois group, is read for another, such as
-the absolute Galois group of the corresponding finite extension.
+whose inverse is the compatible pair $`(e^{-1}, 𝟙)`: restricting along $`e` and then along $`e^{-1}`
+gives back $`X` ({name}`TopRep.res_symm_res`). This is how a cohomology group computed for one model
+of a profinite group, such as an open subgroup of an absolute Galois group, is read for another,
+such as the absolute Galois group of the corresponding finite extension.
 
 ## Main definitions
 
-* `ContinuousMulEquiv.continuousCohomologyIso`: the isomorphism `Hⁿ(G, X) ≅ Hⁿ(H, Res_e X)`.
+* {forward}`ContinuousMulEquiv.continuousCohomologyIso`: the isomorphism
+  $`H^n(G, X) \cong H^n(H, \operatorname{Res}_e X)`.
 
 ## Main results
 
-* `ContinuousMulEquiv.continuousCohomologyIso_hom`,
-  `ContinuousMulEquiv.continuousCohomologyIso_inv`: it is the map of the compatible pair
-  `(e, 𝟙)`, with inverse that of `(e⁻¹, 𝟙)`.
-* `ContinuousMulEquiv.natCard_continuousCohomology_res`: the two cohomology groups have the same
-  cardinality.
+* {forward}`ContinuousMulEquiv.continuousCohomologyIso_hom`,
+  {forward}`ContinuousMulEquiv.continuousCohomologyIso_inv`: it is the map of the compatible pair
+  $`(e, 𝟙)`, with inverse that of $`(e^{-1}, 𝟙)`.
+* {forward}`ContinuousMulEquiv.natCard_continuousCohomology_res`: the two cohomology groups have the
+  same cardinality.
 -/
 
 public section
@@ -48,9 +52,9 @@ variable {R : Type u} [Ring R] [TopologicalSpace R]
   {G H : Type v} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
 
-/-- **Continuous cohomology along an isomorphism of topological groups.** For `e : H ≃ₜ* G`, the
-compatible pair `(e, 𝟙)` induces `Hⁿ(G, X) ≅ Hⁿ(H, Res_e X)`, with inverse the compatible pair of
-`e⁻¹` and the identity of `X`. -/
+/-- *Continuous cohomology along an isomorphism of topological groups.* For {lean}`e : H ≃ₜ* G`, the
+compatible pair $`(e, 𝟙)` induces $`H^n(G, X) \cong H^n(H, \operatorname{Res}_e X)`, with inverse
+the compatible pair of $`e^{-1}` and the identity of {lean}`X`. -/
 noncomputable def continuousCohomologyIso (e : H ≃ₜ* G) (X : TopRep R G) (n : ℕ) :
     continuousCohomology n X ≅
       continuousCohomology n (TopRep.res (e.toContinuousMonoidHom : H →* G) X) where
@@ -72,15 +76,15 @@ noncomputable def continuousCohomologyIso (e : H ≃ₜ* G) (X : TopRep R G) (n 
     exact (heq_of_eq ((Category.comp_id _).trans (eqToHom_map _ _))).trans
       (eqToHom_heq_id_cod _ _ _)
 
-/-- `continuousCohomologyIso` is the map of the compatible pair `(e, 𝟙)`. -/
+/-- {name}`continuousCohomologyIso` is the map of the compatible pair $`(e, 𝟙)`. -/
 @[simp]
 theorem continuousCohomologyIso_hom (e : H ≃ₜ* G) (X : TopRep R G) (n : ℕ) :
     (e.continuousCohomologyIso X n).hom =
       ContinuousCohomology.resMap e.toContinuousMonoidHom (𝟙 _) n :=
   (rfl)
 
-/-- The inverse of `continuousCohomologyIso` is the map of the compatible pair `(e⁻¹, 𝟙)`, the
-identity being transported along `TopRep.res_symm_res`. -/
+/-- The inverse of {name}`continuousCohomologyIso` is the map of the compatible pair $`(e^{-1}, 𝟙)`,
+the identity being transported along {name}`TopRep.res_symm_res`. -/
 @[simp]
 theorem continuousCohomologyIso_inv (e : H ≃ₜ* G) (X : TopRep R G) (n : ℕ) :
     (e.continuousCohomologyIso X n).inv =

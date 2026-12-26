@@ -8,35 +8,37 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Conjugation.Restriction
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Inflation.Basic
 
+set_option doc.verso true
+
 /-!
 # The invariant term in the five-term sequence
 
-Let `N` be a normal subgroup of a topological group `G`, and let `M` be a continuous
-`G`-module. Conjugation by `G`, together with the action on `M`, acts on the explicit group
-`H¹(N, M)`. This file defines the subgroup fixed by that action and proves that restriction
+Let $`N` be a normal subgroup of a topological group $`G`, and let $`M` be a continuous
+$`G`-module. Conjugation by $`G`, together with the action on $`M`, acts on the explicit group
+$`H^1(N, M)`. This file defines the subgroup fixed by that action and proves that restriction
 
-```text
+```
 H¹(G, M) → H¹(N, M)
 ```
 
 lands in it. Thus restriction acquires the codomain needed for the third arrow of the
 inflation-restriction-transgression five-term sequence.
 
-Although the invariant subgroup is defined by quantifying over `G`, it is the `G ⧸ N`-invariant
-subgroup: elements of `N` act trivially on `H¹(N, M)`. For a cocycle `c` on `G`, invariance of
+Although the invariant subgroup is defined by quantifying over $`G`, it is the $`G / N`-invariant
+subgroup: elements of $`N` act trivially on $`H^1(N, M)`. For a cocycle $`c` on $`G`, invariance of
 its restriction is witnessed before quotienting by the identity
 
-```text
+```
 g • c(g⁻¹ng) - c(n) = n • c(g) - c(g).
 ```
 
-The right-hand side is the coboundary of `c(g)`. This is the low-degree cochain calculation
+The right-hand side is the coboundary of $`c(g)`. This is the low-degree cochain calculation
 underlying the conjugation-invariance of restriction.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.6.7).
-* J.-P. Serre, *Galois Cohomology*, Chapter I, §5.
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.6.7).
+* J.-P. Serre, _Galois Cohomology_, Chapter I, §5.
 -/
 
 public section
@@ -50,24 +52,24 @@ variable (G : Type uG) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [DistribMulAction G M] [ContinuousSMul G M]
   (N : Subgroup G) [N.Normal]
 
-/-- The subgroup of `H¹(N, M)` fixed by conjugation by `G` and the corresponding action on
-coefficients. Since elements of `N` act trivially, this is equivalently the invariant subgroup
-for the induced `G ⧸ N`-action. -/
+/-- The subgroup of $`H^1(N, M)` fixed by conjugation by {lean}`G` and the corresponding action on
+coefficients. Since elements of {lean}`N` act trivially, this is equivalently the invariant subgroup
+for the induced $`G / N`-action. -/
 def H1ConjInvariants : AddSubgroup (H1 N M) where
   carrier := {x | ∀ g : G, explicitConj1 N g x = x}
   zero_mem' g := map_zero _
   add_mem' {x y} hx hy g := by rw [map_add, hx g, hy g]
   neg_mem' {x} hx g := by rw [map_neg, hx g]
 
-/-- A class belongs to `H1ConjInvariants` exactly when every conjugation map fixes it. -/
+/-- A class belongs to {name}`H1ConjInvariants` exactly when every conjugation map fixes it. -/
 @[simp]
 theorem mem_H1ConjInvariants_iff {x : H1 N M} :
     x ∈ H1ConjInvariants G M N ↔ ∀ g : G, explicitConj1 N g x = x :=
   Iff.rfl
 
 variable {G M N} in
-/-- A conjugation-invariant class in `H¹(N, M)` is represented by cocycles whose conjugates are
-cohomologous to them: for each `g`, conjugating by `g` changes a representative by a
+/-- A conjugation-invariant class in $`H^1(N, M)` is represented by cocycles whose conjugates are
+cohomologous to them: for each {lean}`g`, conjugating by {lean}`g` changes a representative by a
 coboundary. -/
 theorem exists_smul_conj_sub_eq_d0_of_mem_H1ConjInvariants {c : Z1 N M}
     (hc : (c : H1 N M) ∈ H1ConjInvariants G M N) (g : G) :
@@ -81,8 +83,8 @@ theorem exists_smul_conj_sub_eq_d0_of_mem_H1ConjInvariants {c : Z1 N M}
 
 /-- Restriction of a first cohomology class to a normal subgroup is invariant under conjugation.
 
-On a cocycle representative `c`, conjugation changes the restricted cocycle by the coboundary
-of `c g`. -/
+On a cocycle representative $`c`, conjugation changes the restricted cocycle by the coboundary
+of $`c(g)`. -/
 theorem explicitRes1_mem_conjInvariants (x : H1 G M) :
     explicitRes1 G M N x ∈ H1ConjInvariants G M N := by
   rw [mem_H1ConjInvariants_iff]

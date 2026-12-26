@@ -10,23 +10,29 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.FiniteCycl
 
 import Mathlib.Data.FunLike.Fintype
 
+set_option doc.verso true
+
 /-!
 # Degree-one evaluation duality and Euler characteristic for groups of order two
 
-Let `G` be a topological group of order two, `M` a topological `G`-module killed by `n ≠ 0`, and
-`N ≃+ ZMod n` a `G`-module on which `1 ≠ g ∈ G` acts by `g • y = -y` (modeling `μₙ` over `ℝ`).
+Let $`G` be a topological group of order two, $`M` a topological $`G`-module killed by $`n \ne 0`,
+and $`N \simeq_{+} \operatorname{ZMod}(n)` a $`G`-module on which $`1 \ne g \in G` acts by
+$`g \cdot y = -y` (modeling $`\mu_n` over $`\mathbb{R}`).
 
-1. **Euler characteristic:** For discrete `G`, comparing `g - 1` and `1 + g` on `M` with `G`-maps
-   `M → N` yields `|M| · |H¹(G, M)| = |H⁰(G, M)| · |H⁰(G, InternalHom G M N)|`, hence
-   `|H¹(G, InternalHom G M N)| = |H¹(G, M)|` for finite discrete `M` over any topological `G`.
-2. **Degree-one duality:** For discrete `G`, the norm on `N` vanishes, so `H²(G, N) ≃+ H⁰(G, N)`
-   evaluates `(1, 1)` cup products as `(b g) (a g)`. Equal cardinalities give bijectivity of
-   `dualityMap1 G M N` and of its composition with any injective `H²(G, N) →+ ZMod n`.
+1. *Euler characteristic:* For discrete $`G`, comparing $`g - 1` and $`1 + g` on $`M` with $`G`-maps
+   $`M \to N` yields
+   $`|M| \cdot |H^1(G, M)| = |H^0(G, M)| \cdot |H^0(G, \operatorname{InternalHom}(G, M, N))|`, hence
+   $`|H^1(G, \operatorname{InternalHom}(G, M, N))| = |H^1(G, M)|` for finite discrete $`M` over any
+   topological $`G`.
+2. *Degree-one duality:* For discrete $`G`, the norm on $`N` vanishes, so
+   $`H^2(G, N) \simeq_{+} H^0(G, N)` evaluates $`(1, 1)` cup products as $`(b(g))(a(g))`. Equal
+   cardinalities give bijectivity of $`\operatorname{dualityMap1}(G, M, N)` and of its composition
+   with any injective additive homomorphism from $`H^2(G, N)` to $`\operatorname{ZMod}(n)`.
 
 ## References
 
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., Chapter I, Theorems 2.8 and 2.13.
-* J.-P. Serre, *Local Fields*, Springer GTM 67 (1979), Chapter VIII, §4.
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., Chapter I, Theorems 2.8 and 2.13.
+* J.-P. Serre, _Local Fields_, Springer GTM 67 (1979), Chapter VIII, §4.
 -/
 
 public section
@@ -191,9 +197,11 @@ section EulerCharacteristic
 
 variable {G : Type uG} [Group G]
 
-/-- **Euler characteristic for a discrete group of order two**: for a `G`-module `M` killed by
-`n ≠ 0` and `N ≃+ ZMod n` with inversion action `g • y = -y` (`g ≠ 1`),
-`|M| * |H¹(G, M)| = |H⁰(G, M)| * |H⁰(G, InternalHom G M N)|` (`0 = 0` when `M` is infinite). -/
+/-- *Euler characteristic for a discrete group of order two*: for a {lean}`G`-module {lean}`M`
+killed by $`n \ne 0` and {lean}`N ≃+ ZMod n` with inversion action $`g \cdot y = -y` ($`g \ne 1`),
+$`|M| \cdot |H^1(G, M)| = |H^0(G, M)| \cdot |H^0(G, \operatorname{InternalHom}(G, M, N))|` ($`0 = 0`
+when {lean}`M` is infinite).
+-/
 theorem natCard_mul_natCard_H1_of_natCard_eq_two [TopologicalSpace G] [DiscreteTopology G]
     (hG : Nat.card G = 2) {M : Type uM} [AddCommGroup M] [TopologicalSpace M]
     [IsTopologicalAddGroup M] [DistribMulAction G M] [ContinuousSMul G M]
@@ -245,8 +253,8 @@ theorem natCard_mul_natCard_H1_of_natCard_eq_two [TopologicalSpace G] [DiscreteT
     rw [Nat.card_eq_zero_of_infinite] at hM0
     exact mul_ne_zero (right_ne_zero_of_mul hne) Nat.card_pos.ne' hM0.symm
 
-/-- **First cohomology of the internal dual has the same cardinality** over a topological group of
-order two when the non-identity element acts on `N ≃+ ZMod n` by inversion. -/
+/-- *First cohomology of the internal dual has the same cardinality* over a topological group of
+order two when the non-identity element acts on {lean}`N ≃+ ZMod n` by inversion. -/
 theorem natCard_H1_internalHom_eq_of_natCard_eq_two [TopologicalSpace G] [IsTopologicalGroup G]
     (hG : Nat.card G = 2) {M : Type uM} [AddCommGroup M]
     [TopologicalSpace M] [DiscreteTopology M] [DistribMulAction G M] [ContinuousSMul G M]
@@ -355,9 +363,10 @@ private theorem dualityMap1_injective_of_discrete [DiscreteTopology G]
       z1OfMemKerNorm_val_gen] at heval
     exact hf ((AddEquiv.map_eq_zero_iff e.symm).mp heval.symm)
 
-/-- **Postcomposing `dualityMap1` with any injective `H²(G, N) →+ ZMod n` is bijective** over a
-topological group `G` of order two, for a finite discrete `G`-module `M` killed by `n ≠ 0` and
-discrete `N ≃+ ZMod n` with inversion action `g • y = -y` (`g ≠ 1`). -/
+/-- *Postcomposing {name}`dualityMap1` with any injective additive homomorphism from $`H^2(G, N)` to
+$`\operatorname{ZMod}(n)` is bijective* over a topological group {lean}`G` of order two, for a
+finite discrete {lean}`G`-module {lean}`M` killed by $`n \ne 0` and discrete {lean}`N ≃+ ZMod n`
+with inversion action $`g \cdot y = -y` ($`g \ne 1`). -/
 theorem compHom_comp_dualityMap1_bijective_of_natCard_eq_two (hG : Nat.card G = 2)
     {n : ℕ} [NeZero n] (e : N ≃+ ZMod n) (hM : ∀ m : M, n • m = 0)
     (hN : ∀ g : G, g ≠ 1 → ∀ y : N, g • y = -y) {ι : H2 G N →+ ZMod n}
@@ -388,9 +397,9 @@ theorem compHom_comp_dualityMap1_bijective_of_natCard_eq_two (hG : Nat.card G = 
     exact ⟨fun x y _ => Subsingleton.elim x y,
       fun _ => ⟨0, AddMonoidHom.ext fun b => by simp [Subsingleton.elim b 0]⟩⟩
 
-/-- **Degree-one evaluation duality for a topological group of order two**, for a finite discrete
-`G`-module `M` killed by `n ≠ 0` and discrete `N ≃+ ZMod n` with inversion action `g • y = -y`
-(`g ≠ 1`). -/
+/-- *Degree-one evaluation duality for a topological group of order two*, for a finite discrete
+{lean}`G`-module {lean}`M` killed by $`n \ne 0` and discrete {lean}`N ≃+ ZMod n` with inversion
+action $`g \cdot y = -y` ($`g \ne 1`). -/
 theorem dualityMap1_bijective_of_natCard_eq_two (hG : Nat.card G = 2)
     {n : ℕ} [NeZero n] (e : N ≃+ ZMod n) (hM : ∀ m : M, n • m = 0)
     (hN : ∀ g : G, g ≠ 1 → ∀ y : N, g • y = -y) : Function.Bijective (dualityMap1 G M N) := by

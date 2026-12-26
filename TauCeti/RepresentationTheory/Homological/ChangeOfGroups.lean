@@ -7,17 +7,20 @@ module
 
 public import TauCeti.Algebra.Homology.HomologicalComplex.Augmented
 public import TauCeti.RepresentationTheory.Homological.Resolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Resolution comparisons commute with change of groups up to homotopy
 
-Let `f : G →* H`, let `P'`, `P` resolve a trivial representation of `G`, and let `Q'`, `Q`
-resolve the corresponding trivial representation of `H`. Augmentation-preserving maps from `P'` to
-the restriction of `Q'` and from `P` to the restriction of `Q` commute, up to homotopy, with the
-canonical projective-resolution comparison lifts (`MonoidHom.resolutionComparisonHomotopy`).
-Specializing the source resolutions to Mathlib's bar resolutions gives
-`MonoidHom.barResolutionComparisonHomotopy` along `TauCeti.Rep.barComplex.resChainMap`, which
-applies `f` to each group label.
+Let $`f` be a monoid homomorphism from $`G` to $`H`, let $`P'`, $`P` resolve a trivial
+representation of $`G`, and let $`Q'`, $`Q` resolve the corresponding trivial representation of
+$`H`. Augmentation-preserving maps from $`P'` to the restriction of $`Q'` and from $`P` to the
+restriction of $`Q` commute, up to homotopy, with the canonical projective-resolution comparison
+lifts ({forward}`MonoidHom.resolutionComparisonHomotopy`). Specializing the source resolutions to
+Mathlib's bar resolutions gives {forward}`MonoidHom.barResolutionComparisonHomotopy` along
+{name}`TauCeti.Rep.barComplex.resChainMap`, which applies $`f` to each group label.
 
 This holds for every homomorphism: the restricted target is exact, but is not assumed
 projective. The homotopy square is the resolution-comparison ingredient for naturality
@@ -28,7 +31,7 @@ Livingston's bar resolution. No replacement resolution is introduced.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Chapters I.7 and III.8.
+* K. S. Brown, _Cohomology of Groups_, Chapters I.7 and III.8.
 -/
 
 public section
@@ -46,7 +49,7 @@ section Monoid
 variable {k G H V : Type u} [Ring k] [Monoid G] [Monoid H] [AddCommGroup V] [Module k V]
 
 /-- Maps into a restricted projective resolution that agree after augmentation are
-homotopic. Only the source complex must be degreewise projective; restriction along `f`
+homotopic. Only the source complex must be degreewise projective; restriction along {lean}`f`
 is not assumed to preserve projective objects. -/
 def homotopyOfCompResAugmentationEq (f : G →* H)
     {P : ChainComplex (Rep k G) ℕ} [∀ n, Projective (P.X n)]
@@ -61,10 +64,11 @@ def homotopyOfCompResAugmentationEq (f : G →* H)
     (Q.exact₀.map (Rep.resFunctor f))
     (fun n ↦ (Q.exact_succ n).map (Rep.resFunctor f)) α β h
 
-/-- **Projective-resolution comparisons commute with arbitrary change of groups up to homotopy.**
-For augmentation-preserving maps `ρ` from `P'` to the restriction of `Q'` and `φ` from `P` to the
-restriction of `Q`, comparing `P'` to `P` before applying `φ` is homotopic to applying `ρ` and then
-comparing `Q'` to `Q`. No injectivity assumption on `f` is needed. -/
+/-- *Projective-resolution comparisons commute with arbitrary change of groups up to homotopy.* For
+augmentation-preserving maps {lean}`ρ` from {lean}`P'` to the restriction of {lean}`Q'` and
+{lean}`φ` from {lean}`P` to the restriction of {lean}`Q`, comparing {lean}`P'` to {lean}`P` before
+applying {lean}`φ` is homotopic to applying {lean}`ρ` and then comparing {lean}`Q'` to {lean}`Q`. No
+injectivity assumption on {lean}`f` is needed. -/
 def resolutionComparisonHomotopy (f : G →* H)
     (P' P : ProjectiveResolution (Rep.trivial k G V))
     (Q' Q : ProjectiveResolution (Rep.trivial k H V))
@@ -95,10 +99,10 @@ end Monoid
 
 variable {k G H : Type u} [CommRing k] [Group G] [Group H]
 
-/-- **Bar-resolution comparisons commute with arbitrary change of groups up to homotopy.**
-For an augmentation-preserving map `φ` from `P` to the restriction of `Q`, comparing from
-the bar resolution before applying `φ` is homotopic to first relabelling the bar resolution
-and then comparing to `Q`. No injectivity assumption on `f` is needed. -/
+/-- *Bar-resolution comparisons commute with arbitrary change of groups up to homotopy.* For an
+augmentation-preserving map {lean}`φ` from {lean}`P` to the restriction of {lean}`Q`, comparing from
+the bar resolution before applying {lean}`φ` is homotopic to first relabelling the bar resolution
+and then comparing to {lean}`Q`. No injectivity assumption on {lean}`f` is needed. -/
 def barResolutionComparisonHomotopy (f : G →* H)
     (P : ProjectiveResolution (Rep.trivial k G k))
     (Q : ProjectiveResolution (Rep.trivial k H k))

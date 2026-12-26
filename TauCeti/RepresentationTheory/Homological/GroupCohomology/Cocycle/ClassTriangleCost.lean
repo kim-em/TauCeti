@@ -12,51 +12,59 @@ public import TauCeti.RingTheory.FittingIdeal.TriangleCost
 
 import TauCeti.RepresentationTheory.ScalarAction
 import TauCeti.RingTheory.Length.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Class triangle costs and detection of classes
 
-Let `ρ` be a representation of a group `G` on a `k`-module `V`. Ribet's method bounds the
-extension classes of characters through two conditions on a submodule `ℋ` of `H¹(G, V)`, stated
-with the evaluations `H¹(G, V) → V ⧸ (ρ g - 1) V` (`groupCohomology.H1Eval`):
+Let $`\rho` be a representation of a group $`G` on a $`k`-module $`V`. Ribet's method bounds the
+extension classes of characters through two conditions on a submodule $`\mathcal{H}` of
+$`H^1(G, V)`, stated with the evaluations $`H^1(G, V) \to V / (\rho g - 1) V`
+({name}`groupCohomology.H1Eval`):
 
-* `ℋ` is *detected by `(a; s)`* (`Submodule.IsClassDetectedBy`) if a class of `ℋ` whose evaluations
-  at `a` and at the elements of `s` vanish is `0`;
-* `ℋ` has *class triangle cost* `(I, C, C', b)` (`Submodule.HasClassTriangleCost`) for
-  `τ, τ', φ, φ' : J → G`: the analogue for classes of the triangle cost of a module of functions
-  (`Submodule.HasTriangleCost`), with `C'`-torsion in place of `C`-torsion.
+* $`\mathcal{H}` is _detected by $`(a; s)`_ ({forward}`Submodule.IsClassDetectedBy`) if a class of
+  $`\mathcal{H}` whose evaluations at $`a` and at the elements of $`s` vanish is $`0`;
+* $`\mathcal{H}` has _class triangle cost_ $`(I, C, C', b)`
+  ({forward}`Submodule.HasClassTriangleCost`) for $`\tau, \tau', \varphi, \varphi' : J \to G`: the
+  analogue for classes of the triangle cost of a module of functions
+  ({name}`Submodule.HasTriangleCost`), with $`C'`-torsion in place of $`C`-torsion.
 
-In the use, `V = O ⧸ (p)` with `g` acting by a character `χ g`, and `ℋ` is the module of
-*character classes* of `χ`: the Ribet classes whose evaluations at the elements `δ v` vanish
-(`TauCeti.ribetClassesKerEval`).
+In the use, $`V = O / (p)` with $`g` acting by a character $`\chi g`, and $`\mathcal{H}` is the
+module of _character classes_ of $`\chi`: the Ribet classes whose evaluations at the elements
+$`\delta v` vanish ({name}`TauCeti.ribetClassesKerEval`).
 
 The main results pass from classes back to the modules of character cocycles
-(`TauCeti.IsCharacterCocycle`) used by the character step of Ribet's method
-(`TauCeti.exists_tiedRows_det_map_eq`). Let `χ γ = 1`, let `φ`, `φ'` act trivially, and let
-`C' ∣ C`, with `(χ a - 1) C' ∣ C` unless `G` acts trivially. If the character classes have class
-triangle cost `(I, C, C', b)`, every module of character cocycles has triangle cost `(I, C, b)`
-(`TauCeti.hasTriangleCost_of_hasClassTriangleCost`); if they are detected by `(a; s)` and every
-`ρ g - 1` is a multiple of `ρ a - 1`, every such module is detected by `s ∪ {a}`
-(`TauCeti.isDetectedBy_of_isClassDetectedBy`).
+({name}`TauCeti.IsCharacterCocycle`) used by the character step of Ribet's method
+({name (scope := "TauCeti.RepresentationTheory.GroupAlgebra.Character.Rows")}`TauCeti.exists_tiedRows_det_map_eq`).
+Let $`\chi \gamma = 1`, let $`\varphi`, $`\varphi'` act trivially, and let $`C' \mid C`, with
+$`(\chi a - 1) C' \mid C` unless $`G` acts trivially. If the character classes have class triangle
+cost $`(I, C, C', b)`, every module of character cocycles has triangle cost $`(I, C, b)`
+({forward}`TauCeti.hasTriangleCost_of_hasClassTriangleCost`); if they are detected by $`(a; s)` and
+every $`\rho g - 1` is a multiple of $`\rho a - 1`, every such module is detected by $`s \cup \{a\}`
+({forward}`TauCeti.isDetectedBy_of_isClassDetectedBy`).
 
-For `V = k ⧸ (p)` with `g` acting by `χ g`, the side conditions may be stated as divisibilities
-modulo `p`: `TauCeti.hasTriangleCost_of_hasClassTriangleCost_of_dvd` and
-`TauCeti.isDetectedBy_of_isClassDetectedBy_of_dvd`.
+For $`V = k / (p)` with $`g` acting by $`\chi g`, the side conditions may be stated as
+divisibilities modulo $`p`: {forward}`TauCeti.hasTriangleCost_of_hasClassTriangleCost_of_dvd` and
+{forward}`TauCeti.isDetectedBy_of_isClassDetectedBy_of_dvd`.
 
-The class map `c ↦ [c]` sends a module `Z` of character cocycles into the character classes. At a
-trivially acting element the value of a cocycle depends only on its class, so the members of `Z`
-vanishing on `A` are those whose class lies in `ℋ₀`, and `Z ⧸ Z₀` injects into `ℋ ⧸ ℋ₀`. If `c` is
-a member with `C' [c] = 0`, then `C' c` is the coboundary of some `y` and a character cocycle
-vanishing at `γ`, so the clause at `a` gives `(χ g - 1)(χ a - 1) y = 0` for all `g`, that is
-`(χ a - 1) C' c = 0`, and `C c = 0`.
+The class map $`c \mapsto [c]` sends a module $`Z` of character cocycles into the character classes.
+At a trivially acting element the value of a cocycle depends only on its class, so the members of
+$`Z` vanishing on $`A` are those whose class lies in $`\mathcal{H}_0`, and $`Z / Z_0` injects into
+$`\mathcal{H} / \mathcal{H}_0`. If $`c` is a member with $`C' [c] = 0`, then $`C' c` is the
+coboundary of some $`y` and a character cocycle vanishing at $`\gamma`, so the clause at $`a` gives
+$`(\chi g - 1)(\chi a - 1) y = 0` for all $`g`, that is $`(\chi a - 1) C' c = 0`, and $`C c = 0`.
 
 ## Provenance
 
 The cocycle-level notions follow grh-lean (https://github.com/lsernau/grh-lean, at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), which
-states its hypotheses for the modules of character cocycles (`New.Selmer.IsCharacterCocycle`,
-`New.Selmer.HasTriangleCost`, `New.Selmer.IsDetectedBy`). Here the hypotheses are stated for
-classes and passed down to the modules of character cocycles.
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), which states its hypotheses for the modules of character cocycles (the source's character
+cocycle predicate, the source's triangle cost predicate, the source's detection predicate). Here the
+hypotheses are stated for classes and passed down to the modules of character cocycles.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -72,22 +80,25 @@ namespace Submodule
 
 variable {J : Type*} [LinearOrder J]
 
-/-- A submodule `ℋ` of `H¹(G, V)` is **detected by `(a; s)`** if its only class whose evaluations
-at `a` and at the elements of `s` vanish is `0`. -/
+/-- A submodule {lean}`ℋ` of $`H^1(G, V)` is *detected by $`(a; s)`* if its only class whose
+evaluations at {lean}`a` and at the elements of {lean}`s` vanish is $`0`. -/
 def IsClassDetectedBy (ℋ : Submodule k (H1 (Rep.of ρ))) (a : G) (s : Set G) : Prop :=
   ∀ x ∈ ℋ, H1Eval _ a x = 0 → (∀ g ∈ s, H1Eval _ g x = 0) → x = 0
 
-/-- A submodule `ℋ` of `H¹(G, V)` has **class triangle cost** `(I, C, C', b)`, for
-`τ, τ', φ, φ' : J → G`, if for some set `A` of trivially acting elements, with `ℋ₀` the classes of
-`ℋ` whose evaluations at the elements of `A` vanish:
-* for `j ∈ I` and every cocycle `c` of a class of `ℋ₀` with `c (τ i) = c (τ' i)` for all `i < j`
-  and `c (φ i) = c (φ' i)` for the `i < j` in `I`, `C • c (τ j) = C • c (τ' j)`;
-* for every submodule `ℋ₁ ⊆ ℋ₀` whose classes have evaluation `0` at all `τ j`, `τ' j` and whose
-  cocycles have `c (φ j) = c (φ' j)` for `j ∈ I`, the length of `ℋ ⧸ ℋ₀` plus the length of `ℋ₁`
-  modulo its `C'`-torsion is at most `b`.
+/-- A submodule {lean}`ℋ` of $`H^1(G, V)` has *class triangle cost* $`(I, C, C', b)`, for
+$`\tau, \tau', \varphi, \varphi' : J \to G`, if for some set $`A` of trivially acting elements, with
+$`\mathcal{H}_0` the classes of {lean}`ℋ` whose evaluations at the elements of $`A` vanish:
+* for $`j \in I` and every cocycle $`c` of a class of $`\mathcal{H}_0` with
+  $`c(\tau i) = c(\tau' i)` for all $`i < j` and $`c(\varphi i) = c(\varphi' i)` for the $`i < j` in
+  {lean}`I`, $`C \cdot c(\tau j) = C \cdot c(\tau' j)`;
+* for every submodule $`\mathcal{H}_1 \subseteq \mathcal{H}_0` whose classes have evaluation $`0` at
+  all $`\tau j`, $`\tau' j` and whose cocycles have $`c(\varphi j) = c(\varphi' j)` for $`j \in I`,
+  the length of $`\mathcal{H} / \mathcal{H}_0` plus the length of $`\mathcal{H}_1` modulo its
+  {lean}`C'`-torsion is at most {lean}`b`.
 
-When the `τ j`, `τ' j`, `φ j` and `φ' j` act trivially, as in the use, the values of a cocycle
-at them are the evaluations of its class, and the conditions are conditions on the classes. -/
+When the $`\tau j`, $`\tau' j`, $`\varphi j` and $`\varphi' j` act trivially, as in the use, the
+values of a cocycle at them are the evaluations of its class, and the conditions are conditions on
+the classes. -/
 def HasClassTriangleCost (ℋ : Submodule k (H1 (Rep.of ρ))) (τ τ' φ φ' : J → G) (I : Finset J)
     (C C' : k) (b : ℕ∞) : Prop :=
   ∃ A : Set G, (∀ g ∈ A, ρ g = 1) ∧
@@ -102,12 +113,12 @@ def HasClassTriangleCost (ℋ : Submodule k (H1 (Rep.of ρ))) (τ τ' φ φ' : J
 
 variable {ℋ : Submodule k (H1 (Rep.of ρ))}
 
-/-- Unfolding `Submodule.IsClassDetectedBy`. -/
+/-- Unfolding {name}`Submodule.IsClassDetectedBy`. -/
 theorem isClassDetectedBy_iff {a : G} {s : Set G} : ℋ.IsClassDetectedBy a s ↔
     ∀ x ∈ ℋ, H1Eval _ a x = 0 → (∀ g ∈ s, H1Eval _ g x = 0) → x = 0 :=
   Iff.rfl
 
-/-- Unfolding `Submodule.HasClassTriangleCost`. -/
+/-- Unfolding {name}`Submodule.HasClassTriangleCost`. -/
 theorem hasClassTriangleCost_iff {τ τ' φ φ' : J → G} {I : Finset J} {C C' : k} {b : ℕ∞} :
     ℋ.HasClassTriangleCost τ τ' φ φ' I C C' b ↔ ∃ A : Set G, (∀ g ∈ A, ρ g = 1) ∧
       (∀ j ∈ I, ∀ c : cocycles₁ (Rep.of ρ), H1π _ c ∈ ℋ → (∀ g ∈ A, c g = 0) →
@@ -131,22 +142,22 @@ variable {M : Type*} [AddCommMonoid M] [Module k M] {w : G → M} {χ : G → k}
   (hZ : ∀ c ∈ Z, IsCharacterCocycle w χ T γ a c)
 include hρ hZ
 
-/-- Character cocycles are Ribet cocycles of the representation `ρ` by `χ`. -/
+/-- Character cocycles are Ribet cocycles of the representation {lean}`ρ` by {lean}`χ`. -/
 theorem le_ribetCocycles_of_isCharacterCocycle :
     Z ≤ ribetCocycles k V w (fun g ↦ ρ g) T := fun c hc ↦ by
   obtain ⟨hcoc, hT, hrel⟩ := mem_ribetCocycles_iff.1 (hZ c hc).mem_ribetCocycles
   exact mem_ribetCocycles_iff.2 ⟨fun g h ↦ by simp [hcoc, hρ], hT, hrel⟩
 
-/-- The class of a character cocycle of `Z` is a character class: a Ribet class whose
-evaluations at the elements of `T` vanish. -/
+/-- The class of a character cocycle of {lean}`Z` is a character class: a Ribet class whose
+evaluations at the elements of {lean}`T` vanish. -/
 theorem H1π_mem_ribetClassesKerEval_of_isCharacterCocycle {c : cocycles₁ (Rep.of ρ)}
     (hc : ⇑c ∈ Z) : H1π _ c ∈ ribetClassesKerEval w ρ T :=
   ribetClassesKerRes_le_ribetClassesKerEval T
     (H1π_mem_ribetClassesKerRes (le_ribetCocycles_of_isCharacterCocycle hρ hZ hc))
 
-/-- **The torsion step.** Let `ρ` act by `χ`, with `χ γ = 1`, and let `C' ∣ C`, with
-`(χ a - 1) C' ∣ C` unless `G` acts trivially. If `c` is a cocycle in a module `Z` of character
-cocycles and `C' [c] = 0`, then `C c = 0`. -/
+/-- *The torsion step.* Let {lean}`ρ` act by {lean}`χ`, with {lean}`χ γ = 1`, and let $`C' \mid C`,
+with $`(\chi a - 1) C' \mid C` unless {lean}`G` acts trivially. If {lean}`c` is a cocycle in a
+module {lean}`Z` of character cocycles and $`C' [c] = 0`, then $`C c = 0`. -/
 theorem smul_eq_zero_of_smul_H1π_eq_zero {C C' : k} (hγ : χ γ = 1) (hC : C' ∣ C)
     (haC : (∀ g, ρ g = 1) ∨ (χ a - 1) * C' ∣ C) {c : cocycles₁ (Rep.of ρ)} (hc : ⇑c ∈ Z)
     (hc' : C' • H1π (Rep.of ρ) c = 0) : C • (c : G → V) = 0 := by
@@ -168,11 +179,12 @@ theorem smul_eq_zero_of_smul_H1π_eq_zero {C C' : k} (hγ : χ γ = 1) (hC : C' 
     simp only [Pi.smul_apply, hy'] at hval
     rw [hval g, smul_zero]
 
-/-- **Class triangle costs give triangle costs of character cocycles.** Let `ρ` act by the
-character `χ`, with `χ γ = 1`, let the `φ j` and `φ' j` act trivially, and let `C' ∣ C`, with
-`(χ a - 1) C' ∣ C` unless `G` acts trivially. If the character classes (the Ribet classes whose
-evaluations at the elements of `T` vanish) have class triangle cost `(I, C, C', b)`, then every
-module `Z` of character cocycles for `χ` has triangle cost `(I, C, b)`. -/
+/-- *Class triangle costs give triangle costs of character cocycles.* Let {lean}`ρ` act by the
+character {lean}`χ`, with {lean}`χ γ = 1`, let the $`\varphi j` and $`\varphi' j` act trivially, and
+let $`C' \mid C`, with $`(\chi a - 1) C' \mid C` unless {lean}`G` acts trivially. If the character
+classes (the Ribet classes whose evaluations at the elements of {lean}`T` vanish) have class
+triangle cost $`(I, C, C', b)`, then every module {lean}`Z` of character cocycles for {lean}`χ` has
+triangle cost $`(I, C, b)`. -/
 theorem hasTriangleCost_of_hasClassTriangleCost {J : Type*} [LinearOrder J] {τ τ' φ φ' : J → G}
     {I : Finset J} {C C' : k} {b : ℕ∞} (hγ : χ γ = 1) (hφ : ∀ j ∈ I, ρ (φ j) = 1)
     (hφ' : ∀ j ∈ I, ρ (φ' j) = 1) (hC : C' ∣ C) (haC : (∀ g, ρ g = 1) ∨ (χ a - 1) * C' ∣ C)
@@ -227,9 +239,10 @@ theorem hasTriangleCost_of_hasClassTriangleCost {J : Type*} [LinearOrder J] {τ 
     rw [← apply_eq_apply_of_H1π_eq (hφ j hj) hcc', ← apply_eq_apply_of_H1π_eq (hφ' j hj) hcc']
     exact hφZ _ hc j hj
 
-/-- **Detection of classes gives detection of character cocycles.** Let `ρ` act by `χ`, and let
-every `ρ g - 1` be a multiple of `ρ a - 1`. If the character classes are detected by `(a; s)`,
-then every module `Z` of character cocycles for `χ` is detected by `s ∪ {a}`. -/
+/-- *Detection of classes gives detection of character cocycles.* Let {lean}`ρ` act by {lean}`χ`,
+and let every $`\rho g - 1` be a multiple of {lean}`ρ a - 1`. If the character classes are detected
+by $`(a; s)`, then every module {lean}`Z` of character cocycles for {lean}`χ` is detected by
+{lean}`s ∪ {a}`. -/
 theorem isDetectedBy_of_isClassDetectedBy {s : Set G}
     (hdvd : ∀ g, ∃ r : k, ∀ v, ρ g v - v = r • (ρ a v - v))
     (h : (ribetClassesKerEval w ρ T).IsClassDetectedBy a s) : Z.IsDetectedBy (s ∪ {a}) := by
@@ -259,11 +272,12 @@ variable {M : Type*} [AddCommMonoid M] [Module k M] {w : G → M} {χ : G → k}
   (hZ : ∀ c ∈ Z, IsCharacterCocycle w χ T γ a c)
 include hρ hZ
 
-/-- **Class triangle costs give triangle costs of character cocycles, modulo `p`.** Let `ρ` act
-on `k ⧸ (p)` by the character `χ`, with `χ γ = 1`, let `p` divide `χ (φ j) - 1` and
-`χ (φ' j) - 1` for `j ∈ I`, and let `C' ∣ C`, with `(χ a - 1) C' ∣ C` unless `p` divides every
-`χ g - 1`. If the character classes have class triangle cost `(I, C, C', b)`, then every module
-`Z` of character cocycles for `χ` has triangle cost `(I, C, b)`. -/
+/-- *Class triangle costs give triangle costs of character cocycles, modulo {lean}`p`.* Let
+{lean}`ρ` act on $`k / (p)` by the character {lean}`χ`, with {lean}`χ γ = 1`, let {lean}`p` divide
+$`\chi (\varphi j) - 1` and $`\chi (\varphi' j) - 1` for $`j \in I`, and let $`C' \mid C`, with
+$`(\chi a - 1) C' \mid C` unless {lean}`p` divides every $`\chi g - 1`. If the character classes
+have class triangle cost $`(I, C, C', b)`, then every module {lean}`Z` of character cocycles for
+{lean}`χ` has triangle cost $`(I, C, b)`. -/
 theorem hasTriangleCost_of_hasClassTriangleCost_of_dvd {J : Type*} [LinearOrder J]
     {τ τ' φ φ' : J → G} {I : Finset J} {C C' : k} {b : ℕ∞} (hγ : χ γ = 1)
     (hφ : ∀ j ∈ I, p ∣ χ (φ j) - 1) (hφ' : ∀ j ∈ I, p ∣ χ (φ' j) - 1) (hC : C' ∣ C)
@@ -274,10 +288,10 @@ theorem hasTriangleCost_of_hasClassTriangleCost_of_dvd {J : Type*} [LinearOrder 
   hasTriangleCost_of_hasClassTriangleCost hρ hZ hγ (fun j hj ↦ h₁ (hφ j hj))
     (fun j hj ↦ h₁ (hφ' j hj)) hC (haC.imp_left fun h g ↦ h₁ (h g)) h
 
-/-- **Detection of classes gives detection of character cocycles, modulo `p`.** Let `ρ` act on
-`k ⧸ (p)` by `χ`, let every `χ g - 1` be a multiple of `χ a - 1` modulo `p`, and let `a ∈ s`. If
-the character classes are detected by `(a; s ∖ {a})`, then every module `Z` of character cocycles
-for `χ` is detected by `s`. -/
+/-- *Detection of classes gives detection of character cocycles, modulo {lean}`p`.* Let {lean}`ρ`
+act on $`k / (p)` by {lean}`χ`, let every $`\chi g - 1` be a multiple of {lean}`χ a - 1` modulo
+{lean}`p`, and let $`a \in s`. If the character classes are detected by $`(a; s \setminus \{a\})`,
+then every module {lean}`Z` of character cocycles for {lean}`χ` is detected by {lean}`s`. -/
 theorem isDetectedBy_of_isClassDetectedBy_of_dvd {s : Set G}
     (hdvd : ∀ g, ∃ r : k, p ∣ χ g - 1 - r * (χ a - 1)) (ha : a ∈ s)
     (h : (ribetClassesKerEval w ρ T).IsClassDetectedBy a (s \ {a})) : Z.IsDetectedBy s := by

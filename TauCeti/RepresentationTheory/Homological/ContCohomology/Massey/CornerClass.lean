@@ -11,47 +11,56 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Massey.Dwy
 import TauCeti.Topology.Algebra.Group.LocallyConstant
 import TauCeti.Topology.Algebra.Group.Quotient.Basic
 import TauCeti.Topology.Algebra.MulAction.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The value of a defining system is minus the pulled-back corner class
 
-Let `Γ` be a topological group, `R` a discrete ring with trivial `Γ`-action, `n ≥ 1`, `U = Uₙ₊₁(R)`
-and `Z` its centre. The corner extension `1 → R → U → U/Z → 1` has a class `u ∈ H²(U/Z, R)`
-(`TauCeti.UpperUnitriangularGroup.cornerExtensionClass`), a class of Mathlib's group cohomology of
-the discrete group `U/Z`. A continuous homomorphism `β : Γ → U/Z` pulls it back to the class
-`β*u` in the explicit continuous cohomology `H²(Γ, R)`
-(`TauCeti.ContCohomology.pullbackCornerExtensionClass`): the explicit `H²` of the discrete group
-`U/Z` is its group cohomology (`TauCeti.ContCohomology.explicitH2AddEquivGroupCohomology`), and
-continuous cohomology is contravariant in the group (`TauCeti.ContCohomology.explicitMap2`). The
-class `β*u` is represented by the pullback of the corner factor set,
-`(g, h) ↦ ∑_{0 < m < n} β(g)₀ₘ β(h)_{mn}`, read on representatives of `β g` and `β h`
-(`TauCeti.ContCohomology.pullbackCornerExtensionClass_eq_H2pi`).
+Let $`\Gamma` be a topological group, $`R` a discrete ring with trivial $`\Gamma`-action,
+$`n \ge 1`, $`U = U_{n+1}(R)` and $`Z` its centre. The corner extension
+$`1 \to R \to U \to U/Z \to 1` has a class $`u \in H^2(U/Z, R)`
+({name}`TauCeti.UpperUnitriangularGroup.cornerExtensionClass`), a class of Mathlib's group
+cohomology of the discrete group $`U/Z`. A continuous homomorphism $`\beta : \Gamma \to U/Z` pulls
+it back to the class $`\beta\cdot u` in the explicit continuous cohomology $`H^2(\Gamma, R)`
+({forward}`TauCeti.ContCohomology.pullbackCornerExtensionClass`): the explicit $`H^2` of the
+discrete group $`U/Z` is its group cohomology
+({name}`TauCeti.ContCohomology.explicitH2AddEquivGroupCohomology`), and continuous cohomology is
+contravariant in the group ({name}`TauCeti.ContCohomology.explicitMap2`). The class $`\beta\cdot u`
+is represented by the pullback of the corner factor set,
+$`(g, h) \mapsto \sum_{0 < m < n} \beta(g)_{0m} \beta(h)_{mn}`, read on representatives of
+$`\beta g` and $`\beta h` ({forward}`TauCeti.ContCohomology.pullbackCornerExtensionClass_eq_H2pi`).
 
-This is the second half of Dwyer's correspondence: the value of a defining system `D` is a
-continuous `2`-cocycle (`TauCeti.ContCohomology.DefiningSystem.value_mem_Z2`) whose class is
-`-β*u` for the homomorphism `β = D.toQuotientLift` attached to `D`
-(`TauCeti.ContCohomology.DefiningSystem.H2pi_value_eq_neg_pullbackCornerExtensionClass`). The sign
-is Kraines': for `n = 2` the value is `-χ₀ ∪ χ₁`, while `β*u` is the class of the factor set
-`χ₀(g) χ₁(h)` of the Heisenberg group. With the first half
-(`TauCeti.ContCohomology.DefiningSystem.quotientLiftEquiv`), this rewrites Dwyer's criterion for
-containing zero in terms of the pulled-back extension: the Massey product of `χ` contains zero
-exactly when `β*u = 0` for some continuous `β` with adjacent entries `χ`
-(`TauCeti.ContCohomology.masseyContainsZero_iff_exists_pullbackCornerExtensionClass_eq_zero`).
-The quantifier is over lifts: one lift `β` can have `β*u ≠ 0` while another has `β*u = 0`.
+This is the second half of Dwyer's correspondence: the value of a defining system $`D` is a
+continuous $`2`-cocycle ({forward}`TauCeti.ContCohomology.DefiningSystem.value_mem_Z2`) whose class
+is $`-\beta\cdot u` for the homomorphism $`\beta` =
+{name}`TauCeti.ContCohomology.DefiningSystem.toQuotientLift` of $`D` attached to $`D`
+({forward}`TauCeti.ContCohomology.DefiningSystem.H2pi_value_eq_neg_pullbackCornerExtensionClass`).
+The sign is Kraines': for $`n = 2` the value is $`-\chi_0 \cup \chi_1`, while $`\beta\cdot u` is the
+class of the factor set $`\chi_0(g) \chi_1(h)` of the Heisenberg group. With the first half
+({name}`TauCeti.ContCohomology.DefiningSystem.quotientLiftEquiv`), this rewrites Dwyer's criterion
+for containing zero in terms of the pulled-back extension: the Massey product of $`\chi` contains
+zero exactly when $`\beta\cdot u = 0` for some continuous $`\beta` with adjacent entries $`\chi`
+({forward}`TauCeti.ContCohomology.masseyContainsZero_iff_exists_pullbackCornerExtensionClass_eq_zero`).
+The quantifier is over lifts: one lift $`\beta` can have $`\beta\cdot u \ne 0` while another has
+$`\beta\cdot u = 0`.
 
 ## Main declarations
 
-* `TauCeti.ContCohomology.pullbackCornerExtensionClass`: the class `β*u ∈ H²(Γ, R)`.
-* `TauCeti.ContCohomology.DefiningSystem.H2pi_value_eq_neg_pullbackCornerExtensionClass`: the
-  class of the value of `D` is `-β*u` for `β = D.toQuotientLift`.
-* `TauCeti.ContCohomology.masseyContainsZero_iff_exists_pullbackCornerExtensionClass_eq_zero`:
-  the Massey product contains zero exactly when some lift `β` has `β*u = 0`.
+* {forward}`TauCeti.ContCohomology.pullbackCornerExtensionClass`: the class
+  $`\beta\cdot u \in H^2(\Gamma, R)`.
+* {forward}`TauCeti.ContCohomology.DefiningSystem.H2pi_value_eq_neg_pullbackCornerExtensionClass`:
+  the class of the value of $`D` is $`-\beta\cdot u` for $`\beta` =
+  {name}`TauCeti.ContCohomology.DefiningSystem.toQuotientLift` of $`D`.
+* {forward}`TauCeti.ContCohomology.masseyContainsZero_iff_exists_pullbackCornerExtensionClass_eq_zero`:
+  the Massey product contains zero exactly when some lift $`\beta` has $`\beta\cdot u = 0`.
 
 ## References
 
-* Y. Harpaz and O. Wittenberg, *The Massey vanishing conjecture for number fields*, Duke Math. J.
+* Y. Harpaz and O. Wittenberg, _The Massey vanishing conjecture for number fields_, Duke Math. J.
   172 (2023), §2, Proposition 2.2 and Corollary 2.3.
-* W. G. Dwyer, *Homology, Massey products and maps between groups*, J. Pure Appl. Algebra 6
+* W. G. Dwyer, _Homology, Massey products and maps between groups_, J. Pure Appl. Algebra 6
   (1975), Theorem 2.4 (with the opposite sign convention for the value).
 -/
 
@@ -61,32 +70,33 @@ namespace TauCeti.ContCohomology
 
 open UpperUnitriangularGroup _root_.groupCohomology
 
-/-! ### The discrete quotient `Uₙ₊₁(R) / Z` with trivial coefficients -/
+/-! ### The discrete quotient $`U_{n+1}(R) / Z` with trivial coefficients -/
 
 variable {R : Type} [Ring R] {n : ℕ}
 
-/-- The trivial action of `Uₙ₊₁(R) / Z` on `Multiplicative R`, the coefficients of the corner
-extension class in Mathlib's group cohomology. -/
+/-- The trivial action of $`U_{n+1}(R) / Z` on {lean}`Multiplicative R`, the coefficients of the
+corner extension class in Mathlib's group cohomology. -/
 private local instance quotientCenterMulDistribMulAction :
     MulDistribMulAction (upperUnitriangularGroup (Fin (n + 1)) R ⧸
       Subgroup.center (upperUnitriangularGroup (Fin (n + 1)) R)) (Multiplicative R) :=
   trivialMulDistribMulAction _ _
 
-/-- The trivial action of `Uₙ₊₁(R) / Z` on `R`, the coefficients of the corner extension class. -/
+/-- The trivial action of $`U_{n+1}(R) / Z` on {lean}`R`, the coefficients of the corner extension
+class. -/
 private local instance quotientCenterDistribMulAction :
     DistribMulAction (upperUnitriangularGroup (Fin (n + 1)) R ⧸
       Subgroup.center (upperUnitriangularGroup (Fin (n + 1)) R)) R :=
   DistribMulAction.compHom R (1 : upperUnitriangularGroup (Fin (n + 1)) R ⧸
     Subgroup.center (upperUnitriangularGroup (Fin (n + 1)) R) →* AddMonoid.End R)
 
-/-- `Uₙ₊₁(R) / Z` acts trivially on `R`: `1 : Uₙ₊₁(R) / Z →* AddMonoid.End R` is the identity
-everywhere. -/
+/-- $`U_{n+1}(R) / Z` acts trivially on {lean}`R`: the trivial monoid homomorphism $`1` from
+$`U_{n+1}(R) / Z` to {name}`AddMonoid.End` $`R` is the identity everywhere. -/
 private theorem quotientCenter_smul (q : upperUnitriangularGroup (Fin (n + 1)) R ⧸
     Subgroup.center (upperUnitriangularGroup (Fin (n + 1)) R)) (r : R) : q • r = r :=
   congrArg (fun f : AddMonoid.End R ↦ f r) (MonoidHom.one_apply q)
 
-/-- `(AddEquiv.additiveMultiplicative R).symm` intertwines the two trivial actions of
-`Uₙ₊₁(R) / Z`, on `R` and on the representation `Additive (Multiplicative R)`. -/
+/-- {lean}`(AddEquiv.additiveMultiplicative R).symm` intertwines the two trivial actions of
+$`U_{n+1}(R) / Z`, on {lean}`R` and on the representation {lean}`Additive (Multiplicative R)`. -/
 private theorem additiveMultiplicative_symm_quotientCenter_smul
     (q : upperUnitriangularGroup (Fin (n + 1)) R ⧸
       Subgroup.center (upperUnitriangularGroup (Fin (n + 1)) R)) (r : R) :
@@ -99,8 +109,8 @@ private theorem additiveMultiplicative_symm_quotientCenter_smul
 
 variable [TopologicalSpace R] [DiscreteTopology R]
 
-/-- The corner factor set `TauCeti.UpperUnitriangularGroup.cornerFactorSet`, read additively, is a
-continuous `2`-cocycle of the discrete group `Uₙ₊₁(R) / Z`. -/
+/-- The corner factor set {name}`TauCeti.UpperUnitriangularGroup.cornerFactorSet`, read additively,
+is a continuous $`2`-cocycle of the discrete group $`U_{n+1}(R) / Z`. -/
 private theorem toAdd_cornerFactorSet_mem_Z2 [NeZero n] :
     (fun q ↦ (cornerFactorSet (R := R) (n := n) q).toAdd) ∈
       Z2 (upperUnitriangularGroup (Fin (n + 1)) R ⧸
@@ -116,14 +126,15 @@ private theorem toAdd_cornerFactorSet_mem_Z2 [NeZero n] :
 variable {Γ : Type*} [Group Γ] [TopologicalSpace Γ] [ContinuousMul Γ] [DistribMulAction Γ R]
   [ContinuousSMul Γ R] [NeZero n]
 
-/-- **The pulled-back corner class** `β*u ∈ H²(Γ, R)`: the pullback along a continuous
-homomorphism `β : Γ → Uₙ₊₁(R) / Z`, `Z` the centre, of the class
-`TauCeti.UpperUnitriangularGroup.cornerExtensionClass` of the corner extension. The class `u` is
-read in the explicit `H²` of the discrete group `Uₙ₊₁(R) / Z` through
-`TauCeti.ContCohomology.explicitH2AddEquivGroupCohomology`, and pulled back by
-`TauCeti.ContCohomology.explicitMap2`. Continuity of `β` is openness of its kernel, and the action
-of `Γ` on `R` is trivial (`htriv`). It is represented by the pullback of the corner factor set
-(`TauCeti.ContCohomology.pullbackCornerExtensionClass_eq_H2pi`). -/
+/-- *The pulled-back corner class* $`\beta\cdot u \in H^2(\Gamma, R)`: the pullback along a
+continuous homomorphism $`\beta : \Gamma \to U_{n+1}(R) / Z`, $`Z` the centre, of the class
+{name}`TauCeti.UpperUnitriangularGroup.cornerExtensionClass` of the corner extension. The class $`u`
+is read in the explicit $`H^2` of the discrete group $`U_{n+1}(R) / Z` through
+{name}`TauCeti.ContCohomology.explicitH2AddEquivGroupCohomology`, and pulled back by
+{name}`TauCeti.ContCohomology.explicitMap2`. Continuity of {lean}`β` is openness of its kernel, and
+the action of {lean}`Γ` on {lean}`R` is trivial ({lean}`htriv`). It is represented by the pullback
+of the corner factor set ({forward}`TauCeti.ContCohomology.pullbackCornerExtensionClass_eq_H2pi`).
+-/
 noncomputable def pullbackCornerExtensionClass (htriv : ∀ (g : Γ) (r : R), g • r = r)
     (β : Γ →* upperUnitriangularGroup (Fin (n + 1)) R ⧸
       Subgroup.center (upperUnitriangularGroup (Fin (n + 1)) R))
@@ -135,8 +146,9 @@ noncomputable def pullbackCornerExtensionClass (htriv : ∀ (g : Γ) (r : R), g 
       additiveMultiplicative_symm_quotientCenter_smul).symm cornerExtensionClass)
 
 omit [ContinuousMul Γ] [ContinuousSMul Γ R] in
-/-- The pullback of the corner factor set along a continuous homomorphism `β : Γ → Uₙ₊₁(R) / Z`,
-`(g, h) ↦ ∑_{0 < m < n} β(g)₀ₘ β(h)_{mn}` on representatives, is a continuous `2`-cocycle. -/
+/-- The pullback of the corner factor set along a continuous homomorphism
+$`\beta : \Gamma \to U_{n+1}(R) / Z`, $`(g, h) \mapsto \sum_{0 < m < n} \beta(g)_{0m} \beta(h)_{mn}`
+on representatives, is a continuous $`2`-cocycle. -/
 theorem toAdd_cornerFactorSet_comp_mem_Z2 [SeparatelyContinuousMul Γ]
     (htriv : ∀ (g : Γ) (r : R), g • r = r)
     (β : Γ →* upperUnitriangularGroup (Fin (n + 1)) R ⧸
@@ -155,9 +167,9 @@ theorem toAdd_cornerFactorSet_comp_mem_Z2 [SeparatelyContinuousMul Γ]
   -- The bundled `⟨β, _⟩ : Γ →ₜ* Uₙ₊₁(R) / Z` coerces to `β` by definition.
   rfl
 
-/-- **The pulled-back corner class is represented by the pulled-back factor set**: `β*u` is the
-class of `(g, h) ↦ ∑_{0 < m < n} β(g)₀ₘ β(h)_{mn}`, the corner factor set
-`TauCeti.UpperUnitriangularGroup.cornerFactorSet` read at `(β g, β h)`. -/
+/-- *The pulled-back corner class is represented by the pulled-back factor set*: $`\beta\cdot u` is
+the class of $`(g, h) \mapsto \sum_{0 < m < n} \beta(g)_{0m} \beta(h)_{mn}`, the corner factor set
+{name}`TauCeti.UpperUnitriangularGroup.cornerFactorSet` read at $`(\beta g, \beta h)`. -/
 theorem pullbackCornerExtensionClass_eq_H2pi (htriv : ∀ (g : Γ) (r : R), g • r = r)
     (β : Γ →* upperUnitriangularGroup (Fin (n + 1)) R ⧸
       Subgroup.center (upperUnitriangularGroup (Fin (n + 1)) R))
@@ -188,7 +200,7 @@ theorem pullbackCornerExtensionClass_eq_H2pi (htriv : ∀ (g : Γ) (r : R), g �
   rfl
 
 omit [ContinuousMul Γ] [ContinuousSMul Γ R] in
-/-- The value of a defining system is a continuous `2`-cocycle. -/
+/-- The value of a defining system is a continuous $`2`-cocycle. -/
 theorem DefiningSystem.value_mem_Z2 [SeparatelyContinuousMul Γ] {χ : Fin n → Γ → R}
     (htriv : ∀ (g : Γ) (r : R), g • r = r) (D : DefiningSystem Γ R n χ) : D.value ∈ Z2 Γ R := by
   have hval : D.value = -fun x : Γ × Γ ↦
@@ -197,11 +209,12 @@ theorem DefiningSystem.value_mem_Z2 [SeparatelyContinuousMul Γ] {χ : Fin n →
   rw [hval]
   exact neg_mem (toAdd_cornerFactorSet_comp_mem_Z2 htriv _ D.isOpen_ker_toQuotientLift)
 
-/-- **The value of a defining system is minus the pulled-back corner class** (Harpaz–Wittenberg,
-Proposition 2.2; Dwyer, Theorem 2.4, in the opposite sign convention). Let `R` be a discrete ring
-with trivial action. The class in `H²(Γ, R)` of the value of a defining system `D` is `-β*u`, for
-the homomorphism `β = D.toQuotientLift : Γ → Uₙ₊₁(R) / Z` attached to `D` by Dwyer's
-correspondence and the class `u` of the corner extension. -/
+/-- *The value of a defining system is minus the pulled-back corner class* (Harpaz–Wittenberg,
+Proposition 2.2; Dwyer, Theorem 2.4, in the opposite sign convention). Let {lean}`R` be a discrete
+ring with trivial action. The class in $`H^2(\Gamma, R)` of the value of a defining system {lean}`D`
+is $`-\beta\cdot u`, for the homomorphism $`\beta` = {lean}`D.toQuotientLift`, a map
+$`\Gamma \to U_{n+1}(R) / Z` attached to {lean}`D` by Dwyer's correspondence and the class $`u` of
+the corner extension. -/
 theorem DefiningSystem.H2pi_value_eq_neg_pullbackCornerExtensionClass {χ : Fin n → Γ → R}
     (htriv : ∀ (g : Γ) (r : R), g • r = r) (D : DefiningSystem Γ R n χ) :
     H2pi Γ R ⟨D.value, D.value_mem_Z2 htriv⟩ =
@@ -210,11 +223,12 @@ theorem DefiningSystem.H2pi_value_eq_neg_pullbackCornerExtensionClass {χ : Fin 
   exact congrArg (H2pi Γ R)
     (Subtype.ext (funext fun x ↦ D.value_eq_neg_toAdd_cornerFactorSet x.1 x.2))
 
-/-- **Dwyer's criterion for containing zero, through the corner extension** (Harpaz–Wittenberg,
-Corollary 2.3). Let `R` be a discrete ring with trivial action and `n ≥ 2`. The `n`-fold Massey
-product of `χ` contains zero exactly when some continuous homomorphism `β : Γ → Uₙ₊₁(R) / Z` whose
-adjacent entries are the `χ i` pulls the class of the corner extension back to zero. The
-quantifier is over lifts: one lift can pull the class back to zero while another does not. -/
+/-- *Dwyer's criterion for containing zero, through the corner extension* (Harpaz–Wittenberg,
+Corollary 2.3). Let {lean}`R` be a discrete ring with trivial action and $`n \ge 2`. The
+{lean}`n`-fold Massey product of {lean}`χ` contains zero exactly when some continuous homomorphism
+$`\beta : \Gamma \to U_{n+1}(R) / Z` whose adjacent entries are the $`\chi i` pulls the class of the
+corner extension back to zero. The quantifier is over lifts: one lift can pull the class back to
+zero while another does not. -/
 theorem masseyContainsZero_iff_exists_pullbackCornerExtensionClass_eq_zero
     (htriv : ∀ (g : Γ) (r : R), g • r = r) (hn : 2 ≤ n) (χ : Fin n → Γ → R) :
     MasseyContainsZero χ ↔

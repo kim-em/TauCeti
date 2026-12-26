@@ -10,22 +10,26 @@ public import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Limits
 public import TauCeti.GroupTheory.QuotientGroup.Map
 public import TauCeti.RepresentationTheory.Invariants
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite-quotient system of a group cohomology tower
 
-For a normal subgroup `U` of a group `G` and a `G`-representation `A`, Mathlib's
-`Rep.quotientToInvariants` makes the invariants `A^U` a representation of `G ⧸ U`, so that
-`Hⁿ(G ⧸ U, A^U)` is defined. As `U` shrinks these groups form a directed system: for `V ≤ U` the
-quotient homomorphism `G ⧸ V →* G ⧸ U` and the coefficient inclusion `A^U ↪ A^V` are a compatible
-pair in the sense of `groupCohomology.map`, and so induce
+For a normal subgroup $`U` of a group $`G` and a $`G`-representation $`A`, Mathlib's
+{name}`Rep.quotientToInvariants` makes the invariants $`A^U` a representation of $`G / U`, so that
+$`H^n(G / U, A^U)` is defined. As $`U` shrinks these groups form a directed system: for $`V \le U`
+the quotient homomorphism from $`G / V` to $`G / U` and the coefficient inclusion
+$`A^U \hookrightarrow A^V` are a compatible pair in the sense of {name}`groupCohomology.map`, and so
+induce
 
-`Hⁿ(G ⧸ U, A^U) ⟶ Hⁿ(G ⧸ V, A^V)`.
+$`H^n(G / U, A^U) \longrightarrow H^n(G / V, A^V)`.
 
-The transition maps therefore run *opposite* to the quotient homomorphisms, and the system is a
+The transition maps therefore run _opposite_ to the quotient homomorphisms, and the system is a
 functor on the opposite of the index poset. This file builds it over the open normal subgroups of
 a topological group, which is the index poset the profinite colimit theorem uses. That theorem —
-that the colimit of this system computes the continuous cohomology of `G` — needs `G` profinite
+that the colimit of this system computes the continuous cohomology of $`G` — needs $`G` profinite
 and the coefficients discrete, and is not stated here: no construction or law below assumes
 either hypothesis, and no comparison map to continuous cohomology is constructed.
 
@@ -34,65 +38,73 @@ describe; the references below state the colimit theorem this system is the sour
 
 ## Main definitions
 
-* `TauCeti.ContCohomology.continuousFiniteQuotientMap G hVU`: the quotient homomorphism
-  `TauCeti.QuotientGroup.mapOfLE`, bundled as a continuous homomorphism when `U` and `V` are open
-  normal subgroups.
-* `TauCeti.transitionPair A hVU`: the compatible pair assembled from the two.
-* `TauCeti.finiteLevelTransition A hVU n`: the induced map `Hⁿ(G ⧸ U, A^U) ⟶ Hⁿ(G ⧸ V, A^V)`.
-* `TauCeti.finiteLevelFunctor k U n`: the `U`-level `A ↦ Hⁿ(G ⧸ U, A^U)` as a functor of the
-  coefficient representation.
-* `TauCeti.finiteQuotientSystem A n`: the system as a functor
-  `(OpenNormalSubgroup G)ᵒᵖ ⥤ ModuleCat k`.
-* `TauCeti.finiteQuotientSystemFunctor k G n`: the same system, as a functor of the coefficient
-  representation.
+* {forward}`TauCeti.ContCohomology.continuousFiniteQuotientMap` applied to $`G` and hVU: the
+  quotient homomorphism {name}`TauCeti.QuotientGroup.mapOfLE`, bundled as a continuous homomorphism
+  when $`U` and $`V` are open normal subgroups.
+* {forward}`TauCeti.transitionPair` applied to $`A` and hVU: the compatible pair assembled from the
+  two.
+* {forward}`TauCeti.finiteLevelTransition` applied to $`A`, hVU and $`n`: the induced map
+  $`H^n(G / U, A^U) \longrightarrow H^n(G / V, A^V)`.
+* {forward}`TauCeti.finiteLevelFunctor` applied to $`k`, $`U` and $`n`: the $`U`-level
+  $`A \mapsto H^n(G / U, A^U)` as a functor of the coefficient representation.
+* {forward}`TauCeti.finiteQuotientSystem` applied to $`A` and $`n`: the system as a functor
+  $`(\operatorname{OpenNormalSubgroup}(G))^{\mathrm{op}} \to \operatorname{ModuleCat}(k)`.
+* {forward}`TauCeti.finiteQuotientSystemFunctor` applied to $`k`, $`G` and $`n`: the same system, as
+  a functor of the coefficient representation.
 
 ## Main statements
 
-* `TauCeti.toFiniteQuotientFunctor_map_hom_hom`: the group half of the system is exactly the
-  tower of Mathlib's `ProfiniteGrp.toFiniteQuotientFunctor`.
-* `TauCeti.invariantsInclusion_equivariant`: the coefficient inclusion is equivariant after
-  restriction along `QuotientGroup.mapOfLE`, which is what makes `transitionPair` a compatible pair.
-* `TauCeti.finiteLevelTransition_refl` and `TauCeti.finiteLevelTransition_comp`: the two functor
-  laws, which are what make the transition maps a system on the opposite poset.
-* `TauCeti.transitionPair_naturality` and `TauCeti.finiteLevelTransition_naturality`: a morphism
-  of coefficients commutes with the transition pairs, and hence with the transition maps.
+* {forward}`TauCeti.toFiniteQuotientFunctor_map_hom_hom`: the group half of the system is exactly
+  the tower of Mathlib's {name}`ProfiniteGrp.toFiniteQuotientFunctor`.
+* {forward}`TauCeti.invariantsInclusion_equivariant`: the coefficient inclusion is equivariant after
+  restriction along {name (full := TauCeti.QuotientGroup.mapOfLE)}`QuotientGroup.mapOfLE`, which is
+  what makes {forward (full := TauCeti.transitionPair)}`transitionPair` a compatible pair.
+* {forward}`TauCeti.finiteLevelTransition_refl` and {forward}`TauCeti.finiteLevelTransition_comp`:
+  the two functor laws, which are what make the transition maps a system on the opposite poset.
+* {forward}`TauCeti.transitionPair_naturality` and
+  {forward}`TauCeti.finiteLevelTransition_naturality`: a morphism of coefficients commutes with the
+  transition pairs, and hence with the transition maps.
 
 ## Implementation notes
 
-Everything except the continuous quotient map, the two `OpenNormalSubgroup`-indexed functors,
-and the comparison theorem is stated for arbitrary normal subgroups `V ≤ U` of an arbitrary
+Everything except the continuous quotient map, the two {name}`OpenNormalSubgroup`-indexed functors,
+and the comparison theorem is stated for arbitrary normal subgroups $`V \le U` of an arbitrary
 group, since that is all the proofs use. Openness makes the source of the continuous quotient map
-discrete and supplies the index poset `OpenNormalSubgroup G`. Profiniteness enters only in
-`TauCeti.toFiniteQuotientFunctor_map_hom_hom`, which quantifies over an object of
-`ProfiniteGrp` because it compares with a functor Mathlib defines on that category; it is a
+discrete and supplies the index poset {name}`OpenNormalSubgroup` $`G`. Profiniteness enters only in
+{forward}`TauCeti.toFiniteQuotientFunctor_map_hom_hom`, which quantifies over an object of
+{name}`ProfiniteGrp` because it compares with a functor Mathlib defines on that category; it is a
 hypothesis of no construction and of no transition law here. What the later colimit theorem adds,
-over this same index poset, is profiniteness of `G` as an unbundled hypothesis together with
+over this same index poset, is profiniteness of $`G` as an unbundled hypothesis together with
 discreteness of the coefficients, in order to identify the colimit with continuous cohomology.
 
-The group half of the transition pairs is `TauCeti.QuotientGroup.mapOfLE`, which is generic
-quotient-group infrastructure and lives in `TauCeti.GroupTheory.QuotientGroup.Map`: it is the
-canonical transition map of the system of quotient groups of `G`, and of the systems built from
-those quotients, not of this one only, and this file consumes it together with its `_mk`, `_refl`
-and `_comp` lemmas.
+The group half of the transition pairs is {name}`TauCeti.QuotientGroup.mapOfLE`, which is generic
+quotient-group infrastructure and lives in {module}`TauCeti.GroupTheory.QuotientGroup.Map`: it is
+the canonical transition map of the system of quotient groups of $`G`, and of the systems built from
+those quotients, not of this one only, and this file consumes it together with its lemmas
+{name}`TauCeti.QuotientGroup.mapOfLE_mk`, {name}`TauCeti.QuotientGroup.mapOfLE_refl` and
+{name}`TauCeti.QuotientGroup.mapOfLE_comp`.
 
-`transitionPair` and `finiteLevelTransition` keep their bodies sealed:
-they are characterized by their `_hom_toLinearMap`, `_eq_map` and functor-law
-lemmas, so no consumer needs to unfold a body. The three functors
-are `@[expose]` instead, because the *statement* of a functor's `map` lemma does not elaborate
-with the body sealed: the left-hand side lives in `F.obj A ⟶ F.obj B` and the right-hand side in
-the type the `obj` field reduces to, so without the body the characteristic lemma cannot even be
-written down.
+{forward (full := TauCeti.transitionPair)}`transitionPair` and
+{forward (full := TauCeti.finiteLevelTransition)}`finiteLevelTransition` keep their bodies sealed:
+they are characterized by {forward}`TauCeti.transitionPair_hom_toLinearMap`,
+{forward}`TauCeti.finiteLevelTransition_eq_map` and their functor-law lemmas, so no consumer needs
+to unfold a body. The three functors are {attr}`@[expose]` instead, because the _statement_ of
+a functor's {attr}`map` lemma does not elaborate with the body sealed: the left-hand side lives in
+$`F(A) \longrightarrow F(B)` and the right-hand side in the type the {name}`Prefunctor.obj` field
+reduces to, so without the body the characteristic lemma cannot even be written down.
 
-The colimit theorems are separate (`FiniteQuotient/Colimit.lean` for the explicit low-degree
-complex, `FiniteQuotient/AllDegreeColimit.lean` for the canonical object in every degree); the
-system built here uses neither the explicit complex nor its comparison with the canonical object,
-and uses the shared `Rep.invariantsInclusion` from `RepresentationTheory/Invariants.lean` for the
-coefficient maps.
+The colimit theorems are separate
+({module -checked}`TauCeti.RepresentationTheory.Homological.ContCohomology.FiniteQuotient.Colimit`
+for the explicit low-degree complex,
+{module -checked}`TauCeti.RepresentationTheory.Homological.ContCohomology.FiniteQuotient.AllDegreeColimit`
+for the canonical object in every degree); the system built here uses neither the explicit complex
+nor its comparison with the canonical object, and uses the shared {name}`Rep.invariantsInclusion`
+from {module}`Mathlib.RepresentationTheory.Invariants` for the coefficient maps.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, (1.2.5).
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Cor. 6.5.6(a).
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, (1.2.5).
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Cor. 6.5.6(a).
 -/
 
 public section
@@ -109,27 +121,28 @@ namespace ContCohomology
 variable (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 variable {U V W : OpenNormalSubgroup G}
 
-/-- The quotient homomorphism `G ⧸ V → G ⧸ U`, bundled with its automatic continuity for open
+/-- The quotient homomorphism $`G / V \to G / U`, bundled with its automatic continuity for open
 normal subgroups. -/
 def continuousFiniteQuotientMap (hVU : V ≤ U) :
     G ⧸ V.toSubgroup →ₜ* G ⧸ U.toSubgroup where
   toMonoidHom := QuotientGroup.mapOfLE hVU
   continuous_toFun := continuous_of_discreteTopology
 
-/-- The map `G ⧸ V → G ⧸ U` sends the class of `g` to the class of `g`. -/
+/-- The map $`G / V \to G / U` sends the class of {lean}`g` to the class of {lean}`g`. -/
 @[simp]
 theorem continuousFiniteQuotientMap_mk (hVU : V ≤ U) (g : G) :
     continuousFiniteQuotientMap G hVU (g : G ⧸ V.toSubgroup) = (g : G ⧸ U.toSubgroup) :=
   QuotientGroup.mapOfLE_mk hVU g
 
-/-- The map `G ⧸ U → G ⧸ U` along `U ≤ U` is the identity. -/
+/-- The map $`G / U \to G / U` along $`U \le U` is the identity. -/
 @[simp]
 theorem continuousFiniteQuotientMap_refl (U : OpenNormalSubgroup G) :
     continuousFiniteQuotientMap G (le_refl U) = ContinuousMonoidHom.id _ := by
   ext q
   exact DFunLike.congr_fun QuotientGroup.mapOfLE_refl q
 
-/-- The maps between finite quotients compose: `G ⧸ W → G ⧸ V → G ⧸ U` is `G ⧸ W → G ⧸ U`. -/
+/-- The maps between finite quotients compose: $`G / W \to G / V \to G / U` is $`G / W \to G / U`.
+-/
 @[simp]
 theorem continuousFiniteQuotientMap_comp (hWV : W ≤ V) (hVU : V ≤ U) :
     (continuousFiniteQuotientMap G hVU).comp (continuousFiniteQuotientMap G hWV) =
@@ -137,8 +150,8 @@ theorem continuousFiniteQuotientMap_comp (hWV : W ≤ V) (hVU : V ≤ U) :
   ext q
   exact DFunLike.congr_fun (QuotientGroup.mapOfLE_comp hWV hVU) q
 
-/-- The quotient homomorphism `G → G ⧸ U` factors through every deeper quotient: for `V ≤ U` it is
-the transition map `G ⧸ V → G ⧸ U` after `G → G ⧸ V`. -/
+/-- The quotient homomorphism $`G \to G / U` factors through every deeper quotient: for $`V \le U`
+it is the transition map $`G / V \to G / U` after $`G \to G / V`. -/
 @[simp]
 theorem continuousFiniteQuotientMap_comp_quotientMk (hVU : V ≤ U) :
     (continuousFiniteQuotientMap G hVU).comp (Subgroup.quotientMkContinuousMonoidHom V.toSubgroup) =
@@ -154,10 +167,11 @@ section Transition
 
 variable {U V W : Subgroup G} [U.Normal] [V.Normal] [W.Normal]
 
-/-- Equivariance of the coefficient inclusion after restriction along `QuotientGroup.mapOfLE`: the
-`G ⧸ U`-action on `A^U`, pulled back along `G ⧸ V →* G ⧸ U`, agrees with the `G ⧸ V`-action on
-`A^V`. This holds because the action of `g` on `A^U` depends only on the class of `g` modulo any
-subgroup of `U`, and it is what makes `TauCeti.transitionPair` well typed. -/
+/-- Equivariance of the coefficient inclusion after restriction along {name}`QuotientGroup.mapOfLE`:
+the $`G / U`-action on $`A^U`, pulled back along {lean}`G ⧸ V →* G ⧸ U`, agrees with the
+$`G / V`-action on $`A^V`. This holds because the action of $`g` on $`A^U` depends only on the class
+of $`g` modulo any subgroup of {lean}`U`, and it is what makes {forward}`TauCeti.transitionPair`
+well typed. -/
 theorem invariantsInclusion_equivariant (hVU : V ≤ U) (x : G ⧸ V)
     (m : invariants (A.ρ.comp U.subtype)) :
     A.invariantsInclusion hVU
@@ -166,27 +180,28 @@ theorem invariantsInclusion_equivariant (hVU : V ≤ U) (x : G ⧸ V)
   induction x using QuotientGroup.induction_on with
   | _ g => ext; simp
 
-/-- A transition pair of the finite-quotient system, assembled from `TauCeti.QuotientGroup.mapOfLE`
-and `Rep.invariantsInclusion`. -/
+/-- A transition pair of the finite-quotient system, assembled from
+{name}`TauCeti.QuotientGroup.mapOfLE` and {name}`Rep.invariantsInclusion`. -/
 noncomputable def transitionPair (hVU : V ≤ U) :
     Rep.res (QuotientGroup.mapOfLE hVU) (A.quotientToInvariants U) ⟶ A.quotientToInvariants V :=
   Rep.ofHom ⟨A.invariantsInclusion hVU,
     fun x ↦ LinearMap.ext (invariantsInclusion_equivariant A hVU x)⟩
 
-/-- The underlying linear map of the transition pair is the inclusion `A^U ↪ A^V`. -/
+/-- The underlying linear map of the transition pair is the inclusion $`A^U \hookrightarrow A^V`. -/
 @[simp]
 theorem transitionPair_hom_toLinearMap (hVU : V ≤ U) :
     (transitionPair A hVU).hom.toLinearMap = A.invariantsInclusion hVU :=
   (rfl)
 
-/-- The transition map of the finite-quotient system: `Hⁿ(G ⧸ U, A^U) ⟶ Hⁿ(G ⧸ V, A^V)` for
-normal subgroups `V ≤ U`, induced by `TauCeti.transitionPair`. -/
+/-- The transition map of the finite-quotient system:
+$`H^n(G / U, A^U) \longrightarrow H^n(G / V, A^V)` for normal subgroups $`V \le U`, induced by
+{name}`TauCeti.transitionPair`. -/
 noncomputable def finiteLevelTransition (hVU : V ≤ U) (n : ℕ) :
     groupCohomology (A.quotientToInvariants U) n ⟶
       groupCohomology (A.quotientToInvariants V) n :=
   groupCohomology.map (QuotientGroup.mapOfLE hVU) (transitionPair A hVU) n
 
-/-- The transition map is `groupCohomology.map` along the transition pair. -/
+/-- The transition map is {name}`groupCohomology.map` along the transition pair. -/
 theorem finiteLevelTransition_eq_map (hVU : V ≤ U) (n : ℕ) :
     finiteLevelTransition A hVU n =
       groupCohomology.map (QuotientGroup.mapOfLE hVU) (transitionPair A hVU) n :=
@@ -203,9 +218,10 @@ theorem finiteLevelTransition_refl (U : Subgroup G) [U.Normal] (n : ℕ) :
     (Rep.hom_id (A.quotientToInvariants U))).trans
     (Representation.IntertwiningMap.toLinearMap_id (A.quotientToInvariants U).ρ)).symm
 
-/-- The second functor law: for `W ≤ V ≤ U` the transition from the `U`-level to the `W`-level is
-the composite through the `V`-level. With `TauCeti.finiteLevelTransition_refl` this says the
-finite-quotient system is a functor on the opposite of the poset of normal subgroups. -/
+/-- The second functor law: for $`W \le V \le U` the transition from the {lean}`U`-level to the
+{lean}`W`-level is the composite through the {lean}`V`-level. With
+{name}`TauCeti.finiteLevelTransition_refl` this says the finite-quotient system is a functor on the
+opposite of the poset of normal subgroups. -/
 @[reassoc]
 theorem finiteLevelTransition_comp (hWV : W ≤ V) (hVU : V ≤ U) (n : ℕ) :
     finiteLevelTransition A (hWV.trans hVU) n =
@@ -225,23 +241,23 @@ section Coefficients
 variable {A} {B C : Rep k G} {U V : Subgroup G} [U.Normal] [V.Normal]
 
 variable (k) in
-/-- The `U`-level of the finite-quotient system, as a functor of the coefficients: the composite
-of Mathlib's `Rep.quotientToInvariantsFunctor` with `groupCohomology.functor`, sending a
-`G`-representation `A` to `Hⁿ(G ⧸ U, A^U)`. Its `map` is the coefficient half of the
-functoriality of the whole system, and it is the source of Mathlib's inflation natural
-transformation `groupCohomology.infNatTrans`. -/
+/-- The {lean}`U`-level of the finite-quotient system, as a functor of the coefficients: the
+composite of Mathlib's {name}`Rep.quotientToInvariantsFunctor` with {name}`groupCohomology.functor`,
+sending a {lean}`G`-representation $`A` to $`H^n(G / U, A^U)`. Its {attr}`map` is the coefficient
+half of the functoriality of the whole system, and it is the source of Mathlib's inflation natural
+transformation {name}`groupCohomology.infNatTrans`. -/
 @[expose] noncomputable def finiteLevelFunctor (U : Subgroup G) [U.Normal] (n : ℕ) :
     Rep k G ⥤ ModuleCat.{u} k :=
   Rep.quotientToInvariantsFunctor k U ⋙ groupCohomology.functor k (G ⧸ U) n
 
-/-- `finiteLevelFunctor k U n` sends `A` to `Hⁿ(G ⧸ U, A^U)`. -/
+/-- {lean}`finiteLevelFunctor k U n` sends {lean}`A` to $`H^n(G / U, A^U)`. -/
 @[simp]
 theorem finiteLevelFunctor_obj (U : Subgroup G) [U.Normal] (n : ℕ) (A : Rep k G) :
     (finiteLevelFunctor k U n).obj A = groupCohomology (A.quotientToInvariants U) n :=
   (rfl)
 
-/-- `finiteLevelFunctor k U n` sends `f : A ⟶ B` to the map `Hⁿ(G ⧸ U, A^U) ⟶ Hⁿ(G ⧸ U, B^U)`
-induced by `f` on `U`-invariants. -/
+/-- {lean}`finiteLevelFunctor k U n` sends $`f : A \longrightarrow B` to the map
+$`H^n(G / U, A^U) \longrightarrow H^n(G / U, B^U)` induced by {lean}`f` on {lean}`U`-invariants. -/
 @[simp]
 theorem finiteLevelFunctor_map (U : Subgroup G) [U.Normal] (n : ℕ) (f : A ⟶ B) :
     (finiteLevelFunctor k U n).map f =
@@ -250,11 +266,12 @@ theorem finiteLevelFunctor_map (U : Subgroup G) [U.Normal] (n : ℕ) (f : A ⟶ 
   (rfl)
 
 /-- The coefficient square of the finite-quotient system: a transition pair is natural in the
-coefficients. Applying a morphism `f : A ⟶ B` on `V`-invariants after the inclusion `A^U ↪ A^V`
-is applying it on `U`-invariants and then including `B^U ↪ B^V`; both composites send `m : A^U`
-to `f m`. It is stated on the underlying linear maps because that is the form in which
-`groupCohomology.map_congr` compares two compatible pairs, and it is the substance of
-`TauCeti.finiteLevelTransition_naturality`. -/
+coefficients. Applying a morphism $`f : A \longrightarrow B` on {lean}`V`-invariants after the
+inclusion $`A^U \hookrightarrow A^V` is applying it on {lean}`U`-invariants and then including
+$`B^U \hookrightarrow B^V`; both composites send $`m : A^U` to $`f(m)`. It is stated on the
+underlying linear maps because that is the form in which {name}`groupCohomology.map_congr` compares
+two compatible pairs, and it is the substance of
+{forward}`TauCeti.finiteLevelTransition_naturality`. -/
 theorem transitionPair_naturality (f : A ⟶ B) (hVU : V ≤ U) :
     ((Rep.resFunctor (MonoidHom.id (G ⧸ V))).map (transitionPair A hVU) ≫
           (Rep.quotientToInvariantsFunctor k V).map f).hom.toLinearMap =
@@ -268,8 +285,8 @@ theorem transitionPair_naturality (f : A ⟶ B) (hVU : V ≤ U) :
   simp only [LinearMap.codRestrict_apply, LinearMap.coe_comp, IntertwiningMap.coe_toLinearMap,
     Submodule.coe_subtype, Function.comp_apply, Rep.invariantsInclusion_apply_coe]
 
-/-- A morphism of coefficients commutes with the transition maps of the finite-quotient system.
-This is the naturality of `TauCeti.finiteQuotientSystem` in the coefficient representation. -/
+/-- A morphism of coefficients commutes with the transition maps of the finite-quotient system. This
+is the naturality of {forward}`TauCeti.finiteQuotientSystem` in the coefficient representation. -/
 theorem finiteLevelTransition_naturality (f : A ⟶ B) (hVU : V ≤ U) (n : ℕ) :
     finiteLevelTransition A hVU n ≫ (finiteLevelFunctor k V n).map f =
       (finiteLevelFunctor k U n).map f ≫ finiteLevelTransition B hVU n := by
@@ -293,7 +310,7 @@ section System
 variable [TopologicalSpace G]
 
 /-- The tower of quotient homomorphisms of the finite-quotient system is Mathlib's
-`ProfiniteGrp.toFiniteQuotientFunctor`. Its arrows run from the smaller subgroup to the larger
+{name}`ProfiniteGrp.toFiniteQuotientFunctor`. Its arrows run from the smaller subgroup to the larger
 one, which is why the cohomological system below is indexed by the opposite category. -/
 theorem toFiniteQuotientFunctor_map_hom_hom (P : ProfiniteGrp.{u})
     {U V : OpenNormalSubgroup P} (f : V ⟶ U) :
@@ -303,12 +320,13 @@ theorem toFiniteQuotientFunctor_map_hom_hom (P : ProfiniteGrp.{u})
   induction q using QuotientGroup.induction_on with
   | _ g => exact (QuotientGroup.mapOfLE_mk (leOfHom f) g).symm
 
-/-- The finite-quotient system of a `G`-representation `A`: the functor sending an open normal
-subgroup `U` of `G` to `Hⁿ(G ⧸ U, A^U)`, with `TauCeti.finiteLevelTransition` for its arrows.
+/-- The finite-quotient system of a {lean}`G`-representation {lean}`A`: the functor sending an open
+normal subgroup $`U` of {lean}`G` to $`H^n(G / U, A^U)`, with {name}`TauCeti.finiteLevelTransition`
+for its arrows.
 
-The index category is the *opposite* of `OpenNormalSubgroup G` because the transition maps run
-from the `U`-level to the `V`-level for `V ≤ U`, opposite to the quotient homomorphisms
-`G ⧸ V → G ⧸ U` of `ProfiniteGrp.toFiniteQuotientFunctor`. -/
+The index category is the _opposite_ of {lean}`OpenNormalSubgroup G` because the transition maps run
+from the $`U`-level to the $`V`-level for $`V \le U`, opposite to the quotient homomorphisms
+$`G / V \to G / U` of {name}`ProfiniteGrp.toFiniteQuotientFunctor`. -/
 @[expose] noncomputable def finiteQuotientSystem (n : ℕ) :
     (OpenNormalSubgroup G)ᵒᵖ ⥤ ModuleCat.{u} k where
   obj U := groupCohomology (A.quotientToInvariants U.unop.toSubgroup) n
@@ -316,15 +334,15 @@ from the `U`-level to the `V`-level for `V ≤ U`, opposite to the quotient homo
   map_id _ := finiteLevelTransition_refl A _ n
   map_comp f g := finiteLevelTransition_comp A (leOfHom g.unop) (leOfHom f.unop) n
 
-/-- The finite-quotient system of `A` sends `U` to `Hⁿ(G ⧸ U, A^U)`. -/
+/-- The finite-quotient system of {lean}`A` sends {lean}`U` to $`H^n(G / U, A^U)`. -/
 @[simp]
 theorem finiteQuotientSystem_obj (n : ℕ) (U : (OpenNormalSubgroup G)ᵒᵖ) :
     (finiteQuotientSystem A n).obj U =
       groupCohomology (A.quotientToInvariants U.unop.toSubgroup) n :=
   (rfl)
 
-/-- The finite-quotient system of `A` sends an inclusion `V ≤ U` to the transition map `Hⁿ(G ⧸ U,
-A^U) ⟶ Hⁿ(G ⧸ V, A^V)`. -/
+/-- The finite-quotient system of {lean}`A` sends an inclusion $`V \le U` to the transition map
+$`H^n(G / U, A^U) \longrightarrow H^n(G / V, A^V)`. -/
 @[simp]
 theorem finiteQuotientSystem_map (n : ℕ) {U V : (OpenNormalSubgroup G)ᵒᵖ} (f : U ⟶ V) :
     (finiteQuotientSystem A n).map f = finiteLevelTransition A (leOfHom f.unop) n :=
@@ -332,7 +350,7 @@ theorem finiteQuotientSystem_map (n : ℕ) {U V : (OpenNormalSubgroup G)ᵒᵖ} 
 
 variable (k G) in
 /-- The finite-quotient system as a functor of the coefficient representation: this packages
-`TauCeti.finiteQuotientSystem` together with the naturality of its transition maps in the
+{name}`TauCeti.finiteQuotientSystem` together with the naturality of its transition maps in the
 coefficients. -/
 @[expose] noncomputable def finiteQuotientSystemFunctor (n : ℕ) :
     Rep k G ⥤ ((OpenNormalSubgroup G)ᵒᵖ ⥤ ModuleCat.{u} k) where
@@ -343,14 +361,14 @@ coefficients. -/
   map_comp f g :=
     NatTrans.ext <| funext fun U => (finiteLevelFunctor k U.unop.toSubgroup n).map_comp f g
 
-/-- `finiteQuotientSystemFunctor k G n` sends `A` to its finite-quotient system. -/
+/-- {lean}`finiteQuotientSystemFunctor k G n` sends {lean}`A` to its finite-quotient system. -/
 @[simp]
 theorem finiteQuotientSystemFunctor_obj (n : ℕ) (A : Rep k G) :
     (finiteQuotientSystemFunctor k G n).obj A = finiteQuotientSystem A n :=
   (rfl)
 
-/-- At `U`, the finite-quotient system of `f : A ⟶ B` is the map `Hⁿ(G ⧸ U, A^U) ⟶ Hⁿ(G ⧸ U, B^U)`
-induced by `f`. -/
+/-- At {lean}`U`, the finite-quotient system of $`f : A \longrightarrow B` is the map
+$`H^n(G / U, A^U) \longrightarrow H^n(G / U, B^U)` induced by {lean}`f`. -/
 @[simp]
 theorem finiteQuotientSystemFunctor_map_app (n : ℕ) {A B : Rep k G} (f : A ⟶ B)
     (U : (OpenNormalSubgroup G)ᵒᵖ) :

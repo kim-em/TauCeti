@@ -6,72 +6,85 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Inflation.Comparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical continuous-cohomology system over the open normal subgroups
 
-Let `G` be a topological group acting on a discrete module `M`. For every open normal
-subgroup `U`, the fixed points `M^U` are a discrete module over `G ⧸ U`, and hence have canonical
-continuous cohomology in every degree. If `V ≤ U`, compatible-pair functoriality along
-`G ⧸ V → G ⧸ U` and `M^U → M^V` gives a transition map
+Let $`G` be a topological group acting on a discrete module $`M`. For every open normal
+subgroup $`U`, the fixed points $`M^U` are a discrete module over $`G / U`, and hence have canonical
+continuous cohomology in every degree. If $`V \le U`, compatible-pair functoriality along
+$`G / V \to G / U` and $`M^U \to M^V` gives a transition map
 
-```text
+```
 Hⁿ(G ⧸ U, M^U) ⟶ Hⁿ(G ⧸ V, M^V).
 ```
 
-This file assembles those maps into a functor on `(OpenNormalSubgroup G)ᵒᵖ` and constructs the
-canonical cocone whose legs are inflation followed by inclusion of fixed points. The assertion that
-this cocone is colimiting, `TauCeti.ContCohomology.continuousFiniteQuotientColimit` in
-`FiniteQuotient.AllDegreeColimit`, needs compactness of `G`, continuity of the action and the
-all-degree descent argument; it is deliberately separate from the construction here, which needs
-neither.
+This file assembles those maps into a functor on
+$`(\operatorname{OpenNormalSubgroup}(G))^{\mathrm{op}}` and constructs the canonical cocone whose
+legs are inflation followed by inclusion of fixed points. The assertion that this cocone is
+colimiting,
+{name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.FiniteQuotient.AllDegreeColimit")}`TauCeti.ContCohomology.continuousFiniteQuotientColimit`
+in the module FiniteQuotient.AllDegreeColimit, needs compactness of $`G`, continuity of the action
+and the all-degree descent argument; it is deliberately separate from the construction here, which
+needs neither.
 
-Nothing below assumes that the quotients `G ⧸ U` are finite, and none of them need be: for an open
-normal subgroup `U` the quotient `G ⧸ U` is discrete, so it is finite when `G` is compact, but
-without compactness it may be finite or infinite.
-The declarations nevertheless carry `finiteQuotient` in their names, after the tower of quotients
-they are indexed by and in step with the explicit low-degree systems of `FiniteQuotient.Explicit`,
-which are built under these same hypotheses.
+Nothing below assumes that the quotients $`G / U` are finite, and none of them need be: for an open
+normal subgroup $`U` the quotient $`G / U` is discrete, so it is finite when $`G` is compact, but
+without compactness it may be finite or infinite. The declarations nevertheless carry
+{lit}`finiteQuotient` in their names, after the tower of quotients they are indexed by and in step
+with the explicit low-degree systems of the module FiniteQuotient.Explicit, which are built under
+these same hypotheses.
 
 The construction is the canonical, all-degree counterpart of the explicit systems in degrees zero,
-one and two in `FiniteQuotient.Explicit`. It follows the finite-quotient system of Neukirch–Schmidt–
-Wingberg, *Cohomology of Number Fields*, (1.2.5), and Ribes–Zalesskii, *Profinite Groups*,
-Corollary 6.5.6(a).
+one and two in the module FiniteQuotient.Explicit. It follows the finite-quotient system of
+Neukirch–Schmidt– Wingberg, _Cohomology of Number Fields_, (1.2.5), and Ribes–Zalesskii, _Profinite
+Groups_, Corollary 6.5.6(a).
 
 ## Main definitions
 
-* `TauCeti.ContCohomology.continuousFiniteQuotientTransition`: the canonical transition map in
-  every degree.
-* `TauCeti.ContCohomology.continuousFiniteQuotientSystem`: the resulting system on
-  `(OpenNormalSubgroup G)ᵒᵖ`.
-* `TauCeti.ContCohomology.continuousFiniteQuotientComparison`: the inflation-and-inclusion legs.
-* `TauCeti.ContCohomology.continuousFiniteQuotientCocone`: those legs as a cocone with apex
-  `Hⁿ(G, M)`.
+* {forward}`TauCeti.ContCohomology.continuousFiniteQuotientTransition`: the canonical transition map
+  in every degree.
+* {forward}`TauCeti.ContCohomology.continuousFiniteQuotientSystem`: the resulting system on
+  $`(\operatorname{OpenNormalSubgroup}(G))^{\mathrm{op}}`.
+* {forward}`TauCeti.ContCohomology.continuousFiniteQuotientComparison`: the inflation-and-inclusion
+  legs.
+* {forward}`TauCeti.ContCohomology.continuousFiniteQuotientCocone`: those legs as a cocone with apex
+  $`H^n(G, M)`.
 
 ## Main statements
 
-* `TauCeti.ContCohomology.continuousFiniteQuotientTransition_eq_map` and
-  `TauCeti.ContCohomology.continuousFiniteQuotientComparisonApp_eq_map`: the characteristic
+* {forward}`TauCeti.ContCohomology.continuousFiniteQuotientTransition_eq_map` and
+  {forward}`TauCeti.ContCohomology.continuousFiniteQuotientComparisonApp_eq_map`: the characteristic
   equations of the two maps, identifying each with the compatible-pair pullback
-  `ContinuousCohomology.resMap` it is built from, so that no consumer unfolds either body.
-* `TauCeti.ContCohomology.continuousFiniteQuotientTransition_refl` and
-  `continuousFiniteQuotientTransition_comp`: the two functor laws.
-* `TauCeti.ContCohomology.continuousFiniteQuotientTransition_comp_comparisonApp`: comparison
-  through a deeper quotient agrees with direct comparison, which is the cocone condition.
+  {name}`ContinuousCohomology.resMap` it is built from, so that no consumer unfolds either body.
+* {forward}`TauCeti.ContCohomology.continuousFiniteQuotientTransition_refl` and
+  {forward (full := TauCeti.ContCohomology.continuousFiniteQuotientTransition_comp)}`continuousFiniteQuotientTransition_comp`:
+  the two functor laws.
+* {forward}`TauCeti.ContCohomology.continuousFiniteQuotientTransition_comp_comparisonApp`:
+  comparison through a deeper quotient agrees with direct comparison, which is the cocone condition.
 
 ## Implementation notes
 
-The comparison legs are *defined* as the existing all-degree inflation map
-`TauCeti.ContinuousCohomology.infl` after the coefficient dictionary
-`TauCeti.ofDiscreteModuleQuotient`, rather than rebuilt from a compatible pair;
-`TauCeti.ContCohomology.coeffMap_ofDiscreteModuleQuotient_comp_infl` supplies the compatible-pair
-presentation, which is what `continuousFiniteQuotientComparisonApp_eq_map` records.
+The comparison legs are _defined_ as the existing all-degree inflation map
+{name}`TauCeti.ContinuousCohomology.infl` after the coefficient dictionary
+{name}`TauCeti.ofDiscreteModuleQuotient`, rather than rebuilt from a compatible pair;
+{name}`TauCeti.ContCohomology.coeffMap_ofDiscreteModuleQuotient_comp_infl` supplies the
+compatible-pair presentation, which is what
+{forward (full := TauCeti.ContCohomology.continuousFiniteQuotientComparisonApp_eq_map)}`continuousFiniteQuotientComparisonApp_eq_map`
+records.
 
 Every definition keeps its body sealed and is characterized by lemmas. As for
-`explicitFiniteQuotientSystem0_map` in `FiniteQuotient.Explicit`, the characteristic lemmas of the
-system's arrows, the comparison legs and the cocone legs are stated across the `eqToHom`
-transports given by the object and point equations, since with the bodies sealed a morphism out
-of `F.obj U` (or into `c.pt`) does not have the type of the map it is built from.
+{name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.FiniteQuotient.Explicit")}`TauCeti.ContCohomology.explicitFiniteQuotientSystem0_map`
+in
+{module -checked}`TauCeti.RepresentationTheory.Homological.ContCohomology.FiniteQuotient.Explicit`,
+the characteristic lemmas of the system's arrows, the comparison legs and the cocone legs are
+stated across the {name (full := CategoryTheory.eqToHom)}`eqToHom`
+transports given by the object and point equations, since with the bodies sealed a morphism out of
+$`F(U)` (or into {name}`CategoryTheory.Limits.Cocone.pt` of $`c`) does not have the type of the map
+it is built from.
 -/
 
 public section
@@ -90,8 +103,8 @@ section Transition
 
 variable {U V W : OpenNormalSubgroup G}
 
-/-- The coefficient morphism in the canonical transition from the `U`-level to the `V`-level, for
-`V ≤ U`. Its underlying map is the inclusion `M^U → M^V`. -/
+/-- The coefficient morphism in the canonical transition from the {lean}`U`-level to the
+{lean}`V`-level, for $`V \le U`. Its underlying map is the inclusion $`M^U \to M^V`. -/
 def continuousFiniteQuotientPair (hVU : V ≤ U) :
     TopRep.res (continuousFiniteQuotientMap G hVU : G ⧸ V.toSubgroup →*
         G ⧸ U.toSubgroup)
@@ -113,7 +126,7 @@ def continuousFiniteQuotientPair (hVU : V ≤ U) :
       q • fixedPointsInclusion hVU m
     exact fixedPointsInclusion_continuousFiniteQuotientMap_smul G M hVU q m)
 
-/-- The coefficient pair acts as the inclusion `M^U → M^V` on underlying elements. -/
+/-- The coefficient pair acts as the inclusion $`M^U \to M^V` on underlying elements. -/
 @[simp]
 theorem continuousFiniteQuotientPair_hom_apply (hVU : V ≤ U)
     (m : FixedPoints.addSubgroup U.toSubgroup M) :
@@ -168,7 +181,7 @@ private theorem continuousFiniteQuotientPair_comp (hWV : W ≤ V) (hVU : V ≤ U
   exact DFunLike.congr_fun (fixedPointsInclusion_comp_fixedPointsInclusion hVU hWV) m
 
 /-- The canonical continuous-cohomology transition
-`Hⁿ(G ⧸ U, M^U) ⟶ Hⁿ(G ⧸ V, M^V)` for `V ≤ U`. -/
+$`H^n(G / U, M^U) \longrightarrow H^n(G / V, M^V)` for $`V \le U`. -/
 noncomputable def continuousFiniteQuotientTransition (hVU : V ≤ U) (n : ℕ) :
     continuousCohomology n
         (ofDiscreteModule ℤ (G ⧸ U.toSubgroup) (FixedPoints.addSubgroup U.toSubgroup M)) ⟶
@@ -177,8 +190,8 @@ noncomputable def continuousFiniteQuotientTransition (hVU : V ≤ U) (n : ℕ) :
   _root_.ContinuousCohomology.resMap (continuousFiniteQuotientMap G hVU)
     (continuousFiniteQuotientPair G M hVU) n
 
-/-- **The characteristic equation of the canonical transition**: it is the compatible-pair pullback
-along the quotient homomorphism `G ⧸ V → G ⧸ U` and the inclusion `M^U → M^V`. -/
+/-- *The characteristic equation of the canonical transition*: it is the compatible-pair pullback
+along the quotient homomorphism $`G / V \to G / U` and the inclusion $`M^U \to M^V`. -/
 theorem continuousFiniteQuotientTransition_eq_map (hVU : V ≤ U) (n : ℕ) :
     continuousFiniteQuotientTransition G M hVU n =
       _root_.ContinuousCohomology.resMap (continuousFiniteQuotientMap G hVU)
@@ -195,8 +208,8 @@ theorem continuousFiniteQuotientTransition_refl (U : OpenNormalSubgroup G) (n : 
   refine TauCeti.ContinuousCohomology.map_congr
     (continuousFiniteQuotientMap_refl G U) (continuousFiniteQuotientPair_refl G M U) n
 
-/-- For `W ≤ V ≤ U`, the canonical transition from the `U`-level to the `W`-level is the
-composite through the `V`-level. -/
+/-- For $`W \le V \le U`, the canonical transition from the {lean}`U`-level to the {lean}`W`-level
+is the composite through the {lean}`V`-level. -/
 @[reassoc]
 theorem continuousFiniteQuotientTransition_comp (hWV : W ≤ V) (hVU : V ≤ U) (n : ℕ) :
     continuousFiniteQuotientTransition G M (hWV.trans hVU) n =
@@ -212,9 +225,9 @@ end Transition
 
 section System
 
-/-- The canonical system over the open normal subgroups of `G` in degree `n`. It sends `U` to
-`Hⁿ(G ⧸ U, M^U)` and an inclusion `V ≤ U` to compatible-pair pullback from the `U`-level to
-the `V`-level. -/
+/-- The canonical system over the open normal subgroups of {lean}`G` in degree {lean}`n`. It sends
+$`U` to $`H^n(G / U, M^U)` and an inclusion $`V \le U` to compatible-pair pullback from the
+$`U`-level to the $`V`-level. -/
 noncomputable def continuousFiniteQuotientSystem (n : ℕ) :
     (OpenNormalSubgroup G)ᵒᵖ ⥤ TopModuleCat.{u} ℤ where
   obj U := continuousCohomology n
@@ -225,7 +238,7 @@ noncomputable def continuousFiniteQuotientSystem (n : ℕ) :
   map_comp f g := continuousFiniteQuotientTransition_comp G M
     (leOfHom g.unop) (leOfHom f.unop) n
 
-/-- The object at `U` of the canonical system is `Hⁿ(G ⧸ U, M^U)`. -/
+/-- The object at {lean}`U` of the canonical system is $`H^n(G / U, M^U)`. -/
 @[simp]
 theorem continuousFiniteQuotientSystem_obj (n : ℕ) (U : OpenNormalSubgroup G) :
     (continuousFiniteQuotientSystem G M n).obj (Opposite.op U) =
@@ -250,9 +263,9 @@ section Cocone
 
 variable {U V : OpenNormalSubgroup G}
 
-/-- The comparison map from the `U`-level into `Hⁿ(G, M)`: the coefficient dictionary
-`TauCeti.ofDiscreteModuleQuotient`, which reads `M^U` as the canonical `U`-invariants of `M`,
-followed by canonical inflation along `G → G ⧸ U`. -/
+/-- The comparison map from the {lean}`U`-level into $`H^n(G, M)`: the coefficient dictionary
+{name}`TauCeti.ofDiscreteModuleQuotient`, which reads $`M^U` as the canonical {lean}`U`-invariants
+of {lean}`M`, followed by canonical inflation along $`G \to G / U`. -/
 noncomputable def continuousFiniteQuotientComparisonApp (U : OpenNormalSubgroup G) (n : ℕ) :
     continuousCohomology n
         (ofDiscreteModule ℤ (G ⧸ U.toSubgroup) (FixedPoints.addSubgroup U.toSubgroup M)) ⟶
@@ -260,9 +273,9 @@ noncomputable def continuousFiniteQuotientComparisonApp (U : OpenNormalSubgroup 
   TauCeti.ContinuousCohomology.coeffMap (ofDiscreteModuleQuotient G M U.toSubgroup) n ≫
     TauCeti.ContinuousCohomology.infl U.toSubgroup (ofDiscreteModule ℤ G M) n
 
-/-- **The characteristic equation of the comparison map**: in every degree it is the
-compatible-pair pullback along the quotient homomorphism `G → G ⧸ U` and the inclusion
-`M^U → M`. -/
+/-- *The characteristic equation of the comparison map*: in every degree it is the
+compatible-pair pullback along the quotient homomorphism $`G \to G / U` and the inclusion
+$`M^U \to M`. -/
 theorem continuousFiniteQuotientComparisonApp_eq_map (U : OpenNormalSubgroup G) (n : ℕ) :
     continuousFiniteQuotientComparisonApp G M U n =
       _root_.ContinuousCohomology.resMap (Subgroup.quotientMkContinuousMonoidHom U.toSubgroup)
@@ -272,8 +285,8 @@ theorem continuousFiniteQuotientComparisonApp_eq_map (U : OpenNormalSubgroup G) 
           U.toSubgroup.fixedPoints_subtype_quotientMk_smul) n :=
   coeffMap_ofDiscreteModuleQuotient_comp_infl G M U.toSubgroup n
 
-/-- Passing from the `U`-level through a deeper `V`-level and then comparing with `Hⁿ(G, M)`
-is the direct comparison from the `U`-level. -/
+/-- Passing from the {lean}`U`-level through a deeper {lean}`V`-level and then comparing with
+$`H^n(G, M)` is the direct comparison from the {lean}`U`-level. -/
 @[reassoc]
 theorem continuousFiniteQuotientTransition_comp_comparisonApp (hVU : V ≤ U) (n : ℕ) :
     continuousFiniteQuotientTransition G M hVU n ≫
@@ -301,7 +314,7 @@ theorem continuousFiniteQuotientTransition_comp_comparisonApp (hVU : V ≤ U) (n
       V.toSubgroup.fixedPoints_subtype_quotientMk_smul (fixedPointsInclusion hVU m)]
   exact coe_fixedPointsInclusion hVU m
 
-/-- The inflation-and-inclusion comparison maps from every level into `Hⁿ(G, M)`, assembled as a
+/-- The inflation-and-inclusion comparison maps from every level into $`H^n(G, M)`, assembled as a
 natural transformation to the constant functor. -/
 noncomputable def continuousFiniteQuotientComparison (n : ℕ) :
     continuousFiniteQuotientSystem G M n ⟶
@@ -311,8 +324,8 @@ noncomputable def continuousFiniteQuotientComparison (n : ℕ) :
   naturality _ _ f := continuousFiniteQuotientTransition_comp_comparisonApp G M
     (leOfHom f.unop) n
 
-/-- Under the object identification at `U`, the comparison natural transformation at `U` is
-canonical inflation and inclusion from the `U`-level. -/
+/-- Under the object identification at {lean}`U`, the comparison natural transformation at {lean}`U`
+is canonical inflation and inclusion from the {lean}`U`-level. -/
 @[simp]
 theorem continuousFiniteQuotientComparison_app (n : ℕ) (U : OpenNormalSubgroup G) :
     eqToHom (continuousFiniteQuotientSystem_obj G M n U).symm ≫
@@ -320,22 +333,22 @@ theorem continuousFiniteQuotientComparison_app (n : ℕ) (U : OpenNormalSubgroup
       continuousFiniteQuotientComparisonApp G M U n :=
   (rfl)
 
-/-- The canonical cocone over the open-normal-subgroup system in degree `n`, with point `Hⁿ(G, M)`
-and legs the inflation-and-inclusion comparisons. -/
+/-- The canonical cocone over the open-normal-subgroup system in degree {lean}`n`, with point
+$`H^n(G, M)` and legs the inflation-and-inclusion comparisons. -/
 noncomputable def continuousFiniteQuotientCocone (n : ℕ) :
     Limits.Cocone (continuousFiniteQuotientSystem G M n) where
   pt := continuousCohomology n (ofDiscreteModule ℤ G M)
   ι := continuousFiniteQuotientComparison G M n
 
-/-- The point of the canonical cocone is `Hⁿ(G, M)`. -/
+/-- The point of the canonical cocone is $`H^n(G, M)`. -/
 @[simp]
 theorem continuousFiniteQuotientCocone_pt (n : ℕ) :
     (continuousFiniteQuotientCocone G M n).pt =
       continuousCohomology n (ofDiscreteModule ℤ G M) :=
   (rfl)
 
-/-- Under the object and point identifications, the leg of the canonical cocone at `U` is canonical
-inflation and inclusion from the `U`-level. -/
+/-- Under the object and point identifications, the leg of the canonical cocone at {lean}`U` is
+canonical inflation and inclusion from the {lean}`U`-level. -/
 @[simp]
 theorem continuousFiniteQuotientCocone_ι_app (n : ℕ) (U : OpenNormalSubgroup G) :
     eqToHom (continuousFiniteQuotientSystem_obj G M n U).symm ≫

@@ -9,40 +9,52 @@ public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LongExact
 
 import TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle
 import TauCeti.RepresentationTheory.Rep.TensorShortExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-cocycles and extensions of the trivial representation
 
-Let `G` be a group, `k` a commutative ring and `A` a representation of `G` over `k`. A one-cocycle
-`c : G → A` defines the extension `0 ⟶ A ⟶ A × k ⟶ k ⟶ 0` of the trivial representation `k` by
-`A`, with `g (a, t) = (ρ g a + t • c g, t)` (`groupCohomology.cocycleExtension`); the lift `(0, 1)`
-of `1` has coboundary `g ↦ (c g, 0)`, so the connecting homomorphism sends `1 ∈ H⁰(G, k)` to the
-class of `c`, and every class in `H¹(G, A)` is the class of an extension. Conversely, in any short
-exact sequence `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0`, a lift `y` of an invariant `z` gives a cocycle `x` of `X₁`
-with `f (x g) = g y - y`, whose class is `δ z`; Mathlib's `groupCohomology.δ₀_apply` computes `δ z`
-from such an `x`, and exactness provides it. Conversely every cocycle of class `δ z` arises so from
-some lift of `z`, since changing the lift by `f v` changes `x` by the coboundary of `v`.
+Let $`G` be a group, $`k` a commutative ring and $`A` a representation of $`G` over $`k`. A
+one-cocycle $`c : G \to A` defines the extension
+$`0 \longrightarrow A \longrightarrow A \times k \longrightarrow k \longrightarrow 0` of the trivial
+representation $`k` by $`A`, with $`g (a, t) = (\rho g a + t \cdot c g, t)`
+({forward}`groupCohomology.cocycleExtension`); the lift $`(0, 1)` of $`1` has coboundary
+$`g \mapsto (c g, 0)`, so the connecting homomorphism sends $`1 \in H^0(G, k)` to the class of $`c`,
+and every class in $`H^1(G, A)` is the class of an extension. Conversely, in any short exact
+sequence $`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0`, a lift
+$`y` of an invariant $`z` gives a cocycle $`x` of $`X_1` with $`f(x(g)) = g y - y`, whose class is
+$`\delta z`; Mathlib's {name}`groupCohomology.δ₀_apply` computes $`\delta z` from such an $`x`, and
+exactness provides it. Conversely every cocycle of class $`\delta z` arises so from some lift of
+$`z`, since changing the lift by $`f(v)` changes $`x` by the coboundary of $`v`.
 
-Tau Ceti's `Representation.cocycleExtension` is the analogous extension of a trivial representation
-`W` by a family `W →ₗ[F] ρ.periodCocycles B` of period-trivialized cocycles over a field `F`; the
-construction here takes an arbitrary one-cocycle over a commutative ring and quotient `k`, as
-needed for the connecting homomorphism `H⁰(G, k) ⟶ H¹(G, A)`.
+Tau Ceti's
+{name (scope := "TauCeti.RepresentationTheory.PeriodRing.Cocycle.Basic")}`Representation.cocycleExtension`
+is the analogous extension of a trivial representation $`W` by an $`F`-linear family
+$`W \to_{F} Z_B(\rho)` of period-trivialized cocycles
+{name (scope := "TauCeti.RepresentationTheory.PeriodRing.Cocycle.Basic")}`Representation.periodCocycles`
+over a field $`F`; the construction here takes an arbitrary
+one-cocycle over a commutative ring and quotient $`k`, as needed for the connecting homomorphism
+$`H^0(G, k) \longrightarrow H^1(G, A)`.
 
 ## Main definitions
 
-* `groupCohomology.cocycleExtension`: the representation on `A × k` defined by a one-cocycle.
-* `groupCohomology.cocycleExtensionSES`: the short exact sequence `0 ⟶ A ⟶ A × k ⟶ k ⟶ 0`.
+* {forward}`groupCohomology.cocycleExtension`: the representation on $`A \times k` defined by a
+  one-cocycle.
+* {forward}`groupCohomology.cocycleExtensionSES`: the short exact sequence
+  $`0 \longrightarrow A \longrightarrow A \times k \longrightarrow k \longrightarrow 0`.
 
 ## Main results
 
-* `groupCohomology.cocycleExtensionSES_shortExact`: the sequence is short exact.
-* `groupCohomology.cocycleExtensionSES_X₂_ρ_apply`: the action on its middle term.
-* `groupCohomology.δ_cocycleExtensionSES`: its connecting homomorphism sends `1` to the class
-  of `c`.
-* `groupCohomology.exists_comp_eq_d₀₁_and_δ_eq`: the connecting class of an invariant `z` is the
-  class of the cocycle `x` with `f (x g) = g y - y`, for any lift `y` of `z`.
-* `groupCohomology.exists_lift_comp_eq_d₀₁_of_H1π_eq_δ`: every cocycle `c` of class `δ z` has
-  `f (c g) = g y - y` for some lift `y` of `z`.
+* {forward}`groupCohomology.cocycleExtensionSES_shortExact`: the sequence is short exact.
+* {forward}`groupCohomology.cocycleExtensionSES_X₂_ρ_apply`: the action on its middle term.
+* {forward}`groupCohomology.δ_cocycleExtensionSES`: its connecting homomorphism sends $`1` to the
+  class of $`c`.
+* {forward}`groupCohomology.exists_comp_eq_d₀₁_and_δ_eq`: the connecting class of an invariant $`z`
+  is the class of the cocycle $`x` with $`f(x(g)) = g y - y`, for any lift $`y` of $`z`.
+* {forward}`groupCohomology.exists_lift_comp_eq_d₀₁_of_H1π_eq_δ`: every cocycle $`c` of class
+  $`\delta z` has $`f(c(g)) = g y - y` for some lift $`y` of $`z`.
 -/
 
 public section
@@ -55,24 +67,28 @@ namespace groupCohomology
 
 variable {k G : Type u} [CommRing k] [Group G] {A : Rep.{u} k G}
 
-/-- The **extension of the trivial representation `k` by `A` defined by a one-cocycle `c`**: the
-representation of `G` on `A × k` with `g (a, t) = (ρ g a + t • c g, t)`. -/
+/-- The *extension of the trivial representation {lean}`k` by {lean}`A` defined by a one-cocycle
+{lean}`c`*: the representation of {lean}`G` on $`A \times k` with
+$`g (a, t) = (\rho g a + t \cdot c g, t)`. -/
 noncomputable def cocycleExtension (c : cocycles₁ A) : Representation k G (A × k) where
   toFun g := ((A.ρ g).coprod (LinearMap.toSpanSingleton k A (c g))).prod (LinearMap.snd k A k)
   map_one' := LinearMap.ext fun p ↦ Prod.ext (by simp) rfl
   map_mul' g h := LinearMap.ext fun p ↦ Prod.ext (by
     simp [cocycles₁_map_mul, smul_add, add_assoc]) rfl
 
-/-- The action on the extension of a one-cocycle `c`: `g (a, t) = (ρ g a + t • c g, t)`. -/
+/-- The action on the extension of a one-cocycle {lean}`c`:
+$`g (a, t) = (\rho g a + t \cdot c g, t)`. -/
 @[simp]
 theorem cocycleExtension_apply (c : cocycles₁ A) (g : G) (p : A × k) :
     cocycleExtension c g p = (A.ρ g p.1 + p.2 • c g, p.2) := by
   simp [cocycleExtension]
 
-/-- The **short exact sequence `0 ⟶ A ⟶ A × k ⟶ k ⟶ 0` of a one-cocycle `c`**, with `G` acting on
-`A × k` through `groupCohomology.cocycleExtension c` and trivially on `k`; the maps are
-`a ↦ (a, 0)` and `(a, t) ↦ t`. The body is exposed so that statements can name the endpoints of
-its connecting homomorphism. -/
+/-- The *short exact sequence
+$`0 \longrightarrow A \longrightarrow A \times k \longrightarrow k \longrightarrow 0` of a
+one-cocycle {lean}`c`*, with {lean}`G` acting on $`A \times k` through
+{lean}`groupCohomology.cocycleExtension c` and trivially on {lean}`k`; the maps are
+$`a \mapsto (a, 0)` and $`(a, t) \mapsto t`. The body is exposed so that statements can name the
+endpoints of its connecting homomorphism. -/
 @[expose] noncomputable def cocycleExtensionSES (c : cocycles₁ A) : ShortComplex (Rep.{u} k G) where
   X₁ := A
   X₂ := Rep.of (cocycleExtension c)
@@ -86,33 +102,35 @@ its connecting homomorphism. -/
     ext a
     rfl
 
-/-- The first map of the sequence of a cocycle is `a ↦ (a, 0)`. -/
+/-- The first map of the sequence of a cocycle is $`a \mapsto (a, 0)`. -/
 @[simp]
 theorem cocycleExtensionSES_f_hom_apply (c : cocycles₁ A) (a : A) :
     (cocycleExtensionSES c).f.hom a = ((a, 0) : A × k) :=
   rfl
 
-/-- The last map of the sequence of a cocycle is `(a, t) ↦ t`. -/
+/-- The last map of the sequence of a cocycle is $`(a, t) \mapsto t`. -/
 @[simp]
 theorem cocycleExtensionSES_g_hom_apply (c : cocycles₁ A) (p : A × k) :
     (cocycleExtensionSES c).g.hom p = p.2 :=
   rfl
 
-/-- The action on the middle term of the sequence of a one-cocycle `c` is
-`g (a, t) = (ρ g a + t • c g, t)`. -/
+/-- The action on the middle term of the sequence of a one-cocycle {lean}`c` is
+$`g (a, t) = (\rho g a + t \cdot c g, t)`. -/
 @[simp]
 theorem cocycleExtensionSES_X₂_ρ_apply (c : cocycles₁ A) (g : G) (p : A × k) :
     (cocycleExtensionSES c).X₂.ρ g p = (A.ρ g p.1 + p.2 • c g, p.2) :=
   cocycleExtension_apply c g p
 
-/-- The sequence `0 ⟶ A ⟶ A × k ⟶ k ⟶ 0` of a one-cocycle is short exact. -/
+/-- The sequence
+$`0 \longrightarrow A \longrightarrow A \times k \longrightarrow k \longrightarrow 0` of a
+one-cocycle is short exact. -/
 theorem cocycleExtensionSES_shortExact (c : cocycles₁ A) : (cocycleExtensionSES c).ShortExact where
   exact := (exact_iff_function_exact _).2 (Function.Exact.inl_snd (R := k) (M := A) (N := k))
   mono_f := (Rep.mono_iff_injective _).2 LinearMap.inl_injective
   epi_g := (Rep.epi_iff_surjective _).2 LinearMap.snd_surjective
 
-/-- In the sequence of a one-cocycle `c`, the lift `(0, 1)` of `1` has coboundary
-`g ↦ (c g, 0)`, the image of `c`. -/
+/-- In the sequence of a one-cocycle {lean}`c`, the lift $`(0, 1)` of $`1` has coboundary
+$`g \mapsto (c g, 0)`, the image of {lean}`c`. -/
 theorem cocycleExtensionSES_f_comp (c : cocycles₁ A) :
     (cocycleExtensionSES c).f.hom ∘ ⇑c =
       (d₀₁ (cocycleExtensionSES c).X₂).hom ((0 : A), (1 : k)) := by
@@ -122,9 +140,9 @@ theorem cocycleExtensionSES_f_comp (c : cocycles₁ A) :
   change ((c g, 0) : A × k) = cocycleExtension c g (0, 1) - (0, 1)
   simp
 
-/-- **The extension of a one-cocycle represents its cohomology class.** The connecting
-homomorphism of the sequence `0 ⟶ A ⟶ A × k ⟶ k ⟶ 0` of a one-cocycle `c` sends
-`1 ∈ H⁰(G, k)` to the class of `c` in `H¹(G, A)`. -/
+/-- *The extension of a one-cocycle represents its cohomology class.* The connecting homomorphism of
+the sequence $`0 \longrightarrow A \longrightarrow A \times k \longrightarrow k \longrightarrow 0`
+of a one-cocycle {lean}`c` sends $`1 \in H^0(G, k)` to the class of {lean}`c` in $`H^1(G, A)`. -/
 @[simp]
 theorem δ_cocycleExtensionSES (c : cocycles₁ A) :
     δ (cocycleExtensionSES_shortExact c) 0 1 rfl
@@ -133,9 +151,11 @@ theorem δ_cocycleExtensionSES (c : cocycles₁ A) :
   (δ₀_apply _ _ ((0 : A), (1 : k)) (cocycleExtensionSES_g_hom_apply c _) (⇑c)
     (cocycleExtensionSES_f_comp c)).trans rfl
 
-/-- **The connecting class of an invariant through a lift.** Let `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` be a short
-exact sequence of representations, `z ∈ X₃` invariant and `y ∈ X₂` a lift of `z`. Then there is a
-one-cocycle `x` of `X₁` with `f (x g) = g y - y` for all `g`, and `δ z` is the class of `x`. -/
+/-- *The connecting class of an invariant through a lift.* Let
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` be a short exact
+sequence of representations, $`z \in X_3` invariant and $`y \in X_2` a lift of {lean}`z`. Then there
+is a one-cocycle $`x` of $`X_1` with $`f(x(g)) = g y - y` for all $`g`, and $`\delta z` is the class
+of $`x`. -/
 theorem exists_comp_eq_d₀₁_and_δ_eq {S : ShortComplex (Rep.{u} k G)} (hS : S.ShortExact)
     (z : S.X₃.ρ.invariants) {y : S.X₂} (hy : S.g.hom y = z) :
     ∃ x : cocycles₁ S.X₁, S.f.hom ∘ ⇑x = (d₀₁ S.X₂).hom y ∧
@@ -148,10 +168,12 @@ theorem exists_comp_eq_d₀₁_and_δ_eq {S : ShortComplex (Rep.{u} k G)} (hS : 
   have hx' : S.f.hom ∘ x = (d₀₁ S.X₂).hom y := funext hx
   exact ⟨⟨x, mem_cocycles₁_of_comp_eq_d₀₁ hS hx'⟩, hx', δ₀_apply hS z y hy x hx'⟩
 
-/-- **Every cocycle representing a connecting class comes from a lift.** Let
-`0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` be a short exact sequence of representations, `z ∈ X₃` invariant and `c`
-a one-cocycle of `X₁` whose class is `δ z`. Then some lift `y ∈ X₂` of `z` has
-`f (c g) = g y - y` for all `g`. -/
+/-- *Every cocycle representing a connecting class comes from a lift.* Let
+$`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` be a short exact
+sequence of representations, $`z \in X_3` invariant and {lean}`c` a one-cocycle of $`X_1` whose
+class is $`\delta z`. Then some lift $`y \in X_2` of {lean}`z` has $`f(c(g)) = g y - y` for all
+$`g`.
+-/
 theorem exists_lift_comp_eq_d₀₁_of_H1π_eq_δ {S : ShortComplex (Rep.{u} k G)} (hS : S.ShortExact)
     (z : S.X₃.ρ.invariants) {c : cocycles₁ S.X₁}
     (hc : H1π S.X₁ c = δ hS 0 1 rfl ((H0Iso S.X₃).inv z)) :

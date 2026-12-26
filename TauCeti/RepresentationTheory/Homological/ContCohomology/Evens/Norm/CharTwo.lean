@@ -12,53 +12,61 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.DegreeZero
 import TauCeti.RepresentationTheory.Tensor.Induction.ChangeTransversal.Resolution
 import TauCeti.RepresentationTheory.Tensor.Induction.Cochain
 import TauCeti.RepresentationTheory.Tensor.Induction.Cup.DiagonalClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Evens norm with coefficients in a discrete commutative ring of characteristic two
 
-Let `U` be a compact open subgroup of finite index `l` in a topological group `G`, and let `A` be a
-discrete commutative `G`-ring in which `2 = 0`, read as the coefficient object
-`TauCeti.ofDiscreteModule ℤ G A`. Evens' norm, or multiplicative transfer, is the function
+Let $`U` be a compact open subgroup of finite index $`l` in a topological group $`G`, and let $`A`
+be a discrete commutative $`G`-ring in which $`2 = 0`, read as the coefficient object
+{name}`TauCeti.ofDiscreteModule` over $`\mathbb{Z}` of $`G` and $`A`.
+Evens' norm, or multiplicative transfer, is the function
 
 ```
 N_U^G : Hⁿ(U, A) → H^{l n}(G, A)
 ```
 
-sending the class of a homogeneous cocycle `z` to the class of its diagonal tensor `z ⊗ ⋯ ⊗ z` in
-the tensor-induced resolution (`TauCeti.smoothTensorInducedDiagonalClass`), a class with values in
-the tensor-induced ring `⨂_{G ⧸ U} A`, pushed forward along Evens' twisted multiplication
-`a₁ ⊗ ⋯ ⊗ a_l ↦ t₁a₁ ⋯ t_l a_l` (`TauCeti.smoothTensorInducedMulHom`). Because `2 = 0` in `A`, the
-tensor-induced resolution is a complex and no sign enters, so the norm is defined in every degree.
-The class depends only on the cohomology class of `z` and not on the transversal. The norm is not
-additive, and its signature uses `→` between the underlying types.
+sending the class of a homogeneous cocycle $`z` to the class of its diagonal tensor
+$`z \otimes \cdots \otimes z` in the tensor-induced resolution
+({name}`TauCeti.smoothTensorInducedDiagonalClass`), a class with values in the tensor-induced ring
+$`\bigotimes_{G / U} A`, pushed forward along Evens' twisted multiplication
+$`a_1 \otimes \cdots \otimes a_l \mapsto t_1a_1 \cdots t_l a_l`
+({name}`TauCeti.smoothTensorInducedMulHom`). Because $`2 = 0` in $`A`, the tensor-induced resolution
+is a complex and no sign enters, so the norm is defined in every degree. The class depends only on
+the cohomology class of $`z` and not on the transversal. The norm is not additive, and its signature
+uses $`\to` between the underlying types.
 
-With trivial `𝔽₂` coefficients, `OpenSubgroup.evensNorm` is defined by the same diagonal tensor,
-normalized by multiplying the tensor factors. Here the coefficients carry an arbitrary continuous
-action by ring automorphisms, which the twisted multiplication takes into account.
+With trivial $`\mathbb{F}_2` coefficients,
+{name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Evens.Norm.Basic")}`OpenSubgroup.evensNorm`
+is defined by the same diagonal tensor, normalized by multiplying the tensor factors. Here the
+coefficients carry an arbitrary continuous action by ring automorphisms, which the twisted
+multiplication takes into account.
 
 ## Main definitions
 
-* `OpenSubgroup.evensNormCharTwo`: the Evens norm `Hⁿ(U, A) → H^{l n}(G, A)`.
+* {forward}`OpenSubgroup.evensNormCharTwo`: the Evens norm $`H^n(U, A) \to H^{l n}(G, A)`.
 
 ## Main results
 
-* `OpenSubgroup.evensNormCharTwo_cochainClass`: the norm of the class of a homogeneous cocycle is
-  the pushed-forward class of its diagonal tensor, computed with any transversal.
-* `OpenSubgroup.evensNormCharTwo_gradedCohomologyClass`: the same for a cocycle of the total
-  coinduced resolution.
-* `OpenSubgroup.evensNormCharTwo_zero`: the norm of zero is zero.
-* `OpenSubgroup.evensNormCharTwo_degreeZeroClass`: in degree zero the norm is the multiplicative
-  norm `a ↦ ∏ x : G ⧸ U, t(x) • a` from `A^U` to `A^G`.
-* `OpenSubgroup.evensNormCharTwo_degreeZeroClass_one`: the normalization `N_U^G 1 = 1`.
-* `OpenSubgroup.evensNormCharTwo_cup`: the norm is multiplicative, `N(x ⌣ y) = N x ⌣ N y`, for the
-  cup product of the multiplication of `A`.
+* {forward}`OpenSubgroup.evensNormCharTwo_cochainClass`: the norm of the class of a homogeneous
+  cocycle is the pushed-forward class of its diagonal tensor, computed with any transversal.
+* {forward}`OpenSubgroup.evensNormCharTwo_gradedCohomologyClass`: the same for a cocycle of the
+  total coinduced resolution.
+* {forward}`OpenSubgroup.evensNormCharTwo_zero`: the norm of zero is zero.
+* {forward}`OpenSubgroup.evensNormCharTwo_degreeZeroClass`: in degree zero the norm is the
+  multiplicative norm $`a \mapsto \prod_{x \in G / U} t(x) \cdot a` from $`A^U` to $`A^G`.
+* {forward}`OpenSubgroup.evensNormCharTwo_degreeZeroClass_one`: the normalization $`N_U^G 1 = 1`.
+* {forward}`OpenSubgroup.evensNormCharTwo_cup`: the norm is multiplicative,
+  $`N(x \smile y) = N(x) \smile N(y)`, for the cup product of the multiplication of $`A`.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
-  Trans. Amer. Math. Soc. **108** (1963), §§5–6.
-* A. Kozlowski, *The Evens–Kahn formula for the total Stiefel–Whitney class*, Proc. Amer. Math.
-  Soc. **91** (1984), §2, for the characteristic-two norm in every degree.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
+  Trans. Amer. Math. Soc. *108* (1963), §§5–6.
+* A. Kozlowski, _The Evens–Kahn formula for the total Stiefel–Whitney class_, Proc. Amer. Math.
+  Soc. *91* (1984), §2, for the characteristic-two norm in every degree.
 -/
 
 public section
@@ -79,13 +87,13 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 omit [IsTopologicalGroup G] [U.toSubgroup.FiniteIndex] [CompactSpace U.toSubgroup]
   [Fintype (G ⧸ U.toSubgroup)] [ContinuousSMul G A] in
 include hA in
-/-- Every element of the coefficient carrier `ofDiscreteModule ℤ U A`, whose additive group is that
-of `A`, is its own negative. -/
+/-- Every element of the coefficient carrier {lean}`ofDiscreteModule ℤ U A`, whose additive group is
+that of {lean}`A`, is its own negative. -/
 private theorem add_self_eq_zero (a : (ofDiscreteModule ℤ U.toSubgroup A).V) : a + a = 0 :=
   hA a
 
-/-- The class of the diagonal tensor of a homogeneous cocycle of `U` with values in `A`, pushed
-forward to `A` along Evens's twisted multiplication for the transversal `t`. -/
+/-- The class of the diagonal tensor of a homogeneous cocycle of {lean}`U` with values in {lean}`A`,
+pushed forward to {lean}`A` along Evens's twisted multiplication for the transversal {lean}`t`. -/
 private noncomputable def normCocycleClass (t : U.toSubgroup.LeftTransversal) {n : ℕ}
     (z : (TopRep.homogeneousCochains (ofDiscreteModule ℤ U.toSubgroup A)).X n)
     (hz : ((TopRep.homogeneousCochains (ofDiscreteModule ℤ U.toSubgroup A)).d n (n + 1)).hom z =
@@ -132,12 +140,13 @@ private theorem normCocycleClass_eq_of_cochainClass_eq (t : U.toSubgroup.LeftTra
       ⟨ofDiscreteModule ℤ U.toSubgroup A, ofDiscreteModule_isSmoothDiscrete ℤ U.toSubgroup A⟩
       (add_self_eq_zero U A hA) z z' hz hz' h)
 
-/-- **The Evens norm in characteristic two** `N_U^G : Hⁿ(U, A) → H^{l n}(G, A)`, for a discrete
-commutative `G`-ring `A` in which `2 = 0` and `l` the index of `U`: the class of the diagonal
-tensor `z ⊗ ⋯ ⊗ z` of a homogeneous cocycle `z` representing the class, pushed forward along
-Evens's twisted multiplication `a₁ ⊗ ⋯ ⊗ a_l ↦ t₁a₁ ⋯ t_l a_l`, computed with the default
-transversal. By `OpenSubgroup.evensNormCharTwo_cochainClass` neither the representative nor the
-transversal matters. It is a function and not an additive map. -/
+/-- *The Evens norm in characteristic two* $`N_U^G : H^n(U, A) \to H^{l n}(G, A)`, for a discrete
+commutative {lean}`G`-ring {lean}`A` in which $`2 = 0` and $`l` the index of {lean}`U`: the class of
+the diagonal tensor $`z \otimes \cdots \otimes z` of a homogeneous cocycle $`z` representing the
+class, pushed forward along Evens's twisted multiplication
+$`a_1 \otimes \cdots \otimes a_l \mapsto t_1a_1 \cdots t_l a_l`, computed with the default
+transversal. By {forward}`OpenSubgroup.evensNormCharTwo_cochainClass` neither the representative nor
+the transversal matters. It is a function and not an additive map. -/
 noncomputable def evensNormCharTwo {n : ℕ}
     (x : continuousCohomology n (ofDiscreteModule ℤ U.toSubgroup A)) :
     continuousCohomology (Fintype.card (G ⧸ U.toSubgroup) * n) (ofDiscreteModule ℤ G A) :=
@@ -146,9 +155,9 @@ noncomputable def evensNormCharTwo {n : ℕ}
 
 -- The `show` reads `hA` on the carrier of `ofDiscreteModule ℤ U A`, the form the diagonal class
 -- takes; that carrier is `A` with its additive structure, but only up to unfolding.
-/-- **The defining equation of the Evens norm in characteristic two:** the norm of the class of a
-homogeneous cocycle `z` is the class of its diagonal tensor in the tensor-induced resolution,
-pushed forward along Evens's twisted multiplication, computed with any transversal `t`. -/
+/-- *The defining equation of the Evens norm in characteristic two:* the norm of the class of a
+homogeneous cocycle {lean}`z` is the class of its diagonal tensor in the tensor-induced resolution,
+pushed forward along Evens's twisted multiplication, computed with any transversal {lean}`t`. -/
 theorem evensNormCharTwo_cochainClass (t : U.toSubgroup.LeftTransversal) {n : ℕ}
     (z : (TopRep.homogeneousCochains (ofDiscreteModule ℤ U.toSubgroup A)).X n)
     (hz : ((TopRep.homogeneousCochains (ofDiscreteModule ℤ U.toSubgroup A)).d n (n + 1)).hom z =
@@ -183,10 +192,10 @@ theorem evensNormCharTwo_zero (n : ℕ) :
 
 -- The `show` reads `hA` on the carrier of `ofDiscreteModule ℤ U A`, as in
 -- `OpenSubgroup.evensNormCharTwo_cochainClass`.
-/-- **The Evens norm in characteristic two of a cocycle of the total resolution.** For a
-homogeneous cocycle `w` of degree `n` of the total coinduced resolution of `A`, fixed by `U`, the
-norm of its class is the class of its diagonal tensor `w ⊗ ⋯ ⊗ w`, pushed forward along Evens's
-twisted multiplication, computed with any transversal `t`. -/
+/-- *The Evens norm in characteristic two of a cocycle of the total resolution.* For a homogeneous
+cocycle {lean}`w` of degree {lean}`n` of the total coinduced resolution of {lean}`A`, fixed by
+{lean}`U`, the norm of its class is the class of its diagonal tensor $`w \otimes \cdots \otimes w`,
+pushed forward along Evens's twisted multiplication, computed with any transversal {lean}`t`. -/
 theorem evensNormCharTwo_gradedCohomologyClass (t : U.toSubgroup.LeftTransversal) {n : ℕ}
     {w : (ofDiscreteModule ℤ U.toSubgroup A).gradedResolutionModule}
     (hw : w ∈ (ofDiscreteModule ℤ U.toSubgroup A).gradedResolutionPiece n)
@@ -210,9 +219,11 @@ theorem evensNormCharTwo_gradedCohomologyClass (t : U.toSubgroup.LeftTransversal
   rw [ContinuousCohomology.degreeCast_rfl, Iso.refl_hom, ConcreteCategory.id_apply,
     evensNormCharTwo_cochainClass U A hA t]
 
-/-- **The Evens norm in characteristic two of a degree-zero class** is the multiplicative norm: for
-`a ∈ A` fixed by `U`, the norm of its degree-zero class is the degree-zero class of the twisted
-product `∏ x : G ⧸ U, t(x) • a` along any transversal `t`, in degree `0 = l · 0`. -/
+/-- *The Evens norm in characteristic two of a degree-zero class* is the multiplicative norm: for
+$`a \in A` fixed by {lean}`U`, the norm of its degree-zero class is the degree-zero class of the
+twisted product $`\prod_{x \in G / U} t(x) \cdot a` along any transversal {lean}`t`, in degree
+$`0 = l \cdot 0`.
+-/
 theorem evensNormCharTwo_degreeZeroClass (t : U.toSubgroup.LeftTransversal) (a : A)
     (ha : ∀ u, (ofDiscreteModule ℤ U.toSubgroup A).ρ u a = a) :
     U.evensNormCharTwo A hA
@@ -245,8 +256,8 @@ theorem evensNormCharTwo_degreeZeroClass (t : U.toSubgroup.LeftTransversal) (a :
     _).trans ?_
   rw [TopRep.cochainToGradedResolution_apply, TopRep.gradedResolutionProjection_lof_zero, h1]
 
-/-- **The normalization of the Evens norm in characteristic two**: `N_U^G 1 = 1`, where `1` is the
-degree-zero class of the unit of `A`, in degree `0 = l · 0`. -/
+/-- *The normalization of the Evens norm in characteristic two*: $`N_U^G 1 = 1`, where $`1` is the
+degree-zero class of the unit of {lean}`A`, in degree $`0 = l \cdot 0`. -/
 @[simp]
 theorem evensNormCharTwo_degreeZeroClass_one :
     U.evensNormCharTwo A hA (ContinuousCohomology.degreeZeroClass
@@ -261,7 +272,8 @@ theorem evensNormCharTwo_degreeZeroClass_one :
   rfl
 
 /-- The pushed-forward diagonal class of the cup of two cocycles, for the multiplication pairing of
-`A`, is the cup of their pushed-forward diagonal classes, in degree `l m + l n = l (m + n)`. -/
+{lean}`A`, is the cup of their pushed-forward diagonal classes, in degree $`l m + l n = l(m + n)`.
+-/
 private theorem normCocycleClass_cupCochain (t : U.toSubgroup.LeftTransversal) {m n : ℕ}
     (a : (TopRep.homogeneousCochains (ofDiscreteModule ℤ U.toSubgroup A)).X m)
     (ha : ((TopRep.homogeneousCochains (ofDiscreteModule ℤ U.toSubgroup A)).d m (m + 1)).hom a =
@@ -302,9 +314,9 @@ private theorem normCocycleClass_cupCochain (t : U.toSubgroup.LeftTransversal) {
   rw [ContinuousCohomology.degreeCast_naturality_apply (ContinuousCohomology.coeffMap _),
     cup_coeffMap_smoothTensorInducedMulHom, normCocycleClass, normCocycleClass]
 
-/-- **The Evens norm in characteristic two is multiplicative** in every bidegree, for the cup
-product of the multiplication of `A`: `N(x ⌣ y) = N x ⌣ N y`. The cup of the norms has degree
-`l m + l n` and is transported to `l (m + n)`, the degree of the norm of the cup. -/
+/-- *The Evens norm in characteristic two is multiplicative* in every bidegree, for the cup product
+of the multiplication of {lean}`A`: $`N(x \smile y) = N(x) \smile N(y)`. The cup of the norms has
+degree $`l m + l n` and is transported to $`l(m + n)`, the degree of the norm of the cup. -/
 @[simp]
 theorem evensNormCharTwo_cup {m n : ℕ}
     (x : continuousCohomology m (ofDiscreteModule ℤ U.toSubgroup A))

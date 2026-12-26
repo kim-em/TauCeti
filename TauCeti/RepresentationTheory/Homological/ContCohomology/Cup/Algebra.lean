@@ -7,39 +7,48 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Graded.Basic
 public import TauCeti.Topology.Algebra.MulAction.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The multiplication pairing of a discrete `G`-algebra
+# The multiplication pairing of a discrete $`G`-algebra
 
-When a monoid `G` acts on a discrete `R`-algebra `A` by `R`-algebra endomorphisms
-(`MulSemiringAction G A` and `SMulCommClass G R A`), algebra multiplication `LinearMap.mul R A` is
-jointly continuous and `G`-equivariant, hence defines a coefficient pairing `TauCeti.TopPairing` on
-`TauCeti.ofDiscreteModule R G A` (`TauCeti.ofDiscreteModuleMulPairing`) and, when `R` is discrete
-and the `G`-action is continuous, on `TauCeti.SmoothDiscreteTopRep.of R G A`
-(`TauCeti.SmoothDiscreteTopRep.ofMulPairing`).
+When a monoid $`G` acts on a discrete $`R`-algebra $`A` by $`R`-algebra endomorphisms
+({name}`MulSemiringAction` of $`G` on $`A` and $`\operatorname{SMulCommClass}(G, R, A)`), algebra
+multiplication {name}`LinearMap.mul` over $`R` on $`A` is jointly continuous and $`G`-equivariant,
+hence defines a coefficient pairing {name}`TauCeti.TopPairing` on {name}`TauCeti.ofDiscreteModule`
+applied to $`R`, $`G`, $`A` ({forward}`TauCeti.ofDiscreteModuleMulPairing`) and, when $`R` is
+discrete and the $`G`-action is continuous, on {name}`TauCeti.SmoothDiscreteTopRep.of` applied to
+$`R`, $`G`, $`A` ({forward}`TauCeti.SmoothDiscreteTopRep.ofMulPairing`).
 
-No commutativity of `A` is needed for the pairing itself; when `A` is commutative, the pairing is
-symmetric (`TauCeti.ofDiscreteModuleMulPairing_flip`,
-`TauCeti.SmoothDiscreteTopRep.ofMulPairing_flip`). Over `R = ℤ`, both pairings agree
-(`TauCeti.ofDiscreteModuleMulPairing_int`, `TauCeti.SmoothDiscreteTopRep.ofMulPairing_int`) with
-`TauCeti.ofDiscreteModulePairing` at `AddMonoidHom.mul`.
+No commutativity of $`A` is needed for the pairing itself; when $`A` is commutative, the pairing is
+symmetric ({forward}`TauCeti.ofDiscreteModuleMulPairing_flip`,
+{forward}`TauCeti.SmoothDiscreteTopRep.ofMulPairing_flip`). Over $`R = \mathbb{Z}`, both pairings
+agree ({forward}`TauCeti.ofDiscreteModuleMulPairing_int`,
+{forward}`TauCeti.SmoothDiscreteTopRep.ofMulPairing_int`) with
+{name}`TauCeti.ofDiscreteModulePairing` at {name}`AddMonoidHom.mul`.
 
 ## Main definitions
 
-* `TauCeti.ofDiscreteModuleMulPairing`: algebra multiplication on a discrete `G`-algebra `A` as a
-  `TauCeti.TopPairing` on `ofDiscreteModule R G A`.
-* `TauCeti.SmoothDiscreteTopRep.ofMulPairing`: the same pairing on
-  `(SmoothDiscreteTopRep.of R G A).obj` over a discrete commutative ring `R`.
+* {forward}`TauCeti.ofDiscreteModuleMulPairing`: algebra multiplication on a discrete $`G`-algebra
+  $`A` as a {name}`TauCeti.TopPairing` on $`\operatorname{ofDiscreteModule}(R, G, A)`.
+* {forward}`TauCeti.SmoothDiscreteTopRep.ofMulPairing`: the same pairing on the underlying object of
+  {name (full := TauCeti.SmoothDiscreteTopRep.of)}`SmoothDiscreteTopRep.of` applied to $`R`, $`G`,
+  $`A` over a discrete commutative ring $`R`.
 
 ## Main results
 
-* `TauCeti.SmoothDiscreteTopRep.ofMulPairing_eq_ofDiscreteModuleMulPairing`:
-  `SmoothDiscreteTopRep.ofMulPairing` agrees with `ofDiscreteModuleMulPairing` under any ambient
-  `ContinuousSMul R A` instance.
-* `TauCeti.ofDiscreteModuleMulPairing_flip`, `TauCeti.SmoothDiscreteTopRep.ofMulPairing_flip`:
-  symmetry of the multiplication pairing when `A` is commutative.
-* `TauCeti.ofDiscreteModuleMulPairing_int`, `TauCeti.SmoothDiscreteTopRep.ofMulPairing_int`:
-  comparison over `ℤ` with `TauCeti.ofDiscreteModulePairing` at `AddMonoidHom.mul`.
+* {forward}`TauCeti.SmoothDiscreteTopRep.ofMulPairing_eq_ofDiscreteModuleMulPairing`:
+  {forward (full := TauCeti.SmoothDiscreteTopRep.ofMulPairing)}`SmoothDiscreteTopRep.ofMulPairing`
+  agrees with {forward (full := TauCeti.ofDiscreteModuleMulPairing)}`ofDiscreteModuleMulPairing`
+  under any ambient {name}`ContinuousSMul` (of $`R` on $`A`) instance.
+* {forward}`TauCeti.ofDiscreteModuleMulPairing_flip`,
+  {forward}`TauCeti.SmoothDiscreteTopRep.ofMulPairing_flip`: symmetry of the multiplication pairing
+  when $`A` is commutative.
+* {forward}`TauCeti.ofDiscreteModuleMulPairing_int`,
+  {forward}`TauCeti.SmoothDiscreteTopRep.ofMulPairing_int`: comparison over $`\mathbb{Z}` with
+  {name}`TauCeti.ofDiscreteModulePairing` at {name}`AddMonoidHom.mul`.
 -/
 
 public section
@@ -55,31 +64,33 @@ variable (R : Type u) [CommRing R] [TopologicalSpace R]
   (A : Type w) [Ring A] [Algebra R A] [TopologicalSpace A] [DiscreteTopology A]
   [MulSemiringAction G A] [SMulCommClass G R A] [ContinuousSMul R A]
 
-/-- Algebra multiplication on a discrete `G`-algebra `A` as a `TauCeti.TopPairing` on
-`ofDiscreteModule R G A`. For `R = ℤ`, continuity of scalar multiplication holds automatically for
-every discrete `G`-ring `A`. -/
+/-- Algebra multiplication on a discrete {lean}`G`-algebra {lean}`A` as a {name}`TauCeti.TopPairing`
+on {lean}`ofDiscreteModule R G A`. For $`R = \mathbb{Z}`, continuity of scalar multiplication holds
+automatically for every discrete {lean}`G`-ring {lean}`A`. -/
 def ofDiscreteModuleMulPairing :
     TopPairing (ofDiscreteModule R G A) (ofDiscreteModule R G A) (ofDiscreteModule R G A) where
   bil := LinearMap.mul R A
   cont := continuous_of_discreteTopology
   equivariant g (x y : A) := (smul_mul' g x y).symm
 
-/-- The bilinear map underlying `ofDiscreteModuleMulPairing` is `LinearMap.mul R A`. -/
+/-- The bilinear map underlying {name}`ofDiscreteModuleMulPairing` is {lean}`LinearMap.mul R A`. -/
 @[simp]
 theorem ofDiscreteModuleMulPairing_bil :
     (ofDiscreteModuleMulPairing R G A).bil = LinearMap.mul R A :=
   (rfl)
 
-/-- Evaluating `ofDiscreteModuleMulPairing` multiplies elements in `A`.
+/-- Evaluating {name}`ofDiscreteModuleMulPairing` multiplies elements in {lean}`A`.
 
-This is not a simp lemma: `ofDiscreteModuleMulPairing_bil` already simplifies its left-hand side. -/
+This is not a simp lemma: {name}`ofDiscreteModuleMulPairing_bil` already simplifies its left-hand
+side. -/
 theorem ofDiscreteModuleMulPairing_bil_apply (x y : A) :
     (ofDiscreteModuleMulPairing R G A).bil x y = x * y :=
   (rfl)
 
 end GeneralRing
 
-/-- When `A` is commutative, `ofDiscreteModuleMulPairing` is invariant under `TopPairing.flip`. -/
+/-- When {lean}`A` is commutative, {name}`ofDiscreteModuleMulPairing` is invariant under
+{name}`TopPairing.flip`. -/
 @[simp]
 theorem ofDiscreteModuleMulPairing_flip
     (R : Type u) [CommRing R] [TopologicalSpace R]
@@ -93,8 +104,8 @@ theorem ofDiscreteModuleMulPairing_flip
   -- `(ofDiscreteModuleMulPairing R G A).bil` evaluates `LinearMap.mul R A` on `A`.
   exact mul_comm y x
 
-/-- Over `ℤ`, `ofDiscreteModuleMulPairing` agrees with `ofDiscreteModulePairing` at
-`AddMonoidHom.mul`. -/
+/-- Over $`\mathbb{Z}`, {name}`ofDiscreteModuleMulPairing` agrees with
+{name}`ofDiscreteModulePairing` at {name}`AddMonoidHom.mul`. -/
 theorem ofDiscreteModuleMulPairing_int
     (G : Type v) [Monoid G]
     (A : Type w) [Ring A] [TopologicalSpace A] [DiscreteTopology A] [MulSemiringAction G A] :
@@ -114,39 +125,41 @@ variable (R : Type u) [CommRing R] [TopologicalSpace R] [DiscreteTopology R]
   (A : Type w) [Ring A] [Algebra R A] [TopologicalSpace A] [DiscreteTopology A]
   [MulSemiringAction G A] [SMulCommClass G R A] [ContinuousSMul G A]
 
-/-- Algebra multiplication on a discrete `G`-algebra `A` over a discrete commutative ring `R`, as a
-`TauCeti.TopPairing` on `(SmoothDiscreteTopRep.of R G A).obj`. Continuity of scalar multiplication
-by `R` holds automatically via `TauCeti.continuousSMul_of_discreteTopology`; when a
-`ContinuousSMul R A` instance is in scope, this agrees with `ofDiscreteModuleMulPairing R G A`
-(`SmoothDiscreteTopRep.ofMulPairing_eq_ofDiscreteModuleMulPairing`). -/
+/-- Algebra multiplication on a discrete {lean}`G`-algebra {lean}`A` over a discrete commutative
+ring {lean}`R`, as a {name}`TauCeti.TopPairing` on {lean}`(SmoothDiscreteTopRep.of R G A).obj`.
+Continuity of scalar multiplication by {lean}`R` holds automatically via
+{name}`TauCeti.continuousSMul_of_discreteTopology`; when a {lean}`ContinuousSMul R A` instance is in
+scope, this agrees with {lean}`ofDiscreteModuleMulPairing R G A`
+({forward}`SmoothDiscreteTopRep.ofMulPairing_eq_ofDiscreteModuleMulPairing`). -/
 def ofMulPairing :
     TopPairing (SmoothDiscreteTopRep.of R G A).obj (SmoothDiscreteTopRep.of R G A).obj
       (SmoothDiscreteTopRep.of R G A).obj :=
   ofDiscreteModuleMulPairing R G A
 
-/-- `SmoothDiscreteTopRep.ofMulPairing` agrees with `ofDiscreteModuleMulPairing` for any ambient
-`ContinuousSMul R A` instance. -/
+/-- {name}`SmoothDiscreteTopRep.ofMulPairing` agrees with {name}`ofDiscreteModuleMulPairing` for any
+ambient {lean}`ContinuousSMul R A` instance. -/
 theorem ofMulPairing_eq_ofDiscreteModuleMulPairing [ContinuousSMul R A] :
     ofMulPairing R G A = ofDiscreteModuleMulPairing R G A :=
   (rfl)
 
-/-- The bilinear map underlying `SmoothDiscreteTopRep.ofMulPairing` is `LinearMap.mul R A`. -/
+/-- The bilinear map underlying {name}`SmoothDiscreteTopRep.ofMulPairing` is
+{lean}`LinearMap.mul R A`. -/
 @[simp]
 theorem ofMulPairing_bil :
     (ofMulPairing R G A).bil = LinearMap.mul R A :=
   (rfl)
 
-/-- Evaluating `SmoothDiscreteTopRep.ofMulPairing` multiplies elements in `A`.
+/-- Evaluating {name}`SmoothDiscreteTopRep.ofMulPairing` multiplies elements in {lean}`A`.
 
-This is not a simp lemma: `ofMulPairing_bil` already simplifies its left-hand side. -/
+This is not a simp lemma: {name}`ofMulPairing_bil` already simplifies its left-hand side. -/
 theorem ofMulPairing_bil_apply (x y : A) :
     (ofMulPairing R G A).bil x y = x * y :=
   (rfl)
 
 end DiscreteRing
 
-/-- When `A` is commutative, `SmoothDiscreteTopRep.ofMulPairing` is invariant under
-`TopPairing.flip`. -/
+/-- When {lean}`A` is commutative, {name}`SmoothDiscreteTopRep.ofMulPairing` is invariant under
+{name}`TopPairing.flip`. -/
 @[simp]
 theorem ofMulPairing_flip
     (R : Type u) [CommRing R] [TopologicalSpace R] [DiscreteTopology R]
@@ -156,8 +169,8 @@ theorem ofMulPairing_flip
     (ofMulPairing R G A).flip = ofMulPairing R G A :=
   ofDiscreteModuleMulPairing_flip R G A
 
-/-- Over `ℤ`, `SmoothDiscreteTopRep.ofMulPairing` agrees with `ofDiscreteModulePairing` at
-`AddMonoidHom.mul`. -/
+/-- Over $`\mathbb{Z}`, {name}`SmoothDiscreteTopRep.ofMulPairing` agrees with
+{name}`ofDiscreteModulePairing` at {name}`AddMonoidHom.mul`. -/
 theorem ofMulPairing_int
     (G : Type v) [Monoid G] [TopologicalSpace G]
     (A : Type w) [Ring A] [TopologicalSpace A] [DiscreteTopology A]

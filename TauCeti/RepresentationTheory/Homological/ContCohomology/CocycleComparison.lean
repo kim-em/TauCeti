@@ -7,26 +7,31 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.Topology.Homology
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.CochainComparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Explicit and canonical continuous cocycles in degrees one and two
 
-`cocycleEquiv1` and `cocycleEquiv2` identify continuous inhomogeneous cocycles with the cycles of
-Mathlib's homogeneous complex. Their forward formulas are `g • c (g⁻¹ * h)` and
-`g • c (g⁻¹ * h, h⁻¹ * k)`; their inverses evaluate at `(1, g)` and `(1, g, g * h)`. Each
-comparison identifies the explicit coboundaries with canonical boundaries, providing the
-cycle-level input to the comparison of cohomology classes. In degree zero every element of
-`H⁰(G, M) = M^G` is a cocycle already, and `cocycle0` is its homogeneous form `g ↦ g • m`, a cycle
-of the homogeneous complex.
+{forward (full := TauCeti.ContCohomology.cocycleEquiv1)}`cocycleEquiv1` and
+{forward (full := TauCeti.ContCohomology.cocycleEquiv2)}`cocycleEquiv2` identify continuous
+inhomogeneous cocycles with the cycles of Mathlib's homogeneous complex. Their forward formulas are
+$`g \cdot c(g^{-1} \cdot h)` and $`g \cdot c(g^{-1} \cdot h, h^{-1} \cdot k)`; their inverses
+evaluate at $`(1, g)` and $`(1, g, g \cdot h)`. Each comparison identifies the explicit coboundaries
+with canonical boundaries, providing the cycle-level input to the comparison of cohomology classes.
+In degree zero every element of $`H^0(G, M) = M^G` is a cocycle already, and
+{forward (full := TauCeti.ContCohomology.cocycle0)}`cocycle0` is its homogeneous form
+$`g \mapsto g \cdot m`, a cycle of the homogeneous complex.
 
 This is an additive equivalence, with no assertion about the pointwise topology on explicit
 cocycles. Degree one holds for every topological group, while degree two assumes local compactness
-because its inverse cochain comparison uses Mathlib's `ContinuousMap.uncurry`. Coefficients are
-discrete with a jointly continuous action.
+because its inverse cochain comparison uses Mathlib's {name}`ContinuousMap.uncurry`. Coefficients
+are discrete with a jointly continuous action.
 
-The formulas follow Neukirch–Schmidt–Wingberg, *Cohomology of Number Fields*, second edition,
+The formulas follow Neukirch–Schmidt–Wingberg, _Cohomology of Number Fields_, second edition,
 Chapter I §2. The passage from the concrete kernel to canonical cycles uses Mathlib's
-`TopModuleCat.isLimitKer` and `HomologicalComplex.cyclesIsKernel`.
+{name}`TopModuleCat.isLimitKer` and {name}`HomologicalComplex.cyclesIsKernel`.
 -/
 
 public section
@@ -41,10 +46,10 @@ variable (G M : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M]
   [DistribMulAction G M] [ContinuousSMul G M]
 
-/-! ### Degree zero -/
+/-! ## Degree zero -/
 
-/-- **The homogeneous `0`-cocycle of an invariant element**: `g ↦ g • m`, which is the constant
-cochain `m` since `m` is invariant. -/
+/-- *The homogeneous $`0`-cocycle of an invariant element*: $`g \mapsto g \cdot m`, which is the
+constant cochain {lean}`m` since {lean}`m` is invariant. -/
 noncomputable def cocycle0 (m : H0 G M) :
     _root_.ContinuousCohomology.cocycles (ofDiscreteModule ℤ G M) 0 :=
   (TopRep.homogeneousCochains (ofDiscreteModule ℤ G M)).cyclesMkOfEq (cochainEquiv0 G M m) 1
@@ -54,16 +59,16 @@ noncomputable def cocycle0 (m : H0 G M) :
         Subtype.ext (funext fun g ↦ by simp [d0_apply, m.property g])
       rw [h, map_zero])
 
-/-- The inclusion of the homogeneous `0`-cocycle `cocycle0 m` is the cochain `g ↦ g • m`, read
-through the short complex in degree zero as `iCycles_cocycleEquiv1` and `iCycles_cocycleEquiv2` do
-in degrees one and two. -/
+/-- The inclusion of the homogeneous $`0`-cocycle {forward_lean}`cocycle0 m` is the cochain
+$`g \mapsto g \cdot m`, read through the short complex in degree zero as
+{forward}`iCycles_cocycleEquiv1` and {forward}`iCycles_cocycleEquiv2` do in degrees one and two. -/
 theorem sc_iCycles_cocycle0 (m : H0 G M) :
     ((TopRep.homogeneousCochains (ofDiscreteModule ℤ G M)).sc 0).iCycles.hom (cocycle0 G M m) =
       cochainEquiv0 G M m :=
   HomologicalComplex.iCycles_cyclesMkOfEq _ _ _ _ _
 
-/-- The underlying homogeneous cochain of `cocycle0 m` is `g ↦ g • m`, stated on the inclusion of
-the homogeneous complex itself. -/
+/-- The underlying homogeneous cochain of {forward_lean}`cocycle0 m` is $`g \mapsto g \cdot m`,
+stated on the inclusion of the homogeneous complex itself. -/
 -- Not a `simp` lemma: `simp` rewrites the implicit carrier `(homogeneousCochains _).X 0` on the
 -- left-hand side through `CategoryTheory.Functor.mapHomologicalComplex_obj_X`, so the statement
 -- is not in `simp`-normal form; `sc_iCycles_cocycle0` is the `simp` spelling. This one is for
@@ -76,9 +81,9 @@ theorem iCycles_cocycle0 (m : H0 G M) :
 
 /-! ### Degree one -/
 
-/-- Continuous one-cocycles in inhomogeneous coordinates are the cycles of the canonical
-homogeneous cochain complex. The forward formula is `g • c (g⁻¹ * h)`; the inverse evaluates at
-`(1, g)`.
+/-- Continuous one-cocycles in inhomogeneous coordinates are the cycles of the canonical homogeneous
+cochain complex. The forward formula is $`g \cdot c(g^{-1} \cdot h)`; the inverse evaluates at
+$`(1, g)`.
 
 Unlike the degree-two comparison, this needs no local compactness: the degree-one cochain
 comparison is a plain currying, whose inverse is evaluation. -/
@@ -121,7 +126,7 @@ theorem iCycles_cocycleEquiv1 (c : Z1 G M) :
       ((TopRep.homogeneousCochains (ofDiscreteModule ℤ G M)).cyclesIsKernel 1 2 (by simp))
       Limits.WalkingParallelPair.zero) _
 
-/-- The inverse one-cocycle comparison reads the canonical cocycle at `(1, g)`. -/
+/-- The inverse one-cocycle comparison reads the canonical cocycle at $`(1, g)`. -/
 @[simp]
 theorem cocycleEquiv1_symm_apply
     (c : _root_.ContinuousCohomology.cocycles (ofDiscreteModule ℤ G M) 1) (g : G) :
@@ -135,8 +140,8 @@ theorem cocycleEquiv1_symm_apply
   rw [AddEquiv.symm_apply_apply, e, cochainEquiv1_apply]
   simp
 
-/-- The comparison sends the explicit coboundary of an element of `M` to its canonical boundary,
-with the same primitive under the degree-zero cochain comparison. -/
+/-- The comparison sends the explicit coboundary of an element of {lean}`M` to its canonical
+boundary, with the same primitive under the degree-zero cochain comparison. -/
 theorem cocycleEquiv1_d0 (m : M) :
     cocycleEquiv1 G M ⟨d0 G M m, B1_le_Z1 G M (d0_mem_B1 m)⟩ =
       (TopRep.homogeneousCochains (ofDiscreteModule ℤ G M)).toCycles 0 1
@@ -248,7 +253,7 @@ theorem iCycles_cocycleEquiv2 (c : Z2 G M) :
       ((TopRep.homogeneousCochains (ofDiscreteModule ℤ G M)).cyclesIsKernel 2 3 (by simp))
       Limits.WalkingParallelPair.zero) _
 
-/-- The inverse cocycle comparison reads the canonical cocycle at `(1, g, g * h)`. -/
+/-- The inverse cocycle comparison reads the canonical cocycle at $`(1, g, g \cdot h)`. -/
 @[simp]
 theorem cocycleEquiv2_symm_apply
     (c : _root_.ContinuousCohomology.cocycles (ofDiscreteModule ℤ G M) 2) (g h : G) :

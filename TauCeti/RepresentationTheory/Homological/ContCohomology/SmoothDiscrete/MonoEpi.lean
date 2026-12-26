@@ -9,27 +9,30 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDisc
 public import TauCeti.RepresentationTheory.Continuous.TopRep.KernelCokernel
 
 import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monomorphisms and epimorphisms of smooth discrete representations
 
-In the full subcategory `TauCeti.SmoothDiscreteTopRep R G` of `TopRep R G`, the monomorphisms are
-the injective morphisms and the epimorphisms are the surjective ones. The kernel of a morphism of
-smooth discrete representations, with the subspace topology, is again smooth discrete, and so is
-its cokernel with the quotient topology, the latter because stabilizers in the quotient contain
-open stabilizers upstairs. A monomorphism therefore has zero kernel and an epimorphism has zero
-cokernel.
+In the full subcategory {name}`TauCeti.SmoothDiscreteTopRep` (for $`R` and $`G`) of {name}`TopRep`
+(for $`R` and $`G`), the monomorphisms are the injective morphisms and the epimorphisms are the
+surjective ones. The kernel of a morphism of smooth discrete representations, with the subspace
+topology, is again smooth discrete, and so is its cokernel with the quotient topology, the latter
+because stabilizers in the quotient contain open stabilizers upstairs. A monomorphism therefore has
+zero kernel and an epimorphism has zero cokernel.
 
 This is what lets an exactness statement about underlying maps, such as
-`TauCeti.coindFunctor_map_shortExact`, be read as a statement about monomorphisms and
-epimorphisms of the category.
+{name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.PreservesExactness")}`TauCeti.coindFunctor_map_shortExact`,
+be read as a statement about monomorphisms and epimorphisms of the category.
 
 ## Main results
 
-* `TauCeti.SmoothDiscreteTopRep.mono_iff_injective`: a morphism is a monomorphism exactly when it
-  is injective.
-* `TauCeti.SmoothDiscreteTopRep.epi_iff_surjective`: over a group with separately continuous
-  multiplication, a morphism is an epimorphism exactly when it is surjective.
+* {forward}`TauCeti.SmoothDiscreteTopRep.mono_iff_injective`: a morphism is a monomorphism exactly
+  when it is injective.
+* {forward}`TauCeti.SmoothDiscreteTopRep.epi_iff_surjective`: over a group with separately
+  continuous multiplication, a morphism is an epimorphism exactly when it is surjective.
 -/
 
 public section

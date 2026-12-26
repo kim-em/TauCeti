@@ -7,56 +7,60 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Inflation.Comparison
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Inflation.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unramified local condition on continuous cohomology
 
-Let `G` be a topological group, standing for a decomposition group `G_v`, and `I ≤ G` a subgroup,
-standing for its inertia subgroup `I_v`. For a topological representation `X` of `G` over a
-topological ring `R` — a discrete torsion module, a compact lattice `T` or a rational
-representation `V` — the **unramified condition** is the `R`-submodule
+Let $`G` be a topological group, standing for a decomposition group $`G_v`, and $`I \le G` a
+subgroup, standing for its inertia subgroup $`I_v`. For a topological representation $`X` of $`G`
+over a topological ring $`R` — a discrete torsion module, a compact lattice $`T` or a rational
+representation $`V` — the *unramified condition* is the $`R`-submodule
 
-```text
+```
 H¹_ur(G, X) = ker(H¹(G, X) → H¹(I, X))
 ```
 
-of Mathlib's continuous cohomology `continuousCohomology 1 X`, the kernel of restriction to `I`.
-It is the local condition imposed at places away from `p` in a Selmer structure, and the
-Greenberg condition of `TauCeti.ContinuousCohomology.greenbergCondition` is the preimage of the
-unramified condition of a quotient of `X`.
+of Mathlib's continuous cohomology $`\operatorname{continuousCohomology}(1, X)`, the kernel of
+restriction to $`I`. It is the local condition imposed at places away from $`p` in a Selmer
+structure, and the Greenberg condition of
+{name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.SelmerStructure.Continuous.Greenberg")}`TauCeti.ContinuousCohomology.greenbergCondition`
+is the preimage of the unramified condition of a quotient of $`X`.
 
 Coefficient maps carry unramified classes to unramified classes, and the condition grows when the
-subgroup shrinks. For a normal subgroup `I`, every class inflated from `H¹(G ⧸ I, Xᴵ)` is
-unramified, with no hypothesis on `X`. When moreover `G` is compact, `I` is compact and `X` is a
+subgroup shrinks. For a normal subgroup $`I`, every class inflated from $`H^1(G / I, X^I)` is
+unramified, with no hypothesis on $`X`. When moreover $`G` is compact, $`I` is compact and $`X` is a
 discrete module, inflation–restriction identifies the unramified classes with the inflated
-classes: this is the explicit exact sequence `TauCeti.ContCohomology.explicitInfRes_exact`,
+classes: this is the explicit exact sequence {name}`TauCeti.ContCohomology.explicitInfRes_exact`,
 transported to the canonical cohomology along the comparisons
-`TauCeti.ContCohomology.explicitIso_res` and `TauCeti.ContCohomology.explicitIso_infl`.
+{name}`TauCeti.ContCohomology.explicitIso_res` and {name}`TauCeti.ContCohomology.explicitIso_infl`.
 
 ## Main definitions
 
-* `TauCeti.ContinuousCohomology.unramifiedCondition`: the kernel of restriction
-  `H¹(G, X) → H¹(I, X)`.
+* {forward}`TauCeti.ContinuousCohomology.unramifiedCondition`: the kernel of restriction
+  $`H^1(G, X) \to H^1(I, X)`.
 
 ## Main results
 
-* `TauCeti.ContinuousCohomology.mem_unramifiedCondition_iff`: a class is unramified exactly when
-  its restriction to `I` vanishes.
-* `TauCeti.ContinuousCohomology.map_unramifiedCondition_le`: coefficient maps preserve unramified
-  classes.
-* `TauCeti.ContinuousCohomology.unramifiedCondition_antitone`: a class unramified for `I` is
-  unramified for every smaller subgroup.
-* `TauCeti.ContinuousCohomology.range_infl_le_unramifiedCondition`: inflated classes are
+* {forward}`TauCeti.ContinuousCohomology.mem_unramifiedCondition_iff`: a class is unramified exactly
+  when its restriction to $`I` vanishes.
+* {forward}`TauCeti.ContinuousCohomology.map_unramifiedCondition_le`: coefficient maps preserve
+  unramified classes.
+* {forward}`TauCeti.ContinuousCohomology.unramifiedCondition_antitone`: a class unramified for $`I`
+  is unramified for every smaller subgroup.
+* {forward}`TauCeti.ContinuousCohomology.range_infl_le_unramifiedCondition`: inflated classes are
   unramified.
-* `TauCeti.ContinuousCohomology.unramifiedCondition_ofDiscreteModule_eq_range`: for a discrete
-  module over a compact group, the unramified classes are exactly the inflations from
-  `H¹(G ⧸ I, Mᴵ)`.
+* {forward}`TauCeti.ContinuousCohomology.unramifiedCondition_ofDiscreteModule_eq_range`: for a
+  discrete module over a compact group, the unramified classes are exactly the inflations from
+  $`H^1(G / I, M^I)`.
 
 ## References
 
-* K. Rubin, *Euler Systems*, Annals of Mathematics Studies 147, Princeton University Press,
+* K. Rubin, _Euler Systems_, Annals of Mathematics Studies 147, Princeton University Press,
   2000, Chapter I, §3.1, Definition 3.1, and Appendix B, Proposition 2.5(i).
-* B. Mazur and K. Rubin, *Kolyvagin systems*, Mem. Amer. Math. Soc. 168 (2004),
+* B. Mazur and K. Rubin, _Kolyvagin systems_, Mem. Amer. Math. Soc. 168 (2004),
   Definition 1.1.4.
 -/
 
@@ -75,28 +79,29 @@ section General
 variable {R : Type u} [Ring R] [TopologicalSpace R]
   {G : Type v} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- **The unramified condition** `H¹_ur(G, X) = ker(H¹(G, X) → H¹(I, X))` for a subgroup `I` of
-`G`: the classes whose restriction to `I` vanishes. With `G` a decomposition group and `I` its
-inertia subgroup, this is the unramified local condition of a Selmer structure. -/
+/-- *The unramified condition* $`H^1_{\mathrm{ur}}(G, X) = \ker(H^1(G, X) \to H^1(I, X))` for a
+subgroup {lean}`I` of {lean}`G`: the classes whose restriction to {lean}`I` vanishes. With {lean}`G`
+a decomposition group and {lean}`I` its inertia subgroup, this is the unramified local condition of
+a Selmer structure. -/
 def unramifiedCondition (I : Subgroup G) (X : TopRep.{max v w} R G) :
     Submodule R (continuousCohomology 1 X) :=
   LinearMap.ker (res I X 1).hom.toLinearMap
 
 variable (I : Subgroup G) {X : TopRep.{max v w} R G}
 
-/-- The unramified condition is the kernel of restriction to `I`. -/
+/-- The unramified condition is the kernel of restriction to {lean}`I`. -/
 theorem unramifiedCondition_def (X : TopRep.{max v w} R G) :
     unramifiedCondition I X = LinearMap.ker (res I X 1).hom.toLinearMap :=
   (rfl)
 
-/-- A class is unramified exactly when its restriction to `I` vanishes. -/
+/-- A class is unramified exactly when its restriction to {lean}`I` vanishes. -/
 @[simp]
 theorem mem_unramifiedCondition_iff {c : continuousCohomology 1 X} :
     c ∈ unramifiedCondition I X ↔ res I X 1 c = 0 :=
   LinearMap.mem_ker
 
-/-- **Coefficient maps preserve unramified classes**: by naturality of restriction, a morphism
-`f : X ⟶ Y` carries the unramified classes of `X` into those of `Y`. -/
+/-- *Coefficient maps preserve unramified classes*: by naturality of restriction, a morphism
+$`f : X \longrightarrow Y` carries the unramified classes of {lean}`X` into those of {lean}`Y`. -/
 theorem map_unramifiedCondition_le {Y : TopRep.{max v w} R G} (f : X ⟶ Y) :
     (unramifiedCondition I X).map (coeffMap f 1).hom.toLinearMap ≤ unramifiedCondition I Y := by
   rintro _ ⟨c, hc, rfl⟩
@@ -110,16 +115,16 @@ theorem coeffMap_mem_unramifiedCondition {Y : TopRep.{max v w} R G} (f : X ⟶ Y
     coeffMap f 1 c ∈ unramifiedCondition I Y :=
   map_unramifiedCondition_le I f (Submodule.mem_map_of_mem hc)
 
-/-- **The unramified condition is antitone in the subgroup**: a class whose restriction to `J`
-vanishes also restricts to zero on every subgroup `I ≤ J`. -/
+/-- *The unramified condition is antitone in the subgroup*: a class whose restriction to $`J`
+vanishes also restricts to zero on every subgroup $`I \le J`. -/
 theorem unramifiedCondition_antitone (X : TopRep.{max v w} R G) :
     Antitone fun I : Subgroup G ↦ unramifiedCondition I X := by
   intro I J h c hc
   rw [mem_unramifiedCondition_iff] at hc ⊢
   rw [← res_comp_resLE h, ConcreteCategory.comp_apply, hc, map_zero]
 
-/-- **Inflated classes are unramified**: for a normal subgroup `N`, every class inflated from
-`H¹(G ⧸ N, Xᴺ)` restricts to zero on `N`. -/
+/-- *Inflated classes are unramified*: for a normal subgroup {lean}`N`, every class inflated from
+$`H^1(G / N, X^N)` restricts to zero on {lean}`N`. -/
 theorem range_infl_le_unramifiedCondition (N : Subgroup G) [N.Normal] (X : TopRep.{max v w} R G) :
     LinearMap.range (infl N X 1).hom.toLinearMap ≤ unramifiedCondition N X := by
   rintro _ ⟨x, rfl⟩
@@ -135,9 +140,9 @@ variable {G M : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [C
   [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M] [DistribMulAction G M]
   [ContinuousSMul G M] (I : Subgroup G) [I.Normal] [CompactSpace I]
 
-/-- **Inflation–restriction for the unramified condition.** For a discrete module `M` over a
-compact group `G` and a compact normal subgroup `I`, the unramified classes of `H¹(G, M)` are
-exactly the classes inflated from `H¹(G ⧸ I, Mᴵ)`. -/
+/-- *Inflation–restriction for the unramified condition.* For a discrete module {lean}`M` over a
+compact group {lean}`G` and a compact normal subgroup {lean}`I`, the unramified classes of
+$`H^1(G, M)` are exactly the classes inflated from $`H^1(G / I, M^I)`. -/
 theorem unramifiedCondition_ofDiscreteModule_eq_range :
     -- Universes pinned at `.{0, u, u}`, the levels the statement elaborates to, as in
     -- `TauCeti.ContCohomology.coeffMap_ofDiscreteModuleQuotient_comp_infl`.

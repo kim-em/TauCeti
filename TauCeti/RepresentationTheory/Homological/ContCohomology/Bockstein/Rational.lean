@@ -10,28 +10,30 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cohomology
 public import TauCeti.Algebra.Category.ModuleCat.RatAddCircle
 public import Mathlib.Algebra.Module.ULift
 
+set_option doc.verso true
+
 /-!
 # Rational dimension shifting for integral continuous cohomology
 
 For a compact group with trivial discrete coefficients, the connecting map of
-`0 → ℤ → ℚ → ℚ/ℤ → 0` identifies `Hⁿ(G, ℚ/ℤ)` with `Hⁿ⁺¹(G, ℤ)` for `n > 0`.
-In degree one this describes integral second cohomology by continuous rational characters.
-It is the connecting-map half of the computation of second integral cohomology of the
-profinite integers.
+$`0 \to \mathbb{Z} \to \mathbb{Q} \to \mathbb{Q}/\mathbb{Z} \to 0` identifies
+$`H^n(G, \mathbb{Q}/\mathbb{Z})` with $`H^{n+1}(G, \mathbb{Z})` for $`n > 0`. In degree one this
+describes integral second cohomology by continuous rational characters. It is the connecting-map
+half of the computation of second integral cohomology of the profinite integers.
 
 The integers and rationals are lifted to the universe of the group. The rational module must
 carry a discrete topology. The quotient coefficient module is supplied through an additive
-equivalence with `AddCircle (1 : ℚ)`, allowing any discrete model of the rational circle.
+equivalence with {lean}`AddCircle (1 : ℚ)`, allowing any discrete model of the rational circle.
 All caller-supplied actions are retained and assumed trivial. No new cohomology carrier is used.
 
-The algebraic exactness is reused from `ModuleCat.ratAddCircleShortComplex_shortExact`;
+The algebraic exactness is reused from {name}`ModuleCat.ratAddCircleShortComplex_shortExact`;
 the isomorphism uses the canonical connecting map and vanishing of positive-degree
 continuous cohomology of discrete rational vector spaces.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter XIII, §1, Propositions 1–2.
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*,
+* J.-P. Serre, _Local Fields_, Chapter XIII, §1, Propositions 1–2.
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_,
   2nd ed., (1.3.2) and (1.6.1).
 -/
 
@@ -54,8 +56,9 @@ variable (G : Type u) [Group G]
   (hℚ : ∀ (g : G) (x : ULift.{u} ℚ), g • x = x)
   (hC : ∀ (g : G) (x : C), g • x = x)
 
-/-- The discrete trivial coefficient sequence `0 → ℤ → ℚ → ℚ/ℤ → 0`, with a supplied
-model of the rational circle. The two small coefficient groups are universe-lifted. -/
+/-- The discrete trivial coefficient sequence
+$`0 \to \mathbb{Z} \to \mathbb{Q} \to \mathbb{Q}/\mathbb{Z} \to 0`, with a supplied model of the
+rational circle. The two small coefficient groups are universe-lifted. -/
 def rationalIntegralShortExact : DiscreteShortExact G (ULift.{u} ℤ) (ULift.{u} ℚ) C where
   incl := AddEquiv.ulift.symm.toAddMonoidHom.comp
     ((Int.castAddHom ℚ).comp AddEquiv.ulift.toAddMonoidHom)
@@ -93,7 +96,7 @@ def rationalIntegralShortExact : DiscreteShortExact G (ULift.{u} ℤ) (ULift.{u}
 theorem rationalIntegralShortExact_incl_apply (x : ULift.{u} ℤ) :
     (rationalIntegralShortExact G C e hℤ hℚ hC).incl x = ULift.up (x.down : ℚ) := (rfl)
 
-/-- The projection is reduction of the rational value modulo `1`, read in the supplied model. -/
+/-- The projection is reduction of the rational value modulo $`1`, read in the supplied model. -/
 @[simp]
 theorem rationalIntegralShortExact_proj_apply (x : ULift.{u} ℚ) :
     (rationalIntegralShortExact G C e hℤ hℚ hC).proj x =
@@ -112,7 +115,8 @@ variable [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
   [ContinuousSMul G (ULift.{u} ℚ)]
 
 /-- Rational dimension shifting in every positive degree: the canonical connecting map
-`Hⁿ⁺¹(G, ℚ/ℤ) → Hⁿ⁺²(G, ℤ)` is an isomorphism of topological integer modules. -/
+$`H^{n+1}(G, \mathbb{Q}/\mathbb{Z}) \to H^{n+2}(G, \mathbb{Z})` is an isomorphism of topological
+integer modules. -/
 noncomputable def rationalIntegralDeltaIso (n : ℕ) :
     continuousCohomology (n + 1) (ofDiscreteModule ℤ G C) ≅
       continuousCohomology (n + 1 + 1) (ofDiscreteModule ℤ G (ULift.{u} ℤ)) := by

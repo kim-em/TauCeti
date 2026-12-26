@@ -12,116 +12,161 @@ import Mathlib.Data.FunLike.Fintype
 import TauCeti.Algebra.Group.Hom.Instances
 import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Naturality
 import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Product.Comm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation cups for finite discrete modules
 
-For a finite discrete `G`-module `M` and a discrete module `N`, evaluation is an equivariant
-biadditive pairing from `InternalHom G M N` and `M` to `N`. The three low-degree cup shapes of
-total degree two give pairings from `Hⁱ(G, InternalHom G M N)` and `H²⁻ⁱ(G, M)` to `H²(G, N)`.
-These are the underlying cohomological pairings used in duality statements.
+For a finite discrete $`G`-module $`M` and a discrete module $`N`, evaluation is an equivariant
+biadditive pairing from $`\operatorname{InternalHom}(G, M, N)` and $`M` to $`N`. The three
+low-degree cup shapes of total degree two give pairings from
+$`H^i(G, \operatorname{InternalHom}(G, M, N))` and $`H^{2-i}(G, M)` to $`H^2(G, N)`. These are the
+underlying cohomological pairings used in duality statements.
 
 The cochain formulas below fix the order of the two inputs: the internal hom is always the first
-factor, so in degree `(1,1)` the evaluation is `a(g) (g • b(h))`.
+factor, so in degree $`(1,1)` the evaluation is $`a(g) (g \cdot b(h))`.
 
 The three pairings are compatible with the maps of coefficients in two ways (Serre, exposé 252,
-§9.1, following Tate). First, they are **natural in the module**: a `G`-map `f : M →+[G] M'` and
-its dual `InternalHom.precomp G f` are adjoint, `⟨φ, f_* b⟩ = ⟨f^* φ, b⟩` in each of the three
-shapes. Second, they are **compatible with the connecting maps** of a short exact sequence
-`0 → A → B → C → 0` and of its dual sequence `0 → C' → B' → A' → 0`, whenever the latter exists
-(`DiscreteShortExact.dual`, for instance for modules killed by a prime): in the two shapes of
-total degree two that involve a connecting map, the connecting map of the dual sequence, paired
-against a class of the original one, is the connecting map of the original sequence paired against
-the dual class, with the Leibniz sign `(-1)^(p+1)` of the degree `p` of the dual class. These are
-the low-degree identities needed to compare the duality maps
-`Hⁱ(G, M) → Hom(H²⁻ⁱ(G, M'), H²(G, N))`, `i = 0, 1, 2`, along the segment
+§9.1, following Tate). First, they are *natural in the module*: a $`G`-map $`f` from $`M` to $`M'`
+and its dual {name}`TauCeti.InternalHom.precomp` applied to $`G` and $`f` are adjoint,
+$`\langle \varphi, f_* b\rangle = \langle f^* \varphi, b\rangle` in each of the three shapes.
+Second, they are *compatible with the connecting maps* of a short exact sequence
+$`0 \to A \to B \to C \to 0` and of its dual sequence $`0 \to C' \to B' \to A' \to 0`, whenever the
+latter exists
+({name (full := TauCeti.ContCohomology.DiscreteShortExact.dual)}`DiscreteShortExact.dual`, for
+instance for modules killed by a prime): in the two shapes of total degree two that involve a
+connecting map, the connecting map of the dual sequence, paired against a class of the original one,
+is the connecting map of the original sequence paired against the dual class, with the Leibniz sign
+$`(-1)^{p+1}` of the degree $`p` of the dual class. These are the low-degree identities needed to
+compare the duality maps $`H^i(G, M) \to \operatorname{Hom}(H^{2-i}(G, M'), H^2(G, N))`,
+$`i = 0, 1, 2`, along the segment
 
-```text
+```
 H⁰(G, A) → H⁰(G, B) → H⁰(G, C) → H¹(G, A) → H¹(G, B) → H¹(G, C) → H²(G, A) → H²(G, B) → H²(G, C)
 ```
 
 of the long exact sequence of a short exact sequence and the corresponding segment for its dual.
 
-Read with the module first, the same cups give **Tate's duality maps**
-`αᵢ : Hⁱ(G, M) → Hom(H²⁻ⁱ(G, InternalHom G M N), H²(G, N))`, `x ↦ ⟨x, -⟩`, for `i = 0, 1, 2`
-(Serre, *Structure de certains pro-p-groupes*, §9.1): `TauCeti.ContCohomology.dualityMap0`,
-`dualityMap1` and `dualityMap2`. They are the explicit cups along the opposite evaluation pairing
-`(m, φ) ↦ φ m`, so graded commutativity relates them to the evaluation cups: `α₀` and `α₂` are the
-`(2,0)` and `(0,2)` evaluation cups with their arguments swapped, and `α₁` is the negative of the
-swapped `(1,1)` evaluation cup.
+Read with the module first, the same cups give *Tate's duality maps*
+$`\alpha_i : H^i(G, M) \to \operatorname{Hom}(H^{2-i}(G, \operatorname{InternalHom}(G, M, N)), H^2(G, N))`,
+$`x \mapsto \langle x, -\rangle`, for $`i = 0, 1, 2` (Serre, _Structure de certains pro-p-groupes_,
+§9.1): {forward}`TauCeti.ContCohomology.dualityMap0`,
+{forward (full := TauCeti.ContCohomology.dualityMap1)}`dualityMap1` and
+{forward (full := TauCeti.ContCohomology.dualityMap2)}`dualityMap2`. They are the explicit cups
+along the opposite evaluation pairing $`(m, \varphi) \mapsto \varphi m`, so graded commutativity
+relates them to the evaluation cups: $`\alpha_0` and $`\alpha_2` are the $`(2,0)` and $`(0,2)`
+evaluation cups with their arguments swapped, and $`\alpha_1` is the negative of the swapped
+$`(1,1)` evaluation cup.
 
-Read through the duality maps, naturality in the module says `αᵢ (f_* x) b = αᵢ x (f^* b)`, so for a
-bijective `f` the square formed by `αᵢ` on `M`, `αᵢ` on `M'`, `f_*` on cohomology and `f^*` on the
-targets commutes, and bijectivity of each `αᵢ` transports from `M'` to `M`. This is how a base case
-stated for `ZMod p` applies to every trivial module of order `p`.
+Read through the duality maps, naturality in the module says
+$`\alpha_i(f_* x)(b) = \alpha_i(x)(f^* b)`, so for a bijective $`f` the square formed by $`\alpha_i`
+on $`M`, $`\alpha_i` on $`M'`, $`f_*` on cohomology and $`f^*` on the targets commutes, and
+bijectivity of each $`\alpha_i` transports from $`M'` to $`M`. This is how a base case stated for
+{forward_lean}`ZMod p` applies to every trivial module of order $`p`.
 
-Finally, when `N ≃+ ZMod n` and `H²(G, N) ≃+ ZMod n`, injectivity of `αᵢ` on a finite module `M`
-killed by `n` upgrades to bijectivity by counting
-(`TauCeti.ContCohomology.dualityMap0_bijective_of_injective_of_addEquiv_zmod` and its companions in
-degrees `1` and `2`), once `α₂₋ᵢ` is known to be injective on the dual `M' = InternalHom G M N`,
-and, in degree `1`, `H¹(G, M')` is known to be finite:
-`Hom(-, H²(G, N))` preserves the order of a finite group killed by `n`, and `M` is its own double
-dual with values in `N` (`TauCeti.InternalHom.eval_bijective_of_addEquiv_zmod`), so the two
-injections `Hⁱ(G, M) ↪ Hom(H²⁻ⁱ(G, M'), H²(G, N))` and `H²⁻ⁱ(G, M') ↪ Hom(Hⁱ(G, M''), H²(G, N))`
-force `|Hⁱ(G, M)| = |H²⁻ⁱ(G, M')|`. This is the last step of Tate's duality for the coefficient
-systems `𝔽_p` and `ℤ/pⁱ` of a Demushkin group.
+Finally, when $`N \simeq_{+} \operatorname{ZMod}(n)` and
+$`H^2(G, N) \simeq_{+} \operatorname{ZMod}(n)`, injectivity of $`\alpha_i` on a finite module $`M`
+killed by $`n` upgrades to bijectivity by counting
+({forward}`TauCeti.ContCohomology.dualityMap0_bijective_of_injective_of_addEquiv_zmod` and its
+companions in degrees $`1` and $`2`), once $`\alpha_{2-i}` is known to be injective on the dual
+$`M' = \operatorname{InternalHom}(G, M, N)`, and, in degree $`1`, $`H^1(G, M')` is known to be
+finite: $`\operatorname{Hom}(-, H^2(G, N))` preserves the order of a finite group killed by $`n`,
+and $`M` is its own double dual with values in $`N`
+({name}`TauCeti.InternalHom.eval_bijective_of_addEquiv_zmod`), so the two injections
+$`H^i(G, M) \hookrightarrow \operatorname{Hom}(H^{2-i}(G, M'), H^2(G, N))` and
+$`H^{2-i}(G, M') \hookrightarrow \operatorname{Hom}(H^i(G, M''), H^2(G, N))` force
+$`|H^i(G, M)| = |H^{2-i}(G, M')|`. This is the last step of Tate's duality for the coefficient
+systems $`\mathbb{F}_p` and $`\mathbb{Z}/p^i` of a Demushkin group.
 
 ## Main statements
 
-* `TauCeti.ContCohomology.explicitDualityPairing02`, `explicitDualityPairing11` and
-  `explicitDualityPairing20`, with their cochain formulas `explicitDualityPairing02_mk`,
-  `explicitDualityPairing11_mk` and `explicitDualityPairing20_mk`.
-* `TauCeti.ContCohomology.explicitDualityPairing02_explicitCoeff2`,
-  `explicitDualityPairing11_explicitCoeff1` and `explicitDualityPairing20_explicitCoeff0`:
-  **naturality in the module**, `⟨φ, f_* b⟩ = ⟨f^* φ, b⟩`, one identity per shape.
-* `explicitDualityPairing11_explicitDelta0_dual_eq_neg_explicitDualityPairing02_explicitDelta1` and
-  `explicitDualityPairing20_explicitDelta1_dual_eq_explicitDualityPairing11_explicitDelta0`:
-  **compatibility with the connecting maps** of a short exact sequence and of its dual sequence,
-  `⟨δ x, y⟩ = (-1)^(p+1) ⟨x, δ y⟩`, in the two shapes of total degree two that involve a
-  connecting map.
-* `TauCeti.ContCohomology.dualityMap0`, `dualityMap1` and `dualityMap2`: Tate's duality maps,
-  with their cochain formulas `dualityMap0_mk`, `dualityMap1_mk`, `dualityMap2_mk` and their
-  comparison with the evaluation cups `dualityMap0_eq_explicitDualityPairing20`,
-  `dualityMap1_eq_neg_explicitDualityPairing11` and `dualityMap2_eq_explicitDualityPairing02`.
-* `TauCeti.ContCohomology.dualityMap0_explicitCoeff0`, `dualityMap1_explicitCoeff1` and
-  `dualityMap2_explicitCoeff2`: **naturality of the duality maps in the module**,
-  `αᵢ (f_* x) b = αᵢ x (f^* b)`; `explicitCoeff2_injective_of_dualityMap2_injective`: when `α₂`
-  is injective on `M` and `f^*` is surjective on the invariants, `f_*` is injective on `H²`; and
-  `dualityMap0_injective_of_injective`: injectivity of `α₀` descends along an injection of modules.
-* `TauCeti.ContCohomology.dualityMap0_bijective_of_bijective`, `dualityMap1_bijective_of_bijective`
-  and `dualityMap2_bijective_of_bijective`: bijectivity of each duality map transports along an
-  isomorphism of modules.
-* `TauCeti.ContCohomology.explicitCoeff2_dualityMap0`, `explicitCoeff2_dualityMap1` and
-  `explicitCoeff2_dualityMap2`: **naturality of the duality maps in the coefficients**,
-  `f_* (αᵢ x b) = αᵢ x ((f ∘ -)_* b)` for a `G`-map `f : N →+[G] N'`.
-* `TauCeti.ContCohomology.dualityMap0_bijective_of_injective_of_forall_nsmul_eq_zero`,
-  `dualityMap1_bijective_of_injective_of_forall_nsmul_eq_zero` and
-  `dualityMap2_bijective_of_injective_of_forall_nsmul_eq_zero`: on a module killed by `n`,
-  bijectivity of each duality map transports along an injection of coefficients `N →+[G] N'` whose
-  range is the `n`-torsion, on the modules and on `H²`.
-* `TauCeti.ContCohomology.dualityMap0_injective_iff_of_bijective`,
-  `dualityMap0_surjective_iff_of_bijective`, `dualityMap0_bijective_iff_of_bijective` and their
-  analogues in degrees `1` and `2`: injectivity, surjectivity and bijectivity of each duality map
-  transport along an isomorphism of coefficients `N →+[G] N'`.
-* `TauCeti.ContCohomology.dualityMap0_bijective_of_injective_of_addEquiv_zmod`,
-  `dualityMap1_bijective_of_injective_of_addEquiv_zmod` and
-  `dualityMap2_bijective_of_injective_of_addEquiv_zmod`: for `N ≃+ ZMod n` and
-  `H²(G, N) ≃+ ZMod n`, if `αᵢ` is injective on `M` and `α₂₋ᵢ` is injective on its dual `M'`
-  (and, for `i = 1`, `H¹(G, M')` is finite), then `αᵢ` is bijective on `M`, by counting.
-* `TauCeti.ContCohomology.natCard_sq_mul_natCard_H1_of_subsingleton`,
-  `compHom_comp_dualityMap1_bijective_of_subsingleton` and
-  `dualityMap1_bijective_of_subsingleton`: the degree-one Euler characteristic and evaluation
-  duality for a subsingleton group `G`.
+* {forward}`TauCeti.ContCohomology.explicitDualityPairing02`,
+  {forward (full := TauCeti.ContCohomology.explicitDualityPairing11)}`explicitDualityPairing11` and
+  {forward (full := TauCeti.ContCohomology.explicitDualityPairing20)}`explicitDualityPairing20`,
+  with their cochain formulas
+  {forward (full := TauCeti.ContCohomology.explicitDualityPairing02_mk)}`explicitDualityPairing02_mk`,
+  {forward (full := TauCeti.ContCohomology.explicitDualityPairing11_mk)}`explicitDualityPairing11_mk`
+  and
+  {forward (full := TauCeti.ContCohomology.explicitDualityPairing20_mk)}`explicitDualityPairing20_mk`.
+* {forward}`TauCeti.ContCohomology.explicitDualityPairing02_explicitCoeff2`,
+  {forward (full := TauCeti.ContCohomology.explicitDualityPairing11_explicitCoeff1)}`explicitDualityPairing11_explicitCoeff1`
+  and
+  {forward (full := TauCeti.ContCohomology.explicitDualityPairing20_explicitCoeff0)}`explicitDualityPairing20_explicitCoeff0`:
+  *naturality in the module*, $`\langle \varphi, f_* b\rangle = \langle f^* \varphi, b\rangle`, one
+  identity per shape.
+* {forward (full := TauCeti.ContCohomology.explicitDualityPairing11_explicitDelta0_dual_eq_neg_explicitDualityPairing02_explicitDelta1)}`explicitDualityPairing11_explicitDelta0_dual_eq_neg_explicitDualityPairing02_explicitDelta1`
+  and
+  {forward (full := TauCeti.ContCohomology.explicitDualityPairing20_explicitDelta1_dual_eq_explicitDualityPairing11_explicitDelta0)}`explicitDualityPairing20_explicitDelta1_dual_eq_explicitDualityPairing11_explicitDelta0`:
+  *compatibility with the connecting maps* of a short exact sequence and of its dual sequence,
+  $`\langle\delta x, y\rangle = (-1)^{p+1} \langle x, \delta y\rangle`, in the two shapes of total
+  degree two that involve a connecting map.
+* {forward}`TauCeti.ContCohomology.dualityMap0`,
+  {forward (full := TauCeti.ContCohomology.dualityMap1)}`dualityMap1` and
+  {forward (full := TauCeti.ContCohomology.dualityMap2)}`dualityMap2`: Tate's duality maps, with
+  their cochain formulas {forward (full := TauCeti.ContCohomology.dualityMap0_mk)}`dualityMap0_mk`,
+  {forward (full := TauCeti.ContCohomology.dualityMap1_mk)}`dualityMap1_mk`,
+  {forward (full := TauCeti.ContCohomology.dualityMap2_mk)}`dualityMap2_mk` and their comparison
+  with the evaluation cups
+  {forward (full := TauCeti.ContCohomology.dualityMap0_eq_explicitDualityPairing20)}`dualityMap0_eq_explicitDualityPairing20`,
+  {forward (full := TauCeti.ContCohomology.dualityMap1_eq_neg_explicitDualityPairing11)}`dualityMap1_eq_neg_explicitDualityPairing11`
+  and
+  {forward (full := TauCeti.ContCohomology.dualityMap2_eq_explicitDualityPairing02)}`dualityMap2_eq_explicitDualityPairing02`.
+* {forward}`TauCeti.ContCohomology.dualityMap0_explicitCoeff0`,
+  {forward (full := TauCeti.ContCohomology.dualityMap1_explicitCoeff1)}`dualityMap1_explicitCoeff1`
+  and
+  {forward (full := TauCeti.ContCohomology.dualityMap2_explicitCoeff2)}`dualityMap2_explicitCoeff2`:
+  *naturality of the duality maps in the module*, $`\alpha_i(f_* x)(b) = \alpha_i(x)(f^* b)`;
+  {forward (full := TauCeti.ContCohomology.explicitCoeff2_injective_of_dualityMap2_injective)}`explicitCoeff2_injective_of_dualityMap2_injective`:
+  when $`\alpha_2` is injective on $`M` and $`f^*` is surjective on the invariants, $`f_*` is
+  injective on $`H^2`; and
+  {forward (full := TauCeti.ContCohomology.dualityMap0_injective_of_injective)}`dualityMap0_injective_of_injective`:
+  injectivity of $`\alpha_0` descends along an injection of modules.
+* {forward}`TauCeti.ContCohomology.dualityMap0_bijective_of_bijective`,
+  {forward (full := TauCeti.ContCohomology.dualityMap1_bijective_of_bijective)}`dualityMap1_bijective_of_bijective`
+  and
+  {forward (full := TauCeti.ContCohomology.dualityMap2_bijective_of_bijective)}`dualityMap2_bijective_of_bijective`:
+  bijectivity of each duality map transports along an isomorphism of modules.
+* {forward}`TauCeti.ContCohomology.explicitCoeff2_dualityMap0`,
+  {forward (full := TauCeti.ContCohomology.explicitCoeff2_dualityMap1)}`explicitCoeff2_dualityMap1`
+  and
+  {forward (full := TauCeti.ContCohomology.explicitCoeff2_dualityMap2)}`explicitCoeff2_dualityMap2`:
+  *naturality of the duality maps in the coefficients*,
+  $`f_*(\alpha_i(x)(b)) = \alpha_i(x)((f \circ -)_* b)` for a $`G`-map $`f` from $`N` to $`N'`.
+* {forward}`TauCeti.ContCohomology.dualityMap0_bijective_of_injective_of_forall_nsmul_eq_zero`,
+  {forward (full := TauCeti.ContCohomology.dualityMap1_bijective_of_injective_of_forall_nsmul_eq_zero)}`dualityMap1_bijective_of_injective_of_forall_nsmul_eq_zero`
+  and
+  {forward (full := TauCeti.ContCohomology.dualityMap2_bijective_of_injective_of_forall_nsmul_eq_zero)}`dualityMap2_bijective_of_injective_of_forall_nsmul_eq_zero`:
+  on a module killed by $`n`, bijectivity of each duality map transports along an injection of
+  coefficients from $`N` to $`N'` whose range is the $`n`-torsion, on the modules and on $`H^2`.
+* {forward}`TauCeti.ContCohomology.dualityMap0_injective_iff_of_bijective`,
+  {forward (full := TauCeti.ContCohomology.dualityMap0_surjective_iff_of_bijective)}`dualityMap0_surjective_iff_of_bijective`,
+  {forward (full := TauCeti.ContCohomology.dualityMap0_bijective_iff_of_bijective)}`dualityMap0_bijective_iff_of_bijective`
+  and their analogues in degrees $`1` and $`2`: injectivity, surjectivity and bijectivity of each
+  duality map transport along an isomorphism of coefficients from $`N` to $`N'`.
+* {forward}`TauCeti.ContCohomology.dualityMap0_bijective_of_injective_of_addEquiv_zmod`,
+  {forward (full := TauCeti.ContCohomology.dualityMap1_bijective_of_injective_of_addEquiv_zmod)}`dualityMap1_bijective_of_injective_of_addEquiv_zmod`
+  and
+  {forward (full := TauCeti.ContCohomology.dualityMap2_bijective_of_injective_of_addEquiv_zmod)}`dualityMap2_bijective_of_injective_of_addEquiv_zmod`:
+  for $`N \simeq_{+} \operatorname{ZMod}(n)` and $`H^2(G, N) \simeq_{+} \operatorname{ZMod}(n)`, if
+  $`\alpha_i` is injective on $`M` and $`\alpha_{2-i}` is injective on its dual $`M'` (and, for
+  $`i = 1`, $`H^1(G, M')` is finite), then $`\alpha_i` is bijective on $`M`, by counting.
+* {forward}`TauCeti.ContCohomology.natCard_sq_mul_natCard_H1_of_subsingleton`,
+  {forward (full := TauCeti.ContCohomology.compHom_comp_dualityMap1_bijective_of_subsingleton)}`compHom_comp_dualityMap1_bijective_of_subsingleton`
+  and
+  {forward (full := TauCeti.ContCohomology.dualityMap1_bijective_of_subsingleton)}`dualityMap1_bijective_of_subsingleton`:
+  the degree-one Euler characteristic and evaluation duality for a subsingleton group $`G`.
 
 ## References
 
-* J.-P. Serre, *Structure de certains pro-p-groupes (d'après Demuškin)*, Séminaire Bourbaki 8
+* J.-P. Serre, _Structure de certains pro-p-groupes (d'après Demuškin)_, Séminaire Bourbaki 8
   (1962/63), exposé 252, §9.1: Tate's duality argument, in which the evaluation pairings are
   compared along the long exact sequences of a finite module and of its dual.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.4.2), (1.4.3)
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.4.2), (1.4.3)
   and (1.4.5): naturality of the cup product in the coefficients and its compatibility with the
   connecting homomorphisms.
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., I §0, the cup-product properties
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., I §0, the cup-product properties
   (0.1.1)-(0.1.6).
 -/
 
@@ -139,20 +184,20 @@ variable (G : Type uG) [Group G] [TopologicalSpace G] [ContinuousMul G]
   (N : Type uN) [AddCommGroup N] [TopologicalSpace N] [DiscreteTopology N]
     [DistribMulAction G N] [ContinuousSMul G N]
 
-/-- Evaluation on `H⁰(G, InternalHom G M N) × H²(G, M)`. -/
+/-- Evaluation on $`H^0(G, \operatorname{InternalHom}(G, M, N)) \times H^2(G, M)`. -/
 noncomputable def explicitDualityPairing02 :
     H0 G (InternalHom G M N) →+ H2 G M →+ H2 G N :=
   explicitCup02 G (InternalHom G M N) M N (InternalHom.evalPairing G)
     continuous_of_discreteTopology (InternalHom.evalPairing_equivariant (G := G))
 
-/-- The `(0,2)` evaluation pairing is the explicit `(0,2)` cup along the evaluation pairing. -/
+/-- The $`(0,2)` evaluation pairing is the explicit $`(0,2)` cup along the evaluation pairing. -/
 theorem explicitDualityPairing02_def :
     explicitDualityPairing02 G M N =
       explicitCup02 G (InternalHom G M N) M N (InternalHom.evalPairing G)
         continuous_of_discreteTopology (InternalHom.evalPairing_equivariant (G := G)) :=
   (rfl)
 
-/-- On cocycles, the `(0,2)` evaluation cup evaluates the invariant homomorphism pointwise. -/
+/-- On cocycles, the $`(0,2)` evaluation cup evaluates the invariant homomorphism pointwise. -/
 @[simp]
 theorem explicitDualityPairing02_mk (a : H0 G (InternalHom G M N)) (b : Z2 G M) :
     explicitDualityPairing02 G M N a (b : H2 G M) =
@@ -175,33 +220,33 @@ variable (G : Type uG) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   (N : Type uN) [AddCommGroup N] [TopologicalSpace N] [DiscreteTopology N]
     [DistribMulAction G N] [ContinuousSMul G N]
 
-/-- Evaluation on `H¹(G, InternalHom G M N) × H¹(G, M)`. -/
+/-- Evaluation on $`H^1(G, \operatorname{InternalHom}(G, M, N)) \times H^1(G, M)`. -/
 noncomputable def explicitDualityPairing11 :
     H1 G (InternalHom G M N) →+ H1 G M →+ H2 G N :=
   explicitCup11 G (InternalHom G M N) M N (InternalHom.evalPairing G)
     continuous_of_discreteTopology (InternalHom.evalPairing_equivariant (G := G))
 
-/-- The `(1,1)` evaluation pairing is the explicit `(1,1)` cup along the evaluation pairing. -/
+/-- The $`(1,1)` evaluation pairing is the explicit $`(1,1)` cup along the evaluation pairing. -/
 theorem explicitDualityPairing11_def :
     explicitDualityPairing11 G M N =
       explicitCup11 G (InternalHom G M N) M N (InternalHom.evalPairing G)
         continuous_of_discreteTopology (InternalHom.evalPairing_equivariant (G := G)) :=
   (rfl)
 
-/-- Evaluation on `H²(G, InternalHom G M N) × H⁰(G, M)`. -/
+/-- Evaluation on $`H^2(G, \operatorname{InternalHom}(G, M, N)) \times H^0(G, M)`. -/
 noncomputable def explicitDualityPairing20 :
     H2 G (InternalHom G M N) →+ H0 G M →+ H2 G N :=
   explicitCup20 G (InternalHom G M N) M N (InternalHom.evalPairing G)
     continuous_of_discreteTopology (InternalHom.evalPairing_equivariant (G := G))
 
-/-- The `(2,0)` evaluation pairing is the explicit `(2,0)` cup along the evaluation pairing. -/
+/-- The $`(2,0)` evaluation pairing is the explicit $`(2,0)` cup along the evaluation pairing. -/
 theorem explicitDualityPairing20_def :
     explicitDualityPairing20 G M N =
       explicitCup20 G (InternalHom G M N) M N (InternalHom.evalPairing G)
         continuous_of_discreteTopology (InternalHom.evalPairing_equivariant (G := G)) :=
   (rfl)
 
-/-- On cocycles, the `(1,1)` evaluation cup applies the first cocycle to the translate of the
+/-- On cocycles, the $`(1,1)` evaluation cup applies the first cocycle to the translate of the
 second. -/
 @[simp]
 theorem explicitDualityPairing11_mk (a : Z1 G (InternalHom G M N)) (b : Z1 G M) :
@@ -216,7 +261,7 @@ theorem explicitDualityPairing11_mk (a : Z1 G (InternalHom G M N)) (b : Z1 G M) 
     explicitCup11_mk G (InternalHom G M N) M N (InternalHom.evalPairing G)
       continuous_of_discreteTopology (InternalHom.evalPairing_equivariant (G := G)) a b
 
-/-- On cocycles, the `(2,0)` evaluation cup evaluates at an invariant element of `M`. -/
+/-- On cocycles, the $`(2,0)` evaluation cup evaluates at an invariant element of {lean}`M`. -/
 @[simp]
 theorem explicitDualityPairing20_mk (a : Z2 G (InternalHom G M N)) (b : H0 G M) :
     explicitDualityPairing20 G M N (a : H2 G (InternalHom G M N)) b =
@@ -234,14 +279,16 @@ end OneOneAndTwoZero
 
 /-! ### Naturality in the module
 
-For a `G`-map `f : M →+[G] M'` the dual map is precomposition,
-`f^* = InternalHom.precomp G f : InternalHom G M' N →+[G] InternalHom G M N`, and the evaluation
-pairings of `M` and of `M'` are intertwined by `(f^* φ) m = φ (f m)`. On cohomology this is the
-adjunction `⟨φ, f_* b⟩ = ⟨f^* φ, b⟩`, one identity for each of the three shapes `(0, 2)`, `(1, 1)`
-and `(2, 0)`. Each follows from the naturality of the cup product in the pairing, applied twice:
-once from the mixed pairing `(φ, m) ↦ φ (f m)` of `InternalHom G M' N` with `M` to the evaluation
-pairing of `M'`, along `(id, f)`, and once from the mixed pairing to the evaluation pairing of `M`,
-along `(f^*, id)`. -/
+For a $`G`-map $`f` from $`M` to $`M'` the dual map is precomposition,
+$`f^* = \operatorname{precomp}(G, f)`, an equivariant map from
+$`\operatorname{InternalHom}(G, M', N)` to $`\operatorname{InternalHom}(G, M, N)`, and the
+evaluation pairings of $`M` and of $`M'` are intertwined by $`(f^* \varphi)(m) = \varphi(f(m))`. On
+cohomology this is the adjunction $`\langle \varphi, f_* b\rangle = \langle f^* \varphi, b\rangle`,
+one identity for each of the three shapes $`(0, 2)`, $`(1, 1)` and $`(2, 0)`. Each follows from the
+naturality of the cup product in the pairing, applied twice: once from the mixed pairing
+$`(\varphi, m) \mapsto \varphi(f(m))` of $`\operatorname{InternalHom}(G, M', N)` with $`M` to the
+evaluation pairing of $`M'`, along $`(\operatorname{id}, f)`, and once from the mixed pairing to the
+evaluation pairing of $`M`, along $`(f^*, \operatorname{id})`. -/
 
 section NaturalityInModule
 
@@ -252,8 +299,8 @@ variable {G : Type uG} [Group G] {M : Type uM} [AddCommGroup M] [DistribMulActio
   {M' : Type uM'} [AddCommGroup M'] [DistribMulAction G M']
   {N : Type uN} [AddCommGroup N] [DistribMulAction G N] (f : M →+[G] M')
 
-/-- The mixed pairing `(φ, m) ↦ φ (f m)` of `InternalHom G M' N` with `M`, through which the
-evaluation pairings of `M` and of `M'` are compared. -/
+/-- The mixed pairing $`(\varphi, m) \mapsto \varphi(f(m))` of {lean}`InternalHom G M' N` with
+{lean}`M`, through which the evaluation pairings of {lean}`M` and of {lean}`M'` are compared. -/
 private def evalPairingComp : InternalHom G M' N →+ M →+ N :=
   (InternalHom.evalPairing G).comp (InternalHom.precomp G f (N := N)).toAddMonoidHom
 
@@ -274,9 +321,10 @@ variable [TopologicalSpace G] [ContinuousMul G] [TopologicalSpace M] [DiscreteTo
   [ContinuousSMul G M] [TopologicalSpace M'] [DiscreteTopology M'] [ContinuousSMul G M']
   [TopologicalSpace N] [DiscreteTopology N] [ContinuousSMul G N]
 
-/-- **Naturality of the `(0,2)` evaluation pairing in the module.** For a `G`-map `f : M →+[G] M'`,
-an invariant `φ` of `InternalHom G M' N` and a class `b ∈ H²(G, M)`, pairing `φ` with `f_* b`
-is pairing the precomposed invariant `f^* φ` with `b`. -/
+/-- *Naturality of the $`(0,2)` evaluation pairing in the module.* For a {lean}`G`-map
+{lean}`f : M →+[G] M'`, an invariant {lean}`φ` of {lean}`InternalHom G M' N` and a class
+$`b \in H^2(G, M)`, pairing {lean}`φ` with $`f_* b` is pairing the precomposed invariant
+$`f^* \varphi` with {lean}`b`. -/
 theorem explicitDualityPairing02_explicitCoeff2 (φ : H0 G (InternalHom G M' N)) (b : H2 G M) :
     explicitDualityPairing02 G M' N φ (explicitCoeff2 G M f continuous_of_discreteTopology b) =
       explicitDualityPairing02 G M N
@@ -310,9 +358,10 @@ variable {G : Type uG} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [DistribMulAction G N] [ContinuousSMul G N]
   (f : M →+[G] M')
 
-/-- **Naturality of the `(1,1)` evaluation pairing in the module.** For a `G`-map `f : M →+[G] M'`
-and classes `φ ∈ H¹(G, InternalHom G M' N)` and `b ∈ H¹(G, M)`, pairing `φ` with `f_* b` is
-pairing the precomposed class `f^* φ` with `b`. -/
+/-- *Naturality of the $`(1,1)` evaluation pairing in the module.* For a {lean}`G`-map
+{lean}`f : M →+[G] M'` and classes $`\varphi \in H^1(G, \operatorname{InternalHom}(G, M', N))` and
+$`b \in H^1(G, M)`, pairing {lean}`φ` with $`f_* b` is pairing the precomposed class $`f^* \varphi`
+with {lean}`b`. -/
 theorem explicitDualityPairing11_explicitCoeff1 (φ : H1 G (InternalHom G M' N)) (b : H1 G M) :
     explicitDualityPairing11 G M' N φ (explicitCoeff1 G M f continuous_of_discreteTopology b) =
       explicitDualityPairing11 G M N
@@ -334,9 +383,10 @@ theorem explicitDualityPairing11_explicitCoeff1 (φ : H1 G (InternalHom G M' N))
   unfold explicitDualityPairing11
   exact h₁.symm.trans h₂
 
-/-- **Naturality of the `(2,0)` evaluation pairing in the module.** For a `G`-map `f : M →+[G] M'`,
-a class `φ ∈ H²(G, InternalHom G M' N)` and an invariant `b` of `M`, pairing `φ` with `f b` is
-pairing the precomposed class `f^* φ` with `b`. -/
+/-- *Naturality of the $`(2,0)` evaluation pairing in the module.* For a {lean}`G`-map
+{lean}`f : M →+[G] M'`, a class $`\varphi \in H^2(G, \operatorname{InternalHom}(G, M', N))` and an
+invariant {lean}`b` of {lean}`M`, pairing {lean}`φ` with {lean}`f b` is pairing the precomposed
+class $`f^* \varphi` with {lean}`b`. -/
 theorem explicitDualityPairing20_explicitCoeff0 (φ : H2 G (InternalHom G M' N)) (b : H0 G M) :
     explicitDualityPairing20 G M' N φ (explicitCoeff0 G M f b) =
       explicitDualityPairing20 G M N
@@ -361,13 +411,13 @@ end NaturalityInModuleFinite
 
 /-! ### Compatibility with the connecting maps of a short exact sequence and of its dual
 
-Let `0 → A → B → C → 0` be a short exact sequence of finite discrete `G`-modules and let
-`0 → C' → B' → A' → 0` be its dual sequence `DiscreteShortExact.dual`, where
-`X' = InternalHom G X N`; the dual sequence exists whenever homomorphisms `A →+ N` extend to
-`B`, for instance when `B` is killed by a prime. The sub-object `C'` of the dual sequence pairs
-with the quotient `C` of the original one, and the quotient `A'` pairs with the sub-object `A`, so
-the two sequences are a compatibly paired pair in the sense of
-`TauCeti/RepresentationTheory/Homological/ContCohomology/Cup/ConnectingMap/Basic.lean`, and the
+Let $`0 \to A \to B \to C \to 0` be a short exact sequence of finite discrete $`G`-modules and let
+$`0 \to C' \to B' \to A' \to 0` be its dual sequence {name}`DiscreteShortExact.dual`, where
+$`X' = \operatorname{InternalHom}(G, X, N)`; the dual sequence exists whenever homomorphisms from
+$`A` to $`N` extend to $`B`, for instance when $`B` is killed by a prime. The sub-object $`C'` of
+the dual sequence pairs with the quotient $`C` of the original one, and the quotient $`A'` pairs
+with the sub-object $`A`, so the two sequences are a compatibly paired pair in the sense of
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.ConnectingMap.Basic`, and the
 adjointness identities there specialize to the evaluation pairings. -/
 
 section ConnectingMaps
@@ -392,10 +442,11 @@ variable {G : Type uG} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   (hsurj : Function.Surjective (InternalHom.precomp G S.inclDistribMulActionHom (N := N)))
 
 omit [Finite A] in
-/-- **The connecting maps `δ⁰` of the dual sequence and `δ¹` of the original sequence are
-anti-adjoint under the evaluation pairings.** For an invariant `x` of `A' = InternalHom G A N` and
-a class `y ∈ H¹(G, C)`, the `(1,1)` pairing of `δ⁰ x ∈ H¹(G, C')` with `y` is the negative of the
-`(0,2)` pairing of `x` with `δ¹ y ∈ H²(G, A)`. -/
+/-- *The connecting maps $`\delta^0` of the dual sequence and $`\delta^1` of the original sequence
+are anti-adjoint under the evaluation pairings.* For an invariant {lean}`x` of
+$`A' = \operatorname{InternalHom}(G, A, N)` and a class $`y \in H^1(G, C)`, the $`(1,1)` pairing of
+$`\delta^0 x \in H^1(G, C')` with {lean}`y` is the negative of the $`(0,2)` pairing of {lean}`x`
+with $`\delta^1 y \in H^2(G, A)`. -/
 theorem explicitDualityPairing11_explicitDelta0_dual_eq_neg_explicitDualityPairing02_explicitDelta1
     (x : H0 G (InternalHom G A N)) (y : H1 G C) :
     explicitDualityPairing11 G C N ((S.dual N hsurj).explicitDelta0 x) y =
@@ -405,10 +456,11 @@ theorem explicitDualityPairing11_explicitDelta0_dual_eq_neg_explicitDualityPairi
     (S.evalPairing_dual_incl N hsurj) (fun ψ a => (S.evalPairing_dual_proj N hsurj ψ a).symm)
     (InternalHom.evalPairing_equivariant (G := G)) x y
 
-/-- **The connecting maps `δ¹` of the dual sequence and `δ⁰` of the original sequence are adjoint
-under the evaluation pairings.** For a class `x ∈ H¹(G, A')`, `A' = InternalHom G A N`, and an
-invariant `y` of `C`, the `(2,0)` pairing of `δ¹ x ∈ H²(G, C')` with `y` is the `(1,1)` pairing of
-`x` with `δ⁰ y ∈ H¹(G, A)`; the Leibniz sign is `1` because `x` has degree one. -/
+/-- *The connecting maps $`\delta^1` of the dual sequence and $`\delta^0` of the original sequence
+are adjoint under the evaluation pairings.* For a class $`x \in H^1(G, A')`,
+$`A' = \operatorname{InternalHom}(G, A, N)`, and an invariant {lean}`y` of {lean}`C`, the $`(2,0)`
+pairing of $`\delta^1 x \in H^2(G, C')` with {lean}`y` is the $`(1,1)` pairing of {lean}`x` with
+$`\delta^0 y \in H^1(G, A)`; the Leibniz sign is $`1` because {lean}`x` has degree one. -/
 theorem explicitDualityPairing20_explicitDelta1_dual_eq_explicitDualityPairing11_explicitDelta0
     (x : H1 G (InternalHom G A N)) (y : H0 G C) :
     explicitDualityPairing20 G C N ((S.dual N hsurj).explicitDelta1 x) y =
@@ -432,16 +484,18 @@ variable (G : Type uG) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   (N : Type uN) [AddCommGroup N] [TopologicalSpace N] [DiscreteTopology N]
     [DistribMulAction G N] [ContinuousSMul G N]
 
-/-- **Tate's duality map in degree `0`**,
-`α₀ : H⁰(G, M) → Hom(H²(G, InternalHom G M N), H²(G, N))`: the `(0,2)` cup along the opposite
-evaluation pairing, `α₀ m b = ⟨m, b⟩`, the class of the cocycle `(g, h) ↦ b (g, h) m`. -/
+/-- *Tate's duality map in degree $`0`*,
+$`\alpha_0 : H^0(G, M) \to \operatorname{Hom}(H^2(G, \operatorname{InternalHom}(G, M, N)), H^2(G, N))`:
+the $`(0,2)` cup along the opposite evaluation pairing, $`\alpha_0 m b = \langle m, b\rangle`, the
+class of the cocycle $`(g, h) \mapsto b (g, h) m`. -/
 noncomputable def dualityMap0 : H0 G M →+ H2 G (InternalHom G M N) →+ H2 G N :=
   explicitCup02 G M (InternalHom G M N) N (InternalHom.evalPairing G).flip
     continuous_of_discreteTopology (InternalHom.evalPairing_flip_equivariant (G := G))
 
-/-- **Tate's duality map in degree `1`**,
-`α₁ : H¹(G, M) → Hom(H¹(G, InternalHom G M N), H²(G, N))`: the `(1,1)` cup along the opposite
-evaluation pairing, `α₁ a b = ⟨a, b⟩`, the class of the cocycle `(g, h) ↦ (g • b h) (a g)`. -/
+/-- *Tate's duality map in degree $`1`*,
+$`\alpha_1 : H^1(G, M) \to \operatorname{Hom}(H^1(G, \operatorname{InternalHom}(G, M, N)), H^2(G, N))`:
+the $`(1,1)` cup along the opposite evaluation pairing, $`\alpha_1 a b = \langle a, b\rangle`, the
+class of the cocycle $`(g, h) \mapsto (g \cdot b h) (a g)`. -/
 noncomputable def dualityMap1 : H1 G M →+ H1 G (InternalHom G M N) →+ H2 G N :=
   explicitCup11 G M (InternalHom G M N) N (InternalHom.evalPairing G).flip
     continuous_of_discreteTopology (InternalHom.evalPairing_flip_equivariant (G := G))
@@ -453,7 +507,7 @@ theorem dualityMap1_eq_explicitCup11 :
         continuous_of_discreteTopology (InternalHom.evalPairing_flip_equivariant (G := G)) :=
   (rfl)
 
-/-- On cocycles, `α₀` evaluates the cocycle at the invariant element. -/
+/-- On cocycles, $`\alpha_0` evaluates the cocycle at the invariant element. -/
 @[simp]
 theorem dualityMap0_mk (m : H0 G M) (b : Z2 G (InternalHom G M N)) :
     dualityMap0 G M N m (b : H2 G (InternalHom G M N)) =
@@ -466,7 +520,7 @@ theorem dualityMap0_mk (m : H0 G M) (b : Z2 G (InternalHom G M N)) :
     explicitCup02_mk G M (InternalHom G M N) N (InternalHom.evalPairing G).flip
       continuous_of_discreteTopology (InternalHom.evalPairing_flip_equivariant (G := G)) m b
 
-/-- On cocycles, `α₁` applies the translate of the second cocycle to the first. -/
+/-- On cocycles, $`\alpha_1` applies the translate of the second cocycle to the first. -/
 @[simp]
 theorem dualityMap1_mk (a : Z1 G M) (b : Z1 G (InternalHom G M N)) :
     dualityMap1 G M N (a : H1 G M) (b : H1 G (InternalHom G M N)) =
@@ -479,17 +533,17 @@ theorem dualityMap1_mk (a : Z1 G M) (b : Z1 G (InternalHom G M N)) :
     explicitCup11_mk G M (InternalHom G M N) N (InternalHom.evalPairing G).flip
       continuous_of_discreteTopology (InternalHom.evalPairing_flip_equivariant (G := G)) a b
 
-/-- `α₀` is the `(2,0)` evaluation cup with its arguments swapped: graded commutativity in
-bidegree `(0,2)`, where the sign is `1` (`explicitCup02_eq_cup20_flip` along the opposite
+/-- $`\alpha_0` is the $`(2,0)` evaluation cup with its arguments swapped: graded commutativity in
+bidegree $`(0,2)`, where the sign is $`1` ({name}`explicitCup02_eq_cup20_flip` along the opposite
 evaluation pairing). -/
 theorem dualityMap0_eq_explicitDualityPairing20 (m : H0 G M) (b : H2 G (InternalHom G M N)) :
     dualityMap0 G M N m b = explicitDualityPairing20 G M N b m :=
   explicitCup02_eq_cup20_flip G M (InternalHom G M N) N (InternalHom.evalPairing G).flip
     continuous_of_discreteTopology (InternalHom.evalPairing_flip_equivariant (G := G)) m b
 
-/-- `α₁` is the negative of the `(1,1)` evaluation cup with its arguments swapped: graded
-commutativity in bidegree `(1,1)`, where the sign is `-1` (`explicitCup11_eq_neg_flip` along the
-opposite evaluation pairing). -/
+/-- $`\alpha_1` is the negative of the $`(1,1)` evaluation cup with its arguments swapped: graded
+commutativity in bidegree $`(1,1)`, where the sign is $`-1` ({name}`explicitCup11_eq_neg_flip` along
+the opposite evaluation pairing). -/
 theorem dualityMap1_eq_neg_explicitDualityPairing11 (a : H1 G M)
     (b : H1 G (InternalHom G M N)) :
     dualityMap1 G M N a b = -explicitDualityPairing11 G M N b a :=
@@ -500,8 +554,8 @@ end DualityMap
 
 section DualityMapTwo
 
-/-! In degree `2` the internal hom sits in the degree-zero slot of the cup, whose continuity is
-never used, so `α₂` needs neither continuous inversion on `G` nor finiteness of `M`. -/
+/-! In degree $`2` the internal hom sits in the degree-zero slot of the cup, whose continuity is
+never used, so $`\alpha_2` needs neither continuous inversion on $`G` nor finiteness of $`M`. -/
 
 variable (G : Type uG) [Group G] [TopologicalSpace G] [ContinuousMul G]
   (M : Type uM) [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M]
@@ -509,15 +563,16 @@ variable (G : Type uG) [Group G] [TopologicalSpace G] [ContinuousMul G]
   (N : Type uN) [AddCommGroup N] [TopologicalSpace N] [DiscreteTopology N]
     [DistribMulAction G N] [ContinuousSMul G N]
 
-/-- **Tate's duality map in degree `2`**,
-`α₂ : H²(G, M) → Hom(H⁰(G, InternalHom G M N), H²(G, N))`: the `(2,0)` cup along the opposite
-evaluation pairing, `α₂ b φ = ⟨b, φ⟩`, the class of the cocycle `(g, h) ↦ φ (b (g, h))` for an
-invariant `φ`. -/
+/-- *Tate's duality map in degree $`2`*,
+$`\alpha_2 : H^2(G, M) \to \operatorname{Hom}(H^0(G, \operatorname{InternalHom}(G, M, N)), H^2(G, N))`:
+the $`(2,0)` cup along the opposite evaluation pairing,
+$`\alpha_2 b \varphi = \langle b, \varphi\rangle`, the class of the cocycle
+$`(g, h) \mapsto \varphi (b (g, h))` for an invariant $`\varphi`. -/
 noncomputable def dualityMap2 : H2 G M →+ H0 G (InternalHom G M N) →+ H2 G N :=
   explicitCup20 G M (InternalHom G M N) N (InternalHom.evalPairing G).flip
     continuous_of_discreteTopology (InternalHom.evalPairing_flip_equivariant (G := G))
 
-/-- On cocycles, `α₂` applies the translate of the invariant homomorphism to the cocycle. -/
+/-- On cocycles, $`\alpha_2` applies the translate of the invariant homomorphism to the cocycle. -/
 @[simp]
 theorem dualityMap2_mk (b : Z2 G M) (φ : H0 G (InternalHom G M N)) :
     dualityMap2 G M N (b : H2 G M) φ =
@@ -530,8 +585,8 @@ theorem dualityMap2_mk (b : Z2 G M) (φ : H0 G (InternalHom G M N)) :
     explicitCup20_mk G M (InternalHom G M N) N (InternalHom.evalPairing G).flip
       continuous_of_discreteTopology (InternalHom.evalPairing_flip_equivariant (G := G)) b φ
 
-/-- `α₂` is the `(0,2)` evaluation cup with its arguments swapped: graded commutativity in
-bidegree `(2,0)`, where the sign is `1` (`explicitCup02_eq_cup20_flip` along the evaluation
+/-- $`\alpha_2` is the $`(0,2)` evaluation cup with its arguments swapped: graded commutativity in
+bidegree $`(2,0)`, where the sign is $`1` ({name}`explicitCup02_eq_cup20_flip` along the evaluation
 pairing, read backwards). -/
 theorem dualityMap2_eq_explicitDualityPairing02 (b : H2 G M) (φ : H0 G (InternalHom G M N)) :
     dualityMap2 G M N b φ = explicitDualityPairing02 G M N φ b :=
@@ -542,9 +597,10 @@ end DualityMapTwo
 
 /-! ### Naturality of the duality maps in the module
 
-Through the comparison with the evaluation cups, the adjunction `⟨φ, f_* b⟩ = ⟨f^* φ, b⟩` reads
-`αᵢ (f_* x) b = αᵢ x (f^* b)` for each of the three duality maps. As for the evaluation cups, these
-are not `simp` lemmas: neither side is a normal form. -/
+Through the comparison with the evaluation cups, the adjunction
+$`\langle \varphi, f_* b\rangle = \langle f^* \varphi, b\rangle` reads
+$`\alpha_i(f_* x)(b) = \alpha_i(x)(f^* b)` for each of the three duality maps. As for the evaluation
+cups, these are not {tactic}`simp` lemmas: neither side is a normal form. -/
 
 section DualityMapNaturality
 
@@ -557,7 +613,7 @@ variable {G : Type uG} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [DistribMulAction G N] [ContinuousSMul G N]
   (f : M →+[G] M')
 
-/-- **Naturality of `α₀` in the module**: `α₀ (f_* x) b = α₀ x (f^* b)`. -/
+/-- *Naturality of $`\alpha_0` in the module*: $`\alpha_0(f_* x)(b) = \alpha_0(x)(f^* b)`. -/
 theorem dualityMap0_explicitCoeff0 (x : H0 G M) (b : H2 G (InternalHom G M' N)) :
     dualityMap0 G M' N (explicitCoeff0 G M f x) b =
       dualityMap0 G M N x (explicitCoeff2 G (InternalHom G M' N) (InternalHom.precomp G f)
@@ -565,7 +621,7 @@ theorem dualityMap0_explicitCoeff0 (x : H0 G M) (b : H2 G (InternalHom G M' N)) 
   rw [dualityMap0_eq_explicitDualityPairing20, dualityMap0_eq_explicitDualityPairing20,
     explicitDualityPairing20_explicitCoeff0]
 
-/-- **Naturality of `α₁` in the module**: `α₁ (f_* x) b = α₁ x (f^* b)`. -/
+/-- *Naturality of $`\alpha_1` in the module*: $`\alpha_1(f_* x)(b) = \alpha_1(x)(f^* b)`. -/
 theorem dualityMap1_explicitCoeff1 (x : H1 G M) (b : H1 G (InternalHom G M' N)) :
     dualityMap1 G M' N (explicitCoeff1 G M f continuous_of_discreteTopology x) b =
       dualityMap1 G M N x (explicitCoeff1 G (InternalHom G M' N) (InternalHom.precomp G f)
@@ -574,9 +630,10 @@ theorem dualityMap1_explicitCoeff1 (x : H1 G M) (b : H1 G (InternalHom G M' N)) 
     explicitDualityPairing11_explicitCoeff1]
 
 variable {f} in
-/-- **Injectivity of `α₀` descends along an injection of modules**: if `f : M →+[G] M'` is injective
-and `α₀` is injective at `M'`, then `α₀` is injective at `M`. An invariant `x` with `α₀ x = 0` has
-`α₀ (f_* x) = α₀ x ∘ f^* = 0`, so `f x = 0`. -/
+/-- *Injectivity of $`\alpha_0` descends along an injection of modules*: if {lean}`f : M →+[G] M'`
+is injective and $`\alpha_0` is injective at {lean}`M'`, then $`\alpha_0` is injective at {lean}`M`.
+An invariant $`x` with $`\alpha_0 x = 0` has $`\alpha_0(f_* x) = \alpha_0(x) \circ f^* = 0`, so
+$`f(x) = 0`. -/
 theorem dualityMap0_injective_of_injective (hf : Function.Injective f)
     (h : Function.Injective (dualityMap0 G M' N)) : Function.Injective (dualityMap0 G M N) := by
   refine (injective_iff_map_eq_zero _).2 fun x hx => Subtype.ext (hf ?_)
@@ -597,17 +654,19 @@ variable {G : Type uG} [Group G] [TopologicalSpace G] [ContinuousMul G]
     [DistribMulAction G N] [ContinuousSMul G N]
   (f : M →+[G] M')
 
-/-- **Naturality of `α₂` in the module**: `α₂ (f_* x) b = α₂ x (f^* b)`. -/
+/-- *Naturality of $`\alpha_2` in the module*: $`\alpha_2(f_* x)(b) = \alpha_2(x)(f^* b)`. -/
 theorem dualityMap2_explicitCoeff2 (x : H2 G M) (b : H0 G (InternalHom G M' N)) :
     dualityMap2 G M' N (explicitCoeff2 G M f continuous_of_discreteTopology x) b =
       dualityMap2 G M N x (explicitCoeff0 G (InternalHom G M' N) (InternalHom.precomp G f) b) := by
   rw [dualityMap2_eq_explicitDualityPairing02, dualityMap2_eq_explicitDualityPairing02,
     explicitDualityPairing02_explicitCoeff2]
 
-/-- **Injectivity of `f_*` on `H²` from injectivity of `α₂`.** If `α₂` is injective at `M` and every
-invariant homomorphism `M → N` is the restriction along `f : M →+[G] M'` of an invariant
-homomorphism `M' → N`, then `f_* : H²(G, M) → H²(G, M')` is injective: a class `x` with `f_* x = 0`
-pairs to zero with every `f^* b`, hence with every invariant of `Hom(M, N)`, so `α₂ x = 0`. -/
+/-- *Injectivity of $`f_*` on $`H^2` from injectivity of $`\alpha_2`.* If $`\alpha_2` is injective
+at {lean}`M` and every invariant homomorphism $`M \to N` is the restriction along
+{lean}`f : M →+[G] M'` of an invariant homomorphism $`M' \to N`, then
+$`f_* : H^2(G, M) \to H^2(G, M')` is injective: a class $`x` with {forward_lean}`f_* x = 0` pairs to
+zero with every $`f^* b`, hence with every invariant of $`\operatorname{Hom}(M, N)`, so
+$`\alpha_2 x = 0`. -/
 theorem explicitCoeff2_injective_of_dualityMap2_injective
     (h : Function.Injective (dualityMap2 G M N))
     (hf : Function.Surjective
@@ -621,9 +680,9 @@ end DualityMapTwoNaturality
 
 /-! ### Transport along an isomorphism of modules
 
-A bijective equivariant homomorphism `f : M →+[G] M'` induces bijections on cohomology and, through
-its dual `f^*`, on the targets of the duality maps; the naturality squares then carry bijectivity
-of each duality map from `M'` to `M`. -/
+A bijective equivariant homomorphism $`f` from $`M` to $`M'` induces bijections on cohomology and,
+through its dual $`f^*`, on the targets of the duality maps; the naturality squares then carry
+bijectivity of each duality map from $`M'` to $`M`. -/
 
 section Transport
 
@@ -642,7 +701,7 @@ section ContinuousMul
 
 variable [ContinuousMul G]
 
-/-- **Bijectivity of `α₂` transports along an isomorphism of modules.** -/
+/-- *Bijectivity of $`\alpha_2` transports along an isomorphism of modules.* -/
 theorem dualityMap2_bijective_of_bijective (h : Function.Bijective (dualityMap2 G M' N)) :
     Function.Bijective (dualityMap2 G M N) := by
   have hu : Function.Bijective (explicitCoeff2 G M f continuous_of_discreteTopology) :=
@@ -663,7 +722,7 @@ end ContinuousMul
 
 variable [IsTopologicalGroup G] [Finite M] [Finite M']
 
-/-- **Bijectivity of `α₀` transports along an isomorphism of modules.** -/
+/-- *Bijectivity of $`\alpha_0` transports along an isomorphism of modules.* -/
 theorem dualityMap0_bijective_of_bijective (h : Function.Bijective (dualityMap0 G M' N)) :
     Function.Bijective (dualityMap0 G M N) := by
   have hu : Function.Bijective (explicitCoeff0 G M f) := explicitCoeff0_bijective G M hf
@@ -680,7 +739,7 @@ theorem dualityMap0_bijective_of_bijective (h : Function.Bijective (dualityMap0 
   rw [hsq]
   exact h.comp hu
 
-/-- **Bijectivity of `α₁` transports along an isomorphism of modules.** -/
+/-- *Bijectivity of $`\alpha_1` transports along an isomorphism of modules.* -/
 theorem dualityMap1_bijective_of_bijective (h : Function.Bijective (dualityMap1 G M' N)) :
     Function.Bijective (dualityMap1 G M N) := by
   have hu : Function.Bijective (explicitCoeff1 G M f continuous_of_discreteTopology) :=
@@ -702,14 +761,16 @@ end Transport
 
 /-! ### Naturality of the duality maps in the coefficients
 
-An equivariant homomorphism `f : N →+[G] N'` of coefficient modules induces `f_*` on `H²(G, -)` and,
-through postcomposition `f ∘ -` on the internal hom, maps between the sources of the targets of the
-duality maps, and the three duality maps are natural in the coefficients:
-`f_* (αᵢ x b) = αᵢ x ((f ∘ -)_* b)`. When `f` is injective with range the `n`-torsion of `N'`, both
-on the modules and on `H²`, and `M` is killed by `n`, bijectivity of each `αᵢ` transports from `N`
-to `N'`: the groups `H²⁻ⁱ(G, InternalHom G M N)` are killed by `n`, so postcomposition with `f_*`
-is a bijection onto the homomorphisms into `H²(G, N')`. This is how the duality at `𝔽_p`
-coefficients is read at the coefficients `ℤ/pⁱ`, on a module killed by `p`. -/
+An equivariant homomorphism $`f` from $`N` to $`N'` of coefficient modules induces $`f_*` on
+$`H^2(G, -)` and, through postcomposition $`f \circ -` on the internal hom, maps between the sources
+of the targets of the duality maps, and the three duality maps are natural in the coefficients:
+$`f_*(\alpha_i(x)(b)) = \alpha_i(x)((f \circ -)_* b)`. When $`f` is injective with range the
+$`n`-torsion of $`N'`, both on the modules and on $`H^2`, and $`M` is killed by $`n`, bijectivity of
+each $`\alpha_i` transports from $`N` to $`N'`: the groups
+$`H^{2-i}(G, \operatorname{InternalHom}(G, M, N))` are killed by $`n`, so postcomposition with
+$`f_*` is a bijection onto the homomorphisms into $`H^2(G, N')`. This is how the duality at
+$`\mathbb{F}_p` coefficients is read at the coefficients $`\mathbb{Z}/p^i`, on a module killed by
+$`p`. -/
 
 section NaturalityInCoefficients
 
@@ -726,7 +787,8 @@ section DegreeTwo
 
 variable [ContinuousMul G]
 
-/-- **Naturality of `α₂` in the coefficients**: `f_* (α₂ x b) = α₂ x ((f ∘ -)_* b)`. -/
+/-- *Naturality of $`\alpha_2` in the coefficients*:
+$`f_*(\alpha_2(x)(b)) = \alpha_2(x)((f \circ -)_* b)`. -/
 theorem explicitCoeff2_dualityMap2 (x : H2 G M) (b : H0 G (InternalHom G M N)) :
     explicitCoeff2 G N f continuous_of_discreteTopology (dualityMap2 G M N x b) =
       dualityMap2 G M N' x (explicitCoeff0 G (InternalHom G M N) (InternalHom.postcomp G f) b) := by
@@ -739,10 +801,11 @@ theorem explicitCoeff2_dualityMap2 (x : H2 G M) (b : H0 G (InternalHom G M N)) :
     continuous_of_discreteTopology (fun m φ => (InternalHom.evalPairing_postcomp f φ m).symm) x b
   simpa only [explicitCoeff2_id, AddMonoidHom.id_apply, dualityMap2] using h
 
-/-- **Bijectivity of `α₂` transports along an injection of coefficients onto the `n`-torsion**, on
-a module `M` killed by `n`: if `f : N →+[G] N'` is injective with range the `n`-torsion of `N'`, and
-`f_*` is injective on `H²` with range the `n`-torsion of `H²(G, N')`, then `α₂` at the coefficients
-`N'` is bijective as soon as it is at the coefficients `N`. -/
+/-- *Bijectivity of $`\alpha_2` transports along an injection of coefficients onto the
+{lean}`n`-torsion*, on a module {lean}`M` killed by {lean}`n`: if {lean}`f : N →+[G] N'` is
+injective with range the {lean}`n`-torsion of {lean}`N'`, and $`f_*` is injective on $`H^2` with
+range the {lean}`n`-torsion of $`H^2(G, N')`, then $`\alpha_2` at the coefficients {lean}`N'` is
+bijective as soon as it is at the coefficients {lean}`N`. -/
 theorem dualityMap2_bijective_of_injective_of_forall_nsmul_eq_zero {n : ℕ}
     (hM : ∀ x : M, n • x = 0) (hf : Function.Injective f)
     (hN' : ∀ y : N', n • y = 0 → ∃ x, f x = y)
@@ -775,7 +838,8 @@ end DegreeTwo
 
 variable [IsTopologicalGroup G] [Finite M]
 
-/-- **Naturality of `α₀` in the coefficients**: `f_* (α₀ x b) = α₀ x ((f ∘ -)_* b)`. -/
+/-- *Naturality of $`\alpha_0` in the coefficients*:
+$`f_*(\alpha_0(x)(b)) = \alpha_0(x)((f \circ -)_* b)`. -/
 theorem explicitCoeff2_dualityMap0 (x : H0 G M) (b : H2 G (InternalHom G M N)) :
     explicitCoeff2 G N f continuous_of_discreteTopology (dualityMap0 G M N x b) =
       dualityMap0 G M N' x (explicitCoeff2 G (InternalHom G M N) (InternalHom.postcomp G f)
@@ -789,7 +853,8 @@ theorem explicitCoeff2_dualityMap0 (x : H0 G M) (b : H2 G (InternalHom G M N)) :
     continuous_of_discreteTopology (fun m φ => (InternalHom.evalPairing_postcomp f φ m).symm) x b
   simpa only [explicitCoeff0_id, AddMonoidHom.id_apply, dualityMap0] using h
 
-/-- **Naturality of `α₁` in the coefficients**: `f_* (α₁ x b) = α₁ x ((f ∘ -)_* b)`. -/
+/-- *Naturality of $`\alpha_1` in the coefficients*:
+$`f_*(\alpha_1(x)(b)) = \alpha_1(x)((f \circ -)_* b)`. -/
 theorem explicitCoeff2_dualityMap1 (x : H1 G M) (b : H1 G (InternalHom G M N)) :
     explicitCoeff2 G N f continuous_of_discreteTopology (dualityMap1 G M N x b) =
       dualityMap1 G M N' x (explicitCoeff1 G (InternalHom G M N) (InternalHom.postcomp G f)
@@ -804,9 +869,9 @@ theorem explicitCoeff2_dualityMap1 (x : H1 G M) (b : H1 G (InternalHom G M N)) :
     (fun m φ => (InternalHom.evalPairing_postcomp f φ m).symm) x b
   simpa only [explicitCoeff1_id, AddMonoidHom.id_apply, dualityMap1] using h
 
-/-- **Bijectivity of `α₀` transports along an injection of coefficients onto the `n`-torsion**, on
-a finite module `M` killed by `n`; the hypotheses are those of
-`dualityMap2_bijective_of_injective_of_forall_nsmul_eq_zero`. -/
+/-- *Bijectivity of $`\alpha_0` transports along an injection of coefficients onto the
+{lean}`n`-torsion*, on a finite module {lean}`M` killed by {lean}`n`; the hypotheses are those of
+{name}`dualityMap2_bijective_of_injective_of_forall_nsmul_eq_zero`. -/
 theorem dualityMap0_bijective_of_injective_of_forall_nsmul_eq_zero {n : ℕ}
     (hM : ∀ x : M, n • x = 0) (hf : Function.Injective f)
     (hN' : ∀ y : N', n • y = 0 → ∃ x, f x = y)
@@ -836,9 +901,9 @@ theorem dualityMap0_bijective_of_injective_of_forall_nsmul_eq_zero {n : ℕ}
   rw [hsq]
   exact hΨ.comp h
 
-/-- **Bijectivity of `α₁` transports along an injection of coefficients onto the `n`-torsion**, on
-a finite module `M` killed by `n`; the hypotheses are those of
-`dualityMap2_bijective_of_injective_of_forall_nsmul_eq_zero`. -/
+/-- *Bijectivity of $`\alpha_1` transports along an injection of coefficients onto the
+{lean}`n`-torsion*, on a finite module {lean}`M` killed by {lean}`n`; the hypotheses are those of
+{name}`dualityMap2_bijective_of_injective_of_forall_nsmul_eq_zero`. -/
 theorem dualityMap1_bijective_of_injective_of_forall_nsmul_eq_zero {n : ℕ}
     (hM : ∀ x : M, n • x = 0) (hf : Function.Injective f)
     (hN' : ∀ y : N', n • y = 0 → ∃ x, f x = y)
@@ -872,13 +937,14 @@ end NaturalityInCoefficients
 
 /-! ### Transport of the duality maps along an isomorphism of the coefficients
 
-For a bijective `f : N →+[G] N'`, naturality in the coefficients makes the square formed by `αᵢ` at
-the coefficients `N` and `N'`, postcomposition with `f_*` on `H²(G, -)` and precomposition with
-`(f ∘ -)_*` on the sources commute, and the two latter maps are bijections. Hence `αᵢ` is injective,
-surjective or bijective at `N` exactly when it is at `N'`. This is how a duality statement for a
-`G`-module `N`, read on a subgroup `U ≤ G` through the restricted action, is carried to the
-`U`-module canonically attached to `U`: for a character `χ` of `G`, from the twisted coefficients
-`I(χ)/pⁱ` restricted to `U` to the twisted coefficients `I(χ|_U)/pⁱ` of the restricted character. -/
+For a bijective $`f` from $`N` to $`N'`, naturality in the coefficients makes the square formed by
+$`\alpha_i` at the coefficients $`N` and $`N'`, postcomposition with $`f_*` on $`H^2(G, -)` and
+precomposition with $`(f \circ -)_*` on the sources commute, and the two latter maps are bijections.
+Hence $`\alpha_i` is injective, surjective or bijective at $`N` exactly when it is at $`N'`. This is
+how a duality statement for a $`G`-module $`N`, read on a subgroup $`U \le G` through the restricted
+action, is carried to the $`U`-module canonically attached to $`U`: for a character $`\chi` of $`G`,
+from the twisted coefficients $`I(\chi)/p^i` restricted to $`U` to the twisted coefficients
+$`I(\chi|_U)/p^i` of the restricted character. -/
 
 section TransportInCoefficients
 
@@ -896,9 +962,9 @@ section DegreeTwo
 variable [ContinuousMul G]
 
 variable (f) in
-/-- **The transport square of `α₂`**: postcomposing `α₂` at the coefficients `N` with `f_*` is
-precomposing `α₂` at the coefficients `N'` with `(f ∘ -)_*`, the function form of
-`explicitCoeff2_dualityMap2`. -/
+/-- *The transport square of $`\alpha_2`*: postcomposing $`\alpha_2` at the coefficients {lean}`N`
+with $`f_*` is precomposing $`\alpha_2` at the coefficients {lean}`N'` with $`(f \circ -)_*`, the
+function form of {name}`explicitCoeff2_dualityMap2`. -/
 theorem compHom_explicitCoeff2_comp_dualityMap2 :
     ⇑(AddMonoidHom.compHom (explicitCoeff2 G N f continuous_of_discreteTopology) :
         (H0 G (InternalHom G M N) →+ H2 G N) →+ H0 G (InternalHom G M N) →+ H2 G N') ∘
@@ -914,7 +980,7 @@ theorem compHom_explicitCoeff2_comp_dualityMap2 :
 variable (hf : Function.Bijective f)
 include hf
 
-/-- **Injectivity of `α₂` transports along an isomorphism of coefficients.** -/
+/-- *Injectivity of $`\alpha_2` transports along an isomorphism of coefficients.* -/
 theorem dualityMap2_injective_iff_of_bijective :
     Function.Injective (dualityMap2 G M N) ↔ Function.Injective (dualityMap2 G M N') := by
   have hv := AddMonoidHom.compHom_bijective (M := H0 G (InternalHom G M N))
@@ -924,7 +990,7 @@ theorem dualityMap2_injective_iff_of_bijective :
   rw [← hv.1.of_comp_iff (dualityMap2 G M N), compHom_explicitCoeff2_comp_dualityMap2 f,
     hu.1.of_comp_iff (dualityMap2 G M N')]
 
-/-- **Surjectivity of `α₂` transports along an isomorphism of coefficients.** -/
+/-- *Surjectivity of $`\alpha_2` transports along an isomorphism of coefficients.* -/
 theorem dualityMap2_surjective_iff_of_bijective :
     Function.Surjective (dualityMap2 G M N) ↔ Function.Surjective (dualityMap2 G M N') := by
   have hv := AddMonoidHom.compHom_bijective (M := H0 G (InternalHom G M N))
@@ -935,7 +1001,7 @@ theorem dualityMap2_surjective_iff_of_bijective :
     compHom_explicitCoeff2_comp_dualityMap2 f,
     Function.Surjective.of_comp_iff' hu (dualityMap2 G M N')]
 
-/-- **Bijectivity of `α₂` transports along an isomorphism of coefficients.** -/
+/-- *Bijectivity of $`\alpha_2` transports along an isomorphism of coefficients.* -/
 theorem dualityMap2_bijective_iff_of_bijective :
     Function.Bijective (dualityMap2 G M N) ↔ Function.Bijective (dualityMap2 G M N') :=
   and_congr (dualityMap2_injective_iff_of_bijective hf) (dualityMap2_surjective_iff_of_bijective hf)
@@ -947,9 +1013,9 @@ section DegreeZeroOne
 variable [IsTopologicalGroup G] [Finite M]
 
 variable (f) in
-/-- **The transport square of `α₀`**: postcomposing `α₀` at the coefficients `N` with `f_*` is
-precomposing `α₀` at the coefficients `N'` with `(f ∘ -)_*`, the function form of
-`explicitCoeff2_dualityMap0`. -/
+/-- *The transport square of $`\alpha_0`*: postcomposing $`\alpha_0` at the coefficients {lean}`N`
+with $`f_*` is precomposing $`\alpha_0` at the coefficients {lean}`N'` with $`(f \circ -)_*`, the
+function form of {name}`explicitCoeff2_dualityMap0`. -/
 theorem compHom_explicitCoeff2_comp_dualityMap0 :
     ⇑(AddMonoidHom.compHom (explicitCoeff2 G N f continuous_of_discreteTopology) :
         (H2 G (InternalHom G M N) →+ H2 G N) →+ H2 G (InternalHom G M N) →+ H2 G N') ∘
@@ -964,9 +1030,9 @@ theorem compHom_explicitCoeff2_comp_dualityMap0 :
     exact explicitCoeff2_dualityMap0 f x b
 
 variable (f) in
-/-- **The transport square of `α₁`**: postcomposing `α₁` at the coefficients `N` with `f_*` is
-precomposing `α₁` at the coefficients `N'` with `(f ∘ -)_*`, the function form of
-`explicitCoeff2_dualityMap1`. -/
+/-- *The transport square of $`\alpha_1`*: postcomposing $`\alpha_1` at the coefficients {lean}`N`
+with $`f_*` is precomposing $`\alpha_1` at the coefficients {lean}`N'` with $`(f \circ -)_*`, the
+function form of {name}`explicitCoeff2_dualityMap1`. -/
 theorem compHom_explicitCoeff2_comp_dualityMap1 :
     ⇑(AddMonoidHom.compHom (explicitCoeff2 G N f continuous_of_discreteTopology) :
         (H1 G (InternalHom G M N) →+ H2 G N) →+ H1 G (InternalHom G M N) →+ H2 G N') ∘
@@ -983,7 +1049,7 @@ theorem compHom_explicitCoeff2_comp_dualityMap1 :
 variable (hf : Function.Bijective f)
 include hf
 
-/-- **Injectivity of `α₀` transports along an isomorphism of coefficients.** -/
+/-- *Injectivity of $`\alpha_0` transports along an isomorphism of coefficients.* -/
 theorem dualityMap0_injective_iff_of_bijective :
     Function.Injective (dualityMap0 G M N) ↔ Function.Injective (dualityMap0 G M N') := by
   have hv := AddMonoidHom.compHom_bijective (M := H2 G (InternalHom G M N))
@@ -993,7 +1059,7 @@ theorem dualityMap0_injective_iff_of_bijective :
   rw [← hv.1.of_comp_iff (dualityMap0 G M N), compHom_explicitCoeff2_comp_dualityMap0 f,
     hu.1.of_comp_iff (dualityMap0 G M N')]
 
-/-- **Surjectivity of `α₀` transports along an isomorphism of coefficients.** -/
+/-- *Surjectivity of $`\alpha_0` transports along an isomorphism of coefficients.* -/
 theorem dualityMap0_surjective_iff_of_bijective :
     Function.Surjective (dualityMap0 G M N) ↔ Function.Surjective (dualityMap0 G M N') := by
   have hv := AddMonoidHom.compHom_bijective (M := H2 G (InternalHom G M N))
@@ -1004,12 +1070,12 @@ theorem dualityMap0_surjective_iff_of_bijective :
     compHom_explicitCoeff2_comp_dualityMap0 f,
     Function.Surjective.of_comp_iff' hu (dualityMap0 G M N')]
 
-/-- **Bijectivity of `α₀` transports along an isomorphism of coefficients.** -/
+/-- *Bijectivity of $`\alpha_0` transports along an isomorphism of coefficients.* -/
 theorem dualityMap0_bijective_iff_of_bijective :
     Function.Bijective (dualityMap0 G M N) ↔ Function.Bijective (dualityMap0 G M N') :=
   and_congr (dualityMap0_injective_iff_of_bijective hf) (dualityMap0_surjective_iff_of_bijective hf)
 
-/-- **Injectivity of `α₁` transports along an isomorphism of coefficients.** -/
+/-- *Injectivity of $`\alpha_1` transports along an isomorphism of coefficients.* -/
 theorem dualityMap1_injective_iff_of_bijective :
     Function.Injective (dualityMap1 G M N) ↔ Function.Injective (dualityMap1 G M N') := by
   have hv := AddMonoidHom.compHom_bijective (M := H1 G (InternalHom G M N))
@@ -1019,7 +1085,7 @@ theorem dualityMap1_injective_iff_of_bijective :
   rw [← hv.1.of_comp_iff (dualityMap1 G M N), compHom_explicitCoeff2_comp_dualityMap1 f,
     hu.1.of_comp_iff (dualityMap1 G M N')]
 
-/-- **Surjectivity of `α₁` transports along an isomorphism of coefficients.** -/
+/-- *Surjectivity of $`\alpha_1` transports along an isomorphism of coefficients.* -/
 theorem dualityMap1_surjective_iff_of_bijective :
     Function.Surjective (dualityMap1 G M N) ↔ Function.Surjective (dualityMap1 G M N') := by
   have hv := AddMonoidHom.compHom_bijective (M := H1 G (InternalHom G M N))
@@ -1030,7 +1096,7 @@ theorem dualityMap1_surjective_iff_of_bijective :
     compHom_explicitCoeff2_comp_dualityMap1 f,
     Function.Surjective.of_comp_iff' hu (dualityMap1 G M N')]
 
-/-- **Bijectivity of `α₁` transports along an isomorphism of coefficients.** -/
+/-- *Bijectivity of $`\alpha_1` transports along an isomorphism of coefficients.* -/
 theorem dualityMap1_bijective_iff_of_bijective :
     Function.Bijective (dualityMap1 G M N) ↔ Function.Bijective (dualityMap1 G M N') :=
   and_congr (dualityMap1_injective_iff_of_bijective hf) (dualityMap1_surjective_iff_of_bijective hf)
@@ -1047,11 +1113,14 @@ variable {G : Type uG} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   {N : Type uN} [AddCommGroup N] [TopologicalSpace N] [DiscreteTopology N] [DistribMulAction G N]
   [ContinuousSMul G N] {n : ℕ} [NeZero n]
 
-/-- **Bijectivity of `α₀` by counting.** Let `N ≃+ ZMod n` and `H²(G, N) ≃+ ZMod n`, and let `M` be
-a finite discrete `G`-module killed by `n`, with dual `M' = InternalHom G M N`. If `α₀` is injective
-on `M` and `α₂` is injective on `M'`, then `α₀ : H⁰(G, M) → Hom(H²(G, M'), H²(G, N))` is bijective:
-its target has the order of `H²(G, M')`, which `α₂` embeds into `Hom(H⁰(G, M''), H²(G, N))`, of the
-order of `H⁰(G, M'')`, and `M'' ≅ M` by double duality. -/
+/-- *Bijectivity of $`\alpha_0` by counting.* Let {lean}`N ≃+ ZMod n` and
+$`H^2(G, N) \simeq_{+} \operatorname{ZMod}(n)`, and let {lean}`M` be a finite discrete
+{lean}`G`-module killed by {lean}`n`, with dual $`M' = \operatorname{InternalHom}(G, M, N)`. If
+$`\alpha_0` is injective on {lean}`M` and $`\alpha_2` is injective on $`M'`, then
+$`\alpha_0 : H^0(G, M) \to \operatorname{Hom}(H^2(G, M'), H^2(G, N))` is bijective: its target has
+the order of $`H^2(G, M')`, which $`\alpha_2` embeds into
+$`\operatorname{Hom}(H^0(G, M''), H^2(G, N))`, of the order of $`H^0(G, M'')`, and $`M'' \cong M` by
+double duality. -/
 theorem dualityMap0_bijective_of_injective_of_addEquiv_zmod (e : N ≃+ ZMod n)
     (e₂ : H2 G N ≃+ ZMod n) (hM : ∀ x : M, n • x = 0)
     (h₂ : Function.Injective (dualityMap2 G (InternalHom G M N) N))
@@ -1071,11 +1140,13 @@ theorem dualityMap0_bijective_of_injective_of_addEquiv_zmod (e : N ≃+ ZMod n)
   exact Nat.card_congr (Equiv.ofBijective _ (explicitCoeff0_bijective G M
     (InternalHom.eval_bijective_of_addEquiv_zmod e hM))).symm
 
-/-- **Bijectivity of `α₁` by counting.** Let `N ≃+ ZMod n` and `H²(G, N) ≃+ ZMod n`, and let `M` be
-a finite discrete `G`-module killed by `n` whose dual `M' = InternalHom G M N` has finite
-`H¹(G, M')`. If `α₁` is injective on `M` and on `M'`, then
-`α₁ : H¹(G, M) → Hom(H¹(G, M'), H²(G, N))` is bijective: its target has the order of `H¹(G, M')`,
-which `α₁` embeds into `Hom(H¹(G, M''), H²(G, N))`, of the order of `H¹(G, M'')`, and `M'' ≅ M` by
+/-- *Bijectivity of $`\alpha_1` by counting.* Let {lean}`N ≃+ ZMod n` and
+$`H^2(G, N) \simeq_{+} \operatorname{ZMod}(n)`, and let {lean}`M` be a finite discrete
+{lean}`G`-module killed by {lean}`n` whose dual $`M' = \operatorname{InternalHom}(G, M, N)` has
+finite $`H^1(G, M')`. If $`\alpha_1` is injective on {lean}`M` and on $`M'`, then
+$`\alpha_1 : H^1(G, M) \to \operatorname{Hom}(H^1(G, M'), H^2(G, N))` is bijective: its target has
+the order of $`H^1(G, M')`, which $`\alpha_1` embeds into
+$`\operatorname{Hom}(H^1(G, M''), H^2(G, N))`, of the order of $`H^1(G, M'')`, and $`M'' \cong M` by
 double duality. -/
 theorem dualityMap1_bijective_of_injective_of_addEquiv_zmod (e : N ≃+ ZMod n)
     (e₂ : H2 G N ≃+ ZMod n) (hM : ∀ x : M, n • x = 0) [Finite (H1 G (InternalHom G M N))]
@@ -1099,12 +1170,15 @@ theorem dualityMap1_bijective_of_injective_of_addEquiv_zmod (e : N ≃+ ZMod n)
     (nsmul_H1_eq_zero (InternalHom.nsmul_eq_zero_of_domain hM'))]
   exact (Nat.card_congr (Equiv.ofBijective _ hev)).symm
 
-/-- **Bijectivity of `α₂` by counting.** Let `N ≃+ ZMod n` and `H²(G, N) ≃+ ZMod n`, and let `M` be
-a finite discrete `G`-module killed by `n`, with dual `M' = InternalHom G M N`. If `α₂` is injective
-on `M` and `α₀` is injective on `M'`, then `α₂ : H²(G, M) → Hom(H⁰(G, M'), H²(G, N))` is bijective:
-its target has the order of `H⁰(G, M')`, which `α₀` embeds into `Hom(H²(G, M''), H²(G, N))`, of the
-order of `H²(G, M'')`, and `M'' ≅ M` by double duality. The hypothesis `H²(G, N) ≃+ ZMod n` is what
-makes `Hom(-, H²(G, N))` preserve the order of every finite group killed by `n`. -/
+/-- *Bijectivity of $`\alpha_2` by counting.* Let {lean}`N ≃+ ZMod n` and
+$`H^2(G, N) \simeq_{+} \operatorname{ZMod}(n)`, and let {lean}`M` be a finite discrete
+{lean}`G`-module killed by {lean}`n`, with dual $`M' = \operatorname{InternalHom}(G, M, N)`. If
+$`\alpha_2` is injective on {lean}`M` and $`\alpha_0` is injective on $`M'`, then
+$`\alpha_2 : H^2(G, M) \to \operatorname{Hom}(H^0(G, M'), H^2(G, N))` is bijective: its target has
+the order of $`H^0(G, M')`, which $`\alpha_0` embeds into
+$`\operatorname{Hom}(H^2(G, M''), H^2(G, N))`, of the order of $`H^2(G, M'')`, and $`M'' \cong M` by
+double duality. The hypothesis $`H^2(G, N) \simeq_{+} \operatorname{ZMod}(n)` is what makes
+$`\operatorname{Hom}(-, H^2(G, N))` preserve the order of every finite group killed by {lean}`n`. -/
 theorem dualityMap2_bijective_of_injective_of_addEquiv_zmod (e : N ≃+ ZMod n)
     (e₂ : H2 G N ≃+ ZMod n) (hM : ∀ x : M, n • x = 0)
     (h₀ : haveI : Finite N := Finite.of_equiv _ e.symm.toEquiv
@@ -1131,9 +1205,10 @@ end Counting
 
 section SubsingletonGroup
 
-/-- **Euler characteristic for a trivial group**: for a `G`-module `M` killed by `n ≠ 0` and
-`N ≃+ ZMod n`, `|M|² · |H¹(G, M)| = |H⁰(G, M)| · |H⁰(G, InternalHom G M N)|` (`0 = 0` when `M`
-is infinite). -/
+/-- *Euler characteristic for a trivial group*: for a {lean}`G`-module {lean}`M` killed by
+$`n \ne 0` and {lean}`N ≃+ ZMod n`,
+$`|M|^2 \cdot |H^1(G, M)| = |H^0(G, M)| \cdot |H^0(G, \operatorname{InternalHom}(G, M, N))|`
+($`0 = 0` when {lean}`M` is infinite). -/
 theorem natCard_sq_mul_natCard_H1_of_subsingleton {G : Type uG} [Group G] [TopologicalSpace G]
     [Subsingleton G] {M : Type uM} [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
     [DistribMulAction G M] [ContinuousSMul G M] {N : Type uN} [AddCommGroup N]
@@ -1150,8 +1225,9 @@ theorem natCard_sq_mul_natCard_H1_of_subsingleton {G : Type uG} [Group G] [Topol
     Nat.card_congr (AddSubgroup.topEquiv (G := InternalHom G M N)).toEquiv,
     InternalHom.natCard_of_addEquiv_zmod e hM]
 
-/-- **Postcomposing `dualityMap1` with any homomorphism out of `H²(G, N)` is bijective** when `G`
-is a subsingleton, for a finite discrete `G`-module `M` and discrete `N`. -/
+/-- *Postcomposing {name}`dualityMap1` with any homomorphism out of $`H^2(G, N)` is bijective* when
+{lean}`G` is a subsingleton, for a finite discrete {lean}`G`-module {lean}`M` and discrete
+{lean}`N`. -/
 theorem compHom_comp_dualityMap1_bijective_of_subsingleton {G : Type uG} [Group G]
     [TopologicalSpace G] [IsTopologicalGroup G] [Subsingleton G] {M : Type uM} [AddCommGroup M]
     [TopologicalSpace M] [DiscreteTopology M] [DistribMulAction G M] [ContinuousSMul G M]
@@ -1167,8 +1243,8 @@ theorem compHom_comp_dualityMap1_bijective_of_subsingleton {G : Type uG} [Group 
   exact ⟨fun x y _ => Subsingleton.elim x y,
     fun _ => ⟨0, AddMonoidHom.ext fun b => by simp [Subsingleton.elim b 0]⟩⟩
 
-/-- **Degree-one evaluation duality for a trivial group**, for a finite discrete `G`-module `M`
-and discrete `N`. -/
+/-- *Degree-one evaluation duality for a trivial group*, for a finite discrete {lean}`G`-module
+{lean}`M` and discrete {lean}`N`. -/
 theorem dualityMap1_bijective_of_subsingleton {G : Type uG} [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] [Subsingleton G] {M : Type uM} [AddCommGroup M] [TopologicalSpace M]
     [DiscreteTopology M] [DistribMulAction G M] [ContinuousSMul G M] [Finite M] {N : Type uN}

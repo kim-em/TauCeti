@@ -7,38 +7,44 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.CoinvariantsTensor
 public import TauCeti.Algebra.Homology.Kronecker
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kronecker pairing for group (co)homology
 
-A class in `Hⁿ(G, Homₖ(A, N))` evaluates on a class in `Hₙ(G, A)` with values in `N`.
-The action on `Homₖ(A, N)` is by precomposition with the inverse action on `A`, with trivial
-action on `N`. The pairing is linear in both arguments and is natural under change of group,
-compatible maps of representations, and linear maps on the target module.
+A class in $`H^n(G, \operatorname{Hom}_k(A, N))` evaluates on a class in $`H_n(G, A)` with values in
+$`N`. The action on $`\operatorname{Hom}_k(A, N)` is by precomposition with the inverse action on
+$`A`, with trivial action on $`N`. The pairing is linear in both arguments and is natural under
+change of group, compatible maps of representations, and linear maps on the target module.
 
 For scalar-valued cochains this is the same-degree pairing used to evaluate the Eisenstein
 cocycle on a homology class (Charollois–Dasgupta, §5.2, equation (81)). The construction
-uses `Rep.groupCohomologyIhomIso` to identify the relevant cohomology with that of the dual
-of the complex of tensor coinvariants. The adjunction `Rep.coinvariantsTensorHomLinearEquiv`
-provides the balanced evaluation on tensor classes, and `TauCeti.ChainComplex.kronecker`
+uses {name}`Rep.groupCohomologyIhomIso` to identify the relevant cohomology with that of the dual
+of the complex of tensor coinvariants. The adjunction {name}`Rep.coinvariantsTensorHomLinearEquiv`
+provides the balanced evaluation on tensor classes, and {name}`TauCeti.ChainComplex.kronecker`
 descends it to homology and cohomology.
 
 ## Main results
 
-* `Rep.groupCohomologyKronecker` is the bilinear pairing.
-* `Rep.groupCohomologyKronecker_naturality` gives naturality for group and representation maps.
-* `Rep.groupCohomologyKronecker_coefficient_naturality` gives naturality in the target module.
-* `Rep.sum_inhomogeneousCochains_d_eq_sum_inhomogeneousChains_d` gives the adjointness of the bar
-  differentials.
-* `Rep.groupCohomologyKronecker_π_π` evaluates the pairing on inhomogeneous representatives.
-* `Rep.groupCohomologyKronecker_eq_resolution` identifies the pairing on arbitrary classes
+* {forward}`Rep.groupCohomologyKronecker` is the bilinear pairing.
+* {forward}`Rep.groupCohomologyKronecker_naturality` gives naturality for group and representation
+  maps.
+* {forward}`Rep.groupCohomologyKronecker_coefficient_naturality` gives naturality in the target
+  module.
+* {forward}`Rep.sum_inhomogeneousCochains_d_eq_sum_inhomogeneousChains_d` gives the adjointness of
+  the bar differentials.
+* {forward}`Rep.groupCohomologyKronecker_π_π` evaluates the pairing on inhomogeneous
+  representatives.
+* {forward}`Rep.groupCohomologyKronecker_eq_resolution` identifies the pairing on arbitrary classes
   with the Kronecker pairing for any projective resolution.
-* `Rep.groupCohomologyKronecker_resolution_π` evaluates it in any projective resolution.
-* `Rep.groupCohomologyKronecker_H0Iso_inv_H0π` computes it on invariants and coinvariants.
+* {forward}`Rep.groupCohomologyKronecker_resolution_π` evaluates it in any projective resolution.
+* {forward}`Rep.groupCohomologyKronecker_H0Iso_inv_H0π` computes it on invariants and coinvariants.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Chapter V, §3.
+* K. S. Brown, _Cohomology of Groups_, Chapter V, §3.
 * P. Charollois and S. Dasgupta, *Integral Eisenstein cocycles on GLₙ, I: Sczech's cocycle and
   p-adic L-functions of totally real fields*, Cambridge Journal of Mathematics 2 (2014), 49–90.
 -/
@@ -56,9 +62,9 @@ universe u
 variable {k G : Type u} [CommRing k] [Group G]
   (A : Rep.{u} k G) (N : Type u) [AddCommGroup N] [Module k N]
 
-/-- Evaluate group cohomology with coefficients in `Homₖ(A, N)` on group homology with
-coefficients in `A`. When `N = k` the cohomology coefficients are the contragredient dual of
-`A`. -/
+/-- Evaluate group cohomology with coefficients in $`\operatorname{Hom}_k(A, N)` on group homology
+with coefficients in {lean}`A`. When $`N = k` the cohomology coefficients are the contragredient
+dual of {lean}`A`. -/
 def groupCohomologyKronecker (n : ℕ) :
     groupCohomology ((Rep.ihom A).obj (Rep.trivial k G N)) n →ₗ[k]
       (groupHomology A n ⟶ ModuleCat.of k N) :=
@@ -140,8 +146,8 @@ theorem groupCohomologyKronecker_coefficient_naturality {N' : Type u}
 variable (A N) in
 /-- Transporting both classes along the comparisons for any projective resolution identifies the
 group cohomology pairing with the Kronecker pairing of the tensor coinvariant complex.
-The chain pairing uses `ModuleCat.instLinear` for the scalar action on morphisms. Use that
-instance when writing the formula over a concrete ring such as `ℤ`. -/
+The chain pairing uses {name}`ModuleCat.instLinear` for the scalar action on morphisms. Use that
+instance when writing the formula over a concrete ring such as $`\mathbb{Z}`. -/
 theorem groupCohomologyKronecker_eq_resolution (n : ℕ)
     (P : ProjectiveResolution (Rep.trivial k G k))
     (x : groupCohomology ((Rep.ihom A).obj (Rep.trivial k G N)) n) (y : groupHomology A n) :
@@ -158,10 +164,10 @@ theorem groupCohomologyKronecker_eq_resolution (n : ℕ)
 
 variable (A) in
 /-- Evaluate on representatives from any projective resolution of the trivial representation.
-For the standard resolution, use `Rep.standardComplex.xIso` to represent a homogeneous tuple
-as a basis vector. On a tensor class `⟦a ⊗ [g₀, …, gₙ]⟧`,
-`Rep.coinvariantsTensorHomLinearEquiv_symm_apply_coinvariantsTensorMk` evaluates the
-homogeneous cochain at `(g₀, …, gₙ)` and applies it to `a`. -/
+For the standard resolution, use {name}`Rep.standardComplex.xIso` to represent a homogeneous tuple
+as a basis vector. On a tensor class $`[a \otimes [g_0, \ldots, g_n]]`,
+{name}`Rep.coinvariantsTensorHomLinearEquiv_symm_apply_coinvariantsTensorMk` evaluates the
+homogeneous cochain at $`(g_0, \ldots, g_n)` and applies it to $`a`. -/
 theorem groupCohomologyKronecker_resolution_π (n : ℕ)
     (P : ProjectiveResolution (Rep.trivial k G k))
     (κ : (P.complex.linearYonedaObj k ((Rep.ihom A).obj (Rep.trivial k G N))).cycles n)

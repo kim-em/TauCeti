@@ -9,69 +9,81 @@ public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Basic
 public import Mathlib.RepresentationTheory.Homological.GroupHomology.Basic
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.ChangeOfGroups
 public import TauCeti.RepresentationTheory.Homological.GroupHomology.ChangeOfGroups
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duals of tensor coinvariants and group cohomology with coefficients in an internal hom
 
-Let `A` be a `k`-linear representation of `G` and `N` a `k`-module. For a representation `X`,
-`Rep.coinvariantsTensorHomLinearEquiv` identifies the `k`-linear maps `(A ⊗ X)_G ⟶ N` with the
-morphisms of representations `X ⟶ Homₖ(A, N)` into the internal hom, naturally in `X`.
+Let $`A` be a $`k`-linear representation of $`G` and $`N` a $`k`-module. For a representation $`X`,
+{name}`Rep.coinvariantsTensorHomLinearEquiv` identifies the $`k`-linear maps
+$`(A \otimes X)_G \longrightarrow N` with the morphisms of representations
+$`X \longrightarrow \operatorname{Hom}_k(A, N)` into the internal hom, naturally in $`X`.
 
-Applied degreewise to a chain complex `P` of representations, it identifies the cochain complex
-`Hom((A ⊗ P)_G, N)` with `Hom_G(P, Homₖ(A, N))`
-(`HomologicalComplex.coinvariantsTensorObjLinearYonedaObjIso`). When `P` is a projective
-resolution of the trivial representation `k`, the cohomology of the second complex is group
+Applied degreewise to a chain complex $`P` of representations, it identifies the cochain complex
+$`\operatorname{Hom}((A \otimes P)_G, N)` with
+$`\operatorname{Hom}_G(P, \operatorname{Hom}_k(A, N))`
+({forward}`HomologicalComplex.coinvariantsTensorObjLinearYonedaObjIso`). When $`P` is a projective
+resolution of the trivial representation $`k`, the cohomology of the second complex is group
 cohomology, so
 
-`Hⁿ(G, Homₖ(A, N)) ≅ Hⁿ(Hom((A ⊗ P)_G, N))`
+$`H^n(G, \operatorname{Hom}_k(A, N)) \cong H^n(\operatorname{Hom}((A \otimes P)_G, N))`
 
-(`Rep.groupCohomologyIhomIso`). The complex `(A ⊗ P)_G` is the one whose homology is Mathlib's
-group homology `Hₙ(G, A)` (`groupHomologyIso`), so this is the cochain-level form of the duality
-between the group homology of `A` and the group cohomology of `Homₖ(A, N)`.
-This is how cohomology with local coefficients, computed from twisted chains of the form
-`(A ⊗ P)_G`, is compared with group cohomology.
+({forward}`Rep.groupCohomologyIhomIso`). The complex $`(A \otimes P)_G` is the one whose homology is
+Mathlib's group homology $`H_n(G, A)` ({name}`groupHomologyIso`), so this is the cochain-level form
+of the duality between the group homology of $`A` and the group cohomology of
+$`\operatorname{Hom}_k(A, N)`. This is how cohomology with local coefficients, computed from twisted
+chains of the form $`(A \otimes P)_G`, is compared with group cohomology.
 
-Both identifications commute with change of group: a homomorphism `f : G →* H`, a compatible
-coefficient map `φ : A ⟶ Rep.res f B` and an augmentation-preserving chain map between resolutions
-induce the same map on cohomology as Mathlib's `groupCohomology.map`, with precomposition by `φ`
-on the internal-hom coefficients (`MonoidHom.groupCohomologyIhomIso_inv_naturality`).
+Both identifications commute with change of group: a monoid homomorphism $`f : G \to H`, a
+compatible coefficient map $`\varphi` from $`A` to {name}`Rep.res` of $`f` applied to $`B` and an
+augmentation-preserving chain map between resolutions induce the same map on cohomology as Mathlib's
+{name}`groupCohomology.map`, with precomposition by $`\varphi` on the internal-hom coefficients
+({forward}`MonoidHom.groupCohomologyIhomIso_inv_naturality`).
 
-Both identifications are natural in the module `N` and, contravariantly, in the representation
-`A`. A linear map `g : N →ₗ[k] N'` acts on `Hom((A ⊗ P)_G, -)` by postcomposition and on
-`Hⁿ(G, Homₖ(A, -))` through the induced map of internal homs
-(`Rep.groupCohomologyIhomIso_inv_naturality_right`). A morphism `f : A ⟶ A'` acts on
-`Hom((- ⊗ P)_G, N)` by precomposition with the induced map of coinvariants and on
-`Hⁿ(G, Homₖ(-, N))` through Mathlib's `MonoidalClosed.pre f`, precomposition with `f`
-(`Rep.groupCohomologyIhomIso_inv_naturality_left`).
+Both identifications are natural in the module $`N` and, contravariantly, in the representation
+$`A`. A linear map $`g : N \to N'` over $`k` acts on $`\operatorname{Hom}((A \otimes P)_G, -)` by
+postcomposition and on $`H^n(G, \operatorname{Hom}_k(A, -))` through the induced map of internal
+homs ({forward}`Rep.groupCohomologyIhomIso_inv_naturality_right`). A morphism
+$`f : A \longrightarrow A'` acts on $`\operatorname{Hom}((- \otimes P)_G, N)` by precomposition with
+the induced map of coinvariants and on $`H^n(G, \operatorname{Hom}_k(-, N))` through Mathlib's
+{name}`CategoryTheory.MonoidalClosed.pre` applied to $`f`, precomposition with $`f`
+({forward}`Rep.groupCohomologyIhomIso_inv_naturality_left`).
 
 ## Main definitions
 
-* `HomologicalComplex.coinvariantsTensorObjLinearYonedaObjIso`: the isomorphism of cochain
-  complexes `Hom((A ⊗ P)_G, N) ≅ Hom_G(P, Homₖ(A, N))`.
-* `Rep.groupCohomologyIhomIso`: `Hⁿ(G, Homₖ(A, N)) ≅ Hⁿ(Hom((A ⊗ P)_G, N))` for a projective
-  resolution `P` of `k`.
+* {forward}`HomologicalComplex.coinvariantsTensorObjLinearYonedaObjIso`: the isomorphism of cochain
+  complexes
+  $`\operatorname{Hom}((A \otimes P)_G, N) \cong \operatorname{Hom}_G(P, \operatorname{Hom}_k(A, N))`.
+* {forward}`Rep.groupCohomologyIhomIso`:
+  $`H^n(G, \operatorname{Hom}_k(A, N)) \cong H^n(\operatorname{Hom}((A \otimes P)_G, N))` for a
+  projective resolution $`P` of $`k`.
 
-* `Rep.inhomogeneousCochainsIhomIso`: the inhomogeneous cochains with coefficients in
-  `Homₖ(A, N)` identify with the `N`-valued dual of the tensor coinvariants of the bar complex.
+* {forward}`Rep.inhomogeneousCochainsIhomIso`: the inhomogeneous cochains with coefficients in
+  $`\operatorname{Hom}_k(A, N)` identify with the $`N`-valued dual of the tensor coinvariants of the
+  bar complex.
 
 ## Main results
 
-* `HomologicalComplex.coinvariantsTensorObjLinearYonedaObjIso_hom_naturality_right`,
-  `HomologicalComplex.coinvariantsTensorObjLinearYonedaObjIso_hom_naturality_left`: the
+* {forward}`HomologicalComplex.coinvariantsTensorObjLinearYonedaObjIso_hom_naturality_right`,
+  {forward}`HomologicalComplex.coinvariantsTensorObjLinearYonedaObjIso_hom_naturality_left`: the
   isomorphism of cochain complexes is natural in the module and in the representation.
-* `Rep.inhomogeneousCochainsIhomIso_hom_f_apply` evaluates the cochain comparison on
-  inhomogeneous chains, and `Rep.inhomogeneousCochainsIhomIso_homologyMap_hom` identifies its
-  induced map on cohomology.
-* `Rep.groupCohomologyIhomIso_inv_naturality_right`,
-  `Rep.groupCohomologyIhomIso_inv_naturality_left`: so is the identification of group cohomology.
-* `MonoidHom.coinvariantsTensorObjLinearYonedaObjIso_hom_naturality`: change of group commutes
-  with the cochain isomorphism.
-* `MonoidHom.groupCohomologyIhomIso_inv_naturality` and
-  `MonoidHom.groupCohomologyIhomIso_hom_naturality`: naturality of the cohomology comparison.
+* {forward}`Rep.inhomogeneousCochainsIhomIso_hom_f_apply` evaluates the cochain comparison on
+  inhomogeneous chains, and {forward}`Rep.inhomogeneousCochainsIhomIso_homologyMap_hom` identifies
+  its induced map on cohomology.
+* {forward}`Rep.groupCohomologyIhomIso_inv_naturality_right`,
+  {forward}`Rep.groupCohomologyIhomIso_inv_naturality_left`: so is the identification of group
+  cohomology.
+* {forward}`MonoidHom.coinvariantsTensorObjLinearYonedaObjIso_hom_naturality`: change of group
+  commutes with the cochain isomorphism.
+* {forward}`MonoidHom.groupCohomologyIhomIso_inv_naturality` and
+  {forward}`MonoidHom.groupCohomologyIhomIso_hom_naturality`: naturality of the cohomology
+  comparison.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer, 1982, Section III.2 and
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer, 1982, Section III.2 and
   Proposition VI.7.1; Chapter III, §8 for change of group.
 -/
 
@@ -90,10 +102,11 @@ namespace HomologicalComplex
 variable {α : Type*} [AddRightCancelSemigroup α] [One α] (A : Rep.{u} k G)
   (P : ChainComplex (Rep.{u} k G) α) (N : Type u) [AddCommGroup N] [Module k N]
 
-/-- **Duals of tensor coinvariants of a complex**: for a chain complex `P` of representations of
-`G`, a representation `A` and a `k`-module `N`, the cochain complex `Hom((A ⊗ P)_G, N)` is
-isomorphic to the complex `Hom_G(P, Homₖ(A, N))` of morphisms into the internal hom, by
-`Rep.coinvariantsTensorHomLinearEquiv` in each degree. -/
+/-- *Duals of tensor coinvariants of a complex*: for a chain complex {lean}`P` of representations of
+{lean}`G`, a representation {lean}`A` and a {lean}`k`-module {lean}`N`, the cochain complex
+$`\operatorname{Hom}((A \otimes P)_G, N)` is isomorphic to the complex
+$`\operatorname{Hom}_G(P, \operatorname{Hom}_k(A, N))` of morphisms into the internal hom, by
+{name}`Rep.coinvariantsTensorHomLinearEquiv` in each degree. -/
 def coinvariantsTensorObjLinearYonedaObjIso :
     (P.coinvariantsTensorObj A).linearYonedaObj k (ModuleCat.of k N) ≅
       P.linearYonedaObj k ((Rep.ihom A).obj (Rep.trivial k G N)) :=
@@ -101,7 +114,7 @@ def coinvariantsTensorObjLinearYonedaObjIso :
     fun i j _ ↦ ModuleCat.hom_ext <| LinearMap.ext fun f ↦
       (Rep.coinvariantsTensorHomLinearEquiv_comp (P.d j i) f).symm
 
-/-- The isomorphism is `Rep.coinvariantsTensorHomLinearEquiv` in each degree. -/
+/-- The isomorphism is {name}`Rep.coinvariantsTensorHomLinearEquiv` in each degree. -/
 @[simp]
 theorem coinvariantsTensorObjLinearYonedaObjIso_hom_f_apply (i : α)
     (f : ((P.coinvariantsTensorObj A).linearYonedaObj k (ModuleCat.of k N)).X i) :
@@ -112,7 +125,7 @@ theorem coinvariantsTensorObjLinearYonedaObjIso_hom_f_apply (i : α)
       Rep.coinvariantsTensorHomLinearEquiv A N (P.X i) f :=
   (rfl)
 
-/-- The inverse isomorphism is the inverse of `Rep.coinvariantsTensorHomLinearEquiv` in each
+/-- The inverse isomorphism is the inverse of {name}`Rep.coinvariantsTensorHomLinearEquiv` in each
 degree. -/
 @[simp]
 theorem coinvariantsTensorObjLinearYonedaObjIso_inv_f_apply (i : α)
@@ -124,9 +137,10 @@ theorem coinvariantsTensorObjLinearYonedaObjIso_inv_f_apply (i : α)
       (Rep.coinvariantsTensorHomLinearEquiv A N (P.X i)).symm φ :=
   (rfl)
 
-/-- **The isomorphism is natural in the module**: postcomposition with a linear map
-`g : N →ₗ[k] N'` on `Hom((A ⊗ P)_G, -)` corresponds to postcomposition with the induced map
-`Homₖ(A, N) ⟶ Homₖ(A, N')` on `Hom_G(P, -)`. -/
+/-- *The isomorphism is natural in the module*: postcomposition with a linear map
+{lean}`g : N →ₗ[k] N'` on $`\operatorname{Hom}((A \otimes P)_G, -)` corresponds to postcomposition
+with the induced map $`\operatorname{Hom}_k(A, N) \longrightarrow \operatorname{Hom}_k(A, N')` on
+$`\operatorname{Hom}_G(P, -)`. -/
 @[reassoc]
 theorem coinvariantsTensorObjLinearYonedaObjIso_hom_naturality_right {N' : Type u}
     [AddCommGroup N'] [Module k N'] (g : N →ₗ[k] N') :
@@ -144,9 +158,11 @@ theorem coinvariantsTensorObjLinearYonedaObjIso_hom_naturality_right {N' : Type 
     ((Rep.coinvariantsTensorHomLinearEquiv_comp_ofHom f g).trans
       (P.linearYonedaObjMap_f_hom_apply k _ i _).symm)
 
-/-- **The isomorphism is natural in the coefficient representation**: precomposition with the
-map `(A ⊗ P)_G ⟶ (A' ⊗ P)_G` induced by `f : A ⟶ A'` on `Hom(-, N)` corresponds to
-postcomposition with the map `Homₖ(A', N) ⟶ Homₖ(A, N)` given by precomposition with `f`. -/
+/-- *The isomorphism is natural in the coefficient representation*: precomposition with the map
+$`(A \otimes P)_G \longrightarrow (A' \otimes P)_G` induced by $`f : A \longrightarrow A'` on
+$`\operatorname{Hom}(-, N)` corresponds to postcomposition with the map
+$`\operatorname{Hom}_k(A', N) \longrightarrow \operatorname{Hom}_k(A, N)` given by precomposition
+with {lean}`f`. -/
 @[reassoc]
 theorem coinvariantsTensorObjLinearYonedaObjIso_hom_naturality_left {A' : Rep.{u} k G}
     (f : A ⟶ A') :
@@ -172,26 +188,28 @@ namespace Rep
 
 variable (A : Rep.{u} k G) (N : Type u) [AddCommGroup N] [Module k N]
 
-/-- **Group cohomology with coefficients in an internal hom, from tensor coinvariants**: for a
-projective resolution `P` of the trivial representation `k`, a representation `A` and a
-`k`-module `N`, the group cohomology `Hⁿ(G, Homₖ(A, N))` is the cohomology of the cochain complex
-`Hom((A ⊗ P)_G, N)` dual to the complex computing the group homology of `A`. -/
+/-- *Group cohomology with coefficients in an internal hom, from tensor coinvariants*: for a
+projective resolution {lean}`P` of the trivial representation {lean}`k`, a representation {lean}`A`
+and a {lean}`k`-module {lean}`N`, the group cohomology $`H^n(G, \operatorname{Hom}_k(A, N))` is the
+cohomology of the cochain complex $`\operatorname{Hom}((A \otimes P)_G, N)` dual to the complex
+computing the group homology of {lean}`A`. -/
 def groupCohomologyIhomIso (n : ℕ) (P : ProjectiveResolution (Rep.trivial k G k)) :
     groupCohomology ((Rep.ihom A).obj (Rep.trivial k G N)) n ≅
       ((P.complex.coinvariantsTensorObj A).linearYonedaObj k (ModuleCat.of k N)).homology n :=
   groupCohomologyIso _ n P ≪≫ (HomologicalComplex.homologyFunctor _ _ n).mapIso
     (P.complex.coinvariantsTensorObjLinearYonedaObjIso A N).symm
 
-/-- The inverse of `Rep.groupCohomologyIhomIso` is the cohomology of the comparison of cochain
-complexes followed by the inverse of `groupCohomologyIso`. -/
+/-- The inverse of {name}`Rep.groupCohomologyIhomIso` is the cohomology of the comparison of cochain
+complexes followed by the inverse of {name}`groupCohomologyIso`. -/
 theorem groupCohomologyIhomIso_inv (n : ℕ) (P : ProjectiveResolution (Rep.trivial k G k)) :
     (groupCohomologyIhomIso A N n P).inv =
       HomologicalComplex.homologyMap (P.complex.coinvariantsTensorObjLinearYonedaObjIso A N).hom n ≫
         (groupCohomologyIso _ n P).inv :=
   (rfl)
 
-/-- Identify inhomogeneous cochains with coefficients in `Homₖ(A, N)` with the linear dual
-of the bar complex tensored with `A` and taken modulo coinvariants, with values in `N`. -/
+/-- Identify inhomogeneous cochains with coefficients in $`\operatorname{Hom}_k(A, N)` with the
+linear dual of the bar complex tensored with {lean}`A` and taken modulo coinvariants, with values in
+{lean}`N`. -/
 def inhomogeneousCochainsIhomIso :
     groupCohomology.inhomogeneousCochains ((Rep.ihom A).obj (Rep.trivial k G N)) ≅
       ((barComplex k G).coinvariantsTensorObj A).linearYonedaObj k (ModuleCat.of k N) :=
@@ -245,10 +263,12 @@ theorem inhomogeneousCochainsIhomIso_homologyMap_hom (n : ℕ) :
   rw [groupCohomologyIhomIso_inv, groupCohomologyIso_barResolution_inv]
   exact HomologicalComplex.homologyMap_comp _ _ _
 
-/-- **Group cohomology with coefficients in an internal hom is natural in the module**: for a
-linear map `g : N →ₗ[k] N'`, the inverses of the identifications `Rep.groupCohomologyIhomIso`
-carry the map on the cohomology of `Hom((A ⊗ P)_G, -)` given by postcomposition with `g` to
-Mathlib's map `groupCohomology.map (MonoidHom.id G)` induced by `Homₖ(A, N) ⟶ Homₖ(A, N')`. -/
+/-- *Group cohomology with coefficients in an internal hom is natural in the module*: for a linear
+map {lean}`g : N →ₗ[k] N'`, the inverses of the identifications {name}`Rep.groupCohomologyIhomIso`
+carry the map on the cohomology of $`\operatorname{Hom}((A \otimes P)_G, -)` given by
+postcomposition with {lean}`g` to Mathlib's map {name}`groupCohomology.map` applied to
+{name}`MonoidHom.id` of $`G` induced by
+$`\operatorname{Hom}_k(A, N) \longrightarrow \operatorname{Hom}_k(A, N')`. -/
 @[reassoc]
 theorem groupCohomologyIhomIso_inv_naturality_right {N' : Type u} [AddCommGroup N'] [Module k N']
     (g : N →ₗ[k] N') (n : ℕ) (P : ProjectiveResolution (Rep.trivial k G k)) :
@@ -263,11 +283,12 @@ theorem groupCohomologyIhomIso_inv_naturality_right {N' : Type u} [AddCommGroup 
     HomologicalComplex.homologyMap_comp_assoc, Category.assoc]
   exact congrArg (_ ≫ ·) (TauCeti.Rep.groupCohomologyIso_inv_naturality _ P n)
 
-/-- **Group cohomology with coefficients in an internal hom is natural in the coefficient
-representation**: for a morphism `f : A ⟶ A'`, the inverses of the identifications
-`Rep.groupCohomologyIhomIso` carry the map on the cohomology of `Hom(-, N)` given by precomposition
-with `(A ⊗ P)_G ⟶ (A' ⊗ P)_G` to Mathlib's map `groupCohomology.map (MonoidHom.id G)` induced by
-the precomposition map `Homₖ(A', N) ⟶ Homₖ(A, N)`. -/
+/-- *Group cohomology with coefficients in an internal hom is natural in the coefficient
+representation*: for a morphism $`f : A \longrightarrow A'`, the inverses of the identifications
+{name}`Rep.groupCohomologyIhomIso` carry the map on the cohomology of $`\operatorname{Hom}(-, N)`
+given by precomposition with $`(A \otimes P)_G \longrightarrow (A' \otimes P)_G` to Mathlib's map
+{name}`groupCohomology.map` applied to {name}`MonoidHom.id` of $`G` induced by the precomposition
+map $`\operatorname{Hom}_k(A', N) \longrightarrow \operatorname{Hom}_k(A, N)`. -/
 @[reassoc]
 theorem groupCohomologyIhomIso_inv_naturality_left {A' : Rep.{u} k G} (f : A ⟶ A') (n : ℕ)
     (P : ProjectiveResolution (Rep.trivial k G k)) :

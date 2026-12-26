@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.Graded.Basic
 
+set_option doc.verso true
+
 /-!
 # Homogeneous cochains in the total coinduced resolution
 
@@ -90,8 +92,8 @@ theorem gradedResolutionDifferential_cochainToGradedResolution_eq_zero_iff (n : 
       ((homogeneousCochains X).d n (n + 1)).hom z = 0 := by
   rw [gradedResolutionDifferential_cochainToGradedResolution, cochainToGradedResolution_eq_zero_iff]
 
-/-- Every element of the total resolution that is homogeneous of degree `n` and invariant under the
-group is the inclusion of a homogeneous `n`-cochain. -/
+/-- Every element of the total resolution that is homogeneous of degree {lean}`n` and invariant
+under the group is the inclusion of a homogeneous {lean}`n`-cochain. -/
 theorem exists_cochainToGradedResolution_eq {n : ℕ} {w : X.gradedResolutionModule}
     (hw : w ∈ X.gradedResolutionPiece n) (hinv : ∀ g, X.gradedResolutionTopRep.ρ g w = w) :
     ∃ z : (homogeneousCochains X).X n, X.cochainToGradedResolution n z = w := by

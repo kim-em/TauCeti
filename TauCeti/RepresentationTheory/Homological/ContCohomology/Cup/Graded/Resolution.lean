@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Functoriality
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.Cochain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cup pairing on the total coinduced resolution
@@ -15,26 +18,26 @@ The Alexander–Whitney pairings in individual degrees extend bilinearly to the 
 the shifted coinduced resolutions. This gives a pairing on single carriers, suitable for applying
 tensor induction: its diagonal tensors can be compared with products of diagonal tensors.
 
-`TauCeti.TopPairing.gradedResolutionCupPairing` preserves total degree, is equivariant, and
+{forward}`TauCeti.TopPairing.gradedResolutionCupPairing` preserves total degree, is equivariant, and
 agrees with the canonical homogeneous-cochain cup under inclusion into the total resolution.
 Its differential satisfies the signed Leibniz rule on homogeneous elements. When the target
 coefficients have exponent two, the sign disappears and the unsigned rule holds for all
 elements of the total resolution. In particular, products of invariant homogeneous cocycles
 are invariant homogeneous cocycles.
 
-Pairing on the left with an augmented coefficient commutes with the evaluation-at-`1`
+Pairing on the left with an augmented coefficient commutes with the evaluation-at-$`1`
 contraction of the total resolution: the projection carries it to the coefficient pairing, and
 the contracting homotopy commutes with it. This is the compatibility needed to compute classes of
 products on resolutions built from the total resolution, such as its tensor inductions.
 
-The construction extends `TauCeti.TopPairing.resolutionCupPairing` using the universal property
-of direct sums; it does not choose a different cochain product.
+The construction extends {name}`TauCeti.TopPairing.resolutionCupPairing` using the universal
+property of direct sums; it does not choose a different cochain product.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Chapter V, §3, for the Alexander–Whitney product.
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
-  Trans. Amer. Math. Soc. **108** (1963), §§2–6, for tensor induction and multiplicativity.
+* K. S. Brown, _Cohomology of Groups_, Chapter V, §3, for the Alexander–Whitney product.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
+  Trans. Amer. Math. Soc. *108* (1963), §§2–6, for tensor induction and multiplicativity.
 -/
 
 public section
@@ -76,7 +79,7 @@ theorem gradedResolutionCupPairing_lof (m n : ℕ)
     (fun n ↦ ((P.resolutionCupPairing m n).compr₂
       (DirectSum.lof R ℕ (fun k ↦ (TopRep.resolutionX Z (k + 1)).V) (m + n))) a) n b
 
-/-- The cup of elements of degrees `m` and `n` has degree `m + n`. -/
+/-- The cup of elements of degrees {lean}`m` and {lean}`n` has degree $`m + n`. -/
 theorem gradedResolutionCupPairing_mem {m n : ℤ}
     {a : X.gradedResolutionModule} {b : Y.gradedResolutionModule}
     (ha : a ∈ X.gradedResolutionPiece m) (hb : b ∈ Y.gradedResolutionPiece n) :
@@ -140,8 +143,8 @@ theorem gradedResolutionCupPairing_augmentation (a : X.V) (b : Y.V) :
   rw [resolutionCupPairing_zero_zero_apply]
   rfl
 
-/-- Pairing an augmented coefficient `x` on the left with a term of the total resolution pairs
-`x` with every value of that term, in the same degree. -/
+/-- Pairing an augmented coefficient {lean}`x` on the left with a term of the total resolution pairs
+{lean}`x` with every value of that term, in the same degree. -/
 theorem gradedResolutionCupPairing_augmentation_lof (x : X.V) (n : ℕ)
     (F : (TopRep.resolutionX Y (n + 1)).V) :
     P.gradedResolutionCupPairing (X.gradedResolutionAugmentation x)
@@ -161,8 +164,8 @@ theorem gradedResolutionCupPairing_augmentation_lof (x : X.V) (n : ℕ)
     resolutionCupPairing_apply, resolutionCup_zero_d_zero]
   exact key _ (Nat.zero_add n) _
 
-/-- The projection of the total resolution carries the cup with an augmented coefficient `x` on
-the left to the coefficient pairing of `x` with the projection. -/
+/-- The projection of the total resolution carries the cup with an augmented coefficient {lean}`x`
+on the left to the coefficient pairing of {lean}`x` with the projection. -/
 theorem gradedResolutionProjection_gradedResolutionCupPairing_augmentation (x : X.V)
     (w : Y.gradedResolutionModule) :
     Z.gradedResolutionProjection

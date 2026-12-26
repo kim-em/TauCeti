@@ -11,116 +11,134 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian
 public import TauCeti.Topology.Algebra.ConstMulAction.Discrete
 public import TauCeti.Topology.Algebra.Group.CrossedModule
 public import TauCeti.Topology.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree-one continuous cohomology of a crossed module
 
-Let a topological group `G` act on a crossed module `∂ : T → H` of topological groups, with `T`
-discrete, compatibly with its structure (`TauCeti.CrossedModule.IsEquivariant`). A **`1`-cocycle**
-is a pair `(p, u)` of continuous maps `p : G → H` and `u : G × G → T` such that
+Let a topological group $`G` act on a crossed module $`\partial : T \to H` of topological groups,
+with $`T` discrete, compatibly with its structure ({name}`TauCeti.CrossedModule.IsEquivariant`). A
+*$`1`-cocycle* is a pair $`(p, u)` of continuous maps $`p : G \to H` and $`u : G \times G \to T`
+such that
 
-`∂ (u g k) = p g * g • p k * (p (g * k))⁻¹` and
-`p g • (g • u k l) * u g (k * l) = u g k * u (g * k) l`,
+$`\partial(u(g, k)) = p(g) \cdot (g \cdot p(k)) \cdot p(g \cdot k)^{-1}` and
+$`p(g) \cdot (g \cdot u(k, l)) \cdot u(g, k \cdot l) = u(g, k) \cdot u(g \cdot k, l)`,
 
-where `h • t` is the action of `H` on `T`. Thinking of the crossed module as a group-like category,
-whose objects are the elements of `H` and whose arrows `h ⟶ ∂ t * h` are the elements `t : T`,
-the map `p` is a cocycle of `G` with values in `H` up to the arrows `u g k`, and the second
-identity is their coherence. The trivial `1`-cocycle is `(1, 1)`.
+where $`h \cdot t` is the action of $`H` on $`T`. Thinking of the crossed module as a group-like
+category, whose objects are the elements of $`H` and whose arrows
+$`h \longrightarrow \partial t \cdot h` are the elements $`t : T`, the map $`p` is a cocycle of $`G`
+with values in $`H` up to the arrows $`u(g, k)`, and the second identity is their coherence. The
+trivial $`1`-cocycle is $`(1, 1)`.
 
-Two operations move a `1`-cocycle within its class:
+Two operations move a $`1`-cocycle within its class:
 
-* the **twist** by `a : H`, `(p, u) ↦ (g ↦ a⁻¹ * p g * g • a, a⁻¹ • u)`, extending the twist of
-  nonabelian `1`-cocycles (`TauCeti.NonabelianH1.Cocycle.twist`);
-* the **gauge** by a continuous map `v : G → T`,
-  `(p, u) ↦ (g ↦ ∂ (v g) * p g, (g, k) ↦ v g * p g • (g • v k) * u g k * (v (g * k))⁻¹)`.
+* the *twist* by $`a : H`,
+  $`(p, u) \mapsto (g \mapsto a^{-1} \cdot p(g) \cdot (g \cdot a), a^{-1} \cdot u)`, extending the
+  twist of nonabelian $`1`-cocycles ({name}`TauCeti.NonabelianH1.Cocycle.twist`);
+* the *gauge* by a continuous map $`v : G \to T`,
+  $`(p, u) \mapsto (g \mapsto \partial(v(g)) \cdot p(g), (g, k) \mapsto v(g) \cdot (p(g) \cdot (g \cdot v(k))) \cdot u(g, k) \cdot v(g \cdot k)^{-1})`.
 
-Two `1`-cocycles are **cohomologous** when one is obtained from the other by a twist followed by a
-gauge. This is an equivalence relation, and the quotient is the pointed set `H¹(G, T → H)`.
-Viewing the crossed module as a two-term complex with `T` in degree `-1`, this is its first
+Two $`1`-cocycles are *cohomologous* when one is obtained from the other by a twist followed by a
+gauge. This is an equivalence relation, and the quotient is the pointed set $`H^1(G, T \to H)`.
+Viewing the crossed module as a two-term complex with $`T` in degree $`-1`, this is its first
 cohomology.
 
-A `1`-cocycle `f` of `G` with values in `H` gives the `1`-cocycle `(f, 1)`, and so a map
-`H¹(G, H) → H¹(G, T → H)` of pointed sets. Its kernel is the image of `H¹(G, T) → H¹(G, H)`,
-which is the exactness of the end
+A $`1`-cocycle $`f` of $`G` with values in $`H` gives the $`1`-cocycle $`(f, 1)`, and so a map
+$`H^1(G, H) \to H^1(G, T \to H)` of pointed sets. Its kernel is the image of
+$`H^1(G, T) \to H^1(G, H)`, which is the exactness of the end
 
-`H¹(G, T) → H¹(G, H) → H¹(G, T → H)`
+$`H^1(G, T) \to H^1(G, H) \to H^1(G, T \to H)`
 
-of the long exact sequence of a crossed module; exactness at `H¹(G, T)` is
-`TauCeti.CrossedModule.H0.mem_range_toH1_iff`. For a crossed module `1 → H` with trivial source,
-the map is a bijection `H¹(G, H) ≃ H¹(G, 1 → H)`. When `H` is discrete and the boundary is
-bijective, as for the identity crossed module `H → H`, the pointed set `H¹(G, T → H)` is a single
-point.
+of the long exact sequence of a crossed module; exactness at $`H^1(G, T)` is
+{name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.CrossedModule.H0")}`TauCeti.CrossedModule.H0.mem_range_toH1_iff`.
+For a crossed module $`1 \to H` with trivial source, the map is a bijection
+$`H^1(G, H) \simeq H^1(G, 1 \to H)`. When $`H` is discrete and the boundary is bijective, as for the
+identity crossed module $`H \to H`, the pointed set $`H^1(G, T \to H)` is a single point.
 
-A continuous `G`-equivariant homomorphism `p : H → Q` that kills the boundary sends the class of a
-`1`-cocycle to the class of the composite of its map `G → H` with `p`. This is a map
-`H¹(G, T → H) → H¹(G, Q)` of pointed sets, and its composite with `H¹(G, H) → H¹(G, T → H)` is the
-map induced by `p`. When `1 → T → H → Q → 1` is a short exact sequence of topological `G`-groups
-(`TauCeti.NonabelianH1.IsGroupExtension`), as for the crossed module of a `G`-stable normal
-subgroup, the map is injective, and it is bijective as soon as `p` has a continuous section, for
-instance when `Q` is discrete. So the degree-one cohomology of the crossed module of a normal
-subgroup is the nonabelian cohomology of the quotient, as in degree zero
-(`TauCeti.CrossedModule.H0.mulEquivOfIsGroupExtension`).
+A continuous $`G`-equivariant homomorphism $`p : H \to Q` that kills the boundary sends the class of
+a $`1`-cocycle to the class of the composite of its map $`G \to H` with $`p`. This is a map
+$`H^1(G, T \to H) \to H^1(G, Q)` of pointed sets, and its composite with
+$`H^1(G, H) \to H^1(G, T \to H)` is the map induced by $`p`. When $`1 \to T \to H \to Q \to 1` is a
+short exact sequence of topological $`G`-groups ({name}`TauCeti.NonabelianH1.IsGroupExtension`), as
+for the crossed module of a $`G`-stable normal subgroup, the map is injective, and it is bijective
+as soon as $`p` has a continuous section, for instance when $`Q` is discrete. So the degree-one
+cohomology of the crossed module of a normal subgroup is the nonabelian cohomology of the quotient,
+as in degree zero
+({name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.CrossedModule.H0")}`TauCeti.CrossedModule.H0.mulEquivOfIsGroupExtension`).
 
 ## Main definitions
 
-* `TauCeti.CrossedModule.OneCocycle G M`: the `1`-cocycles of `G` with values in the crossed module
-  `M`.
-* `TauCeti.CrossedModule.OneCocycle.twist`: the twist of a `1`-cocycle by an element of `H`.
-* `TauCeti.CrossedModule.OneCocycle.gauge`: the gauge of a `1`-cocycle by a continuous map
-  `G → T`.
-* `TauCeti.CrossedModule.OneCocycle.ofCocycle`: the `1`-cocycle `(f, 1)` of a cocycle `f` of `H`,
-  with inverse `TauCeti.CrossedModule.OneCocycle.toCocycle` for trivial `T`.
-* `TauCeti.CrossedModule.H1 G M`: the pointed set `H¹(G, T → H)`, with
-  `TauCeti.CrossedModule.H1.mk` the class of a `1`-cocycle.
-* `TauCeti.CrossedModule.H1.ofH1`: the map `H¹(G, H) → H¹(G, T → H)` of pointed sets.
-* `TauCeti.CrossedModule.H1.ofH1Equiv`: `H¹(G, H) ≃ H¹(G, 1 → H)` for trivial `T`.
-* `TauCeti.CrossedModule.OneCocycle.mapCocycle`: the cocycle of `Q` obtained by composing the map
-  `G → H` of a `1`-cocycle with a homomorphism `p : H →ₜ* Q` that kills the boundary.
-* `TauCeti.CrossedModule.H1.toNonabelianH1`: the induced map `H¹(G, T → H) → H¹(G, Q)`.
-* `TauCeti.CrossedModule.H1.equivOfIsGroupExtension`: `H¹(G, T → H) ≃ H¹(G, Q)` when
-  `1 → T → H → Q → 1` is a short exact sequence of `G`-groups and `p` has a continuous section.
+* {forward}`TauCeti.CrossedModule.OneCocycle` applied to $`G` and $`M`: the $`1`-cocycles of $`G`
+  with values in the crossed module $`M`.
+* {forward}`TauCeti.CrossedModule.OneCocycle.twist`: the twist of a $`1`-cocycle by an element of
+  $`H`.
+* {forward}`TauCeti.CrossedModule.OneCocycle.gauge`: the gauge of a $`1`-cocycle by a continuous map
+  $`G \to T`.
+* {forward}`TauCeti.CrossedModule.OneCocycle.ofCocycle`: the $`1`-cocycle $`(f, 1)` of a cocycle
+  $`f` of $`H`, with inverse {forward}`TauCeti.CrossedModule.OneCocycle.toCocycle` for trivial $`T`.
+* {forward}`TauCeti.CrossedModule.H1` applied to $`G` and $`M`: the pointed set $`H^1(G, T \to H)`,
+  with {forward}`TauCeti.CrossedModule.H1.mk` the class of a $`1`-cocycle.
+* {forward}`TauCeti.CrossedModule.H1.ofH1`: the map $`H^1(G, H) \to H^1(G, T \to H)` of pointed
+  sets.
+* {forward}`TauCeti.CrossedModule.H1.ofH1Equiv`: $`H^1(G, H) \simeq H^1(G, 1 \to H)` for trivial
+  $`T`.
+* {forward}`TauCeti.CrossedModule.OneCocycle.mapCocycle`: the cocycle of $`Q` obtained by composing
+  the map $`G \to H` of a $`1`-cocycle with a continuous homomorphism $`p : H \to Q`
+  that kills the boundary.
+* {forward}`TauCeti.CrossedModule.H1.toNonabelianH1`: the induced map
+  $`H^1(G, T \to H) \to H^1(G, Q)`.
+* {forward}`TauCeti.CrossedModule.H1.equivOfIsGroupExtension`: $`H^1(G, T \to H) \simeq H^1(G, Q)`
+  when $`1 \to T \to H \to Q \to 1` is a short exact sequence of $`G`-groups and $`p` has a
+  continuous section.
 
 ## Main results
 
-* `TauCeti.CrossedModule.H1.mk_eq_mk_iff`: two `1`-cocycles have the same class exactly when the
-  second is, pointwise, a twist followed by a gauge of the first;
-  `TauCeti.CrossedModule.H1.mk_twist` and `TauCeti.CrossedModule.H1.mk_gauge` state that the
-  bundled moves preserve the class.
-* `TauCeti.CrossedModule.H1.mk_eq_one_iff`: the class of a `1`-cocycle is the base point exactly
-  when a twist followed by a gauge makes it trivial.
-* `TauCeti.CrossedModule.H1.ofH1_eq_one_iff`: exactness at `H¹(G, H)`.
-* `TauCeti.CrossedModule.H1.subsingleton_of_bijective`: `H¹(G, T → H)` is a point when `H` is
-  discrete and the boundary is bijective.
-* `TauCeti.CrossedModule.H1.toNonabelianH1_ofH1`: the composite
-  `H¹(G, H) → H¹(G, T → H) → H¹(G, Q)` is the map induced by `p`.
-* `TauCeti.CrossedModule.H1.toNonabelianH1_injective`,
-  `TauCeti.CrossedModule.H1.toNonabelianH1_surjective`: for a short exact sequence
-  `1 → T → H → Q → 1`, the map `H¹(G, T → H) → H¹(G, Q)` is injective, and surjective when `p` has a
-  continuous section.
+* {forward}`TauCeti.CrossedModule.H1.mk_eq_mk_iff`: two $`1`-cocycles have the same class exactly
+  when the second is, pointwise, a twist followed by a gauge of the first;
+  {forward}`TauCeti.CrossedModule.H1.mk_twist` and {forward}`TauCeti.CrossedModule.H1.mk_gauge`
+  state that the bundled moves preserve the class.
+* {forward}`TauCeti.CrossedModule.H1.mk_eq_one_iff`: the class of a $`1`-cocycle is the base point
+  exactly when a twist followed by a gauge makes it trivial.
+* {forward}`TauCeti.CrossedModule.H1.ofH1_eq_one_iff`: exactness at $`H^1(G, H)`.
+* {forward}`TauCeti.CrossedModule.H1.subsingleton_of_bijective`: $`H^1(G, T \to H)` is a point when
+  $`H` is discrete and the boundary is bijective.
+* {forward}`TauCeti.CrossedModule.H1.toNonabelianH1_ofH1`: the composite
+  $`H^1(G, H) \to H^1(G, T \to H) \to H^1(G, Q)` is the map induced by $`p`.
+* {forward}`TauCeti.CrossedModule.H1.toNonabelianH1_injective`,
+  {forward}`TauCeti.CrossedModule.H1.toNonabelianH1_surjective`: for a short exact sequence
+  $`1 \to T \to H \to Q \to 1`, the map $`H^1(G, T \to H) \to H^1(G, Q)` is injective, and
+  surjective when $`p` has a continuous section.
 
 ## Implementation notes
 
 Galois cohomology with coefficients in a crossed module uses discrete groups, such as the points
-over an algebraic closure of a crossed module of algebraic groups. We take `T` discrete, so that
-continuity of maps to `T` is local constancy, which every automorphism of `T` preserves; `H` may
+over an algebraic closure of a crossed module of algebraic groups. We take $`T` discrete, so that
+continuity of maps to $`T` is local constancy, which every automorphism of $`T` preserves; $`H` may
 carry any topology. The cohomology relation is stated by the pointwise formulas of a twist followed
-by a gauge, so that `H¹(G, T → H)`, its quotient API and the exact sequence need no further
-hypothesis than discreteness of `T` and compatibility of the actions. The bundled moves need
-continuity: the twist uses continuous multiplication on `H` and a continuous action of `G` on `H`,
-and the gauge uses continuous multiplication on `G` and `H`, a continuous action of `G` on `T` and
-continuity of the action map `H × T → T`.
+by a gauge, so that $`H^1(G, T \to H)`, its quotient API and the exact sequence need no further
+hypothesis than discreteness of $`T` and compatibility of the actions. The bundled moves need
+continuity: the twist uses continuous multiplication on $`H` and a continuous action of $`G` on
+$`H`, and the gauge uses continuous multiplication on $`G` and $`H`, a continuous action of $`G` on
+$`T` and continuity of the action map $`H \times T \to T`.
 
-The twist by `a` acts on `u` through `a⁻¹`, as the twist of nonabelian cocycles does, so that
-twists compose as `(z.twist a).twist b = z.twist (a * b)`. The quotient API (`H1.mk`,
-`H1.mk_eq_mk_iff`, `H1.lift`, `H1.mk_eq_one_iff`) follows that of `TauCeti.NonabelianH1`.
+The twist by $`a` acts on $`u` through $`a^{-1}`, as the twist of nonabelian cocycles does, so that
+twists compose as
+$`\operatorname{twist}(\operatorname{twist}(z, a), b) = \operatorname{twist}(z, a \cdot b)`. The
+quotient API ({forward (full := TauCeti.CrossedModule.H1.mk)}`H1.mk`,
+{forward (full := TauCeti.CrossedModule.H1.mk_eq_mk_iff)}`H1.mk_eq_mk_iff`,
+{forward (full := TauCeti.CrossedModule.H1.lift)}`H1.lift`,
+{forward (full := TauCeti.CrossedModule.H1.mk_eq_one_iff)}`H1.mk_eq_one_iff`) follows that of
+{name}`TauCeti.NonabelianH1`.
 
 ## References
 
-* M. Borovoi, *Abelian Galois cohomology of reductive groups*, Mem. Amer. Math. Soc. 626 (1998),
+* M. Borovoi, _Abelian Galois cohomology of reductive groups_, Mem. Amer. Math. Soc. 626 (1998),
   §3.
-* J.-P. Labesse, *Cohomologie, stabilisation et changement de base*, Astérisque 257 (1999),
+* J.-P. Labesse, _Cohomologie, stabilisation et changement de base_, Astérisque 257 (1999),
   §1.1–1.2 (Définition 1.1.1, Lemme 1.2.1).
-* M. Kisin, *Mod p points on Shimura varieties of abelian type*, J. Amer. Math. Soc. 30 (2017),
+* M. Kisin, _Mod p points on Shimura varieties of abelian type_, J. Amer. Math. Soc. 30 (2017),
   §3.2.7.
 -/
 
@@ -137,8 +155,8 @@ namespace CrossedModule
 variable {G T H : Type*} [Group G] [Group T] [Group H] [MulDistribMulAction G T]
   [MulDistribMulAction G H]
 
-/-- The twisted action of `a⁻¹ * h * g • a` on `g • a⁻¹ • t` is the action of `a⁻¹` on
-`h • (g • t)`. -/
+/-- The twisted action of $`a^{-1} \cdot h \cdot g \cdot a` on $`g \cdot a^{-1} \cdot t` is the
+action of $`a^{-1}` on $`h \cdot (g \cdot t)`. -/
 private theorem act_twist_smul_act {M : CrossedModule T H} [M.IsEquivariant G] (a h : H) (g : G)
     (t : T) :
     M.act (a⁻¹ * h * g • a) (g • M.act a⁻¹ t) = M.act a⁻¹ (M.act h (g • t)) := by
@@ -146,8 +164,9 @@ private theorem act_twist_smul_act {M : CrossedModule T H} [M.IsEquivariant G] (
   simp [smul_inv', MulAut.mul_apply]
 
 omit [MulDistribMulAction G T] in
-/-- Twisting by `a` and gauging by `v`, then twisting by `b` and gauging by `w`, acts on a map
-`p : G → H` as twisting by `a * b` and gauging by `g ↦ w g * b⁻¹ • v g`. -/
+/-- Twisting by {lean}`a` and gauging by {lean}`v`, then twisting by {lean}`b` and gauging by
+{lean}`w`, acts on a map $`p : G \to H` as twisting by $`a \cdot b` and gauging by
+$`g \mapsto w(g) \cdot (b^{-1} \cdot v(g))`. -/
 private theorem boundary_mul_twist_twist {M : CrossedModule T H} (p : G → H) (a b : H)
     (v w : G → T) (g : G) :
     M.boundary (w g) * (b⁻¹ * (M.boundary (v g) * (a⁻¹ * p g * g • a)) * g • b) =
@@ -155,8 +174,8 @@ private theorem boundary_mul_twist_twist {M : CrossedModule T H} (p : G → H) (
   simp only [map_mul, boundary_act, inv_inv, smul_mul']
   group
 
-/-- The composite of two twist-and-gauge moves, as in `boundary_mul_twist_twist`, on a map
-`u : G × G → T`. -/
+/-- The composite of two twist-and-gauge moves, as in {name}`boundary_mul_twist_twist`, on a map
+$`u : G \times G \to T`. -/
 private theorem defect_twist_twist {M : CrossedModule T H} [M.IsEquivariant G]
     (p : G → H) (u : G → G → T) (a b : H) (v w : G → T) (g k : G) :
     w g * M.act (b⁻¹ * (M.boundary (v g) * (a⁻¹ * p g * g • a)) * g • b) (g • w k) *
@@ -172,21 +191,23 @@ private theorem defect_twist_twist {M : CrossedModule T H} [M.IsEquivariant G]
 variable [TopologicalSpace G] [TopologicalSpace T] [TopologicalSpace H]
 
 variable (G) in
-/-- A **`1`-cocycle** of `G` with values in the crossed module `M : T → H`: continuous maps
-`p : G → H` and `u : G × G → T`, written as a function of two variables, with
-`∂ (u g k) = p g * g • p k * (p (g * k))⁻¹` and
-`p g • (g • u k l) * u g (k * l) = u g k * u (g * k) l`. -/
+/-- A *$`1`-cocycle* of {lean}`G` with values in the crossed module $`M : T \to H`: continuous maps
+$`p : G \to H` and $`u : G \times G \to T`, written as a function of two variables, with
+$`\partial(u(g, k)) = p(g) \cdot (g \cdot p(k)) \cdot p(g \cdot k)^{-1}` and
+$`p(g) \cdot (g \cdot u(k, l)) \cdot u(g, k \cdot l) = u(g, k) \cdot u(g \cdot k, l)`. -/
 @[ext]
 structure OneCocycle (M : CrossedModule T H) where
-  /-- The map `G → H` of a `1`-cocycle. -/
+  /-- The map $`G \to H` of a $`1`-cocycle. -/
   cochain : G → H
-  /-- The map `G × G → T`, measuring the failure of `cochain` to be a cocycle. -/
+  /-- The map $`G \times G \to T`, measuring the failure of
+  {name (full := TauCeti.CrossedModule.OneCocycle.cochain)}`cochain` to be a cocycle. -/
   defect : G → G → T
-  /-- The map `G → H` of a `1`-cocycle is continuous. -/
+  /-- The map $`G \to H` of a $`1`-cocycle is continuous. -/
   continuous_cochain : Continuous cochain
-  /-- The map `G × G → T` of a `1`-cocycle is continuous. -/
+  /-- The map $`G \times G \to T` of a $`1`-cocycle is continuous. -/
   continuous_defect : Continuous fun x : G × G ↦ defect x.1 x.2
-  /-- The boundary of the defect is the failure of the cocycle identity for `cochain`. -/
+  /-- The boundary of the defect is the failure of the cocycle identity for
+  {name (full := TauCeti.CrossedModule.OneCocycle.cochain)}`cochain`. -/
   boundary_defect (g k : G) :
     M.boundary (defect g k) = cochain g * g • cochain k * (cochain (g * k))⁻¹
   /-- The coherence of the defect. -/
@@ -197,13 +218,13 @@ namespace OneCocycle
 
 variable {M : CrossedModule T H}
 
-/-- The cocycle identity for the map `G → H` of a `1`-cocycle holds up to the boundary of its
+/-- The cocycle identity for the map $`G \to H` of a $`1`-cocycle holds up to the boundary of its
 defect. -/
 theorem boundary_defect_mul (z : OneCocycle G M) (g k : G) :
     M.boundary (z.defect g k) * z.cochain (g * k) = z.cochain g * g • z.cochain k := by
   rw [z.boundary_defect, inv_mul_cancel_right]
 
-/-- The trivial `1`-cocycle `(1, 1)`. -/
+/-- The trivial $`1`-cocycle $`(1, 1)`. -/
 instance : One (OneCocycle G M) where
   one := ⟨fun _ ↦ 1, fun _ _ ↦ 1, continuous_const, continuous_const, fun _ _ ↦ by simp,
     fun _ _ _ ↦ by simp⟩
@@ -216,7 +237,7 @@ theorem one_cochain (g : G) : (1 : OneCocycle G M).cochain g = 1 :=
 theorem one_defect (g k : G) : (1 : OneCocycle G M).defect g k = 1 :=
   (rfl)
 
-/-- The `1`-cocycle `(f, 1)` of a cocycle `f` of `G` with values in `H`. -/
+/-- The $`1`-cocycle $`(f, 1)` of a cocycle {lean}`f` of {lean}`G` with values in {lean}`H`. -/
 def ofCocycle (f : Cocycle G H) : OneCocycle G M where
   cochain := f
   defect _ _ := 1
@@ -247,8 +268,8 @@ section Subsingleton
 
 variable [Subsingleton T]
 
-/-- For a crossed module `1 → H` with trivial source, the map `G → H` of a `1`-cocycle is a
-cocycle of `G` with values in `H`. -/
+/-- For a crossed module $`1 \to H` with trivial source, the map $`G \to H` of a $`1`-cocycle is a
+cocycle of {lean}`G` with values in {lean}`H`. -/
 def toCocycle (z : OneCocycle G M) : Cocycle G H where
   toFun := z.cochain
   continuous_toFun := z.continuous_cochain
@@ -278,7 +299,8 @@ section Twist
 
 variable [ContinuousMul H] [ContinuousSMul G H]
 
-/-- The **twist** `(g ↦ a⁻¹ * p g * g • a, a⁻¹ • u)` of a `1`-cocycle `(p, u)` by `a : H`. -/
+/-- The *twist* $`(g \mapsto a^{-1} \cdot p(g) \cdot (g \cdot a), a^{-1} \cdot u)` of a $`1`-cocycle
+$`(p, u)` by $`a : H`. -/
 def twist (z : OneCocycle G M) (a : H) : OneCocycle G M where
   cochain g := a⁻¹ * z.cochain g * g • a
   defect g k := M.act a⁻¹ (z.defect g k)
@@ -305,12 +327,12 @@ theorem twist_defect (z : OneCocycle G M) (a : H) (g k : G) :
 theorem twist_one (z : OneCocycle G M) : z.twist 1 = z :=
   OneCocycle.ext (funext fun g ↦ by simp) (funext₂ fun g k ↦ by simp)
 
-/-- Twisting by `a` and then by `b` is twisting by `a * b`. -/
+/-- Twisting by {lean}`a` and then by {lean}`b` is twisting by $`a \cdot b`. -/
 theorem twist_twist (z : OneCocycle G M) (a b : H) : (z.twist a).twist b = z.twist (a * b) :=
   OneCocycle.ext (funext fun g ↦ by simp [smul_mul', mul_assoc])
     (funext₂ fun g k ↦ by simp [MulAut.mul_apply])
 
-/-- Twisting commutes with passing from a cocycle of `H` to a `1`-cocycle of the crossed
+/-- Twisting commutes with passing from a cocycle of {lean}`H` to a $`1`-cocycle of the crossed
 module. -/
 @[simp]
 theorem ofCocycle_twist (f : Cocycle G H) (a : H) :
@@ -323,9 +345,10 @@ section Gauge
 
 variable [ContinuousMul H] [ContinuousSMul G T] [ContinuousMul G]
 
-/-- The **gauge** `(g ↦ ∂ (v g) * p g, (g, k) ↦ v g * p g • (g • v k) * u g k * (v (g * k))⁻¹)`
-of a `1`-cocycle `(p, u)` by a continuous map `v : G → T`, for a crossed module whose action map
-`hM` is continuous. -/
+/-- The *gauge*
+$`(g \mapsto \partial(v(g)) \cdot p(g), (g, k) \mapsto v(g) \cdot (p(g) \cdot (g \cdot v(k))) \cdot u(g, k) \cdot v(g \cdot k)^{-1})`
+of a $`1`-cocycle $`(p, u)` by a continuous map $`v : G \to T`, for a crossed module whose action
+map {lean}`hM` is continuous. -/
 def gauge (hM : Continuous fun q : H × T ↦ M.act q.1 q.2) (z : OneCocycle G M) (v : C(G, T)) :
     OneCocycle G M where
   cochain g := M.boundary (v g) * z.cochain g
@@ -373,7 +396,7 @@ theorem gauge_defect (z : OneCocycle G M) (v : C(G, T)) (g k : G) :
 theorem gauge_one (z : OneCocycle G M) : z.gauge hM 1 = z :=
   OneCocycle.ext (funext fun g ↦ by simp) (funext₂ fun g k ↦ by simp)
 
-/-- Gauging by `w` and then by `v` is gauging by the pointwise product `v * w`. -/
+/-- Gauging by {lean}`w` and then by {lean}`v` is gauging by the pointwise product $`v \cdot w`. -/
 theorem gauge_gauge (z : OneCocycle G M) (v w : C(G, T)) :
     (z.gauge hM w).gauge hM v = z.gauge hM (v * w) :=
   OneCocycle.ext (funext fun g ↦ by simp [mul_assoc]) (funext₂ fun g k ↦ by
@@ -396,9 +419,10 @@ theorem twist_gauge (z : OneCocycle G M) (v : C(G, T)) (a : H) :
 
 end Gauge
 
-/-- The **cohomology relation** on `1`-cocycles: `z ≈ z'` when `z'` is the twist of `z` by some
-`a : H` followed by the gauge by some continuous `v : G → T`, written by the pointwise formulas of
-`OneCocycle.twist` and `OneCocycle.gauge`, which need no continuity hypotheses. -/
+/-- The *cohomology relation* on $`1`-cocycles: $`z \approx z'` when $`z'` is the twist of $`z` by
+some $`a : H` followed by the gauge by some continuous $`v : G \to T`, written by the pointwise
+formulas of {name}`OneCocycle.twist` and {name}`OneCocycle.gauge`, which need no continuity
+hypotheses. -/
 instance setoid : Setoid (OneCocycle G M) where
   r z z' := ∃ (a : H) (v : C(G, T)),
     (∀ g, z'.cochain g = M.boundary (v g) * (a⁻¹ * z.cochain g * g • a)) ∧
@@ -435,9 +459,9 @@ section H1
 variable [DiscreteTopology T]
 
 variable (G) in
-/-- The **degree-one cohomology** `H¹(G, T → H)` of the crossed module `M : T → H`: the
-`1`-cocycles up to twists and gauges. It is a pointed set, with base point the class of the
-trivial `1`-cocycle. -/
+/-- The *degree-one cohomology* $`H^1(G, T \to H)` of the crossed module $`M : T \to H`: the
+$`1`-cocycles up to twists and gauges. It is a pointed set, with base point the class of the
+trivial $`1`-cocycle. -/
 def H1 (M : CrossedModule T H) [M.IsEquivariant G] : Type _ :=
   Quotient (OneCocycle.setoid (G := G) (M := M))
 
@@ -445,7 +469,7 @@ namespace H1
 
 variable {M : CrossedModule T H} [M.IsEquivariant G]
 
-/-- The class of a `1`-cocycle in `H¹(G, T → H)`. -/
+/-- The class of a $`1`-cocycle in $`H^1(G, T \to H)`. -/
 def mk (z : OneCocycle G M) : H1 G M :=
   Quotient.mk _ z
 
@@ -457,7 +481,7 @@ theorem induction_on {motive : H1 G M → Prop} (x : H1 G M) (mk : ∀ z, motive
     motive x :=
   Quotient.inductionOn x mk
 
-/-- Two `1`-cocycles have the same class exactly when the second is, pointwise, a twist followed
+/-- Two $`1`-cocycles have the same class exactly when the second is, pointwise, a twist followed
 by a gauge of the first. -/
 theorem mk_eq_mk_iff {z z' : OneCocycle G M} :
     mk z = mk z' ↔ ∃ (a : H) (v : C(G, T)),
@@ -466,7 +490,7 @@ theorem mk_eq_mk_iff {z z' : OneCocycle G M} :
         M.act a⁻¹ (z.defect g k) * (v (g * k))⁻¹ :=
   Quotient.eq.trans OneCocycle.equiv_iff
 
-/-- Define a function on `H¹(G, T → H)` by a function on `1`-cocycles that is constant on
+/-- Define a function on $`H^1(G, T \to H)` by a function on $`1`-cocycles that is constant on
 cohomology classes. -/
 def lift {B : Sort*} (f : OneCocycle G M → B) (hf : ∀ z z', z ≈ z' → f z = f z') : H1 G M → B :=
   Quotient.lift f hf
@@ -476,14 +500,15 @@ theorem lift_mk {B : Sort*} (f : OneCocycle G M → B) (hf : ∀ z z', z ≈ z' 
     (z : OneCocycle G M) : lift f hf (mk z) = f z :=
   (rfl)
 
-/-- A function on `H¹(G, T → H)` is determined by its values on classes of `1`-cocycles, as for
-`TauCeti.CrossedModule.H0.lift_unique`. -/
+/-- A function on $`H^1(G, T \to H)` is determined by its values on classes of $`1`-cocycles, as for
+{name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.CrossedModule.H0")}`TauCeti.CrossedModule.H0.lift_unique`.
+-/
 theorem lift_unique {B : Sort*} (f : OneCocycle G M → B) (hf : ∀ z z', z ≈ z' → f z = f z')
     (F : H1 G M → B) (hF : ∀ z, F (mk z) = f z) : F = lift f hf :=
   funext fun x ↦ by
     induction x using induction_on with | mk z => rw [lift_mk]; exact hF z
 
-/-- The base point of `H¹(G, T → H)`, the class of the trivial `1`-cocycle. -/
+/-- The base point of $`H^1(G, T \to H)`, the class of the trivial $`1`-cocycle. -/
 instance : One (H1 G M) :=
   ⟨mk 1⟩
 
@@ -497,7 +522,7 @@ theorem one_def : (1 : H1 G M) = mk 1 :=
 theorem mk_one : mk (1 : OneCocycle G M) = 1 :=
   (rfl)
 
-/-- The class of a `1`-cocycle is the base point exactly when a twist followed by a gauge, written
+/-- The class of a $`1`-cocycle is the base point exactly when a twist followed by a gauge, written
 pointwise, makes it trivial. -/
 theorem mk_eq_one_iff {z : OneCocycle G M} :
     mk z = 1 ↔ ∃ (a : H) (v : C(G, T)),
@@ -509,20 +534,20 @@ theorem mk_eq_one_iff {z : OneCocycle G M} :
   exact exists₂_congr fun a v ↦ and_congr (forall_congr' fun g ↦ eq_comm)
     (forall₂_congr fun g k ↦ eq_comm)
 
-/-- A twisted `1`-cocycle has the same class. -/
+/-- A twisted $`1`-cocycle has the same class. -/
 @[simp]
 theorem mk_twist [ContinuousMul H] [ContinuousSMul G H] (z : OneCocycle G M) (a : H) :
     mk (z.twist a) = mk z :=
   (mk_eq_mk_iff.mpr ⟨a, 1, fun g ↦ by simp, fun g k ↦ by simp⟩).symm
 
-/-- A gauged `1`-cocycle has the same class. -/
+/-- A gauged $`1`-cocycle has the same class. -/
 @[simp]
 theorem mk_gauge [ContinuousMul H] [ContinuousSMul G T] [ContinuousMul G]
     (hM : Continuous fun q : H × T ↦ M.act q.1 q.2) (z : OneCocycle G M) (v : C(G, T)) :
     mk (z.gauge hM v) = mk z :=
   (mk_eq_mk_iff.mpr ⟨1, v, fun g ↦ by simp, fun g k ↦ by simp⟩).symm
 
-/-- The map `H¹(G, H) → H¹(G, T → H)` of pointed sets, `[f] ↦ [(f, 1)]`. -/
+/-- The map $`H^1(G, H) \to H^1(G, T \to H)` of pointed sets, $`[f] \mapsto [(f, 1)]`. -/
 def ofH1 : NonabelianH1 G H → H1 G M :=
   NonabelianH1.lift (fun f ↦ mk (OneCocycle.ofCocycle f)) fun f f' h ↦ by
     obtain ⟨a, ha⟩ := Cocycle.equiv_iff.mp h
@@ -538,8 +563,8 @@ theorem ofH1_one : ofH1 (1 : NonabelianH1 G H) = (1 : H1 G M) := by
   rw [NonabelianH1.one_def, ofH1_mk, OneCocycle.ofCocycle_one, mk_one]
 
 omit [MulDistribMulAction G H] [TopologicalSpace H] [DiscreteTopology T] [M.IsEquivariant G] in
-/-- A map `p : G → H` that a continuous `v : G → T` gauges to the trivial `1`-cocycle is the
-boundary of the cocycle `g ↦ (v g)⁻¹` of `T`. -/
+/-- A map $`p : G \to H` that a continuous $`v : G \to T` gauges to the trivial $`1`-cocycle is the
+boundary of the cocycle $`g \mapsto (v g)^{-1}` of {lean}`T`. -/
 private theorem exists_boundary_eq_of_gauge_eq_one [ContinuousInv T] {p : G → H} {v : C(G, T)}
     (hp : ∀ g, M.boundary (v g) * p g = 1)
     (hu : ∀ g k, v g * M.act (p g) (g • v k) * (v (g * k))⁻¹ = 1) :
@@ -554,8 +579,8 @@ private theorem exists_boundary_eq_of_gauge_eq_one [ContinuousInv T] {p : G → 
     group
   exact ⟨⟨⇑v⁻¹, (v⁻¹).continuous, fun g k ↦ by simp [hv, smul_inv']⟩, fun g ↦ by simp [hp']⟩
 
-/-- **Exactness at `H¹(G, H)`**: a class of `H¹(G, H)` maps to the base point of `H¹(G, T → H)`
-exactly when it comes from `H¹(G, T)`. -/
+/-- *Exactness at $`H^1(G, H)`*: a class of $`H^1(G, H)` maps to the base point of
+$`H^1(G, T \to H)` exactly when it comes from $`H^1(G, T)`. -/
 theorem ofH1_eq_one_iff {c : NonabelianH1 G H} :
     ofH1 c = (1 : H1 G M) ↔
       c ∈ Set.range (NonabelianH1.map (ContinuousMonoidHom.id G) M.continuousBoundary
@@ -581,8 +606,8 @@ theorem ofH1_eq_one_iff {c : NonabelianH1 G H} :
     simp [w.apply_mul]
     group
 
-/-- When `H` is discrete and the boundary is bijective, for instance for the identity crossed
-module `H → H`, the pointed set `H¹(G, T → H)` is a single point. -/
+/-- When {lean}`H` is discrete and the boundary is bijective, for instance for the identity crossed
+module $`H \to H`, the pointed set $`H^1(G, T \to H)` is a single point. -/
 theorem subsingleton_of_bijective [DiscreteTopology H] (hM : Function.Bijective M.boundary) :
     Subsingleton (H1 G M) := by
   refine subsingleton_of_forall_eq 1 fun x ↦ ?_
@@ -597,7 +622,7 @@ section Subsingleton
 
 variable [Subsingleton T]
 
-/-- For a crossed module `1 → H` with trivial source, `H¹(G, 1 → H)` is `H¹(G, H)`. -/
+/-- For a crossed module $`1 \to H` with trivial source, $`H^1(G, 1 \to H)` is $`H^1(G, H)`. -/
 noncomputable def ofH1Equiv : NonabelianH1 G H ≃ H1 G M :=
   Equiv.ofBijective ofH1 <| by
     refine ⟨fun c c' hcc' ↦ ?_, fun x ↦ ?_⟩
@@ -614,8 +639,8 @@ noncomputable def ofH1Equiv : NonabelianH1 G H ≃ H1 G M :=
 theorem ofH1Equiv_apply (c : NonabelianH1 G H) : (ofH1Equiv c : H1 G M) = ofH1 c :=
   Equiv.ofBijective_apply _ _ c
 
-/-- The inverse of `ofH1Equiv` sends the class of a `1`-cocycle to the class of its map
-`G → H`. -/
+/-- The inverse of {name}`ofH1Equiv` sends the class of a $`1`-cocycle to the class of its map
+$`G \to H`. -/
 @[simp]
 theorem ofH1Equiv_symm_mk (z : OneCocycle G M) :
     ofH1Equiv.symm (mk z) = NonabelianH1.mk z.toCocycle :=
@@ -633,8 +658,8 @@ section Extension
 variable {M : CrossedModule T H} {Q : Type*} [Group Q] [TopologicalSpace Q]
   [MulDistribMulAction G Q]
 
-/-- The cocycle `g ↦ p (c g)` of `Q` of a `1`-cocycle `(c, u)`, for a continuous `G`-equivariant
-homomorphism `p : H →ₜ* Q` that kills the boundary. -/
+/-- The cocycle $`g \mapsto p(c(g))` of {lean}`Q` of a $`1`-cocycle $`(c, u)`, for a continuous
+{lean}`G`-equivariant homomorphism {lean}`p : H →ₜ* Q` that kills the boundary. -/
 def OneCocycle.mapCocycle (p : H →ₜ* Q) (hp : ∀ (g : G) (h : H), p (g • h) = g • p h)
     (hpb : ∀ t, p (M.boundary t) = 1) (z : OneCocycle G M) : Cocycle G Q where
   toFun g := p (z.cochain g)
@@ -652,8 +677,8 @@ namespace H1
 
 variable [DiscreteTopology T] [M.IsEquivariant G]
 
-/-- The map `H¹(G, T → H) → H¹(G, Q)` of pointed sets, `[(c, u)] ↦ [p ∘ c]`, for a continuous
-`G`-equivariant homomorphism `p : H →ₜ* Q` that kills the boundary. -/
+/-- The map $`H^1(G, T \to H) \to H^1(G, Q)` of pointed sets, $`[(c, u)] \mapsto [p \circ c]`, for a
+continuous {lean}`G`-equivariant homomorphism {lean}`p : H →ₜ* Q` that kills the boundary. -/
 def toNonabelianH1 (p : H →ₜ* Q) (hp : ∀ (g : G) (h : H), p (g • h) = g • p h)
     (hpb : ∀ t, p (M.boundary t) = 1) : H1 G M → NonabelianH1 G Q :=
   lift (fun z ↦ NonabelianH1.mk (z.mapCocycle p hp hpb)) fun z z' h ↦ by
@@ -675,7 +700,7 @@ theorem toNonabelianH1_one : toNonabelianH1 p hp hpb (1 : H1 G M) = 1 := by
   rw [one_def, toNonabelianH1_mk, NonabelianH1.one_def]
   exact congrArg NonabelianH1.mk (Cocycle.ext fun g ↦ by simp)
 
-/-- The composite `H¹(G, H) → H¹(G, T → H) → H¹(G, Q)` is the map induced by `p`. -/
+/-- The composite $`H^1(G, H) \to H^1(G, T \to H) \to H^1(G, Q)` is the map induced by {lean}`p`. -/
 @[simp]
 theorem toNonabelianH1_ofH1 (c : NonabelianH1 G H) :
     toNonabelianH1 p hp hpb (ofH1 c : H1 G M) =
@@ -693,8 +718,8 @@ section GroupExtension
 
 variable [IsTopologicalGroup H] [ContinuousSMul G H] {p : H →ₜ* Q}
 
-/-- When `1 → T → H → Q → 1` is a short exact sequence of `G`-groups, the map
-`H¹(G, T → H) → H¹(G, Q)` is injective. -/
+/-- When $`1 \to T \to H \to Q \to 1` is a short exact sequence of {lean}`G`-groups, the map
+$`H^1(G, T \to H) \to H^1(G, Q)` is injective. -/
 theorem toNonabelianH1_injective (hE : IsGroupExtension G M.continuousBoundary p) :
     Function.Injective (toNonabelianH1 (G := G) (M := M) p hE.map_smul_right
       hE.mulExact.apply_boundary_eq_one) := by
@@ -721,8 +746,9 @@ theorem toNonabelianH1_injective (hE : IsGroupExtension G M.continuousBoundary p
       smul_smul]
     group
 
-/-- When `1 → T → H → Q → 1` is a short exact sequence of `G`-groups and `p` has a continuous
-section, for instance when `Q` is discrete, the map `H¹(G, T → H) → H¹(G, Q)` is surjective. -/
+/-- When $`1 \to T \to H \to Q \to 1` is a short exact sequence of {lean}`G`-groups and {lean}`p`
+has a continuous section, for instance when {lean}`Q` is discrete, the map
+$`H^1(G, T \to H) \to H^1(G, Q)` is surjective. -/
 theorem toNonabelianH1_surjective [ContinuousMul G]
     (hE : IsGroupExtension G M.continuousBoundary p)
     (hσ : ∃ σ : Q → H, Continuous σ ∧ Function.RightInverse σ p) :
@@ -748,9 +774,9 @@ theorem toNonabelianH1_surjective [ContinuousMul G]
   · rw [toNonabelianH1_mk]
     exact congrArg NonabelianH1.mk (Cocycle.ext fun g ↦ hσp _)
 
-/-- **The cohomology of the crossed module of a normal subgroup is the cohomology of the
-quotient**: when `1 → T → H → Q → 1` is a short exact sequence of `G`-groups and `p` has a
-continuous section, for instance when `Q` is discrete, `H¹(G, T → H) ≃ H¹(G, Q)`. -/
+/-- *The cohomology of the crossed module of a normal subgroup is the cohomology of the quotient*:
+when $`1 \to T \to H \to Q \to 1` is a short exact sequence of {lean}`G`-groups and {lean}`p` has a
+continuous section, for instance when {lean}`Q` is discrete, $`H^1(G, T \to H) \simeq H^1(G, Q)`. -/
 noncomputable def equivOfIsGroupExtension [ContinuousMul G]
     (hE : IsGroupExtension G M.continuousBoundary p)
     (hσ : ∃ σ : Q → H, Continuous σ ∧ Function.RightInverse σ p) : H1 G M ≃ NonabelianH1 G Q :=

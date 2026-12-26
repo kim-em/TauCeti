@@ -9,52 +9,56 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Evens.Clas
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Inflation.Basic
 public import TauCeti.Topology.Algebra.Group.Quotient.Basic
 import TauCeti.GroupTheory.QuotientGroup.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inflation of the index-two Evens graph cocycle
 
-Let `N` be a normal subgroup contained in an open subgroup `U` of a topological group `G`. The
-image of `U` in `G / N` is open, has the same index as `U`, and the quotient map restricts to a
-homomorphism from `U` onto it; these are `Subgroup.quotientOpenSubgroup` and
-`Subgroup.quotientOpenSubgroupMap`. This file proves that the two-point graph cocycle commutes
+Let $`N` be a normal subgroup contained in an open subgroup $`U` of a topological group $`G`. The
+image of $`U` in $`G / N` is open, has the same index as $`U`, and the quotient map restricts to a
+homomorphism from $`U` onto it; these are {name}`Subgroup.quotientOpenSubgroup` and
+{name}`Subgroup.quotientOpenSubgroupMap`. This file proves that the two-point graph cocycle commutes
 with pullback along that quotient map. Consequently, degree-two inflation carries the
-graph-cocycle class for the image of `U` to the graph-cocycle class for `U`.
+graph-cocycle class for the image of $`U` to the graph-cocycle class for $`U`.
 
-The coefficient object used by explicit inflation is the fixed-point subgroup of the ambient
-trivial `𝔽₂` module. It is identified with the trivial `𝔽₂` module constructed directly on
-`G / N` by `TauCeti.trivialF2QuotientEquivFixedPoints`, whose forward map is used before
-inflation in the class-level statements.
+The coefficient object used by explicit inflation is the fixed-point subgroup of the ambient trivial
+$`\mathbb{F}_2` module. It is identified with the trivial $`\mathbb{F}_2` module constructed
+directly on $`G / N` by {name}`TauCeti.trivialF2QuotientEquivFixedPoints`, whose forward map is used
+before inflation in the class-level statements.
 
-Transporting the choice-free `TauCeti.ContCohomology.explicitGraphClass` of `U / N` along that
-identification gives `TauCeti.ContCohomology.explicitGraphClassFixedPoints`, the class on `G / N`
-in the coefficients explicit inflation expects. Inflation carries it to the choice-free graph class
-of the pulled-back character, so the inflation identity mentions no coset representative.
+Transporting the choice-free {name}`TauCeti.ContCohomology.explicitGraphClass` of $`U / N` along
+that identification gives {forward}`TauCeti.ContCohomology.explicitGraphClassFixedPoints`, the class
+on $`G / N` in the coefficients explicit inflation expects. Inflation carries it to the choice-free
+graph class of the pulled-back character, so the inflation identity mentions no coset
+representative.
 
 ## Main definitions
 
-* `TauCeti.ContCohomology.evensGraphCocycleFixedPoints`: the quotient graph cocycle for a chosen
-  element outside `U`, with fixed-point coefficients.
-* `TauCeti.ContCohomology.explicitGraphClassFixedPoints`: the choice-free class of the quotient
-  graph cocycle, with fixed-point coefficients.
+* {forward}`TauCeti.ContCohomology.evensGraphCocycleFixedPoints`: the quotient graph cocycle for a
+  chosen element outside $`U`, with fixed-point coefficients.
+* {forward}`TauCeti.ContCohomology.explicitGraphClassFixedPoints`: the choice-free class of the
+  quotient graph cocycle, with fixed-point coefficients.
 
 ## Main results
 
-* `TauCeti.ContCohomology.evensGraphCochain_quotient`: the graph-cochain formula commutes with the
-  quotient map.
-* `TauCeti.ContCohomology.explicitInfl2_evensGraphCocycle`: inflation of the quotient
+* {forward}`TauCeti.ContCohomology.evensGraphCochain_quotient`: the graph-cochain formula commutes
+  with the quotient map.
+* {forward}`TauCeti.ContCohomology.explicitInfl2_evensGraphCocycle`: inflation of the quotient
   graph-cocycle class is the ambient graph-cocycle class.
-* `TauCeti.ContCohomology.explicitGraphClassFixedPoints_eq_evensGraphCocycleFixedPoints`: the
-  choice-free quotient class is represented by the quotient graph cocycle formed from every element
-  outside `U`.
-* `TauCeti.ContCohomology.explicitInfl2_explicitGraphClassFixedPoints`: inflation of the
+* {forward}`TauCeti.ContCohomology.explicitGraphClassFixedPoints_eq_evensGraphCocycleFixedPoints`:
+  the choice-free quotient class is represented by the quotient graph cocycle formed from every
+  element outside $`U`.
+* {forward}`TauCeti.ContCohomology.explicitInfl2_explicitGraphClassFixedPoints`: inflation of the
   choice-free quotient graph class is the choice-free ambient graph class.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*, Trans. Amer.
-  Math. Soc. **108** (1963), 54–65.
-* A. Kozlowski, *The Evens–Kahn formula for the total Stiefel–Whitney class*, Proc. Amer. Math.
-  Soc. **91** (1984), 309–313, Lemma 2.4.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_, Trans. Amer.
+  Math. Soc. *108* (1963), 54–65.
+* A. Kozlowski, _The Evens–Kahn formula for the total Stiefel–Whitney class_, Proc. Amer. Math.
+  Soc. *91* (1984), 309–313, Lemma 2.4.
 -/
 
 public section
@@ -71,29 +75,29 @@ section GraphCochain
 variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   {N : Subgroup G} [N.Normal] (U : OpenSubgroup G)
 
-/-- A homomorphism on the image of `U` in `G / N`, pulled back to `U` along the quotient
-map. -/
+/-- A homomorphism on the image of {lean}`U` in $`G / N`, pulled back to {lean}`U` along the
+quotient map. -/
 def evensInflatedHom
     (α : (quotientOpenSubgroup N U).toSubgroup →* Multiplicative (ZMod 2)) :
     U.toSubgroup →* Multiplicative (ZMod 2) :=
   α.comp (quotientOpenSubgroupMap N U)
 
 /-- The pulled-back homomorphism evaluates the original at the image of its argument in
-`G / N`. -/
+$`G / N`. -/
 @[simp]
 theorem evensInflatedHom_apply
     (α : (quotientOpenSubgroup N U).toSubgroup →* Multiplicative (ZMod 2)) (u : U.toSubgroup) :
     evensInflatedHom U α u = α (quotientOpenSubgroupMap N U u) :=
   (rfl)
 
-/-- Pullback of a continuous homomorphism on the image of `U` in `G / N` is continuous
-on `U`. -/
+/-- Pullback of a continuous homomorphism on the image of {lean}`U` in $`G / N` is continuous
+on {lean}`U`. -/
 theorem continuous_evensInflatedHom
     {α : (quotientOpenSubgroup N U).toSubgroup →* Multiplicative (ZMod 2)}
     (hα : Continuous α) : Continuous (evensInflatedHom U α) :=
   hα.comp (continuous_quotientOpenSubgroupMap N U)
 
-/-- Extension by zero commutes with pullback from `G / N`, provided `N ≤ U`. -/
+/-- Extension by zero commutes with pullback from $`G / N`, provided $`N \le U`. -/
 theorem evensExtend_quotient (hNU : N ≤ U)
     (α : (quotientOpenSubgroup N U).toSubgroup →* Multiplicative (ZMod 2)) (g : G) :
     evensExtend U.toSubgroup (evensInflatedHom U α) g =
@@ -108,7 +112,7 @@ theorem evensExtend_quotient (hNU : N ≤ U)
       mt (mem_quotientOpenSubgroup_mk_iff N U hNU g).1 hg
     rw [evensExtend_of_notMem hg, evensExtend_of_notMem hq]
 
-/-- The first Shapiro component commutes with pullback from `G / N`. -/
+/-- The first Shapiro component commutes with pullback from $`G / N`. -/
 theorem evensB1_quotient (hNU : N ≤ U) (s : G)
     (α : (quotientOpenSubgroup N U).toSubgroup →* Multiplicative (ZMod 2)) (g : G) :
     evensB1 U.toSubgroup s (evensInflatedHom U α) g =
@@ -122,7 +126,7 @@ theorem evensB1_quotient (hNU : N ≤ U) (s : G)
     rw [evensB1_of_notMem hg, evensB1_of_notMem hq, evensExtend_quotient U hNU,
       QuotientGroup.mk_mul]
 
-/-- The second Shapiro component commutes with pullback from `G / N`. -/
+/-- The second Shapiro component commutes with pullback from $`G / N`. -/
 theorem evensBs_quotient (hNU : N ≤ U) (s : G)
     (α : (quotientOpenSubgroup N U).toSubgroup →* Multiplicative (ZMod 2)) (g : G) :
     evensBs U.toSubgroup s (evensInflatedHom U α) g =
@@ -130,9 +134,9 @@ theorem evensBs_quotient (hNU : N ≤ U) (s : G)
   rw [evensBs_apply, evensBs_apply, evensB1_quotient U hNU, QuotientGroup.mk_mul,
     QuotientGroup.mk_inv]
 
-/-- **The two-point graph cochain commutes with the quotient map.** This is the cochain-level
-inflation identity: the graph cochain of a class on `U / N`, evaluated on the images of two
-elements of `G`, is the graph cochain of the pulled-back class on `U`. -/
+/-- *The two-point graph cochain commutes with the quotient map.* This is the cochain-level
+inflation identity: the graph cochain of a class on $`U / N`, evaluated on the images of two
+elements of {lean}`G`, is the graph cochain of the pulled-back class on {lean}`U`. -/
 theorem evensGraphCochain_quotient (hNU : N ≤ U) (s : G)
     (α : (quotientOpenSubgroup N U).toSubgroup →* Multiplicative (ZMod 2)) (g h : G) :
     evensGraphCochain U.toSubgroup s (evensInflatedHom U α) (g, h) =
@@ -157,8 +161,8 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 attribute [local instance] TopRep.distribMulAction TopRep.smulCommClass
 
-/-- The quotient graph cocycle, which is `evensGraphCocycle` for the open subgroup `U / N` of
-`G / N`, with its values transported to the fixed-point coefficient object expected by explicit
+/-- The quotient graph cocycle, which is {name}`evensGraphCocycle` for the open subgroup $`U / N` of
+$`G / N`, with its values transported to the fixed-point coefficient object expected by explicit
 inflation. -/
 noncomputable def evensGraphCocycleFixedPoints (U : OpenSubgroup G) (hNU : N ≤ U)
     (hU : U.toSubgroup.index = 2) (s : G) (hs : s ∉ U)
@@ -190,9 +194,9 @@ theorem coe_evensGraphCocycleFixedPoints (U : OpenSubgroup G) (hNU : N ≤ U)
   rw [evensGraphCocycleFixedPoints, cocyclesMap2_apply, coe_evensGraphCocycle]
   simp
 
-/-- **Inflation carries the quotient graph-cocycle class to the ambient graph-cocycle class.**
-The quotient class is first transported from the directly constructed trivial `𝔽₂` module on
-`G / N` to the fixed-point coefficient object expected by explicit inflation. -/
+/-- *Inflation carries the quotient graph-cocycle class to the ambient graph-cocycle class.* The
+quotient class is first transported from the directly constructed trivial $`\mathbb{F}_2` module on
+$`G / N` to the fixed-point coefficient object expected by explicit inflation. -/
 theorem explicitInfl2_evensGraphCocycle (U : OpenSubgroup G) (hNU : N ≤ U)
     (hU : U.toSubgroup.index = 2) (s : G) (hs : s ∉ U)
     (α : (quotientOpenSubgroup N U).toSubgroup →* Multiplicative (ZMod 2))
@@ -215,13 +219,13 @@ theorem explicitInfl2_evensGraphCocycle (U : OpenSubgroup G) (hNU : N ≤ U)
     trivialF2Equiv_apply_trivialF2QuotientEquivFixedPoints, AddEquiv.apply_symm_apply]
   exact (evensGraphCochain_quotient U hNU s α g h).symm
 
-/-- The choice-free class on `G / N` of the graph cocycle of the open subgroup `U / N`, with its
+/-- The choice-free class on $`G / N` of the graph cocycle of the open subgroup $`U / N`, with its
 values transported to the fixed-point coefficient object expected by explicit inflation.
 
-This is the argument to which `explicitInfl2_explicitGraphClassFixedPoints` applies inflation. The
-theorem `explicitGraphClassFixedPoints_eq_evensGraphCocycleFixedPoints` identifies it with
-`evensGraphCocycleFixedPoints` for every element outside `U`, so no choice occurs in the public
-interface. -/
+This is the argument to which {forward}`explicitInfl2_explicitGraphClassFixedPoints` applies
+inflation. The theorem {forward}`explicitGraphClassFixedPoints_eq_evensGraphCocycleFixedPoints`
+identifies it with {name}`evensGraphCocycleFixedPoints` for every element outside {lean}`U`, so no
+choice occurs in the public interface. -/
 noncomputable def explicitGraphClassFixedPoints (U : OpenSubgroup G) (hNU : N ≤ U)
     (hU : U.toSubgroup.index = 2)
     (α : (quotientOpenSubgroup N U).toSubgroup →* Multiplicative (ZMod 2))
@@ -235,7 +239,7 @@ noncomputable def explicitGraphClassFixedPoints (U : OpenSubgroup G) (hNU : N �
         Subgroup.index_map_mk'_eq_index_sup, sup_eq_left.mpr hNU] using hU) α hα)
 
 /-- The choice-free fixed-point-valued quotient graph class is represented by the quotient graph
-cocycle formed using every element outside `U`. -/
+cocycle formed using every element outside {lean}`U`. -/
 theorem explicitGraphClassFixedPoints_eq_evensGraphCocycleFixedPoints (U : OpenSubgroup G)
     (hNU : N ≤ U) (hU : U.toSubgroup.index = 2) (s : G) (hs : s ∉ U)
     (α : (quotientOpenSubgroup N U).toSubgroup →* Multiplicative (ZMod 2))
@@ -249,10 +253,10 @@ theorem explicitGraphClassFixedPoints_eq_evensGraphCocycleFixedPoints (U : OpenS
     (mt (mem_quotientOpenSubgroup_mk_iff N U hNU s).1 hs) α hα, explicitMap2_mk,
     evensGraphCocycleFixedPoints]
 
-/-- **Inflation of the index-two Evens graph class.** For a normal subgroup `N ≤ U`, inflation of
-the choice-free graph class of `U / N`, transported to the fixed-point coefficients by
-`explicitGraphClassFixedPoints`, is the choice-free graph class of the character pulled back to
-`U`. Neither side mentions an element outside `U`. -/
+/-- *Inflation of the index-two Evens graph class.* For a normal subgroup $`N \le U`, inflation of
+the choice-free graph class of $`U / N`, transported to the fixed-point coefficients by
+{name}`explicitGraphClassFixedPoints`, is the choice-free graph class of the character pulled back
+to {lean}`U`. Neither side mentions an element outside {lean}`U`. -/
 theorem explicitInfl2_explicitGraphClassFixedPoints (U : OpenSubgroup G) (hNU : N ≤ U)
     (hU : U.toSubgroup.index = 2)
     (α : (quotientOpenSubgroup N U).toSubgroup →* Multiplicative (ZMod 2))

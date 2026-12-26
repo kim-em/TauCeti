@@ -10,35 +10,40 @@ public import TauCeti.RepresentationTheory.Homological.FinitenessConditions.Basi
 import TauCeti.Algebra.Module.PseudoCoherent.RestrictScalars
 import TauCeti.Algebra.MonoidAlgebra.CosetBasis
 import TauCeti.RepresentationTheory.AsAlgebraHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness types and subgroups of finite index
 
-Let `H` be a subgroup of finite index of a group `G`, and `R` a commutative ring. Then `G` is of
-type `FP_n` over `R` exactly when `H` is, and types `FP` and `FL` pass from `G` to `H`.
+Let $`H` be a subgroup of finite index of a group $`G`, and $`R` a commutative ring. Then $`G` is of
+type $`\mathrm{FP}_n` over $`R` exactly when $`H` is, and types $`\mathrm{FP}` and $`\mathrm{FL}`
+pass from $`G` to $`H`.
 
-The group ring `R[G]` is a free `R[H]`-module of rank `[G : H]`, with basis the inverses of
-representatives of the left cosets of `H` (`TauCeti.MonoidAlgebra.basisCosets`), and restricting
-the trivial `R[G]`-module `R` to `R[H]` gives the trivial `R[H]`-module
-(`Representation.trivialAsModuleCompHomEquiv`). So pseudocoherence of `R` can be tested over
-`R[H]` instead of `R[G]` (`TauCeti.Huber.isPseudoCoherentOver_restrictScalars_iff`), and a finite
-projective or free resolution of `R` over `R[G]` is one over `R[H]` (`TauCeti.Module.IsFPD.trans`,
-`TauCeti.Module.HasFiniteFreeResolutionLE.trans`).
+The group ring $`R[G]` is a free $`R[H]`-module of rank $`[G : H]`, with basis the inverses of
+representatives of the left cosets of $`H` ({name}`TauCeti.MonoidAlgebra.basisCosets`), and
+restricting the trivial $`R[G]`-module $`R` to $`R[H]` gives the trivial $`R[H]`-module
+({name}`Representation.trivialAsModuleCompHomEquiv`). So pseudocoherence of $`R` can be tested over
+$`R[H]` instead of $`R[G]` ({name}`TauCeti.Huber.isPseudoCoherentOver_restrictScalars_iff`), and a
+finite projective or free resolution of $`R` over $`R[G]` is one over $`R[H]`
+({name}`TauCeti.Module.IsFPD.trans`, {name}`TauCeti.Module.HasFiniteFreeResolutionLE.trans`).
 
-Type `FP` does not pass from `H` up to `G` in general: over `ℤ`, the group `ℤ/2 × ℤ` is not of type
-`FP`, since a group of type `FP` over `ℤ` is torsion-free, while its subgroup `0 × ℤ` of index `2`
-is of type `FL`.
+Type $`\mathrm{FP}` does not pass from $`H` up to $`G` in general: over $`\mathbb{Z}`, the group
+$`\mathbb{Z}/2 \times \mathbb{Z}` is not of type $`\mathrm{FP}`, since a group of type
+$`\mathrm{FP}` over $`\mathbb{Z}` is torsion-free, while its subgroup $`0 \times \mathbb{Z}` of
+index $`2` is of type $`\mathrm{FL}`.
 
 ## Main results
 
-* `TauCeti.isOfTypeFPn_subgroup_iff`: for `H` of finite index, `H` is of type `FP_n` over `R`
-  exactly when `G` is.
-* `TauCeti.IsOfTypeFP.subgroup`, `TauCeti.IsOfTypeFL.subgroup`: if `G` is of type `FP` (`FL`) over
-  `R`, so is every subgroup of finite index.
+* {forward}`TauCeti.isOfTypeFPn_subgroup_iff`: for $`H` of finite index, $`H` is of type
+  $`\mathrm{FP}_n` over $`R` exactly when $`G` is.
+* {forward}`TauCeti.IsOfTypeFP.subgroup`, {forward}`TauCeti.IsOfTypeFL.subgroup`: if $`G` is of type
+  $`\mathrm{FP}` ($`\mathrm{FL}`) over $`R`, so is every subgroup of finite index.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Graduate Texts in Mathematics 87, Springer, 1982,
+* K. S. Brown, _Cohomology of Groups_, Graduate Texts in Mathematics 87, Springer, 1982,
   Chapter VIII, §5.
 -/
 
@@ -53,8 +58,9 @@ universe u
 variable {R G : Type u} [CommRing R] [Group G] {n : ℕ∞}
 
 variable (R) in
-/-- **Type `FP_n` and subgroups of finite index.** For a subgroup `H` of finite index in `G`, `H`
-is of type `FP_n` over `R` exactly when `G` is (Brown, *Cohomology of Groups*, VIII.5). -/
+/-- *Type $`\mathrm{FP}_n` and subgroups of finite index.* For a subgroup {lean}`H` of finite index
+in {lean}`G`, {lean}`H` is of type $`\mathrm{FP}_n` over {lean}`R` exactly when {lean}`G` is (Brown,
+_Cohomology of Groups_, VIII.5). -/
 theorem isOfTypeFPn_subgroup_iff (H : Subgroup G) [H.FiniteIndex] :
     IsOfTypeFPn R H n ↔ IsOfTypeFPn R G n := by
   let _ : Module R[H] R[G] := (mapDomainRingHom R H.subtype).toModule
@@ -68,9 +74,9 @@ theorem isOfTypeFPn_subgroup_iff (H : Subgroup G) [H.FiniteIndex] :
   let e := Representation.trivialAsModuleCompHomEquiv R R H.subtype
   exact ⟨fun h ↦ h.of_equiv e, fun h ↦ h.of_equiv e.symm⟩
 
-/-- **Type `FP` passes to subgroups of finite index**: a resolution of finite length by finitely
-generated projective `R[G]`-modules is one by finitely generated projective `R[H]`-modules
-(Brown, *Cohomology of Groups*, VIII.5). -/
+/-- *Type $`\mathrm{FP}` passes to subgroups of finite index*: a resolution of finite length by
+finitely generated projective $`R[G]`-modules is one by finitely generated projective
+$`R[H]`-modules (Brown, _Cohomology of Groups_, VIII.5). -/
 theorem IsOfTypeFP.subgroup (h : IsOfTypeFP R G) (H : Subgroup G) [H.FiniteIndex] :
     IsOfTypeFP R H := by
   let _ : Module R[H] R[G] := (mapDomainRingHom R H.subtype).toModule
@@ -82,9 +88,9 @@ theorem IsOfTypeFP.subgroup (h : IsOfTypeFP R G) (H : Subgroup G) [H.FiniteIndex
   exact (isOfTypeFP_iff R H).mpr
     ⟨m, hm.trans.of_equiv (Representation.trivialAsModuleCompHomEquiv R R H.subtype).symm⟩
 
-/-- **Type `FL` passes to subgroups of finite index**: a resolution of finite length by finitely
-generated free `R[G]`-modules is one by finitely generated free `R[H]`-modules
-(Brown, *Cohomology of Groups*, VIII.5). -/
+/-- *Type $`\mathrm{FL}` passes to subgroups of finite index*: a resolution of finite length by
+finitely generated free $`R[G]`-modules is one by finitely generated free $`R[H]`-modules (Brown,
+_Cohomology of Groups_, VIII.5). -/
 theorem IsOfTypeFL.subgroup (h : IsOfTypeFL R G) (H : Subgroup G) [H.FiniteIndex] :
     IsOfTypeFL R H := by
   let _ : Module R[H] R[G] := (mapDomainRingHom R H.subtype).toModule

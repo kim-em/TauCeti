@@ -25,7 +25,8 @@ set_option doc.verso true
 # Matrix elements of the Schrödinger representation in the Hermite basis
 
 The real Heisenberg group, with law $`(x, y, z)(x', y', z') = (x + x', y + y', z + z' + x y')`
-({name}`TauCeti.HeisenbergGroup` over $`\mathbb{R}`), acts on functions on the line by the Schrödinger operators
+({name (scope := "TauCeti.GroupTheory.SpecificGroups.Heisenberg.Basic")}`TauCeti.HeisenbergGroup`
+over $`\mathbb{R}`), acts on functions on the line by the Schrödinger operators
 
   $`(U(x, y, z) f)(u) = e^{i(z + yu)} f(u + x)`,
 

@@ -8,64 +8,70 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.Abelian
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.Central.Defect
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The action of `H¹(G, Z)` on `H¹(G, B)` for a central subgroup `Z`
+# The action of $`H^1(G, Z)` on $`H^1(G, B)` for a central subgroup $`Z`
 
-Let a topological group `G` act on a topological group `B`, and let `i : Multiplicative M →ₜ* B`
-be a continuous `G`-equivariant homomorphism from an additive topological `G`-module `M` whose
-image is central in `B`. Multiplying a continuous cocycle `c` of `B` pointwise by the image of a
-continuous additive cocycle `z` of `M`,
+Let a topological group $`G` act on a topological group $`B`, and let $`i`, a continuous monoid
+homomorphism from $`\operatorname{Multiplicative}(M)` to $`B`, be a continuous $`G`-equivariant
+homomorphism from an additive topological $`G`-module $`M` whose image is central in $`B`.
+Multiplying a continuous cocycle $`c` of $`B` pointwise by the image of a continuous additive
+cocycle $`z` of $`M`,
 
-`g ↦ i z(g) * c(g)`,
+$`g \mapsto i(z(g)) \cdot c(g)`,
 
-is again a cocycle, because `i z(g)` commutes with everything. The class of the result depends
-only on the classes of `z` and `c`, and so the abelian group `H¹(G, M)` acts on the pointed set
-`H¹(G, B)` (`TauCeti.NonabelianH1.centralAddAction`). The orbit of the base point is the image of
-`H¹(G, M) → H¹(G, B)`.
+is again a cocycle, because $`i(z(g))` commutes with everything. The class of the result depends
+only on the classes of $`z` and $`c`, and so the abelian group $`H^1(G, M)` acts on the pointed set
+$`H^1(G, B)` ({forward}`TauCeti.NonabelianH1.centralAddAction`). The orbit of the base point is the
+image of $`H^1(G, M) \to H^1(G, B)`.
 
-When `i` is the kernel of a short exact sequence `1 → M → B → C → 1` of topological `G`-groups
-(`TauCeti.NonabelianH1.IsGroupExtension`), with `M` central in `B`:
+When $`i` is the kernel of a short exact sequence $`1 \to M \to B \to C \to 1` of topological
+$`G`-groups ({name}`TauCeti.NonabelianH1.IsGroupExtension`), with $`M` central in $`B`:
 
-* the action preserves the image in `H¹(G, C)`, and the fibres of `H¹(G, B) → H¹(G, C)` are
+* the action preserves the image in $`H^1(G, C)`, and the fibres of $`H^1(G, B) \to H^1(G, C)` are
   exactly its orbits;
-* the stabilizer of the class of a cocycle `c` is trivial as soon as the twist of `C` by the
-  image of `c` has no `G`-invariant element other than `1`. Then the fibre of
-  `H¹(G, B) → H¹(G, C)` through the class of `c` is a principal homogeneous space under `H¹(G, M)`
-  (`TauCeti.NonabelianH1.IsGroupExtension.centralFiberEquiv`).
+* the stabilizer of the class of a cocycle $`c` is trivial as soon as the twist of $`C` by the image
+  of $`c` has no $`G`-invariant element other than $`1`. Then the fibre of
+  $`H^1(G, B) \to H^1(G, C)` through the class of $`c` is a principal homogeneous space under
+  $`H^1(G, M)` ({forward}`TauCeti.NonabelianH1.IsGroupExtension.centralFiberEquiv`).
 
-This is the first half of the inductive step in Kim's proof that the Selmer varieties of a
-unipotent fundamental group are representable: along the central extensions
-`1 → Γₙ₊₁U/Γₙ₊₂U → U⟨n+1⟩ → U⟨n⟩ → 1` given by the lower central series, the vanishing of
-invariants makes each nonempty fibre of `H¹(G, U⟨n+1⟩) → H¹(G, U⟨n⟩)` a torsor under the abelian
-group `H¹(G, Γₙ₊₁U/Γₙ₊₂U)`. The other
-half, the obstruction to lifting a class to `H¹(G, B)`, is the connecting map to `H²` built
-from `TauCeti.NonabelianH1.defect`.
+This is the first half of the inductive step in Kim's proof that the Selmer varieties of a unipotent
+fundamental group are representable: along the central extensions
+$`1 \to \Gamma_{n+1}U/\Gamma_{n+2}U \to U\langle n+1\rangle \to U\langle n\rangle \to 1` given by
+the lower central series, the vanishing of invariants makes each nonempty fibre of
+$`H^1(G, U\langle n+1\rangle) \to H^1(G, U\langle n\rangle)` a torsor under the abelian group
+$`H^1(G, \Gamma_{n+1}U/\Gamma_{n+2}U)`. The other half, the obstruction to lifting a class to
+$`H^1(G, B)`, is the connecting map to $`H^2` built from {name}`TauCeti.NonabelianH1.defect`.
 
 ## Main definitions
 
-* `TauCeti.NonabelianH1.Cocycle.centralMul`: the cocycle `g ↦ i z(g) * c(g)`.
-* `TauCeti.NonabelianH1.centralVAdd`: the action of `H¹(G, M)` on `H¹(G, B)`, packaged as an
-  `AddAction` by `TauCeti.NonabelianH1.centralAddAction`.
-* `TauCeti.NonabelianH1.IsGroupExtension.centralFiberEquiv`: when the invariants of the twist of
-  `C` by the image of `c` vanish, the bijection
-  `H¹(G, M) ≃ {y | y and [c] have the same image in H¹(G, C)}` given by acting on `[c]`.
+* {forward}`TauCeti.NonabelianH1.Cocycle.centralMul`: the cocycle $`g \mapsto i(z(g)) \cdot c(g)`.
+* {forward}`TauCeti.NonabelianH1.centralVAdd`: the action of $`H^1(G, M)` on $`H^1(G, B)`, packaged
+  as an {name}`AddAction` by {forward}`TauCeti.NonabelianH1.centralAddAction`.
+* {forward}`TauCeti.NonabelianH1.IsGroupExtension.centralFiberEquiv`: when the invariants of the
+  twist of $`C` by the image of $`c` vanish, the bijection
+  $`H^1(G, M) \simeq \{y \mid y \text{ and } [c] \text{ have the same image in } H^1(G, C)\}` given
+  by acting on $`[c]`.
 
 ## Main results
 
-* `TauCeti.NonabelianH1.centralVAdd_one`: the orbit map of the base point is the map
-  `H¹(G, M) → H¹(G, B)` induced by `i`.
-* `TauCeti.NonabelianH1.IsGroupExtension.map_eq_map_iff_exists_centralVAdd`: the fibres of
-  `H¹(G, B) → H¹(G, C)` are the orbits of `H¹(G, M)`.
-* `TauCeti.NonabelianH1.IsGroupExtension.centralVAdd_mk_eq_self_iff`: the stabilizer of the class
-  of `c` is trivial when the twist of `C` by the image of `c` has only the trivial invariant.
+* {forward}`TauCeti.NonabelianH1.centralVAdd_one`: the orbit map of the base point is the map
+  $`H^1(G, M) \to H^1(G, B)` induced by $`i`.
+* {forward}`TauCeti.NonabelianH1.IsGroupExtension.map_eq_map_iff_exists_centralVAdd`: the fibres of
+  $`H^1(G, B) \to H^1(G, C)` are the orbits of $`H^1(G, M)`.
+* {forward}`TauCeti.NonabelianH1.IsGroupExtension.centralVAdd_mk_eq_self_iff`: the stabilizer of the
+  class of $`c` is trivial when the twist of $`C` by the image of $`c` has only the trivial
+  invariant.
 
 ## References
 
-* M. Kim, *The motivic fundamental group of `P¹ ∖ {0, 1, ∞}` and the theorem of Siegel*,
-  Invent. Math. **161** (2005), §1, proof of Proposition 2.
-* J.-P. Serre, *Galois Cohomology*, Springer, 1997, I.5.7: the action of `H¹(G, A)` on
-  `H¹(G, B)` for a central subgroup `A` of `B`.
+* M. Kim, _The motivic fundamental group of $`P^1 \setminus \{0, 1, \infty\}` and the theorem of
+  Siegel_, Invent. Math. *161* (2005), §1, proof of Proposition 2.
+* J.-P. Serre, _Galois Cohomology_, Springer, 1997, I.5.7: the action of $`H^1(G, A)` on
+  $`H^1(G, B)` for a central subgroup $`A` of $`B`.
 -/
 
 public section
@@ -80,7 +86,8 @@ variable {G B M : Type*} [Group G] [TopologicalSpace G]
   {i : Multiplicative M →ₜ* B}
 
 omit [TopologicalSpace G] [IsTopologicalAddGroup M] in
-/-- Gauging by a central element `i n` multiplies by the image of `n⁻¹ * g • n`. -/
+/-- Gauging by a central element {lean}`i n` multiplies by the image of $`n^{-1} \cdot g \cdot n`.
+-/
 private theorem inv_mul_mul_smul_eq_mul (hi : ∀ (g : G) (m : Multiplicative M), i (g • m) = g • i m)
     (hcent : i.toMonoidHom.range ≤ Subgroup.center B) (n : Multiplicative M) (b : B) (g : G) :
     (i n)⁻¹ * b * g • i n = i (n⁻¹ * g • n) * b := by
@@ -94,9 +101,9 @@ variable [ContinuousMul B] (hi : ∀ (g : G) (m : Multiplicative M), i (g • m)
 
 include hi hcent
 
-/-- The cocycle `g ↦ i z(g) * c(g)`: the cocycle `c` of `B` multiplied pointwise by the image of
-a continuous additive cocycle `z` of `M` under the equivariant homomorphism `i` with central
-range. -/
+/-- The cocycle $`g \mapsto i(z(g)) \cdot c(g)`: the cocycle {lean}`c` of {lean}`B` multiplied
+pointwise by the image of a continuous additive cocycle {lean}`z` of {lean}`M` under the equivariant
+homomorphism {lean}`i` with central range. -/
 def Cocycle.centralMul (z : ContCohomology.Z1 G M) (c : Cocycle G B) : Cocycle G B where
   toFun g := i (ofAdd ((z : G → M) g)) * c g
   continuous_toFun := by
@@ -120,12 +127,12 @@ theorem Cocycle.centralMul_apply (z : ContCohomology.Z1 G M) (c : Cocycle G B) (
 theorem Cocycle.centralMul_zero (c : Cocycle G B) : c.centralMul hi hcent 0 = c :=
   Cocycle.ext fun g ↦ by simp
 
-/-- Multiplying by `z` and then by `z'` is multiplying by `z' + z`. -/
+/-- Multiplying by {lean}`z` and then by {lean}`z'` is multiplying by $`z' + z`. -/
 theorem Cocycle.centralMul_centralMul (z z' : ContCohomology.Z1 G M) (c : Cocycle G B) :
     (c.centralMul hi hcent z).centralMul hi hcent z' = c.centralMul hi hcent (z' + z) :=
   Cocycle.ext fun g ↦ by simp [mul_assoc]
 
-/-- Multiplying by a coboundary `g ↦ g • n - n` does not change the class. -/
+/-- Multiplying by a coboundary $`g \mapsto g \cdot n - n` does not change the class. -/
 theorem mk_centralMul_of_mem_B1 {z : ContCohomology.Z1 G M}
     (hz : (z : G → M) ∈ ContCohomology.B1 G M) (c : Cocycle G B) :
     mk (c.centralMul hi hcent z) = mk c := by
@@ -135,7 +142,7 @@ theorem mk_centralMul_of_mem_B1 {z : ContCohomology.Z1 G M}
   rw [inv_mul_mul_smul_eq_mul hi hcent, Cocycle.centralMul_apply, ← hn g, ofAdd_sub,
     div_eq_inv_mul, Multiplicative.ofAdd_smul]
 
-/-- Multiplying cohomologous cocycles by the same `z` gives cohomologous cocycles. -/
+/-- Multiplying cohomologous cocycles by the same {lean}`z` gives cohomologous cocycles. -/
 theorem mk_centralMul_eq_of_mk_eq (z : ContCohomology.Z1 G M) {c c' : Cocycle G B}
     (hc : mk c = mk c') : mk (c.centralMul hi hcent z) = mk (c'.centralMul hi hcent z) := by
   obtain ⟨a, ha⟩ := mk_eq_mk_iff.mp hc
@@ -144,8 +151,8 @@ theorem mk_centralMul_eq_of_mk_eq (z : ContCohomology.Z1 G M) {c c' : Cocycle G 
     (commute_of_range_le_center i hcent _ a⁻¹).left_comm]
   simp only [mul_assoc]
 
-/-- The class of `c.centralMul hi hcent z` depends only on the class of `c` and on `z` modulo
-coboundaries. -/
+/-- The class of {lean}`c.centralMul hi hcent z` depends only on the class of {lean}`c` and on
+{lean}`z` modulo coboundaries. -/
 theorem mk_centralMul_eq {z z' : ContCohomology.Z1 G M} {c c' : Cocycle G B}
     (hz : (z : G → M) - z' ∈ ContCohomology.B1 G M) (hc : mk c = mk c') :
     mk (c.centralMul hi hcent z) = mk (c'.centralMul hi hcent z') := by
@@ -160,10 +167,11 @@ variable [ContinuousMul B] [ContinuousSMul G M]
   (hi : ∀ (g : G) (m : Multiplicative M), i (g • m) = g • i m)
   (hcent : i.toMonoidHom.range ≤ Subgroup.center B)
 
-/-- The **action of `H¹(G, M)` on `H¹(G, B)`** through an equivariant homomorphism
-`i : Multiplicative M →ₜ* B` with central range: the class of `z` sends the class of `c` to the
-class of `g ↦ i z(g) * c(g)` (`TauCeti.NonabelianH1.centralVAdd_mk`). Packaged as an `AddAction`
-by `TauCeti.NonabelianH1.centralAddAction`. -/
+/-- The *action of $`H^1(G, M)` on $`H^1(G, B)`* through an equivariant homomorphism
+{lean}`i : Multiplicative M →ₜ* B` with central range: the class of {lean}`z` sends the class of
+$`c` to the class of $`g \mapsto i(z(g)) \cdot c(g)`
+({forward}`TauCeti.NonabelianH1.centralVAdd_mk`). Packaged as an {name}`AddAction` by
+{forward}`TauCeti.NonabelianH1.centralAddAction`. -/
 def centralVAdd (z : ContCohomology.H1 G M) (x : NonabelianH1 G B) : NonabelianH1 G B :=
   lift (fun c ↦ Quotient.liftOn' z (fun z ↦ mk (c.centralMul hi hcent z))
       fun _ _ hz ↦ mk_centralMul_eq hi hcent
@@ -183,7 +191,7 @@ theorem zero_centralVAdd (x : NonabelianH1 G B) : centralVAdd hi hcent 0 x = x :
   induction x using induction_on with | mk c =>
   rw [← QuotientAddGroup.mk_zero, centralVAdd_mk, Cocycle.centralMul_zero]
 
-/-- The action of `H¹(G, M)` on `H¹(G, B)` is compatible with addition. -/
+/-- The action of $`H^1(G, M)` on $`H^1(G, B)` is compatible with addition. -/
 theorem add_centralVAdd (z z' : ContCohomology.H1 G M) (x : NonabelianH1 G B) :
     centralVAdd hi hcent (z + z') x = centralVAdd hi hcent z (centralVAdd hi hcent z' x) := by
   induction z using QuotientAddGroup.induction_on with | H z =>
@@ -192,23 +200,23 @@ theorem add_centralVAdd (z z' : ContCohomology.H1 G M) (x : NonabelianH1 G B) :
   rw [← QuotientAddGroup.mk_add, centralVAdd_mk, centralVAdd_mk, centralVAdd_mk,
     Cocycle.centralMul_centralMul]
 
-/-- The action of `H¹(G, M)` on `H¹(G, B)` by `TauCeti.NonabelianH1.centralVAdd`, as an
-`AddAction`. -/
+/-- The action of $`H^1(G, M)` on $`H^1(G, B)` by {name}`TauCeti.NonabelianH1.centralVAdd`, as an
+{name}`AddAction`. -/
 @[reducible] def centralAddAction : AddAction (ContCohomology.H1 G M) (NonabelianH1 G B) where
   vadd := centralVAdd hi hcent
   zero_vadd := zero_centralVAdd hi hcent
   add_vadd := add_centralVAdd hi hcent
 
-/-- The additive action of `TauCeti.NonabelianH1.centralAddAction` is
-`TauCeti.NonabelianH1.centralVAdd`. -/
+/-- The additive action of {name}`TauCeti.NonabelianH1.centralAddAction` is
+{name}`TauCeti.NonabelianH1.centralVAdd`. -/
 @[simp]
 theorem centralAddAction_vadd_def (z : ContCohomology.H1 G M) (x : NonabelianH1 G B) :
     letI := centralAddAction hi hcent
     z +ᵥ x = centralVAdd hi hcent z x :=
   (rfl)
 
-/-- **The orbit of the base point** is the image of `H¹(G, M) → H¹(G, B)`: acting by `z` on the
-base point gives the image of `z` under the map induced by `i`. -/
+/-- *The orbit of the base point* is the image of $`H^1(G, M) \to H^1(G, B)`: acting by {lean}`z` on
+the base point gives the image of {lean}`z` under the map induced by {lean}`i`. -/
 theorem centralVAdd_one (z : ContCohomology.H1 G M) :
     centralVAdd hi hcent z 1 =
       map (ContinuousMonoidHom.id G) i
@@ -233,7 +241,7 @@ section ContinuousMul
 
 variable [ContinuousMul B]
 
-/-- The action of `H¹(G, M)` preserves the image in `H¹(G, C)`. -/
+/-- The action of $`H^1(G, M)` preserves the image in $`H^1(G, C)`. -/
 @[simp]
 theorem map_centralVAdd (z : ContCohomology.H1 G M) (x : NonabelianH1 G B) :
     map (ContinuousMonoidHom.id G) p hE.compatible_right
@@ -244,9 +252,10 @@ theorem map_centralVAdd (z : ContCohomology.H1 G M) (x : NonabelianH1 G B) :
   rw [centralVAdd_mk, map_mk, map_mk]
   exact congrArg NonabelianH1.mk (Cocycle.ext fun g ↦ by simp [hE.mulExact.apply_apply_eq_one])
 
-/-- **The stabilizer of a class is trivial when the twisted invariants vanish**: if the twist of
-`C` by the image `p ∘ c` of a cocycle `c` of `B` has no `G`-invariant element other than `1`, then
-the only class of `H¹(G, M)` fixing the class of `c` is `0`. -/
+/-- *The stabilizer of a class is trivial when the twisted invariants vanish*: if the twist of
+{lean}`C` by the image $`p \circ c` of a cocycle {lean}`c` of {lean}`B` has no {lean}`G`-invariant
+element other than $`1`, then the only class of $`H^1(G, M)` fixing the class of {lean}`c` is $`0`.
+-/
 theorem centralVAdd_mk_eq_self_iff {c : Cocycle G B}
     (hc : ∀ x ∈ MulAction.fixedPoints G
       (Twist (c.map (ContinuousMonoidHom.id G) p hE.compatible_right)), x = 1)
@@ -275,9 +284,9 @@ theorem centralVAdd_mk_eq_self_iff {c : Cocycle G B}
   rw [toAdd_ofAdd, toAdd_mul, toAdd_inv, toAdd_smul] at h
   rw [h, neg_add_eq_sub]
 
-/-- **The action is free at a class whose twisted invariants vanish**: if the twist of `C` by the
-image of a cocycle `c` of `B` has no `G`-invariant element other than `1`, then distinct classes of
-`H¹(G, M)` move the class of `c` to distinct classes. -/
+/-- *The action is free at a class whose twisted invariants vanish*: if the twist of {lean}`C` by
+the image of a cocycle {lean}`c` of {lean}`B` has no {lean}`G`-invariant element other than $`1`,
+then distinct classes of $`H^1(G, M)` move the class of {lean}`c` to distinct classes. -/
 theorem centralVAdd_left_injective {c : Cocycle G B}
     (hc : ∀ x ∈ MulAction.fixedPoints G
       (Twist (c.map (ContinuousMonoidHom.id G) p hE.compatible_right)), x = 1) :
@@ -294,8 +303,8 @@ section IsTopologicalGroup
 
 variable [IsTopologicalGroup B] [ContinuousSMul G B]
 
-/-- **The fibres of `H¹(G, B) → H¹(G, C)` are the orbits of `H¹(G, M)`**: two classes have the
-same image in `H¹(G, C)` exactly when one is carried to the other by a class of `H¹(G, M)`. -/
+/-- *The fibres of $`H^1(G, B) \to H^1(G, C)` are the orbits of $`H^1(G, M)`*: two classes have the
+same image in $`H^1(G, C)` exactly when one is carried to the other by a class of $`H^1(G, M)`. -/
 theorem map_eq_map_iff_exists_centralVAdd {x y : NonabelianH1 G B} :
     map (ContinuousMonoidHom.id G) p hE.compatible_right x =
         map (ContinuousMonoidHom.id G) p hE.compatible_right y ↔
@@ -317,10 +326,10 @@ theorem map_eq_map_iff_exists_centralVAdd {x y : NonabelianH1 G B} :
   rw [centralVAdd_mk, Function.comp_apply, map_mk, ofTwistEquiv_mk]
   exact congrArg NonabelianH1.mk (Cocycle.ext fun g ↦ by simp [e])
 
-/-- **The fibre through a class whose twisted invariants vanish is a principal homogeneous space
-under `H¹(G, M)`**: if the twist of `C` by the image of a cocycle `c` of `B` has no `G`-invariant
-element other than `1`, then acting on the class of `c` is a bijection from `H¹(G, M)` onto the
-classes with the same image as `c` in `H¹(G, C)`. -/
+/-- *The fibre through a class whose twisted invariants vanish is a principal homogeneous space
+under $`H^1(G, M)`*: if the twist of {lean}`C` by the image of a cocycle {lean}`c` of {lean}`B` has
+no {lean}`G`-invariant element other than $`1`, then acting on the class of {lean}`c` is a bijection
+from $`H^1(G, M)` onto the classes with the same image as {lean}`c` in $`H^1(G, C)`. -/
 noncomputable def centralFiberEquiv {c : Cocycle G B}
     (hc : ∀ x ∈ MulAction.fixedPoints G
       (Twist (c.map (ContinuousMonoidHom.id G) p hE.compatible_right)), x = 1) :

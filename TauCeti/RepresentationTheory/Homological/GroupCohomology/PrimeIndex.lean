@@ -10,36 +10,42 @@ public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Sylow
 import Mathlib.GroupTheory.Nilpotent
 import TauCeti.GroupTheory.Solvable.Basic
 import TauCeti.RepresentationTheory.Homological.GroupCohomology.InflationRestriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Reducing `H¹ = 0` and `#H² ∣ #G` to subquotients of prime order
+# Reducing $`H^1 = 0` and $`\#H^2 \mid \#G` to subquotients of prime order
 
-Let `A` be a representation of a finite group `G`. Suppose that for every prime `p`, every
-`p`-subgroup `H` of `G` and every normal subgroup `N` of prime index in `H`,
+Let $`A` be a representation of a finite group $`G`. Suppose that for every prime $`p`, every
+$`p`-subgroup $`H` of $`G` and every normal subgroup $`N` of prime index in $`H`,
 
-```text
+```
 H¹(H ⧸ N, A^N) = 0    and    #H²(H ⧸ N, A^N) ∣ [H : N].
 ```
 
-Then `H¹(G, A) = 0` (`isZero_groupCohomology_one_of_prime_index`) and the order of `H²(G, A)`
-divides `#G` (`natCard_groupCohomology_two_dvd_natCard_of_prime_index`). No solvability of `G`
-is assumed.
+Then $`H^1(G, A) = 0`
+({forward (full := TauCeti.groupCohomology.isZero_groupCohomology_one_of_prime_index)}`isZero_groupCohomology_one_of_prime_index`)
+and the order of $`H^2(G, A)` divides $`\#G`
+({forward (full := TauCeti.groupCohomology.natCard_groupCohomology_two_dvd_natCard_of_prime_index)}`natCard_groupCohomology_two_dvd_natCard_of_prime_index`).
+No solvability of $`G` is assumed.
 
-This is the Sylow and tower argument by which, for the idele classes `C_L` of a finite Galois
-extension `L/K` of number fields, the vanishing of `H¹(Gal(L/K), C_L)` and the second fundamental
-inequality in its cohomological form `#H²(Gal(L/K), C_L) ∣ [L : K]` are reduced to cyclic
-extensions of prime degree. For those, the two hypotheses follow from the two fundamental
-inequalities through the Herbrand quotient.
+This is the Sylow and tower argument by which, for the idele classes $`C_L` of a finite Galois
+extension $`L/K` of number fields, the vanishing of $`H^1(\operatorname{Gal}(L/K), C_L)` and the
+second fundamental inequality in its cohomological form
+$`\#H^2(\operatorname{Gal}(L/K), C_L) \mid [L : K]` are reduced to cyclic extensions of prime
+degree. For those, the two hypotheses follow from the two fundamental inequalities through the
+Herbrand quotient.
 
 ## Main statements
 
-* `TauCeti.groupCohomology.isZero_groupCohomology_one_of_prime_index`: `H¹(G, A) = 0`.
-* `TauCeti.groupCohomology.natCard_groupCohomology_two_dvd_natCard_of_prime_index`: the order of
-  `H²(G, A)` divides `#G`; in particular `H²(G, A)` is finite.
+* {forward}`TauCeti.groupCohomology.isZero_groupCohomology_one_of_prime_index`: $`H^1(G, A) = 0`.
+* {forward}`TauCeti.groupCohomology.natCard_groupCohomology_two_dvd_natCard_of_prime_index`: the
+  order of $`H^2(G, A)` divides $`\#G`; in particular $`H^2(G, A)` is finite.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter VII, §5 (the proof of Theorem 5.1), and
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter VII, §5 (the proof of Theorem 5.1), and
   Chapter II, §1 (restriction to Sylow subgroups and the inflation-restriction sequence).
 -/
 
@@ -67,8 +73,9 @@ As in `TauCeti.RepresentationTheory.Homological.GroupCohomology.Solvable`, subgr
 through injective homomorphisms `H →* G`, so that a subgroup of a subgroup is again one, by
 composition. -/
 
-/-- The `p`-group case of `isZero_groupCohomology_one_of_prime_index`: `H¹(H, A)` vanishes for
-every finite `p`-group `H` of order `n` mapping injectively to `G`. -/
+/-- The {lean}`p`-group case of {forward}`isZero_groupCohomology_one_of_prime_index`: $`H^1(H, A)`
+vanishes for every finite {lean}`p`-group {lean}`H` of order {lean}`n` mapping injectively to
+{lean}`G`. -/
 private theorem isZero_groupCohomology_one_res_of_isPGroup [Finite G] (A : Rep k G)
     (h1 : ∀ (p : ℕ) [Fact p.Prime] (H : Type u) [Group H], IsPGroup p H → ∀ (f : H →* G),
       Function.Injective f → ∀ (N : Subgroup H) [N.Normal], N.index.Prime →
@@ -94,8 +101,8 @@ private theorem isZero_groupCohomology_one_res_of_isPGroup [Finite G] (A : Rep k
     ((ih _ hlt N (hH.to_subgroup N) (f.comp N.subtype) (hf.comp Subtype.val_injective)
       rfl).eq_of_tgt _ _)
 
-/-- The `p`-group case of `natCard_groupCohomology_two_dvd_natCard_of_prime_index`, for a `p`-group
-`H` mapping injectively to `G`. -/
+/-- The {lean}`p`-group case of {forward}`natCard_groupCohomology_two_dvd_natCard_of_prime_index`,
+for a {lean}`p`-group {lean}`H` mapping injectively to {lean}`G`. -/
 private theorem natCard_groupCohomology_two_res_dvd_of_isPGroup [Finite G] (A : Rep k G)
     (h1 : ∀ (p : ℕ) [Fact p.Prime] (H : Type u) [Group H], IsPGroup p H → ∀ (f : H →* G),
       Function.Injective f → ∀ (N : Subgroup H) [N.Normal], N.index.Prime →
@@ -113,10 +120,10 @@ private theorem natCard_groupCohomology_two_res_dvd_of_isPGroup [Finite G] (A : 
       (hH.of_injective f' hf') (f.comp f') (hf.comp hf') rfl)
     (fun H' _ f' hf' => h2 p H' (hH.of_injective f' hf') (f.comp f') (hf.comp hf'))
 
-/-- **`H¹` vanishes if it does on the subquotients of prime order.** Let `A` be a representation
-of a finite group `G`. Suppose that for every prime `p`, every `p`-subgroup `H` of `G` (given as
-an injective homomorphism `f : H →* G`) and every normal subgroup `N` of prime index in `H`,
-`H¹(H ⧸ N, A^N) = 0`. Then `H¹(G, A) = 0`. -/
+/-- *$`H^1` vanishes if it does on the subquotients of prime order.* Let {lean}`A` be a
+representation of a finite group {lean}`G`. Suppose that for every prime $`p`, every $`p`-subgroup
+$`H` of {lean}`G` (given as an injective homomorphism $`f` from $`H` to {lean}`G`) and every normal
+subgroup $`N` of prime index in $`H`, $`H^1(H / N, A^N) = 0`. Then $`H^1(G, A) = 0`. -/
 theorem isZero_groupCohomology_one_of_prime_index [Finite G] (A : Rep k G)
     (h1 : ∀ (p : ℕ) [Fact p.Prime] (H : Type u) [Group H], IsPGroup p H → ∀ (f : H →* G),
       Function.Injective f → ∀ (N : Subgroup H) [N.Normal], N.index.Prime →
@@ -127,11 +134,12 @@ theorem isZero_groupCohomology_one_of_prime_index [Finite G] (A : Rep k G)
   exact ⟨P, isZero_groupCohomology_one_res_of_isPGroup A h1 p _ P P.isPGroup
     (P : Subgroup G).subtype Subtype.val_injective rfl⟩
 
-/-- **The order of `H²` divides that of the group if it does on the subquotients of prime
-order.** Let `A` be a representation of a finite group `G`. Suppose that for every prime `p`, every
-`p`-subgroup `H` of `G` (given as an injective homomorphism `f : H →* G`) and every normal subgroup
-`N` of prime index in `H`, `H¹(H ⧸ N, A^N) = 0` and the order of `H²(H ⧸ N, A^N)` divides `[H : N]`.
-Then the order of `H²(G, A)` divides `#G`; in particular `H²(G, A)` is finite. -/
+/-- *The order of $`H^2` divides that of the group if it does on the subquotients of prime order.*
+Let {lean}`A` be a representation of a finite group {lean}`G`. Suppose that for every prime $`p`,
+every $`p`-subgroup $`H` of {lean}`G` (given as an injective homomorphism $`f` from $`H` to
+{lean}`G`) and every normal subgroup $`N` of prime index in $`H`, $`H^1(H / N, A^N) = 0` and the
+order of $`H^2(H / N, A^N)` divides $`[H : N]`. Then the order of $`H^2(G, A)` divides $`\#G`; in
+particular $`H^2(G, A)` is finite. -/
 theorem natCard_groupCohomology_two_dvd_natCard_of_prime_index [Finite G] (A : Rep k G)
     (h1 : ∀ (p : ℕ) [Fact p.Prime] (H : Type u) [Group H], IsPGroup p H → ∀ (f : H →* G),
       Function.Injective f → ∀ (N : Subgroup H) [N.Normal], N.index.Prime →

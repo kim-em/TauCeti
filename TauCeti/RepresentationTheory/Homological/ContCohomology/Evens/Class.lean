@@ -7,62 +7,73 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Evens.Cochain
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.TrivialF2.Character
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index-two graph class of the Evens norm
 
-For an open subgroup `U` of index two and a continuous homomorphism
-`α : U → Multiplicative (ZMod 2)`, the two-point graph cochain constructed in
-`TauCeti.RepresentationTheory.Homological.ContCohomology.Evens.Cochain` is a continuous
-`2`-cocycle. This file takes its class in continuous cohomology.
+For an open subgroup $`U` of index two and a continuous homomorphism
+$`\alpha : U \to \operatorname{Multiplicative}(\mathbb{Z}/2)`, the two-point graph cochain
+constructed in {module}`TauCeti.RepresentationTheory.Homological.ContCohomology.Evens.Cochain` is a
+continuous $`2`-cocycle. This file takes its class in continuous cohomology.
 
-The cochain formula uses an element `s ∉ U`, but its class does not. The difference between the
-formulas attached to two such elements is the explicit continuous coboundary proved in
-`TauCeti.ContCohomology.evensGraphCochain_sub_evensGraphCochain`. Thus `graphClass` only takes
-the index-two hypothesis, while `graphClass_eq_cochainClass` identifies it with the class of the
-graph cochain, read in Mathlib's homogeneous complex through `inhomogeneousCochain2`, for every
-possible `s`.
+The cochain formula uses an element $`s \notin U`, but its class does not. The difference between
+the formulas attached to two such elements is the explicit continuous coboundary proved in
+{name}`TauCeti.ContCohomology.evensGraphCochain_sub_evensGraphCochain`. Thus
+{forward (full := TauCeti.ContCohomology.graphClass)}`graphClass` only takes the index-two
+hypothesis, while
+{forward (full := TauCeti.ContCohomology.graphClass_eq_cochainClass)}`graphClass_eq_cochainClass`
+identifies it with the class of the graph cochain, read in Mathlib's homogeneous complex through
+{name (full := TauCeti.ContCohomology.inhomogeneousCochain2)}`inhomogeneousCochain2`, for every
+possible $`s`.
 
-The raw formula is `ZMod 2`-valued. The coefficient object `TauCeti.trivialF2 G` uses a universe
-lift, so `TauCeti.trivialF2Equiv` crosses that lift before the explicit degree-two comparison
-places the class in Mathlib's canonical continuous cohomology.
+The raw formula is {lean}`ZMod 2`-valued. The coefficient object {name}`TauCeti.trivialF2` applied
+to $`G` uses a universe lift, so {name}`TauCeti.trivialF2Equiv` crosses that lift before the
+explicit degree-two comparison places the class in Mathlib's canonical continuous cohomology.
 
 ## Main definitions
 
-* `TauCeti.ContCohomology.evensHomCocycleAmbient`: a continuous homomorphism `α` on a subgroup
-  `U`, as a continuous `1`-cocycle of `U` with the lifted trivial `𝔽₂` coefficients of the
-  ambient group. It represents the class of `α` to which the restriction, corestriction and cup
-  products of the ambient group apply. On the whole group the corresponding cocycle is
-  `TauCeti.ContCohomology.evensHomCocycle` of `TrivialF2/Character.lean`.
-* `TauCeti.ContCohomology.evensGraphCocycle`: the lifted continuous graph `2`-cocycle.
-* `TauCeti.ContCohomology.explicitGraphClass`: the choice-free class of the graph cocycle in the
-  explicit inhomogeneous model `H²`, which carries the explicit restriction, corestriction, cup
-  and inflation operations.
-* `TauCeti.ContCohomology.evensGraphCochainClass`: its canonical continuous-cohomology class for
-  a specified `s ∉ U`.
-* `TauCeti.ContCohomology.graphClass`: the choice-free graph class.
+* {forward}`TauCeti.ContCohomology.evensHomCocycleAmbient`: a continuous homomorphism $`\alpha` on a
+  subgroup $`U`, as a continuous $`1`-cocycle of $`U` with the lifted trivial $`\mathbb{F}_2`
+  coefficients of the ambient group. It represents the class of $`\alpha` to which the restriction,
+  corestriction and cup products of the ambient group apply. On the whole group the corresponding
+  cocycle is {name}`TauCeti.ContCohomology.evensHomCocycle` of
+  {module}`TauCeti.RepresentationTheory.Homological.ContCohomology.TrivialF2.Character`.
+* {forward}`TauCeti.ContCohomology.evensGraphCocycle`: the lifted continuous graph $`2`-cocycle.
+* {forward}`TauCeti.ContCohomology.explicitGraphClass`: the choice-free class of the graph cocycle
+  in the explicit inhomogeneous model $`H^2`, which carries the explicit restriction, corestriction,
+  cup and inflation operations.
+* {forward}`TauCeti.ContCohomology.evensGraphCochainClass`: its canonical continuous-cohomology
+  class for a specified $`s \notin U`.
+* {forward}`TauCeti.ContCohomology.graphClass`: the choice-free graph class.
 
 ## Main results
 
-* `TauCeti.ContCohomology.evensGraphCocycle_class_eq`: in explicit `H²`, the graph cocycles
-  attached to two elements outside `U` have the same class. This is the choice-independence
-  fact behind both `graphClass` and `explicitGraphClass`.
-* `TauCeti.ContCohomology.graphClass_eq_evensGraphCochainClass`: `graphClass` is the class of the
-  graph cochain, through the explicit comparison, for every element outside `U`.
-* `TauCeti.ContCohomology.graphClass_eq_cochainClass`: the same class read on Mathlib's
-  homogeneous complex, as the `TopRep.cochainClass` of the graph cochain placed there by
-  `inhomogeneousCochain2`.
-* `TauCeti.ContCohomology.graphClass_eq_explicitGraphClass`: the canonical class is the image of
-  the explicit one under the degree-two comparison.
-* `TauCeti.ContCohomology.evensGraphCocycle_class_eq_graphClass`: the degree-two comparison for
-  the discrete coefficient object `trivialF2 G` sends every graph cocycle to `graphClass`.
+* {forward}`TauCeti.ContCohomology.evensGraphCocycle_class_eq`: in explicit $`H^2`, the graph
+  cocycles attached to two elements outside $`U` have the same class. This is the
+  choice-independence fact behind both
+  {forward (full := TauCeti.ContCohomology.graphClass)}`graphClass` and
+  {forward (full := TauCeti.ContCohomology.explicitGraphClass)}`explicitGraphClass`.
+* {forward}`TauCeti.ContCohomology.graphClass_eq_evensGraphCochainClass`:
+  {forward (full := TauCeti.ContCohomology.graphClass)}`graphClass` is the class of the graph
+  cochain, through the explicit comparison, for every element outside $`U`.
+* {forward}`TauCeti.ContCohomology.graphClass_eq_cochainClass`: the same class read on Mathlib's
+  homogeneous complex, as the {name}`TopRep.cochainClass` of the graph cochain placed there by
+  {name (full := TauCeti.ContCohomology.inhomogeneousCochain2)}`inhomogeneousCochain2`.
+* {forward}`TauCeti.ContCohomology.graphClass_eq_explicitGraphClass`: the canonical class is the
+  image of the explicit one under the degree-two comparison.
+* {forward}`TauCeti.ContCohomology.evensGraphCocycle_class_eq_graphClass`: the degree-two comparison
+  for the discrete coefficient object $`\operatorname{trivialF2}(G)` sends every graph cocycle to
+  {forward (full := TauCeti.ContCohomology.graphClass)}`graphClass`.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*, Trans. Amer.
-  Math. Soc. **108** (1963), 54–65.
-* A. Kozlowski, *The Evens–Kahn formula for the total Stiefel–Whitney class*, Proc. Amer. Math.
-  Soc. **91** (1984), 309–313.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_, Trans. Amer.
+  Math. Soc. *108* (1963), 54–65.
+* A. Kozlowski, _The Evens–Kahn formula for the total Stiefel–Whitney class_, Proc. Amer. Math.
+  Soc. *91* (1984), 309–313.
 -/
 
 public section
@@ -77,7 +88,7 @@ section Choice
 
 variable {G : Type u} [Group G] [TopologicalSpace G]
 
-/-- An element outside an index-two open subgroup, used only to define `graphClass`. -/
+/-- An element outside an index-two open subgroup, used only to define {forward}`graphClass`. -/
 private noncomputable def graphElement (U : OpenSubgroup G)
     (hU : U.toSubgroup.index = 2) : G :=
   Classical.choose (Subgroup.index_eq_two_iff_exists_notMem_and.mp hU)
@@ -106,16 +117,16 @@ private theorem evensHomCochainAmbient_mem_Z1 (U : Subgroup G)
       AddEquiv.apply_symm_apply, map_mul, toAdd_mul]
     exact add_comm _ _
 
-/-- A continuous homomorphism `α : U → Multiplicative (ZMod 2)` on a subgroup `U`, as a continuous
-`1`-cocycle of `U` with coefficients in the lifted trivial `𝔽₂` object of the ambient group `G`.
-This is the representative of the class of `α` to which restriction, corestriction and the cup
-products of the ambient group apply. -/
+/-- A continuous homomorphism {lean}`α : U → Multiplicative (ZMod 2)` on a subgroup {lean}`U`, as a
+continuous $`1`-cocycle of {lean}`U` with coefficients in the lifted trivial $`\mathbb{F}_2` object
+of the ambient group {lean}`G`. This is the representative of the class of {lean}`α` to which
+restriction, corestriction and the cup products of the ambient group apply. -/
 noncomputable def evensHomCocycleAmbient (U : Subgroup G)
     (α : U →* Multiplicative (ZMod 2)) (hα : Continuous α) : Z1 U (trivialF2 G).V :=
   ⟨fun h => (trivialF2Equiv G).symm (Multiplicative.toAdd (α h)),
     evensHomCochainAmbient_mem_Z1 U α hα⟩
 
-/-- The underlying cochain of `evensHomCocycleAmbient`. -/
+/-- The underlying cochain of {name}`evensHomCocycleAmbient`. -/
 @[simp]
 theorem coe_evensHomCocycleAmbient (U : Subgroup G)
     (α : U →* Multiplicative (ZMod 2)) (hα : Continuous α) :
@@ -145,18 +156,20 @@ private theorem evensGraphCochain_mem_Z2 (U : OpenSubgroup G) (s : G)
       trivialF2_ρ_apply_apply]
     exact evensGraphCochain_cocycle_identity hU hs g h j
 
-/-- The two-point graph cochain as a continuous `2`-cocycle with coefficients in `trivialF2 G`.
+/-- The two-point graph cochain as a continuous $`2`-cocycle with coefficients in
+{lean}`trivialF2 G`.
 
-The inverse of `trivialF2Equiv` is applied pointwise because the canonical coefficient object has
-carrier `ULift (ZMod 2)`, while the explicit formula naturally takes values in `ZMod 2`. -/
+The inverse of {name}`trivialF2Equiv` is applied pointwise because the canonical coefficient object
+has carrier {lean}`ULift (ZMod 2)`, while the explicit formula naturally takes values in
+{lean}`ZMod 2`. -/
 noncomputable def evensGraphCocycle (U : OpenSubgroup G) (s : G)
     (α : U.toSubgroup →* Multiplicative (ZMod 2)) (hU : U.toSubgroup.index = 2)
     (hs : s ∉ U) (hα : Continuous α) : Z2 G (trivialF2 G).V :=
   ⟨fun p => (trivialF2Equiv G).symm (evensGraphCochain U.toSubgroup s α p),
     evensGraphCochain_mem_Z2 U s α hU hs hα⟩
 
-/-- The underlying function of `evensGraphCocycle` is the graph cochain, transported across the
-universe lift in `trivialF2`. -/
+/-- The underlying function of {name}`evensGraphCocycle` is the graph cochain, transported across
+the universe lift in {name}`trivialF2`. -/
 @[simp]
 theorem coe_evensGraphCocycle (U : OpenSubgroup G) (s : G)
     (α : U.toSubgroup →* Multiplicative (ZMod 2)) (hU : U.toSubgroup.index = 2)
@@ -165,9 +178,9 @@ theorem coe_evensGraphCocycle (U : OpenSubgroup G) (s : G)
       fun p => (trivialF2Equiv G).symm (evensGraphCochain U.toSubgroup s α p) :=
   (rfl)
 
-/-- **The class of the graph cocycle does not depend on the element chosen outside `U`.** The two
-cochain formulas differ by the explicit continuous coboundary computed in
-`TauCeti.ContCohomology.evensGraphCochain_sub_evensGraphCochain`. -/
+/-- *The class of the graph cocycle does not depend on the element chosen outside {lean}`U`.* The
+two cochain formulas differ by the explicit continuous coboundary computed in
+{name}`TauCeti.ContCohomology.evensGraphCochain_sub_evensGraphCochain`. -/
 theorem evensGraphCocycle_class_eq (U : OpenSubgroup G) (s s' : G)
     (α : U.toSubgroup →* Multiplicative (ZMod 2)) (hU : U.toSubgroup.index = 2)
     (hs : s ∉ U) (hs' : s' ∉ U) (hα : Continuous α) :
@@ -187,13 +200,14 @@ theorem evensGraphCocycle_class_eq (U : OpenSubgroup G) (s s' : G)
     exact (evensGraphCochain_sub_evensGraphCochain hU hs hs' g h).symm
 
 /-- The choice-free class of the two-point graph cocycle in the explicit inhomogeneous model
-`H²(G, 𝔽₂)`.
+$`H^2(G, \mathbb{F}_2)`.
 
-An element outside `U` is chosen only in the body. The theorem
-`explicitGraphClass_eq_evensGraphCocycle` identifies the result with the graph cocycle formed from
-every possible such element, so no choice occurs in the public interface. Unlike `graphClass`,
-this class lives in the model that carries the explicit low-degree restriction, corestriction, cup
-and inflation operations; `graphClass_eq_explicitGraphClass` compares the two. -/
+An element outside {lean}`U` is chosen only in the body. The theorem
+{forward}`explicitGraphClass_eq_evensGraphCocycle` identifies the result with the graph cocycle
+formed from every possible such element, so no choice occurs in the public interface. Unlike
+{forward}`graphClass`, this class lives in the model that carries the explicit low-degree
+restriction, corestriction, cup and inflation operations;
+{forward}`graphClass_eq_explicitGraphClass` compares the two. -/
 noncomputable def explicitGraphClass (U : OpenSubgroup G) (hU : U.toSubgroup.index = 2)
     (α : U.toSubgroup →* Multiplicative (ZMod 2)) (hα : Continuous α) :
     H2 G (trivialF2 G).V :=
@@ -201,7 +215,7 @@ noncomputable def explicitGraphClass (U : OpenSubgroup G) (hU : U.toSubgroup.ind
     H2 G (trivialF2 G).V)
 
 /-- The choice-free explicit graph class is represented by the graph cocycle formed using every
-element outside `U`. -/
+element outside {lean}`U`. -/
 theorem explicitGraphClass_eq_evensGraphCocycle (U : OpenSubgroup G)
     (hU : U.toSubgroup.index = 2) (s : G) (hs : s ∉ U)
     (α : U.toSubgroup →* Multiplicative (ZMod 2)) (hα : Continuous α) :
@@ -210,10 +224,10 @@ theorem explicitGraphClass_eq_evensGraphCocycle (U : OpenSubgroup G)
   evensGraphCocycle_class_eq U s (graphElement U hU) α hU hs (graphElement_not_mem U hU) hα
 
 /-- The canonical continuous-cohomology class of the graph cochain attached to a specified
-element `s ∉ U`.
+element $`s \notin U`.
 
-This named intermediate is the right-hand side of `graphClass_eq_evensGraphCochainClass`; unlike
-`graphClass`, it records the cochain representative used to present the class. -/
+This named intermediate is the right-hand side of {forward}`graphClass_eq_evensGraphCochainClass`;
+unlike {forward}`graphClass`, it records the cochain representative used to present the class. -/
 noncomputable def evensGraphCochainClass [LocallyCompactSpace G] (U : OpenSubgroup G) (s : G)
     (α : U.toSubgroup →* Multiplicative (ZMod 2)) (hU : U.toSubgroup.index = 2)
     (hs : s ∉ U) (hα : Continuous α) : continuousCohomology 2 (trivialF2 G) :=
@@ -223,7 +237,7 @@ noncomputable def evensGraphCochainClass [LocallyCompactSpace G] (U : OpenSubgro
       (evensGraphCocycle U s α hU hs hα))
 
 /-- The class of the graph cochain is obtained by applying the explicit degree-two comparison,
-then identifying its discrete coefficient object with `trivialF2 G`. -/
+then identifying its discrete coefficient object with {lean}`trivialF2 G`. -/
 theorem evensGraphCochainClass_def [LocallyCompactSpace G] (U : OpenSubgroup G) (s : G)
     (α : U.toSubgroup →* Multiplicative (ZMod 2)) (hU : U.toSubgroup.index = 2)
     (hs : s ∉ U) (hα : Continuous α) :
@@ -250,16 +264,17 @@ private theorem evensGraphCochainClass_eq [LocallyCompactSpace G] (U : OpenSubgr
 
 /-- The choice-free class of the two-point graph cocycle at an index-two open subgroup.
 
-An element outside `U` is chosen internally. The theorems `graphClass_eq_evensGraphCochainClass`
-and `graphClass_eq_cochainClass` prove that the result is the class of the graph cochain for every
-such element, so no choice occurs in the public signature. -/
+An element outside {lean}`U` is chosen internally. The theorems
+{forward}`graphClass_eq_evensGraphCochainClass` and {forward}`graphClass_eq_cochainClass` prove that
+the result is the class of the graph cochain for every such element, so no choice occurs in the
+public signature. -/
 noncomputable def graphClass [LocallyCompactSpace G] (U : OpenSubgroup G)
     (hU : U.toSubgroup.index = 2) (α : U.toSubgroup →* Multiplicative (ZMod 2))
     (hα : Continuous α) : continuousCohomology 2 (trivialF2 G) :=
   evensGraphCochainClass U (graphElement U hU) α hU (graphElement_not_mem U hU) hα
 
 /-- The choice-free graph class is the class of the graph cochain formed using every element
-outside `U`, through the explicit degree-two comparison. -/
+outside {lean}`U`, through the explicit degree-two comparison. -/
 theorem graphClass_eq_evensGraphCochainClass [LocallyCompactSpace G] (U : OpenSubgroup G)
     (hU : U.toSubgroup.index = 2) (s : G) (hs : s ∉ U)
     (α : U.toSubgroup →* Multiplicative (ZMod 2)) (hα : Continuous α) :
@@ -283,9 +298,9 @@ theorem graphClass_eq_explicitGraphClass [LocallyCompactSpace G] (U : OpenSubgro
     evensGraphCochainClass_def, explicitGraphClass_eq_evensGraphCocycle U hU (graphElement U hU)
       (graphElement_not_mem U hU) α hα]
 
-/-- **The graph class is the class of the graph cochain,** at every element `s ∉ U`, read on
-Mathlib's homogeneous complex: the graph cochain enters it through `inhomogeneousCochain2`, and
-`TopRep.cochainClass` takes its class. -/
+/-- *The graph class is the class of the graph cochain,* at every element $`s \notin U`, read on
+Mathlib's homogeneous complex: the graph cochain enters it through {name}`inhomogeneousCochain2`,
+and {name}`TopRep.cochainClass` takes its class. -/
 theorem graphClass_eq_cochainClass [LocallyCompactSpace G] (U : OpenSubgroup G)
     (hU : U.toSubgroup.index = 2) (s : G) (hs : s ∉ U)
     (α : U.toSubgroup →* Multiplicative (ZMod 2)) (hα : Continuous α) :
@@ -298,8 +313,9 @@ theorem graphClass_eq_cochainClass [LocallyCompactSpace G] (U : OpenSubgroup G)
   exact eqToHom_explicitH2AddEquivContinuousCohomology_eq_cochainClass _ _ _
     (fun p => by rw [coe_evensGraphCocycle]) _
 
-/-- The degree-two comparison for the discrete representation `trivialF2 G` sends the explicit
-graph cocycle formed using any element outside `U` to the choice-free canonical graph class. -/
+/-- The degree-two comparison for the discrete representation {lean}`trivialF2 G` sends the explicit
+graph cocycle formed using any element outside {lean}`U` to the choice-free canonical graph class.
+-/
 theorem evensGraphCocycle_class_eq_graphClass [LocallyCompactSpace G] (U : OpenSubgroup G)
     (hU : U.toSubgroup.index = 2) (s : G) (hs : s ∉ U)
     (α : U.toSubgroup →* Multiplicative (ZMod 2)) (hα : Continuous α) :

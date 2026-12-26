@@ -10,31 +10,34 @@ public import TauCeti.RepresentationTheory.Tensor.Induction.TrivialF2.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.Cochain
 import TauCeti.RepresentationTheory.Tensor.Induction.ChangeTransversal.Resolution
 import TauCeti.RepresentationTheory.Tensor.Induction.Cochain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor norm on canonical homogeneous cocycles
 
-A homogeneous cocycle for a compact open subgroup, with trivial mod-two coefficients, gives
-an ambient cohomology class by taking its diagonal tensor in the tensor-induced resolution.
-This file supplies that construction directly on Mathlib's homogeneous cochains. Its value
-depends only on the input cohomology class, including when that class is zero, and not on the
-transversal used to tensor-induce. Multiplication identifies the tensor-induced coefficients with
-the ambient trivial coefficients. In degree zero the norm is the identity of `𝔽₂ = H⁰`: a cocycle
-with value `a` has norm the degree-zero class of `a ^ |G ⧸ U| = a`
-(`OpenSubgroup.tensorNormCocycleClass_eq_degreeZeroClass`).
+A homogeneous cocycle for a compact open subgroup, with trivial mod-two coefficients, gives an
+ambient cohomology class by taking its diagonal tensor in the tensor-induced resolution. This file
+supplies that construction directly on Mathlib's homogeneous cochains. Its value depends only on the
+input cohomology class, including when that class is zero, and not on the transversal used to
+tensor-induce. Multiplication identifies the tensor-induced coefficients with the ambient trivial
+coefficients. In degree zero the norm is the identity of $`\mathbb{F}_2 = H^0`: a cocycle with value
+$`a` has norm the degree-zero class of $`a^{|G / U|} = a`
+({forward}`OpenSubgroup.tensorNormCocycleClass_eq_degreeZeroClass`).
 
-The construction uses `TauCeti.smoothTensorInducedDiagonalClass` and its change-of-coboundary
-theorem. These operate on the total graded resolution; `TopRep.cochainToGradedResolution`
-transfers the canonical differential and invariance to that presentation. In degree zero there
-are no coboundaries, so cocycles with equal classes are equal; independence of the representative
-is `TauCeti.smoothTensorInducedDiagonalClass_eq_of_cochainClass_eq`. Transversal independence is
-`TauCeti.smoothTensorInducedDiagonalClass_trivialF2_changeTransversal`. No choice of a
+The construction uses {name}`TauCeti.smoothTensorInducedDiagonalClass` and its change-of-coboundary
+theorem. These operate on the total graded resolution; {name}`TopRep.cochainToGradedResolution`
+transfers the canonical differential and invariance to that presentation. In degree zero there are
+no coboundaries, so cocycles with equal classes are equal; independence of the representative is
+{name}`TauCeti.smoothTensorInducedDiagonalClass_eq_of_cochainClass_eq`. Transversal independence is
+{name}`TauCeti.smoothTensorInducedDiagonalClass_trivialF2_changeTransversal`. No choice of a
 representative of a cohomology class is made here.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
-  Trans. Amer. Math. Soc. **108** (1963), Sections 2–5.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
+  Trans. Amer. Math. Soc. *108* (1963), Sections 2–5.
 -/
 
 public section
@@ -51,7 +54,7 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 open scoped TopRep.GradedResolution
 
-/-- The class of the diagonal tensor of a canonical homogeneous cocycle with trivial `𝔽₂`
+/-- The class of the diagonal tensor of a canonical homogeneous cocycle with trivial $`\mathbb{F}_2`
 coefficients. Its degree is the index times the input degree, and tensor-induced coefficients
 are identified with trivial coefficients by multiplication. This is a function on cocycles. -/
 noncomputable def tensorNormCocycleClass {n : ℕ}
@@ -129,10 +132,10 @@ theorem tensorNormCocycleClass_eq_zero_of_cochainClass_eq_zero {n : ℕ}
   apply tensorNormCocycleClass_eq_of_cochainClass_eq U t z 0 hz (map_zero _)
   simpa only [TopRep.cochainClass_zero] using h
 
-/-- **The tensor norm in degree zero is the identity of `𝔽₂`**: a degree-zero cocycle, the
-constant function with value `a ∈ 𝔽₂`, has tensor norm the degree-zero class of `a` in
-`H⁰(G, 𝔽₂) = 𝔽₂`. The diagonal tensor `a ⊗ ⋯ ⊗ a` has one factor for each coset in `G ⧸ U`, so
-it multiplies out to `a ^ |G ⧸ U| = a` in `𝔽₂`. -/
+/-- *The tensor norm in degree zero is the identity of $`\mathbb{F}_2`*: a degree-zero cocycle, the
+constant function with value $`a \in \mathbb{F}_2`, has tensor norm the degree-zero class of $`a` in
+$`H^0(G, \mathbb{F}_2) = \mathbb{F}_2`. The diagonal tensor $`a \otimes \cdots \otimes a` has one
+factor for each coset in $`G / U`, so it multiplies out to $`a^{|G / U|} = a` in $`\mathbb{F}_2`. -/
 theorem tensorNormCocycleClass_eq_degreeZeroClass
     (z : (TopRep.homogeneousCochains (trivialF2 U.toSubgroup)).X 0)
     (hz : ((TopRep.homogeneousCochains (trivialF2 U.toSubgroup)).d 0 (0 + 1)).hom z = 0) :

@@ -7,41 +7,48 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Map.DegreeOne
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.TrivialF2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# First cohomology with trivial `𝔽₂` coefficients in independent universes
+# First cohomology with trivial $`\mathbb{F}_2` coefficients in independent universes
 
-The trivial `𝔽₂` coefficient object `TauCeti.trivialF2 G` has as carrier the lift of `ZMod 2` to
-the universe of `G`, and `TauCeti.trivialF2Map` pulls its cohomology back along continuous
-homomorphisms of groups in one universe. This file transports `H¹(-, 𝔽₂)` along an isomorphism
-`φ : H ≃ₜ* G` of topological groups in independent universes, such as the absolute Galois groups
-of a field `K` and of its universe lift `ULift K`:
+The trivial $`\mathbb{F}_2` coefficient object {name}`TauCeti.trivialF2` of $`G` has as carrier the
+lift of {lean}`ZMod 2` to the universe of $`G`, and {name}`TauCeti.trivialF2Map` pulls its
+cohomology back along continuous homomorphisms of groups in one universe. This file transports
+$`H^1(-, \mathbb{F}_2)` along an isomorphism
+{forward_lean (ns := TauCeti)}`fun {G H : Type} [Group G] [TopologicalSpace G] [Group H] [TopologicalSpace H] (φ : H ≃ₜ* G) => φ`
+of topological groups in independent universes, such as the absolute Galois groups of a field $`K`
+and of its universe lift {forward_lean}`ULift K`:
 
-```text
+```
 trivialF2Map1Equiv φ : H¹(G, 𝔽₂) ≃+ H¹(H, 𝔽₂).
 ```
 
-It is the canonical degree-one pullback `TauCeti.ContCohomology.continuousCohomologyMap1Equiv`
-along `φ` and the identity of `𝔽₂`, read through the identification
-`TauCeti.ofDiscreteModule_trivialF2` of the discrete model of the coefficients with
-`TauCeti.trivialF2` itself. When the two groups share a universe it is the pullback
-`TauCeti.trivialF2Map` along `φ`.
+It is the canonical degree-one pullback {name}`TauCeti.ContCohomology.continuousCohomologyMap1Equiv`
+along $`\varphi` and the identity of $`\mathbb{F}_2`, read through the identification
+{name}`TauCeti.ofDiscreteModule_trivialF2` of the discrete model of the coefficients with
+{name}`TauCeti.trivialF2` itself. When the two groups share a universe it is the pullback
+{name}`TauCeti.trivialF2Map` along $`\varphi`.
 
 ## Main definitions
 
-* `TauCeti.trivialF2Map1Equiv`: transport of `H¹(-, 𝔽₂)` along a topological group isomorphism,
-  with the two groups in independent universes.
+* {forward}`TauCeti.trivialF2Map1Equiv`: transport of $`H^1(-, \mathbb{F}_2)` along a topological
+  group isomorphism, with the two groups in independent universes.
 
 ## Main results
 
-* `TauCeti.trivialF2Map1Equiv_eqToHom`: on the discrete model it is
-  `TauCeti.ContCohomology.continuousCohomologyMap1` along `φ` and the identity of `𝔽₂`.
-* `TauCeti.trivialF2Map1Equiv_symm`: its inverse is the transport along `φ.symm`.
-* `TauCeti.trivialF2Map1Equiv_apply`: in a single universe it is `TauCeti.trivialF2Map`.
+* {forward}`TauCeti.trivialF2Map1Equiv_eqToHom`: on the discrete model it is
+  {name}`TauCeti.ContCohomology.continuousCohomologyMap1` along $`\varphi` and the identity of
+  $`\mathbb{F}_2`.
+* {forward}`TauCeti.trivialF2Map1Equiv_symm`: its inverse is the transport along $`\varphi^{-1}`.
+* {forward}`TauCeti.trivialF2Map1Equiv_apply`: in a single universe it is
+  {name}`TauCeti.trivialF2Map`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Ch. I, §5:
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Ch. I, §5:
   compatible pairs and the induced maps on cohomology.
 -/
 
@@ -55,8 +62,8 @@ universe u v
 
 attribute [local instance] TopRep.distribMulAction
 
-/-- The identification of the discrete model of the trivial `𝔽₂` coefficients with
-`TauCeti.trivialF2 G`, read on first continuous cohomology. -/
+/-- The identification of the discrete model of the trivial $`\mathbb{F}_2` coefficients with
+{lean}`TauCeti.trivialF2 G`, read on first continuous cohomology. -/
 private def modelEquiv (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] :
     continuousCohomology 1 (ofDiscreteModule ℤ G (trivialF2 G).V) ≃+
       continuousCohomology 1 (trivialF2 G) :=
@@ -72,10 +79,11 @@ private theorem modelEquiv_apply {G : Type u} [Group G] [TopologicalSpace G]
 variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   {H : Type v} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
 
-/-- **Transport of `H¹(-, 𝔽₂)` along a topological group isomorphism `φ : H ≃ₜ* G`**, with the
-universes of `G` and `H` independent. It is the canonical degree-one pullback along `φ` and the
-identity of `𝔽₂` (`TauCeti.trivialF2Map1Equiv_eqToHom`), and in a single universe it is
-`TauCeti.trivialF2Map` along `φ` (`TauCeti.trivialF2Map1Equiv_apply`). -/
+/-- *Transport of $`H^1(-, \mathbb{F}_2)` along a topological group isomorphism
+{lean}`φ : H ≃ₜ* G`*, with the universes of {lean}`G` and {lean}`H` independent. It is the canonical
+degree-one pullback along {lean}`φ` and the identity of $`\mathbb{F}_2`
+({forward}`TauCeti.trivialF2Map1Equiv_eqToHom`), and in a single universe it is
+{name}`TauCeti.trivialF2Map` along {lean}`φ` ({forward}`TauCeti.trivialF2Map1Equiv_apply`). -/
 def trivialF2Map1Equiv (φ : H ≃ₜ* G) :
     continuousCohomology 1 (trivialF2 G) ≃+ continuousCohomology 1 (trivialF2 H) :=
   (modelEquiv G).symm.trans ((continuousCohomologyMap1Equiv G (trivialF2 G).V H (trivialF2 H).V φ
@@ -83,9 +91,9 @@ def trivialF2Map1Equiv (φ : H ≃ₜ* G) :
     (fun _ _ ↦ by simp only [TopRep.distribMulAction_smul, trivialF2_ρ_apply_apply])).trans
     (modelEquiv H))
 
-/-- **The transport on the discrete model of the coefficients**: read on a class of the discrete
-model `ofDiscreteModule ℤ G 𝔽₂`, `trivialF2Map1Equiv φ` is the canonical degree-one pullback along
-`φ` and the identity of `𝔽₂`. -/
+/-- *The transport on the discrete model of the coefficients*: read on a class of the discrete model
+$`\operatorname{ofDiscreteModule}(\mathbb{Z}, G, \mathbb{F}_2)`, {lean}`trivialF2Map1Equiv φ` is the
+canonical degree-one pullback along {lean}`φ` and the identity of $`\mathbb{F}_2`. -/
 theorem trivialF2Map1Equiv_eqToHom (φ : H ≃ₜ* G)
     (y : continuousCohomology 1 (ofDiscreteModule ℤ G (trivialF2 G).V)) :
     trivialF2Map1Equiv φ
@@ -98,7 +106,7 @@ theorem trivialF2Map1Equiv_eqToHom (φ : H ≃ₜ* G)
     AddEquiv.trans_apply, continuousCohomologyMap1Equiv_apply, modelEquiv_apply]
   simp only [trivialF2CoeffHom_def]
 
-/-- **The inverse transport is the transport along the inverse isomorphism.** -/
+/-- *The inverse transport is the transport along the inverse isomorphism.* -/
 @[simp]
 theorem trivialF2Map1Equiv_symm (φ : H ≃ₜ* G) :
     (trivialF2Map1Equiv φ).symm = trivialF2Map1Equiv φ.symm := by
@@ -116,8 +124,8 @@ section SameUniverse
 variable {G H : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
 
-/-- **In a single universe the transport is pullback**: for groups in one universe,
-`trivialF2Map1Equiv φ` is `TauCeti.trivialF2Map` along `φ`. -/
+/-- *In a single universe the transport is pullback*: for groups in one universe,
+{lean}`trivialF2Map1Equiv φ` is {name}`TauCeti.trivialF2Map` along {lean}`φ`. -/
 theorem trivialF2Map1Equiv_apply (φ : H ≃ₜ* G) (x : continuousCohomology 1 (trivialF2 G)) :
     trivialF2Map1Equiv φ x = (trivialF2Map φ.toContinuousMonoidHom 1).hom x := by
   obtain ⟨y, rfl⟩ := (modelEquiv G).surjective x

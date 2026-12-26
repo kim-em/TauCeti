@@ -6,42 +6,56 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Product.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the explicit low-degree cup products in compatible pairs
 
-A compatible pair `(φ : H →ₜ* G, f : M →+ M')` in the sense of
-`TauCeti/RepresentationTheory/Homological/ContCohomology/ExplicitFunctoriality.lean` pulls a cup
+A compatible pair $`(\varphi, f)`, with $`\varphi` a continuous group homomorphism from $`H` to $`G`
+and $`f` an additive group homomorphism from $`M` to $`M'`, in the sense of
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality` pulls a cup
 product back to a cup product as soon as the two pairings are intertwined by the three coefficient
-maps, `f_P (μ m x) = μ' (f_M m) (f_N x)`:
+maps, $`f_P(\mu(m, x)) = \mu'(f_M(m), f_N(x))`:
 
-```text
+```
 (φ, f_P)^* (x ⌣_μ y) = (φ, f_M)^* x ⌣_{μ'} (φ, f_N)^* y.
 ```
 
-Each of the six shapes `(p, q)` with `p + q ≤ 2` gets one such theorem.
+Each of the six shapes $`(p, q)` with $`p + q \le 2` gets one such theorem.
 
 ## Main statements
 
-* `TauCeti.ContCohomology.explicitMap0_explicitCup00`, `explicitMap1_explicitCup01`,
-  `explicitMap1_explicitCup10`, `explicitMap2_explicitCup02`, `explicitMap2_explicitCup20` and
-  `explicitMap2_explicitCup11`: **naturality in compatible pairs**, one theorem per shape.
-* `TauCeti.ContCohomology.explicitCoeff0_explicitCup00`, `explicitCoeff1_explicitCup01`,
-  `explicitCoeff1_explicitCup10`, `explicitCoeff2_explicitCup02`, `explicitCoeff2_explicitCup20`
-  and `explicitCoeff2_explicitCup11`: **naturality in the pairing**, the instance at the pair
-  `(id, f)`, deduced from the general theorems through
-  `TauCeti.ContCohomology.explicitCoeff1_eq_explicitMap1` and its siblings.
+* {forward}`TauCeti.ContCohomology.explicitMap0_explicitCup00`,
+  {forward (full := TauCeti.ContCohomology.explicitMap1_explicitCup01)}`explicitMap1_explicitCup01`,
+  {forward (full := TauCeti.ContCohomology.explicitMap1_explicitCup10)}`explicitMap1_explicitCup10`,
+  {forward (full := TauCeti.ContCohomology.explicitMap2_explicitCup02)}`explicitMap2_explicitCup02`,
+  {forward (full := TauCeti.ContCohomology.explicitMap2_explicitCup20)}`explicitMap2_explicitCup20`
+  and
+  {forward (full := TauCeti.ContCohomology.explicitMap2_explicitCup11)}`explicitMap2_explicitCup11`:
+  *naturality in compatible pairs*, one theorem per shape.
+* {forward}`TauCeti.ContCohomology.explicitCoeff0_explicitCup00`,
+  {forward (full := TauCeti.ContCohomology.explicitCoeff1_explicitCup01)}`explicitCoeff1_explicitCup01`,
+  {forward (full := TauCeti.ContCohomology.explicitCoeff1_explicitCup10)}`explicitCoeff1_explicitCup10`,
+  {forward (full := TauCeti.ContCohomology.explicitCoeff2_explicitCup02)}`explicitCoeff2_explicitCup02`,
+  {forward (full := TauCeti.ContCohomology.explicitCoeff2_explicitCup20)}`explicitCoeff2_explicitCup20`
+  and
+  {forward (full := TauCeti.ContCohomology.explicitCoeff2_explicitCup11)}`explicitCoeff2_explicitCup11`:
+  *naturality in the pairing*, the instance at the pair $`(\operatorname{id}, f)`, deduced from the
+  general theorems through {name}`TauCeti.ContCohomology.explicitCoeff1_eq_explicitMap1` and its
+  siblings.
 
 ## Implementation notes
 
-The other named instance, the pair `(S ↪ G, id)`, is compatibility with restriction; it is
-deduced from these theorems in
-`TauCeti/RepresentationTheory/Homological/ContCohomology/Cup/Restriction.lean`, where the
-statements are `simp` lemmas.
+The other named instance, the pair $`(S \hookrightarrow G, id)`, is compatibility with restriction;
+it is deduced from these theorems in
+{module -checked}`TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Restriction`, where
+the statements are {tactic}`simp` lemmas.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.4.2): naturality
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.4.2): naturality
   of the cup product in the coefficients.
 -/
 
@@ -72,8 +86,8 @@ variable (G : Type uG) [Group G]
   (hpair : ∀ (m : M) (x : N), fP (μ m x) = μ' (fM m) (fN x))
 
 include hpair in
-/-- **Naturality of the `(0,0)` cup product in compatible pairs.** In degree zero the cup product
-*is* the pairing, so the statement is the intertwining hypothesis read on invariant elements. -/
+/-- *Naturality of the $`(0,0)` cup product in compatible pairs.* In degree zero the cup product
+_is_ the pairing, so the statement is the intertwining hypothesis read on invariant elements. -/
 theorem explicitMap0_explicitCup00 (m : H0 G M) (x : H0 G N) :
     explicitMap0 G P φ fP hfP (explicitCup00 G M N P μ hequiv m x) =
       explicitCup00 H M' N' P' μ' hequiv'
@@ -108,7 +122,7 @@ variable (G : Type uG) [Group G] [TopologicalSpace G]
   (hpair : ∀ (m : M) (x : N), fP (μ m x) = μ' (fM m) (fN x))
 
 include hpair in
-/-- **Naturality of the `(0,1)` cup product in compatible pairs.** -/
+/-- *Naturality of the $`(0,1)` cup product in compatible pairs.* -/
 theorem explicitMap1_explicitCup01 (m : H0 G M) (b : H1 G N) :
     explicitMap1 G P H P' φ fP hcP hfP (explicitCup01 G M N P μ hμ hequiv m b) =
       explicitCup01 H M' N' P' μ' hμ' hequiv'
@@ -153,7 +167,7 @@ variable (G : Type uG) [Group G] [TopologicalSpace G]
   (hpair : ∀ (m : M) (x : N), fP (μ m x) = μ' (fM m) (fN x))
 
 include hpair in
-/-- **Naturality of the `(1,0)` cup product in compatible pairs.** -/
+/-- *Naturality of the $`(1,0)` cup product in compatible pairs.* -/
 theorem explicitMap1_explicitCup10 (a : H1 G M) (n : H0 G N) :
     explicitMap1 G P H P' φ fP hcP hfP (explicitCup10 G M N P μ hμ hequiv a n) =
       explicitCup10 H M' N' P' μ' hμ' hequiv'
@@ -197,7 +211,7 @@ variable (G : Type uG) [Group G] [TopologicalSpace G] [ContinuousMul G]
   (hpair : ∀ (m : M) (x : N), fP (μ m x) = μ' (fM m) (fN x))
 
 include hpair in
-/-- **Naturality of the `(0,2)` cup product in compatible pairs.** -/
+/-- *Naturality of the $`(0,2)` cup product in compatible pairs.* -/
 theorem explicitMap2_explicitCup02 (m : H0 G M) (b : H2 G N) :
     explicitMap2 G P H P' φ fP hcP hfP (explicitCup02 G M N P μ hμ hequiv m b) =
       explicitCup02 H M' N' P' μ' hμ' hequiv'
@@ -244,7 +258,7 @@ variable (G : Type uG) [Group G] [TopologicalSpace G] [ContinuousMul G]
   (hpair : ∀ (m : M) (x : N), fP (μ m x) = μ' (fM m) (fN x))
 
 include hpair in
-/-- **Naturality of the `(2,0)` cup product in compatible pairs.** -/
+/-- *Naturality of the $`(2,0)` cup product in compatible pairs.* -/
 theorem explicitMap2_explicitCup20 (a : H2 G M) (n : H0 G N) :
     explicitMap2 G P H P' φ fP hcP hfP (explicitCup20 G M N P μ hμ hequiv a n) =
       explicitCup20 H M' N' P' μ' hμ' hequiv'
@@ -297,7 +311,7 @@ variable (G : Type uG) [Group G] [TopologicalSpace G] [ContinuousMul G]
 include hpair in
 omit [ContinuousMul G] [ContinuousMul H] [ContinuousSMul G M] [ContinuousSMul G P]
   [ContinuousSMul H M'] [ContinuousSMul H P'] in
-/-- Pullback of the explicit `(1,1)` cup cocycle is the cup cocycle of the pulled-back
+/-- Pullback of the explicit $`(1,1)` cup cocycle is the cup cocycle of the pulled-back
 one-cocycles, for compatible pairs intertwining the coefficient pairings. -/
 theorem cocyclesMap2_cup11 (a : Z1 G M) (b : Z1 G N) :
     cocyclesMap2 G P H P' φ fP hcP hfP
@@ -314,7 +328,7 @@ theorem cocyclesMap2_cup11 (a : Z1 G M) (b : Z1 G N) :
   simp [coe_cocyclesMap1, coe_cocyclesMap2, hpair, hfN]
 
 include hpair in
-/-- **Naturality of the `(1,1)` cup product in compatible pairs.** This is the only shape in
+/-- *Naturality of the $`(1,1)` cup product in compatible pairs.* This is the only shape in
 which neither factor is invariant, so the cup is not a coefficient map. -/
 theorem explicitMap2_explicitCup11 (a : H1 G M) (b : H1 G N) :
     explicitMap2 G P H P' φ fP hcP hfP (explicitCup11 G M N P μ hμ hequiv a b) =
@@ -335,8 +349,8 @@ end NaturalityOneOne
 section NaturalityCoefficients
 
 /-! The coefficient-map instances of the six naturality theorems, NSW (1.4.2): the compatible pair
-is `(id, f)`, the group does not move, and the intertwining hypothesis is naturality of the cup
-product in the pairing. -/
+is $`(\operatorname{id}, f)`, the group does not move, and the intertwining hypothesis is naturality
+of the cup product in the pairing. -/
 
 variable (G : Type uG) [Group G] [TopologicalSpace G] [ContinuousMul G]
   (M : Type uM) [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
@@ -367,7 +381,7 @@ omit [TopologicalSpace G] [ContinuousMul G] [TopologicalSpace M] [IsTopologicalA
   [IsTopologicalAddGroup M'] [ContinuousSMul G M'] [TopologicalSpace N']
   [IsTopologicalAddGroup N'] [ContinuousSMul G N'] [TopologicalSpace P']
   [IsTopologicalAddGroup P'] [ContinuousSMul G P'] in
-/-- **Naturality of the `(0,0)` cup product in the coefficient maps** (NSW (1.4.2)). -/
+/-- *Naturality of the $`(0,0)` cup product in the coefficient maps* (NSW (1.4.2)). -/
 theorem explicitCoeff0_explicitCup00 (m : H0 G M) (x : H0 G N) :
     explicitCoeff0 G P fP (explicitCup00 G M N P μ hequiv m x) =
       explicitCup00 G M' N' P' μ' hequiv'
@@ -376,7 +390,7 @@ theorem explicitCoeff0_explicitCup00 (m : H0 G M) (x : H0 G N) :
 
 omit [ContinuousMul G] [IsTopologicalAddGroup M] [ContinuousSMul G M]
   [IsTopologicalAddGroup M'] [ContinuousSMul G M'] in
-/-- **Naturality of the `(0,1)` cup product in the coefficient maps** (NSW (1.4.2)). -/
+/-- *Naturality of the $`(0,1)` cup product in the coefficient maps* (NSW (1.4.2)). -/
 theorem explicitCoeff1_explicitCup01 (m : H0 G M) (b : H1 G N) :
     explicitCoeff1 G P fP hcP (explicitCup01 G M N P μ hμ hequiv m b) =
       explicitCup01 G M' N' P' μ' hμ' hequiv'
@@ -388,7 +402,7 @@ theorem explicitCoeff1_explicitCup01 (m : H0 G M) (b : H1 G N) :
 
 omit [ContinuousMul G] [IsTopologicalAddGroup N] [ContinuousSMul G N]
   [IsTopologicalAddGroup N'] [ContinuousSMul G N'] in
-/-- **Naturality of the `(1,0)` cup product in the coefficient maps** (NSW (1.4.2)). -/
+/-- *Naturality of the $`(1,0)` cup product in the coefficient maps* (NSW (1.4.2)). -/
 theorem explicitCoeff1_explicitCup10 (a : H1 G M) (n : H0 G N) :
     explicitCoeff1 G P fP hcP (explicitCup10 G M N P μ hμ hequiv a n) =
       explicitCup10 G M' N' P' μ' hμ' hequiv'
@@ -400,7 +414,7 @@ theorem explicitCoeff1_explicitCup10 (a : H1 G M) (n : H0 G N) :
 
 omit [IsTopologicalAddGroup M] [ContinuousSMul G M] [IsTopologicalAddGroup M']
   [ContinuousSMul G M'] in
-/-- **Naturality of the `(0,2)` cup product in the coefficient maps** (NSW (1.4.2)). -/
+/-- *Naturality of the $`(0,2)` cup product in the coefficient maps* (NSW (1.4.2)). -/
 theorem explicitCoeff2_explicitCup02 (m : H0 G M) (b : H2 G N) :
     explicitCoeff2 G P fP hcP (explicitCup02 G M N P μ hμ hequiv m b) =
       explicitCup02 G M' N' P' μ' hμ' hequiv'
@@ -412,7 +426,7 @@ theorem explicitCoeff2_explicitCup02 (m : H0 G M) (b : H2 G N) :
 
 omit [IsTopologicalAddGroup N] [ContinuousSMul G N] [IsTopologicalAddGroup N']
   [ContinuousSMul G N'] in
-/-- **Naturality of the `(2,0)` cup product in the coefficient maps** (NSW (1.4.2)). -/
+/-- *Naturality of the $`(2,0)` cup product in the coefficient maps* (NSW (1.4.2)). -/
 theorem explicitCoeff2_explicitCup20 (a : H2 G M) (n : H0 G N) :
     explicitCoeff2 G P fP hcP (explicitCup20 G M N P μ hμ hequiv a n) =
       explicitCup20 G M' N' P' μ' hμ' hequiv'
@@ -422,7 +436,7 @@ theorem explicitCoeff2_explicitCup20 (a : H2 G M) (n : H0 G N) :
     (ContinuousMonoidHom.id G) fM fN fP hcM hcP (fun g m => fM.map_smul g m)
     (fun g x => fN.map_smul g x) (fun g x => fP.map_smul g x) hpair a n
 
-/-- **Naturality of the `(1,1)` cup product in the coefficient maps** (NSW (1.4.2)). -/
+/-- *Naturality of the $`(1,1)` cup product in the coefficient maps* (NSW (1.4.2)). -/
 theorem explicitCoeff2_explicitCup11 (a : H1 G M) (b : H1 G N) :
     explicitCoeff2 G P fP hcP (explicitCup11 G M N P μ hμ hequiv a b) =
       explicitCup11 G M' N' P' μ' hμ' hequiv'

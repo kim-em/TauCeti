@@ -11,83 +11,91 @@ public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Group
 import TauCeti.Algebra.GroupAction.OrbitRelQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Identities of cocycles
 
-Facts about cocycles in the sense of Mathlib's unbundled `groupCohomology.IsCocycle₁`,
-`groupCohomology.IsCocycle₂` and `groupCohomology.IsMulCocycle₁`, which need no topology and no
-representation:
+Facts about cocycles in the sense of Mathlib's unbundled {name}`groupCohomology.IsCocycle₁`,
+{name}`groupCohomology.IsCocycle₂` and {name}`groupCohomology.IsMulCocycle₁`, which need no topology
+and no representation:
 
-* `groupCohomology.smul_apply_inv_mul_mul_of_isCocycle₁`: conjugating the argument by `k` and
-  then acting by `k` adds `m • f k - f k` to the value at `m`, for any scalar multiplication of
-  `G` on `M`: `k • f (k⁻¹ * m * k) = m • f k - f k + f m`.
-* `groupCohomology.IsCocycle₁.smul_apply_eq_self_of_apply_eq_zero`: a `1`-cocycle vanishing at
-  `γ` and at `φ⁻¹ * γ * φ` takes a value at `φ` fixed by `γ`.
-* `groupCohomology.IsCocycle₁.apply_eq_zero_of_apply_conj_eq_zero`: a `1`-cocycle vanishing at
-  `s⁻¹ * g * s` vanishes at `g` when `g` fixes its value at `s`.
-* `groupCohomology.IsCocycle₁.apply_commutatorElement_of_apply_eq_zero`: the value at `⁅g, z⁆`
-  for a `1`-cocycle vanishing at `z`.
-* `groupCohomology.smul_zero_of_isCocycle₁`: an action admitting a `1`-cocycle fixes `0`.
-* `groupCohomology.IsMulCocycle₁.pow`: pointwise powers of multiplicative `1`-cocycles are
-  multiplicative `1`-cocycles.
-* `groupCohomology.IsCocycle₁.add`, `groupCohomology.IsCocycle₁.neg`,
-  `groupCohomology.IsCocycle₁.sub` and `groupCohomology.IsCoboundary₁.isCocycle₁`: `1`-cocycles
-  are closed under addition, negation and subtraction, and `1`-coboundaries are `1`-cocycles, for
-  a distributive action.
-* `groupCohomology.IsCocycle₁.comp_mulHom`: precomposing a `1`-cocycle with a multiplicative
-  homomorphism compatible with the actions gives a `1`-cocycle.
-* `groupCohomology.IsCoboundary₁.apply_eq_of_forall_smul_eq`: a `1`-coboundary takes the same
-  value at two elements acting alike.
-* `groupCohomology.IsCocycle₁.apply_inv_eq_neg_of_smul_eq_self`,
-  `groupCohomology.IsCocycle₁.apply_inv_eq_neg_of_apply_eq` and
-  `groupCohomology.IsCocycle₁.apply_inv_eq_of_apply_eq_neg`: inverse evaluation formulas at an
-  element `g'` with `c g' = ± c g`.
-* `groupCohomology.zeroLocus`: the zero locus `{g | f g = 0}` is a subgroup of `G`, for any group
-  action (not necessarily distributive) admitting the cocycle. As a set it is `f ⁻¹' {0}`
-  (`groupCohomology.coe_zeroLocus`). `GroupCohomology/Cocycle/Topology.lean` shows it is closed
-  when `f` is continuous into a `T1` space, and deduces that such an `f` vanishing on a
-  topological generating set vanishes everywhere.
-* `groupCohomology.IsCocycle₁.conj`: for a `G`-module `M`, a `1`-cocycle `c` on a subgroup `H`
-  conjugates to the `1`-cocycle `x ↦ g • c (g⁻¹ * x * g)` on `g H g⁻¹`, and its zero locus is
-  conjugated by `g` (`groupCohomology.map_subtype_zeroLocus_conj`).
+* {forward}`groupCohomology.smul_apply_inv_mul_mul_of_isCocycle₁`: conjugating the argument by $`k`
+  and then acting by $`k` adds $`m \cdot f k - f k` to the value at $`m`, for any scalar
+  multiplication of $`G` on $`M`: $`k \cdot f(k^{-1} \cdot m \cdot k) = m \cdot f(k) - f(k) + f(m)`.
+* {forward}`groupCohomology.IsCocycle₁.smul_apply_eq_self_of_apply_eq_zero`: a $`1`-cocycle
+  vanishing at $`\gamma` and at $`\varphi^{-1} \cdot \gamma \cdot \varphi` takes a value at
+  $`\varphi` fixed by $`\gamma`.
+* {forward}`groupCohomology.IsCocycle₁.apply_eq_zero_of_apply_conj_eq_zero`: a $`1`-cocycle
+  vanishing at $`s^{-1} \cdot g \cdot s` vanishes at $`g` when $`g` fixes its value at $`s`.
+* {forward}`groupCohomology.IsCocycle₁.apply_commutatorElement_of_apply_eq_zero`: the value at
+  $`\lbrack g, z \rbrack` for a $`1`-cocycle vanishing at $`z`.
+* {forward}`groupCohomology.smul_zero_of_isCocycle₁`: an action admitting a $`1`-cocycle fixes $`0`.
+* {forward}`groupCohomology.IsMulCocycle₁.pow`: pointwise powers of multiplicative $`1`-cocycles are
+  multiplicative $`1`-cocycles.
+* {forward}`groupCohomology.IsCocycle₁.add`, {forward}`groupCohomology.IsCocycle₁.neg`,
+  {forward}`groupCohomology.IsCocycle₁.sub` and {forward}`groupCohomology.IsCoboundary₁.isCocycle₁`:
+  $`1`-cocycles are closed under addition, negation and subtraction, and $`1`-coboundaries are
+  $`1`-cocycles, for a distributive action.
+* {forward}`groupCohomology.IsCocycle₁.comp_mulHom`: precomposing a $`1`-cocycle with a
+  multiplicative homomorphism compatible with the actions gives a $`1`-cocycle.
+* {forward}`groupCohomology.IsCoboundary₁.apply_eq_of_forall_smul_eq`: a $`1`-coboundary takes the
+  same value at two elements acting alike.
+* {forward}`groupCohomology.IsCocycle₁.apply_inv_eq_neg_of_smul_eq_self`,
+  {forward}`groupCohomology.IsCocycle₁.apply_inv_eq_neg_of_apply_eq` and
+  {forward}`groupCohomology.IsCocycle₁.apply_inv_eq_of_apply_eq_neg`: inverse evaluation formulas at
+  an element $`g'` with $`c g' = \pm c g`.
+* {forward}`groupCohomology.zeroLocus`: the zero locus $`\{g \mid f(g) = 0\}` is a subgroup of $`G`,
+  for any group action (not necessarily distributive) admitting the cocycle. As a set it is
+  {forward_lean}`f ⁻¹' {0}` ({forward}`groupCohomology.coe_zeroLocus`).
+  {module -checked}`TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle.Topology` shows
+  it is closed when $`f` is continuous into a $`T_1` space, and deduces that such an $`f` vanishing
+  on a topological generating set vanishes everywhere.
+* {forward}`groupCohomology.IsCocycle₁.conj`: for a $`G`-module $`M`, a $`1`-cocycle $`c` on a
+  subgroup $`H` conjugates to the $`1`-cocycle $`x \mapsto g \cdot c(g^{-1} \cdot x \cdot g)` on
+  $`g H g^{-1}`, and its zero locus is conjugated by $`g`
+  ({forward}`groupCohomology.map_subtype_zeroLocus_conj`).
 
-* `TauCeti.isCocycle₁_ext_of_forall_mem_zpowers`: a one-cocycle on a cyclic group is
+* {forward}`TauCeti.isCocycle₁_ext_of_forall_mem_zpowers`: a one-cocycle on a cyclic group is
   determined by its value at a generator.
-* `TauCeti.isCocycle₂_ext_of_forall_mem_zpowers`: a two-cocycle on a cyclic group is
+* {forward}`TauCeti.isCocycle₂_ext_of_forall_mem_zpowers`: a two-cocycle on a cyclic group is
   determined by its values with the generator as second argument.
-* `TauCeti.sum_smul_apply_eq_zero_of_isCocycle₁`: on a finite group, the group norm kills
+* {forward}`TauCeti.sum_smul_apply_eq_zero_of_isCocycle₁`: on a finite group, the group norm kills
   every value of a one-cocycle.
-* `TauCeti.apply_mem_span_range_of_cocycle`: if `z (g * h) = z g + σ g (z h)` for `O`-linear
-  endomorphisms `σ g`, each `σ g` sends the span of the values of `z` into itself.
+* {forward}`TauCeti.apply_mem_span_range_of_cocycle`: if $`z(g \cdot h) = z(g) + \sigma(g, z(h))`
+  for $`O`-linear endomorphisms $`\sigma g`, each $`\sigma g` sends the span of the values of $`z`
+  into itself.
 
-For the bundled one-cocycles `groupCohomology.cocycles₁ A` of a representation `A`:
+For the bundled one-cocycles {name}`groupCohomology.cocycles₁` of a representation $`A`:
 
-* `groupCohomology.cocycles₁_map_mul` and `groupCohomology.cocycles₁_apply_inv`: the cocycle
-  identity `f (g * h) = ρ g (f h) + f g` and the inverse formula `f g⁻¹ = -ρ g⁻¹ (f g)`.
-* `groupCohomology.cocycles₁_map_inv_mul_mul`: the conjugation identity
-  `ρ k (f (k⁻¹ * m * k)) = ρ m (f k) - f k + f m`.
-* `groupCohomology.cocycles₁_ext_of_closure_eq_top`: a one-cocycle is determined by its values
-  on a generating set; `groupCohomology.cocycles₁_list_prod_eq_zero`: it vanishes on a product of
-  elements at which it vanishes; `groupCohomology.cocycles₁_prod_ofFn`: its value at a finite
-  product, by the product rule. Hence `Z¹(G, A)`, and its quotient `H¹(G, A)`, are finite
-  modules when `G` is finitely generated and `A` is a finite module over a Noetherian ring
-  (instances).
-* `groupCohomology.cocycles₁_apply_inv_mul_inv_mul_mul`: the value of a one-cocycle at a
-  commutator `a⁻¹ b⁻¹ a b`, given by the Fox derivatives of the commutator.
-* `groupCohomology.cocycles₁_apply_mem_coinvariantsKer_of_mem_commutator`: modulo the coinvariant
-  kernel a one-cocycle is a homomorphism, so it takes values in the coinvariant kernel on the
-  commutator subgroup.
-* `groupCohomology.exists_forall_apply_smul_eq_iff`: for a `G`-set `X`, a one-cocycle is the
-  defect `F (g • x) - ρ g (F x)` of a function `F : X → A` iff it is a coboundary on every
-  stabiliser. This is the cusp term of the boundary exact sequence of modular symbols.
-* `groupCohomology.cocycles₁.affinePerm`: the affine action `v ↦ ρ g v + f g` of a one-cocycle
-  `f`, as a homomorphism to the permutations of the representation, and
-  `groupCohomology.d₀₁ToCocycles₁`, the coboundary of a vector as a one-cocycle.
-* `groupCohomology.H1π_d₀₁ToCocycles₁` and `groupCohomology.H1π_sub_d₀₁ToCocycles₁`: a coboundary
-  has class `0`, so subtracting one does not change the class of a cocycle;
-  `groupCohomology.H1π_eq_zero_iff_exists_forall`: a cocycle has class `0` exactly when it is
-  `g ↦ ρ g v - v` for some `v`.
+* {forward}`groupCohomology.cocycles₁_map_mul` and {forward}`groupCohomology.cocycles₁_apply_inv`:
+  the cocycle identity $`f(g \cdot h) = \rho(g, f(h)) + f(g)` and the inverse formula
+  $`f(g^{-1}) = -\rho(g^{-1}, f(g))`.
+* {forward}`groupCohomology.cocycles₁_map_inv_mul_mul`: the conjugation identity
+  $`\rho(k, f(k^{-1} \cdot m \cdot k)) = \rho(m, f(k)) - f(k) + f(m)`.
+* {forward}`groupCohomology.cocycles₁_ext_of_closure_eq_top`: a one-cocycle is determined by its
+  values on a generating set; {forward}`groupCohomology.cocycles₁_list_prod_eq_zero`: it vanishes on
+  a product of elements at which it vanishes; {forward}`groupCohomology.cocycles₁_prod_ofFn`: its
+  value at a finite product, by the product rule. Hence $`Z^1(G, A)`, and its quotient $`H^1(G, A)`,
+  are finite modules when $`G` is finitely generated and $`A` is a finite module over a Noetherian
+  ring (instances).
+* {forward}`groupCohomology.cocycles₁_apply_inv_mul_inv_mul_mul`: the value of a one-cocycle at a
+  commutator $`a^{-1} b^{-1} a b`, given by the Fox derivatives of the commutator.
+* {forward}`groupCohomology.cocycles₁_apply_mem_coinvariantsKer_of_mem_commutator`: modulo the
+  coinvariant kernel a one-cocycle is a homomorphism, so it takes values in the coinvariant kernel
+  on the commutator subgroup.
+* {forward}`groupCohomology.exists_forall_apply_smul_eq_iff`: for a $`G`-set $`X`, a one-cocycle is
+  the defect $`F(g \cdot x) - \rho(g, F(x))` of a function $`F : X \to A` iff it is a coboundary on
+  every stabiliser. This is the cusp term of the boundary exact sequence of modular symbols.
+* {forward}`groupCohomology.cocycles₁.affinePerm`: the affine action $`v \mapsto \rho g v + f g` of
+  a one-cocycle $`f`, as a homomorphism to the permutations of the representation, and
+  {forward}`groupCohomology.d₀₁ToCocycles₁`, the coboundary of a vector as a one-cocycle.
+* {forward}`groupCohomology.H1π_d₀₁ToCocycles₁` and
+  {forward}`groupCohomology.H1π_sub_d₀₁ToCocycles₁`: a coboundary has class $`0`, so subtracting one
+  does not change the class of a cocycle; {forward}`groupCohomology.H1π_eq_zero_iff_exists_forall`:
+  a cocycle has class $`0` exactly when it is $`g \mapsto \rho g v - v` for some $`v`.
 
 Continuous cohomology uses the conjugation identity in the five-term sequence and in
 transgression, and the cyclic-group facts in its first and second cohomology computations.
@@ -101,9 +109,9 @@ namespace groupCohomology
 
 open scoped commutatorElement
 
-/-- Conjugating the argument of a `1`-cocycle by `k` and then acting by `k` adds `m • c k - c k`
-to its value at `m`: `k • c (k⁻¹ * m * k) = m • c k - c k + c m`. Only a scalar multiplication
-of `G` on `M` is needed, not an action. -/
+/-- Conjugating the argument of a $`1`-cocycle by {lean}`k` and then acting by {lean}`k` adds
+{lean}`m • c k - c k` to its value at {lean}`m`: {lean}`k • c (k⁻¹ * m * k) = m • c k - c k + c m`.
+Only a scalar multiplication of {lean}`G` on {lean}`M` is needed, not an action. -/
 theorem smul_apply_inv_mul_mul_of_isCocycle₁ {G M : Type*} [Group G] [AddCommGroup M] [SMul G M]
     {c : G → M} (hc : IsCocycle₁ c) (k m : G) :
     k • c (k⁻¹ * m * k) = m • c k - c k + c m := by
@@ -113,8 +121,8 @@ theorem smul_apply_inv_mul_mul_of_isCocycle₁ {G M : Type*} [Group G] [AddCommG
   rw [eq_sub_of_add_eq h.symm]
   abel
 
-/-- If a `1`-cocycle vanishes at `γ` and at `φ⁻¹ * γ * φ`, then `γ` fixes `c φ`. The scalar
-multiplication need only preserve zero. -/
+/-- If a $`1`-cocycle vanishes at {lean}`γ` and at $`\varphi^{-1} \cdot \gamma \cdot \varphi`, then
+{lean}`γ` fixes {lean}`c φ`. The scalar multiplication need only preserve zero. -/
 theorem IsCocycle₁.smul_apply_eq_self_of_apply_eq_zero {G M : Type*} [Group G] [AddCommGroup M]
     [SMulZeroClass G M] {c : G → M} (hc : IsCocycle₁ c) {γ φ : G}
     (hγ : c γ = 0) (hconj : c (φ⁻¹ * γ * φ) = 0) :
@@ -123,9 +131,9 @@ theorem IsCocycle₁.smul_apply_eq_self_of_apply_eq_zero {G M : Type*} [Group G]
   rw [hconj, smul_zero, hγ, add_zero] at h
   exact sub_eq_zero.mp h.symm
 
-/-- If a `1`-cocycle vanishes at `s⁻¹ * g * s` and `g` fixes `c s`, then `c g = 0`: vanishing is
-transported along a conjugation that fixes the value at the conjugating element. The scalar
-multiplication need only preserve zero. -/
+/-- If a $`1`-cocycle vanishes at $`s^{-1} \cdot g \cdot s` and {lean}`g` fixes {lean}`c s`, then
+{lean}`c g = 0`: vanishing is transported along a conjugation that fixes the value at the
+conjugating element. The scalar multiplication need only preserve zero. -/
 theorem IsCocycle₁.apply_eq_zero_of_apply_conj_eq_zero {G M : Type*} [Group G] [AddCommGroup M]
     [SMulZeroClass G M] {c : G → M} (hc : IsCocycle₁ c) {g s : G}
     (hconj : c (s⁻¹ * g * s) = 0) (hg : g • c s = c s) : c g = 0 := by
@@ -133,8 +141,9 @@ theorem IsCocycle₁.apply_eq_zero_of_apply_conj_eq_zero {G M : Type*} [Group G]
   rw [hconj, smul_zero, hg, sub_self, zero_add] at h
   exact h.symm
 
-/-- If `c z = 0`, the value of a one-cocycle at `⁅g, z⁆` is the difference between `c g` and
-its translate by the conjugate `g * z * g⁻¹`. The scalar multiplication need only preserve zero. -/
+/-- If {lean}`c z = 0`, the value of a one-cocycle at {lean}`⁅g, z⁆` is the difference between
+{lean}`c g` and its translate by the conjugate $`g \cdot z \cdot g^{-1}`. The scalar multiplication
+need only preserve zero. -/
 theorem IsCocycle₁.apply_commutatorElement_of_apply_eq_zero {G M : Type*} [Group G] [AddCommGroup M]
     [SMulZeroClass G M] {c : G → M} (hc : IsCocycle₁ c) {z : G} (hz : c z = 0) (g : G) :
     c ⁅g, z⁆ = c g - (g * z * g⁻¹) • c g := by
@@ -145,33 +154,33 @@ theorem IsCocycle₁.apply_commutatorElement_of_apply_eq_zero {G M : Type*} [Gro
   simp only [inv_mul_cancel_right, hc g z, hz, smul_zero, zero_add, hconj] at h
   exact eq_sub_of_add_eq ((add_comm _ _).trans h.symm)
 
-/-- A monoid action on an additive group that admits a `1`-cocycle fixes `0`. -/
+/-- A monoid action on an additive group that admits a $`1`-cocycle fixes $`0`. -/
 theorem smul_zero_of_isCocycle₁ {G M : Type*} [Monoid G] [AddCommGroup M] [MulAction G M]
     {f : G → M} (hf : IsCocycle₁ f) (g : G) : g • (0 : M) = 0 := by
   simpa only [mul_one, map_one_of_isCocycle₁ hf, right_eq_add] using hf g 1
 
-/-- A pointwise power of a multiplicative `1`-cocycle is a multiplicative `1`-cocycle. -/
+/-- A pointwise power of a multiplicative $`1`-cocycle is a multiplicative $`1`-cocycle. -/
 theorem IsMulCocycle₁.pow {G M : Type*} [Monoid G] [CommGroup M] [MulDistribMulAction G M]
     {f : G → M} (hf : IsMulCocycle₁ f) (n : ℕ) : IsMulCocycle₁ (f ^ n) := fun g h => by
   simp only [Pi.pow_apply, hf g h, mul_pow, smul_pow']
 
-/-- The sum of two `1`-cocycles is a `1`-cocycle. -/
+/-- The sum of two $`1`-cocycles is a $`1`-cocycle. -/
 theorem IsCocycle₁.add {G M : Type*} [Mul G] [AddCommGroup M] [DistribSMul G M] {f f' : G → M}
     (hf : IsCocycle₁ f) (hf' : IsCocycle₁ f') : IsCocycle₁ (f + f') := fun g h => by
   simp only [Pi.add_apply, hf g h, hf' g h, smul_add]
   abel
 
-/-- The negation of a `1`-cocycle is a `1`-cocycle. -/
+/-- The negation of a $`1`-cocycle is a $`1`-cocycle. -/
 theorem IsCocycle₁.neg {G M : Type*} [Mul G] [AddCommGroup M] [DistribSMul G M] {f : G → M}
     (hf : IsCocycle₁ f) : IsCocycle₁ (-f) := fun g h => by
   simp only [Pi.neg_apply, hf g h, smul_neg, neg_add]
 
-/-- The difference of two `1`-cocycles is a `1`-cocycle. -/
+/-- The difference of two $`1`-cocycles is a $`1`-cocycle. -/
 theorem IsCocycle₁.sub {G M : Type*} [Mul G] [AddCommGroup M] [DistribSMul G M] {f f' : G → M}
     (hf : IsCocycle₁ f) (hf' : IsCocycle₁ f') : IsCocycle₁ (f - f') := by
   simpa only [sub_eq_add_neg] using hf.add hf'.neg
 
-/-- A `1`-coboundary `g ↦ g • x - x` is a `1`-cocycle. -/
+/-- A $`1`-coboundary $`g \mapsto g \cdot x - x` is a $`1`-cocycle. -/
 theorem IsCoboundary₁.isCocycle₁ {G M : Type*} [Monoid G] [AddCommGroup M]
     [DistribMulAction G M] {f : G → M} (hf : IsCoboundary₁ f) : IsCocycle₁ f := by
   obtain ⟨x, hx⟩ := hf
@@ -181,21 +190,27 @@ theorem IsCoboundary₁.isCocycle₁ {G M : Type*} [Monoid G] [AddCommGroup M]
 
 /-!
 The following precomposition, coboundary and evaluation identities are adapted from
-`src/New/Congruences/FirstOrder/TateTwistCocycles.lean` and
-`src/New/Congruences/FirstOrder/EvenClasses.lean` of https://github.com/lsernau/grh-lean
-(commit `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-generalized to arbitrary `IsCocycle₁` and `IsCoboundary₁`.
+[src/New/Congruences/FirstOrder/TateTwistCocycles.lean][TateTwistCocycles] and
+[src/New/Congruences/FirstOrder/EvenClasses.lean][EvenClasses] of
+https://github.com/lsernau/grh-lean (commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), generalized to arbitrary {name}`IsCocycle₁` and {name}`IsCoboundary₁`.
+
+[TateTwistCocycles]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/TateTwistCocycles.lean
+[EvenClasses]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/EvenClasses.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
-/-- Precomposing a `1`-cocycle with a multiplicative homomorphism `σ : H →ₙ* G` compatible with the
-scalar multiplications yields a `1`-cocycle. -/
+/-- Precomposing a $`1`-cocycle with a multiplicative homomorphism {lean}`σ : H →ₙ* G` compatible
+with the scalar multiplications yields a $`1`-cocycle. -/
 theorem IsCocycle₁.comp_mulHom {H G M : Type*} [Mul H] [Mul G] [AddCommGroup M]
     [SMul H M] [SMul G M] {c : G → M} (hc : IsCocycle₁ c) (σ : H →ₙ* G)
     (hσ : ∀ (h : H) (x : M), σ h • x = h • x) :
     IsCocycle₁ (c ∘ σ) := fun g h ↦ by
   simp only [Function.comp_apply, map_mul, hc (σ g) (σ h), hσ]
 
-/-- A `1`-coboundary takes the same value at two elements `g'` and `g` that act alike on `M`. -/
+/-- A $`1`-coboundary takes the same value at two elements {lean}`g'` and {lean}`g` that act alike
+on {lean}`M`. -/
 theorem IsCoboundary₁.apply_eq_of_forall_smul_eq {G M : Type*} [AddCommGroup M] [SMul G M]
     {c : G → M} (hc : IsCoboundary₁ c) {g g' : G}
     (h : ∀ x : M, g' • x = g • x) :
@@ -203,8 +218,9 @@ theorem IsCoboundary₁.apply_eq_of_forall_smul_eq {G M : Type*} [AddCommGroup M
   obtain ⟨x, hx⟩ := hc
   rw [← hx g', ← hx g, h x]
 
-/-- If `g` fixes `c g`, then a `1`-cocycle `c` satisfies `c g⁻¹ = -c g`. This is the variant of
-`map_inv_of_isCocycle₁` for the case where `g` fixes `c g`, with no `g •` on the left. -/
+/-- If {lean}`g` fixes {lean}`c g`, then a $`1`-cocycle {lean}`c` satisfies {lean}`c g⁻¹ = -c g`.
+This is the variant of {name}`map_inv_of_isCocycle₁` for the case where {lean}`g` fixes {lean}`c g`,
+with no $`g \cdot` on the left. -/
 theorem IsCocycle₁.apply_inv_eq_neg_of_smul_eq_self {G M : Type*} [Group G] [AddCommGroup M]
     [MulAction G M] {c : G → M} (hc : IsCocycle₁ c) {g : G} (hg : g • c g = c g) :
     c g⁻¹ = -c g := by
@@ -214,14 +230,16 @@ theorem IsCocycle₁.apply_inv_eq_neg_of_smul_eq_self {G M : Type*} [Group G] [A
   rw [inv_inv, hinv] at h
   exact neg_eq_iff_eq_neg.1 h.symm
 
-/-- For a `1`-cocycle `c` with `c g' = c g`, if `g'` fixes `c g`, then `c g'⁻¹ = -c g`. -/
+/-- For a $`1`-cocycle {lean}`c` with {lean}`c g' = c g`, if {lean}`g'` fixes {lean}`c g`, then
+{lean}`c g'⁻¹ = -c g`. -/
 theorem IsCocycle₁.apply_inv_eq_neg_of_apply_eq {G M : Type*} [Group G] [AddCommGroup M]
     [MulAction G M] {c : G → M} (hc : IsCocycle₁ c) {g g' : G}
     (heq : c g' = c g) (hfix : g' • c g = c g) :
     c g'⁻¹ = -c g := by
   rw [hc.apply_inv_eq_neg_of_smul_eq_self (by rw [heq, hfix]), heq]
 
-/-- For a `1`-cocycle `c` with `c g' = -c g`, if `g'` fixes `c g`, then `c g'⁻¹ = c g`. -/
+/-- For a $`1`-cocycle {lean}`c` with {lean}`c g' = -c g`, if {lean}`g'` fixes {lean}`c g`, then
+{lean}`c g'⁻¹ = c g`. -/
 theorem IsCocycle₁.apply_inv_eq_of_apply_eq_neg {G M : Type*} [Group G] [AddCommGroup M]
     [MulAction G M] {c : G → M} (hc : IsCocycle₁ c) {g g' : G}
     (hneg : c g' = -c g) (hfix : g' • c g = c g) :
@@ -232,8 +250,8 @@ theorem IsCocycle₁.apply_inv_eq_of_apply_eq_neg {G M : Type*} [Group G] [AddCo
 
 variable {G M : Type*} [Group G] [AddCommGroup M] [MulAction G M]
 
-/-- **The zero locus of a `1`-cocycle**, `{g | f g = 0}`, as a subgroup of `G`, for any group
-action (not necessarily distributive). -/
+/-- *The zero locus of a $`1`-cocycle*, {lean}`{g | f g = 0}`, as a subgroup of {lean}`G`, for any
+group action (not necessarily distributive). -/
 def zeroLocus {f : G → M} (hf : IsCocycle₁ f) : Subgroup G where
   carrier := {g | f g = 0}
   one_mem' := map_one_of_isCocycle₁ hf
@@ -245,12 +263,12 @@ def zeroLocus {f : G → M} (hf : IsCocycle₁ f) : Subgroup G where
     have h := map_inv_of_isCocycle₁ hf g
     rwa [hg, neg_zero, ← smul_zero_of_isCocycle₁ hf g, smul_left_cancel_iff] at h
 
-/-- An element lies in the zero locus of a `1`-cocycle exactly when the cocycle vanishes there. -/
+/-- An element lies in the zero locus of a $`1`-cocycle exactly when the cocycle vanishes there. -/
 @[simp]
 theorem mem_zeroLocus {f : G → M} (hf : IsCocycle₁ f) {g : G} : g ∈ zeroLocus hf ↔ f g = 0 :=
   Iff.rfl
 
-/-- The zero locus of a `1`-cocycle is the preimage of `0`. -/
+/-- The zero locus of a $`1`-cocycle is the preimage of $`0`. -/
 @[simp]
 theorem coe_zeroLocus {f : G → M} (hf : IsCocycle₁ f) : (zeroLocus hf : Set G) = f ⁻¹' {0} :=
   (rfl)
@@ -261,8 +279,10 @@ open scoped Pointwise
 
 variable {G M : Type*} [Group G] [AddCommGroup M] [DistribMulAction G M] {H : Subgroup G}
 
-/-- Conjugating a `1`-cocycle `c` on a subgroup `H` by `g` gives a `1`-cocycle on `g H g⁻¹`,
-namely `x ↦ g • c (g⁻¹ * x * g)`; the subgroups act on `M` by restriction. -/
+/-- Conjugating a $`1`-cocycle {lean}`c` on a subgroup {lean}`H` by {lean}`g` gives a $`1`-cocycle
+on $`g H g^{-1}`, namely $`x \mapsto g \cdot c(g^{-1} \cdot x \cdot g)`; the subgroups act on
+{lean}`M` by restriction.
+-/
 theorem IsCocycle₁.conj {c : H → M} (hc : IsCocycle₁ c) (g : G) :
     IsCocycle₁ fun x : ↥(MulAut.conj g • H) =>
       g • c ((Subgroup.equivSMul (MulAut.conj g) H).symm x) := by
@@ -273,8 +293,8 @@ theorem IsCocycle₁.conj {c : H → M} (hc : IsCocycle₁ c) (g : G) :
   simp only [MulAut.smul_def, MulAut.conj_inv_apply]
   group
 
-/-- The zero locus of the conjugate `x ↦ g • c (g⁻¹ * x * g)` of a `1`-cocycle on `H`, viewed
-in `G`, is the conjugate by `g` of the zero locus of `c`. -/
+/-- The zero locus of the conjugate $`x \mapsto g \cdot c(g^{-1} \cdot x \cdot g)` of a $`1`-cocycle
+on {lean}`H`, viewed in {lean}`G`, is the conjugate by {lean}`g` of the zero locus of {lean}`c`. -/
 @[simp]
 theorem map_subtype_zeroLocus_conj {c : H → M} (hc : IsCocycle₁ c) (g : G) :
     (zeroLocus (hc.conj g)).map (MulAut.conj g • H).subtype =
@@ -291,7 +311,7 @@ theorem map_subtype_zeroLocus_conj {c : H → M} (hc : IsCocycle₁ c) (g : G) :
 
 end Conj
 
-/-! ### One-cocycles of a representation -/
+/-! ## One-cocycles of a representation -/
 
 section Rep
 
@@ -312,12 +332,14 @@ theorem cocycles₁.coe_neg (f : cocycles₁ A) : ((-f : cocycles₁ A) : G → 
 theorem cocycles₁.coe_smul (r : k) (f : cocycles₁ A) : ((r • f : cocycles₁ A) : G → A) = r • f :=
   (rfl)
 
-/-- The cocycle identity `f (g * h) = ρ g (f h) + f g` of a one-cocycle of a representation. -/
+/-- The cocycle identity $`f(g \cdot h) = \rho(g, f(h)) + f(g)` of a one-cocycle of a
+representation. -/
 theorem cocycles₁_map_mul (f : cocycles₁ A) (g h : G) : f (g * h) = A.ρ g (f h) + f g :=
   (mem_cocycles₁_iff (f : G → A)).1 f.property g h
 
-/-- If `f` satisfies the cocycle identity for `ρ`, then
-`f (g ^ n) = (1 + ρ g + ⋯ + ρ g ^ (n - 1)) (f g)`. -/
+/-- If {lean}`f` satisfies the cocycle identity for {lean}`ρ`, then
+{lean}`f (g ^ n) = (∑ i ∈ Finset.range n, ρ g ^ i) (f g)`, that is,
+$`f(g^n) = (1 + \rho(g) + \cdots + \rho(g)^{n-1})(f(g))`. -/
 theorem _root_.Representation.apply_pow_of_apply_mul {k G V : Type*} [Semiring k] [Monoid G]
     [AddCommGroup V] [Module k V] (ρ : Representation k G V) {f : G → V}
     (hf : ∀ g h, f (g * h) = ρ g (f h) + f g) (g : G) (n : ℕ) :
@@ -327,13 +349,14 @@ theorem _root_.Representation.apply_pow_of_apply_mul {k G V : Type*} [Semiring k
   | succ n ih =>
     rw [pow_succ, hf, ih, Finset.sum_range_succ, LinearMap.add_apply, map_pow, add_comm]
 
-/-- The value of a one-cocycle at a power: `f (g ^ n) = (1 + g + ⋯ + g ^ (n - 1)) (f g)`. -/
+/-- The value of a one-cocycle at a power: $`f (g^n) = (1 + g + \cdots + g^{n - 1}) (f g)`. -/
 theorem cocycles₁_map_pow (f : cocycles₁ A) (g : G) (n : ℕ) :
     f (g ^ n) = (∑ i ∈ Finset.range n, A.ρ g ^ i) (f g) :=
   A.ρ.apply_pow_of_apply_mul (cocycles₁_map_mul f) g n
 
-/-- Conjugating the argument of a one-cocycle by `k` and then acting by `k` adds
-`ρ m (f k) - f k` to the value at `m`: `ρ k (f (k⁻¹ * m * k)) = ρ m (f k) - f k + f m`. -/
+/-- Conjugating the argument of a one-cocycle by {lean}`k` and then acting by {lean}`k` adds
+$`\rho(m, f(k)) - f(k)` to the value at {lean}`m`:
+$`\rho(k, f(k^{-1} \cdot m \cdot k)) = \rho(m, f(k)) - f(k) + f(m)`. -/
 theorem cocycles₁_map_inv_mul_mul (f : cocycles₁ A) (k m : G) :
     A.ρ k (f (k⁻¹ * m * k)) = A.ρ m (f k) - f k + f m :=
   -- With `g • a` defined as `A.ρ g a`, `IsCocycle₁` is `cocycles₁_map_mul` and the conclusion of
@@ -341,13 +364,13 @@ theorem cocycles₁_map_inv_mul_mul (f : cocycles₁ A) (k m : G) :
   letI : SMul G A := ⟨fun g a ↦ A.ρ g a⟩
   smul_apply_inv_mul_mul_of_isCocycle₁ (cocycles₁_map_mul f) k m
 
-/-- The value of a one-cocycle at an inverse, `f g⁻¹ = -ρ g⁻¹ (f g)`. -/
+/-- The value of a one-cocycle at an inverse, $`f(g^{-1}) = -\rho(g^{-1}, f(g))`. -/
 theorem cocycles₁_apply_inv (f : cocycles₁ A) (g : G) : f g⁻¹ = -A.ρ g⁻¹ (f g) := by
   rw [← map_neg, ← cocycles₁_map_inv f g, Representation.inv_self_apply]
 
-/-- The affine action `v ↦ ρ g v + f g` of a one-cocycle `f`, as a group homomorphism to the
-permutations of `A`. The cocycle identity is exactly what makes it multiplicative, and `f` is
-its translation part `g ↦ cocycles₁.affinePerm f g 0`. -/
+/-- The affine action $`v \mapsto \rho g v + f g` of a one-cocycle {lean}`f`, as a group
+homomorphism to the permutations of {lean}`A`. The cocycle identity is exactly what makes it
+multiplicative, and {lean}`f` is its translation part {lean}`fun g ↦ cocycles₁.affinePerm f g 0`. -/
 def cocycles₁.affinePerm (f : cocycles₁ A) : G →* Equiv.Perm A where
   toFun g :=
     { toFun v := A.ρ g v + f g
@@ -363,8 +386,8 @@ theorem cocycles₁.affinePerm_apply (f : cocycles₁ A) (g : G) (v : A) :
     cocycles₁.affinePerm f g v = A.ρ g v + f g :=
   (rfl)
 
-/-- The coboundary `g ↦ ρ g v - v` of a vector `v`, as a one-cocycle: the differential
-`groupCohomology.d₀₁` with its codomain restricted to the one-cocycles. -/
+/-- The coboundary $`g \mapsto \rho g v - v` of a vector $`v`, as a one-cocycle: the differential
+{name}`groupCohomology.d₀₁` with its codomain restricted to the one-cocycles. -/
 def d₀₁ToCocycles₁ (A : Rep.{u} k G) : A →ₗ[k] cocycles₁ A :=
   (d₀₁ A).hom.codRestrict (cocycles₁ A) d₀₁_apply_mem_cocycles₁
 
@@ -376,12 +399,13 @@ theorem d₀₁ToCocycles₁_apply {A : Rep.{u} k G} (v : A) (g : G) :
     d₀₁ToCocycles₁ A v g = A.ρ g v - v :=
   (rfl)
 
-/-- The class of the coboundary `g ↦ ρ g v - v` is `0`. -/
+/-- The class of the coboundary $`g \mapsto \rho g v - v` is $`0`. -/
 @[simp]
 theorem H1π_d₀₁ToCocycles₁ {A : Rep.{u} k G} (v : A) : H1π A (d₀₁ToCocycles₁ A v) = 0 :=
   (H1π_eq_zero_iff _).2 ⟨v, (coe_d₀₁ToCocycles₁ v).symm⟩
 
-/-- A one-cocycle `c` has class `0` exactly when `c g = ρ g v - v` for one `v` and every `g`. -/
+/-- A one-cocycle {lean}`c` has class $`0` exactly when $`c g = \rho g v - v` for one $`v` and every
+$`g`. -/
 theorem H1π_eq_zero_iff_exists_forall {A : Rep.{u} k G} (c : cocycles₁ A) :
     H1π A c = 0 ↔ ∃ v : A, ∀ g, A.ρ g v - v = c g := by
   refine ⟨fun h ↦ ?_, fun ⟨v, hv⟩ ↦
@@ -394,7 +418,7 @@ theorem H1π_sub_d₀₁ToCocycles₁ {A : Rep.{u} k G} (c : cocycles₁ A) (v :
     H1π A (c - d₀₁ToCocycles₁ A v) = H1π A c := by
   rw [map_sub, H1π_d₀₁ToCocycles₁, sub_zero]
 
-/-- **A one-cocycle is determined by its values on a generating set.** -/
+/-- *A one-cocycle is determined by its values on a generating set.* -/
 theorem cocycles₁_ext_of_closure_eq_top {s : Set G} (hs : Subgroup.closure s = ⊤)
     {f f' : cocycles₁ A} (h : ∀ g ∈ s, f g = f' g) : f = f' := by
   ext g
@@ -404,8 +428,9 @@ theorem cocycles₁_ext_of_closure_eq_top {s : Set G} (hs : Subgroup.closure s =
   | mul g g' _ _ hg hg' => rw [cocycles₁_map_mul, cocycles₁_map_mul f', hg, hg']
   | inv g _ hg => rw [cocycles₁_apply_inv, cocycles₁_apply_inv f', hg]
 
-/-- **The one-cocycles of a finitely generated group are finite.** For a finite module `A` over
-a Noetherian ring, evaluation on a finite generating set `S` embeds `Z¹(G, A)` into `S → A`. -/
+/-- *The one-cocycles of a finitely generated group are finite.* For a finite module {lean}`A` over
+a Noetherian ring, evaluation on a finite generating set $`S` embeds $`Z^1(G, A)` into $`S \to A`.
+-/
 instance [IsNoetherianRing k] [Group.FG G] [Module.Finite k A] : Module.Finite k (cocycles₁ A) := by
   obtain ⟨S, hS, hfin⟩ := Group.fg_iff.1 ‹Group.FG G›
   have := hfin.to_subtype
@@ -416,13 +441,13 @@ instance [IsNoetherianRing k] [Group.FG G] [Module.Finite k A] : Module.Finite k
   exact Module.Finite.of_injective ev fun f f' h ↦
     cocycles₁_ext_of_closure_eq_top hS fun g hg ↦ congrFun h ⟨g, hg⟩
 
-/-- Every class in `H¹(G, A)` is the class of a one-cocycle: the projection
-`Z¹(G, A) → H¹(G, A)` is surjective. -/
+/-- Every class in $`H^1(G, A)` is the class of a one-cocycle: the projection
+$`Z^1(G, A) \to H^1(G, A)` is surjective. -/
 theorem H1π_surjective (A : Rep.{u} k G) : Function.Surjective (H1π A).hom :=
   (ModuleCat.epi_iff_surjective _).1 inferInstance
 
-/-- **The first cohomology of a finitely generated group is finite.** For a finite module `A`
-over a Noetherian ring, `H¹(G, A)` is a quotient of the finite module `Z¹(G, A)`. -/
+/-- *The first cohomology of a finitely generated group is finite.* For a finite module {lean}`A`
+over a Noetherian ring, $`H^1(G, A)` is a quotient of the finite module $`Z^1(G, A)`. -/
 instance {A : Rep.{u} k G} [IsNoetherianRing k] [Group.FG G] [Module.Finite k A] :
     Module.Finite k (H1 A) :=
   Module.Finite.of_surjective (H1π A).hom (H1π_surjective A)
@@ -436,7 +461,8 @@ theorem cocycles₁_list_prod_eq_zero (f : cocycles₁ A) {l : List G} (hl : ∀
     rw [List.prod_cons, cocycles₁_map_mul, ih fun y hy ↦ hl y (List.mem_cons_of_mem x hy),
       hl x List.mem_cons_self, map_zero, add_zero]
 
-/-- **The product rule for one-cocycles**: `f (r₀ ⋯ rₙ₋₁) = ∑ᵢ (r₀ ⋯ rᵢ₋₁) • f rᵢ`. -/
+/-- *The product rule for one-cocycles*:
+$`f(r_0 \cdots r_{n-1}) = \sum_i (r_0 \cdots r_{i-1}) \cdot f(r_i)`. -/
 theorem cocycles₁_prod_ofFn (f : cocycles₁ A) {n : ℕ} (r : Fin n → G) :
     f (List.ofFn r).prod = ∑ i : Fin n, A.ρ ((List.ofFn r).take i).prod (f (r i)) := by
   induction n with
@@ -446,10 +472,10 @@ theorem cocycles₁_prod_ofFn (f : cocycles₁ A) {n : ℕ} (r : Fin n → G) :
       add_comm]
     simp
 
-/-- **The value of a one-cocycle at a commutator.** For the commutator `a⁻¹ * b⁻¹ * a * b`, the
-cocycle identity gives
-`f (a⁻¹ b⁻¹ a b) = (ρ (a⁻¹ b⁻¹) - ρ a⁻¹) (f a) + (ρ (a⁻¹ b⁻¹ a) - ρ (a⁻¹ b⁻¹)) (f b)`, the Fox
-derivatives of the commutator applied to the values at `a` and `b`. -/
+/-- *The value of a one-cocycle at a commutator.* For the commutator
+$`a^{-1} \cdot b^{-1} \cdot a \cdot b`, the cocycle identity gives
+$`f(a^{-1} b^{-1} a b) = (\rho(a^{-1} b^{-1}) - \rho(a^{-1}))(f(a)) + (\rho(a^{-1} b^{-1} a) - \rho(a^{-1} b^{-1}))(f(b))`,
+the Fox derivatives of the commutator applied to the values at {lean}`a` and {lean}`b`. -/
 theorem cocycles₁_apply_inv_mul_inv_mul_mul (f : cocycles₁ A) (a b : G) :
     f (a⁻¹ * b⁻¹ * a * b) = A.ρ (a⁻¹ * b⁻¹) (f a) - A.ρ a⁻¹ (f a) +
       (A.ρ (a⁻¹ * b⁻¹ * a) (f b) - A.ρ (a⁻¹ * b⁻¹) (f b)) := by
@@ -458,8 +484,8 @@ theorem cocycles₁_apply_inv_mul_inv_mul_mul (f : cocycles₁ A) (a b : G) :
   simp only [map_neg, map_mul, mul_apply_eq_comp]
   abel
 
-/-- **A one-cocycle takes values in the coinvariant kernel on the commutator subgroup.** Modulo
-the coinvariant kernel the cocycle identity reads `f (g * h) = f h + f g`, so `f` becomes a
+/-- *A one-cocycle takes values in the coinvariant kernel on the commutator subgroup.* Modulo the
+coinvariant kernel the cocycle identity reads $`f(g \cdot h) = f(h) + f(g)`, so {lean}`f` becomes a
 homomorphism to an abelian group, which kills commutators. -/
 theorem cocycles₁_apply_mem_coinvariantsKer_of_mem_commutator (f : cocycles₁ A) {g : G}
     (hg : g ∈ commutator G) : f g ∈ Representation.Coinvariants.ker A.ρ := by
@@ -474,12 +500,13 @@ theorem cocycles₁_apply_mem_coinvariantsKer_of_mem_commutator (f : cocycles₁
   rw [MonoidHom.mem_ker] at this
   exact (Representation.Coinvariants.mk_eq_zero _).1 (by simpa [φ] using this)
 
-/-- **A one-cocycle is the defect of a function on a `G`-set exactly when it splits on every
-stabiliser.** For a `G`-set `X`, a one-cocycle `f` satisfies `F (g • x) = ρ g (F x) + f g` for some
-function `F : X → A` iff for every `x : X` the restriction of `f` to the stabiliser of `x` is a
-coboundary `g ↦ ρ g v - v`. Given such `v`, the function `F` is built orbitwise from a chosen
-representative `r` of each orbit: `F (g • r) = f g - ρ g v_r`. This is the cusp-term argument of
-G. Wiese, *Computational arithmetic of modular forms*, Proposition 4.14. -/
+/-- *A one-cocycle is the defect of a function on a {lean}`G`-set exactly when it splits on every
+stabiliser.* For a {lean}`G`-set {lean}`X`, a one-cocycle {lean}`f` satisfies
+$`F(g \cdot x) = \rho(g, F(x)) + f(g)` for some function $`F : X \to A` iff for every $`x : X` the
+restriction of {lean}`f` to the stabiliser of $`x` is a coboundary $`g \mapsto \rho g v - v`. Given
+such $`v`, the function $`F` is built orbitwise from a chosen representative $`r` of each orbit:
+$`F (g \cdot r) = f g - \rho g v_r`. This is the cusp-term argument of G. Wiese, _Computational
+arithmetic of modular forms_, Proposition 4.14. -/
 theorem exists_forall_apply_smul_eq_iff {X : Type*} [MulAction G X] (f : cocycles₁ A) :
     (∃ F : X → A, ∀ (g : G) (x : X), F (g • x) = A.ρ g (F x) + f g) ↔
       ∀ x : X, ∃ v : A, ∀ g ∈ MulAction.stabilizer G x, A.ρ g v - v = f g := by
@@ -522,18 +549,23 @@ end groupCohomology
 namespace TauCeti
 
 /-!
-The following inverse commutation identity is adapted from
-`New.Selmer.inv_sub_one_smul_eq` in `src/New/Congruences/Selmer/Untied.lean` of
-https://github.com/lsernau/grh-lean (commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+The following inverse commutation identity is adapted from the source's inverse commutation lemma
+for Selmer groups in [src/New/Congruences/Selmer/Untied.lean][Untied] of
+https://github.com/lsernau/grh-lean (commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[Untied]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/Selmer/Untied.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 section Commutation
 
 variable {A V : Type*} [Ring A] [AddCommGroup V] [Module A V]
 
-/-- If `c` is a `ρ`-cocycle on a group `G`, `ρ φ⁻¹` commutes with `ρ γ`, and
-`(ρ φ - 1) • c γ = (ρ γ - 1) • c φ`, then `(ρ φ⁻¹ - 1) • c γ = (ρ γ - 1) • c φ⁻¹`. -/
+/-- If {lean}`c` is a {lean}`ρ`-cocycle on a group {lean}`G`, {lean}`ρ φ⁻¹` commutes with
+{lean}`ρ γ`, and {lean}`(ρ φ - 1) • c γ = (ρ γ - 1) • c φ`, then
+{lean}`(ρ φ⁻¹ - 1) • c γ = (ρ γ - 1) • c φ⁻¹`. -/
 theorem inv_sub_one_smul_eq_of_commute {G : Type*} [Group G] {ρ : G →* A} {c : G → V}
     (hc : ∀ g h : G, c (g * h) = c g + ρ g • c h) {φ γ : G} (hcomm : Commute (ρ φ⁻¹) (ρ γ))
     (hrel : (ρ φ - 1) • c γ = (ρ γ - 1) • c φ) :
@@ -557,9 +589,9 @@ section Span
 
 variable {G O M : Type*} [Mul G] [Ring O] [AddCommGroup M] [Module O M]
 
-/-- **The span of the values of a cocycle is stable.** If `z : G → M` satisfies
-`z (g * h) = z g + σ g (z h)` for linear maps `σ g`, then every `σ g` maps the span of the values
-of `z` into itself, since `σ g (z h) = z (g * h) - z g`. -/
+/-- *The span of the values of a cocycle is stable.* If $`z : G \to M` satisfies
+$`z(g \cdot h) = z(g) + \sigma(g, z(h))` for linear maps {lean}`σ g`, then every {lean}`σ g` maps
+the span of the values of {lean}`z` into itself, since $`\sigma(g, z(h)) = z(g \cdot h) - z(g)`. -/
 theorem apply_mem_span_range_of_cocycle {σ : G → Module.End O M} {z : G → M}
     (hz : ∀ g h, z (g * h) = z g + σ g (z h)) (g : G) {m : M}
     (hm : m ∈ Submodule.span O (Set.range z)) : σ g m ∈ Submodule.span O (Set.range z) := by
@@ -603,7 +635,7 @@ theorem isCocycle₁_ext_of_forall_mem_zpowers {f f' : G → M} (g : G)
   funext x
   exact hle (hg x)
 
-/-- Two `2`-cocycles on a cyclic group agree if they agree whenever the second argument is a
+/-- Two $`2`-cocycles on a cyclic group agree if they agree whenever the second argument is a
 generator. No finiteness or continuity hypothesis is needed, and the action need not be
 distributive. -/
 theorem isCocycle₂_ext_of_forall_mem_zpowers {f f' : G × G → M} (g : G)

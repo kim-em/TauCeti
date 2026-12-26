@@ -8,92 +8,105 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.Discrete
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Homogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shapiro's lemma in degrees zero, one and two
 
-For a profinite group `G`, a **closed** subgroup `U` and a discrete `U`-module `A`, the coinduced
-module `Coind_U^G A` of `TauCeti.DiscreteCoind` computes the cohomology of `U`:
+For a profinite group $`G`, a *closed* subgroup $`U` and a discrete $`U`-module $`A`, the coinduced
+module $`\operatorname{Coind}_U^G A` of {name}`TauCeti.DiscreteCoind` computes the cohomology of
+$`U`:
 
-```text
+```
 H⁰(G, Coind_U^G A) ≅ H⁰(U, A),   H¹(G, Coind_U^G A) ≅ H¹(U, A),
 H²(G, Coind_U^G A) ≅ H²(U, A).
 ```
 
-All three isomorphisms are *evaluation at `1`* composed with restriction to `U`, so in degrees one
-and two the forward map is the compatible-pair pullback `TauCeti.ContCohomology.explicitMap1`,
-respectively `explicitMap2`, along the pair consisting of the inclusion `U ↪ G` and the counit
-`TauCeti.DiscreteCoind.eval`; nothing about it
-depends on a choice. The choice enters only in proving that this map is bijective, and what it uses
-is a continuous section of `G → G ⧸ U`
-(`TauCeti.exists_continuous_rightCosetFactorization`, Ribes-Zalesskii Prop. 2.2.2): writing
-`g = w g * r g` with `w : G → U` continuous and `w (u * g) = u * w g`, a continuous `1`-cocycle
-`c` of `U` is spread over `G` as
+All three isomorphisms are _evaluation at $`1`_ composed with restriction to $`U`, so in degrees one
+and two the forward map is the compatible-pair pullback {name}`TauCeti.ContCohomology.explicitMap1`,
+respectively {forward_lean (ns := TauCeti.ContCohomology)}`explicitMap2`, along the pair consisting
+of the inclusion $`U \hookrightarrow G` and the counit {name}`TauCeti.DiscreteCoind.eval`; nothing
+about it depends on a choice. The choice enters only in proving that this map is bijective, and what
+it uses is a continuous section of $`G \to G / U`
+({name}`TauCeti.exists_continuous_rightCosetFactorization`, Ribes-Zalesskii Prop. 2.2.2): writing
+$`g = w(g) \cdot r(g)` with $`w : G \to U` continuous and $`w(u \cdot g) = u \cdot w(g)`, a
+continuous $`1`-cocycle $`c` of $`U` is spread over $`G` as
 
-```text
+```
 (a g) x = c (w (x * g)) - c (w x),
 ```
 
-which is `TauCeti.ContCohomology.coindCochain1`. This is a continuous `1`-cocycle of `G` with
-values in `Coind_U^G A` whose Shapiro image is `c` up to the explicit coboundary `d⁰ (c (w 1))`
-(`TauCeti.ContCohomology.shapiroCocycles1_coindCocycle1`), and conversely every continuous
-`1`-cocycle `f` of `G` differs from the cochain rebuilt from its Shapiro image by an explicit
-coboundary (`TauCeti.ContCohomology.sub_coindCochain1_mem_B1`). Those two identities make the
-forward map bijective, and because the isomorphism is pinned by its forward direction the section
-formula for the inverse (`TauCeti.ContCohomology.explicitShapiro1_symm_apply`) holds for *every*
+which is {forward}`TauCeti.ContCohomology.coindCochain1`. This is a continuous $`1`-cocycle of $`G`
+with values in $`\operatorname{Coind}_U^G A` whose Shapiro image is $`c` up to the explicit
+coboundary $`d^0 (c (w 1))` ({forward}`TauCeti.ContCohomology.shapiroCocycles1_coindCocycle1`), and
+conversely every continuous $`1`-cocycle $`f` of $`G` differs from the cochain rebuilt from its
+Shapiro image by an explicit coboundary
+({forward}`TauCeti.ContCohomology.sub_coindCochain1_mem_B1`). Those two identities make the forward
+map bijective, and because the isomorphism is pinned by its forward direction the section formula
+for the inverse ({forward}`TauCeti.ContCohomology.explicitShapiro1_symm_apply`) holds for _every_
 such factorization, so there is no separate independence statement to prove.
 
 Degree two is the same argument written in the homogeneous form of
-`TauCeti/RepresentationTheory/Homological/ContCohomology/Homogeneous.lean`, which is what makes it
-manageable: `TauCeti.ContCohomology.coindCochain2` sends a continuous `2`-cocycle `c` of `U` to
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.Homogeneous`, which is what makes
+it manageable: {forward}`TauCeti.ContCohomology.coindCochain2` sends a continuous $`2`-cocycle $`c`
+of $`U` to
 
-```text
+```
 (a (g, h)) y = homogeneous2 c (w y) (w (y * g)) (w (y * g * h)),
 ```
 
-the homogeneous form of `c` read at the three points `y`, `y g`, `y g h` of `G` pushed into `U` by
-`w`. Its cocycle identity is the four-term homogeneous relation
-`TauCeti.ContCohomology.homogeneous2_add_eq_add`, and the comparison of a cocycle with the cochain
-rebuilt from its Shapiro image is the pointwise prism identity
-`TauCeti.ContCohomology.homogeneous2_sub_comp` applied along `w`. Here the factorization is
-required to be
-**normalized**, `w 1 = 1`, which `TauCeti.exists_continuous_rightCosetFactorization` supplies: the
-Shapiro image of the rebuilt cochain is then `c` on the nose
-(`TauCeti.ContCohomology.shapiroCocycles2_coindCocycle2`), where a factorization with `w 1 = s`
-would return the conjugate of `c` by `s` instead. Continuity of both cochains, and of the
-primitives of the coboundaries, in their group arguments follows from joint continuity in the group
-arguments and the point of `G`, because `G` is compact (`Continuous.of_uncurry_coe`).
+the homogeneous form of $`c` read at the three points $`y`, $`y g`, $`y g h` of $`G` pushed into
+$`U` by $`w`. Its cocycle identity is the four-term homogeneous relation
+{name}`TauCeti.ContCohomology.homogeneous2_add_eq_add`, and the comparison of a cocycle with the
+cochain rebuilt from its Shapiro image is the pointwise prism identity
+{name}`TauCeti.ContCohomology.homogeneous2_sub_comp` applied along $`w`. Here the factorization is
+required to be *normalized*, $`w(1) = 1`, which
+{name}`TauCeti.exists_continuous_rightCosetFactorization` supplies: the Shapiro image of the rebuilt
+cochain is then $`c` on the nose ({forward}`TauCeti.ContCohomology.shapiroCocycles2_coindCocycle2`),
+where a factorization with $`w(1) = s` would return the conjugate of $`c` by $`s` instead.
+Continuity of both cochains, and of the primitives of the coboundaries, in their group arguments
+follows from joint continuity in the group arguments and the point of $`G`, because $`G` is compact
+({name}`Continuous.of_uncurry_coe`).
 
 ## Main definitions
 
-* `TauCeti.ContCohomology.constCoind` and `TauCeti.ContCohomology.explicitShapiro0`: the constant
-  coinduced element at a `U`-invariant coefficient, and `H⁰(G, Coind_U^G A) ≃+ H⁰(U, A)`.
-* `TauCeti.ContCohomology.shapiroCocycles1` and `TauCeti.ContCohomology.explicitShapiroMap1`: the
-  forward Shapiro map on continuous `1`-cocycles and on `H¹`.
-* `TauCeti.ContCohomology.shapiroLift`, `TauCeti.ContCohomology.coindCochain1` and
-  `TauCeti.ContCohomology.coindCocycle1`: the inverse cochain built from a continuous right-coset
-  factorization.
-* `TauCeti.ContCohomology.explicitShapiro1`: `H¹(G, Coind_U^G A) ≃+ H¹(U, A)`.
-* `TauCeti.ContCohomology.shapiroCocycles2` and `TauCeti.ContCohomology.explicitShapiroMap2`: the
-  forward Shapiro map on continuous `2`-cocycles and on `H²`.
-* `TauCeti.ContCohomology.coindCochain2` and `TauCeti.ContCohomology.coindCocycle2`: the inverse
-  cochain in degree two, built from a normalized continuous right-coset factorization.
-* `TauCeti.ContCohomology.explicitShapiro2`: `H²(G, Coind_U^G A) ≃+ H²(U, A)`.
+* {forward}`TauCeti.ContCohomology.constCoind` and
+  {forward}`TauCeti.ContCohomology.explicitShapiro0`: the constant coinduced element at a
+  $`U`-invariant coefficient, and $`H^0(G, \operatorname{Coind}_U^G A) \simeq_{+} H^0(U, A)`.
+* {forward}`TauCeti.ContCohomology.shapiroCocycles1` and
+  {forward}`TauCeti.ContCohomology.explicitShapiroMap1`: the forward Shapiro map on continuous
+  $`1`-cocycles and on $`H^1`.
+* {forward}`TauCeti.ContCohomology.shapiroLift`, {forward}`TauCeti.ContCohomology.coindCochain1` and
+  {forward}`TauCeti.ContCohomology.coindCocycle1`: the inverse cochain built from a continuous
+  right-coset factorization.
+* {forward}`TauCeti.ContCohomology.explicitShapiro1`:
+  $`H^1(G, \operatorname{Coind}_U^G A) \simeq_{+} H^1(U, A)`.
+* {forward}`TauCeti.ContCohomology.shapiroCocycles2` and
+  {forward}`TauCeti.ContCohomology.explicitShapiroMap2`: the forward Shapiro map on continuous
+  $`2`-cocycles and on $`H^2`.
+* {forward}`TauCeti.ContCohomology.coindCochain2` and
+  {forward}`TauCeti.ContCohomology.coindCocycle2`: the inverse cochain in degree two, built from a
+  normalized continuous right-coset factorization.
+* {forward}`TauCeti.ContCohomology.explicitShapiro2`:
+  $`H^2(G, \operatorname{Coind}_U^G A) \simeq_{+} H^2(U, A)`.
 
 ## Implementation notes
 
-Degree zero needs only separately continuous multiplication on `G`: a
-`G`-invariant element of the coinduced module is constant, and the constant it takes is
-`U`-invariant. Degrees one and two are where profiniteness and closedness of `U` are used, through
-the continuous factorization; for an *open* `U` the finite transversal `Quotient.out` would already
-suffice, but openness is not assumed anywhere here.
+Degree zero needs only separately continuous multiplication on $`G`: a $`G`-invariant element of the
+coinduced module is constant, and the constant it takes is $`U`-invariant. Degrees one and two are
+where profiniteness and closedness of $`U` are used, through the continuous factorization; for an
+_open_ $`U` the finite transversal {name}`Quotient.out` would already suffice, but openness is not
+assumed anywhere here.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.6.4). Note the
-  terminology trap flagged in the footnote on p. 61: NSW writes `Ind` for what is here the
-  *coinduced* functor.
-* L. Ribes, P. Zalesskii, *Profinite Groups*, Thm. 6.10.5, which uses `Coind` by that name.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.6.4). Note the
+  terminology trap flagged in the footnote on p. 61: NSW writes $`\operatorname{Ind}` for what is
+  here the _coinduced_ functor.
+* L. Ribes, P. Zalesskii, _Profinite Groups_, Thm. 6.10.5, which uses $`\operatorname{Coind}` by
+  that name.
 -/
 
 public section
@@ -108,37 +121,38 @@ variable {G : Type u} [Group G] [TopologicalSpace G] {U : Subgroup G}
   {A : Type v} [AddCommGroup A] [DistribMulAction U A]
 
 variable (G) in
-/-- The constant function at a `U`-invariant coefficient, as an element of `Coind_U^G A`. It is
-the inverse of the degree-zero Shapiro map. -/
+/-- The constant function at a {lean}`U`-invariant coefficient, as an element of
+$`\operatorname{Coind}_U^G A`. It is the inverse of the degree-zero Shapiro map. -/
 def constCoind (a : H0 U A) : DiscreteCoind G U A :=
   DiscreteCoind.mk G U A (fun _ => (a : A)) (IsLocallyConstant.const _)
     (fun u _ => ((FixedPoints.mem_addSubgroup U A (a : A)).1 a.property u).symm)
 
-/-- The coinduced function `constCoind G a` is constant with value `a`. -/
+/-- The coinduced function {lean}`constCoind G a` is constant with value {lean}`a`. -/
 @[simp]
 theorem constCoind_apply (a : H0 U A) (g : G) : constCoind G a g = (a : A) := (rfl)
 
 variable [SeparatelyContinuousMul G]
 
-/-- A `G`-invariant element of `Coind_U^G A` is a constant function: right translation moves `1`
-to every point of `G`. -/
+/-- A {lean}`G`-invariant element of $`\operatorname{Coind}_U^G A` is a constant function: right
+translation moves $`1` to every point of {lean}`G`. -/
 theorem apply_eq_apply_one_of_mem_H0 (f : H0 G (DiscreteCoind G U A)) (g : G) :
     (f : DiscreteCoind G U A) g = (f : DiscreteCoind G U A) 1 :=
   DiscreteCoind.apply_eq_apply_one_of_forall_smul_eq
     ((FixedPoints.mem_addSubgroup G (DiscreteCoind G U A) _).1 f.property) g
 
-/-- The constant coinduced element is `G`-invariant. -/
+/-- The constant coinduced element is {lean}`G`-invariant. -/
 theorem constCoind_mem_H0 (a : H0 U A) : constCoind G a ∈ H0 G (DiscreteCoind G U A) :=
   (FixedPoints.mem_addSubgroup G (DiscreteCoind G U A) (constCoind G a)).2 fun _ =>
     DiscreteCoind.ext fun _ => by simp
 
 variable (G U A) in
-/-- **Shapiro's lemma in degree zero**, `H⁰(G, Coind_U^G A) ≅ H⁰(U, A)`, by evaluation at `1`.
+/-- *Shapiro's lemma in degree zero*, $`H^0(G, \operatorname{Coind}_U^G A) \cong H^0(U, A)`, by
+evaluation at $`1`.
 
-A `G`-invariant element of the coinduced module is constant and the constant it takes is
-`U`-invariant; conversely a `U`-invariant `a : A` is `TauCeti.ContCohomology.constCoind`. Only
-separate continuity of multiplication on `G` is used: neither compactness of `G` nor closedness
-of `U` enters in this degree. -/
+A {lean}`G`-invariant element of the coinduced module is constant and the constant it takes is
+{lean}`U`-invariant; conversely a {lean}`U`-invariant $`a : A` is
+{name}`TauCeti.ContCohomology.constCoind`. Only separate continuity of multiplication on {lean}`G`
+is used: neither compactness of {lean}`G` nor closedness of {lean}`U` enters in this degree. -/
 def explicitShapiro0 : H0 G (DiscreteCoind G U A) ≃+ H0 U A where
   toFun f := ⟨(f : DiscreteCoind G U A) 1, (FixedPoints.mem_addSubgroup U A _).2 fun u => by
     rw [← DiscreteCoind.apply_coe, apply_eq_apply_one_of_mem_H0 f]⟩
@@ -148,19 +162,21 @@ def explicitShapiro0 : H0 G (DiscreteCoind G U A) ≃+ H0 U A where
   right_inv a := Subtype.ext (constCoind_apply a 1)
   map_add' _ _ := (rfl)
 
-/-- The degree-zero Shapiro map evaluates a `G`-invariant coinduced function at `1`. -/
+/-- The degree-zero Shapiro map evaluates a {lean}`G`-invariant coinduced function at $`1`. -/
 @[simp]
 theorem explicitShapiro0_apply (f : H0 G (DiscreteCoind G U A)) :
     (explicitShapiro0 G U A f : A) = (f : DiscreteCoind G U A) 1 := (rfl)
 
-/-- The inverse degree-zero Shapiro map sends `a ∈ A^U` to the constant function with value `a`. -/
+/-- The inverse degree-zero Shapiro map sends $`a \in A^U` to the constant function with value
+{lean}`a`. -/
 @[simp]
 theorem explicitShapiro0_symm_apply (a : H0 U A) :
     ((explicitShapiro0 G U A).symm a : DiscreteCoind G U A) = constCoind G a := (rfl)
 
 variable (G U A) in
 /-- The degree-zero Shapiro isomorphism is the compatible-pair pullback along the inclusion
-`U ↪ G` and evaluation at `1`, like the forward Shapiro maps in degrees one and two. -/
+$`U \hookrightarrow G` and evaluation at $`1`, like the forward Shapiro maps in degrees one and two.
+-/
 theorem explicitShapiro0_eq_explicitMap0 (f : H0 G (DiscreteCoind G U A)) :
     explicitShapiro0 G U A f =
       explicitMap0 G (DiscreteCoind G U A) (ContinuousMonoidHom.subgroupSubtype U : U →* G)
@@ -174,13 +190,13 @@ section Lift
 
 variable {G : Type u} [Group G] {U : Subgroup G} {A : Type v} (w : G → U) (c : U → A)
 
-/-- The `0`-cochain `y ↦ c (w y)` transporting a `1`-cocycle `c` of `U` along a factorization `w`
-of `G` over the right cosets of `U`. Its failure of `U`-equivariance is `c` itself
-(`TauCeti.ContCohomology.shapiroLift_mul`), which is why its right-translation differences carry a
-nonzero class. -/
+/-- The $`0`-cochain {lean}`fun y => c (w y)` transporting a $`1`-cocycle {lean}`c` of {lean}`U`
+along a factorization {lean}`w` of {lean}`G` over the right cosets of {lean}`U`. Its failure of
+{lean}`U`-equivariance is {lean}`c` itself ({forward}`TauCeti.ContCohomology.shapiroLift_mul`),
+which is why its right-translation differences carry a nonzero class. -/
 def shapiroLift : G → A := fun y => c (w y)
 
-/-- The lift `shapiroLift w c` is `y ↦ c (w y)`. -/
+/-- The lift {lean}`shapiroLift w c` is {lean}`fun y => c (w y)`. -/
 @[simp]
 theorem shapiroLift_apply (y : G) : shapiroLift w c y = c (w y) := (rfl)
 
@@ -188,14 +204,14 @@ theorem shapiroLift_apply (y : G) : shapiroLift w c y = c (w y) := (rfl)
 theorem continuous_shapiroLift [TopologicalSpace G] [TopologicalSpace A] (hw : Continuous w)
     (hc : Continuous c) : Continuous (shapiroLift w c) := hc.comp hw
 
-/-- The failure of `U`-equivariance of the lift of a `1`-cocycle is the cocycle itself. -/
+/-- The failure of {lean}`U`-equivariance of the lift of a $`1`-cocycle is the cocycle itself. -/
 theorem shapiroLift_mul [AddCommGroup A] [DistribMulAction U A]
     (hwmul : ∀ (u : U) (g : G), w ((u : G) * g) = u * w g)
     (hc : groupCohomology.IsCocycle₁ c) (u : U) (y : G) :
     shapiroLift w c ((u : G) * y) = u • shapiroLift w c y + c u := by
   simp only [shapiroLift_apply, hwmul u y, hc u (w y)]
 
-/-- The right-translation difference of the lift along `w` is continuous. -/
+/-- The right-translation difference of the lift along {lean}`w` is continuous. -/
 private theorem continuous_shapiroLift_sub [TopologicalSpace G] [ContinuousMul G]
     [AddCommGroup A] [TopologicalSpace A] [IsTopologicalAddGroup A] (hw : Continuous w)
     (hc : Continuous c) (g : G) :
@@ -203,7 +219,7 @@ private theorem continuous_shapiroLift_sub [TopologicalSpace G] [ContinuousMul G
   ((continuous_shapiroLift w c hw hc).comp (continuous_mul_const g)).sub
     (continuous_shapiroLift w c hw hc)
 
-/-- The right-translation difference of the lift of a `1`-cocycle is `U`-equivariant. -/
+/-- The right-translation difference of the lift of a $`1`-cocycle is {lean}`U`-equivariant. -/
 private theorem shapiroLift_sub_mul [AddCommGroup A] [DistribMulAction U A]
     (hwmul : ∀ (u : U) (g : G), w ((u : G) * g) = u * w g)
     (hccoc : groupCohomology.IsCocycle₁ c) (g : G) (u : U) (x : G) :
@@ -220,10 +236,11 @@ section Compatibility
 variable (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (U : Subgroup G)
   (A : Type v) [AddCommGroup A] [DistribMulAction U A]
 
-/-- Evaluation at `1` is a compatible coefficient map for the inclusion `U ↪ G`: this is the
-hypothesis of `TauCeti.ContCohomology.explicitMap1` that the Shapiro map is the instance of. It is
-a named theorem rather than an inline use of `TauCeti.DiscreteCoind.eval_smul` because the
-inclusion has to be spelled as `ContinuousMonoidHom.subgroupSubtype`. -/
+/-- Evaluation at $`1` is a compatible coefficient map for the inclusion $`U \hookrightarrow G`:
+this is the hypothesis of {name}`TauCeti.ContCohomology.explicitMap1` that the Shapiro map is the
+instance of. It is a named theorem rather than an inline use of
+{name}`TauCeti.DiscreteCoind.eval_smul` because the inclusion has to be spelled as
+{name}`ContinuousMonoidHom.subgroupSubtype`. -/
 theorem eval_subgroupSubtype_smul (u : U) (f : DiscreteCoind G U A) :
     DiscreteCoind.eval G U A (ContinuousMonoidHom.subgroupSubtype U u • f) =
       u • DiscreteCoind.eval G U A f :=
@@ -237,14 +254,15 @@ variable (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   (U : Subgroup G) (A : Type v) [AddCommGroup A] [TopologicalSpace A] [DiscreteTopology A]
   [DistribMulAction U A]
 
-/-- **The forward Shapiro map on continuous `1`-cocycles**: restrict a continuous `1`-cocycle of
-`G` with coefficients in `Coind_U^G A` to `U`, and evaluate its values at `1`. -/
+/-- *The forward Shapiro map on continuous $`1`-cocycles*: restrict a continuous $`1`-cocycle of
+{lean}`G` with coefficients in $`\operatorname{Coind}_U^G A` to {lean}`U`, and evaluate its values
+at $`1`. -/
 noncomputable abbrev shapiroCocycles1 : Z1 G (DiscreteCoind G U A) →+ Z1 U A :=
   cocyclesMap1 G (DiscreteCoind G U A) U A (ContinuousMonoidHom.subgroupSubtype U)
     (DiscreteCoind.eval G U A) DiscreteCoind.continuous_eval (eval_subgroupSubtype_smul G U A)
 
-/-- The Shapiro map on `1`-cocycles restricts a cocycle `f` to `U` and evaluates at `1`: `u ↦ f u
-1`. -/
+/-- The Shapiro map on $`1`-cocycles restricts a cocycle {lean}`f` to {lean}`U` and evaluates at
+$`1`: {lean}`fun u : U => (f : G → DiscreteCoind G U A) u 1`. -/
 @[simp]
 theorem shapiroCocycles1_apply (f : Z1 G (DiscreteCoind G U A)) (u : U) :
     (shapiroCocycles1 G U A f : U → A) u = (f : G → DiscreteCoind G U A) (u : G) 1 := by
@@ -256,23 +274,25 @@ variable {G U A} (w : G → U) (c : U → A) (hw : Continuous w)
   (hwmul : ∀ (u : U) (g : G), w ((u : G) * g) = u * w g) (hccont : Continuous c)
   (hccoc : groupCohomology.IsCocycle₁ c)
 
-/-- **The inverse Shapiro cochain in degree one.** From a continuous `1`-cocycle `c` of `U` and a
-continuous factorization `w` of `G` over the right cosets of `U`, the `1`-cochain of `G` with
-coefficients in `Coind_U^G A` whose value at `g` is the right-translation difference
-`x ↦ c (w (x * g)) - c (w x)` of `TauCeti.ContCohomology.shapiroLift`. -/
+/-- *The inverse Shapiro cochain in degree one.* From a continuous $`1`-cocycle {lean}`c` of
+{lean}`U` and a continuous factorization {lean}`w` of {lean}`G` over the right cosets of {lean}`U`,
+the $`1`-cochain of {lean}`G` with coefficients in $`\operatorname{Coind}_U^G A` whose value at
+{lean}`g` is the right-translation difference {lean}`fun x => c (w (x * g)) - c (w x)` of
+{name}`TauCeti.ContCohomology.shapiroLift`. -/
 noncomputable def coindCochain1 (g : G) : DiscreteCoind G U A :=
   DiscreteCoind.mk G U A (fun x => shapiroLift w c (x * g) - shapiroLift w c x)
     ((IsLocallyConstant.iff_continuous _).2 (continuous_shapiroLift_sub w c hw hccont g))
     (shapiroLift_sub_mul w c hwmul hccoc g)
 
-/-- The inverse Shapiro cochain sends `g` to the function `x ↦ c (w (x * g)) - c (w x)`. -/
+/-- The inverse Shapiro cochain sends {lean}`g` to the function
+{lean}`fun x => c (w (x * g)) - c (w x)`. -/
 @[simp]
 theorem coindCochain1_apply (g x : G) :
     coindCochain1 w c hw hwmul hccont hccoc g x = c (w (x * g)) - c (w x) := (rfl)
 
-/-- The inverse Shapiro cochain of a `1`-coboundary of `U` is a `1`-coboundary of `G`, with the
-primitive `x ↦ w x • α` in `Coind_U^G A`. This is what makes the inverse construction descend to
-cohomology. -/
+/-- The inverse Shapiro cochain of a $`1`-coboundary of {lean}`U` is a $`1`-coboundary of {lean}`G`,
+with the primitive $`x \mapsto w x \cdot \alpha` in $`\operatorname{Coind}_U^G A`. This is what
+makes the inverse construction descend to cohomology. -/
 theorem coindCochain1_mem_B1_of_mem_B1 (hcB : c ∈ B1 U A) :
     coindCochain1 w c hw hwmul hccont hccoc ∈ B1 G (DiscreteCoind G U A) := by
   obtain ⟨α, hα⟩ := mem_B1_iff.1 hcB
@@ -288,9 +308,10 @@ theorem coindCochain1_mem_B1_of_mem_B1 (hcB : c ∈ B1 U A) :
     DiscreteCoind.mk_apply, coindCochain1_apply, ← hα]
   abel
 
-/-- **Every continuous `1`-cocycle of `G` is rebuilt from its Shapiro image**, up to the explicit
-coboundary whose primitive is `y ↦ (f y) 1 - c (w y)`, where `c` is the Shapiro image of `f`. With
-`TauCeti.ContCohomology.shapiroCocycles1_coindCocycle1` this is what makes the Shapiro map
+/-- *Every continuous $`1`-cocycle of {lean}`G` is rebuilt from its Shapiro image*, up to the
+explicit coboundary whose primitive is {lean}`fun y => (f : G → DiscreteCoind G U A) y 1 - c (w y)`,
+where {lean}`c` is the Shapiro image of {lean}`f`. With
+{forward}`TauCeti.ContCohomology.shapiroCocycles1_coindCocycle1` this is what makes the Shapiro map
 bijective. -/
 theorem sub_coindCochain1_mem_B1 (f : Z1 G (DiscreteCoind G U A))
     (hfc : (shapiroCocycles1 G U A f : U → A) = c) :
@@ -319,8 +340,10 @@ theorem sub_coindCochain1_mem_B1 (f : Z1 G (DiscreteCoind G U A))
 
 variable [CompactSpace G]
 
-/-- For a compact group `G`, the inverse Shapiro `1`-cochain of a continuous `1`-cocycle `c` of
-`U` is a continuous `1`-cocycle of `G` with coefficients in `Coind_U^G A`. -/
+/-- For a compact group {lean}`G`, the inverse Shapiro $`1`-cochain of a continuous $`1`-cocycle
+{lean}`c` of {lean}`U` is a continuous $`1`-cocycle of {lean}`G` with coefficients in
+$`\operatorname{Coind}_U^G A`.
+-/
 theorem coindCochain1_mem_Z1 :
     coindCochain1 w c hw hwmul hccont hccoc ∈ Z1 G (DiscreteCoind G U A) := by
   have hL := continuous_shapiroLift w c hw hccont
@@ -332,19 +355,19 @@ theorem coindCochain1_mem_Z1 :
       ← mul_assoc]
     abel
 
-/-- **The inverse Shapiro cochain, as a continuous `1`-cocycle.** -/
+/-- *The inverse Shapiro cochain, as a continuous $`1`-cocycle.* -/
 noncomputable def coindCocycle1 : Z1 G (DiscreteCoind G U A) :=
   ⟨coindCochain1 w c hw hwmul hccont hccoc, coindCochain1_mem_Z1 w c hw hwmul hccont hccoc⟩
 
-/-- The underlying cochain of the inverse Shapiro `1`-cocycle is `coindCochain1`. -/
+/-- The underlying cochain of the inverse Shapiro $`1`-cocycle is {name}`coindCochain1`. -/
 @[simp]
 theorem coe_coindCocycle1 :
     (coindCocycle1 w c hw hwmul hccont hccoc : G → DiscreteCoind G U A) =
       coindCochain1 w c hw hwmul hccont hccoc := (rfl)
 
-/-- **The Shapiro image of the inverse cochain is the cocycle it was built from**, up to the
-explicit coboundary of `c (w 1)`. That correction term is what makes a normalisation `w 1 = 1`
-unnecessary: it is a coboundary whatever the factorization does at `1`. -/
+/-- *The Shapiro image of the inverse cochain is the cocycle it was built from*, up to the explicit
+coboundary of {lean}`c (w 1)`. That correction term is what makes a normalisation {lean}`w 1 = 1`
+unnecessary: it is a coboundary whatever the factorization does at $`1`. -/
 theorem shapiroCocycles1_coindCocycle1 :
     (shapiroCocycles1 G U A (coindCocycle1 w c hw hwmul hccont hccoc) : U → A) =
       c + d0 U A (c (w 1)) := by
@@ -361,19 +384,20 @@ section Equivalence
 
 variable [CompactSpace G] [ContinuousSMul U A]
 
-/-- **The forward Shapiro map on `H¹`**, the compatible-pair pullback along the inclusion `U ↪ G`
-and evaluation at `1`. `TauCeti.ContCohomology.explicitShapiro1` upgrades it to an isomorphism. -/
+/-- *The forward Shapiro map on $`H^1`*, the compatible-pair pullback along the inclusion
+$`U \hookrightarrow G` and evaluation at $`1`. {forward}`TauCeti.ContCohomology.explicitShapiro1`
+upgrades it to an isomorphism. -/
 noncomputable abbrev explicitShapiroMap1 : H1 G (DiscreteCoind G U A) →+ H1 U A :=
   explicitMap1 G (DiscreteCoind G U A) U A (ContinuousMonoidHom.subgroupSubtype U)
     (DiscreteCoind.eval G U A) DiscreteCoind.continuous_eval (eval_subgroupSubtype_smul G U A)
 
 variable [TotallyDisconnectedSpace G]
 
-/-- **The forward Shapiro map in degree one is bijective**, which is Shapiro's lemma. Surjectivity
-is `TauCeti.ContCohomology.shapiroCocycles1_coindCocycle1` and injectivity combines
-`TauCeti.ContCohomology.sub_coindCochain1_mem_B1` with
-`TauCeti.ContCohomology.coindCochain1_mem_B1_of_mem_B1`; both run on a continuous right-coset
-factorization, which is where closedness of `U` and profiniteness of `G` are used. -/
+/-- *The forward Shapiro map in degree one is bijective*, which is Shapiro's lemma. Surjectivity
+is {name}`TauCeti.ContCohomology.shapiroCocycles1_coindCocycle1` and injectivity combines
+{name}`TauCeti.ContCohomology.sub_coindCochain1_mem_B1` with
+{name}`TauCeti.ContCohomology.coindCochain1_mem_B1_of_mem_B1`; both run on a continuous right-coset
+factorization, which is where closedness of {lean}`U` and profiniteness of {lean}`G` are used. -/
 theorem bijective_explicitShapiroMap1 (hU : IsClosed (U : Set G)) :
     Function.Bijective (explicitShapiroMap1 G U A) := by
   obtain ⟨w, -, hw, -, -, hwmul, -, -⟩ := exists_continuous_rightCosetFactorization U hU
@@ -406,21 +430,22 @@ theorem bijective_explicitShapiroMap1 (hU : IsClosed (U : Set G)) :
       rw [hsub]
       exact mem_B1_iff.2 ⟨_, fun g => (d0_apply _ g).symm⟩
 
-/-- **Shapiro's lemma in degree one**, `H¹(G, Coind_U^G A) ≅ H¹(U, A)`, for a profinite `G` and a
-closed subgroup `U`. The forward map is restriction to `U` followed by evaluation at `1`, and it
-involves no choice; the continuous section of `G → G ⧸ U` is used only to prove it bijective. -/
+/-- *Shapiro's lemma in degree one*, $`H^1(G, \operatorname{Coind}_U^G A) \cong H^1(U, A)`, for a
+profinite {lean}`G` and a closed subgroup {lean}`U`. The forward map is restriction to {lean}`U`
+followed by evaluation at $`1`, and it involves no choice; the continuous section of $`G \to G / U`
+is used only to prove it bijective. -/
 noncomputable def explicitShapiro1 (hU : IsClosed (U : Set G)) :
     H1 G (DiscreteCoind G U A) ≃+ H1 U A :=
   AddEquiv.ofBijective (explicitShapiroMap1 G U A) (bijective_explicitShapiroMap1 G U A hU)
 
-/-- `explicitShapiro1` is the forward Shapiro map `explicitShapiroMap1` on `H¹`. -/
+/-- {name}`explicitShapiro1` is the forward Shapiro map {name}`explicitShapiroMap1` on $`H^1`. -/
 @[simp]
 theorem explicitShapiro1_apply (hU : IsClosed (U : Set G)) (x : H1 G (DiscreteCoind G U A)) :
     explicitShapiro1 G U A hU x = explicitShapiroMap1 G U A x := (rfl)
 
-/-- The inverse of the Shapiro isomorphism is the section formula, for **every** continuous
-right-coset factorization of `G` over `U`. Since the equivalence is pinned by its forward
-direction, independence of the factorization needs no separate proof. -/
+/-- The inverse of the Shapiro isomorphism is the section formula, for *every* continuous
+right-coset factorization of {lean}`G` over {lean}`U`. Since the equivalence is pinned by its
+forward direction, independence of the factorization needs no separate proof. -/
 theorem explicitShapiro1_symm_apply (hU : IsClosed (U : Set G)) {w : G → U} (hw : Continuous w)
     (hwmul : ∀ (u : U) (g : G), w ((u : G) * g) = u * w g) (c : Z1 U A) :
     (explicitShapiro1 G U A hU).symm (c : H1 U A) =
@@ -448,16 +473,16 @@ section DegreeTwo
 variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   {U : Subgroup G} {A : Type v} [AddCommGroup A] [DistribMulAction U A]
 
-/-- The homogeneous form of a `2`-cochain with coinduced coefficients, evaluated at `1`, recovers
-the cochain along the three points `y`, `y g`, `y g h`. -/
+/-- The homogeneous form of a $`2`-cochain with coinduced coefficients, evaluated at $`1`, recovers
+the cochain along the three points {lean}`y`, $`y g`, $`y g h`. -/
 theorem homogeneous2_apply_one (f : G × G → DiscreteCoind G U A) (y g h : G) :
     (homogeneous2 f y (y * g) (y * g * h) : DiscreteCoind G U A) 1 = f (g, h) y := by
   have hy : y⁻¹ * (y * g) = g := by group
   have hyg : (y * g)⁻¹ * (y * g * h) = h := by group
   rw [homogeneous2_apply, hy, hyg, DiscreteCoind.coe_smul, one_mul]
 
-/-- At a point of `U` the homogeneous form of a `2`-cochain with coinduced coefficients is
-evaluated at `1` by the defining equivariance. This is the shape in which its continuity is
+/-- At a point of {lean}`U` the homogeneous form of a $`2`-cochain with coinduced coefficients is
+evaluated at $`1` by the defining equivariance. This is the shape in which its continuity is
 read off. -/
 theorem homogeneous2_coe_apply_one (f : G × G → DiscreteCoind G U A) (u : U) (h₁ h₂ : G) :
     (homogeneous2 f (u : G) h₁ h₂ : DiscreteCoind G U A) 1 =
@@ -468,9 +493,10 @@ section Primitive
 
 variable (w : G → U)
 
-/-- The `A`-valued function assembling the primitive that rebuilds a continuous `2`-cocycle of `G`
-from its Shapiro image: the comparison function
-`TauCeti.ContCohomology.homogeneousHomotopy2` of `f` along `w`, evaluated at `1`. -/
+/-- The {lean}`A`-valued function assembling the primitive that rebuilds a continuous $`2`-cocycle
+of {lean}`G` from its Shapiro image: the comparison function
+{name}`TauCeti.ContCohomology.homogeneousHomotopy2` of {lean}`f` along {lean}`w`, evaluated at $`1`.
+-/
 private noncomputable def shapiroPrimitive2 (f : G × G → DiscreteCoind G U A) (p : G × G) : A :=
   (homogeneousHomotopy2 f (fun x : G => ((w x : U) : G)) p.1 p.2 : DiscreteCoind G U A) 1
 
@@ -479,8 +505,8 @@ private theorem shapiroPrimitive2_eq (f : G × G → DiscreteCoind G U A) (a b :
     shapiroPrimitive2 w f (a, b) =
       (homogeneousHomotopy2 f (fun x : G => ((w x : U) : G)) a b : DiscreteCoind G U A) 1 := (rfl)
 
-/-- The primitive is `U`-equivariant in its two arguments jointly, which is what makes each of its
-sections an element of the coinduced module. -/
+/-- The primitive is {lean}`U`-equivariant in its two arguments jointly, which is what makes each of
+its sections an element of the coinduced module. -/
 private theorem shapiroPrimitive2_smul (hwmul : ∀ (u : U) (g : G), w ((u : G) * g) = u * w g)
     (f : G × G → DiscreteCoind G U A) (u : U) (a b : G) :
     shapiroPrimitive2 w f ((u : G) * a, (u : G) * b) = u • shapiroPrimitive2 w f (a, b) := by
@@ -496,14 +522,15 @@ end Primitive
 
 variable (G) (U) (A) [TopologicalSpace A] [DiscreteTopology A]
 
-/-- **The forward Shapiro map on continuous `2`-cocycles**: restrict a continuous `2`-cocycle of
-`G` with coefficients in `Coind_U^G A` to `U`, and evaluate its values at `1`. -/
+/-- *The forward Shapiro map on continuous $`2`-cocycles*: restrict a continuous $`2`-cocycle of
+{lean}`G` with coefficients in $`\operatorname{Coind}_U^G A` to {lean}`U`, and evaluate its values
+at $`1`. -/
 noncomputable def shapiroCocycles2 : Z2 G (DiscreteCoind G U A) →+ Z2 U A :=
   cocyclesMap2 G (DiscreteCoind G U A) U A (ContinuousMonoidHom.subgroupSubtype U)
     (DiscreteCoind.eval G U A) DiscreteCoind.continuous_eval (eval_subgroupSubtype_smul G U A)
 
-/-- The Shapiro map on `2`-cocycles restricts a cocycle `f` to `U × U` and evaluates at `1`: `(u, v)
-↦ f (u, v) 1`. -/
+/-- The Shapiro map on $`2`-cocycles restricts a cocycle {lean}`f` to $`U \times U` and evaluates at
+$`1`: $`(u, v) \mapsto f(u, v)(1)`. -/
 @[simp]
 theorem shapiroCocycles2_apply (f : Z2 G (DiscreteCoind G U A)) (u v : U) :
     (shapiroCocycles2 G U A f : U × U → A) (u, v) =
@@ -512,9 +539,9 @@ theorem shapiroCocycles2_apply (f : Z2 G (DiscreteCoind G U A)) (u v : U) :
 
 variable {G U A}
 
-/-- **The Shapiro image has the restricted homogeneous form.** Read at points of `U` and evaluated
-at `1`, the homogeneous form of a continuous `2`-cocycle of `G` with coinduced coefficients is the
-homogeneous form of its Shapiro image. -/
+/-- *The Shapiro image has the restricted homogeneous form.* Read at points of {lean}`U` and
+evaluated at $`1`, the homogeneous form of a continuous $`2`-cocycle of {lean}`G` with coinduced
+coefficients is the homogeneous form of its Shapiro image. -/
 theorem homogeneous2_shapiroCocycles2 (f : Z2 G (DiscreteCoind G U A)) (u₀ u₁ u₂ : U) :
     homogeneous2 (shapiroCocycles2 G U A f : U × U → A) u₀ u₁ u₂ =
       (homogeneous2 (f : G × G → DiscreteCoind G U A) (u₀ : G) (u₁ : G) (u₂ : G) :
@@ -529,11 +556,12 @@ variable [ContinuousSMul U A]
 variable (w : G → U) (c : U × U → A) (hw : Continuous w)
   (hwmul : ∀ (u : U) (g : G), w ((u : G) * g) = u * w g) (hccont : Continuous c)
 
-/-- **The inverse Shapiro cochain in degree two.** From a continuous `2`-cochain `c` of `U` and a
-continuous factorization `w` of `G` over the right cosets of `U`, the `2`-cochain of `G` with
-coefficients in `Coind_U^G A` whose value at `(g, h)` is the function
-`y ↦ homogeneous2 c (w y) (w (y * g)) (w (y * g * h))`: the homogeneous form of `c` read at the
-three points `y`, `y g`, `y g h` of `G` pushed into `U` by `w`. -/
+/-- *The inverse Shapiro cochain in degree two.* From a continuous $`2`-cochain {lean}`c` of
+{lean}`U` and a continuous factorization {lean}`w` of {lean}`G` over the right cosets of {lean}`U`,
+the $`2`-cochain of {lean}`G` with coefficients in $`\operatorname{Coind}_U^G A` whose value at
+$`(g, h)` is the function $`y \mapsto \operatorname{homogeneous2}(c, w(y), w(y g), w(y g h))`: the
+homogeneous form of {lean}`c` read at the three points $`y`, $`y g`, $`y g h` of {lean}`G` pushed
+into {lean}`U` by {lean}`w`. -/
 noncomputable def coindCochain2 (q : G × G) : DiscreteCoind G U A :=
   DiscreteCoind.mk G U A (fun y => homogeneous2 c (w y) (w (y * q.1)) (w (y * q.1 * q.2)))
     ((IsLocallyConstant.iff_continuous _).2 (continuous_homogeneous2 hccont hw
@@ -545,16 +573,16 @@ noncomputable def coindCochain2 (q : G × G) : DiscreteCoind G U A :=
       rw [h2, h1, hwmul u y, hwmul u (y * q.1), hwmul u (y * q.1 * q.2)]
       exact homogeneous2_smul c u (w y) (w (y * q.1)) (w (y * q.1 * q.2)))
 
-/-- The inverse Shapiro `2`-cochain sends `(g, h)` to the function `y ↦ homogeneous2 c (w y) (w (y *
-g)) (w (y * g * h))`. -/
+/-- The inverse Shapiro $`2`-cochain sends $`(g, h)` to the function
+$`y \mapsto \operatorname{homogeneous2}(c, w(y), w(y g), w(y g h))`. -/
 @[simp]
 theorem coindCochain2_apply (g h y : G) :
     coindCochain2 w c hw hwmul hccont (g, h) y =
       homogeneous2 c (w y) (w (y * g)) (w (y * g * h)) := (rfl)
 
-/-- The inverse Shapiro cochain satisfies the `2`-cocycle identity: at each `y` it is the
-four-term homogeneous relation for `c` at the four points `w y`, `w (y g)`, `w (y g h)`,
-`w (y g h j)`. -/
+/-- The inverse Shapiro cochain satisfies the $`2`-cocycle identity: at each $`y` it is the
+four-term homogeneous relation for {lean}`c` at the four points $`w(y)`, $`w(y g)`, $`w(y g h)`,
+$`w(y g h j)`. -/
 theorem isCocycle₂_coindCochain2 (hccoc : groupCohomology.IsCocycle₂ c) :
     groupCohomology.IsCocycle₂ (coindCochain2 w c hw hwmul hccont) := by
   intro g h j
@@ -566,7 +594,7 @@ theorem isCocycle₂_coindCochain2 (hccoc : groupCohomology.IsCocycle₂ c) :
   exact (homogeneous2_add_eq_add hccoc (w y) (w (y * g)) (w (y * g * h))
     (w (y * g * h * j))).symm
 
-/-- Continuity of the primitive: both of its terms evaluate the cocycle at `1`, by the defining
+/-- Continuity of the primitive: both of its terms evaluate the cocycle at $`1`, by the defining
 equivariance of the coinduced module. -/
 private theorem continuous_shapiroPrimitive2 (hw : Continuous w) (f : G × G → DiscreteCoind G U A)
     (hf : Continuous f) : Continuous (shapiroPrimitive2 w f) := by
@@ -590,8 +618,10 @@ private theorem continuous_shapiroPrimitive2 (hw : Continuous w) (f : G × G →
 
 variable [CompactSpace G]
 
-/-- For a compact group `G`, the inverse Shapiro `2`-cochain of a continuous `2`-cocycle `c` of
-`U` is a continuous `2`-cocycle of `G` with coefficients in `Coind_U^G A`. -/
+/-- For a compact group {lean}`G`, the inverse Shapiro $`2`-cochain of a continuous $`2`-cocycle
+{lean}`c` of {lean}`U` is a continuous $`2`-cocycle of {lean}`G` with coefficients in
+$`\operatorname{Coind}_U^G A`.
+-/
 theorem coindCochain2_mem_Z2 (hccoc : groupCohomology.IsCocycle₂ c) :
     coindCochain2 w c hw hwmul hccont ∈ Z2 G (DiscreteCoind G U A) := by
   refine mem_Z2_iff.2 ⟨Continuous.of_uncurry_coe ?_,
@@ -602,20 +632,20 @@ theorem coindCochain2_mem_Z2 (hccoc : groupCohomology.IsCocycle₂ c) :
     (hw.comp (hg.mul (continuous_snd.comp continuous_fst)))).congr fun ⟨⟨g, h⟩, y⟩ => ?_
   simp only [Function.uncurry_apply_pair, coindCochain2_apply, Function.comp_apply, Pi.mul_apply]
 
-/-- **The inverse Shapiro cochain, as a continuous `2`-cocycle.** -/
+/-- *The inverse Shapiro cochain, as a continuous $`2`-cocycle.* -/
 noncomputable def coindCocycle2 (hccoc : groupCohomology.IsCocycle₂ c) :
     Z2 G (DiscreteCoind G U A) :=
   ⟨coindCochain2 w c hw hwmul hccont, coindCochain2_mem_Z2 w c hw hwmul hccont hccoc⟩
 
-/-- The underlying cochain of the inverse Shapiro `2`-cocycle is `coindCochain2`. -/
+/-- The underlying cochain of the inverse Shapiro $`2`-cocycle is {name}`coindCochain2`. -/
 @[simp]
 theorem coe_coindCocycle2 (hccoc : groupCohomology.IsCocycle₂ c) :
     (coindCocycle2 w c hw hwmul hccont hccoc : G × G → DiscreteCoind G U A) =
       coindCochain2 w c hw hwmul hccont := (rfl)
 
-/-- **The Shapiro image of the inverse cochain is the cocycle it was built from.** Unlike degree
-one there is no correction term: a normalized factorization is the identity on `U`, so the three
-points read by the inverse cochain at `y = 1` are `1`, `u₁` and `u₁ u₂`. -/
+/-- *The Shapiro image of the inverse cochain is the cocycle it was built from.* Unlike degree one
+there is no correction term: a normalized factorization is the identity on {lean}`U`, so the three
+points read by the inverse cochain at $`y = 1` are $`1`, $`u_1` and $`u_1 u_2`. -/
 theorem shapiroCocycles2_coindCocycle2 (hccoc : groupCohomology.IsCocycle₂ c) (hw1 : w 1 = 1) :
     (shapiroCocycles2 G U A (coindCocycle2 w c hw hwmul hccont hccoc) : U × U → A) = c := by
   have hwu : ∀ u : U, w (u : G) = u := fun u => by
@@ -628,9 +658,10 @@ theorem shapiroCocycles2_coindCocycle2 (hccoc : groupCohomology.IsCocycle₂ c) 
     hwu (u₁ * u₂), homogeneous2_one_left]
   simp
 
-/-- The inverse Shapiro cochain of a `2`-coboundary of `U` is a `2`-coboundary of `G`, with the
-primitive `y ↦ homogeneous1 α (w y) (w (y * g))` built from a primitive `α` of `c`. This is what
-makes the inverse construction descend to cohomology. -/
+/-- The inverse Shapiro cochain of a $`2`-coboundary of {lean}`U` is a $`2`-coboundary of {lean}`G`,
+with the primitive $`y \mapsto \operatorname{homogeneous1}(\alpha, w(y), w(y g))` built from a
+primitive $`\alpha` of {lean}`c`. This is what makes the inverse construction descend to cohomology.
+-/
 theorem coindCochain2_mem_B2_of_mem_B2 (hcB : c ∈ B2 U A) :
     coindCochain2 w c hw hwmul hccont ∈ B2 G (DiscreteCoind G U A) := by
   obtain ⟨α, hαcont, hα⟩ := mem_B2_iff.1 hcB
@@ -655,10 +686,10 @@ theorem coindCochain2_mem_B2_of_mem_B2 (hcB : c ∈ B2 U A) :
     have hy : y * (g * h) = y * g * h := by group
     rw [hy, homogeneous2_d1]
 
-/-- **Every continuous `2`-cocycle of `G` is rebuilt from its Shapiro image**, up to the explicit
-coboundary whose primitive is the comparison function of
-`TauCeti.ContCohomology.homogeneous2_sub_comp` along `w`, evaluated at `1`. With
-`TauCeti.ContCohomology.shapiroCocycles2_coindCocycle2` this is what makes the Shapiro map
+/-- *Every continuous $`2`-cocycle of {lean}`G` is rebuilt from its Shapiro image*, up to the
+explicit coboundary whose primitive is the comparison function of
+{name}`TauCeti.ContCohomology.homogeneous2_sub_comp` along {lean}`w`, evaluated at $`1`. With
+{name}`TauCeti.ContCohomology.shapiroCocycles2_coindCocycle2` this is what makes the Shapiro map
 bijective. -/
 theorem sub_coindCochain2_mem_B2 (f : Z2 G (DiscreteCoind G U A))
     (hfc : (shapiroCocycles2 G U A f : U × U → A) = c) :
@@ -701,25 +732,26 @@ section Equivalence
 
 variable (G U A) [CompactSpace G] [ContinuousSMul U A]
 
-/-- **The forward Shapiro map on `H²`**, the compatible-pair pullback along the inclusion `U ↪ G`
-and evaluation at `1`. `TauCeti.ContCohomology.explicitShapiro2` upgrades it to an
-isomorphism. -/
+/-- *The forward Shapiro map on $`H^2`*, the compatible-pair pullback along the inclusion
+$`U \hookrightarrow G` and evaluation at $`1`. {forward}`TauCeti.ContCohomology.explicitShapiro2`
+upgrades it to an isomorphism. -/
 noncomputable def explicitShapiroMap2 : H2 G (DiscreteCoind G U A) →+ H2 U A :=
   explicitMap2 G (DiscreteCoind G U A) U A (ContinuousMonoidHom.subgroupSubtype U)
     (DiscreteCoind.eval G U A) DiscreteCoind.continuous_eval (eval_subgroupSubtype_smul G U A)
 
-/-- The forward Shapiro map on `H²` is the compatible-pair pullback along the inclusion `U ↪ G` and
-the counit `Coind_U^G A → A`; this is how it is compared with the canonical map. -/
+/-- The forward Shapiro map on $`H^2` is the compatible-pair pullback along the inclusion
+$`U \hookrightarrow G` and the counit $`\operatorname{Coind}_U^G A \to A`; this is how it is
+compared with the canonical map. -/
 theorem explicitShapiroMap2_def :
     explicitShapiroMap2 G U A =
       explicitMap2 G (DiscreteCoind G U A) U A (ContinuousMonoidHom.subgroupSubtype U)
         (DiscreteCoind.eval G U A) DiscreteCoind.continuous_eval
         (eval_subgroupSubtype_smul G U A) := (rfl)
 
-/-- **The characteristic property of the forward Shapiro map on `H²`**: it sends the class of a
-continuous `2`-cocycle to the class of its Shapiro image. Together with
-`TauCeti.ContCohomology.shapiroCocycles2_apply` this determines the map, so consumers never need
-to unfold it. -/
+/-- *The characteristic property of the forward Shapiro map on $`H^2`*: it sends the class of a
+continuous $`2`-cocycle to the class of its Shapiro image. Together with
+{name}`TauCeti.ContCohomology.shapiroCocycles2_apply` this determines the map, so consumers never
+need to unfold it. -/
 @[simp]
 theorem explicitShapiroMap2_mk (f : Z2 G (DiscreteCoind G U A)) :
     explicitShapiroMap2 G U A (f : H2 G (DiscreteCoind G U A)) =
@@ -728,11 +760,11 @@ theorem explicitShapiroMap2_mk (f : Z2 G (DiscreteCoind G U A)) :
 
 variable [TotallyDisconnectedSpace G]
 
-/-- **The forward Shapiro map in degree two is bijective**, which is Shapiro's lemma. Surjectivity
-is `TauCeti.ContCohomology.shapiroCocycles2_coindCocycle2` and injectivity combines
-`TauCeti.ContCohomology.sub_coindCochain2_mem_B2` with
-`TauCeti.ContCohomology.coindCochain2_mem_B2_of_mem_B2`; both run on a continuous right-coset
-factorization, which is where closedness of `U` and profiniteness of `G` are used. -/
+/-- *The forward Shapiro map in degree two is bijective*, which is Shapiro's lemma. Surjectivity
+is {name}`TauCeti.ContCohomology.shapiroCocycles2_coindCocycle2` and injectivity combines
+{name}`TauCeti.ContCohomology.sub_coindCochain2_mem_B2` with
+{name}`TauCeti.ContCohomology.coindCochain2_mem_B2_of_mem_B2`; both run on a continuous right-coset
+factorization, which is where closedness of {lean}`U` and profiniteness of {lean}`G` are used. -/
 theorem bijective_explicitShapiroMap2 (hU : IsClosed (U : Set G)) :
     Function.Bijective (explicitShapiroMap2 G U A) := by
   obtain ⟨w, -, hw, -, -, hwmul, -, hw1⟩ := exists_continuous_rightCosetFactorization U hU
@@ -758,22 +790,23 @@ theorem bijective_explicitShapiroMap2 (hU : IsClosed (U : Set G)) :
       exact Subtype.ext (shapiroCocycles2_coindCocycle2 w (c : U × U → A) hw hwmul
         (mem_Z2_iff.1 c.property).1 (mem_Z2_iff.1 c.property).2 hw1)
 
-/-- **Shapiro's lemma in degree two**, `H²(G, Coind_U^G A) ≅ H²(U, A)`, for a profinite `G` and a
-closed subgroup `U`. The forward map is restriction to `U` followed by evaluation at `1`, and it
-involves no choice; the continuous section of `G → G ⧸ U` is used only to prove it bijective. -/
+/-- *Shapiro's lemma in degree two*, $`H^2(G, \operatorname{Coind}_U^G A) \cong H^2(U, A)`, for a
+profinite {lean}`G` and a closed subgroup {lean}`U`. The forward map is restriction to {lean}`U`
+followed by evaluation at $`1`, and it involves no choice; the continuous section of $`G \to G / U`
+is used only to prove it bijective. -/
 noncomputable def explicitShapiro2 (hU : IsClosed (U : Set G)) :
     H2 G (DiscreteCoind G U A) ≃+ H2 U A :=
   AddEquiv.ofBijective (explicitShapiroMap2 G U A) (bijective_explicitShapiroMap2 G U A hU)
 
-/-- `explicitShapiro2` is the forward Shapiro map `explicitShapiroMap2` on `H²`. -/
+/-- {name}`explicitShapiro2` is the forward Shapiro map {name}`explicitShapiroMap2` on $`H^2`. -/
 @[simp]
 theorem explicitShapiro2_apply (hU : IsClosed (U : Set G)) (x : H2 G (DiscreteCoind G U A)) :
     explicitShapiro2 G U A hU x = explicitShapiroMap2 G U A x := (rfl)
 
 /-- The inverse of the degree-two Shapiro isomorphism is the section formula, for every continuous
-right-coset factorization of `G` over `U`. For a normalized factorization the formula is exact on
-cocycles; an arbitrary factorization gives the same cohomology class by
-`TauCeti.ContCohomology.sub_coindCochain2_mem_B2`. -/
+right-coset factorization of {lean}`G` over {lean}`U`. For a normalized factorization the formula is
+exact on cocycles; an arbitrary factorization gives the same cohomology class by
+{name}`TauCeti.ContCohomology.sub_coindCochain2_mem_B2`. -/
 theorem explicitShapiro2_symm_apply (hU : IsClosed (U : Set G)) {w : G → U} (hw : Continuous w)
     (hwmul : ∀ (u : U) (g : G), w ((u : G) * g) = u * w g) (c : Z2 U A) :
     (explicitShapiro2 G U A hU).symm (c : H2 U A) =

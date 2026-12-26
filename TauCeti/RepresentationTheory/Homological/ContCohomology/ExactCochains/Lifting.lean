@@ -8,14 +8,17 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ExactCochains.Basic
 import TauCeti.Topology.Discrete
 
+set_option doc.verso true
+
 /-!
 # Lifting continuous cochains along continuous sections
 
-This file specializes the continuous-section criterion from `ExactCochains.Basic` to surjections
+This file specializes the continuous-section criterion from
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.ExactCochains.Basic` to surjections
 onto discrete representations: any set-theoretic section from a discrete space is continuous.
 Consequently, these maps induce surjections on homogeneous continuous cochains in every degree,
 provided the source action is jointly continuous. This is the degreewise lifting input for Tate's
-inverse-limit theorem; see K. Rubin, *Euler Systems*, Appendix B, §2, Remark 2.2.
+inverse-limit theorem; see K. Rubin, _Euler Systems_, Appendix B, §2, Remark 2.2.
 -/
 
 public section

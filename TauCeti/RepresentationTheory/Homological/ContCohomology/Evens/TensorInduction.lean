@@ -11,6 +11,8 @@ public import TauCeti.RepresentationTheory.Tensor.Induction.TrivialF2.Basic
 import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.Explicit
 import Mathlib.GroupTheory.IndexNormal
 
+set_option doc.verso true
+
 /-!
 # The tensor-induced character class and the index-two graph cocycle
 
@@ -19,16 +21,17 @@ continuous character has the class of the two-point graph cocycle. This identifi
 resolution-level multiplicative transfer on character representatives with the explicit
 index-two Evens norm.
 
-The calculation uses the transversal with representatives `1` and an element `s` outside the
-subgroup, ordered with `1` first. The ordered tensor homotopy first sends `z ⊗ z` to `h z ⊗ z`.
-The explicit cocycle of the contracted complex then has the two branches of the graph formula.
+The calculation uses the transversal with representatives $`1` and an element $`s` outside the
+subgroup, ordered with $`1` first. The ordered tensor homotopy first sends $`z \otimes z` to
+$`h z \otimes z`. The explicit cocycle of the contracted complex then has the two branches of the
+graph formula.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*, Trans. Amer.
-  Math. Soc. **108** (1963), Sections 2–5.
-* A. Kozlowski, *The Evens–Kahn formula for the total Stiefel–Whitney class*, Proc. Amer.
-  Math. Soc. **91** (1984), 309–313, Lemma 2.4, for the index-two graph normalization.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_, Trans. Amer.
+  Math. Soc. *108* (1963), Sections 2–5.
+* A. Kozlowski, _The Evens–Kahn formula for the total Stiefel–Whitney class_, Proc. Amer.
+  Math. Soc. *91* (1984), 309–313, Lemma 2.4, for the index-two graph normalization.
 -/
 
 public section
@@ -492,17 +495,17 @@ private theorem tensorContraction_class_graph [LocallyCompactSpace G]
   erw [TopRep.gradedCochainComplexInvariant_val, tensorAction_smooth, tensorAction_smooth]
   exact tensorRead_graph U hU s hs α hα hlt p.1 p.2
 
-/-- The tensor-induced class of the homogeneous degree-one cocycle of a continuous character is
-the index-two graph class. The transversal has representatives `1` and `s`, and the coefficient
+/-- The tensor-induced class of the homogeneous degree-one cocycle of a continuous character is the
+index-two graph class. The transversal has representatives $`1` and {lean}`s`, and the coefficient
 identification multiplies the two tensor factors. The equality includes only the transport of
-degrees from `2` to `card (G ⧸ U) * 1`.
+degrees from $`2` to $`\operatorname{card} (G / U) \cdot 1`.
 
-The quotient `Fintype` is a caller parameter: the diagonal class and its graded contraction use
-that enumeration. The input `z` and its cocycle data are exactly the inputs of
-`smoothTensorInducedDiagonalClass`; `hzα` identifies their explicit homogeneous representative.
-The theorem compares the classes associated to this explicit homogeneous representative. The
-statement installs local compactness from the compact open subgroup because the existing
-`graphClass` requires it. -/
+The quotient {name}`Fintype` is a caller parameter: the diagonal class and its graded contraction
+use that enumeration. The input {lean}`z` and its cocycle data are exactly the inputs of
+{name}`smoothTensorInducedDiagonalClass`; {lean}`hzα` identifies their explicit homogeneous
+representative. The theorem compares the classes associated to this explicit homogeneous
+representative. The statement installs local compactness from the compact open subgroup because the
+existing {name}`graphClass` requires it. -/
 theorem smoothTensorInducedDiagonalClass_eq_graphClass
     (z : (trivialF2 U.toSubgroup).gradedResolutionModule)
     (hz : z ∈ (trivialF2 U.toSubgroup).gradedResolutionPiece 1)

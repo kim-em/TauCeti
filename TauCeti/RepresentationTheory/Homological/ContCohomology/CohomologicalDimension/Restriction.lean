@@ -7,33 +7,37 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomological dimension and subgroups with injective restriction
 
-Let `G` be a topological group and `H` a subgroup. If restriction `Hⁱ⁺¹(G, M) → Hⁱ⁺¹(H, M)` is
-injective for every discrete `p`-primary torsion `G`-module `M` and every `i`, then vanishing of
-cohomology transfers from `H` to `G`: `CohomologicalDimensionLE p H n` implies
-`CohomologicalDimensionLE p G n`, and consequently `cd_p G ≤ cd_p H`. No topological hypothesis on
-`G` or `H` is needed.
+Let $`G` be a topological group and $`H` a subgroup. If restriction
+$`H^{i+1}(G, M) \to H^{i+1}(H, M)` is injective for every discrete $`p`-primary torsion $`G`-module
+$`M` and every $`i`, then vanishing of cohomology transfers from $`H` to $`G`:
+$`\operatorname{CohomologicalDimensionLE}(p, H, n)` implies
+$`\operatorname{CohomologicalDimensionLE}(p, G, n)`, and consequently $`cd_p G \le cd_p H`. No
+topological hypothesis on $`G` or $`H` is needed.
 
-This is the common formal step behind the comparisons of `cd_p G` with the cohomological
-dimension of a subgroup on which restriction is injective, such as an open subgroup of index
-prime to `p` or a closed subgroup all of whose open neighbourhoods have index prime to `p`
-(`TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.IndexNotDvd`).
+This is the common formal step behind the comparisons of $`cd_p G` with the cohomological dimension
+of a subgroup on which restriction is injective, such as an open subgroup of index prime to $`p` or
+a closed subgroup all of whose open neighbourhoods have index prime to $`p`
+({module -checked}`TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.IndexNotDvd`).
 
 ## Main results
 
-* `TauCeti.CohomologicalDimensionLE.of_forall_res_injective`: vanishing transfers along a
+* {forward}`TauCeti.CohomologicalDimensionLE.of_forall_res_injective`: vanishing transfers along a
   subgroup on which restriction is injective in every positive degree.
-* `TauCeti.cohomologicalDimensionAt_le_of_forall_res_injective`: **`cd_p G ≤ cd_p H`** for a
-  subgroup `H` on which restriction is injective in every positive degree, for every discrete
-  `p`-primary torsion `G`-module.
+* {forward}`TauCeti.cohomologicalDimensionAt_le_of_forall_res_injective`: *$`cd_p G \le cd_p H`* for
+  a subgroup $`H` on which restriction is injective in every positive degree, for every discrete
+  $`p`-primary torsion $`G`-module.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Ch. I, §3.3.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Ch. III §3.
+* J.-P. Serre, _Galois Cohomology_, Ch. I, §3.3.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Ch. III §3.
 -/
 
 public section
@@ -46,10 +50,10 @@ universe u v
 
 variable {p : ℕ} {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- **Vanishing transfers along a subgroup on which restriction is injective**, as the vanishing
-predicate: if restriction `Hⁱ⁺¹(G, M) → Hⁱ⁺¹(H, M)` is injective for every discrete `p`-primary
-torsion `G`-module `M` and every `i`, then `CohomologicalDimensionLE p H n` implies
-`CohomologicalDimensionLE p G n`. -/
+/-- *Vanishing transfers along a subgroup on which restriction is injective*, as the vanishing
+predicate: if restriction $`H^{i+1}(G, M) \to H^{i+1}(H, M)` is injective for every discrete
+{lean}`p`-primary torsion {lean}`G`-module {lean}`M` and every {lean}`i`, then
+{lean}`CohomologicalDimensionLE p H n` implies {lean}`CohomologicalDimensionLE p G n`. -/
 theorem CohomologicalDimensionLE.of_forall_res_injective {H : Subgroup G}
     (hres : ∀ (M : Type (max u v)) [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M]
       [DistribMulAction G M] [ContinuousSMul G M], IsAddPGroup p M → ∀ i : ℕ,
@@ -66,9 +70,10 @@ theorem CohomologicalDimensionLE.of_forall_res_injective {H : Subgroup G}
   exact subsingleton_of_forall_eq 0 fun x ↦ (injective_iff_map_eq_zero _).1 (hres M hM i) x
     (Subsingleton.elim _ _)
 
-/-- **`cd_p G ≤ cd_p H` for a subgroup `H` on which restriction is injective**: if restriction
-`Hⁱ⁺¹(G, M) → Hⁱ⁺¹(H, M)` is injective for every discrete `p`-primary torsion `G`-module `M` and
-every `i`, then the `p`-cohomological dimension of `G` is at most that of `H`. -/
+/-- *$`cd_p G \le cd_p H` for a subgroup {lean}`H` on which restriction is injective*: if
+restriction $`H^{i+1}(G, M) \to H^{i+1}(H, M)` is injective for every discrete {lean}`p`-primary
+torsion {lean}`G`-module $`M` and every $`i`, then the {lean}`p`-cohomological dimension of
+{lean}`G` is at most that of {lean}`H`. -/
 theorem cohomologicalDimensionAt_le_of_forall_res_injective {H : Subgroup G}
     (hres : ∀ (M : Type (max u v)) [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M]
       [DistribMulAction G M] [ContinuousSMul G M], IsAddPGroup p M → ∀ i : ℕ,

@@ -8,58 +8,73 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
 public import TauCeti.Algebra.AddCircle
 public import TauCeti.Topology.Algebra.Group.LocallyConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The carry cocycle of a character
 
-Let `G` be a topological group, `M` a topological `G`-module, `χ : G → ℚ/ℤ` a character with open
-kernel and `a ∈ M^G` an invariant. Write `χ'(g) ∈ [0, 1)` for the representative of `χ(g)`. Then
+Let $`G` be a topological group, $`M` a topological $`G`-module,
+$`\chi : G \to \mathbb{Q}/\mathbb{Z}` a character with open kernel and $`a \in M^G` an invariant.
+Write $`\chi'(g) \in [0, 1)` for the representative of $`\chi(g)`. Then
 
-```text
+```
 (g, h) ↦ (χ'(g) + χ'(h) - χ'(gh)) • a = ⌊χ'(g) + χ'(h)⌋ • a
 ```
 
-is a continuous `2`-cocycle, the **carry cocycle** `characterCarryCocycle χ hχ a` of `χ` and `a`.
-Classically, its class is the cup product `a ∪ δχ` of `a ∈ H⁰(G, M)` with the image `δχ` of
-`χ ∈ H¹(G, ℚ/ℤ)` under the connecting map of `0 → ℤ → ℚ → ℚ/ℤ → 0`: the integer-valued cochain
-`(g, h) ↦ χ'(g) + χ'(h) - χ'(gh)` is the coboundary of the rational lift `χ'` of `χ`. When `G` is
-cyclic of order `n` and `χ` sends a generator `g` to `1 / n`, its value at `(gⁱ, gʲ)`, for
-`i, j < n`, is `a` if `n ≤ i + j` and `0` otherwise (`characterCarry_eq_ite`): these are the
-values of the carry cocycle of `a` at `g` that represents the two-periodicity class of `a`.
+is a continuous $`2`-cocycle, the *carry cocycle*
+{forward}`TauCeti.ContCohomology.characterCarryCocycle` applied to χ, the openness proof hχ and a of
+$`\chi` and $`a`. Classically, its class is the cup product $`a \cup \delta\chi` of
+$`a \in H^0(G, M)` with the image $`\delta\chi` of $`\chi \in H^1(G, \mathbb{Q}/\mathbb{Z})` under
+the connecting map of $`0 \to \mathbb{Z} \to \mathbb{Q} \to \mathbb{Q}/\mathbb{Z} \to 0`: the
+integer-valued cochain $`(g, h) \mapsto \chi'(g) + \chi'(h) - \chi'(gh)` is the coboundary of the
+rational lift $`\chi'` of $`\chi`. When $`G` is cyclic of order $`n` and $`\chi` sends a generator
+$`g` to $`1 / n`, its value at $`(g^i, g^j)`, for $`i, j < n`, is $`a` if $`n \le i + j` and $`0`
+otherwise ({forward (full := TauCeti.ContCohomology.characterCarry_eq_ite)}`characterCarry_eq_ite`):
+these are the values of the carry cocycle of $`a` at $`g` that represents the two-periodicity class
+of $`a`.
 
-The class is additive in `a` by construction and additive in `χ`
-(`characterCarryCocycle_add_character`), and the cocycle is natural along compatible pairs
-(`cocyclesMap2_characterCarryCocycle`). Naturality is what computes the localizations of a global
-carry class at the places of a number field, and additivity in `χ` reduces the local computation to
-a character taking the value `1 / n` on a generator.
+The class is additive in $`a` by construction and additive in $`\chi`
+({forward (full := TauCeti.ContCohomology.characterCarryCocycle_add_character)}`characterCarryCocycle_add_character`),
+and the cocycle is natural along compatible pairs
+({forward (full := TauCeti.ContCohomology.cocyclesMap2_characterCarryCocycle)}`cocyclesMap2_characterCarryCocycle`).
+Naturality is what computes the localizations of a global carry class at the places of a number
+field, and additivity in $`\chi` reduces the local computation to a character taking the value
+$`1 / n` on a generator.
 
-The cocycle construction and its naturality only require separately continuous multiplication on
-the groups: the open kernel makes the character locally constant. The cohomology map
-`explicitMap2_characterCarryCocycle` requires jointly continuous multiplication and continuous
-actions, as does the degree-two cohomology carrier `H2`.
+The cocycle construction and its naturality only require separately continuous multiplication on the
+groups: the open kernel makes the character locally constant. The cohomology map
+{forward (full := TauCeti.ContCohomology.explicitMap2_characterCarryCocycle)}`explicitMap2_characterCarryCocycle`
+requires jointly continuous multiplication and continuous actions, as does the degree-two cohomology
+carrier $`H_2`.
 
 ## Main definitions
 
-* `TauCeti.ContCohomology.characterCarry χ g h`: the integer `⌊χ'(g) + χ'(h)⌋`.
-* `TauCeti.ContCohomology.characterCarryCocycle χ hχ`: the carry cocycle of `χ`, additive in the
-  invariant `a`.
+* {forward}`TauCeti.ContCohomology.characterCarry` of χ, g and h: the integer
+  $`\lfloor\chi'(g) + \chi'(h)\rfloor`.
+* {forward}`TauCeti.ContCohomology.characterCarryCocycle` of χ and hχ: the carry cocycle of $`\chi`,
+  additive in the invariant $`a`.
 
 ## Main results
 
-* `TauCeti.ContCohomology.intCast_characterCarry`: `⌊χ'(g) + χ'(h)⌋ = χ'(g) + χ'(h) - χ'(gh)`.
-* `TauCeti.ContCohomology.characterCarry_mul_add`: the carry is an integer `2`-cocycle.
-* `TauCeti.ContCohomology.characterCarry_eq_ite`: if `χ(g)` and `χ(h)` are the classes of
-  `i / n` and `j / n` with `i, j < n`, the carry is `1` if `n ≤ i + j` and `0` otherwise.
-* `TauCeti.ContCohomology.cocyclesMap2_characterCarryCocycle`: pulling back the carry cocycle of
-  `χ` and `a` along a compatible pair `(φ, f)` gives the carry cocycle of `χ ∘ φ` and `f a`.
-* `TauCeti.ContCohomology.characterCarryCocycle_add_character`,
-  `TauCeti.ContCohomology.characterCarryCocycle_zsmul_character`: the class of the carry cocycle is
-  additive in the character.
+* {forward}`TauCeti.ContCohomology.intCast_characterCarry`:
+  $`\lfloor\chi'(g) + \chi'(h)\rfloor = \chi'(g) + \chi'(h) - \chi'(gh)`.
+* {forward}`TauCeti.ContCohomology.characterCarry_mul_add`: the carry is an integer $`2`-cocycle.
+* {forward}`TauCeti.ContCohomology.characterCarry_eq_ite`: if $`\chi(g)` and $`\chi(h)` are the
+  classes of $`i / n` and $`j / n` with $`i, j < n`, the carry is $`1` if $`n \le i + j` and $`0`
+  otherwise.
+* {forward}`TauCeti.ContCohomology.cocyclesMap2_characterCarryCocycle`: pulling back the carry
+  cocycle of $`\chi` and $`a` along a compatible pair $`(\varphi, f)` gives the carry cocycle of
+  $`\chi \circ \varphi` and $`f(a)`.
+* {forward}`TauCeti.ContCohomology.characterCarryCocycle_add_character`,
+  {forward}`TauCeti.ContCohomology.characterCarryCocycle_zsmul_character`: the class of the carry
+  cocycle is additive in the character.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter XIV, §1.
-* J. W. S. Cassels and A. Fröhlich (eds.), *Algebraic Number Theory*, Chapter VII (Tate, *Global
+* J.-P. Serre, _Local Fields_, Chapter XIV, §1.
+* J. W. S. Cassels and A. Fröhlich (eds.), _Algebraic Number Theory_, Chapter VII (Tate, *Global
   Class Field Theory*), §1.
 -/
 
@@ -77,22 +92,23 @@ section Carry
 
 variable {G : Type u} [Group G]
 
-/-- **The carry of a character** `χ : G → ℚ/ℤ` at `(g, h)`: the integer `⌊χ'(g) + χ'(h)⌋`, where
-`χ'(x) ∈ [0, 1)` is the representative of `χ(x)`. It is `χ'(g) + χ'(h) - χ'(gh)`
-(`intCast_characterCarry`). -/
+/-- *The carry of a character* $`\chi : G \to \mathbb{Q}/\mathbb{Z}` at $`(g, h)`: the integer
+$`\lfloor\chi'(g) + \chi'(h)\rfloor`, where $`\chi'(x) \in [0, 1)` is the representative of
+$`\chi(x)`. It is $`\chi'(g) + \chi'(h) - \chi'(gh)` ({forward}`intCast_characterCarry`). -/
 def characterCarry (χ : Additive G →+ AddCircle (1 : ℚ)) (g h : G) : ℤ :=
   ⌊(AddCircle.equivIco 1 0 (χ (.ofMul g)) : ℚ) + AddCircle.equivIco 1 0 (χ (.ofMul h))⌋
 
-/-- The carry of `χ` at `(g, h)` is the defect `χ'(g) + χ'(h) - χ'(gh)` of additivity of the
-representatives in `[0, 1)`. -/
+/-- The carry of {lean}`χ` at $`(g, h)` is the defect $`\chi'(g) + \chi'(h) - \chi'(gh)` of
+additivity of the representatives in $`[0, 1)`. -/
 theorem intCast_characterCarry (χ : Additive G →+ AddCircle (1 : ℚ)) (g h : G) :
     (characterCarry χ g h : ℚ) =
       AddCircle.equivIco 1 0 (χ (.ofMul g)) + AddCircle.equivIco 1 0 (χ (.ofMul h)) -
         AddCircle.equivIco 1 0 (χ (.ofMul (g * h))) := by
   rw [characterCarry, AddCircle.intCast_floor_equivIco_add, ofMul_mul, map_add χ]
 
-/-- **The carry on classes of fractions**: if `χ(g)` and `χ(h)` are the classes of `i / n` and
-`j / n` with `i, j < n`, the carry of `χ` at `(g, h)` is `1` if `n ≤ i + j` and `0` otherwise. -/
+/-- *The carry on classes of fractions*: if $`\chi(g)` and $`\chi(h)` are the classes of $`i / n`
+and $`j / n` with $`i, j < n`, the carry of {lean}`χ` at $`(g, h)` is $`1` if $`n \le i + j` and
+$`0` otherwise. -/
 theorem characterCarry_eq_ite (χ : Additive G →+ AddCircle (1 : ℚ)) {g h : G} {n i j : ℕ}
     (hi : i < n) (hj : j < n) (hg : χ (.ofMul g) = ((i / n : ℚ) : AddCircle (1 : ℚ)))
     (hh : χ (.ofMul h) = ((j / n : ℚ) : AddCircle (1 : ℚ))) :
@@ -129,8 +145,9 @@ theorem characterCarry_comp {H : Type*} [Group H] (χ : Additive G →+ AddCircl
     characterCarry (χ.comp φ.toAdditive) h k = characterCarry χ (φ h) (φ k) := by
   simp [characterCarry]
 
-/-- **The carry is an integer `2`-cocycle**: `c(gh, j) + c(g, h) = c(h, j) + c(g, hj)` for the
-carry `c` of a character. In `ℚ` both sides telescope to `χ'(g) + χ'(h) + χ'(j) - χ'(ghj)`. -/
+/-- *The carry is an integer $`2`-cocycle*: $`c(gh, j) + c(g, h) = c(h, j) + c(g, hj)` for the carry
+$`c` of a character. In $`\mathbb{Q}` both sides telescope to
+$`\chi'(g) + \chi'(h) + \chi'(j) - \chi'(ghj)`. -/
 theorem characterCarry_mul_add (χ : Additive G →+ AddCircle (1 : ℚ)) (g h j : G) :
     characterCarry χ (g * h) j + characterCarry χ g h =
       characterCarry χ h j + characterCarry χ g (h * j) := by
@@ -152,7 +169,7 @@ variable [SeparatelyContinuousMul G]
   {M : Type v} [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
   [DistribMulAction G M]
 
-/-- The carry of a character with open kernel is locally constant on `G × G`. -/
+/-- The carry of a character with open kernel is locally constant on $`G \times G`. -/
 private theorem isLocallyConstant_characterCarry {χ : Additive G →+ AddCircle (1 : ℚ)}
     (hχ : IsOpen (χ.ker : Set (Additive G))) :
     IsLocallyConstant fun p : G × G ↦ characterCarry χ p.1 p.2 :=
@@ -162,7 +179,7 @@ private theorem isLocallyConstant_characterCarry {χ : Additive G →+ AddCircle
       (continuous_ofMul.comp continuous_snd)) fun x y ↦
       ⌊(AddCircle.equivIco 1 0 x : ℚ) + AddCircle.equivIco 1 0 y⌋
 
-/-- The carry cochain of a character and an invariant is a continuous `2`-cocycle. -/
+/-- The carry cochain of a character and an invariant is a continuous $`2`-cocycle. -/
 private theorem characterCarry_smul_mem_Z2 {χ : Additive G →+ AddCircle (1 : ℚ)}
     (hχ : IsOpen (χ.ker : Set (Additive G))) (a : H0 G M) :
     (fun p : G × G ↦ characterCarry χ p.1 p.2 • (a : M)) ∈ Z2 G M := by
@@ -172,24 +189,27 @@ private theorem characterCarry_smul_mem_Z2 {χ : Additive G →+ AddCircle (1 : 
   have hfix : g • (a : M) = a := (FixedPoints.mem_addSubgroup G M a).1 a.property g
   simp only [smul_comm g _ (a : M), hfix, ← add_smul, characterCarry_mul_add]
 
-/-- **The carry cocycle of a character** `χ : G → ℚ/ℤ` with open kernel and an invariant
-`a ∈ M^G`: the continuous `2`-cocycle `(g, h) ↦ ⌊χ'(g) + χ'(h)⌋ • a`, where `χ'(x) ∈ [0, 1)`
-represents `χ(x)` (`characterCarryCocycle_apply`). It is additive in `a`. -/
+/-- *The carry cocycle of a character* $`\chi : G \to \mathbb{Q}/\mathbb{Z}` with open kernel and an
+invariant $`a \in M^G`: the continuous $`2`-cocycle
+$`(g, h) \mapsto \lfloor\chi'(g) + \chi'(h)\rfloor \cdot a`, where $`\chi'(x) \in [0, 1)` represents
+$`\chi(x)` ({forward}`characterCarryCocycle_apply`). It is additive in $`a`. -/
 def characterCarryCocycle (χ : Additive G →+ AddCircle (1 : ℚ))
     (hχ : IsOpen (χ.ker : Set (Additive G))) : H0 G M →+ Z2 G M where
   toFun a := ⟨_, characterCarry_smul_mem_Z2 hχ a⟩
   map_zero' := Subtype.ext (funext fun _ ↦ smul_zero _)
   map_add' _ _ := Subtype.ext (funext fun _ ↦ smul_add _ _ _)
 
-/-- The value of the carry cocycle of `χ` and `a` at `(g, h)` is the carry of `χ` times `a`. -/
+/-- The value of the carry cocycle of {lean}`χ` and {lean}`a` at $`(g, h)` is the carry of {lean}`χ`
+times {lean}`a`. -/
 @[simp]
 theorem characterCarryCocycle_apply (χ : Additive G →+ AddCircle (1 : ℚ))
     (hχ : IsOpen (χ.ker : Set (Additive G))) (a : H0 G M) (g h : G) :
     (characterCarryCocycle χ hχ a : G × G → M) (g, h) = characterCarry χ g h • (a : M) :=
   (rfl)
 
-/-- **Naturality of the carry cocycle.** Pulling back the carry cocycle of `χ` and `a` along a
-compatible pair `(φ, f)` gives the carry cocycle of `χ ∘ φ` and `f a`. -/
+/-- *Naturality of the carry cocycle.* Pulling back the carry cocycle of {lean}`χ` and {lean}`a`
+along a compatible pair $`(\varphi, f)` gives the carry cocycle of $`\chi \circ \varphi` and
+{lean}`f a`. -/
 theorem cocyclesMap2_characterCarryCocycle {H : Type uH} [Group H] [TopologicalSpace H]
     [SeparatelyContinuousMul H] {N : Type uN} [AddCommGroup N] [TopologicalSpace N]
     [IsTopologicalAddGroup N] [DistribMulAction H N] (φ : H →ₜ* G) (f : M →+ N)
@@ -203,10 +223,11 @@ theorem cocyclesMap2_characterCarryCocycle {H : Type uH} [Group H] [TopologicalS
   refine Subtype.ext (funext fun ⟨h, k⟩ ↦ ?_)
   simp [cocyclesMap2_apply, characterCarryCocycle_apply, map_zsmul]
 
-/-- **The class of the carry cocycle is additive in the character.** The carry cocycles of
-`χ₁ + χ₂`, `χ₁` and `χ₂` differ by the coboundary of `g ↦ ⌊χ₁'(g) + χ₂'(g)⌋ • a`. The classes are
-read in the quotient of `Z²` by the continuous coboundaries lying in `Z²`, which is `H2 G M`
-whenever the latter is defined. -/
+/-- *The class of the carry cocycle is additive in the character.* The carry cocycles of
+$`\chi_1 + \chi_2`, {lean}`χ₁` and {lean}`χ₂` differ by the coboundary of
+$`g \mapsto \lfloor\chi_1'(g) + \chi_2'(g)\rfloor \cdot a`. The classes are read in the quotient of
+$`Z^2` by the continuous coboundaries lying in $`Z^2`, which is $`H^2(G, M)` whenever the latter is
+defined. -/
 theorem characterCarryCocycle_add_character
     {χ₁ χ₂ : Additive G →+ AddCircle (1 : ℚ)}
     (hχ₁ : IsOpen (χ₁.ker : Set (Additive G))) (hχ₂ : IsOpen (χ₂.ker : Set (Additive G)))
@@ -250,7 +271,7 @@ theorem characterCarryCocycle_zero_character (a : H0 G M) :
     characterCarryCocycle 0 (by simp) a = 0 :=
   Subtype.ext (funext fun ⟨_, _⟩ ↦ by simp)
 
-/-- **The class of the carry cocycle is additive in the character**: integer multiples. -/
+/-- *The class of the carry cocycle is additive in the character*: integer multiples. -/
 theorem characterCarryCocycle_zsmul_character
     {χ : Additive G →+ AddCircle (1 : ℚ)} (hχ : IsOpen (χ.ker : Set (Additive G))) (k : ℤ)
     (a : H0 G M) :
@@ -276,10 +297,11 @@ variable [ContinuousMul G]
   {M : Type v} [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
   [DistribMulAction G M]
 
-/-- **Naturality of the carry class.** Pulling back the cohomology class of the carry cocycle of
-`χ` and `a` along a compatible pair `(φ, f)` gives the carry class of `χ ∘ φ` and `f a`.
+/-- *Naturality of the carry class.* Pulling back the cohomology class of the carry cocycle of
+{lean}`χ` and {lean}`a` along a compatible pair $`(\varphi, f)` gives the carry class of
+$`\chi \circ \varphi` and {lean}`f a`.
 
-This is the degree-two cohomology form of `cocyclesMap2_characterCarryCocycle`. -/
+This is the degree-two cohomology form of {name}`cocyclesMap2_characterCarryCocycle`. -/
 theorem explicitMap2_characterCarryCocycle {H : Type uH} [Group H] [TopologicalSpace H]
     [ContinuousMul H] [ContinuousSMul G M]
     {N : Type uN} [AddCommGroup N] [TopologicalSpace N]
@@ -295,9 +317,9 @@ theorem explicitMap2_characterCarryCocycle {H : Type uH} [Group H] [TopologicalS
         (explicitMap0 G M φ f hequiv a) : H2 H N) := by
   rw [explicitMap2_mk, cocyclesMap2_characterCarryCocycle]
 
-/-- **A carry class pulled back to a coefficient where its invariant vanishes is zero**: if the
-compatible pair `(φ, f)` sends the invariant `a` to `0`, it sends the carry class of `χ` and `a` to
-`0`. -/
+/-- *A carry class pulled back to a coefficient where its invariant vanishes is zero*: if the
+compatible pair $`(\varphi, f)` sends the invariant {lean}`a` to $`0`, it sends the carry class of
+{lean}`χ` and {lean}`a` to $`0`. -/
 theorem explicitMap2_characterCarryCocycle_eq_zero {H : Type uH} [Group H] [TopologicalSpace H]
     [ContinuousMul H] [ContinuousSMul G M]
     {N : Type uN} [AddCommGroup N] [TopologicalSpace N]

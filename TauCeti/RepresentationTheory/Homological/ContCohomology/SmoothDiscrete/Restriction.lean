@@ -6,24 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of discrete representations along a continuous homomorphism
 
-A continuous monoid homomorphism `φ : H →* G` restricts a discrete `G`-module with continuous
-`G`-action to a discrete `H`-module with continuous `H`-action on the same underlying module:
-`h` acts by `φ h`. This file packages that restriction for `TauCeti.DiscreteRep` and, through the
-dictionary `TauCeti.ofSmoothDiscrete`, `TauCeti.toSmoothDiscrete`, for smooth discrete
-representations.
+A continuous monoid homomorphism $`\varphi` from $`H` to $`G` restricts a discrete $`G`-module with
+continuous $`G`-action to a discrete $`H`-module with continuous $`H`-action on the same underlying
+module: $`h` acts by $`\varphi h`. This file packages that restriction for
+{name}`TauCeti.DiscreteRep` and, through the dictionary {name}`TauCeti.ofSmoothDiscrete`,
+{name}`TauCeti.toSmoothDiscrete`, for smooth discrete representations.
 
 Restriction to a subgroup along its inclusion is the special case
-`TauCeti.smoothDiscreteResFunctor`, which is stated directly through `TopRep.res`.
+{name}`TauCeti.smoothDiscreteResFunctor`, which is stated directly through {name}`TopRep.res`.
 
 ## Main definitions
 
-* `TauCeti.DiscreteRep.res`: restriction of a discrete representation along `φ`.
-* `TauCeti.DiscreteRep.resFunctor`: restriction along `φ` as a functor.
-* `TauCeti.smoothResFunctor`: restriction along `φ` on smooth discrete representations.
+* {forward}`TauCeti.DiscreteRep.res`: restriction of a discrete representation along $`\varphi`.
+* {forward}`TauCeti.DiscreteRep.resFunctor`: restriction along $`\varphi` as a functor.
+* {forward}`TauCeti.smoothResFunctor`: restriction along $`\varphi` on smooth discrete
+  representations.
 -/
 
 public section
@@ -40,8 +44,8 @@ variable {R : Type u} [Ring R] [TopologicalSpace R]
   {G : Type v} [Monoid G] [TopologicalSpace G] {H : Type v'} [Monoid H] [TopologicalSpace H]
   (φ : H →* G) (hφ : Continuous φ)
 
-/-- Restriction of a discrete representation along a continuous monoid homomorphism `φ`: the same
-module, on which `h` acts by `φ h`. -/
+/-- Restriction of a discrete representation along a continuous monoid homomorphism {lean}`φ`: the
+same module, on which $`h` acts by $`\varphi h`. -/
 @[expose] def res (A : DiscreteRep.{u, v, w} R G) : DiscreteRep.{u, v', w} R H :=
   letI : DistribMulAction H A.V := .compHom A.V φ
   letI : SMulCommClass H R A.V := ⟨fun h r x ↦ smul_comm (φ h) r x⟩
@@ -53,7 +57,7 @@ module, on which `h` acts by `φ h`. -/
 /-- Restriction does not change the underlying module. -/
 @[simp] theorem res_V (A : DiscreteRep.{u, v, w} R G) : (res φ hφ A).V = A.V := (rfl)
 
-/-- The restricted action is the original action through `φ`. -/
+/-- The restricted action is the original action through {lean}`φ`. -/
 @[simp] theorem res_ρ_apply (A : DiscreteRep.{u, v, w} R G) (h : H) (x : A.V) :
     (res φ hφ A).ρ h x = A.ρ (φ h) x := (rfl)
 
@@ -67,7 +71,7 @@ representations. A morphism keeps its underlying linear map. -/
   map_id A := Representation.IntertwiningMap.ext (DiscreteRep.id_toLinearMap A)
   map_comp f g := Representation.IntertwiningMap.ext (DiscreteRep.comp_toLinearMap f g)
 
-/-- The object map of `resFunctor` is `res`. -/
+/-- The object map of {name}`resFunctor` is {name}`res`. -/
 @[simp] theorem resFunctor_obj (A : DiscreteRep.{u, v, w} R G) :
     (resFunctor φ hφ).obj A = res φ hφ A := (rfl)
 
@@ -85,7 +89,7 @@ variable (R : Type u) [Ring R] [TopologicalSpace R]
 group, on smooth discrete representations.
 
 The functor passes through the equivalent category of discrete continuous representations. The
-body is exposed so that `smoothResFunctor_map` can be stated without transports between the
+body is exposed so that {forward}`smoothResFunctor_map` can be stated without transports between the
 functor's objects and the named restricted objects. -/
 @[expose] def smoothResFunctor :
     SmoothDiscreteTopRep.{u, v, w} R G ⥤ SmoothDiscreteTopRep.{u, v', w} R H :=

@@ -9,42 +9,49 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.DegreeCast
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Evens.IndexTwoNorm
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Evens.Norm.Basic
 import TauCeti.RepresentationTheory.Homological.ContCohomology.Evens.TensorInduction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Evens norm at index two in degree one
 
-For a compact open subgroup `U` of index two in a locally compact group `G`, the general Evens
-norm `OpenSubgroup.evensNorm : H¹(U, 𝔽₂) → H^{2 · 1}(G, 𝔽₂)`, defined through the diagonal tensor
-in the tensor-induced resolution, agrees with the explicit index-two norm
-`TauCeti.ContCohomology.evensNormIndexTwo : H¹(U, 𝔽₂) → H²(G, 𝔽₂)`, defined as the class of the
+For a compact open subgroup $`U` of index two in a locally compact group $`G`, the general Evens
+norm {name}`OpenSubgroup.evensNorm`, a map
+$`H^1(U, \mathbb{F}_2) \to H^{2 \cdot 1}(G, \mathbb{F}_2)` defined through the diagonal tensor in
+the tensor-induced resolution, agrees with the explicit index-two norm
+{name}`TauCeti.ContCohomology.evensNormIndexTwo`, a map
+$`H^1(U, \mathbb{F}_2) \to H^2(G, \mathbb{F}_2)` defined as the class of the
 two-point graph cocycle
 ```
 ν_α (γ, η) = b₁ γ · b_s η                     if γ ∈ U,
 ν_α (γ, η) = b₁ γ · b₁ η + b₁ η · b_s η       otherwise.
 ```
-So the graph cocycle, and with it the identities of the index-two norm (restriction to `U`,
-polarization, the norm of a restricted class, the `D₁₆` pullback), describe the multiplicative
+So the graph cocycle, and with it the identities of the index-two norm (restriction to $`U`,
+polarization, the norm of a restricted class, the $`D_{16}` pullback), describe the multiplicative
 transfer itself rather than an ad hoc formula. Both statements hold up to the degree transport
-`TauCeti.ContinuousCohomology.degreeCast` between `2` and `Fintype.card (G ⧸ U) * 1`.
+{name}`TauCeti.ContinuousCohomology.degreeCast` between $`2` and $`|G/U| \cdot 1`.
 
 The computation on representatives is
-`TauCeti.ContCohomology.smoothTensorInducedDiagonalClass_eq_graphClass`, for the transversal
-`{1, s}`; the general norm may be computed with that transversal by `evensNorm_cochainClass`, and
-the class of a continuous homomorphism is the class of its homogeneous cochain by
-`TauCeti.ContCohomology.homClass_eq_cochainClass`.
+{name}`TauCeti.ContCohomology.smoothTensorInducedDiagonalClass_eq_graphClass`, for the transversal
+$`\{1, s\}`; the general norm may be computed with that transversal by
+{name (full := OpenSubgroup.evensNorm_cochainClass)}`evensNorm_cochainClass`, and the class of a
+continuous homomorphism is the class of its homogeneous cochain by
+{name}`TauCeti.ContCohomology.homClass_eq_cochainClass`.
 
 ## Main results
 
-* `OpenSubgroup.evensNorm_eq_graphClass`: the Evens norm of the class of a continuous
-  homomorphism `α : U → 𝔽₂` is its graph class.
-* `OpenSubgroup.evensNormIndexTwo_eq`: the index-two norm is the Evens norm on all of `H¹(U, 𝔽₂)`.
+* {forward}`OpenSubgroup.evensNorm_eq_graphClass`: the Evens norm of the class of a continuous
+  homomorphism $`\alpha : U \to \mathbb{F}_2` is its graph class.
+* {forward}`OpenSubgroup.evensNormIndexTwo_eq`: the index-two norm is the Evens norm on all of
+  $`H^1(U, \mathbb{F}_2)`.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
-  Trans. Amer. Math. Soc. **108** (1963), Sections 2–5.
-* A. Kozlowski, *The Evens–Kahn formula for the total Stiefel–Whitney class*, Proc. Amer. Math.
-  Soc. **91** (1984), 309–313, Lemma 2.4, for the index-two graph normalization.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
+  Trans. Amer. Math. Soc. *108* (1963), Sections 2–5.
+* A. Kozlowski, _The Evens–Kahn formula for the total Stiefel–Whitney class_, Proc. Amer. Math.
+  Soc. *91* (1984), 309–313, Lemma 2.4, for the index-two graph normalization.
 -/
 
 public section
@@ -58,11 +65,12 @@ universe u
 variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   (U : OpenSubgroup G) [CompactSpace U.toSubgroup] [Fintype (G ⧸ U.toSubgroup)]
 
-/-- **The Evens norm of a character at index two is its graph class:** for `U` of index two and a
-continuous homomorphism `α : U → 𝔽₂`, the norm `N_U^G` of the class of `α` is the class of the
-two-point graph cocycle of `α`, up to the transport of degrees from `2` to
-`Fintype.card (G ⧸ U) * 1`. The finite index of `U` and the local compactness of `G`, which
-`graphClass` requires, are derived from the finite quotient and the compact open subgroup. -/
+/-- *The Evens norm of a character at index two is its graph class:* for {lean}`U` of index two and
+a continuous homomorphism $`\alpha : U \to \mathbb{F}_2`, the norm $`N_U^G` of the class of
+{lean}`α` is the class of the two-point graph cocycle of {lean}`α`, up to the transport of degrees
+from $`2` to {lean}`Fintype.card (G ⧸ U.toSubgroup) * 1`. The finite index of {lean}`U` and the
+local compactness of {lean}`G`, which {name}`graphClass` requires, are derived from the finite
+quotient and the compact open subgroup. -/
 theorem evensNorm_eq_graphClass (hU : U.toSubgroup.index = 2)
     (α : U.toSubgroup →* Multiplicative (ZMod 2)) (hα : Continuous α) :
     letI : U.toSubgroup.FiniteIndex := Subgroup.finiteIndex_of_finite_quotient
@@ -95,10 +103,11 @@ theorem evensNorm_eq_graphClass (hU : U.toSubgroup.index = 2)
   rintro - rfl
   simp
 
-/-- **The index-two Evens norm is the Evens norm:** for `U` of index two, the explicit index-two
-norm `evensNormIndexTwo U hU`, defined by the graph cocycle, is the general Evens norm `N_U^G` on
-`H¹(U, 𝔽₂)`, up to the transport of degrees from `Fintype.card (G ⧸ U) * 1` to `2`. As in
-`evensNorm_eq_graphClass`, finite index and local compactness are derived from the other
+/-- *The index-two Evens norm is the Evens norm:* for {lean}`U` of index two, the explicit index-two
+norm {name}`TauCeti.ContCohomology.evensNormIndexTwo` applied to {lean}`U` and {lean}`hU`, defined
+by the graph cocycle, is the general Evens norm $`N_U^G` on $`H^1(U, \mathbb{F}_2)`, up to the
+transport of degrees from {lean}`Fintype.card (G ⧸ U.toSubgroup) * 1` to $`2`. As in
+{name}`evensNorm_eq_graphClass`, finite index and local compactness are derived from the other
 assumptions. -/
 theorem evensNormIndexTwo_eq (hU : U.toSubgroup.index = 2)
     (x : continuousCohomology 1 (trivialF2 U.toSubgroup)) :

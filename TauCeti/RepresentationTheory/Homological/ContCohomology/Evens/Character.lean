@@ -7,29 +7,32 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Evens.Class
 public import TauCeti.Topology.Algebra.Group.OpenSubgroup.IndexTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cohomology class of an index-two character
 
-An open subgroup `U` of index two in a topological group `G` determines a continuous character
-`G → Multiplicative (ZMod 2)`, equal to one precisely on `U`. This file places that character in
-canonical continuous cohomology with trivial `𝔽₂` coefficients.
+An open subgroup $`U` of index two in a topological group $`G` determines a continuous character
+{forward_lean}`G → Multiplicative (ZMod 2)`, equal to one precisely on $`U`. This file places that
+character in canonical continuous cohomology with trivial $`\mathbb{F}_2` coefficients.
 
-The definition is the class `TauCeti.ContCohomology.homClass` of the continuous character, which
-uses the explicit degree-one comparison: the multiplicative character is first viewed as a
-continuous additive `1`-cocycle by `TauCeti.ContCohomology.evensHomCocycle`, then its explicit
-class is transported to Mathlib's canonical continuous cohomology object. This is the
-character class that appears in the index-two exact sequence and in the norm-of-restriction
-identity for the Evens norm.
+The definition is the class {name}`TauCeti.ContCohomology.homClass` of the continuous character,
+which uses the explicit degree-one comparison: the multiplicative character is first viewed as a
+continuous additive $`1`-cocycle by {name}`TauCeti.ContCohomology.evensHomCocycle`, then its
+explicit class is transported to Mathlib's canonical continuous cohomology object. This is the
+character class that appears in the index-two exact sequence and in the norm-of-restriction identity
+for the Evens norm.
 
 ## Main definition
 
-* `OpenSubgroup.indexTwoCharacterClass`: the class in `H¹(G, 𝔽₂)` of the
-  character whose kernel is `U`.
+* {forward}`OpenSubgroup.indexTwoCharacterClass`: the class in $`H^1(G, \mathbb{F}_2)` of the
+  character whose kernel is $`U`.
 
 ## Reference
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Chapter I,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Chapter I,
   §§5–6, for the index-two character in restriction–corestriction sequences.
 -/
 
@@ -47,9 +50,9 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 attribute [local instance] TopRep.distribMulAction TopRep.smulCommClass
 
-/-- **The class of the character of an index-two open subgroup.** It is the class
-`TauCeti.ContCohomology.homClass` of the continuous character `Subgroup.indexTwoCharacter`, whose
-kernel is the subgroup. -/
+/-- *The class of the character of an index-two open subgroup.* It is the class
+{name}`TauCeti.ContCohomology.homClass` of the continuous character
+{name}`Subgroup.indexTwoCharacter`, whose kernel is the subgroup. -/
 noncomputable def indexTwoCharacterClass (U : OpenSubgroup G)
     (hU : U.toSubgroup.index = 2) : continuousCohomology 1 (trivialF2 G) :=
   homClass G (U.toSubgroup.indexTwoCharacter hU)

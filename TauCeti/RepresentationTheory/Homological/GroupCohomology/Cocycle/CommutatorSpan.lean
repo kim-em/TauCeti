@@ -8,17 +8,23 @@ module
 public import Mathlib.LinearAlgebra.Unimodular
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle
 
+set_option doc.verso true
+
 /-!
 # Spanning by commutator values of one-cocycles
 
-If `c` is a one-cocycle vanishing at an element `z` acting by a scalar `r`, its value at
-`⁅g, z⁆` is `(1 - r) • c g`. If `1 - r` is a unit, these commutator values span the same submodule
-as all the cocycle values. In particular, if the action spans the linear endomorphisms and some
-cocycle value has a unit coordinate, the commutator values span the whole coefficient module.
+If $`c` is a one-cocycle vanishing at an element $`z` acting by a scalar $`r`, its value at
+$`[g, z]` is $`(1 - r) \cdot c g`. If $`1 - r` is a unit, these commutator values span the same
+submodule as all the cocycle values. In particular, if the action spans the linear endomorphisms and
+some cocycle value has a unit coordinate, the commutator values span the whole coefficient module.
 
 This is the spanning form of the commutator argument used for normalized Selmer cocycles in
-`New.Selmer.SelmerDatum.span_image_sahGroup_eq_top` in [grh-lean](https://github.com/lsernau/grh-lean)
-(`grh/src/New/Congruences/Selmer/SelmerData.lean`, revision `72fead1`).
+the source's lemma that the image of the Sah group spans the whole module for a Selmer datum in
+[grh-lean](https://github.com/lsernau/grh-lean)
+([grh/src/New/Congruences/Selmer/SelmerData.lean][SelmerData], revision [72fead1][grhlean-72fead1]).
+
+[SelmerData]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/Selmer/SelmerData.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -30,8 +36,9 @@ namespace groupCohomology
 variable {G M : Type*} [Group G] [AddCommGroup M] [DistribMulAction G M] {c : G → M}
   {R : Type*}
 
-/-- If `z` acts as a scalar `r` commuting with the action of `G` and `c z = 0`, the value of the
-one-cocycle `c` at the commutator `⁅g, z⁆` is `(1 - r) • c g`. -/
+/-- If {lean}`z` acts as a scalar {lean}`r` commuting with the action of {lean}`G` and
+{lean}`c z = 0`, the value of the one-cocycle {lean}`c` at the commutator {lean}`⁅g, z⁆` is
+{lean}`(1 - r) • c g`. -/
 theorem IsCocycle₁.apply_commutatorElement_eq_smul [Ring R] [Module R M] [SMulCommClass G R M]
     (hc : IsCocycle₁ c) {z : G} {r : R} (hscalar : ∀ v : M, z • v = r • v) (hz : c z = 0)
     (g : G) : c ⁅g, z⁆ = (1 - r) • c g := by
@@ -39,8 +46,8 @@ theorem IsCocycle₁.apply_commutatorElement_eq_smul [Ring R] [Module R M] [SMul
     simp [mul_smul, hscalar, smul_comm g r]
   rw [hc.apply_commutatorElement_of_apply_eq_zero hz, hact, sub_smul, one_smul]
 
-/-- If `z` acts as a scalar `r` with `1 - r` a unit and `c z = 0`, the values of `c` at the
-commutators `⁅g, z⁆` span the same submodule as its full range. -/
+/-- If {lean}`z` acts as a scalar {lean}`r` with $`1 - r` a unit and {lean}`c z = 0`, the values of
+{lean}`c` at the commutators $`[g, z]` span the same submodule as its full range. -/
 theorem IsCocycle₁.span_range_commutatorElement_eq [CommRing R] [Module R M] [SMulCommClass G R M]
     (hc : IsCocycle₁ c) {z : G} {r : R}
     (hscalar : ∀ v : M, z • v = r • v) (hr : IsUnit (1 - r)) (hz : c z = 0) :
@@ -50,7 +57,7 @@ theorem IsCocycle₁.span_range_commutatorElement_eq [CommRing R] [Module R M] [
 
 omit [Group G] [DistribMulAction G M] in
 /-- If the scalar maps span the linear endomorphisms and some cocycle value admits a
-linear functional taking the value `1` there, the cocycle values span the coefficient module. -/
+linear functional taking the value $`1` there, the cocycle values span the coefficient module. -/
 theorem IsCocycle₁.span_range_eq_top_of_isUnimodular [Mul G] [DistribSMul G M] [CommSemiring R]
     [Module R M] [SMulCommClass G R M] (hc : IsCocycle₁ c)
     (hspan : Submodule.span R (Set.range (DistribSMul.toLinearMap R M : G → Module.End R M)) = ⊤)
@@ -75,10 +82,10 @@ theorem IsCocycle₁.span_range_eq_top_of_isUnimodular [Mul G] [DistribSMul G M]
   rw [hspan, Submodule.map_top] at hmap
   exact hmap ⟨ℓ.smulRight v, by simp [ev, LinearMap.smulRight_apply, hℓ]⟩
 
-/-- A set containing the commutators with `z` supplies a spanning family of cocycle values if the
-action spans all endomorphisms, `z` acts by a scalar differing from `1` by a unit, the cocycle
-vanishes at `z`, and some value is unimodular. The containing set need not itself be a normal
-subgroup. -/
+/-- A set containing the commutators with {lean}`z` supplies a spanning family of cocycle values if
+the action spans all endomorphisms, {lean}`z` acts by a scalar differing from $`1` by a unit, the
+cocycle vanishes at {lean}`z`, and some value is unimodular. The containing set need not itself be a
+normal subgroup. -/
 theorem IsCocycle₁.span_image_eq_top_of_commutatorElement_mem [CommRing R] [Module R M]
     [SMulCommClass G R M] (hc : IsCocycle₁ c) {S : Set G} {z : G} {r : R} (hS : ∀ g : G, ⁅g, z⁆ ∈ S)
     (hscalar : ∀ v : M, z • v = r • v) (hr : IsUnit (1 - r)) (hz : c z = 0)

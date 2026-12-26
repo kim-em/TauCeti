@@ -12,87 +12,94 @@ public import TauCeti.RepresentationTheory.FiniteIndex
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Shapiro
 import TauCeti.GroupTheory.Coset.Basic
 import TauCeti.RepresentationTheory.Homological.GroupCohomology.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Corestriction in group cohomology
 
-Let `S` be a subgroup of finite index in a group `G` and `A` a `G`-representation. The
-**corestriction** (or transfer) is the map
+Let $`S` be a subgroup of finite index in a group $`G` and $`A` a $`G`-representation. The
+*corestriction* (or transfer) is the map
 
-`cor : Hⁿ(S, Res_S A) ⟶ Hⁿ(G, A)`
+$`\operatorname{cor} : H^n(S, \operatorname{Res}_S A) \longrightarrow H^n(G, A)`
 
-in every degree `n`, going the opposite way to restriction. It is defined through Shapiro's lemma
+in every degree $`n`, going the opposite way to restriction. It is defined through Shapiro's lemma
 as the composite
 
-`Hⁿ(S, Res_S A) ≅ Hⁿ(G, Coind_S^G Res_S A) ⟶ Hⁿ(G, A)`
+$`H^n(S, \operatorname{Res}_S A) \cong H^n(G, \operatorname{Coind}_S^G \operatorname{Res}_S A) \longrightarrow H^n(G, A)`
 
-of the inverse of Mathlib's Shapiro isomorphism `groupCohomology.coindIso` and the map induced by
-the trace `Coind_S^G Res_S A ⟶ A`, `f ↦ ∑ g⁻¹ • f g` over representatives of the right cosets of
-`S`, which is the counit of the finite-index adjunction `Rep.coindResAdjunction`. The finiteness of
-the index is used only for the trace.
+of the inverse of Mathlib's Shapiro isomorphism {name}`groupCohomology.coindIso` and the map induced
+by the trace $`\operatorname{Coind}_S^G \operatorname{Res}_S A \longrightarrow A`,
+$`f \mapsto \sum g^{-1} \cdot f(g)` over representatives of the right cosets of $`S`, which is the
+counit of the finite-index adjunction {name}`Rep.coindResAdjunction`. The finiteness of the index is
+used only for the trace.
 
-The basic properties are proved here in every degree: corestriction is natural in the
-coefficients, and corestriction after restriction is multiplication by the index,
-`cor ∘ res = [G : S]`. The latter is obtained by identifying Shapiro's isomorphism with
-restriction followed by evaluation at `1`
-(`TauCeti.groupCohomology.coindIso_hom`): restriction then becomes the map induced by the unit
-`A ⟶ Coind_S^G Res_S A`, and the unit followed by the trace is `[G : S]`. Corestriction is also
-natural in the group, for homomorphisms `f : G' →* G` inducing a bijection of the cosets of
-`f⁻¹(S)` onto those of `S`, such as isomorphisms. Finally, corestriction is transitive along a
-tower `A ↪ B ↪ C` of embeddings with images of finite index.
+The basic properties are proved here in every degree: corestriction is natural in the coefficients,
+and corestriction after restriction is multiplication by the index,
+$`\operatorname{cor} \circ \operatorname{res} = [G : S]`. The latter is obtained by identifying
+Shapiro's isomorphism with restriction followed by evaluation at $`1`
+({name}`TauCeti.groupCohomology.coindIso_hom`): restriction then becomes the map induced by the unit
+$`A \longrightarrow \operatorname{Coind}_S^G \operatorname{Res}_S A`, and the unit followed by the
+trace is $`[G : S]`. Corestriction is also natural in the group, for homomorphisms $`f : G' \to G`
+(a group homomorphism) inducing a bijection of the cosets of $`f^{-1}(S)` onto those of $`S`, such
+as isomorphisms. Finally, corestriction is transitive along a tower
+$`A \hookrightarrow B \hookrightarrow C` of embeddings with images of finite index.
 
 Corestriction is the map along which cohomological invariants are pushed from a subgroup to the
 whole group; in class field theory it is the cohomological counterpart of the norm, and the
-normalization `cor ∘ res = [G : S]` is what relates the invariants of a layer to those of its
-restrictions.
+normalization $`\operatorname{cor} \circ \operatorname{res} = [G : S]` is what relates the
+invariants of a layer to those of its restrictions.
 
 ## Main definitions
 
-* `TauCeti.groupCohomology.corestrictionNatTrans k S n`: corestriction, as a natural
-  transformation from `A ↦ Hⁿ(S, Res_S A)` to `A ↦ Hⁿ(G, A)`.
-* `TauCeti.groupCohomology.corestriction S A n`: its component at `A`.
+* {forward}`TauCeti.groupCohomology.corestrictionNatTrans` $`k` $`S` $`n`: corestriction, as a
+  natural transformation from $`A \mapsto H^n(S, \operatorname{Res}_S A)` to $`A \mapsto H^n(G, A)`.
+* {forward}`TauCeti.groupCohomology.corestriction` $`S` $`A` $`n`: its component at $`A`.
 
 ## Main results
 
-* `TauCeti.groupCohomology.coindIso_hom_comp_corestriction`: read through Shapiro's isomorphism,
-  corestriction is the map induced by the trace.
-* `TauCeti.groupCohomology.map_comp_corestriction`: corestriction is natural in the coefficients.
-* `TauCeti.groupCohomology.map_comp_corestriction_of_surjective_quotient`: corestriction is
-  natural for compatible pairs `(f, φ)` such that `f : G' →* G` induces a bijection of the cosets
-  of `f⁻¹(S)` onto those of `S`.
-* `TauCeti.groupCohomology.map_subtype_id_comp_corestriction`: corestriction after restriction is
-  multiplication by `[G : S]`.
-* `TauCeti.groupCohomology.index_nsmul_eq_zero_of_map_eq_zero`: a class whose restriction to `S`
-  vanishes is killed by `[G : S]`.
-* `TauCeti.groupCohomology.eq_zero_of_nsmul_eq_zero_of_map_eq_zero`,
-  `TauCeti.groupCohomology.map_subtype_injective_of_bijective_nsmul`,
-  `TauCeti.groupCohomology.map_subtype_injective_of_coprime`, and
-  `TauCeti.groupCohomology.map_subtype_injective_of_coprime_natCard`: injectivity of restriction
-  when `[G : S]` acts bijectively on `A` or is prime to an annihilator (or `Nat.card A`).
-* `groupCohomology.natCard_nsmul_eq_zero`: positive-degree cohomology of a group is killed by
-  `Nat.card G`.
-* `groupCohomology.subsingleton_of_isUnit_natCard`: positive-degree cohomology of a group
-  vanishes when `Nat.card G` is a unit of the coefficient ring.
-* `groupCohomology.subsingleton_of_bijective_nsmul`: positive-degree cohomology of a group
-  vanishes when multiplication by `Nat.card G` is bijective on the coefficients.
-* `groupCohomology.isIso_δ_of_bijective_nsmul`: the connecting homomorphisms of a short exact
-  sequence are isomorphisms in positive degree when multiplication by `Nat.card G` is
-  bijective on the middle term.
-* `groupCohomology.zmultiples_map_subtype_eq_top`: a class of full `p`-order restricts to a
-  generator on a `p`-subgroup whose cohomology has the order of the subgroup.
-* `TauCeti.groupCohomology.corestriction_trans`: corestriction from `A` to `B` followed by
-  corestriction from `B` to `C` is corestriction from `A` to `C`.
+* {forward}`TauCeti.groupCohomology.coindIso_hom_comp_corestriction`: read through Shapiro's
+  isomorphism, corestriction is the map induced by the trace.
+* {forward}`TauCeti.groupCohomology.map_comp_corestriction`: corestriction is natural in the
+  coefficients.
+* {forward}`TauCeti.groupCohomology.map_comp_corestriction_of_surjective_quotient`: corestriction is
+  natural for compatible pairs $`(f, \varphi)` such that $`f : G' \to G` (a group homomorphism)
+  induces a bijection of the cosets of $`f^{-1}(S)` onto those of $`S`.
+* {forward}`TauCeti.groupCohomology.map_subtype_id_comp_corestriction`: corestriction after
+  restriction is multiplication by $`[G : S]`.
+* {forward}`TauCeti.groupCohomology.index_nsmul_eq_zero_of_map_eq_zero`: a class whose restriction
+  to $`S` vanishes is killed by $`[G : S]`.
+* {forward}`TauCeti.groupCohomology.eq_zero_of_nsmul_eq_zero_of_map_eq_zero`,
+  {forward}`TauCeti.groupCohomology.map_subtype_injective_of_bijective_nsmul`,
+  {forward}`TauCeti.groupCohomology.map_subtype_injective_of_coprime`, and
+  {forward}`TauCeti.groupCohomology.map_subtype_injective_of_coprime_natCard`: injectivity of
+  restriction when $`[G : S]` acts bijectively on $`A` or is prime to an annihilator (or
+  {forward_lean}`Nat.card A`).
+* {forward}`groupCohomology.natCard_nsmul_eq_zero`: positive-degree cohomology of a group is killed
+  by {forward_lean}`Nat.card G`.
+* {forward}`groupCohomology.subsingleton_of_isUnit_natCard`: positive-degree cohomology of a group
+  vanishes when {forward_lean}`Nat.card G` is a unit of the coefficient ring.
+* {forward}`groupCohomology.subsingleton_of_bijective_nsmul`: positive-degree cohomology of a group
+  vanishes when multiplication by {forward_lean}`Nat.card G` is bijective on the coefficients.
+* {forward}`groupCohomology.isIso_δ_of_bijective_nsmul`: the connecting homomorphisms of a short
+  exact sequence are isomorphisms in positive degree when multiplication by
+  {forward_lean}`Nat.card G` is bijective on the middle term.
+* {forward}`groupCohomology.zmultiples_map_subtype_eq_top`: a class of full $`p`-order restricts to
+  a generator on a $`p`-subgroup whose cohomology has the order of the subgroup.
+* {forward}`TauCeti.groupCohomology.corestriction_trans`: corestriction from $`A` to $`B` followed
+  by corestriction from $`B` to $`C` is corestriction from $`A` to $`C`.
 
-* `TauCeti.groupCohomology.δ_comp_corestriction`: corestriction commutes with the connecting
-  maps in every ordinary cohomological degree.
-* `Rep.H0Iso_inv_comp_corestriction_comp_H0Iso_hom`: degree-zero corestriction is the relative
-  norm on invariants under the canonical ordinary degree-zero comparison.
+* {forward}`TauCeti.groupCohomology.δ_comp_corestriction`: corestriction commutes with the
+  connecting maps in every ordinary cohomological degree.
+* {forward}`Rep.H0Iso_inv_comp_corestriction_comp_H0Iso_hom`: degree-zero corestriction is the
+  relative norm on invariants under the canonical ordinary degree-zero comparison.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Graduate Texts in Mathematics 87, Springer (1982),
+* K. S. Brown, _Cohomology of Groups_, Graduate Texts in Mathematics 87, Springer (1982),
   Chapter III, §9.
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Grundlehren
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Grundlehren
   der mathematischen Wissenschaften 323, Springer (2008), Chapter I, §5.
 -/
 
@@ -110,7 +117,7 @@ variable (k : Type u) {G : Type u} [CommRing k] [Group G] (S : Subgroup G) [S.Fi
 
 open scoped Classical in
 /-- The composite of the inverse of Shapiro's isomorphism with the map induced by the trace, for a
-single representation. This is the component of `corestrictionNatTrans`. -/
+single representation. This is the component of {forward}`corestrictionNatTrans`. -/
 private noncomputable def corestrictionApp (A : Rep.{u} k G) (n : ℕ) :
     groupCohomology (res S.subtype A) n ⟶ groupCohomology A n :=
   (coindIso (res S.subtype A) n).inv ≫
@@ -133,9 +140,11 @@ private theorem map_comp_corestrictionApp {A B : Rep.{u} k G} (φ : A ⟶ B) (n 
 
 variable (k)
 
-/-- **Corestriction in group cohomology**, natural in the coefficients: for a finite-index subgroup
-`S ≤ G`, the map `Hⁿ(S, Res_S A) ⟶ Hⁿ(G, A)` obtained from Shapiro's isomorphism
-`Hⁿ(S, Res_S A) ≅ Hⁿ(G, Coind_S^G Res_S A)` and the trace `Coind_S^G Res_S A ⟶ A`. -/
+/-- *Corestriction in group cohomology*, natural in the coefficients: for a finite-index subgroup
+$`S \le G`, the map $`H^n(S, \operatorname{Res}_S A) \longrightarrow H^n(G, A)` obtained from
+Shapiro's isomorphism
+$`H^n(S, \operatorname{Res}_S A) \cong H^n(G, \operatorname{Coind}_S^G \operatorname{Res}_S A)` and
+the trace $`\operatorname{Coind}_S^G \operatorname{Res}_S A \longrightarrow A`. -/
 noncomputable def corestrictionNatTrans (n : ℕ) :
     resFunctor.{u} S.subtype ⋙ functor k S n ⟶ functor k G n where
   app A := corestrictionApp k S A n
@@ -143,35 +152,40 @@ noncomputable def corestrictionNatTrans (n : ℕ) :
 
 variable {k}
 
-/-- **Corestriction** `Hⁿ(S, Res_S A) ⟶ Hⁿ(G, A)` along a finite-index subgroup `S ≤ G`. -/
+/-- *Corestriction* $`H^n(S, \operatorname{Res}_S A) \longrightarrow H^n(G, A)` along a finite-index
+subgroup $`S \le G`. -/
 noncomputable def corestriction (A : Rep.{u} k G) (n : ℕ) :
     groupCohomology (res S.subtype A) n ⟶ groupCohomology A n :=
   (corestrictionNatTrans k S n).app A
 
-/-- The component at `A` of the corestriction natural transformation is `corestriction S A n`. -/
+/-- The component at {lean}`A` of the corestriction natural transformation is
+{lean}`corestriction S A n`. -/
 @[simp]
 theorem corestrictionNatTrans_app (A : Rep.{u} k G) (n : ℕ) :
     (corestrictionNatTrans k S n).app A = corestriction S A n := (rfl)
 
 open scoped Classical in
-/-- **Corestriction through Shapiro's lemma.** Precomposed with Shapiro's isomorphism
-`Hⁿ(G, Coind_S^G Res_S A) ≅ Hⁿ(S, Res_S A)`, corestriction is the map induced by the trace
-`Coind_S^G Res_S A ⟶ A`, the counit of `Rep.coindResAdjunction`. -/
+/-- *Corestriction through Shapiro's lemma.* Precomposed with Shapiro's isomorphism
+$`H^n(G, \operatorname{Coind}_S^G \operatorname{Res}_S A) \cong H^n(S, \operatorname{Res}_S A)`,
+corestriction is the map induced by the trace
+$`\operatorname{Coind}_S^G \operatorname{Res}_S A \longrightarrow A`, the counit of
+{name}`Rep.coindResAdjunction`. -/
 theorem coindIso_hom_comp_corestriction (A : Rep.{u} k G) (n : ℕ) :
     (coindIso (res S.subtype A) n).hom ≫ corestriction S A n =
       map (MonoidHom.id G) ((coindResAdjunction.{u, u, u} k S).counit.app A) n :=
   Iso.hom_inv_id_assoc _ _
 
-/-- **Corestriction is natural in the coefficients.** -/
+/-- *Corestriction is natural in the coefficients.* -/
 @[reassoc, elementwise]
 theorem map_comp_corestriction {A B : Rep.{u} k G} (φ : A ⟶ B) (n : ℕ) :
     map (MonoidHom.id S) ((resFunctor S.subtype).map φ) n ≫ corestriction S B n =
       corestriction S A n ≫ map (MonoidHom.id G) φ n :=
   map_comp_corestrictionApp S φ n
 
-/-- **Corestriction after restriction is multiplication by the index**: for a finite-index
-subgroup `S ≤ G`, the composite `Hⁿ(G, A) ⟶ Hⁿ(S, Res_S A) ⟶ Hⁿ(G, A)` of restriction and
-corestriction is `[G : S]` times the identity, in every degree `n`. -/
+/-- *Corestriction after restriction is multiplication by the index*: for a finite-index subgroup
+$`S \le G`, the composite
+$`H^n(G, A) \longrightarrow H^n(S, \operatorname{Res}_S A) \longrightarrow H^n(G, A)` of restriction
+and corestriction is $`[G : S]` times the identity, in every degree {lean}`n`. -/
 @[reassoc, elementwise]
 theorem map_subtype_id_comp_corestriction (A : Rep.{u} k G) (n : ℕ) :
     map S.subtype (𝟙 (res S.subtype A)) n ≫ corestriction S A n = S.index • 𝟙 _ := by
@@ -187,8 +201,9 @@ theorem map_subtype_id_comp_corestriction (A : Rep.{u} k G) (n : ℕ) :
   exact congrArg (S.index • ·) (CategoryTheory.Functor.map_id _ _)
 
 omit [S.FiniteIndex] in
-/-- A class in `Hⁿ(G, A)` whose restriction to the subgroup `S` vanishes is killed by the index of
-`S` (when `S` has infinite index, `S.index = 0` and the statement is trivial). -/
+/-- A class in $`H^n(G, A)` whose restriction to the subgroup {lean}`S` vanishes is killed by the
+index of {lean}`S` (when {lean}`S` has infinite index, {lean}`S.index = 0` and the statement is
+trivial). -/
 theorem index_nsmul_eq_zero_of_map_eq_zero {A : Rep.{u} k G} {n : ℕ} {x : groupCohomology A n}
     (h : map S.subtype (𝟙 (res S.subtype A)) n x = 0) : S.index • x = 0 := by
   by_cases hS : S.FiniteIndex
@@ -196,16 +211,16 @@ theorem index_nsmul_eq_zero_of_map_eq_zero {A : Rep.{u} k G} {n : ℕ} {x : grou
   · rw [S.not_finiteIndex_iff.1 hS, zero_smul]
 
 omit [S.FiniteIndex] in
-/-- An element of `Hⁿ(G, A)` annihilated by `m : ℕ` prime to `[G : S]` whose restriction to `S`
-vanishes is zero. -/
+/-- An element of $`H^n(G, A)` annihilated by $`m : \mathbb{N}` prime to $`[G : S]` whose
+restriction to {lean}`S` vanishes is zero. -/
 theorem eq_zero_of_nsmul_eq_zero_of_map_eq_zero {A : Rep.{u} k G} {n m : ℕ}
     (hcop : Nat.Coprime S.index m) {x : groupCohomology A n} (hx : m • x = 0)
     (h : map S.subtype (𝟙 (res S.subtype A)) n x = 0) : x = 0 :=
   (nsmul_eq_zero_iff_of_coprime hcop).1 ⟨index_nsmul_eq_zero_of_map_eq_zero S h, hx⟩
 
 omit [S.FiniteIndex] in
-/-- Restriction `Hⁿ(G, A) ⟶ Hⁿ(S, Res_S A)` is injective in every degree `n` when multiplication
-by `[G : S]` is bijective on `A`. -/
+/-- Restriction $`H^n(G, A) \longrightarrow H^n(S, \operatorname{Res}_S A)` is injective in every
+degree {lean}`n` when multiplication by $`[G : S]` is bijective on {lean}`A`. -/
 theorem map_subtype_injective_of_bijective_nsmul {A : Rep.{u} k G}
     (hA : Function.Bijective fun a : A ↦ S.index • a) (n : ℕ) :
     Function.Injective (map S.subtype (𝟙 (res S.subtype A)) n) :=
@@ -213,8 +228,8 @@ theorem map_subtype_injective_of_bijective_nsmul {A : Rep.{u} k G}
     (nsmul_bijective hA n).1 ((index_nsmul_eq_zero_of_map_eq_zero S hx).trans (nsmul_zero _).symm)
 
 omit [S.FiniteIndex] in
-/-- Restriction `Hⁿ(G, A) ⟶ Hⁿ(S, Res_S A)` is injective in every degree `n` when `A` is
-annihilated by a natural number `m` prime to `[G : S]`. -/
+/-- Restriction $`H^n(G, A) \longrightarrow H^n(S, \operatorname{Res}_S A)` is injective in every
+degree {lean}`n` when {lean}`A` is annihilated by a natural number {lean}`m` prime to $`[G : S]`. -/
 theorem map_subtype_injective_of_coprime {A : Rep.{u} k G} {m : ℕ}
     (hA : ∀ a : A, m • a = 0) (hcop : Nat.Coprime S.index m) (n : ℕ) :
     Function.Injective (map S.subtype (𝟙 (res S.subtype A)) n) :=
@@ -223,16 +238,17 @@ theorem map_subtype_injective_of_coprime {A : Rep.{u} k G} {m : ℕ}
       (nsmul_eq_zero_of_forall_nsmul_eq_zero hA x) hx
 
 omit [S.FiniteIndex] in
-/-- Restriction `Hⁿ(G, A) ⟶ Hⁿ(S, Res_S A)` is injective in every degree `n` when `[G : S]` is
-prime to `Nat.card A`. -/
+/-- Restriction $`H^n(G, A) \longrightarrow H^n(S, \operatorname{Res}_S A)` is injective in every
+degree {lean}`n` when $`[G : S]` is prime to {lean}`Nat.card A`. -/
 theorem map_subtype_injective_of_coprime_natCard {A : Rep.{u} k G}
     (hcop : Nat.Coprime S.index (Nat.card A)) (n : ℕ) :
     Function.Injective (map S.subtype (𝟙 (res S.subtype A)) n) :=
   map_subtype_injective_of_coprime S (fun _ ↦ card_nsmul_eq_zero') hcop n
 
 omit [S.FiniteIndex] in
-/-- Restriction `Hⁿ(G, A) ⟶ Hⁿ(S, Res_S A)` is injective in every degree `n` when the underlying
-additive group of `A` is a `p`-group (possibly infinite) and `p` is coprime to `[G : S]`. -/
+/-- Restriction $`H^n(G, A) \longrightarrow H^n(S, \operatorname{Res}_S A)` is injective in every
+degree {lean}`n` when the underlying additive group of {lean}`A` is a {lean}`p`-group (possibly
+infinite) and {lean}`p` is coprime to $`[G : S]`. -/
 theorem map_subtype_injective_of_isAddPGroup {p : ℕ} {A : Rep.{u} k G}
     (hA : IsAddPGroup p A) (hcop : p.Coprime S.index) (n : ℕ) :
     Function.Injective (map S.subtype (𝟙 (res S.subtype A)) n) :=
@@ -269,8 +285,9 @@ variable {S} {G' : Type u} [Group G'] {S' : Subgroup G'} {f : G' →* G} {f' : S
 attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
 open scoped Classical in
-/-- When `f` induces a bijection of the right cosets of `S'` onto those of `S`, `coindPullback`
-followed by the trace for `S'` is the trace for `S` followed by `φ`. -/
+/-- When {lean}`f` induces a bijection of the right cosets of {lean}`S'` onto those of {lean}`S`,
+{name}`coindPullback` followed by the trace for {lean}`S'` is the trace for {lean}`S` followed by
+{lean}`φ`. -/
 private theorem coindPullback_comp_counit [S'.FiniteIndex] (hf' : ∀ x, (f' x : G) = f x)
     (hS : S.comap f ≤ S') (hsurj : Function.Surjective fun x : G' ↦ (f x : G ⧸ S))
     (φ : res f A ⟶ A') :
@@ -300,20 +317,23 @@ private theorem coindPullback_comp_counit [S'.FiniteIndex] (hf' : ∀ x, (f' x :
   rw [← Subgroup.ρ_inv_coind_val_eq_of_rightRel S F hq, ← map_inv]
   exact (Rep.hom_comm_apply φ q.out⁻¹ _).symm
 
-/-- **Corestriction is natural in the group.** Let `f : G' →* G` be a homomorphism, `S ≤ G` a
-subgroup of finite index and `S' ≤ G'` a subgroup with `f⁻¹(S) ≤ S'`, such that `f` induces a
-surjection `G' → G ⧸ S`. Let `f' : S' →* S` agree with `f`, so that `S' = f⁻¹(S)` and `f` induces
-a bijection of the cosets of `S'` onto those of `S`. Let `φ : Res_f A ⟶ A'` be a compatible
-coefficient map and `φ'` the same linear map, seen as a compatible coefficient map for `f'`. Then
-corestriction commutes with the maps of the pairs `(f', φ')` and `(f, φ)`, in every degree:
+/-- *Corestriction is natural in the group.* Let {lean}`f : G' →* G` be a homomorphism, $`S \le G` a
+subgroup of finite index and $`S' \le G'` a subgroup with $`f^{-1}(S) \le S'`, such that {lean}`f`
+induces a surjection $`G' \to G / S`. Let {lean}`f' : S' →* S` agree with {lean}`f`, so that
+$`S' = f^{-1}(S)` and {lean}`f` induces a bijection of the cosets of {lean}`S'` onto those of
+{lean}`S`. Let $`\varphi : \operatorname{Res}_f A \longrightarrow A'` be a compatible coefficient
+map and {lean}`φ'` the same linear map, seen as a compatible coefficient map for {lean}`f'`. Then
+corestriction commutes with the maps of the pairs $`(f', \varphi')` and $`(f, \varphi)`, in every
+degree:
 
-`cor_{S'} ∘ (f', φ')^* = (f, φ)^* ∘ cor_S : Hⁿ(S, Res_S A) ⟶ Hⁿ(G', A')`.
+$`\operatorname{cor}_{S'} \circ (f', \varphi')^* = (f, \varphi)^* \circ \operatorname{cor}_S : H^n(S, \operatorname{Res}_S A) \longrightarrow H^n(G', A')`.
 
-The hypotheses hold for an isomorphism `f`, such as conjugation by an element of an ambient group
-(`Subgroup.groupCohomologyConj_comp_corestriction`), for a surjection `f`, such as the quotient map
-of inflation, and for the inclusion of a subgroup `K` with `K S = G`. The homomorphism `f'` and the
-map `φ'` are taken as hypotheses on their values, so that the statement applies to any
-presentation of them. -/
+The hypotheses hold for an isomorphism {lean}`f`, such as conjugation by an element of an ambient
+group
+({name (scope := "TauCeti.RepresentationTheory.Homological.GroupCohomology.Corestriction.Conjugation")}`Subgroup.groupCohomologyConj_comp_corestriction`),
+for a surjection {lean}`f`, such as the quotient map of inflation, and for the inclusion of a
+subgroup $`K` with $`K S = G`. The homomorphism {lean}`f'` and the map {lean}`φ'` are taken as
+hypotheses on their values, so that the statement applies to any presentation of them. -/
 @[reassoc]
 theorem map_comp_corestriction_of_surjective_quotient [S'.FiniteIndex]
     (hf' : ∀ x, (f' x : G) = f x) (hS : S.comap f ≤ S')
@@ -342,19 +362,21 @@ variable {A B C : Type u} [Group A] [Group B] [Group C] (φ₁ : A →* B) (φ�
 
 attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
-/-- The `C`-representation `Coind_{A}^{C} Res_{A} M` along `φ₂.comp φ₁`, realized on the range. -/
+/-- The {lean}`C`-representation $`\operatorname{Coind}_{A}^{C} \operatorname{Res}_{A} M` along
+{lean}`φ₂.comp φ₁`, realized on the range. -/
 private noncomputable abbrev coindComp : Rep k C :=
   coind (φ₂.comp φ₁).range.subtype (res (φ₂.comp φ₁).range.subtype M)
 
-/-- Evaluation at `1`, the counit of restriction–coinduction along `(φ₂.comp φ₁).range`, read on
-`φ₁.range`. -/
+/-- Evaluation at $`1`, the counit of restriction–coinduction along {lean}`(φ₂.comp φ₁).range`, read
+on {lean}`φ₁.range`. -/
 private noncomputable def evalOne : res φ₁.range.subtype (res φ₂ (coindComp φ₁ φ₂ M)) ⟶
     res φ₁.range.subtype (res φ₂ M) :=
   (resFunctor (MonoidHom.rangeCompHom φ₁ φ₂)).map
     ((resCoindAdjunction k (φ₂.comp φ₁).range.subtype).counit.app
       (res (φ₂.comp φ₁).range.subtype M))
 
-/-- Restriction of functions along `φ₂`, `Res_B Coind_A^C ⟶ Coind_A^B`. -/
+/-- Restriction of functions along {lean}`φ₂`,
+$`\operatorname{Res}_B \operatorname{Coind}_A^C \longrightarrow \operatorname{Coind}_A^B`. -/
 private noncomputable def restrictCoind : res φ₂ (coindComp φ₁ φ₂ M) ⟶
     coind φ₁.range.subtype (res φ₁.range.subtype (res φ₂ M)) :=
   (resCoindAdjunction k φ₁.range.subtype).homEquiv _ _ (evalOne φ₁ φ₂ M)
@@ -383,13 +405,13 @@ private theorem restrictCoind_hom_apply_coe (f : coindComp φ₁ φ₂ M) (b : B
     Representation.coe_coind_apply, one_mul] using h
 
 open scoped Classical in
-/-- The trace of `φ₁.range` after `restrictCoind`, a `B`-equivariant map
-`Res_B Coind_A^C ⟶ Res_B M`. -/
+/-- The trace of {lean}`φ₁.range` after {name}`restrictCoind`, a {lean}`B`-equivariant map
+$`\operatorname{Res}_B \operatorname{Coind}_A^C \longrightarrow \operatorname{Res}_B M`. -/
 private noncomputable def traceRestrict [φ₁.range.FiniteIndex] :
     res φ₂ (coindComp φ₁ φ₂ M) ⟶ res φ₂ M :=
   restrictCoind φ₁ φ₂ M ≫ (coindResAdjunction.{u, u, u} k φ₁.range).counit.app (res φ₂ M)
 
-/-- `traceRestrict`, read as a map of representations of `φ₂.range`. -/
+/-- {name}`traceRestrict`, read as a map of representations of {lean}`φ₂.range`. -/
 private noncomputable def traceRestrictRange [φ₁.range.FiniteIndex] :
     res φ₂.range.subtype (coindComp φ₁ φ₂ M) ⟶ res φ₂.range.subtype M :=
   Rep.ofHom ⟨(traceRestrict φ₁ φ₂ M).hom.toLinearMap, fun s => by
@@ -405,7 +427,9 @@ private theorem traceRestrictRange_hom_apply [φ₁.range.FiniteIndex]
     (traceRestrictRange φ₁ φ₂ M).hom f = (traceRestrict φ₁ φ₂ M).hom f :=
   rfl
 
-/-- The `C`-equivariant map `Coind_A^C ⟶ Coind_B^C` adjoint to `traceRestrictRange`. -/
+/-- The {lean}`C`-equivariant map
+$`\operatorname{Coind}_A^C \longrightarrow \operatorname{Coind}_B^C` adjoint to
+{name}`traceRestrictRange`. -/
 private noncomputable def coindTrace [φ₁.range.FiniteIndex] :
     coindComp φ₁ φ₂ M ⟶ coind φ₂.range.subtype (res φ₂.range.subtype M) :=
   (resCoindAdjunction k φ₂.range.subtype).homEquiv _ _ (traceRestrictRange φ₁ φ₂ M)
@@ -439,9 +463,10 @@ private theorem coindTrace_hom_apply_coe [φ₁.range.FiniteIndex] (f : coindCom
   rfl
 
 open scoped Classical in
-/-- The trace of `(φ₂.comp φ₁).range` is the trace of `φ₂.range` after `coindTrace`: the double
-sum over the cosets of `φ₁.range` in `B` and of `φ₂.range` in `C` is a sum over the cosets of
-`(φ₂.comp φ₁).range` in `C`. -/
+/-- The trace of {lean}`(φ₂.comp φ₁).range` is the trace of {lean}`φ₂.range` after
+{name}`coindTrace`: the double sum over the cosets of {lean}`φ₁.range` in {lean}`B` and of
+{lean}`φ₂.range` in {lean}`C` is a sum over the cosets of {lean}`(φ₂.comp φ₁).range` in {lean}`C`.
+-/
 private theorem coindTrace_comp_counit [φ₁.range.FiniteIndex] [φ₂.range.FiniteIndex]
     (h₂ : Function.Injective φ₂) :
     letI := MonoidHom.finiteIndex_range_comp φ₁ φ₂
@@ -477,8 +502,9 @@ private theorem coindTrace_comp_counit [φ₁.range.FiniteIndex] [φ₂.range.Fi
       (MonoidHom.mk_mul_out_bijective φ₁ φ₂ (by simp [φ₂.ker_eq_bot h₂]))
       _ _ fun _ => hF _
 
-/-- Read on `A` through `MonoidHom.ofInjective`, Shapiro's isomorphism for `(φ₂.comp φ₁).range`
-is the map induced by `restrictCoind` followed by Shapiro's isomorphism for `φ₁.range`. -/
+/-- Read on {lean}`A` through {name}`MonoidHom.ofInjective`, Shapiro's isomorphism for
+{lean}`(φ₂.comp φ₁).range` is the map induced by {name}`restrictCoind` followed by Shapiro's
+isomorphism for {lean}`φ₁.range`. -/
 private theorem coindIso_hom_comp_mapIso_ofInjective {φ₁ : A →* B} {φ₂ : B →* C}
     (h₁ : Function.Injective φ₁) (h₂ : Function.Injective φ₂) (n : ℕ) :
     (coindIso (res (φ₂.comp φ₁).range.subtype M) n).hom ≫
@@ -500,8 +526,9 @@ private theorem coindIso_hom_comp_mapIso_ofInjective {φ₁ : A →* B} {φ₂ :
   · exact LinearMap.ext fun _ => rfl
 
 open scoped Classical in
-/-- The trace of `φ₁.range` after `restrictCoind`, read on `C` through `MonoidHom.ofInjective`, is
-the map induced by `coindTrace` followed by Shapiro's isomorphism for `φ₂.range`. -/
+/-- The trace of {lean}`φ₁.range` after {name}`restrictCoind`, read on {lean}`C` through
+{name}`MonoidHom.ofInjective`, is the map induced by {name}`coindTrace` followed by Shapiro's
+isomorphism for {lean}`φ₂.range`. -/
 private theorem map_restrictCoind_comp_map_counit_comp_mapIso {φ₁ : A →* B} {φ₂ : B →* C}
     [φ₁.range.FiniteIndex] (h₂ : Function.Injective φ₂) (n : ℕ) :
     map φ₂ (restrictCoind φ₁ φ₂ M) n ≫
@@ -517,17 +544,18 @@ private theorem map_restrictCoind_comp_map_counit_comp_mapIso {φ₁ : A →* B}
     exact MonoidHom.apply_ofInjective_symm h₂ a
   · exact LinearMap.ext fun _ => rfl
 
-/-- **Transitivity of corestriction.** Let `φ₁ : A →* B` and `φ₂ : B →* C` be injective with
-images of finite index, and let `φ₃ = φ₂.comp φ₁`. Identify each group with its image through
-`MonoidHom.ofInjective`. Then corestriction from `A` to `B`, followed by corestriction from `B`
-to `C`, is corestriction from `A` to `C`:
+/-- *Transitivity of corestriction.* Let {lean}`φ₁ : A →* B` and {lean}`φ₂ : B →* C` be injective
+with images of finite index, and let {lean}`φ₃ = φ₂.comp φ₁`. Identify each group with its image
+through {name}`MonoidHom.ofInjective`. Then corestriction from {lean}`A` to {lean}`B`, followed by
+corestriction from {lean}`B` to {lean}`C`, is corestriction from {lean}`A` to {lean}`C`:
 
-`Hⁿ(A, M) ⟶ Hⁿ(B, M) ⟶ Hⁿ(C, M)` equals `Hⁿ(A, M) ⟶ Hⁿ(C, M)`.
+$`H^n(A, M) \longrightarrow H^n(B, M) \longrightarrow H^n(C, M)` equals
+$`H^n(A, M) \longrightarrow H^n(C, M)`.
 
-The composite `φ₃` is a separate argument, related to `φ₂.comp φ₁` by the equation `h`, so the
-statement applies when the composite is only propositionally equal to a given homomorphism. This
-is the transitivity result described in Brown, Chapter III, §9, and Neukirch--Schmidt--Wingberg,
-Chapter I, §5. -/
+The composite {lean}`φ₃` is a separate argument, related to {lean}`φ₂.comp φ₁` by the equation
+{lean}`h`, so the statement applies when the composite is only propositionally equal to a given
+homomorphism. This is the transitivity result described in Brown, Chapter III, §9, and
+Neukirch--Schmidt--Wingberg, Chapter I, §5. -/
 theorem corestriction_trans {φ₁ : A →* B} {φ₂ : B →* C} {φ₃ : A →* C}
     (h₁ : Function.Injective φ₁) (h₂ : Function.Injective φ₂) (h : φ₂.comp φ₁ = φ₃)
     [φ₁.range.FiniteIndex] [φ₂.range.FiniteIndex] (M : Rep.{u} k C)
@@ -568,8 +596,8 @@ variable {k G : Type u} [CommRing k] [Group G]
 
 open Limits
 
-/-- Positive-degree cohomology of a group is killed by `Nat.card G` (Milne II 1.31; when `G` is
-infinite, `Nat.card G = 0` and the statement is trivial). -/
+/-- Positive-degree cohomology of a group is killed by {lean}`Nat.card G` (Milne II 1.31; when
+{lean}`G` is infinite, {lean}`Nat.card G = 0` and the statement is trivial). -/
 theorem natCard_nsmul_eq_zero {A : Rep k G} {n : ℕ} (x : groupCohomology A (n + 1)) :
     Nat.card G • x = 0 := by
   -- Restriction to the trivial subgroup lands in the vanishing cohomology of the trivial group.
@@ -577,29 +605,29 @@ theorem natCard_nsmul_eq_zero {A : Rep k G} {n : ℕ} (x : groupCohomology A (n 
     (ModuleCat.subsingleton_of_isZero
       (isZero_groupCohomology_succ_of_subsingleton (res (⊥ : Subgroup G).subtype A) n)).allEq _ _
 
-/-- Positive-degree cohomology of a group vanishes when multiplication by `Nat.card G` is
-bijective on the coefficients, for instance for a finite group acting on a `ℚ`-vector space
-over any coefficient ring (when `G` is infinite, `Nat.card G = 0`, so bijectivity forces the
-coefficients to be subsingleton). -/
+/-- Positive-degree cohomology of a group vanishes when multiplication by {lean}`Nat.card G` is
+bijective on the coefficients, for instance for a finite group acting on a $`\mathbb{Q}`-vector
+space over any coefficient ring (when {lean}`G` is infinite, {lean}`Nat.card G = 0`, so bijectivity
+forces the coefficients to be subsingleton). -/
 theorem subsingleton_of_bijective_nsmul (A : Rep k G)
     (h : Function.Bijective fun a : A ↦ Nat.card G • a) (n : ℕ) :
     Subsingleton (groupCohomology A (n + 1)) :=
   subsingleton_of_forall_eq 0 fun x ↦
     (TauCeti.groupCohomology.nsmul_bijective h (n + 1)).1 (by simp [natCard_nsmul_eq_zero])
 
-/-- Positive-degree cohomology of a group vanishes when `Nat.card G` is a unit of the
-coefficient ring (when `G` is infinite, `Nat.card G = 0`, so `IsUnit (0 : k)` forces `k` and
-hence the cohomology to be subsingleton). -/
+/-- Positive-degree cohomology of a group vanishes when {lean}`Nat.card G` is a unit of the
+coefficient ring (when {lean}`G` is infinite, {lean}`Nat.card G = 0`, so {lean}`IsUnit (0 : k)`
+forces {lean}`k` and hence the cohomology to be subsingleton). -/
 theorem subsingleton_of_isUnit_natCard (A : Rep k G) (h : IsUnit (Nat.card G : k)) (n : ℕ) :
     Subsingleton (groupCohomology A (n + 1)) :=
   subsingleton_of_bijective_nsmul A (by
     simpa only [Units.smul_def, IsUnit.unit_spec, Nat.cast_smul_eq_nsmul] using
       (MulAction.bijective h.unit : Function.Bijective fun a : A ↦ h.unit • a)) n
 
-/-- The connecting homomorphism `Hⁿ⁺¹(G, X₃) ⟶ Hⁿ⁺²(G, X₁)` of a short exact sequence
-`0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` of representations of a group is an isomorphism when multiplication by
-`Nat.card G` is bijective on `X₂` (when `G` is infinite, `Nat.card G = 0` forces `X₂` to be
-subsingleton). -/
+/-- The connecting homomorphism $`H^{n+1}(G, X_3) \longrightarrow H^{n+2}(G, X_1)` of a short exact
+sequence $`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` of
+representations of a group is an isomorphism when multiplication by {lean}`Nat.card G` is bijective
+on $`X_2` (when {lean}`G` is infinite, {lean}`Nat.card G = 0` forces $`X_2` to be subsingleton). -/
 theorem isIso_δ_of_bijective_nsmul {X : ShortComplex (Rep k G)} (hX : X.ShortExact)
     (h : Function.Bijective fun a : X.X₂ ↦ Nat.card G • a) (n : ℕ) :
     IsIso (δ hX (n + 1) (n + 2) rfl) :=
@@ -607,10 +635,11 @@ theorem isIso_δ_of_bijective_nsmul {X : ShortComplex (Rep k G)} (hX : X.ShortEx
   isIso_δ_of_isZero hX (n + 1) (ModuleCat.isZero_of_subsingleton _)
     (ModuleCat.isZero_of_subsingleton _)
 
-/-- **A class of full `p`-order restricts to a generator on a `p`-subgroup.** Let `u ∈ Hⁿ(G, A)`
-have order divisible by the `p`-part of `#G`, and let `S` be a `p`-subgroup of `G` with
-`#Hⁿ(S, A) = #S`. Then the restriction of `u` generates `Hⁿ(S, A)`: corestriction carries it to
-`[G : S] • u`, whose order is divisible by `#S`. -/
+/-- *A class of full {lean}`p`-order restricts to a generator on a {lean}`p`-subgroup.* Let
+$`u \in H^n(G, A)` have order divisible by the {lean}`p`-part of $`\# G`, and let {lean}`S` be a
+{lean}`p`-subgroup of {lean}`G` with $`\# H^n(S, A) = \# S`. Then the restriction of {lean}`u`
+generates $`H^n(S, A)`: corestriction carries it to $`[G : S] \cdot u`, whose order is divisible by
+$`\# S`. -/
 theorem zmultiples_map_subtype_eq_top [Finite G] {p : ℕ} [Fact p.Prime] {A : Rep k G} {n : ℕ}
     {u : groupCohomology A n} (hu : p ^ padicValNat p (Nat.card G) ∣ addOrderOf u)
     {S : Subgroup G} (hS : IsPGroup p S)
@@ -649,8 +678,9 @@ universe u
 
 variable {k G : Type u} [CommRing k] [Group G]
 
-/-- Under the degree-zero identification with invariants, corestriction is the relative norm.
-The quotient `Fintype` is explicit so that the relative norm uses the caller's coset enumeration. -/
+/-- Under the degree-zero identification with invariants, corestriction is the relative norm. The
+quotient {name}`Fintype` is explicit so that the relative norm uses the caller's coset enumeration.
+-/
 @[reassoc]
 theorem H0Iso_inv_comp_corestriction_comp_H0Iso_hom (M : Rep.{u} k G)
     (H : Subgroup G) [H.FiniteIndex] [Fintype (G ⧸ H)] :

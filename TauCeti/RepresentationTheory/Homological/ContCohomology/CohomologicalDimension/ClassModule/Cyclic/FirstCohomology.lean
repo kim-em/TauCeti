@@ -11,27 +11,30 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cohomologi
 import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.ClassModule.Cyclic.Kernel
 import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.ClassModule.Transfer.StrictDimension
 import TauCeti.RepresentationTheory.Homological.ContCohomology.FiniteCyclic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Vanishing of `H¹` of the pro-p class module for a cyclic quotient
+# Vanishing of $`H^1` of the pro-p class module for a cyclic quotient
 
-Let `G` be a profinite group with `scd_p G ≤ 2` and let `V` be an open normal subgroup such
-that `G ⧸ V` is a cyclic `p`-group. Then `H¹(G ⧸ V, V^ab(p)) = 0`. This is the degree-one half
-of NSW (3.6.4), (ii) ⇒ (iii), for a cyclic quotient. The vanishing of `H¹` is the analogue of
-Hilbert's Theorem 90 among the class formation axioms, so it is one of the two conditions that
-make the modules `V^ab(p)` a `p`-class formation for `G`. The prime-order case is the base case
-of the induction over `p`-group quotients in NSW (3.6.4).
+Let $`G` be a profinite group with $`\operatorname{scd}_p G \le 2` and let $`V` be an open normal
+subgroup such that $`G / V` is a cyclic $`p`-group. Then $`H^1(G / V, V^{ab}(p)) = 0`. This is the
+degree-one half of NSW (3.6.4), (ii) ⇒ (iii), for a cyclic quotient. The vanishing of $`H^1` is the
+analogue of Hilbert's Theorem 90 among the class formation axioms, so it is one of the two
+conditions that make the modules $`V^{ab}(p)` a $`p`-class formation for $`G`. The prime-order case
+is the base case of the induction over $`p`-group quotients in NSW (3.6.4).
 
 ## Main results
 
-* `TauCeti.subsingleton_h1_abelianizationProP_of_isCyclic`: `H¹(G ⧸ V, V^ab(p)) = 0` for a
-  cyclic `p`-group quotient `G ⧸ V`.
-* `TauCeti.subsingleton_h1_abelianizationProP_of_card_eq_prime`: the case `#(G ⧸ V) = p`,
-  the base case of the induction over `p`-group quotients.
+* {forward}`TauCeti.subsingleton_h1_abelianizationProP_of_isCyclic`: $`H^1(G / V, V^{ab}(p)) = 0`
+  for a cyclic $`p`-group quotient $`G / V`.
+* {forward}`TauCeti.subsingleton_h1_abelianizationProP_of_card_eq_prime`: the case $`\#(G / V) = p`,
+  the base case of the induction over $`p`-group quotients.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   the proof of (3.6.4), (ii) ⇒ (iii).
 -/
 
@@ -46,9 +49,10 @@ universe u
 variable {p : ℕ} {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [TotallyDisconnectedSpace G] {V : Subgroup G} [V.Normal]
 
-/-- **The class module of a cyclic quotient has trivial `H¹`** (NSW (3.6.4), (ii) ⇒ (iii), in
-degree one and `p`-primary form). For a profinite group `G` with `scd_p G ≤ 2` and an open normal
-subgroup `V` whose quotient `G ⧸ V` is a cyclic `p`-group, `H¹(G ⧸ V, V^ab(p)) = 0`. -/
+/-- *The class module of a cyclic quotient has trivial $`H^1`* (NSW (3.6.4), (ii) ⇒ (iii), in degree
+one and {lean}`p`-primary form). For a profinite group {lean}`G` with
+$`\operatorname{scd}_p G \le 2` and an open normal subgroup {lean}`V` whose quotient $`G / V` is a
+cyclic {lean}`p`-group, $`H^1(G / V, V^{ab}(p)) = 0`. -/
 theorem subsingleton_h1_abelianizationProP_of_isCyclic (hp : p.Prime)
     (h : strictCohomologicalDimensionAt.{u} p G ≤ 2) (hV : IsOpen (V : Set G))
     (hpV : IsPGroup p (G ⧸ V)) [IsCyclic (G ⧸ V)] :
@@ -71,9 +75,10 @@ theorem subsingleton_h1_abelianizationProP_of_isCyclic (hp : p.Prime)
   refine ⟨Additive.ofMul b, ?_⟩
   rw [← ofMul_toMul m, ← hv, hb, ofMul_div, Additive.ofMul_smul]
 
-/-- **The class module of a quotient of prime order has trivial `H¹`.** For a profinite group `G`
-with `scd_p G ≤ 2` and an open normal subgroup `V` of prime index `p`, `H¹(G ⧸ V, V^ab(p)) = 0`.
-This is the base case of the induction over `p`-group quotients in NSW (3.6.4). -/
+/-- *The class module of a quotient of prime order has trivial $`H^1`.* For a profinite group
+{lean}`G` with $`\operatorname{scd}_p G \le 2` and an open normal subgroup {lean}`V` of prime index
+{lean}`p`, $`H^1(G / V, V^{ab}(p)) = 0`. This is the base case of the induction over {lean}`p`-group
+quotients in NSW (3.6.4). -/
 theorem subsingleton_h1_abelianizationProP_of_card_eq_prime (hp : p.Prime)
     (h : strictCohomologicalDimensionAt.{u} p G ≤ 2) (hV : IsOpen (V : Set G))
     (hcard : Nat.card (G ⧸ V) = p) :

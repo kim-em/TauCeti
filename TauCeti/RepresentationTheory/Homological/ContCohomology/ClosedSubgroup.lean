@@ -11,56 +11,61 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.TrivialGro
 public import TauCeti.Topology.Algebra.Group.Profinite.Basic
 public import TauCeti.Topology.Separation.ZeroDimensional
 import Mathlib.Topology.Separation.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cohomology of a closed subgroup as a colimit over the open subgroups containing it
 
-Let `G` be a profinite group, `X` a smooth discrete representation of `G` (a discrete module with
-continuous action), and `H ≤ G` a closed subgroup. Then `H` is the intersection of the open
-subgroups `V` containing it, and the continuous cohomology of `H` is the filtered colimit of the
-cohomology of those `V`:
+Let $`G` be a profinite group, $`X` a smooth discrete representation of $`G` (a discrete module with
+continuous action), and $`H \le G` a closed subgroup. Then $`H` is the intersection of the open
+subgroups $`V` containing it, and the continuous cohomology of $`H` is the filtered colimit of the
+cohomology of those $`V`:
 
-```text
+```
 Hⁿ(H, X) = colim_{H ≤ V open} Hⁿ(V, X).
 ```
 
 This file proves that description elementwise, in every degree, on Mathlib's canonical carrier
-`continuousCohomology n`:
+$`\operatorname{continuousCohomology}(n)`:
 
-* **surjectivity**: every class of `Hⁿ(H, X)` is the restriction of a class of `Hⁿ(V, X)` for some
-  open `V ⊇ H`;
-* **injectivity**: a class of `Hⁿ(G, X)` restricting to zero on `H` restricts to zero on some open
-  `V ⊇ H`. Applied with an open subgroup in place of `G`, this says that two classes of `Hⁿ(V, X)`
-  with the same restriction to `H` agree after restriction to some open `V' ⊆ V` containing `H`.
+* *surjectivity*: every class of $`H^n(H, X)` is the restriction of a class of $`H^n(V, X)` for some
+  open $`V \supseteq H`;
+* *injectivity*: a class of $`H^n(G, X)` restricting to zero on $`H` restricts to zero on some open
+  $`V \supseteq H`. Applied with an open subgroup in place of $`G`, this says that two classes of
+  $`H^n(V, X)` with the same restriction to $`H` agree after restriction to some open
+  $`V' \subseteq V` containing $`H`.
 
-Together they identify `Hⁿ(H, X)` with the direct limit of the groups `Hⁿ(V, X)` along the
-restriction maps `resLE`, over the open subgroups `V ⊇ H` ordered by reverse inclusion. In
-particular any question about a class of `Hⁿ(H, X)` — whether it vanishes, whether two classes
-agree — can be settled at some open, hence finite-index, subgroup of `G`. The results are stated
-for smooth discrete `X`, so the action of `G` on `X` is required to be continuous.
+Together they identify $`H^n(H, X)` with the direct limit of the groups $`H^n(V, X)` along the
+restriction maps {name}`TauCeti.ContinuousCohomology.resLE`, over the open subgroups
+$`V \supseteq H` ordered by reverse inclusion. In particular any question about a class of
+$`H^n(H, X)` — whether it vanishes, whether two classes agree — can be settled at some open, hence
+finite-index, subgroup of $`G`. The results are stated for smooth discrete $`X`, so the action of
+$`G` on $`X` is required to be continuous.
 
 ## Main results
 
-* `TauCeti.ContinuousCohomology.resolutionMap_subgroupSubtype_eq_zero_iff`,
-  `TauCeti.ContinuousCohomology.exists_openSubgroup_le_resolutionMap_subgroupSubtype_eq_zero`:
+* {forward}`TauCeti.ContinuousCohomology.resolutionMap_subgroupSubtype_eq_zero_iff`,
+  {forward}`TauCeti.ContinuousCohomology.exists_openSubgroup_le_resolutionMap_subgroupSubtype_eq_zero`:
   on the coinduced resolution, restriction to a subgroup vanishes exactly when the cochain vanishes
   on tuples from the subgroup, and vanishing on a subgroup spreads to an open subgroup.
-* `TauCeti.ContinuousCohomology.resolutionMap_subgroupSubtype_surjective`,
-  `TauCeti.ContinuousCohomology.exists_mem_invariants_resolutionMap_subgroupSubtype_eq`: on the
-  coinduced resolution, restriction to a closed subgroup is surjective in every degree, and in
+* {forward}`TauCeti.ContinuousCohomology.resolutionMap_subgroupSubtype_surjective`,
+  {forward}`TauCeti.ContinuousCohomology.exists_mem_invariants_resolutionMap_subgroupSubtype_eq`: on
+  the coinduced resolution, restriction to a closed subgroup is surjective in every degree, and in
   every positive degree also on invariant elements.
-* `TauCeti.ContinuousCohomology.exists_openSubgroup_le_res_eq_zero`: a class restricting to zero
-  on a closed subgroup restricts to zero on an open subgroup containing it.
-* `TauCeti.ContinuousCohomology.exists_openSubgroup_res_eq_zero`: a class of positive degree
-  restricts to zero on some open subgroup.
-* `TauCeti.ContinuousCohomology.exists_openSubgroup_le_resLE_eq`: every class of a closed subgroup
-  is restricted from an open subgroup containing it.
+* {forward}`TauCeti.ContinuousCohomology.exists_openSubgroup_le_res_eq_zero`: a class restricting to
+  zero on a closed subgroup restricts to zero on an open subgroup containing it.
+* {forward}`TauCeti.ContinuousCohomology.exists_openSubgroup_res_eq_zero`: a class of positive
+  degree restricts to zero on some open subgroup.
+* {forward}`TauCeti.ContinuousCohomology.exists_openSubgroup_le_resLE_eq`: every class of a closed
+  subgroup is restricted from an open subgroup containing it.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Ch. I, §2.2, Proposition 8.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.5.1).
-* L. Ribes and P. Zalesskii, *Profinite Groups*, 2nd ed., Section 6.5.
+* J.-P. Serre, _Galois Cohomology_, Ch. I, §2.2, Proposition 8.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.5.1).
+* L. Ribes and P. Zalesskii, _Profinite Groups_, 2nd ed., Section 6.5.
 -/
 
 public section
@@ -82,13 +87,13 @@ variable {X : TopRep k G}
 
 /-! ### Restriction on the coinduced resolution
 
-The restriction of a homogeneous cochain to a subgroup `S` is, on the coinduced resolution,
-`TauCeti.ContinuousCohomology.resolutionResMap` along the inclusion of `S` with the identity of
-the coefficients: it reads the iterated map `C(G, C(G, …, X))` on tuples from `S`, so it vanishes
-exactly when the cochain does (`ResolutionVanishesOn`). -/
+The restriction of a homogeneous cochain to a subgroup $`S` is, on the coinduced resolution,
+{name}`TauCeti.ContinuousCohomology.resolutionResMap` along the inclusion of $`S` with the identity
+of the coefficients: it reads the iterated map $`C(G, C(G, \ldots, X))` on tuples from $`S`, so it
+vanishes exactly when the cochain does ({name}`ResolutionVanishesOn`). -/
 
-/-- The restriction of an element of the coinduced resolution to a subgroup `S` is zero exactly
-when the element vanishes on `S`. -/
+/-- The restriction of an element of the coinduced resolution to a subgroup {lean}`S` is zero
+exactly when the element vanishes on {lean}`S`. -/
 @[simp]
 theorem resolutionMap_subgroupSubtype_eq_zero_iff (S : Subgroup G) :
     ∀ (n : ℕ) (F : (TopRep.resolutionX X n).V),
@@ -105,9 +110,9 @@ theorem resolutionMap_subgroupSubtype_eq_zero_iff (S : Subgroup G) :
 
 variable [CompactSpace G] [DiscreteTopology X.V] [TotallyDisconnectedSpace G]
 
-/-- **Vanishing on a subgroup spreads to an open subgroup.** An element of the coinduced
-resolution of a discrete representation of a profinite group whose restriction to a subgroup `H`
-vanishes has vanishing restriction to some open subgroup containing `H`. -/
+/-- *Vanishing on a subgroup spreads to an open subgroup.* An element of the coinduced resolution of
+a discrete representation of a profinite group whose restriction to a subgroup {lean}`H` vanishes
+has vanishing restriction to some open subgroup containing {lean}`H`. -/
 theorem exists_openSubgroup_le_resolutionMap_subgroupSubtype_eq_zero {H : Subgroup G}
     {n : ℕ} {F : (TopRep.resolutionX X n).V}
     (hF : (resolutionResMap (ContinuousMonoidHom.subgroupSubtype H)
@@ -129,10 +134,10 @@ theorem exists_openSubgroup_le_resolutionMap_subgroupSubtype_eq_zero {H : Subgro
 /-! ### Extension from a closed subgroup -/
 
 variable (X) in
-/-- **Restriction of the coinduced resolution to a closed subgroup is surjective.** Over a
+/-- *Restriction of the coinduced resolution to a closed subgroup is surjective.* Over a
 profinite group, every element of the coinduced resolution of the restriction of a discrete
-representation to a closed subgroup `H` is the restriction of an element of the resolution of
-`G`. -/
+representation to a closed subgroup {lean}`H` is the restriction of an element of the resolution of
+{lean}`G`. -/
 theorem resolutionMap_subgroupSubtype_surjective {H : Subgroup G} (hH : IsClosed (H : Set G))
     (n : ℕ) :
     Function.Surjective (resolutionResMap (ContinuousMonoidHom.subgroupSubtype H)
@@ -161,11 +166,12 @@ section Invariants
 attribute [local instance] TopRep.distribMulAction
 
 omit [DiscreteTopology X.V] in
-/-- **An invariant cochain of a closed subgroup extends to an invariant cochain of the group.**
-Over a profinite group and for a smooth discrete representation `X`, every `H`-invariant element
-`w` of the coinduced resolution, in positive degree `n + 1`, of the restriction of `X` to a closed
-subgroup `H` is the restriction of a `G`-invariant element of the resolution of `X`. In degree
-zero the resolution is `X` itself, whose `H`-invariants need not be `G`-invariant. -/
+/-- *An invariant cochain of a closed subgroup extends to an invariant cochain of the group.* Over a
+profinite group and for a smooth discrete representation {lean}`X`, every {lean}`H`-invariant
+element {lean}`w` of the coinduced resolution, in positive degree $`n + 1`, of the restriction of
+{lean}`X` to a closed subgroup {lean}`H` is the restriction of a {lean}`G`-invariant element of the
+resolution of {lean}`X`. In degree zero the resolution is {lean}`X` itself, whose
+{lean}`H`-invariants need not be {lean}`G`-invariant. -/
 theorem exists_mem_invariants_resolutionMap_subgroupSubtype_eq (hX : IsSmoothDiscrete k X)
     {H : Subgroup G} (hH : IsClosed (H : Set G)) (n : ℕ)
     {w : (TopRep.resolutionX (TopRep.res (H.subtype : H →* G) X) (n + 1)).V}
@@ -208,13 +214,14 @@ end Invariants
 variable {n : ℕ}
 
 omit [DiscreteTopology X.V] in
-/-- **A class restricting to zero on a closed subgroup restricts to zero on an open subgroup
-containing it.** For a profinite group `G`, a smooth discrete representation `X` and a closed
-subgroup `H`, a class of `Hⁿ(G, X)` whose restriction to `H` vanishes has vanishing restriction
-to some open subgroup `V ⊇ H`. This is the injectivity half of the description of `Hⁿ(H, X)` as
-the filtered colimit of the `Hⁿ(V, X)` over the open subgroups `V ⊇ H`; applied to an open
-subgroup in place of `G`, it says that two classes of `Hⁿ(V, X)` with the same restriction to `H`
-agree after restriction to some open subgroup between `H` and `V`. -/
+/-- *A class restricting to zero on a closed subgroup restricts to zero on an open subgroup
+containing it.* For a profinite group {lean}`G`, a smooth discrete representation {lean}`X` and a
+closed subgroup {lean}`H`, a class of $`H^n(G, X)` whose restriction to {lean}`H` vanishes has
+vanishing restriction to some open subgroup $`V \supseteq H`. This is the injectivity half of the
+description of $`H^n(H, X)` as the filtered colimit of the $`H^n(V, X)` over the open subgroups
+$`V \supseteq H`; applied to an open subgroup in place of {lean}`G`, it says that two classes of
+$`H^n(V, X)` with the same restriction to {lean}`H` agree after restriction to some open subgroup
+between {lean}`H` and {name}`V`. -/
 theorem exists_openSubgroup_le_res_eq_zero (hX : IsSmoothDiscrete k X) {H : Subgroup G}
     (hH : IsClosed (H : Set G)) {x : continuousCohomology n X} (hx : (res H X n).hom x = 0) :
     ∃ V : OpenSubgroup G, H ≤ V ∧ (res (V : Subgroup G) X n).hom x = 0 := by
@@ -272,10 +279,10 @@ theorem exists_openSubgroup_le_res_eq_zero (hX : IsSmoothDiscrete k X) {H : Subg
     _ = φV.f n (K.iCycles n z) := by rw [hFdef, sub_add_cancel]
 
 omit [DiscreteTopology X.V] in
-/-- **Every class of positive degree dies on some open subgroup.** For a profinite group `G` and a
-smooth discrete representation `X`, every class of `Hⁿ⁺¹(G, X)` restricts to zero on some open
-subgroup of `G`: it restricts to zero on the closed trivial subgroup, which has no cohomology in
-positive degrees, hence on an open subgroup containing it. -/
+/-- *Every class of positive degree dies on some open subgroup.* For a profinite group {lean}`G` and
+a smooth discrete representation {lean}`X`, every class of $`H^{n+1}(G, X)` restricts to zero on
+some open subgroup of {lean}`G`: it restricts to zero on the closed trivial subgroup, which has no
+cohomology in positive degrees, hence on an open subgroup containing it. -/
 theorem exists_openSubgroup_res_eq_zero (hX : IsSmoothDiscrete k X)
     (x : continuousCohomology (n + 1) X) :
     ∃ V : OpenSubgroup G, (res (V : Subgroup G) X (n + 1)).hom x = 0 := by
@@ -285,11 +292,11 @@ theorem exists_openSubgroup_res_eq_zero (hX : IsSmoothDiscrete k X)
   exact ⟨V, hV⟩
 
 omit [DiscreteTopology X.V] in
-/-- **Every class of a closed subgroup is restricted from an open subgroup containing it.** For a
-profinite group `G`, a smooth discrete representation `X` and a closed subgroup `H`, every class
-of `Hⁿ(H, X)` is the restriction of a class of `Hⁿ(V, X)` for some open subgroup `V ⊇ H`. This is
-the surjectivity half of the description of `Hⁿ(H, X)` as the filtered colimit of the `Hⁿ(V, X)`
-over the open subgroups `V ⊇ H`. -/
+/-- *Every class of a closed subgroup is restricted from an open subgroup containing it.* For a
+profinite group {lean}`G`, a smooth discrete representation {lean}`X` and a closed subgroup
+{lean}`H`, every class of $`H^n(H, X)` is the restriction of a class of $`H^n(V, X)` for some open
+subgroup $`V \supseteq H`. This is the surjectivity half of the description of $`H^n(H, X)` as the
+filtered colimit of the $`H^n(V, X)` over the open subgroups $`V \supseteq H`. -/
 theorem exists_openSubgroup_le_resLE_eq (hX : IsSmoothDiscrete k X) {H : Subgroup G}
     (hH : IsClosed (H : Set G))
     (y : continuousCohomology n (TopRep.res (H.subtype : H →* G) X)) :

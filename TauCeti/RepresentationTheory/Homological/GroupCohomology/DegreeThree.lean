@@ -6,61 +6,75 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Group `3`-cocycles
+# Group $`3`-cocycles
 
-Mathlib's specialised low-degree API for the inhomogeneous cochain complex of a representation
-`A : Rep k G` stops at the `2`-cocycles `groupCohomology.cocycles₂`. This file continues it one
-degree further: it identifies the differential `C³(G, A) ⟶ C⁴(G, A)` of
-`groupCohomology.inhomogeneousCochains A` with an explicit map
-`TauCeti.groupCohomology.d₃₄ : Fun(G³, A) ⟶ Fun(G⁴, A)`, and defines the `3`-cocycles and
-`3`-coboundaries as submodules of `Fun(G³, A)`, the former being the functions whose inhomogeneous
-cochain is killed by the general differential.
+Mathlib's specialised low-degree API for the inhomogeneous cochain complex of a representation $`A`
+(an object of {name}`Rep` over $`k` and $`G`) stops at the $`2`-cocycles
+{name}`groupCohomology.cocycles₂`. This file continues it one degree further: it identifies the
+differential $`C^3(G, A) \longrightarrow C^4(G, A)` of {name}`groupCohomology.inhomogeneousCochains`
+$`A` with an explicit map {forward}`TauCeti.groupCohomology.d₃₄`
+$`: \operatorname{Fun}(G^3, A) \longrightarrow \operatorname{Fun}(G^4, A)`, and defines the
+$`3`-cocycles and $`3`-coboundaries as submodules of $`\operatorname{Fun}(G^3, A)`, the former being
+the functions whose inhomogeneous cochain is killed by the general differential.
 
 Degree-three cocycles with values in a multiplicative group are the associativity data of pointed
-tensor categories: a normalized `3`-cocycle `ω : G × G × G → kˣ` for the trivial action is exactly
-what twists the associator of `G`-graded vector spaces, the cocycle identity being the pentagon
-axiom and normalization making the unitors trivial. For this the file provides, as Mathlib does in
-degrees `1` and `2`, the unbundled multiplicative predicates `IsMulCocycle₃` and
-`IsMulCoboundary₃` for a group `M` with an action of `G`, their comparison with the submodules
-above for `Rep.ofMulDistribMulAction G M`, and the normalization theory: the values of a
-`3`-cocycle with an argument equal to `1` are determined by its values at `(g, 1, 1)` and
-`(1, 1, j)`, and every `3`-cocycle is cohomologous to a normalized one, that is, one taking the
-value `1` whenever an argument is `1`.
+tensor categories: a normalized $`3`-cocycle $`\omega : G \times G \times G \to k^x` for the trivial
+action is exactly what twists the associator of $`G`-graded vector spaces, the cocycle identity
+being the pentagon axiom and normalization making the unitors trivial. For this the file provides,
+as Mathlib does in degrees $`1` and $`2`, the unbundled multiplicative predicates
+{forward (full := TauCeti.groupCohomology.IsMulCocycle₃)}`IsMulCocycle₃` and
+{forward (full := TauCeti.groupCohomology.IsMulCoboundary₃)}`IsMulCoboundary₃` for a group $`M` with
+an action of $`G`, their comparison with the submodules above for {name}`Rep.ofMulDistribMulAction`
+$`G` $`M`, and the normalization theory: the values of a $`3`-cocycle with an argument equal to $`1`
+are determined by its values at $`(g, 1, 1)` and $`(1, 1, j)`, and every $`3`-cocycle is
+cohomologous to a normalized one, that is, one taking the value $`1` whenever an argument is $`1`.
 
 ## Main definitions
 
-* `TauCeti.groupCohomology.d₃₄`: the third inhomogeneous differential, as a `k`-linear map
-  `Fun(G³, A) ⟶ Fun(G⁴, A)`, with `TauCeti.groupCohomology.comp_d₃₄_eq` identifying it with
-  `(inhomogeneousCochains A).d 3 4`.
-* `TauCeti.groupCohomology.cocycles₃`, `TauCeti.groupCohomology.coboundaries₃`: the `3`-cocycles
-  and `3`-coboundaries of `A`.
-* `TauCeti.groupCohomology.IsMulCocycle₃`, `TauCeti.groupCohomology.IsMulCoboundary₃`: the
-  multiplicative `3`-cocycle and `3`-coboundary conditions.
+* {forward}`TauCeti.groupCohomology.d₃₄`: the third inhomogeneous differential, as a $`k`-linear map
+  $`\operatorname{Fun}(G^3, A) \longrightarrow \operatorname{Fun}(G^4, A)`, with
+  {forward}`TauCeti.groupCohomology.comp_d₃₄_eq` identifying it with the differential
+  {name}`HomologicalComplex.d` of
+  {name (full := groupCohomology.inhomogeneousCochains)}`inhomogeneousCochains` $`A` from degree
+  $`3` to degree $`4`.
+* {forward}`TauCeti.groupCohomology.cocycles₃`, {forward}`TauCeti.groupCohomology.coboundaries₃`:
+  the $`3`-cocycles and $`3`-coboundaries of $`A`.
+* {forward}`TauCeti.groupCohomology.IsMulCocycle₃`,
+  {forward}`TauCeti.groupCohomology.IsMulCoboundary₃`: the multiplicative $`3`-cocycle and
+  $`3`-coboundary conditions.
 
 ## Main statements
 
-* `TauCeti.groupCohomology.mem_cocycles₃_iff`: the `3`-cocycle identity
-  `f(gh, j, l) + f(g, h, jl) = g • f(h, j, l) + f(g, hj, l) + f(g, h, j)`.
-* `TauCeti.groupCohomology.mem_cocycles₃_iff_d_cochainsIso₃_inv_eq_zero`: the `3`-cocycles are
-  the kernel of the differential `d 3 4` of `inhomogeneousCochains A`.
-* `TauCeti.groupCohomology.mem_cocycles₃_ofMulDistribMulAction_iff`: the multiplicative
-  `3`-cocycles are the `3`-cocycles of `Rep.ofMulDistribMulAction G M`.
-* `TauCeti.groupCohomology.IsMulCoboundary₃.isMulCocycle₃`: multiplicative `3`-coboundaries are
-  `3`-cocycles.
-* `TauCeti.groupCohomology.exists_normalized_of_isMulCocycle₃`: every multiplicative `3`-cocycle
-  differs by a `3`-coboundary from a normalized one.
+* {forward}`TauCeti.groupCohomology.mem_cocycles₃_iff`: the $`3`-cocycle identity
+  $`f(gh, j, l) + f(g, h, jl) = g \cdot f(h, j, l) + f(g, hj, l) + f(g, h, j)`.
+* {forward}`TauCeti.groupCohomology.mem_cocycles₃_iff_d_cochainsIso₃_inv_eq_zero`: the $`3`-cocycles
+  are the kernel of the differential {name (full := HomologicalComplex.d)}`d` from degree $`3` to
+  degree $`4` of $`\operatorname{inhomogeneousCochains}(A)`.
+* {forward}`TauCeti.groupCohomology.mem_cocycles₃_ofMulDistribMulAction_iff`: the multiplicative
+  $`3`-cocycles are the $`3`-cocycles of {name}`Rep.ofMulDistribMulAction` $`G` $`M`.
+* {forward}`TauCeti.groupCohomology.IsMulCoboundary₃.isMulCocycle₃`: multiplicative
+  $`3`-coboundaries are $`3`-cocycles.
+* {forward}`TauCeti.groupCohomology.exists_normalized_of_isMulCocycle₃`: every multiplicative
+  $`3`-cocycle differs by a $`3`-coboundary from a normalized one.
 
 ## References
 
-* `Mathlib/RepresentationTheory/Homological/GroupCohomology/LowDegree.lean` (Amelia Livingston,
-  Joël Riou), whose degree-`2` declarations `d₂₃`, `cochainsIso₃`, `comp_d₂₃_eq`, `cocycles₂` and
-  `IsMulCocycle₂` the declarations here extend, in the same shape
-* K. S. Brown, *Cohomology of groups*, Graduate Texts in Mathematics 87, Springer, 1982, §I.5
+* {module}`Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree` (Amelia Livingston,
+  Joël Riou), whose degree-$`2` declarations $`d_{23}`,
+  {name (full := groupCohomology.cochainsIso₃)}`cochainsIso₃`,
+  {name (full := groupCohomology.comp_d₂₃_eq)}`comp_d₂₃_eq`,
+  {name (full := groupCohomology.cocycles₂)}`cocycles₂` and
+  {name (full := groupCohomology.IsMulCocycle₂)}`IsMulCocycle₂` the declarations here extend, in the
+  same shape
+* K. S. Brown, _Cohomology of groups_, Graduate Texts in Mathematics 87, Springer, 1982, §I.5
   (the standard resolution and its normalized form)
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §2.3
-  (the categories `Vec^ω_G`)
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §2.3
+  (the categories $`\mathrm{Vec}^\omega_G`)
 -/
 
 public section
@@ -79,16 +93,18 @@ section Rep
 
 variable {k G : Type u} [CommRing k] [Group G] (A : Rep k G)
 
-/-- The 4th object in the complex of inhomogeneous cochains of `A : Rep k G` is isomorphic
-to `Fun(G⁴, A)` as a `k`-module. -/
+/-- The 4th object in the complex of inhomogeneous cochains of {lean}`A : Rep k G` is isomorphic
+to $`\operatorname{Fun}(G^4, A)` as a {lean}`k`-module. -/
 def cochainsIso₄ : (inhomogeneousCochains A).X 4 ≅ ↧(G × G × G × G → A) :=
   (LinearEquiv.funCongrLeft k A ((Fin.consEquiv _).symm.trans ((Equiv.refl G).prodCongr
     ((Fin.consEquiv _).symm.trans ((Equiv.refl G).prodCongr
       (piFinTwoEquiv fun _ => G)))))).toModuleIso.symm
 
-/-- The 3rd differential in the complex of inhomogeneous cochains of `A : Rep k G`, as a
-`k`-linear map `Fun(G³, A) → Fun(G⁴, A)`. It sends `(f, (g₁, g₂, g₃, g₄))` to
-`ρ_A(g₁)(f(g₂, g₃, g₄)) - f(g₁g₂, g₃, g₄) + f(g₁, g₂g₃, g₄) - f(g₁, g₂, g₃g₄) + f(g₁, g₂, g₃)`. -/
+/-- The 3rd differential in the complex of inhomogeneous cochains of {lean}`A : Rep k G`, as a
+{lean}`k`-linear map $`\operatorname{Fun}(G^3, A) \to \operatorname{Fun}(G^4, A)`. It sends
+$`(f, (g_1, g_2, g_3, g_4))` to
+$`\rho_A(g_1)(f(g_2, g_3, g_4)) - f(g_1g_2, g_3, g_4) + f(g_1, g_2g_3, g_4) - f(g_1, g_2, g_3g_4) + f(g_1, g_2, g_3)`.
+-/
 def d₃₄ : ModuleCat.of k (G × G × G → A) ⟶ ModuleCat.of k (G × G × G × G → A) :=
   ModuleCat.ofHom
   { toFun f g :=
@@ -101,9 +117,9 @@ def d₃₄ : ModuleCat.of k (G × G × G → A) ⟶ ModuleCat.of k (G × G × G
     map_smul' r x := funext fun g => by
       simp only [Pi.smul_apply, map_smul, RingHom.id_apply, smul_add, smul_sub] }
 
-/-- The five-term formula for `d₃₄`, which stands in for unfolding its definition. The coercion
-is stated at the function-space type, rather than through `ModuleCat.of`, so that `simp` matches
-it after `funext_iff`. -/
+/-- The five-term formula for {name}`d₃₄`, which stands in for unfolding its definition. The
+coercion is stated at the function-space type, rather than through {name}`ModuleCat.of`, so that
+{tactic}`simp` matches it after {name}`funext_iff`. -/
 @[simp]
 theorem d₃₄_hom_apply (f : G × G × G → A) (g : G × G × G × G) :
     DFunLike.coe (F := (G × G × G → A) →ₗ[k] G × G × G × G → A) (d₃₄ A).hom f g =
@@ -112,8 +128,8 @@ theorem d₃₄_hom_apply (f : G × G × G → A) (g : G × G × G × G) :
         f (g.1, g.2.1, g.2.2.1) :=
   (rfl)
 
-/-- Let `C(G, A)` denote the complex of inhomogeneous cochains of `A : Rep k G`. This lemma
-says `d₃₄` gives a simpler expression for the 3rd differential: that is, the following
+/-- Let $`C(G, A)` denote the complex of inhomogeneous cochains of {lean}`A : Rep k G`. This lemma
+says {name}`d₃₄` gives a simpler expression for the 3rd differential: that is, the following
 square commutes:
 ```
         C³(G, A) -------d 3 4-------> C⁴(G, A)
@@ -121,7 +137,7 @@ square commutes:
           v                              v
   Fun(G × G × G, A) --d₃₄--> Fun(G × G × G × G, A)
 ```
-where the vertical arrows are `cochainsIso₃` and `cochainsIso₄` respectively.
+where the vertical arrows are {name}`cochainsIso₃` and {name}`cochainsIso₄` respectively.
 -/
 theorem comp_d₃₄_eq :
     (cochainsIso₃ A).hom ≫ d₃₄ A =
@@ -137,31 +153,32 @@ theorem comp_d₃₄_eq :
     mul_one]
   rcongr i <;> fin_cases i <;> rfl
 
-/-- The square of `comp_d₃₄_eq`, read with the inverses of the vertical isomorphisms. -/
+/-- The square of {name}`comp_d₃₄_eq`, read with the inverses of the vertical isomorphisms. -/
 @[reassoc, elementwise]
 theorem eq_d₃₄_comp_inv :
     (cochainsIso₃ A).inv ≫ (inhomogeneousCochains A).d 3 4 =
       d₃₄ A ≫ (cochainsIso₄ A).inv :=
   (CommSq.horiz_inv ⟨comp_d₃₄_eq A⟩).w
 
-/-- Consecutive differentials compose to zero: `d₂₃ ≫ d₃₄ = 0`. -/
+/-- Consecutive differentials compose to zero: $`d_{23} \gg d_{34} = 0`. -/
 @[reassoc (attr := simp), elementwise (attr := simp)]
 theorem d₂₃_comp_d₃₄ : d₂₃ A ≫ d₃₄ A = 0 := by
   ext f g
   simp [mul_assoc, Pi.zero_apply (M := fun _ => A)]
   abel
 
-/-- The 3-cocycles `Z³(G, A)` of `A : Rep k G`, defined as the kernel of the map
-`d₃₄ : Fun(G × G × G, A) → Fun(G × G × G × G, A)`. -/
+/-- The 3-cocycles $`Z^3(G, A)` of {lean}`A : Rep k G`, defined as the kernel of the map
+$`d_{34} : \operatorname{Fun}(G \times G \times G, A) \to \operatorname{Fun}(G \times G \times G \times G, A)`.
+-/
 def cocycles₃ : Submodule k (G × G × G → A) := LinearMap.ker (d₃₄ A).hom
 
-/-- The 3-coboundaries `B³(G, A)` of `A : Rep k G`, defined as the image of the map
-`d₂₃ : Fun(G × G, A) → Fun(G × G × G, A)`. -/
+/-- The 3-coboundaries $`B^3(G, A)` of {lean}`A : Rep k G`, defined as the image of the map
+$`d_{23} : \operatorname{Fun}(G \times G, A) \to \operatorname{Fun}(G \times G \times G, A)`. -/
 def coboundaries₃ : Submodule k (G × G × G → A) := LinearMap.range (d₂₃ A).hom
 
 variable {A}
 
-/-- The `3`-cocycle identity, as the vanishing of the alternating sum defining `d₃₄`. -/
+/-- The $`3`-cocycle identity, as the vanishing of the alternating sum defining {name}`d₃₄`. -/
 theorem mem_cocycles₃_def (f : G × G × G → A) :
     f ∈ cocycles₃ A ↔ ∀ g h j l : G,
       A.ρ g (f (h, j, l)) - f (g * h, j, l) + f (g, h * j, l) - f (g, h, j * l) + f (g, h, j) =
@@ -170,7 +187,7 @@ theorem mem_cocycles₃_def (f : G × G × G → A) :
     simp_rw [funext_iff, d₃₄_hom_apply, Prod.forall]
     rfl
 
-/-- The `3`-cocycle identity, with the terms of each sign collected on one side. -/
+/-- The $`3`-cocycle identity, with the terms of each sign collected on one side. -/
 theorem mem_cocycles₃_iff (f : G × G × G → A) :
     f ∈ cocycles₃ A ↔ ∀ g h j l : G,
       f (g * h, j, l) + f (g, h, j * l) = A.ρ g (f (h, j, l)) + f (g, h * j, l) + f (g, h, j) := by
@@ -178,7 +195,7 @@ theorem mem_cocycles₃_iff (f : G × G × G → A) :
   rw [← neg_eq_zero, ← sub_eq_zero (a := f (g * h, j, l) + _)]
   constructor <;> intro H <;> rw [← H] <;> abel
 
-/-- A function is a `3`-coboundary when it is the image under `d₂₃` of some `2`-cochain. -/
+/-- A function is a $`3`-coboundary when it is the image under {name}`d₂₃` of some $`2`-cochain. -/
 theorem mem_coboundaries₃_iff (f : G × G × G → A) :
     f ∈ coboundaries₃ A ↔ ∃ x : G × G → A, ∀ g h j : G,
       A.ρ g (x (h, j)) - x (g * h, j) + x (g, h * j) - x (g, h) = f (g, h, j) := by
@@ -186,17 +203,18 @@ theorem mem_coboundaries₃_iff (f : G × G × G → A) :
 
 variable (A)
 
-/-- The image of a `2`-cochain under `d₂₃` is a `3`-cocycle. -/
+/-- The image of a $`2`-cochain under {name}`d₂₃` is a $`3`-cocycle. -/
 theorem d₂₃_apply_mem_cocycles₃ (x : G × G → A) : d₂₃ A x ∈ cocycles₃ A :=
   d₂₃_comp_d₃₄_apply _ _
 
-/-- Every `3`-coboundary is a `3`-cocycle. -/
+/-- Every $`3`-coboundary is a $`3`-cocycle. -/
 theorem coboundaries₃_le_cocycles₃ : coboundaries₃ A ≤ cocycles₃ A := by
   rintro _ ⟨x, rfl⟩
   exact d₂₃_apply_mem_cocycles₃ A x
 
-/-- A function `f : Fun(G³, A)` is a `3`-cocycle exactly when the corresponding inhomogeneous
-cochain is killed by the differential `d 3 4` of `inhomogeneousCochains A`. -/
+/-- A function $`f : \operatorname{Fun}(G^3, A)` is a $`3`-cocycle exactly when the corresponding
+inhomogeneous cochain is killed by the differential {name (full := HomologicalComplex.d)}`d` from
+degree $`3` to degree $`4` of {lean}`inhomogeneousCochains A`. -/
 theorem mem_cocycles₃_iff_d_cochainsIso₃_inv_eq_zero (f : G × G × G → A) :
     f ∈ cocycles₃ A ↔ (inhomogeneousCochains A).d 3 4 ((cochainsIso₃ A).inv f) = 0 := by
   rw [eq_d₃₄_comp_inv_apply, cocycles₃, LinearMap.mem_ker]
@@ -204,33 +222,33 @@ theorem mem_cocycles₃_iff_d_cochainsIso₃_inv_eq_zero (f : G × G × G → A)
 
 end Rep
 
-/-! ### Multiplicative `3`-cocycles -/
+/-! ### Multiplicative $`3`-cocycles -/
 
 section IsMulCocycle₃
 
 variable {G M : Type*} [Mul G] [CommGroup M] [SMul G M]
 
-/-- A function `f : G × G × G → M` satisfies the multiplicative 3-cocycle condition if
-`f(gh, j, l) * f(g, h, jl) = g • f(h, j, l) * f(g, hj, l) * f(g, h, j)` for all `g, h, j, l : G`.
-For the trivial action of `G` on `M` this is the pentagon identity for the associator of the
-category of `G`-graded vector spaces twisted by `f`. -/
+/-- A function $`f : G \times G \times G \to M` satisfies the multiplicative 3-cocycle condition if
+$`f(gh, j, l) \cdot f(g, h, jl) = g \cdot f(h, j, l) \cdot f(g, hj, l) \cdot f(g, h, j)` for all
+$`g, h, j, l : G`. For the trivial action of {lean}`G` on {lean}`M` this is the pentagon identity
+for the associator of the category of {lean}`G`-graded vector spaces twisted by {lean}`f`. -/
 def IsMulCocycle₃ (f : G × G × G → M) : Prop :=
   ∀ g h j l : G,
     f (g * h, j, l) * f (g, h, j * l) = g • f (h, j, l) * f (g, h * j, l) * f (g, h, j)
 
-/-- A function `f : G × G × G → M` satisfies the multiplicative 3-coboundary condition if there is
-`x : G × G → M` such that `g • x(h, j) / x(gh, j) * x(g, hj) / x(g, h) = f(g, h, j)` for all
-`g, h, j : G`. -/
+/-- A function $`f : G \times G \times G \to M` satisfies the multiplicative 3-coboundary condition
+if there is $`x : G \times G \to M` such that
+$`g \cdot x(h, j) / x(gh, j) \cdot x(g, hj) / x(g, h) = f(g, h, j)` for all $`g, h, j : G`. -/
 def IsMulCoboundary₃ (f : G × G × G → M) : Prop :=
   ∃ x : G × G → M, ∀ g h j : G, g • x (h, j) / x (g * h, j) * x (g, h * j) / x (g, h) = f (g, h, j)
 
-/-- Unfolding lemma for `IsMulCocycle₃`. -/
+/-- Unfolding lemma for {name}`IsMulCocycle₃`. -/
 theorem isMulCocycle₃_iff (f : G × G × G → M) :
     IsMulCocycle₃ f ↔ ∀ g h j l : G,
       f (g * h, j, l) * f (g, h, j * l) = g • f (h, j, l) * f (g, h * j, l) * f (g, h, j) :=
   Iff.rfl
 
-/-- Unfolding lemma for `IsMulCoboundary₃`. -/
+/-- Unfolding lemma for {name}`IsMulCoboundary₃`. -/
 theorem isMulCoboundary₃_iff (f : G × G × G → M) :
     IsMulCoboundary₃ f ↔ ∃ x : G × G → M, ∀ g h j : G,
       g • x (h, j) / x (g * h, j) * x (g, h * j) / x (g, h) = f (g, h, j) :=
@@ -242,14 +260,16 @@ section ofMulDistribMulAction
 
 variable {G M : Type} [Group G] [CommGroup M] [MulDistribMulAction G M]
 
-/-- A function into `M` is a multiplicative 3-cocycle exactly when, viewed in `Additive M`, it is a
-3-cocycle of the representation `Rep.ofMulDistribMulAction G M`. -/
+/-- A function into {lean}`M` is a multiplicative 3-cocycle exactly when, viewed in
+{lean}`Additive M`, it is a 3-cocycle of the representation {lean}`Rep.ofMulDistribMulAction G M`.
+-/
 theorem mem_cocycles₃_ofMulDistribMulAction_iff (f : G × G × G → M) :
     Additive.ofMul ∘ f ∈ cocycles₃ (Rep.ofMulDistribMulAction G M) ↔ IsMulCocycle₃ f :=
   mem_cocycles₃_iff (A := Rep.ofMulDistribMulAction G M) f
 
-/-- A function into `M` is a multiplicative 3-coboundary exactly when, viewed in `Additive M`, it
-is a 3-coboundary of the representation `Rep.ofMulDistribMulAction G M`. -/
+/-- A function into {lean}`M` is a multiplicative 3-coboundary exactly when, viewed in
+{lean}`Additive M`, it is a 3-coboundary of the representation
+{lean}`Rep.ofMulDistribMulAction G M`. -/
 theorem mem_coboundaries₃_ofMulDistribMulAction_iff (f : G × G × G → M) :
     Additive.ofMul ∘ f ∈ coboundaries₃ (Rep.ofMulDistribMulAction G M) ↔ IsMulCoboundary₃ f :=
   (mem_coboundaries₃_iff (A := Rep.ofMulDistribMulAction G M) _).trans
@@ -265,24 +285,24 @@ section MulAction
 
 variable [MulAction G M] {f : G × G × G → M}
 
-/-- The value of a multiplicative 3-cocycle at `(1, h, j)` is determined by its values at
-`(1, 1, -)`. -/
+/-- The value of a multiplicative 3-cocycle at $`(1, h, j)` is determined by its values at
+$`(1, 1, -)`. -/
 theorem map_one_fst_of_isMulCocycle₃ (hf : IsMulCocycle₃ f) (h j : G) :
     f (1, h, j) = f (1, 1, h * j) / f (1, 1, h) := by
   have := hf 1 1 h j
   simp only [one_mul, one_smul] at this
   rw [eq_div_iff_mul_eq', ← mul_right_inj (f (1, h, j)), this, mul_assoc]
 
-/-- The value of a multiplicative 3-cocycle at `(g, 1, j)` is determined by its values at
-`(1, 1, j)` and `(g, 1, 1)`. -/
+/-- The value of a multiplicative 3-cocycle at $`(g, 1, j)` is determined by its values at
+$`(1, 1, j)` and $`(g, 1, 1)`. -/
 theorem map_one_snd_of_isMulCocycle₃ (hf : IsMulCocycle₃ f) (g j : G) :
     f (g, 1, j) = g • f (1, 1, j) * f (g, 1, 1) := by
   have := hf g 1 1 j
   simp only [mul_one, one_mul] at this
   rwa [mul_right_comm _ (f (g, 1, j)), mul_left_inj] at this
 
-/-- The value of a multiplicative 3-cocycle at `(g, h, 1)` is determined by its values at
-`(-, 1, 1)`. -/
+/-- The value of a multiplicative 3-cocycle at $`(g, h, 1)` is determined by its values at
+$`(-, 1, 1)`. -/
 theorem map_one_thd_of_isMulCocycle₃ (hf : IsMulCocycle₃ f) (g h : G) :
     f (g, h, 1) = f (g * h, 1, 1) / g • f (h, 1, 1) := by
   have := hf g h 1 1
@@ -290,7 +310,7 @@ theorem map_one_thd_of_isMulCocycle₃ (hf : IsMulCocycle₃ f) (g h : G) :
   rw [mul_left_inj] at this
   rw [this, mul_div_cancel_left]
 
-/-- A multiplicative 3-cocycle takes the value `1` at `(1, 1, 1)`. -/
+/-- A multiplicative 3-cocycle takes the value $`1` at $`(1, 1, 1)`. -/
 theorem map_one_one_one_of_isMulCocycle₃ (hf : IsMulCocycle₃ f) : f (1, 1, 1) = 1 := by
   simpa using map_one_snd_of_isMulCocycle₃ hf 1 1
 
@@ -298,8 +318,8 @@ end MulAction
 
 variable [MulDistribMulAction G M] {f f' : G × G × G → M}
 
-/-- A multiplicative 3-cocycle is normalized, in the sense that it takes the value `1` whenever an
-argument is `1`, as soon as it takes the value `1` at all `(g, 1, j)`. -/
+/-- A multiplicative 3-cocycle is normalized, in the sense that it takes the value $`1` whenever an
+argument is $`1`, as soon as it takes the value $`1` at all $`(g, 1, j)`. -/
 theorem map_eq_one_of_isMulCocycle₃ (hf : IsMulCocycle₃ f) (h1 : ∀ g j : G, f (g, 1, j) = 1)
     {g h j : G} (hghj : g = 1 ∨ h = 1 ∨ j = 1) : f (g, h, j) = 1 := by
   rcases hghj with rfl | rfl | rfl
@@ -307,7 +327,7 @@ theorem map_eq_one_of_isMulCocycle₃ (hf : IsMulCocycle₃ f) (h1 : ∀ g j : G
   · exact h1 g j
   · rw [map_one_thd_of_isMulCocycle₃ hf, h1, h1, smul_one, div_one]
 
-/-- The constant function `1` is a multiplicative 3-cocycle. -/
+/-- The constant function $`1` is a multiplicative 3-cocycle. -/
 theorem isMulCocycle₃_one : IsMulCocycle₃ (1 : G × G × G → M) := by
   intro g h j l
   simp
@@ -341,8 +361,9 @@ theorem IsMulCoboundary₃.isMulCocycle₃ (hf : IsMulCoboundary₃ f) : IsMulCo
   simp only [ofMul_mul, ofMul_div]
   abel
 
-/-- **Normalization of 3-cocycles.** Every multiplicative 3-cocycle `f` differs by a 3-coboundary
-from a 3-cocycle `f'` that is normalized: `f' (g, h, j) = 1` whenever one of `g`, `h`, `j` is `1`.
+/-- *Normalization of 3-cocycles.* Every multiplicative 3-cocycle {lean}`f` differs by a
+3-coboundary from a 3-cocycle $`f'` that is normalized: $`f'(g, h, j) = 1` whenever one of $`g`,
+$`h`, $`j` is $`1`.
 -/
 theorem exists_normalized_of_isMulCocycle₃ (hf : IsMulCocycle₃ f) :
     ∃ f' : G × G × G → M, IsMulCocycle₃ f' ∧ IsMulCoboundary₃ (f / f') ∧

@@ -10,20 +10,23 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Conjugatio
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.CoprimeDescent
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree.Module
 
+set_option doc.verso true
+
 /-!
 # Continuous first cohomology and an invertible subgroup index
 
-The general restriction–corestriction criterion of `CoprimeDescent` gives bijectivity of
-restriction onto the conjugation invariants for an open normal subgroup of finite index when
-index multiplication is invertible. Here the index is assumed to act by a unit of the coefficient
-semiring, including continuous vector-space coefficients over a characteristic-zero field.
-No discreteness or bounded exponent assumption is required. For a finite quotient specified by
-a surjective homomorphism, the restriction bijection gives a linear equivalence onto the
+The general restriction–corestriction criterion of
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.CoprimeDescent` gives
+bijectivity of restriction onto the conjugation invariants for an open normal subgroup of finite
+index when index multiplication is invertible. Here the index is assumed to act by a unit of the
+coefficient semiring, including continuous vector-space coefficients over a characteristic-zero
+field. No discreteness or bounded exponent assumption is required. For a finite quotient specified
+by a surjective homomorphism, the restriction bijection gives a linear equivalence onto the
 invariant submodule of its conjugation representation.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., §1.5–1.6,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., §1.5–1.6,
   for restriction and corestriction.
 -/
 

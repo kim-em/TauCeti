@@ -7,29 +7,36 @@ module
 
 public import Mathlib.RepresentationTheory.Homological.ContCohomology.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Topology.Homology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport along equalities of degrees in the homogeneous cochain complex
 
-Mathlib's `HomologicalComplex.XIsoOfEq` transports an element of a complex along an equality of
-degrees. For the coinduced resolution `TopRep.resolution X` of a topological representation and
-for its complex of homogeneous cochains `TopRep.homogeneousCochains X`, this file records how such
-a transport is read: evaluating a transported element of the resolution at a point of the group is
-the transported value one degree down, and the transport of a homogeneous cochain is, on the
-underlying element of the resolution, the transport one degree up. Both rules are used wherever
-two constructions land in degrees that are equal but not definitionally so, as for the total
-degree `m + n` of a cup product built by recursion on `m`. On continuous cohomology the transport
-is `degreeCast`, the isomorphism `continuousCohomology n X ≅ continuousCohomology k X` along an
-equality `n = k`. It commutes with any family of maps between cohomology groups indexed by the
-degree (`degreeCast_naturality`), and a cocycle that is the transport of another has the
-transported class (`π_eq_degreeCast_π`).
+Mathlib's {name}`HomologicalComplex.XIsoOfEq` transports an element of a complex along an equality
+of degrees. For the coinduced resolution {name}`TopRep.resolution` of a topological representation
+$`X` and for its complex of homogeneous cochains {name}`TopRep.homogeneousCochains` of $`X`, this
+file records how such a transport is read: evaluating a transported element of the resolution at a
+point of the group is the transported value one degree down, and the transport of a homogeneous
+cochain is, on the underlying element of the resolution, the transport one degree up. Both rules
+are used wherever two constructions land in degrees that are equal but not definitionally so, as for
+the total degree $`m + n` of a cup product built by recursion on $`m`. On continuous cohomology
+the transport is {forward (full := TauCeti.ContinuousCohomology.degreeCast)}`degreeCast`, the
+isomorphism
+$`\operatorname{continuousCohomology}(n, X) \cong \operatorname{continuousCohomology}(k, X)` along
+an equality $`n = k`. It commutes with any family of maps between cohomology groups indexed by the
+degree
+({forward (full := TauCeti.ContinuousCohomology.degreeCast_naturality)}`degreeCast_naturality`), and
+a cocycle that is the transport of another has the transported class
+({forward (full := TauCeti.ContinuousCohomology.π_eq_degreeCast_π)}`π_eq_degreeCast_π`).
 
 ## Main definitions
 
-* `TauCeti.ContinuousCohomology.degreeCast`: transport of continuous cohomology along an equality
-  of degrees.
-* `TauCeti.ContinuousCohomology.cocyclesDegreeCast`: transport of cocycles along an equality of
-  degrees.
+* {forward}`TauCeti.ContinuousCohomology.degreeCast`: transport of continuous cohomology along an
+  equality of degrees.
+* {forward}`TauCeti.ContinuousCohomology.cocyclesDegreeCast`: transport of cocycles along an
+  equality of degrees.
 -/
 
 public section
@@ -43,8 +50,8 @@ universe u v w
 variable {R : Type u} [Ring R] [TopologicalSpace R]
   {G : Type v} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {X : TopRep.{max v w} R G}
 
-/-- Evaluating a transported element of the resolution at a point of `G` is the transported value,
-one degree down. -/
+/-- Evaluating a transported element of the resolution at a point of {lean}`G` is the transported
+value, one degree down. -/
 theorem resolution_XIsoOfEq_hom_apply_apply {i j : ℕ} (h : i + 1 = j + 1)
     (F : (TopRep.resolutionX X (i + 1)).V) (g : G) :
     (((TopRep.resolution X).XIsoOfEq h).hom.hom F : C(G, (TopRep.resolutionX X j).V)) g =
@@ -61,16 +68,16 @@ theorem coe_homogeneousCochains_XIsoOfEq_hom_apply {p q : ℕ} (h : p = q)
   subst h
   simp [ContIntertwiningMap.id_apply]
 
-/-- **Transport of continuous cohomology along an equality of degrees**: the isomorphism
-`continuousCohomology n X ≅ continuousCohomology k X` induced by `n = k`. It plays for continuous
-cohomology the role that `HomologicalComplex.XIsoOfEq` plays for the objects of a complex, and is
-needed wherever two constructions land in degrees that are equal but not definitionally so, as
-`0 + n` and `n`. -/
+/-- *Transport of continuous cohomology along an equality of degrees*: the isomorphism
+{lean}`continuousCohomology n X ≅ continuousCohomology k X` induced by $`n = k`. It plays for
+continuous cohomology the role that {name}`HomologicalComplex.XIsoOfEq` plays for the objects of a
+complex, and is needed wherever two constructions land in degrees that are equal but not
+definitionally so, as $`0 + n` and {lean}`n`. -/
 noncomputable def degreeCast (X : TopRep.{max v w} R G) {n k : ℕ} (h : n = k) :
     continuousCohomology n X ≅ continuousCohomology k X :=
   eqToIso (congrArg (continuousCohomology · X) h)
 
-/-- Transport along `n = n` is the identity. -/
+/-- Transport along $`n = n` is the identity. -/
 @[simp]
 theorem degreeCast_rfl (n : ℕ) : degreeCast X (rfl : n = n) = Iso.refl _ := by
   simp [degreeCast]
@@ -102,9 +109,9 @@ theorem degreeCast_hom_degreeCast_hom_apply {n k l : ℕ} (h : n = k) (h' : k = 
   subst h h'
   simp
 
-/-- **Transport along an equality of degrees is natural**: it commutes with any family of maps
-`f n : Hⁿ(G, X) ⟶ Hⁿ(H, Y)` indexed by the degree, such as restriction or a change of
-coefficients. -/
+/-- *Transport along an equality of degrees is natural*: it commutes with any family of maps
+$`f n : H^n(G, X) \longrightarrow H^n(H, Y)` indexed by the degree, such as restriction or a change
+of coefficients. -/
 @[reassoc]
 theorem degreeCast_naturality {H : Type v} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
     {Y : TopRep.{max v w} R H} (f : ∀ n, continuousCohomology n X ⟶ continuousCohomology n Y)
@@ -113,7 +120,7 @@ theorem degreeCast_naturality {H : Type v} [Group H] [TopologicalSpace H] [IsTop
   subst h
   simp
 
-/-- `degreeCast_naturality` on classes: a degree-indexed family of maps, such as a change of
+/-- {name}`degreeCast_naturality` on classes: a degree-indexed family of maps, such as a change of
 coefficients, commutes with transport along an equality of degrees. -/
 theorem degreeCast_naturality_apply {H : Type v} [Group H] [TopologicalSpace H]
     [IsTopologicalGroup H] {Y : TopRep.{max v w} R H}
@@ -144,9 +151,9 @@ theorem iCycles_cocyclesDegreeCast {n k : ℕ} (h : n = k)
   subst k
   rfl
 
-/-- **Transport of a class along an equality of degrees.** If the cocycle `z'` of degree `k` is,
-as a homogeneous cochain, the transport of the cocycle `z` of degree `n` along `n = k`, then the
-class of `z'` is the transport of the class of `z`. -/
+/-- *Transport of a class along an equality of degrees.* If the cocycle {lean}`z'` of degree
+{lean}`k` is, as a homogeneous cochain, the transport of the cocycle {lean}`z` of degree {lean}`n`
+along $`n = k`, then the class of {lean}`z'` is the transport of the class of {lean}`z`. -/
 theorem π_eq_degreeCast_π {n k : ℕ} (h : n = k) (z : _root_.ContinuousCohomology.cocycles X n)
     (z' : _root_.ContinuousCohomology.cocycles X k)
     (hz : (TopRep.homogeneousCochains X).iCycles k z' =

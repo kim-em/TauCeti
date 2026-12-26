@@ -10,56 +10,64 @@ public import Mathlib.RepresentationTheory.Homological.ContCohomology.Functorial
 
 import TauCeti.Data.Fin.PartialProd
 import TauCeti.Topology.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of continuous inhomogeneous cochains
 
-Let `φ : H →ₜ* G` be a continuous group homomorphism, `X` a topological representation of `G` and
-`Y` one of `H`, both with jointly continuous action maps, and `f : res φ X ⟶ Y` a morphism of
-topological `H`-representations. Postcomposing with `f` and precomposing with `φ` in every entry
-sends a continuous inhomogeneous cochain `c : C(Gⁿ, X)` to `f ∘ c ∘ φⁿ : C(Hⁿ, Y)`. This file
-shows that these maps commute with the inhomogeneous differentials, giving the cochain map
-`TopRep.continuousInhomogeneousCochainsMap φ f hX hY`, and that it is compatible with identities
-and composition in the same way as Mathlib's `ContinuousCohomology.cochainsResMap`.
+Let $`\varphi`, from $`H` to $`G`, be a continuous group homomorphism, $`X` a topological
+representation of $`G` and $`Y` one of $`H`, both with jointly continuous action maps, and
+$`f : \operatorname{res}(\varphi, X) \longrightarrow Y` a morphism of topological
+$`H`-representations. Postcomposing with $`f` and precomposing with $`\varphi` in every entry sends
+a continuous inhomogeneous cochain $`c : C(G^n, X)` to $`f \circ c \circ \varphi^n : C(H^n, Y)`.
+This file shows that these maps commute with the inhomogeneous differentials, giving the cochain map
+{forward}`TopRep.continuousInhomogeneousCochainsMap` of $`\varphi` and $`f`, and that it is
+compatible with identities and composition in the same way as Mathlib's
+{name}`ContinuousCohomology.cochainsResMap`.
 
-Over locally compact groups, the identification `TopRep.continuousInhomogeneousCochainsIso` of the
-continuous inhomogeneous cochains with Mathlib's homogeneous cochains is natural: it carries
-`TopRep.continuousInhomogeneousCochainsMap φ f hX hY` to `ContinuousCohomology.cochainsResMap φ f`
-(`TopRep.continuousInhomogeneousCochainsIso_hom_naturality`). Consequently the identification
-`TopRep.continuousInhomogeneousCochainsHomologyIso` of the cohomology of the inhomogeneous complex
-with continuous cohomology carries the induced map on homology to
-`ContinuousCohomology.resMap φ f n`
-(`TopRep.continuousInhomogeneousCochainsHomologyIso_hom_naturality`). Taking `φ` to be the
-identity gives the naturality in continuous equivariant coefficient maps alone.
+Over locally compact groups, the identification {name}`TopRep.continuousInhomogeneousCochainsIso` of
+the continuous inhomogeneous cochains with Mathlib's homogeneous cochains is natural: it carries
+{forward}`TopRep.continuousInhomogeneousCochainsMap` of $`\varphi` and $`f` to
+{name}`ContinuousCohomology.cochainsResMap` of $`\varphi` and $`f`
+({forward}`TopRep.continuousInhomogeneousCochainsIso_hom_naturality`). Consequently the
+identification {name}`TopRep.continuousInhomogeneousCochainsHomologyIso` of the cohomology of the
+inhomogeneous complex with continuous cohomology carries the induced map on homology to
+{name}`ContinuousCohomology.resMap` of $`\varphi` and $`f` in degree $`n`
+({forward}`TopRep.continuousInhomogeneousCochainsHomologyIso_hom_naturality`). Taking $`\varphi` to
+be the identity gives the naturality in continuous equivariant coefficient maps alone.
 
 When the coefficients are discrete, a surjective coefficient map induces surjections on continuous
 inhomogeneous cochains in every degree
-(`TopRep.continuousInhomogeneousCochainsMap_f_surjective_of_discrete`). This is the inhomogeneous
-counterpart of
-`TauCeti.ContinuousCohomology.continuousCochainsFunctor_map_f_surjective_of_discrete`.
+({forward}`TopRep.continuousInhomogeneousCochainsMap_f_surjective_of_discrete`). This is the
+inhomogeneous counterpart of
+{name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.ExactCochains.Lifting")}`TauCeti.ContinuousCohomology.continuousCochainsFunctor_map_f_surjective_of_discrete`.
 
 ## Main definitions
 
-* `TopRep.continuousInhomogeneousCochainsMap`: the cochain map `c ↦ f ∘ c ∘ φⁿ` between the
-  complexes of continuous inhomogeneous cochains induced by a compatible pair `(φ, f)`.
+* {forward}`TopRep.continuousInhomogeneousCochainsMap`: the cochain map
+  $`c \mapsto f \circ c \circ \varphi^n` between the complexes of continuous inhomogeneous cochains
+  induced by a compatible pair $`(\varphi, f)`.
 
 ## Main results
 
-* `TopRep.continuousInhomogeneousCochainsMap_id`, `TopRep.continuousInhomogeneousCochainsMap_comp`:
-  the cochain maps are compatible with identities and composition.
-* `TopRep.continuousInhomogeneousCochainsMap_f_surjective_of_discrete`: surjections onto discrete
-  coefficients induce surjections on continuous inhomogeneous cochains.
-* `TopRep.homogeneousCochainsLinearEquiv_cochainsMap`: dehomogenization commutes with the cochain
-  maps, in each degree.
-* `TopRep.continuousInhomogeneousCochainsIso_hom_naturality`: the comparison with the homogeneous
-  cochains is natural.
-* `TopRep.continuousInhomogeneousCochainsHomologyIso_hom_naturality`: the comparison of
+* {forward}`TopRep.continuousInhomogeneousCochainsMap_id`,
+  {forward}`TopRep.continuousInhomogeneousCochainsMap_comp`: the cochain maps are compatible with
+  identities and composition.
+* {forward}`TopRep.continuousInhomogeneousCochainsMap_f_surjective_of_discrete`: surjections onto
+  discrete coefficients induce surjections on continuous inhomogeneous cochains.
+* {forward}`TopRep.homogeneousCochainsLinearEquiv_cochainsMap`: dehomogenization commutes with the
+  cochain maps, in each degree.
+* {forward}`TopRep.continuousInhomogeneousCochainsIso_hom_naturality`: the comparison with the
+  homogeneous cochains is natural.
+* {forward}`TopRep.continuousInhomogeneousCochainsHomologyIso_hom_naturality`: the comparison of
   cohomology is natural.
 
 ## References
 
-* K. Rubin, *Euler Systems*, Appendix B, §2, Remark 2.2.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Chapter I §5.
+* K. Rubin, _Euler Systems_, Appendix B, §2, Remark 2.2.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Chapter I §5.
 -/
 
 public section
@@ -76,8 +84,9 @@ variable {k : Type u} {G H K : Type v} [Ring k] [TopologicalSpace k]
   [Group K] [TopologicalSpace K] [IsTopologicalGroup K]
   {X : TopRep.{max v w} k G} {Y : TopRep.{max v w} k H} {Z : TopRep.{max v w} k K}
 
-/-- The `k`-linear map `C(Gⁿ, X) → C(Hⁿ, Y)`, `c ↦ f ∘ c ∘ φⁿ`, induced by a continuous group
-homomorphism `φ : H →ₜ* G` and a morphism `f : res φ X ⟶ Y`. -/
+/-- The {lean}`k`-linear map $`C(G^n, X) \to C(H^n, Y)`, $`c \mapsto f \circ c \circ \varphi^n`,
+induced by a continuous group homomorphism {lean}`φ : H →ₜ* G` and a morphism
+{lean}`f : res φ X ⟶ Y`. -/
 private noncomputable def cochainsMapLinear (φ : H →ₜ* G) (f : res φ X ⟶ Y) (n : ℕ) :
     C(Fin n → G, X.V) →ₗ[k] C(Fin n → H, Y.V) :=
   (f.hom.toContinuousLinearMap.compLeftContinuous k (Fin n → H) ∘L
@@ -91,11 +100,11 @@ private theorem cochainsMapLinear_apply (φ : H →ₜ* G) (f : res φ X ⟶ Y) 
   (rfl)
 
 variable (X Y) in
-/-- **Functoriality of continuous inhomogeneous cochains.** A continuous group homomorphism
-`φ : H →ₜ* G` and a morphism of topological `H`-representations `f : res φ X ⟶ Y`, where `X` and
-`Y` have jointly continuous action maps, induce the cochain map
-`C(Gⁿ, X) → C(Hⁿ, Y)`, `c ↦ f ∘ c ∘ φⁿ`, between the complexes of continuous inhomogeneous
-cochains. -/
+/-- *Functoriality of continuous inhomogeneous cochains.* A continuous group homomorphism
+{lean}`φ : H →ₜ* G` and a morphism of topological {lean}`H`-representations {lean}`f : res φ X ⟶ Y`,
+where {lean}`X` and {lean}`Y` have jointly continuous action maps, induce the cochain map
+$`C(G^n, X) \to C(H^n, Y)`, $`c \mapsto f \circ c \circ \varphi^n`, between the complexes of
+continuous inhomogeneous cochains. -/
 noncomputable def continuousInhomogeneousCochainsMap (φ : H →ₜ* G) (f : res φ X ⟶ Y)
     (hX : Continuous fun p : G × X.V ↦ X.ρ p.1 p.2)
     (hY : Continuous fun p : H × Y.V ↦ Y.ρ p.1 p.2) :
@@ -115,7 +124,7 @@ noncomputable def continuousInhomogeneousCochainsMap (φ : H →ₜ* G) (f : res
       exact congrArg (fun x ↦ (-1 : ℤ) ^ ((j : ℕ) + 1) • f.hom (c x))
         (Fin.comp_contractNth (· * ·) (· * ·) (map_mul φ) j g).symm
 
-/-- In degree `n`, the cochain map sends `c` to `f ∘ c ∘ φⁿ`. -/
+/-- In degree {lean}`n`, the cochain map sends {lean}`c` to $`f \circ c \circ \varphi^n`. -/
 @[simp]
 theorem continuousInhomogeneousCochainsMap_f_apply (φ : H →ₜ* G) (f : res φ X ⟶ Y)
     (hX : Continuous fun p : G × X.V ↦ X.ρ p.1 p.2)
@@ -151,9 +160,9 @@ theorem continuousInhomogeneousCochainsMap_comp (φ : H →ₜ* G) (ψ : K →�
 
 /-! ### Surjectivity for discrete coefficients -/
 
-/-- **Lifting continuous cochains along discrete surjections.** A surjective coefficient map onto a
+/-- *Lifting continuous cochains along discrete surjections.* A surjective coefficient map onto a
 representation with the discrete topology induces a surjection on continuous inhomogeneous
-cochains in every degree: a continuous map `Gⁿ → Y` lifts along `f`. -/
+cochains in every degree: a continuous map $`G^n \to Y` lifts along {lean}`f`. -/
 theorem continuousInhomogeneousCochainsMap_f_surjective_of_discrete {X Y : TopRep.{max v w} k G}
     [DiscreteTopology Y.V] (f : X ⟶ Y) (hf : Function.Surjective f.hom)
     (hX : Continuous fun p : G × X.V ↦ X.ρ p.1 p.2)
@@ -170,9 +179,10 @@ theorem continuousInhomogeneousCochainsMap_f_surjective_of_discrete {X Y : TopRe
 
 variable [LocallyCompactSpace G] [LocallyCompactSpace H]
 
-/-- **Dehomogenization commutes with the cochain maps.** For a compatible pair `(φ, f)`, the
-dehomogenization of `cochainsResMap φ f F` is `f ∘ F' ∘ φⁿ`, where `F'` is the dehomogenization of
-the homogeneous cochain `F`. -/
+/-- *Dehomogenization commutes with the cochain maps.* For a compatible pair $`(\varphi, f)`, the
+dehomogenization of $`\operatorname{cochainsResMap}(\varphi, f, F)` is
+$`f \circ F' \circ \varphi^n`, where $`F'` is the dehomogenization of the homogeneous cochain
+{lean}`F`. -/
 theorem homogeneousCochainsLinearEquiv_cochainsMap (φ : H →ₜ* G) (f : res φ X ⟶ Y)
     (hX : Continuous fun p : G × X.V ↦ X.ρ p.1 p.2)
     (hY : Continuous fun p : H × Y.V ↦ Y.ρ p.1 p.2) (n : ℕ) (F : (homogeneousCochains X).X n) :
@@ -188,10 +198,11 @@ theorem homogeneousCochainsLinearEquiv_cochainsMap (φ : H →ₜ* G) (f : res �
   -- The two sides differ only by unfolding `φ ∘ g` to `fun i ↦ φ (g i)`.
   rfl
 
-/-- **Naturality of dehomogenization.** The inverse of
-`TopRep.continuousInhomogeneousCochainsIso`, dehomogenization, carries the cochain map
-`ContinuousCohomology.cochainsResMap φ f` of homogeneous cochains to the cochain map
-`TopRep.continuousInhomogeneousCochainsMap φ f hX hY` of continuous inhomogeneous cochains. -/
+/-- *Naturality of dehomogenization.* The inverse of
+{name}`TopRep.continuousInhomogeneousCochainsIso`, dehomogenization, carries the cochain map
+{lean}`ContinuousCohomology.cochainsResMap φ f` of homogeneous cochains to the cochain map
+{forward}`TopRep.continuousInhomogeneousCochainsMap` applied to φ, f, hX and hY of continuous
+inhomogeneous cochains. -/
 @[reassoc]
 theorem continuousInhomogeneousCochainsIso_inv_naturality (φ : H →ₜ* G) (f : res φ X ⟶ Y)
     (hX : Continuous fun p : G × X.V ↦ X.ρ p.1 p.2)
@@ -207,11 +218,11 @@ theorem continuousInhomogeneousCochainsIso_inv_naturality (φ : H →ₜ* G) (f 
     continuousInhomogeneousCochainsIso_inv_f_apply]
   exact homogeneousCochainsLinearEquiv_cochainsMap φ f hX hY n F
 
-/-- **Naturality of the comparison with homogeneous cochains.** Over locally compact groups, the
-isomorphism `TopRep.continuousInhomogeneousCochainsIso` between the continuous inhomogeneous
+/-- *Naturality of the comparison with homogeneous cochains.* Over locally compact groups, the
+isomorphism {name}`TopRep.continuousInhomogeneousCochainsIso` between the continuous inhomogeneous
 cochains and Mathlib's homogeneous cochains, with topology forgotten, carries the cochain map
-`TopRep.continuousInhomogeneousCochainsMap φ f hX hY` to
-`ContinuousCohomology.cochainsResMap φ f`. -/
+{lean}`TopRep.continuousInhomogeneousCochainsMap X Y φ f hX hY` to
+{lean}`ContinuousCohomology.cochainsResMap φ f`. -/
 @[reassoc]
 theorem continuousInhomogeneousCochainsIso_hom_naturality (φ : H →ₜ* G) (f : res φ X ⟶ Y)
     (hX : Continuous fun p : G × X.V ↦ X.ρ p.1 p.2)
@@ -224,10 +235,11 @@ theorem continuousInhomogeneousCochainsIso_hom_naturality (φ : H →ₜ* G) (f 
   rw [← Iso.inv_comp_eq, ← Category.assoc, ← Iso.eq_comp_inv,
     continuousInhomogeneousCochainsIso_inv_naturality]
 
-/-- **Naturality of the comparison of cohomology.** Over locally compact groups, the
-identification `TopRep.continuousInhomogeneousCochainsHomologyIso` of the cohomology of the
-continuous inhomogeneous cochains with continuous cohomology carries the map induced on homology
-by `TopRep.continuousInhomogeneousCochainsMap φ f hX hY` to `ContinuousCohomology.resMap φ f n`. -/
+/-- *Naturality of the comparison of cohomology.* Over locally compact groups, the identification
+{name}`TopRep.continuousInhomogeneousCochainsHomologyIso` of the cohomology of the continuous
+inhomogeneous cochains with continuous cohomology carries the map induced on homology by
+{lean}`TopRep.continuousInhomogeneousCochainsMap X Y φ f hX hY` to
+{lean}`ContinuousCohomology.resMap φ f n`. -/
 @[reassoc]
 theorem continuousInhomogeneousCochainsHomologyIso_hom_naturality (φ : H →ₜ* G)
     (f : res φ X ⟶ Y) (hX : Continuous fun p : G × X.V ↦ X.ρ p.1 p.2)

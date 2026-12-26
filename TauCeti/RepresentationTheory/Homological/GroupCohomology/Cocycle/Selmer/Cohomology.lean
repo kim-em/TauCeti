@@ -8,49 +8,65 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree.Module
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle.Selmer.Basic
 import TauCeti.RepresentationTheory.Homological.ContCohomology.Unramified
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Comparison of cocycle Selmer modules with continuous `H¹`
+# Comparison of cocycle Selmer modules with continuous $`H^1`
 
-Let `G` be a topological monoid (or group), `O` a commutative ring, `A` an `O`-algebra, `V` an
-`A`-module with a continuous `G`-action commuting with `O`, and `ρ : G → A` a map realising the
-`G`-action on `V` (`∀ g v, ρ g • v = g • v`). Every element of `TauCeti.cocycleSelmerModule` is a
-locally constant, hence continuous, `1`-cocycle, giving an `O`-linear class map to `H¹(G, V)`
-whose kernel consists of the `1`-coboundaries in the Selmer module. When `V` is discrete, `X` acts
-trivially on `V`, and every relation in `L` vanishes on coboundaries, `d0` maps `V` onto this
-kernel with kernel `V^G`, yielding exact additivity of `O`-module lengths and a characterization of
-the cohomology image in terms of unramifiedness and `L`.
+Let $`G` be a topological monoid (or group), $`O` a commutative ring, $`A` an $`O`-algebra, $`V` an
+$`A`-module with a continuous $`G`-action commuting with $`O`, and $`\rho : G \to A` a map realising
+the $`G`-action on $`V` ($`\forall g\, v,\ \rho(g) \cdot v = g \cdot v`). Every element of
+{name}`TauCeti.cocycleSelmerModule` is a locally constant, hence continuous, $`1`-cocycle, giving an
+$`O`-linear class map to $`H^1(G, V)` whose kernel consists of the $`1`-coboundaries in the Selmer
+module. When $`V` is discrete, $`X` acts trivially on $`V`, and every relation in $`L` vanishes on
+coboundaries, $`d_0` maps $`V` onto this kernel with kernel $`V^G`, yielding exact additivity of
+$`O`-module lengths and a characterization of the cohomology image in terms of unramifiedness and
+$`L`.
 
 ## Main definitions
 
-* `TauCeti.cocycleSelmerModuleToH1`: class map `cocycleSelmerModule O V ρ X L →ₗ[O] H1 G V`.
-* `TauCeti.coboundaryToCocycleSelmerModule`: coboundary map `V →ₗ[O] cocycleSelmerModule O V ρ X L`.
+* {forward}`TauCeti.cocycleSelmerModuleToH1`: the $`O`-linear class map
+  $`\operatorname{cocycleSelmerModule}(O, V, \rho, X, L) \to H^1(G, V)`.
+* {forward}`TauCeti.coboundaryToCocycleSelmerModule`: the $`O`-linear coboundary map
+  $`V \to \operatorname{cocycleSelmerModule}(O, V, \rho, X, L)`.
 
 ## Main results
 
-* `TauCeti.mem_Z1_of_mem_cocycleSelmerModule`: Selmer cocycles are continuous `1`-cocycles.
-* `TauCeti.mem_cocycleSelmerModule_of_mem_Z1`: converse characterization for discrete `V`.
-* `TauCeti.mem_ker_cocycleSelmerModuleToH1_iff`: kernel of `cocycleSelmerModuleToH1` is `B¹`.
-* `TauCeti.d0_mem_cocycleSelmerModule`: coboundaries lie in the Selmer module under trivial
-  `X`-action and coboundary-vanishing `L`.
-* `TauCeti.mem_ker_coboundaryToCocycleSelmerModule_iff`: kernel of `coboundaryToCocycleSelmerModule`
-  is the submodule of `G`-invariants.
-* `TauCeti.range_coboundaryToCocycleSelmerModule`: image of `coboundaryToCocycleSelmerModule` equals
-  the kernel of `cocycleSelmerModuleToH1`.
-* `TauCeti.mem_cocycleSelmerModule_of_mem_range_cocycleSelmerModuleToH1`: when coboundaries lie
-  in the Selmer module, every `1`-cocycle representing a class in the image of
-  `cocycleSelmerModuleToH1` lies in the Selmer module.
-* `TauCeti.length_cocycleSelmerModule_eq_length_range_add` and
-  `TauCeti.length_add_le_length_cocycleSelmerModule`: exact length identity and submodule bound.
-* `TauCeti.H1pi_mem_range_cocycleSelmerModuleToH1_iff`: characterization of the image in `H¹(G, V)`
-  for `X = ⋃ i, I i`.
+* {forward}`TauCeti.mem_Z1_of_mem_cocycleSelmerModule`: Selmer cocycles are continuous
+  $`1`-cocycles.
+* {forward}`TauCeti.mem_cocycleSelmerModule_of_mem_Z1`: converse characterization for discrete $`V`.
+* {forward}`TauCeti.mem_ker_cocycleSelmerModuleToH1_iff`: kernel of
+  {forward (full := TauCeti.cocycleSelmerModuleToH1)}`cocycleSelmerModuleToH1` is $`B^1`.
+* {forward}`TauCeti.d0_mem_cocycleSelmerModule`: coboundaries lie in the Selmer module under trivial
+  $`X`-action and coboundary-vanishing $`L`.
+* {forward}`TauCeti.mem_ker_coboundaryToCocycleSelmerModule_iff`: kernel of
+  {forward (full := TauCeti.coboundaryToCocycleSelmerModule)}`coboundaryToCocycleSelmerModule` is
+  the submodule of $`G`-invariants.
+* {forward}`TauCeti.range_coboundaryToCocycleSelmerModule`: image of
+  {forward (full := TauCeti.coboundaryToCocycleSelmerModule)}`coboundaryToCocycleSelmerModule`
+  equals the kernel of {forward (full := TauCeti.cocycleSelmerModuleToH1)}`cocycleSelmerModuleToH1`.
+* {forward}`TauCeti.mem_cocycleSelmerModule_of_mem_range_cocycleSelmerModuleToH1`: when coboundaries
+  lie in the Selmer module, every $`1`-cocycle representing a class in the image of
+  {forward (full := TauCeti.cocycleSelmerModuleToH1)}`cocycleSelmerModuleToH1` lies in the Selmer
+  module.
+* {forward}`TauCeti.length_cocycleSelmerModule_eq_length_range_add` and
+  {forward}`TauCeti.length_add_le_length_cocycleSelmerModule`: exact length identity and submodule
+  bound.
+* {forward}`TauCeti.H1pi_mem_range_cocycleSelmerModuleToH1_iff`: characterization of the image in
+  $`H^1(G, V)` for $`X = \bigcup i, I i`.
 
 ## Provenance
 
-Compares `TauCeti.cocycleSelmerModule` (adapted from `New.selmerModule` in
-`src/Lib/GaloisRep/Main/SelmerModules.lean` of `grh-lean`,
-https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC) with `TauCeti.ContCohomology.H1`.
+Compares {name}`TauCeti.cocycleSelmerModule` (adapted from the source's Selmer module definition in
+[src/Lib/GaloisRep/Main/SelmerModules.lean][SelmerModules] of grh-lean,
+https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC) with {name}`TauCeti.ContCohomology.H1`.
+
+[SelmerModules]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Main/SelmerModules.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -65,8 +81,8 @@ variable {G : Type*} [Mul G] [TopologicalSpace G] {O : Type*} [CommSemiring O]
   {A : Type*} [Semiring A] [Algebra O A] {V : Type*} [AddCommGroup V] [Module A V] [Module O V]
   [IsScalarTower O A V] [TopologicalSpace V] [IsTopologicalAddGroup V] [DistribSMul G V]
 
-/-- Every member of a cocycle Selmer module is a continuous `1`-cocycle when `ρ` realises the
-`G`-action on `V`. -/
+/-- Every member of a cocycle Selmer module is a continuous $`1`-cocycle when {lean}`ρ` realises the
+{lean}`G`-action on {lean}`V`. -/
 theorem mem_Z1_of_mem_cocycleSelmerModule {ρ : G → A} {X : Set G} {L : Set (G →₀ A)}
     (hρ : ∀ (g : G) (v : V), ρ g • v = g • v) {c : G → V}
     (hc : c ∈ cocycleSelmerModule O V ρ X L) : c ∈ Z1 G V := by
@@ -74,8 +90,8 @@ theorem mem_Z1_of_mem_cocycleSelmerModule {ρ : G → A} {X : Set G} {L : Set (G
   refine ⟨(isLocallyConstant_of_mem_cocycleSelmerModule hc).continuous, fun g h ↦ ?_⟩
   rw [apply_mul_of_mem_cocycleSelmerModule hc g h, hρ g (c h), add_comm]
 
-/-- Conversely, when `V` is discrete, a continuous `1`-cocycle vanishing on `X` and satisfying
-every relation in `L` lies in `cocycleSelmerModule O V ρ X L`. -/
+/-- Conversely, when {lean}`V` is discrete, a continuous $`1`-cocycle vanishing on {lean}`X` and
+satisfying every relation in {lean}`L` lies in {lean}`cocycleSelmerModule O V ρ X L`. -/
 theorem mem_cocycleSelmerModule_of_mem_Z1 (O : Type*) [CommSemiring O] [Algebra O A] [Module O V]
     [IsScalarTower O A V] [DiscreteTopology V]
     {ρ : G → A} {X : Set G} {L : Set (G →₀ A)}
@@ -96,7 +112,7 @@ variable {G : Type*} [Monoid G] [TopologicalSpace G] (O : Type*) [CommSemiring O
   [IsScalarTower O A V] [TopologicalSpace V] [IsTopologicalAddGroup V] [DistribMulAction G V]
   [ContinuousSMul G V] [SMulCommClass G O V] [ContinuousConstSMul O V]
 
-/-- The `O`-linear map sending a Selmer cocycle to its cohomology class in `H¹(G, V)`. -/
+/-- The {lean}`O`-linear map sending a Selmer cocycle to its cohomology class in $`H^1(G, V)`. -/
 noncomputable def cocycleSelmerModuleToH1 (ρ : G → A) (X : Set G) (L : Set (G →₀ A))
     (hρ : ∀ (g : G) (v : V), ρ g • v = g • v) : cocycleSelmerModule O V ρ X L →ₗ[O] H1 G V where
   toFun c := (⟨c.val, mem_Z1_of_mem_cocycleSelmerModule hρ c.property⟩ : Z1 G V)
@@ -107,7 +123,7 @@ noncomputable def cocycleSelmerModuleToH1 (ρ : G → A) (X : Set G) (L : Set (G
 
 variable {O V}
 
-/-- Evaluation of `cocycleSelmerModuleToH1` on a Selmer cocycle. -/
+/-- Evaluation of {name}`cocycleSelmerModuleToH1` on a Selmer cocycle. -/
 @[simp]
 theorem cocycleSelmerModuleToH1_apply {ρ : G → A} {X : Set G} {L : Set (G →₀ A)}
     (hρ : ∀ (g : G) (v : V), ρ g • v = g • v) (c : cocycleSelmerModule O V ρ X L) :
@@ -115,7 +131,8 @@ theorem cocycleSelmerModuleToH1_apply {ρ : G → A} {X : Set G} {L : Set (G →
       (⟨c.val, mem_Z1_of_mem_cocycleSelmerModule hρ c.property⟩ : Z1 G V) := by
   rfl
 
-/-- A Selmer cocycle lies in the kernel of `cocycleSelmerModuleToH1` iff it is a coboundary. -/
+/-- A Selmer cocycle lies in the kernel of {name}`cocycleSelmerModuleToH1` iff it is a coboundary.
+-/
 theorem mem_ker_cocycleSelmerModuleToH1_iff {ρ : G → A} {X : Set G} {L : Set (G →₀ A)}
     (hρ : ∀ (g : G) (v : V), ρ g • v = g • v) (c : cocycleSelmerModule O V ρ X L) :
     c ∈ LinearMap.ker (cocycleSelmerModuleToH1 O V ρ X L hρ) ↔ (c : G → V) ∈ B1 G V := by
@@ -130,8 +147,8 @@ variable {G : Type*} [Monoid G] [TopologicalSpace G] (O : Type*) [CommSemiring O
   [IsScalarTower O A V] [TopologicalSpace V] [DiscreteTopology V] [DistribMulAction G V]
   [ContinuousSMul G V]
 
-/-- When `V` is discrete, `d0 G V v` lies in `cocycleSelmerModule O V ρ X L` if `X` fixes `v` and
-every relation in `L` vanishes on `d0 G V v`. -/
+/-- When {lean}`V` is discrete, {lean}`d0 G V v` lies in {lean}`cocycleSelmerModule O V ρ X L` if
+{lean}`X` fixes {lean}`v` and every relation in {lean}`L` vanishes on {lean}`d0 G V v`. -/
 theorem d0_mem_cocycleSelmerModule {ρ : G → A} {X : Set G} {L : Set (G →₀ A)}
     (hρ : ∀ (g : G) (v : V), ρ g • v = g • v) {v : V} (hX : ∀ g ∈ X, g • v = v)
     (hL : ∀ R ∈ L, Finsupp.linearCombination A (d0 G V v) R = 0) :
@@ -141,7 +158,8 @@ theorem d0_mem_cocycleSelmerModule {ρ : G → A} {X : Set G} {L : Set (G →₀
 
 variable [SMulCommClass G O V]
 
-/-- The `O`-linear coboundary map `v ↦ d0 G V v` into `cocycleSelmerModule O V ρ X L`. -/
+/-- The {lean}`O`-linear coboundary map $`v \mapsto d_0 G V v` into
+{lean}`cocycleSelmerModule O V ρ X L`. -/
 def coboundaryToCocycleSelmerModule (V : Type*) [AddCommGroup V] [Module A V] [Module O V]
     [IsScalarTower O A V] [TopologicalSpace V] [DiscreteTopology V] [DistribMulAction G V]
     [ContinuousSMul G V] [SMulCommClass G O V]
@@ -156,7 +174,7 @@ def coboundaryToCocycleSelmerModule (V : Type*) [AddCommGroup V] [Module A V] [M
     simp only [d0_apply, RingHom.id_apply, SetLike.val_smul, Pi.smul_apply, smul_sub,
       smul_comm g r v]
 
-/-- Evaluation of `coboundaryToCocycleSelmerModule` as a function `G → V`. -/
+/-- Evaluation of {name}`coboundaryToCocycleSelmerModule` as a function $`G \to V`. -/
 @[simp]
 theorem coe_coboundaryToCocycleSelmerModule {ρ : G → A} {X : Set G} {L : Set (G →₀ A)}
     (hρ : ∀ (g : G) (v : V), ρ g • v = g • v) (hX : ∀ g ∈ X, ∀ v : V, g • v = v)
@@ -165,7 +183,9 @@ theorem coe_coboundaryToCocycleSelmerModule {ρ : G → A} {X : Set G} {L : Set 
       cocycleSelmerModule O V ρ X L) : G → V) = d0 G V v := by
   rfl
 
-/-- An element of `V` lies in `ker coboundaryToCocycleSelmerModule` iff it is `G`-invariant. -/
+/-- An element of {lean}`V` lies in
+{lean}`LinearMap.ker (coboundaryToCocycleSelmerModule O V ρ X L hρ hX hL)` iff it is
+{lean}`G`-invariant. -/
 theorem mem_ker_coboundaryToCocycleSelmerModule_iff {ρ : G → A} {X : Set G} {L : Set (G →₀ A)}
     (hρ : ∀ (g : G) (v : V), ρ g • v = g • v) (hX : ∀ g ∈ X, ∀ v : V, g • v = v)
     (hL : ∀ R ∈ L, ∀ v : V, Finsupp.linearCombination A (d0 G V v) R = 0) (v : V) :
@@ -175,7 +195,8 @@ theorem mem_ker_coboundaryToCocycleSelmerModule_iff {ρ : G → A} {X : Set G} {
 
 variable [ContinuousConstSMul O V]
 
-/-- The image of `coboundaryToCocycleSelmerModule` is the kernel of `cocycleSelmerModuleToH1`. -/
+/-- The image of {name}`coboundaryToCocycleSelmerModule` is the kernel of
+{name}`cocycleSelmerModuleToH1`. -/
 theorem range_coboundaryToCocycleSelmerModule {ρ : G → A} {X : Set G} {L : Set (G →₀ A)}
     (hρ : ∀ (g : G) (v : V), ρ g • v = g • v) (hX : ∀ g ∈ X, ∀ v : V, g • v = v)
     (hL : ∀ R ∈ L, ∀ v : V, Finsupp.linearCombination A (d0 G V v) R = 0) :
@@ -187,9 +208,9 @@ theorem range_coboundaryToCocycleSelmerModule {ρ : G → A} {X : Set G} {L : Se
   · rw [← d0_apply, ← coe_coboundaryToCocycleSelmerModule O hρ hX hL v, hv]
   · rw [coe_coboundaryToCocycleSelmerModule, d0_apply, hv g]
 
-/-- When `X` acts trivially on `V` and every relation in `L` vanishes on coboundaries, any
-`1`-cocycle whose cohomology class lies in the image of `cocycleSelmerModuleToH1` belongs to
-`cocycleSelmerModule O V ρ X L`. -/
+/-- When {lean}`X` acts trivially on {lean}`V` and every relation in {lean}`L` vanishes on
+coboundaries, any $`1`-cocycle whose cohomology class lies in the image of
+{name}`cocycleSelmerModuleToH1` belongs to {lean}`cocycleSelmerModule O V ρ X L`. -/
 theorem mem_cocycleSelmerModule_of_mem_range_cocycleSelmerModuleToH1 {O : Type*} [CommSemiring O]
     [Algebra O A] [Module O V] [IsScalarTower O A V] [SMulCommClass G O V]
     [ContinuousConstSMul O V] {ρ : G → A} {X : Set G} {L : Set (G →₀ A)}
@@ -215,9 +236,9 @@ variable {G : Type*} [Monoid G] [TopologicalSpace G] (O : Type*) [CommRing O]
   [IsScalarTower O A V] [TopologicalSpace V] [DiscreteTopology V] [DistribMulAction G V]
   [ContinuousSMul G V] [SMulCommClass G O V] [ContinuousConstSMul O V]
 
-/-- **Exact length identity for cocycle Selmer modules.** The `O`-module length of
-`cocycleSelmerModule O V ρ X L` equals the length of its image in `H¹(G, V)` plus the length of
-`V ⧸ V^G`. -/
+/-- *Exact length identity for cocycle Selmer modules.* The {lean}`O`-module length of
+{lean}`cocycleSelmerModule O V ρ X L` equals the length of its image in $`H^1(G, V)` plus the length
+of $`V / V^G`. -/
 theorem length_cocycleSelmerModule_eq_length_range_add {ρ : G → A} {X : Set G} {L : Set (G →₀ A)}
     (hρ : ∀ (g : G) (v : V), ρ g • v = g • v) (hX : ∀ g ∈ X, ∀ v : V, g • v = v)
     (hL : ∀ R ∈ L, ∀ v : V, Finsupp.linearCombination A (d0 G V v) R = 0) :
@@ -237,9 +258,10 @@ theorem length_cocycleSelmerModule_eq_length_range_add {ρ : G → A} {X : Set G
     exact δ.quotKerEquivRange.symm.length_eq
   rw [h1, hker, f.quotKerEquivRange.length_eq, add_comm]
 
-/-- **Length bound for cohomology submodules inside the Selmer image.** Any `O`-submodule
-`H ≤ H¹(G, V)` contained in the image of `cocycleSelmerModuleToH1` satisfies
-`len H + len (V ⧸ V^G) ≤ len Sel(ρ, X, L; V)`. -/
+/-- *Length bound for cohomology submodules inside the Selmer image.* Any {lean}`O`-submodule
+$`H \le H^1(G, V)` contained in the image of {name}`cocycleSelmerModuleToH1` satisfies
+$`\operatorname{len}(H) + \operatorname{len}(V / V^G) \le \operatorname{len}(\operatorname{Sel}(\rho, X, L; V))`.
+-/
 theorem length_add_le_length_cocycleSelmerModule {ρ : G → A} {X : Set G} {L : Set (G →₀ A)}
     (hρ : ∀ (g : G) (v : V), ρ g • v = g • v) (hX : ∀ g ∈ X, ∀ v : V, g • v = v)
     (hL : ∀ R ∈ L, ∀ v : V, Finsupp.linearCombination A (d0 G V v) R = 0)
@@ -262,9 +284,10 @@ variable {G : Type*} [Group G] [TopologicalSpace G] (O : Type*) [CommSemiring O]
   [IsScalarTower O A V] [TopologicalSpace V] [DiscreteTopology V] [DistribMulAction G V]
   [ContinuousSMul G V] [SMulCommClass G O V] [ContinuousConstSMul O V]
 
-/-- **Characterization of the cohomology image of a cocycle Selmer module.** A class `[z]` lies in
-the image of `cocycleSelmerModuleToH1` for `X = ⋃ i, I i` (with each `I i` acting trivially on `V`
-and `L` vanishing on coboundaries) iff `[z]` is unramified on every `I i` and `z` obeys `L`. -/
+/-- *Characterization of the cohomology image of a cocycle Selmer module.* A class $`[z]` lies in
+the image of {name}`cocycleSelmerModuleToH1` for $`X = \bigcup i, I i` (with each $`I(i)` acting
+trivially on {lean}`V` and {lean}`L` vanishing on coboundaries) iff $`[z]` is unramified on every
+$`I(i)` and {lean}`z` obeys {lean}`L`. -/
 theorem H1pi_mem_range_cocycleSelmerModuleToH1_iff {ι : Type*} (I : ι → Subgroup G)
     {ρ : G → A} {L : Set (G →₀ A)} (hρ : ∀ (g : G) (v : V), ρ g • v = g • v)
     (hI : ∀ (i : ι) (g : I i) (v : V), (g : G) • v = v)

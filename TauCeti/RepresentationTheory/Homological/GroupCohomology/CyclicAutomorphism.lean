@@ -15,162 +15,179 @@ public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Functoria
 import Mathlib.Tactic.Abel
 import TauCeti.Data.ZMod.Torsion
 import TauCeti.LinearAlgebra.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Group cohomology of the cyclic representation of an automorphism of finite order
 
-Let `T` be an additive commutative group, `m > 0`, and `A : T ≃+ T` an additive automorphism of
-order dividing `m`, that is `A^[m] = id`. Then the cyclic group `C_m = Multiplicative (ZMod m)`
-acts on `T` with its standard generator `ofAdd 1` acting by `A`; this is the integral
-representation `AddEquiv.cyclicRep A hA : Rep ℤ C_m`. Its norm `N = ∑ g, ρ g` is the ordered sum
-of powers `∑ j < m, A^j` (`AddEquiv.cyclicRepresentation_norm_apply`).
+Let $`T` be an additive commutative group, $`m > 0`, and $`A : T \simeq_{+} T` an additive
+automorphism of order dividing $`m`, that is $`A^m = id`. Then the cyclic group $`C_m` =
+{forward_lean}`Multiplicative (ZMod m)` acts on $`T` with its standard generator
+$`\operatorname{ofAdd}(1)` acting by $`A`; this is the integral representation
+{name}`AddEquiv.cyclicRep` of $`A`, an object of {name}`Rep` $`\mathbb{Z}\ C_m`. Its norm
+$`N = \sum_g \rho(g)` is the ordered sum of powers $`\sum_{j < m} A^j`
+({name}`AddEquiv.cyclicRepresentation_norm_apply`).
 
-The group cohomology of `C_m` is computed by Mathlib's periodic resolution
-(`Rep.FiniteCyclicGroup.groupCohomologyπOdd`, `Rep.FiniteCyclicGroup.groupCohomologyπEven`). For
-the cyclic representation of `A` these quotient maps read as follows.
+The group cohomology of $`C_m` is computed by Mathlib's periodic resolution
+({name}`Rep.FiniteCyclicGroup.groupCohomologyπOdd`,
+{name}`Rep.FiniteCyclicGroup.groupCohomologyπEven`). For the cyclic representation of $`A` these
+quotient maps read as follows.
 
-* In odd degree, and so in degree one, the classes are the elements `t` with
-  `∑ j < m, A^j t = 0`, two of them having the same class exactly when they differ by
-  `b - A b` for some `b : T` (`AddEquiv.groupCohomologyπOdd_cyclicRep_eq_iff`). The image of
-  `A - 1` is that of `1 - A`, by negating the argument. These are the twists `t` for which the
-  affine map `x ↦ A x + t` has order dividing `m`, up to conjugation by translations, which
-  changes `t` to `t + (b - A b)`: two norm-zero twists have the same class exactly when their
-  affine maps are conjugate by a translation
-  (`AddEquiv.groupCohomologyπOdd_cyclicRep_eq_iff_exists_conj_affineEquiv`).
-* In positive even degree, the classes are the fixed points of `A`, two of them having the same
-  class exactly when they differ by a norm `∑ j < m, A^j y`
-  (`AddEquiv.groupCohomologyπEven_cyclicRep_eq_iff`).
+* In odd degree, and so in degree one, the classes are the elements $`t` with
+  $`\sum_{j < m} A^j(t) = 0`, two of them having the same class exactly when they differ by
+  $`b - A(b)` for some $`b : T` ({forward}`AddEquiv.groupCohomologyπOdd_cyclicRep_eq_iff`). The
+  image of $`A - 1` is that of $`1 - A`, by negating the argument. These are the twists $`t` for
+  which the affine map $`x \mapsto A x + t` has order dividing $`m`, up to conjugation by
+  translations, which changes $`t` to $`t + (b - A(b))`: two norm-zero twists have the same class
+  exactly when their affine maps are conjugate by a translation
+  ({forward}`AddEquiv.groupCohomologyπOdd_cyclicRep_eq_iff_exists_conj_affineEquiv`).
+* In positive even degree, the classes are the fixed points of $`A`, two of them having the same
+  class exactly when they differ by a norm $`\sum_{j < m} A^j(y)`
+  ({forward}`AddEquiv.groupCohomologyπEven_cyclicRep_eq_iff`).
 
-Every class arises in each case (`Rep.FiniteCyclicGroup.groupCohomologyπOdd_surjective`,
-`Rep.FiniteCyclicGroup.groupCohomologyπEven_surjective`). For a homomorphism `χ : C_n → C_m`
-sending the generator to its `d`-th power, an additive map
-`f` intertwining `A^d` with `B` induces change-of-group maps on these classes. In degree one,
-the class of `t` maps to the class of `f (partialNorm A d t)`; in degree two, the class of a
-fixed point `v` maps to the class of `q • f v`, where `d * n = q * m`
-(`AddMonoidHom.map_cyclicRepResHom_groupCohomologyπOdd_one`,
-`AddMonoidHom.map_cyclicRepResHom_groupCohomologyπEven_two`). Coefficient maps are the case
-`χ = id` and `d = q = 1`.
+Every class arises in each case ({name}`Rep.FiniteCyclicGroup.groupCohomologyπOdd_surjective`,
+{name}`Rep.FiniteCyclicGroup.groupCohomologyπEven_surjective`). For a homomorphism
+$`\chi : C_n \to C_m` sending the generator to its $`d`-th power, an additive map $`f` intertwining
+$`A^d` with $`B` induces change-of-group maps on these classes. In degree one, the class of $`t`
+maps to the class of $`f(\operatorname{partialNorm}(A, d, t))`; in degree two, the class of a fixed
+point $`v` maps to the class of $`q \cdot f v`, where $`d \cdot n = q \cdot m`
+({forward}`AddMonoidHom.map_cyclicRepResHom_groupCohomologyπOdd_one`,
+{forward}`AddMonoidHom.map_cyclicRepResHom_groupCohomologyπEven_two`). Coefficient maps are the case
+$`\chi = id` and $`d = q = 1`.
 
-The representation itself is constructed in `TauCeti.RepresentationTheory.Cyclic.Automorphism`.
+The representation itself is constructed in
+{module}`TauCeti.RepresentationTheory.Cyclic.Automorphism`.
 
-The second part of the file treats an exact sequence `0 → Λ → E → T → 0` of abelian groups whose
-maps `i` and `p` intertwine automorphisms `AΛ`, `AE`, `AT` of order dividing `m`, for instance a
-lattice `Λ` in a real vector space `E` with quotient torus `T`. It is a short exact sequence of
-cyclic representations (`AddMonoidHom.shortExact_cyclicRepShortComplex`), and its connecting
-homomorphism `δ : H¹(C_m, T) ⟶ H²(C_m, Λ)` is computed on classes: for `t` killed by the norm
-and a lift `s : E` of `t`, the norm `∑ j < m, AE^j s` is the image of a fixed point `v` of `AΛ`
-(`AddMonoidHom.exists_apply_eq_sum_range_iterate`), and `δ` sends the class of `t` to the class
-of `v` (`TauCeti.δ_cyclicRepShortComplex_groupCohomologyπOdd_one`). Changing `s` by the
-image of `l : Λ` changes `v` by the norm of `l` (`AddMonoidHom.sum_range_iterate_add_apply`),
-which does not change its class. In particular, when multiplication by `m` is injective on `E`
-and `m • s = i v`, the class of the image of `s` is sent to the class of `v`, that is
-`δ [v / m] = [v]`
-(`TauCeti.δ_cyclicRepShortComplex_groupCohomologyπOdd_one_of_nsmul_eq`). When multiplication
-by `m` is bijective on `E`, as for a real vector space, the cohomology of `E` vanishes in positive
-degrees and `δ` is an isomorphism (`TauCeti.cyclicConnectingEquiv`). The connecting homomorphism
-is natural under arbitrary homomorphisms `χ : C_l → C_m`: maps between two such sequences
-which intertwine the appropriate powers of the automorphisms and commute with the sequence
-maps commute with `δ` (`TauCeti.map_δ_cyclicRepShortComplex`).
+The second part of the file treats an exact sequence $`0 \to \Lambda \to E \to T \to 0` of abelian
+groups whose maps $`i` and $`p` intertwine automorphisms $`A_\Lambda`, $`A_E`, $`A_T` of order
+dividing $`m`, for instance a lattice $`\Lambda` in a real vector space $`E` with quotient torus
+$`T`. It is a short exact sequence of cyclic representations
+({forward}`AddMonoidHom.shortExact_cyclicRepShortComplex`), and its connecting homomorphism
+$`\delta : H^1(C_m, T) \longrightarrow H^2(C_m, \Lambda)` is computed on classes: for $`t` killed by
+the norm and a lift $`s : E` of $`t`, the norm $`\sum_{j < m} A_E^j(s)` is the image of a fixed
+point $`v` of $`A_\Lambda` ({name}`AddMonoidHom.exists_apply_eq_sum_range_iterate`), and $`\delta`
+sends the class of $`t` to the class of $`v`
+({forward}`TauCeti.δ_cyclicRepShortComplex_groupCohomologyπOdd_one`). Changing $`s` by the image of
+$`l : \Lambda` changes $`v` by the norm of $`l` ({name}`AddMonoidHom.sum_range_iterate_add_apply`),
+which does not change its class. In particular, when multiplication by $`m` is injective on $`E` and
+$`m \cdot s = i v`, the class of the image of $`s` is sent to the class of $`v`, that is
+$`\delta [v / m] = [v]`
+({forward}`TauCeti.δ_cyclicRepShortComplex_groupCohomologyπOdd_one_of_nsmul_eq`). When
+multiplication by $`m` is bijective on $`E`, as for a real vector space, the cohomology of $`E`
+vanishes in positive degrees and $`\delta` is an isomorphism
+({forward}`TauCeti.cyclicConnectingEquiv`). The connecting homomorphism is natural under arbitrary
+homomorphisms $`\chi : C_l \to C_m`: maps between two such sequences which intertwine the
+appropriate powers of the automorphisms and commute with the sequence maps commute with $`\delta`
+({forward}`TauCeti.map_δ_cyclicRepShortComplex`).
 
-The construction is compatible with products. The cyclic representation of the product
-automorphism `A × B` of `T × M` is the biproduct of those of `A` and `B`
-(`AddEquiv.cyclicRepBinaryBiconeIsBilimit`), so the projections identify its cohomology with the
-product of the two cohomologies
-(`CategoryTheory.Limits.BinaryBicone.IsBilimit.groupCohomologyProdEquiv`); in degrees one and two
-this sends the class of `(t, u)` to the pair of classes of `t` and `u`
-(`TauCeti.groupCohomologyProdEquiv_groupCohomologyπOdd_one`,
-`TauCeti.groupCohomologyProdEquiv_groupCohomologyπEven_two`). The product of two equivariant exact
-sequences is again one (`AddMonoidHom.shortExact_cyclicRepShortComplex_prodMap`), and under these
-identifications its connecting homomorphism is the product of the two connecting homomorphisms
-(`TauCeti.groupCohomologyProdEquiv_δ_cyclicRepShortComplex_prodMap`); in particular the connecting
-isomorphism of a product of tori is the product of their connecting isomorphisms
-(`TauCeti.groupCohomologyProdEquiv_cyclicConnectingEquiv`).
+The construction is compatible with products. The cyclic representation of the product automorphism
+$`A \times B` of $`T \times M` is the biproduct of those of $`A` and $`B`
+({name}`AddEquiv.cyclicRepBinaryBiconeIsBilimit`), so the projections identify its cohomology with
+the product of the two cohomologies
+({name}`CategoryTheory.Limits.BinaryBicone.IsBilimit.groupCohomologyProdEquiv`); in degrees one and
+two this sends the class of $`(t, u)` to the pair of classes of $`t` and $`u`
+({forward}`TauCeti.groupCohomologyProdEquiv_groupCohomologyπOdd_one`,
+{forward}`TauCeti.groupCohomologyProdEquiv_groupCohomologyπEven_two`). The product of two
+equivariant exact sequences is again one
+({forward}`AddMonoidHom.shortExact_cyclicRepShortComplex_prodMap`), and under these identifications
+its connecting homomorphism is the product of the two connecting homomorphisms
+({forward}`TauCeti.groupCohomologyProdEquiv_δ_cyclicRepShortComplex_prodMap`); in particular the
+connecting isomorphism of a product of tori is the product of their connecting isomorphisms
+({forward}`TauCeti.groupCohomologyProdEquiv_cyclicConnectingEquiv`).
 
-The file then specializes to the trivial action, given by the identity automorphism.
-Then the odd-degree cohomology of `C_m` is the `m`-torsion `T[m]`
-(`TauCeti.groupCohomologyOddEquivTorsionBy`) and its positive even-degree cohomology is `T ⧸ m T`
-(`TauCeti.groupCohomologyEvenEquivQuotSMulTop`). Through these identifications the connecting
-homomorphism of `0 → Λ → E → T → 0` becomes the snake-lemma map `TauCeti.torsionByδ` of
-multiplication by `m`, which sends `t` to the coset of `v` when `m • s = i v` for a lift `s` of
-`t` (`TauCeti.groupCohomologyEvenEquivQuotSMulTop_δ`). When multiplication by `m` is bijective on
-`E`, the snake-lemma isomorphism `T[m] ≃ Λ ⧸ m Λ` is therefore the connecting isomorphism
-(`TauCeti.torsionByδEquiv_eq_trans_cyclicConnectingEquiv`). For a torus `E ⧸ Λ` this is the
-description of its `m`-torsion points as `(1 / m) Λ ⧸ Λ ≃ Λ ⧸ m Λ`.
+The file then specializes to the trivial action, given by the identity automorphism. Then the
+odd-degree cohomology of $`C_m` is the $`m`-torsion $`T[m]`
+({forward}`TauCeti.groupCohomologyOddEquivTorsionBy`) and its positive even-degree cohomology is
+$`T / m T` ({forward}`TauCeti.groupCohomologyEvenEquivQuotSMulTop`). Through these identifications
+the connecting homomorphism of $`0 \to \Lambda \to E \to T \to 0` becomes the snake-lemma map
+{name}`TauCeti.torsionByδ` of multiplication by $`m`, which sends $`t` to the coset of $`v` when
+$`m \cdot s = i v` for a lift $`s` of $`t`
+({forward}`TauCeti.groupCohomologyEvenEquivQuotSMulTop_δ`). When multiplication by $`m` is bijective
+on $`E`, the snake-lemma isomorphism $`T[m] \simeq \Lambda / m \Lambda` is therefore the connecting
+isomorphism ({forward}`TauCeti.torsionByδEquiv_eq_trans_cyclicConnectingEquiv`). For a torus
+$`E / \Lambda` this is the description of its $`m`-torsion points as
+$`(1 / m) \Lambda / \Lambda \simeq \Lambda / m \Lambda`.
 
-The last part of the file treats the action of `C₂` by negation, given by the automorphism
-`x ↦ -x` (`AddEquiv.iterate_neg_two`). Its norm `x + (-x)` vanishes, so the even-degree cohomology
-is the fixed points of negation, the `2`-torsion `T[2]`
-(`TauCeti.groupCohomologyEvenNegEquivTorsionBy`), and the odd-degree cohomology is `T ⧸ 2 T`
-(`TauCeti.groupCohomologyOddNegEquivQuotSMulTop`). These are the cohomology groups of `C₂` acting
-on an abelian group by inversion, as in the extensions of `C₂` by a cyclic group with the dihedral
-action. For `T = ZMod d` with `d ≠ 0`, the second cohomology therefore has `gcd 2 d` elements
-(`TauCeti.natCard_groupCohomology_two_neg_zmod`).
+The last part of the file treats the action of $`C_2` by negation, given by the automorphism
+$`x \mapsto -x` ({name}`AddEquiv.iterate_neg_two`). Its norm $`x + (-x)` vanishes, so the
+even-degree cohomology is the fixed points of negation, the $`2`-torsion $`T[2]`
+({forward}`TauCeti.groupCohomologyEvenNegEquivTorsionBy`), and the odd-degree cohomology is
+$`T / 2 T` ({forward}`TauCeti.groupCohomologyOddNegEquivQuotSMulTop`). These are the cohomology
+groups of $`C_2` acting on an abelian group by inversion, as in the extensions of $`C_2` by a cyclic
+group with the dihedral action. For {forward_lean}`T = ZMod d` with $`d \ne 0`, the second
+cohomology therefore has {forward_lean}`gcd 2 d` elements
+({forward}`TauCeti.natCard_groupCohomology_two_neg_zmod`).
 
 ## Main definitions
 
-* `AddMonoidHom.cyclicRepShortComplex`: the short complex `Λ ⟶ E ⟶ T` of cyclic
-  representations.
-* `TauCeti.cyclicConnectingEquiv`: the connecting isomorphism `H¹(C_m, T) ≃ H²(C_m, Λ)`
-  when multiplication by `m` is bijective on `E`.
-* `TauCeti.groupCohomologyOddEquivTorsionBy`: odd-degree cohomology of the trivial action is
-  `T[m]`.
-* `TauCeti.groupCohomologyEvenEquivQuotSMulTop`: positive even-degree cohomology of the trivial
-  action is `T ⧸ m T`.
-* `TauCeti.groupCohomologyOddNegEquivQuotSMulTop`: odd-degree cohomology of the action of `C₂` by
-  negation is `T ⧸ 2 T`.
-* `TauCeti.groupCohomologyEvenNegEquivTorsionBy`: positive even-degree cohomology of the action of
-  `C₂` by negation is `T[2]`.
+* {forward}`AddMonoidHom.cyclicRepShortComplex`: the short complex
+  $`\Lambda \longrightarrow E \longrightarrow T` of cyclic representations.
+* {forward}`TauCeti.cyclicConnectingEquiv`: the connecting isomorphism
+  $`H^1(C_m, T) \simeq H^2(C_m, \Lambda)` when multiplication by $`m` is bijective on $`E`.
+* {forward}`TauCeti.groupCohomologyOddEquivTorsionBy`: odd-degree cohomology of the trivial action
+  is $`T[m]`.
+* {forward}`TauCeti.groupCohomologyEvenEquivQuotSMulTop`: positive even-degree cohomology of the
+  trivial action is $`T / m T`.
+* {forward}`TauCeti.groupCohomologyOddNegEquivQuotSMulTop`: odd-degree cohomology of the action of
+  $`C_2` by negation is $`T / 2 T`.
+* {forward}`TauCeti.groupCohomologyEvenNegEquivTorsionBy`: positive even-degree cohomology of the
+  action of $`C_2` by negation is $`T[2]`.
 
 ## Main results
 
-* `TauCeti.natCard_groupCohomology_two_neg_zmod`: for `d ≠ 0`, `H²(C₂, ZMod d)` with the action
-  by negation has `gcd 2 d` elements.
-* `AddEquiv.groupCohomologyπOdd_cyclicRep_eq_zero_iff`,
-  `AddEquiv.groupCohomologyπOdd_cyclicRep_eq_iff`: odd-degree classes are norm-zero elements
-  modulo the image of `1 - A`.
-* `AddEquiv.groupCohomologyπOdd_cyclicRep_eq_iff_exists_conj_affineEquiv`: two norm-zero twists
-  have the same odd-degree class exactly when their affine maps are conjugate by a translation.
-* `AddEquiv.groupCohomologyπEven_cyclicRep_eq_zero_iff`,
-  `AddEquiv.groupCohomologyπEven_cyclicRep_eq_iff`: positive even-degree classes are fixed points
-  of `A` modulo the image of the norm.
-* `AddMonoidHom.map_cyclicRepHom_groupCohomologyπOdd_one`,
-  `AddMonoidHom.map_cyclicRepHom_groupCohomologyπEven_two`: an equivariant map acts on degree-`1`
-  and degree-`2` classes by acting on their representatives.
-* `AddMonoidHom.shortExact_cyclicRepShortComplex_iff`: a sequence of abelian groups with
+* {forward}`TauCeti.natCard_groupCohomology_two_neg_zmod`: for $`d \ne 0`,
+  $`H^2(C_2, \operatorname{ZMod}(d))` with the action by negation has {forward_lean}`gcd 2 d`
+  elements.
+* {forward}`AddEquiv.groupCohomologyπOdd_cyclicRep_eq_zero_iff`,
+  {forward}`AddEquiv.groupCohomologyπOdd_cyclicRep_eq_iff`: odd-degree classes are norm-zero
+  elements modulo the image of $`1 - A`.
+* {forward}`AddEquiv.groupCohomologyπOdd_cyclicRep_eq_iff_exists_conj_affineEquiv`: two norm-zero
+  twists have the same odd-degree class exactly when their affine maps are conjugate by a
+  translation.
+* {forward}`AddEquiv.groupCohomologyπEven_cyclicRep_eq_zero_iff`,
+  {forward}`AddEquiv.groupCohomologyπEven_cyclicRep_eq_iff`: positive even-degree classes are fixed
+  points of $`A` modulo the image of the norm.
+* {forward}`AddMonoidHom.map_cyclicRepHom_groupCohomologyπOdd_one`,
+  {forward}`AddMonoidHom.map_cyclicRepHom_groupCohomologyπEven_two`: an equivariant map acts on
+  degree-$`1` and degree-$`2` classes by acting on their representatives.
+* {forward}`AddMonoidHom.shortExact_cyclicRepShortComplex_iff`: a sequence of abelian groups with
   equivariant maps is exact exactly when it is a short exact sequence of cyclic representations.
-* `AddMonoidHom.shortExact_cyclicRepShortComplex_prodMap`: the product of two such short exact
-  sequences is short exact.
+* {forward}`AddMonoidHom.shortExact_cyclicRepShortComplex_prodMap`: the product of two such short
+  exact sequences is short exact.
 
-* `AddMonoidHom.map_cyclicRepResHom_groupCohomologyπOdd_one`,
-  `AddMonoidHom.map_cyclicRepResHom_groupCohomologyπEven_two`: change-of-group maps act on
+* {forward}`AddMonoidHom.map_cyclicRepResHom_groupCohomologyπOdd_one`,
+  {forward}`AddMonoidHom.map_cyclicRepResHom_groupCohomologyπEven_two`: change-of-group maps act on
   degree-one twists by partial norms and on degree-two fixed points by the degree factor.
-* `AddMonoidHom.shortExact_cyclicRepShortComplex`: an exact sequence of abelian groups with
+* {forward}`AddMonoidHom.shortExact_cyclicRepShortComplex`: an exact sequence of abelian groups with
   equivariant maps is a short exact sequence of cyclic representations.
-* `TauCeti.δ_cyclicRepShortComplex_groupCohomologyπOdd_one`,
-  `TauCeti.δ_cyclicRepShortComplex_groupCohomologyπOdd_one_of_nsmul_eq`: the connecting
-  homomorphism sends the class of `t` to the class of the norm of a lift of `t`, and the class of
-  `v / m` to the class of `v`.
-* `TauCeti.map_δ_cyclicRepShortComplex`: naturality of the connecting homomorphism under maps of
-  equivariant exact sequences.
-* `TauCeti.groupCohomologyProdEquiv_groupCohomologyπOdd_one`,
-  `TauCeti.groupCohomologyProdEquiv_groupCohomologyπEven_two`: the cohomology of a product of cyclic
-  representations is the product of the cohomologies, computed on representatives.
-* `TauCeti.groupCohomologyProdEquiv_δ_cyclicRepShortComplex_prodMap`,
-  `TauCeti.groupCohomologyProdEquiv_cyclicConnectingEquiv`: the connecting homomorphism and the
-  connecting isomorphism of a product of sequences are the products of those of the factors.
+* {forward}`TauCeti.δ_cyclicRepShortComplex_groupCohomologyπOdd_one`,
+  {forward}`TauCeti.δ_cyclicRepShortComplex_groupCohomologyπOdd_one_of_nsmul_eq`: the connecting
+  homomorphism sends the class of $`t` to the class of the norm of a lift of $`t`, and the class of
+  $`v / m` to the class of $`v`.
+* {forward}`TauCeti.map_δ_cyclicRepShortComplex`: naturality of the connecting homomorphism under
+  maps of equivariant exact sequences.
+* {forward}`TauCeti.groupCohomologyProdEquiv_groupCohomologyπOdd_one`,
+  {forward}`TauCeti.groupCohomologyProdEquiv_groupCohomologyπEven_two`: the cohomology of a product
+  of cyclic representations is the product of the cohomologies, computed on representatives.
+* {forward}`TauCeti.groupCohomologyProdEquiv_δ_cyclicRepShortComplex_prodMap`,
+  {forward}`TauCeti.groupCohomologyProdEquiv_cyclicConnectingEquiv`: the connecting homomorphism and
+  the connecting isomorphism of a product of sequences are the products of those of the factors.
 
-* `TauCeti.map_δ_cyclicRepShortComplex`: naturality of the connecting homomorphism under
+* {forward}`TauCeti.map_δ_cyclicRepShortComplex`: naturality of the connecting homomorphism under
   homomorphisms of cyclic groups and compatible maps of exact sequences.
-* `TauCeti.groupCohomologyEvenEquivQuotSMulTop_δ`: for trivial actions, the connecting
-  homomorphism is the snake-lemma map `T[m] → Λ ⧸ m Λ`.
-* `TauCeti.torsionByδEquiv_eq_trans_cyclicConnectingEquiv`: for trivial actions and `m` bijective
-  on `E`, the snake-lemma isomorphism `T[m] ≃ Λ ⧸ m Λ` is the connecting isomorphism.
+* {forward}`TauCeti.groupCohomologyEvenEquivQuotSMulTop_δ`: for trivial actions, the connecting
+  homomorphism is the snake-lemma map $`T[m] \to \Lambda / m \Lambda`.
+* {forward}`TauCeti.torsionByδEquiv_eq_trans_cyclicConnectingEquiv`: for trivial actions and $`m`
+  bijective on $`E`, the snake-lemma isomorphism $`T[m] \simeq \Lambda / m \Lambda` is the
+  connecting isomorphism.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Graduate Texts in Mathematics 87, Springer (1982),
+* K. S. Brown, _Cohomology of Groups_, Graduate Texts in Mathematics 87, Springer (1982),
   Chapter I, §6 (the periodic resolution of a cyclic group).
-* J.-P. Serre, *Local Fields*, Graduate Texts in Mathematics 67, Springer (1979), Chapter VIII,
+* J.-P. Serre, _Local Fields_, Graduate Texts in Mathematics 67, Springer (1979), Chapter VIII,
   §4 (the cohomology of cyclic groups).
 -/
 
@@ -183,16 +200,16 @@ namespace AddEquiv
 
 variable {T : Type} [AddCommGroup T] {m : ℕ} [NeZero m] (A : T ≃+ T) (hA : (⇑A)^[m] = id)
 
-/-- **Odd-degree classes of the cyclic representation.** A norm-zero element `x` has zero class
-in odd degree exactly when `x = b - A b` for some `b : T`. -/
+/-- *Odd-degree classes of the cyclic representation.* A norm-zero element {lean}`x` has zero class
+in odd degree exactly when $`x = b - A(b)` for some $`b : T`. -/
 theorem groupCohomologyπOdd_cyclicRep_eq_zero_iff (i : ℕ) (hi : Odd i)
     (x : LinearMap.ker (A.cyclicRep hA).norm.asHom.hom.toLinearMap) :
     groupCohomologyπOdd (A.cyclicRep hA) (.ofAdd 1) mem_zpowers_ofAdd_one i hi x = 0 ↔
       ∃ b, b - A b = (x : T) := by
   rw [groupCohomologyπOdd_eq_zero_iff, mem_range_cyclicRep_applyAsHom_sub_iff]
 
-/-- **Odd-degree classes of the cyclic representation.** Two norm-zero elements `x` and `y`
-have the same class in odd degree exactly when `y = x + (b - A b)` for some `b : T`. -/
+/-- *Odd-degree classes of the cyclic representation.* Two norm-zero elements {lean}`x` and
+{lean}`y` have the same class in odd degree exactly when $`y = x + (b - A(b))` for some $`b : T`. -/
 theorem groupCohomologyπOdd_cyclicRep_eq_iff (i : ℕ) (hi : Odd i)
     (x y : LinearMap.ker (A.cyclicRep hA).norm.asHom.hom.toLinearMap) :
     groupCohomologyπOdd (A.cyclicRep hA) (.ofAdd 1) mem_zpowers_ofAdd_one i hi x =
@@ -201,9 +218,9 @@ theorem groupCohomologyπOdd_cyclicRep_eq_iff (i : ℕ) (hi : Odd i)
   rw [eq_comm, groupCohomologyπOdd_eq_iff, mem_range_cyclicRep_applyAsHom_sub_iff]
   constructor <;> rintro ⟨b, hb⟩ <;> refine ⟨b, ?_⟩ <;> rw [hb] <;> abel
 
-/-- **Translation conjugacy classes of affine maps.** Two norm-zero twists `x` and `y` have the
-same class in odd degree, in particular in degree one, exactly when the affine maps
-`z ↦ A z + x` and `z ↦ A z + y` are conjugate by a translation of `T`. -/
+/-- *Translation conjugacy classes of affine maps.* Two norm-zero twists {lean}`x` and {lean}`y`
+have the same class in odd degree, in particular in degree one, exactly when the affine maps
+$`z \mapsto A z + x` and $`z \mapsto A z + y` are conjugate by a translation of {lean}`T`. -/
 theorem groupCohomologyπOdd_cyclicRep_eq_iff_exists_conj_affineEquiv (i : ℕ) (hi : Odd i)
     (x y : LinearMap.ker (A.cyclicRep hA).norm.asHom.hom.toLinearMap) :
     groupCohomologyπOdd (A.cyclicRep hA) (.ofAdd 1) mem_zpowers_ofAdd_one i hi x =
@@ -212,17 +229,17 @@ theorem groupCohomologyπOdd_cyclicRep_eq_iff_exists_conj_affineEquiv (i : ℕ) 
   rw [groupCohomologyπOdd_cyclicRep_eq_iff]
   simp_rw [conj_addRight_affineEquiv, affineEquiv_inj, true_and, eq_comm]
 
-/-- **Even-degree classes of the cyclic representation.** A fixed point `x` of `A` has zero
-class in positive even degree exactly when it is a norm `∑ j < m, A^j y`. -/
+/-- *Even-degree classes of the cyclic representation.* A fixed point {lean}`x` of {lean}`A` has
+zero class in positive even degree exactly when it is a norm $`\sum_{j < m} A^j(y)`. -/
 theorem groupCohomologyπEven_cyclicRep_eq_zero_iff (i : ℕ) [NeZero i] (hi : Even i)
     (x : LinearMap.ker (applyAsHom (A.cyclicRep hA) (.ofAdd 1) - 𝟙 _).hom.toLinearMap) :
     groupCohomologyπEven (A.cyclicRep hA) (.ofAdd 1) mem_zpowers_ofAdd_one i hi x = 0 ↔
       ∃ y, ∑ j ∈ Finset.range m, (⇑A)^[j] y = (x : T) := by
   rw [groupCohomologyπEven_eq_zero_iff, mem_range_cyclicRep_norm_iff]
 
-/-- **Even-degree classes of the cyclic representation.** Two fixed points `x` and `y` of `A`
-have the same class in positive even degree exactly when `y = x + ∑ j < m, A^j z` for some
-`z : T`. -/
+/-- *Even-degree classes of the cyclic representation.* Two fixed points {lean}`x` and {lean}`y` of
+{lean}`A` have the same class in positive even degree exactly when $`y = x + \sum_{j < m} A^j(z)`
+for some $`z : T`. -/
 theorem groupCohomologyπEven_cyclicRep_eq_iff (i : ℕ) [NeZero i] (hi : Even i)
     (x y : LinearMap.ker (applyAsHom (A.cyclicRep hA) (.ofAdd 1) - 𝟙 _).hom.toLinearMap) :
     groupCohomologyπEven (A.cyclicRep hA) (.ofAdd 1) mem_zpowers_ofAdd_one i hi x =
@@ -246,7 +263,7 @@ variable {T M : Type} [AddCommGroup T] [AddCommGroup M] {m n : ℕ} [NeZero m] [
   (hχ : χ (.ofAdd 1) = (.ofAdd 1) ^ d) (hf : ∀ x, f ((⇑A)^[d] x) = B (f x))
 
 /-- Pulling back a degree-one class along a homomorphism sending the generator to its
-`d`-th power replaces its twist `x` by `f (partialNorm A d x)`. -/
+{lean}`d`-th power replaces its twist {lean}`x` by $`f(\operatorname{partialNorm}(A, d, x))`. -/
 theorem map_cyclicRepResHom_groupCohomologyπOdd_one
     (x : LinearMap.ker (A.cyclicRep hA).norm.asHom.hom.toLinearMap)
     (y : LinearMap.ker (B.cyclicRep hB).norm.asHom.hom.toLinearMap)
@@ -261,9 +278,9 @@ theorem map_cyclicRepResHom_groupCohomologyπOdd_one
   simp only [AddMonoidHom.coe_cyclicRepResHom_hom,
     AddEquiv.cyclicRepresentation_ofAdd_one_pow_apply]
 
-/-- Pulling back a degree-two class multiplies its fixed-point representative by `q`,
-where `d * n = q * m`. In particular, restriction along the standard inclusion of a cyclic
-subgroup (`m = d * n`) preserves the representative. -/
+/-- Pulling back a degree-two class multiplies its fixed-point representative by {lean}`q`,
+where $`d \cdot n = q \cdot m`. In particular, restriction along the standard inclusion of a cyclic
+subgroup ($`m = d \cdot n`) preserves the representative. -/
 theorem map_cyclicRepResHom_groupCohomologyπEven_two (q : ℕ) (hq : d * n = q * m)
     (x : LinearMap.ker (applyAsHom (A.cyclicRep hA) (.ofAdd 1) - 𝟙 _).hom.toLinearMap)
     (y : LinearMap.ker (applyAsHom (B.cyclicRep hB) (.ofAdd 1) - 𝟙 _).hom.toLinearMap)
@@ -283,10 +300,11 @@ end ChangeOfCyclicGroup
 variable {Λ E T : Type} [AddCommGroup Λ] [AddCommGroup E] [AddCommGroup T] {m : ℕ} [NeZero m]
   {AΛ : Λ ≃+ Λ} {AE : E ≃+ E} {AT : T ≃+ T} (i : Λ →+ E) (p : E →+ T)
 
-/-- The short complex `Λ ⟶ E ⟶ T` of cyclic representations of `C_m` defined by additive maps
-`i : Λ →+ E` and `p : E →+ T` intertwining automorphisms `AΛ`, `AE`, `AT` of order dividing `m`,
-with `p ∘ i = 0`. Its body is exposed, so that its terms are the cyclic representations of `AΛ`,
-`AE` and `AT` by definition and its connecting homomorphisms act on their cohomology. -/
+/-- The short complex $`\Lambda \longrightarrow E \longrightarrow T` of cyclic representations of
+$`C_m` defined by additive maps {lean}`i : Λ →+ E` and {lean}`p : E →+ T` intertwining automorphisms
+{lean}`AΛ`, {lean}`AE`, {lean}`AT` of order dividing {lean}`m`, with $`p \circ i = 0`. Its body is
+exposed, so that its terms are the cyclic representations of {lean}`AΛ`, {lean}`AE` and {lean}`AT`
+by definition and its connecting homomorphisms act on their cohomology. -/
 @[expose]
 noncomputable def cyclicRepShortComplex (hΛ : (⇑AΛ)^[m] = _root_.id)
     (hE : (⇑AE)^[m] = _root_.id) (hT : (⇑AT)^[m] = _root_.id) (hi : ∀ x, i (AΛ x) = AE (i x))
@@ -298,8 +316,8 @@ noncomputable def cyclicRepShortComplex (hΛ : (⇑AΛ)^[m] = _root_.id)
     ext x
     simpa using hpi x
 
-/-- The short complex `Λ ⟶ E ⟶ T` of cyclic representations is short exact when
-`0 → Λ → E → T → 0` is an exact sequence of abelian groups. -/
+/-- The short complex $`\Lambda \longrightarrow E \longrightarrow T` of cyclic representations is
+short exact when $`0 \to \Lambda \to E \to T \to 0` is an exact sequence of abelian groups. -/
 theorem shortExact_cyclicRepShortComplex {hΛ : (⇑AΛ)^[m] = _root_.id}
     {hE : (⇑AE)^[m] = _root_.id} {hT : (⇑AT)^[m] = _root_.id} {hi : ∀ x, i (AΛ x) = AE (i x)}
     {hp : ∀ x, p (AE x) = AT (p x)} {hpi : ∀ x, p (i x) = 0} (hinj : Function.Injective i)
@@ -314,8 +332,9 @@ theorem shortExact_cyclicRepShortComplex {hΛ : (⇑AΛ)^[m] = _root_.id}
     mono_f := (Rep.mono_iff_injective _).2 fun x y h ↦ hinj ((hf x).symm.trans (h.trans (hf y)))
     epi_g := (Rep.epi_iff_surjective _).2 fun x ↦ (hsurj x).imp fun y hy ↦ (hg y).trans hy }
 
-/-- The short complex `Λ ⟶ E ⟶ T` of cyclic representations is short exact exactly when
-`0 → Λ → E → T → 0` is an exact sequence of abelian groups. -/
+/-- The short complex $`\Lambda \longrightarrow E \longrightarrow T` of cyclic representations is
+short exact exactly when $`0 \to \Lambda \to E \to T \to 0` is an exact sequence of abelian groups.
+-/
 theorem shortExact_cyclicRepShortComplex_iff {hΛ : (⇑AΛ)^[m] = _root_.id}
     {hE : (⇑AE)^[m] = _root_.id} {hT : (⇑AT)^[m] = _root_.id} {hi : ∀ x, i (AΛ x) = AE (i x)}
     {hp : ∀ x, p (AE x) = AT (p x)} {hpi : ∀ x, p (i x) = 0} :
@@ -336,9 +355,10 @@ variable {Λ' E' T' : Type} [AddCommGroup Λ'] [AddCommGroup E'] [AddCommGroup T
   {AΛ' : Λ' ≃+ Λ'} {AE' : E' ≃+ E'} {AT' : T' ≃+ T'} {i' : Λ' →+ E'} {p' : E' →+ T'}
 
 /-- The product of two short exact sequences of cyclic representations is short exact: for
-equivariant exact sequences `0 → Λ → E → T → 0` and `0 → Λ' → E' → T' → 0`, the sequence
-`0 → Λ × Λ' → E × E' → T × T' → 0` of cyclic representations of the product automorphisms is
-short exact. -/
+equivariant exact sequences $`0 \to \Lambda \to E \to T \to 0` and
+$`0 \to \Lambda' \to E' \to T' \to 0`, the sequence
+$`0 \to \Lambda \times \Lambda' \to E \times E' \to T \times T' \to 0` of cyclic representations of
+the product automorphisms is short exact. -/
 theorem shortExact_cyclicRepShortComplex_prodMap {hΛ : (⇑AΛ)^[m] = _root_.id}
     {hE : (⇑AE)^[m] = _root_.id} {hT : (⇑AT)^[m] = _root_.id} {hi : ∀ x, i (AΛ x) = AE (i x)}
     {hp : ∀ x, p (AE x) = AT (p x)} {hpi : ∀ x, p (i x) = 0} {hΛ' : (⇑AΛ')^[m] = _root_.id}
@@ -369,10 +389,11 @@ variable {Λ E T : Type} [AddCommGroup Λ] [AddCommGroup E] [AddCommGroup T] {m 
   {hT : (⇑AT)^[m] = _root_.id} {hi : ∀ x, i (AΛ x) = AE (i x)} {hp : ∀ x, p (AE x) = AT (p x)}
   {hpi : ∀ x, p (i x) = 0} (hS : (i.cyclicRepShortComplex p hΛ hE hT hi hp hpi).ShortExact)
 
-/-- **The integral connecting class.** For the short exact sequence `0 → Λ → E → T → 0` of
-cyclic representations, let `t` be killed by the norm `∑ j < m, AT^j`, lift it to `s : E`, and
-write the norm `∑ j < m, AE^j s` as the image of a fixed point `v` of `AΛ`. Then the connecting
-homomorphism sends the degree-`1` class of `t` to the degree-`2` class of `v`. -/
+/-- *The integral connecting class.* For the short exact sequence $`0 \to \Lambda \to E \to T \to 0`
+of cyclic representations, let {lean}`t` be killed by the norm $`\sum_{j < m} A_T^j`, lift it to
+$`s : E`, and write the norm $`\sum_{j < m} A_E^j(s)` as the image of a fixed point {lean}`v` of
+{lean}`AΛ`. Then the connecting homomorphism sends the degree-$`1` class of {lean}`t` to the
+degree-$`2` class of {lean}`v`. -/
 theorem δ_cyclicRepShortComplex_groupCohomologyπOdd_one
     (t : LinearMap.ker (AT.cyclicRep hT).norm.asHom.hom.toLinearMap) (s : E) (hs : p s = t)
     (v : LinearMap.ker (applyAsHom (AΛ.cyclicRep hΛ) (.ofAdd 1) - 𝟙 _).hom.toLinearMap)
@@ -385,9 +406,10 @@ theorem δ_cyclicRepShortComplex_groupCohomologyπOdd_one
     ((congrFun (AddMonoidHom.coe_cyclicRepHom_hom i hΛ hE hi) v).trans
       (hv.trans (AE.cyclicRepresentation_norm_apply hE s).symm))
 
-/-- **The connecting class of `v / m`.** If multiplication by `m` is injective on `E` and
-`m • s = i v` for a fixed point `v` of `AΛ`, then the connecting homomorphism sends the
-degree-`1` class of the image `t` of `s` in `T` to the degree-`2` class of `v`. -/
+/-- *The connecting class of $`v / m`.* If multiplication by {lean}`m` is injective on {lean}`E` and
+{lean}`m • s = i v` for a fixed point {lean}`v` of {lean}`AΛ`, then the connecting homomorphism
+sends the degree-$`1` class of the image {lean}`t` of {lean}`s` in {lean}`T` to the degree-$`2`
+class of {lean}`v`. -/
 theorem δ_cyclicRepShortComplex_groupCohomologyπOdd_one_of_nsmul_eq
     (hm : Function.Injective fun x : E ↦ m • x)
     (t : LinearMap.ker (AT.cyclicRep hT).norm.asHom.hom.toLinearMap) (s : E) (hs : p s = t)
@@ -404,24 +426,26 @@ theorem δ_cyclicRepShortComplex_groupCohomologyπOdd_one_of_nsmul_eq
   rw [Finset.sum_congr rfl fun j _ ↦ Function.iterate_fixed hfix j, Finset.sum_const,
     Finset.card_range, hv]
 
-/-- **The connecting isomorphism `H¹(C_m, T) ≃ H²(C_m, Λ)`.** When multiplication by `m` is
-bijective on `E`, for instance when `E` is a real vector space, the cohomology of `E` vanishes in
-positive degrees and the connecting homomorphism of `0 → Λ → E → T → 0` is an isomorphism. -/
+/-- *The connecting isomorphism $`H^1(C_m, T) \simeq H^2(C_m, \Lambda)`.* When multiplication by
+{lean}`m` is bijective on {lean}`E`, for instance when {lean}`E` is a real vector space, the
+cohomology of {lean}`E` vanishes in positive degrees and the connecting homomorphism of
+$`0 \to \Lambda \to E \to T \to 0` is an isomorphism. -/
 noncomputable def cyclicConnectingEquiv (hm : Function.Bijective fun x : E ↦ m • x) :
     groupCohomology (AT.cyclicRep hT) 1 ≃ₗ[ℤ] groupCohomology (AΛ.cyclicRep hΛ) 2 :=
   have : IsIso (δ hS 1 2 rfl) := isIso_δ_of_bijective_nsmul hS (n := 0) <| by
     rwa [Nat.card_eq_fintype_card, Fintype.card_multiplicative, ZMod.card]
   (asIso (δ hS 1 2 rfl)).toLinearEquiv
 
-/-- The connecting isomorphism `H¹(C_m, T) ≃ H²(C_m, Λ)` is the connecting homomorphism. -/
+/-- The connecting isomorphism $`H^1(C_m, T) \simeq H^2(C_m, \Lambda)` is the connecting
+homomorphism. -/
 @[simp]
 theorem cyclicConnectingEquiv_apply (hm : Function.Bijective fun x : E ↦ m • x)
     (x : groupCohomology (AT.cyclicRep hT) 1) :
     cyclicConnectingEquiv hS hm x = δ hS 1 2 rfl x :=
   (rfl)
 
-/-- **Naturality under homomorphisms of cyclic groups.** Suppose `χ : C_l → C_m` sends the
-selected generator to its `d`-th power. Maps of exact sequences intertwining the `d`-th
+/-- *Naturality under homomorphisms of cyclic groups.* Suppose $`\chi : C_l \to C_m` sends the
+selected generator to its {lean}`d`-th power. Maps of exact sequences intertwining the {lean}`d`-th
 iterates of the source automorphisms with the target automorphisms commute with the
 connecting homomorphisms. This includes restriction, inflation, and coefficient maps. -/
 theorem map_δ_cyclicRepShortComplex {l : ℕ} [NeZero l]
@@ -476,9 +500,9 @@ section Prod
 variable {T M : Type} [AddCommGroup T] [AddCommGroup M] {m : ℕ} [NeZero m] {A : T ≃+ T}
   {B : M ≃+ M} (hA : (⇑A)^[m] = _root_.id) (hB : (⇑B)^[m] = _root_.id)
 
-/-- **Degree-one classes of a product.** The identification of `H¹(C_m, T × M)` with
-`H¹(C_m, T) × H¹(C_m, M)` by the projections sends the class of a norm-zero element `(t, u)` of
-`T × M` to the pair of the classes of `t` and `u`. -/
+/-- *Degree-one classes of a product.* The identification of $`H^1(C_m, T \times M)` with
+$`H^1(C_m, T) \times H^1(C_m, M)` by the projections sends the class of a norm-zero element
+$`(t, u)` of $`T \times M` to the pair of the classes of $`t` and $`u`. -/
 theorem groupCohomologyProdEquiv_groupCohomologyπOdd_one
     (x : LinearMap.ker
       ((A.prodCongr B).cyclicRep (A.iterate_prodCongr_eq_id hA hB)).norm.asHom.hom.toLinearMap)
@@ -506,9 +530,9 @@ theorem groupCohomologyProdEquiv_groupCohomologyπOdd_one
     erw [AddMonoidHom.coe_cyclicRepHom_hom]
     exact hz
 
-/-- **Degree-two classes of a product.** The identification of `H²(C_m, T × M)` with
-`H²(C_m, T) × H²(C_m, M)` by the projections sends the class of a fixed point `(t, u)` of `A × B`
-to the pair of the classes of `t` and `u`. -/
+/-- *Degree-two classes of a product.* The identification of $`H^2(C_m, T \times M)` with
+$`H^2(C_m, T) \times H^2(C_m, M)` by the projections sends the class of a fixed point $`(t, u)` of
+$`A \times B` to the pair of the classes of $`t` and $`u`. -/
 theorem groupCohomologyProdEquiv_groupCohomologyπEven_two
     (x : LinearMap.ker (applyAsHom ((A.prodCongr B).cyclicRep (A.iterate_prodCongr_eq_id hA hB))
       (.ofAdd 1) - 𝟙 _).hom.toLinearMap)
@@ -610,12 +634,12 @@ private theorem map_snd_δ_cyclicRepShortComplex_prodMap (n q : ℕ) (hnq : n + 
         rfl }
   exact congr($(_root_.groupCohomology.δ_naturality hS₂ hS' F n q hnq) x)
 
-/-- **The connecting homomorphism of a product.** For equivariant exact sequences
-`0 → Λ → E → T → 0` and `0 → Λ' → E' → T' → 0`, the connecting homomorphism
-`Hⁿ(C_m, T × T') ⟶ H^q(C_m, Λ × Λ')` of the product sequence (short exact by
-`AddMonoidHom.shortExact_cyclicRepShortComplex_prodMap`) is the product of the two connecting
-homomorphisms, once the cohomology of each product is identified with the product of the
-cohomologies by the projections. -/
+/-- *The connecting homomorphism of a product.* For equivariant exact sequences
+$`0 \to \Lambda \to E \to T \to 0` and $`0 \to \Lambda' \to E' \to T' \to 0`, the connecting
+homomorphism $`H^n(C_m, T \times T') \longrightarrow H^q(C_m, \Lambda \times \Lambda')` of the
+product sequence (short exact by {name}`AddMonoidHom.shortExact_cyclicRepShortComplex_prodMap`) is
+the product of the two connecting homomorphisms, once the cohomology of each product is identified
+with the product of the cohomologies by the projections. -/
 theorem groupCohomologyProdEquiv_δ_cyclicRepShortComplex_prodMap (n q : ℕ) (hnq : n + 1 = q)
     (x : groupCohomology ((AT.prodCongr AT').cyclicRep (AT.iterate_prodCongr_eq_id hT hT')) n) :
     (AddEquiv.cyclicRepBinaryBiconeIsBilimit hΛ hΛ').groupCohomologyProdEquiv q
@@ -641,11 +665,12 @@ theorem groupCohomologyProdEquiv_δ_cyclicRepShortComplex_prodMap (n q : ℕ) (h
       congrArg (δ hS' n q hnq) (Limits.BinaryBicone.IsBilimit.groupCohomologyProdEquiv_apply_snd
         (AddEquiv.cyclicRepBinaryBiconeIsBilimit hT hT') n x).symm)
 
-/-- **The connecting isomorphism of a product.** When multiplication by `m` is bijective on `E`
-and on `E'`, the connecting isomorphism `H¹(C_m, T × T') ≃ H²(C_m, Λ × Λ')` of the product
-sequence is the product of the connecting isomorphisms `H¹(C_m, T) ≃ H²(C_m, Λ)` and
-`H¹(C_m, T') ≃ H²(C_m, Λ')`, once the cohomology of each product is identified with the product of
-the cohomologies by the projections. -/
+/-- *The connecting isomorphism of a product.* When multiplication by {lean}`m` is bijective on
+{lean}`E` and on {lean}`E'`, the connecting isomorphism
+$`H^1(C_m, T \times T') \simeq H^2(C_m, \Lambda \times \Lambda')` of the product sequence is the
+product of the connecting isomorphisms $`H^1(C_m, T) \simeq H^2(C_m, \Lambda)` and
+$`H^1(C_m, T') \simeq H^2(C_m, \Lambda')`, once the cohomology of each product is identified with
+the product of the cohomologies by the projections. -/
 theorem groupCohomologyProdEquiv_cyclicConnectingEquiv (hm : Function.Bijective fun x : E ↦ m • x)
     (hm' : Function.Bijective fun x : E' ↦ m • x)
     (x : groupCohomology ((AT.prodCongr AT').cyclicRep (AT.iterate_prodCongr_eq_id hT hT')) 1) :
@@ -672,9 +697,9 @@ section Trivial
 
 variable (T : Type) [AddCommGroup T] (m : ℕ) [NeZero m]
 
-/-- **Odd-degree cohomology of the trivial action.** When `C_m` acts trivially on `T`, its
-cohomology in odd degree is the `m`-torsion `T[m]`: the class of a norm-zero element `x`
-corresponds to `x` itself. -/
+/-- *Odd-degree cohomology of the trivial action.* When $`C_m` acts trivially on {lean}`T`, its
+cohomology in odd degree is the {lean}`m`-torsion $`T[m]`: the class of a norm-zero element $`x`
+corresponds to $`x` itself. -/
 noncomputable def groupCohomologyOddEquivTorsionBy (i : ℕ) (hi : Odd i) :
     groupCohomology ((AddEquiv.refl T).cyclicRep (AddEquiv.iterate_refl m)) i ≃ₗ[ℤ]
       Submodule.torsionBy ℤ T m :=
@@ -691,7 +716,7 @@ noncomputable def groupCohomologyOddEquivTorsionBy (i : ℕ) (hi : Odd i) :
       -- `ι` sends `⟨x, _⟩` to `x`.
       exact ⟨⟨x, (AddEquiv.mem_ker_cyclicRep_refl_norm_iff _).1 x.property⟩, rfl⟩⟩).symm
 
-/-- The odd-degree class corresponding to `x : T[m]` is the class of `x`. -/
+/-- The odd-degree class corresponding to $`x : T[m]` is the class of {lean}`x`. -/
 theorem groupCohomologyOddEquivTorsionBy_symm_apply (i : ℕ) (hi : Odd i)
     (x : Submodule.torsionBy ℤ T m) :
     (groupCohomologyOddEquivTorsionBy T m i hi).symm x =
@@ -699,7 +724,7 @@ theorem groupCohomologyOddEquivTorsionBy_symm_apply (i : ℕ) (hi : Odd i)
         mem_zpowers_ofAdd_one i hi ⟨x, (AddEquiv.mem_ker_cyclicRep_refl_norm_iff _).2 x.property⟩ :=
   (rfl)
 
-/-- The odd-degree class of a norm-zero element `x` corresponds to `x` in `T[m]`. -/
+/-- The odd-degree class of a norm-zero element {lean}`x` corresponds to {lean}`x` in $`T[m]`. -/
 theorem groupCohomologyOddEquivTorsionBy_groupCohomologyπOdd (i : ℕ) (hi : Odd i)
     (x : LinearMap.ker
       ((AddEquiv.refl T).cyclicRep (AddEquiv.iterate_refl m)).norm.asHom.hom.toLinearMap) :
@@ -709,9 +734,9 @@ theorem groupCohomologyOddEquivTorsionBy_groupCohomologyπOdd (i : ℕ) (hi : Od
       ⟨x, (AddEquiv.mem_ker_cyclicRep_refl_norm_iff _).1 x.property⟩ := by
   rw [← LinearEquiv.eq_symm_apply, groupCohomologyOddEquivTorsionBy_symm_apply]
 
-/-- **Even-degree cohomology of the trivial action.** When `C_m` acts trivially on `T`, its
-cohomology in positive even degree is `T ⧸ m T`: the class of `x` corresponds to the coset of
-`x`. -/
+/-- *Even-degree cohomology of the trivial action.* When $`C_m` acts trivially on {lean}`T`, its
+cohomology in positive even degree is $`T / m T`: the class of $`x` corresponds to the coset of
+$`x`. -/
 noncomputable def groupCohomologyEvenEquivQuotSMulTop (i : ℕ) [NeZero i] (hi : Even i) :
     groupCohomology ((AddEquiv.refl T).cyclicRep (AddEquiv.iterate_refl m)) i ≃ₗ[ℤ]
       QuotSMulTop (m : ℤ) T :=
@@ -730,7 +755,7 @@ noncomputable def groupCohomologyEvenEquivQuotSMulTop (i : ℕ) [NeZero i] (hi :
     simp [ι, Submodule.mem_smul_pointwise_iff_exists]
   ((Submodule.quotEquivOfEq _ _ hker.symm).trans (φ.quotKerEquivOfSurjective hφ)).symm
 
-/-- The even-degree class corresponding to the coset of `x` is the class of `x`. -/
+/-- The even-degree class corresponding to the coset of {lean}`x` is the class of {lean}`x`. -/
 theorem groupCohomologyEvenEquivQuotSMulTop_symm_mk (i : ℕ) [NeZero i] (hi : Even i) (x : T) :
     (groupCohomologyEvenEquivQuotSMulTop T m i hi).symm (Submodule.Quotient.mk x) =
       groupCohomologyπEven ((AddEquiv.refl T).cyclicRep (AddEquiv.iterate_refl m)) (.ofAdd 1)
@@ -740,7 +765,7 @@ theorem groupCohomologyEvenEquivQuotSMulTop_symm_mk (i : ℕ) [NeZero i] (hi : E
   -- once the definition is unfolded, the goal is not type-correct at implicit transparency.
   (rfl)
 
-/-- The even-degree class of `x` corresponds to the coset of `x` in `T ⧸ m T`. -/
+/-- The even-degree class of {lean}`x` corresponds to the coset of {lean}`x` in $`T / m T`. -/
 theorem groupCohomologyEvenEquivQuotSMulTop_groupCohomologyπEven (i : ℕ) [NeZero i]
     (hi : Even i)
     (x : LinearMap.ker (applyAsHom ((AddEquiv.refl T).cyclicRep (AddEquiv.iterate_refl m))
@@ -762,11 +787,11 @@ variable {Λ E T : Type} [AddCommGroup Λ] [AddCommGroup E] [AddCommGroup T] {m 
   {i : Λ →ₗ[ℤ] E} {p : E →ₗ[ℤ] T}
   (hinj : Function.Injective i) (hexact : Function.Exact i p) (hsurj : Function.Surjective p)
 
-/-- **The connecting map of trivial actions is the snake map.** For the trivial actions of `C_m`
-on an exact sequence `0 → Λ → E → T → 0`, identify `H¹(C_m, T)` with `T[m]` and `H²(C_m, Λ)`
-with `Λ ⧸ m Λ`. Then the connecting homomorphism `δ` becomes the snake-lemma connecting map
-`TauCeti.torsionByδ`, which sends `t` to the coset of `v` when `m • s = i v` for a lift `s` of
-`t`. -/
+/-- *The connecting map of trivial actions is the snake map.* For the trivial actions of $`C_m` on
+an exact sequence $`0 \to \Lambda \to E \to T \to 0`, identify $`H^1(C_m, T)` with $`T[m]` and
+$`H^2(C_m, \Lambda)` with $`\Lambda / m \Lambda`. Then the connecting homomorphism {name}`δ` becomes
+the snake-lemma connecting map {name}`TauCeti.torsionByδ`, which sends $`t` to the coset of $`v`
+when $`m \cdot s = i v` for a lift $`s` of $`t`. -/
 theorem groupCohomologyEvenEquivQuotSMulTop_δ
     (x : groupCohomology ((AddEquiv.refl T).cyclicRep (AddEquiv.iterate_refl m)) 1) :
     groupCohomologyEvenEquivQuotSMulTop Λ m 2 even_two
@@ -792,10 +817,10 @@ theorem groupCohomologyEvenEquivQuotSMulTop_δ
     groupCohomologyEvenEquivQuotSMulTop_groupCohomologyπEven,
     torsionByδ_eq hexact hinj hsurj t hs (by rw [hv, natCast_zsmul])]
 
-/-- **`T[m] ≃ Λ ⧸ m Λ` is the connecting isomorphism.** When multiplication by `m` is bijective on
-`E`, the snake-lemma isomorphism `T[m] ≃ Λ ⧸ m Λ` is the connecting isomorphism
-`H¹(C_m, T) ≃ H²(C_m, Λ)` of the trivial actions, read through `H¹(C_m, T) ≃ T[m]` and
-`H²(C_m, Λ) ≃ Λ ⧸ m Λ`. -/
+/-- *$`T[m] \simeq \Lambda / m \Lambda` is the connecting isomorphism.* When multiplication by
+{lean}`m` is bijective on {lean}`E`, the snake-lemma isomorphism $`T[m] \simeq \Lambda / m \Lambda`
+is the connecting isomorphism $`H^1(C_m, T) \simeq H^2(C_m, \Lambda)` of the trivial actions, read
+through $`H^1(C_m, T) \simeq T[m]` and $`H^2(C_m, \Lambda) \simeq \Lambda / m \Lambda`. -/
 theorem torsionByδEquiv_eq_trans_cyclicConnectingEquiv
     (hm : Function.Bijective fun x : E ↦ m • x) :
     torsionByδEquiv (m : ℤ) hexact hinj hsurj (by simpa only [natCast_zsmul] using hm) =
@@ -809,15 +834,16 @@ theorem torsionByδEquiv_eq_trans_cyclicConnectingEquiv
 
 end TrivialConnecting
 
-/-! ### The action of `C₂` by negation -/
+/-! ### The action of $`C_2` by negation -/
 
 section Negation
 
 variable (T : Type) [AddCommGroup T]
 
-/-- **Odd-degree cohomology of the action by negation.** When the generator of `C₂` acts on `T`
-by `x ↦ -x`, the norm `x + (-x)` vanishes and the image of `ρ(g) - 𝟙` is `2 T`, so the
-cohomology in odd degree is `T ⧸ 2 T`: the class of `x` corresponds to the coset of `x`. -/
+/-- *Odd-degree cohomology of the action by negation.* When the generator of $`C_2` acts on
+{lean}`T` by $`x \mapsto -x`, the norm $`x + (-x)` vanishes and the image of $`\rho(g) - 𝟙` is
+$`2 T`, so the cohomology in odd degree is $`T / 2 T`: the class of $`x` corresponds to the coset of
+$`x`. -/
 noncomputable def groupCohomologyOddNegEquivQuotSMulTop (i : ℕ) (hi : Odd i) :
     groupCohomology ((AddEquiv.neg T).cyclicRep (AddEquiv.iterate_neg_two T)) i ≃ₗ[ℤ]
       QuotSMulTop (2 : ℤ) T :=
@@ -835,7 +861,7 @@ noncomputable def groupCohomologyOddNegEquivQuotSMulTop (i : ℕ) (hi : Odd i) :
     simp [ι, Submodule.mem_smul_pointwise_iff_exists]
   ((Submodule.quotEquivOfEq _ _ hker.symm).trans (φ.quotKerEquivOfSurjective hφ)).symm
 
-/-- The odd-degree class corresponding to the coset of `x` is the class of `x`. -/
+/-- The odd-degree class corresponding to the coset of {lean}`x` is the class of {lean}`x`. -/
 theorem groupCohomologyOddNegEquivQuotSMulTop_symm_mk (i : ℕ) (hi : Odd i) (x : T) :
     (groupCohomologyOddNegEquivQuotSMulTop T i hi).symm (Submodule.Quotient.mk x) =
       groupCohomologyπOdd ((AddEquiv.neg T).cyclicRep (AddEquiv.iterate_neg_two T)) (.ofAdd 1)
@@ -844,7 +870,7 @@ theorem groupCohomologyOddNegEquivQuotSMulTop_symm_mk (i : ℕ) (hi : Odd i) (x 
   -- but rewriting with them is not possible once the definition is unfolded.
   (rfl)
 
-/-- The odd-degree class of `x` corresponds to the coset of `x` in `T ⧸ 2 T`. -/
+/-- The odd-degree class of {lean}`x` corresponds to the coset of {lean}`x` in $`T / 2 T`. -/
 theorem groupCohomologyOddNegEquivQuotSMulTop_groupCohomologyπOdd (i : ℕ) (hi : Odd i)
     (x : LinearMap.ker
       ((AddEquiv.neg T).cyclicRep (AddEquiv.iterate_neg_two T)).norm.asHom.hom.toLinearMap) :
@@ -853,9 +879,10 @@ theorem groupCohomologyOddNegEquivQuotSMulTop_groupCohomologyπOdd (i : ℕ) (hi
         mem_zpowers_ofAdd_one i hi x) = Submodule.Quotient.mk (x : T) := by
   rw [← LinearEquiv.eq_symm_apply, groupCohomologyOddNegEquivQuotSMulTop_symm_mk]
 
-/-- **Even-degree cohomology of the action by negation.** When the generator of `C₂` acts on `T`
-by `x ↦ -x`, its fixed points are the `2`-torsion `T[2]` and the norm `x + (-x)` vanishes, so the
-cohomology in positive even degree is `T[2]`: the class of `x ∈ T[2]` corresponds to `x`. -/
+/-- *Even-degree cohomology of the action by negation.* When the generator of $`C_2` acts on
+{lean}`T` by $`x \mapsto -x`, its fixed points are the $`2`-torsion $`T[2]` and the norm $`x + (-x)`
+vanishes, so the cohomology in positive even degree is $`T[2]`: the class of $`x \in T[2]`
+corresponds to $`x`. -/
 noncomputable def groupCohomologyEvenNegEquivTorsionBy (i : ℕ) [NeZero i] (hi : Even i) :
     groupCohomology ((AddEquiv.neg T).cyclicRep (AddEquiv.iterate_neg_two T)) i ≃ₗ[ℤ]
       Submodule.torsionBy ℤ T 2 :=
@@ -872,7 +899,7 @@ noncomputable def groupCohomologyEvenNegEquivTorsionBy (i : ℕ) [NeZero i] (hi 
       -- `ι` sends `⟨x, _⟩` to `x`.
       exact ⟨⟨x, (AddEquiv.mem_ker_cyclicRep_neg_applyAsHom_sub_iff _).1 x.property⟩, rfl⟩⟩).symm
 
-/-- The even-degree class corresponding to `x : T[2]` is the class of `x`. -/
+/-- The even-degree class corresponding to $`x : T[2]` is the class of {lean}`x`. -/
 theorem groupCohomologyEvenNegEquivTorsionBy_symm_apply (i : ℕ) [NeZero i] (hi : Even i)
     (x : Submodule.torsionBy ℤ T 2) :
     (groupCohomologyEvenNegEquivTorsionBy T i hi).symm x =
@@ -881,7 +908,7 @@ theorem groupCohomologyEvenNegEquivTorsionBy_symm_apply (i : ℕ) [NeZero i] (hi
         ⟨x, (AddEquiv.mem_ker_cyclicRep_neg_applyAsHom_sub_iff _).2 x.property⟩ :=
   (rfl)
 
-/-- The even-degree class of a fixed point `x` corresponds to `x` in `T[2]`. -/
+/-- The even-degree class of a fixed point {lean}`x` corresponds to {lean}`x` in $`T[2]`. -/
 theorem groupCohomologyEvenNegEquivTorsionBy_groupCohomologyπEven (i : ℕ) [NeZero i]
     (hi : Even i)
     (x : LinearMap.ker (applyAsHom ((AddEquiv.neg T).cyclicRep (AddEquiv.iterate_neg_two T))
@@ -892,8 +919,8 @@ theorem groupCohomologyEvenNegEquivTorsionBy_groupCohomologyπEven (i : ℕ) [Ne
       ⟨x, (AddEquiv.mem_ker_cyclicRep_neg_applyAsHom_sub_iff _).1 x.property⟩ := by
   rw [← LinearEquiv.eq_symm_apply, groupCohomologyEvenNegEquivTorsionBy_symm_apply]
 
-/-- For `d ≠ 0`, the second cohomology of `C₂` acting on `ZMod d` by negation has `gcd 2 d`
-elements: it is the `2`-torsion of `ZMod d`. -/
+/-- For $`d \ne 0`, the second cohomology of $`C_2` acting on {lean}`ZMod d` by negation has
+{lean}`gcd 2 d` elements: it is the $`2`-torsion of {lean}`ZMod d`. -/
 theorem natCard_groupCohomology_two_neg_zmod (d : ℕ) [NeZero d] :
     Nat.card (groupCohomology ((AddEquiv.neg (ZMod d)).cyclicRep (AddEquiv.iterate_neg_two _)) 2) =
       Nat.gcd 2 d := by

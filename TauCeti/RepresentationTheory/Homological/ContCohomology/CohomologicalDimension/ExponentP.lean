@@ -9,34 +9,37 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cohomologi
 import TauCeti.RepresentationTheory.Homological.ContCohomology.HomologySequence
 import TauCeti.Topology.Algebra.GroupAction.QuotientAddGroup
 import TauCeti.LinearAlgebra.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Testing cohomological dimension on finite modules killed by p
 
-For a compact group `G`, vanishing of continuous cohomology in a fixed degree on finite
-discrete modules killed by `p` implies vanishing on all finite discrete `p`-primary modules.
-A finite `p`-primary module `M` is killed by some `p ^ k`. The sequence
-`0 → pM → M → M / pM → 0` reduces this exponent: `pM` is killed by `p ^ (k - 1)`, and
-`M / pM` is killed by `p`. Exactness in the middle of the cohomology sequence gives the induction.
-The action need not be trivial, and `G` need not be pro-`p`.
+For a compact group $`G`, vanishing of continuous cohomology in a fixed degree on finite
+discrete modules killed by $`p` implies vanishing on all finite discrete $`p`-primary modules.
+A finite $`p`-primary module $`M` is killed by some $`p^k`. The sequence
+$`0 \to pM \to M \to M / pM \to 0` reduces this exponent: $`pM` is killed by $`p^{k - 1}`, and
+$`M / pM` is killed by $`p`. Exactness in the middle of the cohomology sequence gives the induction.
+The action need not be trivial, and $`G` need not be pro-$`p`.
 
-Combined with the finite single-degree criterion, this gives a test for `cd_p G ≤ n` using
-only degree `n + 1` and finite coefficients killed by `p`. These are finite vector spaces over
-`ZMod p` when `p` is prime, so the criterion is the reduction preceding the test on simple
-representations of finite quotients.
+Combined with the finite single-degree criterion, this gives a test for $`cd_p G \le n` using only
+degree $`n + 1` and finite coefficients killed by $`p`. These are finite vector spaces over
+{forward_lean}`ZMod p` when $`p` is prime, so the criterion is the reduction preceding the test on
+simple representations of finite quotients.
 
 ## Main results
 
-* `TauCeti.ContinuousCohomology.subsingleton_continuousCohomology_of_forall_finite_nsmul_eq_zero`:
-  the fixed-degree reduction from finite `p`-primary modules to finite modules killed by `p`.
-* `TauCeti.cohomologicalDimensionLE_iff_forall_finite_nsmul_eq_zero` and
-  `TauCeti.cohomologicalDimensionAt_le_iff_forall_finite_nsmul_eq_zero`: the resulting
+* {forward}`TauCeti.ContinuousCohomology.subsingleton_continuousCohomology_of_forall_finite_nsmul_eq_zero`:
+  the fixed-degree reduction from finite $`p`-primary modules to finite modules killed by $`p`.
+* {forward}`TauCeti.cohomologicalDimensionLE_iff_forall_finite_nsmul_eq_zero` and
+  {forward}`TauCeti.cohomologicalDimensionAt_le_iff_forall_finite_nsmul_eq_zero`: the resulting
   single-degree tests for the vanishing predicate and the dimension invariant.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
-  (3.3.2), the reduction to finite simple `p`-primary coefficients.
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
+  (3.3.2), the reduction to finite simple $`p`-primary coefficients.
 -/
 
 public section
@@ -52,9 +55,9 @@ variable {p : ℕ} {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGro
 
 namespace ContinuousCohomology
 
-/-- For a compact group, vanishing in a fixed degree on finite discrete modules killed by `p`
-implies vanishing in that degree on every finite discrete `p`-primary module. No primality or
-pro-`p` hypothesis is needed. -/
+/-- For a compact group, vanishing in a fixed degree on finite discrete modules killed by {lean}`p`
+implies vanishing in that degree on every finite discrete {lean}`p`-primary module. No primality or
+pro-{lean}`p` hypothesis is needed. -/
 theorem subsingleton_continuousCohomology_of_forall_finite_nsmul_eq_zero (n : ℕ)
     (h : ∀ (A : Type u) [AddCommGroup A] [TopologicalSpace A] [DiscreteTopology A]
       [DistribMulAction G A] [ContinuousSMul G A] [Finite A], (∀ a : A, p • a = 0) →
@@ -103,8 +106,9 @@ theorem subsingleton_continuousCohomology_of_forall_finite_nsmul_eq_zero (n : �
 
 end ContinuousCohomology
 
-/-- `CohomologicalDimensionLE p G n` can be tested in degree `n + 1` on the finite discrete
-`G`-modules killed by `p`. This holds for any nonzero `p`, without a pro-`p` hypothesis on `G`. -/
+/-- {lean}`CohomologicalDimensionLE p G n` can be tested in degree $`n + 1` on the finite discrete
+{lean}`G`-modules killed by {lean}`p`. This holds for any nonzero {lean}`p`, without a pro-{lean}`p`
+hypothesis on {lean}`G`. -/
 theorem cohomologicalDimensionLE_iff_forall_finite_nsmul_eq_zero (hp : p ≠ 0) (n : ℕ) :
     CohomologicalDimensionLE.{u} p G n ↔
       ∀ (M : Type u) [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M]
@@ -118,8 +122,8 @@ theorem cohomologicalDimensionLE_iff_forall_finite_nsmul_eq_zero (hp : p ≠ 0) 
     exact ContinuousCohomology.subsingleton_continuousCohomology_of_forall_finite_nsmul_eq_zero
       (n + 1) h M hM
 
-/-- For a compact group `G` and `p ≠ 0`, the bound `cd_p G ≤ n` is equivalent to the vanishing
-of `Hⁿ⁺¹(G, M)` for every finite discrete `G`-module killed by `p`. -/
+/-- For a compact group {lean}`G` and $`p \ne 0`, the bound $`cd_p G \le n` is equivalent to the
+vanishing of $`H^{n+1}(G, M)` for every finite discrete {lean}`G`-module killed by {lean}`p`. -/
 theorem cohomologicalDimensionAt_le_iff_forall_finite_nsmul_eq_zero (p : ℕ) (G : Type u)
     [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
     (hp : p ≠ 0) (n : ℕ) :

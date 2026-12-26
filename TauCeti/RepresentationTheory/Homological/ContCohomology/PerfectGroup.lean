@@ -11,38 +11,42 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.TrivialFp
 import Mathlib.NumberTheory.Padics.PadicNumbers
 import Mathlib.Topology.Algebra.Group.Matrix
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Perfect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuous `H¹` of a perfect group with trivial coefficients
+# Continuous $`H^1` of a perfect group with trivial coefficients
 
-Let `G` be a perfect topological group, that is `[G, G] = G`, and `X` a topological representation
-of `G` on which `G` acts trivially, with no topological hypothesis on `X`. Then
-`H¹(G, X) = continuousCohomology 1 X` vanishes. On homogeneous cochains this is visible already on
-cocycles: a homogeneous one-cocycle `a` with trivial coefficients is determined by `g ↦ a 1 g`,
-and the cocycle equation `a 1 (g h) = a 1 g + a g (g h) = a 1 g + a 1 h` makes this map a
-homomorphism to the commutative group `X`, which is trivial for a perfect group. So every
-one-cocycle is zero, before passing to classes.
+Let $`G` be a perfect topological group, that is $`[G, G] = G`, and $`X` a topological
+representation of $`G` on which $`G` acts trivially, with no topological hypothesis on $`X`. Then
+$`H^1(G, X) = \operatorname{continuousCohomology}(1, X)` vanishes. On homogeneous cochains this is
+visible already on cocycles: a homogeneous one-cocycle $`a` with trivial coefficients is determined
+by $`g \mapsto a 1 g`, and the cocycle equation $`a(1, gh) = a(1, g) + a(g, gh) = a(1, g) + a(1, h)`
+makes this map a homomorphism to the commutative group $`X`, which is trivial for a perfect group.
+So every one-cocycle is zero, before passing to classes.
 
 Special linear groups over infinite fields are perfect
-(`Matrix.SpecialLinearGroup.isPerfect_of_infinite`), so this applies to `SL₂(ℚ_p)` for every
-prime `p`, including `p = 2` and `p = 3`: `H¹(SL₂(ℚ_p), 𝔽_p) = 0`. In degree two the corresponding
-group is computed by Moore's theorem from the roots of unity of `ℚ_p` and vanishes only for odd
-`p`.
+({name}`Matrix.SpecialLinearGroup.isPerfect_of_infinite`), so this applies to
+$`\operatorname{SL}_2(\mathbb{Q}_p)` for every prime $`p`, including $`p = 2` and $`p = 3`:
+$`H^1(\operatorname{SL}_2(\mathbb{Q}_p), \mathbb{F}_p) = 0`. In degree two the corresponding group
+is computed by Moore's theorem from the roots of unity of $`\mathbb{Q}_p` and vanishes only for odd
+$`p`.
 
 ## Main results
 
-* `TopRep.homogeneousCochains.eq_zero_of_d_eq_zero_of_isPerfect`: for a perfect group and a
+* {forward}`TopRep.homogeneousCochains.eq_zero_of_d_eq_zero_of_isPerfect`: for a perfect group and a
   trivial action, every homogeneous one-cocycle is zero.
-* `TauCeti.ContinuousCohomology.subsingleton_continuousCohomology_one_of_isPerfect`: for a perfect
-  group and a trivial action, `H¹(G, X)` vanishes.
-* `TauCeti.subsingleton_cohomFp_one_of_isPerfect`: `H¹(G, 𝔽_p) = 0` for a perfect group, as an
-  instance.
+* {forward}`TauCeti.ContinuousCohomology.subsingleton_continuousCohomology_one_of_isPerfect`: for a
+  perfect group and a trivial action, $`H^1(G, X)` vanishes.
+* {forward}`TauCeti.subsingleton_cohomFp_one_of_isPerfect`: $`H^1(G, \mathbb{F}_p) = 0` for a
+  perfect group, as an instance.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, I §2.2: for a trivial action, `H¹(G, A)` is the group of
-  continuous homomorphisms `G → A`.
-* C. C. Moore, *Group extensions of p-adic and adelic linear groups*, Publ. Math. IHÉS 35 (1968),
+* J.-P. Serre, _Galois Cohomology_, I §2.2: for a trivial action, $`H^1(G, A)` is the group of
+  continuous homomorphisms $`G \to A`.
+* C. C. Moore, _Group extensions of p-adic and adelic linear groups_, Publ. Math. IHÉS 35 (1968),
   for the degree-two companion over local fields.
 -/
 
@@ -55,9 +59,9 @@ namespace TopRep
 variable {k G : Type*} [Ring k] [TopologicalSpace k] [Group G] [TopologicalSpace G]
   [IsTopologicalGroup G] {X : TopRep k G}
 
-/-- **Homogeneous one-cocycles of a perfect group with trivial coefficients vanish.** For a
-trivial action, `g ↦ a 1 g` is a homomorphism to the commutative group `X`, hence trivial when
-`G` is perfect, and `a g₀ g₁ = a 1 (g₀⁻¹ * g₁)`. -/
+/-- *Homogeneous one-cocycles of a perfect group with trivial coefficients vanish.* For a trivial
+action, $`g \mapsto a 1 g` is a homomorphism to the commutative group {lean}`X`, hence trivial when
+{lean}`G` is perfect, and $`a(g_0, g_1) = a(1, g_0^{-1} \cdot g_1)`. -/
 theorem homogeneousCochains.eq_zero_of_d_eq_zero_of_isPerfect [Group.IsPerfect G]
     (htriv : ∀ (g : G) (x : X.V), X.ρ g x = x) {a : (homogeneousCochains X).X 1}
     (ha : ((homogeneousCochains X).d 1 (1 + 1)).hom a = 0) : a = 0 := by
@@ -80,9 +84,9 @@ open TopRep
 variable {k G : Type*} [Ring k] [TopologicalSpace k] [Group G] [TopologicalSpace G]
   [IsTopologicalGroup G]
 
-/-- **`H¹` of a perfect group with trivial coefficients vanishes.** For a perfect topological group
-`G` and a topological representation `X` on which `G` acts trivially, `H¹(G, X)` is zero: every
-homogeneous one-cocycle already vanishes. -/
+/-- *$`H^1` of a perfect group with trivial coefficients vanishes.* For a perfect topological group
+{lean}`G` and a topological representation {lean}`X` on which {lean}`G` acts trivially, $`H^1(G, X)`
+is zero: every homogeneous one-cocycle already vanishes. -/
 theorem subsingleton_continuousCohomology_one_of_isPerfect [Group.IsPerfect G] {X : TopRep k G}
     (htriv : ∀ (g : G) (x : X.V), X.ρ g x = x) : Subsingleton (continuousCohomology 1 X) := by
   refine subsingleton_of_forall_eq 0 fun x ↦ ?_
@@ -99,8 +103,8 @@ namespace TauCeti
 
 universe u
 
-/-- **`H¹(G, 𝔽_p) = 0` for a perfect group `G`**: a perfect group has no nonzero continuous
-character to `𝔽_p`. -/
+/-- *$`H^1(G, \mathbb{F}_p) = 0` for a perfect group {lean}`G`*: a perfect group has no nonzero
+continuous character to $`\mathbb{F}_p`. -/
 instance subsingleton_cohomFp_one_of_isPerfect (p : ℕ) (G : Type u) [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] [Group.IsPerfect G] : Subsingleton (cohomFp p G 1) :=
   ContinuousCohomology.subsingleton_continuousCohomology_one_of_isPerfect

@@ -7,21 +7,25 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.Topology.Homology
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous cohomology of a trivial group vanishes in positive degrees
 
-Let `G` be a topological group with at most one element and `X` a topological representation of
-`G`, with no topological hypothesis on `X`. Then `Hⁿ⁺¹(G, X) = continuousCohomology (n + 1) X`
-vanishes for every `n`. Evaluation at the identity contracts the coinduced resolution
-`X → C(G, X) → C(G, C(G, X)) → ⋯` (`TopRep.d_sum_apply_add_sum_d_apply` at the single point `1`),
-and over a trivial group every element of the resolution is invariant, so the contraction descends
-to the homogeneous cochains and exhibits every cocycle of positive degree as a coboundary.
+Let $`G` be a topological group with at most one element and $`X` a topological representation of
+$`G`, with no topological hypothesis on $`X`. Then
+$`H^{n+1}(G, X) = \operatorname{continuousCohomology}(n + 1, X)` vanishes for every $`n`. Evaluation
+at the identity contracts the coinduced resolution $`X \to C(G, X) \to C(G, C(G, X)) \to \cdots`
+({name}`TopRep.d_sum_apply_add_sum_d_apply` at the single point $`1`), and over a trivial group
+every element of the resolution is invariant, so the contraction descends to the homogeneous
+cochains and exhibits every cocycle of positive degree as a coboundary.
 
 ## Main results
 
-* `TauCeti.ContinuousCohomology.subsingleton_continuousCohomology_succ_of_subsingleton`:
-  `Hⁿ⁺¹(G, X)` vanishes when `G` is a subsingleton.
+* {forward}`TauCeti.ContinuousCohomology.subsingleton_continuousCohomology_succ_of_subsingleton`:
+  $`H^{n+1}(G, X)` vanishes when $`G` is a subsingleton.
 -/
 
 public section
@@ -33,9 +37,10 @@ namespace TauCeti.ContinuousCohomology
 variable {k G : Type*} [Ring k] [TopologicalSpace k] [Group G] [TopologicalSpace G]
   [IsTopologicalGroup G]
 
-/-- **A trivial group has no continuous cohomology in positive degrees.** For a topological group
-`G` with at most one element and any topological representation `X` of `G`, `Hⁿ⁺¹(G, X)` vanishes:
-evaluation at the identity contracts the coinduced resolution, and every element is invariant. -/
+/-- *A trivial group has no continuous cohomology in positive degrees.* For a topological group
+{lean}`G` with at most one element and any topological representation {lean}`X` of {lean}`G`,
+$`H^{n+1}(G, X)` vanishes: evaluation at the identity contracts the coinduced resolution, and every
+element is invariant. -/
 instance subsingleton_continuousCohomology_succ_of_subsingleton [Subsingleton G] (X : TopRep k G)
     (n : ℕ) : Subsingleton (continuousCohomology (n + 1) X) := by
   refine subsingleton_of_forall_eq 0 fun x => ?_

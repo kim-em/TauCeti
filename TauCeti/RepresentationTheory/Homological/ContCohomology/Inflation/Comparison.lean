@@ -8,39 +8,49 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ComparisonDegreeTwo
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ContinuousCohomologyIso
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Inflation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Explicit inflation is canonical inflation
 
-For a normal subgroup `N` of a topological group `G` and a discrete `G`-module `M`, inflation
-exists twice. On the explicit low-degree complex it is `TauCeti.ContCohomology.explicitInfl0`,
-`explicitInfl1` and `explicitInfl2`: pullback along `G → G ⧸ N` paired with the inclusion
-`M ^ N ↪ M`. On Mathlib's continuous cohomology it is `TauCeti.ContinuousCohomology.infl`, whose
-source is the cohomology of the canonical `N`-invariants `TopRep.quotientToInvariants X N` of
-`X = ofDiscreteModule ℤ G M`. The coefficient dictionary `TauCeti.ofDiscreteModuleQuotient`
-identifies the explicit fixed-point module `M ^ N`, as a discrete `G ⧸ N`-module, with those
-canonical invariants.
+For a normal subgroup $`N` of a topological group $`G` and a discrete $`G`-module $`M`, inflation
+exists twice. On the explicit low-degree complex it is {name}`TauCeti.ContCohomology.explicitInfl0`,
+{forward_lean (ns := TauCeti.ContCohomology)}`explicitInfl1` and
+{forward_lean (ns := TauCeti.ContCohomology)}`explicitInfl2`: pullback along $`G \to G / N` paired
+with the inclusion $`M^N \hookrightarrow M`. On Mathlib's continuous cohomology it is
+{name}`TauCeti.ContinuousCohomology.infl`, whose source is the cohomology of the canonical
+$`N`-invariants {name}`TopRep.quotientToInvariants` of $`X` by $`N`, where
+$`X = \operatorname{ofDiscreteModule}(\mathbb{Z}, G, M)`. The coefficient dictionary
+{name}`TauCeti.ofDiscreteModuleQuotient` identifies the explicit fixed-point module $`M^N`, as a
+discrete $`G / N`-module, with those canonical invariants.
 
 This file proves that the comparison isomorphisms between the explicit and the canonical models
-carry the first inflation to the second in degree `0`, and in degrees `1` and `2` when `G` is
-compact and its action on `M` is continuous. The input is a single
-identity of coefficient morphisms, `ofDiscreteModulePair_quotientMk_subtype`: the canonical
-inflation pair, read through the dictionary, is the compatible pair of explicit inflation. It
-turns canonical inflation after the dictionary into a single compatible-pair pullback in every
-degree (`coeffMap_ofDiscreteModuleQuotient_comp_infl`), and the naturality of each low-degree
-comparison in compatible pairs then gives the transport squares.
+carry the first inflation to the second in degree $`0`, and in degrees $`1` and $`2` when $`G` is
+compact and its action on $`M` is continuous. The input is a single identity of coefficient
+morphisms,
+{forward (full := TauCeti.ContCohomology.ofDiscreteModulePair_quotientMk_subtype)}`ofDiscreteModulePair_quotientMk_subtype`:
+the canonical inflation pair, read through the dictionary, is the compatible pair of explicit
+inflation. It turns canonical inflation after the dictionary into a single compatible-pair pullback
+in every degree
+({forward (full := TauCeti.ContCohomology.coeffMap_ofDiscreteModuleQuotient_comp_infl)}`coeffMap_ofDiscreteModuleQuotient_comp_infl`),
+and the naturality of each low-degree comparison in compatible pairs then gives the transport
+squares.
 
 ## Main results
 
-* `TauCeti.ContCohomology.coeffMap_ofDiscreteModuleQuotient_comp_infl`: in every degree, canonical
-  inflation after the dictionary morphism is the pullback along the explicit inflation pair.
-* `TauCeti.ContCohomology.explicitH0Iso_infl`, `explicitIso_infl` and `explicitIso_infl2`: the
-  comparison isomorphisms in degrees `0`, `1` and `2` carry explicit inflation to canonical
-  inflation.
+* {forward}`TauCeti.ContCohomology.coeffMap_ofDiscreteModuleQuotient_comp_infl`: in every degree,
+  canonical inflation after the dictionary morphism is the pullback along the explicit inflation
+  pair.
+* {forward}`TauCeti.ContCohomology.explicitH0Iso_infl`,
+  {forward (full := TauCeti.ContCohomology.explicitIso_infl)}`explicitIso_infl` and
+  {forward (full := TauCeti.ContCohomology.explicitIso_infl2)}`explicitIso_infl2`: the comparison
+  isomorphisms in degrees $`0`, $`1` and $`2` carry explicit inflation to canonical inflation.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Ch. I, §2 for the
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Ch. I, §2 for the
   comparison of inhomogeneous and homogeneous cochains, and Ch. I, §5 for inflation.
 -/
 
@@ -56,10 +66,10 @@ variable (G M : Type u) [Group G] [TopologicalSpace G]
   [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M] [DistribMulAction G M]
   (N : Subgroup G) [N.Normal]
 
-/-- **The inflation pair through the dictionary.** Composing the dictionary morphism
-`M ^ N ⟶ (ofDiscreteModule ℤ G M)ᴺ` with the inclusion of the canonical invariants gives the
-compatible pair of explicit inflation: the quotient map `G → G ⧸ N` with the inclusion
-`M ^ N ↪ M`. -/
+/-- *The inflation pair through the dictionary.* Composing the dictionary morphism
+$`M^N \longrightarrow (\operatorname{ofDiscreteModule}(\mathbb{Z}, G, M))^N` with the inclusion of
+the canonical invariants gives the compatible pair of explicit inflation: the quotient map
+$`G \to G / N` with the inclusion $`M^N \hookrightarrow M`. -/
 theorem ofDiscreteModulePair_quotientMk_subtype :
     ofDiscreteModulePair (Subgroup.quotientMkContinuousMonoidHom N : G →* G ⧸ N)
         (FixedPoints.addSubgroup N M).subtype.toIntLinearMap
@@ -88,9 +98,10 @@ theorem ofDiscreteModulePair_quotientMk_subtype :
 
 variable [IsTopologicalGroup G]
 
-/-- **Canonical inflation on the dictionary.** In every degree, the canonical inflation map of
-`ofDiscreteModule ℤ G M`, precomposed with the coefficient map of the dictionary morphism
-`ofDiscreteModuleQuotient`, is the pullback along the compatible pair of explicit inflation. -/
+/-- *Canonical inflation on the dictionary.* In every degree, the canonical inflation map of
+{lean}`ofDiscreteModule ℤ G M`, precomposed with the coefficient map of the dictionary morphism
+{name}`ofDiscreteModuleQuotient`, is the pullback along the compatible pair of explicit inflation.
+-/
 @[reassoc]
 theorem coeffMap_ofDiscreteModuleQuotient_comp_infl (n : ℕ) :
     -- Universes pinned at `.{0, u, u}`, the levels the statement elaborates to: otherwise the
@@ -123,9 +134,9 @@ theorem coeffMap_ofDiscreteModuleQuotient_comp_infl (n : ℕ) :
 -- before it looks a term up, so the plain form is never found. `infl` and `coeffMap` are pinned
 -- at `.{0, u, u}`, the levels they elaborate to: otherwise their third level stays open as
 -- `max u ?w`, and the unifier unfolds the cohomology objects to compare them (3 s each).
-/-- **Transport of inflation in degree zero.** The degree-zero comparison carries explicit
+/-- *Transport of inflation in degree zero.* The degree-zero comparison carries explicit
 inflation to canonical inflation, read through the dictionary morphism
-`ofDiscreteModuleQuotient`. -/
+{name}`ofDiscreteModuleQuotient`. -/
 @[simp]
 theorem explicitH0Iso_infl
     (x : H0 (G ⧸ N) (FixedPoints.addSubgroup N M)) :
@@ -142,9 +153,9 @@ theorem explicitH0Iso_infl
 
 variable [ContinuousSMul G M] [CompactSpace G]
 
-/-- **Transport of inflation in degree one.** The degree-one comparison carries explicit
+/-- *Transport of inflation in degree one.* The degree-one comparison carries explicit
 inflation to canonical inflation, read through the dictionary morphism
-`ofDiscreteModuleQuotient`. -/
+{name}`ofDiscreteModuleQuotient`. -/
 @[simp]
 theorem explicitIso_infl
     (x : DiscreteH1 (G ⧸ N) (FixedPoints.addSubgroup N M)) :
@@ -160,9 +171,9 @@ theorem explicitIso_infl
     (Subgroup.quotientMkContinuousMonoidHom N) (FixedPoints.addSubgroup N M).subtype
     N.fixedPoints_subtype_quotientMk_smul x
 
-/-- **Transport of inflation in degree two.** The degree-two comparison carries explicit
+/-- *Transport of inflation in degree two.* The degree-two comparison carries explicit
 inflation to canonical inflation, read through the dictionary morphism
-`ofDiscreteModuleQuotient`. -/
+{name}`ofDiscreteModuleQuotient`. -/
 @[simp]
 theorem explicitIso_infl2
     (x : DiscreteH2 (G ⧸ N) (FixedPoints.addSubgroup N M)) :

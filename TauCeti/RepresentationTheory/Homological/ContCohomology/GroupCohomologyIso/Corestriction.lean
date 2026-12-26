@@ -14,6 +14,9 @@ import TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.FiniteI
 import TauCeti.RepresentationTheory.Homological.ContCohomology.GroupCohomologyIso.CoeffMap
 import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.Trace.DegreeTwo
 import TauCeti.RepresentationTheory.Homological.GroupCohomology.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing degree-two corestriction for finite groups
@@ -24,26 +27,29 @@ corestriction. Thus operations on finite layers can be compared with continuous 
 using the same corestriction normalization.
 
 The comparison also identifies the explicit Shapiro map with ordinary Shapiro after transporting
-coinduced coefficients by `discreteCoindAddEquivAlgebraic`.
+coinduced coefficients by
+{forward_lean (ns := TauCeti.ContCohomology)}`discreteCoindAddEquivAlgebraic`.
 
 Both corestrictions factor as inverse Shapiro followed by the coefficient trace. The additive
 equivalence between locally constant and algebraic coinduction identifies the Shapiro maps
-through restriction and evaluation at `1`, and identifies the traces through inversion of cosets.
+through restriction and evaluation at $`1`, and identifies the traces through inversion of cosets.
 
-The coefficient ring is `ℤ`, and the group and coefficient carrier lie in `Type`, because
-`explicitH2IsoGroupCohomology` compares with the group cohomology of
-`Rep.ofDistribMulAction ℤ G M` for `G M : Type`.
+The coefficient ring is $`\mathbb{Z}`, and the group and coefficient carrier lie in {lean}`Type`,
+because {forward_lean (ns := TauCeti.ContCohomology)}`explicitH2IsoGroupCohomology` compares with
+the group cohomology of
+{lean}`fun (G M : Type) [Group G] [AddCommGroup M] [DistribMulAction G M] => Rep.ofDistribMulAction ℤ G M`
+for $`G` and $`M` in {lean}`Type`.
 
 ## Main results
 
-* `TauCeti.ContCohomology.explicitH2IsoGroupCohomology_explicitCor2`: the degree-two comparison
-  preserves corestriction from every subgroup of a finite discrete group.
-* `TauCeti.ContCohomology.explicitH2IsoGroupCohomology_explicitShapiroMap2`: the degree-two
+* {forward}`TauCeti.ContCohomology.explicitH2IsoGroupCohomology_explicitCor2`: the degree-two
+  comparison preserves corestriction from every subgroup of a finite discrete group.
+* {forward}`TauCeti.ContCohomology.explicitH2IsoGroupCohomology_explicitShapiroMap2`: the degree-two
   comparison preserves Shapiro's map after identifying the coinduced coefficients.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §9, the coinduced-module construction
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §9, the coinduced-module construction
   of cohomological corestriction.
 -/
 

@@ -6,28 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Shapiro.AllDegrees
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous Shapiro on algebraic coinduction
 
-For an open subgroup of a profinite group, algebraic coinduction of a smooth discrete
-representation consists of locally constant equivariant functions. Equip it with its discrete
-topology using `TauCeti.algebraicCoindAsSmooth`. Restriction followed by its algebraic evaluation
-counit defines `TauCeti.ContinuousCohomology.algebraicShapiroMap` independently of the
-topological coinduction comparison. It is an isomorphism in every degree, and
-`TauCeti.topologicalCoindIsoAlgebraic_shapiro` proves that the comparison carries continuous
-Shapiro to this map. These are continuous cohomology groups, with the original topology on the
-group.
+For an open subgroup of a profinite group, algebraic coinduction of a smooth discrete representation
+consists of locally constant equivariant functions. Equip it with its discrete topology using
+{name}`TauCeti.algebraicCoindAsSmooth`. Restriction followed by its algebraic evaluation counit
+defines {forward}`TauCeti.ContinuousCohomology.algebraicShapiroMap` independently of the topological
+coinduction comparison. It is an isomorphism in every degree, and
+{forward}`TauCeti.topologicalCoindIsoAlgebraic_shapiro` proves that the comparison carries
+continuous Shapiro to this map. These are continuous cohomology groups, with the original topology
+on the group.
 
-The evaluation counit agrees over commutative rings with Mathlib's `Rep.resCoindAdjunction`.
+The evaluation counit agrees over commutative rings with Mathlib's {name}`Rep.resCoindAdjunction`.
 The construction uses Mathlib's compatible-pair functoriality of continuous cohomology and
 Tau Ceti's canonical Shapiro isomorphism; no second cohomology or coinduction model is needed.
 
 ## References
 
-* L. Ribes, P. Zalesskii, *Profinite Groups*, second edition, Thm. 6.10.5.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, second edition,
-  (1.6.4), with the footnote on p. 61 that uses `Ind` for coinduction.
+* L. Ribes, P. Zalesskii, _Profinite Groups_, second edition, Thm. 6.10.5.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, second edition,
+  (1.6.4), with the footnote on p. 61 that uses $`\operatorname{Ind}` for coinduction.
 -/
 
 public section
@@ -48,7 +51,7 @@ variable {R : Type v} [Ring R] [TopologicalSpace R]
 
 namespace ContinuousCohomology
 
-/-- Restriction followed by evaluation at `1` on algebraically coinduced coefficients,
+/-- Restriction followed by evaluation at $`1` on algebraically coinduced coefficients,
 equipped with their smooth discrete topology. -/
 noncomputable def algebraicShapiroMap (n : ℕ) :
     continuousCohomology n (algebraicCoindAsSmooth R G U A).obj ⟶

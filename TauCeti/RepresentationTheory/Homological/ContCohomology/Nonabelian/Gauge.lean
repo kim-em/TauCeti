@@ -9,26 +9,30 @@ public import Mathlib.Algebra.Exact.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.Twist
 public import TauCeti.Topology.Algebra.Group.ClosedSubgroup
 import TauCeti.GroupTheory.GroupAction.Stabilizer.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauge stabilizers in continuous nonabelian cohomology
 
-The left gauge action of `A` on continuous cocycles sends `c` to `c.twist a⁻¹` at `a : A`.
-Its orbit relation is the relation defining `NonabelianH1`, and the stabilizer of `c` is
-isomorphic as a topological group to the invariants of the inner twist `Twist c`.
+The left gauge action of $`A` on continuous cocycles sends $`c` to
+$`\operatorname{twist}(c, a^{-1})` at $`a : A`. Its orbit relation is the relation defining
+{forward_lean (ns := TauCeti.NonabelianH1.Twist)}`NonabelianH1`, and the stabilizer of $`c` is
+isomorphic as a topological group to the invariants of the inner twist $`\operatorname{Twist}(c)`.
 Neither the cocycle space nor the set of classes needs a topology.
 
-Suppose equivariant homomorphisms `i : A → U` and `p : U → V` identify `A` algebraically
-with the kernel of `p`, and `i` is continuous. A gauge
-`x : U` between the images of two cocycles projects to an invariant `p x`. The original
-classes coincide exactly when `p x` lifts to the stabilizer of the first image cocycle
-(`TauCeti.NonabelianH1.mk_eq_mk_iff_exists_mem_stabilizer`). In particular, vanishing of the
-invariants of `V` suffices for injectivity on classes, even if `p` is not surjective.
+Suppose equivariant homomorphisms $`i : A \to U` and $`p : U \to V` identify $`A` algebraically with
+the kernel of $`p`, and $`i` is continuous. A gauge $`x : U` between the images of two cocycles
+projects to an invariant $`p(x)`. The original classes coincide exactly when $`p(x)` lifts to the
+stabilizer of the first image cocycle
+({forward}`TauCeti.NonabelianH1.mk_eq_mk_iff_exists_mem_stabilizer`). In particular, vanishing of
+the invariants of $`V` suffices for injectivity on classes, even if $`p` is not surjective.
 
 ## References
 
-* M. Kim, *The motivic fundamental group of `P¹ ∖ {0, 1, ∞}` and the theorem of Siegel*,
-  Invent. Math. 161 (2005), §1, gauge action and proof of Proposition 2.
+* M. Kim, _The motivic fundamental group of $`P^1 \setminus \{0, 1, \infty\}` and the theorem of
+  Siegel_, Invent. Math. 161 (2005), §1, gauge action and proof of Proposition 2.
 -/
 
 public section
@@ -97,8 +101,8 @@ section Stabilizer
 variable [ContinuousMul U] [ContinuousSMul G U]
 
 omit [MulDistribMulAction G V] in
-/-- Given an ambient gauge `x`, the classes in the kernel are equal iff `p x` lifts to the
-stabilizer of the first ambient cocycle. This does not require `p` to be equivariant. -/
+/-- Given an ambient gauge {lean}`x`, the classes in the kernel are equal iff {lean}`p x` lifts to
+the stabilizer of the first ambient cocycle. This does not require {lean}`p` to be equivariant. -/
 theorem mk_eq_mk_iff_exists_mem_stabilizer (hinj : Function.Injective i)
     (hex : Function.MulExact i p)
     (hx : x • c.map (ContinuousMonoidHom.id G) i hi = d.map (ContinuousMonoidHom.id G) i hi) :
@@ -120,7 +124,7 @@ theorem mk_eq_mk_iff_exists_mem_stabilizer (hinj : Function.Injective i)
       ((stabilizer U _).inv_mem ht), hx]
 
 /-- A kernel inclusion induces an injection on classes if every invariant in the image of
-`p` lifts to the gauge stabilizer of each kernel-valued cocycle. -/
+{lean}`p` lifts to the gauge stabilizer of each kernel-valued cocycle. -/
 theorem map_injective_of_stabilizer_lift (hinj : Function.Injective i)
     (hp : ∀ (g : G) (u : U), p (g • u) = g • p u) (hex : Function.MulExact i p)
     (hlift : ∀ (c : Cocycle G A) (x : U), p x ∈ FixedPoints.subgroup G V →
@@ -141,8 +145,8 @@ theorem map_injective_of_stabilizer_lift (hinj : Function.Injective i)
 
 end Stabilizer
 
-/-- A kernel inclusion induces an injection on classes if the target of `p` has trivial
-invariants. This holds even when the topology on `U` does not support a full gauge action. -/
+/-- A kernel inclusion induces an injection on classes if the target of {lean}`p` has trivial
+invariants. This holds even when the topology on {lean}`U` does not support a full gauge action. -/
 theorem map_injective_of_fixedPoints_eq_bot (hinj : Function.Injective i)
     (hp : ∀ (g : G) (u : U), p (g • u) = g • p u) (hex : Function.MulExact i p)
     (hV : FixedPoints.subgroup G V = ⊥) :
@@ -164,8 +168,8 @@ section TwistedKernel
 
 variable {B : Type*} [Group B] [TopologicalSpace B] [MulDistribMulAction G B]
 
-/-- The twisted kernel inclusion is injective on classes if the *twisted* target has
-trivial invariants. No quotient topology assumption on `p` is needed. -/
+/-- The twisted kernel inclusion is injective on classes if the _twisted_ target has
+trivial invariants. No quotient topology assumption on {lean}`p` is needed. -/
 theorem Twist.map_ker_injective_of_fixedPoints_eq_bot (c : Cocycle G A) (p : A →ₜ* B)
     (hp : ∀ (g : G) (a : A), p (ContinuousMonoidHom.id G g • a) = g • p a)
     (hB : FixedPoints.subgroup G (Twist (c.map (ContinuousMonoidHom.id G) p hp)) = ⊥) :

@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.Continuous.TopRep.Products
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
 public import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
 
+set_option doc.verso true
+
 /-!
 # Finite products of smooth discrete representations
 

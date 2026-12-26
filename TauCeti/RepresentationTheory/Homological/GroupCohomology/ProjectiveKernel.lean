@@ -7,30 +7,33 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.LongExactSequence
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Coinduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology maps with projective kernels
 
-For a finite group `G`, a short exact sequence `0 → P → M → N → 0` with `P` projective over
-`k[G]` induces an isomorphism `Hⁿ(G, M) ≅ Hⁿ(G, N)` in every positive degree. No finiteness or
-projectivity assumption is needed on `M` or `N`.
+For a finite group $`G`, a short exact sequence $`0 \to P \to M \to N \to 0` with $`P` projective
+over $`k[G]` induces an isomorphism $`H^n(G, M) \cong H^n(G, N)` in every positive degree. No
+finiteness or projectivity assumption is needed on $`M` or $`N`.
 
 In particular, a surjection from a relation module onto a completed multiplicative module with
-kernel `ℤ_p[G]` induces an isomorphism on `H²`. This comparison preserves the coefficient map
-itself, which is essential when comparing the classes of group extensions.
+kernel $`\mathbb{Z}_p[G]` induces an isomorphism on $`H^2`. This comparison preserves the
+coefficient map itself, which is essential when comparing the classes of group extensions.
 
 ## Main results
 
-* `TauCeti.groupCohomology.isZero_succ_of_projective`: projective representations of finite
+* {forward}`TauCeti.groupCohomology.isZero_succ_of_projective`: projective representations of finite
   groups have vanishing positive-degree cohomology.
-* `TauCeti.groupCohomology.isIso_map_of_surjective_of_projective_ker`: a surjective coefficient
-  map with projective kernel induces an isomorphism in every positive degree.
+* {forward}`TauCeti.groupCohomology.isIso_map_of_surjective_of_projective_ker`: a surjective
+  coefficient map with projective kernel induces an isomorphism in every positive degree.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, second edition,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, second edition,
   proof of (7.4.1).
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §6.
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §6.
 -/
 
 public section
@@ -56,9 +59,9 @@ theorem isZero_succ_of_projective (A : Rep k G) [Projective A] (n : ℕ) :
   exact h.retract.symm.trans (by
     rw [hzero.eq_zero_of_tgt h.i, zero_comp])
 
-/-- A surjective `k[G]`-linear map with projective kernel induces an isomorphism in every
+/-- A surjective $`k[G]`-linear map with projective kernel induces an isomorphism in every
 positive degree of group cohomology. The coefficient representations are the canonical ones
-attached to the two `k[G]`-modules. -/
+attached to the two $`k[G]`-modules. -/
 theorem isIso_map_of_surjective_of_projective_ker {M N : Type u}
     [AddCommGroup M] [Module (MonoidAlgebra k G) M]
     [AddCommGroup N] [Module (MonoidAlgebra k G) N]

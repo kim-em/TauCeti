@@ -9,33 +9,38 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Trivia
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.TrivialF2.MapDegreeOne
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.TrivialF2.MapDegreeTwo
 import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mod-two cup products and transport across universes
 
-For an isomorphism `φ : H ≃ₜ* G` of locally compact groups in independent universes, such as the
-absolute Galois groups of a field `K` and of its universe lift `ULift K`, the transports
-`TauCeti.trivialF2Map1Equiv φ` and `TauCeti.trivialF2Map2Equiv φ` identify `H¹(G, 𝔽₂)` with
-`H¹(H, 𝔽₂)` and `H²(G, 𝔽₂)` with `H²(H, 𝔽₂)`. This file proves that they intertwine the
-mod-two cup product `TauCeti.trivialF2TopPairing` in bidegree `(1, 1)`:
+For an isomorphism $`\varphi : H \simeq_{t*} G` of locally compact groups in independent universes,
+such as the absolute Galois groups of a field $`K` and of its universe lift {forward_lean}`ULift K`,
+the transports {name}`TauCeti.trivialF2Map1Equiv` and {name}`TauCeti.trivialF2Map2Equiv` along
+$`\varphi` identify $`H^1(G, \mathbb{F}_2)` with $`H^1(H, \mathbb{F}_2)` and
+$`H^2(G, \mathbb{F}_2)` with $`H^2(H, \mathbb{F}_2)`. This file proves that they intertwine the
+mod-two cup product {name}`TauCeti.trivialF2TopPairing` in bidegree $`(1, 1)`:
 
-```text
+```
 trivialF2Map2Equiv φ (x ⌣ y) = trivialF2Map1Equiv φ x ⌣ trivialF2Map1Equiv φ y.
 ```
 
-In a single universe this is `TauCeti.trivialF2Map_cup` read through
-`TauCeti.trivialF2Map1Equiv_apply` and `TauCeti.trivialF2Map2Equiv_apply`; across universes it
-is the explicit cup naturality `TauCeti.ContCohomology.explicitMap2_explicitCup11` read through
-the explicit description `TauCeti.trivialF2TopPairing_cup_one_one_explicitH1` of the cup product.
+In a single universe this is {name}`TauCeti.trivialF2Map_cup` read through
+{name}`TauCeti.trivialF2Map1Equiv_apply` and {name}`TauCeti.trivialF2Map2Equiv_apply`; across
+universes it is the explicit cup naturality
+{name}`TauCeti.ContCohomology.explicitMap2_explicitCup11` read through the explicit description
+{name}`TauCeti.trivialF2TopPairing_cup_one_one_explicitH1` of the cup product.
 
 ## Main results
 
-* `TauCeti.trivialF2Map2Equiv_cup_one_one`: transport of `H²(-, 𝔽₂)` along `φ` sends the cup
-  product of two degree-one classes to the cup product of their transports.
+* {forward}`TauCeti.trivialF2Map2Equiv_cup_one_one`: transport of $`H^2(-, \mathbb{F}_2)` along
+  $`\varphi` sends the cup product of two degree-one classes to the cup product of their transports.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.4.2):
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.4.2):
   naturality of cup products in compatible coefficient maps.
 -/
 
@@ -52,10 +57,10 @@ attribute [local instance] TopRep.distribMulAction
 variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G]
   {H : Type v} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [LocallyCompactSpace H]
 
-/-- **Transport across universes preserves mod-two cup products**: for a topological group
-isomorphism `φ : H ≃ₜ* G` with `G` and `H` in independent universes, transport of `H²(-, 𝔽₂)`
-along `φ` sends the cup product of `x, y ∈ H¹(G, 𝔽₂)` to the cup product of their transports in
-`H¹(H, 𝔽₂)`. -/
+/-- *Transport across universes preserves mod-two cup products*: for a topological group isomorphism
+{lean}`φ : H ≃ₜ* G` with {lean}`G` and {lean}`H` in independent universes, transport of
+$`H^2(-, \mathbb{F}_2)` along {lean}`φ` sends the cup product of $`x, y \in H^1(G, \mathbb{F}_2)` to
+the cup product of their transports in $`H^1(H, \mathbb{F}_2)`. -/
 @[simp]
 theorem trivialF2Map2Equiv_cup_one_one (φ : H ≃ₜ* G)
     (x y : continuousCohomology 1 (trivialF2 G)) :

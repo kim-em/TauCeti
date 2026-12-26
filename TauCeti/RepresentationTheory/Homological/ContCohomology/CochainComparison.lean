@@ -11,30 +11,32 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Homogeneou
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
 import TauCeti.RepresentationTheory.Homological.ContCohomology.Functoriality
 
+set_option doc.verso true
+
 /-!
 # Inhomogeneous coordinates on continuous homogeneous cochains
 
 As additive groups, the first three terms of Mathlib's homogeneous cochain complex are identified
-with `M`, `C1 G M`, and `C2 G M`. The forward maps are the classical formulas
-`g₀ • m`, `g₀ • c (g₀⁻¹ * g₁)`, and `g₀ • c (g₀⁻¹ * g₁, g₁⁻¹ * g₂)`;
-the inverse maps evaluate at `1`, at `(1, g)`, and at `(1, g, g * h)`.
-The differential compatibilities identify the canonical differentials with `d0`, `d1`, and `d2`,
-including the cocycle conditions in degrees one and two.
-All three comparisons are natural in compatible pairs of group and coefficient maps.
-These are additive equivalences; no identification of the pointwise and compact-open
-topologies is asserted.
+with $`M`, $`C1(G, M)`, and $`C2(G, M)`. The forward maps are the classical formulas $`g_0 \cdot m`,
+$`g_0 \cdot c(g_0^{-1} \cdot g_1)`, and $`g_0 \cdot c(g_0^{-1} \cdot g_1, g_1^{-1} \cdot g_2)`; the
+inverse maps evaluate at $`1`, at $`(1, g)`, and at $`(1, g, g \cdot h)`. The differential
+compatibilities identify the canonical differentials with $`d_0`, $`d_1`, and $`d_2`, including the
+cocycle conditions in degrees one and two. All three comparisons are natural in compatible pairs of
+group and coefficient maps. These are additive equivalences; no identification of the pointwise and
+compact-open topologies is asserted.
 
 Degrees zero and one need no local compactness. The degree-two inverse uses
-`ContinuousMap.uncurry`, so the group is locally compact.
+{name}`ContinuousMap.uncurry`, so the group is locally compact.
 In particular the construction applies to profinite groups. Coefficients are discrete modules
 with a jointly continuous action; the canonical complex is always the one attached to
-`ofDiscreteModule ℤ G M`.
+$`\operatorname{ofDiscreteModule}(\mathbb{Z}, G, M)`.
 
-The formulas follow Neukirch–Schmidt–Wingberg, *Cohomology of Number Fields*, 2nd ed.,
-Chapter I §2. The pointwise homogeneous formulas are reused from `Homogeneous.lean`;
-Mathlib's `TopRep.homogeneousCochains` supplies the actual complex. Its terms are written
-as the invariant submodules of the iterated coinduced representation, the normal form needed
-by the simplifier for the application lemmas.
+The formulas follow Neukirch–Schmidt–Wingberg, _Cohomology of Number Fields_, 2nd ed., Chapter I §2.
+The pointwise homogeneous formulas are reused from
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.Homogeneous`; Mathlib's
+{name}`TopRep.homogeneousCochains` supplies the actual complex. Its terms are written as the
+invariant submodules of the iterated coinduced representation, the normal form needed by the
+simplifier for the application lemmas.
 -/
 
 public section
@@ -80,19 +82,20 @@ def cochainEquiv0 : M ≃+ (ofDiscreteModule ℤ G M).ρ.coind₁.invariants whe
     ext g
     exact smul_add g m n
 
-/-- `cochainEquiv0` sends `m ∈ M` to the homogeneous `0`-cochain `g ↦ g • m`. -/
+/-- {name}`cochainEquiv0` sends $`m \in M` to the homogeneous $`0`-cochain $`g \mapsto g \cdot m`.
+-/
 @[simp]
 theorem cochainEquiv0_apply (m : M) (g : G) :
     (cochainEquiv0 G M m).val g = g • m := (rfl)
 
-/-- The inverse of `cochainEquiv0` evaluates a homogeneous `0`-cochain at `1`. -/
+/-- The inverse of {name}`cochainEquiv0` evaluates a homogeneous $`0`-cochain at $`1`. -/
 @[simp]
 theorem cochainEquiv0_symm_apply
     (c : (ofDiscreteModule ℤ G M).ρ.coind₁.invariants) :
     (cochainEquiv0 G M).symm c = c.val 1 := (rfl)
 
 omit [ContinuousSMul G M] in
-/-- A homogeneous one-cochain is determined by evaluation with first argument `1`. -/
+/-- A homogeneous one-cochain is determined by evaluation with first argument $`1`. -/
 private theorem smul_homogeneousCochain1
     (c : (ofDiscreteModule ℤ G M).ρ.coind₁.coind₁.invariants) (g h : G) :
     (SMul.smul g : M → M) (c.val 1 (g⁻¹ * h)) = c.val g h := by
@@ -134,13 +137,14 @@ def cochainEquiv1 : C1 G M ≃+
     simp only [homogeneous1_apply]
     exact smul_add g (c.val (g⁻¹ * h)) (d.val (g⁻¹ * h))
 
-/-- `cochainEquiv1` sends a continuous `1`-cochain `c` to its homogeneous form `(g, h) ↦
-homogeneous1 c g h`, curried. -/
+/-- {name}`cochainEquiv1` sends a continuous $`1`-cochain {lean}`c` to its homogeneous form
+{lean}`fun (g, h) ↦ homogeneous1 c.val g h`, curried. -/
 @[simp]
 theorem cochainEquiv1_apply (c : C1 G M) (g h : G) :
     (cochainEquiv1 G M c).val g h = homogeneous1 c.val g h := (rfl)
 
-/-- The inverse of `cochainEquiv1` sends a homogeneous cochain `c` to the `1`-cochain `g ↦ c 1 g`.
+/-- The inverse of {name}`cochainEquiv1` sends a homogeneous cochain {lean}`c` to the $`1`-cochain
+$`g \mapsto c 1 g`.
 -/
 @[simp]
 theorem cochainEquiv1_symm_apply
@@ -148,7 +152,7 @@ theorem cochainEquiv1_symm_apply
     ((cochainEquiv1 G M).symm c).val g = c.val 1 g := (rfl)
 
 omit [ContinuousSMul G M] in
-/-- A homogeneous two-cochain is determined by evaluation with first argument `1`. -/
+/-- A homogeneous two-cochain is determined by evaluation with first argument $`1`. -/
 private theorem smul_homogeneousCochain2
     (c : (ofDiscreteModule ℤ G M).ρ.coind₁.coind₁.coind₁.invariants) (g h k : G) :
     (SMul.smul g : M → M) (c.val 1 (g⁻¹ * h) (g⁻¹ * k)) = c.val g h k := by
@@ -160,7 +164,7 @@ private theorem smul_homogeneousCochain2
     c.val g h k at e
   simpa using e
 
-/-- The degree-zero comparison carries `d0` to Mathlib's homogeneous differential. -/
+/-- The degree-zero comparison carries {name}`d0` to Mathlib's homogeneous differential. -/
 theorem d_cochainEquiv0 (m : M) :
     ((TopRep.homogeneousCochains (ofDiscreteModule ℤ G M)).d 0 1).hom
         (cochainEquiv0 G M m) =
@@ -175,7 +179,7 @@ theorem d_cochainEquiv0 (m : M) :
   simp [smul_sub, ← mul_smul]
   rfl
 
-/-- The inverse degree-one comparison carries the canonical differential to `d0`. -/
+/-- The inverse degree-one comparison carries the canonical differential to {name}`d0`. -/
 theorem cochainEquiv1_symm_d
     (c : (ofDiscreteModule ℤ G M).ρ.coind₁.invariants) :
     (cochainEquiv1 G M).symm
@@ -185,7 +189,7 @@ theorem cochainEquiv1_symm_d
   apply (cochainEquiv1 G M).injective
   simpa only [AddEquiv.apply_symm_apply] using d_cochainEquiv0 G M ((cochainEquiv0 G M).symm c)
 
-/-- The differential of the degree-one comparison is the homogeneous form of `d1`. -/
+/-- The differential of the degree-one comparison is the homogeneous form of {name}`d1`. -/
 theorem d_cochainEquiv1_apply (c : C1 G M) (g h k : G) :
     (((TopRep.homogeneousCochains (ofDiscreteModule ℤ G M)).d 1 2).hom
         (cochainEquiv1 G M c)).val g h k =
@@ -264,20 +268,20 @@ def cochainEquiv2 : C2 G M ≃+
     simp only [homogeneous2_apply]
     exact smul_add g (c.val (g⁻¹ * h, h⁻¹ * k)) (d.val (g⁻¹ * h, h⁻¹ * k))
 
-/-- `cochainEquiv2` sends a continuous `2`-cochain `c` to its homogeneous form `(g, h, k) ↦
-homogeneous2 c g h k`, curried. -/
+/-- {name}`cochainEquiv2` sends a continuous $`2`-cochain {lean}`c` to its homogeneous form
+{lean}`fun (g, h, k) ↦ homogeneous2 c.val g h k`, curried. -/
 @[simp]
 theorem cochainEquiv2_apply (c : C2 G M) (g h k : G) :
     (cochainEquiv2 G M c).val g h k = homogeneous2 c.val g h k := (rfl)
 
-/-- The inverse of `cochainEquiv2` sends a homogeneous cochain `c` to the `2`-cochain `(g, h) ↦ c 1
-g (g * h)`. -/
+/-- The inverse of {name}`cochainEquiv2` sends a homogeneous cochain {lean}`c` to the $`2`-cochain
+{lean}`fun (g, h) ↦ c.val 1 g (g * h)`. -/
 @[simp]
 theorem cochainEquiv2_symm_apply
     (c : (ofDiscreteModule ℤ G M).ρ.coind₁.coind₁.coind₁.invariants) (g h : G) :
     ((cochainEquiv2 G M).symm c).val (g, h) = c.val 1 g (g * h) := (rfl)
 
-/-- The degree-one comparison carries `d1` to Mathlib's homogeneous differential. -/
+/-- The degree-one comparison carries {name}`d1` to Mathlib's homogeneous differential. -/
 theorem d_cochainEquiv1 (c : C1 G M) :
     ((TopRep.homogeneousCochains (ofDiscreteModule ℤ G M)).d 1 2).hom
         -- Ascribed: typed on its own, the argument meets the cochain carrier in one cheap check.
@@ -289,7 +293,7 @@ theorem d_cochainEquiv1 (c : C1 G M) :
   ext g h k
   rw [d_cochainEquiv1_apply, cochainEquiv2_apply, homogeneous2_apply]
 
-/-- The inverse degree-two comparison carries the canonical differential to `d1`. -/
+/-- The inverse degree-two comparison carries the canonical differential to {name}`d1`. -/
 theorem cochainEquiv2_symm_d
     (c : (ofDiscreteModule ℤ G M).ρ.coind₁.coind₁.invariants) :
     (cochainEquiv2 G M).symm
@@ -302,7 +306,7 @@ theorem cochainEquiv2_symm_d
   apply (cochainEquiv2 G M).injective
   simpa only [AddEquiv.apply_symm_apply] using d_cochainEquiv1 G M ((cochainEquiv1 G M).symm c)
 
-/-- The differential of the degree-two comparison is the homogeneous form of `d2`. -/
+/-- The differential of the degree-two comparison is the homogeneous form of {name}`d2`. -/
 theorem d_cochainEquiv2_apply (c : C2 G M) (g h k l : G) :
     (((TopRep.homogeneousCochains (ofDiscreteModule ℤ G M)).d 2 3).hom
         -- Ascribed: typed on its own, the argument meets the cochain carrier in one cheap check.

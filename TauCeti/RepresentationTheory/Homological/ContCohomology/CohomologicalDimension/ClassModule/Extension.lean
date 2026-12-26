@@ -9,26 +9,28 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cohomologi
 public import TauCeti.Topology.Algebra.GroupExtension.Profinite
 import TauCeti.GroupTheory.GroupExtension.Of.Surjective
 
+set_option doc.verso true
+
 /-!
 # The profinite extension associated with a pro-p class module
 
-For a closed normal subgroup `V` of a profinite group `G`, kill the kernel of the canonical
-map `V → Vᵃᵇ(p)` inside `G`. The resulting quotient sits in an exact sequence
+For a closed normal subgroup $`V` of a profinite group $`G`, kill the kernel of the canonical
+map $`V \to V^{\mathrm{ab}}(p)` inside $`G`. The resulting quotient sits in an exact sequence
 
-`1 → Vᵃᵇ(p) → G / ker(V → Vᵃᵇ(p)) → G/V → 1`.
+$`1 \to V^{\mathrm{ab}}(p) \to G / \ker(V \to V^{\mathrm{ab}}(p)) \to G/V \to 1`.
 
 The inclusion identifies the kernel with the existing pro-p class module, and the extension
 induces its existing conjugation action. This realizes the class-module kernel as the kernel
 of a profinite extension, so coefficient maps can be used in the extension lifting theorem.
 
-For prime `p` and a finite group presented by a free profinite group on finitely many generators,
-take `G` to be the free group and `V` its presentation kernel. Lyndon's isomorphism
-`TauCeti.freeProfiniteGroup.abelianizationProPEquivRelationModule` identifies the resulting
-coefficient group, written additively, with the relation module.
+For prime $`p` and a finite group presented by a free profinite group on finitely many generators,
+take $`G` to be the free group and $`V` its presentation kernel. Lyndon's isomorphism
+{name (scope := "TauCeti.Topology.Algebra.Group.Profinite.Free.RelationModule.Basic")}`TauCeti.freeProfiniteGroup.abelianizationProPEquivRelationModule`
+identifies the resulting coefficient group, written additively, with the relation module.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   (3.6.2) and the proof of (7.4.1).
 -/
 
@@ -41,13 +43,13 @@ universe u
 variable (p : ℕ) (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   (V : Subgroup G) [hV : V.Normal]
 
-/-- The kernel of `V → Vᵃᵇ(p)`, regarded as a subgroup of the ambient group. -/
+/-- The kernel of $`V \to V^{\mathrm{ab}}(p)`, regarded as a subgroup of the ambient group. -/
 def abelianizationProPExtensionKernel : Subgroup G :=
   (abelianizationProPMk p G V).ker.map V.subtype
 
 omit [V.Normal] in
-/-- An ambient element belongs to the extension kernel exactly when it belongs to `V` and
-has trivial image in `Vᵃᵇ(p)`. -/
+/-- An ambient element belongs to the extension kernel exactly when it belongs to {lean}`V` and
+has trivial image in $`V^{\mathrm{ab}}(p)`. -/
 @[simp]
 theorem mem_abelianizationProPExtensionKernel_iff (g : G) :
     g ∈ abelianizationProPExtensionKernel p G V ↔
@@ -60,7 +62,7 @@ theorem mem_abelianizationProPExtensionKernel_iff (g : G) :
     exact ⟨⟨g, hg⟩, h, rfl⟩
 
 omit [V.Normal] in
-/-- The extension kernel is contained in `V`. -/
+/-- The extension kernel is contained in {lean}`V`. -/
 theorem abelianizationProPExtensionKernel_le : abelianizationProPExtensionKernel p G V ≤ V :=
   Subgroup.map_subtype_le _
 
@@ -76,10 +78,10 @@ instance abelianizationProPExtensionKernel_normal :
     have hconj := abelianizationProPMk_conj p G V s ⟨g, hv⟩
     simpa only [heq, h, smul_one] using hconj.symm
 
-/-- The total group of the extension with kernel `Vᵃᵇ(p)`. -/
+/-- The total group of the extension with kernel $`V^{\mathrm{ab}}(p)`. -/
 abbrev abelianizationProPExtensionGroup := G ⧸ abelianizationProPExtensionKernel p G V
 
-/-- The inclusion of the class module into the total group, induced by `V ↪ G`. -/
+/-- The inclusion of the class module into the total group, induced by $`V \hookrightarrow G`. -/
 def abelianizationProPExtensionInl :
     abelianizationProP p G V →* abelianizationProPExtensionGroup p G V :=
   (abelianizationProPMk p G V).liftOfSurjective (abelianizationProPMk_surjective p G V)
@@ -89,7 +91,7 @@ def abelianizationProPExtensionInl :
       exact Subgroup.mem_map.mpr ⟨v, hv, rfl⟩⟩
 
 include hV in
-/-- The inclusion sends the class of `v ∈ V` to its class in the ambient quotient. -/
+/-- The inclusion sends the class of $`v \in V` to its class in the ambient quotient. -/
 @[simp]
 theorem abelianizationProPExtensionInl_mk (v : V) :
     abelianizationProPExtensionInl p G V (abelianizationProPMk p G V v) =
@@ -119,7 +121,7 @@ theorem range_abelianizationProPExtensionInl :
   · rintro ⟨g, hg, rfl⟩
     exact ⟨abelianizationProPMk p G V ⟨g, hg⟩, abelianizationProPExtensionInl_mk p G V _⟩
 
-/-- The quotient group is an extension of `G/V` by its pro-p class module. -/
+/-- The quotient group is an extension of $`G/V` by its pro-p class module. -/
 def abelianizationProPExtension :
     GroupExtension (abelianizationProP p G V) (abelianizationProPExtensionGroup p G V) (G ⧸ V) :=
   GroupExtension.ofMulEquivKer
@@ -136,14 +138,14 @@ theorem abelianizationProPExtension_inl :
   simp [abelianizationProPExtension, GroupExtension.ofMulEquivKer_inl,
     MonoidHom.ofInjective_apply]
 
-/-- The projection in the exact sequence is induced by `G → G/V`. -/
+/-- The projection in the exact sequence is induced by $`G \to G/V`. -/
 @[simp]
 theorem abelianizationProPExtension_rightHom :
     (abelianizationProPExtension p G V).rightHom =
       QuotientGroup.mapOfLE (abelianizationProPExtensionKernel_le p G V) := by
   simp [abelianizationProPExtension]
 
-/-- The section of the class-module extension given by the representatives `Quotient.out`. -/
+/-- The section of the class-module extension given by the representatives {name}`Quotient.out`. -/
 def abelianizationProPExtensionSection : (abelianizationProPExtension p G V).Section :=
   ⟨fun q ↦ QuotientGroup.mk q.out, fun q ↦ by
     simp [abelianizationProPExtension]⟩
@@ -167,7 +169,7 @@ theorem factorSetFun_abelianizationProPExtensionSection (q r : G ⧸ V) :
   rw [GroupExtension.inl_factorSetFun]
   simp [abelianizationProPExtensionSection_apply]
 
-/-- Conjugation in the extension induces the canonical quotient action on `Vᵃᵇ(p)`. -/
+/-- Conjugation in the extension induces the canonical quotient action on $`V^{\mathrm{ab}}(p)`. -/
 theorem abelianizationProPExtension_inducesAction :
     GroupExtension.InducesAction (abelianizationProPExtension p G V) := by
   let S := abelianizationProPExtension p G V

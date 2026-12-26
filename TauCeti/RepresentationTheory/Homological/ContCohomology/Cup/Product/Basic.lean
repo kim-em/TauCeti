@@ -6,85 +6,116 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cup products in low degrees on the explicit model
 
-For a monoid `G`, a cup product on continuous cochains is relative to a `G`-equivariant
-biadditive pairing `μ : M →+ N →+ P` with `μ (g • m) (g • n) = g • μ m n` that is jointly
-continuous. This file builds the six low-degree shapes
+For a monoid $`G`, a cup product on continuous cochains is relative to a $`G`-equivariant biadditive
+pairing $`\mu`, an additive map from $`M` to the additive maps from $`N` to $`P`, with
+$`\mu (g \cdot m) (g \cdot n) = g \cdot \mu m n` that is jointly continuous. This file builds the
+six low-degree shapes
 
-```text
+```
 (p, q) ∈ {(0,0), (0,1), (1,0), (0,2), (1,1), (2,0)},   p + q ≤ 2,
 ```
 
 of the general inhomogeneous formula
-`(a ⌣ b)(g₁, …, g_{p+q}) = μ (a (g₁, …, g_p)) ((g₁ ⋯ g_p) • b (g_{p+1}, …, g_{p+q}))`, namely
+$`(a \smile b)(g_1, \ldots, g_{p+q}) = \mu(a(g_1, \ldots, g_p), (g_1 \cdots g_p) \cdot b(g_{p+1}, \ldots, g_{p+q}))`,
+namely
 
-```text
+```
 (0,0):  m ⌣ n = μ m n,                        (0,1):  (m ⌣ b) g = μ m (b g),
 (1,0):  (a ⌣ n) g = μ (a g) (g • n),          (0,2):  (m ⌣ b) (g, h) = μ m (b (g, h)),
 (1,1):  (a ⌣ b) (g, h) = μ (a g) (g • b h),   (2,0):  (a ⌣ n) (g, h) = μ (a (g, h)) ((g * h) • n).
 ```
 
 Graded commutativity lives in
-`TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Product.Comm`, and associativity
-lives in `TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Product.Assoc`.
+{module -checked}`TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Product.Comm`, and
+associativity lives in
+{module -checked}`TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Product.Assoc`.
 
 ## Main definitions
 
-* `TauCeti.ContCohomology.pairingLeft` and `TauCeti.ContCohomology.pairingRight`: partial
-  application of the pairing at an *invariant* element, as an equivariant additive homomorphism.
-  This is what makes the five shapes with a degree-`0` factor instances of the coefficient maps
-  `TauCeti.ContCohomology.explicitCoeff0`, `explicitCoeff1` and `explicitCoeff2`.
-* `TauCeti.ContCohomology.explicitCup00`, `explicitCup01`, `explicitCup10`, `explicitCup02`,
-  `explicitCup11`, `explicitCup20`: the six shapes, each biadditive by construction, with the
-  `_mk` theorems fixing the cochain formula on classes of cocycles.
+* {forward}`TauCeti.ContCohomology.pairingLeft` and {forward}`TauCeti.ContCohomology.pairingRight`:
+  partial application of the pairing at an _invariant_ element, as an equivariant additive
+  homomorphism. This is what makes the five shapes with a degree-$`0` factor instances of the
+  coefficient maps {name}`TauCeti.ContCohomology.explicitCoeff0`,
+  {forward_lean (ns := TauCeti.ContCohomology)}`explicitCoeff1` and
+  {forward_lean (ns := TauCeti.ContCohomology)}`explicitCoeff2`.
+* {forward}`TauCeti.ContCohomology.explicitCup00`,
+  {forward (full := TauCeti.ContCohomology.explicitCup01)}`explicitCup01`,
+  {forward (full := TauCeti.ContCohomology.explicitCup10)}`explicitCup10`,
+  {forward (full := TauCeti.ContCohomology.explicitCup02)}`explicitCup02`,
+  {forward (full := TauCeti.ContCohomology.explicitCup11)}`explicitCup11`,
+  {forward (full := TauCeti.ContCohomology.explicitCup20)}`explicitCup20`: the six shapes, each
+  biadditive by construction, with the theorems
+  {forward (full := TauCeti.ContCohomology.explicitCup01_mk)}`explicitCup01_mk`,
+  {forward (full := TauCeti.ContCohomology.explicitCup10_mk)}`explicitCup10_mk`,
+  {forward (full := TauCeti.ContCohomology.explicitCup02_mk)}`explicitCup02_mk`,
+  {forward (full := TauCeti.ContCohomology.explicitCup11_mk)}`explicitCup11_mk` and
+  {forward (full := TauCeti.ContCohomology.explicitCup20_mk)}`explicitCup20_mk` fixing the
+  cochain formula on classes of cocycles.
 
 ## Main statements
 
-* `TauCeti.ContCohomology.cup01_mem_Z1`, `cup10_mem_Z1`, `cup02_mem_Z2`, `cup11_mem_Z2` and
-  `cup20_mem_Z2`: a cocycle cupped with a cocycle is a cocycle, the cochain-level heart of each
-  shape.
-* `TauCeti.ContCohomology.cup11_mem_B2_left` and `cup11_mem_B2_right`: the `(1,1)` cup descends
-  through coboundaries in each variable. These are the only descent statements proved by hand:
-  the other five shapes descend because they *are* coefficient maps, whose descent is
-  `TauCeti.ContCohomology.cochainsMap1_mem_B1` and `cochainsMap2_mem_B2`.
+* {forward}`TauCeti.ContCohomology.cup01_mem_Z1`,
+  {forward (full := TauCeti.ContCohomology.cup10_mem_Z1)}`cup10_mem_Z1`,
+  {forward (full := TauCeti.ContCohomology.cup02_mem_Z2)}`cup02_mem_Z2`,
+  {forward (full := TauCeti.ContCohomology.cup11_mem_Z2)}`cup11_mem_Z2` and
+  {forward (full := TauCeti.ContCohomology.cup20_mem_Z2)}`cup20_mem_Z2`: a cocycle cupped with a
+  cocycle is a cocycle, the cochain-level heart of each shape.
+* {forward}`TauCeti.ContCohomology.cup11_mem_B2_left` and
+  {forward (full := TauCeti.ContCohomology.cup11_mem_B2_right)}`cup11_mem_B2_right`: the $`(1,1)`
+  cup descends through coboundaries in each variable. These are the only descent statements proved
+  by hand: the other five shapes descend because they _are_ coefficient maps, whose descent is
+  {name}`TauCeti.ContCohomology.cochainsMap1_mem_B1` and
+  {name (full := TauCeti.ContCohomology.cochainsMap2_mem_B2)}`cochainsMap2_mem_B2`.
 
 ## Implementation notes
 
-The translation factor `g •` in the `(1,0)`, `(1,1)` and `(2,0)` formulas is the one the general
-inhomogeneous formula carries, and it is kept in the statements even though a degree-`0` class is
-invariant and the factor is therefore invisible in the `(1,0)` and `(2,0)` shapes. Keeping it is
-what makes those two shapes the specializations of the general formula needed in the
+The translation factor $`g \cdot` in the $`(1,0)`, $`(1,1)` and $`(2,0)` formulas is the one the
+general inhomogeneous formula carries, and it is kept in the statements even though a degree-$`0`
+class is invariant and the factor is therefore invisible in the $`(1,0)` and $`(2,0)` shapes.
+Keeping it is what makes those two shapes the specializations of the general formula needed in the
 associativity identities.
 
-The `(1,1)` shape is the only one that is not a coefficient map, and the only one whose descent
+The $`(1,1)` shape is the only one that is not a coefficient map, and the only one whose descent
 through coboundaries needs a homotopy. Its two primitives are
 
-```text
+```
 a ∈ B¹, a = d⁰ m :  (a ⌣ b) = d¹ (x ↦ μ m (b x)),
 b ∈ B¹, b = d⁰ n :  (a ⌣ b) = d¹ (x ↦ -μ (a x) (x • n)),
 ```
 
-proved in `TauCeti.ContCohomology.cup11_mem_B2_left` and `cup11_mem_B2_right`.
+proved in {forward}`TauCeti.ContCohomology.cup11_mem_B2_left` and
+{forward (full := TauCeti.ContCohomology.cup11_mem_B2_right)}`cup11_mem_B2_right`.
 
-The `(1,1)` cocycle and coboundary proofs use `change` only to beta-reduce the cup cochain
-inside `groupCohomology.IsCocycle₂` and `mem_B2_iff'`.
+The $`(1,1)` cocycle and coboundary proofs use {tactic}`change` only to beta-reduce the cup cochain
+inside {name}`groupCohomology.IsCocycle₂` and
+{name (full := TauCeti.ContCohomology.mem_B2_iff')}`mem_B2_iff'`.
 
-Continuity of the cup cochains is where continuity of `μ` is used: the degree-zero slice cocycle
-lemmas `cup01_mem_Z1`, `cup10_mem_Z1`, `cup02_mem_Z2`, `cup20_mem_Z2` and `cup11_mem_B2_left`
-require only continuity in the varying variable, while `cup11_mem_Z2`, `cup11_mem_B2_right`, and
-the bundled cup products carry joint continuity of `μ`. Continuity is automatic when `M` and `N`
-are discrete, which is the case in every arithmetic application, but it is carried as a hypothesis
+Continuity of the cup cochains is where continuity of $`\mu` is used: the degree-zero slice cocycle
+lemmas {forward (full := TauCeti.ContCohomology.cup01_mem_Z1)}`cup01_mem_Z1`,
+{forward (full := TauCeti.ContCohomology.cup10_mem_Z1)}`cup10_mem_Z1`,
+{forward (full := TauCeti.ContCohomology.cup02_mem_Z2)}`cup02_mem_Z2`,
+{forward (full := TauCeti.ContCohomology.cup20_mem_Z2)}`cup20_mem_Z2` and
+{forward (full := TauCeti.ContCohomology.cup11_mem_B2_left)}`cup11_mem_B2_left` require only
+continuity in the varying variable, while
+{forward (full := TauCeti.ContCohomology.cup11_mem_Z2)}`cup11_mem_Z2`,
+{forward (full := TauCeti.ContCohomology.cup11_mem_B2_right)}`cup11_mem_B2_right`, and the bundled
+cup products carry joint continuity of $`\mu`. Continuity is automatic when $`M` and $`N` are
+discrete, which is the case in every arithmetic application, but it is carried as a hypothesis
 rather than derived so that the shapes are available at the general topological coefficients the
 explicit complex is built for.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., I §4: the cup
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., I §4: the cup
   product on inhomogeneous cochains and its low-degree formulas.
-* K. Brown, *Cohomology of Groups*, V §3: the cochain-level cup product.
+* K. Brown, _Cohomology of Groups_, V §3: the cochain-level cup product.
 -/
 
 public section
@@ -111,20 +142,20 @@ variable {N : Type uN} [AddMonoid N] [DistribMulAction G N]
   (μ : M →+ N →+ P)
   (hequiv : ∀ (g : G) (m : M) (x : N), μ (g • m) (g • x) = g • μ m x)
 
-/-- Partial application of an equivariant pairing at an **invariant** element of the first
-factor. Invariance is what makes `μ m : N →+ P` equivariant, and hence what makes the `(0, q)`
-cup shapes coefficient maps. -/
+/-- Partial application of an equivariant pairing at an *invariant* element of the first factor.
+Invariance is what makes {lean}`μ m : N →+ P` equivariant, and hence what makes the $`(0, q)` cup
+shapes coefficient maps. -/
 def pairingLeft (m : H0 G M) : N →+[G] P where
   toAddMonoidHom := μ (m : M)
   map_smul' := pairingLeft_smul μ hequiv m
 
-/-- The underlying additive homomorphism of `TauCeti.ContCohomology.pairingLeft`. -/
+/-- The underlying additive homomorphism of {name}`TauCeti.ContCohomology.pairingLeft`. -/
 @[simp]
 theorem coe_pairingLeft (m : H0 G M) :
     ((pairingLeft μ hequiv m : N →+[G] P) : N →+ P) = μ (m : M) :=
   (rfl)
 
-/-- The defining formula for `TauCeti.ContCohomology.pairingLeft`. -/
+/-- The defining formula for {name}`TauCeti.ContCohomology.pairingLeft`. -/
 @[simp]
 theorem pairingLeft_apply (m : H0 G M) (x : N) : pairingLeft μ hequiv m x = μ (m : M) x :=
   (rfl)
@@ -155,20 +186,20 @@ variable {M : Type uM} [AddMonoid M] [DistribMulAction G M]
   (μ : M →+ N →+ P)
   (hequiv : ∀ (g : G) (m : M) (x : N), μ (g • m) (g • x) = g • μ m x)
 
-/-- Partial application of an equivariant pairing at an **invariant** element of the second
+/-- Partial application of an equivariant pairing at an *invariant* element of the second
 factor. -/
 def pairingRight (n : H0 G N) : M →+[G] P where
   toAddMonoidHom := μ.flip (n : N)
   map_smul' := pairingRight_smul μ hequiv n
 
-/-- The underlying additive homomorphism of `TauCeti.ContCohomology.pairingRight` is the flip of
-the pairing. -/
+/-- The underlying additive homomorphism of {name}`TauCeti.ContCohomology.pairingRight` is the flip
+of the pairing. -/
 @[simp]
 theorem coe_pairingRight (n : H0 G N) :
     ((pairingRight μ hequiv n : M →+[G] P) : M →+ P) = μ.flip (n : N) :=
   (rfl)
 
-/-- The defining formula for `TauCeti.ContCohomology.pairingRight`. -/
+/-- The defining formula for {name}`TauCeti.ContCohomology.pairingRight`. -/
 @[simp]
 theorem pairingRight_apply (n : H0 G N) (m : M) : pairingRight μ hequiv n m = μ m (n : N) :=
   (rfl)
@@ -190,14 +221,14 @@ variable (G : Type uG) [Monoid G]
   (μ : M →+ N →+ P)
   (hequiv : ∀ (g : G) (m : M) (x : N), μ (g • m) (g • x) = g • μ m x)
 
-/-- **The `(0,0)` cup product**, `m ⌣ n = μ m n`: the pairing of two invariant elements is
-invariant. No topology is involved, `H⁰` being a subgroup and not a quotient. -/
+/-- *The $`(0,0)` cup product*, $`m \smile n = \mu(m, n)`: the pairing of two invariant elements is
+invariant. No topology is involved, $`H^0` being a subgroup and not a quotient. -/
 def explicitCup00 : H0 G M →+ H0 G N →+ H0 G P :=
   AddMonoidHom.mk' (fun m => explicitCoeff0 G N (pairingLeft μ hequiv m))
     fun m m' => AddMonoidHom.ext fun n => Subtype.ext <| by
       simp [coe_explicitCoeff0]
 
-/-- The `(0,0)` cup is the pairing itself. -/
+/-- The $`(0,0)` cup is the pairing itself. -/
 @[simp]
 theorem coe_explicitCup00 (m : H0 G M) (n : H0 G N) :
     (explicitCup00 G M N P μ hequiv m n : P) = μ (m : M) (n : N) :=
@@ -207,8 +238,8 @@ end CupZeroZero
 
 section CupZeroOne
 
-/-- **The `(0,1)` cup of an invariant element with a continuous `1`-cocycle is a continuous
-`1`-cocycle.** -/
+/-- *The $`(0,1)` cup of an invariant element with a continuous $`1`-cocycle is a continuous
+$`1`-cocycle.* -/
 theorem cup01_mem_Z1 (G : Type uG) [Monoid G] [TopologicalSpace G]
     (M : Type uM) [AddCommGroup M] [DistribMulAction G M]
     (N : Type uN) [AddCommGroup N] [TopologicalSpace N] [IsTopologicalAddGroup N]
@@ -236,8 +267,8 @@ variable (G : Type uG) [Monoid G] [TopologicalSpace G]
   (μ : M →+ N →+ P) (hμ : Continuous fun p : M × N => μ p.1 p.2)
   (hequiv : ∀ (g : G) (m : M) (x : N), μ (g • m) (g • x) = g • μ m x)
 
-/-- **The `(0,1)` cup product**, `(m ⌣ b) g = μ m (b g)`. For invariant `m` this is the
-coefficient map induced by `μ m`. -/
+/-- *The $`(0,1)` cup product*, $`(m \smile b)(g) = \mu(m, b(g))`. For invariant $`m` this is the
+coefficient map induced by $`\mu m`. -/
 noncomputable def explicitCup01 : H0 G M →+ H1 G N →+ H1 G P :=
   AddMonoidHom.mk'
     (fun m => explicitCoeff1 G N (pairingLeft μ hequiv m) (continuous_pairingLeft μ hequiv hμ m))
@@ -249,13 +280,13 @@ noncomputable def explicitCup01 : H0 G M →+ H1 G N →+ H1 G P :=
         exact congrArg (fun z : Z1 G P => (z : H1 G P))
           (Subtype.ext (funext fun g => by simp [coe_cocyclesMap1]))
 
-/-- The `(0,1)` cup is the coefficient map induced by the pairing at an invariant element. -/
+/-- The $`(0,1)` cup is the coefficient map induced by the pairing at an invariant element. -/
 theorem explicitCup01_apply (m : H0 G M) :
     explicitCup01 G M N P μ hμ hequiv m =
       explicitCoeff1 G N (pairingLeft μ hequiv m) (continuous_pairingLeft μ hequiv hμ m) :=
   (rfl)
 
-/-- The cochain formula for the `(0,1)` cup on the class of a continuous `1`-cocycle. -/
+/-- The cochain formula for the $`(0,1)` cup on the class of a continuous $`1`-cocycle. -/
 @[simp]
 theorem explicitCup01_mk (m : H0 G M) (b : Z1 G N) :
     explicitCup01 G M N P μ hμ hequiv m (b : H1 G N) =
@@ -270,9 +301,9 @@ end CupZeroOne
 
 section CupOneZero
 
-/-- **The `(1,0)` cup of a continuous `1`-cocycle with an invariant element is a continuous
-`1`-cocycle.** The translation factor `g •` is the one the general inhomogeneous formula carries;
-it disappears only because `n` is invariant. -/
+/-- *The $`(1,0)` cup of a continuous $`1`-cocycle with an invariant element is a continuous
+$`1`-cocycle.* The translation factor $`g \cdot` is the one the general inhomogeneous formula
+carries; it disappears only because {lean}`n` is invariant. -/
 theorem cup10_mem_Z1 (G : Type uG) [Monoid G] [TopologicalSpace G]
     (M : Type uM) [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
       [DistribSMul G M]
@@ -300,8 +331,8 @@ variable (G : Type uG) [Monoid G] [TopologicalSpace G]
   (μ : M →+ N →+ P) (hμ : Continuous fun p : M × N => μ p.1 p.2)
   (hequiv : ∀ (g : G) (m : M) (x : N), μ (g • m) (g • x) = g • μ m x)
 
-/-- **The `(1,0)` cup product**, `(a ⌣ n) g = μ (a g) (g • n)`. For invariant `n` this is the
-coefficient map induced by `m ↦ μ m n`. -/
+/-- *The $`(1,0)` cup product*, $`(a \smile n)(g) = \mu(a(g), g \cdot n)`. For invariant $`n` this
+is the coefficient map induced by $`m \mapsto \mu m n`. -/
 noncomputable def explicitCup10 : H1 G M →+ H0 G N →+ H1 G P :=
   AddMonoidHom.flip <| AddMonoidHom.mk'
     (fun n => explicitCoeff1 G M (pairingRight μ hequiv n) (continuous_pairingRight μ hequiv hμ n))
@@ -313,13 +344,13 @@ noncomputable def explicitCup10 : H1 G M →+ H0 G N →+ H1 G P :=
         exact congrArg (fun z : Z1 G P => (z : H1 G P))
           (Subtype.ext (funext fun g => by simp [coe_cocyclesMap1]))
 
-/-- The `(1,0)` cup is the coefficient map induced by the pairing at an invariant element. -/
+/-- The $`(1,0)` cup is the coefficient map induced by the pairing at an invariant element. -/
 theorem explicitCup10_apply (a : H1 G M) (n : H0 G N) :
     explicitCup10 G M N P μ hμ hequiv a n =
       explicitCoeff1 G M (pairingRight μ hequiv n) (continuous_pairingRight μ hequiv hμ n) a :=
   (rfl)
 
-/-- The cochain formula for the `(1,0)` cup on the class of a continuous `1`-cocycle. -/
+/-- The cochain formula for the $`(1,0)` cup on the class of a continuous $`1`-cocycle. -/
 @[simp]
 theorem explicitCup10_mk (a : Z1 G M) (n : H0 G N) :
     explicitCup10 G M N P μ hμ hequiv (a : H1 G M) n =
@@ -334,8 +365,8 @@ end CupOneZero
 
 section CupZeroTwo
 
-/-- **The `(0,2)` cup of an invariant element with a continuous `2`-cocycle is a continuous
-`2`-cocycle.** -/
+/-- *The $`(0,2)` cup of an invariant element with a continuous $`2`-cocycle is a continuous
+$`2`-cocycle.* -/
 theorem cup02_mem_Z2 (G : Type uG) [Monoid G] [TopologicalSpace G]
     (M : Type uM) [AddCommGroup M] [DistribMulAction G M]
     (N : Type uN) [AddCommGroup N] [TopologicalSpace N] [IsTopologicalAddGroup N]
@@ -363,7 +394,7 @@ variable (G : Type uG) [Monoid G] [TopologicalSpace G] [ContinuousMul G]
   (μ : M →+ N →+ P) (hμ : Continuous fun p : M × N => μ p.1 p.2)
   (hequiv : ∀ (g : G) (m : M) (x : N), μ (g • m) (g • x) = g • μ m x)
 
-/-- **The `(0,2)` cup product**, `(m ⌣ b) (g, h) = μ m (b (g, h))`. -/
+/-- *The $`(0,2)` cup product*, $`(m \smile b)(g, h) = \mu(m, b(g, h))`. -/
 noncomputable def explicitCup02 : H0 G M →+ H2 G N →+ H2 G P :=
   AddMonoidHom.mk'
     (fun m => explicitCoeff2 G N (pairingLeft μ hequiv m) (continuous_pairingLeft μ hequiv hμ m))
@@ -375,13 +406,13 @@ noncomputable def explicitCup02 : H0 G M →+ H2 G N →+ H2 G P :=
         exact congrArg (fun z : Z2 G P => (z : H2 G P))
           (Subtype.ext (funext fun q => by obtain ⟨g, h⟩ := q; simp [coe_cocyclesMap2]))
 
-/-- The `(0,2)` cup is the coefficient map induced by the pairing at an invariant element. -/
+/-- The $`(0,2)` cup is the coefficient map induced by the pairing at an invariant element. -/
 theorem explicitCup02_apply (m : H0 G M) :
     explicitCup02 G M N P μ hμ hequiv m =
       explicitCoeff2 G N (pairingLeft μ hequiv m) (continuous_pairingLeft μ hequiv hμ m) :=
   (rfl)
 
-/-- The cochain formula for the `(0,2)` cup on the class of a continuous `2`-cocycle. -/
+/-- The cochain formula for the $`(0,2)` cup on the class of a continuous $`2`-cocycle. -/
 @[simp]
 theorem explicitCup02_mk (m : H0 G M) (b : Z2 G N) :
     explicitCup02 G M N P μ hμ hequiv m (b : H2 G N) =
@@ -396,8 +427,8 @@ end CupZeroTwo
 
 section CupTwoZero
 
-/-- **The `(2,0)` cup of a continuous `2`-cocycle with an invariant element is a continuous
-`2`-cocycle.** -/
+/-- *The $`(2,0)` cup of a continuous $`2`-cocycle with an invariant element is a continuous
+$`2`-cocycle.* -/
 theorem cup20_mem_Z2 (G : Type uG) [Monoid G] [TopologicalSpace G]
     (M : Type uM) [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
       [DistribSMul G M]
@@ -425,8 +456,8 @@ variable (G : Type uG) [Monoid G] [TopologicalSpace G] [ContinuousMul G]
   (μ : M →+ N →+ P) (hμ : Continuous fun p : M × N => μ p.1 p.2)
   (hequiv : ∀ (g : G) (m : M) (x : N), μ (g • m) (g • x) = g • μ m x)
 
-/-- **The `(2,0)` cup product**, `(a ⌣ n) (g, h) = μ (a (g, h)) ((g * h) • n)`. This is the last
-of the six shapes: no explicit cup goes above total degree `2`. -/
+/-- *The $`(2,0)` cup product*, $`(a \smile n)(g, h) = \mu(a(g, h), (g h) \cdot n)`. This is the
+last of the six shapes: no explicit cup goes above total degree $`2`. -/
 noncomputable def explicitCup20 : H2 G M →+ H0 G N →+ H2 G P :=
   AddMonoidHom.flip <| AddMonoidHom.mk'
     (fun n => explicitCoeff2 G M (pairingRight μ hequiv n) (continuous_pairingRight μ hequiv hμ n))
@@ -438,13 +469,13 @@ noncomputable def explicitCup20 : H2 G M →+ H0 G N →+ H2 G P :=
         exact congrArg (fun z : Z2 G P => (z : H2 G P))
           (Subtype.ext (funext fun q => by obtain ⟨g, h⟩ := q; simp [coe_cocyclesMap2]))
 
-/-- The `(2,0)` cup is the coefficient map induced by the pairing at an invariant element. -/
+/-- The $`(2,0)` cup is the coefficient map induced by the pairing at an invariant element. -/
 theorem explicitCup20_apply (a : H2 G M) (n : H0 G N) :
     explicitCup20 G M N P μ hμ hequiv a n =
       explicitCoeff2 G M (pairingRight μ hequiv n) (continuous_pairingRight μ hequiv hμ n) a :=
   (rfl)
 
-/-- The cochain formula for the `(2,0)` cup on the class of a continuous `2`-cocycle. -/
+/-- The cochain formula for the $`(2,0)` cup on the class of a continuous $`2`-cocycle. -/
 @[simp]
 theorem explicitCup20_mk (a : Z2 G M) (n : H0 G N) :
     explicitCup20 G M N P μ hμ hequiv (a : H2 G M) n =
@@ -460,9 +491,9 @@ end CupTwoZero
 
 section CupOneOne
 
-/-- **The `(1,1)` cup of two continuous `1`-cocycles is a continuous `2`-cocycle.** This is the
-cochain-level heart of the only shape that is not a coefficient map: the translation factor `g •`
-on the second cocycle is what turns the two `1`-cocycle identities into the `2`-cocycle
+/-- *The $`(1,1)` cup of two continuous $`1`-cocycles is a continuous $`2`-cocycle.* This is the
+cochain-level heart of the only shape that is not a coefficient map: the translation factor
+$`g \cdot` on the second cocycle is what turns the two $`1`-cocycle identities into the $`2`-cocycle
 identity. -/
 theorem cup11_mem_Z2 (G : Type uG) [Semigroup G] [TopologicalSpace G]
     (M : Type uM) [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
@@ -489,8 +520,8 @@ theorem cup11_mem_Z2 (G : Type uG) [Semigroup G] [TopologicalSpace G]
   simp only [ha1 g h, hb1 h j, hsmul, map_add, AddMonoidHom.add_apply, smul_add, hequiv]
   abel
 
-/-- **The `(1,1)` cup descends through coboundaries in the first variable**: if `a = d⁰ m` then
-`a ⌣ b = d¹ (x ↦ μ m (b x))`. -/
+/-- *The $`(1,1)` cup descends through coboundaries in the first variable*: if $`a = d^0 m` then
+$`a \smile b = d^1(x \mapsto \mu(m, b(x)))`. -/
 theorem cup11_mem_B2_left (G : Type uG) [Mul G] [TopologicalSpace G]
     (M : Type uM) [AddCommGroup M] [DistribSMul G M]
     (N : Type uN) [AddCommGroup N] [TopologicalSpace N] [IsTopologicalAddGroup N]
@@ -510,8 +541,8 @@ theorem cup11_mem_B2_left (G : Type uG) [Mul G] [TopologicalSpace G]
   simp only [map_add, map_sub, AddMonoidHom.sub_apply, hequiv]
   abel
 
-/-- **The `(1,1)` cup descends through coboundaries in the second variable**: if `b = d⁰ n` then
-`a ⌣ b = d¹ (x ↦ -μ (a x) (x • n))`. -/
+/-- *The $`(1,1)` cup descends through coboundaries in the second variable*: if $`b = d^0 n` then
+$`a \smile b = d^1(x \mapsto -\mu(a(x), x \cdot n))`. -/
 theorem cup11_mem_B2_right (G : Type uG) [Mul G] [TopologicalSpace G]
     (M : Type uM) [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
       [DistribSMul G M]
@@ -546,7 +577,7 @@ variable (G : Type uG) [Monoid G] [TopologicalSpace G] [ContinuousMul G]
   (μ : M →+ N →+ P) (hμ : Continuous fun p : M × N => μ p.1 p.2)
   (hequiv : ∀ (g : G) (m : M) (x : N), μ (g • m) (g • x) = g • μ m x)
 
-/-- The `(1,1)` cup on cocycles, biadditive by construction. -/
+/-- The $`(1,1)` cup on cocycles, biadditive by construction. -/
 private noncomputable def cocyclesCup11 : Z1 G M →+ Z1 G N →+ Z2 G P where
   toFun a :=
     { toFun := fun b =>
@@ -557,9 +588,9 @@ private noncomputable def cocyclesCup11 : Z1 G M →+ Z1 G N →+ Z2 G P where
   map_zero' := AddMonoidHom.ext fun _ => Subtype.ext (funext fun _ => by simp)
   map_add' _ _ := AddMonoidHom.ext fun _ => Subtype.ext (funext fun _ => by simp)
 
-/-- **The `(1,1)` cup product**, the descent of the cochain formula
-`(a ⌣ b) (g, h) = μ (a g) (g • b h)`. This is the only one of the six shapes that is not a
-coefficient map. -/
+/-- *The $`(1,1)` cup product*, the descent of the cochain formula
+$`(a \smile b)(g, h) = \mu(a(g), g \cdot b(h))`. This is the only one of the six shapes that is not
+a coefficient map. -/
 noncomputable def explicitCup11 : H1 G M →+ H1 G N →+ H2 G P :=
   QuotientAddGroup.lift _
     { toFun := fun a =>
@@ -587,7 +618,7 @@ noncomputable def explicitCup11 : H1 G M →+ H1 G N →+ H2 G P :=
           cup11_mem_B2_left G M N P μ (fun m => hμ.uncurry_left (f := (μ · ·)) m)
             hequiv (AddSubgroup.mem_addSubgroupOf.1 ha) b.property
 
-/-- The cochain formula for the `(1,1)` cup on the classes of two continuous `1`-cocycles. -/
+/-- The cochain formula for the $`(1,1)` cup on the classes of two continuous $`1`-cocycles. -/
 @[simp]
 theorem explicitCup11_mk (a : Z1 G M) (b : Z1 G N) :
     explicitCup11 G M N P μ hμ hequiv (a : H1 G M) (b : H1 G N) =

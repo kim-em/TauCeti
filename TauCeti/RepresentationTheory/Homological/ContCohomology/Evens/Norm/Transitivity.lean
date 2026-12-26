@@ -15,49 +15,61 @@ import TauCeti.RepresentationTheory.Tensor.Induction.Transitivity.Resolution
 import TauCeti.RepresentationTheory.Tensor.Induction.Transitivity.Ring
 import TauCeti.RepresentationTheory.Homological.ContCohomology.Evens.Norm.Comparison
 import TauCeti.RepresentationTheory.Homological.ContCohomology.Evens.Norm.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transitivity of the Evens norm
 
-Let `V ≤ U` be compact open subgroups of finite index in a topological group `G`, and let `A` be a
-discrete commutative `G`-ring with `2 = 0`. The Evens norm is transitive: for `x ∈ Hⁿ(V, A)`,
+Let $`V \le U` be compact open subgroups of finite index in a topological group $`G`, and let $`A`
+be a discrete commutative $`G`-ring with $`2 = 0`. The Evens norm is transitive: for
+$`x \in H^n(V, A)`,
 ```
 N_V^G x = N_U^G (N_V^U x)      in H^{[G : V] n}(G, A),
 ```
-where `V` is regarded as the open subgroup `V.subgroupOf U` of `U`, the class `x` is pulled back
-there along `V.subgroupOf U ≃ V` by the identity of `A`, and the degree `[G : U] ([U : V] n)` is
-transported to `[G : V] n` (`OpenSubgroup.evensNormCharTwo_trans`). The action of `G` on `A` is
+where $`V` is regarded as an open subgroup of $`U` via {name}`Subgroup.subgroupOf`, the class $`x`
+is pulled back there along the equivalence between {name}`Subgroup.subgroupOf` of $`V` in
+$`U` and $`V` by the identity of $`A`, and the degree $`[G : U]([U : V] n)` is transported
+to $`[G : V] n` ({forward}`OpenSubgroup.evensNormCharTwo_trans`). The action of $`G` on $`A` is
 arbitrary.
 
-The norm of the class of a cocycle `z` is the class of its diagonal tensor in the tensor-induced
-resolution, pushed forward along Evens's twisted multiplication of the tensor factors. At the
-level of cocycles, transitivity is `TauCeti.coeffMap_smoothTensorInducedDiagonalClass_transitivity`:
-along `Ind⊗_U^G Ind⊗_V^U A ≅ Ind⊗_V^G A`, the norm from `V` to `G` is the norm from `U` to `G` of a
-cocycle `y` representing the norm from `V` to `U`, but with coefficients in the intermediate
-tensor induction `Ind⊗_V^U A` rather than in `A`. The twisted multiplications are compatible with
-transitivity (`TauCeti.smoothTensorInducedTransitivityIso_hom_smoothTensorInducedMulHom`):
-multiplying the factors of `Ind⊗_V^G A` along the composite transversal is multiplying those of
-each `Ind⊗_V^U A` along the inner transversal and then those of `Ind⊗_U^G A`. The norm of a cocycle
-is natural in the coefficients (`Subgroup.coeffMap_smoothTensorInducedDiagonalClass`), so the
-inner multiplication can be applied to `y` before taking the norm from `U` to `G`, and the class
-of the result is the norm from `V` to `U`.
+The norm of the class of a cocycle $`z` is the class of its diagonal tensor in the tensor-induced
+resolution, pushed forward along Evens's twisted multiplication of the tensor factors. At the level
+of cocycles, transitivity is {name}`TauCeti.coeffMap_smoothTensorInducedDiagonalClass_transitivity`:
+along
+$`\operatorname{Ind}^{\otimes}{}_U^G \operatorname{Ind}^{\otimes}{}_V^U A \cong \operatorname{Ind}^{\otimes}{}_V^G A`,
+the norm from $`V` to $`G` is the norm from $`U` to $`G` of a cocycle $`y` representing the norm
+from $`V` to $`U`, but with coefficients in the intermediate tensor induction
+$`\operatorname{Ind}^{\otimes}{}_V^U A` rather than in $`A`. The twisted multiplications are
+compatible with transitivity
+({name}`TauCeti.smoothTensorInducedTransitivityIso_hom_smoothTensorInducedMulHom`): multiplying the
+factors of $`\operatorname{Ind}^{\otimes}{}_V^G A` along the composite transversal is multiplying
+those of each $`\operatorname{Ind}^{\otimes}{}_V^U A` along the inner transversal and then those of
+$`\operatorname{Ind}^{\otimes}{}_U^G A`. The norm of a cocycle is natural in the coefficients
+({name}`Subgroup.coeffMap_smoothTensorInducedDiagonalClass`), so the inner multiplication can be
+applied to $`y` before taking the norm from $`U` to $`G`, and the class of the result is the norm
+from $`V` to $`U`.
 
-With trivial `𝔽₂` coefficients (`OpenSubgroup.evensNorm_trans`) this is the case of the ring
-`(trivialF2 G).V`: the `𝔽₂` norm is the characteristic-two norm of that ring
-(`OpenSubgroup.evensNormCharTwo_eq_evensNorm`). Over `U` the trivial coefficient ring is
-`(trivialF2 U).V`, and the inner norm is moved to it by naturality of the characteristic-two norm in
-the coefficient ring (`OpenSubgroup.map_evensNormCharTwo`).
+With trivial $`\mathbb{F}_2` coefficients ({forward}`OpenSubgroup.evensNorm_trans`) this is the case
+of the ring {name}`Action.V` of {name}`TauCeti.trivialF2` at $`G`: the $`\mathbb{F}_2` norm is
+the characteristic-two norm of that ring
+({name}`OpenSubgroup.evensNormCharTwo_eq_evensNorm`). Over $`U` the trivial coefficient ring is the
+underlying ring {name}`Action.V` of {name}`TauCeti.trivialF2` at $`U`, and the inner norm is moved
+to it by naturality of the characteristic-two norm in the coefficient ring
+({name}`OpenSubgroup.map_evensNormCharTwo`).
 
 ## Main results
 
-* `OpenSubgroup.evensNormCharTwo_trans`: transitivity of the Evens norm in characteristic two with
-  coefficients in a discrete commutative ring, `N_V^G = N_U^G ∘ N_V^U`.
-* `OpenSubgroup.evensNorm_trans`: transitivity of the Evens norm with trivial `𝔽₂` coefficients.
+* {forward}`OpenSubgroup.evensNormCharTwo_trans`: transitivity of the Evens norm in characteristic
+  two with coefficients in a discrete commutative ring, $`N_V^G = N_U^G \circ N_V^U`.
+* {forward}`OpenSubgroup.evensNorm_trans`: transitivity of the Evens norm with trivial
+  $`\mathbb{F}_2` coefficients.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
-  Trans. Amer. Math. Soc. **108** (1963), §6, Proposition 1.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
+  Trans. Amer. Math. Soc. *108* (1963), §6, Proposition 1.
 -/
 
 public section
@@ -85,8 +97,8 @@ variable (hVU : V.toSubgroup ≤ U.toSubgroup)
   (t : (V.toSubgroup.subgroupOf U.toSubgroup).LeftTransversal)
   [U.toSubgroup.FiniteIndex] [(V.toSubgroup.subgroupOf U.toSubgroup).FiniteIndex]
 
-/-- Evens's twisted multiplication `Ind⊗_V^U A → A` along `t`, on the intermediate tensor-induced
-coefficients of the transitivity isomorphism. -/
+/-- Evens's twisted multiplication $`\operatorname{Ind}^{\otimes}{}_V^U A \to A` along {lean}`t`, on
+the intermediate tensor-induced coefficients of the transitivity isomorphism. -/
 private noncomputable def innerMulHom :
     smoothTensorInducedSubgroupOf hVU t V.isOpen' (SmoothDiscreteTopRep.of ℤ V.toSubgroup A) ⟶
       SmoothDiscreteTopRep.of ℤ U.toSubgroup A :=
@@ -98,7 +110,7 @@ private noncomputable def innerMulHom :
     (U.toSubgroup.subgroupOf_isOpen V.toSubgroup V.isOpen') A t
 
 /-- On cohomology, Evens's twisted multiplication along the composite transversal factors through
-the transitivity isomorphism, the inner twisted multiplication induced to `G`, and the outer
+the transitivity isomorphism, the inner twisted multiplication induced to {lean}`G`, and the outer
 twisted multiplication. -/
 private theorem coeffMap_smoothTensorInducedMulHom_transitivity
     (s : U.toSubgroup.LeftTransversal) (N : ℕ) :
@@ -125,8 +137,9 @@ private theorem coeffMap_smoothTensorInducedMulHom_transitivity
 variable [CompactSpace V.toSubgroup] [CompactSpace (V.toSubgroup.subgroupOf U.toSubgroup)]
 
 omit [U.toSubgroup.FiniteIndex] [(V.toSubgroup.subgroupOf U.toSubgroup).FiniteIndex] in
-/-- Restricting a cocycle `z` of the total resolution of `A` from `V` to `V.subgroupOf U`
-represents the pullback of the class of `z` along `V.subgroupOf U ≃ V`. -/
+/-- Restricting a cocycle {lean}`z` of the total resolution of {lean}`A` from {lean}`V` to
+{lean}`V.subgroupOf U` represents the pullback of the class of {lean}`z` along
+{lean}`V.subgroupOf U ≃ V`. -/
 private theorem gradedCohomologyClass_eq_map {n : ℕ}
     (z : (TopRep.homogeneousCochains (ofDiscreteModule ℤ V.toSubgroup A)).X n)
     (hz : ((TopRep.homogeneousCochains (ofDiscreteModule ℤ V.toSubgroup A)).d n (n + 1)).hom z =
@@ -182,9 +195,9 @@ private theorem gradedCohomologyClass_eq_map {n : ℕ}
     (Subgroup.continuous_subgroupOfEquivOfLe hVU) (SmoothDiscreteTopRep.of ℤ V.toSubgroup A) _
 
 omit [U.toSubgroup.FiniteIndex] in
-/-- The twisted product from `V.subgroupOf U` to `U` of the diagonal tensor of the restriction of a
-cocycle `z` of `V` is the Evens norm of the pullback of the class of `z` along
-`V.subgroupOf U ≃ V`. -/
+/-- The twisted product from {lean}`V.subgroupOf U` to {lean}`U` of the diagonal tensor of the
+restriction of a cocycle {lean}`z` of {lean}`V` is the Evens norm of the pullback of the class of
+{lean}`z` along {lean}`V.subgroupOf U ≃ V`. -/
 private theorem coeffMap_smoothTensorInducedMulHom_smoothTensorInducedDiagonalClass
     [Fintype (U.toSubgroup ⧸ V.toSubgroup.subgroupOf U.toSubgroup)]
     {n : ℕ} (z : (TopRep.homogeneousCochains (ofDiscreteModule ℤ V.toSubgroup A)).X n)
@@ -225,10 +238,11 @@ variable [CompactSpace U.toSubgroup] [Fintype (G ⧸ U.toSubgroup)]
   [Fintype (U.toSubgroup ⧸ V.toSubgroup.subgroupOf U.toSubgroup)]
   [LinearOrder (U.toSubgroup ⧸ V.toSubgroup.subgroupOf U.toSubgroup)]
 
-/-- The outer half of transitivity: let `y` be the image under the comparison of the diagonal
-tensor of the restriction `zr` of a cocycle `z` of `V`, a cocycle of the total resolution of the
-intermediate coefficients `Ind⊗_V^U A`. Multiplying its coefficients along `t` and then taking the
-norm from `U` to `G` gives `N_U^G (N_V^U x)` for the pullback `x` of the class of `z`. -/
+/-- The outer half of transitivity: let {lean}`y` be the image under the comparison of the diagonal
+tensor of the restriction {lean}`zr` of a cocycle {lean}`z` of {lean}`V`, a cocycle of the total
+resolution of the intermediate coefficients $`\operatorname{Ind}^{\otimes}{}_V^U A`. Multiplying its
+coefficients along {lean}`t` and then taking the norm from {lean}`U` to {lean}`G` gives
+$`N_U^G(N_V^U(x))` for the pullback $`x` of the class of {lean}`z`. -/
 private theorem coeffMap_smoothTensorInducedDiagonalClass_smoothTensorInducedMulHom
     (s : U.toSubgroup.LeftTransversal) {n : ℕ}
     (z : (TopRep.homogeneousCochains (ofDiscreteModule ℤ V.toSubgroup A)).X n)
@@ -307,9 +321,9 @@ private theorem coeffMap_smoothTensorInducedDiagonalClass_smoothTensorInducedMul
       hzrinv hdzr hzrz)
 
 /-- The inner half of transitivity: by transitivity of the norm of a cocycle and compatibility of
-Evens's twisted multiplication with transitivity, the norm from `V` to `G` of the class of `z` is
-the norm from `U` to `G` of `y`, with its coefficients multiplied along `t` and then along `s`,
-after transporting the degree. -/
+Evens's twisted multiplication with transitivity, the norm from {lean}`V` to {lean}`G` of the class
+of {lean}`z` is the norm from {lean}`U` to {lean}`G` of {lean}`y`, with its coefficients multiplied
+along {lean}`t` and then along {lean}`s`, after transporting the degree. -/
 private theorem evensNormCharTwo_cochainClass_eq_degreeCast [V.toSubgroup.FiniteIndex]
     [Fintype (G ⧸ V.toSubgroup)] (s : U.toSubgroup.LeftTransversal) {n : ℕ}
     (z : (TopRep.homogeneousCochains (ofDiscreteModule ℤ V.toSubgroup A)).X n)
@@ -374,12 +388,13 @@ variable (hVU : V ≤ U)
   [CompactSpace (V.toSubgroup.subgroupOf U.toSubgroup)]
   [Fintype (U.toSubgroup ⧸ V.toSubgroup.subgroupOf U.toSubgroup)]
 
-/-- **Transitivity of the Evens norm in characteristic two.** Let `V ≤ U` be compact open
-subgroups of finite index in `G`, regard `V` as the open subgroup `V.subgroupOf U` of `U`, and let
-`A` be a discrete commutative `G`-ring in which `2 = 0`. For `x ∈ Hⁿ(V, A)`, the norm from `V` to
-`G` of `x` is the norm from `U` to `G` of the norm from `V.subgroupOf U` to `U` of the pullback of
-`x` along `V.subgroupOf U ≃ V`: `N_V^G x = N_U^G (N_V^U x)`, after transporting the degree
-`[G : U] ([U : V] n)` to `[G : V] n`. -/
+/-- *Transitivity of the Evens norm in characteristic two.* Let $`V \le U` be compact open subgroups
+of finite index in {lean}`G`, regard {lean}`V` as the open subgroup {lean}`V.subgroupOf U` of
+{lean}`U`, and let {lean}`A` be a discrete commutative {lean}`G`-ring in which $`2 = 0`. For
+$`x \in H^n(V, A)`, the norm from {lean}`V` to {lean}`G` of {lean}`x` is the norm from {lean}`U` to
+{lean}`G` of the norm from {lean}`V.subgroupOf U` to {lean}`U` of the pullback of {lean}`x` along
+{lean}`V.subgroupOf U ≃ V`: $`N_V^G(x) = N_U^G(N_V^U(x))`, after transporting the degree
+$`[G : U]([U : V] n)` to $`[G : V] n`. -/
 theorem evensNormCharTwo_trans {n : ℕ}
     (x : continuousCohomology n (ofDiscreteModule ℤ V.toSubgroup A)) :
     V.evensNormCharTwo A hA x =
@@ -449,28 +464,29 @@ section TrivialF2
 
 attribute [local instance] TopRep.distribMulAction TopRep.smulCommClass
 
-/-- The ring isomorphism between the carriers of the trivial `𝔽₂` objects of `H` and of `K`. -/
+/-- The ring isomorphism between the carriers of the trivial $`\mathbb{F}_2` objects of {lean}`H`
+and of {lean}`K`. -/
 private noncomputable def trivialF2RingHom (H K : Type u) [Monoid H] [Monoid K] :
     (trivialF2 H).V →+* (trivialF2 K).V :=
   (trivialF2RingEquiv K).symm.toRingHom.comp (trivialF2RingEquiv H).toRingHom
 
 omit [Group G] [TopologicalSpace G] [IsTopologicalGroup G] in
-/-- `trivialF2RingHom` preserves the underlying element of `𝔽₂`. -/
+/-- {name}`trivialF2RingHom` preserves the underlying element of $`\mathbb{F}_2`. -/
 private theorem trivialF2Equiv_trivialF2RingHom (H K : Type u) [Monoid H] [Monoid K]
     (b : (trivialF2 H).V) : trivialF2Equiv K (trivialF2RingHom H K b) = trivialF2Equiv H b := by
   rw [← coe_trivialF2RingEquiv, ← coe_trivialF2RingEquiv]
   exact (trivialF2RingEquiv K).apply_symm_apply _
 
 omit [IsTopologicalGroup G] in
-/-- `trivialF2RingHom` is equivariant for the trivial actions of `U`. -/
+/-- {name}`trivialF2RingHom` is equivariant for the trivial actions of {lean}`U`. -/
 private theorem trivialF2RingHom_smul (U : OpenSubgroup G) (u : U.toSubgroup)
     (a : (trivialF2 G).V) :
     trivialF2RingHom G U.toSubgroup (u • a) = u • trivialF2RingHom G U.toSubgroup a := by
   simp only [Subgroup.smul_def, TopRep.distribMulAction_smul, trivialF2_ρ_apply_apply]
 
-/-- Over `U`, the identification of the coefficients `(trivialF2 G).V` with `trivialF2 U` is the
-change of coefficient ring along `trivialF2RingHom`, followed by the identification of
-`(trivialF2 U).V` with `trivialF2 U`. -/
+/-- Over {lean}`U`, the identification of the coefficients {lean}`(trivialF2 G).V` with
+{lean}`trivialF2 U` is the change of coefficient ring along {name}`trivialF2RingHom`, followed by
+the identification of {lean}`(trivialF2 U).V` with {lean}`trivialF2 U`. -/
 private theorem eqToHom_ofDiscreteModule_subgroup_trivialF2 (U : OpenSubgroup G) (k : ℕ) :
     eqToHom (congrArg (continuousCohomology k)
       (ofDiscreteModule_subgroup_trivialF2 G U.toSubgroup)) =
@@ -502,9 +518,10 @@ private theorem eqToHom_ofDiscreteModule_subgroup_trivialF2 (U : OpenSubgroup G)
   exact (trivialF2Equiv_trivialF2RingHom G U.toSubgroup a).symm.trans
     (congrArg (trivialF2Equiv U.toSubgroup) hp).symm
 
-/-- Pulling back along `V.subgroupOf U ≃ V` by the identity of `(trivialF2 G).V` and then changing
-the coefficient ring to `(trivialF2 U).V` is the pullback with trivial `𝔽₂` coefficients, read
-through the identifications of the coefficient objects with the trivial `𝔽₂` objects. -/
+/-- Pulling back along {lean}`V.subgroupOf U ≃ V` by the identity of {lean}`(trivialF2 G).V` and
+then changing the coefficient ring to {lean}`(trivialF2 U).V` is the pullback with trivial
+$`\mathbb{F}_2` coefficients, read through the identifications of the coefficient objects with the
+trivial $`\mathbb{F}_2` objects. -/
 private theorem map_comp_map_comp_eqToHom (hVU : V.toSubgroup ≤ U.toSubgroup) (n : ℕ) :
     _root_.ContinuousCohomology.resMap
         (Subgroup.subgroupOfContinuousMulEquivOfLe hVU).toContinuousMonoidHom
@@ -565,11 +582,12 @@ variable (hVU : V ≤ U)
   [CompactSpace (V.toSubgroup.subgroupOf U.toSubgroup)]
   [Fintype (U.toSubgroup ⧸ V.toSubgroup.subgroupOf U.toSubgroup)]
 
-/-- **Transitivity of the Evens norm.** Let `V ≤ U` be compact open subgroups of finite index in
-`G`, and regard `V` as the open subgroup `V.subgroupOf U` of `U`. For `x ∈ Hⁿ(V, 𝔽₂)`, the norm
-from `V` to `G` of `x` is the norm from `U` to `G` of the norm from `V.subgroupOf U` to `U` of the
-pullback of `x` along `V.subgroupOf U ≃ V`: `N_V^G x = N_U^G (N_V^U x)`, after transporting the
-degree `[G : U] ([U : V] n)` to `[G : V] n`. -/
+/-- *Transitivity of the Evens norm.* Let $`V \le U` be compact open subgroups of finite index in
+{lean}`G`, and regard {lean}`V` as the open subgroup {lean}`V.subgroupOf U` of {lean}`U`. For
+$`x \in H^n(V, \mathbb{F}_2)`, the norm from {lean}`V` to {lean}`G` of {lean}`x` is the norm from
+{lean}`U` to {lean}`G` of the norm from {lean}`V.subgroupOf U` to {lean}`U` of the pullback of
+{lean}`x` along {lean}`V.subgroupOf U ≃ V`: $`N_V^G(x) = N_U^G(N_V^U(x))`, after transporting the
+degree $`[G : U]([U : V] n)` to $`[G : V] n`. -/
 theorem evensNorm_trans {n : ℕ} (x : continuousCohomology n (trivialF2 V.toSubgroup)) :
     V.evensNorm x =
       (ContinuousCohomology.degreeCast (trivialF2 G) (by

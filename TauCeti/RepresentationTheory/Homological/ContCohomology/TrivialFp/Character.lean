@@ -7,46 +7,51 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.TrivialFp.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.TrivialFp.Explicit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homogeneous cocycle of a character and its cup products
 
-A continuous character `χ : G → 𝔽_p` of a topological group `G` is a homogeneous one-cocycle
-`(g₀, g₁) ↦ χ (g₀⁻¹ g₁)` with trivial `𝔽_p` coefficients (`TauCeti.characterCocycle`), and its
-class is the class attached to `χ` by the identification
-`TauCeti.cohomFpLinearEquivContinuousZModDual` of `H¹(G, 𝔽_p)` with the continuous `𝔽_p`-dual of
-`G` (`TauCeti.cohomFpLinearEquivContinuousZModDual_symm_apply`). This gives every class of
-`H¹(G, 𝔽_p)` an explicit representative on Mathlib's homogeneous cochains, on which the cup product
-`H¹ × H¹ → H²` of `TauCeti.cupFp` is computed by the Alexander–Whitney formula
-`(χ ⌣ ψ) g₀ g₁ g₂ = χ (g₀⁻¹ g₁) ψ (g₁⁻¹ g₂)`.
+A continuous character $`\chi : G \to \mathbb{F}_p` of a topological group $`G` is a homogeneous
+one-cocycle $`(g_0, g_1) \mapsto \chi(g_0^{-1} g_1)` with trivial $`\mathbb{F}_p` coefficients
+({forward}`TauCeti.characterCocycle`), and its class is the class attached to $`\chi` by the
+identification {name}`TauCeti.cohomFpLinearEquivContinuousZModDual` of $`H^1(G, \mathbb{F}_p)` with
+the continuous $`\mathbb{F}_p`-dual of $`G`
+({forward}`TauCeti.cohomFpLinearEquivContinuousZModDual_symm_apply`). This gives every class of
+$`H^1(G, \mathbb{F}_p)` an explicit representative on Mathlib's homogeneous cochains, on which the
+cup product $`H^1 \times H^1 \to H^2` of {name}`TauCeti.cupFp` is computed by the Alexander–Whitney
+formula $`(\chi \smile \psi)(g_0, g_1, g_2) = \chi(g_0^{-1} g_1) \psi(g_1^{-1} g_2)`.
 
-The one consequence drawn here is a **symmetry test for the vanishing of a cup product**: the
-coboundary of an invariant one-cochain `w`, evaluated at `(1, x, xy)`, is
-`w 1 y - w 1 (xy) + w 1 x`, which is unchanged by exchanging `x` and `y` when they commute. So if
-`a ⌣ b = 0` in `H²(G, 𝔽_p)` for classes `a, b` of `H¹(G, 𝔽_p)` with characters `χ, ψ`, then
-`χ(x) ψ(y) = χ(y) ψ(x)` for all commuting `x, y ∈ G` (`TauCeti.mul_eq_mul_of_cupFp_eq_zero`).
-Contrapositively, two characters that are not proportional on a pair of commuting elements have a
-nonzero cup product; this is how the cup product of an abelian pro-`p` group such as `ℤ_p × ℤ_p` is
-shown to be nondegenerate.
+The one consequence drawn here is a *symmetry test for the vanishing of a cup product*: the
+coboundary of an invariant one-cochain $`w`, evaluated at $`(1, x, xy)`, is
+$`w(1, y) - w(1, xy) + w(1, x)`, which is unchanged by exchanging $`x` and $`y` when they commute.
+So if $`a \smile b = 0` in $`H^2(G, \mathbb{F}_p)` for classes $`a, b` of $`H^1(G, \mathbb{F}_p)`
+with characters $`\chi, \psi`, then $`\chi(x) \psi(y) = \chi(y) \psi(x)` for all commuting
+$`x, y \in G` ({forward}`TauCeti.mul_eq_mul_of_cupFp_eq_zero`). Contrapositively, two characters
+that are not proportional on a pair of commuting elements have a nonzero cup product; this is how
+the cup product of an abelian pro-$`p` group such as $`\mathbb{Z}_p \times \mathbb{Z}_p` is shown to
+be nondegenerate.
 
 ## Main definitions
 
-* `TauCeti.characterCochain`, `TauCeti.characterCocycle`: the homogeneous one-cocycle
-  `(g₀, g₁) ↦ χ (g₀⁻¹ g₁)` of a continuous character `χ`.
+* {forward}`TauCeti.characterCochain`, {forward}`TauCeti.characterCocycle`: the homogeneous
+  one-cocycle $`(g_0, g_1) \mapsto \chi(g_0^{-1} g_1)` of a continuous character $`\chi`.
 
 ## Main results
 
-* `TauCeti.cohomFpLinearEquivContinuousZModDual_symm_apply`: the class attached to a character is
-  the class of its homogeneous cocycle.
-* `TauCeti.cohomFpLinearEquivContinuousZModDual_cohomFpMap`: pullback of degree-one classes is
-  precomposition of their characters.
-* `TauCeti.mul_eq_mul_of_cupFp_eq_zero`: if `a ⌣ b = 0` then the characters `χ, ψ` of `a, b`
-  satisfy `χ(x) ψ(y) = χ(y) ψ(x)` for commuting `x` and `y`.
+* {forward}`TauCeti.cohomFpLinearEquivContinuousZModDual_symm_apply`: the class attached to a
+  character is the class of its homogeneous cocycle.
+* {forward}`TauCeti.cohomFpLinearEquivContinuousZModDual_cohomFpMap`: pullback of degree-one classes
+  is precomposition of their characters.
+* {forward}`TauCeti.mul_eq_mul_of_cupFp_eq_zero`: if $`a \smile b = 0` then the characters
+  $`\chi, \psi` of $`a, b` satisfy $`\chi(x) \psi(y) = \chi(y) \psi(x)` for commuting $`x` and $`y`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., I §1.4.
-* J.-P. Serre, *Galois Cohomology*, Springer (1997), Chapter I, §4.5.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., I §1.4.
+* J.-P. Serre, _Galois Cohomology_, Springer (1997), Chapter I, §4.5.
 -/
 
 public section
@@ -61,16 +66,16 @@ variable (p : ℕ) {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGro
 
 /-! ### Homogeneous cochains with trivial coefficients -/
 
-/-- A homogeneous one-cochain with trivial coefficients is determined by its values at `(1, g)`:
-`a g₀ g₁ = a 1 (g₀⁻¹ g₁)`. -/
+/-- A homogeneous one-cochain with trivial coefficients is determined by its values at $`(1, g)`:
+$`a g_0 g_1 = a 1 (g_0^{-1} g_1)`. -/
 theorem homogeneousCochains_trivialFp_one_apply_eq (a : (homogeneousCochains (trivialFp p G)).X 1)
     (g₀ g₁ : G) : a.val g₀ g₁ = a.val 1 (g₀⁻¹ * g₁) := by
   rw [homogeneousCochains.apply_eq_ρ_apply_one, trivialFp_ρ_apply_apply]
 
 /-! ### The cocycle of a character -/
 
-/-- The homogeneous one-cochain `(g₀, g₁) ↦ χ (g₀⁻¹ g₁)` of a continuous character `χ : G → 𝔽_p`,
-with trivial `𝔽_p` coefficients. -/
+/-- The homogeneous one-cochain $`(g_0, g_1) \mapsto \chi(g_0^{-1} g_1)` of a continuous character
+$`\chi : G \to \mathbb{F}_p`, with trivial $`\mathbb{F}_p` coefficients. -/
 noncomputable def characterCochain (χ : continuousZModDual p G) :
     (homogeneousCochains (trivialFp p G)).X 1 :=
   ⟨ContinuousMap.curry ⟨fun q : G × G ↦
@@ -83,7 +88,8 @@ noncomputable def characterCochain (χ : continuousZModDual p G) :
         ContinuousMap.curry_apply, ContinuousMap.coe_mk]
       rw [mul_inv_rev, inv_inv, mul_assoc, mul_inv_cancel_left]⟩
 
-/-- The value of the cochain of `χ` at `(g₀, g₁)` is `χ (g₀⁻¹ g₁)`, lifted to the coefficients. -/
+/-- The value of the cochain of {lean}`χ` at $`(g_0, g_1)` is $`\chi(g_0^{-1} g_1)`, lifted to the
+coefficients. -/
 -- Not a `simp` lemma: the carrier of the homogeneous cochains is the iterated function space
 -- `C(G, C(G, X.V))` only after unfolding the coinduction, which `simp` does not do when matching
 -- the left-hand side; use it with `rw`.
@@ -107,12 +113,13 @@ theorem d_characterCochain (χ : continuousZModDual p G) :
   rw [h, toAdd_mul]
   abel
 
-/-- The homogeneous one-cocycle `(g₀, g₁) ↦ χ (g₀⁻¹ g₁)` of a continuous character `χ : G → 𝔽_p`. -/
+/-- The homogeneous one-cocycle $`(g_0, g_1) \mapsto \chi(g_0^{-1} g_1)` of a continuous character
+$`\chi : G \to \mathbb{F}_p`. -/
 noncomputable def characterCocycle (χ : continuousZModDual p G) : cocycles (trivialFp p G) 1 :=
   (homogeneousCochains (trivialFp p G)).cyclesMkOfEq (characterCochain p χ) (1 + 1)
     (CochainComplex.next ℕ 1) (d_characterCochain p χ)
 
-/-- The underlying cochain of the cocycle of `χ` is `characterCochain p χ`. -/
+/-- The underlying cochain of the cocycle of {lean}`χ` is {lean}`characterCochain p χ`. -/
 -- Not a `simp` lemma: `simp` rewrites the ambient object
 -- `(homogeneousCochains (trivialFp p G)).X 1` on the left-hand side through
 -- `CategoryTheory.Functor.mapHomologicalComplex_obj_X`, so the statement is not in `simp`-normal
@@ -124,7 +131,7 @@ theorem iCycles_characterCocycle (χ : continuousZModDual p G) :
 
 /-! ### The class of a character -/
 
-/-- The character attached to the class of the homogeneous cocycle of `χ` is `χ`. -/
+/-- The character attached to the class of the homogeneous cocycle of {lean}`χ` is {lean}`χ`. -/
 @[simp]
 theorem cohomFpLinearEquivContinuousZModDual_π_characterCocycle (χ : continuousZModDual p G) :
     cohomFpLinearEquivContinuousZModDual p G (π (trivialFp p G) 1 (characterCocycle p χ)) = χ := by
@@ -134,9 +141,10 @@ theorem cohomFpLinearEquivContinuousZModDual_π_characterCocycle (χ : continuou
   rw [cohomFpLinearEquivContinuousZModDual_π_apply, iCycles_characterCocycle,
     characterCochain_apply, inv_one, one_mul, LinearEquiv.apply_symm_apply]
 
-/-- **The class of a character** is the class of its homogeneous cocycle `(g₀, g₁) ↦ χ (g₀⁻¹ g₁)`:
-the inverse of `TauCeti.cohomFpLinearEquivContinuousZModDual`, computed on Mathlib's homogeneous
-cochains, which is the form a cup-product computation consumes. -/
+/-- *The class of a character* is the class of its homogeneous cocycle
+$`(g_0, g_1) \mapsto \chi(g_0^{-1} g_1)`: the inverse of
+{name}`TauCeti.cohomFpLinearEquivContinuousZModDual`, computed on Mathlib's homogeneous cochains,
+which is the form a cup-product computation consumes. -/
 -- Not a `simp` lemma: the inverse identification is the intended normal form of the class of a
 -- character, and this lemma unfolds it to a representative.
 theorem cohomFpLinearEquivContinuousZModDual_symm_apply (χ : continuousZModDual p G) :
@@ -196,11 +204,12 @@ theorem cohomFpLinearEquivContinuousZModDual_cohomFpMap (f : H →ₜ* G)
 
 /-! ### The symmetry test for the cup product -/
 
-/-- **A vanishing cup product forces a symmetry on commuting elements.** Let `χ` and `ψ` be the
-characters of the classes `a` and `b` of `H¹(G, 𝔽_p)`. If `a ⌣ b = 0` in `H²(G, 𝔽_p)`, then
-`χ(x) ψ(y) = χ(y) ψ(x)` for every pair of commuting elements `x, y` of `G`. Indeed the cup product
-is then the coboundary of an invariant one-cochain `w`, whose value at `(1, x, xy)` is
-`w 1 y - w 1 (xy) + w 1 x`, which is symmetric in `x` and `y` when `xy = yx`. -/
+/-- *A vanishing cup product forces a symmetry on commuting elements.* Let $`\chi` and $`\psi` be
+the characters of the classes {lean}`a` and {lean}`b` of $`H^1(G, \mathbb{F}_p)`. If
+$`a \smile b = 0` in $`H^2(G, \mathbb{F}_p)`, then $`\chi(x) \psi(y) = \chi(y) \psi(x)` for every
+pair of commuting elements $`x, y` of {lean}`G`. Indeed the cup product is then the coboundary of an
+invariant one-cochain $`w`, whose value at $`(1, x, xy)` is $`w(1, y) - w(1, xy) + w(1, x)`, which
+is symmetric in {lean}`x` and {lean}`y` when $`xy = yx`. -/
 theorem mul_eq_mul_of_cupFp_eq_zero {a b : cohomFp p G 1} (h : cupFp p G a b = 0) {x y : G}
     (hxy : Commute x y) :
     Multiplicative.toAdd (Additive.toMul (cohomFpLinearEquivContinuousZModDual p G a) x) *

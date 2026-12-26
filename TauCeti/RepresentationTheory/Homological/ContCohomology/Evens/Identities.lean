@@ -12,58 +12,64 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Evens.Inde
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Evens.Norm.OfRestriction
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Evens.Polarization
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Evens.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index-two Evens identities on canonical cohomology
 
-Let `U` be an open subgroup of index two in a topological group `G` and let
-`α : U → 𝔽₂` be a continuous homomorphism, with canonical class `[α] ∈ H¹(U, 𝔽₂)`. The graph
-class `TauCeti.ContCohomology.graphClass` of `α` is the value `N^{Ev}[α] ∈ H²(G, 𝔽₂)` of the
-index-two Evens norm. This file reads three of its characterizing identities, proved on explicit
-cocycles in the neighbouring files, in Mathlib's canonical continuous cohomology, against the
-canonical operations: restriction `TauCeti.trivialF2ResMap`, corestriction
-`TauCeti.trivialF2CorMap`, the cup product of `TauCeti.trivialF2TopPairing`, the choice-free
-conjugation `OpenSubgroup.evensConj` and the character class `OpenSubgroup.indexTwoCharacterClass`:
+Let $`U` be an open subgroup of index two in a topological group $`G` and let
+$`\alpha : U \to \mathbb{F}_2` be a continuous homomorphism, with canonical class
+$`[\alpha] \in H^1(U, \mathbb{F}_2)`. The graph class {name}`TauCeti.ContCohomology.graphClass` of
+$`\alpha` is the value $`N^{Ev}[\alpha] \in H^2(G, \mathbb{F}_2)` of the index-two Evens norm. This
+file reads three of its characterizing identities, proved on explicit cocycles in the neighbouring
+files, in Mathlib's canonical continuous cohomology, against the canonical operations: restriction
+{name}`TauCeti.trivialF2ResMap`, corestriction {name}`TauCeti.trivialF2CorMap`, the cup product of
+{name}`TauCeti.trivialF2TopPairing`, the choice-free conjugation {name}`OpenSubgroup.evensConj` and
+the character class {name}`OpenSubgroup.indexTwoCharacterClass`:
 
-```text
+```
 res_U N^{Ev}[α]                          = [α] ⌣ (s · [α]),
 N^{Ev}[α + β] - N^{Ev}[α] - N^{Ev}[β]    = cor ([α] ⌣ (s · [β])),
 N^{Ev}[y|_U]                             = [y] ⌣ [y] + χ_U ⌣ [y]      (y : G → 𝔽₂).
 ```
 
 The degree-one classes are those of the explicit cocycles
-`TauCeti.ContCohomology.evensHomCocycleAmbient` and `TauCeti.ContCohomology.evensHomCocycle`,
-read through the degree-one comparison and the identification of the coefficient object with the
-trivial `𝔽₂` object, which is how the restriction, corestriction, cup and conjugation comparisons
-present them. Each identity is the image of its explicit counterpart under the degree-two
-comparison, once restriction, corestriction, the cup product and the conjugation are known to
-commute with the comparisons.
+{name}`TauCeti.ContCohomology.evensHomCocycleAmbient` and
+{name}`TauCeti.ContCohomology.evensHomCocycle`, read through the degree-one comparison and the
+identification of the coefficient object with the trivial $`\mathbb{F}_2` object, which is how the
+restriction, corestriction, cup and conjugation comparisons present them. Each identity is the image
+of its explicit counterpart under the degree-two comparison, once restriction, corestriction, the
+cup product and the conjugation are known to commute with the comparisons.
 
 The same three identities are then stated for the norm
-`TauCeti.ContCohomology.evensNormIndexTwo : H¹(U, 𝔽₂) → H²(G, 𝔽₂)` on arbitrary classes, with no
-homomorphism in the statement. Every class of `H¹(U, 𝔽₂)` is the `homClass` of a continuous
-homomorphism, and that class is the one the graph-class identities are stated with
-(`homClass_eq_evensHomCocycleAmbient`).
+{name}`TauCeti.ContCohomology.evensNormIndexTwo`, a map
+$`H^1(U, \mathbb{F}_2) \to H^2(G, \mathbb{F}_2)`, on arbitrary classes, with no homomorphism in
+the statement. Every class of $`H^1(U, \mathbb{F}_2)` is the
+{forward_lean (ns := TauCeti.ContCohomology)}`homClass` of a continuous homomorphism, and that class
+is the one the graph-class identities are stated with
+({forward (full := TauCeti.ContCohomology.homClass_eq_evensHomCocycleAmbient)}`homClass_eq_evensHomCocycleAmbient`).
 
 ## Main results
 
-* `TauCeti.ContCohomology.trivialF2ResMap_graphClass`: restriction of the graph class is the cup
-  of `[α]` with its conjugate.
-* `TauCeti.ContCohomology.graphClass_polarization`: the failure of additivity of the graph class
-  is the corestriction of the cup of `[α]` with the conjugate of `[β]`.
-* `TauCeti.ContCohomology.graphClass_comp_subtype`: the graph class of a restricted homomorphism
-  is `[y] ⌣ [y] + χ_U ⌣ [y]`.
-* `TauCeti.ContCohomology.trivialF2ResMap_evensNormIndexTwo`,
-  `TauCeti.ContCohomology.evensNormIndexTwo_polarization`,
-  `TauCeti.ContCohomology.evensNormIndexTwo_trivialF2ResMap`: the same three identities for the
-  index-two Evens norm of a class.
+* {forward}`TauCeti.ContCohomology.trivialF2ResMap_graphClass`: restriction of the graph class is
+  the cup of $`[\alpha]` with its conjugate.
+* {forward}`TauCeti.ContCohomology.graphClass_polarization`: the failure of additivity of the graph
+  class is the corestriction of the cup of $`[\alpha]` with the conjugate of $`[\beta]`.
+* {forward}`TauCeti.ContCohomology.graphClass_comp_subtype`: the graph class of a restricted
+  homomorphism is $`[y] \smile [y] + \chi_U \smile [y]`.
+* {forward}`TauCeti.ContCohomology.trivialF2ResMap_evensNormIndexTwo`,
+  {forward}`TauCeti.ContCohomology.evensNormIndexTwo_polarization`,
+  {forward}`TauCeti.ContCohomology.evensNormIndexTwo_trivialF2ResMap`: the same three identities for
+  the index-two Evens norm of a class.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*, Trans. Amer.
-  Math. Soc. **108** (1963), 54–65.
-* A. Kozlowski, *The Evens–Kahn formula for the total Stiefel–Whitney class*, Proc. Amer. Math.
-  Soc. **91** (1984), 309–313, Lemma 2.4.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_, Trans. Amer.
+  Math. Soc. *108* (1963), 54–65.
+* A. Kozlowski, _The Evens–Kahn formula for the total Stiefel–Whitney class_, Proc. Amer. Math.
+  Soc. *91* (1984), 309–313, Lemma 2.4.
 -/
 
 public section
@@ -78,12 +84,12 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 attribute [local instance] TopRep.distribMulAction TopRep.smulCommClass
 
-/-- **The ambient-coefficient class of a homomorphism on a subgroup is its `homClass`.** For a
-subgroup `U` and a continuous homomorphism `α : U → 𝔽₂`, the explicit class of
-`evensHomCocycleAmbient U α`, valued in the carrier of `trivialF2 G` and read in
-`continuousCohomology 1 (trivialF2 U)` through `ofDiscreteModule_subgroup_trivialF2`, is
-`homClass U α`. This is the form in which restriction, corestriction, the cup product and
-`OpenSubgroup.evensConj` present degree-one classes of `U`. -/
+/-- *The ambient-coefficient class of a homomorphism on a subgroup is its {name}`homClass`.* For a
+subgroup {lean}`U` and a continuous homomorphism $`\alpha : U \to \mathbb{F}_2`, the explicit class
+of {lean}`evensHomCocycleAmbient U α`, valued in the carrier of {lean}`trivialF2 G` and read in
+{lean}`continuousCohomology 1 (trivialF2 U)` through {name}`ofDiscreteModule_subgroup_trivialF2`, is
+{lean}`homClass U α`. This is the form in which restriction, corestriction, the cup product and
+{name}`OpenSubgroup.evensConj` present degree-one classes of {lean}`U`. -/
 theorem homClass_eq_evensHomCocycleAmbient (U : Subgroup G)
     (α : U →* Multiplicative (ZMod 2)) (hα : Continuous α) :
     homClass U α hα =
@@ -107,10 +113,10 @@ theorem homClass_eq_evensHomCocycleAmbient (U : Subgroup G)
     homogeneous1_apply, Subgroup.smul_def, TopRep.distribMulAction_smul, trivialF2_ρ_apply_apply,
     trivialF2Equiv_apply]
 
-/-- **The norm of a restricted class, on canonical cohomology.** For an open subgroup `U` of index
-two and a continuous homomorphism `y : G → 𝔽₂`, the graph class of `y|_U` is
-`[y] ⌣ [y] + χ_U ⌣ [y]` in `H²(G, 𝔽₂)`, where `[y]` is the canonical class of `y` and `χ_U` the
-class of the character of `U`. -/
+/-- *The norm of a restricted class, on canonical cohomology.* For an open subgroup {lean}`U` of
+index two and a continuous homomorphism $`y : G \to \mathbb{F}_2`, the graph class of $`y|_U` is
+$`[y] \smile [y] + \chi_U \smile [y]` in $`H^2(G, \mathbb{F}_2)`, where $`[y]` is the canonical
+class of {lean}`y` and $`\chi_U` the class of the character of {lean}`U`. -/
 theorem graphClass_comp_subtype [LocallyCompactSpace G] (U : OpenSubgroup G)
     (hU : U.toSubgroup.index = 2) (y : G →* Multiplicative (ZMod 2)) (hy : Continuous y) :
     graphClass U hU (y.comp U.toSubgroup.subtype) (hy.comp continuous_subtypeVal) =
@@ -136,9 +142,9 @@ theorem graphClass_comp_subtype [LocallyCompactSpace G] (U : OpenSubgroup G)
     trivialF2TopPairing_cup_one_one_explicitH1]
   rw [h]
 
-/-- **The index-two Evens norm of a restricted class.** For an open subgroup `U` of index two and
-`y ∈ H¹(G, 𝔽₂)`, `N^{Ev}(res_U y) = y ⌣ y + χ_U ⌣ y` in `H²(G, 𝔽₂)`, where `χ_U` is the class of
-the character of `U`. -/
+/-- *The index-two Evens norm of a restricted class.* For an open subgroup {lean}`U` of index two
+and $`y \in H^1(G, \mathbb{F}_2)`, $`N^{Ev}(\operatorname{res}_U y) = y \smile y + \chi_U \smile y`
+in $`H^2(G, \mathbb{F}_2)`, where $`\chi_U` is the class of the character of {lean}`U`. -/
 theorem evensNormIndexTwo_trivialF2ResMap [LocallyCompactSpace G] (U : OpenSubgroup G)
     (hU : U.toSubgroup.index = 2) (y : continuousCohomology 1 (trivialF2 G)) :
     evensNormIndexTwo U hU (trivialF2ResMap G U.toSubgroup 1 y) =
@@ -150,10 +156,11 @@ theorem evensNormIndexTwo_trivialF2ResMap [LocallyCompactSpace G] (U : OpenSubgr
 
 variable [CompactSpace G] [TotallyDisconnectedSpace G]
 
-/-- **Restriction of the graph class, on canonical cohomology.** For an open subgroup `U` of index
-two in a profinite group `G` and a continuous homomorphism `α : U → 𝔽₂` with canonical class
-`[α] ∈ H¹(U, 𝔽₂)`, restriction to `U` of the graph class of `α` is the cup product of `[α]` with
-its conjugate `OpenSubgroup.evensConj`. -/
+/-- *Restriction of the graph class, on canonical cohomology.* For an open subgroup {lean}`U` of
+index two in a profinite group {lean}`G` and a continuous homomorphism
+$`\alpha : U \to \mathbb{F}_2` with canonical class $`[\alpha] \in H^1(U, \mathbb{F}_2)`,
+restriction to {lean}`U` of the graph class of {lean}`α` is the cup product of $`[\alpha]` with its
+conjugate {name}`OpenSubgroup.evensConj`. -/
 theorem trivialF2ResMap_graphClass (U : OpenSubgroup G) (hU : U.toSubgroup.index = 2)
     (α : U.toSubgroup →* Multiplicative (ZMod 2)) (hα : Continuous α) :
     trivialF2ResMap G U.toSubgroup 2 (graphClass U hU α hα) =
@@ -182,9 +189,10 @@ theorem trivialF2ResMap_graphClass (U : OpenSubgroup G) (hU : U.toSubgroup.index
     trivialF2TopPairing_cup_one_one_explicitH1_subgroup]
   exact h
 
-/-- **Restriction of the index-two Evens norm.** For an open subgroup `U` of index two in a
-profinite group `G` and `x ∈ H¹(U, 𝔽₂)`, `res_U N^{Ev}(x) = x ⌣ (s · x)`, the conjugate `s · x`
-being the choice-free `OpenSubgroup.evensConj`. -/
+/-- *Restriction of the index-two Evens norm.* For an open subgroup {lean}`U` of index two in a
+profinite group {lean}`G` and $`x \in H^1(U, \mathbb{F}_2)`,
+$`\operatorname{res}_U N^{Ev}(x) = x \smile (s \cdot x)`, the conjugate $`s \cdot x` being the
+choice-free {name}`OpenSubgroup.evensConj`. -/
 theorem trivialF2ResMap_evensNormIndexTwo (U : OpenSubgroup G) (hU : U.toSubgroup.index = 2)
     (x : continuousCohomology 1 (trivialF2 U.toSubgroup)) :
     trivialF2ResMap G U.toSubgroup 2 (evensNormIndexTwo U hU x) =
@@ -193,12 +201,14 @@ theorem trivialF2ResMap_evensNormIndexTwo (U : OpenSubgroup G) (hU : U.toSubgrou
   rw [evensNormIndexTwo_homClass, homClass_eq_evensHomCocycleAmbient]
   exact trivialF2ResMap_graphClass U hU α hα
 
-/-- **Polarization of the graph class, on canonical cohomology.** For an open subgroup `U` of
-index two in a profinite group `G` and continuous homomorphisms `α β : U → 𝔽₂` with canonical
-classes `[α], [β] ∈ H¹(U, 𝔽₂)`, the failure of additivity of the graph class,
-`N^{Ev}[α + β] - N^{Ev}[α] - N^{Ev}[β]`, is the corestriction of the cup product of `[α]` with
-the conjugate `OpenSubgroup.evensConj` of `[β]`. The sum `α + β` is written `α * β`, the
-pointwise product in `Multiplicative (ZMod 2)`. -/
+/-- *Polarization of the graph class, on canonical cohomology.* For an open subgroup {lean}`U` of
+index two in a profinite group {lean}`G` and continuous homomorphisms
+$`\alpha \beta : U \to \mathbb{F}_2` with canonical classes
+$`[\alpha], [\beta] \in H^1(U, \mathbb{F}_2)`, the failure of additivity of the graph class,
+$`N^{Ev}[\alpha + \beta] - N^{Ev}[\alpha] - N^{Ev}[\beta]`, is the corestriction of the cup product
+of $`[\alpha]` with the conjugate {name}`OpenSubgroup.evensConj` of $`[\beta]`. The sum
+$`\alpha + \beta` is written $`\alpha \cdot \beta`, the pointwise product in
+{lean}`Multiplicative (ZMod 2)`. -/
 theorem graphClass_polarization (U : OpenSubgroup G) (hU : U.toSubgroup.index = 2)
     (α β : U.toSubgroup →* Multiplicative (ZMod 2)) (hα : Continuous α) (hβ : Continuous β) :
     letI : U.toSubgroup.FiniteIndex := ⟨by omega⟩
@@ -230,10 +240,10 @@ theorem graphClass_polarization (U : OpenSubgroup G) (hU : U.toSubgroup.index = 
     trivialF2CorMap_explicitH2AddEquivContinuousCohomology]
   rw [h]
 
-/-- **Polarization of the index-two Evens norm.** For an open subgroup `U` of index two in a
-profinite group `G` and `x, y ∈ H¹(U, 𝔽₂)`, the failure of additivity
-`N^{Ev}(x + y) - N^{Ev}(x) - N^{Ev}(y)` is the corestriction of `x ⌣ (s · y)`, with the
-**conjugate** `OpenSubgroup.evensConj` of `y`. -/
+/-- *Polarization of the index-two Evens norm.* For an open subgroup {lean}`U` of index two in a
+profinite group {lean}`G` and $`x, y \in H^1(U, \mathbb{F}_2)`, the failure of additivity
+$`N^{Ev}(x + y) - N^{Ev}(x) - N^{Ev}(y)` is the corestriction of $`x \smile (s \cdot y)`, with the
+*conjugate* {name}`OpenSubgroup.evensConj` of {lean}`y`. -/
 theorem evensNormIndexTwo_polarization (U : OpenSubgroup G) (hU : U.toSubgroup.index = 2)
     (x y : continuousCohomology 1 (trivialF2 U.toSubgroup)) :
     letI : U.toSubgroup.FiniteIndex := ⟨by omega⟩

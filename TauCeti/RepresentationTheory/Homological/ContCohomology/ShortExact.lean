@@ -11,114 +11,149 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDisc
 public import TauCeti.Topology.Algebra.Group.Quotient.Basic
 public import TauCeti.Topology.Algebra.GroupAction.InternalHom.Basic
 import TauCeti.Topology.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Short exact sequences of discrete modules, and the low-degree connecting maps
 
-A short exact sequence `0 → A → B → C → 0` of **discrete** `G`-modules induces short exact
-sequences of *continuous* cochains
+A short exact sequence $`0 \to A \to B \to C \to 0` of *discrete* $`G`-modules induces short exact
+sequences of _continuous_ cochains
 
-```text
+```
 0 → Cⁿ(G, A) → Cⁿ(G, B) → Cⁿ(G, C) → 0,
 ```
 
-and hence connecting homomorphisms `δ⁰ : H⁰(G, C) → H¹(G, A)` and `δ¹ : H¹(G, C) → H²(G, A)` on
-the explicit low-degree complex of
-`TauCeti/RepresentationTheory/Homological/ContCohomology/LowDegree.lean`. This file builds both.
+and hence connecting homomorphisms $`\delta^0 : H^0(G, C) \to H^1(G, A)` and
+$`\delta^1 : H^1(G, C) \to H^2(G, A)` on the explicit low-degree complex of
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree`. This file builds both.
 
 Discreteness of the coefficients is used twice, once at each of the two ends of the sequence.
-Discreteness of `C` gives surjectivity on cochains: a continuous cochain into `C` is locally
-constant, so composing it with *any* set-theoretic section of `B → C` is still continuous
-(`TauCeti.exists_continuous_lift`). Discreteness of `B` gives exactness in the middle: every
-function out of `B` is continuous, so the retraction onto the image of `incl` is continuous, and a
-continuous cochain into `B` that the projection kills retracts to a *continuous* cochain into `A`
-(`TauCeti.ContCohomology.DiscreteShortExact.exists_continuous_incl_comp_eq`, whence
-`C1_map_incl_eq_inf_ker`). Cocycle conditions descend along `incl` because an injection into a
+Discreteness of $`C` gives surjectivity on cochains: a continuous cochain into $`C` is locally
+constant, so composing it with _any_ set-theoretic section of $`B \to C` is still continuous
+({name}`TauCeti.exists_continuous_lift`). Discreteness of $`B` gives exactness in the middle: every
+function out of $`B` is continuous, so the retraction onto the image of
+{forward (full := TauCeti.ContCohomology.DiscreteShortExact.incl)}`incl` is continuous, and a
+continuous cochain into $`B` that the projection kills retracts to a _continuous_ cochain into $`A`
+({forward}`TauCeti.ContCohomology.DiscreteShortExact.exists_continuous_incl_comp_eq`, whence
+{forward (full := TauCeti.ContCohomology.DiscreteShortExact.C1_map_incl_eq_inf_ker)}`C1_map_incl_eq_inf_ker`).
+Cocycle conditions descend along
+{forward (full := TauCeti.ContCohomology.DiscreteShortExact.incl)}`incl` because an injection into a
 discrete space reflects continuity; these are the general
-`TauCeti.ContCohomology.mem_Z1_of_injective_comp_mem_Z1` and `mem_Z2_of_injective_comp_mem_Z2`
-of `LowDegree.lean`. Discreteness of `A` and of `B` is also what makes `incl` and `proj`
-continuous. For general
+{name}`TauCeti.ContCohomology.mem_Z1_of_injective_comp_mem_Z1` and
+{name (full := TauCeti.ContCohomology.mem_Z2_of_injective_comp_mem_Z2)}`mem_Z2_of_injective_comp_mem_Z2`
+of {module}`TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree`. Discreteness of $`A`
+and of $`B` is also what makes
+{forward (full := TauCeti.ContCohomology.DiscreteShortExact.incl)}`incl` and
+{forward (full := TauCeti.ContCohomology.DiscreteShortExact.proj)}`proj` continuous. For general
 topological coefficients neither argument applies, since a set-theoretic section need not be
-continuous and a continuous cochain need not be locally constant; the cochain sequence can still
-be exact when suitable continuous lifts exist. Nothing below is asserted in that more general
-setting.
+continuous and a continuous cochain need not be locally constant; the cochain sequence can still be
+exact when suitable continuous lifts exist. Nothing below is asserted in that more general setting.
 
 The sequence is carried by a structure rather than by loose hypotheses because every statement
 here is about the same sequence and has to name the same two coefficient maps.
 
 ## Main definitions
 
-* `TauCeti.ContCohomology.DiscreteShortExact`: a short exact sequence of discrete `G`-modules.
-* `TauCeti.ContCohomology.DiscreteShortExact.toShortComplex`: the sequence as a short
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact`: a short exact sequence of discrete
+  $`G`-modules.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.toShortComplex`: the sequence as a short
   complex of canonical topological coefficient representations.
-* `TauCeti.ContCohomology.DiscreteShortExact.restrict`: the same sequence over a subgroup.
-* `TauCeti.ContCohomology.DiscreteShortExact.ofAddSubgroup`: the sequence `0 → N → B → B ⧸ N → 0`
-  of a `G`-stable additive subgroup `N` of a discrete `G`-module `B`.
-* `TauCeti.ContCohomology.DiscreteShortExact.dual`: the dual sequence
-  `0 → Hom(C, N) → Hom(B, N) → Hom(A, N) → 0` of internal homs with the conjugation action,
-  whenever homomorphisms `A →+ N` extend to `B`, as they do for a sequence killed by a prime `p`
-  and for a sequence killed by `n` when `N` is an injective `ℤ/nℤ`-module; its maps are
-  precomposition with the projection and the inclusion, which `evalPairing_dual_incl` and
-  `evalPairing_dual_proj` record as compatibilities of the evaluation pairings.
-* `TauCeti.ContCohomology.DiscreteShortExact.inclDistribMulActionHom` and
-  `TauCeti.ContCohomology.DiscreteShortExact.projDistribMulActionHom`: the inclusion and projection
-  bundled as equivariant additive homomorphisms, suitable as inputs to `explicitCoeff0`.
-  `TauCeti.ContCohomology.DiscreteShortExact.ofDiscreteModuleMap_inclDistribMulActionHom` and
-  `TauCeti.ContCohomology.DiscreteShortExact.ofDiscreteModuleMap_projDistribMulActionHom` identify
-  their canonical coefficient maps with those of the raw homomorphisms.
-* `TauCeti.ContCohomology.DiscreteShortExact.explicitDelta0` and
-  `TauCeti.ContCohomology.DiscreteShortExact.explicitDelta1`: the connecting homomorphisms
-  `H⁰(G, C) → H¹(G, A)` and `H¹(G, C) → H²(G, A)`.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.restrict`: the same sequence over a subgroup.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.ofAddSubgroup`: the sequence
+  $`0 \to N \to B \to B / N \to 0` of a $`G`-stable additive subgroup $`N` of a discrete $`G`-module
+  $`B`.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.dual`: the dual sequence
+  $`0 \to \operatorname{Hom}(C, N) \to \operatorname{Hom}(B, N) \to \operatorname{Hom}(A, N) \to 0`
+  of internal homs with the conjugation action, whenever additive homomorphisms $`A \to N` extend
+  to $`B`, as they do for a sequence killed by a prime $`p` and for a sequence killed by $`n` when
+  $`N` is an injective $`\mathbb{Z}/n\mathbb{Z}`-module; its maps are precomposition with the
+  projection and the inclusion, which
+  {forward (full := TauCeti.ContCohomology.DiscreteShortExact.evalPairing_dual_incl)}`evalPairing_dual_incl`
+  and
+  {forward (full := TauCeti.ContCohomology.DiscreteShortExact.evalPairing_dual_proj)}`evalPairing_dual_proj`
+  record as compatibilities of the evaluation pairings.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.inclDistribMulActionHom` and
+  {forward}`TauCeti.ContCohomology.DiscreteShortExact.projDistribMulActionHom`: the inclusion and
+  projection bundled as equivariant additive homomorphisms, suitable as inputs to
+  {forward_lean (ns := TauCeti.ContCohomology.DiscreteShortExact)}`explicitCoeff0`.
+  {forward}`TauCeti.ContCohomology.DiscreteShortExact.ofDiscreteModuleMap_inclDistribMulActionHom`
+  and
+  {forward}`TauCeti.ContCohomology.DiscreteShortExact.ofDiscreteModuleMap_projDistribMulActionHom`
+  identify their canonical coefficient maps with those of the raw homomorphisms.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.explicitDelta0` and
+  {forward}`TauCeti.ContCohomology.DiscreteShortExact.explicitDelta1`: the connecting homomorphisms
+  $`H^0(G, C) \to H^1(G, A)` and $`H^1(G, C) \to H^2(G, A)`.
 
 ## Main statements
 
-* `TauCeti.ContCohomology.DiscreteShortExact.C1_map_incl_eq_inf_ker` and `C1_map_proj_eq_C1`:
-  exactness of `0 → C¹(X, A) → C¹(X, B) → C¹(X, C) → 0` at its middle and right nodes, with
-  `C2_map_incl_eq_inf_ker` and `C2_map_proj_eq_C2` the degree-`2` instances. Exactness at the left
-  node is Mathlib's `Function.Injective.comp_left` applied to `incl_injective`: postcomposition with
-  `incl` is injective on all cochains `X → A`, hence on `C¹(X, A)` and on `C²(G, A)` at `X = G × G`.
-* `TauCeti.ContCohomology.DiscreteShortExact.explicitDelta0_apply` and
-  `explicitDelta1_apply`: the two connecting maps evaluated on representatives, in the shape of
-  Mathlib's discrete `groupCohomology.δ₀_apply` and `δ₁_apply`. They hold for an *arbitrary*
-  preimage and an arbitrary representing cochain, so they are also the public form of the
-  well-definedness of the two maps. The cocycle proofs in their conclusions are
-  `TauCeti.ContCohomology.mem_Z1_of_injective_comp_eq_d0` and `mem_Z2_of_injective_comp_eq_d1` at
-  the inclusion, which need no cocycle input of their own.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.C1_map_incl_eq_inf_ker` and
+  {forward (full := TauCeti.ContCohomology.DiscreteShortExact.C1_map_proj_eq_C1)}`C1_map_proj_eq_C1`:
+  exactness of $`0 \to C^1(X, A) \to C^1(X, B) \to C^1(X, C) \to 0` at its middle and right nodes,
+  with
+  {forward (full := TauCeti.ContCohomology.DiscreteShortExact.C2_map_incl_eq_inf_ker)}`C2_map_incl_eq_inf_ker`
+  and
+  {forward (full := TauCeti.ContCohomology.DiscreteShortExact.C2_map_proj_eq_C2)}`C2_map_proj_eq_C2`
+  the degree-$`2` instances. Exactness at the left node is Mathlib's
+  {name}`Function.Injective.comp_left` applied to
+  {forward (full := TauCeti.ContCohomology.DiscreteShortExact.incl_injective)}`incl_injective`:
+  postcomposition with {forward (full := TauCeti.ContCohomology.DiscreteShortExact.incl)}`incl` is
+  injective on all cochains $`X \to A`, hence on $`C^1(X, A)` and on $`C^2(G, A)` at
+  $`X = G \times G`.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.explicitDelta0_apply` and
+  {forward (full := TauCeti.ContCohomology.DiscreteShortExact.explicitDelta1_apply)}`explicitDelta1_apply`:
+  the two connecting maps evaluated on representatives, in the shape of Mathlib's discrete
+  {name (scope := "Mathlib.RepresentationTheory.Homological.GroupCohomology.LongExactSequence")}`groupCohomology.δ₀_apply`
+  and
+  {name (scope := "Mathlib.RepresentationTheory.Homological.GroupCohomology.LongExactSequence")}`groupCohomology.δ₁_apply`.
+  They hold for an _arbitrary_ preimage and an arbitrary representing cochain, so they are also the
+  public form of the well-definedness of the two maps. The cocycle proofs in their conclusions are
+  {name}`TauCeti.ContCohomology.mem_Z1_of_injective_comp_eq_d0` and
+  {name (full := TauCeti.ContCohomology.mem_Z2_of_injective_comp_eq_d1)}`mem_Z2_of_injective_comp_eq_d1`
+  at the inclusion, which need no cocycle input of their own.
 
 ## Implementation notes
 
-Continuity of `incl` and of `proj` is *not* carried as data: `A` and `B` are discrete, so every
-map out of them is continuous. Exactness in the middle is Mathlib's `Function.Exact`, which is
-`∀ b, proj b = 0 ↔ b ∈ Set.range incl`.
+Continuity of {forward (full := TauCeti.ContCohomology.DiscreteShortExact.incl)}`incl` and of
+{forward (full := TauCeti.ContCohomology.DiscreteShortExact.proj)}`proj` is _not_ carried as data:
+$`A` and $`B` are discrete, so every map out of them is continuous. Exactness in the middle is
+Mathlib's {name}`Function.Exact`, which is
+$`\forall b, \operatorname{proj}(b) = 0 \iff b \in \operatorname{range}(\operatorname{incl})`.
 
-The cochain maps are Mathlib's `AddMonoidHom.compLeft`, postcomposition on a function space; the
-statements of exactness are therefore about the image and kernel of that homomorphism restricted
-to the cochain subgroup `C¹ X -`, which is `C¹(G, -)` at `X = G` and `C²(G, -)` at `X = G × G`.
-The compatible-pair pullback, which moves the group as well as the coefficients, is a different
-map and is not used here.
+The cochain maps are Mathlib's {name}`AddMonoidHom.compLeft`, postcomposition on a function space;
+the statements of exactness are therefore about the image and kernel of that homomorphism restricted
+to the cochain subgroup $`C^1 X -`, which is $`C^1(G, -)` at $`X = G` and $`C^2(G, -)` at
+$`X = G \times G`. The compatible-pair pullback, which moves the group as well as the coefficients,
+is a different map and is not used here.
 
-Both connecting maps are built from a *variable* preimage first, and the independence of the
-choice is a theorem rather than a definitional accident; only then is the map defined by choosing
-a preimage with `Function.surjInv`. The cochain-level constructions this passes through are
-private, including the retraction used on the kernel of the projection, since they depend on
-choices the mathematical statements must not mention; the public interface to them is
-`explicitDelta0_apply` and `explicitDelta1_apply`, which hold with whatever preimage a computation
-has in hand.
+Both connecting maps are built from a _variable_ preimage first, and the independence of the choice
+is a theorem rather than a definitional accident; only then is the map defined by choosing a
+preimage with {name}`Function.surjInv`. The cochain-level constructions this passes through are
+private, including the retraction used on the kernel of the projection, since they depend on choices
+the mathematical statements must not mention; the public interface to them is
+{forward (full := TauCeti.ContCohomology.DiscreteShortExact.explicitDelta0_apply)}`explicitDelta0_apply`
+and
+{forward (full := TauCeti.ContCohomology.DiscreteShortExact.explicitDelta1_apply)}`explicitDelta1_apply`,
+which hold with whatever preimage a computation has in hand.
 
-The cochain sequences are stated for a topological monoid `G`. The two connecting maps ask in
-addition that the coefficients be discrete `G`-modules with a *continuous* action:
-`[ContinuousSMul G A]` and `[ContinuousSMul G B]` for `δ⁰`, and also `[ContinuousSMul G C]` for
-`δ¹`. Without it `B¹ ≤ Z¹` and `B² ≤ Z²` fail and the quotients `H1` and `H2` cannot be formed.
-`δ¹` asks moreover for a continuous multiplication on `G`, which is what carries continuity
-through `d¹`. Restricting the sequence to a subgroup (`DiscreteShortExact.restrict`) and the
-dual sequence (`DiscreteShortExact.dual`, whose conjugation action needs inverses) ask `G` to be a
-group. Profiniteness plays no part here.
+The cochain sequences are stated for a topological monoid $`G`. The two connecting maps ask in
+addition that the coefficients be discrete $`G`-modules with a _continuous_ action:
+{name}`ContinuousSMul` of $`G` on $`A` and {name}`ContinuousSMul` of $`G` on $`B` for $`\delta^0`,
+and also {name}`ContinuousSMul` of $`G` on $`C` for $`\delta^1`. Without it $`B^1 \le Z^1` and
+$`B^2 \le Z^2` fail and the quotients $`H_1` and $`H_2` cannot be formed. $`\delta^1` asks moreover
+for a continuous multiplication on $`G`, which is what carries continuity through $`d^1`.
+Restricting the sequence to a subgroup
+({forward (full := TauCeti.ContCohomology.DiscreteShortExact.restrict)}`DiscreteShortExact.restrict`)
+and the dual sequence
+({forward (full := TauCeti.ContCohomology.DiscreteShortExact.dual)}`DiscreteShortExact.dual`, whose
+conjugation action needs inverses) ask $`G` to be a group. Profiniteness plays no part here.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.3.2): the long
-  exact cohomology sequence of a short exact sequence of discrete `G`-modules, whose degree-`≤ 2`
-  connecting maps are the ones built here.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.3.2): the long
+  exact cohomology sequence of a short exact sequence of discrete $`G`-modules, whose
+  degree-$`\le 2` connecting maps are the ones built here.
 -/
 
 public section
@@ -130,18 +165,18 @@ universe u vA vB vC vN w
 /-! ### Cochain lifting
 
 The canonical set-theoretic lift of a cochain along a surjection, from which the connecting maps
-below are built. Its continuity is `TauCeti.exists_continuous_lift`'s argument. -/
+below are built. Its continuity is {name}`TauCeti.exists_continuous_lift`'s argument. -/
 
 section Lift
 
 variable {X : Type w} {B : Type vB} {C : Type vC} {p : B → C}
 
-/-- The canonical lift of a cochain along a surjection: compose it with `Function.surjInv`. -/
+/-- The canonical lift of a cochain along a surjection: compose it with {name}`Function.surjInv`. -/
 private noncomputable def liftCochain (hp : Function.Surjective p) (f : X → C) : X → B :=
   fun x => Function.surjInv hp (f x)
 
-/-- The canonical lift lies over the cochain it lifts. Not a `simp` lemma: the head of its
-left-hand side is the variable `p`. -/
+/-- The canonical lift lies over the cochain it lifts. Not a {tactic}`simp` lemma: the head of its
+left-hand side is the variable {lean}`p`. -/
 private theorem apply_liftCochain (hp : Function.Surjective p) (f : X → C) (x : X) :
     p (liftCochain hp f x) = f x := Function.surjInv_eq hp (f x)
 
@@ -154,11 +189,11 @@ private theorem continuous_liftCochain (hp : Function.Surjective p) {f : X → C
 
 end Lift
 
-/-- A short exact sequence `0 → A → B → C → 0` of discrete `G`-modules.
+/-- A short exact sequence $`0 \to A \to B \to C \to 0` of discrete {lean}`G`-modules.
 
 Discreteness of the three modules is what makes the continuous cochain sequences exact:
-discreteness of `C` makes arbitrary set-theoretic lifts of continuous cochains continuous, and
-discreteness of `B` makes the retraction onto the image of the inclusion continuous, which is
+discreteness of {lean}`C` makes arbitrary set-theoretic lifts of continuous cochains continuous, and
+discreteness of {lean}`B` makes the retraction onto the image of the inclusion continuous, which is
 what retracts a continuous cochain killed by the projection. Continuity of the two maps is a
 further consequence of it, not data. -/
 @[ext]
@@ -169,19 +204,20 @@ structure DiscreteShortExact (G : Type u) [Monoid G]
     [DistribMulAction G B]
     (C : Type vC) [AddCommGroup C] [TopologicalSpace C] [DiscreteTopology C]
     [DistribMulAction G C] where
-  /-- The inclusion `A → B`. -/
+  /-- The inclusion $`A \to B`. -/
   incl : A →+ B
-  /-- The projection `B → C`. -/
+  /-- The projection $`B \to C`. -/
   proj : B →+ C
-  /-- The inclusion is `G`-equivariant. -/
+  /-- The inclusion is {lean}`G`-equivariant. -/
   incl_equivariant : ∀ (g : G) (a : A), incl (g • a) = g • incl a
-  /-- The projection is `G`-equivariant. -/
+  /-- The projection is {lean}`G`-equivariant. -/
   proj_equivariant : ∀ (g : G) (b : B), proj (g • b) = g • proj b
   /-- Exactness on the left. -/
   incl_injective : Function.Injective incl
   /-- Exactness on the right. -/
   proj_surjective : Function.Surjective proj
-  /-- Exactness in the middle: `proj b = 0` exactly when `b` comes from `A`. -/
+  /-- Exactness in the middle: $`\operatorname{proj}(b) = 0` exactly when $`b` comes from {lean}`A`.
+-/
   exact : Function.Exact incl proj
 
 namespace DiscreteShortExact
@@ -194,7 +230,7 @@ variable {G : Type u} [Monoid G]
   {C : Type vC} [AddCommGroup C] [TopologicalSpace C] [DiscreteTopology C] [DistribMulAction G C]
   (S : DiscreteShortExact G A B C)
 
-/-- The composite `A → B → C` vanishes. -/
+/-- The composite $`A \to B \to C` vanishes. -/
 @[simp]
 theorem proj_incl (a : A) : S.proj (S.incl a) = 0 := S.exact.apply_apply_eq_zero a
 
@@ -214,25 +250,25 @@ theorem inclDistribMulActionHom_apply (a : A) : S.inclDistribMulActionHom a = S.
 @[simp]
 theorem projDistribMulActionHom_apply (b : B) : S.projDistribMulActionHom b = S.proj b := (rfl)
 
-/-- The additive homomorphism underlying the bundled inclusion is `incl`. -/
+/-- The additive homomorphism underlying the bundled inclusion is {name}`incl`. -/
 @[simp]
 theorem coe_addMonoidHom_inclDistribMulActionHom :
     (S.inclDistribMulActionHom : A →+ B) = S.incl := (rfl)
 
-/-- The additive homomorphism underlying the bundled projection is `proj`. -/
+/-- The additive homomorphism underlying the bundled projection is {name}`proj`. -/
 @[simp]
 theorem coe_addMonoidHom_projDistribMulActionHom :
     (S.projDistribMulActionHom : B →+ C) = S.proj := (rfl)
 
-/-- The bundled inclusion is injective, as `incl` is. -/
+/-- The bundled inclusion is injective, as {name}`incl` is. -/
 theorem inclDistribMulActionHom_injective : Function.Injective S.inclDistribMulActionHom :=
   S.incl_injective
 
-/-- The bundled projection is surjective, as `proj` is. -/
+/-- The bundled projection is surjective, as {name}`proj` is. -/
 theorem projDistribMulActionHom_surjective : Function.Surjective S.projDistribMulActionHom :=
   S.proj_surjective
 
-/-- An element of `B` killed by the projection comes from `A`. -/
+/-- An element of {lean}`B` killed by the projection comes from {lean}`A`. -/
 theorem exists_incl_eq {b : B} (hb : S.proj b = 0) : ∃ a : A, S.incl a = b := S.exact b |>.1 hb
 
 include S in
@@ -261,8 +297,8 @@ variable
   (S : DiscreteShortExact G A B C)
 
 /-- The canonical coefficient map of the bundled inclusion is that of the raw inclusion: the
-explicit comparison lemmas are stated for `S.inclDistribMulActionHom`, the canonical long exact
-sequence for `S.incl`. -/
+explicit comparison lemmas are stated for {lean}`S.inclDistribMulActionHom`, the canonical long
+exact sequence for {lean}`S.incl`. -/
 theorem ofDiscreteModuleMap_inclDistribMulActionHom :
     ofDiscreteModuleMap S.inclDistribMulActionHom.toAddMonoidHom.toIntLinearMap
         (fun g a ↦ map_smul S.inclDistribMulActionHom g a) =
@@ -278,8 +314,8 @@ variable
   (S : DiscreteShortExact G A B C)
 
 /-- The canonical coefficient map of the bundled projection is that of the raw projection: the
-explicit comparison lemmas are stated for `S.projDistribMulActionHom`, the canonical long exact
-sequence for `S.proj`. -/
+explicit comparison lemmas are stated for {lean}`S.projDistribMulActionHom`, the canonical long
+exact sequence for {lean}`S.proj`. -/
 theorem ofDiscreteModuleMap_projDistribMulActionHom :
     ofDiscreteModuleMap S.projDistribMulActionHom.toAddMonoidHom.toIntLinearMap
         (fun g b ↦ map_smul S.projDistribMulActionHom g b) =
@@ -294,10 +330,11 @@ section OfAddSubgroup
 variable {G : Type u} [Monoid G]
   {B : Type vB} [AddCommGroup B] [TopologicalSpace B] [DiscreteTopology B] [DistribMulAction G B]
 
-/-- The short exact sequence `0 → N → B → B ⧸ N → 0` of a `G`-stable additive subgroup `N` of a
-discrete `G`-module `B`. The subgroup carries the subspace topology and the restricted action
-`AddSubgroup.restrictDistribMulAction`; the quotient carries the quotient topology, which is
-discrete, and the quotient action `AddSubgroup.quotientDistribMulAction`. -/
+/-- The short exact sequence $`0 \to N \to B \to B / N \to 0` of a {lean}`G`-stable additive
+subgroup {lean}`N` of a discrete {lean}`G`-module {lean}`B`. The subgroup carries the subspace
+topology and the restricted action {name}`AddSubgroup.restrictDistribMulAction`; the quotient
+carries the quotient topology, which is discrete, and the quotient action
+{name}`AddSubgroup.quotientDistribMulAction`. -/
 def ofAddSubgroup (N : AddSubgroup B) (hN : ∀ g : G, ∀ x ∈ N, g • x ∈ N) :
     letI := N.restrictDistribMulAction hN
     letI := N.quotientDistribMulAction hN
@@ -337,9 +374,9 @@ variable {G : Type u} [Group G]
   {C : Type vC} [AddCommGroup C] [TopologicalSpace C] [DiscreteTopology C] [DistribMulAction G C]
   (S : DiscreteShortExact G A B C)
 
-/-- A short exact sequence of discrete `G`-modules restricts to one of discrete `T`-modules, for
-any subgroup `T ≤ G`. The two maps are unchanged; the naturality of the connecting maps under
-restriction is stated against this sequence. -/
+/-- A short exact sequence of discrete {lean}`G`-modules restricts to one of discrete
+{lean}`T`-modules, for any subgroup $`T \le G`. The two maps are unchanged; the naturality of the
+connecting maps under restriction is stated against this sequence. -/
 def restrict (T : Subgroup G) : DiscreteShortExact T A B C where
   incl := S.incl
   proj := S.proj
@@ -366,24 +403,24 @@ variable {G : Type u} [Group G]
   (S : DiscreteShortExact G A B C)
   (N : Type vN) [AddCommGroup N] [DistribMulAction G N]
 
-/-- **The dual short exact sequence.** For a short exact sequence `0 → A → B → C → 0` of discrete
-`G`-modules and a `G`-module `N` such that every homomorphism `A →+ N` extends to `B`, that is,
-precomposition with the inclusion is surjective on internal homs, precomposition with the two maps
-gives the short exact sequence
+/-- *The dual short exact sequence.* For a short exact sequence $`0 \to A \to B \to C \to 0` of
+discrete {lean}`G`-modules and a {lean}`G`-module {lean}`N` such that every homomorphism
+{lean}`A →+ N` extends to {lean}`B`, that is, precomposition with the inclusion is surjective on
+internal homs, precomposition with the two maps gives the short exact sequence
 
-```text
-0 → InternalHom G C N → InternalHom G B N → InternalHom G A N → 0
-```
+$$`0 \to \operatorname{InternalHom}(G, C, N) \to \operatorname{InternalHom}(G, B, N) \to \operatorname{InternalHom}(G, A, N) \to 0`
 
 of internal homs with their conjugation actions. The extension hypothesis is the only input beyond
-the exactness of `S`: injectivity on the left is `InternalHom.precomp_injective` and exactness in
-the middle is `InternalHom.exact_precomp`, for every `N`. It holds for every `N` when `B` is killed
-by a prime `p`, since `A` embeds in `B` and `Hom(-, N)` is exact on `𝔽_p`-vector spaces
-(`InternalHom.precomp_surjective` applied to `inclDistribMulActionHom_injective`), and it holds when
-`B` is killed by `n` and `N` satisfies Baer's criterion over `ℤ/nℤ`, for instance `N = ℤ/nℤ` with
-any action when `n ≠ 0` (`InternalHom.precomp_surjective_of_baer`, stated for the inclusion of `S`
-as `precomp_inclDistribMulActionHom_surjective_of_baer`). Evaluation identifies the two maps:
-`evalPairing_dual_incl` and `evalPairing_dual_proj`. -/
+the exactness of {lean}`S`: injectivity on the left is {name}`InternalHom.precomp_injective` and
+exactness in the middle is {name}`InternalHom.exact_precomp`, for every {lean}`N`. It holds for
+every {lean}`N` when {lean}`B` is killed by a prime $`p`, since {lean}`A` embeds in {lean}`B` and
+$`\operatorname{Hom}(-, N)` is exact on $`\mathbb{F}_p`-vector spaces
+({name}`InternalHom.precomp_surjective` applied to {name}`inclDistribMulActionHom_injective`), and
+it holds when {lean}`B` is killed by $`n` and {lean}`N` satisfies Baer's criterion over
+$`\mathbb{Z}/n\mathbb{Z}`, for instance $`N = \mathbb{Z}/n\mathbb{Z}` with any action when
+$`n \ne 0` ({name}`InternalHom.precomp_surjective_of_baer`, stated for the inclusion of {lean}`S` as
+{forward}`precomp_inclDistribMulActionHom_surjective_of_baer`). Evaluation identifies the two maps:
+{forward}`evalPairing_dual_incl` and {forward}`evalPairing_dual_proj`. -/
 def dual (hsurj : Function.Surjective (InternalHom.precomp G S.inclDistribMulActionHom (N := N))) :
     DiscreteShortExact G (InternalHom G C N) (InternalHom G B N) (InternalHom G A N) where
   incl := (InternalHom.precomp G S.projDistribMulActionHom).toAddMonoidHom
@@ -395,9 +432,10 @@ def dual (hsurj : Function.Surjective (InternalHom.precomp G S.inclDistribMulAct
   exact := InternalHom.exact_precomp S.inclDistribMulActionHom S.projDistribMulActionHom
     S.proj_surjective S.exact
 
-/-- **The extension hypothesis of `dual` for a sequence killed by `n` and a Baer target.** If `B` is
-killed by `n` and `N` satisfies Baer's criterion over `ℤ/nℤ`, precomposition with the inclusion of
-`S` is surjective on internal homs into `N`. -/
+/-- *The extension hypothesis of {name}`dual` for a sequence killed by {lean}`n` and a Baer target.*
+If {lean}`B` is killed by {lean}`n` and {lean}`N` satisfies Baer's criterion over
+$`\mathbb{Z}/n\mathbb{Z}`, precomposition with the inclusion of {lean}`S` is surjective on internal
+homs into {lean}`N`. -/
 theorem precomp_inclDistribMulActionHom_surjective_of_baer {n : ℕ} [Module (ZMod n) N]
     (hN : Module.Baer (ZMod n) N) (hB : ∀ b : B, n • b = 0) :
     Function.Surjective (InternalHom.precomp G S.inclDistribMulActionHom (N := N)) :=
@@ -416,8 +454,8 @@ theorem dual_proj : (S.dual N hsurj).proj =
   (rfl)
 
 /-- The inclusion of the dual sequence is precomposition with the projection: the evaluation
-pairings of `InternalHom G C N` with `C` and of `InternalHom G B N` with `B` are compatible along
-the two maps. -/
+pairings of {lean}`InternalHom G C N` with {lean}`C` and of {lean}`InternalHom G B N` with {lean}`B`
+are compatible along the two maps. -/
 theorem evalPairing_dual_incl (φ : InternalHom G C N) (b : B) :
     InternalHom.evalPairing G ((S.dual N hsurj).incl φ) b =
       InternalHom.evalPairing G φ (S.proj b) := by
@@ -425,8 +463,8 @@ theorem evalPairing_dual_incl (φ : InternalHom G C N) (b : B) :
   exact InternalHom.evalPairing_precomp S.projDistribMulActionHom φ b
 
 /-- The projection of the dual sequence is precomposition with the inclusion: the evaluation
-pairings of `InternalHom G B N` with `B` and of `InternalHom G A N` with `A` are compatible along
-the two maps. -/
+pairings of {lean}`InternalHom G B N` with {lean}`B` and of {lean}`InternalHom G A N` with {lean}`A`
+are compatible along the two maps. -/
 theorem evalPairing_dual_proj (ψ : InternalHom G B N) (a : A) :
     InternalHom.evalPairing G ((S.dual N hsurj).proj ψ) a =
       InternalHom.evalPairing G ψ (S.incl a) := by
@@ -457,10 +495,12 @@ variable {G : Type u} [Monoid G]
   {C : Type vC} [AddCommGroup C] [TopologicalSpace C] [DiscreteTopology C] [DistribMulAction G C]
   (S : DiscreteShortExact G A B C)
 
-/-- The retraction of the inclusion onto its image. It is a left inverse of `S.incl` everywhere
-(`retract_incl`) and a right inverse of it on the kernel of `S.proj` (`incl_retract`), which is
-the only place its value is used: it is what turns a cochain into `B` killed by the projection
-into a cochain into `A`. -/
+/-- The retraction of the inclusion onto its image. It is a left inverse of {lean}`S.incl`
+everywhere ({forward}`TauCeti.ContCohomology.DiscreteShortExact.retract_incl`) and a right inverse
+of it on the kernel of {lean}`S.proj`
+({forward}`TauCeti.ContCohomology.DiscreteShortExact.incl_retract`), which is the only place its
+value is used: it is what turns a cochain into {lean}`B` killed by the projection into a cochain
+into {lean}`A`. -/
 private noncomputable def retract : B → A := Function.invFun S.incl
 
 @[simp]
@@ -487,17 +527,18 @@ variable {G : Type u} [Monoid G]
 
 variable [TopologicalSpace X]
 
-/-- A continuous cochain into `B` killed by the projection comes from a continuous cochain into
-`A`, obtained by retracting the cochain pointwise. -/
+/-- A continuous cochain into {lean}`B` killed by the projection comes from a continuous cochain
+into {lean}`A`, obtained by retracting the cochain pointwise. -/
 theorem exists_continuous_incl_comp_eq {φ : X → B} (hφ : Continuous φ)
     (hzero : ∀ x, S.proj (φ x) = 0) : ∃ a : X → A, Continuous a ∧ ∀ x, S.incl (a x) = φ x :=
   ⟨fun x => S.retract (φ x), (continuous_of_discreteTopology (f := S.retract)).comp hφ,
     fun x => S.incl_retract (hzero x)⟩
 
 variable (X) in
-/-- Exactness of `0 → C¹(X, A) → C¹(X, B) → C¹(X, C) → 0` at the middle node: a continuous cochain
-into `B` is killed by the projection exactly when it is the image of a continuous cochain into
-`A`. Taking `X = G` this is degree `1`, and taking `X = G × G` it is degree `2`. -/
+/-- Exactness of $`0 \to C^1(X, A) \to C^1(X, B) \to C^1(X, C) \to 0` at the middle node: a
+continuous cochain into {lean}`B` is killed by the projection exactly when it is the image of a
+continuous cochain into {lean}`A`. Taking $`X = G` this is degree $`1`, and taking $`X = G \times G`
+it is degree $`2`. -/
 theorem C1_map_incl_eq_inf_ker :
     AddSubgroup.map (S.incl.compLeft X) (C1 X A) = C1 X B ⊓ (S.proj.compLeft X).ker := by
   ext f
@@ -513,8 +554,8 @@ theorem C1_map_incl_eq_inf_ker :
     exact ⟨a, mem_C1_iff.2 ha, funext hincl⟩
 
 variable (X) in
-/-- Exactness of `C¹(X, B) → C¹(X, C) → 0` at the right node: every continuous cochain into `C`
-lifts, by `TauCeti.exists_continuous_lift`. -/
+/-- Exactness of $`C^1(X, B) \to C^1(X, C) \to 0` at the right node: every continuous cochain into
+{lean}`C` lifts, by {name}`TauCeti.exists_continuous_lift`. -/
 theorem C1_map_proj_eq_C1 : AddSubgroup.map (S.proj.compLeft X) (C1 X B) = C1 X C := by
   ext f
   refine ⟨?_, fun hf => ?_⟩
@@ -534,16 +575,18 @@ variable {G : Type u} [Monoid G] [TopologicalSpace G]
   {C : Type vC} [AddCommGroup C] [TopologicalSpace C] [DiscreteTopology C] [DistribMulAction G C]
   (S : DiscreteShortExact G A B C)
 
-/-- Exactness of `0 → C²(G, A) → C²(G, B) → C²(G, C) → 0` in the middle: the degree-`2` instance
-of `TauCeti.ContCohomology.DiscreteShortExact.C1_map_incl_eq_inf_ker`, at `X = G × G`. -/
+/-- Exactness of $`0 \to C^2(G, A) \to C^2(G, B) \to C^2(G, C) \to 0` in the middle: the degree-$`2`
+instance of {name}`TauCeti.ContCohomology.DiscreteShortExact.C1_map_incl_eq_inf_ker`, at
+$`X = G \times G`. -/
 theorem C2_map_incl_eq_inf_ker :
     AddSubgroup.map (S.incl.compLeft (G × G)) (C2 G A) =
       C2 G B ⊓ (S.proj.compLeft (G × G)).ker := by
   simp only [C2_eq_C1]
   exact S.C1_map_incl_eq_inf_ker (G × G)
 
-/-- Exactness of `0 → C²(G, A) → C²(G, B) → C²(G, C) → 0` on the right: the degree-`2` instance of
-`TauCeti.ContCohomology.DiscreteShortExact.C1_map_proj_eq_C1`, at `X = G × G`. -/
+/-- Exactness of $`0 \to C^2(G, A) \to C^2(G, B) \to C^2(G, C) \to 0` on the right: the degree-$`2`
+instance of {name}`TauCeti.ContCohomology.DiscreteShortExact.C1_map_proj_eq_C1`, at
+$`X = G \times G`. -/
 theorem C2_map_proj_eq_C2 : AddSubgroup.map (S.proj.compLeft (G × G)) (C2 G B) = C2 G C := by
   simp only [C2_eq_C1]
   exact S.C1_map_proj_eq_C1 (G × G)
@@ -558,24 +601,25 @@ variable {G : Type u} [Monoid G]
   {C : Type vC} [AddCommGroup C] [TopologicalSpace C] [DiscreteTopology C] [DistribMulAction G C]
   (S : DiscreteShortExact G A B C)
 
-/-- The `1`-cochain attached to an element `b : B` whose image in `C` is invariant: the retraction
-of `d⁰ b`, which is killed by the projection exactly because that image is invariant. -/
+/-- The $`1`-cochain attached to an element $`b : B` whose image in {lean}`C` is invariant: the
+retraction of $`d^0 b`, which is killed by the projection exactly because that image is invariant.
+-/
 private noncomputable def delta0Cochain (b : B) : G → A := fun g => S.retract (d0 G B b g)
 
-/-- The value of the cochain representing `δ⁰` at a chosen preimage. -/
+/-- The value of the cochain representing $`\delta^0` at a chosen preimage. -/
 @[simp]
 private theorem delta0Cochain_apply (b : B) (g : G) :
     S.delta0Cochain b g = S.retract (d0 G B b g) := (rfl)
 
 variable {S}
 
-/-- If the image of `b` in `C` is `G`-invariant then its coboundary `d⁰ b` is killed by the
-projection, hence — the sequence being exact in the middle — comes from `A`. -/
+/-- If the image of {lean}`b` in {lean}`C` is {lean}`G`-invariant then its coboundary $`d^0 b` is
+killed by the projection, hence — the sequence being exact in the middle — comes from {lean}`A`. -/
 theorem proj_d0_eq_zero {b : B} (hb : S.proj b ∈ H0 G C) (g : G) : S.proj (d0 G B b g) = 0 := by
   rw [map_d0_apply S.proj S.proj_equivariant, d0_apply,
     (FixedPoints.mem_addSubgroup G C (S.proj b)).1 hb g, sub_self]
 
-/-- The image in `B` of the cochain representing `δ⁰` is `d⁰ b`. -/
+/-- The image in {lean}`B` of the cochain representing $`\delta^0` is $`d^0 b`. -/
 private theorem incl_delta0Cochain {b : B} (hb : S.proj b ∈ H0 G C) (g : G) :
     S.incl (S.delta0Cochain b g) = g • b - b := by
   rw [S.delta0Cochain_apply, S.incl_retract (proj_d0_eq_zero hb g), d0_apply]
@@ -596,7 +640,7 @@ private theorem delta0Cochain_add {b b' : B} (hb : S.proj b ∈ H0 G C)
   abel
 
 variable (S) in
-/-- The chosen preimage of an invariant of `C` has invariant image, tautologically. -/
+/-- The chosen preimage of an invariant of {lean}`C` has invariant image, tautologically. -/
 private theorem proj_surjInv_mem_H0 (c : H0 G C) :
     S.proj (Function.surjInv S.proj_surjective (c : C)) ∈ H0 G C := by
   rw [Function.surjInv_eq S.proj_surjective]
@@ -616,7 +660,7 @@ variable {G : Type u} [Monoid G] [TopologicalSpace G]
     [DistribMulAction G C]
   {S : DiscreteShortExact G A B C}
 
-/-- The cochain attached to a preimage of an invariant is a continuous `1`-cocycle. -/
+/-- The cochain attached to a preimage of an invariant is a continuous $`1`-cocycle. -/
 private theorem delta0Cochain_mem_Z1 {b : B} (hb : S.proj b ∈ H0 G C) :
     S.delta0Cochain b ∈ Z1 G A :=
   mem_Z1_of_injective_comp_eq_d0 S.incl_injective S.incl_equivariant (incl_delta0Cochain hb)
@@ -624,19 +668,19 @@ private theorem delta0Cochain_mem_Z1 {b : B} (hb : S.proj b ∈ H0 G C) :
 variable [ContinuousSMul G A]
 
 variable (S) in
-/-- The class in `H¹(G, A)` of the cochain attached to a chosen preimage. The public connecting
-map is this class at the preimage `Function.surjInv S.proj_surjective`; the choice does not matter
-by `TauCeti.ContCohomology.DiscreteShortExact.delta0Class_congr`. -/
+/-- The class in $`H^1(G, A)` of the cochain attached to a chosen preimage. The public connecting
+map is this class at the preimage {lean}`Function.surjInv S.proj_surjective`; the choice does not
+matter by {forward}`TauCeti.ContCohomology.DiscreteShortExact.delta0Class_congr`. -/
 private noncomputable def delta0Class (b : B) (hb : S.proj b ∈ H0 G C) : H1 G A :=
   H1pi G A ⟨S.delta0Cochain b, delta0Cochain_mem_Z1 hb⟩
 
-/-- The class attached to a preimage is represented by its `δ⁰` cochain. -/
+/-- The class attached to a preimage is represented by its $`\delta^0` cochain. -/
 @[simp]
 private theorem delta0Class_def (b : B) (hb : S.proj b ∈ H0 G C) :
     S.delta0Class b hb = H1pi G A ⟨S.delta0Cochain b, delta0Cochain_mem_Z1 hb⟩ := (rfl)
 
-/-- Two preimages of the same invariant of `C` give the same class: their difference comes from
-`A`, and the two cochains differ by its coboundary. -/
+/-- Two preimages of the same invariant of {lean}`C` give the same class: their difference comes
+from {lean}`A`, and the two cochains differ by its coboundary. -/
 private theorem delta0Class_congr {b b' : B} (hb : S.proj b ∈ H0 G C)
     (hb' : S.proj b' ∈ H0 G C) (h : S.proj b = S.proj b') :
     S.delta0Class b hb = S.delta0Class b' hb' := by
@@ -658,8 +702,8 @@ private theorem delta0Class_add {b b' : B} (hb : S.proj b ∈ H0 G C)
 
 variable (S)
 
-/-- **The connecting homomorphism `δ⁰ : H⁰(G, C) → H¹(G, A)`.** Choose a preimage in `B` of an
-invariant of `C` and take the class of the retraction of its coboundary. -/
+/-- *The connecting homomorphism $`\delta^0 : H^0(G, C) \to H^1(G, A)`.* Choose a preimage in
+{lean}`B` of an invariant of {lean}`C` and take the class of the retraction of its coboundary. -/
 noncomputable def explicitDelta0 : H0 G C →+ H1 G A :=
   AddMonoidHom.mk' (fun c => S.delta0Class _ (S.proj_surjInv_mem_H0 c)) fun c c' => by
     rw [← delta0Class_add (S.proj_surjInv_mem_H0 c) (S.proj_surjInv_mem_H0 c')]
@@ -668,10 +712,12 @@ noncomputable def explicitDelta0 : H0 G C →+ H1 G A :=
       rw [Function.surjInv_eq S.proj_surjective, map_add, Function.surjInv_eq S.proj_surjective,
         Function.surjInv_eq S.proj_surjective, AddSubgroup.coe_add])
 
-/-- **`δ⁰` on representatives.** For *any* preimage `b` of an invariant `c` and any `a : G → A`
-with `incl ∘ a = d⁰ b`, `a` is a continuous `1`-cocycle
-(`TauCeti.ContCohomology.mem_Z1_of_injective_comp_eq_d0` at the inclusion) and its class is `δ⁰ c`.
-This mirrors the shape of Mathlib's discrete `groupCohomology.δ₀_apply`. -/
+/-- *$`\delta^0` on representatives.* For _any_ preimage {lean}`b` of an invariant {lean}`c` and any
+$`a : G \to A` with $`\operatorname{incl} \circ a = d^0 b`, {lean}`a` is a continuous $`1`-cocycle
+({name}`TauCeti.ContCohomology.mem_Z1_of_injective_comp_eq_d0` at the inclusion) and its class is
+$`\delta^0 c`. This mirrors the shape of Mathlib's discrete
+{name (scope := "Mathlib.RepresentationTheory.Homological.GroupCohomology.LongExactSequence")}`groupCohomology.δ₀_apply`.
+-/
 theorem explicitDelta0_apply (c : H0 G C) {b : B} (hb : S.proj b = (c : C)) {a : G → A}
     (hab : ∀ g : G, S.incl (a g) = g • b - b) :
     S.explicitDelta0 c =
@@ -696,19 +742,19 @@ variable {G : Type u} [Monoid G]
   {C : Type vC} [AddCommGroup C] [TopologicalSpace C] [DiscreteTopology C] [DistribMulAction G C]
   (S : DiscreteShortExact G A B C)
 
-/-- The `2`-cochain attached to a lift `e : G → B` of a `1`-cocycle on `C`: the retraction of
-`d¹ e`, which is killed by the projection exactly because the cocycle is one. -/
+/-- The $`2`-cochain attached to a lift $`e : G \to B` of a $`1`-cocycle on {lean}`C`: the
+retraction of $`d^1 e`, which is killed by the projection exactly because the cocycle is one. -/
 private noncomputable def delta1Cochain (e : G → B) : G × G → A := fun p => S.retract (d1 G B e p)
 
-/-- The value of the cochain representing `δ¹` at a chosen lift. -/
+/-- The value of the cochain representing $`\delta^1` at a chosen lift. -/
 @[simp]
 private theorem delta1Cochain_apply (e : G → B) (p : G × G) :
     S.delta1Cochain e p = S.retract (d1 G B e p) := (rfl)
 
 variable {S}
 
-/-- If `e` lies over a `1`-cocycle `f` on `C` then its coboundary `d¹ e` is killed by the
-projection, hence — the sequence being exact in the middle — comes from `A`. -/
+/-- If {lean}`e` lies over a $`1`-cocycle {lean}`f` on {lean}`C` then its coboundary $`d^1 e` is
+killed by the projection, hence — the sequence being exact in the middle — comes from {lean}`A`. -/
 theorem proj_d1_eq_zero {e : G → B} {f : G → C} (he : ∀ g, S.proj (e g) = f g)
     (hf : groupCohomology.IsCocycle₁ f) (p : G × G) : S.proj (d1 G B e p) = 0 := by
   obtain ⟨g, h⟩ := p
@@ -716,13 +762,13 @@ theorem proj_d1_eq_zero {e : G → B} {f : G → C} (he : ∀ g, S.proj (e g) = 
   simp only [he]
   exact congrFun (d1_apply_eq_zero_iff.2 hf) (g, h)
 
-/-- The image in `B` of the cochain representing `δ¹` is `d¹ e`. -/
+/-- The image in {lean}`B` of the cochain representing $`\delta^1` is $`d^1 e`. -/
 private theorem incl_delta1Cochain {e : G → B} {f : G → C} (he : ∀ g, S.proj (e g) = f g)
     (hf : groupCohomology.IsCocycle₁ f) (p : G × G) :
     S.incl (S.delta1Cochain e p) = d1 G B e p := by
   rw [S.delta1Cochain_apply, S.incl_retract (proj_d1_eq_zero he hf p)]
 
-/-- The sum of two lifts of `1`-cocycles again lies over a `1`-cocycle. -/
+/-- The sum of two lifts of $`1`-cocycles again lies over a $`1`-cocycle. -/
 private theorem isCocycle₁_proj_add {e e' : G → B}
     (hf : groupCohomology.IsCocycle₁ fun g => S.proj (e g))
     (hf' : groupCohomology.IsCocycle₁ fun g => S.proj (e' g)) :
@@ -744,13 +790,13 @@ variable {G : Type u} [Monoid G] [TopologicalSpace G]
     [DistribMulAction G C]
   {S : DiscreteShortExact G A B C}
 
-/-- The canonical lift of a continuous `1`-cocycle on `C` is continuous. -/
+/-- The canonical lift of a continuous $`1`-cocycle on {lean}`C` is continuous. -/
 private theorem continuous_liftCochain_coe (f : Z1 G C) :
     Continuous (liftCochain S.proj_surjective (f : G → C)) :=
   continuous_liftCochain S.proj_surjective (mem_Z1_iff.1 f.property).1
 
-/-- The projection of the canonical lift of a continuous `1`-cocycle on `C` is a `1`-cocycle: by
-`apply_liftCochain` it is the cocycle itself. -/
+/-- The projection of the canonical lift of a continuous $`1`-cocycle on {lean}`C` is a
+$`1`-cocycle: by {name}`apply_liftCochain` it is the cocycle itself. -/
 private theorem isCocycle₁_proj_liftCochain (f : Z1 G C) :
     groupCohomology.IsCocycle₁ fun g =>
       S.proj (liftCochain S.proj_surjective (f : G → C) g) := by
@@ -770,7 +816,7 @@ variable {G : Type u} [Monoid G] [TopologicalSpace G] [ContinuousMul G]
     [DistribMulAction G C]
   {S : DiscreteShortExact G A B C}
 
-/-- The cochain attached to a lift of a continuous `1`-cocycle is a continuous `2`-cocycle. -/
+/-- The cochain attached to a lift of a continuous $`1`-cocycle is a continuous $`2`-cocycle. -/
 private theorem delta1Cochain_mem_Z2 {e : G → B} (hc : Continuous e) {f : G → C}
     (he : ∀ g, S.proj (e g) = f g) (hf : groupCohomology.IsCocycle₁ f) :
     S.delta1Cochain e ∈ Z2 G A :=
@@ -780,21 +826,21 @@ private theorem delta1Cochain_mem_Z2 {e : G → B} (hc : Continuous e) {f : G �
 variable [ContinuousSMul G A]
 
 variable (S) in
-/-- The class in `H²(G, A)` of the cochain attached to a chosen continuous lift of a continuous
-`1`-cocycle on `C`. The choice of lift does not matter, by
-`TauCeti.ContCohomology.DiscreteShortExact.delta1Class_congr`. -/
+/-- The class in $`H^2(G, A)` of the cochain attached to a chosen continuous lift of a continuous
+$`1`-cocycle on {lean}`C`. The choice of lift does not matter, by
+{forward}`TauCeti.ContCohomology.DiscreteShortExact.delta1Class_congr`. -/
 private noncomputable def delta1Class {e : G → B} (hc : Continuous e)
     (hf : groupCohomology.IsCocycle₁ fun g => S.proj (e g)) : H2 G A :=
   H2pi G A ⟨S.delta1Cochain e, delta1Cochain_mem_Z2 hc (fun _ => rfl) hf⟩
 
-/-- The class attached to a lift is represented by its `δ¹` cochain. -/
+/-- The class attached to a lift is represented by its $`\delta^1` cochain. -/
 private theorem delta1Class_def {e : G → B} (hc : Continuous e)
     (hf : groupCohomology.IsCocycle₁ fun g => S.proj (e g)) :
     S.delta1Class hc hf =
       H2pi G A ⟨S.delta1Cochain e, delta1Cochain_mem_Z2 hc (fun _ => rfl) hf⟩ := (rfl)
 
-/-- Two continuous lifts of the same continuous `1`-cocycle give the same class: their difference
-is the image of a continuous `1`-cochain on `A`, and the two `2`-cochains differ by its
+/-- Two continuous lifts of the same continuous $`1`-cocycle give the same class: their difference
+is the image of a continuous $`1`-cochain on {lean}`A`, and the two $`2`-cochains differ by its
 coboundary. -/
 private theorem delta1Class_congr {e e' : G → B} (hc : Continuous e) (hc' : Continuous e')
     (hf : groupCohomology.IsCocycle₁ fun g => S.proj (e g))
@@ -831,8 +877,8 @@ private theorem delta1Class_add {e e' : G → B} (hc : Continuous e) (hc' : Cont
   exact congrFun (map_add (d1 G B) e e') p
 
 variable (S) in
-/-- `δ¹` before descending to cohomology: the class in `H²(G, A)` attached to a continuous
-`1`-cocycle on `C`, through its canonical lift. -/
+/-- $`\delta^1` before descending to cohomology: the class in $`H^2(G, A)` attached to a continuous
+$`1`-cocycle on {lean}`C`, through its canonical lift. -/
 private noncomputable def delta1Hom : Z1 G C →+ H2 G A :=
   AddMonoidHom.mk'
     (fun f => S.delta1Class (S.continuous_liftCochain_coe f) (S.isCocycle₁_proj_liftCochain f))
@@ -846,12 +892,13 @@ private noncomputable def delta1Hom : Z1 G C →+ H2 G A :=
             AddSubgroup.coe_add, Pi.add_apply])).trans ?_
       exact delta1Class_add _ _ (S.isCocycle₁_proj_liftCochain f) (S.isCocycle₁_proj_liftCochain f')
 
-/-- Before descent to `H¹`, `δ¹` is the class of the cochain obtained from the canonical lift. -/
+/-- Before descent to $`H^1`, $`\delta^1` is the class of the cochain obtained from the canonical
+lift. -/
 private theorem delta1Hom_apply (f : Z1 G C) :
     S.delta1Hom f =
       S.delta1Class (S.continuous_liftCochain_coe f) (S.isCocycle₁_proj_liftCochain f) := (rfl)
 
-/-- Before descent to `H¹`, `δ¹` is the class of the cochain of *any* continuous lift. -/
+/-- Before descent to $`H^1`, $`\delta^1` is the class of the cochain of _any_ continuous lift. -/
 private theorem delta1Hom_eq_of_lift (f : Z1 G C) {e : G → B} (hc : Continuous e)
     (he : ∀ g, S.proj (e g) = (f : G → C) g) :
     S.delta1Hom f =
@@ -864,7 +911,7 @@ private theorem delta1Hom_eq_of_lift (f : Z1 G C) {e : G → B} (hc : Continuous
   rw [delta1Hom_apply, delta1Class_congr _ hc (S.isCocycle₁_proj_liftCochain f) he' hproj,
     delta1Class_def]
 
-/-- `δ¹` before descent to cohomology kills the `1`-coboundaries. -/
+/-- $`\delta^1` before descent to cohomology kills the $`1`-coboundaries. -/
 private theorem delta1Hom_eq_zero_of_mem_B1 (f : Z1 G C) (hf : (f : G → C) ∈ B1 G C) :
     S.delta1Hom f = 0 := by
   obtain ⟨c, hc⟩ := mem_B1_iff.1 hf
@@ -880,23 +927,28 @@ private theorem delta1Hom_eq_zero_of_mem_B1 (f : Z1 G C) (hf : (f : G → C) ∈
 variable [ContinuousSMul G C]
 
 variable (S) in
-/-- **The connecting homomorphism `δ¹ : H¹(G, C) → H²(G, A)`.** Lift a continuous `1`-cocycle on
-`C` to a continuous `1`-cochain on `B` and take the class of the retraction of its `d¹`. -/
+/-- *The connecting homomorphism $`\delta^1 : H^1(G, C) \to H^2(G, A)`.* Lift a continuous
+$`1`-cocycle on {lean}`C` to a continuous $`1`-cochain on {lean}`B` and take the class of the
+retraction of its $`d^1`. -/
 noncomputable def explicitDelta1 : H1 G C →+ H2 G A :=
   QuotientAddGroup.lift ((B1 G C).addSubgroupOf (Z1 G C)) S.delta1Hom fun f hf =>
     S.delta1Hom_eq_zero_of_mem_B1 f (AddSubgroup.mem_addSubgroupOf.1 hf)
 
-/-- The quotient lift defining `explicitDelta1` computes to `delta1Hom` on a representative. -/
+/-- The quotient lift defining {name}`explicitDelta1` computes to {name}`delta1Hom` on a
+representative. -/
 private theorem explicitDelta1_H1pi (f : Z1 G C) :
     S.explicitDelta1 (H1pi G C f) = S.delta1Hom f := by
   rw [explicitDelta1]
   exact QuotientAddGroup.lift_mk' _ _ f
 
 variable (S) in
-/-- **`δ¹` on representatives.** For *any* continuous lift `e` of a continuous `1`-cocycle `f` on
-`C` and any `a : G × G → A` with `incl ∘ a = d¹ e`, `a` is a continuous `2`-cocycle
-(`TauCeti.ContCohomology.mem_Z2_of_injective_comp_eq_d1` at the inclusion) and its class is `δ¹` of
-the class of `f`. This mirrors the shape of Mathlib's discrete `groupCohomology.δ₁_apply`. -/
+/-- *$`\delta^1` on representatives.* For _any_ continuous lift {lean}`e` of a continuous
+$`1`-cocycle {lean}`f` on {lean}`C` and any $`a : G \times G \to A` with
+$`\operatorname{incl} \circ a = d^1 e`, {lean}`a` is a continuous $`2`-cocycle
+({name}`TauCeti.ContCohomology.mem_Z2_of_injective_comp_eq_d1` at the inclusion) and its class is
+$`\delta^1` of the class of {lean}`f`. This mirrors the shape of Mathlib's discrete
+{name (scope := "Mathlib.RepresentationTheory.Homological.GroupCohomology.LongExactSequence")}`groupCohomology.δ₁_apply`.
+-/
 theorem explicitDelta1_apply (f : Z1 G C) {e : G → B} (hc : Continuous e)
     (he : ∀ g, S.proj (e g) = (f : G → C) g) {a : G × G → A}
     (hae : ∀ g h : G, S.incl (a (g, h)) = g • e h - e (g * h) + e g) :
@@ -928,8 +980,8 @@ variable {G : Type*} [Monoid G]
   (S : DiscreteShortExact G A B C)
 
 -- Exposed because the generated `@[simps]` field lemmas are `rfl` proofs about this body.
-/-- A short exact sequence of discrete `G`-modules as a short complex of canonical coefficient
-objects in `TopRep ℤ G`. -/
+/-- A short exact sequence of discrete {lean}`G`-modules as a short complex of canonical coefficient
+objects in {lean}`TopRep ℤ G`. -/
 @[expose, simps]
 def toShortComplex : ShortComplex (TopRep.{uS} ℤ G) where
   f := ofDiscreteModuleMap S.incl.toIntLinearMap S.incl_equivariant

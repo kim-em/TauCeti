@@ -12,81 +12,100 @@ public import TauCeti.Topology.Algebra.Group.LocallyConstant
 public import TauCeti.Topology.Algebra.Group.Profinite.Section
 
 import Mathlib.Algebra.BigOperators.GroupWithZero.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coinduced module of a subgroup
 
-For a topological group `G`, a subgroup `U` and a `U`-module `A`, the **coinduced module**
+For a topological group $`G`, a subgroup $`U` and a $`U`-module $`A`, the *coinduced module*
 ```
 Coind_U^G A = {f : G → A | f locally constant, f (u * g) = u • f g for all u ∈ U, g ∈ G}
 ```
-carries the right-translation action `(g • f) x = f (x * g)` of `G`. It is Milne's `M_*`
-(*Arithmetic Duality Theorems*, Remark 0.11) and Ribes-Zalesskii's `Coind_U^G`
-(*Profinite Groups*, Thm. 6.10.5), and it is the coefficient module Shapiro's lemma is stated
+carries the right-translation action $`(g \cdot f)(x) = f(x \cdot g)` of $`G`. It is Milne's $`M_*`
+(_Arithmetic Duality Theorems_, Remark 0.11) and Ribes-Zalesskii's $`\operatorname{Coind}_U^G`
+(_Profinite Groups_, Thm. 6.10.5), and it is the coefficient module Shapiro's lemma is stated
 against.
 
-This file builds `TauCeti.coind`, as an additive subgroup of `G → A`, and the properties Shapiro's
-lemma and the dimension-shifting argument consume. The coinduced module is carried as a
-*discrete* `G`-module by `TauCeti.DiscreteCoind` in
-`TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.Discrete`. It is packaged as a
-functor between categories of smooth discrete representations, and compared with Mathlib's
-`Representation.coind`, in
-`TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.Functor`.
+This file builds {forward}`TauCeti.coind`, as an additive subgroup of $`G \to A`, and the properties
+Shapiro's lemma and the dimension-shifting argument consume. The coinduced module is carried as a
+_discrete_ $`G`-module by
+{name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.Discrete")}`TauCeti.DiscreteCoind`
+in {module -checked}`TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.Discrete`. It
+is packaged as a functor between categories of smooth discrete representations, and compared with
+Mathlib's coinduced representation, in
+{module -checked}`TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.Functor`.
 
 ## Main definitions
 
-* `TauCeti.coind`: the coinduced module `Coind_U^G A`, a `G`-module under right translation
-  (`TauCeti.instDistribMulActionCoind`);
-* `TauCeti.coindEval`: evaluation at `1`, the counit of coinduction;
-* `TauCeti.coindMap`: the functoriality of coinduction in `A` along `U`-equivariant additive maps;
-* `TauCeti.coindTrace`: for finite-index `U`, the trace `f ↦ ∑ x : G ⧸ U, x • f x⁻¹`.
+* {forward}`TauCeti.coind`: the coinduced module $`\operatorname{Coind}_U^G A`, a $`G`-module under
+  right translation ({forward}`TauCeti.instDistribMulActionCoind`);
+* {forward}`TauCeti.coindEval`: evaluation at $`1`, the counit of coinduction;
+* {forward}`TauCeti.coindMap`: the functoriality of coinduction in $`A` along $`U`-equivariant
+  additive maps;
+* {forward}`TauCeti.coindTrace`: for finite-index $`U`, the trace
+  $`f \mapsto \sum_{x \in G / U} x \cdot f(x^{-1})`.
 
 ## Main results
 
-* `TauCeti.isOpen_stabilizer_coind`: the right-translation stabilizers are open for compact `G`,
-  which is exactly what makes the coinduced module a *discrete* `G`-module in the sense of a
+* {forward}`TauCeti.isOpen_stabilizer_coind`: the right-translation stabilizers are open for compact
+  $`G`, which is exactly what makes the coinduced module a _discrete_ $`G`-module in the sense of a
   continuous action on a discrete module;
-* `TauCeti.coindMap_injective`, `TauCeti.coindMap_surjective` and
-  `TauCeti.coindMap_range_eq_ker`: coinduction is **exact** in `A`, sending a short exact sequence
-  of discrete `U`-modules to a short exact sequence;
-* `TauCeti.coindTrace_smul` and `TauCeti.coindTrace_coindMap`: the trace is `G`-equivariant and
-  natural in the coefficients;
-* `TauCeti.mem_coind_bot_iff`: membership in `Coind_1^G A` is local constancy, so it is the group
-  of all locally constant maps `G → A`, the acyclic module of the dimension-shifting argument;
-* `TauCeti.coindEvalTopEquiv`: `Coind_G^G A` is `A`.
+* {forward}`TauCeti.coindMap_injective`, {forward}`TauCeti.coindMap_surjective` and
+  {forward}`TauCeti.coindMap_range_eq_ker`: coinduction is *exact* in $`A`, sending a short exact
+  sequence of discrete $`U`-modules to a short exact sequence;
+* {forward}`TauCeti.coindTrace_smul` and {forward}`TauCeti.coindTrace_coindMap`: the trace is
+  $`G`-equivariant and natural in the coefficients;
+* {forward}`TauCeti.mem_coind_bot_iff`: membership in $`\operatorname{Coind}_1^G A` is local
+  constancy, so it is the group of all locally constant maps $`G \to A`, the acyclic module of the
+  dimension-shifting argument;
+* {forward}`TauCeti.coindEvalTopEquiv`: $`\operatorname{Coind}_G^G A` is $`A`.
 
-Surjectivity is where the topology does real work. Lifting a locally constant `U`-equivariant map
-`G → B` through a surjection `A ↠ B` means choosing preimages coherently along the right cosets
-`U \ G`, and the choice has to stay locally constant. The continuous section of `G → G ⧸ U`
-(`TauCeti.exists_continuous_section`, Ribes-Zalesskii Prop. 2.2.2) supplies it: inverting turns a
-continuous section of the *left* coset space into a continuous choice `s'` of representatives of
-the *right* cosets, and `g ↦ g * (s' g)⁻¹` is then a continuous `U`-valued cocycle by which the
-lift is transported. Discreteness of `A` and continuity of the `U`-action are what make the
-transported lift locally constant again.
+Surjectivity is where the topology does real work. Lifting a locally constant $`U`-equivariant map
+$`G \to B` through a surjection $`A \twoheadrightarrow B` means choosing preimages coherently along
+the right cosets $`U \backslash G`, and the choice has to stay locally constant. The continuous
+section of $`G \to G / U` ({name}`TauCeti.exists_continuous_section`, Ribes-Zalesskii Prop. 2.2.2)
+supplies it: inverting turns a continuous section of the _left_ coset space into a continuous choice
+$`s'` of representatives of the _right_ cosets, and $`g \mapsto g \cdot s'(g)^{-1}` is then a
+continuous $`U`-valued cocycle by which the lift is transported. Discreteness of $`A` and continuity
+of the $`U`-action are what make the transported lift locally constant again.
 
 ## Implementation notes
 
-Mathlib's `ContRepresentation.coindV` is an analogous construction in the bundled continuous-
-representation language: in this file's notation, a `Submodule R C(G, V)` attached to a
-`ContRepresentation R U V` and the inclusion `U → G`. It is not used here because the
-`ContRepresentation` carrier imposes no continuity of the action in the group variable, which is
-needed by `TauCeti.coindMap_surjective`; `TauCeti.coindEvalTopEquiv` similarly requires continuity
-of each orbit map. The discrete coefficient modules here are also given by the unbundled classes
-`[DistribMulAction U A]`, `[DiscreteTopology A]`, `[ContinuousSMul U A]`, and local constancy is a
-predicate on plain functions rather than a bundled `C(G, A)`.
+Mathlib's
+{name (scope := "Mathlib.RepresentationTheory.Continuous.Basic")}`ContRepresentation.coindV` is an
+analogous construction in the bundled continuous- representation language: in this file's notation,
+a {name}`Submodule` of $`C(G, V)` over $`R` attached to a
+{name (scope := "Mathlib.RepresentationTheory.Continuous.Basic")}`ContRepresentation` of $`U` on
+$`V` over $`R` and the inclusion $`U \to G`. It is not used here because the
+{name (scope := "Mathlib.RepresentationTheory.Continuous.Basic")}`ContRepresentation` carrier
+imposes no continuity of the action in the group variable, which is needed by
+{forward}`TauCeti.coindMap_surjective`; {forward}`TauCeti.coindEvalTopEquiv` similarly requires
+continuity of each orbit map. The discrete coefficient modules here are also given by the unbundled
+classes {name}`DistribMulAction` of $`U` on $`A`, {name}`DiscreteTopology` on $`A`,
+{name}`ContinuousSMul` of $`U` on $`A`, and local constancy is a predicate on plain functions rather
+than a bundled $`C(G, A)`.
 
-For finite-index subgroups, Mathlib's algebraic `Rep.coindResAdjunction` has the trace as its
-counit. Its coinduced object consists of all equivariant functions in `Rep k G`, whereas this file
-uses locally constant functions and only identifies the two for an open subgroup of a compact
-group (`TauCeti.topologicalCoindIsoAlgebraic`). Mathlib's element formula is recorded in
-`Subgroup.coindResAdjunction_counit_app_hom_apply`, and
-`TauCeti.groupCohomology.corestriction` builds the corresponding algebraic all-degree
-corestriction. Those use the right-coset convention `∑ g, g⁻¹ • f g`; the continuous trace here
-uses the equivalent left-coset convention `∑ x, x • f x⁻¹`. They cannot be reused directly
-because their coefficients live in the purely algebraic category `Rep k G`, while continuous
-cohomology uses this file's locally constant coinduction on discrete modules.
+For finite-index subgroups, Mathlib's algebraic
+{name (scope := "Mathlib.RepresentationTheory.FiniteIndex")}`Rep.coindResAdjunction` has the trace
+as its counit. Its coinduced object consists of all equivariant functions in
+{name (scope := "Mathlib.RepresentationTheory.FiniteIndex")}`Rep` of $`k`-linear representations of
+$`G`, whereas this file uses locally constant functions and only identifies the two for an open
+subgroup of a compact group
+({name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.Functor")}`TauCeti.topologicalCoindIsoAlgebraic`).
+Mathlib's element formula is recorded in
+{name (scope := "TauCeti.RepresentationTheory.FiniteIndex")}`Subgroup.coindResAdjunction_counit_app_hom_apply`,
+and
+{name (scope := "TauCeti.RepresentationTheory.Homological.GroupCohomology.Corestriction")}`TauCeti.groupCohomology.corestriction`
+builds the corresponding algebraic all-degree corestriction. Those use the right-coset convention
+$`\sum_g g^{-1} \cdot f(g)`; the continuous trace here uses the equivalent left-coset convention
+$`\sum_x x \cdot f(x^{-1})`. They cannot be reused directly because their coefficients live in the
+purely algebraic category {name (scope := "Mathlib.RepresentationTheory.FiniteIndex")}`Rep` of
+$`k`-linear representations of $`G`, while continuous cohomology uses this file's locally constant
+coinduction on discrete modules.
 
-The trace construction follows Brown, *Cohomology of Groups*, III §9.
+The trace construction follows Brown, _Cohomology of Groups_, III §9.
 -/
 
 public section
@@ -98,9 +117,10 @@ section Defs
 variable (G : Type*) [Group G] [TopologicalSpace G] (U : Subgroup G)
   (A : Type*) [AddCommGroup A] [DistribMulAction U A]
 
-/-- The **coinduced module** `Coind_U^G A` of a subgroup `U ≤ G` and a `U`-module `A`: the locally
-constant maps `f : G → A` with `f (u * g) = u • f g` for every `u : U` and `g : G`. The
-`G`-action is right translation, `(g • f) x = f (x * g)`. -/
+/-- The *coinduced module* $`\operatorname{Coind}_U^G A` of a subgroup $`U \le G` and a
+{lean}`U`-module {lean}`A`: the locally constant maps $`f : G \to A` with
+$`f(u \cdot g) = u \cdot f(g)` for every $`u : U` and $`g : G`. The {lean}`G`-action is right
+translation, $`(g \cdot f)(x) = f(x \cdot g)`. -/
 def coind : AddSubgroup (G → A) where
   carrier := {f | IsLocallyConstant f ∧ ∀ (u : U) (g : G), f ((u : G) * g) = u • f g}
   add_mem' {a b} ha hb :=
@@ -111,7 +131,7 @@ def coind : AddSubgroup (G → A) where
 
 variable {G U A}
 
-/-- Membership in the coinduced module: local constancy and `U`-equivariance. -/
+/-- Membership in the coinduced module: local constancy and {lean}`U`-equivariance. -/
 theorem mem_coind_iff {f : G → A} :
     f ∈ coind G U A ↔
       IsLocallyConstant f ∧ ∀ (u : U) (g : G), f ((u : G) * g) = u • f g := Iff.rfl
@@ -120,17 +140,17 @@ theorem mem_coind_iff {f : G → A} :
 theorem isLocallyConstant_of_mem_coind {f : G → A} (hf : f ∈ coind G U A) :
     IsLocallyConstant f := hf.1
 
-/-- A member of the coinduced module is `U`-equivariant. -/
+/-- A member of the coinduced module is {lean}`U`-equivariant. -/
 theorem apply_mul_of_mem_coind {f : G → A} (hf : f ∈ coind G U A) (u : U) (g : G) :
     f ((u : G) * g) = u • f g := hf.2 u g
 
-/-- The equivariance of a bundled element of the coinduced module, in the form `simp` can use
-without a separate membership hypothesis. -/
+/-- The equivariance of a bundled element of the coinduced module, in the form {tactic}`simp` can
+use without a separate membership hypothesis. -/
 @[simp]
 theorem coind_apply_mul (f : coind G U A) (u : U) (g : G) :
     (f : G → A) ((u : G) * g) = u • (f : G → A) g := apply_mul_of_mem_coind f.property u g
 
-/-- Equivariance at an element of `U`, in simp-normal form. -/
+/-- Equivariance at an element of {lean}`U`, in simp-normal form. -/
 @[simp]
 theorem coind_apply_coe (f : coind G U A) (u : U) :
     (f : G → A) (u : G) = u • (f : G → A) 1 := by
@@ -143,7 +163,7 @@ section Scalar
 variable {R G A : Type*} [Semiring R] [Group G] [TopologicalSpace G] {U : Subgroup G}
   [AddCommGroup A] [Module R A] [DistribMulAction U A] [SMulCommClass U R A]
 
-/-- Pointwise scalar multiplication by a ring commuting with the `U`-action. -/
+/-- Pointwise scalar multiplication by a ring commuting with the {lean}`U`-action. -/
 instance instSMulCoindScalar : SMul R (coind G U A) where
   smul r f :=
     ⟨fun g => r • f.val g,
@@ -172,7 +192,7 @@ theorem rightTranslation_mem_coind {f : G → A} (hf : f ∈ coind G U A) (g : G
   ⟨(isLocallyConstant_of_mem_coind hf).comp_continuous (continuous_mul_const g),
     fun u x => by simpa [mul_assoc] using apply_mul_of_mem_coind hf u (x * g)⟩
 
-/-- The right-translation action `(g • f) x = f (x * g)`. -/
+/-- The right-translation action $`(g \cdot f)(x) = f(x \cdot g)`. -/
 instance instSMulCoind : SMul G (coind G U A) where
   smul g f := ⟨fun x => (f : G → A) (x * g), rightTranslation_mem_coind f.property g⟩
 
@@ -186,7 +206,7 @@ instance instDistribMulActionCoind : DistribMulAction G (coind G U A) where
   smul_zero g := by ext x; simp
   smul_add g f f' := by ext x; simp
 
-/-- The `G`-stabilizer of a coinduced element is its right-translation stabilizer. -/
+/-- The {lean}`G`-stabilizer of a coinduced element is its right-translation stabilizer. -/
 theorem stabilizer_coind_eq (f : coind G U A) :
     MulAction.stabilizer G f = rightTranslationStabilizer (f : G → A) := by
   ext g
@@ -200,9 +220,9 @@ section Smooth
 variable {G : Type*} [Group G] [TopologicalSpace G] [ContinuousMul G] [CompactSpace G]
   {U : Subgroup G} {A : Type*} [AddCommGroup A] [DistribMulAction U A]
 
-/-- **The coinduced module of a compact group is a discrete `G`-module**: every stabilizer of the
-right-translation action is open. This is what lets the coinduced module serve as coefficients for
-continuous cohomology. -/
+/-- *The coinduced module of a compact group is a discrete {lean}`G`-module*: every stabilizer of
+the right-translation action is open. This is what lets the coinduced module serve as coefficients
+for continuous cohomology. -/
 theorem isOpen_stabilizer_coind (f : coind G U A) :
     IsOpen (MulAction.stabilizer G f : Set G) := by
   rw [stabilizer_coind_eq]
@@ -217,8 +237,10 @@ variable {G : Type*} [Group G] [TopologicalSpace G] {U : Subgroup G}
   [DistribMulAction U B] [AddCommGroup C] [DistribMulAction U C]
 
 variable (G U) in
-/-- **Evaluation at `1`**, the counit of coinduction: `Coind_U^G A →+ A`. It is `U`-equivariant
-(`TauCeti.coindEval_smul`) and natural in `A` (`TauCeti.coindEval_coindMap`). -/
+/-- *Evaluation at $`1`*, the counit of coinduction: an additive map from
+$`\operatorname{Coind}_U^G A` to $`A`. It is {lean}`U`-equivariant
+({forward}`TauCeti.coindEval_smul`) and natural in {lean}`A`
+({forward}`TauCeti.coindEval_coindMap`). -/
 def coindEval : coind G U A →+ A where
   toFun f := (f : G → A) 1
   map_zero' := rfl
@@ -227,13 +249,14 @@ def coindEval : coind G U A →+ A where
 @[simp]
 theorem coindEval_apply (f : coind G U A) : coindEval G U f = (f : G → A) 1 := (rfl)
 
-/-- The counit is `U`-equivariant for the restriction of the right-translation action. -/
+/-- The counit is {lean}`U`-equivariant for the restriction of the right-translation action. -/
 theorem coindEval_smul [SeparatelyContinuousMul G] (u : U) (f : coind G U A) :
     coindEval G U ((u : G) • f) = u • coindEval G U f := by simp
 
 variable (G U) in
-/-- **Coinduction is functorial in the coefficients**: a `U`-equivariant additive map `φ : A →+ B`
-induces `Coind_U^G A →+ Coind_U^G B` by postcomposition. -/
+/-- *Coinduction is functorial in the coefficients*: a {lean}`U`-equivariant additive map
+{lean}`φ : A →+ B` induces an additive map from $`\operatorname{Coind}_U^G A` to
+$`\operatorname{Coind}_U^G B` by postcomposition. -/
 def coindMap (φ : A →+ B) (hφ : ∀ (u : U) (a : A), φ (u • a) = u • φ a) :
     coind G U A →+ coind G U B where
   toFun f := ⟨fun g => φ ((f : G → A) g),
@@ -266,7 +289,7 @@ theorem coindMap_comp_coindMap (φ : A →+ B) (hφ : ∀ (u : U) (a : A), φ (u
 theorem coindEval_coindMap (φ : A →+ B) (hφ : ∀ (u : U) (a : A), φ (u • a) = u • φ a)
     (f : coind G U A) : coindEval G U (coindMap G U φ hφ f) = φ (coindEval G U f) := (rfl)
 
-/-- `coindMap` is `G`-equivariant. -/
+/-- {name}`coindMap` is {lean}`G`-equivariant. -/
 @[simp]
 theorem coindMap_smul [SeparatelyContinuousMul G] (φ : A →+ B)
     (hφ : ∀ (u : U) (a : A), φ (u • a) = u • φ a) (g : G) (f : coind G U A) :
@@ -281,8 +304,8 @@ variable {G : Type*} [Group G] [TopologicalSpace G] {U : Subgroup G}
   {M : Type*} [AddCommGroup M] [DistribMulAction G M]
 
 variable (U) in
-/-- The summand `x • f x⁻¹` of the trace of a coinduced element, as a function of the coset
-`x U` rather than of `x`. -/
+/-- The summand $`x \cdot f x^{-1}` of the trace of a coinduced element, as a function of the coset
+$`xU` rather than of {lean}`x`. -/
 def coindTraceTerm (f : coind G U M) (x : G ⧸ U) : M :=
   x.liftOn (fun g => g • (f : G → M) g⁻¹) fun a b hab => by
     obtain ⟨u, rfl⟩ : ∃ u : U, b = a * (u : G) :=
@@ -314,7 +337,7 @@ theorem coindTraceTerm_add (f f' : coind G U M) (x : G ⧸ U) :
   simp
 
 /-- The effect of right translation on a summand of the trace: translating the coinduced element
-by `g` translates the coset index by `g⁻¹` and multiplies the summand by `g`. -/
+by {lean}`g` translates the coset index by $`g^{-1}` and multiplies the summand by {lean}`g`. -/
 theorem coindTraceTerm_smul [SeparatelyContinuousMul G] (g : G) (f : coind G U M) (x : G ⧸ U) :
     coindTraceTerm U (g • f) x = g • coindTraceTerm U f (g⁻¹ • x) := by
   induction x using QuotientGroup.induction_on
@@ -325,8 +348,9 @@ variable [U.FiniteIndex]
 attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
 variable (G U) in
-/-- **The trace of the coinduced module**, `f ↦ ∑ x : G ⧸ U, x • f x⁻¹`. This is the coefficient
-map used after Shapiro's isomorphism in the coinduction construction of corestriction. -/
+/-- *The trace of the coinduced module*, $`f \mapsto \sum_{x \in G / U} x \cdot f(x^{-1})`. This is
+the coefficient map used after Shapiro's isomorphism in the coinduction construction of
+corestriction. -/
 noncomputable def coindTrace : coind G U M →+ M where
   toFun f := ∑ x : G ⧸ U, coindTraceTerm U f x
   map_zero' := by simp
@@ -335,20 +359,20 @@ noncomputable def coindTrace : coind G U M →+ M where
 theorem coindTrace_apply (f : coind G U M) :
     coindTrace G U f = ∑ x : G ⧸ U, coindTraceTerm U f x := (rfl)
 
-/-- The trace computed along an arbitrary transversal `t : G ⧸ U → G`. -/
+/-- The trace computed along an arbitrary transversal $`t : G / U \to G`. -/
 theorem coindTrace_eq_sum_transversal (t : G ⧸ U → G)
     (ht : ∀ x : G ⧸ U, (QuotientGroup.mk (t x) : G ⧸ U) = x) (f : coind G U M) :
     coindTrace G U f = ∑ x : G ⧸ U, t x • (f : G → M) (t x)⁻¹ := by
   rw [coindTrace_apply]
   exact Finset.sum_congr rfl fun x _ => by rw [← coindTraceTerm_mk f (t x), ht x]
 
-/-- The trace is `G`-equivariant for the right-translation action on the coinduced module. -/
+/-- The trace is {lean}`G`-equivariant for the right-translation action on the coinduced module. -/
 theorem coindTrace_smul [SeparatelyContinuousMul G] (g : G) (f : coind G U M) :
     coindTrace G U (g • f) = g • coindTrace G U f := by
   simp only [coindTrace_apply, Finset.smul_sum, coindTraceTerm_smul]
   exact Equiv.sum_comp (MulAction.toPerm g⁻¹) fun x => g • coindTraceTerm U f x
 
-/-- The trace is natural in the coefficient module: a `G`-equivariant map of coefficients
+/-- The trace is natural in the coefficient module: a {lean}`G`-equivariant map of coefficients
 commutes with it. -/
 theorem coindTrace_coindMap {N : Type*} [AddCommGroup N] [DistribMulAction G N] (φ : M →+ N)
     (hφ : ∀ (g : G) (m : M), φ (g • m) = g • φ m) (f : coind G U M) :
@@ -357,7 +381,7 @@ theorem coindTrace_coindMap {N : Type*} [AddCommGroup N] [DistribMulAction G N] 
   refine Finset.sum_congr rfl fun x _ => ?_
   rw [coindTraceTerm_out, coindTraceTerm_out, coindMap_apply, hφ]
 
-/-- The trace of the whole group is evaluation at `1`: the only coset is `U` itself. -/
+/-- The trace of the whole group is evaluation at $`1`: the only coset is $`U` itself. -/
 @[simp]
 theorem coindTrace_top_eq_coindEval (f : coind G ⊤ M) :
     coindTrace G ⊤ f = coindEval G ⊤ f := by
@@ -374,13 +398,14 @@ variable {G : Type*} [Group G] [TopologicalSpace G] {U : Subgroup G}
   {A B C : Type*} [AddCommGroup A] [DistribMulAction U A] [AddCommGroup B]
   [DistribMulAction U B] [AddCommGroup C] [DistribMulAction U C]
 
-/-- **Coinduction preserves injectivity.** No topological hypothesis is needed. -/
+/-- *Coinduction preserves injectivity.* No topological hypothesis is needed. -/
 theorem coindMap_injective (φ : A →+ B) (hφ : ∀ (u : U) (a : A), φ (u • a) = u • φ a)
     (hinj : Function.Injective φ) : Function.Injective (coindMap G U φ hφ) := fun _ _ h =>
   Subtype.ext (funext fun g => hinj (congrFun (Subtype.ext_iff.mp h) g))
 
-/-- **Coinduction is exact in the middle.** If `A →+ B →+ C` is exact at `B` with `φ` injective,
-then the coinduced sequence is exact at `Coind_U^G B`. No topological hypothesis is needed. -/
+/-- *Coinduction is exact in the middle.* If {lean}`A →+ B →+ C` is exact at {lean}`B` with
+{lean}`φ` injective, then the coinduced sequence is exact at $`\operatorname{Coind}_U^G B`. No
+topological hypothesis is needed. -/
 theorem coindMap_range_eq_ker (φ : A →+ B) (hφ : ∀ (u : U) (a : A), φ (u • a) = u • φ a)
     (ψ : B →+ C) (hψ : ∀ (u : U) (b : B), ψ (u • b) = u • ψ b) (hinj : Function.Injective φ)
     (hexact : AddMonoidHom.range φ = AddMonoidHom.ker ψ) :
@@ -413,12 +438,12 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Comp
   {A B : Type*} [AddCommGroup A] [TopologicalSpace A] [DiscreteTopology A]
   [DistribMulAction U A] [ContinuousSMul U A] [AddCommGroup B] [DistribMulAction U B]
 
-/-- **Coinduction preserves surjectivity** for a closed subgroup `U` of a profinite group `G`
-and a discrete `U`-module `A` with continuous action.
+/-- *Coinduction preserves surjectivity* for a closed subgroup {lean}`U` of a profinite group
+{lean}`G` and a discrete {lean}`U`-module {lean}`A` with continuous action.
 
-Together with `TauCeti.coindMap_injective` and `TauCeti.coindMap_range_eq_ker` this says that
-coinduction along a closed subgroup of a profinite group sends a short exact sequence of discrete
-`U`-modules to a short exact sequence of discrete `G`-modules. -/
+Together with {name}`TauCeti.coindMap_injective` and {name}`TauCeti.coindMap_range_eq_ker` this says
+that coinduction along a closed subgroup of a profinite group sends a short exact sequence of
+discrete {lean}`U`-modules to a short exact sequence of discrete {lean}`G`-modules. -/
 theorem coindMap_surjective (hU : IsClosed (U : Set G)) (φ : A →+ B)
     (hφ : ∀ (u : U) (a : A), φ (u • a) = u • φ a) (hsurj : Function.Surjective φ) :
     Function.Surjective (coindMap G U φ hφ) := by
@@ -441,9 +466,9 @@ section Degenerate
 
 variable {G : Type*} [Group G] [TopologicalSpace G]
 
-/-- **`Coind_1^G A` is the group of all locally constant maps `G → A`**: for the trivial subgroup
-the equivariance condition is vacuous. This is the module the dimension-shifting argument
-embeds a discrete module into. -/
+/-- *$`\operatorname{Coind}_1^G A` is the group of all locally constant maps $`G \to A`*: for the
+trivial subgroup the equivariance condition is vacuous. This is the module the dimension-shifting
+argument embeds a discrete module into. -/
 @[simp]
 theorem mem_coind_bot_iff {A : Type*} [AddCommGroup A] [DistribMulAction (⊥ : Subgroup G) A]
     {f : G → A} : f ∈ coind G ⊥ A ↔ IsLocallyConstant f :=
@@ -452,8 +477,8 @@ theorem mem_coind_bot_iff {A : Type*} [AddCommGroup A] [DistribMulAction (⊥ : 
 variable {A : Type*} [AddCommGroup A] [TopologicalSpace A] [DiscreteTopology A]
   [DistribMulAction (⊤ : Subgroup G) A]
 
-/-- For `U = ⊤` and discrete `A`, a continuous orbit map `g ↦ g • a` is a member of the coinduced
-module. -/
+/-- For $`U = \top` and discrete {lean}`A`, a continuous orbit map $`g \mapsto g \cdot a` is a
+member of the coinduced module. -/
 theorem smul_mem_coind_top {a : A}
     (hcont : Continuous fun g : G => (⟨g, Subgroup.mem_top g⟩ : (⊤ : Subgroup G)) • a) :
     (fun g : G => (⟨g, Subgroup.mem_top g⟩ : (⊤ : Subgroup G)) • a) ∈ coind G ⊤ A := by
@@ -463,8 +488,8 @@ theorem smul_mem_coind_top {a : A}
   simp only [h, mul_smul]
 
 variable (G A) in
-/-- **`Coind_G^G A` is `A`** for discrete `A` with continuous orbit maps: evaluation at `1` is an
-isomorphism, with inverse `a ↦ (g ↦ g • a)`. -/
+/-- *$`\operatorname{Coind}_G^G A` is {lean}`A`* for discrete {lean}`A` with continuous orbit maps:
+evaluation at $`1` is an isomorphism, with inverse $`a \mapsto (g \mapsto g \cdot a)`. -/
 def coindEvalTopEquiv
     (hcont : ∀ a : A, Continuous fun g : G =>
       (⟨g, Subgroup.mem_top g⟩ : (⊤ : Subgroup G)) • a) : coind G ⊤ A ≃+ A where

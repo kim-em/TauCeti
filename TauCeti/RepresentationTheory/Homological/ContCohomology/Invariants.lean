@@ -9,28 +9,33 @@ public import TauCeti.RepresentationTheory.Continuous.Invariants
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.FiniteQuotient.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
 public import TauCeti.Topology.Algebra.GroupAction.FixedPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant coefficients for continuous cohomology
 
-For a normal subgroup `H` of `G` acting distributively on an additive group `M`, the invariants
-`M ^ H` carry a distributive action of `G ⧸ H`. Over a profinite `G` with `H` open normal, these
+For a normal subgroup $`H` of $`G` acting distributively on an additive group $`M`, the invariants
+$`M^H` carry a distributive action of $`G / H`. Over a profinite $`G` with $`H` open normal, these
 are the coefficients of the finite-quotient system computing continuous cohomology. Shrinking
-`H` enlarges `M ^ H` along transition inclusions. For arbitrary normal `H`, the quotient action
+$`H` enlarges $`M^H` along transition inclusions. For arbitrary normal $`H`, the quotient action
 also supplies the coefficients of inflation.
 
-The invariant subgroup is Mathlib's `FixedPoints.addSubgroup H M`. Its algebraic actions,
-inclusions and pairings are supplied by `TauCeti/GroupTheory/GroupAction/FixedPoints.lean`, and
-their topology by `TauCeti/Topology/Algebra/GroupAction/FixedPoints.lean`. This file provides the
-compatibility with the continuous finite-quotient maps and the discrete-module dictionary.
+The invariant subgroup is Mathlib's {name}`FixedPoints.addSubgroup` (applied to $`H` and $`M`). Its
+algebraic actions, inclusions and pairings are supplied by
+{module}`TauCeti.GroupTheory.GroupAction.FixedPoints`, and their topology by
+{module}`TauCeti.Topology.Algebra.GroupAction.FixedPoints`. This file provides the compatibility
+with the continuous finite-quotient maps and the discrete-module dictionary.
 
 ## Main results
 
-* `TauCeti.ContCohomology.fixedPointsInclusion_continuousFiniteQuotientMap_smul`: for open normal
-  subgroups `V ≤ U`, the inclusion `M^U → M^V` is equivariant along the continuous quotient map
-  `G ⧸ V → G ⧸ U`. This holds for additive monoids with distributive action.
-* `TauCeti.ofDiscreteModuleQuotient`: the coefficient dictionary identifies the explicit
-  fixed-point module with `TopRep.quotientToInvariants`, preserving the underlying coefficients.
+* {forward}`TauCeti.ContCohomology.fixedPointsInclusion_continuousFiniteQuotientMap_smul`: for open
+  normal subgroups $`V \le U`, the inclusion $`M^U \to M^V` is equivariant along the continuous
+  quotient map $`G / V \to G / U`. This holds for additive monoids with distributive action.
+* {forward}`TauCeti.ofDiscreteModuleQuotient`: the coefficient dictionary identifies the explicit
+  fixed-point module with {name}`TopRep.quotientToInvariants`, preserving the underlying
+  coefficients.
 -/
 
 public section
@@ -47,8 +52,8 @@ variable (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 variable (M : Type*) [AddMonoid M] [DistribMulAction G M]
 variable {U V : OpenNormalSubgroup G}
 
-/-- The coefficient inclusion `M^U → M^V` is equivariant after restriction along the quotient
-homomorphism `G ⧸ V → G ⧸ U`. -/
+/-- The coefficient inclusion $`M^U \to M^V` is equivariant after restriction along the quotient
+homomorphism $`G / V \to G / U`. -/
 @[simp]
 theorem fixedPointsInclusion_continuousFiniteQuotientMap_smul (hVU : V ≤ U)
     (q : G ⧸ V.toSubgroup)
@@ -68,9 +73,9 @@ variable (G : Type*) [Group G]
 variable (M : Type*) [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M]
   [DistribMulAction G M]
 
-/-- **The coefficient dictionary commutes with quotient invariants.** The explicit fixed-point
-module `M^H`, regarded as a discrete module over `G ⧸ H`, maps canonically to the invariants of
-the restricted canonical object. Its underlying function preserves the coefficient in `M`; only
+/-- *The coefficient dictionary commutes with quotient invariants.* The explicit fixed-point module
+$`M^H`, regarded as a discrete module over $`G / H`, maps canonically to the invariants of the
+restricted canonical object. Its underlying function preserves the coefficient in {lean}`M`; only
 the two equivalent proofs of invariance differ.
 
 This is the coefficient morphism used to compare explicit and canonical inflation. -/

@@ -9,62 +9,73 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.Torsion
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ShortExact
 public import TauCeti.Topology.Algebra.GroupAction.QuotientAddGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace short exact sequence of an open subgroup
 
-For an open subgroup `U` of finite index in a topological group `G` and a discrete `G`-module `M`,
-the trace `Coind_U^G M → M` of `TauCeti.DiscreteCoind.trace` is surjective
-(`TauCeti.DiscreteCoind.trace_surjective`). Its kernel `TauCeti.DiscreteCoind.traceKer` is a
-`G`-stable additive subgroup of the coinduced module, hence a discrete `G`-module in its own right,
-and the three fit into the short exact sequence
+For an open subgroup $`U` of finite index in a topological group $`G` and a discrete $`G`-module
+$`M`, the trace $`\operatorname{Coind}_U^G M \to M` of {name}`TauCeti.DiscreteCoind.trace` is
+surjective ({name}`TauCeti.DiscreteCoind.trace_surjective`). Its kernel
+{forward}`TauCeti.DiscreteCoind.traceKer` is a $`G`-stable additive subgroup of the coinduced
+module, hence a discrete $`G`-module in its own right, and the three fit into the short exact
+sequence
 
-```text
-0 → traceKer G U M → Coind_U^G M → M → 0
-```
+$$`0 \to \operatorname{traceKer}(G, U, M) \to \operatorname{Coind}_U^G M \to M \to 0`
 
-of discrete `G`-modules, `TauCeti.DiscreteCoind.traceShortExact`. Its long exact cohomology
-sequence compares `Hⁿ(G, Coind_U^G M) ≅ Hⁿ(U, M)` with `Hⁿ(G, M)` through the cohomology of the
-kernel; this is how the cohomological dimension of `G` is bounded by that of an open subgroup
-(Serre, *Galois Cohomology*, Ch. I, §3.3, Prop. 14).
+of discrete $`G`-modules, {forward}`TauCeti.DiscreteCoind.traceShortExact`. Its long exact
+cohomology sequence compares $`H^n(G, \operatorname{Coind}_U^G M) \cong H^n(U, M)` with $`H^n(G, M)`
+through the cohomology of the kernel; this is how the cohomological dimension of $`G` is bounded by
+that of an open subgroup (Serre, _Galois Cohomology_, Ch. I, §3.3, Prop. 14).
 
-For a normal subgroup `V`, conjugation by `g : G` is a `G`-equivariant endomorphism
-`TauCeti.DiscreteCoind.conj V V M g` of `Coind_V^G M`, `f ↦ (x ↦ g • f (g⁻¹ x))`: under
-`Coind_V^G M ≅ ℤ[G ⧸ V] ⊗ M` it is right multiplication by `g`. It commutes with the trace, and
-the differences `conj σ - 1` cover the kernel of the trace: the image of the `G`-equivariant
-map `∏_{x ∈ G ⧸ V} Coind_V^G M → Coind_V^G M`, `(φ_x)_x ↦ ∑_x (conj x.out⁻¹ - 1) φ_x`, is
-exactly `traceKer G V M`. This is the cover `⊕_σ ℤ[G ⧸ V] ⊗ M → I ⊗ M`,
-`e_σ ⊗ m ↦ (σ - 1) ⊗ m`, of NSW's proof of (3.3.11), `I` being the augmentation ideal of
-`ℤ[G ⧸ V]`. A preimage is computed from the
-decomposition into singles (`TauCeti.DiscreteCoind.sum_single`): conjugation by `g` moves the
-single at `1` to the single at `g`, and the singles at `1` add up to the single of the trace.
+For a normal subgroup $`V`, conjugation by $`g : G` is a $`G`-equivariant endomorphism
+{name}`TauCeti.DiscreteCoind.conj` applied to $`V`, $`V`, $`M`, $`g` of
+$`\operatorname{Coind}_V^G M`, $`f \mapsto (x \mapsto g \cdot f(g^{-1} x))`: under
+$`\operatorname{Coind}_V^G M \cong \mathbb{Z}[G / V] \otimes M` it is right multiplication by $`g`.
+It commutes with the trace, and the differences $`\operatorname{conj}(\sigma) - 1` cover the kernel
+of the trace: the image of the $`G`-equivariant map
+$`\prod_{x \in G / V} \operatorname{Coind}_V^G M \to \operatorname{Coind}_V^G M`,
+$`(\varphi_x)_x \mapsto \sum_x (\operatorname{conj}(\operatorname{out}(x)^{-1}) - 1)\, \varphi_x`,
+is exactly {forward}`TauCeti.DiscreteCoind.traceKer` of $`G`, $`V`, $`M`. This is the cover
+$`\bigoplus_\sigma \mathbb{Z}[G / V] \otimes M \to I \otimes M`,
+$`e_{\sigma} \otimes m \mapsto (\sigma - 1) \otimes m`, of NSW's proof of (3.3.11), $`I` being the
+augmentation ideal of $`\mathbb{Z}[G / V]`. A preimage is computed from the decomposition into
+singles ({name}`TauCeti.DiscreteCoind.sum_single`): conjugation by $`g` moves the single at $`1` to
+the single at $`g`, and the singles at $`1` add up to the single of the trace.
 
 ## Main definitions
 
-* `TauCeti.DiscreteCoind.traceKer`: the kernel of the trace, a `G`-stable additive subgroup of
-  `Coind_U^G M`, with the restricted action of `G` and its continuity as instances.
-* `TauCeti.DiscreteCoind.traceShortExact`: the short exact sequence
-  `0 → traceKer G U M → Coind_U^G M → M → 0` for an open subgroup `U`.
-* `TauCeti.DiscreteCoind.traceKerCover`: for a normal subgroup `V`, the cover
-  `∏_{G ⧸ V} Coind_V^G M →+[G] Coind_V^G M` by the conjugation differences `conj σ - 1`, whose
-  image is `traceKer G V M`.
-* `TauCeti.DiscreteCoind.traceKerCoverShortExact`: the short exact sequence
-  `0 → traceKerCoverKer V M → ∏_{G ⧸ V} Coind_V^G M → traceKer G V M → 0` of the cover, whose
-  second map is the codrestriction of `traceKerCover` to `traceKer G V M`.
+* {forward}`TauCeti.DiscreteCoind.traceKer`: the kernel of the trace, a $`G`-stable additive
+  subgroup of $`\operatorname{Coind}_U^G M`, with the restricted action of $`G` and its continuity
+  as instances.
+* {forward}`TauCeti.DiscreteCoind.traceShortExact`: the short exact sequence
+  $`0 \to \operatorname{traceKer}(G, U, M) \to \operatorname{Coind}_U^G M \to M \to 0` for an open
+  subgroup $`U`.
+* {forward}`TauCeti.DiscreteCoind.traceKerCover`: for a normal subgroup $`V`, the cover a
+  $`G`-equivariant additive map from $`\prod_{G / V} \operatorname{Coind}_V^G M` to
+  $`\operatorname{Coind}_V^G M` by the conjugation differences $`\operatorname{conj}(\sigma) - 1`,
+  whose image is {forward}`TauCeti.DiscreteCoind.traceKer` of $`G`, $`V`, $`M`.
+* {forward}`TauCeti.DiscreteCoind.traceKerCoverShortExact`: the short exact sequence
+  $`0 \to \operatorname{traceKerCoverKer}(V, M) \to \prod_{G / V} \operatorname{Coind}_V^G M \to \operatorname{traceKer}(G, V, M) \to 0`
+  of the cover, whose second map is the codrestriction of
+  {forward (full := TauCeti.DiscreteCoind.traceKerCover)}`traceKerCover` to
+  {forward}`TauCeti.DiscreteCoind.traceKer` of $`G`, $`V`, $`M`.
 
 ## Main results
 
-* `TauCeti.DiscreteCoind.isAddPGroup_traceKer`: over a compact group the kernel of the trace
-  of a `p`-primary torsion module is `p`-primary torsion.
-* `TauCeti.DiscreteCoind.conj_single_one`: conjugation by `g` moves the single at `1` with value
-  `a` to the single at `g` with value `g • a`.
-* `TauCeti.DiscreteCoind.range_traceKerCover`: the image of the cover is exactly the kernel of
-  the trace.
+* {forward}`TauCeti.DiscreteCoind.isAddPGroup_traceKer`: over a compact group the kernel of the
+  trace of a $`p`-primary torsion module is $`p`-primary torsion.
+* {forward}`TauCeti.DiscreteCoind.conj_single_one`: conjugation by $`g` moves the single at $`1`
+  with value $`a` to the single at $`g` with value $`g \cdot a`.
+* {forward}`TauCeti.DiscreteCoind.range_traceKerCover`: the image of the cover is exactly the kernel
+  of the trace.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Ch. I, §3.3, Prop. 14.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., proof of (3.3.11).
+* J.-P. Serre, _Galois Cohomology_, Ch. I, §3.3, Prop. 14.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., proof of (3.3.11).
 -/
 
 public section
@@ -78,9 +89,9 @@ variable (G : Type u) [Group G] [TopologicalSpace G] [ContinuousMul G] (U : Subg
 
 /-! ### The kernel of the trace -/
 
-/-- **The kernel of the trace** `Coind_U^G M → M`, as an additive subgroup of the coinduced
-module. It is `G`-stable (`TauCeti.DiscreteCoind.smul_mem_traceKer`), and carries the restricted
-action of `G` as an instance. -/
+/-- *The kernel of the trace* $`\operatorname{Coind}_U^G M \to M`, as an additive subgroup of the
+coinduced module. It is {lean}`G`-stable ({forward}`TauCeti.DiscreteCoind.smul_mem_traceKer`), and
+carries the restricted action of {lean}`G` as an instance. -/
 noncomputable def traceKer : AddSubgroup (DiscreteCoind G U M) := (trace G U M).toAddMonoidHom.ker
 
 variable {G U M}
@@ -89,7 +100,7 @@ variable {G U M}
 theorem mem_traceKer_iff {f : DiscreteCoind G U M} : f ∈ traceKer G U M ↔ trace G U M f = 0 :=
   Iff.rfl
 
-/-- The kernel of the trace is stable under the action of `G`, the trace being equivariant. -/
+/-- The kernel of the trace is stable under the action of {lean}`G`, the trace being equivariant. -/
 theorem smul_mem_traceKer (g : G) {f : DiscreteCoind G U M} (hf : f ∈ traceKer G U M) :
     g • f ∈ traceKer G U M := by
   rw [mem_traceKer_iff] at hf ⊢
@@ -97,18 +108,19 @@ theorem smul_mem_traceKer (g : G) {f : DiscreteCoind G U M} (hf : f ∈ traceKer
 
 variable (G U M)
 
-/-- The action of `G` on the kernel of the trace, by restriction. -/
+/-- The action of {lean}`G` on the kernel of the trace, by restriction. -/
 noncomputable instance : DistribMulAction G (traceKer G U M) :=
   (traceKer G U M).restrictDistribMulAction fun g _ hf ↦ smul_mem_traceKer g hf
 
-/-- The inclusion of the kernel of the trace in `Coind_U^G M` is equivariant. -/
+/-- The inclusion of the kernel of the trace in $`\operatorname{Coind}_U^G M` is equivariant. -/
 @[simp]
 theorem coe_smul_traceKer (g : G) (f : traceKer G U M) :
     ((g • f : traceKer G U M) : DiscreteCoind G U M) = g • (f : DiscreteCoind G U M) :=
   rfl
 
-/-- Over a compact group, the kernel of the trace of a `p`-primary torsion module is
-`p`-primary torsion, as a subgroup of the `p`-primary torsion module `Coind_U^G M`. -/
+/-- Over a compact group, the kernel of the trace of a {lean}`p`-primary torsion module is
+{lean}`p`-primary torsion, as a subgroup of the {lean}`p`-primary torsion module
+$`\operatorname{Coind}_U^G M`. -/
 theorem isAddPGroup_traceKer {p : ℕ} [CompactSpace G] (hM : IsAddPGroup p M) :
     IsAddPGroup p (traceKer G U M) :=
   (isAddPGroup_discreteCoind G U M hM).of_injective (traceKer G U M).subtype
@@ -118,9 +130,10 @@ theorem isAddPGroup_traceKer {p : ℕ} [CompactSpace G] (hM : IsAddPGroup p M) :
 
 variable [TopologicalSpace M] [DiscreteTopology M] [ContinuousSMul G M]
 
-/-- **The trace short exact sequence** `0 → traceKer G U M → Coind_U^G M → M → 0` of discrete
-`G`-modules, for an open subgroup `U` of finite index and a discrete `G`-module `M`. The second
-map is the trace, surjective because `U` is open. -/
+/-- *The trace short exact sequence*
+$`0 \to \operatorname{traceKer}(G, U, M) \to \operatorname{Coind}_U^G M \to M \to 0` of discrete
+{lean}`G`-modules, for an open subgroup {lean}`U` of finite index and a discrete {lean}`G`-module
+{lean}`M`. The second map is the trace, surjective because {lean}`U` is open. -/
 noncomputable def traceShortExact (hU : IsOpen (U : Set G)) :
     ContCohomology.DiscreteShortExact G (traceKer G U M) (DiscreteCoind G U M) M where
   incl := (traceKer G U M).subtype
@@ -175,8 +188,8 @@ attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 variable {G : Type u} [Group G] [TopologicalSpace G] [ContinuousMul G] (V : Subgroup G) [V.Normal]
   (M : Type v) [AddCommGroup M] [DistribMulAction G M]
 
-/-- **Conjugation moves singles**: conjugation by `g` sends the single at `1` with value `a` to
-the single at `g` with value `g • a`. -/
+/-- *Conjugation moves singles*: conjugation by {lean}`g` sends the single at $`1` with value
+{lean}`a` to the single at {lean}`g` with value $`g \cdot a`. -/
 @[simp]
 theorem conj_single_one [TopologicalSpace M] [DiscreteTopology M] [ContinuousSMul V M]
     (hV : IsOpen (V : Set G)) (g : G) (a : M) :
@@ -200,9 +213,10 @@ theorem conj_single_one [TopologicalSpace M] [DiscreteTopology M] [ContinuousSMu
 
 variable [V.FiniteIndex]
 
-/-- **The cover of the kernel of the trace by conjugation differences**: the `G`-equivariant map
-`∏_{x ∈ G ⧸ V} Coind_V^G M → Coind_V^G M` sending `(φ_x)_x` to `∑_x (conj x.out⁻¹ - 1) φ_x`. Its
-image is the kernel of the trace (`range_traceKerCover`). -/
+/-- *The cover of the kernel of the trace by conjugation differences*: the {lean}`G`-equivariant map
+$`\prod_{x \in G / V} \operatorname{Coind}_V^G M \to \operatorname{Coind}_V^G M` sending
+$`(\varphi_x)_x` to $`\sum_x (\operatorname{conj}(\operatorname{out}(x)^{-1}) - 1)\, \varphi_x`. Its
+image is the kernel of the trace ({forward}`range_traceKerCover`). -/
 noncomputable def traceKerCover : (G ⧸ V → DiscreteCoind G V M) →+[G] DiscreteCoind G V M where
   toFun φ := ∑ x : G ⧸ V,
     (conj V V M x.out⁻¹ (show V.map (MulAut.conj x.out⁻¹).toMonoidHom = V from
@@ -214,7 +228,7 @@ noncomputable def traceKerCover : (G ⧸ V → DiscreteCoind G V M) →+[G] Disc
   map_smul' g φ := by
     simp only [Pi.smul_apply, _root_.map_smul, MonoidHom.id_apply, Finset.smul_sum, smul_sub]
 
-/-- The defining formula of `traceKerCover`. -/
+/-- The defining formula of {name}`traceKerCover`. -/
 @[simp]
 theorem traceKerCover_apply (φ : G ⧸ V → DiscreteCoind G V M) :
     traceKerCover V M φ =
@@ -231,9 +245,10 @@ theorem traceKerCover_mem_traceKer (φ : G ⧸ V → DiscreteCoind G V M) :
   rw [_root_.map_sub, trace_conj _ (show V.map (MulAut.conj x.out⁻¹).toMonoidHom = V from
     Subgroup.Normal.map_conj_eq V _).symm, sub_self]
 
-/-- **The image of the cover is the kernel of the trace.** For `f` in the kernel of the trace,
-the family of singles at `1` with values `x.out • f x.out⁻¹` is a preimage: conjugation moves them
-to the singles decomposing `f`, and they add up to the single of the trace of `f`, which is `0`. -/
+/-- *The image of the cover is the kernel of the trace.* For $`f` in the kernel of the trace, the
+family of singles at $`1` with values $`\operatorname{out}(x) \cdot f(\operatorname{out}(x)^{-1})`
+is a preimage: conjugation moves them to the singles decomposing $`f`, and they add up to the single
+of the trace of $`f`, which is $`0`. -/
 theorem range_traceKerCover [TopologicalSpace M] [DiscreteTopology M] [ContinuousSMul V M]
     (hV : IsOpen (V : Set G)) : (traceKerCover V M).toAddMonoidHom.range = traceKer G V M := by
   refine le_antisymm (fun _ ⟨φ, hφ⟩ ↦ hφ ▸ traceKerCover_mem_traceKer V M φ) fun f hf ↦ ?_
@@ -243,8 +258,8 @@ theorem range_traceKerCover [TopologicalSpace M] [DiscreteTopology M] [Continuou
   refine (Finset.sum_congr rfl fun x _ => ?_).trans (sum_single hV f)
   rw [conj_single_one, smul_smul, inv_mul_cancel, one_smul]
 
-/-- The kernel of the cover `traceKerCover`, a `G`-stable additive subgroup of
-`∏_{G ⧸ V} Coind_V^G M`. -/
+/-- The kernel of the cover {name}`traceKerCover`, a {lean}`G`-stable additive subgroup of
+$`\prod_{G / V} \operatorname{Coind}_V^G M`. -/
 noncomputable def traceKerCoverKer : AddSubgroup (G ⧸ V → DiscreteCoind G V M) :=
   (traceKerCover V M).toAddMonoidHom.ker
 
@@ -253,17 +268,18 @@ theorem mem_traceKerCoverKer_iff {φ : G ⧸ V → DiscreteCoind G V M} :
     φ ∈ traceKerCoverKer V M ↔ traceKerCover V M φ = 0 :=
   Iff.rfl
 
-/-- The kernel of the cover is stable under the action of `G`, the cover being equivariant. -/
+/-- The kernel of the cover is stable under the action of {lean}`G`, the cover being equivariant. -/
 theorem smul_mem_traceKerCoverKer (g : G) {φ : G ⧸ V → DiscreteCoind G V M}
     (hφ : φ ∈ traceKerCoverKer V M) : g • φ ∈ traceKerCoverKer V M := by
   rw [mem_traceKerCoverKer_iff] at hφ ⊢
   rw [_root_.map_smul, hφ, smul_zero]
 
-/-- The action of `G` on the kernel of the cover, by restriction. -/
+/-- The action of {lean}`G` on the kernel of the cover, by restriction. -/
 noncomputable instance : DistribMulAction G (traceKerCoverKer V M) :=
   (traceKerCoverKer V M).restrictDistribMulAction fun g _ hφ ↦ smul_mem_traceKerCoverKer V M g hφ
 
-/-- The inclusion of the kernel of the cover in `∏_{G ⧸ V} Coind_V^G M` is equivariant. -/
+/-- The inclusion of the kernel of the cover in $`\prod_{G / V} \operatorname{Coind}_V^G M` is
+equivariant. -/
 @[simp]
 theorem coe_smul_traceKerCoverKer (g : G) (φ : traceKerCoverKer V M) :
     ((g • φ : traceKerCoverKer V M) : G ⧸ V → DiscreteCoind G V M) =
@@ -285,9 +301,9 @@ end Compact
 
 variable [TopologicalSpace M] [DiscreteTopology M] [ContinuousSMul G M]
 
-/-- **The short exact sequence of the cover**
-`0 → traceKerCoverKer → ∏_{G ⧸ V} Coind_V^G M → traceKer G V M → 0` of discrete `G`-modules, for an
-open normal subgroup `V` of finite index. -/
+/-- *The short exact sequence of the cover*
+$`0 \to \operatorname{traceKerCoverKer} \to \prod_{G / V} \operatorname{Coind}_V^G M \to \operatorname{traceKer}(G, V, M) \to 0`
+of discrete {lean}`G`-modules, for an open normal subgroup {lean}`V` of finite index. -/
 noncomputable def traceKerCoverShortExact (hV : IsOpen (V : Set G)) :
     ContCohomology.DiscreteShortExact G (traceKerCoverKer V M) (G ⧸ V → DiscreteCoind G V M)
       (traceKer G V M) where

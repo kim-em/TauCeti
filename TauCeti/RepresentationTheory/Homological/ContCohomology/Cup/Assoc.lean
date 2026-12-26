@@ -6,80 +6,87 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Associativity of the cup product on continuous cohomology
 
-Let `μ₁ : TopPairing A B D`, `μ₂ : TopPairing D C E`, `ν₁ : TopPairing B C F` and
-`ν₂ : TopPairing A F E` be four coefficient pairings of topological representations of a
-topological group `G`, compatible in the sense that
+Let $`\mu_1 : \operatorname{TopPairing}(A, B, D)`, $`\mu_2 : \operatorname{TopPairing}(D, C, E)`,
+$`\nu_1 : \operatorname{TopPairing}(B, C, F)` and $`\nu_2 : \operatorname{TopPairing}(A, F, E)` be
+four coefficient pairings of topological representations of a topological group $`G`, compatible in
+the sense that
 
-```text
+```
 μ₂ (μ₁ a b) c = ν₂ a (ν₁ b c)    for all a : A, b : B, c : C.
 ```
 
 Then the two parenthesizations of a threefold cup product agree on continuous cohomology:
 
-```text
+```
 (x ⌣_{μ₁} y) ⌣_{μ₂} z = x ⌣_{ν₂} (y ⌣_{ν₁} z)
 ```
 
-for `x ∈ Hᵐ(G, A)`, `y ∈ Hⁿ(G, B)` and `z ∈ Hᵖ(G, C)`, where the right-hand side, which lives in
-degree `m + (n + p)`, is transported to the degree `m + n + p` of the left-hand side
-(`TauCeti.TopPairing.cup_assoc`). Four pairings are needed to type the two sides at all, and the
-single-ring specialization that the applications use, one coefficient object `X` with an
-associative pairing `P : TopPairing X X X` in all four places, is the instance
-`cup_assoc P P P P`. For a discrete `G`-ring `S` acted on by ring automorphisms, with all four
-pairings its multiplication `TauCeti.ofDiscreteModulePairing AddMonoidHom.mul`, this instance is
-stated separately as `TauCeti.TopPairing.cup_assoc_mul`: associativity of the cohomology ring
-`H^•(G, S)`.
+for $`x \in H^m(G, A)`, $`y \in H^n(G, B)` and $`z \in H^p(G, C)`, where the right-hand side, which
+lives in degree $`m + (n + p)`, is transported to the degree $`m + n + p` of the left-hand side
+({forward}`TauCeti.TopPairing.cup_assoc`). Four pairings are needed to type the two sides at all,
+and the single-ring specialization that the applications use, one coefficient object $`X` with an
+associative pairing $`P : \operatorname{TopPairing}(X, X, X)` in all four places, is the instance
+{forward}`TauCeti.TopPairing.cup_assoc` applied to $`P` in all four places. For a discrete $`G`-ring
+$`S` acted on by ring automorphisms, with all four pairings its multiplication
+{name}`TauCeti.ofDiscreteModulePairing` applied to {name}`AddMonoidHom.mul`, this instance is stated
+separately as {forward}`TauCeti.TopPairing.cup_assoc_mul`: associativity of the cohomology ring
+$`H^\bullet(G, S)`.
 
 The identity already holds on homogeneous cochains, before any passage to cohomology. The
 Alexander–Whitney formula
 
-```text
+```
 (a ⌣ b) (g₀, …, g_{m+n}) = μ (a (g₀, …, g_m)) (b (g_m, …, g_{m+n}))
 ```
 
-pairs the leading `m + 1` arguments into `a` and the trailing `n + 1` into `b`, so both
-parenthesizations of `a ⌣ b ⌣ c` evaluate to
+pairs the leading $`m + 1` arguments into $`a` and the trailing $`n + 1` into $`b`, so both
+parenthesizations of $`a \smile b \smile c` evaluate to
 
-```text
+```
 μ₂ (μ₁ (a (g₀, …, g_m)) (b (g_m, …, g_{m+n}))) (c (g_{m+n}, …, g_{m+n+p}))
 ```
 
 and the two sides differ only by the coefficient identity. This is Brown's cochain-level
-associativity (V (3.5)); no chain homotopy is involved, in contrast with graded commutativity,
-which fails on cochains. On the curried coinduced resolution the proof is an induction along the
-recursion `(a ⌣ b) g = (a g) ⌣ b` of `TauCeti.TopPairing.resolutionCup`, whose base cases are the
-corresponding identities for the pointwise pairing `TauCeti.TopPairing.pointwise`.
+associativity (V (3.5)); no chain homotopy is involved, in contrast with graded commutativity, which
+fails on cochains. On the curried coinduced resolution the proof is an induction along the recursion
+$`(a \smile b)(g) = a(g) \smile b` of {name}`TauCeti.TopPairing.resolutionCup`, whose base cases are
+the corresponding identities for the pointwise pairing {name}`TauCeti.TopPairing.pointwise`.
 
 ## Degrees
 
-The resolution-level identity `TauCeti.TopPairing.resolutionCup_assoc` is stated, as everything in
-`TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Graded.Basic`, with the total degrees
-as explicit arguments together with the equations they satisfy, so that both parenthesizations
-land in the same term of the resolution and no transport appears. The bilinear forms
-`TauCeti.TopPairing.resolutionCupPairing_assoc` and `TauCeti.TopPairing.cupCochain_assoc` land in
-degrees `m + n + p` and `m + (n + p)`, which are equal but not definitionally, so the right-hand
-side is transported through `HomologicalComplex.XIsoOfEq`; on cohomology the transport is
-`TauCeti.ContinuousCohomology.degreeCast`.
+The resolution-level identity {forward}`TauCeti.TopPairing.resolutionCup_assoc` is stated, as
+everything in {module}`TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Graded.Basic`,
+with the total degrees as explicit arguments together with the equations they satisfy, so that both
+parenthesizations land in the same term of the resolution and no transport appears. The bilinear
+forms {forward}`TauCeti.TopPairing.resolutionCupPairing_assoc` and
+{forward}`TauCeti.TopPairing.cupCochain_assoc` land in degrees $`m + n + p` and $`m + (n + p)`,
+which are equal but not definitionally, so the right-hand side is transported through
+{name}`HomologicalComplex.XIsoOfEq`; on cohomology the transport is
+{name}`TauCeti.ContinuousCohomology.degreeCast`.
 
 ## Main results
 
-* `TauCeti.TopPairing.resolutionCup_assoc`: associativity of the Alexander–Whitney pairing on the
-  coinduced resolution.
-* `TauCeti.TopPairing.cupCochain_assoc`: **associativity of the cup product of homogeneous
-  cochains**, an identity of cochains and not only of classes.
-* `TauCeti.TopPairing.cup_assoc`: **associativity of the cup product on continuous cohomology**.
-* `TauCeti.TopPairing.cup_assoc_mul`: the specialization to a discrete `G`-ring with its
-  multiplication as the pairing, **associativity of the cohomology ring**.
+* {forward}`TauCeti.TopPairing.resolutionCup_assoc`: associativity of the Alexander–Whitney pairing
+  on the coinduced resolution.
+* {forward}`TauCeti.TopPairing.cupCochain_assoc`: *associativity of the cup product of homogeneous
+  cochains*, an identity of cochains and not only of classes.
+* {forward}`TauCeti.TopPairing.cup_assoc`: *associativity of the cup product on continuous
+  cohomology*.
+* {forward}`TauCeti.TopPairing.cup_assoc_mul`: the specialization to a discrete $`G`-ring with its
+  multiplication as the pairing, *associativity of the cohomology ring*.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer (1982), Chapter V, §3, (3.5), for
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer (1982), Chapter V, §3, (3.5), for
   associativity at the cochain level.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Springer (2008),
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Springer (2008),
   Chapter I, §4, (1.4.4).
 -/
 
@@ -103,9 +110,9 @@ include hcoeff
 
 /-! ### Associativity on the resolution -/
 
-/-- The coefficient identity applied at every value of an iterated map: pairing `μ₁ x y` with every
-value of `F` is pairing `x` with every value of the map obtained by pairing `y` with every value
-of `F`. -/
+/-- The coefficient identity applied at every value of an iterated map: pairing $`\mu_1 x y` with
+every value of {lean}`F` is pairing {lean}`x` with every value of the map obtained by pairing
+{lean}`y` with every value of {lean}`F`. -/
 private theorem pointwise_pointwise : ∀ (p k : ℕ) (hk : k = p) (x : A.V) (y : B.V)
     (F : (TopRep.resolutionX C p).V),
     μ₂.pointwise p k hk (μ₁.bil x y, F) = ν₂.pointwise k k rfl (x, ν₁.pointwise p k hk (y, F))
@@ -118,9 +125,9 @@ private theorem pointwise_pointwise : ∀ (p k : ℕ) (hk : k = p) (x : A.V) (y 
   | 0, _ + 1, hk, _, _, _ => absurd hk (by omega)
   | _ + 1, 0, hk, _, _, _ => absurd hk (by omega)
 
-/-- The base case of the associativity recursion, in which the left factor is a coefficient `x`
-paired with every value of `b`: pairing `x` into `b` and then cupping with `c` is pairing `x` into
-`b ⌣ c`. -/
+/-- The base case of the associativity recursion, in which the left factor is a coefficient
+{lean}`x` paired with every value of {lean}`b`: pairing {lean}`x` into {lean}`b` and then cupping
+with {lean}`c` is pairing {lean}`x` into $`b \smile c`. -/
 private theorem resolutionCup_pointwise : ∀ (n p k₁ k₂ k : ℕ) (hk₁ : k₁ = n) (hk₂ : k₂ = p + n)
     (hk : k = p + k₁) (x : A.V) (b : (TopRep.resolutionX B (n + 1)).V)
     (c : (TopRep.resolutionX C (p + 1)).V),
@@ -142,9 +149,11 @@ private theorem resolutionCup_pointwise : ∀ (n p k₁ k₂ k : ℕ) (hk₁ : k
       ν₁.resolutionCup_succ_apply]
     exact resolutionCup_pointwise n p k₁ k₂ k (by omega) (by omega) (by omega) x (b g) c
 
-/-- **Associativity of the Alexander–Whitney pairing on the coinduced resolution**, with explicit
-total degrees: `(a ⌣_{μ₁} b) ⌣_{μ₂} c = a ⌣_{ν₂} (b ⌣_{ν₁} c)` for compatible pairings. Both sides
-live in the `(k + 1)`-st term of the resolution of `E`, for `k = p + (n + m) = (p + n) + m`. -/
+/-- *Associativity of the Alexander–Whitney pairing on the coinduced resolution*, with explicit
+total degrees: $`(a \smile_{\mu_1} b) \smile_{\mu_2} c = a \smile_{\nu_2} (b \smile_{\nu_1} c)` for
+compatible pairings. Both sides live in the $`(k + 1)`-st term of the resolution of {lean}`E`, for
+$`k = p + (n + m) = (p + n) + m`.
+-/
 theorem resolutionCup_assoc : ∀ (m n p k₁ k₂ k : ℕ) (hk₁ : k₁ = n + m) (hk₂ : k₂ = p + n)
     (hk : k = p + k₁) (hk' : k = k₂ + m) (a : (TopRep.resolutionX A (m + 1)).V)
     (b : (TopRep.resolutionX B (n + 1)).V) (c : (TopRep.resolutionX C (p + 1)).V),
@@ -173,8 +182,8 @@ theorem resolutionCup_assoc : ∀ (m n p k₁ k₂ k : ℕ) (hk₁ : k₁ = n + 
     rw [μ₂.resolutionCup_succ_apply, μ₁.resolutionCup_succ_apply, ν₂.resolutionCup_succ_apply]
     exact resolutionCup_assoc m n p k₁ k₂ k (by omega) hk₂ (by omega) (by omega) (a g) b c
 
-/-- **Associativity of the Alexander–Whitney pairing, as bilinear maps**: the right-hand side lives
-in degree `m + (n + p)` and is transported to `m + n + p`. -/
+/-- *Associativity of the Alexander–Whitney pairing, as bilinear maps*: the right-hand side lives
+in degree $`m + (n + p)` and is transported to $`m + n + p`. -/
 theorem resolutionCupPairing_assoc (m n p : ℕ) (a : (TopRep.resolution'X A m).V)
     (b : (TopRep.resolution'X B n).V) (c : (TopRep.resolution'X C p).V) :
     μ₂.resolutionCupPairing (m + n) p (μ₁.resolutionCupPairing m n a b) c =
@@ -186,10 +195,10 @@ theorem resolutionCupPairing_assoc (m n p : ℕ) (a : (TopRep.resolution'X A m).
 
 /-! ### Associativity on cochains and on cohomology -/
 
-/-- **Associativity of the cup product of homogeneous cochains**:
-`(a ⌣_{μ₁} b) ⌣_{μ₂} c = a ⌣_{ν₂} (b ⌣_{ν₁} c)` for compatible pairings, as an identity of
-cochains, where the right-hand side lives in degree `m + (n + p)` and is transported to
-`m + n + p`. -/
+/-- *Associativity of the cup product of homogeneous cochains*:
+$`(a \smile_{\mu_1} b) \smile_{\mu_2} c = a \smile_{\nu_2} (b \smile_{\nu_1} c)` for compatible
+pairings, as an identity of cochains, where the right-hand side lives in degree $`m + (n + p)` and
+is transported to $`m + n + p`. -/
 theorem cupCochain_assoc (m n p : ℕ) (a : (homogeneousCochains A).X m)
     (b : (homogeneousCochains B).X n) (c : (homogeneousCochains C).X p) :
     μ₂.cupCochain (m + n) p (μ₁.cupCochain m n a b) c =
@@ -201,16 +210,17 @@ theorem cupCochain_assoc (m n p : ℕ) (a : (homogeneousCochains A).X m)
     coe_cupCochain]
   exact resolutionCupPairing_assoc μ₁ μ₂ ν₁ ν₂ hcoeff m n p a.val b.val c.val
 
-/-- **Associativity of the cup product on continuous cohomology**: for compatible pairings
-`μ₂ (μ₁ a b) c = ν₂ a (ν₁ b c)` and classes `x ∈ Hᵐ(G, A)`, `y ∈ Hⁿ(G, B)`, `z ∈ Hᵖ(G, C)`,
+/-- *Associativity of the cup product on continuous cohomology*: for compatible pairings
+$`\mu_2(\mu_1(a, b), c) = \nu_2(a, \nu_1(b, c))` and classes $`x \in H^m(G, A)`, $`y \in H^n(G, B)`,
+$`z \in H^p(G, C)`,
 
-```text
+```
 (x ⌣_{μ₁} y) ⌣_{μ₂} z = x ⌣_{ν₂} (y ⌣_{ν₁} z),
 ```
 
-where the right-hand side lives in degree `m + (n + p)` and is transported to `m + n + p`. For one
-coefficient object `X` with an associative pairing `P : TopPairing X X X` in all four places, this
-is associativity of the cup product of the cohomology ring `H^•(G, X)`. -/
+where the right-hand side lives in degree $`m + (n + p)` and is transported to $`m + n + p`. For one
+coefficient object $`X` with an associative pairing $`P : \operatorname{TopPairing}(X, X, X)` in all
+four places, this is associativity of the cup product of the cohomology ring $`H^\bullet(G, X)`. -/
 theorem cup_assoc (m n p : ℕ) (x : continuousCohomology m A) (y : continuousCohomology n B)
     (z : continuousCohomology p C) :
     μ₂.cup (m + n) p (μ₁.cup m n x y) z =
@@ -228,23 +238,26 @@ end TopPairing
 
 namespace TopPairing
 
-/-! ### Associativity for a discrete `G`-ring
+/-! ### Associativity for a discrete $`G`-ring
 
-The specialization the applications use: one discrete coefficient ring `S` acted on by ring
-automorphisms, all four pairings its multiplication `AddMonoidHom.mul`, and the coefficient
-identity `mul_assoc`. The equivariance a discrete-module pairing has to come with is `smul_mul'`,
-which applies to `AddMonoidHom.mul` as it stands, exactly as for the low-degree
-`TauCeti.ContCohomology.explicitCup_assoc000_mul` and its siblings. -/
+The specialization the applications use: one discrete coefficient ring $`S` acted on by ring
+automorphisms, all four pairings its multiplication {name}`AddMonoidHom.mul`, and the coefficient
+identity {name}`mul_assoc`. The equivariance a discrete-module pairing has to come with is
+{name}`smul_mul'`, which applies to {name}`AddMonoidHom.mul` as it stands, exactly as for the
+low-degree
+{name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Product.Assoc")}`TauCeti.ContCohomology.explicitCup_assoc000_mul`
+and its siblings. -/
 
 variable {G : Type v} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   {S : Type (max v w)} [Ring S] [TopologicalSpace S] [DiscreteTopology S] [MulSemiringAction G S]
 
-/-- **Associativity of the cup product of the cohomology ring of a discrete `G`-ring**: for a
-discrete ring `S` acted on by ring automorphisms and classes `x ∈ Hᵐ(G, S)`, `y ∈ Hⁿ(G, S)`,
-`z ∈ Hᵖ(G, S)`, with the multiplication of `S` as the coefficient pairing throughout,
-`(x ⌣ y) ⌣ z = x ⌣ (y ⌣ z)`, where the right-hand side lives in degree `m + (n + p)` and is
-transported to `m + n + p`. This is `TauCeti.TopPairing.cup_assoc` at the pairing
-`TauCeti.ofDiscreteModulePairing AddMonoidHom.mul` with coefficient identity `mul_assoc`. -/
+/-- *Associativity of the cup product of the cohomology ring of a discrete {lean}`G`-ring*: for a
+discrete ring {lean}`S` acted on by ring automorphisms and classes $`x \in H^m(G, S)`,
+$`y \in H^n(G, S)`, $`z \in H^p(G, S)`, with the multiplication of {lean}`S` as the coefficient
+pairing throughout, $`(x \smile y) \smile z = x \smile (y \smile z)`, where the right-hand side
+lives in degree $`m + (n + p)` and is transported to $`m + n + p`. This is
+{name}`TauCeti.TopPairing.cup_assoc` at the pairing {name}`TauCeti.ofDiscreteModulePairing` applied
+to {name}`AddMonoidHom.mul` with coefficient identity {name}`mul_assoc`. -/
 theorem cup_assoc_mul (m n p : ℕ) (x : continuousCohomology m (ofDiscreteModule ℤ G S))
     (y : continuousCohomology n (ofDiscreteModule ℤ G S))
     (z : continuousCohomology p (ofDiscreteModule ℤ G S)) :

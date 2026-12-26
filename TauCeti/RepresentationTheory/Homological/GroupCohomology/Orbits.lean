@@ -9,26 +9,29 @@ public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Permutati
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Products
 public import TauCeti.RepresentationTheory.Rep.Permutation.Product
 import TauCeti.GroupTheory.GroupAction.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology with coefficients in the maps out of a permutation representation
 
-Let a group `G` act on a set `X`, and let `x i` be a family of points that contains exactly one
-point of each orbit. For every representation `M` of `G`, the cohomology of `Hom(k[X], M)` is the
-product of the cohomology of the stabilizers:
-`Hⁿ(G, Hom(k[X], M)) ≃ ∏ i, Hⁿ(Stab (x i), M)`.
-The component at `i` is the map that the inclusion of the stabilizer and `F ↦ F [x i]` induce. The
-number of orbits can be infinite. The case of one orbit is Shapiro's lemma for a transitive
-permutation representation, `TauCeti.groupCohomology.ihomOfMulActionStabilizerIso`.
+Let a group $`G` act on a set $`X`, and let $`x_i` be a family of points that contains exactly one
+point of each orbit. For every representation $`M` of $`G`, the cohomology of
+$`\operatorname{Hom}(k[X], M)` is the product of the cohomology of the stabilizers:
+$`H^n(G, \operatorname{Hom}(k[X], M)) \simeq \prod_i H^n(\operatorname{Stab}(x(i)), M)`. The
+component at $`i` is the map that the inclusion of the stabilizer and $`F \mapsto F [x i]` induce.
+The number of orbits can be infinite. The case of one orbit is Shapiro's lemma for a transitive
+permutation representation, {name}`TauCeti.groupCohomology.ihomOfMulActionStabilizerIso`.
 
 ## Main definitions and results
 
-* `Rep.groupCohomologyIhomOfMulActionEquiv`: the equivalence above.
-* `Rep.groupCohomologyIhomOfMulActionEquiv_apply`: its components.
+* {forward}`Rep.groupCohomologyIhomOfMulActionEquiv`: the equivalence above.
+* {forward}`Rep.groupCohomologyIhomOfMulActionEquiv_apply`: its components.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Graduate Texts in Mathematics 87, Springer, 1982,
+* K. S. Brown, _Cohomology of Groups_, Graduate Texts in Mathematics 87, Springer, 1982,
   Chapter III, §§5–6.
 -/
 
@@ -46,7 +49,7 @@ universe u
 
 variable {k G : Type u} [CommRing k] [Group G] {X : Type u} [MulAction G X]
 
-/-- Shapiro's lemma for the orbit of `x`, with the stabilizer of `x` in `X`. -/
+/-- Shapiro's lemma for the orbit of {lean}`x`, with the stabilizer of {lean}`x` in {lean}`X`. -/
 private def orbitStabilizerIso (x : X) (M : Rep.{u} k G) (n : ℕ) :
     groupCohomology ((Rep.ihom (Rep.ofMulAction k G (orbit G x))).obj M) n ≅
       groupCohomology (res (stabilizer G x).subtype M) n := by
@@ -85,17 +88,18 @@ private theorem map_orbitRestrict_comp (x : X) (M : Rep.{u} k G) (n : ℕ) :
 variable {ι : Type u} {x : ι → X} (M : Rep.{u} k G)
   (hx : Function.Bijective fun i ↦ (Quotient.mk'' (x i) : orbitRel.Quotient G X)) (n : ℕ)
 
-/-- **The cohomology of the maps out of a permutation representation.** If the family `x` contains
-exactly one point of each orbit of `G` on `X`, then `Hⁿ(G, Hom(k[X], M))` is the product of the
-cohomology `Hⁿ(Stab (x i), M)` of the stabilizers. -/
+/-- *The cohomology of the maps out of a permutation representation.* If the family {lean}`x`
+contains exactly one point of each orbit of {lean}`G` on {lean}`X`, then
+$`H^n(G, \operatorname{Hom}(k[X], M))` is the product of the cohomology
+$`H^n(\operatorname{Stab}(x(i)), M)` of the stabilizers. -/
 def _root_.Rep.groupCohomologyIhomOfMulActionEquiv :
     groupCohomology ((Rep.ihom (Rep.ofMulAction k G X)).obj M) n ≃ₗ[k]
       ∀ i, groupCohomology (res (stabilizer G (x i)).subtype M) n :=
   ((M.isLimitIhomOrbitFan hx).groupCohomologyPiEquiv n).trans
     (LinearEquiv.piCongrRight fun i ↦ (orbitStabilizerIso (x i) M n).toLinearEquiv)
 
-/-- The component of `Rep.groupCohomologyIhomOfMulActionEquiv` at `i` is the map that the
-inclusion of the stabilizer of `x i` and `F ↦ F [x i]` induce. -/
+/-- The component of {name}`Rep.groupCohomologyIhomOfMulActionEquiv` at {lean}`i` is the map that
+the inclusion of the stabilizer of {lean}`x i` and $`F \mapsto F [x i]` induce. -/
 @[simp]
 theorem _root_.Rep.groupCohomologyIhomOfMulActionEquiv_apply
     (z : groupCohomology ((Rep.ihom (Rep.ofMulAction k G X)).obj M) n) (i : ι) :

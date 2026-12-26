@@ -7,43 +7,51 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Graded.Basic
 public import TauCeti.Topology.Algebra.GroupAction.InternalHom.Continuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous homomorphisms out of a compact coefficient module
 
-Let `X` be a topological representation of `G` over `ℤ` whose underlying module `P = X.V` is
-compact, such as a profinite `G`-module, and let `A` be a discrete `G`-module. The group
-`Hom_cts(P, A)` of continuous homomorphisms `TauCeti.ContinuousInternalHom G P A`, with the
-compact-open topology and the conjugation action `(g • f)(x) = g • f(g⁻¹ • x)`, is then discrete,
-so it enters continuous cohomology as the discrete module
-`TauCeti.ofDiscreteModule ℤ G (ContinuousInternalHom G X.V A)`. When `G` acts jointly continuously
-on `P` and on `A`, the conjugation action is jointly continuous as well, so that module is smooth
-(`TauCeti.ofDiscreteModule_isSmoothDiscrete`).
+Let $`X` be a topological representation of $`G` over $`\mathbb{Z}` whose underlying module $`P` is
+compact, such as a profinite $`G`-module, and let $`A` be a discrete $`G`-module. The group
+$`\operatorname{Hom}_{\mathrm{cts}}(P, A)` of continuous homomorphisms
+{name}`TauCeti.ContinuousInternalHom` applied to $`G`, $`P` and $`A`, with the compact-open topology
+and the conjugation action $`(g \cdot f)(x) = g \cdot f(g^{-1} \cdot x)`, is then discrete, so it
+enters continuous cohomology as the discrete module
+$`\operatorname{ofDiscreteModule}_{\mathbb{Z}, G}(\operatorname{Hom}_{\mathrm{cts}}(P, A))`. When
+$`G` acts jointly continuously on $`P` and on $`A`, the conjugation action is jointly continuous as
+well, so that module is smooth ({name}`TauCeti.ofDiscreteModule_isSmoothDiscrete`).
 
-This file packages evaluation `Hom_cts(P, A) × P → A` as a coefficient pairing
-`TauCeti.ContinuousInternalHom.evalTopPairing`. It is jointly continuous because `Hom_cts(P, A)` is
-discrete and each `f` is continuous, so the Alexander–Whitney cup product of homogeneous cochains
-(`TauCeti.TopPairing.cupCochain`, with its Leibniz rule) and the cup product
-`TauCeti.TopPairing.cup : Hʲ(G, Hom_cts(P, A)) × Hⁱ(G, P) → H^{j+i}(G, A)` on Mathlib's continuous
-cohomology apply to it; the opposite pairing (`TauCeti.TopPairing.flip`) puts the `P`-valued
-cochains first. No finiteness of `P` is needed. For infinite `P` the algebraic `Hom(P, A)` with the
-pointwise topology (`TauCeti.PointwiseHom`) could not take the place of `Hom_cts(P, A)`, since that
-topology need not be discrete.
+This file packages evaluation $`\operatorname{Hom}_{\mathrm{cts}}(P, A) \times P \to A` as a
+coefficient pairing {forward}`TauCeti.ContinuousInternalHom.evalTopPairing`. It is jointly
+continuous because $`\operatorname{Hom}_{\mathrm{cts}}(P, A)` is discrete and each $`f` is
+continuous, so the Alexander–Whitney cup product of homogeneous cochains
+({name}`TauCeti.TopPairing.cupCochain`, with its Leibniz rule) and the cup product
+{name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Cohomology")}`TauCeti.TopPairing.cup`
+of type $`H^j(G, \operatorname{Hom}_{\mathrm{cts}}(P, A)) \times H^i(G, P) \to H^{j+i}(G, A)` on
+Mathlib's continuous cohomology apply to it; the opposite pairing ({name}`TauCeti.TopPairing.flip`)
+puts the $`P`-valued cochains first. No finiteness of $`P` is needed. For infinite $`P` the
+algebraic $`\operatorname{Hom}(P, A)` with the pointwise topology ({name}`TauCeti.PointwiseHom`)
+could not take the place of $`\operatorname{Hom}_{\mathrm{cts}}(P, A)`, since that topology need not
+be discrete.
 
-The action of `G` on `P` is read off from the operators of `X` (`TopRep.distribMulAction`), and
-`TopRep.continuousConstSMul` records that each of them is continuous, as the conjugation action
-requires.
+The action of $`G` on $`P` is read off from the operators of $`X` ({name}`TopRep.distribMulAction`),
+and {name}`TopRep.continuousConstSMul` records that each of them is continuous, as the conjugation
+action requires.
 
 ## Main definitions
 
-* `TauCeti.ContinuousInternalHom.evalTopPairing`: the evaluation pairing
-  `Hom_cts(X.V, A) × X → A` of topological representations.
+* {forward}`TauCeti.ContinuousInternalHom.evalTopPairing`: the evaluation pairing
+  $`\operatorname{Hom}_{\mathrm{cts}}(P, A) \times X \to A` of topological representations.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Chapter I, §4,
-  for cup products with an evaluation pairing, and Chapter II, §4, for `Hom_cts(H^ab, A)`.
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., Notations and Conventions, for the
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Chapter I, §4, for
+  cup products with an evaluation pairing, and Chapter II, §4, for
+  $`\operatorname{Hom}_{\mathrm{cts}}(H^{ab}, A)`.
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., Notations and Conventions, for the
   continuous dual of a profinite abelian group.
 -/
 
@@ -62,10 +70,11 @@ universe u
 variable {G : Type u} [Group G] (X : TopRep.{u} ℤ G) [CompactSpace X.V]
   (A : Type u) [AddCommGroup A] [TopologicalSpace A] [DiscreteTopology A] [DistribMulAction G A]
 
-/-- **The evaluation pairing** `Hom_cts(P, A) × P → A`, `(f, x) ↦ f x`, for a compact
-representation `X` with underlying module `P = X.V` and a discrete `G`-module `A`, as a coefficient
-pairing of topological representations. `Hom_cts(P, A)` enters as a discrete module; the pairing
-is jointly continuous because that module is discrete and each `f` is continuous. -/
+/-- *The evaluation pairing* $`\operatorname{Hom}_{\mathrm{cts}}(P, A) \times P \to A`,
+$`(f, x) \mapsto f x`, for a compact representation {lean}`X` with underlying module $`P` and a
+discrete {lean}`G`-module {lean}`A`, as a coefficient pairing of topological representations.
+$`\operatorname{Hom}_{\mathrm{cts}}(P, A)` enters as a discrete module; the pairing is jointly
+continuous because that module is discrete and each $`f` is continuous. -/
 def evalTopPairing :
     TopPairing (ofDiscreteModule ℤ G (ContinuousInternalHom G X.V A)) X
       (ofDiscreteModule ℤ G A) where

@@ -10,81 +10,102 @@ public import TauCeti.RepresentationTheory.Continuous.Restriction
 public import TauCeti.RepresentationTheory.Continuous.Invariants
 public import TauCeti.RepresentationTheory.Continuous.TopRep.EqToHom
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction, inflation and coefficient maps in continuous cohomology
 
-Mathlib's `ContinuousCohomology.resMap` is functoriality for a *compatible pair*: a continuous
-homomorphism `φ : H →ₜ* G` together with a morphism `f : TopRep.res φ X ⟶ Y` induces
-`Hⁿ(G, X) ⟶ Hⁿ(H, Y)`. This file names the three instances of that construction which the rest of
-the continuous-cohomology theory uses, each with its composition law:
+Mathlib's {name}`ContinuousCohomology.resMap` is functoriality for a _compatible pair_: a continuous
+homomorphism $`\varphi` from $`H` to $`G` together with a morphism $`f` from
+{name}`TopRep.res` of $`X` along $`\varphi` to $`Y` induces
+$`H^n(G, X) \longrightarrow H^n(H, Y)`. This file names the three instances of that construction
+which the rest of the continuous-cohomology theory uses, each with its composition law:
 
-* **coefficient maps**, at `φ = id`, which package the carrier as a functor
-  `continuousCohomologyFunctor`;
-* **restriction** along the inclusion of an arbitrary subgroup, carrying the subspace topology;
-* **inflation** along a quotient map `G → G ⧸ N` for a normal subgroup `N`, with the invariants
-  `Xᴺ` of `TopRep.quotientToInvariants` as coefficients.
+* *coefficient maps*, at $`\varphi = id`, which package the carrier as a functor
+  {name}`continuousCohomologyFunctor`;
+* *restriction* along the inclusion of an arbitrary subgroup, carrying the subspace topology;
+* *inflation* along a quotient map $`G \to G / N` for a normal subgroup $`N`, with the invariants
+  $`X^N` of {name}`TopRep.quotientToInvariants` as coefficients.
 
-Each of the three carries its defining equation — `coeffMap_def`, `res_def` and `infl_def` — which
-identifies it with the compatible pair it specialises `ContinuousCohomology.resMap` at.
+Each of the three carries its defining equation —
+{forward (full := TauCeti.ContinuousCohomology.coeffMap_def)}`coeffMap_def`,
+{forward (full := TauCeti.ContinuousCohomology.res_def)}`res_def` and
+{forward (full := TauCeti.ContinuousCohomology.infl_def)}`infl_def` — which identifies it with the
+compatible pair it specialises {name}`ContinuousCohomology.resMap` at.
 
 Restriction and inflation are natural in the coefficients, and this is recorded by the two natural
-transformations `resNatTrans` and `inflNatTrans`, matching the shape of Mathlib's discrete
-`groupCohomology.resNatTrans` and `groupCohomology.infNatTrans`.
+transformations {forward (full := TauCeti.ContinuousCohomology.resNatTrans)}`resNatTrans` and
+{forward (full := TauCeti.ContinuousCohomology.inflNatTrans)}`inflNatTrans`, matching the shape of
+Mathlib's discrete
+{name (scope := "Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality")}`groupCohomology.resNatTrans`
+and
+{name (scope := "Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality")}`groupCohomology.infNatTrans`.
 
 ## Main definitions
 
-* `TauCeti.ContinuousCohomology.coeffMap`, `TauCeti.ContinuousCohomology.res`,
-  `TauCeti.ContinuousCohomology.infl`: the three named instances of `ContinuousCohomology.resMap`.
-* `TauCeti.ContinuousCohomology.resLE`: restriction along the inclusion of a subgroup into a
-  larger subgroup.
-* `TauCeti.ContinuousCohomology.continuousCohomologyFunctor`: `Hⁿ(G, -)` as a functor.
-* `TauCeti.ContinuousCohomology.resNatTrans`, `TauCeti.ContinuousCohomology.inflNatTrans`.
-* `TauCeti.ContinuousCohomology.resolutionResMap`: the map `F ↦ f ∘ F ∘ φ` of a compatible pair
-  on the coinduced resolutions, with `resolutionResMap_zero`, `resolutionResMap_succ`,
-  `resolutionResMap_id_eq`, `resolutionResMap_id`, `resolutionResMap_comp` and
-  `cochainsResMap_f_eq`.
-* `TauCeti.ContinuousCohomology.shiftedResolutionMap`: the chain map of shifted coinduced
+* {forward}`TauCeti.ContinuousCohomology.coeffMap`, {forward}`TauCeti.ContinuousCohomology.res`,
+  {forward}`TauCeti.ContinuousCohomology.infl`: the three named instances of
+  {name}`ContinuousCohomology.resMap`.
+* {forward}`TauCeti.ContinuousCohomology.resLE`: restriction along the inclusion of a subgroup into
+  a larger subgroup.
+* {forward}`TauCeti.ContinuousCohomology.continuousCohomologyFunctor`: $`H^n(G, -)` as a functor.
+* {forward}`TauCeti.ContinuousCohomology.resNatTrans`,
+  {forward}`TauCeti.ContinuousCohomology.inflNatTrans`.
+* {forward}`TauCeti.ContinuousCohomology.resolutionResMap`: the map
+  $`F \mapsto f \circ F \circ \varphi` of a compatible pair on the coinduced resolutions, with
+  {forward (full := TauCeti.ContinuousCohomology.resolutionResMap_zero)}`resolutionResMap_zero`,
+  {forward (full := TauCeti.ContinuousCohomology.resolutionResMap_succ)}`resolutionResMap_succ`,
+  {forward (full := TauCeti.ContinuousCohomology.resolutionResMap_id_eq)}`resolutionResMap_id_eq`,
+  {forward (full := TauCeti.ContinuousCohomology.resolutionResMap_id)}`resolutionResMap_id`,
+  {forward (full := TauCeti.ContinuousCohomology.resolutionResMap_comp)}`resolutionResMap_comp` and
+  {forward (full := TauCeti.ContinuousCohomology.cochainsResMap_f_eq)}`cochainsResMap_f_eq`.
+* {forward}`TauCeti.ContinuousCohomology.shiftedResolutionMap`: the chain map of shifted coinduced
   resolutions induced by a coefficient morphism.
-* `TauCeti.ContinuousCohomology.shiftedResolutionResMap`: the chain map from the restricted
-  shifted coinduced resolution of `X` to that of `Y` induced by a compatible pair.
+* {forward}`TauCeti.ContinuousCohomology.shiftedResolutionResMap`: the chain map from the restricted
+  shifted coinduced resolution of $`X` to that of $`Y` induced by a compatible pair.
 
 ## Main results
 
-* `TauCeti.ContinuousCohomology.resolutionMap_d_apply` and
-  `TauCeti.ContinuousCohomology.resolutionMap_ρ_apply`: the map of a compatible pair on the
+* {forward}`TauCeti.ContinuousCohomology.resolutionMap_d_apply` and
+  {forward}`TauCeti.ContinuousCohomology.resolutionMap_ρ_apply`: the map of a compatible pair on the
   coinduced resolutions commutes with the differentials and intertwines the group actions, on
   elements.
-* `TauCeti.ContinuousCohomology.resolutionMap_injective` and
-  `TauCeti.ContinuousCohomology.cochainsMap_f_injective`: a surjective group map paired with an
-  injective coefficient map induces injective maps on resolutions and homogeneous cochains.
-* `TauCeti.ContinuousCohomology.resolutionMap_id_apply_of_comp_eq` and
-  `TauCeti.ContinuousCohomology.cochainsMap_id_apply_of_comp_eq`: elementwise composition of
-  coefficient maps on resolutions and homogeneous cochains.
-* `TauCeti.ContinuousCohomology.coeffMap_comp`,
-  `TauCeti.ContinuousCohomology.res_comp_res`, `TauCeti.ContinuousCohomology.res_comp_resLE`,
-  `TauCeti.ContinuousCohomology.resLE_comp_resLE` and
-  `TauCeti.ContinuousCohomology.infl_comp_infl`: the composition laws of the named maps;
-  `TauCeti.ContinuousCohomology.resLE_refl`: restriction along the identity inclusion is the
-  identity.
-* `TauCeti.ContinuousCohomology.res_injective_of_index_eq_one`: restriction to a subgroup of index
-  one is injective.
-* `TauCeti.ContinuousCohomology.coeffMap_comp_res`,
-  `TauCeti.ContinuousCohomology.coeffMap_comp_resLE` and
-  `TauCeti.ContinuousCohomology.coeffMap_comp_infl`: naturality of restriction and of inflation in
-  the coefficients.
-* `TauCeti.ContinuousCohomology.map_comp_coeffMap`: the map of a compatible pair is natural in
-  the coefficients, under simultaneous change of group and coefficients.
-* `TauCeti.ContinuousCohomology.map_congr`: two compatible pairs that agree induce the same map.
-* `TauCeti.ContinuousCohomology.range_map_le_range_infl`: restriction along a homomorphism that
-  kills a normal subgroup `N` lands in the classes inflated from the quotient by `N`.
-* `TauCeti.ContinuousCohomology.homologyMap_shiftedResolutionMap`: coefficient maps are induced
-  by `shiftedResolutionMap` on the cohomology of invariants.
-* `TauCeti.ContinuousCohomology.iCycles_cocyclesMap_one_apply` and
-  `TauCeti.ContinuousCohomology.iCycles_cocyclesMap_two_apply`: evaluation of mapped homogeneous
-  cocycles in degrees one and two.
-* `TauCeti.ContinuousCohomology.cochainsMap_f_zero_apply` and
-  `TauCeti.ContinuousCohomology.cochainsMap_f_one_apply`: evaluation of mapped homogeneous
+* {forward}`TauCeti.ContinuousCohomology.resolutionMap_injective` and
+  {forward}`TauCeti.ContinuousCohomology.cochainsMap_f_injective`: a surjective group map paired
+  with an injective coefficient map induces injective maps on resolutions and homogeneous cochains.
+* {forward}`TauCeti.ContinuousCohomology.resolutionMap_id_apply_of_comp_eq` and
+  {forward}`TauCeti.ContinuousCohomology.cochainsMap_id_apply_of_comp_eq`: elementwise composition
+  of coefficient maps on resolutions and homogeneous cochains.
+* {forward}`TauCeti.ContinuousCohomology.coeffMap_comp`,
+  {forward}`TauCeti.ContinuousCohomology.res_comp_res`,
+  {forward}`TauCeti.ContinuousCohomology.res_comp_resLE`,
+  {forward}`TauCeti.ContinuousCohomology.resLE_comp_resLE` and
+  {forward}`TauCeti.ContinuousCohomology.infl_comp_infl`: the composition laws of the named maps;
+  {forward}`TauCeti.ContinuousCohomology.resLE_refl`: restriction along the identity inclusion is
+  the identity.
+* {forward}`TauCeti.ContinuousCohomology.res_injective_of_index_eq_one`: restriction to a subgroup
+  of index one is injective.
+* {forward}`TauCeti.ContinuousCohomology.coeffMap_comp_res`,
+  {forward}`TauCeti.ContinuousCohomology.coeffMap_comp_resLE` and
+  {forward}`TauCeti.ContinuousCohomology.coeffMap_comp_infl`: naturality of restriction and of
+  inflation in the coefficients.
+* {forward}`TauCeti.ContinuousCohomology.map_comp_coeffMap`: the map of a compatible pair is natural
+  in the coefficients, under simultaneous change of group and coefficients.
+* {forward}`TauCeti.ContinuousCohomology.map_congr`: two compatible pairs that agree induce the same
+  map.
+* {forward}`TauCeti.ContinuousCohomology.range_map_le_range_infl`: restriction along a homomorphism
+  that kills a normal subgroup $`N` lands in the classes inflated from the quotient by $`N`.
+* {forward}`TauCeti.ContinuousCohomology.homologyMap_shiftedResolutionMap`: coefficient maps are
+  induced by
+  {forward (full := TauCeti.ContinuousCohomology.shiftedResolutionMap)}`shiftedResolutionMap` on the
+  cohomology of invariants.
+* {forward}`TauCeti.ContinuousCohomology.iCycles_cocyclesMap_one_apply` and
+  {forward}`TauCeti.ContinuousCohomology.iCycles_cocyclesMap_two_apply`: evaluation of mapped
+  homogeneous cocycles in degrees one and two.
+* {forward}`TauCeti.ContinuousCohomology.cochainsMap_f_zero_apply` and
+  {forward}`TauCeti.ContinuousCohomology.cochainsMap_f_one_apply`: evaluation of mapped homogeneous
   cochains in degrees zero and one.
 -/
 
@@ -109,10 +130,11 @@ variable {R : Type u} [Ring R] [TopologicalSpace R]
   [Group H] [TopologicalSpace H] [IsTopologicalGroup H] (φ : H →ₜ* G)
   {X : TopRep.{max v w} R G} {Y : TopRep.{max v w} R H}
 
-/-- The map of a compatible pair `(φ, f)` on the `n`-th terms of the coinduced resolutions,
-`F ↦ f ∘ F ∘ φ`: restriction `TopRep.resolutionXRes X φ n` along `φ`, followed by the map
-`ContinuousCohomology.resolutionMap f n` induced by the coefficient morphism. Mathlib's cochain map
-`ContinuousCohomology.cochainsResMap φ f` is built from these maps on invariants. -/
+/-- The map of a compatible pair $`(\varphi, f)` on the {lean}`n`-th terms of the coinduced
+resolutions, $`F \mapsto f \circ F \circ \varphi`: restriction {lean}`TopRep.resolutionXRes X φ n`
+along {lean}`φ`, followed by the map {lean}`ContinuousCohomology.resolutionMap f n` induced by the
+coefficient morphism. Mathlib's cochain map {lean}`ContinuousCohomology.cochainsResMap φ f` is built
+from these maps on invariants. -/
 @[expose] noncomputable def resolutionResMap (f : TopRep.res (φ : H →* G) X ⟶ Y) (n : ℕ) :
     TopRep.res (φ : H →* G) (resolutionX X n) ⟶ resolutionX Y n :=
   X.resolutionXRes φ n ≫ _root_.ContinuousCohomology.resolutionMap f n
@@ -124,7 +146,7 @@ theorem resolutionResMap_zero (f : TopRep.res (φ : H →* G) X ⟶ Y) :
     resolutionResMap φ f 0 = f := by
   simp [resolutionResMap]
 
-/-- The maps `resolutionResMap φ f` commute with the differentials of the resolutions. -/
+/-- The maps {lean}`resolutionResMap φ f` commute with the differentials of the resolutions. -/
 theorem resolutionResMap_comp_d (f : TopRep.res (φ : H →* G) X ⟶ Y) (n : ℕ) :
     resolutionResMap φ f n ≫ d Y n =
       (resFunctor (φ : H →* G)).map (d X n) ≫ resolutionResMap φ f (n + 1) := by
@@ -133,7 +155,7 @@ theorem resolutionResMap_comp_d (f : TopRep.res (φ : H →* G) X ⟶ Y) (n : �
     resolutionXRes_comp_d, Category.assoc]
 
 /-- In each successor degree, the map of a compatible pair on the coinduced resolutions is the
-coinduction along `φ` of the map one degree down. -/
+coinduction along {lean}`φ` of the map one degree down. -/
 theorem resolutionResMap_succ (f : TopRep.res (φ : H →* G) X ⟶ Y) (n : ℕ) :
     resolutionResMap φ f (n + 1) =
       ofHom (ContRepresentation.coind₁ResMap φ (resolutionResMap φ f n).hom) :=
@@ -142,8 +164,8 @@ theorem resolutionResMap_succ (f : TopRep.res (φ : H →* G) X ⟶ Y) (n : ℕ)
   -- `coind₁ResMap` and `coind₁Map` both act by postcomposition.
   rfl
 
-/-- At the identity of `G`, the map of a compatible pair on the coinduced resolutions is Mathlib's
-coefficient map `ContinuousCohomology.resolutionMap`. -/
+/-- At the identity of {lean}`G`, the map of a compatible pair on the coinduced resolutions is
+Mathlib's coefficient map {name}`ContinuousCohomology.resolutionMap`. -/
 @[simp]
 theorem resolutionResMap_id_eq {X' Y' : TopRep.{max v w} R G} (a : X' ⟶ Y') (n : ℕ) :
     resolutionResMap (ContinuousMonoidHom.id G) a n =
@@ -151,8 +173,8 @@ theorem resolutionResMap_id_eq {X' Y' : TopRep.{max v w} R G} (a : X' ⟶ Y') (n
   simp only [resolutionResMap, TopRep.resolutionXRes_id]
   exact Category.id_comp _
 
-/-- At the identity of `G` and of the coefficients, the map of a compatible pair on the coinduced
-resolutions is the identity. -/
+/-- At the identity of {lean}`G` and of the coefficients, the map of a compatible pair on the
+coinduced resolutions is the identity. -/
 theorem resolutionResMap_id {X' : TopRep.{max v w} R G} (n : ℕ) :
     resolutionResMap (ContinuousMonoidHom.id G) (𝟙 X') n = 𝟙 (resolutionX X' n) :=
   (resolutionResMap_id_eq (𝟙 X') n).trans (_root_.ContinuousCohomology.resolutionMap_id n)
@@ -176,8 +198,9 @@ theorem resolutionResMap_comp {K : Type v} [Group K] [TopologicalSpace K] [IsTop
     ext
     rfl
 
-/-- Each component of Mathlib's compatible-pair cochain map `ContinuousCohomology.cochainsResMap`
-is the map on invariants of `resolutionResMap` on the coinduced resolutions. -/
+/-- Each component of Mathlib's compatible-pair cochain map
+{name}`ContinuousCohomology.cochainsResMap` is the map on invariants of {name}`resolutionResMap` on
+the coinduced resolutions. -/
 theorem cochainsResMap_f_eq (f : TopRep.res (φ : H →* G) X ⟶ Y) (n : ℕ) :
     (_root_.ContinuousCohomology.cochainsResMap φ f).f n =
       invariantsResMap (φ : H →* G) (resolutionResMap φ f (n + 1)) := by
@@ -196,8 +219,8 @@ theorem resolutionMap_d_apply (f : TopRep.res (φ : H →* G) X ⟶ Y) (n : ℕ)
     ContinuousLinearMap.comp_apply, resFunctor_map_hom, TopRep.resMap_hom,
     ContIntertwiningMap.toContinuousLinearMap_apply, ContIntertwiningMap.restrict_apply] using h
 
-/-- The map of a compatible pair on the coinduced resolutions intertwines the action of `φ h`
-with that of `h`. -/
+/-- The map of a compatible pair on the coinduced resolutions intertwines the action of {lean}`φ h`
+with that of {lean}`h`. -/
 theorem resolutionMap_ρ_apply (f : TopRep.res (φ : H →* G) X ⟶ Y) (n : ℕ) (h : H)
     (x : (resolutionX X n).V) :
     (resolutionResMap φ f n).hom ((resolutionX X n).ρ (φ h) x) =
@@ -216,10 +239,11 @@ variable {R : Type u} [Ring R] [TopologicalSpace R]
   {G : Type v} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   {X Y : TopRep.{max v w} R G}
 
-/-- The chain map of shifted coinduced resolutions `TopRep.resolution' X ⟶ TopRep.resolution' Y`
-induced by a coefficient morphism, `F ↦ f ∘ F` in every degree. Taking invariants gives the map
-`ContinuousCohomology.cochainsResMap` at the identity of `G`
-(`TauCeti.ContinuousCohomology.mapHomologicalComplex_map_shiftedResolutionMap`). -/
+/-- The chain map of shifted coinduced resolutions
+{lean}`TopRep.resolution' X ⟶ TopRep.resolution' Y` induced by a coefficient morphism,
+$`F \mapsto f \circ F` in every degree. Taking invariants gives the map
+{name}`ContinuousCohomology.cochainsResMap` at the identity of {lean}`G`
+({forward}`TauCeti.ContinuousCohomology.mapHomologicalComplex_map_shiftedResolutionMap`). -/
 noncomputable def shiftedResolutionMap (f : X ⟶ Y) : resolution' X ⟶ resolution' Y where
   f n := _root_.ContinuousCohomology.resolutionMap f (n + 1)
   comm' i j hij := by
@@ -227,21 +251,21 @@ noncomputable def shiftedResolutionMap (f : X ⟶ Y) : resolution' X ⟶ resolut
     simp only [CochainComplex.of_d, resolution'd_eq]
     exact _root_.ContinuousCohomology.resolutionMap_comp_d f (i + 1)
 
-/-- The degree-`n` component of `shiftedResolutionMap f` is the coefficient map on the
-`(n + 1)`-st term of the coinduced resolution. -/
+/-- The degree-{lean}`n` component of {lean}`shiftedResolutionMap f` is the coefficient map on the
+$`(n + 1)`-st term of the coinduced resolution. -/
 @[simp]
 theorem shiftedResolutionMap_f (f : X ⟶ Y) (n : ℕ) :
     (shiftedResolutionMap f).f n = _root_.ContinuousCohomology.resolutionMap f (n + 1) :=
   (rfl)
 
-/-- At the identity of `G`, Mathlib's cochain map of a coefficient morphism is the action of the
-functor `ContinuousCohomology.homogeneousCochainsFunctor` on it. -/
+/-- At the identity of {lean}`G`, Mathlib's cochain map of a coefficient morphism is the action of
+the functor {name}`ContinuousCohomology.homogeneousCochainsFunctor` on it. -/
 theorem cochainsResMap_id_eq {X Y : TopRep.{max v w} R G} (f : X ⟶ Y) :
     cochainsResMap (ContinuousMonoidHom.id G) f = (homogeneousCochainsFunctor R G).map f := by
   simp [cochainsResMap, homogeneousCochainsFunctor_obj]
 
-/-- On invariants, the chain map of shifted coinduced resolutions induced by a coefficient
-morphism is the map of homogeneous cochains of Mathlib's `ContinuousCohomology.cochainsResMap`. -/
+/-- On invariants, the chain map of shifted coinduced resolutions induced by a coefficient morphism
+is the map of homogeneous cochains of Mathlib's {name}`ContinuousCohomology.cochainsResMap`. -/
 theorem mapHomologicalComplex_map_shiftedResolutionMap (f : X ⟶ Y) :
     ((invariantsFunctor R G).mapHomologicalComplex _).map (shiftedResolutionMap f) =
       cochainsResMap (ContinuousMonoidHom.id G) f := by
@@ -262,10 +286,11 @@ variable {k : Type u} [Ring k] [TopologicalSpace k]
   [Group H] [TopologicalSpace H] [IsTopologicalGroup H] (φ : H →ₜ* G)
   {X : TopRep.{max v w} k G} {Y : TopRep.{max v w} k H}
 
-/-- The chain map from the restriction along `φ` of the shifted coinduced resolution of `X` to the
-shifted coinduced resolution of `Y` induced by a compatible pair, `F ↦ f ∘ F ∘ φ` in every degree.
-Its components are the maps `resolutionResMap φ f` from which Mathlib builds the
-cochain map `ContinuousCohomology.cochainsResMap φ f`. -/
+/-- The chain map from the restriction along {lean}`φ` of the shifted coinduced resolution of
+{lean}`X` to the shifted coinduced resolution of {lean}`Y` induced by a compatible pair,
+$`F \mapsto f \circ F \circ \varphi` in every degree. Its components are the maps
+{lean}`resolutionResMap φ f` from which Mathlib builds the cochain map
+{lean}`ContinuousCohomology.cochainsResMap φ f`. -/
 noncomputable def shiftedResolutionResMap (f : TopRep.res (φ : H →* G) X ⟶ Y) :
     ((resFunctor (φ : H →* G)).mapHomologicalComplex _).obj (resolution' X) ⟶
       resolution' Y where
@@ -275,8 +300,8 @@ noncomputable def shiftedResolutionResMap (f : TopRep.res (φ : H →* G) X ⟶ 
     simp only [Functor.mapHomologicalComplex_obj_d, CochainComplex.of_d, resolution'd_eq]
     exact resolutionResMap_comp_d φ f (i + 1)
 
-/-- The degree-`n` component of `shiftedResolutionResMap φ f` is the map induced by the compatible
-pair on the `(n + 1)`-st term of the coinduced resolution. -/
+/-- The degree-{lean}`n` component of {lean}`shiftedResolutionResMap φ f` is the map induced by the
+compatible pair on the $`(n + 1)`-st term of the coinduced resolution. -/
 @[simp]
 theorem shiftedResolutionResMap_f (f : TopRep.res (φ : H →* G) X ⟶ Y) (n : ℕ) :
     (shiftedResolutionResMap φ f).f n = resolutionResMap φ f (n + 1) :=
@@ -317,9 +342,9 @@ variable {k : Type u} [Ring k] [TopologicalSpace k]
   {G : Type v} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 /-- On the coinduced resolutions, the maps induced by two composable coefficient morphisms compose
-to the map induced by their composite `e`, elementwise. This is Mathlib's
-`ContinuousCohomology.resolutionMap_comp`, read on elements, with the composite passed as `e`
-together with the equation `h`. -/
+to the map induced by their composite {lean}`e`, elementwise. This is Mathlib's
+{name}`ContinuousCohomology.resolutionMap_comp`, read on elements, with the composite passed as
+{lean}`e` together with the equation {lean}`h`. -/
 theorem resolutionMap_id_apply_of_comp_eq {X Y Z : TopRep.{v} k G} (a : X ⟶ Y)
     (b : Y ⟶ Z) {e : X ⟶ Z} (h : a ≫ b = e) (i : ℕ) (x : (TopRep.resolutionX X i).V) :
     (resolutionMap b i).hom ((resolutionMap a i).hom x) = (resolutionMap e i).hom x := by
@@ -327,9 +352,9 @@ theorem resolutionMap_id_apply_of_comp_eq {X Y Z : TopRep.{v} k G} (a : X ⟶ Y)
   exact (ConcreteCategory.congr_hom (resolutionMap_comp a b i) x).symm
 
 /-- On homogeneous cochains, the maps induced by two composable coefficient morphisms compose to
-the map induced by their composite `e`, elementwise: Mathlib's
-`ContinuousCohomology.cochainsResMap_comp` at the identity of `G`, stated as
-`resolutionMap_id_apply_of_comp_eq` is. -/
+the map induced by their composite {lean}`e`, elementwise: Mathlib's
+{name}`ContinuousCohomology.cochainsResMap_comp` at the identity of {lean}`G`, stated as
+{name}`resolutionMap_id_apply_of_comp_eq` is. -/
 theorem cochainsMap_id_apply_of_comp_eq {X Y Z : TopRep.{v} k G} (a : X ⟶ Y)
     (b : Y ⟶ Z) {e : X ⟶ Z} (h : a ≫ b = e) (n : ℕ)
     (x : (TopRep.homogeneousCochains X).X n) :
@@ -347,7 +372,9 @@ variable (R : Type u) [Ring R] [TopologicalSpace R]
 
 variable {R} in
 /-- Two compatible pairs with equal homomorphisms and equal coefficient maps induce the same map on
-continuous cohomology; the continuous counterpart of `groupCohomology.map_congr`. -/
+continuous cohomology; the continuous counterpart of
+{name (scope := "Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality")}`groupCohomology.map_congr`.
+-/
 theorem map_congr {H : Type v} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
     {X : TopRep R G} {Y : TopRep R H} {φ ψ : H →ₜ* G} (hφ : φ = ψ)
     {f : TopRep.res (φ : H →* G) X ⟶ Y} {g : TopRep.res (ψ : H →* G) X ⟶ Y} (hfg : HEq f g)
@@ -358,8 +385,8 @@ theorem map_congr {H : Type v} [Group H] [TopologicalSpace H] [IsTopologicalGrou
 
 variable {R} in
 /-- Two compatible pairs with equal homomorphisms and coefficient maps that agree pointwise induce
-the same map on continuous cohomology: the elementwise form of `map_congr`, for coefficient maps
-over homomorphisms that are only propositionally equal. -/
+the same map on continuous cohomology: the elementwise form of {name}`map_congr`, for coefficient
+maps over homomorphisms that are only propositionally equal. -/
 theorem map_congr_of_hom_apply {H : Type v} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
     {X : TopRep R G} {Y : TopRep R H} {φ ψ : H →ₜ* G} (hφ : φ = ψ)
     (f : TopRep.res (φ : H →* G) X ⟶ Y) (g : TopRep.res (ψ : H →* G) X ⟶ Y)
@@ -373,19 +400,21 @@ section CoeffMap
 variable {R}
 
 /-- A coefficient map: the map on continuous cohomology induced by a morphism of topological
-`G`-representations. It is the instance of `ContinuousCohomology.resMap` at `φ = id`. -/
+{lean}`G`-representations. It is the instance of {name}`ContinuousCohomology.resMap` at
+$`\varphi = id`. -/
 noncomputable def coeffMap {X Y : TopRep R G} (f : X ⟶ Y) (n : ℕ) :
     continuousCohomology n X ⟶ continuousCohomology n Y :=
   _root_.ContinuousCohomology.resMap (X := X) (ContinuousMonoidHom.id G) f n
 
 -- Not `@[simp]`: `coeffMap` is the intended normal form, and this lemma unfolds it.
-/-- The defining equation of `coeffMap`: it is `ContinuousCohomology.resMap` at `φ = id`. -/
+/-- The defining equation of {name}`coeffMap`: it is {name}`ContinuousCohomology.resMap` at
+$`\varphi = id`. -/
 theorem coeffMap_def {X Y : TopRep R G} (f : X ⟶ Y) (n : ℕ) :
     coeffMap f n = _root_.ContinuousCohomology.resMap (X := X) (ContinuousMonoidHom.id G) f n :=
   (rfl)
 
-/-- The coefficient map of `f` is induced on the cohomology of invariants by the chain map
-`shiftedResolutionMap f` of shifted coinduced resolutions. -/
+/-- The coefficient map of {lean}`f` is induced on the cohomology of invariants by the chain map
+{lean}`shiftedResolutionMap f` of shifted coinduced resolutions. -/
 theorem homologyMap_shiftedResolutionMap {X Y : TopRep.{max v w} R G} (f : X ⟶ Y) (n : ℕ) :
     HomologicalComplex.homologyMap
         (((TopRep.invariantsFunctor R G).mapHomologicalComplex _).map
@@ -407,10 +436,11 @@ theorem coeffMap_comp {X Y Z : TopRep R G} (f : X ⟶ Y) (g : Y ⟶ Z) (n : ℕ)
   _root_.ContinuousCohomology.resMap_comp (X := X) (ContinuousMonoidHom.id G)
     (ContinuousMonoidHom.id G) f g n
 
-/-- **Naturality of compatible-pair maps in the coefficients**: for compatible pairs `(φ, f)` and
-`(φ, f')` and coefficient morphisms `a`, `b` forming a commutative square
-`res φ a ≫ f' = f ≫ b`, the induced maps satisfy
-`resMap φ f ≫ coeffMap b = coeffMap a ≫ resMap φ f'`. -/
+/-- *Naturality of compatible-pair maps in the coefficients*: for compatible pairs $`(\varphi, f)`
+and $`(\varphi, f')` and coefficient morphisms {lean}`a`, {lean}`b` forming a commutative square
+$`\operatorname{res}(\varphi, a) \gg f' = f \gg b`, the induced maps satisfy
+$`\operatorname{resMap}(\varphi, f) \gg \operatorname{coeffMap}(b) = \operatorname{coeffMap}(a) \gg \operatorname{resMap}(\varphi, f')`.
+-/
 @[reassoc]
 theorem map_comp_coeffMap {H : Type v} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
     {X X' : TopRep R G} {Y Y' : TopRep R H} (φ : H →ₜ* G) (f : TopRep.res (φ : H →* G) X ⟶ Y)
@@ -429,8 +459,10 @@ end CoeffMap
 variable (G)
 
 -- Exposed: the generated `@[simps]` field lemmas are `rfl`-proofs about this body.
-/-- The `n`-th continuous cohomology of a topological group `G` as a functor in the coefficients.
-Its action on morphisms is `coeffMap`; the continuous counterpart of `groupCohomology.functor`. -/
+/-- The {lean}`n`-th continuous cohomology of a topological group {lean}`G` as a functor in the
+coefficients. Its action on morphisms is {name}`coeffMap`; the continuous counterpart of
+{name (scope := "Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality")}`groupCohomology.functor`.
+-/
 @[expose, simps]
 noncomputable def continuousCohomologyFunctor (n : ℕ) : TopRep R G ⥤ TopModuleCat R where
   obj X := continuousCohomology n X
@@ -446,15 +478,16 @@ variable (S : Subgroup G)
 
 variable {R}
 
-/-- Restriction to a subgroup, the first named instance of `ContinuousCohomology.resMap`. -/
+/-- Restriction to a subgroup, the first named instance of {name}`ContinuousCohomology.resMap`. -/
 noncomputable def res (X : TopRep R G) (n : ℕ) :
     continuousCohomology n X ⟶
       continuousCohomology n (TopRep.res (S.subtype : S →* G) X) :=
   _root_.ContinuousCohomology.resMap (ContinuousMonoidHom.subgroupSubtype S) (𝟙 _) n
 
 -- Not `@[simp]`: `res` is the intended normal form, and this lemma unfolds it.
-/-- The defining equation of `res`: it is `ContinuousCohomology.resMap` for the compatible pair
-consisting of the inclusion `S ↪ G` and the identity of the coefficients. -/
+/-- The defining equation of {name}`res`: it is {name}`ContinuousCohomology.resMap` for the
+compatible pair consisting of the inclusion $`S \hookrightarrow G` and the identity of the
+coefficients. -/
 theorem res_def (X : TopRep R G) (n : ℕ) :
     res S X n = _root_.ContinuousCohomology.resMap (X := X)
       (ContinuousMonoidHom.subgroupSubtype S) (𝟙 (TopRep.res (S.subtype : S →* G) X)) n :=
@@ -470,8 +503,10 @@ theorem coeffMap_comp_res {X Y : TopRep R G} (f : X ⟶ Y) (n : ℕ) :
       (ContinuousMonoidHom.id S) (𝟙 _) ((TopRep.resFunctor S.subtype).map f) n)
 
 variable (R) in
-/-- Restriction to a subgroup, as a natural transformation of functors on `TopRep R G`; the
-continuous counterpart of `groupCohomology.resNatTrans`. -/
+/-- Restriction to a subgroup, as a natural transformation of functors on {lean}`TopRep R G`; the
+continuous counterpart of
+{name (scope := "Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality")}`groupCohomology.resNatTrans`.
+-/
 noncomputable def resNatTrans (n : ℕ) :
     continuousCohomologyFunctor R G n ⟶
       TopRep.resFunctor (S.subtype : S →* G) ⋙ continuousCohomologyFunctor R S n where
@@ -480,13 +515,14 @@ noncomputable def resNatTrans (n : ℕ) :
   -- by the structure-instance elaborator (6.0 s to 2.6 s). The elaborated value is unchanged.
   naturality _ _ f := by apply coeffMap_comp_res S f n
 
-/-- The component at `X` of the restriction natural transformation is restriction `res S X n`. -/
+/-- The component at {lean}`X` of the restriction natural transformation is restriction
+{lean}`res S X n`. -/
 @[simp]
 theorem resNatTrans_app (X : TopRep R G) (n : ℕ) : (resNatTrans R S n).app X = res S X n :=
   (rfl)
 
-/-- Restricting to `S` and then to a subgroup `T` of `S` is restriction along the composite
-inclusion. -/
+/-- Restricting to {lean}`S` and then to a subgroup {lean}`T` of {lean}`S` is restriction along the
+composite inclusion. -/
 @[reassoc]
 theorem res_comp_res (T : Subgroup S) (X : TopRep R G) (n : ℕ) :
     res S X n ≫ res T (TopRep.res (S.subtype : S →* G) X) n =
@@ -501,7 +537,7 @@ theorem res_comp_res (T : Subgroup S) (X : TopRep R G) (n : ℕ) :
   ext v
   rfl
 
-/-- **Restriction to a subgroup of index one is injective**, in every degree and for all
+/-- *Restriction to a subgroup of index one is injective*, in every degree and for all
 coefficients. -/
 theorem res_injective_of_index_eq_one {S : Subgroup G} (hS : S.index = 1) (X : TopRep R G)
     (n : ℕ) : Function.Injective (res S X n) := by
@@ -527,9 +563,10 @@ section ResLE
 
 variable {R} {H S : Subgroup G}
 
-/-- Restriction along the inclusion of a subgroup `H` into a larger subgroup `S`, from the
-cohomology of `S` to that of `H`; the instance of `ContinuousCohomology.resMap` at the inclusion
-`H ↪ S` and the identity of the coefficients, both subgroups carrying the subspace topology. -/
+/-- Restriction along the inclusion of a subgroup {lean}`H` into a larger subgroup {lean}`S`, from
+the cohomology of {lean}`S` to that of {lean}`H`; the instance of
+{name}`ContinuousCohomology.resMap` at the inclusion $`H \hookrightarrow S` and the identity of the
+coefficients, both subgroups carrying the subspace topology. -/
 noncomputable def resLE (h : H ≤ S) (X : TopRep R G) (n : ℕ) :
     continuousCohomology n (TopRep.res (S.subtype : S →* G) X) ⟶
       continuousCohomology n (TopRep.res (H.subtype : H →* G) X) :=
@@ -537,14 +574,15 @@ noncomputable def resLE (h : H ≤ S) (X : TopRep R G) (n : ℕ) :
     (𝟙 (TopRep.res (H.subtype : H →* G) X)) n
 
 -- Not `@[simp]`: `resLE` is the intended normal form, and this lemma unfolds it.
-/-- The defining equation of `resLE`: it is `ContinuousCohomology.resMap` for the compatible pair
-consisting of the inclusion `H ↪ S` and the identity of the coefficients. -/
+/-- The defining equation of {name}`resLE`: it is {name}`ContinuousCohomology.resMap` for the
+compatible pair consisting of the inclusion $`H \hookrightarrow S` and the identity of the
+coefficients. -/
 theorem resLE_def (h : H ≤ S) (X : TopRep R G) (n : ℕ) :
     resLE h X n = _root_.ContinuousCohomology.resMap (ContinuousMonoidHom.subgroupInclusion h)
       (𝟙 (TopRep.res (H.subtype : H →* G) X)) n :=
   (rfl)
 
-/-- Restriction along the inclusion `H ↪ S` is natural in the coefficients. -/
+/-- Restriction along the inclusion $`H \hookrightarrow S` is natural in the coefficients. -/
 @[reassoc]
 theorem coeffMap_comp_resLE (h : H ≤ S) {X Y : TopRep R G} (f : X ⟶ Y) (n : ℕ) :
     coeffMap ((TopRep.resFunctor (S.subtype : S →* G)).map f) n ≫ resLE h Y n =
@@ -556,7 +594,7 @@ theorem coeffMap_comp_resLE (h : H ≤ S) {X Y : TopRep R G} (f : X ⟶ Y) (n : 
       (ContinuousMonoidHom.subgroupInclusion h) (ContinuousMonoidHom.id H) (𝟙 _)
       ((TopRep.resFunctor (H.subtype : H →* G)).map f) n)
 
-/-- Restricting to `S` and then to a subgroup `H ≤ S` is restriction to `H`. -/
+/-- Restricting to {lean}`S` and then to a subgroup $`H \le S` is restriction to {lean}`H`. -/
 @[reassoc (attr := simp)]
 theorem res_comp_resLE (h : H ≤ S) (X : TopRep R G) (n : ℕ) :
     res S X n ≫ resLE h X n = res H X n := by
@@ -572,9 +610,9 @@ theorem resLE_refl (X : TopRep R G) (n : ℕ) : resLE (le_refl H) X n = 𝟙 _ :
   (map_congr (ContinuousMonoidHom.subgroupInclusion_refl H) (heq_of_eq rfl) n).trans
     (_root_.ContinuousCohomology.resMap_id _ n)
 
-/-- Restricting from `T` to `S` and then to `H`, for subgroups `H ≤ S ≤ T`, is restricting from
-`T` to `H`: the transition maps of the system of the `Hⁿ(S, X)` over the subgroups containing `H`
-compose. -/
+/-- Restricting from {lean}`T` to {lean}`S` and then to {lean}`H`, for subgroups $`H \le S \le T`,
+is restricting from {lean}`T` to {lean}`H`: the transition maps of the system of the $`H^n(S, X)`
+over the subgroups containing {lean}`H` compose. -/
 @[reassoc (attr := simp)]
 theorem resLE_comp_resLE {T : Subgroup G} (hHS : H ≤ S) (hST : S ≤ T) (X : TopRep R G) (n : ℕ) :
     resLE hST X n ≫ resLE hHS X n = resLE (hHS.trans hST) X n := by
@@ -594,9 +632,10 @@ variable (N : Subgroup G) [N.Normal]
 
 variable {R}
 
-/-- Inflation along `G → G ⧸ N`, the second named instance of `ContinuousCohomology.resMap`: the
-coefficients on the quotient are the `N`-invariants `Xᴺ`, and the compatible pair is the quotient
-homomorphism together with the inclusion `Xᴺ ↪ X`. -/
+/-- Inflation along $`G \to G / N`, the second named instance of
+{name}`ContinuousCohomology.resMap`: the coefficients on the quotient are the {lean}`N`-invariants
+$`X^N`, and the compatible pair is the quotient homomorphism together with the inclusion
+$`X^N \hookrightarrow X`. -/
 noncomputable def infl (X : TopRep R G) (n : ℕ) :
     continuousCohomology n (TopRep.quotientToInvariants X N) ⟶ continuousCohomology n X :=
   _root_.ContinuousCohomology.resMap (Subgroup.quotientMkContinuousMonoidHom N)
@@ -604,8 +643,10 @@ noncomputable def infl (X : TopRep R G) (n : ℕ) :
       (Subgroup.coe_quotientMkContinuousMonoidHom N)) ≫ TopRep.quotientToInvariantsι X N) n
 
 -- Not `@[simp]`: `infl` is the intended normal form, and this lemma unfolds it.
-/-- The defining equation of `infl`: it is `ContinuousCohomology.resMap` for the compatible pair
-consisting of the quotient homomorphism `G → G ⧸ N` and the inclusion `Xᴺ ↪ X`. -/
+/-- The defining equation of {name}`infl`: it is {name}`ContinuousCohomology.resMap` for the
+compatible pair consisting of the quotient homomorphism $`G \to G / N` and the inclusion
+$`X^N \hookrightarrow X`.
+-/
 theorem infl_def (X : TopRep R G) (n : ℕ) :
     infl N X n =
       -- Ascribed: otherwise an open `max v ?w` universe sends `=` into a slow coercion search.
@@ -656,8 +697,10 @@ theorem coeffMap_comp_infl {X Y : TopRep R G} (f : X ⟶ Y) (n : ℕ) :
   exact (Category.assoc _ _ _).symm
 
 variable (R) in
-/-- Inflation, as a natural transformation of functors on `TopRep R G`; the continuous counterpart
-of `groupCohomology.infNatTrans`. -/
+/-- Inflation, as a natural transformation of functors on {lean}`TopRep R G`; the continuous
+counterpart of
+{name (scope := "Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality")}`groupCohomology.infNatTrans`.
+-/
 noncomputable def inflNatTrans (n : ℕ) :
     TopRep.quotientToInvariantsFunctor R G N ⋙ continuousCohomologyFunctor R (G ⧸ N) n ⟶
       continuousCohomologyFunctor R G n where
@@ -665,7 +708,8 @@ noncomputable def inflNatTrans (n : ℕ) :
   -- `by apply`, as in `resNatTrans` (6.1 s to 2.6 s). The elaborated value is unchanged.
   naturality _ _ f := by apply coeffMap_comp_infl N f n
 
-/-- The component at `X` of the inflation natural transformation is inflation `infl N X n`. -/
+/-- The component at {lean}`X` of the inflation natural transformation is inflation
+{lean}`infl N X n`. -/
 @[simp]
 theorem inflNatTrans_app (X : TopRep R G) (n : ℕ) : (inflNatTrans R N n).app X =
     -- Ascribed: otherwise an open `max v ?w` universe sends `=` into a slow coercion search.
@@ -673,9 +717,9 @@ theorem inflNatTrans_app (X : TopRep R G) (n : ℕ) : (inflNatTrans R N n).app X
     (infl N X n :) :=
   (rfl)
 
-/-- Inflating from `(G ⧸ N) ⧸ P` to `G ⧸ N` and then from `G ⧸ N` to `G` is the map induced by the
-composite quotient homomorphism together with the composite inclusion `(Xᴺ)ᴾ ↪ Xᴺ ↪ X` of
-coefficients. -/
+/-- Inflating from $`(G / N) / P` to $`G / N` and then from $`G / N` to {lean}`G` is the map induced
+by the composite quotient homomorphism together with the composite inclusion
+$`(X^N)^P \hookrightarrow X^N \hookrightarrow X` of coefficients. -/
 @[reassoc]
 theorem infl_comp_infl (P : Subgroup (G ⧸ N)) [P.Normal] (X : TopRep R G) (n : ℕ) :
     infl P (TopRep.quotientToInvariants X N) n ≫ infl N X n =
@@ -703,10 +747,10 @@ section InflFactor
 
 variable {R} {H : Type v} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
 
-/-- **Restriction along a homomorphism killing a normal subgroup lands in the inflated classes.**
-If `φ : H →ₜ* G` is trivial on a normal subgroup `N` of `H`, then every class in the image of
-`Hⁿ(G, X) → Hⁿ(H, X)` along `φ` is inflated from `Hⁿ(H ⧸ N, Xᴺ)`: `N` acts trivially on the
-restriction of `X`, and `φ` factors through `H ⧸ N`. -/
+/-- *Restriction along a homomorphism killing a normal subgroup lands in the inflated classes.* If
+{lean}`φ : H →ₜ* G` is trivial on a normal subgroup {lean}`N` of {lean}`H`, then every class in the
+image of $`H^n(G, X) \to H^n(H, X)` along {lean}`φ` is inflated from $`H^n(H / N, X^N)`: {lean}`N`
+acts trivially on the restriction of {lean}`X`, and {lean}`φ` factors through $`H / N`. -/
 theorem range_map_le_range_infl (φ : H →ₜ* G) (N : Subgroup H) [N.Normal] (hN : N ≤ φ.ker)
     (X : TopRep R G) (n : ℕ) :
     LinearMap.range (_root_.ContinuousCohomology.resMap φ (𝟙 _) n).hom.toLinearMap ≤
@@ -758,9 +802,9 @@ section Elementwise
 variable {R} {H : Type v} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
   {X : TopRep R G} {Y : TopRep R H} (φ : H →ₜ* G) (f : TopRep.res (φ : H →* G) X ⟶ Y)
 
-/-- The map induced by a compatible pair on the `(i + 1)`-st term of the coinduced resolution,
-evaluated at a point of `H`: it is the map induced on the `i`-th term, applied to the value at the
-image point, `(F ↦ f ∘ F ∘ φ)` read one level down. -/
+/-- The map induced by a compatible pair on the $`(i + 1)`-st term of the coinduced resolution,
+evaluated at a point of {lean}`H`: it is the map induced on the {lean}`i`-th term, applied to the
+value at the image point, $`(F \mapsto f \circ F \circ \varphi)` read one level down. -/
 @[simp]
 theorem resolutionMap_succ_apply (i : ℕ) (F : (TopRep.resolutionX X (i + 1)).V) (h : H) :
     ((resolutionResMap φ f (i + 1)) F : C(H, (TopRep.resolutionX Y i).V)) h =
@@ -774,15 +818,15 @@ theorem coe_cochainsMap_f_apply (i : ℕ) (v : (TopRep.homogeneousCochains X).X 
       (resolutionResMap φ f (i + 1)) v.val :=
   rfl
 
-/-- The cochain map of a compatible pair in degree `0`: the image of a homogeneous `0`-cochain
-takes at `h` the image under `f` of its value at `φ h`. -/
+/-- The cochain map of a compatible pair in degree $`0`: the image of a homogeneous $`0`-cochain
+takes at {lean}`h` the image under {lean}`f` of its value at {lean}`φ h`. -/
 theorem cochainsMap_f_zero_apply (v : (TopRep.homogeneousCochains X).X 0) (h : H) :
     ((_root_.ContinuousCohomology.cochainsResMap φ f).f 0 v).val h = f.hom (v.val (φ h)) := by
   rw [coe_cochainsMap_f_apply, resolutionMap_succ_apply,
     resolutionResMap_zero]
 
-/-- The cochain map of a compatible pair in degree `1`: the image of a homogeneous `1`-cochain
-takes at `(h₀, h₁)` the image under `f` of its value at `(φ h₀, φ h₁)`. -/
+/-- The cochain map of a compatible pair in degree $`1`: the image of a homogeneous $`1`-cochain
+takes at $`(h_0, h_1)` the image under {lean}`f` of its value at {lean}`(φ h₀, φ h₁)`. -/
 theorem cochainsMap_f_one_apply (v : (TopRep.homogeneousCochains X).X 1) (h₀ h₁ : H) :
     ((_root_.ContinuousCohomology.cochainsResMap φ f).f 1 v).val h₀ h₁ =
       f.hom (v.val (φ h₀) (φ h₁)) := by

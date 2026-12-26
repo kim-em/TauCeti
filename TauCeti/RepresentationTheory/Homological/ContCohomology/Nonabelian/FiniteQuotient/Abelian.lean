@@ -8,48 +8,53 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.FiniteQuotient.Colimit
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.Abelian
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.FiniteQuotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Abelian coefficients in the nonabelian finite-quotient theory
 
-Let `G` act on an additive commutative topological group `M`. Nonabelian `H¹` with coefficients
-in `Multiplicative M` is the additive continuous `H¹(G, M)` (`TauCeti.NonabelianH1.additiveEquiv`).
-This file shows that the nonabelian finite-quotient theory, applied to `Multiplicative M`,
-is the additive one under this identification.
+Let $`G` act on an additive commutative topological group $`M`. Nonabelian $`H^1` with coefficients
+in {forward_lean}`Multiplicative M` is the additive continuous $`H^1(G, M)`
+({name}`TauCeti.NonabelianH1.additiveEquiv`). This file shows that the nonabelian finite-quotient
+theory, applied to {forward_lean}`Multiplicative M`, is the additive one under this identification.
 
-For a normal subgroup `N`, the `N`-fixed points of `Multiplicative M` are the `N`-fixed points of
-`M` read multiplicatively, equivariantly for `G ⧸ N`. This identifies the cocycles and the
-classes of a finite level:
+For a normal subgroup $`N`, the $`N`-fixed points of {forward_lean}`Multiplicative M` are the
+$`N`-fixed points of $`M` read multiplicatively, equivariantly for $`G / N`. This identifies the
+cocycles and the classes of a finite level:
 
-* `TauCeti.NonabelianH1.Cocycle.quotientAdditiveEquiv N`:
-  `Z¹(G ⧸ N, (Multiplicative M)ᴺ) ≃ Z¹(G ⧸ N, Mᴺ)`;
-* `TauCeti.NonabelianH1.quotientAdditiveEquiv N`:
-  `H¹(G ⧸ N, (Multiplicative M)ᴺ) ≃ H¹(G ⧸ N, Mᴺ)`.
+* {forward}`TauCeti.NonabelianH1.Cocycle.quotientAdditiveEquiv` applied to $`N`:
+  $`Z^1(G / N, (\operatorname{Multiplicative} M)^N) \simeq Z^1(G / N, M^N)`;
+* {forward}`TauCeti.NonabelianH1.quotientAdditiveEquiv` applied to $`N`:
+  $`H^1(G / N, (\operatorname{Multiplicative} M)^N) \simeq H^1(G / N, M^N)`.
 
 Under these identifications
 
-* nonabelian descent of a cocycle trivial on `N` is the additive descent
-  `TauCeti.ContCohomology.descendZ1` (`TauCeti.NonabelianH1.Cocycle.quotientAdditiveEquiv_descend`);
-* nonabelian inflation is the additive inflation `TauCeti.ContCohomology.explicitInfl1`
-  (`TauCeti.NonabelianH1.additiveEquiv_infl`);
-* for discrete `M` and open normal subgroups `V ≤ U`, nonabelian refinement is the additive
-  transition `TauCeti.ContCohomology.explicitFiniteQuotientTransition1`
-  (`TauCeti.NonabelianH1.quotientAdditiveEquiv_transition`).
+* nonabelian descent of a cocycle trivial on $`N` is the additive descent
+  {name}`TauCeti.ContCohomology.descendZ1`
+  ({forward}`TauCeti.NonabelianH1.Cocycle.quotientAdditiveEquiv_descend`);
+* nonabelian inflation is the additive inflation {name}`TauCeti.ContCohomology.explicitInfl1`
+  ({forward}`TauCeti.NonabelianH1.additiveEquiv_infl`);
+* for discrete $`M` and open normal subgroups $`V \le U`, nonabelian refinement is the additive
+  transition {name}`TauCeti.ContCohomology.explicitFiniteQuotientTransition1`
+  ({forward}`TauCeti.NonabelianH1.quotientAdditiveEquiv_transition`).
 
-Consequently the nonabelian finite-quotient diagram of `Multiplicative M` is the diagram of
-underlying sets of the additive system `TauCeti.ContCohomology.explicitFiniteQuotientSystem1`
-(`TauCeti.NonabelianH1.finiteQuotientDiagramAdditiveIso`), and the inflation cocones correspond
-(`TauCeti.NonabelianH1.finiteQuotientCoconeAdditiveIso`). For compact `G` the nonabelian
-colimit theorem therefore exhibits `H¹(G, M)` as the colimit of sets of the groups
-`H¹(G ⧸ U, Mᵁ)` along the additive inflation maps
-(`TauCeti.NonabelianH1.isColimitForgetExplicitFiniteQuotientCocone1`); no total
-disconnectedness of `G` is needed for this.
+Consequently the nonabelian finite-quotient diagram of {forward_lean}`Multiplicative M` is the
+diagram of underlying sets of the additive system
+{name}`TauCeti.ContCohomology.explicitFiniteQuotientSystem1`
+({forward}`TauCeti.NonabelianH1.finiteQuotientDiagramAdditiveIso`), and the inflation cocones
+correspond ({forward}`TauCeti.NonabelianH1.finiteQuotientCoconeAdditiveIso`). For compact $`G` the
+nonabelian colimit theorem therefore exhibits $`H^1(G, M)` as the colimit of sets of the groups
+$`H^1(G / U, M^U)` along the additive inflation maps
+({forward}`TauCeti.NonabelianH1.isColimitForgetExplicitFiniteQuotientCocone1`); no total
+disconnectedness of $`G` is needed for this.
 
 ## References
 
-* M. Kim, *The motivic fundamental group of `P¹ ∖ {0, 1, ∞}` and the theorem of Siegel*,
-  Invent. Math. **161** (2005), §1.
-* J.-P. Serre, *Galois Cohomology*, Springer, 1997, I.2.2 and I.5.8.
+* M. Kim, _The motivic fundamental group of $`P^1 \setminus \{0, 1, \infty\}` and the theorem of
+  Siegel_, Invent. Math. *161* (2005), §1.
+* J.-P. Serre, _Galois Cohomology_, Springer, 1997, I.2.2 and I.5.8.
 -/
 
 public section
@@ -68,7 +73,8 @@ section Level
 variable (N : Subgroup G) [N.Normal]
 
 omit [TopologicalSpace G] [TopologicalSpace M] [IsTopologicalAddGroup M] in
-/-- Reading `N`-fixed points of `Multiplicative M` additively is equivariant for `G ⧸ N`. -/
+/-- Reading {lean}`N`-fixed points of {lean}`Multiplicative M` additively is equivariant for
+$`G / N`. -/
 theorem fixedPointsAdditiveEquiv_quotient_smul (q : G ⧸ N)
     (a : FixedPoints.subgroup N (Multiplicative M)) :
     fixedPointsAdditiveEquiv N M (q • a) = q • fixedPointsAdditiveEquiv N M a := by
@@ -77,8 +83,8 @@ theorem fixedPointsAdditiveEquiv_quotient_smul (q : G ⧸ N)
   apply Subtype.ext
   simp [coe_quotient_smul_fixedPoints_addSubgroup]
 
-/-- The continuous cocycles of `G ⧸ N` with values in the `N`-fixed points of `Multiplicative M`,
-read additively as the continuous `1`-cocycles with values in `Mᴺ`. -/
+/-- The continuous cocycles of $`G / N` with values in the {lean}`N`-fixed points of
+{lean}`Multiplicative M`, read additively as the continuous $`1`-cocycles with values in $`M^N`. -/
 def Cocycle.quotientAdditiveEquiv :
     Cocycle (G ⧸ N) (FixedPoints.subgroup N (Multiplicative M)) ≃
       ContCohomology.Z1 (G ⧸ N) (FixedPoints.addSubgroup N M) :=
@@ -100,8 +106,8 @@ theorem Cocycle.coe_quotientAdditiveEquiv_symm_apply
       ofAdd ((c : G ⧸ N → FixedPoints.addSubgroup N M) q : M) := by
   simp [Cocycle.quotientAdditiveEquiv]
 
-/-- **Descent commutes with the additive reading**: the nonabelian descent of a cocycle trivial on
-`N`, read additively, is the additive descent of the additive reading of the cocycle. -/
+/-- *Descent commutes with the additive reading*: the nonabelian descent of a cocycle trivial on
+{lean}`N`, read additively, is the additive descent of the additive reading of the cocycle. -/
 theorem Cocycle.quotientAdditiveEquiv_descend (f : Cocycle G (Multiplicative M))
     (hf : ∀ n ∈ N, f n = 1) :
     Cocycle.quotientAdditiveEquiv N (f.descend N hf) =
@@ -113,8 +119,8 @@ theorem Cocycle.quotientAdditiveEquiv_descend (f : Cocycle G (Multiplicative M))
 
 variable [ContinuousSMul (G ⧸ N) (FixedPoints.addSubgroup N M)]
 
-/-- Nonabelian `H¹` of `G ⧸ N` with coefficients in the `N`-fixed points of `Multiplicative M`
-is the additive continuous `H¹(G ⧸ N, Mᴺ)`, as a pointed set. -/
+/-- Nonabelian $`H^1` of $`G / N` with coefficients in the {lean}`N`-fixed points of
+{lean}`Multiplicative M` is the additive continuous $`H^1(G / N, M^N)`, as a pointed set. -/
 def quotientAdditiveEquiv :
     NonabelianH1 (G ⧸ N) (FixedPoints.subgroup N (Multiplicative M)) ≃
       ContCohomology.H1 (G ⧸ N) (FixedPoints.addSubgroup N M) :=
@@ -147,15 +153,15 @@ theorem quotientAdditiveEquiv_one :
 theorem quotientAdditiveEquiv_symm_zero : (quotientAdditiveEquiv (M := M) N).symm 0 = 1 :=
   (quotientAdditiveEquiv N).symm_apply_eq.mpr (quotientAdditiveEquiv_one N).symm
 
-/-- A class is the base point exactly when its additive reading is `0`. -/
+/-- A class is the base point exactly when its additive reading is $`0`. -/
 @[simp]
 theorem quotientAdditiveEquiv_eq_zero_iff
     {c : NonabelianH1 (G ⧸ N) (FixedPoints.subgroup N (Multiplicative M))} :
     quotientAdditiveEquiv N c = 0 ↔ c = 1 := by
   rw [← quotientAdditiveEquiv_one N, (quotientAdditiveEquiv N).apply_eq_iff_eq]
 
-/-- **Inflation commutes with the additive reading**: nonabelian inflation from `G ⧸ N`, read
-additively, is the additive inflation `ContCohomology.explicitInfl1`. -/
+/-- *Inflation commutes with the additive reading*: nonabelian inflation from $`G / N`, read
+additively, is the additive inflation {name}`ContCohomology.explicitInfl1`. -/
 theorem additiveEquiv_infl [ContinuousSMul G M]
     (a : NonabelianH1 (G ⧸ N) (FixedPoints.subgroup N (Multiplicative M))) :
     additiveEquiv G M (infl N a) =
@@ -173,9 +179,9 @@ section FiniteQuotient
 
 variable [IsTopologicalGroup G] [DiscreteTopology M]
 
-/-- **Refinement commutes with the additive reading**: for open normal subgroups `V ≤ U` and
-discrete `M`, nonabelian refinement from `G ⧸ U` to `G ⧸ V`, read additively, is the additive
-transition `ContCohomology.explicitFiniteQuotientTransition1`. -/
+/-- *Refinement commutes with the additive reading*: for open normal subgroups $`V \le U` and
+discrete {lean}`M`, nonabelian refinement from $`G / U` to $`G / V`, read additively, is the
+additive transition {name}`ContCohomology.explicitFiniteQuotientTransition1`. -/
 theorem quotientAdditiveEquiv_transition {U V : OpenNormalSubgroup G} (h : V ≤ U)
     (a : NonabelianH1 (G ⧸ U.toSubgroup) (FixedPoints.subgroup U.toSubgroup (Multiplicative M))) :
     quotientAdditiveEquiv V.toSubgroup (transition h a) =
@@ -191,8 +197,9 @@ theorem quotientAdditiveEquiv_transition {U V : OpenNormalSubgroup G} (h : V ≤
 
 variable (G M)
 
-/-- The nonabelian finite-quotient diagram of `Multiplicative M` is the diagram of underlying sets
-of the additive degree-one finite-quotient system, through `quotientAdditiveEquiv` at each level. -/
+/-- The nonabelian finite-quotient diagram of {lean}`Multiplicative M` is the diagram of underlying
+sets of the additive degree-one finite-quotient system, through {name}`quotientAdditiveEquiv` at
+each level. -/
 noncomputable def finiteQuotientDiagramAdditiveIso :
     finiteQuotientDiagram G (Multiplicative M) ≅
       ContCohomology.explicitFiniteQuotientSystem1 G M ⋙ forget AddCommGrpCat :=
@@ -203,16 +210,16 @@ noncomputable def finiteQuotientDiagramAdditiveIso :
 -- The two component lemmas are not `@[simp]`: the simpNF linter rejects them, as `simp` rewrites
 -- the type `(explicitFiniteQuotientSystem1 G M ⋙ forget AddCommGrpCat).obj U` inside their
 -- left-hand sides by `Functor.comp_obj`.
-/-- The component of `finiteQuotientDiagramAdditiveIso` at a level `U` is
-`quotientAdditiveEquiv`. -/
+/-- The component of {name}`finiteQuotientDiagramAdditiveIso` at a level {lean}`U` is
+{name}`quotientAdditiveEquiv`. -/
 theorem finiteQuotientDiagramAdditiveIso_hom_app_apply (U : (OpenNormalSubgroup G)ᵒᵖ)
     (a : (finiteQuotientDiagram G (Multiplicative M)).obj U) :
     (finiteQuotientDiagramAdditiveIso G M).hom.app U a =
       quotientAdditiveEquiv U.unop.toSubgroup a :=
   (rfl)
 
-/-- The inverse component of `finiteQuotientDiagramAdditiveIso` at a level `U` is the inverse
-of `quotientAdditiveEquiv`. -/
+/-- The inverse component of {name}`finiteQuotientDiagramAdditiveIso` at a level {lean}`U` is the
+inverse of {name}`quotientAdditiveEquiv`. -/
 theorem finiteQuotientDiagramAdditiveIso_inv_app_apply (U : (OpenNormalSubgroup G)ᵒᵖ)
     (a : (ContCohomology.explicitFiniteQuotientSystem1 G M ⋙ forget AddCommGrpCat).obj U) :
     (finiteQuotientDiagramAdditiveIso G M).inv.app U a =
@@ -221,9 +228,10 @@ theorem finiteQuotientDiagramAdditiveIso_inv_app_apply (U : (OpenNormalSubgroup 
 
 variable [ContinuousSMul G M]
 
-/-- Under `finiteQuotientDiagramAdditiveIso`, the nonabelian inflation cocone of
-`Multiplicative M` is the cocone of underlying sets of the additive inflation cocone
-`ContCohomology.explicitFiniteQuotientCocone1`, the apexes being identified by `additiveEquiv`. -/
+/-- Under {name}`finiteQuotientDiagramAdditiveIso`, the nonabelian inflation cocone of
+{lean}`Multiplicative M` is the cocone of underlying sets of the additive inflation cocone
+{name}`ContCohomology.explicitFiniteQuotientCocone1`, the apexes being identified by
+{name}`additiveEquiv`. -/
 noncomputable def finiteQuotientCoconeAdditiveIso :
     finiteQuotientCocone G (Multiplicative M) ≅
       (Cocone.precompose (finiteQuotientDiagramAdditiveIso G M).hom).obj
@@ -235,9 +243,10 @@ noncomputable def finiteQuotientCoconeAdditiveIso :
       ContCohomology.explicitFiniteQuotientComparison1_app]
     exact additiveEquiv_infl U.toSubgroup a
 
-/-- For compact `G` and discrete `M`, `H¹(G, M)` is the colimit **of sets** of the finite levels
-`H¹(G ⧸ U, Mᵁ)` along the additive inflation maps. Unlike
-`ContCohomology.explicitFiniteQuotientColimit1`, no total disconnectedness of `G` is assumed. -/
+/-- For compact {lean}`G` and discrete {lean}`M`, $`H^1(G, M)` is the colimit *of sets* of the
+finite levels $`H^1(G / U, M^U)` along the additive inflation maps. Unlike
+{name}`ContCohomology.explicitFiniteQuotientColimit1`, no total disconnectedness of {lean}`G` is
+assumed. -/
 noncomputable def isColimitForgetExplicitFiniteQuotientCocone1 [CompactSpace G] :
     IsColimit
       ((forget AddCommGrpCat).mapCocone (ContCohomology.explicitFiniteQuotientCocone1 G M)) :=

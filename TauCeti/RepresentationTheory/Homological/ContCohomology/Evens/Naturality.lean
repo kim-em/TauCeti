@@ -6,44 +6,50 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Evens.IndexTwoNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the index-two graph class
 
-Let `U` be an open subgroup of index two in a topological group `G`, and `α : U → 𝔽₂` a
-continuous homomorphism, with graph class `N^{Ev}[α] ∈ H²(G, 𝔽₂)`
-(`TauCeti.ContCohomology.graphClass`). A continuous homomorphism `φ : H → G` pulls `U` back to
-the open subgroup `φ⁻¹(U)` of `H` and `α` back to `α ∘ φ` on it. When `φ⁻¹(U)` again has index
-two, pulling the graph class back along `φ` gives the graph class of the pulled-back data:
+Let $`U` be an open subgroup of index two in a topological group $`G`, and
+$`\alpha : U \to \mathbb{F}_2` a continuous homomorphism, with graph class
+$`N^{Ev}[\alpha] \in H^2(G, \mathbb{F}_2)` ({name}`TauCeti.ContCohomology.graphClass`). A continuous
+homomorphism $`\varphi : H \to G` pulls $`U` back to the open subgroup $`\varphi^{-1}(U)` of $`H`
+and $`\alpha` back to $`\alpha \circ \varphi` on it. When $`\varphi^{-1}(U)` again has index two,
+pulling the graph class back along $`\varphi` gives the graph class of the pulled-back data:
 
-```text
+```
 φ^* N^{Ev}_U[α] = N^{Ev}_{φ⁻¹(U)}[α ∘ φ]      in H²(H, 𝔽₂).
 ```
 
-On cochains this is `TauCeti.ContCohomology.evensGraphCochain_comap`, the graph cochain at an
-element `s` of `H` outside `φ⁻¹(U)` being the graph cochain at `φ s`, composed with `φ × φ`.
+On cochains this is {name}`TauCeti.ContCohomology.evensGraphCochain_comap`, the graph cochain at an
+element $`s` of $`H` outside $`\varphi^{-1}(U)` being the graph cochain at $`\varphi s`, composed
+with $`\varphi \times \varphi`.
 
-Since inner automorphisms of `G` act trivially on `H²(G, 𝔽₂)`, the case of conjugation by an
-element `g` of `G` says that the graph class is unchanged when `U` and `α` are transported by
-conjugation. This is the input for showing that the index-two norm attached to a quadratic
-extension of fields does not depend on the chosen embedding into a separable closure: two
-embeddings identify the absolute Galois group of the extension with its fixing subgroup by maps
-that differ by an inner automorphism of the absolute Galois group of the base.
+Since inner automorphisms of $`G` act trivially on $`H^2(G, \mathbb{F}_2)`, the case of conjugation
+by an element $`g` of $`G` says that the graph class is unchanged when $`U` and $`\alpha` are
+transported by conjugation. This is the input for showing that the index-two norm attached to a
+quadratic extension of fields does not depend on the chosen embedding into a separable closure: two
+embeddings identify the absolute Galois group of the extension with its fixing subgroup by maps that
+differ by an inner automorphism of the absolute Galois group of the base.
 
 ## Main results
 
-* `TauCeti.ContCohomology.trivialF2Map_graphClass`: pullback of the graph class along a continuous
-  homomorphism is the graph class of the pulled-back subgroup and homomorphism.
-* `TauCeti.ContCohomology.graphClass_comp_of_conj`: the graph class is invariant under conjugation.
-* `TauCeti.ContCohomology.trivialF2Map_evensNormIndexTwo`: the index-two norm is natural under
-  pullback when the inverse-image subgroup still has index two.
-* `TauCeti.ContCohomology.evensNormIndexTwo_comp_of_conj`: the index-two norm is invariant under
-  conjugation of the subgroup and its input class.
+* {forward}`TauCeti.ContCohomology.trivialF2Map_graphClass`: pullback of the graph class along a
+  continuous homomorphism is the graph class of the pulled-back subgroup and homomorphism.
+* {forward}`TauCeti.ContCohomology.graphClass_comp_of_conj`: the graph class is invariant under
+  conjugation.
+* {forward}`TauCeti.ContCohomology.trivialF2Map_evensNormIndexTwo`: the index-two norm is natural
+  under pullback when the inverse-image subgroup still has index two.
+* {forward}`TauCeti.ContCohomology.evensNormIndexTwo_comp_of_conj`: the index-two norm is invariant
+  under conjugation of the subgroup and its input class.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*, Trans. Amer.
-  Math. Soc. **108** (1963), 54–65.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_, Trans. Amer.
+  Math. Soc. *108* (1963), 54–65.
 -/
 
 public section
@@ -60,10 +66,10 @@ variable {G H : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 attribute [local instance] TopRep.distribMulAction TopRep.smulCommClass
 
-/-- **Naturality of the graph class.** For a continuous homomorphism `φ : H → G`, an open
-subgroup `U` of index two in `G` whose preimage `φ⁻¹(U)` also has index two, and a continuous
-homomorphism `α : U → 𝔽₂`, pulling the graph class of `α` back along `φ` gives the graph class of
-`α ∘ φ` on `φ⁻¹(U)`. -/
+/-- *Naturality of the graph class.* For a continuous homomorphism $`\varphi : H \to G`, an open
+subgroup {lean}`U` of index two in {lean}`G` whose preimage $`\varphi^{-1}(U)` also has index two,
+and a continuous homomorphism $`\alpha : U \to \mathbb{F}_2`, pulling the graph class of {lean}`α`
+back along {lean}`φ` gives the graph class of $`\alpha \circ \varphi` on $`\varphi^{-1}(U)`. -/
 theorem trivialF2Map_graphClass (φ : H →ₜ* G) (U : OpenSubgroup G)
     (hU : U.toSubgroup.index = 2) (hφU : (U.comap (φ : H →* G) φ.continuous).toSubgroup.index = 2)
     (α : U.toSubgroup →* Multiplicative (ZMod 2)) (hα : Continuous α) :
@@ -93,10 +99,11 @@ theorem trivialF2Map_graphClass (φ : H →ₜ* G) (U : OpenSubgroup G)
     AddEquiv.apply_symm_apply]
   exact congrArg _ (evensGraphCochain_comap (φ : H →* G) U.toSubgroup s α h k).symm
 
-/-- **The graph class is invariant under conjugation.** For `g : G`, open subgroups `U` and `V` of
-index two with `V = gUg⁻¹`, and a continuous `κ : V → U` with `κ v = g⁻¹ v g`, the graph class of
-`α ∘ κ` on `V` is the graph class of `α` on `U`. The equality `V = gUg⁻¹` is not a hypothesis: `κ`
-places `V` inside `gUg⁻¹`, and both have index two. -/
+/-- *The graph class is invariant under conjugation.* For $`g : G`, open subgroups {lean}`U` and
+{lean}`V` of index two with $`V = gUg^{-1}`, and a continuous $`\kappa : V \to U` with
+$`\kappa v = g^{-1} v g`, the graph class of $`\alpha \circ \kappa` on {lean}`V` is the graph class
+of {lean}`α` on {lean}`U`. The equality $`V = gUg^{-1}` is not a hypothesis: {lean}`κ` places
+{lean}`V` inside $`gUg^{-1}`, and both have index two. -/
 theorem graphClass_comp_of_conj (U V : OpenSubgroup G) (hU : U.toSubgroup.index = 2)
     (hV : V.toSubgroup.index = 2) (g : G) (κ : V.toSubgroup →ₜ* U.toSubgroup)
     (hκ : ∀ v : V.toSubgroup, (κ v : G) = g⁻¹ * v * g)
@@ -129,9 +136,9 @@ theorem graphClass_comp_of_conj (U V : OpenSubgroup G) (hU : U.toSubgroup.index 
     _ = trivialF2Map c 2 (graphClass U hU α hα) := (trivialF2Map_graphClass c U hU hV α hα).symm
     _ = graphClass U hU α hα := by rw [hcid, ConcreteCategory.id_apply]
 
-/-- **Naturality of the index-two Evens norm.** If `φ : H → G` pulls an index-two open subgroup
-`U` back to another index-two subgroup, then pulling the norm back along `φ` is the norm of the
-pulled-back degree-one class. -/
+/-- *Naturality of the index-two Evens norm.* If $`\varphi : H \to G` pulls an index-two open
+subgroup {lean}`U` back to another index-two subgroup, then pulling the norm back along {lean}`φ` is
+the norm of the pulled-back degree-one class. -/
 @[simp]
 theorem trivialF2Map_evensNormIndexTwo (φ : H →ₜ* G) (U : OpenSubgroup G)
     (hU : U.toSubgroup.index = 2)
@@ -148,9 +155,10 @@ theorem trivialF2Map_evensNormIndexTwo (φ : H →ₜ* G) (U : OpenSubgroup G)
     evensNormIndexTwo_homClass]
   convert trivialF2Map_graphClass φ U hU hφU α hα using 1
 
-/-- **The index-two Evens norm is invariant under conjugation.** Suppose `κ : V → U` is
-conjugation by `g⁻¹` between two index-two open subgroups. Pulling a degree-one class from `U`
-along `κ` and taking its norm from `V` gives the original norm from `U`. -/
+/-- *The index-two Evens norm is invariant under conjugation.* Suppose $`\kappa : V \to U` is
+conjugation by $`g^{-1}` between two index-two open subgroups. Pulling a degree-one class from
+{lean}`U` along {lean}`κ` and taking its norm from {lean}`V` gives the original norm from {lean}`U`.
+-/
 theorem evensNormIndexTwo_comp_of_conj (U V : OpenSubgroup G)
     (hU : U.toSubgroup.index = 2) (hV : V.toSubgroup.index = 2) (g : G)
     (κ : V.toSubgroup →ₜ* U.toSubgroup) (hκ : ∀ v : V.toSubgroup, (κ v : G) = g⁻¹ * v * g)

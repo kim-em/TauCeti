@@ -10,25 +10,29 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Evens.Norm
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.TrivialF2
 import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.ChangeOfGroup
 import TauCeti.RepresentationTheory.Tensor.Induction.Naturality.Resolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison of the two characteristic-two Evens norms
 
 The Evens norm for a discrete commutative ring of characteristic two agrees, at trivial
-`𝔽₂` coefficients, with the norm normalized by the tensor-power coefficient isomorphism.
+$`\mathbb{F}_2` coefficients, with the norm normalized by the tensor-power coefficient isomorphism.
 The comparison identifies their coefficient maps on pure tensors and uses naturality of the
 same diagonal tensor class. Thus the general construction inherits the graph-cocycle
-normalization of the `𝔽₂` norm.
+normalization of the $`\mathbb{F}_2` norm.
 
 ## Main results
 
-* `OpenSubgroup.evensNormCharTwo_eq_evensNorm`: agreement in every degree.
-* `OpenSubgroup.evensNormIndexTwo_eq_evensNormCharTwo`: agreement with the graph-cocycle norm.
+* {forward}`OpenSubgroup.evensNormCharTwo_eq_evensNorm`: agreement in every degree.
+* {forward}`OpenSubgroup.evensNormIndexTwo_eq_evensNormCharTwo`: agreement with the graph-cocycle
+  norm.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
-  Trans. Amer. Math. Soc. **108** (1963), §§5–6.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
+  Trans. Amer. Math. Soc. *108* (1963), §§5–6.
 -/
 
 public section
@@ -64,7 +68,7 @@ private theorem f2CoeffIso_hom : (f2CoeffIso U).hom.hom =
   exact (ObjectProperty.ι (fun X : TopRep ℤ U.toSubgroup ↦ IsSmoothDiscrete ℤ X)).map_preimage _
 
 omit [CompactSpace U.toSubgroup] [Fintype (G ⧸ U.toSubgroup)] in
-/-- The two normalizations of tensor-induced `𝔽₂` coefficients agree. -/
+/-- The two normalizations of tensor-induced $`\mathbb{F}_2` coefficients agree. -/
 private theorem mulHom_comp_f2CoeffIso (t : U.toSubgroup.LeftTransversal) :
     (smoothTensorInducedMulHom.{0, u, 0} U.toSubgroup U.isOpen' (trivialF2 G).V t).hom ≫
         eqToHom (ofDiscreteModule_trivialF2 G) =
@@ -121,7 +125,7 @@ private theorem mulHom_comp_f2CoeffIso (t : U.toSubgroup.LeftTransversal) :
     exact hl.trans hr.symm
   exact (TopRep.hom_ext (DFunLike.ext _ _ fun z ↦ LinearMap.congr_fun h z) : l = r)
 
-/-- The general characteristic-two Evens norm specializes to the canonical `𝔽₂` norm.
+/-- The general characteristic-two Evens norm specializes to the canonical $`\mathbb{F}_2` norm.
 The two coefficient dictionaries are read by their canonical transported identities. -/
 @[simp]
 theorem evensNormCharTwo_eq_evensNorm {n : ℕ}
@@ -160,7 +164,7 @@ theorem evensNormCharTwo_eq_evensNorm {n : ℕ}
   exact (TopRep.gradedCohomologyClass_eq_degreeCast_cochainClass _ rfl z hz _ rfl _ _ _).trans
     (by simp)
 
-/-- At index two, the characteristic-two norm on trivial `𝔽₂` coefficients is the norm
+/-- At index two, the characteristic-two norm on trivial $`\mathbb{F}_2` coefficients is the norm
 of the two-point graph cocycle, after the canonical coefficient and degree transports. -/
 theorem evensNormIndexTwo_eq_evensNormCharTwo (hU : U.toSubgroup.index = 2)
     (x : continuousCohomology 1 (ofDiscreteModule ℤ U.toSubgroup (trivialF2 G).V)) :

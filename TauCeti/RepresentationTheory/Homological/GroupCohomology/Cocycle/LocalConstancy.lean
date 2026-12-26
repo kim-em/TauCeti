@@ -10,57 +10,63 @@ public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle.S
 
 import TauCeti.Topology.Algebra.Nonarchimedean.AdicTopology.LocallyConstant
 
+set_option doc.verso true
+
 /-!
 # Local constancy of Ribet cocycles
 
-Let `O` be a commutative noetherian ring, `p ∈ O`, `M` a finite `O`-module, `z : G → M` a map and
-`V` an `O`-module in which every element is killed by a power of `p` (for a discrete valuation
-ring with uniformiser `p`: `(O / a)^d` with `a ≠ 0`, or `(K / O)^d`). A map `c : G → V` obeying
-every scalar relation of `z` (`∑_g θ_g • c(g) = 0` whenever `∑_g θ_g • z(g) = 0`), such as a Ribet
-cocycle (`TauCeti.ribetCocycles`), depends only on `z(g)` modulo some `p ^ k M`
-(`TauCeti.exists_forall_apply_eq_apply_of_isTorsion'`, from the Artin–Rees lemma).
+Let $`O` be a commutative noetherian ring, $`p \in O`, $`M` a finite $`O`-module, $`z : G \to M` a
+map and $`V` an $`O`-module in which every element is killed by a power of $`p` (for a discrete
+valuation ring with uniformiser $`p`: $`(O / a)^d` with $`a \ne 0`, or $`(K / O)^d`). A map
+$`c : G \to V` obeying every scalar relation of $`z` ($`\sum_g \theta_g c(g) = 0` whenever
+$`\sum_g \theta_g z(g) = 0`), such as a Ribet cocycle ({name}`TauCeti.ribetCocycles`), depends
+only on $`z(g)` modulo some $`p^k M`
+({name}`TauCeti.exists_forall_apply_eq_apply_of_isTorsion'`, from the Artin–Rees lemma).
 
-Hence, if `G` is a topological space and the reductions of `z` modulo every `p ^ k M` are locally
-constant on a subset `D ⊆ G`, then `c` is locally constant on `D`. For a finite family of
-matrix-valued maps `u_x : G → GL_n(O)` and `z(g) = (u_x(g) - 1)_x`, it suffices that the
-reductions of each `u_x` to `GL_n(O / p ^ (m + 1))` are locally constant on `D`
-(`Matrix.GeneralLinearGroup.isLocallyConstant_domRestrict_mkQ_of_forall_isLocallyConstant_map`);
-by `Matrix.GeneralLinearGroup.forall_continuous_adicTopology_apply_iff` this says that the entries
-of the `u_x` are `(p)`-adically continuous on `D`. A map `ρ : G → GL_d(O)` obeying every scalar
-relation of the `u_x` then has locally constant reductions as well.
+Hence, if $`G` is a topological space and the reductions of $`z` modulo every $`p^k M` are
+locally constant on a subset $`D \subseteq G`, then $`c` is locally constant on $`D`. For a finite
+family of matrix-valued maps $`u_x : G \to GL_n(O)` and $`z(g) = (u_x(g) - 1)_x`, it suffices
+that the reductions of each $`u_x` to $`GL_n(O / p^{m + 1})` are locally constant on $`D`
+({name}`Matrix.GeneralLinearGroup.isLocallyConstant_domRestrict_mkQ_of_forall_isLocallyConstant_map`);
+by {name}`Matrix.GeneralLinearGroup.forall_continuous_adicTopology_apply_iff` this says that the
+entries of the $`u_x` are $`(p)`-adically continuous on $`D`. A map $`\rho : G \to GL_d(O)`
+obeying every scalar relation of the $`u_x` then has locally constant reductions as well.
 
-On all of `G`, every Ribet cocycle is thus locally constant: the Ribet cocycles are the Selmer
-module of cocycles whose relations are those of `z` (`TauCeti.cocycleSelmerModule`), they are
-continuous cocycles, and the class map of that Selmer module (`TauCeti.cocycleSelmerModuleToH1`)
-sends them to a submodule of the continuous cohomology `H¹(G, V)`. Its classes restrict to `0` on
-every subgroup on which `z` vanishes, for the family `(u_x(g) - 1)_x` on every subgroup on which all
-the `u_x` are trivial.
+On all of $`G`, every Ribet cocycle is thus locally constant: the Ribet cocycles are the Selmer
+module of cocycles whose relations are those of $`z` ({name}`TauCeti.cocycleSelmerModule`), they
+are continuous cocycles, and the class map of that Selmer module
+({name}`TauCeti.cocycleSelmerModuleToH1`) sends them to a submodule of the continuous cohomology
+$`H^1(G, V)`. Its classes restrict to $`0` on every subgroup on which $`z` vanishes, for the
+family $`(u_x(g) - 1)_x` on every subgroup on which all the $`u_x` are trivial.
 
 ## Main results
 
-* `TauCeti.isLocallyConstant_domRestrict_of_isTorsion'`: for `O` noetherian, `M` finite and `V`
-  killed elementwise by powers of `p`, if the reductions of `z` modulo every `p ^ k M` are locally
-  constant on `D`, so is every map obeying the scalar relations of `z`.
-* `TauCeti.isLocallyConstant_domRestrict_of_mem_ribetCocycles`: a Ribet cocycle of the family
-  `(u_x(g) - 1)_x`, with values killed elementwise by powers of `p`, is locally constant on every
-  `D` on which the `u_x` have locally constant reductions.
-* `TauCeti.isLocallyConstant_domRestrict_map_of_linearCombination_eq_zero`: a map
-  `ρ : G → GL_d(O)` obeying every scalar relation of the `u_x` has locally constant reductions on
-  such a `D`.
-* `TauCeti.ribetCocycles_eq_cocycleSelmerModule`: if the reductions of `z` are locally constant on
-  `G`, the Ribet cocycles are the Selmer module of cocycles cut out by the relations of `z`.
-* `TauCeti.mem_Z1_of_mem_ribetCocycles`: they are then continuous `1`-cocycles.
-* `TauCeti.explicitRes1_eq_zero_of_mem_range_cocycleSelmerModuleToH1`: the classes of these
-  cocycles in continuous `H¹(G, V)` restrict to `0` on every subgroup on which `z` vanishes.
+* {forward}`TauCeti.isLocallyConstant_domRestrict_of_isTorsion'`: for $`O` noetherian, $`M`
+  finite and $`V` killed elementwise by powers of $`p`, if the reductions of $`z` modulo every
+  $`p^k M` are locally constant on $`D`, so is every map obeying the scalar relations of $`z`.
+* {forward}`TauCeti.isLocallyConstant_domRestrict_of_mem_ribetCocycles`: a Ribet cocycle of the
+  family $`(u_x(g) - 1)_x`, with values killed elementwise by powers of $`p`, is locally constant
+  on every $`D` on which the $`u_x` have locally constant reductions.
+* {forward}`TauCeti.isLocallyConstant_domRestrict_map_of_linearCombination_eq_zero`: a map
+  $`\rho : G \to GL_d(O)` obeying every scalar relation of the $`u_x` has locally constant
+  reductions on such a $`D`.
+* {forward}`TauCeti.ribetCocycles_eq_cocycleSelmerModule`: if the reductions of $`z` are locally
+  constant on $`G`, the Ribet cocycles are the Selmer module of cocycles cut out by the relations
+  of $`z`.
+* {forward}`TauCeti.mem_Z1_of_mem_ribetCocycles`: they are then continuous $`1`-cocycles.
+* {forward}`TauCeti.explicitRes1_eq_zero_of_mem_range_cocycleSelmerModuleToH1`: the classes of
+  these cocycles in continuous $`H^1(G, V)` restrict to $`0` on every subgroup on which $`z`
+  vanishes.
 
 ## References
 
-* K. A. Ribet, *A modular construction of unramified p-extensions of Q(μ_p)*, Invent. Math. 34
+* K. A. Ribet, _A modular construction of unramified p-extensions of Q(μ\_p)_, Invent. Math. 34
   (1976), 151–162.
-* M. F. Atiyah and I. G. Macdonald, *Introduction to Commutative Algebra*, Addison-Wesley, 1969,
+* M. F. Atiyah and I. G. Macdonald, _Introduction to Commutative Algebra_, Addison-Wesley, 1969,
   Chapter 10 (the Artin–Rees lemma).
-* Compare the folder `grh` of https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207.
+* Compare the folder
+  [grh](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh)
+  of https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207.
 -/
 
 public section
@@ -75,11 +81,12 @@ variable {G O M V : Type*} [CommRing O] [IsNoetherianRing O] [AddCommGroup M] [M
   [Module.Finite O M] [AddCommGroup V] [Module O V] {z : G → M} {c : G → V} {p : O}
   [TopologicalSpace G]
 
-/-- **Maps obeying the scalar relations are locally constant where `z` is, modulo powers of `p`.**
-Over a noetherian ring, let `z` take values in a finite module `M`, let `D ⊆ G` be a subset of a
-topological space on which the reductions of `z` modulo every `p ^ k M` are locally constant, and
-let each element of `V` be killed by some power of `p`. Then every `c : G → V` obeying the scalar
-relations of `z` is locally constant on `D`. -/
+/-- *Maps obeying the scalar relations are locally constant where {lean}`z` is, modulo powers of
+{lean}`p`.* Over a noetherian ring, let {lean}`z` take values in a finite module {lean}`M`, let
+$`D \subseteq G` be a subset of a topological space on which the reductions of {lean}`z` modulo
+every $`p^k M` are locally constant, and let each element of {lean}`V` be killed by some power of
+{lean}`p`. Then every $`c : G \to V` obeying the scalar relations of {lean}`z` is locally constant
+on {lean}`D`. -/
 theorem isLocallyConstant_domRestrict_of_isTorsion' {D : Set G}
     (hz : ∀ k : ℕ, IsLocallyConstant
       (D.domRestrict fun g ↦ (Ideal.span {p} ^ k • ⊤ : Submodule O M).mkQ (z g)))
@@ -101,11 +108,12 @@ section Matrix
 variable {G X O n : Type*} [TopologicalSpace G] [Finite X] [CommRing O] [IsNoetherianRing O]
   [Fintype n] [DecidableEq n] {u : X → G → GL n O} {p : O} {D : Set G}
 
-/-- **Ribet cocycles are locally constant.** Let `O` be noetherian, `u_x : G → GL_n(O)` a finite
-family of maps on a topological space with a multiplication whose reductions to
-`GL_n(O / p ^ (m + 1))` are locally constant on `D ⊆ G` for every `m`, and `V` an `O`-module
-whose elements are each killed by some power of `p`. Then every Ribet cocycle relative to
-`(u_x(g) - 1)_x` with values in `V` is locally constant on `D`. -/
+/-- *Ribet cocycles are locally constant.* Let {lean}`O` be noetherian,
+$`u_x : G \to \operatorname{GL}_n(O)` a finite family of maps on a topological space with a
+multiplication whose reductions to $`\operatorname{GL}_n(O / p^{m + 1})` are locally constant on
+$`D \subseteq G` for every $`m`, and {lean}`V` an {lean}`O`-module whose elements are each killed by
+some power of {lean}`p`. Then every Ribet cocycle relative to $`(u_x(g) - 1)_x` with values in
+{lean}`V` is locally constant on {lean}`D`. -/
 theorem isLocallyConstant_domRestrict_of_mem_ribetCocycles [Mul G] {A V : Type*} [Semiring A]
     [Algebra O A] [AddCommGroup V] [Module A V] [Module O V] [IsScalarTower O A V]
     (hu : ∀ x m, IsLocallyConstant (D.domRestrict fun g ↦
@@ -125,11 +133,13 @@ theorem isLocallyConstant_domRestrict_of_mem_ribetCocycles [Mul G] {A V : Type*}
   simp only [Set.domRestrict_apply, Pi.sub_apply]
   exact map_sub _ _ _
 
-/-- **Reductions of a map obeying the relations of the family.** Let `O` be noetherian and
-`u_x : G → GL_n(O)` a finite family whose reductions to `GL_n(O / p ^ (m + 1))` are locally
-constant on `D` for every `m`. If `ρ : G → GL_d(O)` obeys every scalar relation of the `u_x`
-(`∑_g θ_g ρ(g) = 0` whenever `∑_g θ_g u_x(g) = 0` for every `x`), then the reductions of `ρ` to
-`GL_d(O / p ^ (m + 1))` are locally constant on `D` as well. -/
+/-- *Reductions of a map obeying the relations of the family.* Let {lean}`O` be noetherian and
+$`u_x : G \to \operatorname{GL}_n(O)` a finite family whose reductions to
+$`\operatorname{GL}_n(O / p^{m + 1})` are locally constant on {lean}`D` for every {lean}`m`. If
+$`\rho : G \to \operatorname{GL}_d(O)` obeys every scalar relation of the $`u_x`
+($`\sum_g \theta_g \rho(g) = 0` whenever $`\sum_g \theta_g u_x(g) = 0` for every $`x`), then the
+reductions of {lean}`ρ` to $`\operatorname{GL}_d(O / p^{m + 1})` are locally constant on {lean}`D`
+as well. -/
 theorem isLocallyConstant_domRestrict_map_of_linearCombination_eq_zero {d : Type*} [Fintype d]
     [DecidableEq d] {ρ : G → GL d O}
     (hu : ∀ x m, IsLocallyConstant (D.domRestrict fun g ↦
@@ -170,11 +180,11 @@ variable {G O M A V : Type*} [Mul G] [TopologicalSpace G] [CommRing O] [IsNoethe
   [AddCommGroup M] [Module O M] [Module.Finite O M] [Semiring A] [Algebra O A] [AddCommGroup V]
   [Module A V] [Module O V] [IsScalarTower O A V] {z : G → M} {p : O}
 
-/-- **Ribet cocycles are the locally constant Ribet cocycles.** Over a noetherian ring, if `z`
-takes values in a finite module `M` and its reductions modulo every `p ^ k M` are locally constant
-on `G`, and every element of `V` is killed by some power of `p`, then the Ribet cocycles
-relative to `z` vanishing on `T` form the Selmer module of cocycles vanishing on `T` whose
-relations are the scalar relations of `z`, read in `A`. -/
+/-- *Ribet cocycles are the locally constant Ribet cocycles.* Over a noetherian ring, if {lean}`z`
+takes values in a finite module {lean}`M` and its reductions modulo every $`p^k M` are locally
+constant on {lean}`G`, and every element of {lean}`V` is killed by some power of {lean}`p`, then the
+Ribet cocycles relative to {lean}`z` vanishing on {lean}`T` form the Selmer module of cocycles
+vanishing on {lean}`T` whose relations are the scalar relations of {lean}`z`, read in {lean}`A`. -/
 theorem ribetCocycles_eq_cocycleSelmerModule
     (hz : ∀ k : ℕ, IsLocallyConstant fun g ↦ (Ideal.span {p} ^ k • ⊤ : Submodule O M).mkQ (z g))
     (hV : Module.IsTorsion' V (Submonoid.powers p)) (ρ : G → A) (T : Set G) :
@@ -189,9 +199,10 @@ theorem ribetCocycles_eq_cocycleSelmerModule
     fun θ hθ ↦ linearCombination_eq_zero_of_mem_ribetCocycles hc hθ
   exact h.comp_continuous (continuous_id.subtype_mk fun _ ↦ Set.mem_univ _)
 
-/-- **Ribet cocycles are continuous cocycles.** Under the hypotheses of
-`TauCeti.ribetCocycles_eq_cocycleSelmerModule`, if `V` is a topological group on which `ρ`
-realises an action of `G`, every Ribet cocycle relative to `z` is a continuous `1`-cocycle. -/
+/-- *Ribet cocycles are continuous cocycles.* Under the hypotheses of
+{name}`TauCeti.ribetCocycles_eq_cocycleSelmerModule`, if {lean}`V` is a topological group on which
+{lean}`ρ` realises an action of {lean}`G`, every Ribet cocycle relative to {lean}`z` is a continuous
+$`1`-cocycle. -/
 theorem mem_Z1_of_mem_ribetCocycles [TopologicalSpace V] [IsTopologicalAddGroup V]
     [DistribSMul G V] {ρ : G → A} (hρ : ∀ (g : G) (v : V), ρ g • v = g • v)
     (hz : ∀ k : ℕ, IsLocallyConstant fun g ↦ (Ideal.span {p} ^ k • ⊤ : Submodule O M).mkQ (z g))
@@ -208,10 +219,10 @@ variable {G O M A V : Type*} [Group G] [TopologicalSpace G] [CommSemiring O] [Ad
   [IsScalarTower O A V] [TopologicalSpace V] [IsTopologicalAddGroup V] [DistribMulAction G V]
   [ContinuousSMul G V] [SMulCommClass G O V] [ContinuousConstSMul O V]
 
-/-- **Classes of Ribet cocycles are unramified where `z` vanishes.** The classes in continuous
-`H¹(G, V)` of the Selmer module of cocycles whose relations are the scalar relations of `z`
-restrict to `0` on every subgroup `J` on which `z` vanishes. For `z(g) = (u_x(g) - 1)_x`, `J` is
-any subgroup on which every `u_x` is trivial. -/
+/-- *Classes of Ribet cocycles are unramified where {lean}`z` vanishes.* The classes in continuous
+$`H^1(G, V)` of the Selmer module of cocycles whose relations are the scalar relations of {lean}`z`
+restrict to $`0` on every subgroup {lean}`J` on which {lean}`z` vanishes. For
+$`z(g) = (u_x(g) - 1)_x`, {lean}`J` is any subgroup on which every $`u_x` is trivial. -/
 theorem explicitRes1_eq_zero_of_mem_range_cocycleSelmerModuleToH1 {z : G → M} {ρ : G → A}
     {T : Set G} (hρ : ∀ (g : G) (v : V), ρ g • v = g • v) {J : Subgroup G}
     (hJ : ∀ g ∈ J, z g = 0) {x : H1 G V}

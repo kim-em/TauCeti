@@ -7,12 +7,14 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.Basic
 
+set_option doc.verso true
+
 /-!
 # Averaging continuous cochains of a finite group
 
-For a finite topological group `G`, summing evaluation over `G` descends from the coinduced
+For a finite topological group $`G`, summing evaluation over $`G` descends from the coinduced
 resolution to the homogeneous continuous cochains. Its homotopy identity with the differential is
-multiplication by `#G`. When `#G` is invertible in the coefficient ring, division gives a
+multiplication by $`\#G`. When $`\#G` is invertible in the coefficient ring, division gives a
 continuous contracting homotopy in positive degrees, so continuous cohomology vanishes there.
 The coefficients carry their given topology; no discreteness assumption is needed.
 
@@ -22,12 +24,12 @@ characteristic. This allows finite-quotient descent without discarding the quoti
 
 ## References
 
-* O. Brinon and B. Conrad, *CMI summer school notes on p-adic Hodge theory*, §14.3,
+* O. Brinon and B. Conrad, _CMI summer school notes on p-adic Hodge theory_, §14.3,
   Proposition 14.3.3 and Theorem 14.3.4, for finite descent with topological coefficients.
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §10, for finite-group averaging.
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §10, for finite-group averaging.
 
-Reuse Mathlib's coinduced-resolution differential `TopRep.d` and Tau Ceti's evaluation identity
-`TopRep.d_sum_apply_add_sum_d_apply`.
+Reuse Mathlib's coinduced-resolution differential {name}`TopRep.d` and Tau Ceti's evaluation
+identity {name}`TopRep.d_sum_apply_add_sum_d_apply`.
 -/
 
 public noncomputable section
@@ -93,7 +95,7 @@ variable {k G : Type*} [Ring k] [TopologicalSpace k] [Group G] [TopologicalSpace
   [IsTopologicalGroup G] (X : TopRep k G)
 
 /-- The group order kills every positive-degree continuous cohomology class, with arbitrary
-topological coefficients. For infinite groups, `Nat.card G = 0`. -/
+topological coefficients. For infinite groups, {lean}`Nat.card G = 0`. -/
 theorem natCard_nsmul_continuousCohomology_eq_zero (n : ℕ) (x : continuousCohomology (n + 1) X) :
     Nat.card G • x = 0 := by
   cases finite_or_infinite G with
@@ -112,7 +114,7 @@ theorem natCard_nsmul_continuousCohomology_eq_zero (n : ℕ) (x : continuousCoho
     exact (K.homologyπ_eq_zero_iff (n + 1) (by simp)).2 ⟨_, rfl⟩
   | inr _ => rw [Nat.card_eq_zero_of_infinite, zero_smul]
 
-/-- A group has vanishing positive-degree continuous cohomology when its `Nat.card` is a
+/-- A group has vanishing positive-degree continuous cohomology when its {name}`Nat.card` is a
 unit in the coefficient ring. This uses the given topology on the coefficients. -/
 theorem subsingleton_continuousCohomology_of_isUnit_natCard (hG : IsUnit (Nat.card G : k)) (n : ℕ) :
     Subsingleton (continuousCohomology (n + 1) X) := by
@@ -135,7 +137,7 @@ namespace TopRep.homogeneousCochains
 variable {k G : Type*} [CommRing k] [TopologicalSpace k] [Group G] [TopologicalSpace G]
   [IsTopologicalGroup G] [Fintype G] [Invertible (Fintype.card G : k)] (X : TopRep k G)
 
-/-- The continuous averaging homotopy from degree `n + 1` to degree `n` of the homogeneous
+/-- The continuous averaging homotopy from degree $`n + 1` to degree {lean}`n` of the homogeneous
 cochain complex of a finite group: divide summed evaluation by the group order. -/
 def averageEval (n : ℕ) :
     (resolutionX X (n + 1)).ρ.coind₁.invariants →L[k] (resolutionX X n).ρ.coind₁.invariants :=

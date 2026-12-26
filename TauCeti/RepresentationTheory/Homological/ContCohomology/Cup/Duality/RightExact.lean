@@ -8,40 +8,47 @@ module
 public import TauCeti.Algebra.Module.ZMod.Extend
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologyComparison
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Duality.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Duality in degree two makes `H²` right exact
+# Duality in degree two makes $`H^2` right exact
 
-Let `0 → A → B → C → 0` be a short exact sequence of discrete `G`-modules with `B` killed by a
-prime `p`, and let `N` be a discrete `G`-module. Tate's duality map in degree two,
-`α₂ : H²(G, M) → Hom(H⁰(G, M'), H²(G, N))` with `M' = InternalHom G M N`
-(`TauCeti.ContCohomology.dualityMap2`), is natural in `M`: `α₂ (f_* b) = α₂ b ∘ f^*`, where
-`f^* : H⁰(G, C') → H⁰(G, B')` is precomposition with `f = proj`. If `α₂` is surjective on `B` and
-injective on `C`, then `H²(G, B) → H²(G, C)` is surjective.
+Let $`0 \to A \to B \to C \to 0` be a short exact sequence of discrete $`G`-modules with $`B` killed
+by a prime $`p`, and let $`N` be a discrete $`G`-module. Tate's duality map in degree two,
+$`\alpha_2 : H^2(G, M) \to \operatorname{Hom}(H^0(G, M'), H^2(G, N))` with
+$`M' = \operatorname{InternalHom}(G, M, N)` ({name}`TauCeti.ContCohomology.dualityMap2`), is natural
+in $`M`: $`\alpha_2(f_*(b)) = \alpha_2(b) \circ f^*`, where $`f^* : H^0(G, C') \to H^0(G, B')` is
+precomposition with $`f = \operatorname{proj}`. If $`\alpha_2` is surjective on $`B` and injective
+on $`C`, then $`H^2(G, B) \to H^2(G, C)` is surjective.
 
-The argument is the one of Serre's exposé, §9.1: `f^*` is injective because `f` is surjective, and
-`H⁰(G, B')` is killed by `p`, so every functional on `H⁰(G, C')` extends along `f^*` to a functional
-on `H⁰(G, B')` (`AddMonoidHom.exists_comp_eq_of_injective`). Given `y ∈ H²(G, C)`, extend `α₂ y`
-to `ψ`, lift `ψ` to `b ∈ H²(G, B)` by surjectivity, and compare `α₂ (f_* b) = ψ ∘ f^* = α₂ y`;
-injectivity gives `f_* b = y`.
+The argument is the one of Serre's exposé, §9.1: $`f^*` is injective because $`f` is surjective, and
+$`H^0(G, B')` is killed by $`p`, so every functional on $`H^0(G, C')` extends along $`f^*` to a
+functional on $`H^0(G, B')` ({name}`AddMonoidHom.exists_comp_eq_of_injective`). Given
+$`y \in H^2(G, C)`, extend $`\alpha_2 y` to $`\psi`, lift $`\psi` to $`b \in H^2(G, B)` by
+surjectivity, and compare $`\alpha_2(f_*(b)) = \psi \circ f^* = \alpha_2(y)`; injectivity gives
+$`f_*(b) = y`.
 
-The statement is made both on the explicit cocycle model (`explicitCoeff2`) and on the canonical
-coefficient map `TauCeti.ContinuousCohomology.coeffMap` in degree two, which is the form consumed
-by Tate's criterion `TauCeti.IsProP.cohomologicalDimensionAt_le_of_forall_coeffMap_proj_surjective`:
-perfect duality in degree two on the finite modules killed by `p` bounds the cohomological
-dimension of a pro-`p` group by `2`.
+The statement is made both on the explicit cocycle model
+({forward_lean (ns := TauCeti.ContCohomology.DiscreteShortExact)}`explicitCoeff2`) and on the
+canonical coefficient map {name}`TauCeti.ContinuousCohomology.coeffMap` in degree two, which is the
+form consumed by Tate's criterion
+{name (scope := "TauCeti.Topology.Algebra.Group.Profinite.ProP.CohomologicalDimension")}`TauCeti.IsProP.cohomologicalDimensionAt_le_of_forall_coeffMap_proj_surjective`:
+perfect duality in degree two on the finite modules killed by $`p` bounds the cohomological
+dimension of a pro-$`p` group by $`2`.
 
 ## Main results
 
-* `TauCeti.ContCohomology.DiscreteShortExact.explicitCoeff2_proj_surjective_of_dualityMap2`: if
-  `α₂` is surjective on `B` and injective on `C`, then `H²(G, B) → H²(G, C)` is surjective, on the
-  explicit model.
-* `TauCeti.ContCohomology.DiscreteShortExact.coeffMap_proj_surjective_of_dualityMap2`: the same for
-  the canonical coefficient map in degree two.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.explicitCoeff2_proj_surjective_of_dualityMap2`:
+  if $`\alpha_2` is surjective on $`B` and injective on $`C`, then $`H^2(G, B) \to H^2(G, C)` is
+  surjective, on the explicit model.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.coeffMap_proj_surjective_of_dualityMap2`: the
+  same for the canonical coefficient map in degree two.
 
 ## References
 
-* J.-P. Serre, *Structure de certains pro-p-groupes (d'après Demuškin)*, Séminaire Bourbaki 8
+* J.-P. Serre, _Structure de certains pro-p-groupes (d'après Demuškin)_, Séminaire Bourbaki 8
   (1962/63), exposé 252, §9.1.
 -/
 
@@ -64,10 +71,13 @@ variable {G : Type uG} [Group G] [TopologicalSpace G] [ContinuousMul G]
     [ContinuousSMul G N]
   {p : ℕ} [Fact p.Prime]
 
-/-- **Duality in degree two makes `H²` right exact**, on the explicit model. For a short exact
-sequence `0 → A → B → C → 0` of discrete `G`-modules with `B` killed by a prime `p`, if Tate's
-duality map `α₂ : H²(G, M) → Hom(H⁰(G, InternalHom G M N), H²(G, N))` is surjective for `M = B`
-and injective for `M = C`, then `H²(G, B) → H²(G, C)` is surjective. -/
+/-- *Duality in degree two makes $`H^2` right exact*, on the explicit model. For a short exact
+sequence $`0 \to A \to B \to C \to 0` of discrete {lean}`G`-modules with {lean}`B` killed by a prime
+{lean}`p`, if Tate's duality map
+$`\alpha_2 : H^2(G, M) \to \operatorname{Hom}(H^0(G, \operatorname{InternalHom}(G, M, N)), H^2(G, N))`
+is surjective for $`M = B` and injective for $`M = C`, then $`H^2(G, B) \to H^2(G, C)` is
+surjective.
+-/
 theorem DiscreteShortExact.explicitCoeff2_proj_surjective_of_dualityMap2 (hB : ∀ b : B, p • b = 0)
     (hsurj : Function.Surjective (dualityMap2 G B N))
     (hinj : Function.Injective (dualityMap2 G C N)) :
@@ -108,11 +118,13 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Loc
     [ContinuousSMul G N]
   {p : ℕ} [Fact p.Prime]
 
-/-- **Duality in degree two makes `H²` right exact**, for the canonical coefficient map. For a
-short exact sequence `0 → A → B → C → 0` of discrete `G`-modules with `B` killed by a prime `p`, if
-Tate's duality map `α₂` is surjective for `M = B` and injective for `M = C`, then the canonical
-`H²(G, B) → H²(G, C)` is surjective. This is the hypothesis of Tate's criterion
-`TauCeti.IsProP.cohomologicalDimensionAt_le_of_forall_coeffMap_proj_surjective` in degree `2`. -/
+/-- *Duality in degree two makes $`H^2` right exact*, for the canonical coefficient map. For a short
+exact sequence $`0 \to A \to B \to C \to 0` of discrete {lean}`G`-modules with {lean}`B` killed by a
+prime {lean}`p`, if Tate's duality map $`\alpha_2` is surjective for $`M = B` and injective for
+$`M = C`, then the canonical $`H^2(G, B) \to H^2(G, C)` is surjective. This is the hypothesis of
+Tate's criterion
+{name (scope := "TauCeti.Topology.Algebra.Group.Profinite.ProP.CohomologicalDimension")}`TauCeti.IsProP.cohomologicalDimensionAt_le_of_forall_coeffMap_proj_surjective`
+in degree $`2`. -/
 theorem DiscreteShortExact.coeffMap_proj_surjective_of_dualityMap2 (hB : ∀ b : B, p • b = 0)
     (hsurj : Function.Surjective (dualityMap2 G B N))
     (hinj : Function.Injective (dualityMap2 G C N)) :

@@ -10,72 +10,80 @@ public import TauCeti.GroupTheory.Subgroup.Center
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.Basic
 public import TauCeti.Topology.Algebra.Group.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The defect of a lift and the central obstruction in continuous `H²`
+# The defect of a lift and the central obstruction in continuous $`H^2`
 
-Let a monoid `G` (in practice a group) act on a group `B` by automorphisms. The **defect** of an
-arbitrary function `b : G → B` is the `2`-cochain
+Let a monoid $`G` (in practice a group) act on a group $`B` by automorphisms. The *defect* of an
+arbitrary function $`b : G \to B` is the $`2`-cochain
 
-`D_b (g, h) = b g * g • b h * (b (g * h))⁻¹`,
+$`D_b(g, h) = b(g) \cdot (g \bullet b(h)) \cdot b(g \cdot h)^{-1}`,
 
-which measures the failure of `b` to be a `1`-cocycle: `D_b = 1` exactly when
-`b (g * h) = b g * g • b h` for all `g, h` (`TauCeti.NonabelianH1.defect_eq_one_iff`). If
-`q : B → C` is an equivariant homomorphism, then `q ∘ D_b = D_{q ∘ b}`, so the defect of a lift of
-a cocycle of `C` lies in the kernel of `q`.
+which measures the failure of $`b` to be a $`1`-cocycle: $`D_b = 1` exactly when
+$`b(g \cdot h) = b(g) \cdot g \cdot b(h)` for all $`g, h`
+({forward}`TauCeti.NonabelianH1.defect_eq_one_iff`). If $`q : B \to C` is an equivariant
+homomorphism, then $`q \circ D_b = D_{q \circ b}`, so the defect of a lift of a cocycle of $`C` lies
+in the kernel of $`q`.
 
 This is the cochain behind the obstruction to lifting a cocycle through a central extension. Let
-`i : Multiplicative M →* B` be an injective equivariant homomorphism with central image, `M` an
-additive `G`-module. When the defect of `b` takes values in the image of `i`, with
-`i (ofAdd (f p)) = D_b p`, then
+$`i`, a monoid homomorphism from {name}`Multiplicative` $`M` to $`B`, be an injective equivariant
+homomorphism with central image, $`M` an additive $`G`-module. When the defect of $`b` takes values
+in the image of $`i`, with $`i(\operatorname{ofAdd}(f(p))) = D_b(p)`, then
 
-* `f` satisfies the additive `2`-cocycle identity, and is a continuous `2`-cocycle,
-  `f ∈ ContCohomology.Z2 G M`, when it is continuous
-  (`TauCeti.NonabelianH1.isCocycle₂_of_forall_eq_defect`,
-  `TauCeti.NonabelianH1.mem_Z2_of_forall_eq_defect`);
-* multiplying the lift by a central cochain, `b' g = i (ofAdd (a g)) * b g`, adds the positive
-  differential `ContCohomology.d1 G M a` to `f`
-  (`TauCeti.NonabelianH1.defect_central_mul`), so for continuous `a` the class of `f` in the
-  continuous cohomology group `ContCohomology.H2 G M` does not change
-  (`TauCeti.NonabelianH1.H2pi_eq_of_forall_eq_defect_central_mul`);
-* the class of `f` vanishes exactly when some continuous central correction of `b` is a cocycle
-  (`TauCeti.NonabelianH1.H2pi_eq_zero_iff_exists_central_mul_isCocycle`).
+* $`f` satisfies the additive $`2`-cocycle identity, and is a continuous $`2`-cocycle, $`f` in
+  {name (full := TauCeti.ContCohomology.Z2)}`ContCohomology.Z2` of $`G` and $`M`, when it is
+  continuous ({forward}`TauCeti.NonabelianH1.isCocycle₂_of_forall_eq_defect`,
+  {forward}`TauCeti.NonabelianH1.mem_Z2_of_forall_eq_defect`);
+* multiplying the lift by a central cochain, $`b'(g) = i(\operatorname{ofAdd}(a(g))) \cdot b(g)`,
+  adds the positive differential {name (full := TauCeti.ContCohomology.d1)}`ContCohomology.d1` of
+  $`G`, $`M` and $`a` to $`f` ({forward}`TauCeti.NonabelianH1.defect_central_mul`), so for
+  continuous $`a` the class of $`f` in the continuous cohomology group
+  {name (full := TauCeti.ContCohomology.H2)}`ContCohomology.H2` of $`G` and $`M` does not change
+  ({forward}`TauCeti.NonabelianH1.H2pi_eq_of_forall_eq_defect_central_mul`);
+* the class of $`f` vanishes exactly when some continuous central correction of $`b` is a cocycle
+  ({forward}`TauCeti.NonabelianH1.H2pi_eq_zero_iff_exists_central_mul_isCocycle`).
 
-If moreover `i` is a topological embedding onto the kernel of a homomorphism `q : B →* C` and `b`
-is a continuous lift of `c : G → C`, then every continuous lift of `c` differs from `b` by a
-continuous central cochain (`Function.MulExact.exists_continuous_eq_mul`), and
-the class of `f` vanishes exactly when `c` lifts to a continuous `1`-cocycle of `B`
-(`TauCeti.NonabelianH1.H2pi_eq_zero_iff_exists_cocycle_lift`). This is the obstruction to lifting
-a continuous nonabelian cocycle through a central extension `1 → M → B → C → 1`, the step that
-runs the induction along a central series of a unipotent group.
+If moreover $`i` is a topological embedding onto the kernel of a homomorphism $`q` of monoids from
+$`B` to $`C` and $`b` is a continuous lift of $`c : G \to C`, then every continuous lift of $`c`
+differs from $`b` by a continuous central cochain
+({name}`Function.MulExact.exists_continuous_eq_mul`), and the class of $`f` vanishes exactly when
+$`c` lifts to a continuous $`1`-cocycle of $`B`
+({forward}`TauCeti.NonabelianH1.H2pi_eq_zero_iff_exists_cocycle_lift`). This is the obstruction to
+lifting a continuous nonabelian cocycle through a central extension $`1 \to M \to B \to C \to 1`,
+the step that runs the induction along a central series of a unipotent group.
 
-The sign is the positive one: for `B = Multiplicative M` the defect is the differential
-`ContCohomology.d1` itself (`TauCeti.NonabelianH1.toAdd_defect_ofAdd`). The boundary displayed by
-Kim, `c (g * h) * (g • c h)⁻¹ * (c g)⁻¹`, is the inverse of the defect; it gives the negative
-class and the same zero locus.
+The sign is the positive one: for {forward_lean}`B = Multiplicative M` the defect is the
+differential {name (full := TauCeti.ContCohomology.d1)}`ContCohomology.d1` itself
+({forward}`TauCeti.NonabelianH1.toAdd_defect_ofAdd`). The boundary displayed by Kim,
+$`c(g \cdot h) \cdot (g \bullet c(h))^{-1} \cdot c(g)^{-1}`, is the inverse of the defect; it gives
+the negative class and the same zero locus.
 
 ## Main definitions
 
-* `TauCeti.NonabelianH1.defect`: the defect `b g * g • b h * (b (g * h))⁻¹` of a function
-  `b : G → B`.
+* {forward}`TauCeti.NonabelianH1.defect`: the defect
+  $`b(g) \cdot (g \bullet b(h)) \cdot b(g \cdot h)^{-1}` of a function $`b : G \to B`.
 
 ## Main results
 
-* `TauCeti.NonabelianH1.defect_eq_one_iff`: the defect vanishes exactly for cocycles.
-* `TauCeti.NonabelianH1.defect_mul_defect`: the multiplicative `2`-cocycle identity of the defect,
-  when the relevant values commute.
-* `TauCeti.NonabelianH1.mem_Z2_of_forall_eq_defect`: a continuous central defect is a continuous
-  `2`-cocycle.
-* `TauCeti.NonabelianH1.H2pi_eq_of_forall_eq_defect_central_mul`: the class of the defect does not
-  depend on the continuous lift.
-* `TauCeti.NonabelianH1.H2pi_eq_zero_iff_exists_cocycle_lift`: the class of the defect vanishes
-  exactly when the cocycle lifts.
+* {forward}`TauCeti.NonabelianH1.defect_eq_one_iff`: the defect vanishes exactly for cocycles.
+* {forward}`TauCeti.NonabelianH1.defect_mul_defect`: the multiplicative $`2`-cocycle identity of the
+  defect, when the relevant values commute.
+* {forward}`TauCeti.NonabelianH1.mem_Z2_of_forall_eq_defect`: a continuous central defect is a
+  continuous $`2`-cocycle.
+* {forward}`TauCeti.NonabelianH1.H2pi_eq_of_forall_eq_defect_central_mul`: the class of the defect
+  does not depend on the continuous lift.
+* {forward}`TauCeti.NonabelianH1.H2pi_eq_zero_iff_exists_cocycle_lift`: the class of the defect
+  vanishes exactly when the cocycle lifts.
 
 ## References
 
-* M. Kim, *The motivic fundamental group of `P¹ ∖ {0, 1, ∞}` and the theorem of Siegel*,
-  Invent. Math. **161** (2005), §1 (the obstruction cochains, and the proof of Proposition 2).
-* J.-P. Serre, *Galois Cohomology*, Springer, 1997, I.5.7.
+* M. Kim, _The motivic fundamental group of $`\mathbb{P}^1 \setminus \{0, 1, \infty\}` and the
+  theorem of Siegel_, Invent. Math. *161* (2005), §1 (the obstruction cochains, and the proof of
+  Proposition 2).
+* J.-P. Serre, _Galois Cohomology_, Springer, 1997, I.5.7.
 -/
 
 public section
@@ -88,9 +96,9 @@ section Defect
 
 variable {G B : Type*} [Monoid G] [Group B] [MulDistribMulAction G B]
 
-/-- The **defect** of a function `b : G → B` into a `G`-group: the `2`-cochain
-`(g, h) ↦ b g * g • b h * (b (g * h))⁻¹`. It is identically `1` exactly when `b` is a
-`1`-cocycle (`TauCeti.NonabelianH1.defect_eq_one_iff`). -/
+/-- The *defect* of a function $`b : G \to B` into a {lean}`G`-group: the $`2`-cochain
+{lean}`fun ((g, h) : G × G) ↦ b g * g • b h * (b (g * h))⁻¹`. It is identically $`1` exactly when
+{lean}`b` is a $`1`-cocycle ({forward}`TauCeti.NonabelianH1.defect_eq_one_iff`). -/
 def defect (b : G → B) (p : G × G) : B :=
   b p.1 * p.1 • b p.2 * (b (p.1 * p.2))⁻¹
 
@@ -99,12 +107,12 @@ theorem defect_apply (b : G → B) (g h : G) :
     defect b (g, h) = b g * g • b h * (b (g * h))⁻¹ :=
   (rfl)
 
-/-- The defect of `b` at `(g, h)` corrects `b (g * h)` to `b g * g • b h`. -/
+/-- The defect of {lean}`b` at $`(g, h)` corrects {lean}`b (g * h)` to {lean}`b g * g • b h`. -/
 theorem defect_mul_apply_mul (b : G → B) (g h : G) :
     defect b (g, h) * b (g * h) = b g * g • b h := by
   simp
 
-/-- The defect of `b` vanishes exactly when `b` satisfies the `1`-cocycle identity. -/
+/-- The defect of {lean}`b` vanishes exactly when {lean}`b` satisfies the $`1`-cocycle identity. -/
 theorem defect_eq_one_iff {b : G → B} :
     defect b = 1 ↔ ∀ g h : G, b (g * h) = b g * g • b h := by
   simp [funext_iff, mul_inv_eq_one, eq_comm]
@@ -116,42 +124,43 @@ theorem Cocycle.defect_eq_one {G : Type*} [Group G] [TopologicalSpace G] [MulDis
     defect c = 1 :=
   defect_eq_one_iff.2 c.apply_mul
 
-/-- The defect is not normalized: at `(1, 1)` it is the value `b 1`. -/
+/-- The defect is not normalized: at $`(1, 1)` it is the value {lean}`b 1`. -/
 theorem defect_one_one (b : G → B) : defect b (1, 1) = b 1 := by
   simp
 
-/-- Twisting `b` by `u`, as in `TauCeti.NonabelianH1.Cocycle.twist`, conjugates its defect
-by `u`. -/
+/-- Twisting {lean}`b` by {lean}`u`, as in {name}`TauCeti.NonabelianH1.Cocycle.twist`, conjugates
+its defect by {lean}`u`. -/
 theorem defect_twist (b : G → B) (u : B) (p : G × G) :
     defect (fun g ↦ u⁻¹ * b g * g • u) p = u⁻¹ * defect b p * u := by
   obtain ⟨g, h⟩ := p
   simp only [defect_apply, smul_mul', smul_inv', mul_smul]
   group
 
-/-- Twisting `b` by an element `u` commuting with its defect at `p` leaves that value of the
-defect unchanged. -/
+/-- Twisting {lean}`b` by an element {lean}`u` commuting with its defect at {lean}`p` leaves that
+value of the defect unchanged. -/
 theorem defect_twist_of_commute {b : G → B} {u : B} {p : G × G} (h : Commute (defect b p) u) :
     defect (fun g ↦ u⁻¹ * b g * g • u) p = defect b p := by
   rw [defect_twist, mul_assoc, h.eq, inv_mul_cancel_left]
 
-/-- An equivariant homomorphism carries the defect of `b` to the defect of its composite with
-`b`. -/
+/-- An equivariant homomorphism carries the defect of {lean}`b` to the defect of its composite with
+{lean}`b`. -/
 theorem map_defect {C : Type*} [Group C] [MulDistribMulAction G C] (q : B →* C)
     (hq : ∀ (g : G) (x : B), q (g • x) = g • q x) (b : G → B) (p : G × G) :
     q (defect b p) = defect (q ∘ b) p := by
   simp [defect, hq]
 
-/-- If the composite of `b` with an equivariant homomorphism `q` is a cocycle, the defect of `b`
-lies in the kernel of `q`. -/
+/-- If the composite of {lean}`b` with an equivariant homomorphism {lean}`q` is a cocycle, the
+defect of {lean}`b` lies in the kernel of {lean}`q`. -/
 theorem map_defect_eq_one {C : Type*} [Group C] [MulDistribMulAction G C] (q : B →* C)
     (hq : ∀ (g : G) (x : B), q (g • x) = g • q x) {b : G → B}
     (hb : ∀ g h : G, q (b (g * h)) = q (b g) * g • q (b h)) (p : G × G) :
     q (defect b p) = 1 := by
   rw [map_defect q hq, defect_eq_one_iff.2 hb, Pi.one_apply]
 
-/-- **The multiplicative `2`-cocycle identity of the defect**: when `b g` commutes with
-`g • defect b (h, k)`, then `D(g, h) * D(g * h, k) = g • D(h, k) * D(g, h * k)`. Both sides
-measure the two ways of collapsing `b g * g • b h * (g * h) • b k` to `b (g * h * k)`. -/
+/-- *The multiplicative $`2`-cocycle identity of the defect*: when {lean}`b g` commutes with
+{lean}`g • defect b (h, k)`, then
+$`D(g, h) \cdot D(g \cdot h, k) = g \cdot D(h, k) \cdot D(g, h \cdot k)`. Both sides measure the two
+ways of collapsing {lean}`b g * g • b h * (g * h) • b k` to {lean}`b (g * h * k)`. -/
 theorem defect_mul_defect (b : G → B) (g h k : G) (hcomm : Commute (b g) (g • defect b (h, k))) :
     defect b (g, h) * defect b (g * h, k) = g • defect b (h, k) * defect b (g, h * k) := by
   refine mul_right_cancel (b := b (g * h * k)) ?_
@@ -176,8 +185,8 @@ theorem continuous_defect {b : G → B} (hb : Continuous b) : Continuous (defect
 
 end Topology
 
-/-- For a function with values in an additive `G`-module, read multiplicatively, the defect is
-the positive differential `ContCohomology.d1`. -/
+/-- For a function with values in an additive {lean}`G`-module, read multiplicatively, the defect is
+the positive differential {name}`ContCohomology.d1`. -/
 theorem toAdd_defect_ofAdd {M : Type*} [AddCommGroup M] [DistribMulAction G M] (a : G → M)
     (p : G × G) : (defect (fun g ↦ ofAdd (a g)) p).toAdd = ContCohomology.d1 G M a p := by
   obtain ⟨g, h⟩ := p
@@ -189,14 +198,15 @@ end Defect
 
 section Central
 
-/-! A central equivariant copy `i : Multiplicative M →* B` of an additive `G`-module. -/
+/-! A central equivariant copy $`i`, a monoid homomorphism from {name}`Multiplicative` $`M` to $`B`,
+of an additive $`G`-module. -/
 
 variable {G B M : Type*} [Monoid G] [Group B] [MulDistribMulAction G B] [AddCommGroup M]
   [DistribMulAction G M] {i : Multiplicative M →* B}
 
-/-- **A central correction of the lift adds the positive differential to its defect**:
-multiplying `b` by the central cochain `g ↦ i (ofAdd (a g))` multiplies its defect by the image of
-`d¹ a (g, h) = g • a h - a (g * h) + a g`. -/
+/-- *A central correction of the lift adds the positive differential to its defect*: multiplying
+{lean}`b` by the central cochain {lean}`fun g ↦ i (ofAdd (a g))` multiplies its defect by the image
+of $`d^1(a, (g, h)) = g \cdot a(h) - a(g \cdot h) + a(g)`. -/
 theorem defect_central_mul (hequiv : ∀ (g : G) (m : Multiplicative M), i (g • m) = g • i m)
     (hcent : i.range ≤ Subgroup.center B) (a : G → M) (b : G → B) (p : G × G) :
     defect (fun g ↦ i (ofAdd (a g)) * b g) p =
@@ -214,9 +224,9 @@ theorem defect_central_mul (hequiv : ∀ (g : G) (m : Multiplicative M), i (g �
   simp only [mul_assoc, hxv.left_comm, huv.left_comm,
     (hcomm _ _).inv_left.left_comm, (hcomm _ _).inv_left.eq]
 
-/-- **A central defect satisfies the additive `2`-cocycle identity**: if `i` is injective,
-equivariant and central and `i (ofAdd (f p))` is the defect of `b` at every `p`, then `f` is an
-inhomogeneous `2`-cocycle. -/
+/-- *A central defect satisfies the additive $`2`-cocycle identity*: if {lean}`i` is injective,
+equivariant and central and $`i(\operatorname{ofAdd}(f(p)))` is the defect of {lean}`b` at every
+$`p`, then {lean}`f` is an inhomogeneous $`2`-cocycle. -/
 theorem isCocycle₂_of_forall_eq_defect (hinj : Function.Injective i)
     (hequiv : ∀ (g : G) (m : Multiplicative M), i (g • m) = g • i m)
     (hcent : i.range ≤ Subgroup.center B) {b : G → B} {f : G × G → M}
@@ -244,9 +254,9 @@ theorem eq_add_d1_iff_forall_eq_defect_central_mul (hinj : Function.Injective i)
 
 variable [TopologicalSpace G] [TopologicalSpace M] [IsTopologicalAddGroup M]
 
-/-- **A continuous central defect is a continuous `2`-cocycle**: the defect of `b`, read in `M`
-through an injective equivariant central homomorphism, lies in `ContCohomology.Z2 G M` when it is
-continuous. -/
+/-- *A continuous central defect is a continuous $`2`-cocycle*: the defect of {lean}`b`, read in
+{lean}`M` through an injective equivariant central homomorphism, lies in
+{lean}`ContCohomology.Z2 G M` when it is continuous. -/
 theorem mem_Z2_of_forall_eq_defect (hinj : Function.Injective i)
     (hequiv : ∀ (g : G) (m : Multiplicative M), i (g • m) = g • i m)
     (hcent : i.range ≤ Subgroup.center B) {b : G → B} {f : G × G → M} (hfc : Continuous f)
@@ -254,7 +264,7 @@ theorem mem_Z2_of_forall_eq_defect (hinj : Function.Injective i)
   ContCohomology.mem_Z2_iff.2 ⟨hfc, isCocycle₂_of_forall_eq_defect hinj hequiv hcent hf⟩
 
 omit [DistribMulAction G M] [IsTopologicalAddGroup M] in
-/-- The `M`-valued defect of a continuous lift is continuous when `i` is a topological
+/-- The {lean}`M`-valued defect of a continuous lift is continuous when {lean}`i` is a topological
 embedding. -/
 theorem continuous_of_forall_eq_defect [ContinuousMul G] [TopologicalSpace B]
     [IsTopologicalGroup B] [ContinuousSMul G B] (hi : IsEmbedding i) {b : G → B}
@@ -267,9 +277,10 @@ theorem continuous_of_forall_eq_defect [ContinuousMul G] [TopologicalSpace B]
 variable [ContinuousMul G] [ContinuousSMul G M]
 
 omit [ContinuousMul G] [ContinuousSMul G M] in
-/-- **The class of a central defect does not depend on the continuous lift**: if `f` and `f'`
-are the defects of `b` and of its central correction `g ↦ i (ofAdd (a g)) * b g` by a continuous
-`a`, then they have the same class in continuous `H²`. -/
+/-- *The class of a central defect does not depend on the continuous lift*: if {lean}`f` and
+{lean}`f'` are the defects of {lean}`b` and of its central correction
+{lean}`fun g ↦ i (ofAdd (a g)) * b g` by a continuous {lean}`a`, then they have the same class in
+continuous $`H^2`. -/
 theorem H2pi_eq_of_forall_eq_defect_central_mul (hinj : Function.Injective i)
     (hequiv : ∀ (g : G) (m : Multiplicative M), i (g • m) = g • i m)
     (hcent : i.range ≤ Subgroup.center B) {a : G → M} (ha : Continuous a) {b : G → B}
@@ -281,8 +292,9 @@ theorem H2pi_eq_of_forall_eq_defect_central_mul (hinj : Function.Injective i)
   exact ⟨-a, ha.neg, map_neg _ _⟩
 
 omit [ContinuousMul G] [ContinuousSMul G M] in
-/-- **Continuous lift exactness**: the class of a central defect vanishes exactly when a
-continuous central correction `g ↦ i (ofAdd (a g)) * b g` of the lift is a cocycle. -/
+/-- *Continuous lift exactness*: the class of a central defect vanishes exactly when a continuous
+central correction $`g \mapsto i(\operatorname{ofAdd}(a(g))) \cdot b(g)` of the lift is a cocycle.
+-/
 theorem H2pi_eq_zero_iff_exists_central_mul_isCocycle (hinj : Function.Injective i)
     (hequiv : ∀ (g : G) (m : Multiplicative M), i (g • m) = g • i m)
     (hcent : i.range ≤ Subgroup.center B) {b : G → B} {f : ContCohomology.Z2 G M}
@@ -313,10 +325,11 @@ variable {G B M C : Type*} [Group G] [TopologicalSpace G] [ContinuousMul G] [Gro
   [MulOneClass C] {i : Multiplicative M →* B} {q : B →* C}
 
 omit [ContinuousMul G] [ContinuousSMul G M] in
-/-- **The central obstruction to lifting a cocycle**: let `i` be an equivariant topological
-embedding of `M` onto the kernel of `q : B →* C` with central image, and `b` a continuous lift of
-`c : G → C`. If `f` is the defect of `b`, read in `M`, then the class of `f` in continuous `H²`
-vanishes exactly when `c` lifts to a continuous `1`-cocycle of `B`. -/
+/-- *The central obstruction to lifting a cocycle*: let {lean}`i` be an equivariant topological
+embedding of {lean}`M` onto the kernel of {lean}`q : B →* C` with central image, and {lean}`b` a
+continuous lift of $`c : G \to C`. If {lean}`f` is the defect of {lean}`b`, read in {lean}`M`, then
+the class of {lean}`f` in continuous $`H^2` vanishes exactly when {lean}`c` lifts to a continuous
+$`1`-cocycle of {lean}`B`. -/
 theorem H2pi_eq_zero_iff_exists_cocycle_lift (hi : IsEmbedding i)
     (hexact : Function.MulExact i q)
     (hequiv : ∀ (g : G) (m : Multiplicative M), i (g • m) = g • i m)

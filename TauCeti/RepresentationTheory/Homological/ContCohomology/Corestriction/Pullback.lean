@@ -7,15 +7,17 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.Basic
 
+set_option doc.verso true
+
 /-!
 # Pullback of corestriction along a transitive coset map
 
-Let `φ : H → G` carry a finite-index subgroup `V` into `U`. If the induced map
-`H / V → G / U` is a bijection, pullback along a compatible coefficient map commutes with
-corestriction in degrees zero, one and two. Neither injectivity nor surjectivity of `φ` is needed.
-This includes inflation along a quotient and the transitive-orbit case of the Mackey formula.
-In localizing a corestricted Galois class, it allows passage from a local absolute Galois group
-to its image before applying the subgroup Mackey formula.
+Let $`\varphi : H \to G` carry a finite-index subgroup $`V` into $`U`. If the induced map
+$`H / V \to G / U` is a bijection, pullback along a compatible coefficient map commutes with
+corestriction in degrees zero, one and two. Neither injectivity nor surjectivity of $`\varphi` is
+needed. This includes inflation along a quotient and the transitive-orbit case of the Mackey
+formula. In localizing a corestricted Galois class, it allows passage from a local absolute Galois
+group to its image before applying the subgroup Mackey formula.
 
 The coset bijection is supplied as an equivalence with its value on representatives. For
 compatible transversals the identity already holds on arbitrary cochains; independence of the
@@ -24,13 +26,13 @@ be trivial. The groups need not be compact and the coefficients need not be disc
 and finite index of the two subgroups suffice.
 
 The bijection hypothesis is essential. For an inclusion whose image has several orbits on
-`G / U`, pullback of corestriction is a sum of corestrictions, not a single corestriction.
+$`G / U`, pullback of corestriction is a sum of corestrictions, not a single corestriction.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., I §5,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., I §5,
   especially (1.5.6).
-* K. S. Brown, *Cohomology of Groups*, III §9.
+* K. S. Brown, _Cohomology of Groups_, III §9.
 -/
 
 public section
@@ -125,8 +127,8 @@ section DegreeOne
 variable [SeparatelyContinuousMul G] [SeparatelyContinuousMul H]
 
 include he in
-/-- Pullback along a compatible pair commutes with degree-one corestriction if the induced
-map of coset spaces is bijective. The subgroup homomorphism `κ` is the restriction of `φ`. -/
+/-- Pullback along a compatible pair commutes with degree-one corestriction if the induced map of
+coset spaces is bijective. The subgroup homomorphism {lean}`κ` is the restriction of {lean}`φ`. -/
 theorem explicitCor1_pullback (x : H1 U M) :
     explicitMap1 G M H N φ f hf hequiv (explicitCor1 G M U hU x) =
       explicitCor1 H N V hV

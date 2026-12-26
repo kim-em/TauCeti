@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.Induced
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Shapiro.Algebraic
 
+set_option doc.verso true
+
 /-!
 # Continuous Shapiro on induced coefficients
 
@@ -18,15 +20,15 @@ counit. The finite-index comparison carries it to the algebraic coinduced Shapir
 every degree, and it is natural in the coefficient representation.
 
 The coefficient carrier and finite-index comparison come from Amelia Livingston's
-`Representation.ind` and `Rep.indCoindIso` in Mathlib. These cohomology groups retain the
-original topology on the group. The common group/coefficient universe contains the ring
+{name}`Representation.ind` and {name}`Rep.indCoindIso` in Mathlib. These cohomology groups retain
+the original topology on the group. The common group/coefficient universe contains the ring
 universe, combining the pinned induction comparison with the canonical continuous Shapiro API.
 
 ## References
 
-* L. Ribes, P. Zalesskii, *Profinite Groups*, second edition, Thm. 6.10.5.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, second edition,
-  (1.6.4), with the footnote on p. 61 that uses `Ind` for coinduction.
+* L. Ribes, P. Zalesskii, _Profinite Groups_, second edition, Thm. 6.10.5.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, second edition,
+  (1.6.4), with the footnote on p. 61 that uses $`\operatorname{Ind}` for coinduction.
 -/
 
 public section

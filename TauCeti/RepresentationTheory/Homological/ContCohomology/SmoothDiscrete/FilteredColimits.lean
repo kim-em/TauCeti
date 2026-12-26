@@ -11,36 +11,39 @@ public import Mathlib.CategoryTheory.Action.Limits
 public import Mathlib.CategoryTheory.Limits.Filtered
 public import Mathlib.CategoryTheory.Limits.Preserves.Filtered
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Filtered colimits of smooth discrete representations
 
-Let `X : J ⥤ SmoothDiscreteTopRep k G` be a filtered diagram of smooth discrete representations.
-Its colimit exists and is computed on underlying modules: the colimit of the underlying actions in
-`Action (ModuleCat k) G`, with the discrete topology.
+Let $`X \colon J \to \operatorname{SmoothDiscreteTopRep}(k, G)` be a filtered diagram of smooth
+discrete representations. Its colimit exists and is computed on underlying modules: the colimit of
+the underlying actions in {name}`Action` ({name}`ModuleCat` $`k`) $`G`, with the discrete topology.
 
 Discreteness of the colimit is what makes this work. Every leg out of a discrete stage is then
-continuous; scalar multiplication `r ↦ r • x` is continuous because `x` comes from a stage, where it
-is; and the stabilizer of a point is open because, the diagram being filtered, it is the union of
-the stabilizers of its representatives at the stages.
+continuous; scalar multiplication $`r \mapsto r \cdot x` is continuous because $`x` comes from a
+stage, where it is; and the stabilizer of a point is open because, the diagram being filtered, it is
+the union of the stabilizers of its representatives at the stages.
 
-Consequently the functor to underlying modules and the forgetful functor to types preserve
-filtered colimits: a colimit cocone in `SmoothDiscreteTopRep k G` of a filtered diagram is a colimit
-on underlying sets. This is the form in which continuous cohomology of a compact group is shown to
-commute with filtered colimits of coefficients.
+Consequently the functor to underlying modules and the forgetful functor to types preserve filtered
+colimits: a colimit cocone in $`\operatorname{SmoothDiscreteTopRep}(k, G)` of a filtered diagram is
+a colimit on underlying sets. This is the form in which continuous cohomology of a compact group is
+shown to commute with filtered colimits of coefficients.
 
 ## Main declarations
 
-* `TauCeti.SmoothDiscreteTopRep.hasFilteredColimits`: smooth discrete representations have
+* {forward}`TauCeti.SmoothDiscreteTopRep.hasFilteredColimits`: smooth discrete representations have
   filtered colimits.
-* `TauCeti.SmoothDiscreteTopRep.forget_preservesFilteredColimits`: the forgetful functor to types
-  preserves them.
-* `TauCeti.SmoothDiscreteTopRep.forget₂ModuleCat_preservesFilteredColimits`: so does the functor to
-  underlying modules.
+* {forward}`TauCeti.SmoothDiscreteTopRep.forget_preservesFilteredColimits`: the forgetful functor to
+  types preserves them.
+* {forward}`TauCeti.SmoothDiscreteTopRep.forget₂ModuleCat_preservesFilteredColimits`: so does the
+  functor to underlying modules.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., §I.1.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., §I.1.
 -/
 
 public section
@@ -54,7 +57,7 @@ universe w v u
 variable {k : Type v} [Ring k] [TopologicalSpace k] {G : Type u} [Monoid G] [TopologicalSpace G]
 
 variable (k G) in
-/-- The underlying `k`-linear action of a smooth discrete representation, as a functor. -/
+/-- The underlying {lean}`k`-linear action of a smooth discrete representation, as a functor. -/
 private abbrev toAction : SmoothDiscreteTopRep.{v, u, w} k G ⥤ Action (ModuleCat.{w} k) G :=
   smoothDiscreteι k G ⋙ TopRep.toActionTopModFunc ⋙
     (forget₂ (TopModuleCat k) (ModuleCat k)).mapAction G
@@ -63,7 +66,8 @@ namespace FilteredColimits
 
 variable {J : Type w} [SmallCategory J] (X : J ⥤ SmoothDiscreteTopRep.{v, u, w} k G)
 
-/-- The colimit leg of the underlying actions at `j`, read on the underlying module of `X.obj j`. -/
+/-- The colimit leg of the underlying actions at {lean}`j`, read on the underlying module of
+{lean}`X.obj j`. -/
 private noncomputable abbrev ι (j : J) :
     (X.obj j).obj.V →ₗ[k] (colimit (X ⋙ toAction k G)).V :=
   (colimit.ι (X ⋙ toAction k G) j).hom.hom
@@ -83,15 +87,15 @@ private local instance : TopologicalSpace (colimit (X ⋙ toAction k G)).V := �
 
 private local instance : DiscreteTopology (colimit (X ⋙ toAction k G)).V := ⟨rfl⟩
 
-/-- The continuous representation of `G` on the discrete colimit module, given by the action of
-the colimit in `Action (ModuleCat k) G`. -/
+/-- The continuous representation of {lean}`G` on the discrete colimit module, given by the action
+of the colimit in {lean}`Action (ModuleCat k) G`. -/
 private noncomputable def colimitρ : ContRepresentation k G (colimit (X ⋙ toAction k G)).V :=
   .ofMonoidHom
     { toFun g := ⟨((colimit (X ⋙ toAction k G)).ρ g).asHom.hom, continuous_of_discreteTopology⟩
       map_one' := by ext; simp
       map_mul' g h := by ext; simp }
 
-/-- `colimitρ X` acts through the action of the colimit in `Action (ModuleCat k) G`. -/
+/-- {lean}`colimitρ X` acts through the action of the colimit in {lean}`Action (ModuleCat k) G`. -/
 private theorem colimitρ_apply (g : G) (x : (colimit (X ⋙ toAction k G)).V) :
     colimitρ X g x = ((colimit (X ⋙ toAction k G)).ρ g).asHom.hom x :=
   rfl
@@ -128,8 +132,8 @@ private local instance : ContinuousSMul k (colimit (X ⋙ toAction k G)).V := by
   simp_rw [← map_smul]
   exact continuous_of_discreteTopology.comp (continuous_id.smul continuous_const)
 
-/-- The stabilizers of the colimit are open: the stabilizer of the image of `y` is the union of the
-stabilizers of the images of `y` at the deeper stages. -/
+/-- The stabilizers of the colimit are open: the stabilizer of the image of $`y` is the union of the
+stabilizers of the images of $`y` at the deeper stages. -/
 private theorem isSmoothDiscrete_colimit : IsSmoothDiscrete k (TopRep.of (colimitρ X)) := by
   refine ⟨inferInstanceAs (DiscreteTopology (colimit (X ⋙ toAction k G)).V), fun x ↦ ?_⟩
   obtain ⟨j, y, rfl⟩ := exists_ι_eq X x
@@ -160,7 +164,7 @@ private noncomputable def colimitCocone : Cocone X where
       naturality _ _ f := ObjectProperty.hom_ext _ <| TopRep.hom_ext <|
         DFunLike.ext _ _ fun y ↦ ι_map_apply X f y }
 
-/-- The morphism out of the colimit to the apex of a cocone `s`: the descended morphism of the
+/-- The morphism out of the colimit to the apex of a cocone {lean}`s`: the descended morphism of the
 underlying actions, which is continuous because the colimit is discrete. -/
 private noncomputable def desc (s : Cocone X) : colimitObj X ⟶ s.pt :=
   have : DiscreteTopology (colimitObj X).obj.V := (colimitObj X).property.discreteTopology
@@ -170,20 +174,20 @@ private noncomputable def desc (s : Cocone X) : colimitObj X ⟶ s.pt :=
       isIntertwining' g := ContinuousLinearMap.ext fun x ↦ ConcreteCategory.congr_hom
         ((colimit.desc (X ⋙ toAction k G) ((toAction k G).mapCocone s)).comm g) x }
 
-/-- `desc X s` is the descended morphism of the underlying actions. -/
+/-- {lean}`desc X s` is the descended morphism of the underlying actions. -/
 private theorem desc_hom_apply (s : Cocone X) (x : (colimit (X ⋙ toAction k G)).V) :
     (desc X s).hom.hom x =
       (colimit.desc (X ⋙ toAction k G) ((toAction k G).mapCocone s)).hom.hom x :=
   rfl
 
-/-- The morphism out of the colimit restricts to the legs of `s`. -/
+/-- The morphism out of the colimit restricts to the legs of {lean}`s`. -/
 private theorem desc_ι_apply (s : Cocone X) (j : J) (y : (X.obj j).obj.V) :
     (desc X s).hom.hom (ι X j y) = (s.ι.app j).hom.hom y := by
   rw [desc_hom_apply]
   exact ConcreteCategory.congr_hom
     (congrArg Action.Hom.hom (colimit.ι_desc ((toAction k G).mapCocone s) j)) y
 
-/-- The cocone `colimitCocone X` is a colimit in `SmoothDiscreteTopRep k G`. -/
+/-- The cocone {lean}`colimitCocone X` is a colimit in {lean}`SmoothDiscreteTopRep k G`. -/
 private noncomputable def colimitCoconeIsColimit : IsColimit (colimitCocone X) where
   desc := desc X
   fac s j := ObjectProperty.hom_ext _ <| TopRep.hom_ext <| DFunLike.ext _ _ fun y ↦
@@ -196,21 +200,21 @@ end FilteredColimits
 
 open FilteredColimits
 
-/-- **Smooth discrete representations have filtered colimits**, computed on underlying modules:
-the colimit of the underlying actions in `Action (ModuleCat k) G`, with the discrete topology. -/
+/-- *Smooth discrete representations have filtered colimits*, computed on underlying modules: the
+colimit of the underlying actions in {lean}`Action (ModuleCat k) G`, with the discrete topology. -/
 instance hasFilteredColimits : HasFilteredColimits (SmoothDiscreteTopRep.{v, u, w} k G) where
   HasColimitsOfShape _ _ _ := ⟨fun X ↦ ⟨_, colimitCoconeIsColimit X⟩⟩
 
-/-- **The forgetful functor from smooth discrete representations to types preserves filtered
-colimits.** A colimit cocone of a filtered diagram in `SmoothDiscreteTopRep k G` is a colimit on
-underlying sets. -/
+/-- *The forgetful functor from smooth discrete representations to types preserves filtered
+colimits.* A colimit cocone of a filtered diagram in {lean}`SmoothDiscreteTopRep k G` is a colimit
+on underlying sets. -/
 instance forget_preservesFilteredColimits :
     PreservesFilteredColimits (smoothDiscreteι k G ⋙ forget (TopRep.{w} k G)) where
   preserves_filtered_colimits _ _ _ := ⟨fun {X} ↦
     preservesColimit_of_preserves_colimit_cocone (colimitCoconeIsColimit X) (isColimitForget X)⟩
 
-/-- **Filtered colimits of smooth discrete representations are computed on underlying modules.**
-The functor to the underlying `k`-modules preserves filtered colimits. -/
+/-- *Filtered colimits of smooth discrete representations are computed on underlying modules.*
+The functor to the underlying {lean}`k`-modules preserves filtered colimits. -/
 instance forget₂ModuleCat_preservesFilteredColimits :
     PreservesFilteredColimits (smoothDiscreteι k G ⋙ TopRep.toActionTopModFunc ⋙
       Action.forget _ G ⋙ forget₂ (TopModuleCat k) (ModuleCat.{w} k)) where

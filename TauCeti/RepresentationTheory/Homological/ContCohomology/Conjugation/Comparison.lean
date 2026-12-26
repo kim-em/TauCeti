@@ -9,34 +9,43 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Comparison
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Conjugation.AllDegrees
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Conjugation.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ContinuousCohomologyIso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation in low degrees: the explicit model against the canonical object
 
-Let `M` be a discrete `G`-module and `U`, `V = gUg⁻¹` conjugate subgroups of `G`. The all-degree
-conjugation `(g)_* : Hⁿ(U, M) ⟶ Hⁿ(V, M)` of `Conjugation/AllDegrees.lean` is the map of the
-compatible pair `(v ↦ g⁻¹ v g, g • ·)` on Mathlib's canonical continuous cohomology. On the
-explicit inhomogeneous complex the same pair pulls a cochain `c` back to
-`(v₁, …, vₙ) ↦ g • c (g⁻¹ v₁ g, …, g⁻¹ vₙ g)`. This file proves that the comparison isomorphisms
-between the explicit `H⁰`, `H¹`, `H²` and the canonical objects carry the one to the other, so
-that a computation of `(g)_*` on explicit cocycles is a computation on canonical classes.
+Let $`M` be a discrete $`G`-module and $`U`, $`V = gUg^{-1}` conjugate subgroups of $`G`. The
+all-degree conjugation $`(g)_* : H^n(U, M) \to H^n(V, M)` of
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.Conjugation.AllDegrees` is the map
+of the compatible pair $`(v \mapsto g^{-1} v g, g \cdot \cdot)` on Mathlib's canonical continuous
+cohomology. On the explicit inhomogeneous complex the same pair pulls a cochain $`c` back to
+$`(v_1, \ldots, v_n) \mapsto g \cdot c(g^{-1} v_1 g, \ldots, g^{-1} v_n g)`. This file proves that
+the comparison isomorphisms between the explicit $`H^0`, $`H^1`, $`H^2` and the canonical objects
+carry the one to the other, so that a computation of $`(g)_*` on explicit cocycles is a computation
+on canonical classes.
 
-For a normal subgroup `N`, `(g)_*` is the endomorphism `conjNormalMap` of `Hⁿ(N, M)`, and in
-degree one the explicit side is the conjugation action `g • x = explicitConj1 N g x` on the
-explicit `H¹(N, M)`, the action of `G ⧸ N` that the inflation-restriction sequence uses
-(`TauCeti.ContCohomology.explicitIso_conjNormalMap`).
+For a normal subgroup $`N`, $`(g)_*` is the endomorphism
+{name}`TauCeti.ContinuousCohomology.conjNormalMap` of $`H^n(N, M)`, and in degree one the explicit
+side is the conjugation action $`g \cdot x = \operatorname{explicitConj1}(N, g, x)` on the explicit
+$`H^1(N, M)`, the action of $`G / N` that the inflation-restriction sequence uses
+({forward}`TauCeti.ContCohomology.explicitIso_conjNormalMap`).
 
 ## Main results
 
-* `TauCeti.ContCohomology.explicitH0Iso_conjMap`, `TauCeti.ContCohomology.explicitIso_conjMap`,
-  `TauCeti.ContCohomology.explicitIso_conjMap2`: in degrees `0`, `1` and `2`, the comparison
-  carries the explicit pullback along the conjugation pair to `conjMap`.
-* `TauCeti.ContCohomology.explicitIso_conjNormalMap`: in degree one, for a normal subgroup, the
-  comparison carries the explicit conjugation action `g • x` to `conjNormalMap`.
+* {forward}`TauCeti.ContCohomology.explicitH0Iso_conjMap`,
+  {forward}`TauCeti.ContCohomology.explicitIso_conjMap`,
+  {forward}`TauCeti.ContCohomology.explicitIso_conjMap2`: in degrees $`0`, $`1` and $`2`, the
+  comparison carries the explicit pullback along the conjugation pair to
+  {name}`TauCeti.ContinuousCohomology.conjMap`.
+* {forward}`TauCeti.ContCohomology.explicitIso_conjNormalMap`: in degree one, for a normal subgroup,
+  the comparison carries the explicit conjugation action $`g \cdot x` to
+  {name}`TauCeti.ContinuousCohomology.conjNormalMap`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Springer (2008),
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Springer (2008),
   Chapter I, §5, for the conjugation maps on inhomogeneous cochains.
 -/
 
@@ -54,8 +63,9 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   (U V : Subgroup G) (M : Type u) [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M]
   [DistribMulAction G M]
 
-/-- **Conjugation in degree zero.** The comparison `H⁰ ≅ continuousCohomology 0` carries the
-explicit map `M^U → M^V`, `m ↦ g • m`, of the conjugation pair to `conjMap`. -/
+/-- *Conjugation in degree zero.* The comparison $`H^0 \cong \operatorname{continuousCohomology}(0)`
+carries the explicit map $`M^U \to M^V`, $`m \mapsto g \cdot m`, of the conjugation pair to
+{name}`conjMap`. -/
 @[simp]
 theorem explicitH0Iso_conjMap (g : G) (hVU : V = U.map (MulAut.conj g).toMonoidHom)
     (x : H0 U M) :
@@ -69,9 +79,9 @@ theorem explicitH0Iso_conjMap (g : G) (hVU : V = U.map (MulAut.conj g).toMonoidH
 
 variable [ContinuousSMul G M] [CompactSpace U] [CompactSpace V]
 
-/-- **Conjugation in degree one.** The comparison `H¹ ≅ continuousCohomology 1` carries the
-explicit pullback along the conjugation pair, which sends a cocycle `c` to `v ↦ g • c (g⁻¹ v g)`,
-to `conjMap`. -/
+/-- *Conjugation in degree one.* The comparison $`H^1 \cong \operatorname{continuousCohomology}(1)`
+carries the explicit pullback along the conjugation pair, which sends a cocycle $`c` to
+$`v \mapsto g \cdot c(g^{-1} v g)`, to {name}`conjMap`. -/
 @[simp]
 theorem explicitIso_conjMap (g : G) (hVU : V = U.map (MulAut.conj g).toMonoidHom)
     (x : DiscreteH1 U M) :
@@ -85,9 +95,9 @@ theorem explicitIso_conjMap (g : G) (hVU : V = U.map (MulAut.conj g).toMonoidHom
   exact explicitIso_map U M V M (conjHom U V g hVU) (DistribSMul.toAddMonoidHom M g)
     (conjHom_smul U V g hVU) x
 
-/-- **Conjugation in degree two.** The comparison `H² ≅ continuousCohomology 2` carries the
-explicit pullback along the conjugation pair, which sends a cocycle `c` to
-`(v, w) ↦ g • c (g⁻¹ v g, g⁻¹ w g)`, to `conjMap`. -/
+/-- *Conjugation in degree two.* The comparison $`H^2 \cong \operatorname{continuousCohomology}(2)`
+carries the explicit pullback along the conjugation pair, which sends a cocycle $`c` to
+$`(v, w) \mapsto g \cdot c(g^{-1} v g, g^{-1} w g)`, to {name}`conjMap`. -/
 @[simp]
 theorem explicitIso_conjMap2 (g : G) (hVU : V = U.map (MulAut.conj g).toMonoidHom)
     (x : DiscreteH2 U M) :
@@ -101,9 +111,10 @@ theorem explicitIso_conjMap2 (g : G) (hVU : V = U.map (MulAut.conj g).toMonoidHo
   exact explicitIso_map2 U M V M (conjHom U V g hVU) (DistribSMul.toAddMonoidHom M g)
     (conjHom_smul U V g hVU) x
 
-/-- **Conjugation on a normal subgroup in degree one.** For a normal subgroup `N`, the comparison
-`H¹ ≅ continuousCohomology 1` carries the explicit conjugation action `x ↦ g • x` on `H¹(N, M)`,
-which is `TauCeti.ContCohomology.explicitConj1`, to `conjNormalMap`. -/
+/-- *Conjugation on a normal subgroup in degree one.* For a normal subgroup {lean}`N`, the
+comparison $`H^1 \cong \operatorname{continuousCohomology}(1)` carries the explicit conjugation
+action $`x \mapsto g \cdot x` on $`H^1(N, M)`, which is
+{name}`TauCeti.ContCohomology.explicitConj1`, to {name}`conjNormalMap`. -/
 @[simp]
 theorem explicitIso_conjNormalMap (N : Subgroup G) [N.Normal] [CompactSpace N] (g : G)
     (x : DiscreteH1 N M) :

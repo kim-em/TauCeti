@@ -7,27 +7,30 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.ClassModule.Map
 public import TauCeti.Topology.Algebra.GroupExtension.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Naturality of pro-`p` class-module extension classes
+# Naturality of pro-$`p` class-module extension classes
 
-A continuous homomorphism `f : G → H` carrying a closed normal subgroup `V` into `W`
-induces a map `Vᵃᵇ(p) → Wᵃᵇ(p)`. If its map on quotients is a continuous isomorphism
-`e : G/V ≃ H/W`, this is a coefficient map over `H/W`, with the source conjugation action
-transported along `e`.
+A continuous homomorphism $`f : G \to H` carrying a closed normal subgroup $`V` into $`W` induces a
+map $`V^{\mathrm{ab}}(p) \to W^{\mathrm{ab}}(p)`. If its map on quotients is a continuous
+isomorphism $`e : G/V \simeq H/W`, this is a coefficient map over $`H/W`, with the source
+conjugation action transported along $`e`.
 
 The induced coefficient map carries the class of the source extension, with its quotient
-relabelled by `e`, to the class of the target extension. Thus it is onto on second
+relabelled by $`e`, to the class of the target extension. Thus it is onto on second
 cohomology whenever the target extension class generates. Neither the ambient map nor
 the coefficient map needs to be surjective. This is useful for detecting the cohomological
 image of relation-group maps arising from free profinite presentations.
 
-The comparison uses `abelianizationProPExtensionMap` and
-`ProfiniteGroupExtension.contCohomologyClass_map_eq_of_continuous_monoidHom`.
+The comparison uses {forward_lean (ns := TauCeti)}`abelianizationProPExtensionMap` and
+{name (full := TauCeti.ProfiniteGroupExtension.contCohomologyClass_map_eq_of_continuous_monoidHom)}`ProfiniteGroupExtension.contCohomologyClass_map_eq_of_continuous_monoidHom`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   (3.6.2) and the proofs of (7.4.1) and (7.4.2)(i).
 -/
 
@@ -46,7 +49,7 @@ variable (p : ℕ) {G H : Type u}
   (f : G →* H) (hf : Continuous f) (hVW : V ≤ W.comap f)
   (e : G ⧸ V ≃ₜ* H ⧸ W) (he : ∀ g : G, e (QuotientGroup.mk g) = QuotientGroup.mk (f g))
 
-/-- The induced map on pro-`p` class modules, equivariant over the target quotient.
+/-- The induced map on pro-{lean}`p` class modules, equivariant over the target quotient.
 The source action is conjugation transported along the inverse quotient isomorphism. -/
 def abelianizationProPMapEquivariant :
     letI := MulDistribMulAction.compHom (abelianizationProP p G V) e.symm.toMulEquiv.toMonoidHom
@@ -68,7 +71,7 @@ theorem abelianizationProPMapEquivariant_apply (a : abelianizationProP p G V) :
     abelianizationProPMapEquivariant p f hf hVW e he a = abelianizationProPMap p f hf hVW a :=
   (rfl)
 
-/-- The induced equivariant map of pro-`p` class modules is continuous. -/
+/-- The induced equivariant map of pro-{lean}`p` class modules is continuous. -/
 theorem continuous_abelianizationProPMapEquivariant :
     Continuous (abelianizationProPMapEquivariant p f hf hVW e he) :=
   (continuous_abelianizationProPMap p f hf hVW).congr

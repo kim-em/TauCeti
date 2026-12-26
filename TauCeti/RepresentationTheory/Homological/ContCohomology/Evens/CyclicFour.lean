@@ -10,29 +10,35 @@ public import TauCeti.Algebra.GroupAction.Trivial
 public import TauCeti.GroupTheory.GroupExtension.Of.FactorSet
 public import TauCeti.GroupTheory.GroupExtension.ZModFour
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Evens.Nontrivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Evens graph class for the cyclic group of order four
 
-For the subgroup of even elements of `Multiplicative (ZMod 4)`, the nontrivial character has a
+For the subgroup of even elements of {lean}`Multiplicative (ZMod 4)`, the nontrivial character has a
 nonzero graph class. This checks the index-two Evens class on a finite cyclic group whose subgroup
 of order two contains an involution detected by the character. The explicit class is nonzero by
-`explicitGraphClass_ne_zero_of_involution`; the comparison carries the result to Mathlib's
-canonical continuous cohomology.
+{name (full := TauCeti.ContCohomology.explicitGraphClass_ne_zero_of_involution)}`explicitGraphClass_ne_zero_of_involution`;
+the comparison carries the result to Mathlib's canonical continuous cohomology.
 
-The same graph cocycle, read multiplicatively, is a factor set on `C₄` with values in `C₂`.
+The same graph cocycle, read multiplicatively, is a factor set on $`C_4` with values in $`C_2`.
 Its twisted-product extension has a canonical lift of the generator whose fourth power is the
-nontrivial kernel element. Hence the lift has order eight and identifies the extension with `C₈`.
-This is the `C₈` normalization anchor for the index-two Evens norm.
+nontrivial kernel element. Hence the lift has order eight and identifies the extension with $`C_8`.
+This is the $`C_8` normalization anchor for the index-two Evens norm.
 
 ## Main declarations
 
-* `cyclicFourGraphFactorSet`: the graph cocycle as a multiplicative factor set.
-* `cyclicFourGraphLift_pow_four`: its canonical lift has nontrivial fourth power.
-* `cyclicEightEquivCyclicFourGraphExtension`: the resulting extension is `C₈`.
+* {forward (full := TauCeti.ContCohomology.cyclicFourGraphFactorSet)}`cyclicFourGraphFactorSet`: the
+  graph cocycle as a multiplicative factor set.
+* {forward (full := TauCeti.ContCohomology.cyclicFourGraphLift_pow_four)}`cyclicFourGraphLift_pow_four`:
+  its canonical lift has nontrivial fourth power.
+* {forward (full := TauCeti.ContCohomology.cyclicEightEquivCyclicFourGraphExtension)}`cyclicEightEquivCyclicFourGraphExtension`:
+  the resulting extension is $`C_8`.
 
 The graph formula is due to L. Evens, *A generalization of the transfer map in the cohomology of
-groups*, Trans. Amer. Math. Soc. **108** (1963), 54–65.
+groups*, Trans. Amer. Math. Soc. *108* (1963), 54–65.
 -/
 
 public section
@@ -151,7 +157,7 @@ private theorem evensExtend_cyclicFourEvenCharacter_one :
   rw [evensExtend_of_mem (Subgroup.one_mem _)]
   exact congrArg Multiplicative.toAdd (map_one cyclicFourEvenCharacter)
 
-/-- The factor set on `C₄` obtained from the Evens graph cocycle of the nontrivial character of
+/-- The factor set on $`C_4` obtained from the Evens graph cocycle of the nontrivial character of
 its index-two subgroup, using the standard generator as the element outside the subgroup. -/
 noncomputable def cyclicFourGraphFactorSet :
     FactorSet (Multiplicative (ZMod 4)) (Multiplicative (ZMod 2)) where
@@ -169,7 +175,7 @@ noncomputable def cyclicFourGraphFactorSet :
       evensB1_of_mem (Subgroup.one_mem _), evensExtend_cyclicFourEvenCharacter_one, toAdd_one,
       zero_mul]
 
-/-- The factor set of the `C₄` graph extension is the Evens graph cocycle, read
+/-- The factor set of the $`C_4` graph extension is the Evens graph cocycle, read
 multiplicatively, with the standard generator as the element outside the even subgroup. -/
 theorem cyclicFourGraphFactorSet_apply (p : Multiplicative (ZMod 4) × Multiplicative (ZMod 4)) :
     cyclicFourGraphFactorSet p = Multiplicative.ofAdd
@@ -184,10 +190,10 @@ private theorem toAdd_cyclicFourGraphFactorSet
         cyclicFourEvenCharacter p :=
   rfl
 
-/-- The central extension of `C₄` by `C₂` classified by its Evens graph cocycle. -/
+/-- The central extension of $`C_4` by $`C_2` classified by its Evens graph cocycle. -/
 abbrev CyclicFourGraphExtension := cyclicFourGraphFactorSet.Extension
 
-/-- The canonical lift of the standard generator of `C₄` to its Evens graph extension. -/
+/-- The canonical lift of the standard generator of $`C_4` to its Evens graph extension. -/
 noncomputable def cyclicFourGraphLift : CyclicFourGraphExtension :=
   cyclicFourGraphFactorSet.canonicalSection cyclicFourGenerator
 
@@ -195,13 +201,13 @@ noncomputable def cyclicFourGraphLift : CyclicFourGraphExtension :=
 @[simp] theorem cyclicFourGraphLift_left : cyclicFourGraphLift.left = 1 := by
   simp [cyclicFourGraphLift]
 
-/-- The canonical lift projects to the standard generator of `C₄`. -/
+/-- The canonical lift projects to the standard generator of $`C_4`. -/
 @[simp] theorem cyclicFourGraphLift_right :
     cyclicFourGraphLift.right = Multiplicative.ofAdd 1 := by
   simp [cyclicFourGraphLift, cyclicFourGenerator]
 
 /-! The graph cocycle is evaluated at multiples of the generator through its two Shapiro
-components at the generator: `b₁ s = 1` and `b_s s = 0`. -/
+components at the generator: $`b_1 s = 1` and $`b_s s = 0`. -/
 
 private theorem evensB1_cyclicFourGenerator :
     evensB1 cyclicFourEvenSubgroup.toSubgroup cyclicFourGenerator cyclicFourEvenCharacter
@@ -250,7 +256,7 @@ private theorem cyclicFourGraphLift_pow_three :
   rw [pow_succ, cyclicFourGraphLift_pow_two]
   ext <;> simp [cyclicFourGraphLift, ← pow_three']
 
-/-- **The fourth power of the canonical lift is the nontrivial kernel element.** -/
+/-- *The fourth power of the canonical lift is the nontrivial kernel element.* -/
 theorem cyclicFourGraphLift_pow_four :
     cyclicFourGraphLift ^ 4 = FactorSet.inl cyclicFourGraphFactorSet (Multiplicative.ofAdd 1) := by
   rw [pow_succ, cyclicFourGraphLift_pow_three]
@@ -272,7 +278,7 @@ private theorem cyclicFourGraphLift_pow_eight : cyclicFourGraphLift ^ 8 = 1 := b
   have h : (Multiplicative.ofAdd (1 : ZMod 2)) ^ 2 = 1 := by decide
   rw [h, map_one]
 
-/-- **The canonical lift of the generator of `C₄` has order eight.** The graph cocycle is
+/-- *The canonical lift of the generator of $`C_4` has order eight.* The graph cocycle is
 nonzero precisely in the first multiplication step, so the fourth power is the nontrivial kernel
 element and the eighth power is one. -/
 theorem orderOf_cyclicFourGraphLift : orderOf cyclicFourGraphLift = 8 := by
@@ -292,15 +298,15 @@ private theorem cyclicFourGraphLift_mem_zpowers (x : CyclicFourGraphExtension) :
   rw [htop]
   exact Subgroup.mem_top x
 
-/-- **The extension classified by the `C₄` Evens graph cocycle is `C₈`.** This equivalence
-sends the standard generator of `C₈` to the canonical lift of the standard generator of `C₄`.
-Together with `cyclicFourGraphLift_pow_four`, it fixes the normalization of the graph cocycle. -/
+/-- *The extension classified by the $`C_4` Evens graph cocycle is $`C_8`.* This equivalence sends
+the standard generator of $`C_8` to the canonical lift of the standard generator of $`C_4`. Together
+with {name}`cyclicFourGraphLift_pow_four`, it fixes the normalization of the graph cocycle. -/
 noncomputable def cyclicEightEquivCyclicFourGraphExtension :
     Multiplicative (ZMod 8) ≃* CyclicFourGraphExtension :=
   zmodMulEquivOfGenerator cyclicFourGraphLift_mem_zpowers
     natCard_cyclicFourGraphExtension
 
-/-- The `C₈` identification sends its standard generator to the canonical lift in the graph
+/-- The $`C_8` identification sends its standard generator to the canonical lift in the graph
 extension. -/
 @[simp]
 theorem cyclicEightEquivCyclicFourGraphExtension_generator :

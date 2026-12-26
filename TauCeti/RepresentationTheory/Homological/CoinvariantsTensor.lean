@@ -8,6 +8,9 @@ module
 public import TauCeti.RepresentationTheory.Rep.CoinvariantsTensor
 public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 public import TauCeti.Algebra.Homology.Embedding.MapExtend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor-coinvariant complexes in the coefficient variable
@@ -18,16 +21,16 @@ short exact coefficient sequences, for any complex shape and without flatness as
 on the coefficients. This supplies the short exact sequences used to compute coefficient
 connecting maps with projective resolutions.
 
-With the trivial representation `k` as coefficients, sending `x` to the class of `1 ⊗ x` is a
-chain map from the complex, with the action forgotten, onto the tensor coinvariants `(k ⊗ P)_G`
-(`HomologicalComplex.coinvariantsTensorMkChainMap`). It is natural in the complex and commutes
-with extension of complexes along embeddings of complex shapes.
+With the trivial representation $`k` as coefficients, sending $`x` to the class of $`1 \otimes x` is
+a chain map from the complex, with the action forgotten, onto the tensor coinvariants
+$`(k \otimes P)_G` ({forward}`HomologicalComplex.coinvariantsTensorMkChainMap`). It is natural in
+the complex and commutes with extension of complexes along embeddings of complex shapes.
 
 The tensor-coinvariant construction is due to Amelia Livingston in Mathlib.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Springer, 1982, Chapters I.7 and III.1.
+* K. S. Brown, _Cohomology of Groups_, Springer, 1982, Chapters I.7 and III.1.
 -/
 
 public section
@@ -74,16 +77,17 @@ theorem shortExact_map_coinvariantsTensorFunctor
   intro n
   exact hS.map_coinvariantsTensor_projective (P.X n)
 
-/-! ### The class of `1 ⊗ x` -/
+/-! ### The class of $`1 \otimes x` -/
 
 section CoinvariantsTensorMk
 
 variable (P : HomologicalComplex (Rep.{u} k G) c)
 
-/-- **The class `[1 ⊗ x]` as a chain map.** For a complex `P` of representations, sending `x` to
-the class of `1 ⊗ x` in the tensor coinvariants `(k ⊗ P)_G` with the trivial representation is a
-chain map from `P`, with the action forgotten. It is the quotient map onto the coinvariants
-(`Rep.coinvariantsMk`) after the left unitor `x ↦ 1 ⊗ x`, applied degreewise. -/
+/-- *The class $`[1 \otimes x]` as a chain map.* For a complex {lean}`P` of representations, sending
+$`x` to the class of $`1 \otimes x` in the tensor coinvariants $`(k \otimes P)_G` with the trivial
+representation is a chain map from {lean}`P`, with the action forgotten. It is the quotient map onto
+the coinvariants ({name}`Rep.coinvariantsMk`) after the left unitor $`x \mapsto 1 \otimes x`,
+applied degreewise. -/
 def coinvariantsTensorMkChainMap :
     ((forget₂ (Rep.{u} k G) (ModuleCat.{u} k)).mapHomologicalComplex c).obj P ⟶
       (((Rep.coinvariantsTensor k G).obj (Rep.trivial k G k)).mapHomologicalComplex c).obj P :=
@@ -93,7 +97,8 @@ def coinvariantsTensorMkChainMap :
       forget₂ (Rep.{u} k G) (ModuleCat.{u} k) ⟶
         (Rep.coinvariantsTensor k G).obj (Rep.trivial k G k)) c).app P
 
-/-- The chain map `coinvariantsTensorMkChainMap` sends `x` to the class of `1 ⊗ x`. -/
+/-- The chain map {name}`coinvariantsTensorMkChainMap` sends {lean}`x` to the class of
+$`1 \otimes x`. -/
 -- Not a simp lemma: `simp` first rewrites the type of the coercion on the left-hand side, through
 -- `Functor.mapHomologicalComplex_obj_X`, so the `simpNF` linter rejects it.
 theorem coinvariantsTensorMkChainMap_f_hom_apply (n : ι) (x : P.X n) :
@@ -102,7 +107,7 @@ theorem coinvariantsTensorMkChainMap_f_hom_apply (n : ι) (x : P.X n) :
   (rfl)
 
 variable {P} in
-/-- The class `[1 ⊗ x]` is natural in the complex of representations. -/
+/-- The class $`[1 \otimes x]` is natural in the complex of representations. -/
 @[reassoc]
 theorem coinvariantsTensorMkChainMap_naturality {Q : HomologicalComplex (Rep.{u} k G) c}
     (f : P ⟶ Q) :
@@ -112,8 +117,8 @@ theorem coinvariantsTensorMkChainMap_naturality {Q : HomologicalComplex (Rep.{u}
         Q.coinvariantsTensorMkChainMap :=
   (NatTrans.mapHomologicalComplex_naturality _ f).symm
 
-/-- The class `[1 ⊗ x]` commutes with the extension of complexes along an embedding of complex
-shapes. -/
+/-- The class $`[1 \otimes x]` commutes with the extension of complexes along an embedding of
+complex shapes. -/
 @[reassoc]
 theorem coinvariantsTensorMkChainMap_extend {ι' : Type*} {c' : ComplexShape ι'}
     (e : c.Embedding c') :
@@ -130,7 +135,7 @@ theorem coinvariantsTensorMkChainMap_extend {ι' : Type*} {c' : ComplexShape ι'
     rfl
   · exact (isZero_extend_X _ e i' fun i hi ↦ hi' ⟨i, hi⟩).eq_of_tgt _ _
 
-/-- The class `[1 ⊗ x]` is onto the tensor coinvariants with the trivial representation. -/
+/-- The class $`[1 \otimes x]` is onto the tensor coinvariants with the trivial representation. -/
 instance epi_coinvariantsTensorMkChainMap : Epi P.coinvariantsTensorMkChainMap :=
   epi_of_epi_f _ fun n ↦ by
     simp only [coinvariantsTensorMkChainMap, NatTrans.mapHomologicalComplex_app_f,

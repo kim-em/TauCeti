@@ -11,51 +11,57 @@ public import Mathlib.RepresentationTheory.Invariants
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Contraction
 import TauCeti.Data.Fin.Tuple.Basic
 import TauCeti.RepresentationTheory.Invariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The averaging contraction of the inhomogeneous cochains of a finite group
 
-Let `G` be a finite group whose order is invertible in the commutative ring `k`, and let `A` be a
-`k`-linear representation of `G`. Averaging an `(n + 1)`-cochain over its last argument,
-$$(hf)(g_1, \dots, g_n) = \frac{1}{|G|} \sum_{g \in G} f(g_1, \dots, g_n, g),$$
-is a contracting homotopy of the complex of inhomogeneous cochains `inhomogeneousCochains A`
-in positive degrees, in Mathlib's convention for the differential
-`inhomogeneousCochains.d`, whose first face is `g_0 • f(g_1, …, g_n)`. In degree `0` the same
-operator recovers the averaging projection `Representation.averageMap` onto the invariants.
+Let $`G` be a finite group whose order is invertible in the commutative ring $`k`, and let $`A` be a
+$`k`-linear representation of $`G`. Averaging an $`(n + 1)`-cochain over its last argument,
+$$`(hf)(g_1, \dots, g_n) = \frac{1}{|G|} \sum_{g \in G} f(g_1, \dots, g_n, g),`
+is a contracting homotopy of the complex of inhomogeneous cochains
+$`\operatorname{inhomogeneousCochains}(A)` in positive degrees, in Mathlib's convention for the
+differential {name}`inhomogeneousCochains.d`, whose first face is $`g_0 \cdot f(g_1, \ldots, g_n)`.
+In degree $`0` the same operator recovers the averaging projection {name}`Representation.averageMap`
+onto the invariants.
 
-Precisely, with the sign `(-1)^(n+1)` on the component of degree `n + 1 → n`, the identity of
-`inhomogeneousCochains A` is homotopic to the chain map that is `Representation.averageMap` in
-degree `0` and zero in positive degrees, the projection onto the invariants placed in degree `0`.
-In particular every positive-degree cocycle has an explicit primitive, `(-1)^(n+1)` times its
-average over the last argument. Both are assembled from the two identities of the average with
-the differential by `TauCeti.groupCohomology.homotopyOfDCompEq` and
-`TauCeti.inhomogeneousCochains.d_smul_of_d_comp_eq`. The vanishing of positive-degree cohomology
-that this implies is `groupCohomology.subsingleton_of_isUnit_natCard`, proved there by
-corestriction. The chain-level contraction, rather than the vanishing alone, is what a comparison
-of cochain complexes built from finite-group actions with their invariants uses.
+Precisely, with the sign $`(-1)^{n+1}` on the component of degree $`n + 1 \to n`, the identity of
+$`\operatorname{inhomogeneousCochains}(A)` is homotopic to the chain map that is
+{name}`Representation.averageMap` in degree $`0` and zero in positive degrees, the projection onto
+the invariants placed in degree $`0`. In particular every positive-degree cocycle has an explicit
+primitive, $`(-1)^{n+1}` times its average over the last argument. Both are assembled from the two
+identities of the average with the differential by {name}`TauCeti.groupCohomology.homotopyOfDCompEq`
+and {name}`TauCeti.inhomogeneousCochains.d_smul_of_d_comp_eq`. The vanishing of positive-degree
+cohomology that this implies is
+{name (scope := "TauCeti.RepresentationTheory.Homological.GroupCohomology.Corestriction")}`TauCeti.groupCohomology.subsingleton_of_isUnit_natCard`,
+proved there by corestriction. The chain-level contraction, rather than the vanishing alone, is what
+a comparison of cochain complexes built from finite-group actions with their invariants uses.
 
-The last argument is used because the last face of the differential, `f(g_0, …, g_{n-1})`, does
-not involve the action, while the translation `g ↦ g_n g` absorbs the face that multiplies `g_n`
-into the averaged variable.
+The last argument is used because the last face of the differential, $`f(g_0, \ldots, g_{n-1})`,
+does not involve the action, while the translation $`g \mapsto g_n g` absorbs the face that
+multiplies $`g_n` into the averaged variable.
 
 ## Main declarations
 
-* `TauCeti.inhomogeneousCochains.averageLast`: the average of an `(n + 1)`-cochain over its last
-  argument.
-* `TauCeti.inhomogeneousCochains.d_comp_averageLast`: `h ∘ d = d ∘ h + (-1)^n` on
-  `(n + 1)`-cochains.
-* `TauCeti.inhomogeneousCochains.d_zero_comp_averageLast`: `h ∘ d = averageMap - 1` on
-  `0`-cochains.
-* `TauCeti.inhomogeneousCochains.d_smul_averageLast_of_d_eq_zero`: the explicit primitive of a
-  positive-degree cocycle.
-* `TauCeti.groupCohomology.averageCochainMap`: the averaging projection in degree `0`, as an
-  endomorphism of `inhomogeneousCochains A`.
-* `TauCeti.groupCohomology.averagingHomotopy`: the homotopy from the identity of
-  `inhomogeneousCochains A` to `TauCeti.groupCohomology.averageCochainMap A`.
+* {forward}`TauCeti.inhomogeneousCochains.averageLast`: the average of an $`(n + 1)`-cochain over
+  its last argument.
+* {forward}`TauCeti.inhomogeneousCochains.d_comp_averageLast`: $`h \circ d = d \circ h + (-1)^n` on
+  $`(n + 1)`-cochains.
+* {forward}`TauCeti.inhomogeneousCochains.d_zero_comp_averageLast`:
+  $`h \circ d = \operatorname{averageMap} - 1` on $`0`-cochains.
+* {forward}`TauCeti.inhomogeneousCochains.d_smul_averageLast_of_d_eq_zero`: the explicit primitive
+  of a positive-degree cocycle.
+* {forward}`TauCeti.groupCohomology.averageCochainMap`: the averaging projection in degree $`0`, as
+  an endomorphism of $`\operatorname{inhomogeneousCochains}(A)`.
+* {forward}`TauCeti.groupCohomology.averagingHomotopy`: the homotopy from the identity of
+  $`\operatorname{inhomogeneousCochains}(A)` to {forward}`TauCeti.groupCohomology.averageCochainMap`
+  of $`A`.
 
 ## References
 
-* K. S. Brown, *Cohomology of groups*, Graduate Texts in Mathematics 87, Springer, 1982,
+* K. S. Brown, _Cohomology of groups_, Graduate Texts in Mathematics 87, Springer, 1982,
   Chapter III, Sections 9 and 10, for the vanishing of positive-degree cohomology of a finite
   group whose order is invertible on the coefficients.
 -/
@@ -75,8 +81,8 @@ open _root_.inhomogeneousCochains
 variable {k G : Type u} [CommRing k] [Group G] [Fintype G] [Invertible (Fintype.card G : k)]
 variable (A : Rep k G)
 
-/-- The average `x ↦ ⅟|G| • ∑ g, f (Fin.snoc x g)` of an `(n + 1)`-cochain `f` over its last
-argument, an `n`-cochain. -/
+/-- The average $`x \mapsto \frac{1}{|G|} \sum_g f(\operatorname{snoc}(x, g))` (with
+{name}`Fin.snoc`) of an $`(n + 1)`-cochain $`f` over its last argument, an {lean}`n`-cochain. -/
 def averageLast (n : ℕ) :
     ModuleCat.of k ((Fin (n + 1) → G) → A) ⟶ ModuleCat.of k ((Fin n → G) → A) :=
   ModuleCat.ofHom
@@ -95,8 +101,8 @@ theorem averageLast_hom_apply (n : ℕ) (f : ModuleCat.of k ((Fin (n + 1) → G)
     (averageLast A n).hom f x = ⅟(Fintype.card G : k) • ∑ g : G, f (Fin.snoc x g) :=
   (rfl)
 
-/-- **Averaging over the last argument is a homotopy relation with the differential.** On
-`(n + 1)`-cochains, `h ∘ d = d ∘ h + (-1)^n`. -/
+/-- *Averaging over the last argument is a homotopy relation with the differential.* On
+$`(n + 1)`-cochains, $`h \circ d = d \circ h + (-1)^n`. -/
 theorem d_comp_averageLast (n : ℕ) :
     d A (n + 1) ≫ averageLast A (n + 1) = averageLast A n ≫ d A n + (-1 : k) ^ n • 𝟙 _ := by
   ext f y
@@ -134,8 +140,8 @@ theorem d_comp_averageLast (n : ℕ) :
     mul_comm (⅟(Fintype.card G : k))]
   abel
 
-/-- **Averaging over the last argument of a coboundary of degree one.** On `0`-cochains,
-`h ∘ d` is the averaging projection minus the identity. -/
+/-- *Averaging over the last argument of a coboundary of degree one.* On $`0`-cochains,
+$`h \circ d` is the averaging projection minus the identity. -/
 theorem d_zero_comp_averageLast :
     d A 0 ≫ averageLast A 0 = ModuleCat.ofHom (A.ρ.averageMap.compLeft (Fin 0 → G)) - 𝟙 _ := by
   refine ModuleCat.hom_ext (LinearMap.ext fun f => funext fun y => ?_)
@@ -146,8 +152,8 @@ theorem d_zero_comp_averageLast :
   simp [averageLast, d_hom_apply, -Representation.averageMap, Representation.averageMap_apply, hy,
     Fin.snoc_zero, ← sub_eq_add_neg, Finset.sum_sub_distrib, smul_sub, hc]
 
-/-- **The explicit primitive of a positive-degree cocycle.** An `(n + 1)`-cocycle `f` is the
-coboundary of `(-1)^(n+1)` times its average over the last argument. -/
+/-- *The explicit primitive of a positive-degree cocycle.* An $`(n + 1)`-cocycle {lean}`f` is the
+coboundary of $`(-1)^{n+1}` times its average over the last argument. -/
 theorem d_smul_averageLast_of_d_eq_zero {n : ℕ} {f : ModuleCat.of k ((Fin (n + 1) → G) → A)}
     (hf : (d A (n + 1)).hom f = 0) :
     (d A n).hom ((-1 : k) ^ (n + 1) • (averageLast A n).hom f) = f :=
@@ -162,33 +168,34 @@ open _root_.groupCohomology _root_.inhomogeneousCochains TauCeti.inhomogeneousCo
 variable {k G : Type u} [CommRing k] [Group G] [Fintype G] [Invertible (Fintype.card G : k)]
 variable (A : Rep k G)
 
-/-- The averaging projection onto the invariants placed in degree `0`, as an endomorphism of the
-complex of inhomogeneous cochains: it is `Representation.averageMap` on `0`-cochains and zero in
-positive degrees. -/
+/-- The averaging projection onto the invariants placed in degree $`0`, as an endomorphism of the
+complex of inhomogeneous cochains: it is {name}`Representation.averageMap` on $`0`-cochains and zero
+in positive degrees. -/
 def averageCochainMap : inhomogeneousCochains A ⟶ inhomogeneousCochains A :=
   CochainComplex.ofDegreeZero _ (ModuleCat.ofHom (A.ρ.averageMap.compLeft (Fin 0 → G)))
     (comp_d_zero_eq_zero (d_comp_averageLast A) (d_zero_comp_averageLast A))
 
-/-- In degree `0`, `TauCeti.groupCohomology.averageCochainMap` is the averaging projection. -/
+/-- In degree $`0`, {name}`TauCeti.groupCohomology.averageCochainMap` is the averaging projection.
+-/
 @[simp]
 theorem averageCochainMap_f_zero :
     (averageCochainMap A).f 0 = ModuleCat.ofHom (A.ρ.averageMap.compLeft (Fin 0 → G)) :=
   CochainComplex.ofDegreeZero_f_zero _
 
-/-- In positive degrees, `TauCeti.groupCohomology.averageCochainMap` is zero. -/
+/-- In positive degrees, {name}`TauCeti.groupCohomology.averageCochainMap` is zero. -/
 @[simp]
 theorem averageCochainMap_f_succ (n : ℕ) : (averageCochainMap A).f (n + 1) = 0 :=
   CochainComplex.ofDegreeZero_f_succ _ n
 
-/-- **The averaging contraction.** The identity of the complex of inhomogeneous cochains is
-homotopic to the averaging projection onto the invariants placed in degree `0`, through the
-homotopy whose component from degree `n + 1` to degree `n` is `(-1)^(n+1)` times the average
-over the last argument (`TauCeti.groupCohomology.averagingHomotopy_hom_succ`). -/
+/-- *The averaging contraction.* The identity of the complex of inhomogeneous cochains is
+homotopic to the averaging projection onto the invariants placed in degree $`0`, through the
+homotopy whose component from degree $`n + 1` to degree $`n` is $`(-1)^{n+1}` times the average
+over the last argument ({forward}`TauCeti.groupCohomology.averagingHomotopy_hom_succ`). -/
 def averagingHomotopy : Homotopy (𝟙 (inhomogeneousCochains A)) (averageCochainMap A) :=
   homotopyOfDCompEq (d_comp_averageLast A) (d_zero_comp_averageLast A)
 
-/-- The component of `TauCeti.groupCohomology.averagingHomotopy` from degree `n + 1` to degree
-`n` is `(-1)^(n+1)` times the average over the last argument. -/
+/-- The component of {name}`TauCeti.groupCohomology.averagingHomotopy` from degree $`n + 1` to
+degree {lean}`n` is $`(-1)^{n+1}` times the average over the last argument. -/
 @[simp]
 theorem averagingHomotopy_hom_succ (n : ℕ) :
     (averagingHomotopy A).hom (n + 1) n = (-1 : k) ^ (n + 1) • averageLast A n :=

@@ -10,96 +10,106 @@ public import TauCeti.RepresentationTheory.Continuous.TopRep.EqToHom
 public import TauCeti.RepresentationTheory.Continuous.TopRep.RestrictScalars
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Functoriality
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous cohomology does not see the scalars
 
-Mathlib's `continuousCohomology n X`, for `X : TopRep k G`, is the homology of the complex of
-homogeneous cochains, a complex of topological `k`-modules built from the iterated coinduction
-`C(G, C(G, …, X.V))` and its invariants. Forgetting the scalars, that is reading `X` as a
-continuous representation on the underlying topological abelian group `X.V`, gives an object
-`TopRep.restrictScalarsInt.obj X` of `TopRep ℤ G`, and this file proves that its continuous
-cohomology is the underlying topological abelian group of the continuous cohomology of `X`:
+Mathlib's $`\operatorname{continuousCohomology}(n, X)`, for $`X \in \operatorname{TopRep}(k, G)`, is
+the homology of the complex of homogeneous cochains, a complex of topological $`k`-modules built
+from the iterated coinduction $`C(G, C(G, \ldots, V))`, with $`V` the carrier of $`X` and its
+invariants. Forgetting the scalars, that is reading $`X` as a continuous representation on the
+underlying topological abelian group {name}`TopRep.V` of $`X`, gives an object, the image of $`X`
+under {name}`TopRep.restrictScalarsInt`, of $`\operatorname{TopRep}(\mathbb{Z}, G)`, and this file
+proves that its continuous cohomology is the underlying topological abelian group of the continuous
+cohomology of $`X`:
 
-```text
-continuousCohomology n (TopRep.restrictScalarsInt.obj X)
-  ≅ TopModuleCat.restrictScalarsInt.obj (continuousCohomology n X).
-```
+$$`\operatorname{continuousCohomology}(n, \operatorname{TopRep.restrictScalarsInt}(X))
+  \cong \operatorname{TopModuleCat.restrictScalarsInt}(\operatorname{continuousCohomology}(n, X)).`
 
 The identification is available at every level of the construction, not only on cohomology: the
-coinduced resolution of the underlying additive representation is the underlying additive
-resolution (`TopRep.resolutionXRestrictScalarsIntIso`, compatible with the differentials), the
-complex of homogeneous cochains of the underlying additive representation is the image of the
-complex of homogeneous cochains under the functor forgetting the scalars
-(`TopRep.homogeneousCochainsRestrictScalarsIntIso`), and the cocycles are identified by
-`TauCeti.ContCohomology.cocyclesRestrictScalarsIntIso`. A consumer holding a cocycle of `X` can
-read it as a cocycle of the underlying additive representation and compare the two classes through
-`TauCeti.ContCohomology.π_comp_restrictScalarsIntIso_hom`.
+coinduced resolution of the underlying additive representation is the underlying additive resolution
+({forward}`TopRep.resolutionXRestrictScalarsIntIso`, compatible with the differentials), the complex
+of homogeneous cochains of the underlying additive representation is the image of the complex of
+homogeneous cochains under the functor forgetting the scalars
+({forward}`TopRep.homogeneousCochainsRestrictScalarsIntIso`), and the cocycles are identified by
+{forward}`TauCeti.ContCohomology.cocyclesRestrictScalarsIntIso`. A consumer holding a cocycle of
+$`X` can read it as a cocycle of the underlying additive representation and compare the two classes
+through {forward}`TauCeti.ContCohomology.π_comp_restrictScalarsIntIso_hom`.
 
 The point of the statement is that the calculus of continuous cohomology, with its explicit low
 degree cocycles, its long exact sequences and its comparison with discrete group cohomology, is
-developed for coefficients in `TopRep ℤ G`, in particular for the discrete modules
-`TauCeti.ofDiscreteModule ℤ G M`, while the coefficient objects of the pro-`p` theory, such as the
-trivial representation on `𝔽_p`, are objects of `TopRep (ZMod p) G` so that their cohomology is a
-vector space over `𝔽_p`. The isomorphism here, together with
-`TauCeti.ContCohomology.ofDiscreteModule_eq_restrictScalarsInt_obj`, which identifies the
-underlying additive representation of a discrete `X` with `TauCeti.ofDiscreteModule ℤ G X.V`, is
-what lets every result of the first kind be applied to coefficients of the second kind.
+developed for coefficients in $`\operatorname{TopRep}(\mathbb{Z}, G)`, in particular for the
+discrete modules {name}`TauCeti.ofDiscreteModule` with ring ℤ, group $`G` and module $`M`, while the
+coefficient objects of the pro-$`p` theory, such as the trivial representation on $`\mathbb{F}_p`,
+are objects of $`\operatorname{TopRep}(\operatorname{ZMod}(p), G)` so that their cohomology is a
+vector space over $`\mathbb{F}_p`. The isomorphism here, together with
+{forward}`TauCeti.ContCohomology.ofDiscreteModule_eq_restrictScalarsInt_obj`, which identifies the
+underlying additive representation of a discrete $`X` with the object
+{name}`TauCeti.ofDiscreteModule` built from ℤ, $`G` and the carrier of $`X`, is what lets every
+result of the first kind be applied to coefficients of the second kind.
 
 ## Main definitions
 
-* `TopRep.resolutionXRestrictScalarsIntIso`: the coinduced resolution of the underlying additive
-  representation is the underlying additive resolution.
-* `TopRep.homogeneousCochainsRestrictScalarsIntIso`: the homogeneous cochains of the underlying
-  additive representation are the image of the homogeneous cochains under forgetting the scalars.
-* `TauCeti.ContCohomology.restrictScalarsIntIso`: continuous cohomology commutes with forgetting
-  the scalars, as an isomorphism in `TopModuleCat ℤ`;
-  `TauCeti.ContCohomology.cocyclesRestrictScalarsIntIso` is the corresponding identification of
-  the cocycles.
-* `TauCeti.ContCohomology.ofDiscreteModuleRestrictScalarsIntIso`: for a discrete `X`, the
-  continuous cohomology of `ofDiscreteModule ℤ G X.V` is the underlying topological abelian group
-  of the continuous cohomology of `X`; `subsingleton_continuousCohomology_ofDiscreteModule_iff`
-  and `nontrivial_continuousCohomology_ofDiscreteModule_iff` read it on vanishing, and
-  `TauCeti.ContCohomology.ofDiscreteModuleCocyclesRestrictScalarsIntIso` is the corresponding
+* {forward}`TopRep.resolutionXRestrictScalarsIntIso`: the coinduced resolution of the underlying
+  additive representation is the underlying additive resolution.
+* {forward}`TopRep.homogeneousCochainsRestrictScalarsIntIso`: the homogeneous cochains of the
+  underlying additive representation are the image of the homogeneous cochains under forgetting the
+  scalars.
+* {forward}`TauCeti.ContCohomology.restrictScalarsIntIso`: continuous cohomology commutes with
+  forgetting the scalars, as an isomorphism in {lean}`TopModuleCat ℤ`;
+  {forward}`TauCeti.ContCohomology.cocyclesRestrictScalarsIntIso` is the corresponding
   identification of the cocycles.
+* {forward}`TauCeti.ContCohomology.ofDiscreteModuleRestrictScalarsIntIso`: for a discrete $`X`, the
+  continuous cohomology of {name}`TauCeti.ofDiscreteModule` built from ℤ, $`G` and the carrier of
+  $`X` is the underlying topological abelian group of the continuous cohomology of $`X`;
+  {forward (full := TauCeti.ContCohomology.subsingleton_continuousCohomology_ofDiscreteModule_iff)}`subsingleton_continuousCohomology_ofDiscreteModule_iff`
+  and
+  {forward (full := TauCeti.ContCohomology.nontrivial_continuousCohomology_ofDiscreteModule_iff)}`nontrivial_continuousCohomology_ofDiscreteModule_iff`
+  read it on vanishing, and
+  {forward}`TauCeti.ContCohomology.ofDiscreteModuleCocyclesRestrictScalarsIntIso` is the
+  corresponding identification of the cocycles.
 
 ## Main results
 
-* `TopRep.d_comp_resolutionXRestrictScalarsIntIso_hom`: the identification of the resolutions
-  commutes with the differentials.
-* `TauCeti.ContCohomology.π_comp_restrictScalarsIntIso_hom`: the isomorphism carries the class of
-  a cocycle to the class of the corresponding cocycle, and
-  `TauCeti.ContCohomology.cocyclesRestrictScalarsIntIso_hom_comp_map_iCycles` identifies the
-  corresponding cocycle as the same homogeneous cochain;
-  `TauCeti.ContCohomology.π_comp_ofDiscreteModuleRestrictScalarsIntIso_hom` and
-  `TauCeti.ContCohomology.iCycles_ofDiscreteModuleCocyclesRestrictScalarsIntIso_hom_apply` are
-  the corresponding statements for a discrete `X`. The additive equivalences
-  `TauCeti.ContCohomology.restrictScalarsIntEquiv`,
-  `TauCeti.ContCohomology.cocyclesRestrictScalarsIntEquiv` and
-  `TauCeti.ContCohomology.ofDiscreteModuleRestrictScalarsIntEquiv` between the carriers are the
-  isomorphisms on elements; they act through the values of the iterated function spaces
-  (`TopRep.resolutionXRestrictScalarsIntIso_succ_hom_apply`,
-  `TauCeti.ContCohomology.iCycles_cocyclesRestrictScalarsIntEquiv_zero_apply` and its analogues
-  in degrees one and two,
-  `TauCeti.ContCohomology.restrictScalarsIntEquiv_π`).
-* `TauCeti.ContCohomology.coeffMap_comp_restrictScalarsIntIso_hom`: the isomorphism is natural in
-  the representation, with respect to the coefficient maps
-  `TauCeti.ContinuousCohomology.coeffMap`;
-  `TopRep.cochainsMap_comp_homogeneousCochainsRestrictScalarsIntIso_hom` and
-  `TauCeti.ContCohomology.cocyclesMap_comp_cocyclesRestrictScalarsIntIso_hom` are the
+* {forward}`TopRep.d_comp_resolutionXRestrictScalarsIntIso_hom`: the identification of the
+  resolutions commutes with the differentials.
+* {forward}`TauCeti.ContCohomology.π_comp_restrictScalarsIntIso_hom`: the isomorphism carries the
+  class of a cocycle to the class of the corresponding cocycle, and
+  {forward}`TauCeti.ContCohomology.cocyclesRestrictScalarsIntIso_hom_comp_map_iCycles` identifies
+  the corresponding cocycle as the same homogeneous cochain;
+  {forward}`TauCeti.ContCohomology.π_comp_ofDiscreteModuleRestrictScalarsIntIso_hom` and
+  {forward}`TauCeti.ContCohomology.iCycles_ofDiscreteModuleCocyclesRestrictScalarsIntIso_hom_apply`
+  are the corresponding statements for a discrete $`X`. The additive equivalences
+  {forward}`TauCeti.ContCohomology.restrictScalarsIntEquiv`,
+  {forward}`TauCeti.ContCohomology.cocyclesRestrictScalarsIntEquiv` and
+  {forward}`TauCeti.ContCohomology.ofDiscreteModuleRestrictScalarsIntEquiv` between the carriers are
+  the isomorphisms on elements; they act through the values of the iterated function spaces
+  ({forward}`TopRep.resolutionXRestrictScalarsIntIso_succ_hom_apply`,
+  {forward}`TauCeti.ContCohomology.iCycles_cocyclesRestrictScalarsIntEquiv_zero_apply` and its
+  analogues in degrees one and two, {forward}`TauCeti.ContCohomology.restrictScalarsIntEquiv_π`).
+* {forward}`TauCeti.ContCohomology.coeffMap_comp_restrictScalarsIntIso_hom`: the isomorphism is
+  natural in the representation, with respect to the coefficient maps
+  {name}`TauCeti.ContinuousCohomology.coeffMap`;
+  {forward}`TopRep.cochainsMap_comp_homogeneousCochainsRestrictScalarsIntIso_hom` and
+  {forward}`TauCeti.ContCohomology.cocyclesMap_comp_cocyclesRestrictScalarsIntIso_hom` are the
   corresponding statements for the cochains and the cocycles.
-* `TauCeti.ContCohomology.map_comp_restrictScalarsIntIso_hom_of_hom`: the isomorphism is also
-  natural with respect to the simultaneous change of group and coefficients
-  `ContinuousCohomology.resMap phi f` along a continuous homomorphism `phi : H →ₜ* G`, with the
-  scalar-restricted coefficient map `TopRep.resRestrictScalarsIntMap phi f`. This is what
-  transfers statements about change-of-group maps, such as Shapiro's lemma, from discrete
-  `ℤ`-modules to coefficients over an arbitrary ring.
-* `TauCeti.ContCohomology.ofDiscreteModule_eq_restrictScalarsInt_obj`: for a discrete `X`, the
-  underlying additive representation is `TauCeti.ofDiscreteModule ℤ G X.V`.
+* {forward}`TauCeti.ContCohomology.map_comp_restrictScalarsIntIso_hom_of_hom`: the isomorphism is
+  also natural with respect to the simultaneous change of group and coefficients
+  {name}`ContinuousCohomology.resMap` applied to $`\phi` and $`f` along a continuous homomorphism
+  $`\phi` from $`H` to $`G`, with the scalar-restricted coefficient map
+  {forward}`TopRep.resRestrictScalarsIntMap` applied to $`\phi` and $`f`. This is what transfers
+  statements about change-of-group maps, such as Shapiro's lemma, from discrete
+  $`\mathbb{Z}`-modules to coefficients over an arbitrary ring.
+* {forward}`TauCeti.ContCohomology.ofDiscreteModule_eq_restrictScalarsInt_obj`: for a discrete $`X`,
+  the underlying additive representation is the object {name}`TauCeti.ofDiscreteModule` built from
+  ℤ, $`G` and the carrier of $`X`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Ch. I, §2: the
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Ch. I, §2: the
   cohomology of a profinite group with coefficients in a discrete module is computed by continuous
   cochains valued in the underlying abelian group; no scalars enter the construction.
 -/
@@ -118,9 +128,10 @@ variable {k : Type*} [Ring k] [TopologicalSpace k] {G : Type*} [Group G] [Topolo
 
 /-! ### The resolution -/
 
-/-- The coinduced resolution of the underlying additive representation of `X` is the underlying
-additive resolution of `X`, degree by degree: in degree `n` both sides are the representation on
-the iterated function space `C(G, C(G, …, X.V))`. -/
+/-- The coinduced resolution of the underlying additive representation of {lean}`X` is the
+underlying additive resolution of {lean}`X`, degree by degree: in degree {lean}`n` both sides are
+the representation on the iterated function space $`C(G, C(G, \ldots, V))`, with $`V` the carrier of
+$`X`. -/
 noncomputable def resolutionXRestrictScalarsIntIso (X : TopRep k G) :
     ∀ n : ℕ, resolutionX (restrictScalarsInt.obj X) n ≅ restrictScalarsInt.obj (resolutionX X n)
   | 0 => Iso.refl _
@@ -143,16 +154,18 @@ theorem resolutionXRestrictScalarsIntIso_zero_hom_apply (X : TopRep k G)
     (resolutionXRestrictScalarsIntIso X 0).hom.hom x = x :=
   (rfl)
 
-/-- In degree `n + 1` the identification of the resolutions is the coinduction of the
-identification in degree `n`, followed by the identification of the coinduced representations. -/
+/-- In degree $`n + 1` the identification of the resolutions is the coinduction of the
+identification in degree {lean}`n`, followed by the identification of the coinduced representations.
+-/
 theorem resolutionXRestrictScalarsIntIso_succ (X : TopRep k G) (n : ℕ) :
     resolutionXRestrictScalarsIntIso X (n + 1) =
       (coind₁Functor ℤ G).mapIso (resolutionXRestrictScalarsIntIso X n) ≪≫
         coind₁RestrictScalarsIntIso (resolutionX X n) :=
   (rfl)
 
-/-- In degree `n + 1` the identification of the resolutions acts on an element of the iterated
-function space `C(G, C(G, …, X.V))` by applying the identification in degree `n` to its values. -/
+/-- In degree $`n + 1` the identification of the resolutions acts on an element of the iterated
+function space $`C(G, C(G, \ldots, V))`, with $`V` the carrier of $`X` by applying the
+identification in degree {lean}`n` to its values. -/
 -- The value of the identification lies in the carrier of `restrictScalarsInt.obj _`, which is the
 -- function space `C(G, (resolutionX X n).V)` only after unfolding the functor, so the coercion to
 -- a function is spelled out.
@@ -200,8 +213,9 @@ theorem d_comp_resolutionXRestrictScalarsIntIso_hom (X : TopRep k G) (n : ℕ) :
 
 /-! ### The homogeneous cochains -/
 
-/-- The complex of homogeneous cochains of the underlying additive representation of `X` is the
-image of the complex of homogeneous cochains of `X` under the functor forgetting the scalars. -/
+/-- The complex of homogeneous cochains of the underlying additive representation of {lean}`X` is
+the image of the complex of homogeneous cochains of {lean}`X` under the functor forgetting the
+scalars. -/
 noncomputable def homogeneousCochainsRestrictScalarsIntIso (X : TopRep k G) :
     homogeneousCochains (restrictScalarsInt.obj X) ≅
       (TopModuleCat.restrictScalarsInt.mapHomologicalComplex _).obj (homogeneousCochains X) :=
@@ -216,16 +230,16 @@ noncomputable def homogeneousCochainsRestrictScalarsIntIso (X : TopRep k G) :
         ← Functor.map_comp_assoc, ← d_comp_resolutionXRestrictScalarsIntIso_hom,
         Functor.map_comp_assoc])
 
-/-- The component in degree `n` of `homogeneousCochainsRestrictScalarsIntIso` is the identification
-of the invariants of the identified resolutions. -/
+/-- The component in degree {lean}`n` of {name}`homogeneousCochainsRestrictScalarsIntIso` is the
+identification of the invariants of the identified resolutions. -/
 theorem homogeneousCochainsRestrictScalarsIntIso_hom_f (X : TopRep k G) (n : ℕ) :
     (homogeneousCochainsRestrictScalarsIntIso X).hom.f n =
       ((invariantsFunctor ℤ G).mapIso (resolutionXRestrictScalarsIntIso X (n + 1)) ≪≫
         invariantsRestrictScalarsIntIso (resolutionX X (n + 1))).hom :=
   (rfl)
 
-/-- On elements, the identification of the homogeneous cochains in degree `n` is the identification
-of the resolutions in degree `n + 1` on the underlying invariant elements. -/
+/-- On elements, the identification of the homogeneous cochains in degree {lean}`n` is the
+identification of the resolutions in degree $`n + 1` on the underlying invariant elements. -/
 theorem coe_homogeneousCochainsRestrictScalarsIntIso_hom_f (X : TopRep k G) (n : ℕ)
     (u : (homogeneousCochains (restrictScalarsInt.obj X)).X n) :
     ((homogeneousCochainsRestrictScalarsIntIso X).hom.f n u).val =
@@ -242,8 +256,8 @@ open ContinuousCohomology
 variable {X Y : TopRep k G} (f : X ⟶ Y)
 
 /-- The identification of the resolutions is natural in the representation: on the elements of
-the resolutions, the map induced by the underlying additive map of `f` is the map induced by
-`f`. -/
+the resolutions, the map induced by the underlying additive map of {lean}`f` is the map induced by
+{lean}`f`. -/
 theorem resolutionXRestrictScalarsIntIso_hom_resolutionMap_apply (i : ℕ)
     (v : (resolutionX (restrictScalarsInt.obj X) i).V) :
     (resolutionXRestrictScalarsIntIso Y i).hom.hom
@@ -299,24 +313,24 @@ variable {k : Type*} [Ring k] [TopologicalSpace k] {G : Type*} [Group G] [Topolo
 
 /-! ### Continuous cohomology -/
 
-/-- **Continuous cohomology does not see the scalars.** The continuous cohomology of the
-underlying additive representation of `X` is the underlying topological abelian group of the
-continuous cohomology of `X`. -/
+/-- *Continuous cohomology does not see the scalars.* The continuous cohomology of the
+underlying additive representation of {lean}`X` is the underlying topological abelian group of the
+continuous cohomology of {lean}`X`. -/
 noncomputable def restrictScalarsIntIso :
     continuousCohomology n (restrictScalarsInt.obj X) ≅
       TopModuleCat.restrictScalarsInt.obj (continuousCohomology n X) :=
   HomologicalComplex.homologyMapIso (homogeneousCochainsRestrictScalarsIntIso X) n ≪≫
     ((homogeneousCochains X).sc n).mapHomologyIso TopModuleCat.restrictScalarsInt
 
-/-- The cocycles of the underlying additive representation of `X` are the underlying topological
-abelian group of the cocycles of `X`. -/
+/-- The cocycles of the underlying additive representation of {lean}`X` are the underlying
+topological abelian group of the cocycles of {lean}`X`. -/
 noncomputable def cocyclesRestrictScalarsIntIso :
     cocycles (restrictScalarsInt.obj X) n ≅ TopModuleCat.restrictScalarsInt.obj (cocycles X n) :=
   HomologicalComplex.cyclesMapIso (homogeneousCochainsRestrictScalarsIntIso X) n ≪≫
     ((homogeneousCochains X).sc n).mapCyclesIso TopModuleCat.restrictScalarsInt
 
-/-- Under `cocyclesRestrictScalarsIntIso`, a cocycle corresponds to the same homogeneous cochain,
-read through `homogeneousCochainsRestrictScalarsIntIso`. -/
+/-- Under {name}`cocyclesRestrictScalarsIntIso`, a cocycle corresponds to the same homogeneous
+cochain, read through {name}`homogeneousCochainsRestrictScalarsIntIso`. -/
 @[reassoc (attr := simp)]
 theorem cocyclesRestrictScalarsIntIso_hom_comp_map_iCycles :
     (cocyclesRestrictScalarsIntIso X n).hom ≫
@@ -331,8 +345,8 @@ theorem cocyclesRestrictScalarsIntIso_hom_comp_map_iCycles :
       TopModuleCat.restrictScalarsInt)).trans
     (HomologicalComplex.cyclesMap_i (homogeneousCochainsRestrictScalarsIntIso X).hom n)
 
-/-- `restrictScalarsIntIso` carries the class of a cocycle of the underlying additive
-representation to the class of the corresponding cocycle of `X`. -/
+/-- {name}`restrictScalarsIntIso` carries the class of a cocycle of the underlying additive
+representation to the class of the corresponding cocycle of {lean}`X`. -/
 @[reassoc (attr := simp)]
 theorem π_comp_restrictScalarsIntIso_hom :
     π (restrictScalarsInt.obj X) n ≫ (restrictScalarsIntIso X n).hom =
@@ -344,39 +358,40 @@ theorem π_comp_restrictScalarsIntIso_hom :
     (congrArg (_ ≫ ·) (((homogeneousCochains X).sc n).homologyπ_comp_mapHomologyIso_hom
       TopModuleCat.restrictScalarsInt)).trans (Category.assoc _ _ _).symm
 
-/-- The cocycles of the underlying additive representation of `X` are the cocycles of `X`, as an
-additive equivalence between the carriers. -/
+/-- The cocycles of the underlying additive representation of {lean}`X` are the cocycles of
+{lean}`X`, as an additive equivalence between the carriers. -/
 noncomputable def cocyclesRestrictScalarsIntEquiv :
     cocycles (restrictScalarsInt.obj X) n ≃+ cocycles X n :=
   (cocyclesRestrictScalarsIntIso X n).toContinuousLinearEquiv.toAddEquiv
 
-/-- The additive equivalence `cocyclesRestrictScalarsIntEquiv` is `cocyclesRestrictScalarsIntIso`
-on elements. -/
+/-- The additive equivalence {name}`cocyclesRestrictScalarsIntEquiv` is
+{name}`cocyclesRestrictScalarsIntIso` on elements. -/
 theorem cocyclesRestrictScalarsIntEquiv_apply (v : cocycles (restrictScalarsInt.obj X) n) :
     cocyclesRestrictScalarsIntEquiv X n v = (cocyclesRestrictScalarsIntIso X n).hom v :=
   (rfl)
 
-/-- The continuous cohomology of the underlying additive representation of `X` is the continuous
-cohomology of `X`, as an additive equivalence between the carriers. -/
+/-- The continuous cohomology of the underlying additive representation of {lean}`X` is the
+continuous cohomology of {lean}`X`, as an additive equivalence between the carriers. -/
 noncomputable def restrictScalarsIntEquiv :
     continuousCohomology n (restrictScalarsInt.obj X) ≃+ continuousCohomology n X :=
   (restrictScalarsIntIso X n).toContinuousLinearEquiv.toAddEquiv
 
-/-- The additive equivalence `restrictScalarsIntEquiv` is `restrictScalarsIntIso` on elements. -/
+/-- The additive equivalence {name}`restrictScalarsIntEquiv` is {name}`restrictScalarsIntIso` on
+elements. -/
 theorem restrictScalarsIntEquiv_apply (a : continuousCohomology n (restrictScalarsInt.obj X)) :
     restrictScalarsIntEquiv X n a = (restrictScalarsIntIso X n).hom a :=
   (rfl)
 
-/-- `restrictScalarsIntEquiv` carries the class of a cocycle of the underlying additive
-representation to the class of the corresponding cocycle of `X`. -/
+/-- {name}`restrictScalarsIntEquiv` carries the class of a cocycle of the underlying additive
+representation to the class of the corresponding cocycle of {lean}`X`. -/
 @[simp]
 theorem restrictScalarsIntEquiv_π (v : cocycles (restrictScalarsInt.obj X) n) :
     restrictScalarsIntEquiv X n (π (restrictScalarsInt.obj X) n v) =
       π X n (cocyclesRestrictScalarsIntEquiv X n v) :=
   congr($(π_comp_restrictScalarsIntIso_hom X n) v)
 
-/-- Under `cocyclesRestrictScalarsIntEquiv`, the underlying homogeneous cochain of a cocycle is
-carried by the identification of the resolutions. -/
+/-- Under {name}`cocyclesRestrictScalarsIntEquiv`, the underlying homogeneous cochain of a cocycle
+is carried by the identification of the resolutions. -/
 theorem coe_iCycles_cocyclesRestrictScalarsIntEquiv (v : cocycles (restrictScalarsInt.obj X) n) :
     ((homogeneousCochains X).iCycles n (cocyclesRestrictScalarsIntEquiv X n v)).val =
       (resolutionXRestrictScalarsIntIso X (n + 1)).hom.hom
@@ -387,8 +402,8 @@ theorem coe_iCycles_cocyclesRestrictScalarsIntEquiv (v : cocycles (restrictScala
     congr($(cocyclesRestrictScalarsIntIso_hom_comp_map_iCycles X n) v)
   rw [h, coe_homogeneousCochainsRestrictScalarsIntIso_hom_f]
 
-/-- In degree zero, `cocyclesRestrictScalarsIntEquiv` does not change the values of a homogeneous
-cocycle: both sides are the function `C(G, X.V)` underlying the cocycle. -/
+/-- In degree zero, {name}`cocyclesRestrictScalarsIntEquiv` does not change the values of a
+homogeneous cocycle: both sides are the function {lean}`C(G, X.V)` underlying the cocycle. -/
 theorem iCycles_cocyclesRestrictScalarsIntEquiv_zero_apply
     (v : cocycles (restrictScalarsInt.obj X) 0) (g₀ : G) :
     ((homogeneousCochains X).iCycles 0 (cocyclesRestrictScalarsIntEquiv X 0 v)).val g₀ =
@@ -398,8 +413,8 @@ theorem iCycles_cocyclesRestrictScalarsIntEquiv_zero_apply
     ((resolutionXRestrictScalarsIntIso_succ_hom_apply X 0 _ g₀).trans
       (resolutionXRestrictScalarsIntIso_zero_hom_apply X _))
 
-/-- In degree one, `cocyclesRestrictScalarsIntEquiv` does not change the values of a homogeneous
-cocycle: both sides are the function `C(G, C(G, X.V))` underlying the cocycle. -/
+/-- In degree one, {name}`cocyclesRestrictScalarsIntEquiv` does not change the values of a
+homogeneous cocycle: both sides are the function {lean}`C(G, C(G, X.V))` underlying the cocycle. -/
 -- Not a `simp` lemma: the carriers of the cocycles sit in the implicit arguments of `Subtype.val`,
 -- where `simp` unfolds `(homogeneousCochains _).X 1` before matching; use it with `rw`.
 theorem iCycles_cocyclesRestrictScalarsIntEquiv_one_apply
@@ -416,8 +431,8 @@ theorem iCycles_cocyclesRestrictScalarsIntEquiv_one_apply
       ((resolutionXRestrictScalarsIntIso_succ_hom_apply X 0 _ g₁).trans
         (resolutionXRestrictScalarsIntIso_zero_hom_apply X _)))
 
-/-- In degree two, `cocyclesRestrictScalarsIntEquiv` does not change the values of a homogeneous
-cocycle. -/
+/-- In degree two, {name}`cocyclesRestrictScalarsIntEquiv` does not change the values of a
+homogeneous cocycle. -/
 theorem iCycles_cocyclesRestrictScalarsIntEquiv_two_apply
     (v : cocycles (restrictScalarsInt.obj X) 2) (g₀ g₁ g₂ : G) :
     ((homogeneousCochains X).iCycles 2 (cocyclesRestrictScalarsIntEquiv X 2 v)).val g₀ g₁ g₂ =
@@ -437,8 +452,8 @@ theorem iCycles_cocyclesRestrictScalarsIntEquiv_two_apply
 variable {X} {Y : TopRep k G} (f : X ⟶ Y)
 
 /-- The identification of the cocycles is natural in the representation: on cocycles, the map
-induced by the underlying additive map of `f` is the underlying additive map of the map induced
-by `f`. -/
+induced by the underlying additive map of {lean}`f` is the underlying additive map of the map
+induced by {lean}`f`. -/
 @[reassoc (attr := simp)]
 theorem cocyclesMap_comp_cocyclesRestrictScalarsIntIso_hom :
     cocyclesResMap (ContinuousMonoidHom.id G) (restrictScalarsInt.map f) n ≫
@@ -465,9 +480,10 @@ theorem cocyclesMap_comp_cocyclesRestrictScalarsIntIso_hom :
           (cochainsResMap (ContinuousMonoidHom.id G) f)) TopModuleCat.restrictScalarsInt)).trans
         (Category.assoc _ _ _).symm
 
-/-- **Continuous cohomology does not see the scalars, naturally.** The identification
-`restrictScalarsIntIso` is natural in the representation: it carries the coefficient map of the
-underlying additive map of `f` to the underlying additive map of the coefficient map of `f`. -/
+/-- *Continuous cohomology does not see the scalars, naturally.* The identification
+{name}`restrictScalarsIntIso` is natural in the representation: it carries the coefficient map of
+the underlying additive map of {lean}`f` to the underlying additive map of the coefficient map of
+{lean}`f`. -/
 @[reassoc (attr := simp)]
 theorem coeffMap_comp_restrictScalarsIntIso_hom :
     coeffMap (restrictScalarsInt.map f) n ≫ (restrictScalarsIntIso Y n).hom =
@@ -595,19 +611,20 @@ variable {k : Type*} [Ring k] [TopologicalSpace k] {G : Type*} [Monoid G]
 
 attribute [local instance] TopRep.distribMulAction
 
-/-- For a discrete `X`, the operators of the underlying additive representation of `X` are those
-of the object attached by the discrete coefficient dictionary to `X.V` with the action read off
-from `X`. -/
+/-- For a discrete {lean}`X`, the operators of the underlying additive representation of {lean}`X`
+are those of the object attached by the discrete coefficient dictionary to {lean}`X.V` with the
+action read off from {lean}`X`. -/
 theorem ofDiscreteModule_ρ_eq_restrictScalarsInt_obj_ρ (X : TopRep k G) [DiscreteTopology X.V] :
     (ofDiscreteModule ℤ G X.V).ρ = (restrictScalarsInt.obj X).ρ :=
   DFunLike.ext _ _ fun g ↦ ContinuousLinearMap.ext fun (x : X.V) ↦
     ((ofDiscreteModule_ρ_apply_apply (R := ℤ) g x).trans
       (TopRep.distribMulAction_smul X g x)).trans (restrictScalarsInt_obj_ρ_apply X g x).symm
 
-/-- For a discrete `X`, the underlying additive representation of `X` is the object attached by
-the discrete coefficient dictionary to `X.V` with the action read off from `X`. Together with
-`restrictScalarsIntIso`, this applies every statement about the coefficients
-`TauCeti.ofDiscreteModule ℤ G M` to the continuous cohomology of `X`. -/
+/-- For a discrete {lean}`X`, the underlying additive representation of {lean}`X` is the object
+attached by the discrete coefficient dictionary to {lean}`X.V` with the action read off from
+{lean}`X`. Together with {name}`restrictScalarsIntIso`, this applies every statement about the
+coefficients {name}`TauCeti.ofDiscreteModule` with ring ℤ, group $`G` and module $`M` to the
+continuous cohomology of {lean}`X`. -/
 theorem ofDiscreteModule_eq_restrictScalarsInt_obj (X : TopRep k G) [DiscreteTopology X.V] :
     ofDiscreteModule ℤ G X.V = restrictScalarsInt.obj X :=
   -- This is not `ofDiscreteModule_eq_self (restrictScalarsInt.obj X)`: that statement carries the
@@ -636,17 +653,17 @@ attribute [local instance] TopRep.distribMulAction
 variable {k : Type*} [Ring k] [TopologicalSpace k] {G : Type*} [Group G] [TopologicalSpace G]
   [IsTopologicalGroup G] (X : TopRep k G) [DiscreteTopology X.V] (n : ℕ)
 
-/-- **The continuous cohomology of a discrete representation over any scalars is that of its
-carrier as a discrete `ℤ`-module**, with the action read off from `X`: the composite of
-`ofDiscreteModule_eq_restrictScalarsInt_obj` and `restrictScalarsIntIso`. -/
+/-- *The continuous cohomology of a discrete representation over any scalars is that of its carrier
+as a discrete $`\mathbb{Z}`-module*, with the action read off from {lean}`X`: the composite of
+{name}`ofDiscreteModule_eq_restrictScalarsInt_obj` and {name}`restrictScalarsIntIso`. -/
 noncomputable def ofDiscreteModuleRestrictScalarsIntIso :
     continuousCohomology n (ofDiscreteModule ℤ G X.V) ≅
       TopModuleCat.restrictScalarsInt.obj (continuousCohomology n X) :=
   eqToIso (congrArg (continuousCohomology n) (ofDiscreteModule_eq_restrictScalarsInt_obj X)) ≪≫
     restrictScalarsIntIso X n
 
-/-- The morphism of `ofDiscreteModuleRestrictScalarsIntIso` is the coefficient transport followed
-by the scalar-restriction isomorphism. -/
+/-- The morphism of {name}`ofDiscreteModuleRestrictScalarsIntIso` is the coefficient transport
+followed by the scalar-restriction isomorphism. -/
 theorem ofDiscreteModuleRestrictScalarsIntIso_hom :
     (ofDiscreteModuleRestrictScalarsIntIso X n).hom =
       eqToHom (congrArg (continuousCohomology n)
@@ -654,14 +671,15 @@ theorem ofDiscreteModuleRestrictScalarsIntIso_hom :
         (restrictScalarsIntIso X n).hom := by
   rw [ofDiscreteModuleRestrictScalarsIntIso, Iso.trans_hom, eqToIso.hom]
 
-/-- The continuous cohomology of the carrier of a discrete `X` as a discrete `ℤ`-module is the
-continuous cohomology of `X`, as an additive equivalence between the carriers. -/
+/-- The continuous cohomology of the carrier of a discrete {lean}`X` as a discrete
+$`\mathbb{Z}`-module is the continuous cohomology of {lean}`X`, as an additive equivalence between
+the carriers. -/
 noncomputable def ofDiscreteModuleRestrictScalarsIntEquiv :
     continuousCohomology n (ofDiscreteModule ℤ G X.V) ≃+ continuousCohomology n X :=
   (ofDiscreteModuleRestrictScalarsIntIso X n).toContinuousLinearEquiv.toAddEquiv
 
-/-- `ofDiscreteModuleRestrictScalarsIntEquiv` is the transport along the equality of objects
-followed by `restrictScalarsIntEquiv`. -/
+/-- {name}`ofDiscreteModuleRestrictScalarsIntEquiv` is the transport along the equality of objects
+followed by {name}`restrictScalarsIntEquiv`. -/
 theorem ofDiscreteModuleRestrictScalarsIntEquiv_apply
     (a : continuousCohomology n (ofDiscreteModule ℤ G X.V)) :
     ofDiscreteModuleRestrictScalarsIntEquiv X n a =
@@ -669,16 +687,16 @@ theorem ofDiscreteModuleRestrictScalarsIntEquiv_apply
         (ofDiscreteModule_eq_restrictScalarsInt_obj X)) a) :=
   (rfl)
 
-/-- The cocycles of the carrier of a discrete `X` as a discrete `ℤ`-module are the underlying
-topological abelian group of the cocycles of `X`: the composite of
-`ofDiscreteModule_eq_restrictScalarsInt_obj` and `cocyclesRestrictScalarsIntIso`. -/
+/-- The cocycles of the carrier of a discrete {lean}`X` as a discrete $`\mathbb{Z}`-module are the
+underlying topological abelian group of the cocycles of {lean}`X`: the composite of
+{name}`ofDiscreteModule_eq_restrictScalarsInt_obj` and {name}`cocyclesRestrictScalarsIntIso`. -/
 noncomputable def ofDiscreteModuleCocyclesRestrictScalarsIntIso :
     cocycles (ofDiscreteModule ℤ G X.V) n ≅ TopModuleCat.restrictScalarsInt.obj (cocycles X n) :=
   eqToIso (congrArg (cocycles · n) (ofDiscreteModule_eq_restrictScalarsInt_obj X)) ≪≫
     cocyclesRestrictScalarsIntIso X n
 
-/-- `ofDiscreteModuleCocyclesRestrictScalarsIntIso` is the transport along the equality of objects
-followed by `cocyclesRestrictScalarsIntEquiv`. -/
+/-- {name}`ofDiscreteModuleCocyclesRestrictScalarsIntIso` is the transport along the equality of
+objects followed by {name}`cocyclesRestrictScalarsIntEquiv`. -/
 theorem ofDiscreteModuleCocyclesRestrictScalarsIntIso_hom_apply
     (w : cocycles (ofDiscreteModule ℤ G X.V) n) :
     (ofDiscreteModuleCocyclesRestrictScalarsIntIso X n).hom w =
@@ -686,8 +704,8 @@ theorem ofDiscreteModuleCocyclesRestrictScalarsIntIso_hom_apply
         (ofDiscreteModule_eq_restrictScalarsInt_obj X)) w) :=
   (rfl)
 
-/-- `ofDiscreteModuleRestrictScalarsIntIso` carries the class of a cocycle of the carrier to the
-class of the corresponding cocycle of `X`. -/
+/-- {name}`ofDiscreteModuleRestrictScalarsIntIso` carries the class of a cocycle of the carrier to
+the class of the corresponding cocycle of {lean}`X`. -/
 @[reassoc (attr := simp)]
 theorem π_comp_ofDiscreteModuleRestrictScalarsIntIso_hom :
     π (ofDiscreteModule ℤ G X.V) n ≫ (ofDiscreteModuleRestrictScalarsIntIso X n).hom =
@@ -705,16 +723,16 @@ theorem π_comp_ofDiscreteModuleRestrictScalarsIntIso_hom :
     key (ofDiscreteModule_eq_restrictScalarsInt_obj X), Category.assoc,
     π_comp_restrictScalarsIntIso_hom, Category.assoc]
 
-/-- `ofDiscreteModuleRestrictScalarsIntEquiv` carries the class of a cocycle of the carrier to the
-class of the corresponding cocycle of `X`. -/
+/-- {name}`ofDiscreteModuleRestrictScalarsIntEquiv` carries the class of a cocycle of the carrier to
+the class of the corresponding cocycle of {lean}`X`. -/
 @[simp]
 theorem ofDiscreteModuleRestrictScalarsIntEquiv_π (w : cocycles (ofDiscreteModule ℤ G X.V) n) :
     ofDiscreteModuleRestrictScalarsIntEquiv X n (π (ofDiscreteModule ℤ G X.V) n w) =
       π X n ((ofDiscreteModuleCocyclesRestrictScalarsIntIso X n).hom w) :=
   congr($(π_comp_ofDiscreteModuleRestrictScalarsIntIso_hom X n) w)
 
-/-- In degree one, `ofDiscreteModuleCocyclesRestrictScalarsIntIso` does not change the values of
-a homogeneous cocycle. -/
+/-- In degree one, {name}`ofDiscreteModuleCocyclesRestrictScalarsIntIso` does not change the values
+of a homogeneous cocycle. -/
 -- Not a `simp` lemma, for the same reason as `iCycles_cocyclesRestrictScalarsIntEquiv_one_apply`.
 theorem iCycles_ofDiscreteModuleCocyclesRestrictScalarsIntIso_hom_apply
     (w : cocycles (ofDiscreteModule ℤ G X.V) 1) (g₀ g₁ : G) :
@@ -735,8 +753,8 @@ theorem iCycles_ofDiscreteModuleCocyclesRestrictScalarsIntIso_hom_apply
     rfl
   exact key X.ρ.restrictScalarsInt (ofDiscreteModule_ρ_eq_restrictScalarsInt_obj_ρ X)
 
-/-- In degree two, `ofDiscreteModuleCocyclesRestrictScalarsIntIso` does not change the values of
-a homogeneous cocycle. -/
+/-- In degree two, {name}`ofDiscreteModuleCocyclesRestrictScalarsIntIso` does not change the values
+of a homogeneous cocycle. -/
 -- Not a `simp` lemma, for the same reason as `iCycles_cocyclesRestrictScalarsIntEquiv_one_apply`.
 theorem iCycles_ofDiscreteModuleCocyclesRestrictScalarsIntIso_hom_two_apply
     (w : cocycles (ofDiscreteModule ℤ G X.V) 2) (g₀ g₁ g₂ : G) :
@@ -756,15 +774,15 @@ theorem iCycles_ofDiscreteModuleCocyclesRestrictScalarsIntIso_hom_two_apply
     simp only [eqToHom_refl, CategoryTheory.id_apply, cast_eq]
   exact (hev _ (ofDiscreteModule_eq_restrictScalarsInt_obj X)).trans (cast_eq _ _)
 
-/-- `Hⁿ(G, X)` vanishes exactly when the `ℤ`-cohomology of the carrier of the discrete `X`
-vanishes. -/
+/-- $`H^n(G, X)` vanishes exactly when the $`\mathbb{Z}`-cohomology of the carrier of the discrete
+{lean}`X` vanishes. -/
 theorem subsingleton_continuousCohomology_ofDiscreteModule_iff :
     Subsingleton (continuousCohomology n (ofDiscreteModule ℤ G X.V)) ↔
       Subsingleton (continuousCohomology n X) :=
   (ofDiscreteModuleRestrictScalarsIntIso X n).toContinuousLinearEquiv.toEquiv.subsingleton_congr
 
-/-- `Hⁿ(G, X)` is nontrivial exactly when the `ℤ`-cohomology of the carrier of the discrete `X`
-is nontrivial. -/
+/-- $`H^n(G, X)` is nontrivial exactly when the $`\mathbb{Z}`-cohomology of the carrier of the
+discrete {lean}`X` is nontrivial. -/
 theorem nontrivial_continuousCohomology_ofDiscreteModule_iff :
     Nontrivial (continuousCohomology n (ofDiscreteModule ℤ G X.V)) ↔
       Nontrivial (continuousCohomology n X) :=

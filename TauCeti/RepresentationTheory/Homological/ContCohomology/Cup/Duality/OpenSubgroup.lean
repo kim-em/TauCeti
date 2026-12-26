@@ -11,93 +11,112 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Shapir
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ProjectionFormula
 
 import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The evaluation pairings and an open subgroup: restriction, corestriction and Shapiro
 
-Let `U` be an open subgroup of finite index of a topological group `G`, let `M` be a finite discrete
-`G`-module and `N` a discrete `G`-module. The evaluation pairings
-`⟨-, -⟩_G : Hⁱ(G, Hom(M, N)) × H²⁻ⁱ(G, M) → H²(G, N)` of
-`TauCeti/RepresentationTheory/Homological/ContCohomology/Cup/Duality/Basic.lean` are compatible
-with the change of group to `U` in three ways.
+Let $`U` be an open subgroup of finite index of a topological group $`G`, let $`M` be a finite
+discrete $`G`-module and $`N` a discrete $`G`-module. The evaluation pairings
+$`\langle-, -\rangle_G : H^i(G, \operatorname{Hom}(M, N)) \times H^{2-i}(G, M) \to H^2(G, N)` of
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Duality.Basic` are compatible
+with the change of group to $`U` in three ways.
 
-* **Restriction preserves them**: `res ⟨φ, b⟩_G = ⟨res φ, res b⟩_U`. The restriction of a class of
-  `Hⁱ(G, InternalHom G M N)` is a class of `Hⁱ(U, InternalHom G M N)`, the internal hom of the
-  `G`-modules with the restricted action; `TauCeti.InternalHom.restrict` identifies that module with
-  the internal hom `InternalHom U M N` of the `U`-modules, and on it the `U`-pairing is the cup
-  along the evaluation pairing of `G` (`explicitDualityPairing02_explicitCoeff0_restrict` and its
-  two companions).
-* **Restriction and corestriction are adjoint**: `cor ⟨res φ, b⟩_U = ⟨φ, cor b⟩_G`, the projection
-  formula for the evaluation pairings. A class of `U` paired against a restricted class of `G` is
-  detected, after corestriction, by the pairing of `G`; this is the identity through which the
-  duality of an open subgroup is compared with that of the ambient group.
-* **Shapiro's lemma transports them**: for a discrete `U`-module `A` and `G` profinite, the dual of
-  the coinduced module `Coind_U^G A` is again coinduced,
-  `Hom(Coind_U^G A, N) ≅ Coind_U^G Hom(A, N)` through `TauCeti.DiscreteCoind.toInternalHom` (a
-  bijection when the conjugation action of `U` on `Hom(A, N)` is continuous, as it is for a finite
-  `A`), and Shapiro's lemma identifies the cohomology of both coinduced modules with that of `U`.
-  Under these identifications the `(1,1)` evaluation pairing of `G` is the corestriction of the
-  evaluation pairing of `U`:
+* *Restriction preserves them*:
+  $`\operatorname{res}\langle \varphi, b\rangle_G = \langle \operatorname{res}\varphi, \operatorname{res} b\rangle_U`.
+  The restriction of a class of $`H^i(G, \operatorname{InternalHom}(G, M, N))` is a class of
+  $`H^i(U, \operatorname{InternalHom}(G, M, N))`, the internal hom of the $`G`-modules with the
+  restricted action; {name}`TauCeti.InternalHom.restrict` identifies that module with the internal
+  hom $`\operatorname{InternalHom}(U, M, N)` of the $`U`-modules, and on it the $`U`-pairing is the
+  cup along the evaluation pairing of $`G`
+  ({forward (full := TauCeti.ContCohomology.explicitDualityPairing02_explicitCoeff0_restrict)}`explicitDualityPairing02_explicitCoeff0_restrict`
+  and its two companions).
+* *Restriction and corestriction are adjoint*:
+  $`\operatorname{cor}\langle \operatorname{res}\varphi, b\rangle_U = \langle \varphi, \operatorname{cor} b\rangle_G`,
+  the projection formula for the evaluation pairings. A class of $`U` paired against a restricted
+  class of $`G` is detected, after corestriction, by the pairing of $`G`; this is the identity
+  through which the duality of an open subgroup is compared with that of the ambient group.
+* *Shapiro's lemma transports them*: for a discrete $`U`-module $`A` and $`G` profinite, the dual of
+  the coinduced module $`\operatorname{Coind}_U^G A` is again coinduced,
+  $`\operatorname{Hom}(\operatorname{Coind}_U^G A, N) \cong \operatorname{Coind}_U^G \operatorname{Hom}(A, N)`
+  through {name}`TauCeti.DiscreteCoind.toInternalHom` (a bijection when the conjugation action of
+  $`U` on $`\operatorname{Hom}(A, N)` is continuous, as it is for a finite $`A`), and Shapiro's
+  lemma identifies the cohomology of both coinduced modules with that of $`U`. Under these
+  identifications the $`(1,1)` evaluation pairing of $`G` is the corestriction of the evaluation
+  pairing of $`U`:
 
-  ```text
+  ```
   ⟨toInternalHom F, x⟩_G = cor_U^G ⟨sh F, sh x⟩_U.
   ```
 
-  This is the identity through which a duality statement for the finite modules of `G` is read
-  on the open subgroup `U`: a class of `H¹(U, A)` is detected by the pairing of `U` as soon as its
-  inverse Shapiro image is detected by the pairing of `G`. The same identity holds in the `(0,2)`
-  shape, and there it says that injectivity of Tate's duality map `α₂` descends from `G` to `U`:
-  if `α₂` of `G` is injective on the coinduced module `Coind_U^G A`, then `α₂` of `U` is injective
-  on `A`, for every discrete `U`-module `A` whose internal hom `Hom(A, N)` carries a continuous
-  conjugation action.
+  This is the identity through which a duality statement for the finite modules of $`G` is read on
+  the open subgroup $`U`: a class of $`H^1(U, A)` is detected by the pairing of $`U` as soon as its
+  inverse Shapiro image is detected by the pairing of $`G`. The same identity holds in the $`(0,2)`
+  shape, and there it says that injectivity of Tate's duality map $`\alpha_2` descends from $`G` to
+  $`U`: if $`\alpha_2` of $`G` is injective on the coinduced module $`\operatorname{Coind}_U^G A`,
+  then $`\alpha_2` of $`U` is injective on $`A`, for every discrete $`U`-module $`A` whose internal
+  hom $`\operatorname{Hom}(A, N)` carries a continuous conjugation action.
 
 The first two are the specializations to the evaluation pairing of the general statements for the
 explicit cup products, compatibility with restriction from
-`TauCeti/RepresentationTheory/Homological/ContCohomology/Cup/Restriction.lean` and the projection
-formula from `TauCeti/RepresentationTheory/Homological/ContCohomology/ProjectionFormula.lean`,
-through the naturality of the cup product in the pairing. In the `(2,0)` shape the restricted class
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Restriction` and the projection
+formula from {module}`TauCeti.RepresentationTheory.Homological.ContCohomology.ProjectionFormula`,
+through the naturality of the cup product in the pairing. In the $`(2,0)` shape the restricted class
 is the degree-two one, so the projection formula used is the one with restriction on the cocycle
-factor, `TauCeti.ContCohomology.explicitCup_projection20_res_left`. For the third, the evaluation
-pairing of `G` on the coinduced modules is the trace of the pointwise evaluation pairing
-(`TauCeti.DiscreteCoind.toAddMonoidHom_toInternalHom_apply`), the cup product is natural in the
-pairing, and the corestriction of a cup product of `U` is the trace of the cup product of `G`
+factor, {name}`TauCeti.ContCohomology.explicitCup_projection20_res_left`. For the third, the
+evaluation pairing of $`G` on the coinduced modules is the trace of the pointwise evaluation pairing
+({name}`TauCeti.DiscreteCoind.toAddMonoidHom_toInternalHom_apply`), the cup product is natural in
+the pairing, and the corestriction of a cup product of $`U` is the trace of the cup product of $`G`
 along the pointwise pairing of the inverse Shapiro images
-(`TauCeti.ContCohomology.explicitCor2_explicitCup02` in the `(0,2)` shape and
-`explicitCor2_explicitCup11` in the `(1,1)` shape).
+({name}`TauCeti.ContCohomology.explicitCor2_explicitCup02` in the $`(0,2)` shape and
+{name (full := TauCeti.ContCohomology.explicitCor2_explicitCup11)}`explicitCor2_explicitCup11` in
+the $`(1,1)` shape).
 
 ## Main statements
 
-* `TauCeti.ContCohomology.explicitDualityPairing02_explicitCoeff0_restrict`,
-  `explicitDualityPairing11_explicitCoeff1_restrict` and
-  `explicitDualityPairing20_explicitCoeff2_restrict`: on the restricted internal hom, the
-  evaluation pairing of the `U`-modules is the cup along the evaluation pairing of `G`.
-* `TauCeti.ContCohomology.explicitRes2_explicitDualityPairing02`,
-  `explicitRes2_explicitDualityPairing11` and `explicitRes2_explicitDualityPairing20`:
-  **restriction preserves the evaluation pairings.**
-* `TauCeti.ContCohomology.explicitDualityPairing02_projection`,
-  `explicitDualityPairing11_projection` and `explicitDualityPairing20_projection`:
-  **the projection formula** `cor ⟨res φ, b⟩_U = ⟨φ, cor b⟩_G` for the evaluation pairings.
-* `TauCeti.ContCohomology.explicitDualityPairing11_explicitCoeff1_toInternalHom` and
-  `explicitDualityPairing02_explicitCoeff0_toInternalHom` and
-  `explicitDualityPairing20_explicitCoeff2_toInternalHom`: **the evaluation pairing of a
-  coinduced module** is the corestriction of the corresponding evaluation pairing of `U` on the
-  Shapiro images.
-* `TauCeti.ContCohomology.dualityMap0_bijective_discreteCoind_of_bijective`,
-  `dualityMap1_bijective_discreteCoind_of_bijective` and
-  `dualityMap2_bijective_discreteCoind_of_bijective`: **perfect duality is transported by
-  Shapiro's lemma** from an open subgroup to a coinduced module, when corestriction on the target
-  is bijective.
-* `TauCeti.ContCohomology.dualityMap2_injective_of_injective_discreteCoind`: **injectivity of
-  Tate's duality map `α₂` descends to an open subgroup**: if `α₂` of `G` is injective on
-  `Coind_U^G A`, then `α₂` of `U` is injective on `A`.
+* {forward}`TauCeti.ContCohomology.explicitDualityPairing02_explicitCoeff0_restrict`,
+  {forward (full := TauCeti.ContCohomology.explicitDualityPairing11_explicitCoeff1_restrict)}`explicitDualityPairing11_explicitCoeff1_restrict`
+  and
+  {forward (full := TauCeti.ContCohomology.explicitDualityPairing20_explicitCoeff2_restrict)}`explicitDualityPairing20_explicitCoeff2_restrict`:
+  on the restricted internal hom, the evaluation pairing of the $`U`-modules is the cup along the
+  evaluation pairing of $`G`.
+* {forward}`TauCeti.ContCohomology.explicitRes2_explicitDualityPairing02`,
+  {forward (full := TauCeti.ContCohomology.explicitRes2_explicitDualityPairing11)}`explicitRes2_explicitDualityPairing11`
+  and
+  {forward (full := TauCeti.ContCohomology.explicitRes2_explicitDualityPairing20)}`explicitRes2_explicitDualityPairing20`:
+  *restriction preserves the evaluation pairings.*
+* {forward}`TauCeti.ContCohomology.explicitDualityPairing02_projection`,
+  {forward (full := TauCeti.ContCohomology.explicitDualityPairing11_projection)}`explicitDualityPairing11_projection`
+  and
+  {forward (full := TauCeti.ContCohomology.explicitDualityPairing20_projection)}`explicitDualityPairing20_projection`:
+  *the projection formula*
+  $`\operatorname{cor}\langle \operatorname{res}\varphi, b\rangle_U = \langle \varphi, \operatorname{cor} b\rangle_G`
+  for the evaluation pairings.
+* {forward}`TauCeti.ContCohomology.explicitDualityPairing11_explicitCoeff1_toInternalHom` and
+  {forward (full := TauCeti.ContCohomology.explicitDualityPairing02_explicitCoeff0_toInternalHom)}`explicitDualityPairing02_explicitCoeff0_toInternalHom`
+  and
+  {forward (full := TauCeti.ContCohomology.explicitDualityPairing20_explicitCoeff2_toInternalHom)}`explicitDualityPairing20_explicitCoeff2_toInternalHom`:
+  *the evaluation pairing of a coinduced module* is the corestriction of the corresponding
+  evaluation pairing of $`U` on the Shapiro images.
+* {forward}`TauCeti.ContCohomology.dualityMap0_bijective_discreteCoind_of_bijective`,
+  {forward (full := TauCeti.ContCohomology.dualityMap1_bijective_discreteCoind_of_bijective)}`dualityMap1_bijective_discreteCoind_of_bijective`
+  and
+  {forward (full := TauCeti.ContCohomology.dualityMap2_bijective_discreteCoind_of_bijective)}`dualityMap2_bijective_discreteCoind_of_bijective`:
+  *perfect duality is transported by Shapiro's lemma* from an open subgroup to a coinduced module,
+  when corestriction on the target is bijective.
+* {forward}`TauCeti.ContCohomology.dualityMap2_injective_of_injective_discreteCoind`: *injectivity
+  of Tate's duality map $`\alpha_2` descends to an open subgroup*: if $`\alpha_2` of $`G` is
+  injective on $`\operatorname{Coind}_U^G A`, then $`\alpha_2` of $`U` is injective on $`A`.
 
 ## References
 
-* J.-P. Serre, *Structure de certains pro-p-groupes (d'après Demuškin)*, Séminaire Bourbaki 8
+* J.-P. Serre, _Structure de certains pro-p-groupes (d'après Demuškin)_, Séminaire Bourbaki 8
   (1962/63), exposé 252, §9: the duality of an open subgroup of a Demushkin group is compared
   with that of the group through restriction and corestriction, and §9.2: the cohomology of the
   open subgroup is read through the coinduced module.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.5.3)(i) and
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.5.3)(i) and
   (iv): compatibility of the cup product with restriction, and the projection formula.
 -/
 
@@ -116,8 +135,8 @@ variable (G : Type uG) [Group G] [TopologicalSpace G] [ContinuousMul G]
     [DistribMulAction G N] [ContinuousSMul G N]
   (U : Subgroup G)
 
-/-- On the restricted internal hom, the `(0,2)` evaluation pairing of the `U`-modules is the
-explicit `(0,2)` cup along the evaluation pairing of `G`. -/
+/-- On the restricted internal hom, the $`(0,2)` evaluation pairing of the {lean}`U`-modules is the
+explicit $`(0,2)` cup along the evaluation pairing of {lean}`G`. -/
 theorem explicitDualityPairing02_explicitCoeff0_restrict (a : H0 U (InternalHom G M N))
     (b : H2 U M) :
     explicitDualityPairing02 U M N
@@ -134,9 +153,10 @@ theorem explicitDualityPairing02_explicitCoeff0_restrict (a : H0 U (InternalHom 
   simp only [explicitCoeff2_id, AddMonoidHom.id_apply] at h
   rw [explicitDualityPairing02_def, ← h]
 
-/-- **Restriction preserves the `(0,2)` evaluation pairing**: `res ⟨φ, b⟩_G = ⟨res φ, res b⟩_U`,
-where the restricted invariant is read in the internal hom of the `U`-modules through
-`TauCeti.InternalHom.restrict`. -/
+/-- *Restriction preserves the $`(0,2)` evaluation pairing*:
+$`\operatorname{res}\langle \varphi, b\rangle_G = \langle \operatorname{res}\varphi, \operatorname{res} b\rangle_U`,
+where the restricted invariant is read in the internal hom of the {lean}`U`-modules through
+{name}`TauCeti.InternalHom.restrict`. -/
 @[simp]
 theorem explicitRes2_explicitDualityPairing02 (a : H0 G (InternalHom G M N)) (b : H2 G M) :
     explicitRes2 G N U (explicitDualityPairing02 G M N a b) =
@@ -158,8 +178,9 @@ variable (G : Type uG) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [DistribMulAction G N] [ContinuousSMul G N]
   (U : Subgroup G) [U.FiniteIndex] (hU : IsOpen (U : Set G))
 
-/-- **The projection formula for the `(0,2)` evaluation pairing**,
-`cor² ⟨res⁰ φ, b⟩_U = ⟨φ, cor² b⟩_G`, for an open subgroup `U` of finite index. -/
+/-- *The projection formula for the $`(0,2)` evaluation pairing*,
+$`\operatorname{cor}^2 \langle \operatorname{res}^0 \varphi, b\rangle_U = \langle \varphi, \operatorname{cor}^2 b\rangle_G`,
+for an open subgroup {lean}`U` of finite index. -/
 theorem explicitDualityPairing02_projection (a : H0 G (InternalHom G M N)) (b : H2 U M) :
     explicitCor2 G N U hU
         (explicitDualityPairing02 U M N
@@ -181,8 +202,8 @@ variable (G : Type uG) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [DistribMulAction G N] [ContinuousSMul G N]
   (U : Subgroup G)
 
-/-- On the restricted internal hom, the `(1,1)` evaluation pairing of the `U`-modules is the
-explicit `(1,1)` cup along the evaluation pairing of `G`. -/
+/-- On the restricted internal hom, the $`(1,1)` evaluation pairing of the {lean}`U`-modules is the
+explicit $`(1,1)` cup along the evaluation pairing of {lean}`G`. -/
 theorem explicitDualityPairing11_explicitCoeff1_restrict (a : H1 U (InternalHom G M N))
     (b : H1 U M) :
     explicitDualityPairing11 U M N
@@ -201,8 +222,8 @@ theorem explicitDualityPairing11_explicitCoeff1_restrict (a : H1 U (InternalHom 
   simp only [explicitCoeff2_id, explicitCoeff1_id, AddMonoidHom.id_apply] at h
   rw [explicitDualityPairing11_def, ← h]
 
-/-- On the restricted internal hom, the `(2,0)` evaluation pairing of the `U`-modules is the
-explicit `(2,0)` cup along the evaluation pairing of `G`. -/
+/-- On the restricted internal hom, the $`(2,0)` evaluation pairing of the {lean}`U`-modules is the
+explicit $`(2,0)` cup along the evaluation pairing of {lean}`G`. -/
 theorem explicitDualityPairing20_explicitCoeff2_restrict (a : H2 U (InternalHom G M N))
     (b : H0 U M) :
     explicitDualityPairing20 U M N
@@ -223,9 +244,10 @@ theorem explicitDualityPairing20_explicitCoeff2_restrict (a : H2 U (InternalHom 
   simp only [explicitCoeff2_id, AddMonoidHom.id_apply, hb] at h
   rw [explicitDualityPairing20_def, ← h]
 
-/-- **Restriction preserves the `(1,1)` evaluation pairing**: `res ⟨φ, b⟩_G = ⟨res φ, res b⟩_U`,
-where the restricted class is read in the internal hom of the `U`-modules through
-`TauCeti.InternalHom.restrict`. -/
+/-- *Restriction preserves the $`(1,1)` evaluation pairing*:
+$`\operatorname{res}\langle \varphi, b\rangle_G = \langle \operatorname{res}\varphi, \operatorname{res} b\rangle_U`,
+where the restricted class is read in the internal hom of the {lean}`U`-modules through
+{name}`TauCeti.InternalHom.restrict`. -/
 @[simp]
 theorem explicitRes2_explicitDualityPairing11 (a : H1 G (InternalHom G M N)) (b : H1 G M) :
     explicitRes2 G N U (explicitDualityPairing11 G M N a b) =
@@ -236,9 +258,10 @@ theorem explicitRes2_explicitDualityPairing11 (a : H1 G (InternalHom G M N)) (b 
   rw [explicitDualityPairing11_explicitCoeff1_restrict, explicitDualityPairing11_def,
     explicitRes2_explicitCup11]
 
-/-- **Restriction preserves the `(2,0)` evaluation pairing**: `res ⟨φ, b⟩_G = ⟨res φ, res b⟩_U`,
-where the restricted class is read in the internal hom of the `U`-modules through
-`TauCeti.InternalHom.restrict`. -/
+/-- *Restriction preserves the $`(2,0)` evaluation pairing*:
+$`\operatorname{res}\langle \varphi, b\rangle_G = \langle \operatorname{res}\varphi, \operatorname{res} b\rangle_U`,
+where the restricted class is read in the internal hom of the {lean}`U`-modules through
+{name}`TauCeti.InternalHom.restrict`. -/
 @[simp]
 theorem explicitRes2_explicitDualityPairing20 (a : H2 G (InternalHom G M N)) (b : H0 G M) :
     explicitRes2 G N U (explicitDualityPairing20 G M N a b) =
@@ -251,8 +274,9 @@ theorem explicitRes2_explicitDualityPairing20 (a : H2 G (InternalHom G M N)) (b 
 
 variable [U.FiniteIndex] (hU : IsOpen (U : Set G))
 
-/-- **The projection formula for the `(1,1)` evaluation pairing**,
-`cor² ⟨res¹ φ, b⟩_U = ⟨φ, cor¹ b⟩_G`, for an open subgroup `U` of finite index. -/
+/-- *The projection formula for the $`(1,1)` evaluation pairing*,
+$`\operatorname{cor}^2 \langle \operatorname{res}^1 \varphi, b\rangle_U = \langle \varphi, \operatorname{cor}^1 b\rangle_G`,
+for an open subgroup {lean}`U` of finite index. -/
 theorem explicitDualityPairing11_projection (a : H1 G (InternalHom G M N)) (b : H1 U M) :
     explicitCor2 G N U hU
         (explicitDualityPairing11 U M N
@@ -263,10 +287,12 @@ theorem explicitDualityPairing11_projection (a : H1 G (InternalHom G M N)) (b : 
   exact explicitCup_projection11 G (InternalHom G M N) M N U hU (InternalHom.evalPairing G)
     continuous_of_discreteTopology (InternalHom.evalPairing_equivariant (G := G)) a b
 
-/-- **The projection formula for the `(2,0)` evaluation pairing**,
-`cor² ⟨res² φ, b⟩_U = ⟨φ, cor⁰ b⟩_G`, for an open subgroup `U` of finite index. Here the restricted
-class is the degree-two one, so this is the instance of the projection formula with restriction on
-the cocycle factor, `TauCeti.ContCohomology.explicitCup_projection20_res_left`. -/
+/-- *The projection formula for the $`(2,0)` evaluation pairing*,
+$`\operatorname{cor}^2 \langle \operatorname{res}^2 \varphi, b\rangle_U = \langle \varphi, \operatorname{cor}^0 b\rangle_G`,
+for an open subgroup {lean}`U` of finite index. Here the restricted class is the degree-two one, so
+this is the instance of the projection formula with restriction on the cocycle factor,
+{name}`TauCeti.ContCohomology.explicitCup_projection20_res_left`.
+-/
 theorem explicitDualityPairing20_projection (a : H2 G (InternalHom G M N)) (b : H0 U M) :
     explicitCor2 G N U hU
         (explicitDualityPairing20 U M N
@@ -286,11 +312,12 @@ variable (G : Type uG) [Group G] [TopologicalSpace G] [ContinuousMul G] (U : Sub
   [U.FiniteIndex] (A : Type uA) [AddCommGroup A] [DistribMulAction U A]
   (N : Type uN) [AddCommGroup N] [DistribMulAction G N]
 
-/-- The pairing `(F, f) ↦ tr (g ↦ F g (f g))` of the coinduced modules `Coind_U^G Hom(A, N)` and
-`Coind_U^G A`, with values in `N`: the evaluation pairing of `G` read through
-`TauCeti.DiscreteCoind.toInternalHom`. It is the trace of the pointwise evaluation pairing
-(`tracePairing_apply`), which is what lets the naturality of the cup product in the pairing compare
-the two sides of the Shapiro identities below. -/
+/-- The pairing $`(F, f) \mapsto \operatorname{tr}(g \mapsto F(g)(f(g)))` of the coinduced modules
+$`\operatorname{Coind}_U^G \operatorname{Hom}(A, N)` and $`\operatorname{Coind}_U^G A`, with values
+in {lean}`N`: the evaluation pairing of {lean}`G` read through
+{name}`TauCeti.DiscreteCoind.toInternalHom`. It is the trace of the pointwise evaluation pairing
+({forward}`TauCeti.ContCohomology.tracePairing_apply`), which is what lets the naturality of the cup
+product in the pairing compare the two sides of the Shapiro identities below. -/
 private noncomputable def tracePairing :
     DiscreteCoind G U (InternalHom U A N) →+ DiscreteCoind G U A →+ N :=
   (InternalHom.evalPairing G).comp (DiscreteCoind.toInternalHom U A N).toAddMonoidHom
@@ -327,13 +354,16 @@ variable (G : Type uG) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Co
   (N : Type uN) [AddCommGroup N] [TopologicalSpace N] [DiscreteTopology N]
     [DistribMulAction G N] [ContinuousSMul G N]
 
-/-- **The evaluation pairing of a coinduced module is the corestriction of the evaluation pairing
-of the subgroup.** For an open subgroup `U` of finite index of a profinite group `G`, a finite
-discrete `U`-module `A` and a discrete `G`-module `N`, a class `F` of
-`H¹(G, Coind_U^G Hom(A, N))`, read in `H¹(G, Hom(Coind_U^G A, N))` through
-`TauCeti.DiscreteCoind.toInternalHom`, pairs with a class `x` of `H¹(G, Coind_U^G A)` to the
-corestriction of the evaluation pairing of `U` of the Shapiro images of `F` and `x`:
-`⟨toInternalHom F, x⟩_G = cor_U^G ⟨sh F, sh x⟩_U`. -/
+/-- *The evaluation pairing of a coinduced module is the corestriction of the evaluation pairing of
+the subgroup.* For an open subgroup {lean}`U` of finite index of a profinite group {lean}`G`, a
+finite discrete {lean}`U`-module {lean}`A` and a discrete {lean}`G`-module {lean}`N`, a class
+{lean}`F` of $`H^1(G, \operatorname{Coind}_U^G \operatorname{Hom}(A, N))`, read in
+$`H^1(G, \operatorname{Hom}(\operatorname{Coind}_U^G A, N))` through
+{name}`TauCeti.DiscreteCoind.toInternalHom`, pairs with a class {lean}`x` of
+$`H^1(G, \operatorname{Coind}_U^G A)` to the corestriction of the evaluation pairing of {lean}`U` of
+the Shapiro images of {lean}`F` and {lean}`x`:
+$`\langle \operatorname{toInternalHom}(F), x\rangle_G = \operatorname{cor}_U^G \langle \operatorname{sh}(F), \operatorname{sh}(x)\rangle_U`.
+-/
 theorem explicitDualityPairing11_explicitCoeff1_toInternalHom
     (F : H1 G (DiscreteCoind G U (InternalHom U A N))) (x : H1 G (DiscreteCoind G U A)) :
     explicitDualityPairing11 G (DiscreteCoind G U A) N
@@ -370,10 +400,11 @@ theorem explicitDualityPairing11_explicitCoeff1_toInternalHom
   simp only [explicitCoeff2_id, explicitCoeff1_id, AddMonoidHom.id_apply] at h₁ h₂
   exact h₁.symm.trans h₂.symm
 
-/-- **The `(2,0)` evaluation pairing of a coinduced module is the corestriction of the `(2,0)`
-evaluation pairing of the subgroup**: a degree-two class with values in the coinduced internal
-hom, read in `Hom(Coind_U^G A, N)` through `TauCeti.DiscreteCoind.toInternalHom`, pairs with an
-invariant coinduced element to the corestriction of the pairing of their Shapiro images. -/
+/-- *The $`(2,0)` evaluation pairing of a coinduced module is the corestriction of the $`(2,0)`
+evaluation pairing of the subgroup*: a degree-two class with values in the coinduced internal hom,
+read in $`\operatorname{Hom}(\operatorname{Coind}_U^G A, N)` through
+{name}`TauCeti.DiscreteCoind.toInternalHom`, pairs with an invariant coinduced element to the
+corestriction of the pairing of their Shapiro images. -/
 theorem explicitDualityPairing20_explicitCoeff2_toInternalHom
     (F : H2 G (DiscreteCoind G U (InternalHom U A N))) (x : H0 G (DiscreteCoind G U A)) :
     explicitDualityPairing20 G (DiscreteCoind G U A) N
@@ -408,10 +439,14 @@ theorem explicitDualityPairing20_explicitCoeff2_toInternalHom
   exact h₁.symm.trans h₂.symm
 
 omit [Finite A] in
-/-- **The `(0,2)` evaluation pairing of a coinduced module is the corestriction of the `(0,2)`
-evaluation pairing of the subgroup**: for an invariant `F` of `Coind_U^G Hom(A, N)`, read in
-`Hom(Coind_U^G A, N)` through `TauCeti.DiscreteCoind.toInternalHom`, and a class `x` of
-`H²(G, Coind_U^G A)`, `⟨toInternalHom F, x⟩_G = cor_U^G ⟨sh F, sh x⟩_U`. -/
+/-- *The $`(0,2)` evaluation pairing of a coinduced module is the corestriction of the $`(0,2)`
+evaluation pairing of the subgroup*: for an invariant {lean}`F` of
+$`\operatorname{Coind}_U^G \operatorname{Hom}(A, N)`, read in
+$`\operatorname{Hom}(\operatorname{Coind}_U^G A, N)` through
+{name}`TauCeti.DiscreteCoind.toInternalHom`, and a class {lean}`x` of
+$`H^2(G, \operatorname{Coind}_U^G A)`,
+$`\langle \operatorname{toInternalHom}(F), x\rangle_G = \operatorname{cor}_U^G \langle \operatorname{sh}(F), \operatorname{sh}(x)\rangle_U`.
+-/
 theorem explicitDualityPairing02_explicitCoeff0_toInternalHom
     (F : H0 G (DiscreteCoind G U (InternalHom U A N))) (x : H2 G (DiscreteCoind G U A)) :
     explicitDualityPairing02 G (DiscreteCoind G U A) N
@@ -451,13 +486,16 @@ variable [ContinuousSMul U (InternalHom U A N)]
 include hU
 
 omit [Finite A] in
-/-- **Injectivity of Tate's duality map `α₂` descends to an open subgroup.** If
-`α₂ : H²(G, Coind_U^G A) → Hom(H⁰(G, Hom(Coind_U^G A, N)), H²(G, N))` is injective, then so is
-`α₂ : H²(U, A) → Hom(H⁰(U, Hom(A, N)), H²(U, N))`: a class of `H²(U, A)` killed by every invariant
-of `Hom(A, N)` has, by `explicitDualityPairing02_explicitCoeff0_toInternalHom`, an inverse Shapiro
-image killed by every invariant of `Hom(Coind_U^G A, N)`, all of which are coinduced. The
-continuity of the conjugation action of `U` on `Hom(A, N)`, automatic for a finite `A`, is what
-makes `toInternalHom` surjective. -/
+/-- *Injectivity of Tate's duality map $`\alpha_2` descends to an open subgroup.* If
+$`\alpha_2 : H^2(G, \operatorname{Coind}_U^G A) \to \operatorname{Hom}(H^0(G, \operatorname{Hom}(\operatorname{Coind}_U^G A, N)), H^2(G, N))`
+is injective, then so is
+$`\alpha_2 : H^2(U, A) \to \operatorname{Hom}(H^0(U, \operatorname{Hom}(A, N)), H^2(U, N))`: a class
+of $`H^2(U, A)` killed by every invariant of $`\operatorname{Hom}(A, N)` has, by
+{name}`explicitDualityPairing02_explicitCoeff0_toInternalHom`, an inverse Shapiro image killed by
+every invariant of $`\operatorname{Hom}(\operatorname{Coind}_U^G A, N)`, all of which are coinduced.
+The continuity of the conjugation action of {lean}`U` on $`\operatorname{Hom}(A, N)`, automatic for
+a finite {lean}`A`, is what makes
+{name (full := TauCeti.DiscreteCoind.toInternalHom)}`toInternalHom` surjective. -/
 theorem dualityMap2_injective_of_injective_discreteCoind
     (h : Function.Injective (dualityMap2 G (DiscreteCoind G U A) N)) :
     Function.Injective (dualityMap2 U A N) := by
@@ -479,9 +517,9 @@ section Ascent
 variable [ContinuousSMul U (InternalHom U A N)]
 include hU
 
-/-- **Perfectness of `α₀` ascends from an open subgroup to a coinduced module.** If
-corestriction on `H²(-, N)` is bijective and `α₀` is bijective for the `U`-module `A`, then
-`α₀` is bijective for `Coind_U^G A`. -/
+/-- *Perfectness of $`\alpha_0` ascends from an open subgroup to a coinduced module.* If
+corestriction on $`H^2(-, N)` is bijective and $`\alpha_0` is bijective for the {lean}`U`-module
+{lean}`A`, then $`\alpha_0` is bijective for $`\operatorname{Coind}_U^G A`. -/
 theorem dualityMap0_bijective_discreteCoind_of_bijective
     (hcor : Function.Bijective (explicitCor2 G N U hU))
     (h : Function.Bijective (dualityMap0 U A N)) :
@@ -507,7 +545,7 @@ theorem dualityMap0_bijective_discreteCoind_of_bijective
     simp only [eY, AddMonoidHom.comp_apply, AddEquiv.coe_toAddMonoidHom, hec]
 
 omit [ContinuousSMul U (InternalHom U A N)] in
-/-- **Perfectness of `α₁` ascends from an open subgroup to a coinduced module.** -/
+/-- *Perfectness of $`\alpha_1` ascends from an open subgroup to a coinduced module.* -/
 theorem dualityMap1_bijective_discreteCoind_of_bijective
     (hcor : Function.Bijective (explicitCor2 G N U hU))
     (h : Function.Bijective (dualityMap1 U A N)) :
@@ -535,7 +573,7 @@ theorem dualityMap1_bijective_discreteCoind_of_bijective
     simp only [eY, AddMonoidHom.comp_apply, AddEquiv.coe_toAddMonoidHom, hec]
 
 omit [Finite A] in
-/-- **Perfectness of `α₂` ascends from an open subgroup to a coinduced module.** -/
+/-- *Perfectness of $`\alpha_2` ascends from an open subgroup to a coinduced module.* -/
 theorem dualityMap2_bijective_discreteCoind_of_bijective
     (hcor : Function.Bijective (explicitCor2 G N U hU))
     (h : Function.Bijective (dualityMap2 U A N)) :

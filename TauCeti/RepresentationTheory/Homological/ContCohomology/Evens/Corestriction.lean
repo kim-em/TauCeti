@@ -11,36 +11,45 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Evens.Coch
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.TrivialF2
 
 import Mathlib.GroupTheory.IndexNormal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree-one corestriction formula for the index-two Evens construction
 
-Let `U` be an open subgroup of index two in a topological group `G`, choose `s ∉ U`, and let
-`α : U →* Multiplicative (ZMod 2)` be continuous.  The degree-one corestriction of the class of
-`α` is represented by the sum `b₁ + b_s` of the two Shapiro components used in the graph
-cochain.  The individual components need not be cocycles, whereas their sum always is, so the
-formula is an equality between the corestriction class and the class of that sum.
+Let $`U` be an open subgroup of index two in a topological group $`G`, choose $`s \notin U`, and let
+$`\alpha`, a monoid homomorphism from $`U` to {lean}`Multiplicative (ZMod 2)`, be continuous. The
+degree-one corestriction of the class of $`\alpha` is represented by the sum $`b_1 + b_s` of the two
+Shapiro components used in the graph cochain. The individual components need not be cocycles,
+whereas their sum always is, so the formula is an equality between the corestriction class and the
+class of that sum.
 
-Everything here lives in the explicit inhomogeneous model: corestriction is `explicitCor1` and
-both sides of the formula are classes in `H1`.  The formula holds for an arbitrary representative
-`s ∉ U`, which enters the right-hand side through the Shapiro component `b_s`.
+Everything here lives in the explicit inhomogeneous model: corestriction is
+{forward_lean (ns := TauCeti.ContCohomology)}`explicitCor1` and both sides of the formula are
+classes in $`H_1`. The formula holds for an arbitrary representative $`s \notin U`, which enters the
+right-hand side through the Shapiro component $`b_s`.
 
 ## Main definitions
 
-* `TauCeti.ContCohomology.evensCorCocycle`: the sum `b₁ + b_s`, as a continuous `1`-cocycle.
+* {forward}`TauCeti.ContCohomology.evensCorCocycle`: the sum $`b_1 + b_s`, as a continuous
+  $`1`-cocycle.
 
 ## Main results
 
-* `TauCeti.ContCohomology.explicitCor1_evensHomCocycleAmbient`: the degree-one corestriction
-  `explicitCor1` of the class of `α` is the class of `evensCorCocycle`, the cocycle whose
-  underlying cochain is the Shapiro sum `evensCorCochain`.
+* {forward}`TauCeti.ContCohomology.explicitCor1_evensHomCocycleAmbient`: the degree-one
+  corestriction {forward_lean (ns := TauCeti.ContCohomology)}`explicitCor1` of the class of
+  $`\alpha` is the class of
+  {forward (full := TauCeti.ContCohomology.evensCorCocycle)}`evensCorCocycle`, the cocycle whose
+  underlying cochain is the Shapiro sum
+  {forward (full := TauCeti.ContCohomology.evensCorCochain)}`evensCorCochain`.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*, Trans. Amer.
-  Math. Soc. **108** (1963), 54–65.
-* A. Kozlowski, *The Evens–Kahn formula for the total Stiefel–Whitney class*, Proc. Amer. Math.
-  Soc. **91** (1984), 309–313, Lemma 2.4.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_, Trans. Amer.
+  Math. Soc. *108* (1963), 54–65.
+* A. Kozlowski, _The Evens–Kahn formula for the total Stiefel–Whitney class_, Proc. Amer. Math.
+  Soc. *91* (1984), 309–313, Lemma 2.4.
 -/
 
 public section
@@ -96,7 +105,7 @@ private theorem cochainsCor1_evensHomCocycleAmbient (U : OpenSubgroup G) (s : G)
     rw [evensB1_of_mem hsγ]
     rw [evensExtend_of_mem hγs, evensExtend_of_mem hsγ]
 
-/-- The sum `b₁ + b_s` as a continuous `1`-cocycle with coefficients in `trivialF2 G`. -/
+/-- The sum $`b_1 + b_s` as a continuous $`1`-cocycle with coefficients in {lean}`trivialF2 G`. -/
 noncomputable def evensCorCocycle (U : OpenSubgroup G) (s : G)
     (α : U.toSubgroup →* Multiplicative (ZMod 2)) (hU : U.toSubgroup.index = 2)
     (hs : s ∉ U) (hα : Continuous α) : Z1 G (trivialF2 G).V :=
@@ -110,7 +119,7 @@ noncomputable def evensCorCocycle (U : OpenSubgroup G) (s : G)
           AddEquiv.apply_symm_apply]
         exact (evensCorCochain_mul hU hs γ η).trans (add_comm _ _)⟩⟩
 
-/-- The underlying cochain of `evensCorCocycle` is the lifted sum `b₁ + b_s`. -/
+/-- The underlying cochain of {name}`evensCorCocycle` is the lifted sum $`b_1 + b_s`. -/
 @[simp]
 theorem coe_evensCorCocycle (U : OpenSubgroup G) (s : G)
     (α : U.toSubgroup →* Multiplicative (ZMod 2)) (hU : U.toSubgroup.index = 2)
@@ -119,12 +128,12 @@ theorem coe_evensCorCocycle (U : OpenSubgroup G) (s : G)
       fun γ => (trivialF2Equiv G).symm (evensCorCochain U.toSubgroup s α γ) :=
   (rfl)
 
-/-- At index two, degree-one corestriction is represented by the sum `b₁ + b_s` of the two
-Shapiro components.  Neither summand need be a cocycle on its own, whereas their sum always
-is; the equation is between the corestriction class and the class of that sum, in the explicit
-inhomogeneous model `H1` that carries the corestriction `explicitCor1`.  This is the model
-computation behind the Evens-norm corestriction identity, not a statement about canonical
-`continuousCohomology` classes. -/
+/-- At index two, degree-one corestriction is represented by the sum $`b_1 + b_s` of the two Shapiro
+components. Neither summand need be a cocycle on its own, whereas their sum always is; the equation
+is between the corestriction class and the class of that sum, in the explicit inhomogeneous model
+{name}`H1` that carries the corestriction {name}`explicitCor1`. This is the model computation behind
+the Evens-norm corestriction identity, not a statement about canonical {name}`continuousCohomology`
+classes. -/
 theorem explicitCor1_evensHomCocycleAmbient (U : OpenSubgroup G) (hU : U.toSubgroup.index = 2)
     (s : G) (hs : s ∉ U) (α : U.toSubgroup →* Multiplicative (ZMod 2))
     (hα : Continuous α) :

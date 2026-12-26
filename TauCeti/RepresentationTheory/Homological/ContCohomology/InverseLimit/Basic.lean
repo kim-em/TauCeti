@@ -10,25 +10,29 @@ public import TauCeti.RepresentationTheory.Continuous.TopRep.Limits
 public import TauCeti.RepresentationTheory.Continuous.Invariants
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.Basic
 public import Mathlib.Algebra.Homology.HomologicalComplexLimits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous cochains into inverse limits
 
-Over any topological group, the canonical homogeneous continuous cochain functor preserves
-limits of diagrams whose object type is small in the group universe, with no restriction on
-the morphism universe. In particular, continuous cochains into an inverse limit
-are the inverse limit of continuous cochains, with the comparison commuting with projections
-and differentials. The instance
-`continuousCochainsFunctorCompForget_preservesLimitsOfSize` gives the same preservation after
-forgetting the cochain topologies, under the same size bound.
-Use `CategoryTheory.Limits.preservesLimitIso` for the comparison and
-`CategoryTheory.Limits.preservesLimitIso_hom_π` for its projections.
+Over any topological group, the canonical homogeneous continuous cochain functor preserves limits of
+diagrams whose object type is small in the group universe, with no restriction on the morphism
+universe. In particular, continuous cochains into an inverse limit are the inverse limit of
+continuous cochains, with the comparison commuting with projections and differentials. The instance
+{forward (full := TauCeti.ContinuousCohomology.continuousCochainsFunctorCompForget_preservesLimitsOfSize)}`continuousCochainsFunctorCompForget_preservesLimitsOfSize`
+gives the same preservation after forgetting the cochain topologies, under the same size bound. Use
+{name (scope := "Mathlib.CategoryTheory.Limits.Preserves.Limits")}`CategoryTheory.Limits.preservesLimitIso`
+for the comparison and
+{name (scope := "Mathlib.CategoryTheory.Limits.Preserves.Limits")}`CategoryTheory.Limits.preservesLimitIso_hom_π`
+for its projections.
 
 This is the cochain comparison underlying the inverse-limit discussion in K. Rubin,
-*Euler Systems*, Appendix B, §2. We use Mathlib's homogeneous cochains, constructed by iterated
+_Euler Systems_, Appendix B, §2. We use Mathlib's homogeneous cochains, constructed by iterated
 coinduction and invariants, and preservation of limits by compact-open mapping spaces.
-The degree functors of the coinduced resolution, packaged as `TopRep.resolutionFunctor`,
-preserve limits of diagrams whose object type is small in their carrier universe `max v w`,
+The degree functors of the coinduced resolution, packaged as {name}`TopRep.resolutionFunctor`,
+preserve limits of diagrams whose object type is small in their carrier universe $`\max(v, w)`,
 the maximum of the group and caller carrier universes, again with no restriction on the
 morphism universe.
 -/
@@ -47,7 +51,7 @@ variable (R : Type u) [Ring R] [TopologicalSpace R]
   (G : Type v) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 /-- Each degree of the coinduced resolution preserves limits of diagrams whose object type
-is small in the carrier universe `max v w`, with no restriction on the morphism universe. -/
+is small in the carrier universe $`\max(v, w)`, with no restriction on the morphism universe. -/
 instance resolutionFunctor_preservesLimitsOfSize [UnivLE.{t₂, max v w}] (n : ℕ) :
     PreservesLimitsOfSize.{t₁, t₂} (resolutionFunctor.{u, v, w} R G n) := by
   induction n with
@@ -74,7 +78,7 @@ namespace TauCeti.ContinuousCohomology
 variable (R : Type u) [Ring R] [TopologicalSpace R]
   (G : Type v) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- Degree `n` homogeneous continuous cochains are the invariants of degree `n + 1` of the
+/-- Degree {lean}`n` homogeneous continuous cochains are the invariants of degree $`n + 1` of the
 coinduced resolution. The component objects are definitionally equal. -/
 def resolutionFunctorCompInvariantsIso (n : ℕ) :
     resolutionFunctor R G (n + 1) ⋙ invariantsFunctor R G ≅

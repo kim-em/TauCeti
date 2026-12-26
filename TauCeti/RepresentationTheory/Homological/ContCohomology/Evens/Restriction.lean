@@ -8,39 +8,45 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Product.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Evens.Class
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.IndexTwo.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of the explicit Evens graph-cocycle class
 
-Let `U` be an open subgroup of index two in a topological group `G` and let
-`α : U →* Multiplicative (ZMod 2)` be a continuous homomorphism. For a chosen `s ∉ U`, this file
-computes the restriction of the class of `evensGraphCocycle U s α` in the explicit
-inhomogeneous cohomology model. It is the `(1,1)` cup product of the class of `α` with its
-conjugate, for the multiplication pairing of `𝔽₂`:
-```text
+Let $`U` be an open subgroup of index two in a topological group $`G` and let $`\alpha` a monoid
+homomorphism from $`U` to {lean}`Multiplicative (ZMod 2)` be a continuous homomorphism. For a chosen
+$`s \notin U`, this file computes the restriction of the class of
+$`\operatorname{evensGraphCocycle}(U, s, \alpha)` in the explicit inhomogeneous cohomology model. It
+is the $`(1,1)` cup product of the class of $`\alpha` with its conjugate, for the multiplication
+pairing of $`\mathbb{F}_2`:
+```
 res_U [graph_s(α)] = [α] ⌣ evensConj1([α]).
 ```
-Here `TauCeti.ContCohomology.evensConj1` is defined on explicit `H¹` as `res ∘ cor - id`, and
-equals conjugation by every element outside `U`. The class of `α` is represented by the cocycle
-`TauCeti.ContCohomology.evensHomCocycleAmbient` with the lifted trivial `𝔽₂` coefficients of the
-ambient group.
+Here {name}`TauCeti.ContCohomology.evensConj1` is defined on explicit $`H^1` as
+$`\operatorname{res} \circ \operatorname{cor} - \operatorname{id}`, and equals conjugation by every
+element outside $`U`. The class of $`\alpha` is represented by the cocycle
+{name}`TauCeti.ContCohomology.evensHomCocycleAmbient` with the lifted trivial $`\mathbb{F}_2`
+coefficients of the ambient group.
 
-The same formula holds for the choice-free class `TauCeti.ContCohomology.explicitGraphClass`, of
-which the graph cocycle for a chosen `s ∉ U` is a representative.
+The same formula holds for the choice-free class {name}`TauCeti.ContCohomology.explicitGraphClass`,
+of which the graph cocycle for a chosen $`s \notin U` is a representative.
 
 ## Main results
 
-* `TauCeti.ContCohomology.explicitRes2_evensGraphCocycle`: in explicit cohomology, the restriction
-  of the graph-cocycle class for a chosen `s ∉ U` is the cup product with the conjugate class.
-* `TauCeti.ContCohomology.explicitRes2_explicitGraphClass`: the same identity for the choice-free
-  graph class, with no representative on either side.
+* {forward}`TauCeti.ContCohomology.explicitRes2_evensGraphCocycle`: in explicit cohomology, the
+  restriction of the graph-cocycle class for a chosen $`s \notin U` is the cup product with the
+  conjugate class.
+* {forward}`TauCeti.ContCohomology.explicitRes2_explicitGraphClass`: the same identity for the
+  choice-free graph class, with no representative on either side.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*, Trans. Amer.
-  Math. Soc. **108** (1963), 54–65.
-* A. Kozlowski, *The Evens–Kahn formula for the total Stiefel–Whitney class*, Proc. Amer. Math.
-  Soc. **91** (1984), 309–313, Lemma 2.4.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_, Trans. Amer.
+  Math. Soc. *108* (1963), 54–65.
+* A. Kozlowski, _The Evens–Kahn formula for the total Stiefel–Whitney class_, Proc. Amer. Math.
+  Soc. *91* (1984), 309–313, Lemma 2.4.
 -/
 
 public section
@@ -53,9 +59,10 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 attribute [local instance] TopRep.distribMulAction TopRep.smulCommClass
 
-/-- Restriction of the explicit graph-cocycle class for a chosen `s ∉ U` is the `(1,1)` cup
-product of the class of `α` with its choice-free conjugate `TauCeti.ContCohomology.evensConj1`,
-for the multiplication pairing of `𝔽₂`. Both sides lie in explicit `H²(U, 𝔽₂)`. -/
+/-- Restriction of the explicit graph-cocycle class for a chosen $`s \notin U` is the $`(1,1)` cup
+product of the class of {lean}`α` with its choice-free conjugate
+{name}`TauCeti.ContCohomology.evensConj1`, for the multiplication pairing of $`\mathbb{F}_2`. Both
+sides lie in explicit $`H^2(U, \mathbb{F}_2)`. -/
 theorem explicitRes2_evensGraphCocycle (U : OpenSubgroup G) (hU : U.toSubgroup.index = 2)
     {s : G} (hs : s ∉ U) (α : U.toSubgroup →* Multiplicative (ZMod 2)) (hα : Continuous α) :
     explicitRes2 G (trivialF2 G).V U.toSubgroup
@@ -83,10 +90,10 @@ theorem explicitRes2_evensGraphCocycle (U : OpenSubgroup G) (hU : U.toSubgroup.i
   rw [evensGraphCochain_apply_of_mem_of_mem hs γ.property η.property, evensExtend_of_mem γ.property,
     evensExtend_of_mem hconj]
 
-/-- **Restriction of the index-two Evens graph class.** Restriction of the choice-free graph class
-`TauCeti.ContCohomology.explicitGraphClass` is the `(1,1)` cup product of the class of `α` with its
-choice-free conjugate. Both sides lie in explicit `H²(U, 𝔽₂)`; unlike
-`explicitRes2_evensGraphCocycle`, neither mentions a representative. -/
+/-- *Restriction of the index-two Evens graph class.* Restriction of the choice-free graph class
+{name}`TauCeti.ContCohomology.explicitGraphClass` is the $`(1,1)` cup product of the class of
+{lean}`α` with its choice-free conjugate. Both sides lie in explicit $`H^2(U, \mathbb{F}_2)`; unlike
+{name}`explicitRes2_evensGraphCocycle`, neither mentions a representative. -/
 theorem explicitRes2_explicitGraphClass (U : OpenSubgroup G) (hU : U.toSubgroup.index = 2)
     (α : U.toSubgroup →* Multiplicative (ZMod 2)) (hα : Continuous α) :
     letI : U.toSubgroup.FiniteIndex := ⟨by omega⟩

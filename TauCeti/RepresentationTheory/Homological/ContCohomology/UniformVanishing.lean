@@ -11,50 +11,55 @@ public import TauCeti.Topology.Algebra.ContinuousZModDual
 public import TauCeti.Topology.Algebra.Group.Profinite.MazurFiniteness
 import TauCeti.Algebra.Module.ZMod.Dual
 import TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform vanishing of cocycles of bounded exponent
 
-Let `G` be a topological group, `U` an open subgroup of finite index and `m ≠ 0`, and suppose that
-`U` has only finitely many continuous homomorphisms to `ℤ/m`. Then there is **one** open normal
-subgroup `N ≤ U` of `G` on which every continuous `1`-cocycle of `G` vanishes, for every discrete
-`G`-module `B` killed by `m` on which `U` acts trivially. Such a cocycle is then constant on the
-cosets `g N`, so it is determined by a function on the finite group `G ⧸ N`. The point is that
-`N` depends on `U` and `m` only, not on `B` or on the cocycle.
+Let $`G` be a topological group, $`U` an open subgroup of finite index and $`m \ne 0`, and suppose
+that $`U` has only finitely many continuous homomorphisms to $`\mathbb{Z}/m`. Then there is *one*
+open normal subgroup $`N \le U` of $`G` on which every continuous $`1`-cocycle of $`G` vanishes, for
+every discrete $`G`-module $`B` killed by $`m` on which $`U` acts trivially. Such a cocycle is then
+constant on the cosets $`g N`, so it is determined by a function on the finite group $`G / N`. The
+point is that $`N` depends on $`U` and $`m` only, not on $`B` or on the cocycle.
 
-For a profinite group every open subgroup has finite index, and the finiteness hypothesis holds
-for every open `U` under Mazur's condition `Φ_m` (`TauCeti.MazurFiniteness`). For the Galois group
-`G_{K,S}` of a number field `K` unramified outside a finite set `S` it is a consequence of
+For a profinite group every open subgroup has finite index, and the finiteness hypothesis holds for
+every open $`U` under Mazur's condition $`\Phi_m` ({name}`TauCeti.MazurFiniteness`). For the Galois
+group $`G_{K,S}` of a number field $`K` unramified outside a finite set $`S` it is a consequence of
 Hermite's theorem; see
-`TauCeti.NumberTheory.NumberField.RestrictedRamification.UniformVanishing`.
+{module -checked}`TauCeti.NumberTheory.NumberField.RestrictedRamification.UniformVanishing`.
 
-The proof: a cocycle `f` restricts to a continuous homomorphism on `U`, since `U` acts trivially.
-Let `W` be the common kernel of the finitely many continuous homomorphisms `U → ℤ/m`, an open
-normal subgroup of `U` (`TauCeti.continuousZModDualKer`), and `N ≤ W` an open normal subgroup of
-`G` (`OpenNormalSubgroup.exists_le_map_subtype`). For `g ∈ N` and any homomorphism `φ : B → ℤ/m`,
-`φ ∘ f` is a continuous homomorphism `U → ℤ/m`, so it vanishes at `g`; as the homomorphisms to
-`ℤ/m` separate the points of a group killed by `m`
-(`TauCeti.exists_addMonoidHom_zmod_apply_ne_zero`), `f g = 0`.
+The proof: a cocycle $`f` restricts to a continuous homomorphism on $`U`, since $`U` acts trivially.
+Let $`W` be the common kernel of the finitely many continuous homomorphisms $`U \to \mathbb{Z}/m`,
+an open normal subgroup of $`U` ({name}`TauCeti.continuousZModDualKer`), and $`N \le W` an open
+normal subgroup of $`G` ({name}`OpenNormalSubgroup.exists_le_map_subtype`). For $`g \in N` and any
+homomorphism $`\varphi : B \to \mathbb{Z}/m`, $`\varphi \circ f` is a continuous homomorphism
+$`U \to \mathbb{Z}/m`, so it vanishes at $`g`; as the homomorphisms to $`\mathbb{Z}/m` separate the
+points of a group killed by $`m` ({name}`TauCeti.exists_addMonoidHom_zmod_apply_ne_zero`),
+$`f(g) = 0`.
 
 ## Main results
 
-* `TauCeti.exists_openNormalSubgroup_forall_apply_eq_zero`: one open normal subgroup `N ≤ U` on
-  which every continuous function `G → B`, additive on `U`, with values in a discrete group killed
-  by `m`, vanishes.
-* `TauCeti.ContCohomology.exists_openNormalSubgroup_forall_mem_Z1`: the same for continuous
-  `1`-cocycles with values in discrete `G`-modules killed by `m` on which `U` acts trivially; each
-  of them vanishes on `N` and is constant on the cosets of `N`.
-* `TauCeti.MazurFiniteness.exists_openNormalSubgroup_forall_mem_Z1`: the same under Mazur's
-  condition `Φ_m` on a profinite group, for every open subgroup `U`.
+* {forward}`TauCeti.exists_openNormalSubgroup_forall_apply_eq_zero`: one open normal subgroup
+  $`N \le U` on which every continuous function $`G \to B`, additive on $`U`, with values in a
+  discrete group killed by $`m`, vanishes.
+* {forward}`TauCeti.ContCohomology.exists_openNormalSubgroup_forall_mem_Z1`: the same for continuous
+  $`1`-cocycles with values in discrete $`G`-modules killed by $`m` on which $`U` acts trivially;
+  each of them vanishes on $`N` and is constant on the cosets of $`N`.
+* {forward}`TauCeti.MazurFiniteness.exists_openNormalSubgroup_forall_mem_Z1`: the same under Mazur's
+  condition $`\Phi_m` on a profinite group, for every open subgroup $`U`.
 
 ## Provenance
 
 The uniformity argument is adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0,
-Copyright 2026 Anthropic, PBC), file `src/New/Congruences/Selmer/OneSystem.lean`, declarations
-`New.Selmer.exists_openNormalSubgroup_forall_eq_zero` and
-`New.Selmer.eq_zero_of_forall_hom_zmod_eq_zero`. There it is stated for `Gal(Ω/E)` and cocycles
-unramified outside `S`, with the finiteness of the cocycles as input; here the finiteness of the
-continuous `ℤ/m`-dual of `U` is the only input.
+Copyright 2026 Anthropic, PBC), file src/New/Congruences/Selmer/OneSystem.lean, declarations the
+source's uniformity theorem (an open normal subgroup on which all such cocycles vanish) and its
+auxiliary lemma that an element killed by every homomorphism to $`\mathbb{Z}/m` is zero. There it is
+stated for $`\operatorname{Gal}(\Omega/E)` and cocycles unramified outside $`S`, with the finiteness
+of the cocycles as input; here the finiteness of the continuous $`\mathbb{Z}/m`-dual of $`U` is the
+only input.
 -/
 
 public section
@@ -65,8 +70,8 @@ universe u v
 
 variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- A continuous function `G → B` into a discrete group, additive on `U`, followed by a
-homomorphism `φ : B → ℤ/m`, as a continuous character of `U`. -/
+/-- A continuous function $`G \to B` into a discrete group, additive on {lean}`U`, followed by a
+homomorphism $`\varphi : B \to \mathbb{Z}/m`, as a continuous character of {lean}`U`. -/
 private def toZModDual {U : Subgroup G} {m : ℕ} {B : Type v} [AddCommGroup B] [TopologicalSpace B]
     [DiscreteTopology B] (φ : B →+ ZMod m) (f : G → B) (hf : Continuous f)
     (hadd : ∀ g ∈ U, ∀ h ∈ U, f (g * h) = f g + f h) : continuousZModDual m U :=
@@ -81,17 +86,18 @@ private def toZModDual {U : Subgroup G} {m : ℕ} {B : Type v} [AddCommGroup B] 
         ((continuous_of_discreteTopology (f := φ)).comp (hf.comp continuous_subtypeVal)) }
 
 omit [IsTopologicalGroup G] in
-/-- The character `toZModDual φ f` sends `u` to `φ (f u)`. -/
+/-- The character {lean}`toZModDual φ f` sends {lean}`u` to {lean}`φ (f u)`. -/
 private theorem toZModDual_toMul_apply {U : Subgroup G} {m : ℕ} {B : Type v} [AddCommGroup B]
     [TopologicalSpace B] [DiscreteTopology B] (φ : B →+ ZMod m) (f : G → B) (hf : Continuous f)
     (hadd : ∀ g ∈ U, ∀ h ∈ U, f (g * h) = f g + f h) (u : U) :
     (toZModDual φ f hf hadd).toMul u = Multiplicative.ofAdd (φ (f u)) :=
   rfl
 
-/-- **Uniform vanishing of homomorphisms of bounded exponent.** Let `U` be an open subgroup of
-finite index of `G` with only finitely many continuous homomorphisms to `ℤ/m`, `m ≠ 0`. There is
-an open normal subgroup `N ≤ U` of `G` such that every continuous function `f : G → B` that is
-additive on `U`, with values in a discrete group `B` killed by `m`, vanishes on `N`. -/
+/-- *Uniform vanishing of homomorphisms of bounded exponent.* Let {lean}`U` be an open subgroup of
+finite index of {lean}`G` with only finitely many continuous homomorphisms to $`\mathbb{Z}/m`,
+$`m \ne 0`. There is an open normal subgroup $`N \le U` of {lean}`G` such that every continuous
+function $`f : G \to B` that is additive on {lean}`U`, with values in a discrete group $`B` killed
+by {lean}`m`, vanishes on $`N`. -/
 theorem exists_openNormalSubgroup_forall_apply_eq_zero {U : Subgroup G} (hU : IsOpen (U : Set G))
     [U.FiniteIndex] (m : ℕ) [NeZero m] [Finite (continuousZModDual m U)] :
     ∃ N : OpenNormalSubgroup G, N.toSubgroup ≤ U ∧
@@ -110,11 +116,12 @@ theorem exists_openNormalSubgroup_forall_apply_eq_zero {U : Subgroup G} (hU : Is
 
 namespace ContCohomology
 
-/-- **Uniform vanishing of cocycles of bounded exponent.** Let `U` be an open subgroup of finite
-index of `G` with only finitely many continuous homomorphisms to `ℤ/m`, `m ≠ 0`. There is one open
-normal subgroup `N ≤ U` of `G` such that, for every discrete `G`-module `B` killed by `m` on which
-`U` acts trivially, every continuous `1`-cocycle `f : G → B` vanishes on `N`, and so satisfies
-`f (g * n) = f g` for all `g : G` and `n ∈ N`. -/
+/-- *Uniform vanishing of cocycles of bounded exponent.* Let {lean}`U` be an open subgroup of finite
+index of {lean}`G` with only finitely many continuous homomorphisms to $`\mathbb{Z}/m`, $`m \ne 0`.
+There is one open normal subgroup $`N \le U` of {lean}`G` such that, for every discrete
+{lean}`G`-module $`B` killed by {lean}`m` on which {lean}`U` acts trivially, every continuous
+$`1`-cocycle $`f : G \to B` vanishes on $`N`, and so satisfies $`f(g \cdot n) = f(g)` for all
+$`g : G` and $`n \in N`. -/
 theorem exists_openNormalSubgroup_forall_mem_Z1 {U : Subgroup G} (hU : IsOpen (U : Set G))
     [U.FiniteIndex] (m : ℕ) [NeZero m] [Finite (continuousZModDual m U)] :
     ∃ N : OpenNormalSubgroup G, N.toSubgroup ≤ U ∧
@@ -129,11 +136,12 @@ theorem exists_openNormalSubgroup_forall_mem_Z1 {U : Subgroup G} (hU : IsOpen (U
 
 end ContCohomology
 
-/-- **Uniform vanishing of cocycles under Mazur's condition.** Let `G` be a compact group
-satisfying `Φ_m` for some `m ≠ 0`: every open subgroup has finitely many continuous homomorphisms
-to `ℤ/m`. For every open subgroup `U` there is one open normal subgroup `N ≤ U` on which every
-continuous `1`-cocycle with values in a discrete `G`-module killed by `m` and fixed by `U`
-vanishes; such a cocycle is constant on the cosets of `N`. -/
+/-- *Uniform vanishing of cocycles under Mazur's condition.* Let {lean}`G` be a compact group
+satisfying $`\Phi_m` for some $`m \ne 0`: every open subgroup has finitely many continuous
+homomorphisms to $`\mathbb{Z}/m`. For every open subgroup {lean}`U` there is one open normal
+subgroup $`N \le U` on which every continuous $`1`-cocycle with values in a discrete
+{lean}`G`-module killed by {lean}`m` and fixed by {lean}`U` vanishes; such a cocycle is constant on
+the cosets of $`N`. -/
 theorem MazurFiniteness.exists_openNormalSubgroup_forall_mem_Z1 [CompactSpace G] {m : ℕ}
     [NeZero m] (hG : MazurFiniteness m G) (U : OpenSubgroup G) :
     ∃ N : OpenNormalSubgroup G, N.toSubgroup ≤ U ∧

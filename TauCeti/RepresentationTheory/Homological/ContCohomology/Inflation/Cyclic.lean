@@ -8,13 +8,15 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Inflation.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.H1.Cyclic
 
+set_option doc.verso true
+
 /-!
 # Restriction across cyclic quotients
 
-When the first cohomology of the quotient `G ⧸ N` with `N`-fixed coefficients is cyclic, for
+When the first cohomology of the quotient $`G / N` with $`N`-fixed coefficients is cyclic, for
 instance when the quotient and the additive group of the fixed coefficients are both cyclic,
-inflation–restriction bounds the kernel of restriction by the index of `N`. The same bound
-applies on any subgroup of `H¹(G, M)`, including one cut out by local Selmer conditions.
+inflation–restriction bounds the kernel of restriction by the index of $`N`. The same bound
+applies on any subgroup of $`H^1(G, M)`, including one cut out by local Selmer conditions.
 
 The index-two application is the restriction bound in Levent Alpöge's
 [`UpperTheory.V.Two.kerTwo`][kerTwo].
@@ -33,7 +35,7 @@ variable {G : Type*} [Group G] [TopologicalSpace G]
 
 /-- The order of the kernel of restriction in degree one divides the index of a normal
 subgroup whose quotient has cyclic first cohomology with fixed coefficients; by
-`isAddCyclic_H1` this holds for a cyclic quotient and cyclic fixed coefficients. For finite
+{name}`isAddCyclic_H1` this holds for a cyclic quotient and cyclic fixed coefficients. For finite
 index, the kernel is finite. -/
 theorem natCard_ker_explicitRes1_dvd_index_of_isAddCyclic
     [IsAddCyclic (H1 (G ⧸ N) (FixedPoints.addSubgroup N M))] :

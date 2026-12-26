@@ -6,56 +6,71 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle.Selmer.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Selmer cocycles normalised at an element without fixed vectors
 
-Let `G` be a topological monoid acting continuously on a discrete `O`-module `V` through
-`ρ : G → A`, and `Sel(L) = TauCeti.cocycleSelmerModule O V ρ X L` the module of locally constant
-`ρ`-cocycles vanishing on `X` and obeying the relations of `L`. Let `γ ∈ G` be an element for
-which `v ↦ γ • v - v` is bijective, for instance an element acting on `V` by a scalar `ζ` with
-`ζ - 1` a unit. Write `Sel(L, γ)` for the Selmer module with the relation `Finsupp.single γ 1`,
-that is `c(γ) = 0`, added to `L`.
+Let $`G` be a topological monoid acting continuously on a discrete $`O`-module $`V` through
+$`\rho : G \to A`, and $`\operatorname{Sel}(L) = `
+{forward_lean (ns := TauCeti)}`cocycleSelmerModule O V ρ X L` the module of locally constant
+$`\rho`-cocycles vanishing on $`X` and obeying the relations of $`L`. Let $`\gamma \in G` be an
+element for which $`v \mapsto \gamma \cdot v - v` is bijective, for instance an element acting on
+$`V` by a scalar $`\zeta` with $`\zeta - 1` a unit. Write $`\operatorname{Sel}(L, \gamma)` for the
+Selmer module with the relation {forward_lean}`Finsupp.single γ 1`, that is $`c(\gamma) = 0`, added
+to $`L`.
 
-A coboundary `g ↦ g • v - v` vanishing at `γ` has `γ • v - v = 0`, so `v = 0`: the class map
-`Sel(L, γ) → H¹(G, V)` is injective. If `X` acts trivially on `V` and the relations of `L`
-vanish on coboundaries, a cocycle `c ∈ Sel(L)` minus the coboundary of the solution `v` of
-`γ • v - v = c(γ)` lies in `Sel(L, γ)` and has the class of `c`. So both Selmer modules have the
-same image in `H¹(G, V)`, every class of that image has exactly one representing cocycle vanishing
-at `γ`, and `c ↦ (c - d⁰v, v)` is an `O`-linear equivalence `Sel(L) ≃ Sel(L, γ) × V`.
+A coboundary $`g \mapsto g \cdot v - v` vanishing at $`\gamma` has $`\gamma \cdot v - v = 0`, so
+$`v = 0`: the class map $`\operatorname{Sel}(L, \gamma) \to H^1(G, V)` is injective. If $`X` acts
+trivially on $`V` and the relations of $`L` vanish on coboundaries, a cocycle
+$`c \in \operatorname{Sel}(L)` minus the coboundary of the solution $`v` of
+$`\gamma \cdot v - v = c(\gamma)` lies in $`\operatorname{Sel}(L, \gamma)` and has the class of
+$`c`. So both Selmer modules have the same image in $`H^1(G, V)`, every class of that image has
+exactly one representing cocycle vanishing at $`\gamma`, and $`c \mapsto (c - d^0v, v)` is an
+$`O`-linear equivalence $`\operatorname{Sel}(L) \simeq \operatorname{Sel}(L, \gamma) \times V`.
 
 ## Main definitions
 
-* `TauCeti.cocycleSelmerModuleEquivInsertSingleProd`: the equivalence
-  `Sel(L) ≃ₗ[O] Sel(L, γ) × V`, whose inverse is `(c', v) ↦ c' + d⁰v`.
+* {forward}`TauCeti.cocycleSelmerModuleEquivInsertSingleProd`: the equivalence
+  $`\operatorname{Sel}(L) \simeq \operatorname{Sel}(L, \gamma) \times V` of $`O`-modules, whose
+  inverse is $`(c', v) \mapsto c' + d^0v`.
 
 ## Main results
 
-* `TauCeti.mem_cocycleSelmerModule_insert_single_iff`: membership in `Sel(L, γ)` is membership in
-  `Sel(L)` together with `c γ = 0`, the case `R = Finsupp.single γ 1` of
-  `TauCeti.mem_cocycleSelmerModule_insert_iff`.
-* `TauCeti.cocycleSelmerModuleToH1_insert_single_injective`: if `v ↦ γ • v - v` is injective, the
-  class map is injective on `Sel(L, γ)`.
-* `TauCeti.sub_d0_mem_cocycleSelmerModule_insert_single`: if `X` acts trivially on `V`, `L`
-  vanishes on coboundaries and `γ • v - v = c γ`, then `c - d⁰v ∈ Sel(L, γ)` for `c ∈ Sel(L)`.
-* `TauCeti.range_cocycleSelmerModuleToH1_insert_single`: if `v ↦ γ • v - v` is surjective, `X`
-  acts trivially on `V` and `L` vanishes on coboundaries, `Sel(L, γ)` and `Sel(L)` have the same
-  image in `H¹(G, V)`.
-* `TauCeti.length_cocycleSelmerModule_eq_length_insert_single_add`: under the same hypotheses,
-  with `v ↦ γ • v - v` bijective, `len Sel(L) = len Sel(L, γ) + len V`.
+* {forward}`TauCeti.mem_cocycleSelmerModule_insert_single_iff`: membership in
+  $`\operatorname{Sel}(L, \gamma)` is membership in $`\operatorname{Sel}(L)` together with
+  $`c \gamma = 0`, the case {forward_lean}`R = Finsupp.single γ 1` of
+  {name}`TauCeti.mem_cocycleSelmerModule_insert_iff`.
+* {forward}`TauCeti.cocycleSelmerModuleToH1_insert_single_injective`: if
+  $`v \mapsto \gamma \cdot v - v` is injective, the class map is injective on
+  $`\operatorname{Sel}(L, \gamma)`.
+* {forward}`TauCeti.sub_d0_mem_cocycleSelmerModule_insert_single`: if $`X` acts trivially on $`V`,
+  $`L` vanishes on coboundaries and $`\gamma \cdot v - v = c \gamma`, then
+  $`c - d^0v \in \operatorname{Sel}(L, \gamma)` for $`c \in \operatorname{Sel}(L)`.
+* {forward}`TauCeti.range_cocycleSelmerModuleToH1_insert_single`: if $`v \mapsto \gamma \cdot v - v`
+  is surjective, $`X` acts trivially on $`V` and $`L` vanishes on coboundaries,
+  $`\operatorname{Sel}(L, \gamma)` and $`\operatorname{Sel}(L)` have the same image in $`H^1(G, V)`.
+* {forward}`TauCeti.length_cocycleSelmerModule_eq_length_insert_single_add`: under the same
+  hypotheses, with $`v \mapsto \gamma \cdot v - v` bijective,
+  $`\operatorname{len} \operatorname{Sel}(L) = \operatorname{len} \operatorname{Sel}(L, \gamma) + \operatorname{len} V`.
 
-For `γ` acting by a scalar `ζ` with `ζ - 1` a unit, the bijectivity of `v ↦ γ • v - v` is
-`TauCeti.bijective_smul_sub_of_smul_eq`. The relation `Finsupp.single γ 1` is the tie relation
-`TauCeti.cocycleTieRelation A γ φ 0` of slope zero.
+For $`\gamma` acting by a scalar $`\zeta` with $`\zeta - 1` a unit, the bijectivity of
+$`v \mapsto \gamma \cdot v - v` is
+{name (scope := "TauCeti.Algebra.Group.Action.ScalarAction")}`TauCeti.bijective_smul_sub_of_smul_eq`.
+The relation {forward_lean}`Finsupp.single γ 1` is the tie relation
+{name (scope := "TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle.Selmer.TieDefect")}`TauCeti.cocycleTieRelation`
+of slope zero, taken over $`A` at $`\gamma` and $`\varphi` with $`s = 0`.
 
 ## References
 
-* S. Bloch and K. Kato, *L-functions and Tamagawa numbers of motives*, in *The Grothendieck
+* S. Bloch and K. Kato, _L-functions and Tamagawa numbers of motives_, in *The Grothendieck
   Festschrift*, Vol. I, Progr. Math. 86, Birkhäuser, 1990, 333–400: the Selmer groups of
   cohomology classes to which the Selmer modules of cocycles are compared.
-* Selmer modules of cocycles with the relation `c(γ) = 0`, at an element acting by a scalar `ζ`
-  with `ζ - 1` a unit, are used in the folder `grh` of https://github.com/lsernau/grh-lean at
-  commit 72fead102f663d5c7a407964a13dc0cf9d977207.
+* Selmer modules of cocycles with the relation $`c(\gamma) = 0`, at an element acting by a scalar
+  $`\zeta` with $`\zeta - 1` a unit, are used in the folder grh of
+  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207.
 -/
 
 public section
@@ -70,7 +85,8 @@ variable {G : Type*} [Mul G] [TopologicalSpace G] {O : Type*} [CommSemiring O] {
   [Semiring A] [Algebra O A] {V : Type*} [AddCommMonoid V] [Module A V] [Module O V]
   [IsScalarTower O A V] {ρ : G → A} {X : Set G} {L : Set (G →₀ A)} {c : G → V} {γ : G}
 
-/-- Adding the relation `Finsupp.single γ 1` to `L` adds the condition `c γ = 0`. -/
+/-- Adding the relation {lean}`Finsupp.single γ 1` to {lean}`L` adds the condition {lean}`c γ = 0`.
+-/
 theorem mem_cocycleSelmerModule_insert_single_iff :
     c ∈ cocycleSelmerModule O V ρ X (insert (Finsupp.single γ 1) L) ↔
       c ∈ cocycleSelmerModule O V ρ X L ∧ c γ = 0 := by
@@ -86,9 +102,9 @@ variable {G : Type*} [Monoid G] [TopologicalSpace G] {O : Type*} [CommSemiring O
   [ContinuousSMul G V] [SMulCommClass G O V] [ContinuousConstSMul O V]
   {ρ : G → A} {X : Set G} {L : Set (G →₀ A)} {γ : G}
 
-/-- **Injectivity of the class map on cocycles vanishing at `γ`.** If `v ↦ γ • v - v` is
-injective, a coboundary vanishing at `γ` is zero, so the class map is injective on the Selmer
-module with the relation `c γ = 0` added. -/
+/-- *Injectivity of the class map on cocycles vanishing at {lean}`γ`.* If
+$`v \mapsto \gamma \cdot v - v` is injective, a coboundary vanishing at {lean}`γ` is zero, so the
+class map is injective on the Selmer module with the relation $`c \gamma = 0` added. -/
 theorem cocycleSelmerModuleToH1_insert_single_injective (hρ : ∀ (g : G) (v : V), ρ g • v = g • v)
     (hγ : Injective fun v : V ↦ γ • v - v) :
     Injective (cocycleSelmerModuleToH1 O V ρ X (insert (Finsupp.single γ 1) L) hρ) := by
@@ -110,9 +126,10 @@ variable {G : Type*} [Monoid G] [TopologicalSpace G] {O : Type*} [CommSemiring O
   [IsScalarTower O A V] [TopologicalSpace V] [DiscreteTopology V] [DistribMulAction G V]
   [ContinuousSMul G V] {ρ : G → A} {X : Set G} {L : Set (G →₀ A)} {γ : G}
 
-/-- **Normalising a cocycle at `γ`.** If `X` acts trivially on `V`, the relations of `L` vanish
-on coboundaries and `γ • v - v = c γ`, then subtracting the coboundary of `v` from `c ∈ Sel(L)`
-gives a cocycle of `Sel(L)` vanishing at `γ`. -/
+/-- *Normalising a cocycle at {lean}`γ`.* If {lean}`X` acts trivially on {lean}`V`, the relations of
+{lean}`L` vanish on coboundaries and {lean}`γ • v - v = c γ`, then subtracting the coboundary of
+{lean}`v` from $`c \in \operatorname{Sel}(L)` gives a cocycle of $`\operatorname{Sel}(L)` vanishing
+at {lean}`γ`. -/
 theorem sub_d0_mem_cocycleSelmerModule_insert_single (hρ : ∀ (g : G) (v : V), ρ g • v = g • v)
     (hX : ∀ g ∈ X, ∀ v : V, g • v = v)
     (hL : ∀ R ∈ L, ∀ v : V, Finsupp.linearCombination A (d0 G V v) R = 0) {v : V} {c : G → V}
@@ -127,9 +144,10 @@ theorem sub_d0_mem_cocycleSelmerModule_insert_single (hρ : ∀ (g : G) (v : V),
 
 variable [SMulCommClass G O V]
 
-/-- **The same classes.** If `v ↦ γ • v - v` is surjective, `X` acts trivially on `V` and the
-relations of `L` vanish on coboundaries, then the Selmer module with the relation `c γ = 0` added
-has the same image in `H¹(G, V)` as the Selmer module of `L`. -/
+/-- *The same classes.* If $`v \mapsto \gamma \cdot v - v` is surjective, {lean}`X` acts trivially
+on {lean}`V` and the relations of {lean}`L` vanish on coboundaries, then the Selmer module with the
+relation $`c \gamma = 0` added has the same image in $`H^1(G, V)` as the Selmer module of {lean}`L`.
+-/
 theorem range_cocycleSelmerModuleToH1_insert_single [ContinuousConstSMul O V]
     (hρ : ∀ (g : G) (v : V), ρ g • v = g • v) (hX : ∀ g ∈ X, ∀ v : V, g • v = v)
     (hL : ∀ R ∈ L, ∀ v : V, Finsupp.linearCombination A (d0 G V v) R = 0)
@@ -147,8 +165,8 @@ theorem range_cocycleSelmerModuleToH1_insert_single [ContinuousConstSMul O V]
     rw [cocycleSelmerModuleToH1_apply, cocycleSelmerModuleToH1_apply, H1pi_eq_iff]
     simpa using neg_mem (d0_mem_B1 (G := G) v)
 
-/-- The map `(c', v) ↦ c' + d⁰v` from `Sel(L, γ) × V` to `Sel(L)` is bijective when
-`v ↦ γ • v - v` is. -/
+/-- The map $`(c', v) \mapsto c' + d^0v` from $`\operatorname{Sel}(L, \gamma) \times V` to
+$`\operatorname{Sel}(L)` is bijective when $`v \mapsto \gamma \cdot v - v` is. -/
 private theorem bijective_inclusion_coprod_coboundary (hρ : ∀ (g : G) (v : V), ρ g • v = g • v)
     (hX : ∀ g ∈ X, ∀ v : V, g • v = v)
     (hL : ∀ R ∈ L, ∀ v : V, Finsupp.linearCombination A (d0 G V v) R = 0)
@@ -171,11 +189,13 @@ private theorem bijective_inclusion_coprod_coboundary (hρ : ∀ (g : G) (v : V)
     simp only [LinearMap.coprod_apply, Submodule.coe_add, Submodule.coe_inclusion,
       coe_coboundaryToCocycleSelmerModule, sub_add_cancel]
 
-/-- **Cocycles normalised at `γ`.** If `v ↦ γ • v - v` is bijective, `X` acts trivially on `V`
-and the relations of `L` vanish on coboundaries, then every `c ∈ Sel(L)` is uniquely `c' + d⁰v`
-with `c'` vanishing at `γ`, namely for the solution `v` of `γ • v - v = c γ`: the map
-`c ↦ (c - d⁰v, v)` is an `O`-linear equivalence from `Sel(L)` to `Sel(L, γ) × V`, where `Sel(L, γ)`
-is the Selmer module with the relation `Finsupp.single γ 1` added. -/
+/-- *Cocycles normalised at {lean}`γ`.* If $`v \mapsto \gamma \cdot v - v` is bijective, {lean}`X`
+acts trivially on {lean}`V` and the relations of {lean}`L` vanish on coboundaries, then every
+$`c \in \operatorname{Sel}(L)` is uniquely $`c' + d^0v` with $`c'` vanishing at {lean}`γ`, namely
+for the solution $`v` of $`\gamma \cdot v - v = c \gamma`: the map $`c \mapsto (c - d^0v, v)` is an
+{lean}`O`-linear equivalence from $`\operatorname{Sel}(L)` to
+$`\operatorname{Sel}(L, \gamma) \times V`, where $`\operatorname{Sel}(L, \gamma)` is the Selmer
+module with the relation {lean}`Finsupp.single γ 1` added. -/
 noncomputable def cocycleSelmerModuleEquivInsertSingleProd
     (hρ : ∀ (g : G) (v : V), ρ g • v = g • v) (hX : ∀ g ∈ X, ∀ v : V, g • v = v)
     (hL : ∀ R ∈ L, ∀ v : V, Finsupp.linearCombination A (d0 G V v) R = 0)
@@ -188,8 +208,8 @@ variable (hρ : ∀ (g : G) (v : V), ρ g • v = g • v) (hX : ∀ g ∈ X, �
   (hL : ∀ R ∈ L, ∀ v : V, Finsupp.linearCombination A (d0 G V v) R = 0)
   (hγ : Bijective fun v : V ↦ γ • v - v)
 
-/-- The inverse of `TauCeti.cocycleSelmerModuleEquivInsertSingleProd` sends `(c', v)` to
-`c' + d⁰v`. -/
+/-- The inverse of {name}`TauCeti.cocycleSelmerModuleEquivInsertSingleProd` sends $`(c', v)` to
+$`c' + d^0v`. -/
 @[simp]
 theorem coe_cocycleSelmerModuleEquivInsertSingleProd_symm_apply
     (p : cocycleSelmerModule O V ρ X (insert (Finsupp.single γ 1) L) × V) :
@@ -197,8 +217,8 @@ theorem coe_cocycleSelmerModuleEquivInsertSingleProd_symm_apply
       p.1 + d0 G V p.2 := by
   simp [cocycleSelmerModuleEquivInsertSingleProd]
 
-/-- The first component of `TauCeti.cocycleSelmerModuleEquivInsertSingleProd` is `c` minus the
-coboundary of the second. -/
+/-- The first component of {name}`TauCeti.cocycleSelmerModuleEquivInsertSingleProd` is {lean}`c`
+minus the coboundary of the second. -/
 theorem coe_fst_cocycleSelmerModuleEquivInsertSingleProd_apply
     (c : cocycleSelmerModule O V ρ X L) :
     ((cocycleSelmerModuleEquivInsertSingleProd hρ hX hL hγ c).1 : G → V) =
@@ -206,8 +226,8 @@ theorem coe_fst_cocycleSelmerModuleEquivInsertSingleProd_apply
   rw [eq_sub_iff_add_eq, ← coe_cocycleSelmerModuleEquivInsertSingleProd_symm_apply hρ hX hL hγ,
     LinearEquiv.symm_apply_apply]
 
-/-- The second component `v` of `TauCeti.cocycleSelmerModuleEquivInsertSingleProd` at `c` solves
-`γ • v - v = c γ`. -/
+/-- The second component $`v` of {name}`TauCeti.cocycleSelmerModuleEquivInsertSingleProd` at
+{lean}`c` solves $`\gamma \cdot v - v = c \gamma`. -/
 theorem smul_sub_snd_cocycleSelmerModuleEquivInsertSingleProd_apply
     (c : cocycleSelmerModule O V ρ X L) :
     γ • (cocycleSelmerModuleEquivInsertSingleProd hρ hX hL hγ c).2 -
@@ -227,9 +247,10 @@ variable {G : Type*} [Monoid G] [TopologicalSpace G] {O : Type*} [CommRing O]
   [IsScalarTower O A V] [TopologicalSpace V] [DiscreteTopology V] [DistribMulAction G V]
   [ContinuousSMul G V] [SMulCommClass G O V] {ρ : G → A} {X : Set G} {L : Set (G →₀ A)} {γ : G}
 
-/-- **Length of the Selmer module normalised at `γ`.** If `v ↦ γ • v - v` is bijective, `X` acts
-trivially on `V` and the relations of `L` vanish on coboundaries, then adding the relation
-`c γ = 0` lowers the length of the Selmer module by the length of `V`. -/
+/-- *Length of the Selmer module normalised at {lean}`γ`.* If $`v \mapsto \gamma \cdot v - v` is
+bijective, {lean}`X` acts trivially on {lean}`V` and the relations of {lean}`L` vanish on
+coboundaries, then adding the relation $`c \gamma = 0` lowers the length of the Selmer module by the
+length of {lean}`V`. -/
 theorem length_cocycleSelmerModule_eq_length_insert_single_add
     (hρ : ∀ (g : G) (v : V), ρ g • v = g • v) (hX : ∀ g ∈ X, ∀ v : V, g • v = v)
     (hL : ∀ R ∈ L, ∀ v : V, Finsupp.linearCombination A (d0 G V v) R = 0)

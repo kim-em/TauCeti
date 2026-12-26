@@ -7,14 +7,17 @@ module
 
 public import TauCeti.Algebra.Homology.Embedding.HomotopyEquiv
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coinduced resolution contraction in integer degrees
 
-The tensor product of cochain complexes uses total degrees and Koszul signs, for which the
-standard Mathlib interface is indexed by `ℤ`.  The coinduced resolution is naturally indexed by
-`ℕ`.  This file extends it by zero in negative degrees and transports its underlying contraction
-to the resulting integer-indexed complex.
+The tensor product of cochain complexes uses total degrees and Koszul signs, for which the standard
+Mathlib interface is indexed by $`\mathbb{Z}`. The coinduced resolution is naturally indexed by
+$`\mathbb{N}`. This file extends it by zero in negative degrees and transports its underlying
+contraction to the resulting integer-indexed complex.
 
 This is the form of the contraction consumed by tensor resolutions.  The inverse is still
 evaluation at the identity in degree zero and vanishes in every other degree; evaluation at the
@@ -23,8 +26,9 @@ homotopies vanish in negative degrees.
 
 ## Main definitions
 
-* `TopRep.resolutionModuleComplexInt`: the underlying coinduced resolution extended by zero.
-* `TopRep.resolutionModuleHomotopyEquivInt`: its contraction onto the similarly extended
+* {forward}`TopRep.resolutionModuleComplexInt`: the underlying coinduced resolution extended by
+  zero.
+* {forward}`TopRep.resolutionModuleHomotopyEquivInt`: its contraction onto the similarly extended
   coefficient complex.
 -/
 

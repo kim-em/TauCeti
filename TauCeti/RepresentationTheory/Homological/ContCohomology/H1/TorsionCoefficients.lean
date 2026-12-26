@@ -11,50 +11,58 @@ public import TauCeti.LinearAlgebra.TensorProduct.Basis
 public import TauCeti.LinearAlgebra.TensorProduct.Equivariant
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.H1.SaturatedReduction
 public import TauCeti.RingTheory.TensorProduct.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Saturated modules of classes with torsion coefficients, cut out by relations
 
-Let a topological monoid `G` act continuously on a finite free module `X` over a discrete
-valuation ring `O`, let `L` be an `O`-submodule of `H¹(G, X)` with torsion-free quotient, and let
-`Z_L` be the module of the continuous cocycles of the classes of `L`
-(`TauCeti.ContCohomology.H1.cocyclesOf`), assumed finitely generated. A *relation* is a finitely
-supported `f : G →₀ End_O X`; it *holds on* `Z_L` when `∑_g f(g) (c g) = 0` for every `c ∈ Z_L`.
+Let a topological monoid $`G` act continuously on a finite free module $`X` over a discrete
+valuation ring $`O`, let $`L` be an $`O`-submodule of $`H^1(G, X)` with torsion-free quotient, and
+let $`Z_L` be the module of the continuous cocycles of the classes of $`L`
+({name}`TauCeti.ContCohomology.H1.cocyclesOf`), assumed finitely generated. A _relation_ is a
+finitely supported $`f : G \to_0 \operatorname{End}_O X`; it _holds on_ $`Z_L` when
+$`\sum_g f(g) (c g) = 0` for every $`c \in Z_L`.
 
-Here the coefficients are `X ⊗[O] B` for a torsion `O`-module `B`, not necessarily finitely
-generated: for instance a module killed by a power of the maximal ideal, or `Frac(O)/O`. The
-group `G` and the ring `End_O X` act on the left factor. The image of `Z_L ⊗ B` in the maps
-`G → X ⊗ B` is the supremum over `b : B` of the images of `Z_L` under `x ↦ x ⊗ b`, and the image
-`L(B)` of `L ⊗ B` in `H¹(G, X ⊗ B)` is the supremum of the images of `L` under the coefficient
-maps of `x ↦ x ⊗ b`.
+Here the coefficients are $`X \otimes_{O} B` for a torsion $`O`-module $`B`, not necessarily
+finitely generated: for instance a module killed by a power of the maximal ideal, or
+$`\operatorname{Frac}(O)/O`. The group $`G` and the ring $`\operatorname{End}_O X` act on the left
+factor. The image of $`Z_L \otimes B` in the maps $`G \to X \otimes B` is the supremum over $`b : B`
+of the images of $`Z_L` under $`x \mapsto x \otimes b`, and the image $`L(B)` of $`L \otimes B` in
+$`H^1(G, X \otimes B)` is the supremum of the images of $`L` under the coefficient maps of
+$`x \mapsto x \otimes b`.
 
-A map `w : G → X ⊗ B` that obeys every relation holding on `Z_L` takes its values in `X ⊗ B₀`
-for a finitely generated submodule `B₀ ≤ B`: in coordinates `w_a` for a basis of `X`, `w_a(g)`
-depends linearly on the functional `c ↦ c(g)_a` on `Z_L`, and these functionals lie in the
-finitely generated module `Hom(Z_L, O)`. Over a discrete valuation ring, `B₀` is a finite direct
-sum of cyclic modules `O ⧸ (c_i)` with `c_i ≠ 0` (`Module.equiv_directSum_of_isTorsion`), and
-`X ⊗ B₀ → X ⊗ B` is injective because `X` is free. Each component of `w` in
-`X ⊗ O ⧸ (c_i) ≅ X / c_i X` then falls under the case of one cyclic quotient
-(`TauCeti.ContCohomology.H1.exists_mem_cocyclesOf_comp_eq_iff`).
+A map $`w : G \to X \otimes B` that obeys every relation holding on $`Z_L` takes its values in
+$`X \otimes B_0` for a finitely generated submodule $`B_0 \le B`: in coordinates $`w_a` for a basis
+of $`X`, $`w_a(g)` depends linearly on the functional $`c \mapsto c(g)_a` on $`Z_L`, and these
+functionals lie in the finitely generated module $`\operatorname{Hom}(Z_L, O)`. Over a discrete
+valuation ring, $`B_0` is a finite direct sum of cyclic modules $`O / (c_i)` with $`c_i \ne 0`
+({name}`Module.equiv_directSum_of_isTorsion`), and $`X \otimes B_0 \to X \otimes B` is injective
+because $`X` is free. Each component of $`w` in $`X \otimes O / (c_i) \cong X / c_i X` then falls
+under the case of one cyclic quotient
+({name}`TauCeti.ContCohomology.H1.exists_mem_cocyclesOf_comp_eq_iff`).
 
 ## Main results
 
-* `TauCeti.ContCohomology.H1.linearCombination_d0_eq_zero_tensor`: a relation that holds on `Z_L`
-  vanishes on the coboundaries with values in `X ⊗ B`, so that its value `λ_f` is defined on
-  `H¹(G, X ⊗ B)` (`TauCeti.ContCohomology.H1.relationValue`). Here `B` is any `O`-module.
-* `TauCeti.ContCohomology.H1.mem_iSup_map_compLeft_cocyclesOf_iff`: for a torsion `B`, a map
-  `w : G → X ⊗ B` obeys every relation that holds on `Z_L` if and only if it lies in the image of
-  `Z_L ⊗ B`.
-* `H1.forall_linearCombination_cocyclesOf_iff_mem_iSup_map_explicitCoeff1_tensor`: for a
-  torsion `B` and each `x ↦ x ⊗ b` continuous, a map `w : G → X ⊗ B` obeys every relation that
-  holds on `Z_L` if and only if it is a continuous cocycle whose class lies in `L(B)`.
-* `TauCeti.ContCohomology.H1.mem_iSup_map_explicitCoeff1_iff_forall_relationValue_eq_zero_tensor`:
-  for a torsion `B` and each `x ↦ x ⊗ b` continuous, `L(B)` is the common kernel of the values
-  `λ_f` of the relations `f` that hold on `Z_L`.
+* {forward}`TauCeti.ContCohomology.H1.linearCombination_d0_eq_zero_tensor`: a relation that holds on
+  $`Z_L` vanishes on the coboundaries with values in $`X \otimes B`, so that its value $`\lambda_f`
+  is defined on $`H^1(G, X \otimes B)` ({name}`TauCeti.ContCohomology.H1.relationValue`). Here $`B`
+  is any $`O`-module.
+* {forward}`TauCeti.ContCohomology.H1.mem_iSup_map_compLeft_cocyclesOf_iff`: for a torsion $`B`, a
+  map $`w : G \to X \otimes B` obeys every relation that holds on $`Z_L` if and only if it lies in
+  the image of $`Z_L \otimes B`.
+* {forward (full := TauCeti.ContCohomology.H1.forall_linearCombination_cocyclesOf_iff_mem_iSup_map_explicitCoeff1_tensor)}`H1.forall_linearCombination_cocyclesOf_iff_mem_iSup_map_explicitCoeff1_tensor`:
+  for a torsion $`B` and each $`x \mapsto x \otimes b` continuous, a map $`w : G \to X \otimes B`
+  obeys every relation that holds on $`Z_L` if and only if it is a continuous cocycle whose class
+  lies in $`L(B)`.
+* {forward}`TauCeti.ContCohomology.H1.mem_iSup_map_explicitCoeff1_iff_forall_relationValue_eq_zero_tensor`:
+  for a torsion $`B` and each $`x \mapsto x \otimes b` continuous, $`L(B)` is the common kernel of
+  the values $`\lambda_f` of the relations $`f` that hold on $`Z_L`.
 
 ## References
 
-* The folder `grh` of https://github.com/lsernau/grh-lean at commit
+* The folder grh of https://github.com/lsernau/grh-lean at commit
   72fead102f663d5c7a407964a13dc0cf9d977207: related formal work.
 -/
 
@@ -71,10 +79,10 @@ variable {G : Type*} [Monoid G] [TopologicalSpace G] {O X : Type*} [CommSemiring
   [DistribMulAction G X] [ContinuousSMul G X] [SMulCommClass G O X] [ContinuousConstSMul O X]
   {L : Submodule O (H1 G X)}
 
-/-- **Relations holding on `Z_L` vanish on the coboundaries of `X ⊗ B`.** For any `O`-module
-`B`, with `G` and `End_O X` acting on the left factor of `X ⊗[O] B`, a relation
-`f : G →₀ End_O X` that holds on `Z_L` vanishes on every coboundary `g ↦ g • n - n` of
-`X ⊗[O] B`. -/
+/-- *Relations holding on $`Z_L` vanish on the coboundaries of $`X \otimes B`.* For any
+{lean}`O`-module {lean}`B`, with {lean}`G` and $`\operatorname{End}_O X` acting on the left factor
+of $`X \otimes_{O} B`, a relation $`f : G \to_0 \operatorname{End}_O X` that holds on $`Z_L`
+vanishes on every coboundary $`g \mapsto g \cdot n - n` of $`X \otimes_{O} B`. -/
 theorem H1.linearCombination_d0_eq_zero_tensor {B : Type*} [AddCommGroup B] [Module O B]
     [SMulCommClass O G X] {f : G →₀ Module.End O X}
     (hf : ∀ c ∈ H1.cocyclesOf L, Finsupp.linearCombination (Module.End O X) c f = 0)
@@ -106,10 +114,11 @@ variable {G : Type*} [Monoid G] [TopologicalSpace G] {O X : Type*} [CommRing O] 
   {B : Type*} [AddCommGroup B] [Module O B]
 
 include hX hfg in
-/-- The lifting step for a finite direct sum: if `B₀ ≤ B` is split by maps
-`π_i : B₀ → O ⧸ (c_i)` and `σ_i : O ⧸ (c_i) → B` with `∑ σ_i ∘ π_i` the inclusion and `c_i ≠ 0`,
-then a map `w : G → X ⊗ B` with values in `X ⊗ B₀` that obeys every relation holding on `Z_L` is
-a finite sum of maps `g ↦ z_i g ⊗ σ_i 1` with `z_i ∈ Z_L`. -/
+/-- The lifting step for a finite direct sum: if $`B_0 \le B` is split by maps
+$`\pi_i : B_0 \to O / (c_i)` and $`\sigma_i : O / (c_i) \to B` with $`\sum_i \sigma_i \circ \pi_i`
+the inclusion and $`c_i \ne 0`, then a map $`w : G \to X \otimes B` with values in $`X \otimes B_0`
+that obeys every relation holding on $`Z_L` is a finite sum of maps
+$`g \mapsto z_i g \otimes \sigma_i 1` with $`z_i \in Z_L`. -/
 private theorem H1.mem_iSup_map_compLeft_cocyclesOf_of_sum_eq {ι : Type*} [Fintype ι]
     {c : ι → O} (hc : ∀ i, c i ≠ 0) {B₀ : Submodule O B}
     (π : ∀ i, B₀ →ₗ[O] O ⧸ O ∙ c i) (σ : ∀ i, (O ⧸ O ∙ c i) →ₗ[O] B)
@@ -156,10 +165,11 @@ private theorem H1.mem_iSup_map_compLeft_cocyclesOf_of_sum_eq {ι : Type*} [Fint
 
 omit [Module.Finite O X] [Module.IsTorsionFree O (H1 G X ⧸ L)] in
 include hfg in
-/-- The values of a map `w : G → X ⊗ B` that obeys every relation holding on `Z_L` lie in
-`X ⊗ B₀` for a finitely generated `B₀ ≤ B`. In coordinates `w_a` for a basis `(e_a)` of `X`,
-the relations `∑ r_{g,a} δ_g (e_{i₀} ⊗ e_a^*)` say that `w_a(g)` depends `O`-linearly on the
-functional `c ↦ e_a^*(c g)` on `Z_L`, which ranges in the finitely generated `Hom(Z_L, O)`. -/
+/-- The values of a map $`w : G \to X \otimes B` that obeys every relation holding on $`Z_L` lie in
+$`X \otimes B_0` for a finitely generated $`B_0 \le B`. In coordinates $`w_a` for a basis $`(e_a)`
+of {lean}`X`, the relations $`\sum r_{g,a} \delta_g (e_{i_0} \otimes e_a^*)` say that $`w_a(g)`
+depends {lean}`O`-linearly on the functional $`c \mapsto e_a^*(c(g))` on $`Z_L`, which ranges in the
+finitely generated $`\operatorname{Hom}(Z_L, O)`. -/
 private theorem H1.exists_fg_forall_mem_range_lTensor {w : G → X ⊗[O] B}
     (h : ∀ f : G →₀ Module.End O X,
       (∀ c ∈ H1.cocyclesOf L, Finsupp.linearCombination (Module.End O X) c f = 0) →
@@ -198,11 +208,12 @@ private theorem H1.exists_fg_forall_mem_range_lTensor {w : G → X ⊗[O] B}
   exact (e.mem_range_lTensor_subtype_iff _ _).2 fun a ↦ ⟨Finsupp.single (g, a) 1, by simp [W, κ]⟩
 
 include hX hfg in
-/-- **The maps that obey the relations, for torsion coefficients.** Let `O` be a discrete
-valuation ring, `X` finite free with every nonzero divisor of `O` acting by an embedding,
-`H¹(G, X) / L` torsion-free and `Z_L` finitely generated, and let `B` be a torsion `O`-module.
-A map `w : G → X ⊗[O] B` obeys every relation that holds on `Z_L` if and only if it lies in the
-image of `Z_L ⊗ B`, the supremum over `b : B` of the images of `Z_L` under `x ↦ x ⊗ b`. -/
+/-- *The maps that obey the relations, for torsion coefficients.* Let {lean}`O` be a discrete
+valuation ring, {lean}`X` finite free with every nonzero divisor of {lean}`O` acting by an
+embedding, $`H^1(G, X) / L` torsion-free and $`Z_L` finitely generated, and let {lean}`B` be a
+torsion {lean}`O`-module. A map $`w : G \to X \otimes_{O} B` obeys every relation that holds on
+$`Z_L` if and only if it lies in the image of $`Z_L \otimes B`, the supremum over $`b : B` of the
+images of $`Z_L` under $`x \mapsto x \otimes b`. -/
 theorem H1.mem_iSup_map_compLeft_cocyclesOf_iff (hB : Module.IsTorsion O B) {w : G → X ⊗[O] B} :
     w ∈ ⨆ b : B,
         (H1.cocyclesOf L).map (LinearMap.compLeft ((TensorProduct.mk O X B).flip b) G) ↔
@@ -251,12 +262,13 @@ variable {G : Type*} [Monoid G] [TopologicalSpace G] {O X : Type*} [CommRing O] 
   [ContinuousSMul G (X ⊗[O] B)] (hτ : ∀ b : B, Continuous (tmulDistribMulActionHom O G X b))
 
 include hX hfg in
-/-- **The maps obeying the relations are the cocycles of the classes of `L(B)`.** Under the
-hypotheses of `TauCeti.ContCohomology.H1.mem_iSup_map_compLeft_cocyclesOf_iff`, with
-`X ⊗[O] B` a topological group with a continuous action of `G` on the left factor and each
-`x ↦ x ⊗ b` continuous, a map `w : G → X ⊗ B` obeys every relation that holds on `Z_L` if and
-only if it is a continuous cocycle whose class lies in the image `L(B)` of `L ⊗ B`, the supremum
-over `b : B` of the images of `L` under the coefficient maps of `x ↦ x ⊗ b`. -/
+/-- *The maps obeying the relations are the cocycles of the classes of $`L(B)`.* Under the
+hypotheses of {name}`TauCeti.ContCohomology.H1.mem_iSup_map_compLeft_cocyclesOf_iff`, with
+$`X \otimes_{O} B` a topological group with a continuous action of {lean}`G` on the left factor and
+each $`x \mapsto x \otimes b` continuous, a map $`w : G \to X \otimes B` obeys every relation that
+holds on $`Z_L` if and only if it is a continuous cocycle whose class lies in the image $`L(B)` of
+$`L \otimes B`, the supremum over $`b : B` of the images of {lean}`L` under the coefficient maps of
+$`x \mapsto x \otimes b`. -/
 theorem H1.forall_linearCombination_cocyclesOf_iff_mem_iSup_map_explicitCoeff1_tensor
     (hB : Module.IsTorsion O B) (w : G → X ⊗[O] B) :
     (∀ f : G →₀ Module.End O X,
@@ -285,12 +297,13 @@ theorem H1.forall_linearCombination_cocyclesOf_iff_mem_iSup_map_explicitCoeff1_t
       (H1.linearCombination_d0_eq_zero_tensor hf) hx
 
 include hX hfg in
-/-- **The image of `L ⊗ B` is the common kernel of the relation values.** Under the hypotheses of
-`H1.forall_linearCombination_cocyclesOf_iff_mem_iSup_map_explicitCoeff1_tensor`, a class
-`x ∈ H¹(G, X ⊗ B)` lies in the image `L(B)` of `L ⊗ B` if and only if `λ_f(x) = 0` for every
-relation `f` that holds on `Z_L`, where `λ_f(x) = ∑_g f(g) • z(g)` for any cocycle `z` of `x`
-(`TauCeti.ContCohomology.H1.relationValue`, made well defined by
-`TauCeti.ContCohomology.H1.linearCombination_d0_eq_zero_tensor`). -/
+/-- *The image of $`L \otimes B` is the common kernel of the relation values.* Under the hypotheses
+of {name}`H1.forall_linearCombination_cocyclesOf_iff_mem_iSup_map_explicitCoeff1_tensor`, a class
+$`x \in H^1(G, X \otimes B)` lies in the image $`L(B)` of $`L \otimes B` if and only if
+$`\lambda_f(x) = 0` for every relation $`f` that holds on $`Z_L`, where
+$`\lambda_f(x) = \sum_g f(g) \cdot z(g)` for any cocycle $`z` of {lean}`x`
+({name}`TauCeti.ContCohomology.H1.relationValue`, made well defined by
+{name}`TauCeti.ContCohomology.H1.linearCombination_d0_eq_zero_tensor`). -/
 theorem H1.mem_iSup_map_explicitCoeff1_iff_forall_relationValue_eq_zero_tensor
     (hB : Module.IsTorsion O B) (x : H1 G (X ⊗[O] B)) :
     x ∈ ⨆ b : B, L.toAddSubgroup.map

@@ -8,63 +8,67 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Coefficients.DirectedUnion
 public import TauCeti.RepresentationTheory.Subrepresentation
 public import TauCeti.Topology.Algebra.GroupAction.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous cohomology as a colimit over finitely generated subrepresentations
 
-Let `G` be a compact group and `X` a smooth discrete representation of `G` over a topological ring
-`R`, for instance a discrete `G`-module with continuous action over `R = ℤ`. The subrepresentations
-of `X` whose underlying `R`-module is finitely generated form a directed family, and `X` is its
-union: the `R`-span of the orbit of a vector is stable, and it is finitely generated because the
-orbit of a vector is finite, `G` being compact and the stabilizers open. Each such
-subrepresentation is fixed pointwise by an open normal subgroup `U` of `G`, so it is a finitely
-generated module over the group ring of the finite group `G ⧸ U`.
+Let $`G` be a compact group and $`X` a smooth discrete representation of $`G` over a topological
+ring $`R`, for instance a discrete $`G`-module with continuous action over $`R = \mathbb{Z}`. The
+subrepresentations of $`X` whose underlying $`R`-module is finitely generated form a directed
+family, and $`X` is its union: the $`R`-span of the orbit of a vector is stable, and it is finitely
+generated because the orbit of a vector is finite, $`G` being compact and the stabilizers open. Each
+such subrepresentation is fixed pointwise by an open normal subgroup $`U` of $`G`, so it is a
+finitely generated module over the group ring of the finite group $`G / U`.
 
 Continuous cohomology commutes with this colimit, in every degree:
 
-```text
+```
 Hⁿ(G, X) = colim_W Hⁿ(G, W),
 ```
 
-the colimit taken over the finitely generated subrepresentations `W` of `X`, along the coefficient
-maps of the inclusions. Thus every class of `Hⁿ(G, X)` comes from a finitely generated
-subrepresentation, and a class there that vanishes in `Hⁿ(G, X)` already vanishes in a larger
+the colimit taken over the finitely generated subrepresentations $`W` of $`X`, along the coefficient
+maps of the inclusions. Thus every class of $`H^n(G, X)` comes from a finitely generated
+subrepresentation, and a class there that vanishes in $`H^n(G, X)` already vanishes in a larger
 finitely generated subrepresentation. The diagram is a filtered colimit on underlying sets, so the
-statement is an instance of the commutation of `Hⁿ(G, -)` with filtered colimits of smooth discrete
-coefficients (`TauCeti.ContinuousCohomology.isColimitMapCoconeOfIsColimitForget`).
+statement is an instance of the commutation of $`H^n(G, -)` with filtered colimits of smooth
+discrete coefficients ({name}`TauCeti.ContinuousCohomology.isColimitMapCoconeOfIsColimitForget`).
 
-The index category is Mathlib's lattice of subrepresentations `Subrepresentation`, cut down to the
-finitely generated ones, with the join-semilattice structure
-`Subrepresentation.instSemilatticeSupFG`. The diagram and its cocone are those of a monotone family
-of subrepresentations (`TauCeti.SmoothDiscreteTopRep.subrepresentationDiagram`), here the inclusion
-of the finitely generated subrepresentations into all of them.
+The index category is Mathlib's lattice of subrepresentations {name}`Subrepresentation`, cut down to
+the finitely generated ones, with the join-semilattice structure
+{name}`Subrepresentation.instSemilatticeSupFG`. The diagram and its cocone are those of a monotone
+family of subrepresentations ({name}`TauCeti.SmoothDiscreteTopRep.subrepresentationDiagram`), here
+the inclusion of the finitely generated subrepresentations into all of them.
 
 ## Main definitions
 
-* `TauCeti.SmoothDiscreteTopRep.fgSubrepresentationDiagram`: the finitely generated
-  subrepresentations of `X` as a diagram of smooth discrete representations, indexed by the
-  join-semilattice `{σ : Subrepresentation X.obj.ρ.toRepresentation // σ.toSubmodule.FG}`.
-* `TauCeti.SmoothDiscreteTopRep.fgSubrepresentationCocone`: the cocone of their inclusions into
-  `X`.
+* {forward}`TauCeti.SmoothDiscreteTopRep.fgSubrepresentationDiagram`: the finitely generated
+  subrepresentations of $`X` as a diagram of smooth discrete representations, indexed by the
+  join-semilattice
+  $`\{\sigma \mid \sigma \text{ a subrepresentation of } X \text{ whose underlying submodule is finitely generated}\}`.
+* {forward}`TauCeti.SmoothDiscreteTopRep.fgSubrepresentationCocone`: the cocone of their inclusions
+  into $`X`.
 
 ## Main results
 
-* `TauCeti.SmoothDiscreteTopRep.exists_fg_subrepresentation_mem`: every vector lies in a finitely
-  generated subrepresentation.
-* `TauCeti.SmoothDiscreteTopRep.exists_openNormalSubgroup_ρ_apply_eq_self`: a finitely generated
-  subrepresentation is fixed pointwise by an open normal subgroup.
-* `TauCeti.SmoothDiscreteTopRep.isColimitForgetFGSubrepresentationCocone`: the cocone is a colimit
-  on underlying sets.
-* `TauCeti.SmoothDiscreteTopRep.isColimitContinuousCohomologyFGSubrepresentationCocone`:
-  `Hⁿ(G, X)` is the colimit of the `Hⁿ(G, W)`.
-* `TauCeti.SmoothDiscreteTopRep.exists_coeffMap_fgSubrepresentationCocone_eq` and
-  `TauCeti.SmoothDiscreteTopRep.exists_coeffMap_fgSubrepresentationDiagram_map_eq_zero`: the two
-  elementwise halves of the colimit statement.
+* {forward}`TauCeti.SmoothDiscreteTopRep.exists_fg_subrepresentation_mem`: every vector lies in a
+  finitely generated subrepresentation.
+* {forward}`TauCeti.SmoothDiscreteTopRep.exists_openNormalSubgroup_ρ_apply_eq_self`: a finitely
+  generated subrepresentation is fixed pointwise by an open normal subgroup.
+* {forward}`TauCeti.SmoothDiscreteTopRep.isColimitForgetFGSubrepresentationCocone`: the cocone is a
+  colimit on underlying sets.
+* {forward}`TauCeti.SmoothDiscreteTopRep.isColimitContinuousCohomologyFGSubrepresentationCocone`:
+  $`H^n(G, X)` is the colimit of the $`H^n(G, W)`.
+* {forward}`TauCeti.SmoothDiscreteTopRep.exists_coeffMap_fgSubrepresentationCocone_eq` and
+  {forward}`TauCeti.SmoothDiscreteTopRep.exists_coeffMap_fgSubrepresentationDiagram_map_eq_zero`:
+  the two elementwise halves of the colimit statement.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.5.1).
-* J.-P. Serre, *Galois Cohomology*, Ch. I, §2.2, Proposition 8.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.5.1).
+* J.-P. Serre, _Galois Cohomology_, Ch. I, §2.2, Proposition 8.
 -/
 
 public section
@@ -88,24 +92,24 @@ section Diagram
 
 variable (X : SmoothDiscreteTopRep.{v, u, w} R G)
 
-/-- The finitely generated subrepresentations of a smooth discrete representation `X`, as a
-diagram of smooth discrete representations: a subrepresentation `σ` goes to the representation on
-its underlying submodule, with the subspace topology, and an inclusion `σ ≤ τ` goes to the induced
-inclusion. It is the diagram `subrepresentationDiagram` of the inclusion of the finitely generated
-subrepresentations into all of them. -/
+/-- The finitely generated subrepresentations of a smooth discrete representation {lean}`X`, as a
+diagram of smooth discrete representations: a subrepresentation $`\sigma` goes to the representation
+on its underlying submodule, with the subspace topology, and an inclusion $`\sigma \le \tau` goes to
+the induced inclusion. It is the diagram {name}`subrepresentationDiagram` of the inclusion of the
+finitely generated subrepresentations into all of them. -/
 noncomputable abbrev fgSubrepresentationDiagram :
     {σ : Subrepresentation X.obj.ρ.toRepresentation // σ.toSubmodule.FG} ⥤
       SmoothDiscreteTopRep.{v, u, w} R G :=
   subrepresentationDiagram X (OrderHom.Subtype.val _)
 
-/-- The cocone of the inclusions of the finitely generated subrepresentations into `X`. -/
+/-- The cocone of the inclusions of the finitely generated subrepresentations into {lean}`X`. -/
 noncomputable abbrev fgSubrepresentationCocone : Cocone (fgSubrepresentationDiagram X) :=
   subrepresentationCocone X (OrderHom.Subtype.val _)
 
 variable [IsTopologicalGroup G] [CompactSpace G]
 
-/-- **Every vector lies in a finitely generated subrepresentation.** In a smooth discrete
-representation of a compact group, the orbit of a vector is finite, and its `R`-span is a
+/-- *Every vector lies in a finitely generated subrepresentation.* In a smooth discrete
+representation of a compact group, the orbit of a vector is finite, and its {lean}`R`-span is a
 finitely generated subrepresentation containing the vector. -/
 theorem exists_fg_subrepresentation_mem (x : X.obj.V) :
     ∃ σ : Subrepresentation X.obj.ρ.toRepresentation, σ.toSubmodule.FG ∧ x ∈ σ := by
@@ -124,10 +128,10 @@ theorem exists_fg_subrepresentation_mem (x : X.obj.V) :
   rintro _ ⟨_, ⟨h', rfl⟩, rfl⟩
   exact ⟨g * h', by simp⟩
 
-/-- **A finitely generated subrepresentation is fixed by an open normal subgroup.** Over a compact
+/-- *A finitely generated subrepresentation is fixed by an open normal subgroup.* Over a compact
 group, a finitely generated subrepresentation of a smooth discrete representation is fixed
-pointwise by some open normal subgroup `U`, so it is a module over the group ring of the finite
-quotient `G ⧸ U`. -/
+pointwise by some open normal subgroup $`U`, so it is a module over the group ring of the finite
+quotient $`G / U`. -/
 theorem exists_openNormalSubgroup_ρ_apply_eq_self
     {σ : Subrepresentation X.obj.ρ.toRepresentation} (hσ : σ.toSubmodule.FG) :
     ∃ U : OpenNormalSubgroup G, ∀ u ∈ U, ∀ x ∈ σ, X.obj.ρ u x = x := by
@@ -144,8 +148,8 @@ theorem exists_openNormalSubgroup_ρ_apply_eq_self
   | add y z _ _ hy hz => rw [map_add, hy, hz]
   | smul r y _ hy => rw [map_smul, hy]
 
-/-- **A smooth discrete representation is the union of its finitely generated
-subrepresentations.** Over a compact group, `fgSubrepresentationCocone` is a colimit cocone on
+/-- *A smooth discrete representation is the union of its finitely generated
+subrepresentations.* Over a compact group, {name}`fgSubrepresentationCocone` is a colimit cocone on
 underlying sets. -/
 noncomputable def isColimitForgetFGSubrepresentationCocone :
     IsColimit ((smoothDiscreteι R G ⋙ forget (TopRep R G)).mapCocone
@@ -162,19 +166,19 @@ section Cohomology
 
 variable [IsTopologicalGroup G] [CompactSpace G] (X : SmoothDiscreteTopRep.{v, u, u} R G)
 
-/-- **Continuous cohomology is the colimit over finitely generated subrepresentations.** For a
-compact group `G` and a smooth discrete representation `X`, in every degree `n` the coefficient
-maps of the inclusions exhibit `Hⁿ(G, X)` as the colimit of the `Hⁿ(G, W)` over the finitely
-generated subrepresentations `W` of `X`. -/
+/-- *Continuous cohomology is the colimit over finitely generated subrepresentations.* For a compact
+group {lean}`G` and a smooth discrete representation {lean}`X`, in every degree {lean}`n` the
+coefficient maps of the inclusions exhibit $`H^n(G, X)` as the colimit of the $`H^n(G, W)` over the
+finitely generated subrepresentations $`W` of {lean}`X`. -/
 noncomputable def isColimitContinuousCohomologyFGSubrepresentationCocone (n : ℕ) :
     IsColimit ((smoothDiscreteι R G ⋙
       ContinuousCohomology.continuousCohomologyFunctor R G n).mapCocone
         (fgSubrepresentationCocone X)) :=
   isColimitMapCoconeOfIsColimitForget (isColimitForgetFGSubrepresentationCocone X) n
 
-/-- **Every class comes from a finitely generated subrepresentation.** For a compact group `G`
-and a smooth discrete representation `X`, every class of `Hⁿ(G, X)` is the image of a class of
-`Hⁿ(G, W)` for some finitely generated subrepresentation `W` of `X`. -/
+/-- *Every class comes from a finitely generated subrepresentation.* For a compact group {lean}`G`
+and a smooth discrete representation {lean}`X`, every class of $`H^n(G, X)` is the image of a class
+of $`H^n(G, W)` for some finitely generated subrepresentation $`W` of {lean}`X`. -/
 theorem exists_coeffMap_fgSubrepresentationCocone_eq {n : ℕ}
     (x : continuousCohomology n X.obj) :
     ∃ (σ : {σ : Subrepresentation X.obj.ρ.toRepresentation // σ.toSubmodule.FG})
@@ -182,10 +186,10 @@ theorem exists_coeffMap_fgSubrepresentationCocone_eq {n : ℕ}
       (coeffMap ((fgSubrepresentationCocone X).ι.app σ).hom n).hom y = x :=
   exists_coeffMap_eq_of_isColimit (isColimitForgetFGSubrepresentationCocone X) x
 
-/-- **Vanishing descends to a larger finitely generated subrepresentation.** For a compact group
-`G` and a smooth discrete representation `X`, a class of `Hⁿ(G, W)`, for a finitely generated
-subrepresentation `W`, that vanishes in `Hⁿ(G, X)` already vanishes in `Hⁿ(G, W')` for some
-finitely generated subrepresentation `W' ⊇ W`. -/
+/-- *Vanishing descends to a larger finitely generated subrepresentation.* For a compact group
+{lean}`G` and a smooth discrete representation {lean}`X`, a class of $`H^n(G, W)`, for a finitely
+generated subrepresentation $`W`, that vanishes in $`H^n(G, X)` already vanishes in $`H^n(G, W')`
+for some finitely generated subrepresentation $`W' \supseteq W`. -/
 theorem exists_coeffMap_fgSubrepresentationDiagram_map_eq_zero {n : ℕ}
     {σ : {σ : Subrepresentation X.obj.ρ.toRepresentation // σ.toSubmodule.FG}}
     (y : continuousCohomology n ((fgSubrepresentationDiagram X).obj σ).obj)

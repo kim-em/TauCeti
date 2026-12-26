@@ -10,68 +10,75 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.CompactDis
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.FiniteQuotient.Canonical
 import TauCeti.Topology.Algebra.Group.LocallyConstant
 import TauCeti.Topology.Algebra.GroupAction.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite-quotient colimit theorem in every degree
 
-Let `G` be a compact group acting continuously on a discrete module `M`. In every degree `n`, the
-canonical continuous cohomology `Hⁿ(G, M)` is the colimit of the cohomology groups
-`Hⁿ(G ⧸ U, M^U)` of the finite quotients, over the open normal subgroups `U` of `G`:
+Let $`G` be a compact group acting continuously on a discrete module $`M`. In every degree $`n`, the
+canonical continuous cohomology $`H^n(G, M)` is the colimit of the cohomology groups
+$`H^n(G / U, M^U)` of the finite quotients, over the open normal subgroups $`U` of $`G`:
 
-```text
+```
 Hⁿ(G, M) = colim_U Hⁿ(G ⧸ U, M^U),
 ```
 
 through the inflation-and-inclusion maps. This file proves that the named comparison cocone
-`TauCeti.ContCohomology.continuousFiniteQuotientCocone` of
-`TauCeti.ContCohomology.continuousFiniteQuotientSystem` is colimiting in `TopModuleCat ℤ`.
+{name}`TauCeti.ContCohomology.continuousFiniteQuotientCocone` of
+{name}`TauCeti.ContCohomology.continuousFiniteQuotientSystem` is colimiting in
+{lean}`TopModuleCat ℤ`.
 
 The argument is on Mathlib's homogeneous cochains, the invariant elements of the iterated function
-spaces `C(G, C(G, …, M))`, and it is uniform in the degree. The map induced by the comparison pair
-at `U` on these function spaces reads a function on `G ⧸ U` with values in `M^U` as a function on
-`G` with values in `M`.
+spaces $`C(G, C(G, \ldots, M))`, and it is uniform in the degree. The map induced by the comparison
+pair at $`U` on these function spaces reads a function on $`G / U` with values in $`M^U` as a
+function on $`G` with values in $`M`.
 
-* **Descent of cochains.** Every element `F` of `C(G, C(G, …, M))` comes from the finite level `U`
-  for every sufficiently small open normal `U`: a continuous map from the compact group `G` into a
-  discrete space is uniformly locally constant and has finite image, and each of its finitely many
-  values comes from a finite level by induction on the depth; in depth zero an element of `M` is
-  fixed by an open normal subgroup. Since the map on function spaces is injective, the descended
-  cochain of an invariant cochain is invariant, and the descended cochain of a cocycle is a
-  cocycle.
-* **Surjectivity.** Hence every cocycle of `G` is *itself* inflated from a finite level, with no
-  coboundary subtracted, and every class of `Hⁿ(G, M)` comes from a finite level
-  (`TauCeti.ContCohomology.exists_continuousFiniteQuotientComparisonApp_eq`).
-* **Injectivity.** If a finite-level class `[z]` inflates to a coboundary `d b`, the primitive `b`
-  descends to some deeper level `V`, where it is a primitive of the transition of `z`
-  (`TauCeti.ContCohomology.exists_continuousFiniteQuotientTransition_eq_zero`).
+* *Descent of cochains.* Every element $`F` of $`C(G, C(G, \ldots, M))` comes from the finite level
+  $`U` for every sufficiently small open normal $`U`: a continuous map from the compact group $`G`
+  into a discrete space is uniformly locally constant and has finite image, and each of its finitely
+  many values comes from a finite level by induction on the depth; in depth zero an element of $`M`
+  is fixed by an open normal subgroup. Since the map on function spaces is injective, the descended
+  cochain of an invariant cochain is invariant, and the descended cochain of a cocycle is a cocycle.
+* *Surjectivity.* Hence every cocycle of $`G` is _itself_ inflated from a finite level, with no
+  coboundary subtracted, and every class of $`H^n(G, M)` comes from a finite level
+  ({forward}`TauCeti.ContCohomology.exists_continuousFiniteQuotientComparisonApp_eq`).
+* *Injectivity.* If a finite-level class $`[z]` inflates to a coboundary $`d b`, the primitive $`b`
+  descends to some deeper level $`V`, where it is a primitive of the transition of $`z`
+  ({forward}`TauCeti.ContCohomology.exists_continuousFiniteQuotientTransition_eq_zero`).
 
 Every term of the canonical complex of a compact group with discrete coefficients is discrete, so
-`Hⁿ(G, M)` is a discrete topological module and the colimit statement in `TopModuleCat ℤ` reduces
-to these two elementwise statements (`TauCeti.TopModuleCat.isColimitOfJointlySurjective`).
+$`H^n(G, M)` is a discrete topological module and the colimit statement in {lean}`TopModuleCat ℤ`
+reduces to these two elementwise statements
+({name}`TauCeti.TopModuleCat.isColimitOfJointlySurjective`).
 
-Of the profinite hypotheses only compactness of `G` is used, together with continuity of the
-action; total disconnectedness of `G` is not needed.
+Of the profinite hypotheses only compactness of $`G` is used, together with continuity of the
+action; total disconnectedness of $`G` is not needed.
 
 ## Main statements
 
-* `TauCeti.ContCohomology.exists_continuousFiniteQuotientComparisonApp_eq`: every class of
-  `Hⁿ(G, M)` is inflated from a finite level.
-* `TauCeti.ContCohomology.exists_continuousFiniteQuotientTransition_eq_zero`: a finite-level class
-  inflating to zero dies at some deeper finite level.
-* `TauCeti.ContCohomology.continuousFiniteQuotientColimit`: the comparison cocone is colimiting.
+* {forward}`TauCeti.ContCohomology.exists_continuousFiniteQuotientComparisonApp_eq`: every class of
+  $`H^n(G, M)` is inflated from a finite level.
+* {forward}`TauCeti.ContCohomology.exists_continuousFiniteQuotientTransition_eq_zero`: a
+  finite-level class inflating to zero dies at some deeper finite level.
+* {forward}`TauCeti.ContCohomology.continuousFiniteQuotientColimit`: the comparison cocone is
+  colimiting.
 
 ## Implementation notes
 
 The finite-level equalization by taking a difference and the final jointly-surjective colimit
-argument generalize the degree-two proof in `FiniteQuotient/Colimit.lean`. The cochain descent
-argument adapts the all-degree descent on coinduced resolutions in
-`ContCohomology/ClosedSubgroup.lean` to quotient maps and fixed-point coefficients.
+argument generalize the degree-two proof in
+{module -checked}`TauCeti.RepresentationTheory.Homological.ContCohomology.FiniteQuotient.Colimit`.
+The cochain descent argument adapts the all-degree descent on coinduced resolutions in
+{module -checked}`TauCeti.RepresentationTheory.Homological.ContCohomology.ClosedSubgroup` to
+quotient maps and fixed-point coefficients.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.2.5).
-* L. Ribes and P. Zalesskii, *Profinite Groups*, 2nd ed., Corollary 6.5.6(a).
-* J.-P. Serre, *Galois Cohomology*, Ch. I, §2.2, Proposition 8.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.2.5).
+* L. Ribes and P. Zalesskii, _Profinite Groups_, 2nd ed., Corollary 6.5.6(a).
+* J.-P. Serre, _Galois Cohomology_, Ch. I, §2.2, Proposition 8.
 -/
 
 public section
@@ -92,8 +99,8 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 section Cochains
 
 variable (G M) in
-/-- The compatible pair of the comparison leg at `U`: the quotient map `G → G ⧸ U` together with
-the inclusion `M^U → M`. -/
+/-- The compatible pair of the comparison leg at {lean}`U`: the quotient map $`G \to G / U` together
+with the inclusion $`M^U \to M`. -/
 private noncomputable abbrev legPair (U : OpenNormalSubgroup G) :
     TopRep.res (Subgroup.quotientMkContinuousMonoidHom U.toSubgroup : G →* G ⧸ U.toSubgroup)
         (ofDiscreteModule ℤ (G ⧸ U.toSubgroup) (FixedPoints.addSubgroup U.toSubgroup M)) ⟶
@@ -103,7 +110,7 @@ private noncomputable abbrev legPair (U : OpenNormalSubgroup G) :
     U.toSubgroup.fixedPoints_subtype_quotientMk_smul
 
 omit [IsTopologicalGroup G] in
-/-- The comparison pair acts on underlying modules as the inclusion `M^U → M`. -/
+/-- The comparison pair acts on underlying modules as the inclusion $`M^U \to M`. -/
 private theorem legPair_hom_apply (U : OpenNormalSubgroup G)
     (m : FixedPoints.addSubgroup U.toSubgroup M) : (legPair G M U).hom m = (m : M) :=
   ofDiscreteModulePair_hom_apply _ _ _ m
@@ -114,8 +121,9 @@ private theorem legPair_hom_injective (U : OpenNormalSubgroup G) :
     Function.Injective (legPair G M U).hom := fun a b h ↦
   Subtype.ext <| (legPair_hom_apply U a).symm.trans (h.trans (legPair_hom_apply U b))
 
-/-- On the coinduced resolutions, the transition from the `U`-level to a deeper `V`-level followed
-by the comparison map of the `V`-level is the comparison map of the `U`-level. -/
+/-- On the coinduced resolutions, the transition from the {lean}`U`-level to a deeper
+{lean}`V`-level followed by the comparison map of the {lean}`V`-level is the comparison map of the
+{lean}`U`-level. -/
 private theorem legPair_resolutionMap_transition {U V : OpenNormalSubgroup G} (hVU : V ≤ U) :
     ∀ (i : ℕ) (F : (TopRep.resolutionX (ofDiscreteModule ℤ (G ⧸ U.toSubgroup)
         (FixedPoints.addSubgroup U.toSubgroup M)) i).V),
@@ -148,11 +156,11 @@ private theorem legPair_resolutionMap_transition {U V : OpenNormalSubgroup G} (h
 
 variable [CompactSpace G] [ContinuousSMul G M]
 
-/-- **Descent of the coinduced resolution to finite quotients.** For a compact group `G` and a
-discrete module `M` with continuous action, every element `F` of the iterated function space
-`C(G, C(G, …, M))` comes from `C(G ⧸ V, C(G ⧸ V, …, M^V))` for every sufficiently small open
-normal subgroup `V`: it is `f ∘ F' ∘ π` for the quotient map `π : G → G ⧸ V` and the inclusion
-`f : M^V → M`. -/
+/-- *Descent of the coinduced resolution to finite quotients.* For a compact group {lean}`G` and a
+discrete module {lean}`M` with continuous action, every element {lean}`F` of the iterated function
+space $`C(G, C(G, \ldots, M))` comes from $`C(G / V, C(G / V, \ldots, M^V))` for every sufficiently
+small open normal subgroup $`V`: it is $`f \circ F' \circ \pi` for the quotient map
+$`\pi : G \to G / V` and the inclusion $`f : M^V \to M`. -/
 private theorem exists_openNormalSubgroup_resolutionMap_quotientMk_eq :
     ∀ (i : ℕ) (F : (TopRep.resolutionX (ofDiscreteModule ℤ G M) i).V),
       ∃ U : OpenNormalSubgroup G, ∀ V : OpenNormalSubgroup G, V ≤ U →
@@ -192,9 +200,9 @@ private theorem exists_openNormalSubgroup_resolutionMap_quotientMk_eq :
     obtain ⟨v, hv⟩ := QuotientGroup.mk_out_eq_mul V.toSubgroup g
     exact (congrArg F' hv).trans (mem_rightTranslationStabilizer.1 (hV v v.property).1 g)
 
-/-- **Descent of homogeneous cochains to finite quotients.** Every homogeneous `n`-cochain of `G`
-with values in `M` is the image of a homogeneous `n`-cochain of `G ⧸ V` with values in `M^V` for
-every sufficiently small open normal subgroup `V`. -/
+/-- *Descent of homogeneous cochains to finite quotients.* Every homogeneous {lean}`n`-cochain of
+{lean}`G` with values in {lean}`M` is the image of a homogeneous {lean}`n`-cochain of $`G / V` with
+values in $`M^V` for every sufficiently small open normal subgroup $`V`. -/
 private theorem exists_openNormalSubgroup_cochainsMap_eq (n : ℕ)
     (F : (TopRep.homogeneousCochains (ofDiscreteModule ℤ G M)).X n) :
     ∃ U : OpenNormalSubgroup G, ∀ V : OpenNormalSubgroup G, V ≤ U →
@@ -249,11 +257,11 @@ section Cohomology
 
 variable [CompactSpace G] [ContinuousSMul G M]
 
-/-- **Every class is inflated from a finite level.** For a compact group `G` and a discrete module
-`M` with continuous action, every class of `Hⁿ(G, M)` is the image, under inflation along
-`G → G ⧸ U` followed by the inclusion `M^U → M`, of a class of `Hⁿ(G ⧸ U, M^U)` for some open
-normal subgroup `U`. This is the surjectivity half of the finite-quotient colimit theorem; a
-representing cocycle is itself inflated, with no coboundary subtracted. -/
+/-- *Every class is inflated from a finite level.* For a compact group {lean}`G` and a discrete
+module {lean}`M` with continuous action, every class of $`H^n(G, M)` is the image, under inflation
+along $`G \to G / U` followed by the inclusion $`M^U \to M`, of a class of $`H^n(G / U, M^U)` for
+some open normal subgroup $`U`. This is the surjectivity half of the finite-quotient colimit
+theorem; a representing cocycle is itself inflated, with no coboundary subtracted. -/
 theorem exists_continuousFiniteQuotientComparisonApp_eq {n : ℕ}
     (x : continuousCohomology n (ofDiscreteModule ℤ G M)) :
     ∃ (U : OpenNormalSubgroup G) (y : continuousCohomology n
@@ -289,10 +297,10 @@ theorem exists_continuousFiniteQuotientComparisonApp_eq {n : ℕ}
   rw [iCycles_cocyclesMap_apply, KU.iCycles_cyclesMkOfEq]
   exact hc
 
-/-- **A class inflating to zero dies at a deeper finite level.** For a compact group `G` and a
-discrete module `M` with continuous action, a class of `Hⁿ(G ⧸ U, M^U)` whose image in `Hⁿ(G, M)`
-vanishes already vanishes in `Hⁿ(G ⧸ V, M^V)` for some open normal subgroup `V ≤ U`. This is the
-injectivity half of the finite-quotient colimit theorem. -/
+/-- *A class inflating to zero dies at a deeper finite level.* For a compact group {lean}`G` and a
+discrete module {lean}`M` with continuous action, a class of $`H^n(G / U, M^U)` whose image in
+$`H^n(G, M)` vanishes already vanishes in $`H^n(G / V, M^V)` for some open normal subgroup
+$`V \le U`. This is the injectivity half of the finite-quotient colimit theorem. -/
 theorem exists_continuousFiniteQuotientTransition_eq_zero {n : ℕ} (U : OpenNormalSubgroup G)
     (y : continuousCohomology n
       (ofDiscreteModule ℤ (G ⧸ U.toSubgroup) (FixedPoints.addSubgroup U.toSubgroup M)))
@@ -337,7 +345,7 @@ theorem exists_continuousFiniteQuotientTransition_eq_zero {n : ℕ} (U : OpenNor
     _ = _ := iCycles_cocyclesMap_apply _ _ n z
     _ = _ := (legPair_cochainsMap_f_transition inf_le_left n _).symm
 
-/-- Two finite-level classes with the same image in `Hⁿ(G, M)` agree after transition to a common
+/-- Two finite-level classes with the same image in $`H^n(G, M)` agree after transition to a common
 deeper finite level. -/
 private theorem exists_continuousFiniteQuotientTransition_eq {n : ℕ} {U U' : OpenNormalSubgroup G}
     (y : continuousCohomology n
@@ -368,8 +376,8 @@ end Cohomology
 
 section Colimit
 
-/-- The leg of the comparison cocone at `U`, read through the identifications of its source and
-target, is the comparison map of the `U`-level. -/
+/-- The leg of the comparison cocone at {lean}`U`, read through the identifications of its source
+and target, is the comparison map of the {lean}`U`-level. -/
 private theorem continuousFiniteQuotientCocone_ι_app_apply (n : ℕ) (U : OpenNormalSubgroup G)
     (y : (continuousFiniteQuotientSystem G M n).obj (Opposite.op U)) :
     (eqToHom (continuousFiniteQuotientCocone_pt G M n)).hom
@@ -397,10 +405,11 @@ private theorem continuousFiniteQuotientSystem_map_apply (n : ℕ) {U V : OpenNo
 variable [CompactSpace G] [ContinuousSMul G M]
 
 variable (G M) in
-/-- **The finite-quotient colimit theorem in every degree.** For a compact group `G` and a discrete
-module `M` with continuous action, the inflation-and-inclusion cocone exhibits the canonical
-continuous cohomology `Hⁿ(G, M)` as the colimit, in `TopModuleCat ℤ`, of the cohomology groups
-`Hⁿ(G ⧸ U, M^U)` of the finite quotients over the open normal subgroups `U` of `G`. -/
+/-- *The finite-quotient colimit theorem in every degree.* For a compact group {lean}`G` and a
+discrete module {lean}`M` with continuous action, the inflation-and-inclusion cocone exhibits the
+canonical continuous cohomology $`H^n(G, M)` as the colimit, in {lean}`TopModuleCat ℤ`, of the
+cohomology groups $`H^n(G / U, M^U)` of the finite quotients over the open normal subgroups $`U` of
+{lean}`G`. -/
 noncomputable def continuousFiniteQuotientColimit (n : ℕ) :
     IsColimit (continuousFiniteQuotientCocone G M n) := by
   have : DiscreteTopology (continuousFiniteQuotientCocone G M n).pt := by

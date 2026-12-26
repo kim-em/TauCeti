@@ -7,15 +7,18 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Product.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Inflation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inflation preserves explicit low-degree cup products
 
-Let `N` be a normal subgroup of `G`. An equivariant pairing `M × A → P` restricts to a pairing
-`Mᴺ × Aᴺ → Pᴺ` on the invariant coefficients over `G ⧸ N`. Inflation preserves each of the six
-explicit cup products:
+Let $`N` be a normal subgroup of $`G`. An equivariant pairing $`M \times A \to P` restricts to a
+pairing $`M^N \times A^N \to P^N` on the invariant coefficients over $`G / N`. Inflation preserves
+each of the six explicit cup products:
 
-```text
+```
 inf (a ⌣ b) = inf a ⌣ inf b.
 ```
 
@@ -24,14 +27,18 @@ quotient map and includes their invariant values into the ambient coefficient mo
 
 ## Main statements
 
-* `TauCeti.ContCohomology.explicitInfl0_explicitCup00`,
-  `explicitInfl1_explicitCup01`, `explicitInfl1_explicitCup10`,
-  `explicitInfl2_explicitCup02`, `explicitInfl2_explicitCup11`, and
-  `explicitInfl2_explicitCup20`: inflation preserves the corresponding explicit cup product.
+* {forward}`TauCeti.ContCohomology.explicitInfl0_explicitCup00`,
+  {forward (full := TauCeti.ContCohomology.explicitInfl1_explicitCup01)}`explicitInfl1_explicitCup01`,
+  {forward (full := TauCeti.ContCohomology.explicitInfl1_explicitCup10)}`explicitInfl1_explicitCup10`,
+  {forward (full := TauCeti.ContCohomology.explicitInfl2_explicitCup02)}`explicitInfl2_explicitCup02`,
+  {forward (full := TauCeti.ContCohomology.explicitInfl2_explicitCup11)}`explicitInfl2_explicitCup11`,
+  and
+  {forward (full := TauCeti.ContCohomology.explicitInfl2_explicitCup20)}`explicitInfl2_explicitCup20`:
+  inflation preserves the corresponding explicit cup product.
 
 ## Reference
 
-J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.5.3)(iii).
+J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.5.3)(iii).
 -/
 
 public section
@@ -52,7 +59,7 @@ variable (G : Type uG) [Group G]
 
 local notation "μᴺ" => Subgroup.fixedPointsPairing N μ (fun n => hequiv (n : G))
 
-/-- **Inflation preserves the `(0,0)` cup product.** -/
+/-- *Inflation preserves the $`(0,0)` cup product.* -/
 @[simp]
 theorem explicitInfl0_explicitCup00
     (a : H0 (G ⧸ N) (FixedPoints.addSubgroup N M))
@@ -91,7 +98,7 @@ include hμ hequiv
 
 omit [IsTopologicalAddGroup M] [ContinuousSMul G M]
     [ContinuousSMul (G ⧸ N) (FixedPoints.addSubgroup N M)] [IsTopologicalGroup G] in
-/-- **Inflation preserves the `(0,1)` cup product.** -/
+/-- *Inflation preserves the $`(0,1)` cup product.* -/
 @[simp]
 theorem explicitInfl1_explicitCup01
     (a : H0 (G ⧸ N) (FixedPoints.addSubgroup N M))
@@ -111,7 +118,7 @@ theorem explicitInfl1_explicitCup01
 
 omit [IsTopologicalAddGroup A] [ContinuousSMul G A]
     [ContinuousSMul (G ⧸ N) (FixedPoints.addSubgroup N A)] [IsTopologicalGroup G] in
-/-- **Inflation preserves the `(1,0)` cup product.** -/
+/-- *Inflation preserves the $`(1,0)` cup product.* -/
 @[simp]
 theorem explicitInfl1_explicitCup10
     (a : H1 (G ⧸ N) (FixedPoints.addSubgroup N M))
@@ -131,7 +138,7 @@ theorem explicitInfl1_explicitCup10
 
 omit [IsTopologicalAddGroup M] [ContinuousSMul G M]
     [ContinuousSMul (G ⧸ N) (FixedPoints.addSubgroup N M)] in
-/-- **Inflation preserves the `(0,2)` cup product.** -/
+/-- *Inflation preserves the $`(0,2)` cup product.* -/
 @[simp]
 theorem explicitInfl2_explicitCup02
     (a : H0 (G ⧸ N) (FixedPoints.addSubgroup N M))
@@ -150,7 +157,7 @@ theorem explicitInfl2_explicitCup02
         obtain ⟨g, h⟩ := q
         simp [coe_cocyclesMap2]
 
-/-- **Inflation preserves the `(1,1)` cup product.** -/
+/-- *Inflation preserves the $`(1,1)` cup product.* -/
 @[simp]
 theorem explicitInfl2_explicitCup11
     (a : H1 (G ⧸ N) (FixedPoints.addSubgroup N M))
@@ -174,7 +181,7 @@ theorem explicitInfl2_explicitCup11
 
 omit [IsTopologicalAddGroup A] [ContinuousSMul G A]
     [ContinuousSMul (G ⧸ N) (FixedPoints.addSubgroup N A)] in
-/-- **Inflation preserves the `(2,0)` cup product.** -/
+/-- *Inflation preserves the $`(2,0)` cup product.* -/
 @[simp]
 theorem explicitInfl2_explicitCup20
     (a : H2 (G ⧸ N) (FixedPoints.addSubgroup N M))

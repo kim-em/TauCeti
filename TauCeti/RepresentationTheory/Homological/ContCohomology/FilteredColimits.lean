@@ -9,63 +9,67 @@ public import TauCeti.Algebra.Category.ModuleCat.Topology.FilteredColimits
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.CompactDiscrete
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Functoriality
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.FilteredColimits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous cohomology of a compact group commutes with filtered colimits of coefficients
 
-Let `G` be a compact group and let `X : J ⥤ SmoothDiscreteTopRep k G` be a filtered diagram of
-smooth discrete representations. If a cocone `c` on `X` is a colimit on underlying sets, then in
-every degree `n` the induced cocone of continuous cohomology groups is a colimit:
+Let $`G` be a compact group and let $`X : J \to \operatorname{SmoothDiscreteTopRep}(k, G)` be a
+filtered diagram of smooth discrete representations. If a cocone $`c` on $`X` is a colimit on
+underlying sets, then in every degree $`n` the induced cocone of continuous cohomology groups is a
+colimit:
 
-```text
+```
 Hⁿ(G, colim_j X_j) = colim_j Hⁿ(G, X_j).
 ```
 
 The argument is on Mathlib's homogeneous cochains, the invariant elements of the iterated function
-spaces `C(G, C(G, …, X))`, and it is uniform in the degree.
+spaces $`C(G, C(G, \ldots, X))`, and it is uniform in the degree.
 
-* **Descent of resolution elements.** An element of `C(G, C(G, …, colim_j X_j))` comes from some
-  stage `X_j`, and an element of `C(G, C(G, …, X_j))` that vanishes in the colimit already
-  vanishes at some deeper stage. Both are proved by induction on the depth: a continuous map from
-  the compact group `G` into a discrete space has finite image, and finitely many elements can be
-  treated at once in a filtered category.
-* **Descent of cochains.** A lift of an invariant element need not be invariant, but its orbit is
-  finite, because the stabilizers in a smooth discrete representation are open and `G` is compact;
-  at a deeper stage the finitely many differences `g • y - y` vanish, and the lift becomes
+* *Descent of resolution elements.* An element of $`C(G, C(G, \ldots, \operatorname{colim}_j X_j))`
+  comes from some stage $`X_j`, and an element of $`C(G, C(G, \ldots, X_j))` that vanishes in the
+  colimit already vanishes at some deeper stage. Both are proved by induction on the depth: a
+  continuous map from the compact group $`G` into a discrete space has finite image, and finitely
+  many elements can be treated at once in a filtered category.
+* *Descent of cochains.* A lift of an invariant element need not be invariant, but its orbit is
+  finite, because the stabilizers in a smooth discrete representation are open and $`G` is compact;
+  at a deeper stage the finitely many differences $`g \cdot y - y` vanish, and the lift becomes
   invariant there.
-* **Cohomology.** Hence every class of `Hⁿ(G, colim_j X_j)` comes from some stage
-  (`TauCeti.ContinuousCohomology.exists_coeffMap_eq_of_isColimit`), and a class at some stage
-  that vanishes in the colimit vanishes at a deeper stage
-  (`TauCeti.ContinuousCohomology.exists_coeffMap_eq_zero_of_isColimit`).
+* *Cohomology.* Hence every class of $`H^n(G, \operatorname{colim}_j X_j)` comes from some stage
+  ({forward}`TauCeti.ContinuousCohomology.exists_coeffMap_eq_of_isColimit`), and a class at some
+  stage that vanishes in the colimit vanishes at a deeper stage
+  ({forward}`TauCeti.ContinuousCohomology.exists_coeffMap_eq_zero_of_isColimit`).
 
 Every continuous cohomology group of a compact group with discrete coefficients is discrete, so the
-colimit statement in `TopModuleCat k` reduces to these two elementwise statements
-(`TauCeti.TopModuleCat.isColimitOfJointlySurjective`).
+colimit statement in {name}`TopModuleCat` $`k` reduces to these two elementwise statements
+({name}`TauCeti.TopModuleCat.isColimitOfJointlySurjective`).
 
-Compactness of `G` is used for the finiteness of images and orbits, and smoothness of the
+Compactness of $`G` is used for the finiteness of images and orbits, and smoothness of the
 coefficients for the openness of stabilizers. The cocone is only assumed to be a colimit on
 underlying sets, the form in which filtered colimits of discrete modules are computed. Every
-colimit cocone of a filtered diagram in `SmoothDiscreteTopRep k G` has this form
-(`TauCeti.SmoothDiscreteTopRep.forget_preservesFilteredColimits`), so `Hⁿ(G, -)` preserves
+colimit cocone of a filtered diagram in {name}`TauCeti.SmoothDiscreteTopRep` $`k` $`G` has this form
+({name}`TauCeti.SmoothDiscreteTopRep.forget_preservesFilteredColimits`), so $`H^n(G, -)` preserves
 filtered colimits of smooth discrete representations.
 
 ## Main statements
 
-* `TauCeti.ContinuousCohomology.exists_coeffMap_eq_of_isColimit`: every class of the colimit comes
-  from some stage.
-* `TauCeti.ContinuousCohomology.exists_coeffMap_eq_zero_of_isColimit`: a class at some stage that
-  vanishes in the colimit vanishes at a deeper stage.
-* `TauCeti.ContinuousCohomology.exists_coeffMap_eq_coeffMap_of_isColimit`: two classes with the
-  same image in the colimit agree at a common deeper stage.
-* `TauCeti.ContinuousCohomology.isColimitMapCoconeOfIsColimitForget`: the image of the cocone under
-  `Hⁿ(G, -)` is a colimit in `TopModuleCat k`.
-* `TauCeti.ContinuousCohomology.continuousCohomology_preservesFilteredColimits`: `Hⁿ(G, -)`
-  preserves filtered colimits of smooth discrete representations.
+* {forward}`TauCeti.ContinuousCohomology.exists_coeffMap_eq_of_isColimit`: every class of the
+  colimit comes from some stage.
+* {forward}`TauCeti.ContinuousCohomology.exists_coeffMap_eq_zero_of_isColimit`: a class at some
+  stage that vanishes in the colimit vanishes at a deeper stage.
+* {forward}`TauCeti.ContinuousCohomology.exists_coeffMap_eq_coeffMap_of_isColimit`: two classes with
+  the same image in the colimit agree at a common deeper stage.
+* {forward}`TauCeti.ContinuousCohomology.isColimitMapCoconeOfIsColimitForget`: the image of the
+  cocone under $`H^n(G, -)` is a colimit in {name}`TopModuleCat` $`k`.
+* {forward}`TauCeti.ContinuousCohomology.continuousCohomology_preservesFilteredColimits`:
+  $`H^n(G, -)` preserves filtered colimits of smooth discrete representations.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.5.1).
-* J.-P. Serre, *Galois Cohomology*, Ch. I, §2.2, Proposition 8.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.5.1).
+* J.-P. Serre, _Galois Cohomology_, Ch. I, §2.2, Proposition 8.
 -/
 
 public section
@@ -111,8 +115,8 @@ variable [CompactSpace G]
   (hc : IsColimit ((smoothDiscreteι k G ⋙ forget (TopRep k G)).mapCocone c))
 include hc
 
-/-- **Descent of resolution elements.** Every element of the coinduced resolution
-`C(G, C(G, …, colim_j X_j))` comes from some stage of the diagram. -/
+/-- *Descent of resolution elements.* Every element of the coinduced resolution
+$`C(G, C(G, \ldots, \operatorname{colim}_j X_j))` comes from some stage of the diagram. -/
 private theorem exists_resolutionMap_eq [IsFiltered J] :
     ∀ (m : ℕ) (x : (TopRep.resolutionX c.pt.obj m).V),
       ∃ (j : J) (y : (TopRep.resolutionX (X.obj j).obj m).V),
@@ -138,9 +142,9 @@ private theorem exists_resolutionMap_eq [IsFiltered J] :
       ContinuousMap.ext fun g ↦ ?_⟩
     exact (resolutionMap_ι_app_map_apply (a _) m _).trans (hy ⟨x' g, g, rfl⟩)
 
-/-- **Vanishing descends through the colimit.** An element of the coinduced resolution
-`C(G, C(G, …, X_j))` whose image in `C(G, C(G, …, colim_j X_j))` vanishes already vanishes at some
-deeper stage of the diagram. -/
+/-- *Vanishing descends through the colimit.* An element of the coinduced resolution
+$`C(G, C(G, \ldots, X_j))` whose image in $`C(G, C(G, \ldots, \operatorname{colim}_j X_j))` vanishes
+already vanishes at some deeper stage of the diagram. -/
 private theorem exists_resolutionMap_eq_zero [IsFilteredOrEmpty J] :
     ∀ (m : ℕ) {j : J} (y : (TopRep.resolutionX (X.obj j).obj m).V),
       (resolutionResMap (ContinuousMonoidHom.id G) (c.ι.app j).hom m).hom y = 0 →
@@ -172,7 +176,7 @@ private theorem exists_resolutionMap_eq_zero [IsFilteredOrEmpty J] :
     -- `h` is the value at `g` of the image of `y`, by `resolutionMap_succ_apply`
     exact h
 
-/-- **Descent of homogeneous cochains.** Every homogeneous cochain with values in the colimit is
+/-- *Descent of homogeneous cochains.* Every homogeneous cochain with values in the colimit is
 the image of a homogeneous cochain at some stage of the diagram. -/
 private theorem exists_cochainsMap_f_eq [IsFiltered J] (n : ℕ)
     (x : (TopRep.homogeneousCochains c.pt.obj).X n) :
@@ -246,10 +250,11 @@ variable [CompactSpace G]
   (hc : IsColimit ((smoothDiscreteι k G ⋙ forget (TopRep k G)).mapCocone c))
 include hc
 
-/-- **Every class comes from some stage.** For a compact group `G` and a filtered diagram of smooth
-discrete representations whose cocone `c` is a colimit on underlying sets, every class of
-`Hⁿ(G, c.pt)` is the image of a class of `Hⁿ(G, X_j)` for some stage `j`. A representing cocycle
-is itself the image of a cocycle at some stage, with no coboundary subtracted. -/
+/-- *Every class comes from some stage.* For a compact group {lean}`G` and a filtered diagram of
+smooth discrete representations whose cocone {lean}`c` is a colimit on underlying sets, every class
+of $`H^n(G, -)` applied to {lean}`c.pt` is the image of a class of $`H^n(G, X_j)` for some stage
+$`j`. A representing cocycle is itself the image of a cocycle at some stage, with no coboundary
+subtracted. -/
 theorem exists_coeffMap_eq_of_isColimit [IsFiltered J] {n : ℕ}
     (x : continuousCohomology n c.pt.obj) :
     ∃ (j : J) (y : continuousCohomology n (X.obj j).obj),
@@ -279,10 +284,11 @@ theorem exists_coeffMap_eq_of_isColimit [IsFiltered J] {n : ℕ}
   rw [HomologicalComplex.iCycles_cyclesMkOfEq]
   exact (cochainsMap_id_apply_of_comp_eq _ _ (congrArg (·.hom) (c.w f)) n y).trans hy
 
-/-- **Vanishing descends.** For a compact group `G` and a filtered diagram of smooth discrete
-representations whose cocone `c` is a colimit on underlying sets, a class of `Hⁿ(G, X_j)` whose
-image in `Hⁿ(G, c.pt)` vanishes already vanishes in `Hⁿ(G, X_l)` for some stage `l` under `j`.
-No separate nonemptiness assumption on the index category is needed, since `j` is given. -/
+/-- *Vanishing descends.* For a compact group {lean}`G` and a filtered diagram of smooth discrete
+representations whose cocone {lean}`c` is a colimit on underlying sets, a class of $`H^n(G, X_j)`
+whose image in $`H^n(G, -)` applied to {lean}`c.pt` vanishes already vanishes in $`H^n(G, X_l)` for
+some stage $`l` under {lean}`j`. No separate nonemptiness assumption on the index category is
+needed, since {lean}`j` is given. -/
 theorem exists_coeffMap_eq_zero_of_isColimit [IsFilteredOrEmpty J] {n : ℕ} {j : J}
     (y : continuousCohomology n (X.obj j).obj) (hy : (coeffMap (c.ι.app j).hom n).hom y = 0) :
     ∃ (l : J) (f : j ⟶ l), (coeffMap (X.map f).hom n).hom y = 0 := by
@@ -332,9 +338,9 @@ theorem exists_coeffMap_eq_zero_of_isColimit [IsFilteredOrEmpty J] {n : ℕ} {j 
   exact h.trans (hf.symm.trans
     (cochainsMap_id_apply_of_comp_eq _ _ (congrArg (·.hom) (X.map_comp a f).symm) n _))
 
-/-- **Equality descends.** For a compact group `G` and a filtered diagram of smooth discrete
-representations whose cocone `c` is a colimit on underlying sets, two classes at two stages with
-the same image in `Hⁿ(G, c.pt)` agree at a common deeper stage. -/
+/-- *Equality descends.* For a compact group {lean}`G` and a filtered diagram of smooth discrete
+representations whose cocone {lean}`c` is a colimit on underlying sets, two classes at two stages
+with the same image in $`H^n(G, -)` applied to {lean}`c.pt` agree at a common deeper stage. -/
 theorem exists_coeffMap_eq_coeffMap_of_isColimit [IsFilteredOrEmpty J] {n : ℕ}
     {i j : J} (yi : continuousCohomology n (X.obj i).obj)
     (yj : continuousCohomology n (X.obj j).obj)
@@ -355,10 +361,11 @@ theorem exists_coeffMap_eq_coeffMap_of_isColimit [IsFilteredOrEmpty J] {n : ℕ}
 
 variable (n : ℕ) [IsFiltered J] [UnivLE.{w', u}] [UnivLE.{w, u}]
 
-/-- **Continuous cohomology of a compact group commutes with filtered colimits of smooth discrete
-coefficients.** For a compact group `G` and a filtered diagram of smooth discrete representations
-whose cocone `c` is a colimit on underlying sets, the image of `c` under `Hⁿ(G, -)` is a colimit in
-`TopModuleCat k`: `Hⁿ(G, colim_j X_j) = colim_j Hⁿ(G, X_j)`. -/
+/-- *Continuous cohomology of a compact group commutes with filtered colimits of smooth discrete
+coefficients.* For a compact group {lean}`G` and a filtered diagram of smooth discrete
+representations whose cocone {lean}`c` is a colimit on underlying sets, the image of {lean}`c` under
+$`H^n(G, -)` is a colimit in {lean}`TopModuleCat k`:
+$`H^n(G, \operatorname{colim}_j X_j) = \operatorname{colim}_j H^n(G, X_j)`. -/
 noncomputable def isColimitMapCoconeOfIsColimitForget :
     IsColimit ((smoothDiscreteι k G ⋙ continuousCohomologyFunctor k G n).mapCocone c) := by
   have := c.pt.property.discreteTopology
@@ -372,9 +379,9 @@ noncomputable def isColimitMapCoconeOfIsColimitForget :
 
 end Cohomology
 
-/-- **Continuous cohomology of a compact group preserves filtered colimits of smooth discrete
-coefficients.** For a compact group `G`, the functor `Hⁿ(G, -)` from smooth discrete
-representations to topological modules preserves filtered colimits, in every degree `n`. -/
+/-- *Continuous cohomology of a compact group preserves filtered colimits of smooth discrete
+coefficients.* For a compact group {lean}`G`, the functor $`H^n(G, -)` from smooth discrete
+representations to topological modules preserves filtered colimits, in every degree {lean}`n`. -/
 theorem continuousCohomology_preservesFilteredColimits [CompactSpace G] [UnivLE.{w', u}]
     [UnivLE.{w, u}] (n : ℕ) :
     PreservesFilteredColimitsOfSize.{w', w}

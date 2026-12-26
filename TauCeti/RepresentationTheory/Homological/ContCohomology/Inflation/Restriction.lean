@@ -8,30 +8,35 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Functoriality
 import TauCeti.RepresentationTheory.Homological.ContCohomology.TrivialGroup
 import TauCeti.RepresentationTheory.Continuous.TopRep.EqToHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction after inflation in continuous cohomology
 
-For a normal subgroup `N` of a topological group `G` and a topological representation `X` of `G`,
-inflation `Hⁿ(G ⧸ N, Xᴺ) → Hⁿ(G, X)` followed by restriction `Hⁿ(G, X) → Hⁿ(N, X)` vanishes in
-every positive degree. The composite is the map of the compatible pair formed by the trivial
-homomorphism `N → G ⧸ N` and the inclusion `Xᴺ ↪ X`; it factors through the cohomology of the
-trivial group, which vanishes in positive degrees
-(`TauCeti.ContinuousCohomology.subsingleton_continuousCohomology_succ_of_subsingleton`).
+For a normal subgroup $`N` of a topological group $`G` and a topological representation $`X` of
+$`G`, inflation $`H^n(G / N, X^N) \to H^n(G, X)` followed by restriction $`H^n(G, X) \to H^n(N, X)`
+vanishes in every positive degree. The composite is the map of the compatible pair formed by the
+trivial homomorphism $`N \to G / N` and the inclusion $`X^N \hookrightarrow X`; it factors through
+the cohomology of the trivial group, which vanishes in positive degrees
+({name}`TauCeti.ContinuousCohomology.subsingleton_continuousCohomology_succ_of_subsingleton`).
 
-No hypothesis is placed on `X`. The statement is the inclusion
-`im(inf) ⊆ ker(res)` of the inflation–restriction sequence; exactness in degree one is proved for
-discrete coefficients on the explicit model (`TauCeti.ContCohomology.explicitInfRes_exact`).
+No hypothesis is placed on $`X`. The statement is the inclusion
+$`\operatorname{im}(\operatorname{inf}) \subseteq \ker(\operatorname{res})` of the
+inflation–restriction sequence; exactness in degree one is proved for discrete coefficients on the
+explicit model
+({name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Inflation.Basic")}`TauCeti.ContCohomology.explicitInfRes_exact`).
 
 ## Main results
 
-* `TauCeti.ContinuousCohomology.infl_comp_res`: restriction after inflation is zero in positive
-  degrees.
-* `TauCeti.ContinuousCohomology.res_infl_apply`: its elementwise form.
+* {forward}`TauCeti.ContinuousCohomology.infl_comp_res`: restriction after inflation is zero in
+  positive degrees.
+* {forward}`TauCeti.ContinuousCohomology.res_infl_apply`: its elementwise form.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.6.6) and
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.6.6) and
   (1.6.7).
 -/
 
@@ -49,8 +54,9 @@ variable {R : Type u} [Ring R] [TopologicalSpace R]
   {G : Type v} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   (N : Subgroup G) [N.Normal] (X : TopRep.{max v w} R G)
 
-/-- The inclusion of the `N`-invariants into `X`, as a morphism of `N`-representations, where the
-invariants are a representation of `N` through the trivial homomorphism `N → 1 → G ⧸ N`. -/
+/-- The inclusion of the {lean}`N`-invariants into {lean}`X`, as a morphism of
+{lean}`N`-representations, where the invariants are a representation of {lean}`N` through the
+trivial homomorphism $`N \to 1 \to G / N`. -/
 private def invariantsToResOne :
     TopRep.res ((1 : N →ₜ* PUnit.{v + 1}) : N →* PUnit.{v + 1})
       (TopRep.res ((1 : PUnit.{v + 1} →ₜ* G ⧸ N) : PUnit.{v + 1} →* G ⧸ N)
@@ -65,14 +71,14 @@ private def invariantsToResOne :
           ((ContRepresentation.mem_invariants _).mp v.property n).symm }
 
 omit [IsTopologicalGroup G] in
-/-- The inclusion of the `N`-invariants sends an invariant vector to itself. -/
+/-- The inclusion of the {lean}`N`-invariants sends an invariant vector to itself. -/
 private theorem invariantsToResOne_apply (v : (X.ρ.restrict N.subtype).invariants) :
     (invariantsToResOne N X).hom v = (v : X) :=
   (rfl)
 
-/-- **Restriction after inflation vanishes** in positive degrees: the composite of the quotient
-map `G → G ⧸ N` with the inclusion `N ↪ G` is trivial, so the composite of inflation and
-restriction factors through the cohomology of the trivial group. -/
+/-- *Restriction after inflation vanishes* in positive degrees: the composite of the quotient map
+$`G \to G / N` with the inclusion $`N \hookrightarrow G` is trivial, so the composite of inflation
+and restriction factors through the cohomology of the trivial group. -/
 @[reassoc (attr := simp)]
 theorem infl_comp_res (n : ℕ) : infl N X (n + 1) ≫ res N X (n + 1) = 0 := by
   have hφ : (Subgroup.quotientMkContinuousMonoidHom N).comp
@@ -109,7 +115,7 @@ theorem infl_comp_res (n : ℕ) : infl N X (n + 1) ≫ res N X (n + 1) = 0 := by
     (_root_.ContinuousCohomology.resMap (1 : PUnit.{v + 1} →ₜ* G ⧸ N) (𝟙 _) (n + 1) x) 0,
     _root_.map_zero, TopModuleCat.hom_zero_apply]
 
-/-- **Restriction kills inflated classes** in positive degrees. -/
+/-- *Restriction kills inflated classes* in positive degrees. -/
 @[simp]
 theorem res_infl_apply (n : ℕ)
     (x : continuousCohomology (n + 1) (TopRep.quotientToInvariants X N)) :

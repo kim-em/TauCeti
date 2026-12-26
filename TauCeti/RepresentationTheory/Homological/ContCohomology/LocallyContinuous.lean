@@ -9,67 +9,79 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree
 public import TauCeti.Topology.Algebra.Group.Connected
 
 import TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally continuous cohomology in degrees one and two
 
-A projective unitary representation of a topological group `G` has a multiplier `ω` with
-`U g * U h = ω (g, h) • U (g * h)` that can in general only be chosen continuous *near the
-identity*, not everywhere: already the projection `U(2) → PU(2) ≅ SO(3)` has no continuous
+A projective unitary representation of a topological group $`G` has a multiplier $`\omega` with
+$`U(g) \cdot U(h) = \omega(g, h) \cdot U(g \cdot h)` that can in general only be chosen continuous
+*near the identity*, not everywhere: already the projection
+$`\operatorname{U}(2) \to \operatorname{PU}(2) \cong \operatorname{SO}(3)` has no continuous
 section. The cohomology that classifies such multipliers, and with them the central extensions of
-`G` that are locally trivial bundles, is the *locally continuous* cohomology of Neeb and of
-Wagemann–Wockel. This file builds it in degrees
-`1` and `2` on the explicit complex of `TauCeti/RepresentationTheory/Homological/ContCohomology/
-LowDegree.lean`, for a topological group `G` acting on a commutative topological group `M`.
+$`G` that are locally trivial bundles, is the _locally continuous_ cohomology of Neeb and of
+Wagemann–Wockel. This file builds it in degrees $`1` and $`2` on the explicit complex of
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree`, for a topological
+group $`G` acting on a commutative topological group $`M`.
 
-A `1`-cochain `b : G → M` is *locally continuous* when it is continuous at every point of some
-neighbourhood of `1` (`TauCeti.ContCohomology.LC1`). A `2`-cochain `f : G × G → M` is locally
-continuous (`TauCeti.ContCohomology.LC2`) when it is continuous near `(1, 1)` and, for every `g`,
-its *conjugation cochain* `h ↦ f (g, h) - f (g * h * g⁻¹, g)` is continuous near `1`
-(`TauCeti.ContCohomology.conjugationCochain`). The second condition is the one that makes
-conjugation by a lift of `g` continuous in the extension: in the twisted product of `f`, the
-section `σ` satisfies `σ g * σ h * (σ g)⁻¹ = c_g(h) * σ (g * h * g⁻¹)`, where `c_g` is that cochain.
-The coboundaries `B²_lc` are the images under `d¹` of the locally continuous `1`-cochains, and
-`H²_lc(G, M) = Z²_lc / B²_lc` (`TauCeti.ContCohomology.LCH2`).
+A $`1`-cochain $`b : G \to M` is _locally continuous_ when it is continuous at every point of some
+neighbourhood of $`1` ({forward}`TauCeti.ContCohomology.LC1`). A $`2`-cochain
+$`f : G \times G \to M` is locally continuous ({forward}`TauCeti.ContCohomology.LC2`) when it is
+continuous near $`(1, 1)` and, for every $`g`, its _conjugation cochain_
+$`h \mapsto f(g, h) - f(g \cdot h \cdot g^{-1}, g)` is continuous near $`1`
+({forward}`TauCeti.ContCohomology.conjugationCochain`). The second condition is the one that makes
+conjugation by a lift of $`g` continuous in the extension: in the twisted product of $`f`, the
+section $`\sigma` satisfies
+$`\sigma(g) \cdot \sigma(h) \cdot \sigma(g)^{-1} = c_g(h) \cdot \sigma(g \cdot h \cdot g^{-1})`,
+where $`c_g` is that cochain. The coboundaries $`B^2_{\mathrm{lc}}` are the images under $`d^1` of
+the locally continuous $`1`-cochains, and
+$`H^2_{\mathrm{lc}}(G, M) = Z^2_{\mathrm{lc}} / B^2_{\mathrm{lc}}`
+({forward}`TauCeti.ContCohomology.LCH2`).
 
-In degree one no new group is needed: a `1`-cocycle continuous at `1` is continuous
-(`groupCohomology.IsCocycle₁.continuous_of_continuousAt_one`), so the locally continuous
-`1`-cocycles are exactly the continuous ones (`TauCeti.ContCohomology.mem_Z1_iff_continuousAt_one`)
-and `H¹_lc(G, M)` is the continuous `H¹(G, M)` of `TauCeti.ContCohomology.H1`. For a trivial action
-the principal crossed homomorphisms vanish, and this is the group of continuous characters.
+In degree one no new group is needed: a $`1`-cocycle continuous at $`1` is continuous
+({name}`groupCohomology.IsCocycle₁.continuous_of_continuousAt_one`), so the locally continuous
+$`1`-cocycles are exactly the continuous ones
+({forward}`TauCeti.ContCohomology.mem_Z1_iff_continuousAt_one`) and $`H^1_{\mathrm{lc}}(G, M)` is
+the continuous $`H^1(G, M)` of {name}`TauCeti.ContCohomology.H1`. For a trivial action the principal
+crossed homomorphisms vanish, and this is the group of continuous characters.
 
 ## Main definitions
 
-* `TauCeti.ContCohomology.LC1`: the `1`-cochains continuous near `1`.
-* `TauCeti.ContCohomology.conjugationCochain`: the conjugation cochain of a `2`-cochain at `g`.
-* `TauCeti.ContCohomology.LC2`: the locally continuous `2`-cochains.
-* `TauCeti.ContCohomology.LCZ2`, `TauCeti.ContCohomology.LCB2`: the locally continuous
-  `2`-cocycles and the coboundaries of locally continuous `1`-cochains.
-* `TauCeti.ContCohomology.LCH2`: the locally continuous cohomology group `H²_lc(G, M)`, with class
-  map `TauCeti.ContCohomology.LCH2pi`, and `TauCeti.ContCohomology.H2ToLCH2`, the comparison map
-  from continuous cohomology.
+* {forward}`TauCeti.ContCohomology.LC1`: the $`1`-cochains continuous near $`1`.
+* {forward}`TauCeti.ContCohomology.conjugationCochain`: the conjugation cochain of a $`2`-cochain at
+  $`g`.
+* {forward}`TauCeti.ContCohomology.LC2`: the locally continuous $`2`-cochains.
+* {forward}`TauCeti.ContCohomology.LCZ2`, {forward}`TauCeti.ContCohomology.LCB2`: the locally
+  continuous $`2`-cocycles and the coboundaries of locally continuous $`1`-cochains.
+* {forward}`TauCeti.ContCohomology.LCH2`: the locally continuous cohomology group
+  $`H^2_{\mathrm{lc}}(G, M)`, with class map {forward}`TauCeti.ContCohomology.LCH2pi`, and
+  {forward}`TauCeti.ContCohomology.H2ToLCH2`, the comparison map from continuous cohomology.
 
 ## Main results
 
-* `TauCeti.ContCohomology.d1_mem_LC2`: the coboundary of a locally continuous `1`-cochain is a
-  locally continuous `2`-cochain, so `B²_lc ≤ Z²_lc` (`TauCeti.ContCohomology.LCB2_le_LCZ2`).
-* `TauCeti.ContCohomology.conjugationCochain_mul`: the conjugation cochain of a `2`-cocycle at a
-  product `a * b` is `a • c_b + c_a ∘ (conjugation by b)` plus a coboundary term.
-* `TauCeti.ContCohomology.conjugationCochain_mem_LC1_of_preconnected` and
-  `TauCeti.ContCohomology.mem_LCZ2_iff_of_preconnected`: for a connected group the conjugation
-  condition is automatic, so a `2`-cocycle is locally continuous as soon as it is continuous near
-  `(1, 1)`.
-* `TauCeti.ContCohomology.LCZ2_eq_ker_d2`: over a discrete group every `2`-cocycle is locally
-  continuous.
-* `TauCeti.ContCohomology.mem_Z1_iff_continuousAt_one`: a `1`-cocycle is continuous exactly when it
-  is continuous at `1`.
+* {forward}`TauCeti.ContCohomology.d1_mem_LC2`: the coboundary of a locally continuous $`1`-cochain
+  is a locally continuous $`2`-cochain, so $`B^2_{\mathrm{lc}} \le Z^2_{\mathrm{lc}}`
+  ({forward}`TauCeti.ContCohomology.LCB2_le_LCZ2`).
+* {forward}`TauCeti.ContCohomology.conjugationCochain_mul`: the conjugation cochain of a
+  $`2`-cocycle at a product $`a \cdot b` is $`a \cdot c_b + c_a \circ (\text{conjugation by } b)`
+  plus a coboundary term.
+* {forward}`TauCeti.ContCohomology.conjugationCochain_mem_LC1_of_preconnected` and
+  {forward}`TauCeti.ContCohomology.mem_LCZ2_iff_of_preconnected`: for a connected group the
+  conjugation condition is automatic, so a $`2`-cocycle is locally continuous as soon as it is
+  continuous near $`(1, 1)`.
+* {forward}`TauCeti.ContCohomology.LCZ2_eq_ker_d2`: over a discrete group every $`2`-cocycle is
+  locally continuous.
+* {forward}`TauCeti.ContCohomology.mem_Z1_iff_continuousAt_one`: a $`1`-cocycle is continuous
+  exactly when it is continuous at $`1`.
 
 ## References
 
-* K.-H. Neeb, *Abelian extensions of infinite-dimensional Lie groups*, Travaux mathématiques 15
+* K.-H. Neeb, _Abelian extensions of infinite-dimensional Lie groups_, Travaux mathématiques 15
   (2004), 69–194, Proposition II.6 and the computation before it, read with continuous in place
   of smooth.
-* F. Wagemann, C. Wockel, *A cocycle model for topological and Lie group cohomology*,
+* F. Wagemann, C. Wockel, _A cocycle model for topological and Lie group cohomology_,
   Trans. Amer. Math. Soc. 367 (2015), 1871–1909, Remarks I.3 and I.4.
 -/
 
@@ -81,15 +93,15 @@ open Filter Topology groupCohomology
 
 universe u v
 
-/-! ### Locally continuous `1`-cochains -/
+/-! ### Locally continuous $`1`-cochains -/
 
 section LC1
 
 variable (G : Type u) [TopologicalSpace G] [One G]
   (M : Type v) [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
 
-/-- The **locally continuous `1`-cochains**: the functions `G → M` that are continuous at every
-point of some neighbourhood of `1`. -/
+/-- The *locally continuous $`1`-cochains*: the functions $`G \to M` that are continuous at every
+point of some neighbourhood of $`1`. -/
 def LC1 : AddSubgroup (G → M) where
   carrier := {f | ∀ᶠ g in 𝓝 1, ContinuousAt f g}
   zero_mem' := Eventually.of_forall fun _ => continuousAt_const
@@ -98,7 +110,7 @@ def LC1 : AddSubgroup (G → M) where
 
 variable {G M}
 
-/-- Membership in `LC1` is continuity at every point near `1`. -/
+/-- Membership in {name}`LC1` is continuity at every point near $`1`. -/
 @[simp]
 theorem mem_LC1_iff {f : G → M} : f ∈ LC1 G M ↔ ∀ᶠ g in 𝓝 1, ContinuousAt f g := (Iff.rfl)
 
@@ -108,7 +120,7 @@ variable (G M)
 theorem C1_le_LC1 : C1 G M ≤ LC1 G M := fun _ hf =>
   Eventually.of_forall fun _ => (mem_C1_iff.1 hf).continuousAt
 
-/-- Over a discrete group every `1`-cochain is locally continuous. -/
+/-- Over a discrete group every $`1`-cochain is locally continuous. -/
 @[simp]
 theorem LC1_eq_top [DiscreteTopology G] : LC1 G M = ⊤ :=
   top_le_iff.1 (C1_eq_top (G := G) (M := M) ▸ C1_le_LC1 G M)
@@ -120,7 +132,7 @@ section LC1Conj
 variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   {M : Type v} [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
 
-/-- Precomposing a locally continuous `1`-cochain with conjugation by `g` keeps it locally
+/-- Precomposing a locally continuous $`1`-cochain with conjugation by {lean}`g` keeps it locally
 continuous. -/
 theorem comp_conj_mem_LC1 {b : G → M} (hb : b ∈ LC1 G M) (g : G) :
     (fun h => b (g * h * g⁻¹)) ∈ LC1 G M := by
@@ -131,15 +143,16 @@ theorem comp_conj_mem_LC1 {b : G → M} (hb : b ∈ LC1 G M) (g : G) :
 
 end LC1Conj
 
-/-! ### Locally continuous `2`-cochains -/
+/-! ### Locally continuous $`2`-cochains -/
 
 section ConjugationCochain
 
 variable (G : Type u) [Group G] (M : Type v) [AddCommGroup M]
 
-/-- The **conjugation cochain** `h ↦ f (g, h) - f (g * h * g⁻¹, g)` of a `2`-cochain `f` at `g`.
-For a cocycle it measures the conjugation by the canonical lift of `g` in the twisted product of
-`f`: there `σ g * σ h * (σ g)⁻¹` is `σ (g * h * g⁻¹)` translated by this value. -/
+/-- The *conjugation cochain* $`h \mapsto f(g, h) - f(g \cdot h \cdot g^{-1}, g)` of a $`2`-cochain
+$`f` at {lean}`g`. For a cocycle it measures the conjugation by the canonical lift of {lean}`g` in
+the twisted product of $`f`: there $`\sigma(g) \cdot \sigma(h) \cdot \sigma(g)^{-1}` is
+$`\sigma(g \cdot h \cdot g^{-1})` translated by this value. -/
 def conjugationCochain (g : G) : (G × G → M) →+ (G → M) where
   toFun f h := f (g, h) - f (g * h * g⁻¹, g)
   map_zero' := by ext; simp
@@ -159,27 +172,28 @@ section LC2
 variable (G : Type u) [Group G] [TopologicalSpace G]
   (M : Type v) [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
 
-/-- The **locally continuous `2`-cochains**: the functions `f : G × G → M` that are continuous at
-every point of some neighbourhood of `(1, 1)` and whose conjugation cochain at every `g` is
-continuous at every point of some neighbourhood of `1`. -/
+/-- The *locally continuous $`2`-cochains*: the functions $`f : G \times G \to M` that are
+continuous at every point of some neighbourhood of $`(1, 1)` and whose conjugation cochain at every
+$`g` is continuous at every point of some neighbourhood of $`1`. -/
 def LC2 : AddSubgroup (G × G → M) :=
   LC1 (G × G) M ⊓ ⨅ g : G, (LC1 G M).comap (conjugationCochain G M g)
 
 variable {G M}
 
-/-- Membership in `LC2`: continuity near `(1, 1)` and the conjugation condition at every `g`. -/
+/-- Membership in {name}`LC2`: continuity near $`(1, 1)` and the conjugation condition at every
+$`g`. -/
 theorem mem_LC2_iff {f : G × G → M} :
     f ∈ LC2 G M ↔ f ∈ LC1 (G × G) M ∧ ∀ g : G, conjugationCochain G M g f ∈ LC1 G M := by
   simp only [LC2, AddSubgroup.mem_inf, AddSubgroup.mem_iInf, AddSubgroup.mem_comap]
 
-/-- Membership in `LC2`, with both conditions spelled out as continuity near the identity. -/
+/-- Membership in {name}`LC2`, with both conditions spelled out as continuity near the identity. -/
 theorem mem_LC2_iff' {f : G × G → M} :
     f ∈ LC2 G M ↔ (∀ᶠ p in 𝓝 1, ContinuousAt f p) ∧
       ∀ g : G, ∀ᶠ h in 𝓝 1, ContinuousAt (fun k => f (g, k) - f (g * k * g⁻¹, g)) h :=
   mem_LC2_iff
 
-/-- The conjugation cochain of a `2`-cochain continuous on a neighbourhood of `(1, 1)` is
-continuous near `1`, at every `g` close enough to `1`. This is the part of the conjugation
+/-- The conjugation cochain of a $`2`-cochain continuous on a neighbourhood of $`(1, 1)` is
+continuous near $`1`, at every $`g` close enough to $`1`. This is the part of the conjugation
 condition that continuity near the identity already gives. -/
 theorem eventually_conjugationCochain_mem_LC1 [IsTopologicalGroup G] {f : G × G → M}
     (hf : f ∈ LC1 (G × G) M) : ∀ᶠ g in 𝓝 1, conjugationCochain G M g f ∈ LC1 G M := by
@@ -197,7 +211,7 @@ theorem eventually_conjugationCochain_mem_LC1 [IsTopologicalGroup G] {f : G × G
 
 variable (G M)
 
-/-- Continuous `2`-cochains are locally continuous. -/
+/-- Continuous $`2`-cochains are locally continuous. -/
 theorem C2_le_LC2 [IsTopologicalGroup G] : C2 G M ≤ LC2 G M := by
   intro f hf
   have hc : Continuous f := mem_C2_iff.1 hf
@@ -205,14 +219,14 @@ theorem C2_le_LC2 [IsTopologicalGroup G] : C2 G M ≤ LC2 G M := by
   have : Continuous fun h : G => f (g, h) - f (g * h * g⁻¹, g) := by fun_prop
   simpa only [← conjugationCochain_apply] using this
 
-/-- Over a discrete group every `2`-cochain is locally continuous. -/
+/-- Over a discrete group every $`2`-cochain is locally continuous. -/
 @[simp]
 theorem LC2_eq_top [DiscreteTopology G] : LC2 G M = ⊤ := by
   simp [LC2]
 
 end LC2
 
-/-! ### Coboundaries of locally continuous `1`-cochains -/
+/-! ### Coboundaries of locally continuous $`1`-cochains -/
 
 section Coboundary
 
@@ -220,7 +234,7 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   {M : Type v} [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
   [DistribSMul G M] [ContinuousSMul G M]
 
-/-- **The coboundary of a locally continuous `1`-cochain is locally continuous.** -/
+/-- *The coboundary of a locally continuous $`1`-cochain is locally continuous.* -/
 theorem d1_mem_LC2 {b : G → M} (hb : b ∈ LC1 G M) : d1 G M b ∈ LC2 G M := by
   have hb' := mem_LC1_iff.1 hb
   refine mem_LC2_iff.2 ⟨?_, fun g => ?_⟩
@@ -252,10 +266,11 @@ section ConjugationMul
 
 variable {G : Type u} [Group G] {M : Type v} [AddCommGroup M] [DistribSMul G M]
 
-/-- **The conjugation cochain of a `2`-cocycle at a product.** For a `2`-cocycle `f`,
-`c_(a * b) (h) = a • c_b (h) + c_a (b * h * b⁻¹) + (d⁰ (f (a, b))) (a * b * h * (a * b)⁻¹)`, where
-`c_g` is `conjugationCochain G M g f`. It is the cochain form of composing conjugations by the lifts
-of `b` and of `a` in the twisted product of `f`, the last term correcting the lift of `a * b`. -/
+/-- *The conjugation cochain of a $`2`-cocycle at a product.* For a $`2`-cocycle {lean}`f`,
+$`c_{a \cdot b}(h) = a \cdot c_b(h) + c_a(b \cdot h \cdot b^{-1}) + d^0(f(a, b))(a \cdot b \cdot h \cdot (a \cdot b)^{-1})`,
+where $`c_g` is {lean}`fun g : G => conjugationCochain G M g f`. It is the cochain form of composing
+conjugations by the lifts of {lean}`b` and of {lean}`a` in the twisted product of {lean}`f`, the
+last term correcting the lift of $`a \cdot b`. -/
 theorem conjugationCochain_mul {f : G × G → M}
     (hf : IsCocycle₂ f) (a b h : G) :
     conjugationCochain G M (a * b) f h =
@@ -276,7 +291,7 @@ theorem conjugationCochain_mul {f : G × G → M}
 
 end ConjugationMul
 
-/-! ### Locally continuous `2`-cocycles and `H²_lc` -/
+/-! ### Locally continuous $`2`-cocycles and $`H^2_{\mathrm{lc}}` -/
 
 section Cocycles
 
@@ -284,73 +299,75 @@ variable (G : Type u) [Group G] [TopologicalSpace G]
   (M : Type v) [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
   [DistribSMul G M]
 
-/-- The **locally continuous `2`-cocycles** `Z²_lc = LC² ⊓ ker d²`. -/
+/-- The *locally continuous $`2`-cocycles* $`Z^2_{\mathrm{lc}} = LC^2 \sqcap \ker d^2`. -/
 def LCZ2 : AddSubgroup (G × G → M) := LC2 G M ⊓ (d2 G M).ker
 
-/-- The **locally continuous `2`-coboundaries** `B²_lc = d¹(LC¹)`, the image of the locally
-continuous `1`-cochains. -/
+/-- The *locally continuous $`2`-coboundaries* $`B^2_{\mathrm{lc}} = d^1(LC^1)`, the image of the
+locally continuous $`1`-cochains. -/
 def LCB2 : AddSubgroup (G × G → M) := (LC1 G M).map (d1 G M)
 
 variable {G M}
 
-/-- A cochain is a locally continuous `2`-cocycle exactly when it is locally continuous and
-satisfies the `2`-cocycle identity. -/
+/-- A cochain is a locally continuous $`2`-cocycle exactly when it is locally continuous and
+satisfies the $`2`-cocycle identity. -/
 @[simp]
 theorem mem_LCZ2_iff {f : G × G → M} : f ∈ LCZ2 G M ↔ f ∈ LC2 G M ∧ IsCocycle₂ f :=
   AddSubgroup.mem_inf.trans (and_congr Iff.rfl (AddMonoidHom.mem_ker.trans d2_apply_eq_zero_iff))
 
-/-- Membership in `B²_lc` exhibits a locally continuous primitive. -/
+/-- Membership in $`B^2_{\mathrm{lc}}` exhibits a locally continuous primitive. -/
 @[simp]
 theorem mem_LCB2_iff {f : G × G → M} : f ∈ LCB2 G M ↔ ∃ b ∈ LC1 G M, d1 G M b = f :=
   AddSubgroup.mem_map
 
 variable (G M)
 
-/-- Continuous `2`-coboundaries are locally continuous `2`-coboundaries. -/
+/-- Continuous $`2`-coboundaries are locally continuous $`2`-coboundaries. -/
 theorem B2_le_LCB2 : B2 G M ≤ LCB2 G M := by
   intro f hf
   obtain ⟨b, hb, rfl⟩ := mem_B2_iff.1 hf
   exact mem_LCB2_iff.2 ⟨b, C1_le_LC1 G M (mem_C1_iff.2 hb), rfl⟩
 
-/-- Over a discrete group every `2`-cocycle is locally continuous. -/
+/-- Over a discrete group every $`2`-cocycle is locally continuous. -/
 theorem LCZ2_eq_ker_d2 [DiscreteTopology G] : LCZ2 G M = (d2 G M).ker := by
   simp [LCZ2]
 
 variable [IsTopologicalGroup G]
 
-/-- Continuous `2`-cocycles are locally continuous `2`-cocycles. -/
+/-- Continuous $`2`-cocycles are locally continuous $`2`-cocycles. -/
 theorem Z2_le_LCZ2 : Z2 G M ≤ LCZ2 G M := fun _ hf =>
   mem_LCZ2_iff.2 ⟨C2_le_LC2 G M (Z2_le_C2 G M hf), (mem_Z2_iff.1 hf).2⟩
 
 variable [ContinuousSMul G M] [IsScalarTower G G M]
 
-/-- `d ∘ d = 0` in the form the locally continuous `H²` needs: locally continuous coboundaries are
-locally continuous cocycles. -/
+/-- $`d \circ d = 0` in the form the locally continuous $`H^2` needs: locally continuous
+coboundaries are locally continuous cocycles. -/
 theorem LCB2_le_LCZ2 : LCB2 G M ≤ LCZ2 G M := by
   rintro _ ⟨b, hb, rfl⟩
   exact ⟨d1_mem_LC2 hb, d2_comp_d1_apply b⟩
 
-/-- The **locally continuous cohomology group** `H²_lc(G, M) = Z²_lc / B²_lc`. As for
-`TauCeti.ContCohomology.H2`, the denominator is `B²_lc` viewed inside `Z²_lc`, and
-`TauCeti.ContCohomology.LCB2_le_LCZ2` makes it the whole of `B²_lc`. -/
+/-- The *locally continuous cohomology group*
+$`H^2_{\mathrm{lc}}(G, M) = Z^2_{\mathrm{lc}} / B^2_{\mathrm{lc}}`. As for
+{name}`TauCeti.ContCohomology.H2`, the denominator is $`B^2_{\mathrm{lc}}` viewed inside
+$`Z^2_{\mathrm{lc}}`, and {name}`TauCeti.ContCohomology.LCB2_le_LCZ2` makes it the whole of
+$`B^2_{\mathrm{lc}}`. -/
 abbrev LCH2 :=
   let _h := LCB2_le_LCZ2 G M
   (LCZ2 G M) ⧸ ((LCB2 G M).addSubgroupOf (LCZ2 G M))
 
-/-- The class map of locally continuous cohomology in degree `2`. -/
+/-- The class map of locally continuous cohomology in degree $`2`. -/
 abbrev LCH2pi : (LCZ2 G M) →+ LCH2 G M := QuotientAddGroup.mk' _
 
 variable {G M}
 
-/-- A locally continuous `2`-cocycle has trivial class exactly when it is the coboundary of a
-locally continuous `1`-cochain. -/
+/-- A locally continuous $`2`-cocycle has trivial class exactly when it is the coboundary of a
+locally continuous $`1`-cochain. -/
 theorem LCH2pi_eq_zero_iff {f : LCZ2 G M} :
     LCH2pi G M f = 0 ↔ (f : G × G → M) ∈ LCB2 G M := by
   rw [QuotientAddGroup.mk'_apply, QuotientAddGroup.eq_zero_iff, AddSubgroup.mem_addSubgroupOf]
 
 omit [IsTopologicalGroup G] [ContinuousSMul G M] [IsScalarTower G G M] in
-/-- Two locally continuous `2`-cocycles have the same class exactly when they differ by the
-coboundary of a locally continuous `1`-cochain. -/
+/-- Two locally continuous $`2`-cocycles have the same class exactly when they differ by the
+coboundary of a locally continuous $`1`-cochain. -/
 @[simp]
 theorem LCH2pi_eq_iff {f f' : LCZ2 G M} :
     (f : LCH2 G M) = (f' : LCH2 G M) ↔ (f : G × G → M) - f' ∈ LCB2 G M := by
@@ -364,8 +381,9 @@ variable (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   (M : Type v) [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
   [DistribMulAction G M] [ContinuousSMul G M]
 
-/-- The **comparison map** `H²(G, M) → H²_lc(G, M)` from continuous to locally continuous
-cohomology, induced by the inclusions `Z² ≤ Z²_lc` and `B² ≤ B²_lc`. -/
+/-- The *comparison map* $`H^2(G, M) \to H^2_{\mathrm{lc}}(G, M)` from continuous to locally
+continuous cohomology, induced by the inclusions $`Z^2 \le Z^2_{\mathrm{lc}}` and
+$`B^2 \le B^2_{\mathrm{lc}}`. -/
 def H2ToLCH2 : H2 G M →+ LCH2 G M :=
   QuotientAddGroup.map _ _ (AddSubgroup.inclusion (Z2_le_LCZ2 G M)) fun _ hf =>
     AddSubgroup.mem_addSubgroupOf.2 (B2_le_LCB2 G M (AddSubgroup.mem_addSubgroupOf.1 hf))
@@ -388,9 +406,9 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   {M : Type v} [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
   [DistribSMul G M] [ContinuousSMul G M]
 
-/-- The elements `g` at which the conjugation cochain of a `2`-cocycle is locally continuous form a
-submonoid: at a product it is `TauCeti.ContCohomology.conjugationCochain_mul`, a sum of
-locally continuous functions of `h`. -/
+/-- The elements $`g` at which the conjugation cochain of a $`2`-cocycle is locally continuous form
+a submonoid: at a product it is {name}`TauCeti.ContCohomology.conjugationCochain_mul`, a sum of
+locally continuous functions of $`h`. -/
 private def conjugationSubmonoid {f : G × G → M} (hf : IsCocycle₂ f)
     (hc : f ∈ LC1 (G × G) M) : Submonoid G where
   carrier := {g | conjugationCochain G M g f ∈ LC1 G M}
@@ -405,8 +423,8 @@ private def conjugationSubmonoid {f : G × G → M} (hf : IsCocycle₂ f)
         ((continuous_d0_apply _).comp (IsTopologicalGroup.continuous_conj (a * b))).continuousAt
     exact this.congr (Eventually.of_forall fun k => (conjugationCochain_mul hf a b k).symm)
 
-/-- **Over a connected group the conjugation condition is automatic.** If a `2`-cocycle is
-continuous near `(1, 1)`, then its conjugation cochain at every `g` is continuous near `1`. -/
+/-- *Over a connected group the conjugation condition is automatic.* If a $`2`-cocycle is continuous
+near $`(1, 1)`, then its conjugation cochain at every {lean}`g` is continuous near $`1`. -/
 theorem conjugationCochain_mem_LC1_of_preconnected [PreconnectedSpace G] {f : G × G → M}
     (hf : IsCocycle₂ f) (hc : f ∈ LC1 (G × G) M) (g : G) :
     conjugationCochain G M g f ∈ LC1 G M := by
@@ -414,8 +432,8 @@ theorem conjugationCochain_mem_LC1_of_preconnected [PreconnectedSpace G] {f : G 
     Submonoid.eq_top_of_mem_nhds_one (eventually_conjugationCochain_mem_LC1 hc)
   exact (htop ▸ Submonoid.mem_top g : g ∈ conjugationSubmonoid hf hc)
 
-/-- **Over a connected group a `2`-cocycle is locally continuous as soon as it is continuous near
-`(1, 1)`.** -/
+/-- *Over a connected group a $`2`-cocycle is locally continuous as soon as it is continuous near
+$`(1, 1)`.* -/
 theorem mem_LCZ2_iff_of_preconnected [PreconnectedSpace G] {f : G × G → M} :
     f ∈ LCZ2 G M ↔ f ∈ LC1 (G × G) M ∧ IsCocycle₂ f := by
   rw [mem_LCZ2_iff, mem_LC2_iff]
@@ -432,9 +450,9 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [SeparatelyContinuousMul G]
   {M : Type v} [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
   [DistribSMul G M] [ContinuousConstSMul G M]
 
-/-- **The locally continuous `1`-cocycles are the continuous ones.** A `1`-cocycle lies in `Z¹`
-exactly when it is continuous at `1`; in particular a `1`-cocycle continuous near `1` is
-continuous, so the locally continuous `H¹` is `TauCeti.ContCohomology.H1`. -/
+/-- *The locally continuous $`1`-cocycles are the continuous ones.* A $`1`-cocycle lies in $`Z^1`
+exactly when it is continuous at $`1`; in particular a $`1`-cocycle continuous near $`1` is
+continuous, so the locally continuous $`H^1` is {name}`TauCeti.ContCohomology.H1`. -/
 theorem mem_Z1_iff_continuousAt_one {f : G → M} :
     f ∈ Z1 G M ↔ ContinuousAt f 1 ∧ IsCocycle₁ f := by
   rw [mem_Z1_iff]

@@ -11,63 +11,75 @@ import Mathlib.Data.FunLike.Fintype
 import Mathlib.Topology.Algebra.Group.Quotient
 import TauCeti.Algebra.Module.ZMod.Dual
 import TauCeti.Algebra.Module.ZMod.Injective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tate's duality maps on modules with trivial action
 
-Let `G` be a topological group and `N` a discrete `G`-module on which `G` acts trivially, with
-`N ≃+ ZMod n` and `H²(G, N) ≃+ ZMod n` for some `n ≠ 0`. For a finite discrete `G`-module `A`
-write `A' = InternalHom G A N` for its dual and `αᵢ : Hⁱ(G, A) → Hom(H²⁻ⁱ(G, A'), H²(G, N))`,
-`i = 0, 1, 2`, for Tate's duality maps (`TauCeti.ContCohomology.dualityMap0`, `dualityMap1`,
-`dualityMap2`).
+Let $`G` be a topological group and $`N` a discrete $`G`-module on which $`G` acts trivially, with
+$`N \simeq_{+} \operatorname{ZMod}(n)` and $`H^2(G, N) \simeq_{+} \operatorname{ZMod}(n)` for some
+$`n \ne 0`. For a finite discrete $`G`-module $`A` write $`A' = \operatorname{InternalHom}(G, A, N)`
+for its dual and $`\alpha_i : H^i(G, A) \to \operatorname{Hom}(H^{2-i}(G, A'), H^2(G, N))`,
+$`i = 0, 1, 2`, for Tate's duality maps ({name}`TauCeti.ContCohomology.dualityMap0`,
+{forward_lean (ns := TauCeti.ContCohomology)}`dualityMap1`,
+{forward_lean (ns := TauCeti.ContCohomology)}`dualityMap2`).
 
-This file proves that **Tate's duality for the module `N` itself gives Tate's duality for every
-finite module killed by `n` with trivial action**
-(`TauCeti.ContCohomology.dualityMap0_bijective_of_smul_eq_self`,
-`dualityMap1_bijective_of_smul_eq_self`, `dualityMap2_bijective_of_smul_eq_self`): if `α₀`, `α₁`
-are bijective and `α₂` is injective for `A = N`, and `H¹(G, N)` is finite, then the three duality
-maps are bijective for every such `A`. Over a local field `K` containing the `n`-th roots of
-unity, with `N = ℤ/n ≅ μₙ`, this is the passage from the cyclic module `ℤ/n` to every finite
-module on which the Galois group acts trivially, the base case of local Tate duality.
+This file proves that *Tate's duality for the module $`N` itself gives Tate's duality for every
+finite module killed by $`n` with trivial action*
+({forward}`TauCeti.ContCohomology.dualityMap0_bijective_of_smul_eq_self`,
+{forward (full := TauCeti.ContCohomology.dualityMap1_bijective_of_smul_eq_self)}`dualityMap1_bijective_of_smul_eq_self`,
+{forward (full := TauCeti.ContCohomology.dualityMap2_bijective_of_smul_eq_self)}`dualityMap2_bijective_of_smul_eq_self`):
+if $`\alpha_0`, $`\alpha_1` are bijective and $`\alpha_2` is injective for $`A = N`, and
+$`H^1(G, N)` is finite, then the three duality maps are bijective for every such $`A`. Over a local
+field $`K` containing the $`n`-th roots of unity, with $`N = \mathbb{Z}/n \cong \mu_n`, this is the
+passage from the cyclic module $`\mathbb{Z}/n` to every finite module on which the Galois group acts
+trivially, the base case of local Tate duality.
 
-A finite module with trivial action need not be a sum of copies of `N` (`ℤ/2` is not a direct
-summand of `ℤ/4`), so the argument runs through the free modules `Nᵏ = Fin k → N` and the
-injectivity statements, which then upgrade to bijectivity by counting.
+A finite module with trivial action need not be a sum of copies of $`N` ($`\mathbb{Z}/2` is not a
+direct summand of $`\mathbb{Z}/4`), so the argument runs through the free modules
+$`N^k = \operatorname{Fin}(k) \to N` and the injectivity statements, which then upgrade to
+bijectivity by counting.
 
-* **Free modules.** Along the split sequence `0 → N → Nᵏ⁺¹ → Nᵏ → 0`, the four lemmas
-  (`TauCeti.ContCohomology.DiscreteShortExact.dualityMap0_surjective` and its companions) carry
-  `α₀` surjective, `α₁` bijective and `α₂` injective from `N` to every `Nᵏ`.
-* **Degree zero.** `α₀` is injective on every finite `A` with trivial action killed by `n`, because
-  the maps `A → N` separate the points of `A` (`TauCeti.exists_addMonoidHom_zmod_apply_ne_zero`)
-  and `α₀` is natural in the module
-  (`TauCeti.ContCohomology.dualityMap0_explicitCoeff0`).
-* **Degrees one and two.** The same maps embed `A` into a free module `Nᵏ`, whose cokernel `C` is
-  again finite with trivial action and killed by `n`. The four lemmas concluding injectivity on
-  the submodule (`TauCeti.ContCohomology.DiscreteShortExact.dualityMap1_injective_left`,
-  `DiscreteShortExact.dualityMap2_injective_left`) along `0 → A → Nᵏ → C → 0` then give `α₁`
-  injective on `A` from `α₀` injective on `C`, and `α₂` injective on `A` from `α₁` injective on
-  `C`.
-* **Counting.** The dual `A'` is again finite with trivial action and killed by `n`, and `H¹(G, A')`
-  is finite, embedding into a power of `H¹(G, N)`
-  (`TauCeti.ContCohomology.finite_H1_of_smul_eq_self`); so injectivity of `αᵢ` on `A` and of
-  `α₂₋ᵢ` on `A'` makes `αᵢ` bijective on `A`
-  (`TauCeti.ContCohomology.dualityMap0_bijective_of_injective_of_addEquiv_zmod` and its
+* *Free modules.* Along the split sequence $`0 \to N \to N^{k+1} \to N^k \to 0`, the four lemmas
+  ({name}`TauCeti.ContCohomology.DiscreteShortExact.dualityMap0_surjective` and its companions)
+  carry $`\alpha_0` surjective, $`\alpha_1` bijective and $`\alpha_2` injective from $`N` to every
+  $`N^k`.
+* *Degree zero.* $`\alpha_0` is injective on every finite $`A` with trivial action killed by $`n`,
+  because the maps $`A \to N` separate the points of $`A`
+  ({name}`TauCeti.exists_addMonoidHom_zmod_apply_ne_zero`) and $`\alpha_0` is natural in the module
+  ({name}`TauCeti.ContCohomology.dualityMap0_explicitCoeff0`).
+* *Degrees one and two.* The same maps embed $`A` into a free module $`N^k`, whose cokernel $`C` is
+  again finite with trivial action and killed by $`n`. The four lemmas concluding injectivity on the
+  submodule ({name}`TauCeti.ContCohomology.DiscreteShortExact.dualityMap1_injective_left`,
+  {name (full := TauCeti.ContCohomology.DiscreteShortExact.dualityMap2_injective_left)}`DiscreteShortExact.dualityMap2_injective_left`)
+  along $`0 \to A \to N^k \to C \to 0` then give $`\alpha_1` injective on $`A` from $`\alpha_0`
+  injective on $`C`, and $`\alpha_2` injective on $`A` from $`\alpha_1` injective on $`C`.
+* *Counting.* The dual $`A'` is again finite with trivial action and killed by $`n`, and
+  $`H^1(G, A')` is finite, embedding into a power of $`H^1(G, N)`
+  ({forward}`TauCeti.ContCohomology.finite_H1_of_smul_eq_self`); so injectivity of $`\alpha_i` on
+  $`A` and of $`\alpha_{2-i}` on $`A'` makes $`\alpha_i` bijective on $`A`
+  ({name}`TauCeti.ContCohomology.dualityMap0_bijective_of_injective_of_addEquiv_zmod` and its
   companions).
 
 ## Main results
 
-* `TauCeti.ContCohomology.finite_H1_of_smul_eq_self`: for trivial actions, `H¹(G, A)` is finite
-  for every finite `A` killed by `n` once `H¹(G, N)` is.
-* `TauCeti.ContCohomology.dualityMap0_injective_of_smul_eq_self`: `α₀` is injective on every
-  finite `A` with trivial action killed by `n` once it is injective on `N`.
-* `TauCeti.ContCohomology.dualityMap0_bijective_of_smul_eq_self`,
-  `dualityMap1_bijective_of_smul_eq_self` and `dualityMap2_bijective_of_smul_eq_self`: Tate's
-  duality on every finite module with trivial action killed by `n`, from Tate's duality on `N`.
+* {forward}`TauCeti.ContCohomology.finite_H1_of_smul_eq_self`: for trivial actions, $`H^1(G, A)` is
+  finite for every finite $`A` killed by $`n` once $`H^1(G, N)` is.
+* {forward}`TauCeti.ContCohomology.dualityMap0_injective_of_smul_eq_self`: $`\alpha_0` is injective
+  on every finite $`A` with trivial action killed by $`n` once it is injective on $`N`.
+* {forward}`TauCeti.ContCohomology.dualityMap0_bijective_of_smul_eq_self`,
+  {forward (full := TauCeti.ContCohomology.dualityMap1_bijective_of_smul_eq_self)}`dualityMap1_bijective_of_smul_eq_self`
+  and
+  {forward (full := TauCeti.ContCohomology.dualityMap2_bijective_of_smul_eq_self)}`dualityMap2_bijective_of_smul_eq_self`:
+  Tate's duality on every finite module with trivial action killed by $`n`, from Tate's duality on
+  $`N`.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Ch. II, §5.2, proof of Theorem 2.
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., I, proof of Theorem 2.1.
+* J.-P. Serre, _Galois Cohomology_, Ch. II, §5.2, proof of Theorem 2.
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., I, proof of Theorem 2.1.
 -/
 
 public section
@@ -90,10 +102,10 @@ variable [TopologicalSpace G] [IsTopologicalGroup G] [TopologicalSpace N] [Discr
   [ContinuousSMul G N] [TopologicalSpace A] [DiscreteTopology A] [ContinuousSMul G A]
 
 omit [IsTopologicalGroup G] in
-/-- **`H¹` of a module with trivial action is finite** when `H¹(G, N)` is: for a finite `A` killed
-by `n` on which `G` acts trivially, the classes of `H¹(G, A)` are continuous homomorphisms
-`G → A`, and the maps `A → N` separate them, so `H¹(G, A)` embeds into a finite power of
-`H¹(G, N)`. -/
+/-- *$`H^1` of a module with trivial action is finite* when $`H^1(G, N)` is: for a finite {lean}`A`
+killed by {lean}`n` on which {lean}`G` acts trivially, the classes of $`H^1(G, A)` are continuous
+homomorphisms $`G \to A`, and the maps $`A \to N` separate them, so $`H^1(G, A)` embeds into a
+finite power of $`H^1(G, N)`. -/
 theorem finite_H1_of_smul_eq_self [Finite A] [Finite (H1 G N)] : Finite (H1 G A) := by
   have : Finite N := Finite.of_equiv _ e.symm.toEquiv
   have : Finite (A →+[G] N) := DFunLike.finite _
@@ -112,9 +124,9 @@ theorem finite_H1_of_smul_eq_self [Finite A] [Finite (H1 G N)] : Finite (H1 G A)
   obtain ⟨f, hf⟩ := exists_distribMulActionHom_apply_ne_zero hN e hA hAtriv hne
   exact hf (by rw [map_sub, hcd f g, sub_self])
 
-/-- **`α₀` is injective on every module with trivial action killed by `n`** once it is injective
-on `N`: an invariant `a ≠ 0` has a nonzero image under some map `f : A → N`, and
-`α₀ (f a) = α₀ a ∘ f^*` by naturality. -/
+/-- *$`\alpha_0` is injective on every module with trivial action killed by {lean}`n`* once it is
+injective on {lean}`N`: an invariant $`a \ne 0` has a nonzero image under some map $`f : A \to N`,
+and $`\alpha_0(f(a)) = \alpha_0(a) \circ f^*` by naturality. -/
 theorem dualityMap0_injective_of_smul_eq_self [Finite A]
     (h₀ : haveI : Finite N := Finite.of_equiv _ e.symm.toEquiv
       Function.Injective (dualityMap0 G N N)) :
@@ -134,10 +146,10 @@ variable [TopologicalSpace G] [IsTopologicalGroup G] [TopologicalSpace N] [Discr
 
 section FreeModules
 
-/-! ### The free modules `Nᵏ` -/
+/-! ### The free modules $`N^k` -/
 
-/-- The split short exact sequence `0 → N → Nᵏ⁺¹ → Nᵏ → 0`, inclusion in the first coordinate
-and projection onto the others. -/
+/-- The split short exact sequence $`0 \to N \to N^{k+1} \to N^k \to 0`, inclusion in the first
+coordinate and projection onto the others. -/
 private def piSuccShortExact (k : ℕ) : DiscreteShortExact G N (Fin (k + 1) → N) (Fin k → N) where
   incl := AddMonoidHom.single (fun _ : Fin (k + 1) ↦ N) 0
   proj := AddMonoidHom.pi fun i ↦ Pi.evalAddMonoidHom _ i.succ
@@ -157,8 +169,9 @@ variable (e₂ : H2 G N ≃+ ZMod n)
 
 include hN e e₂
 
-/-- On the free modules `Nᵏ`, `α₀` is surjective, `α₁` bijective and `α₂` injective, by induction
-on `k` along `0 → N → Nᵏ⁺¹ → Nᵏ → 0` and the four lemmas. -/
+/-- On the free modules $`N^k`, $`\alpha_0` is surjective, $`\alpha_1` bijective and $`\alpha_2`
+injective, by induction on {lean}`k` along $`0 \to N \to N^{k+1} \to N^k \to 0` and the four lemmas.
+-/
 private theorem dualityMap_pi [Finite N] (h₀ : Function.Surjective (dualityMap0 G N N))
     (h₁ : Function.Bijective (dualityMap1 G N N)) (h₂ : Function.Injective (dualityMap2 G N N))
     (k : ℕ) : Function.Surjective (dualityMap0 G (Fin k → N) N) ∧
@@ -192,9 +205,9 @@ variable {A : Type uA} [AddCommGroup A] [TopologicalSpace A] [DiscreteTopology A
 include hN e hA hAtriv
 
 omit [IsTopologicalGroup G] [ContinuousSMul G N] in
-/-- A finite module `A` with trivial action killed by `n` embeds into a free module `Nᵏ`, with a
-cokernel that is again finite with trivial action and killed by `n`. The embedding is given by
-all maps `A → N`, which separate the points of `A`. -/
+/-- A finite module {lean}`A` with trivial action killed by {lean}`n` embeds into a free module
+$`N^k`, with a cokernel that is again finite with trivial action and killed by {lean}`n`. The
+embedding is given by all maps $`A \to N`, which separate the points of {lean}`A`. -/
 private theorem exists_discreteShortExact : ∃ (k : ℕ) (C : Type uN) (_ : AddCommGroup C)
     (_ : TopologicalSpace C) (_ : DiscreteTopology C) (_ : DistribMulAction G C)
     (_ : ContinuousSMul G C) (_ : Finite C), (∀ (g : G) (c : C), g • c = c) ∧
@@ -247,8 +260,9 @@ variable (e₂ : H2 G N ≃+ ZMod n)
 
 include hN e e₂ h₀ h₁ h₂ hA hAtriv
 
-/-- `α₁` is injective on every finite module with trivial action killed by `n`, by the four lemma
-along an embedding `0 → A → Nᵏ → C → 0`, using `α₀` injective on the cokernel `C`. -/
+/-- $`\alpha_1` is injective on every finite module with trivial action killed by {lean}`n`, by the
+four lemma along an embedding $`0 \to A \to N^k \to C \to 0`, using $`\alpha_0` injective on the
+cokernel $`C`. -/
 private theorem dualityMap1_injective_of_smul_eq_self :
     Function.Injective (dualityMap1 G A N) := by
   have : Finite N := Finite.of_equiv _ e.symm.toEquiv
@@ -260,8 +274,9 @@ private theorem dualityMap1_injective_of_smul_eq_self :
   exact S.dualityMap1_injective_left (S.precomp_inclDistribMulActionHom_surjective_of_baer N hNB hB)
     hB hH2 hF.1 (dualityMap0_injective_of_smul_eq_self hN e hC hCtriv h₀.1) hF.2.1.1
 
-/-- `α₂` is injective on every finite module with trivial action killed by `n`, by the four lemma
-along an embedding `0 → A → Nᵏ → C → 0`, using `α₁` injective on the cokernel `C`. -/
+/-- $`\alpha_2` is injective on every finite module with trivial action killed by {lean}`n`, by the
+four lemma along an embedding $`0 \to A \to N^k \to C \to 0`, using $`\alpha_1` injective on the
+cokernel $`C`. -/
 private theorem dualityMap2_injective_of_smul_eq_self :
     Function.Injective (dualityMap2 G A N) := by
   have : Finite N := Finite.of_equiv _ e.symm.toEquiv
@@ -292,10 +307,12 @@ variable (e₂ : H2 G N ≃+ ZMod n)
 
 include hN e e₂ h₀ h₁ h₂ hA hAtriv
 
-/-- **Tate's duality map `α₀` on a module with trivial action.** Let `N` be a discrete `G`-module
-with trivial action, `N ≃+ ZMod n` and `H²(G, N) ≃+ ZMod n`, on which `α₀`, `α₁` are bijective and
-`α₂` is injective. Then `α₀ : H⁰(G, A) → Hom(H²(G, A'), H²(G, N))` is bijective for every finite
-discrete `G`-module `A` killed by `n` on which `G` acts trivially. -/
+/-- *Tate's duality map $`\alpha_0` on a module with trivial action.* Let {lean}`N` be a discrete
+{lean}`G`-module with trivial action, {lean}`N ≃+ ZMod n` and
+$`H^2(G, N) \simeq_{+} \operatorname{ZMod}(n)`, on which $`\alpha_0`, $`\alpha_1` are bijective and
+$`\alpha_2` is injective. Then $`\alpha_0 : H^0(G, A) \to \operatorname{Hom}(H^2(G, A'), H^2(G, N))`
+is bijective for every finite discrete {lean}`G`-module {lean}`A` killed by {lean}`n` on which
+{lean}`G` acts trivially. -/
 theorem dualityMap0_bijective_of_smul_eq_self : Function.Bijective (dualityMap0 G A N) := by
   have : Finite N := Finite.of_equiv _ e.symm.toEquiv
   have hA' := InternalHom.nsmul_eq_zero_of_domain (G := G) (N := N) hA
@@ -304,10 +321,11 @@ theorem dualityMap0_bijective_of_smul_eq_self : Function.Bijective (dualityMap0 
       (InternalHom.smul_eq_self_of_smul_eq_self hAtriv hN))
     (dualityMap0_injective_of_smul_eq_self hN e hA hAtriv h₀.1)
 
-/-- **Tate's duality map `α₁` on a module with trivial action.** Under the hypotheses of
-`TauCeti.ContCohomology.dualityMap0_bijective_of_smul_eq_self`, if moreover `H¹(G, N)` is finite,
-then `α₁ : H¹(G, A) → Hom(H¹(G, A'), H²(G, N))` is bijective for every finite discrete `G`-module
-`A` killed by `n` on which `G` acts trivially. -/
+/-- *Tate's duality map $`\alpha_1` on a module with trivial action.* Under the hypotheses of
+{name}`TauCeti.ContCohomology.dualityMap0_bijective_of_smul_eq_self`, if moreover $`H^1(G, N)` is
+finite, then $`\alpha_1 : H^1(G, A) \to \operatorname{Hom}(H^1(G, A'), H^2(G, N))` is bijective for
+every finite discrete {lean}`G`-module {lean}`A` killed by {lean}`n` on which {lean}`G` acts
+trivially. -/
 theorem dualityMap1_bijective_of_smul_eq_self [Finite (H1 G N)] :
     Function.Bijective (dualityMap1 G A N) := by
   have : Finite N := Finite.of_equiv _ e.symm.toEquiv
@@ -318,10 +336,10 @@ theorem dualityMap1_bijective_of_smul_eq_self [Finite (H1 G N)] :
     (dualityMap1_injective_of_smul_eq_self hN e e₂ h₀ h₁ h₂ hA' hA'triv)
     (dualityMap1_injective_of_smul_eq_self hN e e₂ h₀ h₁ h₂ hA hAtriv)
 
-/-- **Tate's duality map `α₂` on a module with trivial action.** Under the hypotheses of
-`TauCeti.ContCohomology.dualityMap0_bijective_of_smul_eq_self`,
-`α₂ : H²(G, A) → Hom(H⁰(G, A'), H²(G, N))` is bijective for every finite discrete `G`-module `A`
-killed by `n` on which `G` acts trivially. -/
+/-- *Tate's duality map $`\alpha_2` on a module with trivial action.* Under the hypotheses of
+{name}`TauCeti.ContCohomology.dualityMap0_bijective_of_smul_eq_self`,
+$`\alpha_2 : H^2(G, A) \to \operatorname{Hom}(H^0(G, A'), H^2(G, N))` is bijective for every finite
+discrete {lean}`G`-module {lean}`A` killed by {lean}`n` on which {lean}`G` acts trivially. -/
 theorem dualityMap2_bijective_of_smul_eq_self : Function.Bijective (dualityMap2 G A N) := by
   have : Finite N := Finite.of_equiv _ e.symm.toEquiv
   have hA' := InternalHom.nsmul_eq_zero_of_domain (G := G) (N := N) hA

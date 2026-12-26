@@ -9,48 +9,58 @@ public import Mathlib.RepresentationTheory.FiniteIndex
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.Functor
 import TauCeti.GroupTheory.Coset.Basic
 import TauCeti.RepresentationTheory.FiniteIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coinduction along a subgroup of finite index
 
-For a subgroup `U` of a topological group `G` and a `U`-module `A`, an element of the coinduced
-module `Coind_U^G A` of `TauCeti.DiscreteCoind` is determined by its values on a right transversal
-of `U`, since `f (u * g) = u • f g`. When `U` has finite index and `A` is finite this makes
-`Coind_U^G A` finite. When moreover `U` is open and acts trivially on `A`, every function on the
-coset space extends: `Coind_U^G A` is the module of *all* functions `G ⧸ U → A`, read through
-`g ↦ g⁻¹` because the coinduced functions are constant on right cosets while `G ⧸ U` is the space
-of left cosets. This is the permutation module `A[G ⧸ U]`, of order `|A| ^ [G : U]`.
+For a subgroup $`U` of a topological group $`G` and a $`U`-module $`A`, an element of the coinduced
+module $`\operatorname{Coind}_U^G A` of {name}`TauCeti.DiscreteCoind` is determined by its values on
+a right transversal of $`U`, since $`f(u \cdot g) = u \cdot f(g)`. When $`U` has finite index and
+$`A` is finite this makes $`\operatorname{Coind}_U^G A` finite. When moreover $`U` is open and acts
+trivially on $`A`, every function on the coset space extends: $`\operatorname{Coind}_U^G A` is the
+module of _all_ functions $`G / U \to A`, read through $`g \mapsto g^{-1}` because the coinduced
+functions are constant on right cosets while $`G / U` is the space of left cosets. This is the
+permutation module $`A[G / U]`, of order $`|A|^{[G : U]}`.
 
 ## Main definitions
 
-* `TauCeti.DiscreteCoind.quotientPiAddEquiv`: for an open `U` acting trivially on `A`, the
-  additive equivalence `Coind_U^G A ≃+ (G ⧸ U → A)`; `quotientPiAddEquiv_smul_apply` records that
-  it carries the action of `G` on `Coind_U^G A` to the permutation action on `G ⧸ U → A`.
+* {forward}`TauCeti.DiscreteCoind.quotientPiAddEquiv`: for an open $`U` acting trivially on $`A`,
+  the additive equivalence $`\operatorname{Coind}_U^G A \simeq_{+} (G / U \to A)`;
+  {forward (full := TauCeti.DiscreteCoind.quotientPiAddEquiv_smul_apply)}`quotientPiAddEquiv_smul_apply`
+  records that it carries the action of $`G` on $`\operatorname{Coind}_U^G A` to the permutation
+  action on $`G / U \to A`.
 
 ## Main results
 
-* `TauCeti.discreteCoindAddEquivAlgebraic_trace`: for a discrete group `G` and a finite-index
-  subgroup `U`, the counit of `Rep.coindResAdjunction` on `Rep.ofDistribMulAction ℤ G M`,
-  composed with `discreteCoindAddEquivAlgebraic`, equals `DiscreteCoind.trace`.
-* `TauCeti.DiscreteCoind.instFinite`: `Coind_U^G A` is finite for finite `A` and finite-index
-  `U`, since restriction to a right transversal is injective.
-* `TauCeti.DiscreteCoind.sum_single`: for an open finite-index `U`, a coinduced function is the
-  sum of its singles `TauCeti.DiscreteCoind.single` over a right transversal, so `Coind_U^G A` is
-  the direct sum of `[G : U]` copies of `A`.
-* `TauCeti.DiscreteCoind.natCard_of_isOpen`: `|Coind_U^G A| = |A| ^ [G : U]` for an open
-  finite-index `U` acting trivially on `A`.
-* `TauCeti.DiscreteCoind.trace_eq_inv_smul_apply`: the trace of a coinduced function supported
-  on the single right coset `U * g` is `g⁻¹ • f g`.
-* `TauCeti.DiscreteCoind.trace_single` and `TauCeti.DiscreteCoind.trace_surjective`: for an open
-  finite-index `U` and a discrete `G`-module `M`, the trace of `single g m` is `g⁻¹ • m`, so the
-  trace `Coind_U^G M → M` is surjective.
-* `TauCeti.DiscreteCoind.trace_eq_relIndex_nsmul_of_forall_smul_eq`,
-  `TauCeti.DiscreteCoind.trace_eq_zero_of_forall_smul_eq`: on the `G`-invariants of `Coind_V^G M`,
-  for `V ≤ U` with `U` fixing the constant value of a `G`-invariant function, its trace is
-  `[U : V]` times the norm along `G ⧸ U`; in particular it vanishes when `[U : V]` kills `M`.
-  This is the co-effaceability of `H⁰` that
-  Tate's duality argument for the cohomological dimension of a Demushkin group uses (Serre,
-  *Structure de certains pro-p-groupes*, §9.1).
+* {forward}`TauCeti.discreteCoindAddEquivAlgebraic_trace`: for a discrete group $`G` and a
+  finite-index subgroup $`U`, the counit of {name}`Rep.coindResAdjunction` on
+  {name}`Rep.ofDistribMulAction` ℤ $`G` $`M`, composed with
+  {forward_lean (ns := TauCeti.DiscreteCoind)}`discreteCoindAddEquivAlgebraic`, equals
+  {name (full := TauCeti.DiscreteCoind.trace)}`DiscreteCoind.trace`.
+* {forward}`TauCeti.DiscreteCoind.instFinite`: $`\operatorname{Coind}_U^G A` is finite for finite
+  $`A` and finite-index $`U`, since restriction to a right transversal is injective.
+* {forward}`TauCeti.DiscreteCoind.sum_single`: for an open finite-index $`U`, a coinduced function
+  is the sum of its singles {name}`TauCeti.DiscreteCoind.single` over a right transversal, so
+  $`\operatorname{Coind}_U^G A` is the direct sum of $`[G : U]` copies of $`A`.
+* {forward}`TauCeti.DiscreteCoind.natCard_of_isOpen`:
+  $`|\operatorname{Coind}_U^G A| = |A|^{[G : U]}` for an open finite-index $`U` acting trivially on
+  $`A`.
+* {forward}`TauCeti.DiscreteCoind.trace_eq_inv_smul_apply`: the trace of a coinduced function
+  supported on the single right coset $`U \cdot g` is $`g^{-1} \cdot f g`.
+* {forward}`TauCeti.DiscreteCoind.trace_single` and
+  {forward}`TauCeti.DiscreteCoind.trace_surjective`: for an open finite-index $`U` and a discrete
+  $`G`-module $`M`, the trace of $`\operatorname{single}(g, m)` is $`g^{-1} \cdot m`, so the trace
+  $`\operatorname{Coind}_U^G M \to M` is surjective.
+* {forward}`TauCeti.DiscreteCoind.trace_eq_relIndex_nsmul_of_forall_smul_eq`,
+  {forward}`TauCeti.DiscreteCoind.trace_eq_zero_of_forall_smul_eq`: on the $`G`-invariants of
+  $`\operatorname{Coind}_V^G M`, for $`V \le U` with $`U` fixing the constant value of a
+  $`G`-invariant function, its trace is $`[U : V]` times the norm along $`G / U`; in particular it
+  vanishes when $`[U : V]` kills $`M`. This is the co-effaceability of $`H^0` that Tate's duality
+  argument for the cohomological dimension of a Demushkin group uses (Serre, _Structure de certains
+  pro-p-groupes_, §9.1).
 -/
 
 public section
@@ -66,9 +76,9 @@ section Transversal
 variable {G : Type u} [Group G] [TopologicalSpace G] {U : Subgroup G}
   {A : Type v} [AddCommGroup A] [DistribMulAction U A]
 
-/-- **Restriction to a right transversal is injective.** An element of `Coind_U^G A` is determined
-by its values at the representatives `(Quotient.out x)⁻¹`, `x : G ⧸ U`, which form a right
-transversal of `U` in `G`. -/
+/-- *Restriction to a right transversal is injective.* An element of $`\operatorname{Coind}_U^G A`
+is determined by its values at the representatives $`(\operatorname{out}(x))^{-1}`, $`x : G / U`,
+which form a right transversal of {lean}`U` in {lean}`G`. -/
 private theorem apply_out_inv_injective :
     Function.Injective fun (f : DiscreteCoind G U A) (x : G ⧸ U) => f (Quotient.out x)⁻¹ := by
   intro f f' h
@@ -80,13 +90,15 @@ private theorem apply_out_inv_injective :
   simp only at h'
   rw [hg, apply_mul, apply_mul, h']
 
-/-- `Coind_U^G A` is finite when `A` is finite and `U` has finite index. -/
+/-- $`\operatorname{Coind}_U^G A` is finite when {lean}`A` is finite and {lean}`U` has finite index.
+-/
 instance instFinite [Finite A] [U.FiniteIndex] : Finite (DiscreteCoind G U A) :=
   Finite.of_injective _ apply_out_inv_injective
 
 omit [TopologicalSpace G] in
-/-- A coset `x : G ⧸ U` is the class of `h⁻¹` exactly when `h * x.out ∈ U`: the right coset
-`U * x.out⁻¹` of the transversal element `x.out⁻¹` contains `h` exactly when `x = h⁻¹ U`. -/
+/-- A coset $`x : G / U` is the class of $`h^{-1}` exactly when {lean}`h * x.out ∈ U`: the right
+coset $`U \cdot \operatorname{out}(x)^{-1}` of the transversal element {lean}`x.out⁻¹` contains
+{lean}`h` exactly when $`x = h^{-1} U`. -/
 private theorem mk_inv_eq_iff (h : G) (x : G ⧸ U) :
     (QuotientGroup.mk h⁻¹ : G ⧸ U) = x ↔ h * x.out ∈ U := by
   conv_lhs => rw [← QuotientGroup.out_eq' x]
@@ -102,10 +114,11 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [SeparatelyContinuousMul G]
 
 attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
-/-- **A coinduced function is the sum of its singles over a right transversal.** For an open
-subgroup `U` of finite index, `f = ∑_{x : G ⧸ U} single x.out⁻¹ (f x.out⁻¹)`: the right cosets
-`U * x.out⁻¹` partition `G`, and on each of them `f` agrees with the single of its value at the
-representative. -/
+/-- *A coinduced function is the sum of its singles over a right transversal.* For an open subgroup
+{lean}`U` of finite index,
+$`f = \sum_{x : G / U} \operatorname{single}(\operatorname{out}(x)^{-1}, f(\operatorname{out}(x)^{-1}))`:
+the right cosets $`U \cdot \operatorname{out}(x)^{-1}` partition {lean}`G`, and on each of them
+{lean}`f` agrees with the single of its value at the representative. -/
 theorem sum_single (f : DiscreteCoind G U A) :
     ∑ x : G ⧸ U, single G U A hU x.out⁻¹ (f x.out⁻¹) = f := by
   ext h
@@ -128,10 +141,12 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [SeparatelyContinuousMul G]
   {A : Type v} [AddCommGroup A] [DistribMulAction U A]
 
 variable (G U A) in
-/-- **The coinduced module of a trivial module along an open subgroup is the permutation
-module.** For an open subgroup `U` acting trivially on `A`, the coinduced module `Coind_U^G A` is
-the module of all functions `G ⧸ U → A`: a coinduced function is constant on the right cosets of
-`U`, and `g ↦ g⁻¹` matches right cosets with the left cosets that make up `G ⧸ U`. -/
+/-- *The coinduced module of a trivial module along an open subgroup is the permutation module.* For
+an open subgroup {lean}`U` acting trivially on {lean}`A`, the coinduced module
+$`\operatorname{Coind}_U^G A` is the module of all functions $`G / U \to A`: a coinduced function is
+constant on the right cosets of {lean}`U`, and $`g \mapsto g^{-1}` matches right cosets with the
+left cosets that make up $`G / U`.
+-/
 def quotientPiAddEquiv (hU : IsOpen (U : Set G)) (htriv : ∀ (u : U) (a : A), u • a = a) :
     DiscreteCoind G U A ≃+ (G ⧸ U → A) where
   toFun f := Quotient.lift (fun g : G => f g⁻¹) fun a b hab => by
@@ -163,20 +178,22 @@ def quotientPiAddEquiv (hU : IsOpen (U : Set G)) (htriv : ∀ (u : U) (a : A), u
 
 variable (hU : IsOpen (U : Set G)) (htriv : ∀ (u : U) (a : A), u • a = a)
 
-/-- `quotientPiAddEquiv` reads a coinduced function at the inverse of a coset representative. -/
+/-- {name}`quotientPiAddEquiv` reads a coinduced function at the inverse of a coset representative.
+-/
 @[simp]
 theorem quotientPiAddEquiv_apply_mk (f : DiscreteCoind G U A) (g : G) :
     quotientPiAddEquiv G U A hU htriv f (QuotientGroup.mk g) = f g⁻¹ := (rfl)
 
-/-- The inverse of `quotientPiAddEquiv` sends `φ : G ⧸ U → A` to the coinduced function
-`g ↦ φ (g⁻¹ U)`. -/
+/-- The inverse of {name}`quotientPiAddEquiv` sends $`\varphi : G / U \to A` to the coinduced
+function $`g \mapsto \varphi(g^{-1} U)`. -/
 @[simp]
 theorem quotientPiAddEquiv_symm_apply (φ : G ⧸ U → A) (g : G) :
     (quotientPiAddEquiv G U A hU htriv).symm φ g = φ (QuotientGroup.mk g⁻¹) := (rfl)
 
-/-- **`quotientPiAddEquiv` is `G`-equivariant.** The action `(g • f) x = f (x * g)` of `G` on
-`Coind_U^G A` corresponds to the permutation action `(g • φ) y = φ (g⁻¹ • y)` on `G ⧸ U → A`, for
-the translation action of `G` on the coset space `G ⧸ U`. -/
+/-- *{name}`quotientPiAddEquiv` is {lean}`G`-equivariant.* The action
+$`(g \cdot f)(x) = f(x \cdot g)` of {lean}`G` on $`\operatorname{Coind}_U^G A` corresponds to the
+permutation action $`(g \cdot \varphi) y = \varphi (g^{-1} \cdot y)` on $`G / U \to A`, for the
+translation action of {lean}`G` on the coset space $`G / U`. -/
 @[simp]
 theorem quotientPiAddEquiv_smul_apply (g : G) (f : DiscreteCoind G U A) (y : G ⧸ U) :
     quotientPiAddEquiv G U A hU htriv (g • f) y =
@@ -187,8 +204,9 @@ theorem quotientPiAddEquiv_smul_apply (g : G) (f : DiscreteCoind G U A) (y : G �
       quotientPiAddEquiv_apply_mk, coe_smul, mul_inv_rev, inv_inv]
 
 include hU htriv in
-/-- **The order of the coinduced module of a trivial module.** For an open subgroup `U` of finite
-index acting trivially on `A`, `Coind_U^G A` has `|A| ^ [G : U]` elements. -/
+/-- *The order of the coinduced module of a trivial module.* For an open subgroup {lean}`U` of
+finite index acting trivially on {lean}`A`, $`\operatorname{Coind}_U^G A` has $`|A|^{[G : U]}`
+elements. -/
 theorem natCard_of_isOpen [U.FiniteIndex] :
     Nat.card (DiscreteCoind G U A) = Nat.card A ^ U.index := by
   rw [Nat.card_congr (quotientPiAddEquiv G U A hU htriv).toEquiv, Nat.card_fun, U.index_eq_card]
@@ -202,10 +220,12 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [SeparatelyContinuousMul G]
 
 attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
-/-- **The trace of a function supported on one right coset**: if `f` vanishes off `U * g`, then
-`tr f = g⁻¹ • f g`. In the trace `∑_{x : G ⧸ U} x.out • f x.out⁻¹` only the coset `x = g⁻¹ U`
-contributes, and there `x.out⁻¹ = u * g` with `u = x.out⁻¹ * g⁻¹`, so the term is
-`x.out • u • f g = g⁻¹ • f g`. -/
+/-- *The trace of a function supported on one right coset*: if {lean}`f` vanishes off $`U \cdot g`,
+then $`tr f = g^{-1} \cdot f g`. In the trace
+$`\sum_{x : G / U} \operatorname{out}(x) \cdot f(\operatorname{out}(x)^{-1})` only the coset
+$`x = g^{-1} U` contributes, and there $`\operatorname{out}(x)^{-1} = u \cdot g` with
+$`u = \operatorname{out}(x)^{-1} \cdot g^{-1}`, so the term is
+$`\operatorname{out}(x) \cdot u \cdot f(g) = g^{-1} \cdot f(g)`. -/
 theorem trace_eq_inv_smul_apply (f : DiscreteCoind G U M) (g : G)
     (hf : ∀ x, x * g⁻¹ ∉ U → f x = 0) : trace G U M f = g⁻¹ • f g := by
   rw [trace_apply, Finset.sum_eq_single (QuotientGroup.mk g⁻¹)]
@@ -224,15 +244,17 @@ theorem trace_eq_inv_smul_apply (f : DiscreteCoind G U M) (g : G)
 
 variable [TopologicalSpace M] [DiscreteTopology M] [ContinuousSMul U M]
 
-/-- **The trace of a single**: `tr (single g m) = g⁻¹ • m`, since `single g m` is supported on
-the right coset `U * g` with value `m` at `g`. Not a `simp` lemma, because
-`TauCeti.DiscreteCoind.trace_apply` already takes its left-hand side apart. -/
+/-- *The trace of a single*: $`\operatorname{tr}(\operatorname{single}(g, m)) = g^{-1} \cdot m`,
+since $`\operatorname{single}(g, m)` is supported on the right coset $`U \cdot g` with value
+{lean}`m` at {lean}`g`. Not a {tactic}`simp` lemma, because
+{name}`TauCeti.DiscreteCoind.trace_apply` already takes its left-hand side apart. -/
 theorem trace_single (hU : IsOpen (U : Set G)) (g : G) (m : M) :
     trace G U M (single G U M hU g m) = g⁻¹ • m := by
   rw [trace_eq_inv_smul_apply _ g fun _ hx => single_apply_of_notMem hU m hx, single_apply_self]
 
-/-- **The trace `Coind_U^G M → M` of an open subgroup is surjective**: `m` is the trace of
-`single 1 m`, the function that is `g ↦ g • m` on `U` and `0` off `U`. -/
+/-- *The trace $`\operatorname{Coind}_U^G M \to M` of an open subgroup is surjective*: $`m` is the
+trace of $`\operatorname{single}(1, m)`, the function that is $`g \mapsto g \cdot m` on {lean}`U`
+and $`0` off {lean}`U`. -/
 theorem trace_surjective (hU : IsOpen (U : Set G)) : Function.Surjective (trace G U M) :=
   fun m => ⟨single G U M hU 1 m, by rw [trace_single, inv_one, one_smul]⟩
 
@@ -245,9 +267,10 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [SeparatelyContinuousMul G]
 
 attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
-/-- **The trace on invariants is a multiple of the norm.** For finite-index subgroups `V ≤ U` and
-a `G`-invariant element `f` of `Coind_V^G M` whose constant value `f 1` is fixed by `U`, the trace
-is `[U : V]` times the norm `∑_{q ∈ G ⧸ U} q.out • f 1`. -/
+/-- *The trace on invariants is a multiple of the norm.* For finite-index subgroups $`V \le U` and a
+{lean}`G`-invariant element {lean}`f` of $`\operatorname{Coind}_V^G M` whose constant value
+{lean}`f 1` is fixed by {lean}`U`, the trace is $`[U : V]` times the norm
+$`\sum_{q \in G / U} \operatorname{out}(q) \cdot f(1)`. -/
 theorem trace_eq_relIndex_nsmul_of_forall_smul_eq (hVU : V ≤ U) {f : DiscreteCoind G V M}
     (hfix : ∀ u ∈ U, u • f 1 = f 1) (hf : ∀ g : G, g • f = f) :
     trace G V M f = V.relIndex U • ∑ q : G ⧸ U, q.out • f 1 := by
@@ -256,9 +279,10 @@ theorem trace_eq_relIndex_nsmul_of_forall_smul_eq (hVU : V ≤ U) {f : DiscreteC
   exact Subgroup.sum_out_smul_eq_relIndex_nsmul hVU hfix
 
 omit [U.FiniteIndex] in
-/-- **The trace of an invariant vanishes once the relative index kills the module.** For
-finite-index subgroups `V ≤ U`, a `G`-invariant element `f` of `Coind_V^G M` whose constant value
-`f 1` is fixed by `U` has zero trace if `[U : V] • m = 0` for every `m : M`. -/
+/-- *The trace of an invariant vanishes once the relative index kills the module.* For finite-index
+subgroups $`V \le U`, a {lean}`G`-invariant element {lean}`f` of $`\operatorname{Coind}_V^G M` whose
+constant value {lean}`f 1` is fixed by {lean}`U` has zero trace if $`[U : V] \cdot m = 0` for every
+$`m : M`. -/
 theorem trace_eq_zero_of_forall_smul_eq (hVU : V ≤ U) {f : DiscreteCoind G V M}
     (hfix : ∀ u ∈ U, u • f 1 = f 1) (hkill : ∀ m : M, V.relIndex U • m = 0)
     (hf : ∀ g : G, g • f = f) :
@@ -276,10 +300,10 @@ variable (G : Type u) (M : Type (max u v)) [Group G] [TopologicalSpace G] [Discr
   [AddCommGroup M] (U : Subgroup G) [U.FiniteIndex] [DistribMulAction G M]
 
 open Classical in
-/-- For a discrete group `G` and a finite-index subgroup `U`, the counit of
-`Rep.coindResAdjunction` on `Rep.ofDistribMulAction ℤ G M`, composed with
-`discreteCoindAddEquivAlgebraic`, equals `DiscreteCoind.trace`. The coefficient universe contains
-the group universe, as required by the coinduction–restriction adjunction. -/
+/-- For a discrete group {lean}`G` and a finite-index subgroup {lean}`U`, the counit of
+{name}`Rep.coindResAdjunction` on {lean}`Rep.ofDistribMulAction ℤ G M`, composed with
+{name}`discreteCoindAddEquivAlgebraic`, equals {name}`DiscreteCoind.trace`. The coefficient universe
+contains the group universe, as required by the coinduction–restriction adjunction. -/
 theorem discreteCoindAddEquivAlgebraic_trace (f : DiscreteCoind G U M) :
     ((Rep.coindResAdjunction ℤ U).counit.app (Rep.ofDistribMulAction ℤ G M)).hom
         (discreteCoindAddEquivAlgebraic G M U f) = DiscreteCoind.trace G U M f := by

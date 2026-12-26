@@ -9,31 +9,38 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Shapiro.Ca
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.Transitivity
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.DimensionShifting.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shapiro's lemma in every degree
 
-For a closed subgroup `U` of a profinite group `G` and a discrete `U`-module `A`, the canonical
-Shapiro map `TauCeti.ContinuousCohomology.shapiroMap`,
+For a closed subgroup $`U` of a profinite group $`G` and a discrete $`U`-module $`A`, the canonical
+Shapiro map {name}`TauCeti.ContinuousCohomology.shapiroMap`,
 
-```text
+```
 Hⁿ(G, Coind_U^G A) ⟶ Hⁿ(U, A),
 ```
 
-is an isomorphism in every degree `n`. This is **Shapiro's lemma** for Mathlib's canonical
-continuous cohomology; the isomorphism is `TauCeti.ContinuousCohomology.shapiroIso`. On the level
-of complexes, it says that the Shapiro cochain map `TauCeti.ContinuousCohomology.shapiroCochainMap`,
-of which `shapiroMap` is the map on homology, is a quasi-isomorphism. In general the two complexes
-are not isomorphic at all (already their degree-`0` terms differ in size for the discrete group
-`G` of order `2`, `U = ⊥` and `A = ZMod 2`); only the maps induced on cohomology are isomorphisms.
+is an isomorphism in every degree $`n`. This is *Shapiro's lemma* for Mathlib's canonical continuous
+cohomology; the isomorphism is {forward}`TauCeti.ContinuousCohomology.shapiroIso`. On the level of
+complexes, it says that the Shapiro cochain map
+{name}`TauCeti.ContinuousCohomology.shapiroCochainMap`, of which
+{name (full := TauCeti.ContinuousCohomology.shapiroMap)}`shapiroMap` is the map on homology, is a
+quasi-isomorphism. In general the two complexes are not isomorphic at all (already their degree-$`0`
+terms differ in size for the discrete group $`G` of order $`2`, $`U = \bot` and
+{forward_lean}`A = ZMod 2`); only the maps induced on cohomology are isomorphisms.
 
-The degrees `0` and `1` are the base cases, where the canonical map agrees with the explicit
-low-degree Shapiro isomorphisms (`TauCeti.ContinuousCohomology.bijective_shapiroMap_of_le_two`).
-The step from degree `n + 1` to degree `n + 2` is dimension shifting. The short exact sequence
-`0 → A → Coind_1^U A → Q → 0` of `TauCeti.ContCohomology.coindShortExact U ⊥ A`, with
-`Q = Coind_1^U A ⧸ A`, and its coinduction to `G` fit into the commuting square
+The degrees $`0` and $`1` are the base cases, where the canonical map agrees with the explicit
+low-degree Shapiro isomorphisms
+({name}`TauCeti.ContinuousCohomology.bijective_shapiroMap_of_le_two`). The step from degree $`n + 1`
+to degree $`n + 2` is dimension shifting. The short exact sequence
+$`0 \to A \to \operatorname{Coind}_1^U A \to Q \to 0` of
+{name}`TauCeti.ContCohomology.coindShortExact` applied to $`U`, $`\bot` and $`A`, with
+$`Q = \operatorname{Coind}_1^U A / A`, and its coinduction to $`G` fit into the commuting square
 
-```text
+```
 Hⁿ⁺¹(G, Coind_U^G Q) ---δ---> Hⁿ⁺²(G, Coind_U^G A)
          |                             |
      shapiroMap                    shapiroMap
@@ -41,65 +48,69 @@ Hⁿ⁺¹(G, Coind_U^G Q) ---δ---> Hⁿ⁺²(G, Coind_U^G A)
      Hⁿ⁺¹(U, Q) ----------δ--------> Hⁿ⁺²(U, A)
 ```
 
-of `TauCeti.ContCohomology.DiscreteShortExact.delta_shapiroMap`. Both connecting maps are
-isomorphisms, because both middle terms are acyclic in positive degrees: `Coind_1^U A` by
-`TauCeti.ContCohomology.subsingleton_continuousCohomology_discreteCoind_bot_int`, and
-`Coind_U^G (Coind_1^U A)` because transitivity of coinduction identifies it with `Coind_1^G A`
-(`TauCeti.DiscreteCoind.transIsoBot`). The left vertical map is an isomorphism by induction, applied
-to the module `Q`, so the right one is too.
+of {name}`TauCeti.ContCohomology.DiscreteShortExact.delta_shapiroMap`. Both connecting maps are
+isomorphisms, because both middle terms are acyclic in positive degrees:
+$`\operatorname{Coind}_1^U A` by
+{name}`TauCeti.ContCohomology.subsingleton_continuousCohomology_discreteCoind_bot_int`, and
+$`\operatorname{Coind}_U^G (\operatorname{Coind}_1^U A)` because transitivity of coinduction
+identifies it with $`\operatorname{Coind}_1^G A` ({name}`TauCeti.DiscreteCoind.transIsoBot`). The
+left vertical map is an isomorphism by induction, applied to the module $`Q`, so the right one is
+too.
 
-Closedness of `U` enters through the base cases, which use the explicit Shapiro isomorphisms for a
+Closedness of $`U` enters through the base cases, which use the explicit Shapiro isomorphisms for a
 closed subgroup, and through the coinduction of a short exact sequence, whose surjectivity on the
 right needs a closed subgroup.
 
-The last section transfers the result to a smooth discrete `A : TopRep R U` over an arbitrary ring
-`R`. The generic Shapiro map `TauCeti.ContinuousCohomology.shapiroMapTopRep` is restriction to `U`
-together with the coinduction counit `TauCeti.coindCounit`. Forgetting the scalars
-(`TauCeti.ContCohomology.ofDiscreteModuleRestrictScalarsIntIso`) turns it into the canonical
-Shapiro map of the underlying discrete `U`-module, by naturality of scalar restriction under
+The last section transfers the result to a smooth discrete $`A : \operatorname{TopRep}(R, U)` over
+an arbitrary ring $`R`. The generic Shapiro map
+{forward}`TauCeti.ContinuousCohomology.shapiroMapTopRep` is restriction to $`U` together with the
+coinduction counit {name}`TauCeti.coindCounit`. Forgetting the scalars
+({name}`TauCeti.ContCohomology.ofDiscreteModuleRestrictScalarsIntIso`) turns it into the canonical
+Shapiro map of the underlying discrete $`U`-module, by naturality of scalar restriction under
 simultaneous change of group and coefficients
-(`TauCeti.ContCohomology.map_comp_restrictScalarsIntIso_hom_of_hom`). Since the canonical map is
-bijective, so is the generic one, and a bijective map between discrete topological modules is an
+({name}`TauCeti.ContCohomology.map_comp_restrictScalarsIntIso_hom_of_hom`). Since the canonical map
+is bijective, so is the generic one, and a bijective map between discrete topological modules is an
 isomorphism.
 
 ## Main definitions
 
-* `TauCeti.ContinuousCohomology.shapiroIso`: **Shapiro's lemma in every degree**,
-  `Hⁿ(G, Coind_U^G A) ≅ Hⁿ(U, A)` for a closed subgroup `U` of a profinite group `G`, with forward
-  map the canonical Shapiro map (`shapiroIso_hom`).
-* `TauCeti.ContinuousCohomology.shapiroCochainMapTopRep`,
-  `TauCeti.ContinuousCohomology.shapiroMapTopRep`,
-  `TauCeti.ContinuousCohomology.shapiroIsoTopRep`: the Shapiro cochain map, the Shapiro map and
-  Shapiro's isomorphism for a smooth discrete representation over an arbitrary ring.
+* {forward}`TauCeti.ContinuousCohomology.shapiroIso`: *Shapiro's lemma in every degree*,
+  $`H^n(G, \operatorname{Coind}_U^G A) \cong H^n(U, A)` for a closed subgroup $`U` of a profinite
+  group $`G`, with forward map the canonical Shapiro map
+  ({forward (full := TauCeti.ContinuousCohomology.shapiroIso_hom)}`shapiroIso_hom`).
+* {forward}`TauCeti.ContinuousCohomology.shapiroCochainMapTopRep`,
+  {forward}`TauCeti.ContinuousCohomology.shapiroMapTopRep`,
+  {forward}`TauCeti.ContinuousCohomology.shapiroIsoTopRep`: the Shapiro cochain map, the Shapiro map
+  and Shapiro's isomorphism for a smooth discrete representation over an arbitrary ring.
 
 ## Main results
 
-* `TauCeti.ContinuousCohomology.subsingleton_continuousCohomology_discreteCoind_discreteCoind_bot`:
-  `Coind_U^G (Coind_1^U A)` is acyclic in every positive degree.
-* `TauCeti.ContinuousCohomology.isIso_shapiroMap`,
-  `TauCeti.ContinuousCohomology.bijective_shapiroMap`: the canonical Shapiro map is an isomorphism,
-  resp. bijective, in every degree.
-* `TauCeti.ContinuousCohomology.quasiIso_shapiroCochainMap`: equivalently, the Shapiro cochain map
-  is a quasi-isomorphism of homogeneous cochain complexes.
-* `TauCeti.ContinuousCohomology.subsingleton_continuousCohomology_discreteCoind_iff`: `Hⁿ(U, A)`
-  vanishes exactly when `Hⁿ(G, Coind_U^G A)` does.
-* `TauCeti.ContinuousCohomology.coeffMap_unit_comp_shapiroMap`,
-  `TauCeti.ContinuousCohomology.res_comp_shapiroIso_inv`: for a discrete `G`-module `M`,
-  restriction to `U` is the coefficient map of the unit `M → Coind_U^G M` of coinduction followed
-  by the Shapiro map, so restriction followed by the inverse of Shapiro's isomorphism is the
-  coefficient map of the unit.
-* `TauCeti.ContinuousCohomology.isIso_shapiroMapTopRep`,
-  `TauCeti.ContinuousCohomology.quasiIso_shapiroCochainMapTopRep`: the generic Shapiro map is an
-  isomorphism in every degree, and the generic Shapiro cochain map a quasi-isomorphism, for a closed
-  subgroup of a profinite group and an arbitrary coefficient ring.
+* {forward}`TauCeti.ContinuousCohomology.subsingleton_continuousCohomology_discreteCoind_discreteCoind_bot`:
+  $`\operatorname{Coind}_U^G (\operatorname{Coind}_1^U A)` is acyclic in every positive degree.
+* {forward}`TauCeti.ContinuousCohomology.isIso_shapiroMap`,
+  {forward}`TauCeti.ContinuousCohomology.bijective_shapiroMap`: the canonical Shapiro map is an
+  isomorphism, resp. bijective, in every degree.
+* {forward}`TauCeti.ContinuousCohomology.quasiIso_shapiroCochainMap`: equivalently, the Shapiro
+  cochain map is a quasi-isomorphism of homogeneous cochain complexes.
+* {forward}`TauCeti.ContinuousCohomology.subsingleton_continuousCohomology_discreteCoind_iff`:
+  $`H^n(U, A)` vanishes exactly when $`H^n(G, \operatorname{Coind}_U^G A)` does.
+* {forward}`TauCeti.ContinuousCohomology.coeffMap_unit_comp_shapiroMap`,
+  {forward}`TauCeti.ContinuousCohomology.res_comp_shapiroIso_inv`: for a discrete $`G`-module $`M`,
+  restriction to $`U` is the coefficient map of the unit $`M \to \operatorname{Coind}_U^G M` of
+  coinduction followed by the Shapiro map, so restriction followed by the inverse of Shapiro's
+  isomorphism is the coefficient map of the unit.
+* {forward}`TauCeti.ContinuousCohomology.isIso_shapiroMapTopRep`,
+  {forward}`TauCeti.ContinuousCohomology.quasiIso_shapiroCochainMapTopRep`: the generic Shapiro map
+  is an isomorphism in every degree, and the generic Shapiro cochain map a quasi-isomorphism, for a
+  closed subgroup of a profinite group and an arbitrary coefficient ring.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Springer (2008),
-  (1.6.4), with the footnote on p. 61 recording that NSW write `Ind` for the coinduced module, and
-  (1.3.7) for the dimension-shifting argument.
-* L. Ribes, P. Zalesskii, *Profinite Groups*, Thm. 6.10.5.
-* J.-P. Serre, *Galois Cohomology*, Ch. I, §2.5.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Springer (2008),
+  (1.6.4), with the footnote on p. 61 recording that NSW write $`\operatorname{Ind}` for the
+  coinduced module, and (1.3.7) for the dimension-shifting argument.
+* L. Ribes, P. Zalesskii, _Profinite Groups_, Thm. 6.10.5.
+* J.-P. Serre, _Galois Cohomology_, Ch. I, §2.5.
 -/
 
 public section
@@ -115,16 +126,16 @@ universe u
 variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
   (U : Subgroup G)
 
-/-! ### Acyclicity of `Coind_U^G (Coind_1^U A)` -/
+/-! ### Acyclicity of $`\operatorname{Coind}_U^G (\operatorname{Coind}_1^U A)` -/
 
 section Acyclic
 
 variable (A : Type u) [AddCommGroup A] [TopologicalSpace A] [DiscreteTopology A]
   [DistribMulAction U A]
 
-/-- **`Coind_U^G (Coind_1^U A)` is acyclic in every positive degree**, for a compact group `G` and
-any subgroup `U`: transitivity of coinduction identifies it with `Coind_1^G A`, whose
-positive-degree cohomology vanishes. -/
+/-- *$`\operatorname{Coind}_U^G (\operatorname{Coind}_1^U A)` is acyclic in every positive degree*,
+for a compact group {lean}`G` and any subgroup {lean}`U`: transitivity of coinduction identifies it
+with $`\operatorname{Coind}_1^G A`, whose positive-degree cohomology vanishes. -/
 instance subsingleton_continuousCohomology_discreteCoind_discreteCoind_bot (n : ℕ) :
     Subsingleton (continuousCohomology (n + 1)
       (ofDiscreteModule ℤ G (DiscreteCoind G U (DiscreteCoind U (⊥ : Subgroup U) A)))) :=
@@ -149,11 +160,11 @@ variable (M : Type u) [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M]
   [DistribMulAction G M] [ContinuousSMul G M]
 
 omit [CompactSpace G] in
-/-- **Restriction factors through the unit of coinduction and the Shapiro map**: the coefficient
-map `Hⁿ(G, M) ⟶ Hⁿ(G, Coind_U^G M)` of the unit `m ↦ (g ↦ g • m)`, followed by the Shapiro map
-`Hⁿ(G, Coind_U^G M) ⟶ Hⁿ(U, M)`, is restriction to `U`. Evaluation at `1` retracts the unit, and
-the Shapiro map is restriction followed by evaluation at `1`. This holds for every subgroup `U` of
-every topological group `G`. -/
+/-- *Restriction factors through the unit of coinduction and the Shapiro map*: the coefficient map
+$`H^n(G, M) \to H^n(G, \operatorname{Coind}_U^G M)` of the unit $`m \mapsto (g \mapsto g \cdot m)`,
+followed by the Shapiro map $`H^n(G, \operatorname{Coind}_U^G M) \to H^n(U, M)`, is restriction to
+{lean}`U`. Evaluation at $`1` retracts the unit, and the Shapiro map is restriction followed by
+evaluation at $`1`. This holds for every subgroup {lean}`U` of every topological group {lean}`G`. -/
 @[reassoc]
 theorem coeffMap_unit_comp_shapiroMap (n : ℕ) :
     coeffMap (ofDiscreteModuleMap (DiscreteCoind.unit G U M).toAddMonoidHom.toIntLinearMap
@@ -202,9 +213,9 @@ variable [TotallyDisconnectedSpace G] (hU : IsClosed (U : Set G))
 
 include hU
 
-/-- **Shapiro's lemma in every degree, as an isomorphism of `TopModuleCat ℤ`**: for a closed
-subgroup `U` of a profinite group `G` and a discrete `U`-module `A`, the canonical Shapiro map
-`Hⁿ(G, Coind_U^G A) ⟶ Hⁿ(U, A)` is an isomorphism. -/
+/-- *Shapiro's lemma in every degree, as an isomorphism of {lean}`TopModuleCat ℤ`*: for a closed
+subgroup {lean}`U` of a profinite group {lean}`G` and a discrete {lean}`U`-module {lean}`A`, the
+canonical Shapiro map $`H^n(G, \operatorname{Coind}_U^G A) \to H^n(U, A)` is an isomorphism. -/
 theorem isIso_shapiroMap (n : ℕ) : IsIso (shapiroMap U A n) := by
   have : CompactSpace U := isCompact_iff_compactSpace.mp hU.isCompact
   induction n generalizing A with
@@ -222,25 +233,29 @@ theorem isIso_shapiroMap (n : ℕ) : IsIso (shapiroMap U A n) := by
       rw [(IsIso.eq_inv_comp _).2 ((coindShortExact U ⊥ A).delta_shapiroMap hU (n + 1))]
       infer_instance
 
-/-- **Shapiro's lemma in every degree**: for a closed subgroup `U` of a profinite group `G` and a
-discrete `U`-module `A`, the canonical Shapiro map `Hⁿ(G, Coind_U^G A) ⟶ Hⁿ(U, A)` is bijective. -/
+/-- *Shapiro's lemma in every degree*: for a closed subgroup {lean}`U` of a profinite group
+{lean}`G` and a discrete {lean}`U`-module {lean}`A`, the canonical Shapiro map
+$`H^n(G, \operatorname{Coind}_U^G A) \to H^n(U, A)` is bijective. -/
 theorem bijective_shapiroMap (n : ℕ) : Function.Bijective (shapiroMap U A n) :=
   haveI := isIso_shapiroMap U hU A n
   ConcreteCategory.bijective_of_isIso _
 
-/-- **Shapiro's lemma in every degree, on cochains**: for a closed subgroup `U` of a profinite group
-`G` and a discrete `U`-module `A`, the Shapiro cochain map `σ ↦ ev₁ ∘ σ ∘ ι` from the homogeneous
-cochains of `G` with coefficients `Coind_U^G A` to those of `U` with coefficients `A` is a
-quasi-isomorphism. -/
+/-- *Shapiro's lemma in every degree, on cochains*: for a closed subgroup {lean}`U` of a profinite
+group {lean}`G` and a discrete {lean}`U`-module {lean}`A`, the Shapiro cochain map
+$`\sigma \mapsto ev_1 \circ \sigma \circ \iota` from the homogeneous cochains of {lean}`G` with
+coefficients $`\operatorname{Coind}_U^G A` to those of {lean}`U` with coefficients {lean}`A` is a
+quasi-isomorphism.
+-/
 theorem quasiIso_shapiroCochainMap : QuasiIso (shapiroCochainMap U A) :=
   (quasiIso_iff _).2 fun n => (quasiIsoAt_iff_isIso_homologyMap _ n).2 <| by
     rw [homologyMap_shapiroCochainMap]
     exact isIso_shapiroMap U hU A n
 
-/-- **The Shapiro isomorphism** `Hⁿ(G, Coind_U^G A) ≅ Hⁿ(U, A)` in every degree, for a closed
-subgroup `U` of a profinite group `G` and a discrete `U`-module `A`. Its forward map is the
-canonical Shapiro map, restriction to `U` followed by evaluation at `1` on the coefficients
-(`shapiroIso_hom`, `TauCeti.ContinuousCohomology.shapiroMap_eq_res_comp_coeffMap`). -/
+/-- *The Shapiro isomorphism* $`H^n(G, \operatorname{Coind}_U^G A) \cong H^n(U, A)` in every degree,
+for a closed subgroup {lean}`U` of a profinite group {lean}`G` and a discrete {lean}`U`-module
+{lean}`A`. Its forward map is the canonical Shapiro map, restriction to {lean}`U` followed by
+evaluation at $`1` on the coefficients ({forward}`shapiroIso_hom`,
+{name}`TauCeti.ContinuousCohomology.shapiroMap_eq_res_comp_coeffMap`). -/
 noncomputable def shapiroIso (n : ℕ) :
     continuousCohomology n (ofDiscreteModule ℤ G (DiscreteCoind G U A)) ≅
       continuousCohomology n (ofDiscreteModule ℤ U A) :=
@@ -263,16 +278,16 @@ theorem shapiroMap_shapiroIso_inv (n : ℕ) :
     shapiroMap U A n ≫ (shapiroIso U hU A n).inv = 𝟙 _ := by
   rw [← shapiroIso_hom U hU A n, Iso.hom_inv_id]
 
-/-- **Vanishing transfers along Shapiro's lemma**: `Hⁿ(U, A)` vanishes exactly when
-`Hⁿ(G, Coind_U^G A)` does. -/
+/-- *Vanishing transfers along Shapiro's lemma*: $`H^n(U, A)` vanishes exactly when
+$`H^n(G, \operatorname{Coind}_U^G A)` does. -/
 theorem subsingleton_continuousCohomology_discreteCoind_iff (n : ℕ) :
     Subsingleton (continuousCohomology n (ofDiscreteModule ℤ G (DiscreteCoind G U A))) ↔
       Subsingleton (continuousCohomology n (ofDiscreteModule ℤ U A)) :=
   (Equiv.ofBijective _ (bijective_shapiroMap U hU A n)).subsingleton_congr
 
-/-- Restriction of a discrete `G`-module `M` to a closed subgroup `U` of a profinite group,
-followed by the inverse of Shapiro's isomorphism, is the coefficient map of the unit
-`M → Coind_U^G M` of coinduction. -/
+/-- Restriction of a discrete {lean}`G`-module {lean}`M` to a closed subgroup {lean}`U` of a
+profinite group, followed by the inverse of Shapiro's isomorphism, is the coefficient map of the
+unit $`M \to \operatorname{Coind}_U^G M` of coinduction. -/
 theorem res_comp_shapiroIso_inv (M : Type u) [AddCommGroup M] [TopologicalSpace M]
     [DiscreteTopology M] [DistribMulAction G M] [ContinuousSMul G M] (n : ℕ) :
     res U (ofDiscreteModule ℤ G M) n ≫ (shapiroIso U hU M n).inv =
@@ -302,23 +317,23 @@ local instance instContinuousSMulTopRep (A : SmoothDiscreteTopRep.{v, u, u} R U)
     ContinuousSMul U A.obj.V := A.property.continuousSMul
 
 /-- The Shapiro cochain map for a smooth discrete topological representation over any ring: the
-cochain map `σ ↦ ev₁ ∘ σ ∘ ι` of the compatible pair of the inclusion `ι : U ↪ G` and the
-coinduction counit `ev₁` (evaluation at `1`). -/
+cochain map $`\sigma \mapsto ev_1 \circ \sigma \circ \iota` of the compatible pair of the inclusion
+$`\iota : U \hookrightarrow G` and the coinduction counit $`ev_1` (evaluation at $`1`). -/
 noncomputable def shapiroCochainMapTopRep (A : SmoothDiscreteTopRep.{v, u, u} R U) :
     TopRep.homogeneousCochains (coindTopRep R G U A).obj ⟶ TopRep.homogeneousCochains A.obj :=
   _root_.ContinuousCohomology.cochainsResMap (ContinuousMonoidHom.subgroupSubtype U)
     (TopRep.ofHom (coindCounit R G U A))
 
-/-- The defining equation of `shapiroCochainMapTopRep`: Mathlib's cochain map of the inclusion
-`U → G` and the coinduction counit. -/
+/-- The defining equation of {name}`shapiroCochainMapTopRep`: Mathlib's cochain map of the inclusion
+$`U \to G` and the coinduction counit. -/
 theorem shapiroCochainMapTopRep_def (A : SmoothDiscreteTopRep.{v, u, u} R U) :
     shapiroCochainMapTopRep U A =
       _root_.ContinuousCohomology.cochainsResMap (ContinuousMonoidHom.subgroupSubtype U)
         (TopRep.ofHom (coindCounit R G U A)) := (rfl)
 
 /-- The canonical Shapiro map for a smooth discrete topological representation over any ring:
-restriction from `G` to `U` together with the coinduction counit (evaluation at `1`), that is, the
-map `shapiroCochainMapTopRep` induces on homology. -/
+restriction from {lean}`G` to {lean}`U` together with the coinduction counit (evaluation at $`1`),
+that is, the map {name}`shapiroCochainMapTopRep` induces on homology. -/
 noncomputable def shapiroMapTopRep (A : SmoothDiscreteTopRep.{v, u, u} R U) (n : ℕ) :
     continuousCohomology n (coindTopRep R G U A).obj ⟶ continuousCohomology n A.obj :=
   HomologicalComplex.homologyMap (shapiroCochainMapTopRep U A) n
@@ -330,18 +345,18 @@ theorem homologyMap_shapiroCochainMapTopRep (A : SmoothDiscreteTopRep.{v, u, u} 
   (rfl)
 
 -- Not `@[simp]`: `shapiroMapTopRep` is the intended normal form, and this lemma unfolds it.
-/-- The defining equation of `shapiroMapTopRep`: the compatible-pair map of the inclusion
-`U → G` and the coinduction counit. -/
+/-- The defining equation of {name}`shapiroMapTopRep`: the compatible-pair map of the inclusion
+$`U \to G` and the coinduction counit. -/
 theorem shapiroMapTopRep_def (A : SmoothDiscreteTopRep.{v, u, u} R U) (n : ℕ) :
     shapiroMapTopRep U A n =
       _root_.ContinuousCohomology.resMap (ContinuousMonoidHom.subgroupSubtype U)
         (TopRep.ofHom (coindCounit R G U A)) n := (rfl)
 
-/-- The coefficient square behind the comparison of the two Shapiro maps: transporting a
-coinduced function from the discrete `ℤ`-module model to the scalar-restricted representation
-and then evaluating at `1` agrees with evaluating first and transporting afterwards. Both
-transports are the identity on carriers (`cast_ofDiscreteModule_eq_restrictScalarsInt_obj`), and
-both counits are evaluation at `1`. -/
+/-- The coefficient square behind the comparison of the two Shapiro maps: transporting a coinduced
+function from the discrete $`\mathbb{Z}`-module model to the scalar-restricted representation and
+then evaluating at $`1` agrees with evaluating first and transporting afterwards. Both transports
+are the identity on carriers ({name}`cast_ofDiscreteModule_eq_restrictScalarsInt_obj`), and both
+counits are evaluation at $`1`. -/
 private theorem shapiro_coeff_square (A : SmoothDiscreteTopRep.{v, u, u} R U) :
     (TopRep.resFunctor (U.subtype : U →* G)).map
         (eqToHom (ofDiscreteModule_eq_restrictScalarsInt_obj (coindTopRep R G U A).obj)) ≫
@@ -435,8 +450,9 @@ theorem isIso_shapiroMapTopRep [TotallyDisconnectedSpace G]
   let : DiscreteTopology (continuousCohomology n A.obj) := hdisc
   exact TopModuleCat.isIso_of_bijective _ hbij
 
-/-- **Shapiro's lemma on cochains for smooth discrete representations over any ring**: for a closed
-subgroup `U` of a profinite group `G`, the generic Shapiro cochain map is a quasi-isomorphism. -/
+/-- *Shapiro's lemma on cochains for smooth discrete representations over any ring*: for a closed
+subgroup {lean}`U` of a profinite group {lean}`G`, the generic Shapiro cochain map is a
+quasi-isomorphism. -/
 theorem quasiIso_shapiroCochainMapTopRep [TotallyDisconnectedSpace G]
     (hU : IsClosed (U : Set G)) (A : SmoothDiscreteTopRep.{v, u, u} R U) :
     QuasiIso (shapiroCochainMapTopRep U A) :=

@@ -8,57 +8,64 @@ module
 public import TauCeti.RepresentationTheory.TorsionBy
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.FilteredColimits
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Subquotients
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous cohomology of a directed union of subrepresentations
 
-Let `G` be a compact group, `X` a smooth discrete representation of `G` over a topological ring
-`R`, and `F : ι →o Subrepresentation X` a monotone family of subrepresentations indexed by a
-directed order, whose union is `X`. Continuous cohomology commutes with this union, in every
-degree:
+Let $`G` be a compact group, $`X` a smooth discrete representation of $`G` over a topological ring
+$`R`, and $`F` a monotone family of subrepresentations of $`X` indexed by a directed order
+$`\iota` (an {name}`OrderHom` into {name}`Subrepresentation`), whose union is $`X`.
+Continuous cohomology commutes with this union, in every degree:
 
-```text
+```
 Hⁿ(G, X) = colim_i Hⁿ(G, F i),
 ```
 
-the colimit taken along the coefficient maps of the inclusions. Thus every class of `Hⁿ(G, X)`
-comes from some `F i`, and a class of `Hⁿ(G, F i)` that vanishes in `Hⁿ(G, X)` already vanishes in
-`Hⁿ(G, F j)` for some `j ≥ i`. The diagram of the `F i` is a filtered colimit on underlying sets,
-so the statement is an instance of the commutation of `Hⁿ(G, -)` with filtered colimits of smooth
-discrete coefficients (`TauCeti.ContinuousCohomology.isColimitMapCoconeOfIsColimitForget`).
+the colimit taken along the coefficient maps of the inclusions. Thus every class of $`H^n(G, X)`
+comes from some $`F(i)`, and a class of $`H^n(G, F i)` that vanishes in $`H^n(G, X)` already
+vanishes in $`H^n(G, F j)` for some $`j \ge i`. The diagram of the $`F(i)` is a filtered colimit on
+underlying sets, so the statement is an instance of the commutation of $`H^n(G, -)` with filtered
+colimits of smooth discrete coefficients
+({name}`TauCeti.ContinuousCohomology.isColimitMapCoconeOfIsColimitForget`).
 
-Two families are used. The finitely generated subrepresentations of `X`
-(`TauCeti.SmoothDiscreteTopRep.fgSubrepresentationDiagram`) exhaust every smooth discrete `X`; the
-`aⁿ`-torsion subrepresentations `X[aⁿ]` (`TauCeti.SmoothDiscreteTopRep.powTorsionBy`) form an
-increasing chain indexed by `ℕ`, which exhausts `X` when `X` is `a`-primary torsion, such as
-`V/T` for a lattice `T` in a `p`-adic representation `V` and `a = p`.
+Two families are used. The finitely generated subrepresentations of $`X`
+({name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Coefficients.FinitelyGenerated")}`TauCeti.SmoothDiscreteTopRep.fgSubrepresentationDiagram`)
+exhaust every smooth discrete $`X`; the $`a^n`-torsion subrepresentations $`X[a^n]`
+({forward}`TauCeti.SmoothDiscreteTopRep.powTorsionBy`) form an increasing chain indexed by
+$`\mathbb{N}`, which exhausts $`X` when $`X` is $`a`-primary torsion, such as $`V/T` for a lattice
+$`T` in a $`p`-adic representation $`V` and $`a = p`.
 
-Each `F i` is made a representation through Tau Ceti's `TopRep.subrepresentation`, with the
+Each $`F(i)` is made a representation through Tau Ceti's {name}`TopRep.subrepresentation`, with the
 subspace topology.
 
 ## Main definitions
 
-* `TauCeti.SmoothDiscreteTopRep.subrepresentationDiagram`: the subrepresentations `F i` as a
-  diagram of smooth discrete representations indexed by `ι`.
-* `TauCeti.SmoothDiscreteTopRep.subrepresentationCocone`: the cocone of their inclusions into `X`.
-* `TauCeti.SmoothDiscreteTopRep.powTorsionBy`: the chain of `aⁿ`-torsion subrepresentations.
+* {forward}`TauCeti.SmoothDiscreteTopRep.subrepresentationDiagram`: the subrepresentations $`F(i)`
+  as a diagram of smooth discrete representations indexed by $`\iota`.
+* {forward}`TauCeti.SmoothDiscreteTopRep.subrepresentationCocone`: the cocone of their inclusions
+  into $`X`.
+* {forward}`TauCeti.SmoothDiscreteTopRep.powTorsionBy`: the chain of $`a^n`-torsion
+  subrepresentations.
 
 ## Main results
 
-* `TauCeti.SmoothDiscreteTopRep.isColimitForgetSubrepresentationCocone`: for a directed family
-  covering `X`, the cocone is a colimit on underlying sets.
-* `TauCeti.SmoothDiscreteTopRep.isColimitContinuousCohomologySubrepresentationCocone`:
-  `Hⁿ(G, X)` is the colimit of the `Hⁿ(G, F i)`.
-* `TauCeti.SmoothDiscreteTopRep.exists_coeffMap_subrepresentationCocone_eq` and
-  `TauCeti.SmoothDiscreteTopRep.exists_coeffMap_subrepresentationDiagram_map_eq_zero`: the two
-  elementwise halves of the colimit statement.
-* `TauCeti.SmoothDiscreteTopRep.isColimitContinuousCohomologyPowTorsionBy`: for an `a`-primary
-  torsion `X`, `Hⁿ(G, X) = colim_k Hⁿ(G, X[aᵏ])`.
+* {forward}`TauCeti.SmoothDiscreteTopRep.isColimitForgetSubrepresentationCocone`: for a directed
+  family covering $`X`, the cocone is a colimit on underlying sets.
+* {forward}`TauCeti.SmoothDiscreteTopRep.isColimitContinuousCohomologySubrepresentationCocone`:
+  $`H^n(G, X)` is the colimit of the $`H^n(G, F i)`.
+* {forward}`TauCeti.SmoothDiscreteTopRep.exists_coeffMap_subrepresentationCocone_eq` and
+  {forward}`TauCeti.SmoothDiscreteTopRep.exists_coeffMap_subrepresentationDiagram_map_eq_zero`: the
+  two elementwise halves of the colimit statement.
+* {forward}`TauCeti.SmoothDiscreteTopRep.isColimitContinuousCohomologyPowTorsionBy`: for an
+  $`a`-primary torsion $`X`, $`H^n(G, X) = \operatorname{colim}_k H^n(G, X[a^k])`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.5.1).
-* J.-P. Serre, *Galois Cohomology*, Ch. I, §2.2, Proposition 8.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.5.1).
+* J.-P. Serre, _Galois Cohomology_, Ch. I, §2.2, Proposition 8.
 -/
 
 public section
@@ -81,12 +88,12 @@ variable {R : Type v} [Ring R] [TopologicalSpace R] (X : SmoothDiscreteTopRep.{v
   {ι : Type w'} [Preorder ι]
   (F : ι →o Subrepresentation X.obj.ρ.toRepresentation)
 
-/-- A monotone family `F` of subrepresentations of a smooth discrete representation `X`, as a
-diagram of smooth discrete representations: `i` goes to the representation on the underlying
-submodule of `F i`, with the subspace topology, and `i ≤ j` goes to the induced inclusion. The body
-is exposed so that the object at `i` is, definitionally, the representation
-`TopRep.subrepresentation` on `(F i).toSubmodule`, which is what statements about its cohomology
-are written against. -/
+/-- A monotone family {lean}`F` of subrepresentations of a smooth discrete representation {lean}`X`,
+as a diagram of smooth discrete representations: $`i` goes to the representation on the underlying
+submodule of $`F(i)`, with the subspace topology, and $`i \le j` goes to the induced inclusion. The
+body is exposed so that the object at $`i` is, definitionally, the representation
+{name}`TopRep.subrepresentation` on {name}`Subrepresentation.toSubmodule` of $`F(i)`, which is what
+statements about its cohomology are written against. -/
 @[expose] noncomputable def subrepresentationDiagram : ι ⥤ SmoothDiscreteTopRep.{v, u, w} R G where
   obj i := ⟨TopRep.subrepresentation X.obj (F i).toSubmodule
       (F i).contRepresentation_apply_mem_toSubmodule, X.property.subrepresentation _ _⟩
@@ -105,8 +112,8 @@ are written against. -/
       ObjectProperty.homMk_hom, ObjectProperty.homMk_hom]
     exact (TopRep.subrepresentationLift_unique _ _ _ _ _ _ (by simp)).symm
 
-/-- The cocone of the inclusions of the subrepresentations `F i` into `X`. The body is exposed so
-that its point is, definitionally, `X` itself. -/
+/-- The cocone of the inclusions of the subrepresentations $`F(i)` into {lean}`X`. The body is
+exposed so that its point is, definitionally, {lean}`X` itself. -/
 @[expose] noncomputable def subrepresentationCocone : Cocone (subrepresentationDiagram X F) where
   pt := X
   ι :=
@@ -116,7 +123,8 @@ that its point is, definitionally, `X` itself. -/
       naturality _ _ _ := ObjectProperty.hom_ext _ <|
         (TopRep.subrepresentationLift_comp_ι _ _ _ _ _).trans (Category.comp_id _).symm }
 
-/-- The object of `subrepresentationDiagram` at `i` is the representation on `F i`. -/
+/-- The object of {name}`subrepresentationDiagram` at {lean}`i` is the representation on
+{lean}`F i`. -/
 @[simp]
 theorem subrepresentationDiagram_obj_obj (i : ι) :
     ((subrepresentationDiagram X F).obj i).obj = TopRep.subrepresentation X.obj (F i).toSubmodule
@@ -125,13 +133,14 @@ theorem subrepresentationDiagram_obj_obj (i : ι) :
 
 -- Not `@[simp]`: the codomain of the leg is written through `Functor.const`, which
 -- `Functor.const_obj_obj` rewrites first, so the left-hand side is not in simp normal form.
-/-- The leg of `subrepresentationCocone` at `i` is the inclusion of the subrepresentation. -/
+/-- The leg of {name}`subrepresentationCocone` at {lean}`i` is the inclusion of the
+subrepresentation. -/
 theorem subrepresentationCocone_ι_app_hom_apply (i : ι)
     (y : ((subrepresentationDiagram X F).obj i).obj.V) :
     ((subrepresentationCocone X F).ι.app i).hom.hom y = y.val :=
   TopRep.subrepresentationι_apply _ _ _ y
 
-/-- The transition map of `subrepresentationDiagram` along `i ≤ j` is the inclusion. -/
+/-- The transition map of {name}`subrepresentationDiagram` along $`i \le j` is the inclusion. -/
 @[simp]
 theorem coe_subrepresentationDiagram_map_hom_apply {i j : ι} (f : i ⟶ j)
     (y : ((subrepresentationDiagram X F).obj i).obj.V) :
@@ -139,9 +148,9 @@ theorem coe_subrepresentationDiagram_map_hom_apply {i j : ι} (f : i ⟶ j)
   (congrArg Subtype.val (TopRep.subrepresentationLift_apply _ _ _ _ _ y)).trans
     (TopRep.subrepresentationι_apply _ _ _ y)
 
-/-- **A directed family covering `X` exhibits it as a filtered colimit on underlying sets.** If
-the index order is directed and every vector of `X` lies in some `F i`, then
-`subrepresentationCocone` is a colimit cocone on underlying sets. -/
+/-- *A directed family covering {lean}`X` exhibits it as a filtered colimit on underlying sets.* If
+the index order is directed and every vector of {lean}`X` lies in some $`F(i)`, then
+{name}`subrepresentationCocone` is a colimit cocone on underlying sets. -/
 noncomputable def isColimitForgetSubrepresentationCocone [IsDirectedOrder ι]
     (hF : ∀ x : X.obj.V, ∃ i, x ∈ F i) :
     IsColimit ((smoothDiscreteι R G ⋙ forget (TopRep R G)).mapCocone
@@ -167,10 +176,10 @@ variable {R : Type v} [Ring R] [TopologicalSpace R] [IsTopologicalGroup G] [Comp
   (hF : ∀ x : X.obj.V, ∃ i, x ∈ F i)
 include hF
 
-/-- **Continuous cohomology of a directed union of subrepresentations.** For a compact group `G`, a
-smooth discrete representation `X` and a directed family `F` of subrepresentations covering `X`,
-in every degree `n` the coefficient maps of the inclusions exhibit `Hⁿ(G, X)` as the colimit of
-the `Hⁿ(G, F i)`. -/
+/-- *Continuous cohomology of a directed union of subrepresentations.* For a compact group
+{lean}`G`, a smooth discrete representation {lean}`X` and a directed family {lean}`F` of
+subrepresentations covering {lean}`X`, in every degree {lean}`n` the coefficient maps of the
+inclusions exhibit $`H^n(G, X)` as the colimit of the $`H^n(G, F i)`. -/
 noncomputable def isColimitContinuousCohomologySubrepresentationCocone (n : ℕ) :
     IsColimit ((smoothDiscreteι R G ⋙
       ContinuousCohomology.continuousCohomologyFunctor R G n).mapCocone
@@ -178,18 +187,19 @@ noncomputable def isColimitContinuousCohomologySubrepresentationCocone (n : ℕ)
   have : Nonempty ι := ⟨(hF 0).choose⟩
   isColimitMapCoconeOfIsColimitForget (isColimitForgetSubrepresentationCocone X F hF) n
 
-/-- **Every class comes from a member of the family.** For a compact group `G`, a smooth discrete
-representation `X` and a directed family `F` of subrepresentations covering `X`, every class of
-`Hⁿ(G, X)` is the image of a class of `Hⁿ(G, F i)` for some `i`. -/
+/-- *Every class comes from a member of the family.* For a compact group {lean}`G`, a smooth
+discrete representation {lean}`X` and a directed family {lean}`F` of subrepresentations covering
+{lean}`X`, every class of $`H^n(G, X)` is the image of a class of $`H^n(G, F i)` for some $`i`. -/
 theorem exists_coeffMap_subrepresentationCocone_eq {n : ℕ} (x : continuousCohomology n X.obj) :
     ∃ (i : ι) (y : continuousCohomology n ((subrepresentationDiagram X F).obj i).obj),
       (coeffMap ((subrepresentationCocone X F).ι.app i).hom n).hom y = x :=
   have : Nonempty ι := ⟨(hF 0).choose⟩
   exists_coeffMap_eq_of_isColimit (isColimitForgetSubrepresentationCocone X F hF) x
 
-/-- **Vanishing descends to a larger member of the family.** For a compact group `G`, a smooth
-discrete representation `X` and a directed family `F` of subrepresentations covering `X`, a class
-of `Hⁿ(G, F i)` that vanishes in `Hⁿ(G, X)` already vanishes in `Hⁿ(G, F j)` for some `j ≥ i`. -/
+/-- *Vanishing descends to a larger member of the family.* For a compact group {lean}`G`, a smooth
+discrete representation {lean}`X` and a directed family {lean}`F` of subrepresentations covering
+{lean}`X`, a class of $`H^n(G, F i)` that vanishes in $`H^n(G, X)` already vanishes in
+$`H^n(G, F j)` for some $`j \ge i`. -/
 theorem exists_coeffMap_subrepresentationDiagram_map_eq_zero {n : ℕ} {i : ι}
     (y : continuousCohomology n ((subrepresentationDiagram X F).obj i).obj)
     (hy : (coeffMap ((subrepresentationCocone X F).ι.app i).hom n).hom y = 0) :
@@ -198,15 +208,16 @@ theorem exists_coeffMap_subrepresentationDiagram_map_eq_zero {n : ℕ} {i : ι}
 
 end Cohomology
 
-/-! ### The chain of `aⁿ`-torsion subrepresentations -/
+/-! ### The chain of $`a^n`-torsion subrepresentations -/
 
 section PowTorsion
 
 variable {R : Type v} [CommRing R] [TopologicalSpace R]
 
-/-- The `aⁿ`-torsion subrepresentations `X[aⁿ] = {x | aⁿ • x = 0}` of a smooth discrete
-representation `X` over a commutative ring (`Representation.torsionBySubrepresentation`), an
-increasing chain indexed by `n`. It covers `X` exactly when `X` is `a`-primary torsion. -/
+/-- The $`a^n`-torsion subrepresentations $`X[a^n] = \{x \mid a^n \cdot x = 0\}` of a smooth
+discrete representation {lean}`X` over a commutative ring
+({name}`Representation.torsionBySubrepresentation`), an increasing chain indexed by $`n`. It covers
+{lean}`X` exactly when {lean}`X` is {lean}`a`-primary torsion. -/
 def powTorsionBy (X : SmoothDiscreteTopRep.{v, u, w} R G) (a : R) :
     ℕ →o Subrepresentation X.obj.ρ.toRepresentation where
   toFun n := X.obj.ρ.toRepresentation.torsionBySubrepresentation (a ^ n)
@@ -214,22 +225,22 @@ def powTorsionBy (X : SmoothDiscreteTopRep.{v, u, w} R G) (a : R) :
     simpa only [Representation.mem_torsionBySubrepresentation, Submodule.mem_torsionBy_iff] using
       Submodule.torsionBy_le_torsionBy_of_dvd (M := X.obj.V) _ _ (pow_dvd_pow a h) (x := x)
 
-/-- A vector lies in the `aⁿ`-torsion subrepresentation exactly when `aⁿ` kills it. -/
+/-- A vector lies in the $`a^n`-torsion subrepresentation exactly when $`a^n` kills it. -/
 @[simp]
 theorem mem_powTorsionBy {X : SmoothDiscreteTopRep.{v, u, w} R G} {a : R} {n : ℕ}
     {x : X.obj.V} : x ∈ powTorsionBy X a n ↔ a ^ n • x = 0 :=
   Representation.mem_torsionBySubrepresentation
 
-/-- The `aⁿ`-torsion subrepresentation has underlying submodule `X[aⁿ]`. -/
+/-- The $`a^n`-torsion subrepresentation has underlying submodule $`X[a^n]`. -/
 @[simp]
 theorem toSubmodule_powTorsionBy (X : SmoothDiscreteTopRep.{v, u, w} R G) (a : R) (n : ℕ) :
     (powTorsionBy X a n).toSubmodule = Submodule.torsionBy R X.obj.V (a ^ n) :=
   Representation.toSubmodule_torsionBySubrepresentation _ _
 
-/-- **Continuous cohomology of an `a`-primary torsion representation.** For a compact group `G` and
-a smooth discrete representation `X` in which every vector is killed by a power of `a`, in every
-degree `n` the coefficient maps of the inclusions exhibit `Hⁿ(G, X)` as the colimit of the
-`Hⁿ(G, X[aᵏ])` over `k`. -/
+/-- *Continuous cohomology of an {lean}`a`-primary torsion representation.* For a compact group
+{lean}`G` and a smooth discrete representation {lean}`X` in which every vector is killed by a power
+of {lean}`a`, in every degree {lean}`n` the coefficient maps of the inclusions exhibit $`H^n(G, X)`
+as the colimit of the $`H^n(G, X[a^k])` over $`k`. -/
 noncomputable def isColimitContinuousCohomologyPowTorsionBy [IsTopologicalGroup G]
     [CompactSpace G] (X : SmoothDiscreteTopRep.{v, u, u} R G) (a : R)
     (hX : ∀ x : X.obj.V, ∃ k : ℕ, a ^ k • x = 0) (n : ℕ) :

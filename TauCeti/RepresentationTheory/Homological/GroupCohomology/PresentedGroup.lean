@@ -9,45 +9,51 @@ public import Mathlib.GroupTheory.PresentedGroup
 public import Mathlib.LinearAlgebra.AffineSpace.AffineEquiv
 public import TauCeti.GroupTheory.PresentedGroup
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-cocycles on free groups and presented groups
 
-Let `ρ` be a representation of a group `G` on a `k`-module `V`, and write `Z¹(G, V)` for Mathlib's
-one-cocycles `groupCohomology.cocycles₁ (Rep.of ρ)`, the functions `f : G → V` with
-`f (g * h) = ρ g (f h) + f g`. A one-cocycle is determined by its values on a generating set
-(`groupCohomology.cocycles₁_ext_of_closure_eq_top`).
+Let $`\rho` be a representation of a group $`G` on a $`k`-module $`V`, and write $`Z^1(G, V)` for
+Mathlib's one-cocycles {name}`groupCohomology.cocycles₁` of {name}`Rep.of` ρ, the functions
+$`f : G \to V` with $`f(g \cdot h) = \rho(g, f(h)) + f(g)`. A one-cocycle is determined by its
+values on a generating set ({name}`groupCohomology.cocycles₁_ext_of_closure_eq_top`).
 
-On a free group `F(X)` the values on the generators are arbitrary: evaluation at the generators
-is a linear equivalence `Z¹(F(X), V) ≃ (X → V)` (`Representation.freeCocycleEquiv`). The cocycle
-with prescribed values `v` is the translation part of the homomorphism from `F(X)` to the affine
-automorphisms of `V` sending the generator `x` to `y ↦ ρ x y + v x`.
+On a free group $`F(X)` the values on the generators are arbitrary: evaluation at the generators is
+a linear equivalence $`Z^1(F(X), V) \simeq (X \to V)` ({forward}`Representation.freeCocycleEquiv`).
+The cocycle with prescribed values $`v` is the translation part of the homomorphism from $`F(X)` to
+the affine automorphisms of $`V` sending the generator $`x` to $`y \mapsto \rho x y + v x`.
 
-For a word `r` of `F(X)`, the **Fox map** of `r` is the linear map `(X → V) → V` sending `v` to
-the value at `r` of the free cocycle with values `v` on the generators
-(`Representation.foxMap`). In Fox's free differential calculus it is `v ↦ ∑ₓ ρ(∂r/∂x) (v x)`.
-The Fox maps satisfy the product rule `∂(r s) = ∂r + r ∂s` (`Representation.foxMap_mul`), and
-the Fox map of a product of commutators lands in the coinvariant kernel
-`Representation.Coinvariants.ker ρ` (`Representation.range_foxMap_le_coinvariantsKer`).
+For a word $`r` of $`F(X)`, the *Fox map* of $`r` is the linear map $`(X \to V) \to V` sending $`v`
+to the value at $`r` of the free cocycle with values $`v` on the generators
+({forward}`Representation.foxMap`). In Fox's free differential calculus it is
+$`v \mapsto \sum_x \rho(\partial r/\partial x)(v(x))`. The Fox maps satisfy the product rule
+$`\partial(r s) = \partial r + r \partial s` ({forward}`Representation.foxMap_mul`), and the Fox map
+of a product of commutators lands in the coinvariant kernel {name}`Representation.Coinvariants.ker`
+of ρ ({forward}`Representation.range_foxMap_le_coinvariantsKer`).
 
-For a presented group `G = ⟨X | R⟩` and a representation `ρ` of `G`, the Fox map of a word for
-the representation pulled back to `F(X)` evaluates a one-cocycle of `G` at the image of the word
-(`Representation.foxMap_cocyclesEvalOf`), and evaluation at the generators identifies `Z¹(G, V)`
-with the common kernel of the Fox maps of the relators (`Representation.presentedCocyclesEquiv`):
-a tuple `v` satisfying these relator conditions defines, through `PresentedGroup.toGroup`, a
-homomorphism from `G` to the affine automorphisms of `V`, whose translation part is the cocycle.
-The construction works for generators in any universe and for each group that is isomorphic to the
-presented group (`MulEquiv.exists_cocycles₁_apply_eq`).
-This is the standard computation of `Z¹` from a presentation, used for surface groups in
-`TauCeti.RepresentationTheory.Homological.GroupCohomology.SurfaceGroup`. With finitely many
-generators `G` is finitely generated (`PresentedGroup.fg`), so `Z¹(G, V)` is a finite module when
-`V` is finite over a Noetherian ring, by the instance for finitely generated groups.
+For a presented group $`G = \langle X | R\rangle` and a representation $`\rho` of $`G`, the Fox map
+of a word for the representation pulled back to $`F(X)` evaluates a one-cocycle of $`G` at the image
+of the word ({forward}`Representation.foxMap_cocyclesEvalOf`), and evaluation at the generators
+identifies $`Z^1(G, V)` with the common kernel of the Fox maps of the relators
+({forward}`Representation.presentedCocyclesEquiv`): a tuple $`v` satisfying these relator conditions
+defines, through {name}`PresentedGroup.toGroup`, a homomorphism from $`G` to the affine
+automorphisms of $`V`, whose translation part is the cocycle. The construction works for generators
+in any universe and for each group that is isomorphic to the presented group
+({forward}`MulEquiv.exists_cocycles₁_apply_eq`). This is the standard computation of $`Z^1` from a
+presentation, used for surface groups in
+{module -checked}`TauCeti.RepresentationTheory.Homological.GroupCohomology.SurfaceGroup`. With
+finitely many generators $`G` is finitely generated ({name}`PresentedGroup.fg`), so $`Z^1(G, V)` is
+a finite module when $`V` is finite over a Noetherian ring, by the instance for finitely generated
+groups.
 
 ## References
 
-* R. H. Fox, *Free differential calculus. I. Derivation in the free group ring*, Annals of
+* R. H. Fox, _Free differential calculus. I. Derivation in the free group ring_, Annals of
   Mathematics 57 (1953), 547–560.
-* K. S. Brown, *Cohomology of Groups*, Graduate Texts in Mathematics 87, Springer, 1982,
+* K. S. Brown, _Cohomology of Groups_, Graduate Texts in Mathematics 87, Springer, 1982,
   Chapter IV, §2 (derivations and cocycles).
 -/
 
@@ -65,8 +71,8 @@ section FreeCocycle
 
 variable {X : Type*} (ρ : Representation k (FreeGroup X) V)
 
-/-- The homomorphism from the free group to the affine automorphisms of `V` sending the
-generator `x` to `y ↦ ρ x y + v x`. -/
+/-- The homomorphism from the free group to the affine automorphisms of {lean}`V` sending the
+generator $`x` to $`y \mapsto \rho x y + v x`. -/
 private noncomputable def freeAffineHom (v : X → V) : FreeGroup X →* (V ≃ᵃ[k] V) :=
   FreeGroup.lift fun x ↦
     (LinearMap.GeneralLinearGroup.generalLinearEquiv k V
@@ -89,8 +95,9 @@ private theorem linear_freeAffineHom (v : X → V) (w : FreeGroup X) (y : V) :
       rfl
   simpa [asGroupHom_apply] using congrArg (fun φ ↦ (φ w : V ≃ₗ[k] V) y) this
 
-/-- **The free cocycle with prescribed values on the generators.** On the free group `F(X)`, the
-unique one-cocycle `c` for `ρ` with `c (of x) = v x` (`Representation.freeCocycle_of`). -/
+/-- *The free cocycle with prescribed values on the generators.* On the free group $`F(X)`, the
+unique one-cocycle $`c` for {lean}`ρ` with $`c(\operatorname{of}(x)) = v(x)`
+({forward}`Representation.freeCocycle_of`). -/
 noncomputable def freeCocycle (v : X → V) (w : FreeGroup X) : V :=
   freeAffineHom ρ v w 0
 
@@ -121,9 +128,9 @@ variable {X : Type u} (ρ : Representation k (FreeGroup X) V)
 theorem freeCocycle_mem_cocycles₁ (v : X → V) : freeCocycle ρ v ∈ cocycles₁ (Rep.of ρ) :=
   (mem_cocycles₁_iff _).2 fun w w' ↦ freeCocycle_mul ρ v w w'
 
-/-- **One-cocycles on a free group are free.** Evaluation at the generators is a linear
-equivalence between the one-cocycles of `F(X)` and `X → V`; its inverse sends `v` to the free
-cocycle `Representation.freeCocycle ρ v`. -/
+/-- *One-cocycles on a free group are free.* Evaluation at the generators is a linear
+equivalence between the one-cocycles of $`F(X)` and $`X \to V`; its inverse sends $`v` to the free
+cocycle {lean}`Representation.freeCocycle ρ` applied to $`v`. -/
 noncomputable def freeCocycleEquiv : cocycles₁ (Rep.of ρ) ≃ₗ[k] (X → V) where
   toFun f x := f (FreeGroup.of x)
   map_add' _ _ := rfl
@@ -147,8 +154,9 @@ theorem freeCocycle_comp_of (f : cocycles₁ (Rep.of ρ)) : freeCocycle ρ (f �
   congrArg (fun f : cocycles₁ (Rep.of ρ) ↦ (f : FreeGroup X → V))
     ((freeCocycleEquiv ρ).symm_apply_apply f)
 
-/-- **The Fox map of a word `r`**: the value at `r` of the free cocycle, as a linear function of
-its values on the generators. In Fox's free differential calculus it is `v ↦ ∑ₓ ρ(∂r/∂x) (v x)`. -/
+/-- *The Fox map of a word {lean}`r`*: the value at {lean}`r` of the free cocycle, as a linear
+function of its values on the generators. In Fox's free differential calculus it is
+$`v \mapsto \sum_x \rho(\partial r/\partial x)(v(x))`. -/
 noncomputable def foxMap (r : FreeGroup X) : (X → V) →ₗ[k] V :=
   (LinearMap.proj r ∘ₗ (cocycles₁ (Rep.of ρ)).subtype) ∘ₗ (freeCocycleEquiv ρ).symm.toLinearMap
 
@@ -159,7 +167,7 @@ theorem foxMap_apply (r : FreeGroup X) (v : X → V) : foxMap ρ r v = freeCocyc
 theorem foxMap_of (x : X) (v : X → V) : foxMap ρ (FreeGroup.of x) v = v x :=
   freeCocycle_of ρ v x
 
-/-- **The product rule for Fox maps**, `∂(r s) = ∂r + r ∂s`. -/
+/-- *The product rule for Fox maps*, $`\partial(r s) = \partial r + r \partial s`. -/
 theorem foxMap_mul (r s : FreeGroup X) (v : X → V) :
     foxMap ρ (r * s) v = ρ r (foxMap ρ s v) + foxMap ρ r v :=
   freeCocycle_mul ρ v r s
@@ -169,22 +177,22 @@ theorem foxMap_mul (r s : FreeGroup X) (v : X → V) :
 theorem foxMap_one : foxMap ρ 1 = 0 :=
   LinearMap.ext fun v ↦ cocycles₁_map_one ((freeCocycleEquiv ρ).symm v)
 
-/-- **The product rule for Fox maps of a finite product**,
-`∂(r₀ ⋯ rₙ₋₁) = ∑ᵢ (r₀ ⋯ rᵢ₋₁) ∂rᵢ`: the product rule
-`groupCohomology.cocycles₁_prod_ofFn` for the free cocycle with values `v`. -/
+/-- *The product rule for Fox maps of a finite product*,
+$`\partial(r_0 \cdots r_{n-1}) = \sum_i (r_0 \cdots r_{i-1}) \partial r_i`: the product rule
+{name}`groupCohomology.cocycles₁_prod_ofFn` for the free cocycle with values {lean}`v`. -/
 theorem foxMap_prod_ofFn {n : ℕ} (r : Fin n → FreeGroup X) (v : X → V) :
     foxMap ρ (List.ofFn r).prod v =
       ∑ i : Fin n, ρ ((List.ofFn r).take i).prod (foxMap ρ (r i) v) :=
   cocycles₁_prod_ofFn ((freeCocycleEquiv ρ).symm v) r
 
-/-- **The inverse rule for Fox maps**, `∂(r⁻¹) = -r⁻¹ ∂r`. -/
+/-- *The inverse rule for Fox maps*, $`\partial(r^{-1}) = -r^{-1} \partial r`. -/
 theorem foxMap_inv (r : FreeGroup X) (v : X → V) :
     foxMap ρ r⁻¹ v = -ρ r⁻¹ (foxMap ρ r v) :=
   cocycles₁_apply_inv ((freeCocycleEquiv ρ).symm v) r
 
-/-- **The Fox map of a product of commutators lands in the coinvariant kernel.** If the word `r`
+/-- *The Fox map of a product of commutators lands in the coinvariant kernel.* If the word {lean}`r`
 lies in the commutator subgroup of the free group, every value of its Fox map lies in the span of
-the `ρ g y - y`. -/
+the $`\rho g y - y`. -/
 theorem range_foxMap_le_coinvariantsKer {r : FreeGroup X} (hr : r ∈ commutator (FreeGroup X)) :
     LinearMap.range (foxMap ρ r) ≤ Coinvariants.ker ρ := by
   rintro _ ⟨v, rfl⟩
@@ -194,10 +202,10 @@ end Free
 
 section Presented
 
-/-- **One-cocycles with prescribed values at the generators.** Let `e` be an isomorphism from a
-presented group to `Γ`, with generators in any universe, and let `v` be a family of vectors. If the
-free cocycle with the values `v` is zero at each relator, then `Γ` has a one-cocycle with the value
-`v x` at the image of each generator `x`. -/
+/-- *One-cocycles with prescribed values at the generators.* Let {lean}`e` be an isomorphism from a
+presented group to {lean}`Γ`, with generators in any universe, and let {lean}`v` be a family of
+vectors. If the free cocycle with the values {lean}`v` is zero at each relator, then {lean}`Γ` has a
+one-cocycle with the value $`v(x)` at the image of each generator $`x`. -/
 theorem _root_.MulEquiv.exists_cocycles₁_apply_eq {X : Type*} {rels : Set (FreeGroup X)}
     {Γ : Type u} [Group Γ] (e : PresentedGroup rels ≃* Γ) (A : Rep.{w} k Γ) (v : X → A)
     (hv : ∀ r ∈ rels,
@@ -243,9 +251,9 @@ theorem cocyclesEvalOf_injective : Function.Injective (cocyclesEvalOf ρ) := fun
     rintro _ ⟨x, rfl⟩
     exact congrFun h x
 
-/-- **The Fox map evaluates a cocycle of the presented group.** The Fox map of a word `w`, for
-the representation pulled back to the free group, sends the generator values of a cocycle `f`
-of `⟨X | R⟩` to the value of `f` at the image of `w`. -/
+/-- *The Fox map evaluates a cocycle of the presented group.* The Fox map of a word {lean}`w`, for
+the representation pulled back to the free group, sends the generator values of a cocycle {lean}`f`
+of $`\langle X | R\rangle` to the value of {lean}`f` at the image of {lean}`w`. -/
 theorem foxMap_cocyclesEvalOf (f : cocycles₁ (Rep.of ρ)) (w : FreeGroup X) :
     foxMap (ρ.comp (PresentedGroup.mk rels)) w (cocyclesEvalOf ρ f) =
       f (PresentedGroup.mk rels w) := by
@@ -255,16 +263,16 @@ theorem foxMap_cocyclesEvalOf (f : cocycles₁ (Rep.of ρ)) (w : FreeGroup X) :
       simpa using cocycles₁_map_mul f (PresentedGroup.mk rels w) (PresentedGroup.mk rels w')
   exact congrFun (freeCocycle_comp_of (ρ.comp (PresentedGroup.mk rels)) ⟨_, hf⟩) w
 
-/-- **The Fox map of a relator vanishes at the generator values of a one-cocycle** of the
+/-- *The Fox map of a relator vanishes at the generator values of a one-cocycle* of the
 presented group. -/
 theorem foxMap_cocyclesEvalOf_eq_zero_of_mem (f : cocycles₁ (Rep.of ρ)) {r : FreeGroup X}
     (hr : r ∈ rels) : foxMap (ρ.comp (PresentedGroup.mk rels)) r (cocyclesEvalOf ρ f) = 0 := by
   rw [foxMap_cocyclesEvalOf, PresentedGroup.one_of_mem hr]
   exact cocycles₁_map_one (A := Rep.of ρ) f
 
-/-- **The Fox map of a coboundary.** At the generator values `ρ x Y - Y` of the coboundary of
-`Y`, the Fox map of a word `w`, for the representation pulled back to the free group, is the
-value `ρ w Y - Y` of that coboundary at `w`. -/
+/-- *The Fox map of a coboundary.* At the generator values $`\rho x Y - Y` of the coboundary of
+{lean}`Y`, the Fox map of a word {lean}`w`, for the representation pulled back to the free group, is
+the value $`\rho w Y - Y` of that coboundary at {lean}`w`. -/
 theorem foxMap_coboundary (Y : V) (w : FreeGroup X) :
     foxMap (ρ.comp (PresentedGroup.mk rels)) w (fun x ↦ ρ (PresentedGroup.of x) Y - Y) =
       ρ.comp (PresentedGroup.mk rels) w Y - Y := by
@@ -276,9 +284,9 @@ theorem foxMap_coboundary (Y : V) (w : FreeGroup X) :
   -- `PresentedGroup.of x` is by definition `PresentedGroup.mk rels (FreeGroup.of x)`.
   exact congrFun (freeCocycle_comp_of _ ⟨_, hc⟩) w
 
-/-- **One-cocycles on a presented group.** A tuple `v : X → V` is the tuple of values at the
-generators of a one-cocycle of `⟨X | R⟩` exactly when the Fox map of every relator, for the
-representation pulled back to the free group, vanishes at `v`. -/
+/-- *One-cocycles on a presented group.* A tuple $`v : X \to V` is the tuple of values at the
+generators of a one-cocycle of $`\langle X | R\rangle` exactly when the Fox map of every relator,
+for the representation pulled back to the free group, vanishes at $`v`. -/
 theorem range_cocyclesEvalOf : LinearMap.range (cocyclesEvalOf ρ) =
     ⨅ r ∈ rels, LinearMap.ker (foxMap (ρ.comp (PresentedGroup.mk rels)) r) := by
   ext v
@@ -292,10 +300,10 @@ theorem range_cocyclesEvalOf : LinearMap.range (cocyclesEvalOf ρ) =
     exact ⟨c, funext fun x ↦ by
       rw [cocyclesEvalOf_apply, ← hc x, MulEquiv.refl_apply]⟩
 
-/-- **One-cocycles on a presented group are the tuples killed by the Fox maps of the
-relators.** Evaluation at the generators identifies the one-cocycles of `⟨X | R⟩` with the
-common kernel of the Fox maps `Representation.foxMap (ρ.comp (PresentedGroup.mk rels)) r`,
-`r ∈ R`. -/
+/-- *One-cocycles on a presented group are the tuples killed by the Fox maps of the relators.*
+Evaluation at the generators identifies the one-cocycles of $`\langle X | R\rangle` with the common
+kernel of the Fox maps {lean}`Representation.foxMap (ρ.comp (PresentedGroup.mk rels))` at $`r`,
+$`r \in R`. -/
 noncomputable def presentedCocyclesEquiv : cocycles₁ (Rep.of ρ) ≃ₗ[k]
     ↥(⨅ r ∈ rels, LinearMap.ker (foxMap (ρ.comp (PresentedGroup.mk rels)) r)) :=
   (LinearEquiv.ofInjective _ (cocyclesEvalOf_injective ρ)).trans
@@ -305,7 +313,8 @@ noncomputable def presentedCocyclesEquiv : cocycles₁ (Rep.of ρ) ≃ₗ[k]
 theorem coe_presentedCocyclesEquiv_apply (f : cocycles₁ (Rep.of ρ)) :
     (presentedCocyclesEquiv ρ f : X → V) = cocyclesEvalOf ρ f := (rfl)
 
-/-- The cocycle with generator values `v` takes the value `v x` at the generator `x`. -/
+/-- The cocycle with generator values {lean}`v` takes the value $`v(x)` at the generator {lean}`x`.
+-/
 @[simp]
 theorem presentedCocyclesEquiv_symm_apply_of
     (v : ↥(⨅ r ∈ rels, LinearMap.ker (foxMap (ρ.comp (PresentedGroup.mk rels)) r))) (x : X) :

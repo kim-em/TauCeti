@@ -7,58 +7,76 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ShortExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The explicit long exact sequence in low degrees
 
-A short exact sequence `0 → A → B → C → 0` of discrete modules over a topological group `G`
-induces the exact sequence
+A short exact sequence $`0 \to A \to B \to C \to 0` of discrete modules over a topological group
+$`G` induces the exact sequence
 
-```text
+```
 0 → H⁰(G, A) → H⁰(G, B) → H⁰(G, C) →δ⁰→ H¹(G, A) → H¹(G, B) → H¹(G, C) →δ¹→ H²(G, A) → H²(G, B)
 ```
 
 of the explicit continuous-cochain model. This file proves exactness at each of its eight nodes.
 
-The two leftmost nodes need no topology on `G` at all; the remaining six carry exactly the
-hypotheses their maps require, so the three nodes touching `H²` also ask for a continuous
-multiplication on `G`.
+The two leftmost nodes need no topology on $`G` at all; the remaining six carry exactly the
+hypotheses their maps require, so the three nodes touching $`H^2` also ask for a continuous
+multiplication on $`G`.
 
 The arguments are the ordinary diagram chases, run on continuous cochains. The lifting and
-retraction input is in `ShortExact.lean`: a continuous cochain into the discrete `C` lifts to a
-continuous cochain into `B`, and a continuous cochain into `B` killed by the projection retracts
-to a continuous cochain into `A`. Once a chase has produced a cochain, the cocycle descent of
-`LowDegree.lean`, `mem_Z1_of_injective_comp_mem_Z1` and `mem_Z2_of_injective_comp_mem_Z2` applied
-to the inclusion, puts it back into the continuous cocycles.
+retraction input is in {module}`TauCeti.RepresentationTheory.Homological.ContCohomology.ShortExact`:
+a continuous cochain into the discrete $`C` lifts to a continuous cochain into $`B`, and a
+continuous cochain into $`B` killed by the projection retracts to a continuous cochain into $`A`.
+Once a chase has produced a cochain, the cocycle descent of
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree`,
+{name (full := TauCeti.ContCohomology.mem_Z1_of_injective_comp_mem_Z1)}`mem_Z1_of_injective_comp_mem_Z1`
+and
+{name (full := TauCeti.ContCohomology.mem_Z2_of_injective_comp_mem_Z2)}`mem_Z2_of_injective_comp_mem_Z2`
+applied to the inclusion, puts it back into the continuous cocycles.
 
 ## Main statements
 
-* `TauCeti.ContCohomology.DiscreteShortExact.explicitLongExact_H0A`: the coefficient inclusion is
-  injective on `H⁰`.
-* `TauCeti.ContCohomology.DiscreteShortExact.explicitLongExact_H0B`: exactness at `H⁰(G, B)`.
-* `TauCeti.ContCohomology.DiscreteShortExact.explicitLongExact_H0C`: exactness at `H⁰(G, C)`.
-* `TauCeti.ContCohomology.DiscreteShortExact.explicitLongExact_H1A`: exactness at `H¹(G, A)`.
-* `TauCeti.ContCohomology.DiscreteShortExact.explicitLongExact_H1B`: exactness at `H¹(G, B)`.
-* `TauCeti.ContCohomology.DiscreteShortExact.explicitLongExact_H1C`: exactness at `H¹(G, C)`.
-* `TauCeti.ContCohomology.DiscreteShortExact.explicitLongExact_H2A`: exactness at `H²(G, A)`.
-* `TauCeti.ContCohomology.DiscreteShortExact.explicitLongExact_H2B`: exactness at `H²(G, B)`.
-* `TauCeti.ContCohomology.DiscreteShortExact.explicitDelta0_surjective_of_subsingleton` and
-  `explicitDelta1_bijective_of_subsingleton`: when `H¹(G, B)` and `H²(G, B)` vanish, `δ⁰` is onto
-  and `δ¹` is bijective.
-* `TauCeti.ContCohomology.DiscreteShortExact.explicitCoeff0_surjective_of_subsingleton`: when
-  `H¹(G, A)` vanishes, `H⁰(G, B) → H⁰(G, C)` is onto.
-* `TauCeti.ContCohomology.DiscreteShortExact.ker_explicitDelta0_comp`,
-  `range_explicitDelta0_comp` and `exact_lift_explicitDelta0_comp`: the kernel and image of `δ⁰`
-  and the induced exact sequence `X ⧸ N → H¹(G, A) → H¹(G, B)`, with `H⁰(G, C)` read through a
-  group `X`. Kummer maps are built and analysed this way.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.explicitLongExact_H0A`: the coefficient
+  inclusion is injective on $`H^0`.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.explicitLongExact_H0B`: exactness at
+  $`H^0(G, B)`.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.explicitLongExact_H0C`: exactness at
+  $`H^0(G, C)`.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.explicitLongExact_H1A`: exactness at
+  $`H^1(G, A)`.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.explicitLongExact_H1B`: exactness at
+  $`H^1(G, B)`.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.explicitLongExact_H1C`: exactness at
+  $`H^1(G, C)`.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.explicitLongExact_H2A`: exactness at
+  $`H^2(G, A)`.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.explicitLongExact_H2B`: exactness at
+  $`H^2(G, B)`.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.explicitDelta0_surjective_of_subsingleton` and
+  {forward (full := TauCeti.ContCohomology.DiscreteShortExact.explicitDelta1_bijective_of_subsingleton)}`explicitDelta1_bijective_of_subsingleton`:
+  when $`H^1(G, B)` and $`H^2(G, B)` vanish, $`\delta^0` is onto and $`\delta^1` is bijective.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.explicitCoeff0_surjective_of_subsingleton`:
+  when $`H^1(G, A)` vanishes, $`H^0(G, B) \to H^0(G, C)` is onto.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.ker_explicitDelta0_comp`,
+  {forward (full := TauCeti.ContCohomology.DiscreteShortExact.range_explicitDelta0_comp)}`range_explicitDelta0_comp`
+  and
+  {forward (full := TauCeti.ContCohomology.DiscreteShortExact.exact_lift_explicitDelta0_comp)}`exact_lift_explicitDelta0_comp`:
+  the kernel and image of $`\delta^0` and the induced exact sequence
+  $`X / N \to H^1(G, A) \to H^1(G, B)`, with $`H^0(G, C)` read through a group $`X`. Kummer maps are
+  built and analysed this way.
 
 The maps and their normalization are those of
-`TauCeti/RepresentationTheory/Homological/ContCohomology/LowDegree.lean`,
-`ExplicitFunctoriality.lean` and `ShortExact.lean`.
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree`,
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality` and
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.ShortExact`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.3.2): the
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.3.2): the
   low-degree long exact sequence used here.
 -/
 
@@ -70,9 +88,13 @@ universe u vA vB vC
 
 /-! ### Coefficient maps on chosen representatives
 
-Every chase below hands a cocycle to a coefficient map and has to recognize the result as the
-class of a cocycle already in hand. These two lemmas do that recognition once; they are the
-`explicitCoeff` counterpart of `explicitDelta0_apply` and `explicitDelta1_apply`. -/
+Every chase below hands a cocycle to a coefficient map and has to recognize the result as the class
+of a cocycle already in hand. These two lemmas do that recognition once; they are the
+{name}`explicitCoeff1` and {name}`explicitCoeff2` counterparts of
+{name (full := TauCeti.ContCohomology.DiscreteShortExact.explicitDelta0_apply)}`explicitDelta0_apply`
+and
+{name (full := TauCeti.ContCohomology.DiscreteShortExact.explicitDelta1_apply)}`explicitDelta1_apply`.
+-/
 
 section Representatives
 
@@ -82,7 +104,8 @@ variable (G : Type u) [Group G] [TopologicalSpace G]
   {N : Type*} [AddCommGroup N] [TopologicalSpace N] [IsTopologicalAddGroup N]
     [DistribMulAction G N] [ContinuousSMul G N]
 
-/-- A coefficient map sends the class of `c` to the class of any cocycle lying under `c`. -/
+/-- A coefficient map sends the class of {lean}`c` to the class of any cocycle lying under
+{lean}`c`. -/
 private theorem explicitCoeff1_eq_of_apply (f : M →+[G] N) (hf : Continuous f)
     (c : Z1 G M) (d : Z1 G N) (h : ∀ g : G, (d : G → N) g = f ((c : G → M) g)) :
     explicitCoeff1 G M f hf (c : H1 G M) = (d : H1 G N) := by
@@ -91,7 +114,7 @@ private theorem explicitCoeff1_eq_of_apply (f : M →+[G] N) (hf : Continuous f)
   exact (cocyclesMap1_apply G M G N (ContinuousMonoidHom.id G) (f : M →+ N) hf
     (fun g m => f.map_smul g m) c g).trans (h g).symm
 
-/-- The degree-`2` counterpart of `explicitCoeff1_eq_of_apply`. -/
+/-- The degree-$`2` counterpart of {name}`explicitCoeff1_eq_of_apply`. -/
 private theorem explicitCoeff2_eq_of_apply [ContinuousMul G] (f : M →+[G] N) (hf : Continuous f)
     (c : Z2 G M) (d : Z2 G N)
     (h : ∀ p : G × G, (d : G × G → N) p = f ((c : G × G → M) p)) :
@@ -101,8 +124,8 @@ private theorem explicitCoeff2_eq_of_apply [ContinuousMul G] (f : M →+[G] N) (
   exact (cocyclesMap2_apply G M G N (ContinuousMonoidHom.id G) (f : M →+ N) hf
     (fun g m => f.map_smul g m) c p.1 p.2).trans (h p).symm
 
-/-- The degree-`2` counterpart of `explicitCoeff1_eq_zero_iff`; the primitive is continuous, `B²`
-being the image of the continuous `1`-cochains. -/
+/-- The degree-$`2` counterpart of {name}`explicitCoeff1_eq_zero_iff`; the primitive is continuous,
+$`B^2` being the image of the continuous $`1`-cochains. -/
 private theorem explicitCoeff2_eq_zero_iff [ContinuousMul G] (f : M →+[G] N) (hf : Continuous f)
     (c : Z2 G M) :
     explicitCoeff2 G M f hf (c : H2 G M) = 0 ↔
@@ -134,7 +157,7 @@ variable {G : Type u} [Group G] [TopologicalSpace G]
   (S : DiscreteShortExact G A B C)
 
 omit [TopologicalSpace G] [ContinuousSMul G A] [ContinuousSMul G B] in
-/-- Exactness at `H⁰(G, A)`: the coefficient inclusion remains injective on invariants. -/
+/-- Exactness at $`H^0(G, A)`: the coefficient inclusion remains injective on invariants. -/
 theorem explicitLongExact_H0A :
     Function.Injective (explicitCoeff0 G A S.inclDistribMulActionHom) := by
   intro a a' h
@@ -143,8 +166,8 @@ theorem explicitLongExact_H0A :
   simpa only [coe_explicitCoeff0, inclDistribMulActionHom_apply] using congrArg Subtype.val h
 
 omit [TopologicalSpace G] [ContinuousSMul G A] [ContinuousSMul G B] in
-/-- Exactness at `H⁰(G, B)`: the invariant elements killed by the projection are precisely
-the invariant elements coming from `A`. -/
+/-- Exactness at $`H^0(G, B)`: the invariant elements killed by the projection are precisely
+the invariant elements coming from {lean}`A`. -/
 theorem explicitLongExact_H0B :
     (explicitCoeff0 G A S.inclDistribMulActionHom).range =
       (explicitCoeff0 G B S.projDistribMulActionHom).ker := by
@@ -168,7 +191,7 @@ theorem explicitLongExact_H0B :
     refine ⟨⟨a, ha_fixed⟩, Subtype.ext ?_⟩
     simpa only [coe_explicitCoeff0, inclDistribMulActionHom_apply] using ha
 
-/-- The image of `H⁰(G, B)` lies in the kernel of the connecting map. -/
+/-- The image of $`H^0(G, B)` lies in the kernel of the connecting map. -/
 private theorem range_coeff0_le_ker_delta0 :
     (explicitCoeff0 G B S.projDistribMulActionHom).range ≤ S.explicitDelta0.ker := by
   rintro c ⟨b, rfl⟩
@@ -182,7 +205,7 @@ private theorem range_coeff0_le_ker_delta0 :
     rw [Pi.zero_apply, map_zero, (FixedPoints.mem_addSubgroup G B (b : B)).1 b.property g,
       sub_self]
 
-/-- If `δ⁰(c) = 0`, then `c` has an invariant preimage in `B`. -/
+/-- If $`\delta^0(c) = 0`, then $`c` has an invariant preimage in {lean}`B`. -/
 private theorem ker_delta0_le_range_coeff0 :
     S.explicitDelta0.ker ≤ (explicitCoeff0 G B S.projDistribMulActionHom).range := by
   intro c hc
@@ -214,8 +237,8 @@ private theorem ker_delta0_le_range_coeff0 :
   dsimp only [b₀]
   simp only [coe_explicitCoeff0, projDistribMulActionHom_apply, map_sub, S.proj_incl, sub_zero, hb]
 
-/-- Exactness at `H⁰(G, C)`: the image of the projection on invariants is the kernel of the
-connecting homomorphism `δ⁰ : H⁰(G, C) → H¹(G, A)`. -/
+/-- Exactness at $`H^0(G, C)`: the image of the projection on invariants is the kernel of the
+connecting homomorphism $`\delta^0 : H^0(G, C) \to H^1(G, A)`. -/
 theorem explicitLongExact_H0C :
     (explicitCoeff0 G B S.projDistribMulActionHom).range = S.explicitDelta0.ker :=
   le_antisymm S.range_coeff0_le_ker_delta0 S.ker_delta0_le_range_coeff0
@@ -224,8 +247,8 @@ end
 
 /-! ### The degree-one nodes
 
-Exactness at `H¹(G, A)` and at `H¹(G, B)`. Neither node mentions `H²`, so neither needs a
-continuous multiplication on `G`. -/
+Exactness at $`H^1(G, A)` and at $`H^1(G, B)`. Neither node mentions $`H^2`, so neither needs a
+continuous multiplication on $`G`. -/
 
 section DegreeOne
 
@@ -240,7 +263,7 @@ variable {G : Type u} [Group G] [TopologicalSpace G]
 
 omit [ContinuousSMul G C] in
 /-- The image of the connecting map lies in the kernel of the coefficient inclusion: a
-representative of `δ⁰ c` lies under the coboundary of a preimage of `c`. -/
+representative of $`\delta^0 c` lies under the coboundary of a preimage of $`c`. -/
 private theorem range_delta0_le_ker_coeff1 :
     S.explicitDelta0.range ≤
       (explicitCoeff1 G A S.inclDistribMulActionHom continuous_of_discreteTopology).ker := by
@@ -262,8 +285,8 @@ private theorem range_delta0_le_ker_coeff1 :
 
 omit [ContinuousSMul G C] in
 /-- A class killed by the coefficient inclusion is a value of the connecting map: a representative
-`a` becomes the coboundary of some `b : B`, whose image in `C` is then invariant, and `δ⁰` of that
-invariant is the class of `a`. -/
+$`a` becomes the coboundary of some $`b : B`, whose image in {lean}`C` is then invariant, and
+$`\delta^0` of that invariant is the class of $`a`. -/
 private theorem ker_coeff1_le_range_delta0 :
     (explicitCoeff1 G A S.inclDistribMulActionHom continuous_of_discreteTopology).ker ≤
       S.explicitDelta0.range := by
@@ -284,13 +307,13 @@ private theorem ker_coeff1_le_range_delta0 :
       rw [S.explicitDelta0_apply ⟨S.proj b, hbinv⟩ rfl hab, QuotientAddGroup.mk'_apply]⟩
 
 omit [ContinuousSMul G C] in
-/-- **Exactness at `H¹(G, A)`**, the node where `δ⁰` lands. -/
+/-- *Exactness at $`H^1(G, A)`*, the node where $`\delta^0` lands. -/
 theorem explicitLongExact_H1A :
     S.explicitDelta0.range =
       (explicitCoeff1 G A S.inclDistribMulActionHom continuous_of_discreteTopology).ker :=
   le_antisymm S.range_delta0_le_ker_coeff1 S.ker_coeff1_le_range_delta0
 
-/-- The composite `A → B → C` being zero, so is the composite of the two coefficient maps. -/
+/-- The composite $`A \to B \to C` being zero, so is the composite of the two coefficient maps. -/
 private theorem range_coeff1_le_ker_coeff1 :
     (explicitCoeff1 G A S.inclDistribMulActionHom continuous_of_discreteTopology).range ≤
       (explicitCoeff1 G B S.projDistribMulActionHom continuous_of_discreteTopology).ker := by
@@ -309,9 +332,9 @@ private theorem range_coeff1_le_ker_coeff1 :
           exact (S.proj_incl _).symm]
     exact map_zero (H1pi G C)
 
-/-- A class killed by the projection has a representative lying in the image of `A`: correcting a
-representative by the coboundary of a preimage of its primitive in `C` makes it vanish in `C`, and
-what remains retracts to a continuous `1`-cocycle on `A`. -/
+/-- A class killed by the projection has a representative lying in the image of {lean}`A`:
+correcting a representative by the coboundary of a preimage of its primitive in {lean}`C` makes it
+vanish in {lean}`C`, and what remains retracts to a continuous $`1`-cocycle on {lean}`A`. -/
 private theorem ker_coeff1_le_range_coeff1 :
     (explicitCoeff1 G B S.projDistribMulActionHom continuous_of_discreteTopology).ker ≤
       (explicitCoeff1 G A S.inclDistribMulActionHom continuous_of_discreteTopology).range := by
@@ -339,7 +362,7 @@ private theorem ker_coeff1_le_range_coeff1 :
     rw [hcoe, sub_sub_cancel_left]
     exact neg_mem hd0
 
-/-- **Exactness at `H¹(G, B)`.** -/
+/-- *Exactness at $`H^1(G, B)`.* -/
 theorem explicitLongExact_H1B :
     (explicitCoeff1 G A S.inclDistribMulActionHom continuous_of_discreteTopology).range =
       (explicitCoeff1 G B S.projDistribMulActionHom continuous_of_discreteTopology).ker :=
@@ -349,8 +372,9 @@ end DegreeOne
 
 /-! ### The nodes touching degree two
 
-Exactness at `H¹(G, C)`, where `δ¹` leaves, and at `H²(G, A)` and `H²(G, B)`. All three mention
-`H²`, hence carry the continuous multiplication on `G` that makes `d¹` preserve continuity. -/
+Exactness at $`H^1(G, C)`, where $`\delta^1` leaves, and at $`H^2(G, A)` and $`H^2(G, B)`. All three
+mention $`H^2`, hence carry the continuous multiplication on $`G` that makes $`d^1` preserve
+continuity. -/
 
 section DegreeTwo
 
@@ -363,8 +387,9 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [ContinuousMul G]
     [DistribMulAction G C] [ContinuousSMul G C]
   (S : DiscreteShortExact G A B C)
 
-/-- A class coming from `H¹(G, B)` is killed by `δ¹`: it is represented by a cocycle on `C` that
-lifts to a *cocycle* on `B`, so the `2`-cochain computing `δ¹` from that lift vanishes. -/
+/-- A class coming from $`H^1(G, B)` is killed by $`\delta^1`: it is represented by a cocycle on
+{lean}`C` that lifts to a _cocycle_ on {lean}`B`, so the $`2`-cochain computing $`\delta^1` from
+that lift vanishes. -/
 private theorem range_coeff1_le_ker_delta1 :
     (explicitCoeff1 G B S.projDistribMulActionHom continuous_of_discreteTopology).range ≤
       S.explicitDelta1.ker := by
@@ -384,9 +409,9 @@ private theorem range_coeff1_le_ker_delta1 :
         ⟨_, hmem⟩ (fun g => by rw [projDistribMulActionHom_apply]), hdelta]
     exact H2pi_eq_zero_iff.2 (zero_mem (B2 G A))
 
-/-- A class killed by `δ¹` comes from `H¹(G, B)`: a continuous lift of a representative has a
-`d¹` that is the coboundary of a continuous `1`-cochain on `A`, and subtracting that cochain turns
-the lift into a cocycle. -/
+/-- A class killed by $`\delta^1` comes from $`H^1(G, B)`: a continuous lift of a representative has
+a $`d^1` that is the coboundary of a continuous $`1`-cochain on {lean}`A`, and subtracting that
+cochain turns the lift into a cocycle. -/
 private theorem ker_delta1_le_range_coeff1 :
     S.explicitDelta1.ker ≤
       (explicitCoeff1 G B S.projDistribMulActionHom continuous_of_discreteTopology).range := by
@@ -426,14 +451,14 @@ private theorem ker_delta1_le_range_coeff1 :
       ⟨_, hmem⟩ f fun g => by
         rw [projDistribMulActionHom_apply, map_sub, S.proj_incl, sub_zero, hef g]]
 
-/-- **Exactness at `H¹(G, C)`**, the node where `δ¹` leaves. -/
+/-- *Exactness at $`H^1(G, C)`*, the node where $`\delta^1` leaves. -/
 theorem explicitLongExact_H1C :
     (explicitCoeff1 G B S.projDistribMulActionHom continuous_of_discreteTopology).range =
       S.explicitDelta1.ker :=
   le_antisymm S.range_coeff1_le_ker_delta1 S.ker_delta1_le_range_coeff1
 
-/-- The image of `δ¹` lies in the kernel of the coefficient inclusion: a representative of
-`δ¹` of a class lies under the `d¹` of a continuous lift of that class. -/
+/-- The image of $`\delta^1` lies in the kernel of the coefficient inclusion: a representative of
+$`\delta^1` of a class lies under the $`d^1` of a continuous lift of that class. -/
 private theorem range_delta1_le_ker_coeff2 :
     S.explicitDelta1.range ≤
       (explicitCoeff2 G A S.inclDistribMulActionHom continuous_of_discreteTopology).ker := by
@@ -457,9 +482,9 @@ private theorem range_delta1_le_ker_coeff2 :
         fun p => by rw [inclDistribMulActionHom_apply, haincl p]]
     exact H2pi_eq_zero_iff.2 hd1
 
-/-- A class killed by the coefficient inclusion is a value of `δ¹`: a representative becomes the
-`d¹` of a continuous `1`-cochain on `B`, whose image in `C` is then a continuous `1`-cocycle, and
-`δ¹` of its class is the class one started with. -/
+/-- A class killed by the coefficient inclusion is a value of $`\delta^1`: a representative becomes
+the $`d^1` of a continuous $`1`-cochain on {lean}`B`, whose image in {lean}`C` is then a continuous
+$`1`-cocycle, and $`\delta^1` of its class is the class one started with. -/
 private theorem ker_coeff2_le_range_delta1 :
     (explicitCoeff2 G A S.inclDistribMulActionHom continuous_of_discreteTopology).ker ≤
       S.explicitDelta1.range := by
@@ -484,13 +509,13 @@ private theorem ker_coeff2_le_range_delta1 :
     exact ⟨((⟨_, hmem⟩ : Z1 G C) : H1 G C),
       S.explicitDelta1_apply ⟨_, hmem⟩ hecont (fun _ => rfl) hae'⟩
 
-/-- **Exactness at `H²(G, A)`**, the node where `δ¹` lands. -/
+/-- *Exactness at $`H^2(G, A)`*, the node where $`\delta^1` lands. -/
 theorem explicitLongExact_H2A :
     S.explicitDelta1.range =
       (explicitCoeff2 G A S.inclDistribMulActionHom continuous_of_discreteTopology).ker :=
   le_antisymm S.range_delta1_le_ker_coeff2 S.ker_coeff2_le_range_delta1
 
-/-- The degree-`2` form of `range_coeff1_le_ker_coeff1`. -/
+/-- The degree-$`2` form of {name}`range_coeff1_le_ker_coeff1`. -/
 private theorem range_coeff2_le_ker_coeff2 :
     (explicitCoeff2 G A S.inclDistribMulActionHom continuous_of_discreteTopology).range ≤
       (explicitCoeff2 G B S.projDistribMulActionHom continuous_of_discreteTopology).ker := by
@@ -510,8 +535,8 @@ private theorem range_coeff2_le_ker_coeff2 :
           exact (S.proj_incl _).symm]
     exact map_zero (H2pi G C)
 
-/-- The degree-`2` form of `ker_coeff1_le_range_coeff1`, the correcting cochain now being the `d¹`
-of a continuous lift of the primitive in `C`. -/
+/-- The degree-$`2` form of {name}`ker_coeff1_le_range_coeff1`, the correcting cochain now being the
+$`d^1` of a continuous lift of the primitive in {lean}`C`. -/
 private theorem ker_coeff2_le_range_coeff2 :
     (explicitCoeff2 G B S.projDistribMulActionHom continuous_of_discreteTopology).ker ≤
       (explicitCoeff2 G A S.inclDistribMulActionHom continuous_of_discreteTopology).range := by
@@ -541,7 +566,7 @@ private theorem ker_coeff2_le_range_coeff2 :
     rw [hcoe, sub_sub_cancel_left]
     exact neg_mem hd1
 
-/-- **Exactness at `H²(G, B)`**, the eighth and last node. -/
+/-- *Exactness at $`H^2(G, B)`*, the eighth and last node. -/
 theorem explicitLongExact_H2B :
     (explicitCoeff2 G A S.inclDistribMulActionHom continuous_of_discreteTopology).range =
       (explicitCoeff2 G B S.projDistribMulActionHom continuous_of_discreteTopology).ker :=
@@ -551,9 +576,9 @@ end DegreeTwo
 
 /-! ### An acyclic middle term
 
-When `B` has vanishing `H¹` and `H²`, the long exact sequence makes the connecting maps shift
-degree: `δ⁰` is onto and `δ¹` is an isomorphism. This is the step of the dimension-shifting
-argument that does not depend on how the acyclic module was built. -/
+When $`B` has vanishing $`H^1` and $`H^2`, the long exact sequence makes the connecting maps shift
+degree: $`\delta^0` is onto and $`\delta^1` is an isomorphism. This is the step of the
+dimension-shifting argument that does not depend on how the acyclic module was built. -/
 
 section AcyclicMiddle
 
@@ -566,15 +591,16 @@ variable {G : Type u} [Group G] [TopologicalSpace G]
     [DistribMulAction G C]
   (S : DiscreteShortExact G A B C)
 
-/-- If the middle term has vanishing `H¹`, then `δ⁰ : H⁰(G, C) → H¹(G, A)` is surjective. -/
+/-- If the middle term has vanishing $`H^1`, then $`\delta^0 : H^0(G, C) \to H^1(G, A)` is
+surjective. -/
 theorem explicitDelta0_surjective_of_subsingleton [Subsingleton (H1 G B)] :
     Function.Surjective S.explicitDelta0 := fun x => by
   have hx : x ∈ (explicitCoeff1 G A S.inclDistribMulActionHom
       continuous_of_discreteTopology).ker := Subsingleton.elim _ _
   rwa [← S.explicitLongExact_H1A] at hx
 
-/-- If the middle term has vanishing `H¹` and `H²`, then `δ¹ : H¹(G, C) → H²(G, A)` is
-bijective. -/
+/-- If the middle term has vanishing $`H^1` and $`H^2`, then $`\delta^1 : H^1(G, C) \to H^2(G, A)`
+is bijective. -/
 theorem explicitDelta1_bijective_of_subsingleton [ContinuousMul G] [ContinuousSMul G C]
     [Subsingleton (H1 G B)] [Subsingleton (H2 G B)] :
     Function.Bijective S.explicitDelta1 := by
@@ -591,8 +617,8 @@ end AcyclicMiddle
 
 /-! ### An acyclic first term
 
-When `A` has vanishing `H¹`, the connecting map `δ⁰` is zero, so taking invariants is exact on the
-right: every invariant of `C` is the image of an invariant of `B`. -/
+When $`A` has vanishing $`H^1`, the connecting map $`\delta^0` is zero, so taking invariants is
+exact on the right: every invariant of $`C` is the image of an invariant of $`B`. -/
 
 section AcyclicLeft
 
@@ -605,7 +631,7 @@ variable {G : Type u} [Group G] [TopologicalSpace G]
     [DistribMulAction G C]
   (S : DiscreteShortExact G A B C)
 
-/-- If the first term has vanishing `H¹`, then `H⁰(G, B) → H⁰(G, C)` is surjective. -/
+/-- If the first term has vanishing $`H^1`, then $`H^0(G, B) \to H^0(G, C)` is surjective. -/
 theorem explicitCoeff0_surjective_of_subsingleton [Subsingleton (H1 G A)] :
     Function.Surjective (explicitCoeff0 G B S.projDistribMulActionHom) := fun c => by
   have hc : c ∈ S.explicitDelta0.ker := Subsingleton.elim _ _
@@ -615,11 +641,12 @@ end AcyclicLeft
 
 /-! ### Reading the low-degree sequence through the invariants
 
-In applications `H⁰(G, B)` and `H⁰(G, C)` are usually known groups `Y` and `X`, such as the
-rational points of an elliptic curve, and the projection on invariants is a known map `f : Y → X`.
-Composing `δ⁰` with the identification of `X` gives a map `X → H¹(G, A)`, such as a Kummer map.
-Its kernel is the image of `f`, its image is the kernel of `H¹(G, A) → H¹(G, B)`, and it induces
-an exact sequence `X ⧸ f(Y) → H¹(G, A) → H¹(G, B)`. -/
+In applications $`H^0(G, B)` and $`H^0(G, C)` are usually known groups $`Y` and $`X`, such as the
+rational points of an elliptic curve, and the projection on invariants is a known map
+$`f : Y \to X`. Composing $`\delta^0` with the identification of $`X` gives a map
+$`X \to H^1(G, A)`, such as a Kummer map. Its kernel is the image of $`f`, its image is the kernel
+of $`H^1(G, A) \to H^1(G, B)`, and it induces an exact sequence
+$`X / f(Y) \to H^1(G, A) \to H^1(G, B)`. -/
 
 section ThroughInvariants
 
@@ -632,9 +659,10 @@ variable {G : Type u} [Group G] [TopologicalSpace G]
     [DistribMulAction G C]
   (S : DiscreteShortExact G A B C) {X Y : Type*} [AddCommGroup X] [AddCommGroup Y]
 
-/-- **The kernel of `δ⁰` read through the invariants.** Let `e : X → H⁰(G, C)` be injective,
-`eY : Y → H⁰(G, B)` surjective, and `f : Y → X` the projection on invariants read through them.
-Then the kernel of `δ⁰ ∘ e` is the image of `f`. This is exactness at `H⁰(G, C)`. -/
+/-- *The kernel of $`\delta^0` read through the invariants.* Let $`e : X \to H^0(G, C)` be
+injective, $`eY : Y \to H^0(G, B)` surjective, and $`f : Y \to X` the projection on invariants read
+through them. Then the kernel of $`\delta^0 \circ e` is the image of {lean}`f`. This is exactness at
+$`H^0(G, C)`. -/
 theorem ker_explicitDelta0_comp {e : X →+ H0 G C} (he : Function.Injective e)
     {eY : Y →+ H0 G B} (heY : Function.Surjective eY) {f : Y →+ X}
     (hf : ∀ y, explicitCoeff0 G B S.projDistribMulActionHom (eY y) = e (f y)) :
@@ -646,17 +674,18 @@ theorem ker_explicitDelta0_comp {e : X →+ H0 G C} (he : Function.Injective e)
   obtain ⟨y, rfl⟩ := heY u
   exact ⟨y, he (by rw [← hf, hu])⟩
 
-/-- **The image of `δ⁰` read through the invariants.** If `e : X → H⁰(G, C)` is surjective, the
-image of `δ⁰ ∘ e` is the kernel of `H¹(G, A) → H¹(G, B)`. This is exactness at `H¹(G, A)`. -/
+/-- *The image of $`\delta^0` read through the invariants.* If $`e : X \to H^0(G, C)` is surjective,
+the image of $`\delta^0 \circ e` is the kernel of $`H^1(G, A) \to H^1(G, B)`. This is exactness at
+$`H^1(G, A)`. -/
 theorem range_explicitDelta0_comp {e : X →+ H0 G C} (he : Function.Surjective e) :
     (S.explicitDelta0.comp e).range =
       (explicitCoeff1 G A S.inclDistribMulActionHom continuous_of_discreteTopology).ker := by
   rw [← S.explicitLongExact_H1A, AddMonoidHom.range_comp, AddMonoidHom.range_eq_top.2 he,
     ← AddMonoidHom.range_eq_map]
 
-/-- **The quotient sequence read through the invariants.** If `e : X → H⁰(G, C)` is surjective,
-then `δ⁰ ∘ e` induces on any quotient of `X` by a subgroup `N` of its kernel an exact sequence
-`X ⧸ N → H¹(G, A) → H¹(G, B)`. -/
+/-- *The quotient sequence read through the invariants.* If $`e : X \to H^0(G, C)` is surjective,
+then $`\delta^0 \circ e` induces on any quotient of {lean}`X` by a subgroup {lean}`N` of its kernel
+an exact sequence $`X / N \to H^1(G, A) \to H^1(G, B)`. -/
 theorem exact_lift_explicitDelta0_comp {e : X →+ H0 G C} (he : Function.Surjective e)
     {N : AddSubgroup X} (hN : N ≤ (S.explicitDelta0.comp e).ker) :
     Function.Exact (QuotientAddGroup.lift N (S.explicitDelta0.comp e) hN)

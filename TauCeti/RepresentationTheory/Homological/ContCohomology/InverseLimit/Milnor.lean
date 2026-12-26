@@ -10,24 +10,26 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.ExactCocha
 public import TauCeti.Algebra.Category.ModuleCat.Tower.Milnor.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Tower.MittagLeffler.Basic
 
+set_option doc.verso true
+
 /-!
 # Tate's inverse-limit sequence for continuous cohomology
 
 For a countable tower of discrete topological representations with surjective transitions and
 jointly continuous actions, continuous cohomology of the inverse limit fits into the sequence
-`0 → lim¹ Hⁿ(G, Xᵢ) → Hⁿ⁺¹(G, lim Xᵢ) → lim Hⁿ⁺¹(G, Xᵢ) → 0`.
+$`0 \to \lim^1 H^n(G, X_i) \to H^{n+1}(G, \lim X_i) \to \lim H^{n+1}(G, X_i) \to 0`.
 The comparison to the limit of cohomology is induced by the coefficient projections. The left
 map is the connecting map of the difference-map sequence of the product of the cochain
-complexes. In particular the sequence retains the possibly nonzero `lim¹` term.
+complexes. In particular the sequence retains the possibly nonzero $`\lim^1` term.
 
 The construction uses Mathlib's homogeneous continuous cochains and continuous cohomology.
-Topologies are forgotten only to apply `TauCeti.ComplexTower`'s algebraic Milnor sequence;
+Topologies are forgotten only to apply {name}`TauCeti.ComplexTower`'s algebraic Milnor sequence;
 the middle term and both towers are the underlying modules of continuous cohomology.
-Finiteness of the preceding cohomology groups removes `lim¹`, by the Mittag-Leffler criterion.
+Finiteness of the preceding cohomology groups removes $`\lim^1`, by the Mittag-Leffler criterion.
 
 ## References
 
-* K. Rubin, *Euler Systems*, Appendix B, §2, Proposition 2.3.
+* K. Rubin, _Euler Systems_, Appendix B, §2, Proposition 2.3.
 -/
 
 public section
@@ -132,7 +134,7 @@ theorem limitCohomologyEquiv_homologyMap_limComplexπ (n i : ℕ)
     ModuleCat.comp_apply]
   exact (congrArg (fun f ↦ f.hom x) h).symm
 
-/-- The projection `Hⁿ(G, lim Xᵢ) → lim Hⁿ(G, Xᵢ)` of Tate's inverse-limit sequence. -/
+/-- The projection $`H^n(G, \lim X_i) \to \lim H^n(G, X_i)` of Tate's inverse-limit sequence. -/
 def cohomologyToLim (n : ℕ) :
     continuousCohomology n (limit X) →ₗ[R] (cohomologyTower X n).lim :=
   (ModuleTower.limEquivOfIso (cochainTowerHomologyIso X n)).toLinearMap ∘ₗ
@@ -190,7 +192,7 @@ variable (hX : ∀ i, Continuous fun p : G × (X.obj i).V ↦ (X.obj i).ρ p.1 p
   (hπ : ∀ i : ℕ, Function.Surjective (X.map (homOfLE (Nat.le_succ i)).op).hom)
   [∀ i, DiscreteTopology (X.obj i).V]
 
-/-- The injection `lim¹ Hⁿ(G, Xᵢ) → Hⁿ⁺¹(G, lim Xᵢ)` of Tate's inverse-limit sequence,
+/-- The injection $`\lim^1 H^n(G, X_i) \to H^{n+1}(G, \lim X_i)` of Tate's inverse-limit sequence,
 obtained from the connecting map of the product-complex difference sequence. -/
 def limOneToCohomology (n : ℕ) :
     (cohomologyTower X n).limOne →ₗ[R] continuousCohomology (n + 1) (limit X) :=
@@ -217,7 +219,7 @@ theorem exact_limOneToCohomology_cohomologyToLim (n : ℕ) :
     (cochainTower_shift_surjective X hX hπ) rfl
 
 include hX hπ in
-/-- A nonzero derived limit in degree `n` gives a nonzero class in degree `n + 1`
+/-- A nonzero derived limit in degree {lean}`n` gives a nonzero class in degree $`n + 1`
 with limit coefficients that vanishes at every level. -/
 theorem exists_ne_zero_coeffMap_eq_zero_of_nontrivial_limOne (n : ℕ)
     [Nontrivial (cohomologyTower X n).limOne] :
@@ -315,8 +317,9 @@ theorem milnorShortComplex_f (n : ℕ) :
 theorem milnorShortComplex_g (n : ℕ) :
     (milnorShortComplex X hX hπ n).g = ModuleCat.ofHom (cohomologyToLim X (n + 1)) := (rfl)
 
-/-- **Tate's inverse-limit theorem.** For surjective towers of discrete coefficient modules
-with jointly continuous actions, `0 → lim¹ Hⁿ → Hⁿ⁺¹(lim) → lim Hⁿ⁺¹ → 0` is short exact. -/
+/-- *Tate's inverse-limit theorem.* For surjective towers of discrete coefficient modules with
+jointly continuous actions, $`0 \to \lim^1 H^n \to H^{n+1}(\lim) \to \lim H^{n+1} \to 0` is short
+exact. -/
 theorem milnorShortComplex_shortExact (n : ℕ) :
     (milnorShortComplex X hX hπ n).ShortExact where
   exact := (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).2
@@ -356,8 +359,8 @@ theorem coeffMap_cohomologyLimitEquivOfIsMittagLeffler_symm (n : ℕ)
         ((cohomologyLimitEquivOfIsMittagLeffler X hX hπ n h).symm x) = x.val i := by
   rw [← cohomologyLimitEquivOfIsMittagLeffler_apply X hX hπ n h, LinearEquiv.apply_symm_apply]
 
-/-- The canonical isomorphism `Hⁿ⁺¹(G, lim Xᵢ) ≃ lim Hⁿ⁺¹(G, Xᵢ)` when all the preceding
-continuous cohomology groups are finite. -/
+/-- The canonical isomorphism $`H^{n+1}(G, \lim X_i) \simeq \lim H^{n+1}(G, X_i)` when all the
+preceding continuous cohomology groups are finite. -/
 def cohomologyLimitEquivOfFinite (n : ℕ)
     [∀ i, Finite (continuousCohomology n (X.obj i))] :
     continuousCohomology (n + 1) (limit X) ≃ₗ[R] (cohomologyTower X (n + 1)).lim := by

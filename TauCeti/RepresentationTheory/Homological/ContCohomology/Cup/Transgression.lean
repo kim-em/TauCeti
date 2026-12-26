@@ -8,51 +8,57 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Heisenberg
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Inflation
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Transgression
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The transgression of a cup product through a Heisenberg cochain
 
-Let `G` be a topological group, let `M`, `A` and `P` be topological `G`-modules with an equivariant
-pairing `μ : M →+ A →+ P`, let `a` and `b` be continuous `1`-cocycles with values in `M` and `A`,
-and let `h` be a Heisenberg cochain for `(a, b)`
-(`TauCeti.ContCohomology.IsHeisenbergCochain`, a continuous `1`-cochain whose coboundary is
-`-(a ⌣ b)`).
+Let $`G` be a topological group, let $`M`, $`A` and $`P` be topological $`G`-modules with an
+equivariant pairing $`\mu : M \to A \to P`, an additive map from $`M` to additive maps from $`A` to
+$`P`, let $`a` and $`b` be continuous $`1`-cocycles with values in $`M` and $`A`, and let $`h` be a
+Heisenberg cochain for $`(a, b)` ({name}`TauCeti.ContCohomology.IsHeisenbergCochain`, a continuous
+$`1`-cochain whose coboundary is $`-(a \smile b)`).
 
-The main theorem is the computation of the transgression through `h`. Let `N` be a closed normal
-subgroup of a profinite group `G` on which `a` and `b` vanish, so that they descend to cocycles `a'`
-and `b'` on `G ⧸ N` with values in the `N`-invariants. Then `-h` is a transgression lift of its
-restriction `-h|_N`, which is a conjugation-invariant continuous `1`-cocycle on `N`, and
+The main theorem is the computation of the transgression through $`h`. Let $`N` be a closed normal
+subgroup of a profinite group $`G` on which $`a` and $`b` vanish, so that they descend to cocycles
+$`a'` and $`b'` on $`G / N` with values in the $`N`-invariants. Then $`-h` is a transgression lift
+of its restriction $`-h|_N`, which is a conjugation-invariant continuous $`1`-cocycle on $`N`, and
 
-```text
+```
 tg [-h|_N] = a' ⌣ b'   in H²(G ⧸ N, P ^ N).
 ```
 
-When the transgression is bijective, for instance for a minimal presentation `1 → R → F → G → 1` of
-a pro-`p` group by a free pro-`p` group `F` and `𝔽_p`-coefficients, this identifies the cup
-product `a' ⌣ b' ∈ H²(G, 𝔽_p)` with the character `r ↦ -h r` of `R ⧸ Rᵖ[R, F]`; so the value of the
-cup product on a relator `r ∈ R ⊆ Fᵖ[F, F]` is `-h r`, which the commutator and power formulas of
-`TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Heisenberg` evaluate once `r` is
-written as a product of `p`-th powers and commutators of the generators, as in Labute's
+When the transgression is bijective, for instance for a minimal presentation
+$`1 \to R \to F \to G \to 1` of a pro-$`p` group by a free pro-$`p` group $`F` and
+$`\mathbb{F}_p`-coefficients, this identifies the cup product
+$`a' \smile b' \in H^2(G, \mathbb{F}_p)` with the character $`r \mapsto -h r` of $`R / R^p[R, F]`;
+so the value of the cup product on a relator $`r \in R \subseteq F^p[F, F]` is $`-h(r)`, which the
+commutator and power formulas of
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Heisenberg` evaluate once $`r`
+is written as a product of $`p`-th powers and commutators of the generators, as in Labute's
 Proposition 3.
 
 ## Main definitions
 
-* `TauCeti.ContCohomology.IsHeisenbergCochain.negRestrict`: the restriction `-h|_N`, a continuous
-  `1`-cocycle on a normal subgroup `N` on which `a` and `b` vanish.
+* {forward}`TauCeti.ContCohomology.IsHeisenbergCochain.negRestrict`: the restriction $`-h|_N`, a
+  continuous $`1`-cocycle on a normal subgroup $`N` on which $`a` and $`b` vanish.
 
 ## Main results
 
-* `TauCeti.ContCohomology.IsHeisenbergCochain.isTransgressionLift`: `-h` is a transgression lift of
-  `-h|_N`, and `TauCeti.ContCohomology.IsHeisenbergCochain.negRestrict_mem_H1ConjInvariants`: the
-  class of `-h|_N` is conjugation-invariant.
-* `TauCeti.ContCohomology.IsHeisenbergCochain.transgression_negRestrict`: **the transgression of
-  `-h|_N` is the cup product of the descended cocycles.**
+* {forward}`TauCeti.ContCohomology.IsHeisenbergCochain.isTransgressionLift`: $`-h` is a
+  transgression lift of $`-h|_N`, and
+  {forward}`TauCeti.ContCohomology.IsHeisenbergCochain.negRestrict_mem_H1ConjInvariants`: the class
+  of $`-h|_N` is conjugation-invariant.
+* {forward}`TauCeti.ContCohomology.IsHeisenbergCochain.transgression_negRestrict`: *the
+  transgression of $`-h|_N` is the cup product of the descended cocycles.*
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132, §1.4
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132, §1.4
   and Proposition 3.
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Chapter III,
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Chapter III,
   §9.
 -/
 
@@ -77,8 +83,8 @@ include hh
 
 namespace IsHeisenbergCochain
 
-/-- **A Heisenberg cochain is a transgression lift.** If `a` and `b` vanish on the normal subgroup
-`N`, then `-h` is a transgression lift of its restriction `-h|_N`. -/
+/-- *A Heisenberg cochain is a transgression lift.* If {lean}`a` and {lean}`b` vanish on the normal
+subgroup {lean}`N`, then $`-h` is a transgression lift of its restriction $`-h|_N`. -/
 theorem isTransgressionLift (haN : ∀ n : N, (a : G → M) n = 0)
     (hbN : ∀ n : N, (b : G → A) n = 0) :
     IsTransgressionLift (fun n : N => -h n) (fun g => -h g) where
@@ -92,16 +98,17 @@ theorem isTransgressionLift (haN : ∀ n : N, (a : G → M) n = 0)
     rw [hh.apply_conj haN hbN g n]
     abel
 
-/-- **The restriction `-h|_N`** of a Heisenberg cochain to a normal subgroup `N` on which `a` and
-`b` vanish, a continuous `1`-cocycle on `N`. Its class is conjugation-invariant
-(`TauCeti.ContCohomology.IsHeisenbergCochain.negRestrict_mem_H1ConjInvariants`) and transgresses
-to the cup product of the descended cocycles
-(`TauCeti.ContCohomology.IsHeisenbergCochain.transgression_negRestrict`). -/
+/-- *The restriction $`-h|_N`* of a Heisenberg cochain to a normal subgroup {lean}`N` on which
+{lean}`a` and {lean}`b` vanish, a continuous $`1`-cocycle on {lean}`N`. Its class is
+conjugation-invariant
+({forward}`TauCeti.ContCohomology.IsHeisenbergCochain.negRestrict_mem_H1ConjInvariants`) and
+transgresses to the cup product of the descended cocycles
+({forward}`TauCeti.ContCohomology.IsHeisenbergCochain.transgression_negRestrict`). -/
 def negRestrict (haN : ∀ n : N, (a : G → M) n = 0) (hbN : ∀ n : N, (b : G → A) n = 0) :
     Z1 N P :=
   ⟨fun n : N => -h n, (hh.isTransgressionLift haN hbN).mem_Z1⟩
 
-/-- The restriction `-h|_N`, as a function on `N`. -/
+/-- The restriction $`-h|_N`, as a function on {lean}`N`. -/
 @[simp]
 theorem coe_negRestrict (haN : ∀ n : N, (a : G → M) n = 0)
     (hbN : ∀ n : N, (b : G → A) n = 0) :
@@ -110,7 +117,7 @@ theorem coe_negRestrict (haN : ∀ n : N, (a : G → M) n = 0)
 
 variable [ContinuousSMul G P]
 
-/-- The class of `-h|_N` in `H¹(N, P)` is conjugation-invariant. -/
+/-- The class of $`-h|_N` in $`H^1(N, P)` is conjugation-invariant. -/
 theorem negRestrict_mem_H1ConjInvariants (haN : ∀ n : N, (a : G → M) n = 0)
     (hbN : ∀ n : N, (b : G → A) n = 0) :
     (hh.negRestrict haN hbN : H1 N P) ∈ H1ConjInvariants G P N :=
@@ -141,11 +148,12 @@ variable {G : Type uG} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Co
   (hbN : ∀ n : N, (b : G → A) n = 0)
 include hμ hequiv hh hN haN hbN
 
-/-- **The transgression of `-h|_N` is the cup product.** Let `N` be a closed normal subgroup of a
-profinite group `G`, let `a` and `b` be continuous `1`-cocycles vanishing on `N`, with descents `a'`
-and `b'` to `G ⧸ N` valued in the `N`-invariants, and let `h` be a Heisenberg cochain for `(a, b)`.
-Then the transgression `H¹(N, P)^{G ⧸ N} → H²(G ⧸ N, P ^ N)` sends the class of `-h|_N` to the
-explicit `(1,1)` cup product `a' ⌣ b'` for the pairing induced by `μ` on the invariants. -/
+/-- *The transgression of $`-h|_N` is the cup product.* Let {lean}`N` be a closed normal subgroup of
+a profinite group {lean}`G`, let {lean}`a` and {lean}`b` be continuous $`1`-cocycles vanishing on
+{lean}`N`, with descents $`a'` and $`b'` to $`G / N` valued in the {lean}`N`-invariants, and let
+{lean}`h` be a Heisenberg cochain for $`(a, b)`. Then the transgression
+$`H^1(N, P)^{G / N} \to H^2(G / N, P^N)` sends the class of $`-h|_N` to the explicit $`(1,1)` cup
+product $`a' \smile b'` for the pairing induced by {lean}`μ` on the invariants. -/
 theorem IsHeisenbergCochain.transgression_negRestrict :
     transgression G P N hN
         ⟨hh.negRestrict haN hbN, hh.negRestrict_mem_H1ConjInvariants haN hbN⟩ =

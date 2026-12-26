@@ -8,41 +8,46 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.Pairing
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.AllDegrees
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projection formula for continuous cohomology
 
-For an open subgroup `U` of a profinite group `G` (so of finite index), a continuous equivariant
-pairing `P : X × Y → Z` of topological representations over a commutative ring, and classes
-`a ∈ Hᵐ(G, X)`, `b ∈ Hⁿ(U, Y)`, this file proves the projection formula in every bidegree when
-`Y` and `Z` are smooth and discrete:
+For an open subgroup $`U` of a profinite group $`G` (so of finite index), a continuous equivariant
+pairing $`P : X \times Y \to Z` of topological representations over a commutative ring, and classes
+$`a \in H^m(G, X)`, $`b \in H^n(U, Y)`, this file proves the projection formula in every bidegree
+when $`Y` and $`Z` are smooth and discrete:
 
-```text
+```
 cor (res a ⌣ b) = a ⌣ cor b.
 ```
 
 The proof uses the definition of all-degree corestriction through Shapiro's lemma. The pairing
-`TauCeti.coindTopPairing`, built from `TauCeti.DiscreteCoind.pairing`, sends `(x, f)` to the
-coinduced function `g ↦ P(g • x, f g)`. Evaluation at `1` identifies its cup product under the
-generic Shapiro map with `res a ⌣ b`, while the coefficient trace sends this function to
-`P(x, tr f)`. Naturality of the all-degree cup product then gives the result.
+{forward}`TauCeti.coindTopPairing`, built from {name}`TauCeti.DiscreteCoind.pairing`, sends
+$`(x, f)` to the coinduced function $`g \mapsto P(g \cdot x, f g)`. Evaluation at $`1` identifies
+its cup product under the generic Shapiro map with $`\operatorname{res}(a) \smile b`, while the
+coefficient trace sends this function to $`P(x, \operatorname{tr} f)`. Naturality of the all-degree
+cup product then gives the result.
 
 ## Main definitions
 
-* `TauCeti.coindTopPairing`: the coefficient pairing
-  `X × Coind_U^G Y → Coind_U^G Z` on smooth discrete topological representations.
+* {forward}`TauCeti.coindTopPairing`: the coefficient pairing
+  $`X \times \operatorname{Coind}_U^G Y \to \operatorname{Coind}_U^G Z` on smooth discrete
+  topological representations.
 
 ## Main results
 
-* `TauCeti.coindTopPairing_coindCounit`: the coinduction counit commutes with the pairing.
-* `TauCeti.coindTopPairing_trace`, `TauCeti.coindTopPairing_coindTraceHom`: the trace commutes
-  with the pairing.
-* `TauCeti.TopPairing.cup_projection`: **the projection formula in every bidegree**.
+* {forward}`TauCeti.coindTopPairing_coindCounit`: the coinduction counit commutes with the pairing.
+* {forward}`TauCeti.coindTopPairing_trace`, {forward}`TauCeti.coindTopPairing_coindTraceHom`: the
+  trace commutes with the pairing.
+* {forward}`TauCeti.TopPairing.cup_projection`: *the projection formula in every bidegree*.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer (1982), Chapter V, §3, (3.8).
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Springer (2008),
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer (1982), Chapter V, §3, (3.8).
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Springer (2008),
   Chapter I, §5, (1.5.3)(iv).
 -/
 
@@ -60,7 +65,8 @@ variable {R : Type u} [CommRing R] [TopologicalSpace R]
   {G : Type v} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
   (U : Subgroup G) {X Y Z : TopRep.{v} R G}
 
-/-- The bilinear map of a pairing as a biadditive map, the input of `DiscreteCoind.pairing`. -/
+/-- The bilinear map of a pairing as a biadditive map, the input of {name}`DiscreteCoind.pairing`.
+-/
 private def bilAddMonoidHom (P : TopPairing X Y Z) : X.V →+ Y.V →+ Z.V :=
   LinearMap.toAddMonoidHom'.comp P.bil.toAddMonoidHom
 
@@ -81,8 +87,8 @@ private theorem continuousSMul_subgroup (hZ : IsSmoothDiscrete R Z) : Continuous
   let _ : ContinuousSMul G Z.V := hZ.continuousSMul
   inferInstance
 
-/-- The underlying bilinear map of `coindTopPairing`: `DiscreteCoind.pairing` of the bilinear map
-of `P`, which is `R`-linear in each variable. -/
+/-- The underlying bilinear map of {forward}`coindTopPairing`: {name}`DiscreteCoind.pairing` of the
+bilinear map of {lean}`P`, which is {lean}`R`-linear in each variable. -/
 private noncomputable def coindBil (hU : IsOpen (U : Set G))
     (hZ : IsSmoothDiscrete R Z) (P : TopPairing X Y Z) :
     X.V →ₗ[R] DiscreteCoind G U Y.V →ₗ[R] DiscreteCoind G U Z.V :=
@@ -152,9 +158,10 @@ private theorem coindBil_continuous (hU : IsOpen (U : Set G)) [U.FiniteIndex]
     simpa only [V, Set.mem_iInter, Set.mem_ofPred_eq] using hp'V
   simpa only [coindBil_apply] using congrArg (u • ·) (hp'V' (QuotientGroup.mk g⁻¹))
 
-/-- The pairing `X × Coind Y → Coind Z`, `(x, f) ↦ (g ↦ P (g • x) (f g))`, induced by a continuous
-equivariant pairing `P : X × Y → Z`, for smooth discrete `Y` and `Z`. It is
-`DiscreteCoind.pairing` of the bilinear map of `P`. -/
+/-- The pairing $`X \times \operatorname{Coind} Y \to \operatorname{Coind} Z`,
+$`(x, f) \mapsto (g \mapsto P (g \cdot x) (f g))`, induced by a continuous equivariant pairing
+$`P : X \times Y \to Z`, for smooth discrete {lean}`Y` and {lean}`Z`. It is
+{name}`DiscreteCoind.pairing` of the bilinear map of {lean}`P`. -/
 noncomputable def coindTopPairing (hU : IsOpen (U : Set G))
     (hY : IsSmoothDiscrete R Y) (hZ : IsSmoothDiscrete R Z) (P : TopPairing X Y Z) :
     TopPairing X
@@ -180,7 +187,8 @@ theorem coindTopPairing_bil_apply (hU : IsOpen (U : Set G))
   coindBil_apply U hU hZ P x f g
 
 -- Not `@[simp]`: the left-hand side is unfolded by the simp lemma `DiscreteCoind.trace_apply`.
-/-- **The trace commutes with the coinduced pairing**: `tr (x ⋆ f) = P (x, tr f)`. -/
+/-- *The trace commutes with the coinduced pairing*:
+$`\operatorname{tr}(x \star f) = P(x, \operatorname{tr} f)`. -/
 theorem coindTopPairing_trace (hU : IsOpen (U : Set G)) [U.FiniteIndex]
     (hY : IsSmoothDiscrete R Y) (hZ : IsSmoothDiscrete R Z) (P : TopPairing X Y Z)
     (x : X.V) (f : DiscreteCoind G U Y.V) :
@@ -191,7 +199,8 @@ theorem coindTopPairing_trace (hU : IsOpen (U : Set G)) [U.FiniteIndex]
   DiscreteCoind.trace_pairing U hU (bilAddMonoidHom P) (bilAddMonoidHom_smul P) x f
 
 -- Not `@[simp]`: the left-hand side is unfolded by the simp lemma `coindTraceHom_apply`.
-/-- The trace law of `coindTopPairing`, stated with the trace morphism `coindTraceHom`. -/
+/-- The trace law of {name}`coindTopPairing`, stated with the trace morphism {name}`coindTraceHom`.
+-/
 theorem coindTopPairing_coindTraceHom (hU : IsOpen (U : Set G)) [U.FiniteIndex]
     (Y₀ Z₀ : SmoothDiscreteTopRep.{u, v, v} R G) (P : TopPairing X Y₀.obj Z₀.obj)
     (x : X.V) (f : DiscreteCoind G U Y₀.obj.V) :
@@ -204,8 +213,8 @@ theorem coindTopPairing_coindTraceHom (hU : IsOpen (U : Set G)) [U.FiniteIndex]
       (congrArg (P.bil x) (coindTraceHom_apply R G U Y₀ f).symm))
 
 -- Not `@[simp]`: the left-hand side is unfolded by the simp lemma `coindCounit_apply`.
-/-- **The coinduction counit commutes with the coinduced pairing**: evaluating `x ⋆ f` at `1`
-gives `P (x, f 1)`. -/
+/-- *The coinduction counit commutes with the coinduced pairing*: evaluating $`x \star f` at $`1`
+gives $`P(x, f(1))`. -/
 theorem coindTopPairing_coindCounit (hU : IsOpen (U : Set G))
     (hY : IsSmoothDiscrete R Y) (hZ : IsSmoothDiscrete R Z) (P : TopPairing X Y Z)
     (x : X.V) (f : DiscreteCoind G U Y.V) :
@@ -290,7 +299,7 @@ private theorem cup_projection_of_compatible [TotallyDisconnectedSpace G]
   apply congrArg (P.cup m n a)
   rw [ContinuousCohomology.corestrictionTopRep_def, ConcreteCategory.comp_apply]
 
-/-- **The projection formula in every bidegree** for a continuous pairing over an arbitrary
+/-- *The projection formula in every bidegree* for a continuous pairing over an arbitrary
 commutative coefficient ring, with smooth discrete source and target coefficients. -/
 theorem cup_projection [TotallyDisconnectedSpace G]
     (hU : IsOpen (U : Set G))

@@ -10,34 +10,40 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.
 import all TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.Functor
 import all TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.Discrete
 import all TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous Frobenius reciprocity
 
 Locally constant coinduction is right adjoint to restriction on smooth discrete representations
-of a compact topological group. A morphism from a restricted representation to `A` extends by
-`m ↦ (g ↦ f (g • m))`; its inverse is restriction followed by evaluation at `1`.
+of a compact topological group. A morphism from a restricted representation to $`A` extends by
+$`m \mapsto (g \mapsto f (g \cdot m))`; its inverse is restriction followed by evaluation at $`1`.
 No openness or closedness assumption on the subgroup is needed. Compactness ensures that
 coinduction carries a continuous action when given the discrete topology.
 
-The construction uses the orbit-map unit `DiscreteCoind.unit`, the pointwise coefficient map
-`DiscreteCoind.map`, and the evaluation counit `coindCounitNatTrans`. The hom-set equivalence is
-additive, natural in both coefficients, and identifies the previously defined counit with the
-counit of the adjunction. Over a commutative coefficient ring it is linear.
+The construction uses the orbit-map unit
+{name (full := TauCeti.DiscreteCoind.unit)}`DiscreteCoind.unit`, the pointwise coefficient map
+{name (full := TauCeti.DiscreteCoind.map)}`DiscreteCoind.map`, and the evaluation counit
+{forward_lean (ns := TauCeti)}`coindCounitNatTrans`. The hom-set equivalence is additive, natural in
+both coefficients, and identifies the previously defined counit with the counit of the adjunction.
+Over a commutative coefficient ring it is linear.
 
 ## Main definitions
 
-* `TauCeti.smoothDiscreteResCoindHomEquiv`: the additive equivalence
-  `(Res M ⟶ A) ≃+ (M ⟶ Coind A)` of hom sets.
-* `TauCeti.smoothDiscreteResCoindAdjunction`: the resulting adjunction
-  `smoothDiscreteResFunctor ⊣ coindFunctor`.
-* `TauCeti.smoothDiscreteResCoindHomLinearEquiv`: the `R`-linear form of the equivalence over a
-  commutative coefficient ring.
+* {forward}`TauCeti.smoothDiscreteResCoindHomEquiv`: the additive equivalence
+  $`(\operatorname{Res} M \longrightarrow A) \simeq_{+} (M \longrightarrow \operatorname{Coind} A)`
+  of hom sets.
+* {forward}`TauCeti.smoothDiscreteResCoindAdjunction`: the resulting adjunction
+  {name}`TauCeti.smoothDiscreteResFunctor` $`\dashv` {name}`TauCeti.coindFunctor`.
+* {forward}`TauCeti.smoothDiscreteResCoindHomLinearEquiv`: the $`R`-linear form of the equivalence
+  over a commutative coefficient ring.
 
 ## References
 
-The algebraic model is Mathlib's `Rep.resCoindHomEquiv` and `Rep.resCoindAdjunction`.
-For the continuous version see Ribes–Zalesskii, *Profinite Groups*, second edition, Lemma 6.10.2.
+The algebraic model is Mathlib's {name}`Rep.resCoindHomEquiv` and {name}`Rep.resCoindAdjunction`.
+For the continuous version see Ribes–Zalesskii, _Profinite Groups_, second edition, Lemma 6.10.2.
 -/
 
 public section
@@ -63,7 +69,7 @@ variable (M : SmoothDiscreteTopRep.{u, v, max v w} R G)
   (A : SmoothDiscreteTopRep.{u, v, max v w} R U)
 
 /-- Extend a morphism on the restricted representation by applying it to orbit maps.
-At `m` its value is the coinduced function `g ↦ f (g • m)`. -/
+At $`m` its value is the coinduced function $`g \mapsto f (g \cdot m)`. -/
 noncomputable def smoothDiscreteResCoindToHom
     (f : smoothDiscreteResTopRep U M ⟶ A) : M ⟶ coindTopRep R G U A := by
   let f' := (ofSmoothDiscrete R U).map f
@@ -137,7 +143,7 @@ theorem smoothDiscreteResCoindHomEquiv_symm_eq_res_comp_coindCounit
       ObjectProperty.homMk
         ((TopRep.resFunctor U.subtype).map f.hom ≫ TopRep.ofHom (coindCounit R G U A)) := (rfl)
 
-/-- The inverse Frobenius equivalence evaluates the coinduced function at `1`. -/
+/-- The inverse Frobenius equivalence evaluates the coinduced function at $`1`. -/
 @[simp]
 theorem smoothDiscreteResCoindHomEquiv_symm_apply
     (f : M ⟶ coindTopRep R G U A) (m : M.obj.V) :
@@ -145,7 +151,7 @@ theorem smoothDiscreteResCoindHomEquiv_symm_apply
       (show DiscreteCoind G U A.obj.V from f.hom.hom m) 1 := (rfl)
 
 /-- Locally constant coinduction is right adjoint to restriction on smooth discrete
-representations of a compact group. No closedness assumption on `U` is required. -/
+representations of a compact group. No closedness assumption on {lean}`U` is required. -/
 noncomputable def smoothDiscreteResCoindAdjunction :
     smoothDiscreteResFunctor.{u, v, max v w} R G U ⊣ coindFunctor R G U :=
   Adjunction.mkOfHomEquiv
@@ -226,7 +232,7 @@ theorem smoothDiscreteResCoindHomLinearEquiv_apply
       (smoothDiscreteResCoindHomLinearEquiv R G U M A f).hom.hom m) g) = f.hom.hom (g • m) :=
   smoothDiscreteResCoindHomEquiv_apply R G U M A f m g
 
-/-- The inverse linear equivalence evaluates at `1`. -/
+/-- The inverse linear equivalence evaluates at $`1`. -/
 @[simp]
 theorem smoothDiscreteResCoindHomLinearEquiv_symm_apply
     (f : M ⟶ coindTopRep R G U A) (m : M.obj.V) :

@@ -11,42 +11,49 @@ public import Mathlib.RepresentationTheory.Irreducible
 import TauCeti.RepresentationTheory.Irreducible
 import TauCeti.RepresentationTheory.Homological.ContCohomology.HomologySequence
 import TauCeti.LinearAlgebra.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Testing cohomological dimension on finite simple modules
 
-For a prime `p` and a compact group `G`, the bound `cd_p G ≤ n` can be tested in the single
-degree `n + 1` on the finite discrete `G`-modules that are simple `𝔽_p`-representations of `G`:
-nonzero `ZMod p`-modules on which `G` acts with no `G`-stable additive subgroups other than `0` and
-the whole module. This is the last reduction in the dévissage of Neukirch–Schmidt–Wingberg (3.3.2),
-following the reduction to finite modules killed by `p`
-(`TauCeti.cohomologicalDimensionLE_iff_forall_finite_nsmul_eq_zero`).
+For a prime $`p` and a compact group $`G`, the bound $`cd_p G \le n` can be tested in the single
+degree $`n + 1` on the finite discrete $`G`-modules that are simple $`\mathbb{F}_p`-representations
+of $`G`: nonzero {forward_lean}`ZMod p`-modules on which $`G` acts with no $`G`-stable additive
+subgroups other than $`0` and the whole module. This is the last reduction in the dévissage of
+Neukirch–Schmidt–Wingberg (3.3.2), following the reduction to finite modules killed by $`p`
+({name}`TauCeti.cohomologicalDimensionLE_iff_forall_finite_nsmul_eq_zero`).
 
-A nonzero finite module `M` killed by `p` is a `ZMod p`-representation of `G`, and its lattice of
-subrepresentations is finite, so it has an atom `P`: a minimal nonzero `G`-stable subgroup, which
-carries an irreducible representation. The quotient `M ⧸ P` is again killed by `p` and is smaller,
-and exactness of `Hⁿ(G, P) → Hⁿ(G, M) → Hⁿ(G, M ⧸ P)` gives the induction. No compactness is
-needed for this fixed-degree step.
+A nonzero finite module $`M` killed by $`p` is a {forward_lean}`ZMod p`-representation of $`G`, and
+its lattice of subrepresentations is finite, so it has an atom $`P`: a minimal nonzero $`G`-stable
+subgroup, which carries an irreducible representation. The quotient $`M / P` is again killed by $`p`
+and is smaller, and exactness of $`H^n(G, P) \to H^n(G, M) \to H^n(G, M / P)` gives the induction.
+No compactness is needed for this fixed-degree step.
 
-Simplicity is stated as irreducibility of `Representation.ofDistribMulAction (ZMod p) G M`. A
-finite discrete `G`-module `M` is acted on trivially by an open normal subgroup `U`, for instance
-`TauCeti.openActionKernel G M`, and then `M` is also an object of `Rep (ZMod p) (G ⧸ U)`; that
-object is simple exactly when the representation of `G` is irreducible, whichever such `U` is
-chosen (`Representation.isIrreducible_ofQuotient_iff`, `Rep.simple_ofQuotient_iff`).
+Simplicity is stated as irreducibility of {name}`Representation.ofDistribMulAction` applied to
+$`\operatorname{ZMod}(p)`, $`G` and $`M`. A finite discrete $`G`-module $`M` is acted on trivially
+by an open normal subgroup $`U`, for instance $`\operatorname{openActionKernel}(G, M)`, and then
+$`M` is also an object of
+{lean}`fun (p : ℕ) (G : Type) [Group G] (U : Subgroup G) [U.Normal] => Rep (ZMod p) (G ⧸ U)`; that
+object is simple exactly when the representation of $`G` is irreducible, whichever such $`U` is
+chosen
+({name (scope := "TauCeti.RepresentationTheory.Induction.Restriction")}`Representation.isIrreducible_ofQuotient_iff`,
+{name (scope := "TauCeti.RepresentationTheory.Induction.Restriction")}`Rep.simple_ofQuotient_iff`).
 
 ## Main results
 
-* `TauCeti.ContinuousCohomology.subsingleton_continuousCohomology_of_forall_isIrreducible`: the
-  fixed-degree reduction from finite discrete modules killed by `p` to finite simple ones.
-* `TauCeti.cohomologicalDimensionLE_iff_forall_isIrreducible` and
-  `TauCeti.cohomologicalDimensionAt_le_iff_forall_isIrreducible`: `cd_p G ≤ n` is tested in degree
-  `n + 1` on finite discrete simple `𝔽_p`-representations of `G`.
+* {forward}`TauCeti.ContinuousCohomology.subsingleton_continuousCohomology_of_forall_isIrreducible`:
+  the fixed-degree reduction from finite discrete modules killed by $`p` to finite simple ones.
+* {forward}`TauCeti.cohomologicalDimensionLE_iff_forall_isIrreducible` and
+  {forward}`TauCeti.cohomologicalDimensionAt_le_iff_forall_isIrreducible`: $`cd_p G \le n` is tested
+  in degree $`n + 1` on finite discrete simple $`\mathbb{F}_p`-representations of $`G`.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   Proposition (3.3.2).
-* J.-P. Serre, *Galois Cohomology*, Ch. I, §3.1, Prop. 11.
+* J.-P. Serre, _Galois Cohomology_, Ch. I, §3.1, Prop. 11.
 -/
 
 public section
@@ -63,8 +70,9 @@ namespace ContinuousCohomology
 
 variable [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G]
 
-/-- Vanishing of `Hⁿ(G, -)` on the finite discrete simple `𝔽_p`-representations of `G` implies
-vanishing of `Hⁿ(G, M)` for every finite discrete `G`-module `M` killed by `p`. -/
+/-- Vanishing of $`H^n(G, -)` on the finite discrete simple $`\mathbb{F}_p`-representations of
+{lean}`G` implies vanishing of $`H^n(G, M)` for every finite discrete {lean}`G`-module {lean}`M`
+killed by {lean}`p`. -/
 theorem subsingleton_continuousCohomology_of_forall_isIrreducible [Fact p.Prime] (n : ℕ)
     (h : ∀ (A : Type u) [AddCommGroup A] [Module (ZMod p) A] [TopologicalSpace A]
       [DiscreteTopology A] [DistribMulAction G A] [ContinuousSMul G A] [Finite A],
@@ -117,8 +125,9 @@ end ContinuousCohomology
 
 variable [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
 
-/-- For a prime `p` and a compact group `G`, `CohomologicalDimensionLE p G n` can be tested in
-degree `n + 1` on the finite discrete `G`-modules that are simple `𝔽_p`-representations of `G`. -/
+/-- For a prime {lean}`p` and a compact group {lean}`G`, {lean}`CohomologicalDimensionLE p G n` can
+be tested in degree $`n + 1` on the finite discrete {lean}`G`-modules that are simple
+$`\mathbb{F}_p`-representations of {lean}`G`. -/
 theorem cohomologicalDimensionLE_iff_forall_isIrreducible [Fact p.Prime] (n : ℕ) :
     CohomologicalDimensionLE.{u} p G n ↔
       ∀ (M : Type u) [AddCommGroup M] [Module (ZMod p) M] [TopologicalSpace M]
@@ -130,9 +139,9 @@ theorem cohomologicalDimensionLE_iff_forall_isIrreducible [Fact p.Prime] (n : �
     ContinuousCohomology.subsingleton_continuousCohomology_of_forall_isIrreducible (n + 1) h M hM⟩
   rw [← Nat.cast_smul_eq_nsmul (ZMod p), ZMod.natCast_self, zero_smul]
 
-/-- For a prime `p` and a compact group `G`, the bound `cd_p G ≤ n` is equivalent to the vanishing
-of `Hⁿ⁺¹(G, M)` for every finite discrete `G`-module `M` that is a simple `𝔽_p`-representation of
-`G`. -/
+/-- For a prime {lean}`p` and a compact group {lean}`G`, the bound $`cd_p G \le n` is equivalent to
+the vanishing of $`H^{n+1}(G, M)` for every finite discrete {lean}`G`-module $`M` that is a simple
+$`\mathbb{F}_p`-representation of {lean}`G`. -/
 theorem cohomologicalDimensionAt_le_iff_forall_isIrreducible (p : ℕ) [Fact p.Prime] (G : Type u)
     [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] (n : ℕ) :
     cohomologicalDimensionAt.{u} p G ≤ n ↔

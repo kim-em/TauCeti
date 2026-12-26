@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree
 import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
 
+set_option doc.verso true
+
 /-!
 # First continuous cohomology with cyclic coefficients
 
@@ -16,7 +18,7 @@ coefficient group. Thus cyclic coefficients give cyclic first cohomology, even w
 discreteness assumption. Whenever first cohomology is cyclic, the usual annihilation by the
 group order then bounds its cardinality by divisibility.
 
-See Serre, *Local Fields*, Chapter VIII, §4, for the cyclic-group cohomology calculation.
+See Serre, _Local Fields_, Chapter VIII, §4, for the cyclic-group cohomology calculation.
 -/
 
 public section
@@ -40,9 +42,9 @@ instance isAddCyclic_H1 [IsCyclic G] [IsAddCyclic M] : IsAddCyclic (H1 G M) := b
   exact isAddCyclic_of_surjective (H1pi G M) (QuotientAddGroup.mk'_surjective _)
 
 /-- If first continuous cohomology is cyclic, for instance for a cyclic acting group and cyclic
-coefficients (`isAddCyclic_H1`), its cardinality divides the group order. For finite `G` this
-also implies that cohomology is finite; for infinite `G` the order is interpreted as
-`Nat.card G = 0`. -/
+coefficients ({name}`isAddCyclic_H1`), its cardinality divides the group order. For finite {lean}`G`
+this also implies that cohomology is finite; for infinite {lean}`G` the order is interpreted as
+{lean}`Nat.card G = 0`. -/
 theorem natCard_H1_dvd_of_isAddCyclic [IsAddCyclic (H1 G M)] :
     Nat.card (H1 G M) ∣ Nat.card G := by
   obtain ⟨x, hx⟩ := IsAddCyclic.exists_generator (α := H1 G M)

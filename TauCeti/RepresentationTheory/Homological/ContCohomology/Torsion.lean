@@ -12,57 +12,64 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.CompactDis
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.HomologySequence
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.Basic
 import TauCeti.Algebra.Group.Primary.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous cohomology of a compact group is torsion in positive degrees
 
-Let `G` be a compact group and `X` a topological representation of `G` whose underlying module is
-discrete. Every class of `Hⁿ⁺¹(G, X) = continuousCohomology (n + 1) X` is killed by the index of
-some open subgroup of `G`, so `Hⁿ⁺¹(G, X)` is a torsion group; and when `X` is a `ℚ`-vector space,
-`Hⁿ⁺¹(G, X)` vanishes (NSW (1.6.1)). Degree zero is excluded on purpose: `H⁰(G, X) = X^G` is not
-torsion in general, for instance for the trivial action on `ℤ`.
+Let $`G` be a compact group and $`X` a topological representation of $`G` whose underlying module is
+discrete. Every class of $`H^{n+1}(G, X) = \operatorname{continuousCohomology}(n + 1, X)` is killed
+by the index of some open subgroup of $`G`, so $`H^{n+1}(G, X)` is a torsion group; and when $`X` is
+a $`\mathbb{Q}`-vector space, $`H^{n+1}(G, X)` vanishes (NSW (1.6.1)). Degree zero is excluded on
+purpose: $`H^0(G, X) = X^G` is not torsion in general, for instance for the trivial action on
+$`\mathbb{Z}`.
 
-The argument runs on Mathlib's coinduced resolution `X → C(G, X) → C(G, C(G, X)) → ⋯`, whose
-differentials are `d₀ = const` and `dₘ₊₁ F = const F - dₘ ∘ F`. Evaluation at any point `x : G`
-contracts that resolution, `dₘ (F x) + (dₘ₊₁ F) x = F`, but it is not `G`-equivariant, so it does
-not descend to the homogeneous cochains. The sum of the evaluations over a transversal of an open
-subgroup `U` does descend, as soon as the cochain `F` is invariant under right translation by `U`.
-A homogeneous cochain of a discrete representation of a compact group is locally constant, so its
-right-translation stabilizer is such an open subgroup, of finite index `[G : U]`. Summing the
-contraction identity over the cosets of `U` then exhibits `[G : U] • F` as a coboundary whenever
-`F` is a cocycle of positive degree. For a `ℚ`-vector space `X`, division by `[G : U]` is an
-endomorphism of `X`, and the additivity of `Hⁿ⁺¹(G, -)` turns the annihilation into vanishing.
+The argument runs on Mathlib's coinduced resolution $`X \to C(G, X) \to C(G, C(G, X)) \to \cdots`,
+whose differentials are $`d_0 = \operatorname{const}` and
+$`d_{m+1}(F) = \operatorname{const}(F) - d_m \circ F`. Evaluation at any point $`x : G` contracts
+that resolution, $`d_m(F(x)) + (d_{m+1}(F))(x) = F`, but it is not $`G`-equivariant, so it does not
+descend to the homogeneous cochains. The sum of the evaluations over a transversal of an open
+subgroup $`U` does descend, as soon as the cochain $`F` is invariant under right translation by
+$`U`. A homogeneous cochain of a discrete representation of a compact group is locally constant, so
+its right-translation stabilizer is such an open subgroup, of finite index $`[G : U]`. Summing the
+contraction identity over the cosets of $`U` then exhibits $`[G : U] \cdot F` as a coboundary
+whenever $`F` is a cocycle of positive degree. For a $`\mathbb{Q}`-vector space $`X`, division by
+$`[G : U]` is an endomorphism of $`X`, and the additivity of $`H^{n+1}(G, -)` turns the annihilation
+into vanishing.
 
-The summed contraction identity is `TopRep.d_sum_apply_add_sum_d_apply`, and the invariance of the
-coset sum is `ContRepresentation.sum_apply_out_mem_invariants`.
+The summed contraction identity is {name}`TopRep.d_sum_apply_add_sum_d_apply`, and the invariance of
+the coset sum is {name}`ContRepresentation.sum_apply_out_mem_invariants`.
 
 A second, hypothesis-free form of the same phenomenon is also recorded here: an exponent of the
-coefficients is an exponent of `Hⁿ(G, X)` in every degree, for any topological group, by
+coefficients is an exponent of $`H^n(G, X)` in every degree, for any topological group, by
 exponent-inheritance along the coinduced resolution.
 
 Torsion in positive degree keeps the long exact sequence of a short exact sequence
-`0 → A → B → C → 0` of discrete modules over a compact group exact on `p`-primary components: a
-`p`-primary class in the image of a map of torsion groups has a `p`-primary preimage
-(`TauCeti.exists_mem_primaryComponent_apply_eq`).
+$`0 \to A \to B \to C \to 0` of discrete modules over a compact group exact on $`p`-primary
+components: a $`p`-primary class in the image of a map of torsion groups has a $`p`-primary preimage
+({name}`TauCeti.exists_mem_primaryComponent_apply_eq`).
 
 ## Main results
 
-* `TauCeti.ContinuousCohomology.exists_openSubgroup_index_nsmul_eq_zero`: every class of positive
-  degree is killed by the index of an open subgroup.
-* `TauCeti.ContinuousCohomology.isAddTorsion_continuousCohomology`: `Hⁿ⁺¹(G, X)` is torsion.
-* `TauCeti.ContinuousCohomology.subsingleton_continuousCohomology_of_module_rat`: `Hⁿ⁺¹(G, X)`
-  vanishes when `X` is a `ℚ`-vector space.
-* `TauCeti.ContinuousCohomology.nsmul_continuousCohomology_eq_zero`: in every degree, and over
-  any topological group, `Hⁿ(G, X)` is killed by every `N` that kills `X`.
-* `TauCeti.ContCohomology.DiscreteShortExact.primaryComponent_middle_eq_bot` and
-  `TauCeti.ContCohomology.DiscreteShortExact.primaryComponent_right_eq_bot`: the long exact sequence
-  of a short exact sequence of discrete modules over a compact group is exact on `p`-primary
-  components in positive degrees.
+* {forward}`TauCeti.ContinuousCohomology.exists_openSubgroup_index_nsmul_eq_zero`: every class of
+  positive degree is killed by the index of an open subgroup.
+* {forward}`TauCeti.ContinuousCohomology.isAddTorsion_continuousCohomology`: $`H^{n+1}(G, X)` is
+  torsion.
+* {forward}`TauCeti.ContinuousCohomology.subsingleton_continuousCohomology_of_module_rat`:
+  $`H^{n+1}(G, X)` vanishes when $`X` is a $`\mathbb{Q}`-vector space.
+* {forward}`TauCeti.ContinuousCohomology.nsmul_continuousCohomology_eq_zero`: in every degree, and
+  over any topological group, $`H^n(G, X)` is killed by every $`N` that kills $`X`.
+* {forward}`TauCeti.ContCohomology.DiscreteShortExact.primaryComponent_middle_eq_bot` and
+  {forward}`TauCeti.ContCohomology.DiscreteShortExact.primaryComponent_right_eq_bot`: the long exact
+  sequence of a short exact sequence of discrete modules over a compact group is exact on
+  $`p`-primary components in positive degrees.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.6.1).
-* K. S. Brown, *Cohomology of Groups*, Chapter III, (10.1), the model for finite groups.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.6.1).
+* K. S. Brown, _Cohomology of Groups_, Chapter III, (10.1), the model for finite groups.
 -/
 
 public section
@@ -82,9 +89,9 @@ section Torsion
 
 variable [CompactSpace G] {X : TopRep k G} [DiscreteTopology X.V]
 
-/-- **Continuous cohomology of positive degree is killed by finite indices.** Over a compact group,
-every class of `Hⁿ⁺¹(G, X)` for a discrete representation `X` is annihilated by the index
-`[G : U]` of some open subgroup `U`. -/
+/-- *Continuous cohomology of positive degree is killed by finite indices.* Over a compact group,
+every class of $`H^{n+1}(G, X)` for a discrete representation {lean}`X` is annihilated by the index
+$`[G : U]` of some open subgroup $`U`. -/
 theorem exists_openSubgroup_index_nsmul_eq_zero (n : ℕ) (x : continuousCohomology (n + 1) X) :
     ∃ U : OpenSubgroup G, (U : Subgroup G).index • x = 0 := by
   set K := homogeneousCochains X
@@ -120,18 +127,18 @@ theorem exists_openSubgroup_index_nsmul_eq_zero (n : ℕ) (x : continuousCohomol
   rw [← map_nsmul, ← hb]
   exact (K.homologyπ_eq_zero_iff (n + 1) (by simp)).2 ⟨b, rfl⟩
 
-/-- **Continuous cohomology of positive degree is torsion** (NSW (1.6.1)). Over a compact group,
-`Hⁿ⁺¹(G, X)` is a torsion group for every discrete representation `X`. Degree zero is excluded:
-`H⁰(G, X) = X^G` need not be torsion. -/
+/-- *Continuous cohomology of positive degree is torsion* (NSW (1.6.1)). Over a compact group,
+$`H^{n+1}(G, X)` is a torsion group for every discrete representation {lean}`X`. Degree zero is
+excluded: $`H^0(G, X) = X^G` need not be torsion. -/
 theorem isAddTorsion_continuousCohomology (n : ℕ) :
     IsAddTorsion (continuousCohomology (n + 1) X) := fun x => by
   obtain ⟨U, hU⟩ := exists_openSubgroup_index_nsmul_eq_zero n x
   exact isOfFinAddOrder_iff_nsmul_eq_zero.2
     ⟨_, Nat.pos_of_ne_zero (Subgroup.index_ne_zero_of_finite), hU⟩
 
-/-- **Continuous cohomology with rational coefficients vanishes in positive degree.** Over a
-compact group, `Hⁿ⁺¹(G, X) = 0` for every discrete representation `X` whose underlying group is a
-`ℚ`-vector space. -/
+/-- *Continuous cohomology with rational coefficients vanishes in positive degree.* Over a compact
+group, $`H^{n+1}(G, X) = 0` for every discrete representation {lean}`X` whose underlying group is a
+$`\mathbb{Q}`-vector space. -/
 theorem subsingleton_continuousCohomology_of_module_rat [Module ℚ X.V] (n : ℕ) :
     Subsingleton (continuousCohomology (n + 1) X) := by
   suffices h : ∀ x : continuousCohomology (n + 1) X, x = 0 from
@@ -168,7 +175,7 @@ section Exponent
 
 variable {X : TopRep k G} {N : ℕ}
 
-/-- Every term of the coinduced resolution of `X` is killed by `N` when `X` is. -/
+/-- Every term of the coinduced resolution of {lean}`X` is killed by {lean}`N` when {lean}`X` is. -/
 theorem nsmul_resolutionX_eq_zero (hX : ∀ x : X.V, N • x = 0) :
     ∀ (n : ℕ) (F : (resolutionX X n).V), N • F = 0
   | 0, F => hX F
@@ -176,10 +183,10 @@ theorem nsmul_resolutionX_eq_zero (hX : ∀ x : X.V, N • x = 0) :
   -- its additive structure is pointwise
   | n + 1, F => ContinuousMap.ext fun g ↦ nsmul_resolutionX_eq_zero hX n (F g)
 
-/-- **Continuous cohomology inherits the exponent of its coefficients**: if `N` kills every
-element of `X`, then it kills every class of `Hⁿ(G, X)`, in every degree. It is the all-degree
-counterpart of `TauCeti.ContCohomology.nsmul_H1_eq_zero` and
-`TauCeti.ContCohomology.nsmul_H2_eq_zero`. -/
+/-- *Continuous cohomology inherits the exponent of its coefficients*: if {lean}`N` kills every
+element of {lean}`X`, then it kills every class of $`H^n(G, X)`, in every degree. It is the
+all-degree counterpart of {name}`TauCeti.ContCohomology.nsmul_H1_eq_zero` and
+{name}`TauCeti.ContCohomology.nsmul_H2_eq_zero`. -/
 theorem nsmul_continuousCohomology_eq_zero (hX : ∀ x : X.V, N • x = 0) (n : ℕ)
     (x : continuousCohomology n X) : N • x = 0 := by
   set K := homogeneousCochains X
@@ -193,7 +200,7 @@ end Exponent
 
 end TauCeti.ContinuousCohomology
 
-/-! ### Exactness on `p`-primary components -/
+/-! ### Exactness on $`p`-primary components -/
 
 universe u
 
@@ -207,9 +214,10 @@ variable {p : ℕ} {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGro
   [ContinuousSMul G B]
   {C : Type u} [AddCommGroup C] [TopologicalSpace C] [DiscreteTopology C] [DistribMulAction G C]
 
-/-- **Exactness at `Hⁿ⁺¹(G, B)` on `p`-primary components.** For a short exact sequence
-`0 → A → B → C → 0` of discrete modules over a compact group and any `p`, if the `p`-primary
-components of `Hⁿ⁺¹(G, A)` and `Hⁿ⁺¹(G, C)` vanish, so does that of `Hⁿ⁺¹(G, B)`. -/
+/-- *Exactness at $`H^{n+1}(G, B)` on {lean}`p`-primary components.* For a short exact sequence
+$`0 \to A \to B \to C \to 0` of discrete modules over a compact group and any {lean}`p`, if the
+{lean}`p`-primary components of $`H^{n+1}(G, A)` and $`H^{n+1}(G, C)` vanish, so does that of
+$`H^{n+1}(G, B)`. -/
 theorem primaryComponent_middle_eq_bot (S : DiscreteShortExact G A B C) {n : ℕ}
     (hA : AddCommGroup.primaryComponent
       (continuousCohomology (n + 1) (ofDiscreteModule ℤ G A)) p = ⊥)
@@ -236,9 +244,10 @@ theorem primaryComponent_middle_eq_bot (S : DiscreteShortExact G A B C) {n : ℕ
     AddSubgroup.mem_bot] at ha'
   rw [← hia', ha', _root_.map_zero]
 
-/-- **Exactness at `Hⁿ⁺¹(G, C)` on `p`-primary components.** For a short exact sequence
-`0 → A → B → C → 0` of discrete modules over a compact group and any `p`, if the `p`-primary
-components of `Hⁿ⁺¹(G, B)` and `Hⁿ⁺²(G, A)` vanish, so does that of `Hⁿ⁺¹(G, C)`. -/
+/-- *Exactness at $`H^{n+1}(G, C)` on {lean}`p`-primary components.* For a short exact sequence
+$`0 \to A \to B \to C \to 0` of discrete modules over a compact group and any {lean}`p`, if the
+{lean}`p`-primary components of $`H^{n+1}(G, B)` and $`H^{n+2}(G, A)` vanish, so does that of
+$`H^{n+1}(G, C)`. -/
 theorem primaryComponent_right_eq_bot (S : DiscreteShortExact G A B C) {n : ℕ}
     (hB : AddCommGroup.primaryComponent
       (continuousCohomology (n + 1) (ofDiscreteModule ℤ G B)) p = ⊥)

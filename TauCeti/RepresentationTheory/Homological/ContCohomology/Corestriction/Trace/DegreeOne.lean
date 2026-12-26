@@ -6,20 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.Trace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Corestriction through the coinduced trace in degree one
 
-For an open finite-index subgroup `U`, the trace on coinduced coefficients induces the same
+For an open finite-index subgroup $`U`, the trace on coinduced coefficients induces the same
 map on first cohomology as Shapiro followed by corestriction. Thus degree-one corestriction
 can be computed by inverse Shapiro followed by the coefficient map of the trace.
 
-The cochains themselves differ: for a cocycle `c : G → DiscreteCoind G U M` and a transversal
-`t`, their difference is the coboundary of `∑ u, t u • c (t u) (t u)⁻¹`.
-`cochainsCor1_shapiro_sub_trace` records this identity before passing to classes.
+The cochains themselves differ: for a cocycle $`c : G \to \operatorname{DiscreteCoind}(G, U, M)` and
+a transversal $`t`, their difference is the coboundary of $`\sum_u t(u) \cdot c(t(u))(t(u)^{-1})`.
+{forward (full := TauCeti.ContCohomology.cochainsCor1_shapiro_sub_trace)}`cochainsCor1_shapiro_sub_trace`
+records this identity before passing to classes.
 
-The coinduced construction of corestriction follows Brown, *Cohomology of Groups*, III §9;
-the transversal normalization is Neukirch–Schmidt–Wingberg, *Cohomology of Number Fields*,
+The coinduced construction of corestriction follows Brown, _Cohomology of Groups_, III §9;
+the transversal normalization is Neukirch–Schmidt–Wingberg, _Cohomology of Number Fields_,
 2nd ed., (1.5.7).
 -/
 
@@ -58,8 +62,8 @@ private theorem trace_shapiro_summand (t : G ⧸ U → G)
     transversal_mul_lWord] at h'
   simpa only [smul_smul] using (sub_eq_iff_eq_add.mpr h')
 
-/-- The corestriction of evaluation at `1` differs from the coinduced trace by an explicit
-`0`-coboundary. This identity is valid before imposing continuity on the cocycle. -/
+/-- The corestriction of evaluation at $`1` differs from the coinduced trace by an explicit
+$`0`-coboundary. This identity is valid before imposing continuity on the cocycle. -/
 theorem cochainsCor1_shapiro_sub_trace (t : G ⧸ U → G)
     (ht : ∀ u : G ⧸ U, (QuotientGroup.mk (t u) : G ⧸ U) = u)
     {c : G → DiscreteCoind G U M} (hc : groupCohomology.IsCocycle₁ c) :

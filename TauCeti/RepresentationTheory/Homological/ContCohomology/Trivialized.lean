@@ -11,14 +11,17 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree
 import Mathlib.Algebra.Group.Subgroup.Finite
 import Mathlib.GroupTheory.Index
 import TauCeti.GroupTheory.Index.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cocycles with specified trivialisations on a group action
 
-For a `G`-set `X`, consider a continuous function `z : G → M` together with a function
-`f : X → M` satisfying `g • f x = f (g • x) + z g`. The function `z` must vanish on a
-specified set `I`. The trivialisation `f` is part of the data, not just an existence
-condition. If `X` is nonempty, the compatibility law forces `z` to be a cocycle.
+For a $`G`-set $`X`, consider a continuous function $`z : G \to M` together with a function
+$`f : X \to M` satisfying $`g \cdot f x = f (g \cdot x) + z g`. The function $`z` must vanish on a
+specified set $`I`. The trivialisation $`f` is part of the data, not just an existence
+condition. If $`X` is nonempty, the compatibility law forces $`z` to be a cocycle.
 
 The functor in the coefficient group is left exact. For finite counts, the middle term
 is therefore counted by the kernel and the image of the coefficient projection, without
@@ -26,32 +29,41 @@ assuming that every trivialised cocycle lifts.
 
 ## Main definitions and results
 
-* `TauCeti.ContCohomology.trivializedCocycles X I M`: the group `Triv_{X,I}(M)` of pairs `(f, z)`.
-* `TauCeti.ContCohomology.HasFewTrivializedCocycles X I M k`: `0 < #Triv_{X,I}(M) ≤ #M ^ k`.
-* `TauCeti.ContCohomology.TrivializedCocycles.snd_mem_Z1`: for `X` nonempty, `z` is a cocycle.
-* `TauCeti.ContCohomology.TrivializedCocycles.map_exact`,
-  `TauCeti.ContCohomology.TrivializedCocycles.natCard_eq_natCard_mul_natCard_range`: left
-  exactness in the coefficients, and `#Triv(N) = #Triv(M) · #(image of Triv(N) in Triv(P))` for a
-  short exact sequence `0 → M → N → P → 0` of finite modules; with
-  `TauCeti.ContCohomology.TrivializedCocycles.natCard_eq_natCard_mul_natCard_of_surjective`,
-  `#Triv(N) = #Triv(M) · #Triv(P)` once every trivialised cocycle of `P` lifts.
-* `TauCeti.ContCohomology.TrivializedCocycles.hasFewTrivializedCocycles_of_exact`,
-  `TauCeti.ContCohomology.TrivializedCocycles.natCard_eq_pow_of_exact`,
-  `TauCeti.ContCohomology.TrivializedCocycles.map_surjective_of_natCard_eq_pow`: if `M` and `P`
-  have few trivialised cocycles with exponent `k`, so has `N`; if moreover `#Triv(N) = #N ^ k`,
-  then `#Triv(M) = #M ^ k`, `#Triv(P) = #P ^ k`, and every trivialised cocycle of `P` lifts.
-* `TauCeti.ContCohomology.TrivializedCocycles.exists_mem_of_bijective_orbitRel`: a cocycle that
-  vanishes on `I` and is a coboundary on the stabiliser of one point in each orbit extends to a
-  trivialised cocycle with prescribed values at those points.
+* {forward}`TauCeti.ContCohomology.trivializedCocycles` applied to $`X`, $`I` and $`M`: the group
+  $`\operatorname{Triv}_{X,I}(M)` of pairs $`(f, z)`.
+* {forward}`TauCeti.ContCohomology.HasFewTrivializedCocycles` applied to $`X`, $`I`, $`M` and $`k`:
+  $`0 < \#\operatorname{Triv}_{X,I}(M) \le \#M^k`.
+* {forward}`TauCeti.ContCohomology.TrivializedCocycles.snd_mem_Z1`: for $`X` nonempty, $`z` is a
+  cocycle.
+* {forward}`TauCeti.ContCohomology.TrivializedCocycles.map_exact`,
+  {forward}`TauCeti.ContCohomology.TrivializedCocycles.natCard_eq_natCard_mul_natCard_range`: left
+  exactness in the coefficients, and
+  $`\#\operatorname{Triv}(N) = \#\operatorname{Triv}(M) \cdot \#(\text{image of } \operatorname{Triv}(N) \text{ in } \operatorname{Triv}(P))`
+  for a short exact sequence $`0 \to M \to N \to P \to 0` of finite modules; with
+  {forward}`TauCeti.ContCohomology.TrivializedCocycles.natCard_eq_natCard_mul_natCard_of_surjective`,
+  $`\#\operatorname{Triv}(N) = \#\operatorname{Triv}(M) \cdot \#\operatorname{Triv}(P)` once every
+  trivialised cocycle of $`P` lifts.
+* {forward}`TauCeti.ContCohomology.TrivializedCocycles.hasFewTrivializedCocycles_of_exact`,
+  {forward}`TauCeti.ContCohomology.TrivializedCocycles.natCard_eq_pow_of_exact`,
+  {forward}`TauCeti.ContCohomology.TrivializedCocycles.map_surjective_of_natCard_eq_pow`: if $`M`
+  and $`P` have few trivialised cocycles with exponent $`k`, so has $`N`; if moreover
+  $`\#\operatorname{Triv}(N) = \#N^k`, then $`\#\operatorname{Triv}(M) = \#M^k`,
+  $`\#\operatorname{Triv}(P) = \#P^k`, and every trivialised cocycle of $`P` lifts.
+* {forward}`TauCeti.ContCohomology.TrivializedCocycles.exists_mem_of_bijective_orbitRel`: a cocycle
+  that vanishes on $`I` and is a coboundary on the stabiliser of one point in each orbit extends to
+  a trivialised cocycle with prescribed values at those points.
 
 ## References
 
-* The formulation follows `New.DiscreteModule.trivializedCocycles`,
-  `New.DiscreteModule.trivializedCocycles.card_eq_of_isShortExact` and
-  `New.DiscreteModule.trivialisedCocycles.exists_mem_of_orbit_reps` in
-  `grh/src/Lib/ClassField/GreenbergWiles/SplitPrimeReciprocity.lean` of
-  https://github.com/lsernau/grh-lean at commit `72fead1` (Apache 2.0, Copyright 2026 Anthropic,
-  PBC).
+* The formulation follows the source's definition of trivialised cocycles,
+  the source's cardinality lemma for short exact sequences and
+  the source's existence lemma for orbit representatives in
+  [grh/src/Lib/ClassField/GreenbergWiles/SplitPrimeReciprocity.lean][SplitPrimeReciprocity] of
+  https://github.com/lsernau/grh-lean at commit [72fead1][grhlean-72fead1] (Apache 2.0, Copyright
+  2026 Anthropic, PBC).
+
+[SplitPrimeReciprocity]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/GreenbergWiles/SplitPrimeReciprocity.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -60,9 +72,9 @@ namespace TauCeti.ContCohomology
 
 variable {G : Type*} [Monoid G] [TopologicalSpace G]
 
-/-- A trivialised cocycle consists of a function on `X` and a continuous function on `G`
-vanishing on `I`, related by the trivialisation law. No cocycle condition is imposed when
-`X` is empty. -/
+/-- A trivialised cocycle consists of a function on {lean}`X` and a continuous function on {lean}`G`
+vanishing on {lean}`I`, related by the trivialisation law. No cocycle condition is imposed when
+{lean}`X` is empty. -/
 def trivializedCocycles (X : Type*) [MulAction G X] (I : Set G) (M : Type*)
     [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M] [DistribMulAction G M] :
     AddSubgroup ((X → M) × (G → M)) where
@@ -89,8 +101,8 @@ theorem mem_trivializedCocycles_iff {p : (X → M) × (G → M)} :
     p ∈ trivializedCocycles X I M ↔ Continuous p.2 ∧ (∀ g ∈ I, p.2 g = 0) ∧
       ∀ g x, g • p.1 x = p.1 (g • x) + p.2 g := (Iff.rfl)
 
-/-- The trivialised cocycles are finite in number, and their count is at most the `k`-th
-power of the coefficient group order. This excludes the infinite case of `Nat.card`. -/
+/-- The trivialised cocycles are finite in number, and their count is at most the {lean}`k`-th
+power of the coefficient group order. This excludes the infinite case of {name}`Nat.card`. -/
 def HasFewTrivializedCocycles (X : Type*) [MulAction G X] (I : Set G) (M : Type*)
     [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M] [DistribMulAction G M]
     (k : ℕ) : Prop :=
@@ -112,16 +124,17 @@ theorem ext {p q : trivializedCocycles X I M} (h₁ : p.val.1 = q.val.1) (h₂ :
 theorem continuous_val_snd (p : trivializedCocycles X I M) : Continuous p.val.2 :=
   p.property.1
 
-/-- The cocycle component of a trivialised cocycle vanishes on `I`. -/
+/-- The cocycle component of a trivialised cocycle vanishes on {lean}`I`. -/
 theorem snd_eq_zero (p : trivializedCocycles X I M) {g : G} (hg : g ∈ I) : p.val.2 g = 0 :=
   p.property.2.1 g hg
 
-/-- The trivialisation law `g • f x = f (g • x) + z g` of a trivialised cocycle `(f, z)`. -/
+/-- The trivialisation law $`g \cdot f x = f (g \cdot x) + z g` of a trivialised cocycle $`(f, z)`.
+-/
 theorem smul_fst (p : trivializedCocycles X I M) (g : G) (x : X) :
     g • p.val.1 x = p.val.1 (g • x) + p.val.2 g :=
   p.property.2.2 g x
 
-/-- On a nonempty `G`-set, comparing the trivialisation identities for `g`, `h` and `gh`
+/-- On a nonempty {lean}`G`-set, comparing the trivialisation identities for $`g`, $`h` and $`gh`
 gives the cocycle identity for the second component. -/
 theorem snd_mem_Z1 [Nonempty X] (p : trivializedCocycles X I M) :
     p.val.2 ∈ Z1 G M := by
@@ -229,7 +242,7 @@ private theorem natCard_eq_natCard_mul_natCard_coeff : Nat.card N = Nat.card M *
 include hu hv he hs hM hP
 
 /-- In a short exact sequence of coefficients, if the outer terms have few trivialised cocycles
-with exponent `k`, so has the middle term. -/
+with exponent {lean}`k`, so has the middle term. -/
 theorem hasFewTrivializedCocycles_of_exact : HasFewTrivializedCocycles X I N k := by
   obtain ⟨hM₀, hM₁⟩ := hasFewTrivializedCocycles_iff.mp hM
   obtain ⟨hP₀, hP₁⟩ := hasFewTrivializedCocycles_iff.mp hP
@@ -258,7 +271,7 @@ private theorem natCard_range_eq_pow_of_exact
   exact (mul_eq_mul_iff_eq_and_eq_of_pos' hM₁ hbound (hM₀.trans_le hM₁) hr₀).mp hN
 
 /-- In a short exact sequence of coefficients whose outer terms have few trivialised cocycles with
-exponent `k`, if the middle bound is attained then both outer bounds are attained. -/
+exponent {lean}`k`, if the middle bound is attained then both outer bounds are attained. -/
 theorem natCard_eq_pow_of_exact (hN : Nat.card (trivializedCocycles X I N) = Nat.card N ^ k) :
     Nat.card (trivializedCocycles X I M) = Nat.card M ^ k ∧
       Nat.card (trivializedCocycles X I P) = Nat.card P ^ k := by
@@ -270,7 +283,7 @@ theorem natCard_eq_pow_of_exact (hN : Nat.card (trivializedCocycles X I N) = Nat
   exact AddSubgroup.card_le_card_addGroup _
 
 /-- In a short exact sequence of coefficients whose outer terms have few trivialised cocycles with
-exponent `k`, if the middle bound is attained then every trivialised cocycle of the right term
+exponent {lean}`k`, if the middle bound is attained then every trivialised cocycle of the right term
 lifts to the middle term. -/
 theorem map_surjective_of_natCard_eq_pow
     (hN : Nat.card (trivializedCocycles X I N) = Nat.card N ^ k) :
@@ -292,10 +305,11 @@ variable {G : Type*} [Group G] [TopologicalSpace G] {X M : Type*} [MulAction G X
   [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M] [DistribMulAction G M]
   {I : Set G}
 
-/-- Let the points `x i` represent the `G`-orbits of `X`, and let `z` be a continuous cocycle
-vanishing on `I`. If `z g = g • m i - m i` for every `g` in the stabiliser of `x i`, then `z` has
-a trivialisation `f` on all of `X` with `f (x i) = m i`. The other values are forced: for
-`y = s • x i`, `f y = s • m i - z s`. -/
+/-- Let the points $`x(i)` represent the {lean}`G`-orbits of {lean}`X`, and let {lean}`z` be a
+continuous cocycle vanishing on {lean}`I`. If $`z g = g \cdot m i - m i` for every $`g` in the
+stabiliser of $`x(i)`, then {lean}`z` has a trivialisation $`f` on all of {lean}`X` with
+$`f(x(i)) = m(i)`. The other values are forced: for $`y = s \cdot x i`, $`f y = s \cdot m i - z s`.
+-/
 theorem exists_mem_of_bijective_orbitRel {ι : Sort*} {x : ι → X}
     (hx : Function.Bijective (Quotient.mk (orbitRel G X) ∘ x)) {z : G → M} (hz : z ∈ Z1 G M)
     (hI : ∀ g ∈ I, z g = 0) (m : ι → M)

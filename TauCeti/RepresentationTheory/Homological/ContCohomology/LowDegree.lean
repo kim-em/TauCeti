@@ -14,111 +14,148 @@ public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle.T
 
 import Mathlib.Tactic.Abel
 import TauCeti.Topology.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The explicit low-degree complex of continuous cochains
 
-Continuous cochain cohomology of a topological group `G` acting on a topological module `M` is
+Continuous cochain cohomology of a topological group $`G` acting on a topological module $`M` is
 computed in low degrees by an explicit complex of *plain functions carrying continuity as a
-predicate*: `C¹` is the additive subgroup of continuous elements of `G → M` and `C²` the
-subgroup of continuous elements of `G × G → M`. This file builds that complex, its differentials,
-its cocycles and coboundaries, and the three low-degree cohomology groups
+predicate*: $`C^1` is the additive subgroup of continuous elements of $`G \to M` and $`C^2` the
+subgroup of continuous elements of $`G \times G \to M`. This file builds that complex, its
+differentials, its cocycles and coboundaries, and the three low-degree cohomology groups
 
-```text
+```
 H⁰(G, M) = M^G,   H¹(G, M) = Z¹/B¹,   H²(G, M) = Z²/B².
 ```
 
 ## Main definitions
 
-* `TauCeti.ContCohomology.C1`, `TauCeti.ContCohomology.C2`: the continuous cochains.
-* `TauCeti.ContCohomology.d0`, `d1`, `d2`: the inhomogeneous differentials, as additive
+* {forward}`TauCeti.ContCohomology.C1`, {forward}`TauCeti.ContCohomology.C2`: the continuous
+  cochains.
+* {forward}`TauCeti.ContCohomology.d0`, {forward (full := TauCeti.ContCohomology.d1)}`d1`,
+  {forward (full := TauCeti.ContCohomology.d2)}`d2`: the inhomogeneous differentials, as additive
   homomorphisms of the ambient function groups.
-* `TauCeti.ContCohomology.Z1`, `Z2`: the continuous cocycles, `Cⁱ ⊓ ker dⁱ`.
-* `TauCeti.ContCohomology.B1`, `B2`: the coboundaries, `range d⁰` and the image `d¹(C¹)` of the
-  *continuous* `1`-cochains.
-* `TauCeti.ContCohomology.H0`, `H1`, `H2`, their class maps `H1pi`, `H2pi`, and the discrete
-  carriers `DiscreteH1`, `DiscreteH2` used by the comparison with canonical cohomology, together
-  with their identifications `discreteH1Equiv`, `discreteH2Equiv` with `H1` and `H2`.
-* `TauCeti.ContCohomology.sumCocycle`: the additive map sending a finite-group `2`-cocycle to
-  the invariant obtained by summing it over its first argument.
-* `TauCeti.ContCohomology.explicitMap0`: the compatible-pair pullback on the explicit degree-zero
-  carrier, with `TauCeti.ContCohomology.explicitRes0` and `explicitCoeff0` its two named
-  instances.
+* {forward}`TauCeti.ContCohomology.Z1`, {forward (full := TauCeti.ContCohomology.Z2)}`Z2`: the
+  continuous cocycles, $`C^i \sqcap \ker d^i`.
+* {forward}`TauCeti.ContCohomology.B1`, {forward (full := TauCeti.ContCohomology.B2)}`B2`: the
+  coboundaries, $`\operatorname{range} d^0` and the image $`d^1(C^1)` of the _continuous_
+  $`1`-cochains.
+* {forward}`TauCeti.ContCohomology.H0`, {forward (full := TauCeti.ContCohomology.H1)}`H1`,
+  {forward (full := TauCeti.ContCohomology.H2)}`H2`, their class maps
+  {forward (full := TauCeti.ContCohomology.H1pi)}`H1pi`,
+  {forward (full := TauCeti.ContCohomology.H2pi)}`H2pi`, and the discrete carriers
+  {forward (full := TauCeti.ContCohomology.DiscreteH1)}`DiscreteH1`,
+  {forward (full := TauCeti.ContCohomology.DiscreteH2)}`DiscreteH2` used by the comparison with
+  canonical cohomology, together with their identifications
+  {forward (full := TauCeti.ContCohomology.discreteH1Equiv)}`discreteH1Equiv`,
+  {forward (full := TauCeti.ContCohomology.discreteH2Equiv)}`discreteH2Equiv` with
+  {forward (full := TauCeti.ContCohomology.H1)}`H1` and
+  {forward (full := TauCeti.ContCohomology.H2)}`H2`.
+* {forward}`TauCeti.ContCohomology.sumCocycle`: the additive map sending a finite-group $`2`-cocycle
+  to the invariant obtained by summing it over its first argument.
+* {forward}`TauCeti.ContCohomology.explicitMap0`: the compatible-pair pullback on the explicit
+  degree-zero carrier, with {forward}`TauCeti.ContCohomology.explicitRes0` and
+  {forward (full := TauCeti.ContCohomology.explicitCoeff0)}`explicitCoeff0` its two named instances.
 
 ## Main statements
 
-* `TauCeti.ContCohomology.d1_comp_d0` and `TauCeti.ContCohomology.d2_comp_d1`: `d ∘ d = 0`.
-* `TauCeti.ContCohomology.B1_le_Z1` and `TauCeti.ContCohomology.B2_le_Z2`: the form of `d ∘ d = 0`
-  that the two quotients need, coboundaries being continuous.
-* `TauCeti.ContCohomology.mem_Z1_of_injective_comp_mem_Z1` and `mem_Z2_of_injective_comp_mem_Z2`:
+* {forward}`TauCeti.ContCohomology.d1_comp_d0` and {forward}`TauCeti.ContCohomology.d2_comp_d1`:
+  $`d \circ d = 0`.
+* {forward}`TauCeti.ContCohomology.B1_le_Z1` and {forward}`TauCeti.ContCohomology.B2_le_Z2`: the
+  form of $`d \circ d = 0` that the two quotients need, coboundaries being continuous.
+* {forward}`TauCeti.ContCohomology.mem_Z1_of_injective_comp_mem_Z1` and
+  {forward (full := TauCeti.ContCohomology.mem_Z2_of_injective_comp_mem_Z2)}`mem_Z2_of_injective_comp_mem_Z2`:
   continuous cocycles descend along an injective equivariant map into a discrete module, whatever
-  the topology of the source, with `mem_Z1_of_injective_comp_eq_d0` and
-  `mem_Z2_of_injective_comp_eq_d1` their forms over a coboundary.
-* `TauCeti.ContCohomology.subsingleton_H1_of_subsingleton` and
-  `subsingleton_H2_of_subsingleton`: a trivial group has vanishing `H¹` and `H²`.
-* `TauCeti.ContCohomology.subsingleton_H1_of_subsingleton_coefficients` and
-  `subsingleton_H2_of_subsingleton_coefficients`: a zero coefficient group has vanishing `H¹` and
-  `H²`.
-* `TauCeti.ContCohomology.nsmul_H1_eq_zero` and `nsmul_H2_eq_zero`: `H¹(G, M)` and `H²(G, M)`
-  are killed by whatever kills the coefficients `M`.
-* `TauCeti.ContCohomology.natCard_nsmul_H1_eq_zero` and `natCard_nsmul_H2_eq_zero`: `H¹(G, M)` and
-  `H²(G, M)` are killed by `Nat.card G`.
-* `TauCeti.ContCohomology.H1EquivOfSmulEqSelf`: for a trivial action, `H¹(G, M)` is the group of
-  continuous homomorphisms `G →ₜ* Multiplicative M`. This is the statement that makes `H¹` of a
-  profinite group computable, and it is false without continuity.
+  the topology of the source, with
+  {forward (full := TauCeti.ContCohomology.mem_Z1_of_injective_comp_eq_d0)}`mem_Z1_of_injective_comp_eq_d0`
+  and
+  {forward (full := TauCeti.ContCohomology.mem_Z2_of_injective_comp_eq_d1)}`mem_Z2_of_injective_comp_eq_d1`
+  their forms over a coboundary.
+* {forward}`TauCeti.ContCohomology.subsingleton_H1_of_subsingleton` and
+  {forward (full := TauCeti.ContCohomology.subsingleton_H2_of_subsingleton)}`subsingleton_H2_of_subsingleton`:
+  a trivial group has vanishing $`H^1` and $`H^2`.
+* {forward}`TauCeti.ContCohomology.subsingleton_H1_of_subsingleton_coefficients` and
+  {forward (full := TauCeti.ContCohomology.subsingleton_H2_of_subsingleton_coefficients)}`subsingleton_H2_of_subsingleton_coefficients`:
+  a zero coefficient group has vanishing $`H^1` and $`H^2`.
+* {forward}`TauCeti.ContCohomology.nsmul_H1_eq_zero` and
+  {forward (full := TauCeti.ContCohomology.nsmul_H2_eq_zero)}`nsmul_H2_eq_zero`: $`H^1(G, M)` and
+  $`H^2(G, M)` are killed by whatever kills the coefficients $`M`.
+* {forward}`TauCeti.ContCohomology.natCard_nsmul_H1_eq_zero` and
+  {forward (full := TauCeti.ContCohomology.natCard_nsmul_H2_eq_zero)}`natCard_nsmul_H2_eq_zero`:
+  $`H^1(G, M)` and $`H^2(G, M)` are killed by {forward_lean}`Nat.card G`.
+* {forward}`TauCeti.ContCohomology.H1EquivOfSmulEqSelf`: for a trivial action, $`H^1(G, M)` is the
+  group of continuous homomorphisms from $`G` to $`M` (a {name}`ContinuousMonoidHom` into
+  {name}`Multiplicative` $`M`). This is the statement that makes $`H^1` of a profinite group
+  computable, and it is false without continuity.
 
 ## Implementation notes
 
 The differentials and the cocycle identities follow the conventions of Mathlib's
-`Mathlib/RepresentationTheory/Homological/GroupCohomology/LowDegree.lean`:
+{module}`Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree`:
 
-```text
+```
 (d⁰ m) g       = g • m - m,
 (d¹ f) (g, h)  = g • f h - f (g * h) + f g,
 (d² f) (g, h, j) = g • f (h, j) - f (g * h, j) + f (g, h * j) - f (g, h).
 ```
 
 The cocycle conditions are spelled by Mathlib's unbundled predicates
-`groupCohomology.IsCocycle₁` and `groupCohomology.IsCocycle₂`, and
-`TauCeti.ContCohomology.d1_apply_eq_zero_iff` and `d2_apply_eq_zero_iff` identify them with the
-vanishing of the differentials, so that `Zⁱ = Cⁱ ⊓ ker dⁱ` — which is how `Z1` and `Z2` are
-*defined*, taking their closure under the group operations from `AddMonoidHom.ker` — is stated in
-that spelling by `mem_Z1_iff` and `mem_Z2_iff`.
+{name}`groupCohomology.IsCocycle₁` and {name}`groupCohomology.IsCocycle₂`, and
+{forward}`TauCeti.ContCohomology.d1_apply_eq_zero_iff` and
+{forward (full := TauCeti.ContCohomology.d2_apply_eq_zero_iff)}`d2_apply_eq_zero_iff` identify them
+with the vanishing of the differentials, so that $`Z^i = C^i \sqcap \ker d^i` — which is how
+{forward (full := TauCeti.ContCohomology.Z1)}`Z1` and
+{forward (full := TauCeti.ContCohomology.Z2)}`Z2` are _defined_, taking their closure under the
+group operations from {name}`AddMonoidHom.ker` — is stated in that spelling by
+{forward (full := TauCeti.ContCohomology.mem_Z1_iff)}`mem_Z1_iff` and
+{forward (full := TauCeti.ContCohomology.mem_Z2_iff)}`mem_Z2_iff`.
 
-Mathlib's bundled `groupCohomology.cocycles₁` and `cocycles₂` are *not* reused here: Mathlib's
-low-degree group cohomology API states them for `Rep k G` with `k` and `G` in a single universe
-(its binders are `{k G : Type u}`), and the coefficient modules of a profinite group have to be
-allowed to live in the group's universe with a small coefficient ring such as `ℤ`. The unbundled
-`IsCocycle₁`/`IsCocycle₂` predicates, which Mathlib provides for exactly this purpose, carry no
-such constraint and are consumed directly. The cochain groups themselves are Mathlib's
-`continuousAddSubgroup`.
+Mathlib's bundled {name}`groupCohomology.cocycles₁` and
+{name (full := groupCohomology.cocycles₂)}`cocycles₂` are _not_ reused here: Mathlib's low-degree
+group cohomology API states them for {name}`Rep` over $`k` and $`G` with $`k` and $`G` in a single
+universe (both are bound with the same universe variable), and the coefficient modules of a
+profinite group have to be allowed to live in the group's universe with a small coefficient ring
+such as $`\mathbb{Z}`. The unbundled predicates
+{name (full := groupCohomology.IsCocycle₁)}`IsCocycle₁` and
+{name (full := groupCohomology.IsCocycle₂)}`IsCocycle₂`, which Mathlib provides for exactly this
+purpose, carry no such constraint and are consumed directly. The cochain groups themselves are
+Mathlib's {name}`continuousAddSubgroup`.
 
 The trivial-action results are the continuous analogues of Mathlib's
-`groupCohomology.cocycles₁IsoOfIsTrivial`, `groupCohomology.coboundaries₁_eq_bot_of_isTrivial` and
-`groupCohomology.H1IsoOfIsTrivial`, in the same order and with the same proof plan; they are
-restated for the unbundled classes because the Mathlib versions are stated for `Rep k G`.
+{name}`groupCohomology.cocycles₁IsoOfIsTrivial`,
+{name}`groupCohomology.coboundaries₁_eq_bot_of_isTrivial` and
+{name}`groupCohomology.H1IsoOfIsTrivial`, in the same order and with the same proof plan; they are
+restated for the unbundled classes because the Mathlib versions are stated for {name}`Rep` over $`k`
+and $`G`.
 
-Cochains are not normalised. The identities at the unit, `f 1 = 0` in degree `1` and
-`f (1, g) = f (1, 1)`, `f (g, 1) = g • f (1, 1)` in degree `2`, are the lemmas
-`map_one_of_mem_Z1`, `map_one_fst_of_mem_Z2` and `map_one_snd_of_mem_Z2`, never definitional
-conditions.
+Cochains are not normalised. The identities at the unit, $`f(1) = 0` in degree $`1` and
+$`f(1, g) = f(1, 1)`, $`f (g, 1) = g \cdot f (1, 1)` in degree $`2`, are the lemmas
+{forward (full := TauCeti.ContCohomology.map_one_of_mem_Z1)}`map_one_of_mem_Z1`,
+{forward (full := TauCeti.ContCohomology.map_one_fst_of_mem_Z2)}`map_one_fst_of_mem_Z2` and
+{forward (full := TauCeti.ContCohomology.map_one_snd_of_mem_Z2)}`map_one_snd_of_mem_Z2`, never
+definitional conditions.
 
-`H1` and `H2` divide `Z¹` and `Z²` by the coboundaries *viewed inside the cocycles*, in the
-`AddSubgroup.addSubgroupOf` spelling, so that no proof term enters either quotient subgroup. Each
-carrier retains a continuous unital monoid action through `TauCeti.ContCohomology.B1_le_Z1`,
-respectively `B2_le_Z2`, so the subgroup divided out is always the whole of
-`B¹`, respectively `B²`, and never the intersection `B ⊓ Z` that `addSubgroupOf` would cut out at a
-weaker generality; `AddSubgroup.map_addSubgroupOf_eq_of_le` turns those inclusions into that
-identity whenever a consumer needs it spelled out. The two carriers therefore sit in separate
-sections:
-`H¹` needs `G` to be a monoid acting continuously, and `H²` needs a continuous multiplication on
-`G` besides, because `d¹` has to preserve continuity for `B² = d¹(C¹)` to consist of cocycles.
+{forward (full := TauCeti.ContCohomology.H1)}`H1` and
+{forward (full := TauCeti.ContCohomology.H2)}`H2` divide $`Z^1` and $`Z^2` by the coboundaries
+_viewed inside the cocycles_, in the {name}`AddSubgroup.addSubgroupOf` spelling, so that no proof
+term enters either quotient subgroup. Each carrier retains a continuous unital monoid action through
+{forward}`TauCeti.ContCohomology.B1_le_Z1`, respectively
+{forward (full := TauCeti.ContCohomology.B2_le_Z2)}`B2_le_Z2`, so the subgroup divided out is always
+the whole of $`B^1`, respectively $`B^2`, and never the intersection $`B \sqcap Z` that
+{name (full := AddSubgroup.addSubgroupOf)}`addSubgroupOf` would cut out at a weaker generality;
+{name}`AddSubgroup.map_addSubgroupOf_eq_of_le` turns those inclusions into that identity whenever a
+consumer needs it spelled out. The two carriers therefore sit in separate sections: $`H^1` needs
+$`G` to be a monoid acting continuously, and $`H^2` needs a continuous multiplication on $`G`
+besides, because $`d^1` has to preserve continuity for $`B^2 = d^1(C^1)` to consist of cocycles.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Ch. I, §2: the
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Ch. I, §2: the
   cohomology of a profinite group computed by the inhomogeneous complex of continuous cochains,
-  which is the complex built here in degrees `≤ 2`.
+  which is the complex built here in degrees $`\le 2`.
 -/
 
 public section
@@ -132,36 +169,36 @@ section Cochains
 variable (G : Type u) [TopologicalSpace G]
   (M : Type v) [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
 
-/-- The continuous `1`-cochains: the additive subgroup of continuous elements of `G → M`.
+/-- The continuous $`1`-cochains: the additive subgroup of continuous elements of $`G \to M`.
 
-Continuity is a predicate on a plain function rather than a bundled `C(G, M)`, matching the shape
-of Mathlib's `groupCohomology.cocycles₁ : Submodule k (G → A)`. -/
+Continuity is a predicate on a plain function rather than a bundled $`C(G, M)`, matching the shape
+of Mathlib's {name}`groupCohomology.cocycles₁`, a {name}`Submodule` over $`k` of $`G \to A`. -/
 def C1 : AddSubgroup (G → M) := continuousAddSubgroup G M
 
-/-- The continuous `2`-cochains: the continuous `1`-cochains of the domain `G × G`. -/
+/-- The continuous $`2`-cochains: the continuous $`1`-cochains of the domain $`G \times G`. -/
 def C2 : AddSubgroup (G × G → M) := C1 (G × G) M
 
 variable {G M}
 
-/-- Membership in `C¹` is continuity. -/
+/-- Membership in $`C^1` is continuity. -/
 @[simp]
 theorem mem_C1_iff {f : G → M} : f ∈ C1 G M ↔ Continuous f := (Iff.rfl)
 
-/-- Membership in `C²` is continuity. -/
+/-- Membership in $`C^2` is continuity. -/
 @[simp]
 theorem mem_C2_iff {f : G × G → M} : f ∈ C2 G M ↔ Continuous f := mem_C1_iff
 
-/-- The degree-`2` cochains are the degree-`1` cochains of `G × G`. This is how `C²` is defined,
-but the definition is not exposed outside this file, so the identity is recorded as a theorem for
-consumers that have to move between the two spellings. -/
+/-- The degree-$`2` cochains are the degree-$`1` cochains of $`G \times G`. This is how $`C^2` is
+defined, but the definition is not exposed outside this file, so the identity is recorded as a
+theorem for consumers that have to move between the two spellings. -/
 theorem C2_eq_C1 : C2 G M = C1 (G × G) M := (rfl)
 
-/-- Over a discrete group every `1`-cochain is continuous. -/
+/-- Over a discrete group every $`1`-cochain is continuous. -/
 @[simp]
 theorem C1_eq_top [DiscreteTopology G] : C1 G M = ⊤ :=
   (AddSubgroup.eq_top_iff' _).2 fun _ => mem_C1_iff.2 continuous_of_discreteTopology
 
-/-- Over a discrete group every `2`-cochain is continuous: `G × G` is discrete too. -/
+/-- Over a discrete group every $`2`-cochain is continuous: $`G \times G` is discrete too. -/
 @[simp]
 theorem C2_eq_top [DiscreteTopology G] : C2 G M = ⊤ := C1_eq_top (G := G × G) (M := M)
 
@@ -171,44 +208,45 @@ section Differentials
 
 section Degree0
 
-/-! Degree `0` needs nothing of `G` but a distributive scalar action. -/
+/-! Degree $`0` needs nothing of $`G` but a distributive scalar action. -/
 
 variable (G : Type u) (M : Type v) [AddCommGroup M] [DistribSMul G M]
 
-/-- The degree-`0` differential `(d⁰ m) g = g • m - m`. -/
+/-- The degree-$`0` differential $`(d^0 m) g = g \cdot m - m`. -/
 def d0 : M →+ (G → M) where
   toFun m := fun g => g • m - m
   map_zero' := by ext g; simp
   map_add' m m' := by ext g; simp only [Pi.add_apply, smul_add]; abel
 
-/-- The `1`-coboundaries `B¹ = range d⁰`, defined as an algebraic range. Under a continuous
-action, `TauCeti.ContCohomology.B1_le_C1` shows that these cochains are continuous. -/
+/-- The $`1`-coboundaries $`B^1 = \operatorname{range} d^0`, defined as an algebraic range. Under a
+continuous action, {forward}`TauCeti.ContCohomology.B1_le_C1` shows that these cochains are
+continuous. -/
 def B1 : AddSubgroup (G → M) := (d0 G M).range
 
-/-- The image of `d⁰` is `B¹`. -/
+/-- The image of $`d^0` is $`B^1`. -/
 theorem range_d0 : (d0 G M).range = B1 G M := (rfl)
 
 variable {G M}
 
-/-- The defining formula for `d⁰`. -/
+/-- The defining formula for $`d^0`. -/
 @[simp]
 theorem d0_apply (m : M) (g : G) : d0 G M m g = g • m - m := (rfl)
 
-/-- An equivariant additive map commutes with the degree-`0` differential. -/
+/-- An equivariant additive map commutes with the degree-$`0` differential. -/
 theorem map_d0_apply {N : Type w} [AddCommGroup N] [DistribSMul G N] (φ : M →+ N)
     (hφ : ∀ (g : G) (m : M), φ (g • m) = g • φ m) (m : M) (g : G) :
     φ (d0 G M m g) = d0 G N (φ m) g := by
   simp only [d0_apply, map_sub, hφ]
 
-/-- Membership in `B¹` is Mathlib's unbundled `1`-coboundary condition. -/
+/-- Membership in $`B^1` is Mathlib's unbundled $`1`-coboundary condition. -/
 @[simp]
 theorem mem_B1_iff {f : G → M} : f ∈ B1 G M ↔ groupCohomology.IsCoboundary₁ f := by
   simp only [B1, AddMonoidHom.mem_range, groupCohomology.IsCoboundary₁, funext_iff, d0_apply]
 
-/-- The introduction rule for `B¹`: every `d⁰`-image is a `1`-coboundary.
+/-- The introduction rule for $`B^1`: every $`d^0`-image is a $`1`-coboundary.
 
-This is deliberately not `@[simp]`: `mem_B1_iff` already rewrites the left-hand side to
-`groupCohomology.IsCoboundary₁ (d0 G M m)`. -/
+This is deliberately not {attr}`@[simp]`: {name}`mem_B1_iff` already rewrites the left-hand side to
+{lean}`groupCohomology.IsCoboundary₁ (d0 G M m)`. -/
 theorem d0_mem_B1 (m : M) : d0 G M m ∈ B1 G M :=
   AddMonoidHom.mem_range.2 ⟨m, rfl⟩
 
@@ -217,11 +255,11 @@ section TrivialAction
 variable (htriv : ∀ (g : G) (m : M), g • m = m)
 include htriv
 
-/-- For a trivial action `d⁰` vanishes. -/
+/-- For a trivial action $`d^0` vanishes. -/
 theorem d0_eq_zero_of_smul_eq_self : d0 G M = 0 :=
   AddMonoidHom.ext fun m => funext fun g => by simp [htriv g m]
 
-/-- For a trivial action there are no nonzero `1`-coboundaries. -/
+/-- For a trivial action there are no nonzero $`1`-coboundaries. -/
 theorem B1_eq_bot_of_smul_eq_self : B1 G M = ⊥ :=
   AddMonoidHom.range_eq_bot_iff.2 (d0_eq_zero_of_smul_eq_self htriv)
 
@@ -231,20 +269,20 @@ end Degree0
 
 section CocycleConditions
 
-/-! The higher differentials and the cocycle conditions they cut out need a multiplication on `G`
-and no more, which is the level at which Mathlib states `groupCohomology.IsCocycle₁` and
-`IsCocycle₂`. -/
+/-! The higher differentials and the cocycle conditions they cut out need a multiplication on $`G`
+and no more, which is the level at which Mathlib states {name}`groupCohomology.IsCocycle₁` and
+{name (full := groupCohomology.IsCocycle₂)}`IsCocycle₂`. -/
 
 variable (G : Type u) [Mul G] (M : Type v) [AddCommGroup M] [DistribSMul G M]
 
-/-- The degree-`1` differential `(d¹ f) (g, h) = g • f h - f (g * h) + f g`. -/
+/-- The degree-$`1` differential $`(d^1(f))(g, h) = g \cdot f(h) - f(g \cdot h) + f(g)`. -/
 def d1 : (G → M) →+ (G × G → M) where
   toFun f := fun q => q.1 • f q.2 - f (q.1 * q.2) + f q.1
   map_zero' := by ext q; simp
   map_add' f f' := by ext q; simp only [Pi.add_apply, smul_add]; abel
 
-/-- The degree-`2` differential
-`(d² f) (g, h, j) = g • f (h, j) - f (g * h, j) + f (g, h * j) - f (g, h)`. -/
+/-- The degree-$`2` differential
+$`(d^2(f))(g, h, j) = g \cdot f(h, j) - f(g \cdot h, j) + f(g, h \cdot j) - f(g, h)`. -/
 def d2 : (G × G → M) →+ (G × G × G → M) where
   toFun f := fun q => q.1 • f (q.2.1, q.2.2) - f (q.1 * q.2.1, q.2.2) + f (q.1, q.2.1 * q.2.2)
     - f (q.1, q.2.1)
@@ -253,30 +291,30 @@ def d2 : (G × G → M) →+ (G × G × G → M) where
 
 variable {G M}
 
-/-- The defining formula for `d¹`. -/
+/-- The defining formula for $`d^1`. -/
 @[simp]
 theorem d1_apply (f : G → M) (g h : G) : d1 G M f (g, h) = g • f h - f (g * h) + f g := (rfl)
 
-/-- An equivariant additive map commutes with the degree-`1` differential. -/
+/-- An equivariant additive map commutes with the degree-$`1` differential. -/
 theorem map_d1_apply {N : Type w} [AddCommGroup N] [DistribSMul G N] (φ : M →+ N)
     (hφ : ∀ (g : G) (m : M), φ (g • m) = g • φ m) (f : G → M) (g h : G) :
     φ (d1 G M f (g, h)) = d1 G N (fun x => φ (f x)) (g, h) := by
   simp only [d1_apply, map_add, map_sub, hφ]
 
-/-- The defining formula for `d²`. -/
+/-- The defining formula for $`d^2`. -/
 @[simp]
 theorem d2_apply (f : G × G → M) (g h j : G) :
     d2 G M f (g, h, j) = g • f (h, j) - f (g * h, j) + f (g, h * j) - f (g, h) := (rfl)
 
-/-- A `1`-cochain is killed by `d¹` exactly when it is a `1`-cocycle. Together with Mathlib's
-`AddMonoidHom.mem_ker` this is the description of `ker d¹` that `Z¹` is built from. -/
+/-- A $`1`-cochain is killed by $`d^1` exactly when it is a $`1`-cocycle. Together with Mathlib's
+{name}`AddMonoidHom.mem_ker` this is the description of $`\ker d^1` that $`Z^1` is built from. -/
 @[simp]
 theorem d1_apply_eq_zero_iff {f : G → M} :
     d1 G M f = 0 ↔ groupCohomology.IsCocycle₁ f := by
   simp only [funext_iff, Prod.forall, groupCohomology.IsCocycle₁, d1_apply, Pi.zero_apply]
   exact forall₂_congr fun g h => by rw [sub_add_eq_add_sub, sub_eq_zero, eq_comm]
 
-/-- A `2`-cochain is killed by `d²` exactly when it is a `2`-cocycle. -/
+/-- A $`2`-cochain is killed by $`d^2` exactly when it is a $`2`-cocycle. -/
 @[simp]
 theorem d2_apply_eq_zero_iff {f : G × G → M} :
     d2 G M f = 0 ↔ groupCohomology.IsCocycle₂ f := by
@@ -289,13 +327,13 @@ end CocycleConditions
 
 section ComplexDegreeZero
 
-/-! `d¹ ∘ d⁰ = 0` needs only an associative scalar action, without a unit or associativity
-of the multiplication on `G`. -/
+/-! $`d^1 \circ d^0 = 0` needs only an associative scalar action, without a unit or associativity
+of the multiplication on $`G`. -/
 
 variable (G : Type u) [Mul G] (M : Type v) [AddCommGroup M] [DistribSMul G M]
   [IsScalarTower G G M]
 
-/-- `d¹ ∘ d⁰ = 0`. -/
+/-- $`d^1 \circ d^0 = 0`. -/
 theorem d1_comp_d0 : (d1 G M).comp (d0 G M) = 0 := by
   refine AddMonoidHom.ext fun m => funext fun q => ?_
   obtain ⟨g, h⟩ := q
@@ -305,7 +343,7 @@ theorem d1_comp_d0 : (d1 G M).comp (d0 G M) = 0 := by
 
 variable {G M}
 
-/-- `d¹ ∘ d⁰ = 0`, evaluated at a `0`-cochain. -/
+/-- $`d^1 \circ d^0 = 0`, evaluated at a $`0`-cochain. -/
 @[simp]
 theorem d1_comp_d0_apply (m : M) : d1 G M (d0 G M m) = 0 :=
   DFunLike.congr_fun (d1_comp_d0 G M) m
@@ -314,12 +352,12 @@ end ComplexDegreeZero
 
 section ComplexDegreeOne
 
-/-! `d² ∘ d¹ = 0` additionally needs associativity of the multiplication on `G`. -/
+/-! $`d^2 \circ d^1 = 0` additionally needs associativity of the multiplication on $`G`. -/
 
 variable (G : Type u) [Semigroup G] (M : Type v) [AddCommGroup M] [DistribSMul G M]
   [IsScalarTower G G M]
 
-/-- `d² ∘ d¹ = 0`. -/
+/-- $`d^2 \circ d^1 = 0`. -/
 theorem d2_comp_d1 : (d2 G M).comp (d1 G M) = 0 := by
   refine AddMonoidHom.ext fun f => funext fun q => ?_
   obtain ⟨g, h, j⟩ := q
@@ -330,7 +368,7 @@ theorem d2_comp_d1 : (d2 G M).comp (d1 G M) = 0 := by
 
 variable {G M}
 
-/-- `d² ∘ d¹ = 0`, evaluated at a `1`-cochain. -/
+/-- $`d^2 \circ d^1 = 0`, evaluated at a $`1`-cochain. -/
 @[simp]
 theorem d2_comp_d1_apply (f : G → M) : d2 G M (d1 G M f) = 0 :=
   DFunLike.congr_fun (d2_comp_d1 G M) f
@@ -341,14 +379,14 @@ section Invariants
 
 variable (G : Type u) [Monoid G] (M : Type v) [AddCommGroup M] [DistribMulAction G M]
 
-/-- Degree `0` of the explicit complex: the invariants `M^G`. Unlike `H¹` and `H²` this is a
-subgroup and not a quotient. It is named because the low-degree corestriction, the connecting
-maps and the `(0, q)` and `(q, 0)` cup shapes all need a degree-`0` carrier to be stated
-against. Membership is exposed by Mathlib's `FixedPoints.mem_addSubgroup`, which applies directly
-to this abbreviation. -/
+/-- Degree $`0` of the explicit complex: the invariants $`M^G`. Unlike $`H^1` and $`H^2` this is a
+subgroup and not a quotient. It is named because the low-degree corestriction, the connecting maps
+and the $`(0, q)` and $`(q, 0)` cup shapes all need a degree-$`0` carrier to be stated against.
+Membership is exposed by Mathlib's {name}`FixedPoints.mem_addSubgroup`, which applies directly to
+this abbreviation. -/
 abbrev H0 : AddSubgroup M := FixedPoints.addSubgroup G M
 
-/-- The kernel of `d⁰` is the group of invariants `H⁰(G, M)`. -/
+/-- The kernel of $`d^0` is the group of invariants $`H^0(G, M)`. -/
 theorem ker_d0 : (d0 G M).ker = H0 G M := by
   ext m
   simp only [AddMonoidHom.mem_ker, FixedPoints.mem_addSubgroup, funext_iff, d0_apply,
@@ -356,7 +394,7 @@ theorem ker_d0 : (d0 G M).ker = H0 G M := by
 
 variable {G M}
 
-/-- For a trivial action `H⁰(G, M) = M`. -/
+/-- For a trivial action $`H^0(G, M) = M`. -/
 theorem H0_eq_top_of_smul_eq_self (htriv : ∀ (g : G) (m : M), g • m = m) : H0 G M = ⊤ :=
   eq_top_iff.2 fun m _ => (FixedPoints.mem_addSubgroup G M m).2 fun g => htriv g m
 
@@ -369,13 +407,17 @@ compatible pair needs neither inverses in the acting monoids nor a topology anyw
 
 variable (G : Type u) [Monoid G] (M : Type v) [AddCommGroup M] [DistribMulAction G M]
 
-/-- **The compatible-pair pullback in degree zero.** A monoid homomorphism `φ : H →* G` together
-with an additive map `f : M →+ N` satisfying `f (φ h • m) = h • f m` carries the `G`-invariants of
-`M` into the `H`-invariants of `N`. This is the degree-zero counterpart of
-`TauCeti.ContCohomology.explicitMap1` and `explicitMap2`; unlike them it needs no topology at all,
-a degree-zero cochain being a single element rather than a function. Restriction and coefficient
-maps are its two named instances, by `TauCeti.ContCohomology.explicitRes0_eq_explicitMap0` and
-`TauCeti.ContCohomology.explicitCoeff0_eq_explicitMap0`. -/
+/-- *The compatible-pair pullback in degree zero.* A monoid homomorphism {lean}`φ : H →* G` together
+with an additive map {lean}`f : M →+ N` satisfying {lean}`∀ (h : H) (m : M), f (φ h • m) = h • f m`
+carries the {lean}`G`-invariants of {lean}`M` into the {lean}`H`-invariants of {lean}`N`. This is
+the degree-zero counterpart of
+{name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality")}`TauCeti.ContCohomology.explicitMap1`
+and
+{name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality")}`TauCeti.ContCohomology.explicitMap2`;
+unlike them it needs no topology at all, a degree-zero cochain being a single element rather than a
+function. Restriction and coefficient maps are its two named instances, by
+{forward}`TauCeti.ContCohomology.explicitRes0_eq_explicitMap0` and
+{forward}`TauCeti.ContCohomology.explicitCoeff0_eq_explicitMap0`. -/
 def explicitMap0 {H : Type*} [Monoid H] {N : Type*} [AddCommGroup N] [DistribMulAction H N]
     (φ : H →* G) (f : M →+ N) (hequiv : ∀ (h : H) (m : M), f (φ h • m) = h • f m) :
     H0 G M →+ H0 H N where
@@ -392,10 +434,10 @@ theorem coe_explicitMap0 {H : Type*} [Monoid H] {N : Type*} [AddCommGroup N]
     (explicitMap0 G M φ f hequiv m : N) = f (m : M) :=
   (rfl)
 
-/-- **The degree-zero pullback is bijective** when the monoid homomorphism is surjective and
-the coefficient map is bijective: for `φ : H →* G` and `f : M →+ N` satisfying
-`f (φ h • m) = h • f m`, the `H`-invariants of `N` are exactly the images of the
-`G`-invariants of `M`. -/
+/-- *The degree-zero pullback is bijective* when the monoid homomorphism is surjective and the
+coefficient map is bijective: for {lean}`φ : H →* G` and {lean}`f : M →+ N` satisfying
+{lean}`∀ (h : H) (m : M), f (φ h • m) = h • f m`, the {lean}`H`-invariants of {lean}`N` are exactly
+the images of the {lean}`G`-invariants of {lean}`M`. -/
 theorem explicitMap0_bijective {H : Type*} [Monoid H] {N : Type*} [AddCommGroup N]
     [DistribMulAction H N] (φ : H →* G) (hφ : Function.Surjective φ) (f : M →+ N)
     (hf : Function.Bijective f) (hequiv : ∀ (h : H) (m : M), f (φ h • m) = h • f m) :
@@ -417,7 +459,7 @@ theorem explicitMap0_id :
 
 /-- Pullback in degree zero respects composition of compatible pairs: it is contravariant in the
 group homomorphism and covariant in the coefficient map. Compatibility of the composite pair is
-not a hypothesis: it is `hequiv` at `ψ k` followed by `hequivq`. -/
+not a hypothesis: it is {lean}`hequiv` at $`\psi k` followed by {lean}`hequivq`. -/
 theorem explicitMap0_comp {H : Type*} [Monoid H] {N : Type*} [AddCommGroup N]
     [DistribMulAction H N] {K : Type*} [Monoid K] {P : Type*} [AddCommGroup P]
     [DistribMulAction K P] (φ : H →* G) (f : M →+ N)
@@ -474,7 +516,7 @@ section RestrictionDegreeZero
 variable (G : Type u) [Group G] (M : Type v) [AddCommGroup M] [DistribMulAction G M]
   (U : Subgroup G)
 
-/-- **Restriction in degree zero**, the inclusion `H⁰(G, M) → H⁰(U, M)`: the compatible-pair
+/-- *Restriction in degree zero*, the inclusion $`H^0(G, M) \to H^0(U, M)`: the compatible-pair
 pullback along the inclusion of the subgroup, with the identity on the coefficients. -/
 def explicitRes0 : H0 G M →+ H0 U M :=
   explicitMap0 G M U.subtype (AddMonoidHom.id M) (fun _ _ => rfl)
@@ -510,54 +552,55 @@ variable (G : Type u) [Mul G] [TopologicalSpace G]
   (M : Type v) [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
   [DistribSMul G M]
 
-/-- The continuous `1`-cocycles `Z¹ = C¹ ⊓ ker d¹`; the closure of the cocycle condition under
-the group operations is the one `AddMonoidHom.ker` already carries.
-`TauCeti.ContCohomology.mem_Z1_iff` restates membership with the kernel spelled by Mathlib's
-`groupCohomology.IsCocycle₁`. -/
+/-- The continuous $`1`-cocycles $`Z^1 = C^1 \sqcap \ker d^1`; the closure of the cocycle condition
+under the group operations is the one {name}`AddMonoidHom.ker` already carries.
+{forward}`TauCeti.ContCohomology.mem_Z1_iff` restates membership with the kernel spelled by
+Mathlib's {name}`groupCohomology.IsCocycle₁`. -/
 def Z1 : AddSubgroup (G → M) := C1 G M ⊓ (d1 G M).ker
 
-/-- The continuous `2`-cocycles `Z² = C² ⊓ ker d²`. -/
+/-- The continuous $`2`-cocycles $`Z^2 = C^2 \sqcap \ker d^2`. -/
 def Z2 : AddSubgroup (G × G → M) := C2 G M ⊓ (d2 G M).ker
 
-/-- The `2`-coboundaries `B² = d¹(C¹)`, the image of the **continuous** `1`-cochains. The
-restriction to `C¹` is what the complex asks for: `B²` has to be the image of the cochains the
-complex is built from for `Z²/B²` to be the cohomology of the *continuous* complex, whereas the
-image of all of `G → M` is the coboundaries of the abstract complex. -/
+/-- The $`2`-coboundaries $`B^2 = d^1(C^1)`, the image of the *continuous* $`1`-cochains. The
+restriction to $`C^1` is what the complex asks for: $`B^2` has to be the image of the cochains the
+complex is built from for $`Z^2/B^2` to be the cohomology of the _continuous_ complex, whereas the
+image of all of $`G \to M` is the coboundaries of the abstract complex. -/
 def B2 : AddSubgroup (G × G → M) := AddSubgroup.map (d1 G M) (C1 G M)
 
 variable {G M}
 
-/-- A cochain is a continuous `1`-cocycle exactly when it is continuous and satisfies the
-`1`-cocycle identity. -/
+/-- A cochain is a continuous $`1`-cocycle exactly when it is continuous and satisfies the
+$`1`-cocycle identity. -/
 @[simp]
 theorem mem_Z1_iff {f : G → M} :
     f ∈ Z1 G M ↔ Continuous f ∧ groupCohomology.IsCocycle₁ f :=
   AddSubgroup.mem_inf.trans
     (and_congr mem_C1_iff (AddMonoidHom.mem_ker.trans d1_apply_eq_zero_iff))
 
-/-- A cochain is a continuous `2`-cocycle exactly when it is continuous and satisfies the
-`2`-cocycle identity. -/
+/-- A cochain is a continuous $`2`-cocycle exactly when it is continuous and satisfies the
+$`2`-cocycle identity. -/
 @[simp]
 theorem mem_Z2_iff {f : G × G → M} :
     f ∈ Z2 G M ↔ Continuous f ∧ groupCohomology.IsCocycle₂ f :=
   AddSubgroup.mem_inf.trans
     (and_congr mem_C2_iff (AddMonoidHom.mem_ker.trans d2_apply_eq_zero_iff))
 
-/-- Membership in `B²` exhibits a *continuous* primitive. -/
+/-- Membership in $`B^2` exhibits a _continuous_ primitive. -/
 @[simp]
 theorem mem_B2_iff {f : G × G → M} :
     f ∈ B2 G M ↔ ∃ c : G → M, Continuous c ∧ d1 G M c = f := by
   simp only [B2, AddSubgroup.mem_map, mem_C1_iff]
 
-/-- Membership in `B²`, with the primitive spelled out pointwise as in Mathlib's unbundled
-`2`-coboundary condition. This is the degree-`2` counterpart of
-`TauCeti.ContCohomology.mem_B1_iff`, which can be stated with `groupCohomology.IsCoboundary₁`
-itself because `B¹` carries no continuity restriction on the primitive. -/
+/-- Membership in $`B^2`, with the primitive spelled out pointwise as in Mathlib's unbundled
+$`2`-coboundary condition. This is the degree-$`2` counterpart of
+{name}`TauCeti.ContCohomology.mem_B1_iff`, which can be stated with
+{name}`groupCohomology.IsCoboundary₁` itself because $`B^1` carries no continuity restriction on the
+primitive. -/
 theorem mem_B2_iff' {f : G × G → M} :
     f ∈ B2 G M ↔ ∃ c : G → M, Continuous c ∧ ∀ g h : G, g • c h - c (g * h) + c g = f (g, h) := by
   simp only [mem_B2_iff, funext_iff, Prod.forall, d1_apply]
 
-/-- A continuous `2`-coboundary satisfies Mathlib's unbundled `2`-coboundary condition. -/
+/-- A continuous $`2`-coboundary satisfies Mathlib's unbundled $`2`-coboundary condition. -/
 theorem isCoboundary₂_of_mem_B2 {f : G × G → M} (hf : f ∈ B2 G M) :
     groupCohomology.IsCoboundary₂ f := by
   obtain ⟨c, -, hc⟩ := mem_B2_iff'.1 hf
@@ -565,10 +608,10 @@ theorem isCoboundary₂_of_mem_B2 {f : G × G → M} (hf : f ∈ B2 G M) :
 
 variable (G M)
 
-/-- Continuous `1`-cocycles are continuous `1`-cochains. -/
+/-- Continuous $`1`-cocycles are continuous $`1`-cochains. -/
 theorem Z1_le_C1 : Z1 G M ≤ C1 G M := inf_le_left
 
-/-- Continuous `2`-cocycles are continuous `2`-cochains. -/
+/-- Continuous $`2`-cocycles are continuous $`2`-cochains. -/
 theorem Z2_le_C2 : Z2 G M ≤ C2 G M := inf_le_left
 
 end Cocycles
@@ -579,8 +622,8 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [Fintype G]
   {M : Type v} [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
   [DistribMulAction G M]
 
-/-- The additive map sending a finite-group `2`-cocycle `f` to the invariant
-`∑ x, f (x, g)` obtained by summing it over its first argument. -/
+/-- The additive map sending a finite-group $`2`-cocycle $`f` to the invariant
+$`\sum_x f(x, g)` obtained by summing it over its first argument. -/
 def sumCocycle (g : G) : Z2 G M →+ H0 G M where
   toFun f := ⟨∑ x : G, (f : G × G → M) (x, g), by
     rw [FixedPoints.mem_addSubgroup]
@@ -611,7 +654,7 @@ def sumCocycle (g : G) : Z2 G M →+ H0 G M where
   map_zero' := Subtype.ext (by simp)
   map_add' f f' := Subtype.ext (by simp [Finset.sum_add_distrib])
 
-/-- The value of `sumCocycle` is the sum of the cocycle over its first argument. -/
+/-- The value of {name}`sumCocycle` is the sum of the cocycle over its first argument. -/
 @[simp]
 theorem sumCocycle_val (g : G) (f : Z2 G M) :
     (sumCocycle g f : M) = ∑ x : G, (f : G × G → M) (x, g) :=
@@ -625,16 +668,16 @@ variable {G : Type u} [Monoid G] [TopologicalSpace G]
   {M : Type v} [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
   [DistribMulAction G M]
 
-/-- A continuous `1`-cocycle vanishes at `1`. This is a lemma and not part of the definition of
-`Z¹`: cochains here are not normalised. -/
+/-- A continuous $`1`-cocycle vanishes at $`1`. This is a lemma and not part of the definition of
+$`Z^1`: cochains here are not normalised. -/
 theorem map_one_of_mem_Z1 {f : G → M} (hf : f ∈ Z1 G M) : f 1 = 0 :=
   groupCohomology.map_one_of_isCocycle₁ (mem_Z1_iff.1 hf).2
 
-/-- A continuous `2`-cocycle takes the same value at `(1, g)` as at `(1, 1)`. -/
+/-- A continuous $`2`-cocycle takes the same value at $`(1, g)` as at $`(1, 1)`. -/
 theorem map_one_fst_of_mem_Z2 {f : G × G → M} (hf : f ∈ Z2 G M) (g : G) : f (1, g) = f (1, 1) :=
   groupCohomology.map_one_fst_of_isCocycle₂ (mem_Z2_iff.1 hf).2 g
 
-/-- A continuous `2`-cocycle satisfies `f (g, 1) = g • f (1, 1)`. -/
+/-- A continuous $`2`-cocycle satisfies {lean}`f (g, 1) = g • f (1, 1)`. -/
 theorem map_one_snd_of_mem_Z2 {f : G × G → M} (hf : f ∈ Z2 G M) (g : G) :
     f (g, 1) = g • f (1, 1) :=
   groupCohomology.map_one_snd_of_isCocycle₂ (mem_Z2_iff.1 hf).2 g
@@ -647,14 +690,14 @@ variable {G : Type u} [Group G] [TopologicalSpace G]
   {M : Type v} [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
   [DistribMulAction G M]
 
-/-- The inverse formula for a continuous `1`-cocycle. -/
+/-- The inverse formula for a continuous $`1`-cocycle. -/
 @[scoped simp]
 theorem map_inv_of_mem_Z1 {f : G → M} (hf : f ∈ Z1 G M) (g : G) : g • f g⁻¹ = -f g :=
   groupCohomology.map_inv_of_isCocycle₁ (mem_Z1_iff.1 hf).2 g
 
-/-- **Continuous `1`-cocycles are determined by their values on a topological generating set.**
-Two continuous `1`-cocycles with values in a `T1` module that agree on a set `s` whose generated
-subgroup is dense agree everywhere. -/
+/-- *Continuous $`1`-cocycles are determined by their values on a topological generating set.* Two
+continuous $`1`-cocycles with values in a $`T_1` module that agree on a set {lean}`s` whose
+generated subgroup is dense agree everywhere. -/
 theorem eq_of_mem_Z1_of_eqOn_of_topologicalClosure_closure_eq_top [IsTopologicalGroup G]
     [T1Space M] {c₁ c₂ : G → M} (h₁ : c₁ ∈ Z1 G M) (h₂ : c₂ ∈ Z1 G M) {s : Set G}
     (hs : (Subgroup.closure s).topologicalClosure = ⊤) (h : Set.EqOn c₁ c₂ s) : c₁ = c₂ := by
@@ -669,13 +712,13 @@ section Continuity
 variable {G : Type u} [TopologicalSpace G]
   {M : Type v} [AddCommGroup M] [TopologicalSpace M] [DistribSMul G M] [ContinuousSMul G M]
 
-/-- Every `1`-coboundary is continuous. -/
+/-- Every $`1`-coboundary is continuous. -/
 theorem continuous_d0_apply [ContinuousSub M] (m : M) : Continuous (d0 G M m) :=
   (continuous_id.smul continuous_const).sub continuous_const
 
 variable [IsTopologicalAddGroup M] (G M)
 
-/-- `1`-coboundaries are continuous `1`-cochains. -/
+/-- $`1`-coboundaries are continuous $`1`-cochains. -/
 theorem B1_le_C1 : B1 G M ≤ C1 G M := by
   intro f hf
   obtain ⟨m, rfl⟩ := AddMonoidHom.mem_range.1 hf
@@ -685,13 +728,13 @@ end Continuity
 
 section ContinuityMul
 
-/-! `d¹` preserves continuity already at the level at which `d¹` itself is defined: a
-multiplication on `G` and a distributive scalar action, with no unit and no associativity. -/
+/-! $`d^1` preserves continuity already at the level at which $`d^1` itself is defined: a
+multiplication on $`G` and a distributive scalar action, with no unit and no associativity. -/
 
 variable {G : Type u} [Mul G] [TopologicalSpace G] [ContinuousMul G]
   {M : Type v} [AddCommGroup M] [TopologicalSpace M] [DistribSMul G M] [ContinuousSMul G M]
 
-/-- `d¹` preserves continuity. -/
+/-- $`d^1` preserves continuity. -/
 theorem continuous_d1_apply [ContinuousSub M] {f : G → M} (hf : Continuous f) :
     Continuous (d1 G M f) :=
   have : ContinuousAdd M := ⟨by
@@ -703,7 +746,7 @@ theorem continuous_d1_apply [ContinuousSub M] {f : G → M} (hf : Continuous f) 
 
 variable [IsTopologicalAddGroup M] (G M)
 
-/-- `2`-coboundaries are continuous `2`-cochains. -/
+/-- $`2`-coboundaries are continuous $`2`-cochains. -/
 theorem B2_le_C2 : B2 G M ≤ C2 G M := by
   intro f hf
   obtain ⟨c, hc, rfl⟩ := mem_B2_iff.1 hf
@@ -717,7 +760,7 @@ variable (G : Type u) [Mul G] [TopologicalSpace G]
   (M : Type v) [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
   [DistribSMul G M] [IsScalarTower G G M] [ContinuousSMul G M]
 
-/-- `d ∘ d = 0` in the form the degree-`1` quotient needs. -/
+/-- $`d \circ d = 0` in the form the degree-$`1` quotient needs. -/
 theorem B1_le_Z1 : B1 G M ≤ Z1 G M := by
   intro f hf
   obtain ⟨m, rfl⟩ := AddMonoidHom.mem_range.1 hf
@@ -731,7 +774,7 @@ variable (G : Type u) [Semigroup G] [TopologicalSpace G] [ContinuousMul G]
   (M : Type v) [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
   [DistribSMul G M] [IsScalarTower G G M] [ContinuousSMul G M]
 
-/-- `d ∘ d = 0` in the form the degree-`2` quotient needs. -/
+/-- $`d \circ d = 0` in the form the degree-$`2` quotient needs. -/
 theorem B2_le_Z2 : B2 G M ≤ Z2 G M := by
   intro f hf
   obtain ⟨c, hc, rfl⟩ := mem_B2_iff.1 hf
@@ -742,8 +785,8 @@ end ContinuityMulAction
 section InjectiveDescent
 
 /-! An injection into a discrete space reflects continuity, whatever the topology of its source
-(`TauCeti.continuous_of_injective_comp`), and an injective equivariant map reflects the cocycle
-identities, so continuous cocycles descend along such a map. -/
+({name}`TauCeti.continuous_of_injective_comp`), and an injective equivariant map reflects the
+cocycle identities, so continuous cocycles descend along such a map. -/
 
 variable {G : Type u} [TopologicalSpace G]
   {A : Type*} [AddCommGroup A] [TopologicalSpace A] [IsTopologicalAddGroup A]
@@ -754,10 +797,10 @@ section Mul
 
 variable [Mul G] [DistribSMul G A] [DistribSMul G B]
 
-/-- **A `1`-cochain on `A` lying over a continuous `1`-cocycle on `B` along an injective
-equivariant map is one.** Both halves of membership in `Z¹` descend: continuity because an
-injection into the discrete `B` reflects it, whatever the topology of `A`, and the cocycle identity
-because the map is injective. -/
+/-- *A $`1`-cochain on {lean}`A` lying over a continuous $`1`-cocycle on {lean}`B` along an
+injective equivariant map is one.* Both halves of membership in $`Z^1` descend: continuity because
+an injection into the discrete {lean}`B` reflects it, whatever the topology of {lean}`A`, and the
+cocycle identity because the map is injective. -/
 theorem mem_Z1_of_injective_comp_mem_Z1 (hφ : Function.Injective φ)
     (heq : ∀ (g : G) (a : A), φ (g • a) = g • φ a) {a : G → A} {e : G → B}
     (hae : ∀ g : G, φ (a g) = e g) (he : e ∈ Z1 G B) : a ∈ Z1 G A := by
@@ -768,9 +811,9 @@ theorem mem_Z1_of_injective_comp_mem_Z1 (hφ : Function.Injective φ)
     simp only [map_add, heq, hae]
     exact hcocycle g h
 
-/-- **A `2`-cochain on `A` lying over a continuous `2`-cocycle on `B` along an injective
-equivariant map is one**, the degree-`2` counterpart of
-`TauCeti.ContCohomology.mem_Z1_of_injective_comp_mem_Z1`. -/
+/-- *A $`2`-cochain on {lean}`A` lying over a continuous $`2`-cocycle on {lean}`B` along an
+injective equivariant map is one*, the degree-$`2` counterpart of
+{name}`TauCeti.ContCohomology.mem_Z1_of_injective_comp_mem_Z1`. -/
 theorem mem_Z2_of_injective_comp_mem_Z2 (hφ : Function.Injective φ)
     (heq : ∀ (g : G) (a : A), φ (g • a) = g • φ a) {a : G × G → A} {z : G × G → B}
     (haz : ∀ p : G × G, φ (a p) = z p) (hz : z ∈ Z2 G B) : a ∈ Z2 G A := by
@@ -789,10 +832,10 @@ section DegreeOne
 
 variable [Mul G] [IsScalarTower G G B]
 
-/-- **A cochain on `A` lying over a coboundary of `B` along an injective equivariant map is a
-continuous `1`-cocycle**: the case `e = d⁰ b` of
-`TauCeti.ContCohomology.mem_Z1_of_injective_comp_mem_Z1`, a coboundary being a continuous cocycle
-already. -/
+/-- *A cochain on {lean}`A` lying over a coboundary of {lean}`B` along an injective equivariant map
+is a continuous $`1`-cocycle*: the case $`e = d^0 b` of
+{name}`TauCeti.ContCohomology.mem_Z1_of_injective_comp_mem_Z1`, a coboundary being a continuous
+cocycle already. -/
 theorem mem_Z1_of_injective_comp_eq_d0 (hφ : Function.Injective φ)
     (heq : ∀ (g : G) (a : A), φ (g • a) = g • φ a) {b : B} {a : G → A}
     (hab : ∀ g : G, φ (a g) = g • b - b) : a ∈ Z1 G A :=
@@ -805,9 +848,9 @@ section DegreeTwo
 
 variable [Semigroup G] [IsScalarTower G G B]
 
-/-- **A `2`-cochain on `A` lying over the coboundary of a continuous `1`-cochain on `B` along an
-injective equivariant map is a continuous `2`-cocycle**: the case `z = d¹ e` of
-`TauCeti.ContCohomology.mem_Z2_of_injective_comp_mem_Z2`. -/
+/-- *A $`2`-cochain on {lean}`A` lying over the coboundary of a continuous $`1`-cochain on {lean}`B`
+along an injective equivariant map is a continuous $`2`-cocycle*: the case $`z = d^1 e` of
+{name}`TauCeti.ContCohomology.mem_Z2_of_injective_comp_mem_Z2`. -/
 theorem mem_Z2_of_injective_comp_eq_d1 [ContinuousMul G] (hφ : Function.Injective φ)
     (heq : ∀ (g : G) (a : A), φ (g • a) = g • φ a) {e : G → B} (hc : Continuous e)
     {a : G × G → A} (hae : ∀ g h : G, φ (a (g, h)) = g • e h - e (g * h) + e g) :
@@ -822,44 +865,45 @@ end InjectiveDescent
 
 section CohomologyDegree1
 
-/-! Degree `1` of the cohomology is formed for a continuous unital monoid action. The inclusion
-`TauCeti.ContCohomology.B1_le_Z1` ensures that the quotient is by all of `B¹`. -/
+/-! Degree $`1` of the cohomology is formed for a continuous unital monoid action. The inclusion
+{forward}`TauCeti.ContCohomology.B1_le_Z1` ensures that the quotient is by all of $`B^1`. -/
 
 variable (G : Type u) [Monoid G] [TopologicalSpace G]
   (M : Type v) [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
   [DistribMulAction G M] [hcont : ContinuousSMul G M]
 
-/-- The first continuous cohomology group `H¹(G, M) = Z¹/B¹`.
+/-- The first continuous cohomology group $`H^1(G, M) = Z^1/B^1`.
 
-The denominator is `B¹` viewed inside `Z¹`, in Mathlib's `AddSubgroup.addSubgroupOf` spelling,
-so that no proof term enters the quotient subgroup. The hypotheses in force imply
-`TauCeti.ContCohomology.B1_le_Z1`, so the subgroup divided out really is the whole of `B¹`:
-`AddSubgroup.map_addSubgroupOf_eq_of_le (B1_le_Z1 G M)` says its image in `G → M` is `B¹` itself.
+The denominator is $`B^1` viewed inside $`Z^1`, in Mathlib's {name}`AddSubgroup.addSubgroupOf`
+spelling, so that no proof term enters the quotient subgroup. The hypotheses in force imply
+{name}`TauCeti.ContCohomology.B1_le_Z1`, so the subgroup divided out really is the whole of $`B^1`:
+{lean}`AddSubgroup.map_addSubgroupOf_eq_of_le (B1_le_Z1 G M)` says its image in $`G \to M` is $`B^1`
+itself.
 
-`H¹` is used as a bare additive group. It does inherit a quotient topology from the *pointwise*
-topology on `G → M`, and that topology is not the intended one: it need not be discrete. For
-trivial `ZMod 2` coefficients on a product of infinitely many copies of `C₂`, no finite set of
-evaluations isolates the zero character. The comparison with canonical continuous cohomology is
-therefore stated against `DiscreteH1`. -/
+$`H^1` is used as a bare additive group. It does inherit a quotient topology from the _pointwise_
+topology on $`G \to M`, and that topology is not the intended one: it need not be discrete. For
+trivial {lean}`ZMod 2` coefficients on a product of infinitely many copies of $`C_2`, no finite set
+of evaluations isolates the zero character. The comparison with canonical continuous cohomology is
+therefore stated against {forward}`DiscreteH1`. -/
 abbrev H1 :=
   let _h := B1_le_Z1 G M
   (Z1 G M) ⧸ ((B1 G M).addSubgroupOf (Z1 G M))
 
-/-- The class map in degree `1`. -/
+/-- The class map in degree $`1`. -/
 abbrev H1pi : (Z1 G M) →+ H1 G M := QuotientAddGroup.mk' _
 
-/-- `H¹(G, M)` equipped with the discrete topology used by the comparison with canonical
+/-- $`H^1(G, M)` equipped with the discrete topology used by the comparison with canonical
 continuous cohomology. -/
 def DiscreteH1 : Type _ := H1 G M
 
-/-- `DiscreteH1 G M` has the additive group structure of `H¹(G, M)`. -/
+/-- {lean}`DiscreteH1 G M` has the additive group structure of $`H^1(G, M)`. -/
 instance : AddCommGroup (DiscreteH1 G M) :=
   inferInstanceAs (AddCommGroup (H1 G M))
 
-/-- `DiscreteH1 G M` carries the discrete topology. -/
+/-- {lean}`DiscreteH1 G M` carries the discrete topology. -/
 instance : TopologicalSpace (DiscreteH1 G M) := ⊥
 
-/-- The topology on `DiscreteH1 G M` is discrete. -/
+/-- The topology on {lean}`DiscreteH1 G M` is discrete. -/
 instance : DiscreteTopology (DiscreteH1 G M) := ⟨rfl⟩
 
 /-- The identity as an additive equivalence, so that the quotient-class computations on
@@ -870,24 +914,24 @@ def discreteH1Equiv : DiscreteH1 G M ≃+ H1 G M :=
 variable {G M}
 
 omit hcont in
-/-- A continuous `1`-cocycle has trivial class exactly when it is a coboundary. -/
+/-- A continuous $`1`-cocycle has trivial class exactly when it is a coboundary. -/
 theorem H1pi_eq_zero_iff {f : Z1 G M} :
     (f : H1 G M) = 0 ↔ (f : G → M) ∈ B1 G M := by
   rw [QuotientAddGroup.eq_zero_iff, AddSubgroup.mem_addSubgroupOf]
 
 omit hcont in
-/-- Two continuous `1`-cocycles have the same class exactly when they differ by a coboundary. -/
+/-- Two continuous $`1`-cocycles have the same class exactly when they differ by a coboundary. -/
 @[simp]
 theorem H1pi_eq_iff {f f' : Z1 G M} :
     (f : H1 G M) = (f' : H1 G M) ↔ (f : G → M) - f' ∈ B1 G M := by
   rw [QuotientAddGroup.eq_iff_sub_mem, AddSubgroup.mem_addSubgroupOf, AddSubgroup.coe_sub]
 
-/-- The kernel of the class map in degree `1` is the group of `1`-coboundaries. -/
+/-- The kernel of the class map in degree $`1` is the group of $`1`-coboundaries. -/
 theorem ker_H1pi : (H1pi G M).ker = (B1 G M).addSubgroupOf (Z1 G M) :=
   QuotientAddGroup.ker_mk' _
 
-/-- **`H¹` inherits the exponent of its coefficients.** If `n` kills the coefficient module `M`,
-then it kills every class in `H¹(G, M)`. -/
+/-- *$`H^1` inherits the exponent of its coefficients.* If {lean}`n` kills the coefficient module
+{lean}`M`, then it kills every class in $`H^1(G, M)`. -/
 theorem nsmul_H1_eq_zero {n : ℕ} (h : ∀ m : M, n • m = 0) (x : H1 G M) : n • x = 0 := by
   induction x using QuotientAddGroup.induction_on with
   | _ c =>
@@ -898,62 +942,62 @@ end CohomologyDegree1
 
 section CohomologyDegree2
 
-/-! Degree `2` needs a continuous multiplication on `G` besides, this being what makes `d¹`
-preserve continuity and hence what
-`TauCeti.ContCohomology.B2_le_Z2` — the inclusion the quotient below divides by — asks for. -/
+/-! Degree $`2` needs a continuous multiplication on $`G` besides, this being what makes $`d^1`
+preserve continuity and hence what {forward}`TauCeti.ContCohomology.B2_le_Z2` — the inclusion the
+quotient below divides by — asks for. -/
 
 variable (G : Type u) [Monoid G] [TopologicalSpace G] [hcontMul : ContinuousMul G]
   (M : Type v) [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
   [DistribMulAction G M] [hcontSmul : ContinuousSMul G M]
 
-/-- The second continuous cohomology group `H²(G, M) = Z²/B²`.
+/-- The second continuous cohomology group $`H^2(G, M) = Z^2/B^2`.
 
-As for `H¹` the denominator is `B²` viewed inside `Z²`, and the hypotheses in force imply
-`TauCeti.ContCohomology.B2_le_Z2`, so the subgroup divided out really is the whole of `B²`. The
-inherited quotient topology is again not the intended one, and `H²` is used as a bare additive
+As for $`H^1` the denominator is $`B^2` viewed inside $`Z^2`, and the hypotheses in force imply
+{name}`TauCeti.ContCohomology.B2_le_Z2`, so the subgroup divided out really is the whole of $`B^2`.
+The inherited quotient topology is again not the intended one, and $`H^2` is used as a bare additive
 group. -/
 abbrev H2 :=
   let _h := B2_le_Z2 G M
   (Z2 G M) ⧸ ((B2 G M).addSubgroupOf (Z2 G M))
 
-/-- The class map in degree `2`. -/
+/-- The class map in degree $`2`. -/
 abbrev H2pi : (Z2 G M) →+ H2 G M := QuotientAddGroup.mk' _
 
-/-- `H²(G, M)` equipped with the discrete topology used by the comparison with canonical
+/-- $`H^2(G, M)` equipped with the discrete topology used by the comparison with canonical
 continuous cohomology. -/
 def DiscreteH2 : Type _ := H2 G M
 
-/-- `DiscreteH2 G M` has the additive group structure of `H²(G, M)`. -/
+/-- {lean}`DiscreteH2 G M` has the additive group structure of $`H^2(G, M)`. -/
 instance : AddCommGroup (DiscreteH2 G M) :=
   inferInstanceAs (AddCommGroup (H2 G M))
 
-/-- `DiscreteH2 G M` carries the discrete topology. -/
+/-- {lean}`DiscreteH2 G M` carries the discrete topology. -/
 instance : TopologicalSpace (DiscreteH2 G M) := ⊥
 
-/-- The topology on `DiscreteH2 G M` is discrete. -/
+/-- The topology on {lean}`DiscreteH2 G M` is discrete. -/
 instance : DiscreteTopology (DiscreteH2 G M) := ⟨rfl⟩
 
-/-- The degree-`2` counterpart of `TauCeti.ContCohomology.discreteH1Equiv`. -/
+/-- The degree-$`2` counterpart of {name}`TauCeti.ContCohomology.discreteH1Equiv`. -/
 def discreteH2Equiv : DiscreteH2 G M ≃+ H2 G M :=
   AddEquiv.refl _
 
 variable {G M}
 
 omit hcontMul hcontSmul in
-/-- A continuous `2`-cocycle has trivial class exactly when it is a coboundary. -/
+/-- A continuous $`2`-cocycle has trivial class exactly when it is a coboundary. -/
 theorem H2pi_eq_zero_iff {f : Z2 G M} :
     (f : H2 G M) = 0 ↔ (f : G × G → M) ∈ B2 G M := by
   rw [QuotientAddGroup.eq_zero_iff, AddSubgroup.mem_addSubgroupOf]
 
 omit hcontMul hcontSmul in
-/-- Two continuous `2`-cocycles have the same class exactly when they differ by a coboundary. -/
+/-- Two continuous $`2`-cocycles have the same class exactly when they differ by a coboundary. -/
 @[simp]
 theorem H2pi_eq_iff {f f' : Z2 G M} :
     (f : H2 G M) = (f' : H2 G M) ↔ (f : G × G → M) - f' ∈ B2 G M := by
   rw [QuotientAddGroup.eq_iff_sub_mem, AddSubgroup.mem_addSubgroupOf, AddSubgroup.coe_sub]
 
-/-- **`H²` inherits the exponent of its coefficients.** If `n` kills the coefficient module `M`,
-then it kills every class in `H²(G, M)`. -/
+/-- *$`H^2` inherits the exponent of its coefficients.* If {lean}`n` kills the coefficient module
+{lean}`M`, then it kills every class in $`H^2(G, M)`. -/
 theorem nsmul_H2_eq_zero {n : ℕ} (h : ∀ m : M, n • m = 0) (x : H2 G M) : n • x = 0 := by
   induction x using QuotientAddGroup.induction_on with
   | _ c =>
@@ -968,8 +1012,9 @@ variable {G : Type u} [Group G] [TopologicalSpace G]
   {M : Type v} [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
   [DistribMulAction G M] [ContinuousSMul G M]
 
-/-- **`H¹(G, M)` is killed by `Nat.card G`.** When `G` is finite, summing the `1`-cocycle identity
-over `G` exhibits `Nat.card G • f` as a `1`-coboundary; when `G` is infinite, `Nat.card G = 0`. -/
+/-- *$`H^1(G, M)` is killed by {lean}`Nat.card G`.* When {lean}`G` is finite, summing the
+$`1`-cocycle identity over {lean}`G` exhibits {lean}`Nat.card G` $`\cdot f` as a $`1`-coboundary;
+when {lean}`G` is infinite, {lean}`Nat.card G = 0`. -/
 theorem natCard_nsmul_H1_eq_zero (x : H1 G M) : Nat.card G • x = 0 := by
   cases finite_or_infinite G with
   | inl _ =>
@@ -990,9 +1035,9 @@ theorem natCard_nsmul_H1_eq_zero (x : H1 G M) : Nat.card G • x = 0 := by
       abel
   | inr _ => rw [Nat.card_eq_zero_of_infinite, zero_nsmul]
 
-/-- **`H²(G, M)` is killed by `Nat.card G`.** When `G` is finite, summing the `2`-cocycle identity
-over its third argument exhibits `Nat.card G • f` as the `2`-coboundary of a continuous `1`-cochain;
-when `G` is infinite, `Nat.card G = 0`. -/
+/-- *$`H^2(G, M)` is killed by {lean}`Nat.card G`.* When {lean}`G` is finite, summing the
+$`2`-cocycle identity over its third argument exhibits {lean}`Nat.card G` $`\cdot f` as the
+$`2`-coboundary of a continuous $`1`-cochain; when {lean}`G` is infinite, {lean}`Nat.card G = 0`. -/
 theorem natCard_nsmul_H2_eq_zero [ContinuousMul G] (x : H2 G M) : Nat.card G • x = 0 := by
   cases finite_or_infinite G with
   | inl _ =>
@@ -1024,13 +1069,13 @@ variable (G : Type u) [Monoid G] [TopologicalSpace G] [Subsingleton G]
   (M : Type v) [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
   [DistribMulAction G M] [ContinuousSMul G M]
 
-/-- **A trivial group has vanishing `H¹`.** -/
+/-- *A trivial group has vanishing $`H^1`.* -/
 instance subsingleton_H1_of_subsingleton : Subsingleton (H1 G M) :=
   have : Subsingleton (Z1 G M) := ⟨fun f f' => Subtype.ext <| funext fun g => by
     rw [Subsingleton.elim g 1, map_one_of_mem_Z1 f.property, map_one_of_mem_Z1 f'.property]⟩
   QuotientAddGroup.mk_surjective.subsingleton
 
-/-- **A trivial group has vanishing `H²`.** -/
+/-- *A trivial group has vanishing $`H^2`.* -/
 instance subsingleton_H2_of_subsingleton [ContinuousMul G] : Subsingleton (H2 G M) :=
   subsingleton_of_forall_eq 0 fun x => QuotientAddGroup.induction_on x fun f =>
     H2pi_eq_zero_iff.2 <| mem_B2_iff'.2 ⟨fun _ => (f : G × G → M) (1, 1), continuous_const,
@@ -1044,11 +1089,11 @@ variable (G : Type u) [Monoid G] [TopologicalSpace G]
   (M : Type v) [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
   [DistribMulAction G M] [ContinuousSMul G M] [Subsingleton M]
 
-/-- **A zero coefficient group has vanishing `H¹`.** -/
+/-- *A zero coefficient group has vanishing $`H^1`.* -/
 instance subsingleton_H1_of_subsingleton_coefficients : Subsingleton (H1 G M) :=
   QuotientAddGroup.mk_surjective.subsingleton
 
-/-- **A zero coefficient group has vanishing `H²`.** -/
+/-- *A zero coefficient group has vanishing $`H^2`.* -/
 instance subsingleton_H2_of_subsingleton_coefficients [ContinuousMul G] : Subsingleton (H2 G M) :=
   QuotientAddGroup.mk_surjective.subsingleton
 
@@ -1056,14 +1101,15 @@ end TrivialCoefficients
 
 section TrivialAction
 
-/-! Identifying the cocycles with homomorphisms uses only that `G` acts trivially by a
-distributive scalar action; associativity of the action is needed only to form `H¹`. -/
+/-! Identifying the cocycles with homomorphisms uses only that $`G` acts trivially by a
+distributive scalar action; associativity of the action is needed only to form $`H^1`. -/
 
 variable {G : Type u} [TopologicalSpace G]
   {M : Type v} [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
   [DistribSMul G M]
 
-/-- A continuous `1`-cocycle is additive on `a * b` whenever `a` acts trivially on `M`. -/
+/-- A continuous $`1`-cocycle is additive on $`a \cdot b` whenever {lean}`a` acts trivially on
+{lean}`M`. -/
 theorem map_mul_of_smul_eq_self_of_mem_Z1 [Mul G] {f : G → M} (hf : f ∈ Z1 G M) {a : G}
     (ha : ∀ m : M, a • m = m) (b : G) :
     f (a * b) = f a + f b := by
@@ -1071,12 +1117,14 @@ theorem map_mul_of_smul_eq_self_of_mem_Z1 [Mul G] {f : G → M} (hf : f ∈ Z1 G
   rw [ha (f b)] at h
   exact h.trans (add_comm _ _)
 
-/-- A continuous `1`-cocycle that vanishes at `n` satisfies `f (g * n) = f g` for every `g`. -/
+/-- A continuous $`1`-cocycle that vanishes at {lean}`n` satisfies {lean}`f (g * n) = f g` for every
+{lean}`g`. -/
 theorem apply_mul_eq_of_mem_Z1 [Mul G] {f : G → M} (hf : f ∈ Z1 G M) (g : G) {n : G}
     (hn : f n = 0) : f (g * n) = f g := by
   rw [(mem_Z1_iff.1 hf).2 g n, hn, smul_zero, zero_add]
 
-/-- A continuous `1`-cocycle satisfies `f (a ^ k) = k • f a` whenever `a` acts trivially on `M`. -/
+/-- A continuous $`1`-cocycle satisfies {lean}`f (a ^ k) = k • f a` whenever {lean}`a` acts
+trivially on {lean}`M`. -/
 theorem map_pow_of_smul_eq_self_of_mem_Z1 {G : Type u} [Monoid G] [TopologicalSpace G]
     {M : Type v} [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
     [DistribMulAction G M] {f : G → M} (hf : f ∈ Z1 G M) {a : G} (ha : ∀ m : M, a • m = m)
@@ -1096,8 +1144,8 @@ include htriv
 
 variable [Monoid G]
 
-/-- For a trivial action the pointwise `Multiplicative.toAdd` of a continuous homomorphism
-`G → Multiplicative M` is a continuous `1`-cocycle. -/
+/-- For a trivial action the pointwise {name}`Multiplicative.toAdd` of a continuous homomorphism
+{lean}`G → Multiplicative M` is a continuous $`1`-cocycle. -/
 theorem mem_Z1_of_smul_eq_self_of_continuousMonoidHom
     (φ : ContinuousMonoidHom G (Multiplicative M)) :
     (fun g => Multiplicative.toAdd (φ g)) ∈ Z1 G M :=
@@ -1105,9 +1153,9 @@ theorem mem_Z1_of_smul_eq_self_of_continuousMonoidHom
     simp only [htriv a (Multiplicative.toAdd (φ b)), map_mul φ a b, toAdd_mul]
     exact add_comm _ _⟩
 
-/-- For a trivial action the continuous `1`-cocycles are exactly the continuous homomorphisms
-`G → Multiplicative M`. This is the continuous analogue of Mathlib's
-`groupCohomology.cocycles₁IsoOfIsTrivial`. -/
+/-- For a trivial action the continuous $`1`-cocycles are exactly the continuous homomorphisms
+{lean}`G → Multiplicative M`. This is the continuous analogue of Mathlib's
+{name}`groupCohomology.cocycles₁IsoOfIsTrivial`. -/
 def Z1EquivOfSmulEqSelf : Z1 G M ≃+ Additive (ContinuousMonoidHom G (Multiplicative M)) where
   toFun f := Additive.ofMul
     { toMonoidHom :=
@@ -1121,14 +1169,14 @@ def Z1EquivOfSmulEqSelf : Z1 G M ≃+ Additive (ContinuousMonoidHom G (Multiplic
   right_inv φ := Additive.toMul.injective (DFunLike.ext _ _ fun _ => rfl)
   map_add' f g := Additive.toMul.injective (DFunLike.ext _ _ fun _ => rfl)
 
-/-- The homomorphism attached to a continuous `1`-cocycle by `Z1EquivOfSmulEqSelf` is the cocycle
-itself. -/
+/-- The homomorphism attached to a continuous $`1`-cocycle by {name}`Z1EquivOfSmulEqSelf` is the
+cocycle itself. -/
 @[simp]
 theorem Z1EquivOfSmulEqSelf_apply (f : Z1 G M) (g : G) :
     Additive.toMul (Z1EquivOfSmulEqSelf htriv f) g = Multiplicative.ofAdd ((f : G → M) g) := (rfl)
 
-/-- The continuous `1`-cocycle attached to a continuous homomorphism by `Z1EquivOfSmulEqSelf` is
-the homomorphism itself. -/
+/-- The continuous $`1`-cocycle attached to a continuous homomorphism by {name}`Z1EquivOfSmulEqSelf`
+is the homomorphism itself. -/
 @[simp]
 theorem Z1EquivOfSmulEqSelf_symm_apply
     (φ : Additive (ContinuousMonoidHom G (Multiplicative M))) (g : G) :
@@ -1145,9 +1193,9 @@ variable {G : Type u} [Monoid G] [TopologicalSpace G]
 
 include htriv
 
-/-- For a trivial action `H¹(G, M)` is the group of continuous homomorphisms
-`G →ₜ* Multiplicative M`. This is the continuous analogue of Mathlib's
-`groupCohomology.H1IsoOfIsTrivial`.
+/-- For a trivial action $`H^1(G, M)` is the group of continuous homomorphisms
+{lean}`G →ₜ* Multiplicative M`. This is the continuous analogue of Mathlib's
+{name}`groupCohomology.H1IsoOfIsTrivial`.
 
 Continuity is what makes this useful rather than decorative: without it the right-hand side is the
 group of abstract homomorphisms, which for a profinite group is enormous. -/
@@ -1159,7 +1207,7 @@ def H1EquivOfSmulEqSelf :
         exact AddSubgroup.bot_addSubgroupOf _)).trans
     (QuotientAddGroup.quotientBot.trans (Z1EquivOfSmulEqSelf htriv))
 
-/-- `H1EquivOfSmulEqSelf` sends the class of a continuous `1`-cocycle to the homomorphism it
+/-- {name}`H1EquivOfSmulEqSelf` sends the class of a continuous $`1`-cocycle to the homomorphism it
 is. -/
 @[simp]
 theorem H1EquivOfSmulEqSelf_mk (f : Z1 G M) :
@@ -1168,8 +1216,8 @@ theorem H1EquivOfSmulEqSelf_mk (f : Z1 G M) :
     QuotientAddGroup.quotientAddEquivOfEq_mk]
   rw [← QuotientAddGroup.quotientBot_symm_apply f, AddEquiv.apply_symm_apply]
 
-/-- The class of the continuous `1`-cocycle attached to a continuous homomorphism by
-`H1EquivOfSmulEqSelf`. -/
+/-- The class of the continuous $`1`-cocycle attached to a continuous homomorphism by
+{name}`H1EquivOfSmulEqSelf`. -/
 @[simp]
 theorem H1EquivOfSmulEqSelf_symm_apply
     (φ : Additive (ContinuousMonoidHom G (Multiplicative M))) :

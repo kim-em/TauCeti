@@ -6,35 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.Conjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of corestriction from a normal subgroup
 
-Let `U` be an open normal subgroup of finite index in a profinite group `G`, and `M` a discrete
-`G`-module. Restriction back to `U` of the corestriction from `U` is the norm of the conjugation
-action of `G ⧸ U` on the cohomology of `U`, in every degree `n`:
+Let $`U` be an open normal subgroup of finite index in a profinite group $`G`, and $`M` a discrete
+$`G`-module. Restriction back to $`U` of the corestriction from $`U` is the norm of the conjugation
+action of $`G / U` on the cohomology of $`U`, in every degree $`n`:
 
-```text
+```
 res^G_U ∘ cor^G_U = ∑_{gU ∈ G ⧸ U} (g)_* : Hⁿ(U, M) ⟶ Hⁿ(U, M),
 ```
 
-for any choice of representatives `g` of the cosets, where `(g)_*` is the conjugation
-`TauCeti.ContinuousCohomology.conjNormalMap`. This is the case `V = U` of the Mackey double-coset
-formula, in which every double coset is a single coset and every Mackey subgroup is `U` itself.
-In degree one on the explicit model it is
-`TauCeti.ContCohomology.explicitRes1_explicitCor1_of_normal`.
+for any choice of representatives $`g` of the cosets, where $`(g)_*` is the conjugation
+{name}`TauCeti.ContinuousCohomology.conjNormalMap`. This is the case $`V = U` of the Mackey
+double-coset formula, in which every double coset is a single coset and every Mackey subgroup is
+$`U` itself. In degree one on the explicit model it is
+{name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.CoprimeDescent")}`TauCeti.ContCohomology.explicitRes1_explicitCor1_of_normal`.
 
 ## Main results
 
-* `TauCeti.ContinuousCohomology.corestriction_comp_res_eq_sum_conjNormalMap`: for an open normal
-  subgroup `U`, `res ∘ cor` is the sum of the conjugations `(g)_*` over a transversal of `G ⧸ U`.
-* `TauCeti.trivialF2CorMap_comp_trivialF2ResMap_eq_sum`: the same statement with trivial `𝔽₂`
-  coefficients, where `(g)_*` is pullback along the conjugation `u ↦ g⁻¹ u g` of `U`.
+* {forward}`TauCeti.ContinuousCohomology.corestriction_comp_res_eq_sum_conjNormalMap`: for an open
+  normal subgroup $`U`, $`\operatorname{res} \circ \operatorname{cor}` is the sum of the
+  conjugations $`(g)_*` over a transversal of $`G / U`.
+* {forward}`TauCeti.trivialF2CorMap_comp_trivialF2ResMap_eq_sum`: the same statement with trivial
+  $`\mathbb{F}_2` coefficients, where $`(g)_*` is pullback along the conjugation
+  $`u \mapsto g^{-1} u g` of $`U`.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Chapter III, (9.5)(ii).
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.5.6).
+* K. S. Brown, _Cohomology of Groups_, Chapter III, (9.5)(ii).
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.5.6).
 -/
 
 public section
@@ -57,15 +62,16 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 omit [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [TotallyDisconnectedSpace G]
   [U.FiniteIndex] in
-/-- A normal subgroup `U` lies in its conjugate `gUg⁻¹`, stated with `MulEquiv.toMonoidHom` as
-`DiscreteCoind.conj` takes it; Mathlib's `Subgroup.Normal.map_conj_eq` uses the `MonoidHomClass`
-coercion instead, which is the same map up to definitional unfolding. -/
+/-- A normal subgroup {lean}`U` lies in its conjugate $`gUg^{-1}`, stated with
+{name}`MulEquiv.toMonoidHom` as {name}`DiscreteCoind.conj` takes it; Mathlib's
+{name}`Subgroup.Normal.map_conj_eq` uses the {name}`MonoidHomClass` coercion instead, which is the
+same map up to definitional unfolding. -/
 private theorem le_map_conj_toMonoidHom (g : G) : U ≤ U.map (MulAut.conj g).toMonoidHom :=
   (Subgroup.Normal.map_conj_eq U g).ge
 
-/-- The conjugation `f ↦ (x ↦ g • f (g⁻¹ x))` of `Coind_U^G M`, for normal `U`, as an endomorphism
-of its coefficient object. Shapiro's map carries its coefficient map to `(g)_*`
-(`shapiroMap_comp_conjNormalMap`). -/
+/-- The conjugation $`f \mapsto (x \mapsto g \cdot f(g^{-1} x))` of $`\operatorname{Coind}_U^G M`,
+for normal {lean}`U`, as an endomorphism of its coefficient object. Shapiro's map carries its
+coefficient map to $`(g)_*` ({name}`shapiroMap_comp_conjNormalMap`). -/
 private noncomputable abbrev conjCoind (g : G) :
     ofDiscreteModule ℤ G (DiscreteCoind G U M) ⟶ ofDiscreteModule ℤ G (DiscreteCoind G U M) :=
   ofDiscreteModuleMap
@@ -73,8 +79,8 @@ private noncomputable abbrev conjCoind (g : G) :
     fun h F => _root_.map_smul (DiscreteCoind.conj U U M g (le_map_conj_toMonoidHom U g)) h F
 
 omit [CompactSpace G] [TotallyDisconnectedSpace G] in
-/-- **The trace followed by the unit is the norm of conjugation** on `Coind_U^G M`, for normal `U`
-and any transversal `t` of `G ⧸ U`. -/
+/-- *The trace followed by the unit is the norm of conjugation* on $`\operatorname{Coind}_U^G M`,
+for normal {lean}`U` and any transversal {lean}`t` of $`G / U`. -/
 private theorem trace_comp_unit_eq_sum_conjCoind (t : G ⧸ U → G)
     (ht : ∀ x : G ⧸ U, (t x : G ⧸ U) = x) :
     ofDiscreteModuleMap (DiscreteCoind.trace G U M).toAddMonoidHom.toIntLinearMap
@@ -105,12 +111,12 @@ private theorem trace_comp_unit_eq_sum_conjCoind (t : G ⧸ U → G)
   rw [smul_smul, mul_inv_rev, inv_inv, mul_inv_cancel_left]
   exact (DiscreteCoind.conj_apply _ _ Φ y).symm
 
-/-- **Restriction of corestriction from a normal subgroup** (Brown III (9.5)(ii)). For an open
-normal subgroup `U` of finite index in a profinite group `G`, a discrete `G`-module `M` and any
-transversal `t` of `G ⧸ U`, restriction to `U` of the corestriction from `U` is the sum of the
-conjugations `(t x)_*` on `Hⁿ(U, M)`, in every degree:
+/-- *Restriction of corestriction from a normal subgroup* (Brown III (9.5)(ii)). For an open normal
+subgroup {lean}`U` of finite index in a profinite group {lean}`G`, a discrete {lean}`G`-module
+{lean}`M` and any transversal {lean}`t` of $`G / U`, restriction to {lean}`U` of the corestriction
+from {lean}`U` is the sum of the conjugations $`(t(x))_*` on $`H^n(U, M)`, in every degree:
 
-```text
+```
 res^G_U ∘ cor^G_U = ∑_{x ∈ G ⧸ U} (t x)_*.
 ```
 -/
@@ -123,7 +129,7 @@ theorem corestriction_comp_res_eq_sum_conjNormalMap (t : G ⧸ U → G)
 
 end TauCeti.ContinuousCohomology
 
-/-! ### Trivial `𝔽₂` coefficients -/
+/-! ### Trivial $`\mathbb{F}_2` coefficients -/
 
 namespace TauCeti
 
@@ -137,10 +143,10 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [TotallyDisconnectedSpace G]
   (U : Subgroup G) [U.Normal] (hU : IsOpen (U : Set G)) [U.FiniteIndex]
 
-/-- **Restriction of corestriction from a normal subgroup, with trivial `𝔽₂` coefficients**: for an
-open normal subgroup `U` of finite index and any transversal `t` of `G ⧸ U`, restriction of the
-corestriction from `U` is the sum over `x ∈ G ⧸ U` of the pullbacks along the conjugations
-`u ↦ (t x)⁻¹ u (t x)` of `U`, in every degree. -/
+/-- *Restriction of corestriction from a normal subgroup, with trivial $`\mathbb{F}_2`
+coefficients*: for an open normal subgroup {lean}`U` of finite index and any transversal {lean}`t`
+of $`G / U`, restriction of the corestriction from {lean}`U` is the sum over $`x \in G / U` of the
+pullbacks along the conjugations $`u \mapsto t(x)^{-1} u \, t(x)` of {lean}`U`, in every degree. -/
 theorem trivialF2CorMap_comp_trivialF2ResMap_eq_sum (t : G ⧸ U → G)
     (ht : ∀ x : G ⧸ U, (t x : G ⧸ U) = x) (n : ℕ) :
     trivialF2CorMap G U hU n ≫ trivialF2ResMap G U n =

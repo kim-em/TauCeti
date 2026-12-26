@@ -9,47 +9,54 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cohomology
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree.Module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ScalarAction
 public import TauCeti.Topology.Algebra.ConstMulAction.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The low-degree comparisons are linear
 
-`TauCeti.ContCohomology.explicitH1AddEquivContinuousCohomology` and
-`explicitH2AddEquivContinuousCohomology` identify the explicit `H¹(G, M)` and `H²(G, M)` of a
-discrete `G`-module `M` with Mathlib's `continuousCohomology 1` and `continuousCohomology 2` of
-`TauCeti.ofDiscreteModule ℤ G M`. Neither side depends on a coefficient ring. When `M` is a module
-over a semiring `R` and the action of `G` commutes with the scalars, both sides are `R`-modules by
-instances, the scalar `r` acting through the coefficient map of `r • ·`
-(`TauCeti.ContCohomology.H1.instModule`, `H2.instModule`,
-`TauCeti.ContinuousCohomology.instModuleOfDiscreteModule`). Since the comparisons are natural in
-the coefficients, they are `R`-linear. This file records them as linear equivalences, whose
+{name}`TauCeti.ContCohomology.explicitH1AddEquivContinuousCohomology` and
+{forward_lean (ns := TauCeti.ContCohomology)}`explicitH2AddEquivContinuousCohomology` identify the
+explicit $`H^1(G, M)` and $`H^2(G, M)` of a discrete $`G`-module $`M` with Mathlib's
+$`\operatorname{continuousCohomology}(1)` and $`\operatorname{continuousCohomology}(2)` of
+{name}`TauCeti.ofDiscreteModule` ℤ $`G` $`M`. Neither side depends on a coefficient ring. When $`M`
+is a module over a semiring $`R` and the action of $`G` commutes with the scalars, both sides are
+$`R`-modules by instances, the scalar $`r` acting through the coefficient map of $`r \cdot \cdot`
+({name}`TauCeti.ContCohomology.H1.instModule`,
+{name (full := TauCeti.ContCohomology.H2.instModule)}`H2.instModule`,
+{name}`TauCeti.ContinuousCohomology.instModuleOfDiscreteModule`). Since the comparisons are natural
+in the coefficients, they are $`R`-linear. This file records them as linear equivalences, whose
 underlying additive equivalences are the comparisons themselves.
 
-For a discrete `X : TopRep k G` over a commutative ring `k`, the comparisons
-`TopRep.explicitH1AddEquivContinuousCohomologyOfDiscrete` and
-`TopRep.explicitH2AddEquivContinuousCohomologyOfDiscrete` with Mathlib's `k`-linear cohomology
-`continuousCohomology n X` are the `ℤ`-comparisons of the carrier followed by
-`TauCeti.ContCohomology.ofDiscreteModuleRestrictScalarsIntEquiv`; both pieces are `k`-linear, so
-these comparisons are `k`-linear too.
+For a discrete $`X` in {name}`TopRep` $`k` $`G` over a commutative ring $`k`, the comparisons
+{name}`TopRep.explicitH1AddEquivContinuousCohomologyOfDiscrete` and
+{name}`TopRep.explicitH2AddEquivContinuousCohomologyOfDiscrete` with Mathlib's $`k`-linear
+cohomology $`\operatorname{continuousCohomology}(n, X)` are the $`\mathbb{Z}`-comparisons of the
+carrier followed by {name}`TauCeti.ContCohomology.ofDiscreteModuleRestrictScalarsIntEquiv`; both
+pieces are $`k`-linear, so these comparisons are $`k`-linear too.
 
 ## Main definitions
 
-* `TauCeti.ContCohomology.explicitH1LinearEquivContinuousCohomology` and
-  `explicitH2LinearEquivContinuousCohomology`: the comparisons as `R`-linear equivalences.
-* `TopRep.explicitH1LinearEquivContinuousCohomologyOfDiscrete` and
-  `TopRep.explicitH2LinearEquivContinuousCohomologyOfDiscrete`: the comparisons for a discrete
-  representation over a commutative ring `k`, as `k`-linear equivalences.
+* {forward}`TauCeti.ContCohomology.explicitH1LinearEquivContinuousCohomology` and
+  {forward (full := TauCeti.ContCohomology.explicitH2LinearEquivContinuousCohomology)}`explicitH2LinearEquivContinuousCohomology`:
+  the comparisons as $`R`-linear equivalences.
+* {forward}`TopRep.explicitH1LinearEquivContinuousCohomologyOfDiscrete` and
+  {forward}`TopRep.explicitH2LinearEquivContinuousCohomologyOfDiscrete`: the comparisons for a
+  discrete representation over a commutative ring $`k`, as $`k`-linear equivalences.
 
 ## Main results
 
-* `TauCeti.ContCohomology.explicitH1AddEquivContinuousCohomology_smul` and
-  `explicitH2AddEquivContinuousCohomology_smul`: the additive comparisons commute with the scalars.
+* {forward}`TauCeti.ContCohomology.explicitH1AddEquivContinuousCohomology_smul` and
+  {forward (full := TauCeti.ContCohomology.explicitH2AddEquivContinuousCohomology_smul)}`explicitH2AddEquivContinuousCohomology_smul`:
+  the additive comparisons commute with the scalars.
 ## References
 
-The design of defining the cohomology once and supplying the `R`-module structures by instances
+The design of defining the cohomology once and supplying the $`R`-module structures by instances
 follows David Loeffler's advice; see the references in
-`TauCeti.RepresentationTheory.Homological.ContCohomology.ScalarAction`. The additive comparisons
-made linear here are those of the existing Tau Ceti file
-`TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologyComparison`.
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.ScalarAction`. The additive
+comparisons made linear here are those of the existing Tau Ceti file
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologyComparison`.
 -/
 
 public section
@@ -66,7 +73,7 @@ variable {R : Type w} [Semiring R] {G M : Type u} [Group G] [TopologicalSpace G]
   [IsTopologicalGroup G] [AddCommGroup M] [Module R M] [TopologicalSpace M] [DiscreteTopology M]
   [DistribMulAction G M] [ContinuousSMul G M] [SMulCommClass G R M]
 
-/-- **The degree-one comparison commutes with the scalars.** -/
+/-- *The degree-one comparison commutes with the scalars.* -/
 theorem explicitH1AddEquivContinuousCohomology_smul (r : R) (x : H1 G M) :
     explicitH1AddEquivContinuousCohomology G M (r • x) =
       r • explicitH1AddEquivContinuousCohomology G M x := by
@@ -82,9 +89,10 @@ theorem explicitH1AddEquivContinuousCohomology_smul (r : R) (x : H1 G M) :
     ContinuousCohomology.smul_def]
 
 variable (R G M) in
-/-- **The explicit `H¹(G, M)` is `continuousCohomology 1 (ofDiscreteModule ℤ G M)` as an
-`R`-module**, for a discrete `G`-module `M` that is an `R`-module with the action of `G` commuting
-with the scalars: the `R`-linear form of `explicitH1AddEquivContinuousCohomology`. -/
+/-- *The explicit $`H^1(G, M)` is {lean}`continuousCohomology 1 (ofDiscreteModule ℤ G M)` as an
+{lean}`R`-module*, for a discrete {lean}`G`-module {lean}`M` that is an {lean}`R`-module with the
+action of {lean}`G` commuting with the scalars: the {lean}`R`-linear form of
+{name}`explicitH1AddEquivContinuousCohomology`. -/
 noncomputable def explicitH1LinearEquivContinuousCohomology :
     H1 G M ≃ₗ[R] continuousCohomology 1 (ofDiscreteModule ℤ G M) :=
   { explicitH1AddEquivContinuousCohomology G M with
@@ -98,7 +106,7 @@ theorem explicitH1LinearEquivContinuousCohomology_apply (x : H1 G M) :
   (rfl)
 
 /-- The underlying additive equivalence of the linear comparison in degree one is
-`explicitH1AddEquivContinuousCohomology`. -/
+{name}`explicitH1AddEquivContinuousCohomology`. -/
 @[simp]
 theorem explicitH1LinearEquivContinuousCohomology_toAddEquiv :
     (explicitH1LinearEquivContinuousCohomology R G M).toAddEquiv =
@@ -107,7 +115,7 @@ theorem explicitH1LinearEquivContinuousCohomology_toAddEquiv :
 
 variable [LocallyCompactSpace G]
 
-/-- **The degree-two comparison commutes with the scalars.** -/
+/-- *The degree-two comparison commutes with the scalars.* -/
 theorem explicitH2AddEquivContinuousCohomology_smul (r : R) (x : H2 G M) :
     explicitH2AddEquivContinuousCohomology G M (r • x) =
       r • explicitH2AddEquivContinuousCohomology G M x := by
@@ -123,9 +131,9 @@ theorem explicitH2AddEquivContinuousCohomology_smul (r : R) (x : H2 G M) :
     ContinuousCohomology.smul_def]
 
 variable (R G M) in
-/-- **The explicit `H²(G, M)` is `continuousCohomology 2 (ofDiscreteModule ℤ G M)` as an
-`R`-module**, for a locally compact `G`: the `R`-linear form of
-`explicitH2AddEquivContinuousCohomology`. -/
+/-- *The explicit $`H^2(G, M)` is {lean}`continuousCohomology 2 (ofDiscreteModule ℤ G M)` as an
+{lean}`R`-module*, for a locally compact {lean}`G`: the {lean}`R`-linear form of
+{name}`explicitH2AddEquivContinuousCohomology`. -/
 noncomputable def explicitH2LinearEquivContinuousCohomology :
     H2 G M ≃ₗ[R] continuousCohomology 2 (ofDiscreteModule ℤ G M) :=
   { explicitH2AddEquivContinuousCohomology G M with
@@ -139,7 +147,7 @@ theorem explicitH2LinearEquivContinuousCohomology_apply (x : H2 G M) :
   (rfl)
 
 /-- The underlying additive equivalence of the linear comparison in degree two is
-`explicitH2AddEquivContinuousCohomology`. -/
+{name}`explicitH2AddEquivContinuousCohomology`. -/
 @[simp]
 theorem explicitH2LinearEquivContinuousCohomology_toAddEquiv :
     (explicitH2LinearEquivContinuousCohomology R G M).toAddEquiv =
@@ -158,9 +166,9 @@ variable {k : Type w} [CommRing k] [TopologicalSpace k] {G : Type u} [Group G]
   [TopologicalSpace G] [IsTopologicalGroup G] (X : TopRep.{u} k G) [DiscreteTopology X.V]
   [ContinuousSMul G X.V]
 
-/-- **The explicit `H¹` of the carrier of a discrete smooth `X : TopRep k G` is
-`continuousCohomology 1 X` as a `k`-module**: the `k`-linear form of
-`TopRep.explicitH1AddEquivContinuousCohomologyOfDiscrete`. -/
+/-- *The explicit $`H^1` of the carrier of a discrete smooth {lean}`X : TopRep k G` is
+{lean}`continuousCohomology 1 X` as a {lean}`k`-module*: the {lean}`k`-linear form of
+{name}`TopRep.explicitH1AddEquivContinuousCohomologyOfDiscrete`. -/
 noncomputable def _root_.TopRep.explicitH1LinearEquivContinuousCohomologyOfDiscrete :
     H1 G X.V ≃ₗ[k] continuousCohomology 1 X :=
   (explicitH1LinearEquivContinuousCohomology k G X.V).trans
@@ -176,9 +184,9 @@ theorem _root_.TopRep.explicitH1LinearEquivContinuousCohomologyOfDiscrete_apply 
     ofDiscreteModuleRestrictScalarsIntLinearEquiv_apply,
     explicitH1LinearEquivContinuousCohomology_apply]
 
-/-- **The explicit `H²` of the carrier of a discrete smooth `X : TopRep k G` is
-`continuousCohomology 2 X` as a `k`-module**, for a locally compact `G`: the `k`-linear form of
-`TopRep.explicitH2AddEquivContinuousCohomologyOfDiscrete`. -/
+/-- *The explicit $`H^2` of the carrier of a discrete smooth {lean}`X : TopRep k G` is
+{lean}`continuousCohomology 2 X` as a {lean}`k`-module*, for a locally compact {lean}`G`: the
+{lean}`k`-linear form of {name}`TopRep.explicitH2AddEquivContinuousCohomologyOfDiscrete`. -/
 noncomputable def _root_.TopRep.explicitH2LinearEquivContinuousCohomologyOfDiscrete
     [LocallyCompactSpace G] : H2 G X.V ≃ₗ[k] continuousCohomology 2 X :=
   (explicitH2LinearEquivContinuousCohomology k G X.V).trans

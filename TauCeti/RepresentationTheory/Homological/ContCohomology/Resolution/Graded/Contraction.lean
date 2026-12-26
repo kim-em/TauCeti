@@ -10,72 +10,86 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.DegreeCast
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.Cochain
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.Cohomology
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.Graded.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contractions of graded representations and classes of homogeneous cocycles
 
-Let `M` be a topological representation of `G` with a `ℤ`-grading `ℳ` by invariant submodules
-and an equivariant differential `d` of degree one, and let `TopRep.gradedCochainComplex` be the
-cochain complex of `TopRep k G` they assemble. A contraction of `M` onto `X` given on the total
-module, that is, an equivariant augmentation `ι : X ⟶ M` into degree zero, a retraction
-`π : M → X` vanishing in positive degrees and a homotopy `h` of degree `-1` vanishing in degree
-zero with
+Let $`M` be a topological representation of $`G` with a $`\mathbb{Z}`-grading $`\mathcal{M}` by
+invariant submodules and an equivariant differential $`d` of degree one, and let
+{name}`TopRep.gradedCochainComplex` be the cochain complex of {name}`TopRep` k G they assemble. A
+contraction of $`M` onto $`X` given on the total module, that is, an equivariant augmentation
+$`\iota : X \longrightarrow M` into degree zero, a retraction $`\pi : M \to X` vanishing in positive
+degrees and a homotopy $`h` of degree $`-1` vanishing in degree zero with
 
-```text
+```
 π ∘ ι = 1,        d ∘ h + h ∘ d = 1 - ι ∘ π,
 ```
 
-where neither `π` nor `h` need be equivariant, restricts degree by degree to a
-`TopRep.ResolutionContraction` of that complex onto `X` (`TopRep.ResolutionContraction.ofGraded`).
-Through the comparison with the coinduced resolution, a cocycle `z ∈ ℳ n` of `M` fixed by `G`
-then has a class in `Hⁿ(G, X)` (`TopRep.ResolutionContraction.gradedCohomologyClass`).
+where neither $`\pi` nor $`h` need be equivariant, restricts degree by degree to a
+{name}`TopRep.ResolutionContraction` of that complex onto $`X`
+({forward}`TopRep.ResolutionContraction.ofGraded`). Through the comparison with the coinduced
+resolution, a cocycle $`z \in \mathcal{M} n` of $`M` fixed by $`G` then has a class in $`H^n(G, X)`
+({forward}`TopRep.ResolutionContraction.gradedCohomologyClass`).
 
 This is how cocycles written on a total module reach continuous cohomology. Tensor constructions
 produce their differentials and contractions on a single carrier, and in Evens' multiplicative
 transfer the norm of a class is the class of the tensor power of a representing cocycle, an
 invariant cocycle of the tensor-induced total resolution.
 
-The total shifted coinduced resolution `X.gradedResolutionTopRep`, with its evaluation-at-`1`
-contraction, is the first instance (`TopRep.gradedResolutionContraction`), and there the class of
-a homogeneous cocycle is its class in continuous cohomology
-(`TopRep.gradedCohomologyClass_gradedResolutionContraction`).
+The total shifted coinduced resolution
+{name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.Graded.Basic")}`TopRep.gradedResolutionTopRep`
+of $`X`, with its evaluation-at-$`1` contraction, is the first instance
+({forward}`TopRep.gradedResolutionContraction`), and there the class of a homogeneous cocycle is its
+class in continuous cohomology
+({forward}`TopRep.gradedCohomologyClass_gradedResolutionContraction`).
 
 ## Main definitions
 
-* `TopRep.ResolutionContraction.ofGraded`: the contraction of `TopRep.gradedCochainComplex`
-  obtained from a contraction of the total module.
-* `TopRep.ResolutionContraction.gradedCohomologyClass`: the class in `Hⁿ(G, X)` of an invariant
-  cocycle of `M` homogeneous of degree `n`.
-* `TopRep.gradedResolutionContraction`: the contraction of the complex of the total coinduced
-  resolution by evaluation at `1`.
+* {forward}`TopRep.ResolutionContraction.ofGraded`: the contraction of
+  {name}`TopRep.gradedCochainComplex` obtained from a contraction of the total module.
+* {forward}`TopRep.ResolutionContraction.gradedCohomologyClass`: the class in $`H^n(G, X)` of an
+  invariant cocycle of $`M` homogeneous of degree $`n`.
+* {forward}`TopRep.gradedResolutionContraction`: the contraction of the complex of the total
+  coinduced resolution by evaluation at $`1`.
 
 ## Main results
 
-* `TopRep.ResolutionContraction.ofGraded_ι`, `TopRep.ResolutionContraction.ofGraded_proj_apply`,
-  `TopRep.ResolutionContraction.ofGraded_hom_apply`: the data of `ofGraded` are `ι`, `π` and `h`.
-* `TopRep.ResolutionContraction.gradedCohomologyClass_add`, `gradedCohomologyClass_zero` and
-  `gradedCohomologyClass_smul`: the class is linear in the cocycle.
-* `TopRep.ResolutionContraction.gradedCohomologyClass_eq_of_sub_eq_d`: homogeneous cocycles
+* {forward}`TopRep.ResolutionContraction.ofGraded_ι`,
+  {forward}`TopRep.ResolutionContraction.ofGraded_proj_apply`,
+  {forward}`TopRep.ResolutionContraction.ofGraded_hom_apply`: the data of
+  {forward (full := TopRep.ResolutionContraction.ofGraded)}`ofGraded` are $`\iota`, $`\pi` and $`h`.
+* {forward}`TopRep.ResolutionContraction.gradedCohomologyClass_add`,
+  {forward (full := TopRep.ResolutionContraction.gradedCohomologyClass_zero)}`gradedCohomologyClass_zero`
+  and
+  {forward (full := TopRep.ResolutionContraction.gradedCohomologyClass_smul)}`gradedCohomologyClass_smul`:
+  the class is linear in the cocycle.
+* {forward}`TopRep.ResolutionContraction.gradedCohomologyClass_eq_of_sub_eq_d`: homogeneous cocycles
   differing by the differential of a homogeneous invariant element have the same class.
-* `TopRep.ResolutionContraction.gradedCohomologyClass_map`: a morphism of degree zero commuting
-  with the differentials and carrying one augmentation to the other preserves classes.
-* `TopRep.ResolutionContraction.coeffMap_gradedCohomologyClass`: the same over a coefficient
-  morphism, which then acts on classes by its coefficient map.
-* `TopRep.ResolutionContraction.gradedCohomologyClass_eq_degreeZeroClass`: in degree zero, the
-  class of a cocycle is the invariant vector given by its retraction.
-* `TopRep.ResolutionContraction.gradedCohomologyClass_eq_of_ι_eq`: over a locally compact group,
-  the class depends on the contraction only through its augmentation.
-* `TopRep.ResolutionContraction.gradedCohomologyClass_degreeCast` and
-  `TopRep.ResolutionContraction.coeffMap_gradedCohomologyClass_degreeCast`: equal cocycles read
-  in equal degrees have classes related by `degreeCast`.
-* `TopRep.gradedCohomologyClass_gradedResolutionContraction`: on the total coinduced resolution,
-  the class of a homogeneous cocycle is its class in continuous cohomology.
-* `TopRep.gradedCohomologyClass_eq_degreeCast_cochainClass`: the same, for a cocycle included by
-  `cochainToGradedResolution` and read in a degree equal to its own, through `degreeCast`.
+* {forward}`TopRep.ResolutionContraction.gradedCohomologyClass_map`: a morphism of degree zero
+  commuting with the differentials and carrying one augmentation to the other preserves classes.
+* {forward}`TopRep.ResolutionContraction.coeffMap_gradedCohomologyClass`: the same over a
+  coefficient morphism, which then acts on classes by its coefficient map.
+* {forward}`TopRep.ResolutionContraction.gradedCohomologyClass_eq_degreeZeroClass`: in degree zero,
+  the class of a cocycle is the invariant vector given by its retraction.
+* {forward}`TopRep.ResolutionContraction.gradedCohomologyClass_eq_of_ι_eq`: over a locally compact
+  group, the class depends on the contraction only through its augmentation.
+* {forward}`TopRep.ResolutionContraction.gradedCohomologyClass_degreeCast` and
+  {forward}`TopRep.ResolutionContraction.coeffMap_gradedCohomologyClass_degreeCast`: equal cocycles
+  read in equal degrees have classes related by
+  {name (full := TauCeti.ContinuousCohomology.degreeCast)}`degreeCast`.
+* {forward}`TopRep.gradedCohomologyClass_gradedResolutionContraction`: on the total coinduced
+  resolution, the class of a homogeneous cocycle is its class in continuous cohomology.
+* {forward}`TopRep.gradedCohomologyClass_eq_degreeCast_cochainClass`: the same, for a cocycle
+  included by {name (full := TopRep.cochainToGradedResolution)}`cochainToGradedResolution` and read
+  in a degree equal to its own, through
+  {name (full := TauCeti.ContinuousCohomology.degreeCast)}`degreeCast`.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*, Trans. Amer. Math.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_, Trans. Amer. Math.
   Soc. 108 (1963), §§2–5.
 -/
 
@@ -94,20 +108,21 @@ variable {k : Type u} [Ring k] [TopologicalSpace k] {G : Type v} [Group G] [Topo
 
 namespace ResolutionContraction
 
-/-- Joint continuity of the conjugates `x • φ (x⁻¹ • v)` of a linear map defined on `M` passes to
-its restriction to a term of `TopRep.gradedCochainComplex`. -/
+/-- Joint continuity of the conjugates $`x \cdot \varphi (x^{-1} \cdot v)` of a linear map defined
+on {lean}`M` passes to its restriction to a term of {name}`TopRep.gradedCochainComplex`. -/
 private theorem continuous_conj_restrict {Y : TopRep.{max v w} k G} {φ : M.V →ₗ[k] Y.V}
     (hφ : Continuous fun p : M.V × G ↦ Y.ρ p.2 (φ (M.ρ p.2⁻¹ p.1))) (n : ℕ) :
     Continuous fun p : ((M.gradedCochainComplex ℳ hρ d hd hdd).X n).V × G ↦
       Y.ρ p.2 (φ (M.ρ p.2⁻¹ p.1.val)) :=
   hφ.comp (continuous_subtypeVal.prodMap continuous_id)
 
-/-- **The contraction of a graded representation**: a contraction of the total module `M` onto
-`X` restricts to a contraction of the complex `TopRep.gradedCochainComplex` onto `X`. The data
-are an equivariant augmentation `ι` into degree zero, a retraction `π` vanishing in positive
-degrees and a homotopy `h` of degree `-1` vanishing in degree zero, with `π ∘ ι = 1` and
-`d ∘ h + h ∘ d = 1 - ι ∘ π`; the conjugates of `π` and `h` must be jointly continuous, which holds
-automatically between smooth discrete representations (`TauCeti.IsSmoothDiscrete.continuous_conj`).
+/-- *The contraction of a graded representation*: a contraction of the total module {lean}`M` onto
+{lean}`X` restricts to a contraction of the complex {name}`TopRep.gradedCochainComplex` onto
+{lean}`X`. The data are an equivariant augmentation {name}`ι` into degree zero, a retraction
+{lean}`π` vanishing in positive degrees and a homotopy {lean}`h` of degree $`-1` vanishing in degree
+zero, with $`\pi \circ \iota = 1` and $`d \circ h + h \circ d = 1 - \iota \circ \pi`; the conjugates
+of {lean}`π` and {lean}`h` must be jointly continuous, which holds automatically between smooth
+discrete representations ({name}`TauCeti.IsSmoothDiscrete.continuous_conj`).
 -/
 noncomputable def ofGraded (X : TopRep.{max v w} k G) (ι : X ⟶ M) (hι : ∀ x, ι.hom x ∈ ℳ 0)
     (π : M.V →ₗ[k] X.V) (h : M.V →ₗ[k] M.V) (hh : LinearMap.IsHomogeneous h ℳ ℳ (-1))
@@ -146,21 +161,22 @@ variable (X : TopRep.{max v w} k G) (ι : X ⟶ M) (hι : ∀ x, ι.hom x ∈ �
   (hπc : Continuous fun p : M.V × G ↦ X.ρ p.2 (π (M.ρ p.2⁻¹ p.1)))
   (hhc : Continuous fun p : M.V × G ↦ M.ρ p.2 (h (M.ρ p.2⁻¹ p.1)))
 
-/-- The augmentation of `ofGraded` is the factorization of `ι` through the degree-zero term. -/
+/-- The augmentation of {name}`ofGraded` is the factorization of {name}`ι` through the degree-zero
+term. -/
 @[simp]
 theorem ofGraded_ι :
     (ofGraded (hρ := hρ) (hd := hd) (hdd := hdd) X ι hι π h hh hπι hπ hh₀ hdh hπc hhc).ι =
       M.gradedCochainComplexLift ℳ hρ d hd hdd 0 ι hι :=
   (rfl)
 
-/-- The retraction of `ofGraded` is `π` on the degree-zero term. -/
+/-- The retraction of {name}`ofGraded` is {lean}`π` on the degree-zero term. -/
 @[simp]
 theorem ofGraded_proj_apply (v : ((M.gradedCochainComplex ℳ hρ d hd hdd).X 0).V) :
     (ofGraded (hρ := hρ) (hd := hd) (hdd := hdd) X ι hι π h hh hπι hπ hh₀ hdh hπc hhc).proj v =
       π v.val :=
   congrArg π (gradedCochainComplexι_apply M ℳ hρ d hd hdd 0 v)
 
-/-- The contracting homotopy of `ofGraded` is `h` on each term. -/
+/-- The contracting homotopy of {name}`ofGraded` is {lean}`h` on each term. -/
 @[simp]
 theorem ofGraded_hom_apply (n : ℕ) (v : ((M.gradedCochainComplex ℳ hρ d hd hdd).X (n + 1)).V) :
     ((ofGraded (hρ := hρ) (hd := hd) (hdd := hdd) X ι hι π h hh hπι hπ hh₀ hdh hπc hhc).hom n
@@ -172,16 +188,16 @@ end ofGraded
 variable [IsTopologicalGroup G] {X : TopRep.{max v w} k G}
   (c : ResolutionContraction X (M.gradedCochainComplex ℳ hρ d hd hdd))
 
-/-- **The class of a homogeneous cocycle**: a vector `z ∈ ℳ n` of `M` fixed by `G` and killed by
-`d` is an invariant cocycle of `TopRep.gradedCochainComplex`, and this is its class in `Hⁿ(G, X)`
-through the contraction `c`. -/
+/-- *The class of a homogeneous cocycle*: a vector {lean}`z ∈ ℳ n` of {lean}`M` fixed by {lean}`G`
+and killed by {name}`d` is an invariant cocycle of {name}`TopRep.gradedCochainComplex`, and this is
+its class in $`H^n(G, X)` through the contraction {lean}`c`. -/
 noncomputable def gradedCohomologyClass {n : ℕ} (z : M.V) (hz : z ∈ ℳ n)
     (hinv : ∀ g, M.ρ g z = z) (hdz : d.hom z = 0) : continuousCohomology n X :=
   c.cohomologyClass (M.gradedCochainComplexInvariant ℳ hρ d hd hdd n z hz hinv)
     (gradedCochainComplex_d_invariant M ℳ hρ d hd hdd hz hinv hdz)
 
-/-- The defining equation of `gradedCohomologyClass`: it is the class `cohomologyClass` of the
-invariant cocycle given by `z`. -/
+/-- The defining equation of {name}`gradedCohomologyClass`: it is the class {name}`cohomologyClass`
+of the invariant cocycle given by {lean}`z`. -/
 theorem gradedCohomologyClass_def {n : ℕ} (z : M.V) (hz : z ∈ ℳ n) (hinv : ∀ g, M.ρ g z = z)
     (hdz : d.hom z = 0) :
     c.gradedCohomologyClass z hz hinv hdz =
@@ -189,8 +205,9 @@ theorem gradedCohomologyClass_def {n : ℕ} (z : M.V) (hz : z ∈ ℳ n) (hinv :
         (gradedCochainComplex_d_invariant M ℳ hρ d hd hdd hz hinv hdz) :=
   (rfl)
 
-/-- **Cohomologous homogeneous cocycles have the same class**: if `z - z'` is the differential of
-a vector `y ∈ ℳ n` fixed by `G`, then `z` and `z'` have the same class in `Hⁿ⁺¹(G, X)`. -/
+/-- *Cohomologous homogeneous cocycles have the same class*: if $`z - z'` is the differential of a
+vector {lean}`y ∈ ℳ n` fixed by {lean}`G`, then {lean}`z` and {lean}`z'` have the same class in
+$`H^{n+1}(G, X)`. -/
 theorem gradedCohomologyClass_eq_of_sub_eq_d {n : ℕ} {z z' : M.V} (hz : z ∈ ℳ (n + 1 : ℕ))
     (hz' : z' ∈ ℳ (n + 1 : ℕ)) (hinv : ∀ g, M.ρ g z = z) (hinv' : ∀ g, M.ρ g z' = z')
     (hdz : d.hom z = 0) (hdz' : d.hom z' = 0) {y : M.V} (hy : y ∈ ℳ n)
@@ -202,12 +219,13 @@ theorem gradedCohomologyClass_eq_of_sub_eq_d {n : ℕ} {z z' : M.V} (hz : z ∈ 
       rw [map_sub]
       simpa using hzy))
 
-/-- **Naturality of classes of homogeneous cocycles in the coefficients.** Let `F : M ⟶ M'` be a
-morphism of degree zero commuting with the differentials, between graded representations whose
-complexes are contracted by `c` onto `X` and by `c'` onto `Y`, and suppose `F` carries the
-augmentation of `c` to that of `c'` over a coefficient morphism `b : X ⟶ Y`. Then the coefficient
-map of `b` carries the class of a homogeneous cocycle `z` of `M` fixed by `G` to the class of
-`F z`. -/
+/-- *Naturality of classes of homogeneous cocycles in the coefficients.* Let
+$`F : M \longrightarrow M'` be a morphism of degree zero commuting with the differentials, between
+graded representations whose complexes are contracted by {lean}`c` onto {lean}`X` and by {lean}`c'`
+onto {lean}`Y`, and suppose {lean}`F` carries the augmentation of {lean}`c` to that of {lean}`c'`
+over a coefficient morphism $`b : X \longrightarrow Y`. Then the coefficient map of {lean}`b`
+carries the class of a homogeneous cocycle {lean}`z` of {lean}`M` fixed by {lean}`G` to the class of
+{lean}`F z`. -/
 theorem coeffMap_gradedCohomologyClass [LocallyCompactSpace G] {Y : TopRep.{max v w} k G}
     {M' : TopRep.{max v w} k G} {ℳ' : ℤ → Submodule k M'.V}
     {hρ' : ∀ n g x, x ∈ ℳ' n → M'.ρ g x ∈ ℳ' n} {d' : M' ⟶ M'}
@@ -234,11 +252,11 @@ theorem coeffMap_gradedCohomologyClass [LocallyCompactSpace G] {Y : TopRep.{max 
   rw [ContIntertwiningMap.mapInvariants_apply, gradedCochainComplexMap_f_apply,
     gradedCochainComplexInvariant_val, gradedCochainComplexInvariant_val]
 
-/-- **A chain map over the identity preserves classes.** Let `F : M ⟶ M'` be a morphism of degree
-zero commuting with the differentials, between graded representations whose complexes are
-contracted onto the same `X` by `c` and `c'`, and suppose `F` carries the augmentation of `c` to
-that of `c'`. Then a homogeneous cocycle `z` of `M` fixed by `G` and its image `F z` have the same
-class in `Hⁿ(G, X)`. -/
+/-- *A chain map over the identity preserves classes.* Let $`F : M \longrightarrow M'` be a morphism
+of degree zero commuting with the differentials, between graded representations whose complexes are
+contracted onto the same {lean}`X` by {lean}`c` and {lean}`c'`, and suppose {lean}`F` carries the
+augmentation of {lean}`c` to that of {lean}`c'`. Then a homogeneous cocycle {lean}`z` of {lean}`M`
+fixed by {lean}`G` and its image {lean}`F z` have the same class in $`H^n(G, X)`. -/
 theorem gradedCohomologyClass_map [LocallyCompactSpace G] {M' : TopRep.{max v w} k G}
     {ℳ' : ℤ → Submodule k M'.V} {hρ' : ∀ n g x, x ∈ ℳ' n → M'.ρ g x ∈ ℳ' n} {d' : M' ⟶ M'}
     {hd' : LinearMap.IsHomogeneous d'.hom.toLinearMap ℳ' ℳ' 1} {hdd' : d' ≫ d' = 0}
@@ -293,8 +311,9 @@ theorem gradedCohomologyClass_smul {n : ℕ} (r : k) {z : M.V} (hz : z ∈ ℳ n
   rw [Submodule.coe_smul, map_smul]
   simp
 
-/-- **The class of a degree-zero cocycle is the degree-zero class of its retraction**: a vector
-`z ∈ ℳ 0` fixed by `G` and killed by `d` has class `proj z` in `H⁰(G, X) = X^G`. -/
+/-- *The class of a degree-zero cocycle is the degree-zero class of its retraction*: a vector
+{lean}`z ∈ ℳ 0` fixed by {lean}`G` and killed by {name}`d` has class $`\operatorname{proj}(z)` in
+$`H^0(G, X) = X^G`. -/
 theorem gradedCohomologyClass_eq_degreeZeroClass (z : M.V) (hz : z ∈ ℳ (0 : ℕ))
     (hinv : ∀ g, M.ρ g z = z) (hdz : d.hom z = 0) :
     c.gradedCohomologyClass z hz hinv hdz = TauCeti.ContinuousCohomology.degreeZeroClass X
@@ -304,7 +323,7 @@ theorem gradedCohomologyClass_eq_degreeZeroClass (z : M.V) (hz : z ∈ ℳ (0 : 
           (M.gradedCochainComplexInvariant ℳ hρ d hd hdd 0 z hz hinv).property)) :=
   c.cohomologyClass_eq_degreeZeroClass _ _
 
-/-- **Independence of the contraction.** Over a locally compact group, two contractions of the
+/-- *Independence of the contraction.* Over a locally compact group, two contractions of the
 complex of a graded representation with the same augmentation give a homogeneous cocycle the same
 class. -/
 theorem gradedCohomologyClass_eq_of_ι_eq [LocallyCompactSpace G]
@@ -313,9 +332,10 @@ theorem gradedCohomologyClass_eq_of_ι_eq [LocallyCompactSpace G]
     c.gradedCohomologyClass z hz hinv hdz = c'.gradedCohomologyClass z hz hinv hdz :=
   c.cohomologyClass_eq_of_ι_eq c' h _ _
 
-/-- **Transport along an equality of degrees.** Equal homogeneous cocycles `z' = z`, read in equal
-degrees `n = n'`, have classes that agree after transporting the degree with `degreeCast`, also
-after a coefficient map `b`. -/
+/-- *Transport along an equality of degrees.* Equal homogeneous cocycles $`z' = z`, read in equal
+degrees $`n = n'`, have classes that agree after transporting the degree with
+{name (full := TauCeti.ContinuousCohomology.degreeCast)}`degreeCast`, also after a coefficient map
+{lean}`b`. -/
 theorem coeffMap_gradedCohomologyClass_degreeCast {Y : TopRep.{max v w} k G} (b : X ⟶ Y)
     {n n' : ℕ} (h : n = n') {z z' : M.V} (hzz : z' = z) (hz : z ∈ ℳ n) (hz' : z' ∈ ℳ n')
     (hinv : ∀ g, M.ρ g z = z) (hinv' : ∀ g, M.ρ g z' = z') (hdz : d.hom z = 0)
@@ -326,8 +346,9 @@ theorem coeffMap_gradedCohomologyClass_degreeCast {Y : TopRep.{max v w} k G} (b 
   subst h hzz
   simp
 
-/-- **Transport along an equality of degrees.** Equal homogeneous cocycles `z' = z`, read in equal
-degrees `n = n'`, have classes that agree after transporting the degree with `degreeCast`. -/
+/-- *Transport along an equality of degrees.* Equal homogeneous cocycles $`z' = z`, read in equal
+degrees $`n = n'`, have classes that agree after transporting the degree with
+{name (full := TauCeti.ContinuousCohomology.degreeCast)}`degreeCast`. -/
 theorem gradedCohomologyClass_degreeCast {n n' : ℕ} (h : n = n') {z z' : M.V} (hzz : z' = z)
     (hz : z ∈ ℳ n) (hz' : z' ∈ ℳ n') (hinv : ∀ g, M.ρ g z = z) (hinv' : ∀ g, M.ρ g z' = z')
     (hdz : d.hom z = 0) (hdz' : d.hom z' = 0) :
@@ -343,15 +364,15 @@ section CoinducedResolution
 
 variable [DiscreteTopology k] [IsTopologicalGroup G] (X : TopRep.{max v w} k G)
 
-/-- The cochain complex `TopRep.gradedCochainComplex` of the total shifted coinduced resolution,
-whose degree-`n` term is the copy of `C(G, …, C(G, X))` with `n + 1` layers. -/
+/-- The cochain complex {name}`TopRep.gradedCochainComplex` of the total shifted coinduced
+resolution, whose degree-$`n` term is the copy of $`C(G, \ldots, C(G, X))` with $`n + 1` layers. -/
 noncomputable abbrev gradedResolutionCochainComplex : CochainComplex (TopRep.{max v w} k G) ℕ :=
   X.gradedResolutionTopRep.gradedCochainComplex X.gradedResolutionPiece
     X.gradedResolutionTopRep_ρ_mem X.gradedResolutionTopRepDifferential
     X.isHomogeneous_gradedResolutionTopRepDifferential X.gradedResolutionTopRepDifferential_sq
 
-/-- The inclusion of the degree-`n` term of `gradedResolutionCochainComplex X` into the total
-resolution. -/
+/-- The inclusion of the degree-{lean}`n` term of {lean}`gradedResolutionCochainComplex X` into the
+total resolution. -/
 private noncomputable abbrev gradedResolutionι (n : ℕ) :
     (gradedResolutionCochainComplex X).X n ⟶ X.gradedResolutionTopRep :=
   X.gradedResolutionTopRep.gradedCochainComplexι X.gradedResolutionPiece
@@ -364,7 +385,7 @@ private theorem d_comp_gradedResolutionι (n : ℕ) :
       gradedResolutionι X n ≫ X.gradedResolutionTopRepDifferential :=
   gradedCochainComplex_d_comp_ι _ _ _ _ _ _ n
 
-/-- Every element of a term of `gradedResolutionCochainComplex X` is an included resolution
+/-- Every element of a term of {lean}`gradedResolutionCochainComplex X` is an included resolution
 term. -/
 private theorem exists_lof_eq {n : ℕ} (v : ((gradedResolutionCochainComplex X).X n).V) :
     ∃ F : (resolutionX X (n + 1)).V,
@@ -374,8 +395,9 @@ private theorem exists_lof_eq {n : ℕ} (v : ((gradedResolutionCochainComplex X)
   obtain ⟨F, hF⟩ := (SetLike.ext_iff.1 (X.gradedResolutionPiece_natCast n) v.val).1 v.property
   exact ⟨F, (gradedCochainComplexι_apply _ _ _ _ _ _ n v).trans hF.symm⟩
 
-/-- The degree-`n` component of the total resolution, from the degree-`n` term of
-`gradedResolutionCochainComplex X` to the degree-`n` term of the coinduced resolution. -/
+/-- The degree-{lean}`n` component of the total resolution, from the degree-{lean}`n` term of
+{lean}`gradedResolutionCochainComplex X` to the degree-{lean}`n` term of the coinduced resolution.
+-/
 private noncomputable def gradedResolutionComponent (n : ℕ) :
     (gradedResolutionCochainComplex X).X n ⟶ (resolution' X).X n :=
   haveI : DiscreteTopology ((gradedResolutionCochainComplex X).X n).V :=
@@ -412,7 +434,7 @@ private theorem gradedResolutionComponent_apply {n : ℕ}
   rw [hF, DirectSum.component.lof_self]
 
 /-- The components of the total resolution form a chain map from
-`gradedResolutionCochainComplex X` to the coinduced resolution. -/
+{lean}`gradedResolutionCochainComplex X` to the coinduced resolution. -/
 private noncomputable def gradedResolutionToResolution :
     gradedResolutionCochainComplex X ⟶ resolution' X where
   f := gradedResolutionComponent X
@@ -431,8 +453,8 @@ private noncomputable def gradedResolutionToResolution :
 
 variable [CompactSpace G] {X} (hX : TauCeti.IsSmoothDiscrete k X)
 
-/-- The **contraction of the total coinduced resolution** onto smooth discrete coefficients, by
-the evaluation-at-`1` maps `gradedResolutionProjection` and `gradedResolutionHomotopy`. -/
+/-- The *contraction of the total coinduced resolution* onto smooth discrete coefficients, by the
+evaluation-at-$`1` maps {name}`gradedResolutionProjection` and {name}`gradedResolutionHomotopy`. -/
 noncomputable def gradedResolutionContraction :
     ResolutionContraction X (gradedResolutionCochainComplex X) :=
   have := hX.discreteTopology
@@ -455,7 +477,7 @@ noncomputable def gradedResolutionContraction :
         (X.gradedResolutionDifferential_gradedResolutionHomotopy_add v))
     (hM.continuous_conj hX _) (hM.continuous_conj hM _)
 
-/-- The augmentation of `gradedResolutionContraction` is the augmentation of the total
+/-- The augmentation of {name}`gradedResolutionContraction` is the augmentation of the total
 resolution. -/
 @[simp]
 theorem gradedResolutionContraction_ι_apply (x : X.V) :
@@ -464,20 +486,21 @@ theorem gradedResolutionContraction_ι_apply (x : X.V) :
   (gradedCochainComplexLift_apply _ _ _ _ _ _ 0 _ _ x).trans
     (gradedResolutionTopRepAugmentation_apply X x)
 
-/-- The retraction of `gradedResolutionContraction` is `gradedResolutionProjection`. -/
+/-- The retraction of {name}`gradedResolutionContraction` is {name}`gradedResolutionProjection`. -/
 @[simp]
 theorem gradedResolutionContraction_proj_apply (v : ((gradedResolutionCochainComplex X).X 0).V) :
     (gradedResolutionContraction hX).proj v = X.gradedResolutionProjection v.val :=
   congrArg X.gradedResolutionProjection (gradedCochainComplexι_apply _ _ _ _ _ _ 0 v)
 
-/-- The contracting homotopy of `gradedResolutionContraction` is `gradedResolutionHomotopy`. -/
+/-- The contracting homotopy of {name}`gradedResolutionContraction` is
+{name}`gradedResolutionHomotopy`. -/
 @[simp]
 theorem gradedResolutionContraction_hom_apply (n : ℕ)
     (v : ((gradedResolutionCochainComplex X).X (n + 1)).V) :
     ((gradedResolutionContraction hX).hom n v).val = X.gradedResolutionHomotopy v.val :=
   gradedCochainComplexRestrict_apply _ _ _ _ _ _ _ X.isHomogeneous_gradedResolutionHomotopy _ v
 
-/-- The chain map `gradedResolutionToResolution X` lies over the identity of `X`. -/
+/-- The chain map {lean}`gradedResolutionToResolution X` lies over the identity of {lean}`X`. -/
 private theorem ι_comp_gradedResolutionToResolution_f_zero :
     (gradedResolutionContraction hX).ι ≫ (gradedResolutionToResolution X).f 0 =
       (resolutionContraction X).ι := by
@@ -489,9 +512,10 @@ private theorem ι_comp_gradedResolutionToResolution_f_zero :
   exact (gradedCochainComplexι_apply _ _ _ _ _ _ 0 _).trans
     ((gradedResolutionContraction_ι_apply hX x).trans (gradedResolutionAugmentation_apply X x))
 
-/-- **On the total coinduced resolution, the class of a homogeneous cocycle is its class in
-continuous cohomology**: a homogeneous cocycle `z` of degree `n`, included into the total
-resolution, has as class through `gradedResolutionContraction` the class `X.cochainClass n z`. -/
+/-- *On the total coinduced resolution, the class of a homogeneous cocycle is its class in
+continuous cohomology*: a homogeneous cocycle {lean}`z` of degree {lean}`n`, included into the total
+resolution, has as class through {name}`gradedResolutionContraction` the class
+{lean}`X.cochainClass n z`. -/
 theorem gradedCohomologyClass_gradedResolutionContraction {n : ℕ}
     (z : ((resolution' X).X n).ρ.invariants)
     (hz : ((resolution' X).d n (n + 1)).hom (z : ((resolution' X).X n).V) = 0) :
@@ -516,11 +540,12 @@ theorem gradedCohomologyClass_gradedResolutionContraction {n : ℕ}
     ((gradedCochainComplexι_apply _ _ _ _ _ _ n _).trans
       (gradedCochainComplexInvariant_val _ _ _ _ _ _ n _ _ _))
 
-/-- **The class of an included homogeneous cocycle, in an equal degree**: a vector `y` of the total
-coinduced resolution that is the inclusion of a homogeneous cocycle `z` of degree `n`, regarded as
-homogeneous of an equal degree `k`, has as class through `gradedResolutionContraction` the
-transport along `n = k` of `X.cochainClass n z`. This reads off classes of cocycles produced in a
-degree, such as `1 · n`, that equals `n` but not definitionally. -/
+/-- *The class of an included homogeneous cocycle, in an equal degree*: a vector {lean}`y` of the
+total coinduced resolution that is the inclusion of a homogeneous cocycle {lean}`z` of degree
+{lean}`n`, regarded as homogeneous of an equal degree {lean}`k`, has as class through
+{name}`gradedResolutionContraction` the transport along $`n = k` of {lean}`X.cochainClass n z`. This
+reads off classes of cocycles produced in a degree, such as $`1 \cdot n`, that equals {lean}`n` but
+not definitionally. -/
 theorem gradedCohomologyClass_eq_degreeCast_cochainClass {n k : ℕ} (hk : n = k)
     (z : (homogeneousCochains X).X n) (hz : ((homogeneousCochains X).d n (n + 1)).hom z = 0)
     (y : X.gradedResolutionTopRep.V) (hy : y = X.cochainToGradedResolution n z) (hy' hinv hdy) :

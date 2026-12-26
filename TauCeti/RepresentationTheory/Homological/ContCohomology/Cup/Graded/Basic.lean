@@ -9,92 +9,103 @@ public import TauCeti.LinearAlgebra.BilinearMap.IntLinear
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.DegreeCast
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
 public import TauCeti.Topology.CompactOpen
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Alexander–Whitney cup product on homogeneous cochains
 
-Mathlib computes the continuous cohomology of a topological representation `X : TopRep R G` as the
-homology of the homogeneous cochains `TopRep.homogeneousCochains X`: the `m`-cochains are the
-`G`-invariant elements of the `(m + 1)`-st term `C(G, C(G, …, C(G, X.V)))` of the coinduced
-resolution `TopRep.resolutionX X`, and the differential is the recursion
-`(d F) g = F - d (F g)` of `TopRep.d`. This file constructs the cup product of that complex.
+Mathlib computes the continuous cohomology of a topological representation $`X` in {name}`TopRep`
+over $`R` and $`G` as the homology of the homogeneous cochains {name}`TopRep.homogeneousCochains` of
+$`X`: the $`m`-cochains are the $`G`-invariant elements of the $`(m + 1)`-st term
+$`C(G, C(G, \ldots, C(G, X.V)))` of the coinduced resolution {name}`TopRep.resolutionX` of $`X`,
+and the differential is the recursion $`(dF)(g) = F - d(F(g))` of
+{name}`TopRep.d`. This file constructs the cup product of that complex.
 
-A **coefficient pairing** `TauCeti.TopPairing X Y Z` is an `R`-bilinear map
-`X.V →ₗ[R] Y.V →ₗ[R] Z.V` that is jointly continuous and `G`-equivariant. Given one, the
-Alexander–Whitney formula
+A *coefficient pairing* {forward}`TauCeti.TopPairing` of $`X`, $`Y` and $`Z` is an $`R`-bilinear map
+from the underlying modules of $`X` and $`Y` to the underlying module of $`Z` that is jointly
+continuous and $`G`-equivariant. Given one, the Alexander–Whitney formula
 
-```text
+```
 (a ⌣ b) (g₀, …, g_{m+n}) = μ (a (g₀, …, g_m)) (b (g_m, …, g_{m+n}))
 ```
 
-pairs an `m`-cochain with an `n`-cochain. Read on the curried resolution it is the recursion
-`(a ⌣ b) g = (a g) ⌣ b` on the first argument, whose base case pairs the coefficient `a g` with
-every value of `b g` (`TauCeti.TopPairing.pointwise`). The pairing is first built as a jointly
-continuous map on the resolution with an explicit total degree
-(`TauCeti.TopPairing.resolutionCup`), whose two defining equations,
-`TauCeti.TopPairing.resolutionCup_zero_apply` and `TauCeti.TopPairing.resolutionCup_succ_apply`,
-hold by definition. It is bilinear, equivariant, and satisfies the Leibniz rule
+pairs an $`m`-cochain with an $`n`-cochain. Read on the curried resolution it is the recursion
+$`(a \smile b)(g) = a(g) \smile b` on the first argument, whose base case pairs the coefficient
+$`a(g)` with every value of $`b(g)` ({forward}`TauCeti.TopPairing.pointwise`). The pairing is first
+built as a jointly continuous map on the resolution with an explicit total degree
+({forward}`TauCeti.TopPairing.resolutionCup`), whose two defining equations,
+{forward}`TauCeti.TopPairing.resolutionCup_zero_apply` and
+{forward}`TauCeti.TopPairing.resolutionCup_succ_apply`, hold by definition. It is bilinear,
+equivariant, and satisfies the Leibniz rule
 
-```text
+```
 d (a ⌣ b) = d a ⌣ b + (-1)^m (a ⌣ d b)
 ```
 
-(`TauCeti.TopPairing.resolutionCup_leibniz`), so it descends to a bilinear map of homogeneous
-cochains `TauCeti.TopPairing.cupCochain`, with the Leibniz rule
-`TauCeti.TopPairing.cupCochain_leibniz`.
-Cocycles therefore cup to cocycles and coboundaries to coboundaries, which is what the cup
-product on continuous cohomology is built from.
+({forward}`TauCeti.TopPairing.resolutionCup_leibniz`), so it descends to a bilinear map of
+homogeneous cochains {forward}`TauCeti.TopPairing.cupCochain`, with the Leibniz rule
+{forward}`TauCeti.TopPairing.cupCochain_leibniz`. Cocycles therefore cup to cocycles and
+coboundaries to coboundaries, which is what the cup product on continuous cohomology is built from.
 
 ## Degrees
 
-The total degree of `a ⌣ b` is `m + n`, but the recursion on `m` produces `n + m`, and the two
-are not definitionally equal. The resolution-level constructions therefore carry the total degree
-`k` as an explicit argument together with a proof `k = n + m`, so that every identity between
-them is stated without transport; `TauCeti.TopPairing.resolutionCup_cast` transports along an
-equality of degrees through Mathlib's `HomologicalComplex.XIsoOfEq`, whose evaluation rules are in
-`TauCeti.RepresentationTheory.Homological.ContCohomology.DegreeCast`. The bilinear maps
-`TauCeti.TopPairing.resolutionCupPairing` and `TauCeti.TopPairing.cupCochain` land in degree
-`m + n`; in their Leibniz rules the term `d a ⌣ b` lives in degree `m + 1 + n` and is transported.
+The total degree of $`a \smile b` is $`m + n`, but the recursion on $`m` produces $`n + m`, and the
+two are not definitionally equal. The resolution-level constructions therefore carry the total
+degree $`k` as an explicit argument together with a proof $`k = n + m`, so that every identity
+between them is stated without transport; {forward}`TauCeti.TopPairing.resolutionCup_cast`
+transports along an equality of degrees through Mathlib's {name}`HomologicalComplex.XIsoOfEq`, whose
+evaluation rules are in
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.DegreeCast`. The bilinear maps
+{forward}`TauCeti.TopPairing.resolutionCupPairing` and {forward}`TauCeti.TopPairing.cupCochain` land
+in degree $`m + n`; in their Leibniz rules the term $`da \smile b` lives in degree $`m + 1 + n` and
+is transported.
 
 ## Continuity
 
-For fixed inputs `a` and `b`, the base case `g ↦ (a g) ⌣ (b g)` is the pointwise pairing composed
-with the continuous map `g ↦ (a g, b g)`, and the successor step `(a ⌣ b) g = (a g) ⌣ b` is
-postcomposition with a fixed continuous map. The successor step, however, needs the base case to
-be jointly continuous in the pair `(a, b)` in order to be a well-defined continuous map, and joint
-continuity of `(a, b) ↦ (g ↦ (a g, b g))` for the compact-open topologies is
-`ContinuousMap.continuous_prodMk'`, which holds because a topological group is a regular space. No
-hypothesis beyond `IsTopologicalGroup G` is needed anywhere in the file.
+For fixed inputs $`a` and $`b`, the base case $`g \mapsto a(g) \smile b(g)` is the pointwise pairing
+composed with the continuous map $`g \mapsto (a g, b g)`, and the successor step
+$`(a \smile b)(g) = a(g) \smile b` is postcomposition with a fixed continuous map. The successor
+step, however, needs the base case to be jointly continuous in the pair $`(a, b)` in order to be a
+well-defined continuous map, and joint continuity of $`(a, b) \mapsto (g \mapsto (a g, b g))` for
+the compact-open topologies is {name}`ContinuousMap.continuous_prodMk'`, which holds because a
+topological group is a regular space. No hypothesis beyond {name}`IsTopologicalGroup` for $`G` is
+needed anywhere in the file.
 
 ## Main definitions
 
-* `TauCeti.TopPairing`: an equivariant jointly continuous bilinear pairing of topological
-  representations, with `TauCeti.ofDiscreteModulePairing` for an equivariant biadditive map of
-  discrete modules, `TauCeti.TopPairing.flip` for the opposite pairing `(y, x) ↦ μ x y`, and
-  `TauCeti.TopPairing.res` for the restriction along a monoid homomorphism.
-* `TauCeti.TopPairing.pointwise`: pairing a coefficient with every value of an iterated map.
-* `TauCeti.TopPairing.resolutionCup`: the Alexander–Whitney pairing on the coinduced resolution,
-  with explicit total degree.
-* `TauCeti.TopPairing.resolutionCupPairing`: the same as a bilinear map into degree `m + n`,
-  with `TauCeti.TopPairing.resolutionCupPairing_zero_zero_apply` and its five companions
-  evaluating it in the bidegrees `(m, n)` with `m + n ≤ 2`.
-* `TauCeti.TopPairing.cupCochain`: the cup product of homogeneous cochains.
+* {forward}`TauCeti.TopPairing`: an equivariant jointly continuous bilinear pairing of topological
+  representations, with {forward}`TauCeti.ofDiscreteModulePairing` for an equivariant biadditive map
+  of discrete modules, {forward}`TauCeti.TopPairing.flip` for the opposite pairing
+  $`(y, x) \mapsto \mu x y`, and {forward}`TauCeti.TopPairing.res` for the restriction along a
+  monoid homomorphism.
+* {forward}`TauCeti.TopPairing.pointwise`: pairing a coefficient with every value of an iterated
+  map.
+* {forward}`TauCeti.TopPairing.resolutionCup`: the Alexander–Whitney pairing on the coinduced
+  resolution, with explicit total degree.
+* {forward}`TauCeti.TopPairing.resolutionCupPairing`: the same as a bilinear map into degree
+  $`m + n`, with {forward}`TauCeti.TopPairing.resolutionCupPairing_zero_zero_apply` and its five
+  companions evaluating it in the bidegrees $`(m, n)` with $`m + n \le 2`.
+* {forward}`TauCeti.TopPairing.cupCochain`: the cup product of homogeneous cochains.
 
 ## Main results
 
-* `TauCeti.TopPairing.resolutionCup_ρ`, `TauCeti.TopPairing.continuous_resolutionCupPairing`:
-  the resolution pairing is equivariant and jointly continuous.
-* `TauCeti.TopPairing.resolutionCup_leibniz`, `TauCeti.TopPairing.resolutionCupPairing_leibniz`,
-  `TauCeti.TopPairing.cupCochain_leibniz`: the **Leibniz rule**.
-* `TauCeti.TopPairing.resolutionCupPairing_one_one_apply`,
-  `TauCeti.TopPairing.cupCochain_one_one_apply`: in bidegree `(1, 1)` the cup product is
-  `(a ⌣ b) g₀ g₁ g₂ = μ (a g₀ g₁) (b g₁ g₂)`, with no transport.
+* {forward}`TauCeti.TopPairing.resolutionCup_ρ`,
+  {forward}`TauCeti.TopPairing.continuous_resolutionCupPairing`: the resolution pairing is
+  equivariant and jointly continuous.
+* {forward}`TauCeti.TopPairing.resolutionCup_leibniz`,
+  {forward}`TauCeti.TopPairing.resolutionCupPairing_leibniz`,
+  {forward}`TauCeti.TopPairing.cupCochain_leibniz`: the *Leibniz rule*.
+* {forward}`TauCeti.TopPairing.resolutionCupPairing_one_one_apply`,
+  {forward}`TauCeti.TopPairing.cupCochain_one_one_apply`: in bidegree $`(1, 1)` the cup product is
+  $`(a \smile b)(g_0, g_1, g_2) = \mu(a(g_0, g_1), b(g_1, g_2))`, with no transport.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer (1982), Chapter V, §3, for the
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer (1982), Chapter V, §3, for the
   Alexander–Whitney formula on the standard resolution.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Springer (2008),
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Springer (2008),
   Chapter I, §4, (1.4.1), for the Leibniz rule.
 -/
 
@@ -112,9 +123,10 @@ section TopPairing
 
 variable {R : Type u} [CommRing R] [TopologicalSpace R] {G : Type v} [Monoid G]
 
-/-- A **coefficient pairing** of topological representations: an `R`-bilinear map
-`X.V →ₗ[R] Y.V →ₗ[R] Z.V` that is jointly continuous and `G`-equivariant. Joint continuity is
-automatic for discrete coefficients and is not automatic in general, so it is carried as a field.
+/-- A *coefficient pairing* of topological representations: an {lean}`R`-bilinear map
+{lean}`X.V →ₗ[R] Y.V →ₗ[R] Z.V` that is jointly continuous and {lean}`G`-equivariant. Joint
+continuity is automatic for discrete coefficients and is not automatic in general, so it is carried
+as a field.
 -/
 @[ext]
 structure TopPairing (X Y Z : TopRep.{w} R G) where
@@ -129,8 +141,8 @@ namespace TopPairing
 
 variable {X Y Z : TopRep.{w} R G} (P : TopPairing X Y Z)
 
-/-- **The opposite pairing** `Y × X → Z`, `(y, x) ↦ μ x y`, of a coefficient pairing
-`μ : X × Y → Z`. -/
+/-- *The opposite pairing* $`Y \times X \to Z`, $`(y, x) \mapsto \mu x y`, of a coefficient pairing
+$`\mu : X \times Y \to Z`. -/
 def flip : TopPairing Y X Z where
   bil := P.bil.flip
   cont := P.cont.comp continuous_swap
@@ -142,9 +154,9 @@ theorem flip_bil (y : Y.V) (x : X.V) : P.flip.bil y x = P.bil x y := (rfl)
 @[simp]
 theorem flip_flip : P.flip.flip = P := (rfl)
 
-/-- **Transport of a coefficient pairing along equalities of coefficient objects**, read on
-carriers: the pairing cast along `X = X'`, `Y = Y'` and `Z = Z'` is the original one conjugated by
-the transports of the carriers. -/
+/-- *Transport of a coefficient pairing along equalities of coefficient objects*, read on carriers:
+the pairing cast along $`X = X'`, $`Y = Y'` and $`Z = Z'` is the original one conjugated by the
+transports of the carriers. -/
 theorem bil_transport (Q : TopPairing X Y Z) {X' Y' Z' : TopRep.{w} R G} (hX : X = X')
     (hY : Y = Y') (hZ : Z = Z') (x : X'.V) (y : Y'.V) :
     (cast (congr (congrArg₂ TopPairing hX hY) hZ) Q).bil x y =
@@ -160,9 +172,10 @@ variable {M N P : Type w} [AddCommGroup M] [TopologicalSpace M] [DiscreteTopolog
   [DistribMulAction G N] [AddCommGroup P] [TopologicalSpace P] [DiscreteTopology P]
   [DistribMulAction G P]
 
-/-- An equivariant biadditive map of discrete `G`-modules, `μ (g • m) (g • n) = g • μ m n`, as a
-coefficient pairing of the corresponding objects `TauCeti.ofDiscreteModule ℤ G M`. Joint
-continuity holds because the modules are discrete. -/
+/-- An equivariant biadditive map of discrete {lean}`G`-modules,
+$`\mu (g \cdot m) (g \cdot n) = g \cdot \mu m n`, as a coefficient pairing of the corresponding
+objects {lean}`TauCeti.ofDiscreteModule ℤ G M`. Joint continuity holds because the modules are
+discrete. -/
 def ofDiscreteModulePairing (μ : M →+ N →+ P)
     (hμ : ∀ (g : G) (m : M) (n : N), μ (g • m) (g • n) = g • μ m n) :
     TopPairing (ofDiscreteModule ℤ G M) (ofDiscreteModule ℤ G N) (ofDiscreteModule ℤ G P) where
@@ -197,8 +210,8 @@ section Res
 
 variable {G : Type v} [Group G] {H : Type*} [Monoid H] {X Y Z : TopRep.{w} R G}
 
-/-- **The restriction of a coefficient pairing** along a monoid homomorphism `φ : H →* G`: the same
-bilinear map, which is `H`-equivariant for the restricted actions. -/
+/-- *The restriction of a coefficient pairing* along a monoid homomorphism {lean}`φ : H →* G`: the
+same bilinear map, which is {lean}`H`-equivariant for the restricted actions. -/
 def res (P : TopPairing X Y Z) (φ : H →* G) :
     TopPairing (TopRep.res φ X) (TopRep.res φ Y) (TopRep.res φ Z) where
   bil := P.bil
@@ -214,15 +227,15 @@ end Res
 
 /-! ### Pairing a coefficient with every value of an iterated map
 
-The `n`-th term of the coinduced resolution of `Y` is the iterated function space
-`C(G, C(G, …, Y.V))`. Pairing a fixed coefficient `x : X.V` with every value of such a function
-gives an element of the `n`-th term of the resolution of `Z`. The target degree `k` is an explicit
-argument with a proof `k = n`, so that the recursion below reduces definitionally in both the
-degree of the source and that of the target. -/
+The $`n`-th term of the coinduced resolution of $`Y` is the iterated function space
+$`C(G, C(G, \ldots, Y.V))`. Pairing a fixed coefficient $`x` in {lean}`X.V` with every value of such
+a function gives an element of the $`n`-th term of the resolution of $`Z`. The target degree $`k` is
+an explicit argument with a proof $`k = n`, so that the recursion below reduces definitionally in
+both the degree of the source and that of the target. -/
 
-/-- Pairing a coefficient `x : X.V` with every value of an `n`-fold iterated continuous map
-`F : C(G, C(G, …, Y.V))`, as a jointly continuous map into the `k`-th term of the resolution of
-`Z`, for `k = n`. -/
+/-- Pairing a coefficient $`x` in {lean}`X.V` with every value of an {lean}`n`-fold iterated
+continuous map $`F \in C(G, C(G, \ldots, V))`, with $`V` the underlying space of $`Y`, as a jointly
+continuous map into the {lean}`k`-th term of the resolution of {lean}`Z`, for $`k = n`. -/
 def pointwise : (n k : ℕ) → k = n →
     C(X.V × (TopRep.resolutionX Y n).V, (TopRep.resolutionX Z k).V)
   | 0, 0, _ => ⟨fun p ↦ P.bil p.1 p.2, P.cont⟩
@@ -350,11 +363,11 @@ theorem d_pointwise : ∀ (n k : ℕ) (hk : k = n) (x : X.V) (F : (TopRep.resolu
 
 /-! ### The Alexander–Whitney pairing on the resolution -/
 
-/-- **The Alexander–Whitney pairing on the coinduced resolution**, with explicit total degree:
-an element of the `(m + 1)`-st term of the resolution of `X` paired with an element of the
-`(n + 1)`-st term of the resolution of `Y` gives an element of the `(k + 1)`-st term of the
-resolution of `Z`, for `k = n + m`. The recursion is `(a ⌣ b) g = (a g) ⌣ b`, and the base case
-pairs the coefficient `a g` with every value of `b g`. -/
+/-- *The Alexander–Whitney pairing on the coinduced resolution*, with explicit total degree: an
+element of the $`(m + 1)`-st term of the resolution of {lean}`X` paired with an element of the
+$`(n + 1)`-st term of the resolution of {lean}`Y` gives an element of the $`(k + 1)`-st term of the
+resolution of {lean}`Z`, for $`k = n + m`. The recursion is $`(a \smile b)(g) = a(g) \smile b`, and
+the base case pairs the coefficient $`a(g)` with every value of $`b(g)`. -/
 def resolutionCup : (m n k : ℕ) → k = n + m →
     C((TopRep.resolutionX X (m + 1)).V × (TopRep.resolutionX Y (n + 1)).V,
       (TopRep.resolutionX Z (k + 1)).V)
@@ -457,7 +470,7 @@ theorem resolutionCup_sub_right (m n k : ℕ) (hk : k = n + m)
   rw [sub_eq_add_neg, sub_eq_add_neg, P.resolutionCup_add_right, ← neg_one_smul R b',
     P.resolutionCup_smul_right, neg_one_smul]
 
-/-- **The resolution pairing is equivariant.** -/
+/-- *The resolution pairing is equivariant.* -/
 theorem resolutionCup_ρ : ∀ (m n k : ℕ) (hk : k = n + m) (g : G)
     (a : (TopRep.resolutionX X (m + 1)).V) (b : (TopRep.resolutionX Y (n + 1)).V),
     P.resolutionCup m n k hk
@@ -470,7 +483,8 @@ theorem resolutionCup_ρ : ∀ (m n k : ℕ) (hk : k = n + m) (g : G)
     rw [resolutionCup_succ_apply]
     exact resolutionCup_ρ m n k (Nat.succ.inj hk) g (a (g⁻¹ * h)) b
 
-/-- Pairing the constant map at `x` with `b` is the pointwise pairing of `x` with `b`. -/
+/-- Pairing the constant map at {lean}`x` with {lean}`b` is the pointwise pairing of {lean}`x` with
+{lean}`b`. -/
 theorem resolutionCup_zero_d_zero {n k : ℕ} (hk : k = n + 0) (x : X.V)
     (b : (TopRep.resolutionX Y (n + 1)).V) :
     P.resolutionCup 0 n k hk ((TopRep.d X 0).hom x, b) =
@@ -479,8 +493,8 @@ theorem resolutionCup_zero_d_zero {n k : ℕ} (hk : k = n + 0) (x : X.V)
     rw [resolutionCup_zero_apply, pointwise_succ_apply]
     rfl
 
-/-- **The Leibniz rule on the resolution**, with the sign convention
-`d (a ⌣ b) = d a ⌣ b + (-1)^m (a ⌣ d b)` for `a` of degree `m`. -/
+/-- *The Leibniz rule on the resolution*, with the sign convention
+$`d(a \smile b) = da \smile b + (-1)^m (a \smile db)` for {lean}`a` of degree {lean}`m`. -/
 theorem resolutionCup_leibniz : ∀ (m n k : ℕ) (hk : k = n + m)
     (a : (TopRep.resolutionX X (m + 1)).V) (b : (TopRep.resolutionX Y (n + 1)).V),
     (TopRep.d Z (k + 1)).hom (P.resolutionCup m n k hk (a, b)) =
@@ -516,12 +530,12 @@ theorem resolutionCup_leibniz : ∀ (m n k : ℕ) (hk : k = n + m)
       resolutionCup_sub_left, pow_succ, mul_neg_one, neg_smul]
     abel
 
-/-! ### The pairing as a bilinear map into degree `m + n` -/
+/-! ### The pairing as a bilinear map into degree $`m + n` -/
 
-/-- **The Alexander–Whitney pairing on the resolution**, as an `R`-bilinear map from the `m`-th
-and `n`-th terms of the shifted resolutions of `X` and `Y` to the `(m + n)`-th term of the shifted
-resolution of `Z`; the terms of the shifted resolution are the modules whose invariants are the
-homogeneous cochains. -/
+/-- *The Alexander–Whitney pairing on the resolution*, as an {lean}`R`-bilinear map from the
+{lean}`m`-th and {lean}`n`-th terms of the shifted resolutions of {lean}`X` and {lean}`Y` to the
+$`(m + n)`-th term of the shifted resolution of {lean}`Z`; the terms of the shifted resolution are
+the modules whose invariants are the homogeneous cochains. -/
 def resolutionCupPairing (m n : ℕ) :
     (TopRep.resolution'X X m).V →ₗ[R] (TopRep.resolution'X Y n).V →ₗ[R]
       (TopRep.resolution'X Z (m + n)).V :=
@@ -536,8 +550,9 @@ theorem resolutionCupPairing_apply (m n : ℕ) (a : (TopRep.resolution'X X m).V)
     P.resolutionCupPairing m n a b = P.resolutionCup m n (m + n) (Nat.add_comm m n) (a, b) := by
   rw [resolutionCupPairing, LinearMap.mk₂_apply]
 
-/-- **The base case of the Alexander–Whitney recursion**: a `0`-cochain `a` cupped with `b` is the
-pointwise pairing of `a g` with every value of `b g`, transported from degree `n` to `0 + n`. -/
+/-- *The base case of the Alexander–Whitney recursion*: a $`0`-cochain {lean}`a` cupped with
+{lean}`b` is the pointwise pairing of {lean}`a g` with every value of {lean}`b g`, transported from
+degree {lean}`n` to $`0 + n`. -/
 @[simp]
 theorem resolutionCupPairing_apply_zero (n : ℕ) (a : (TopRep.resolution'X X 0).V)
     (b : (TopRep.resolution'X Y n).V) (g : G) :
@@ -546,8 +561,8 @@ theorem resolutionCupPairing_apply_zero (n : ℕ) (a : (TopRep.resolution'X X 0)
         (P.pointwise n n rfl (a g, b g)) := by
   rw [resolutionCupPairing_apply, resolutionCup_zero_apply, pointwise_cast]
 
-/-- **The successor case of the Alexander–Whitney recursion**: `(a ⌣ b) g = (a g) ⌣ b`,
-transported from degree `m + n + 1` to `m + 1 + n`. -/
+/-- *The successor case of the Alexander–Whitney recursion*: $`(a \smile b)(g) = a(g) \smile b`,
+transported from degree $`m + n + 1` to $`m + 1 + n`. -/
 @[simp]
 theorem resolutionCupPairing_apply_succ (m n : ℕ) (a : (TopRep.resolution'X X (m + 1)).V)
     (b : (TopRep.resolution'X Y n).V) (g : G) :
@@ -561,14 +576,14 @@ theorem resolutionCupPairing_apply_succ (m n : ℕ) (a : (TopRep.resolution'X X 
 
 /-! ### The Alexander–Whitney pairing evaluated in low bidegrees
 
-In each bidegree `(m, n)` with `m + n ≤ 2` the recursion unfolds to the Alexander–Whitney formula
-`(a ⌣ b) (g₀, …, g_{m+n}) = μ (a (g₀, …, g_m)) (b (g_m, …, g_{m+n}))`. The transports along the
-degree equalities `0 + n = n` and `m + n + 1 = m + 1 + n` are between the same numeral, so
-`HomologicalComplex.XIsoOfEq_rfl` turns each into the identity morphism, which
-`TopRep.hom_id` and `ContIntertwiningMap.id_apply` remove. -/
+In each bidegree $`(m, n)` with $`m + n \le 2` the recursion unfolds to the Alexander–Whitney
+formula $`(a \smile b)(g_0, \ldots, g_{m+n}) = \mu(a(g_0, \ldots, g_m), b(g_m, \ldots, g_{m+n}))`.
+The transports along the degree equalities $`0 + n = n` and $`m + n + 1 = m + 1 + n` are between the
+same numeral, so {name}`HomologicalComplex.XIsoOfEq_rfl` turns each into the identity morphism,
+which {name}`TopRep.hom_id` and {name}`ContIntertwiningMap.id_apply` remove. -/
 
-/-- **The Alexander–Whitney pairing of two degree-zero elements of the resolution, evaluated**:
-`(a ⌣ b) g = μ (a g) (b g)`. -/
+/-- *The Alexander–Whitney pairing of two degree-zero elements of the resolution, evaluated*:
+$`(a \smile b)(g) = \mu(a(g), b(g))`. -/
 @[simp]
 theorem resolutionCupPairing_zero_zero_apply (a : (TopRep.resolution'X X 0).V)
     (b : (TopRep.resolution'X Y 0).V) (g : G) :
@@ -576,8 +591,8 @@ theorem resolutionCupPairing_zero_zero_apply (a : (TopRep.resolution'X X 0).V)
   rw [resolutionCupPairing_apply_zero, HomologicalComplex.XIsoOfEq_rfl, Iso.refl_hom,
     TopRep.hom_id, ContIntertwiningMap.id_apply, pointwise_zero_apply]
 
-/-- **The Alexander–Whitney pairing of a degree-zero and a degree-one element of the resolution,
-evaluated**: `(a ⌣ b) g₀ g₁ = μ (a g₀) (b g₀ g₁)`. -/
+/-- *The Alexander–Whitney pairing of a degree-zero and a degree-one element of the resolution,
+evaluated*: $`(a \smile b)(g_0, g_1) = \mu(a(g_0), b(g_0, g_1))`. -/
 @[simp]
 theorem resolutionCupPairing_zero_one_apply (a : (TopRep.resolution'X X 0).V)
     (b : (TopRep.resolution'X Y 1).V) (g₀ g₁ : G) :
@@ -585,8 +600,8 @@ theorem resolutionCupPairing_zero_one_apply (a : (TopRep.resolution'X X 0).V)
   rw [resolutionCupPairing_apply_zero, HomologicalComplex.XIsoOfEq_rfl, Iso.refl_hom,
     TopRep.hom_id, ContIntertwiningMap.id_apply, pointwise_succ_apply, pointwise_zero_apply]
 
-/-- **The Alexander–Whitney pairing of a degree-zero and a degree-two element of the resolution,
-evaluated**: `(a ⌣ b) g₀ g₁ g₂ = μ (a g₀) (b g₀ g₁ g₂)`. -/
+/-- *The Alexander–Whitney pairing of a degree-zero and a degree-two element of the resolution,
+evaluated*: $`(a \smile b)(g_0, g_1, g_2) = \mu(a(g_0), b(g_0, g_1, g_2))`. -/
 @[simp]
 theorem resolutionCupPairing_zero_two_apply (a : (TopRep.resolution'X X 0).V)
     (b : (TopRep.resolution'X Y 2).V) (g₀ g₁ g₂ : G) :
@@ -596,8 +611,8 @@ theorem resolutionCupPairing_zero_two_apply (a : (TopRep.resolution'X X 0).V)
     TopRep.hom_id, ContIntertwiningMap.id_apply, pointwise_succ_apply, pointwise_succ_apply,
     pointwise_zero_apply]
 
-/-- **The Alexander–Whitney pairing of a degree-one and a degree-zero element of the resolution,
-evaluated**: `(a ⌣ b) g₀ g₁ = μ (a g₀ g₁) (b g₁)`. -/
+/-- *The Alexander–Whitney pairing of a degree-one and a degree-zero element of the resolution,
+evaluated*: $`(a \smile b)(g_0, g_1) = \mu(a(g_0, g_1), b(g_1))`. -/
 @[simp]
 theorem resolutionCupPairing_one_zero_apply (a : (TopRep.resolution'X X 1).V)
     (b : (TopRep.resolution'X Y 0).V) (g₀ g₁ : G) :
@@ -605,8 +620,8 @@ theorem resolutionCupPairing_one_zero_apply (a : (TopRep.resolution'X X 1).V)
   rw [resolutionCupPairing_apply_succ, HomologicalComplex.XIsoOfEq_rfl, Iso.refl_hom,
     TopRep.hom_id, ContIntertwiningMap.id_apply, resolutionCupPairing_zero_zero_apply]
 
-/-- **The Alexander–Whitney pairing of a degree-two and a degree-zero element of the resolution,
-evaluated**: `(a ⌣ b) g₀ g₁ g₂ = μ (a g₀ g₁ g₂) (b g₂)`. -/
+/-- *The Alexander–Whitney pairing of a degree-two and a degree-zero element of the resolution,
+evaluated*: $`(a \smile b)(g_0, g_1, g_2) = \mu(a(g_0, g_1, g_2), b(g_2))`. -/
 @[simp]
 theorem resolutionCupPairing_two_zero_apply (a : (TopRep.resolution'X X 2).V)
     (b : (TopRep.resolution'X Y 0).V) (g₀ g₁ g₂ : G) :
@@ -615,8 +630,8 @@ theorem resolutionCupPairing_two_zero_apply (a : (TopRep.resolution'X X 2).V)
   rw [resolutionCupPairing_apply_succ, HomologicalComplex.XIsoOfEq_rfl, Iso.refl_hom,
     TopRep.hom_id, ContIntertwiningMap.id_apply, resolutionCupPairing_one_zero_apply]
 
-/-- **The Alexander–Whitney pairing of two degree-one elements of the resolution, evaluated**:
-`(a ⌣ b) g₀ g₁ g₂ = μ (a g₀ g₁) (b g₁ g₂)`. -/
+/-- *The Alexander–Whitney pairing of two degree-one elements of the resolution, evaluated*:
+$`(a \smile b)(g_0, g_1, g_2) = \mu(a(g_0, g_1), b(g_1, g_2))`. -/
 @[simp]
 theorem resolutionCupPairing_one_one_apply (a : (TopRep.resolution'X X 1).V)
     (b : (TopRep.resolution'X Y 1).V) (g₀ g₁ g₂ : G) :
@@ -625,13 +640,13 @@ theorem resolutionCupPairing_one_one_apply (a : (TopRep.resolution'X X 1).V)
   rw [resolutionCupPairing_apply_succ, HomologicalComplex.XIsoOfEq_rfl, Iso.refl_hom,
     TopRep.hom_id, ContIntertwiningMap.id_apply, resolutionCupPairing_zero_one_apply]
 
-/-- **The resolution pairing is jointly continuous.** -/
+/-- *The resolution pairing is jointly continuous.* -/
 theorem continuous_resolutionCupPairing (m n : ℕ) :
     Continuous fun p : (TopRep.resolution'X X m).V × (TopRep.resolution'X Y n).V ↦
       P.resolutionCupPairing m n p.1 p.2 :=
   (P.resolutionCup m n (m + n) (Nat.add_comm m n)).continuous
 
-/-- **The resolution pairing is equivariant.** -/
+/-- *The resolution pairing is equivariant.* -/
 theorem resolutionCupPairing_ρ (m n : ℕ) (g : G) (a : (TopRep.resolution'X X m).V)
     (b : (TopRep.resolution'X Y n).V) :
     P.resolutionCupPairing m n ((TopRep.resolution'X X m).ρ g a)
@@ -639,8 +654,8 @@ theorem resolutionCupPairing_ρ (m n : ℕ) (g : G) (a : (TopRep.resolution'X X 
       (TopRep.resolution'X Z (m + n)).ρ g (P.resolutionCupPairing m n a b) :=
   P.resolutionCup_ρ m n (m + n) _ g a b
 
-/-- **The Leibniz rule on the resolution, in degree `m + n`**: the term `d a ⌣ b` lives in degree
-`m + 1 + n` and is transported to `m + n + 1`. -/
+/-- *The Leibniz rule on the resolution, in degree $`m + n`*: the term $`da \smile b` lives in
+degree $`m + 1 + n` and is transported to $`m + n + 1`. -/
 theorem resolutionCupPairing_leibniz (m n : ℕ) (a : (TopRep.resolution'X X m).V)
     (b : (TopRep.resolution'X Y n).V) :
     (TopRep.d Z (m + n + 1)).hom (P.resolutionCupPairing m n a b) =
@@ -653,8 +668,8 @@ theorem resolutionCupPairing_leibniz (m n : ℕ) (a : (TopRep.resolution'X X m).
 
 /-! ### The cup product of homogeneous cochains -/
 
-/-- **The cup product of homogeneous cochains**: the Alexander–Whitney pairing restricted to the
-`G`-invariant elements, which it preserves by equivariance. -/
+/-- *The cup product of homogeneous cochains*: the Alexander–Whitney pairing restricted to the
+{lean}`G`-invariant elements, which it preserves by equivariance. -/
 def cupCochain (m n : ℕ) :
     (TopRep.homogeneousCochains X).X m →ₗ[R] (TopRep.homogeneousCochains Y).X n →ₗ[R]
       (TopRep.homogeneousCochains Z).X (m + n) :=
@@ -677,7 +692,7 @@ theorem coe_cupCochain (m n : ℕ) (a : (TopRep.homogeneousCochains X).X m)
   rw [cupCochain, LinearMap.mk₂_apply]
 
 /-- The cup product of two homogeneous one-cochains, evaluated:
-`(a ⌣ b) g₀ g₁ g₂ = μ (a g₀ g₁) (b g₁ g₂)`. -/
+$`(a \smile b)(g_0, g_1, g_2) = \mu(a(g_0, g_1), b(g_1, g_2))`. -/
 -- Not a `simp` lemma, for the same reason as `coe_cupCochain`: the implicit carrier
 -- `(TopRep.resolution' Z).X (1 + 1)` of the left-hand side is not in `simp`-normal form; use it
 -- with `rw` or `simp only`.
@@ -687,9 +702,9 @@ theorem cupCochain_one_one_apply (a : (TopRep.homogeneousCochains X).X 1)
       P.bil (a.val g₀ g₁) (b.val g₁ g₂) := by
   rw [coe_cupCochain, resolutionCupPairing_one_one_apply]
 
-/-- **The Leibniz rule for the cup product of homogeneous cochains**,
-`d (a ⌣ b) = d a ⌣ b + (-1)^m (a ⌣ d b)`, where the term `d a ⌣ b` lives in degree `m + 1 + n`
-and is transported to `m + n + 1`. -/
+/-- *The Leibniz rule for the cup product of homogeneous cochains*,
+$`d(a \smile b) = da \smile b + (-1)^m (a \smile db)`, where the term $`da \smile b` lives in degree
+$`m + 1 + n` and is transported to $`m + n + 1`. -/
 theorem cupCochain_leibniz (m n : ℕ) (a : (TopRep.homogeneousCochains X).X m)
     (b : (TopRep.homogeneousCochains Y).X n) :
     ((TopRep.homogeneousCochains Z).d (m + n) (m + n + 1)).hom (P.cupCochain m n a b) =

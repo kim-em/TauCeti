@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Naturality
 public import TauCeti.Topology.Algebra.Group.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction preserves explicit low-degree cup products
@@ -14,25 +17,30 @@ public import TauCeti.Topology.Algebra.Group.Basic
 Restriction along a subgroup preserves each of the six cup products on explicit continuous
 cohomology:
 
-```text
+```
 res (a ⌣ b) = res a ⌣ res b.
 ```
 
 This is the low-degree inhomogeneous form of the naturality of the cup product: each of the six
-statements below is the instance, at the compatible pair `(U ↪ G, id)`, of the corresponding
-theorem of
-`TauCeti/RepresentationTheory/Homological/ContCohomology/Cup/Naturality.lean`, and together they
-expose that compatibility in every bidegree `(p, q)` with `p + q ≤ 2`.
+statements below is the instance, at the compatible pair $`(U \hookrightarrow G, id)`, of the
+corresponding theorem of
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Naturality`, and together they
+expose that compatibility in every bidegree $`(p, q)` with $`p + q \le 2`.
 
 ## Main statements
 
-* `TauCeti.ContCohomology.explicitRes0_explicitCup00`, `explicitRes1_explicitCup01`,
-  `explicitRes1_explicitCup10`, `explicitRes2_explicitCup02`, `explicitRes2_explicitCup11`, and
-  `explicitRes2_explicitCup20`: restriction preserves the corresponding explicit cup product.
+* {forward}`TauCeti.ContCohomology.explicitRes0_explicitCup00`,
+  {forward (full := TauCeti.ContCohomology.explicitRes1_explicitCup01)}`explicitRes1_explicitCup01`,
+  {forward (full := TauCeti.ContCohomology.explicitRes1_explicitCup10)}`explicitRes1_explicitCup10`,
+  {forward (full := TauCeti.ContCohomology.explicitRes2_explicitCup02)}`explicitRes2_explicitCup02`,
+  {forward (full := TauCeti.ContCohomology.explicitRes2_explicitCup11)}`explicitRes2_explicitCup11`,
+  and
+  {forward (full := TauCeti.ContCohomology.explicitRes2_explicitCup20)}`explicitRes2_explicitCup20`:
+  restriction preserves the corresponding explicit cup product.
 
 ## Reference
 
-J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.5.3)(i).
+J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.5.3)(i).
 -/
 
 public section
@@ -51,7 +59,7 @@ variable (G : Type uG) [Group G]
   (μ : M →+ N →+ P)
   (hequiv : ∀ (g : G) (m : M) (n : N), μ (g • m) (g • n) = g • μ m n)
 
-/-- **Restriction preserves the `(0,0)` cup product.** -/
+/-- *Restriction preserves the $`(0,0)` cup product.* -/
 @[simp]
 theorem explicitRes0_explicitCup00 (a : H0 G M) (b : H0 G N) :
     explicitRes0 G P U (explicitCup00 G M N P μ hequiv a b) =
@@ -80,7 +88,7 @@ variable (G : Type uG) [Group G] [TopologicalSpace G]
 include hμ hequiv
 
 omit [IsTopologicalAddGroup M] [ContinuousSMul G M] in
-/-- **Restriction preserves the `(0,1)` cup product.** -/
+/-- *Restriction preserves the $`(0,1)` cup product.* -/
 @[simp]
 theorem explicitRes1_explicitCup01 (a : H0 G M) (b : H1 G N) :
     explicitRes1 G P U (explicitCup01 G M N P μ hμ hequiv a b) =
@@ -95,7 +103,7 @@ theorem explicitRes1_explicitCup01 (a : H0 G M) (b : H1 G N) :
     (ContinuousMonoidHom.id_subgroupSubtype_smul P U) (fun _ _ => rfl) a b
 
 omit [IsTopologicalAddGroup N] [ContinuousSMul G N] in
-/-- **Restriction preserves the `(1,0)` cup product.** -/
+/-- *Restriction preserves the $`(1,0)` cup product.* -/
 @[simp]
 theorem explicitRes1_explicitCup10 (a : H1 G M) (b : H0 G N) :
     explicitRes1 G P U (explicitCup10 G M N P μ hμ hequiv a b) =
@@ -127,7 +135,7 @@ variable (G : Type uG) [Group G] [TopologicalSpace G] [ContinuousMul G]
 include hμ hequiv
 
 omit [IsTopologicalAddGroup M] [ContinuousSMul G M] in
-/-- **Restriction preserves the `(0,2)` cup product.** -/
+/-- *Restriction preserves the $`(0,2)` cup product.* -/
 @[simp]
 theorem explicitRes2_explicitCup02 (a : H0 G M) (b : H2 G N) :
     explicitRes2 G P U (explicitCup02 G M N P μ hμ hequiv a b) =
@@ -141,7 +149,7 @@ theorem explicitRes2_explicitCup02 (a : H0 G M) (b : H2 G N) :
     (ContinuousMonoidHom.id_subgroupSubtype_smul N U)
     (ContinuousMonoidHom.id_subgroupSubtype_smul P U) (fun _ _ => rfl) a b
 
-/-- **Restriction preserves the `(1,1)` cup product.** -/
+/-- *Restriction preserves the $`(1,1)` cup product.* -/
 @[simp]
 theorem explicitRes2_explicitCup11 (a : H1 G M) (b : H1 G N) :
     explicitRes2 G P U (explicitCup11 G M N P μ hμ hequiv a b) =
@@ -156,7 +164,7 @@ theorem explicitRes2_explicitCup11 (a : H1 G M) (b : H1 G N) :
     (ContinuousMonoidHom.id_subgroupSubtype_smul P U) (fun _ _ => rfl) a b
 
 omit [IsTopologicalAddGroup N] [ContinuousSMul G N] in
-/-- **Restriction preserves the `(2,0)` cup product.** -/
+/-- *Restriction preserves the $`(2,0)` cup product.* -/
 @[simp]
 theorem explicitRes2_explicitCup20 (a : H2 G M) (b : H0 G N) :
     explicitRes2 G P U (explicitCup20 G M N P μ hμ hequiv a b) =

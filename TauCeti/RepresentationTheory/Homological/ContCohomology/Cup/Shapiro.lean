@@ -9,60 +9,73 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Coinduced.
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.Trace.DegreeOne
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.Trace.DegreeTwo
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shapiro's isomorphism and the cup product
 
-Let `U` be a subgroup of a compact group `G` and let `μ : A →+ B →+ C` be a `U`-equivariant
-pairing of discrete `U`-modules. The pointwise pairing
-`TauCeti.DiscreteCoind.pointwisePairing` of the coinduced modules is a `G`-equivariant pairing
-`Coind_U^G A × Coind_U^G B → Coind_U^G C`, and the explicit Shapiro maps are **multiplicative** for
-it:
+Let $`U` be a subgroup of a compact group $`G` and let $`\mu`, an additive map from $`A` to the
+additive maps from $`B` to $`C`, be a $`U`-equivariant pairing of discrete $`U`-modules. The
+pointwise pairing {name}`TauCeti.DiscreteCoind.pointwisePairing` of the coinduced modules is a
+$`G`-equivariant pairing
+$`\operatorname{Coind}_U^G A \times \operatorname{Coind}_U^G B \to \operatorname{Coind}_U^G C`, and
+the explicit Shapiro maps are *multiplicative* for it:
 
-```text
+```
 sh (a ⌣ b) = sh a ⌣ sh b,
 ```
 
-where the left cup is taken over `G` along the pointwise pairing and the right cup over `U` along
-`μ`. The forward Shapiro map is the compatible-pair pullback along `U ↪ G` and evaluation at `1`,
-and evaluation at `1` intertwines the two pairings, so each of the six low-degree statements is an
-instance of the naturality of the cup product in compatible pairs
-(`TauCeti/RepresentationTheory/Homological/ContCohomology/Cup/Naturality.lean`).
+where the left cup is taken over $`G` along the pointwise pairing and the right cup over $`U` along
+$`\mu`. The forward Shapiro map is the compatible-pair pullback along $`U \hookrightarrow G` and
+evaluation at $`1`, and evaluation at $`1` intertwines the two pairings, so each of the six
+low-degree statements is an instance of the naturality of the cup product in compatible pairs
+({module}`TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Naturality`).
 
-When `U` is open in a profinite group `G`, `A` and `B` are discrete `U`-modules and the target `C`
-is a discrete `G`-module restricted to `U`, corestriction is inverse Shapiro followed by the
-coefficient map of the trace, and the multiplicativity turns into the **corestriction of a cup
-product of `U`**:
+When $`U` is open in a profinite group $`G`, $`A` and $`B` are discrete $`U`-modules and the target
+$`C` is a discrete $`G`-module restricted to $`U`, corestriction is inverse Shapiro followed by the
+coefficient map of the trace, and the multiplicativity turns into the *corestriction of a cup
+product of $`U`*:
 
-```text
+```
 cor (a ⌣_U b) = tr_* (sh⁻¹ a ⌣_G sh⁻¹ b).
 ```
 
-The right-hand side is the cup over `G` of the inverse Shapiro images along the pointwise pairing
-of coinduced modules, pushed to `P` by the trace `Coind_U^G P → P`. For `𝔽_p`-coefficients and
-`μ` the multiplication, `tr ∘ pointwisePairing` is the standard `G`-invariant symmetric form on the
-permutation module `𝔽_p[G ⧸ U]`, and the formula reads the cup product of `U` on the cohomology of
-`G` with coefficients in that module. This is how the duality of an open subgroup of a Demushkin
-group is read from the duality of the group itself.
+The right-hand side is the cup over $`G` of the inverse Shapiro images along the pointwise pairing
+of coinduced modules, pushed to $`P` by the trace $`\operatorname{Coind}_U^G P \to P`. For
+$`\mathbb{F}_p`-coefficients and $`\mu` the multiplication,
+$`\operatorname{tr} \circ \operatorname{pointwisePairing}` is the standard $`G`-invariant symmetric
+form on the permutation module $`\mathbb{F}_p[G / U]`, and the formula reads the cup product of $`U`
+on the cohomology of $`G` with coefficients in that module. This is how the duality of an open
+subgroup of a Demushkin group is read from the duality of the group itself.
 
 ## Main results
 
-* `TauCeti.ContCohomology.explicitShapiro0_explicitCup00`,
-  `explicitShapiroMap1_explicitCup01`, `explicitShapiroMap2_explicitCup02`,
-  `explicitShapiroMap1_explicitCup10`, `explicitShapiroMap2_explicitCup20` and
-  `explicitShapiroMap2_explicitCup11`: **the Shapiro maps are multiplicative**, in each bidegree
-  `(p, q)` with `p + q ≤ 2`.
-* `TauCeti.ContCohomology.explicitCor0_explicitCup00`, `explicitCor1_explicitCup01`,
-  `explicitCor2_explicitCup02`, `explicitCor1_explicitCup10`, `explicitCor2_explicitCup20` and
-  `explicitCor2_explicitCup11`: **the corestriction of a cup product of an open subgroup** is the
-  trace of the cup product over `G` of the inverse Shapiro images.
+* {forward}`TauCeti.ContCohomology.explicitShapiro0_explicitCup00`,
+  {forward (full := TauCeti.ContCohomology.explicitShapiroMap1_explicitCup01)}`explicitShapiroMap1_explicitCup01`,
+  {forward (full := TauCeti.ContCohomology.explicitShapiroMap2_explicitCup02)}`explicitShapiroMap2_explicitCup02`,
+  {forward (full := TauCeti.ContCohomology.explicitShapiroMap1_explicitCup10)}`explicitShapiroMap1_explicitCup10`,
+  {forward (full := TauCeti.ContCohomology.explicitShapiroMap2_explicitCup20)}`explicitShapiroMap2_explicitCup20`
+  and
+  {forward (full := TauCeti.ContCohomology.explicitShapiroMap2_explicitCup11)}`explicitShapiroMap2_explicitCup11`:
+  *the Shapiro maps are multiplicative*, in each bidegree $`(p, q)` with $`p + q \le 2`.
+* {forward}`TauCeti.ContCohomology.explicitCor0_explicitCup00`,
+  {forward (full := TauCeti.ContCohomology.explicitCor1_explicitCup01)}`explicitCor1_explicitCup01`,
+  {forward (full := TauCeti.ContCohomology.explicitCor2_explicitCup02)}`explicitCor2_explicitCup02`,
+  {forward (full := TauCeti.ContCohomology.explicitCor1_explicitCup10)}`explicitCor1_explicitCup10`,
+  {forward (full := TauCeti.ContCohomology.explicitCor2_explicitCup20)}`explicitCor2_explicitCup20`
+  and
+  {forward (full := TauCeti.ContCohomology.explicitCor2_explicitCup11)}`explicitCor2_explicitCup11`:
+  *the corestriction of a cup product of an open subgroup* is the trace of the cup product over $`G`
+  of the inverse Shapiro images.
 
 ## References
 
-* J.-P. Serre, *Structure de certains pro-p-groupes (d'après Demuškin)*, Séminaire Bourbaki 8
+* J.-P. Serre, _Structure de certains pro-p-groupes (d'après Demuškin)_, Séminaire Bourbaki 8
   (1962/63), exposé 252, §9.2: the duality of an open subgroup is deduced from that of the group
   through Shapiro's lemma.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Springer (2008),
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Springer (2008),
   (1.4.2), (1.5.3) and (1.6.4): naturality of the cup product, its behaviour under the change of
   group, and Shapiro's lemma.
 -/
@@ -86,7 +99,7 @@ variable (G : Type uG) [Group G] [TopologicalSpace G] [SeparatelyContinuousMul G
   (C : Type uC) [AddCommGroup C] [DistribMulAction U C]
   (μ : A →+ B →+ C) (hμ : ∀ (u : U) (a : A) (b : B), μ (u • a) (u • b) = u • μ a b)
 
-/-- **The degree-zero Shapiro isomorphism is multiplicative** for the `(0,0)` cup product. -/
+/-- *The degree-zero Shapiro isomorphism is multiplicative* for the $`(0,0)` cup product. -/
 @[simp]
 theorem explicitShapiro0_explicitCup00 (a : H0 G (DiscreteCoind G U A))
     (b : H0 G (DiscreteCoind G U B)) :
@@ -116,15 +129,15 @@ variable (G : Type uG) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Co
     [DistribMulAction U C] [ContinuousSMul U C]
   (μ : A →+ B →+ C) (hμ : ∀ (u : U) (a : A) (b : B), μ (u • a) (u • b) = u • μ a b)
 
-/-! A factor in degree zero needs no continuity of its action, so the statements are grouped by
-the position of that factor: `(0,q)` asks only for a continuous action on `B`, `(p,0)` only for one
-on `A`, and `(1,1)` for both. -/
+/-! A factor in degree zero needs no continuity of its action, so the statements are grouped by the
+position of that factor: $`(0,q)` asks only for a continuous action on $`B`, $`(p,0)` only for one
+on $`A`, and $`(1,1)` for both. -/
 
 section ZeroLeft
 
 variable [ContinuousSMul U B]
 
-/-- **The Shapiro maps are multiplicative** for the `(0,1)` cup product. -/
+/-- *The Shapiro maps are multiplicative* for the $`(0,1)` cup product. -/
 @[simp]
 theorem explicitShapiroMap1_explicitCup01 (a : H0 G (DiscreteCoind G U A))
     (b : H1 G (DiscreteCoind G U B)) :
@@ -143,7 +156,7 @@ theorem explicitShapiroMap1_explicitCup01 (a : H0 G (DiscreteCoind G U A))
     (eval_subgroupSubtype_smul G U A) (eval_subgroupSubtype_smul G U B)
     (eval_subgroupSubtype_smul G U C) (DiscreteCoind.eval_pointwisePairing U μ hμ) a b
 
-/-- **The Shapiro maps are multiplicative** for the `(0,2)` cup product. -/
+/-- *The Shapiro maps are multiplicative* for the $`(0,2)` cup product. -/
 @[simp]
 theorem explicitShapiroMap2_explicitCup02 (a : H0 G (DiscreteCoind G U A))
     (b : H2 G (DiscreteCoind G U B)) :
@@ -168,7 +181,7 @@ section ZeroRight
 
 variable [ContinuousSMul U A]
 
-/-- **The Shapiro maps are multiplicative** for the `(1,0)` cup product. -/
+/-- *The Shapiro maps are multiplicative* for the $`(1,0)` cup product. -/
 @[simp]
 theorem explicitShapiroMap1_explicitCup10 (a : H1 G (DiscreteCoind G U A))
     (b : H0 G (DiscreteCoind G U B)) :
@@ -187,7 +200,7 @@ theorem explicitShapiroMap1_explicitCup10 (a : H1 G (DiscreteCoind G U A))
     (eval_subgroupSubtype_smul G U A) (eval_subgroupSubtype_smul G U B)
     (eval_subgroupSubtype_smul G U C) (DiscreteCoind.eval_pointwisePairing U μ hμ) a b
 
-/-- **The Shapiro maps are multiplicative** for the `(2,0)` cup product. -/
+/-- *The Shapiro maps are multiplicative* for the $`(2,0)` cup product. -/
 @[simp]
 theorem explicitShapiroMap2_explicitCup20 (a : H2 G (DiscreteCoind G U A))
     (b : H0 G (DiscreteCoind G U B)) :
@@ -210,8 +223,9 @@ end ZeroRight
 
 variable [ContinuousSMul U A] [ContinuousSMul U B]
 
-/-- **The Shapiro maps are multiplicative** for the `(1,1)` cup product: `sh (a ⌣ b) = sh a ⌣ sh b`,
-with the cup over `G` taken along the pointwise pairing of the coinduced modules. -/
+/-- *The Shapiro maps are multiplicative* for the $`(1,1)` cup product:
+$`\operatorname{sh}(a \smile b) = \operatorname{sh}(a) \smile \operatorname{sh}(b)`, with the cup
+over {lean}`G` taken along the pointwise pairing of the coinduced modules. -/
 @[simp]
 theorem explicitShapiroMap2_explicitCup11 (a : H1 G (DiscreteCoind G U A))
     (b : H1 G (DiscreteCoind G U B)) :
@@ -239,12 +253,12 @@ section Corestriction
 
 /-! ### The corestriction of a cup product of an open subgroup
 
-Here `M` and `N` are discrete `U`-modules, `P` is a discrete `G`-module restricted to the open
-subgroup `U`, and `μ` is a `U`-equivariant pairing `M × N → P`; only the target `P` needs the
-ambient `G`-action, for the corestriction and the trace. Corestriction is inverse Shapiro followed
-by the trace
-(`TauCeti.ContCohomology.explicitCor2_eq_explicitCoeff2_trace` and its lower-degree companions),
-so the multiplicativity above computes the corestriction of a cup product of `U`. -/
+Here $`M` and $`N` are discrete $`U`-modules, $`P` is a discrete $`G`-module restricted to the open
+subgroup $`U`, and $`\mu` is a $`U`-equivariant pairing $`M \times N \to P`; only the target $`P`
+needs the ambient $`G`-action, for the corestriction and the trace. Corestriction is inverse Shapiro
+followed by the trace ({name}`TauCeti.ContCohomology.explicitCor2_eq_explicitCoeff2_trace` and its
+lower-degree companions), so the multiplicativity above computes the corestriction of a cup product
+of $`U`. -/
 
 section DegreeZero
 
@@ -256,8 +270,9 @@ variable (G : Type uG) [Group G] [TopologicalSpace G] [SeparatelyContinuousMul G
   (P : Type uC) [AddCommGroup P] [DistribMulAction G P]
   (μ : M →+ N →+ P) (hμ : ∀ (u : U) (m : M) (n : N), μ (u • m) (u • n) = u • μ m n)
 
-/-- **The corestriction of a `(0,0)` cup product of `U`** is the trace of the `(0,0)` cup product
-over `G` of the inverse Shapiro images, along the pointwise pairing of the coinduced modules. -/
+/-- *The corestriction of a $`(0,0)` cup product of {lean}`U`* is the trace of the $`(0,0)` cup
+product over {lean}`G` of the inverse Shapiro images, along the pointwise pairing of the coinduced
+modules. -/
 theorem explicitCor0_explicitCup00 (a : H0 U M) (b : H0 U N) :
     explicitCor0 G P U (explicitCup00 U M N P μ hμ a b) =
       explicitCoeff0 G (DiscreteCoind G U P) (DiscreteCoind.trace G U P)
@@ -284,15 +299,16 @@ variable (G : Type uG) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Co
   (μ : M →+ N →+ P) (hμ : ∀ (u : U) (m : M) (n : N), μ (u • m) (u • n) = u • μ m n)
 
 /-! As for the multiplicativity, the statements are grouped by the position of the degree-zero
-factor: `(0,q)` asks only for a continuous action on `N`, `(p,0)` only for one on `M`, and `(1,1)`
-for both. -/
+factor: $`(0,q)` asks only for a continuous action on $`N`, $`(p,0)` only for one on $`M`, and
+$`(1,1)` for both. -/
 
 section ZeroLeft
 
 variable [ContinuousSMul U N]
 
-/-- **The corestriction of a `(0,1)` cup product of `U`** is the trace of the `(0,1)` cup product
-over `G` of the inverse Shapiro images, along the pointwise pairing of the coinduced modules. -/
+/-- *The corestriction of a $`(0,1)` cup product of {lean}`U`* is the trace of the $`(0,1)` cup
+product over {lean}`G` of the inverse Shapiro images, along the pointwise pairing of the coinduced
+modules. -/
 theorem explicitCor1_explicitCup01 (a : H0 U M) (b : H1 U N) :
     explicitCor1 G P U hU
         (explicitCup01 U M N P μ continuous_of_discreteTopology hμ a b) =
@@ -311,8 +327,9 @@ theorem explicitCor1_explicitCup01 (a : H0 U M) (b : H1 U N) :
     AddEquiv.apply_symm_apply, ← explicitShapiro1_apply G U N (U.isClosed_of_isOpen hU),
     AddEquiv.apply_symm_apply]
 
-/-- **The corestriction of a `(0,2)` cup product of `U`** is the trace of the `(0,2)` cup product
-over `G` of the inverse Shapiro images, along the pointwise pairing of the coinduced modules. -/
+/-- *The corestriction of a $`(0,2)` cup product of {lean}`U`* is the trace of the $`(0,2)` cup
+product over {lean}`G` of the inverse Shapiro images, along the pointwise pairing of the coinduced
+modules. -/
 theorem explicitCor2_explicitCup02 (a : H0 U M) (b : H2 U N) :
     explicitCor2 G P U hU
         (explicitCup02 U M N P μ continuous_of_discreteTopology hμ a b) =
@@ -337,8 +354,9 @@ section ZeroRight
 
 variable [ContinuousSMul U M]
 
-/-- **The corestriction of a `(1,0)` cup product of `U`** is the trace of the `(1,0)` cup product
-over `G` of the inverse Shapiro images, along the pointwise pairing of the coinduced modules. -/
+/-- *The corestriction of a $`(1,0)` cup product of {lean}`U`* is the trace of the $`(1,0)` cup
+product over {lean}`G` of the inverse Shapiro images, along the pointwise pairing of the coinduced
+modules. -/
 theorem explicitCor1_explicitCup10 (a : H1 U M) (b : H0 U N) :
     explicitCor1 G P U hU
         (explicitCup10 U M N P μ continuous_of_discreteTopology hμ a b) =
@@ -357,8 +375,9 @@ theorem explicitCor1_explicitCup10 (a : H1 U M) (b : H0 U N) :
     AddEquiv.apply_symm_apply, ← explicitShapiro1_apply G U M (U.isClosed_of_isOpen hU),
     AddEquiv.apply_symm_apply]
 
-/-- **The corestriction of a `(2,0)` cup product of `U`** is the trace of the `(2,0)` cup product
-over `G` of the inverse Shapiro images, along the pointwise pairing of the coinduced modules. -/
+/-- *The corestriction of a $`(2,0)` cup product of {lean}`U`* is the trace of the $`(2,0)` cup
+product over {lean}`G` of the inverse Shapiro images, along the pointwise pairing of the coinduced
+modules. -/
 theorem explicitCor2_explicitCup20 (a : H2 U M) (b : H0 U N) :
     explicitCor2 G P U hU
         (explicitCup20 U M N P μ continuous_of_discreteTopology hμ a b) =
@@ -381,9 +400,11 @@ end ZeroRight
 
 variable [ContinuousSMul U M] [ContinuousSMul U N]
 
-/-- **The corestriction of a `(1,1)` cup product of `U`** is the trace of the `(1,1)` cup product
-over `G` of the inverse Shapiro images, along the pointwise pairing of the coinduced modules:
-`cor (a ⌣_U b) = tr_* (sh⁻¹ a ⌣_G sh⁻¹ b)`. -/
+/-- *The corestriction of a $`(1,1)` cup product of {lean}`U`* is the trace of the $`(1,1)` cup
+product over {lean}`G` of the inverse Shapiro images, along the pointwise pairing of the coinduced
+modules:
+$`\operatorname{cor}(a \smile_U b) = \operatorname{tr}_*(\operatorname{sh}^{-1}(a) \smile_G \operatorname{sh}^{-1}(b))`.
+-/
 theorem explicitCor2_explicitCup11 (a : H1 U M) (b : H1 U N) :
     explicitCor2 G P U hU
         (explicitCup11 U M N P μ continuous_of_discreteTopology hμ a b) =

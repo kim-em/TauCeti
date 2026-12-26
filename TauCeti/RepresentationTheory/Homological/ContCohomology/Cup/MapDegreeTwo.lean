@@ -9,26 +9,28 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Map.Degree
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Comparison
 import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Naturality
 
+set_option doc.verso true
+
 /-!
 # Cup products and change of group across universes
 
-The compatible-pair map `TauCeti.ContCohomology.continuousCohomologyMap2` permits its source
+The compatible-pair map {name}`TauCeti.ContCohomology.continuousCohomologyMap2` permits its source
 and target groups to live in independent universes. This file proves that it preserves the
-canonical cup product in bidegree `(1, 1)`, for intertwined coefficient pairings.
+canonical cup product in bidegree $`(1, 1)`, for intertwined coefficient pairings.
 
-The degree-one arguments are written through the surjective explicit-to-canonical comparison.
-Their pullbacks use the existing `TauCeti.ContCohomology.explicitMap1`; thus the theorem applies
-to all canonical degree-one classes, without requiring a separate canonical degree-one map.
-Both the cocycle formula and the class formula are given. These allow transport of cup
-products along identifications of Galois groups, including upward universe lifts.
+The degree-one arguments are written through the surjective explicit-to-canonical comparison. Their
+pullbacks use the existing {name}`TauCeti.ContCohomology.explicitMap1`; thus the theorem applies to
+all canonical degree-one classes, without requiring a separate canonical degree-one map. Both the
+cocycle formula and the class formula are given. These allow transport of cup products along
+identifications of Galois groups, including upward universe lifts.
 
 The constructions used here are the explicit cup naturality theorem
-`TauCeti.ContCohomology.explicitMap2_explicitCup11`, the canonical cup comparison
-`TauCeti.ContCohomology.explicitAddEquiv_cup11`, and the compatible-pair degree-two map.
+{name}`TauCeti.ContCohomology.explicitMap2_explicitCup11`, the canonical cup comparison
+{name}`TauCeti.ContCohomology.explicitAddEquiv_cup11`, and the compatible-pair degree-two map.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.4.2):
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.4.2):
   naturality of cup products in compatible coefficient maps.
 -/
 
@@ -84,7 +86,7 @@ theorem homogeneousCocyclesMap2_cup11 (a : Z1 G M) (b : Z1 G N) :
 
 include hpair in
 /-- The cross-universe compatible-pair map on canonical second cohomology preserves the
-`(1, 1)` cup product. The degree-one pullbacks are expressed through the explicit comparison,
+$`(1, 1)` cup product. The degree-one pullbacks are expressed through the explicit comparison,
 which is an equivalence and therefore covers every canonical degree-one class. -/
 theorem continuousCohomologyMap2_cup11 (a : H1 G M) (b : H1 G N) :
     continuousCohomologyMap2 G P H P' φ fP hfP

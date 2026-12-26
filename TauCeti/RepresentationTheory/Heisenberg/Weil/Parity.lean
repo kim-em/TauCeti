@@ -10,22 +10,24 @@ public import TauCeti.Algebra.Module.EvenFunction
 import TauCeti.LinearAlgebra.Trace.Negation
 import TauCeti.RepresentationTheory.Intertwining.Trace
 
+set_option doc.verso true
+
 /-!
 # Parity commutes with finite Weil operators
 
-Parity on the Schrödinger model is pullback by negation, `R f z = f (-z)`. It implements the
-symplectic automorphism `-1`. Any invertible operator with Egorov covariance commutes with parity:
-its conjugate of `R` implements the same automorphism, so Schur's lemma makes it a scalar multiple
-of `R`; invariance of the trace, which is one, makes that scalar one.
+Parity on the Schrödinger model is pullback by negation, $`R(f)(z) = f(-z)`. It implements the
+symplectic automorphism $`-1`. Any invertible operator with Egorov covariance commutes with parity:
+its conjugate of $`R` implements the same automorphism, so Schur's lemma makes it a scalar multiple
+of $`R`; invariance of the trace, which is one, makes that scalar one.
 
-Consequently every such operator commutes with the even projector `TauCeti.evenPart`. This allows
-the determinant normalization of the finite Weil representation to use its action on the even
+Consequently every such operator commutes with the even projector {name}`TauCeti.evenPart`. This
+allows the determinant normalization of the finite Weil representation to use its action on the even
 functions. The result applies to each implementing operator separately, before any choice of a
 projective lift or linearization.
 
 ## References
 
-* M. Neuhauser, *An explicit construction of the metaplectic representation over a finite field*,
+* M. Neuhauser, _An explicit construction of the metaplectic representation over a finite field_,
   J. Lie Theory 12 (2002), 15–30, Theorem 4.2.
 -/
 
@@ -46,7 +48,7 @@ variable {k X Y K : Type*} [Field k] [AddCommGroup X] [Module k X]
   [AddCommGroup Y] [Module k Y] [Finite k] [Finite X] [Field K] [CharZero K] [IsAlgClosed K]
   (B : X →ₗ[k] Y →ₗ[k] k) [B.IsPerfPair] (ψ : AddChar k K) [Invertible (2 : k)]
 
-/-- **Egorov operators commute with parity.** Any invertible operator on the finite Schrödinger
+/-- *Egorov operators commute with parity.* Any invertible operator on the finite Schrödinger
 model implementing a linear automorphism of the symplectic space commutes with pullback by
 negation. Neither a projective multiplication law nor a normalization of the operator is needed. -/
 theorem map_fun_neg_of_schroedinger_intertwines (hψ : ψ ≠ 1)

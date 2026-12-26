@@ -11,16 +11,18 @@ public import TauCeti.Algebra.Category.ModuleCat.Tower.Milnor.Subsequence
 import all TauCeti.RepresentationTheory.Homological.ContCohomology.InverseLimit.Milnor
 import TauCeti.RepresentationTheory.Homological.ContCohomology.InverseLimit.Naturality
 
+set_option doc.verso true
+
 /-!
 # Cofinal reindexing of Tate's inverse-limit sequence
 
-A cofinal monotone change of indices acts by restriction on the limit of cohomology
-and by sums over successive blocks on its first derived limit. We compare both maps
-of Tate's sequence with the coefficient map induced by `limit.pre`, the canonical
-isomorphism from the original limit to the reindexed limit. The injection comparison
-does not require the cohomology groups to be finite.
+A cofinal monotone change of indices acts by restriction on the limit of cohomology and by sums over
+successive blocks on its first derived limit. We compare both maps of Tate's sequence with the
+coefficient map induced by {name (full := CategoryTheory.Limits.limit.pre)}`limit.pre`, the
+canonical isomorphism from the original limit to the reindexed limit. The injection comparison does
+not require the cohomology groups to be finite.
 
-As in `TauCeti.ContinuousCohomology.limOneToCohomology_naturality`, the comparison
+As in {name}`TauCeti.ContinuousCohomology.limOneToCohomology_naturality`, the comparison
 passes through homology of the limit complex of homogeneous cochains.
 -/
 
@@ -120,7 +122,7 @@ local instance (i : ℕᵒᵖ) : DiscreteTopology ((P ⋙ X).obj i).V :=
   inferInstanceAs (DiscreteTopology (X.obj ((P).obj i)).V)
 
 /-- The injection in Tate's sequence commutes with the cofinal equivalence on
-`lim¹` of continuous cohomology, including for towers with repeated levels. -/
+$`\lim^1` of continuous cohomology, including for towers with repeated levels. -/
 theorem limOneToCohomology_subsequence (n : ℕ) :
     (coeffMap (limit.pre X P) (n + 1)).hom.toLinearMap ∘ₗ limOneToCohomology X hX hπ n =
       limOneToCohomology (P ⋙ X) (fun i ↦ hX ((P).obj i))

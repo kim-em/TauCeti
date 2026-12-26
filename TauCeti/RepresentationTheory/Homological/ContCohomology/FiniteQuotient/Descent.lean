@@ -8,6 +8,9 @@ module
 public import TauCeti.Topology.Algebra.GroupAction.Discrete
 import TauCeti.Topology.Algebra.Group.LocallyConstant
 public import TauCeti.Topology.Algebra.Group.OpenNormalSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of continuous functions to finite quotients
@@ -18,8 +21,8 @@ below any prescribed open normal subgroup.
 
 ## Main statement
 
-* `TauCeti.ContCohomology.exists_openNormalSubgroup_descendContinuous`: continuous functions
-  descend to fixed-point-valued functions on sufficiently deep finite quotients.
+* {forward}`TauCeti.ContCohomology.exists_openNormalSubgroup_descendContinuous`: continuous
+  functions descend to fixed-point-valued functions on sufficiently deep finite quotients.
 -/
 
 public section

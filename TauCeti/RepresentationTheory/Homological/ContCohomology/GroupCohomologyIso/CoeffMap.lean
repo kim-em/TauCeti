@@ -7,14 +7,18 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.GroupCohomologyIso.Basic
 import TauCeti.RepresentationTheory.Homological.GroupCohomology.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient maps in the explicit-to-algebraic cohomology comparison
 
-For a discrete group, the comparison `explicitH2AddEquivGroupCohomology` commutes with
-continuous equivariant coefficient maps. The coefficient modules need not be discrete, and
-the representation may be over any commutative ring. The comparison therefore transfers an
-algebraic isomorphism on second cohomology to the explicit continuous coefficient map.
+For a discrete group, the comparison
+{name}`TauCeti.ContCohomology.explicitH2AddEquivGroupCohomology` commutes with continuous
+equivariant coefficient maps. The coefficient modules need not be discrete, and the representation
+may be over any commutative ring. The comparison therefore transfers an algebraic isomorphism on
+second cohomology to the explicit continuous coefficient map.
 
 This is useful for maps between compact extension kernels: an algebraic calculation of the
 cohomology of a relation-module map can be used in the continuous extension-lifting criterion,
@@ -23,16 +27,20 @@ The group and the additive coefficient coordinates may both be changed by the co
 
 ## Main results
 
-* `TauCeti.ContCohomology.explicitH2AddEquivGroupCohomology_explicitCoeff2`: the naturality square.
-* `TauCeti.ContCohomology.explicitCoeff2_bijective_iff`: bijectivity is preserved and reflected.
-* `TauCeti.ContCohomology.explicitCoeff2_bijective_of_isIso`: transfer an algebraic isomorphism.
+* {forward}`TauCeti.ContCohomology.explicitH2AddEquivGroupCohomology_explicitCoeff2`: the naturality
+  square.
+* {forward}`TauCeti.ContCohomology.explicitCoeff2_bijective_iff`: bijectivity is preserved and
+  reflected.
+* {forward}`TauCeti.ContCohomology.explicitCoeff2_bijective_of_isIso`: transfer an algebraic
+  isomorphism.
 
-The construction uses the cocycle dictionary in `GroupCohomologyIso/Basic.lean` and Mathlib's
-`groupCohomology.H2π_comp_map`.
+The construction uses the cocycle dictionary in
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.GroupCohomologyIso.Basic` and
+Mathlib's {name}`groupCohomology.H2π_comp_map`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   Chapter I, §2 and the proof of (7.4.1).
 -/
 

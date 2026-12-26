@@ -6,27 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation on explicit first continuous cohomology
 
-If `N` is a normal subgroup of a group `G` with separately continuous multiplication, conjugation
-by `g` on `N`, together with the action of `g` on coefficients, is a compatible pair. This file
-packages the resulting map on the explicit quotient `H¹(N, M)`. The theorem
-`explicitMap1_eq_of_conj` identifies the maps on `H¹` of compatible pairs differing by conjugation
-and the corresponding coefficient action. The subgroup map uses inverse conjugation
-`h ↦ g⁻¹ h g`, so that its coefficient component is the left action `m ↦ g • m`.
+If $`N` is a normal subgroup of a group $`G` with separately continuous multiplication, conjugation
+by $`g` on $`N`, together with the action of $`g` on coefficients, is a compatible pair. This file
+packages the resulting map on the explicit quotient $`H^1(N, M)`. The theorem
+{forward (full := TauCeti.ContCohomology.explicitMap1_eq_of_conj)}`explicitMap1_eq_of_conj`
+identifies the maps on $`H^1` of compatible pairs differing by conjugation and the corresponding
+coefficient action. The subgroup map uses inverse conjugation $`h \mapsto g^{-1} h g`, so that its
+coefficient component is the left action $`m \mapsto g \cdot m`.
 
-The construction is functorial in `g`, hence gives the expected `G`-action.  When `g` belongs to
-`N`, the induced map is the identity: the conjugate of a cocycle minus the original is the
-principal cocycle attached to `c g`. The file records the algebraic degree-one and degree-two
+The construction is functorial in $`g`, hence gives the expected $`G`-action.  When $`g` belongs to
+$`N`, the induced map is the identity: the conjugate of a cocycle minus the original is the
+principal cocycle attached to $`c(g)`. The file records the algebraic degree-one and degree-two
 components of the corresponding bar homotopy and specializes their identities to continuous
 cocycles, including the degree-two cocycle identity that expresses the conjugation difference as
 a coboundary.
 
-A continuous `N`-equivariant coefficient map `f` with `f (g • m) = k • g • f m` intertwines the
-two conjugation actions of `g` up to the same factor `k` (`explicitCoeff1_smul_of_map_smul`). This
-is how a cyclotomic twist of the coefficients appears in the Galois action on `H¹`.
+A continuous $`N`-equivariant coefficient map $`f` with $`f (g \cdot m) = k \cdot g \cdot f m`
+intertwines the two conjugation actions of $`g` up to the same factor $`k`
+({forward (full := TauCeti.ContCohomology.explicitCoeff1_smul_of_map_smul)}`explicitCoeff1_smul_of_map_smul`).
+This is how a cyclotomic twist of the coefficients appears in the Galois action on $`H^1`.
 -/
 
 public section
@@ -47,9 +52,9 @@ variable (G : Type uG) [Group G] [TopologicalSpace G]
   [DistribMulAction H N] [ContinuousSMul H N]
 
 /-- Conjugating the group map of a compatible pair and composing its coefficient map with the
-same group element's action leaves the map on explicit `H¹` unchanged. This is the
+same group element's action leaves the map on explicit $`H^1` unchanged. This is the
 compatible-pair form of the conjugation invariance in Neukirch, Schmidt and Wingberg,
-*Cohomology of Number Fields*, Chapter I, §5. -/
+_Cohomology of Number Fields_, Chapter I, §5. -/
 theorem explicitMap1_eq_of_conj
     (φ ψ : H →ₜ* G) (f q : M →+ N) (hf : Continuous f)
     (hφ : ∀ (h : H) (m : M), f (φ h • m) = h • f m)
@@ -172,23 +177,23 @@ theorem inverseConjugationCochainHomotopy2_of_isCocycle {K : Type uK} [Group K]
   simp only [sub_eq_add_neg, add_assoc]
   abel
 
-/-- Conjugation by `g`, with the coefficient action of `g`, on explicit `H¹`. -/
+/-- Conjugation by {lean}`g`, with the coefficient action of {lean}`g`, on explicit $`H^1`. -/
 noncomputable def explicitConj1 (N : Subgroup G) [N.Normal] (g : G) : H1 N M →+ H1 N M :=
   explicitMap1 N M N M (inverseConjugationHom N g) (DistribSMul.toAddMonoidHom M g)
     ((continuous_const_smul g).congr fun _ => rfl) (inverseConjugationHom_smul N g)
 
 /-- The conjugation/coefficient action on explicit first cohomology, defined by
-`explicitConj1`. -/
+{name}`explicitConj1`. -/
 noncomputable instance (N : Subgroup G) [N.Normal] : SMul G (H1 N M) where
   smul g := explicitConj1 (M := M) N g
 
-/-- The installed scalar action is the map `explicitConj1`. -/
+/-- The installed scalar action is the map {name}`explicitConj1`. -/
 @[simp]
 theorem explicitConj1_apply_eq_smul (N : Subgroup G) [N.Normal] (g : G) (x : H1 N M) :
     explicitConj1 N g x = g • x :=
   rfl
 
-/-- The representative formula for `explicitConj1`. -/
+/-- The representative formula for {name}`explicitConj1`. -/
 @[simp]
 theorem smul_mk (N : Subgroup G) [N.Normal] (g : G) (c : Z1 N M) :
     g • (c : H1 N M) =
@@ -243,7 +248,7 @@ theorem inverseConjugationHomotopy2_spec (N : Subgroup G) [N.Normal] (g : N) (c 
   simpa only [Pi.sub_apply, cochainsMap2_apply, DistribSMul.toAddMonoidHom_apply,
     Subgroup.smul_def] using congrFun h (n, k)
 
-/-- Conjugation by the identity gives the identity map on explicit `H¹`. -/
+/-- Conjugation by the identity gives the identity map on explicit $`H^1`. -/
 @[simp]
 theorem explicitConj1_one (N : Subgroup G) [N.Normal] :
     explicitConj1 (M := M) N 1 = AddMonoidHom.id _ := by
@@ -262,7 +267,7 @@ theorem explicitConj1_one (N : Subgroup G) [N.Normal] :
     (hψ := fun _ _ => rfl) (hφeq := hφ) (hfeq := hf)
   exact hmap.trans (explicitMap1_id N M (fun _ _ => rfl))
 
-/-- Successive conjugations compose in the order dictated by the left `G`-action. -/
+/-- Successive conjugations compose in the order dictated by the left {lean}`G`-action. -/
 @[simp]
 theorem explicitConj1_mul (N : Subgroup G) [N.Normal] (g h : G) :
     explicitConj1 (M := M) N (g * h) =
@@ -315,7 +320,7 @@ noncomputable instance (N : Subgroup G) [N.Normal] : MulAction G (H1 N M) where
 
 /-- An element of the subgroup acts trivially on its explicit first cohomology.
 
-This is the inner-automorphism triviality of Milne, *Arithmetic Duality Theorems*,
+This is the inner-automorphism triviality of Milne, _Arithmetic Duality Theorems_,
 Proposition 0.15. -/
 theorem explicitConj1_eq_id_of_mem (N : Subgroup G) [N.Normal] (g : N) :
     explicitConj1 (M := M) N (g : G) = AddMonoidHom.id _ := by
@@ -337,10 +342,11 @@ theorem smul_eq_self_of_mem (N : Subgroup G) [N.Normal] (g : N) (x : H1 N M) :
   rw [explicitConj1_eq_id_of_mem]
   rfl
 
-/-- **Coefficient maps intertwine conjugation up to a twist.** If a continuous `N`-equivariant
-coefficient map `f : M → M'` satisfies `f (g • m) = k • g • f m`, then the map it induces on
-`H¹(N, -)` satisfies the same relation with the conjugation action of `g`. For `k = 1` this says
-that a `G`-equivariant coefficient map induces a `G`-equivariant map on `H¹(N, -)`. -/
+/-- *Coefficient maps intertwine conjugation up to a twist.* If a continuous {lean}`N`-equivariant
+coefficient map $`f : M \to M'` satisfies $`f (g \cdot m) = k \cdot g \cdot f m`, then the map it
+induces on $`H^1(N, -)` satisfies the same relation with the conjugation action of {lean}`g`. For
+$`k = 1` this says that a {lean}`G`-equivariant coefficient map induces a {lean}`G`-equivariant map
+on $`H^1(N, -)`. -/
 theorem explicitCoeff1_smul_of_map_smul {M' : Type uA} [AddCommGroup M'] [TopologicalSpace M']
     [IsTopologicalAddGroup M'] [DistribMulAction G M'] [ContinuousSMul G M']
     (N : Subgroup G) [N.Normal] (f : M →+[N] M') (hf : Continuous f) (g : G) (k : ℕ)

@@ -7,51 +7,60 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.Evaluation
 import TauCeti.Topology.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complex of continuous inhomogeneous cochains
 
-Let `X` be a topological representation of a topological group `G` whose action map
-`G × X → X` is jointly continuous. Its continuous inhomogeneous `n`-cochains are the continuous
-functions `C(Gⁿ, X)`, with the classical differential
+Let $`X` be a topological representation of a topological group $`G` whose action map
+$`G \times X \to X` is jointly continuous. Its continuous inhomogeneous $`n`-cochains are the
+continuous functions $`C(G^n, X)`, with the classical differential
 
-```text
+```
 (d f)(g₀, …, gₙ) = g₀ • f (g₁, …, gₙ) + ∑ⱼ (-1)ʲ⁺¹ f (g₀, …, gⱼ gⱼ₊₁, …, gₙ),
 ```
 
-the sum running over `j = 0, …, n`, where the term `j = n` is `(-1)ⁿ⁺¹ f (g₀, …, gₙ₋₁)`. This file
-builds the complex `TopRep.continuousInhomogeneousCochains X hX` of `k`-modules, with no
-compactness or discreteness assumed of the coefficients. Joint continuity of the action is what
-keeps `d f` continuous; continuity of each operator separately, as in `TopRep`, is not enough.
+the sum running over $`j = 0, \ldots, n`, where the term $`j = n` is
+$`(-1)^{n+1} f (g_0, \ldots, g_{n-1})`. This file builds the complex
+{forward}`TopRep.continuousInhomogeneousCochains` of $`X` and $`hX`, a complex of $`k`-modules,
+with no compactness or discreteness assumed of the coefficients. Joint continuity of the action
+is what keeps $`d f` continuous; continuity of each operator separately, as in {name}`TopRep`, is
+not enough.
 
-The relation `d ∘ d = 0` is not proved by hand. A continuous cochain `f` has a homogeneous partner
-`TopRep.homogenization X hX n f`, the invariant element of the coinduced resolution with values
-`x ↦ x₀ • f (x₀⁻¹ x₁, …, xₙ₋₁⁻¹ xₙ)`, and `f` is recovered from the values of its partner at the
-partial products `(1, g₀, g₀ g₁, …)` of a tuple
-(`TopRep.resolutionEval_homogenization_partialProd`).
-Reading the differential of the resolution at partial products gives the inhomogeneous
-differential (`TopRep.resolutionEval_d_partialProd`), so `d ∘ d = 0` is inherited from Mathlib's
+The relation $`d \circ d = 0` is not proved by hand. A continuous cochain $`f` has a homogeneous
+partner {forward}`TopRep.homogenization` of $`X`, $`hX`, $`n` and $`f`, the invariant element of the
+coinduced resolution with values $`x \mapsto x_0 \cdot f(x_0^{-1} x_1, \ldots, x_{n-1}^{-1} x_n)`,
+and $`f` is recovered from the values of its partner at the partial products
+$`(1, g_0, g_0 g_1, \ldots)` of a tuple
+({forward}`TopRep.resolutionEval_homogenization_partialProd`). Reading the differential of the
+resolution at partial products gives the inhomogeneous differential
+({forward}`TopRep.resolutionEval_d_partialProd`), so $`d \circ d = 0` is inherited from Mathlib's
 coinduced resolution. The same two facts identify the complex with Mathlib's homogeneous cochains
 over a locally compact group, in
-`TauCeti.RepresentationTheory.Homological.ContCohomology.Inhomogeneous.Comparison`.
+{module -checked}`TauCeti.RepresentationTheory.Homological.ContCohomology.Inhomogeneous.Comparison`.
 
-The formulas follow Neukirch–Schmidt–Wingberg, *Cohomology of Number Fields*, 2nd ed., Chapter I
-§2, and the identification of the homogeneous and inhomogeneous descriptions follows the proof for
-discrete groups behind Mathlib's `groupCohomology.inhomogeneousCochainsIso`, through
-`Fin.partialProd` and `Fin.partialProd_contractNth`.
+The formulas follow Neukirch–Schmidt–Wingberg, _Cohomology of Number Fields_, 2nd ed., Chapter I §2,
+and the identification of the homogeneous and inhomogeneous descriptions follows the proof for
+discrete groups behind Mathlib's
+{name (scope := "Mathlib.RepresentationTheory.Homological.GroupCohomology.Basic")}`groupCohomology.inhomogeneousCochainsIso`,
+through {name}`Fin.partialProd` and {name}`Fin.partialProd_contractNth`.
 
 ## Main definitions
 
-* `TopRep.continuousInhomogeneousCochainsD`: the inhomogeneous differential on continuous
+* {forward}`TopRep.continuousInhomogeneousCochainsD`: the inhomogeneous differential on continuous
   cochains.
-* `TopRep.continuousInhomogeneousCochains`: the complex of continuous inhomogeneous cochains.
-* `TopRep.homogenization`: the homogeneous partner of a continuous inhomogeneous cochain.
+* {forward}`TopRep.continuousInhomogeneousCochains`: the complex of continuous inhomogeneous
+  cochains.
+* {forward}`TopRep.homogenization`: the homogeneous partner of a continuous inhomogeneous cochain.
 
 ## Main results
 
-* `TopRep.continuousInhomogeneousCochains_d_apply`: the differential of the complex, at a point.
-* `TopRep.resolutionEval_d_partialProd`: at partial products, the differential of an invariant
-  element of the coinduced resolution is the inhomogeneous differential of its values.
+* {forward}`TopRep.continuousInhomogeneousCochains_d_apply`: the differential of the complex, at a
+  point.
+* {forward}`TopRep.resolutionEval_d_partialProd`: at partial products, the differential of an
+  invariant element of the coinduced resolution is the inhomogeneous differential of its values.
 -/
 
 public section
@@ -66,9 +75,9 @@ variable {k : Type u} {G : Type v} [Ring k] [TopologicalSpace k] [Group G] [Topo
   [IsTopologicalGroup G] {X : TopRep.{max v w} k G}
 
 variable (X) in
-/-- The inhomogeneous differential `C(Gⁿ, X) → C(Gⁿ⁺¹, X)`,
-`(d f)(g₀, …, gₙ) = g₀ • f (g₁, …, gₙ) + ∑ⱼ (-1)ʲ⁺¹ f (g₀, …, gⱼ gⱼ₊₁, …, gₙ)`, of a representation
-whose action map `G × X → X` is jointly continuous. -/
+/-- The inhomogeneous differential $`C(G^n, X) \to C(G^{n+1}, X)`,
+$`(d f)(g_0, \ldots, g_n) = g_0 \cdot f(g_1, \ldots, g_n) + \sum_j (-1)^{j+1} f(g_0, \ldots, g_j g_{j+1}, \ldots, g_n)`,
+of a representation whose action map $`G \times X \to X` is jointly continuous. -/
 noncomputable def continuousInhomogeneousCochainsD
     (hX : Continuous fun p : G × X.V ↦ X.ρ p.1 p.2) (n : ℕ) :
     C(Fin n → G, X.V) →ₗ[k] C(Fin (n + 1) → G, X.V) where
@@ -94,10 +103,11 @@ theorem continuousInhomogeneousCochainsD_apply (hX : Continuous fun p : G × X.V
       ∑ j : Fin (n + 1), (-1 : ℤ) ^ ((j : ℕ) + 1) • f (Fin.contractNth j (· * ·) g) :=
   (rfl)
 
-/-- **The differential at partial products is the inhomogeneous differential.** Let `F` be a
-`G`-invariant element of the `(n + 1)`-st term of the coinduced resolution, that is, a homogeneous
-`n`-cochain, whose values at the partial products `(1, g₀, g₀ g₁, …)` form the continuous
-inhomogeneous cochain `f`. Then the values of `d F` at partial products form `d f`. -/
+/-- *The differential at partial products is the inhomogeneous differential.* Let {lean}`F` be a
+{lean}`G`-invariant element of the $`(n + 1)`-st term of the coinduced resolution, that is, a
+homogeneous {lean}`n`-cochain, whose values at the partial products $`(1, g_0, g_0 g_1, \ldots)`
+form the continuous inhomogeneous cochain {lean}`f`. Then the values of $`d F` at partial products
+form $`d f`. -/
 theorem resolutionEval_d_partialProd (hX : Continuous fun p : G × X.V ↦ X.ρ p.1 p.2) {n : ℕ}
     {F : (resolutionX X (n + 1)).V} (hF : ∀ g, (resolutionX X (n + 1)).ρ g F = F)
     {f : C(Fin n → G, X.V)} (hf : ∀ g, resolutionEval X (n + 1) F (Fin.partialProd g) = f g)
@@ -116,8 +126,8 @@ theorem resolutionEval_d_partialProd (hX : Continuous fun p : G × X.V ↦ X.ρ 
     rw [← Fin.partialProd_contractNth, hf, Fin.val_succ]
 
 variable (X) in
-/-- The homogeneous partner `x ↦ x₀ • f (x₀⁻¹ x₁, …, xₙ₋₁⁻¹ xₙ)` of a continuous function `f` on
-`Gⁿ`, as a continuous function on `Gⁿ⁺¹`. -/
+/-- The homogeneous partner $`x \mapsto x_0 \cdot f(x_0^{-1} x_1, \ldots, x_{n-1}^{-1} x_n)` of a
+continuous function {lean}`f` on $`G^n`, as a continuous function on $`G^{n+1}`. -/
 private noncomputable def homogenizationFun (hX : Continuous fun p : G × X.V ↦ X.ρ p.1 p.2)
     (n : ℕ) (f : C(Fin n → G, X.V)) : C(Fin (n + 1) → G, X.V) where
   toFun x := X.ρ (x 0) (f fun i ↦ (x i.castSucc)⁻¹ * x i.succ)
@@ -127,22 +137,24 @@ private noncomputable def homogenizationFun (hX : Continuous fun p : G × X.V �
     exact hX.comp h₀
 
 variable (X) in
-/-- The homogeneous partner of a continuous inhomogeneous `n`-cochain `f`: the element of the
-`(n + 1)`-st term of the coinduced resolution with values `x ↦ x₀ • f (x₀⁻¹ x₁, …, xₙ₋₁⁻¹ xₙ)`
-(`TopRep.resolutionEval_homogenization`). It is `G`-invariant (`TopRep.ρ_homogenization`), that is,
-a homogeneous cochain. -/
+/-- The homogeneous partner of a continuous inhomogeneous {lean}`n`-cochain {lean}`f`: the element
+of the $`(n + 1)`-st term of the coinduced resolution with values
+$`x \mapsto x_0 \cdot f(x_0^{-1} x_1, \ldots, x_{n-1}^{-1} x_n)`
+({forward}`TopRep.resolutionEval_homogenization`). It is {lean}`G`-invariant
+({forward}`TopRep.ρ_homogenization`), that is, a homogeneous cochain. -/
 noncomputable def homogenization (hX : Continuous fun p : G × X.V ↦ X.ρ p.1 p.2) (n : ℕ)
     (f : C(Fin n → G, X.V)) : (resolutionX X (n + 1)).V :=
   resolutionCurry X (n + 1) (homogenizationFun X hX n f)
 
-/-- The values of the homogeneous partner: `x ↦ x₀ • f (x₀⁻¹ x₁, …, xₙ₋₁⁻¹ xₙ)`. -/
+/-- The values of the homogeneous partner:
+$`x \mapsto x_0 \cdot f(x_0^{-1} x_1, \ldots, x_{n-1}^{-1} x_n)`. -/
 theorem resolutionEval_homogenization (hX : Continuous fun p : G × X.V ↦ X.ρ p.1 p.2) (n : ℕ)
     (f : C(Fin n → G, X.V)) (x : Fin (n + 1) → G) :
     resolutionEval X (n + 1) (homogenization X hX n f) x =
       X.ρ (x 0) (f fun i ↦ (x i.castSucc)⁻¹ * x i.succ) :=
   congrFun (resolutionEval_resolutionCurry X (n + 1) (homogenizationFun X hX n f)) x
 
-/-- The homogeneous partner of a continuous inhomogeneous cochain is `G`-invariant. -/
+/-- The homogeneous partner of a continuous inhomogeneous cochain is {lean}`G`-invariant. -/
 theorem ρ_homogenization (hX : Continuous fun p : G × X.V ↦ X.ρ p.1 p.2) (n : ℕ)
     (f : C(Fin n → G, X.V)) (g : G) :
     (resolutionX X (n + 1)).ρ g (homogenization X hX n f) = homogenization X hX n f := by
@@ -152,7 +164,7 @@ theorem ρ_homogenization (hX : Continuous fun p : G × X.V ↦ X.ρ p.1 p.2) (n
   simp [mul_assoc]
 
 /-- A continuous inhomogeneous cochain is the restriction of its homogeneous partner to the
-partial products `(1, g₀, g₀ g₁, …)`. -/
+partial products $`(1, g_0, g_0 g_1, \ldots)`. -/
 theorem resolutionEval_homogenization_partialProd
     (hX : Continuous fun p : G × X.V ↦ X.ρ p.1 p.2) (n : ℕ) (f : C(Fin n → G, X.V))
     (g : Fin n → G) :
@@ -180,9 +192,10 @@ theorem continuousInhomogeneousCochainsD_comp_eq_zero
   exact h₂.symm
 
 variable (X) in
-/-- **The complex of continuous inhomogeneous cochains** `C(G⁰, X) → C(G¹, X) → C(G², X) → ⋯`
-of a representation whose action map `G × X → X` is jointly continuous, with the inhomogeneous
-differential `TopRep.continuousInhomogeneousCochainsD`. -/
+/-- *The complex of continuous inhomogeneous cochains*
+$`C(G^0, X) \to C(G^1, X) \to C(G^2, X) \to \cdots` of a representation whose action map
+$`G \times X \to X` is jointly continuous, with the inhomogeneous differential
+{name}`TopRep.continuousInhomogeneousCochainsD`. -/
 noncomputable abbrev continuousInhomogeneousCochains
     (hX : Continuous fun p : G × X.V ↦ X.ρ p.1 p.2) : CochainComplex (ModuleCat.{max v w} k) ℕ :=
   CochainComplex.of (fun n ↦ ModuleCat.of k C(Fin n → G, X.V))
@@ -192,7 +205,8 @@ noncomputable abbrev continuousInhomogeneousCochains
       exact continuousInhomogeneousCochainsD_comp_eq_zero hX n
 
 /-- The differential of the complex of continuous inhomogeneous cochains, at a point:
-`(d f)(g₀, …, gₙ) = g₀ • f (g₁, …, gₙ) + ∑ⱼ (-1)ʲ⁺¹ f (g₀, …, gⱼ gⱼ₊₁, …, gₙ)`. -/
+$`(d f)(g_0, \ldots, g_n) = g_0 \cdot f(g_1, \ldots, g_n) + \sum_j (-1)^{j+1} f(g_0, \ldots, g_j g_{j+1}, \ldots, g_n)`.
+-/
 theorem continuousInhomogeneousCochains_d_apply (hX : Continuous fun p : G × X.V ↦ X.ρ p.1 p.2)
     (n : ℕ) (f : C(Fin n → G, X.V)) (g : Fin (n + 1) → G) :
     ((continuousInhomogeneousCochains X hX).d n (n + 1)).hom f g =
@@ -200,8 +214,8 @@ theorem continuousInhomogeneousCochains_d_apply (hX : Continuous fun p : G × X.
         ∑ j : Fin (n + 1), (-1 : ℤ) ^ ((j : ℕ) + 1) • f (Fin.contractNth j (· * ·) g) := by
   simp [continuousInhomogeneousCochains]
 
-/-- The differential in degree zero: `(d m) g = g • m - m`, where the `0`-cochain `f` is the
-element `m = f ()`. -/
+/-- The differential in degree zero: $`(d m) g = g \cdot m - m`, where the $`0`-cochain {lean}`f` is
+the element $`m = f()`. -/
 theorem continuousInhomogeneousCochains_d_zero_apply
     (hX : Continuous fun p : G × X.V ↦ X.ρ p.1 p.2) (f : C(Fin 0 → G, X.V)) (g : Fin 1 → G) :
     ((continuousInhomogeneousCochains X hX).d 0 1).hom f g =
@@ -210,8 +224,8 @@ theorem continuousInhomogeneousCochains_d_zero_apply
     Subsingleton.elim (Fin.tail g) Fin.elim0, Subsingleton.elim (Fin.contractNth _ _ g) Fin.elim0]
   simp [sub_eq_add_neg]
 
-/-- The differential in degree one: `(d f) (g, h) = g • f h - f (g h) + f g`, writing a
-`1`-cochain `f` as a function of one group element. -/
+/-- The differential in degree one: $`(d f)(g, h) = g \cdot f(h) - f(g h) + f(g)`, writing a
+$`1`-cochain {lean}`f` as a function of one group element. -/
 theorem continuousInhomogeneousCochains_d_one_apply
     (hX : Continuous fun p : G × X.V ↦ X.ρ p.1 p.2) (f : C(Fin 1 → G, X.V)) (g : Fin 2 → G) :
     ((continuousInhomogeneousCochains X hX).d 1 2).hom f g =

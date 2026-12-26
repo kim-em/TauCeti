@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Torsion
 public import TauCeti.Topology.Algebra.GroupAction.QuotientAddGroup
 public import Mathlib.GroupTheory.Divisible
 
+set_option doc.verso true
+
 /-!
 # Vanishing for divisible discrete coefficients
 
@@ -21,9 +23,9 @@ Degree zero is excluded: the invariants of a trivial divisible module need not v
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter XIII, §1, Proposition 2, for the divisible-coefficient
+* J.-P. Serre, _Local Fields_, Chapter XIII, §1, Proposition 2, for the divisible-coefficient
   calculation for the profinite integers.
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   (1.3.2) and (1.6.1), for the long exact sequence and torsion in positive degrees.
 -/
 

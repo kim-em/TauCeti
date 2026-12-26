@@ -12,27 +12,30 @@ import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDime
 import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.ClassModule.Cyclic.FirstCohomology
 import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.ClassModule.Inflation
 import TauCeti.Topology.Algebra.Group.Quotient.PGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Vanishing of `H¹` of the pro-p class module for p-group quotients
+# Vanishing of $`H^1` of the pro-p class module for p-group quotients
 
-Let `G` be a profinite group with `scd_p G ≤ 2` and let `V` be an open normal subgroup such
-that `G ⧸ V` is a finite `p`-group. Then `H¹(G ⧸ V, V^ab(p)) = 0`.
+Let $`G` be a profinite group with $`\operatorname{scd}_p(G) \le 2` and let $`V` be an open normal
+subgroup such that $`G / V` is a finite $`p`-group. Then $`H^1(G / V, V^{\mathrm{ab}}(p)) = 0`.
 
-This is the degree-one half of the class-module axioms for `V^ab(p)` in the `p`-group case of
-NSW (3.6.4), (ii) ⇒ (iii), extending the prime-order case by the reduction of NSW (3.6.3)
-through a central subgroup of order `p`. It is the input for the corresponding
-statement about the class `u_{G/V}(p)` in `H²` for `p`-group quotients, and then for the Sylow
-reduction to arbitrary finite quotients `G ⧸ V`.
+This is the degree-one half of the class-module axioms for $`V^{\mathrm{ab}}(p)` in the $`p`-group
+case of NSW (3.6.4), (ii) ⇒ (iii), extending the prime-order case by the reduction of NSW (3.6.3)
+through a central subgroup of order $`p`. It is the input for the corresponding statement about the
+class $`u_{G/V}(p)` in $`H^2` for $`p`-group quotients, and then for the Sylow reduction to
+arbitrary finite quotients $`G / V`.
 
 ## Main result
 
-* `TauCeti.subsingleton_h1_abelianizationProP_of_isPGroup`: `H¹(G ⧸ V, V^ab(p)) = 0`
-  when `G ⧸ V` is a finite `p`-group.
+* {forward}`TauCeti.subsingleton_h1_abelianizationProP_of_isPGroup`:
+  $`H^1(G / V, V^{\mathrm{ab}}(p)) = 0` when $`G / V` is a finite $`p`-group.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   (3.6.3) and the proof of (3.6.4), (ii) ⇒ (iii).
 -/
 
@@ -49,8 +52,9 @@ section Step
 variable {p : ℕ} {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [TotallyDisconnectedSpace G] {V W : Subgroup G} [V.Normal] [W.Normal]
 
-/-- For open normal subgroups `V ≤ W` of `G` with `scd_p G ≤ 2`, if `H¹(G ⧸ W, W^ab(p))` and
-`H¹(W ⧸ V, V^ab(p))` vanish, then so does `H¹(G ⧸ V, V^ab(p))`. -/
+/-- For open normal subgroups $`V \le W` of {lean}`G` with $`\operatorname{scd}_p(G) \le 2`, if
+$`H^1(G / W, W^{\mathrm{ab}}(p))` and $`H^1(W / V, V^{\mathrm{ab}}(p))` vanish, then so does
+$`H^1(G / V, V^{\mathrm{ab}}(p))`. -/
 theorem subsingleton_h1_abelianizationProP_of_le (hp : p.Prime)
     (h : strictCohomologicalDimensionAt.{u} p G ≤ 2) (hVW : V ≤ W) (hV : IsOpen (V : Set G))
     [Subsingleton (H1 (G ⧸ W) (Additive (abelianizationProP p G W)))]
@@ -109,10 +113,10 @@ private theorem subsingleton_h1_abelianizationProP_of_isPGroup_aux (p m : ℕ)
         let _ := hrestricted
         exact subsingleton_h1_abelianizationProP_of_le hp hG hVW.le hV
 
-/-- **The class module of a finite `p`-group quotient has trivial `H¹`.** For a profinite group
-`G` with `scd_p G ≤ 2` and an open normal subgroup `V` whose quotient is a `p`-group,
-`H¹(G ⧸ V, V^ab(p)) = 0`. This is the degree-one part of NSW (3.6.4), (ii) ⇒ (iii), in the
-`p`-group case reduced to prime order as in NSW (3.6.3). -/
+/-- *The class module of a finite {lean}`p`-group quotient has trivial $`H^1`.* For a profinite
+group {lean}`G` with $`\operatorname{scd}_p(G) \le 2` and an open normal subgroup {lean}`V` whose
+quotient is a {lean}`p`-group, $`H^1(G / V, V^{\mathrm{ab}}(p)) = 0`. This is the degree-one part of
+NSW (3.6.4), (ii) ⇒ (iii), in the {lean}`p`-group case reduced to prime order as in NSW (3.6.3). -/
 theorem subsingleton_h1_abelianizationProP_of_isPGroup {p : ℕ} {G : Type u} [Group G]
     [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [TotallyDisconnectedSpace G]
     {V : Subgroup G} [V.Normal] (hp : p.Prime)

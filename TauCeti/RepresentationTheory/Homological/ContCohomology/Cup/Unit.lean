@@ -7,45 +7,49 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Cohomology
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.DegreeZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unit of the cup product on continuous cohomology
 
-Let `u` be a `G`-invariant vector of a topological representation `Y`, and let `P` be a coefficient
-pairing for which `u` is a unit. The degree-zero class of `u`
-(`TauCeti.ContinuousCohomology.degreeZeroClass`) is then a unit for the cup product
-`TauCeti.TopPairing.cup` on continuous cohomology:
+Let $`u` be a $`G`-invariant vector of a topological representation $`Y`, and let $`P` be a
+coefficient pairing for which $`u` is a unit. The degree-zero class of $`u`
+({name}`TauCeti.ContinuousCohomology.degreeZeroClass`) is then a unit for the cup product
+{name}`TauCeti.TopPairing.cup` on continuous cohomology:
 
-```text
+```
 a ⌣ [u] = a   if  P.bil x u = x  for all x   (P : TopPairing X Y X),
 [u] ⌣ a = a   if  P.bil u x = x  for all x   (P : TopPairing Y X X).
 ```
 
-The main application is a discrete `G`-ring with its multiplication as the pairing and `u = 1`,
-where these are the unit laws `1 ⌣ a = a = a ⌣ 1` of the cohomology ring.
+The main application is a discrete $`G`-ring with its multiplication as the pairing and $`u = 1`,
+where these are the unit laws $`1 \smile a = a = a \smile 1` of the cohomology ring.
 
-The class of `u` is represented by the constant `0`-cocycle `g ↦ u`
-(`TauCeti.ContinuousCohomology.degreeZeroCocycle`), and on it both identities already hold at the
-level of homogeneous cochains: the Alexander–Whitney formula
-`(a ⌣ b) (g₀, …, g_{m+n}) = μ (a (g₀, …, g_m)) (b (g_m, …, g_{m+n}))` pairs every value of `a` with
-`u`, or `u` with every value of `a`. On the right the total degree `m + 0` is `m` by definition. On
-the left the total degree `0 + n` is only propositionally `n`, so the cochain-level identity carries
-the transport `HomologicalComplex.XIsoOfEq` and the class-level identity carries the transport
-`TauCeti.ContinuousCohomology.degreeCast` along `n = 0 + n`.
+The class of $`u` is represented by the constant $`0`-cocycle $`g \mapsto u`
+({name}`TauCeti.ContinuousCohomology.degreeZeroCocycle`), and on it both identities already hold at
+the level of homogeneous cochains: the Alexander–Whitney formula
+$`(a \smile b)(g_0, \ldots, g_{m+n}) = \mu(a(g_0, \ldots, g_m), b(g_m, \ldots, g_{m+n}))` pairs
+every value of $`a` with $`u`, or $`u` with every value of $`a`. On the right the total degree
+$`m + 0` is $`m` by definition. On the left the total degree $`0 + n` is only propositionally $`n`,
+so the cochain-level identity carries the transport {name}`HomologicalComplex.XIsoOfEq` and the
+class-level identity carries the transport {name}`TauCeti.ContinuousCohomology.degreeCast` along
+$`n = 0 + n`.
 
 ## Main results
 
-* `TauCeti.TopPairing.cupCochain_degreeZeroCocycle_right`,
-  `TauCeti.TopPairing.cupCochain_degreeZeroCocycle_left`: the unit laws for the cup product of
-  homogeneous cochains.
-* `TauCeti.TopPairing.cup_one_right`, `TauCeti.TopPairing.cup_one_left`: **the unit laws for the cup
-  product on continuous cohomology**.
+* {forward}`TauCeti.TopPairing.cupCochain_degreeZeroCocycle_right`,
+  {forward}`TauCeti.TopPairing.cupCochain_degreeZeroCocycle_left`: the unit laws for the cup product
+  of homogeneous cochains.
+* {forward}`TauCeti.TopPairing.cup_one_right`, {forward}`TauCeti.TopPairing.cup_one_left`: *the unit
+  laws for the cup product on continuous cohomology*.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Springer (2008),
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Springer (2008),
   Chapter I, §4.
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer (1982), Chapter V, §3.
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer (1982), Chapter V, §3.
 -/
 
 public section
@@ -71,7 +75,7 @@ variable (P : TopPairing X Y X) (u : Y.V) (hu : ∀ x : X.V, P.bil x u = x)
 
 include hu
 
-/-- On the resolution, pairing with the constant map at a right unit `u` is the identity. -/
+/-- On the resolution, pairing with the constant map at a right unit {lean}`u` is the identity. -/
 private theorem resolutionCup_d_zero_of_right_unit : ∀ (m : ℕ) (hk : m = 0 + m)
     (a : (TopRep.resolutionX X (m + 1)).V),
     P.resolutionCup m 0 m hk (a, (TopRep.d Y 0).hom u) = a
@@ -82,8 +86,8 @@ private theorem resolutionCup_d_zero_of_right_unit : ∀ (m : ℕ) (hk : m = 0 +
     rw [resolutionCup_succ_apply]
     exact resolutionCup_d_zero_of_right_unit m (by omega) (a g)
 
-/-- **The right unit law for the cup product of homogeneous cochains**: cupping with the constant
-`0`-cocycle of a right unit `u` is the identity. -/
+/-- *The right unit law for the cup product of homogeneous cochains*: cupping with the constant
+$`0`-cocycle of a right unit {lean}`u` is the identity. -/
 theorem cupCochain_degreeZeroCocycle_right (hinv : ∀ g : G, Y.ρ g u = u) (m : ℕ)
     (a : (homogeneousCochains X).X m) :
     P.cupCochain m 0 a ((homogeneousCochains Y).iCycles 0 (degreeZeroCocycle Y u hinv)) = a := by
@@ -92,9 +96,9 @@ theorem cupCochain_degreeZeroCocycle_right (hinv : ∀ g : G, Y.ρ g u = u) (m :
     resolutionCupPairing_apply]
   exact P.resolutionCup_d_zero_of_right_unit u hu m _ a.val
 
-/-- **The right unit law for the cup product on continuous cohomology**: if `u` is an invariant
-vector with `P.bil x u = x` for every `x`, then `a ⌣ [u] = a` for every class `a`. For a discrete
-`G`-ring and its multiplication this is `a ⌣ 1 = a`. -/
+/-- *The right unit law for the cup product on continuous cohomology*: if {lean}`u` is an invariant
+vector with {lean}`∀ x : X.V, P.bil x u = x` for every $`x`, then $`a \smile [u] = a` for every
+class {lean}`a`. For a discrete {lean}`G`-ring and its multiplication this is $`a \smile 1 = a`. -/
 @[simp]
 theorem cup_one_right (hinv : ∀ g : G, Y.ρ g u = u) (m : ℕ) (a : continuousCohomology m X) :
     P.cup m 0 a (degreeZeroClass Y u hinv) = a := by
@@ -115,7 +119,7 @@ variable (P : TopPairing Y X X) (u : Y.V) (hu : ∀ x : X.V, P.bil u x = x)
 
 include hu
 
-/-- Pairing a left unit `u` with every value of an iterated map is the identity. -/
+/-- Pairing a left unit {lean}`u` with every value of an iterated map is the identity. -/
 private theorem pointwise_of_left_unit : ∀ (n : ℕ) (F : (TopRep.resolutionX X n).V),
     P.pointwise n n rfl (u, F) = F
   | 0, F => by
@@ -125,8 +129,9 @@ private theorem pointwise_of_left_unit : ∀ (n : ℕ) (F : (TopRep.resolutionX 
     rw [pointwise_succ_apply]
     exact pointwise_of_left_unit n (F g)
 
-/-- **The left unit law for the cup product of homogeneous cochains**: cupping the constant
-`0`-cocycle of a left unit `u` with `a` is `a`, transported from degree `n` to `0 + n`. -/
+/-- *The left unit law for the cup product of homogeneous cochains*: cupping the constant
+$`0`-cocycle of a left unit {lean}`u` with {lean}`a` is {lean}`a`, transported from degree {lean}`n`
+to $`0 + n`. -/
 theorem cupCochain_degreeZeroCocycle_left (hinv : ∀ g : G, Y.ρ g u = u) (n : ℕ)
     (a : (homogeneousCochains X).X n) :
     P.cupCochain 0 n ((homogeneousCochains Y).iCycles 0 (degreeZeroCocycle Y u hinv)) a =
@@ -138,10 +143,11 @@ theorem cupCochain_degreeZeroCocycle_left (hinv : ∀ g : G, Y.ρ g u = u) (n : 
     ContinuousCohomology.coe_iCycles_degreeZeroCocycle]
   exact congrArg _ (P.pointwise_of_left_unit u hu n (a.val g))
 
-/-- **The left unit law for the cup product on continuous cohomology**: if `u` is an invariant
-vector with `P.bil u x = x` for every `x`, then `[u] ⌣ a = a` for every class `a`, where the
-right-hand side is transported from degree `n` to the degree `0 + n` of the cup product. For a
-discrete `G`-ring and its multiplication this is `1 ⌣ a = a`. -/
+/-- *The left unit law for the cup product on continuous cohomology*: if {lean}`u` is an invariant
+vector with {lean}`∀ x : X.V, P.bil u x = x` for every $`x`, then $`[u] \smile a = a` for every
+class {lean}`a`, where the right-hand side is transported from degree {lean}`n` to the degree
+$`0 + n` of the cup product. For a discrete {lean}`G`-ring and its multiplication this is
+$`1 \smile a = a`. -/
 @[simp]
 theorem cup_one_left (hinv : ∀ g : G, Y.ρ g u = u) (n : ℕ) (a : continuousCohomology n X) :
     P.cup 0 n (degreeZeroClass Y u hinv) a =

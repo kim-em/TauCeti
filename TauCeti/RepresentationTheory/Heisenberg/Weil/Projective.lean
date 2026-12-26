@@ -11,6 +11,9 @@ public import TauCeti.RepresentationTheory.ProjectiveRepresentation.Twist
 import TauCeti.LinearAlgebra.PerfectPairing.Finite
 import TauCeti.RepresentationTheory.Irreducible
 import TauCeti.RepresentationTheory.Subrepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite projective Weil action
@@ -20,17 +23,17 @@ character is equivalent to every symplectic twist of itself. Choosing these equi
 implementing operators with Egorov covariance and a normalized factor set. The choice is unique
 up to scalars, and changing it changes the factor set by a coboundary.
 
-`LinearMap.BilinForm.IsAlt.exists_isProjectiveRep_heisenberg` gives this action on any irreducible
-model. `LinearMap.exists_isProjectiveRep_schroedinger` applies it to the explicit finite
-Schrödinger model of a perfect pairing. The lift is constructed by
-`TauCeti.exists_isProjectiveRep_of_nonempty_equiv`; normalized scalar changes and their
-coboundaries use `TauCeti.IsProjectiveRep.rescale`. No determinant normalization is chosen.
+{forward}`LinearMap.BilinForm.IsAlt.exists_isProjectiveRep_heisenberg` gives this action on any
+irreducible model. {forward}`LinearMap.exists_isProjectiveRep_schroedinger` applies it to the
+explicit finite Schrödinger model of a perfect pairing. The lift is constructed by
+{name}`TauCeti.exists_isProjectiveRep_of_nonempty_equiv`; normalized scalar changes and their
+coboundaries use {name}`TauCeti.IsProjectiveRep.rescale`. No determinant normalization is chosen.
 
 ## References
 
-* M. Neuhauser, *An explicit construction of the metaplectic representation over a finite field*,
+* M. Neuhauser, _An explicit construction of the metaplectic representation over a finite field_,
   J. Lie Theory 12 (2002), 15–30, §4.
-* A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964), I.§10.
+* A. Weil, _Sur certains groupes d'opérateurs unitaires_, Acta Math. 111 (1964), I.§10.
 -/
 
 public section
@@ -63,9 +66,9 @@ theorem heisenberg_nonempty_equiv_comp (hω : ω.IsAlt) (h2 : (2 : k) ≠ 0)
     simpa only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom,
       heisenbergAction_inl] using hρ t ξ
 
-/-- **The finite projective Weil action.** The symplectic group acts projectively on every
+/-- *The finite projective Weil action.* The symplectic group acts projectively on every
 irreducible finite Heisenberg model with nontrivial central character. The operators implement
-the action `(t, v) ↦ (t, g v)` and send the identity to the identity. -/
+the action $`(t, v) \mapsto (t, g v)` and send the identity to the identity. -/
 theorem exists_isProjectiveRep_heisenberg [IsAlgClosed K]
     (hω : ω.IsAlt) (h2 : (2 : k) ≠ 0) (hsep : ω.SeparatingLeft) (hψ : ψ ≠ 1)
     (ρ : Representation K ω.Heisenberg E) [ρ.IsIrreducible]
@@ -89,9 +92,9 @@ variable {k X Y K : Type*} [Field k] [AddCommGroup X] [Module k X]
   [AddCommGroup Y] [Module k Y] [Finite k] [Finite X] [Field K] [CharZero K] [IsAlgClosed K]
   (B : X →ₗ[k] Y →ₗ[k] k) [B.IsPerfPair] (ψ : AddChar k K) [Invertible (2 : k)]
 
-/-- **The finite projective Weil action on the Schrödinger model.** For a perfect pairing over a
+/-- *The finite projective Weil action on the Schrödinger model.* For a perfect pairing over a
 finite field of characteristic different from two, the symplectic group of its skew form acts
-projectively on `X → K`. The covariance formula uses coefficient-first Heisenberg coordinates.
+projectively on $`X \to K`. The covariance formula uses coefficient-first Heisenberg coordinates.
 The additive character need only be nontrivial, including over nonprime finite fields. -/
 theorem exists_isProjectiveRep_schroedinger (hψ : ψ ≠ 1) :
     ∃ (A : isometryGroup (B.polarizedForm - B.polarizedForm.flip) → (X → K) ≃ₗ[K] (X → K))

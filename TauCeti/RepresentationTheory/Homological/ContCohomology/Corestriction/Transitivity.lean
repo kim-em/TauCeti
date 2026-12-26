@@ -10,30 +10,44 @@ public import TauCeti.GroupTheory.Index.Basic
 import TauCeti.Algebra.Group.Subgroup.Map
 public import TauCeti.Topology.Algebra.Group.Subgroup
 public import Mathlib.Topology.Algebra.OpenSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transitivity of low-degree corestriction
 
-For finite-index open subgroups `V ≤ U ≤ G`, corestriction is transitive in degrees zero, one,
-and two: `cor_V^G = cor_U^G ∘ cor_V^U`. Degree one requires separately continuous
-multiplication, and degree two requires continuous multiplication; neither requires continuous
-inversion. Relative corestriction only requires continuity of multiplication and the coefficient
-action on the subgroups involved. The tower of coset spaces is organised by Mathlib's
-equivalence `Subgroup.quotientEquivProdOfLE'`, which splits `G ⧸ V` as `(G ⧸ U) × (U ⧸ V)`.
+For finite-index open subgroups $`V \le U \le G`, corestriction is transitive in degrees zero, one,
+and two: $`\operatorname{cor}_V^G = \operatorname{cor}_U^G \circ \operatorname{cor}_V^U`. Degree one
+requires separately continuous multiplication, and degree two requires continuous multiplication;
+neither requires continuous inversion. Relative corestriction only requires continuity of
+multiplication and the coefficient action on the subgroups involved. The tower of coset spaces is
+organised by Mathlib's equivalence {name}`Subgroup.quotientEquivProdOfLE'`, which splits $`G / V` as
+$`(G / U) \times (U / V)`.
 
 Transitivity is what makes a corestriction computable one step at a time: it may be evaluated
-through any chain of intermediate finite-index open subgroups instead of in a single jump from `V`
-to `G`, and conversely a corestriction from `V` may be recognised as one from an intermediate `U`.
+through any chain of intermediate finite-index open subgroups instead of in a single jump from $`V`
+to $`G`, and conversely a corestriction from $`V` may be recognised as one from an intermediate
+$`U`.
 
 ## Main declarations
 
-* `explicitCor0Le`, `explicitCor1Le`, `explicitCor2Le`: corestriction along a subgroup inclusion
-  `V ≤ U`, evaluated by `coe_explicitCor0Le`, `explicitCor1Le_mk`, and `explicitCor2Le_mk`.
-* `explicitCor2Le_explicitMap2_subgroupInclusion`: relative corestriction after restriction is
-  multiplication by the relative index `[U : V]` in degree two.
-* `explicitCor0Le_trans`: transitivity of relative degree-zero corestriction in a subgroup tower.
-* `explicitCor0_trans`, `explicitCor1_trans`, `explicitCor2_trans`: transitivity from a subgroup to
-  the ambient group in degrees zero, one, and two.
+* {forward (full := TauCeti.ContCohomology.explicitCor0Le)}`explicitCor0Le`,
+  {forward (full := TauCeti.ContCohomology.explicitCor1Le)}`explicitCor1Le`,
+  {forward (full := TauCeti.ContCohomology.explicitCor2Le)}`explicitCor2Le`: corestriction along a
+  subgroup inclusion $`V \le U`, evaluated by
+  {forward (full := TauCeti.ContCohomology.coe_explicitCor0Le)}`coe_explicitCor0Le`,
+  {forward (full := TauCeti.ContCohomology.explicitCor1Le_mk)}`explicitCor1Le_mk`, and
+  {forward (full := TauCeti.ContCohomology.explicitCor2Le_mk)}`explicitCor2Le_mk`.
+* {forward (full := TauCeti.ContCohomology.explicitCor2Le_explicitMap2_subgroupInclusion)}`explicitCor2Le_explicitMap2_subgroupInclusion`:
+  relative corestriction after restriction is multiplication by the relative index $`[U : V]` in
+  degree two.
+* {forward (full := TauCeti.ContCohomology.explicitCor0Le_trans)}`explicitCor0Le_trans`:
+  transitivity of relative degree-zero corestriction in a subgroup tower.
+* {forward (full := TauCeti.ContCohomology.explicitCor0_trans)}`explicitCor0_trans`,
+  {forward (full := TauCeti.ContCohomology.explicitCor1_trans)}`explicitCor1_trans`,
+  {forward (full := TauCeti.ContCohomology.explicitCor2_trans)}`explicitCor2_trans`: transitivity
+  from a subgroup to the ambient group in degrees zero, one, and two.
 -/
 
 public section
@@ -137,8 +151,8 @@ end FiniteSums
 
 /-! ### Relative corestriction -/
 
-/-- **Relative degree-zero corestriction** for `V ≤ U`: identify `V` with its copy inside `U`,
-then apply degree-zero corestriction there. -/
+/-- *Relative degree-zero corestriction* for $`V \le U`: identify {lean}`V` with its copy inside
+{lean}`U`, then apply degree-zero corestriction there. -/
 noncomputable def explicitCor0Le [(V.subgroupOf U).FiniteIndex] : H0 V M →+ H0 U M :=
   (explicitCor0 U M (V.subgroupOf U)).comp
     (explicitMap0 V M (Subgroup.subgroupOfEquivOfLe hVU : V.subgroupOf U →* V)
@@ -147,7 +161,7 @@ noncomputable def explicitCor0Le [(V.subgroupOf U).FiniteIndex] : H0 V M →+ H0
           (Subgroup.subgroupOfEquivOfLe_apply_coe hVU h).symm))
 
 /-- The underlying coefficient of relative degree-zero corestriction is the norm over the cosets
-of `V` in `U`, taken along the canonical transversal. -/
+of {lean}`V` in {lean}`U`, taken along the canonical transversal. -/
 @[simp]
 theorem coe_explicitCor0Le [(V.subgroupOf U).FiniteIndex] (m : H0 V M) :
     (explicitCor0Le G M U V hVU m : M) =
@@ -166,11 +180,11 @@ section DegreeOne
 
 variable [SeparatelyContinuousMul U]
 
-/-- **Relative degree-one corestriction** for an inclusion `V ≤ U` with `V` open *in `U`*; the
-ambient group `U` need not be open in `G`. The source is the cohomology of `V` itself, transported
-to the definitionally different subgroup `V.subgroupOf U` along Mathlib's topological
-identification `Subgroup.subgroupOfContinuousMulEquivOfLe`, which leaves ambient values -- and
-hence the action on `M` -- unchanged. -/
+/-- *Relative degree-one corestriction* for an inclusion $`V \le U` with {lean}`V` open _in
+{lean}`U`_; the ambient group {lean}`U` need not be open in {lean}`G`. The source is the cohomology
+of {lean}`V` itself, transported to the definitionally different subgroup {lean}`V.subgroupOf U`
+along Mathlib's topological identification {name}`Subgroup.subgroupOfContinuousMulEquivOfLe`, which
+leaves ambient values -- and hence the action on {lean}`M` -- unchanged. -/
 noncomputable def explicitCor1Le [(V.subgroupOf U).FiniteIndex]
     (hV : IsOpen ((V.subgroupOf U : Subgroup U) : Set U)) : H1 V M →+ H1 U M :=
   (explicitCor1 U M (V.subgroupOf U) hV).comp
@@ -182,9 +196,9 @@ noncomputable def explicitCor1Le [(V.subgroupOf U).FiniteIndex]
           MonoidHom.coe_ofClass] using
           Subgroup.subgroupOfContinuousMulEquivOfLe_smul (M := M) hVU))
 
-/-- Relative degree-one corestriction sends the class of a continuous `1`-cocycle on `V` to the
-class of the degree-one corestriction cochain of its transport to `V.subgroupOf U`, taken over the
-canonical transversal. -/
+/-- Relative degree-one corestriction sends the class of a continuous $`1`-cocycle on {lean}`V` to
+the class of the degree-one corestriction cochain of its transport to {lean}`V.subgroupOf U`, taken
+over the canonical transversal. -/
 @[simp]
 theorem explicitCor1Le_mk [(V.subgroupOf U).FiniteIndex]
     (hV : IsOpen ((V.subgroupOf U : Subgroup U) : Set U)) (f : Z1 V M) :
@@ -205,9 +219,9 @@ section DegreeTwo
 
 variable [ContinuousMul U] [ContinuousMul V]
 
-/-- **Relative degree-two corestriction** for an inclusion `V ≤ U` with `V` open *in `U`*; the
-ambient group `U` need not be open in `G`. The source is transported along Mathlib's canonical
-topological group isomorphism `V.subgroupOf U ≃ₜ* V`. -/
+/-- *Relative degree-two corestriction* for an inclusion $`V \le U` with {lean}`V` open _in
+{lean}`U`_; the ambient group {lean}`U` need not be open in {lean}`G`. The source is transported
+along Mathlib's canonical topological group isomorphism {lean}`V.subgroupOf U ≃ₜ* V`. -/
 noncomputable def explicitCor2Le [(V.subgroupOf U).FiniteIndex]
     (hV : IsOpen ((V.subgroupOf U : Subgroup U) : Set U)) : H2 V M →+ H2 U M :=
   (explicitCor2 U M (V.subgroupOf U) hV).comp
@@ -219,9 +233,9 @@ noncomputable def explicitCor2Le [(V.subgroupOf U).FiniteIndex]
           MonoidHom.coe_ofClass] using
           Subgroup.subgroupOfContinuousMulEquivOfLe_smul (M := M) hVU))
 
-/-- Relative degree-two corestriction sends the class of a continuous `2`-cocycle on `V` to the
-class of the degree-two corestriction cochain of its transport to `V.subgroupOf U`, taken over the
-canonical transversal. -/
+/-- Relative degree-two corestriction sends the class of a continuous $`2`-cocycle on {lean}`V` to
+the class of the degree-two corestriction cochain of its transport to {lean}`V.subgroupOf U`, taken
+over the canonical transversal. -/
 @[simp]
 theorem explicitCor2Le_mk [(V.subgroupOf U).FiniteIndex]
     (hV : IsOpen ((V.subgroupOf U : Subgroup U) : Set U)) (f : Z2 V M) :
@@ -236,8 +250,10 @@ theorem explicitCor2Le_mk [(V.subgroupOf U).FiniteIndex]
               Subgroup.subgroupOfContinuousMulEquivOfLe_smul (M := M) hVU) f) : H2 U M) := by
   rw [explicitCor2Le, AddMonoidHom.comp_apply, explicitMap2_mk, explicitCor2_mk]
 
-/-- **`cor²_V^U ∘ res²_U^V = [U : V] • id`** on `H²(U, M)`: restricting along the inclusion
-`V ≤ U` and corestricting back multiplies by the relative index. -/
+/--
+*$`\operatorname{cor}^2{}_V^U \circ \operatorname{res}^2{}_U^V = [U : V] \cdot \operatorname{id}`*
+on $`H^2(U, M)`: restricting along the inclusion $`V \le U` and corestricting back multiplies by the
+relative index. -/
 theorem explicitCor2Le_explicitMap2_subgroupInclusion [(V.subgroupOf U).FiniteIndex]
     (hV : IsOpen ((V.subgroupOf U : Subgroup U) : Set U)) (x : H2 U M) :
     explicitCor2Le G M U V hVU hV
@@ -276,8 +292,9 @@ end Topological
 
 /-! ### Transitivity -/
 
-/-- **Transitivity of degree-zero corestriction.** For subgroups `V ≤ U ≤ G` with `V` of finite
-index in `U` and `U` of finite index in `G`, `cor⁰_V^G = cor⁰_U^G ∘ cor⁰_V^U`. -/
+/-- *Transitivity of degree-zero corestriction.* For subgroups $`V \le U \le G` with {lean}`V` of
+finite index in {lean}`U` and {lean}`U` of finite index in {lean}`G`,
+$`\operatorname{cor}^0{}_V^G = \operatorname{cor}^0{}_U^G \circ \operatorname{cor}^0{}_V^U`. -/
 theorem explicitCor0_trans [U.FiniteIndex] [(V.subgroupOf U).FiniteIndex] :
     haveI : V.FiniteIndex := Subgroup.finiteIndex_of_finiteIndex_subgroupOf V U
     explicitCor0 G M V =
@@ -343,9 +360,9 @@ private theorem finsum_smul_quotient_trans (hVU : V ≤ U) (W : Subgroup G) (hUW
       intro q _
       rw [hsum]
 
-/-- **Transitivity of relative degree-zero corestriction.** For subgroups `V ≤ U ≤ W`, the
-relative corestriction from `V` to `W` is the composite of the relative corestrictions through
-`U`. -/
+/-- *Transitivity of relative degree-zero corestriction.* For subgroups $`V \le U \le W`, the
+relative corestriction from {lean}`V` to {lean}`W` is the composite of the relative corestrictions
+through {lean}`U`. -/
 theorem explicitCor0Le_trans (W : Subgroup G) (hUW : U ≤ W)
     [(U.subgroupOf W).FiniteIndex] [(V.subgroupOf U).FiniteIndex] :
     haveI : V.IsFiniteRelIndex W :=
@@ -369,8 +386,9 @@ variable [TopologicalSpace G]
   [U.FiniteIndex] [(V.subgroupOf U).FiniteIndex]
 
 variable [SeparatelyContinuousMul G] in
-/-- **Transitivity of degree-one corestriction.** For open subgroups `V ≤ U ≤ G` with `V` of
-finite index in `U` and `U` of finite index in `G`, `cor¹_V^G = cor¹_U^G ∘ cor¹_V^U`. -/
+/-- *Transitivity of degree-one corestriction.* For open subgroups $`V \le U \le G` with {lean}`V`
+of finite index in {lean}`U` and {lean}`U` of finite index in {lean}`G`,
+$`\operatorname{cor}^1{}_V^G = \operatorname{cor}^1{}_U^G \circ \operatorname{cor}^1{}_V^U`. -/
 theorem explicitCor1_trans (hU : IsOpen (U : Set G)) (hV : IsOpen (V : Set G)) :
     haveI : V.FiniteIndex := Subgroup.finiteIndex_of_finiteIndex_subgroupOf V U
     explicitCor1 G M V hV =
@@ -403,8 +421,9 @@ theorem explicitCor1_trans (hU : IsOpen (U : Set G)) (hV : IsOpen (V : Set G)) :
   exact cochainsCor1_composite G M U V hVU t Quotient.out_eq s Quotient.out_eq f
 
 variable [ContinuousMul G] in
-/-- **Transitivity of degree-two corestriction.** For open subgroups `V ≤ U ≤ G` with `V` of
-finite index in `U` and `U` of finite index in `G`, `cor²_V^G = cor²_U^G ∘ cor²_V^U`. -/
+/-- *Transitivity of degree-two corestriction.* For open subgroups $`V \le U \le G` with {lean}`V`
+of finite index in {lean}`U` and {lean}`U` of finite index in {lean}`G`,
+$`\operatorname{cor}^2{}_V^G = \operatorname{cor}^2{}_U^G \circ \operatorname{cor}^2{}_V^U`. -/
 theorem explicitCor2_trans (hU : IsOpen (U : Set G)) (hV : IsOpen (V : Set G)) :
     haveI : V.FiniteIndex := Subgroup.finiteIndex_of_finiteIndex_subgroupOf V U
     explicitCor2 G M V hV =

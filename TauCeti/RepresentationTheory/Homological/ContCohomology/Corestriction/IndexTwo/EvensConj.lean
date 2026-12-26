@@ -7,52 +7,65 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.IndexTwo.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.Normal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conjugate class at index two, in every degree
 
-Let `U` be an open subgroup of index two in a profinite group `G`. On `Hⁿ(U, 𝔽₂)` the composite
-`res ∘ cor` of corestriction and restriction is `1 + s` for either element `s` of the nontrivial
-coset of `U`, so `res ∘ cor - id` is the conjugation action of that coset, and it is defined
-without choosing `s`. This file defines it in every degree, on Mathlib's canonical continuous
-cohomology with trivial `𝔽₂` coefficients, as `OpenSubgroup.evensConj`. It is the conjugate class
-`α ↦ s · α` in the identities of the index-two Evens norm, such as
-`res N(α) = α ⌣ (s · α)`.
+Let $`U` be an open subgroup of index two in a profinite group $`G`. On $`H^n(U, \mathbb{F}_2)` the
+composite $`\operatorname{res} \circ \operatorname{cor}` of corestriction and restriction is
+$`1 + s` for either element $`s` of the nontrivial coset of $`U`, so
+$`\operatorname{res} \circ \operatorname{cor} - \operatorname{id}` is the conjugation action of that
+coset, and it is defined without choosing $`s`. This file defines it in every degree, on Mathlib's
+canonical continuous cohomology with trivial $`\mathbb{F}_2` coefficients, as
+{forward}`OpenSubgroup.evensConj`. It is the conjugate class $`\alpha \mapsto s \cdot \alpha` in the
+identities of the index-two Evens norm, such as
+$`\operatorname{res} N(\alpha) = \alpha \smile (s \cdot \alpha)`.
 
-Its basic laws follow from `cor ∘ res = [G : U] = 2`
-(`TauCeti.trivialF2ResMap_comp_trivialF2CorMap`) alone: it is an involution, it fixes every class
-restricted from `G`, and corestriction does not see it. In degree one it is the explicit
-conjugation `TauCeti.ContCohomology.evensConj1` read through the degree-one comparison
-`TauCeti.ContCohomology.explicitH1AddEquivContinuousCohomology`. In every degree it is pullback
-along conjugation `u ↦ s⁻¹ u s` by any element `s` outside `U`: index two makes `U` normal with
-transversal `{1, s}`, and restriction of corestriction from a normal subgroup is the sum of the
-conjugations over a transversal (`TauCeti.trivialF2CorMap_comp_trivialF2ResMap_eq_sum`).
+Its basic laws follow from $`\operatorname{cor} \circ \operatorname{res} = [G : U] = 2`
+({name}`TauCeti.trivialF2ResMap_comp_trivialF2CorMap`) alone: it is an involution, it fixes every
+class restricted from $`G`, and corestriction does not see it. In degree one it is the explicit
+conjugation {name}`TauCeti.ContCohomology.evensConj1` read through the degree-one comparison
+{name}`TauCeti.ContCohomology.explicitH1AddEquivContinuousCohomology`. In every degree it is
+pullback along conjugation $`u \mapsto s^{-1} u s` by any element $`s` outside $`U`: index two makes
+$`U` normal with transversal $`\{1, s\}`, and restriction of corestriction from a normal subgroup is
+the sum of the conjugations over a transversal
+({name}`TauCeti.trivialF2CorMap_comp_trivialF2ResMap_eq_sum`).
 
 ## Main definitions
 
-* `OpenSubgroup.evensConj`: the endomorphism `res ∘ cor - id` of `Hⁿ(U, 𝔽₂)` for an open
-  subgroup `U` of index two.
+* {forward}`OpenSubgroup.evensConj`: the endomorphism
+  $`\operatorname{res} \circ \operatorname{cor} - \operatorname{id}` of $`H^n(U, \mathbb{F}_2)` for
+  an open subgroup $`U` of index two.
 
 ## Main results
 
-* `OpenSubgroup.trivialF2CorMap_comp_trivialF2ResMap`,
-  `OpenSubgroup.trivialF2ResMap_trivialF2CorMap`: `res ∘ cor = id + evensConj`.
-* `OpenSubgroup.evensConj_comp_evensConj`: `evensConj` is an involution.
-* `OpenSubgroup.trivialF2ResMap_comp_evensConj`: `evensConj` fixes restricted classes.
-* `OpenSubgroup.evensConj_comp_trivialF2CorMap`: corestriction is invariant under `evensConj`.
-* `OpenSubgroup.evensConj_explicitH1AddEquivContinuousCohomology`: in degree one, `evensConj` is
-  the explicit conjugation `TauCeti.ContCohomology.evensConj1`.
-* `OpenSubgroup.evensConj_eq_trivialF2Map`: `evensConj` is pullback along conjugation by any
-  element outside `U`, in every degree.
-* `OpenSubgroup.evensConj_eq_trivialF2Map_conjNormal`: the same, through the canonical
-  conjugation `ContinuousAut.conjNormal s⁻¹` of `U`.
+* {forward}`OpenSubgroup.trivialF2CorMap_comp_trivialF2ResMap`,
+  {forward}`OpenSubgroup.trivialF2ResMap_trivialF2CorMap`:
+  $`\operatorname{res} \circ \operatorname{cor} = \operatorname{id} + \operatorname{evensConj}`.
+* {forward}`OpenSubgroup.evensConj_comp_evensConj`:
+  {forward (full := OpenSubgroup.evensConj)}`evensConj` is an involution.
+* {forward}`OpenSubgroup.trivialF2ResMap_comp_evensConj`:
+  {forward (full := OpenSubgroup.evensConj)}`evensConj` fixes restricted classes.
+* {forward}`OpenSubgroup.evensConj_comp_trivialF2CorMap`: corestriction is invariant under
+  {forward (full := OpenSubgroup.evensConj)}`evensConj`.
+* {forward}`OpenSubgroup.evensConj_explicitH1AddEquivContinuousCohomology`: in degree one,
+  {forward (full := OpenSubgroup.evensConj)}`evensConj` is the explicit conjugation
+  {name}`TauCeti.ContCohomology.evensConj1`.
+* {forward}`OpenSubgroup.evensConj_eq_trivialF2Map`:
+  {forward (full := OpenSubgroup.evensConj)}`evensConj` is pullback along conjugation by any element
+  outside $`U`, in every degree.
+* {forward}`OpenSubgroup.evensConj_eq_trivialF2Map_conjNormal`: the same, through the canonical
+  conjugation $`\operatorname{conjNormal}(s^{-1})` of $`U`.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*, Trans. Amer.
-  Math. Soc. **108** (1963), 54–65.
-* A. Kozlowski, *The Evens–Kahn formula for the total Stiefel–Whitney class*, Proc. Amer. Math.
-  Soc. **91** (1984), 309–313, Lemma 2.4.
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_, Trans. Amer.
+  Math. Soc. *108* (1963), 54–65.
+* A. Kozlowski, _The Evens–Kahn formula for the total Stiefel–Whitney class_, Proc. Amer. Math.
+  Soc. *91* (1984), 309–313, Lemma 2.4.
 -/
 
 public section
@@ -71,32 +84,37 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 attribute [local instance] TopRep.distribMulAction TopRep.smulCommClass
 
-/-- **The conjugation of the nontrivial coset on `Hⁿ(U, 𝔽₂)`**, for an open subgroup `U` of index
-two, defined choice-free as `res ∘ cor - id`. At index two `res ∘ cor` is `1 + s` for every
-`s ∉ U`, so this is conjugation by any such `s`, while depending on `U` alone; in degree one this
-identification is `evensConj_explicitH1AddEquivContinuousCohomology`. -/
+/-- *The conjugation of the nontrivial coset on $`H^n(U, \mathbb{F}_2)`*, for an open subgroup
+{lean}`U` of index two, defined choice-free as
+$`\operatorname{res} \circ \operatorname{cor} - \operatorname{id}`. At index two
+$`\operatorname{res} \circ \operatorname{cor}` is $`1 + s` for every $`s \notin U`, so this is
+conjugation by any such $`s`, while depending on {lean}`U` alone; in degree one this identification
+is {forward}`evensConj_explicitH1AddEquivContinuousCohomology`. -/
 def evensConj (n : ℕ) :
     continuousCohomology n (trivialF2 U.toSubgroup) ⟶
       continuousCohomology n (trivialF2 U.toSubgroup) :=
   haveI : U.toSubgroup.FiniteIndex := ⟨by omega⟩
   trivialF2CorMap G U.toSubgroup U.isOpen n ≫ trivialF2ResMap G U.toSubgroup n - 𝟙 _
 
-/-- The definition of `evensConj` as corestriction followed by restriction, minus the identity. -/
+/-- The definition of {name}`evensConj` as corestriction followed by restriction, minus the
+identity. -/
 theorem evensConj_def (n : ℕ) :
     letI : U.toSubgroup.FiniteIndex := ⟨by omega⟩
     U.evensConj hU n =
       trivialF2CorMap G U.toSubgroup U.isOpen n ≫ trivialF2ResMap G U.toSubgroup n - 𝟙 _ :=
   (rfl)
 
-/-- **`res ∘ cor = id + evensConj`** on `Hⁿ(U, 𝔽₂)` at index two, the definition of `evensConj`
-solved for `res ∘ cor`. -/
+/-- *$`\operatorname{res} \circ \operatorname{cor} = \operatorname{id} + \operatorname{evensConj}`*
+on $`H^n(U, \mathbb{F}_2)` at index two, the definition of {name}`evensConj` solved for
+$`\operatorname{res} \circ \operatorname{cor}`. -/
 theorem trivialF2CorMap_comp_trivialF2ResMap (n : ℕ) :
     letI : U.toSubgroup.FiniteIndex := ⟨by omega⟩
     trivialF2CorMap G U.toSubgroup U.isOpen n ≫ trivialF2ResMap G U.toSubgroup n =
       𝟙 _ + U.evensConj hU n := by
   rw [evensConj_def, add_sub_cancel]
 
-/-- **`res (cor y) = y + evensConj y`** for every class `y ∈ Hⁿ(U, 𝔽₂)`, at index two. -/
+/-- *$`\operatorname{res}(\operatorname{cor}(y)) = y + \operatorname{evensConj}(y)`* for every class
+$`y \in H^n(U, \mathbb{F}_2)`, at index two. -/
 @[simp]
 theorem trivialF2ResMap_trivialF2CorMap (n : ℕ)
     (y : continuousCohomology n (trivialF2 U.toSubgroup)) :
@@ -107,7 +125,7 @@ theorem trivialF2ResMap_trivialF2CorMap (n : ℕ)
   simp only [ConcreteCategory.comp_apply] at h
   exact h
 
-/-- At index two, `cor ∘ res = 2`. -/
+/-- At index two, $`\operatorname{cor} \circ \operatorname{res} = 2`. -/
 private theorem trivialF2ResMap_comp_trivialF2CorMap_eq_two (n : ℕ) :
     letI : U.toSubgroup.FiniteIndex := ⟨by omega⟩
     trivialF2ResMap G U.toSubgroup n ≫ trivialF2CorMap G U.toSubgroup U.isOpen n =
@@ -117,7 +135,9 @@ private theorem trivialF2ResMap_comp_trivialF2CorMap_eq_two (n : ℕ) :
   -- `FiniteIndex` instance, so the rewrite motive would not be type correct.
   exact (trivialF2ResMap_comp_trivialF2CorMap G U.toSubgroup U.isOpen n).trans (by rw [hU])
 
-/-- At index two, `res ∘ cor ∘ res ∘ cor = 2 • (res ∘ cor)`. -/
+/-- At index two,
+$`\operatorname{res} \circ \operatorname{cor} \circ \operatorname{res} \circ \operatorname{cor} = 2 \bullet (\operatorname{res} \circ \operatorname{cor})`.
+-/
 private theorem cor_res_cor_res (n : ℕ) :
     letI : U.toSubgroup.FiniteIndex := ⟨by omega⟩
     trivialF2CorMap G U.toSubgroup U.isOpen n ≫ trivialF2ResMap G U.toSubgroup n ≫
@@ -126,7 +146,7 @@ private theorem cor_res_cor_res (n : ℕ) :
   rw [reassoc_of% (trivialF2ResMap_comp_trivialF2CorMap_eq_two U hU n),
     Preadditive.nsmul_comp, Category.id_comp, Preadditive.comp_nsmul]
 
-/-- **`evensConj` is an involution**: conjugating twice by the nontrivial coset is the
+/-- *{name}`evensConj` is an involution*: conjugating twice by the nontrivial coset is the
 identity. -/
 theorem evensConj_comp_evensConj (n : ℕ) :
     U.evensConj hU n ≫ U.evensConj hU n = 𝟙 _ := by
@@ -134,7 +154,8 @@ theorem evensConj_comp_evensConj (n : ℕ) :
     Category.id_comp, Category.comp_id, cor_res_cor_res U hU]
   abel
 
-/-- **`evensConj (evensConj y) = y`** for every class `y ∈ Hⁿ(U, 𝔽₂)`. -/
+/-- *{lean}`U.evensConj hU n (U.evensConj hU n y) = y`* for every class
+$`y \in H^n(U, \mathbb{F}_2)`. -/
 @[simp]
 theorem evensConj_evensConj (n : ℕ) (y : continuousCohomology n (trivialF2 U.toSubgroup)) :
     U.evensConj hU n (U.evensConj hU n y) = y := by
@@ -142,15 +163,16 @@ theorem evensConj_evensConj (n : ℕ) (y : continuousCohomology n (trivialF2 U.t
   simp only [ConcreteCategory.comp_apply, ConcreteCategory.id_apply] at h
   exact h
 
-/-- **`evensConj` fixes restricted classes**: restriction from `G` followed by `evensConj` is
-restriction. -/
+/-- *{name}`evensConj` fixes restricted classes*: restriction from {lean}`G` followed by
+{name}`evensConj` is restriction. -/
 theorem trivialF2ResMap_comp_evensConj (n : ℕ) :
     trivialF2ResMap G U.toSubgroup n ≫ U.evensConj hU n = trivialF2ResMap G U.toSubgroup n := by
   rw [evensConj_def, Preadditive.comp_sub, Category.comp_id,
     reassoc_of% (trivialF2ResMap_comp_trivialF2CorMap_eq_two U hU n), Preadditive.nsmul_comp,
     Category.id_comp, two_nsmul, add_sub_cancel_right]
 
-/-- **`evensConj (res x) = res x`** for every class `x ∈ Hⁿ(G, 𝔽₂)`. -/
+/-- *$`\operatorname{evensConj}(\operatorname{res}(x)) = \operatorname{res}(x)`* for every class
+$`x \in H^n(G, \mathbb{F}_2)`. -/
 @[simp]
 theorem evensConj_trivialF2ResMap (n : ℕ) (x : continuousCohomology n (trivialF2 G)) :
     U.evensConj hU n (trivialF2ResMap G U.toSubgroup n x) =
@@ -159,8 +181,8 @@ theorem evensConj_trivialF2ResMap (n : ℕ) (x : continuousCohomology n (trivial
   simp only [ConcreteCategory.comp_apply] at h
   exact h
 
-/-- **Corestriction is invariant under `evensConj`**: `evensConj` followed by corestriction to
-`G` is corestriction. -/
+/-- *Corestriction is invariant under {name}`evensConj`*: {name}`evensConj` followed by
+corestriction to {lean}`G` is corestriction. -/
 theorem evensConj_comp_trivialF2CorMap (n : ℕ) :
     letI : U.toSubgroup.FiniteIndex := ⟨by omega⟩
     U.evensConj hU n ≫ trivialF2CorMap G U.toSubgroup U.isOpen n =
@@ -169,7 +191,8 @@ theorem evensConj_comp_trivialF2CorMap (n : ℕ) :
     trivialF2ResMap_comp_trivialF2CorMap_eq_two U hU n, Preadditive.comp_nsmul, Category.comp_id,
     two_nsmul, add_sub_cancel_right]
 
-/-- **`cor (evensConj y) = cor y`** for every class `y ∈ Hⁿ(U, 𝔽₂)`. -/
+/-- *$`\operatorname{cor}(\operatorname{evensConj}(y)) = \operatorname{cor}(y)`* for every class
+$`y \in H^n(U, \mathbb{F}_2)`. -/
 @[simp]
 theorem trivialF2CorMap_evensConj (n : ℕ)
     (y : continuousCohomology n (trivialF2 U.toSubgroup)) :
@@ -180,12 +203,13 @@ theorem trivialF2CorMap_evensConj (n : ℕ)
   simp only [ConcreteCategory.comp_apply] at h
   exact h
 
-/-- **In degree one, `evensConj` is the explicit conjugation `evensConj1`.** A class of
-`H¹(U, 𝔽₂)` presented by an explicit cocycle valued in the carrier of `trivialF2 G` is sent to the
-class of its image under `TauCeti.ContCohomology.evensConj1`, both read in continuous cohomology
-through the identification of the coefficient object with `trivialF2 U`. Hence `evensConj` in
-degree one is conjugation by every element outside `U`
-(`TauCeti.ContCohomology.evensConj1_eq_explicitConj1`). -/
+/-- *In degree one, {name}`evensConj` is the explicit conjugation {name}`evensConj1`.* A class of
+$`H^1(U, \mathbb{F}_2)` presented by an explicit cocycle valued in the carrier of
+{lean}`trivialF2 G` is sent to the class of its image under
+{name}`TauCeti.ContCohomology.evensConj1`, both read in continuous cohomology through the
+identification of the coefficient object with {lean}`trivialF2 U`. Hence {name}`evensConj` in degree
+one is conjugation by every element outside {lean}`U`
+({name}`TauCeti.ContCohomology.evensConj1_eq_explicitConj1`). -/
 theorem evensConj_explicitH1AddEquivContinuousCohomology
     (x : H1 U.toSubgroup (trivialF2 G).V) :
     U.evensConj hU 1
@@ -203,10 +227,12 @@ theorem evensConj_explicitH1AddEquivContinuousCohomology
     add_sub_cancel_left]
 
 attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex in
-/-- **`evensConj` is conjugation by every element outside `U`**, in every degree. For `s ∉ U` and a
-continuous endomorphism `κ` of `U` with `κ u = s⁻¹ u s`, `evensConj` is pullback along `κ`, which
-is the conjugation `(s)_*` of `Hⁿ(U, 𝔽₂)`. So the choice-free `res ∘ cor - id` is the conjugation
-of the nontrivial coset, read through any of its elements. -/
+/-- *{name}`evensConj` is conjugation by every element outside {lean}`U`*, in every degree. For
+$`s \notin U` and a continuous endomorphism {lean}`κ` of {lean}`U` with $`\kappa u = s^{-1} u s`,
+{name}`evensConj` is pullback along {lean}`κ`, which is the conjugation $`(s)_*` of
+$`H^n(U, \mathbb{F}_2)`. So the choice-free
+$`\operatorname{res} \circ \operatorname{cor} - \operatorname{id}` is the conjugation of the
+nontrivial coset, read through any of its elements. -/
 theorem evensConj_eq_trivialF2Map (s : G) (hs : s ∉ U) (κ : U.toSubgroup →ₜ* U.toSubgroup)
     (hκ : ∀ u : U.toSubgroup, (κ u : G) = s⁻¹ * u * s) (n : ℕ) :
     U.evensConj hU n = trivialF2Map κ n := by
@@ -230,8 +256,9 @@ theorem evensConj_eq_trivialF2Map (s : G) (hs : s ∉ U) (κ : U.toSubgroup →�
     Subgroup.indexTwoTransversal_of_ne s (mk_ne_mk_one_of_notMem hs), hid, trivialF2Map_id,
     add_sub_cancel_left]
 
-/-- **`evensConj` is the conjugation `(s)_*` by any `s ∉ U`**, in every degree, stated with the
-canonical conjugation `ContinuousAut.conjNormal s⁻¹ : u ↦ s⁻¹ u s` of the normal subgroup `U`. -/
+/-- *{name}`evensConj` is the conjugation $`(s)_*` by any $`s \notin U`*, in every degree, stated
+with the canonical conjugation {lean}`(ContinuousAut.conjNormal s⁻¹ : ContinuousAut U.toSubgroup)`,
+$`u \mapsto s^{-1} u s`, of the normal subgroup {lean}`U`. -/
 theorem evensConj_eq_trivialF2Map_conjNormal [U.toSubgroup.Normal] (s : G) (hs : s ∉ U) (n : ℕ) :
     U.evensConj hU n = trivialF2Map (ContinuousMonoidHom.ofClass
       (ContinuousAut.conjNormal s⁻¹ : ContinuousAut U.toSubgroup)) n :=
