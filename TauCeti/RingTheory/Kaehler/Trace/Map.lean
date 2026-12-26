@@ -7,17 +7,20 @@ module
 
 public import TauCeti.RingTheory.Kaehler.Trace.Basic
 public import TauCeti.LinearAlgebra.Matrix.ToLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the trace of differentials
 
-The trace derivation commutes with compatible maps of finite free algebras that take a basis
-to a basis (`Derivation.traceDeriv_map`), and with postcomposition of the original derivation by
-a linear map (`Derivation.traceDeriv_compDer`). The two derivations may have different
+The trace derivation commutes with compatible maps of finite free algebras that take a basis to a
+basis ({forward}`Derivation.traceDeriv_map`), and with postcomposition of the original derivation by
+a linear map ({forward}`Derivation.traceDeriv_compDer`). The two derivations may have different
 constant rings. This compatibility extends from individual differential generators to the full
-Kähler differential pairing (`Derivation.liftKaehlerDifferential_traceDerivation_map`) and its
-trace (`Derivation.traceLin_map`). These are the naturality identities used in localization
-and coefficient-extension arguments.
+Kähler differential pairing ({forward}`Derivation.liftKaehlerDifferential_traceDerivation_map`) and
+its trace ({forward}`Derivation.traceLin_map`). These are the naturality identities used in
+localization and coefficient-extension arguments.
 
 -/
 
@@ -35,9 +38,10 @@ variable {k k' R B M R' B' M' : Type*} [CommRing k] [CommRing R] [CommRing B] [A
 
 variable [Module.Free R B] [Module.Finite R B] [Module.Free R' B'] [Module.Finite R' B']
 
-/-- **Functoriality of the trace derivation.** Let `σ : R → R'`, `ψ : B → B'` and `μ : M → M'`
-be compatible maps such that `ψ` maps a basis of `B` over `R` to a basis of `B'` over `R'`, and
-`D' ∘ σ = μ ∘ D`. Then `traceDeriv D' (ψ a) (ψ c) = μ (traceDeriv D a c)`. -/
+/-- *Functoriality of the trace derivation.* Let $`\sigma : R \to R'`, $`\psi : B \to B'` and
+$`\mu : M \to M'` be compatible maps such that {lean}`ψ` maps a basis of {lean}`B` over {lean}`R` to
+a basis of {lean}`B'` over {lean}`R'`, and $`D' \circ \sigma = \mu \circ D`. Then
+{lean}`traceDeriv D' (ψ a) (ψ c) = μ (traceDeriv D a c)`. -/
 lemma traceDeriv_map {ι : Type*} (b : Module.Basis ι R B)
     (b' : Module.Basis ι R' B') (σ : R →+* R') (ψ : B →+* B')
     (hψ : ∀ r, ψ (algebraMap R B r) = algebraMap R' B' (σ r)) (hb : ∀ i, b' i = ψ (b i))
@@ -155,7 +159,7 @@ variable {k R B M M' : Type*} [CommRing k] [CommRing R] [CommRing B] [Algebra k 
   [Algebra R B] [AddCommGroup M] [Module R M] [Module k M] (D : Derivation k R M)
   [AddCommGroup M'] [Module R M'] [Module k M'] [Module.Free R B] [Module.Finite R B]
 
-/-- The trace derivation is compatible with composition of `D` with a linear map. -/
+/-- The trace derivation is compatible with composition of {lean}`D` with a linear map. -/
 @[simp]
 lemma traceDeriv_compDer [IsScalarTower k R M] [IsScalarTower k R M'] (μ : M →ₗ[R] M')
     (a c : B) : traceDeriv (μ.compDer D) a c = μ (traceDeriv D a c) :=

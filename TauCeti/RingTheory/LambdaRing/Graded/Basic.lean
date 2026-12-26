@@ -7,49 +7,55 @@ module
 
 public import TauCeti.RingTheory.GradedAlgebra.Degree.Filtration
 public import TauCeti.RingTheory.LambdaRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The λ-operations of a graded ring
 
-Let `A` be a commutative ring with a pre-λ structure, graded by submodules `𝒜 i`. This file is about
-λ-operations that scale degrees, `λⁿ` sending `𝒜 i` into `𝒜 (n • i)`. This is the behaviour of the
-λ-operations of polynomial rings and of the ring of symmetric functions, graded by degree.
+Let $`A` be a commutative ring with a pre-λ structure, graded by submodules $`\mathcal{A} i`. This
+file is about λ-operations that scale degrees, $`\lambda^n` sending $`\mathcal{A} i` into
+$`\mathcal{A} (n \cdot i)`. This is the behaviour of the λ-operations of polynomial rings and of the
+ring of symmetric functions, graded by degree.
 
-By the sum law, the elements `x` with `λⁿ x` in `𝒜 (n • i)` for every `n` are closed under sums
-(`TauCeti.PreLambdaStructure.lambda_sum_mem`), so the scaling of degrees may be checked on the terms
-of a sum.
+By the sum law, the elements $`x` with $`\lambda^n(x)` in $`\mathcal{A} (n \cdot i)` for every $`n`
+are closed under sums ({forward}`TauCeti.PreLambdaStructure.lambda_sum_mem`), so the scaling of
+degrees may be checked on the terms of a sum.
 
-Suppose the positive λ-operations scale degrees, and let `δ : ι →+ ℤ` be a nonnegative degree on
-the grading monoid. If `x` has no components of degree less than `d`, that is, `x` lies in the
-degree ideal `TauCeti.GradedAlgebra.degreeIdeal` of `d`, then `λⁿ x` has no components of degree
-less than `n * d`. In particular the degree ideals are λ-ideals. Consequently, for a grading by
-`ℕ`, the λ-operations are *local in the degree* (`TauCeti.PreLambdaStructure.IsDegreeLocal`): the
-component of degree `d` of `λⁿ x` only depends on the components of `x` of degree at most `d`. This
-is what allows the λ-operations to be applied to formal sums `x₀ + x₁ + ⋯` with `xₘ` of degree `m`,
-the elements of the completion of `A` along its grading. Conversely, if the λ-operations are local
-in the degree, then the degree ideals are λ-ideals.
+Suppose the positive λ-operations scale degrees, and let $`\delta`, an additive monoid homomorphism
+from $`\iota` to $`\mathbb{Z}`, be a nonnegative degree on the grading monoid. If $`x` has no
+components of degree less than $`d`, that is, $`x` lies in the degree ideal
+{name}`TauCeti.GradedAlgebra.degreeIdeal` of $`d`, then $`\lambda^n(x)` has no components of degree
+less than $`n \cdot d`. In particular the degree ideals are λ-ideals. Consequently, for a grading by
+$`\mathbb{N}`, the λ-operations are _local in the degree_
+({forward}`TauCeti.PreLambdaStructure.IsDegreeLocal`): the component of degree $`d` of
+$`\lambda^n(x)` only depends on the components of $`x` of degree at most $`d`. This is what allows
+the λ-operations to be applied to formal sums $`x_0 + x_1 + \cdots` with $`x_m` of degree $`m`, the
+elements of the completion of $`A` along its grading. Conversely, if the λ-operations are local in
+the degree, then the degree ideals are λ-ideals.
 
 ## Main definitions
 
-* `TauCeti.PreLambdaStructure.IsDegreeLocal`: the component of degree `d` of `λⁿ x` only depends on
-  the components of `x` of degree at most `d`.
+* {forward}`TauCeti.PreLambdaStructure.IsDegreeLocal`: the component of degree $`d` of
+  $`\lambda^n(x)` only depends on the components of $`x` of degree at most $`d`.
 
 ## Main results
 
-* `TauCeti.PreLambdaStructure.lambda_sum_mem`: the elements whose λ-operations lie in the degrees
-  `n • i` are closed under finite sums.
-* `TauCeti.PreLambdaStructure.lambda_mem_degreeIdeal`: if the positive λ-operations scale degrees,
-  `λⁿ` sends the degree ideal of `d` into the degree ideal of `n * d`.
-* `TauCeti.PreLambdaStructure.isLambdaIdeal_degreeIdeal`: if the positive λ-operations scale
-  degrees, the degree ideals of a nonnegative degree are λ-ideals.
-* `TauCeti.PreLambdaStructure.isDegreeLocal_iff_isLambdaIdeal_degreeIdeal`: the λ-operations are
-  local in the degree exactly when the degree ideals are λ-ideals.
-* `TauCeti.PreLambdaStructure.isDegreeLocal_of_lambda_mem`: if the positive λ-operations scale
-  degrees, they are local in the degree.
+* {forward}`TauCeti.PreLambdaStructure.lambda_sum_mem`: the elements whose λ-operations lie in the
+  degrees $`n \cdot i` are closed under finite sums.
+* {forward}`TauCeti.PreLambdaStructure.lambda_mem_degreeIdeal`: if the positive λ-operations scale
+  degrees, $`\lambda^n` sends the degree ideal of $`d` into the degree ideal of $`n \cdot d`.
+* {forward}`TauCeti.PreLambdaStructure.isLambdaIdeal_degreeIdeal`: if the positive λ-operations
+  scale degrees, the degree ideals of a nonnegative degree are λ-ideals.
+* {forward}`TauCeti.PreLambdaStructure.isDegreeLocal_iff_isLambdaIdeal_degreeIdeal`: the
+  λ-operations are local in the degree exactly when the degree ideals are λ-ideals.
+* {forward}`TauCeti.PreLambdaStructure.isDegreeLocal_of_lambda_mem`: if the positive λ-operations
+  scale degrees, they are local in the degree.
 
 ## References
 
-* S. Garoufalidis, E. Getzler, *Graph complexes and the symplectic character of the Torelli group*,
+* S. Garoufalidis, E. Getzler, _Graph complexes and the symplectic character of the Torelli group_,
   Appendix A.3: λ-rings with a filtration that the λ-operations scale, and their completions.
 * That the degree ideals are λ-ideals, and the locality in the degree, were first formalized in
   [Tau Ceti PR #59279](https://github.com/TauCetiProject/TauCeti/pull/59279), from which these
@@ -67,7 +73,9 @@ section Sum
 variable {A S ι : Type*} [CommRing A] {Λ : PreLambdaStructure A} [AddMonoid ι] [SetLike S A]
   [AddSubmonoidClass S A] {𝒜 : ι → S} [SetLike.GradedMonoid 𝒜] {i : ι}
 
-/-- If `λⁿ x` and `λⁿ y` lie in degree `n • i` for every `n`, then so does `λⁿ (x + y)`. -/
+/-- If $`\lambda^n(x)` and $`\lambda^n(y)` lie in degree $`n \cdot i` for every {lean}`n`, then so
+does $`\lambda^n(x + y)`.
+-/
 theorem lambda_add_mem {x y : A} (hx : ∀ n, Λ.lambda n x ∈ 𝒜 (n • i))
     (hy : ∀ n, Λ.lambda n y ∈ 𝒜 (n • i)) (n : ℕ) : Λ.lambda n (x + y) ∈ 𝒜 (n • i) := by
   rw [lambda_add]
@@ -75,9 +83,9 @@ theorem lambda_add_mem {x y : A} (hx : ∀ n, Λ.lambda n x ∈ 𝒜 (n • i))
   rw [← Finset.mem_antidiagonal.1 hp, add_nsmul]
   exact SetLike.mul_mem_graded (hx p.1) (hy p.2)
 
-/-- **The elements whose λ-operations scale a degree are closed under finite sums**: if
-`λⁿ (f j)` lies in degree `n • i` for every `n` and every index `j` in `s`, then so does
-`λⁿ (∑ j ∈ s, f j)`. -/
+/-- *The elements whose λ-operations scale a degree are closed under finite sums*: if
+$`\lambda^n(f(j))` lies in degree $`n \cdot i` for every {lean}`n` and every index $`j` in
+{lean}`s`, then so does $`\lambda^n\left(\sum_{j \in s} f(j)\right)`. -/
 theorem lambda_sum_mem {κ : Type*} {s : Finset κ} {f : κ → A}
     (h : ∀ j ∈ s, ∀ n, Λ.lambda n (f j) ∈ 𝒜 (n • i)) (n : ℕ) :
     Λ.lambda n (∑ j ∈ s, f j) ∈ 𝒜 (n • i) := by
@@ -93,9 +101,10 @@ end Sum
 
 variable {R A : Type*} [CommSemiring R] [CommRing A] [Algebra R A] {Λ : PreLambdaStructure A}
 
-/-- **The λ-operations multiply lower degree bounds** when the positive λ-operations scale degrees,
-`λⁿ` sending `𝒜 i` into `𝒜 (n • i)` for `n ≠ 0`, for a nonnegative degree `δ`: if `x` has no
-components of degree less than `d`, then `λⁿ x` has no components of degree less than `n * d`. -/
+/-- *The λ-operations multiply lower degree bounds* when the positive λ-operations scale degrees,
+$`\lambda^n` sending $`\mathcal{A} i` into $`\mathcal{A} (n \cdot i)` for $`n \ne 0`, for a
+nonnegative degree {lean}`δ`: if {lean}`x` has no components of degree less than {lean}`d`, then
+$`\lambda^n(x)` has no components of degree less than $`n \cdot d`. -/
 theorem lambda_mem_degreeIdeal {ι : Type*} [AddMonoid ι] [DecidableEq ι]
     (𝒜 : ι → Submodule R A) [GradedAlgebra 𝒜] (δ : ι →+ ℤ) (hneg : ∀ i, δ i < 0 → 𝒜 i = ⊥)
     (hΛ : ∀ n ≠ 0, ∀ i, ∀ x ∈ 𝒜 i, Λ.lambda n x ∈ 𝒜 (n • i)) {d : ℕ} {x : A}
@@ -119,9 +128,10 @@ theorem lambda_mem_degreeIdeal {ι : Type*} [AddMonoid ι] [DecidableEq ι]
   rw [map_nsmul, nsmul_eq_mul, Nat.cast_mul]
   exact mul_le_mul_of_nonneg_left i.property (Nat.cast_nonneg k)
 
-/-- **The degree ideals are λ-ideals** when the positive λ-operations scale degrees, `λⁿ` sending
-`𝒜 i` into `𝒜 (n • i)` for `n ≠ 0`, for a nonnegative degree `δ`: the ideal of the elements
-without components of degree less than `d` is stable under the positive λ-operations. -/
+/-- *The degree ideals are λ-ideals* when the positive λ-operations scale degrees, $`\lambda^n`
+sending $`\mathcal{A} i` into $`\mathcal{A} (n \cdot i)` for $`n \ne 0`, for a nonnegative degree
+{lean}`δ`: the ideal of the elements without components of degree less than {lean}`d` is stable
+under the positive λ-operations. -/
 theorem isLambdaIdeal_degreeIdeal {ι : Type*} [AddMonoid ι] [DecidableEq ι]
     (𝒜 : ι → Submodule R A) [GradedAlgebra 𝒜] (δ : ι →+ ℤ) (hneg : ∀ i, δ i < 0 → 𝒜 i = ⊥)
     (hΛ : ∀ n ≠ 0, ∀ i, ∀ x ∈ 𝒜 i, Λ.lambda n x ∈ 𝒜 (n • i)) (d : ℕ) :
@@ -141,16 +151,16 @@ section Decomposition
 variable [Decomposition 𝒜]
 
 variable (Λ) in
-/-- The λ-operations of `Λ` are *local in the degree* for the grading `𝒜`: the component of degree
-`d` of `λⁿ x` only depends on the components of `x` of degree at most `d`. -/
+/-- The λ-operations of {lean}`Λ` are _local in the degree_ for the grading {lean}`𝒜`: the component
+of degree $`d` of $`\lambda^n(x)` only depends on the components of $`x` of degree at most $`d`. -/
 def IsDegreeLocal : Prop :=
   ∀ n d (x y : A), (∀ m ≤ d, decompose 𝒜 x m = decompose 𝒜 y m) →
     decompose 𝒜 (Λ.lambda n x) d = decompose 𝒜 (Λ.lambda n y) d
 
-/-- The λ-operations of `Λ` are local in the degree exactly when the component of degree `d` of
-`λⁿ x` only depends on the components of `x` of degree at most `d`. The body of
-`TauCeti.PreLambdaStructure.IsDegreeLocal` is not exposed to other modules, which unfold it with
-this lemma. -/
+/-- The λ-operations of {lean}`Λ` are local in the degree exactly when the component of degree $`d`
+of $`\lambda^n(x)` only depends on the components of $`x` of degree at most $`d`. The body of
+{name}`TauCeti.PreLambdaStructure.IsDegreeLocal` is not exposed to other modules, which unfold it
+with this lemma. -/
 theorem isDegreeLocal_iff :
     Λ.IsDegreeLocal 𝒜 ↔ ∀ n d (x y : A), (∀ m ≤ d, decompose 𝒜 x m = decompose 𝒜 y m) →
       decompose 𝒜 (Λ.lambda n x) d = decompose 𝒜 (Λ.lambda n y) d :=
@@ -160,8 +170,8 @@ end Decomposition
 
 variable [GradedAlgebra 𝒜]
 
-/-- **The λ-operations are local in the degree exactly when the degree ideals are λ-ideals**, the
-ideals of the elements without components of degree less than `d`. -/
+/-- *The λ-operations are local in the degree exactly when the degree ideals are λ-ideals*, the
+ideals of the elements without components of degree less than $`d`. -/
 theorem isDegreeLocal_iff_isLambdaIdeal_degreeIdeal :
     Λ.IsDegreeLocal 𝒜 ↔ ∀ d, Λ.IsLambdaIdeal (GradedAlgebra.degreeIdeal 𝒜
       (Nat.castAddMonoidHom ℤ) (fun i hi => absurd hi (Int.natCast_nonneg i).not_gt) d) := by
@@ -183,8 +193,8 @@ theorem isDegreeLocal_iff_isLambdaIdeal_degreeIdeal :
       Nat.lt_succ_iff] at hI
     exact hI hxy d le_rfl
 
-/-- **The λ-operations are local in the degree** when the positive λ-operations scale degrees,
-`λⁿ` sending `𝒜 m` into `𝒜 (n * m)` for `n ≠ 0`. -/
+/-- *The λ-operations are local in the degree* when the positive λ-operations scale degrees,
+$`\lambda^n` sending $`\mathcal{A} m` into $`\mathcal{A}(n \cdot m)` for $`n \ne 0`. -/
 theorem isDegreeLocal_of_lambda_mem (hΛ : ∀ n ≠ 0, ∀ m, ∀ x ∈ 𝒜 m, Λ.lambda n x ∈ 𝒜 (n * m)) :
     Λ.IsDegreeLocal 𝒜 :=
   (isDegreeLocal_iff_isLambdaIdeal_degreeIdeal 𝒜).2

@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.LaurentSeries
 public import TauCeti.RingTheory.HahnSeries.Multiplication
 
+set_option doc.verso true
+
 /-!
 # Multiplication of Laurent series
 
@@ -65,7 +67,7 @@ namespace TauCeti
 
 open _root_.HahnSeries
 
-/-- A Laurent series with order at least `a` factors as `Xᵃ` times a power series. -/
+/-- A Laurent series with order at least {lean}`a` factors as $`X^a` times a power series. -/
 theorem LaurentSeries.exists_single_mul_of_le_orderTop {R : Type*} [Semiring R] {a : ℤ}
     {f : R⸨X⸩} (hf : (a : WithTop ℤ) ≤ f.orderTop) :
     ∃ p : R⟦X⟧, single a 1 * (p : R⸨X⸩) = f := by

@@ -10,29 +10,32 @@ public import Mathlib.RingTheory.Finiteness.Nakayama
 public import Mathlib.RingTheory.Length
 public import TauCeti.RingTheory.Artinian.FiniteLength
 public import TauCeti.RingTheory.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Length over a finite algebra
 
-Let `R` be a commutative ring and `A` an `R`-algebra. Every chain of `A`-submodules of an
-`A`-module is a chain of `R`-submodules, so finite length over `R` implies finite length over `A`
-(`TauCeti.isFiniteLength_of_tower`).
-When `A` is finitely generated as an `R`-module the converse holds as well: a simple `A`-module `S`
-is finitely generated over `R`, and Nakayama's lemma shows that its annihilator in `R` is a maximal
-ideal `𝔪`, so `S` is a finite-dimensional vector space over `R ⧸ 𝔪`. Hence an `A`-module has finite
-length over `A` exactly when it has finite length over `R`.
+Let $`R` be a commutative ring and $`A` an $`R`-algebra. Every chain of $`A`-submodules of an
+$`A`-module is a chain of $`R`-submodules, so finite length over $`R` implies finite length over
+$`A` ({name}`TauCeti.isFiniteLength_of_tower`). When $`A` is finitely generated as an $`R`-module
+the converse holds as well: a simple $`A`-module $`S` is finitely generated over $`R`, and
+Nakayama's lemma shows that its annihilator in $`R` is a maximal ideal $`\mathfrak{m}`, so $`S` is a
+finite-dimensional vector space over $`R / \mathfrak{m}`. Hence an $`A`-module has finite length
+over $`A` exactly when it has finite length over $`R`.
 
-Without finiteness of `A` the converse fails: the field `k(t)` is simple over itself but has
-infinite length over `k`.
+Without finiteness of $`A` the converse fails: the field $`k(t)` is simple over itself but has
+infinite length over $`k`.
 
 ## Main results
 
-* `TauCeti.isMaximal_annihilator_of_isSimpleModule`: a simple module over a finite `R`-algebra is
-  killed by a maximal ideal of `R`.
-* `TauCeti.isFiniteLength_of_isSimpleModule`: a simple module over a finite `R`-algebra has finite
-  length over `R`.
-* `TauCeti.isFiniteLength_iff_of_finite`: for `A` finite over `R`, finite length over `A` and over
-  `R` agree.
+* {forward}`TauCeti.isMaximal_annihilator_of_isSimpleModule`: a simple module over a finite
+  $`R`-algebra is killed by a maximal ideal of $`R`.
+* {forward}`TauCeti.isFiniteLength_of_isSimpleModule`: a simple module over a finite $`R`-algebra
+  has finite length over $`R`.
+* {forward}`TauCeti.isFiniteLength_iff_of_finite`: for $`A` finite over $`R`, finite length over
+  $`A` and over $`R` agree.
 -/
 
 public section
@@ -44,7 +47,7 @@ open Submodule
 variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A] [Module.Finite R A]
   {M : Type*} [AddCommGroup M] [Module R M] [Module A M] [IsScalarTower R A M]
 
-/-- A simple module over a finite `R`-algebra is killed by a maximal ideal of `R`. -/
+/-- A simple module over a finite {lean}`R`-algebra is killed by a maximal ideal of {lean}`R`. -/
 theorem isMaximal_annihilator_of_isSimpleModule [IsSimpleModule A M] :
     (Module.annihilator R M).IsMaximal := by
   have : Module.Finite R M := Module.Finite.trans A M
@@ -77,7 +80,7 @@ theorem isMaximal_annihilator_of_isSimpleModule [IsSimpleModule A M] :
     have : r ∈ 𝔪 := hp𝔪 (Module.mem_annihilator.mpr fun y ↦ hr y trivial)
     exact h𝔪.ne_top ((Ideal.eq_top_iff_one _).mpr (by simpa using sub_mem this hr1))
 
-/-- A simple module over a finite `R`-algebra has finite length over `R`. -/
+/-- A simple module over a finite {lean}`R`-algebra has finite length over {lean}`R`. -/
 theorem isFiniteLength_of_isSimpleModule [IsSimpleModule A M] : IsFiniteLength R M := by
   have : Module.Finite R M := Module.Finite.trans A M
   have h𝔪 := isMaximal_annihilator_of_isSimpleModule (R := R) (A := A) (M := M)
@@ -86,8 +89,8 @@ theorem isFiniteLength_of_isSimpleModule [IsSimpleModule A M] : IsFiniteLength R
   let : Field (R ⧸ 𝔪) := Ideal.Quotient.field 𝔪
   exact isFiniteLength_of_isTorsionBySet ht
 
-/-- The induction behind `isFiniteLength_iff_of_finite`, with the `R`-module structure quantified
-so that it follows the module along the composition series. -/
+/-- The induction behind {forward}`isFiniteLength_iff_of_finite`, with the {lean}`R`-module
+structure quantified so that it follows the module along the composition series. -/
 private theorem isFiniteLength_of_finite_aux (M : Type*) [AddCommGroup M] [Module A M]
     (hM : IsFiniteLength A M) : ∀ [Module R M] [IsScalarTower R A M], IsFiniteLength R M := by
   induction hM with
@@ -102,8 +105,9 @@ private theorem isFiniteLength_of_finite_aux (M : Type*) [AddCommGroup M] [Modul
     exact WithTop.add_ne_top.mpr ⟨hN, hQ⟩
 
 variable (R A M) in
-/-- **Length over a finite algebra.** For an `R`-algebra `A` that is finitely generated as an
-`R`-module, an `A`-module has finite length over `A` exactly when it has finite length over `R`. -/
+/-- *Length over a finite algebra.* For an {lean}`R`-algebra {lean}`A` that is finitely generated as
+an {lean}`R`-module, an {lean}`A`-module has finite length over {lean}`A` exactly when it has finite
+length over {lean}`R`. -/
 theorem isFiniteLength_iff_of_finite : IsFiniteLength A M ↔ IsFiniteLength R M :=
   ⟨fun hM ↦ isFiniteLength_of_finite_aux M hM, isFiniteLength_of_tower R⟩
 

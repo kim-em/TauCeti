@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RingTheory.LaurentSeries.Puiseux.Galois.Limit
 public import TauCeti.RingTheory.RootsOfUnity.TateModule.Limit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Galois limit as the profinite limit of roots of unity
@@ -15,15 +18,16 @@ The finite ramified levels of the Puiseux field are cofinal among its finite Gal
 intermediate fields. Their Kummer coordinates therefore identify Mathlib's Galois-limit
 object with the inverse limit of the finite discrete groups of roots of unity.
 
-This file supplies the categorical comparison in `ProfiniteGrp`. The cone has Mathlib's
-Galois limit as its vertex; its leg at `n` is restriction to level `n` followed by the
+This file supplies the categorical comparison in {name}`ProfiniteGrp`. The cone has Mathlib's
+Galois limit as its vertex; its leg at $`n` is restriction to level $`n` followed by the
 Kummer character. It is a limit cone, so every compatible family of continuous maps to
 these discrete root groups factors uniquely through the Galois limit. The resulting
 isomorphism to the explicit roots-of-unity limit is characterized by these same legs.
 
-The proof reuses the cofinal-level comparison `limitEquivTateModule` and the universal
-property `PrimeToPTateModule.rootsOfUnityConeIsLimit`; no choice of primitive roots,
-algebraic closedness, or topology on the coefficient field is needed.
+The proof reuses the cofinal-level comparison
+{forward_lean (ns := TauCeti.puiseuxField)}`limitEquivTateModule` and the universal property
+{name (full := TauCeti.PrimeToPTateModule.rootsOfUnityConeIsLimit)}`PrimeToPTateModule.rootsOfUnityConeIsLimit`;
+no choice of primitive roots, algebraic closedness, or topology on the coefficient field is needed.
 -/
 
 public section

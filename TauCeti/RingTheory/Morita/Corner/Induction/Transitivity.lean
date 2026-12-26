@@ -7,20 +7,22 @@ module
 
 public import TauCeti.RingTheory.Morita.Corner.Induction
 
+set_option doc.verso true
+
 /-!
 # Transitivity of induction into idempotent corners
 
-For maps `φ : A → eBe` and `ψ : B → fCf`, let `g = ψ(e)`, read in `C`.
-Then `Cf ⊗_B (Be ⊗_A N)` is naturally isomorphic to `Cg ⊗_A N`.
-The comparison multiplies the two left tensor factors, using `ψ` on the inner one;
-its inverse inserts `e ⊗ -`. Neither map requires flatness or injectivity of the scalar maps.
+For maps $`\varphi : A \to eBe` and $`\psi : B \to fCf`, let $`g = \psi(e)`, read in $`C`.
+Then $`Cf \otimes_B (Be \otimes_A N)` is naturally isomorphic to $`Cg \otimes_A N`.
+The comparison multiplies the two left tensor factors, using $`\psi` on the inner one;
+its inverse inserts $`e \otimes -`. Neither map requires flatness or injectivity of the scalar maps.
 
 This form of transitivity keeps the image of the intermediate idempotent. It therefore applies
 to successive inductions selecting prescribed blocks, as well as to unital extension of scalars.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.6, for induction along the nonunital concatenation maps.
 -/
 
@@ -39,13 +41,13 @@ variable {A : Type u₁} {B : Type u₂} {C : Type u₃} [Ring A] [Ring B] [Ring
   {e : B} (he : IsIdempotentElem e) (φ : A →+* he.Corner)
   {f : C} (hf : IsIdempotentElem f) (ψ : B →+* hf.Corner)
 
-/-- The composite scalar map into the corner at `ψ(e)`, with values read in the ambient ring. -/
+/-- The composite scalar map into the corner at $`\psi(e)`, with values read in the ambient ring. -/
 def compHom : A →+* (Corner.isIdempotentElem_val (he.map ψ)).Corner :=
   let g : B →ₙ+* C :=
     (NonUnitalSubsemiringClass.subtype (NonUnitalSubsemiring.corner f)).comp ψ.toNonUnitalRingHom
   (he.cornerMap (Corner.isIdempotentElem_val (he.map ψ)) g rfl).comp φ
 
-/-- The composite scalar map applies `ψ` to the ambient value of `φ`. -/
+/-- The composite scalar map applies {lean}`ψ` to the ambient value of {lean}`φ`. -/
 @[simp]
 theorem val_compHom (a : A) : (compHom he φ hf ψ a).val = (ψ (φ a).val).val := by
   exact he.val_cornerMap (Corner.isIdempotentElem_val (he.map ψ))
@@ -129,8 +131,9 @@ private theorem compInv_tmul (c : C) (n : N) :
       tmul hf ψ c (tmul he φ 1 n) := by
   simp only [compInv, lift_tmul, LinearMap.coe_mk, AddHom.coe_mk, smul_tmul, mul_one]
 
-/-- **Transitivity of corner induction.** Multiply the two inducing factors to identify
-`Cf ⊗_B (Be ⊗_A N)` with `Cψ(e) ⊗_A N`, naturally in the left `A`-module `N`. -/
+/-- *Transitivity of corner induction.* Multiply the two inducing factors to identify
+$`Cf \otimes_B (Be \otimes_A N)` with $`C\psi(e) \otimes_A N`, naturally in the left
+{lean}`A`-module {lean}`N`. -/
 def compEquiv : hf.Induction ψ (he.Induction φ N) ≃ₗ[C]
     (Corner.isIdempotentElem_val (he.map ψ)).Induction (compHom he φ hf ψ) N :=
   LinearEquiv.ofLinearMap (compMap he φ hf ψ N) (compInv he φ hf ψ N)
@@ -150,7 +153,7 @@ def compEquiv : hf.Induction ψ (he.Induction φ N) ≃ₗ[C]
         simpa only [tmul_add, _root_.map_add, LinearMap.comp_apply, LinearMap.id_apply] using
           congrArg₂ (· + ·) hx hy)
 
-/-- Transitivity multiplies the two inducing factors through `ψ`. -/
+/-- Transitivity multiplies the two inducing factors through {lean}`ψ`. -/
 @[simp]
 theorem compEquiv_tmul (c : C) (b : B) (n : N) :
     compEquiv he φ hf ψ N (tmul hf ψ c (tmul he φ b n)) =
@@ -180,7 +183,7 @@ theorem compEquiv_map (u : N →ₗ[A] N') (x : hf.Induction ψ (he.Induction φ
   | add x y hx hy =>
     simpa only [_root_.map_add] using congrArg₂ (· + ·) hx hy
 
-/-- **Transitivity as a natural isomorphism of induction functors.** The input carrier
+/-- *Transitivity as a natural isomorphism of induction functors.* The input carrier
 universe contains the intermediate ring; the target universe also contains the final ring. -/
 def compIso :
     functor.{u₁, u₂, max u₂ v} he φ ⋙ functor.{u₂, u₃, max u₂ v} hf ψ ≅

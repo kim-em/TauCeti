@@ -11,59 +11,66 @@ public import TauCeti.RingTheory.Length
 import Mathlib.RingTheory.KrullDimension.PID
 import TauCeti.LinearAlgebra.Dimension.Localization
 import TauCeti.LinearAlgebra.Matrix.Diagonal.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cokernel lengths of endomorphisms
 
-For an injective endomorphism `φ` of an `A`-module `M`, the length of its cokernel `M ⧸ φ(M)` is
-the invariant `e_A(φ, M)` of Fulton, *Intersection Theory*, Appendix A.2, in the case where the
-kernel vanishes. This file records the two properties of it on which the comparison of orders of
-vanishing with norms rests, subadditivity bounds for endomorphisms that need not be injective, and
-bounds on the colength of submodules containing `aM`. The two properties are:
+For an injective endomorphism $`\varphi` of an $`A`-module $`M`, the length of its cokernel
+$`M / \varphi(M)` is the invariant $`e_A(\varphi, M)` of Fulton, _Intersection Theory_, Appendix
+A.2, in the case where the kernel vanishes. This file records the two properties of it on which the
+comparison of orders of vanishing with norms rests, subadditivity bounds for endomorphisms that need
+not be injective, and bounds on the colength of submodules containing $`aM`. The two properties are:
 
-* `TauCeti.length_quotient_range_comp`: it is additive under composition,
-  `e(φ ∘ ψ) = e(φ) + e(ψ)`;
-* `TauCeti.length_quotient_range_restrict`: it does not change when `M` is replaced by a submodule
-  `N` with `φ(N) ⊆ N` and `M ⧸ N` of finite length.
+* {forward}`TauCeti.length_quotient_range_comp`: it is additive under composition,
+  $`e(\varphi \circ \psi) = e(\varphi) + e(\psi)`;
+* {forward}`TauCeti.length_quotient_range_restrict`: it does not change when $`M` is replaced by a
+  submodule $`N` with $`\varphi(N) \subseteq N` and $`M / N` of finite length.
 
-These two properties are read off the length of a quotient of `M` along two filtrations. An
-injective `φ` maps `M` isomorphically onto `φ(M)`, carrying any submodule `N` to `φ(N)`, so that
-`φ(M) ⧸ φ(N) ≃ M ⧸ N` (`TauCeti.length_quotient_comap_subtype_range_map`).
+These two properties are read off the length of a quotient of $`M` along two filtrations. An
+injective $`\varphi` maps $`M` isomorphically onto $`\varphi(M)`, carrying any submodule $`N` to
+$`\varphi(N)`, so that $`\varphi(M) / \varphi(N) \simeq M / N`
+({name}`TauCeti.length_quotient_comap_subtype_range_map`).
 
 For endomorphisms that need not be injective, the cokernel length is subadditive:
-`length (M ⧸ φψ(M)) ≤ length (M ⧸ φ(M)) + length (M ⧸ ψ(M))`
-(`TauCeti.length_quotient_range_comp_le`), hence at most the sum over the factors of a product
-(`TauCeti.length_quotient_range_list_prod_le`) and `m` times that of `φ` for `φ ^ m`
-(`TauCeti.length_quotient_range_pow_le`). The same holds inside a submodule `N`, with the colength
-of `N ⊓ φ(N)` in `N` in place of the cokernel and no hypothesis `φ(N) ⊆ N`
-(`TauCeti.length_quotient_comap_subtype_map_comp_le`,
-`TauCeti.length_quotient_comap_subtype_map_list_prod_le`,
-`TauCeti.length_quotient_comap_subtype_map_pow_le`). The cokernel forms are the case `N = ⊤` of
-the submodule forms.
+$`\operatorname{length}(M / \varphi\psi(M)) \le \operatorname{length}(M / \varphi(M)) + \operatorname{length}(M / \psi(M))`
+({forward}`TauCeti.length_quotient_range_comp_le`), hence at most the sum over the factors of a
+product ({forward}`TauCeti.length_quotient_range_list_prod_le`) and $`m` times that of $`\varphi`
+for $`\varphi^m` ({forward}`TauCeti.length_quotient_range_pow_le`). The same holds inside a
+submodule $`N`, with the colength of $`N \sqcap \varphi(N)` in $`N` in place of the cokernel and no
+hypothesis $`\varphi(N) \subseteq N` ({forward}`TauCeti.length_quotient_comap_subtype_map_comp_le`,
+{forward}`TauCeti.length_quotient_comap_subtype_map_list_prod_le`,
+{forward}`TauCeti.length_quotient_comap_subtype_map_pow_le`). The cokernel forms are the case
+$`N = \top` of the submodule forms.
 
-For a non-zero-divisor `a` and an ideal `I` with `A ⧸ I` of finite length,
-`TauCeti.length_quotient_range_restrict` gives `length (I ⧸ aI) = ord_A a`
-(`TauCeti.length_quotient_lsmul_ideal_eq_ord`). For the scalar endomorphisms of a finitely
-generated torsion-free module `M` over a Noetherian domain of dimension at most one,
-`length (M ⧸ aM) = rank M * ord_A a`
-(`TauCeti.length_quotient_lsmul_eq_finrank_mul_ord`). The proof replaces `M` by a free submodule
-of full rank with torsion quotient (`TauCeti.exists_linearIndependent_smul_mem_span`, a
-repackaging of Mathlib's `exists_linearIndepOn_smul_mem_span`), on which the cokernel is
-`(A ⧸ aA)^rank`.
-Consequently `length (M ⧸ T) ≤ rank M * ord_A a` for a submodule `T ⊇ aM`
-(`TauCeti.length_quotient_le_finrank_mul_ord`), which over a principal ideal domain with an
-irreducible `ϖ` reads `length (M ⧸ T) ≤ e * rank M` for `T ⊇ ϖ ^ e M`
-(`TauCeti.length_quotient_le_mul_finrank`).
+For a non-zero-divisor $`a` and an ideal $`I` with $`A / I` of finite length,
+{forward}`TauCeti.length_quotient_range_restrict` gives
+$`\operatorname{length}(I / aI) = \operatorname{ord}_A a`
+({forward}`TauCeti.length_quotient_lsmul_ideal_eq_ord`). For the scalar endomorphisms of a finitely
+generated torsion-free module $`M` over a Noetherian domain of dimension at most one,
+$`\operatorname{length}(M / aM) = \operatorname{rank} M \cdot \operatorname{ord}_A a`
+({forward}`TauCeti.length_quotient_lsmul_eq_finrank_mul_ord`). The proof replaces $`M` by a free
+submodule of full rank with torsion quotient
+({name}`TauCeti.exists_linearIndependent_smul_mem_span`, a repackaging of Mathlib's
+{name}`exists_linearIndepOn_smul_mem_span`), on which the cokernel is
+$`(A / aA)^{\operatorname{rank}}`. Consequently
+$`\operatorname{length}(M / T) \le \operatorname{rank} M \cdot \operatorname{ord}_A a` for a
+submodule $`T \supseteq aM` ({forward}`TauCeti.length_quotient_le_finrank_mul_ord`), which over a
+principal ideal domain with an irreducible $`\varpi` reads
+$`\operatorname{length}(M / T) \le e \cdot \operatorname{rank} M` for $`T \supseteq \varpi^e M`
+({forward}`TauCeti.length_quotient_le_mul_finrank`).
 
-An endomorphism `f` whose kernel need not vanish is compared with the endomorphism `g` it induces
-on a quotient `L` of `M` by a submodule of finite length: when `g` is injective,
-`length (M ⧸ f(M)) = length (ker f) + length (L ⧸ g(L))`
-(`TauCeti.length_quotient_range_eq_length_ker_add_of_comp_eq`). This is the snake lemma for the
-action of `f` on `0 → ker(M → L) → M → L → 0`, together with the equality of the lengths of the
-kernel and cokernel of an endomorphism of a module of finite length.
+An endomorphism $`f` whose kernel need not vanish is compared with the endomorphism $`g` it induces
+on a quotient $`L` of $`M` by a submodule of finite length: when $`g` is injective,
+$`\operatorname{length}(M / f(M)) = \operatorname{length}(\ker f) + \operatorname{length}(L / g(L))`
+({forward}`TauCeti.length_quotient_range_eq_length_ker_add_of_comp_eq`). This is the snake lemma for
+the action of $`f` on $`0 \to \ker(M \to L) \to M \to L \to 0`, together with the equality of the
+lengths of the kernel and cokernel of an endomorphism of a module of finite length.
 
 For a module with a finite basis, the cokernel of an endomorphism is the cokernel of its matrix
-(`Module.Basis.length_quotient_range_eq_length_quotient_range_toMatrix`).
+({forward}`Module.Basis.length_quotient_range_eq_length_quotient_range_toMatrix`).
 -/
 
 public section
@@ -72,20 +79,22 @@ namespace TauCeti
 
 variable {A M : Type*} [Ring A] [AddCommGroup M] [Module A M]
 
-/-- **Additivity of cokernel length.** For an injective endomorphism `φ` and any endomorphism `ψ`,
-`length (M ⧸ φψ(M)) = length (M ⧸ φ(M)) + length (M ⧸ ψ(M))`. -/
+/-- *Additivity of cokernel length.* For an injective endomorphism {lean}`φ` and any endomorphism
+{lean}`ψ`,
+$`\operatorname{length}(M / \varphi\psi(M)) = \operatorname{length}(M / \varphi(M)) + \operatorname{length}(M / \psi(M))`.
+-/
 theorem length_quotient_range_comp {φ : M →ₗ[A] M} (hφ : Function.Injective φ) (ψ : M →ₗ[A] M) :
     Module.length A (M ⧸ LinearMap.range (φ ∘ₗ ψ)) =
       Module.length A (M ⧸ LinearMap.range φ) + Module.length A (M ⧸ LinearMap.range ψ) := by
   rw [LinearMap.range_comp, length_quotient_eq_length_quotient_comap_subtype_add
     (LinearMap.map_le_range (f := φ)), length_quotient_comap_subtype_range_map hφ, add_comm]
 
-/-- **Subadditivity of colength in a submodule.** For a submodule `N` of `M` and endomorphisms
-`φ, ψ` of `M`, the colength of `N ⊓ φψ(N)` in `N` is at most the sum of those of `N ⊓ φ(N)` and
-`N ⊓ ψ(N)`: in `ℕ∞`,
-`length (N ⧸ (N ⊓ φψ(N))) ≤ length (N ⧸ (N ⊓ φ(N))) + length (N ⧸ (N ⊓ ψ(N)))`.
-No inclusion `φ(N) ⊆ N` or `ψ(N) ⊆ N` is assumed; when they hold, these are the cokernels of the
-restrictions of `φ ∘ₗ ψ`, `φ` and `ψ` to `N`. -/
+/-- *Subadditivity of colength in a submodule.* For a submodule {lean}`N` of {lean}`M` and
+endomorphisms $`\varphi, \psi` of {lean}`M`, the colength of $`N \sqcap \varphi\psi(N)` in {lean}`N`
+is at most the sum of those of $`N \sqcap \varphi(N)` and $`N \sqcap \psi(N)`: in {lean}`ℕ∞`,
+$`\operatorname{length}(N / (N \sqcap \varphi\psi(N))) \le \operatorname{length}(N / (N \sqcap \varphi(N))) + \operatorname{length}(N / (N \sqcap \psi(N)))`.
+No inclusion $`\varphi(N) \subseteq N` or $`\psi(N) \subseteq N` is assumed; when they hold, these
+are the cokernels of the restrictions of {lean}`φ ∘ₗ ψ`, {lean}`φ` and {lean}`ψ` to {lean}`N`. -/
 theorem length_quotient_comap_subtype_map_comp_le (N : Submodule A M) (φ ψ : M →ₗ[A] M) :
     Module.length A (↥N ⧸ (N.map (φ ∘ₗ ψ)).comap N.subtype) ≤
       Module.length A (↥N ⧸ (N.map φ).comap N.subtype) +
@@ -116,9 +125,9 @@ theorem length_quotient_comap_subtype_map_comp_le (N : Submodule A M) (φ ψ : M
   exact (length_range_le_length_quotient f hK).trans
     (length_quotient_comap_subtype_mono inf_le_left _)
 
-/-- **Colength of a product in a submodule.** For a submodule `N` of `M` and a list `l` of
-endomorphisms of `M`, the colength of `N ⊓ (l.prod)(N)` in `N` is at most the sum over `φ ∈ l` of
-the colengths of `N ⊓ φ(N)`, in `ℕ∞`. -/
+/-- *Colength of a product in a submodule.* For a submodule {lean}`N` of {lean}`M` and a list
+{lean}`l` of endomorphisms of {lean}`M`, the colength of {lean}`N ⊓ N.map l.prod` in {lean}`N` is at
+most the sum over $`\varphi \in l` of the colengths of $`N \sqcap \varphi(N)`, in {lean}`ℕ∞`. -/
 theorem length_quotient_comap_subtype_map_list_prod_le (N : Submodule A M)
     (l : List (Module.End A M)) :
     Module.length A (↥N ⧸ (N.map l.prod).comap N.subtype) ≤
@@ -131,8 +140,10 @@ theorem length_quotient_comap_subtype_map_list_prod_le (N : Submodule A M)
     rw [List.prod_cons, List.map_cons, List.sum_cons, Module.End.mul_eq_comp]
     exact (length_quotient_comap_subtype_map_comp_le N φ l.prod).trans (add_le_add_right ih _)
 
-/-- **Colength of a power in a submodule.** For a submodule `N` of `M`, an endomorphism `φ` of `M`
-and `m : ℕ`, `length (N ⧸ (N ⊓ φ ^ m (N))) ≤ m * length (N ⧸ (N ⊓ φ(N)))` in `ℕ∞`. -/
+/-- *Colength of a power in a submodule.* For a submodule {lean}`N` of {lean}`M`, an endomorphism
+{lean}`φ` of {lean}`M` and $`m : \mathbb{N}`,
+$`\operatorname{length}(N / (N \sqcap \varphi^m(N))) \le m \cdot \operatorname{length}(N / (N \sqcap \varphi(N)))`
+in {lean}`ℕ∞`. -/
 theorem length_quotient_comap_subtype_map_pow_le (N : Submodule A M) (φ : Module.End A M)
     (m : ℕ) :
     Module.length A (↥N ⧸ (N.map (φ ^ m)).comap N.subtype) ≤
@@ -141,10 +152,11 @@ theorem length_quotient_comap_subtype_map_pow_le (N : Submodule A M) (φ : Modul
   simpa [List.map_replicate, List.sum_replicate, nsmul_eq_mul] using
     length_quotient_comap_subtype_map_list_prod_le N (List.replicate m φ)
 
-/-- **Subadditivity of cokernel length.** For endomorphisms `φ, ψ` of `M`,
-`length (M ⧸ φψ(M)) ≤ length (M ⧸ φ(M)) + length (M ⧸ ψ(M))` in `ℕ∞`. For injective `φ` this is
-the equality `TauCeti.length_quotient_range_comp`. This is the case `N = ⊤` of
-`TauCeti.length_quotient_comap_subtype_map_comp_le`. -/
+/-- *Subadditivity of cokernel length.* For endomorphisms $`\varphi, \psi` of {lean}`M`,
+$`\operatorname{length}(M / \varphi\psi(M)) \le \operatorname{length}(M / \varphi(M)) + \operatorname{length}(M / \psi(M))`
+in {lean}`ℕ∞`. For injective {lean}`φ` this is the equality
+{name}`TauCeti.length_quotient_range_comp`. This is the case $`N = \top` of
+{name}`TauCeti.length_quotient_comap_subtype_map_comp_le`. -/
 theorem length_quotient_range_comp_le (φ ψ : M →ₗ[A] M) :
     Module.length A (M ⧸ LinearMap.range (φ ∘ₗ ψ)) ≤
       Module.length A (M ⧸ LinearMap.range φ) + Module.length A (M ⧸ LinearMap.range ψ) := by
@@ -153,8 +165,8 @@ theorem length_quotient_range_comp_le (φ ψ : M →ₗ[A] M) :
     length_quotient_comap_subtype_top, Submodule.map_top, Submodule.map_top,
     Submodule.map_top] at h
 
-/-- **Cokernel length of a product.** For a list `l` of endomorphisms of `M`, the cokernel of
-their product has length at most the sum of the lengths of their cokernels, in `ℕ∞`. -/
+/-- *Cokernel length of a product.* For a list {lean}`l` of endomorphisms of {lean}`M`, the cokernel
+of their product has length at most the sum of the lengths of their cokernels, in {lean}`ℕ∞`. -/
 theorem length_quotient_range_list_prod_le (l : List (Module.End A M)) :
     Module.length A (M ⧸ LinearMap.range l.prod) ≤
       (l.map fun φ ↦ Module.length A (M ⧸ LinearMap.range φ)).sum := by
@@ -165,8 +177,9 @@ theorem length_quotient_range_list_prod_le (l : List (Module.End A M)) :
   funext φ
   rw [Submodule.map_top]
 
-/-- **Cokernel length of a power.** For an endomorphism `φ` of `M` and `m : ℕ`,
-`length (M ⧸ φ ^ m (M)) ≤ m * length (M ⧸ φ(M))` in `ℕ∞`. -/
+/-- *Cokernel length of a power.* For an endomorphism {lean}`φ` of {lean}`M` and $`m : \mathbb{N}`,
+$`\operatorname{length}(M / \varphi^m(M)) \le m \cdot \operatorname{length}(M / \varphi(M))` in
+{lean}`ℕ∞`. -/
 theorem length_quotient_range_pow_le (φ : Module.End A M) (m : ℕ) :
     Module.length A (M ⧸ LinearMap.range (φ ^ m)) ≤
       m * Module.length A (M ⧸ LinearMap.range φ) := by
@@ -174,9 +187,10 @@ theorem length_quotient_range_pow_le (φ : Module.End A M) (m : ℕ) :
   rwa [length_quotient_comap_subtype_top, length_quotient_comap_subtype_top, Submodule.map_top,
     Submodule.map_top] at h
 
-/-- **Cokernel length is insensitive to finite-length enlargement.** Let `φ` be an injective
-endomorphism of `M` and `N` a submodule with `φ(N) ⊆ N` and `M ⧸ N` of finite length. Then the
-cokernels of `φ` on `N` and on `M` have the same length. -/
+/-- *Cokernel length is insensitive to finite-length enlargement.* Let {lean}`φ` be an injective
+endomorphism of {lean}`M` and {lean}`N` a submodule with $`\varphi(N) \subseteq N` and $`M / N` of
+finite length. Then the cokernels of {lean}`φ` on {lean}`N` and on {lean}`M` have the same length.
+-/
 theorem length_quotient_range_restrict {φ : M →ₗ[A] M} (hφ : Function.Injective φ)
     {N : Submodule A M} (h : ∀ x ∈ N, φ x ∈ N) (hN : IsFiniteLength A (M ⧸ N)) :
     Module.length A (↥N ⧸ LinearMap.range (φ.restrict h)) =
@@ -192,9 +206,10 @@ theorem length_quotient_range_restrict {φ : M →ₗ[A] M} (hφ : Function.Inje
   have hfin : Module.length A (M ⧸ N) ≠ ⊤ := Module.length_ne_top_iff.2 hN
   exact (WithTop.add_right_cancel hfin ((add_comm _ _).trans h₁)).symm
 
-/-- **Cokernel length through a quotient.** Let `p : M → L` be surjective with kernel of finite
-length, and let `f` on `M` lie over an injective `g` on `L` (`p ∘ f = g ∘ p`). Then the cokernel of
-`f` has the length of its kernel plus that of the cokernel of `g`. -/
+/-- *Cokernel length through a quotient.* Let $`p : M \to L` be surjective with kernel of finite
+length, and let {lean}`f` on {lean}`M` lie over an injective {lean}`g` on {lean}`L`
+($`p \circ f = g \circ p`). Then the cokernel of {lean}`f` has the length of its kernel plus that of
+the cokernel of {lean}`g`. -/
 theorem length_quotient_range_eq_length_ker_add_of_comp_eq {L : Type*} [AddCommGroup L]
     [Module A L] {f : M →ₗ[A] M} {g : L →ₗ[A] L} {p : M →ₗ[A] L} (hp : Function.Surjective p)
     (hg : Function.Injective g) (hpf : p ∘ₗ f = g ∘ₗ p)
@@ -255,8 +270,9 @@ section Scalar
 
 variable {A M : Type*} [CommRing A] [AddCommGroup M] [Module A M]
 
-/-- Multiplication by `a` on `Aⁿ` has cokernel `(A ⧸ aA)ⁿ`, of length `n * ord_A a`: it is the
-diagonal matrix with constant entry `a` (`Matrix.length_quotient_range_diagonal_mulVecLin`). -/
+/-- Multiplication by {lean}`a` on $`A^n` has cokernel $`(A / aA)^n`, of length
+$`n \cdot \operatorname{ord}_A a`: it is the diagonal matrix with constant entry {lean}`a`
+({name}`Matrix.length_quotient_range_diagonal_mulVecLin`). -/
 theorem length_quotient_lsmul_pi (ι : Type*) [Fintype ι] (a : A) :
     Module.length A ((ι → A) ⧸ LinearMap.range (LinearMap.lsmul A (ι → A) a)) =
       Fintype.card ι * Ring.ord A a := by
@@ -266,10 +282,11 @@ theorem length_quotient_lsmul_pi (ι : Type*) [Fintype ι] (a : A) :
   rw [hdiag, Matrix.length_quotient_range_diagonal_mulVecLin, Finset.sum_const,
     Finset.card_univ, nsmul_eq_mul]
 
-/-- **The length of `I ⧸ aI` for an ideal `I`.** For an ideal `I` with `A ⧸ I` of finite length
-and a non-zero-divisor `a`, `length (I ⧸ aI)` is the order of vanishing `Ring.ord A a`, which is
-by definition `length (A ⧸ aA)`: the cokernel of multiplication by `a` does not change when `A` is
-replaced by `I` (`TauCeti.length_quotient_range_restrict`). -/
+/-- *The length of $`I / aI` for an ideal {lean}`I`.* For an ideal {lean}`I` with $`A / I` of finite
+length and a non-zero-divisor {lean}`a`, $`\operatorname{length}(I / aI)` is the order of vanishing
+{lean}`Ring.ord A a`, which is by definition $`\operatorname{length}(A / aA)`: the cokernel of
+multiplication by {lean}`a` does not change when {lean}`A` is replaced by {lean}`I`
+({name}`TauCeti.length_quotient_range_restrict`). -/
 theorem length_quotient_lsmul_ideal_eq_ord (I : Ideal A) (hI : IsFiniteLength A (A ⧸ I)) (a : A)
     (ha : a ∈ nonZeroDivisors A) :
     Module.length A (↥I ⧸ LinearMap.range (LinearMap.lsmul A ↥I a)) = Ring.ord A a := by
@@ -285,9 +302,9 @@ theorem length_quotient_lsmul_ideal_eq_ord (I : Ideal A) (hI : IsFiniteLength A 
 
 variable [IsDomain A] [Module.IsTorsionFree A M]
 
-/-- **Cokernel length of a scalar.** Over a Noetherian domain `A` of dimension at most one,
-multiplication by a nonzero `a` on a finitely generated torsion-free module `M` has cokernel of
-length `rank_A M * ord_A a`. -/
+/-- *Cokernel length of a scalar.* Over a Noetherian domain {lean}`A` of dimension at most one,
+multiplication by a nonzero {lean}`a` on a finitely generated torsion-free module {lean}`M` has
+cokernel of length $`\operatorname{rank}_A M \cdot \operatorname{ord}_A a`. -/
 theorem length_quotient_lsmul_eq_finrank_mul_ord [IsNoetherianRing A] [Ring.KrullDimLE 1 A]
     [Module.Finite A M] {a : A} (ha : a ≠ 0) :
     Module.length A (M ⧸ LinearMap.range (LinearMap.lsmul A M a)) =
@@ -310,10 +327,12 @@ theorem length_quotient_lsmul_eq_finrank_mul_ord [IsNoetherianRing A] [Ring.Krul
     length_quotient_lsmul_congr (Module.Basis.span hv).equivFun,
     length_quotient_lsmul_pi (Fin n) a, hrank, Fintype.card_fin]
 
-/-- **Colength of a submodule containing `aM`.** Over a Noetherian domain `A` of dimension at most
-one, let `M` be a finitely generated torsion-free module, `a ≠ 0` and `T` a submodule with
-`a • x ∈ T` for every `x : M`. Then `length (M ⧸ T) ≤ rank_A M * ord_A a` in `ℕ∞`: `M ⧸ T` is a
-quotient of `M ⧸ aM` (`TauCeti.length_quotient_lsmul_eq_finrank_mul_ord`). -/
+/-- *Colength of a submodule containing $`aM`.* Over a Noetherian domain {lean}`A` of dimension at
+most one, let {lean}`M` be a finitely generated torsion-free module, $`a \ne 0` and {lean}`T` a
+submodule with $`a \cdot x \in T` for every $`x : M`. Then
+$`\operatorname{length}(M / T) \le \operatorname{rank}_A M \cdot \operatorname{ord}_A a` in
+{lean}`ℕ∞`: $`M / T` is a quotient of $`M / aM`
+({name}`TauCeti.length_quotient_lsmul_eq_finrank_mul_ord`). -/
 theorem length_quotient_le_finrank_mul_ord [IsNoetherianRing A] [Ring.KrullDimLE 1 A]
     [Module.Finite A M] {a : A} (ha : a ≠ 0) {T : Submodule A M} (hT : ∀ x : M, a • x ∈ T) :
     Module.length A (M ⧸ T) ≤ Module.finrank A M * Ring.ord A a := by
@@ -322,10 +341,11 @@ theorem length_quotient_le_finrank_mul_ord [IsNoetherianRing A] [Ring.KrullDimLE
   rintro _ ⟨x, rfl⟩
   exact hT x
 
-/-- **The sandwich bound.** Over a principal ideal domain `A` with an irreducible element `ϖ`, let
-`M` be a finitely generated torsion-free module and `T` a submodule with `ϖ ^ e • x ∈ T` for every
-`x : M`. Then `length (M ⧸ T) ≤ e * rank_A M` in `ℕ∞`: this is
-`TauCeti.length_quotient_le_finrank_mul_ord` with `ord_A (ϖ ^ e) = e`. -/
+/-- *The sandwich bound.* Over a principal ideal domain {lean}`A` with an irreducible element
+{lean}`ϖ`, let {lean}`M` be a finitely generated torsion-free module and {lean}`T` a submodule with
+$`\varpi^e \cdot x \in T` for every $`x : M`. Then
+$`\operatorname{length}(M / T) \le e \cdot \operatorname{rank}_A M` in {lean}`ℕ∞`: this is
+{name}`TauCeti.length_quotient_le_finrank_mul_ord` with $`\operatorname{ord}_A (\varpi^e) = e`. -/
 theorem length_quotient_le_mul_finrank [IsPrincipalIdealRing A] [Module.Finite A M] {ϖ : A}
     (hϖ : Irreducible ϖ) {e : ℕ} {T : Submodule A M} (hT : ∀ x : M, ϖ ^ e • x ∈ T) :
     Module.length A (M ⧸ T) ≤ e * Module.finrank A M := by

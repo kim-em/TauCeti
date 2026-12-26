@@ -19,42 +19,49 @@ import TauCeti.RingTheory.Jacobson.Int
 import TauCeti.RingTheory.KrullDimension.FiniteType
 import TauCeti.RingTheory.KrullDimension.Localization
 import TauCeti.RingTheory.Localization.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Krull dimension of finitely generated domains over `ℤ`
+# Krull dimension of finitely generated domains over $`\mathbb{Z}`
 
-Let `A` be a finitely generated `ℤ`-algebra that is a domain, with fraction field `K`. Then the
-Krull dimension of `A` is the Kronecker dimension of `K`: its transcendence degree over the prime
-field, plus one in characteristic zero. For instance `ℤ` and `𝔽_p[t]` have dimension one, and
-`ℤ[t]` has dimension two. In particular, the Kronecker dimension of a finitely generated field is
-the Krull dimension of every finitely generated subring with fraction field `K`.
+Let $`A` be a finitely generated $`\mathbb{Z}`-algebra that is a domain, with fraction field $`K`.
+Then the Krull dimension of $`A` is the Kronecker dimension of $`K`: its transcendence degree over
+the prime field, plus one in characteristic zero. For instance $`\mathbb{Z}` and $`\mathbb{F}_p[t]`
+have dimension one, and $`\mathbb{Z}[t]` has dimension two. In particular, the Kronecker dimension
+of a finitely generated field is the Krull dimension of every finitely generated subring with
+fraction field $`K`.
 
-In positive characteristic `p`, the ring `A` is a finitely generated algebra over the field
-`ZMod p`, and this is the dimension theory of finitely generated algebras over a field.
+In positive characteristic $`p`, the ring $`A` is a finitely generated algebra over the field
+{forward_lean}`ZMod p`, and this is the dimension theory of finitely generated algebras over a
+field.
 
-In characteristic zero, write `t` for the transcendence degree of `K` over `ℚ`. Every maximal
-ideal `m` of `A` has finite residue field, so it contains a prime number `p`.
-* The localization `A[1/n : n ≠ 0]` is a finitely generated `ℚ`-algebra with fraction field `K`,
-  hence of dimension `t`. A maximal chain of primes in it contracts to a chain in `A` whose top
-  is not maximal, since it contains no prime number; so `dim A ≥ t + 1`.
-* By Krull's principal ideal theorem `ht m ≤ dim (A ⧸ (p)) + 1`. The ring `A ⧸ (p)` is a
-  finitely generated `ZMod p`-algebra, so its dimension is at most its transcendence degree over
-  `ZMod p`, and reduction modulo `p` does not increase transcendence degree
-  (`TauCeti.trdeg_quotient_span_natCast_le`); so `ht m ≤ t + 1`.
+In characteristic zero, write $`t` for the transcendence degree of $`K` over $`\mathbb{Q}`. Every
+maximal ideal $`m` of $`A` has finite residue field, so it contains a prime number $`p`.
+* The localization $`A[1/n : n \ne 0]` is a finitely generated $`\mathbb{Q}`-algebra with fraction
+  field $`K`, hence of dimension $`t`. A maximal chain of primes in it contracts to a chain in $`A`
+  whose top is not maximal, since it contains no prime number; so $`\dim A \ge t + 1`.
+* By Krull's principal ideal theorem $`ht m \le \dim (A / (p)) + 1`. The ring $`A / (p)` is a
+  finitely generated {forward_lean}`ZMod p`-algebra, so its dimension is at most its transcendence
+  degree over {forward_lean}`ZMod p`, and reduction modulo $`p` does not increase transcendence
+  degree ({name}`TauCeti.trdeg_quotient_span_natCast_le`); so $`ht m \le t + 1`.
 
 ## Main results
 
-* `TauCeti.ringKrullDim_le_toENat_trdeg_int_add_one`: a finitely generated domain over `ℤ` of
-  characteristic zero has dimension at most `trdeg ℤ A + 1`.
-* `TauCeti.ringKrullDim_eq_toNat_kroneckerDimension`: a finitely generated `ℤ`-algebra with
-  fraction field `K` has Krull dimension the Kronecker dimension of `K`.
+* {forward}`TauCeti.ringKrullDim_le_toENat_trdeg_int_add_one`: a finitely generated domain over
+  $`\mathbb{Z}` of characteristic zero has dimension at most
+  $`\operatorname{trdeg}(\mathbb{Z}, A) + 1`.
+* {forward}`TauCeti.ringKrullDim_eq_toNat_kroneckerDimension`: a finitely generated
+  $`\mathbb{Z}`-algebra with fraction field $`K` has Krull dimension the Kronecker dimension of
+  $`K`.
 
 ## References
 
 * M. Aschenbrenner, A. Khélif, E. Naziazeno and T. Scanlon, *The logical complexity of finitely
   generated commutative rings*, Int. Math. Res. Not. IMRN (2020), no. 1, 112–166, §3.1,
   [arXiv:1610.04768](https://arxiv.org/abs/1610.04768).
-* H. Matsumura, *Commutative Ring Theory*, Cambridge Stud. Adv. Math. **8**, Theorem 15.5 and
+* H. Matsumura, _Commutative Ring Theory_, Cambridge Stud. Adv. Math. *8*, Theorem 15.5 and
   Theorem 15.6 (the dimension formula over a Noetherian base).
 -/
 
@@ -69,7 +76,7 @@ namespace TauCeti
 variable (A : Type u) (K : Type v) [CommRing A] [Field K] [Algebra A K]
   [FiniteType ℤ A] [IsFractionRing A K]
 
-/-- The positive-characteristic case of `ringKrullDim_eq_toNat_kroneckerDimension`. -/
+/-- The positive-characteristic case of {forward}`ringKrullDim_eq_toNat_kroneckerDimension`. -/
 private theorem ringKrullDim_eq_toNat_kroneckerDimension_of_ringChar_ne_zero
     (h : ringChar K ≠ 0) : ringKrullDim A = (kroneckerDimension K).toNat := by
   -- `A` is a finitely generated algebra over the field `ZMod p`.
@@ -84,8 +91,8 @@ private theorem ringKrullDim_eq_toNat_kroneckerDimension_of_ringChar_ne_zero
   rw [ringKrullDim_eq_toNat_trdeg_of_isFractionRing (ZMod p) A K,
     kroneckerDimension_eq_trdeg_zmod p K]
 
-/-- In characteristic zero, the Krull dimension of `A` is at least one more than the
-transcendence degree of `K` over `ℚ`. -/
+/-- In characteristic zero, the Krull dimension of {lean}`A` is at least one more than the
+transcendence degree of {lean}`K` over $`\mathbb{Q}`. -/
 private theorem toNat_trdeg_rat_add_one_le [CharZero K] :
     ((trdeg ℚ K).toNat + 1 : WithBot ℕ∞) ≤ ringKrullDim A := by
   -- The localization of `A` at the nonzero integers is realized as the `ℚ`-subalgebra `S` of `K`
@@ -123,8 +130,8 @@ private theorem toNat_trdeg_rat_add_one_le [CharZero K] :
   exact_mod_cast h
 
 omit [Field K] [Algebra A K] [IsFractionRing A K] in
-/-- A finitely generated domain `A` over `ℤ` of characteristic zero has Krull dimension at most
-one more than its transcendence degree over `ℤ`. -/
+/-- A finitely generated domain {lean}`A` over $`\mathbb{Z}` of characteristic zero has Krull
+dimension at most one more than its transcendence degree over $`\mathbb{Z}`. -/
 theorem ringKrullDim_le_toENat_trdeg_int_add_one [IsDomain A] [CharZero A] :
     ringKrullDim A ≤ (trdeg ℤ A).toENat + 1 := by
   have : IsNoetherianRing A := FiniteType.isNoetherianRing ℤ A
@@ -144,11 +151,11 @@ theorem ringKrullDim_le_toENat_trdeg_int_add_one [IsDomain A] [CharZero A] :
   refine (ringKrullDim_le_toENat_trdeg (ZMod p) _).trans ?_
   exact_mod_cast toENat.monotone' (trdeg_quotient_span_natCast_le hp.one_lt hpA)
 
-/-- **The Krull dimension of a finitely generated domain over `ℤ` is its Kronecker dimension.**
-If `A` is a finitely generated `ℤ`-algebra with fraction field `K`, then the Krull dimension of
-`A` is the Kronecker dimension of `K`: the transcendence degree of `K` over its prime field, plus
-one in characteristic zero. This Kronecker dimension is finite, so `Cardinal.toNat` loses
-nothing. -/
+/-- *The Krull dimension of a finitely generated domain over $`\mathbb{Z}` is its Kronecker
+dimension.* If {lean}`A` is a finitely generated $`\mathbb{Z}`-algebra with fraction field
+{lean}`K`, then the Krull dimension of {lean}`A` is the Kronecker dimension of {lean}`K`: the
+transcendence degree of {lean}`K` over its prime field, plus one in characteristic zero. This
+Kronecker dimension is finite, so {name}`Cardinal.toNat` loses nothing. -/
 theorem ringKrullDim_eq_toNat_kroneckerDimension :
     ringKrullDim A = (kroneckerDimension K).toNat := by
   by_cases h : ringChar K = 0

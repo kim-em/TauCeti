@@ -8,41 +8,49 @@ module
 public import TauCeti.RingTheory.LaurentSeries.Puiseux.AlgClosure
 public import TauCeti.RingTheory.LaurentSeries.Puiseux.Uniformizer
 public import TauCeti.RingTheory.LaurentSeries.Substitution.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Parameter changes act trivially on the Galois group of `K⸨X⸩`
+# Parameter changes act trivially on the Galois group of $`K(\!(X)\!)`
 
-Let `K` be an algebraically closed field of characteristic zero, `F = K⸨X⸩` and `L` an algebraic
-closure of `F`, such as the Puiseux field or Mathlib's `AlgebraicClosure F`. Since `L` is
-algebraically closed, a `K`-algebra automorphism `τ` of `F`, such as the substitution `f ↦ f (φ)`
-of a formal coordinate `φ`, lifts to an automorphism `ρ` of `L`
-(`RingEquiv.exists_ringEquiv_apply_algebraMap`), which is `K`-linear since `τ` is. Since `ρ`
-preserves `F`, conjugation by `ρ` is an automorphism `σ ↦ ρ σ ρ⁻¹` of the Galois group
-`Gal(L/F)`. This file proves that this conjugation
-is the identity whenever `τ` sends the parameter `t` to a uniformizer of `F`: every lift `ρ`
-commutes with every Galois automorphism `σ`. In particular any two lifts of `τ` induce the same
-conjugation, and the identification of `Gal(L/F)` with the Tate module `lim_n μₙ(K)` is unchanged
-by transport along a change of parameter. For `L = AlgebraicClosure F` the Galois group is the
-absolute Galois group `Field.absoluteGaloisGroup F`.
+Let $`K` be an algebraically closed field of characteristic zero, $`F = K(\!(X)\!)` and $`L` an
+algebraic closure of $`F`, such as the Puiseux field or Mathlib's {name}`AlgebraicClosure` of $`F`.
+Since $`L` is algebraically closed, a $`K`-algebra automorphism $`\tau` of $`F`, such as the
+substitution $`f \mapsto f (\varphi)` of a formal coordinate $`\varphi`, lifts to an automorphism
+$`\rho` of $`L`
+({name (scope := "TauCeti.FieldTheory.IsAlgClosed.Automorphism")}`RingEquiv.exists_ringEquiv_apply_algebraMap`),
+which is $`K`-linear since $`\tau` is. Since $`\rho` preserves $`F`, conjugation by $`\rho` is an
+automorphism $`\sigma \mapsto \rho \sigma \rho^{-1}` of the Galois group $`\operatorname{Gal}(L/F)`.
+This file proves that this conjugation is the identity whenever $`\tau` sends the parameter $`t` to
+a uniformizer of $`F`: every lift $`\rho` commutes with every Galois automorphism $`\sigma`. In
+particular any two lifts of $`\tau` induce the same conjugation, and the identification of
+$`\operatorname{Gal}(L/F)` with the Tate module $`\lim_n \mu_n(K)` is unchanged by transport along a
+change of parameter. For $`L` equal to {name}`AlgebraicClosure` of $`F` the Galois group is the
+absolute Galois group $`\operatorname{absoluteGaloisGroup}(F)`.
 
-The proof first treats the Puiseux field `P`, comparing the characters `θₙ (g) = g (α) / α` of
-`σ` and of `ρ σ ρ⁻¹`. Take the `n`-th root `α = ρ (t ^ (1 / n))` of the uniformizer `π = τ (t)`.
-Since `ρ` fixes the constants `K`, `ρ σ ρ⁻¹` multiplies `α` by the same root of unity by which `σ`
-multiplies `t ^ (1 / n)`. The character `θₙ (ρ σ ρ⁻¹)` does not depend on the uniformizer or on
-its root (`TauCeti.puiseuxField.apply_eq_algebraMap_proj_galEquivTateModule_mul`), so `σ` and
-`ρ σ ρ⁻¹` have the same image in the Tate module `lim_n μₙ(K)`, and hence are equal. A general
-algebraic closure `L` is `F`-isomorphic to `P`, and the statement is transported along such an
-isomorphism.
+The proof first treats the Puiseux field $`P`, comparing the characters
+$`\theta_n (g) = g (\alpha) / \alpha` of $`\sigma` and of $`\rho \sigma \rho^{-1}`. Take the $`n`-th
+root $`\alpha = \rho (t^{1 / n})` of the uniformizer $`\pi = \tau (t)`. Since $`\rho` fixes the
+constants $`K`, $`\rho \sigma \rho^{-1}` multiplies $`\alpha` by the same root of unity by which
+$`\sigma` multiplies $`t^{1 / n}`. The character $`\theta_n(\rho \sigma \rho^{-1})` does not depend
+on the uniformizer or on its root
+({name}`TauCeti.puiseuxField.apply_eq_algebraMap_proj_galEquivTateModule_mul`), so $`\sigma` and
+$`\rho \sigma \rho^{-1}` have the same image in the Tate module $`\lim_n \mu_n(K)`, and hence are
+equal. A general algebraic closure $`L` is $`F`-isomorphic to $`P`, and the statement is transported
+along such an isomorphism.
 
 ## Main results
 
-* `TauCeti.puiseuxField.apply_comm_of_apply_algebraMap`: on an algebraic closure `L` of `F`, a
-  lift `ρ` of a `K`-algebra automorphism of `F` sending `t` to a uniformizer satisfies
-  `ρ (σ x) = σ (ρ x)` for every Galois automorphism `σ` of `L` over `F`.
-* `TauCeti.puiseuxField.commute_toRingEquiv_of_apply_algebraMap`: the same statement as
-  commutation in the group of ring automorphisms of `L`.
-* `TauCeti.puiseuxField.commute_toRingEquiv_of_apply_algebraMap_substAlgEquiv`: lifts of the
-  substitution automorphism of a formal coordinate commute with the Galois group.
+* {forward}`TauCeti.puiseuxField.apply_comm_of_apply_algebraMap`: on an algebraic closure $`L` of
+  $`F`, a lift $`\rho` of a $`K`-algebra automorphism of $`F` sending $`t` to a uniformizer
+  satisfies $`\rho(\sigma(x)) = \sigma(\rho(x))` for every Galois automorphism $`\sigma` of $`L`
+  over $`F`.
+* {forward}`TauCeti.puiseuxField.commute_toRingEquiv_of_apply_algebraMap`: the same statement as
+  commutation in the group of ring automorphisms of $`L`.
+* {forward}`TauCeti.puiseuxField.commute_toRingEquiv_of_apply_algebraMap_substAlgEquiv`: lifts of
+  the substitution automorphism of a formal coordinate commute with the Galois group.
 -/
 
 public section
@@ -53,8 +61,8 @@ namespace TauCeti.puiseuxField
 
 variable {K : Type*} [Field K] [IsAlgClosed K] [CharZero K]
 
-/-- The case of `TauCeti.puiseuxField.apply_comm_of_apply_algebraMap` where the algebraic
-closure is the Puiseux field itself, proved by comparing characters `θₙ`. -/
+/-- The case of {forward}`TauCeti.puiseuxField.apply_comm_of_apply_algebraMap` where the algebraic
+closure is the Puiseux field itself, proved by comparing characters $`\theta_n`. -/
 private theorem apply_comm_of_apply_algebraMap_puiseuxField {τ : K⸨X⸩ ≃ₐ[K] K⸨X⸩}
     (hτ : (τ (HahnSeries.single 1 1)).order = 1) {ρ : puiseuxField K ≃ₐ[K] puiseuxField K}
     (hρ : ∀ f, ρ (algebraMap K⸨X⸩ (puiseuxField K) f) = algebraMap K⸨X⸩ (puiseuxField K) (τ f))
@@ -91,11 +99,12 @@ private theorem apply_comm_of_apply_algebraMap_puiseuxField {τ : K⸨X⸩ ≃�
 
 variable {L : Type*} [Field L] [Algebra K⸨X⸩ L] [IsAlgClosure K⸨X⸩ L]
 
-/-- **Parameter changes commute with the Galois group.** Let `L` be an algebraic closure of
-`K⸨X⸩`, such as the Puiseux field or `AlgebraicClosure K⸨X⸩`, `τ` a `K`-algebra automorphism of
-`K⸨X⸩` sending the parameter `t` to a uniformizer, and `ρ` an automorphism of `L` extending `τ`,
-which is then `K`-linear. Then `ρ` commutes with every Galois automorphism `σ` of `L` over
-`K⸨X⸩`: conjugation by `ρ` is trivial on the Galois group. -/
+/-- *Parameter changes commute with the Galois group.* Let {lean}`L` be an algebraic closure of
+{lean}`K⸨X⸩`, such as the Puiseux field or {lean}`AlgebraicClosure K⸨X⸩`, {lean}`τ` a
+{lean}`K`-algebra automorphism of {lean}`K⸨X⸩` sending the parameter $`t` to a uniformizer, and
+{lean}`ρ` an automorphism of {lean}`L` extending {lean}`τ`, which is then {lean}`K`-linear. Then
+{lean}`ρ` commutes with every Galois automorphism {lean}`σ` of {lean}`L` over {lean}`K⸨X⸩`:
+conjugation by {lean}`ρ` is trivial on the Galois group. -/
 theorem apply_comm_of_apply_algebraMap {τ : K⸨X⸩ ≃ₐ[K] K⸨X⸩}
     (hτ : (τ (HahnSeries.single 1 1)).order = 1) {ρ : L ≃+* L}
     (hρ : ∀ f, ρ (algebraMap K⸨X⸩ L f) = algebraMap K⸨X⸩ L (τ f)) (σ : Gal(L/K⸨X⸩)) (x : L) :
@@ -119,20 +128,22 @@ theorem apply_comm_of_apply_algebraMap {τ : K⸨X⸩ ≃ₐ[K] K⸨X⸩}
     (e.symm x)
   simpa [ρ', AlgEquiv.autCongr_apply] using h
 
-/-- **Parameter changes commute with the Galois group**, as commutation in the group of ring
-automorphisms of an algebraic closure `L` of `K⸨X⸩`: a lift `ρ` of a `K`-algebra automorphism of
-`K⸨X⸩` sending `t` to a uniformizer commutes with every Galois automorphism over `K⸨X⸩`. For
-`L = AlgebraicClosure K⸨X⸩` these are the elements of `Field.absoluteGaloisGroup K⸨X⸩`, so any two
-lifts induce the same conjugation on it, the identity. -/
+/-- *Parameter changes commute with the Galois group*, as commutation in the group of ring
+automorphisms of an algebraic closure {lean}`L` of {lean}`K⸨X⸩`: a lift {lean}`ρ` of a
+{lean}`K`-algebra automorphism of {lean}`K⸨X⸩` sending $`t` to a uniformizer commutes with every
+Galois automorphism over {lean}`K⸨X⸩`. For {lean}`L` equal to {lean}`AlgebraicClosure K⸨X⸩` these
+are the elements of $`\operatorname{absoluteGaloisGroup}(K(\!(X)\!))`, so any two lifts induce the
+same conjugation on it, the identity.
+-/
 theorem commute_toRingEquiv_of_apply_algebraMap {τ : K⸨X⸩ ≃ₐ[K] K⸨X⸩}
     (hτ : (τ (HahnSeries.single 1 1)).order = 1) {ρ : RingAut L}
     (hρ : ∀ f, ρ (algebraMap K⸨X⸩ L f) = algebraMap K⸨X⸩ L (τ f)) (σ : Gal(L/K⸨X⸩)) :
     Commute ρ σ.toRingEquiv :=
   RingEquiv.ext (apply_comm_of_apply_algebraMap hτ hρ σ)
 
-/-- **Coordinate changes commute with the Galois group.** An automorphism of an algebraic closure
-`L` of `K⸨X⸩` extending the substitution automorphism `f ↦ f (φ)` of a formal coordinate `φ`
-commutes with every Galois automorphism over `K⸨X⸩`. -/
+/-- *Coordinate changes commute with the Galois group.* An automorphism of an algebraic closure
+{lean}`L` of {lean}`K⸨X⸩` extending the substitution automorphism $`f \mapsto f (\varphi)` of a
+formal coordinate {lean}`φ` commutes with every Galois automorphism over {lean}`K⸨X⸩`. -/
 theorem commute_toRingEquiv_of_apply_algebraMap_substAlgEquiv (φ : FormalCoordinate K)
     {ρ : RingAut L}
     (hρ : ∀ f, ρ (algebraMap K⸨X⸩ L f) = algebraMap K⸨X⸩ L (LaurentSeries.substAlgEquiv φ f))

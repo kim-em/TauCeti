@@ -13,32 +13,36 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.LocalProperties.Basic
 import Mathlib.RingTheory.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faithfulness, surjectivity and bijectivity on fibres
 
-For a prime `p` of a commutative ring `R`, the fibre of an `R`-module `M` at `p` is
-`κ(p) ⊗[R] M`, with `κ(p)` the residue field. A linear map into a finite module is surjective iff
-it is surjective on every fibre: the cokernel is finite with zero fibres, so it vanishes by
-Nakayama's lemma (`Module.subsingleton_iff_forall_subsingleton_residueField_tensorProduct`,
-`LinearMap.surjective_iff_forall_surjective_lTensor_residueField`).
+For a prime $`p` of a commutative ring $`R`, the fibre of an $`R`-module $`M` at $`p` is
+$`\kappa(p) \otimes_{R} M`, with $`\kappa(p)` the residue field. A linear map into a finite module
+is surjective iff it is surjective on every fibre: the cokernel is finite with zero fibres, so it
+vanishes by Nakayama's lemma
+({forward}`Module.subsingleton_iff_forall_subsingleton_residueField_tensorProduct`,
+{forward}`LinearMap.surjective_iff_forall_surjective_lTensor_residueField`).
 
 If moreover the target is projective, the same holds for bijectivity
-(`LinearMap.bijective_iff_forall_bijective_lTensor_residueField`): a surjection onto a projective
-module splits, so its kernel is a finite direct summand of the source whose fibres are the kernels
-of the fibre maps. Thus a map between finite projective modules, for instance a bilinear pairing
-read as a map into the dual, is an isomorphism exactly when it is one at every point of
-`Spec R`. In particular a surjection from a finite module onto a projective module is bijective
-when each fibre of its source has dimension at most the corresponding fibre of its target
-(`LinearMap.bijective_of_surjective_of_forall_finrank_residueField_le`).
+({forward}`LinearMap.bijective_iff_forall_bijective_lTensor_residueField`): a surjection onto a
+projective module splits, so its kernel is a finite direct summand of the source whose fibres are
+the kernels of the fibre maps. Thus a map between finite projective modules, for instance a bilinear
+pairing read as a map into the dual, is an isomorphism exactly when it is one at every point of
+$`\operatorname{Spec} R`. In particular a surjection from a finite module onto a projective module
+is bijective when each fibre of its source has dimension at most the corresponding fibre of its
+target ({forward}`LinearMap.bijective_of_surjective_of_forall_finrank_residueField_le`).
 
 Faithfulness is also fibrewise: a finite flat module is faithful exactly when its fibre at every
-prime is nonzero (`Module.faithfulSMul_iff_forall_finrank_residueField_pos`). One direction holds
-for every finite module: the support of a finite module is the zero locus of its annihilator, so a
-faithful module has full support, and by Nakayama's lemma its fibres are nonzero. Conversely, at a
-maximal ideal `m` the localization `M_m` of a finite flat module is free over the local ring `R_m`,
-and nonzero when the fibre at `m` is, so `R_m` acts faithfully on it; an element of `R` killing `M`
-therefore vanishes in every `R_m`, hence is zero.
+prime is nonzero ({forward}`Module.faithfulSMul_iff_forall_finrank_residueField_pos`). One direction
+holds for every finite module: the support of a finite module is the zero locus of its annihilator,
+so a faithful module has full support, and by Nakayama's lemma its fibres are nonzero. Conversely,
+at a maximal ideal $`m` the localization $`M_m` of a finite flat module is free over the local ring
+$`R_m`, and nonzero when the fibre at $`m` is, so $`R_m` acts faithfully on it; an element of $`R`
+killing $`M` therefore vanishes in every $`R_m`, hence is zero.
 
 ## References
 
@@ -61,7 +65,8 @@ theorem subsingleton_iff_forall_subsingleton_residueField_tensorProduct [Module.
   rw [mem_support_iff_nontrivial_residueField_tensorProduct] at hp
   exact not_nontrivial_iff_subsingleton.mpr (h p) hp
 
-/-- A faithful finite module has nonzero fibre `κ(p) ⊗[R] M` at every prime `p`. -/
+/-- A faithful finite module has nonzero fibre $`\kappa(p) \otimes_{R} M` at every prime {lean}`p`.
+-/
 theorem finrank_residueField_pos_of_faithfulSMul [Module.Finite R M] [FaithfulSMul R M]
     (p : PrimeSpectrum R) :
     0 < finrank p.asIdeal.ResidueField (p.asIdeal.ResidueField ⊗[R] M) := by
@@ -92,8 +97,8 @@ theorem faithfulSMul_of_forall_finrank_residueField_pos [Module.Finite R M] [Mod
   | h m s =>
     simp [LocalizedModule.smul'_mk, hr]
 
-/-- **Faithfulness is fibrewise.** A finite flat module over a commutative ring is faithful iff
-its fibre `κ(p) ⊗[R] M` at every prime `p` is nonzero. -/
+/-- *Faithfulness is fibrewise.* A finite flat module over a commutative ring is faithful iff
+its fibre $`\kappa(p) \otimes_{R} M` at every prime $`p` is nonzero. -/
 theorem faithfulSMul_iff_forall_finrank_residueField_pos [Module.Finite R M] [Module.Flat R M] :
     FaithfulSMul R M ↔ ∀ p : PrimeSpectrum R,
       0 < finrank p.asIdeal.ResidueField (p.asIdeal.ResidueField ⊗[R] M) :=

@@ -10,23 +10,27 @@ public import Mathlib.RingTheory.Noetherian.Defs
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Tactic.LinearCombination
 import TauCeti.RingTheory.LocalRing.MaximalIdeal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roots of units in a finite extension with trivial residue extension
 
-Let `R → S` be a local homomorphism of local rings with `R` Noetherian and `S` finite over `R`,
-and suppose the residue field extension is trivial. If `n` is invertible in `R`, then every
-`n`-th root in `S` of a unit of `R` already lies in `R`.
+Let $`R \to S` be a local homomorphism of local rings with $`R` Noetherian and $`S` finite over
+$`R`, and suppose the residue field extension is trivial. If $`n` is invertible in $`R`, then every
+$`n`-th root in $`S` of a unit of $`R` already lies in $`R`.
 
 For instance, a totally ramified finite extension of a discrete valuation ring contains no roots
 of unity of order prime to the residue characteristic beyond those of the base.
 
 ## Main results
 
-* `TauCeti.IsLocalRing.algebraMap_sub_pow_dvd_sub_algebraMap_of_pow_eq`: if `c ∈ R` is congruent
-  modulo `𝔪(S)` to an `n`-th root `s` of a unit `u` of `R`, then `u - cⁿ` divides `s - c`.
-* `TauCeti.IsLocalRing.mem_range_algebraMap_of_pow_eq_of_isUnit`: an `n`-th root of a unit of
-  `R`, with `n` invertible in `R`, lies in the image of `R`.
+* {forward}`TauCeti.IsLocalRing.algebraMap_sub_pow_dvd_sub_algebraMap_of_pow_eq`: if $`c \in R` is
+  congruent modulo $`\mathfrak{m}(S)` to an $`n`-th root $`s` of a unit $`u` of $`R`, then
+  $`u - c^n` divides $`s - c`.
+* {forward}`TauCeti.IsLocalRing.mem_range_algebraMap_of_pow_eq_of_isUnit`: an $`n`-th root of a unit
+  of $`R`, with $`n` invertible in $`R`, lies in the image of $`R`.
 -/
 
 public section
@@ -39,9 +43,10 @@ variable {R S : Type*} [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S]
   [Algebra R S] [IsLocalHom (algebraMap R S)]
 
 omit [IsLocalRing R] [IsLocalHom (algebraMap R S)] in
-/-- **Approximating roots of units in a local algebra.** Let `S` be a local `R`-algebra, `n` be
-invertible in `R`, and `s ∈ S` be an `n`-th root of a unit `u` of `R`. If `c ∈ R` is congruent to
-`s` modulo `𝔪(S)`, then `u - cⁿ` divides `s - c` in `S`. -/
+/-- *Approximating roots of units in a local algebra.* Let {lean}`S` be a local {lean}`R`-algebra,
+{lean}`n` be invertible in {lean}`R`, and $`s \in S` be an {lean}`n`-th root of a unit {lean}`u` of
+{lean}`R`. If $`c \in R` is congruent to {lean}`s` modulo $`\mathfrak{m}(S)`, then $`u - c^n`
+divides $`s - c` in {lean}`S`. -/
 theorem algebraMap_sub_pow_dvd_sub_algebraMap_of_pow_eq {n : ℕ} (hn : IsUnit (n : R)) {u : R}
     (hu : IsUnit u) {s : S} (hs : s ^ n = algebraMap R S u) {c : R}
     (hc : s - algebraMap R S c ∈ maximalIdeal S) :
@@ -61,10 +66,10 @@ theorem algebraMap_sub_pow_dvd_sub_algebraMap_of_pow_eq {n : ℕ} (hn : IsUnit (
       ((hsu.map _).pow _)
   exact ⟨↑hQu.unit⁻¹, by rw [← hQ, mul_comm Q, mul_assoc, hQu.mul_val_inv, mul_one]⟩
 
-/-- **Roots of units descend along a finite extension with trivial residue extension.** Let
-`R → S` be a local homomorphism of local rings, with `R` Noetherian, `S` finite over `R`, and
-trivial residue field extension. If `n` is invertible in `R`, then every `n`-th root in `S` of a
-unit of `R` lies in the image of `R`. -/
+/-- *Roots of units descend along a finite extension with trivial residue extension.* Let $`R \to S`
+be a local homomorphism of local rings, with {lean}`R` Noetherian, {lean}`S` finite over {lean}`R`,
+and trivial residue field extension. If {lean}`n` is invertible in {lean}`R`, then every
+{lean}`n`-th root in {lean}`S` of a unit of {lean}`R` lies in the image of {lean}`R`. -/
 theorem mem_range_algebraMap_of_pow_eq_of_isUnit [IsNoetherianRing R] [Module.Finite R S]
     (hres : Function.Surjective (algebraMap (ResidueField R) (ResidueField S))) {n : ℕ}
     (hn : IsUnit (n : R)) {u : R} (hu : IsUnit u) {s : S} (hs : s ^ n = algebraMap R S u) :

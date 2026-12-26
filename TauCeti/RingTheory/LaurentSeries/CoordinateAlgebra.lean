@@ -10,98 +10,108 @@ public import Mathlib.RingTheory.LaurentSeries
 public import TauCeti.Algebra.MvPolynomial.Rename
 public import Mathlib.Topology.Algebra.Algebra
 public import TauCeti.RingTheory.TowerLimit.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coordinate algebra of tuples of Laurent series
 
-Fix a commutative ring `k` and an index type `ι`. A tuple `q = (q_i)_(i : ι)` of Laurent series
-over a commutative `k`-algebra `R` with poles of order at most `N` has the coordinates
-`q_(i,j) = coeff_j(q_i)`, `j ≥ -N`. The ind-affine space of such tuples is the union of the affine
-spaces `(t^(-N) R[[t]])^ι`, whose coordinate algebras are the polynomial algebras
+Fix a commutative ring $`k` and an index type $`\iota`. A tuple $`q = (q_i)_{i : \iota}` of Laurent
+series over a commutative $`k`-algebra $`R` with poles of order at most $`N` has the coordinates
+$`q_{i,j} = \operatorname{coeff}_j(q_i)`, $`j \ge -N`. The ind-affine space of such tuples is the
+union of the affine spaces $`(t^{-N} R[[t]])^{\iota}`, whose coordinate algebras are the polynomial
+algebras
 
-`A_N = k[q_(i,j) : i : ι, j ≥ -N]`
+$`A_N = k[q_{i,j} : i : \iota, j \ge -N]`
 
-(`TauCeti.LaurentCoordinateAlgebra.Stage`). The closed inclusion of the stage `N` into the stage
-`M ≥ N` corresponds to the restriction `A_M → A_N` which sends the coordinates with
-`-M ≤ j < -N` to zero and keeps the others (`TauCeti.LaurentCoordinateAlgebra.stageRestrict`).
-The coordinate algebra of the ind-affine space is the inverse limit
+({forward}`TauCeti.LaurentCoordinateAlgebra.Stage`). The closed inclusion of the stage $`N` into the
+stage $`M \ge N` corresponds to the restriction $`A_M \to A_N` which sends the coordinates with
+$`-M \le j < -N` to zero and keeps the others
+({forward}`TauCeti.LaurentCoordinateAlgebra.stageRestrict`). The coordinate algebra of the
+ind-affine space is the inverse limit
 
-`lim_N A_N`
+$`\lim_N A_N`
 
-of these restrictions (`TauCeti.LaurentCoordinateAlgebra`), the algebra of compatible sequences
-of polynomials, with the projections `proj N` to the stages. It is the limit of a tower of rings
-in the sense of `TauCeti.IsRingTowerLimit`, every projection is surjective, so each stage is the
-quotient of the limit by the kernel of its projection, and its topology is the inverse-limit
-topology for discrete stages: the kernels of the projections form a basis of neighbourhoods of
-zero, and it is a complete Hausdorff topological ring. These topological facts are instances of the
-general results for limits of towers of discrete rings in `TauCeti.RingTheory.TowerLimit.Topology`.
+of these restrictions ({forward}`TauCeti.LaurentCoordinateAlgebra`), the algebra of compatible
+sequences of polynomials, with the projections {forward}`TauCeti.LaurentCoordinateAlgebra.proj` at
+$`N` to the stages. It is the limit of a tower of rings in the sense of
+{name}`TauCeti.IsRingTowerLimit`, every projection is surjective, so each stage is the quotient of
+the limit by the kernel of its projection, and its topology is the inverse-limit topology for
+discrete stages: the kernels of the projections form a basis of neighbourhoods of zero, and it is a
+complete Hausdorff topological ring. These topological facts are instances of the general results
+for limits of towers of discrete rings in {module}`TauCeti.RingTheory.TowerLimit.Topology`.
 
-Each coordinate `q_(i,j)`, for every integer `j`, is an element of the limit
-(`TauCeti.LaurentCoordinateAlgebra.coord`), whose image in the stage `N` is the variable
-`q_(i,j)` when `j ≥ -N` and zero otherwise. A compatible sequence may involve infinitely many
-coordinates: the sequence whose image in the stage `N` is `∑_(-N ≤ j < 0) q_(i,j)` is compatible,
-and it is not a polynomial in finitely many coordinates.
+Each coordinate $`q_{i,j}`, for every integer $`j`, is an element of the limit
+({forward}`TauCeti.LaurentCoordinateAlgebra.coord`), whose image in the stage $`N` is the variable
+$`q_{i,j}` when $`j \ge -N` and zero otherwise. A compatible sequence may involve infinitely many
+coordinates: the sequence whose image in the stage $`N` is $`\sum_{-N \le j < 0} q_{i,j}` is
+compatible, and it is not a polynomial in finitely many coordinates.
 
-**Evaluation.** A tuple `q` of Laurent series over `R` whose poles are bounded by `N`
-(`TauCeti.LaurentCoordinateAlgebra.IsPoleBound`) defines the character
-`eval_q : lim_N A_N → R` obtained by projecting to the stage `N` and substituting
-`q_(i,j) ↦ coeff_j(q_i)` (`TauCeti.LaurentCoordinateAlgebra.eval`). It is independent of the
-admissible `N` (`TauCeti.LaurentCoordinateAlgebra.eval_eq_comp`), takes the value `coeff_j(q_i)` at
-every coordinate `q_(i,j)` (`TauCeti.LaurentCoordinateAlgebra.eval_coord`), kills the kernel of the
-projection to every admissible stage, and is natural in `R`
-(`TauCeti.LaurentCoordinateAlgebra.eval_map`). A finite tuple always has a common pole bound
-(`TauCeti.LaurentCoordinateAlgebra.exists_isPoleBound`).
+*Evaluation.* A tuple $`q` of Laurent series over $`R` whose poles are bounded by $`N`
+({forward}`TauCeti.LaurentCoordinateAlgebra.IsPoleBound`) defines the character
+$`\operatorname{eval}_q : \lim_N A_N \to R` obtained by projecting to the stage $`N` and
+substituting $`q_{i,j} \mapsto \operatorname{coeff}_j(q_i)`
+({forward}`TauCeti.LaurentCoordinateAlgebra.eval`). It is independent of the admissible $`N`
+({forward}`TauCeti.LaurentCoordinateAlgebra.eval_eq_comp`), takes the value
+$`\operatorname{coeff}_j(q_i)` at every coordinate $`q_{i,j}`
+({forward}`TauCeti.LaurentCoordinateAlgebra.eval_coord`), kills the kernel of the projection to
+every admissible stage, and is natural in $`R`
+({forward}`TauCeti.LaurentCoordinateAlgebra.eval_map`). A finite tuple always has a common pole
+bound ({forward}`TauCeti.LaurentCoordinateAlgebra.exists_isPoleBound`).
 
-**Continuous characters.** An additive map from the coordinate algebra to a discrete group, for
-instance a character with values in a discrete `k`-algebra `R`, is continuous exactly when it kills
-the kernel of some projection
-(`TauCeti.LaurentCoordinateAlgebra.continuous_iff_exists_proj_eq_zero`). For finite `ι` the
-evaluations are then exactly the continuous characters: `q ↦ eval_q` is a bijection from the
-`ι`-tuples of Laurent series over `R` onto the continuous `k`-algebra maps to `R`
-(`TauCeti.LaurentCoordinateAlgebra.continuousCharacterEquiv`). This is the sense in which the
-topological algebra `lim_N A_N` represents the ind-affine space of Laurent tuples on discrete test
-algebras.
+*Continuous characters.* An additive map from the coordinate algebra to a discrete group, for
+instance a character with values in a discrete $`k`-algebra $`R`, is continuous exactly when it
+kills the kernel of some projection
+({forward}`TauCeti.LaurentCoordinateAlgebra.continuous_iff_exists_proj_eq_zero`). For finite
+$`\iota` the evaluations are then exactly the continuous characters:
+$`q \mapsto \operatorname{eval}_q` is a bijection from the $`\iota`-tuples of Laurent series over
+$`R` onto the continuous $`k`-algebra maps to $`R`
+({forward}`TauCeti.LaurentCoordinateAlgebra.continuousCharacterEquiv`). This is the sense in which
+the topological algebra $`\lim_N A_N` represents the ind-affine space of Laurent tuples on discrete
+test algebras.
 
-For opers on the punctured disc in Drinfeld–Sokolov coordinates, with `ι` indexing the
+For opers on the punctured disc in Drinfeld–Sokolov coordinates, with $`\iota` indexing the
 coordinates, this is the topological algebra of functions on opers, and evaluation at an oper is
 the character of this algebra attached to that oper.
 
 ## Main definitions
 
-* `TauCeti.LaurentCoordinateAlgebra.Stage`: the polynomial algebra `A_N`.
-* `TauCeti.LaurentCoordinateAlgebra.stageRestrict`: the restriction `A_M → A_N`.
-* `TauCeti.LaurentCoordinateAlgebra`: the inverse limit `lim_N A_N`, with its projections
-  `TauCeti.LaurentCoordinateAlgebra.proj`, coordinates `TauCeti.LaurentCoordinateAlgebra.coord`
-  and its inverse-limit uniform structure.
-* `TauCeti.LaurentCoordinateAlgebra.stageLift`: the polynomial section `A_N → lim_N A_N` of the
-  projection.
-* `TauCeti.LaurentCoordinateAlgebra.quotientKerProjEquiv`: the isomorphism
-  `lim_N A_N ⧸ ker(proj N) ≃ A_N`.
-* `TauCeti.LaurentCoordinateAlgebra.eval`: evaluation at a tuple of Laurent series with bounded
-  poles.
-* `TauCeti.LaurentCoordinateAlgebra.continuousCharacterEquiv`: tuples of Laurent series are the
-  continuous characters.
+* {forward}`TauCeti.LaurentCoordinateAlgebra.Stage`: the polynomial algebra $`A_N`.
+* {forward}`TauCeti.LaurentCoordinateAlgebra.stageRestrict`: the restriction $`A_M \to A_N`.
+* {forward}`TauCeti.LaurentCoordinateAlgebra`: the inverse limit $`\lim_N A_N`, with its projections
+  {forward}`TauCeti.LaurentCoordinateAlgebra.proj`, coordinates
+  {forward}`TauCeti.LaurentCoordinateAlgebra.coord` and its inverse-limit uniform structure.
+* {forward}`TauCeti.LaurentCoordinateAlgebra.stageLift`: the polynomial section
+  $`A_N \to \lim_N A_N` of the projection.
+* {forward}`TauCeti.LaurentCoordinateAlgebra.quotientKerProjEquiv`: the isomorphism
+  $`\lim_N A_N / \ker(\operatorname{proj}(N)) \simeq A_N`.
+* {forward}`TauCeti.LaurentCoordinateAlgebra.eval`: evaluation at a tuple of Laurent series with
+  bounded poles.
+* {forward}`TauCeti.LaurentCoordinateAlgebra.continuousCharacterEquiv`: tuples of Laurent series are
+  the continuous characters.
 
 ## Main results
 
-* `TauCeti.LaurentCoordinateAlgebra.isRingTowerLimit_proj`: the coordinate algebra is the limit of
-  the tower of stages.
-* `TauCeti.LaurentCoordinateAlgebra.proj_surjective`: the projections are surjective.
-* `TauCeti.LaurentCoordinateAlgebra.hasBasis_nhds_zero`: the kernels of the projections form a
-  basis of neighbourhoods of zero.
-* `TauCeti.LaurentCoordinateAlgebra.eval_eq_comp`, `TauCeti.LaurentCoordinateAlgebra.eval_coord`,
-  `TauCeti.LaurentCoordinateAlgebra.eval_map`: evaluation is independent of the admissible stage,
-  is the coefficient on coordinates and is natural in the coefficients.
-* `TauCeti.LaurentCoordinateAlgebra.continuous_iff_exists_proj_eq_zero`: an additive map with
-  discrete values, for instance a character, is continuous exactly when it kills the kernel of some
-  projection.
+* {forward}`TauCeti.LaurentCoordinateAlgebra.isRingTowerLimit_proj`: the coordinate algebra is the
+  limit of the tower of stages.
+* {forward}`TauCeti.LaurentCoordinateAlgebra.proj_surjective`: the projections are surjective.
+* {forward}`TauCeti.LaurentCoordinateAlgebra.hasBasis_nhds_zero`: the kernels of the projections
+  form a basis of neighbourhoods of zero.
+* {forward}`TauCeti.LaurentCoordinateAlgebra.eval_eq_comp`,
+  {forward}`TauCeti.LaurentCoordinateAlgebra.eval_coord`,
+  {forward}`TauCeti.LaurentCoordinateAlgebra.eval_map`: evaluation is independent of the admissible
+  stage, is the coefficient on coordinates and is natural in the coefficients.
+* {forward}`TauCeti.LaurentCoordinateAlgebra.continuous_iff_exists_proj_eq_zero`: an additive map
+  with discrete values, for instance a character, is continuous exactly when it kills the kernel of
+  some projection.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §4.3.1, (4.3-1), for the polynomial
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §4.3.1, (4.3-1), for the polynomial
   algebra of functions on regular opers in Drinfeld–Sokolov coordinates, and Lemma 4.3.5 for the
   completion of the polynomial algebra in all coefficients in which the ideals generated by the
-  coefficients of high pole order form a basis of neighbourhoods of `0`.
+  coefficients of high pole order form a basis of neighbourhoods of $`0`.
 * E. Frenkel and D. Gaitsgory, *Local geometric Langlands correspondence and affine Kac–Moody
   algebras*, Corollary 1.3.2, for the representation of the functor of opers on the punctured
   disc by the ind-scheme of Laurent series with values in the Kostant slice.
@@ -119,21 +129,21 @@ namespace LaurentCoordinateAlgebra
 
 variable (ι k : Type*) [CommRing k]
 
-/-- The coordinates `q_(i,j)` with `j ≥ -N` of a tuple of Laurent series with poles of order at most
-`N`, indexed by `ι`. -/
+/-- The coordinates $`q_{i,j}` with $`j \ge -N` of a tuple of Laurent series with poles of order at
+most {lean}`N`, indexed by {lean}`ι`. -/
 abbrev StageIndex (N : ℕ) : Type _ :=
   {p : ι × ℤ // -(N : ℤ) ≤ p.2}
 
-/-- The coordinate algebra `A_N = k[q_(i,j) : j ≥ -N]` of the `ι`-tuples of Laurent series with
-poles of order at most `N`. -/
+/-- The coordinate algebra $`A_N = k[q_{i,j} : j \ge -N]` of the {lean}`ι`-tuples of Laurent series
+with poles of order at most {lean}`N`. -/
 abbrev Stage (N : ℕ) : Type _ :=
   MvPolynomial (StageIndex ι N) k
 
 variable {ι k}
 
 variable (ι) in
-/-- For `N ≤ M`, the coordinates allowed at the stage `N` are among those allowed at the stage
-`M`. -/
+/-- For $`N \le M`, the coordinates allowed at the stage {lean}`N` are among those allowed at the
+stage {lean}`M`. -/
 def stageInclusion {N M : ℕ} (h : N ≤ M) : StageIndex ι N ↪ StageIndex ι M :=
   Subtype.impEmbedding _ _ fun _ hp ↦ by omega
 
@@ -142,10 +152,10 @@ theorem coe_stageInclusion {N M : ℕ} (h : N ≤ M) (p : StageIndex ι N) :
     (stageInclusion ι h p : ι × ℤ) = p :=
   (rfl)
 
-/-- The restriction `A_M → A_N` of coordinate algebras for `N ≤ M`, dual to the inclusion of the
-tuples with poles of order at most `N` among those with poles of order at most `M`: it keeps the
-coordinates `q_(i,j)` with `j ≥ -N` and sends the others to zero. It is
-`MvPolynomial.killCompl` along `TauCeti.LaurentCoordinateAlgebra.stageInclusion`. -/
+/-- The restriction $`A_M \to A_N` of coordinate algebras for $`N \le M`, dual to the inclusion of
+the tuples with poles of order at most {lean}`N` among those with poles of order at most {lean}`M`:
+it keeps the coordinates $`q_{i,j}` with $`j \ge -N` and sends the others to zero. It is
+{name}`MvPolynomial.killCompl` along {name}`TauCeti.LaurentCoordinateAlgebra.stageInclusion`. -/
 def stageRestrict {N M : ℕ} (h : N ≤ M) : Stage ι k M →ₐ[k] Stage ι k N :=
   killCompl (stageInclusion ι h).injective
 
@@ -173,7 +183,8 @@ theorem stageRestrict_refl (N : ℕ) :
     stageRestrict (ι := ι) (k := k) (le_refl N) = AlgHom.id k _ :=
   algHom_ext fun p ↦ by simp [stageRestrict_X_of_le _ p p.property]
 
-/-- Restricting from `M` to `L` and then to `N ≤ L` is restricting from `M` to `N`. -/
+/-- Restricting from {lean}`M` to {lean}`L` and then to $`N \le L` is restricting from {lean}`M` to
+{lean}`N`. -/
 theorem stageRestrict_comp_stageRestrict {N L M : ℕ} (hNL : N ≤ L) (hLM : L ≤ M) :
     (stageRestrict (ι := ι) (k := k) hNL).comp (stageRestrict hLM) =
       stageRestrict (hNL.trans hLM) := by
@@ -193,15 +204,15 @@ theorem stageRestrict_stageRestrict {N L M : ℕ} (hNL : N ≤ L) (hLM : L ≤ M
     stageRestrict hNL (stageRestrict hLM x) = stageRestrict (hNL.trans hLM) x :=
   AlgHom.congr_fun (stageRestrict_comp_stageRestrict hNL hLM) x
 
-/-- For `N ≤ M` the restriction `A_M → A_N` is surjective. -/
+/-- For $`N \le M` the restriction $`A_M \to A_N` is surjective. -/
 theorem stageRestrict_surjective {N M : ℕ} (h : N ≤ M) :
     Function.Surjective (stageRestrict (ι := ι) (k := k) h) :=
   fun x ↦ ⟨rename (stageInclusion ι h) x, killCompl_rename_app _ x⟩
 
 variable (ι k) in
-/-- The compatible sequences of polynomials `x_N ∈ A_N`, those with `x_N` the restriction of
-`x_(N+1)` for every `N`, as a subalgebra of `∀ N, A_N`: the subring
-`TauCeti.ringTowerLimit` of the tower of restrictions, which contains the constants. -/
+/-- The compatible sequences of polynomials $`x_N \in A_N`, those with $`x_N` the restriction of
+$`x_{N+1}` for every $`N`, as a subalgebra of $`\forall N,\ A_N`: the subring
+{name}`TauCeti.ringTowerLimit` of the tower of restrictions, which contains the constants. -/
 def compatibleSubalgebra : Subalgebra k (∀ N : ℕ, Stage ι k N) :=
   { (ringTowerLimit fun N ↦ (stageRestrict (ι := ι) (k := k) N.le_succ).toRingHom) with
     algebraMap_mem' r := mem_ringTowerLimit.2 fun N ↦ by simp }
@@ -214,10 +225,10 @@ end LaurentCoordinateAlgebra
 
 variable (ι k : Type*) [CommRing k]
 
-/-- The coordinate algebra `lim_N A_N` of the ind-affine space of `ι`-tuples of Laurent series over
-`k`: the inverse limit of the polynomial algebras `A_N = k[q_(i,j) : j ≥ -N]` along the
-restrictions `A_(N+1) → A_N` killing the coordinates `q_(i,-N-1)`. It carries the inverse-limit
-topology of the discrete stages. -/
+/-- The coordinate algebra $`\lim_N A_N` of the ind-affine space of {lean}`ι`-tuples of Laurent
+series over {lean}`k`: the inverse limit of the polynomial algebras $`A_N = k[q_{i,j} : j \ge -N]`
+along the restrictions $`A_{N+1} \to A_N` killing the coordinates $`q_{i,-N-1}`. It carries the
+inverse-limit topology of the discrete stages. -/
 abbrev LaurentCoordinateAlgebra : Type _ :=
   LaurentCoordinateAlgebra.compatibleSubalgebra ι k
 
@@ -225,7 +236,7 @@ namespace LaurentCoordinateAlgebra
 
 variable {ι k}
 
-/-- The projection `lim_N A_N → A_N` to the stage `N`. -/
+/-- The projection $`\lim_N A_N \to A_N` to the stage {lean}`N`. -/
 def proj (N : ℕ) : LaurentCoordinateAlgebra ι k →ₐ[k] Stage ι k N :=
   (Pi.evalAlgHom k (fun N ↦ Stage ι k N) N).comp (compatibleSubalgebra ι k).val
 
@@ -263,14 +274,14 @@ theorem isRingTowerLimit_proj :
   existsUnique x hx := ⟨⟨x, mem_compatibleSubalgebra.2 hx⟩, fun _ ↦ rfl,
     fun _ hy ↦ ext fun N ↦ hy N⟩
 
-/-- An element killed by the projection to the stage `M` is killed by the projection to every stage
-`N ≤ M`. -/
+/-- An element killed by the projection to the stage {lean}`M` is killed by the projection to every
+stage $`N \le M`. -/
 theorem proj_eq_zero_of_le {N M : ℕ} (h : N ≤ M) {x : LaurentCoordinateAlgebra ι k}
     (hx : proj M x = 0) : proj N x = 0 :=
   (isRingTowerLimit_proj ι k).π_eq_zero_of_le h hx
 
-/-- The coordinate `q_(i,j)`, for any integer `j`: its image in the stage `N` is the variable
-`q_(i,j)` when `j ≥ -N`, and zero otherwise. -/
+/-- The coordinate $`q_{i,j}`, for any integer {lean}`j`: its image in the stage $`N` is the
+variable $`q_{i,j}` when $`j \ge -N`, and zero otherwise. -/
 def coord (i : ι) (j : ℤ) : LaurentCoordinateAlgebra ι k :=
   ⟨fun N ↦ if h : -(N : ℤ) ≤ j then X ⟨(i, j), h⟩ else 0, mem_compatibleSubalgebra.2 fun N ↦ by
     by_cases hN : -(N : ℤ) ≤ j
@@ -294,8 +305,8 @@ theorem proj_coord_of_lt {N : ℕ} (i : ι) {j : ℤ} (h : j < -(N : ℤ)) :
     proj N (coord (k := k) i j) = 0 := by
   simp [not_le.2 h]
 
-/-- The polynomial section `A_N → lim_N A_N` of the projection to the stage `N`, sending the
-variable `q_(i,j)` to the coordinate `q_(i,j)`. -/
+/-- The polynomial section $`A_N \to \lim_N A_N` of the projection to the stage {lean}`N`, sending
+the variable $`q_{i,j}` to the coordinate $`q_{i,j}`. -/
 def stageLift (N : ℕ) : Stage ι k N →ₐ[k] LaurentCoordinateAlgebra ι k :=
   aeval fun p ↦ coord p.val.1 p.val.2
 
@@ -311,11 +322,13 @@ theorem proj_stageLift (N : ℕ) (x : Stage ι k N) : proj N (stageLift N x) = x
     algHom_ext fun p ↦ by simp [proj_coord_of_le _ p.property]
   exact AlgHom.congr_fun this x
 
-/-- The projection `lim_N A_N → A_N` to every stage is surjective, with section `stageLift N`. -/
+/-- The projection $`\lim_N A_N \to A_N` to every stage is surjective, with section
+{lean}`stageLift (ι := ι) (k := k) N`.
+-/
 theorem proj_surjective (N : ℕ) : Function.Surjective (proj (ι := ι) (k := k) N) :=
   fun x ↦ ⟨stageLift N x, proj_stageLift N x⟩
 
-/-- The stage `A_N` is the quotient of the coordinate algebra by the kernel of the projection to
+/-- The stage $`A_N` is the quotient of the coordinate algebra by the kernel of the projection to
 it. -/
 def quotientKerProjEquiv (N : ℕ) :
     (LaurentCoordinateAlgebra ι k ⧸
@@ -350,8 +363,8 @@ section PoleBound
 
 variable {R : Type*} [Zero R]
 
-/-- The natural number `N` bounds the poles of the tuple `q` of Laurent series: every coefficient
-of order below `-N` vanishes. -/
+/-- The natural number {lean}`N` bounds the poles of the tuple {lean}`q` of Laurent series: every
+coefficient of order below $`-N` vanishes. -/
 def IsPoleBound (q : ι → LaurentSeries R) (N : ℕ) : Prop :=
   ∀ i, ∀ j < -(N : ℤ), (q i).coeff j = 0
 
@@ -381,8 +394,8 @@ section Eval
 
 variable {R : Type*} [CommRing R] [Algebra k R]
 
-/-- The evaluation `A_N → R` at a tuple `q` of Laurent series, substituting `coeff_j(q_i)` for the
-variable `q_(i,j)`. -/
+/-- The evaluation $`A_N \to R` at a tuple {lean}`q` of Laurent series, substituting
+$`\operatorname{coeff}_j(q_i)` for the variable $`q_{i,j}`. -/
 def stageEval (q : ι → LaurentSeries R) (N : ℕ) : Stage ι k N →ₐ[k] R :=
   aeval fun p ↦ (q p.val.1).coeff p.val.2
 
@@ -391,8 +404,8 @@ theorem stageEval_X (q : ι → LaurentSeries R) {N : ℕ} (p : StageIndex ι N)
     stageEval (k := k) q N (X p) = (q p.val.1).coeff p.val.2 :=
   aeval_X _ _
 
-/-- If `N` bounds the poles of `q`, evaluating at `q` on the stage `M` factors through the
-restriction to the stage `N`. -/
+/-- If {lean}`N` bounds the poles of {lean}`q`, evaluating at {lean}`q` on the stage {lean}`M`
+factors through the restriction to the stage {lean}`N`. -/
 theorem stageEval_comp_stageRestrict {q : ι → LaurentSeries R} {N M : ℕ} (hN : IsPoleBound q N)
     (h : N ≤ M) : (stageEval (k := k) q N).comp (stageRestrict h) = stageEval q M := by
   refine algHom_ext fun p ↦ ?_
@@ -401,8 +414,8 @@ theorem stageEval_comp_stageRestrict {q : ι → LaurentSeries R} {N M : ℕ} (h
   · simp [stageRestrict_X_of_lt _ _ (not_le.1 hp),
       isPoleBound_iff.1 hN p.val.1 p.val.2 (not_le.1 hp)]
 
-/-- If `N` and `M` both bound the poles of `q`, evaluating at `q` after the projection to the stage
-`N` or to the stage `M` gives the same character. -/
+/-- If {lean}`N` and {lean}`M` both bound the poles of {lean}`q`, evaluating at {lean}`q` after the
+projection to the stage {lean}`N` or to the stage {lean}`M` gives the same character. -/
 theorem stageEval_comp_proj_eq {q : ι → LaurentSeries R} {N M : ℕ} (hN : IsPoleBound q N)
     (hM : IsPoleBound q M) :
     (stageEval (k := k) q N).comp (proj N) = (stageEval q M).comp (proj M) := by
@@ -411,20 +424,20 @@ theorem stageEval_comp_proj_eq {q : ι → LaurentSeries R} {N M : ℕ} (hN : Is
   ext x
   simp [← stageEval_comp_stageRestrict hN h]
 
-/-- The evaluation `eval_q : lim_N A_N → R` at a tuple `q` of Laurent series with bounded poles:
-the projection to any stage `N` bounding the poles, followed by the substitution
-`q_(i,j) ↦ coeff_j(q_i)`. -/
+/-- The evaluation $`\operatorname{eval}_q : \lim_N A_N \to R` at a tuple {lean}`q` of Laurent
+series with bounded poles: the projection to any stage $`N` bounding the poles, followed by the
+substitution $`q_{i,j} \mapsto \operatorname{coeff}_j(q_i)`. -/
 def eval (q : ι → LaurentSeries R) (hq : ∃ N, IsPoleBound q N) :
     LaurentCoordinateAlgebra ι k →ₐ[k] R :=
   (stageEval q hq.choose).comp (proj hq.choose)
 
-/-- Evaluation at `q` may be computed in any stage bounding the poles of `q`. -/
+/-- Evaluation at {lean}`q` may be computed in any stage bounding the poles of {lean}`q`. -/
 theorem eval_eq_comp {q : ι → LaurentSeries R} (hq : ∃ N, IsPoleBound q N) {N : ℕ}
     (hN : IsPoleBound q N) : eval (k := k) q hq = (stageEval q N).comp (proj N) :=
   stageEval_comp_proj_eq hq.choose_spec hN
 
-/-- Evaluation at `q` sends the coordinate `q_(i,j)` to the coefficient `coeff_j(q_i)`, for every
-integer `j`. -/
+/-- Evaluation at {lean}`q` sends the coordinate $`q_{i,j}` to the coefficient
+$`\operatorname{coeff}_j(q_i)`, for every integer {lean}`j`. -/
 @[simp]
 theorem eval_coord {q : ι → LaurentSeries R} (hq : ∃ N, IsPoleBound q N) (i : ι) (j : ℤ) :
     eval (k := k) q hq (coord i j) = (q i).coeff j := by
@@ -434,15 +447,15 @@ theorem eval_coord {q : ι → LaurentSeries R} (hq : ∃ N, IsPoleBound q N) (i
   · simp [proj_coord_of_le i h]
   · simp [proj_coord_of_lt i (not_le.1 h), isPoleBound_iff.1 hN i j (not_le.1 h)]
 
-/-- Evaluation at `q` kills the kernel of the projection to every stage bounding the poles of
-`q`. -/
+/-- Evaluation at {lean}`q` kills the kernel of the projection to every stage bounding the poles of
+{lean}`q`. -/
 theorem eval_eq_zero_of_proj_eq_zero {q : ι → LaurentSeries R} (hq : ∃ N, IsPoleBound q N) {N : ℕ}
     (hN : IsPoleBound q N) {x : LaurentCoordinateAlgebra ι k} (hx : proj N x = 0) :
     eval (k := k) q hq x = 0 := by
   rw [eval_eq_comp hq hN, AlgHom.comp_apply, hx, map_zero]
 
-/-- Evaluation is natural in the coefficient algebra: evaluating at the image of `q` under a
-coefficientwise algebra map `f` is evaluating at `q` and then applying `f`. -/
+/-- Evaluation is natural in the coefficient algebra: evaluating at the image of {lean}`q` under a
+coefficientwise algebra map {lean}`f` is evaluating at {lean}`q` and then applying {lean}`f`. -/
 theorem eval_map {S : Type*} [CommRing S] [Algebra k S] {q : ι → LaurentSeries R}
     (hq : ∃ N, IsPoleBound q N) (f : R →ₐ[k] S) :
     eval (k := k) (fun i ↦ (q i).map f) (hq.imp fun _ hN ↦ hN.map f) = f.comp (eval q hq) := by
@@ -509,10 +522,11 @@ theorem continuous_eval {R : Type*} [CommRing R] [Algebra k R] [TopologicalSpace
     Continuous (eval (k := k) q hq) :=
   (continuous_iff_exists_proj_eq_zero _).2 (hq.imp fun _ hN _ ↦ eval_eq_zero_of_proj_eq_zero hq hN)
 
-/-- **Tuples of Laurent series are the continuous characters.** For a finite index type and a
-discrete `k`-algebra `R`, evaluation is a bijection from the `ι`-tuples of Laurent series over `R`
-onto the continuous `k`-algebra maps from the coordinate algebra to `R`. The inverse sends a
-character `χ` to the tuple with coefficients `coeff_j(q_i) = χ(q_(i,j))`. -/
+/-- *Tuples of Laurent series are the continuous characters.* For a finite index type and a discrete
+{lean}`k`-algebra {lean}`R`, evaluation is a bijection from the {lean}`ι`-tuples of Laurent series
+over {lean}`R` onto the continuous {lean}`k`-algebra maps from the coordinate algebra to {lean}`R`.
+The inverse sends a character $`\chi` to the tuple with coefficients
+$`\operatorname{coeff}_j(q_i) = \chi(q_{i,j})`. -/
 def continuousCharacterEquiv [Finite ι] (R : Type*) [CommRing R] [Algebra k R]
     [TopologicalSpace R] [DiscreteTopology R] :
     (ι → LaurentSeries R) ≃ {χ : LaurentCoordinateAlgebra ι k →ₐ[k] R // Continuous χ} where

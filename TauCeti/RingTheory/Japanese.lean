@@ -29,20 +29,23 @@ import TauCeti.RingTheory.Localization.Away.FractionRing
 import TauCeti.RingTheory.Localization.Defs
 import TauCeti.RingTheory.Localization.FractionRing
 import TauCeti.RingTheory.Localization.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # N-1 and Japanese domains
 
-A domain `R` with fraction field `K` is *N-1* if its integral closure in `K` is a finite
-`R`-module, and *Japanese* (or *N-2*) if its integral closure in every finite extension `L` of
-`K` is a finite `R`-module, inseparable extensions included (Stacks, Definition 10.161.1 (032F)).
+A domain $`R` with fraction field $`K` is _N-1_ if its integral closure in $`K` is a finite
+$`R`-module, and _Japanese_ (or _N-2_) if its integral closure in every finite extension $`L` of
+$`K` is a finite $`R`-module, inseparable extensions included (Stacks, Definition 10.161.1 (032F)).
 These finiteness conditions are the input of finite normalization: they are what makes the
 normalization of an integral scheme in a finite extension of its function field a finite
 morphism, and Nagata rings, the Noetherian rings all of whose prime quotients are Japanese, are
 defined from them.
 
-For a Noetherian integrally closed domain, finiteness of the integral closure in a *separable*
-extension is classical (Mathlib's `IsIntegralClosure.finite`, by the trace form). Inseparable
+For a Noetherian integrally closed domain, finiteness of the integral closure in a _separable_
+extension is classical (Mathlib's {name}`IsIntegralClosure.finite`, by the trace form). Inseparable
 extensions are where Japanese rings differ from N-1 rings; when the fraction field is perfect, as
 in characteristic zero, there are none, and the two notions agree for Noetherian domains. In
 general a finite extension sits inside a normal one, which is separable over a purely inseparable
@@ -51,69 +54,74 @@ need to be tested.
 
 ## Main definitions and results
 
-* `TauCeti.Ring.IsN1 R`: the domain `R` is N-1.
-* `TauCeti.Ring.IsJapanese R`: the domain `R` is Japanese (N-2).
-* `TauCeti.Ring.IsJapanese.finite_integralClosure` and
-  `TauCeti.Ring.IsJapanese.finite_of_isIntegralClosure`: the defining property of a Japanese ring
-  for an arbitrary model `K` of its fraction field, a finitely generated (possibly transcendental)
-  field extension `L` of `K`, and any integral closure `C` of `R` in `L`.
-* `TauCeti.Ring.IsN1.of_isIntegrallyClosed`: an integrally closed ring is N-1.
-* `TauCeti.Ring.IsJapanese.of_field`: a field is Japanese.
-* `TauCeti.Ring.IsJapanese.of_isIntegrallyClosed`: a Noetherian integrally closed domain with
-  perfect fraction field (for instance of characteristic zero, such as `ℤ` or the ring of integers
-  of a number field) is Japanese.
-* `TauCeti.Ring.IsJapanese.of_finite`: a domain that is a finite extension of a Japanese domain
-  is Japanese (Stacks, Lemma 10.161.5 (032I), finite case); in particular being Japanese is
-  invariant under ring isomorphisms (`RingEquiv.isJapanese`).
-* `TauCeti.Ring.isN1_of_isLocalization`, `TauCeti.Ring.isJapanese_of_isLocalization`: a
-  localization of an N-1, respectively Japanese, domain is N-1, respectively Japanese (Stacks,
-  Lemma 10.161.3 (032G)).
-* `TauCeti.Ring.IsN1.exists_isIntegrallyClosed_localization_away`: an N-1 domain becomes
+* {forward}`TauCeti.Ring.IsN1` $`R`: the domain $`R` is N-1.
+* {forward}`TauCeti.Ring.IsJapanese` $`R`: the domain $`R` is Japanese (N-2).
+* {forward}`TauCeti.Ring.IsJapanese.finite_integralClosure` and
+  {forward}`TauCeti.Ring.IsJapanese.finite_of_isIntegralClosure`: the defining property of a
+  Japanese ring for an arbitrary model $`K` of its fraction field, a finitely generated (possibly
+  transcendental) field extension $`L` of $`K`, and any integral closure $`C` of $`R` in $`L`.
+* {forward}`TauCeti.Ring.IsN1.of_isIntegrallyClosed`: an integrally closed ring is N-1.
+* {forward}`TauCeti.Ring.IsJapanese.of_field`: a field is Japanese.
+* {forward}`TauCeti.Ring.IsJapanese.of_isIntegrallyClosed`: a Noetherian integrally closed domain
+  with perfect fraction field (for instance of characteristic zero, such as $`\mathbb{Z}` or the
+  ring of integers of a number field) is Japanese.
+* {forward}`TauCeti.Ring.IsJapanese.of_finite`: a domain that is a finite extension of a Japanese
+  domain is Japanese (Stacks, Lemma 10.161.5 (032I), finite case); in particular being Japanese is
+  invariant under ring isomorphisms ({forward}`RingEquiv.isJapanese`).
+* {forward}`TauCeti.Ring.isN1_of_isLocalization`,
+  {forward}`TauCeti.Ring.isJapanese_of_isLocalization`: a localization of an N-1, respectively
+  Japanese, domain is N-1, respectively Japanese (Stacks, Lemma 10.161.3 (032G)).
+* {forward}`TauCeti.Ring.IsN1.exists_isIntegrallyClosed_localization_away`: an N-1 domain becomes
   integrally closed after inverting a single nonzero element, so the normal locus of its spectrum
   contains a nonempty open.
-* `TauCeti.Ring.isN1_iff_exists_isIntegrallyClosed_localization_away_and_isN1_localization_atPrime`:
+* {forward}`TauCeti.Ring.isN1_iff_exists_isIntegrallyClosed_localization_away_and_isN1_localization_atPrime`:
   the N-1 local criterion, a Noetherian domain is N-1 if and only if it becomes integrally closed
-  after inverting a single nonzero element and its localizations at maximal ideals are N-1
-  (Stacks, Lemma 10.161.15 (0333)). The substantive direction is
-  `TauCeti.Ring.IsN1.of_isIntegrallyClosed_localization_away_of_isN1_localization_atPrime`.
-* `TauCeti.Ring.IsN1.of_span_eq_top`, `TauCeti.Ring.IsJapanese.of_span_eq_top`: being N-1,
-  respectively Japanese, is local on `Spec R`: a domain is N-1, respectively Japanese, as soon as
-  its localizations `R_{f_i}` are, for elements `f_i` generating the unit ideal (Stacks,
-  Lemma 10.161.6 (032J)).
-* `TauCeti.Ring.finite_integralClosure_of_isSeparable`: for a Noetherian domain whose integral
-  closure in a finite extension `M` of the fraction field is finite, the integral closure in every
-  finite separable extension of `M` is finite (Stacks, Lemma 10.161.8 (032L), applied to the
-  normalization); for `M` the fraction field this covers every Noetherian N-1 domain.
-* `TauCeti.Ring.finite_integralClosure_of_etale`: the integral closure of a Noetherian N-1 domain
-  in a finite étale algebra over its fraction field, a finite product of finite separable
+  after inverting a single nonzero element and its localizations at maximal ideals are N-1 (Stacks,
+  Lemma 10.161.15 (0333)). The substantive direction is
+  {forward}`TauCeti.Ring.IsN1.of_isIntegrallyClosed_localization_away_of_isN1_localization_atPrime`.
+* {forward}`TauCeti.Ring.IsN1.of_span_eq_top`, {forward}`TauCeti.Ring.IsJapanese.of_span_eq_top`:
+  being N-1, respectively Japanese, is local on $`\operatorname{Spec} R`: a domain is N-1,
+  respectively Japanese, as soon as its localizations $`R_{f_i}` are, for elements $`f_i` generating
+  the unit ideal (Stacks, Lemma 10.161.6 (032J)).
+* {forward}`TauCeti.Ring.finite_integralClosure_of_isSeparable`: for a Noetherian domain whose
+  integral closure in a finite extension $`M` of the fraction field is finite, the integral closure
+  in every finite separable extension of $`M` is finite (Stacks, Lemma 10.161.8 (032L), applied to
+  the normalization); for $`M` the fraction field this covers every Noetherian N-1 domain.
+* {forward}`TauCeti.Ring.finite_integralClosure_of_etale`: the integral closure of a Noetherian N-1
+  domain in a finite étale algebra over its fraction field, a finite product of finite separable
   extensions, is finite.
-* `TauCeti.Ring.finite_integralClosure_of_isTorsionFree_of_etale`: the integral closure of a
-  Noetherian N-1 domain in a torsion-free algebra whose generic fibre is finite étale is finite.
-* `TauCeti.Ring.isJapanese_iff_isN1`: a Noetherian domain with perfect fraction field is Japanese
-  if and only if it is N-1 (Stacks, Lemma 10.161.11 (032M), in characteristic zero).
-* `TauCeti.Ring.isJapanese_iff_isPurelyInseparable`: a Noetherian domain is Japanese if and only
-  if its integral closure in every finite purely inseparable extension of the fraction field is
-  finite (Stacks, Lemma 10.161.12 (032N)); `TauCeti.Ring.IsJapanese.of_isPurelyInseparable` is
-  the criterion for an arbitrary model of the fraction field, and
-  `TauCeti.Ring.IsJapanese.of_forall_exists_dual_ne_zero` tests it via separating linear forms.
+* {forward}`TauCeti.Ring.finite_integralClosure_of_isTorsionFree_of_etale`: the integral closure of
+  a Noetherian N-1 domain in a torsion-free algebra whose generic fibre is finite étale is finite.
+* {forward}`TauCeti.Ring.isJapanese_iff_isN1`: a Noetherian domain with perfect fraction field is
+  Japanese if and only if it is N-1 (Stacks, Lemma 10.161.11 (032M), in characteristic zero).
+* {forward}`TauCeti.Ring.isJapanese_iff_isPurelyInseparable`: a Noetherian domain is Japanese if and
+  only if its integral closure in every finite purely inseparable extension of the fraction field is
+  finite (Stacks, Lemma 10.161.12 (032N)); {forward}`TauCeti.Ring.IsJapanese.of_isPurelyInseparable`
+  is the criterion for an arbitrary model of the fraction field, and
+  {forward}`TauCeti.Ring.IsJapanese.of_forall_exists_dual_ne_zero` tests it via separating linear
+  forms.
 
 ## Implementation notes
 
-As in Stacks, the definition of `IsJapanese R` quantifies over the finite extensions `L` of
-`FractionRing R` lying in the universe of `R`. Every finite extension of a fraction field of `R`
-is isomorphic to one of these, so `IsJapanese.finite_integralClosure` gives the property for
-every fraction field and every universe.
+As in Stacks, the definition of {forward (full := TauCeti.Ring.IsJapanese)}`IsJapanese` $`R`
+quantifies over the finite extensions $`L` of {name}`FractionRing` $`R` lying in the universe of
+$`R`. Every finite extension of a fraction field of $`R` is isomorphic to one of these, so
+{forward (full := TauCeti.Ring.IsJapanese.finite_integralClosure)}`IsJapanese.finite_integralClosure`
+gives the property for every fraction field and every universe.
 
 ## References
 
 * [Stacks Project, Section 10.161 (0BI1)](https://stacks.math.columbia.edu/tag/0BI1)
-* S. Bosch, U. Güntzer, and R. Remmert, *Non-Archimedean Analysis*, §4.1, Lemma 3.
-* The proof of `TauCeti.Ring.finite_integralClosure_of_etale` through the field factors follows
-  T. Dupuy, T. Tucker and Z. Wang,
+* S. Bosch, U. Güntzer, and R. Remmert, _Non-Archimedean Analysis_, §4.1, Lemma 3.
+* The proof of {forward}`TauCeti.Ring.finite_integralClosure_of_etale` through the field factors
+  follows T. Dupuy, T. Tucker and Z. Wang,
   [pcfawd-formalization](https://github.com/tdupu/pcfawd-formalization) at commit
-  `9a20b3f351446d64e6015d704198bc71c7002008` (Apache-2.0),
-  `lean/Pcf/Stacks/Purity/FiniteNormalModel.lean`, where the base is integrally closed
-  (`finiteEtaleAlgebra_integralClosure_finite`).
+  [9a20b3f351446d64e6015d704198bc71c7002008][pcfawdformalization-9a20b3f] (Apache-2.0),
+  [lean/Pcf/Stacks/Purity/FiniteNormalModel.lean][FiniteNormalModel], where the base is integrally
+  closed (the source's auxiliary lemma on integral closures in finite étale algebras).
+
+[pcfawdformalization-9a20b3f]: https://github.com/tdupu/pcfawd-formalization/tree/9a20b3f351446d64e6015d704198bc71c7002008
+[FiniteNormalModel]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Stacks/Purity/FiniteNormalModel.lean
 -/
 
 public section
@@ -124,17 +132,18 @@ namespace TauCeti.Ring
 
 open Module
 
-/-- A commutative ring `R` is *N-1* if its integral closure in its total ring of fractions
-`FractionRing R` is a finite `R`-module. Stacks, Definition 10.161.1 (032F), where `R` is a domain
-and `FractionRing R` its fraction field. See `IsN1.finite_integralClosure` for an arbitrary model
-of the fraction field. -/
+/-- A commutative ring {lean}`R` is _N-1_ if its integral closure in its total ring of fractions
+{lean}`FractionRing R` is a finite {lean}`R`-module. Stacks, Definition 10.161.1 (032F), where
+{lean}`R` is a domain and {lean}`FractionRing R` its fraction field. See
+{forward}`IsN1.finite_integralClosure` for an arbitrary model of the fraction field. -/
 class IsN1 (R : Type u) [CommRing R] : Prop where
   finite_integralClosure_fractionRing : Module.Finite R (integralClosure R (FractionRing R))
 
-/-- A domain `R` is *Japanese* (or *N-2*) if for every finite extension `L` of its fraction field,
-the integral closure of `R` in `L` is a finite `R`-module; inseparable extensions are included.
-Stacks, Definition 10.161.1 (032F). See `IsJapanese.finite_integralClosure` for an arbitrary model
-of the fraction field and an extension in an arbitrary universe. -/
+/-- A domain {lean}`R` is _Japanese_ (or _N-2_) if for every finite extension $`L` of its fraction
+field, the integral closure of {lean}`R` in $`L` is a finite {lean}`R`-module; inseparable
+extensions are included. Stacks, Definition 10.161.1 (032F). See
+{forward}`IsJapanese.finite_integralClosure` for an arbitrary model of the fraction field and an
+extension in an arbitrary universe. -/
 class IsJapanese (R : Type u) [CommRing R] [IsDomain R] : Prop where
   finite_integralClosure_fractionRing (L : Type u) [Field L] [Algebra R L]
     [Algebra (FractionRing R) L] [IsScalarTower R (FractionRing R) L]
@@ -150,8 +159,8 @@ instance finite_integralClosure [IsN1 R] (K : Type v) [CommRing K] [Algebra R K]
   have := finite_integralClosure_fractionRing (R := R)
   .equiv (FractionRing.algEquiv R K).mapIntegralClosure.toLinearEquiv
 
-/-- Any integral closure `C` of an N-1 ring `R` in a model `K` of its total ring of fractions is a
-finite `R`-module. -/
+/-- Any integral closure {lean}`C` of an N-1 ring {lean}`R` in a model {lean}`K` of its total ring
+of fractions is a finite {lean}`R`-module. -/
 theorem finite_of_isIntegralClosure [IsN1 R] (K : Type v) (C : Type*) [CommRing K] [Algebra R K]
     [IsFractionRing R K] [CommRing C] [Algebra R C] [Algebra C K] [IsScalarTower R C K]
     [IsIntegralClosure C R K] : Module.Finite R C :=
@@ -163,8 +172,8 @@ theorem of_finite_integralClosure (K : Type v) [CommRing K] [Algebra R K] [IsFra
     [Module.Finite R (integralClosure R K)] : IsN1 R :=
   ⟨.equiv (FractionRing.algEquiv R K).symm.mapIntegralClosure.toLinearEquiv⟩
 
-/-- An integrally closed ring is N-1: its integral closure in its total ring of fractions is `R`
-itself. -/
+/-- An integrally closed ring is N-1: its integral closure in its total ring of fractions is
+{lean}`R` itself. -/
 instance of_isIntegrallyClosed [IsIntegrallyClosed R] : IsN1 R := by
   refine ⟨?_⟩
   rw [IsIntegrallyClosed.integralClosure_eq_bot R (FractionRing R)]
@@ -176,8 +185,9 @@ namespace IsJapanese
 
 variable [IsDomain R]
 
-/-- The case of `finite_integralClosure` where `L` is a finite extension of `K`: the integral
-closure of the Japanese domain `R` in `L` is a finite `R`-module. -/
+/-- The case of {forward}`finite_integralClosure` where {lean}`L` is a finite extension of
+{lean}`K`: the integral closure of the Japanese domain {lean}`R` in {lean}`L` is a finite
+{lean}`R`-module. -/
 private theorem finite_integralClosure_of_finiteDimensional [IsJapanese R] (K : Type v)
     (L : Type w) [Field K] [Field L] [Algebra R K] [IsFractionRing R K] [Algebra K L]
     [Algebra R L] [IsScalarTower R K L] [FiniteDimensional K L] :
@@ -204,9 +214,10 @@ private theorem finite_integralClosure_of_finiteDimensional [IsJapanese R] (K : 
   have := finite_integralClosure_fractionRing (R := R) L'
   exact .equiv (Shrink.algEquiv R L).mapIntegralClosure.toLinearEquiv
 
-/-- The defining property of a Japanese domain `R`, for an arbitrary model `K` of the fraction
-field and a finitely generated field extension `L` of `K`, transcendental or not, in an arbitrary
-universe: the integral closure of `R` in `L` is a finite `R`-module. -/
+/-- The defining property of a Japanese domain {lean}`R`, for an arbitrary model {lean}`K` of the
+fraction field and a finitely generated field extension {lean}`L` of {lean}`K`, transcendental or
+not, in an arbitrary universe: the integral closure of {lean}`R` in {lean}`L` is a finite
+{lean}`R`-module. -/
 theorem finite_integralClosure [IsJapanese R] (K : Type v) (L : Type w)
     [Field K] [Field L] [Algebra R K] [IsFractionRing R K] [Algebra K L] [Algebra R L]
     [IsScalarTower R K L] [Algebra.EssFiniteType K L] :
@@ -219,8 +230,9 @@ theorem finite_integralClosure [IsJapanese R] (K : Type v) (L : Type w)
   have hyA : y ∈ algebraicClosure K L := mem_algebraicClosure_iff'.mpr (hy.tower_top (A := K))
   exact ⟨⟨⟨y, hyA⟩, (isIntegral_algHom_iff i Subtype.val_injective).mp hy⟩, rfl⟩
 
-/-- Any integral closure `C` of a Japanese domain `R` in a finitely generated field extension `L`
-of an arbitrary model `K` of the fraction field of `R` is a finite `R`-module. -/
+/-- Any integral closure {lean}`C` of a Japanese domain {lean}`R` in a finitely generated field
+extension {lean}`L` of an arbitrary model {lean}`K` of the fraction field of {lean}`R` is a finite
+{lean}`R`-module. -/
 theorem finite_of_isIntegralClosure [IsJapanese R] (K : Type v) (L : Type w) (C : Type*)
     [Field K] [Field L] [Algebra R K] [IsFractionRing R K] [Algebra K L] [Algebra R L]
     [IsScalarTower R K L] [Algebra.EssFiniteType K L]
@@ -229,8 +241,9 @@ theorem finite_of_isIntegralClosure [IsJapanese R] (K : Type v) (L : Type w) (C 
   have := finite_integralClosure (R := R) K L
   .equiv (IsIntegralClosure.equiv R (integralClosure R L) L C).toLinearEquiv
 
-/-- A domain `R` is Japanese as soon as its integral closure in every finite extension of some
-model `K` of its fraction field, in the universe of `R`, is a finite `R`-module. -/
+/-- A domain {lean}`R` is Japanese as soon as its integral closure in every finite extension of some
+model {lean}`K` of its fraction field, in the universe of {lean}`R`, is a finite {lean}`R`-module.
+-/
 theorem of_finite_integralClosure (K : Type v) [Field K] [Algebra R K] [IsFractionRing R K]
     (h : ∀ (L : Type u) [Field L] [Algebra K L] [Algebra R L] [IsScalarTower R K L]
       [FiniteDimensional K L], Module.Finite R (integralClosure R L)) : IsJapanese R := by
@@ -260,16 +273,16 @@ instance of_field (k : Type u) [Field k] : IsJapanese k := by
   exact .of_injective (integralClosure k L).val.toLinearMap Subtype.val_injective
 
 /-- A Noetherian integrally closed domain whose fraction field is perfect is Japanese. This covers
-every Noetherian integrally closed domain of characteristic zero, for instance `ℤ`, and Dedekind
-domains of characteristic zero: over a perfect field every finite extension is separable, and
-the integral closure in a finite separable extension is finite by the trace form. -/
+every Noetherian integrally closed domain of characteristic zero, for instance $`\mathbb{Z}`, and
+Dedekind domains of characteristic zero: over a perfect field every finite extension is separable,
+and the integral closure in a finite separable extension is finite by the trace form. -/
 instance of_isIntegrallyClosed [IsNoetherianRing R] [IsIntegrallyClosed R]
     [PerfectField (FractionRing R)] : IsJapanese R :=
   ⟨fun L _ _ _ _ _ ↦ IsIntegralClosure.finite R (FractionRing R) L (integralClosure R L)⟩
 
 variable (R) in
-/-- A domain `S` that is a finite extension of a Japanese domain `R` is Japanese, with no
-Noetherian hypothesis. Stacks, Lemma 10.161.5 (032I), for finite extensions. -/
+/-- A domain {lean}`S` that is a finite extension of a Japanese domain {lean}`R` is Japanese, with
+no Noetherian hypothesis. Stacks, Lemma 10.161.5 (032I), for finite extensions. -/
 theorem of_finite (S : Type v) [CommRing S] [IsDomain S] [Algebra R S] [FaithfulSMul R S]
     [Module.Finite R S] [IsJapanese R] : IsJapanese S := by
   refine of_finite_integralClosure (FractionRing S) fun L _ _ _ _ _ ↦ ?_
@@ -301,13 +314,13 @@ theorem _root_.RingEquiv.isJapanese {S : Type v} [CommRing S] [IsDomain S] [IsJa
 
 end IsJapanese
 
-/-- **Finiteness of the integral closure in a separable extension.** Let `R` be a Noetherian
-domain with fraction field `K`, let `M` be a finite extension of `K` in which the integral closure
-of `R` is a finite `R`-module, and let `E` be a finite separable extension of `M`. Then the
-integral closure of `R` in `E` is a finite `R`-module. For `M = K` this says that the integral
-closure of a Noetherian N-1 domain in a finite separable extension of its fraction field is
-finite. Stacks, Lemma 10.161.8 (032L) for normal `R`, applied to the integral closure of `R` in
-`M`. -/
+/-- *Finiteness of the integral closure in a separable extension.* Let {lean}`R` be a Noetherian
+domain with fraction field {lean}`K`, let {lean}`M` be a finite extension of {lean}`K` in which the
+integral closure of {lean}`R` is a finite {lean}`R`-module, and let {lean}`E` be a finite separable
+extension of {lean}`M`. Then the integral closure of {lean}`R` in {lean}`E` is a finite
+{lean}`R`-module. For $`M = K` this says that the integral closure of a Noetherian N-1 domain in a
+finite separable extension of its fraction field is finite. Stacks, Lemma 10.161.8 (032L) for normal
+{lean}`R`, applied to the integral closure of {lean}`R` in {lean}`M`. -/
 theorem finite_integralClosure_of_isSeparable [IsNoetherianRing R]
     (K : Type*) (M : Type*) (E : Type*) [Field K] [Algebra R K] [IsFractionRing R K] [Field M]
     [Algebra K M] [Algebra R M] [IsScalarTower R K M] [FiniteDimensional K M]
@@ -326,10 +339,10 @@ theorem finite_integralClosure_of_isSeparable [IsNoetherianRing R]
     IsIntegralClosure.finite B M E (integralClosure B E)
   exact (finite_integralClosure_iff_of_isIntegral R B E).mp (.trans B _)
 
-/-- **Finiteness of the integral closure in a finite étale algebra.** Let `R` be a Noetherian N-1
-domain with fraction field `K`, for instance an integrally closed Noetherian domain. Then the
-integral closure of `R` in a finite étale `K`-algebra `L`, that is, in a finite product of finite
-separable extensions of `K`, is a finite `R`-module. -/
+/-- *Finiteness of the integral closure in a finite étale algebra.* Let {lean}`R` be a Noetherian
+N-1 domain with fraction field {lean}`K`, for instance an integrally closed Noetherian domain. Then
+the integral closure of {lean}`R` in a finite étale {lean}`K`-algebra {lean}`L`, that is, in a
+finite product of finite separable extensions of {lean}`K`, is a finite {lean}`R`-module. -/
 theorem finite_integralClosure_of_etale [IsNoetherianRing R] [IsN1 R]
     (K : Type*) (L : Type*) [Field K] [Algebra R K] [IsFractionRing R K] [CommRing L]
     [Algebra K L] [Algebra R L] [IsScalarTower R K L] [Algebra.Etale K L] :
@@ -356,10 +369,10 @@ theorem finite_integralClosure_of_etale [IsNoetherianRing R] [IsN1 R]
   exact congrArg Subtype.val (congrFun h i)
 
 open scoped TensorProduct in
-/-- **Finiteness of the integral closure with étale generic fibre.** Let `R` be a Noetherian N-1
-domain with fraction field `K`, and let `B` be a torsion-free `R`-algebra whose generic fibre
-`K ⊗[R] B` is a finite étale `K`-algebra. Then the integral closure of `R` in `B` is a finite
-`R`-module. -/
+/-- *Finiteness of the integral closure with étale generic fibre.* Let {lean}`R` be a Noetherian N-1
+domain with fraction field {lean}`K`, and let {lean}`B` be a torsion-free {lean}`R`-algebra whose
+generic fibre $`K \otimes_{R} B` is a finite étale {lean}`K`-algebra. Then the integral closure of
+{lean}`R` in {lean}`B` is a finite {lean}`R`-module. -/
 theorem finite_integralClosure_of_isTorsionFree_of_etale [IsDomain R] [IsNoetherianRing R]
     [IsN1 R] (K : Type*) (B : Type*) [Field K] [Algebra R K] [IsFractionRing R K] [CommRing B]
     [Algebra R B] [Module.IsTorsionFree R B] [Algebra.Etale K (K ⊗[R] B)] :
@@ -382,10 +395,10 @@ theorem isJapanese_iff_isN1 [IsDomain R] [IsNoetherianRing R] [PerfectField (Fra
   ⟨fun _ ↦ inferInstance, fun _ ↦ ⟨fun L _ _ _ _ _ ↦
     finite_integralClosure_of_isSeparable (FractionRing R) (FractionRing R) L⟩⟩
 
-/-- **Testing the Japanese property on purely inseparable extensions.** A Noetherian domain `R`
-with fraction field `K` is Japanese as soon as its integral closure in every finite purely
-inseparable extension of `K` is a finite `R`-module. Stacks, Lemma 10.161.12 (032N), where `K`
-has characteristic `p > 0`; no hypothesis on the characteristic is needed. -/
+/-- *Testing the Japanese property on purely inseparable extensions.* A Noetherian domain {lean}`R`
+with fraction field {lean}`K` is Japanese as soon as its integral closure in every finite purely
+inseparable extension of {lean}`K` is a finite {lean}`R`-module. Stacks, Lemma 10.161.12 (032N),
+where {lean}`K` has characteristic $`p > 0`; no hypothesis on the characteristic is needed. -/
 theorem IsJapanese.of_isPurelyInseparable [IsDomain R] [IsNoetherianRing R] (K : Type v)
     [Field K] [Algebra R K] [IsFractionRing R K]
     (h : ∀ (M : Type u) [Field M] [Algebra K M] [Algebra R M] [IsScalarTower R K M]
@@ -415,7 +428,7 @@ theorem IsJapanese.of_isPurelyInseparable [IsDomain R] [IsNoetherianRing R] (K :
 inseparable extension of its fraction field is a finite module. Stacks, Lemma 10.161.12 (032N),
 with no hypothesis on the characteristic. When the fraction field is perfect its only finite
 purely inseparable extension is itself, and the condition reduces to N-1, as in
-`isJapanese_iff_isN1`. -/
+{name}`isJapanese_iff_isN1`. -/
 theorem isJapanese_iff_isPurelyInseparable [IsDomain R] [IsNoetherianRing R] :
     IsJapanese R ↔ ∀ (L : Type u) [Field L] [Algebra R L] [Algebra (FractionRing R) L]
       [IsScalarTower R (FractionRing R) L] [FiniteDimensional (FractionRing R) L]
@@ -423,12 +436,12 @@ theorem isJapanese_iff_isPurelyInseparable [IsDomain R] [IsNoetherianRing R] :
   ⟨fun _ L _ _ _ _ _ _ ↦ IsJapanese.finite_integralClosure_fractionRing L,
     fun h ↦ IsJapanese.of_isPurelyInseparable (FractionRing R) fun M _ _ _ _ _ _ ↦ h M⟩
 
-/-- **Linear-functional criterion for Japanese domains.** A Noetherian domain `R` with fraction
-field `K` is Japanese if, for every finite purely inseparable extension `M` of `K` (in the universe
-of `R`) and every nonzero `x : M` integral over `R`, there exists a `K`-linear functional
-`φ : Module.Dual K M` sending every element of `M` integral over `R` into
-`Set.range (algebraMap R K)` with `φ x ≠ 0`
-(Bosch–Güntzer–Remmert, *Non-Archimedean Analysis*, §4.1, Lemma 3, combined with
+/-- *Linear-functional criterion for Japanese domains.* A Noetherian domain {lean}`R` with fraction
+field {lean}`K` is Japanese if, for every finite purely inseparable extension $`M` of {lean}`K` (in
+the universe of {lean}`R`) and every nonzero $`x : M` integral over {lean}`R`, there exists a
+{lean}`K`-linear functional $`\varphi`, an element of {name}`Module.Dual` over $`K` of $`M`, sending
+every element of $`M` integral over {lean}`R` into {lean}`Set.range (algebraMap R K)` with
+$`\varphi x \ne 0` (Bosch–Güntzer–Remmert, _Non-Archimedean Analysis_, §4.1, Lemma 3, combined with
 Stacks, Lemma 10.161.12 (032N)). -/
 theorem IsJapanese.of_forall_exists_dual_ne_zero [IsDomain R] [IsNoetherianRing R]
     (K : Type v) [Field K] [Algebra R K] [IsFractionRing R K]
@@ -440,7 +453,7 @@ theorem IsJapanese.of_forall_exists_dual_ne_zero [IsDomain R] [IsNoetherianRing 
   IsJapanese.of_isPurelyInseparable K fun M _ _ _ _ _ _ ↦
     TauCeti.IsIntegralClosure.finite_of_forall_exists_dual_ne_zero (integralClosure R M) K (h M)
 
-/-- **A localization of an N-1 domain is N-1.** Stacks, Lemma 10.161.3 (032G). -/
+/-- *A localization of an N-1 domain is N-1.* Stacks, Lemma 10.161.3 (032G). -/
 theorem isN1_of_isLocalization [IsDomain R] [IsN1 R] (M : Submonoid R) (S : Type*)
     [CommRing S] [Algebra R S] [IsLocalization M S] : IsN1 S where
   finite_integralClosure_fractionRing := by
@@ -451,7 +464,7 @@ theorem isN1_of_isLocalization [IsDomain R] [IsN1 R] (M : Submonoid R) (S : Type
       M S _ (IsLocalization.le_nonZeroDivisors_of_nontrivial M S)
     exact finite_integralClosure_of_isLocalization M S (FractionRing S)
 
-/-- **A localization of a Japanese domain is Japanese.** Stacks, Lemma 10.161.3 (032G). -/
+/-- *A localization of a Japanese domain is Japanese.* Stacks, Lemma 10.161.3 (032G). -/
 theorem isJapanese_of_isLocalization [IsDomain R] [IsJapanese R] (M : Submonoid R) (S : Type*)
     [CommRing S] [IsDomain S] [Algebra R S] [IsLocalization M S] : IsJapanese S where
   finite_integralClosure_fractionRing L _ _ _ _ _ := by
@@ -464,9 +477,9 @@ theorem isJapanese_of_isLocalization [IsDomain R] [IsJapanese R] (M : Submonoid 
     have := IsJapanese.finite_integralClosure (R := R) (FractionRing S) L
     exact finite_integralClosure_of_isLocalization M S L
 
-/-- **Being N-1 is local on `Spec R`.** If the elements of `t` generate the unit ideal of a
-domain `R` and the localization `R_f` is N-1 for every nonzero `f ∈ t`, then `R` is N-1. Stacks,
-Lemma 10.161.6 (032J). -/
+/-- *Being N-1 is local on $`\operatorname{Spec} R`.* If the elements of {lean}`t` generate the unit
+ideal of a domain {lean}`R` and the localization $`R_f` is N-1 for every nonzero $`f \in t`, then
+{lean}`R` is N-1. Stacks, Lemma 10.161.6 (032J). -/
 theorem IsN1.of_span_eq_top [IsDomain R] {t : Set R} (ht : Ideal.span t = ⊤)
     (H : ∀ f ∈ t, f ≠ 0 → IsN1 (Localization.Away f)) : IsN1 R := by
   -- Only the nonzero `f ∈ t` matter, and for those `R_f` is a subring of `FractionRing R`.
@@ -479,10 +492,10 @@ theorem IsN1.of_span_eq_top [IsDomain R] {t : Set R} (ht : Ideal.span t = ⊤)
   exact ⟨finite_integralClosure_of_span_eq_top K (Ideal.span_sdiff_singleton_zero.trans ht)
     fun f ↦ IsN1.finite_integralClosure (R := Localization.Away f.val) K⟩
 
-/-- **Being Japanese is local on `Spec R`.** If the elements of `t` generate the unit ideal of a
-domain `R` and the localization `R_f` is Japanese for every `f ∈ t`, then `R` is Japanese. Stacks,
-Lemma 10.161.6 (032J). The localization at `f = 0` is the zero ring, which is not a domain, and
-the hypothesis asks nothing of it. -/
+/-- *Being Japanese is local on $`\operatorname{Spec} R`.* If the elements of {lean}`t` generate the
+unit ideal of a domain {lean}`R` and the localization $`R_f` is Japanese for every $`f \in t`, then
+{lean}`R` is Japanese. Stacks, Lemma 10.161.6 (032J). The localization at $`f = 0` is the zero ring,
+which is not a domain, and the hypothesis asks nothing of it. -/
 theorem IsJapanese.of_span_eq_top [IsDomain R] {t : Set R} (ht : Ideal.span t = ⊤)
     (H : ∀ f ∈ t, ∀ [IsDomain (Localization.Away f)], IsJapanese (Localization.Away f)) :
     IsJapanese R := by
@@ -504,10 +517,10 @@ theorem IsJapanese.of_span_eq_top [IsDomain R] {t : Set R} (ht : Ideal.span t = 
   exact finite_integralClosure_of_span_eq_top L (Ideal.span_sdiff_singleton_zero.trans ht)
     fun f ↦ IsJapanese.finite_integralClosure (R := Localization.Away f.val) K L
 
-/-- **An N-1 domain is generically integrally closed.** If `R` is an N-1 domain, there is a
-nonzero `f : R` such that `R_f` is integrally closed: a common denominator `f` of the finite
-`R`-module `R'` of elements of the fraction field integral over `R` satisfies `f • R' ⊆ R`, so
-`R_f = R'_f` is integrally closed. -/
+/-- *An N-1 domain is generically integrally closed.* If {lean}`R` is an N-1 domain, there is a
+nonzero $`f : R` such that $`R_f` is integrally closed: a common denominator $`f` of the finite
+{lean}`R`-module $`R'` of elements of the fraction field integral over {lean}`R` satisfies
+$`f \cdot R' \subseteq R`, so $`R_f = R'_f` is integrally closed. -/
 theorem IsN1.exists_isIntegrallyClosed_localization_away [IsDomain R] [IsN1 R] :
     ∃ f : R, f ≠ 0 ∧ IsIntegrallyClosed (Localization.Away f) := by
   let K := FractionRing R
@@ -550,21 +563,24 @@ section LocalCriterion
 
 /-! ### The N-1 local criterion
 
-Let `R` be a Noetherian domain with fraction field `K` and let `f : R` be nonzero with `R_f`
-integrally closed. Every element `x` of `K` integral over `R` then lies in `R_f`, so `f ^ n • x ∈ R`
-for some `n`: the integral closure is the increasing union of the finite `R`-modules
-`integralPow f n` of integral `x` with `f ^ n • x ∈ R`. Multiplication by `f` embeds each quotient
-`integralPow f (n + 2) / integralPow f (n + 1)` into the previous one, so the annihilators
-`integralPowColon f n` of these quotients form an ascending chain of ideals, which stabilizes. If
-`R_𝔪` is N-1, finitely many generators of its integral closure, after clearing denominators
-outside `𝔪`, lie in some `integralPow f n`, so `integralPowColon f n` is not contained in `𝔪`.
-When this holds at every maximal ideal the stable value of the chain is `R`, the chain
-`integralPow f n` is eventually constant, and the integral closure is finite.
+Let $`R` be a Noetherian domain with fraction field $`K` and let $`f : R` be nonzero with $`R_f`
+integrally closed. Every element $`x` of $`K` integral over $`R` then lies in $`R_f`, so
+$`f^n \cdot x \in R` for some $`n`: the integral closure is the increasing union of the finite
+$`R`-modules $`\operatorname{integralPow}(f, n)` of integral $`x` with $`f^n \cdot x \in R`.
+Multiplication by $`f` embeds each quotient
+$`\operatorname{integralPow}(f, n + 2) / \operatorname{integralPow}(f, n + 1)` into the previous
+one, so the annihilators $`\operatorname{integralPowColon}(f, n)` of these quotients form an
+ascending chain of ideals, which stabilizes. If $`R_{\mathfrak{m}}` is N-1, finitely many generators
+of its integral closure, after clearing denominators outside $`\mathfrak{m}`, lie in some
+$`\operatorname{integralPow}(f, n)`, so $`\operatorname{integralPowColon}(f, n)` is not contained in
+$`\mathfrak{m}`. When this holds at every maximal ideal the stable value of the chain is $`R`, the
+chain $`\operatorname{integralPow}(f, n)` is eventually constant, and the integral closure is
+finite.
 -/
 
 variable {K : Type v} [Field K] [Algebra R K]
 
-/-- The elements of `K` integral over `R` which `f ^ n` carries into `R`. -/
+/-- The elements of {lean}`K` integral over {lean}`R` which $`f^n` carries into {lean}`R`. -/
 private def integralPow (f : R) (n : ℕ) : Submodule R K :=
   (integralClosure R K).toSubmodule ⊓
     (1 : Submodule R K).comap (f ^ n • LinearMap.id)
@@ -594,7 +610,8 @@ private theorem fg_integralPow [IsDomain R] [IsNoetherianRing R] [IsFractionRing
   rw [Algebra.smul_def, hr, Algebra.smul_def, map_pow]
   field_simp
 
-/-- The ideal of `r : R` with `r • integralPow f (n + 1) ⊆ integralPow f n`. -/
+/-- The ideal of $`r : R` with
+$`r \cdot \operatorname{integralPow}(f, n + 1) \subseteq \operatorname{integralPow}(f, n)`. -/
 private def integralPowColon (f : R) (n : ℕ) : Ideal R :=
   (integralPow (K := K) f n).colon (integralPow (K := K) f (n + 1))
 
@@ -606,9 +623,10 @@ private theorem integralPowColon_mono (f : R) : Monotone (integralPowColon (K :=
     exact mem_integralPow.mpr ⟨hxi.smul r, s, by
       rw [hs, smul_comm r f x, smul_smul, ← pow_succ]⟩
 
-/-- **The local step.** If the integral closure of `R_𝔭` in `K` is finite, then some ideal
-`integralPowColon f n` is not contained in `𝔭`, provided every element of `K` integral over `R`
-lies in some `integralPow f n`. -/
+/-- *The local step.* If the integral closure of $`R_{\mathfrak{p}}` in {lean}`K` is finite, then
+some ideal $`\operatorname{integralPowColon}(f, n)` is not contained in $`\mathfrak{p}`, provided
+every element of {lean}`K` integral over {lean}`R` lies in some $`\operatorname{integralPow}(f, n)`.
+-/
 private theorem exists_not_integralPowColon_le [IsDomain R] [IsNoetherianRing R]
     [IsFractionRing R K] {f : R} (hf : f ≠ 0) (p : Ideal R) [p.IsPrime]
     [Algebra (Localization.AtPrime p) K] [IsScalarTower R (Localization.AtPrime p) K]
@@ -651,10 +669,10 @@ private theorem exists_not_integralPowColon_le [IsDomain R] [IsNoetherianRing R]
     p.primeCompl fun z hz ↦ Submodule.span_mono hn (hspan z (mem_integralPow.mp hz).1)
   exact ⟨n, fun hle ↦ Ideal.mem_primeCompl_iff.mp hu (hle (Submodule.mem_colon.mpr hzu))⟩
 
-/-- **The N-1 local criterion.** A Noetherian domain `R` is N-1 as soon as `R_f` is integrally
-closed for some nonzero `f : R` and the localization `R_𝔪` is N-1 at every maximal ideal `𝔪`.
-Stacks, Lemma 10.161.15 (0333); the equivalence is
-`isN1_iff_exists_isIntegrallyClosed_localization_away_and_isN1_localization_atPrime`. -/
+/-- *The N-1 local criterion.* A Noetherian domain {lean}`R` is N-1 as soon as $`R_f` is integrally
+closed for some nonzero $`f : R` and the localization $`R_{\mathfrak{m}}` is N-1 at every maximal
+ideal $`\mathfrak{m}`. Stacks, Lemma 10.161.15 (0333); the equivalence is
+{forward}`isN1_iff_exists_isIntegrallyClosed_localization_away_and_isN1_localization_atPrime`. -/
 theorem IsN1.of_isIntegrallyClosed_localization_away_of_isN1_localization_atPrime [IsDomain R]
     [IsNoetherianRing R] {f : R} (hf : f ≠ 0) (hfn : IsIntegrallyClosed (Localization.Away f))
     (H : ∀ (m : Ideal R) [m.IsMaximal], IsN1 (Localization.AtPrime m)) : IsN1 R := by
@@ -706,9 +724,9 @@ theorem IsN1.of_isIntegrallyClosed_localization_away_of_isN1_localization_atPrim
 
 end LocalCriterion
 
-/-- **The N-1 local criterion.** A Noetherian domain `R` is N-1 if and only if `R_f` is integrally
-closed for some nonzero `f : R` and the localization `R_𝔪` is N-1 at every maximal ideal `𝔪`.
-Stacks, Lemma 10.161.15 (0333). -/
+/-- *The N-1 local criterion.* A Noetherian domain {lean}`R` is N-1 if and only if $`R_f` is
+integrally closed for some nonzero $`f : R` and the localization $`R_{\mathfrak{m}}` is N-1 at every
+maximal ideal $`\mathfrak{m}`. Stacks, Lemma 10.161.15 (0333). -/
 @[stacks 0333]
 theorem isN1_iff_exists_isIntegrallyClosed_localization_away_and_isN1_localization_atPrime
     [IsDomain R] [IsNoetherianRing R] :

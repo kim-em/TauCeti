@@ -24,68 +24,81 @@ import TauCeti.RingTheory.PowerSeries.Adic.Complete
 import TauCeti.RingTheory.PowerSeries.Weierstrass.Norm
 import TauCeti.RingTheory.QuotSMulTop
 import TauCeti.RingTheory.RegularLocalRing.PowerSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cyclotomic cutoff for transition quotients of an Iwasawa module
 
-Let `O` be a discrete valuation ring, complete for its maximal ideal, with finite residue field,
-let `Λ = O⟦X⟧`, and let `M` be a finitely generated torsion `Λ`-module with characteristic
-polynomial `F_M` (`TauCeti.Iwasawa.charPoly`). Write `ν_{n₀,k}`
-(`TauCeti.Iwasawa.growthTransition`) for the cyclotomic transition polynomial
-`∏_{n₀ ≤ j ≤ k} ξ_j`, where `ξ_j = Φ_{p ^ j}(X + 1)`.
+Let $`O` be a discrete valuation ring, complete for its maximal ideal, with finite residue field,
+let $`\Lambda = O[[X]]`, and let $`M` be a finitely generated torsion $`\Lambda`-module with
+characteristic polynomial $`F_M` ({name}`TauCeti.Iwasawa.charPoly`). Write $`\nu_{n_0,k}`
+({name}`TauCeti.Iwasawa.growthTransition`) for the cyclotomic transition polynomial
+$`\prod_{n_0 \le j \le k} \xi_j`, where $`\xi_j = \Phi_{p^j}(X + 1)`.
 
-This file characterizes the cutoff levels `n₀` above which every transition quotient
-`M ⧸ ν_{n₀,k} M` (`k ≥ n₀`) is finite:
+This file characterizes the cutoff levels $`n_0` above which every transition quotient
+$`M / \nu_{n_0,k} M` ($`k \ge n_0`) is finite:
 
-1. Over any such `O` (with no characteristic assumption), `M ⧸ ν_{n₀,k} M` is finite for every
-   `k ≥ n₀` if and only if `Res(F_M, ξ_j) ≠ 0` for every `j ≥ n₀`
-   (`TauCeti.Iwasawa.finite_quotSMulTop_growthTransition_iff_resultant_charPoly_ne_zero`).
-2. When `O` has characteristic zero, the shifted cyclotomic polynomials `ξ_j` are pairwise coprime
-   over the fraction field of `O`. Consequently an irreducible distinguished factor `F` of `F_M`
-   divides `ξ_j` for some `j ≥ n₀` if and only if it divides some `ω_m` while dividing none of the
-   factors `ξ_i` (`i < n₀`) of `ω_{n₀ - 1} = ∏_{i < n₀} ξ_i`, which happens exactly when
-   `ω_{n₀ - 1} • M_δ` is infinite on the corresponding horizontal block `Λ ⧸ (F ^ n)`. Passing
-   along a pseudo-isomorphism to an elementary module yields the intrinsic *cyclotomic cutoff*
-   (`TauCeti.Iwasawa.finite_quotient_growthTransition_iff`): all quotients `M ⧸ ν_{n₀,k} M`
-   (`k ≥ n₀`) are finite if and only if `(∏_{j < n₀} ν_{j,j}) • M_δ` is finite, where
-   `M_δ = ⨆_m M[ν_{0,m}]` is `TauCeti.Iwasawa.deltaSubmodule`.
-3. Since `M_δ = M[ω_m]` for some `m` on the noetherian module `M`, taking `n₀ = m + 1` makes
-   `(∏_{j < n₀} ν_{j,j}) • M_δ = ω_m • M[ω_m] = 0`, so every finitely generated torsion module in
-   characteristic zero admits a cutoff `n₀`
-   (`TauCeti.Iwasawa.exists_finite_quotSMulTop_growthTransition`). Combining this cutoff with
-   Iwasawa's conditional growth formula
-   (`TauCeti.Iwasawa.exists_eventually_natCard_quotSMulTop_growthTransition_eq`) yields the
+1. Over any such $`O` (with no characteristic assumption), $`M / \nu_{n_0,k} M` is finite for every
+   $`k \ge n_0` if and only if $`\operatorname{Res}(F_M, \xi_j) \ne 0` for every $`j \ge n_0`
+   ({forward}`TauCeti.Iwasawa.finite_quotSMulTop_growthTransition_iff_resultant_charPoly_ne_zero`).
+2. When $`O` has characteristic zero, the shifted cyclotomic polynomials $`\xi_j` are pairwise
+   coprime over the fraction field of $`O`. Consequently an irreducible distinguished factor $`F` of
+   $`F_M` divides $`\xi_j` for some $`j \ge n_0` if and only if it divides some $`\omega_m` while
+   dividing none of the factors $`\xi_i` ($`i < n_0`) of
+   $`\omega_{n_0 - 1} = \prod_{i < n_0} \xi_i`, which happens exactly when
+   $`\omega_{n_0 - 1} \cdot M_{\delta}` is infinite on the corresponding horizontal block
+   $`\Lambda / (F^n)`. Passing along a pseudo-isomorphism to an elementary module yields the
+   intrinsic _cyclotomic cutoff_ ({forward}`TauCeti.Iwasawa.finite_quotient_growthTransition_iff`):
+   all quotients $`M / \nu_{n_0,k} M` ($`k \ge n_0`) are finite if and only if
+   $`(\prod_{j < n_0} \nu_{j,j}) \cdot M_{\delta}` is finite, where
+   $`M_{\delta} = \bigsqcup_m M[\nu_{0,m}]` is {name}`TauCeti.Iwasawa.deltaSubmodule`.
+3. Since $`M_{\delta} = M[\omega_m]` for some $`m` on the noetherian module $`M`, taking
+   $`n_0 = m + 1` makes
+   $`(\prod_{j < n_0} \nu_{j,j}) \cdot M_{\delta} = \omega_m \cdot M[\omega_m] = 0`, so every
+   finitely generated torsion module in characteristic zero admits a cutoff $`n_0`
+   ({forward}`TauCeti.Iwasawa.exists_finite_quotSMulTop_growthTransition`). Combining this cutoff
+   with Iwasawa's conditional growth formula
+   ({name}`TauCeti.Iwasawa.exists_eventually_natCard_quotSMulTop_growthTransition_eq`) yields the
    unconditional mixed-characteristic growth formula for every finitely generated torsion module
-   (`TauCeti.Iwasawa.exists_eventually_natCard_quotSMulTop_growthTransition_eq_of_isTorsion`, and
-   `TauCeti.Iwasawa.exists_eventually_natCard_quotSMulTop_growthTransition_eq_padicInt_of_isTorsion`
-   over `ℤ_p`).
+   ({forward}`TauCeti.Iwasawa.exists_eventually_natCard_quotSMulTop_growthTransition_eq_of_isTorsion`,
+   and
+   {forward}`TauCeti.Iwasawa.exists_eventually_natCard_quotSMulTop_growthTransition_eq_padicInt_of_isTorsion`
+   over $`\mathbb{Z}_p`).
 
-Two equal-characteristic `𝔽_p⟦ϖ⟧` examples at the end show that `[CharZero O]` is essential:
-`ξ_1 = X ^ (p - 1)` is not coprime to `ξ_0 = X`, so on `M = 𝔽_p⟦ϖ⟧⟦X⟧ ⧸ (X)` the element
-`ω_0 = X` annihilates `M_δ = M` while `M ⧸ ξ_1 M = M` is infinite; and on
-`M = 𝔽_p⟦ϖ⟧⟦X⟧ ⧸ (X - ϖ)`, `μ = 0` and `λ = 1` while `#(M ⧸ ω_n M) = p ^ p ^ n`.
+Two equal-characteristic $`\mathbb{F}_p[[\varpi]]` examples at the end show that {name}`CharZero` on
+$`O` is essential: $`\xi_1 = X^{p - 1}` is not coprime to $`\xi_0 = X`, so on
+$`M = \mathbb{F}_p[[\varpi]][[X]] / (X)` the element $`\omega_0 = X` annihilates $`M_{\delta} = M`
+while $`M / \xi_1 M = M` is infinite; and on $`M = \mathbb{F}_p[[\varpi]][[X]] / (X - \varpi)`,
+$`\mu = 0` and $`\lambda = 1` while $`\#(M / \omega_n M) = p^{p^n}`.
 
 ## Main results
 
-* `TauCeti.Iwasawa.finite_quotSMulTop_growthTransition_iff_resultant_charPoly_ne_zero`: all
-  `M ⧸ ν_{n₀,k} M` (`k ≥ n₀`) are finite iff `Res(F_M, ξ_j) ≠ 0` for all `j ≥ n₀`.
-* `TauCeti.Iwasawa.finite_prod_growthTransition_smul_deltaSubmodule_iff_resultant_charPoly_ne_zero`
-  — in characteristic zero, `(∏_{j < n₀} ν_{j,j}) • M_δ` is finite iff `Res(F_M, ξ_j) ≠ 0` for all
-  `j ≥ n₀`.
-* `TauCeti.Iwasawa.finite_quotient_growthTransition_iff`: in characteristic zero, all
-  `M ⧸ ν_{n₀,k} M` (`k ≥ n₀`) are finite iff `(∏_{j < n₀} ν_{j,j}) • M_δ` is finite.
-* `TauCeti.Iwasawa.exists_finite_quotSMulTop_growthTransition`: in characteristic zero, every
-  finitely generated torsion module has a cutoff `n₀` above which all `M ⧸ ν_{n₀,k} M` are finite.
-* `TauCeti.Iwasawa.exists_eventually_natCard_quotSMulTop_growthTransition_eq_of_isTorsion` and
-  `TauCeti.Iwasawa.exists_eventually_natCard_quotSMulTop_growthTransition_eq_padicInt_of_isTorsion`:
-  the unconditional growth formula `#(M ⧸ ν_{n₀,k} M) = q ^ (μ p ^ k + e λ k + ν)` for every
-  finitely generated torsion module over a mixed-characteristic coefficient ring (and over `ℤ_p`).
+* {forward}`TauCeti.Iwasawa.finite_quotSMulTop_growthTransition_iff_resultant_charPoly_ne_zero`: all
+  $`M / \nu_{n_0,k} M` ($`k \ge n_0`) are finite iff $`\operatorname{Res}(F_M, \xi_j) \ne 0` for all
+  $`j \ge n_0`.
+* {forward}`TauCeti.Iwasawa.finite_prod_growthTransition_smul_deltaSubmodule_iff_resultant_charPoly_ne_zero`
+  — in characteristic zero, $`(\prod_{j < n_0} \nu_{j,j}) \cdot M_{\delta}` is finite iff
+  $`\operatorname{Res}(F_M, \xi_j) \ne 0` for all $`j \ge n_0`.
+* {forward}`TauCeti.Iwasawa.finite_quotient_growthTransition_iff`: in characteristic zero, all
+  $`M / \nu_{n_0,k} M` ($`k \ge n_0`) are finite iff $`(\prod_{j < n_0} \nu_{j,j}) \cdot M_{\delta}`
+  is finite.
+* {forward}`TauCeti.Iwasawa.exists_finite_quotSMulTop_growthTransition`: in characteristic zero,
+  every finitely generated torsion module has a cutoff $`n_0` above which all $`M / \nu_{n_0,k} M`
+  are finite.
+* {forward}`TauCeti.Iwasawa.exists_eventually_natCard_quotSMulTop_growthTransition_eq_of_isTorsion`
+  and
+  {forward}`TauCeti.Iwasawa.exists_eventually_natCard_quotSMulTop_growthTransition_eq_padicInt_of_isTorsion`:
+  the unconditional growth formula $`\#(M / \nu_{n_0,k} M) = q^{\mu p^k + e \lambda k + \nu}` for
+  every finitely generated torsion module over a mixed-characteristic coefficient ring (and over
+  $`\mathbb{Z}_p`).
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, second edition,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, second edition,
   Grundlehren 323, Proposition 5.3.17.
-* L. Washington, *Introduction to Cyclotomic Fields*, second edition, GTM 83, §13.3.
+* L. Washington, _Introduction to Cyclotomic Fields_, second edition, GTM 83, §13.3.
 -/
 
 public noncomputable section
@@ -95,7 +108,7 @@ open scoped Pointwise Polynomial PowerSeries
 
 namespace TauCeti.Iwasawa
 
-/-- The supremum of the kernels `M[ν_{0,m}]` is `deltaSubmodule p O M`. -/
+/-- The supremum of the kernels $`M[\nu_{0,m}]` is {lean}`deltaSubmodule p O M`. -/
 theorem iSup_torsionBy_growthTransition_zero (p : ℕ) [Fact p.Prime] (O M : Type*) [CommRing O]
     [AddCommGroup M] [Module O⟦X⟧ M] :
     (⨆ m, torsionBy O⟦X⟧ M (growthTransition p O 0 m : O⟦X⟧)) = deltaSubmodule p O M := by
@@ -107,8 +120,8 @@ section Blocks
 variable {p : ℕ} [Fact p.Prime] {O : Type*} [CommRing O] [IsDomain O]
   [IsDiscreteValuationRing O] [IsAdicComplete (maximalIdeal O) O]
 
-/-- On a horizontal block `O⟦X⟧ ⧸ (F ^ n)`, if `Res(F ^ n, ξ_j) ≠ 0` for all `j ≥ n₀`, then
-`∏_{j < n₀} ν_{j,j}` annihilates the delta submodule. -/
+/-- On a horizontal block $`O[[X]] / (F^n)`, if $`\operatorname{Res}(F^n, \xi_j) \ne 0` for all
+$`j \ge n_0`, then $`\prod_{j < n_0} \nu_{j,j}` annihilates the delta submodule. -/
 private theorem smul_deltaSubmodule_quotient_span_pow_eq_bot {F : O[X]}
     (hF : F.IsDistinguishedAt (maximalIdeal O)) (n n₀ : ℕ)
     (hres : ∀ j, n₀ ≤ j →
@@ -142,8 +155,9 @@ private theorem smul_deltaSubmodule_quotient_span_pow_eq_bot {F : O[X]}
       ← growthTransition_zero_left (p := p) (O := O) k, hxk]
   rwa [hbot, mem_bot] at hmem
 
-/-- On a horizontal block `O⟦X⟧ ⧸ (F ^ n)` (`n ≠ 0`) in characteristic zero, if `F ∣ ξ_{j₀}` for
-some `j₀ ≥ n₀`, then `(∏_{j < n₀} ν_{j,j}) • M_δ` is infinite. -/
+/-- On a horizontal block $`O[[X]] / (F^n)` ($`n \ne 0`) in characteristic zero, if
+$`F \mid \xi_{j_0}` for some $`j_0 \ge n_0`, then $`(\prod_{j < n_0} \nu_{j,j}) \cdot M_{\delta}` is
+infinite. -/
 private theorem infinite_smul_deltaSubmodule_quotient_span_pow_of_dvd [CharZero O] {F : O[X]}
     (hF : F.IsDistinguishedAt (maximalIdeal O)) (hirr : Irreducible F) {n n₀ j₀ : ℕ}
     (hn : n ≠ 0) (hj₀ : n₀ ≤ j₀)
@@ -199,8 +213,9 @@ private theorem infinite_smul_deltaSubmodule_quotient_span_pow_of_dvd [CharZero 
   exact Infinite.of_injective (fun q ↦ (⟨ψ q, hψ_mem q⟩ : _)) fun q₁ q₂ h ↦
     hψ_inj (congrArg Subtype.val h)
 
-/-- On an elementary module `E = Elementary O ϖ r m F n` with distinguished `Fᵢ`, if
-`Res(∏ᵢ Fᵢ ^ nᵢ, ξ_j) ≠ 0` for all `j ≥ n₀`, then `(∏_{j < n₀} ν_{j,j}) • M_δ = ⊥`. -/
+/-- On an elementary module $`E = \operatorname{Elementary}(O, \varpi, r, m, F, n)` with
+distinguished $`F_i`, if $`\operatorname{Res}(\prod_i F_i^{n_i}, \xi_j) \ne 0` for all $`j \ge n_0`,
+then $`(\prod_{j < n_0} \nu_{j,j}) \cdot M_{\delta} = \bot`. -/
 private theorem smul_deltaSubmodule_elementary_eq_bot {ϖ : O} (hϖ : Irreducible ϖ) {r a b : ℕ}
     (m : Fin a → ℕ) {F : Fin b → O[X]} (hF : ∀ i, (F i).IsDistinguishedAt (maximalIdeal O))
     (n : Fin b → ℕ) (n₀ : ℕ)
@@ -239,9 +254,10 @@ private theorem smul_deltaSubmodule_elementary_eq_bot {ϖ : O} (hϖ : Irreducibl
           deltaSubmodule p O _ := ⟨x₂ i, hx₂, rfl⟩
     rwa [smul_deltaSubmodule_quotient_span_pow_eq_bot (hF i) (n i) n₀ hires, mem_bot] at hmem
 
-/-- On an elementary module `E = Elementary O ϖ r m F n` with irreducible distinguished `Fᵢ` and
-`nᵢ ≠ 0` over a characteristic-zero ring `O`, `(∏_{j < n₀} ν_{j,j}) • M_δ` is finite iff
-`Res(∏ᵢ Fᵢ ^ nᵢ, ξ_j) ≠ 0` for all `j ≥ n₀`. -/
+/-- On an elementary module $`E = \operatorname{Elementary}(O, \varpi, r, m, F, n)` with irreducible
+distinguished $`F_i` and $`n_i \ne 0` over a characteristic-zero ring {lean}`O`,
+$`(\prod_{j < n_0} \nu_{j,j}) \cdot M_{\delta}` is finite iff
+$`\operatorname{Res}(\prod_i F_i^{n_i}, \xi_j) \ne 0` for all $`j \ge n_0`. -/
 private theorem finite_smul_deltaSubmodule_elementary_iff [CharZero O] {ϖ : O}
     (hϖ : Irreducible ϖ) {r a b : ℕ} (m : Fin a → ℕ) {F : Fin b → O[X]}
     (hF : ∀ i, (F i).IsDistinguishedAt (maximalIdeal O)) (hirr : ∀ i, Irreducible (F i))
@@ -277,9 +293,9 @@ section Cutoff
 variable {p : ℕ} [Fact p.Prime] {O : Type*} [CommRing O] [IsDomain O]
   [IsDiscreteValuationRing O] [IsAdicComplete (maximalIdeal O) O] [Finite (ResidueField O)]
 
-/-- When `(p : O) ∉ maximalIdeal O`, a finitely generated torsion `O⟦X⟧`-module `M` has finite
-quotients `M ⧸ ν_{n₀,k} M` for all `k ≥ n₀` if and only if `Res(F_M, Φ_{p ^ j}(X + 1)) ≠ 0` for all
-`j ≥ n₀`. -/
+/-- When {lean}`(p : O) ∉ maximalIdeal O`, a finitely generated torsion {lean}`O⟦X⟧`-module
+{lean}`M` has finite quotients $`M / \nu_{n_0,k} M` for all $`k \ge n_0` if and only if
+$`\operatorname{Res}(F_M, \Phi_{p^j}(X + 1)) \ne 0` for all $`j \ge n_0`. -/
 private theorem finite_quotSMulTop_growthTransition_iff_of_notMem {M : Type*} [AddCommGroup M]
     [Module O⟦X⟧ M] [Module.Finite O⟦X⟧ M] (hM : Module.IsTorsion O⟦X⟧ M)
     (hpO : (p : O) ∉ maximalIdeal O) (n₀ : ℕ) :
@@ -327,9 +343,10 @@ private theorem finite_quotSMulTop_growthTransition_iff_of_notMem {M : Type*} [A
     have := QuotSMulTop.subsingleton_of_isUnit (M := M) (hunit_gt (k := k) hn₀)
     infer_instance
 
-/-- **Resultant criterion for finite transition quotients.** For a finitely generated torsion
-`O⟦X⟧`-module `M` (with no characteristic assumption on `O`), the quotients `M ⧸ ν_{n₀,k} M` are
-finite for all `k ≥ n₀` if and only if `Res(F_M, Φ_{p ^ j}(X + 1)) ≠ 0` for all `j ≥ n₀`. -/
+/-- *Resultant criterion for finite transition quotients.* For a finitely generated torsion
+{lean}`O⟦X⟧`-module {lean}`M` (with no characteristic assumption on {lean}`O`), the quotients
+$`M / \nu_{n_0,k} M` are finite for all $`k \ge n_0` if and only if
+$`\operatorname{Res}(F_M, \Phi_{p^j}(X + 1)) \ne 0` for all $`j \ge n_0`. -/
 theorem finite_quotSMulTop_growthTransition_iff_resultant_charPoly_ne_zero {M : Type*}
     [AddCommGroup M] [Module O⟦X⟧ M] [Module.Finite O⟦X⟧ M] (hM : Module.IsTorsion O⟦X⟧ M)
     (n₀ : ℕ) :
@@ -348,9 +365,9 @@ theorem finite_quotSMulTop_growthTransition_iff_resultant_charPoly_ne_zero {M : 
       exact fun j hj ↦ hres j (Finset.mem_Icc.mp hj).1
   · exact finite_quotSMulTop_growthTransition_iff_of_notMem hM hpO n₀
 
-/-- **Resultant criterion for the delta submodule.** Over a characteristic-zero ring `O`, for a
-finitely generated `O⟦X⟧`-module `M`, `(∏_{j < n₀} ν_{j,j}) • M_δ` is finite if and only if
-`Res(F_M, Φ_{p ^ j}(X + 1)) ≠ 0` for all `j ≥ n₀`. -/
+/-- *Resultant criterion for the delta submodule.* Over a characteristic-zero ring {lean}`O`, for a
+finitely generated {lean}`O⟦X⟧`-module {lean}`M`, $`(\prod_{j < n_0} \nu_{j,j}) \cdot M_{\delta}` is
+finite if and only if $`\operatorname{Res}(F_M, \Phi_{p^j}(X + 1)) \ne 0` for all $`j \ge n_0`. -/
 theorem finite_prod_growthTransition_smul_deltaSubmodule_iff_resultant_charPoly_ne_zero
     [CharZero O] {M : Type*} [AddCommGroup M] [Module O⟦X⟧ M] [Module.Finite O⟦X⟧ M] (n₀ : ℕ) :
     Finite ↥(((∏ j ∈ Finset.range n₀, growthTransition p O j j : O[X]) : O⟦X⟧) •
@@ -369,10 +386,10 @@ theorem finite_prod_growthTransition_smul_deltaSubmodule_iff_resultant_charPoly_
 
 end Cutoff
 
-/-- **The cyclotomic cutoff** (Neukirch–Schmidt–Wingberg, Proposition 5.3.17): over a
-characteristic-zero coefficient ring `O`, for a finitely generated torsion `O⟦X⟧`-module `M`, the
-quotients by the transitions `ν_{n₀,k}` (`k ≥ n₀`) are all finite if and only if
-`∏_{j < n₀} ν_{j,j}` carries `M_δ` to a finite submodule. -/
+/-- *The cyclotomic cutoff* (Neukirch–Schmidt–Wingberg, Proposition 5.3.17): over a
+characteristic-zero coefficient ring {lean}`O`, for a finitely generated torsion {lean}`O⟦X⟧`-module
+{lean}`M`, the quotients by the transitions $`\nu_{n_0,k}` ($`k \ge n_0`) are all finite if and only
+if $`\prod_{j < n_0} \nu_{j,j}` carries $`M_{\delta}` to a finite submodule. -/
 theorem finite_quotient_growthTransition_iff (p : ℕ) [Fact p.Prime] (O : Type*) [CommRing O]
     [IsDomain O] [IsDiscreteValuationRing O] [IsAdicComplete (maximalIdeal O) O]
     [Finite (ResidueField O)] [CharZero O] (M : Type*) [AddCommGroup M]
@@ -384,9 +401,9 @@ theorem finite_quotient_growthTransition_iff (p : ℕ) [Fact p.Prime] (O : Type*
   (finite_quotSMulTop_growthTransition_iff_resultant_charPoly_ne_zero hM n₀).trans
     (finite_prod_growthTransition_smul_deltaSubmodule_iff_resultant_charPoly_ne_zero n₀).symm
 
-/-- Every finitely generated torsion `O⟦X⟧`-module over a characteristic-zero complete discrete
-valuation ring with finite residue field admits a cutoff `n₀` above which all transition quotients
-`M ⧸ ν_{n₀,k} M` (`k ≥ n₀`) are finite. -/
+/-- Every finitely generated torsion {lean}`O⟦X⟧`-module over a characteristic-zero complete
+discrete valuation ring with finite residue field admits a cutoff $`n_0` above which all transition
+quotients $`M / \nu_{n_0,k} M` ($`k \ge n_0`) are finite. -/
 theorem exists_finite_quotSMulTop_growthTransition (p : ℕ) [Fact p.Prime] {O : Type*} [CommRing O]
     [IsDomain O] [IsDiscreteValuationRing O] [IsAdicComplete (maximalIdeal O) O]
     [Finite (ResidueField O)] [CharZero O] {M : Type*} [AddCommGroup M]
@@ -408,11 +425,12 @@ theorem exists_finite_quotSMulTop_growthTransition (p : ℕ) [Fact p.Prime] {O :
   rintro _ ⟨x, hx, rfl⟩
   exact (mem_torsionBy_iff _ _).mp hx
 
-/-- **Unconditional Iwasawa growth formula.** Let `O` be a complete discrete valuation ring with
-finite residue field of cardinality `q`, in which `(p) = 𝔪 ^ e` for a prime `p` and some `e > 0`,
-and let `M` be a finitely generated torsion `O⟦X⟧`-module with Iwasawa invariants `μ = μ(M)` and
-`λ = λ(M)`. Then there exist a cutoff level `n₀` and an integer `ν` such that
-`#(M ⧸ ν_{n₀,k} M) = q ^ (μ p ^ k + e λ k + ν)` for all sufficiently large `k`. -/
+/-- *Unconditional Iwasawa growth formula.* Let {lean}`O` be a complete discrete valuation ring with
+finite residue field of cardinality $`q`, in which $`(p) = \mathfrak{m}^e` for a prime {lean}`p` and
+some $`e > 0`, and let {lean}`M` be a finitely generated torsion {lean}`O⟦X⟧`-module with Iwasawa
+invariants $`\mu = \mu(M)` and $`\lambda = \lambda(M)`. Then there exist a cutoff level $`n_0` and
+an integer $`\nu` such that $`\#(M / \nu_{n_0,k} M) = q^{\mu p^k + e \lambda k + \nu}` for all
+sufficiently large $`k`. -/
 theorem exists_eventually_natCard_quotSMulTop_growthTransition_eq_of_isTorsion {p : ℕ}
     [Fact p.Prime] {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
     [IsAdicComplete (maximalIdeal O) O] [Finite (ResidueField O)] {e : ℕ} (he : 0 < e)
@@ -427,9 +445,10 @@ theorem exists_eventually_natCard_quotSMulTop_growthTransition_eq_of_isTorsion {
   exact ⟨n₀, exists_eventually_natCard_quotSMulTop_growthTransition_eq he hpe n₀
     (Filter.eventually_atTop.mpr ⟨n₀, hn₀⟩)⟩
 
-/-- **Unconditional Iwasawa growth formula over `ℤ_p`.** For any finitely generated torsion
-`ℤ_p⟦X⟧`-module `M`, there exist a cutoff level `n₀` and an integer `ν` such that
-`#(M ⧸ ν_{n₀,k} M) = p ^ (μ(M) p ^ k + λ(M) k + ν)` for all sufficiently large `k`. -/
+/-- *Unconditional Iwasawa growth formula over $`\mathbb{Z}_p`.* For any finitely generated torsion
+$`\mathbb{Z}_p[[X]]`-module {lean}`M`, there exist a cutoff level $`n_0` and an integer $`\nu` such
+that $`\#(M / \nu_{n_0,k} M) = p^{\mu(M) p^k + \lambda(M) k + \nu}` for all sufficiently large $`k`.
+-/
 theorem exists_eventually_natCard_quotSMulTop_growthTransition_eq_padicInt_of_isTorsion (p : ℕ)
     [Fact p.Prime] {M : Type*} [AddCommGroup M] [Module ℤ_[p]⟦X⟧ M] [Module.Finite ℤ_[p]⟦X⟧ M]
     (hM : Module.IsTorsion ℤ_[p]⟦X⟧ M) :

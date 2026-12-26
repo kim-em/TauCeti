@@ -9,31 +9,37 @@ public import Mathlib.RingTheory.Etale.Kaehler
 public import Mathlib.RingTheory.Extension.Cotangent.Basic
 public import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
 public import TauCeti.RingTheory.Localization.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spreading out surjections from Kähler differentials at a prime
 
-Let `A` be a finitely presented `k`-algebra and `p` a prime of `A`. A surjection of
-`A_p`-modules `Ω[A_p⁄k] → A_p^d` spreads out to a basic open neighbourhood of `p`: there is
-`s ∉ p` such that for every localization `A_s` of `A` at `s` there is a surjection of
-`A_s`-modules `Ω[A_s⁄k] → A_s^d`. This is the local step of the backward direction of the stalk
-criterion for locally free quotients of the differentials.
+Let $`A` be a finitely presented $`k`-algebra and $`p` a prime of $`A`. A surjection of
+$`A_p`-modules $`\Omega[A_p/k] \to A_p^d` spreads out to a basic open neighbourhood of $`p`: there
+is $`s \notin p` such that for every localization $`A_s` of $`A` at $`s` there is a surjection of
+$`A_s`-modules $`\Omega[A_s/k] \to A_s^d`. This is the local step of the backward direction of the
+stalk criterion for locally free quotients of the differentials.
 
-The module-theoretic step is `Module.FinitePresentation.exists_notMem_localizedMap_away_surjective`,
-applied to `M = Ω[A⁄k]`, finitely presented because `A` is, whose localizations are the
-differentials of the localized algebras (`KaehlerDifferential.isLocalizedModule_map`). Localizing
-the differentials and extending scalars to the localized ring follows the spreading-out step in
-the proof of Mathlib's `Algebra.IsSmoothAt.exists_notMem_isStandardSmooth`
+The module-theoretic step is
+{name}`Module.FinitePresentation.exists_notMem_localizedMap_away_surjective`, applied to
+$`M = \Omega[A/k]`, finitely presented because $`A` is, whose localizations are the differentials of
+the localized algebras ({name}`KaehlerDifferential.isLocalizedModule_map`). Localizing the
+differentials and extending scalars to the localized ring follows the spreading-out step in the
+proof of Mathlib's
+{name (scope := "Mathlib.RingTheory.Smooth.StandardSmoothOfFree")}`Algebra.IsSmoothAt.exists_notMem_isStandardSmooth`
 (Mathlib/RingTheory/Smooth/StandardSmoothOfFree.lean).
 
 ## Main results
 
-* `KaehlerDifferential.exists_notMem_away_surjective`: a surjection `Ω[A_p⁄k] → A_p^d` spreads
-  out to a surjection `Ω[A_s⁄k] → A_s^d` for some `s ∉ p`.
+* {forward}`KaehlerDifferential.exists_notMem_away_surjective`: a surjection
+  $`\Omega[A_p/k] \to A_p^d` spreads out to a surjection $`\Omega[A_s/k] \to A_s^d` for some
+  $`s \notin p`.
 
 ## References
 
-* The Stacks Project, *Commutative Algebra*, Lemma 10.10.2 (Tag 0583) and Lemma 10.40.5
+* The Stacks Project, _Commutative Algebra_, Lemma 10.10.2 (Tag 0583) and Lemma 10.40.5
   (Tag 00L2).
 -/
 
@@ -43,10 +49,11 @@ namespace KaehlerDifferential
 
 variable {k A : Type*} [CommRing k] [CommRing A] [Algebra k A] [Algebra.FinitePresentation k A]
 
-/-- **Spreading out a free quotient of the differentials.** Let `A` be a finitely presented
-`k`-algebra, `p` a prime of `A` and `Aₚ` a localization of `A` at `p`. A surjection of
-`Aₚ`-modules `Ω[Aₚ⁄k] → Aₚ^d` spreads out: there is `s ∉ p` such that for every localization
-`Aₛ` of `A` at `s` there is a surjection of `Aₛ`-modules `Ω[Aₛ⁄k] → Aₛ^d`. -/
+/-- *Spreading out a free quotient of the differentials.* Let {lean}`A` be a finitely presented
+{lean}`k`-algebra, {lean}`p` a prime of {lean}`A` and {lean}`Aₚ` a localization of {lean}`A` at
+{lean}`p`. A surjection of {lean}`Aₚ`-modules $`\Omega[A_p/k] \to A_p^d` spreads out: there is
+$`s \notin p` such that for every localization $`A_s` of {lean}`A` at $`s` there is a surjection of
+$`A_s`-modules $`\Omega[A_s/k] \to A_s^d`. -/
 theorem exists_notMem_away_surjective (p : Ideal A) [p.IsPrime] (Aₚ : Type*) [CommRing Aₚ]
     [Algebra A Aₚ] [IsLocalization.AtPrime Aₚ p] [Algebra k Aₚ] [IsScalarTower k A Aₚ] {d : ℕ}
     (g : Ω[Aₚ⁄k] →ₗ[Aₚ] (Fin d → Aₚ)) (hg : Function.Surjective g) :

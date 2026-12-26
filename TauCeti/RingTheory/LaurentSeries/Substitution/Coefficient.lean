@@ -10,20 +10,22 @@ public import TauCeti.RingTheory.LaurentSeries.LaurentPolynomial
 import Mathlib.Algebra.Order.Interval.Finset.SuccPred
 import Mathlib.Order.SuccPred.Int
 
+set_option doc.verso true
+
 /-!
 # Coefficients of Laurent substitutions
 
-For a nonzero power series `φ` with zero constant coefficient, put `e = ord φ > 0`.
-The coefficient of `Xⁿ` in `f(φ)` is the finite sum
+For a nonzero power series $`\varphi` with zero constant coefficient, put
+$`e = \operatorname{ord} \varphi > 0`. The coefficient of $`X^n` in $`f(\varphi)` is the finite sum
 
-`∑ j ∈ [ord f, n / e], coeff_j(f) * coeff_n(φ ^ j)`.
+$`\sum_{j \in [\operatorname{ord}(f),\, n / e]} \operatorname{coeff}_j(f) \cdot \operatorname{coeff}_n(\varphi^j)`.
 
-Here both bounds and the powers are integers, and division is Euclidean division, so the
-formula includes poles of `f` and negative `n`. More generally any cutoff `N` with `n < e N`
-suffices: terms of `f` at exponents at least `N` cannot affect this coefficient. This gives
-finite-truncation dependence without imposing a common lower bound on two input series.
-The powers of `φ` in the formula are taken in the Laurent field, not in the power-series ring,
-where negative powers of a nonunit would not be defined.
+Here both bounds and the powers are integers, and division is Euclidean division, so the formula
+includes poles of $`f` and negative $`n`. More generally any cutoff $`N` with $`n < e N` suffices:
+terms of $`f` at exponents at least $`N` cannot affect this coefficient. This gives
+finite-truncation dependence without imposing a common lower bound on two input series. The powers
+of $`\varphi` in the formula are taken in the Laurent field, not in the power-series ring, where
+negative powers of a nonunit would not be defined.
 -/
 
 public section
@@ -36,8 +38,9 @@ namespace TauCeti.LaurentSeries
 variable {K : Type*} [Field K] {φ : K⟦X⟧}
   (hφ : constantCoeff φ = 0) (hφ₀ : φ ≠ 0)
 
-/-- Agreement of Laurent coefficients below `N` implies agreement after substitution below
-`ord(φ) * N`. No common lower bound on the two input series is required. -/
+/-- Agreement of Laurent coefficients below {lean}`N` implies agreement after substitution below
+$`\operatorname{ord}(\varphi) \cdot N`. No common lower bound on the two input series is required.
+-/
 theorem coeff_substAlgHom_eq_of_coeff_eq {f g : K⸨X⸩} {N n : ℤ}
     (hfg : ∀ j < N, f.coeff j = g.coeff j)
     (hn : n < (φ.order.toNat : ℤ) * N) :
@@ -55,8 +58,8 @@ theorem coeff_substAlgHom_eq_of_coeff_eq {f g : K⸨X⸩} {N n : ℤ}
       hscaled
   simpa only [map_sub, coeff_sub, sub_eq_zero] using hzero
 
-/-- To compute the coefficient of `Xⁿ` after substituting `φ`, it suffices to truncate the
-input strictly below any `N` with `n < ord(φ) * N`. -/
+/-- To compute the coefficient of $`X^n` after substituting {lean}`φ`, it suffices to truncate the
+input strictly below any {lean}`N` with $`n < \operatorname{ord}(\varphi) \cdot N`. -/
 @[simp]
 theorem coeff_substAlgHom_truncLT {N n : ℤ} (f : K⸨X⸩)
     (hn : n < (φ.order.toNat : ℤ) * N) :
@@ -66,9 +69,10 @@ theorem coeff_substAlgHom_truncLT {N n : ℤ} (f : K⸨X⸩)
   intro j hj
   simp [hj]
 
-/-- The coefficient of a general Laurent substitution is a finite sum over the input exponents
-from `ord f` to any cutoff `N` satisfying `n < ord(φ) * N`. Negative input exponents contribute
-negative powers of `φ` in the Laurent field. -/
+/-- The coefficient of a general Laurent substitution is a finite sum over the input exponents from
+$`\operatorname{ord} f` to any cutoff {lean}`N` satisfying
+$`n < \operatorname{ord}(\varphi) \cdot N`. Negative input exponents contribute negative powers of
+{lean}`φ` in the Laurent field. -/
 theorem coeff_substAlgHom_eq_sum_Ico {N n : ℤ} (f : K⸨X⸩)
     (hn : n < (φ.order.toNat : ℤ) * N) :
     (substAlgHom hφ hφ₀ f).coeff n =
@@ -82,9 +86,10 @@ theorem coeff_substAlgHom_eq_sum_Ico {N n : ℤ} (f : K⸨X⸩)
   rw [LaurentPolynomial.toLaurentSeries_single, substAlgHom_single,
     C_mul_eq_smul, HahnSeries.coeff_smul, smul_eq_mul]
 
-/-- The coefficient of `Xⁿ` in `f(φ)` is the finite sum over input exponents from `ord f` through
-`⌊n / ord φ⌋`, inclusive. The integer division and negative Laurent powers make the formula
-valid also for negative output exponents. -/
+/-- The coefficient of $`X^n` in $`f(\varphi)` is the finite sum over input exponents from
+$`\operatorname{ord} f` through $`\lfloor n / \operatorname{ord} \varphi\rfloor`, inclusive. The
+integer division and negative Laurent powers make the formula valid also for negative output
+exponents. -/
 theorem coeff_substAlgHom_eq_sum_Icc (f : K⸨X⸩) (n : ℤ) :
     (substAlgHom hφ hφ₀ f).coeff n =
       ∑ j ∈ Finset.Icc f.order (n / (φ.order.toNat : ℤ)),

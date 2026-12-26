@@ -10,46 +10,51 @@ public import TauCeti.RingTheory.LaurentSeries.Ramified
 
 import TauCeti.RingTheory.LaurentSeries.Basic
 import TauCeti.RingTheory.Polynomial.ScaleRoots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slope normalization of monic polynomials over Laurent series
 
-Let `P = Y ^ m + a₁ Y ^ (m - 1) + ⋯ + a_m` be a monic polynomial over `R⸨t⸩` other than `Y ^ m`.
-Among its nonzero lower coefficients `a_i`, `i ≥ 1`, choose one minimizing the slope
-`ord(a_i) / i`, and write that slope as `p / q` with `q = i > 0`. After the ramified substitution
-`t = s ^ q`, the rescaling `Y = s ^ p Z` and division by `s ^ (p m)`, the polynomial becomes
+Let $`P = Y^m + a_1 Y^{m - 1} + \cdots + a_m` be a monic polynomial over $`R(\!(t)\!)` other than
+$`Y^m`. Among its nonzero lower coefficients $`a_i`, $`i \ge 1`, choose one minimizing the slope
+$`\operatorname{ord}(a_i) / i`, and write that slope as $`p / q` with $`q = i > 0`. After the
+ramified substitution $`t = s^q`, the rescaling $`Y = s^p Z` and division by $`s^{p m}`, the
+polynomial becomes
 ```
 Z ^ m + a₁(s ^ q) s ^ (-p) Z ^ (m - 1) + ⋯ + a_m(s ^ q) s ^ (-p m),
 ```
-whose coefficients have order `q ord(a_i) - p i ≥ 0`, with equality at the chosen index. So it is
-a monic polynomial `Q` over `R⟦s⟧` whose reduction modulo `s` has a nonzero coefficient below the
-leading one, that is, the reduction is not `Z ^ m`. Division by `s ^ (p m)` after `Y = s ^ p Z` is
-root scaling by `s ^ p`, so `P(s ^ q, Y)` is `Polynomial.scaleRoots Q (s ^ p)`; a root `z` of `Q`
-gives the root `s ^ p z` of `P(s ^ q, Y)`, and factorizations of `Q` transport to factorizations of
-`P(s ^ q, Y)` (`Polynomial.scaleRoots_eval₂_mul`, `Polynomial.mul_scaleRoots'`). Root scaling
-multiplies the subleading coefficient by a unit, so `Q` is depressed when `P` is.
+whose coefficients have order $`q \operatorname{ord}(a_i) - p i \ge 0`, with equality at the chosen
+index. So it is a monic polynomial $`Q` over $`R[\![s]\!]` whose reduction modulo $`s` has a nonzero
+coefficient below the leading one, that is, the reduction is not $`Z^m`. Division by $`s^{p m}`
+after $`Y = s^p Z` is root scaling by $`s^p`, so $`P(s^q, Y)` is {name}`Polynomial.scaleRoots`
+applied to $`Q` and $`s^p`; a root $`z` of $`Q` gives the root $`s^p z` of $`P(s^q, Y)`, and
+factorizations of $`Q` transport to factorizations of $`P(s^q, Y)`
+({name}`Polynomial.scaleRoots_eval₂_mul`, {name}`Polynomial.mul_scaleRoots'`). Root scaling
+multiplies the subleading coefficient by a unit, so $`Q` is depressed when $`P` is.
 
-This is the normalization step of the formal Newton–Puiseux theorem. When `P` is depressed, so is
-the reduction of `Q`; if that reduction moreover splits and its degree `m` is invertible, then it
-is not `(Z - c) ^ m`: its subleading coefficient `-m c` vanishes, forcing `c = 0`, and the
-reduction is not `Z ^ m`. So it has two distinct roots and factors into coprime monic factors, and
-Hensel's lemma lifts this to a factorization of `Q` into monic factors of lower degree.
+This is the normalization step of the formal Newton–Puiseux theorem. When $`P` is depressed, so is
+the reduction of $`Q`; if that reduction moreover splits and its degree $`m` is invertible, then it
+is not $`(Z - c)^m`: its subleading coefficient $`-m c` vanishes, forcing $`c = 0`, and the
+reduction is not $`Z^m`. So it has two distinct roots and factors into coprime monic factors, and
+Hensel's lemma lifts this to a factorization of $`Q` into monic factors of lower degree.
 
 ## Main results
 
-* `Polynomial.Monic.exists_map_expand_eq_scaleRoots`: a monic polynomial `P` over `R⸨X⸩` other
-  than `X ^ P.natDegree` becomes, after a substitution `X ↦ X ^ q` in its coefficients, the root
-  scaling by `X ^ p` of a monic polynomial over `R⟦X⟧` of the same degree whose reduction is not a
-  power of `X`.
-* `Polynomial.Monic.exists_map_expand_eq_scaleRoots_of_nextCoeff_eq_zero`: if moreover `P` has
-  vanishing subleading coefficient, then so does the reduction of the normalized polynomial.
-* `Polynomial.Monic.exists_coeff_ne_zero_slope_le`: the choice of a nonzero lower coefficient of
-  least slope, and `Polynomial.coeff_scaleRoots_map_expand`: the coefficients of the ramified and
-  rescaled polynomial.
+* {forward}`Polynomial.Monic.exists_map_expand_eq_scaleRoots`: a monic polynomial $`P` over
+  $`R(\!(X)\!)` other than $`X^{\operatorname{natDegree}(P)}` becomes, after a substitution
+  $`X \mapsto X^q` in its coefficients, the root scaling by $`X^p` of a monic polynomial over
+  $`R[\![X]\!]` of the same degree whose reduction is not a power of $`X`.
+* {forward}`Polynomial.Monic.exists_map_expand_eq_scaleRoots_of_nextCoeff_eq_zero`: if moreover $`P`
+  has vanishing subleading coefficient, then so does the reduction of the normalized polynomial.
+* {forward}`Polynomial.Monic.exists_coeff_ne_zero_slope_le`: the choice of a nonzero lower
+  coefficient of least slope, and {forward}`Polynomial.coeff_scaleRoots_map_expand`: the
+  coefficients of the ramified and rescaled polynomial.
 
 ## References
 
-* H. Mannaa and T. Coquand, *Dynamic Newton–Puiseux Theorem*, arXiv:1304.6770, §1, for the
+* H. Mannaa and T. Coquand, _Dynamic Newton–Puiseux Theorem_, arXiv:1304.6770, §1, for the
   ramification and rescaling step of the Newton–Puiseux algorithm.
 -/
 
@@ -62,11 +67,12 @@ namespace Polynomial
 
 variable {R : Type*}
 
-/-- **Least slope.** A monic polynomial `P` over `R⸨X⸩` other than `X ^ P.natDegree` has a
-nonzero coefficient `a_{j₀}`, `j₀ < P.natDegree`, of least slope: for every nonzero lower
-coefficient `a_j`, the inequality
-`ord(a_{j₀}) / (P.natDegree - j₀) ≤ ord(a_j) / (P.natDegree - j)` holds, stated with the
-denominators cleared. -/
+/-- *Least slope.* A monic polynomial {lean}`P` over {lean}`R⸨X⸩` other than
+$`X^{\operatorname{natDegree}(P)}` has a nonzero coefficient $`a_{j_0}`,
+$`j_0 < \operatorname{natDegree}(P)`, of least slope: for every nonzero lower coefficient $`a_j`,
+the inequality
+$`\operatorname{ord}(a_{j_0}) / (\operatorname{natDegree}(P) - j_0) \le \operatorname{ord}(a_j) / (\operatorname{natDegree}(P) - j)`
+holds, stated with the denominators cleared. -/
 theorem Monic.exists_coeff_ne_zero_slope_le [Semiring R] {P : R⸨X⸩[X]} (hP : P.Monic)
     (hX : P ≠ X ^ P.natDegree) :
     ∃ j₀ < P.natDegree, P.coeff j₀ ≠ 0 ∧ ∀ j, P.coeff j ≠ 0 →
@@ -95,8 +101,9 @@ theorem Monic.exists_coeff_ne_zero_slope_le [Semiring R] {P : R⸨X⸩[X]} (hP :
 
 variable [CommSemiring R]
 
-/-- The coefficients of `P(X ^ q, X ^ p Y) / X ^ (p m)`, where `m = P.natDegree`: the root scaling
-by `X ^ (-p)` of `P` with the substitution `X ↦ X ^ q` applied to its coefficients. -/
+/-- The coefficients of $`P(X^q, X^p Y) / X^{p m}`, where $`m = \operatorname{natDegree}(P)`: the
+root scaling by $`X^{-p}` of {lean}`P` with the substitution $`X \mapsto X^q` applied to its
+coefficients. -/
 theorem coeff_scaleRoots_map_expand (P : R⸨X⸩[X]) (q : ℕ+) (p : ℤ) (j : ℕ) :
     ((P.map (LaurentSeries.expand R q : R⸨X⸩ →+* R⸨X⸩)).scaleRoots (single (-p) 1)).coeff j =
       LaurentSeries.expand R q (P.coeff j) * single (-(((P.natDegree - j : ℕ) : ℤ) * p)) 1 := by
@@ -104,10 +111,10 @@ theorem coeff_scaleRoots_map_expand (P : R⸨X⸩[X]) (q : ℕ+) (p : ℤ) (j : 
     (f := (LaurentSeries.expand R q : R⸨X⸩ →+* R⸨X⸩)) (LaurentSeries.expand_injective q),
     coeff_map, single_pow, one_pow, nsmul_eq_mul, mul_neg, RingHom.coe_coe]
 
-/-- **Slope normalization.** A monic polynomial `P` over `R⸨X⸩` other than `X ^ P.natDegree`
-becomes, after the ramified substitution `X ↦ X ^ q` in its coefficients, the root scaling by
-`X ^ p` of a monic polynomial `Q` over `R⟦X⟧` of the same degree whose reduction modulo `X` is not
-`X ^ Q.natDegree`. -/
+/-- *Slope normalization.* A monic polynomial {lean}`P` over {lean}`R⸨X⸩` other than
+$`X^{\operatorname{natDegree}(P)}` becomes, after the ramified substitution $`X \mapsto X^q` in its
+coefficients, the root scaling by $`X^p` of a monic polynomial $`Q` over {lean}`R⟦X⟧` of the same
+degree whose reduction modulo {name}`X` is not $`X^{\operatorname{natDegree}(Q)}`. -/
 theorem Monic.exists_map_expand_eq_scaleRoots {P : R⸨X⸩[X]} (hP : P.Monic)
     (hX : P ≠ X ^ P.natDegree) :
     ∃ (q : ℕ+) (p : ℤ) (Q : R⟦X⟧[X]), Q.Monic ∧ Q.natDegree = P.natDegree ∧
@@ -150,10 +157,10 @@ theorem Monic.exists_map_expand_eq_scaleRoots {P : R⸨X⸩[X]} (hP : P.Monic)
     simpa [coeff_mul_single, LaurentSeries.coeff_expand_mul] using h0.symm
   exact coeff_order_eq_zero.not.2 hj₀ (hc ▸ h₀)
 
-/-- **Slope normalization of a depressed polynomial.** If the monic polynomial `P` over `R⸨X⸩`
-has vanishing subleading coefficient and is not `X ^ P.natDegree`, then it has a normalization
-`Q` as in `Polynomial.Monic.exists_map_expand_eq_scaleRoots` whose reduction modulo `X` also has
-vanishing subleading coefficient. -/
+/-- *Slope normalization of a depressed polynomial.* If the monic polynomial {lean}`P` over
+{lean}`R⸨X⸩` has vanishing subleading coefficient and is not $`X^{\operatorname{natDegree}(P)}`,
+then it has a normalization $`Q` as in {name}`Polynomial.Monic.exists_map_expand_eq_scaleRoots`
+whose reduction modulo {name}`X` also has vanishing subleading coefficient. -/
 theorem Monic.exists_map_expand_eq_scaleRoots_of_nextCoeff_eq_zero {P : R⸨X⸩[X]} (hP : P.Monic)
     (hnext : P.nextCoeff = 0) (hX : P ≠ X ^ P.natDegree) :
     ∃ (q : ℕ+) (p : ℤ) (Q : R⟦X⟧[X]), Q.Monic ∧ Q.natDegree = P.natDegree ∧

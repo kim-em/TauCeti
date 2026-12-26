@@ -7,26 +7,33 @@ module
 
 public import Mathlib.Algebra.Module.SpanRankOperations
 public import TauCeti.RingTheory.Ideal.Cotangent.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generators of the maximal ideal along flat local homomorphisms
 
-Let `R → S` be a flat homomorphism of Noetherian local rings under which the maximal ideal `𝔪_R`
-of `R` generates the maximal ideal `𝔪_S` of `S`. Then `𝔪_R` and `𝔪_S` need the same number of
-generators. One inequality holds without flatness, since the images of generators of `𝔪_R`
-generate `𝔪_S`. For the other, the images of elements of `𝔪_R` that are linearly independent in
-`𝔪_R / 𝔪_R²` remain linearly independent in `𝔪_S / 𝔪_S²`. This follows from Mathlib's flat base
-change of cotangent spaces, in the form `Ideal.sum_tmul_toCotangent_eq_zero_iff_of_flat`: a
-relation modulo `𝔪_S² = (𝔪_R S)²` among them gives a vanishing element of `S ⊗[R] 𝔪_R / 𝔪_R²`,
-whose coefficients all lie in `𝔪_R S = 𝔪_S`.
+Let $`R \to S` be a flat homomorphism of Noetherian local rings under which the maximal ideal
+$`\mathfrak{m}_R` of $`R` generates the maximal ideal $`\mathfrak{m}_S` of $`S`. Then
+$`\mathfrak{m}_R` and $`\mathfrak{m}_S` need the same number of generators. One inequality holds
+without flatness, since the images of generators of $`\mathfrak{m}_R` generate $`\mathfrak{m}_S`.
+For the other, the images of elements of $`\mathfrak{m}_R` that are linearly independent in
+$`\mathfrak{m}_R / \mathfrak{m}_R^2` remain linearly independent in
+$`\mathfrak{m}_S / \mathfrak{m}_S^2`. This follows from Mathlib's flat base change of cotangent
+spaces, in the form {name}`Ideal.sum_tmul_toCotangent_eq_zero_iff_of_flat`: a relation modulo
+$`\mathfrak{m}_S^2 = (\mathfrak{m}_R S)^2` among them gives a vanishing element of
+$`S \otimes_{R} \mathfrak{m}_R / \mathfrak{m}_R^2`, whose coefficients all lie in
+$`\mathfrak{m}_R S = \mathfrak{m}_S`.
 
 The basic example is the completion of a Noetherian local ring at its maximal ideal, where Mathlib
-proves the same equality as `AdicCompletion.spanFinrank_maximalIdeal_eq`.
+proves the same equality as
+{name (scope := "Mathlib.RingTheory.AdicCompletion.LocalRing")}`AdicCompletion.spanFinrank_maximalIdeal_eq`.
 
 ## Main results
 
-* `TauCeti.IsLocalRing.spanFinrank_maximalIdeal_eq_of_flat_of_map_maximalIdeal_eq`: the maximal
-  ideals of `R` and `S` have the same minimal number of generators.
+* {forward}`TauCeti.IsLocalRing.spanFinrank_maximalIdeal_eq_of_flat_of_map_maximalIdeal_eq`: the
+  maximal ideals of $`R` and $`S` have the same minimal number of generators.
 -/
 
 public section
@@ -37,8 +44,8 @@ open _root_.IsLocalRing TensorProduct
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] [IsLocalRing R] [IsLocalRing S]
 
-/-- Along a flat homomorphism of Noetherian local rings under which the maximal ideal of `R`
-generates the maximal ideal of `S`, the two maximal ideals have the same minimal number of
+/-- Along a flat homomorphism of Noetherian local rings under which the maximal ideal of {lean}`R`
+generates the maximal ideal of {lean}`S`, the two maximal ideals have the same minimal number of
 generators. -/
 theorem spanFinrank_maximalIdeal_eq_of_flat_of_map_maximalIdeal_eq [IsNoetherianRing R]
     [IsNoetherianRing S] [Module.Flat R S]

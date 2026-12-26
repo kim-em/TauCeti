@@ -6,13 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Localization.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ideals as submodules of an algebra
 
-For an algebra `S` over a commutative semiring `R`, Mathlib's `IsLocalization.coeSubmodule S I` is
-the image in `S` of an ideal `I` of `R`, as an `R`-submodule. Multiplying a submodule of `S` by
-this image is the same as letting `I` act on it (`IsLocalization.coeSubmodule_mul_eq_smul`).
+For an algebra $`S` over a commutative semiring $`R`, Mathlib's {name}`IsLocalization.coeSubmodule`
+applied to $`S` and $`I` is the image in $`S` of an ideal $`I` of $`R`, as an $`R`-submodule.
+Multiplying a submodule of $`S` by this image is the same as letting $`I` act on it
+({forward}`IsLocalization.coeSubmodule_mul_eq_smul`).
 -/
 
 public section

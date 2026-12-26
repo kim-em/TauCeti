@@ -9,17 +9,19 @@ public import TauCeti.RingTheory.KrullDimension.FiniteType
 public import Mathlib.RingTheory.Polynomial.Quotient
 import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 
+set_option doc.verso true
+
 /-!
 # Height of the origin over a closed point
 
-In a polynomial ring over a Noetherian ring, a maximal ideal lying over a maximal ideal `p`
-of the base, such as the inverse image of `p` under constant coefficient, has height equal to
-the height of `p` plus the number of variables. This computes the dimension of the ambient
+In a polynomial ring over a Noetherian ring, a maximal ideal lying over a maximal ideal $`p`
+of the base, such as the inverse image of $`p` under constant coefficient, has height equal to
+the height of $`p` plus the number of variables. This computes the dimension of the ambient
 local ring used for hypersurface singularities over a local base.
 
 ## References
 
-* H. Matsumura, *Commutative Algebra*, §13, Theorem 19: the height formula for flat algebras.
+* H. Matsumura, _Commutative Algebra_, §13, Theorem 19: the height formula for flat algebras.
 -/
 
 public section
@@ -30,8 +32,8 @@ open MvPolynomial
 
 variable {R σ : Type*} [CommRing R] [IsNoetherianRing R] [Finite σ]
 
-/-- A maximal ideal of a polynomial ring lying over a maximal ideal `p` has height the height
-of `p` plus the number of polynomial variables. -/
+/-- A maximal ideal of a polynomial ring lying over a maximal ideal {lean}`p` has height the height
+of {lean}`p` plus the number of polynomial variables. -/
 theorem _root_.MvPolynomial.height_eq_height_add_natCard (p : Ideal R) [p.IsMaximal]
     (P : Ideal (MvPolynomial σ R)) [P.IsMaximal] [P.LiesOver p] :
     P.height = p.height + Nat.card σ := by

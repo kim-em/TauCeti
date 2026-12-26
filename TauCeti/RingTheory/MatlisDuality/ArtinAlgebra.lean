@@ -12,40 +12,49 @@ import TauCeti.RingTheory.Artinian.FiniteLength
 import TauCeti.RingTheory.MatlisDuality.Cogenerator
 public import TauCeti.RingTheory.MatlisDuality.Basic
 public import TauCeti.RingTheory.MatlisDuality.Semilocal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matlis duality for Artin algebras
 
-Let `R` be a commutative Artinian ring with an injective hull `E` of `R ⧸ J(R)`, and let `A` be an
-Artin `R`-algebra, an `R`-algebra that is finitely generated as an `R`-module. The Matlis dual
-`D_R N = Hom_R(N, E)` of `TauCeti/RingTheory/MatlisDuality/Basic.lean` exchanges left and right
-`A`-modules. This file proves that it preserves finite generation, that it exchanges finitely
-generated projective and injective modules, and that `D_R A` is an injective cogenerator, so that
-every finitely generated `A`-module has a finitely generated injective hull.
+Let $`R` be a commutative Artinian ring with an injective hull $`E` of $`R / J(R)`, and let $`A` be
+an Artin $`R`-algebra, an $`R`-algebra that is finitely generated as an $`R`-module. The Matlis dual
+$`D_R N = \operatorname{Hom}_R(N, E)` of {module}`TauCeti.RingTheory.MatlisDuality.Basic` exchanges
+left and right $`A`-modules. This file proves that it preserves finite generation, that it exchanges
+finitely generated projective and injective modules, and that $`D_R A` is an injective cogenerator,
+so that every finitely generated $`A`-module has a finitely generated injective hull.
 
-Right `A`-modules are modules over `Aᵐᵒᵖ`.
+Right $`A`-modules are modules over $`A^{mop}`.
 
 ## Main results
 
-* `TauCeti.IsInjectiveEnvelope.moduleInjective_op_matlisDual_iff_projective` and
-  `TauCeti.IsInjectiveEnvelope.moduleProjective_op_matlisDual_iff_injective`, with the right-module
-  forms `moduleInjective_matlisDual_iff_projective_op` and
-  `moduleProjective_matlisDual_iff_injective_op`: a finitely generated module is projective exactly
-  when its dual is injective, and injective exactly when its dual is projective.
-  `TauCeti.moduleInjective_matlisDual_iff_projective_op` and
-  `TauCeti.moduleProjective_op_matlisDual_iff_injective` are the forms for any injective `E` such
-  that each `Hom_R(R ⧸ 𝔪, E)` has length one.
-* `TauCeti.exists_isInjectiveEnvelope_finite`: every finitely generated `A`-module has a finitely
-  generated injective hull.
+* {forward}`TauCeti.IsInjectiveEnvelope.moduleInjective_op_matlisDual_iff_projective` and
+  {forward}`TauCeti.IsInjectiveEnvelope.moduleProjective_op_matlisDual_iff_injective`, with the
+  right-module forms
+  {forward (full := TauCeti.IsInjectiveEnvelope.moduleInjective_matlisDual_iff_projective_op)}`moduleInjective_matlisDual_iff_projective_op`
+  and
+  {forward (full := TauCeti.IsInjectiveEnvelope.moduleProjective_matlisDual_iff_injective_op)}`moduleProjective_matlisDual_iff_injective_op`:
+  a finitely generated module is projective exactly when its dual is injective, and injective
+  exactly when its dual is projective.
+  {forward}`TauCeti.moduleInjective_matlisDual_iff_projective_op` and
+  {forward}`TauCeti.moduleProjective_op_matlisDual_iff_injective` are the forms for any injective
+  $`E` such that each $`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has length one.
+* {forward}`TauCeti.exists_isInjectiveEnvelope_finite`: every finitely generated $`A`-module has a
+  finitely generated injective hull.
 
 ## Implementation notes
 
-In a lemma such as `finite_op_matlisDual`, `op` names the scalars `Aᵐᵒᵖ` of the conclusion, as
-`finite_matlisDual_of_finite_op` does for its hypothesis.
+In a lemma such as
+{forward (full := TauCeti.IsInjectiveEnvelope.finite_op_matlisDual)}`finite_op_matlisDual`,
+$`\operatorname{op}` names the scalars $`A^{mop}` of the conclusion, as
+{forward (full := TauCeti.IsInjectiveEnvelope.finite_matlisDual_of_finite_op)}`finite_matlisDual_of_finite_op`
+does for its hypothesis.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Sections II.3 and
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Sections II.3 and
   II.4.
 -/
 
@@ -83,8 +92,8 @@ section Finite
 
 variable [Module.Finite R A]
 
-/-- The Matlis dual of a finitely generated left `A`-module is a finitely generated right
-`A`-module. -/
+/-- The Matlis dual of a finitely generated left {lean}`A`-module is a finitely generated right
+{lean}`A`-module. -/
 theorem IsInjectiveEnvelope.finite_op_matlisDual [Module A N] [IsScalarTower R A N]
     [Module.Finite A N] (hf : IsInjectiveEnvelope f) :
     Module.Finite Aᵐᵒᵖ (MatlisDual R E N) :=
@@ -92,8 +101,8 @@ theorem IsInjectiveEnvelope.finite_op_matlisDual [Module A N] [IsScalarTower R A
   have := hf.finite_matlisDual N
   Module.Finite.of_restrictScalars_finite R Aᵐᵒᵖ _
 
-/-- The Matlis dual of a finitely generated right `A`-module is a finitely generated left
-`A`-module. -/
+/-- The Matlis dual of a finitely generated right {lean}`A`-module is a finitely generated left
+{lean}`A`-module. -/
 theorem IsInjectiveEnvelope.finite_matlisDual_of_finite_op [Module Aᵐᵒᵖ N]
     [IsScalarTower R Aᵐᵒᵖ N] [Module.Finite Aᵐᵒᵖ N] (hf : IsInjectiveEnvelope f) :
     Module.Finite A (MatlisDual R E N) :=
@@ -101,8 +110,8 @@ theorem IsInjectiveEnvelope.finite_matlisDual_of_finite_op [Module Aᵐᵒᵖ N]
   have := hf.finite_matlisDual N
   Module.Finite.of_restrictScalars_finite R A _
 
-/-- A finitely generated left `A`-module is projective exactly when its Matlis dual is an injective
-right module. -/
+/-- A finitely generated left {lean}`A`-module is projective exactly when its Matlis dual is an
+injective right module. -/
 theorem IsInjectiveEnvelope.moduleInjective_op_matlisDual_iff_projective [Module A N]
     [IsScalarTower R A N] [Module.Finite A N] (hf : IsInjectiveEnvelope f) :
     Module.Injective Aᵐᵒᵖ (MatlisDual R E N) ↔ Module.Projective A N := by
@@ -121,8 +130,9 @@ theorem IsInjectiveEnvelope.moduleInjective_op_matlisDual_iff_projective [Module
     ⟨fun _ => .of_equiv (opOpSemilinearEquiv (A := A)).symm,
       fun _ => .of_equiv (opOpSemilinearEquiv (A := A))⟩
 
-/-- A finitely generated right `A`-module is projective exactly when its Matlis dual is an injective
-left module, for an injective `E` such that each `Hom_R(R ⧸ 𝔪, E)` has length one. -/
+/-- A finitely generated right {lean}`A`-module is projective exactly when its Matlis dual is an
+injective left module, for an injective {lean}`E` such that each
+$`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has length one. -/
 theorem moduleInjective_matlisDual_iff_projective_op [Module.Injective R E]
     (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] E) = 1) [Module Aᵐᵒᵖ N]
     [IsScalarTower R Aᵐᵒᵖ N] [Module.Finite Aᵐᵒᵖ N] :
@@ -133,8 +143,8 @@ theorem moduleInjective_matlisDual_iff_projective_op [Module.Injective R E]
     (bijective_applyₗ_of_forall_isMaximal hE (isFiniteLength_of_finite R _))
     (bijective_applyₗ_of_forall_isMaximal hE (isFiniteLength_of_finite_trans R Aᵐᵒᵖ N))
 
-/-- A finitely generated right `A`-module is projective exactly when its Matlis dual is an injective
-left module. -/
+/-- A finitely generated right {lean}`A`-module is projective exactly when its Matlis dual is an
+injective left module. -/
 theorem IsInjectiveEnvelope.moduleInjective_matlisDual_iff_projective_op [Module Aᵐᵒᵖ N]
     [IsScalarTower R Aᵐᵒᵖ N] [Module.Finite Aᵐᵒᵖ N] (hf : IsInjectiveEnvelope f) :
     Module.Injective A (MatlisDual R E N) ↔ Module.Projective Aᵐᵒᵖ N :=
@@ -143,7 +153,8 @@ theorem IsInjectiveEnvelope.moduleInjective_matlisDual_iff_projective_op [Module
 
 variable [Small.{w} A]
 
-/-- The dual of a finitely generated injective right `A`-module is a projective left module. -/
+/-- The dual of a finitely generated injective right {lean}`A`-module is a projective left module.
+-/
 theorem IsInjectiveEnvelope.moduleProjective_matlisDual_of_injective_op [Module Aᵐᵒᵖ N]
     [IsScalarTower R Aᵐᵒᵖ N] [Module.Finite Aᵐᵒᵖ N] [Module.Injective Aᵐᵒᵖ N]
     (hf : IsInjectiveEnvelope f) : Module.Projective A (MatlisDual R E N) :=
@@ -154,8 +165,9 @@ theorem IsInjectiveEnvelope.moduleProjective_matlisDual_of_injective_op [Module 
     (hf.bijective_applyₗ_quotient_jacobson
       (isFiniteLength_of_finite_trans R Aᵐᵒᵖ N)).1
 
-/-- The dual of a finitely generated injective left `A`-module is a projective right module, for an
-injective `E` such that each `Hom_R(R ⧸ 𝔪, E)` has length one. -/
+/-- The dual of a finitely generated injective left {lean}`A`-module is a projective right module,
+for an injective {lean}`E` such that each $`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has length
+one. -/
 theorem moduleProjective_op_matlisDual_of_injective [Module.Injective R E]
     (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] E) = 1) [Module A N]
     [IsScalarTower R A N] [Module.Finite A N] [Module.Injective A N] :
@@ -171,15 +183,17 @@ theorem moduleProjective_op_matlisDual_of_injective [Module.Injective R E]
     (bijective_applyₗ_of_forall_isMaximal hE (isFiniteLength_of_finite R _))
     (bijective_applyₗ_of_forall_isMaximal hE hN).1
 
-/-- The dual of a finitely generated injective left `A`-module is a projective right module. -/
+/-- The dual of a finitely generated injective left {lean}`A`-module is a projective right module.
+-/
 theorem IsInjectiveEnvelope.moduleProjective_op_matlisDual_of_injective [Module A N]
     [IsScalarTower R A N] [Module.Finite A N] [Module.Injective A N]
     (hf : IsInjectiveEnvelope f) : Module.Projective Aᵐᵒᵖ (MatlisDual R E N) :=
   have := hf.moduleInjective
   TauCeti.moduleProjective_op_matlisDual_of_injective hf.length_quotient_linearMap_eq_one
 
-/-- A finitely generated left `A`-module is injective exactly when its Matlis dual is a projective
-right module, for an injective `E` such that each `Hom_R(R ⧸ 𝔪, E)` has length one. -/
+/-- A finitely generated left {lean}`A`-module is injective exactly when its Matlis dual is a
+projective right module, for an injective {lean}`E` such that each
+$`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has length one. -/
 theorem moduleProjective_op_matlisDual_iff_injective [Module.Injective R E]
     (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] E) = 1) [Module A N]
     [IsScalarTower R A N] [Module.Finite A N] :
@@ -188,16 +202,16 @@ theorem moduleProjective_op_matlisDual_iff_injective [Module.Injective R E]
     (MatlisDual.bijective_evalₗ hE (isFiniteLength_of_finite_trans R A N)),
     fun _ => moduleProjective_op_matlisDual_of_injective hE⟩
 
-/-- A finitely generated left `A`-module is injective exactly when its Matlis dual is a projective
-right module. -/
+/-- A finitely generated left {lean}`A`-module is injective exactly when its Matlis dual is a
+projective right module. -/
 theorem IsInjectiveEnvelope.moduleProjective_op_matlisDual_iff_injective [Module A N]
     [IsScalarTower R A N] [Module.Finite A N] (hf : IsInjectiveEnvelope f) :
     Module.Projective Aᵐᵒᵖ (MatlisDual R E N) ↔ Module.Injective A N :=
   have := hf.moduleInjective
   TauCeti.moduleProjective_op_matlisDual_iff_injective hf.length_quotient_linearMap_eq_one
 
-/-- A finitely generated right `A`-module is injective exactly when its Matlis dual is a projective
-left module. -/
+/-- A finitely generated right {lean}`A`-module is injective exactly when its Matlis dual is a
+projective left module. -/
 theorem IsInjectiveEnvelope.moduleProjective_matlisDual_iff_injective_op [Module Aᵐᵒᵖ N]
     [IsScalarTower R Aᵐᵒᵖ N] [Module.Finite Aᵐᵒᵖ N] (hf : IsInjectiveEnvelope f) :
     Module.Projective A (MatlisDual R E N) ↔ Module.Injective Aᵐᵒᵖ N :=
@@ -210,7 +224,7 @@ end Finite
 
 end Artin
 
-/-- **Finitely generated injective hulls.** Every finitely generated left module over an Artin
+/-- *Finitely generated injective hulls.* Every finitely generated left module over an Artin
 algebra has an injective hull which is finitely generated. -/
 theorem exists_isInjectiveEnvelope_finite (R : Type u) [CommRing R] [IsArtinianRing R]
     {A : Type t} [Ring A] [Algebra R A] [Module.Finite R A] (N : Type w) [AddCommGroup N]

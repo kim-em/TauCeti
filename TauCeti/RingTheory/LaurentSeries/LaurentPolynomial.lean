@@ -13,58 +13,71 @@ public import TauCeti.RingTheory.LaurentSeries.Convergence
 import TauCeti.Algebra.Polynomial.Laurent.Polynomial
 import TauCeti.RingTheory.HahnSeries.Addition
 import TauCeti.RingTheory.LaurentSeries.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laurent polynomials as Laurent series
 
-Over any semiring, a Laurent polynomial is a Laurent series with finitely many nonzero
-coefficients. This file defines the ring homomorphism
-`LaurentPolynomial.toLaurentSeries : R[T;T⁻¹] →+* R⸨X⸩` sending `T` to `X`, and shows that it
-preserves coefficients, so in particular it is injective. When `R` is commutative, this map gives
-`R⸨X⸩` its canonical `R[T;T⁻¹]`-algebra structure. The resulting algebra towers make the two
-routes from polynomials to Laurent series agree: through power series and through Laurent
-polynomials. The image of the Laurent-polynomial map is exactly the Laurent series of finite
-support, its intersection with the power series is the polynomials, and the order of a nonzero
-image is the least exponent in the Laurent polynomial's support.
+Over any semiring, a Laurent polynomial is a Laurent series with finitely many nonzero coefficients.
+This file defines the ring homomorphism
+{forward}`LaurentPolynomial.toLaurentSeries` from $`R[T;T^{-1}]` to $`R(\!(X)\!)`
+sending $`T` to $`X`, and shows that it preserves coefficients, so in particular it is injective.
+When $`R` is commutative, this map gives $`R(\!(X)\!)` its canonical $`R[T;T^{-1}]`-algebra
+structure. The resulting algebra towers make the two routes from polynomials to Laurent series
+agree: through power series and through Laurent polynomials. The image of the Laurent-polynomial map
+is exactly the Laurent series of finite support, its intersection with the power series is the
+polynomials, and the order of a nonzero image is the least exponent in the Laurent polynomial's
+support.
 
-For a Laurent series `f`, `LaurentSeries.trunc N f` retains the terms of exponent strictly less
-than `N`. These Laurent polynomials converge to `f` as `N` tends to infinity. Consequently,
-Laurent polynomials are dense in the Laurent-series field for its valuation topology.
+For a Laurent series $`f`, {forward}`LaurentSeries.trunc` applied to $`N` and $`f` retains the terms
+of exponent strictly less than $`N`. These Laurent polynomials converge to $`f` as $`N` tends to
+infinity. Consequently, Laurent polynomials are dense in the Laurent-series field for its valuation
+topology.
 
-The inclusion commutes with the formal derivatives `LaurentPolynomial.derivative` and
-`LaurentSeries.derivative`, so the derivative of Laurent series restricts to that of Laurent
+The inclusion commutes with the formal derivatives {name}`LaurentPolynomial.derivative` and
+{name}`LaurentSeries.derivative`, so the derivative of Laurent series restricts to that of Laurent
 polynomials.
 
 ## Main definitions
 
-* `LaurentPolynomial.toLaurentSeries`: the inclusion of Laurent polynomials into Laurent series.
-* `LaurentSeries.algebraLaurentPolynomial`: the induced Laurent-polynomial algebra structure.
-* `LaurentPolynomial.toLaurentSeriesAlgHom`: the inclusion as a map of algebras over a base of
-  the coefficients, for the coefficientwise algebra structure of Laurent series.
+* {forward}`LaurentPolynomial.toLaurentSeries`: the inclusion of Laurent polynomials into Laurent
+  series.
+* {forward}`LaurentSeries.algebraLaurentPolynomial`: the induced Laurent-polynomial algebra
+  structure.
+* {forward}`LaurentPolynomial.toLaurentSeriesAlgHom`: the inclusion as a map of algebras over a base
+  of the coefficients, for the coefficientwise algebra structure of Laurent series.
 
 ## Main results
 
-* `LaurentPolynomial.toLaurentSeries_T`: `Tⁿ` is sent to `Xⁿ`, for every integer `n`.
-* `LaurentPolynomial.coeff_toLaurentSeries`: the inclusion preserves coefficients.
-* `LaurentPolynomial.toLaurentSeries_injective`: the inclusion is injective.
-* `LaurentPolynomial.toLaurentSeries_toLaurent`: the polynomial embedding commutes with the
+* {forward}`LaurentPolynomial.toLaurentSeries_T`: $`T^n` is sent to $`X^n`, for every integer $`n`.
+* {forward}`LaurentPolynomial.coeff_toLaurentSeries`: the inclusion preserves coefficients.
+* {forward}`LaurentPolynomial.toLaurentSeries_injective`: the inclusion is injective.
+* {forward}`LaurentPolynomial.toLaurentSeries_toLaurent`: the polynomial embedding commutes with the
   inclusions into Laurent polynomials and power series.
-* `LaurentPolynomial.mem_range_toLaurentSeries_iff`: the image consists exactly of the
+* {forward}`LaurentPolynomial.mem_range_toLaurentSeries_iff`: the image consists exactly of the
   finite-support Laurent series.
-* `LaurentPolynomial.toLaurentSeries_mem_range_ofPowerSeries_iff`: Laurent polynomials and power
-  series intersect in the polynomials.
-* `LaurentPolynomial.toLaurentSeries_derivative`: the inclusion commutes with differentiation.
-* `LaurentSeries.finite_support_truncLT`: strict truncation of a Laurent series has finite support.
-* `LaurentSeries.trunc`: truncation of a Laurent series above a given integer exponent.
-* `LaurentSeries.trunc_eq_sum_Ico`: the finite monomial expansion of a truncation.
-* `LaurentSeries.tendsto_toLaurentSeries_trunc`: the truncations converge to the original series.
-* `LaurentPolynomial.denseRange_toLaurentSeries`: Laurent polynomials are dense in Laurent series.
-* `LaurentSeries.valuation_sub_toLaurentSeries_trunc_le`: the valuation bound on truncation errors.
-* `TauCeti.LaurentSeries.continuousLinearMap_ext_single`: continuous linear maps into a Hausdorff
-  module are determined by their values on monomials.
-* `TauCeti.LaurentSeries.algHom_eq_of_continuous_of_single_one_eq`,
-  `TauCeti.LaurentSeries.continuousAlgHom_ext_single_one`: continuous `K`-algebra homomorphisms
-  into a Hausdorff `K`-algebra are determined by their value on `X = single 1 1`.
+* {forward}`LaurentPolynomial.toLaurentSeries_mem_range_ofPowerSeries_iff`: Laurent polynomials and
+  power series intersect in the polynomials.
+* {forward}`LaurentPolynomial.toLaurentSeries_derivative`: the inclusion commutes with
+  differentiation.
+* {forward}`LaurentSeries.finite_support_truncLT`: strict truncation of a Laurent series has finite
+  support.
+* {forward}`LaurentSeries.trunc`: truncation of a Laurent series above a given integer exponent.
+* {forward}`LaurentSeries.trunc_eq_sum_Ico`: the finite monomial expansion of a truncation.
+* {forward}`LaurentSeries.tendsto_toLaurentSeries_trunc`: the truncations converge to the original
+  series.
+* {forward}`LaurentPolynomial.denseRange_toLaurentSeries`: Laurent polynomials are dense in Laurent
+  series.
+* {forward}`LaurentSeries.valuation_sub_toLaurentSeries_trunc_le`: the valuation bound on truncation
+  errors.
+* {forward}`TauCeti.LaurentSeries.continuousLinearMap_ext_single`: continuous linear maps into a
+  Hausdorff module are determined by their values on monomials.
+* {forward}`TauCeti.LaurentSeries.algHom_eq_of_continuous_of_single_one_eq`,
+  {forward}`TauCeti.LaurentSeries.continuousAlgHom_ext_single_one`: continuous $`K`-algebra
+  homomorphisms into a Hausdorff $`K`-algebra are determined by their value on
+  $`X = \operatorname{single}(1, 1)`.
 -/
 
 public section
@@ -87,17 +100,17 @@ private theorem commute_C_monomialHom (r : R) (n : Multiplicative ℤ) :
     Commute (HahnSeries.C r) (monomialHom n) := by
   simp [Commute, SemiconjBy, monomialHom, HahnSeries.C_apply]
 
-/-- The inclusion of Laurent polynomials into Laurent series, sending `T` to `X`. -/
+/-- The inclusion of Laurent polynomials into Laurent series, sending {name}`T` to $`X`. -/
 noncomputable def toLaurentSeries : R[T;T⁻¹] →+* R⸨X⸩ :=
   AddMonoidAlgebra.liftNCRingHom HahnSeries.C monomialHom commute_C_monomialHom
 
-/-- `Tⁿ` is sent to `Xⁿ`, for every integer `n`. -/
+/-- $`T^n` is sent to $`X^n`, for every integer {lean}`n`. -/
 @[simp]
 theorem toLaurentSeries_T (n : ℤ) : toLaurentSeries (T n : R[T;T⁻¹]) = HahnSeries.single n 1 := by
   rw [T, toLaurentSeries, AddMonoidAlgebra.liftNCRingHom_single]
   simp [monomialHom]
 
-/-- The monomial `a Tⁿ` is sent to `a Xⁿ`. -/
+/-- The monomial $`a T^n` is sent to $`a X^n`. -/
 theorem toLaurentSeries_single (n : ℤ) (a : R) :
     toLaurentSeries (AddMonoidAlgebra.single n a : R[T;T⁻¹]) = HahnSeries.single n a := by
   rw [toLaurentSeries, AddMonoidAlgebra.liftNCRingHom_single]
@@ -160,7 +173,7 @@ theorem mem_range_toLaurentSeries_iff (f : R⸨X⸩) :
     rw [coeff_toLaurentSeries]
     exact congrFun Finsupp.ofSupportFinite_coe n
 
-/-- A Laurent polynomial is a power series exactly when it is a polynomial: inside `R⸨X⸩`, the
+/-- A Laurent polynomial is a power series exactly when it is a polynomial: inside {lean}`R⸨X⸩`, the
 Laurent polynomials and the power series intersect in the polynomials. -/
 theorem toLaurentSeries_mem_range_ofPowerSeries_iff {p : R[T;T⁻¹]} :
     toLaurentSeries p ∈ Set.range (HahnSeries.ofPowerSeries ℤ R) ↔
@@ -192,14 +205,16 @@ attribute [local instance 1100] HahnSeries.instAlgebra
 
 variable (k : Type*) [CommSemiring k] [Algebra k R]
 
-/-- The inclusion `R[T;T⁻¹] → R⸨X⸩` as a `k`-algebra map, for a `k`-algebra `R` and the
-coefficientwise `k`-algebra structure `HahnSeries.instAlgebra` of `R⸨X⸩`. -/
+/-- The inclusion {lean}`R[T;T⁻¹] → R⸨X⸩` as a {lean}`k`-algebra map, for a {lean}`k`-algebra
+{lean}`R` and the coefficientwise {lean}`k`-algebra structure {name}`HahnSeries.instAlgebra` of
+{lean}`R⸨X⸩`. -/
 noncomputable def toLaurentSeriesAlgHom : R[T;T⁻¹] →ₐ[k] R⸨X⸩ where
   __ := toLaurentSeries
   commutes' a := by
     simp [LaurentPolynomial.algebraMap_apply, HahnSeries.algebraMap_apply]
 
-/-- The `k`-algebra map `toLaurentSeriesAlgHom k` is `toLaurentSeries`. -/
+/-- The {lean}`k`-algebra map {lean}`toLaurentSeriesAlgHom (R := R) k` is {name}`toLaurentSeries`.
+-/
 @[simp]
 theorem coe_toLaurentSeriesAlgHom : ⇑(toLaurentSeriesAlgHom (R := R) k) = toLaurentSeries :=
   (rfl)
@@ -265,8 +280,8 @@ open Filter Topology
 
 variable {R : Type*} [Semiring R]
 
-/-- The Laurent polynomial obtained from a Laurent series by retaining the coefficients at
-exponents strictly less than `N`. The lower bound on a Laurent series makes this a finite sum. -/
+/-- The Laurent polynomial obtained from a Laurent series by retaining the coefficients at exponents
+strictly less than {lean}`N`. The lower bound on a Laurent series makes this a finite sum. -/
 noncomputable def trunc (N : ℤ) : R⸨X⸩ →ₗ[R] R[T;T⁻¹] where
   toFun f := AddMonoidAlgebra.ofCoeff <| Finsupp.ofSupportFinite
     (HahnSeries.truncLT N f).coeff (finite_support_truncLT N f)
@@ -334,7 +349,7 @@ theorem tendsto_toLaurentSeries_trunc (f : K⸨X⸩) :
   filter_upwards [eventually_ge_atTop D] with N hN
   exact (WithTop.coe_le_coe.mpr hN).trans (le_orderTop_sub_toLaurentSeries_trunc N f)
 
-/-- The truncation error has valuation at most `exp (-a)`. -/
+/-- The truncation error has valuation at most $`\exp (-a)`. -/
 theorem valuation_sub_toLaurentSeries_trunc_le (a : ℤ) (f : K⸨X⸩) :
     Valued.v (f - LaurentPolynomial.toLaurentSeries (trunc a f)) ≤
       WithZero.exp (-a) := by
@@ -382,8 +397,8 @@ theorem continuousLinearMap_ext_single {K M : Type*} [Field K] [AddCommMonoid M]
     simp only [Function.comp_apply, ← LaurentPolynomial.single_eq_C_mul_T,
       LaurentPolynomial.toLaurentSeries_single, hs, map_smul, h]
 
-/-- Two continuous `K`-algebra homomorphisms from `K⸨X⸩` to a Hausdorff topological `K`-algebra
-that agree on `X = single 1 1` are equal. -/
+/-- Two continuous {lean}`K`-algebra homomorphisms from {lean}`K⸨X⸩` to a Hausdorff topological
+{lean}`K`-algebra that agree on {forward_lean}`X = single 1 1` are equal. -/
 theorem algHom_eq_of_continuous_of_single_one_eq {K A : Type*} [Field K] [Semiring A]
     [Algebra K A] [TopologicalSpace A] [T2Space A] {φ₁ φ₂ : K⸨X⸩ →ₐ[K] A}
     (h₁ : Continuous φ₁) (h₂ : Continuous φ₂)
@@ -412,8 +427,8 @@ theorem algHom_eq_of_continuous_of_single_one_eq {K A : Type*} [Field K] [Semiri
       LaurentPolynomial.toLaurentSeries_T, ← _root_.LaurentSeries.algebraMap_apply,
       AlgHom.commutes, hk]
 
-/-- Continuous `K`-algebra homomorphisms from `K⸨X⸩` to a Hausdorff topological `K`-algebra are
-determined by their value on `X = single 1 1`. -/
+/-- Continuous {lean}`K`-algebra homomorphisms from {lean}`K⸨X⸩` to a Hausdorff topological
+{lean}`K`-algebra are determined by their value on {forward_lean}`X = single 1 1`. -/
 @[ext]
 theorem continuousAlgHom_ext_single_one {K A : Type*} [Field K] [Semiring A]
     [Algebra K A] [TopologicalSpace A] [T2Space A] {φ₁ φ₂ : K⸨X⸩ →A[K] A}

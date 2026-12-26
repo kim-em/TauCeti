@@ -10,15 +10,17 @@ public import Mathlib.RingTheory.Valuation.ValuationRing
 public import TauCeti.RingTheory.Localization.EventuallyOne
 public import TauCeti.RingTheory.KrullDimension.LocalRing
 
+set_option doc.verso true
+
 /-!
 # Ultraproducts of valuation domains
 
-The localization at `Submonoid.eventuallyOne` represents the ultraproduct of a family of rings.
-These rings describe the individual fibres of the spectrum of a product over the space
-of ultrafilters. Total divisibility and the domain property pass to these fibres. Absolute
-integral closedness already follows from the product and localization instances for
-`TauCeti.IsAbsolutelyIntegrallyClosed` in
-`TauCeti.RingTheory.IntegralClosure.AbsolutelyIntegrallyClosed`.
+The localization at {name}`Submonoid.eventuallyOne` represents the ultraproduct of a family of
+rings. These rings describe the individual fibres of the spectrum of a product over the space of
+ultrafilters. Total divisibility and the domain property pass to these fibres. Absolute integral
+closedness already follows from the product and localization instances for
+{name (scope := "TauCeti.RingTheory.IntegralClosure.AbsolutelyIntegrallyClosed")}`TauCeti.IsAbsolutelyIntegrallyClosed`
+in {module -checked}`TauCeti.RingTheory.IntegralClosure.AbsolutelyIntegrallyClosed`.
 
 The rank bound behaves differently. For exponents tending to infinity along the ultrafilter,
 the corresponding powers of a nonzero nonunit give an element dividing no fixed power
@@ -27,7 +29,7 @@ even when the factors are rank-one valuation rings.
 
 ## References
 
-* B. Bhatt and A. Mathew, *The arc-topology*, Remark 3.16, Construction 3.17 and Lemma 3.27.
+* B. Bhatt and A. Mathew, _The arc-topology_, Remark 3.16, Construction 3.17 and Lemma 3.27.
 -/
 
 public section

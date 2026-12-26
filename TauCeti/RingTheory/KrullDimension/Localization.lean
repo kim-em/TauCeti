@@ -8,31 +8,35 @@ module
 public import Mathlib.RingTheory.Ideal.Height
 import Mathlib.RingTheory.Spectrum.Prime.Topology
 import TauCeti.Order.KrullDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krull dimension of a localization
 
-The primes of a localization at `M` correspond to the primes of the base ring disjoint from
-`M`, with the same heights (`IsLocalization.height_under`). Thus the dimension of the localization
-is bounded by `d` exactly when the heights of these primes are
-(`TauCeti.ringKrullDim_localization_le_iff_height_le`).
+The primes of a localization at $`M` correspond to the primes of the base ring disjoint from $`M`,
+with the same heights ({name}`IsLocalization.height_under`). Thus the dimension of the localization
+is bounded by $`d` exactly when the heights of these primes are
+({forward}`TauCeti.ringKrullDim_localization_le_iff_height_le`).
 
-Localizing a quotient `A ⧸ I` gives the quotient `S ⧸ I S` of the localization, whose primes are
-among those of `A ⧸ I` (`TauCeti.strictMono_comap_quotientMap_algebraMap`), so its dimension is
-at most that of `A ⧸ I` (`TauCeti.ringKrullDim_quotient_map_algebraMap_le`). If moreover every
-maximal ideal of `A` containing `I` meets `M`, no prime of `S ⧸ I S` pulls back to a maximal ideal,
-so every chain of primes of `S ⧸ I S` pulls back to one that a maximal ideal lengthens, and the
-dimension drops by at least one (`TauCeti.ringKrullDim_quotient_map_algebraMap_add_one_le`). For a
-finitely generated `ℤ`-algebra and `M` the nonzero integers, this says that the generic fibre has
-smaller dimension.
+Localizing a quotient $`A / I` gives the quotient $`S / I S` of the localization, whose primes are
+among those of $`A / I` ({forward}`TauCeti.strictMono_comap_quotientMap_algebraMap`), so its
+dimension is at most that of $`A / I` ({forward}`TauCeti.ringKrullDim_quotient_map_algebraMap_le`).
+If moreover every maximal ideal of $`A` containing $`I` meets $`M`, no prime of $`S / I S` pulls
+back to a maximal ideal, so every chain of primes of $`S / I S` pulls back to one that a maximal
+ideal lengthens, and the dimension drops by at least one
+({forward}`TauCeti.ringKrullDim_quotient_map_algebraMap_add_one_le`). For a finitely generated
+$`\mathbb{Z}`-algebra and $`M` the nonzero integers, this says that the generic fibre has smaller
+dimension.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- A localization of `A` at `M` has Krull dimension at most `d` if and only if every prime of `A`
-disjoint from `M` has height at most `d`. -/
+/-- A localization of {lean}`A` at {lean}`M` has Krull dimension at most {lean}`d` if and only if
+every prime of {lean}`A` disjoint from {lean}`M` has height at most {lean}`d`. -/
 theorem ringKrullDim_localization_le_iff_height_le {A S : Type*} [CommRing A] [CommRing S]
     [Algebra A S] (M : Submonoid A) [IsLocalization M S] (d : WithBot ℕ∞) :
     ringKrullDim S ≤ d ↔
@@ -45,9 +49,10 @@ theorem ringKrullDim_localization_le_iff_height_le {A S : Type*} [CommRing A] [C
     exact h (p.under A) inferInstance
       ((IsLocalization.isPrime_iff_isPrime_disjoint M S p).mp hp).2
 
-/-- **Pulling back primes along a localized quotient.** For a localization `S` of `A` and an ideal
-`I` of `A`, pulling back primes along `A ⧸ I → S ⧸ I S` is strictly monotone: it is monotone, and
-injective because primes of a localization and of a quotient are determined by their preimages. -/
+/-- *Pulling back primes along a localized quotient.* For a localization {lean}`S` of {lean}`A` and
+an ideal {lean}`I` of {lean}`A`, pulling back primes along $`A / I \to S / I S` is strictly
+monotone: it is monotone, and injective because primes of a localization and of a quotient are
+determined by their preimages. -/
 theorem strictMono_comap_quotientMap_algebraMap {A S : Type*} [CommRing A] [CommRing S]
     [Algebra A S] (M : Submonoid A) [IsLocalization M S] (I : Ideal A) :
     StrictMono (PrimeSpectrum.comap
@@ -64,17 +69,18 @@ theorem strictMono_comap_quotientMap_algebraMap {A S : Type*} [CommRing A] [Comm
   exact PrimeSpectrum.comap_injective_of_surjective _ Ideal.Quotient.mk_surjective
     (PrimeSpectrum.localization_comap_injective S M h')
 
-/-- **Localizing a quotient does not raise its dimension.** For a localization `S` of `A` and an
-ideal `I` of `A`, the Krull dimension of `S ⧸ I S` is at most that of `A ⧸ I`: the primes of
-`S ⧸ I S` pull back injectively, and monotonically, to primes of `A ⧸ I`. -/
+/-- *Localizing a quotient does not raise its dimension.* For a localization {lean}`S` of {lean}`A`
+and an ideal {lean}`I` of {lean}`A`, the Krull dimension of $`S / I S` is at most that of $`A / I`:
+the primes of $`S / I S` pull back injectively, and monotonically, to primes of $`A / I`. -/
 theorem ringKrullDim_quotient_map_algebraMap_le {A S : Type*} [CommRing A] [CommRing S]
     [Algebra A S] (M : Submonoid A) [IsLocalization M S] (I : Ideal A) :
     ringKrullDim (S ⧸ I.map (algebraMap A S)) ≤ ringKrullDim (A ⧸ I) :=
   Order.krullDim_le_of_strictMono _ (strictMono_comap_quotientMap_algebraMap M I)
 
-/-- **Localizing a quotient away from its maximal ideals lowers its dimension.** Let `S` be a
-localization of `A` at `M` and `I` an ideal of `A` such that every maximal ideal of `A`
-containing `I` meets `M`. Then `dim (S ⧸ I S) + 1 ≤ dim (A ⧸ I)`. -/
+/-- *Localizing a quotient away from its maximal ideals lowers its dimension.* Let {lean}`S` be a
+localization of {lean}`A` at {lean}`M` and {lean}`I` an ideal of {lean}`A` such that every maximal
+ideal of {lean}`A` containing {lean}`I` meets {lean}`M`. Then $`\dim(S / I(S)) + 1 \le \dim(A / I)`.
+-/
 theorem ringKrullDim_quotient_map_algebraMap_add_one_le {A S : Type*} [CommRing A] [CommRing S]
     [Algebra A S] (M : Submonoid A) [IsLocalization M S] (I : Ideal A)
     (hM : ∀ P : Ideal A, P.IsMaximal → I ≤ P → ¬Disjoint (M : Set A) P) :

@@ -12,60 +12,71 @@ import TauCeti.LinearAlgebra.FreeModule.ModN
 import TauCeti.RingTheory.MilnorK.Divisible
 import TauCeti.RingTheory.MilnorK.PrincipalUnits
 import TauCeti.RingTheory.Valuation.Henselian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rigidity of the Milnor K-groups of a henselian discretely valued field
 
-Let `v : F → ℤᵐ⁰` be a valuation on a field `F` with valuation ring `𝒪_v`, principal units
-`U¹ = 1 + 𝔪_v` and residue field `k`, and let `t ∈ Fˣ` have order one. Suppose that `𝒪_v` is
-henselian and that the natural number `q` is invertible in `k`. The valuation ring is henselian
-in particular when `F` is complete, that is when `𝒪_v` is `𝔪_v`-adically complete (Mathlib's
-instance `IsAdicComplete.henselianRing`). Then modulo `q` the Milnor K-groups of `F` are
-determined by those of `k`: Serre's map `d_t = λ_t + ∂_v Π` induces, for every `n`,
+Let $`v : F \to \mathbb{Z}^{m0}` be a valuation on a field $`F` with valuation ring
+$`\mathcal{O}_v`, principal units $`U^1 = 1 + \mathfrak{m}_v` and residue field $`k`, and let
+$`t \in F^x` have order one. Suppose that $`\mathcal{O}_v` is henselian and that the natural number
+$`q` is invertible in $`k`. The valuation ring is henselian in particular when $`F` is complete,
+that is when $`\mathcal{O}_v` is $`\mathfrak{m}_v`-adically complete (Mathlib's instance
+{name}`IsAdicComplete.henselianRing`). Then modulo $`q` the Milnor K-groups of $`F` are determined
+by those of $`k`: Serre's map $`d_t = \lambda_t + \partial_v \Pi` induces, for every $`n`,
 
-`K_nᴹ(F) / q ≃ L(k)_n / q`
+$`K_n^M(F) / q \simeq L(k)_n / q`
 
-(`Valuation.serreMapModNEquiv`), where `A / q` is Mathlib's `ModN A q` and `L(k)_n` is the
-degree-`n` piece of Serre's algebra: `L(k)_0 = K_0ᴹ(k)`, and `L(k)_{n+1} = K_{n+1}ᴹ(k) ⊕ K_nᴹ(k) Π`.
-In positive degrees this is the isomorphism read off by the specialization `λ_t` and the
-residue `∂_v`,
+({forward}`Valuation.serreMapModNEquiv`), where $`A / q`
+is Mathlib's {name}`ModN` of $`A` and $`q`, and $`L(k)_n` is
+the degree-$`n` piece of Serre's algebra: $`L(k)_0 = K_0^M(k)`, and
+$`L(k)_{n+1} = K_{n+1}^M(k) \oplus K_n^M(k) \Pi`. In positive degrees this is the isomorphism read
+off by the specialization $`\lambda_t` and the residue $`\partial_v`,
 
-`K_{n+1}ᴹ(F) / q ≃ K_{n+1}ᴹ(k) / q × K_nᴹ(k) / q`, `x ↦ (λ_t x, ∂_v x)`
+$`K_{n+1}^M(F) / q \simeq K_{n+1}^M(k) / q \times K_n^M(k) / q`,
+$`x \mapsto (\lambda_t x, \partial_v x)`
 
-(`Valuation.milnorSpecializationResidueModNEquiv`). Behind both lies the divisibility criterion:
-`x ∈ K_nᴹ(F)` is divisible by `q` in `K_nᴹ(F)` exactly when `d_t x` is divisible by `q` in `L(k)_n`
-(`Valuation.exists_nsmul_eq_serreMap_iff`).
+({forward}`Valuation.milnorSpecializationResidueModNEquiv`). Behind both lies the divisibility
+criterion: $`x \in K_n^M(F)` is divisible by $`q` in $`K_n^M(F)` exactly when $`d_t x` is divisible
+by $`q` in $`L(k)_n` ({forward}`Valuation.exists_nsmul_eq_serreMap_iff`).
 
-The isomorphism holds only modulo `q`, and it needs both hypotheses. Integrally, `(λ_t, ∂_v)`
-kills the nonzero class `{a}` of every principal unit `a ≠ 1`. For `F = ℚ_p` with `p` odd and
-`q = p`, `K_1ᴹ(F) / p` has order `p²` while `K_1ᴹ(𝔽_p) / p × K_0ᴹ(𝔽_p) / p` has order `p`. For `ℚ`
-with the `5`-adic valuation, which is not henselian, and `q = 2`, the principal unit `6` is not a
-square, so `{6}` is a nonzero class of `K_1ᴹ(ℚ) / 2` with `λ_5{6} = {1} = 0` and `∂_5{6} = 0`.
+The isomorphism holds only modulo $`q`, and it needs both hypotheses. Integrally,
+$`(\lambda_t, \partial_v)` kills the nonzero class $`\{a\}` of every principal unit $`a \ne 1`. For
+$`F = \mathbb{Q}_p` with $`p` odd and $`q = p`, $`K_1^M(F) / p` has order $`p^2` while
+$`K_1^M(\mathbb{F}_p) / p \times K_0^M(\mathbb{F}_p) / p` has order $`p`. For $`\mathbb{Q}` with the
+$`5`-adic valuation, which is not henselian, and $`q = 2`, the principal unit $`6` is not a square,
+so $`\{6\}` is a nonzero class of $`K_1^M(\mathbb{Q}) / 2` with $`\lambda_5\{6\} = \{1\} = 0` and
+$`\partial_5\{6\} = 0`.
 
 ## Main definitions
 
-* `Valuation.serreMapModNEquiv`: the isomorphism `K_nᴹ(F) / q ≃ L(k)_n / q` induced by Serre's
-  map, in every degree `n`, with values `Valuation.serreMapModNEquiv_mkQ`.
-* `Valuation.milnorSpecializationResidueModNEquiv`: the isomorphism
-  `K_{n+1}ᴹ(F) / q ≃ K_{n+1}ᴹ(k) / q × K_nᴹ(k) / q` induced by `(λ_t, ∂_v)`, with values
-  `Valuation.milnorSpecializationResidueModNEquiv_mkQ`.
+* {forward}`Valuation.serreMapModNEquiv`: the isomorphism $`K_n^M(F) / q \simeq L(k)_n / q` induced
+  by Serre's map, in every degree $`n`, with values {forward}`Valuation.serreMapModNEquiv_mkQ`.
+* {forward}`Valuation.milnorSpecializationResidueModNEquiv`: the isomorphism
+  $`K_{n+1}^M(F) / q \simeq K_{n+1}^M(k) / q \times K_n^M(k) / q` induced by
+  $`(\lambda_t, \partial_v)`, with values
+  {forward}`Valuation.milnorSpecializationResidueModNEquiv_mkQ`.
 
 ## Main results
 
-* `Valuation.exists_nsmul_eq_serreMap_iff`: for `x ∈ K_nᴹ(F)`, `d_t x ∈ q L(k)_n` exactly when
-  `x ∈ q K_nᴹ(F)`.
+* {forward}`Valuation.exists_nsmul_eq_serreMap_iff`: for $`x \in K_n^M(F)`, $`d_t x \in q L(k)_n`
+  exactly when $`x \in q K_n^M(F)`.
 
 ## Implementation notes
 
-Three facts combine. Serre's map sends `K_nᴹ(F)` onto `L(k)_n` (`Valuation.serreMap_surjOn_degree`).
-Its kernel on `K_{n+1}ᴹ(F)` is `U¹ · K_nᴹ(F)` (`Valuation.serreMap_eq_zero_iff_of_mem_degree`),
-and it is injective on `K_0ᴹ(F) = ℤ`. By Hensel's lemma every principal unit is a `q`-th power
-(`ValuationSubring.exists_pow_eq_of_mem_principalUnitGroup`), so `U¹ · K_nᴹ(F) ⊆ q K_{n+1}ᴹ(F)`
-(`TauCeti.MilnorK.exists_nsmul_eq_of_mem_span_mul`).
+Three facts combine. Serre's map sends $`K_n^M(F)` onto $`L(k)_n`
+({name}`Valuation.serreMap_surjOn_degree`). Its kernel on $`K_{n+1}^M(F)` is $`U^1 \cdot K_n^M(F)`
+({name}`Valuation.serreMap_eq_zero_iff_of_mem_degree`), and it is injective on
+$`K_0^M(F) = \mathbb{Z}`. By Hensel's lemma every principal unit is a $`q`-th power
+({name}`ValuationSubring.exists_pow_eq_of_mem_principalUnitGroup`), so
+$`U^1 \cdot K_n^M(F) \subseteq q K_{n+1}^M(F)`
+({name}`TauCeti.MilnorK.exists_nsmul_eq_of_mem_span_mul`).
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
   Mathematics 145 (2013), Corollary III.7.3.1 and its proof.
 -/
 
@@ -79,14 +90,14 @@ namespace Valuation
 
 variable {F : Type*} [Field F] (v : Valuation F ℤᵐ⁰) (t : Fˣ) (ht : v.ord (t : F) = 1)
 
-/-- Serre's map is injective on `K_0ᴹ(F)`. -/
+/-- Serre's map is injective on $`K_0^M(F)`. -/
 private theorem eq_zero_of_mem_degree_zero_of_serreMap_eq_zero {w : MilnorK F}
     (hw : w ∈ degree F 0) (h : v.serreMap t ht w = 0) : w = 0 := by
   obtain ⟨m, rfl⟩ : ∃ m : ℤ, (m : MilnorK F) = w :=
     ⟨degreeZeroEquiv.symm ⟨w, hw⟩, by rw [← coe_degreeZeroEquiv, LinearEquiv.apply_symm_apply]⟩
   simpa using congrArg SerreAlgebra.fst h
 
-/-- Serre's map on `K_nᴹ(F)`, reduced modulo `q`: the map `K_nᴹ(F) / q → L(k)_n / q`. -/
+/-- Serre's map on $`K_n^M(F)`, reduced modulo {lean}`q`: the map $`K_n^M(F) / q \to L(k)_n / q`. -/
 private noncomputable def serreMapModN (q n : ℕ) :
     ModN (degree F n) q →ₗ[ZMod q]
       ModN (SerreAlgebra.degree (IsLocalRing.ResidueField v.valuationSubring) n) q :=
@@ -99,9 +110,9 @@ variable [HenselianRing v.valuationSubring (IsLocalRing.maximalIdeal v.valuation
   (hq : (q : IsLocalRing.ResidueField v.valuationSubring) ≠ 0)
 include hq
 
-/-- **Rigidity**: if the valuation ring is henselian and `q` is invertible in the residue field,
-then `x ∈ K_nᴹ(F)` is divisible by `q` in `K_nᴹ(F)` exactly when its image under Serre's map is
-divisible by `q` in the degree-`n` piece `L(k)_n` of Serre's algebra. -/
+/-- *Rigidity*: if the valuation ring is henselian and {lean}`q` is invertible in the residue field,
+then $`x \in K_n^M(F)` is divisible by {lean}`q` in $`K_n^M(F)` exactly when its image under Serre's
+map is divisible by {lean}`q` in the degree-{lean}`n` piece $`L(k)_n` of Serre's algebra. -/
 theorem exists_nsmul_eq_serreMap_iff {n : ℕ} {x : MilnorK F} (hx : x ∈ degree F n) :
     (∃ z ∈ SerreAlgebra.degree _ n, q • z = v.serreMap t ht x) ↔ ∃ y ∈ degree F n, q • y = x := by
   refine ⟨fun ⟨z, hz, hzx⟩ ↦ ?_, fun ⟨y, hy, hyx⟩ ↦
@@ -135,30 +146,30 @@ private theorem bijective_serreMapModN (n : ℕ) :
     obtain ⟨x, hx, hxz⟩ := v.serreMap_surjOn_degree t ht n z.property
     exact ⟨ModN.mkQ q ⟨x, hx⟩, by simp [serreMapModN, LinearMap.restrict_apply, hxz]⟩
 
-/-- **Rigidity of Milnor K-theory**, in every degree: if the valuation ring of `v` is henselian,
-for instance complete, and `q` is invertible in the residue field `k`, Serre's map induces an
-isomorphism `K_nᴹ(F) / q ≃ L(k)_n / q` onto the degree-`n` piece of Serre's algebra, where
-`L(k)_0 = K_0ᴹ(k)` and `L(k)_{n+1} = K_{n+1}ᴹ(k) ⊕ K_nᴹ(k) Π`
-(`Valuation.serreMapModNEquiv_mkQ`). -/
+/-- *Rigidity of Milnor K-theory*, in every degree: if the valuation ring of {lean}`v` is henselian,
+for instance complete, and {lean}`q` is invertible in the residue field $`k`, Serre's map induces an
+isomorphism $`K_n^M(F) / q \simeq L(k)_n / q` onto the degree-{lean}`n` piece of Serre's algebra,
+where $`L(k)_0 = K_0^M(k)` and $`L(k)_{n+1} = K_{n+1}^M(k) \oplus K_n^M(k) \Pi`
+({forward}`Valuation.serreMapModNEquiv_mkQ`). -/
 noncomputable def serreMapModNEquiv (n : ℕ) :
     ModN (degree F n) q ≃ₗ[ZMod q]
       ModN (SerreAlgebra.degree (IsLocalRing.ResidueField v.valuationSubring) n) q :=
   LinearEquiv.ofBijective _ (v.bijective_serreMapModN t ht hq n)
 
-/-- The rigidity isomorphism sends the class of `x ∈ K_nᴹ(F)` to the class of `d_t x`. -/
+/-- The rigidity isomorphism sends the class of $`x \in K_n^M(F)` to the class of $`d_t x`. -/
 @[simp]
 theorem serreMapModNEquiv_mkQ (n : ℕ) (x : degree F n) :
     v.serreMapModNEquiv t ht hq n (ModN.mkQ q x) =
       ModN.mkQ q ⟨v.serreMap t ht x, v.serreMap_mem_degree t ht x.property⟩ := by
   simp [serreMapModNEquiv, serreMapModN, LinearMap.restrict_apply]
 
-/-- **Rigidity of Milnor K-theory** in positive degrees: if the valuation ring of `v` is
-henselian, for instance complete, and `q` is invertible in the residue field `k`, the
-specialization `λ_t` and the residue `∂_v` induce an isomorphism
-`K_{n+1}ᴹ(F) / q ≃ K_{n+1}ᴹ(k) / q × K_nᴹ(k) / q`
-(`Valuation.milnorSpecializationResidueModNEquiv_mkQ`). It is `Valuation.serreMapModNEquiv` in
-degree `n + 1`, read through `L(k)_{n+1} ≃ K_{n+1}ᴹ(k) × K_nᴹ(k)`
-(`TauCeti.SerreAlgebra.degreeSuccEquiv`). -/
+/-- *Rigidity of Milnor K-theory* in positive degrees: if the valuation ring of {lean}`v` is
+henselian, for instance complete, and {lean}`q` is invertible in the residue field $`k`, the
+specialization $`\lambda_t` and the residue $`\partial_v` induce an isomorphism
+$`K_{n+1}^M(F) / q \simeq K_{n+1}^M(k) / q \times K_n^M(k) / q`
+({forward}`Valuation.milnorSpecializationResidueModNEquiv_mkQ`). It is
+{name}`Valuation.serreMapModNEquiv` in degree $`n + 1`, read through
+$`L(k)_{n+1} \simeq K_{n+1}^M(k) \times K_n^M(k)` ({name}`TauCeti.SerreAlgebra.degreeSuccEquiv`). -/
 noncomputable def milnorSpecializationResidueModNEquiv (n : ℕ) :
     ModN (degree F (n + 1)) q ≃ₗ[ZMod q]
       ModN (degree (IsLocalRing.ResidueField v.valuationSubring) (n + 1)) q ×
@@ -166,8 +177,8 @@ noncomputable def milnorSpecializationResidueModNEquiv (n : ℕ) :
   (v.serreMapModNEquiv t ht hq (n + 1)).trans <|
     (ModN.congr (SerreAlgebra.degreeSuccEquiv n).toAddEquiv q).trans (ModN.prodLinearEquiv _ _ q)
 
-/-- The rigidity isomorphism sends the class of `x ∈ K_{n+1}ᴹ(F)` to the classes of `λ_t x` and
-`∂_v x`. -/
+/-- The rigidity isomorphism sends the class of $`x \in K_{n+1}^M(F)` to the classes of
+$`\lambda_t x` and $`\partial_v x`. -/
 @[simp]
 theorem milnorSpecializationResidueModNEquiv_mkQ (n : ℕ) (x : degree F (n + 1)) :
     v.milnorSpecializationResidueModNEquiv t ht hq n (ModN.mkQ q x) =

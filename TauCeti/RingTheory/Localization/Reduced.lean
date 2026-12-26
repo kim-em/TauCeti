@@ -10,22 +10,25 @@ public import Mathlib.RingTheory.Ideal.MinimalPrime.Localization
 public import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
 public import Mathlib.RingTheory.LocalProperties.Reduced
 public import TauCeti.RingTheory.Ideal.MinimalPrime.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localizations and total quotient rings of reduced rings
 
-Every localization of a reduced ring is reduced (`IsLocalization.isReduced`).
+Every localization of a reduced ring is reduced ({forward}`IsLocalization.isReduced`).
 
 A prime ideal of a reduced Noetherian ring consists of zero divisors exactly when it is minimal
-(`Ideal.mem_minimalPrimes_iff_disjoint_nonZeroDivisors`). Consequently the total quotient ring
-`K` of a reduced Noetherian ring `A` has Krull dimension zero. Being Noetherian too, `K` is
-Artinian (`IsFractionRing.isArtinianRing_of_isReduced`), and it is reduced. Mathlib's
-`IsArtinianRing.equivPi` then decomposes `K` as the finite product of its residue fields `K ⧸ m`
-over its maximal ideals `m`.
+({name}`Ideal.mem_minimalPrimes_iff_disjoint_nonZeroDivisors`). Consequently the total quotient ring
+$`K` of a reduced Noetherian ring $`A` has Krull dimension zero. Being Noetherian too, $`K` is
+Artinian ({forward}`IsFractionRing.isArtinianRing_of_isReduced`), and it is reduced. Mathlib's
+{name}`IsArtinianRing.equivPi` then decomposes $`K` as the finite product of its residue fields
+$`K / m` over its maximal ideals $`m`.
 
 ## References
 
-* The Stacks Project, Algebra, section *Zerodivisors and total rings of fractions*.
+* The Stacks Project, Algebra, section _Zerodivisors and total rings of fractions_.
 -/
 
 public section

@@ -10,43 +10,48 @@ public import Mathlib.GroupTheory.Perm.Sign
 public import TauCeti.RingTheory.MilnorK.Basic
 import Mathlib.Algebra.CharP.Two
 import TauCeti.Algebra.BigOperators.Ring.List
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Permutation signs of Milnor symbols
 
-Over a field `F` the degree-one classes `{a}` of the Milnor K-ring anticommute, so permuting the
+Over a field $`F` the degree-one classes $`\{a\}` of the Milnor K-ring anticommute, so permuting the
 entries of a Milnor symbol multiplies it by the sign of the permutation:
-`{a_{σ 0}, …, a_{σ (n - 1)}} = sign σ • {a₀, …, a_{n - 1}}`.
+$`\{a_{\sigma(0)}, \ldots, a_{\sigma(n - 1)}\} = \operatorname{sign}(\sigma) \bullet \{a_0, \ldots, a_{n - 1}\}`.
 
-The classes `{a}` do not square to zero, since `{a, a} = {a, -1}`, so the Milnor ring is not an
-exterior algebra and a symbol with a repeated entry need not vanish: over `ℝ` the symbol
-`{-1, -1}` is nonzero (Weibel, Example III.7.2(c)). What the sign rule does give is the following.
-If the unit `a` occurs twice in a list `l` of units, then moving both copies to the front shows
-`{l} = {a, -1} · {l'}`, where `l'` is `l` with the two copies removed; the sign of the moving
-permutation is absorbed because `{a, -1}` has order dividing two. Consequently a symbol with a
-repeated entry is killed by `2`, it vanishes in characteristic two, and it is twice another
-element as soon as `-1` is a square in `F`.
+The classes $`\{a\}` do not square to zero, since $`\{a, a\} = \{a, -1\}`, so the Milnor ring is not
+an exterior algebra and a symbol with a repeated entry need not vanish: over $`\mathbb{R}` the
+symbol $`\{-1, -1\}` is nonzero (Weibel, Example III.7.2(c)). What the sign rule does give is the
+following. If the unit $`a` occurs twice in a list $`l` of units, then moving both copies to the
+front shows $`\{l\} = \{a, -1\} \cdot \{l'\}`, where $`l'` is $`l` with the two copies removed; the
+sign of the moving permutation is absorbed because $`\{a, -1\}` has order dividing two. Consequently
+a symbol with a repeated entry is killed by $`2`, it vanishes in characteristic two, and it is twice
+another element as soon as $`-1` is a square in $`F`.
 
 ## Main results
 
-* `TauCeti.MilnorK.symbol_ofFn_comp_perm`: permuting the entries of a Milnor symbol multiplies it
-  by the sign of the permutation.
-* `TauCeti.MilnorK.symbol_ofFn_comp_swap`: interchanging two entries negates a Milnor symbol.
-* `TauCeti.MilnorK.symbol_eq_ofUnit_mul_ofUnit_neg_one_mul_of_perm`: if `l` is a permutation of
-  `a :: a :: l'`, then `{l} = {a, -1} · {l'}`.
-* `TauCeti.MilnorK.exists_perm_and_symbol_eq_ofUnit_mul_ofUnit_neg_one_mul_of_not_nodup`: a
-  symbol with a repeated entry `a` is `{a, -1} · {l'}`, where `l'` is the list with two copies of
-  `a` removed.
-* `TauCeti.MilnorK.two_nsmul_symbol_of_not_nodup`: a symbol with a repeated entry is killed by `2`.
-* `TauCeti.MilnorK.symbol_eq_zero_of_not_nodup`: in characteristic two, a symbol with a repeated
-  entry vanishes.
-* `TauCeti.MilnorK.exists_symbol_eq_two_nsmul_of_not_nodup`: if `-1` is a square, a symbol with a
-  repeated entry is divisible by `2`.
+* {forward}`TauCeti.MilnorK.symbol_ofFn_comp_perm`: permuting the entries of a Milnor symbol
+  multiplies it by the sign of the permutation.
+* {forward}`TauCeti.MilnorK.symbol_ofFn_comp_swap`: interchanging two entries negates a Milnor
+  symbol.
+* {forward}`TauCeti.MilnorK.symbol_eq_ofUnit_mul_ofUnit_neg_one_mul_of_perm`: if $`l` is a
+  permutation of $`a :: a :: l'`, then $`\{l\} = \{a, -1\} \cdot \{l'\}`.
+* {forward}`TauCeti.MilnorK.exists_perm_and_symbol_eq_ofUnit_mul_ofUnit_neg_one_mul_of_not_nodup`: a
+  symbol with a repeated entry $`a` is $`\{a, -1\} \cdot \{l'\}`, where $`l'` is the list with two
+  copies of $`a` removed.
+* {forward}`TauCeti.MilnorK.two_nsmul_symbol_of_not_nodup`: a symbol with a repeated entry is killed
+  by $`2`.
+* {forward}`TauCeti.MilnorK.symbol_eq_zero_of_not_nodup`: in characteristic two, a symbol with a
+  repeated entry vanishes.
+* {forward}`TauCeti.MilnorK.exists_symbol_eq_two_nsmul_of_not_nodup`: if $`-1` is a square, a symbol
+  with a repeated entry is divisible by $`2`.
 
 ## References
 
-* J. Milnor, *Algebraic K-theory and quadratic forms*, Invent. Math. 9 (1970), 318–344, §1.
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
+* J. Milnor, _Algebraic K-theory and quadratic forms_, Invent. Math. 9 (1970), 318–344, §1.
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
   Mathematics 145 (2013), Chapter III, Definition 7.1 and Example 7.2.
 -/
 
@@ -58,9 +63,10 @@ namespace MilnorK
 
 variable {F : Type*} [Field F]
 
-/-- **Permutation signs of Milnor symbols.** Over a field, permuting the entries of a Milnor symbol
+/-- *Permutation signs of Milnor symbols.* Over a field, permuting the entries of a Milnor symbol
 multiplies it by the sign of the permutation:
-`{a_{σ 0}, …, a_{σ (n - 1)}} = sign σ • {a₀, …, a_{n - 1}}`. -/
+$`\{a_{\sigma(0)}, \ldots, a_{\sigma(n - 1)}\} = \operatorname{sign}(\sigma) \bullet \{a_0, \ldots, a_{n - 1}\}`.
+-/
 theorem symbol_ofFn_comp_perm {n : ℕ} (f : Fin n → Fˣ) (σ : Equiv.Perm (Fin n)) :
     symbol (List.ofFn (f ∘ σ)) = Equiv.Perm.sign σ • symbol (List.ofFn f) := by
   simp only [symbol_def, List.map_ofFn, ← Function.comp_assoc]
@@ -82,8 +88,9 @@ private theorem symbol_eq_or_eq_neg_of_perm {l₁ l₂ : List Fˣ} (h : l₁.Per
   | trans _ _ ih₁ ih₂ =>
     rcases ih₁ with ih₁ | ih₁ <;> rcases ih₂ with ih₂ | ih₂ <;> simp [ih₁, ih₂]
 
-/-- Over a field, if the list `l` is a permutation of `a :: a :: l'`, then the Milnor symbol of `l`
-is `{a, -1} · {l'}`. No sign appears, because `{a, -1}` has order dividing two. -/
+/-- Over a field, if the list {lean}`l` is a permutation of $`a :: a :: l'`, then the Milnor symbol
+of {lean}`l` is $`\{a, -1\} \cdot \{l'\}`. No sign appears, because $`\{a, -1\}` has order dividing
+two. -/
 theorem symbol_eq_ofUnit_mul_ofUnit_neg_one_mul_of_perm {l l' : List Fˣ} {a : Fˣ}
     (h : l.Perm (a :: a :: l')) : symbol l = ofUnit a * ofUnit (-1) * symbol l' := by
   have hneg : -(ofUnit a * ofUnit (-1) * symbol l') = ofUnit a * ofUnit (-1) * symbol l' := by
@@ -93,9 +100,9 @@ theorem symbol_eq_ofUnit_mul_ofUnit_neg_one_mul_of_perm {l l' : List Fˣ} {a : F
   · exact h.symm
   · rw [← hneg, h, neg_neg]
 
-/-- Over a field, a Milnor symbol with a repeated entry `a` is `{a, -1} · {l'}`, where `l'` is
-the list with two copies of `a` removed, in the sense that `l` is a permutation of
-`a :: a :: l'`. -/
+/-- Over a field, a Milnor symbol with a repeated entry $`a` is $`\{a, -1\} \cdot \{l'\}`, where
+$`l'` is the list with two copies of $`a` removed, in the sense that {lean}`l` is a permutation of
+$`a :: a :: l'`. -/
 theorem exists_perm_and_symbol_eq_ofUnit_mul_ofUnit_neg_one_mul_of_not_nodup {l : List Fˣ}
     (h : ¬l.Nodup) :
     ∃ a l', l.Perm (a :: a :: l') ∧ symbol l = ofUnit a * ofUnit (-1) * symbol l' := by
@@ -103,8 +110,8 @@ theorem exists_perm_and_symbol_eq_ofUnit_mul_ofUnit_neg_one_mul_of_not_nodup {l 
   obtain ⟨l', hl'⟩ := ha.exists_perm_append
   exact ⟨a, l', hl', symbol_eq_ofUnit_mul_ofUnit_neg_one_mul_of_perm hl'⟩
 
-/-- Over a field, a Milnor symbol with a repeated entry is killed by `2`. It need not vanish:
-`{-1, -1} ≠ 0` over `ℝ`. -/
+/-- Over a field, a Milnor symbol with a repeated entry is killed by $`2`. It need not vanish:
+$`\{-1, -1\} \neq 0` over $`\mathbb{R}`. -/
 theorem two_nsmul_symbol_of_not_nodup {l : List Fˣ} (h : ¬l.Nodup) : 2 • symbol l = 0 := by
   obtain ⟨a, l', -, hl⟩ := exists_perm_and_symbol_eq_ofUnit_mul_ofUnit_neg_one_mul_of_not_nodup h
   rw [hl, two_nsmul, ← add_mul,
@@ -116,8 +123,8 @@ theorem symbol_eq_zero_of_not_nodup [CharP F 2] {l : List Fˣ} (h : ¬l.Nodup) :
   have h1 : (-1 : Fˣ) = 1 := Units.ext (by simp [CharTwo.neg_one_eq_one])
   rw [hl, h1, ofUnit_one, mul_zero, zero_mul]
 
-/-- Over a field in which `-1` is a square, a Milnor symbol with a repeated entry is twice another
-element of the Milnor K-ring, so it vanishes modulo `2`. -/
+/-- Over a field in which $`-1` is a square, a Milnor symbol with a repeated entry is twice another
+element of the Milnor K-ring, so it vanishes modulo $`2`. -/
 theorem exists_symbol_eq_two_nsmul_of_not_nodup (hsq : IsSquare (-1 : F)) {l : List Fˣ}
     (h : ¬l.Nodup) : ∃ y, symbol l = 2 • y := by
   obtain ⟨a, l', -, hl⟩ := exists_perm_and_symbol_eq_ofUnit_mul_ofUnit_neg_one_mul_of_not_nodup h

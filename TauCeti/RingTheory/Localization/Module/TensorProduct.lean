@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.Localization.AtPrime.Basic
 import Mathlib.Algebra.GroupWithZero.Action.Regular
 import TauCeti.LinearAlgebra.TensorProduct.Basic
 import TauCeti.LinearAlgebra.TensorProduct.ScalarExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor kernels after localization
@@ -22,17 +25,17 @@ Kernel bounds survive localization of the module factor. Injectivity at the cont
 prime transfers to the localized base change of the module. A denominator that annihilates
 a multiplication kernel gives regularity on the localized tensor product.
 
-* `IsLocalizedModule.lTensor_injective_iff` characterizes injectivity after localization.
-* `IsLocalizedModule.ker_lTensor_le_of_ker_le` preserves a kernel bound after localization.
-* `LocalizedModule.lTensor_injective_of_injective_of_ker_of_smul` transfers localized tensor
-  injectivity through an injective comparison respecting kernels and denominators.
-* `LocalizedModule.ridEquiv` identifies the localization of `T ⊗[S] S` with the
-  localization of `T`.
-* `Ideal.lTensor_injective_localizedModule_tensor_of_comap` transfers injectivity from
+* {forward}`IsLocalizedModule.lTensor_injective_iff` characterizes injectivity after localization.
+* {forward}`IsLocalizedModule.ker_lTensor_le_of_ker_le` preserves a kernel bound after localization.
+* {forward}`LocalizedModule.lTensor_injective_of_injective_of_ker_of_smul` transfers localized
+  tensor injectivity through an injective comparison respecting kernels and denominators.
+* {forward}`LocalizedModule.ridEquiv` identifies the localization of $`T \otimes_{S} S` with the
+  localization of $`T`.
+* {forward}`Ideal.lTensor_injective_localizedModule_tensor_of_comap` transfers injectivity from
   the localization over an intermediate coefficient ring.
-* `Ideal.lTensor_injective_localizedModule_tensor` transfers injectivity to the
+* {forward}`Ideal.lTensor_injective_localizedModule_tensor` transfers injectivity to the
   localized base change of a module.
-* `Ideal.isSMulRegular_localized_tensor_of_ker_le` gives regularity after localization.
+* {forward}`Ideal.isSMulRegular_localized_tensor_of_ker_le` gives regularity after localization.
 -/
 
 public section
@@ -41,15 +44,15 @@ open TensorProduct LinearMap
 
 namespace LocalizedModule
 
-/-- The tensor unit isomorphism identifies the localization of `T ⊗[S] S` with the
-localization of `T`. -/
+/-- The tensor unit isomorphism identifies the localization of $`T \otimes_{S} S` with the
+localization of {lean}`T`. -/
 noncomputable def ridEquiv {S T : Type*} [CommSemiring S] [CommSemiring T] [Algebra S T]
     (U : Submonoid T) : LocalizedModule U (T ⊗[S] S) ≃ₗ[T] Localization U :=
   IsLocalizedModule.iso U
     (Algebra.linearMap T (Localization U) ∘ₗ AlgebraTensorModule.rid S T T)
 
 /-- The localized tensor unit isomorphism sends a fraction with pure tensor numerator
-`t ⊗ s` to the fraction with numerator `s • t` and the same denominator. -/
+$`t \otimes s` to the fraction with numerator $`s \cdot t` and the same denominator. -/
 @[simp]
 theorem ridEquiv_mk_tmul {S T : Type*} [CommSemiring S] [CommSemiring T] [Algebra S T]
     (U : Submonoid T) (t : T) (s : S) (u : U) :

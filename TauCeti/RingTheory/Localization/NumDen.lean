@@ -6,29 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Localization.NumDen
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # What the reduced denominator of a fraction measures
 
-Over a unique factorization domain `R` with fraction field `K`, Mathlib's `IsFractionRing.num` and
-`IsFractionRing.den` write `x : K` as a fraction in lowest terms. This file records what `den`
-measures: it is exactly the obstruction to `x` being integral, in the sense that scaling `x` by
-`d : R` lands in the image of `R` **precisely** when `den x` divides `d`.
+Over a unique factorization domain $`R` with fraction field $`K`, Mathlib's
+{name}`IsFractionRing.num` and {name}`IsFractionRing.den` write $`x : K` as a fraction in lowest
+terms. This file records what {forward_lean (ns := IsFractionRing)}`den` measures: it is exactly the
+obstruction to $`x` being integral, in the sense that scaling $`x` by $`d : R` lands in the image of
+$`R` *precisely* when $`\operatorname{den}(x)` divides $`d`.
 
 ## Main results
 
-* `IsFractionRing.den_dvd_iff_isInteger_mul`: `den x ∣ d ↔ IsLocalization.IsInteger R (d * x)`.
+* {forward}`IsFractionRing.den_dvd_iff_isInteger_mul`:
+  $`\operatorname{den}(x) \mid d \iff \operatorname{IsInteger}(R, d * x)`, with
+  {name}`IsLocalization.IsInteger`.
 
-The forward direction holds for any denominator; the converse is where being in *lowest terms*
-matters, and it is the reason this is an `Iff` rather than a one-way bound.
+The forward direction holds for any denominator; the converse is where being in _lowest terms_
+matters, and it is the reason this is an {name}`Iff` rather than a one-way bound.
 
-Mathlib's `isUnit_den_iff` is the case `d = 1`: `den x` is a unit exactly when `x` itself is
-integral.
+Mathlib's {name (full := IsFractionRing.isUnit_den_iff)}`isUnit_den_iff` is the case $`d = 1`:
+$`\operatorname{den}(x)` is a unit exactly when $`x` itself is integral.
 
-The statement is in the `*`-form `algebraMap R K d * x` rather than the `•`-form `d • x` that
-Mathlib's `isInteger_smul` uses. The two are equal (`Algebra.smul_def`), and the choice follows the
-consumers: a denominator bound is applied with `d` a numeral, where `IsInteger R (4 * x)` needs no
-rewriting and the `•`-form would need `algebraMap_smul` at every call site.
+The statement is in the $`*`-form $`\operatorname{algebraMap}(R, K, d) * x` rather than the
+$`\bullet`-form $`d \cdot x` that Mathlib's
+{name (full := IsLocalization.isInteger_smul)}`isInteger_smul` uses. The two are equal
+({name}`Algebra.smul_def`), and the choice follows the consumers: a denominator bound is applied
+with $`d` a numeral, where $`\operatorname{IsInteger}(R, 4 * x)` needs no rewriting and the
+$`\bullet`-form would need {name}`algebraMap_smul` at every call site.
 -/
 
 public section
@@ -38,8 +46,8 @@ namespace IsFractionRing
 variable {R : Type*} [CommRing R] [IsDomain R] [UniqueFactorizationMonoid R]
 variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- **The reduced denominator is exactly the obstruction to integrality**: `d * x` lies in the
-image of `R` if and only if `den x` divides `d`. -/
+/-- *The reduced denominator is exactly the obstruction to integrality*: $`d \cdot x` lies in the
+image of {lean}`R` if and only if $`\operatorname{den}(x)` divides {lean}`d`. -/
 theorem den_dvd_iff_isInteger_mul {x : K} {d : R} :
     (den R x : R) ∣ d ↔ IsLocalization.IsInteger R (algebraMap R K d * x) := by
   have hx : x * algebraMap R K (den R x) = algebraMap R K (num R x) :=

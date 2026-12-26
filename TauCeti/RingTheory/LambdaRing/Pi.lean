@@ -6,15 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.LambdaRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Componentwise pre-λ structures on products of rings
 
-A family of pre-λ structures on commutative rings `R i` induces one on the product `∀ i, R i`, by
-applying each `λⁿ` componentwise. Evaluation at each coordinate is a morphism, a family of
-morphisms into the factors assembles into a morphism into the product, and the product structure
-is the only one for which every evaluation is a morphism. An element is a line element exactly
-when each of its coordinates is.
+A family of pre-λ structures on commutative rings $`R(i)` induces one on the product
+$`\prod_i R(i)`, by applying each $`\lambda^n` componentwise. Evaluation at each coordinate is a
+morphism, a family of morphisms into the factors assembles into a morphism into the product, and the
+product structure is the only one for which every evaluation is a morphism. An element is a line
+element exactly when each of its coordinates is.
 
 Products of λ-rings are among the basic constructions of the theory: an inverse limit of λ-rings
 is a λ-subring of their product, and the pointwise structure on functions with values in a
@@ -22,14 +25,14 @@ is a λ-subring of their product, and the pointwise structure on functions with 
 
 ## Main definitions
 
-* `TauCeti.PreLambdaStructure.pi`: the componentwise pre-λ structure.
-* `TauCeti.PreLambdaStructure.piEval`: evaluation at a coordinate, as a morphism.
-* `TauCeti.PreLambdaStructure.piLift`: a family of morphisms into the factors, as a morphism into
-  the product.
+* {forward}`TauCeti.PreLambdaStructure.pi`: the componentwise pre-λ structure.
+* {forward}`TauCeti.PreLambdaStructure.piEval`: evaluation at a coordinate, as a morphism.
+* {forward}`TauCeti.PreLambdaStructure.piLift`: a family of morphisms into the factors, as a
+  morphism into the product.
 
 ## References
 
-* D. Yau, *Lambda-rings*, Chapter 1.
+* D. Yau, _Lambda-rings_, Chapter 1.
 -/
 
 public noncomputable section
@@ -42,7 +45,8 @@ variable {S : Type*} [CommRing S]
 variable {ι : Type*} {R : ι → Type*} [∀ i, CommRing (R i)]
 variable (Λ : ∀ i, PreLambdaStructure (R i))
 
-/-- The componentwise pre-λ structure on a product of rings: `(λⁿ x) i = λⁿ (x i)`. -/
+/-- The componentwise pre-λ structure on a product of rings: $`(\lambda^n(x))(i) = \lambda^n(x(i))`.
+-/
 protected def pi : PreLambdaStructure (∀ i, R i) where
   lambda n x i := (Λ i).lambda n (x i)
   lambda_zero x := funext fun i => (Λ i).lambda_zero (x i)
@@ -90,7 +94,7 @@ theorem pi_hom_ext {Λ₀ : PreLambdaStructure S} {f g : PreLambdaHom Λ₀ (Pre
   PreLambdaHom.ext fun x => funext fun i => by simpa using DFunLike.congr_fun (h i) x
 
 /-- The product structure is the only pre-λ structure on the product for which every evaluation
-commutes with every `λⁿ`. -/
+commutes with every $`\lambda^n`. -/
 theorem eq_pi {Λ' : PreLambdaStructure (∀ i, R i)}
     (h : ∀ n x i, Λ'.lambda n x i = (Λ i).lambda n (x i)) : Λ' = PreLambdaStructure.pi Λ := by
   ext n x i

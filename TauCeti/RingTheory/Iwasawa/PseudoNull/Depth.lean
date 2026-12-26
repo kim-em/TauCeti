@@ -9,14 +9,17 @@ public import Mathlib.RingTheory.Depth.Basic
 public import TauCeti.RingTheory.Iwasawa.PseudoNull.Basic
 import TauCeti.RingTheory.Depth.Basic
 import TauCeti.RingTheory.Ideal.Height
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Depth and pseudo-null submodules
 
-`TauCeti.Iwasawa.depth_ne_zero_iff_forall_isPseudoNull_eq_bot` characterizes positive depth over a
-two-dimensional Noetherian local ring by the absence of nonzero pseudo-null submodules. It combines
-`Ideal.FG.depth_eq_zero_iff_maximalIdeal_mem_associatedPrimes` with the pseudo-null annihilator
-criterion.
+{forward}`TauCeti.Iwasawa.depth_ne_zero_iff_forall_isPseudoNull_eq_bot` characterizes positive depth
+over a two-dimensional Noetherian local ring by the absence of nonzero pseudo-null submodules. It
+combines {name}`Ideal.FG.depth_eq_zero_iff_maximalIdeal_mem_associatedPrimes` with the pseudo-null
+annihilator criterion.
 -/
 
 public section

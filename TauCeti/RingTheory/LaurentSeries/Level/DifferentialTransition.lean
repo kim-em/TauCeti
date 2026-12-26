@@ -10,19 +10,21 @@ public import TauCeti.RingTheory.LaurentSeries.Level.Transition
 public import TauCeti.RingTheory.LaurentSeries.KaehlerDifferential.Residue
 public import TauCeti.RingTheory.LaurentSeries.Puiseux.KaehlerDifferential.Basic
 
+set_option doc.verso true
+
 /-!
 # Pullback of continuous one-forms between ramified levels
 
-For `n ∣ m`, write `e = m / n`. The inclusion of ramified Laurent levels sends
-`u_n` to `u_m ^ e`. Its pullback on continuous one-forms therefore sends
-`f du_n` to `f (u_m ^ e) e u_m ^ (e - 1) du_m`.
+For $`n \mid m`, write $`e = m / n`. The inclusion of ramified Laurent levels sends
+$`u_n` to $`u_m^e`. Its pullback on continuous one-forms therefore sends
+$`f du_n` to $`f (u_m^e) e u_m^{e - 1} du_m`.
 
 We construct this as a continuous semilinear map over the existing level transition.
 The maps compose, agree with pullback from the base Laurent field, and, in characteristic
 zero, agree with the embeddings into the continuous differentials of the Puiseux field.
-Their residues are multiplied by `e`, in every characteristic. In particular these are
+Their residues are multiplied by $`e`, in every characteristic. In particular these are
 pullbacks of differential forms, not just coefficientwise inclusions: in characteristic
-dividing `e`, the pullback vanishes.
+dividing $`e`, the pullback vanishes.
 -/
 
 public section
@@ -35,7 +37,7 @@ namespace TauCeti.LaurentSeries.Level.ContinuousKaehlerDifferential
 variable {K : Type*} [Field K] {n m l : ℕ+}
 
 variable (K) in
-/-- Pullback of continuous one-forms along `u_n = u_m ^ (m / n)`, semilinear over the
+/-- Pullback of continuous one-forms along $`u_n = u_m^{m / n}`, semilinear over the
 inclusion of ramified levels. -/
 noncomputable def transition (h : n ∣ m) :
     Level.ContinuousKaehlerDifferential K n
@@ -51,7 +53,7 @@ noncomputable def transition (h : n ∣ m) :
     apply (addEquivContinuousKaehlerDifferential K m).injective
     simp [TauCeti.LaurentSeries.substAlgHom_X_pow_eq_expand]
 
-/-- In the Laurent variable, pullback is substitution of `X ^ (m / n)` into forms. -/
+/-- In the Laurent variable, pullback is substitution of $`X^{m / n}` into forms. -/
 @[simp]
 theorem addEquivContinuousKaehlerDifferential_transition (h : n ∣ m)
     (ω : Level.ContinuousKaehlerDifferential K n) :
@@ -63,7 +65,7 @@ theorem addEquivContinuousKaehlerDifferential_transition (h : n ∣ m)
   (addEquivContinuousKaehlerDifferential K m).apply_symm_apply _
 
 /-- The coefficient of the pulled-back form is the expanded coefficient multiplied by
-`e u_m ^ (e - 1)`, where `e = m / n`. -/
+$`e u_m^{e - 1}`, where $`e = m / n`. -/
 theorem ringEquivLaurentSeries_equivLevel_transition (h : n ∣ m)
     (ω : Level.ContinuousKaehlerDifferential K n) :
     ringEquivLaurentSeries K m (equivLevel K m (transition K h ω)) =
@@ -73,7 +75,7 @@ theorem ringEquivLaurentSeries_equivLevel_transition (h : n ∣ m)
   simp [TauCeti.ContinuousKaehlerDifferential.equivLaurentSeries_subst,
     TauCeti.LaurentSeries.substAlgHom_X_pow_eq_expand, single_pow]
 
-/-- Pullback between levels commutes with the level differential `D`. -/
+/-- Pullback between levels commutes with the level differential {name}`D`. -/
 @[simp]
 theorem transition_D (h : n ∣ m) (x : Level K n) :
     transition K h (D K n x) = D K m (Level.transition K h x) := by
@@ -165,7 +167,7 @@ theorem transition_eq_zero_iff (h : n ∣ m) :
     rw [ringEquivLaurentSeries_equivLevel_transition]
     simp [he]
 
-/-- Pullback is injective whenever the relative ramification index is nonzero in `K`.
+/-- Pullback is injective whenever the relative ramification index is nonzero in {lean}`K`.
 This includes separable transitions in positive characteristic. -/
 theorem transition_injective (h : n ∣ m) [NeZero ((m.divExact n : ℕ) : K)] :
     Function.Injective (transition K h) := by

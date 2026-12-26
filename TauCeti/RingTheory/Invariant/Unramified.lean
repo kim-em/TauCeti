@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.Invariant.Basic
 public import Mathlib.RingTheory.Unramified.Locus
 import Mathlib.Algebra.Module.Submodule.Union
 
+set_option doc.verso true
+
 /-!
 # Trivial inertia implies unramifiedness for finite invariant extensions
 
@@ -16,9 +18,9 @@ Let a finite group act on a commutative algebra over an infinite field. At a pri
 inertia, the local ring is formally unramified over the invariant ring. Neither faithfulness nor an
 assumption on the characteristic or the dimension of the algebra is needed.
 
-The orbit polynomial supplies the relation on differentials: its derivative at an element `a`
-is the product of `a - g • a` over the nonidentity elements. If none of these differences lies
-in the prime, that derivative is a unit in the local ring and the differential of `a` vanishes.
+The orbit polynomial supplies the relation on differentials: its derivative at an element $`a`
+is the product of $`a - g \cdot a` over the nonidentity elements. If none of these differences lies
+in the prime, that derivative is a unit in the local ring and the differential of $`a` vanishes.
 Finite avoidance for linear subspaces then forces every differential to vanish. In particular,
 this applies to finite linear quotients whose height-one inertia has already been computed.
 
@@ -29,8 +31,8 @@ this applies to finite linear quotients whose height-one inertia has already bee
 * [Stacks Project, Unramified ring maps](https://stacks.math.columbia.edu/tag/00US)
   for the differential criterion for unramifiedness.
 
-The proof uses Mathlib's `Algebra.IsInvariant.charpoly_mem_lifts` and
-`Submodule.exists_forall_notMem_of_forall_ne_top`.
+The proof uses Mathlib's {name}`Algebra.IsInvariant.charpoly_mem_lifts` and
+{name}`Submodule.exists_forall_notMem_of_forall_ne_top`.
 -/
 
 public section

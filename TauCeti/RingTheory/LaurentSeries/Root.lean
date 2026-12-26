@@ -10,30 +10,38 @@ public import Mathlib.GroupTheory.Divisible
 public import TauCeti.RingTheory.LaurentSeries.Ramified
 
 import TauCeti.RingTheory.PowerSeries.Hensel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roots of expanded formal Laurent series
 
-Over a field `K` whose unit group `Kˣ` is `ℕ`-rootable (for instance any algebraically closed field,
-in any characteristic), every expanded Laurent series `expand K d f` has a `d`-th root in `K⸨X⸩`.
-By factoring `d` into primes and composing expansions (`LaurentSeries.expand_expand`), this reduces
-to prime degree `p`:
+Over a field $`K` whose unit group $`K^x` is $`\mathbb{N}`-rootable (for instance any algebraically
+closed field, in any characteristic), every expanded Laurent series
+$`\operatorname{expand}(K, d, f)` has a $`d`-th root in $`K(\!(X)\!)`. By factoring $`d` into primes
+and composing expansions ({name}`LaurentSeries.expand_expand`), this reduces to prime degree $`p`:
 
-* when `p ≠ 0` in `K`, writing `f = X ^ (ord f) * u` with `u ∈ K⟦X⟧ˣ` and extracting a `p`-th root
-  of `u` via Hensel's lemma (`PowerSeries.exists_pow_eq_of_constantCoeff_eq_pow`);
-* when `p = 0` in `K`, `K` has characteristic `p` and Frobenius on `K` is surjective by rootability
-  of `Kˣ`, so applying the inverse of Frobenius to the coefficients of `f` gives a `p`-th root of
-  `expand K p f` via `LaurentSeries.mapRingHom_frobenius_expand`.
+* when $`p \ne 0` in $`K`, writing $`f = X^{\operatorname{ord} f} \cdot u` with
+  $`u \in K[\![X]\!]^\times` and extracting a $`p`-th root of $`u` via Hensel's lemma
+  ({name}`PowerSeries.exists_pow_eq_of_constantCoeff_eq_pow`);
+* when $`p = 0` in $`K`, $`K` has characteristic $`p` and Frobenius on $`K` is surjective by
+  rootability of $`K^x`, so applying the inverse of Frobenius to the coefficients of $`f` gives a
+  $`p`-th root of $`\operatorname{expand}(K, p, f)` via
+  {name}`LaurentSeries.mapRingHom_frobenius_expand`.
 
 ## Main results
 
-* `LaurentSeries.exists_pow_eq_expand_of_surjective_frobenius`: over a commutative semiring of
-  exponential characteristic `d` with surjective Frobenius, every `expand R d f` is a `d`-th power.
-* `LaurentSeries.exists_pow_eq_expand_of_exists_pow_eq_constantCoeff_powerSeriesPart`: over a field
-  `K` with `(d : K) ≠ 0`, `expand K d f` has a `d`-th root whenever
-  `constantCoeff f.powerSeriesPart` is a `d`-th power in `K`.
-* `LaurentSeries.exists_pow_eq_expand`: over a field `K` with `[IsRootableBy Kˣ ℕ]`, every expanded
-  Laurent series `expand K d f` is a `d`-th power in `K⸨X⸩`.
+* {forward}`LaurentSeries.exists_pow_eq_expand_of_surjective_frobenius`: over a commutative semiring
+  of exponential characteristic $`d` with surjective Frobenius, every
+  $`\operatorname{expand}(R, d, f)` is a $`d`-th power.
+* {forward}`LaurentSeries.exists_pow_eq_expand_of_exists_pow_eq_constantCoeff_powerSeriesPart`: over
+  a field $`K` with $`(d : K) \ne 0`, $`\operatorname{expand}(K, d, f)` has a $`d`-th root whenever
+  {name}`PowerSeries.constantCoeff` of {name}`LaurentSeries.powerSeriesPart` of $`f` is a $`d`-th
+  power in $`K`.
+* {forward}`LaurentSeries.exists_pow_eq_expand`: over a field $`K` with an instance of
+  {name}`IsRootableBy` for $`K^x` and $`\mathbb{N}`, every expanded Laurent series
+  $`\operatorname{expand}(K, d, f)` is a $`d`-th power in $`K(\!(X)\!)`.
 -/
 
 public section
@@ -47,8 +55,9 @@ section Frobenius
 
 variable {R : Type*} [CommSemiring R]
 
-/-- Over a commutative semiring `R` of exponential characteristic `d` with surjective Frobenius,
-every expanded Laurent series `expand R d f` is a `d`-th power in `R⸨X⸩`. -/
+/-- Over a commutative semiring {lean}`R` of exponential characteristic {lean}`d` with surjective
+Frobenius, every expanded Laurent series {lean}`expand R d f` is a {lean}`d`-th power in
+{lean}`R⸨X⸩`. -/
 theorem exists_pow_eq_expand_of_surjective_frobenius (d : ℕ+) [ExpChar R d]
     (hfrob : Function.Surjective (frobenius R d)) (f : R⸨X⸩) :
     ∃ g : R⸨X⸩, g ^ (d : ℕ) = expand R d f := by
@@ -67,8 +76,9 @@ section Root
 
 variable {K : Type*} [Field K]
 
-/-- Over a field `K` with `(d : K) ≠ 0`, an expanded Laurent series `expand K d f` has a `d`-th root
-in `K⸨X⸩` whenever `constantCoeff f.powerSeriesPart` is a `d`-th power in `K`. -/
+/-- Over a field {lean}`K` with $`(d : K) \ne 0`, an expanded Laurent series {lean}`expand K d f`
+has a {lean}`d`-th root in {lean}`K⸨X⸩` whenever {name}`PowerSeries.constantCoeff` of
+{name}`LaurentSeries.powerSeriesPart` of $`f` is a {lean}`d`-th power in {lean}`K`. -/
 theorem exists_pow_eq_expand_of_exists_pow_eq_constantCoeff_powerSeriesPart {d : ℕ+}
     (hd : ((d : ℕ) : K) ≠ 0)
     {f : K⸨X⸩} (hc : ∃ c : K, c ^ (d : ℕ) = PowerSeries.constantCoeff f.powerSeriesPart) :
@@ -85,8 +95,8 @@ theorem exists_pow_eq_expand_of_exists_pow_eq_constantCoeff_powerSeriesPart {d :
   conv_rhs => rw [← single_order_mul_powerSeriesPart f]
   rw [map_mul, expand_single]
 
-/-- Over a field `K` whose unit group `Kˣ` is `ℕ`-rootable, every expanded Laurent series
-`expand K d f` has a `d`-th root in `K⸨X⸩`, in arbitrary characteristic. -/
+/-- Over a field {lean}`K` whose unit group $`K^x` is $`\mathbb{N}`-rootable, every expanded Laurent
+series {lean}`expand K d f` has a {lean}`d`-th root in {lean}`K⸨X⸩`, in arbitrary characteristic. -/
 theorem exists_pow_eq_expand [IsRootableBy Kˣ ℕ] (d : ℕ+) (f : K⸨X⸩) :
     ∃ g : K⸨X⸩, g ^ (d : ℕ) = expand K d f := by
   induction hd : (d : ℕ) using Nat.strong_induction_on generalizing d f with

@@ -13,37 +13,43 @@ public import TauCeti.RingTheory.Ideal.GoingDown
 public import TauCeti.RingTheory.Ideal.MinimalPrime.TensorProduct
 public import TauCeti.RingTheory.KrullDimension.FiniteType
 public import TauCeti.RingTheory.TensorProduct.IsDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Irreducible components under extension of the base field
 
-Let `A` be an algebra over a field `K` and let `L / K` be a field extension. The irreducible
-components of `Spec (L ⊗[K] A)` correspond to the minimal primes `Q` of `L ⊗[K] A`. This file
-shows that each such `Q` contracts to a minimal prime `P` of `A`, and that when `A` is finitely
-generated the component `V(Q)` has the dimension of `V(P)`:
-`dim ((L ⊗[K] A) ⧸ Q) = dim (A ⧸ P)`. Consequently `Spec A` is pure-dimensional of dimension `d`
-exactly when `Spec (L ⊗[K] A)` is. This is the affine case of the invariance of
-pure-dimensionality of a scheme locally of finite type over a field under extension of the base
-field, which makes pure relative dimension stable under base change.
+Let $`A` be an algebra over a field $`K` and let $`L / K` be a field extension. The irreducible
+components of $`\operatorname{Spec} (L \otimes_{K} A)` correspond to the minimal primes $`Q` of
+$`L \otimes_{K} A`. This file shows that each such $`Q` contracts to a minimal prime $`P` of $`A`,
+and that when $`A` is finitely generated the component $`V(Q)` has the dimension of $`V(P)`:
+$`\dim ((L \otimes_{K} A) / Q) = \dim (A / P)`. Consequently $`\operatorname{Spec} A` is
+pure-dimensional of dimension $`d` exactly when $`\operatorname{Spec} (L \otimes_{K} A)` is. This is
+the affine case of the invariance of pure-dimensionality of a scheme locally of finite type over a
+field under extension of the base field, which makes pure relative dimension stable under base
+change.
 
-The contraction is minimal because `L ⊗[K] A` is flat over `A`, so it satisfies going down. For
-the dimension, choose a transcendence basis of `L / K`, generating an intermediate field `E` that
-is a rational function field over `K`, with `L / E` algebraic.
+The contraction is minimal because $`L \otimes_{K} A` is flat over $`A`, so it satisfies going down.
+For the dimension, choose a transcendence basis of $`L / K`, generating an intermediate field $`E`
+that is a rational function field over $`K`, with $`L / E` algebraic.
 
-* Over the algebraic extension `L / E`, the algebra `L ⊗[K] A = L ⊗[E] (E ⊗[K] A)` is integral
-  and flat over `E ⊗[K] A`. So `Q` contracts to a minimal prime `Q'` of `E ⊗[K] A` and the
-  integral injective extension `(E ⊗[K] A) ⧸ Q' → (L ⊗[K] A) ⧸ Q` preserves the dimension.
-* Over the rational function field `E`, the ring `E ⊗[K] (A ⧸ P)` is a domain
-  (`TauCeti.isDomain_fractionRing_mvPolynomial_tensorProduct`), so the extension of `P` to
-  `E ⊗[K] A` is prime. It is contained in `Q'`, hence equals it by minimality, and
-  `(E ⊗[K] A) ⧸ Q' ≅ E ⊗[K] (A ⧸ P)` has the dimension of `A ⧸ P`
-  (`TauCeti.ringKrullDim_tensorProduct_field_of_finiteType`).
+* Over the algebraic extension $`L / E`, the algebra
+  $`L \otimes_{K} A = L \otimes_{E} (E \otimes_{K} A)` is integral and flat over $`E \otimes_{K} A`.
+  So $`Q` contracts to a minimal prime $`Q'` of $`E \otimes_{K} A` and the integral injective
+  extension $`(E \otimes_{K} A) / Q' \to (L \otimes_{K} A) / Q` preserves the dimension.
+* Over the rational function field $`E`, the ring $`E \otimes_{K} (A / P)` is a domain
+  ({name}`TauCeti.isDomain_fractionRing_mvPolynomial_tensorProduct`), so the extension of $`P` to
+  $`E \otimes_{K} A` is prime. It is contained in $`Q'`, hence equals it by minimality, and
+  $`(E \otimes_{K} A) / Q' \cong E \otimes_{K} (A / P)` has the dimension of $`A / P`
+  ({name}`TauCeti.ringKrullDim_tensorProduct_field_of_finiteType`).
 
 ## Main results
 
-* `Ideal.ringKrullDim_quotient_tensorProduct_of_mem_minimalPrimes`: for finitely generated `A`,
-  a minimal prime `Q` of `L ⊗[K] A` satisfies `dim ((L ⊗[K] A) ⧸ Q) = dim (A ⧸ Q ∩ A)`.
-* `TauCeti.isPureDimensional_primeSpectrum_tensorProduct_iff`: pure-dimensionality of the
+* {forward}`Ideal.ringKrullDim_quotient_tensorProduct_of_mem_minimalPrimes`: for finitely generated
+  $`A`, a minimal prime $`Q` of $`L \otimes_{K} A` satisfies
+  $`\dim ((L \otimes_{K} A) / Q) = \dim (A / Q \cap A)`.
+* {forward}`TauCeti.isPureDimensional_primeSpectrum_tensorProduct_iff`: pure-dimensionality of the
   spectrum of a finitely generated algebra is invariant under extension of the base field.
 
 ## References
@@ -59,9 +65,10 @@ open Algebra.TensorProduct (includeRight)
 
 namespace TauCeti
 
-/-- For a flat, integral `E`-algebra `L` with compatible `K`-algebra structures, the ring
-`L ⊗[K] A` is integral and flat over `E ⊗[K] A`. So a minimal prime of `L ⊗[K] A` contracts to a
-minimal prime of `E ⊗[K] A`, and the two quotients have the same Krull dimension. -/
+/-- For a flat, integral {lean}`E`-algebra {lean}`L` with compatible {lean}`K`-algebra structures,
+the ring $`L \otimes_{K} A` is integral and flat over $`E \otimes_{K} A`. So a minimal prime of
+$`L \otimes_{K} A` contracts to a minimal prime of $`E \otimes_{K} A`, and the two quotients have
+the same Krull dimension. -/
 theorem _root_.Ideal.comap_mem_minimalPrimes_and_ringKrullDim_eq_of_isIntegral
     {K A : Type*} [CommSemiring K] [CommSemiring A] [Algebra K A]
     {L : Type*} [CommRing L] [Algebra K L] (Q : Ideal (L ⊗[K] A))
@@ -90,9 +97,10 @@ theorem _root_.Ideal.comap_mem_minimalPrimes_and_ringKrullDim_eq_of_isIntegral
 
 variable {K : Type*} [Field K] {A : Type*} [CommRing A] [Algebra K A]
 
-/-- Let `A` be a finitely generated algebra over a field `K` and `L / K` a field extension. For a
-minimal prime `Q` of `L ⊗[K] A`, the irreducible component `V(Q)` of `Spec (L ⊗[K] A)` has the
-dimension of the irreducible component `V(Q ∩ A)` of `Spec A`. -/
+/-- Let {lean}`A` be a finitely generated algebra over a field {lean}`K` and $`L / K` a field
+extension. For a minimal prime {lean}`Q` of $`L \otimes_{K} A`, the irreducible component $`V(Q)` of
+$`\operatorname{Spec} (L \otimes_{K} A)` has the dimension of the irreducible component
+$`V(Q \cap A)` of $`\operatorname{Spec} A`. -/
 theorem _root_.Ideal.ringKrullDim_quotient_tensorProduct_of_mem_minimalPrimes
     {L : Type*} [Field L] [Algebra K L] [Algebra.FiniteType K A] (Q : Ideal (L ⊗[K] A))
     (hQ : Q ∈ minimalPrimes (L ⊗[K] A)) :
@@ -121,8 +129,9 @@ theorem _root_.Ideal.ringKrullDim_quotient_tensorProduct_of_mem_minimalPrimes
         (Q.comap (includeRight (R := K) (A := L) (B := A) : A →+* L ⊗[K] A))).symm.toRingEquiv),
     ringKrullDim_tensorProduct_field_of_finiteType]
 
-/-- The spectrum of a finitely generated algebra `A` over a field `K` is pure-dimensional of
-dimension `d` if and only if the spectrum of `L ⊗[K] A` is, for any field extension `L / K`. -/
+/-- The spectrum of a finitely generated algebra {lean}`A` over a field {lean}`K` is
+pure-dimensional of dimension {lean}`d` if and only if the spectrum of $`L \otimes_{K} A` is, for
+any field extension $`L / K`. -/
 theorem isPureDimensional_primeSpectrum_tensorProduct_iff (L : Type*) [Field L] [Algebra K L]
     [Algebra.FiniteType K A] {d : ℕ} :
     IsPureDimensional d (PrimeSpectrum (L ⊗[K] A)) ↔ IsPureDimensional d (PrimeSpectrum A) := by

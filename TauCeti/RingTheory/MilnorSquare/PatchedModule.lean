@@ -10,74 +10,84 @@ public import Mathlib.RingTheory.LocalRing.Pullback
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Elementary
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Equivalence
 public import TauCeti.RingTheory.Pullback.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Patched modules over a fibre product of rings
 
-Let `π₁ : A₁ →+* Q` and `π₂ : A₂ →+* Q` be ring homomorphisms between arbitrary (possibly
-noncommutative) rings, and let `D = A₁ ×_Q A₂` be their fibre product, Mathlib's
-`RingHom.pullback π₁ π₂`. For an invertible matrix `u ∈ GLₙ(Q)` the **patched module**
+Let $`\pi_1 : A_1 \to Q` and $`\pi_2 : A_2 \to Q` be ring homomorphisms between arbitrary (possibly
+noncommutative) rings, and let $`D = A_1 \times_Q A_2` be their fibre product, Mathlib's
+{name}`RingHom.pullback` π₁ π₂. For an invertible matrix $`u \in \operatorname{GL}_n(Q)` the
+*patched module*
 
-  `M(u) = {(a, b) ∈ A₁ⁿ × A₂ⁿ | u π₁(a) = π₂(b)}`
+  $`M(u) = \{(a, b) \in A_1^n \times A_2^n \mid u\,\pi_1(a) = \pi_2(b)\}`
 
-of column vectors is a right `D`-module, `(a, b) · (d₁, d₂) = (a d₁, b d₂)`; it is obtained by
-gluing the free modules `A₁ⁿ` and `A₂ⁿ` along the automorphism `u` of `Qⁿ`. Following the
-right-module convention of `TauCeti.KZero`, it is encoded as a left `Dᵐᵒᵖ`-module.
+of column vectors is a right $`D`-module, $`(a, b) \cdot (d_1, d_2) = (a d_1, b d_2)`; it is
+obtained by gluing the free modules $`A_1^n` and $`A_2^n` along the automorphism $`u` of $`Q^n`.
+Following the right-module convention of
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.FiniteProjective.KZero.Defs")}`TauCeti.KZero`,
+it is encoded as a left $`D^{mop}`-module.
 
 The patched modules satisfy:
 
-* `M(1) ≅ Dⁿ`;
-* `M(u) × M(v) ≅ M(u ⊕ v)` for the block diagonal matrix `u ⊕ v`;
-* relabelling the indices of `u` does not change `M(u)`;
-* swapping the coordinates identifies `M(u)` with the patched module of `u⁻¹` for the swapped
-  legs `(π₂, π₁)`, semilinearly along the swap `RingHom.pullbackComm` of the fibre products;
-* `M(u) ≅ M(u')` whenever `u' π₁(g₁) = π₂(g₂) u` for invertible matrices `g₁` over `A₁` and
-  `g₂` over `A₂`: the patched module only depends on the double coset of `u`.
+* $`M(1) \cong D^n`;
+* $`M(u) \times M(v) \cong M(u \oplus v)` for the block diagonal matrix $`u \oplus v`;
+* relabelling the indices of $`u` does not change $`M(u)`;
+* swapping the coordinates identifies $`M(u)` with the patched module of $`u^{-1}` for the swapped
+  legs $`(\pi_2, \pi_1)`, semilinearly along the swap {name}`RingHom.pullbackComm` of the fibre
+  products;
+* $`M(u) \cong M(u')` whenever $`u' \pi_1(g_1) = \pi_2(g_2) u` for invertible matrices $`g_1` over
+  $`A_1` and $`g_2` over $`A_2`: the patched module only depends on the double coset of $`u`.
 
-When `π₁` or `π₂` is surjective, Whitehead's elementary matrix `u ⊕ u⁻¹` lifts to an invertible
-matrix over that leg, so `M(u) × M(u⁻¹) ≅ M(u ⊕ u⁻¹) ≅ M(1) ≅ D²ⁿ`: the patched module is a direct
-summand of a finite free module, hence finitely generated projective.
+When $`\pi_1` or $`\pi_2` is surjective, Whitehead's elementary matrix $`u \oplus u^{-1}` lifts to
+an invertible matrix over that leg, so
+$`M(u) \times M(u^{-1}) \cong M(u \oplus u^{-1}) \cong M(1) \cong D^{2n}`: the patched module is a
+direct summand of a finite free module, hence finitely generated projective.
 
-Matrices `X₁` over `A₁` and `X₂` over `A₂` with `u' π₁(X₁) = π₂(X₂) u` induce the linear map
-`(a, b) ↦ (X₁ a, X₂ b)` from `M(u)` to `M(u')`. With one surjective leg, every linear map between
-patched modules arises in this way from a unique pair of matrices: `M(u)` is a retract of
-`M(1) ≅ D²ⁿ` by maps of this form, and a linear map out of `M(1)` is determined by the images of
-the standard basis vectors. Consequently the converse of the double coset invariance holds:
-`M(u) ≅ M(u')` exactly when `u' π₁(g₁) = π₂(g₂) u` for invertible matrices `g₁` and `g₂`. This is
-the matrix form of the full faithfulness in Milnor's patching theorem, and it gives the exactness
-of the Mayer–Vietoris sequence at `K₁(Q)`.
+Matrices $`X_1` over $`A_1` and $`X_2` over $`A_2` with $`u' \pi_1(X_1) = \pi_2(X_2) u` induce the
+linear map $`(a, b) \mapsto (X_1 a, X_2 b)` from $`M(u)` to $`M(u')`. With one surjective leg, every
+linear map between patched modules arises in this way from a unique pair of matrices: $`M(u)` is a
+retract of $`M(1) \cong D^{2n}` by maps of this form, and a linear map out of $`M(1)` is determined
+by the images of the standard basis vectors. Consequently the converse of the double coset
+invariance holds: $`M(u) \cong M(u')` exactly when $`u' \pi_1(g_1) = \pi_2(g_2) u` for invertible
+matrices $`g_1` and $`g_2`. This is the matrix form of the full faithfulness in Milnor's patching
+theorem, and it gives the exactness of the Mayer–Vietoris sequence at $`K_1(Q)`.
 
 ## Main definitions
 
-* `RingHom.patchedSubgroup π₁ π₂ u`: the patched module `M(u)`, an additive subgroup of
-  `A₁ⁿ × A₂ⁿ` with its right `D`-module structure.
-* `RingHom.patchedSubgroupLinearMap π₁ π₂ X₁ X₂ h`: the linear map `M(u) → M(u')`,
-  `(a, b) ↦ (X₁ a, X₂ b)`, induced by a compatible pair of matrices.
+* {forward}`RingHom.patchedSubgroup` π₁ π₂ u: the patched module $`M(u)`, an additive subgroup of
+  $`A_1^n \times A_2^n` with its right $`D`-module structure.
+* {forward}`RingHom.patchedSubgroupLinearMap` π₁ π₂ X₁ X₂ h: the linear map $`M(u) \to M(u')`,
+  $`(a, b) \mapsto (X_1 a, X_2 b)`, induced by a compatible pair of matrices.
 
 ## Main results
 
-* `RingHom.patchedSubgroupOneEquiv`, `RingHom.patchedSubgroupProdEquiv`,
-  `RingHom.patchedSubgroupReindexEquiv`, `RingHom.patchedSubgroupEquivOfMul`: the patched
-  module of the identity, of a block diagonal matrix, of a relabelled matrix and of a matrix in
-  the same double coset.
-* `RingHom.patchedSubgroupCommEquiv`: the patched module of `u` for the legs `(π₁, π₂)` is the
-  patched module of `u⁻¹` for the legs `(π₂, π₁)`.
-* `RingHom.nonempty_patchedSubgroup_elementary_equiv`: with one surjective leg, the patched
+* {forward}`RingHom.patchedSubgroupOneEquiv`, {forward}`RingHom.patchedSubgroupProdEquiv`,
+  {forward}`RingHom.patchedSubgroupReindexEquiv`, {forward}`RingHom.patchedSubgroupEquivOfMul`: the
+  patched module of the identity, of a block diagonal matrix, of a relabelled matrix and of a matrix
+  in the same double coset.
+* {forward}`RingHom.patchedSubgroupCommEquiv`: the patched module of $`u` for the legs
+  $`(\pi_1, \pi_2)` is the patched module of $`u^{-1}` for the legs $`(\pi_2, \pi_1)`.
+* {forward}`RingHom.nonempty_patchedSubgroup_elementary_equiv`: with one surjective leg, the patched
   module of an elementary matrix is free.
-* `RingHom.nonempty_patchedSubgroup_prod_inv_equiv`: with one surjective leg,
-  `M(u) × M(u⁻¹) ≅ D²ⁿ`.
-* `RingHom.projective_patchedSubgroup`, `RingHom.finite_patchedSubgroup`: with one surjective
-  leg, `M(u)` is finitely generated projective.
-* `RingHom.exists_patchedSubgroupLinearMap_eq`, `RingHom.patchedSubgroupLinearMap_inj`: with one
-  surjective leg, every linear map between patched modules is induced by a unique pair of matrices.
-* `RingHom.nonempty_patchedSubgroup_equiv_iff`: with one surjective leg, `M(u) ≅ M(u')` if and only
-  if `u` and `u'` lie in the same double coset of the images of `GLₙ(A₂)` and `GLₙ(A₁)`.
+* {forward}`RingHom.nonempty_patchedSubgroup_prod_inv_equiv`: with one surjective leg,
+  $`M(u) \times M(u^{-1}) \cong D^{2n}`.
+* {forward}`RingHom.projective_patchedSubgroup`, {forward}`RingHom.finite_patchedSubgroup`: with one
+  surjective leg, $`M(u)` is finitely generated projective.
+* {forward}`RingHom.exists_patchedSubgroupLinearMap_eq`,
+  {forward}`RingHom.patchedSubgroupLinearMap_inj`: with one surjective leg, every linear map between
+  patched modules is induced by a unique pair of matrices.
+* {forward}`RingHom.nonempty_patchedSubgroup_equiv_iff`: with one surjective leg,
+  $`M(u) \cong M(u')` if and only if $`u` and $`u'` lie in the same double coset of the images of
+  $`\operatorname{GL}_n(A_2)` and $`\operatorname{GL}_n(A_1)`.
 
 ## References
 
-* J. Milnor, *Introduction to Algebraic K-Theory*, Annals of Mathematics Studies 72 (1971), §2
-  (the projective modules `M(P₁, P₂, h)` over a fibre product, shown projective first for free
-  `P₁`, `P₂` by lifting Whitehead's elementary matrix `h ⊕ h⁻¹`).
+* J. Milnor, _Introduction to Algebraic K-Theory_, Annals of Mathematics Studies 72 (1971), §2
+  (the projective modules $`M(P_1, P_2, h)` over a fibre product, shown projective first for free
+  $`P_1`, $`P_2` by lifting Whitehead's elementary matrix $`h \oplus h^{-1}`).
 -/
 
 public section
@@ -96,10 +106,10 @@ variable {A₁ : Type u₁} {A₂ : Type u₂} {Q : Type v} [Ring A₁] [Ring A�
 
 /-! ## The patched module -/
 
-/-- **The patched module** `M(u) = {(a, b) ∈ A₁ⁿ × A₂ⁿ | u π₁(a) = π₂(b)}` of an invertible
-matrix `u` over `Q`, for ring homomorphisms `π₁ : A₁ →+* Q` and `π₂ : A₂ →+* Q`. It is a right
-module over the fibre product `π₁.pullback π₂`, encoded as a left module over its opposite ring
-(`RingHom.patchedSubgroup.instModule`). -/
+/-- *The patched module* $`M(u) = \{(a, b) \in A_1^n \times A_2^n \mid u\,\pi_1(a) = \pi_2(b)\}` of
+an invertible matrix {lean}`u` over {lean}`Q`, for ring homomorphisms {lean}`π₁ : A₁ →+* Q` and
+{lean}`π₂ : A₂ →+* Q`. It is a right module over the fibre product {lean}`π₁.pullback π₂`, encoded
+as a left module over its opposite ring ({forward}`RingHom.patchedSubgroup.instModule`). -/
 def patchedSubgroup (u : GL n Q) : AddSubgroup ((n → A₁) × (n → A₂)) :=
   AddMonoidHom.eqLocus
     ((AddMonoidHom.mk' ((u : Matrix n n Q) *ᵥ ·) (mulVec_add _)).comp
@@ -108,14 +118,14 @@ def patchedSubgroup (u : GL n Q) : AddSubgroup ((n → A₁) × (n → A₂)) :=
 
 variable {π₁ π₂}
 
-/-- Membership in the patched module: `(a, b) ∈ M(u)` if and only if `u π₁(a) = π₂(b)`. -/
+/-- Membership in the patched module: $`(a, b) \in M(u)` if and only if $`u \pi_1(a) = \pi_2(b)`. -/
 @[simp]
 theorem mem_patchedSubgroup {u : GL n Q} {x : (n → A₁) × (n → A₂)} :
     x ∈ π₁.patchedSubgroup π₂ u ↔ (u : Matrix n n Q) *ᵥ (π₁ ∘ x.1) = π₂ ∘ x.2 :=
   Iff.rfl
 
-/-- Multiplying both components of an element of `M(u)` on the right by the two components of an
-element of the fibre product gives an element of `M(u)`. -/
+/-- Multiplying both components of an element of $`M(u)` on the right by the two components of an
+element of the fibre product gives an element of $`M(u)`. -/
 theorem op_smul_mem_patchedSubgroup {u : GL n Q} {x : (n → A₁) × (n → A₂)}
     (hx : x ∈ π₁.patchedSubgroup π₂ u) (d : π₁.pullback π₂) :
     (MulOpposite.op (d : A₁ × A₂).1 • x.1, MulOpposite.op (d : A₁ × A₂).2 • x.2) ∈
@@ -132,8 +142,8 @@ namespace patchedSubgroup
 
 variable {u : GL n Q}
 
-/-- The right action of the fibre product `D = π₁.pullback π₂` on the patched module,
-`(a, b) · (d₁, d₂) = (a d₁, b d₂)`, as a left action of `Dᵐᵒᵖ`. -/
+/-- The right action of the fibre product $`D` = {lean}`π₁.pullback π₂` on the patched module,
+$`(a, b) \cdot (d_1, d_2) = (a d_1, b d_2)`, as a left action of $`D^{mop}`. -/
 instance instSMul : SMul (π₁.pullback π₂)ᵐᵒᵖ (π₁.patchedSubgroup π₂ u) where
   smul d x := ⟨_, op_smul_mem_patchedSubgroup x.property d.unop⟩
 
@@ -143,7 +153,7 @@ theorem coe_smul (d : (π₁.pullback π₂)ᵐᵒᵖ) (x : π₁.patchedSubgrou
         MulOpposite.op (d.unop : A₁ × A₂).2 • (x : (n → A₁) × (n → A₂)).2) :=
   (rfl)
 
-/-- The patched module is a right module over the fibre product `π₁.pullback π₂`. -/
+/-- The patched module is a right module over the fibre product {lean}`π₁.pullback π₂`. -/
 instance instModule : Module (π₁.pullback π₂)ᵐᵒᵖ (π₁.patchedSubgroup π₂ u) where
   one_smul x := by
     ext1
@@ -174,8 +184,9 @@ end patchedSubgroup
 /-! ## Patched modules of the identity, of block sums and of relabelled matrices -/
 
 variable (π₁ π₂ n) in
-/-- **The patched module of the identity is free**: `M(1) ≅ Dⁿ`, sending `(a, b)` to the column
-of pairs `(aᵢ, bᵢ)`, which lie in `D = π₁.pullback π₂` because `π₁(aᵢ) = π₂(bᵢ)`. -/
+/-- *The patched module of the identity is free*: $`M(1) \cong D^n`, sending $`(a, b)` to the column
+of pairs $`(a_i, b_i)`, which lie in $`D` = {lean}`π₁.pullback π₂` because
+$`\pi_1(a_i) = \pi_2(b_i)`. -/
 def patchedSubgroupOneEquiv :
     π₁.patchedSubgroup π₂ (1 : GL n Q) ≃ₗ[(π₁.pullback π₂)ᵐᵒᵖ] (n → (π₁.pullback π₂)ᵐᵒᵖ) where
   toFun x i := MulOpposite.op ⟨((x : (n → A₁) × (n → A₂)).1 i, (x : (n → A₁) × (n → A₂)).2 i),
@@ -201,8 +212,8 @@ theorem coe_patchedSubgroupOneEquiv_symm_apply (y : n → (π₁.pullback π₂)
       (fun i ↦ ((y i).unop : A₁ × A₂).1, fun i ↦ ((y i).unop : A₁ × A₂).2) :=
   (rfl)
 
-/-- A pair of column vectors indexed by `n ⊕ m` lies in the patched module of a block diagonal
-matrix `u ⊕ v` exactly when its two halves lie in `M(u)` and `M(v)`. -/
+/-- A pair of column vectors indexed by $`n \oplus m` lies in the patched module of a block diagonal
+matrix $`u \oplus v` exactly when its two halves lie in $`M(u)` and $`M(v)`. -/
 theorem mem_patchedSubgroup_fromBlocksGL {u : GL n Q} {v : GL m Q}
     {x : (n ⊕ m → A₁) × (n ⊕ m → A₂)} :
     x ∈ π₁.patchedSubgroup π₂ (fromBlocksGL (u, v)) ↔
@@ -218,7 +229,8 @@ theorem mem_patchedSubgroup_fromBlocksGL {u : GL n Q} {v : GL m Q}
     rw [h₁, h₂, ← Sum.comp_elim, Sum.elim_comp_inl_inr]
 
 variable (π₁ π₂) in
-/-- **Patched modules of block sums**: `M(u) × M(v) ≅ M(u ⊕ v)`, concatenating column vectors. -/
+/-- *Patched modules of block sums*: $`M(u) \times M(v) \cong M(u \oplus v)`, concatenating column
+vectors. -/
 def patchedSubgroupProdEquiv (u : GL n Q) (v : GL m Q) :
     (π₁.patchedSubgroup π₂ u × π₁.patchedSubgroup π₂ v) ≃ₗ[(π₁.pullback π₂)ᵐᵒᵖ]
       π₁.patchedSubgroup π₂ (fromBlocksGL (u, v)) where
@@ -257,7 +269,7 @@ theorem coe_patchedSubgroupProdEquiv_symm_apply_snd (u : GL n Q) (v : GL m Q)
         (y : (n ⊕ m → A₁) × (n ⊕ m → A₂)).2 ∘ Sum.inr) :=
   (rfl)
 
-/-- Relabelling the indices of `u` along `e : n ≃ m` relabels the patched module. -/
+/-- Relabelling the indices of {lean}`u` along $`e : n \simeq m` relabels the patched module. -/
 theorem comp_symm_mem_patchedSubgroup_reindexGL_iff (e : n ≃ m) {u : GL n Q}
     {x : (n → A₁) × (n → A₂)} :
     (x.1 ∘ e.symm, x.2 ∘ e.symm) ∈ π₁.patchedSubgroup π₂ (e.reindexGL Q u) ↔
@@ -269,8 +281,8 @@ theorem comp_symm_mem_patchedSubgroup_reindexGL_iff (e : n ≃ m) {u : GL n Q}
   exact e.symm.surjective.injective_comp_right.eq_iff
 
 variable (π₁ π₂) in
-/-- **Relabelling**: `M(u) ≅ M(u')` for the matrix `u'` obtained from `u` by relabelling its rows
-and columns along `e : n ≃ m`. -/
+/-- *Relabelling*: $`M(u) \cong M(u')` for the matrix $`u'` obtained from {lean}`u` by relabelling
+its rows and columns along $`e : n \simeq m`. -/
 def patchedSubgroupReindexEquiv (e : n ≃ m) (u : GL n Q) :
     π₁.patchedSubgroup π₂ u ≃ₗ[(π₁.pullback π₂)ᵐᵒᵖ] π₁.patchedSubgroup π₂ (e.reindexGL Q u) where
   toFun x := ⟨_, (comp_symm_mem_patchedSubgroup_reindexGL_iff e).2 x.property⟩
@@ -300,18 +312,18 @@ theorem coe_patchedSubgroupReindexEquiv_symm_apply (e : n ≃ m) (u : GL n Q)
 
 /-! ## Swapping the legs -/
 
-/-- Swapping the coordinates carries `M(u)` to the patched module of `u⁻¹` for the swapped legs:
-`u π₁(a) = π₂(b)` if and only if `u⁻¹ π₂(b) = π₁(a)`. -/
+/-- Swapping the coordinates carries $`M(u)` to the patched module of $`u^{-1}` for the swapped
+legs: $`u \pi_1(a) = \pi_2(b)` if and only if $`u^{-1} \pi_2(b) = \pi_1(a)`. -/
 theorem swap_mem_patchedSubgroup_inv_iff {u : GL n Q} {x : (n → A₁) × (n → A₂)} :
     x.swap ∈ π₂.patchedSubgroup π₁ u⁻¹ ↔ x ∈ π₁.patchedSubgroup π₂ u := by
   rw [mem_patchedSubgroup, mem_patchedSubgroup, Prod.fst_swap, Prod.snd_swap]
   constructor <;> intro h <;> rw [← h, mulVec_mulVec, ← Units.val_mul] <;> simp
 
 variable (π₁ π₂) in
-/-- **Swapping the legs**: `(a, b) ↦ (b, a)` identifies the patched module `M(u)` of the legs
-`(π₁, π₂)` with the patched module `M(u⁻¹)` of the swapped legs `(π₂, π₁)`. It is semilinear
-along the swap `RingHom.pullbackComm` of the fibre products, acting on the opposite rings since
-patched modules are right modules. -/
+/-- *Swapping the legs*: $`(a, b) \mapsto (b, a)` identifies the patched module $`M(u)` of the legs
+$`(\pi_1, \pi_2)` with the patched module $`M(u^{-1})` of the swapped legs $`(\pi_2, \pi_1)`. It is
+semilinear along the swap {name}`RingHom.pullbackComm` of the fibre products, acting on the opposite
+rings since patched modules are right modules. -/
 def patchedSubgroupCommEquiv (u : GL n Q) :
     π₁.patchedSubgroup π₂ u ≃ₛₗ[RingHom.op (π₁.pullbackComm π₂ : π₁.pullback π₂ →+* π₂.pullback π₁)]
       π₂.patchedSubgroup π₁ u⁻¹ where
@@ -337,8 +349,9 @@ theorem coe_patchedSubgroupCommEquiv_symm_apply (u : GL n Q) (y : π₂.patchedS
 
 /-! ## Linear maps induced by matrices -/
 
-/-- If `u' π₁(X₁) = π₂(X₂) u` for (possibly rectangular) matrices `X₁` over `A₁` and `X₂` over
-`A₂`, then `(a, b) ↦ (X₁ a, X₂ b)` maps `M(u)` into `M(u')`. -/
+/-- If $`u' \pi_1(X_1) = \pi_2(X_2) u` for (possibly rectangular) matrices {lean}`X₁` over
+{lean}`A₁` and {lean}`X₂` over {lean}`A₂`, then $`(a, b) \mapsto (X_1 a, X_2 b)` maps $`M(u)` into
+$`M(u')`. -/
 theorem mulVec_mem_patchedSubgroup {u : GL n Q} {u' : GL m Q} {X₁ : Matrix m n A₁}
     {X₂ : Matrix m n A₂} (h : (u' : Matrix m m Q) * X₁.map π₁ = X₂.map π₂ * (u : Matrix n n Q))
     {x : (n → A₁) × (n → A₂)} (hx : x ∈ π₁.patchedSubgroup π₂ u) :
@@ -349,10 +362,11 @@ theorem mulVec_mem_patchedSubgroup {u : GL n Q} {u' : GL m Q} {X₁ : Matrix m n
     mulVec_mulVec, h, ← mulVec_mulVec, hx]
 
 variable (π₁ π₂) in
-/-- The linear map `M(u) → M(u')`, `(a, b) ↦ (X₁ a, X₂ b)`, induced by matrices `X₁` over `A₁` and
-`X₂` over `A₂` with `u' π₁(X₁) = π₂(X₂) u`. With one surjective leg every linear map between
-patched modules is of this form (`RingHom.exists_patchedSubgroupLinearMap_eq`), for a unique pair
-of matrices (`RingHom.patchedSubgroupLinearMap_inj`). -/
+/-- The linear map $`M(u) \to M(u')`, $`(a, b) \mapsto (X_1 a, X_2 b)`, induced by matrices
+{lean}`X₁` over {lean}`A₁` and {lean}`X₂` over {lean}`A₂` with $`u' \pi_1(X_1) = \pi_2(X_2) u`. With
+one surjective leg every linear map between patched modules is of this form
+({forward}`RingHom.exists_patchedSubgroupLinearMap_eq`), for a unique pair of matrices
+({forward}`RingHom.patchedSubgroupLinearMap_inj`). -/
 def patchedSubgroupLinearMap {u : GL n Q} {u' : GL m Q} (X₁ : Matrix m n A₁) (X₂ : Matrix m n A₂)
     (h : (u' : Matrix m m Q) * X₁.map π₁ = X₂.map π₂ * (u : Matrix n n Q)) :
     π₁.patchedSubgroup π₂ u →ₗ[(π₁.pullback π₂)ᵐᵒᵖ] π₁.patchedSubgroup π₂ u' where
@@ -368,7 +382,7 @@ theorem coe_patchedSubgroupLinearMap_apply {u : GL n Q} {u' : GL m Q} (X₁ : Ma
       (X₁ *ᵥ (x : (n → A₁) × (n → A₂)).1, X₂ *ᵥ (x : (n → A₁) × (n → A₂)).2) :=
   (rfl)
 
-/-- The identity matrices induce the identity of `M(u)`. -/
+/-- The identity matrices induce the identity of $`M(u)`. -/
 @[simp]
 theorem patchedSubgroupLinearMap_one {u : GL n Q}
     (h : (u : Matrix n n Q) * (1 : Matrix n n A₁).map π₁ =
@@ -390,14 +404,15 @@ theorem patchedSubgroupLinearMap_comp {k : Type*} [Fintype k] [DecidableEq k] {u
 
 /-! ## Double cosets -/
 
-/-- The matrix form of a relation `u' π₁(g₁) = π₂(g₂) u` between invertible matrices. -/
+/-- The matrix form of a relation $`u' \pi_1(g_1) = \pi_2(g_2) u` between invertible matrices. -/
 private theorem val_mul_map_eq {u u' : GL n Q} {g₁ : GL n A₁} {g₂ : GL n A₂}
     (h : u' * Units.map (π₁.mapMatrix (m := n)).toMonoidHom g₁ =
       Units.map (π₂.mapMatrix (m := n)).toMonoidHom g₂ * u) :
     (u' : Matrix n n Q) * (g₁ : Matrix n n A₁).map π₁ = (g₂ : Matrix n n A₂).map π₂ * u := by
   simpa using congrArg Units.val h
 
-/-- A relation `u' π₁(g₁) = π₂(g₂) u` gives the inverse relation `u π₁(g₁⁻¹) = π₂(g₂⁻¹) u'`. -/
+/-- A relation $`u' \pi_1(g_1) = \pi_2(g_2) u` gives the inverse relation
+$`u \pi_1(g_1^{-1}) = \pi_2(g_2^{-1}) u'`. -/
 private theorem mul_map_inv_eq {u u' : GL n Q} {g₁ : GL n A₁} {g₂ : GL n A₂}
     (h : u' * Units.map (π₁.mapMatrix (m := n)).toMonoidHom g₁ =
       Units.map (π₂.mapMatrix (m := n)).toMonoidHom g₂ * u) :
@@ -406,8 +421,9 @@ private theorem mul_map_inv_eq {u u' : GL n Q} {g₁ : GL n A₁} {g₂ : GL n A
   rw [map_inv, map_inv, mul_inv_eq_iff_eq_mul, mul_assoc, h, inv_mul_cancel_left]
 
 variable (π₁ π₂) in
-/-- **Double coset invariance**: if `u' π₁(g₁) = π₂(g₂) u` for invertible matrices `g₁` over `A₁`
-and `g₂` over `A₂`, then `(a, b) ↦ (g₁ a, g₂ b)` is an isomorphism `M(u) ≅ M(u')`. -/
+/-- *Double coset invariance*: if $`u' \pi_1(g_1) = \pi_2(g_2) u` for invertible matrices {lean}`g₁`
+over {lean}`A₁` and {lean}`g₂` over {lean}`A₂`, then $`(a, b) \mapsto (g_1 a, g_2 b)` is an
+isomorphism $`M(u) \cong M(u')`. -/
 def patchedSubgroupEquivOfMul {u u' : GL n Q} (g₁ : GL n A₁) (g₂ : GL n A₂)
     (h : u' * Units.map (π₁.mapMatrix (m := n)).toMonoidHom g₁ =
       Units.map (π₂.mapMatrix (m := n)).toMonoidHom g₂ * u) :
@@ -434,8 +450,8 @@ theorem coe_patchedSubgroupEquivOfMul_symm_apply {u u' : GL n Q} (g₁ : GL n A�
         ((g₂⁻¹ : GL n A₂) : Matrix n n A₂) *ᵥ (y : (n → A₁) × (n → A₂)).2) :=
   (rfl)
 
-/-- The isomorphism `M(u) ≅ M(u')` given by invertible matrices `g₁` and `g₂` is the linear map
-induced by these matrices. -/
+/-- The isomorphism $`M(u) \cong M(u')` given by invertible matrices {lean}`g₁` and {lean}`g₂` is
+the linear map induced by these matrices. -/
 @[simp]
 theorem patchedSubgroupEquivOfMul_toLinearMap {u u' : GL n Q} (g₁ : GL n A₁) (g₂ : GL n A₂)
     (h : u' * Units.map (π₁.mapMatrix (m := n)).toMonoidHom g₁ =
@@ -445,8 +461,8 @@ theorem patchedSubgroupEquivOfMul_toLinearMap {u u' : GL n Q} (g₁ : GL n A₁)
         (by simpa using congrArg Units.val h) :=
   (rfl)
 
-/-- The inverse of the isomorphism `M(u) ≅ M(u')` given by invertible matrices `g₁` and `g₂` is
-the linear map induced by `g₁⁻¹` and `g₂⁻¹`. -/
+/-- The inverse of the isomorphism $`M(u) \cong M(u')` given by invertible matrices {lean}`g₁` and
+{lean}`g₂` is the linear map induced by $`g_1^{-1}` and $`g_2^{-1}`. -/
 @[simp]
 theorem patchedSubgroupEquivOfMul_symm_toLinearMap {u u' : GL n Q} (g₁ : GL n A₁)
     (g₂ : GL n A₂)
@@ -457,28 +473,30 @@ theorem patchedSubgroupEquivOfMul_symm_toLinearMap {u u' : GL n Q} (g₁ : GL n 
         ((g₂⁻¹ : GL n A₂) : Matrix n n A₂) (by simpa using congrArg Units.val (mul_map_inv_eq h)) :=
   (rfl)
 
-/-- The patched module of an invertible matrix over `A₁`, sent to `Q`, is free. -/
+/-- The patched module of an invertible matrix over {lean}`A₁`, sent to {lean}`Q`, is free. -/
 theorem nonempty_patchedSubgroup_map_fst_equiv (g : GL n A₁) :
     Nonempty (π₁.patchedSubgroup π₂ (Units.map (π₁.mapMatrix (m := n)).toMonoidHom g) ≃ₗ[
       (π₁.pullback π₂)ᵐᵒᵖ] π₁.patchedSubgroup π₂ (1 : GL n Q)) :=
   ⟨patchedSubgroupEquivOfMul π₁ π₂ g 1 (by simp)⟩
 
-/-- The patched module of an invertible matrix over `A₂`, sent to `Q`, is free. -/
+/-- The patched module of an invertible matrix over {lean}`A₂`, sent to {lean}`Q`, is free. -/
 theorem nonempty_patchedSubgroup_map_snd_equiv (g : GL n A₂) :
     Nonempty (π₁.patchedSubgroup π₂ (Units.map (π₂.mapMatrix (m := n)).toMonoidHom g) ≃ₗ[
       (π₁.pullback π₂)ᵐᵒᵖ] π₁.patchedSubgroup π₂ (1 : GL n Q)) :=
   ⟨patchedSubgroupEquivOfMul π₁ π₂ 1 g⁻¹ (by simp)⟩
 
-/-- When `π₁` is surjective, right multiplication by an elementary matrix does not change the
-patched module: `M(u e) ≅ M(u)`, since `e` lifts to an elementary matrix over `A₁`. -/
+/-- When {lean}`π₁` is surjective, right multiplication by an elementary matrix does not change the
+patched module: $`M(u e) \cong M(u)`, since {lean}`e` lifts to an elementary matrix over {lean}`A₁`.
+-/
 theorem nonempty_patchedSubgroup_mul_elementary_equiv (hπ₁ : Function.Surjective π₁)
     (u : GL n Q) {e : GL n Q} (he : e ∈ elementarySubgroup n Q) :
     Nonempty (π₁.patchedSubgroup π₂ (u * e) ≃ₗ[(π₁.pullback π₂)ᵐᵒᵖ] π₁.patchedSubgroup π₂ u) := by
   obtain ⟨g, -, hg⟩ := π₁.exists_mem_elementarySubgroup_unitsMap_mapMatrix_eq hπ₁ he
   exact ⟨patchedSubgroupEquivOfMul π₁ π₂ g 1 (by rw [hg, map_one, one_mul])⟩
 
-/-- When `π₂` is surjective, left multiplication by an elementary matrix does not change the
-patched module: `M(e u) ≅ M(u)`, since `e` lifts to an elementary matrix over `A₂`. -/
+/-- When {lean}`π₂` is surjective, left multiplication by an elementary matrix does not change the
+patched module: $`M(e u) \cong M(u)`, since {lean}`e` lifts to an elementary matrix over {lean}`A₂`.
+-/
 theorem nonempty_patchedSubgroup_elementary_mul_equiv (hπ₂ : Function.Surjective π₂)
     (u : GL n Q) {e : GL n Q} (he : e ∈ elementarySubgroup n Q) :
     Nonempty (π₁.patchedSubgroup π₂ (e * u) ≃ₗ[(π₁.pullback π₂)ᵐᵒᵖ] π₁.patchedSubgroup π₂ u) := by
@@ -487,7 +505,7 @@ theorem nonempty_patchedSubgroup_elementary_mul_equiv (hπ₂ : Function.Surject
     (by rw [map_one, mul_one, map_inv, hg, inv_mul_cancel_left])⟩
 
 /-- With one surjective leg, the patched module of an elementary matrix is free:
-`M(e) ≅ M(1) ≅ Dⁿ`. -/
+$`M(e) \cong M(1) \cong D^n`. -/
 theorem nonempty_patchedSubgroup_elementary_equiv
     (h : Function.Surjective π₁ ∨ Function.Surjective π₂) {e : GL n Q}
     (he : e ∈ elementarySubgroup n Q) :
@@ -501,8 +519,9 @@ theorem nonempty_patchedSubgroup_elementary_equiv
 
 /-! ## Finite projectivity -/
 
-/-- **`M(u) ⊕ M(u⁻¹)` is free**: with one surjective leg, `M(u) × M(u⁻¹) ≅ M(u ⊕ u⁻¹) ≅ D²ⁿ`,
-because Whitehead's matrix `u ⊕ u⁻¹` is elementary. -/
+/-- *$`M(u) \oplus M(u^{-1})` is free*: with one surjective leg,
+$`M(u) \times M(u^{-1}) \cong M(u \oplus u^{-1}) \cong D^{2n}`, because Whitehead's matrix
+$`u \oplus u^{-1}` is elementary. -/
 theorem nonempty_patchedSubgroup_prod_inv_equiv
     (h : Function.Surjective π₁ ∨ Function.Surjective π₂) (u : GL n Q) :
     Nonempty ((π₁.patchedSubgroup π₂ u × π₁.patchedSubgroup π₂ u⁻¹) ≃ₗ[(π₁.pullback π₂)ᵐᵒᵖ]
@@ -511,16 +530,16 @@ theorem nonempty_patchedSubgroup_prod_inv_equiv
     nonempty_patchedSubgroup_elementary_equiv h (fromBlocksGL_inv_mem_elementarySubgroup u)
   exact ⟨(patchedSubgroupProdEquiv π₁ π₂ u u⁻¹).trans (e.trans (patchedSubgroupOneEquiv π₁ π₂ _))⟩
 
-/-- With one surjective leg, the patched module `M(u)` is a projective right module over the fibre
-product: it is a direct summand of the free module `D²ⁿ`. -/
+/-- With one surjective leg, the patched module $`M(u)` is a projective right module over the fibre
+product: it is a direct summand of the free module $`D^{2n}`. -/
 theorem projective_patchedSubgroup (h : Function.Surjective π₁ ∨ Function.Surjective π₂)
     (u : GL n Q) : Module.Projective (π₁.pullback π₂)ᵐᵒᵖ (π₁.patchedSubgroup π₂ u) := by
   obtain ⟨e⟩ := nonempty_patchedSubgroup_prod_inv_equiv h u
   exact .of_split (e.toLinearMap ∘ₗ LinearMap.inl _ _ _)
     (LinearMap.fst _ _ _ ∘ₗ e.symm.toLinearMap) (by ext x <;> simp)
 
-/-- With one surjective leg, the patched module `M(u)` is a finitely generated right module over
-the fibre product: it is a quotient of the free module `D²ⁿ`. -/
+/-- With one surjective leg, the patched module $`M(u)` is a finitely generated right module over
+the fibre product: it is a quotient of the free module $`D^{2n}`. -/
 theorem finite_patchedSubgroup (h : Function.Surjective π₁ ∨ Function.Surjective π₂)
     (u : GL n Q) : Module.Finite (π₁.pullback π₂)ᵐᵒᵖ (π₁.patchedSubgroup π₂ u) := by
   obtain ⟨e⟩ := nonempty_patchedSubgroup_prod_inv_equiv h u
@@ -529,21 +548,22 @@ theorem finite_patchedSubgroup (h : Function.Surjective π₁ ∨ Function.Surje
 
 /-! ## Linear maps between patched modules
 
-With one surjective leg, every linear map `M(u) → M(u')` is the map `(a, b) ↦ (X₁ a, X₂ b)` induced
-by a unique pair of matrices `X₁` over `A₁` and `X₂` over `A₂` with `u' π₁(X₁) = π₂(X₂) u`. The
-proof writes `M(u)` as a retract of `M(1) ≅ D²ⁿ` by maps given by matrices, using an invertible lift
-of Whitehead's matrix `u ⊕ u⁻¹`. -/
+With one surjective leg, every linear map $`M(u) \to M(u')` is the map
+$`(a, b) \mapsto (X_1 a, X_2 b)` induced by a unique pair of matrices $`X_1` over $`A_1` and $`X_2`
+over $`A_2` with $`u' \pi_1(X_1) = \pi_2(X_2) u`. The proof writes $`M(u)` as a retract of
+$`M(1) \cong D^{2n}` by maps given by matrices, using an invertible lift of Whitehead's matrix
+$`u \oplus u^{-1}`. -/
 
 section LinearMap
 
-/-- The image of the standard basis vector `eᵢ` of `Dⁿ` in `M(1)` is the pair `(eᵢ, eᵢ)`. -/
+/-- The image of the standard basis vector $`e_i` of $`D^n` in $`M(1)` is the pair $`(e_i, e_i)`. -/
 private theorem coe_patchedSubgroupOneEquiv_symm_single (i : n) :
     ((patchedSubgroupOneEquiv π₁ π₂ n).symm (Pi.single i 1) : (n → A₁) × (n → A₂)) =
       (Pi.single i 1, Pi.single i 1) := by
   refine Prod.ext (funext fun j ↦ ?_) (funext fun j ↦ ?_) <;>
   rcases eq_or_ne j i with rfl | hj <;> simp [*]
 
-/-- Two linear maps out of `M(1) ≅ Dⁿ` agreeing on the standard basis vectors are equal. -/
+/-- Two linear maps out of $`M(1) \cong D^n` agreeing on the standard basis vectors are equal. -/
 private theorem linearMap_patchedSubgroup_one_ext {M : Type*} [AddCommGroup M]
     [Module (π₁.pullback π₂)ᵐᵒᵖ M]
     {f g : π₁.patchedSubgroup π₂ (1 : GL n Q) →ₗ[(π₁.pullback π₂)ᵐᵒᵖ] M}
@@ -552,8 +572,8 @@ private theorem linearMap_patchedSubgroup_one_ext {M : Type*} [AddCommGroup M]
   ((Pi.basisFun (π₁.pullback π₂)ᵐᵒᵖ n).map (patchedSubgroupOneEquiv π₁ π₂ n).symm).ext
     fun i ↦ by simpa using h i
 
-/-- Every linear map out of `M(1) ≅ Dⁿ` is induced by matrices: their columns are the images of
-the standard basis vectors. -/
+/-- Every linear map out of $`M(1) \cong D^n` is induced by matrices: their columns are the images
+of the standard basis vectors. -/
 private theorem exists_patchedSubgroupLinearMap_eq_of_one {u' : GL m Q}
     (f : π₁.patchedSubgroup π₂ (1 : GL n Q) →ₗ[(π₁.pullback π₂)ᵐᵒᵖ] π₁.patchedSubgroup π₂ u') :
     ∃ (X₁ : Matrix m n A₁) (X₂ : Matrix m n A₂)
@@ -577,8 +597,8 @@ private theorem exists_patchedSubgroupLinearMap_eq_of_one {u' : GL m Q}
     rw [coe_patchedSubgroupLinearMap_apply, coe_patchedSubgroupOneEquiv_symm_single]
     exact hcol i⟩
 
-/-- The images of a lift `X` of Whitehead's matrix `u ⊕ u⁻¹` and of its inverse, as block
-matrices. -/
+/-- The images of a lift {lean}`X` of Whitehead's matrix $`u \oplus u^{-1}` and of its inverse, as
+block matrices. -/
 private theorem map_val_eq_fromBlocks {A : Type*} [Ring A] (π : A →+* Q) {u : GL n Q}
     {X : GL (n ⊕ n) A}
     (hX : Units.map (π.mapMatrix (m := n ⊕ n)).toMonoidHom X = fromBlocksGL (u, u⁻¹)) :
@@ -588,11 +608,11 @@ private theorem map_val_eq_fromBlocks {A : Type*} [Ring A] (π : A →+* Q) {u :
   rw [← map_inv, ← map_inv, Prod.inv_mk, inv_inv] at hinv
   exact ⟨by simpa using congrArg Units.val hX, by simpa using congrArg Units.val hinv⟩
 
-/-- With one surjective leg, `M(u)` is a retract of `M(1) ≅ D²ⁿ` by maps given by matrices: there
-are matrix pairs `(I₁, I₂)` inducing `M(u) → M(1)` and `(R₁, R₂)` inducing `M(1) → M(u)` with
-`R₁ I₁ = 1` and `R₂ I₂ = 1`. They are built from an invertible lift `X` of `u ⊕ u⁻¹` along the
-surjective leg: for `π₁` surjective, `I₁ = X J`, `I₂ = J`, `R₁ = Jᵀ X⁻¹` and `R₂ = Jᵀ`, where `J` is
-the inclusion of the first block. -/
+/-- With one surjective leg, $`M(u)` is a retract of $`M(1) \cong D^{2n}` by maps given by matrices:
+there are matrix pairs $`(I_1, I_2)` inducing $`M(u) \to M(1)` and $`(R_1, R_2)` inducing
+$`M(1) \to M(u)` with $`R_1 I_1 = 1` and $`R_2 I_2 = 1`. They are built from an invertible lift $`X`
+of $`u \oplus u^{-1}` along the surjective leg: for {lean}`π₁` surjective, $`I_1 = X J`, $`I_2 = J`,
+$`R_1 = J^T X^{-1}` and $`R_2 = J^T`, where $`J` is the inclusion of the first block. -/
 private theorem exists_patchedSubgroup_retract
     (h : Function.Surjective π₁ ∨ Function.Surjective π₂) (u : GL n Q) :
     ∃ (I₁ : Matrix (n ⊕ n) n A₁) (I₂ : Matrix (n ⊕ n) n A₂) (R₁ : Matrix n (n ⊕ n) A₁)
@@ -626,8 +646,8 @@ private theorem exists_patchedSubgroup_retract
         Matrix.one_mul]
       simp [fromCols_mul_fromRows]
 
-/-- The matrices inducing a linear map out of `M(1) ≅ Dⁿ` are unique: their columns are the images
-of the standard basis vectors. -/
+/-- The matrices inducing a linear map out of $`M(1) \cong D^n` are unique: their columns are the
+images of the standard basis vectors. -/
 private theorem eq_of_patchedSubgroupLinearMap_one_eq {u' : GL m Q} {X₁ Y₁ : Matrix m n A₁}
     {X₂ Y₂ : Matrix m n A₂}
     (hX : (u' : Matrix m m Q) * X₁.map π₁ = X₂.map π₂ * ((1 : GL n Q) : Matrix n n Q))
@@ -657,9 +677,10 @@ theorem patchedSubgroupLinearMap_inj (h : Function.Surjective π₁ ∨ Function
   exact ⟨by simpa [Matrix.mul_assoc, hRI₁] using congrArg (· * I₁) e₁,
     by simpa [Matrix.mul_assoc, hRI₂] using congrArg (· * I₂) e₂⟩
 
-/-- **Linear maps between patched modules are given by matrices.** With one surjective leg, every
-linear map `f : M(u) → M(u')` of right modules over the fibre product is `(a, b) ↦ (X₁ a, X₂ b)`
-for matrices `X₁` over `A₁` and `X₂` over `A₂` with `u' π₁(X₁) = π₂(X₂) u`. -/
+/-- *Linear maps between patched modules are given by matrices.* With one surjective leg, every
+linear map $`f : M(u) \to M(u')` of right modules over the fibre product is
+$`(a, b) \mapsto (X_1 a, X_2 b)` for matrices $`X_1` over {lean}`A₁` and $`X_2` over {lean}`A₂` with
+$`u' \pi_1(X_1) = \pi_2(X_2) u`. -/
 theorem exists_patchedSubgroupLinearMap_eq (h : Function.Surjective π₁ ∨ Function.Surjective π₂)
     {u : GL n Q} {u' : GL m Q}
     (f : π₁.patchedSubgroup π₂ u →ₗ[(π₁.pullback π₂)ᵐᵒᵖ] π₁.patchedSubgroup π₂ u') :
@@ -673,10 +694,11 @@ theorem exists_patchedSubgroupLinearMap_eq (h : Function.Surjective π₁ ∨ Fu
   rw [hGf, LinearMap.comp_assoc, patchedSubgroupLinearMap_comp]
   simp only [hRI₁, hRI₂, patchedSubgroupLinearMap_one, LinearMap.comp_id]
 
-/-- **The patched module determines the double coset.** With one surjective leg, `M(u) ≅ M(u')`
-for `u, u' ∈ GLₙ(Q)` if and only if `u' π₁(g₁) = π₂(g₂) u` for invertible matrices `g₁` over `A₁`
-and `g₂` over `A₂`, that is, if `u` and `u'` lie in the same double coset of the images of
-`GLₙ(A₂)` and `GLₙ(A₁)`. -/
+/-- *The patched module determines the double coset.* With one surjective leg, $`M(u) \cong M(u')`
+for $`u, u' \in \operatorname{GL}_n(Q)` if and only if $`u' \pi_1(g_1) = \pi_2(g_2) u` for
+invertible matrices $`g_1` over {lean}`A₁` and $`g_2` over {lean}`A₂`, that is, if {lean}`u` and
+{lean}`u'` lie in the same double coset of the images of $`\operatorname{GL}_n(A_2)` and
+$`\operatorname{GL}_n(A_1)`. -/
 theorem nonempty_patchedSubgroup_equiv_iff
     (h : Function.Surjective π₁ ∨ Function.Surjective π₂) {u u' : GL n Q} :
     Nonempty (π₁.patchedSubgroup π₂ u ≃ₗ[(π₁.pullback π₂)ᵐᵒᵖ] π₁.patchedSubgroup π₂ u') ↔

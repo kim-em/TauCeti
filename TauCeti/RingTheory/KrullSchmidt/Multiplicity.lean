@@ -9,23 +9,27 @@ public import TauCeti.Algebra.Module.Submodule.Map
 public import TauCeti.RingTheory.KrullSchmidt.Existence
 public import TauCeti.RingTheory.KrullSchmidt.Uniqueness
 import TauCeti.Algebra.DirectSum.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krull-Schmidt multiplicities of an indecomposable module
 
 A module of finite length is an internal direct sum of finitely many indecomposable submodules,
 and the Krull-Schmidt theorem matches any two such decompositions summand by summand.  Counting
-how often a fixed module `N` occurs among the summands is therefore an invariant of the module
-alone: the **multiplicity** of `N` in `M`.  This file builds that count.
+how often a fixed module $`N` occurs among the summands is therefore an invariant of the module
+alone: the *multiplicity* of $`N` in $`M`.  This file builds that count.
 
 It is the direct-sum analogue of the Jordan-Hölder count
-`TauCeti.jordanHolderMultiplicity`, and is well defined for the same reason: the existence theorem
-`TauCeti.exists_isInternal_isIndecomposableModule` produces a decomposition, and the uniqueness
-theorem `TauCeti.exists_equiv_linearEquiv_of_finset` matches any two of them by a bijection under
-which corresponding summands are isomorphic, so the two counts agree.
+{name (scope := "TauCeti.RingTheory.CompositionSeries.Multiplicity")}`TauCeti.jordanHolderMultiplicity`,
+and is well defined for the same reason: the existence theorem
+{name}`TauCeti.exists_isInternal_isIndecomposableModule` produces a decomposition, and the
+uniqueness theorem {name}`TauCeti.exists_equiv_linearEquiv_of_finset` matches any two of them by a
+bijection under which corresponding summands are isomorphic, so the two counts agree.
 
-The count is taken with `Nat.card`, over the subtype of members of the decomposition that are
-copies of `N`, so no decidability of "is a copy of `N`" is needed in the definition.
+The count is taken with {name}`Nat.card`, over the subtype of members of the decomposition that are
+copies of $`N`, so no decidability of "is a copy of $`N`" is needed in the definition.
 
 Multiplicity is additive on direct sums, which is what makes it a coordinate on a Grothendieck
 group of modules: the classes of the indecomposable modules are independent because their
@@ -33,29 +37,29 @@ multiplicities are the Kronecker delta.
 
 ## Main definitions
 
-* `TauCeti.decompositionMultiplicity`: the number of members of a finite set of submodules that
-  are copies of a given module.
-* `TauCeti.indecomposableMultiplicity`: the multiplicity of a module `N` among the indecomposable
-  summands of a module `M` of finite length.
+* {forward}`TauCeti.decompositionMultiplicity`: the number of members of a finite set of submodules
+  that are copies of a given module.
+* {forward}`TauCeti.indecomposableMultiplicity`: the multiplicity of a module $`N` among the
+  indecomposable summands of a module $`M` of finite length.
 
 ## Main results
 
-* `TauCeti.decompositionMultiplicity_eq_of_isInternal`: **the count is a Krull-Schmidt
-  invariant** — two indecomposable decompositions contain the same number of copies of every
-  module.  This is what makes `TauCeti.indecomposableMultiplicity` well defined, and
-  `TauCeti.decompositionMultiplicity_eq_indecomposableMultiplicity` says that *every*
+* {forward}`TauCeti.decompositionMultiplicity_eq_of_isInternal`: *the count is a Krull-Schmidt
+  invariant* — two indecomposable decompositions contain the same number of copies of every
+  module.  This is what makes {forward}`TauCeti.indecomposableMultiplicity` well defined, and
+  {forward}`TauCeti.decompositionMultiplicity_eq_indecomposableMultiplicity` says that _every_
   indecomposable decomposition computes it.
-* `TauCeti.indecomposableMultiplicity_eq_of_linearEquiv` and
-  `TauCeti.indecomposableMultiplicity_congr`: the multiplicity depends on each of the two modules
-  only through its isomorphism class.
-* `TauCeti.isIndecomposableModule_of_indecomposableMultiplicity_ne_zero`: only an indecomposable
-  module occurs, and `TauCeti.indecomposableMultiplicity_self` and
-  `TauCeti.indecomposableMultiplicity_eq_zero_of_isEmpty_linearEquiv`: an indecomposable module
-  occurs exactly once in itself and not at all in a nonisomorphic indecomposable module.
-  `TauCeti.indecomposableMultiplicity_eq_ite` reads the last two as a Kronecker delta on a
+* {forward}`TauCeti.indecomposableMultiplicity_eq_of_linearEquiv` and
+  {forward}`TauCeti.indecomposableMultiplicity_congr`: the multiplicity depends on each of the two
+  modules only through its isomorphism class.
+* {forward}`TauCeti.isIndecomposableModule_of_indecomposableMultiplicity_ne_zero`: only an
+  indecomposable module occurs, and {forward}`TauCeti.indecomposableMultiplicity_self` and
+  {forward}`TauCeti.indecomposableMultiplicity_eq_zero_of_isEmpty_linearEquiv`: an indecomposable
+  module occurs exactly once in itself and not at all in a nonisomorphic indecomposable module.
+  {forward}`TauCeti.indecomposableMultiplicity_eq_ite` reads the last two as a Kronecker delta on a
   pairwise nonisomorphic indecomposable family.
-* `TauCeti.indecomposableMultiplicity_prod`: **multiplicity is additive on direct sums**, with
-  `TauCeti.indecomposableMultiplicity_eq_add_of_isCompl` the internal form.
+* {forward}`TauCeti.indecomposableMultiplicity_prod`: *multiplicity is additive on direct sums*,
+  with {forward}`TauCeti.indecomposableMultiplicity_eq_add_of_isCompl` the internal form.
 
 ## References
 
@@ -77,24 +81,25 @@ variable {N' : Type w'} [AddCommGroup N'] [Module A N']
 
 /-! ### Counting the copies of a module in a finite set of submodules -/
 
-/-- The number of members of the finite set of submodules `s` that are copies of `N`.  When `s` is
-a decomposition of `M` into indecomposable submodules this is the multiplicity of `N` in `M`, by
-`TauCeti.decompositionMultiplicity_eq_indecomposableMultiplicity`. -/
+/-- The number of members of the finite set of submodules {lean}`s` that are copies of {lean}`N`.
+When {lean}`s` is a decomposition of {lean}`M` into indecomposable submodules this is the
+multiplicity of {lean}`N` in {lean}`M`, by
+{forward}`TauCeti.decompositionMultiplicity_eq_indecomposableMultiplicity`. -/
 noncomputable def decompositionMultiplicity (s : Finset (Submodule A M)) (N : Type w)
     [AddCommGroup N] [Module A N] : ℕ :=
   Nat.card {P : Submodule A M // P ∈ s ∧ Nonempty (↥P ≃ₗ[A] N)}
 
-/-- The defining equation of `TauCeti.decompositionMultiplicity`: it is the number of members of
-`s` admitting a linear equivalence with `N`.  This is what introduces and eliminates the count,
-whose body is not exposed to importing modules. -/
+/-- The defining equation of {name}`TauCeti.decompositionMultiplicity`: it is the number of members
+of {lean}`s` admitting a linear equivalence with {lean}`N`. This is what introduces and eliminates
+the count, whose body is not exposed to importing modules. -/
 theorem decompositionMultiplicity_def (s : Finset (Submodule A M)) :
     decompositionMultiplicity s N =
       Nat.card {P : Submodule A M // P ∈ s ∧ Nonempty (↥P ≃ₗ[A] N)} :=
   (rfl)
 
-/-- The count, as the cardinality of the corresponding `Finset.filter`.  The definition itself is
-taken with `Nat.card` over a subtype, so that it needs no decidability hypothesis; this is the form
-in which the counting arguments run. -/
+/-- The count, as the cardinality of the corresponding {name}`Finset.filter`. The definition itself
+is taken with {name}`Nat.card` over a subtype, so that it needs no decidability hypothesis; this is
+the form in which the counting arguments run. -/
 theorem decompositionMultiplicity_eq_card_filter (s : Finset (Submodule A M))
     (N : Type w) [AddCommGroup N] [Module A N]
     [DecidablePred fun P : Submodule A M ↦ Nonempty (↥P ≃ₗ[A] N)] :
@@ -102,13 +107,13 @@ theorem decompositionMultiplicity_eq_card_filter (s : Finset (Submodule A M))
       (s.filter fun P : Submodule A M ↦ Nonempty (↥P ≃ₗ[A] N)).card :=
   Nat.subtype_card _ fun _ ↦ Finset.mem_filter
 
-/-- The count depends on `N` only through its isomorphism class. -/
+/-- The count depends on {lean}`N` only through its isomorphism class. -/
 theorem decompositionMultiplicity_congr (s : Finset (Submodule A M)) (e : N ≃ₗ[A] N') :
     decompositionMultiplicity s N = decompositionMultiplicity s N' :=
   Nat.card_congr <| Equiv.subtypeEquivRight fun _ ↦
     and_congr_right fun _ ↦ ⟨fun h ↦ h.map (·.trans e), fun h ↦ h.map (·.trans e.symm)⟩
 
-/-- **The count is a Krull-Schmidt invariant**: two decompositions of a module of finite length
+/-- *The count is a Krull-Schmidt invariant*: two decompositions of a module of finite length
 into indecomposable submodules contain the same number of copies of every module. -/
 theorem decompositionMultiplicity_eq_of_isInternal (hM : IsFiniteLength A M)
     {s t : Finset (Submodule A M)} (hs : ∀ P ∈ s, IsIndecomposableModule A P)
@@ -135,7 +140,7 @@ theorem decompositionMultiplicity_union [DecidableEq (Submodule A M)]
 /-! ### Transport along an injective linear map -/
 
 /-- Pushing a finite set of submodules forward along an injective linear map does not change how
-many of its members are copies of `N`. -/
+many of its members are copies of {lean}`N`. -/
 theorem decompositionMultiplicity_image [DecidableEq (Submodule A M')] {f : M →ₗ[A] M'}
     (hf : Function.Injective f) (s : Finset (Submodule A M)) :
     decompositionMultiplicity (s.image (Submodule.map f)) N = decompositionMultiplicity s N := by
@@ -150,10 +155,10 @@ theorem decompositionMultiplicity_image [DecidableEq (Submodule A M')] {f : M �
 /-! ### The multiplicity of an indecomposable module -/
 
 variable (A M) in
-/-- **The multiplicity of `N` in `M`**: the number of copies of `N` among the summands of a
-decomposition of the finite-length module `M` into indecomposable submodules.  Every such
-decomposition computes it, by
-`TauCeti.decompositionMultiplicity_eq_indecomposableMultiplicity`. -/
+/-- *The multiplicity of {lean}`N` in {lean}`M`*: the number of copies of {lean}`N` among the
+summands of a decomposition of the finite-length module {lean}`M` into indecomposable submodules.
+Every such decomposition computes it, by
+{forward}`TauCeti.decompositionMultiplicity_eq_indecomposableMultiplicity`. -/
 noncomputable def indecomposableMultiplicity [IsArtinian A M]
     (N : Type w) [AddCommGroup N] [Module A N] : ℕ :=
   decompositionMultiplicity (exists_isInternal_isIndecomposableModule (A := A) (M := M)).choose N
@@ -164,7 +169,7 @@ section
 
 variable [IsNoetherian A M]
 
-/-- **Every indecomposable decomposition computes the multiplicity.** -/
+/-- *Every indecomposable decomposition computes the multiplicity.* -/
 theorem decompositionMultiplicity_eq_indecomposableMultiplicity {s : Finset (Submodule A M)}
     (hs : ∀ P ∈ s, IsIndecomposableModule A P)
     (hsi : DirectSum.IsInternal fun P : s ↦ (P : Submodule A M)) :
@@ -173,9 +178,9 @@ theorem decompositionMultiplicity_eq_indecomposableMultiplicity {s : Finset (Sub
   decompositionMultiplicity_eq_of_isInternal
     (isFiniteLength_iff_isNoetherian_isArtinian.mpr ⟨inferInstance, inferInstance⟩) hs hsi h.1 h.2
 
-/-- An independent, spanning finite set of indecomposable submodules computes the multiplicity.
-This is `TauCeti.decompositionMultiplicity_eq_indecomposableMultiplicity` in the packaging that
-`Submodule.exists_finset_isIndecomposableModule_supIndep_sup_eq` produces. -/
+/-- An independent, spanning finite set of indecomposable submodules computes the multiplicity. This
+is {name}`TauCeti.decompositionMultiplicity_eq_indecomposableMultiplicity` in the packaging that
+{name}`Submodule.exists_finset_isIndecomposableModule_supIndep_sup_eq` produces. -/
 theorem decompositionMultiplicity_eq_indecomposableMultiplicity_of_supIndep
     {s : Finset (Submodule A M)} (hs : ∀ P ∈ s, IsIndecomposableModule A P)
     (hsi : s.SupIndep id) (hsup : s.sup id = ⊤) :
@@ -183,7 +188,7 @@ theorem decompositionMultiplicity_eq_indecomposableMultiplicity_of_supIndep
   decompositionMultiplicity_eq_indecomposableMultiplicity hs <|
     (Finset.isInternal_iff_supIndep_and_sup_eq_top s id).mpr ⟨hsi, hsup⟩
 
-/-- **The multiplicity depends on the ambient module only through its isomorphism class.** -/
+/-- *The multiplicity depends on the ambient module only through its isomorphism class.* -/
 theorem indecomposableMultiplicity_eq_of_linearEquiv (f : M ≃ₗ[A] M') :
     indecomposableMultiplicity A M N =
       @indecomposableMultiplicity A _ M' _ _ (isArtinian_of_linearEquiv f) N _ _ := by
@@ -204,7 +209,7 @@ theorem indecomposableMultiplicity_eq_of_linearEquiv (f : M ≃ₗ[A] M') :
 
 end
 
-/-- The multiplicity depends on `N` only through its isomorphism class. -/
+/-- The multiplicity depends on {lean}`N` only through its isomorphism class. -/
 theorem indecomposableMultiplicity_congr (e : N ≃ₗ[A] N') :
     indecomposableMultiplicity A M N = indecomposableMultiplicity A M N' :=
   decompositionMultiplicity_congr _ e
@@ -224,7 +229,7 @@ theorem indecomposableMultiplicity_eq_zero_of_subsingleton [Subsingleton M] :
     decompositionMultiplicity_def]
   simp
 
-/-- **Only an indecomposable module has a nonzero multiplicity**: the summands counted are
+/-- *Only an indecomposable module has a nonzero multiplicity*: the summands counted are
 indecomposable by construction. -/
 theorem isIndecomposableModule_of_indecomposableMultiplicity_ne_zero
     (h : indecomposableMultiplicity A M N ≠ 0) : IsIndecomposableModule A N := by
@@ -280,7 +285,7 @@ private theorem decompositionMultiplicity_top :
     decompositionMultiplicity {(⊤ : Submodule A M)} N = indecomposableMultiplicity A M N :=
   by rw [indecomposableMultiplicity, indecomposableDecomposition_eq_singleton_top hM]
 
-/-- **An indecomposable module occurs exactly once in itself.** -/
+/-- *An indecomposable module occurs exactly once in itself.* -/
 theorem indecomposableMultiplicity_self (e : M ≃ₗ[A] N) :
     indecomposableMultiplicity A M N = 1 := by
   rw [← decompositionMultiplicity_top hM, decompositionMultiplicity_def]
@@ -288,7 +293,7 @@ theorem indecomposableMultiplicity_self (e : M ≃ₗ[A] N) :
     ⟨⟨⊤, by simp, ⟨Submodule.topEquiv.trans e⟩⟩⟩⟩
   rw [Finset.mem_singleton.mp P.property.1, Finset.mem_singleton.mp Q.property.1]
 
-/-- **A nonisomorphic module does not occur in an indecomposable module.** -/
+/-- *A nonisomorphic module does not occur in an indecomposable module.* -/
 theorem indecomposableMultiplicity_eq_zero_of_isEmpty_linearEquiv (he : IsEmpty (M ≃ₗ[A] N)) :
     indecomposableMultiplicity A M N = 0 := by
   rw [← decompositionMultiplicity_top hM, decompositionMultiplicity_def]
@@ -300,8 +305,8 @@ theorem indecomposableMultiplicity_eq_zero_of_isEmpty_linearEquiv (he : IsEmpty 
 
 end Indecomposable
 
-/-- **The multiplicities inside a pairwise nonisomorphic indecomposable family are the Kronecker
-delta**: a member occurs once in itself and not at all in any other member. -/
+/-- *The multiplicities inside a pairwise nonisomorphic indecomposable family are the Kronecker
+delta*: a member occurs once in itself and not at all in any other member. -/
 @[simp]
 theorem indecomposableMultiplicity_eq_ite {I : Type*} [DecidableEq I] {P : I → Type w}
     [∀ i, AddCommGroup (P i)] [∀ i, Module A (P i)] [∀ i, IsArtinian A (P i)]
@@ -318,7 +323,7 @@ theorem indecomposableMultiplicity_eq_ite {I : Type*} [DecidableEq I] {P : I →
 
 variable [IsNoetherian A M]
 
-/-- **Multiplicity is additive on direct sums.** -/
+/-- *Multiplicity is additive on direct sums.* -/
 @[simp]
 theorem indecomposableMultiplicity_prod [IsNoetherian A M'] [IsArtinian A M'] :
     indecomposableMultiplicity A (M × M') N =
@@ -368,7 +373,7 @@ theorem indecomposableMultiplicity_prod [IsNoetherian A M'] [IsArtinian A M'] :
     decompositionMultiplicity_eq_indecomposableMultiplicity_of_supIndep hs hsi hsup,
     decompositionMultiplicity_eq_indecomposableMultiplicity_of_supIndep ht hti htup]
 
-/-- **Multiplicity is additive on an internal direct sum decomposition into two summands.** -/
+/-- *Multiplicity is additive on an internal direct sum decomposition into two summands.* -/
 theorem indecomposableMultiplicity_eq_add_of_isCompl {T T' : Submodule A M} (h : IsCompl T T') :
     indecomposableMultiplicity A M N =
       indecomposableMultiplicity A T N + indecomposableMultiplicity A T' N := by
@@ -377,8 +382,8 @@ theorem indecomposableMultiplicity_eq_add_of_isCompl {T T' : Submodule A M} (h :
       (Submodule.prodEquivOfIsCompl T T' h)]
 
 omit [IsNoetherian A M] in
-/-- **Multiplicity is additive on a split short exact sequence** `0 → M₁ → M → M₃ → 0`, the
-splitting being given by a right inverse `σ` of the surjection. -/
+/-- *Multiplicity is additive on a split short exact sequence* $`0 \to M_1 \to M \to M_3 \to 0`, the
+splitting being given by a right inverse {lean}`σ` of the surjection. -/
 theorem indecomposableMultiplicity_eq_add_of_exact_of_rightInverse
     {M₁ : Type*} [AddCommGroup M₁] [Module A M₁] [IsNoetherian A M₁] [IsArtinian A M₁]
     {M₃ : Type*} [AddCommGroup M₃] [Module A M₃] [IsNoetherian A M₃] [IsArtinian A M₃]

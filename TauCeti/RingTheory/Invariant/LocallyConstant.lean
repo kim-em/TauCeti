@@ -29,10 +29,12 @@ isomorphism onto them.
 
 ## Main definitions
 
-* `TauCeti.MulSemiringAction.orbitAlgHom R A G h`: the $`R`-algebra map
-  `A →ₐ[R] LocallyConstant G A`, $`b \mapsto (g \mapsto g \cdot b)`.
-* `TauCeti.MulSemiringAction.tensorToLocallyConstant R A G h`: the $`A`-algebra map
-  `A ⊗[R] A →ₐ[A] LocallyConstant G A`, $`a \otimes b \mapsto (g \mapsto a \cdot g \cdot b)`.
+* {forward}`TauCeti.MulSemiringAction.orbitAlgHom` applied to $`R`, $`A`, $`G`, $`h`: the
+  $`R`-algebra map from $`A` to the {name}`LocallyConstant` functions from $`G` to $`A`,
+  $`b \mapsto (g \mapsto g \cdot b)`.
+* {forward}`TauCeti.MulSemiringAction.tensorToLocallyConstant` applied to $`R`, $`A`, $`G`, $`h`:
+  the $`A`-algebra map from $`A \otimes_R A` to the {name}`LocallyConstant` functions from $`G` to
+  $`A`, $`a \otimes b \mapsto (g \mapsto a \cdot g \cdot b)`.
 
 ## Main results
 

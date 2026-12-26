@@ -8,39 +8,48 @@ module
 public import Mathlib.Algebra.Homology.HomotopyCofiber
 public import TauCeti.LinearAlgebra.ExteriorPower.Prod.Basic
 public import TauCeti.RingTheory.KoszulComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Koszul complex of `φ` with one element adjoined is a mapping cone
+# The Koszul complex of $`\varphi` with one element adjoined is a mapping cone
 
-For a linear functional `φ : M → R` and `y : R`, write `K(φ, y)` for the Koszul complex of the
-functional `(m, r) ↦ φ(m) + r y` on `M × R`. With `e = (0, 1)`, every element of `⋀ⁿ⁺¹ (M × R)`
-is uniquely `a + e ∧ b` with `a ∈ ⋀ⁿ⁺¹ M` and `b ∈ ⋀ⁿ M`, and the Koszul differential is
-`d(a + e ∧ b) = (d a + y b) - e ∧ d b`. This is the differential `(b, a) ↦ (-d b, y b + d a)` of
-the mapping cone of multiplication by `y` on `K(φ)`, with the sign convention of Mathlib's
-`HomologicalComplex.homotopyCofiber`. Hence `K(φ, y) ≅ Cone(y : K(φ) → K(φ))`, and the long exact
-homology sequence of the cone relates the homology of `K(φ, y)` to multiplication by `y` on the
-homology of `K(φ)`.
+For a linear functional $`\varphi : M \to R` and $`y : R`, write $`K(\varphi, y)` for the Koszul
+complex of the functional $`(m, r) \mapsto \varphi(m) + r y` on $`M \times R`. With $`e = (0, 1)`,
+every element of $`\bigwedge^{n+1} (M \times R)` is uniquely $`a + e \land b` with
+$`a \in \bigwedge^{n+1} M` and $`b \in \bigwedge^{n} M`, and the Koszul differential is
+$`d(a + e \land b) = (d a + y b) - e \land d b`. This is the differential
+$`(b, a) \mapsto (-d b, y b + d a)` of the mapping cone of multiplication by $`y` on $`K(\varphi)`,
+with the sign convention of Mathlib's {name}`HomologicalComplex.homotopyCofiber`. Hence
+$`K(\varphi, y) \cong \operatorname{Cone}(y : K(\varphi) \to K(\varphi))`, and the long exact
+homology sequence of the cone relates the homology of $`K(\varphi, y)` to multiplication by $`y` on
+the homology of $`K(\varphi)`.
 
-The Koszul complex is an `ℕ`-indexed chain complex, so its mapping cone is Mathlib's
-`HomologicalComplex.homotopyCofiber`, of which `CochainComplex.mappingCone` is the `ℤ`-indexed
-cochain case. The isomorphism is the map out of the cone given by `⋀ inl : K(φ) → K(φ, y)` on the
-target summand and by `b ↦ e ∧ b` on the shifted summand; the latter is the null-homotopy
-`TauCeti.koszulComplex.smulHomotopy` of multiplication by `φ(e) = y` on `K(φ, y)`. Its inverse
-sends `z` to `(⋀ fst (ι_snd z), ⋀ fst z)`, where `ι_snd` is the contraction by the second
-coordinate, by the splitting
-`ExteriorAlgebra.map_inl_map_fst_add_ι_inr_mul_contractLeft_snd`.
+The Koszul complex is an $`\mathbb{N}`-indexed chain complex, so its mapping cone is Mathlib's
+{name}`HomologicalComplex.homotopyCofiber`, of which
+{name (scope := "Mathlib.Algebra.Homology.HomotopyCategory.MappingCone")}`CochainComplex.mappingCone`
+is the $`\mathbb{Z}`-indexed cochain case. The isomorphism is the map out of the cone given by
+$`\bigwedge \operatorname{inl} : K(\varphi) \to K(\varphi, y)` on the target summand and by
+$`b \mapsto e \land b` on the shifted summand; the latter is the null-homotopy
+{name}`TauCeti.koszulComplex.smulHomotopy` of multiplication by $`\varphi(e) = y` on
+$`K(\varphi, y)`. Its inverse sends $`z` to
+$`(\bigwedge \operatorname{fst}(\iota_{\operatorname{snd}}(z)), \bigwedge \operatorname{fst}(z))`,
+where $`\iota_{\operatorname{snd}}` is the contraction by the second coordinate, by the splitting
+{name}`ExteriorAlgebra.map_inl_map_fst_add_ι_inr_mul_contractLeft_snd`.
 
 ## Main declarations
 
-* `TauCeti.koszulComplex.homotopyCofiberIso`: the isomorphism between the mapping cone of
-  multiplication by `y` on `K(φ)` and `K(φ, y)`.
-* `TauCeti.koszulComplex.inrX_homotopyCofiberIso_hom_f` and
-  `TauCeti.koszulComplex.inlX_homotopyCofiberIso_hom_f`: the isomorphism is `a ↦ a` on the
-  summand `⋀ⁿ M` of the cone in degree `n`, and `b ↦ e ∧ b` on the summand `⋀ⁿ M` of the cone in
-  degree `n + 1`.
-* `TauCeti.koszulComplex.homotopyCofiberIso_inv_f_sndX` and
-  `TauCeti.koszulComplex.homotopyCofiberIso_inv_f_fstX`: the components `⋀ fst` and
-  `⋀ fst ∘ ι_snd` of the inverse.
+* {forward}`TauCeti.koszulComplex.homotopyCofiberIso`: the isomorphism between the mapping cone of
+  multiplication by $`y` on $`K(\varphi)` and $`K(\varphi, y)`.
+* {forward}`TauCeti.koszulComplex.inrX_homotopyCofiberIso_hom_f` and
+  {forward}`TauCeti.koszulComplex.inlX_homotopyCofiberIso_hom_f`: the isomorphism is $`a \mapsto a`
+  on the summand $`\bigwedge^{n} M` of the cone in degree $`n`, and $`b \mapsto e \land b` on the
+  summand $`\bigwedge^{n} M` of the cone in degree $`n + 1`.
+* {forward}`TauCeti.koszulComplex.homotopyCofiberIso_inv_f_sndX` and
+  {forward}`TauCeti.koszulComplex.homotopyCofiberIso_inv_f_fstX`: the components
+  $`\bigwedge \operatorname{fst}` and
+  $`\bigwedge \operatorname{fst} \circ \iota_{\operatorname{snd}}` of the inverse.
 
 ## References
 
@@ -63,7 +72,8 @@ namespace koszulComplex
 
 variable (φ : Module.Dual R M) (y : R)
 
-/-- The chain map `K(φ) → K(φ, y)` induced by the inclusion `inl : M → M × R`. -/
+/-- The chain map $`K(\varphi) \to K(\varphi, y)` induced by the inclusion
+{lean}`(LinearMap.inl R M R : M →ₗ[R] M × R)`. -/
 private def inlHom :
     koszulComplex φ ⟶ koszulComplex (φ.coprod (LinearMap.toSpanSingleton R R y)) :=
   ChainComplex.ofHom (fun n ↦ ModuleCat.ofHom (exteriorPower.map n (LinearMap.inl R M R)))
@@ -75,7 +85,8 @@ private theorem inlHom_f (n : ℕ) :
     (inlHom φ y).f n = ModuleCat.ofHom (exteriorPower.map n (LinearMap.inl R M R)) :=
   (rfl)
 
-/-- The null-homotopy `b ↦ e ∧ b` of `K(φ) → K(φ, y)` followed by multiplication by `y`. -/
+/-- The null-homotopy $`b \mapsto e \land b` of $`K(\varphi) \to K(\varphi, y)` followed by
+multiplication by {lean}`y`. -/
 private def inlHomotopy : Homotopy ((y • 𝟙 (koszulComplex φ)) ≫ inlHom φ y) 0 :=
   (Homotopy.ofEq (by simp)).trans
     (((smulHomotopy _ (LinearMap.inr R M R 1)).compLeft (inlHom φ y)).trans
@@ -92,12 +103,14 @@ private theorem inlHomotopy_hom (n : ℕ) :
   -- The two sides differ only in whether the objects are written as terms of Koszul complexes.
   rfl
 
-/-- The `⋀ M`-component `z ↦ ⋀ fst z` of an element of `K(φ, y)`. -/
+/-- The $`\bigwedge M`-component $`z \mapsto \bigwedge \operatorname{fst}(z)` of an element of
+$`K(\varphi, y)`. -/
 private def projFst (n : ℕ) :
     (koszulComplex (φ.coprod (LinearMap.toSpanSingleton R R y))).X n ⟶ (koszulComplex φ).X n :=
   ModuleCat.ofHom (exteriorPower.map n (LinearMap.fst R M R))
 
-/-- The `e`-component `z ↦ ⋀ fst (ι_snd z)` of an element of `K(φ, y)`. -/
+/-- The $`e`-component $`z \mapsto \bigwedge \operatorname{fst}(\iota_{\operatorname{snd}}(z))` of
+an element of $`K(\varphi, y)`. -/
 private def projSnd (n : ℕ) :
     (koszulComplex (φ.coprod (LinearMap.toSpanSingleton R R y))).X (n + 1) ⟶
       (koszulComplex φ).X n :=
@@ -133,7 +146,9 @@ private theorem projSnd_inlHomotopy_hom_add (n : ℕ) :
 private theorem projFst_inlHom_f_zero : projFst φ y 0 ≫ (inlHom φ y).f 0 = 𝟙 _ :=
   ModuleCat.hom_ext exteriorPower.map_inl_comp_map_fst_zero
 
-/-- The inverse of the map out of the cone in each degree: `z ↦ (⋀ fst (ι_snd z), ⋀ fst z)`. -/
+/-- The inverse of the map out of the cone in each degree:
+$`z \mapsto (\bigwedge \operatorname{fst}(\iota_{\operatorname{snd}}(z)), \bigwedge \operatorname{fst}(z))`.
+-/
 private def coneInvX : (n : ℕ) →
     (koszulComplex (φ.coprod (LinearMap.toSpanSingleton R R y))).X n ⟶
       (homotopyCofiber (y • 𝟙 (koszulComplex φ))).X n
@@ -164,11 +179,12 @@ private theorem coneInvX_desc_f (n : ℕ) :
   | zero => simpa [coneInvX] using projFst_inlHom_f_zero φ y
   | succ n => simpa [coneInvX] using projSnd_inlHomotopy_hom_add φ y n
 
-/-- **The Koszul complex of `φ` with `y` adjoined is the mapping cone of `y` on `K(φ)`**: for the
-functional `(m, r) ↦ φ(m) + r y` on `M × R`, its Koszul complex `K(φ, y)` is isomorphic to the
-mapping cone of multiplication by `y` on `K(φ)`. In degree `n + 1`, the cone is
-`⋀ⁿ M ⊕ ⋀ⁿ⁺¹ M`, and `(b, a) ↦ a + e ∧ b` with `e = (0, 1)`; see
-`inlX_homotopyCofiberIso_hom_f` and `inrX_homotopyCofiberIso_hom_f`. -/
+/-- *The Koszul complex of {lean}`φ` with {lean}`y` adjoined is the mapping cone of {lean}`y` on
+$`K(\varphi)`*: for the functional $`(m, r) \mapsto \varphi(m) + r y` on $`M \times R`, its Koszul
+complex $`K(\varphi, y)` is isomorphic to the mapping cone of multiplication by {lean}`y` on
+$`K(\varphi)`. In degree $`n + 1`, the cone is $`\bigwedge^{n} M \oplus \bigwedge^{n+1} M`, and
+$`(b, a) \mapsto a + e \land b` with $`e = (0, 1)`; see {forward}`inlX_homotopyCofiberIso_hom_f` and
+{forward}`inrX_homotopyCofiberIso_hom_f`. -/
 def homotopyCofiberIso :
     homotopyCofiber (y • 𝟙 (koszulComplex φ)) ≅
       koszulComplex (φ.coprod (LinearMap.toSpanSingleton R R y)) :=
@@ -177,16 +193,16 @@ def homotopyCofiberIso :
       desc_f_coneInvX φ y n, coneInvX_desc_f φ y n⟩)
     fun i j _ ↦ (homotopyCofiber.desc _ (inlHom φ y) (inlHomotopy φ y)).comm i j
 
-/-- On the summand `⋀ⁿ M` of the mapping cone in degree `n`, the isomorphism with `K(φ, y)` is
-`⋀ inl`. -/
+/-- On the summand $`\bigwedge^{n} M` of the mapping cone in degree {lean}`n`, the isomorphism with
+$`K(\varphi, y)` is $`\bigwedge \operatorname{inl}`. -/
 @[reassoc (attr := simp)]
 theorem inrX_homotopyCofiberIso_hom_f (n : ℕ) :
     homotopyCofiber.inrX (y • 𝟙 (koszulComplex φ)) n ≫ (homotopyCofiberIso φ y).hom.f n =
       ModuleCat.ofHom (exteriorPower.map n (LinearMap.inl R M R)) :=
   homotopyCofiber.inrX_desc_f _ _ _ n
 
-/-- On the summand `⋀ⁿ M` of the mapping cone in degree `n + 1`, the isomorphism with `K(φ, y)`
-is `b ↦ e ∧ b` with `e = (0, 1)`. -/
+/-- On the summand $`\bigwedge^{n} M` of the mapping cone in degree $`n + 1`, the isomorphism with
+$`K(\varphi, y)` is $`b \mapsto e \land b` with $`e = (0, 1)`. -/
 @[reassoc (attr := simp)]
 theorem inlX_homotopyCofiberIso_hom_f (n : ℕ) :
     homotopyCofiber.inlX (y • 𝟙 (koszulComplex φ)) n (n + 1) (ComplexShape.down_mk _ _ rfl) ≫
@@ -196,15 +212,17 @@ theorem inlX_homotopyCofiberIso_hom_f (n : ℕ) :
   (homotopyCofiber.inlX_desc_f _ _ _ n (n + 1) (ComplexShape.down_mk _ _ rfl)).trans
     (inlHomotopy_hom φ y n)
 
-/-- The second component of the inverse isomorphism `K(φ, y) → Cone(y)` is `z ↦ ⋀ fst z`. -/
+/-- The second component of the inverse isomorphism $`K(\varphi, y) \to \operatorname{Cone}(y)` is
+$`z \mapsto \bigwedge \operatorname{fst}(z)`. -/
 @[reassoc (attr := simp)]
 theorem homotopyCofiberIso_inv_f_sndX (n : ℕ) :
     (homotopyCofiberIso φ y).inv.f n ≫ homotopyCofiber.sndX (y • 𝟙 (koszulComplex φ)) n =
       ModuleCat.ofHom (exteriorPower.map n (LinearMap.fst R M R)) := by
   cases n <;> simpa [homotopyCofiberIso, coneInvX] using projFst.eq_1 φ y _
 
-/-- The first component of the inverse isomorphism `K(φ, y) → Cone(y)` in degree `n + 1` is
-`z ↦ ⋀ fst (ι_snd z)`, with `ι_snd` the contraction by the second coordinate. -/
+/-- The first component of the inverse isomorphism $`K(\varphi, y) \to \operatorname{Cone}(y)` in
+degree $`n + 1` is $`z \mapsto \bigwedge \operatorname{fst}(\iota_{\operatorname{snd}}(z))`, with
+$`\iota_{\operatorname{snd}}` the contraction by the second coordinate. -/
 @[reassoc (attr := simp)]
 theorem homotopyCofiberIso_inv_f_fstX (n : ℕ) :
     (homotopyCofiberIso φ y).inv.f (n + 1) ≫

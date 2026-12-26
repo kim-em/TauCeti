@@ -7,39 +7,44 @@ module
 
 public import Mathlib.RingTheory.KrullDimension.Regular
 import TauCeti.Order.KrullDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krull dimension of a principal quotient
 
 In any commutative ring, quotienting by an element outside every minimal prime lowers the Krull
-dimension by at least one: `dim (R ⧸ (x)) + 1 ≤ dim R`. This is the ring form of Mathlib's
-`Module.supportDim_quotSMulTop_succ_le_of_notMem_minimalPrimes`, and it drives inductions on the
-Krull dimension, such as Bass's bound on the stable range of a noetherian ring.
+dimension by at least one: $`\dim (R / (x)) + 1 \le \dim R`. This is the ring form of Mathlib's
+{name}`Module.supportDim_quotSMulTop_succ_le_of_notMem_minimalPrimes`, and it drives inductions on
+the Krull dimension, such as Bass's bound on the stable range of a noetherian ring.
 
 For a Noetherian ring, quotienting by an element in the Jacobson radical that lies outside every
-minimal prime gives `dim (R ⧸ (x)) + 1 = dim R`. This is the ring form of Mathlib's
-`Module.supportDim_quotSMulTop_succ_eq_of_notMem_minimalPrimes_of_mem_jacobson`. Applied to a
+minimal prime gives $`\dim (R / (x)) + 1 = \dim R`. This is the ring form of Mathlib's
+{name}`Module.supportDim_quotSMulTop_succ_eq_of_notMem_minimalPrimes_of_mem_jacobson`. Applied to a
 two-dimensional Noetherian ring, it says that dividing out such an element leaves a ring of
-dimension one; in a local ring this applies to every non-zero-divisor of `𝔪`, which leaves a curve,
-and in a local domain, where the only minimal prime is `0`, to every nonzero element of `𝔪`.
-Conversely, in a local ring an element with `dim (R ⧸ (x)) + 1 = dim R` lies in `𝔪`.
+dimension one; in a local ring this applies to every non-zero-divisor of $`\mathfrak{m}`, which
+leaves a curve, and in a local domain, where the only minimal prime is $`0`, to every nonzero
+element of $`\mathfrak{m}`. Conversely, in a local ring an element with
+$`\dim (R / (x)) + 1 = \dim R` lies in $`\mathfrak{m}`.
 
-Over a Noetherian ring, each element of the Jacobson radical of the annihilator of a finite
-module lowers the dimension of its support by at most one, so `dim M ≤ dim M ⧸ (r₁, …, rₙ) M + n`
-for such `r₁, …, rₙ` (`Module.supportDim_le_supportDim_quotient_add_length_of_mem_jacobson`), in
-particular for `r₁, …, rₙ ∈ 𝔪` over a local ring
-(`Module.supportDim_le_supportDim_quotient_add_length`). This is the inequality
-that the regular case `Module.supportDim_add_length_eq_supportDim_of_isRegular` turns into an
-equality. An element of the Jacobson radical of the annihilator that lowers the dimension at all
-therefore lowers it by exactly one (`Module.supportDim_quotSMulTop_succ_eq_supportDim_of_lt`).
+Over a Noetherian ring, each element of the Jacobson radical of the annihilator of a finite module
+lowers the dimension of its support by at most one, so
+$`\dim M \le \dim M / (r_1, \ldots, r_n) M + n` for such $`r_1, \ldots, r_n`
+({forward}`Module.supportDim_le_supportDim_quotient_add_length_of_mem_jacobson`), in particular for
+$`r_1, \ldots, r_n \in \mathfrak{m}` over a local ring
+({forward}`Module.supportDim_le_supportDim_quotient_add_length`). This is the inequality that the
+regular case {name}`Module.supportDim_add_length_eq_supportDim_of_isRegular` turns into an equality.
+An element of the Jacobson radical of the annihilator that lowers the dimension at all therefore
+lowers it by exactly one ({forward}`Module.supportDim_quotSMulTop_succ_eq_supportDim_of_lt`).
 
-The support of `M ⧸ r s M` is the union of the supports of `M ⧸ r M` and `M ⧸ s M`, so its
-dimension is the larger of their dimensions (`Module.supportDim_quotSMulTop_mul`).
+The support of $`M / r s M` is the union of the supports of $`M / r M` and $`M / s M`, so its
+dimension is the larger of their dimensions ({forward}`Module.supportDim_quotSMulTop_mul`).
 
-Over any commutative ring, an `M`-regular element lies outside every minimal prime of the
-annihilator of `M` and so lowers the dimension of the support by at least one; by induction, the
-length of an `M`-regular sequence on a finite module `M` is at most the dimension of its support
-(`RingTheory.Sequence.IsRegular.length_le_supportDim`).
+Over any commutative ring, an $`M`-regular element lies outside every minimal prime of the
+annihilator of $`M` and so lowers the dimension of the support by at least one; by induction, the
+length of an $`M`-regular sequence on a finite module $`M` is at most the dimension of its support
+({forward}`RingTheory.Sequence.IsRegular.length_le_supportDim`).
 -/
 
 public section
@@ -48,16 +53,16 @@ namespace TauCeti
 
 open Ideal Pointwise _root_.IsLocalRing
 
-/-- The quotient ring `R ⧸ (x)` has the Krull dimension of the support of the `R`-module
-`R ⧸ xR`. -/
+/-- The quotient ring $`R / (x)` has the Krull dimension of the support of the {lean}`R`-module
+$`R / xR`. -/
 theorem ringKrullDim_quotient_span_singleton_eq_supportDim {R : Type*} [CommRing R] (x : R) :
     ringKrullDim (R ⧸ span {x}) = Module.supportDim R (QuotSMulTop x R) := by
   have h : span {x} = x • (⊤ : Ideal R) := by simp [← Submodule.ideal_span_singleton_smul]
   rw [ringKrullDim_eq_of_ringEquiv (quotientEquivAlgOfEq R h).toRingEquiv,
     ← Module.supportDim_quotient_eq_ringKrullDim]
 
-/-- In a commutative ring, quotienting by an element `x` outside every minimal prime lowers the
-Krull dimension by at least one: `dim R ⧸ (x) + 1 ≤ dim R`. -/
+/-- In a commutative ring, quotienting by an element {lean}`x` outside every minimal prime lowers
+the Krull dimension by at least one: $`\dim R / (x) + 1 \le \dim R`. -/
 theorem ringKrullDim_quotient_span_singleton_succ_le_of_notMem_minimalPrimes {R : Type*}
     [CommRing R] {x : R} (hmin : ∀ p ∈ minimalPrimes R, x ∉ p) :
     ringKrullDim (R ⧸ span {x}) + 1 ≤ ringKrullDim R := by
@@ -65,8 +70,8 @@ theorem ringKrullDim_quotient_span_singleton_succ_le_of_notMem_minimalPrimes {R 
   exact Module.supportDim_quotSMulTop_succ_le_of_notMem_minimalPrimes
     (by rwa [Module.annihilator_eq_bot.mpr inferInstance])
 
-/-- In a Noetherian ring, for `x` in the Jacobson radical outside every minimal prime,
-`dim R ⧸ (x) + 1 = dim R`. -/
+/-- In a Noetherian ring, for {lean}`x` in the Jacobson radical outside every minimal prime,
+$`\dim R / (x) + 1 = \dim R`. -/
 @[stacks 0B52 "the equality case"]
 theorem
   ringKrullDim_quotient_span_singleton_succ_eq_ringKrullDim_of_notMem_minimalPrimes_of_mem_jacobson
@@ -78,16 +83,17 @@ theorem
     (by rwa [Module.annihilator_eq_bot.mpr inferInstance])
     ((Module.annihilator R R).ringJacobson_le_jacobson hx)
 
-/-- **A general hyperplane section of a two-dimensional ring has dimension one.**
-In a Noetherian ring `R` of Krull dimension two, the quotient by an element `f` of the Jacobson
-radical outside every minimal prime has dimension one:
-`ringKrullDim_quotient_span_singleton_succ_eq_ringKrullDim_of_notMem_minimalPrimes_of_mem_jacobson`
-drops the dimension by one along such an `f`. In a Noetherian local ring `(R, 𝔪)` this applies to
-every non-zero-divisor `f ∈ 𝔪`, an element of a minimal prime being a zero divisor, and the
-quotient is then a curve. A nonzero element of a local domain is a non-zero-divisor, so in a local
-domain a nonzero `f ∈ 𝔪` does so; in particular a parameter `f ∈ 𝔪 \ 𝔪²` of a regular local ring,
-which is nonzero, does so, and for a regular local ring this is the local form of the fact that a
-Cartier divisor on a regular surface is cut out by a single equation. -/
+/-- *A general hyperplane section of a two-dimensional ring has dimension one.* In a Noetherian ring
+{lean}`R` of Krull dimension two, the quotient by an element {lean}`f` of the Jacobson radical
+outside every minimal prime has dimension one:
+{name}`ringKrullDim_quotient_span_singleton_succ_eq_ringKrullDim_of_notMem_minimalPrimes_of_mem_jacobson`
+drops the dimension by one along such an {lean}`f`. In a Noetherian local ring $`(R, \mathfrak{m})`
+this applies to every non-zero-divisor $`f \in \mathfrak{m}`, an element of a minimal prime being a
+zero divisor, and the quotient is then a curve. A nonzero element of a local domain is a
+non-zero-divisor, so in a local domain a nonzero $`f \in \mathfrak{m}` does so; in particular a
+parameter $`f \in \mathfrak{m} \setminus \mathfrak{m}^2` of a regular local ring, which is nonzero,
+does so, and for a regular local ring this is the local form of the fact that a Cartier divisor on a
+regular surface is cut out by a single equation. -/
 theorem ringKrullDim_quotient_span_singleton_eq_one {R : Type*} [CommRing R] [IsNoetherianRing R]
     (hd : ringKrullDim R = 2) {f : R} (hf : f ∈ Ring.jacobson R)
     (hmin : ∀ p ∈ minimalPrimes R, f ∉ p) : ringKrullDim (R ⧸ span {f}) = 1 :=
@@ -96,8 +102,8 @@ theorem ringKrullDim_quotient_span_singleton_eq_one {R : Type*} [CommRing R] [Is
   (ringKrullDim_quotient_span_singleton_succ_eq_ringKrullDim_of_notMem_minimalPrimes_of_mem_jacobson
     hmin hf).trans (hd.trans one_add_one_eq_two.symm)
 
-/-- In a local ring, an element `x` with `dim R ⧸ (x) + 1 = dim R` lies in the maximal ideal:
-otherwise `R ⧸ (x)` is the zero ring, of dimension `⊥`. -/
+/-- In a local ring, an element {lean}`x` with $`\dim R / (x) + 1 = \dim R` lies in the maximal
+ideal: otherwise $`R / (x)` is the zero ring, of dimension {lean}`(⊥ : WithBot ℕ∞)`. -/
 theorem mem_maximalIdeal_of_ringKrullDim_quotient_span_singleton_add_one_eq {R : Type*}
     [CommRing R] [IsLocalRing R] {x : R} (hx : ringKrullDim (R ⧸ span {x}) + 1 = ringKrullDim R) :
     x ∈ maximalIdeal R := by
@@ -113,9 +119,9 @@ namespace Module
 
 open Ideal Pointwise _root_.IsLocalRing
 
-/-- Over a Noetherian ring, dividing a finite module `M` by elements `r₁, …, rₙ` of the Jacobson
-radical of its annihilator lowers the dimension of its support by at most `n`:
-`dim M ≤ dim M ⧸ (r₁, …, rₙ) M + n`. -/
+/-- Over a Noetherian ring, dividing a finite module {lean}`M` by elements $`r_1, \ldots, r_n` of
+the Jacobson radical of its annihilator lowers the dimension of its support by at most $`n`:
+$`\dim M \le \dim M / (r_1, \ldots, r_n) M + n`. -/
 @[stacks 0B52 "the second inequality, iterated"]
 theorem supportDim_le_supportDim_quotient_add_length_of_mem_jacobson {R M : Type*} [CommRing R]
     [IsNoetherianRing R] [AddCommGroup M] [Module R M] [Module.Finite R M]
@@ -136,8 +142,9 @@ theorem supportDim_le_supportDim_quotient_add_length_of_mem_jacobson {R M : Type
       LinearMap.annihilator_le_of_surjective _ (Submodule.mkQ_surjective _)
     exact ih fun r hr ↦ jacobson_mono hann (hrs r (List.mem_cons_of_mem x hr))
 
-/-- Over a Noetherian local ring, dividing a finite module by `r₁, …, rₙ ∈ 𝔪` lowers the dimension
-of its support by at most `n`: `dim M ≤ dim M ⧸ (r₁, …, rₙ) M + n`. -/
+/-- Over a Noetherian local ring, dividing a finite module by $`r_1, \ldots, r_n \in \mathfrak{m}`
+lowers the dimension of its support by at most $`n`:
+$`\dim M \le \dim M / (r_1, \ldots, r_n) M + n`. -/
 @[stacks 0B52 "the second inequality, iterated"]
 theorem supportDim_le_supportDim_quotient_add_length {R M : Type*} [CommRing R]
     [IsNoetherianRing R] [IsLocalRing R] [AddCommGroup M] [Module R M] [Module.Finite R M]
@@ -146,9 +153,9 @@ theorem supportDim_le_supportDim_quotient_add_length {R M : Type*} [CommRing R]
   supportDim_le_supportDim_quotient_add_length_of_mem_jacobson rs
     fun r hr ↦ maximalIdeal_le_jacobson _ (hrs r hr)
 
-/-- Over a Noetherian ring, an element `x` of the Jacobson radical of the annihilator of a finite
-module `M` that lowers the dimension of its support lowers it by exactly one:
-`dim M ⧸ x M + 1 = dim M`. -/
+/-- Over a Noetherian ring, an element {lean}`x` of the Jacobson radical of the annihilator of a
+finite module {lean}`M` that lowers the dimension of its support lowers it by exactly one:
+$`\dim M / x M + 1 = \dim M`. -/
 theorem supportDim_quotSMulTop_succ_eq_supportDim_of_lt {R M : Type*} [CommRing R]
     [IsNoetherianRing R] [AddCommGroup M] [Module R M] [Module.Finite R M] {x : R}
     (hx : x ∈ (annihilator R M).jacobson)
@@ -164,7 +171,7 @@ theorem supportDim_quotSMulTop_succ_eq_supportDim_of_lt {R M : Type*} [CommRing 
   | bot => simp
   | coe a => exact_mod_cast Order.add_one_le_of_lt (WithBot.coe_lt_coe.1 hlt)
 
-/-- The support of `M ⧸ r s M` is the union of the supports of `M ⧸ r M` and `M ⧸ s M`, so its
+/-- The support of $`M / r s M` is the union of the supports of $`M / r M` and $`M / s M`, so its
 dimension is the larger of their dimensions. -/
 theorem supportDim_quotSMulTop_mul {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     [Module.Finite R M] (r s : R) :
@@ -183,8 +190,8 @@ end Module
 
 namespace RingTheory.Sequence
 
-/-- Over any commutative ring, the length of an `M`-regular sequence on a finite module `M` is at
-most the dimension of the support of `M`. -/
+/-- Over any commutative ring, the length of an {lean}`M`-regular sequence on a finite module
+{lean}`M` is at most the dimension of the support of {lean}`M`. -/
 theorem IsRegular.length_le_supportDim {R : Type*} [CommRing R]
     {M : Type*} [AddCommGroup M] [Module R M] [Module.Finite R M]
     {rs : List R} (reg : IsRegular M rs) :

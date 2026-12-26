@@ -15,42 +15,47 @@ import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import Mathlib.Tactic.LinearCombination
 import TauCeti.GroupTheory.Coset.Fiber
 import TauCeti.RingTheory.Jacobson.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Units along surjective ring homomorphisms
 
 A surjective ring homomorphism whose kernel consists of nilpotent elements reflects units; the
-rings need not be commutative. Here unit reflection is Mathlib's `IsLocalHom`; neither ring is
+rings need not be commutative. Here unit reflection is Mathlib's {name}`IsLocalHom`; neither ring is
 required to be local. If the target is local, so is the source
-(`RingHom.isLocalRing_of_surjective_of_isNilpotent_ker`, and
-`RingHom.isLocalRing_of_surjective_of_isNilpotent_ker'` for a nilpotent kernel ideal).
+({forward}`RingHom.isLocalRing_of_surjective_of_isNilpotent_ker`, and
+{forward}`RingHom.isLocalRing_of_surjective_of_isNilpotent_ker'` for a nilpotent kernel ideal).
 
 Together with Mathlib's kernel containment for unit-reflecting maps, this allows unit reflection
 to propagate through inverse systems with locally nilpotent transition kernels. Elementwise
 nilpotence suffices, without a uniform exponent.
 
-A surjective map out of a semilocal ring (one with finitely many maximal ideals) is surjective
-on units. This is the semilocal counterpart of Mathlib's
-`IsLocalRing.surjective_units_map_of_local_ringHom`; it needs no unit reflection. By the Chinese
-remainder theorem a lift of a unit can be corrected by an element of the kernel so that it avoids
-every maximal ideal.
+A surjective map out of a semilocal ring (one with finitely many maximal ideals) is surjective on
+units. This is the semilocal counterpart of Mathlib's
+{name}`IsLocalRing.surjective_units_map_of_local_ringHom`; it needs no unit reflection. By the
+Chinese remainder theorem a lift of a unit can be corrected by an element of the kernel so that it
+avoids every maximal ideal.
 
-A surjective unit-reflecting map is `|ker f|`-to-one on units
-(`RingHom.natCard_units_eq_natCard_ker_mul`): the units are exactly the preimage of the units, and
-every fibre of the underlying additive map is a coset of the kernel. Applied to the matrix ring
-this counts the general linear group over `ℤ/pᵏ` from that over `𝔽_p`.
+A surjective unit-reflecting map is $`|\ker f|`-to-one on units
+({forward}`RingHom.natCard_units_eq_natCard_ker_mul`): the units are exactly the preimage of the
+units, and every fibre of the underlying additive map is a coset of the kernel. Applied to the
+matrix ring this counts the general linear group over $`\mathbb{Z}/p^k` from that over
+$`\mathbb{F}_p`.
 
-For a surjection of local rings `A → A'`, the image of the maximal ideal of `A` has radical the
-maximal ideal of `A'` (`TauCeti.IsLocalRing.radical_map_maximalIdeal_of_surjective`): the closed
-point of `Spec A'` is the only point over the closed point of `Spec A`. The quotient map
-`A → A ⧸ I` is the basic case (`TauCeti.IsLocalRing.radical_map_maximalIdeal_quotient`). For
-composable homomorphisms of local rings `A → A' → A''` with this property for `A → A'`, it holds
-for `A' → A''` exactly when it holds for `A → A''`
-(`TauCeti.IsLocalRing.radical_map_maximalIdeal_iff_of_isScalarTower`).
+For a surjection of local rings $`A \to A'`, the image of the maximal ideal of $`A` has radical the
+maximal ideal of $`A'` ({forward}`TauCeti.IsLocalRing.radical_map_maximalIdeal_of_surjective`): the
+closed point of $`\operatorname{Spec} A'` is the only point over the closed point of
+$`\operatorname{Spec} A`. The quotient map $`A \to A / I` is the basic case
+({forward}`TauCeti.IsLocalRing.radical_map_maximalIdeal_quotient`). For composable homomorphisms of
+local rings $`A \to A' \to A''` with this property for $`A \to A'`, it holds for $`A' \to A''`
+exactly when it holds for $`A \to A''`
+({forward}`TauCeti.IsLocalRing.radical_map_maximalIdeal_iff_of_isScalarTower`).
 
 A homomorphism of local rings that reaches every residue class of its target is local
-(`IsLocalHom.of_forall_exists_sub_mem_maximalIdeal`): its composite with the residue map is a
-surjection onto a field, whose kernel can only be the maximal ideal.
+({forward}`IsLocalHom.of_forall_exists_sub_mem_maximalIdeal`): its composite with the residue map is
+a surjection onto a field, whose kernel can only be the maximal ideal.
 -/
 
 public section
@@ -59,8 +64,8 @@ namespace RingHom
 
 /-- A surjective ring homomorphism with elementwise nilpotent kernel reflects units.
 No uniform nilpotence exponent is required, and the rings need not be commutative: the kernel lies
-in the Jacobson radical (`TauCeti.Ring.mem_jacobson_of_forall_isNilpotent_mul`), so
-`TauCeti.Ring.isLocalHom_of_ker_le_jacobson` applies. -/
+in the Jacobson radical ({name}`TauCeti.Ring.mem_jacobson_of_forall_isNilpotent_mul`), so
+{name}`TauCeti.Ring.isLocalHom_of_ker_le_jacobson` applies. -/
 theorem isLocalHom_of_surjective_of_isNilpotent_ker {R S : Type*} [Ring R] [Ring S] (f : R →+* S)
     (hf : Function.Surjective f) (hnil : ∀ x, f x = 0 → IsNilpotent x) :
     IsLocalHom f :=
@@ -70,7 +75,7 @@ theorem isLocalHom_of_surjective_of_isNilpotent_ker {R S : Type*} [Ring R] [Ring
 
 /-- A ring with a surjective homomorphism onto a local ring whose kernel consists of nilpotent
 elements is local. For instance, a ring is local when it surjects onto a field with nilpotent
-kernel; that kernel is then its maximal ideal (`IsLocalRing.ker_eq_maximalIdeal`). -/
+kernel; that kernel is then its maximal ideal ({name}`IsLocalRing.ker_eq_maximalIdeal`). -/
 theorem isLocalRing_of_surjective_of_isNilpotent_ker {R S : Type*} [Ring R] [Ring S]
     [IsLocalRing S] (f : R →+* S) (hf : Function.Surjective f)
     (hnil : ∀ x, f x = 0 → IsNilpotent x) : IsLocalRing R :=
@@ -78,8 +83,8 @@ theorem isLocalRing_of_surjective_of_isNilpotent_ker {R S : Type*} [Ring R] [Rin
   f.domain_isLocalRing
 
 /-- A ring with a surjective homomorphism onto a local ring whose kernel is a nilpotent ideal is
-local. This is `RingHom.isLocalRing_of_surjective_of_isNilpotent_ker` with a uniform nilpotence
-exponent for the kernel. -/
+local. This is {name}`RingHom.isLocalRing_of_surjective_of_isNilpotent_ker` with a uniform
+nilpotence exponent for the kernel. -/
 theorem isLocalRing_of_surjective_of_isNilpotent_ker' {R S : Type*} [Ring R] [Ring S]
     [IsLocalRing S] (f : R →+* S) (hf : Function.Surjective f) (hnil : IsNilpotent (ker f)) :
     IsLocalRing R :=
@@ -122,10 +127,11 @@ theorem surjective_units_map_of_surjective [_root_.Finite (MaximalSpectrum R)] (
   have hfb : f b = 1 := by simpa [mem_ker.mp hk] using congrArg f hkb
   exact ⟨hunit.unit, Units.ext (by simp [ha, hfb, mem_ker.mp hk])⟩
 
-/-- **Units along a surjective local homomorphism.** If `f : R →+* S` is surjective and reflects
-units, then `|Rˣ| = |ker f| · |Sˣ|`: the units of `R` are the preimage of the units of `S`, and
-each fibre of `f` is a coset of its kernel. The rings need not be commutative, so this applies to
-matrix rings. As an identity of `Nat.card`s it also holds when the rings are infinite. -/
+/-- *Units along a surjective local homomorphism.* If {lean}`f : R →+* S` is surjective and reflects
+units, then $`|R^x| = |\ker f| \cdot |S^x|`: the units of {lean}`R` are the preimage of the units of
+{lean}`S`, and each fibre of {lean}`f` is a coset of its kernel. The rings need not be commutative,
+so this applies to matrix rings. As an identity of {name}`Nat.card`s it also holds when the rings
+are infinite. -/
 theorem natCard_units_eq_natCard_ker_mul {R S : Type*} [Ring R] [Ring S] (f : R →+* S)
     [IsLocalHom f] (hf : Function.Surjective f) :
     Nat.card Rˣ = Nat.card (ker f) * Nat.card Sˣ := by
@@ -145,16 +151,16 @@ namespace TauCeti.IsLocalRing
 variable {A A' : Type*} [CommRing A] [IsLocalRing A] [CommRing A'] [IsLocalRing A']
   [Algebra A A']
 
-/-- For a surjection of local rings `A → A'`, the closed point is the only point of `Spec A'`
-over the closed point of `Spec A`. -/
+/-- For a surjection of local rings $`A \to A'`, the closed point is the only point of
+$`\operatorname{Spec} A'` over the closed point of $`\operatorname{Spec} A`. -/
 theorem radical_map_maximalIdeal_of_surjective (hf : Function.Surjective (algebraMap A A')) :
     ((IsLocalRing.maximalIdeal A).map (algebraMap A A')).radical =
       IsLocalRing.maximalIdeal A' := by
   rw [IsLocalRing.map_maximalIdeal_of_surjective _ hf]
   exact (IsLocalRing.maximalIdeal.isMaximal _).isPrime.radical
 
-/-- For an ideal `I` of `A` with `A ⧸ I` local, the closed point is the only point of
-`Spec (A ⧸ I)` over the closed point of `Spec A`. -/
+/-- For an ideal {lean}`I` of {lean}`A` with $`A / I` local, the closed point is the only point of
+$`\operatorname{Spec} (A / I)` over the closed point of $`\operatorname{Spec} A`. -/
 theorem radical_map_maximalIdeal_quotient (I : Ideal A) [IsLocalRing (A ⧸ I)] :
     ((IsLocalRing.maximalIdeal A).map (algebraMap A (A ⧸ I))).radical =
       IsLocalRing.maximalIdeal (A ⧸ I) :=
@@ -162,10 +168,11 @@ theorem radical_map_maximalIdeal_quotient (I : Ideal A) [IsLocalRing (A ⧸ I)] 
     rw [Ideal.Quotient.algebraMap_eq]
     exact Ideal.Quotient.mk_surjective)
 
-/-- Let `A → A' → A''` be homomorphisms of local rings such that the closed point is the only
-point of `Spec A'` over the closed point of `Spec A`. Then the closed point is the only point of
-`Spec A''` over the closed point of `Spec A'` if and only if it is the only point of `Spec A''`
-over the closed point of `Spec A`. -/
+/-- Let $`A \to A' \to A''` be homomorphisms of local rings such that the closed point is the only
+point of $`\operatorname{Spec} A'` over the closed point of $`\operatorname{Spec} A`. Then the
+closed point is the only point of $`\operatorname{Spec} A''` over the closed point of
+$`\operatorname{Spec} A'` if and only if it is the only point of $`\operatorname{Spec} A''` over the
+closed point of $`\operatorname{Spec} A`. -/
 theorem radical_map_maximalIdeal_iff_of_isScalarTower {A'' : Type*} [CommRing A'']
     [IsLocalRing A''] [Algebra A' A''] [Algebra A A''] [IsScalarTower A A' A'']
     (h : ((IsLocalRing.maximalIdeal A).map (algebraMap A A')).radical =

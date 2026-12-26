@@ -12,58 +12,67 @@ import Mathlib.Algebra.GroupWithZero.Units.Lemmas
 import Mathlib.LinearAlgebra.Prod
 import Mathlib.Tactic.Ring
 import TauCeti.GroupTheory.GroupAction.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vectors satisfying the Newton and Hodge equations
 
-Let `K` be a field with a ring endomorphism `σ`, let `Φ : V →ₛₗ[σ] V` be a `σ`-semilinear map of
-`K`-vector spaces, let `F` be a decreasing `ℤ`-indexed filtration of `V`, and let `π ∈ K`. For a
-period `s` and an integer `k`, the set `Φ.newtonHodgeVectors F π s k` consists of the nonzero
-vectors `v` satisfying
+Let $`K` be a field with a ring endomorphism $`\sigma`, let $`\Phi : V \to V` be a
+$`\sigma`-semilinear map of $`K`-vector spaces, let $`F` be a decreasing $`\mathbb{Z}`-indexed
+filtration of $`V`, and let $`\pi \in K`. For a period $`s` and an integer $`k`, the set
+$`\operatorname{newtonHodgeVectors}(\Phi, F, \pi, s, k)` consists of the nonzero vectors $`v`
+satisfying
 
-* the *Newton equation* `Φ ^ s v = π ^ k • v`, and
-* the *Hodge equation* `∑_{i < s} deg_F (Φ ^ i v) = k`, where `deg_F` is the filtration jump
-  `TauCeti.filtrationJump F`; the left side is the Birkhoff sum `birkhoffSum Φ (filtrationJump F)`.
+* the _Newton equation_ $`\Phi^s v = \pi^k \cdot v`, and
+* the _Hodge equation_ $`\sum_{i < s} \deg_F(\Phi^i v) = k`, where $`\deg_F` is the filtration jump
+  {name}`TauCeti.filtrationJump` of $`F`; the left side is the Birkhoff sum
+  $`\operatorname{birkhoffSum}(\Phi, \operatorname{filtrationJump}(F))`.
 
-In the motivating case of Gleason, Lim and Xu and of Chen, `L` is the completion of the maximal
-unramified extension of `ℚ_p`, `G` is a connected reductive group over `ℚ_p`, `b ∈ G(L)` is decent
-of period `s` (so `b` and its Newton cocharacter `ν_b` are defined over the unramified extension
-`ℚ_{p^s}`, and `(b σ) ^ s = (s ν_b)(p) σ ^ s`), `ρ : G → GL(V)` is a representation and `μ` a
-cocharacter of `G` over a finite extension `K'` of `L`. Then `K` is `ℚ_{p^s}`, `σ` its Frobenius,
-`V` stands for `V ⊗ ℚ_{p^s}`, `Φ = ρ(b) σ` and `π = p`. Since `σ ^ s` is the identity of
-`ℚ_{p^s}`, decency says that `Φ ^ s` is the Newton operator `ρ((s ν_b)(p))` on
-`V ⊗ ℚ_{p^s}` (`LinearMap.mem_newtonHodgeVectors_iff_of_iterate_eq`). The filtration is the trace
-`V ⊗ ℚ_{p^s} ∩ Fil^i_μ (V ⊗ K')` of the `μ`-filtration, so that the jumps are those computed in
-`V ⊗ K'` (`LinearMap.mem_newtonHodgeVectors_comap_iff`). The sets `V^{s,k}_{b,μ}` obtained in this
-way are the vectors through which Chen's criterion describes the crystalline monodromy group of
-an admissible pair `(b, μ)`, as the common stabilizer of the lines they span.
+In the motivating case of Gleason, Lim and Xu and of Chen, $`L` is the completion of the maximal
+unramified extension of $`\mathbb{Q}_p`, $`G` is a connected reductive group over $`\mathbb{Q}_p`,
+$`b \in G(L)` is decent of period $`s` (so $`b` and its Newton cocharacter $`\nu_b` are defined over
+the unramified extension $`\mathbb{Q}_{p^s}`, and $`(b \sigma)^s = (s \nu_b)(p) \sigma^s`),
+$`\rho : G \to \operatorname{GL}(V)` is a representation and $`\mu` a cocharacter of $`G` over a
+finite extension $`K'` of $`L`. Then $`K` is $`\mathbb{Q}_{p^s}`, $`\sigma` its Frobenius, $`V`
+stands for $`V \otimes \mathbb{Q}_{p^s}`, $`\Phi = \rho(b) \sigma` and $`\pi = p`. Since $`\sigma^s`
+is the identity of $`\mathbb{Q}_{p^s}`, decency says that $`\Phi^s` is the Newton operator
+$`\rho((s \nu_b)(p))` on $`V \otimes \mathbb{Q}_{p^s}`
+({forward}`LinearMap.mem_newtonHodgeVectors_iff_of_iterate_eq`). The filtration is the trace
+$`V \otimes \mathbb{Q}_{p^s} \cap \operatorname{Fil}^i_\mu(V \otimes K')` of the $`\mu`-filtration,
+so that the jumps are those computed in $`V \otimes K'`
+({forward}`LinearMap.mem_newtonHodgeVectors_comap_iff`). The sets $`V^{s,k}_{b,\mu}` obtained in
+this way are the vectors through which Chen's criterion describes the crystalline monodromy group of
+an admissible pair $`(b, \mu)`, as the common stabilizer of the lines they span.
 
-The zero vector satisfies the Newton equation for every `k` but has no jump, so it is excluded,
-and the sets are therefore not subspaces. Their union over `k` is not closed under addition either:
-for `b = diag(p, 1)` in `GL₂`, `s = 1` and the filtration with `Fil¹ = K e₁`, the vectors `e₁` and
-`e₂` lie in `V^{1,1}` and `V^{1,0}`, while `e₁ + e₂` lies in no `V^{1,k}` (see the examples at the
-end of the file).
+The zero vector satisfies the Newton equation for every $`k` but has no jump, so it is excluded, and
+the sets are therefore not subspaces. Their union over $`k` is not closed under addition either: for
+$`b = \operatorname{diag}(p, 1)` in $`\operatorname{GL}_2`, $`s = 1` and the filtration with
+$`\operatorname{Fil}^1 = K e_1`, the vectors $`e_1` and $`e_2` lie in $`V^{1,1}` and $`V^{1,0}`,
+while $`e_1 + e_2` lies in no $`V^{1,k}` (see the examples at the end of the file).
 
 ## Main definitions
 
-* `LinearMap.newtonHodgeVectors Φ F π s k`: the nonzero `v` with `Φ ^ s v = π ^ k • v` and
-  `∑_{i < s} deg_F (Φ ^ i v) = k`.
+* $`\operatorname{newtonHodgeVectors}(\Phi, F, \pi, s, k)`: the nonzero $`v` with
+  $`\Phi^s v = \pi^k \cdot v` and $`\sum_{i < s} \deg_F(\Phi^i v) = k`.
 
 ## Main results
 
-* `LinearMap.mem_newtonHodgeVectors`: the membership criterion.
-* `LinearMap.mem_newtonHodgeVectors_iff_of_iterate_eq`: the Newton equation through a Newton
-  operator `N` with `Φ ^ s = N`.
-* `LinearMap.mem_newtonHodgeVectors_comap_iff`: for a filtration pulled back from a scalar
+* {forward}`LinearMap.mem_newtonHodgeVectors`: the membership criterion.
+* {forward}`LinearMap.mem_newtonHodgeVectors_iff_of_iterate_eq`: the Newton equation through a
+  Newton operator $`N` with $`\Phi^s = N`.
+* {forward}`LinearMap.mem_newtonHodgeVectors_comap_iff`: for a filtration pulled back from a scalar
   extension, the Hodge equation in terms of the jumps there.
-* `LinearMap.smul_mem_newtonHodgeVectors_iff`: multiplication by a nonzero scalar fixed by
-  `σ ^ s` preserves membership.
-* `LinearMap.apply_mem_newtonHodgeVectors_iff`: an injective map intertwining two semilinear maps
-  identifies the sets of the pulled-back filtration with those of the target.
-* `LinearMap.birkhoffSum_filtrationJump_mul`, `LinearMap.mem_newtonHodgeVectors_mul`: the period
-  `s` may be replaced by a multiple `s * m`, with `k` replaced by `k * m`.
-* `LinearMap.mem_newtonHodgeVectors_iff_of_filtrationJump_eq`: for a filtration with a single jump
-  `h`, the Hodge equation reads `s * h = k`.
+* {forward}`LinearMap.smul_mem_newtonHodgeVectors_iff`: multiplication by a nonzero scalar fixed by
+  $`\sigma^s` preserves membership.
+* {forward}`LinearMap.apply_mem_newtonHodgeVectors_iff`: an injective map intertwining two
+  semilinear maps identifies the sets of the pulled-back filtration with those of the target.
+* {forward}`LinearMap.birkhoffSum_filtrationJump_mul`,
+  {forward}`LinearMap.mem_newtonHodgeVectors_mul`: the period $`s` may be replaced by a multiple
+  $`s \cdot m`, with $`k` replaced by $`k \cdot m`.
+* {forward}`LinearMap.mem_newtonHodgeVectors_iff_of_filtrationJump_eq`: for a filtration with a
+  single jump $`h`, the Hodge equation reads $`s \cdot h = k`.
 
 ## References
 
@@ -82,11 +91,12 @@ namespace LinearMap
 variable {K V V' : Type*} [Field K] [AddCommGroup V] [Module K V] [AddCommGroup V'] [Module K V']
   {σ : K →+* K}
 
-/-- The vectors satisfying the **Newton and Hodge equations** for a `σ`-semilinear map `Φ`, a
-filtration `F`, a scalar `π`, a period `s` and an integer `k`: the nonzero `v` with
-`Φ ^ s v = π ^ k • v` and `∑_{i < s} deg_F (Φ ^ i v) = k`, where `deg_F` is the filtration jump
-`TauCeti.filtrationJump F`. For `Φ = ρ(b) σ` with `b` decent of period `s`, `π = p` and the trace
-of the `μ`-filtration, this is the set `V^{s,k}_{b,μ}` of Gleason, Lim and Xu. -/
+/-- The vectors satisfying the *Newton and Hodge equations* for a {lean}`σ`-semilinear map
+{lean}`Φ`, a filtration {lean}`F`, a scalar {lean}`π`, a period {lean}`s` and an integer {lean}`k`:
+the nonzero $`v` with $`\Phi^s v = \pi^k \cdot v` and $`\sum_{i < s} \deg_F(\Phi^i v) = k`, where
+$`\deg_F` is the filtration jump {lean}`TauCeti.filtrationJump F`. For $`\Phi = \rho(b) \sigma` with
+$`b` decent of period {lean}`s`, $`\pi = p` and the trace of the $`\mu`-filtration, this is the set
+$`V^{s,k}_{b,\mu}` of Gleason, Lim and Xu. -/
 def newtonHodgeVectors (Φ : V →ₛₗ[σ] V) (F : ℤ → Submodule K V) (π : K) (s : ℕ) (k : ℤ) :
     Set V :=
   {v | v ≠ 0 ∧ Φ^[s] v = π ^ k • v ∧ birkhoffSum Φ (filtrationJump F) s v = k}
@@ -94,8 +104,8 @@ def newtonHodgeVectors (Φ : V →ₛₗ[σ] V) (F : ℤ → Submodule K V) (π 
 variable {Φ : V →ₛₗ[σ] V} {Φ' : V' →ₛₗ[σ] V'} {F : ℤ → Submodule K V}
   {F' : ℤ → Submodule K V'} {π c : K} {s : ℕ} {k : ℤ} {v : V}
 
-/-- A vector satisfies the Newton and Hodge equations when it is nonzero, `Φ ^ s v = π ^ k • v`,
-and the degree sum `∑_{i < s} deg_F (Φ ^ i v)` is `k`. -/
+/-- A vector satisfies the Newton and Hodge equations when it is nonzero,
+$`\Phi^s v = \pi^k \cdot v`, and the degree sum $`\sum_{i < s} \deg_F(\Phi^i v)` is {lean}`k`. -/
 @[simp]
 theorem mem_newtonHodgeVectors :
     v ∈ Φ.newtonHodgeVectors F π s k ↔
@@ -110,15 +120,17 @@ theorem ne_zero_of_mem_newtonHodgeVectors (hv : v ∈ Φ.newtonHodgeVectors F π
 theorem zero_notMem_newtonHodgeVectors : (0 : V) ∉ Φ.newtonHodgeVectors F π s k :=
   fun h ↦ h.1 rfl
 
-/-- If `Φ ^ s` agrees with a map `N`, such as the Newton operator `ρ((s ν_b)(p))` for `b` decent
-of period `s`, the Newton equation is the eigenvalue equation `N v = π ^ k • v`. -/
+/-- If $`\Phi^s` agrees with a map {lean}`N`, such as the Newton operator $`\rho((s \nu_b)(p))` for
+$`b` decent of period {lean}`s`, the Newton equation is the eigenvalue equation
+{lean}`N v = π ^ k • v`. -/
 theorem mem_newtonHodgeVectors_iff_of_iterate_eq {N : V → V} (hN : ∀ x, Φ^[s] x = N x) :
     v ∈ Φ.newtonHodgeVectors F π s k ↔
       v ≠ 0 ∧ N v = π ^ k • v ∧ birkhoffSum Φ (filtrationJump F) s v = k := by
   rw [mem_newtonHodgeVectors, hN]
 
-/-- For the trace on `V` of a filtration `G` of a scalar extension `ι : V → W`, the Hodge equation
-asks that the jumps of the vectors `ι (Φ ^ i v)` for `G`, for `i < s`, sum to `k`. -/
+/-- For the trace on {lean}`V` of a filtration {lean}`G` of a scalar extension $`\iota : V \to W`,
+the Hodge equation asks that the jumps of the vectors $`\iota(\Phi^i v)` for {lean}`G`, for
+$`i < s`, sum to {lean}`k`. -/
 theorem mem_newtonHodgeVectors_comap_iff {L W : Type*} [Semiring L] [AddCommMonoid W]
     [Module L W] {τ : K →+* L} (ι : V →ₛₗ[τ] W) (G : ℤ → Submodule L W) :
     v ∈ Φ.newtonHodgeVectors (fun i ↦ (G i).comap ι) π s k ↔
@@ -126,8 +138,8 @@ theorem mem_newtonHodgeVectors_comap_iff {L W : Type*} [Semiring L] [AddCommMono
         ∑ i ∈ Finset.range s, filtrationJump G (ι (Φ^[i] v)) = k := by
   simp only [mem_newtonHodgeVectors, birkhoffSum, filtrationJump_comap]
 
-/-- Multiplying a vector by a nonzero scalar does not change its degree sums: the `i`-th iterate
-is multiplied by the nonzero scalar `σ ^ i c`. -/
+/-- Multiplying a vector by a nonzero scalar does not change its degree sums: the $`i`-th iterate
+is multiplied by the nonzero scalar $`\sigma^i c`. -/
 theorem birkhoffSum_filtrationJump_smul (hc : c ≠ 0) (n : ℕ) (x : V) :
     birkhoffSum Φ (filtrationJump F) n (c • x) = birkhoffSum Φ (filtrationJump F) n x := by
   refine Finset.sum_congr rfl fun i _ ↦ ?_
@@ -136,8 +148,9 @@ theorem birkhoffSum_filtrationJump_smul (hc : c ≠ 0) (n : ℕ) (x : V) :
     exact (map_ne_zero _).2 hc
   rw [iterate_map_smulₛₗ, filtrationJump_smul hσc]
 
-/-- Multiplication by a nonzero scalar fixed by `σ ^ s`, such as an element of `ℚ_{p^s}ˣ` with `σ`
-the Frobenius of `ℚ_{p^s}`, preserves the Newton and Hodge equations. -/
+/-- Multiplication by a nonzero scalar fixed by $`\sigma^s`, such as an element of
+$`\mathbb{Q}_{p^s}^x` with {lean}`σ` the Frobenius of $`\mathbb{Q}_{p^s}`, preserves the Newton and
+Hodge equations. -/
 theorem smul_mem_newtonHodgeVectors_iff (hc : c ≠ 0) (hσc : σ^[s] c = c) :
     c • v ∈ Φ.newtonHodgeVectors F π s k ↔ v ∈ Φ.newtonHodgeVectors F π s k := by
   have hu := IsUnit.mk0 c hc
@@ -146,9 +159,9 @@ theorem smul_mem_newtonHodgeVectors_iff (hc : c ≠ 0) (hσc : σ^[s] c = c) :
     exact hu.smul_left_cancel
   simp only [mem_newtonHodgeVectors, ne_eq, hu.smul_eq_zero, hN, birkhoffSum_filtrationJump_smul hc]
 
-/-- A linear map `f` intertwining `Φ` and `Φ'` carries a vector satisfying the Newton and Hodge
-equations for the pulled-back filtration `fun i ↦ (F' i).comap f` to one satisfying them for `F'`,
-provided its image is nonzero. -/
+/-- A linear map {lean}`f` intertwining {lean}`Φ` and {lean}`Φ'` carries a vector satisfying the
+Newton and Hodge equations for the pulled-back filtration {lean}`fun i ↦ (F' i).comap f` to one
+satisfying them for {lean}`F'`, provided its image is nonzero. -/
 theorem apply_mem_newtonHodgeVectors {f : V →ₗ[K] V'} (hf : Function.Semiconj f Φ Φ')
     (hv : v ∈ Φ.newtonHodgeVectors (fun i ↦ (F' i).comap f) π s k) (hfv : f v ≠ 0) :
     f v ∈ Φ'.newtonHodgeVectors F' π s k := by
@@ -156,10 +169,11 @@ theorem apply_mem_newtonHodgeVectors {f : V →ₗ[K] V'} (hf : Function.Semicon
   rw [filtrationJump_comap_eq_comp, hf.birkhoffSum_comp] at hH
   exact ⟨hfv, by rw [← hf.iterate_right s, hN, map_smul], hH⟩
 
-/-- An injective linear map `f` intertwining `Φ` and `Φ'` identifies the vectors satisfying the
-Newton and Hodge equations for the pulled-back filtration `fun i ↦ (F' i).comap f` with those
-for `F'` in its image. For instance, for `σ`-conjugation by an element `g` of `G(ℚ_{p^s})`,
-`ρ(g)` carries the sets of `(b, g⁻¹ μ g)` onto those of `(g b σ(g)⁻¹, μ)`. -/
+/-- An injective linear map {lean}`f` intertwining {lean}`Φ` and {lean}`Φ'` identifies the vectors
+satisfying the Newton and Hodge equations for the pulled-back filtration
+{lean}`fun i ↦ (F' i).comap f` with those for {lean}`F'` in its image. For instance, for
+{lean}`σ`-conjugation by an element $`g` of $`G(\mathbb{Q}_{p^s})`, $`\rho(g)` carries the sets of
+$`(b, g^{-1} \mu g)` onto those of $`(g b \sigma(g)^{-1}, \mu)`. -/
 theorem apply_mem_newtonHodgeVectors_iff {f : V →ₗ[K] V'} (hf : Function.Semiconj f Φ Φ')
     (hinj : Function.Injective f) :
     f v ∈ Φ'.newtonHodgeVectors F' π s k ↔
@@ -169,8 +183,8 @@ theorem apply_mem_newtonHodgeVectors_iff {f : V →ₗ[K] V'} (hf : Function.Sem
   · rw [map_smul, hf.iterate_right s, hN]
   · rwa [filtrationJump_comap_eq_comp, hf.birkhoffSum_comp]
 
-/-- If `Φ ^ s` acts on `x` as a nonzero scalar, the degree sum of `x` over `s * m` steps is `m`
-times its degree sum over `s` steps. -/
+/-- If $`\Phi^s` acts on {lean}`x` as a nonzero scalar, the degree sum of {lean}`x` over
+$`s \cdot m` steps is {lean}`m` times its degree sum over {lean}`s` steps. -/
 theorem birkhoffSum_filtrationJump_mul (hc : c ≠ 0) {x : V} (hx : Φ^[s] x = c • x) (m : ℕ) :
     birkhoffSum Φ (filtrationJump F) (s * m) x = m * birkhoffSum Φ (filtrationJump F) s x := by
   induction m with
@@ -181,9 +195,9 @@ theorem birkhoffSum_filtrationJump_mul (hc : c ≠ 0) {x : V} (hx : Φ^[s] x = c
     push_cast
     ring
 
-/-- **Multiples of the period.** If `σ` fixes `π ≠ 0`, a vector satisfying the Newton and Hodge
-equations for the period `s` and the integer `k` satisfies them for the period `s * m` and the
-integer `k * m`. -/
+/-- *Multiples of the period.* If {lean}`σ` fixes $`\pi \ne 0`, a vector satisfying the Newton and
+Hodge equations for the period {lean}`s` and the integer {lean}`k` satisfies them for the period
+$`s \cdot m` and the integer $`k \cdot m`. -/
 theorem mem_newtonHodgeVectors_mul (hπ : π ≠ 0) (hσπ : σ π = π)
     (hv : v ∈ Φ.newtonHodgeVectors F π s k) (m : ℕ) :
     v ∈ Φ.newtonHodgeVectors F π (s * m) (k * m) := by
@@ -193,10 +207,10 @@ theorem mem_newtonHodgeVectors_mul (hπ : π ≠ 0) (hσπ : σ π = π)
       ← zpow_mul]
   · rw [birkhoffSum_filtrationJump_mul (zpow_ne_zero k hπ) hN, hH, mul_comm]
 
-/-- If `Φ` is injective and every nonzero vector has jump `h` for `F`, as for a filtration of a
-line, the Hodge equation reads `s * h = k`. For instance, for the rank-one object `Φ = p ^ a σ`
-the Newton equation forces `k = s * a`, so for `s > 0` the sets `V^{s,k}` are empty unless
-`h = a`. -/
+/-- If {lean}`Φ` is injective and every nonzero vector has jump {lean}`h` for {lean}`F`, as for a
+filtration of a line, the Hodge equation reads $`s \cdot h = k`. For instance, for the rank-one
+object $`\Phi = p^a \sigma` the Newton equation forces $`k = s \cdot a`, so for $`s > 0` the sets
+$`V^{s,k}` are empty unless $`h = a`. -/
 theorem mem_newtonHodgeVectors_iff_of_filtrationJump_eq (hΦ : Function.Injective Φ) {h : ℤ}
     (hF : ∀ x, x ≠ 0 → filtrationJump F x = h) :
     v ∈ Φ.newtonHodgeVectors F π s k ↔ v ≠ 0 ∧ Φ^[s] v = π ^ k • v ∧ s * h = k := by

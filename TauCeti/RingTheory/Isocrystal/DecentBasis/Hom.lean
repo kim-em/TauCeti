@@ -9,13 +9,16 @@ public import TauCeti.RingTheory.Isocrystal.DecentBasis
 import Mathlib.Tactic.ApplyAt
 import TauCeti.LinearAlgebra.Basis.LinearMap
 
+set_option doc.verso true
+
 /-!
 # Newton slopes of internal Homs
 
-For bijective semilinear maps `Φ` on `V` and `Ψ` on `W`, the Frobenius on the internal Hom
-`V →ₗ[L] W` sends `f` to `Ψ ∘ f ∘ Φ⁻¹`. Its Newton slopes are the differences between the
-slopes of `Ψ` and those of `Φ`, with multiplicity. This is the linear algebra underlying the
-slope truncation in the rational Dieudonné module of an internal Hom of divisible groups.
+For bijective semilinear maps $`\Phi` on $`V` and $`\Psi` on $`W`, the Frobenius on the internal Hom
+the space of $`L`-linear maps from $`V` to $`W` sends $`f` to $`\Psi \circ f \circ \Phi^{-1}`. Its
+Newton slopes are the differences between the slopes of $`\Psi` and those of $`\Phi`, with
+multiplicity. This is the linear algebra underlying the slope truncation in the rational Dieudonné
+module of an internal Hom of divisible groups.
 
 The result uses decent bases of the two spaces, with their periods replaced by a common
 multiple. The elementary maps between these bases form a decent basis of the internal Hom.
@@ -38,10 +41,11 @@ variable {L V W : Type*} [Field L] [AddCommGroup V] [Module L V]
   {Φ : V →ₛₗ[σ] V} {Ψ : W →ₛₗ[σ] W}
   {H : (V →ₗ[L] W) →ₛₗ[σ] (V →ₗ[L] W)}
 
-/-- **Newton slopes of an internal Hom.** If `Φ` has slopes `s` and `Ψ` has slopes `t`,
-then any semilinear map on `V →ₗ[L] W` compatible with evaluation has slopes `t j - s i`.
-For bijective `Φ` and `Ψ` this is the usual Frobenius `f ↦ Ψ ∘ f ∘ Φ⁻¹`.
-The indices are ordered as target times source, as in `Module.Basis.linearMap`. -/
+/-- *Newton slopes of an internal Hom.* If {lean}`Φ` has slopes {lean}`s` and {lean}`Ψ` has slopes
+{lean}`t`, then any semilinear map on {lean}`V →ₗ[L] W` compatible with evaluation has slopes
+$`t(j) - s(i)`. For bijective {lean}`Φ` and {lean}`Ψ` this is the usual Frobenius
+$`f \mapsto \Psi \circ f \circ \Phi^{-1}`. The indices are ordered as target times source, as in
+{name}`Module.Basis.linearMap`. -/
 theorem HasNewtonSlopes.hom {ι κ : Type*} [Finite ι] [Finite κ] {π : L}
     (hπ : π ≠ 0) (hσπ : σ π = π)
     (hH : ∀ f x, H f (Φ x) = Ψ (f x)) {s : ι → ℚ} {t : κ → ℚ}
@@ -71,8 +75,8 @@ local instance : RingHomInvPair (σ : L →+* L) (σ.symm : L →+* L) :=
 local instance : RingHomInvPair (σ.symm : L →+* L) (σ : L →+* L) :=
   RingHomInvPair.of_ringEquiv_symm σ
 
-/-- The Frobenius `f ↦ Ψ ∘ f ∘ Φ⁻¹` on the internal Hom has all target-minus-source slopes,
-with multiplicity. -/
+/-- The Frobenius $`f \mapsto \Psi \circ f \circ \Phi^{-1}` on the internal Hom has all
+target-minus-source slopes, with multiplicity. -/
 theorem HasNewtonSlopes.arrowCongr {ι κ : Type*} [Finite ι] [Finite κ] {π : L}
     {Φ : V ≃ₛₗ[(σ : L →+* L)] V} {Ψ : W ≃ₛₗ[(σ : L →+* L)] W}
     (hπ : π ≠ 0) (hσπ : σ π = π) {s : ι → ℚ} {t : κ → ℚ}

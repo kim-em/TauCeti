@@ -10,17 +10,20 @@ public import Mathlib.RingTheory.RegularLocalRing.Defs
 public import TauCeti.RingTheory.Iwasawa.PseudoNull.Basic
 import TauCeti.RingTheory.Iwasawa.PseudoNull.Depth
 import TauCeti.RingTheory.RegularLocalRing.AuslanderBuchsbaum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective dimension and pseudo-null submodules
 
-`TauCeti.Iwasawa.hasProjectiveDimensionLE_one_iff_forall_isPseudoNull_eq_bot` says that a finitely
-generated module over a two-dimensional regular local ring has projective dimension at most one
-exactly when it has no nonzero pseudo-null submodule.
+{forward}`TauCeti.Iwasawa.hasProjectiveDimensionLE_one_iff_forall_isPseudoNull_eq_bot` says that a
+finitely generated module over a two-dimensional regular local ring has projective dimension at most
+one exactly when it has no nonzero pseudo-null submodule.
 
 The criterion links the Auslander–Buchsbaum comparison
-`ModuleCat.projectiveDimension_lt_ringKrullDim_iff_depth_ne_zero` to
-`TauCeti.Iwasawa.depth_ne_zero_iff_forall_isPseudoNull_eq_bot`.
+{name}`ModuleCat.projectiveDimension_lt_ringKrullDim_iff_depth_ne_zero` to
+{name}`TauCeti.Iwasawa.depth_ne_zero_iff_forall_isPseudoNull_eq_bot`.
 -/
 
 public section

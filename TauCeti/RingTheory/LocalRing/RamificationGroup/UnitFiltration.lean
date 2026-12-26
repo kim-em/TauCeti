@@ -7,22 +7,25 @@ module
 
 public import TauCeti.RingTheory.LocalRing.RamificationGroup.Basic
 public import TauCeti.RingTheory.LocalRing.UnitFiltration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interaction between the ramification filtration and the unit filtration of a local ring
 
-Let a group `G` act by ring automorphisms on a commutative local ring `S`. This file records the
-compatibility between the ramification filtration `TauCeti.IsLocalRing.ramificationGroup G S` and
-the unit filtration `TauCeti.IsLocalRing.unitFiltration S`.
+Let a group $`G` act by ring automorphisms on a commutative local ring $`S`. This file records the
+compatibility between the ramification filtration $`\operatorname{ramificationGroup}(G, S)` and
+the unit filtration {name}`TauCeti.IsLocalRing.unitFiltration` of $`S`.
 
 ## Main results
 
-* `TauCeti.IsLocalRing.unitsMap_div_mem_unitFiltration_succ`: an element of the `i`-th
-  ramification group moves every unit of a local ring by a factor in `U_{i+1}`.
+* {forward}`TauCeti.IsLocalRing.unitsMap_div_mem_unitFiltration_succ`: an element of the $`i`-th
+  ramification group moves every unit of a local ring by a factor in $`U_{i+1}`.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §2.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §2.
 -/
 
 public section
@@ -35,8 +38,9 @@ section Action
 
 variable {G : Type*} [Group G] {S : Type*} [CommRing S] [IsLocalRing S] [MulSemiringAction G S]
 
-/-- For an element `σ` in the `i`-th ramification group of a local ring `S` and any unit `u : Sˣ`,
-the ratio `(σ • u) / u` lies one step deeper in the unit filtration, in `unitFiltration S (i + 1)`.
+/-- For an element {lean}`σ` in the {lean}`i`-th ramification group of a local ring {lean}`S` and
+any unit $`u : S^x`, the ratio $`(\sigma \cdot u) / u` lies one step deeper in the unit filtration,
+in {lean}`unitFiltration S (i + 1)`.
 -/
 theorem unitsMap_div_mem_unitFiltration_succ {i : ℕ} {σ : G}
     (hσ : σ ∈ ramificationGroup G S (i : ℤ)) (u : Sˣ) :

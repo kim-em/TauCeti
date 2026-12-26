@@ -9,52 +9,60 @@ public import TauCeti.RingTheory.GradedAlgebra.Completion
 public import TauCeti.RingTheory.LambdaRing.Graded.Basic
 public import TauCeti.RingTheory.LambdaRing.Special
 import TauCeti.Algebra.MvPolynomial.Eval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The λ-operations on the completion of a graded ring
 
-Let `A = ⨁ₙ Aₙ` be an `ℕ`-graded commutative ring, given internally by `𝒜 : ℕ → Submodule R A`
-over a commutative ring `R`, with a pre-λ structure `Λ` that is local in the degree
-(`TauCeti.PreLambdaStructure.IsDegreeLocal`): the component of degree `d` of `λᵏ x` only depends
-on the components of `x` of degree at most `d`. This holds when the positive λ-operations scale
-degrees (`TauCeti.PreLambdaStructure.isDegreeLocal_of_lambda_mem`).
+Let $`A = \bigoplus_n A_n` be an $`\mathbb{N}`-graded commutative ring, given internally by
+$`\mathcal{A} : \mathbb{N} \to \operatorname{Submodule}(R, A)` over a commutative ring $`R`, with a
+pre-λ structure $`\Lambda` that is local in the degree
+({name}`TauCeti.PreLambdaStructure.IsDegreeLocal`): the component of degree $`d` of $`\lambda^k(x)`
+only depends on the components of $`x` of degree at most $`d`. This holds when the positive
+λ-operations scale degrees ({name}`TauCeti.PreLambdaStructure.isDegreeLocal_of_lambda_mem`).
 
-Then `Λ` extends to the completion `Â = TauCeti.gradedCompletion 𝒜`, the formal sums `g = Σₙ gₙ`
-with `gₙ` in `Aₙ`: the term of degree `d` of `λᵏ g` is the component of degree `d` of
-`λᵏ (g₀ + ⋯ + g_d)` in `A`
-(`TauCeti.PreLambdaStructure.IsDegreeLocal.coeff_gradedCompletion_lambda`). It may be computed
-from any element of `A` with the same components as `g` in the degrees at most `d`. This is a
-pre-λ structure on `Â`, the comparison map from `A` is a morphism, and the term of degree `d` of
-`λᵏ g` only depends on the terms of `g` of degree at most `d`. These two properties determine the
-structure. It is special exactly when `Λ` is: each identity defining specialness can be checked
-on `N`-jets for every `N`, where it reduces to the same identity in `A` for the truncations
-`g₀ + ⋯ + g_(N-1)`; conversely `A` embeds in its completion.
+Then $`\Lambda` extends to the completion $`\hat{A}` = {name}`TauCeti.gradedCompletion` of
+$`\mathcal{A}`, the formal sums $`g = \Sigma_n g_n` with $`g_n` in $`A_n`: the term of degree $`d`
+of $`\lambda^k(g)` is the component of degree $`d` of $`\lambda^k(g_0 + \cdots + g_d)` in $`A`
+({forward}`TauCeti.PreLambdaStructure.IsDegreeLocal.coeff_gradedCompletion_lambda`). It may be
+computed from any element of $`A` with the same components as $`g` in the degrees at most $`d`. This
+is a pre-λ structure on {forward_lean}`Â`, the comparison map from $`A` is a morphism, and the term
+of degree $`d` of $`\lambda^k(g)` only depends on the terms of $`g` of degree at most $`d`. These
+two properties determine the structure. It is special exactly when $`\Lambda` is: each identity
+defining specialness can be checked on $`N`-jets for every $`N`, where it reduces to the same
+identity in $`A` for the truncations $`g_0 + \cdots + g_{N-1}`; conversely $`A` embeds in its
+completion.
 
-The ring `R` is a commutative ring rather than a semiring so that the completion, a subalgebra of
-`PowerSeries A`, is a commutative ring.
+The ring $`R` is a commutative ring rather than a semiring so that the completion, a subalgebra of
+{forward_lean}`PowerSeries A`, is a commutative ring.
 
 ## Main definitions
 
-* `TauCeti.PreLambdaStructure.IsDegreeLocal.gradedCompletion`: the pre-λ structure on the
-  completion `Â` extending a pre-λ structure on `A` that is local in the degree.
-* `TauCeti.PreLambdaStructure.IsDegreeLocal.toGradedCompletionHom`: the comparison map from `A` to
-  `Â`, as a morphism of pre-λ structures.
+* {forward}`TauCeti.PreLambdaStructure.IsDegreeLocal.gradedCompletion`: the pre-λ structure on the
+  completion {forward_lean}`Â` extending a pre-λ structure on $`A` that is local in the degree.
+* {forward}`TauCeti.PreLambdaStructure.IsDegreeLocal.toGradedCompletionHom`: the comparison map from
+  $`A` to {forward_lean}`Â`, as a morphism of pre-λ structures.
 
 ## Main results
 
-* `TauCeti.PreLambdaStructure.IsDegreeLocal.coeff_gradedCompletion_lambda`: the term of degree `d`
-  of `λᵏ g` is the component of degree `d` of `λᵏ (g₀ + ⋯ + g_d)`.
-* `TauCeti.PreLambdaStructure.IsDegreeLocal.jet_gradedCompletion_lambda`: the `N`-jet of `λᵏ g` is
-  that of `λᵏ a`, for any `a` in `A` whose image has the same `N`-jet as `g`.
-* `TauCeti.PreLambdaStructure.IsDegreeLocal.gradedCompletion_lambda_toGradedCompletion`: the
-  λ-operations of the completion extend those of `A`.
-* `TauCeti.PreLambdaStructure.IsDegreeLocal.coeff_gradedCompletion_lambda_eq_of_forall_le`: the
-  term of degree `d` of `λᵏ g` only depends on the terms of `g` of degree at most `d`.
-* `TauCeti.PreLambdaStructure.IsDegreeLocal.eq_gradedCompletion`: uniqueness, among the pre-λ
-  structures on `Â` with these two properties.
-* `TauCeti.PreLambdaStructure.IsDegreeLocal.isSpecial_gradedCompletion`,
-  `TauCeti.PreLambdaStructure.IsDegreeLocal.isSpecial_gradedCompletion_iff`: the structure is
-  special exactly when `Λ` is.
+* {forward}`TauCeti.PreLambdaStructure.IsDegreeLocal.coeff_gradedCompletion_lambda`: the term of
+  degree $`d` of $`\lambda^k(g)` is the component of degree $`d` of
+  $`\lambda^k(g_0 + \cdots + g_d)`.
+* {forward}`TauCeti.PreLambdaStructure.IsDegreeLocal.jet_gradedCompletion_lambda`: the $`N`-jet of
+  $`\lambda^k(g)` is that of $`\lambda^k(a)`, for any $`a` in $`A` whose image has the same $`N`-jet
+  as $`g`.
+* {forward}`TauCeti.PreLambdaStructure.IsDegreeLocal.gradedCompletion_lambda_toGradedCompletion`:
+  the λ-operations of the completion extend those of $`A`.
+* {forward}`TauCeti.PreLambdaStructure.IsDegreeLocal.coeff_gradedCompletion_lambda_eq_of_forall_le`:
+  the term of degree $`d` of $`\lambda^k(g)` only depends on the terms of $`g` of degree at most
+  $`d`.
+* {forward}`TauCeti.PreLambdaStructure.IsDegreeLocal.eq_gradedCompletion`: uniqueness, among the
+  pre-λ structures on {forward_lean}`Â` with these two properties.
+* {forward}`TauCeti.PreLambdaStructure.IsDegreeLocal.isSpecial_gradedCompletion`,
+  {forward}`TauCeti.PreLambdaStructure.IsDegreeLocal.isSpecial_gradedCompletion_iff`: the structure
+  is special exactly when $`\Lambda` is.
 
 ## References
 
@@ -80,8 +88,8 @@ variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] {𝒜 : ℕ → S
 open gradedCompletion
 
 variable (Λ) in
-/-- The operation `λᵏ` on the completion: the term of degree `d` of `λᵏ g` is the component of
-degree `d` of `λᵏ (g₀ + ⋯ + g_d)`. -/
+/-- The operation $`\lambda^k` on the completion: the term of degree $`d` of $`\lambda^k(g)` is the
+component of degree $`d` of $`\lambda^k(g_0 + \cdots + g_d)`. -/
 private def gradedCompletionLambda (k : ℕ) (g : gradedCompletion 𝒜) : gradedCompletion 𝒜 :=
   ⟨PowerSeries.mk fun d => (decompose 𝒜 (Λ.lambda k (trunc 𝒜 (d + 1) g)) d : A),
     (mem_gradedCompletion_iff 𝒜).2 fun d => by
@@ -93,8 +101,8 @@ private theorem coeff_gradedCompletionLambda (k d : ℕ) (g : gradedCompletion �
       (decompose 𝒜 (Λ.lambda k (trunc 𝒜 (d + 1) g)) d : A) :=
   coeff_mk d fun d => (decompose 𝒜 (Λ.lambda k (trunc 𝒜 (d + 1) g)) d : A)
 
-/-- The `N`-jet of `λᵏ g` is that of `λᵏ a`, for any `a` whose image has the same `N`-jet as
-`g`. -/
+/-- The {lean}`N`-jet of $`\lambda^k(g)` is that of $`\lambda^k(a)`, for any {lean}`a` whose image
+has the same {lean}`N`-jet as {lean}`g`. -/
 private theorem jet_gradedCompletionLambda (hΛ : Λ.IsDegreeLocal 𝒜) {N : ℕ}
     {g : gradedCompletion 𝒜} {a : A} (h : jet 𝒜 N (toGradedCompletion 𝒜 a) = jet 𝒜 N g) (k : ℕ) :
     jet 𝒜 N (gradedCompletionLambda Λ k g) = jet 𝒜 N (toGradedCompletion 𝒜 (Λ.lambda k a)) := by
@@ -106,9 +114,9 @@ private theorem jet_gradedCompletionLambda (hΛ : Λ.IsDegreeLocal 𝒜) {N : �
   exact fun m hm =>
     (gradedCompletion.jet_eq_jet_iff.1 h m (hm.trans_le (Nat.succ_le_of_lt hn))).symm
 
-/-- **The pre-λ structure on the completion of a graded ring**: the term of degree `d` of `λᵏ g`
-is the component of degree `d` of `λᵏ (g₀ + ⋯ + g_d)`, for a pre-λ structure on the graded ring
-that is local in the degree. -/
+/-- *The pre-λ structure on the completion of a graded ring*: the term of degree $`d` of
+$`\lambda^k(g)` is the component of degree $`d` of $`\lambda^k(g_0 + \cdots + g_d)`, for a pre-λ
+structure on the graded ring that is local in the degree. -/
 protected def IsDegreeLocal.gradedCompletion (hΛ : Λ.IsDegreeLocal 𝒜) :
     PreLambdaStructure (gradedCompletion 𝒜) where
   lambda := gradedCompletionLambda Λ
@@ -128,28 +136,28 @@ namespace IsDegreeLocal
 variable (hΛ : Λ.IsDegreeLocal 𝒜)
 include hΛ
 
-/-- **The λ-operations on the completion**: the term of degree `d` of `λᵏ g` is the component of
-degree `d` of `λᵏ (g₀ + ⋯ + g_d)`. -/
+/-- *The λ-operations on the completion*: the term of degree {lean}`d` of $`\lambda^k(g)` is the
+component of degree {lean}`d` of $`\lambda^k(g_0 + \cdots + g_d)`. -/
 theorem coeff_gradedCompletion_lambda (k d : ℕ) (g : gradedCompletion 𝒜) :
     coeff d (hΛ.gradedCompletion.lambda k g : PowerSeries A) =
       (decompose 𝒜 (Λ.lambda k (trunc 𝒜 (d + 1) g)) d : A) :=
   coeff_gradedCompletionLambda k d g
 
-/-- The `N`-jet of `λᵏ g` is that of `λᵏ a`, for any `a` in `A` whose image has the same `N`-jet as
-`g`. -/
+/-- The {lean}`N`-jet of $`\lambda^k(g)` is that of $`\lambda^k(a)`, for any {lean}`a` in {lean}`A`
+whose image has the same {lean}`N`-jet as {lean}`g`. -/
 theorem jet_gradedCompletion_lambda {N : ℕ} {g : gradedCompletion 𝒜} {a : A}
     (h : jet 𝒜 N (toGradedCompletion 𝒜 a) = jet 𝒜 N g) (k : ℕ) :
     jet 𝒜 N (hΛ.gradedCompletion.lambda k g) = jet 𝒜 N (toGradedCompletion 𝒜 (Λ.lambda k a)) :=
   jet_gradedCompletionLambda hΛ h k
 
-/-- **The λ-operations on the completion extend those of the graded ring.** -/
+/-- *The λ-operations on the completion extend those of the graded ring.* -/
 @[simp]
 theorem gradedCompletion_lambda_toGradedCompletion (k : ℕ) (a : A) :
     hΛ.gradedCompletion.lambda k (toGradedCompletion 𝒜 a) =
       toGradedCompletion 𝒜 (Λ.lambda k a) :=
   gradedCompletion.eq_of_forall_jet_eq fun _ => hΛ.jet_gradedCompletion_lambda rfl k
 
-/-- **The comparison map to the completion commutes with the λ-operations.** -/
+/-- *The comparison map to the completion commutes with the λ-operations.* -/
 def toGradedCompletionHom : PreLambdaHom Λ hΛ.gradedCompletion where
   __ := (toGradedCompletion 𝒜).toRingHom
   map_lambda' k a := (hΛ.gradedCompletion_lambda_toGradedCompletion k a).symm
@@ -158,8 +166,8 @@ def toGradedCompletionHom : PreLambdaHom Λ hΛ.gradedCompletion where
 theorem coe_toGradedCompletionHom : ⇑hΛ.toGradedCompletionHom = toGradedCompletion 𝒜 :=
   (rfl)
 
-/-- **The λ-operations on the completion are local in the degree**: the term of degree `d` of
-`λᵏ g` only depends on the terms of `g` of degree at most `d`. -/
+/-- *The λ-operations on the completion are local in the degree*: the term of degree {lean}`d` of
+$`\lambda^k(g)` only depends on the terms of {lean}`g` of degree at most {lean}`d`. -/
 theorem coeff_gradedCompletion_lambda_eq_of_forall_le {d : ℕ} {g g' : gradedCompletion 𝒜}
     (h : ∀ m ≤ d, coeff m (g : PowerSeries A) = coeff m (g' : PowerSeries A)) (k : ℕ) :
     coeff d (hΛ.gradedCompletion.lambda k g : PowerSeries A) =
@@ -171,10 +179,10 @@ theorem coeff_gradedCompletion_lambda_eq_of_forall_le {d : ℕ} {g g' : gradedCo
   rw [hΛ.jet_gradedCompletion_lambda (jet_toGradedCompletion_trunc (d + 1) g),
     hΛ.jet_gradedCompletion_lambda hg']
 
-/-- **Uniqueness of the pre-λ structure on the completion**: a pre-λ structure on the completion
-for which the comparison map from `A` commutes with the λ-operations, and in which the term of
-degree `d` of `λᵏ g` only depends on the terms of `g` of degree at most `d`, is
-`TauCeti.PreLambdaStructure.IsDegreeLocal.gradedCompletion`. -/
+/-- *Uniqueness of the pre-λ structure on the completion*: a pre-λ structure on the completion
+for which the comparison map from {lean}`A` commutes with the λ-operations, and in which the term of
+degree $`d` of $`\lambda^k(g)` only depends on the terms of $`g` of degree at most $`d`, is
+{name}`TauCeti.PreLambdaStructure.IsDegreeLocal.gradedCompletion`. -/
 theorem eq_gradedCompletion {Λ' : PreLambdaStructure (gradedCompletion 𝒜)}
     (hΛ' : ∀ k a, Λ'.lambda k (toGradedCompletion 𝒜 a) = toGradedCompletion 𝒜 (Λ.lambda k a))
     (hloc : ∀ k d (g g' : gradedCompletion 𝒜),
@@ -187,7 +195,8 @@ theorem eq_gradedCompletion {Λ' : PreLambdaStructure (gradedCompletion 𝒜)}
         (ite_eq_left (Nat.lt_succ_of_le hm))).symm,
     hΛ', coeff_gradedCompletion_lambda, coeff_toGradedCompletion]
 
-/-- The `N`-jet of `λᵏ g` is that of `λᵏ` of the image of the truncation `g₀ + ⋯ + g_(N-1)`. -/
+/-- The {lean}`N`-jet of $`\lambda^k(g)` is that of $`\lambda^k` of the image of the truncation
+$`g_0 + \cdots + g_{N-1}`. -/
 private theorem jet_gradedCompletion_lambda_toGradedCompletion_trunc (N k : ℕ)
     (g : gradedCompletion 𝒜) :
     jet 𝒜 N (hΛ.gradedCompletion.lambda k (toGradedCompletion 𝒜 (trunc 𝒜 N g))) =
@@ -195,7 +204,7 @@ private theorem jet_gradedCompletion_lambda_toGradedCompletion_trunc (N k : ℕ)
   rw [gradedCompletion_lambda_toGradedCompletion,
     hΛ.jet_gradedCompletion_lambda (jet_toGradedCompletion_trunc N g)]
 
-/-- **The pre-λ structure on the completion is special** if `Λ` is. -/
+/-- *The pre-λ structure on the completion is special* if {lean}`Λ` is. -/
 theorem isSpecial_gradedCompletion (hs : Λ.IsSpecial) : hΛ.gradedCompletion.IsSpecial where
   isLine_one := map_one hΛ.toGradedCompletionHom ▸
     hΛ.toGradedCompletionHom.map_isLine hs.isLine_one
@@ -225,7 +234,7 @@ theorem isSpecial_gradedCompletion (hs : Λ.IsSpecial) : hΛ.gradedCompletion.Is
       PreLambdaHom.map_aeval_lambda, coe_toGradedCompletionHom,
       MvPolynomial.comp_aeval_apply_int, MvPolynomial.comp_aeval_apply_int, hv]
 
-/-- **The pre-λ structure on the completion is special exactly when `Λ` is.** -/
+/-- *The pre-λ structure on the completion is special exactly when {lean}`Λ` is.* -/
 @[simp]
 theorem isSpecial_gradedCompletion_iff : hΛ.gradedCompletion.IsSpecial ↔ Λ.IsSpecial :=
   ⟨fun h => h.of_injective hΛ.toGradedCompletionHom <| by

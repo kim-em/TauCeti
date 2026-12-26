@@ -11,49 +11,55 @@ public import TauCeti.RingTheory.KrullDimension.FiniteType
 public import TauCeti.RingTheory.KrullDimension.Quotient
 import TauCeti.Data.Set.Card
 import TauCeti.RingTheory.Ideal.MinimalPrime.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimension of finitely presented algebras over a field
 
-Let `A = k[x₁, …, x_m] ⧸ (f₁, …, f_c)` be a finitely presented algebra over a field `k`. Every
-maximal ideal of `k[x₁, …, x_m]` has height `m`, and by Krull's height theorem cutting by the `c`
-relations lowers the height by at most `c`. So every maximal ideal of `A` has height at least
-`m - c`: each closed point of `Spec A` has local dimension at least the number of generators minus
-the number of relations.
+Let $`A = k[x_1, \ldots, x_m] / (f_1, \ldots, f_c)` be a finitely presented algebra over a field
+$`k`. Every maximal ideal of $`k[x_1, \ldots, x_m]` has height $`m`, and by Krull's height theorem
+cutting by the $`c` relations lowers the height by at most $`c`. So every maximal ideal of $`A` has
+height at least $`m - c`: each closed point of $`\operatorname{Spec} A` has local dimension at least
+the number of generators minus the number of relations.
 
-If moreover `dim A ≤ m - c`, so that `A` is a global complete intersection over `k`, then every
-nonzero localization `A[1/g]` still has dimension `m - c`. Indeed `A` is Jacobson, so some maximal
-ideal avoids `g`, and its height is preserved by the localization. This is the algebraic input for
-the stability of relative global complete intersections, and hence of standard syntomic algebras,
-under localization on the source.
+If moreover $`\dim A \le m - c`, so that $`A` is a global complete intersection over $`k`, then
+every nonzero localization $`A[1/g]` still has dimension $`m - c`. Indeed $`A` is Jacobson, so some
+maximal ideal avoids $`g`, and its height is preserved by the localization. This is the algebraic
+input for the stability of relative global complete intersections, and hence of standard syntomic
+algebras, under localization on the source.
 
 The same height bound gives the affine form of the dimension of a hypersurface section: in the
-spectrum of a finitely generated algebra over a field, an irreducible closed subset `Z` and an
-element `a` with `Z ∩ V(a)` nonempty satisfy `dim Z ≤ dim (Z ∩ V(a)) + 1`. Indeed `Z = V(P)` for a
-prime `P`, and a minimal prime over the image of `a` in `A ⧸ P` has height at most one.
+spectrum of a finitely generated algebra over a field, an irreducible closed subset $`Z` and an
+element $`a` with $`Z \cap V(a)` nonempty satisfy $`\dim Z \le \dim (Z \cap V(a)) + 1`. Indeed
+$`Z = V(P)` for a prime $`P`, and a minimal prime over the image of $`a` in $`A / P` has height at
+most one.
 
-Such an `A` is moreover equidimensional: for every minimal prime `Q`, the quotient `A ⧸ Q` has
-dimension `m - c`. Choose `g ∉ Q` lying in every other minimal prime. Then every prime of `A[1/g]`
-contains `Q`, so `dim A[1/g] ≤ dim (A ⧸ Q)`, while `A[1/g]` is nonzero and so has dimension `m - c`.
+Such an $`A` is moreover equidimensional: for every minimal prime $`Q`, the quotient $`A / Q` has
+dimension $`m - c`. Choose $`g \notin Q` lying in every other minimal prime. Then every prime of
+$`A[1/g]` contains $`Q`, so $`\dim A[1/g] \le \dim (A / Q)`, while $`A[1/g]` is nonzero and so has
+dimension $`m - c`.
 
 ## Main results
 
-* `TauCeti.topologicalKrullDim_le_topologicalKrullDim_inter_zeroLocus_singleton_add_one`: in the
-  spectrum of a finitely generated algebra over a field, one equation lowers the dimension of an
-  irreducible closed subset that it meets by at most one.
-* `Algebra.Presentation.dimension_le_height_of_isMaximal`: every maximal ideal of a finitely
-  presented algebra over a field has height at least the dimension `m - c` of the presentation.
-* `Algebra.Presentation.ringKrullDim_eq_of_isLocalization_away`: if `dim A ≤ m - c`, every nonzero
-  localization `A[1/g]` has Krull dimension `m - c`.
-* `Algebra.Presentation.ringKrullDim_quotient_of_mem_minimalPrimes` and
-  `Algebra.Presentation.isPureDimensional_primeSpectrum`: if `dim A ≤ m - c`, every irreducible
-  component of `Spec A` has dimension `m - c`.
+* {forward}`TauCeti.topologicalKrullDim_le_topologicalKrullDim_inter_zeroLocus_singleton_add_one`:
+  in the spectrum of a finitely generated algebra over a field, one equation lowers the dimension of
+  an irreducible closed subset that it meets by at most one.
+* {forward}`Algebra.Presentation.dimension_le_height_of_isMaximal`: every maximal ideal of a
+  finitely presented algebra over a field has height at least the dimension $`m - c` of the
+  presentation.
+* {forward}`Algebra.Presentation.ringKrullDim_eq_of_isLocalization_away`: if $`\dim A \le m - c`,
+  every nonzero localization $`A[1/g]` has Krull dimension $`m - c`.
+* {forward}`Algebra.Presentation.ringKrullDim_quotient_of_mem_minimalPrimes` and
+  {forward}`Algebra.Presentation.isPureDimensional_primeSpectrum`: if $`\dim A \le m - c`, every
+  irreducible component of $`\operatorname{Spec} A` has dimension $`m - c`.
 
 ## References
 
-* The Stacks Project, Commutative Algebra, Section *Syntomic morphisms*: global complete
+* The Stacks Project, Commutative Algebra, Section _Syntomic morphisms_: global complete
   intersections over a field, and the stability of relative global complete intersections under
-  localization `S → S_g`.
+  localization $`S \to S_g`.
 -/
 
 public section
@@ -87,9 +93,9 @@ theorem natCard_le_ringKrullDim_quotient_add_of_mem_minimalPrimes_span_range
     ringKrullDim_le_ringKrullDim_quotient_add_of_mem_minimalPrimes_span_range K hP
 
 open PrimeSpectrum Topology in
-/-- **Krull's principal ideal theorem for closed subsets.** In the spectrum of a finitely
-generated algebra over a field, cutting an irreducible closed subset `Z` by one equation `a = 0`
-lowers its dimension by at most one, provided the cut `Z ∩ V(a)` is nonempty. -/
+/-- *Krull's principal ideal theorem for closed subsets.* In the spectrum of a finitely generated
+algebra over a field, cutting an irreducible closed subset {lean}`Z` by one equation $`a = 0` lowers
+its dimension by at most one, provided the cut $`Z \cap V(a)` is nonempty. -/
 theorem topologicalKrullDim_le_topologicalKrullDim_inter_zeroLocus_singleton_add_one
     (K : Type*) [Field K] {A : Type*} [CommRing A] [Algebra K A] [Algebra.FiniteType K A]
     {Z : Set (PrimeSpectrum A)} (hZ : IsIrreducible Z) (hZc : IsClosed Z) (a : A)
@@ -136,8 +142,8 @@ namespace Algebra.Presentation
 variable {k A : Type*} [Field k] [CommRing A] [Algebra k A]
 variable {ι σ : Type*} [Finite ι] [Finite σ] (P : Presentation k A ι σ)
 
-/-- Every maximal ideal of an algebra over a field with a finite presentation by `m` generators and
-`c` relations has height at least `m - c`, the dimension of the presentation. -/
+/-- Every maximal ideal of an algebra over a field with a finite presentation by {lean}`m`
+generators and $`c` relations has height at least $`m - c`, the dimension of the presentation. -/
 theorem dimension_le_height_of_isMaximal (m : Ideal A) [m.IsMaximal] :
     (P.dimension : ℕ∞) ≤ m.height := by
   have hφ := P.algebraMap_surjective
@@ -171,9 +177,9 @@ theorem dimension_le_height_of_isMaximal (m : Ideal A) [m.IsMaximal] :
     simp only [dimension]
     omega
 
-/-- Let `A` be an algebra over a field with a finite presentation by `m` generators and `c`
-relations, such that `dim A ≤ m - c`. Then every nonzero localization `A[1/g]` has Krull dimension
-exactly `m - c`. -/
+/-- Let {lean}`A` be an algebra over a field with a finite presentation by $`m` generators and $`c`
+relations, such that $`\dim A \le m - c`. Then every nonzero localization $`A[1/g]` has Krull
+dimension exactly $`m - c`. -/
 theorem ringKrullDim_eq_of_isLocalization_away (hA : ringKrullDim A ≤ P.dimension) (g : A)
     (B : Type*) [CommRing B] [Algebra A B] [IsLocalization.Away g B] [Nontrivial B] :
     ringKrullDim B = P.dimension := by
@@ -204,9 +210,9 @@ theorem ringKrullDim_eq_of_isLocalization_away (hA : ringKrullDim A ≤ P.dimens
         rw [IsLocalization.height_map_of_disjoint (.powers g) m hdisj]
       _ ≤ ringKrullDim B := Ideal.height_le_ringKrullDim_of_isPrime
 
-/-- Let `A` be an algebra over a field with a finite presentation by `m` generators and `c`
-relations, such that `dim A ≤ m - c`. Then for every minimal prime `Q` of `A`, the quotient `A ⧸ Q`
-has Krull dimension exactly `m - c`. -/
+/-- Let {lean}`A` be an algebra over a field with a finite presentation by $`m` generators and $`c`
+relations, such that $`\dim A \le m - c`. Then for every minimal prime {lean}`Q` of {lean}`A`, the
+quotient $`A / Q` has Krull dimension exactly $`m - c`. -/
 theorem ringKrullDim_quotient_of_mem_minimalPrimes (hA : ringKrullDim A ≤ P.dimension)
     {Q : Ideal A} (hQ : Q ∈ minimalPrimes A) : ringKrullDim (A ⧸ Q) = P.dimension := by
   have := P.finitePresentation_of_isFinite
@@ -235,8 +241,9 @@ theorem ringKrullDim_quotient_of_mem_minimalPrimes (hA : ringKrullDim A ≤ P.di
   -- The image of `g` is a unit of `A[1/g]`, so it lies in no prime.
   exact q.isPrime.ne_top (Ideal.eq_top_of_isUnit_mem _ h (IsLocalization.Away.algebraMap_isUnit g))
 
-/-- Let `A` be an algebra over a field with a finite presentation by `m` generators and `c`
-relations, such that `dim A ≤ m - c`. Then `Spec A` is pure-dimensional of dimension `m - c`. -/
+/-- Let {lean}`A` be an algebra over a field with a finite presentation by $`m` generators and $`c`
+relations, such that $`\dim A \le m - c`. Then $`\operatorname{Spec} A` is pure-dimensional of
+dimension $`m - c`. -/
 theorem isPureDimensional_primeSpectrum (hA : ringKrullDim A ≤ P.dimension) :
     TauCeti.IsPureDimensional P.dimension (PrimeSpectrum A) :=
   TauCeti.isPureDimensional_primeSpectrum_iff.mpr fun _ hQ ↦

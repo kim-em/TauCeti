@@ -7,27 +7,32 @@ module
 
 public import TauCeti.RingTheory.Morita.Corner.Induction
 public import TauCeti.LinearAlgebra.Pi.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decomposing induction along a corner
 
-A matrix-unit decomposition `Be ≃ (Bf)^ι` which respects the right action of `A` induces
-`Be ⊗_A N ≃ (Bf ⊗_A N)^ι`. The forward map multiplies the first tensor factor by `gₐ`;
-the inverse multiplies by `tₐ` and sums. The equivalence is natural in `N`.
+A matrix-unit decomposition $`Be \simeq (Bf)^\iota` which respects the right action of $`A` induces
+$`Be \otimes_A N \simeq (Bf \otimes_A N)^\iota`. The forward map multiplies the first tensor factor
+by $`g_a`; the inverse multiplies by $`t_a` and sums. The equivalence is natural in $`N`.
 
-This is the tensor form of `TauCeti.piSpanSingletonLinearEquiv`. It applies, in particular,
-to induction along divided-power idempotents in quiver Hecke algebras.
+This is the tensor form of
+{name (scope := "TauCeti.RingTheory.Idempotents.DirectPower")}`TauCeti.piSpanSingletonLinearEquiv`.
+It applies, in particular, to induction along divided-power idempotents in quiver Hecke algebras.
 
-Similarly, a split complex `Be₀ → Be₁ → Be₂` of principal left ideals, given by right
-multiplication by elements `a₀`, `a₁` with contracting homotopy `b₀`, `b₁` intertwining the
-three maps `A → eₖBeₖ`, induces `Be₀ ⊗_A N × Be₂ ⊗_A N ≃ Be₁ ⊗_A N`
-(`IsIdempotentElem.Induction.prodEquiv`), the tensor form of
-`TauCeti.prodSpanSingletonLinearEquiv`. It applies to the Serre decomposition of quiver Hecke
-algebras.
+Similarly, a split complex $`Be_0 \to Be_1 \to Be_2` of principal left ideals, given by right
+multiplication by elements $`a_0`, $`a_1` with contracting homotopy $`b_0`, $`b_1` intertwining the
+three maps $`A \to e_k B e_k`, induces
+$`Be_0 \otimes_A N \times Be_2 \otimes_A N \simeq Be_1 \otimes_A N`
+({forward}`IsIdempotentElem.Induction.prodEquiv`), the tensor form of
+{name (scope := "TauCeti.RingTheory.Idempotents.Splitting")}`TauCeti.prodSpanSingletonLinearEquiv`.
+It applies to the Serre decomposition of quiver Hecke algebras.
 
 ## References
 
-* T. Y. Lam, *A First Course in Noncommutative Rings*, 2nd ed., §21.
+* T. Y. Lam, _A First Course in Noncommutative Rings_, 2nd ed., §21.
 -/
 
 public section
@@ -81,7 +86,7 @@ variable {he hf φ ψ} {ι : Type*} [Fintype ι] [DecidableEq ι] {g t : ι → 
   (hcomm : ∀ a x, t a * (φ x).val = (ψ x).val * t a)
 
 include htg hgt hcomm in
-/-- In a matrix-unit splitting, intertwining by the `tₐ` implies intertwining by the `gₐ`. -/
+/-- In a matrix-unit splitting, intertwining by the $`t_a` implies intertwining by the $`g_a`. -/
 theorem corner_val_mul_eq_mul_corner_val_of_sum_mul_eq (a : ι) (x : A) :
     (φ x).val * g a = g a * (ψ x).val := by
   calc
@@ -99,8 +104,8 @@ theorem corner_val_mul_eq_mul_corner_val_of_sum_mul_eq (a : ι) (x : A) :
         hf.corner_val_mul]
 
 include htg hgt hcomm in
-/-- The maps `b ⊗ n ↦ bgₐ ⊗ n` and `b ⊗ n ↦ btₐ ⊗ n` of a matrix-unit splitting decompose the
-induced module into a finite product. -/
+/-- The maps $`b \otimes n \mapsto bg_a \otimes n` and $`b \otimes n \mapsto bt_a \otimes n` of a
+matrix-unit splitting decompose the induced module into a finite product. -/
 theorem isPiDecomposition_mapCorner :
     LinearMap.IsPiDecomposition (R := B) (A := fun _ : ι ↦ hf.Induction ψ N)
       (fun a ↦ mapCorner hf ψ he φ (t a) fun x ↦ (hcomm a x).symm)
@@ -122,8 +127,8 @@ theorem isPiDecomposition_mapCorner :
     _ = tmul he φ 1 n := by rw [← Finset.sum_smul, hgt, smul_tmul, mul_one, tmul_self]
 
 /-- A matrix-unit splitting of the inducing idempotent gives a finite direct-power
-splitting of every induced module. The maps are `b ⊗ n ↦ (bgₐ ⊗ n)ₐ` and
-`(bₐ ⊗ nₐ)ₐ ↦ ∑ₐ bₐtₐ ⊗ nₐ`. -/
+splitting of every induced module. The maps are $`b \otimes n \mapsto (bg_a \otimes n)_a` and
+$`(b_a \otimes n_a)_a \mapsto \sum_a b_a t_a \otimes n_a`. -/
 def piEquiv : he.Induction φ N ≃ₗ[B] (ι → hf.Induction ψ N) :=
   LinearEquiv.ofPiDecomposition (isPiDecomposition_mapCorner htg hgt hcomm)
 
@@ -160,11 +165,13 @@ variable {e₀ e₁ e₂ a₀ b₀ a₁ b₁ : B} {he₀ : IsIdempotentElem e₀
   (hb₁ : ∀ x, (φ₂ x).val * b₁ = b₁ * (φ₁ x).val)
 
 include h₀ h₂ h₁ ha hb in
-/-- **Splitting an induced module along a split complex.** If right multiplication by `a₀`, `a₁`
-is a complex `Be₀ → Be₁ → Be₂` with contracting homotopy `b₀`, `b₁` (`a₀ b₀ = e₀`,
-`b₁ a₁ = e₂`, `b₀ a₀ + a₁ b₁ = e₁`, `a₀ a₁ = 0`, `b₁ b₀ = 0`), and `a₀`, `b₁` intertwine
-the maps `φₖ : A → eₖBeₖ`, then `(x, z) ↦ x a₀ + z b₁` is an isomorphism
-`Be₀ ⊗_A N × Be₂ ⊗_A N ≃ Be₁ ⊗_A N`, with inverse `w ↦ (w b₀, w a₁)`. -/
+/-- *Splitting an induced module along a split complex.* If right multiplication by {lean}`a₀`,
+{lean}`a₁` is a complex $`Be_0 \to Be_1 \to Be_2` with contracting homotopy {lean}`b₀`, {lean}`b₁`
+($`a_0 b_0 = e_0`, $`b_1 a_1 = e_2`, $`b_0 a_0 + a_1 b_1 = e_1`, $`a_0 a_1 = 0`, $`b_1 b_0 = 0`),
+and {lean}`a₀`, {lean}`b₁` intertwine the maps $`\varphi_k : A \to e_k B e_k`, then
+$`(x, z) \mapsto x a_0 + z b_1` is an isomorphism
+$`Be_0 \otimes_A N \times Be_2 \otimes_A N \simeq Be_1 \otimes_A N`, with inverse
+$`w \mapsto (w b_0, w a_1)`. -/
 def prodEquiv : (he₀.Induction φ₀ N × he₂.Induction φ₂ N) ≃ₗ[B] he₁.Induction φ₁ N :=
   LinearEquiv.ofLinearMap
     ((mapCorner he₀ φ₀ he₁ φ₁ a₀ ha₀).coprod (mapCorner he₂ φ₂ he₁ φ₁ b₁ hb₁))
@@ -180,14 +187,14 @@ def prodEquiv : (he₀.Induction φ₀ N × he₂.Induction φ₂ N) ≃ₗ[B] h
       · simp [hb]
       · simp [h₂])
 
-/-- The splitting sends `(x, z)` to `x a₀ + z b₁`. -/
+/-- The splitting sends $`(x, z)` to $`x a_0 + z b_1`. -/
 @[simp]
 theorem prodEquiv_apply (x : he₀.Induction φ₀ N × he₂.Induction φ₂ N) :
     prodEquiv h₀ h₂ h₁ ha hb ha₀ hb₁ x =
       mapCorner he₀ φ₀ he₁ φ₁ a₀ ha₀ x.1 + mapCorner he₂ φ₂ he₁ φ₁ b₁ hb₁ x.2 :=
   (rfl)
 
-/-- The inverse splitting sends `w` to `(w b₀, w a₁)`. -/
+/-- The inverse splitting sends {lean}`w` to $`(w b_0, w a_1)`. -/
 @[simp]
 theorem prodEquiv_symm_apply (w : he₁.Induction φ₁ N) :
     (prodEquiv h₀ h₂ h₁ ha hb ha₀ hb₁).symm w =

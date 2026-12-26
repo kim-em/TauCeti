@@ -8,61 +8,69 @@ module
 public import Mathlib.RingTheory.PowerBasis
 public import TauCeti.Algebra.Group.Coprime
 public import TauCeti.RingTheory.LaurentSeries.Puiseux.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power bases of ramified Laurent-series levels
 
-For a positive integer `d`, every Laurent series has a unique decomposition
+For a positive integer $`d`, every Laurent series has a unique decomposition
 
-`f = ∑ r : Fin d, X ^ r * expand d (contract d f r)`.
+$`f = \sum_{r \in \operatorname{Fin}(d)} X^r \cdot \operatorname{expand}(d, \operatorname{contract}(d, f, r))`.
 
-Here `contract d f r` retains the coefficients of `f` in the congruence class `r` modulo `d`
-and sends each exponent `d * k + r` to `k`. This realizes the Laurent-series field in the
-variable `u` as a degree-`d` extension of the Laurent-series field in `t = u ^ d`, with power
-basis `1, u, ..., u ^ (d - 1)`.
+Here $`\operatorname{contract}(d, f, r)` retains the coefficients of $`f` in the congruence class
+$`r` modulo $`d` and sends each exponent $`d \cdot k + r` to $`k`. This realizes the Laurent-series
+field in the variable $`u` as a degree-$`d` extension of the Laurent-series field in $`t = u^d`,
+with power basis $`1, u, \ldots, u^{d - 1}`.
 
 The source and target fields have the same underlying Laurent-series type but different algebra
-structures. `TauCeti.LaurentSeries.Level K d` is therefore a wrapped copy of `K⸨X⸩`, with the
-base-field map given by `LaurentSeries.expand K d`. It embeds into the Puiseux field as its actual
-level-`d` subfield. Transporting the power basis proves that this subfield has degree `d`; since
-every Puiseux series lies in some level, the Puiseux field is algebraic over `K⸨X⸩` in every
-characteristic.
+structures. {forward}`TauCeti.LaurentSeries.Level` applied to $`K` and $`d` is therefore a wrapped
+copy of $`K⸨X⸩`, with the base-field map given by {name}`LaurentSeries.expand` applied to $`K` and
+$`d`. It embeds into the Puiseux field as its actual level-$`d` subfield. Transporting the power
+basis proves that this subfield has degree $`d`; since every Puiseux series lies in some level, the
+Puiseux field is algebraic over $`K⸨X⸩` in every characteristic.
 
-The actual levels form a lattice of intermediate fields mirroring divisibility: level `n` lies in
-level `m` exactly when `n ∣ m`, the intersection of levels `n` and `m` is level `gcd n m`, their
-compositum is level `lcm n m`, level one is `K⸨X⸩` and the levels exhaust the Puiseux field. These
-formulas reduce questions about finitely many ramified subextensions, such as the smallest level
-containing given Puiseux series, to divisibility of the levels.
+The actual levels form a lattice of intermediate fields mirroring divisibility: level $`n` lies in
+level $`m` exactly when $`n \mid m`, the intersection of levels $`n` and $`m` is level
+$`\gcd(n, m)`, their compositum is level $`\operatorname{lcm}(n, m)`, level one is $`K⸨X⸩` and the
+levels exhaust the Puiseux field. These formulas reduce questions about finitely many ramified
+subextensions, such as the smallest level containing given Puiseux series, to divisibility of the
+levels.
 
 The contraction and decomposition API follows the design proposed in
 [Mathlib PR #42313](https://github.com/leanprover-community/mathlib4/pull/42313).
 
 ## Main definitions
 
-* `LaurentSeries.contract`: the exponent-congruence component of a Laurent series.
-* `TauCeti.LaurentSeries.Level`: the level-`d` Laurent field with base map `X ↦ X ^ d` and scalar
-  tower `K → K⸨X⸩ → Level K d`.
-* `TauCeti.LaurentSeries.Level.algEquivLaurentSeries`: the `K`-algebra equivalence
-  `Level K d ≃ₐ[K] K⸨X⸩` in the level parameter.
-* `TauCeti.LaurentSeries.Level.powerBasis`: the power basis `1, u, ..., u ^ (d - 1)`.
-* `TauCeti.puiseuxField.level`: the actual level-`d` intermediate field in the Puiseux field.
-* `TauCeti.puiseuxField.levelPowerBasis`: its transported power basis.
+* {name}`LaurentSeries.contract`: the exponent-congruence component of a Laurent series.
+* {forward}`TauCeti.LaurentSeries.Level`: the level-$`d` Laurent field with base map
+  $`X \mapsto X^d` and scalar tower $`K \to K((X)) \to \operatorname{Level}(K, d)`.
+* {forward}`TauCeti.LaurentSeries.Level.algEquivLaurentSeries`: the $`K`-algebra equivalence
+  $`\operatorname{Level}(K, d) \simeq_{K\text{-alg}} K((X))` in the level parameter.
+* {forward}`TauCeti.LaurentSeries.Level.powerBasis`: the power basis $`1, u, \ldots, u^{d - 1}`.
+* {forward}`TauCeti.puiseuxField.level`: the actual level-$`d` intermediate field in the Puiseux
+  field.
+* {forward}`TauCeti.puiseuxField.levelPowerBasis`: its transported power basis.
 
 ## Main results
 
-* `LaurentSeries.sum_single_mul_expand_contract`: reconstruction from congruence components.
-* `LaurentSeries.contract_eq_of_sum_eq`: uniqueness of the congruence components.
-* `TauCeti.puiseuxField.level_finrank`: level `d` has degree `d` over `K⸨X⸩`.
-* `TauCeti.puiseuxField.isAlgebraic_laurentSeries`: every Puiseux series is algebraic over
-  `K⸨X⸩`.
-* `TauCeti.puiseuxField.level_le_level_iff`: level `n` lies in level `m` exactly when `n ∣ m`.
-* `TauCeti.puiseuxField.finrank_restrict_level`: level `n` has degree `n` over `K⸨X⸩` as an
-  intermediate field of level `m`.
-* `TauCeti.puiseuxField.level_inf_level`: levels `n` and `m` intersect in level `gcd n m`.
-* `TauCeti.puiseuxField.level_sup_level`: levels `n` and `m` generate level `lcm n m`.
-* `TauCeti.puiseuxField.iSup_level`: the levels exhaust the Puiseux field.
-* `IntermediateField.exists_le_level`: a finite-dimensional intermediate field of the Puiseux
-  field lies in a single level.
+* {name}`LaurentSeries.sum_single_mul_expand_contract`: reconstruction from congruence components.
+* {name}`LaurentSeries.contract_eq_of_sum_eq`: uniqueness of the congruence components.
+* {forward}`TauCeti.puiseuxField.level_finrank`: level $`d` has degree $`d` over $`K⸨X⸩`.
+* {forward}`TauCeti.puiseuxField.isAlgebraic_laurentSeries`: every Puiseux series is algebraic over
+  $`K⸨X⸩`.
+* {forward}`TauCeti.puiseuxField.level_le_level_iff`: level $`n` lies in level $`m` exactly when
+  $`n \mid m`.
+* {forward}`TauCeti.puiseuxField.finrank_restrict_level`: level $`n` has degree $`n` over $`K⸨X⸩` as
+  an intermediate field of level $`m`.
+* {forward}`TauCeti.puiseuxField.level_inf_level`: levels $`n` and $`m` intersect in level
+  $`\gcd(n, m)`.
+* {forward}`TauCeti.puiseuxField.level_sup_level`: levels $`n` and $`m` generate level
+  $`\operatorname{lcm}(n, m)`.
+* {forward}`TauCeti.puiseuxField.iSup_level`: the levels exhaust the Puiseux field.
+* {forward}`IntermediateField.exists_le_level`: a finite-dimensional intermediate field of the
+  Puiseux field lies in a single level.
 -/
 
 public section
@@ -72,9 +80,10 @@ open scoped LaurentSeries
 
 namespace TauCeti.LaurentSeries
 
-/-- A wrapped copy of the Laurent-series field at ramified level `d`. Its field structure is the
-usual one, while its `K⸨X⸩`-algebra structure sends the base parameter to the `d`-th power of the
-level parameter. The wrapper avoids installing two algebra structures on `K⸨X⸩` itself. -/
+/-- A wrapped copy of the Laurent-series field at ramified level {lean}`d`. Its field structure is
+the usual one, while its {lean}`K⸨X⸩`-algebra structure sends the base parameter to the {lean}`d`-th
+power of the level parameter. The wrapper avoids installing two algebra structures on {lean}`K⸨X⸩`
+itself. -/
 @[ext]
 structure Level (K : Type*) [Field K] (d : ℕ+) where
   ofLaurentSeries ::
@@ -101,12 +110,12 @@ def ringEquivLaurentSeries : Level K d ≃+* K⸨X⸩ where
   map_add' _ _ := rfl
   map_mul' _ _ := rfl
 
-/-- The base-field map into level `d`, given on underlying Laurent series by expansion
-`X ↦ X ^ d`. -/
+/-- The base-field map into level {lean}`d`, given on underlying Laurent series by expansion
+$`X \mapsto X^d`. -/
 noncomputable def algebraMap : K⸨X⸩ →+* Level K d :=
   (ringEquivLaurentSeries K d).symm.toRingHom.comp (expand K d).toRingHom
 
-/-- Level `d` is a `K⸨X⸩`-algebra through the expansion `X ↦ X ^ d`. -/
+/-- Level {lean}`d` is a {lean}`K⸨X⸩`-algebra through the expansion $`X \mapsto X^d`. -/
 noncomputable instance : Algebra K⸨X⸩ (Level K d) := (algebraMap K d).toAlgebra
 
 /-- The algebra map into a ramified level is expansion on underlying Laurent series. -/
@@ -120,7 +129,7 @@ theorem algebraMap_apply (f : K⸨X⸩) :
 theorem ringEquivLaurentSeries_ofLaurentSeries (f : K⸨X⸩) :
     ringEquivLaurentSeries K d (.ofLaurentSeries f) = f := (rfl)
 
-/-- Level `d` is a `K`-algebra through its base Laurent-series field. -/
+/-- Level {lean}`d` is a {lean}`K`-algebra through its base Laurent-series field. -/
 noncomputable instance : Algebra K (Level K d) :=
   ((algebraMap K d).comp (Algebra.algebraMap K K⸨X⸩)).toAlgebra
 
@@ -140,7 +149,7 @@ theorem ringEquivLaurentSeries_algebraMap_const (c : K) :
       Algebra.algebraMap K K⸨X⸩ c := by
   rw [IsScalarTower.algebraMap_apply K K⸨X⸩ (Level K d), algebraMap_apply, AlgHom.commutes]
 
-/-- Reading a ramified level in its Laurent variable is a `K`-algebra equivalence. -/
+/-- Reading a ramified level in its Laurent variable is a {lean}`K`-algebra equivalence. -/
 noncomputable def algEquivLaurentSeries : Level K d ≃ₐ[K] K⸨X⸩ where
   __ := ringEquivLaurentSeries K d
   map_smul' c f := by
@@ -221,22 +230,22 @@ private theorem combinationEquiv_apply (K : Type*) [Field K] (d : ℕ+)
     (g : Fin d → K⸨X⸩) :
     combinationEquiv K d g = combination d g := (rfl)
 
-/-- The basis of level `d` obtained by splitting exponents modulo `d`. -/
+/-- The basis of level {lean}`d` obtained by splitting exponents modulo {lean}`d`. -/
 noncomputable def basis (K : Type*) [Field K] (d : ℕ+) :
     Module.Basis (Fin d) K⸨X⸩ (Level K d) :=
   Module.Basis.ofEquivFun (combinationEquiv K d).symm
 
-/-- The level parameter `u`, whose `d`-th power is the base parameter. -/
+/-- The level parameter $`u`, whose {lean}`d`-th power is the base parameter. -/
 noncomputable def parameter (K : Type*) [Field K] (d : ℕ+) : Level K d :=
   (ringEquivLaurentSeries K d).symm (single 1 1)
 
-/-- The underlying Laurent series of the level parameter is `X`. -/
+/-- The underlying Laurent series of the level parameter is $`X`. -/
 @[simp]
 theorem ringEquiv_parameter (K : Type*) [Field K] (d : ℕ+) :
     ringEquivLaurentSeries K d (parameter K d) = single 1 1 := by
   simp [parameter]
 
-/-- The level parameter is a `d`-th root of the base parameter. -/
+/-- The level parameter is a {lean}`d`-th root of the base parameter. -/
 theorem parameter_pow (K : Type*) [Field K] (d : ℕ+) :
     parameter K d ^ (d : ℕ) =
       Algebra.algebraMap K⸨X⸩ (Level K d) (single 1 1) := by
@@ -247,7 +256,7 @@ private theorem basis_eq_combination_single (K : Type*) [Field K] (d : ℕ+) (r 
     basis K d r = combinationEquiv K d (Pi.single r 1) := by
   simp only [basis, Module.Basis.coe_ofEquivFun, LinearEquiv.symm_symm]
 
-/-- The basis vectors of level `d` are `1, u, ..., u ^ (d - 1)`. -/
+/-- The basis vectors of level {lean}`d` are $`1, u, \ldots, u^{d - 1}`. -/
 @[simp]
 theorem basis_apply (K : Type*) [Field K] (d : ℕ+) (r : Fin d) :
     basis K d r = parameter K d ^ (r : ℕ) := by
@@ -272,7 +281,7 @@ theorem basis_repr_apply (K : Type*) [Field K] (d : ℕ+) (f : Level K d) (r : F
   rw [← ringEquiv_combination, ← combinationEquiv_apply]
   exact congrArg (ringEquivLaurentSeries K d) ((combinationEquiv K d).apply_symm_apply f)
 
-/-- The power basis `1, u, ..., u ^ (d - 1)` of the ramified Laurent-series level. -/
+/-- The power basis $`1, u, \ldots, u^{d - 1}` of the ramified Laurent-series level. -/
 noncomputable def powerBasis (K : Type*) [Field K] (d : ℕ+) :
     PowerBasis K⸨X⸩ (Level K d) where
   gen := parameter K d
@@ -286,7 +295,7 @@ theorem powerBasis_gen (K : Type*) [Field K] (d : ℕ+) :
     (powerBasis K d).gen = parameter K d := by
   simp only [powerBasis]
 
-/-- The dimension of the level power basis is `d`. -/
+/-- The dimension of the level power basis is {lean}`d`. -/
 @[simp]
 theorem powerBasis_dim (K : Type*) [Field K] (d : ℕ+) :
     (powerBasis K d).dim = d := by
@@ -306,7 +315,7 @@ noncomputable instance moduleFinite (K : Type*) [Field K] (d : ℕ+) :
     Module.Finite K⸨X⸩ (Level K d) :=
   (powerBasis K d).finite
 
-/-- The `K⸨X⸩`-algebra embedding of level `d` into the Puiseux field. -/
+/-- The {lean}`K⸨X⸩`-algebra embedding of level {lean}`d` into the Puiseux field. -/
 noncomputable def toPuiseux (K : Type*) [Field K] (d : ℕ+) :
     Level K d →ₐ[K⸨X⸩] TauCeti.puiseuxField K where
   toFun f := TauCeti.puiseuxField.levelEmbedding K d (ringEquivLaurentSeries K d f)
@@ -327,7 +336,7 @@ theorem coe_toPuiseux (K : Type*) [Field K] (d : ℕ+) (f : Level K d) :
       ramifiedEmbedding K d (ringEquivLaurentSeries K d f) := by
   exact TauCeti.puiseuxField.coe_levelEmbedding d (ringEquivLaurentSeries K d f)
 
-/-- The abstract level embedding agrees with `puiseuxField.levelEmbedding` on the underlying
+/-- The abstract level embedding agrees with {name}`puiseuxField.levelEmbedding` on the underlying
 Laurent series. -/
 @[simp]
 theorem toPuiseux_apply (K : Type*) [Field K] (d : ℕ+) (f : Level K d) :
@@ -342,7 +351,7 @@ end TauCeti.LaurentSeries
 
 namespace TauCeti.puiseuxField
 
-/-- The actual level-`d` intermediate field inside the Puiseux field. -/
+/-- The actual level-{lean}`d` intermediate field inside the Puiseux field. -/
 noncomputable def level (K : Type*) [Field K] (d : ℕ+) :
     IntermediateField K⸨X⸩ (TauCeti.puiseuxField K) :=
   (LaurentSeries.Level.toPuiseux K d).fieldRange
@@ -374,7 +383,7 @@ theorem coe_levelEquiv_apply (K : Type*) [Field K] (d : ℕ+)
   rw [levelEquiv]
   exact AlgHom.equivFieldRange_apply_coe (LaurentSeries.Level.toPuiseux K d) f
 
-/-- The transported power basis of the actual level-`d` subfield of the Puiseux field. -/
+/-- The transported power basis of the actual level-{lean}`d` subfield of the Puiseux field. -/
 noncomputable def levelPowerBasis (K : Type*) [Field K] (d : ℕ+) :
     PowerBasis K⸨X⸩ (level K d) :=
   (LaurentSeries.Level.powerBasis K d).map (levelEquiv K d)
@@ -386,7 +395,7 @@ theorem levelPowerBasis_gen (K : Type*) [Field K] (d : ℕ+) :
       levelEquiv K d (LaurentSeries.Level.parameter K d) := by
   rw [levelPowerBasis, PowerBasis.map_gen, LaurentSeries.Level.powerBasis_gen]
 
-/-- The dimension of the actual level power basis is `d`. -/
+/-- The dimension of the actual level power basis is {lean}`d`. -/
 @[simp]
 theorem levelPowerBasis_dim (K : Type*) [Field K] (d : ℕ+) :
     (levelPowerBasis K d).dim = d := by
@@ -402,7 +411,7 @@ theorem levelPowerBasis_basis (K : Type*) [Field K] (d : ℕ+) :
   rw [Module.Basis.reindex_apply]
   congr
 
-/-- The level-`d` Puiseux subfield has degree `d` over `K⸨X⸩`. -/
+/-- The level-{lean}`d` Puiseux subfield has degree {lean}`d` over {lean}`K⸨X⸩`. -/
 theorem level_finrank (K : Type*) [Field K] (d : ℕ+) :
     Module.finrank K⸨X⸩ (level K d) = d := by
   rw [(levelPowerBasis K d).finrank]
@@ -426,13 +435,13 @@ theorem isAlgebraic_laurentSeries (K : Type*) [Field K] :
   rw [hfx'] at hmap
   exact hmap.isAlgebraic
 
-/-- The generator of the level-`d` power basis is the monomial `t ^ (1 / d)`. -/
+/-- The generator of the level-{lean}`d` power basis is the monomial $`t^{1 / d}`. -/
 theorem coe_levelPowerBasis_gen (K : Type*) [Field K] (d : ℕ+) :
     (((levelPowerBasis K d).gen : TauCeti.puiseuxField K) : HahnSeries ℚ K) =
       HahnSeries.single (d⁻¹ : ℚ) 1 := by
   simp
 
-/-- The level parameters are compatible: if `L = e * k`, then `(t ^ (1 / L)) ^ k = t ^ (1 / e)`. -/
+/-- The level parameters are compatible: if $`L = e \cdot k`, then $`(t^{1 / L})^k = t^{1 / e}`. -/
 theorem coe_levelPowerBasis_gen_pow (K : Type*) [Field K] {e L : ℕ+} {k : ℕ}
     (h : (L : ℕ) = e * k) :
     ((levelPowerBasis K L).gen : TauCeti.puiseuxField K) ^ k = (levelPowerBasis K e).gen := by
@@ -447,13 +456,13 @@ theorem coe_levelPowerBasis_gen_pow (K : Type*) [Field K] {e L : ℕ+} {k : ℕ}
   rw [nsmul_eq_mul, hL]
   field_simp
 
-/-- The generator `t ^ (1 / d)` of the level-`d` power basis is nonzero. -/
+/-- The generator $`t^{1 / d}` of the level-{lean}`d` power basis is nonzero. -/
 theorem levelPowerBasis_gen_ne_zero (K : Type*) [Field K] (d : ℕ+) :
     ((levelPowerBasis K d).gen : TauCeti.puiseuxField K) ≠ 0 := fun h ↦
   single_ne_zero (one_ne_zero (α := K)) (a := (d⁻¹ : ℚ)) <| by
     rw [← coe_levelPowerBasis_gen, h, ZeroMemClass.coe_zero]
 
-/-- An intermediate field containing the generator `t ^ (1 / d)` contains level `d`. -/
+/-- An intermediate field containing the generator $`t^{1 / d}` contains level {lean}`d`. -/
 theorem level_le_of_levelPowerBasis_gen_mem (K : Type*) [Field K] {d : ℕ+}
     {S : IntermediateField K⸨X⸩ (TauCeti.puiseuxField K)}
     (h : ((levelPowerBasis K d).gen : TauCeti.puiseuxField K) ∈ S) : level K d ≤ S := by
@@ -465,13 +474,13 @@ theorem level_le_of_levelPowerBasis_gen_mem (K : Type*) [Field K] {d : ℕ+}
   exact Algebra.adjoin_le (Set.singleton_subset_iff.mpr h)
     (Polynomial.aeval_mem_adjoin_singleton _ _)
 
-/-- For `n ∣ m`, level `n` is contained in level `m`. -/
+/-- For $`n \mid m`, level {lean}`n` is contained in level {lean}`m`. -/
 theorem level_le_level_of_dvd (K : Type*) [Field K] {n m : ℕ+} (h : n ∣ m) :
     level K n ≤ level K m := fun x hx ↦ by
   rw [mem_level_iff] at hx ⊢
   exact range_levelEmbedding_le_of_dvd h hx
 
-/-- Level `n` is contained in level `m` exactly when `n ∣ m`. -/
+/-- Level {lean}`n` is contained in level {lean}`m` exactly when $`n \mid m`. -/
 @[simp]
 theorem level_le_level_iff (K : Type*) [Field K] {n m : ℕ+} :
     level K n ≤ level K m ↔ n ∣ m := by
@@ -482,13 +491,14 @@ theorem level_le_level_iff (K : Type*) [Field K] {n m : ℕ+} :
   have hf := h ((mem_level_iff K n (levelEmbedding K n f)).mpr ⟨f, rfl⟩)
   rwa [mem_level_iff, mem_range_levelEmbedding_iff, coe_levelEmbedding] at hf
 
-/-- For `n ∣ m`, level `n` has degree `n` over `K⸨X⸩`, as an intermediate field of level `m`. -/
+/-- For $`n \mid m`, level {lean}`n` has degree {lean}`n` over {lean}`K⸨X⸩`, as an intermediate
+field of level {lean}`m`. -/
 theorem finrank_restrict_level (K : Type*) [Field K] {n m : ℕ+} (h : n ∣ m) :
     Module.finrank K⸨X⸩ (IntermediateField.restrict (level_le_level_of_dvd K h)) = n := by
   rw [← (IntermediateField.restrictAlgEquiv _).toLinearEquiv.finrank_eq, level_finrank]
 
-/-- For `n ∣ m` and `n' ∣ m`, level `n` is contained in level `n'`, as intermediate fields of
-level `m`, exactly when `n ∣ n'`. -/
+/-- For $`n \mid m` and $`n' \mid m`, level {lean}`n` is contained in level {lean}`n'`, as
+intermediate fields of level {lean}`m`, exactly when $`n \mid n'`. -/
 @[simp]
 theorem restrict_level_le_restrict_level_iff (K : Type*) [Field K] {n n' m : ℕ+} (h : n ∣ m)
     (h' : n' ∣ m) :
@@ -501,14 +511,14 @@ theorem restrict_level_le_restrict_level_iff (K : Type*) [Field K] {n n' m : ℕ
   · exact (IntermediateField.mem_restrict _ x).mpr
       (hle ((IntermediateField.mem_restrict _ x).mp hx))
 
-/-- Level one is the base field `K⸨X⸩`. -/
+/-- Level one is the base field {lean}`K⸨X⸩`. -/
 @[simp]
 theorem level_one (K : Type*) [Field K] : level K 1 = ⊥ := by
   ext x
   simp only [mem_level_iff, IntermediateField.mem_bot, AlgHom.mem_range, Set.mem_range,
     algebraMap_laurentSeries_apply]
 
-/-- The intersection of levels `n` and `m` is level `gcd n m`. -/
+/-- The intersection of levels {lean}`n` and {lean}`m` is level $`\gcd(n, m)`. -/
 @[simp]
 theorem level_inf_level (K : Type*) [Field K] (n m : ℕ+) :
     level K n ⊓ level K m = level K (n.gcd m) := by
@@ -517,7 +527,7 @@ theorem level_inf_level (K : Type*) [Field K] (n m : ℕ+) :
   simp only [mem_level_iff, mem_range_levelEmbedding_iff]
   rw [← Algebra.mem_inf, range_ramifiedEmbedding_inf]
 
-/-- The compositum of levels `n` and `m` is level `lcm n m`. -/
+/-- The compositum of levels {lean}`n` and {lean}`m` is level $`\operatorname{lcm}(n, m)`. -/
 @[simp]
 theorem level_sup_level (K : Type*) [Field K] (n m : ℕ+) :
     level K n ⊔ level K m = level K (n.lcm m) := by
@@ -552,7 +562,7 @@ namespace IntermediateField
 
 open TauCeti.puiseuxField
 
-/-- A finite-dimensional intermediate field of the Puiseux field over `K⸨X⸩` lies in a single
+/-- A finite-dimensional intermediate field of the Puiseux field over {lean}`K⸨X⸩` lies in a single
 ramified level. -/
 theorem exists_le_level {K : Type*} [Field K]
     (E : IntermediateField K⸨X⸩ (TauCeti.puiseuxField K)) [FiniteDimensional K⸨X⸩ E] :

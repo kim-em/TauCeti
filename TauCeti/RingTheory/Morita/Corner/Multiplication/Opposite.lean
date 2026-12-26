@@ -10,6 +10,8 @@ public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Opposite.Congr
 public import TauCeti.RingTheory.Morita.Corner.Multiplication.Basic
 public import TauCeti.RingTheory.Idempotents.Corner.Opposite
 
+set_option doc.verso true
+
 /-!
 # Multiplication for the opposite idempotent
 
@@ -20,8 +22,9 @@ transports injectivity between the two sides for an arbitrary ring.
 
 ## References
 
-* V. Dlab and C. M. Ringel, [A construction for quasi-hereditary algebras](
-  https://www.numdam.org/item/CM_1989__70_2_155_0.pdf), p. 167, Lemma 2.
+* V. Dlab and C. M. Ringel,
+  [A construction for quasi-hereditary algebras](https://www.numdam.org/item/CM_1989__70_2_155_0.pdf),
+  p. 167, Lemma 2.
 * N. Gao, S. Koenig and C. Psaroudakis, [Recollements of abelian categories and ideals in
   heredity chains](https://arxiv.org/abs/1804.08848), Remark 2.2, for left-right symmetry.
 -/

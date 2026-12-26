@@ -15,75 +15,86 @@ import TauCeti.RingTheory.Ideal.GoingDown
 import TauCeti.RingTheory.Ideal.LiesOver
 import TauCeti.RingTheory.KrullDimension.Quotient
 import TauCeti.RingTheory.LocalRing.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krull dimension and the fibres of a ring homomorphism
 
-Let `S` be a Noetherian algebra over a ring `R`, which need not be Noetherian. For a prime `P` of
-`S` lying over a prime `p` of `R`, the height of `P` is at most the height of `p` plus the Krull
-dimension of the fibre `p.Fiber S = κ(p) ⊗[R] S`. Consequently the Krull dimension of `S` is at
-most the Krull dimension of `R` plus any common bound on the Krull dimensions of the fibres.
+Let $`S` be a Noetherian algebra over a ring $`R`, which need not be Noetherian. For a prime $`P` of
+$`S` lying over a prime $`p` of $`R`, the height of $`P` is at most the height of $`p` plus the
+Krull dimension of the fibre $`\operatorname{Fiber}_p(S) = \kappa(p) \otimes_{R} S`. Consequently
+the Krull dimension of $`S` is at most the Krull dimension of $`R` plus any common bound on the
+Krull dimensions of the fibres.
 
 This is the algebraic input for the fibrewise dimension inequality of morphisms of schemes: the
 Krull dimension of a locally Noetherian scheme is at most the dimension of the target plus the
 maximal dimension of a fibre, so relative dimension bounds add up under composition.
 
-The key input is the bound `ht P ≤ ht p + ht (P ⧸ pS)`, Mathlib's
-`Ideal.height_le_height_add_of_liesOver` when `R` is also Noetherian. Its proof there spans a
-`p`-primary ideal of `R_p` by `ht p` elements, which needs `R` Noetherian. Here it is proved for
-any `R`, first when `P` is minimal over `pS`, where it reads `ht P ≤ ht p`, by induction on
-`ht P`: choose a minimal prime `Q ≤ P` with `ht (P ⧸ Q) = ht P` and some `a ∈ p` outside `Q`, and
-pass to `R ⧸ (Q ∩ R + (a)) → (S ⧸ Q) ⧸ (a)`. Krull's principal ideal theorem in the domain `S ⧸ Q`
-lowers `ht P` by exactly one, while `ht p` drops by at least one because `Q ∩ R + (a)` lies in no
-minimal prime of `R`. In general, `P` is minimal over `pS` plus `ht (P ⧸ pS)` further elements.
-Under going down the reverse inequality also holds, again without `R` Noetherian, since going down
-bounds `ht p` by `ht P`. The proofs of both bounds follow those of Mathlib's
-`Ideal.height_le_height_add_of_liesOver` and
-`Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown`.
+The key input is the bound
+$`\operatorname{ht}(P) \le \operatorname{ht}(p) + \operatorname{ht}(P / pS)`, Mathlib's
+{name}`Ideal.height_le_height_add_of_liesOver` when $`R` is also Noetherian. Its proof there spans a
+$`p`-primary ideal of $`R_p` by $`\operatorname{ht}(p)` elements, which needs $`R` Noetherian. Here
+it is proved for any $`R`, first when $`P` is minimal over $`pS`, where it reads $`ht P \le ht p`,
+by induction on $`\operatorname{ht}(P)`: choose a minimal prime $`Q \le P` with $`ht (P / Q) = ht P`
+and some $`a \in p` outside $`Q`, and pass to $`R / (Q \cap R + (a)) \to (S / Q) / (a)`. Krull's
+principal ideal theorem in the domain $`S / Q` lowers $`\operatorname{ht}(P)` by exactly one, while
+$`\operatorname{ht}(p)` drops by at least one because $`Q \cap R + (a)` lies in no minimal prime of
+$`R`. In general, $`P` is minimal over $`pS` plus $`\operatorname{ht}(P / pS)` further elements.
+Under going down the reverse inequality also holds, again without $`R` Noetherian, since going down
+bounds $`\operatorname{ht}(p)` by $`\operatorname{ht}(P)`. The proofs of both bounds follow those of
+Mathlib's {name}`Ideal.height_le_height_add_of_liesOver` and
+{name}`Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown`.
 
-A chain of primes of `S ⧸ pS` ending at the image of `P` consists of primes lying over `p`, so its
-length is bounded by the Krull dimension of the set-theoretic fibre of `Spec S → Spec R` over `p`.
-Mathlib's `PrimeSpectrum.preimageOrderIsoFiber` identifies that fibre with `Spec (p.Fiber S)`.
+A chain of primes of $`S / pS` ending at the image of $`P` consists of primes lying over $`p`, so
+its length is bounded by the Krull dimension of the set-theoretic fibre of
+$`\operatorname{Spec} S \to \operatorname{Spec} R` over $`p`. Mathlib's
+{name}`PrimeSpectrum.preimageOrderIsoFiber` identifies that fibre with $`\operatorname{Spec}` of the
+fibre {name}`Ideal.Fiber` of $`p` and $`S`.
 
 ## Main results
 
-* `Ideal.height_le_height_of_mem_minimalPrimes_map`: a prime `P` lying over `p` and minimal over
-  `pS` has height at most that of `p`.
-* `Ideal.height_le_height_add_height_map_quotientMk`: the height of a prime `P` lying over `p` is
-  at most the height of `p` plus that of the image of `P` in `S ⧸ pS`.
-* `Ideal.height_eq_height_add_height_map_quotientMk_of_hasGoingDown`: equality holds under going
-  down.
-* `Ideal.height_map_quotientMk_le_ringKrullDim_fiber`: the height of the image in `S ⧸ pS` of a
-  prime `P` lying over `p` is at most the Krull dimension of the fibre over `p`.
-* `Ideal.height_le_height_add_ringKrullDim_fiber`: the height of an ideal `P` lying over `p` is
-  at most the height of `p` plus the Krull dimension of the fibre over `p`.
-* `Ideal.ringKrullDim_localization_atPrime_quotient_map_eq_zero`: for a quasi-finite algebra and
-  a prime `P` over `p`, the fibre `S_P ⧸ p S_P` of the local ring `S_P` has Krull dimension zero.
-* `TauCeti.ringKrullDim_le_ringKrullDim_add_of_ringKrullDim_fiber_le`: the Krull dimension of `S`
-  is at most that of `R` plus a bound on the Krull dimensions of all fibres.
-* `TauCeti.ringKrullDim_quotient_map_maximalIdeal_eq_zero`: the closed fibre `S ⧸ 𝔪S` of a finite
-  nonzero algebra over a local ring `(R, 𝔪)` has Krull dimension zero.
-* `TauCeti.ringKrullDim_le_ringKrullDim_add_ringKrullDim_quotient_map_maximalIdeal`: for a local
-  homomorphism of local rings with `S` Noetherian, `dim S ≤ dim R + dim S ⧸ 𝔪_R S`.
-* `TauCeti.isLocalHom_of_ringKrullDim_eq_ringKrullDim_add_ringKrullDim_quotient_map_maximalIdeal`:
-  a homomorphism of local rings satisfying `dim S = dim R + dim S ⧸ 𝔪_R S` is local.
-* `TauCeti.ringKrullDim_eq_ringKrullDim_add_ringKrullDim_quotient_map_maximalIdeal`: equality
-  holds when the homomorphism satisfies going down, for instance when it is flat.
-* `TauCeti.ringKrullDim_eq_of_hasGoingDown_of_map_maximalIdeal_eq`: a local homomorphism with
-  going down, for instance a flat one, whose closed fibre is a field, such as the completion of a
-  Noetherian local ring, preserves the Krull dimension.
-* `TauCeti.ringKrullDim_quotient_map_maximalIdeal_quotient`: dividing the base by an ideal `J`
-  with `R ⧸ J` local does not change the closed fibre.
-* `TauCeti.ringKrullDim_eq_ringKrullDim_quotient_map_add_of_hasGoingDown`: a local homomorphism
-  satisfying going down with Noetherian target preserves the drop in Krull dimension modulo
-  an ideal.
+* {forward}`Ideal.height_le_height_of_mem_minimalPrimes_map`: a prime $`P` lying over $`p` and
+  minimal over $`pS` has height at most that of $`p`.
+* {forward}`Ideal.height_le_height_add_height_map_quotientMk`: the height of a prime $`P` lying over
+  $`p` is at most the height of $`p` plus that of the image of $`P` in $`S / pS`.
+* {forward}`Ideal.height_eq_height_add_height_map_quotientMk_of_hasGoingDown`: equality holds under
+  going down.
+* {forward}`Ideal.height_map_quotientMk_le_ringKrullDim_fiber`: the height of the image in $`S / pS`
+  of a prime $`P` lying over $`p` is at most the Krull dimension of the fibre over $`p`.
+* {forward}`Ideal.height_le_height_add_ringKrullDim_fiber`: the height of an ideal $`P` lying over
+  $`p` is at most the height of $`p` plus the Krull dimension of the fibre over $`p`.
+* {forward}`Ideal.ringKrullDim_localization_atPrime_quotient_map_eq_zero`: for a quasi-finite
+  algebra and a prime $`P` over $`p`, the fibre $`S_P / p S_P` of the local ring $`S_P` has Krull
+  dimension zero.
+* {forward}`TauCeti.ringKrullDim_le_ringKrullDim_add_of_ringKrullDim_fiber_le`: the Krull dimension
+  of $`S` is at most that of $`R` plus a bound on the Krull dimensions of all fibres.
+* {forward}`TauCeti.ringKrullDim_quotient_map_maximalIdeal_eq_zero`: the closed fibre
+  $`S / \mathfrak{m}S` of a finite nonzero algebra over a local ring $`(R, \mathfrak{m})` has Krull
+  dimension zero.
+* {forward}`TauCeti.ringKrullDim_le_ringKrullDim_add_ringKrullDim_quotient_map_maximalIdeal`: for a
+  local homomorphism of local rings with $`S` Noetherian,
+  $`\dim S \le \dim R + \dim S / \mathfrak{m}_R S`.
+* {forward}`TauCeti.isLocalHom_of_ringKrullDim_eq_ringKrullDim_add_ringKrullDim_quotient_map_maximalIdeal`:
+  a homomorphism of local rings satisfying $`\dim S = \dim R + \dim S / \mathfrak{m}_R S` is local.
+* {forward}`TauCeti.ringKrullDim_eq_ringKrullDim_add_ringKrullDim_quotient_map_maximalIdeal`:
+  equality holds when the homomorphism satisfies going down, for instance when it is flat.
+* {forward}`TauCeti.ringKrullDim_eq_of_hasGoingDown_of_map_maximalIdeal_eq`: a local homomorphism
+  with going down, for instance a flat one, whose closed fibre is a field, such as the completion of
+  a Noetherian local ring, preserves the Krull dimension.
+* {forward}`TauCeti.ringKrullDim_quotient_map_maximalIdeal_quotient`: dividing the base by an ideal
+  $`J` with $`R / J` local does not change the closed fibre.
+* {forward}`TauCeti.ringKrullDim_eq_ringKrullDim_quotient_map_add_of_hasGoingDown`: a local
+  homomorphism satisfying going down with Noetherian target preserves the drop in Krull dimension
+  modulo an ideal.
 
 ## References
 
 * [Stacks Project, Tag 00OM](https://stacks.math.columbia.edu/tag/00OM)
 * [Stacks Project, Tag 00ON](https://stacks.math.columbia.edu/tag/00ON)
-* H. Matsumura, *Commutative Algebra*, 13.B Theorem 19 (2), as cited by Mathlib's
-  `Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown`.
+* H. Matsumura, _Commutative Algebra_, 13.B Theorem 19 (2), as cited by Mathlib's
+  {name}`Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown`.
 -/
 
 public section
@@ -94,8 +105,8 @@ variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
 namespace Ideal
 
-/-- The height of the image in `S ⧸ pS` of a prime `P` of `S` lying over `p` is at most the
-Krull dimension of the fibre `κ(p) ⊗[R] S`. -/
+/-- The height of the image in $`S / pS` of a prime {lean}`P` of {lean}`S` lying over {lean}`p` is
+at most the Krull dimension of the fibre $`\kappa(p) \otimes_{R} S`. -/
 theorem height_map_quotientMk_le_ringKrullDim_fiber (p : Ideal R) [p.IsPrime] (P : Ideal S)
     [P.IsPrime] [P.LiesOver p] :
     ((P.map (Quotient.mk (p.map (algebraMap R S)))).height : WithBot ℕ∞) ≤
@@ -134,8 +145,9 @@ theorem height_map_quotientMk_le_ringKrullDim_fiber (p : Ideal R) [p.IsPrime] (P
   exact hlast ▸ length_le_height_last (p := l')
 
 open scoped nonZeroDivisors in
-/-- Let `S` be a Noetherian `R`-algebra and `P` a minimal prime over `p S` lying over `p`. Then the
-height of `P` is at most the height of `p`. The ring `R` need not be Noetherian. -/
+/-- Let {lean}`S` be a Noetherian {lean}`R`-algebra and {lean}`P` a minimal prime over $`p S` lying
+over {lean}`p`. Then the height of {lean}`P` is at most the height of {lean}`p`. The ring {lean}`R`
+need not be Noetherian. -/
 theorem height_le_height_of_mem_minimalPrimes_map [IsNoetherianRing S] (p : Ideal R)
     (P : Ideal S) [P.LiesOver p] (hP : P ∈ (p.map (algebraMap R S)).minimalPrimes) :
     P.height ≤ p.height := by
@@ -195,14 +207,16 @@ theorem height_le_height_of_mem_minimalPrimes_map [IsNoetherianRing S] (p : Idea
       _ ≤ (p.map (Quotient.mk J)).height + 1 := by gcongr; exact ih _ _ hP'' hn''
       _ ≤ p.height := hpJ
 
-/-- Let `S` be a Noetherian `R`-algebra. The height of a prime `P` of `S` lying over `p` is at most
-the height of `p` plus the height of the image of `P` in `S ⧸ p S`. Unlike Mathlib's
-`Ideal.height_le_height_add_of_liesOver`, the ring `R` need not be Noetherian.
+/-- Let {lean}`S` be a Noetherian {lean}`R`-algebra. The height of a prime {lean}`P` of {lean}`S`
+lying over {lean}`p` is at most the height of {lean}`p` plus the height of the image of {lean}`P` in
+$`S / p S`. Unlike Mathlib's {name}`Ideal.height_le_height_add_of_liesOver`, the ring {lean}`R` need
+not be Noetherian.
 
-The proof follows Mathlib's `Ideal.height_le_height_add_of_liesOver`, lifting to `P` a set of
-`ht (P ⧸ p S)` elements over which the image of `P` is minimal. Mathlib's bound for the remaining
-`ht p` generators of a `p`-primary ideal, which needs `R` Noetherian, is replaced by
-`Ideal.height_le_height_of_mem_minimalPrimes_map`. -/
+The proof follows Mathlib's {name}`Ideal.height_le_height_add_of_liesOver`, lifting to {lean}`P` a
+set of $`\operatorname{ht}(P / p S)` elements over which the image of {lean}`P` is minimal.
+Mathlib's bound for the remaining $`\operatorname{ht}(p)` generators of a {lean}`p`-primary ideal,
+which needs {lean}`R` Noetherian, is replaced by
+{name}`Ideal.height_le_height_of_mem_minimalPrimes_map`. -/
 @[stacks 00OM]
 theorem height_le_height_add_height_map_quotientMk [IsNoetherianRing S] (p : Ideal R)
     (P : Ideal S) [P.IsPrime] [P.LiesOver p] :
@@ -238,15 +252,16 @@ theorem height_le_height_add_height_map_quotientMk [IsNoetherianRing S] (p : Ide
         exact height_le_height_of_mem_minimalPrimes_map p _
           (map_quotientMk_mem_minimalPrimes_map hmin)
 
-/-- Let `S` be a Noetherian `R`-algebra satisfying going down. The height of a prime `P` of `S`
-lying over `p` is the height of `p` plus the height of the image of `P` in `S ⧸ p S`
-(Matsumura, *Commutative Algebra*, 13.B Theorem 19 (2), for Noetherian `R`). Unlike Mathlib's
-`Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown`, the ring `R` need not be Noetherian.
+/-- Let {lean}`S` be a Noetherian {lean}`R`-algebra satisfying going down. The height of a prime
+{lean}`P` of {lean}`S` lying over {lean}`p` is the height of {lean}`p` plus the height of the image
+of {lean}`P` in $`S / p S` (Matsumura, _Commutative Algebra_, 13.B Theorem 19 (2), for Noetherian
+{lean}`R`). Unlike Mathlib's {name}`Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown`, the
+ring {lean}`R` need not be Noetherian.
 
 The proof is adapted from that of Mathlib's
-`Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown`. The only change is that going down,
-through `Ideal.height_under_le_height_of_hasGoingDown`, supplies the finiteness of `ht p`, which
-Mathlib obtains from `R` being Noetherian. -/
+{name}`Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown`. The only change is that going down,
+through {name}`Ideal.height_under_le_height_of_hasGoingDown`, supplies the finiteness of
+$`\operatorname{ht}(p)`, which Mathlib obtains from {lean}`R` being Noetherian. -/
 @[stacks 00ON]
 theorem height_eq_height_add_height_map_quotientMk_of_hasGoingDown [IsNoetherianRing S]
     [Algebra.HasGoingDown R S] (p : Ideal R) (P : Ideal S) [P.IsPrime] [P.LiesOver p] :
@@ -280,8 +295,9 @@ theorem height_eq_height_add_height_map_quotientMk_of_hasGoingDown [IsNoetherian
   simp [hlq, l', ← PrimeSpectrum.asIdeal_le_asIdeal, map_le_iff_le_comap,
     LiesOver.over (p := p) (P := P)]
 
-/-- Let `S` be a Noetherian `R`-algebra. The height of an ideal `P` of `S` lying over a prime `p` is
-at most the height of `p` plus the Krull dimension of the fibre `κ(p) ⊗[R] S`. -/
+/-- Let {lean}`S` be a Noetherian {lean}`R`-algebra. The height of an ideal {lean}`P` of {lean}`S`
+lying over a prime {lean}`p` is at most the height of {lean}`p` plus the Krull dimension of the
+fibre $`\kappa(p) \otimes_{R} S`. -/
 @[stacks 00OM]
 theorem height_le_height_add_ringKrullDim_fiber [IsNoetherianRing S] (p : Ideal R) [p.IsPrime]
     (P : Ideal S) [P.LiesOver p] :
@@ -297,8 +313,9 @@ theorem height_le_height_add_ringKrullDim_fiber [IsNoetherianRing S] (p : Ideal 
   gcongr
   exact height_map_quotientMk_le_ringKrullDim_fiber p Q
 
-/-- Let `S` be a quasi-finite `R`-algebra and `P` a prime of `S` lying over `p`. The fibre
-`S_P ⧸ p S_P` of the local ring `S_P` over `p` has Krull dimension zero. -/
+/-- Let {lean}`S` be a quasi-finite {lean}`R`-algebra and {lean}`P` a prime of {lean}`S` lying over
+{lean}`p`. The fibre $`S_P / p S_P` of the local ring $`S_P` over {lean}`p` has Krull dimension
+zero. -/
 theorem ringKrullDim_localization_atPrime_quotient_map_eq_zero [Algebra.QuasiFinite R S]
     (p : Ideal R) (P : Ideal S) [P.IsPrime] [P.LiesOver p] :
     ringKrullDim (Localization.AtPrime P ⧸ p.map (algebraMap R (Localization.AtPrime P))) = 0 := by
@@ -314,8 +331,9 @@ end Ideal
 
 namespace TauCeti
 
-/-- The Krull dimension of a Noetherian `R`-algebra `S` is at most the Krull dimension of `R` plus
-any common bound on the Krull dimensions of the fibres `κ(p) ⊗[R] S`. -/
+/-- The Krull dimension of a Noetherian {lean}`R`-algebra {lean}`S` is at most the Krull dimension
+of {lean}`R` plus any common bound on the Krull dimensions of the fibres $`\kappa(p) \otimes_{R} S`.
+-/
 theorem ringKrullDim_le_ringKrullDim_add_of_ringKrullDim_fiber_le [IsNoetherianRing S]
     {d : WithBot ℕ∞}
     (h : ∀ (p : Ideal R) [p.IsPrime], ringKrullDim (p.Fiber S) ≤ d) :
@@ -328,8 +346,9 @@ theorem ringKrullDim_le_ringKrullDim_add_of_ringKrullDim_fiber_le [IsNoetherianR
   · exact h _
 
 open _root_.IsLocalRing in
-/-- The closed fibre `S ⧸ 𝔪S` of a finite nonzero algebra `S` over a local ring `(R, 𝔪)` has Krull
-dimension zero: it is a nonzero finite algebra over the residue field, hence Artinian. -/
+/-- The closed fibre $`S / \mathfrak{m}S` of a finite nonzero algebra {lean}`S` over a local ring
+$`(R, \mathfrak{m})` has Krull dimension zero: it is a nonzero finite algebra over the residue
+field, hence Artinian. -/
 theorem ringKrullDim_quotient_map_maximalIdeal_eq_zero [IsLocalRing R] [Module.Finite R S]
     [Nontrivial S] : ringKrullDim (S ⧸ (maximalIdeal R).map (algebraMap R S)) = 0 := by
   set I := (maximalIdeal R).map (algebraMap R S) with hIdef
@@ -349,8 +368,9 @@ theorem ringKrullDim_quotient_map_maximalIdeal_eq_zero [IsLocalRing R] [Module.F
   exact ringKrullDimZero_iff_ringKrullDim_eq_zero.mp inferInstance
 
 open _root_.IsLocalRing in
-/-- For a local homomorphism of local rings `R → S` with `S` Noetherian, the Krull dimension of
-`S` is at most the Krull dimension of `R` plus that of the closed fibre `S ⧸ 𝔪_R S`. -/
+/-- For a local homomorphism of local rings $`R \to S` with {lean}`S` Noetherian, the Krull
+dimension of {lean}`S` is at most the Krull dimension of {lean}`R` plus that of the closed fibre
+$`S / \mathfrak{m}_R S`. -/
 @[stacks 00OM "for the maximal ideals"]
 theorem ringKrullDim_le_ringKrullDim_add_ringKrullDim_quotient_map_maximalIdeal [IsLocalRing R]
     [IsLocalRing S] [IsNoetherianRing S] [IsLocalHom (algebraMap R S)] :
@@ -365,8 +385,9 @@ theorem ringKrullDim_le_ringKrullDim_add_ringKrullDim_quotient_map_maximalIdeal 
   exact (Ideal.isPrime_map_quotientMk_of_isPrime hle).ne_top
 
 open _root_.IsLocalRing in
-/-- A homomorphism of local rings `R → S` with `dim S = dim R + dim S ⧸ 𝔪_R S` is local: otherwise
-`𝔪_R S = S`, and the closed fibre `S ⧸ 𝔪_R S` is the zero ring, of dimension `⊥`. -/
+/-- A homomorphism of local rings $`R \to S` with $`\dim S = \dim R + \dim S / \mathfrak{m}_R S` is
+local: otherwise $`\mathfrak{m}_R S = S`, and the closed fibre $`S / \mathfrak{m}_R S` is the zero
+ring, of dimension {lean}`(⊥ : WithBot ℕ∞)`. -/
 theorem isLocalHom_of_ringKrullDim_eq_ringKrullDim_add_ringKrullDim_quotient_map_maximalIdeal
     [IsLocalRing R] [IsLocalRing S] (h : ringKrullDim S =
       ringKrullDim R + ringKrullDim (S ⧸ (maximalIdeal R).map (algebraMap R S))) :
@@ -379,9 +400,10 @@ theorem isLocalHom_of_ringKrullDim_eq_ringKrullDim_add_ringKrullDim_quotient_map
 
 variable (R) in
 open _root_.IsLocalRing in
-/-- **The dimension formula for local homomorphisms with going down.** For a local homomorphism
-`R → S` of local rings satisfying going down, for instance a flat one, with `S` Noetherian, the
-Krull dimension of `S` is the Krull dimension of `R` plus that of the closed fibre `S ⧸ 𝔪_R S`. -/
+/-- *The dimension formula for local homomorphisms with going down.* For a local homomorphism
+$`R \to S` of local rings satisfying going down, for instance a flat one, with {lean}`S` Noetherian,
+the Krull dimension of {lean}`S` is the Krull dimension of {lean}`R` plus that of the closed fibre
+$`S / \mathfrak{m}_R S`. -/
 @[stacks 00ON]
 theorem ringKrullDim_eq_ringKrullDim_add_ringKrullDim_quotient_map_maximalIdeal [IsLocalRing R]
     [IsLocalRing S] [IsNoetherianRing S] [IsLocalHom (algebraMap R S)]
@@ -399,9 +421,10 @@ theorem ringKrullDim_eq_ringKrullDim_add_ringKrullDim_quotient_map_maximalIdeal 
     ← maximalIdeal_height_eq_ringKrullDim, h, WithBot.coe_add]
 
 open _root_.IsLocalRing in
-/-- Along a homomorphism of local rings satisfying going down, for instance a flat one, with `S`
-Noetherian, under which the maximal ideal of `R` generates the maximal ideal of `S`, so that the
-closed fibre is a field, the Krull dimensions of `R` and `S` agree. -/
+/-- Along a homomorphism of local rings satisfying going down, for instance a flat one, with
+{lean}`S` Noetherian, under which the maximal ideal of {lean}`R` generates the maximal ideal of
+{lean}`S`, so that the closed fibre is a field, the Krull dimensions of {lean}`R` and {lean}`S`
+agree. -/
 theorem ringKrullDim_eq_of_hasGoingDown_of_map_maximalIdeal_eq [IsLocalRing R] [IsLocalRing S]
     [IsNoetherianRing S] [Algebra.HasGoingDown R S]
     (h : (maximalIdeal R).map (algebraMap R S) = maximalIdeal S) :
@@ -413,9 +436,9 @@ theorem ringKrullDim_eq_of_hasGoingDown_of_map_maximalIdeal_eq [IsLocalRing R] [
       (maximalIdeal.isMaximal S)), add_zero]
 
 open _root_.IsLocalRing in
-/-- Dividing the base of a local `R`-algebra `S` by an ideal `J`, with `R ⧸ J` local, does not
-change the closed fibre: the closed fibre of `R ⧸ J → S ⧸ J S` has the Krull dimension of the
-closed fibre `S ⧸ 𝔪_R S` of `R → S`. -/
+/-- Dividing the base of a local {lean}`R`-algebra {lean}`S` by an ideal {lean}`J`, with $`R / J`
+local, does not change the closed fibre: the closed fibre of $`R / J \to S / J S` has the Krull
+dimension of the closed fibre $`S / \mathfrak{m}_R S` of $`R \to S`. -/
 theorem ringKrullDim_quotient_map_maximalIdeal_quotient [IsLocalRing R] (J : Ideal R)
     [IsLocalRing (R ⧸ J)] :
     ringKrullDim ((S ⧸ J.map (algebraMap R S)) ⧸
@@ -432,8 +455,8 @@ theorem ringKrullDim_quotient_map_maximalIdeal_quotient [IsLocalRing R] (J : Ide
   exact ringKrullDim_eq_of_ringEquiv (DoubleQuot.quotQuotEquivQuotOfLE (Ideal.map_mono hJ))
 
 open _root_.IsLocalRing in
-/-- A local homomorphism satisfying going down with Noetherian target preserves the drop in
-Krull dimension modulo an ideal. If `dim R = dim (R ⧸ K) + d`, then `dim S = dim (S ⧸ K S) + d`. -/
+/-- A local homomorphism satisfying going down with Noetherian target preserves the drop in Krull
+dimension modulo an ideal. If $`\dim R = \dim (R / K) + d`, then $`\dim S = \dim(S / K(S)) + d`. -/
 theorem ringKrullDim_eq_ringKrullDim_quotient_map_add_of_hasGoingDown
     [IsLocalRing R] [IsLocalRing S] [IsNoetherianRing S] [IsLocalHom (algebraMap R S)]
     [Algebra.HasGoingDown R S] {K : Ideal R} {d : WithBot ℕ∞}

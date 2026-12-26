@@ -12,65 +12,73 @@ import TauCeti.Algebra.CharZero.NatCast
 import TauCeti.RingTheory.Polynomial.Cyclotomic.PrimePow
 import TauCeti.RingTheory.PowerSeries.Weierstrass.AevalRoot
 import TauCeti.RingTheory.PowerSeries.Weierstrass.AlgHom.Zeros
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The prime of a finite character and specialisation at it
 
-Let `O` be a complete discrete valuation ring and `Λ = O⟦X⟧` its Iwasawa algebra, read in the
-coordinate `γ = 1 + X` for a topological generator `γ` of `ℤ_p`. A finite character `ρ` of `ℤ_p`
-with `ρ(γ) = ζ` is the map `Λ → L` sending `X` to `ζ - 1`; its kernel is the height-one prime
-`P_ρ`. For a finitely generated torsion `Λ`-module `M` with characteristic polynomial `F_M`, the
-*order of vanishing* `ord_ρ char(M)` is the root multiplicity of `F_M` at `ζ - 1`, which is the
-multiplicity of `P_ρ` in the characteristic divisor of `M`
-(`TauCeti.Iwasawa.charDivisor_apply_eq_rootMultiplicity_sub_one`).
+Let $`O` be a complete discrete valuation ring and $`\Lambda = O[[X]]` its Iwasawa algebra, read in
+the coordinate $`\gamma = 1 + X` for a topological generator $`\gamma` of $`\mathbb{Z}_p`. A finite
+character $`\rho` of $`\mathbb{Z}_p` with $`\rho(\gamma) = \zeta` is the map $`\Lambda \to L`
+sending $`X` to $`\zeta - 1`; its kernel is the height-one prime $`P_{\rho}`. For a finitely
+generated torsion $`\Lambda`-module $`M` with characteristic polynomial $`F_M`, the _order of
+vanishing_ $`\operatorname{ord}_{\rho} \operatorname{char}(M)` is the root multiplicity of $`F_M` at
+$`\zeta - 1`, which is the multiplicity of $`P_{\rho}` in the characteristic divisor of $`M`
+({name}`TauCeti.Iwasawa.charDivisor_apply_eq_rootMultiplicity_sub_one`).
 
 This file proves three facts about these primes.
 
-* **Specialisation is bounded by the order of vanishing.** When `O` has characteristic zero, the
-  specialisation `L ⊗_{Λ,ρ} M` has dimension at most `ord_ρ char(M)` for every finite character
-  `ρ`. Repeated factors make it strict: for `M = Λ ⧸ (g ^ 2)`, with `g` the minimal polynomial
-  of `ζ - 1`, the specialisation is one-dimensional while the order is two.
-* **Characters of infinitely many orders separate elements.** An element of `Λ` killed by a
-  character of exact order `p ^ r` for each `r` in an infinite set is zero, since a nonzero power
-  series vanishes at only finitely many points `ζ - 1`
-  (`PowerSeries.finite_setOf_algHom_eq_zero`). For instance, an element killed by every character
-  of odd conductor exponent (exact orders `p ^ r`, `r ≥ 2` even), or by every character of even
-  conductor exponent, is zero.
-* **Over an unramified base the prime only sees the order of `ρ`.** If `p` is a prime element
-  of `O`, as for the ring of integers of a finite unramified extension of `ℚ_p`, then
-  `Φ_{p ^ r}(1 + X)` is irreducible over `O`, so it is the minimal polynomial of `ζ - 1` for every
-  primitive `p ^ r`-th root of unity `ζ`, and `P_ρ = (Φ_{p ^ r}(1 + X))` whenever `ρ` has exact
-  order `p ^ r`. Hence `P_ρ = P_{ρ'}` for any two characters of the same order, in particular for
-  `ρ` and `ρ⁻¹`, and `ord_ρ char(M) = ord_{ρ⁻¹} char(M)`. This identity is how the dual action,
-  which inverts characters, is compared with a characteristic ideal evaluated at the original
-  character. The description of the kernel holds more generally over an integrally closed domain
-  complete for an ideal containing `p`, in which `p` is a prime element.
+* *Specialisation is bounded by the order of vanishing.* When $`O` has characteristic zero, the
+  specialisation $`L \otimes_{\Lambda,\rho} M` has dimension at most
+  $`\operatorname{ord}_{\rho} \operatorname{char}(M)` for every finite character $`\rho`. Repeated
+  factors make it strict: for $`M = \Lambda / (g^2)`, with $`g` the minimal polynomial of
+  $`\zeta - 1`, the specialisation is one-dimensional while the order is two.
+* *Characters of infinitely many orders separate elements.* An element of $`\Lambda` killed by a
+  character of exact order $`p^r` for each $`r` in an infinite set is zero, since a nonzero power
+  series vanishes at only finitely many points $`\zeta - 1`
+  ({name}`PowerSeries.finite_setOf_algHom_eq_zero`). For instance, an element killed by every
+  character of odd conductor exponent (exact orders $`p^r`, $`r \ge 2` even), or by every character
+  of even conductor exponent, is zero.
+* *Over an unramified base the prime only sees the order of $`\rho`.* If $`p` is a prime element of
+  $`O`, as for the ring of integers of a finite unramified extension of $`\mathbb{Q}_p`, then
+  $`\Phi_{p^r}(1 + X)` is irreducible over $`O`, so it is the minimal polynomial of $`\zeta - 1` for
+  every primitive $`p^r`-th root of unity $`\zeta`, and $`P_{\rho} = (\Phi_{p^r}(1 + X))` whenever
+  $`\rho` has exact order $`p^r`. Hence $`P_{\rho} = P_{\rho'}` for any two characters of the same
+  order, in particular for $`\rho` and $`\rho^{-1}`, and
+  $`\operatorname{ord}_{\rho} \operatorname{char}(M) = \operatorname{ord}_{\rho^{-1}} \operatorname{char}(M)`.
+  This identity is how the dual action, which inverts characters, is compared with a characteristic
+  ideal evaluated at the original character. The description of the kernel holds more generally over
+  an integrally closed domain complete for an ideal containing $`p`, in which $`p` is a prime
+  element.
 
-Without the hypothesis on `p` the last statement fails: for odd `p`, over a ramified base
-containing a primitive `p`-th root of unity `ζ`, the linear polynomial `X - (ζ - 1)` is the
-minimal polynomial of `ζ - 1`, and it does not vanish at `ζ⁻¹ - 1`.
+Without the hypothesis on $`p` the last statement fails: for odd $`p`, over a ramified base
+containing a primitive $`p`-th root of unity $`\zeta`, the linear polynomial $`X - (\zeta - 1)` is
+the minimal polynomial of $`\zeta - 1`, and it does not vanish at $`\zeta^{-1} - 1`.
 
 ## Main results
 
-* `TauCeti.Iwasawa.finrank_baseChange_le_rootMultiplicity_sub_one`: the specialisation of a
+* {forward}`TauCeti.Iwasawa.finrank_baseChange_le_rootMultiplicity_sub_one`: the specialisation of a
   finitely generated torsion module at a finite character has dimension at most the order of
   vanishing of its characteristic polynomial there.
-* `TauCeti.Iwasawa.eq_zero_of_forall_isPrimitiveRoot`: an element killed by characters of
+* {forward}`TauCeti.Iwasawa.eq_zero_of_forall_isPrimitiveRoot`: an element killed by characters of
   infinitely many orders is zero.
-* `TauCeti.Iwasawa.ker_eq_span_cyclotomic_prime_pow_comp_X_add_one`: over a base in which `p` is
-  prime, the prime of a character of exact order `p ^ r` is generated by `Φ_{p ^ r}(1 + X)`.
-* `TauCeti.Iwasawa.ker_eq_ker_of_isPrimitiveRoot`: two characters of the same order have the same
-  prime.
-* `TauCeti.Iwasawa.rootMultiplicity_charPoly_sub_one_eq_of_isPrimitiveRoot` and
-  `TauCeti.Iwasawa.rootMultiplicity_charPoly_inv_sub_one`: the order of vanishing of the
+* {forward}`TauCeti.Iwasawa.ker_eq_span_cyclotomic_prime_pow_comp_X_add_one`: over a base in which
+  $`p` is prime, the prime of a character of exact order $`p^r` is generated by
+  $`\Phi_{p^r}(1 + X)`.
+* {forward}`TauCeti.Iwasawa.ker_eq_ker_of_isPrimitiveRoot`: two characters of the same order have
+  the same prime.
+* {forward}`TauCeti.Iwasawa.rootMultiplicity_charPoly_sub_one_eq_of_isPrimitiveRoot` and
+  {forward}`TauCeti.Iwasawa.rootMultiplicity_charPoly_inv_sub_one`: the order of vanishing of the
   characteristic polynomial is the same at any two characters of the same order, in particular at
-  `ρ` and `ρ⁻¹`.
+  $`\rho` and $`\rho^{-1}`.
 
 ## References
 
 * A. Burungale, S. Kobayashi and K. Ota, *Rubin's conjecture on local units in the anticyclotomic
   tower at inert primes*, Ann. of Math. 194 (2021), 943–966, proof of Theorem 6.2, p. 963.
-* L. Washington, *Introduction to Cyclotomic Fields*, second edition, GTM 83, §13.2.
+* L. Washington, _Introduction to Cyclotomic Fields_, second edition, GTM 83, §13.2.
 -/
 
 public section
@@ -85,12 +93,14 @@ variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
   {L L' : Type*} [Field L] [Algebra O L] [Module.IsTorsionFree O L] [Field L'] [Algebra O L']
   [Module.IsTorsionFree O L']
 
-/-- **Specialisation at a finite character is bounded by the order of vanishing.** Let `O` be a
-complete discrete valuation ring of characteristic zero with `p` in its maximal ideal, and let `L`
-be a field containing `O` on which `O⟦X⟧` acts with `X` acting as `ζ - 1`, where `ζ ^ p ^ n = 1`:
-this is a finite character `ρ` of `ℤ_p` with `ρ(1) = ζ`, read in the Iwasawa coordinate. For a
-finitely generated torsion `O⟦X⟧`-module `M`, the specialisation `L ⊗_{O⟦X⟧} M` of `M` at `ρ` has
-dimension at most the order of vanishing at `ζ - 1` of the characteristic polynomial of `M`. -/
+/-- *Specialisation at a finite character is bounded by the order of vanishing.* Let {lean}`O` be a
+complete discrete valuation ring of characteristic zero with {lean}`p` in its maximal ideal, and let
+{lean}`L` be a field containing {lean}`O` on which {lean}`O⟦X⟧` acts with {name}`X` acting as
+$`\zeta - 1`, where $`\zeta^{p^n} = 1`: this is a finite character $`\rho` of $`\mathbb{Z}_p` with
+$`\rho(1) = \zeta`, read in the Iwasawa coordinate. For a finitely generated torsion
+{lean}`O⟦X⟧`-module {lean}`M`, the specialisation $`L \otimes_{O[[X]]} M` of {lean}`M` at $`\rho`
+has dimension at most the order of vanishing at $`\zeta - 1` of the characteristic polynomial of
+{lean}`M`. -/
 theorem finrank_baseChange_le_rootMultiplicity_sub_one [CharZero O] [Algebra O⟦X⟧ L]
     [IsScalarTower O O⟦X⟧ L] [Module.Finite O⟦X⟧ M] (hM : Module.IsTorsion O⟦X⟧ M)
     (hp : p.Prime) (hpO : (p : O) ∈ maximalIdeal O) {n : ℕ} {ζ : L} (hζ : ζ ^ p ^ n = 1)
@@ -108,12 +118,12 @@ theorem finrank_baseChange_le_rootMultiplicity_sub_one [CharZero O] [Algebra O�
     ext; simp [φ, RingHom.mem_ker]
   exact finrank_baseChange_le_charDivisor hM (H.height_ker_eq_one hroot) L hF
 
-/-- **An element killed by characters of infinitely many orders is zero.** Let `O` be a complete
-discrete valuation ring with the prime `p` in its maximal ideal, `B` a domain in which `O` is
-torsion-free, and `S` an infinite set of exponents such that `B` contains a primitive `p ^ r`-th
-root of unity for every `r ∈ S`. If `f ∈ O⟦X⟧` is killed by every `O`-algebra map `φ : O⟦X⟧ → B`
-for which `1 + φ X` is a primitive `p ^ r`-th root of unity with `r ∈ S`, that is, by every
-character of exact order `p ^ r`, then `f = 0`. -/
+/-- *An element killed by characters of infinitely many orders is zero.* Let {lean}`O` be a complete
+discrete valuation ring with the prime {lean}`p` in its maximal ideal, {lean}`B` a domain in which
+{lean}`O` is torsion-free, and {lean}`S` an infinite set of exponents such that {lean}`B` contains a
+primitive $`p^r`-th root of unity for every $`r \in S`. If {lean}`(f : O⟦X⟧)` is killed by every
+{lean}`O`-algebra map $`\varphi : O[[X]] \to B` for which $`1 + \varphi X` is a primitive $`p^r`-th
+root of unity with $`r \in S`, that is, by every character of exact order $`p^r`, then $`f = 0`. -/
 theorem eq_zero_of_forall_isPrimitiveRoot {B : Type*} [CommRing B] [IsDomain B] [Algebra O B]
     [Module.IsTorsionFree O B] (hp : p.Prime) (hpO : (p : O) ∈ maximalIdeal O) {S : Set ℕ}
     (hS : S.Infinite) (hB : ∀ r ∈ S, ∃ ζ : B, IsPrimitiveRoot ζ (p ^ r)) {f : O⟦X⟧}
@@ -145,11 +155,12 @@ variable {A : Type*} [CommRing A] [IsDomain A] [IsIntegrallyClosed A] {I : Ideal
   [IsAdicComplete I A] [Algebra A L] [Module.IsTorsionFree A L] [Algebra A L']
   [Module.IsTorsionFree A L']
 
-/-- **The prime of a character over an unramified base.** Let `A` be an integrally closed domain,
-complete for an ideal `I` containing `p`, in which `p` is a prime element, such as the ring of
-integers of a finite unramified extension of `ℚ_p`. Let `φ : A⟦X⟧ → L` send `X` to `ζ - 1`, where
-`ζ` is a primitive `p ^ r`-th root of unity. Then the kernel of `φ` is generated by
-`Φ_{p ^ r}(1 + X)`; it depends only on `r`. -/
+/-- *The prime of a character over an unramified base.* Let {lean}`A` be an integrally closed
+domain, complete for an ideal {lean}`I` containing {lean}`p`, in which {lean}`p` is a prime element,
+such as the ring of integers of a finite unramified extension of $`\mathbb{Q}_p`. Let
+{lean}`φ : A⟦X⟧ → L` send {name}`X` to $`\zeta - 1`, where {lean}`ζ` is a primitive $`p^r`-th root
+of unity. Then the kernel of {lean}`φ` is generated by $`\Phi_{p^r}(1 + X)`; it depends only on
+{lean}`r`. -/
 theorem ker_eq_span_cyclotomic_prime_pow_comp_X_add_one (hpI : (p : A) ∈ I)
     (hpA : Prime (p : A)) (hζ : IsPrimitiveRoot ζ (p ^ r)) {φ : A⟦X⟧ →ₐ[A] L}
     (hφ : φ PowerSeries.X = ζ - 1) :
@@ -161,10 +172,11 @@ theorem ker_eq_span_cyclotomic_prime_pow_comp_X_add_one (hpI : (p : A) ∈ I)
     simpa using hζ.isRoot_cyclotomic (NeZero.pos _)
   rw [H.ker_eq_span_minpoly hroot, hφ, hζ.minpoly_sub_one_eq_cyclotomic_comp_of_prime A hpA]
 
-/-- **Characters of the same order have the same prime** over an integrally closed domain `A`,
-complete for an ideal containing `p`, in which `p` is a prime element: if `φ` and `ψ` send `X` to
-`ζ - 1` and `ζ' - 1` for primitive `p ^ r`-th roots of unity `ζ` and `ζ'`, possibly in different
-fields, then `φ` and `ψ` have the same kernel. -/
+/-- *Characters of the same order have the same prime* over an integrally closed domain {lean}`A`,
+complete for an ideal containing {lean}`p`, in which {lean}`p` is a prime element: if {lean}`φ` and
+{lean}`ψ` send {name}`X` to $`\zeta - 1` and $`\zeta' - 1` for primitive $`p^r`-th roots of unity
+{lean}`ζ` and {lean}`ζ'`, possibly in different fields, then {lean}`φ` and {lean}`ψ` have the same
+kernel. -/
 theorem ker_eq_ker_of_isPrimitiveRoot (hpI : (p : A) ∈ I) (hpA : Prime (p : A))
     (hζ : IsPrimitiveRoot ζ (p ^ r)) (hζ' : IsPrimitiveRoot ζ' (p ^ r)) {φ : A⟦X⟧ →ₐ[A] L}
     {ψ : A⟦X⟧ →ₐ[A] L'} (hφ : φ PowerSeries.X = ζ - 1) (hψ : ψ PowerSeries.X = ζ' - 1) :
@@ -174,10 +186,10 @@ theorem ker_eq_ker_of_isPrimitiveRoot (hpI : (p : A) ∈ I) (hpA : Prime (p : A)
 
 end Kernel
 
-/-- **The order of vanishing at a character only depends on its order** over a complete discrete
-valuation ring in which `p` is a prime element: for primitive `p ^ r`-th roots of unity `ζ` and
-`ζ'`, possibly in different fields, the characteristic polynomial of an `O⟦X⟧`-module has the same
-root multiplicity at `ζ - 1` and at `ζ' - 1`. -/
+/-- *The order of vanishing at a character only depends on its order* over a complete discrete
+valuation ring in which {lean}`p` is a prime element: for primitive $`p^r`-th roots of unity
+{lean}`ζ` and {lean}`ζ'`, possibly in different fields, the characteristic polynomial of an
+{lean}`O⟦X⟧`-module has the same root multiplicity at $`\zeta - 1` and at $`\zeta' - 1`. -/
 theorem rootMultiplicity_charPoly_sub_one_eq_of_isPrimitiveRoot (hpO : Prime (p : O))
     (hζ : IsPrimitiveRoot ζ (p ^ r)) (hζ' : IsPrimitiveRoot ζ' (p ^ r)) :
     ((charPoly O M).map (algebraMap O L)).rootMultiplicity (ζ - 1) =
@@ -201,9 +213,10 @@ theorem rootMultiplicity_charPoly_sub_one_eq_of_isPrimitiveRoot (hpO : Prime (p 
   congr 2
   exact ker_eq_ker_of_isPrimitiveRoot hpm hpO hζ hζ' (H.aevalRoot_X hroot) (H.aevalRoot_X hroot')
 
-/-- **`ord_ρ = ord_{ρ⁻¹}` over an unramified base.** Over a complete discrete valuation ring in
-which `p` is a prime element, the characteristic polynomial of an `O⟦X⟧`-module has the same root
-multiplicity at `ζ⁻¹ - 1` and at `ζ - 1`, for every primitive `p ^ r`-th root of unity `ζ`. -/
+/-- *$`\operatorname{ord}_{\rho} = \operatorname{ord}_{\rho^{-1}}` over an unramified base.* Over a
+complete discrete valuation ring in which {lean}`p` is a prime element, the characteristic
+polynomial of an {lean}`O⟦X⟧`-module has the same root multiplicity at $`\zeta^{-1} - 1` and at
+$`\zeta - 1`, for every primitive $`p^r`-th root of unity {lean}`ζ`. -/
 theorem rootMultiplicity_charPoly_inv_sub_one (hpO : Prime (p : O))
     (hζ : IsPrimitiveRoot ζ (p ^ r)) :
     ((charPoly O M).map (algebraMap O L)).rootMultiplicity (ζ⁻¹ - 1) =

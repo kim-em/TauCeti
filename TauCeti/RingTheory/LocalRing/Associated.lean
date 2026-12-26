@@ -7,14 +7,19 @@ module
 
 public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 import TauCeti.RingTheory.LocalRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Associated elements and principal ideals in local rings
 
-Unlike in general rings with zero divisors (e.g. `x` and `x * z` in `k[x, z] ⧸ (x * (1 - z ^ 2))`),
-mutual divisibility in any local ring characterizes `Associated` with no domain or commutativity
-hypothesis (`associated_of_dvd_dvd`, `associated_iff_dvd_dvd`), and in a commutative local ring two
-elements generate the same principal ideal iff associated (`span_singleton_eq_span_singleton`).
+Unlike in general rings with zero divisors (e.g. $`x` and $`x \cdot z` in
+$`k[x, z] / (x \cdot (1 - z^2))`), mutual divisibility in any local ring characterizes
+{name}`Associated` with no domain or commutativity hypothesis ({name}`associated_of_dvd_dvd`,
+{forward (full := TauCeti.IsLocalRing.associated_iff_dvd_dvd)}`associated_iff_dvd_dvd`), and in a
+commutative local ring two elements generate the same principal ideal iff associated
+({forward (full := TauCeti.IsLocalRing.span_singleton_eq_span_singleton)}`span_singleton_eq_span_singleton`).
 Thus invariants defined from a generator of a principal ideal of a local ring (such as its maximal
 ideal) are independent of the generator once invariant under unit multiples.
 -/

@@ -9,29 +9,33 @@ public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.RingTheory.Coprime.Basic
 public import Mathlib.RingTheory.Localization.Away.Basic
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mayer–Vietoris sequence of two coprime elements
 
-Let `B` be a commutative ring and `u, v : B` coprime elements, so that the basic open subsets
-`D(u)` and `D(v)` cover `Spec B`. Then the Mayer–Vietoris sequence
+Let $`B` be a commutative ring and $`u, v : B` coprime elements, so that the basic open subsets
+$`D(u)` and $`D(v)` cover $`\operatorname{Spec} B`. Then the Mayer–Vietoris sequence
 
-`0 → B → B[1/u] × B[1/v] → B[1/(uv)] → 0`,
+$`0 \to B \to B[1/u] \times B[1/v] \to B[1/(uv)] \to 0`,
 
-with first map `b ↦ (b, b)` and second map `(x, y) ↦ x - y`, is exact. This is the Čech complex of
-the structure sheaf for this cover, and its exactness at the last term says that this Čech
-complex has no first cohomology. The localizations are arbitrary `IsLocalization.Away` models, and
-the maps to `B[1/(uv)]` are any ring homomorphisms compatible with the maps from `B` (they are
-unique, for instance `IsLocalization.Away.awayToAwayRight`).
+with first map $`b \mapsto (b, b)` and second map $`(x, y) \mapsto x - y`, is exact. This is the
+Čech complex of the structure sheaf for this cover, and its exactness at the last term says that
+this Čech complex has no first cohomology. The localizations are arbitrary
+{name}`IsLocalization.Away` models, and the maps to $`B[1/(uv)]` are any ring homomorphisms
+compatible with the maps from $`B` (they are unique, for instance
+{name}`IsLocalization.Away.awayToAwayRight`).
 
 ## Main results
 
-* `IsLocalization.Away.mayerVietoris_injective`: an element vanishing in `B[1/u]` and in `B[1/v]`
-  vanishes.
-* `IsLocalization.Away.mayerVietoris_exact`: elements of `B[1/u]` and `B[1/v]` with the same image
-  in `B[1/(uv)]` come from a single element of `B`.
-* `IsLocalization.Away.mayerVietoris_surjective`: every element of `B[1/(uv)]` is a difference of
-  elements of `B[1/u]` and `B[1/v]`.
+* {forward}`IsLocalization.Away.mayerVietoris_injective`: an element vanishing in $`B[1/u]` and in
+  $`B[1/v]` vanishes.
+* {forward}`IsLocalization.Away.mayerVietoris_exact`: elements of $`B[1/u]` and $`B[1/v]` with the
+  same image in $`B[1/(uv)]` come from a single element of $`B`.
+* {forward}`IsLocalization.Away.mayerVietoris_surjective`: every element of $`B[1/(uv)]` is a
+  difference of elements of $`B[1/u]` and $`B[1/v]`.
 
 ## References
 
@@ -49,7 +53,8 @@ variable {B : Type*} [CommRing B] {u v : B} (huv : IsCoprime u v)
   [IsLocalization.Away (u * v) Buv]
 include huv
 
-/-- An element of `B` vanishing in `B[1/u]` and in `B[1/v]` vanishes, for coprime `u` and `v`. -/
+/-- An element of {lean}`B` vanishing in $`B[1/u]` and in $`B[1/v]` vanishes, for coprime {lean}`u`
+and {lean}`v`. -/
 theorem mayerVietoris_injective :
     Function.Injective fun b : B ↦ (algebraMap B Bu b, algebraMap B Bv b) := by
   refine (injective_iff_map_eq_zero ((algebraMap B Bu).prod (algebraMap B Bv))).2 fun b hb ↦ ?_
@@ -65,8 +70,8 @@ variable {ρu : Bu →+* Buv} {ρv : Bv →+* Buv}
   (hρv : ∀ b, ρv (algebraMap B Bv b) = algebraMap B Buv b)
 include hρu hρv
 
-/-- Elements of `B[1/u]` and `B[1/v]` with the same image in `B[1/(uv)]` are the images of a single
-element of `B`, for coprime `u` and `v`. -/
+/-- Elements of $`B[1/u]` and $`B[1/v]` with the same image in $`B[1/(uv)]` are the images of a
+single element of {lean}`B`, for coprime {lean}`u` and {lean}`v`. -/
 theorem mayerVietoris_exact :
     Function.Exact (fun b : B ↦ (algebraMap B Bu b, algebraMap B Bv b))
       (fun p : Bu × Bv ↦ ρu p.1 - ρv p.2) := by
@@ -108,8 +113,8 @@ theorem mayerVietoris_exact :
     obtain ⟨rfl, rfl⟩ := Prod.mk.inj hb
     rw [hρu, hρv]
 
-/-- Every element of `B[1/(uv)]` is a difference of the images of elements of `B[1/u]` and
-`B[1/v]`, for coprime `u` and `v`. -/
+/-- Every element of $`B[1/(uv)]` is a difference of the images of elements of $`B[1/u]` and
+$`B[1/v]`, for coprime {lean}`u` and {lean}`v`. -/
 theorem mayerVietoris_surjective :
     Function.Surjective fun p : Bu × Bv ↦ ρu p.1 - ρv p.2 := by
   intro z

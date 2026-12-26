@@ -8,49 +8,63 @@ module
 public import Mathlib.FieldTheory.Perfect
 public import Mathlib.Order.Filter.Basic
 public import Mathlib.RingTheory.Localization.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localization of a product ring at tuples eventually equal to one
 
-Given a filter `l` on an index type `ι` and a family `B : ι → Type*` of `MulOneClass`es, the
-submonoid `Submonoid.eventuallyOne l B` of `∀ i, B i` consists of the tuples `x` such that
-`∀ᶠ i in l, x i = 1`. When each `B i` is a commutative semiring, localizing `∀ i, B i` at
-`Submonoid.eventuallyOne l B` produces the filtered reduced product of `B` along `l`: equality,
-vanishing, and divisibility of images of tuples hold in the localization if and only if they hold
-eventually along `l`, and perfectness of each factor `B i` passes directly to the localization
-without requiring an exponential characteristic hypothesis.
+Given a filter $`l` on an index type $`\iota` and a family $`B : \iota \to \operatorname{Type}` of
+{name}`MulOneClass`es, the submonoid {forward}`Submonoid.eventuallyOne` (of $`l` and $`B`) of
+$`\prod_i B(i)` consists of the tuples $`x` such that $`\forall^f i \in l,\ x(i) = 1`. When each
+$`B(i)` is a commutative semiring, localizing $`\prod_i B(i)` at
+{forward}`Submonoid.eventuallyOne` of $`l` and $`B` produces the filtered reduced product of $`B`
+along $`l`: equality, vanishing, and divisibility of images of tuples hold in the
+localization if and only if they hold eventually along $`l`, and perfectness of each factor $`B(i)`
+passes directly to the localization without requiring an exponential characteristic hypothesis.
 
-When `l` is nontrivial (`l.NeBot`), any element of a `(∀ i, B i)`-module killed after base change
-to the localization is annihilated by a tuple `s` taking the value `1` at some coordinate `i`.
+When $`l` is nontrivial ({name}`Filter.NeBot` of $`l`), any element of a $`\prod_i B(i)`-module
+killed after base change to the localization is annihilated by a tuple $`s` taking the value $`1` at
+some coordinate $`i`.
 
 ## Main definitions and results
 
-* `Submonoid.eventuallyOne`, `Submonoid.mem_eventuallyOne`: the submonoid
-  `{x : ∀ i, B i | ∀ᶠ i in l, x i = 1}`.
-* `IsLocalization.eventuallyOne_algebraMap_eq_iff`,
-  `IsLocalization.eventuallyOne_algebraMap_eq_zero_iff`,
-  `IsLocalization.eventuallyOne_algebraMap_dvd_iff`: equality, vanishing, and divisibility in a
-  localization at `Submonoid.eventuallyOne l B` are equivalent to holding eventually along `l`.
-* `IsLocalization.eventuallyOne_algebraMap_surjective` gives a tuple representing each element.
-* `IsLocalization.eventuallyOne_isUnit_algebraMap_iff` tests units by eventual invertibility.
-* `Localization.nontrivial_eventuallyOne` gives nontriviality for nontrivial factors and `l.NeBot`.
-* `IsLocalization.eventuallyOne_pure` identifies the reduced product at `pure i` with `B i`.
-* `Submonoid.eventuallyOne_le_comap_pi` shows that coordinatewise maps preserve the submonoid,
-  giving the induced map `Localization.eventuallyOneMap` on reduced products.
-* `IsLocalization.eventuallyOne_perfectRing_of_eventually`,
-  `IsLocalization.eventuallyOne_perfectRing`: a localization of a product of commutative semirings
-  at `Submonoid.eventuallyOne l B` is `p`-perfect whenever the factors are `p`-perfect eventually
-  along `l` (in particular, when all factors are `p`-perfect).
-* `IsLocalization.eventuallyOne_exists_eval_eq_one_of_one_tmul_eq_zero`: for `[l.NeBot]`,
-  `1 ⊗ₜ m = 0` in `L ⊗[∀ i, B i] M` yields `s ∈ Submonoid.eventuallyOne l B` and `i : ι` with
-  `s i = 1` and `s • m = 0`.
+* {forward}`Submonoid.eventuallyOne`, {forward}`Submonoid.mem_eventuallyOne`: the submonoid
+  $`\{x \in \prod_i B(i) \mid \forall^f i \in l,\ x(i) = 1\}`.
+* {forward}`IsLocalization.eventuallyOne_algebraMap_eq_iff`,
+  {forward}`IsLocalization.eventuallyOne_algebraMap_eq_zero_iff`,
+  {forward}`IsLocalization.eventuallyOne_algebraMap_dvd_iff`: equality, vanishing, and divisibility
+  in a localization at {forward}`Submonoid.eventuallyOne` of $`l` and $`B` are equivalent to
+  holding eventually along $`l`.
+* {forward}`IsLocalization.eventuallyOne_algebraMap_surjective` gives a tuple representing each
+  element.
+* {forward}`IsLocalization.eventuallyOne_isUnit_algebraMap_iff` tests units by eventual
+  invertibility.
+* {forward}`Localization.nontrivial_eventuallyOne` gives nontriviality for nontrivial factors and
+  {name}`Filter.NeBot` of $`l`.
+* {forward}`IsLocalization.eventuallyOne_pure` identifies the reduced product at
+  {forward_lean (ns := Submonoid)}`(pure i : Filter ι)` with $`B(i)`.
+* {forward}`Submonoid.eventuallyOne_le_comap_pi` shows that coordinatewise maps preserve the
+  submonoid, giving the induced map {forward}`Localization.eventuallyOneMap` on reduced products.
+* {forward}`IsLocalization.eventuallyOne_perfectRing_of_eventually`,
+  {forward}`IsLocalization.eventuallyOne_perfectRing`: a localization of a product of commutative
+  semirings at {forward}`Submonoid.eventuallyOne` of $`l` and $`B` is $`p`-perfect whenever the
+  factors are $`p`-perfect eventually along $`l` (in particular, when all factors are $`p`-perfect).
+* {forward}`IsLocalization.eventuallyOne_exists_eval_eq_one_of_one_tmul_eq_zero`: for an instance
+  {name}`Filter.NeBot` of $`l`, $`1 \otimes m = 0` in $`L \otimes_{\prod_i B(i)} M` yields
+  a tuple $`s` in {forward}`Submonoid.eventuallyOne` of $`l` and $`B` and $`i : \iota` with
+  $`s(i) = 1` and $`s \cdot m = 0`.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean`
+Adapted and generalized from grh-lean
 (https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0,
-Copyright 2026 Anthropic, PBC), file `src/Lib/PadicComparison/Descent/AlmostDescent.lean`
-(`New.Variety.exists_tensorPush_ne_zero_of_isChain`).
+Copyright 2026 Anthropic, PBC), file
+[src/Lib/PadicComparison/Descent/AlmostDescent.lean][AlmostDescent]
+(the source's auxiliary lemma).
+
+[AlmostDescent]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Descent/AlmostDescent.lean
 -/
 
 public section
@@ -61,7 +75,8 @@ namespace Submonoid
 
 variable {ι : Type*} (l : Filter ι) (B : ι → Type*) [∀ i, MulOneClass (B i)]
 
-/-- The submonoid of `∀ i, B i` consisting of tuples that are eventually `1` along `l`. -/
+/-- The submonoid of {lean}`∀ i, B i` consisting of tuples that are eventually $`1` along {lean}`l`.
+-/
 def eventuallyOne : Submonoid (∀ i, B i) where
   carrier := {x | ∀ᶠ i in l, x i = 1}
   mul_mem' hx hy := hx.mp (hy.mono fun _ hy' hx' ↦ by rw [Pi.mul_apply, hx', hy', one_mul])
@@ -82,8 +97,8 @@ variable {ι : Type*} {l : Filter ι} {B : ι → Type*} [∀ i, CommSemiring (B
   {L : Type*} [CommSemiring L] [Algebra (∀ i, B i) L]
   [IsLocalization (Submonoid.eventuallyOne l B) L]
 
-/-- Two tuples in `∀ i, B i` have the same image in a localization at `Submonoid.eventuallyOne l B`
-if and only if they agree eventually along `l`. -/
+/-- Two tuples in {lean}`∀ i, B i` have the same image in a localization at
+{lean}`Submonoid.eventuallyOne l B` if and only if they agree eventually along {lean}`l`. -/
 theorem eventuallyOne_algebraMap_eq_iff {x y : ∀ i, B i} :
     algebraMap (∀ i, B i) L x = algebraMap (∀ i, B i) L y ↔ ∀ᶠ i in l, x i = y i := by
   classical
@@ -109,15 +124,16 @@ theorem eventuallyOne_algebraMap_surjective (l : Filter ι) (B : ι → Type*)
     (eventuallyOne_algebraMap_eq_iff (l := l)).mpr s.property
   exact ⟨x, by simpa [hs] using h.symm⟩
 
-/-- A tuple in `∀ i, B i` maps to zero in a localization at `Submonoid.eventuallyOne l B` if and
-only if it vanishes eventually along `l`. -/
+/-- A tuple in {lean}`∀ i, B i` maps to zero in a localization at
+{lean}`Submonoid.eventuallyOne l B` if and only if it vanishes eventually along {lean}`l`. -/
 theorem eventuallyOne_algebraMap_eq_zero_iff {x : ∀ i, B i} :
     algebraMap (∀ i, B i) L x = 0 ↔ ∀ᶠ i in l, x i = 0 := by
   simpa only [map_zero, Pi.zero_apply] using
     eventuallyOne_algebraMap_eq_iff (l := l) (L := L) (x := x) (y := 0)
 
-/-- One tuple in `∀ i, B i` divides another in a localization at `Submonoid.eventuallyOne l B` if
-and only if it divides it eventually coordinatewise along `l`. -/
+/-- One tuple in {lean}`∀ i, B i` divides another in a localization at
+{lean}`Submonoid.eventuallyOne l B` if and only if it divides it eventually coordinatewise along
+{lean}`l`. -/
 theorem eventuallyOne_algebraMap_dvd_iff {x y : ∀ i, B i} :
     algebraMap (∀ i, B i) L x ∣ algebraMap (∀ i, B i) L y ↔ ∀ᶠ i in l, x i ∣ y i := by
   classical
@@ -146,9 +162,10 @@ theorem eventuallyOne_isUnit_algebraMap_iff {x : ∀ i, B i} :
   simpa only [map_one, Pi.one_apply, ← isUnit_iff_dvd_one] using
     eventuallyOne_algebraMap_dvd_iff (l := l) (L := L) (x := x) (y := 1)
 
-/-- If `l` is a nontrivial filter and `m` in a `(∀ i, B i)`-module `M` satisfies `1 ⊗ₜ m = 0` after
-base change to a localization `L` at `Submonoid.eventuallyOne l B`, then some tuple
-`s ∈ Submonoid.eventuallyOne l B` annihilates `m` and takes the value `1` at some coordinate `i`.
+/-- If {lean}`l` is a nontrivial filter and {lean}`m` in a {lean}`(∀ i, B i)`-module {lean}`M`
+satisfies {lean}`(1 : L) ⊗ₜ[∀ i, B i] m = 0` after base change to a localization {lean}`L` at
+{lean}`Submonoid.eventuallyOne l B`, then some tuple $`s` in {lean}`Submonoid.eventuallyOne l B`
+annihilates {lean}`m` and takes the value $`1` at some coordinate $`i`.
 -/
 theorem eventuallyOne_exists_eval_eq_one_of_one_tmul_eq_zero [l.NeBot]
     {M : Type*} [AddCommMonoid M] [Module (∀ i, B i) M] {m : M}
@@ -161,8 +178,8 @@ theorem eventuallyOne_exists_eval_eq_one_of_one_tmul_eq_zero [l.NeBot]
 
 end CommSemiring
 
-/-- A localization of a product of commutative semirings at `Submonoid.eventuallyOne l B` is
-`p`-perfect whenever `B i` is `p`-perfect eventually along `l`. -/
+/-- A localization of a product of commutative semirings at {lean}`Submonoid.eventuallyOne l B` is
+{lean}`p`-perfect whenever $`B(i)` is {lean}`p`-perfect eventually along {lean}`l`. -/
 theorem eventuallyOne_perfectRing_of_eventually {ι : Type*} (l : Filter ι) (B : ι → Type*)
     [∀ i, CommSemiring (B i)] (L : Type*) [CommSemiring L] [Algebra (∀ i, B i) L]
     [IsLocalization (Submonoid.eventuallyOne l B) L] (p : ℕ)
@@ -201,8 +218,8 @@ theorem eventuallyOne_perfectRing_of_eventually {ι : Type*} (l : Filter ι) (B 
           (hi_perf.bijective_frobenius.surjective (s.val i)).choose_spec
       simp [hyi, hti, mul_comm]
 
-/-- A localization of a product of `p`-perfect commutative semirings at
-`Submonoid.eventuallyOne l B` is `p`-perfect. -/
+/-- A localization of a product of {lean}`p`-perfect commutative semirings at
+{lean}`Submonoid.eventuallyOne l B` is {lean}`p`-perfect. -/
 theorem eventuallyOne_perfectRing {ι : Type*} (l : Filter ι) (B : ι → Type*)
     [∀ i, CommSemiring (B i)] (L : Type*) [CommSemiring L] [Algebra (∀ i, B i) L]
     [IsLocalization (Submonoid.eventuallyOne l B) L] (p : ℕ) [∀ i, PerfectRing (B i) p] :
@@ -225,8 +242,8 @@ section
 variable {ι : Type*} {B : ι → Type*} {C : ι → Type*}
   [∀ i, CommSemiring (B i)] [∀ i, CommSemiring (C i)] (l : Filter ι) (f : ∀ i, B i →+* C i)
 
-/-- `Submonoid.eventuallyOne l B` lies in the preimage of `Submonoid.eventuallyOne l C` under
-the coordinatewise product of the maps `f i`, as required by `IsLocalization.map`. -/
+/-- {lean}`Submonoid.eventuallyOne l B` lies in the preimage of {lean}`Submonoid.eventuallyOne l C`
+under the coordinatewise product of the maps $`f(i)`, as required by {name}`IsLocalization.map`. -/
 theorem Submonoid.eventuallyOne_le_comap_pi :
     Submonoid.eventuallyOne l B ≤
       (Submonoid.eventuallyOne l C).comap (RingHom.pi fun i ↦ (f i).comp (Pi.evalRingHom B i)) := by

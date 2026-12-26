@@ -8,15 +8,18 @@ module
 public import Mathlib.RingTheory.LaurentSeries
 public import TauCeti.RingTheory.HahnSeries.Map
 import TauCeti.RingTheory.LaurentSeries.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient Frobenius on Laurent series
 
-The arithmetic `p^f`-Frobenius on `k((X))` acts on coefficients and fixes `X`. It is the
+The arithmetic $`p^f`-Frobenius on $`k((X))` acts on coefficients and fixes $`X`. It is the
 scalar twist for equal-characteristic isocrystals and their difference equations. Over a field
-`k` it and its inverse preserve the `X`-adic valuation
-(`TauCeti.LaurentSeries.valuation_coefficientFrobenius`,
-`TauCeti.LaurentSeries.valuation_coefficientFrobenius_symm`).
+$`k` it and its inverse preserve the $`X`-adic valuation
+({forward}`TauCeti.LaurentSeries.valuation_coefficientFrobenius`,
+{forward}`TauCeti.LaurentSeries.valuation_coefficientFrobenius_symm`).
 -/
 
 public section
@@ -28,7 +31,7 @@ namespace TauCeti.LaurentSeries
 
 variable (p : ℕ) {k : Type*}
 
-/-- Apply the `p^f`-power automorphism to each coefficient of a Laurent series. -/
+/-- Apply the $`p^f`-power automorphism to each coefficient of a Laurent series. -/
 noncomputable def coefficientFrobenius [CommSemiring k] [ExpChar k p] [PerfectRing k p] (f : ℕ) :
     k⸨X⸩ ≃+* k⸨X⸩ :=
   mapRingEquiv (iterateFrobeniusEquiv k p f)
@@ -63,7 +66,7 @@ theorem coe_coefficientFrobenius_symm (f : ℕ) :
   simpa only [RingHom.coe_coe] using
     congrArg DFunLike.coe (coefficientFrobenius_symm_toRingHom (k := k) p f)
 
-/-- The coefficient of a Laurent series is raised to `p^f` by coefficient Frobenius. -/
+/-- The coefficient of a Laurent series is raised to $`p^f` by coefficient Frobenius. -/
 @[simp]
 theorem coeff_coefficientFrobenius (f : ℕ) (x : k⸨X⸩) (j : ℤ) :
     (coefficientFrobenius p f x).coeff j = x.coeff j ^ p ^ f := by
@@ -132,7 +135,7 @@ section Algebra
 variable (k₀ : Type*) [CommSemiring k₀] [Algebra k₀ k] {f : ℕ}
 
 /-- Coefficient Frobenius is linear over the Laurent series of a base semiring
-whose image is fixed by the `p ^ f` power map. -/
+whose image is fixed by the $`p^f` power map. -/
 noncomputable def coefficientFrobeniusAlgEquiv
     (hfix : ∀ a : k₀, (algebraMap k₀ k a) ^ (p ^ f) = algebraMap k₀ k a) :
     letI := coefficientAlgebra ℤ k₀ k
@@ -173,14 +176,14 @@ namespace TauCeti.LaurentSeries
 
 variable (p : ℕ) {k : Type*} [Field k] [ExpChar k p] [PerfectRing k p]
 
-/-- Coefficient Frobenius preserves the `X`-adic valuation. -/
+/-- Coefficient Frobenius preserves the $`X`-adic valuation. -/
 @[simp]
 theorem valuation_coefficientFrobenius (f : ℕ) (x : k⸨X⸩) :
     Valued.v (coefficientFrobenius p f x) = Valued.v x := by
   rw [coe_coefficientFrobenius]
   exact valuation_mapRingHom _ x
 
-/-- Inverse coefficient Frobenius preserves the `X`-adic valuation. -/
+/-- Inverse coefficient Frobenius preserves the $`X`-adic valuation. -/
 @[simp]
 theorem valuation_coefficientFrobenius_symm (f : ℕ) (x : k⸨X⸩) :
     Valued.v ((coefficientFrobenius p f).symm x) = Valued.v x := by

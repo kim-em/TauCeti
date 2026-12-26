@@ -7,22 +7,25 @@ module
 
 public import TauCeti.RingTheory.LaurentSeries.Level.Topology
 public import TauCeti.Topology.Algebra.Module.ModuleTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The base-field module topology on a ramified Laurent level
 
-For the extension `L = K⸨u⸩` of `F = K⸨t⸩` given by `t = u ^ d`, the valuation topology
-on `L` agrees with its `F`-module topology. The exponent-congruence coordinates in the basis
-`1, u, ..., u ^ (d - 1)` give a continuous linear equivalence with `Fin d → F`: contraction
-extracts each coordinate, while a finite sum reconstructs the series.
+For the extension $`L = K⸨u⸩` of $`F = K((t))` given by $`t = u^d`, the valuation topology on $`L`
+agrees with its $`F`-module topology. The exponent-congruence coordinates in the basis
+$`1, u, \ldots, u^{d - 1}` give a continuous linear equivalence with {forward_lean}`Fin d → F`:
+contraction extracts each coordinate, while a finite sum reconstructs the series.
 
-Consequently linear maps from a level to topological `F`-modules are continuous by
-`IsModuleTopology.continuous_of_linearMap`. In particular, an algebraic level chart from an
-extension carrying the `F`-module topology can be upgraded using
-`LinearEquiv.toContinuousLinearEquivOfIsModuleTopology`. These comparisons require neither
-algebraic closedness nor a restriction on the characteristic of `K`.
+Consequently linear maps from a level to topological $`F`-modules are continuous by
+{name}`IsModuleTopology.continuous_of_linearMap`. In particular, an algebraic level chart from an
+extension carrying the $`F`-module topology can be upgraded using
+{name}`LinearEquiv.toContinuousLinearEquivOfIsModuleTopology`. These comparisons require neither
+algebraic closedness nor a restriction on the characteristic of $`K`.
 
-The valuation topology on the continuous one-forms of a level is also the `F`-module topology,
+The valuation topology on the continuous one-forms of a level is also the $`F`-module topology,
 by restriction of scalars along this finite extension. Thus scalar-extended forms and their
 level presentations can be compared in the category of topological modules, not just
 algebraically.
@@ -37,7 +40,7 @@ namespace TauCeti.LaurentSeries.Level
 variable (K : Type*) [Field K] (d : ℕ+)
 
 /-- The congruence-class coordinates of a ramified level are a continuous linear equivalence
-for the valuation topology, with inverse the finite sum in the basis `1, u, ..., u^(d - 1)`. -/
+for the valuation topology, with inverse the finite sum in the basis $`1, u, \ldots, u^{d - 1}`. -/
 noncomputable def basisContinuousLinearEquiv :
     Level K d ≃L[K⸨X⸩] (Fin d → K⸨X⸩) where
   toLinearEquiv := (basis K d).equivFun

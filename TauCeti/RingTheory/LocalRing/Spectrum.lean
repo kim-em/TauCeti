@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.DedekindDomain.Basic
 public import Mathlib.RingTheory.KrullDimension.Zero
 public import TauCeti.RingTheory.Depth.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closed point of a local spectrum
@@ -16,14 +19,14 @@ The complement of the closed point of the spectrum of a local ring is dense exac
 ring has positive Krull dimension. In particular it is dense for a Noetherian local ring of
 positive depth. Neither reducedness nor irreducibility is needed.
 
-This supplies the density hypothesis for restricting finite étale covers to the complement of
-the closed point. The corresponding open inclusion is dominant by
-`AlgebraicGeometry.Opens.isDominant_ι`.
+This supplies the density hypothesis for restricting finite étale covers to the complement of the
+closed point. The corresponding open inclusion is dominant by
+{name (scope := "Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap")}`AlgebraicGeometry.Opens.isDominant_ι`.
 
 A set generating an ideal with maximal radical vanishes exactly at the closed point.
 
-A local ring of dimension at most one (`Ring.DimensionLEOne`) whose spectrum has a point other
-than the closed point is a domain (`TauCeti.IsLocalRing.isDomain_of_ne_closedPoint`).
+A local ring of dimension at most one ({name}`Ring.DimensionLEOne`) whose spectrum has a point other
+than the closed point is a domain ({forward}`TauCeti.IsLocalRing.isDomain_of_ne_closedPoint`).
 
 ## References
 

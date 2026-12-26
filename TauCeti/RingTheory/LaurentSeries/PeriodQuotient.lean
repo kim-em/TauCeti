@@ -9,13 +9,15 @@ public import TauCeti.RingTheory.IntegralClosure.PeriodQuotient
 public import TauCeti.RingTheory.LaurentSeries.IntegrallyClosed
 import TauCeti.RingTheory.RootsOfUnity.IntegrallyClosed
 
+set_option doc.verso true
+
 /-!
 # Torsion in the multiplicative period quotient of a Laurent series ring
 
-For a domain `R`, if the order of the period is coprime to `n`, every class killed by `n` in
-`R⸨X⸩ˣ / q^ℤ` has a unique representative among the constant `n`-th roots of unity. This applies
-to every positive index for a uniformizer. Constant units inject whenever the period has nonzero
-order, and more generally whenever the period is trivial or nonconstant.
+For a domain $`R`, if the order of the period is coprime to $`n`, every class killed by $`n` in
+$`R(\!(X)\!)^{\times} / q^{\mathbb{Z}}` has a unique representative among the constant $`n`-th roots
+of unity. This applies to every positive index for a uniformizer. Constant units inject whenever the
+period has nonzero order, and more generally whenever the period is trivial or nonconstant.
 -/
 
 public section
@@ -42,7 +44,7 @@ section Injectivity
 
 variable [IsIntegrallyClosedIn R R⸨X⸩]
 
-/-- When `R` is integrally closed in `R⸨X⸩`, constants inject into the period quotient
+/-- When {lean}`R` is integrally closed in {lean}`R⸨X⸩`, constants inject into the period quotient
 exactly when the period is trivial or nonconstant. -/
 theorem periodQuotientConstants_injective_iff (q : R⸨X⸩ˣ) :
     Function.Injective q.periodQuotientConstants ↔
@@ -83,8 +85,8 @@ private theorem exists_const_mul_zpow_of_mk_pow_eq_one (q u : R⸨X⸩ˣ) (n : �
   have hu : Units.map (algebraMap R R⸨X⸩ : R →* R⸨X⸩) (ζ : Rˣ) = u / q ^ b := Units.ext hζ
   exact ⟨ζ, b, hu ▸ div_mul_cancel u (q ^ b)⟩
 
-/-- If the order of the period is coprime to `n`, a quotient class is killed by `n` exactly when
-it has a unique representative among the constant `n`-th roots of unity. -/
+/-- If the order of the period is coprime to {lean}`n`, a quotient class is killed by {lean}`n`
+exactly when it has a unique representative among the constant {lean}`n`-th roots of unity. -/
 theorem pow_eq_one_iff_existsUnique_rootsOfUnity_periodQuotientConstants_eq
     (q : R⸨X⸩ˣ) (n : ℕ) [NeZero n] (hq : IsCoprime (n : ℤ) (q : R⸨X⸩).order)
     (x : R⸨X⸩ˣ ⧸ Subgroup.zpowers q) : x ^ n = 1 ↔

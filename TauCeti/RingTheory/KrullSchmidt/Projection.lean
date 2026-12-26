@@ -8,6 +8,8 @@ module
 public import Mathlib.LinearAlgebra.Isomorphisms
 public import TauCeti.RingTheory.KrullSchmidt.Indecomposable
 
+set_option doc.verso true
+
 /-!
 # Projections preserving the kernel of a surjection
 
@@ -20,9 +22,9 @@ public section
 
 namespace TauCeti
 
-/-- If the idempotent `s ∘ₗ p` preserves the kernel of a surjection onto an indecomposable
-module `M` and the projected kernel is proper, then `M` is isomorphic to the quotient of
-the summand `P` by the projected kernel. -/
+/-- If the idempotent {lean}`s ∘ₗ p` preserves the kernel of a surjection onto an indecomposable
+module {lean}`M` and the projected kernel is proper, then {lean}`M` is isomorphic to the quotient of
+the summand {lean}`P` by the projected kernel. -/
 theorem IsIndecomposableModule.nonempty_linearEquiv_quotient_of_section
     {R : Type*} [Ring R] {F M P : Type*} [AddCommGroup F] [Module R F]
     [AddCommGroup M] [Module R M] [AddCommGroup P] [Module R P]

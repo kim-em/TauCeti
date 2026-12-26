@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Finiteness.Defs
 public import Mathlib.RingTheory.Ideal.Colon
 import TauCeti.Algebra.Module.LocalizedModule.Submodule
 
+set_option doc.verso true
+
 /-!
 # Localization of colon ideals
 

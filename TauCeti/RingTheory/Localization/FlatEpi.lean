@@ -12,14 +12,17 @@ import Mathlib.Algebra.Category.Ring.EqualizerPushout
 import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
 import TauCeti.RingTheory.RingHom.FaithfullyFlat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Principal neighbourhoods for flat ring epimorphisms
 
-`RingHom.exists_bijective_awayMap_of_flat_epi` shows that a finitely presented flat ring
+{forward}`RingHom.exists_bijective_awayMap_of_flat_epi` shows that a finitely presented flat ring
 epimorphism becomes an isomorphism on a principal neighbourhood of every prime in its image.
 It uses faithfully flat descent over the local ring and the finite-presentation shrinking
-lemma `RingHom.exists_bijective_localizationAway_of_finitePresentation`.
+lemma {name}`RingHom.exists_bijective_localizationAway_of_finitePresentation`.
 -/
 
 public section

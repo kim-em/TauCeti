@@ -17,15 +17,18 @@ import Mathlib.LinearAlgebra.ExteriorPower.Basis
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import Mathlib.RingTheory.Flat.Localization
 
+set_option doc.verso true
+
 /-!
 # The Koszul object in the derived category of modules
 
-The finite family `f` defines the perfect object `TauCeti.koszulDerived f` by extending
-`TauCeti.koszulComplex` along `ComplexShape.embeddingDownNat` and taking its image in the
-derived category. Each entry acts by zero via `TauCeti.koszulComplex.smulHomotopy`, so
-localization at that entry kills the object. The empty family gives the regular module in
-degree zero. Appending an entry gives the third vertex of the distinguished triangle of
-multiplication by that entry, from `TauCeti.koszulComplex.homotopyCofiberIso`.
+The finite family $`f` defines the perfect object {forward}`TauCeti.koszulDerived` of $`f` by
+extending {name}`TauCeti.koszulComplex` along {name}`ComplexShape.embeddingDownNat` and taking its
+image in the derived category. Each entry acts by zero via
+{name}`TauCeti.koszulComplex.smulHomotopy`, so localization at that entry kills the object. The
+empty family gives the regular module in degree zero. Appending an entry gives the third vertex of
+the distinguished triangle of multiplication by that entry, from
+{name}`TauCeti.koszulComplex.homotopyCofiberIso`.
 
 ## References
 
@@ -51,7 +54,7 @@ section
 
 variable [HasDerivedCategory.{w} (ModuleCat.{u} A)]
 
-/-- The Koszul complex of a finite family, placed in degrees `-r, …, 0` and viewed in
+/-- The Koszul complex of a finite family, placed in degrees $`-r, \ldots, 0` and viewed in
 the derived category. -/
 def koszulDerived (f : Fin r → A) : DerivedCategory (ModuleCat.{u} A) :=
   Q.obj P(f)
@@ -62,7 +65,7 @@ theorem koszulDerived_def (f : Fin r → A) : koszulDerived f = Q.obj P(f) := (r
 namespace koszulDerived
 
 omit [HasDerivedCategory (ModuleCat A)] in
-/-- The Koszul complex of a family of length `r` has no terms below degree `-r`. -/
+/-- The Koszul complex of a family of length {lean}`r` has no terms below degree $`-r`. -/
 theorem isStrictlyGE (f : Fin r → A) :
     CochainComplex.IsStrictlyGE P(f) (-(r : ℤ)) := by
   rw [CochainComplex.isStrictlyGE_iff]

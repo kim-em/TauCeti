@@ -7,35 +7,41 @@ module
 
 public import TauCeti.Algebra.Module.Injective.Cogenerator.LocalRing
 public import TauCeti.Algebra.Module.Injective.Envelope.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matlis duality for modules of finite length
 
-Let `R` be a commutative local ring with residue field `κ`, and let `ι : κ → E` be an injective
-envelope of `κ`. The Matlis dual of an `R`-module `M` is `D(M) = Hom_R(M, E)`. This file proves
-the finite-length case of Matlis duality: `D` preserves length, and the evaluation map
-`M → D(D(M))` is an isomorphism for every module of finite length. No Noetherian hypothesis is
-needed. These are the base cases from which the duality between Artinian modules and finite
-modules over the completion is built, by passing to the submodules killed by powers of the
-maximal ideal. Length preservation and biduality are the cogenerator criteria of
-`TauCeti/Algebra/Module/Injective/Cogenerator/Basic.lean`, applied to the computation of `D(κ)`.
+Let $`R` be a commutative local ring with residue field $`\kappa`, and let $`\iota : \kappa \to E`
+be an injective envelope of $`\kappa`. The Matlis dual of an $`R`-module $`M` is
+$`D(M) = \operatorname{Hom}_R(M, E)`. This file proves the finite-length case of Matlis duality:
+$`D` preserves length, and the evaluation map $`M \to D(D(M))` is an isomorphism for every module of
+finite length. No Noetherian hypothesis is needed. These are the base cases from which the duality
+between Artinian modules and finite modules over the completion is built, by passing to the
+submodules killed by powers of the maximal ideal. Length preservation and biduality are the
+cogenerator criteria of {module}`TauCeti.Algebra.Module.Injective.Cogenerator.Basic`, applied to the
+computation of $`D(\kappa)`.
 
 ## Main declarations
 
-* `TauCeti.residueFieldLinearMapEquiv`: `D(κ) ≅ κ`. Every linear map `κ → E` is `ι` composed
-  with multiplication by a residue, because the image of `ι` is the only simple submodule of an
-  essential extension of `κ`. Injectivity of `E` is not used.
-* `TauCeti.IsInjectiveEnvelope.length_linearMap`: `length D(M) = length M` for every module `M`,
-  of finite length or not.
-* `TauCeti.IsInjectiveEnvelope.bijective_applyₗ` and `TauCeti.IsInjectiveEnvelope.evalEquiv`:
-  biduality for modules of finite length.
-* `TauCeti.IsInjectiveEnvelope.exists_eq_smul_subtype`: for an ideal `J` with `R ⧸ J` of finite
-  length, every linear map `E[J] → E` is the inclusion multiplied by a scalar.
+* {forward}`TauCeti.residueFieldLinearMapEquiv`: $`D(\kappa) \cong \kappa`. Every linear map
+  $`\kappa \to E` is $`\iota` composed with multiplication by a residue, because the image of
+  $`\iota` is the only simple submodule of an essential extension of $`\kappa`. Injectivity of $`E`
+  is not used.
+* {forward}`TauCeti.IsInjectiveEnvelope.length_linearMap`:
+  $`\operatorname{length} D(M) = \operatorname{length} M` for every module $`M`, of finite length or
+  not.
+* {forward}`TauCeti.IsInjectiveEnvelope.bijective_applyₗ` and
+  {forward}`TauCeti.IsInjectiveEnvelope.evalEquiv`: biduality for modules of finite length.
+* {forward}`TauCeti.IsInjectiveEnvelope.exists_eq_smul_subtype`: for an ideal $`J` with $`R / J` of
+  finite length, every linear map $`E[J] \to E` is the inclusion multiplied by a scalar.
 
 ## References
 
 * The Stacks Project, Section 47.7, Matlis duality, Tag 08Z1.
-* W. Bruns, J. Herzog, *Cohen–Macaulay rings*, Section 3.2.
+* W. Bruns, J. Herzog, _Cohen–Macaulay rings_, Section 3.2.
 -/
 
 public section
@@ -51,8 +57,9 @@ universe u v w
 variable {R : Type u} [CommRing R] [IsLocalRing R] {E : Type v} [AddCommGroup E] [Module R E]
   {ι : ResidueField R →ₗ[R] E}
 
-/-- The Matlis dual of the residue field is the residue field: for an embedding `ι` of `κ` with
-essential range, `a ↦ (b ↦ ι (a * b))` is an isomorphism `κ ≅ Hom_R(κ, E)`. -/
+/-- The Matlis dual of the residue field is the residue field: for an embedding {lean}`ι` of
+$`\kappa` with essential range, {lean}`fun a : ResidueField R ↦ fun b : ResidueField R ↦ ι (a * b)`
+is an isomorphism $`\kappa \cong \operatorname{Hom}_R(\kappa, E)`. -/
 def residueFieldLinearMapEquiv (hι : Function.Injective ι)
     (hess : IsEssential (LinearMap.range ι)) :
     ResidueField R ≃ₗ[R] (ResidueField R →ₗ[R] E) :=
@@ -79,7 +86,7 @@ theorem residueFieldLinearMapEquiv_apply_apply (hι : Function.Injective ι)
     residueFieldLinearMapEquiv hι hess a b = ι (a * b) :=
   (rfl)
 
-/-- The Matlis dual of `R ⧸ 𝔪` has length one, for the maximal ideal `𝔪`. -/
+/-- The Matlis dual of $`R / \mathfrak{m}` has length one, for the maximal ideal {lean}`𝔪`. -/
 private theorem length_quotient_linearMap (hι : Function.Injective ι)
     (hess : IsEssential (LinearMap.range ι)) (𝔪 : Ideal R) (h𝔪 : 𝔪.IsMaximal) :
     Module.length R (R ⧸ 𝔪 →ₗ[R] E) = 1 := by
@@ -89,18 +96,19 @@ private theorem length_quotient_linearMap (hι : Function.Injective ι)
 
 variable [Small.{v} R]
 
-/-- **Matlis duality preserves length.** For an injective envelope `E` of the residue field of a
-local ring, `Hom_R(M, E)` has the same length as `M`, for every module `M`. In particular `M` has
-finite length exactly when its Matlis dual does. -/
+/-- *Matlis duality preserves length.* For an injective envelope {lean}`E` of the residue field of a
+local ring, $`\operatorname{Hom}_R(M, E)` has the same length as {lean}`M`, for every module
+{lean}`M`. In particular {lean}`M` has finite length exactly when its Matlis dual does. -/
 theorem IsInjectiveEnvelope.length_linearMap (hι : IsInjectiveEnvelope ι) (M : Type w)
     [AddCommGroup M] [Module R M] : Module.length R (M →ₗ[R] E) = Module.length R M :=
   have := hι.moduleInjective
   length_linearMap_of_forall_isMaximal (length_quotient_linearMap hι.injective hι.isEssential_range)
     M
 
-/-- **Matlis biduality for modules of finite length.** For an injective envelope `E` of the
-residue field of a local ring, the evaluation map `M → Hom_R(Hom_R(M, E), E)` is bijective for
-every module `M` of finite length. -/
+/-- *Matlis biduality for modules of finite length.* For an injective envelope {lean}`E` of the
+residue field of a local ring, the evaluation map
+$`M \to \operatorname{Hom}_R(\operatorname{Hom}_R(M, E), E)` is bijective for every module {lean}`M`
+of finite length. -/
 theorem IsInjectiveEnvelope.bijective_applyₗ (hι : IsInjectiveEnvelope ι) {M : Type w}
     [AddCommGroup M] [Module R M] (hM : IsFiniteLength R M) :
     Function.Bijective (LinearMap.applyₗ : M →ₗ[R] (M →ₗ[R] E) →ₗ[R] E) :=
@@ -108,8 +116,8 @@ theorem IsInjectiveEnvelope.bijective_applyₗ (hι : IsInjectiveEnvelope ι) {M
   bijective_applyₗ_of_forall_isMaximal
     (length_quotient_linearMap hι.injective hι.isEssential_range) hM
 
-/-- Matlis biduality for a module `M` of finite length, as the linear equivalence
-`M ≃ Hom_R(Hom_R(M, E), E)` given by evaluation. -/
+/-- Matlis biduality for a module {lean}`M` of finite length, as the linear equivalence
+$`M \simeq \operatorname{Hom}_R(\operatorname{Hom}_R(M, E), E)` given by evaluation. -/
 def IsInjectiveEnvelope.evalEquiv (hι : IsInjectiveEnvelope ι) {M : Type w} [AddCommGroup M]
     [Module R M] (hM : IsFiniteLength R M) : M ≃ₗ[R] ((M →ₗ[R] E) →ₗ[R] E) :=
   LinearEquiv.ofBijective LinearMap.applyₗ (hι.bijective_applyₗ hM)
@@ -120,9 +128,9 @@ theorem IsInjectiveEnvelope.evalEquiv_apply_apply (hι : IsInjectiveEnvelope ι)
     hι.evalEquiv hM m f = f m :=
   (rfl)
 
-/-- **Linear maps out of a layer of the hull are scalar.** Let `E` be an injective envelope of the
-residue field and `J` an ideal with `R ⧸ J` of finite length. Every linear map `E[J] → E` is the
-inclusion multiplied by a scalar. -/
+/-- *Linear maps out of a layer of the hull are scalar.* Let {lean}`E` be an injective envelope of
+the residue field and {lean}`J` an ideal with $`R / J` of finite length. Every linear map
+$`E[J] \to E` is the inclusion multiplied by a scalar. -/
 theorem IsInjectiveEnvelope.exists_eq_smul_subtype (hι : IsInjectiveEnvelope ι) {J : Ideal R}
     (hJ : IsFiniteLength R (R ⧸ J)) (g : Submodule.torsionBySet R E J →ₗ[R] E) :
     ∃ r : R, g = r • (Submodule.torsionBySet R E J).subtype := by

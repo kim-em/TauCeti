@@ -12,6 +12,8 @@ import Mathlib.Algebra.Category.Ring.Under.Limits
 import Mathlib.RingTheory.Flat.Localization
 import TauCeti.CategoryTheory.Comma.Under.Pushout
 
+set_option doc.verso true
+
 /-!
 # Localization of ring pullbacks
 
@@ -35,7 +37,7 @@ universe u
 ring preserves the pullback. The maps on the given localization carriers are specified by
 compatibility with the original arrows on numerators.
 
-The submonoids in the other three rings are the images of `M` along the two
+The submonoids in the other three rings are the images of {lean}`M` along the two
 outgoing arrows and their composite to the common target. -/
 theorem localization {A B C D A' B' C' D' : CommRingCat.{u}}
     {i : A ⟶ B} {j : A ⟶ C} {f : B ⟶ D} {g : C ⟶ D} (h : IsPullback i j f g)

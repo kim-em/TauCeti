@@ -7,28 +7,35 @@ module
 
 public import TauCeti.RingTheory.MatlisDuality.Basic
 public import TauCeti.RingTheory.KrullSchmidt.Indecomposable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matlis duality and indecomposable modules
 
-Let `R` be a commutative ring, `A` an `R`-algebra, and `E` an injective `R`-module such that
-`Hom_R(R ⧸ 𝔪, E)` has length one for every maximal ideal `𝔪`. On modules of finite length over `R`,
-the Matlis dual `D_R = Hom_R(-, E)` reverses endomorphism rings, so it preserves and reflects
-indecomposability, of right modules as of left modules.
+Let $`R` be a commutative ring, $`A` an $`R`-algebra, and $`E` an injective $`R`-module such that
+$`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has length one for every maximal ideal $`\mathfrak{m}`.
+On modules of finite length over $`R`, the Matlis dual $`D_R = \operatorname{Hom}_R(-, E)` reverses
+endomorphism rings, so it preserves and reflects indecomposability, of right modules as of left
+modules.
 
-These are the statements for unbundled modules, in every universe. The bundled forms, for modules
-of finite length over `R` in one universe, are `ModuleCat.indecomposable_matlisDualObj_iff` and
-`ModuleCat.indecomposable_matlisDualOpObj_iff`.
+These are the statements for unbundled modules, in every universe. The bundled forms, for modules of
+finite length over $`R` in one universe, are
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.MatlisDuality.FiniteLength")}`ModuleCat.indecomposable_matlisDualObj_iff`
+and
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.MatlisDuality.FiniteLength")}`ModuleCat.indecomposable_matlisDualOpObj_iff`.
 
 ## Main results
 
-* `TauCeti.MatlisDual.isIndecomposableModule_iff`: the dual of a right module of finite length over
-  `R` is an indecomposable left module exactly when the right module is indecomposable.
-* `TauCeti.MatlisDual.isIndecomposableModule_op_iff`: the same for the dual of a left module.
+* {forward}`TauCeti.MatlisDual.isIndecomposableModule_iff`: the dual of a right module of finite
+  length over $`R` is an indecomposable left module exactly when the right module is indecomposable.
+* {forward}`TauCeti.MatlisDual.isIndecomposableModule_op_iff`: the same for the dual of a left
+  module.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Section II.3.
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Section II.3.
 -/
 
 public section
@@ -43,7 +50,7 @@ variable {R : Type u} [CommRing R] {E : Type v} [AddCommGroup E] [Module R E]
   [Module.Injective R E] [Small.{v} R] {A : Type t} [Ring A] [Algebra R A]
   {N : Type w} [AddCommGroup N] [Module R N]
 
-/-- For a cogenerator `E`, the dual of a module is nonzero exactly when the module is. -/
+/-- For a cogenerator {lean}`E`, the dual of a module is nonzero exactly when the module is. -/
 private theorem nontrivial_iff (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Nontrivial (R ⧸ 𝔪 →ₗ[R] E)) :
     Nontrivial (MatlisDual R E N) ↔ Nontrivial N := by
   simp only [← not_subsingleton_iff_nontrivial, subsingleton_matlisDual_iff hE]
@@ -51,9 +58,9 @@ private theorem nontrivial_iff (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Nont
 variable (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] E) = 1)
 include hE
 
-/-- **Matlis duality preserves and reflects indecomposability of right modules**: for a right
-`A`-module `N` of finite length over `R`, the left module `D_R N` is indecomposable exactly when
-`N` is. -/
+/-- *Matlis duality preserves and reflects indecomposability of right modules*: for a right
+{lean}`A`-module {lean}`N` of finite length over {lean}`R`, the left module $`D_R N` is
+indecomposable exactly when {lean}`N` is. -/
 theorem isIndecomposableModule_iff [Module Aᵐᵒᵖ N] [IsScalarTower R Aᵐᵒᵖ N]
     (hN : IsFiniteLength R N) :
     IsIndecomposableModule A (MatlisDual R E N) ↔ IsIndecomposableModule Aᵐᵒᵖ N :=
@@ -68,9 +75,9 @@ theorem isIndecomposableModule_iff [Module Aᵐᵒᵖ N] [IsScalarTower R Aᵐ�
     ((bijective_mapOp hE hN).comp unop_bijective))
     (nontrivial_iff (nontrivial_linearMap_of_isMaximal hE))
 
-/-- **Matlis duality preserves and reflects indecomposability of left modules**: for a left
-`A`-module `N` of finite length over `R`, the right module `D_R N` is indecomposable exactly when
-`N` is. -/
+/-- *Matlis duality preserves and reflects indecomposability of left modules*: for a left
+{lean}`A`-module {lean}`N` of finite length over {lean}`R`, the right module $`D_R N` is
+indecomposable exactly when {lean}`N` is. -/
 theorem isIndecomposableModule_op_iff [Module A N] [IsScalarTower R A N]
     (hN : IsFiniteLength R N) :
     IsIndecomposableModule Aᵐᵒᵖ (MatlisDual R E N) ↔ IsIndecomposableModule A N :=

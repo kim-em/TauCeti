@@ -7,32 +7,36 @@ module
 
 public import TauCeti.RingTheory.Iwasawa.LevelCoordinate
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.SignedControl.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characters of signed control elements in the Iwasawa algebra
 
 The signed control polynomials are defined in
-`TauCeti.RingTheory.Polynomial.Cyclotomic.SignedControl.Basic` in the variable `γ`. Under the
-Iwasawa coordinate `γ = 1 + X`, a character of `Γ / Γ_n ≅ ℤ/pⁿ` evaluates their images in `O⟦X⟧`
-by substituting its value at a generator for `γ`.
+{module}`TauCeti.RingTheory.Polynomial.Cyclotomic.SignedControl.Basic` in the variable $`\gamma`.
+Under the Iwasawa coordinate $`\gamma = 1 + X`, a character of
+$`\Gamma / \Gamma_n \cong \mathbb{Z}/p^n` evaluates their images in $`O[\![X]\!]` by substituting
+its value at a generator for $`\gamma`.
 
 This file connects those polynomial zero-set laws to the level coordinate
-`O⟦X⟧ → O[ℤ/pⁿ]`. A character of exact order `p ^ r` kills the plus element exactly when `r` is
-even and positive, and kills the minus element exactly when `r = 0` or `r` is odd. In terms of
-the conductor exponent, which is `0` for the trivial character and `r + 1` otherwise, these are
-the odd and even conductor characters respectively. In particular, the trivial character kills
-only the minus element.
+$`O[\![X]\!] \to O[\mathbb{Z}/p^n]`. A character of exact order $`p^r` kills the plus element
+exactly when $`r` is even and positive, and kills the minus element exactly when $`r = 0` or $`r` is
+odd. In terms of the conductor exponent, which is $`0` for the trivial character and $`r + 1`
+otherwise, these are the odd and even conductor characters respectively. In particular, the trivial
+character kills only the minus element.
 
 ## Main results
 
-* `TauCeti.Iwasawa.lift_levelCoordinate_signedControlPlus_eq_zero_iff`: the characters killing
-  the plus element through the level coordinate.
-* `TauCeti.Iwasawa.lift_levelCoordinate_signedControlMinus_eq_zero_iff`: the characters killing
-  the minus element through the level coordinate.
+* {forward}`TauCeti.Iwasawa.lift_levelCoordinate_signedControlPlus_eq_zero_iff`: the characters
+  killing the plus element through the level coordinate.
+* {forward}`TauCeti.Iwasawa.lift_levelCoordinate_signedControlMinus_eq_zero_iff`: the characters
+  killing the minus element through the level coordinate.
 
 ## References
 
-* A. Agboola and B. Howard, *Anticyclotomic Iwasawa theory of CM elliptic curves II*, Math. Res.
+* A. Agboola and B. Howard, _Anticyclotomic Iwasawa theory of CM elliptic curves II_, Math. Res.
   Lett. 12 (2005), 611–621, §5, the definitions on p. 618 and (5.1).
 * A. Burungale, S. Kobayashi and K. Ota, *Rubin's conjecture on local units in the anticyclotomic
   tower at inert primes*, Ann. of Math. 194 (2021), 943–966, §2 and §6.0.2.
@@ -49,8 +53,9 @@ variable {p : ℕ} [Fact p.Prime] {O L : Type*} [CommRing O] [IsLocalRing O]
   [CommRing L] [IsDomain L] [Algebra O L] [NeZero (p : L)] {n r : ℕ}
   {χ : Multiplicative (ZMod (p ^ n)) →* L}
 
-/-- A character `χ` through level `n` of exact order `p ^ r` kills the plus signed control
-element exactly when `r` is even and positive, that is, when its conductor exponent is odd. -/
+/-- A character {lean}`χ` through level {lean}`n` of exact order $`p^r` kills the plus signed
+control element exactly when {lean}`r` is even and positive, that is, when its conductor exponent is
+odd. -/
 theorem lift_levelCoordinate_signedControlPlus_eq_zero_iff
     (hχ : IsPrimitiveRoot (χ (Multiplicative.ofAdd 1)) (p ^ r)) :
     MonoidAlgebra.lift O L _ χ (levelCoordinate hp n
@@ -65,8 +70,9 @@ theorem lift_levelCoordinate_signedControlPlus_eq_zero_iff
   simpa only [IsRoot.def, hr, and_true] using
     isRoot_signedControlPlus_iff (R := L) p (Fact.out : p.Prime).ne_one hχ n
 
-/-- A character `χ` through level `n` of exact order `p ^ r` kills the minus signed control
-element exactly when `r = 0` or `r` is odd, that is, when its conductor exponent is even. -/
+/-- A character {lean}`χ` through level {lean}`n` of exact order $`p^r` kills the minus signed
+control element exactly when $`r = 0` or {lean}`r` is odd, that is, when its conductor exponent is
+even. -/
 theorem lift_levelCoordinate_signedControlMinus_eq_zero_iff
     (hχ : IsPrimitiveRoot (χ (Multiplicative.ofAdd 1)) (p ^ r)) :
     MonoidAlgebra.lift O L _ χ (levelCoordinate hp n

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.Jacobson.Radical
 public import TauCeti.Algebra.Module.Submodule.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The descending radical filtration of a module
@@ -16,11 +19,11 @@ into the ambient module. The construction works for modules over arbitrary rings
 
 ## Main definition
 
-* `TauCeti.radicalPower`: the iterated module Jacobson radical in the ambient module.
+* {forward}`TauCeti.radicalPower`: the iterated module Jacobson radical in the ambient module.
 
 ## Main result
 
-* `LinearMap.map_radicalPower_le`: semilinear maps over a surjective scalar homomorphism
+* {forward}`LinearMap.map_radicalPower_le`: semilinear maps over a surjective scalar homomorphism
   preserve the filtration.
 -/
 

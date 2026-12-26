@@ -11,34 +11,47 @@ public import TauCeti.Algebra.Module.LinearMap.Precomp
 public import Mathlib.RingTheory.Derivation.Basic
 public import Mathlib.RingTheory.Kaehler.Basic
 public import Mathlib.RingTheory.Trace.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace of differentials along a finite free extension
 
-Let `k → R → B` be ring maps with `B` finite free over `R`, and `D : R → M` a `k`-derivation into
-an `R`-module. For `a, c ∈ B` with matrices `A, C` (multiplication by `a`, `c` in an `R`-basis of
-`B`) put `δ(a)(c) = Tr(C · D(A)) = ∑ᵢⱼ Cᵢⱼ D(Aⱼᵢ)`. This does not depend on the basis, and
-`a ↦ δ(a)` is a `k`-derivation of `B` into `Hom_R(B, M)`, where `B` acts on `Hom_R(B, M)` by
-precomposition with multiplication. By the universal property of Kähler differentials it gives a
-`B`-linear map `Ω_{B/k} → Hom_R(B, M)`, and evaluating at `1` the *trace of differentials*
-`Ω_{B/k} → M`, `c da ↦ Tr(C · D(A))`. For `D = d : R → Ω_{R/k}` this is the classical trace map
-`Ω_{B/k} → Ω_{R/k}`; for `a ∈ R` it is `c da ↦ Tr(c) da`.
+Let $`k \to R \to B` be ring maps with $`B` finite free over $`R`, and $`D : R \to M` a
+$`k`-derivation into an $`R`-module. For $`a, c \in B` with matrices $`A, C` (multiplication by
+$`a`, $`c` in an $`R`-basis of $`B`) put
+$`\delta(a)(c) = \operatorname{Tr}(C \cdot D(A)) = \sum_{i,j} C_{ij} D(A_{ji})`. This does not
+depend on the basis, and $`a \mapsto \delta(a)` is a $`k`-derivation of $`B` into
+$`\operatorname{Hom}_R(B, M)`, where $`B` acts on $`\operatorname{Hom}_R(B, M)` by precomposition
+with multiplication. By the universal property of Kähler differentials it gives a $`B`-linear map
+$`\Omega_{B/k} \to \operatorname{Hom}_R(B, M)`, and evaluating at $`1` the _trace of differentials_
+$`\Omega_{B/k} \to M`, $`c da \mapsto \operatorname{Tr}(C \cdot D(A))`. For
+$`D = d : R \to \Omega_{R/k}` this is the classical trace map $`\Omega_{B/k} \to \Omega_{R/k}`; for
+$`a \in R` it is $`c da \mapsto \operatorname{Tr}(c) da`.
 
 ## Main definitions
 
-- `Derivation.traceDerivForm D X Y = ∑ᵢⱼ Xᵢⱼ • D Yⱼᵢ`.
-- `Derivation.traceDerivOfBasis D b a c`: the trace form on the multiplication matrices.
-- `Derivation.traceDeriv D a c`: the same for the chosen basis of `B`.
-- `Derivation.traceDerivation D`: the derivation `B → Hom_R(B, M)`.
-- `Derivation.traceLin D`: the trace of differentials `Ω_{B/k} →ₗ[R] M`.
+- {forward}`Derivation.traceDerivForm` applied to $`D`, $`X`, $`Y`:
+  $`\sum_{i,j} X_{ij} \cdot D(Y_{ji})`.
+- {forward}`Derivation.traceDerivOfBasis` applied to $`D`, $`b`, $`a`, $`c`: the trace form on the
+  multiplication matrices.
+- {forward}`Derivation.traceDeriv` applied to $`D`, $`a`, $`c`: the same for the chosen basis of
+  $`B`.
+- {forward}`Derivation.traceDerivation` applied to $`D`: the derivation
+  $`B \to \operatorname{Hom}_R(B, M)`.
+- {forward}`Derivation.traceLin` applied to $`D`: the trace of differentials as an $`R`-linear map
+  from $`\Omega_{B/k}` to $`M`.
 
 ## Main statements
 
-- `Derivation.traceDerivOfBasis_eq`: independence of the basis.
-- `Derivation.traceLin_smul_D`: `traceLin D (c • D a) = traceDeriv D a c`.
-- `Derivation.traceLin_D`: `traceLin D (d a) = D (Tr(a))`.
-- `Derivation.traceLin_smul_map`: `traceLin D` on `b • map η` is `Tr(b)` times the Kähler lift of
-  `D` at `η`.
+- {forward}`Derivation.traceDerivOfBasis_eq`: independence of the basis.
+- {forward}`Derivation.traceLin_smul_D`: {forward}`Derivation.traceLin` of $`D` sends
+  $`c \cdot D(a)` to {forward}`Derivation.traceDeriv` of $`D`, $`a`, $`c`.
+- {forward}`Derivation.traceLin_D`: $`\operatorname{traceLin}(D)(d a) = D(\operatorname{Tr}(a))`.
+- {forward}`Derivation.traceLin_smul_map`: {forward}`Derivation.traceLin` of $`D` on $`b` times
+  {name}`KaehlerDifferential.map` of $`\eta` is $`\operatorname{Tr}(b)` times the Kähler lift of
+  $`D` at $`\eta`.
 
 -/
 
@@ -51,7 +64,9 @@ namespace Derivation
 variable {k R M : Type*} [CommRing k] [CommRing R] [Algebra k R] [AddCommGroup M] [Module R M]
   [Module k M] (D : Derivation k R M)
 
-/-- The `M`-valued form `(X, Y) ↦ Tr(X · D(Y)) = ∑ᵢⱼ Xᵢⱼ • D(Yⱼᵢ)` on pairs of matrices. -/
+/-- The {lean}`M`-valued form
+$`(X, Y) \mapsto \operatorname{Tr}(X \cdot D(Y)) = \sum_{i,j} X_{ij} \cdot D(Y_{ji})` on pairs of
+matrices. -/
 def traceDerivForm {m n : Type*} [Fintype m] [Fintype n] (X : Matrix m n R) (Y : Matrix n m R) :
     M :=
   ∑ i, ∑ j, X i j • D (Y j i)
@@ -85,8 +100,8 @@ lemma traceDerivForm_zero_right (X : Matrix m n R) :
     traceDerivForm D X (0 : Matrix n m R) = 0 := by
   simp [traceDerivForm]
 
-/-- **Leibniz rule** for `traceDerivForm`:
-`Tr(X D(YZ)) = Tr(XY D(Z)) + Tr(ZX D(Y))`. -/
+/-- *Leibniz rule* for {name}`traceDerivForm`:
+$`\operatorname{Tr}(X D(YZ)) = \operatorname{Tr}(XY D(Z)) + \operatorname{Tr}(ZX D(Y))`. -/
 lemma traceDerivForm_mul_right (X : Matrix m n R) (Y : Matrix n p R) (Z : Matrix p m R) :
     traceDerivForm D X (Y * Z) = traceDerivForm D (X * Y) Z + traceDerivForm D (Z * X) Y := by
   simp only [traceDerivForm, Matrix.mul_apply, map_sum, Derivation.leibniz, smul_add,
@@ -107,7 +122,7 @@ lemma traceDerivForm_one_right [DecidableEq m] (X : Matrix m m R) :
   refine Finset.sum_eq_zero fun i _ ↦ Finset.sum_eq_zero fun j _ ↦ ?_
   split_ifs <;> simp
 
-/-- `Tr(1 · D(Y)) = D(Tr(Y))`. -/
+/-- $`\operatorname{Tr}(1 \cdot D(Y)) = D(\operatorname{Tr}(Y))`. -/
 @[simp]
 lemma traceDerivForm_one_left [DecidableEq m] (Y : Matrix m m R) :
     traceDerivForm D (1 : Matrix m m R) Y = D Y.trace := by
@@ -117,13 +132,13 @@ lemma traceDerivForm_one_left [DecidableEq m] (Y : Matrix m m R) :
     (fun h ↦ (h (Finset.mem_univ _)).elim)]
   simp
 
-/-- For a derivation `D : R → R` into `R` itself, `traceDerivForm D X Y` is the matrix trace of
-`X * Y.map D`. -/
+/-- For a derivation $`D : R \to R` into {lean}`R` itself, {lean}`traceDerivForm D X Y` is the
+matrix trace of {lean}`X * Y.map D`. -/
 lemma traceDerivForm_eq_trace_mul (D : Derivation k R R) (X : Matrix m n R) (Y : Matrix n m R) :
     traceDerivForm D X Y = (X * Y.map D).trace := by
   simp [traceDerivForm_def, Matrix.trace, diag, Matrix.mul_apply]
 
-/-- `Tr(X · D(c · 1)) = Tr(X) • D(c)`. -/
+/-- $`\operatorname{Tr}(X \cdot D(c \cdot 1)) = \operatorname{Tr}(X) \cdot D(c)`. -/
 lemma traceDerivForm_scalar_right [DecidableEq m] (X : Matrix m m R) (c : R) :
     traceDerivForm D X (Matrix.scalar m c) = X.trace • D c := by
   simp only [traceDerivForm, scalar_apply, diagonal_apply, Matrix.trace, diag, Finset.sum_smul]
@@ -131,8 +146,9 @@ lemma traceDerivForm_scalar_right [DecidableEq m] (X : Matrix m m R) (c : R) :
   rw [Finset.sum_eq_single i (fun j _ hj ↦ by rw [ite_eq_right hj, D.map_zero, smul_zero])
     (fun h ↦ (h (Finset.mem_univ _)).elim), ite_eq_left rfl]
 
-/-- Conjugation invariance of `traceDerivForm` on commuting matrices: if `P Q = 1` and
-`A C = C A`, then `Tr(QCP · D(QAP)) = Tr(C · D(A))`. -/
+/-- Conjugation invariance of {name}`traceDerivForm` on commuting matrices: if {lean}`P * Q = 1` and
+{lean}`A * C = C * A`, then
+$`\operatorname{Tr}(QCP \cdot D(QAP)) = \operatorname{Tr}(C \cdot D(A))`. -/
 lemma traceDerivForm_conj [DecidableEq m] (P : Matrix m n R) (Q : Matrix n m R)
     (hPQ : P * Q = 1) (A C : Matrix m m R) (hAC : A * C = C * A) :
     traceDerivForm D (Q * C * P) (Q * A * P) = traceDerivForm D C A := by
@@ -159,7 +175,7 @@ lemma traceDerivForm_conj [DecidableEq m] (P : Matrix m n R) (Q : Matrix n m R)
 variable {k R M : Type*} [CommRing k] [CommRing R] [Algebra k R] [AddCommGroup M] [Module R M]
   [Module k M] (D : Derivation k R M)
 
-/-- `Tr(X D(Y))` for block diagonal matrices is the sum over the blocks. -/
+/-- $`\operatorname{Tr}(X D(Y))` for block diagonal matrices is the sum over the blocks. -/
 lemma traceDerivForm_fromBlocks {l m n p : Type*} [Fintype l] [Fintype m] [Fintype n]
     [Fintype p] (X₁ : Matrix l m R) (X₂ : Matrix n p R) (Y₁ : Matrix m l R)
     (Y₂ : Matrix p n R) :
@@ -174,7 +190,8 @@ namespace Derivation
 variable {k R B M : Type*} [CommRing k] [CommRing R] [CommRing B] [Algebra k R] [Algebra R B]
   [AddCommGroup M] [Module R M] [Module k M] (D : Derivation k R M)
 
-/-- `Tr(C · D(A))` for the matrices `A`, `C` of multiplication by `a`, `c` in the basis `b`. -/
+/-- $`\operatorname{Tr}(C \cdot D(A))` for the matrices $`A`, $`C` of multiplication by {lean}`a`,
+{lean}`c` in the basis {lean}`b`. -/
 noncomputable def traceDerivOfBasis {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι R B)
     (a c : B) : M :=
   traceDerivForm D (leftMulMatrix b c) (leftMulMatrix b a)
@@ -184,7 +201,7 @@ lemma traceDerivOfBasis_def {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι R B) (a c : B) :
     traceDerivOfBasis D b a c = traceDerivForm D (leftMulMatrix b c) (leftMulMatrix b a) := (rfl)
 
-/-- `traceDerivOfBasis` does not depend on the basis. -/
+/-- {name}`traceDerivOfBasis` does not depend on the basis. -/
 lemma traceDerivOfBasis_eq {ι ι' : Type*} [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq ι']
     (b : Module.Basis ι R B) (b' : Module.Basis ι' R B) (a c : B) :
     traceDerivOfBasis D b a c = traceDerivOfBasis D b' a c := by
@@ -197,8 +214,9 @@ lemma traceDerivOfBasis_eq {ι ι' : Type*} [Fintype ι] [DecidableEq ι] [Finty
 
 variable [Module.Free R B] [Module.Finite R B]
 
-/-- `Tr(C · D(A))` for the matrices `A`, `C` of multiplication by `a`, `c` in any basis of the
-finite free `R`-algebra `B` (`traceDerivOfBasis_eq`). -/
+/-- $`\operatorname{Tr}(C \cdot D(A))` for the matrices $`A`, $`C` of multiplication by {lean}`a`,
+{lean}`c` in any basis of the finite free {lean}`R`-algebra {lean}`B`
+({name}`traceDerivOfBasis_eq`). -/
 noncomputable def traceDeriv (a c : B) : M :=
   traceDerivOfBasis D (Module.Free.chooseBasis R B) a c
 
@@ -222,19 +240,20 @@ lemma traceDeriv_smul_right (a : B) (r : R) (c : B) :
     traceDeriv D a (r • c) = r • traceDeriv D a c := by
   simp only [traceDeriv, traceDerivOfBasis, _root_.map_smul, traceDerivForm_smul_left]
 
-/-- **Leibniz rule**: `δ(ab)(c) = δ(b)(ca) + δ(a)(bc)`. -/
+/-- *Leibniz rule*: $`\delta(ab)(c) = \delta(b)(ca) + \delta(a)(bc)`. -/
 lemma traceDeriv_mul (a b c : B) :
     traceDeriv D (a * b) c = traceDeriv D b (c * a) + traceDeriv D a (b * c) := by
   simp only [traceDeriv, traceDerivOfBasis, map_mul, traceDerivForm_mul_right]
 
-/-- `δ(r)(c) = Tr(c) • D(r)` for `r ∈ R`. -/
+/-- $`\delta(r)(c) = \operatorname{Tr}(c) \cdot D(r)` for $`r \in R`. -/
 lemma traceDeriv_algebraMap (r : R) (c : B) :
     traceDeriv D (algebraMap R B r) c = trace R B c • D r := by
   classical
   rw [traceDeriv_def, traceDerivOfBasis_def, leftMulMatrix_algebraMap,
     traceDerivForm_scalar_right, trace_eq_matrix_trace (Module.Free.chooseBasis R B)]
 
-/-- Evaluating the trace derivation of `a` at `1` differentiates the algebraic trace of `a`. -/
+/-- Evaluating the trace derivation of {lean}`a` at $`1` differentiates the algebraic trace of
+{lean}`a`. -/
 @[simp]
 lemma traceDeriv_one_right (a : B) : traceDeriv D a 1 = D (trace R B a) := by
   classical
@@ -249,7 +268,7 @@ variable {k R B M : Type*} [CommRing k] [CommRing R] [CommRing B] [Algebra k R] 
   [AddCommGroup M] [Module R M] [Module k M] [Algebra k B] [IsScalarTower k R B]
   [IsScalarTower k R M] (D : Derivation k R M) [Module.Free R B] [Module.Finite R B]
 
-/-- `traceDeriv D (x • a) c = x • traceDeriv D a c` for `x ∈ k`. -/
+/-- {lean}`traceDeriv D (x • a) c = x • traceDeriv D a c` for $`x \in k`. -/
 lemma traceDeriv_smul_left (x : k) (a c : B) :
     traceDeriv D (x • a) c = x • traceDeriv D a c := by
   rw [traceDeriv, traceDeriv, traceDerivOfBasis, traceDerivOfBasis,
@@ -258,7 +277,8 @@ lemma traceDeriv_smul_left (x : k) (a c : B) :
   exact Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ by
     rw [D.map_smul, smul_comm]
 
-/-- The trace derivation `a ↦ (c ↦ Tr(C · D(A)))` of `B` into `Hom_R(B, M)`. -/
+/-- The trace derivation $`a \mapsto (c \mapsto \operatorname{Tr}(C \cdot D(A)))` of {lean}`B` into
+$`\operatorname{Hom}_R(B, M)`. -/
 noncomputable def traceDerivation : Derivation k B (PrecompLinearMap R B M) :=
   Derivation.mk'
     { toFun a := PrecompLinearMap.ofLinearMap
@@ -282,7 +302,7 @@ noncomputable def traceDerivation : Derivation k B (PrecompLinearMap R B M) :=
 lemma traceDerivation_apply (a c : B) : traceDerivation (B := B) D a c = traceDeriv D a c := by
   simp [traceDerivation, Derivation.mk', PrecompLinearMap.ofLinearMap_apply]
 
-/-- On base-ring elements the trace derivation sends `c` to `trace c • D r`. -/
+/-- On base-ring elements the trace derivation sends $`c` to {tactic}`trace c • D r`. -/
 lemma traceDerivation_algebraMap (r : R) :
     traceDerivation (B := B) D (algebraMap R B r) =
       PrecompLinearMap.ofLinearMap ((Algebra.trace R B).smulRight (D r)) := by
@@ -301,8 +321,9 @@ variable {k R B M : Type*} [CommRing k] [CommRing R] [CommRing B] [Algebra k R] 
   [AddCommGroup M] [Module R M] [Module k M] [Algebra k B] [IsScalarTower k R B]
   [IsScalarTower k R M] (D : Derivation k R M) [Module.Free R B] [Module.Finite R B]
 
-/-- The **trace of differentials** `Ω_{B/k} → M`, `c da ↦ Tr(C · D(A))`, for `B` finite free
-over `R` and a `k`-derivation `D : R → M`. -/
+/-- The *trace of differentials* $`\Omega_{B/k} \to M`,
+$`c da \mapsto \operatorname{Tr}(C \cdot D(A))`, for {lean}`B` finite free over {lean}`R` and a
+{lean}`k`-derivation $`D : R \to M`. -/
 noncomputable def traceLin : Ω[B⁄k] →ₗ[R] M :=
   PrecompLinearMap.eval 1 ∘ₗ
     ((traceDerivation (B := B) D).liftKaehlerDifferential).restrictScalars R
@@ -317,25 +338,27 @@ lemma traceLin_smul (ω : Ω[B⁄k]) (c : B) :
     traceLin D (c • ω) = (traceDerivation (B := B) D).liftKaehlerDifferential ω c := by
   rw [traceLin_apply, LinearMap.map_smul, PrecompLinearMap.smul_apply, smul_eq_mul, mul_one]
 
-/-- `traceLin D (c • da) = Tr(C · D(A))`. -/
+/-- $`\operatorname{traceLin}(D)(c \cdot da) = \operatorname{Tr}(C \cdot D(A))`. -/
 @[simp]
 lemma traceLin_smul_D (a c : B) :
     traceLin D (c • KaehlerDifferential.D k B a) = traceDeriv D a c := by
   rw [traceLin_smul, Derivation.liftKaehlerDifferential_comp_D, traceDerivation_apply]
 
-/-- **The trace of an exact differential is the derivative of the trace**:
-`traceLin D (d a) = D (Tr(a))`. -/
+/-- *The trace of an exact differential is the derivative of the trace*:
+$`\operatorname{traceLin}(D)(d a) = D(\operatorname{Tr}(a))`. -/
 @[simp]
 lemma traceLin_D (a : B) : traceLin D (KaehlerDifferential.D k B a) = D (trace R B a) := by
   rw [← one_smul B (KaehlerDifferential.D k B a), traceLin_smul_D, traceDeriv_one_right]
 
-/-- On a differential pulled back from `R`, the trace acts on the coefficient by `Algebra.trace`. -/
+/-- On a differential pulled back from {lean}`R`, the trace acts on the coefficient by
+{name}`Algebra.trace`. -/
 lemma traceLin_smul_D_algebraMap (r : R) (c : B) :
     traceLin D (c • KaehlerDifferential.D k B (algebraMap R B r)) = trace R B c • D r := by
   rw [traceLin_smul_D, traceDeriv_algebraMap]
 
-/-- On a scalar multiple of a differential pulled back from `R`, `traceLin D` applies
-`Algebra.trace R B` to the scalar factor and `D.liftKaehlerDifferential` to the base form. -/
+/-- On a scalar multiple of a differential pulled back from {lean}`R`,
+{forward}`Derivation.traceLin` of $`D` applies {lean}`Algebra.trace R B` to the scalar factor and
+{lean}`D.liftKaehlerDifferential` to the base form. -/
 @[simp]
 theorem traceLin_smul_map (b : B) (η : Ω[R⁄k]) :
     traceLin (B := B) D (b • KaehlerDifferential.map k k R B η) =
@@ -347,8 +370,10 @@ theorem traceLin_smul_map (b : B) (η : Ω[R⁄k]) :
       simp [traceDeriv_algebraMap]
   exact congr($h η)
 
-/-- On pure tensors, `traceLin D` composed with `KaehlerDifferential.mapBaseChange` acts as
-`Algebra.trace R B` on the first factor and `D.liftKaehlerDifferential` on the second. -/
+/-- On pure tensors, {forward}`Derivation.traceLin` of $`D` composed with
+{name}`KaehlerDifferential.mapBaseChange` acts as {lean}`Algebra.trace R B` on the first factor and
+{lean}`D.liftKaehlerDifferential` on the second.
+-/
 theorem traceLin_mapBaseChange_tmul (b : B) (η : Ω[R⁄k]) :
     traceLin (B := B) D (KaehlerDifferential.mapBaseChange k R B (b ⊗ₜ η)) =
       Algebra.trace R B b • D.liftKaehlerDifferential η := by

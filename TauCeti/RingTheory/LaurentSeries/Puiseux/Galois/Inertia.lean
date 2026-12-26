@@ -8,46 +8,52 @@ module
 public import TauCeti.RingTheory.LaurentSeries.Puiseux.Galois.Basic
 public import TauCeti.RingTheory.LaurentSeries.Puiseux.Valuation
 public import TauCeti.RingTheory.Valuation.Ramification.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Galois group of the Puiseux field is inertia
 
-Let `𝒪` be the valuation ring of the Puiseux field `puiseuxField K`, the Puiseux series of
-nonnegative order. A Kummer automorphism `t ^ (k / n) ↦ ζₙ ^ k t ^ (k / n)`
-(`TauCeti.puiseuxField.kummer`) multiplies every coefficient by a root of unity, so it preserves
-supports and hence the valuation: it lies in the decomposition group of `𝒪`, the stabilizer of
-`𝒪`. It also fixes the coefficients at integer exponents, in particular the constant coefficient.
-For a series `x ∈ 𝒪` the difference `σ x - x` therefore has no coefficient at exponents `≤ 0`, so
-it lies in the maximal ideal of `𝒪`. Thus the Kummer automorphisms act trivially on the residue
-field of `𝒪`: they lie in the inertia group.
+Let $`\mathcal{O}` be the valuation ring of the Puiseux field $`\operatorname{puiseuxField}(K)`, the
+Puiseux series of nonnegative order. A Kummer automorphism $`t^{k / n} \mapsto \zeta_n^k t^{k / n}`
+({name}`TauCeti.puiseuxField.kummer`) multiplies every coefficient by a root of unity, so it
+preserves supports and hence the valuation: it lies in the decomposition group of $`\mathcal{O}`,
+the stabilizer of $`\mathcal{O}`. It also fixes the coefficients at integer exponents, in particular
+the constant coefficient. For a series $`x \in \mathcal{O}` the difference $`\sigma x - x` therefore
+has no coefficient at exponents $`\le 0`, so it lies in the maximal ideal of $`\mathcal{O}`. Thus
+the Kummer automorphisms act trivially on the residue field of $`\mathcal{O}`: they lie in the
+inertia group.
 
-When `K` contains a primitive `n`-th root of unity for every `n > 0`, every automorphism of the
-Puiseux field over `K⸨X⸩` is a Kummer automorphism (`TauCeti.puiseuxField.galEquivTateModule`).
-So the whole Galois group `Gal(puiseuxField K / K⸨X⸩)` preserves the valuation, and equals both
-its decomposition group and its inertia group at `𝒪`. For `K` algebraically closed of
-characteristic zero the Puiseux field is an algebraic closure of `K⸨X⸩`
-(`TauCeti.puiseuxField.instIsAlgClosure`), so the absolute Galois group of `K⸨X⸩` is entirely
-inertia.
+When $`K` contains a primitive $`n`-th root of unity for every $`n > 0`, every automorphism of the
+Puiseux field over $`K((X))` is a Kummer automorphism
+({name}`TauCeti.puiseuxField.galEquivTateModule`). So the whole Galois group
+$`\operatorname{Gal}(\operatorname{puiseuxField}(K) / K((X)))` preserves the valuation, and equals
+both its decomposition group and its inertia group at $`\mathcal{O}`. For $`K` algebraically closed
+of characteristic zero the Puiseux field is an algebraic closure of $`K((X))`
+({name (scope := "TauCeti.RingTheory.LaurentSeries.Puiseux.AlgClosure")}`TauCeti.puiseuxField.instIsAlgClosure`),
+so the absolute Galois group of $`K((X))` is entirely inertia.
 
-The decomposition and inertia groups are Mathlib's `ValuationSubring.decompositionSubgroup` and
-`ValuationSubring.inertiaSubgroup`, for the valuation ring
-`(TauCeti.puiseuxField.valuation K).valuationSubring`.
+The decomposition and inertia groups are Mathlib's {name}`ValuationSubring.decompositionSubgroup`
+and {name}`ValuationSubring.inertiaSubgroup`, for the valuation ring
+the valuation subring of {name}`TauCeti.puiseuxField.valuation` of $`K`.
 
 ## Main results
 
-* `TauCeti.puiseuxField.addVal_kummer` and `TauCeti.puiseuxField.valuation_kummer`: the Kummer
-  automorphisms preserve the order and the valuation.
-* `TauCeti.puiseuxField.valuation_kummer_sub_lt_one`: a Kummer automorphism moves every series of
-  the valuation ring by an element of its maximal ideal.
-* `TauCeti.puiseuxField.kummer_mem_decompositionSubgroup` and
-  `TauCeti.puiseuxField.kummer_mem_inertiaSubgroup`: over any coefficient field, the Kummer
+* {forward}`TauCeti.puiseuxField.addVal_kummer` and
+  {forward}`TauCeti.puiseuxField.valuation_kummer`: the Kummer automorphisms preserve the order and
+  the valuation.
+* {forward}`TauCeti.puiseuxField.valuation_kummer_sub_lt_one`: a Kummer automorphism moves every
+  series of the valuation ring by an element of its maximal ideal.
+* {forward}`TauCeti.puiseuxField.kummer_mem_decompositionSubgroup` and
+  {forward}`TauCeti.puiseuxField.kummer_mem_inertiaSubgroup`: over any coefficient field, the Kummer
   automorphisms lie in the decomposition and inertia groups of the valuation ring.
-* `TauCeti.puiseuxField.addVal_algEquiv_apply` and `TauCeti.puiseuxField.valuation_algEquiv_apply`:
-  with enough roots of unity in `K`, every Galois automorphism preserves the order and the
-  valuation.
-* `TauCeti.puiseuxField.decompositionSubgroup_eq_top` and
-  `TauCeti.puiseuxField.inertiaSubgroup_eq_top`: with enough roots of unity in `K`, the whole
-  Galois group is the decomposition group and the inertia group.
+* {forward}`TauCeti.puiseuxField.addVal_algEquiv_apply` and
+  {forward}`TauCeti.puiseuxField.valuation_algEquiv_apply`: with enough roots of unity in $`K`,
+  every Galois automorphism preserves the order and the valuation.
+* {forward}`TauCeti.puiseuxField.decompositionSubgroup_eq_top` and
+  {forward}`TauCeti.puiseuxField.inertiaSubgroup_eq_top`: with enough roots of unity in $`K`, the
+  whole Galois group is the decomposition group and the inertia group.
 -/
 
 public section
@@ -61,12 +67,12 @@ open PrimeToPTateModule
 
 variable {K : Type*} [Field K]
 
-/-- The Kummer automorphism attached to `ζ` preserves the order of Puiseux series. -/
+/-- The Kummer automorphism attached to {lean}`ζ` preserves the order of Puiseux series. -/
 theorem addVal_kummer (ζ : PrimeToPTateModule 1 K) (x : puiseuxField K) :
     addVal K (kummer K ζ x) = addVal K x := by
   rw [addVal_apply, addVal_apply, coe_kummer_apply, orderTop_twistEquiv]
 
-/-- The Kummer automorphism attached to `ζ` preserves the valuation of Puiseux series. -/
+/-- The Kummer automorphism attached to {lean}`ζ` preserves the valuation of Puiseux series. -/
 theorem valuation_kummer (ζ : PrimeToPTateModule 1 K) (x : puiseuxField K) :
     valuation K (kummer K ζ x) = valuation K x := by
   rw [valuation_apply, valuation_apply, coe_kummer_apply]
@@ -89,15 +95,15 @@ theorem valuation_kummer_sub_lt_one (ζ : PrimeToPTateModule 1 K) {x : puiseuxFi
     refine orderTop_ne_of_coeff_eq_zero ?_ h.symm
     rw [hcoeff, ← Int.cast_zero, ratChar_ofAdd_intCast, Units.val_one, sub_self, zero_mul]
 
-/-- **Kummer automorphisms lie in the decomposition group.** For every coefficient field `K`, the
-Kummer automorphism attached to `ζ` stabilizes the valuation ring of the Puiseux field. -/
+/-- *Kummer automorphisms lie in the decomposition group.* For every coefficient field {lean}`K`,
+the Kummer automorphism attached to {lean}`ζ` stabilizes the valuation ring of the Puiseux field. -/
 theorem kummer_mem_decompositionSubgroup (ζ : PrimeToPTateModule 1 K) :
     kummer K ζ ∈ (valuation K).valuationSubring.decompositionSubgroup K⸨X⸩ :=
   (valuation K).mem_decompositionSubgroup_valuationSubring (valuation_kummer ζ)
 
-/-- **Kummer automorphisms lie in the inertia group.** For every coefficient field `K`, the Kummer
-automorphism attached to `ζ` acts trivially on the residue field of the valuation ring of the
-Puiseux field. -/
+/-- *Kummer automorphisms lie in the inertia group.* For every coefficient field {lean}`K`, the
+Kummer automorphism attached to {lean}`ζ` acts trivially on the residue field of the valuation ring
+of the Puiseux field. -/
 theorem kummer_mem_inertiaSubgroup (ζ : PrimeToPTateModule 1 K) :
     ⟨kummer K ζ, kummer_mem_decompositionSubgroup ζ⟩ ∈
       (valuation K).valuationSubring.inertiaSubgroup K⸨X⸩ :=
@@ -108,30 +114,30 @@ section RootsOfUnity
 
 variable [∀ n : ℕ+, HasEnoughRootsOfUnity K n]
 
-/-- If `K` contains a primitive `n`-th root of unity for every `n > 0`, every automorphism of the
-Puiseux field over `K⸨X⸩` preserves the order of Puiseux series. -/
+/-- If {lean}`K` contains a primitive $`n`-th root of unity for every $`n > 0`, every automorphism
+of the Puiseux field over {lean}`K⸨X⸩` preserves the order of Puiseux series. -/
 theorem addVal_algEquiv_apply (σ : Gal(puiseuxField K/K⸨X⸩)) (x : puiseuxField K) :
     addVal K (σ x) = addVal K x := by
   rw [← kummer_galEquivTateModule σ, addVal_kummer]
 
-/-- If `K` contains a primitive `n`-th root of unity for every `n > 0`, every automorphism of the
-Puiseux field over `K⸨X⸩` preserves its valuation. -/
+/-- If {lean}`K` contains a primitive $`n`-th root of unity for every $`n > 0`, every automorphism
+of the Puiseux field over {lean}`K⸨X⸩` preserves its valuation. -/
 theorem valuation_algEquiv_apply (σ : Gal(puiseuxField K/K⸨X⸩)) (x : puiseuxField K) :
     valuation K (σ x) = valuation K x := by
   rw [← kummer_galEquivTateModule σ, valuation_kummer]
 
-/-- **The decomposition group is everything.** If `K` contains a primitive `n`-th root of unity
-for every `n > 0`, every automorphism of the Puiseux field over `K⸨X⸩` stabilizes its valuation
-ring. -/
+/-- *The decomposition group is everything.* If {lean}`K` contains a primitive $`n`-th root of unity
+for every $`n > 0`, every automorphism of the Puiseux field over {lean}`K⸨X⸩` stabilizes its
+valuation ring. -/
 theorem decompositionSubgroup_eq_top :
     (valuation K).valuationSubring.decompositionSubgroup K⸨X⸩ = ⊤ :=
   eq_top_iff.mpr fun σ _ ↦
     (valuation K).mem_decompositionSubgroup_valuationSubring (valuation_algEquiv_apply σ)
 
-/-- **The Galois group is inertia.** If `K` contains a primitive `n`-th root of unity for every
-`n > 0`, every automorphism of the Puiseux field over `K⸨X⸩` acts trivially on the residue field
-of its valuation ring. For `K` algebraically closed of characteristic zero this says that the
-whole absolute Galois group of `K⸨X⸩` is inertia. -/
+/-- *The Galois group is inertia.* If {lean}`K` contains a primitive $`n`-th root of unity for every
+$`n > 0`, every automorphism of the Puiseux field over {lean}`K⸨X⸩` acts trivially on the residue
+field of its valuation ring. For {lean}`K` algebraically closed of characteristic zero this says
+that the whole absolute Galois group of {lean}`K⸨X⸩` is inertia. -/
 theorem inertiaSubgroup_eq_top :
     (valuation K).valuationSubring.inertiaSubgroup K⸨X⸩ = ⊤ := by
   refine eq_top_iff.mpr fun σ _ ↦

@@ -11,12 +11,14 @@ import TauCeti.Algebra.Exact.Split
 import TauCeti.LinearAlgebra.Finsupp.Supported
 import TauCeti.LinearAlgebra.TensorProduct.TensorKer
 
+set_option doc.verso true
+
 /-!
 # Fibrewise splitting into projective modules
 
 A map from a finite module into a projective module splits as an injection if it is injective
-over the residue fields of all maximal ideals. Consequently a complex `M → N → P` with `M`
-finite, `N` finite projective, and `P` projective which is exact at `M` and `N` on these fibres
+over the residue fields of all maximal ideals. Consequently a complex $`M \to N \to P` with $`M`
+finite, $`N` finite projective, and $`P` projective which is exact at $`M` and $`N` on these fibres
 admits a contracting homotopy in those two degrees. In particular, it stays exact there after
 tensoring with any module, including along nonflat base changes.
 
@@ -87,9 +89,9 @@ theorem exists_leftInverse_iff_forall_injective_lTensor_residueField
     exact hf I
   exact ⟨r ∘ₗ b, by rw [comp_assoc, hbg, hr]⟩
 
-/-- If `M → N → P` is a complex with `M` finite, `N` finite projective and `P` projective, and
-its first map is injective and its middle term exact at every maximal residue-field fibre,
-it is split exact in those two degrees. -/
+/-- If $`M \to N \to P` is a complex with {lean}`M` finite, {lean}`N` finite projective and
+{lean}`P` projective, and its first map is injective and its middle term exact at every maximal
+residue-field fibre, it is split exact in those two degrees. -/
 theorem exists_leftInverse_and_comp_add_comp_eq_id_of_residueField
     [Module.Finite R M] [Module.Finite R N] [Module.Projective R N]
     [Module.Projective R P] (f : M →ₗ[R] N) (g : N →ₗ[R] P)

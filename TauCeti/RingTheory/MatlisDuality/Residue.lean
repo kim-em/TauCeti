@@ -13,17 +13,20 @@ import Mathlib.RingTheory.Ideal.Quotient.Operations
 import TauCeti.Algebra.Module.Injective.SelfInjective
 import TauCeti.RingTheory.LocalRing.Socle
 
+set_option doc.verso true
+
 /-!
 # The dual of an augmented local algebra
 
-For a finite-dimensional commutative local algebra `A` over a field `k`, an augmentation
-`ε : A →ₐ[k] k` identifies the residue field with `k`. The dual of the regular module is its
-injective envelope. The embedding sends the class of `a` to the functional
-`b ↦ ε (b * a)`, and its image is precisely the socle of the dual.
+For a finite-dimensional commutative local algebra $`A` over a field $`k`, an augmentation
+$`\varepsilon`, a $`k`-algebra homomorphism from $`A` to $`k`, identifies the residue field with
+$`k`. The dual of the regular module is its injective envelope. The embedding sends the class of
+$`a` to the functional $`b \mapsto \varepsilon(b \cdot a)`, and its image is precisely the socle of
+the dual.
 
 ## References
 
-* M. Auslander, I. Reiten and S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten and S. O. Smalø, _Representation Theory of Artin Algebras_,
   Propositions II.3.5 and II.4.6.
 -/
 
@@ -39,7 +42,7 @@ section Algebra
 variable {k A : Type*} [CommRing k] [CommRing A] [Algebra k A]
 
 /-- The augmentation quotient of an augmented algebra maps to the dual of the regular module by
-sending the class of `a` to the functional `b ↦ ε (b * a)`. -/
+sending the class of $`a` to the functional $`b \mapsto \varepsilon(b \cdot a)`. -/
 noncomputable def quotientKerToMatlisDual (ε : A →ₐ[k] k) :
     (A ⧸ RingHom.ker (ε : A →+* k)) →ₗ[A] MatlisDual k k A :=
   equivLinearMapDualRegular
@@ -57,7 +60,7 @@ theorem quotientKerToMatlisDual_mk_apply (ε : A →ₐ[k] k) (a b : A) :
     smul_eq_mul]
   rfl
 
-/-- The augmentation quotient embeds in the regular dual. Evaluation at `1` recovers the
+/-- The augmentation quotient embeds in the regular dual. Evaluation at $`1` recovers the
 value of the augmentation on a representative. -/
 theorem quotientKerToMatlisDual_injective (ε : A →ₐ[k] k) :
     Function.Injective ε.quotientKerToMatlisDual := by

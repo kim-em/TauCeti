@@ -13,36 +13,41 @@ public import TauCeti.RingTheory.RegularLocalRing.Basic
 import TauCeti.RingTheory.IntegralClosure.Reflexive
 import TauCeti.RingTheory.RegularLocalRing.DimensionTwo
 import TauCeti.RingTheory.RegularLocalRing.UniqueFactorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reflexive hull up to pseudo-isomorphism
 
-Let `A` be a noetherian integrally closed domain and `M` a finitely generated torsion-free
-`A`-module. The canonical map `M → M**` into the reflexive hull is a pseudo-isomorphism: at a
-prime `𝔭` of height at most one, the ring `A_𝔭` is a field or a discrete valuation ring, so
-`M_𝔭` is free and hence reflexive, and taking double duals commutes with localization for
-finitely presented modules.
+Let $`A` be a noetherian integrally closed domain and $`M` a finitely generated torsion-free
+$`A`-module. The canonical map $`M \to M\cdot\cdot` into the reflexive hull is a pseudo-isomorphism:
+at a prime $`\mathfrak{p}` of height at most one, the ring $`A_{\mathfrak{p}}` is a field or a
+discrete valuation ring, so $`M_{\mathfrak{p}}` is free and hence reflexive, and taking double duals
+commutes with localization for finitely presented modules.
 
-Over a regular local ring of dimension at most two, such as the Iwasawa algebra `Λ = O⟦T⟧`,
-reflexive modules are free (`TauCeti.IsRegularLocalRing.free_of_isReflexive`), so every finitely
-generated torsion-free module is pseudo-isomorphic to a free module of finite rank. Together with
-the splitting off of the torsion submodule
-(`TauCeti.Iwasawa.exists_isPseudoIsomorphism_prod_torsion_mkQ`), this reduces the structure
-theorem for finitely generated modules over such rings to the torsion case.
+Over a regular local ring of dimension at most two, such as the Iwasawa algebra $`\Lambda = O[[T]]`,
+reflexive modules are free ({name}`TauCeti.IsRegularLocalRing.free_of_isReflexive`), so every
+finitely generated torsion-free module is pseudo-isomorphic to a free module of finite rank.
+Together with the splitting off of the torsion submodule
+({name (scope := "TauCeti.RingTheory.Iwasawa.TorsionSplitting")}`TauCeti.Iwasawa.exists_isPseudoIsomorphism_prod_torsion_mkQ`),
+this reduces the structure theorem for finitely generated modules over such rings to the torsion
+case.
 
 ## Main results
 
-* `TauCeti.Iwasawa.isPseudoIsomorphism_dual_eval`: over a noetherian integrally closed domain,
-  `M → M**` is a pseudo-isomorphism for every finitely generated torsion-free module `M`.
-* `TauCeti.Iwasawa.exists_isPseudoIsomorphism_pi_of_isTorsionFree`: over a regular local ring of
-  dimension at most two, a finitely generated torsion-free module admits a pseudo-isomorphism to
-  `Aⁿ` for some `n`.
+* {forward}`TauCeti.Iwasawa.isPseudoIsomorphism_dual_eval`: over a noetherian integrally closed
+  domain, $`M \to M\cdot\cdot` is a pseudo-isomorphism for every finitely generated torsion-free
+  module $`M`.
+* {forward}`TauCeti.Iwasawa.exists_isPseudoIsomorphism_pi_of_isTorsionFree`: over a regular local
+  ring of dimension at most two, a finitely generated torsion-free module admits a
+  pseudo-isomorphism to $`A^n` for some $`n`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, Chapter V, §1, where these
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, Chapter V, §1, where these
   facts enter the proof of the structure theorem (5.1.10).
-* N. Bourbaki, *Commutative Algebra*, Chapter VII, §4.
+* N. Bourbaki, _Commutative Algebra_, Chapter VII, §4.
 -/
 
 public section
@@ -53,8 +58,8 @@ open Module
 
 variable {A : Type*} [CommRing A] {M : Type*} [AddCommGroup M] [Module A M]
 
-/-- **The reflexive hull.** Over a noetherian integrally closed domain, the canonical map
-`M → M**` of a finitely generated torsion-free module into its double dual is a
+/-- *The reflexive hull.* Over a noetherian integrally closed domain, the canonical map
+$`M \to M\cdot\cdot` of a finitely generated torsion-free module into its double dual is a
 pseudo-isomorphism. -/
 theorem isPseudoIsomorphism_dual_eval [IsDomain A] [IsNoetherianRing A] [IsIntegrallyClosed A]
     [Module.Finite A M] [IsTorsionFree A M] : IsPseudoIsomorphism (Dual.eval A M) := by
@@ -62,7 +67,7 @@ theorem isPseudoIsomorphism_dual_eval [IsDomain A] [IsNoetherianRing A] [IsInteg
     𝔭.asIdeal.bijective_localizedModule_map_dual_eval_of_height_le_one h𝔭
 
 /-- Over a regular local ring of dimension at most two, a finitely generated torsion-free module
-`M` admits a pseudo-isomorphism `M → Aⁿ` for some `n`: its reflexive hull is free. -/
+{lean}`M` admits a pseudo-isomorphism $`M \to A^n` for some $`n`: its reflexive hull is free. -/
 theorem exists_isPseudoIsomorphism_pi_of_isTorsionFree [IsRegularLocalRing A]
     (hdim : ringKrullDim A ≤ 2) [Module.Finite A M] [IsTorsionFree A M] :
     ∃ (n : ℕ) (f : M →ₗ[A] Fin n → A), IsPseudoIsomorphism f := by

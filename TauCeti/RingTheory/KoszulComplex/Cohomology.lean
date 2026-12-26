@@ -8,18 +8,21 @@ module
 public import TauCeti.RingTheory.KoszulComplex.Presentation
 public import TauCeti.Algebra.Homology.Kronecker
 
+set_option doc.verso true
+
 /-!
 # Koszul cohomology with module coefficients
 
-For a linear functional `φ : M → R` and an `R`-module `N`, Koszul cohomology is the cohomology
-of `Hom(K(φ), N)`. Every value of `φ` annihilates this cohomology, in every degree. In particular,
-for a finite sequence generating an ideal `I`, its Koszul cohomology is annihilated by `I`.
-This is the torsion input used to compare Koszul cohomology under formal glueing.
+For a linear functional $`\varphi : M \to R` and an $`R`-module $`N`, Koszul cohomology is the
+cohomology of $`\operatorname{Hom}(K(\varphi), N)`. Every value of $`\varphi` annihilates this
+cohomology, in every degree. In particular, for a finite sequence generating an ideal $`I`, its
+Koszul cohomology is annihilated by $`I`. This is the torsion input used to compare Koszul
+cohomology under formal glueing.
 
-In degree one, a linear map `g : M → N` is a cocycle precisely when
-`φ(m) • g(n) = φ(n) • g(m)`. Its class vanishes precisely when it has the form
-`g(m) = φ(m) • z` for a single `z : N`. For `M = Rⁿ` these are the usual tuple descriptions.
-We use the existing Koszul and Hom complexes, not a separate cohomology carrier.
+In degree one, a linear map $`g : M \to N` is a cocycle precisely when
+$`\varphi(m) \cdot g(n) = \varphi(n) \cdot g(m)`. Its class vanishes precisely when it has the form
+$`g(m) = \varphi(m) \cdot z` for a single $`z : N`. For $`M = R^n` these are the usual tuple
+descriptions. We use the existing Koszul and Hom complexes, not a separate cohomology carrier.
 
 ## References
 
@@ -131,7 +134,8 @@ def koszulCocycleOne (g : M →ₗ[R] N) {φ : Module.Dual R M}
         koszulComplex_d]
       exact ModuleCat.hom_ext ((comp_koszulDifferential_one_eq_zero_iff g).mpr hg)) (𝟙 N)
 
-/-- The underlying cochain of `koszulCocycleOne` is the given linear map under `⋀¹ M ≃ M`. -/
+/-- The underlying cochain of {name}`koszulCocycleOne` is the given linear map under
+$`\bigwedge^1 M \simeq M`. -/
 @[simp]
 theorem iCycles_koszulCocycleOne (g : M →ₗ[R] N) {φ : Module.Dual R M}
     (hg : ∀ m n, φ m • g n = φ n • g m) :
@@ -145,7 +149,7 @@ theorem iCycles_koszulCocycleOne (g : M →ₗ[R] N) {φ : Module.Dual R M}
   exact (ChainComplex.iCycles_cocycleOfComp _ _ (𝟙 N)).trans (Category.comp_id _)
 
 /-- A degree-zero cochain has the given degree-one coboundary exactly when the values of
-its associated linear map are multiples of its value at `1 ∈ ⋀⁰ M`. -/
+its associated linear map are multiples of its value at $`1 \in \bigwedge^0 M`. -/
 theorem toCycles_eq_koszulCocycleOne_iff (g : M →ₗ[R] N) {φ : Module.Dual R M}
     (hg : ∀ m n, φ m • g n = φ n • g m) (a : ModuleCat.of R (⋀[R]^0 M) ⟶ N) :
     ((koszulComplex φ).linearYonedaObj R N).toCycles 0 1 a = koszulCocycleOne g hg ↔

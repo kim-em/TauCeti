@@ -10,60 +10,71 @@ public import TauCeti.RingTheory.Kaehler.DeRham.Basic
 import TauCeti.RingTheory.Derivation.AddPow
 import TauCeti.RingTheory.Derivation.Basic
 import TauCeti.RingTheory.Kaehler.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inverse Cartier operator
 
-Let `S` be an `R`-algebra of prime characteristic `p`, with algebraic de Rham complex
-`Ω• = ⋀_S Ω[S⁄R]` and de Rham cohomology algebra `H(Ω•)`, the closed forms modulo the exact forms.
-The **inverse Cartier operator** is the ring homomorphism
+Let $`S` be an $`R`-algebra of prime characteristic $`p`, with algebraic de Rham complex
+$`\Omega\cdot = \bigwedge_S \Omega[S/R]` and de Rham cohomology algebra $`H(\Omega\cdot)`, the
+closed forms modulo the exact forms. The *inverse Cartier operator* is the ring homomorphism
 
-`C⁻¹ : Ω• → H(Ω•)`, `a ↦ [a ^ p]` for `a ∈ S`, `db ↦ [b ^ (p - 1) db]`,
+$`C^{-1} : \Omega\cdot \to H(\Omega\cdot)`, $`a \mapsto [a^p]` for $`a \in S`,
+$`db \mapsto [b^{p - 1} db]`,
 
-so that `C⁻¹ (a db₁ ∧ ⋯ ∧ dbₙ) = [a ^ p b₁ ^ (p - 1) ⋯ bₙ ^ (p - 1) db₁ ∧ ⋯ ∧ dbₙ]`. The value
-`a ^ p` is closed because `d (a ^ p) = p a ^ (p - 1) da = 0`, and every form `b ^ (p - 1) db` is
-closed. The map `db ↦ [b ^ (p - 1) db]` is additive only in cohomology: the defect
-`(b + c) ^ (p - 1) d(b + c) - b ^ (p - 1) db - c ^ (p - 1) dc` is the differential of a function
-(`Derivation.exists_apply_eq_add_pow_sub_one_smul_sub`); informally, of the divided binomial
-expansion `((b + c) ^ p - b ^ p - c ^ p) / p`. It satisfies the Leibniz rule for the
-action `s • [ω] = [s ^ p ω]` of `S` on cohomology, so it descends to `Ω[S⁄R]`, and the classes of
-closed `1`-forms square to zero, so it extends multiplicatively to all of `Ω•`. The operator is
-semilinear along the Frobenius of `S` and maps `n`-forms to cohomology classes of degree `n`.
+so that
+$`C^{-1}(a\, db_1 \land \cdots \land db_n) = [a^p b_1^{p - 1} \cdots b_n^{p - 1} db_1 \land \cdots \land db_n]`.
+The value $`a^p` is closed because $`d (a^p) = p a^{p - 1} da = 0`, and every form $`b^{p - 1} db`
+is closed. The map $`db \mapsto [b^{p - 1} db]` is additive only in cohomology: the defect
+$`(b + c)^{p - 1} d(b + c) - b^{p - 1} db - c^{p - 1} dc` is the differential of a function
+({name}`Derivation.exists_apply_eq_add_pow_sub_one_smul_sub`); informally, of the divided binomial
+expansion $`((b + c)^p - b^p - c^p) / p`. It satisfies the Leibniz rule for the action
+$`s \cdot [\omega] = [s^p \omega]` of $`S` on cohomology, so it descends to $`\Omega[S/R]`, and the
+classes of closed $`1`-forms square to zero, so it extends multiplicatively to all of
+$`\Omega\cdot`. The operator is semilinear along the Frobenius of $`S` and maps $`n`-forms to
+cohomology classes of degree $`n`.
 
-The inverse Cartier operator fixes logarithmic differentials: `C⁻¹ (u⁻¹ du) = [u⁻¹ du]` for a
-unit `u`, because `u ^ (-p) u ^ (p - 1) = u⁻¹`. The **logarithmic `n`-forms** `ν(n)` are the
-`n`-forms `ω` that are closed with `[ω] = C⁻¹ ω`, the kernel of `1 - C⁻¹ : Ωⁿ → Ωⁿ / dΩⁿ⁻¹`. They
-contain every product `u₁⁻¹ du₁ ∧ ⋯ ∧ uₙ⁻¹ duₙ`, the differential symbols of Milnor K-theory
-(`TauCeti.MilnorK.dlog_mem_logarithmicForms`). For a field `S` of characteristic `p` and absolute
-differentials (`R = ℤ` or `𝔽ₚ`, or more generally a base whose image lies in `S ^ p`), the theorem
-of Bloch, Kato and Gabber says that the differential symbol `K_nᴹ(S) / p → ν(n)` is an
-isomorphism.
+The inverse Cartier operator fixes logarithmic differentials: $`C^{-1}(u^{-1} du) = [u^{-1} du]` for
+a unit $`u`, because $`u^{-p} u^{p - 1} = u^{-1}`. The *logarithmic $`n`-forms* $`\nu(n)` are the
+$`n`-forms $`\omega` that are closed with $`[\omega] = C^{-1} \omega`, the kernel of
+$`1 - C^{-1} : \Omega^n \to \Omega^n / d\Omega^{n - 1}`. They contain every product
+$`u_1^{-1} du_1 \land \cdots \land u_n^{-1} du_n`, the differential symbols of Milnor K-theory
+({name (scope := "TauCeti.RingTheory.MilnorK.DifferentialSymbol")}`TauCeti.MilnorK.dlog_mem_logarithmicForms`).
+For a field $`S` of characteristic $`p` and absolute differentials ($`R = \mathbb{Z}` or
+$`\mathbb{F}_p`, or more generally a base whose image lies in $`S^p`), the theorem of Bloch, Kato
+and Gabber says that the differential symbol $`K_n^M(S) / p \to \nu(n)` is an isomorphism.
 
 ## Main definitions
 
-* `TauCeti.KaehlerDeRham.inverseCartier p R S`: the inverse Cartier operator
-  `⋀_S Ω[S⁄R] →+* H(⋀_S Ω[S⁄R])`.
-* `TauCeti.KaehlerDeRham.logarithmicForms p R S n`: the logarithmic `n`-forms, those closed
-  `n`-forms whose class is fixed by `C⁻¹`.
+* {forward}`TauCeti.KaehlerDeRham.inverseCartier` applied to $`p`, $`R` and $`S`: the inverse
+  Cartier operator a ring homomorphism from $`\bigwedge_S \Omega[S/R]` to
+  $`H(\bigwedge_S \Omega[S/R])`.
+* {forward}`TauCeti.KaehlerDeRham.logarithmicForms` applied to $`p`, $`R`, $`S` and $`n`: the
+  logarithmic $`n`-forms, those closed $`n`-forms whose class is fixed by $`C^{-1}`.
 
 ## Main results
 
-* `TauCeti.KaehlerDeRham.inverseCartier_algebraMap`, `TauCeti.KaehlerDeRham.inverseCartier_ι_D`:
-  `C⁻¹ a = [a ^ p]` and `C⁻¹ (db) = [b ^ (p - 1) db]`.
-* `TauCeti.KaehlerDeRham.eq_inverseCartier`: these values determine `C⁻¹` among ring
+* {forward}`TauCeti.KaehlerDeRham.inverseCartier_algebraMap`,
+  {forward}`TauCeti.KaehlerDeRham.inverseCartier_ι_D`: $`C^{-1} a = [a^p]` and
+  $`C^{-1} (db) = [b^{p - 1} db]`.
+* {forward}`TauCeti.KaehlerDeRham.eq_inverseCartier`: these values determine $`C^{-1}` among ring
   homomorphisms.
-* `TauCeti.KaehlerDeRham.inverseCartier_smul`: `C⁻¹` is semilinear along the Frobenius of `S`.
-* `TauCeti.KaehlerDeRham.inverseCartier_mem_cohomologyGrading`: `C⁻¹` maps `n`-forms to classes
-  of degree `n`.
-* `TauCeti.KaehlerDeRham.inverseCartier_units_inv_smul_ι_D`: `C⁻¹ (u⁻¹ du) = [u⁻¹ du]`.
+* {forward}`TauCeti.KaehlerDeRham.inverseCartier_smul`: $`C^{-1}` is semilinear along the Frobenius
+  of $`S`.
+* {forward}`TauCeti.KaehlerDeRham.inverseCartier_mem_cohomologyGrading`: $`C^{-1}` maps $`n`-forms
+  to classes of degree $`n`.
+* {forward}`TauCeti.KaehlerDeRham.inverseCartier_units_inv_smul_ι_D`:
+  $`C^{-1}(u^{-1} du) = [u^{-1} du]`.
 
 ## References
 
-* P. Cartier, *Une nouvelle opération sur les formes différentielles*, C. R. Acad. Sci. Paris
-  **244** (1957), 426–428.
-* N. Katz, *Nilpotent connections and the monodromy theorem*, Publ. Math. IHÉS **39** (1970),
+* P. Cartier, _Une nouvelle opération sur les formes différentielles_, C. R. Acad. Sci. Paris
+  *244* (1957), 426–428.
+* N. Katz, _Nilpotent connections and the monodromy theorem_, Publ. Math. IHÉS *39* (1970),
   §7.2.
-* S. Bloch and K. Kato, *p-adic étale cohomology*, Publ. Math. IHÉS **63** (1986), §2.
+* S. Bloch and K. Kato, _p-adic étale cohomology_, Publ. Math. IHÉS *63* (1986), §2.
 -/
 
 public section
@@ -76,13 +87,13 @@ section Cycles
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- The form `b ^ n db` is closed, since `d (b ^ n) ∧ db` is a multiple of `db ∧ db = 0`. -/
+/-- The form $`b^n db` is closed, since $`d (b^n) \land db` is a multiple of $`db \land db = 0`. -/
 theorem pow_smul_ι_D_mem_cycles (b : S) (n : ℕ) :
     b ^ n • ExteriorAlgebra.ι S (D R S b) ∈ (isDGAlgebra R S).cycles := by
   simp [Derivation.leibniz_pow, mul_assoc]
 
-/-- The `n`-th power of a function is closed when the integer `n` vanishes in `S`, since
-`d (s ^ n) = n s ^ (n - 1) ds`. -/
+/-- The {lean}`n`-th power of a function is closed when the integer {lean}`n` vanishes in {lean}`S`,
+since $`d (s^n) = n s^{n - 1} ds`. -/
 theorem algebraMap_pow_mem_cycles {n : ℕ} (hn : (n : S) = 0) (s : S) :
     algebraMap S (ExteriorAlgebra S Ω[S⁄R]) (s ^ n) ∈ (isDGAlgebra R S).cycles := by
   rw [IsDGAlgebra.mem_cycles, extDeriv_algebraMap,
@@ -98,11 +109,11 @@ end Cycles
 
 variable (p : ℕ) [hp : Fact p.Prime] (R S : Type*) [CommRing R] [CommRing S] [Algebra R S]
 
-/-- The class `[b ^ (p - 1) db]` of the image of `db` under the inverse Cartier operator. -/
+/-- The class $`[b^{p - 1} db]` of the image of $`db` under the inverse Cartier operator. -/
 private noncomputable def powSubOneClass (b : S) : (isDGAlgebra R S).Cohomology :=
   Ideal.Quotient.mk _ ⟨_, pow_smul_ι_D_mem_cycles (R := R) b (p - 1)⟩
 
-/-- `b ↦ [b ^ (p - 1) db]` is additive. -/
+/-- $`b \mapsto [b^{p - 1} db]` is additive. -/
 private theorem powSubOneClass_add (b c : S) :
     powSubOneClass p R S (b + c) = powSubOneClass p R S b + powSubOneClass p R S c := by
   obtain ⟨q, hq⟩ := (D R S).exists_apply_eq_add_pow_sub_one_smul_sub p b c
@@ -114,7 +125,8 @@ private theorem powSubOneClass_add (b c : S) :
 
 variable [CharP S p]
 
-/-- The ring homomorphism `S → H(Ω•)`, `s ↦ [s ^ p]`, through which `S` acts on cohomology. -/
+/-- The ring homomorphism $`S \to H(\Omega\cdot)`, $`s \mapsto [s^p]`, through which {lean}`S` acts
+on cohomology. -/
 private noncomputable def frobeniusClass : S →+* (isDGAlgebra R S).Cohomology :=
   (Ideal.Quotient.mk _).comp
     ((algebraMap S (ExteriorAlgebra S Ω[S⁄R])).comp (frobenius S p) |>.codRestrict
@@ -131,7 +143,7 @@ private theorem frobeniusClass_mul_comm (s : S) (x : (isDGAlgebra R S).Cohomolog
   rw [frobeniusClass_apply, ← map_mul, ← map_mul]
   exact congrArg _ (Subtype.ext (Algebra.commutes _ _))
 
-/-- `b ↦ [b ^ (p - 1) db]` satisfies the Leibniz rule for the Frobenius action of `S`. -/
+/-- $`b \mapsto [b^{p - 1} db]` satisfies the Leibniz rule for the Frobenius action of {lean}`S`. -/
 private theorem powSubOneClass_mul (b c : S) :
     powSubOneClass p R S (b * c) =
       frobeniusClass p R S b * powSubOneClass p R S c +
@@ -144,7 +156,8 @@ private theorem powSubOneClass_mul (b c : S) :
   rw [← pow_sub_one_mul hp.out.ne_zero b, ← pow_sub_one_mul hp.out.ne_zero c]
   congr 2 <;> ring
 
-/-- The additive map `S →₀ S → H(Ω•)` sending `single b c` to `[c ^ p b ^ (p - 1) db]`. -/
+/-- The additive map from {lean}`S →₀ S` to $`H(\Omega\cdot)` sending $`\operatorname{single}(b, c)`
+to $`[c^p b^{p - 1} db]`. -/
 private noncomputable def preOneFormClass : (S →₀ S) →+ (isDGAlgebra R S).Cohomology :=
   Finsupp.liftAddHom fun b ↦
     (AddMonoidHom.mulRight (powSubOneClass p R S b)).comp (frobeniusClass p R S).toAddMonoidHom
@@ -161,7 +174,8 @@ private theorem preOneFormClass_smul (s : S) (v : S →₀ S) :
   | single b c => rw [Finsupp.smul_single, smul_eq_mul, preOneFormClass_single,
       preOneFormClass_single, map_mul, mul_assoc]
 
-/-- The additive map `Ω[S⁄R] → H(Ω•)`, `c db ↦ [c ^ p b ^ (p - 1) db]`. -/
+/-- The additive map from {lean}`Ω[S⁄R]` to $`H(\Omega\cdot)`, $`c db \mapsto [c^p b^{p - 1} db]`.
+-/
 private noncomputable def oneFormClass : Ω[S⁄R] →ₗ[ℤ] (isDGAlgebra R S).Cohomology :=
   TauCeti.KaehlerDifferential.liftOfKerTotal R (preOneFormClass p R S).toIntLinearMap
     fun _ hv ↦ TauCeti.KaehlerDifferential.map_eq_zero_of_mem_kerTotal (preOneFormClass p R S)
@@ -189,7 +203,7 @@ private theorem oneFormClass_smul (s : S) (ω : Ω[S⁄R]) :
   rw [← LinearMap.map_smul, oneFormClass_linearCombination, oneFormClass_linearCombination,
     preOneFormClass_smul]
 
-/-- Every value of `oneFormClass` is the class of a closed `1`-form. -/
+/-- Every value of {name}`oneFormClass` is the class of a closed $`1`-form. -/
 private theorem exists_oneFormClass_eq (ω : Ω[S⁄R]) :
     ∃ z : (isDGAlgebra R S).cycles, (z : ExteriorAlgebra S Ω[S⁄R]) ∈
       LinearMap.range (ExteriorAlgebra.ι S) ∧ oneFormClass p R S ω = Ideal.Quotient.mk _ z := by
@@ -222,12 +236,12 @@ private theorem oneFormClass_mem_cohomologyGrading (ω : Ω[S⁄R]) :
   exact (isDGAlgebra R S).mem_cohomologyGrading.mpr
     ⟨z, hη ▸ ExteriorAlgebra.ι_mem_restrictScalarsIntegerGrading_one η, h.symm⟩
 
-/-- The Frobenius action `s • [ω] = [s ^ p ω]` of `S` on de Rham cohomology, as an algebra
-structure. -/
+/-- The Frobenius action $`s \cdot [\omega] = [s^p \omega]` of {lean}`S` on de Rham cohomology, as
+an algebra structure. -/
 private noncomputable abbrev frobeniusAlgebra : Algebra S (isDGAlgebra R S).Cohomology :=
   (frobeniusClass p R S).toAlgebra' (frobeniusClass_mul_comm p R S)
 
-/-- The inverse Cartier operator as an `S`-algebra homomorphism for the Frobenius action. -/
+/-- The inverse Cartier operator as an {lean}`S`-algebra homomorphism for the Frobenius action. -/
 private noncomputable def inverseCartierAlgHom :
     letI := frobeniusAlgebra p R S
     ExteriorAlgebra S Ω[S⁄R] →ₐ[S] (isDGAlgebra R S).Cohomology :=
@@ -237,9 +251,10 @@ private noncomputable def inverseCartierAlgHom :
                             map_smul' := oneFormClass_smul p R S },
     oneFormClass_mul_self p R S⟩
 
-/-- The **inverse Cartier operator** `C⁻¹ : ⋀_S Ω[S⁄R] → H(⋀_S Ω[S⁄R])` of an `R`-algebra `S` of
-prime characteristic `p`: the ring homomorphism with `C⁻¹ a = [a ^ p]` for `a ∈ S` and
-`C⁻¹ (db) = [b ^ (p - 1) db]`. -/
+/-- The *inverse Cartier operator*
+$`C^{-1} : \bigwedge_S \Omega[S/R] \to H(\bigwedge_S \Omega[S/R])` of an {lean}`R`-algebra {lean}`S`
+of prime characteristic {lean}`p`: the ring homomorphism with $`C^{-1} a = [a^p]` for $`a \in S` and
+$`C^{-1} (db) = [b^{p - 1} db]`. -/
 noncomputable def inverseCartier :
     ExteriorAlgebra S Ω[S⁄R] →+* (isDGAlgebra R S).Cohomology :=
   letI := frobeniusAlgebra p R S
@@ -255,22 +270,23 @@ private theorem inverseCartier_algebraMap_eq_frobeniusClass (a : S) :
   letI := frobeniusAlgebra p R S
   (inverseCartierAlgHom p R S).commutes a
 
-/-- The inverse Cartier operator sends a function `a` to the class of `a ^ p`. -/
+/-- The inverse Cartier operator sends a function {lean}`a` to the class of $`a^p`. -/
 @[simp]
 theorem inverseCartier_algebraMap (a : S) :
     inverseCartier p R S (algebraMap S (ExteriorAlgebra S Ω[S⁄R]) a) = Ideal.Quotient.mk _
       ⟨_, algebraMap_pow_mem_cycles (R := R) (CharP.cast_eq_zero S p) a⟩ :=
   inverseCartier_algebraMap_eq_frobeniusClass p R S a
 
-/-- The inverse Cartier operator sends `db` to the class of `b ^ (p - 1) db`. -/
+/-- The inverse Cartier operator sends $`db` to the class of $`b^{p - 1} db`. -/
 @[simp]
 theorem inverseCartier_ι_D (b : S) :
     inverseCartier p R S (ExteriorAlgebra.ι S (D R S b)) =
       Ideal.Quotient.mk _ ⟨_, pow_smul_ι_D_mem_cycles (R := R) b (p - 1)⟩ := by
   rw [inverseCartier_ι, oneFormClass_D, powSubOneClass]
 
-/-- **Uniqueness of the inverse Cartier operator**: a ring homomorphism
-`⋀_S Ω[S⁄R] → H(⋀_S Ω[S⁄R])` with `a ↦ [a ^ p]` and `db ↦ [b ^ (p - 1) db]` is `C⁻¹`. -/
+/-- *Uniqueness of the inverse Cartier operator*: a ring homomorphism
+$`\bigwedge_S \Omega[S/R] \to H(\bigwedge_S \Omega[S/R])` with $`a \mapsto [a^p]` and
+$`db \mapsto [b^{p - 1} db]` is $`C^{-1}`. -/
 theorem eq_inverseCartier {f : ExteriorAlgebra S Ω[S⁄R] →+* (isDGAlgebra R S).Cohomology}
     (h_algebraMap : ∀ a : S, f (algebraMap S (ExteriorAlgebra S Ω[S⁄R]) a) = Ideal.Quotient.mk _
       ⟨_, algebraMap_pow_mem_cycles (R := R) (CharP.cast_eq_zero S p) a⟩)
@@ -280,15 +296,15 @@ theorem eq_inverseCartier {f : ExteriorAlgebra S Ω[S⁄R] →+* (isDGAlgebra R 
   ringHom_ext (fun a ↦ by rw [h_algebraMap, inverseCartier_algebraMap])
     fun b ↦ by rw [h_ι_D, inverseCartier_ι_D]
 
-/-- The inverse Cartier operator is semilinear along the Frobenius of `S`:
-`C⁻¹ (a • x) = [a ^ p] * C⁻¹ x`. -/
+/-- The inverse Cartier operator is semilinear along the Frobenius of {lean}`S`:
+$`C^{-1}(a \cdot x) = [a^p] \cdot C^{-1}(x)`. -/
 theorem inverseCartier_smul (a : S) (x : ExteriorAlgebra S Ω[S⁄R]) :
     inverseCartier p R S (a • x) =
       inverseCartier p R S (algebraMap S (ExteriorAlgebra S Ω[S⁄R]) a) *
         inverseCartier p R S x := by
   rw [Algebra.smul_def, map_mul]
 
-/-- The inverse Cartier operator maps `n`-forms to cohomology classes of degree `n`. -/
+/-- The inverse Cartier operator maps {lean}`n`-forms to cohomology classes of degree {lean}`n`. -/
 theorem inverseCartier_mem_cohomologyGrading {n : ℕ} {x : ExteriorAlgebra S Ω[S⁄R]}
     (hx : x ∈ ⋀[S]^n Ω[S⁄R]) :
     inverseCartier p R S x ∈ (isDGAlgebra R S).cohomologyGrading n := by
@@ -303,7 +319,8 @@ theorem inverseCartier_mem_cohomologyGrading {n : ℕ} {x : ExteriorAlgebra S Ω
     rw [map_mul, inverseCartier_ι, Nat.cast_succ, add_comm]
     exact SetLike.mul_mem_graded (oneFormClass_mem_cohomologyGrading p R S ω) hx
 
-/-- The inverse Cartier operator fixes the logarithmic differential `u⁻¹ du` of a unit `u`. -/
+/-- The inverse Cartier operator fixes the logarithmic differential $`u^{-1} du` of a unit
+{lean}`u`. -/
 theorem inverseCartier_units_inv_smul_ι_D (u : Sˣ) :
     inverseCartier p R S ((↑u⁻¹ : S) • ExteriorAlgebra.ι S (D R S u)) =
       Ideal.Quotient.mk _
@@ -314,9 +331,9 @@ theorem inverseCartier_units_inv_smul_ι_D (u : Sˣ) :
   congr 1
   simp [← mul_pow_sub_one hp.out.ne_zero, mul_assoc, ← mul_pow]
 
-/-- The **logarithmic `n`-forms** `ν(n)`: the `n`-forms `ω` that are closed and whose cohomology
-class is fixed by the inverse Cartier operator, `[ω] = C⁻¹ ω`. Equivalently, `ν(n)` is the kernel
-of `1 - C⁻¹ : Ωⁿ → Ωⁿ / dΩⁿ⁻¹`. -/
+/-- The *logarithmic {lean}`n`-forms* $`\nu(n)`: the {lean}`n`-forms $`\omega` that are closed and
+whose cohomology class is fixed by the inverse Cartier operator, $`[\omega] = C^{-1} \omega`.
+Equivalently, $`\nu(n)` is the kernel of $`1 - C^{-1} : \Omega^n \to \Omega^n / d\Omega^{n - 1}`. -/
 def logarithmicForms (n : ℕ) : AddSubgroup (ExteriorAlgebra S Ω[S⁄R]) where
   carrier := {ω | ω ∈ ⋀[S]^n Ω[S⁄R] ∧ ∃ h : ω ∈ (isDGAlgebra R S).cycles,
     Ideal.Quotient.mk (isDGAlgebra R S).boundaries.asIdeal ⟨ω, h⟩ = inverseCartier p R S ω}
@@ -334,8 +351,8 @@ def logarithmicForms (n : ℕ) : AddSubgroup (ExteriorAlgebra S Ω[S⁄R]) where
     rw [map_neg, ← he, ← map_neg]
     exact congrArg _ (Subtype.ext (Subalgebra.coe_neg ⟨ω, hc⟩).symm)
 
-/-- Membership in the logarithmic `n`-forms: an `n`-form that is closed and whose cohomology
-class is its image under the inverse Cartier operator. -/
+/-- Membership in the logarithmic {lean}`n`-forms: an {lean}`n`-form that is closed and whose
+cohomology class is its image under the inverse Cartier operator. -/
 @[simp]
 theorem mem_logarithmicForms_iff {n : ℕ} {ω : ExteriorAlgebra S Ω[S⁄R]} :
     ω ∈ logarithmicForms p R S n ↔ ω ∈ ⋀[S]^n Ω[S⁄R] ∧ ∃ h : ω ∈ (isDGAlgebra R S).cycles,

@@ -11,25 +11,30 @@ public import Mathlib.RingTheory.LocalRing.Defs
 import TauCeti.Data.Nat.Choose.Multinomial
 import TauCeti.RingTheory.LocalRing.Basic
 
+set_option doc.verso true
+
 /-!
 # Clearing multinomial denominators in a local ring
 
-In a local ring where the prime `p` is not a unit, every integer prime to `p` is a unit.
-Consequently one common power of `p` clears the multinomial denominators in all degrees at most
-`p ^ f`. This enables the use of integral diagonal weights in polynomial pairings.
+In a local ring where the prime $`p` is not a unit, every integer prime to $`p` is a unit.
+Consequently one common power of $`p` clears the multinomial denominators in all degrees at most
+$`p^f`. This enables the use of integral diagonal weights in polynomial pairings.
 
-The denominator bound is used in `New.Average.exists_isAdjointWeight` in
-`grh/src/New/UpperBound/ElementaryDivisors/InvariantAverage.lean` of
+The denominator bound is used in the source's averaging lemma on adjoint weights in
+[grh/src/New/UpperBound/ElementaryDivisors/InvariantAverage.lean][InvariantAverage] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh).
+
+[InvariantAverage]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/InvariantAverage.lean
 -/
 
 public section
 
 namespace Nat.Prime
 
-/-- In a local ring where the prime `p` is not a unit, `p ^ e` clears the multinomial
-denominator if `e` is at least `s.card - 1` times the base-`p` logarithm of the sum of the
-parts. In particular, `s.card * f` works uniformly when that sum is at most `p ^ f`. -/
+/-- In a local ring where the prime {lean}`p` is not a unit, $`p^e` clears the multinomial
+denominator if {lean}`e` is at least {lean}`s.card - 1` times the base-{lean}`p` logarithm of the
+sum of the parts. In particular, {lean}`s.card` times $`f` works uniformly when that sum is at most
+$`p^f`. -/
 theorem exists_multinomial_mul_eq_prime_pow {R ι : Type*} [Ring R] [IsLocalRing R]
     {p e : ℕ} (hp : p.Prime) (hpR : ¬ IsUnit (p : R)) (s : Finset ι) (a : ι → ℕ)
     (he : (s.card - 1) * Nat.log p (∑ i ∈ s, a i) ≤ e) :
@@ -37,8 +42,9 @@ theorem exists_multinomial_mul_eq_prime_pow {R ι : Type*} [Ring R] [IsLocalRing
   hp.exists_natCast_mul_eq_prime_pow hpR (Nat.multinomial_pos s a).ne'
     ((s.factorization_multinomial_le_mul_log a p).trans he)
 
-/-- A single power `p ^ e` clears every multinomial on `s` whose parts sum to at most `p ^ f`,
-provided `e` is at least `(s.card - 1) * f`. The prime `p` must be a nonunit in the local ring. -/
+/-- A single power $`p^e` clears every multinomial on {lean}`s` whose parts sum to at most $`p^f`,
+provided {lean}`e` is at least {lean}`(s.card - 1) * f`. The prime {lean}`p` must be a nonunit in
+the local ring. -/
 theorem exists_multinomial_mul_eq_prime_pow_of_sum_le {R ι : Type*} [Ring R] [IsLocalRing R]
     {p e f : ℕ} (hp : p.Prime) (hpR : ¬ IsUnit (p : R)) (s : Finset ι) (a : ι → ℕ)
     (ha : ∑ i ∈ s, a i ≤ p ^ f) (he : (s.card - 1) * f ≤ e) :

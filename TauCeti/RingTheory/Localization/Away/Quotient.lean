@@ -9,33 +9,38 @@ public import Mathlib.RingTheory.Localization.Away.Basic
 public import Mathlib.RingTheory.Localization.Ideal
 import TauCeti.RingTheory.Ideal.Maps
 import TauCeti.RingTheory.Localization.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Away localizations of quotients
 
-Let `B → A` be a surjective algebra map from a commutative ring `B`, and let `T` be a localization
-of `A` away from the image of `b ∈ B`. Then `T` is already a localization of `B` away from `b` if
-and only if every element of `ker (B → A)` is annihilated by some power of `b`.
+Let $`B \to A` be a surjective algebra map from a commutative ring $`B`, and let $`T` be a
+localization of $`A` away from the image of $`b \in B`. Then $`T` is already a localization of $`B`
+away from $`b` if and only if every element of $`\ker (B \to A)` is annihilated by some power of
+$`b`.
 
-In the other direction, localization away from an element commutes with quotients: if `S` is a
-localization of `R` away from `f`, then `S ⧸ I S` is a localization of `R ⧸ I` away from the
-image of `f`.
+In the other direction, localization away from an element commutes with quotients: if $`S` is a
+localization of $`R` away from $`f`, then $`S / I S` is a localization of $`R / I` away from the
+image of $`f`.
 
-Combining a surjective comparison modulo an ideal with localization lifts primes: if `φ : R →+* R'`
-and `π : R' →+* Q` have `π ∘ φ` surjective with kernel contained in the radical of `(f)`, then a
-prime of `R` containing `f` lifts through `Q` to `R'`, and a prime avoiding `f` comes from `R_f`,
-a localization of `R` away from `f`.
+Combining a surjective comparison modulo an ideal with localization lifts primes: if a ring
+homomorphism $`\varphi : R \to R'` and a ring homomorphism $`\pi : R' \to Q` have
+$`\pi \circ \varphi` surjective with kernel contained in the radical of $`(f)`, then a prime of $`R`
+containing $`f` lifts through $`Q` to $`R'`, and a prime avoiding $`f` comes from $`R_f`, a
+localization of $`R` away from $`f`.
 
 ## Main results
 
-* `IsLocalization.Away.iff_exists_pow_mul_eq_zero_of_surjective`: a localization of `A` away from
-  the image of `b` is a localization of `B` away from `b` if and only if every element of
-  `ker (B → A)` is killed by a power of `b`.
-* `IsLocalization.Away.quotient`: `S ⧸ I S` is a localization of `R ⧸ I` away from the image of
-  `f` whenever `S` is a localization of `R` away from `f`.
-* `TauCeti.exists_isPrime_comap_eq_of_surjective_comp`: if `π ∘ φ : R →+* Q` is surjective with
-  kernel contained in the radical of `(f)`, then every prime of `R` comes from a prime of `R'` or
-  of `R_f`.
+* {forward}`IsLocalization.Away.iff_exists_pow_mul_eq_zero_of_surjective`: a localization of $`A`
+  away from the image of $`b` is a localization of $`B` away from $`b` if and only if every element
+  of $`\ker (B \to A)` is killed by a power of $`b`.
+* {forward}`IsLocalization.Away.quotient`: $`S / I S` is a localization of $`R / I` away from the
+  image of $`f` whenever $`S` is a localization of $`R` away from $`f`.
+* {forward}`TauCeti.exists_isPrime_comap_eq_of_surjective_comp`: if the ring homomorphism
+  $`\pi \circ \varphi : R \to Q` is surjective with kernel contained in the radical of $`(f)`, then
+  every prime of $`R` comes from a prime of $`R'` or of $`R_f`.
 
 ## References
 
@@ -44,9 +49,10 @@ a localization of `R` away from `f`.
 
 public section
 
-/-- Let `B → A` be a surjective algebra map from a commutative ring `B`, and let `T` be a
-localization of `A` away from the image of `b ∈ B`. Then `T` is a localization of `B` away from `b`
-if and only if every element of `ker (B → A)` is annihilated by some power of `b`. -/
+/-- Let $`B \to A` be a surjective algebra map from a commutative ring {lean}`B`, and let {lean}`T`
+be a localization of {lean}`A` away from the image of $`b \in B`. Then {lean}`T` is a localization
+of {lean}`B` away from {lean}`b` if and only if every element of $`\ker (B \to A)` is annihilated by
+some power of {lean}`b`. -/
 theorem IsLocalization.Away.iff_exists_pow_mul_eq_zero_of_surjective {B A T : Type*}
     [CommRing B] [CommSemiring A] [CommSemiring T] [Algebra B A] [Algebra A T] [Algebra B T]
     [IsScalarTower B A T] (hBA : Function.Surjective (algebraMap B A)) {b : B}
@@ -55,8 +61,9 @@ theorem IsLocalization.Away.iff_exists_pow_mul_eq_zero_of_surjective {B A T : Ty
   (IsLocalization.iff_exists_mul_eq_zero_of_surjective (Submonoid.powers b) hBA).trans <| by
     simp [Submonoid.mem_powers_iff]
 
-/-- Localization away from an element commutes with quotients: if `S` is a localization of `R`
-away from `f`, then `S ⧸ I S` is a localization of `R ⧸ I` away from the image of `f`. -/
+/-- Localization away from an element commutes with quotients: if {lean}`S` is a localization of
+{lean}`R` away from {lean}`f`, then $`S / I S` is a localization of $`R / I` away from the image of
+{lean}`f`. -/
 instance IsLocalization.Away.quotient {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
     (f : R) [IsLocalization.Away f S] (I : Ideal R) :
     IsLocalization.Away (Ideal.Quotient.mk I f) (S ⧸ I.map (algebraMap R S)) := by
@@ -66,13 +73,16 @@ instance IsLocalization.Away.quotient {R S : Type*} [CommRing R] [CommRing S] [A
 
 namespace TauCeti
 
-/-- Let `φ : R →+* R'` and `π : R' →+* Q` be ring homomorphisms such that `π ∘ φ` is surjective
-with kernel contained in the radical of `(f)`. Then each prime `p` of `R` is the contraction of
-a prime ideal of `R'` or of a localization `R₂` of `R` away from `f`. If `f ∈ p`, then `p` contains
-`ker (π ∘ φ)` and lifts through `Q` to `R'`. Otherwise, `p` lifts to `R₂`.
+/-- Let {lean}`φ : R →+* R'` and {lean}`π : R' →+* Q` be ring homomorphisms such that
+$`\pi \circ \varphi` is surjective with kernel contained in the radical of $`(f)`. Then each prime
+{lean}`p` of {lean}`R` is the contraction of a prime ideal of {lean}`R'` or of a localization
+{lean}`R₂` of {lean}`R` away from {lean}`f`. If $`f \in p`, then {lean}`p` contains
+$`\ker (\pi \circ \varphi)` and lifts through {lean}`Q` to {lean}`R'`. Otherwise, {lean}`p` lifts to
+{lean}`R₂`.
 
-For commutative rings, this gives the joint surjectivity of `Spec R' → Spec R` and
-`Spec R_f → Spec R` in the setting of Stacks, Lemma 15.92.3. -/
+For commutative rings, this gives the joint surjectivity of
+$`\operatorname{Spec} R' \to \operatorname{Spec} R` and
+$`\operatorname{Spec} R_f \to \operatorname{Spec} R` in the setting of Stacks, Lemma 15.92.3. -/
 theorem exists_isPrime_comap_eq_of_surjective_comp {R R' Q R₂ : Type*} [CommRing R]
     [Semiring R'] [Semiring Q] [CommSemiring R₂] [Algebra R R₂]
     {φ : R →+* R'} {π : R' →+* Q} (f : R) [IsLocalization.Away f R₂]

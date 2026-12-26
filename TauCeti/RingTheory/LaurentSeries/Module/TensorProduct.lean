@@ -10,44 +10,52 @@ public import TauCeti.RingTheory.HahnSeries.TensorProduct
 public import TauCeti.RingTheory.LaurentSeries.Module.Lattice
 public import TauCeti.RingTheory.PowerSeries.Trunc
 import TauCeti.RingTheory.HahnSeries.PowerSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power-series lattices and finite jets as scalar extensions
 
-For a finite free module `V` over a commutative ring `R`, the comparison
-`R⸨X⸩ ⊗[R] V ≃ V⸨X⸩` (`HahnModule.tensorProductEquiv`) identifies module-valued Laurent series
-with the scalar extension of `V`. This file shows that it is compatible with the lattices
-`U_a(V) = X ^ a V⟦X⟧` of series vanishing below `a`, and with their finite jets:
+For a finite free module $`V` over a commutative ring $`R`, the comparison
+$`R((X)) \otimes_R V \simeq V((X))` ({name}`HahnModule.tensorProductEquiv`) identifies module-valued
+Laurent series with the scalar extension of $`V`. This file shows that it is compatible with the
+lattices $`U_a(V) = X^a V[[X]]` of series vanishing below $`a`, and with their finite jets:
 
-* `R⟦X⟧ ⊗[R] V ≃ U_a(V)`, `p ⊗ v ↦ p X ^ a v`, as `R⟦X⟧`-modules. For `a = 0` this is the
-  restriction of `R⸨X⸩ ⊗[R] V ≃ V⸨X⸩` along `R⟦X⟧ → R⸨X⸩`, so `V⟦X⟧ = R⟦X⟧ ⊗[R] V`.
-* `(R⟦X⟧ ⧸ (X ^ n)) ⊗[R] V ≃ U_a(V) / U_(a+n)(V)`, as `R⟦X⟧`-modules: the jets of length `n` of
-  module-valued series are the scalar extension of `V` to jets of power series. This holds for
-  every module `V`: the inverse reads off the coefficients at `a, …, a + n - 1`.
+* $`R[[X]] \otimes_R V \simeq U_a(V)`, $`p \otimes v \mapsto p X^a v`, as $`R[[X]]`-modules. For
+  $`a = 0` this is the restriction of $`R((X)) \otimes_R V \simeq V((X))` along
+  $`R[[X]] \to R((X))`, so $`V[[X]] = R[[X]] \otimes_R V`.
+* $`(R[[X]] / (X^n)) \otimes_R V \simeq U_a(V) / U_{a+n}(V)`, as $`R[[X]]`-modules: the jets of
+  length $`n` of module-valued series are the scalar extension of $`V` to jets of power series. This
+  holds for every module $`V`: the inverse reads off the coefficients at $`a, \ldots, a + n - 1`.
 
-Over a field `K` and a finite-dimensional `V`, these are the lattice and finite-jet comparisons
-`K⟦t⟧ ⊗[K] V ≃ V⟦t⟧` and `(K⟦t⟧ ⧸ (t ^ n)) ⊗[K] V ≃ U_0(V)/U_n(V)` for `V((t))`.
+Over a field $`K` and a finite-dimensional $`V`, these are the lattice and finite-jet comparisons
+$`K[[t]] \otimes_K V \simeq V[[t]]` and $`(K[[t]] / (t^n)) \otimes_K V \simeq U_0(V)/U_n(V)` for
+$`V((t))`.
 
 ## Main definitions
 
-* `TauCeti.HahnModule.tensorProductPowerSeriesLatticeEquiv R V a`: the `R⟦X⟧`-linear
-  equivalence `R⟦X⟧ ⊗[R] V ≃ U_a(V)`.
-* `TauCeti.HahnModule.tensorProductLatticeQuotientEquiv R V a n`: the `R⟦X⟧`-linear
-  equivalence `(R⟦X⟧ ⧸ (X ^ n)) ⊗[R] V ≃ U_a(V) / U_(a+n)(V)`, for any module `V`.
+* {forward}`TauCeti.HahnModule.tensorProductPowerSeriesLatticeEquiv` $`R`, $`V`, $`a`: the
+  $`R[[X]]`-linear equivalence $`R[[X]] \otimes_R V \simeq U_a(V)`.
+* {forward}`TauCeti.HahnModule.tensorProductLatticeQuotientEquiv` $`R`, $`V`, $`a`, $`n`: the
+  $`R[[X]]`-linear equivalence $`(R[[X]] / (X^n)) \otimes_R V \simeq U_a(V) / U_{a+n}(V)`, for any
+  module $`V`.
 
 ## Main results
 
-* `TauCeti.HahnModule.coe_tensorProductPowerSeriesLatticeEquiv_tmul`: `p ⊗ v ↦ p X ^ a v`.
-* `TauCeti.HahnModule.coe_tensorProductPowerSeriesLatticeEquiv_zero`: for `a = 0`, the
-  equivalence is the restriction of `HahnModule.tensorProductToHahnModule`.
-* `TauCeti.HahnModule.tensorProductPowerSeriesLatticeEquiv_symm_single`: the inverse sends
-  `X ^ a v` to `1 ⊗ v`.
-* `TauCeti.HahnModule.powerSeriesLatticeShift_tensorProductPowerSeriesLatticeEquiv`: the
-  comparisons at `a` and `a + k` differ by the lattice shift `powerSeriesLatticeShift a k`.
-* `TauCeti.HahnModule.tensorProductLatticeQuotientEquiv_mk_tmul`: the jet of `p` tensored with
-  `v` maps to the jet of `p X ^ a v`.
-* `TauCeti.HahnModule.tensorProductLatticeQuotientEquiv_symm_mk`: the inverse jet comparison
-  reads off the coefficients at `a, …, a + n - 1`.
+* {forward}`TauCeti.HahnModule.coe_tensorProductPowerSeriesLatticeEquiv_tmul`:
+  $`p \otimes v \mapsto p X^a v`.
+* {forward}`TauCeti.HahnModule.coe_tensorProductPowerSeriesLatticeEquiv_zero`: for $`a = 0`, the
+  equivalence is the restriction of {name}`HahnModule.tensorProductToHahnModule`.
+* {forward}`TauCeti.HahnModule.tensorProductPowerSeriesLatticeEquiv_symm_single`: the inverse sends
+  $`X^a v` to $`1 \otimes v`.
+* {forward}`TauCeti.HahnModule.powerSeriesLatticeShift_tensorProductPowerSeriesLatticeEquiv`: the
+  comparisons at $`a` and $`a + k` differ by the lattice shift
+  $`\operatorname{powerSeriesLatticeShift}(a, k)`.
+* {forward}`TauCeti.HahnModule.tensorProductLatticeQuotientEquiv_mk_tmul`: the jet of $`p` tensored
+  with $`v` maps to the jet of $`p X^a v`.
+* {forward}`TauCeti.HahnModule.tensorProductLatticeQuotientEquiv_symm_mk`: the inverse jet
+  comparison reads off the coefficients at $`a, \ldots, a + n - 1`.
 -/
 
 public section
@@ -63,7 +71,7 @@ section CommSemiring
 
 variable (R V : Type*) [CommSemiring R] [AddCommMonoid V] [Module R V]
 
-/-- The scalar-extension map `R⟦X⟧ ⊗[R] V → V⸨X⸩`, `p ⊗ v ↦ p v`. -/
+/-- The scalar-extension map {lean}`R⟦X⟧ ⊗[R] V → V⸨X⸩`, $`p \otimes v \mapsto p v`. -/
 private def powerSeriesTensorToHahnModule : R⟦X⟧ ⊗[R] V →ₗ[R⟦X⟧] HahnModule ℤ R V :=
   AlgebraTensorModule.lift
     { toFun := fun p ↦
@@ -89,7 +97,8 @@ variable {R V : Type*} [CommSemiring R] [AddCommMonoid V] [Module R V]
 -- Match the coefficientwise scalar action used by `HahnModule.tensorProductToHahnModule`.
 attribute [local instance 1100] HahnSeries.instAlgebra
 
-/-- The power-series map is the restriction of `R⸨X⸩ ⊗[R] V → V⸨X⸩` along `R⟦X⟧ → R⸨X⸩`. -/
+/-- The power-series map is the restriction of {lean}`R⸨X⸩ ⊗[R] V → V⸨X⸩` along {lean}`R⟦X⟧ → R⸨X⸩`.
+-/
 private theorem powerSeriesTensorToHahnModule_eq (z : R⟦X⟧ ⊗[R] V) :
     powerSeriesTensorToHahnModule R V z =
       _root_.HahnModule.tensorProductToHahnModule ℤ R V
@@ -128,16 +137,16 @@ private theorem range_powerSeriesTensorToHahnModule [Module.Free R V] [Module.Fi
     exact sum_map_coord_smul_single b x
 
 variable (R V) in
-/-- For a finite free module `V`, the power-series lattice `U_a(V) = X ^ a V⟦X⟧` of `V`-valued
-Laurent series vanishing below `a` is the scalar extension `R⟦X⟧ ⊗[R] V`, through
-`p ⊗ v ↦ p X ^ a v`. -/
+/-- For a finite free module {lean}`V`, the power-series lattice $`U_a(V) = X^a V[[X]]` of
+{lean}`V`-valued Laurent series vanishing below {lean}`a` is the scalar extension
+{lean}`R⟦X⟧ ⊗[R] V`, through $`p \otimes v \mapsto p X^a v`. -/
 def tensorProductPowerSeriesLatticeEquiv [Module.Free R V] [Module.Finite R V] (a : ℤ) :
     R⟦X⟧ ⊗[R] V ≃ₗ[R⟦X⟧] powerSeriesLattice R V a :=
   (LinearEquiv.ofInjective _ powerSeriesTensorToHahnModule_injective).trans <|
     (LinearEquiv.ofEq _ _ range_powerSeriesTensorToHahnModule).trans <|
       (powerSeriesLatticeShift 0 a).trans (LinearEquiv.ofEq _ _ (by rw [zero_add]))
 
-/-- The lattice comparison sends `p ⊗ v` to `p X ^ a v`. -/
+/-- The lattice comparison sends $`p \otimes v` to $`p X^a v`. -/
 @[simp]
 theorem coe_tensorProductPowerSeriesLatticeEquiv_tmul [Module.Free R V] [Module.Finite R V]
     (a : ℤ) (p : R⟦X⟧) (v : V) :
@@ -148,8 +157,8 @@ theorem coe_tensorProductPowerSeriesLatticeEquiv_tmul [Module.Free R V] [Module.
     powerSeriesTensorToHahnModule_tmul, powerSeries_smul]
   rw [smul_comm, single_smul_single_zero, one_smul]
 
-/-- At `a = 0` the lattice comparison is the restriction of the scalar-extension comparison
-`R⸨X⸩ ⊗[R] V → V⸨X⸩` along `R⟦X⟧ → R⸨X⸩`. -/
+/-- At $`a = 0` the lattice comparison is the restriction of the scalar-extension comparison
+{lean}`R⸨X⸩ ⊗[R] V → V⸨X⸩` along {lean}`R⟦X⟧ → R⸨X⸩`. -/
 theorem coe_tensorProductPowerSeriesLatticeEquiv_zero [Module.Free R V] [Module.Finite R V]
     (z : R⟦X⟧ ⊗[R] V) :
     (tensorProductPowerSeriesLatticeEquiv R V 0 z : HahnModule ℤ R V) =
@@ -160,7 +169,7 @@ theorem coe_tensorProductPowerSeriesLatticeEquiv_zero [Module.Free R V] [Module.
     LinearEquiv.coe_ofEq_apply, powerSeriesLatticeShift_apply, LinearEquiv.ofInjective_apply,
     single_zero_one, one_smul]
 
-/-- The inverse lattice comparison sends the monomial `X ^ a v` to `1 ⊗ v`. -/
+/-- The inverse lattice comparison sends the monomial $`X^a v` to $`1 \otimes v`. -/
 @[simp]
 theorem tensorProductPowerSeriesLatticeEquiv_symm_single [Module.Free R V] [Module.Finite R V]
     (a : ℤ) (v : V) (h : of R (single a v) ∈ powerSeriesLattice R V a) :
@@ -168,7 +177,7 @@ theorem tensorProductPowerSeriesLatticeEquiv_symm_single [Module.Free R V] [Modu
   rw [LinearEquiv.symm_apply_eq]
   exact Subtype.ext (by rw [coe_tensorProductPowerSeriesLatticeEquiv_tmul, one_smul])
 
-/-- The lattice comparisons at `a` and `a + k` differ by the lattice shift by `X ^ k`. -/
+/-- The lattice comparisons at {lean}`a` and $`a + k` differ by the lattice shift by $`X^k`. -/
 @[simp]
 theorem powerSeriesLatticeShift_tensorProductPowerSeriesLatticeEquiv [Module.Free R V]
     [Module.Finite R V] (a k : ℤ) (z : R⟦X⟧ ⊗[R] V) :
@@ -187,7 +196,7 @@ section CommRing
 
 variable (R V : Type*) [CommRing R] [AddCommGroup V] [Module R V]
 
-/-- The class of `v X ^ a` in the jets `U_a(V) / U_b(V)`. -/
+/-- The class of $`v X^a` in the jets $`U_a(V) / U_b(V)`. -/
 private def singleLatticeQuotient (a b : ℤ) : V →ₗ[R] latticeQuotient R V a b where
   toFun v := Submodule.Quotient.mk ⟨of R (single a v), of_single_mem_lattice R V le_rfl v⟩
   map_add' v w := by
@@ -199,7 +208,8 @@ private def singleLatticeQuotient (a b : ℤ) : V →ₗ[R] latticeQuotient R V 
     congr 1
     exact Subtype.ext (of_single_smul a r v)
 
-/-- The jet map `(R⟦X⟧ ⧸ (X ^ n)) ⊗[R] V → U_a(V) / U_(a+n)(V)`, `p ⊗ v ↦ p X ^ a v`. -/
+/-- The jet map $`(R[[X]] / (X^n)) \otimes_R V \to U_a(V) / U_{a+n}(V)`,
+$`p \otimes v \mapsto p X^a v`. -/
 private def tensorProductToLatticeQuotient (a : ℤ) (n : ℕ) :
     (R⟦X⟧ ⧸ Ideal.span {(PowerSeries.X ^ n : R⟦X⟧)}) ⊗[R] V →ₗ[R⟦X⟧]
       latticeQuotient R V a (a + n) :=
@@ -216,7 +226,8 @@ private theorem tensorProductToLatticeQuotient_mk_tmul (a : ℤ) (n : ℕ) (p : 
   rw [tensorProductToLatticeQuotient, AlgebraTensorModule.lift_tmul]
   exact smul_latticeQuotient_mk R V a (a + n) p _
 
-/-- The exponents `a, …, a + n - 1` of a jet of length `n`, indexed by `k ↦ a + k`. -/
+/-- The exponents $`a, \ldots, a + n - 1` of a jet of length {lean}`n`, indexed by
+$`k \mapsto a + k`. -/
 private def finEquivIco (a : ℤ) (n : ℕ) : Fin n ≃ Finset.Ico a (a + n) where
   toFun k := ⟨a + k, Finset.mem_Ico.2 ⟨by omega, by omega⟩⟩
   invFun j := ⟨(j - a).toNat, by have := Finset.mem_Ico.1 j.property; omega⟩
@@ -227,7 +238,7 @@ private theorem coe_finEquivIco (a : ℤ) (n : ℕ) (k : Fin n) :
     (finEquivIco a n k : ℤ) = a + k :=
   rfl
 
-/-- The coefficients of a jet at `a, …, a + n - 1`, as a tensor of truncated power series. -/
+/-- The coefficients of a jet at $`a, \ldots, a + n - 1`, as a tensor of truncated power series. -/
 private def latticeQuotientToTensorProduct (a : ℤ) (n : ℕ) :
     latticeQuotient R V a (a + n) →ₗ[R]
       (R⟦X⟧ ⧸ Ideal.span {(PowerSeries.X ^ n : R⟦X⟧)}) ⊗[R] V :=
@@ -268,8 +279,9 @@ private theorem rightInverse_latticeQuotientToTensorProduct (a : ℤ) (n : ℕ) 
   rw [Fintype.sum_equiv (finEquivIco a n) _ (fun j ↦ Pi.single j (e q j)) (fun _ ↦ rfl),
     Finset.univ_sum_single, LinearEquiv.symm_apply_apply]
 
-/-- The jets `U_a(V) / U_(a+n)(V)` of length `n` of `V`-valued Laurent series are the scalar
-extension `(R⟦X⟧ ⧸ (X ^ n)) ⊗[R] V` of `V` to jets of power series, through `p ⊗ v ↦ p X ^ a v`. -/
+/-- The jets $`U_a(V) / U_{a+n}(V)` of length {lean}`n` of {lean}`V`-valued Laurent series are the
+scalar extension $`(R[[X]] / (X^n)) \otimes_R V` of {lean}`V` to jets of power series, through
+$`p \otimes v \mapsto p X^a v`. -/
 def tensorProductLatticeQuotientEquiv (a : ℤ) (n : ℕ) :
     (R⟦X⟧ ⧸ Ideal.span {(PowerSeries.X ^ n : R⟦X⟧)}) ⊗[R] V ≃ₗ[R⟦X⟧]
       latticeQuotient R V a (a + n) :=
@@ -277,7 +289,8 @@ def tensorProductLatticeQuotientEquiv (a : ℤ) (n : ℕ) :
     ⟨(leftInverse_latticeQuotientToTensorProduct R V a n).injective,
       (rightInverse_latticeQuotientToTensorProduct R V a n).surjective⟩
 
-/-- The jet comparison sends the jet of `p` tensored with `v` to the jet of `p X ^ a v`. -/
+/-- The jet comparison sends the jet of {lean}`p` tensored with {lean}`v` to the jet of $`p X^a v`.
+-/
 @[simp]
 theorem tensorProductLatticeQuotientEquiv_mk_tmul (a : ℤ) (n : ℕ) (p : R⟦X⟧) (v : V) :
     tensorProductLatticeQuotientEquiv R V a n (Ideal.Quotient.mk _ p ⊗ₜ[R] v) =
@@ -285,7 +298,7 @@ theorem tensorProductLatticeQuotientEquiv_mk_tmul (a : ℤ) (n : ℕ) (p : R⟦X
         powerSeries_smul_of_single_mem_lattice R V p le_rfl v⟩ :=
   tensorProductToLatticeQuotient_mk_tmul R V a n p v
 
-/-- The jet comparison sends `1 ⊗ v` to the jet of `X ^ a v`. -/
+/-- The jet comparison sends $`1 \otimes v` to the jet of $`X^a v`. -/
 @[simp]
 theorem tensorProductLatticeQuotientEquiv_one_tmul (a : ℤ) (n : ℕ) (v : V) :
     tensorProductLatticeQuotientEquiv R V a n (1 ⊗ₜ[R] v) =
@@ -293,7 +306,7 @@ theorem tensorProductLatticeQuotientEquiv_one_tmul (a : ℤ) (n : ℕ) (v : V) :
   rw [← map_one (Ideal.Quotient.mk _), tensorProductLatticeQuotientEquiv_mk_tmul]
   exact congrArg Submodule.Quotient.mk (Subtype.ext (one_smul _ _))
 
-/-- The inverse jet comparison reads off the coefficients of a jet at `a, …, a + n - 1`. -/
+/-- The inverse jet comparison reads off the coefficients of a jet at $`a, \ldots, a + n - 1`. -/
 @[simp]
 theorem tensorProductLatticeQuotientEquiv_symm_mk (a : ℤ) (n : ℕ) (f : lattice R V a) :
     (tensorProductLatticeQuotientEquiv R V a n).symm (Submodule.Quotient.mk f) = ∑ k : Fin n,

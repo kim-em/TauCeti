@@ -7,30 +7,36 @@ module
 
 public import Mathlib.Algebra.Ring.ULift
 public import Mathlib.RingTheory.Localization.Away.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localizations and universe lifts
 
-If `S` is a localization of `R` at a submonoid `M`, then the universe lift `ULift S` is a
-localization of `ULift R` at the image of `M`, along the universe lift `RingHom.ulift` of the
-localization map. This moves localizations into a larger universe, for instance to read a
-localization of rings in `Type` as one of rings in `Type u`, where the spectra of schemes in
-universe `u` live.
+If $`S` is a localization of $`R` at a submonoid $`M`, then the universe lift
+{forward_lean}`ULift S` is a localization of {forward_lean}`ULift R` at the image of $`M`, along the
+universe lift {name}`RingHom.ulift` of the localization map. This moves localizations into a larger
+universe, for instance to read a localization of rings in {lean}`Type` as one of rings in
+{forward_lean}`Type u`, where the spectra of schemes in universe $`u` live.
 
 ## Main results
 
-* `IsLocalization.ulift`: `ULift S` is a localization of `ULift R` at the image of `M` under
-  `ULift.ringEquiv.symm`.
-* `IsLocalization.Away.ulift`: `ULift S` is a localization of `ULift R` away from `ULift.up r`.
+* {forward}`IsLocalization.ulift`: {forward_lean}`ULift S` is a localization of
+  {forward_lean}`ULift R` at the image of $`M` under {name}`RingEquiv.symm` of
+  {name}`ULift.ringEquiv`.
+* {forward}`IsLocalization.Away.ulift`: {forward_lean}`ULift S` is a localization of
+  {forward_lean}`ULift R` away from {forward_lean}`ULift.up r`.
 -/
 
 public section
 
 universe u v w₁ w₂
 
-/-- **Universe lifts of localizations.** If `S` is a localization of `R` at `M`, then `ULift S` is
-a localization of `ULift R` at the image of `M` under `ULift.ringEquiv.symm`, along the universe
-lift of the localization map. -/
+/-- *Universe lifts of localizations.* If {lean}`S` is a localization of {lean}`R` at {lean}`M`,
+then {lean}`ULift S` is a localization of {lean}`ULift R` at the image of {lean}`M` under
+{name}`RingEquiv.symm` of {name}`ULift.ringEquiv`, along the universe lift of the localization map.
+-/
 theorem IsLocalization.ulift {R : Type u} {S : Type v} [CommRing R] [CommRing S]
     [Algebra R S] (M : Submonoid R) [IsLocalization M S] :
     letI := (algebraMap R S).ulift.{w₁, w₂}.toAlgebra
@@ -45,9 +51,9 @@ theorem IsLocalization.ulift {R : Type u} {S : Type v} [CommRing R] [CommRing S]
   · obtain ⟨c, h⟩ := IsLocalization.exists_of_eq (M := M) (congrArg ULift.down h)
     exact ⟨⟨ULift.up c, Submonoid.mem_map_of_mem _ c.property⟩, ULift.ext h⟩
 
-/-- **Universe lifts of away localizations.** If `S` is a localization of `R` away from `r`, then
-`ULift S` is a localization of `ULift R` away from `ULift.up r`, along the universe lift of the
-localization map. -/
+/-- *Universe lifts of away localizations.* If {lean}`S` is a localization of {lean}`R` away from
+{lean}`r`, then {lean}`ULift S` is a localization of {lean}`ULift R` away from {lean}`ULift.up r`,
+along the universe lift of the localization map. -/
 theorem IsLocalization.Away.ulift {R : Type u} {S : Type v} [CommRing R] [CommRing S]
     [Algebra R S] (r : R) [IsLocalization.Away r S] :
     letI := (algebraMap R S).ulift.{w₁, w₂}.toAlgebra

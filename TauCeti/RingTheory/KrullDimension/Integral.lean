@@ -15,18 +15,21 @@ public import TauCeti.RingTheory.IntegralClosure.GoingDown
 import TauCeti.RingTheory.Ideal.Height
 import TauCeti.RingTheory.KrullDimension.Basic
 import TauCeti.RingTheory.KrullDimension.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krull dimension along integral extensions
 
-For an integral extension `R → S` the Krull dimensions of `R` and `S` are compared by the two
+For an integral extension $`R \to S` the Krull dimensions of $`R` and $`S` are compared by the two
 Cohen–Seidenberg theorems.
 
-* *Incomparability*: a strict inclusion of primes of `S` contracts to a strict inclusion of primes
-  of `R`, so contraction is strictly monotone on prime spectra and `dim S ≤ dim R`.
-* *Lying over and going up*: when every prime of `R` is a contraction and chains of primes of `R`
-  lift along `R → S`, every chain of primes of `R` is the contraction of a chain in `S` of the same
-  length, so `dim R ≤ dim S`.
+* _Incomparability_: a strict inclusion of primes of $`S` contracts to a strict inclusion of primes
+  of $`R`, so contraction is strictly monotone on prime spectra and $`\dim S \le \dim R`.
+* _Lying over and going up_: when every prime of $`R` is a contraction and chains of primes of $`R`
+  lift along $`R \to S`, every chain of primes of $`R` is the contraction of a chain in $`S` of the
+  same length, so $`\dim R \le \dim S`.
 
 For an injective integral extension both hold, and the two dimensions agree. This is the step
 that reduces the dimension of a finitely generated algebra over a field to that of a polynomial
@@ -36,32 +39,34 @@ criterion supplies injectivity of finite local maps before applying going down o
 
 ## Main results
 
-* `TauCeti.ringKrullDim_le_of_isIntegral`: `dim S ≤ dim R` for an integral `R`-algebra `S`.
-* `TauCeti.ringKrullDim_le_of_hasGoingUp_of_surjective`: `dim R ≤ dim S` when `R → S` has going
-  up and `Spec S → Spec R` is surjective.
-* `TauCeti.ringKrullDim_eq_of_isIntegral_of_faithfulSMul`: `dim S = dim R` for an injective
-  integral extension.
-* `RingHom.injective_of_isIntegral_of_ringKrullDim_le`: an integral homomorphism from a
+* {forward}`TauCeti.ringKrullDim_le_of_isIntegral`: $`\dim S \le \dim R` for an integral
+  $`R`-algebra $`S`.
+* {forward}`TauCeti.ringKrullDim_le_of_hasGoingUp_of_surjective`: $`\dim R \le \dim S` when
+  $`R \to S` has going up and $`\operatorname{Spec} S \to \operatorname{Spec} R` is surjective.
+* {forward}`TauCeti.ringKrullDim_eq_of_isIntegral_of_faithfulSMul`: $`\dim S = \dim R` for an
+  injective integral extension.
+* {forward}`RingHom.injective_of_isIntegral_of_ringKrullDim_le`: an integral homomorphism from a
   finite-dimensional domain is injective if the target has at least the source's dimension.
-* `Ideal.height_le_height_under_of_isIntegral`: along an integral extension, an ideal has height
-  at most that of its contraction.
-* `Ideal.height_eq_height_under_of_isIntegral_of_forall_isPrime`: along an integral extension,
-  heights of all ideals are the heights of their contractions as soon as that holds for primes.
-* `Ideal.height_eq_height_under_of_isIntegral_of_hasGoingDown`: an integral extension with
+* {forward}`Ideal.height_le_height_under_of_isIntegral`: along an integral extension, an ideal has
+  height at most that of its contraction.
+* {forward}`Ideal.height_eq_height_under_of_isIntegral_of_forall_isPrime`: along an integral
+  extension, heights of all ideals are the heights of their contractions as soon as that holds for
+  primes.
+* {forward}`Ideal.height_eq_height_under_of_isIntegral_of_hasGoingDown`: an integral extension with
   going down preserves the heights of ideals.
-* `Ideal.exists_isMaximal_height_add_one_le_of_ringEquiv_quotient`: a maximal ideal containing a
-  non-zero-divisor `g` has height at least one more than some maximal ideal of `R`, when the
-  quotient by `g` is an integral `R`-algebra with going down.
-* `Ideal.height_eq_height_of_isIntegral_of_isIntegrallyClosed`: along a torsion-free integral
-  extension of a domain `R`, a prime `Q` over `p` has the height of `p` as soon as `R_p` is
-  integrally closed.
+* {forward}`Ideal.exists_isMaximal_height_add_one_le_of_ringEquiv_quotient`: a maximal ideal
+  containing a non-zero-divisor $`g` has height at least one more than some maximal ideal of $`R`,
+  when the quotient by $`g` is an integral $`R`-algebra with going down.
+* {forward}`Ideal.height_eq_height_of_isIntegral_of_isIntegrallyClosed`: along a torsion-free
+  integral extension of a domain $`R`, a prime $`Q` over $`p` has the height of $`p` as soon as
+  $`R_p` is integrally closed.
 
 ## References
 
 * [Stacks Project, Tag 00GU](https://stacks.math.columbia.edu/tag/00GU) (going up)
 * [Stacks Project, Tag 00H8](https://stacks.math.columbia.edu/tag/00H8) (going down for integral
   extensions of a normal domain)
-* M. F. Atiyah, I. G. Macdonald, *Introduction to Commutative Algebra*, Corollary 5.9 and
+* M. F. Atiyah, I. G. Macdonald, _Introduction to Commutative Algebra_, Corollary 5.9 and
   Theorem 5.11.
 -/
 
@@ -86,10 +91,11 @@ theorem _root_.Ideal.height_le_height_under_of_isIntegral [Algebra.IsIntegral R 
     Q.height ≤ (Q.under R).height :=
   Ideal.height_le_height_under_of_strictMono primeSpectrumComap_strictMono_of_isIntegral Q
 
-/-- **Heights of ideals from heights of primes along an integral extension.** If the height of
-every prime of `S` is the height of the prime below it, then the same holds for every ideal of
-`S`: heights are infima over primes containing the ideal, and every prime of `R` containing the
-contraction of an ideal `I` is the contraction of a prime containing `I` (going up). -/
+/-- *Heights of ideals from heights of primes along an integral extension.* If the height of every
+prime of {lean}`S` is the height of the prime below it, then the same holds for every ideal of
+{lean}`S`: heights are infima over primes containing the ideal, and every prime of {lean}`R`
+containing the contraction of an ideal {lean}`I` is the contraction of a prime containing {lean}`I`
+(going up). -/
 theorem _root_.Ideal.height_eq_height_under_of_isIntegral_of_forall_isPrime [Algebra.IsIntegral R S]
     (h : ∀ Q : Ideal S, Q.IsPrime → Q.height = (Q.under R).height) (I : Ideal S) :
     I.height = (I.under R).height := by
@@ -123,11 +129,12 @@ theorem _root_.Ideal.height_eq_height_under_of_isIntegral_of_hasGoingDown
   rwa [← height_eq_orderHeight, ← height_eq_orderHeight] at h
 
 open scoped nonZeroDivisors in
-/-- Let `g` be a non-zero-divisor in a maximal ideal `N` of a ring `T`, and suppose that `T ⧸ (g)`
-is isomorphic to an integral `R`-algebra `S` with going down. Then the image of `N` in `S` lies
-over a maximal ideal `p` of `R` of the same height, and quotienting by `g` lowers heights, so
-`p.height + 1 ≤ N.height`. This is the inductive step bounding heights of maximal ideals of
-algebras of power series below by the number of variables. -/
+/-- Let {lean}`g` be a non-zero-divisor in a maximal ideal {lean}`N` of a ring {lean}`T`, and
+suppose that $`T / (g)` is isomorphic to an integral {lean}`R`-algebra {lean}`S` with going down.
+Then the image of {lean}`N` in {lean}`S` lies over a maximal ideal $`p` of {lean}`R` of the same
+height, and quotienting by {lean}`g` lowers heights, so
+$`\operatorname{height}(p) + 1 \le \operatorname{height}(N)`. This is the inductive step bounding
+heights of maximal ideals of algebras of power series below by the number of variables. -/
 theorem _root_.Ideal.exists_isMaximal_height_add_one_le_of_ringEquiv_quotient
     [Algebra.IsIntegral R S] [Algebra.HasGoingDown R S] {T : Type*} [CommRing T]
     (N : Ideal T) [N.IsMaximal] {g : T} (hgN : g ∈ N) (hg : g ∈ T⁰)
@@ -142,9 +149,10 @@ theorem _root_.Ideal.exists_isMaximal_height_add_one_le_of_ringEquiv_quotient
   rw [← Nb.height_eq_height_under_of_isIntegral_of_hasGoingDown, RingEquiv.height_comap]
   exact Ideal.height_map_quotientMk_span_singleton_add_one_le hg N hgN
 
-/-- Let `S` be a torsion-free integral algebra over a domain `R`, and let `Q` be a prime of `S` over
-a prime `p` of `R` such that `R_p` is integrally closed. Then `Q` and `p` have the same height.
-Integral closedness of `R` itself is not required, and `S` need not be a domain. -/
+/-- Let {lean}`S` be a torsion-free integral algebra over a domain {lean}`R`, and let {lean}`Q` be a
+prime of {lean}`S` over a prime {lean}`p` of {lean}`R` such that $`R_p` is integrally closed. Then
+{lean}`Q` and {lean}`p` have the same height. Integral closedness of {lean}`R` itself is not
+required, and {lean}`S` need not be a domain. -/
 theorem _root_.Ideal.height_eq_height_of_isIntegral_of_isIntegrallyClosed [Algebra.IsIntegral R S]
     [IsDomain R] [Module.IsTorsionFree R S] (p : Ideal R) [p.IsPrime] (Q : Ideal S) [Q.IsPrime]
     [Q.LiesOver p] [IsIntegrallyClosed (Localization.AtPrime p)] :
@@ -166,13 +174,13 @@ theorem _root_.Ideal.height_eq_height_of_isIntegral_of_isIntegrallyClosed [Algeb
   rw [h, ← IsLocalization.height_under p.primeCompl, Ideal.under_under,
     ← Ideal.under_under (B := S), hPQ, ← Q.over_def p]
 
-/-- The Krull dimension of an integral `R`-algebra is at most that of `R`. -/
+/-- The Krull dimension of an integral {lean}`R`-algebra is at most that of {lean}`R`. -/
 theorem ringKrullDim_le_of_isIntegral [Algebra.IsIntegral R S] :
     ringKrullDim S ≤ ringKrullDim R :=
   Order.krullDim_le_of_strictMono _ primeSpectrumComap_strictMono_of_isIntegral
 
-/-- If `R → S` has going up and every prime of `R` is contracted from a prime of `S`, the Krull
-dimension of `R` is at most that of `S`. -/
+/-- If $`R \to S` has going up and every prime of {lean}`R` is contracted from a prime of {lean}`S`,
+the Krull dimension of {lean}`R` is at most that of {lean}`S`. -/
 theorem ringKrullDim_le_of_hasGoingUp_of_surjective [Algebra.HasGoingUp R S]
     (hsurj : Function.Surjective (PrimeSpectrum.comap (algebraMap R S))) :
     ringKrullDim R ≤ ringKrullDim S := by

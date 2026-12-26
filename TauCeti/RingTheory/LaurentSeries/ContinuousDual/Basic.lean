@@ -7,22 +7,25 @@ module
 
 public import TauCeti.RingTheory.LaurentSeries.CoefficientDuality
 public import TauCeti.RingTheory.LaurentSeries.LaurentPolynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The continuous residue dual of a Laurent-series field
 
-Let `F = K((X))` have its valuation topology and give `K` the discrete topology. A `K`-linear
-functional on `F` is continuous exactly when it vanishes on some lattice `U_a = X^a K[[X]]`.
-Every such functional is uniquely `f ↦ Res(g f dX)` for a Laurent series `g`. Its coefficient
-at exponent `n` is the value of the functional on `X^(-1-n)`.
+Let $`F = K((X))` have its valuation topology and give $`K` the discrete topology. A $`K`-linear
+functional on $`F` is continuous exactly when it vanishes on some lattice $`U_a = X^a K[[X]]`. Every
+such functional is uniquely $`f \mapsto \operatorname{Res}(g f \, dX)` for a Laurent series $`g`.
+Its coefficient at exponent $`n` is the value of the functional on $`X^{-1-n}`.
 
-The linear equivalence `TauCeti.LaurentSeries.residueDualEquiv` expresses this self-duality.
-Throughout, `K` carries the discrete topology (`[DiscreteTopology K]`); no characteristic
-assumption is needed. The lattice annihilator calculation also identifies the functionals
-vanishing on `U_a` with the series in `U_(-a)`.
+The linear equivalence {forward}`TauCeti.LaurentSeries.residueDualEquiv` expresses this
+self-duality. Throughout, $`K` carries the discrete topology ({name}`DiscreteTopology` instance on
+$`K`); no characteristic assumption is needed. The lattice annihilator calculation also identifies
+the functionals vanishing on $`U_a` with the series in $`U_{-a}`.
 
 The construction uses the residue form and its lattice orthogonals from
-`TauCeti.RingTheory.LaurentSeries.CoefficientDuality`, and Laurent-polynomial density to
+{module}`TauCeti.RingTheory.LaurentSeries.CoefficientDuality`, and Laurent-polynomial density to
 recover a continuous functional from its values on monomials.
 -/
 
@@ -57,14 +60,15 @@ end LinearMap
 
 namespace LaurentSeries
 
-/-- Residue pairing with any fixed Laurent series is a continuous functional to discrete `K`. -/
+/-- Residue pairing with any fixed Laurent series is a continuous functional to discrete {lean}`K`.
+-/
 theorem continuous_residueForm (g : K⸨X⸩) : Continuous (residueForm K g) := by
   apply (LinearMap.continuous_iff_exists_lattice_le_ker _).mpr
   refine ⟨-g.order, fun f hf ↦ ?_⟩
   exact LinearMap.mem_ker.mpr (residueForm_eq_zero_of_mem_lattice
     (mem_lattice_iff.mpr fun _ hn ↦ coeff_eq_zero_of_lt_order hn) hf (by omega))
 
-/-- The continuous functional `f ↦ Res(g f dX)`. -/
+/-- The continuous functional $`f \mapsto \operatorname{Res}(g f \, dX)`. -/
 noncomputable def residueDual (g : K⸨X⸩) : K⸨X⸩ →L[K] K where
   toLinearMap := residueForm K g
   cont := continuous_residueForm g
@@ -79,13 +83,13 @@ theorem residueDual_toLinearMap (g : K⸨X⸩) :
 theorem residueDual_apply (g f : K⸨X⸩) : residueDual g f = (g * f).coeff (-1) :=
   residueForm_apply g f
 
-/-- Pairing with `X^n` reads the coefficient at `-1-n` of the representing series. -/
+/-- Pairing with $`X^n` reads the coefficient at $`-1-n` of the representing series. -/
 @[simp]
 theorem residueDual_single (g : K⸨X⸩) (n : ℤ) :
     residueDual g (single n 1) = g.coeff (-1 - n) := by
   simp only [residueDual_apply, coeff_mul_single, mul_one]
 
-/-- The coefficient at `n` is recovered by residue pairing with `X^(-1-n)`. -/
+/-- The coefficient at {lean}`n` is recovered by residue pairing with $`X^{-1-n}`. -/
 theorem coeff_eq_residueDual_single (g : K⸨X⸩) (n : ℤ) :
     g.coeff n = residueDual g (single (-1 - n) 1) := by
   rw [residueDual_single, sub_sub_cancel]
@@ -124,7 +128,7 @@ end ContinuousLinearMap
 
 namespace TauCeti.LaurentSeries
 
-/-- Residue pairing identifies Laurent series with their continuous `K`-linear dual to the
+/-- Residue pairing identifies Laurent series with their continuous {lean}`K`-linear dual to the
 discrete coefficient field. -/
 noncomputable def residueDualEquiv : K⸨X⸩ ≃ₗ[K] (K⸨X⸩ →L[K] K) :=
   LinearEquiv.ofBijective
@@ -150,7 +154,8 @@ theorem residueDual_residueDualEquiv_symm (ℓ : K⸨X⸩ →L[K] K) :
     residueDual (residueDualEquiv.symm ℓ) = ℓ := by
   rw [← residueDualEquiv_apply, LinearEquiv.apply_symm_apply]
 
-/-- The coefficient at `n` of the series representing `ℓ` is `ℓ (X^(-1-n))`. -/
+/-- The coefficient at {lean}`n` of the series representing {lean}`ℓ` is $`\mathcal{l} (X^{-1-n})`.
+-/
 @[simp]
 theorem coeff_residueDualEquiv_symm (ℓ : K⸨X⸩ →L[K] K) (n : ℤ) :
     (residueDualEquiv.symm ℓ).coeff n = ℓ (single (-1 - n) 1) := by
@@ -166,7 +171,8 @@ theorem residueDualEquiv_symm_residueDual (g : K⸨X⸩) :
     residueDualEquiv.symm (residueDual g) = g := by
   rw [← residueDualEquiv_apply, LinearEquiv.symm_apply_apply]
 
-/-- The functional represented by `g` vanishes on `U_a` exactly when `g` belongs to `U_(-a)`. -/
+/-- The functional represented by {lean}`g` vanishes on $`U_a` exactly when {lean}`g` belongs to
+$`U_{-a}`. -/
 theorem lattice_le_ker_residueDual_iff (g : K⸨X⸩) (a : ℤ) :
     lattice K K a ≤ LinearMap.ker (residueDual g).toLinearMap ↔ g ∈ lattice K K (-a) := by
   rw [residueDual_toLinearMap, ← residueForm_orthogonal_lattice,

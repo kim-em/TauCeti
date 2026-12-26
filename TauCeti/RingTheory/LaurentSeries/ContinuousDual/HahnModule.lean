@@ -9,51 +9,58 @@ public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.LinearAlgebra.Dual.Defs
 public import TauCeti.RingTheory.LaurentSeries.Lattice
 import TauCeti.RingTheory.LaurentSeries.Multiplication
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The continuous residue dual of module-valued Laurent series
 
-Let `R` be a commutative ring with the discrete topology and `V` an `R`-module, and give
-`V((t)) = HahnModule ℤ R V` its lattice topology, in which the lattices `U_a(V) = tᵃ V⟦t⟧` form a
-basis of neighbourhoods of zero. A continuous `R`-linear functional on `V((t))` is then one that
-vanishes on some lattice `U_a(V)` (`LinearMap.continuous_iff_exists_hahnModule_lattice_le_ker`).
+Let $`R` be a commutative ring with the discrete topology and $`V` an $`R`-module, and give
+$`V((t)) = \operatorname{HahnModule}(\mathbb{Z}, R, V)` its lattice topology, in which the lattices
+$`U_a(V) = t^a V[[t]]` form a basis of neighbourhoods of zero. A continuous $`R`-linear functional
+on $`V((t))` is then one that vanishes on some lattice $`U_a(V)`
+({name}`LinearMap.continuous_iff_exists_hahnModule_lattice_le_ker`).
 
-A series `g ∈ V*((t)) = HahnModule ℤ R (Module.Dual R V)` with coefficients in the dual module
-defines the functional
+A series $`g \in V^*((t)) = \operatorname{HahnModule}(\mathbb{Z}, R, \operatorname{Dual}_R V)` with
+coefficients in the dual module defines the functional
 
-`f ↦ Res(g(f) dt) = ∑ₙ g₋₁₋ₙ(fₙ)`
+$`f \mapsto \operatorname{Res}(g(f)\,dt) = \sum_n g_{-1-n}(f_n)`
 
-on `V((t))`, contracting the coefficients of `g` and `f` and taking the residue. Only finitely
+on $`V((t))`, contracting the coefficients of $`g` and $`f` and taking the residue. Only finitely
 many terms of the sum are nonzero, since both supports are bounded below. This file proves that
-every continuous `R`-linear functional on `V((t))` arises in this way from a unique `g`. That is,
-`V*((t)) dt` is the continuous dual of `V((t))`. The coefficient at `n` of the series
-representing a functional `ℓ` is `v ↦ ℓ(v t⁻¹⁻ⁿ)`. Under this identification the functionals
-vanishing on `U_a(V)` are exactly the series in `U_(-a)(V*)`. The pairing is compatible with
-coefficientwise linear maps `u : V → W` and their transposes `u* : W* → V*`.
+every continuous $`R`-linear functional on $`V((t))` arises in this way from a unique $`g`. That is,
+$`V^*((t))\,dt` is the continuous dual of $`V((t))`. The coefficient at $`n` of the series
+representing a functional $`\mathcal{l}` is $`v \mapsto \mathcal{l}(v t^{-1-n})`. Under this
+identification the functionals vanishing on $`U_a(V)` are exactly the series in $`U_{-a}(V^*)`. The
+pairing is compatible with coefficientwise linear maps $`u : V \to W` and their transposes
+$`u^* : W^* \to V^*`.
 
-No finiteness of `V` is needed. This is the module-valued analogue of
-`TauCeti.LaurentSeries.residueDualEquiv`, which treats `K⸨X⸩` over a field with its valuation
-topology. The reconstruction of a functional from its values on monomials uses the density of
-finite sums of monomials, `TauCeti.HahnModule.continuousLinearMap_ext_single`.
+No finiteness of $`V` is needed. This is the module-valued analogue of
+{name (scope := "TauCeti.RingTheory.LaurentSeries.ContinuousDual.Basic")}`TauCeti.LaurentSeries.residueDualEquiv`,
+which treats $`K((X))` over a field with its valuation topology. The reconstruction of a functional
+from its values on monomials uses the density of finite sums of monomials,
+{name}`TauCeti.HahnModule.continuousLinearMap_ext_single`.
 
 ## Main definitions
 
-* `HahnModule.residueDual g`: the continuous functional `f ↦ Res(g(f) dt)` on `V((t))` attached
-  to `g ∈ V*((t))`.
-* `HahnModule.residueDualEquiv`: the linear equivalence between `V*((t))` and the
-  continuous dual of `V((t))`.
+* {forward}`HahnModule.residueDual` applied to $`g`: the continuous functional
+  $`f \mapsto \operatorname{Res}(g(f) dt)` on $`V((t))` attached to $`g \in V\cdot((t))`.
+* {forward}`HahnModule.residueDualEquiv`: the linear equivalence between $`V\cdot((t))` and the
+  continuous dual of $`V((t))`.
 
 ## Main results
 
-* `HahnModule.lattice_le_ker_residueDual_iff`: the functional attached to `g` vanishes on
-  `U_a(V)` exactly when `g ∈ U_(-a)(V*)`.
-* `LinearMap.residueDual_hahnModuleMap`: compatibility with coefficientwise linear maps.
-* `ContinuousLinearMap.coeff_hahnModule_residueDualEquiv_symm`: the coefficients of the series
-  representing a continuous functional `ℓ` are `v ↦ ℓ(v t⁻¹⁻ⁿ)`.
+* {forward}`HahnModule.lattice_le_ker_residueDual_iff`: the functional attached to $`g` vanishes on
+  $`U_a(V)` exactly when $`g \in U_{-a}(V^*)`.
+* {forward}`LinearMap.residueDual_hahnModuleMap`: compatibility with coefficientwise linear maps.
+* {forward}`ContinuousLinearMap.coeff_hahnModule_residueDualEquiv_symm`: the coefficients of the
+  series representing a continuous functional $`\mathcal{l}` are
+  $`v \mapsto \mathcal{l}(v t^{-1-n})`.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §1.2.
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §1.2.
 -/
 
 public section
@@ -66,8 +73,8 @@ open TauCeti.HahnModule
 
 variable {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V]
 
-/-- The contraction-residue sum `∑ₙ g₋₁₋ₙ(fₙ)` has finitely many nonzero terms: the term at `n`
-vanishes unless `ord f ≤ n ≤ -1 - ord g`. -/
+/-- The contraction-residue sum $`\sum_n g_{-1-n}(f_n)` has finitely many nonzero terms: the term at
+$`n` vanishes unless $`\operatorname{ord} f \le n \le -1 - \operatorname{ord} g`. -/
 private theorem hasFiniteSupport_coeff_apply (g : HahnModule ℤ R (Module.Dual R V))
     (f : HahnModule ℤ R V) :
     Function.HasFiniteSupport fun n : ℤ ↦
@@ -80,7 +87,8 @@ private theorem hasFiniteSupport_coeff_apply (g : HahnModule ℤ R (Module.Dual 
   have h₂ := order_le_of_coeff_ne_zero hg
   exact ⟨h₁, by omega⟩
 
-/-- The contraction-residue functional `f ↦ ∑ₙ g₋₁₋ₙ(fₙ)`, before continuity is proved. -/
+/-- The contraction-residue functional $`f \mapsto \sum_n g_{-1-n}(f_n)`, before continuity is
+proved. -/
 private noncomputable def residueDualLinearMap (g : HahnModule ℤ R (Module.Dual R V)) :
     HahnModule ℤ R V →ₗ[R] R where
   toFun f := ∑ᶠ n : ℤ, ((of R).symm g).coeff (-1 - n) (((of R).symm f).coeff n)
@@ -92,7 +100,7 @@ private noncomputable def residueDualLinearMap (g : HahnModule ℤ R (Module.Dua
     simp only [of_symm_smul', HahnSeries.coeff_smul, map_smul, RingHom.id_apply]
     exact (smul_finsum' c (hasFiniteSupport_coeff_apply g f)).symm
 
-/-- If `g ∈ U_(-a)(V*)`, every term of the contraction-residue sum vanishes on `U_a(V)`. -/
+/-- If $`g \in U_{-a}(V^*)`, every term of the contraction-residue sum vanishes on $`U_a(V)`. -/
 private theorem residueDualLinearMap_eq_zero {g : HahnModule ℤ R (Module.Dual R V)} {a : ℤ}
     (hg : g ∈ lattice R (Module.Dual R V) (-a)) {f : HahnModule ℤ R V} (hf : f ∈ lattice R V a) :
     residueDualLinearMap g f = 0 := by
@@ -103,8 +111,9 @@ private theorem residueDualLinearMap_eq_zero {g : HahnModule ℤ R (Module.Dual 
 
 variable [TopologicalSpace R] [DiscreteTopology R]
 
-/-- The continuous functional `f ↦ Res(g(f) dt) = ∑ₙ g₋₁₋ₙ(fₙ)` on `V((t)) = HahnModule ℤ R V`
-attached to a series `g` with coefficients in the dual module `Module.Dual R V`. -/
+/-- The continuous functional $`f \mapsto \operatorname{Res}(g(f)\,dt) = \sum_n g_{-1-n}(f_n)` on
+$`V((t)) = \operatorname{HahnModule}(\mathbb{Z}, R, V)` attached to a series {lean}`g` with
+coefficients in the dual module {lean}`Module.Dual R V`. -/
 noncomputable def residueDual (g : HahnModule ℤ R (Module.Dual R V)) :
     HahnModule ℤ R V →L[R] R where
   toLinearMap := residueDualLinearMap g
@@ -112,12 +121,15 @@ noncomputable def residueDual (g : HahnModule ℤ R (Module.Dual R V)) :
     ⟨-((of R).symm g).order, fun _ hf ↦ residueDualLinearMap_eq_zero
       ((mem_lattice_iff R _).mpr fun _ hn ↦ coeff_eq_zero_of_lt_order (by omega)) hf⟩
 
-/-- The value of `residueDual g` on `f` is the contraction-residue sum `∑ₙ g₋₁₋ₙ(fₙ)`. -/
+/-- The value of {lean}`residueDual g` on {lean}`f` is the contraction-residue sum
+$`\sum_n g_{-1-n}(f_n)`.
+-/
 theorem residueDual_apply (g : HahnModule ℤ R (Module.Dual R V)) (f : HahnModule ℤ R V) :
     residueDual g f = ∑ᶠ n : ℤ, ((of R).symm g).coeff (-1 - n) (((of R).symm f).coeff n) :=
   (rfl)
 
-/-- Pairing with the monomial `v tⁿ` evaluates the coefficient of `g` at `-1 - n` on `v`. -/
+/-- Pairing with the monomial $`v t^n` evaluates the coefficient of {lean}`g` at $`-1 - n` on
+{lean}`v`. -/
 @[simp]
 theorem residueDual_of_single (g : HahnModule ℤ R (Module.Dual R V)) (n : ℤ) (v : V) :
     residueDual g (of R (single n v)) = ((of R).symm g).coeff (-1 - n) v := by
@@ -150,12 +162,13 @@ theorem _root_.LaurentSeries.residueDual_smul_single_zero_smul_single_zero
     have ha' := order_le_of_coeff_ne_zero (left_ne_zero_of_mul (right_ne_zero_of_mul hne))
     exact Finset.mem_Icc.mpr ⟨hb', by omega⟩
 
-/-- The coefficient of `g` at `n` is recovered by pairing with the monomials `v t⁻¹⁻ⁿ`. -/
+/-- The coefficient of {lean}`g` at {lean}`n` is recovered by pairing with the monomials
+$`v t^{-1-n}`. -/
 theorem coeff_apply_eq_residueDual_of_single (g : HahnModule ℤ R (Module.Dual R V)) (n : ℤ)
     (v : V) : ((of R).symm g).coeff n v = residueDual g (of R (single (-1 - n) v)) := by
   rw [residueDual_of_single, sub_sub_cancel]
 
-/-- A series `g ∈ V*((t))` is determined by its residue functional. -/
+/-- A series $`g \in V\cdot((t))` is determined by its residue functional. -/
 theorem residueDual_injective :
     Function.Injective (residueDual : HahnModule ℤ R (Module.Dual R V) → _) := by
   intro g h hgh
@@ -163,8 +176,8 @@ theorem residueDual_injective :
   refine LinearMap.ext fun v ↦ ?_
   rw [coeff_apply_eq_residueDual_of_single, coeff_apply_eq_residueDual_of_single, hgh]
 
-/-- **Annihilators of lattices.** The functional attached to `g` vanishes on `U_a(V)` exactly
-when `g` lies in `U_(-a)(V*)`. -/
+/-- *Annihilators of lattices.* The functional attached to {lean}`g` vanishes on $`U_a(V)` exactly
+when {lean}`g` lies in $`U_{-a}(V^*)`. -/
 theorem lattice_le_ker_residueDual_iff (g : HahnModule ℤ R (Module.Dual R V)) (a : ℤ) :
     lattice R V a ≤ LinearMap.ker (residueDual g).toLinearMap ↔
       g ∈ lattice R (Module.Dual R V) (-a) := by
@@ -173,8 +186,8 @@ theorem lattice_le_ker_residueDual_iff (g : HahnModule ℤ R (Module.Dual R V)) 
   rw [coeff_apply_eq_residueDual_of_single, LinearMap.zero_apply]
   exact h ((of_mem_lattice_iff R V).mpr (TauCeti.LaurentSeries.single_mem_lattice (by omega) v))
 
-/-- Every continuous functional `ℓ` on `V((t))` is the residue functional of the series whose
-coefficient at `m` is `v ↦ ℓ(v t⁻¹⁻ᵐ)`. -/
+/-- Every continuous functional {lean}`ℓ` on $`V((t))` is the residue functional of the series whose
+coefficient at $`m` is $`v \mapsto \mathcal{l}(v t^{-1-m})`. -/
 private theorem exists_residueDual_eq (ℓ : HahnModule ℤ R V →L[R] R) :
     ∃ g : HahnModule ℤ R (Module.Dual R V), residueDual g = ℓ := by
   obtain ⟨a, ha⟩ :=
@@ -194,9 +207,10 @@ private theorem exists_residueDual_eq (ℓ : HahnModule ℤ R V →L[R] R) :
   rw [residueDual_of_single, Equiv.symm_apply_apply, coeff_ofSuppBddBelow, hc, sub_sub_cancel]
 
 variable (R V) in
-/-- **The continuous dual of `V((t))`.** Residue pairing `(g, f) ↦ Res(g(f) dt)` identifies
-`V*((t)) = HahnModule ℤ R (Module.Dual R V)` with the continuous `R`-linear functionals on
-`V((t)) = HahnModule ℤ R V`, for `R` discrete. -/
+/-- *The continuous dual of $`V((t))`.* Residue pairing
+$`(g, f) \mapsto \operatorname{Res}(g(f) dt)` identifies $`V^*((t))` =
+{lean}`HahnModule ℤ R (Module.Dual R V)` with the continuous {lean}`R`-linear functionals on
+$`V((t)) = \operatorname{HahnModule}(\mathbb{Z}, R, V)`, for {lean}`R` discrete. -/
 noncomputable def residueDualEquiv :
     HahnModule ℤ R (Module.Dual R V) ≃ₗ[R] (HahnModule ℤ R V →L[R] R) :=
   LinearEquiv.ofBijective
@@ -205,7 +219,7 @@ noncomputable def residueDualEquiv :
       map_smul' := fun c g ↦ continuousLinearMap_ext_single fun n v ↦ by simp }
     ⟨residueDual_injective, fun ℓ ↦ exists_residueDual_eq ℓ⟩
 
-/-- `residueDualEquiv` sends `g` to its residue functional. -/
+/-- {name}`residueDualEquiv` sends {lean}`g` to its residue functional. -/
 @[simp]
 theorem residueDualEquiv_apply (g : HahnModule ℤ R (Module.Dual R V)) :
     residueDualEquiv R V g = residueDual g :=
@@ -228,7 +242,7 @@ theorem residueDual_smul (c : R) (g : HahnModule ℤ R (Module.Dual R V)) :
     residueDual (c • g) = c • residueDual g := by
   simp only [← residueDualEquiv_apply, map_smul]
 
-/-- The series representing the residue functional of `g` is `g`. -/
+/-- The series representing the residue functional of {lean}`g` is {lean}`g`. -/
 @[simp]
 theorem residueDualEquiv_symm_residueDual (g : HahnModule ℤ R (Module.Dual R V)) :
     (residueDualEquiv R V).symm (residueDual g) = g := by
@@ -243,9 +257,9 @@ open HahnModule
 variable {R V W : Type*} [CommRing R] [AddCommGroup V] [Module R V] [AddCommGroup W] [Module R W]
   [TopologicalSpace R] [DiscreteTopology R]
 
-/-- **Compatibility with linear maps.** For `u : V →ₗ[R] W`, pairing `g ∈ W*((t))` with the
-coefficientwise image of `f ∈ V((t))` is pairing the coefficientwise transpose image of `g` in
-`V*((t))` with `f`. -/
+/-- *Compatibility with linear maps.* For {lean}`u : V →ₗ[R] W`, pairing $`g \in W\cdot((t))` with
+the coefficientwise image of $`f \in V((t))` is pairing the coefficientwise transpose image of
+{lean}`g` in $`V\cdot((t))` with {lean}`f`. -/
 theorem residueDual_hahnModuleMap (u : V →ₗ[R] W) (g : HahnModule ℤ R (Module.Dual R W))
     (f : HahnModule ℤ R V) : residueDual g (u.hahnModuleMap f) =
       residueDual (u.dualMap.hahnModuleMap g) f := by
@@ -260,13 +274,14 @@ open HahnModule
 variable {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V] [TopologicalSpace R]
   [DiscreteTopology R]
 
-/-- The residue functional of the series representing `ℓ` is `ℓ`. -/
+/-- The residue functional of the series representing {lean}`ℓ` is {lean}`ℓ`. -/
 @[simp]
 theorem hahnModule_residueDual_residueDualEquiv_symm (ℓ : HahnModule ℤ R V →L[R] R) :
     residueDual ((residueDualEquiv R V).symm ℓ) = ℓ := by
   rw [← residueDualEquiv_apply, LinearEquiv.apply_symm_apply]
 
-/-- The coefficient at `n` of the series representing `ℓ` is the functional `v ↦ ℓ(v t⁻¹⁻ⁿ)`. -/
+/-- The coefficient at {lean}`n` of the series representing {lean}`ℓ` is the functional
+$`v \mapsto \mathcal{l}(v t^{-1-n})`. -/
 @[simp]
 theorem coeff_hahnModule_residueDualEquiv_symm (ℓ : HahnModule ℤ R V →L[R] R) (n : ℤ) (v : V) :
     ((of R).symm ((residueDualEquiv R V).symm ℓ)).coeff n v = ℓ (of R (single (-1 - n) v)) := by

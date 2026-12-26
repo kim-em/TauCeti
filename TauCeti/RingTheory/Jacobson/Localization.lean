@@ -10,39 +10,44 @@ public import Mathlib.RingTheory.Jacobson.Ring
 public import TauCeti.RingTheory.Ideal.Height
 
 import TauCeti.RingTheory.KrullDimension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverting an element of the Jacobson radical of a Noetherian ring
 
-Let `R` be a Noetherian ring and `x` an element of its Jacobson radical. Then the localization
-`R[1/x]` is a Jacobson ring: every prime ideal of `R[1/x]` is an intersection of maximal ideals.
-Unlike Mathlib's `isJacobsonRing_localization`, this does not ask `R` to be Jacobson, and a local
-ring of positive dimension never is.
+Let $`R` be a Noetherian ring and $`x` an element of its Jacobson radical. Then the localization
+$`R[1/x]` is a Jacobson ring: every prime ideal of $`R[1/x]` is an intersection of maximal ideals.
+Unlike Mathlib's {name}`isJacobsonRing_localization`, this does not ask $`R` to be Jacobson, and a
+local ring of positive dimension never is.
 
-For a Noetherian local ring `R` and `x` in its maximal ideal, `Spec R[1/x]` is the complement of
-`V(x)` in the punctured spectrum. The main example is the generic fibre `A[1/ϖ]` of a complete
-Noetherian local algebra `A` over a complete discrete valuation ring with uniformizer `ϖ`, such as
-a local Galois deformation ring. There an element of `A[1/ϖ]` lying in every maximal ideal is
-nilpotent, which is how Zariski density of a set of closed points of the generic fibre is detected.
+For a Noetherian local ring $`R` and $`x` in its maximal ideal, $`\operatorname{Spec} R[1/x]` is the
+complement of $`V(x)` in the punctured spectrum. The main example is the generic fibre
+$`A[1/\varpi]` of a complete Noetherian local algebra $`A` over a complete discrete valuation ring
+with uniformizer $`\varpi`, such as a local Galois deformation ring. There an element of
+$`A[1/\varpi]` lying in every maximal ideal is nilpotent, which is how Zariski density of a set of
+closed points of the generic fibre is detected.
 
-The maximal ideals of `R[1/x]` come from the primes `q` of `R` with `x ∉ q` such that every prime
-strictly containing `q` contains `x`. Given a prime `p` of `R` with `x ∉ p` and an element `r ∉ p`,
-a prime `q ⊇ p` maximal among those not containing `x * r` is of this kind. Indeed, the nonzero
-element `x * r` of the Noetherian domain `R ⧸ q` lies in all of its nonzero primes, so `R ⧸ q` has
-dimension at most one by `Ideal.krullDimLE_one_quotient_of_forall_lt_mem`. Every prime strictly
-containing `q` is then maximal by `Ideal.isMaximal_of_lt_of_krullDimLE_one`, and so contains `x`.
+The maximal ideals of $`R[1/x]` come from the primes $`q` of $`R` with $`x \notin q` such that every
+prime strictly containing $`q` contains $`x`. Given a prime $`p` of $`R` with $`x \notin p` and an
+element $`r \notin p`, a prime $`q \supseteq p` maximal among those not containing $`x \cdot r` is
+of this kind. Indeed, the nonzero element $`x \cdot r` of the Noetherian domain $`R / q` lies in all
+of its nonzero primes, so $`R / q` has dimension at most one by
+{name}`Ideal.krullDimLE_one_quotient_of_forall_lt_mem`. Every prime strictly containing $`q` is then
+maximal by {name}`Ideal.isMaximal_of_lt_of_krullDimLE_one`, and so contains $`x`.
 
 ## Main results
 
-* `TauCeti.isJacobsonRing_localization_of_mem_jacobson`: the localization of a Noetherian ring at
-  an element of its Jacobson radical is a Jacobson ring.
+* {forward}`TauCeti.isJacobsonRing_localization_of_mem_jacobson`: the localization of a Noetherian
+  ring at an element of its Jacobson radical is a Jacobson ring.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique IV*, troisième partie,
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique IV_, troisième partie,
   Publ. Math. IHÉS 28 (1966), §10.5, for Jacobson preschemes and the punctured spectrum of a
   Noetherian local ring.
-* G. Böckle, A. Iyengar and V. Paškūnas, *On local Galois deformation rings* (2023), §3, for the
+* G. Böckle, A. Iyengar and V. Paškūnas, _On local Galois deformation rings_ (2023), §3, for the
   generic fibres of complete local Noetherian algebras.
 -/
 
@@ -56,9 +61,9 @@ variable {R : Type*} [CommRing R]
 
 variable [IsNoetherianRing R] {x : R}
 
-/-- Let `x` lie in the Jacobson radical of a Noetherian ring `R`, and let `p` be a prime not
-containing `x` or `r`. Then some prime `q ⊇ p` contains neither `x` nor `r`, while every prime
-strictly containing `q` contains `x`. -/
+/-- Let {lean}`x` lie in the Jacobson radical of a Noetherian ring {lean}`R`, and let {lean}`p` be a
+prime not containing {lean}`x` or {lean}`r`. Then some prime $`q \supseteq p` contains neither
+{lean}`x` nor {lean}`r`, while every prime strictly containing $`q` contains {lean}`x`. -/
 private theorem exists_le_isPrime_forall_lt_mem (hx : x ∈ Ring.jacobson R) {p : Ideal R}
     [p.IsPrime] (hxp : x ∉ p) {r : R} (hrp : r ∉ p) :
     ∃ q : Ideal R, q.IsPrime ∧ p ≤ q ∧ x ∉ q ∧ r ∉ q ∧
@@ -76,9 +81,9 @@ private theorem exists_le_isPrime_forall_lt_mem (hx : x ∈ Ring.jacobson R) {p 
   have := isMaximal_of_lt_of_krullDimLE_one hqQ
   exact Ring.jacobson_le_of_isMaximal Q hx
 
-/-- The localization of a Noetherian ring `R` at an element `x` of its Jacobson radical is a
-Jacobson ring. This applies to a Noetherian local ring and any `x` in its maximal ideal, by
-`IsLocalRing.maximalIdeal_le_jacobson`. -/
+/-- The localization of a Noetherian ring {lean}`R` at an element {lean}`x` of its Jacobson radical
+is a Jacobson ring. This applies to a Noetherian local ring and any {lean}`x` in its maximal ideal,
+by {name}`IsLocalRing.maximalIdeal_le_jacobson`. -/
 theorem isJacobsonRing_localization_of_mem_jacobson (hx : x ∈ Ring.jacobson R) (S : Type*)
     [CommRing S] [Algebra R S] [IsLocalization.Away x S] : IsJacobsonRing S := by
   rw [isJacobsonRing_iff_prime_eq]

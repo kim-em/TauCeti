@@ -7,33 +7,37 @@ module
 
 public import TauCeti.RingTheory.LaurentSeries.Level.Basis
 public import TauCeti.RingTheory.LaurentSeries.NewtonPuiseux
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Puiseux field is an algebraic closure of the Laurent-series field
 
-Let `K` be an algebraically closed field of characteristic zero. This file proves that the Puiseux
-field `puiseuxField K` is algebraically closed, and hence, being algebraic over `K⸨X⸩`, an
-algebraic closure of `K⸨X⸩`.
+Let $`K` be an algebraically closed field of characteristic zero. This file proves that the Puiseux
+field $`\operatorname{puiseuxField}(K)` is algebraically closed, and hence, being algebraic over
+$`K(\!(X)\!)`, an algebraic closure of $`K(\!(X)\!)`.
 
-A polynomial `P` over the Puiseux field has its finitely many coefficients in a single ramified
-level `n`, so it is the image of a polynomial `Q` over `K⸨u⸩` under the level-`n` embedding
-`u ↦ t ^ (1 / n)`. The Newton–Puiseux theorem over `K⸨u⸩` gives a root of `Q` after a further
-ramification `u ↦ u ^ m`, and the level-`n * m` embedding carries it to a root of `P`. In
-particular every root found this way lies in one ramified level.
+A polynomial $`P` over the Puiseux field has its finitely many coefficients in a single ramified
+level $`n`, so it is the image of a polynomial $`Q` over $`K(\!(u)\!)` under the level-$`n`
+embedding $`u \mapsto t^{1 / n}`. The Newton–Puiseux theorem over $`K(\!(u)\!)` gives a root of $`Q`
+after a further ramification $`u \mapsto u^m`, and the level-$`n \cdot m` embedding carries it to a
+root of $`P`. In particular every root found this way lies in one ramified level.
 
 Explicit roots of binomial equations over the Puiseux field are computed in
-`TauCeti.RingTheory.LaurentSeries.Puiseux.Binomial`.
+{module -checked}`TauCeti.RingTheory.LaurentSeries.Puiseux.Binomial`.
 
 ## Main results
 
-* `TauCeti.puiseuxField.exists_isRoot_levelEmbedding`: a nonconstant polynomial over the
+* {forward}`TauCeti.puiseuxField.exists_isRoot_levelEmbedding`: a nonconstant polynomial over the
   Puiseux field has a root lying in a single ramified level.
-* `TauCeti.puiseuxField.instIsAlgClosed`: the Puiseux field is algebraically closed.
-* `TauCeti.puiseuxField.instIsAlgClosure`: the Puiseux field is an algebraic closure of `K⸨X⸩`.
+* {forward}`TauCeti.puiseuxField.instIsAlgClosed`: the Puiseux field is algebraically closed.
+* {forward}`TauCeti.puiseuxField.instIsAlgClosure`: the Puiseux field is an algebraic closure of
+  $`K(\!(X)\!)`.
 
 ## References
 
-* H. Mannaa and T. Coquand, *Dynamic Newton–Puiseux Theorem*, arXiv:1304.6770, §1.
+* H. Mannaa and T. Coquand, _Dynamic Newton–Puiseux Theorem_, arXiv:1304.6770, §1.
 -/
 
 public section
@@ -49,7 +53,7 @@ section AlgClosed
 
 variable {K : Type*} [Field K] [IsAlgClosed K] [CharZero K]
 
-/-- **Newton–Puiseux theorem.** Over an algebraically closed field `K` of characteristic zero,
+/-- *Newton–Puiseux theorem.* Over an algebraically closed field {lean}`K` of characteristic zero,
 every nonconstant polynomial over the Puiseux field has a root lying in a single ramified level. -/
 theorem exists_isRoot_levelEmbedding {P : (puiseuxField K)[X]} (hP : P.degree ≠ 0) :
     ∃ (n : ℕ+) (y : K⸨X⸩), P.IsRoot (levelEmbedding K n y) := by
@@ -58,15 +62,15 @@ theorem exists_isRoot_levelEmbedding {P : (puiseuxField K)[X]} (hP : P.degree �
   obtain ⟨m, y, hy⟩ := exists_isRoot_map_levelEmbedding n hP
   exact ⟨n * m, y, hy⟩
 
-/-- Over an algebraically closed field `K` of characteristic zero, the Puiseux field is
+/-- Over an algebraically closed field {lean}`K` of characteristic zero, the Puiseux field is
 algebraically closed. -/
 instance instIsAlgClosed : IsAlgClosed (puiseuxField K) :=
   IsAlgClosed.of_exists_root _ fun _ _ hirr ↦
     let ⟨_, _, hy⟩ := exists_isRoot_levelEmbedding (degree_pos_of_irreducible hirr).ne'
     ⟨_, hy⟩
 
-/-- Over an algebraically closed field `K` of characteristic zero, the Puiseux field is an
-algebraic closure of the Laurent-series field `K⸨X⸩`. -/
+/-- Over an algebraically closed field {lean}`K` of characteristic zero, the Puiseux field is an
+algebraic closure of the Laurent-series field {lean}`K⸨X⸩`. -/
 instance instIsAlgClosure : IsAlgClosure K⸨X⸩ (puiseuxField K) :=
   ⟨inferInstance, isAlgebraic_laurentSeries K⟩
 

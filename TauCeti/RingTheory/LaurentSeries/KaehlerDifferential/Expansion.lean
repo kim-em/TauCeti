@@ -8,42 +8,48 @@ module
 public import TauCeti.RingTheory.Kaehler.MapSemilinear
 public import TauCeti.RingTheory.LaurentSeries.Derivative
 public import TauCeti.RingTheory.LaurentSeries.Substitution.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kähler differentials under Laurent expansion
 
-Let `e : F →ₐ[k] C⸨X⸩` be a `k`-algebra map from a commutative `k`-algebra `F` into Laurent series
-over a commutative `k`-algebra `C`, for instance the Laurent expansion of the functions of a curve
-at a place in a chosen uniformizer. The formal derivative `z ↦ (e z)'` is a `k`-derivation of `F`,
-so by the universal property of Kähler differentials it factors through `d : F → Ω[F⁄k]`. In
-particular every relation `dz = c dt` in `Ω[F⁄k]` becomes the identity `(e z)' = e c · (e t)'` of
-Laurent series.
+Let $`e : F \to C(\!(X)\!)` be a $`k`-algebra map from a commutative $`k`-algebra $`F` into Laurent
+series over a commutative $`k`-algebra $`C`, for instance the Laurent expansion of the functions of
+a curve at a place in a chosen uniformizer. The formal derivative $`z \mapsto (e z)'` is a
+$`k`-derivation of $`F`, so by the universal property of Kähler differentials it factors through
+$`d : F \to \Omega[F/k]`. In particular every relation $`dz = c\,dt` in $`\Omega[F/k]` becomes the
+identity $`(e z)' = e c \cdot (e t)'` of Laurent series.
 
-If `e` sends `t` to the variable `X`, then `(e t)' = 1`, so `dt ≠ 0`. This is how a Laurent
-expansion certifies that `dt ≠ 0`; when `Ω[F⁄k]` is one-dimensional (for instance when a function
-field `F / k` is separably generated), this makes `t` separating.
+If $`e` sends $`t` to the variable $`X`, then $`(e t)' = 1`, so $`dt \ne 0`. This is how a Laurent
+expansion certifies that $`dt \ne 0`; when $`\Omega[F/k]` is one-dimensional (for instance when a
+function field $`F / k` is separably generated), this makes $`t` separating.
 
-Lifting this derivation packages the factorization as the `k`-linear map
-`AlgHom.differentialLaurentExpansion e : Ω[F⁄k] →ₗ[k] C⸨X⸩` sending `a df` to `(e a) * (e f)'`.
-When `C` is a field and `q : C⟦X⟧` is a nonzero power series with zero constant coefficient, a
-commuting square `e₁ ∘ f = substAlgHom q ∘ e₂` satisfies the Laurent chain rule
-`TauCeti.differentialLaurentExpansion_mapSemilinear`.
+Lifting this derivation packages the factorization as the $`k`-linear map
+{forward}`AlgHom.differentialLaurentExpansion` of $`e`, from $`\Omega[F/k]` to $`C(\!(X)\!)`,
+sending $`a\,df` to $`(e(a)) \cdot (e(f))'`. When $`C` is a field
+and $`q \in C[\![X]\!]` is a nonzero power series with zero constant coefficient, a commuting square
+$`e_1 \circ f = \operatorname{substAlgHom}(q) \circ e_2` satisfies the Laurent chain rule
+{forward}`TauCeti.differentialLaurentExpansion_mapSemilinear`.
 
 ## Main definitions
 
-* `AlgHom.differentialLaurentExpansion`: the `k`-linear differential Laurent expansion
-  `Ω[F⁄k] →ₗ[k] C⸨X⸩` induced by an algebra map `e : F →ₐ[k] C⸨X⸩`.
+* {forward}`AlgHom.differentialLaurentExpansion`: the $`k`-linear differential Laurent expansion
+  from $`\Omega[F/k]` to $`C(\!(X)\!)` induced by an algebra map $`e : F \to C(\!(X)\!)`.
 
 ## Main results
 
-* `AlgHom.differentialLaurentExpansion_D` and `AlgHom.differentialLaurentExpansion_smul`:
-  compatibility of `AlgHom.differentialLaurentExpansion` with `D` and scalar multiplication.
-* `TauCeti.differentialLaurentExpansion_mapSemilinear`: the Laurent chain rule for a commuting
-  square of algebra maps with Laurent substitution by a nonzero power series `q` with zero constant
-  coefficient.
-* `TauCeti.derivative_algHom_eq_mul_of_D_eq_smul`: `dz = c dt` implies `(e z)' = e c · (e t)'`.
-* `TauCeti.D_ne_zero_of_algHom_laurentSeries`: if `e t = X` and the coefficient ring `A` is
-  nontrivial, then `dt ≠ 0` in `Ω[F⁄k]`.
+* {forward}`AlgHom.differentialLaurentExpansion_D` and
+  {forward}`AlgHom.differentialLaurentExpansion_smul`: compatibility of
+  {forward}`AlgHom.differentialLaurentExpansion` with $`D` and scalar multiplication.
+* {forward}`TauCeti.differentialLaurentExpansion_mapSemilinear`: the Laurent chain rule for a
+  commuting square of algebra maps with Laurent substitution by a nonzero power series $`q` with
+  zero constant coefficient.
+* {forward}`TauCeti.derivative_algHom_eq_mul_of_D_eq_smul`: $`dz = c\,dt` implies
+  $`(e z)' = e c \cdot (e t)'`.
+* {forward}`TauCeti.D_ne_zero_of_algHom_laurentSeries`: if $`e(t) = X` and the coefficient ring $`A`
+  is nontrivial, then $`dt \ne 0` in $`\Omega[F/k]`.
 -/
 
 public section
@@ -90,16 +96,16 @@ private noncomputable def laurentDerivation {k F C : Type*} [CommRing k] [CommRi
       RingHom.id_apply, mul_assoc]⟩
   ((TauCeti.laurentSeriesDerivation C).restrictScalars k).compAlgebraMap F
 
-/-- **Laurent expansion of Kähler differentials along an algebra map `e : F →ₐ[k] C⸨X⸩`**:
-lifting the `k`-derivation `f ↦ (e f)'` through `Ω[F⁄k]` sends `a db` to `e a * (e b)'` in
-`C⸨X⸩`. -/
+/-- *Laurent expansion of Kähler differentials along an algebra map {lean}`e : F →ₐ[k] C⸨X⸩`*:
+lifting the {lean}`k`-derivation $`f \mapsto (e f)'` through {lean}`Ω[F⁄k]` sends $`a\,db` to
+$`e(a) \cdot (e(b))'` in {lean}`C⸨X⸩`. -/
 noncomputable def differentialLaurentExpansion {k F C : Type*} [CommRing k] [CommRing F]
     [Algebra k F] [CommRing C] [Algebra k C] (e : F →ₐ[k] C⸨X⸩) : Ω[F⁄k] →ₗ[k] C⸨X⸩ :=
   let _ : Algebra F C⸨X⸩ := e.toRingHom.toAlgebra
   have _ := isScalarTower_toAlgebra e
   (laurentDerivation e).liftKaehlerDifferential.restrictScalars k
 
-/-- **The differential `d a` expands to the formal derivative of `e a`.** -/
+/-- *The differential $`d a` expands to the formal derivative of {lean}`e a`.* -/
 @[simp]
 theorem differentialLaurentExpansion_D {k F C : Type*} [CommRing k] [CommRing F]
     [Algebra k F] [CommRing C] [Algebra k C] (e : F →ₐ[k] C⸨X⸩) (a : F) :
@@ -111,7 +117,7 @@ theorem differentialLaurentExpansion_D {k F C : Type*} [CommRing k] [CommRing F]
     Derivation.restrictScalars_apply, TauCeti.laurentSeriesDerivation_apply,
     RingHom.algebraMap_toAlgebra, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom]
 
-/-- **Scalar multiplication by `a` becomes multiplication by `e a`.** -/
+/-- *Scalar multiplication by {lean}`a` becomes multiplication by {lean}`e a`.* -/
 @[simp]
 theorem differentialLaurentExpansion_smul {k F C : Type*} [CommRing k] [CommRing F]
     [Algebra k F] [CommRing C] [Algebra k C] (e : F →ₐ[k] C⸨X⸩) (a : F) (η : Ω[F⁄k]) :
@@ -124,10 +130,11 @@ end AlgHom
 
 namespace TauCeti
 
-/-- **Laurent chain rule for a commuting square with Laurent substitution**: if `q : C⟦X⟧` is a
-nonzero power series with zero constant coefficient and `e₁ (f b) = substAlgHom q (e₂ b)` for
-all `b : B`, then `e₁.differentialLaurentExpansion` on the pullback of `η : Ω[B⁄k]` substitutes `q`
-into `e₂.differentialLaurentExpansion η` and multiplies by `q'`. -/
+/-- *Laurent chain rule for a commuting square with Laurent substitution*: if {lean}`q : C⟦X⟧` is a
+nonzero power series with zero constant coefficient and
+$`e_1(f(b)) = \operatorname{substAlgHom}(q, e_2(b))` for all $`b : B`, then
+{lean}`e₁.differentialLaurentExpansion` on the pullback of {lean}`η : Ω[B⁄k]` substitutes {lean}`q`
+into {lean}`e₂.differentialLaurentExpansion η` and multiplies by $`q'`. -/
 theorem differentialLaurentExpansion_mapSemilinear
     {k A B C : Type*} [CommRing k] [CommRing A] [CommRing B] [Algebra k A] [Algebra k B]
     [Field C] [Algebra k C]
@@ -149,10 +156,10 @@ theorem differentialLaurentExpansion_mapSemilinear
     rw [KaehlerDifferential.mapSemilinear_smul, AlgHom.differentialLaurentExpansion_smul,
       AlgHom.differentialLaurentExpansion_smul, map_mul, hsq b, ih, mul_assoc]
 
-/-- **Relations between differentials survive Laurent expansion.** Let `e : F → A((X))` be a
-`k`-algebra map into Laurent series over a `k`-algebra `A`. If `dz = c dt` in `Ω[F⁄k]`, then the
-formal derivatives of the expansions satisfy `(e z)' = e c · (e t)'`: the derivation `z ↦ (e z)'`
-factors through the universal derivation `d`. -/
+/-- *Relations between differentials survive Laurent expansion.* Let $`e : F \to A((X))` be a
+{lean}`k`-algebra map into Laurent series over a {lean}`k`-algebra {lean}`A`. If $`dz = c\,dt` in
+{lean}`Ω[F⁄k]`, then the formal derivatives of the expansions satisfy $`(e z)' = e c \cdot (e t)'`:
+the derivation $`z \mapsto (e z)'` factors through the universal derivation $`d`. -/
 theorem derivative_algHom_eq_mul_of_D_eq_smul {k F A : Type*} [CommRing k] [CommRing F]
     [Algebra k F] [CommRing A] [Algebra k A] {e : F →ₐ[k] LaurentSeries A} {z c t : F}
     (h : D k F z = c • D k F t) :
@@ -160,9 +167,10 @@ theorem derivative_algHom_eq_mul_of_D_eq_smul {k F A : Type*} [CommRing k] [Comm
   have h' := congrArg e.differentialLaurentExpansion h
   simpa using h'
 
-/-- **A Laurent variable has a nonzero differential.** If a `k`-algebra map `e : F → A((X))` into
-Laurent series over a nontrivial `k`-algebra `A` sends `t` to the variable `X`, then `dt ≠ 0` in
-`Ω[F⁄k]`: the derivation `z ↦ (e z)'` takes the value `1` at `t`. -/
+/-- *A Laurent variable has a nonzero differential.* If a {lean}`k`-algebra map $`e : F \to A((X))`
+into Laurent series over a nontrivial {lean}`k`-algebra {lean}`A` sends {lean}`t` to the variable
+$`X`, then $`dt \ne 0` in {lean}`Ω[F⁄k]`: the derivation $`z \mapsto (e z)'` takes the value $`1` at
+{lean}`t`. -/
 theorem D_ne_zero_of_algHom_laurentSeries {k F A : Type*} [CommRing k] [CommRing F]
     [Algebra k F] [CommRing A] [Nontrivial A] [Algebra k A] {e : F →ₐ[k] LaurentSeries A} {t : F}
     (he : e t = HahnSeries.single 1 1) : D k F t ≠ 0 := fun h ↦ by

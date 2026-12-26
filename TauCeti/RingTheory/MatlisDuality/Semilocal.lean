@@ -11,54 +11,61 @@ public import TauCeti.Algebra.Module.Injective.Envelope.Existence
 public import TauCeti.Algebra.Module.Injective.SelfInjective
 import Mathlib.RingTheory.SimpleModule.InjectiveProjective
 import TauCeti.RingTheory.Jacobson.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matlis duality over a semilocal ring
 
-Let `R` be a commutative ring whose quotient `R ⧸ J(R)` by the Jacobson radical is a semisimple
+Let $`R` be a commutative ring whose quotient $`R / J(R)` by the Jacobson radical is a semisimple
 ring, for instance a commutative Artinian ring. This file proves Matlis duality for modules of
-finite length over `R`, with dualizing module an injective hull `E` of `R ⧸ J(R)`: the dual
-`D(M) = Hom_R(M, E)` has the same length as `M`, and the evaluation map `M → D(D(M))` is an
-isomorphism for every `M` of finite length. Over a commutative Artinian ring `E` itself has finite
-length, so `D` sends modules of finite length to modules of finite length and is inverse to itself
-there up to evaluation. No locality is assumed; over a local ring `R ⧸ J(R)` is the residue field,
-the case treated in `TauCeti/RingTheory/MatlisDuality/FiniteLength.lean`.
+finite length over $`R`, with dualizing module an injective hull $`E` of $`R / J(R)`: the dual
+$`D(M) = \operatorname{Hom}_R(M, E)` has the same length as $`M`, and the evaluation map
+$`M \to D(D(M))` is an isomorphism for every $`M` of finite length. Over a commutative Artinian ring
+$`E` itself has finite length, so $`D` sends modules of finite length to modules of finite length
+and is inverse to itself there up to evaluation. No locality is assumed; over a local ring
+$`R / J(R)` is the residue field, the case treated in
+{module -checked}`TauCeti.RingTheory.MatlisDuality.FiniteLength`.
 
 The argument applies the cogenerator criteria of
-`TauCeti/Algebra/Module/Injective/Cogenerator/Basic.lean`: an injective module `E` such that
-`Hom_R(R ⧸ 𝔪, E)` has length one for every maximal ideal `𝔪` gives a duality preserving length,
-with biduality on modules of finite length. For the injective hull of `R ⧸ J(R)`, every map from
-`R ⧸ 𝔪` lands in the essential image of `R ⧸ J(R)`, and `Hom_R(R ⧸ 𝔪, R ⧸ J(R))` is simple:
-it is nonzero because the semisimple module `R ⧸ J(R)` has `R ⧸ 𝔪` as a direct summand, and it is
-at most one-dimensional over `R ⧸ 𝔪` because `J(R)` is a radical ideal.
+{module}`TauCeti.Algebra.Module.Injective.Cogenerator.Basic`: an injective module $`E` such that
+$`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has length one for every maximal ideal $`\mathfrak{m}`
+gives a duality preserving length, with biduality on modules of finite length. For the injective
+hull of $`R / J(R)`, every map from $`R / \mathfrak{m}` lands in the essential image of $`R / J(R)`,
+and $`\operatorname{Hom}_R(R / \mathfrak{m}, R / J(R))` is simple: it is nonzero because the
+semisimple module $`R / J(R)` has $`R / \mathfrak{m}` as a direct summand, and it is at most
+one-dimensional over $`R / \mathfrak{m}` because $`J(R)` is a radical ideal.
 
 ## Main results
 
-* `Ideal.length_linearMap_quotient_jacobson_eq_one`: `Hom_R(R ⧸ 𝔪, R ⧸ J(R))` has length one.
-* `TauCeti.IsInjectiveEnvelope.length_quotient_linearMap_eq_one`: in an injective hull `E` of
-  `R ⧸ J(R)`, each `Hom_R(R ⧸ 𝔪, E)` has length one, the hypothesis of the general Matlis duality
-  of `TauCeti/RingTheory/MatlisDuality/Basic.lean`.
-* `TauCeti.IsInjectiveEnvelope.length_linearMap_quotient_jacobson` and
-  `TauCeti.IsInjectiveEnvelope.bijective_applyₗ_quotient_jacobson`: Matlis duality for modules of
-  finite length over `R`.
-* `TauCeti.isInjectiveEnvelope_quotEquivOfEqBot_jacobson`: over a semisimple commutative ring,
-  for instance a field, `R` itself is the injective hull of `R ⧸ J(R)`, so that `E = R` satisfies
-  this hypothesis (`TauCeti.length_quotient_linearMap_self_eq_one`); such a ring is injective over
-  itself (`TauCeti.moduleInjective_self_of_isSemisimpleRing`, in
-  `TauCeti/Algebra/Module/Injective/SelfInjective.lean`).
-* `TauCeti.isFiniteLength_of_forall_isMaximal` and `TauCeti.finite_of_forall_isMaximal`: over a
-  commutative Artinian ring, an injective `E` with each `Hom_R(R ⧸ 𝔪, E)` of length one has finite
-  length.
-* `TauCeti.IsInjectiveEnvelope.isFiniteLength_quotient_jacobson` and
-  `TauCeti.exists_isInjectiveEnvelope_quotient_jacobson`: over a commutative Artinian ring, every
-  injective hull of `R ⧸ J(R)` has finite length, and one exists in any universe in which `R`
-  is small.
-* `TauCeti.exists_injective_finite_length_quotient_linearMap_eq_one`: over a commutative Artinian
-  ring, a finitely generated injective `E` with each `Hom_R(R ⧸ 𝔪, E)` of length one exists.
+* {forward}`Ideal.length_linearMap_quotient_jacobson_eq_one`:
+  $`\operatorname{Hom}_R(R / \mathfrak{m}, R / J(R))` has length one.
+* {forward}`TauCeti.IsInjectiveEnvelope.length_quotient_linearMap_eq_one`: in an injective hull $`E`
+  of $`R / J(R)`, each $`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has length one, the hypothesis
+  of the general Matlis duality of {module -checked}`TauCeti.RingTheory.MatlisDuality.Basic`.
+* {forward}`TauCeti.IsInjectiveEnvelope.length_linearMap_quotient_jacobson` and
+  {forward}`TauCeti.IsInjectiveEnvelope.bijective_applyₗ_quotient_jacobson`: Matlis duality for
+  modules of finite length over $`R`.
+* {forward}`TauCeti.isInjectiveEnvelope_quotEquivOfEqBot_jacobson`: over a semisimple commutative
+  ring, for instance a field, $`R` itself is the injective hull of $`R / J(R)`, so that $`E = R`
+  satisfies this hypothesis ({forward}`TauCeti.length_quotient_linearMap_self_eq_one`); such a ring
+  is injective over itself ({name}`TauCeti.moduleInjective_self_of_isSemisimpleRing`, in
+  {module}`TauCeti.Algebra.Module.Injective.SelfInjective`).
+* {forward}`TauCeti.isFiniteLength_of_forall_isMaximal` and
+  {forward}`TauCeti.finite_of_forall_isMaximal`: over a commutative Artinian ring, an injective $`E`
+  with each $`\operatorname{Hom}_R(R / \mathfrak{m}, E)` of length one has finite length.
+* {forward}`TauCeti.IsInjectiveEnvelope.isFiniteLength_quotient_jacobson` and
+  {forward}`TauCeti.exists_isInjectiveEnvelope_quotient_jacobson`: over a commutative Artinian ring,
+  every injective hull of $`R / J(R)` has finite length, and one exists in any universe in which
+  $`R` is small.
+* {forward}`TauCeti.exists_injective_finite_length_quotient_linearMap_eq_one`: over a commutative
+  Artinian ring, a finitely generated injective $`E` with each
+  $`\operatorname{Hom}_R(R / \mathfrak{m}, E)` of length one exists.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Section II.3,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Section II.3,
   Theorems 3.1 and 3.3.
 * The Stacks Project, Section 47.7, Matlis duality, Tag 08Z1.
 -/
@@ -73,8 +80,9 @@ namespace Ideal
 
 variable {R : Type u} [CommRing R] [IsSemisimpleRing (R ⧸ Ring.jacobson R)]
 
-/-- **Each simple module occurs once in `R ⧸ J(R)`.** If `R ⧸ J(R)` is a semisimple ring, then for
-every maximal ideal `𝔪` the module `Hom_R(R ⧸ 𝔪, R ⧸ J(R))` is simple. -/
+/-- *Each simple module occurs once in $`R / J(R)`.* If $`R / J(R)` is a semisimple ring, then for
+every maximal ideal {lean}`𝔪` the module $`\operatorname{Hom}_R(R / \mathfrak{m}, R / J(R))` is
+simple. -/
 theorem length_linearMap_quotient_jacobson_eq_one (𝔪 : Ideal R) [h𝔪 : 𝔪.IsMaximal] :
     Module.length R (R ⧸ 𝔪 →ₗ[R] R ⧸ Ring.jacobson R) = 1 := by
   rw [(𝔪.quotientLinearMapEquivTorsionBySet (R ⧸ Ring.jacobson R)).length_eq,
@@ -124,8 +132,8 @@ section Quotient
 variable {R : Type u} [CommRing R] [IsSemisimpleRing (R ⧸ Ring.jacobson R)]
   {E : Type v} [AddCommGroup E] [Module R E] {f : R ⧸ Ring.jacobson R →ₗ[R] E}
 
-/-- In an injective hull of `R ⧸ J(R)`, each simple module occurs once: `Hom_R(R ⧸ 𝔪, E)` has
-length one for every maximal ideal `𝔪`. -/
+/-- In an injective hull of $`R / J(R)`, each simple module occurs once:
+$`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has length one for every maximal ideal {lean}`𝔪`. -/
 theorem IsInjectiveEnvelope.length_quotient_linearMap_eq_one (hf : IsInjectiveEnvelope f)
     (𝔪 : Ideal R) (h𝔪 : 𝔪.IsMaximal) : Module.length R (R ⧸ 𝔪 →ₗ[R] E) = 1 := by
   rw [← 𝔪.length_linearMap_quotient_jacobson_eq_one]
@@ -148,17 +156,19 @@ variable {R : Type u} [CommRing R] [IsSemisimpleRing (R ⧸ Ring.jacobson R)]
   {E : Type v} [AddCommGroup E] [Module R E] [Small.{v} R]
   {f : R ⧸ Ring.jacobson R →ₗ[R] E}
 
-/-- **Matlis duality preserves length.** For an injective hull `E` of `R ⧸ J(R)`, where `R ⧸ J(R)`
-is a semisimple ring, `Hom_R(M, E)` has the same length as `M`, for every module `M`. -/
+/-- *Matlis duality preserves length.* For an injective hull {lean}`E` of $`R / J(R)`, where
+$`R / J(R)` is a semisimple ring, $`\operatorname{Hom}_R(M, E)` has the same length as {lean}`M`,
+for every module {lean}`M`. -/
 theorem IsInjectiveEnvelope.length_linearMap_quotient_jacobson (hf : IsInjectiveEnvelope f)
     (M : Type w) [AddCommGroup M] [Module R M] :
     Module.length R (M →ₗ[R] E) = Module.length R M :=
   have := hf.moduleInjective
   length_linearMap_of_forall_isMaximal hf.length_quotient_linearMap_eq_one M
 
-/-- **Matlis biduality over a semilocal ring.** For an injective hull `E` of `R ⧸ J(R)`, where
-`R ⧸ J(R)` is a semisimple ring, the evaluation map `M → Hom_R(Hom_R(M, E), E)` is bijective for
-every module `M` of finite length. -/
+/-- *Matlis biduality over a semilocal ring.* For an injective hull {lean}`E` of $`R / J(R)`, where
+$`R / J(R)` is a semisimple ring, the evaluation map
+$`M \to \operatorname{Hom}_R(\operatorname{Hom}_R(M, E), E)` is bijective for every module {lean}`M`
+of finite length. -/
 theorem IsInjectiveEnvelope.bijective_applyₗ_quotient_jacobson (hf : IsInjectiveEnvelope f)
     {M : Type w} [AddCommGroup M] [Module R M] (hM : IsFiniteLength R M) :
     Function.Bijective (LinearMap.applyₗ : M →ₗ[R] (M →ₗ[R] E) →ₗ[R] E) :=
@@ -171,9 +181,10 @@ section Semisimple
 
 variable (R : Type u) [CommRing R] [IsSemisimpleRing R]
 
-/-- **Duality into the ring is Matlis duality over a semisimple ring.** For a semisimple
-commutative ring `R`, for instance a field, `J(R) = 0` and `R` is injective, so `R` itself is an
-injective hull of `R ⧸ J(R)`: the duality `Hom_R(-, R)` is the case `E = R` of Matlis duality. -/
+/-- *Duality into the ring is Matlis duality over a semisimple ring.* For a semisimple commutative
+ring {lean}`R`, for instance a field, $`J(R) = 0` and {lean}`R` is injective, so {lean}`R` itself is
+an injective hull of $`R / J(R)`: the duality $`\operatorname{Hom}_R(-, R)` is the case $`E = R` of
+Matlis duality. -/
 theorem isInjectiveEnvelope_quotEquivOfEqBot_jacobson :
     IsInjectiveEnvelope (Submodule.quotEquivOfEqBot (Ring.jacobson R)
       (IsSemisimpleModule.jacobson_eq_bot R R)).toLinearMap where
@@ -183,8 +194,8 @@ theorem isInjectiveEnvelope_quotEquivOfEqBot_jacobson :
     rw [LinearEquiv.range]
     exact isEssential_top
 
-/-- Over a semisimple commutative ring, for instance a field, `R` itself satisfies the hypothesis of
-Matlis duality: each `Hom_R(R ⧸ 𝔪, R)` has length one. -/
+/-- Over a semisimple commutative ring, for instance a field, {lean}`R` itself satisfies the
+hypothesis of Matlis duality: each $`\operatorname{Hom}_R(R / \mathfrak{m}, R)` has length one. -/
 theorem length_quotient_linearMap_self_eq_one (𝔪 : Ideal R) (h𝔪 : 𝔪.IsMaximal) :
     Module.length R (R ⧸ 𝔪 →ₗ[R] R) = 1 :=
   (isInjectiveEnvelope_quotEquivOfEqBot_jacobson R).length_quotient_linearMap_eq_one 𝔪 h𝔪
@@ -195,8 +206,9 @@ section Artinian
 
 variable {R : Type u} [CommRing R] [IsArtinianRing R]
 
-/-- Over a commutative Artinian ring, an injective module `E` such that each `Hom_R(R ⧸ 𝔪, E)` has
-length one has finite length: it has the length of `Hom_R(R, E)`, which is the length of `R`. -/
+/-- Over a commutative Artinian ring, an injective module {lean}`E` such that each
+$`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has length one has finite length: it has the length of
+$`\operatorname{Hom}_R(R, E)`, which is the length of {lean}`R`. -/
 theorem isFiniteLength_of_forall_isMaximal {E : Type v} [AddCommGroup E] [Module R E]
     [Module.Injective R E] [Small.{v} R]
     (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] E) = 1) :
@@ -205,8 +217,8 @@ theorem isFiniteLength_of_forall_isMaximal {E : Type v} [AddCommGroup E] [Module
     length_linearMap_of_forall_isMaximal hE, Module.length_ne_top_iff]
   exact (isArtinianRing_iff_isFiniteLength (R := R)).mp ‹_›
 
-/-- Over a commutative Artinian ring, an injective module `E` such that each `Hom_R(R ⧸ 𝔪, E)` has
-length one is finitely generated. -/
+/-- Over a commutative Artinian ring, an injective module {lean}`E` such that each
+$`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has length one is finitely generated. -/
 theorem finite_of_forall_isMaximal {E : Type v} [AddCommGroup E] [Module R E]
     [Module.Injective R E] [Small.{v} R]
     (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] E) = 1) :
@@ -215,7 +227,7 @@ theorem finite_of_forall_isMaximal {E : Type v} [AddCommGroup E] [Module R E]
     (isFiniteLength_of_forall_isMaximal hE)).1
   inferInstance
 
-/-- Over a commutative Artinian ring, every injective hull of `R ⧸ J(R)` has finite length. -/
+/-- Over a commutative Artinian ring, every injective hull of $`R / J(R)` has finite length. -/
 theorem IsInjectiveEnvelope.isFiniteLength_quotient_jacobson {E : Type v} [AddCommGroup E]
     [Module R E] [Small.{v} R] {f : R ⧸ Ring.jacobson R →ₗ[R] E} (hf : IsInjectiveEnvelope f) :
     IsFiniteLength R E :=
@@ -223,8 +235,8 @@ theorem IsInjectiveEnvelope.isFiniteLength_quotient_jacobson {E : Type v} [AddCo
   isFiniteLength_of_forall_isMaximal hf.length_quotient_linearMap_eq_one
 
 variable (R) in
-/-- **The injective cogenerator of a commutative Artinian ring.** `R ⧸ J(R)` has an injective hull
-of finite length, in any universe in which `R` is small. -/
+/-- *The injective cogenerator of a commutative Artinian ring.* $`R / J(R)` has an injective hull
+of finite length, in any universe in which {lean}`R` is small. -/
 theorem exists_isInjectiveEnvelope_quotient_jacobson [Small.{w} R] :
     ∃ (E : Type w) (_ : AddCommGroup E) (_ : Module R E) (f : R ⧸ Ring.jacobson R →ₗ[R] E),
       IsInjectiveEnvelope f ∧ IsFiniteLength R E := by
@@ -236,9 +248,9 @@ theorem exists_isInjectiveEnvelope_quotient_jacobson [Small.{w} R] :
   exact ⟨E, _, _, _, hf, hf.isFiniteLength_quotient_jacobson⟩
 
 variable (R) in
-/-- **A coefficient module for Matlis duality.** A commutative Artinian ring has a finitely
-generated injective module `E` such that each `Hom_R(R ⧸ 𝔪, E)` has length one, for instance an
-injective hull of `R ⧸ J(R)`. -/
+/-- *A coefficient module for Matlis duality.* A commutative Artinian ring has a finitely generated
+injective module $`E` such that each $`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has length one,
+for instance an injective hull of $`R / J(R)`. -/
 theorem exists_injective_finite_length_quotient_linearMap_eq_one :
     ∃ (E : Type u) (_ : AddCommGroup E) (_ : Module R E), Module.Injective R E ∧
       Module.Finite R E ∧ ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] E) = 1 := by

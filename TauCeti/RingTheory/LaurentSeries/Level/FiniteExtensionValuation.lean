@@ -10,24 +10,28 @@ public import TauCeti.RingTheory.LaurentSeries.Puiseux.FiniteExtension
 public import TauCeti.RingTheory.RamificationInertia.Bijective
 import TauCeti.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
 
+set_option doc.verso true
+
 /-!
 # Valuation integers of finite Laurent extensions
 
-For an algebraically closed field `K` of characteristic zero, a finite extension `L` of
-`K⸨t⸩` of degree `e` is isomorphic to the ramified level `K⸨u⸩`, with `u ^ e = t`.
-The normalized `u`-adic valuation transported to `L` is independent of this isomorphism:
+For an algebraically closed field $`K` of characteristic zero, a finite extension $`L` of
+$`K(\!(t)\!)` of degree $`e` is isomorphic to the ramified level $`K(\!(u)\!)`, with $`u^e = t`.
+The normalized $`u`-adic valuation transported to $`L` is independent of this isomorphism:
 two choices differ by a Kummer automorphism, which rescales coefficients by units and
 therefore preserves the valuation.
 
 This file constructs that valuation, describes its integers through any level isomorphism,
-and identifies its residue field with `K`. The valuation integers form a discrete valuation
-ring with ramification index `e` over the base integer ring. The residue of an integer is
-the constant coefficient of its Laurent expansion in `u`; this coefficient too is independent
-of the chosen isomorphism. No topology on `K` is used.
+and identifies its residue field with $`K`. The valuation integers form a discrete valuation
+ring with ramification index $`e` over the base integer ring. The residue of an integer is
+the constant coefficient of its Laurent expansion in $`u`; this coefficient too is independent
+of the chosen isomorphism. No topology on $`K` is used.
 
 The finite-extension classification and the Kummer description are supplied by
-`Level.algEquivOfFinrankEq` and `Level.kummer_surjective`; the integer-ring and residue-field
-computations on a level are those of `Level.Valuation`.
+{name (full := TauCeti.LaurentSeries.Level.algEquivOfFinrankEq)}`Level.algEquivOfFinrankEq` and
+{name (full := TauCeti.LaurentSeries.Level.kummer_surjective)}`Level.kummer_surjective`; the
+integer-ring and residue-field computations on a level are those of
+{module}`TauCeti.RingTheory.LaurentSeries.Level.Valuation`.
 -/
 
 public section
@@ -42,9 +46,9 @@ section FiniteExtension
 variable {K : Type*} [Field K] [IsAlgClosed K] [CharZero K]
   {L : Type*} [Field L] [Algebra K⸨X⸩ L] {e : ℕ+}
 
-/-- The normalized discrete valuation on an extension of `K⸨t⸩` of degree `e`, transported
-from its ramified level. A level uniformizer has value `exp (-1)`, so the base parameter has
-value `exp (-e)`. The valuation is independent of the chosen level isomorphism. -/
+/-- The normalized discrete valuation on an extension of $`K(\!(t)\!)` of degree {lean}`e`,
+transported from its ramified level. A level uniformizer has value $`\exp (-1)`, so the base
+parameter has value $`\exp (-e)`. The valuation is independent of the chosen level isomorphism. -/
 noncomputable def valuationOfFinrankEq (h : finrank K⸨X⸩ L = e) : Valuation L ℤᵐ⁰ :=
   (valuation K e).comap (algEquivOfFinrankEq h).toRingHom
 
@@ -63,7 +67,7 @@ theorem valuationOfFinrankEq_algEquiv_apply {L' : Type*} [Field L'] [Algebra K�
     valuationOfFinrankEq_apply h (algEquivOfFinrankEq h), AlgEquiv.trans_apply,
     AlgEquiv.symm_apply_apply]
 
-/-- On the base field the normalized extension valuation is the `e`-th power of the original
+/-- On the base field the normalized extension valuation is the {lean}`e`-th power of the original
 Laurent valuation. -/
 @[simp]
 theorem valuationOfFinrankEq_algebraMap (h : finrank K⸨X⸩ L = e) (f : K⸨X⸩) :
@@ -72,7 +76,7 @@ theorem valuationOfFinrankEq_algebraMap (h : finrank K⸨X⸩ L = e) (f : K⸨X�
     valuation_algebraMap]
 
 /-- The normalized valuation extends the base valuation, with the normalization allowed by
-`Valuation.HasExtension`. -/
+{name}`Valuation.HasExtension`. -/
 instance hasExtension_valuationOfFinrankEq (h : finrank K⸨X⸩ L = e) :
     (Valued.v : Valuation K⸨X⸩ ℤᵐ⁰).HasExtension (valuationOfFinrankEq h) where
   val_isEquiv_comap := by
@@ -129,7 +133,7 @@ theorem coe_valuationSubringEquivOfFinrankEq_symm (h : finrank K⸨X⸩ L = e)
     ((valuationSubringEquivOfFinrankEq h φ).symm x : L) = φ.symm x :=
   (rfl)
 
-/-- The residue field of a finite Laurent extension is the coefficient field `K`. -/
+/-- The residue field of a finite Laurent extension is the coefficient field {lean}`K`. -/
 noncomputable def residueFieldEquivOfFinrankEq (h : finrank K⸨X⸩ L = e) :
     ResidueField (valuationOfFinrankEq h).valuationSubring ≃+* K :=
   (ResidueField.mapEquiv
@@ -152,7 +156,7 @@ theorem residueFieldEquivOfFinrankEq_residue_eq_coeff (h : finrank K⸨X⸩ L = 
   rw [residueFieldEquivOfFinrankEq_residue]
   exact coeff_zero_apply_eq_of_algEquiv _ φ x
 
-/-- The ramification index of an extension of degree `e` is `e`, with respect to the
+/-- The ramification index of an extension of degree {lean}`e` is {lean}`e`, with respect to the
 normalized discrete valuation. -/
 theorem ramificationIdx_valuationOfFinrankEq (h : finrank K⸨X⸩ L = e) :
     (maximalIdeal (valuationOfFinrankEq h).valuationSubring).ramificationIdx

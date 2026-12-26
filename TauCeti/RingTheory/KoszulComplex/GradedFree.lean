@@ -9,11 +9,13 @@ public import TauCeti.Algebra.Category.GradedModuleCat.Free
 public import TauCeti.Data.Set.PowersetCard
 public import TauCeti.RingTheory.KoszulComplex.Basis
 
+set_option doc.verso true
+
 /-!
 # Graded free terms of the Koszul complex
 
-The free module in homological degree `n` has one generator of internal degree `n` for each
-`n`-element subset of the variables. The differential deletes one index at a time with the
+The free module in homological degree $`n` has one generator of internal degree $`n` for each
+$`n`-element subset of the variables. The differential deletes one index at a time with the
 ordered exterior sign and multiplies by the corresponding degree-one element. These factors
 make the differential preserve internal degree. Through the exterior basis, it is the
 ordinary Koszul differential.
@@ -36,7 +38,7 @@ variable {k : Type uk} {A : Type uA} [CommRing k] [Ring A] [Algebra k A]
     (𝒜 : ℤ → Submodule k A) [GradedAlgebra 𝒜] {d : ℕ}
     (x : Fin d → A) (hx : ∀ i, x i ∈ 𝒜 1)
 
-/-- Basis vectors indexed by subsets of cardinality `n` all have internal weight `n`. -/
+/-- Basis vectors indexed by subsets of cardinality {lean}`n` all have internal weight {lean}`n`. -/
 abbrev term (d n : ℕ) : GradedModuleCat.{uA} 𝒜 :=
   free 𝒜 (fun _ : Set.powersetCard (Fin d) n => (n : ℤ))
 
@@ -103,7 +105,7 @@ def exteriorCoordinates (d n : ℕ) : term 𝒜 d n ≃ₗ[A] ⋀[A]^n (Fin d �
   exact (DirectSum.linearEquivFunOnFintype A (Set.powersetCard (Fin d) n) (fun _ => A)).trans
     ((Pi.basisFun A (Fin d)).exteriorPower n).equivFun.symm
 
-/-- The basis vector in weight `n` is the ordinary wedge indexed by the same subset. -/
+/-- The basis vector in weight {lean}`n` is the ordinary wedge indexed by the same subset. -/
 @[simp]
 theorem exteriorCoordinates_generator (n : ℕ) (s : Set.powersetCard (Fin d) n) :
     dsimp% only (exteriorCoordinates 𝒜 d n (freeGenerator s)) =

@@ -23,50 +23,58 @@ import TauCeti.RingTheory.Artinian.Finite
 import TauCeti.RingTheory.Ideal.Height
 import TauCeti.RingTheory.Ideal.Quotient.DedekindDomain
 import TauCeti.RingTheory.Localization.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed points of the generic fibre of a local algebra
 
-Let `O` be a local ring, precomplete for its maximal ideal, with an element `ϖ` of the maximal
-ideal: typically `O` is a complete discrete valuation ring and `ϖ` a uniformizer. Let `A` be a
-Noetherian local `O`-algebra along a local map, with residue field finite over `O`, for instance a
-complete Noetherian local `O`-algebra with finite residue field such as a local Galois deformation
-ring. Its generic fibre is `C = A[1/ϖ]`, a Jacobson ring by
-`TauCeti.isJacobsonRing_localization_of_mem_jacobson`.
+Let $`O` be a local ring, precomplete for its maximal ideal, with an element $`\varpi` of the
+maximal ideal: typically $`O` is a complete discrete valuation ring and $`\varpi` a uniformizer. Let
+$`A` be a Noetherian local $`O`-algebra along a local map, with residue field finite over $`O`, for
+instance a complete Noetherian local $`O`-algebra with finite residue field such as a local Galois
+deformation ring. Its generic fibre is $`C = A[1/\varpi]`, a Jacobson ring by
+{name (scope := "TauCeti.RingTheory.Jacobson.Localization")}`TauCeti.isJacobsonRing_localization_of_mem_jacobson`.
 
-This file shows that the closed points of the generic fibre are exactly the points of `A` with
-values in finite extensions of the fraction field `K` of `O`. For a maximal ideal `𝔪` of `C`, the
-domain `A ⧸ (𝔪 ∩ A)` is finite over `O`, so `A` maps into the integral closure of `O` in the residue
-field `C ⧸ 𝔪`, and `C ⧸ 𝔪` is finite over `K`. Conversely, the kernel of every `O`-algebra map from
-`A` to a field algebraic over `K` is `𝔪 ∩ A` for a maximal ideal `𝔪` of `C`. This is how statements
-about the closed points of `Spec A[1/ϖ]`, such as the Zariski density arguments of
-`TauCeti.RingTheory.Spectrum.Prime.Capture`, are read as statements about points with values in
-finite extensions of `K`.
+This file shows that the closed points of the generic fibre are exactly the points of $`A` with
+values in finite extensions of the fraction field $`K` of $`O`. For a maximal ideal $`\mathfrak{m}`
+of $`C`, the domain $`A / (\mathfrak{m} \cap A)` is finite over $`O`, so $`A` maps into the integral
+closure of $`O` in the residue field $`C / \mathfrak{m}`, and $`C / \mathfrak{m}` is finite over
+$`K`. Conversely, the kernel of every $`O`-algebra map from $`A` to a field algebraic over $`K` is
+$`\mathfrak{m} \cap A` for a maximal ideal $`\mathfrak{m}` of $`C`. This is how statements about the
+closed points of $`\operatorname{Spec} A[1/\varpi]`, such as the Zariski density arguments of
+{module -checked}`TauCeti.RingTheory.Spectrum.Prime.Capture`, are read as statements about points
+with values in finite extensions of $`K`.
 
-The ring `A` itself need not be complete. Write `x` for the image of `ϖ` in `A`; the contraction
-`q` of `𝔪` is a prime not containing `x` such that every prime strictly containing `q` contains `x`.
-The Noetherian local domain `A ⧸ q` therefore has dimension at most one, so its quotient by `𝔪_O`
-has dimension zero, and is an Artinian local ring with residue field finite over `O`. It is thus
-finite over `O`, and Nakayama's lemma over the precomplete ring `O`
-(`Module.Finite.of_finite_quotient_maximalIdeal_smul_top`) shows that `A ⧸ q` is finite over `O`.
+The ring $`A` itself need not be complete. Write $`x` for the image of $`\varpi` in $`A`; the
+contraction $`q` of $`\mathfrak{m}` is a prime not containing $`x` such that every prime strictly
+containing $`q` contains $`x`. The Noetherian local domain $`A / q` therefore has dimension at most
+one, so its quotient by $`\mathfrak{m}_O` has dimension zero, and is an Artinian local ring with
+residue field finite over $`O`. It is thus finite over $`O`, and Nakayama's lemma over the
+precomplete ring $`O` ({name}`Module.Finite.of_finite_quotient_maximalIdeal_smul_top`) shows that
+$`A / q` is finite over $`O`.
 
 ## Main results
 
-* `TauCeti.finite_quotient_of_forall_lt_mem`: a quotient of `A` by a prime `q` not containing `x`,
-  such that every prime strictly containing `q` contains `x`, is finite over `O`.
-* `Ideal.finite_quotient_under_of_isMaximal_of_isLocalization_away`: for a maximal ideal `𝔪` of
-  the generic fibre, `A ⧸ (𝔪 ∩ A)` is finite over `O`.
-* `Ideal.isIntegral_algebraMap_quotient_of_isMaximal_of_isLocalization_away`: the image of `A` in
-  the residue field `C ⧸ 𝔪` is integral over `O`.
-* `Ideal.finite_quotient_of_isMaximal_of_isLocalization_away`: the residue field `C ⧸ 𝔪` is finite
-  over every `O`-algebra `K` in which `ϖ` is a unit and over which `C` is an algebra compatibly.
-* `TauCeti.exists_isMaximal_under_eq_ker`: conversely, for a field `K` which is a localization of
-  `O` inverting `ϖ`, such as its fraction field, the kernel of an `O`-algebra map from `A` to a
-  field algebraic over `K` is `𝔪 ∩ A` for a maximal ideal `𝔪` of `C`.
+* {forward}`TauCeti.finite_quotient_of_forall_lt_mem`: a quotient of $`A` by a prime $`q` not
+  containing $`x`, such that every prime strictly containing $`q` contains $`x`, is finite over
+  $`O`.
+* {forward}`Ideal.finite_quotient_under_of_isMaximal_of_isLocalization_away`: for a maximal ideal
+  $`\mathfrak{m}` of the generic fibre, $`A / (\mathfrak{m} \cap A)` is finite over $`O`.
+* {forward}`Ideal.isIntegral_algebraMap_quotient_of_isMaximal_of_isLocalization_away`: the image of
+  $`A` in the residue field $`C / \mathfrak{m}` is integral over $`O`.
+* {forward}`Ideal.finite_quotient_of_isMaximal_of_isLocalization_away`: the residue field
+  $`C / \mathfrak{m}` is finite over every $`O`-algebra $`K` in which $`\varpi` is a unit and over
+  which $`C` is an algebra compatibly.
+* {forward}`TauCeti.exists_isMaximal_under_eq_ker`: conversely, for a field $`K` which is a
+  localization of $`O` inverting $`\varpi`, such as its fraction field, the kernel of an
+  $`O`-algebra map from $`A` to a field algebraic over $`K` is $`\mathfrak{m} \cap A` for a maximal
+  ideal $`\mathfrak{m}` of $`C`.
 
 ## References
 
-* G. Böckle, A. Iyengar and V. Paškūnas, *On local Galois deformation rings* (2023), §3, for the
+* G. Böckle, A. Iyengar and V. Paškūnas, _On local Galois deformation rings_ (2023), §3, for the
   generic fibres of complete local Noetherian algebras.
 -/
 
@@ -82,10 +90,11 @@ variable {O A : Type*} [CommRing O] [IsLocalRing O] [IsPrecomplete (maximalIdeal
   [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [Algebra O A] [IsLocalHom (algebraMap O A)]
   [Module.Finite O (ResidueField A)] {ϖ : O}
 
-/-- Let `A` be a Noetherian local algebra, along a local map, over a local ring `O` precomplete for
-its maximal ideal, with residue field finite over `O`. Let `ϖ` lie in the maximal ideal of `O`.
-If a prime `q` of `A` does not contain the image of `ϖ`, but every prime strictly containing `q`
-does, then `A ⧸ q` is finite over `O`. -/
+/-- Let {lean}`A` be a Noetherian local algebra, along a local map, over a local ring {lean}`O`
+precomplete for its maximal ideal, with residue field finite over {lean}`O`. Let {lean}`ϖ` lie in
+the maximal ideal of {lean}`O`. If a prime {lean}`q` of {lean}`A` does not contain the image of
+{lean}`ϖ`, but every prime strictly containing {lean}`q` does, then $`A / q` is finite over
+{lean}`O`. -/
 theorem finite_quotient_of_forall_lt_mem (hϖ : ϖ ∈ maximalIdeal O) {q : Ideal A} [q.IsPrime]
     (hq : algebraMap O A ϖ ∉ q) (hlt : ∀ Q : Ideal A, Q.IsPrime → q < Q → algebraMap O A ϖ ∈ Q) :
     Module.Finite O (A ⧸ q) := by
@@ -121,10 +130,10 @@ theorem finite_quotient_of_forall_lt_mem (hϖ : ϖ ∈ maximalIdeal O) {q : Idea
 variable {C : Type*} [CommRing C] [Algebra A C] [IsLocalization.Away (algebraMap O A ϖ) C]
   (𝔪 : Ideal C) [𝔪.IsMaximal]
 
-/-- Let `A` be a Noetherian local algebra, along a local map, over a local ring `O` precomplete for
-its maximal ideal, with residue field finite over `O`, and let `ϖ` lie in the maximal ideal of `O`.
-For every maximal ideal `𝔪` of the generic fibre `C = A[1/ϖ]`, the quotient `A ⧸ (𝔪 ∩ A)` is
-finite over `O`. -/
+/-- Let {lean}`A` be a Noetherian local algebra, along a local map, over a local ring {lean}`O`
+precomplete for its maximal ideal, with residue field finite over {lean}`O`, and let {lean}`ϖ` lie
+in the maximal ideal of {lean}`O`. For every maximal ideal {lean}`𝔪` of the generic fibre
+$`C = A[1/\varpi]`, the quotient $`A / (\mathfrak{m} \cap A)` is finite over {lean}`O`. -/
 theorem _root_.Ideal.finite_quotient_under_of_isMaximal_of_isLocalization_away
     (hϖ : ϖ ∈ maximalIdeal O) : Module.Finite O (A ⧸ 𝔪.under A) := by
   refine finite_quotient_of_forall_lt_mem hϖ (fun h ↦ ‹𝔪.IsMaximal›.ne_top ?_)
@@ -134,9 +143,10 @@ theorem _root_.Ideal.finite_quotient_under_of_isMaximal_of_isLocalization_away
 
 variable [Algebra O C] [IsScalarTower O A C]
 
-/-- In the setting of `Ideal.finite_quotient_under_of_isMaximal_of_isLocalization_away`, the image
-of every element of `A` in the residue field `C ⧸ 𝔪` of a closed point of the generic fibre is
-integral over `O`: the point `A → C ⧸ 𝔪` lands in the integral closure of `O`. -/
+/-- In the setting of {name}`Ideal.finite_quotient_under_of_isMaximal_of_isLocalization_away`, the
+image of every element of {lean}`A` in the residue field $`C / \mathfrak{m}` of a closed point of
+the generic fibre is integral over {lean}`O`: the point $`A \to C / \mathfrak{m}` lands in the
+integral closure of {lean}`O`. -/
 theorem _root_.Ideal.isIntegral_algebraMap_quotient_of_isMaximal_of_isLocalization_away
     (hϖ : ϖ ∈ maximalIdeal O) (a : A) : IsIntegral O (algebraMap A (C ⧸ 𝔪) a) := by
   have := 𝔪.finite_quotient_under_of_isMaximal_of_isLocalization_away (A := A) hϖ
@@ -145,11 +155,11 @@ theorem _root_.Ideal.isIntegral_algebraMap_quotient_of_isMaximal_of_isLocalizati
 
 variable (A) in
 include A in
-/-- In the setting of `Ideal.finite_quotient_under_of_isMaximal_of_isLocalization_away`, the
-residue field `C ⧸ 𝔪` of a closed point of the generic fibre `C = A[1/ϖ]` is finite over every
-`O`-algebra `K` in which `ϖ` is a unit and over which `C` is an algebra compatibly with `O`, for
-instance the fraction field of a discrete valuation ring `O` with uniformizer `ϖ`, when
-`C = K ⊗[O] A`. -/
+/-- In the setting of {name}`Ideal.finite_quotient_under_of_isMaximal_of_isLocalization_away`, the
+residue field $`C / \mathfrak{m}` of a closed point of the generic fibre $`C = A[1/\varpi]` is
+finite over every {lean}`O`-algebra {lean}`K` in which {lean}`ϖ` is a unit and over which {lean}`C`
+is an algebra compatibly with {lean}`O`, for instance the fraction field of a discrete valuation
+ring {lean}`O` with uniformizer {lean}`ϖ`, when $`C = K \otimes_{O} A`. -/
 theorem _root_.Ideal.finite_quotient_of_isMaximal_of_isLocalization_away (hϖ : ϖ ∈ maximalIdeal O)
     {K : Type*} [CommRing K] [Algebra O K] [Algebra K C] [IsScalarTower O K C]
     (hK : IsUnit (algebraMap O K ϖ)) : Module.Finite K (C ⧸ 𝔪) := by
@@ -179,11 +189,12 @@ variable {O A C K L : Type*} [CommRing O] [CommRing A] [Algebra O A] {ϖ : O}
   [IsScalarTower O A C] [Field K] [Algebra O K] [Algebra K C] [IsScalarTower O K C]
 
 variable (C) in
-/-- Let `C = A[1/ϖ]` be the generic fibre of an `O`-algebra `A`, which is an algebra over a field
-`K` that is a localization of `O` in which `ϖ` is a unit, such as the fraction field of a discrete
-valuation ring `O` with uniformizer `ϖ`. The kernel of an `O`-algebra map from `A` to a field `L`
-algebraic over `K` is the contraction of a maximal ideal of `C`: points of `A` with values in
-algebraic, for instance finite, extensions of `K` are closed points of the generic fibre. -/
+/-- Let $`C = A[1/\varpi]` be the generic fibre of an {lean}`O`-algebra {lean}`A`, which is an
+algebra over a field {lean}`K` that is a localization of {lean}`O` in which {lean}`ϖ` is a unit,
+such as the fraction field of a discrete valuation ring {lean}`O` with uniformizer {lean}`ϖ`. The
+kernel of an {lean}`O`-algebra map from {lean}`A` to a field {lean}`L` algebraic over {lean}`K` is
+the contraction of a maximal ideal of {lean}`C`: points of {lean}`A` with values in algebraic, for
+instance finite, extensions of {lean}`K` are closed points of the generic fibre. -/
 theorem exists_isMaximal_under_eq_ker (M : Submonoid O) [IsLocalization M K]
     (hK : IsUnit (algebraMap O K ϖ)) [Field L] [Algebra O L] [Algebra K L] [IsScalarTower O K L]
     [Algebra.IsAlgebraic K L] (f : A →ₐ[O] L) :

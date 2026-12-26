@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.Etale.Field
 import TauCeti.LinearAlgebra.Dimension.FinrankOne
 import Mathlib.RingTheory.Algebraic.Integral
 import TauCeti.RingTheory.Derivation.IntermediateField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kähler differentials of separable elements
@@ -19,20 +22,23 @@ extensions.
 
 ## Main results
 
-* `TauCeti.nontrivial_kaehlerDifferential`, `TauCeti.finrank_kaehlerDifferential_pos`: an
-  essentially finite type transcendental field extension has nonzero Kähler differentials.
-* `TauCeti.isSeparable_of_finrank_kaehlerDifferential_eq_one`: a subfield containing an element
-  with nonzero differential is a separating subfield when the differential module has dimension one.
-* `TauCeti.isSeparable_left_or_right_of_adjoin_eq_top`: if the differential module is
+* {forward}`TauCeti.nontrivial_kaehlerDifferential`,
+  {forward}`TauCeti.finrank_kaehlerDifferential_pos`: an essentially finite type transcendental
+  field extension has nonzero Kähler differentials.
+* {forward}`TauCeti.isSeparable_of_finrank_kaehlerDifferential_eq_one`: a subfield containing an
+  element with nonzero differential is a separating subfield when the differential module has
+  dimension one.
+* {forward}`TauCeti.isSeparable_left_or_right_of_adjoin_eq_top`: if the differential module is
   one-dimensional, at least one of two generating subfields is separating.
-* `Algebra.FormallyUnramified.of_finrank_kaehlerDifferential_eq_one`: the intermediate-ring
+* {forward}`Algebra.FormallyUnramified.of_finrank_kaehlerDifferential_eq_one`: the intermediate-ring
   version, with no finite-type hypothesis.
-* `TauCeti.exists_transcendental_and_D_ne_zero`: choose a transcendental element detected by
-  a nonzero universal derivation, without perfectness.
-* `TauCeti.D_eq_zero_of_isSeparable`: a separable algebraic element has vanishing differential.
-* `Algebra.FormallyUnramified.of_isSeparable'`: hence a separable algebra over a commutative ring
-  is formally unramified.
-* `TauCeti.transcendental_of_D_ne_zero`: over a perfect base field, an element with nonzero
+* {forward}`TauCeti.exists_transcendental_and_D_ne_zero`: choose a transcendental element detected
+  by a nonzero universal derivation, without perfectness.
+* {forward}`TauCeti.D_eq_zero_of_isSeparable`: a separable algebraic element has vanishing
+  differential.
+* {forward}`Algebra.FormallyUnramified.of_isSeparable'`: hence a separable algebra over a
+  commutative ring is formally unramified.
+* {forward}`TauCeti.transcendental_of_D_ne_zero`: over a perfect base field, an element with nonzero
   differential is transcendental.
 -/
 
@@ -57,10 +63,10 @@ theorem D_eq_zero_of_isSeparable {R A : Type*} [CommRing R] [CommRing A] [Algebr
   rw [minpoly.aeval, map_zero] at hder
   exact hunit.smul_left_cancel.mp (by rw [← hder, smul_zero])
 
-/-- **A separable algebra is formally unramified.** Every element of `A` is separable over `R`,
-so its universal differential vanishes, and these differentials span `Ω[A⁄R]`. This generalises
-Mathlib's `Algebra.FormallyUnramified.of_isSeparable` from field extensions to any commutative
-algebra over a commutative ring. -/
+/-- *A separable algebra is formally unramified.* Every element of {lean}`A` is separable over
+{lean}`R`, so its universal differential vanishes, and these differentials span {lean}`Ω[A⁄R]`. This
+generalises Mathlib's {name}`Algebra.FormallyUnramified.of_isSeparable` from field extensions to any
+commutative algebra over a commutative ring. -/
 theorem _root_.Algebra.FormallyUnramified.of_isSeparable' (R A : Type*) [CommRing R] [CommRing A]
     [Algebra R A] [Algebra.IsSeparable R A] : Algebra.FormallyUnramified R A := by
   refine ⟨(Submodule.subsingleton_iff A).mp (subsingleton_iff_bot_eq_top.mp ?_)⟩
@@ -82,8 +88,9 @@ theorem _root_.Algebra.FormallyUnramified.of_finrank_kaehlerDifferential_eq_one
   rw [LinearMap.map_smul, KaehlerDifferential.map_D, Algebra.algebraMap_self, RingHom.id_apply,
     Derivation.map_algebraMap, smul_zero]
 
-/-- Over a commutative base ring `R`, if `Ω[F⁄R]` is one-dimensional, every intermediate field
-containing an element with nonzero `R`-differential makes `F` separable algebraic over it. -/
+/-- Over a commutative base ring {lean}`R`, if {lean}`Ω[F⁄R]` is one-dimensional, every intermediate
+field containing an element with nonzero {lean}`R`-differential makes {lean}`F` separable algebraic
+over it. -/
 theorem isSeparable_of_finrank_kaehlerDifferential_eq_one {R E : Type*} [CommRing R] [Field E]
     [Algebra R E] [Algebra R F] [Algebra E F] [IsScalarTower R E F] [Algebra.EssFiniteType E F]
     (h : finrank F Ω[F⁄R] = 1) {y : E} (hy : D R F (algebraMap E F y) ≠ 0) :
@@ -91,9 +98,10 @@ theorem isSeparable_of_finrank_kaehlerDifferential_eq_one {R E : Type*} [CommRin
   have := Algebra.FormallyUnramified.of_finrank_kaehlerDifferential_eq_one h hy ⟨y, rfl⟩
   exact Algebra.FormallyUnramified.isSeparable E F
 
-/-- Over a commutative base ring `R`, if `Ω[F⁄R]` is one-dimensional and two intermediate fields
-generate `F`, then `F` is separable algebraic over at least one of them. Two subfields on which the
-differential vanishes cannot generate a field with nonzero differentials. -/
+/-- Over a commutative base ring {lean}`R`, if {lean}`Ω[F⁄R]` is one-dimensional and two
+intermediate fields generate {lean}`F`, then {lean}`F` is separable algebraic over at least one of
+them. Two subfields on which the differential vanishes cannot generate a field with nonzero
+differentials. -/
 theorem isSeparable_left_or_right_of_adjoin_eq_top {R E₁ E₂ : Type*} [CommRing R]
     [Field E₁] [Field E₂] [Algebra R E₁] [Algebra R E₂] [Algebra R F] [Algebra E₁ F]
     [Algebra E₂ F] [IsScalarTower R E₁ F] [IsScalarTower R E₂ F]
@@ -154,7 +162,7 @@ theorem nontrivial_kaehlerDifferential : Nontrivial Ω[F⁄k] := by
   exact Algebra.transcendental_iff_not_isAlgebraic.mp ‹_› inferInstance
 
 /-- The Kähler differentials of an essentially finite type field extension that is not algebraic
-form a nonzero finite-dimensional `F`-vector space. -/
+form a nonzero finite-dimensional {lean}`F`-vector space. -/
 theorem finrank_kaehlerDifferential_pos : 0 < finrank F Ω[F⁄k] :=
   Module.finrank_pos_iff.mpr nontrivial_kaehlerDifferential
 

@@ -8,27 +8,32 @@ module
 public import TauCeti.RingTheory.Length.Norm.Basic
 public import TauCeti.RingTheory.Localization.AtPrime.Extension
 import Mathlib.RingTheory.DedekindDomain.Instances
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order of a norm, over the primes above a prime
 
-Let `B₀` be a domain finite over a ring `A₀`, `p` a prime of `A₀` such that the localization
-`A = (A₀)_p` is Noetherian of dimension at most one, `K` the fraction field of `A` and `L` that of
-`B₀`. For `r ≠ 0` in `L`,
-`ord_A N_{L/K}(r) = Σ_{q ∣ p} [κ(q) : κ(p)] ord_{(B₀)_q}(r)`, the sum running over the primes `q`
-of `B₀` above `p` (Fulton, *Intersection Theory*, Appendix A.3, in the global form of
-Example A.3.1 / Proposition 1.4(b)). This is `TauCeti.ordFrac_norm_eq_finprod_primesOver`, written
-multiplicatively in `ℤᵐ⁰`, with the orders taken in arbitrary localizations `R q` of `B₀` at `q`
-(such as the local rings of a scheme at the points of a fibre) and the residue degree read as the
-`A`-length of the residue field of `R q`.
+Let $`B_0` be a domain finite over a ring $`A_0`, $`p` a prime of $`A_0` such that the localization
+$`A = (A_0)_p` is Noetherian of dimension at most one, $`K` the fraction field of $`A` and $`L` that
+of $`B_0`. For $`r \ne 0` in $`L`,
+$`\operatorname{ord}_A N_{L/K}(r) = \Sigma_{q \mid p} [\kappa(q) : \kappa(p)] \operatorname{ord}_{(B_0)_q}(r)`,
+the sum running over the primes $`q` of $`B_0` above $`p` (Fulton, _Intersection Theory_, Appendix
+A.3, in the global form of Example A.3.1 / Proposition 1.4(b)). This is
+{forward}`TauCeti.ordFrac_norm_eq_finprod_primesOver`, written multiplicatively in
+$`\mathbb{Z}^{m0}`, with the orders taken in arbitrary localizations $`R(q)` of $`B_0` at $`q` (such
+as the local rings of a scheme at the points of a fibre) and the residue degree read as the
+$`A`-length of the residue field of $`R(q)`.
 
-It is derived from `TauCeti.ordFrac_norm_eq_finprod_of_isLocalization`, the local form
-`TauCeti.ordFrac_norm_eq_finprod` (where `A` is local and the sum runs over the maximal ideals of a
-domain `B` finite over `A`) with `B` a localization of `B₀` and the orders taken in localizations of
-`B₀` at the primes `m ∩ B₀`. It is applied to the semilocal ring `B = (B₀)_p`, finite over `A`, and
-reindexed along the bijection `IsLocalization.AtPrime.maximalSpectrumEquivPrimesOver` between the
-maximal ideals of `B` and the primes of `B₀` over `p`; the residue degrees are compared through
-`B ⧸ m ≅ κ(B_m) ≅ κ(R q)`.
+It is derived from {name}`TauCeti.ordFrac_norm_eq_finprod_of_isLocalization`, the local form
+{name}`TauCeti.ordFrac_norm_eq_finprod` (where $`A` is local and the sum runs over the maximal
+ideals of a domain $`B` finite over $`A`) with $`B` a localization of $`B_0` and the orders taken in
+localizations of $`B_0` at the primes $`m \cap B_0`. It is applied to the semilocal ring
+$`B = (B_0)_p`, finite over $`A`, and reindexed along the bijection
+{name}`IsLocalization.AtPrime.maximalSpectrumEquivPrimesOver` between the maximal ideals of $`B` and
+the primes of $`B_0` over $`p`; the residue degrees are compared through
+$`B / m \cong \kappa(B_m) \cong \kappa(R q)`.
 
 This is the coefficient identity behind the pushforward of principal divisors along a morphism
 that is finite over an affine neighbourhood of a codimension-one point.
@@ -54,12 +59,13 @@ variable {A₀ B₀ A K L : Type*} [CommRing A₀] [CommRing B₀] [IsDomain B�
   [∀ q, IsScalarTower B₀ (R q) L] [∀ q, IsFractionRing (R q) L] [∀ q, Algebra A (R q)]
   [∀ q, Algebra A₀ (R q)] [∀ q, IsScalarTower A₀ A (R q)] [∀ q, IsScalarTower A₀ B₀ (R q)]
 
-/-- **The order of a norm, over the primes above `p`** (Fulton, *Intersection Theory*,
-Appendix A.3). Let `B₀` be a domain finite over a ring `A₀`, `p` a prime of `A₀` with
-`A = (A₀)_p` Noetherian of dimension at most one, and `R q` a localization of `B₀` at each prime
-`q` over `p`. For `r ≠ 0` in the fraction field `L` of `B₀`,
-`ord_A N_{L/K}(r) = Σ_q [κ(R q) : κ(A)] ord_{R q}(r)`, written multiplicatively in `ℤᵐ⁰`, with the
-residue degree read as the `A`-length of the residue field of `R q`. -/
+/-- *The order of a norm, over the primes above {lean}`p`* (Fulton, _Intersection Theory_, Appendix
+A.3). Let {lean}`B₀` be a domain finite over a ring {lean}`A₀`, {lean}`p` a prime of {lean}`A₀` with
+$`A = (A_0)_p` Noetherian of dimension at most one, and $`R(q)` a localization of {lean}`B₀` at each
+prime $`q` over {lean}`p`. For $`r \ne 0` in the fraction field {lean}`L` of {lean}`B₀`,
+$`\operatorname{ord}_A N_{L/K}(r) = \Sigma_q [\kappa(R q) : \kappa(A)] \operatorname{ord}_{R q}(r)`,
+written multiplicatively in $`\mathbb{Z}^{m0}`, with the residue degree read as the {lean}`A`-length
+of the residue field of $`R(q)`. -/
 theorem ordFrac_norm_eq_finprod_primesOver {r : L} (hr : r ≠ 0) :
     Ring.ordFrac A (Algebra.norm K r) =
       ∏ᶠ q, Ring.ordFrac (R q) r ^ (Module.length A (ResidueField (R q))).toNat := by

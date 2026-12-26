@@ -6,34 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.Kaehler.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kähler differentials of a pushout
 
-Let `B` and `C` be `A`-algebras and let `D` be their pushout, `D = B ⊗[A] C`, as expressed by
-`Algebra.IsPushout A B C D`. Then the differentials of `D` over `A` split into the differentials
-relative to the two factors:
+Let $`B` and $`C` be $`A`-algebras and let $`D` be their pushout, $`D = B \otimes_{A} C`, as
+expressed by {name}`Algebra.IsPushout` applied to $`A`, $`B`, $`C` and $`D`. Then the differentials
+of $`D` over $`A` split into the differentials relative to the two factors:
 
-`Ω[D⁄A] ≃ Ω[D⁄C] × Ω[D⁄B]`,  `d_A x ↦ (d_C x, d_B x)`.
+$`\Omega_{D/A} \simeq \Omega_{D/C} \times \Omega_{D/B}`,  $`d_A x \mapsto (d_C x, d_B x)`.
 
-Since `Ω[D⁄C]` is the base change `D ⊗[B] Ω[B⁄A]` and `Ω[D⁄B]` is `D ⊗[C] Ω[C⁄A]`
-(`KaehlerDifferential.tensorKaehlerEquiv`), this is the classical decomposition
-`Ω_(B ⊗_A C / A) ≅ (Ω_(B/A) ⊗_A C) ⊕ (B ⊗_A Ω_(C/A))`. The inverse sends `(d_C b, 0)` to `d_A b`
-for `b ∈ B` and `(0, d_B c)` to `d_A c` for `c ∈ C`. No flatness or finiteness hypothesis is
-needed.
+Since $`\Omega_{D/C}` is the base change $`D \otimes_{B} \Omega_{B/A}` and $`\Omega_{D/B}` is
+$`D \otimes_{C} \Omega_{C/A}` ({name}`KaehlerDifferential.tensorKaehlerEquiv`),
+this is the classical decomposition
+$`\Omega_{B \otimes_A C / A} \cong (\Omega_{B/A} \otimes_A C) \oplus (B \otimes_A \Omega_{C/A})`.
+The inverse sends $`(d_C b, 0)` to $`d_A b` for $`b \in B` and $`(0, d_B c)` to $`d_A c` for
+$`c \in C`. No flatness or finiteness hypothesis is needed.
 
 ## Main definitions
 
-* `KaehlerDifferential.prodEquivOfIsPushout A B C D`: the `D`-linear equivalence
-  `Ω[D⁄A] ≃ Ω[D⁄C] × Ω[D⁄B]`.
+* {forward}`KaehlerDifferential.prodEquivOfIsPushout` applied to $`A`, $`B`, $`C` and $`D`: the
+  $`D`-linear equivalence $`\Omega_{D/A} \simeq \Omega_{D/C} \times \Omega_{D/B}`.
 
 ## Main results
 
-* `KaehlerDifferential.prodEquivOfIsPushout_apply`: it sends `ω` to the pair of its images
-  under `KaehlerDifferential.map A C D D` and `KaehlerDifferential.map A B D D`.
-* `KaehlerDifferential.prodEquivOfIsPushout_symm_inl_map`,
-  `KaehlerDifferential.prodEquivOfIsPushout_symm_inr_map`: the inverse sends the image of a
-  differential of `B` in `Ω[D⁄C]`, respectively of `C` in `Ω[D⁄B]`, to its image in `Ω[D⁄A]`.
+* {forward}`KaehlerDifferential.prodEquivOfIsPushout_apply`: it sends $`\omega` to the pair of its
+  images under {name}`KaehlerDifferential.map` applied to $`A`, $`C`, $`D`, $`D` and to $`A`, $`B`,
+  $`D`, $`D`.
+* {forward}`KaehlerDifferential.prodEquivOfIsPushout_symm_inl_map`,
+  {forward}`KaehlerDifferential.prodEquivOfIsPushout_symm_inr_map`: the inverse sends the image of a
+  differential of $`B` in $`\Omega_{D/C}`, respectively of $`C` in $`\Omega_{D/B}`, to its image in
+  $`\Omega_{D/A}`.
 
 ## References
 
@@ -52,9 +58,9 @@ variable (A B C D : Type*) [CommRing A] [CommRing B] [CommRing C] [CommRing D]
   [Algebra A B] [Algebra A C] [Algebra A D] [Algebra B D] [Algebra C D]
   [IsScalarTower A B D] [IsScalarTower A C D] [Algebra.IsPushout A B C D]
 
-/-- The map `Ω[D⁄C] × Ω[D⁄B] → Ω[D⁄A]` inverse to the splitting of the differentials of a
-pushout: it identifies `Ω[D⁄C]` with `D ⊗[B] Ω[B⁄A]` and `Ω[D⁄B]` with `D ⊗[C] Ω[C⁄A]`, and
-maps both to `Ω[D⁄A]` by base change. -/
+/-- The map {lean}`Ω[D⁄C] × Ω[D⁄B] → Ω[D⁄A]` inverse to the splitting of the differentials of a
+pushout: it identifies {lean}`Ω[D⁄C]` with {lean}`D ⊗[B] Ω[B⁄A]` and {lean}`Ω[D⁄B]` with
+{lean}`D ⊗[C] Ω[C⁄A]`, and maps both to {lean}`Ω[D⁄A]` by base change. -/
 private def prodToKaehler : Ω[D⁄C] × Ω[D⁄B] →ₗ[D] Ω[D⁄A] :=
   haveI : Algebra.IsPushout A C B D := .symm inferInstance
   (mapBaseChange A B D ∘ₗ (tensorKaehlerEquiv A C B D).symm.toLinearMap).coprod
@@ -69,7 +75,8 @@ private theorem prodToKaehler_inr_map (ω : Ω[C⁄A]) :
     prodToKaehler A B C D (0, map A B C D ω) = map A A C D ω := by
   simp [prodToKaehler]
 
-/-- The pair `(d_C x, d_B x)` is sent back to `d_A x` by the map `Ω[D⁄C] × Ω[D⁄B] → Ω[D⁄A]`. -/
+/-- The pair $`(d_C x, d_B x)` is sent back to $`d_A x` by the map {lean}`Ω[D⁄C] × Ω[D⁄B] → Ω[D⁄A]`.
+-/
 private theorem prodToKaehler_D (x : D) :
     prodToKaehler A B C D (KaehlerDifferential.D C D x, KaehlerDifferential.D B D x) =
       KaehlerDifferential.D A D x := by
@@ -91,13 +98,14 @@ private theorem prodToKaehler_D (x : D) :
   | add x y hx hy =>
     simp only [map_add, ← hx, ← hy, ← Prod.mk_add_mk]
 
-/-- **Kähler differentials of a pushout.** For a pushout `D = B ⊗[A] C`, the `D`-linear
-equivalence `Ω[D⁄A] ≃ Ω[D⁄C] × Ω[D⁄B]` sending `d_A x` to `(d_C x, d_B x)`
-(`prodEquivOfIsPushout_D`). Its inverse sends the image of `d_A b` in `Ω[D⁄C]` to `d_A b` for
-`b ∈ B` (`prodEquivOfIsPushout_symm_inl_map`) and the image of `d_A c` in `Ω[D⁄B]` to `d_A c` for
-`c ∈ C` (`prodEquivOfIsPushout_symm_inr_map`). As `Ω[D⁄C] ≃ D ⊗[B] Ω[B⁄A]` and
-`Ω[D⁄B] ≃ D ⊗[C] Ω[C⁄A]` (`KaehlerDifferential.tensorKaehlerEquiv`), this is the decomposition
-`Ω_(B ⊗_A C / A) ≅ (Ω_(B/A) ⊗_A C) ⊕ (B ⊗_A Ω_(C/A))`. -/
+/-- *Kähler differentials of a pushout.* For a pushout $`D = B \otimes_{A} C`, the {name}`D`-linear
+equivalence {lean}`Ω[D⁄A] ≃ Ω[D⁄C] × Ω[D⁄B]` sending $`d_A x` to $`(d_C x, d_B x)`
+({forward}`prodEquivOfIsPushout_D`). Its inverse sends the image of $`d_A b` in {lean}`Ω[D⁄C]` to
+$`d_A b` for $`b \in B` ({forward}`prodEquivOfIsPushout_symm_inl_map`) and the image of $`d_A c` in
+{lean}`Ω[D⁄B]` to $`d_A c` for $`c \in C` ({forward}`prodEquivOfIsPushout_symm_inr_map`). As
+{lean}`Ω[D⁄C] ≃ D ⊗[B] Ω[B⁄A]` and {lean}`Ω[D⁄B] ≃ D ⊗[C] Ω[C⁄A]`
+({name}`KaehlerDifferential.tensorKaehlerEquiv`), this is the decomposition
+$`\Omega_{B \otimes_A C / A} \cong (\Omega_{B/A} \otimes_A C) \oplus (B \otimes_A \Omega_{C/A})`. -/
 def prodEquivOfIsPushout : Ω[D⁄A] ≃ₗ[D] Ω[D⁄C] × Ω[D⁄B] :=
   .ofLinearMap ((map A C D D).prod (map A B D D)) (prodToKaehler A B C D)
     (by
@@ -122,28 +130,28 @@ def prodEquivOfIsPushout : Ω[D⁄A] ≃ₗ[D] Ω[D⁄C] × Ω[D⁄B] :=
 
 variable {A B C D}
 
-/-- The splitting of the differentials of a pushout sends `ω` to its images in `Ω[D⁄C]` and in
-`Ω[D⁄B]`. -/
+/-- The splitting of the differentials of a pushout sends {lean}`ω` to its images in {lean}`Ω[D⁄C]`
+and in {lean}`Ω[D⁄B]`. -/
 @[simp]
 theorem prodEquivOfIsPushout_apply (ω : Ω[D⁄A]) :
     prodEquivOfIsPushout A B C D ω = (map A C D D ω, map A B D D ω) :=
   (rfl)
 
-/-- The splitting of the differentials of a pushout sends `d_A x` to `(d_C x, d_B x)`. -/
+/-- The splitting of the differentials of a pushout sends $`d_A x` to $`(d_C x, d_B x)`. -/
 theorem prodEquivOfIsPushout_D (x : D) :
     prodEquivOfIsPushout A B C D (KaehlerDifferential.D A D x) =
       (KaehlerDifferential.D C D x, KaehlerDifferential.D B D x) := by
   simp
 
-/-- The inverse of the splitting sends the image of `ω ∈ Ω[B⁄A]` in `Ω[D⁄C]` to the image of `ω`
-in `Ω[D⁄A]`. -/
+/-- The inverse of the splitting sends the image of {lean}`(ω : Ω[B⁄A])` in {lean}`Ω[D⁄C]` to the
+image of {lean}`ω` in {lean}`Ω[D⁄A]`. -/
 @[simp]
 theorem prodEquivOfIsPushout_symm_inl_map (ω : Ω[B⁄A]) :
     (prodEquivOfIsPushout A B C D).symm (map A C B D ω, 0) = map A A B D ω :=
   prodToKaehler_inl_map A B C D ω
 
-/-- The inverse of the splitting sends the image of `ω ∈ Ω[C⁄A]` in `Ω[D⁄B]` to the image of `ω`
-in `Ω[D⁄A]`. -/
+/-- The inverse of the splitting sends the image of {lean}`(ω : Ω[C⁄A])` in {lean}`Ω[D⁄B]` to the
+image of {lean}`ω` in {lean}`Ω[D⁄A]`. -/
 @[simp]
 theorem prodEquivOfIsPushout_symm_inr_map (ω : Ω[C⁄A]) :
     (prodEquivOfIsPushout A B C D).symm (0, map A B C D ω) = map A A C D ω :=

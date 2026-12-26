@@ -7,39 +7,43 @@ module
 
 public import TauCeti.RingTheory.LambdaRing.Adams
 public import TauCeti.RingTheory.LambdaRing.Gamma.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The λ- and Adams operations on the first γ-graded quotient
 
-Let `Λ` be a pre-λ structure on a commutative ring `R` and `I` an ideal of `R`, with γ-filtration
-`Fⁿ` (`TauCeti.PreLambdaStructure.gammaFiltration`). Modulo `F²`, the λ- and Adams operations act
-on the elements of `I` by integers:
+Let $`\Lambda` be a pre-λ structure on a commutative ring $`R` and $`I` an ideal of $`R`, with
+γ-filtration $`F^n` ({name}`TauCeti.PreLambdaStructure.gammaFiltration`). Modulo $`F^2`, the λ- and
+Adams operations act on the elements of $`I` by integers:
 
-```text
+```
 λᵏ x ≡ (-1)^(k-1) x  (k ≥ 1),        ψᵏ x ≡ k x        (mod F²),
 ```
 
-written with the sign `(-1)^(k+1)` to avoid truncated subtraction. Neither congruence needs `Λ`
-to be special or `I` to be a λ-ideal.
+written with the sign $`(-1)^{k+1}` to avoid truncated subtraction. Neither congruence needs
+$`\Lambda` to be special or $`I` to be a λ-ideal.
 
-When `I` is the kernel of an augmentation, `F¹ = I`
-(`TauCeti.PreLambdaStructure.gammaFiltration_one`), so the congruences describe the operations on
-the first γ-graded quotient `F¹/F²`. For `K₀` of a commutative ring with its rank augmentation,
-that quotient is the Picard group, on which `λᵏ` therefore acts by `(-1)^(k-1)` and `ψᵏ` by `k`.
+When $`I` is the kernel of an augmentation, $`F^1 = I`
+({name}`TauCeti.PreLambdaStructure.gammaFiltration_one`), so the congruences describe the operations
+on the first γ-graded quotient $`F^1/F^2`. For $`K_0` of a commutative ring with its rank
+augmentation, that quotient is the Picard group, on which $`\lambda^k` therefore acts by
+$`(-1)^{k-1}` and $`\psi^k` by $`k`.
 
 ## Main results
 
-* `TauCeti.PreLambdaStructure.lambda_sub_neg_one_pow_mul_mem_gammaFiltration_two`:
-  `λᵏ x - (-1)^(k+1) x ∈ F²` for `x ∈ I` and `k ≥ 1`.
-* `TauCeti.PreLambdaStructure.adams_sub_natCast_mul_mem_gammaFiltration_two`:
-  `ψᵏ x - k x ∈ F²` for `x ∈ I`.
-* `TauCeti.PreLambdaStructure.lambda_mem_gammaFiltration_one`,
-  `TauCeti.PreLambdaStructure.adams_mem_gammaFiltration_one`: `λᵏ x` (for `k ≥ 1`) and `ψᵏ x` lie
-  in `F¹` for `x ∈ I`.
+* {forward}`TauCeti.PreLambdaStructure.lambda_sub_neg_one_pow_mul_mem_gammaFiltration_two`:
+  $`\lambda^k x - (-1)^{k+1} x \in F^2` for $`x \in I` and $`k \ge 1`.
+* {forward}`TauCeti.PreLambdaStructure.adams_sub_natCast_mul_mem_gammaFiltration_two`:
+  $`\psi^k x - k x \in F^2` for $`x \in I`.
+* {forward}`TauCeti.PreLambdaStructure.lambda_mem_gammaFiltration_one`,
+  {forward}`TauCeti.PreLambdaStructure.adams_mem_gammaFiltration_one`: $`\lambda^k x` (for
+  $`k \ge 1`) and $`\psi^k x` lie in $`F^1` for $`x \in I`.
 
 ## References
 
-* C. A. Weibel, *The K-book*, §II.4, the γ-filtration and its first graded quotient.
+* C. A. Weibel, _The K-book_, §II.4, the γ-filtration and its first graded quotient.
 -/
 
 public section
@@ -52,15 +56,15 @@ namespace PreLambdaStructure
 
 variable {R : Type*} [CommRing R] (Λ : PreLambdaStructure R) {I : Ideal R} {x : R}
 
-/-- An element congruent modulo `F²` to a multiple of an element of `I` lies in `F¹`. -/
+/-- An element congruent modulo $`F^2` to a multiple of an element of {lean}`I` lies in $`F^1`. -/
 private theorem mem_gammaFiltration_one_of_sub_mul_mem {y c : R} (hx : x ∈ I)
     (h : y - c * x ∈ Λ.gammaFiltration I 2) : y ∈ Λ.gammaFiltration I 1 := by
   rw [← sub_add_cancel y (c * x)]
   exact Ideal.add_mem _ (gammaFiltration_antitone one_le_two h)
     (Ideal.mul_mem_left _ _ (le_gammaFiltration_one hx))
 
-/-- **The λ-operations on the first γ-graded quotient**: `λᵏ x ≡ (-1)^(k-1) x` modulo `F²` for
-`x ∈ I` and `k ≥ 1`. -/
+/-- *The λ-operations on the first γ-graded quotient*: $`\lambda^k x \equiv (-1)^{k-1} x` modulo
+$`F^2` for $`x \in I` and $`k \ge 1`. -/
 theorem lambda_sub_neg_one_pow_mul_mem_gammaFiltration_two (hx : x ∈ I) {k : ℕ} (hk : k ≠ 0) :
     Λ.lambda k x - (-1) ^ (k + 1) * x ∈ Λ.gammaFiltration I 2 := by
   induction k using Nat.strong_induction_on with
@@ -92,14 +96,14 @@ theorem lambda_sub_neg_one_pow_mul_mem_gammaFiltration_two (hx : x ∈ I) {k : �
   rw [hexp]
   linear_combination (-x) * halt
 
-/-- `λᵏ x ∈ F¹` for `x ∈ I` and `k ≥ 1`. -/
+/-- $`\lambda^k x \in F^1` for $`x \in I` and $`k \ge 1`. -/
 theorem lambda_mem_gammaFiltration_one (hx : x ∈ I) {k : ℕ} (hk : k ≠ 0) :
     Λ.lambda k x ∈ Λ.gammaFiltration I 1 :=
   Λ.mem_gammaFiltration_one_of_sub_mul_mem hx
     (Λ.lambda_sub_neg_one_pow_mul_mem_gammaFiltration_two hx hk)
 
-/-- **The Adams operations on the first γ-graded quotient**: `ψᵏ x ≡ k x` modulo `F²` for
-`x ∈ I`. -/
+/-- *The Adams operations on the first γ-graded quotient*: $`\psi^k x \equiv k x` modulo $`F^2` for
+$`x \in I`. -/
 theorem adams_sub_natCast_mul_mem_gammaFiltration_two (hx : x ∈ I) (k : ℕ) :
     Λ.adams k x - k * x ∈ Λ.gammaFiltration I 2 := by
   induction k using Nat.strong_induction_on with
@@ -124,7 +128,7 @@ theorem adams_sub_natCast_mul_mem_gammaFiltration_two (hx : x ∈ I) (k : ℕ) :
   convert Ideal.add_mem _ hsum hlast using 1
   linear_combination ((k : R) * x) * hsq
 
-/-- `ψᵏ x ∈ F¹` for `x ∈ I`. -/
+/-- $`\psi^k x \in F^1` for $`x \in I`. -/
 theorem adams_mem_gammaFiltration_one (hx : x ∈ I) (k : ℕ) :
     Λ.adams k x ∈ Λ.gammaFiltration I 1 :=
   Λ.mem_gammaFiltration_one_of_sub_mul_mem hx (Λ.adams_sub_natCast_mul_mem_gammaFiltration_two hx k)

@@ -8,78 +8,84 @@ module
 public import Mathlib.RingTheory.Morita.Basic
 public import TauCeti.RingTheory.Idempotents.Module
 public import TauCeti.RingTheory.TwoSidedIdeal.Span
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morita equivalence with the corner ring of a full idempotent
 
-Let `e` be an idempotent of a ring `A`, and let `eAe` be its corner ring
-(`IsIdempotentElem.Corner`), the ring of elements `e * a * e`, with unit `e`. Every `A`-module `M`
-has a piece `eM = e • M` (written `e • (⊤ : Submodule ℤ M)`, as in
-`TauCeti.RingTheory.Idempotents.Module`), which is a module over `eAe`. This defines the
-**corner functor**
+Let $`e` be an idempotent of a ring $`A`, and let $`eAe` be its corner ring
+({name}`IsIdempotentElem.Corner`), the ring of elements $`e \cdot a \cdot e`, with unit $`e`. Every
+$`A`-module $`M` has a piece $`eM = e \cdot M` (written $`e \cdot \top`, with $`\top` the top $`\mathbb{Z}`-submodule of $`M`, as in
+{module}`TauCeti.RingTheory.Idempotents.Module`), which is a module over $`eAe`. This defines the
+*corner functor*
 
-`IsIdempotentElem.cornerFunctor : ModuleCat A ⥤ ModuleCat eAe`,  `M ↦ eM`.
+{forward}`IsIdempotentElem.cornerFunctor`, a functor from $`\operatorname{ModuleCat}(A)` to $`\operatorname{ModuleCat}(eAe)`,  $`M \mapsto eM`.
 
-In the other direction, `eA` is a left `eAe`-module and a right `A`-module, so for an
-`eAe`-module `N` the homomorphisms `Hom_{eAe}(eA, N)` form an `A`-module, `A` acting by right
-multiplication on `eA`. This is the **coinduction functor**
+In the other direction, $`eA` is a left $`eAe`-module and a right $`A`-module, so for an
+$`eAe`-module $`N` the homomorphisms $`\operatorname{Hom}_{eAe}(eA, N)` form an $`A`-module, $`A` acting by right
+multiplication on $`eA`. This is the *coinduction functor*
 `IsIdempotentElem.cornerCoindFunctor : ModuleCat eAe ⥤ ModuleCat A`.
 
-The composite `N ↦ e Hom_{eAe}(eA, N)` is always isomorphic to the identity, by evaluation at `e`
-(`IsIdempotentElem.smulTopCoindEquiv`). The other composite `M ↦ Hom_{eAe}(eA, eM)` receives the
-action map `m ↦ (x ↦ x • m)` (`IsIdempotentElem.smulTopActionHom`), and this map is bijective as
-soon as `e` is **full**, that is, generates `A` as a two-sided ideal, `AeA = A`: writing
-`1 = ∑ aᵢ e bᵢ`, an element killed by `eA` is killed by `1`, and a homomorphism `f : eA → eM` is
-the action of `∑ aᵢ • f(e bᵢ)`. So for a full idempotent the two functors are mutually inverse
-equivalences (`IsIdempotentElem.cornerEquivalence`), and the corner functor is linear over any
-commutative semiring `R` over which `A` is an algebra. This is the Morita equivalence between `A`
-and `eAe`, in Mathlib's sense (`IsIdempotentElem.moritaEquivalenceCorner`).
+The composite $`N \mapsto e \operatorname{Hom}_{eAe}(eA, N)` is always isomorphic to the identity, by evaluation at $`e`
+({forward}`IsIdempotentElem.smulTopCoindEquiv`). The other composite $`M \mapsto \operatorname{Hom}_{eAe}(eA, eM)`
+receives the action map $`m \mapsto (x \mapsto x \cdot m)`
+({forward}`IsIdempotentElem.smulTopActionHom`), and this map is bijective as soon as $`e` is *full*,
+that is, generates $`A` as a two-sided ideal, $`AeA = A`: writing $`1 = \sum a_i e b_i`, an element killed
+by $`eA` is killed by $`1`, and a homomorphism $`f : eA \to eM` is the action of $`\sum a_i \cdot f(e b_i)`. So
+for a full idempotent the two functors are mutually inverse equivalences
+({forward}`IsIdempotentElem.cornerEquivalence`), and the corner functor is linear over any
+commutative semiring $`R` over which $`A` is an algebra. This is the Morita equivalence between $`A`
+and $`eAe`, in Mathlib's sense ({forward}`IsIdempotentElem.moritaEquivalenceCorner`).
 
 Fullness is the hypothesis that makes the corner ring see every module. It is the hypothesis
-used to reduce a finite-dimensional algebra to a **basic** one: there the idempotent is the sum of
+used to reduce a finite-dimensional algebra to a *basic* one: there the idempotent is the sum of
 one primitive idempotent for each isomorphism class of simple modules, which is full and has a
 basic corner ring. Such an idempotent exists in every semiperfect ring
-(`TauCeti.IsSemiperfectRing.exists_isIdempotentElem_full_isBasic_corner`), which gives the Morita
-reduction to a basic ring (`TauCeti.IsSemiperfectRing.exists_isBasic_isMoritaEquivalent`); both
-are in `TauCeti.RingTheory.Morita.BasicAlgebra`.
+({name (scope := "TauCeti.RingTheory.Morita.BasicAlgebra")}`TauCeti.IsSemiperfectRing.exists_isIdempotentElem_full_isBasic_corner`), which gives the Morita
+reduction to a basic ring ({name (scope := "TauCeti.RingTheory.Morita.BasicAlgebra")}`TauCeti.IsSemiperfectRing.exists_isBasic_isMoritaEquivalent`); both
+are in {module -checked}`TauCeti.RingTheory.Morita.BasicAlgebra`.
 
 ## Main definitions
 
-* `IsIdempotentElem.cornerFunctor`: the functor `M ↦ eM` from `A`-modules to `eAe`-modules.
-* `IsIdempotentElem.cornerCoindFunctor`: the functor `N ↦ Hom_{eAe}(eA, N)` back.
-* `IsIdempotentElem.cornerEquivalence`: for a full idempotent, the two functors form an equivalence
-  of categories.
-* `IsIdempotentElem.moritaEquivalenceCorner`: for a full idempotent of an `R`-algebra `A`, the
-  Morita equivalence between `A` and `eAe` as `R`-algebras.
-* `IsIdempotentElem.cornerFunctorRestrictScalarsIso`: for a ring homomorphism `f` with
-  `f e = e'`, taking corners commutes with restriction of scalars along `f` and along the induced
+* {forward}`IsIdempotentElem.cornerFunctor`: the functor $`M \mapsto eM` from $`A`-modules to
+  $`eAe`-modules.
+* {forward}`IsIdempotentElem.cornerCoindFunctor`: the functor $`N \mapsto \operatorname{Hom}_{eAe}(eA, N)` back.
+* {forward}`IsIdempotentElem.cornerEquivalence`: for a full idempotent, the two functors form an
+  equivalence of categories.
+* {forward}`IsIdempotentElem.moritaEquivalenceCorner`: for a full idempotent of an $`R`-algebra
+  $`A`, the Morita equivalence between $`A` and $`eAe` as $`R`-algebras.
+* {forward}`IsIdempotentElem.cornerFunctorRestrictScalarsIso`: for a ring homomorphism $`f` with
+  $`f(e) = e'`, taking corners commutes with restriction of scalars along $`f` and along the induced
   corner map.
 
 ## Main results
 
-* `IsIdempotentElem.smulTopActionHom_injective` and
-  `IsIdempotentElem.smulTopActionHom_surjective`: for a full idempotent, the action map
-  `M → Hom_{eAe}(eA, eM)` is bijective.
-* `IsIdempotentElem.isMoritaEquivalent_corner`: **a ring is Morita equivalent to the corner ring of
-  any full idempotent.**
+* {forward}`IsIdempotentElem.smulTopActionHom_injective` and
+  {forward}`IsIdempotentElem.smulTopActionHom_surjective`: for a full idempotent, the action map
+  $`M \to \operatorname{Hom}_{eAe}(eA, eM)` is bijective.
+* {forward}`IsIdempotentElem.isMoritaEquivalent_corner`: *a ring is Morita equivalent to the corner
+  ring of any full idempotent.*
 
 ## Implementation notes
 
-The inverse functor is built from homomorphisms out of `eA` rather than from the tensor product
-`Ae ⊗_{eAe} N`, which would need tensor products over the noncommutative ring `eAe`. The two
-functors are given `@[expose]` so that their objects can be read as the pieces `eM` and the spaces
-of homomorphisms `Hom_{eAe}(eA, N)`, on which the action lemmas of this file are stated. The
-equivalence is built with `CategoryTheory.Equivalence.mk'`, so that its unit and counit are exactly
-`IsIdempotentElem.cornerUnitIso` and `IsIdempotentElem.cornerCounitIso`, and is given `@[expose]`
-so that this identification can be stated. The types of the unit and counit depend on the
-equivalence's functor and inverse: without exposure, the public statements of
-`IsIdempotentElem.cornerEquivalence_unitIso` and `IsIdempotentElem.cornerEquivalence_counitIso`
-cannot identify those types with the ones of the supplied natural isomorphisms. The functor and
-inverse projection equalities alone do not supply this definitional equality during elaboration.
+The inverse functor is built from homomorphisms out of $`eA` rather than from the tensor product
+$`Ae \otimes_{eAe} N`, which would need tensor products over the noncommutative ring $`eAe`. The two
+functors are given {attr}`@[expose]` so that their objects can be read as the pieces $`eM` and the
+spaces of homomorphisms $`\operatorname{Hom}_{eAe}(eA, N)`, on which the action lemmas of this file are stated. The
+equivalence is built with {name}`CategoryTheory.Equivalence.mk'`, so that its unit and counit are
+exactly {forward}`IsIdempotentElem.cornerUnitIso` and {forward}`IsIdempotentElem.cornerCounitIso`,
+and is given {attr}`@[expose]` so that this identification can be stated. The types of the unit and
+counit depend on the equivalence's functor and inverse: without exposure, the public statements of
+{forward}`IsIdempotentElem.cornerEquivalence_unitIso` and
+{forward}`IsIdempotentElem.cornerEquivalence_counitIso` cannot identify those types with the ones of
+the supplied natural isomorphisms. The functor and inverse projection equalities alone do not supply
+this definitional equality during elaboration.
 
 ## References
 
-* T. Y. Lam, *Lectures on Modules and Rings*, Graduate Texts in Mathematics 189, §18 (Morita
+* T. Y. Lam, _Lectures on Modules and Rings_, Graduate Texts in Mathematics 189, §18 (Morita
   theory, full idempotents).
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras, Vol. 1*, Section I.6 (basic algebras).
@@ -96,17 +102,17 @@ namespace IsIdempotentElem
 
 variable {A : Type u} [Ring A] {e : A} (he : IsIdempotentElem e)
 
-/-! ### The bimodule `eA` -/
+/-! ### The bimodule $`eA` -/
 
-/-- The idempotent `e`, as an element of the piece `eA` of the regular module. -/
+/-- The idempotent {lean}`e`, as an element of the piece $`eA` of the regular module. -/
 def smulTopGen : ↥(e • (⊤ : Submodule ℤ A)) :=
   ⟨e, he.mem_smul_top_iff_smul_eq_self.2 he.eq⟩
 
 @[simp]
 theorem coe_smulTopGen : (he.smulTopGen : A) = e := (rfl)
 
-/-- Right multiplication by `a` on `eA`, a homomorphism of modules over the corner ring `eAe`. It
-makes `eA` a right `A`-module. -/
+/-- Right multiplication by {lean}`a` on $`eA`, a homomorphism of modules over the corner ring $`eAe`.
+It makes $`eA` a right {lean}`A`-module. -/
 def smulTopMulRight (a : A) :
     ↥(e • (⊤ : Submodule ℤ A)) →ₗ[he.Corner] ↥(e • (⊤ : Submodule ℤ A)) where
   toFun x := ⟨x.val * a, he.mem_smul_top_iff_smul_eq_self.2 (by
@@ -140,7 +146,7 @@ theorem smulTopMulRight_add (a a' : A) :
 theorem smulTopMulRight_neg (a : A) : he.smulTopMulRight (-a) = -he.smulTopMulRight a :=
   LinearMap.ext fun x ↦ Subtype.ext (mul_neg x.val a)
 
-/-- The element `x * e` of the corner ring attached to an element `x` of `eA`. -/
+/-- The element $`x \cdot e` of the corner ring attached to an element $`x` of $`eA`. -/
 def smulTopToCorner : ↥(e • (⊤ : Submodule ℤ A)) →ₗ[he.Corner] he.Corner where
   toFun x := ⟨x.val * e, (Subsemigroup.mem_corner_iff he).2
     ⟨by rw [← mul_assoc, ← smul_eq_mul e x.val, he.smul_eq_self_of_mem_smul_top x.property],
@@ -152,13 +158,13 @@ def smulTopToCorner : ↥(e • (⊤ : Submodule ℤ A)) →ₗ[he.Corner] he.Co
 theorem val_smulTopToCorner_apply (x : ↥(e • (⊤ : Submodule ℤ A))) :
     (he.smulTopToCorner x).val = x * e := (rfl)
 
-/-! ### Homomorphisms out of `eA` as an `A`-module -/
+/-! ### Homomorphisms out of $`eA` as an $`A`-module -/
 
 section Coind
 
 variable {N : Type v} [AddCommGroup N] [Module he.Corner N]
 
-/-- `A` acts on `Hom_{eAe}(eA, N)` through right multiplication on `eA`. -/
+/-- {lean}`A` acts on $`\operatorname{Hom}_{eAe}(eA, N)` through right multiplication on $`eA`. -/
 instance instSMulSmulTopLinearMap : SMul A (↥(e • (⊤ : Submodule ℤ A)) →ₗ[he.Corner] N) where
   smul a f := f ∘ₗ he.smulTopMulRight a
 
@@ -169,7 +175,8 @@ theorem smul_smulTop_linearMap_def (a : A) (f : ↥(e • (⊤ : Submodule ℤ A
 theorem smul_smulTop_linearMap_apply (a : A) (f : ↥(e • (⊤ : Submodule ℤ A)) →ₗ[he.Corner] N)
     (x : ↥(e • (⊤ : Submodule ℤ A))) : (a • f) x = f (he.smulTopMulRight a x) := (rfl)
 
-/-- **`Hom_{eAe}(eA, N)` is an `A`-module**, `A` acting by right multiplication on `eA`. -/
+/-- *$`\operatorname{Hom}_{eAe}(eA, N)` is an {lean}`A`-module*, {lean}`A` acting by right multiplication on $`eA`.
+-/
 instance instModuleSmulTopLinearMap : Module A (↥(e • (⊤ : Submodule ℤ A)) →ₗ[he.Corner] N) where
   one_smul f := by rw [smul_smulTop_linearMap_def, smulTopMulRight_one, LinearMap.comp_id]
   mul_smul a a' f := by
@@ -185,8 +192,8 @@ end Coind
 
 /-! ### The two functors -/
 
-/-- **The corner functor** `M ↦ eM`, from modules over `A` to modules over the corner ring
-`eAe`. -/
+/-- *The corner functor* $`M \mapsto eM`, from modules over {lean}`A` to modules over the corner ring
+$`eAe`. -/
 @[expose] def cornerFunctor : ModuleCat.{v} A ⥤ ModuleCat.{v} he.Corner where
   obj M := ModuleCat.of he.Corner ↥(e • (⊤ : Submodule ℤ M))
   map f := ModuleCat.ofHom
@@ -194,8 +201,8 @@ end Coind
       map_add' := map_add _
       map_smul' := fun _ _ ↦ Subtype.ext (by simp) }
 
-/-- **The coinduction functor** `N ↦ Hom_{eAe}(eA, N)`, from modules over the corner ring `eAe`
-to modules over `A`. -/
+/-- *The coinduction functor* $`N \mapsto \operatorname{Hom}_{eAe}(eA, N)`, from modules over the corner ring $`eAe`
+to modules over {lean}`A`. -/
 @[expose] def cornerCoindFunctor : ModuleCat.{max u v} he.Corner ⥤ ModuleCat.{max u v} A where
   obj N := ModuleCat.of A (↥(e • (⊤ : Submodule ℤ A)) →ₗ[he.Corner] N)
   map g := ModuleCat.ofHom
@@ -227,14 +234,14 @@ theorem cornerCoindFunctor_map_hom_apply {N N' : ModuleCat.{max u v} he.Corner} 
       g.hom ∘ₗ f :=
   (rfl)
 
-/-! ### The counit: `e Hom_{eAe}(eA, N) ≅ N` -/
+/-! ### The counit: $`e \operatorname{Hom}_{eAe}(eA, N) \cong N` -/
 
 section Counit
 
 variable (N : Type v) [AddCommGroup N] [Module he.Corner N]
 
-/-- **Evaluation at `e` identifies `e Hom_{eAe}(eA, N)` with `N`**, for every idempotent `e`. The
-inverse sends `n` to the homomorphism `x ↦ (x * e) • n`. -/
+/-- *Evaluation at {lean}`e` identifies $`e \operatorname{Hom}_{eAe}(eA, N)` with {lean}`N`*, for every idempotent
+{lean}`e`. The inverse sends $`n` to the homomorphism $`x \mapsto (x \cdot e) \cdot n`. -/
 def smulTopCoindEquiv :
     ↥(e • (⊤ : Submodule ℤ (↥(e • (⊤ : Submodule ℤ A)) →ₗ[he.Corner] N))) ≃ₗ[he.Corner] N where
   toFun f := f.val he.smulTopGen
@@ -273,13 +280,14 @@ theorem smulTopCoindEquiv_symm_apply_coe_apply (n : N) (x : ↥(e • (⊤ : Sub
 
 end Counit
 
-/-! ### The unit: `M ≅ Hom_{eAe}(eA, eM)` for a full idempotent -/
+/-! ### The unit: $`M \cong \operatorname{Hom}_{eAe}(eA, eM)` for a full idempotent -/
 
 section Unit
 
 variable (M : Type v) [AddCommGroup M] [Module A M]
 
-/-- The action of `eA` on an `A`-module `M`, as an `A`-linear map `M → Hom_{eAe}(eA, eM)`. -/
+/-- The action of $`eA` on an {lean}`A`-module {lean}`M`, as an {lean}`A`-linear map
+$`M \to \operatorname{Hom}_{eAe}(eA, eM)`. -/
 def smulTopActionHom :
     M →ₗ[A] (↥(e • (⊤ : Submodule ℤ A)) →ₗ[he.Corner] ↥(e • (⊤ : Submodule ℤ M))) where
   toFun m :=
@@ -299,7 +307,7 @@ variable {M}
 variable (hfull : TwoSidedIdeal.span {e} = ⊤)
 include hfull
 
-/-- For a full idempotent `e`, an element of an `A`-module killed by `eA` is zero. -/
+/-- For a full idempotent {lean}`e`, an element of an {lean}`A`-module killed by $`eA` is zero. -/
 theorem smulTopActionHom_injective : Function.Injective (he.smulTopActionHom M) := by
   rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
   intro m hm
@@ -315,8 +323,8 @@ theorem smulTopActionHom_injective : Function.Injective (he.smulTopActionHom M) 
       rw [coe_smulTopActionHom_apply_apply, LinearMap.zero_apply, ZeroMemClass.coe_zero] at h
       simp [mul_assoc, mul_smul, h]) (hfull ▸ trivial : (1 : A) ∈ TwoSidedIdeal.span {e})
 
-/-- For a full idempotent `e`, every homomorphism `eA → eM` of modules over the corner ring is the
-action of an element of `M`. -/
+/-- For a full idempotent {lean}`e`, every homomorphism $`eA \to eM` of modules over the corner ring is
+the action of an element of {lean}`M`. -/
 theorem smulTopActionHom_surjective : Function.Surjective (he.smulTopActionHom M) := by
   intro f
   -- The `z : A` for which `x ↦ f (x * z)` is the action of an element of `M` form an additive
@@ -352,7 +360,7 @@ end Unit
 
 /-! ### The equivalence -/
 
-/-- The counit of the corner equivalence, `e Hom_{eAe}(eA, N) ≅ N`, natural in `N`. -/
+/-- The counit of the corner equivalence, $`e \operatorname{Hom}_{eAe}(eA, N) \cong N`, natural in $`N`. -/
 def cornerCounitIso :
     he.cornerCoindFunctor ⋙ he.cornerFunctor ≅ 𝟭 (ModuleCat.{max u v} he.Corner) :=
   NatIso.ofComponents (fun N ↦ (he.smulTopCoindEquiv N).toModuleIso) fun g ↦
@@ -372,8 +380,8 @@ theorem cornerCounitIso_inv_app_hom_apply (N : ModuleCat.{max u v} he.Corner) (n
       (he.cornerCounitIso.inv.app N)) n = (he.smulTopCoindEquiv N).symm n :=
   (rfl)
 
-/-- The unit of the corner equivalence, `M ≅ Hom_{eAe}(eA, eM)`, natural in `M`, for a full
-idempotent `e`. -/
+/-- The unit of the corner equivalence, $`M \cong \operatorname{Hom}_{eAe}(eA, eM)`, natural in $`M`, for a full
+idempotent {lean}`e`. -/
 noncomputable def cornerUnitIso (hfull : TwoSidedIdeal.span {e} = ⊤) :
     𝟭 (ModuleCat.{max u v} A) ≅ he.cornerFunctor ⋙ he.cornerCoindFunctor :=
   NatIso.ofComponents (fun M ↦ (LinearEquiv.ofBijective (he.smulTopActionHom M)
@@ -388,10 +396,10 @@ theorem cornerUnitIso_hom_app_hom_apply (hfull : TwoSidedIdeal.span {e} = ⊤)
       ((he.cornerUnitIso hfull).hom.app M)) m = he.smulTopActionHom M m :=
   (rfl)
 
-/-- **A full idempotent `e` makes the module categories of `A` and of its corner ring `eAe`
-equivalent**: the corner functor `M ↦ eM` is an equivalence, with inverse
-`N ↦ Hom_{eAe}(eA, N)`, unit `IsIdempotentElem.cornerUnitIso` and counit
-`IsIdempotentElem.cornerCounitIso`. -/
+/-- *A full idempotent {lean}`e` makes the module categories of {lean}`A` and of its corner ring
+$`eAe` equivalent*: the corner functor $`M \mapsto eM` is an equivalence, with inverse
+$`N \mapsto \operatorname{Hom}_{eAe}(eA, N)`, unit {name}`IsIdempotentElem.cornerUnitIso` and counit
+{name}`IsIdempotentElem.cornerCounitIso`. -/
 @[expose] noncomputable def cornerEquivalence (hfull : TwoSidedIdeal.span {e} = ⊤) :
     ModuleCat.{max u v} A ≌ ModuleCat.{max u v} he.Corner :=
   .mk' he.cornerFunctor he.cornerCoindFunctor (he.cornerUnitIso hfull) he.cornerCounitIso
@@ -443,16 +451,17 @@ variable (R : Type w) [CommSemiring R] [Algebra R A]
 
 open scoped ModuleCat.Algebra
 
-/-- The corner functor is linear over any commutative semiring `R` over which `A` is an algebra. -/
+/-- The corner functor is linear over any commutative semiring {lean}`R` over which {lean}`A` is an
+algebra. -/
 instance : he.cornerFunctor.{v}.Linear R where
   map_smul f r := ModuleCat.hom_ext (LinearMap.ext fun x ↦ Subtype.ext <|
     (he.coe_cornerFunctor_map_hom_apply (r • f) x).trans
       ((congrArg (algebraMap R A r • ·) (he.coe_cornerFunctor_map_hom_apply f x).symm).trans
         (he.coe_algebraMap_corner_smul r ((he.cornerFunctor.map f).hom x)).symm))
 
-/-- **Morita equivalence with the corner ring of a full idempotent**: for a full idempotent `e`
-of an `R`-algebra `A`, the corner functor `M ↦ eM` is an `R`-linear equivalence between the
-module categories of `A` and of `eAe`. -/
+/-- *Morita equivalence with the corner ring of a full idempotent*: for a full idempotent {lean}`e`
+of an {lean}`R`-algebra {lean}`A`, the corner functor $`M \mapsto eM` is an {lean}`R`-linear equivalence
+between the module categories of {lean}`A` and of $`eAe`. -/
 noncomputable def moritaEquivalenceCorner (hfull : TwoSidedIdeal.span {e} = ⊤) :
     MoritaEquivalence R A he.Corner where
   eqv := he.cornerEquivalence.{u, u} hfull
@@ -463,7 +472,7 @@ theorem moritaEquivalenceCorner_eqv (hfull : TwoSidedIdeal.span {e} = ⊤) :
     (he.moritaEquivalenceCorner R hfull).eqv = he.cornerEquivalence.{u, u} hfull :=
   (rfl)
 
-/-- **A ring is Morita equivalent to the corner ring of any full idempotent.** -/
+/-- *A ring is Morita equivalent to the corner ring of any full idempotent.* -/
 theorem isMoritaEquivalent_corner (hfull : TwoSidedIdeal.span {e} = ⊤) :
     IsMoritaEquivalent R A he.Corner :=
   ⟨⟨he.moritaEquivalenceCorner R hfull⟩⟩
@@ -476,8 +485,8 @@ section RestrictScalars
 
 variable {B : Type*} [Ring B] {e' : B} (he' : IsIdempotentElem e') (f : A →+* B) (h : f e = e')
 
-/-- The component of `IsIdempotentElem.cornerFunctorRestrictScalarsIso` at `M`: both modules have
-the vectors of `M` fixed by `e' = f e` as underlying vectors. -/
+/-- The component of {forward}`IsIdempotentElem.cornerFunctorRestrictScalarsIso` at {lean}`M`: both
+modules have the vectors of {lean}`M` fixed by {lean}`e' = f e` as underlying vectors. -/
 private noncomputable def cornerFunctorRestrictScalarsIsoApp (M : ModuleCat.{v} B) :
     (he'.cornerFunctor ⋙
       ModuleCat.restrictScalars (he.cornerMap he' f.toNonUnitalRingHom h)).obj M ≅
@@ -502,10 +511,10 @@ private noncomputable def cornerFunctorRestrictScalarsIsoApp (M : ModuleCat.{v} 
       map_smul' a x := Subtype.ext
         (congrArg (· • (x.val : M)) (he.val_cornerMap he' f.toNonUnitalRingHom h a)).symm }
 
-/-- **Taking corners commutes with restriction of scalars.** For a ring homomorphism `f` with
-`f e = e'` and a `B`-module `M`, the piece `e'M`, restricted along the corner map
-`eAe →+* e'Be'`, is the piece `eM` of `M` regarded as an `A`-module. Both have the same underlying
-vectors. -/
+/-- *Taking corners commutes with restriction of scalars.* For a ring homomorphism {lean}`f` with
+{lean}`f e = e'` and a {lean}`B`-module $`M`, the piece $`e'M`, restricted along the corner map
+(a ring homomorphism from $`eAe` to $`e'Be'`), is the piece $`eM` of $`M` regarded as an {lean}`A`-module. Both have the same
+underlying vectors. -/
 noncomputable def cornerFunctorRestrictScalarsIso :
     he'.cornerFunctor.{v} ⋙ ModuleCat.restrictScalars (he.cornerMap he' f.toNonUnitalRingHom h) ≅
       ModuleCat.restrictScalars f ⋙ he.cornerFunctor :=
@@ -515,16 +524,17 @@ noncomputable def cornerFunctorRestrictScalarsIso :
         (he.coe_cornerFunctor_map_hom_apply ((ModuleCat.restrictScalars f).map g)
           ((cornerFunctorRestrictScalarsIsoApp he he' f h _).hom x)).symm)
 
-/-- The comparison `IsIdempotentElem.cornerFunctorRestrictScalarsIso` keeps underlying vectors.
-Not `@[simp]`: the types in its left-hand side mention composite functors, which `simp` unfolds. -/
+/-- The comparison {name}`IsIdempotentElem.cornerFunctorRestrictScalarsIso` keeps underlying
+vectors. Not {attr}`@[simp]`: the types in its left-hand side mention composite functors, which
+{tactic}`simp` unfolds. -/
 theorem coe_cornerFunctorRestrictScalarsIso_hom_app_apply (M : ModuleCat.{v} B)
     (x : (he'.cornerFunctor ⋙
       ModuleCat.restrictScalars (he.cornerMap he' f.toNonUnitalRingHom h)).obj M) :
     (((he.cornerFunctorRestrictScalarsIso he' f h).hom.app M).hom x).val = x.val :=
   (rfl)
 
-/-- The inverse comparison of `IsIdempotentElem.cornerFunctorRestrictScalarsIso` keeps underlying
-vectors. Not `@[simp]`, for the same reason. -/
+/-- The inverse comparison of {name}`IsIdempotentElem.cornerFunctorRestrictScalarsIso` keeps
+underlying vectors. Not {attr}`@[simp]`, for the same reason. -/
 theorem coe_cornerFunctorRestrictScalarsIso_inv_app_apply (M : ModuleCat.{v} B)
     (x : (ModuleCat.restrictScalars f ⋙ he.cornerFunctor).obj M) :
     (((he.cornerFunctorRestrictScalarsIso he' f h).inv.app M).hom x).val = x.val :=

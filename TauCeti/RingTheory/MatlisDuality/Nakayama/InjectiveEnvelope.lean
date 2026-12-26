@@ -10,16 +10,18 @@ public import TauCeti.RingTheory.MatlisDuality.Nakayama.Basic
 
 import TauCeti.Algebra.Module.Injective.Envelope.Indecomposable
 
+set_option doc.verso true
+
 /-!
 # Nakayama dualization of a simple module's projective cover
 
-For an Artin algebra, the Nakayama module of the projective cover of a simple module `S` is an
-injective envelope of `S`. Thus the same simple module indexes the projective cover and the
+For an Artin algebra, the Nakayama module of the projective cover of a simple module $`S` is an
+injective envelope of $`S`. Thus the same simple module indexes the projective cover and the
 corresponding indecomposable injective under the Nakayama equivalence.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*,
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_,
   Proposition II.4.6, p. 42.
 -/
 
@@ -36,8 +38,8 @@ variable {R : Type*} [CommRing R] [IsArtinianRing R]
   {ι : R ⧸ Ring.jacobson R →ₗ[R] E} {A : Type*} [Ring A] [Algebra R A] [Module.Finite R A]
   {P S : Type*} [AddCommGroup P] [Module A P] [AddCommGroup S] [Module A S] [IsSimpleModule A S]
 
-/-- If `P` is the projective cover of a simple module `S`, its Nakayama module
-`D_R (Hom_A(P, A))` is the target of an injective envelope of `S`. -/
+/-- If {lean}`P` is the projective cover of a simple module {lean}`S`, its Nakayama module
+$`D_R (\operatorname{Hom}_A(P, A))` is the target of an injective envelope of {lean}`S`. -/
 theorem IsProjectiveCover.exists_isInjectiveEnvelope_nakayama {q : P →ₗ[A] S}
     (hq : IsProjectiveCover q) (hE : IsInjectiveEnvelope ι) :
     ∃ i : S →ₗ[A] MatlisDual R E (Module.Dual A P), IsInjectiveEnvelope i := by

@@ -10,24 +10,28 @@ public import TauCeti.RingTheory.Artinian.LinearMap
 public import TauCeti.RingTheory.MatlisDuality.Artinian
 public import TauCeti.RingTheory.MatlisDuality.Endomorphism
 import TauCeti.Algebra.Module.Dual.Bidual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matlis duality for finitely generated modules
 
-Let `R` be a Noetherian local ring and `E` an injective hull of its residue field.
-The hull and the Matlis dual `Hom_R(M, E)` of every finitely generated `R`-module `M`
-are Artinian, and conversely an `R`-module is finitely generated if and only if `Hom_R(M, E)` is
-Artinian (`TauCeti.IsInjectiveEnvelope.finite_iff_isArtinian_linearMap`), without completeness.
-If `R` is complete, evaluation identifies `M` with its double Matlis dual, and `Hom_R(-, E)` is
-bijective on morphisms into `M`.
-The residue field may be infinite.
+Let $`R` be a Noetherian local ring and $`E` an injective hull of its residue field. The hull and
+the Matlis dual $`\operatorname{Hom}_R(M, E)` of every finitely generated $`R`-module $`M` are
+Artinian, and conversely an $`R`-module is finitely generated if and only if
+$`\operatorname{Hom}_R(M, E)` is Artinian
+({forward}`TauCeti.IsInjectiveEnvelope.finite_iff_isArtinian_linearMap`), without completeness. If
+$`R` is complete, evaluation identifies $`M` with its double Matlis dual, and
+$`\operatorname{Hom}_R(-, E)` is bijective on morphisms into $`M`. The residue field may be
+infinite.
 
-Completeness identifies the existing endomorphism algebra `End_R(E) ≅ R̂` with `R`.
-Surjectivity of evaluation then follows from finite free covers and injectivity of `E`;
-injectivity follows from the cogenerator property. Artinianness of the hull follows from
-the annihilator embedding and Noetherianity of its endomorphisms over the completion;
-the dual of a finite module embeds in a finite power of the hull, while an Artinian dual forces
-the module to be Noetherian by the annihilator embedding and hence finitely generated.
+Completeness identifies the existing endomorphism algebra $`\operatorname{End}_R(E) \cong \hat{R}`
+with $`R`. Surjectivity of evaluation then follows from finite free covers and injectivity of $`E`;
+injectivity follows from the cogenerator property. Artinianness of the hull follows from the
+annihilator embedding and Noetherianity of its endomorphisms over the completion; the dual of a
+finite module embeds in a finite power of the hull, while an Artinian dual forces the module to be
+Noetherian by the annihilator embedding and hence finitely generated.
 
 ## References
 
@@ -62,8 +66,8 @@ theorem isArtinian_linearMap_of_finite (M : Type w) [AddCommGroup M] [Module R M
   have := hι.isArtinian
   TauCeti.isArtinian_linearMap_of_finite M
 
-/-- Over a Noetherian local ring, an `R`-module is finitely generated if and only if its Matlis
-dual is Artinian. Completeness of `R` is not required. -/
+/-- Over a Noetherian local ring, an {lean}`R`-module is finitely generated if and only if its
+Matlis dual is Artinian. Completeness of {lean}`R` is not required. -/
 theorem finite_iff_isArtinian_linearMap (M : Type w) [AddCommGroup M] [Module R M] :
     Module.Finite R M ↔ IsArtinian R (M →ₗ[R] E) := by
   refine ⟨fun _ ↦ hι.isArtinian_linearMap_of_finite M, fun _ ↦ ?_⟩

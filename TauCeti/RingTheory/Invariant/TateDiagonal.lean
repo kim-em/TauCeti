@@ -18,77 +18,94 @@ import TauCeti.Algebra.BigOperators.Finset.Periodic
 import TauCeti.Data.ZMod.FinEquiv
 import TauCeti.Data.ZMod.Periodic
 import TauCeti.Data.ZMod.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Tate diagonal of a ring with an automorphism of prime period, and Tate characters
 
-Let `σ` be a ring automorphism of a commutative ring `A` and `p` a natural number. The cyclic
-transfer and cyclic norm of `a : A` are
-`Tr a = a + σ a + ⋯ + σ^(p-1) a` and `Nm a = a * σ a * ⋯ * σ^(p-1) a`.
-When `σ ^ p = 1` both take values in the fixed subring `A^σ`, here Mathlib's equalizer
-`(σ : A →+* A).eqLocus (RingHom.id A)`, and the transfer values form an ideal of `A^σ`, the
-transfer ideal.
+Let $`\sigma` be a ring automorphism of a commutative ring $`A` and $`p` a natural number. The
+cyclic transfer and cyclic norm of $`a : A` are
+$`\operatorname{Tr} a = a + \sigma a + \cdots + \sigma^{p-1} a` and
+$`\operatorname{Nm} a = a \cdot \sigma a \cdots \sigma^{p-1} a`. When $`\sigma^p = 1` both take
+values in the fixed subring $`A^{\sigma}`, here Mathlib's equalizer
+{name}`RingHom.eqLocus` of $`\sigma` and {name}`RingHom.id`, and the transfer values form an ideal
+of $`A^{\sigma}`, the transfer ideal.
 
-The norm is multiplicative but not additive. The main result is that, for `p` prime, its
-additive defect `Nm (a + b) - Nm a - Nm b` is a transfer. Expanding the product gives one term
-for each function `ZMod p → Bool` recording which factors come from `a`. The two constant
-functions give `Nm a` and `Nm b`. Rotation by `ZMod p` acts freely on the other functions, as
-`p` is prime, and the terms over each orbit sum to a transfer. Hence `a ↦ [Nm a]` is a unital ring
-homomorphism `A → A^σ / Tr(A)`, the Tate diagonal, and it is the unique ring homomorphism with
-these values. No characteristic hypothesis on `A` is needed: `p` lies in the transfer ideal,
-since `p * b = Tr b` for every fixed `b`, so the quotient is an `𝔽_p`-algebra, possibly zero.
+The norm is multiplicative but not additive. The main result is that, for $`p` prime, its additive
+defect $`\operatorname{Nm} (a + b) - \operatorname{Nm} a - \operatorname{Nm} b` is a transfer.
+Expanding the product gives one term for each function {forward_lean}`ZMod p → Bool` recording which
+factors come from $`a`. The two constant functions give $`\operatorname{Nm} a` and
+$`\operatorname{Nm} b`. Rotation by {forward_lean}`ZMod p` acts freely on the other functions, as
+$`p` is prime, and the terms over each orbit sum to a transfer. Hence
+$`a \mapsto [\operatorname{Nm} a]` is a unital ring homomorphism
+$`A \to A^{\sigma} / \operatorname{Tr}(A)`, the Tate diagonal, and it is the unique ring
+homomorphism with these values. No characteristic hypothesis on $`A` is needed: $`p` lies in the
+transfer ideal, since $`p \cdot b = \operatorname{Tr} b` for every fixed $`b`, so the quotient is an
+$`\mathbb{F}_p`-algebra, possibly zero.
 
-For trivial `σ` the Tate diagonal is `a ↦ a ^ p` modulo `p`. For complex conjugation on `ℤ[i]`
-and `p = 2` the fixed subring is `ℤ`, the transfer ideal is `2ℤ`, and the Tate diagonal sends
-`a + b i` to `a² + b² ≡ a + b mod 2`.
+For trivial $`\sigma` the Tate diagonal is $`a \mapsto a^p` modulo $`p`. For complex conjugation on
+$`\mathbb{Z}[i]` and $`p = 2` the fixed subring is $`\mathbb{Z}`, the transfer ideal is
+$`2\mathbb{Z}`, and the Tate diagonal sends $`a + b i` to $`a^2 + b^2 \equiv a + b \bmod 2`.
 
-The Tate diagonal controls characters. Let `κ` be a perfect ring of characteristic `p`, and `S`
-a subring of `A^σ` containing every norm and transfer. A ring homomorphism `χ : S →+* κ` killing
-transfers extends to `A` by `a ↦ (χ (Nm a))^(1/p)`. If `κ` is a domain this is the only
-extension: any extension kills transfers, so its `p` translates by powers of `σ` sum to zero, and
-Dedekind's linear independence of characters forces it to be invariant under `σ`. For `S = A^σ`
-this gives a bijection between the `σ`-invariant characters of `A` and the characters of
-`A^σ / Tr(A)`, inverse to restriction.
+The Tate diagonal controls characters. Let $`\kappa` be a perfect ring of characteristic $`p`, and
+$`S` a subring of $`A^{\sigma}` containing every norm and transfer. A ring homomorphism $`\chi` from
+$`S` to $`\kappa` killing transfers extends to $`A` by
+$`a \mapsto (\chi(\operatorname{Nm} a))^{1/p}`. If $`\kappa` is a domain this is the only extension:
+any extension kills transfers, so its $`p` translates by powers of $`\sigma` sum to zero, and
+Dedekind's linear independence of characters forces it to be invariant under $`\sigma`. For
+$`S = A^{\sigma}` this gives a bijection between the $`\sigma`-invariant characters of $`A` and the
+characters of $`A^{\sigma} / \operatorname{Tr}(A)`, inverse to restriction.
 
 ## Main definitions
 
-* `RingEquiv.cyclicTransfer σ p`: the additive map `a ↦ ∑ i < p, σ^i a`, the cyclic norm
-  `AddEquiv.cyclicNormHom` of the underlying additive automorphism.
-* `RingEquiv.cyclicNorm σ p`: the multiplicative map `a ↦ ∏ i < p, σ^i a`, the twisted norm
-  `MonoidHom.twistedNorm` of `σ` bundled as a monoid homomorphism.
-* `RingEquiv.transferIdeal σ p`: the ideal of the fixed subring generated by transfers.
-* `RingEquiv.tateDiagonal σ hσ`: for `p` prime and `σ ^ p = 1`, the ring homomorphism
-  `A → A^σ / Tr(A)` sending `a` to the class of `Nm a`.
-* `RingHom.tateQuotientMap`: the map of invariants modulo transfers induced by an equivariant
-  ring homomorphism.
-* `RingEquiv.tateCharacterExtension σ hσ hNorm hTransfer χ hχ`: the ring homomorphism
-  `a ↦ (χ (Nm a))^(1/p)` extending a transfer-killing character `χ` to `A`, with its
-  `R`-algebra form `RingEquiv.tateCharacterAlgExtension` for an `R`-linear character.
-* `RingEquiv.tateQuotientRingHomEquiv σ hσ`: the bijection between `σ`-invariant ring
-  homomorphisms `A →+* κ` and ring homomorphisms `A^σ / Tr(A) →+* κ`.
+* {forward}`RingEquiv.cyclicTransfer` of $`\sigma` and $`p`: the additive map
+  $`a \mapsto \sum_{i < p} \sigma^i a`, the cyclic norm
+  {name}`AddEquiv.cyclicNormHom` of the underlying additive automorphism.
+* {forward}`RingEquiv.cyclicNorm` of $`\sigma` and $`p`: the multiplicative map
+  $`a \mapsto \prod_{i < p} \sigma^i a`, the twisted norm
+  {name}`MonoidHom.twistedNorm` of $`\sigma` bundled as a monoid homomorphism.
+* {forward}`RingEquiv.transferIdeal` of $`\sigma` and $`p`: the ideal of the fixed subring
+  generated by transfers.
+* {forward}`RingEquiv.tateDiagonal` of $`\sigma`: for $`p` prime and $`\sigma^p = 1`, the ring
+  homomorphism $`A \to A^{\sigma} / \operatorname{Tr}(A)` sending $`a` to the class of
+  $`\operatorname{Nm} a`.
+* {forward}`RingHom.tateQuotientMap`: the map of invariants modulo transfers induced by an
+  equivariant ring homomorphism.
+* {forward}`RingEquiv.tateCharacterExtension` of $`\sigma` and $`\chi`: the ring homomorphism
+  $`a \mapsto (\chi(\operatorname{Nm} a))^{1/p}` extending a transfer-killing character $`\chi` to
+  $`A`, with its $`R`-algebra form {forward}`RingEquiv.tateCharacterAlgExtension` for an $`R`-linear
+  character.
+* {forward}`RingEquiv.tateQuotientRingHomEquiv` of $`\sigma`: the bijection between
+  $`\sigma`-invariant ring homomorphisms from $`A` to $`\kappa` and ring homomorphisms from
+  $`A^{\sigma} / \operatorname{Tr}(A)` to $`\kappa`.
 
 ## Main results
 
-* `RingEquiv.exists_cyclicNorm_add_eq`: for `p` prime and `σ ^ p = 1`,
-  `Nm (a + b) = Nm a + Nm b + Tr c` for some `c`.
-* `RingEquiv.mem_ker_cyclicRep_applyAsHom_sub_iff`, `RingEquiv.mem_range_cyclicRep_norm_iff`:
-  in the cyclic representation `AddEquiv.cyclicRep` of `σ`, the fixed points of the generator
-  are the fixed subring, and the norms are the transfers.
-* `RingEquiv.mem_transferIdeal_iff`: the transfer ideal is exactly the set of transfers.
-* `RingEquiv.existsUnique_ringHom_mk_cyclicNorm`: the Tate diagonal is the unique ring
-  homomorphism `A → A^σ / Tr(A)` sending `a` to the class of `Nm a`.
-* `RingHom.tateQuotientMap_tateDiagonal`: equivariant ring homomorphisms commute with the Tate
-  diagonal.
-* `RingHom.map_apply_eq_of_map_cyclicTransfer_eq_zero`: for `p` prime and `σ ^ p = 1`, a ring
-  homomorphism to a domain killing every transfer is invariant under `σ`.
-* `RingEquiv.existsUnique_ringHom_apply_coe_eq`: a transfer-killing character of `S` with
-  values in a perfect domain of characteristic `p` extends uniquely to `A`.
+* {forward}`RingEquiv.exists_cyclicNorm_add_eq`: for $`p` prime and $`\sigma^p = 1`,
+  $`\operatorname{Nm} (a + b) = \operatorname{Nm} a + \operatorname{Nm} b + \operatorname{Tr} c` for
+  some $`c`.
+* {forward}`RingEquiv.mem_ker_cyclicRep_applyAsHom_sub_iff`,
+  {forward}`RingEquiv.mem_range_cyclicRep_norm_iff`: in the cyclic representation
+  {name}`AddEquiv.cyclicRep` of $`\sigma`, the fixed points of the generator are the fixed subring,
+  and the norms are the transfers.
+* {forward}`RingEquiv.mem_transferIdeal_iff`: the transfer ideal is exactly the set of transfers.
+* {forward}`RingEquiv.existsUnique_ringHom_mk_cyclicNorm`: the Tate diagonal is the unique ring
+  homomorphism $`A \to A^{\sigma} / \operatorname{Tr}(A)` sending $`a` to the class of
+  $`\operatorname{Nm} a`.
+* {forward}`RingHom.tateQuotientMap_tateDiagonal`: equivariant ring homomorphisms commute with the
+  Tate diagonal.
+* {forward}`RingHom.map_apply_eq_of_map_cyclicTransfer_eq_zero`: for $`p` prime and $`\sigma^p = 1`,
+  a ring homomorphism to a domain killing every transfer is invariant under $`\sigma`.
+* {forward}`RingEquiv.existsUnique_ringHom_apply_coe_eq`: a transfer-killing character of $`S` with
+  values in a perfect domain of characteristic $`p` extends uniquely to $`A`.
 
 ## References
 
-* T. Feng, *Smith theory and cyclic base change functoriality*, Forum Math. Pi **12** (2024),
+* T. Feng, _Smith theory and cyclic base change functoriality_, Forum Math. Pi *12* (2024),
   e1, Definition 5.14, Lemma 5.15 and display (5.20).
-* D. Treumann and A. Venkatesh, *Functoriality, Smith theory, and the Brauer homomorphism*,
+* D. Treumann and A. Venkatesh, _Functoriality, Smith theory, and the Brauer homomorphism_,
   Ann. of Math. (2016), §3.4, display (3.4.1).
 -/
 
@@ -100,23 +117,25 @@ namespace RingEquiv
 
 variable {A : Type*} [CommRing A] (σ : A ≃+* A) (p : ℕ)
 
-/-- The cyclic transfer `a ↦ a + σ a + ⋯ + σ^(p-1) a` over exactly `p` iterates of `σ`: the
-additive cyclic norm `AddEquiv.cyclicNormHom` of `σ` viewed as an additive automorphism. Its
-values are fixed by `σ` when `σ ^ p = 1` (`RingEquiv.apply_cyclicTransfer`). -/
+/-- The cyclic transfer $`a \mapsto a + \sigma a + \cdots + \sigma^{p-1} a` over exactly {lean}`p`
+iterates of {lean}`σ`: the additive cyclic norm {name}`AddEquiv.cyclicNormHom` of {lean}`σ` viewed
+as an additive automorphism. Its values are fixed by {lean}`σ` when $`\sigma^p = 1`
+({forward}`RingEquiv.apply_cyclicTransfer`). -/
 def cyclicTransfer : A →+ A :=
   σ.toAddEquiv.cyclicNormHom p
 
 theorem cyclicTransfer_apply (a : A) : σ.cyclicTransfer p a = ∑ i ∈ range p, (σ ^ i) a := by
   simp [cyclicTransfer, AddEquiv.partialNorm_def, RingAut.coe_pow]
 
-/-- The `i`-th power of `σ` viewed as a ring endomorphism agrees with its `i`-th power as a
-ring automorphism. -/
+/-- The {lean}`i`-th power of {lean}`σ` viewed as a ring endomorphism agrees with its {lean}`i`-th
+power as a ring automorphism. -/
 private theorem toRingHom_pow_apply (i : ℕ) (a : A) : ((σ : A →+* A) ^ i) a = (σ ^ i) a := by
   simp [RingHom.coe_pow, RingAut.coe_pow]
 
-/-- The cyclic norm `a ↦ a * σ a * ⋯ * σ^(p-1) a` over exactly `p` iterates of `σ`: the twisted
-norm `MonoidHom.twistedNorm` of `σ`, which is multiplicative as `A` is commutative. Its values
-are fixed by `σ` when `σ ^ p = 1` (`RingEquiv.apply_cyclicNorm`). -/
+/-- The cyclic norm $`a \mapsto a \cdot \sigma a \cdots \sigma^{p-1} a` over exactly {lean}`p`
+iterates of {lean}`σ`: the twisted norm {name}`MonoidHom.twistedNorm` of {lean}`σ`, which is
+multiplicative as {lean}`A` is commutative. Its values are fixed by {lean}`σ` when $`\sigma^p = 1`
+({forward}`RingEquiv.apply_cyclicNorm`). -/
 def cyclicNorm : A →* A where
   toFun := MonoidHom.twistedNorm ((σ : A →+* A) : A →* A) p
   map_one' := by simp
@@ -131,42 +150,43 @@ theorem cyclicNorm_apply (a : A) : σ.cyclicNorm p a = ∏ i ∈ range p, (σ ^ 
 
 variable {σ p}
 
-/-- On a fixed element `b`, the transfer is `p * b`. -/
+/-- On a fixed element {lean}`b`, the transfer is $`p \cdot b`. -/
 theorem cyclicTransfer_of_apply_eq {b : A} (hb : σ b = b) : σ.cyclicTransfer p b = p * b := by
   simp [cyclicTransfer_apply, RingAut.coe_pow, Function.iterate_fixed hb]
 
-/-- The transfer of `1` is `p`. -/
+/-- The transfer of $`1` is {lean}`p`. -/
 @[simp]
 theorem cyclicTransfer_one : σ.cyclicTransfer p 1 = p := by
   simpa using cyclicTransfer_of_apply_eq (σ := σ) (p := p) (map_one σ)
 
-/-- On a fixed element `b`, the norm is `b ^ p`. -/
+/-- On a fixed element {lean}`b`, the norm is $`b^p`. -/
 theorem cyclicNorm_of_apply_eq {b : A} (hb : σ b = b) : σ.cyclicNorm p b = b ^ p := by
   simp [cyclicNorm_apply, RingAut.coe_pow, Function.iterate_fixed hb]
 
-/-- For `p ≠ 0` the norm of `0` is `0`; for `p = 0` it is the empty product `1`. -/
+/-- For $`p \ne 0` the norm of $`0` is $`0`; for $`p = 0` it is the empty product $`1`. -/
 @[simp]
 theorem cyclicNorm_zero [NeZero p] : σ.cyclicNorm p 0 = 0 := by
   rw [cyclicNorm_apply]
   exact prod_eq_zero (mem_range.2 (Nat.pos_of_neZero p)) (map_zero _)
 
-/-- The transfer is linear over fixed elements: `Tr (b * a) = b * Tr a` when `σ b = b`. -/
+/-- The transfer is linear over fixed elements:
+$`\operatorname{Tr} (b \cdot a) = b \cdot \operatorname{Tr} a` when {lean}`σ b = b`. -/
 theorem cyclicTransfer_mul_of_apply_eq {b : A} (hb : σ b = b) (a : A) :
     σ.cyclicTransfer p (b * a) = b * σ.cyclicTransfer p a := by
   simp [cyclicTransfer_apply, mul_sum, RingAut.coe_pow, Function.iterate_fixed hb]
 
-/-- The norm is `p`-semilinear over fixed elements: `Nm (b * a) = b ^ p * Nm a` when
-`σ b = b`. -/
+/-- The norm is {lean}`p`-semilinear over fixed elements:
+$`\operatorname{Nm} (b \cdot a) = b^p \cdot \operatorname{Nm} a` when {lean}`σ b = b`. -/
 theorem cyclicNorm_mul_of_apply_eq {b : A} (hb : σ b = b) (a : A) :
     σ.cyclicNorm p (b * a) = b ^ p * σ.cyclicNorm p a := by
   rw [map_mul, cyclicNorm_of_apply_eq hb]
 
-/-- If `σ ^ p = 1`, the underlying additive automorphism of `σ` has `p`-th iterate the identity,
-so it defines a cyclic representation of `C_p` (`AddEquiv.cyclicRep`). -/
+/-- If $`\sigma^p = 1`, the underlying additive automorphism of {lean}`σ` has {lean}`p`-th iterate
+the identity, so it defines a cyclic representation of $`C_p` ({name}`AddEquiv.cyclicRep`). -/
 theorem iterate_toAddEquiv_eq_id (hσ : σ ^ p = 1) : (⇑(σ : A ≃+ A))^[p] = id := by
   simpa [← RingAut.coe_pow] using congrArg DFunLike.coe hσ
 
-/-- If `σ ^ p = 1`, every transfer is fixed by `σ`. -/
+/-- If $`\sigma^p = 1`, every transfer is fixed by {lean}`σ`. -/
 theorem apply_cyclicTransfer (hσ : σ ^ p = 1) (a : A) :
     σ (σ.cyclicTransfer p a) = σ.cyclicTransfer p a := by
   have h := DFunLike.congr_fun
@@ -174,7 +194,7 @@ theorem apply_cyclicTransfer (hσ : σ ^ p = 1) (a : A) :
   symm
   simpa [cyclicTransfer, AddEquiv.oneSubPow_apply, sub_eq_zero] using h
 
-/-- If `σ ^ p = 1`, every norm is fixed by `σ`. -/
+/-- If $`\sigma^p = 1`, every norm is fixed by {lean}`σ`. -/
 theorem apply_cyclicNorm (hσ : σ ^ p = 1) (a : A) :
     σ (σ.cyclicNorm p a) = σ.cyclicNorm p a := by
   have hσ' : (σ : A →+* A) ^ p = 1 :=
@@ -198,15 +218,16 @@ open CategoryTheory Rep
 
 variable [NeZero p]
 
-/-- The fixed points of the generator of `C_p` in the cyclic representation of `σ` are the fixed
-subring of `σ`. -/
+/-- The fixed points of the generator of $`C_p` in the cyclic representation of {lean}`σ` are the
+fixed subring of {lean}`σ`. -/
 theorem mem_ker_cyclicRep_applyAsHom_sub_iff (hσ : σ ^ p = 1) (a : A) :
     a ∈ LinearMap.ker (applyAsHom ((σ : A ≃+ A).cyclicRep (iterate_toAddEquiv_eq_id hσ))
       (.ofAdd 1) - 𝟙 _).hom.toLinearMap ↔ a ∈ (σ : A →+* A).eqLocus (RingHom.id A) := by
   rw [AddEquiv.mem_ker_cyclicRep_applyAsHom_sub_iff, RingHom.mem_eqLocus]
   simp
 
-/-- The image of the norm of the cyclic representation of `σ` consists of the cyclic transfers. -/
+/-- The image of the norm of the cyclic representation of {lean}`σ` consists of the cyclic
+transfers. -/
 theorem mem_range_cyclicRep_norm_iff (hσ : σ ^ p = 1) (a : A) :
     a ∈ LinearMap.range
         ((σ : A ≃+ A).cyclicRep (iterate_toAddEquiv_eq_id hσ)).norm.asHom.hom.toLinearMap ↔
@@ -221,12 +242,12 @@ end CyclicRep
 section NormAdd
 
 variable (σ) in
-/-- The term of the expansion of `Nm (a + b)` indexed by `x : ZMod p → Bool`: its `i`-th factor
-is `σ^i a` when `x i` holds and `σ^i b` otherwise. -/
+/-- The term of the expansion of $`\operatorname{Nm} (a + b)` indexed by {lean}`x : ZMod p → Bool`:
+its $`i`-th factor is $`\sigma^i a` when $`x(i)` holds and $`\sigma^i b` otherwise. -/
 private def normTerm [NeZero p] (a b : A) (x : ZMod p → Bool) : A :=
   ∏ i, (σ ^ i.val) (bif x i then a else b)
 
-/-- Rotating the index function by `c` applies `σ^c` to the term. -/
+/-- Rotating the index function by {lean}`c` applies $`\sigma^c` to the term. -/
 private theorem normTerm_rotate [NeZero p] (hσ : σ ^ p = 1) (a b : A) (c : ZMod p)
     (x : ZMod p → Bool) :
     normTerm σ a b (fun i ↦ x (i - c)) = (σ ^ c.val) (normTerm σ a b x) := by
@@ -235,11 +256,11 @@ private theorem normTerm_rotate [NeZero p] (hσ : σ ^ p = 1) (a b : A) (c : ZMo
   simp only [Equiv.coe_addRight, add_sub_cancel_right, TauCeti.pow_val_add hσ,
     pow_mul_comm σ i.val, RingAut.mul_apply]
 
-/-- The nonconstant functions `ZMod p → Bool`. -/
+/-- The nonconstant functions {lean}`ZMod p → Bool`. -/
 private abbrev nonconst (p : ℕ) [NeZero p] : Finset (ZMod p → Bool) :=
   (univ.erase fun _ ↦ true).erase fun _ ↦ false
 
-/-- The rotation orbit of `x`. -/
+/-- The rotation orbit of {lean}`x`. -/
 private def orbit [NeZero p] (x : ZMod p → Bool) : Finset (ZMod p → Bool) :=
   univ.image fun c i ↦ x (i - c)
 
@@ -252,7 +273,7 @@ private theorem exists_apply_ne [NeZero p] {x : ZMod p → Bool} (hx : x ∈ non
   · exact hx.1 (funext fun i ↦ (h i 0).trans h0)
   · exact hx.2 (funext fun i ↦ (h i 0).trans h0)
 
-/-- The fibre of `orbit` through a nonconstant function is its orbit. -/
+/-- The fibre of {name}`orbit` through a nonconstant function is its orbit. -/
 private theorem filter_orbit_eq [Fact p.Prime] {x₀ : ZMod p → Bool} (hx₀ : x₀ ∈ nonconst p) :
     {x ∈ nonconst p | orbit x = orbit x₀} = orbit x₀ := by
   refine Finset.ext fun x ↦ ?_
@@ -287,8 +308,9 @@ private theorem sum_nonconst_mem_mrange [Fact p.Prime] (hσ : σ ^ p = 1) (a b :
   simp_rw [normTerm_rotate hσ]
   exact ⟨normTerm σ a b x₀, by rw [cyclicTransfer_apply, ← ZMod.sum_val_eq_sum_range]⟩
 
-/-- For `p` prime and `σ ^ p = 1`, the additive defect of the cyclic norm is a transfer:
-`Nm (a + b) = Nm a + Nm b + Tr c` for some `c`. -/
+/-- For {lean}`p` prime and $`\sigma^p = 1`, the additive defect of the cyclic norm is a transfer:
+$`\operatorname{Nm} (a + b) = \operatorname{Nm} a + \operatorname{Nm} b + \operatorname{Tr} c` for
+some $`c`. -/
 theorem exists_cyclicNorm_add_eq [Fact p.Prime] (hσ : σ ^ p = 1) (a b : A) :
     ∃ c, σ.cyclicNorm p (a + b) =
       σ.cyclicNorm p a + σ.cyclicNorm p b + σ.cyclicTransfer p c := by
@@ -311,7 +333,7 @@ end NormAdd
 
 variable (σ p) in
 /-- The transfer ideal: the ideal of the fixed subring generated by the transfers. It consists
-exactly of the transfers (`RingEquiv.mem_transferIdeal_iff`). -/
+exactly of the transfers ({forward}`RingEquiv.mem_transferIdeal_iff`). -/
 def transferIdeal : Ideal ((σ : A →+* A).eqLocus (RingHom.id A)) :=
   Ideal.span {b | ∃ a, (b : A) = σ.cyclicTransfer p a}
 
@@ -330,8 +352,8 @@ theorem mem_transferIdeal_iff {b : (σ : A →+* A).eqLocus (RingHom.id A)} :
     obtain ⟨a, ha⟩ := hx
     exact ⟨r * a, by simp [cyclicTransfer_mul_of_apply_eq (RingHom.mem_eqLocus.1 r.property), ha]⟩
 
-/-- The transfer ideal contains `p = Tr 1`, so the quotient by it has characteristic dividing
-`p`. -/
+/-- The transfer ideal contains $`p = \operatorname{Tr} 1`, so the quotient by it has characteristic
+dividing {lean}`p`. -/
 theorem natCast_mem_transferIdeal : (p : (σ : A →+* A).eqLocus (RingHom.id A)) ∈
     σ.transferIdeal p :=
   mem_transferIdeal_iff.2 ⟨1, by simp⟩
@@ -339,8 +361,8 @@ theorem natCast_mem_transferIdeal : (p : (σ : A →+* A).eqLocus (RingHom.id A)
 /-! ### The Tate diagonal -/
 
 variable (σ) in
-/-- The Tate diagonal: for `p` prime and `σ ^ p = 1`, the ring homomorphism from `A` to the
-fixed subring modulo transfers sending `a` to the class of `Nm a`. -/
+/-- The Tate diagonal: for {lean}`p` prime and $`\sigma^p = 1`, the ring homomorphism from {lean}`A`
+to the fixed subring modulo transfers sending $`a` to the class of $`\operatorname{Nm} a`. -/
 def tateDiagonal [Fact p.Prime] (hσ : σ ^ p = 1) :
     A →+* (σ : A →+* A).eqLocus (RingHom.id A) ⧸ σ.transferIdeal p where
   toFun a := Ideal.Quotient.mk _ ⟨σ.cyclicNorm p a, cyclicNorm_mem_eqLocus hσ a⟩
@@ -362,15 +384,16 @@ theorem tateDiagonal_apply [Fact p.Prime] (hσ : σ ^ p = 1) (a : A) :
     σ.tateDiagonal hσ a = Ideal.Quotient.mk _ ⟨σ.cyclicNorm p a, cyclicNorm_mem_eqLocus hσ a⟩ :=
   (rfl)
 
-/-- On a fixed element `b`, the Tate diagonal is the `p`-th power of the class of `b`. -/
+/-- On a fixed element {lean}`b`, the Tate diagonal is the {lean}`p`-th power of the class of
+{lean}`b`. -/
 theorem tateDiagonal_of_apply_eq [Fact p.Prime] (hσ : σ ^ p = 1) {b : A} (hb : σ b = b) :
     σ.tateDiagonal hσ b = Ideal.Quotient.mk _ ⟨b, RingHom.mem_eqLocus.2 hb⟩ ^ p := by
   rw [tateDiagonal_apply, ← map_pow]
   congr 1
   exact Subtype.ext <| by rw [SubmonoidClass.coe_pow]; exact cyclicNorm_of_apply_eq hb
 
-/-- The Tate diagonal is the unique ring homomorphism from `A` to the fixed subring modulo
-transfers sending `a` to the class of `Nm a`. -/
+/-- The Tate diagonal is the unique ring homomorphism from {lean}`A` to the fixed subring modulo
+transfers sending $`a` to the class of $`\operatorname{Nm} a`. -/
 theorem existsUnique_ringHom_mk_cyclicNorm [Fact p.Prime] (hσ : σ ^ p = 1) :
     ∃! δ : A →+* (σ : A →+* A).eqLocus (RingHom.id A) ⧸ σ.transferIdeal p,
       ∀ a, δ a = Ideal.Quotient.mk _ ⟨σ.cyclicNorm p a, cyclicNorm_mem_eqLocus hσ a⟩ :=
@@ -410,8 +433,8 @@ theorem transferIdeal_le_comap :
   obtain ⟨a, ha⟩ := RingEquiv.mem_transferIdeal_iff.1 hb
   exact RingEquiv.mem_transferIdeal_iff.2 ⟨f a, by simp [← ha, f.map_cyclicTransfer hf]⟩
 
-/-- A ring homomorphism `f` with `f ∘ σ = τ ∘ f` induces a ring homomorphism between the fixed
-subrings modulo transfers. -/
+/-- A ring homomorphism {lean}`f` with $`f \circ \sigma = \tau \circ f` induces a ring homomorphism
+between the fixed subrings modulo transfers. -/
 def tateQuotientMap :
     (σ : A →+* A).eqLocus (RingHom.id A) ⧸ σ.transferIdeal p →+*
       (τ : B →+* B).eqLocus (RingHom.id B) ⧸ τ.transferIdeal p :=
@@ -438,20 +461,22 @@ namespace RingHom
 
 variable {A B : Type*} [CommRing A] [CommRing B] {σ : A ≃+* A} {p : ℕ} {ψ : A →+* B}
 
-/-- A ring homomorphism invariant under `σ` sends a transfer to `p` times its value. -/
+/-- A ring homomorphism invariant under {lean}`σ` sends a transfer to {lean}`p` times its value. -/
 theorem map_cyclicTransfer_of_map_apply_eq (hψ : ∀ a, ψ (σ a) = ψ a) (a : A) :
     ψ (σ.cyclicTransfer p a) = p * ψ a := by
   rw [ψ.map_cyclicTransfer (τ := RingEquiv.refl B) hψ, RingEquiv.cyclicTransfer_of_apply_eq rfl]
 
-/-- A ring homomorphism invariant under `σ` sends a norm to the `p`-th power of its value. -/
+/-- A ring homomorphism invariant under {lean}`σ` sends a norm to the {lean}`p`-th power of its
+value. -/
 theorem map_cyclicNorm_of_map_apply_eq (hψ : ∀ a, ψ (σ a) = ψ a) (a : A) :
     ψ (σ.cyclicNorm p a) = ψ a ^ p := by
   rw [ψ.map_cyclicNorm (τ := RingEquiv.refl B) hψ, RingEquiv.cyclicNorm_of_apply_eq rfl]
 
-/-- For `p` prime and `σ ^ p = 1`, a ring homomorphism to a domain that kills every transfer is
-invariant under `σ`. Otherwise the characters `ψ ∘ σ ^ i` for `i < p` would be pairwise
-distinct, since a single coincidence among them makes them all equal as `p` is prime, and their
-sum `ψ ∘ Tr = 0` would contradict Dedekind's linear independence of characters. -/
+/-- For {lean}`p` prime and $`\sigma^p = 1`, a ring homomorphism to a domain that kills every
+transfer is invariant under {lean}`σ`. Otherwise the characters $`\psi \circ \sigma^i` for $`i < p`
+would be pairwise distinct, since a single coincidence among them makes them all equal as {lean}`p`
+is prime, and their sum $`\psi \circ \operatorname{Tr} = 0` would contradict Dedekind's linear
+independence of characters. -/
 theorem map_apply_eq_of_map_cyclicTransfer_eq_zero [IsDomain B] [Fact p.Prime]
     (hσ : σ ^ p = 1) (hψ : ∀ a, ψ (σ.cyclicTransfer p a) = 0) (a : A) : ψ (σ a) = ψ a := by
   -- The characters `ψ ∘ σ ^ c` for `c : ZMod p`, which sum to `ψ ∘ Tr = 0`.
@@ -477,7 +502,8 @@ namespace RingEquiv
 
 variable {A κ : Type*} [CommRing A] [CommRing κ] {σ : A ≃+* A} {p : ℕ}
 
-/-- The Tate diagonal is invariant under `σ`: the norm of `σ a` is the norm of `a`. -/
+/-- The Tate diagonal is invariant under {lean}`σ`: the norm of {lean}`σ a` is the norm of
+{lean}`a`. -/
 @[simp]
 theorem tateDiagonal_apply_self [Fact p.Prime] (hσ : σ ^ p = 1) (a : A) :
     σ.tateDiagonal hσ (σ a) = σ.tateDiagonal hσ a := by
@@ -487,7 +513,7 @@ theorem tateDiagonal_apply_self [Fact p.Prime] (hσ : σ ^ p = 1) (a : A) :
   rw [RingHom.coe_coe] at h
   rw [← h, apply_cyclicNorm hσ]
 
-/-- The Tate diagonal is invariant under `σ`, as an equation of ring homomorphisms. -/
+/-- The Tate diagonal is invariant under {lean}`σ`, as an equation of ring homomorphisms. -/
 @[simp]
 theorem tateDiagonal_comp_self [Fact p.Prime] (hσ : σ ^ p = 1) :
     (σ.tateDiagonal hσ).comp (σ : A →+* A) = σ.tateDiagonal hσ :=
@@ -500,12 +526,13 @@ section Extension
 variable [Fact p.Prime] [CharP κ p] [PerfectRing κ p] {S : Subring A}
 
 variable (σ) in
-/-- The extension of a Tate character: for `p` prime and `σ ^ p = 1`, a subring `S` of `A`
-containing every norm and transfer, and a ring homomorphism `χ : S →+* κ` to a perfect ring of
-characteristic `p` killing transfers, the ring homomorphism `A →+* κ` sending `a` to the `p`-th
-root of `χ (Nm a)`. It is additive as the additive defect of the norm is a transfer. When `S` is
-fixed by `σ` it extends `χ` (`RingEquiv.tateCharacterExtension_apply_coe`), and when `κ` is
-moreover a domain it is the only extension (`RingEquiv.eq_tateCharacterExtension`). -/
+/-- The extension of a Tate character: for {lean}`p` prime and $`\sigma^p = 1`, a subring {lean}`S`
+of {lean}`A` containing every norm and transfer, and a ring homomorphism {lean}`χ : S →+* κ` to a
+perfect ring of characteristic {lean}`p` killing transfers, the ring homomorphism {lean}`A →+* κ`
+sending $`a` to the {lean}`p`-th root of $`\chi(\operatorname{Nm} a)`. It is additive as the
+additive defect of the norm is a transfer. When {lean}`S` is fixed by {lean}`σ` it extends {lean}`χ`
+({forward}`RingEquiv.tateCharacterExtension_apply_coe`), and when {lean}`κ` is moreover a domain it
+is the only extension ({forward}`RingEquiv.eq_tateCharacterExtension`). -/
 noncomputable def tateCharacterExtension (hσ : σ ^ p = 1) (hNorm : ∀ a, σ.cyclicNorm p a ∈ S)
     (hTransfer : ∀ a, σ.cyclicTransfer p a ∈ S) (χ : S →+* κ)
     (hχ : ∀ a, χ ⟨σ.cyclicTransfer p a, hTransfer a⟩ = 0) : A →+* κ where
@@ -536,12 +563,14 @@ theorem tateCharacterExtension_apply (a : A) :
       (frobeniusEquiv κ p).symm (χ ⟨σ.cyclicNorm p a, hNorm a⟩) :=
   (rfl)
 
-/-- The `p`-th power of the extension of a Tate character at `a` is the character at `Nm a`. -/
+/-- The {lean}`p`-th power of the extension of a Tate character at {lean}`a` is the character at
+$`\operatorname{Nm} a`. -/
 theorem tateCharacterExtension_apply_pow (a : A) :
     σ.tateCharacterExtension hσ hNorm hTransfer χ hχ a ^ p = χ ⟨σ.cyclicNorm p a, hNorm a⟩ := by
   rw [tateCharacterExtension_apply, ← frobenius_def, frobenius_apply_frobeniusEquiv_symm]
 
-/-- If `S` is fixed by `σ`, the extension of a Tate character on `S` extends it. -/
+/-- If {lean}`S` is fixed by {lean}`σ`, the extension of a Tate character on {lean}`S` extends it.
+-/
 @[simp]
 theorem tateCharacterExtension_apply_coe (hS : S ≤ (σ : A →+* A).eqLocus (RingHom.id A))
     (s : S) : σ.tateCharacterExtension hσ hNorm hTransfer χ hχ s = χ s := by
@@ -550,10 +579,10 @@ theorem tateCharacterExtension_apply_coe (hS : S ≤ (σ : A →+* A).eqLocus (R
   rw [tateCharacterExtension_apply, this, map_pow, ← frobenius_def,
     frobeniusEquiv_symm_apply_frobenius]
 
-/-- Over a domain, every ring homomorphism `A →+* κ` restricting to a Tate character on `S` is
-its extension. Such a homomorphism kills transfers, hence is invariant under `σ`
-(`RingHom.map_apply_eq_of_map_cyclicTransfer_eq_zero`), so its `p`-th powers are its values at
-norms. -/
+/-- Over a domain, every ring homomorphism {lean}`A →+* κ` restricting to a Tate character on
+{lean}`S` is its extension. Such a homomorphism kills transfers, hence is invariant under {lean}`σ`
+({name}`RingHom.map_apply_eq_of_map_cyclicTransfer_eq_zero`), so its {lean}`p`-th powers are its
+values at norms. -/
 theorem eq_tateCharacterExtension [IsDomain κ] {ψ : A →+* κ} (hψ : ∀ s : S, ψ s = χ s) :
     ψ = σ.tateCharacterExtension hσ hNorm hTransfer χ hχ := by
   have hinv := ψ.map_apply_eq_of_map_cyclicTransfer_eq_zero hσ fun a ↦ by
@@ -562,10 +591,10 @@ theorem eq_tateCharacterExtension [IsDomain κ] {ψ : A →+* κ} (hψ : ∀ s :
   rw [frobenius_def, frobenius_def, tateCharacterExtension_apply_pow, ← hψ,
     RingHom.map_cyclicNorm_of_map_apply_eq hinv]
 
-/-- **Unique extension of a Tate character.** Let `p` be prime, `σ ^ p = 1`, and `S` a subring
-of the fixed subring of `A` containing every norm and transfer. A ring homomorphism from `S` to a
-perfect domain of characteristic `p` killing transfers extends uniquely to a ring homomorphism
-`A →+* κ`. -/
+/-- *Unique extension of a Tate character.* Let {lean}`p` be prime, $`\sigma^p = 1`, and {lean}`S` a
+subring of the fixed subring of {lean}`A` containing every norm and transfer. A ring homomorphism
+from {lean}`S` to a perfect domain of characteristic {lean}`p` killing transfers extends uniquely to
+a ring homomorphism {lean}`A →+* κ`. -/
 theorem existsUnique_ringHom_apply_coe_eq [IsDomain κ] (hσ : σ ^ p = 1)
     (hS : S ≤ (σ : A →+* A).eqLocus (RingHom.id A)) (hNorm : ∀ a, σ.cyclicNorm p a ∈ S)
     (hTransfer : ∀ a, σ.cyclicTransfer p a ∈ S) (χ : S →+* κ)
@@ -575,9 +604,9 @@ theorem existsUnique_ringHom_apply_coe_eq [IsDomain κ] (hσ : σ ^ p = 1)
     fun _ ↦ eq_tateCharacterExtension⟩
 
 variable (σ) in
-/-- The extension of a Tate character is linear over a ring `R` when `S` is an `R`-subalgebra and
-the character is `R`-linear: the scalars of `A` lie in `S`, where the extension agrees with the
-character. -/
+/-- The extension of a Tate character is linear over a ring {lean}`R` when {lean}`S` is an
+{lean}`R`-subalgebra and the character is {lean}`R`-linear: the scalars of {lean}`A` lie in
+{lean}`S`, where the extension agrees with the character. -/
 noncomputable def tateCharacterAlgExtension {R : Type*} [CommRing R] [Algebra R A] [Algebra R κ]
     (hσ : σ ^ p = 1) {S : Subalgebra R A}
     (hS : S.toSubring ≤ (σ : A →+* A).eqLocus (RingHom.id A))
@@ -605,7 +634,7 @@ theorem tateCharacterAlgExtension_apply {R : Type*} [CommRing R] [Algebra R A] [
       (frobeniusEquiv κ p).symm (χ ⟨σ.cyclicNorm p a, hNorm a⟩) :=
   (rfl)
 
-/-- The `R`-algebra extension of a Tate character on `S` extends it. -/
+/-- The {lean}`R`-algebra extension of a Tate character on {lean}`S` extends it. -/
 @[simp]
 theorem tateCharacterAlgExtension_apply_coe {R : Type*} [CommRing R] [Algebra R A]
     [Algebra R κ] {S : Subalgebra R A} {hS : S.toSubring ≤ (σ : A →+* A).eqLocus (RingHom.id A)}
@@ -624,10 +653,10 @@ section Invariant
 variable [Fact p.Prime] [CharP κ p] [PerfectRing κ p]
 
 variable (σ) in
-/-- For `p` prime and `σ ^ p = 1`, restriction to the fixed subring is a bijection from the ring
-homomorphisms `A →+* κ` invariant under `σ` to the ring homomorphisms from the fixed subring
-modulo transfers to `κ`, a perfect ring of characteristic `p`. The inverse sends `χ` to the
-`p`-th root of `χ` composed with the Tate diagonal. -/
+/-- For {lean}`p` prime and $`\sigma^p = 1`, restriction to the fixed subring is a bijection from
+the ring homomorphisms {lean}`A →+* κ` invariant under {lean}`σ` to the ring homomorphisms from the
+fixed subring modulo transfers to {lean}`κ`, a perfect ring of characteristic {lean}`p`. The inverse
+sends $`\chi` to the {lean}`p`-th root of $`\chi` composed with the Tate diagonal. -/
 noncomputable def tateQuotientRingHomEquiv (hσ : σ ^ p = 1) :
     {ψ : A →+* κ // ∀ a, ψ (σ a) = ψ a} ≃
       ((σ : A →+* A).eqLocus (RingHom.id A) ⧸ σ.transferIdeal p →+* κ) where

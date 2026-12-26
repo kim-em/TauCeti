@@ -7,17 +7,20 @@ module
 
 public import Mathlib.Algebra.Algebra.Subalgebra.Basic
 public import Mathlib.RingTheory.LocalRing.RingHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local homomorphisms into subalgebras
 
-Unit reflection (`IsLocalHom`) passes from an algebra `R → S` to every subalgebra `T` of `S`
-(`Subalgebra.isLocalHom_algebraMap`).
+Unit reflection ({name}`IsLocalHom`) passes from an algebra $`R \to S` to every subalgebra $`T` of
+$`S` ({forward}`Subalgebra.isLocalHom_algebraMap`).
 
 ## Main results
 
-* `Subalgebra.isLocalHom_algebraMap`: if `R → S` is a local homomorphism, then `R → T` is a local
-  homomorphism for every `T : Subalgebra R S`.
+* {forward}`Subalgebra.isLocalHom_algebraMap`: if $`R \to S` is a local homomorphism, then
+  $`R \to T` is a local homomorphism for every $`T`, a {name}`Subalgebra` of $`S` over $`R`.
 -/
 
 public section
@@ -26,7 +29,8 @@ namespace Subalgebra
 
 variable {R S : Type*} [CommSemiring R] [Semiring S] [Algebra R S]
 
-/-- If `R → S` reflects units, then so does `R → T` for every subalgebra `T` of `S`. -/
+/-- If $`R \to S` reflects units, then so does $`R \to T` for every subalgebra {lean}`T` of
+{lean}`S`. -/
 instance isLocalHom_algebraMap [IsLocalHom (algebraMap R S)] (T : Subalgebra R S) :
     IsLocalHom (algebraMap R T) :=
   have : IsLocalHom ((T.val : T →+* S).comp (algebraMap R T)) := by

@@ -8,15 +8,18 @@ module
 public import Mathlib.Algebra.Algebra.Subalgebra.Basic
 public import Mathlib.RingTheory.FiniteType
 public import Mathlib.RingTheory.Localization.Away.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite generators in a localization away from an element
 
-Finite-type algebras that are localizations admit finite sets of numerators controlling
-surjectivity of ring maps into them. In particular, if `R[f⁻¹]` is of finite type over `k`, then
-`A[f⁻¹] → R[f⁻¹]` is bijective for every `k`-subalgebra `A` of `R` containing `f` and finitely
-many fixed elements of `R`
-(`Localization.exists_finset_bijective_awayMap_val_of_finiteType`).
+Finite-type algebras that are localizations admit finite sets of numerators controlling surjectivity
+of ring maps into them. In particular, if $`R[f^{-1}]` is of finite type over $`k`, then
+$`A[f^{-1}] \to R[f^{-1}]` is bijective for every $`k`-subalgebra $`A` of $`R` containing $`f` and
+finitely many fixed elements of $`R`
+({forward}`Localization.exists_finset_bijective_awayMap_val_of_finiteType`).
 
 ## References
 
@@ -27,9 +30,10 @@ public section
 
 namespace IsLocalization.Away
 
-/-- A finite-type map into `A[r⁻¹]` admits finitely many numerators in `A` such that a ring map
-into `A[r⁻¹]` is surjective whenever its range contains the base ring and these numerators,
-and the inverse of `r`. The base ring need not act on `A` or on the source of the ring map. -/
+/-- A finite-type map into $`A[r^{-1}]` admits finitely many numerators in {lean}`A` such that a
+ring map into $`A[r^{-1}]` is surjective whenever its range contains the base ring and these
+numerators, and the inverse of {lean}`r`. The base ring need not act on {lean}`A` or on the source
+of the ring map. -/
 lemma exists_finset_surjective_of_finiteType
     {R A B : Type*} [CommRing R] [CommRing A] [CommRing B]
     [Algebra A B] (r : A) [IsLocalization.Away r B]
@@ -62,9 +66,10 @@ end IsLocalization.Away
 
 namespace Localization
 
-/-- If `R[f⁻¹]` is of finite type over `k`, then there is a finite set `s ⊆ R` such that for
-every `k`-subalgebra `A` of `R` containing `f` and `s`, the map `A[f⁻¹] → R[f⁻¹]` induced by the
-inclusion is bijective. This is the algebraic step of Stacks, Lemma 32.5.1 (01Z7). -/
+/-- If $`R[f^{-1}]` is of finite type over {lean}`k`, then there is a finite set $`s \subseteq R`
+such that for every {lean}`k`-subalgebra $`A` of {lean}`R` containing {lean}`f` and $`s`, the map
+$`A[f^{-1}] \to R[f^{-1}]` induced by the inclusion is bijective. This is the algebraic step of
+Stacks, Lemma 32.5.1 (01Z7). -/
 lemma exists_finset_bijective_awayMap_val_of_finiteType {k R : Type*} [CommRing k] [CommRing R]
     [Algebra k R] (f : R) [Algebra.FiniteType k (Away f)] :
     ∃ s : Finset R, ∀ (A : Subalgebra k R) (hf : f ∈ A), (s : Set R) ⊆ A →

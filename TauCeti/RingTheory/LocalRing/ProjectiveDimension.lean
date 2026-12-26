@@ -19,50 +19,58 @@ import TauCeti.RingTheory.Ideal.Operations
 import TauCeti.RingTheory.KoszulComplex.Comparison
 import TauCeti.RingTheory.LocalRing.MaximalIdeal.Square
 import TauCeti.RingTheory.Regular.ProjectiveDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective dimension over a local ring
 
-Let `R` be a Noetherian local ring whose maximal ideal `𝔪` is an associated prime of `R`, that is,
-of depth zero: some nonzero `s ∈ R` satisfies `𝔪 s = 0`. Then every finite `R`-module of finite
-projective dimension is free. This is the depth-zero case of the Auslander–Buchsbaum formula
-`pd M + depth M = depth R`.
+Let $`R` be a Noetherian local ring whose maximal ideal $`\mathfrak{m}` is an associated prime of
+$`R`, that is, of depth zero: some nonzero $`s \in R` satisfies $`\mathfrak{m} s = 0`. Then every
+finite $`R`-module of finite projective dimension is free. This is the depth-zero case of the
+Auslander–Buchsbaum formula
+$`\operatorname{pd}(M) + \operatorname{depth}(M) = \operatorname{depth}(R)`.
 
-The embedding `κ → R`, `1 ↦ s`, of the residue field stays injective after tensoring with a flat
-module, so `κ ⊗ -` preserves injectivity of maps out of flat modules. For a presentation
-`0 → K → F → M → 0` with `F` finite free and `K` free by induction on the projective dimension,
-`κ ⊗ K → κ ⊗ F` is therefore injective, and `M` is free by Nakayama's lemma.
+The embedding $`\kappa \to R`, $`1 \mapsto s`, of the residue field stays injective after tensoring
+with a flat module, so $`\kappa \otimes -` preserves injectivity of maps out of flat modules. For a
+presentation $`0 \to K \to F \to M \to 0` with $`F` finite free and $`K` free by induction on the
+projective dimension, $`\kappa \otimes K \to \kappa \otimes F` is therefore injective, and $`M` is
+free by Nakayama's lemma.
 
-This is the base case of Serre's theorem that a Noetherian local ring whose residue field has
-finite projective dimension is regular. The induction step is a change of rings for the residue
-field: for a nonzerodivisor `x ∈ 𝔪 \ 𝔪²`, the residue field of `R ⧸ (x)` is a direct summand of
-`𝔪 ⧸ x 𝔪`, so a bound `n + 1` for the projective dimension of the residue field of `R` gives the
-bound `n` for that of `R ⧸ (x)`.
+This is the base case of Serre's theorem that a Noetherian local ring whose residue field has finite
+projective dimension is regular. The induction step is a change of rings for the residue field: for
+a nonzerodivisor $`x \in \mathfrak{m} \setminus \mathfrak{m}^2`, the residue field of $`R / (x)` is
+a direct summand of $`\mathfrak{m} / x \mathfrak{m}`, so a bound $`n + 1` for the projective
+dimension of the residue field of $`R` gives the bound $`n` for that of $`R / (x)`.
 
-In the other direction, the projective dimension of the residue field `κ` of any Noetherian local
-ring is at least the embedding dimension `dim_κ 𝔪/𝔪²` (Stacks 00OA). Lift a basis of `𝔪/𝔪²` to
-`x₁, …, xₙ ∈ 𝔪` and compare the Koszul complex `K(x)` with a minimal finite free resolution `F` of
-`κ` of length `d` along a chain map over `κ`. The comparison stays injective modulo `𝔪` in every
-degree, and `Kₙ = ⋀ⁿ Rⁿ ≅ R` is nonzero modulo `𝔪`, so `Fₙ ≠ 0` and `n ≤ d`. Neither exactness of
-`K(x)` nor regularity of `R` is used.
+In the other direction, the projective dimension of the residue field $`\kappa` of any Noetherian
+local ring is at least the embedding dimension $`\dim_{\kappa} \mathfrak{m}/\mathfrak{m}^2` (Stacks
+00OA). Lift a basis of $`\mathfrak{m}/\mathfrak{m}^2` to $`x_1, \ldots, x_n \in \mathfrak{m}` and
+compare the Koszul complex $`K(x)` with a minimal finite free resolution $`F` of $`\kappa` of length
+$`d` along a chain map over $`\kappa`. The comparison stays injective modulo $`\mathfrak{m}` in
+every degree, and $`K_n = \bigwedge^n R^n \cong R` is nonzero modulo $`\mathfrak{m}`, so
+$`F_n \ne 0` and $`n \le d`. Neither exactness of $`K(x)` nor regularity of $`R` is used.
 
 ## Main results
 
-* `LinearMap.lTensor_residueField_injective_of_maximalIdeal_mem_associatedPrimes`: over a local
-  ring of depth zero, `κ ⊗ -` preserves injectivity of linear maps out of flat modules.
-* `Module.free_of_hasProjectiveDimensionLE_of_maximalIdeal_mem_associatedPrimes`: over a
+* {forward}`LinearMap.lTensor_residueField_injective_of_maximalIdeal_mem_associatedPrimes`: over a
+  local ring of depth zero, $`\kappa \otimes -` preserves injectivity of linear maps out of flat
+  modules.
+* {forward}`Module.free_of_hasProjectiveDimensionLE_of_maximalIdeal_mem_associatedPrimes`: over a
   Noetherian local ring of depth zero, a finite module of finite projective dimension is free.
-* `TauCeti.IsLocalRing.hasProjectiveDimensionLE_residueField_quotient`: for a nonzerodivisor
-  `x ∈ 𝔪 \ 𝔪²`, if the residue field of `R` has projective dimension at most `n + 1`, then the
-  residue field of `R ⧸ (x)` has projective dimension at most `n` over `R ⧸ (x)`.
-* `TauCeti.IsLocalRing.finrank_cotangentSpace_le_of_hasProjectiveDimensionLE` and
-  `TauCeti.IsLocalRing.finrank_cotangentSpace_le_projectiveDimension_quotient_maximalIdeal`: the
-  residue field of a Noetherian local ring has projective dimension at least `dim_κ 𝔪/𝔪²`
-  (Stacks 00OA).
+* {forward}`TauCeti.IsLocalRing.hasProjectiveDimensionLE_residueField_quotient`: for a
+  nonzerodivisor $`x \in \mathfrak{m} \setminus \mathfrak{m}^2`, if the residue field of $`R` has
+  projective dimension at most $`n + 1`, then the residue field of $`R / (x)` has projective
+  dimension at most $`n` over $`R / (x)`.
+* {forward}`TauCeti.IsLocalRing.finrank_cotangentSpace_le_of_hasProjectiveDimensionLE` and
+  {forward}`TauCeti.IsLocalRing.finrank_cotangentSpace_le_projectiveDimension_quotient_maximalIdeal`:
+  the residue field of a Noetherian local ring has projective dimension at least
+  $`\dim_{\kappa} \mathfrak{m}/\mathfrak{m}^2` (Stacks 00OA).
 
 ## References
 
-* H. Matsumura, *Commutative Ring Theory*, Theorem 19.1 (the Auslander–Buchsbaum formula) and
+* H. Matsumura, _Commutative Ring Theory_, Theorem 19.1 (the Auslander–Buchsbaum formula) and
   the proof of Theorem 19.2.
 * [The Stacks Project, Lemma 10.110.3](https://stacks.math.columbia.edu/tag/00OA), the lower
   bound by the embedding dimension, via Koszul complexes and minimal resolutions.
@@ -91,7 +99,7 @@ theorem LinearMap.lTensor_residueField_injective_of_maximalIdeal_mem_associatedP
     LinearMap.coe_comp] at h
   exact h.of_comp
 
-/-- **Finite projective dimension in depth zero.** Over a Noetherian local ring whose maximal
+/-- *Finite projective dimension in depth zero.* Over a Noetherian local ring whose maximal
 ideal is an associated prime, a finite module of finite projective dimension is free. -/
 theorem Module.free_of_hasProjectiveDimensionLE_of_maximalIdeal_mem_associatedPrimes
     [Small.{v} R] (hm : maximalIdeal R ∈ associatedPrimes R R) (n : ℕ)
@@ -117,11 +125,12 @@ namespace TauCeti.IsLocalRing
 
 open Ideal Pointwise
 
-/-- **Change of rings for the residue field.** If the residue field of a local ring `R` has
-projective dimension at most `n + 1` and `x ∈ 𝔪 \ 𝔪²` is a nonzerodivisor, then the residue
-field of `R ⧸ (x)` has projective dimension at most `n` over `R ⧸ (x)`. Indeed `𝔪` has projective
-dimension at most `n`, hence so does `𝔪 ⧸ x 𝔪` over `R ⧸ (x)`, and the residue field of
-`R ⧸ (x)` is a direct summand of `𝔪 ⧸ x 𝔪`. This is the induction step of Serre's theorem. -/
+/-- *Change of rings for the residue field.* If the residue field of a local ring {lean}`R` has
+projective dimension at most $`n + 1` and $`x \in \mathfrak{m} \setminus \mathfrak{m}^2` is a
+nonzerodivisor, then the residue field of $`R / (x)` has projective dimension at most {lean}`n` over
+$`R / (x)`. Indeed $`\mathfrak{m}` has projective dimension at most {lean}`n`, hence so does
+$`\mathfrak{m} / x \mathfrak{m}` over $`R / (x)`, and the residue field of $`R / (x)` is a direct
+summand of $`\mathfrak{m} / x \mathfrak{m}`. This is the induction step of Serre's theorem. -/
 theorem hasProjectiveDimensionLE_residueField_quotient {R : Type u} [CommRing R]
     [IsLocalRing R] [Small.{v} R] {n : ℕ} {x : R} (hxm : x ∈ maximalIdeal R)
     (hx2 : x ∉ maximalIdeal R ^ 2) (hx : x ∈ nonZeroDivisors R) [IsLocalRing (R ⧸ span {x})]
@@ -163,9 +172,9 @@ theorem hasProjectiveDimensionLE_residueField_quotient {R : Type u} [CommRing R]
         simpa using congr(e₂.symm ($hri (e₂ y))) }
   exact ret.hasProjectiveDimensionLT (n + 1)
 
-/-- **The projective dimension of the residue field bounds the embedding dimension** (Stacks,
-Lemma 10.110.3 (00OA)). If the residue field `κ` of a Noetherian local ring `R` has projective
-dimension at most `d`, then `dim_κ 𝔪/𝔪² ≤ d`. -/
+/-- *The projective dimension of the residue field bounds the embedding dimension* (Stacks, Lemma
+10.110.3 (00OA)). If the residue field $`\kappa` of a Noetherian local ring {lean}`R` has projective
+dimension at most {lean}`d`, then $`\dim_{\kappa} \mathfrak{m}/\mathfrak{m}^2 \le d`. -/
 @[stacks 00OA]
 theorem finrank_cotangentSpace_le_of_hasProjectiveDimensionLE {R : Type u} [CommRing R]
     [IsLocalRing R] [IsNoetherianRing R] [Small.{v} R] {d : ℕ}
@@ -230,9 +239,9 @@ theorem finrank_cotangentSpace_le_of_hasProjectiveDimensionLE {R : Type u} [Comm
   rw [c.repr_self, Finsupp.single_eq_same] at h1
   exact (maximalIdeal.isMaximal R).ne_top ((Ideal.eq_top_iff_one _).mpr h1)
 
-/-- **The projective dimension of the residue field is at least the embedding dimension**
-(Stacks, Lemma 10.110.3 (00OA)): for a Noetherian local ring `R` with residue field `κ`,
-`dim_κ 𝔪/𝔪² ≤ pd_R κ`. -/
+/-- *The projective dimension of the residue field is at least the embedding dimension*
+(Stacks, Lemma 10.110.3 (00OA)): for a Noetherian local ring {lean}`R` with residue field $`\kappa`,
+$`\dim_{\kappa} \mathfrak{m}/\mathfrak{m}^2 \le pd_R \kappa`. -/
 @[stacks 00OA]
 theorem finrank_cotangentSpace_le_projectiveDimension_quotient_maximalIdeal {R : Type u}
     [CommRing R] [IsLocalRing R] [IsNoetherianRing R] [Small.{v} R] :

@@ -10,19 +10,22 @@ public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 public import Mathlib.RingTheory.Coprime.Basic
 import Mathlib.Data.Bool.Set
 
+set_option doc.verso true
+
 /-!
 # Intersections of embedded principal localizations
 
-A family of embedded principal localizations whose denominators generate the unit ideal
-intersects in the coefficient image. This recovers global coefficient membership from a
-cover by principal localizations and supplies denominator patching in a common ambient algebra.
-The coefficient and ambient commutative semirings need not be domains, and the family may be
-infinite. `Localization.subalgebra` and `ofField` provide the required `IsLocalization`
-instances for their embedded models.
+A family of embedded principal localizations whose denominators generate the unit ideal intersects
+in the coefficient image. This recovers global coefficient membership from a cover by principal
+localizations and supplies denominator patching in a common ambient algebra. The coefficient and
+ambient commutative semirings need not be domains, and the family may be infinite.
+{name (scope := "Mathlib.RingTheory.Localization.AsSubring")}`Localization.subalgebra` and
+{name (scope := "Mathlib.RingTheory.Localization.AsSubring") (full := Localization.subalgebra.ofField)}`ofField`
+provide the required {name}`IsLocalization` instances for their embedded models.
 
 ## References
 
-* A. Berenstein and A. Zelevinsky, *Quantum cluster algebras*, Advances in Mathematics
+* A. Berenstein and A. Zelevinsky, _Quantum cluster algebras_, Advances in Mathematics
   195 (2005), §5, for denominator patching in a common ambient ring.
 -/
 

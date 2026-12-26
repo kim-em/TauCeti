@@ -11,6 +11,8 @@ public import Mathlib.Algebra.Module.FinitePresentation
 public import Mathlib.RingTheory.Localization.Away.AdjoinRoot
 import Mathlib.RingTheory.Localization.LocalizationLocalization
 
+set_option doc.verso true
+
 /-!
 # Spreading isomorphisms from a localization
 
@@ -117,7 +119,7 @@ theorem exists_injective_localizationAway (f : R →+* S) (hker : (ker f).FG)
 
 /-- A finite type ring map with finitely generated kernel which becomes an isomorphism
 after localization is an isomorphism on a principal neighbourhood. For a Noetherian source,
-the kernel hypothesis follows from `IsNoetherian.noetherian`. -/
+the kernel hypothesis follows from {name}`IsNoetherian.noetherian`. -/
 theorem exists_bijective_localizationAway (f : R →+* S) (hf : f.FiniteType)
     (hker : (ker f).FG) (M : Submonoid R)
     (h : Function.Bijective (IsLocalization.map (S := Localization M)
@@ -129,9 +131,11 @@ theorem exists_bijective_localizationAway (f : R →+* S) (hf : f.FiniteType)
     Localization.awayMap_injective_of_dvd f (dvd_mul_right a b) hinj,
     Localization.awayMap_surjective_of_dvd f (dvd_mul_left b a) hsurj⟩
 
-/-- Localization away from an element preserves finitely presented ring maps. Unlike
-`RingHom.finitePresentation_localizationPreserves.away`, the source and target may live in
-different universes. -/
+/-- Localization away from an element preserves finitely presented ring maps, where the source
+and target may live in different universes. In a single universe this is
+{name (scope := "Mathlib.RingTheory.LocalProperties.Basic")}`RingHom.LocalizationPreserves.away`
+applied to
+{name (scope := "Mathlib.RingTheory.RingHom.FinitePresentation")}`RingHom.finitePresentation_localizationPreserves` -/
 theorem FinitePresentation.awayMap {f : R →+* S} (hf : f.FinitePresentation) (a : R) :
     (Localization.awayMap f a).FinitePresentation := by
   classical
@@ -148,8 +152,8 @@ theorem FinitePresentation.awayMap {f : R →+* S} (hf : f.FinitePresentation) (
     simp [fa, Sa, IsLocalization.Away.map]
   exact hcomp.of_comp_finiteType _ hRa
 
-/-- If the localized map is injective and the kernel of the map away from `a ∈ M` is finitely
-generated, one more denominator `t ∈ M` kills that whole kernel. -/
+/-- If the localized map is injective and the kernel of the map away from $`a \in M` is finitely
+generated, one more denominator $`t \in M` kills that whole kernel. -/
 private theorem exists_mem_mul_ker_awayMap_eq_zero (f : R →+* S) (M : Submonoid R) {a : R}
     (ha : a ∈ M) (hker : (ker (Localization.awayMap f a)).FG)
     (hinj : Function.Injective (IsLocalization.map (S := Localization M)

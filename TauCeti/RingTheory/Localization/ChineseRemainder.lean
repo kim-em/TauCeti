@@ -7,21 +7,24 @@ module
 
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Chinese remainder theorem for localizations at maximal ideals
 
-For finitely many distinct maximal ideals `p i` of a commutative ring `R`, residue classes modulo
-powers of the maximal ideals of the localizations `R_{p i}` are simultaneously represented by a
-single element of `R`.
+For finitely many distinct maximal ideals $`p(i)` of a commutative ring $`R`, residue classes modulo
+powers of the maximal ideals of the localizations $`R_{p i}` are simultaneously represented by a
+single element of $`R`.
 
-The proof combines the Chinese remainder theorem `Ideal.pi_quotient_surjective` with the
-canonical comparison `IsLocalization.AtPrime.equivQuotMaximalIdealPow` between a prime-power
+The proof combines the Chinese remainder theorem {name}`Ideal.pi_quotient_surjective` with the
+canonical comparison {name}`IsLocalization.AtPrime.equivQuotMaximalIdealPow` between a prime-power
 quotient and the corresponding quotient after localization.
 
 ## Main results
 
-* `TauCeti.Localization.AtPrime.exists_mk_algebraMap_eq_of_isMaximal`: simultaneous
+* {forward}`TauCeti.Localization.AtPrime.exists_mk_algebraMap_eq_of_isMaximal`: simultaneous
   approximation of finitely many classes in localized maximal-ideal-power quotients.
 -/
 
@@ -33,11 +36,11 @@ open Function
 
 variable {R ι : Type*} [CommRing R] [Finite ι]
 
-/-- **Chinese remainder theorem at maximal ideals, after localization.**
+/-- *Chinese remainder theorem at maximal ideals, after localization.*
 
-For pairwise distinct maximal ideals `p i`, arbitrary residue classes modulo the indicated
-powers of the maximal ideals of `R_{p i}` are simultaneously represented by a single element
-of `R`. In a Dedekind domain this applies to the ideals of finitely many distinct height-one
+For pairwise distinct maximal ideals $`p(i)`, arbitrary residue classes modulo the indicated
+powers of the maximal ideals of $`R_{p i}` are simultaneously represented by a single element
+of {lean}`R`. In a Dedekind domain this applies to the ideals of finitely many distinct height-one
 primes.
 
 Allowing exponent zero is harmless: the corresponding quotient is the zero ring, so that

@@ -15,66 +15,81 @@ public import TauCeti.RingTheory.LaurentSeries.Valuation.Basic
 
 import TauCeti.RingTheory.LaurentSeries.Cartier
 import TauCeti.RingTheory.Valuation.Integral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The valuation and topology of the Puiseux field
 
-The Puiseux field `puiseuxField K ⊆ HahnSeries ℚ K` inherits from the rational Hahn series the
-additive valuation `ord = orderTop` with values in `WithTop ℚ`, and the multiplicative valuation
-`exp (-ord)` with values in `ℚᵐ⁰`. This file restricts both to the Puiseux field and gives it the
-resulting valuation topology, through a `Valued` instance. After the inclusion `ℚ → ℝ`, the order
-is also a real additive valuation, extending the real order valuation of `K⸨X⸩`; real values are
-what the general Newton-polygon API expects of heights.
+The Puiseux field
+$`\operatorname{puiseuxField}(K) \subseteq \operatorname{HahnSeries}(\mathbb{Q}, K)` inherits from
+the rational Hahn series the additive valuation $`\operatorname{ord}` given by
+{name}`HahnSeries.orderTop` with values in {lean}`WithTop ℚ`, and the multiplicative valuation
+$`\exp (-\operatorname{ord})` with values in $`\mathbb{Q}^{m0}`. This file restricts both to the
+Puiseux field and gives it the resulting valuation topology, through a {name}`Valued` instance.
+After the inclusion $`\mathbb{Q} \to \mathbb{R}`, the order is also a real additive valuation,
+extending the real order valuation of $`K(\!(X)\!)`; real values are what the general Newton-polygon
+API expects of heights.
 
-On the level-`n` copy of `K⸨X⸩`, embedded by `X ↦ t ^ (1 / n)`, the Puiseux order is the integer
-order of the Laurent series divided by `n`. Consequently each level embedding is a topological
-embedding, that is, a homeomorphism onto its image. Neighbourhoods of zero are described by
-orders: `{x | q ≤ ord x}` for `q ∈ ℚ` form a basis, and a family converges to `x` exactly when
-the order of its difference with `x` eventually exceeds every rational bound.
+On the level-$`n` copy of $`K(\!(X)\!)`, embedded by $`X \mapsto t^{1 / n}`, the Puiseux order is
+the integer order of the Laurent series divided by $`n`. Consequently each level embedding is a
+topological embedding, that is, a homeomorphism onto its image. Neighbourhoods of zero are described
+by orders: $`\{x \mid q \le \operatorname{ord}(x)\}` for $`q \in \mathbb{Q}` form a basis, and a
+family converges to $`x` exactly when the order of its difference with $`x` eventually exceeds every
+rational bound.
 
-Under the `K⟦X⟧`-algebra structure from `Puiseux/Basic.lean`, the integral closure of `K⟦X⟧` in
-`puiseuxField K` coincides with the valuation ring `{x | valuation K x ≤ 1}` (equivalently, the
-series of nonnegative rational order).
+Under the $`K[\![X]\!]`-algebra structure from
+{module}`TauCeti.RingTheory.LaurentSeries.Puiseux.Basic`, the integral closure of $`K[\![X]\!]` in
+$`\operatorname{puiseuxField}(K)` coincides with the valuation ring
+$`\{x \mid \operatorname{valuation}(K, x) \le 1\}` (equivalently, the series of nonnegative rational
+order).
 
 Unlike each level, the Puiseux field is not complete. The partial sums of
-`∑ j, t ^ ((j + 1) + 1 / (j + 2))` form a Cauchy sequence, since the orders of the terms tend to
+$`\sum_j t^{(j + 1) + 1 / (j + 2)}` form a Cauchy sequence, since the orders of the terms tend to
 infinity. A limit would have every monomial of this series in its support, by comparing
-coefficients, but the denominators `j + 2` of these exponents are unbounded, so no Puiseux series
+coefficients, but the denominators $`j + 2` of these exponents are unbounded, so no Puiseux series
 has them all in its support.
 
 ## Main definitions
 
-* `TauCeti.puiseuxField.addVal K`: the additive valuation `ord` on the Puiseux field.
-* `TauCeti.puiseuxField.valuation K`: the multiplicative valuation `exp (-ord)`, which defines the
-  `Valued` instance on `puiseuxField K`.
-* `TauCeti.puiseuxField.realAddVal K`: the order `ord` as a real additive valuation.
+* {forward}`TauCeti.puiseuxField.addVal` $`K`: the additive valuation $`\operatorname{ord}` on the
+  Puiseux field.
+* {forward}`TauCeti.puiseuxField.valuation` $`K`: the multiplicative valuation
+  $`\exp (-\operatorname{ord})`, which defines the {name}`Valued` instance on
+  $`\operatorname{puiseuxField}(K)`.
+* {forward}`TauCeti.puiseuxField.realAddVal` $`K`: the order $`\operatorname{ord}` as a real
+  additive valuation.
 
 ## Main results
 
-* `TauCeti.puiseuxField.valuation_lt_one_iff`, `TauCeti.puiseuxField.valuation_le_one_iff`:
-  equivalence between valuation bounds at `1` and sign of the rational order.
-* `TauCeti.puiseuxField.addVal_levelEmbedding`: on level `n`, the order is the integer order
-  divided by `n`.
-* `TauCeti.puiseuxField.realAddVal_algebraMap`: on `K⸨X⸩`, the real order valuation of the
-  Puiseux field is `LaurentSeries.realAddVal K`.
-* `TauCeti.puiseuxField.hasBasis_nhds_zero`: the order balls form a basis of neighbourhoods of
-  zero, and `TauCeti.puiseuxField.tendsto_iff_addVal_sub` is the resulting convergence criterion.
-* `TauCeti.puiseuxField.isEmbedding_levelEmbedding`: every level embedding is a topological
+* {forward}`TauCeti.puiseuxField.valuation_lt_one_iff`,
+  {forward}`TauCeti.puiseuxField.valuation_le_one_iff`: equivalence between valuation bounds at $`1`
+  and sign of the rational order.
+* {forward}`TauCeti.puiseuxField.addVal_levelEmbedding`: on level $`n`, the order is the integer
+  order divided by $`n`.
+* {forward}`TauCeti.puiseuxField.realAddVal_algebraMap`: on $`K(\!(X)\!)`, the real order valuation
+  of the Puiseux field is {name}`LaurentSeries.realAddVal` $`K`.
+* {forward}`TauCeti.puiseuxField.hasBasis_nhds_zero`: the order balls form a basis of neighbourhoods
+  of zero, and {forward}`TauCeti.puiseuxField.tendsto_iff_addVal_sub` is the resulting convergence
+  criterion.
+* {forward}`TauCeti.puiseuxField.isEmbedding_levelEmbedding`: every level embedding is a topological
   embedding.
-* `TauCeti.puiseuxField.addVal_levelEmbedding_powerSeries_nonneg`: every power series has
+* {forward}`TauCeti.puiseuxField.addVal_levelEmbedding_powerSeries_nonneg`: every power series has
   nonnegative additive valuation at every level.
-* `TauCeti.puiseuxField.exists_levelEmbedding_powerSeries_of_addVal_nonneg`: a Puiseux series of
-  nonnegative additive valuation is the level-`N` image of a power series `f ∈ K⟦X⟧`.
-* `TauCeti.puiseuxField.isIntegral_powerSeries_iff`,
-  `TauCeti.puiseuxField.isIntegral_powerSeries_iff_addVal_nonneg`: a Puiseux series is integral
-  over `K⟦X⟧` if and only if it lies in the valuation ring.
-* `TauCeti.puiseuxField.addVal_sub_algebraMap_coeff_zero_pos_of_addVal_nonneg`: subtracting the
-  constant term from a series of nonnegative order gives strictly positive order.
-* `TauCeti.puiseuxField.cauchySeq_sum_single`: partial sums of monomials with exponents tending to
-  infinity are Cauchy.
-* `TauCeti.puiseuxField.not_tendsto_sum_single`: such partial sums have no limit when the
+* {forward}`TauCeti.puiseuxField.exists_levelEmbedding_powerSeries_of_addVal_nonneg`: a Puiseux
+  series of nonnegative additive valuation is the level-$`N` image of a power series
+  $`f \in K[\![X]\!]`.
+* {forward}`TauCeti.puiseuxField.isIntegral_powerSeries_iff`,
+  {forward}`TauCeti.puiseuxField.isIntegral_powerSeries_iff_addVal_nonneg`: a Puiseux series is
+  integral over $`K[\![X]\!]` if and only if it lies in the valuation ring.
+* {forward}`TauCeti.puiseuxField.addVal_sub_algebraMap_coeff_zero_pos_of_addVal_nonneg`: subtracting
+  the constant term from a series of nonnegative order gives strictly positive order.
+* {forward}`TauCeti.puiseuxField.cauchySeq_sum_single`: partial sums of monomials with exponents
+  tending to infinity are Cauchy.
+* {forward}`TauCeti.puiseuxField.not_tendsto_sum_single`: such partial sums have no limit when the
   denominators of the exponents are unbounded.
-* `TauCeti.puiseuxField.not_completeSpace`: the Puiseux field is not complete.
+* {forward}`TauCeti.puiseuxField.not_completeSpace`: the Puiseux field is not complete.
 -/
 
 public section
@@ -90,16 +105,18 @@ variable (K : Type*) [Field K]
 
 /-! ### The valuations -/
 
-/-- The additive valuation `ord = orderTop` on the Puiseux field, with values in `WithTop ℚ`. -/
+/-- The additive valuation $`\operatorname{ord}` given by {name}`HahnSeries.orderTop` on the Puiseux
+field, with values in {lean}`WithTop ℚ`.
+-/
 noncomputable def addVal : AddValuation (puiseuxField K) (WithTop ℚ) :=
   (HahnSeries.addVal ℚ K).comap (puiseuxField K).val.toRingHom
 
-/-- The multiplicative valuation on the Puiseux field, sending a nonzero series of order `q` to
-`exp (-q)`. -/
+/-- The multiplicative valuation on the Puiseux field, sending a nonzero series of order $`q` to
+$`\exp (-q)`. -/
 noncomputable def valuation : Valuation (puiseuxField K) ℚᵐ⁰ :=
   (HahnSeries.valuation ℚ K).comap (puiseuxField K).val.toRingHom
 
-/-- The Puiseux field carries the valuation topology of `TauCeti.puiseuxField.valuation`. -/
+/-- The Puiseux field carries the valuation topology of {name}`TauCeti.puiseuxField.valuation`. -/
 noncomputable instance : Valued (puiseuxField K) ℚᵐ⁰ :=
   Valued.mk' (valuation K)
 
@@ -116,46 +133,51 @@ theorem valuation_apply (x : puiseuxField K) :
     valuation K x = HahnSeries.valuation ℚ K (x : HahnSeries ℚ K) :=
   (rfl)
 
-/-- The valuation of the `Valued` instance is `TauCeti.puiseuxField.valuation`. -/
+/-- The valuation of the {name}`Valued` instance is {name}`TauCeti.puiseuxField.valuation`. -/
 @[simp]
 theorem v_eq_valuation : (Valued.v : Valuation (puiseuxField K) ℚᵐ⁰) = valuation K :=
   (rfl)
 
-/-- The valuation of `x` is below `exp (-q)` exactly when the order of `x` exceeds `q`. -/
+/-- The valuation of {lean}`x` is below {lean}`exp (-q)` exactly when the order of {lean}`x` exceeds
+{lean}`q`. -/
 theorem valuation_lt_exp_neg_iff (q : ℚ) {x : puiseuxField K} :
     valuation K x < exp (-q) ↔ (q : WithTop ℚ) < addVal K x := by
   rw [valuation_apply, addVal_apply, HahnSeries.valuation_lt_exp_neg_iff]
 
-/-- The valuation of `x` is at most `exp (-q)` exactly when the order of `x` is at least `q`. -/
+/-- The valuation of {lean}`x` is at most {lean}`exp (-q)` exactly when the order of {lean}`x` is at
+least {lean}`q`. -/
 theorem valuation_le_exp_neg_iff (q : ℚ) {x : puiseuxField K} :
     valuation K x ≤ exp (-q) ↔ (q : WithTop ℚ) ≤ addVal K x := by
   rw [valuation_apply, addVal_apply, HahnSeries.valuation_le_exp_neg_iff]
 
-/-- The valuation of `x` is strictly below `1` exactly when its order is strictly positive. -/
+/-- The valuation of {lean}`x` is strictly below $`1` exactly when its order is strictly positive.
+-/
 theorem valuation_lt_one_iff {x : puiseuxField K} :
     valuation K x < 1 ↔ 0 < addVal K x := by
   simpa using valuation_lt_exp_neg_iff (K := K) 0 (x := x)
 
-/-- The valuation of `x` is at most `1` exactly when its order is nonnegative. -/
+/-- The valuation of {lean}`x` is at most $`1` exactly when its order is nonnegative. -/
 theorem valuation_le_one_iff {x : puiseuxField K} :
     valuation K x ≤ 1 ↔ 0 ≤ addVal K x := by
   simpa using valuation_le_exp_neg_iff (K := K) 0 (x := x)
 
-/-- The monomial `a t ^ q`, for `a ≠ 0`, has order `q`. -/
+/-- The monomial $`a t^q`, for $`a \ne 0`, has order {lean}`q`. -/
 theorem addVal_single (q : ℚ) {a : K} (ha : a ≠ 0) : addVal K (single K q a) = q := by
   rw [addVal_apply, coe_single, orderTop_single ha]
 
-/-- The monomial `a t ^ q`, for `a ≠ 0`, has valuation `exp (-q)`. -/
+/-- The monomial $`a t^q`, for $`a \ne 0`, has valuation {lean}`exp (-q)`. -/
 theorem valuation_single (q : ℚ) {a : K} (ha : a ≠ 0) :
     valuation K (single K q a) = exp (-q) := by
   rw [valuation_apply, coe_single, HahnSeries.valuation_single q ha]
 
-/-- On level `n`, the order of the Puiseux field is the integer order of `K⸨X⸩` divided by `n`. -/
+/-- On level {lean}`n`, the order of the Puiseux field is the integer order of {lean}`K⸨X⸩` divided
+by {lean}`n`. -/
 theorem addVal_levelEmbedding (n : ℕ+) (f : K⸨X⸩) :
     addVal K (levelEmbedding K n f) = f.orderTop.map fun k : ℤ ↦ (k : ℚ) / n := by
   rw [addVal_apply, coe_levelEmbedding, orderTop_ramifiedEmbedding]
 
-/-- On level `n`, a nonzero Laurent series of order `k` has Puiseux valuation `exp (-(k / n))`. -/
+/-- On level {lean}`n`, a nonzero Laurent series of order $`k` has Puiseux valuation
+$`\exp (-(k / n))`. -/
 theorem valuation_levelEmbedding (n : ℕ+) {f : K⸨X⸩} (hf : f ≠ 0) :
     valuation K (levelEmbedding K n f) = exp (-((f.order : ℚ) / n)) := by
   have hι : ramifiedEmbedding K n f ≠ 0 :=
@@ -166,8 +188,8 @@ theorem valuation_levelEmbedding (n : ℕ+) {f : K⸨X⸩} (hf : f ≠ 0) :
       ← order_eq_orderTop_of_ne_zero hf, WithTop.map_coe]
   rw [valuation_apply, coe_levelEmbedding, valuation_eq_exp_neg_order hι, hord]
 
-/-- On level `n`, the order bound `k / n ≤ ord` in the Puiseux field is the integer order bound
-`k ≤ ord` in `K⸨X⸩`. -/
+/-- On level {lean}`n`, the order bound $`k / n \le \operatorname{ord}` in the Puiseux field is the
+integer order bound $`k \le \operatorname{ord}` in {lean}`K⸨X⸩`. -/
 theorem div_le_addVal_levelEmbedding_iff (n : ℕ+) (f : K⸨X⸩) (k : ℤ) :
     (((k : ℚ) / n : ℚ) : WithTop ℚ) ≤ addVal K (levelEmbedding K n f) ↔
       (k : WithTop ℤ) ≤ f.orderTop := by
@@ -182,9 +204,9 @@ theorem div_le_addVal_levelEmbedding_iff (n : ℕ+) (f : K⸨X⸩) (k : ℤ) :
 
 variable (K) in
 /-- The order of a Puiseux series as a real additive valuation: the rational order
-`TauCeti.puiseuxField.addVal K` after the inclusion `ℚ → ℝ`. A nonzero series of order `q` has
-valuation `q`, and zero has valuation `⊤`. Real values are what the general Newton-polygon API
-expects of heights. -/
+{lean}`TauCeti.puiseuxField.addVal K` after the inclusion $`\mathbb{Q} \to \mathbb{R}`. A nonzero
+series of order $`q` has valuation $`q`, and zero has valuation {lean}`(⊤ : WithTop ℝ)`. Real values
+are what the general Newton-polygon API expects of heights. -/
 noncomputable def realAddVal : AddValuation (puiseuxField K) (WithTop ℝ) :=
   (addVal K).map
     { (Rat.castHom ℝ).toAddMonoidHom.withTopMap with
@@ -201,14 +223,15 @@ theorem realAddVal_apply (x : puiseuxField K) :
 theorem realAddVal_eq_top_iff {x : puiseuxField K} : realAddVal K x = ⊤ ↔ x = 0 :=
   (realAddVal K).top_iff
 
-/-- The real valuation of `x` is the rational number `q` exactly when the order of `x` is `q`. -/
+/-- The real valuation of {lean}`x` is the rational number {lean}`q` exactly when the order of
+{lean}`x` is {lean}`q`. -/
 theorem realAddVal_eq_ratCast_iff {x : puiseuxField K} {q : ℚ} :
     realAddVal K x = ((q : ℝ) : WithTop ℝ) ↔ addVal K x = q := by
   rw [realAddVal_apply, ← WithTop.map_coe ((↑) : ℚ → ℝ) q]
   exact (WithTop.map_injective Rat.cast_injective).eq_iff
 
-/-- `WithTop.untop₀` of the real valuation is the real cast of `WithTop.untop₀` of the order, for
-every Puiseux series including zero. -/
+/-- {name}`WithTop.untop₀` of the real valuation is the real cast of {name}`WithTop.untop₀` of the
+order, for every Puiseux series including zero. -/
 @[simp]
 theorem untop₀_realAddVal (x : puiseuxField K) :
     (realAddVal K x).untop₀ = ((addVal K x).untop₀ : ℝ) := by
@@ -217,8 +240,8 @@ theorem untop₀_realAddVal (x : puiseuxField K) :
   rw [realAddVal_apply, ← WithTop.coe_untop₀_of_ne_top ((addVal K).ne_top_iff.mpr hx),
     WithTop.map_coe, WithTop.untop₀_coe, WithTop.untop₀_coe]
 
-/-- On level `n`, the real valuation of the Puiseux field is the integer order of `K⸨X⸩` divided
-by `n`. -/
+/-- On level {lean}`n`, the real valuation of the Puiseux field is the integer order of {lean}`K⸨X⸩`
+divided by {lean}`n`. -/
 theorem realAddVal_levelEmbedding (n : ℕ+) (f : K⸨X⸩) :
     realAddVal K (levelEmbedding K n f) = f.orderTop.map fun k : ℤ ↦ (k : ℝ) / n := by
   rw [realAddVal_apply, addVal_levelEmbedding, WithTop.map_map]
@@ -226,8 +249,8 @@ theorem realAddVal_levelEmbedding (n : ℕ+) (f : K⸨X⸩) :
   funext k
   simp
 
-/-- On the Laurent-series field `K⸨X⸩`, the real valuation of the Puiseux field is the real order
-valuation `LaurentSeries.realAddVal K`. -/
+/-- On the Laurent-series field {lean}`K⸨X⸩`, the real valuation of the Puiseux field is the real
+order valuation {lean}`LaurentSeries.realAddVal K`. -/
 @[simp]
 theorem realAddVal_algebraMap (f : K⸨X⸩) :
     realAddVal K (algebraMap K⸨X⸩ (puiseuxField K) f) = LaurentSeries.realAddVal K f := by
@@ -236,8 +259,8 @@ theorem realAddVal_algebraMap (f : K⸨X⸩) :
 
 /-! ### The valuation topology -/
 
-/-- The order balls `{x | q ≤ ord x}`, for `q ∈ ℚ`, form a basis of neighbourhoods of zero in the
-Puiseux field. -/
+/-- The order balls $`\{x \mid q \le \operatorname{ord}(x)\}`, for $`q \in \mathbb{Q}`, form a basis
+of neighbourhoods of zero in the Puiseux field. -/
 theorem hasBasis_nhds_zero :
     (𝓝 (0 : puiseuxField K)).HasBasis (fun _ : ℚ ↦ True)
       fun q ↦ {x | (q : WithTop ℚ) ≤ addVal K x} := by
@@ -259,8 +282,8 @@ theorem hasBasis_nhds_zero :
       valuation_lt_exp_neg_iff] at hx
     exact hx.le
 
-/-- **Convergence criterion**: a family of Puiseux series converges to `x` exactly when the order
-of its difference with `x` eventually exceeds every rational bound. -/
+/-- *Convergence criterion*: a family of Puiseux series converges to {lean}`x` exactly when the
+order of its difference with {lean}`x` eventually exceeds every rational bound. -/
 theorem tendsto_iff_addVal_sub {ι : Type*} {l : Filter ι} (f : ι → puiseuxField K)
     (x : puiseuxField K) :
     Tendsto f l (𝓝 x) ↔ ∀ q : ℚ, ∀ᶠ i in l, (q : WithTop ℚ) ≤ addVal K (f i - x) := by
@@ -277,15 +300,15 @@ theorem continuous_levelEmbedding (n : ℕ+) : Continuous (levelEmbedding K n) :
   refine le_trans ?_ ((div_le_addVal_levelEmbedding_iff n f _).mpr hf)
   exact WithTop.coe_le_coe.mpr ((le_div_iff₀ (by positivity)).mpr (Int.le_ceil _))
 
-/-- The `K⸨X⸩`-algebra map into the Puiseux field is continuous. -/
+/-- The {lean}`K⸨X⸩`-algebra map into the Puiseux field is continuous. -/
 theorem continuous_algebraMap_laurentSeries : Continuous (algebraMap K⸨X⸩ (puiseuxField K)) := by
   have h : (algebraMap K⸨X⸩ (puiseuxField K) : K⸨X⸩ → puiseuxField K) = levelEmbedding K 1 :=
     funext algebraMap_laurentSeries_apply
   rw [h]
   exact continuous_levelEmbedding 1
 
-/-- Every level embedding is a topological embedding: `K⸨X⸩` is homeomorphic to its level-`n`
-image in the Puiseux field. -/
+/-- Every level embedding is a topological embedding: {lean}`K⸨X⸩` is homeomorphic to its
+level-{lean}`n` image in the Puiseux field. -/
 theorem isEmbedding_levelEmbedding (n : ℕ+) : IsEmbedding (levelEmbedding K n) := by
   refine ⟨IsTopologicalAddGroup.isInducing_iff_nhds_zero.mpr (le_antisymm ?_ ?_),
     (levelEmbedding K n).toRingHom.injective⟩
@@ -296,9 +319,9 @@ theorem isEmbedding_levelEmbedding (n : ℕ+) : IsEmbedding (levelEmbedding K n)
     rw [id, sub_zero]
     exact (div_le_addVal_levelEmbedding_iff n f k).mp hy
 
-/-! ### The valuation ring and integral closure of `K⟦X⟧` -/
+/-! ### The valuation ring and integral closure of {forward_lean}`K⟦X⟧` -/
 
-/-- Every power series has nonnegative additive valuation at every level `n` in the Puiseux
+/-- Every power series has nonnegative additive valuation at every level {lean}`n` in the Puiseux
 field. -/
 theorem addVal_levelEmbedding_powerSeries_nonneg (n : ℕ+) (f : K⟦X⟧) :
     0 ≤ addVal K (levelEmbedding K n (f : K⸨X⸩)) := by
@@ -314,14 +337,14 @@ theorem addVal_algebraMap_powerSeries_nonneg (f : K⟦X⟧) :
     0 ≤ addVal K (algebraMap K⟦X⟧ (puiseuxField K) f) :=
   addVal_levelEmbedding_powerSeries_nonneg 1 f
 
-/-- Every power series maps into the valuation ring `{x | valuation K x ≤ 1}` of the Puiseux
+/-- Every power series maps into the valuation ring {lean}`{x | valuation K x ≤ 1}` of the Puiseux
 field. -/
 theorem valuation_algebraMap_powerSeries_le_one (f : K⟦X⟧) :
     valuation K (algebraMap K⟦X⟧ (puiseuxField K) f) ≤ 1 :=
   valuation_le_one_iff.mpr (addVal_algebraMap_powerSeries_nonneg f)
 
-/-- A Puiseux series of nonnegative additive valuation is the level-`N` image of a formal power
-series `f ∈ K⟦X⟧`. -/
+/-- A Puiseux series of nonnegative additive valuation is the level-$`N` image of a formal power
+series $`f \in K[\![X]\!]`. -/
 theorem exists_levelEmbedding_powerSeries_of_addVal_nonneg {x : puiseuxField K}
     (hx : 0 ≤ addVal K x) :
     ∃ (N : ℕ+) (f : K⟦X⟧), x = levelEmbedding K N (f : K⸨X⸩) := by
@@ -334,8 +357,8 @@ theorem exists_levelEmbedding_powerSeries_of_addVal_nonneg {x : puiseuxField K}
       coeff_eq_zero_of_lt_orderTop ((WithTop.coe_lt_coe.mpr hk).trans_le hord)
   exact ⟨N, f, rfl⟩
 
-/-- **Integral closure of `K⟦X⟧` in the Puiseux field**: a Puiseux series is integral over `K⟦X⟧`
-if and only if its multiplicative valuation is at most `1`. -/
+/-- *Integral closure of {lean}`K⟦X⟧` in the Puiseux field*: a Puiseux series is integral over
+{lean}`K⟦X⟧` if and only if its multiplicative valuation is at most $`1`. -/
 theorem isIntegral_powerSeries_iff {x : puiseuxField K} :
     IsIntegral K⟦X⟧ x ↔ valuation K x ≤ 1 := by
   refine ⟨fun hx ↦ (Subring.integralClosure_le_iff (T := (valuation K).integer)).mpr
@@ -359,8 +382,8 @@ theorem isIntegral_powerSeries_iff {x : puiseuxField K} :
   rw [hdecomp]
   exact IsIntegral.sum _ fun r _ ↦ (hu.pow r).mul isIntegral_algebraMap
 
-/-- Additive-valuation form of `isIntegral_powerSeries_iff`: a Puiseux series is integral over
-`K⟦X⟧` if and only if its rational order is nonnegative. -/
+/-- Additive-valuation form of {name}`isIntegral_powerSeries_iff`: a Puiseux series is integral over
+{lean}`K⟦X⟧` if and only if its rational order is nonnegative. -/
 theorem isIntegral_powerSeries_iff_addVal_nonneg {x : puiseuxField K} :
     IsIntegral K⟦X⟧ x ↔ 0 ≤ addVal K x := by
   rw [isIntegral_powerSeries_iff, valuation_le_one_iff]
@@ -411,9 +434,9 @@ theorem cauchySeq_sum_single {e : ℕ → ℚ} (he : Tendsto e atTop atTop) (c :
   rw [addVal_apply, coe_single]
   exact (WithTop.coe_le_coe.mpr (hN j hjN)).trans orderTop_single_le
 
-/-- If the exponents `e j` are distinct and their denominators are not all divisors of a single
-positive integer, then partial sums of the monomials `c j t ^ (e j)`, with `c j ≠ 0`, converge to
-no Puiseux series: a limit would contain every exponent `e j` in its support. -/
+/-- If the exponents $`e(j)` are distinct and their denominators are not all divisors of a single
+positive integer, then partial sums of the monomials $`c j t^{e j}`, with $`c j \ne 0`, converge to
+no Puiseux series: a limit would contain every exponent $`e(j)` in its support. -/
 theorem not_tendsto_sum_single {e : ℕ → ℚ} (he : Function.Injective e)
     (hden : ∀ n : ℕ+, ∃ j, ¬ (e j).den ∣ n) {c : ℕ → K} (hc : ∀ j, c j ≠ 0)
     (x : puiseuxField K) :
@@ -436,7 +459,7 @@ theorem not_tendsto_sum_single {e : ℕ → ℚ} (he : Function.Injective e)
   exact hj (hn (e j) (by rw [mem_support, hcoeff j]; exact hc j))
 
 variable (K) in
-/-- **The Puiseux field is not complete.** The partial sums of `∑ j, t ^ ((j + 1) + 1 / (j + 2))`
+/-- *The Puiseux field is not complete.* The partial sums of $`\sum_j t^{(j + 1) + 1 / (j + 2)}`
 form a Cauchy sequence without a limit. -/
 theorem not_completeSpace : ¬ CompleteSpace (puiseuxField K) := by
   intro _

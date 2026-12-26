@@ -7,47 +7,55 @@ module
 
 public import Mathlib.RingTheory.Localization.Away.Basic
 import TauCeti.RingTheory.Ideal.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localizations in a tower of algebras
 
-Let `A → B → S` be a tower of commutative semirings and `M` a submonoid of `A`.
+Let $`A \to B \to S` be a tower of commutative semirings and $`M` a submonoid of $`A`.
 
-Going up, if `S` is a localization of `A` at `M` and `B → S` is injective (for instance, `B` is an
-`A`-subalgebra of `S`), then `S` is also the localization of `B` at the image of `M`: inverting `M`
-in `B` changes nothing beyond `S`. In particular, for the localization away from an element `a`,
-the induced map `A_a → B_a` is bijective. This applies to the affine charts `A[I/a] ⊆ A_a` of a
-blowup, which become `A_a` again after inverting `a`.
+Going up, if $`S` is a localization of $`A` at $`M` and $`B \to S` is injective (for instance, $`B`
+is an $`A`-subalgebra of $`S`), then $`S` is also the localization of $`B` at the image of $`M`:
+inverting $`M` in $`B` changes nothing beyond $`S`. In particular, for the localization away from an
+element $`a`, the induced map $`A_a \to B_a` is bijective. This applies to the affine charts
+$`A[I/a] \subseteq A_a` of a blowup, which become $`A_a` again after inverting $`a`.
 
-Going down, if `S` is a localization of `B` at the image of `M`, then `S` is already a localization
-of `A` at `M` if and only if every element of `B` is pushed into the image of `A` by some element
-of `M` and any two elements of `A` with the same image in `B` are equalized by some element of `M`.
-When `A` is a commutative ring and `A → B` is surjective, this simplifies to asking that every
-element of `ker (A → B)` be annihilated by some element of `M`.
+Going down, if $`S` is a localization of $`B` at the image of $`M`, then $`S` is already a
+localization of $`A` at $`M` if and only if every element of $`B` is pushed into the image of $`A`
+by some element of $`M` and any two elements of $`A` with the same image in $`B` are equalized by
+some element of $`M`. When $`A` is a commutative ring and $`A \to B` is surjective, this simplifies
+to asking that every element of $`\ker (A \to B)` be annihilated by some element of $`M`.
 
 ## Main results
 
-* `IsLocalization.isLocalization_algebraMapSubmonoid_of_injective`: `S` is the localization of
-  `B` at the image of `M`.
-* `IsLocalization.Away.bijective_awayMap_of_injective`: for `S` a localization away from `a`,
-  the map `Localization.awayMap (algebraMap A B) a : A_a → B_a` is bijective.
-* `IsLocalization.Away.bijective_awayMap_iff`: for `φ : B → C` and a localization `L` of `C` away
-  from `φ b`, the map `awayMap φ b : B_b → C_{φ b}` is bijective exactly when `L` is also a
-  localization of `B` away from `b`.
-* `IsLocalization.iff_of_isLocalization_algebraMapSubmonoid`: characterization of when a
-  localization `S` of `B` at the image of `M` is already a localization of `A` at `M`.
-* `IsLocalization.iff_exists_mul_eq_zero_of_surjective`: for a surjective map `A → B` out of a
-  commutative ring, a localization `S` of `B` at the image of `M` is a localization of `A` at `M`
-  if and only if every element of `ker (A → B)` is annihilated by some element of `M`.
+* {forward}`IsLocalization.isLocalization_algebraMapSubmonoid_of_injective`: $`S` is the
+  localization of $`B` at the image of $`M`.
+* {forward}`IsLocalization.Away.bijective_awayMap_of_injective`: for $`S` a localization away from
+  $`a`, the map
+  $`\operatorname{awayMap}(\operatorname{algebraMap}_{A,B}, a) : A_a \to B_a` (that is,
+  {name}`Localization.awayMap`) is bijective.
+* {forward}`IsLocalization.Away.bijective_awayMap_iff`: for $`\varphi : B \to C` and a localization
+  $`L` of $`C` away from $`\varphi b`, the map
+  $`\operatorname{awayMap}(\varphi, b) : B_b \to C_{\varphi b}` is bijective exactly when $`L` is
+  also a localization of $`B` away from $`b`.
+* {forward}`IsLocalization.iff_of_isLocalization_algebraMapSubmonoid`: characterization of when a
+  localization $`S` of $`B` at the image of $`M` is already a localization of $`A` at $`M`.
+* {forward}`IsLocalization.iff_exists_mul_eq_zero_of_surjective`: for a surjective map $`A \to B`
+  out of a commutative ring, a localization $`S` of $`B` at the image of $`M` is a localization of
+  $`A` at $`M` if and only if every element of $`\ker (A \to B)` is annihilated by some element of
+  $`M`.
 -/
 
 public section
 
 namespace IsLocalization
 
-/-- Let `φ : B → C` be a ring homomorphism, `b : B`, and `L` a localization of `C` away from `φ b`
-whose `B`-algebra structure is the composite `B → C → L`. Then `awayMap φ b : B_b → C_{φ b}` is
-bijective if and only if `L` is also a localization of `B` away from `b`. -/
+/-- Let $`\varphi : B \to C` be a ring homomorphism, $`b : B`, and {lean}`L` a localization of
+{lean}`C` away from {lean}`φ b` whose {lean}`B`-algebra structure is the composite $`B \to C \to L`.
+Then $`\operatorname{awayMap}(\varphi, b) : B_b \to C_{\varphi b}` is bijective if and only if
+{lean}`L` is also a localization of {lean}`B` away from {lean}`b`. -/
 theorem Away.bijective_awayMap_iff {B C L : Type*} [CommSemiring B] [CommSemiring C]
     [CommSemiring L] [Algebra B L] [Algebra C L] (φ : B →+* C) (b : B)
     (hφ : (algebraMap C L).comp φ = algebraMap B L) [IsLocalization.Away (φ b) L] :
@@ -71,9 +79,9 @@ section Intermediate
 variable {A B S : Type*} [CommSemiring A] [CommSemiring B] [CommSemiring S] [Algebra A B]
   [Algebra B S] [Algebra A S] [IsScalarTower A B S]
 
-/-- **An intermediate ring of a localization.** If `S` is a localization of `A` at `M` and the
-map `B → S` from an intermediate `A`-algebra `B` is injective, then `S` is the localization of
-`B` at the image of `M`. -/
+/-- *An intermediate ring of a localization.* If {lean}`S` is a localization of {lean}`A` at
+{lean}`M` and the map $`B \to S` from an intermediate {lean}`A`-algebra {lean}`B` is injective, then
+{lean}`S` is the localization of {lean}`B` at the image of {lean}`M`. -/
 theorem isLocalization_algebraMapSubmonoid_of_injective (M : Submonoid A) [IsLocalization M S]
     (h : Function.Injective (algebraMap B S)) :
     IsLocalization (Algebra.algebraMapSubmonoid B M) S where
@@ -86,9 +94,10 @@ theorem isLocalization_algebraMapSubmonoid_of_injective (M : Submonoid A) [IsLoc
       by simpa [← IsScalarTower.algebraMap_apply] using hz⟩
   exists_of_eq hxy := ⟨1, by simpa using h hxy⟩
 
-/-- **Inverting `a` in an intermediate ring of `A_a`.** If `S` is a localization of `A` away
-from `a` and the map `B → S` from an intermediate `A`-algebra `B` is injective, then the induced
-map `A_a → B_a` of localizations away from `a` is bijective. -/
+/-- *Inverting {lean}`a` in an intermediate ring of $`A_a`.* If {lean}`S` is a localization of
+{lean}`A` away from {lean}`a` and the map $`B \to S` from an intermediate {lean}`A`-algebra
+{lean}`B` is injective, then the induced map $`A_a \to B_a` of localizations away from {lean}`a` is
+bijective. -/
 theorem Away.bijective_awayMap_of_injective (a : A) [IsLocalization.Away a S]
     (h : Function.Injective (algebraMap B S)) :
     Function.Bijective (Localization.awayMap (algebraMap A B) a) := by
@@ -97,10 +106,11 @@ theorem Away.bijective_awayMap_of_injective (a : A) [IsLocalization.Away a S]
       isLocalization_algebraMapSubmonoid_of_injective (Submonoid.powers a) h
   exact (bijective_awayMap_iff (algebraMap A B) a (IsScalarTower.algebraMap_eq A B S).symm).mpr ‹_›
 
-/-- **Descending a localization along an algebra map.** If `S` is a localization of `B` at the
-image of a submonoid `M` of `A`, then `S` is already a localization of `A` at `M` if and only if
-every element of `B` is pushed into the image of `A` by some element of `M`, and any two elements
-of `A` with the same image in `B` are equalized by some element of `M`. -/
+/-- *Descending a localization along an algebra map.* If {lean}`S` is a localization of {lean}`B` at
+the image of a submonoid {lean}`M` of {lean}`A`, then {lean}`S` is already a localization of
+{lean}`A` at {lean}`M` if and only if every element of {lean}`B` is pushed into the image of
+{lean}`A` by some element of {lean}`M`, and any two elements of {lean}`A` with the same image in
+{lean}`B` are equalized by some element of {lean}`M`. -/
 theorem iff_of_isLocalization_algebraMapSubmonoid (M : Submonoid A)
     [IsLocalization (Algebra.algebraMapSubmonoid B M) S] :
     IsLocalization M S ↔
@@ -141,9 +151,10 @@ theorem iff_of_isLocalization_algebraMapSubmonoid (M : Submonoid A)
 
 end Intermediate
 
-/-- If `A → B` is a surjective algebra map from a commutative ring `A` and `S` is a localization
-of `B` at the image of `M`, then `S` is a localization of `A` at `M` if and only if every element
-of `ker (A → B)` is annihilated by some element of `M`. -/
+/-- If $`A \to B` is a surjective algebra map from a commutative ring {lean}`A` and {lean}`S` is a
+localization of {lean}`B` at the image of {lean}`M`, then {lean}`S` is a localization of {lean}`A`
+at {lean}`M` if and only if every element of $`\ker (A \to B)` is annihilated by some element of
+{lean}`M`. -/
 theorem iff_exists_mul_eq_zero_of_surjective {A B S : Type*} [CommRing A] [CommSemiring B]
     [CommSemiring S] [Algebra A B] [Algebra B S] [Algebra A S] [IsScalarTower A B S]
     (M : Submonoid A) [IsLocalization (Algebra.algebraMapSubmonoid B M) S]

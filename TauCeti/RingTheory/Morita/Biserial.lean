@@ -10,14 +10,16 @@ public import TauCeti.RingTheory.Morita.Opposite
 import TauCeti.Algebra.Category.ModuleCat.Equivalence
 import TauCeti.Algebra.Category.ModuleCat.Indecomposable
 
+set_option doc.verso true
+
 /-!
 # Morita invariance of biseriality
 
 An equivalence of module categories identifies the finitely generated indecomposable projectives.
-The order isomorphism `CategoryTheory.Equivalence.submoduleOrderIso` preserves the Jacobson
+The order isomorphism {name}`CategoryTheory.Equivalence.submoduleOrderIso` preserves the Jacobson
 radical and its decomposition into two uniserial branches meeting in zero or a simple submodule.
 This gives invariance of left biseriality. Applying the same argument to opposite algebras
-via `IsMoritaEquivalent.mulOpposite` gives invariance of biseriality on both sides.
+via {name}`IsMoritaEquivalent.mulOpposite` gives invariance of biseriality on both sides.
 -/
 
 public section
@@ -61,7 +63,7 @@ theorem isLeftBiserial_iff (h : IsMoritaEquivalent R A B) :
     IsLeftBiserial A ↔ IsLeftBiserial B :=
   h.cond.some.eqv.isLeftBiserial_iff
 
-/-- **Biseriality is Morita invariant** over an arbitrary commutative base. -/
+/-- *Biseriality is Morita invariant* over an arbitrary commutative base. -/
 theorem isBiserial_iff (h : IsMoritaEquivalent R A B) : IsBiserial A ↔ IsBiserial B := by
   rw [TauCeti.isBiserial_iff, TauCeti.isBiserial_iff]
   exact h.isLeftBiserial_iff.and h.mulOpposite.isLeftBiserial_iff

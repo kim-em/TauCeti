@@ -11,42 +11,48 @@ public import TauCeti.RingTheory.Iwasawa.PseudoIsomorphism
 import TauCeti.RingTheory.Iwasawa.StructureTheorem
 import TauCeti.RingTheory.PowerSeries.Weierstrass.HeightOne
 import TauCeti.RingTheory.RegularLocalRing.PowerSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The structure theorem for Iwasawa modules
 
-Let `O` be a discrete valuation ring with uniformiser `ϖ`, complete for its maximal ideal, and let
-`Λ = O⟦X⟧` be the Iwasawa algebra over `O`. An *elementary* `Λ`-module is a module
-`Λʳ × ∏ᵢ Λ ⧸ (ϖ ^ mᵢ) × ∏ⱼ Λ ⧸ (Fⱼ ^ nⱼ)` with each `Fⱼ` an irreducible distinguished polynomial.
-Every finitely generated `Λ`-module admits a pseudo-isomorphism, that is a map with finite kernel
-and cokernel when the residue field of `O` is finite, onto an elementary module. The vertical
-factors are powers of the uniformiser `ϖ`, not of `p`, which matters when `O` is ramified over
-`ℤ_p`.
+Let $`O` be a discrete valuation ring with uniformiser $`\varpi`, complete for its maximal ideal,
+and let $`\Lambda = O[[X]]` be the Iwasawa algebra over $`O`. An _elementary_ $`\Lambda`-module is a
+module $`\Lambda^r \times \prod_i \Lambda/(\varpi^{m_i}) \times \prod_j \Lambda/(F_j^{n_j})` with
+each $`F_j` an irreducible distinguished polynomial. Every finitely generated $`\Lambda`-module
+admits a pseudo-isomorphism, that is a map with finite kernel and cokernel when the residue field of
+$`O` is finite, onto an elementary module. The vertical factors are powers of the uniformiser
+$`\varpi`, not of $`p`, which matters when $`O` is ramified over $`\mathbb{Z}_p`.
 
 This specialises the structure theorem over a regular local ring of dimension two
-(`TauCeti.Iwasawa.exists_isPseudoIsomorphism_prod_pi_quotient_pow`) to `Λ`, whose height-one primes
-are `(ϖ)` and the ideals `(F)` with `F` irreducible and distinguished
-(`PowerSeries.height_eq_one_iff_of_isDiscreteValuationRing`). In terms of the elementary module,
-the Iwasawa invariants of a torsion module are `μ = Σ mᵢ` and `λ = Σ nⱼ deg Fⱼ`, and its
-characteristic polynomial is `∏ Fⱼ ^ nⱼ`.
+({name}`TauCeti.Iwasawa.exists_isPseudoIsomorphism_prod_pi_quotient_pow`) to $`\Lambda`, whose
+height-one primes are $`(\varpi)` and the ideals $`(F)` with $`F` irreducible and distinguished
+({name}`PowerSeries.height_eq_one_iff_of_isDiscreteValuationRing`). In terms of the elementary
+module, the Iwasawa invariants of a torsion module are $`\mu = \Sigma m_i` and
+$`\lambda = \Sigma n_j \deg F_j`, and its characteristic polynomial is $`\prod F_j^{n_j}`.
 
 ## Main definitions
 
-* `TauCeti.Iwasawa.Elementary O ϖ r m F n`: the elementary module
-  `O⟦X⟧ʳ × ∏ᵢ O⟦X⟧ ⧸ (ϖ ^ mᵢ) × ∏ⱼ O⟦X⟧ ⧸ (Fⱼ ^ nⱼ)`.
+* {forward}`TauCeti.Iwasawa.Elementary` of $`O`, $`\varpi`, $`r`, $`m`, $`F`, $`n`: the elementary
+  module
+  $`O[[X]]^r \times \prod_i O[[X]]/(\varpi^{m_i}) \times \prod_j O[[X]]/(F_j^{n_j})`.
 
 ## Main results
 
-* `TauCeti.Iwasawa.isTorsion_elementary_iff`: over a domain `O` with `ϖ ≠ 0` and nonzero `Fⱼ`, an
-  elementary module `Elementary O ϖ r m F n` is torsion over `O⟦X⟧` iff `r = 0`.
-* `TauCeti.Iwasawa.exists_isPseudoIsomorphism_elementary`: every finitely generated
-  `O⟦X⟧`-module admits a pseudo-isomorphism onto an elementary module, with every exponent
-  positive and every `Fⱼ` irreducible and distinguished.
+* {forward}`TauCeti.Iwasawa.isTorsion_elementary_iff`: over a domain $`O` with $`\varpi \ne 0` and
+  nonzero $`F_j`, an elementary module
+  {forward}`TauCeti.Iwasawa.Elementary` of $`O`, $`\varpi`, $`r`, $`m`, $`F`, $`n` is torsion over
+  $`O[[X]]` iff $`r = 0`.
+* {forward}`TauCeti.Iwasawa.exists_isPseudoIsomorphism_elementary`: every finitely generated
+  $`O[[X]]`-module admits a pseudo-isomorphism onto an elementary module, with every exponent
+  positive and every $`F_j` irreducible and distinguished.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, Theorem (5.3.8).
-* L. Washington, *Introduction to Cyclotomic Fields*, second edition, GTM 83, Theorem 13.12.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, Theorem (5.3.8).
+* L. Washington, _Introduction to Cyclotomic Fields_, second edition, GTM 83, Theorem 13.12.
 -/
 
 public section
@@ -56,8 +62,9 @@ open scoped Polynomial PowerSeries
 
 namespace TauCeti.Iwasawa
 
-/-- The elementary `O⟦X⟧`-module `O⟦X⟧ʳ × ∏ᵢ O⟦X⟧ ⧸ (ϖ ^ mᵢ) × ∏ⱼ O⟦X⟧ ⧸ (Fⱼ ^ nⱼ)`, with
-vertical factors indexed by `Fin a` and horizontal factors indexed by `Fin b`. -/
+/-- The elementary {lean}`O⟦X⟧`-module
+$`O[[X]]^r \times \prod_i O[[X]]/(\varpi^{m_i}) \times \prod_j O[[X]]/(F_j^{n_j})`, with vertical
+factors indexed by {lean}`Fin a` and horizontal factors indexed by {lean}`Fin b`. -/
 abbrev Elementary (O : Type*) [CommRing O] (ϖ : O) (r : ℕ) {a b : ℕ} (m : Fin a → ℕ)
     (F : Fin b → O[X]) (n : Fin b → ℕ) : Type _ :=
   (Fin r → O⟦X⟧) × (∀ i, O⟦X⟧ ⧸ Ideal.span {C (ϖ ^ m i)}) ×
@@ -65,16 +72,16 @@ abbrev Elementary (O : Type*) [CommRing O] (ϖ : O) (r : ℕ) {a b : ℕ} (m : F
 
 section Torsion
 
-/-- If an elementary module `Elementary O ϖ r m F n` over a nontrivial commutative ring `O` is
-torsion, its free rank `r` vanishes. -/
+/-- If an elementary module {lean}`Elementary O ϖ r m F n` over a nontrivial commutative ring
+{lean}`O` is torsion, its free rank {lean}`r` vanishes. -/
 theorem eq_zero_of_isTorsion_elementary {O : Type*} [CommRing O] [Nontrivial O] {ϖ : O}
     {r a b : ℕ} {m : Fin a → ℕ} {F : Fin b → O[X]} {n : Fin b → ℕ}
     (hE : Module.IsTorsion O⟦X⟧ (Elementary O ϖ r m F n)) : r = 0 :=
   Fin.isEmpty_iff.mp <| isTorsion_pi_self_iff.mp <|
     hE.of_injective (f := LinearMap.inl _ _ _) LinearMap.inl_injective
 
-/-- A rank-zero elementary module `Elementary O ϖ 0 m F n` over a domain `O` with `ϖ ≠ 0` and
-nonzero horizontal factors is torsion over `O⟦X⟧`. -/
+/-- A rank-zero elementary module {lean}`Elementary O ϖ 0 m F n` over a domain {lean}`O` with
+$`\varpi \ne 0` and nonzero horizontal factors is torsion over {lean}`O⟦X⟧`. -/
 theorem isTorsion_elementary {O : Type*} [CommRing O] [IsDomain O] {ϖ : O} (hϖ : ϖ ≠ 0)
     {a b : ℕ} (m : Fin a → ℕ) {F : Fin b → O[X]} (hF : ∀ j, F j ≠ 0) (n : Fin b → ℕ) :
     Module.IsTorsion O⟦X⟧ (Elementary O ϖ 0 m F n) := by
@@ -90,8 +97,9 @@ theorem isTorsion_elementary {O : Type*} [CommRing O] [IsDomain O] {ϖ : O} (hϖ
   exact (Module.IsTorsion.pi Fin.elim0).prod
     ((Module.IsTorsion.pi hvert).prod (Module.IsTorsion.pi hhor))
 
-/-- Over a domain `O` with `ϖ ≠ 0` and nonzero horizontal factors `Fⱼ`, an elementary module
-`Elementary O ϖ r m F n` is torsion over `O⟦X⟧` if and only if `r = 0`. -/
+/-- Over a domain {lean}`O` with $`\varpi \ne 0` and nonzero horizontal factors $`F_j`, an
+elementary module {lean}`Elementary O ϖ r m F n` is torsion over {lean}`O⟦X⟧` if and only if
+$`r = 0`. -/
 theorem isTorsion_elementary_iff {O : Type*} [CommRing O] [IsDomain O] {ϖ : O} (hϖ : ϖ ≠ 0)
     {r a b : ℕ} {m : Fin a → ℕ} {F : Fin b → O[X]} (hF : ∀ j, F j ≠ 0) {n : Fin b → ℕ} :
     Module.IsTorsion O⟦X⟧ (Elementary O ϖ r m F n) ↔ r = 0 :=
@@ -102,11 +110,12 @@ end Torsion
 variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
   [IsAdicComplete (maximalIdeal O) O] {ϖ : O} {M : Type*} [AddCommGroup M] [Module O⟦X⟧ M]
 
-/-- **The structure theorem for Iwasawa modules.** Let `O` be a discrete valuation ring with
-uniformiser `ϖ`, complete for its maximal ideal. Every finitely generated `O⟦X⟧`-module admits a
-pseudo-isomorphism onto an elementary module `O⟦X⟧ʳ × ∏ᵢ O⟦X⟧ ⧸ (ϖ ^ mᵢ) × ∏ⱼ O⟦X⟧ ⧸ (Fⱼ ^ nⱼ)`
-with every `mᵢ` and `nⱼ` positive and every `Fⱼ` irreducible and distinguished.
-Neukirch–Schmidt–Wingberg, Theorem (5.3.8). -/
+/-- *The structure theorem for Iwasawa modules.* Let {lean}`O` be a discrete valuation ring with
+uniformiser {lean}`ϖ`, complete for its maximal ideal. Every finitely generated {lean}`O⟦X⟧`-module
+admits a pseudo-isomorphism onto an elementary module
+$`O[[X]]^r \times \prod_i O[[X]]/(\varpi^{m_i}) \times \prod_j O[[X]]/(F_j^{n_j})` with every $`m_i`
+and $`n_j` positive and every $`F_j` irreducible and distinguished. Neukirch–Schmidt–Wingberg,
+Theorem (5.3.8). -/
 theorem exists_isPseudoIsomorphism_elementary (hϖ : Irreducible ϖ) [Module.Finite O⟦X⟧ M] :
     ∃ (r a b : ℕ) (m : Fin a → ℕ) (F : Fin b → O[X]) (n : Fin b → ℕ), (∀ i, m i ≠ 0) ∧
       (∀ j, (F j).IsDistinguishedAt (maximalIdeal O) ∧ Irreducible (F j) ∧ n j ≠ 0) ∧

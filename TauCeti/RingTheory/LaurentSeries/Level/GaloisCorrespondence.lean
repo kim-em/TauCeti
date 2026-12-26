@@ -7,46 +7,52 @@ module
 
 public import TauCeti.RingTheory.LaurentSeries.Level.Kummer
 public import TauCeti.RingTheory.LaurentSeries.RamificationIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois correspondence on a ramified level
 
-Let `K` be a field and `n ∣ m` positive integers. The level-`m` subfield `K⸨t ^ (1 / m)⸩` of the
-Puiseux field contains the level-`n` subfield `K⸨t ^ (1 / n)⸩`, and the `m`-th roots of unity `η`
-of `K` act on level `m` by the Kummer automorphisms `t ^ (1 / m) ↦ η t ^ (1 / m)`
-(`TauCeti.puiseuxField.levelKummer`). Such an automorphism fixes level `n` exactly when
-`η ^ (m / n) = 1`, and the fixed field of a primitive `(m / n)`-th root of unity is level `n`
-(`TauCeti.puiseuxField.levelKummer_mem_fixingSubgroup_restrict_iff` and
-`TauCeti.puiseuxField.fixedField_zpowers_levelKummer`). This file identifies the fixed field of
-all `(m / n)`-th roots of unity at once, the kernel of the power map `η ↦ η ^ (m / n)`, and hence
-identifies the subgroup fixing level `n` with the `(m / n)`-th roots of unity.
+Let $`K` be a field and $`n \mid m` positive integers. The level-$`m` subfield $`K(\!(t^{1/m})\!)`
+of the Puiseux field contains the level-$`n` subfield $`K(\!(t^{1/n})\!)`, and the $`m`-th roots of
+unity $`\eta` of $`K` act on level $`m` by the Kummer automorphisms
+$`t^{1 / m} \mapsto \eta t^{1 / m}` ({name}`TauCeti.puiseuxField.levelKummer`). Such an automorphism
+fixes level $`n` exactly when $`\eta^{m / n} = 1`, and the fixed field of a primitive $`(m / n)`-th
+root of unity is level $`n`
+({name}`TauCeti.puiseuxField.levelKummer_mem_fixingSubgroup_restrict_iff` and
+{name}`TauCeti.puiseuxField.fixedField_zpowers_levelKummer`). This file identifies the fixed field
+of all $`(m / n)`-th roots of unity at once, the kernel of the power map
+$`\eta \mapsto \eta^{m / n}`, and hence identifies the subgroup fixing level $`n` with the
+$`(m / n)`-th roots of unity.
 
-When `K` contains a primitive `m`-th root of unity, level `m` is a cyclic Galois extension of
-`K⸨X⸩` with group `μₘ(K)` (`TauCeti.puiseuxField.levelGalEquivRootsOfUnity`). Since every
-intermediate field of level `m` is then the level of its degree
-(`TauCeti.puiseuxField.eq_restrict_level_of_finrank_eq`), every intermediate field of level `m`
-over `K⸨X⸩` is a level `n` with `n ∣ m`. Ordering the positive integers by divisibility
-(`TauCeti.RamificationIndex`), this is an order isomorphism between the divisors of `m` and the
-intermediate fields of level `m`.
+When $`K` contains a primitive $`m`-th root of unity, level $`m` is a cyclic Galois extension of
+$`K(\!(X)\!)` with group $`\mu_m(K)` ({name}`TauCeti.puiseuxField.levelGalEquivRootsOfUnity`). Since
+every intermediate field of level $`m` is then the level of its degree
+({name}`TauCeti.puiseuxField.eq_restrict_level_of_finrank_eq`), every intermediate field of level
+$`m` over $`K(\!(X)\!)` is a level $`n` with $`n \mid m`. Ordering the positive integers by
+divisibility ({name}`TauCeti.RamificationIndex`), this is an order isomorphism between the divisors
+of $`m` and the intermediate fields of level $`m`.
 
 ## Main definitions
 
-* `TauCeti.puiseuxField.restrictLevelOrderIso K m`: when `K` contains a primitive `m`-th root of
-  unity, the order isomorphism `n ↦ level n` from the divisors of `m`, ordered by divisibility, to
-  the intermediate fields of level `m` over `K⸨X⸩`.
+* {forward}`TauCeti.puiseuxField.restrictLevelOrderIso` applied to $`K` and $`m`: when $`K` contains
+  a primitive $`m`-th root of unity, the order isomorphism $`n \mapsto \operatorname{level}(n)` from
+  the divisors of $`m`, ordered by divisibility, to the intermediate fields of level $`m` over
+  $`K(\!(X)\!)`.
 
 ## Main results
 
-* `TauCeti.puiseuxField.fixedField_map_ker_levelKummer`: if `K` has enough `(m / n)`-th roots of
-  unity, the fixed field in level `m` of all `(m / n)`-th roots of unity is level `n`.
-* `TauCeti.puiseuxField.fixingSubgroup_restrict_level`: if `K` has enough `(m / n)`-th roots of
-  unity, the automorphisms of level `m` fixing level `n` are the Kummer automorphisms of the
-  `(m / n)`-th roots of unity.
-* `TauCeti.puiseuxField.mem_fixingSubgroup_restrict_level_iff`: with a primitive `m`-th root of
-  unity in `K`, an automorphism of level `m` fixes level `n` exactly when its root of unity `η`
-  satisfies `η ^ (m / n) = 1`.
-* `IntermediateField.exists_eq_restrict_level`: with a primitive `m`-th root of unity in `K`,
-  every intermediate field of level `m` is a level `n` with `n ∣ m`.
+* {forward}`TauCeti.puiseuxField.fixedField_map_ker_levelKummer`: if $`K` has enough $`(m / n)`-th
+  roots of unity, the fixed field in level $`m` of all $`(m / n)`-th roots of unity is level $`n`.
+* {forward}`TauCeti.puiseuxField.fixingSubgroup_restrict_level`: if $`K` has enough $`(m / n)`-th
+  roots of unity, the automorphisms of level $`m` fixing level $`n` are the Kummer automorphisms of
+  the $`(m / n)`-th roots of unity.
+* {forward}`TauCeti.puiseuxField.mem_fixingSubgroup_restrict_level_iff`: with a primitive $`m`-th
+  root of unity in $`K`, an automorphism of level $`m` fixes level $`n` exactly when its root of
+  unity $`\eta` satisfies $`\eta^{m / n} = 1`.
+* {forward}`IntermediateField.exists_eq_restrict_level`: with a primitive $`m`-th root of unity in
+  $`K`, every intermediate field of level $`m` is a level $`n` with $`n \mid m`.
 -/
 
 public section
@@ -58,10 +64,10 @@ namespace TauCeti.puiseuxField
 
 variable {K : Type*} [Field K] {n m : ℕ+}
 
-/-- **Fixed field of the `(m / n)`-th roots of unity.** For `n ∣ m`, if `K` has enough
-`(m / n)`-th roots of unity, then the series of level `m` fixed by the Kummer automorphisms of all
-`(m / n)`-th roots of unity, the kernel of the power map `η ↦ η ^ (m / n)` from `μₘ(K)` to
-`μₙ(K)`, form level `n`. -/
+/-- *Fixed field of the $`(m / n)`-th roots of unity.* For $`n \mid m`, if {lean}`K` has enough
+$`(m / n)`-th roots of unity, then the series of level {lean}`m` fixed by the Kummer automorphisms
+of all $`(m / n)`-th roots of unity, the kernel of the power map $`\eta \mapsto \eta^{m / n}` from
+$`\mu_m(K)` to $`\mu_n(K)`, form level {lean}`n`. -/
 theorem fixedField_map_ker_levelKummer (h : n ∣ m) [HasEnoughRootsOfUnity K ((m : ℕ) / n)] :
     fixedField ((rootsOfUnityPowOfDvd (M := K) (PNat.dvd_iff.mp h)).ker.map (levelKummer K m)) =
       restrict (level_le_level_of_dvd K h) := by
@@ -78,9 +84,9 @@ theorem fixedField_map_ker_levelKummer (h : n ∣ m) [HasEnoughRootsOfUnity K ((
     exact fun η hη ↦ (levelKummer_mem_fixingSubgroup_restrict_iff h η).mpr
       ((mem_ker_rootsOfUnityPowOfDvd_iff _).mp hη)
 
-/-- **Fixing subgroups.** For `n ∣ m`, if `K` has enough `(m / n)`-th roots of unity, then the
-automorphisms of level `m` over `K⸨X⸩` fixing level `n` are the Kummer automorphisms of the
-`(m / n)`-th roots of unity. -/
+/-- *Fixing subgroups.* For $`n \mid m`, if {lean}`K` has enough $`(m / n)`-th roots of unity, then
+the automorphisms of level {lean}`m` over {lean}`K⸨X⸩` fixing level {lean}`n` are the Kummer
+automorphisms of the $`(m / n)`-th roots of unity. -/
 theorem fixingSubgroup_restrict_level (h : n ∣ m) [HasEnoughRootsOfUnity K ((m : ℕ) / n)] :
     fixingSubgroup (restrict (level_le_level_of_dvd K h)) =
       (rootsOfUnityPowOfDvd (M := K) (PNat.dvd_iff.mp h)).ker.map (levelKummer K m) := by
@@ -91,9 +97,9 @@ section Galois
 
 variable [HasEnoughRootsOfUnity K m]
 
-/-- For `n ∣ m`, if `K` contains a primitive `m`-th root of unity, then an automorphism `σ` of
-level `m` over `K⸨X⸩` fixes level `n` exactly when the root of unity `η` attached to it satisfies
-`η ^ (m / n) = 1`. -/
+/-- For $`n \mid m`, if {lean}`K` contains a primitive {lean}`m`-th root of unity, then an
+automorphism {lean}`σ` of level {lean}`m` over {lean}`K⸨X⸩` fixes level {lean}`n` exactly when the
+root of unity $`\eta` attached to it satisfies $`\eta^{m / n} = 1`. -/
 theorem mem_fixingSubgroup_restrict_level_iff (h : n ∣ m) (σ : Gal(level K m/K⸨X⸩)) :
     σ ∈ fixingSubgroup (restrict (level_le_level_of_dvd K h)) ↔
       ((levelGalEquivRootsOfUnity K m σ : Kˣ) : K) ^ ((m : ℕ) / n) = 1 := by
@@ -104,8 +110,9 @@ theorem mem_fixingSubgroup_restrict_level_iff (h : n ∣ m) (σ : Gal(level K m/
   rw [fixingSubgroup_restrict_level h, hk, Subgroup.mem_map_equiv, MulEquiv.symm_symm,
     mem_ker_rootsOfUnityPowOfDvd_iff, ← Units.val_pow_eq_pow_val, Units.val_eq_one]
 
-/-- If `K` contains a primitive `m`-th root of unity, then every intermediate field of level `m`
-over `K⸨X⸩` is a level `n` with `n ∣ m`, namely the level of its degree. -/
+/-- If {lean}`K` contains a primitive {lean}`m`-th root of unity, then every intermediate field of
+level {lean}`m` over {lean}`K⸨X⸩` is a level $`n` with $`n \mid m`, namely the level of its degree.
+-/
 theorem _root_.IntermediateField.exists_eq_restrict_level
     (E : IntermediateField K⸨X⸩ (level K m)) :
     ∃ (n : ℕ+) (h : n ∣ m), E = restrict (level_le_level_of_dvd K h) := by
@@ -118,10 +125,11 @@ theorem _root_.IntermediateField.exists_eq_restrict_level
   exact ⟨_, hn, eq_restrict_level_of_finrank_eq hn (PNat.toPNat'_coe hpos).symm⟩
 
 variable (K m) in
-/-- **Galois correspondence on a level.** If `K` contains a primitive `m`-th root of unity, then
-`n ↦ level n` is an order isomorphism from the divisors `n` of `m`, ordered by divisibility, to the
-intermediate fields of level `m` over `K⸨X⸩`. The inverse sends an intermediate field to its
-degree (`IntermediateField.coe_toPNat_restrictLevelOrderIso_symm`). -/
+/-- *Galois correspondence on a level.* If {lean}`K` contains a primitive {lean}`m`-th root of
+unity, then $`n \mapsto \operatorname{level}(n)` is an order isomorphism from the divisors $`n` of
+{lean}`m`, ordered by divisibility, to the intermediate fields of level {lean}`m` over {lean}`K⸨X⸩`.
+The inverse sends an intermediate field to its degree
+({forward}`IntermediateField.coe_toPNat_restrictLevelOrderIso_symm`). -/
 noncomputable def restrictLevelOrderIso :
     Set.Iic (⟨m⟩ : RamificationIndex) ≃o IntermediateField K⸨X⸩ (level K m) :=
   OrderIso.ofSurjective
@@ -134,15 +142,16 @@ noncomputable def restrictLevelOrderIso :
       obtain ⟨n, h, rfl⟩ := E.exists_eq_restrict_level
       exact ⟨⟨⟨n⟩, RamificationIndex.le_iff_dvd.mpr h⟩, rfl⟩
 
-/-- The Galois correspondence on level `m` sends a divisor `n` of `m` to level `n`. -/
+/-- The Galois correspondence on level {lean}`m` sends a divisor {lean}`n` of {lean}`m` to level
+{lean}`n`. -/
 @[simp]
 theorem restrictLevelOrderIso_apply (n : Set.Iic (⟨m⟩ : RamificationIndex)) :
     restrictLevelOrderIso K m n =
       restrict (level_le_level_of_dvd K (RamificationIndex.le_iff_dvd.mp n.property)) :=
   (rfl)
 
-/-- The inverse of the Galois correspondence on level `m` sends an intermediate field to its
-degree over `K⸨X⸩`. -/
+/-- The inverse of the Galois correspondence on level {lean}`m` sends an intermediate field to its
+degree over {lean}`K⸨X⸩`. -/
 @[simp]
 theorem _root_.IntermediateField.coe_toPNat_restrictLevelOrderIso_symm
     (E : IntermediateField K⸨X⸩ (level K m)) :

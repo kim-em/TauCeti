@@ -11,50 +11,60 @@ public import Mathlib.RingTheory.Noetherian.Defs
 public import TauCeti.RingTheory.Ideal.PrincipalUnitGroup
 import Mathlib.RingTheory.Filtration
 import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unit filtration of a local ring
 
-For a commutative local ring `S` with maximal ideal `𝔪` and residue field `k`, the **unit
-filtration** is the decreasing sequence of subgroups of `Sˣ` given by the principal unit groups of
-the powers of `𝔪`:
+For a commutative local ring $`S` with maximal ideal $`\mathfrak{m}` and residue field $`k`, the
+*unit filtration* is the decreasing sequence of subgroups of $`S^x` given by the principal unit
+groups of the powers of $`\mathfrak{m}`:
 
-`unitFiltration S i = (𝔪 ^ i).principalUnitGroup = {u : Sˣ | (u : S) - 1 ∈ 𝔪 ^ i}`.
+$`\operatorname{unitFiltration}(S, i) = \operatorname{principalUnitGroup}(\mathfrak{m}^i) = \{u \in S^\times \mid (u : S) - 1 \in \mathfrak{m}^i\}`.
 
-Because `𝔪 ^ 0 = ⊤`, the zeroth step `unitFiltration S 0` is the whole unit group `⊤ : Subgroup Sˣ`,
-while `unitFiltration S i = 1 + 𝔪 ^ i` for `i ≥ 1`. Since `𝔪` is the Jacobson radical of `S`,
-reduction modulo `𝔪` identifies the zeroth successive quotient `U_0 / U_1` with `kˣ`, and
-subtracting `1` identifies each positive successive quotient `U_{n+1} / U_{n+2}` with the additive
-graded piece `𝔪 ^ (n + 1) / 𝔪 ^ (n + 2)` (written `𝔪 ^ (n + 1) ⧸ (𝔪 • ⊤)` to match
-`TauCeti.residueFieldEquivMaximalIdealGradedOfUniformizer`). Without any finiteness or DVR
-assumption, this additive identification determines the torsion of each positive graded piece: when
-`k` has characteristic `p`, every element satisfies `x ^ p = 1` and `U_{n+1} / U_{n+2}` is a
-`p`-group; when `k` has characteristic zero, `U_{n+1} / U_{n+2}` is torsion-free.
+Because $`\mathfrak{m}^0 = \top`, the zeroth step {forward}`TauCeti.IsLocalRing.unitFiltration` of
+$`S` at $`0` is the whole unit group $`\top`, as a subgroup of $`S^\times`, while
+$`\operatorname{unitFiltration}(S, i) = 1 + \mathfrak{m}^i` for $`i \ge 1`. Since $`\mathfrak{m}` is
+the Jacobson radical of $`S`, reduction modulo $`\mathfrak{m}` identifies the zeroth successive
+quotient $`U_0 / U_1` with $`k^x`, and subtracting $`1` identifies each positive successive quotient
+$`U_{n+1} / U_{n+2}` with the additive graded piece $`\mathfrak{m}^{n + 1} / \mathfrak{m}^{n + 2}`
+(written $`\mathfrak{m}^{n + 1} / (\mathfrak{m} \cdot \top)` to match
+{name (scope := "TauCeti.RingTheory.DiscreteValuationRing.Uniformizer")}`TauCeti.residueFieldEquivMaximalIdealGradedOfUniformizer`).
+Without any finiteness or DVR assumption, this additive identification determines the torsion of
+each positive graded piece: when $`k` has characteristic $`p`, every element satisfies $`x^p = 1`
+and $`U_{n+1} / U_{n+2}` is a $`p`-group; when $`k` has characteristic zero, $`U_{n+1} / U_{n+2}` is
+torsion-free.
 
 ## Main definitions
 
-* `TauCeti.IsLocalRing.unitFiltration S i`: the `i`-th step `(𝔪 ^ i).principalUnitGroup` of the
-  unit filtration of `Sˣ`.
-* `TauCeti.IsLocalRing.UnitFiltrationGraded S i`: the successive quotient `U_i / U_{i+1}`.
-* `TauCeti.IsLocalRing.unitFiltrationGradedZeroEquivResidueFieldUnits`: the canonical isomorphism
-  `U_0 / U_1 ≃* (ResidueField S)ˣ` induced by `residue S`.
-* `TauCeti.IsLocalRing.unitFiltrationGradedSuccEquivMaximalIdealGraded`: the canonical isomorphism
-  `U_{n+1} / U_{n+2} ≃* Multiplicative (𝔪 ^ (n + 1) ⧸ (𝔪 • ⊤))` given by `u ↦ (u : S) - 1`.
+* {forward}`TauCeti.IsLocalRing.unitFiltration` (of $`S` at $`i`): the $`i`-th step
+  $`\operatorname{principalUnitGroup}(\mathfrak{m}^i)` of the unit filtration of $`S^x`.
+* $`\operatorname{UnitFiltrationGraded}(S, i)`: the successive quotient $`U_i / U_{i+1}`.
+* {forward}`TauCeti.IsLocalRing.unitFiltrationGradedZeroEquivResidueFieldUnits`: the canonical
+  isomorphism $`U_0 / U_1 \simeq_{*} (\operatorname{ResidueField}(S))^\times` induced by
+  $`\operatorname{residue}(S)`.
+* {forward}`TauCeti.IsLocalRing.unitFiltrationGradedSuccEquivMaximalIdealGraded`: the canonical
+  isomorphism
+  $`U_{n+1} / U_{n+2} \simeq_{*} \operatorname{Multiplicative}(\mathfrak{m}^{n + 1} / (\mathfrak{m} \cdot \top))`
+  given by $`u \mapsto (u : S) - 1`.
 
 ## Main results
 
-* `TauCeti.IsLocalRing.unitFiltration_zero`, `TauCeti.IsLocalRing.unitFiltration_one`, and
-  `TauCeti.IsLocalRing.unitFiltration_antitone`: shallow steps and monotonicity.
-* `TauCeti.IsLocalRing.iInf_unitFiltration_eq_bot`: over a Noetherian local ring, the unit
-  filtration separates points (`⨅ i, U_i = ⊥`).
-* `TauCeti.IsLocalRing.unitFiltrationGraded_succ_pow_eq_one_of_charP`,
-  `TauCeti.IsLocalRing.isPGroup_unitFiltrationGraded_succ`, and
-  `TauCeti.IsLocalRing.eq_one_of_pow_eq_one_unitFiltrationGraded_succ_of_charZero`: torsion of the
-  positive graded pieces determined by the residue characteristic.
+* {forward}`TauCeti.IsLocalRing.unitFiltration_zero`,
+  {forward}`TauCeti.IsLocalRing.unitFiltration_one`, and
+  {forward}`TauCeti.IsLocalRing.unitFiltration_antitone`: shallow steps and monotonicity.
+* {forward}`TauCeti.IsLocalRing.iInf_unitFiltration_eq_bot`: over a Noetherian local ring, the unit
+  filtration separates points ($`\inf_i U_i = \bot`).
+* {forward}`TauCeti.IsLocalRing.unitFiltrationGraded_succ_pow_eq_one_of_charP`,
+  {forward}`TauCeti.IsLocalRing.isPGroup_unitFiltrationGraded_succ`, and
+  {forward}`TauCeti.IsLocalRing.eq_one_of_pow_eq_one_unitFiltrationGraded_succ_of_charZero`: torsion
+  of the positive graded pieces determined by the residue characteristic.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §2.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §2.
 -/
 
 public section
@@ -67,32 +77,33 @@ section Basic
 
 variable (S : Type*) [CommRing S] [IsLocalRing S]
 
-/-- The `i`-th step of the **unit filtration** of a local ring `S`: the subgroup of units `u : Sˣ`
-with `(u : S) - 1 ∈ 𝔪 ^ i`. For `i = 0` this is `⊤`, and for `i ≥ 1` it is `1 + 𝔪 ^ i`. -/
+/-- The {lean}`i`-th step of the *unit filtration* of a local ring {lean}`S`: the subgroup of units
+$`u : S^x` with $`(u : S) - 1 \in \mathfrak{m}^i`. For $`i = 0` this is {lean}`(⊤ : Subgroup Sˣ)`,
+and for $`i \ge 1` it is $`1 + \mathfrak{m}^i`. -/
 def unitFiltration (i : ℕ) : Subgroup Sˣ :=
   (maximalIdeal S ^ i).principalUnitGroup
 
-/-- Unfolds `unitFiltration` to the principal unit group of `𝔪 ^ i`. -/
+/-- Unfolds {name}`unitFiltration` to the principal unit group of $`\mathfrak{m}^i`. -/
 theorem unitFiltration_def (i : ℕ) :
     unitFiltration S i = (maximalIdeal S ^ i).principalUnitGroup :=
   (rfl)
 
 variable {S}
 
-/-- Membership in `unitFiltration S i` is congruence to `1` modulo `𝔪 ^ i`. -/
+/-- Membership in {lean}`unitFiltration S i` is congruence to $`1` modulo $`\mathfrak{m}^i`. -/
 @[simp]
 theorem mem_unitFiltration_iff {i : ℕ} {u : Sˣ} :
     u ∈ unitFiltration S i ↔ (u : S) - 1 ∈ maximalIdeal S ^ i :=
   Ideal.mem_principalUnitGroup
 
-/-- At depth `1`, a unit lies in `unitFiltration S 1` exactly when its residue is `1`. -/
+/-- At depth $`1`, a unit lies in {lean}`unitFiltration S 1` exactly when its residue is $`1`. -/
 theorem mem_unitFiltration_one_iff_residue_eq_one {u : Sˣ} :
     u ∈ unitFiltration S 1 ↔ residue S (u : S) = 1 := by
   rw [mem_unitFiltration_iff, pow_one, ← residue_eq_zero_iff, map_sub, map_one, sub_eq_zero]
 
 variable (S)
 
-/-- The depth-zero step of the unit filtration is the whole unit group `Sˣ`. -/
+/-- The depth-zero step of the unit filtration is the whole unit group $`S^x`. -/
 @[simp]
 theorem unitFiltration_zero : unitFiltration S 0 = ⊤ := by
   rw [unitFiltration_def, pow_zero, Ideal.one_eq_top, Ideal.principalUnitGroup_top]
@@ -105,7 +116,8 @@ theorem unitFiltration_one : unitFiltration S 1 = (maximalIdeal S).principalUnit
 theorem unitFiltration_antitone : Antitone (unitFiltration S) :=
   (maximalIdeal S).principalUnitGroup_pow_antitone
 
-/-- The `i`-th successive quotient `U_i / U_{i+1}` of the unit filtration of a local ring `S`. -/
+/-- The {lean}`i`-th successive quotient $`U_i / U_{i+1}` of the unit filtration of a local ring
+{lean}`S`. -/
 abbrev UnitFiltrationGraded (i : ℕ) :=
   unitFiltration S i ⧸ (unitFiltration S (i + 1)).subgroupOf (unitFiltration S i)
 
@@ -124,8 +136,8 @@ section Graded
 
 variable (S : Type*) [CommRing S] [IsLocalRing S]
 
-/-- Reduction modulo the maximal ideal identifies the depth-zero graded piece `U_0 / U_1` of the
-unit filtration with the multiplicative group `(ResidueField S)ˣ`. -/
+/-- Reduction modulo the maximal ideal identifies the depth-zero graded piece $`U_0 / U_1` of the
+unit filtration with the multiplicative group {lean}`(ResidueField S)ˣ`. -/
 noncomputable def unitFiltrationGradedZeroEquivResidueFieldUnits :
     UnitFiltrationGraded S 0 ≃* (ResidueField S)ˣ :=
   (QuotientGroup.congr
@@ -137,8 +149,8 @@ noncomputable def unitFiltrationGradedZeroEquivResidueFieldUnits :
       simp [unitFiltration_one, Subgroup.mem_subgroupOf])).trans
     (Ideal.unitsQuotientPrincipalUnitGroupEquiv (ringJacobson_eq_maximalIdeal S).ge)
 
-/-- Evaluates `unitFiltrationGradedZeroEquivResidueFieldUnits` on the class of `u` via `Units.map`
-along `residue S`. -/
+/-- Evaluates {name}`unitFiltrationGradedZeroEquivResidueFieldUnits` on the class of {lean}`u` via
+{name}`Units.map` along {lean}`residue S`. -/
 @[simp]
 theorem unitFiltrationGradedZeroEquivResidueFieldUnits_mk (u : unitFiltration S 0) :
     unitFiltrationGradedZeroEquivResidueFieldUnits S (QuotientGroup.mk u) =
@@ -148,17 +160,17 @@ theorem unitFiltrationGradedZeroEquivResidueFieldUnits_mk (u : unitFiltration S 
       Ideal.unitsQuotientPrincipalUnitGroupEquiv_mk
         (ringJacobson_eq_maximalIdeal S).ge (u : Sˣ)
 
-/-- The underlying residue-field value of `unitFiltrationGradedZeroEquivResidueFieldUnits` on the
-class of `u` is `residue S u`. -/
+/-- The underlying residue-field value of {name}`unitFiltrationGradedZeroEquivResidueFieldUnits` on
+the class of {lean}`u` is $`\operatorname{residue}(S, u)`. -/
 theorem coe_unitFiltrationGradedZeroEquivResidueFieldUnits_mk (u : unitFiltration S 0) :
     ((unitFiltrationGradedZeroEquivResidueFieldUnits S (QuotientGroup.mk u) :
         (ResidueField S)ˣ) : ResidueField S) =
       residue S ((u : Sˣ) : S) := by
   simp [unitFiltrationGradedZeroEquivResidueFieldUnits_mk]
 
-/-- Subtracting `1` identifies each positive graded piece `U_{n+1} / U_{n+2}` of the unit
+/-- Subtracting $`1` identifies each positive graded piece $`U_{n+1} / U_{n+2}` of the unit
 filtration with the multiplicative copy of the maximal-ideal graded piece
-`𝔪 ^ (n + 1) ⧸ (𝔪 • ⊤)`. -/
+$`\mathfrak{m}^{n + 1} / (\mathfrak{m} \cdot \top)`. -/
 noncomputable def unitFiltrationGradedSuccEquivMaximalIdealGraded (n : ℕ) :
     UnitFiltrationGraded S (n + 1) ≃*
       Multiplicative ((maximalIdeal S ^ (n + 1) : Ideal S) ⧸
@@ -169,8 +181,8 @@ noncomputable def unitFiltrationGradedSuccEquivMaximalIdealGraded (n : ℕ) :
         (Ideal.smul_top_eq_comap_mul (maximalIdeal S ^ (n + 1))
           (maximalIdeal S)).symm)).toMultiplicative
 
-/-- Evaluates `unitFiltrationGradedSuccEquivMaximalIdealGraded` on the class of `u` as the class of
-`(u : S) - 1`. -/
+/-- Evaluates {name}`unitFiltrationGradedSuccEquivMaximalIdealGraded` on the class of {lean}`u` as
+the class of $`(u : S) - 1`. -/
 @[simp]
 theorem unitFiltrationGradedSuccEquivMaximalIdealGraded_mk (n : ℕ)
     (u : unitFiltration S (n + 1)) :
@@ -184,8 +196,8 @@ theorem unitFiltrationGradedSuccEquivMaximalIdealGraded_mk (n : ℕ)
           (by simpa only [pow_succ] using
             (Ideal.smul_top_eq_comap_mul (maximalIdeal S ^ (n + 1)) (maximalIdeal S)).symm) _)
 
-/-- When the residue field has characteristic `p`, every element of a positive graded piece
-`U_{n+1} / U_{n+2}` satisfies `x ^ p = 1`. -/
+/-- When the residue field has characteristic {lean}`p`, every element of a positive graded piece
+$`U_{n+1} / U_{n+2}` satisfies $`x^p = 1`. -/
 theorem unitFiltrationGraded_succ_pow_eq_one_of_charP (p : ℕ) [CharP (ResidueField S) p]
     (n : ℕ) (x : UnitFiltrationGraded S (n + 1)) :
     x ^ p = 1 := by
@@ -200,15 +212,15 @@ theorem unitFiltrationGraded_succ_pow_eq_one_of_charP (p : ℕ) [CharP (ResidueF
     rw [← Nat.cast_smul_eq_nsmul S, ← Submodule.Quotient.mk_smul, Submodule.Quotient.mk_eq_zero]
     exact Submodule.smul_mem_smul hp Submodule.mem_top
 
-/-- For the residue characteristic `p`, every positive graded piece `U_{n+1} / U_{n+2}` of the
-unit filtration is a `p`-group. No finiteness or DVR assumption is needed. -/
+/-- For the residue characteristic {lean}`p`, every positive graded piece $`U_{n+1} / U_{n+2}` of
+the unit filtration is a {lean}`p`-group. No finiteness or DVR assumption is needed. -/
 theorem isPGroup_unitFiltrationGraded_succ (p : ℕ) [CharP (ResidueField S) p] (n : ℕ) :
     IsPGroup p (UnitFiltrationGraded S (n + 1)) := by
   rw [isPGroup_iff_pow_pow_eq_one]
   exact fun x ↦ ⟨1, by rw [pow_one, unitFiltrationGraded_succ_pow_eq_one_of_charP S p n x]⟩
 
 variable {S} in
-/-- In residue characteristic zero, every positive graded piece `U_{n+1} / U_{n+2}` of the unit
+/-- In residue characteristic zero, every positive graded piece $`U_{n+1} / U_{n+2}` of the unit
 filtration is torsion-free. -/
 theorem eq_one_of_pow_eq_one_unitFiltrationGraded_succ_of_charZero [CharZero (ResidueField S)]
     {n k : ℕ} (hk : k ≠ 0) {x : UnitFiltrationGraded S (n + 1)} (hx : x ^ k = 1) :

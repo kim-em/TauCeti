@@ -11,73 +11,77 @@ public import TauCeti.RingTheory.HahnSeries.Multiplication
 import TauCeti.Algebra.CharP.ArtinSchreier
 import TauCeti.RingTheory.LaurentSeries.PowerSubSelf
 import TauCeti.RingTheory.PowerSeries.Hensel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduced Artin–Schreier representatives of Laurent series
 
-Let `R` be a commutative ring of characteristic exponent `p`. The Artin–Schreier map
-`w ↦ w ^ p - w` is additive on `R⸨X⸩` (`TauCeti.pow_sub_self_add_pow_sub_self`, through
-`HahnSeries.expChar`). For `p = 1` this map is zero. Over a field of positive characteristic
-`p`, a root of `T ^ p - T - u` generates a cyclic extension of `R⸨X⸩` of degree `p` when the
-class of `u` modulo the image is nontrivial. We study when a class has a unique reduced
-representative.
+Let $`R` be a commutative ring of characteristic exponent $`p`. The Artin–Schreier map
+$`w \mapsto w^p - w` is additive on $`R(\!(X)\!)` ({name}`TauCeti.pow_sub_self_add_pow_sub_self`,
+through {name}`HahnSeries.expChar`). For $`p = 1` this map is zero. Over a field of positive
+characteristic $`p`, a root of $`T^p - T - u` generates a cyclic extension of $`R(\!(X)\!)` of
+degree $`p` when the class of $`u` modulo the image is nontrivial. We study when a class has a
+unique reduced representative.
 
-A Laurent series is *Artin–Schreier reduced* (`TauCeti.LaurentSeries.artinSchreierReduced`) if
-its only nonzero coefficients sit at negative exponents not divisible by `p`: it has no constant
-term, no term `aₙ Xⁿ` with `n > 0`, and no polar term `a X^{-pn}`. These form an additive
-subgroup of `R⸨X⸩`.
+A Laurent series is _Artin–Schreier reduced_ ({forward}`TauCeti.LaurentSeries.artinSchreierReduced`)
+if its only nonzero coefficients sit at negative exponents not divisible by $`p`: it has no constant
+term, no term $`a_n X^n` with $`n > 0`, and no polar term $`a X^{-pn}`. These form an additive
+subgroup of $`R(\!(X)\!)`.
 
-* **Uniqueness.** Over a reduced ring, a nonzero series `w ^ p - w` is never reduced. Indeed,
-  for `p > 1` a pole of `w` of order `m` gives a pole of `w ^ p - w` of order `p m`. Otherwise
-  `w ^ p - w` is a power series, and a reduced power series vanishes
-  (`TauCeti.LaurentSeries.pow_sub_self_eq_zero_of_mem_artinSchreierReduced`). So each class
+* *Uniqueness.* Over a reduced ring, a nonzero series $`w^p - w` is never reduced. Indeed,
+  for $`p > 1` a pole of $`w` of order $`m` gives a pole of $`w^p - w` of order $`p m`. Otherwise
+  $`w^p - w` is a power series, and a reduced power series vanishes
+  ({forward}`TauCeti.LaurentSeries.pow_sub_self_eq_zero_of_mem_artinSchreierReduced`). So each class
   contains at most one reduced series. No characteristic hypothesis is needed.
-* **Existence.** If the Frobenius of `R` and the map `a ↦ a ^ p - a` of `R` are surjective (for
-  instance if `R` is an algebraically closed field of characteristic `p`), each class contains a
-  reduced series (`TauCeti.LaurentSeries.exists_sub_pow_sub_self_mem_artinSchreierReduced`).
-  For `p > 1` and surjective Frobenius, the second hypothesis can be weakened to solvability
-  of the Artin–Schreier equation for the constant coefficient of the given series.
-  The power series part is a value `w ^ p - w` with `w ∈ R⟦X⟧`
-  by Hensel's lemma for the `X`-adically complete ring `R⟦X⟧`
-  (`PowerSeries.exists_pow_sub_self_eq_of_constantCoeff_eq_pow_sub_self`), since
-  `w ^ p - w - a` has derivative `-1`. The finitely many polar terms `e X^{-pm}` are
-  replaced termwise by `e^{1/p} X^{-m}`, using `(e^{1/p} X^{-m}) ^ p = e X^{-pm}`.
+* *Existence.* If the Frobenius of $`R` and the map $`a \mapsto a^p - a` of $`R` are surjective (for
+  instance if $`R` is an algebraically closed field of characteristic $`p`), each class contains a
+  reduced series
+  ({forward}`TauCeti.LaurentSeries.exists_sub_pow_sub_self_mem_artinSchreierReduced`). For $`p > 1`
+  and surjective Frobenius, the second hypothesis can be weakened to solvability of the
+  Artin–Schreier equation for the constant coefficient of the given series. The power series part is
+  a value $`w^p - w` with $`w \in R[\![X]\!]` by Hensel's lemma for the $`X`-adically complete ring
+  $`R[\![X]\!]` ({name}`PowerSeries.exists_pow_sub_self_eq_of_constantCoeff_eq_pow_sub_self`), since
+  $`w^p - w - a` has derivative $`-1`. The finitely many polar terms $`e X^{-pm}` are replaced
+  termwise by $`e^{1/p} X^{-m}`, using $`(e^{1/p} X^{-m})^p = e X^{-pm}`.
 
-Over a perfect ring on which `a ↦ a ^ p - a` is surjective, the reduced representative of `u` is
-therefore well defined, and it is additive in `u`: it is the additive map
-`TauCeti.LaurentSeries.artinSchreierReduction`, whose kernel is the image of the Artin–Schreier
-map. In particular each of its coefficients is an additive invariant of Artin–Schreier classes,
-a class is trivial exactly when its reduced representative vanishes
-(`TauCeti.LaurentSeries.artinSchreierReduction_eq_zero_iff`), and the class of an integral series
-is trivial (`TauCeti.LaurentSeries.artinSchreierReduction_ofPowerSeries`).
+Over a perfect ring on which $`a \mapsto a^p - a` is surjective, the reduced representative of $`u`
+is therefore well defined, and it is additive in $`u`: it is the additive map
+{forward}`TauCeti.LaurentSeries.artinSchreierReduction`, whose kernel is the image of the
+Artin–Schreier map. In particular each of its coefficients is an additive invariant of
+Artin–Schreier classes, a class is trivial exactly when its reduced representative vanishes
+({forward}`TauCeti.LaurentSeries.artinSchreierReduction_eq_zero_iff`), and the class of an integral
+series is trivial ({forward}`TauCeti.LaurentSeries.artinSchreierReduction_ofPowerSeries`).
 
-Over a field of characteristic `p`, existence for every input requires both surjectivity
-hypotheses. A constant `a` must be a value `b ^ p - b` in the field, and
-`TauCeti.not_exists_reduced_representative_single_sub_pow_sub_self` shows that `a X^{-p}` has no
-reduced representative when `a` is not a `p`-th power.
+Over a field of characteristic $`p`, existence for every input requires both surjectivity
+hypotheses. A constant $`a` must be a value $`b^p - b` in the field, and
+{name}`TauCeti.not_exists_reduced_representative_single_sub_pow_sub_self` shows that $`a X^{-p}` has
+no reduced representative when $`a` is not a $`p`-th power.
 
 ## Main declarations
 
-* `TauCeti.LaurentSeries.artinSchreierReduced R p`: the additive subgroup of reduced series.
-* `TauCeti.LaurentSeries.pow_sub_self_eq_zero_of_mem_artinSchreierReduced` and
-  `TauCeti.LaurentSeries.eq_of_mem_artinSchreierReduced_of_sub_eq_pow_sub_self`: uniqueness of
-  reduced representatives.
-* `TauCeti.LaurentSeries.exists_ofPowerSeries_eq_pow_sub_self`: if `R` has characteristic
-  exponent `p` and every element of `R` is of the form `b ^ p - b`, then so is every integral
+* {forward}`TauCeti.LaurentSeries.artinSchreierReduced` applied to $`R` and $`p`: the additive
+  subgroup of reduced series.
+* {forward}`TauCeti.LaurentSeries.pow_sub_self_eq_zero_of_mem_artinSchreierReduced` and
+  {forward}`TauCeti.LaurentSeries.eq_of_mem_artinSchreierReduced_of_sub_eq_pow_sub_self`: uniqueness
+  of reduced representatives.
+* {forward}`TauCeti.LaurentSeries.exists_ofPowerSeries_eq_pow_sub_self`: if $`R` has characteristic
+  exponent $`p` and every element of $`R` is of the form $`b^p - b`, then so is every integral
   Laurent series.
-* In `TauCeti.LaurentSeries`, the theorem
-  `exists_sub_pow_sub_self_mem_artinSchreierReduced_of_coeff_zero_eq_pow_sub_self`
-  gives existence for `p > 1` with surjective Frobenius and a solvable constant term.
-* `TauCeti.LaurentSeries.exists_sub_pow_sub_self_mem_artinSchreierReduced`: existence when
+* The theorem
+  {forward (full := TauCeti.LaurentSeries.exists_sub_pow_sub_self_mem_artinSchreierReduced_of_coeff_zero_eq_pow_sub_self)}`exists_sub_pow_sub_self_mem_artinSchreierReduced_of_coeff_zero_eq_pow_sub_self`
+  gives existence for $`p > 1` with surjective Frobenius and a solvable constant term.
+* {forward}`TauCeti.LaurentSeries.exists_sub_pow_sub_self_mem_artinSchreierReduced`: existence when
   both maps are surjective.
-* `TauCeti.LaurentSeries.artinSchreierReduction`: the reduced representative, as an additive
-  map, characterized by `TauCeti.LaurentSeries.artinSchreierReduction_eq_iff`.
+* {forward}`TauCeti.LaurentSeries.artinSchreierReduction`: the reduced representative, as an
+  additive map, characterized by {forward}`TauCeti.LaurentSeries.artinSchreierReduction_eq_iff`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
-  Proposition 3.7.8, for the reduction of a leading pole of order divisible by `p`.
-* J.-P. Serre, *Local Fields*, GTM 67, Springer, 1979, Chapter II, §4, for Hensel's lemma.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
+  Proposition 3.7.8, for the reduction of a leading pole of order divisible by $`p`.
+* J.-P. Serre, _Local Fields_, GTM 67, Springer, 1979, Chapter II, §4, for Hensel's lemma.
 -/
 
 public section
@@ -93,9 +97,9 @@ section Reduced
 
 variable (R : Type*) [AddGroup R] (p : ℕ)
 
-/-- The **Artin–Schreier reduced** Laurent series for the exponent `p`: those whose coefficients
-vanish at every exponent `n` with `0 ≤ n` or `p ∣ n`, so that their only terms are polar terms
-`a X^{-n}` with `p ∤ n`. -/
+/-- The *Artin–Schreier reduced* Laurent series for the exponent {lean}`p`: those whose coefficients
+vanish at every exponent $`n` with $`0 \le n` or $`p \mid n`, so that their only terms are polar
+terms $`a X^{-n}` with $`p \nmid n`. -/
 def artinSchreierReduced : AddSubgroup R⸨X⸩ where
   carrier := {u | ∀ n : ℤ, 0 ≤ n ∨ (p : ℤ) ∣ n → u.coeff n = 0}
   zero_mem' _ _ := HahnSeries.coeff_zero
@@ -105,12 +109,12 @@ def artinSchreierReduced : AddSubgroup R⸨X⸩ where
 variable {R p}
 
 /-- A Laurent series is Artin–Schreier reduced when its coefficients vanish at the nonnegative
-exponents and at the exponents divisible by `p`. -/
+exponents and at the exponents divisible by {lean}`p`. -/
 theorem mem_artinSchreierReduced_iff {u : R⸨X⸩} :
     u ∈ artinSchreierReduced R p ↔ ∀ n : ℤ, 0 ≤ n ∨ (p : ℤ) ∣ n → u.coeff n = 0 :=
   Iff.rfl
 
-/-- A monomial `a Xⁿ` is reduced when `n` is negative and not divisible by `p`. -/
+/-- A monomial $`a X^n` is reduced when {lean}`n` is negative and not divisible by {lean}`p`. -/
 theorem single_mem_artinSchreierReduced {n : ℤ} (hn : n < 0) (hpn : ¬(p : ℤ) ∣ n) (a : R) :
     single n a ∈ artinSchreierReduced R p := by
   intro m hm
@@ -128,10 +132,9 @@ section Uniqueness
 
 variable {R : Type*} [Ring R] [IsReduced R] {p : ℕ}
 
-/-- **A reduced series is never a nonzero Artin–Schreier value.** Over a reduced ring, if
-`w ^ p - w` is Artin–Schreier reduced then it vanishes: a pole of `w` of order `m` gives
-`w ^ p - w` a pole of order `p m`, divisible by `p`, and otherwise `w ^ p - w` has no polar terms
-at all. -/
+/-- *A reduced series is never a nonzero Artin–Schreier value.* Over a reduced ring, if $`w^p - w`
+is Artin–Schreier reduced then it vanishes: a pole of {lean}`w` of order $`m` gives $`w^p - w` a
+pole of order $`p m`, divisible by {lean}`p`, and otherwise $`w^p - w` has no polar terms at all. -/
 theorem pow_sub_self_eq_zero_of_mem_artinSchreierReduced (hp : p ≠ 0) {w : R⸨X⸩}
     (hw : w ^ p - w ∈ artinSchreierReduced R p) : w ^ p - w = 0 := by
   rcases eq_or_ne p 1 with rfl | hp1
@@ -151,7 +154,7 @@ theorem pow_sub_self_eq_zero_of_mem_artinSchreierReduced (hp : p ≠ 0) {w : R�
     · exact hg n hn
     · exact hw n (Or.inl hn)
 
-/-- **Uniqueness of reduced representatives.** Over a reduced ring, two Artin–Schreier reduced
+/-- *Uniqueness of reduced representatives.* Over a reduced ring, two Artin–Schreier reduced
 Laurent series in the same Artin–Schreier class are equal. -/
 theorem eq_of_mem_artinSchreierReduced_of_sub_eq_pow_sub_self (hp : p ≠ 0) {u v w : R⸨X⸩}
     (hu : u ∈ artinSchreierReduced R p) (hv : v ∈ artinSchreierReduced R p)
@@ -167,9 +170,10 @@ section Existence
 
 variable {R : Type*} [CommRing R] {p : ℕ} [ExpChar R p]
 
-/-- **Integral classes are trivial.** If `R` has characteristic exponent `p` and every element of
-`R` is of the form `b ^ p - b`, then so is every integral Laurent series: the Artin–Schreier
-equation is solved in `R⟦X⟧` by Hensel's lemma (`PowerSeries.exists_pow_sub_self_eq`). -/
+/-- *Integral classes are trivial.* If {lean}`R` has characteristic exponent {lean}`p` and every
+element of {lean}`R` is of the form $`b^p - b`, then so is every integral Laurent series: the
+Artin–Schreier equation is solved in {lean}`R⟦X⟧` by Hensel's lemma
+({name}`PowerSeries.exists_pow_sub_self_eq`). -/
 theorem exists_ofPowerSeries_eq_pow_sub_self (hR : Function.Surjective fun a : R ↦ a ^ p - a)
     (g : R⟦X⟧) : ∃ w : R⸨X⸩, ofPowerSeries ℤ R g = w ^ p - w := by
   rcases expChar_is_prime_or_one R p with hp | rfl
@@ -237,9 +241,9 @@ theorem exists_sub_pow_sub_self_mem_artinSchreierReduced_of_coeff_zero_eq_pow_su
       · exact h
       · exact absurd (dvd_neg.1 hpn) hdvd
 
-/-- **Existence of reduced representatives.** If the Frobenius of `R` and the map `a ↦ a ^ p - a`
-of `R` are surjective, every Laurent series `u` over `R` differs from an Artin–Schreier reduced
-series by some `w ^ p - w`. -/
+/-- *Existence of reduced representatives.* If the Frobenius of {lean}`R` and the map
+$`a \mapsto a^p - a` of {lean}`R` are surjective, every Laurent series {lean}`u` over {lean}`R`
+differs from an Artin–Schreier reduced series by some $`w^p - w`. -/
 theorem exists_sub_pow_sub_self_mem_artinSchreierReduced
     (hfrob : Function.Surjective (frobenius R p))
     (hR : Function.Surjective fun a : R ↦ a ^ p - a) (u : R⸨X⸩) :
@@ -260,7 +264,7 @@ section Reduction
 variable {R : Type*} [CommRing R] (p : ℕ) [ExpChar R p] [PerfectRing R p]
   (hR : Function.Surjective fun a : R ↦ a ^ p - a)
 
-/-- The reduced representative of `u`, before it is shown to be additive. -/
+/-- The reduced representative of {lean}`u`, before it is shown to be additive. -/
 private noncomputable def reducedRepresentative (u : R⸨X⸩) : R⸨X⸩ :=
   u - ((exists_sub_pow_sub_self_mem_artinSchreierReduced (surjective_frobenius R p) hR u).choose ^
     p - (exists_sub_pow_sub_self_mem_artinSchreierReduced (surjective_frobenius R p) hR u).choose)
@@ -275,7 +279,7 @@ private theorem exists_sub_reducedRepresentative_eq (u : R⸨X⸩) :
     ∃ w : R⸨X⸩, u - reducedRepresentative p hR u = w ^ p - w :=
   ⟨_, by rw [reducedRepresentative, sub_sub_cancel]⟩
 
-/-- A reduced series in the Artin–Schreier class of `u` is its reduced representative. -/
+/-- A reduced series in the Artin–Schreier class of {lean}`u` is its reduced representative. -/
 private theorem reducedRepresentative_eq {u v : R⸨X⸩} (hv : v ∈ artinSchreierReduced R p)
     (h : ∃ w : R⸨X⸩, u - v = w ^ p - w) : reducedRepresentative p hR u = v := by
   have := isReduced_of_surjective_pow_sub_self p hR
@@ -286,11 +290,12 @@ private theorem reducedRepresentative_eq {u v : R⸨X⸩} (hv : v ∈ artinSchre
   rw [sub_pow_expChar]
   linear_combination hw - hw₀
 
-/-- **The reduced Artin–Schreier representative** of a Laurent series `u` over a perfect ring `R`
-of characteristic exponent `p` on which `a ↦ a ^ p - a` is surjective: the unique Artin–Schreier
-reduced series that differs from `u` by some `w ^ p - w`
-(`TauCeti.LaurentSeries.artinSchreierReduction_eq_iff`). It is additive, and its kernel is the
-image of the Artin–Schreier map (`TauCeti.LaurentSeries.artinSchreierReduction_eq_zero_iff`). -/
+/-- *The reduced Artin–Schreier representative* of a Laurent series $`u` over a perfect ring
+{lean}`R` of characteristic exponent {lean}`p` on which $`a \mapsto a^p - a` is surjective: the
+unique Artin–Schreier reduced series that differs from $`u` by some $`w^p - w`
+({forward}`TauCeti.LaurentSeries.artinSchreierReduction_eq_iff`). It is additive, and its kernel is
+the image of the Artin–Schreier map
+({forward}`TauCeti.LaurentSeries.artinSchreierReduction_eq_zero_iff`). -/
 noncomputable def artinSchreierReduction : R⸨X⸩ →+ R⸨X⸩ :=
   AddMonoidHom.mk' (reducedRepresentative p hR) fun u v ↦ by
     obtain ⟨w, hw⟩ := exists_sub_reducedRepresentative_eq p hR u
@@ -300,15 +305,15 @@ noncomputable def artinSchreierReduction : R⸨X⸩ →+ R⸨X⸩ :=
     rw [← pow_sub_self_add_pow_sub_self, ← hw, ← hw']
     abel
 
-/-- The additive map `artinSchreierReduction` evaluates to the reduced representative. -/
+/-- The additive map {name}`artinSchreierReduction` evaluates to the reduced representative. -/
 private theorem artinSchreierReduction_apply (u : R⸨X⸩) :
     artinSchreierReduction p hR u = reducedRepresentative p hR u := by
   rw [artinSchreierReduction, AddMonoidHom.mk'_apply]
 
 variable {p hR}
 
-/-- **Characterization of the reduced representative**: it is the Artin–Schreier reduced series
-`v` such that `u - v` is of the form `w ^ p - w`. -/
+/-- *Characterization of the reduced representative*: it is the Artin–Schreier reduced series
+{lean}`v` such that $`u - v` is of the form $`w^p - w`. -/
 theorem artinSchreierReduction_eq_iff {u v : R⸨X⸩} :
     artinSchreierReduction p hR u = v ↔
       v ∈ artinSchreierReduced R p ∧ ∃ w : R⸨X⸩, u - v = w ^ p - w := by
@@ -350,7 +355,7 @@ theorem artinSchreierReduction_eq_zero_iff {u : R⸨X⸩} :
     artinSchreierReduction p hR u = 0 ↔ ∃ w : R⸨X⸩, u = w ^ p - w := by
   simp [artinSchreierReduction_eq_iff, (artinSchreierReduced R p).zero_mem]
 
-/-- The Artin–Schreier values `w ^ p - w` have reduced representative zero. -/
+/-- The Artin–Schreier values $`w^p - w` have reduced representative zero. -/
 @[simp]
 theorem artinSchreierReduction_pow_sub_self (w : R⸨X⸩) :
     artinSchreierReduction p hR (w ^ p - w) = 0 :=

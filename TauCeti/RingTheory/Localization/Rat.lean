@@ -8,17 +8,21 @@ module
 public import Mathlib.Algebra.Algebra.Basic
 public import Mathlib.Algebra.Field.Rat
 import Mathlib.RingTheory.Localization.FractionRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational algebra structures from invertible integers
 
-`TauCeti.nonempty_algebra_of_isUnit_natCast_succ` gives a `ℚ`-algebra structure on a commutative
-ring in which every positive integer is a unit, using `IsLocalization.lift`.
+{forward}`TauCeti.nonempty_algebra_of_isUnit_natCast_succ` gives a $`\mathbb{Q}`-algebra structure
+on a commutative ring in which every positive integer is a unit, using {name}`IsLocalization.lift`.
 -/
 
 public section
 
-/-- A commutative ring in which every positive integer is a unit admits a `ℚ`-algebra structure. -/
+/-- A commutative ring in which every positive integer is a unit admits a $`\mathbb{Q}`-algebra
+structure. -/
 theorem TauCeti.nonempty_algebra_of_isUnit_natCast_succ {R : Type*} [CommRing R]
     (h : ∀ n : ℕ, IsUnit ((n : R) + 1)) : Nonempty (Algebra ℚ R) := by
   have hden (z : Submonoid.pos ℤ) : IsUnit (Int.castRingHom R z) := by

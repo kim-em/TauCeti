@@ -9,56 +9,61 @@ public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 public import TauCeti.RingTheory.LaurentSeries.Level.Kummer
 public import TauCeti.RingTheory.LaurentSeries.Level.Trace
 public import TauCeti.RingTheory.LaurentSeries.Puiseux.AlgClosure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite extensions of the Laurent-series field
 
-Let `K` be a field containing a primitive `n`-th root of unity for every `n > 0` (so of
-characteristic zero). This file proves that the finite extensions of `K⸨X⸩` inside the Puiseux
-field are exactly the ramified levels `K⸨t ^ (1 / e)⸩`, one for each degree `e`. When `K` is
-moreover algebraically closed, every finite extension of `K⸨X⸩` of degree `e` is therefore
-isomorphic over `K⸨X⸩` to the level `K⸨u⸩` with `u ^ e = X`.
+Let $`K` be a field containing a primitive $`n`-th root of unity for every $`n > 0` (so of
+characteristic zero). This file proves that the finite extensions of $`K(\!(X)\!)` inside the
+Puiseux field are exactly the ramified levels $`K(\!(t^{1/e})\!)`, one for each degree $`e`. When
+$`K` is moreover algebraically closed, every finite extension of $`K(\!(X)\!)` of degree $`e` is
+therefore isomorphic over $`K(\!(X)\!)` to the level $`K(\!(u)\!)` with $`u^e = X`.
 
-A finite-dimensional intermediate field `E` of the Puiseux field is spanned by finitely many
-Puiseux series, so it lies in a single level `n`. The level `n` is a Galois extension of `K⸨X⸩`
-with cyclic Galois group `μₙ(K)`. A cyclic group has at most one subgroup of each index, so by the
-Galois correspondence `E` is the unique intermediate field of level `n` of degree `[E : K⸨X⸩]`,
-namely the level of that degree.
+A finite-dimensional intermediate field $`E` of the Puiseux field is spanned by finitely many
+Puiseux series, so it lies in a single level $`n`. The level $`n` is a Galois extension of
+$`K(\!(X)\!)` with cyclic Galois group $`\mu_n(K)`. A cyclic group has at most one subgroup of each
+index, so by the Galois correspondence $`E` is the unique intermediate field of level $`n` of degree
+$`[E : K(\!(X)\!)]`, namely the level of that degree.
 
-Consequently a Puiseux series `x` generates the level `[K⸨X⸩(x) : K⸨X⸩]`, it lies in level `n`
-exactly when this degree divides `n`, and a root of a nonzero polynomial of degree `d` over
-`K⸨X⸩` lies in level `d!`. Likewise, if a polynomial `p` splits over the Puiseux field (for
-instance when `K` is algebraically closed), then its roots generate the level
-`[p.SplittingField : K⸨X⸩]`, and `p` splits over level `n` exactly when this degree divides `n`;
-in particular `p` splits over level `d!`. The trace formula for the levels then holds for every
-finite extension `E` inside the Puiseux field: the trace from `E` multiplies the integer-exponent
-coefficients by `[E : K⸨X⸩]`.
+Consequently a Puiseux series $`x` generates the level $`[K(\!(X)\!)(x) : K(\!(X)\!)]`, it lies in
+level $`n` exactly when this degree divides $`n`, and a root of a nonzero polynomial of degree $`d`
+over $`K(\!(X)\!)` lies in level $`d!`. Likewise, if a polynomial $`p` splits over the Puiseux field
+(for instance when $`K` is algebraically closed), then its roots generate the level
+$`[\operatorname{SplittingField}(p) : K(\!(X)\!)]`, and $`p` splits over level $`n` exactly when
+this degree divides $`n`; in particular $`p` splits over level $`d!`. The trace formula for the
+levels then holds for every finite extension $`E` inside the Puiseux field: the trace from $`E`
+multiplies the integer-exponent coefficients by $`[E : K(\!(X)\!)]`.
 
 ## Main results
 
-* `TauCeti.puiseuxField.eq_level_of_finrank_eq`: an intermediate field of degree `e` is level `e`.
-* `TauCeti.puiseuxField.adjoin_simple_eq_level`: `K⸨X⸩(x)` is the level of degree
-  `[K⸨X⸩(x) : K⸨X⸩]`.
-* `TauCeti.puiseuxField.mem_level_iff_finrank_adjoin_dvd`: `x` lies in level `n` exactly when
-  `[K⸨X⸩(x) : K⸨X⸩]` divides `n`.
-* `TauCeti.puiseuxField.mem_level_factorial_of_aeval_eq_zero`: a root of a nonzero polynomial of
-  degree `d` lies in level `d!`.
-* `TauCeti.puiseuxField.adjoin_rootSet_eq_level`: the roots of a polynomial `p` that splits over
-  the Puiseux field generate the level of degree `[p.SplittingField : K⸨X⸩]`.
-* `TauCeti.puiseuxField.splits_map_level_iff`: such a `p` splits over level `n` exactly when
-  `[p.SplittingField : K⸨X⸩]` divides `n`.
-* `TauCeti.puiseuxField.splits_map_level_factorial`: such a `p` of degree `d` splits over level
-  `d!`.
-* `TauCeti.LaurentSeries.Level.algEquivOfFinrankEq`: for `K` algebraically closed of
-  characteristic zero, a chosen isomorphism over `K⸨X⸩` from a finite extension of degree `e` to
-  the level `K⸨u⸩`, `u ^ e = X`.
-* `TauCeti.LaurentSeries.Level.nonempty_algEquiv_iff`: a finite extension is isomorphic to level
-  `e` exactly when its degree is `e`.
-* `IntermediateField.finiteDimensional_iff_exists_eq_level`: the finite-dimensional
+* {forward}`TauCeti.puiseuxField.eq_level_of_finrank_eq`: an intermediate field of degree $`e` is
+  level $`e`.
+* {forward}`TauCeti.puiseuxField.adjoin_simple_eq_level`: $`K(\!(X)\!)(x)` is the level of degree
+  $`[K(\!(X)\!)(x) : K(\!(X)\!)]`.
+* {forward}`TauCeti.puiseuxField.mem_level_iff_finrank_adjoin_dvd`: $`x` lies in level $`n` exactly
+  when $`[K(\!(X)\!)(x) : K(\!(X)\!)]` divides $`n`.
+* {forward}`TauCeti.puiseuxField.mem_level_factorial_of_aeval_eq_zero`: a root of a nonzero
+  polynomial of degree $`d` lies in level $`d!`.
+* {forward}`TauCeti.puiseuxField.adjoin_rootSet_eq_level`: the roots of a polynomial $`p` that
+  splits over the Puiseux field generate the level of degree
+  $`[\operatorname{SplittingField}(p) : K(\!(X)\!)]`.
+* {forward}`TauCeti.puiseuxField.splits_map_level_iff`: such a $`p` splits over level $`n` exactly
+  when $`[\operatorname{SplittingField}(p) : K(\!(X)\!)]` divides $`n`.
+* {forward}`TauCeti.puiseuxField.splits_map_level_factorial`: such a $`p` of degree $`d` splits over
+  level $`d!`.
+* {forward}`TauCeti.LaurentSeries.Level.algEquivOfFinrankEq`: for $`K` algebraically closed of
+  characteristic zero, a chosen isomorphism over $`K(\!(X)\!)` from a finite extension of degree
+  $`e` to the level $`K(\!(u)\!)`, $`u^e = X`.
+* {forward}`TauCeti.LaurentSeries.Level.nonempty_algEquiv_iff`: a finite extension is isomorphic to
+  level $`e` exactly when its degree is $`e`.
+* {forward}`IntermediateField.finiteDimensional_iff_exists_eq_level`: the finite-dimensional
   intermediate fields are exactly the levels.
-* `TauCeti.puiseuxField.coeff_trace_of_finiteDimensional`: the coefficient of `t ^ j` in the
-  trace of `x` from a finite extension `E` is `[E : K⸨X⸩]` times the coefficient of `t ^ j` in
-  `x`.
+* {forward}`TauCeti.puiseuxField.coeff_trace_of_finiteDimensional`: the coefficient of $`t^j` in the
+  trace of $`x` from a finite extension $`E` is $`[E : K(\!(X)\!)]` times the coefficient of $`t^j`
+  in $`x`.
 -/
 
 public section
@@ -70,7 +75,7 @@ namespace TauCeti.puiseuxField
 
 variable {K : Type*} [Field K]
 
-/-- The intermediate field generated by a Puiseux series has positive degree over `K⸨X⸩`. -/
+/-- The intermediate field generated by a Puiseux series has positive degree over {lean}`K⸨X⸩`. -/
 private theorem finrank_adjoin_simple_pos (x : puiseuxField K) : 0 < finrank K⸨X⸩ K⸨X⸩⟮x⟯ :=
   have := adjoin.finiteDimensional ((isAlgebraic_laurentSeries K).isAlgebraic x).isIntegral
   finrank_pos
@@ -79,8 +84,8 @@ section RootsOfUnity
 
 variable [∀ n : ℕ+, HasEnoughRootsOfUnity K n]
 
-/-- If `K` contains all roots of unity, then an intermediate field of the Puiseux field of degree
-`e` over `K⸨X⸩` is the level-`e` subfield `K⸨t ^ (1 / e)⸩`. -/
+/-- If {lean}`K` contains all roots of unity, then an intermediate field of the Puiseux field of
+degree {lean}`e` over {lean}`K⸨X⸩` is the level-{lean}`e` subfield $`K(\!(t^{1/e})\!)`. -/
 theorem eq_level_of_finrank_eq {E : IntermediateField K⸨X⸩ (puiseuxField K)} {e : ℕ+}
     (h : finrank K⸨X⸩ E = e) : E = level K e := by
   have : FiniteDimensional K⸨X⸩ E := .of_finrank_pos (h ▸ e.pos)
@@ -92,24 +97,24 @@ theorem eq_level_of_finrank_eq {E : IntermediateField K⸨X⸩ (puiseuxField K)}
   rw [← lift_restrict hn, eq_restrict_level_of_finrank_eq he
     ((restrictAlgEquiv hn).toLinearEquiv.finrank_eq.symm.trans h), lift_restrict]
 
-/-- If `K` contains all roots of unity, then the intermediate field generated by a Puiseux series
-`x` is the level of degree `[K⸨X⸩(x) : K⸨X⸩]`. -/
+/-- If {lean}`K` contains all roots of unity, then the intermediate field generated by a Puiseux
+series {lean}`x` is the level of degree $`[K(\!(X)\!)(x) : K(\!(X)\!)]`. -/
 theorem adjoin_simple_eq_level (x : puiseuxField K) :
     K⸨X⸩⟮x⟯ = level K (finrank K⸨X⸩ K⸨X⸩⟮x⟯).toPNat' :=
   eq_level_of_finrank_eq (PNat.toPNat'_coe (finrank_adjoin_simple_pos x)).symm
 
-/-- If `K` contains all roots of unity, then a Puiseux series `x` lies in level `n` exactly when
-the degree `[K⸨X⸩(x) : K⸨X⸩]` divides `n`. In particular this degree is the least level containing
-`x`. -/
+/-- If {lean}`K` contains all roots of unity, then a Puiseux series {lean}`x` lies in level
+{lean}`n` exactly when the degree $`[K(\!(X)\!)(x) : K(\!(X)\!)]` divides {lean}`n`. In particular
+this degree is the least level containing {lean}`x`. -/
 theorem mem_level_iff_finrank_adjoin_dvd {x : puiseuxField K} {n : ℕ+} :
     x ∈ level K n ↔ finrank K⸨X⸩ K⸨X⸩⟮x⟯ ∣ n := by
   rw [← adjoin_simple_le_iff]
   conv_lhs => rw [adjoin_simple_eq_level, level_le_level_iff, PNat.dvd_iff,
     PNat.toPNat'_coe (finrank_adjoin_simple_pos x)]
 
-/-- If `K` contains all roots of unity, then a Puiseux series that is a root of a nonzero
-polynomial of degree `d` over `K⸨X⸩` lies in level `d!`. Thus all roots of such a polynomial lie in
-a common level. -/
+/-- If {lean}`K` contains all roots of unity, then a Puiseux series that is a root of a nonzero
+polynomial of degree $`d` over {lean}`K⸨X⸩` lies in level $`d!`. Thus all roots of such a polynomial
+lie in a common level. -/
 theorem mem_level_factorial_of_aeval_eq_zero {p : K⸨X⸩[X]} (hp : p ≠ 0) {x : puiseuxField K}
     (hx : aeval x p = 0) : x ∈ level K p.natDegree.factorial.toPNat' := by
   have hint : IsIntegral K⸨X⸩ x := ((isAlgebraic_laurentSeries K).isAlgebraic x).isIntegral
@@ -120,9 +125,9 @@ theorem mem_level_factorial_of_aeval_eq_zero {p : K⸨X⸩[X]} (hp : p ≠ 0) {x
 
 variable {p : K⸨X⸩[X]}
 
-/-- If `K` contains all roots of unity and a polynomial `p` over `K⸨X⸩` splits over the Puiseux
-field, then the subfield generated by the roots of `p`, a splitting field of `p`, is the level of
-degree `[p.SplittingField : K⸨X⸩]`. -/
+/-- If {lean}`K` contains all roots of unity and a polynomial {lean}`p` over {lean}`K⸨X⸩` splits
+over the Puiseux field, then the subfield generated by the roots of {lean}`p`, a splitting field of
+{lean}`p`, is the level of degree $`[\operatorname{SplittingField}(p) : K(\!(X)\!)]`. -/
 theorem adjoin_rootSet_eq_level (hp : (p.map (algebraMap K⸨X⸩ (puiseuxField K))).Splits) :
     adjoin K⸨X⸩ (p.rootSet (puiseuxField K)) =
       level K (finrank K⸨X⸩ p.SplittingField).toPNat' := by
@@ -132,17 +137,19 @@ theorem adjoin_rootSet_eq_level (hp : (p.map (algebraMap K⸨X⸩ (puiseuxField 
   rw [PNat.toPNat'_coe finrank_pos]
   exact (IsSplittingField.algEquiv _ p).toLinearEquiv.finrank_eq
 
-/-- If `K` contains all roots of unity and a polynomial `p` over `K⸨X⸩` splits over the Puiseux
-field, then `p` splits over level `n` exactly when the degree `[p.SplittingField : K⸨X⸩]` divides
-`n`. In particular this degree is the least level containing all roots of `p`. -/
+/-- If {lean}`K` contains all roots of unity and a polynomial {lean}`p` over {lean}`K⸨X⸩` splits
+over the Puiseux field, then {lean}`p` splits over level {lean}`n` exactly when the degree
+$`[\operatorname{SplittingField}(p) : K(\!(X)\!)]` divides {lean}`n`. In particular this degree is
+the least level containing all roots of {lean}`p`. -/
 theorem splits_map_level_iff (hp : (p.map (algebraMap K⸨X⸩ (puiseuxField K))).Splits)
     {n : ℕ+} :
     (p.map (algebraMap K⸨X⸩ (level K n))).Splits ↔ finrank K⸨X⸩ p.SplittingField ∣ n := by
   refine (splits_iff_mem hp).trans <| adjoin_le_iff.symm.trans ?_
   rw [adjoin_rootSet_eq_level hp, level_le_level_iff, PNat.dvd_iff, PNat.toPNat'_coe finrank_pos]
 
-/-- If `K` contains all roots of unity and a polynomial `p` of degree `d` over `K⸨X⸩` splits over
-the Puiseux field, then `p` splits over level `d!`: all roots of `p` lie in this one level. -/
+/-- If {lean}`K` contains all roots of unity and a polynomial {lean}`p` of degree $`d` over
+{lean}`K⸨X⸩` splits over the Puiseux field, then {lean}`p` splits over level $`d!`: all roots of
+{lean}`p` lie in this one level. -/
 theorem splits_map_level_factorial (hp : (p.map (algebraMap K⸨X⸩ (puiseuxField K))).Splits) :
     (p.map (algebraMap K⸨X⸩ (level K p.natDegree.factorial.toPNat'))).Splits :=
   splits_of_splits hp fun _ hx ↦ mem_level_factorial_of_aeval_eq_zero (ne_zero_of_mem_rootSet hx)
@@ -159,10 +166,11 @@ open puiseuxField
 variable {K : Type*} [Field K] [IsAlgClosed K] [CharZero K]
   {L : Type*} [Field L] [Algebra K⸨X⸩ L]
 
-/-- **Finite extensions of `K⸨X⸩`.** If `K` is algebraically closed of characteristic zero, then
-every extension `L` of `K⸨X⸩` of degree `e` is isomorphic over `K⸨X⸩` to the ramified level
-`K⸨u⸩`, `u ^ e = X`. The isomorphism is a chosen one: it is built from a chosen embedding of `L`
-into the Puiseux field, whose image is the level-`e` subfield. -/
+/-- *Finite extensions of {lean}`K⸨X⸩`.* If {lean}`K` is algebraically closed of characteristic
+zero, then every extension {lean}`L` of {lean}`K⸨X⸩` of degree {lean}`e` is isomorphic over
+{lean}`K⸨X⸩` to the ramified level $`K(\!(u)\!)`, $`u^e = X`. The isomorphism is a chosen one: it is
+built from a chosen embedding of {lean}`L` into the Puiseux field, whose image is the
+level-{lean}`e` subfield. -/
 noncomputable def algEquivOfFinrankEq {e : ℕ+} (h : finrank K⸨X⸩ L = e) :
     L ≃ₐ[K⸨X⸩] Level K e :=
   have : FiniteDimensional K⸨X⸩ L := .of_finrank_pos (h ▸ e.pos)
@@ -170,9 +178,9 @@ noncomputable def algEquivOfFinrankEq {e : ℕ+} (h : finrank K⸨X⸩ L = e) :
   φ.equivFieldRange.trans <| (equivOfEq <| eq_level_of_finrank_eq <|
     φ.equivFieldRange.toLinearEquiv.finrank_eq.symm.trans h).trans (levelEquiv K e).symm
 
-/-- If `K` is algebraically closed of characteristic zero, then an extension of `K⸨X⸩` is
-isomorphic over `K⸨X⸩` to the ramified level `K⸨u⸩`, `u ^ e = X`, exactly when it has degree
-`e`. -/
+/-- If {lean}`K` is algebraically closed of characteristic zero, then an extension of {lean}`K⸨X⸩`
+is isomorphic over {lean}`K⸨X⸩` to the ramified level $`K(\!(u)\!)`, $`u^e = X`, exactly when it has
+degree {lean}`e`. -/
 theorem nonempty_algEquiv_iff {e : ℕ+} : Nonempty (L ≃ₐ[K⸨X⸩] Level K e) ↔ finrank K⸨X⸩ L = e :=
   ⟨fun ⟨f⟩ ↦ f.toLinearEquiv.finrank_eq.trans <|
     (levelEquiv K e).toLinearEquiv.finrank_eq.trans (level_finrank K e),
@@ -186,8 +194,8 @@ open TauCeti.puiseuxField
 
 variable {K : Type*} [Field K] [∀ n : ℕ+, HasEnoughRootsOfUnity K n]
 
-/-- If `K` contains all roots of unity, then the finite-dimensional intermediate fields of the
-Puiseux field over `K⸨X⸩` are exactly the ramified levels. -/
+/-- If {lean}`K` contains all roots of unity, then the finite-dimensional intermediate fields of the
+Puiseux field over {lean}`K⸨X⸩` are exactly the ramified levels. -/
 theorem finiteDimensional_iff_exists_eq_level
     (E : IntermediateField K⸨X⸩ (TauCeti.puiseuxField K)) :
     FiniteDimensional K⸨X⸩ E ↔ ∃ n : ℕ+, E = level K n := by
@@ -203,11 +211,12 @@ open Module
 
 variable {K : Type*} [Field K] [∀ n : ℕ+, HasEnoughRootsOfUnity K n]
 
-/-- **The trace of a finite extension inside the Puiseux field.** If `K` contains all roots of
-unity and `E` is a finite extension of `K⸨X⸩` inside the Puiseux field, then the coefficient of
-`t ^ j` in the trace of `x ∈ E` down to `K⸨X⸩` is `[E : K⸨X⸩]` times the coefficient of `t ^ j`
-in `x`. For `j = -1` this is `Res_t (Tr_{E/K⸨X⸩} (x) dt) = [E : K⸨X⸩] • Res_t (x dt)`, with the
-residue on the right taken among rational exponents. -/
+/-- *The trace of a finite extension inside the Puiseux field.* If {lean}`K` contains all roots of
+unity and {lean}`E` is a finite extension of {lean}`K⸨X⸩` inside the Puiseux field, then the
+coefficient of $`t^j` in the trace of $`x \in E` down to {lean}`K⸨X⸩` is $`[E : K(\!(X)\!)]` times
+the coefficient of $`t^j` in {lean}`x`. For $`j = -1` this is
+$`\operatorname{Res}_t(\operatorname{Tr}_{E/K(\!(X)\!)}(x)\,dt) = [E : K(\!(X)\!)] \cdot \operatorname{Res}_t(x\,dt)`,
+with the residue on the right taken among rational exponents. -/
 theorem coeff_trace_of_finiteDimensional {E : IntermediateField K⸨X⸩ (puiseuxField K)}
     [FiniteDimensional K⸨X⸩ E] (x : E) (j : ℤ) :
     (Algebra.trace K⸨X⸩ E x).coeff j =

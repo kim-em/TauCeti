@@ -12,6 +12,8 @@ public import Mathlib.RingTheory.SimpleModule.Basic
 public import Mathlib.RingTheory.Jacobson.Semiprimary
 import TauCeti.RingTheory.Jacobson.Basic
 
+set_option doc.verso true
+
 /-!
 # Equivalences and dimension of Jacobson radical quotients
 
@@ -48,7 +50,7 @@ theorem RingEquiv.quotientJacobsonCongr_mk {R S : Type*} [Ring R] [Ring S]
 
 /-- A surjective ring homomorphism whose kernel lies in the Jacobson radical induces an isomorphism
 of the quotients by the Jacobson radicals: the radical of the source is the preimage of the radical
-of the target (`TauCeti.Ring.comap_jacobson_of_ker_le`). -/
+of the target ({name}`TauCeti.Ring.comap_jacobson_of_ker_le`). -/
 noncomputable def RingHom.quotientJacobsonEquivOfSurjective {R S : Type*} [Ring R] [Ring S]
     (f : R →+* S) (hf : Function.Surjective f) (h : RingHom.ker f ≤ Ring.jacobson R) :
     R ⧸ Ring.jacobson R ≃+* S ⧸ Ring.jacobson S :=
@@ -67,7 +69,7 @@ theorem RingHom.quotientJacobsonEquivOfSurjective_mk {R S : Type*} [Ring R] [Rin
   simp [quotientJacobsonEquivOfSurjective, Ideal.quotEquivOfEq_mk,
     quotientKerEquivOfSurjective_apply_mk]
 
-/-- **Semiprimarity transfers along a ring equivalence.** -/
+/-- *Semiprimarity transfers along a ring equivalence.* -/
 theorem RingEquiv.isSemiprimaryRing {R S : Type*} [Ring R] [Ring S] [IsSemiprimaryRing R]
     (e : R ≃+* S) : IsSemiprimaryRing S where
   isSemisimpleRing := e.quotientJacobsonCongr.isSemisimpleRing

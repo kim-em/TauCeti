@@ -8,25 +8,27 @@ module
 public import TauCeti.RingTheory.Iwasawa.Delta
 public import TauCeti.Algebra.Module.Torsion.PrimaryComponent
 
+set_option doc.verso true
+
 /-!
 # The cyclotomic-primary submodule
 
 The cyclotomic-primary submodule consists of elements killed by a power of some
-`ωₙ = (1 + X) ^ (p ^ n) - 1`. Unlike the delta submodule, it retains higher powers of
+$`\omega_n = (1 + X)^{p^n} - 1`. Unlike the delta submodule, it retains higher powers of
 cyclotomic factors. It is the saturation obtained by repeatedly taking the preimage of the
 delta submodule of the quotient. Its quotient has zero delta submodule.
 
-When this submodule is finitely generated, for instance over a noetherian power-series module,
-one power of one `ωₙ` kills it. When the coefficient ring is `I`-adically complete for an ideal
-`I` containing the prime `p`, that power is distinguished at `I`, so the submodule is finite over
-the coefficients.
-Thus it separates the cyclotomic-primary part before studying the remaining Iwasawa module.
+When this submodule is finitely generated, for instance over a noetherian power-series module, one
+power of one $`\omega_n` kills it. When the coefficient ring is $`I`-adically complete for an ideal
+$`I` containing the prime $`p`, that power is distinguished at $`I`, so the submodule is finite over
+the coefficients. Thus it separates the cyclotomic-primary part before studying the remaining
+Iwasawa module.
 
-The construction uses Mathlib's `Ideal.primaryComponent` for the ideals `(ωₙ)`.
+The construction uses Mathlib's {name}`Ideal.primaryComponent` for the ideals $`(\omega_n)`.
 
 ## References
 
-J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, second edition,
+J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, second edition,
 §5.3, especially (5.3.17)–(5.3.20).
 -/
 
@@ -58,7 +60,7 @@ theorem monotone_primaryComponent_span_one_add_X_pow_sub_one :
       (pow_dvd_pow_of_dvd (dvd_pow_sub_one_of_dvd (pow_dvd_pow p hmn)) k)
       ((mem_torsionBy_iff _ _).mpr hk))⟩
 
-/-- An element is cyclotomic-primary exactly when a power of some `ωₙ` kills it. -/
+/-- An element is cyclotomic-primary exactly when a power of some $`\omega_n` kills it. -/
 @[simp]
 theorem mem_cyclotomicPrimarySubmodule (x : M) :
     x ∈ cyclotomicPrimarySubmodule p O M ↔
@@ -80,7 +82,8 @@ theorem primaryComponent_le_cyclotomicPrimarySubmodule (n : ℕ) :
       cyclotomicPrimarySubmodule p O M :=
   le_iSup (fun n : ℕ ↦ (Ideal.span {((1 + X) ^ p ^ n - 1 : O⟦X⟧)}).primaryComponent M) n
 
-/-- A submodule contains the cyclotomic-primary part if it contains each `(ωₙ)`-primary part. -/
+/-- A submodule contains the cyclotomic-primary part if it contains each $`(\omega_n)`-primary part.
+-/
 theorem cyclotomicPrimarySubmodule_le_iff {N : Submodule O⟦X⟧ M} :
     cyclotomicPrimarySubmodule p O M ≤ N ↔
       ∀ n : ℕ, (Ideal.span {((1 + X) ^ p ^ n - 1 : O⟦X⟧)}).primaryComponent M ≤ N := by
@@ -112,7 +115,8 @@ theorem mem_cyclotomicPrimaryFiltration_succ (r : ℕ) (x : M) :
     Submodule.mkQ_apply]
   simp only [← Submodule.Quotient.mk_smul, Submodule.Quotient.mk_eq_zero]
 
-/-- The `r`-th step consists exactly of vectors killed by `ωₙ ^ r` for some level `n`. -/
+/-- The {lean}`r`-th step consists exactly of vectors killed by $`\omega_n^r` for some level $`n`.
+-/
 @[simp]
 theorem mem_cyclotomicPrimaryFiltration (r : ℕ) (x : M) :
     x ∈ cyclotomicPrimaryFiltration p O M r ↔
@@ -239,8 +243,8 @@ theorem exists_cyclotomicPrimarySubmodule_eq_torsionBy
   · intro x hx
     exact (mem_cyclotomicPrimarySubmodule p O M x).mpr ⟨n, k, (mem_torsionBy_iff _ _).mp hx⟩
 
-/-- If the coefficients are `I`-adically complete for an ideal `I` containing the prime `p`, a
-finitely generated cyclotomic-primary part is finite over the coefficients. -/
+/-- If the coefficients are {lean}`I`-adically complete for an ideal {lean}`I` containing the prime
+{lean}`p`, a finitely generated cyclotomic-primary part is finite over the coefficients. -/
 theorem finite_cyclotomicPrimarySubmodule [Fact p.Prime]
     [Module O M] [IsScalarTower O O⟦X⟧ M] [Module.Finite O⟦X⟧ (cyclotomicPrimarySubmodule p O M)]
     {I : Ideal O} [IsAdicComplete I O] (hp : (p : O) ∈ I) :
@@ -267,7 +271,7 @@ theorem cyclotomicPrimarySubmodule_eq_bot_iff :
   apply (isSMulRegular_iff_torsionBy_eq_bot M _).mpr
   exact le_antisymm ((torsionBy_le_deltaSubmodule p O M n).trans h.le) bot_le
 
-/-- Over a domain, for `p ≠ 0`, a torsion-free power-series module has no cyclotomic-primary
+/-- Over a domain, for $`p \ne 0`, a torsion-free power-series module has no cyclotomic-primary
 part. -/
 @[simp]
 theorem cyclotomicPrimarySubmodule_eq_bot [NeZero p] [IsDomain O]

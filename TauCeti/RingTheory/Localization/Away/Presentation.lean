@@ -10,23 +10,27 @@ public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.RingTheory.Localization.Away.AdjoinRoot
 public import TauCeti.RingTheory.Ideal.Quotient.Operations
 public import TauCeti.RingTheory.Polynomial.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A free resolution of an away localization
 
-Let `A` be a commutative ring and `f : A`. The `A`-module `A[1/f]` is the quotient
-`A[X] ⧸ (f X - 1)` (`Localization.awayEquivAdjoin`), and multiplication by `f X - 1` on `A[X]` is
-injective. This gives a short exact sequence of `A`-modules
+Let $`A` be a commutative ring and $`f : A`. The $`A`-module $`A[1/f]` is the quotient
+$`A[X] / (f X - 1)` ({name}`Localization.awayEquivAdjoin`), and multiplication by $`f X - 1` on
+$`A[X]` is injective. This gives a short exact sequence of $`A`-modules
 
-`0 → A[X] → A[X] → A[1/f] → 0`
+$`0 \to A[X] \to A[X] \to A[1/f] \to 0`
 
-whose first two terms are free. So `A[1/f]` has projective dimension at most one.
+whose first two terms are free. So $`A[1/f]` has projective dimension at most one.
 
 ## Main definitions and results
 
-* `TauCeti.awayPresentation f`: the short complex `0 → A[X] → A[X] → A[1/f] → 0`, with first map
-  multiplication by `f X - 1` and second map `X ↦ 1/f`.
-* `TauCeti.awayPresentation_shortExact`: it is short exact.
+* {forward}`TauCeti.awayPresentation` applied to $`f`: the short complex
+  $`0 \to A[X] \to A[X] \to A[1/f] \to 0`, with first map multiplication by $`f X - 1` and second
+  map $`X \mapsto 1/f`.
+* {forward}`TauCeti.awayPresentation_shortExact`: it is short exact.
 
 ## References
 
@@ -46,10 +50,11 @@ namespace TauCeti
 
 variable {A : Type u} [CommRing A] (f : A)
 
-/-- The free resolution `0 → A[X] → A[X] → A[1/f] → 0` of the `A`-module `A[1/f]`, whose first
-map is multiplication by `f X - 1` and whose second map is `X ↦ 1/f`
-(`Localization.awayEquivAdjoin`). It is short exact (`TauCeti.awayPresentation_shortExact`) with
-free, hence projective, first two terms, so `A[1/f]` has projective dimension at most one. -/
+/-- The free resolution $`0 \to A[X] \to A[X] \to A[1/f] \to 0` of the {lean}`A`-module $`A[1/f]`,
+whose first map is multiplication by $`f X - 1` and whose second map is $`X \mapsto 1/f`
+({name}`Localization.awayEquivAdjoin`). It is short exact
+({forward}`TauCeti.awayPresentation_shortExact`) with free, hence projective, first two terms, so
+$`A[1/f]` has projective dimension at most one. -/
 def awayPresentation : ShortComplex (ModuleCat.{u} A) :=
   ModuleCat.shortComplexOfCompEqZero (LinearMap.mulLeft A (C f * X - 1 : A[X]))
     ((Localization.awayEquivAdjoin f).symm.toLinearMap ∘ₗ
@@ -73,15 +78,16 @@ theorem awayPresentation_X₃ :
   unfold awayPresentation
   rfl
 
-/-- The first map of `TauCeti.awayPresentation f` is multiplication by `f X - 1`. -/
+/-- The first map of {lean}`TauCeti.awayPresentation f` is multiplication by $`f X - 1`. -/
 theorem awayPresentation_f : (awayPresentation f).f = eqToHom (awayPresentation_X₁ f) ≫
     ModuleCat.ofHom (LinearMap.mulLeft A (C f * X - 1 : A[X])) ≫
       eqToHom (awayPresentation_X₂ f).symm := by
   unfold awayPresentation
   rfl
 
-/-- The second map of `TauCeti.awayPresentation f` is the quotient map
-`A[X] → A[X] ⧸ (f X - 1)` followed by `Localization.awayEquivAdjoin`, sending `X` to `1/f`. -/
+/-- The second map of {lean}`TauCeti.awayPresentation f` is the quotient map
+$`A[X] \to A[X] / (f X - 1)` followed by {name}`Localization.awayEquivAdjoin`, sending {name}`X` to
+$`1/f`. -/
 theorem awayPresentation_g : (awayPresentation f).g = eqToHom (awayPresentation_X₂ f) ≫
     ModuleCat.ofHom ((Localization.awayEquivAdjoin f).symm.toLinearMap ∘ₗ
       (Ideal.Quotient.mkₐ A (Ideal.span {C f * X - 1})).toLinearMap) ≫

@@ -14,35 +14,41 @@ import Mathlib.RingTheory.TensorProduct.Finite
 import TauCeti.RingTheory.KrullSchmidt.Cancellation
 import TauCeti.RingTheory.Length
 import TauCeti.RingTheory.Localization.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cancellation after tensoring with a field localization
 
-Let `R` be a commutative semiring, let `K` be a localization of `R` that is a field, and let `A`
-be an `R`-algebra semiring. For an `A`-semimodule `M`, the localization `M ⊗[R] K` is again an
-`A`-semimodule. If `P` is finitely generated over `R`, then `P ⊗[R] K` cancels from `A`-linear
-equivalences of localizations:
-`(M × P) ⊗[R] K ≃ (N × P) ⊗[R] K` gives `M ⊗[R] K ≃ N ⊗[R] K`.
+Let $`R` be a commutative semiring, let $`K` be a localization of $`R` that is a field, and let $`A`
+be an $`R`-algebra semiring. For an $`A`-semimodule $`M`, the localization $`M \otimes_{R} K` is
+again an $`A`-semimodule. If $`P` is finitely generated over $`R`, then $`P \otimes_{R} K` cancels
+from $`A`-linear equivalences of localizations:
+$`(M \times P) \otimes_{R} K \simeq (N \times P) \otimes_{R} K` gives
+$`M \otimes_{R} K \simeq N \otimes_{R} K`.
 
-As an `A`-module `P ⊗[R] K` need not have finite length: for `R = A = P = ℤ` and `K = ℚ`, it is
-`ℚ`, which has infinite length over `ℤ`. Instead the localizations are modules
-over the ring `K ⊗[R] A`, with `K` acting on the right factor, and over this ring `P ⊗[R] K` has
-finite length because it is finite-dimensional over `K`. An `A`-linear map of localizations is
-`R`-linear, hence `K`-linear because `K` is a localization of `R`, hence `K ⊗[R] A`-linear; so
-cancellation of a summand of finite length over `K ⊗[R] A` applies.
+As an $`A`-module $`P \otimes_{R} K` need not have finite length: for $`R = A = P = \mathbb{Z}` and
+$`K = \mathbb{Q}`, it is $`\mathbb{Q}`, which has infinite length over $`\mathbb{Z}`. Instead the
+localizations are modules over the ring $`K \otimes_{R} A`, with $`K` acting on the right factor,
+and over this ring $`P \otimes_{R} K` has finite length because it is finite-dimensional over $`K`.
+An $`A`-linear map of localizations is $`R`-linear, hence $`K`-linear because $`K` is a localization
+of $`R`, hence $`K \otimes_{R} A`-linear; so cancellation of a summand of finite length over
+$`K \otimes_{R} A` applies.
 
-For `R = ℤ_p`, `K = ℚ_p` and `A = ℤ_p[G]` this is the cancellation of rational representations
-of a finite group used to pass from a stable isomorphism of `ℤ_p[G]`-lattices to an isomorphism.
+For $`R = \mathbb{Z}_p`, $`K = \mathbb{Q}_p` and $`A = \mathbb{Z}_p[G]` this is the cancellation of
+rational representations of a finite group used to pass from a stable isomorphism of
+$`\mathbb{Z}_p[G]`-lattices to an isomorphism.
 
 ## Main results
 
-* `TauCeti.IsLocalization.nonempty_tensor_linearEquiv_of_prod_tensor_linearEquiv`: the
-  localization of a semimodule that is finitely generated over `R` cancels from an `A`-linear
+* {forward}`TauCeti.IsLocalization.nonempty_tensor_linearEquiv_of_prod_tensor_linearEquiv`: the
+  localization of a semimodule that is finitely generated over $`R` cancels from an $`A`-linear
   equivalence of localizations at a field.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, second edition,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, second edition,
   Proposition (5.6.11).
 -/
 
@@ -58,13 +64,14 @@ section RightAction
 
 variable (K : Type*) [Field K] [Algebra R K] (M : Type*) [AddCommMonoid M] [Module R M]
 
-/-- `K` acting on `M ⊗[R] K` through the right factor, as an algebra map to the
-`R`-endomorphisms. -/
+/-- {lean}`K` acting on $`M \otimes_{R} K` through the right factor, as an algebra map to the
+{lean}`R`-endomorphisms. -/
 private noncomputable def rightAct : K →ₐ[R] Module.End R (M ⊗[R] K) :=
   (Module.End.lTensorAlgHom R K M).comp (Algebra.lsmul R R K)
 
-/-- The `K`-module structure on `M ⊗[R] K` through the right factor. It is only a local instance:
-when `M` is itself a `K`-module, `TensorProduct.leftModule` is a different `K`-action. -/
+/-- The {lean}`K`-module structure on $`M \otimes_{R} K` through the right factor. It is only a
+local instance: when {lean}`M` is itself a {lean}`K`-module, {name}`TensorProduct.leftModule` is a
+different {lean}`K`-action. -/
 private noncomputable abbrev rightModule : Module K (M ⊗[R] K) :=
   Module.compHom (M ⊗[R] K) (rightAct (R := R) K M).toRingHom
 
@@ -79,7 +86,8 @@ private theorem smul_tmul_right (q : K) (m : M) (r : K) : q • (m ⊗ₜ[R] r) 
 private instance : IsScalarTower R K (M ⊗[R] K) :=
   ⟨fun r q v ↦ by rw [rightModule_smul, rightModule_smul, map_smul, LinearMap.smul_apply]⟩
 
-/-- The right action of `K` on `M ⊗[R] K` is `K`-linearly the localization `K ⊗[R] M`. -/
+/-- The right action of {lean}`K` on $`M \otimes_{R} K` is {lean}`K`-linearly the localization
+$`K \otimes_{R} M`. -/
 private noncomputable def commLinearEquiv : M ⊗[R] K ≃ₗ[K] K ⊗[R] M :=
   AddEquiv.toLinearEquiv (TensorProduct.comm R M K).toAddEquiv fun q v ↦ by
     induction v using TensorProduct.inductionOn with
@@ -101,12 +109,13 @@ attribute [local instance] rightModule
 
 variable (S : Submonoid R) (K : Type*) [Field K] [Algebra R K]
 
-/-- **Cancellation after localization to a field.** Let `K` be a localization of `R` at `S`
-that is a field, and let `A` be an `R`-algebra semiring. If `P` is finitely generated over `R`,
-an `A`-linear equivalence
-`(M × P) ⊗[R] K ≃ (N × P) ⊗[R] K` induces an `A`-linear equivalence `M ⊗[R] K ≃ N ⊗[R] K`. No
-finiteness is required of `M` and `N`. The semimodules `M`, `N` and `P` need only be additive
-commutative monoids; their localizations acquire additive inverses from the field action. -/
+/-- *Cancellation after localization to a field.* Let {lean}`K` be a localization of {lean}`R` at
+{lean}`S` that is a field, and let {lean}`A` be an {lean}`R`-algebra semiring. If {lean}`P` is
+finitely generated over {lean}`R`, an {lean}`A`-linear equivalence
+$`(M \times P) \otimes_{R} K \simeq (N \times P) \otimes_{R} K` induces an {lean}`A`-linear
+equivalence $`M \otimes_{R} K \simeq N \otimes_{R} K`. No finiteness is required of {lean}`M` and
+{lean}`N`. The semimodules {lean}`M`, {lean}`N` and {lean}`P` need only be additive commutative
+monoids; their localizations acquire additive inverses from the field action. -/
 theorem nonempty_tensor_linearEquiv_of_prod_tensor_linearEquiv [IsLocalization S K]
     {M N P : Type*} [AddCommMonoid M] [Module R M] [Module A M] [IsScalarTower R A M]
     [AddCommMonoid N] [Module R N] [Module A N] [IsScalarTower R A N]

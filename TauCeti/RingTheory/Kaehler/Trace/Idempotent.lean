@@ -11,18 +11,21 @@ public import TauCeti.RingTheory.Idempotents.Product
 public import TauCeti.Algebra.Module.Submodule.LocalGlobal
 public import Mathlib.RingTheory.Localization.Away.Lemmas
 public import TauCeti.RingTheory.Kaehler.Trace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace of differentials and idempotents
 
-Let `B` be a finite free `R`-algebra and `e ∈ B` an idempotent, so that
-`B ≅ B ⧸ (1 - e) × B ⧸ (e)`. If both factors are free over `R`, the trace derivation of `B`
-restricted to `e B` is the trace derivation of `B ⧸ (1 - e)`
-(`Derivation.traceDeriv_mul_idempotent`). Duality for the trace of differentials can be
-checked on the factors of `B`: if every maximal ideal of `B` avoids an idempotent `e` for which
-the trace derivation of `B ⧸ (1 - e)` induces an isomorphism `Ω ≅ Hom_R(-, M)`, then so does the
-trace derivation of `B`; see
-`Derivation.bijective_liftKaehlerDifferential_traceDerivation_of_isIdempotentElem`.
+Let $`B` be a finite free $`R`-algebra and $`e \in B` an idempotent, so that
+$`B \cong B / (1 - e) \times B / (e)`. If both factors are free over $`R`, the trace derivation of
+$`B` restricted to $`e B` is the trace derivation of $`B / (1 - e)`
+({forward}`Derivation.traceDeriv_mul_idempotent`). Duality for the trace of differentials can be
+checked on the factors of $`B`: if every maximal ideal of $`B` avoids an idempotent $`e` for which
+the trace derivation of $`B / (1 - e)` induces an isomorphism
+$`\Omega \cong \operatorname{Hom}_R(-, M)`, then so does the trace derivation of $`B`; see
+{forward}`Derivation.bijective_liftKaehlerDifferential_traceDerivation_of_isIdempotentElem`.
 
 -/
 
@@ -37,7 +40,7 @@ variable {R B : Type*} [CommRing R] [CommRing B] [Algebra R B] {e : B}
 variable {k M : Type*} [CommRing k] [Algebra k R] [AddCommGroup M] [Module R M] [Module k M]
   (D : Derivation k R M)
 
-/-- The trace derivation of `B` on `e B` is the trace derivation of `B ⧸ (1 - e)`. -/
+/-- The trace derivation of {lean}`B` on $`e B` is the trace derivation of $`B / (1 - e)`. -/
 lemma traceDeriv_mul_idempotent [Module.Free R B] [Module.Finite R B]
     [Module.Free R (B ⧸ Ideal.span {1 - e})]
     [Module.Free R (B ⧸ Ideal.span {e})]
@@ -69,8 +72,8 @@ variable {k R B : Type*} [CommRing k] [CommRing R] [CommRing B] [Algebra k R] [A
   {M : Type*} [AddCommGroup M] [Module R M] [Module k M] [IsScalarTower k R M]
   (D : Derivation k R M) {e : B}
 
-/-- The map `Ω_{B/k} → Hom_R(B, M)` induced by the trace derivation is compatible with the
-quotient `B → B ⧸ (1 - e)` for an idempotent `e`. -/
+/-- The map $`\Omega_{B/k} \to \operatorname{Hom}_R(B, M)` induced by the trace derivation is
+compatible with the quotient $`B \to B / (1 - e)` for an idempotent {lean}`e`. -/
 lemma liftKaehlerDifferential_traceDerivation_mul_idempotent (he : IsIdempotentElem e)
     [Module.Free R (B ⧸ Ideal.span {1 - e})]
     [Module.Free R (B ⧸ Ideal.span {e})]
@@ -95,10 +98,10 @@ lemma liftKaehlerDifferential_traceDerivation_mul_idempotent (he : IsIdempotentE
       ← algebraMap_smul (B ⧸ Ideal.span {1 - e}) b, LinearMap.map_smul,
       PrecompLinearMap.smul_apply, smul_eq_mul, Ideal.Quotient.algebraMap_eq, map_mul]
 
-/-- **Duality for the trace of differentials can be checked on factors.** If every maximal ideal
-of `B` avoids an idempotent `e` such that `B ⧸ (1 - e)` and `B ⧸ (e)` are free over `R` and the
-trace derivation of `B ⧸ (1 - e)` induces an isomorphism `Ω ≅ Hom_R(-, M)`, then so does the
-trace derivation of `B`. -/
+/-- *Duality for the trace of differentials can be checked on factors.* If every maximal ideal of
+{lean}`B` avoids an idempotent $`e` such that $`B / (1 - e)` and $`B / (e)` are free over {lean}`R`
+and the trace derivation of $`B / (1 - e)` induces an isomorphism
+$`\Omega \cong \operatorname{Hom}_R(-, M)`, then so does the trace derivation of {lean}`B`. -/
 theorem bijective_liftKaehlerDifferential_traceDerivation_of_isIdempotentElem
     (h : ∀ q : Ideal B, q.IsMaximal → ∃ e : B, IsIdempotentElem e ∧ e ∉ q ∧
       ∃ (_ : Module.Free R (B ⧸ Ideal.span {1 - e})) (_ : Module.Free R (B ⧸ Ideal.span {e})),

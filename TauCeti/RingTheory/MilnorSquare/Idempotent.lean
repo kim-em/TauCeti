@@ -8,25 +8,29 @@ module
 public import TauCeti.Data.Matrix.Pullback
 public import TauCeti.LinearAlgebra.Matrix.Idempotent.Basic
 public import TauCeti.RingTheory.MilnorSquare.PatchedModule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Idempotent matrices for Milnor patches
 
-Let `D = A₁ ×_Q A₂` and `e = diag(1,0)`. Two changes of basis `X` and `Y` over the endpoints
-give conjugates of `e` that glue over `D` precisely when the transition `π₂(Y)⁻¹ π₁(X)` is
-block diagonal. For transition `diag(u,v)`, the resulting `RingHom.milnorIdempotent` projects
-the free module identified with `M(u) × M(v)` onto its first factor. Its image therefore
-represents the patch with convention `u π₁(a) = π₂(b)`. These comparisons need no surjectivity
-once the changes of basis are given.
+Let $`D = A_1 \times_Q A_2` and $`e = \operatorname{diag}(1,0)`. Two changes of basis $`X` and $`Y`
+over the endpoints give conjugates of $`e` that glue over $`D` precisely when the transition
+$`\pi_2(Y)^{-1} \pi_1(X)` is block diagonal. For transition $`\operatorname{diag}(u,v)`, the
+resulting {forward}`RingHom.milnorIdempotent` projects the free module identified with
+$`M(u) \times M(v)` onto its first factor. Its image therefore represents the patch with convention
+$`u \pi_1(a) = \pi_2(b)`. These comparisons need no surjectivity once the changes of basis are
+given.
 
-The usual lift of `diag(u,u⁻¹)` along the first leg takes `Y = 1`. Allowing both bases to vary
-also recovers the patch from an idempotent trivialized at both endpoints, as needed for
-Mayer–Vietoris exactness.
+The usual lift of $`\operatorname{diag}(u,u^{-1})` along the first leg takes $`Y = 1`. Allowing both
+bases to vary also recovers the patch from an idempotent trivialized at both endpoints, as needed
+for Mayer–Vietoris exactness.
 
 ## References
 
-* J. Milnor, *Introduction to Algebraic K-Theory*, §§2–3.
-* C. A. Weibel, *The K-book*, Chapter I, Patching Theorem 2.7.
+* J. Milnor, _Introduction to Algebraic K-Theory_, §§2–3.
+* C. A. Weibel, _The K-book_, Chapter I, Patching Theorem 2.7.
 -/
 
 public section
@@ -77,8 +81,9 @@ variable {π₁ π₂ X Y} {u : GL n Q} {v : GL m Q}
     Units.map π₂.mapMatrix.toMonoidHom Y * fromBlocksGL (u, v))
 
 variable (π₁ π₂) in
-/-- The idempotent over the pullback with components `X diag(1,0) X⁻¹` and `Y diag(1,0) Y⁻¹`
-for a block diagonal transition `π₂(Y)⁻¹ π₁(X) = diag(u,v)`. -/
+/-- The idempotent over the pullback with components $`X \operatorname{diag}(1,0) X^{-1}` and
+$`Y \operatorname{diag}(1,0) Y^{-1}` for a block diagonal transition
+$`\pi_2(Y)^{-1} \pi_1(X) = \operatorname{diag}(u,v)`. -/
 def milnorIdempotent :
     Matrix (n ⊕ m) (n ⊕ m) (π₁.pullback π₂) :=
   (π₁.pullbackMatrixEquiv π₂).symm

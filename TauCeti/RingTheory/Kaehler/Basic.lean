@@ -6,39 +6,45 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Kaehler.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic induction and presentation descent for Kähler differentials
 
-Mathlib constructs the module of Kähler differentials `Ω[S⁄R]` together with two structural tools:
-`KaehlerDifferential.span_range_derivation` (showing that exact differentials `D R S s` generate
-`Ω[S⁄R]` over `S`) and `KaehlerDifferential.quotKerTotalEquiv` (identifying `Ω[S⁄R]` with the
-quotient of the free `S`-module `S →₀ S` by `KaehlerDifferential.kerTotal R S`).
+Mathlib constructs the module of Kähler differentials $`\Omega[S/R]` together with two structural
+tools: {name}`KaehlerDifferential.span_range_derivation` (showing that exact differentials
+$`D(R, S, s)` generate $`\Omega[S/R]` over $`S`) and {name}`KaehlerDifferential.quotKerTotalEquiv`
+(identifying $`\Omega[S/R]` with the quotient of the free $`S`-module $`S \to_0 S` by
+{name}`KaehlerDifferential.kerTotal` of $`R` and $`S`).
 
-This file packages those two facts for downstream constructions of non-`S`-linear operators on
-`Ω[S⁄R]` (such as the degree-one exterior differential `s • D t ↦ D s ∧ D t` and Lie derivatives
-along derivations of `S`):
+This file packages those two facts for downstream constructions of non-$`S`-linear operators on
+$`\Omega[S/R]` (such as the degree-one exterior differential $`s \cdot D t \mapsto D s \land D t`
+and Lie derivatives along derivations of $`S`):
 
-* `KaehlerDifferential.inductionOn`: `S`-linear span induction on `Ω[S⁄R]` with cases
-  `D R S s`, `s • ω`, and `ω₁ + ω₂`.
-* `TauCeti.KaehlerDifferential.span_image_D_eq_top_of_adjoin_eq_top`: the differentials of a set
-  of `R`-algebra generators of `S` span `Ω[S⁄R]`.
-* `TauCeti.KaehlerDifferential.map_eq_zero_of_mem_kerTotal`: proves an additive map on `S →₀ S`
-  vanishes on `KaehlerDifferential.kerTotal R S` from vanishing on its three defining relation
-  families and closure under `S`-scalar multiplication on
-  `ker (Finsupp.linearCombination S (D R S))`.
-* `TauCeti.KaehlerDifferential.liftOfKerTotal`: descends any `k`-linear map `(S →₀ S) →ₗ[k] M`
-  vanishing on `KaehlerDifferential.kerTotal R S` to a `k`-linear map `Ω[S⁄R] →ₗ[k] M`, over an
-  arbitrary commutative base ring `k` with `[Algebra k S]`.
+* {forward}`KaehlerDifferential.inductionOn`: $`S`-linear span induction on $`\Omega[S/R]` with
+  cases $`D(R, S, s)`, $`s \cdot \omega`, and $`\omega_1 + \omega_2`.
+* {forward}`TauCeti.KaehlerDifferential.span_image_D_eq_top_of_adjoin_eq_top`: the differentials of
+  a set of $`R`-algebra generators of $`S` span $`\Omega[S/R]`.
+* {forward}`TauCeti.KaehlerDifferential.map_eq_zero_of_mem_kerTotal`: proves an additive map on
+  $`S \to_0 S` vanishes on {name}`KaehlerDifferential.kerTotal` of $`R` and $`S` from vanishing on
+  its three defining relation families and closure under $`S`-scalar multiplication on the kernel of
+  {name}`Finsupp.linearCombination` over $`S` applied to $`D(R, S)` (that is,
+  $`\ker(\operatorname{linearCombination}_S(D(R, S)))`).
+* {forward}`TauCeti.KaehlerDifferential.liftOfKerTotal`: descends any $`k`-linear map from
+  $`S \to_0 S` to $`M` vanishing on {name}`KaehlerDifferential.kerTotal` of $`R` and $`S` to a
+  $`k`-linear map from $`\Omega[S/R]` to $`M`, over an arbitrary commutative base ring $`k` with
+  {name}`Algebra` instance on $`S` over $`k` (an instance of type Algebra $`k` $`S`).
 -/
 
 public section
 
 namespace KaehlerDifferential
 
-/-- **Span induction on Kähler differentials**: to prove a predicate on `ω : Ω[S⁄R]`, it suffices to
-verify it on exact differentials `D R S s`, and show closure under `S`-scalar multiplication and
-addition. -/
+/-- *Span induction on Kähler differentials*: to prove a predicate on {lean}`ω : Ω[S⁄R]`, it
+suffices to verify it on exact differentials $`D(R, S, s)`, and show closure under {lean}`S`-scalar
+multiplication and addition. -/
 @[elab_as_elim]
 theorem inductionOn {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
     {motive : Ω[S⁄R] → Prop} (ω : Ω[S⁄R])
@@ -57,9 +63,9 @@ end KaehlerDifferential
 
 namespace TauCeti.KaehlerDifferential
 
-/-- If `s` generates `S` as an `R`-algebra, then the differentials of the elements of `s` span
-`Ω[S⁄R]` as an `S`-module. This extracts the argument inside the proof of Mathlib's
-`KaehlerDifferential.finite`. -/
+/-- If {lean}`s` generates {lean}`S` as an {lean}`R`-algebra, then the differentials of the elements
+of {lean}`s` span {lean}`Ω[S⁄R]` as an {lean}`S`-module. This extracts the argument inside the proof
+of Mathlib's {name}`KaehlerDifferential.finite`. -/
 theorem span_image_D_eq_top_of_adjoin_eq_top {R S : Type*} [CommRing R] [CommRing S]
     [Algebra R S] {s : Set S} (hs : Algebra.adjoin R s = ⊤) :
     Submodule.span S (_root_.KaehlerDifferential.D R S '' s) = ⊤ := by
@@ -73,10 +79,11 @@ theorem span_image_D_eq_top_of_adjoin_eq_top {R S : Type*} [CommRing R] [CommRin
     rw [SetLike.mem_coe, Derivation.leibniz]
     exact add_mem (Submodule.smul_mem _ _ hy) (Submodule.smul_mem _ _ hx)
 
-/-- **Generator criterion for vanishing on `KaehlerDifferential.kerTotal R S`**: an additive map
-`f : (S →₀ S) → M` vanishes on `KaehlerDifferential.kerTotal R S` if it annihilates the three
-defining relation families (additivity, Leibniz rule, and `R`-scalars) and preserves vanishing under
-`S`-scalar multiplication on `ker (Finsupp.linearCombination S (D R S))`. -/
+/-- *Generator criterion for vanishing on {lean}`KaehlerDifferential.kerTotal R S`*: an additive map
+{lean}`f : (S →₀ S) → M` vanishes on {lean}`KaehlerDifferential.kerTotal R S` if it annihilates the
+three defining relation families (additivity, Leibniz rule, and {lean}`R`-scalars) and preserves
+vanishing under {lean}`S`-scalar multiplication on
+{lean}`LinearMap.ker (Finsupp.linearCombination S (KaehlerDifferential.D R S))`. -/
 theorem map_eq_zero_of_mem_kerTotal {R S M F : Type*} [CommRing R] [CommRing S] [Algebra R S]
     [AddCommMonoid M] [FunLike F (S →₀ S) M] [AddMonoidHomClass F (S →₀ S) M] (f : F)
     (hadd : ∀ x y : S,
@@ -105,9 +112,10 @@ theorem map_eq_zero_of_mem_kerTotal {R S M F : Type*} [CommRing R] [CommRing S] 
 variable {k S M : Type*} (R : Type*) [CommRing k] [CommRing R] [CommRing S]
   [Algebra k S] [Algebra R S] [AddCommGroup M] [Module k M]
 
-/-- **Presentation descent for `Ω[S⁄R]`**: any `k`-linear map `f : (S →₀ S) →ₗ[k] M` that vanishes
-on `KaehlerDifferential.kerTotal R S` descends along `Finsupp.linearCombination S (D R S)` to a
-`k`-linear map `Ω[S⁄R] →ₗ[k] M`. -/
+/-- *Presentation descent for {lean}`Ω[S⁄R]`*: any {lean}`k`-linear map {lean}`f : (S →₀ S) →ₗ[k] M`
+that vanishes on {lean}`KaehlerDifferential.kerTotal R S` descends along
+{lean}`Finsupp.linearCombination S (KaehlerDifferential.D R S)` to a {lean}`k`-linear map
+{lean}`Ω[S⁄R] →ₗ[k] M`. -/
 noncomputable def liftOfKerTotal (f : (S →₀ S) →ₗ[k] M)
     (hf : ∀ v ∈ _root_.KaehlerDifferential.kerTotal R S, f v = 0) : Ω[S⁄R] →ₗ[k] M :=
   (((_root_.KaehlerDifferential.kerTotal R S).restrictScalars k).liftQ f
@@ -118,8 +126,8 @@ noncomputable def liftOfKerTotal (f : (S →₀ S) →ₗ[k] M)
 
 variable {R}
 
-/-- Evaluating `liftOfKerTotal` on a formal `S`-linear combination of exact differentials recovers
-`f`. -/
+/-- Evaluating {name}`liftOfKerTotal` on a formal {lean}`S`-linear combination of exact
+differentials recovers {lean}`f`. -/
 @[simp]
 theorem liftOfKerTotal_linearCombination (f : (S →₀ S) →ₗ[k] M)
     (hf : ∀ v ∈ _root_.KaehlerDifferential.kerTotal R S, f v = 0) (w : S →₀ S) :
@@ -135,22 +143,23 @@ theorem liftOfKerTotal_linearCombination (f : (S →₀ S) →ₗ[k] M)
     LinearEquiv.coe_toLinearMap, hw, Submodule.Quotient.restrictScalarsEquiv_symm_mk]
   exact Submodule.liftQ_apply _ _ w
 
-/-- Evaluating `liftOfKerTotal` on `c • D R S s` gives `f (Finsupp.single s c)`. -/
+/-- Evaluating {name}`liftOfKerTotal` on $`c \cdot D R S s` gives {lean}`f (Finsupp.single s c)`. -/
 @[simp]
 theorem liftOfKerTotal_smul_D (f : (S →₀ S) →ₗ[k] M)
     (hf : ∀ v ∈ _root_.KaehlerDifferential.kerTotal R S, f v = 0) (c s : S) :
     liftOfKerTotal R f hf (c • _root_.KaehlerDifferential.D R S s) = f (Finsupp.single s c) := by
   rw [← Finsupp.linearCombination_single, liftOfKerTotal_linearCombination]
 
-/-- Evaluating `liftOfKerTotal` on `D R S s` gives `f (Finsupp.single s 1)`. -/
+/-- Evaluating {name}`liftOfKerTotal` on {lean}`KaehlerDifferential.D R S s` gives
+{lean}`f (Finsupp.single s 1)`. -/
 @[simp]
 theorem liftOfKerTotal_D (f : (S →₀ S) →ₗ[k] M)
     (hf : ∀ v ∈ _root_.KaehlerDifferential.kerTotal R S, f v = 0) (s : S) :
     liftOfKerTotal R f hf (_root_.KaehlerDifferential.D R S s) = f (Finsupp.single s 1) := by
   rw [← one_smul S (_root_.KaehlerDifferential.D R S s), liftOfKerTotal_smul_D]
 
-/-- `liftOfKerTotal R f hf` is uniquely determined by its values on additive generators
-`c • D R S s`. -/
+/-- {lean}`liftOfKerTotal R f hf` is uniquely determined by its values on additive generators
+$`c \cdot D R S s`. -/
 theorem liftOfKerTotal_unique (f : (S →₀ S) →ₗ[k] M)
     (hf : ∀ v ∈ _root_.KaehlerDifferential.kerTotal R S, f v = 0)
     {g : Ω[S⁄R] →ₗ[k] M}

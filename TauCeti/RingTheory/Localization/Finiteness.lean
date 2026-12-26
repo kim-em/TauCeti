@@ -7,34 +7,39 @@ module
 
 public import Mathlib.RingTheory.Localization.Finiteness
 public import TauCeti.RingTheory.Localization.AtPrime.FractionRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness and clearing denominators under localization
 
-Pulling Mathlib's `multiple_mem_span_of_mem_localization_span` back along an injective linear map
-clears denominators in a localized span; conversely, the localizing elements act invertibly on the
-localized span, so this characterizes membership in it. This applies to arbitrary spanning sets in
-modules, including lifts of a basis along an injective algebra map, and to subalgebras generated
+Pulling Mathlib's {name}`multiple_mem_span_of_mem_localization_span` back along an injective linear
+map clears denominators in a localized span; conversely, the localizing elements act invertibly on
+the localized span, so this characterizes membership in it. This applies to arbitrary spanning sets
+in modules, including lifts of a basis along an injective algebra map, and to subalgebras generated
 over a fraction field inside an extension of prime localizations.
 
-Finiteness of a module is local on `Spec R` (Mathlib's `Module.Finite.of_localizationSpan`). In
-the form recorded here, it suffices to find, around every closed point of `Spec R`, a basic open
-`D(r)` over which the module is finite.
+Finiteness of a module is local on $`\operatorname{Spec} R` (Mathlib's
+{name}`Module.Finite.of_localizationSpan`). In the form recorded here, it suffices to find, around
+every closed point of $`\operatorname{Spec} R`, a basic open $`D(r)` over which the module is
+finite.
 
 ## Main results
 
-* `Submodule.exists_finset_smul_mem_span_of_fg_span_image`: a submodule whose image in a module
-  over a localization spans a finitely generated submodule is finitely generated up to the
+* {forward}`Submodule.exists_finset_smul_mem_span_of_fg_span_image`: a submodule whose image in a
+  module over a localization spans a finitely generated submodule is finitely generated up to the
   localizing submonoid.
-* `LinearMap.apply_mem_span_image_iff_exists_smul_mem_span`: an injective linear map sends an
-  element into the localized span of the image of a set if and only if a multiple of that element
+* {forward}`LinearMap.apply_mem_span_image_iff_exists_smul_mem_span`: an injective linear map sends
+  an element into the localized span of the image of a set if and only if a multiple of that element
   by a denominator lies in the original span.
-* `TauCeti.Localization.AtPrime.exists_mul_mem_adjoin`: in commuting domain/fraction-ring squares
-  `B → L` and `B₁ → E` with primes `Q` over `P`, any element of `Localization.AtPrime Q` whose image
-  in `E` lies in `L[s]` lands in `(Localization.AtPrime P)[s]` after multiplication by a nonzero
-  element of `Localization.AtPrime P`.
-* `Module.Finite.of_forall_isMaximal_exists_notMem`: a module is finite as soon as every maximal
-  ideal `q` avoids some `r` such that the localization `M_r` is a finite `R_r`-module.
+* {forward}`TauCeti.Localization.AtPrime.exists_mul_mem_adjoin`: in commuting domain/fraction-ring
+  squares $`B \to L` and $`B_1 \to E` with primes $`Q` over $`P`, any element of
+  {name}`Localization.AtPrime` $`Q` whose image in $`E` lies in $`L[s]` lands in
+  {name}`Localization.AtPrime` $`P` with $`s` adjoined after multiplication by a nonzero element of
+  {name}`Localization.AtPrime` $`P`.
+* {forward}`Module.Finite.of_forall_isMaximal_exists_notMem`: a module is finite as soon as every
+  maximal ideal $`q` avoids some $`r` such that the localization $`M_r` is a finite $`R_r`-module.
 -/
 
 public section
@@ -45,9 +50,9 @@ variable {A K B L : Type*} [CommSemiring A] [CommSemiring K] [Algebra A K]
   [AddCommMonoid B] [AddCommMonoid L] [Module A B] [Module A L] [Module K L]
   [IsScalarTower A K L]
 
-/-- An injective linear map sends `x` into the span over a localization of the image of `s` if
-and only if a multiple of `x` by an element of the localizing submonoid lies in the original span
-of `s`. -/
+/-- An injective linear map sends {lean}`x` into the span over a localization of the image of
+{lean}`s` if and only if a multiple of {lean}`x` by an element of the localizing submonoid lies in
+the original span of {lean}`s`. -/
 theorem apply_mem_span_image_iff_exists_smul_mem_span {f : B →ₗ[A] L} (hf : Function.Injective f)
     (M : Submonoid A) [IsLocalization M K] {s : Set B} {x : B} :
     f x ∈ Submodule.span K (f '' s) ↔ ∃ a ∈ M, a • x ∈ Submodule.span A s := by
@@ -68,10 +73,11 @@ variable {A K B L : Type*} [CommSemiring A] [CommSemiring K] [Algebra A K]
   [AddCommMonoid B] [AddCommMonoid L] [Module A B] [Module A L] [Module K L]
   [IsScalarTower A K L]
 
-/-- Let `f : B →ₗ[A] L` be injective, with `L` a module over a localization `K` of `A` at `M`. If
-the image of a submodule `N` spans a finitely generated `K`-submodule, then `N` is finitely
-generated up to `M`: a finite subset of `N` spans a submodule containing a multiple `a • x`, with
-`a ∈ M`, of every `x ∈ N`. -/
+/-- Let {lean}`f : B →ₗ[A] L` be injective, with {lean}`L` a module over a localization {lean}`K` of
+{lean}`A` at {lean}`M`. If the image of a submodule {lean}`N` spans a finitely generated
+{lean}`K`-submodule, then {lean}`N` is finitely generated up to {lean}`M`: a finite subset of
+{lean}`N` spans a submodule containing a multiple $`a \cdot x`, with $`a \in M`, of every
+$`x \in N`. -/
 theorem exists_finset_smul_mem_span_of_fg_span_image {f : B →ₗ[A] L}
     (hf : Function.Injective f) (M : Submonoid A) [IsLocalization M K] {N : Submodule A B}
     (hN : (span K (f '' N)).FG) :
@@ -93,11 +99,12 @@ variable {B L B₁ E : Type*} [CommRing B] [IsDomain B] [CommRing L] [Algebra B 
   [CommRing E] [Algebra B E] [Algebra L E] [Algebra B₁ E]
   [IsScalarTower B L E] [IsScalarTower B B₁ E] [IsFractionRing B₁ E]
 
-/-- Let `B → B₁` be an extension of domains with fraction rings `L` and `E` forming a commuting
-square, and let `Q` be a prime of `B₁` lying over a prime `P` of `B`. If the image in `E` of
-`c : Localization.AtPrime Q` lies in the `L`-subalgebra generated by the image of `s : Set B₁`, then
-multiplying `c` by a nonzero element of `Localization.AtPrime P` places it in the
-`Localization.AtPrime P`-subalgebra generated by the image of `s`. -/
+/-- Let $`B \to B_1` be an extension of domains with fraction rings {lean}`L` and {lean}`E` forming
+a commuting square, and let {lean}`Q` be a prime of {lean}`B₁` lying over a prime {lean}`P` of
+{lean}`B`. If the image in {lean}`E` of {lean}`c : Localization.AtPrime Q` lies in the
+{lean}`L`-subalgebra generated by the image of {lean}`s : Set B₁`, then multiplying {lean}`c` by a
+nonzero element of {lean}`Localization.AtPrime P` places it in the
+{lean}`Localization.AtPrime P`-subalgebra generated by the image of {lean}`s`. -/
 theorem exists_mul_mem_adjoin (P : Ideal B) [P.IsPrime] (Q : Ideal B₁) [Q.IsPrime] [Q.LiesOver P]
     {s : Set B₁} {c : Localization.AtPrime Q}
     (hc : algebraMap (Localization.AtPrime Q) E c ∈ Algebra.adjoin L (algebraMap B₁ E '' s)) :
@@ -138,9 +145,9 @@ namespace Module.Finite
 
 variable {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
 
-/-- **Finiteness is local around closed points.** If every maximal ideal `q` of `R` avoids an
-element `r` such that the localization `M_r` is a finite `R_r`-module, then `M` is a finite
-`R`-module. -/
+/-- *Finiteness is local around closed points.* If every maximal ideal $`q` of {lean}`R` avoids an
+element $`r` such that the localization $`M_r` is a finite $`R_r`-module, then {lean}`M` is a finite
+{lean}`R`-module. -/
 theorem of_forall_isMaximal_exists_notMem
     (H : ∀ q : Ideal R, q.IsMaximal →
       ∃ r ∉ q, Module.Finite (Localization.Away r) (LocalizedModule.Away r M)) :

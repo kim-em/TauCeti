@@ -9,20 +9,22 @@ public import Mathlib.RingTheory.LaurentSeries
 public import Mathlib.Algebra.Order.Antidiag.Prod
 public import Mathlib.Data.Finset.NatAntidiagonal
 
+set_option doc.verso true
+
 /-!
 # The higher Leibniz rule for Laurent series
 
 The Hasse derivatives of Laurent series satisfy the product rule
-`D^[k](f g) = ∑ i + j = k, D^[i](f) D^[j](g)` over any ring, including in positive
+$`D^{[k]}(f g) = \sum_{i + j = k} D^{[i]}(f) D^{[j]}(g)` over any ring, including in positive
 characteristic. Unlike iterated ordinary derivatives, Hasse derivatives require no division
-by factorials. The ordinary product rule is the case `k = 1`.
+by factorials. The ordinary product rule is the case $`k = 1`.
 
 The proof applies the integer Chu–Vandermonde identity to the finite convolution defining each
 coefficient. Translating the summation indices accounts for the shifts of exponents, including
 negative exponents. Terms killed by binomial coefficients are omitted using
-`Finset.sum_bij_ne_zero`, so no domain hypothesis is needed.
+{name}`Finset.sum_bij_ne_zero`, so no domain hypothesis is needed.
 
-Adapted from Moritz Firsching's Mathlib PR #42471, *add Leibniz rule*:
+Adapted from Moritz Firsching's Mathlib PR #42471, _add Leibniz rule_:
 https://github.com/leanprover-community/mathlib4/pull/42471 . The argument here also works over
 noncommutative rings and uses a nonzero-term reindexing of the coefficient sums.
 -/
@@ -70,8 +72,8 @@ private theorem coeff_hasseDeriv_mul (i j : ℕ) (f g : R⸨X⸩) (n : ℤ) :
   · intro x _ _
     simp only [hasseDeriv_coeff, sub_add_cancel]
 
-/-- **The higher Leibniz rule.** The `k`-th Hasse derivative of a product of Laurent series is
-`∑ i + j = k, D^[i](f) D^[j](g)`. This holds over any ring and in every characteristic. -/
+/-- *The higher Leibniz rule.* The {lean}`k`-th Hasse derivative of a product of Laurent series is
+$`\sum_{i + j = k} D^{[i]}(f) D^{[j]}(g)`. This holds over any ring and in every characteristic. -/
 theorem hasseDeriv_mul (k : ℕ) (f g : R⸨X⸩) :
     hasseDeriv R k (f * g) =
       ∑ ij ∈ antidiagonal k, hasseDeriv R ij.1 f * hasseDeriv R ij.2 g := by
@@ -91,7 +93,7 @@ theorem hasseDeriv_mul (k : ℕ) (f g : R⸨X⸩) :
   refine Finset.sum_congr rfl fun ij hij ↦ ?_
   rw [coeff_hasseDeriv_mul, mem_antidiagonal.mp hij]
 
-/-- **The product rule** for ordinary Laurent differentiation, over any ring. -/
+/-- *The product rule* for ordinary Laurent differentiation, over any ring. -/
 theorem derivative_mul (f g : R⸨X⸩) :
     derivative R (f * g) = derivative R f * g + f * derivative R g := by
   simpa [Finset.Nat.antidiagonal_succ, ← derivative_apply, add_comm] using

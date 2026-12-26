@@ -16,45 +16,65 @@ import Mathlib.LinearAlgebra.Quotient.Basic
 import TauCeti.Algebra.Group.TypeTags.Hom
 import TauCeti.Algebra.Module.LinearMap.Defs
 import TauCeti.Algebra.Ring.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded maps and degree-two symbol-group identification for Milnor K-theory
 
-Building on the homogeneous tensor-power presentation `TauCeti.MilnorK.degreeEquiv` and internal
-`ℕ`-grading `TauCeti.MilnorK.instGradedRingDegree` in `TauCeti.RingTheory.MilnorK.Homogeneous`,
-this file provides:
+Building on the homogeneous tensor-power presentation {name}`TauCeti.MilnorK.degreeEquiv` and
+internal $`\mathbb{N}`-grading {name}`TauCeti.MilnorK.instGradedRingDegree` in
+{module}`TauCeti.RingTheory.MilnorK.Homogeneous`, this file provides:
 
-* the graded universal property `MilnorK.gradedLift`, graded functoriality `MilnorK.gradedMap`
-  (with extensionality `MilnorK.gradedRingHom_ext`), and the degree-`n` restriction
-  `MilnorK.degreeMap`;
-* the canonical identification `MilnorK.degreeTwoEquiv : MilnorK.degree R 2 ≃ₗ[ℤ] SymbolGroup R`,
-  complementing `MilnorK.degreeZeroEquiv` and `MilnorK.degreeOneEquiv` in
-  `TauCeti.RingTheory.MilnorK.Basic`, together with its naturality `MilnorK.degreeTwoEquiv_map`;
-* functoriality `MilnorK.quotTensorPowerMap` on the tensor-power quotients
-  `(⨂[ℤ]^n (Additive Rˣ)) ⧸ steinbergRelations R n` and naturality of `MilnorK.degreeEquiv` in
-  arbitrary degree (`MilnorK.degreeEquiv_map`).
+* the graded universal property {forward (full := TauCeti.MilnorK.gradedLift)}`MilnorK.gradedLift`,
+  graded functoriality {forward (full := TauCeti.MilnorK.gradedMap)}`MilnorK.gradedMap` (with
+  extensionality {forward (full := TauCeti.MilnorK.gradedRingHom_ext)}`MilnorK.gradedRingHom_ext`),
+  and the degree-$`n` restriction {forward (full := TauCeti.MilnorK.degreeMap)}`MilnorK.degreeMap`;
+* the canonical identification
+  {forward (full := TauCeti.MilnorK.degreeTwoEquiv)}`MilnorK.degreeTwoEquiv`, a $`\mathbb{Z}`-linear
+  equivalence $`\operatorname{degree}(R, 2) \simeq_{\mathbb{Z}} \operatorname{SymbolGroup}(R)`,
+  complementing {name (full := TauCeti.MilnorK.degreeZeroEquiv)}`MilnorK.degreeZeroEquiv` and
+  {name (full := TauCeti.MilnorK.degreeOneEquiv)}`MilnorK.degreeOneEquiv` in
+  {module}`TauCeti.RingTheory.MilnorK.Basic`, together with its naturality
+  {forward (full := TauCeti.MilnorK.degreeTwoEquiv_map)}`MilnorK.degreeTwoEquiv_map`;
+* functoriality {forward (full := TauCeti.MilnorK.quotTensorPowerMap)}`MilnorK.quotTensorPowerMap`
+  on the tensor-power quotients
+  $`(\bigotimes_{\mathbb{Z}}^n \operatorname{Additive}(R^\times)) / \operatorname{steinbergRelations}(R, n)`
+  and naturality of {name (full := TauCeti.MilnorK.degreeEquiv)}`MilnorK.degreeEquiv` in arbitrary
+  degree ({forward (full := TauCeti.MilnorK.degreeEquiv_map)}`MilnorK.degreeEquiv_map`).
 
 ## Main definitions
 
-* `TauCeti.MilnorK.gradedLift`: graded universal property for maps into any `ℕ`-graded ring.
-* `TauCeti.MilnorK.gradedMap`: graded ring homomorphism induced by a ring homomorphism `R →+* S`.
-* `TauCeti.MilnorK.degreeMap`: `ℤ`-linear map `degree R n →ₗ[ℤ] degree S n` induced by `R →+* S`.
-* `TauCeti.MilnorK.degreeTwoEquiv`: identification of degree `2` with `SymbolGroup R`.
-* `TauCeti.MilnorK.quotTensorPowerMap`: functoriality on degree-`n` tensor-power quotients.
+* {forward}`TauCeti.MilnorK.gradedLift`: graded universal property for maps into any
+  $`\mathbb{N}`-graded ring.
+* {forward}`TauCeti.MilnorK.gradedMap`: graded ring homomorphism induced by a ring homomorphism
+  from $`R` to $`S`.
+* {forward}`TauCeti.MilnorK.degreeMap`: $`\mathbb{Z}`-linear map from
+  {name (full := TauCeti.MilnorK.degree)}`degree` of $`R` to
+  {name (full := TauCeti.MilnorK.degree)}`degree` of $`S` in degree $`n` induced by from $`R` to
+  $`S`.
+* {forward}`TauCeti.MilnorK.degreeTwoEquiv`: identification of degree $`2` with
+  {name (full := TauCeti.SymbolGroup)}`SymbolGroup` of $`R`.
+* {forward}`TauCeti.MilnorK.quotTensorPowerMap`: functoriality on degree-$`n` tensor-power
+  quotients.
 
 ## Main results
 
-* `TauCeti.MilnorK.map_symbolGroupRelations_eq`: `TauCeti.SymbolGroup.relations R` corresponds to
-  `TauCeti.MilnorK.steinbergRelations R 2` under `TauCeti.tensorProductEquivTensorSquare`.
-* `TauCeti.MilnorK.degreeTwoEquiv_map`: naturality of `degreeTwoEquiv` with respect to ring
+* {forward}`TauCeti.MilnorK.map_symbolGroupRelations_eq`: {name}`TauCeti.SymbolGroup.relations` of
+  $`R` corresponds to {name}`TauCeti.MilnorK.steinbergRelations` for $`R` in degree $`2` under
+  {name}`TauCeti.tensorProductEquivTensorSquare`.
+* {forward}`TauCeti.MilnorK.degreeTwoEquiv_map`: naturality of
+  {forward (full := TauCeti.MilnorK.degreeTwoEquiv)}`degreeTwoEquiv` with respect to ring
   homomorphisms.
-* `TauCeti.MilnorK.degreeEquiv_map`: naturality of `degreeEquiv` in arbitrary degree `n`.
-* `TauCeti.MilnorK.degreeMap_algebraMap_injective_of_algHom`: restriction along the structure map of
-  an algebra with a retraction is injective.
+* {forward}`TauCeti.MilnorK.degreeEquiv_map`: naturality of
+  {forward_lean (ns := TauCeti.MilnorK)}`degreeEquiv` in arbitrary degree $`n`.
+* {forward}`TauCeti.MilnorK.degreeMap_algebraMap_injective_of_algHom`: restriction along the
+  structure map of an algebra with a retraction is injective.
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Ch. III, §7.1.
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Ch. III, §7.1.
 -/
 
 public section
@@ -71,15 +91,17 @@ variable {R : Type u} [CommRing R]
 
 /-! ### Graded universal property and graded functoriality -/
 
-/-- Two graded ring homomorphisms out of `MilnorK R` agree if they agree on every `ofUnit a`. -/
+/-- Two graded ring homomorphisms out of {lean}`MilnorK R` agree if they agree on every
+$`\operatorname{ofUnit}(a)`. -/
 theorem gradedRingHom_ext {A : Type v} {σ : Type*} [Ring A] [SetLike σ A]
     {𝒜 : ℕ → σ} {f g : degree R →+*ᵍ 𝒜}
     (h : ∀ a : Rˣ, f (ofUnit a) = g (ofUnit a)) : f = g :=
   GradedRingHom.toRingHom_injective (ringHom_ext h)
 
-/-- **Graded universal property of `MilnorK R`.** An additive homomorphism `f : Additive Rˣ →+ A`
-into the degree-`1` piece of an `ℕ`-graded ring whose values on complementary units multiply to
-zero extends uniquely to a graded ring homomorphism `MilnorK.degree R →+*ᵍ 𝒜`. -/
+/-- *Graded universal property of {lean}`MilnorK R`.* An additive homomorphism
+{lean}`f : Additive Rˣ →+ A` into the degree-$`1` piece of an $`\mathbb{N}`-graded ring whose values
+on complementary units multiply to zero extends uniquely to a graded ring homomorphism
+{lean}`MilnorK.degree R →+*ᵍ 𝒜`. -/
 def gradedLift {A : Type v} {σ : Type*} [Ring A] [SetLike σ A] [AddSubgroupClass σ A]
     (𝒜 : ℕ → σ) [SetLike.GradedMonoid 𝒜] (f : Additive Rˣ →+ A)
     (hf_deg : ∀ a : Rˣ, f (Additive.ofMul a) ∈ 𝒜 1)
@@ -88,7 +110,8 @@ def gradedLift {A : Type v} {σ : Type*} [Ring A] [SetLike σ A] [AddSubgroupCla
   __ := lift f hf_rel
   map_mem hx := lift_mem_of_mem_degree f hf_rel hf_deg hx
 
-/-- Evaluating `MilnorK.gradedLift` on `ofUnit a` recovers `f (Additive.ofMul a)`. -/
+/-- Evaluating {name}`MilnorK.gradedLift` on {lean}`ofUnit a` recovers {lean}`f (Additive.ofMul a)`.
+-/
 @[simp]
 theorem gradedLift_ofUnit {A : Type v} {σ : Type*} [Ring A] [SetLike σ A] [AddSubgroupClass σ A]
     (𝒜 : ℕ → σ) [SetLike.GradedMonoid 𝒜] (f : Additive Rˣ →+ A)
@@ -98,7 +121,8 @@ theorem gradedLift_ofUnit {A : Type v} {σ : Type*} [Ring A] [SetLike σ A] [Add
     gradedLift 𝒜 f hf_deg hf_rel (ofUnit a) = f (Additive.ofMul a) :=
   lift_ofUnit f hf_rel a
 
-/-- The underlying ring homomorphism of `MilnorK.gradedLift` is that of `MilnorK.lift`. -/
+/-- The underlying ring homomorphism of {name}`MilnorK.gradedLift` is that of {name}`MilnorK.lift`.
+-/
 @[simp]
 theorem toRingHom_gradedLift {A : Type v} {σ : Type*} [Ring A] [SetLike σ A]
     [AddSubgroupClass σ A] (𝒜 : ℕ → σ) [SetLike.GradedMonoid 𝒜] (f : Additive Rˣ →+ A)
@@ -108,7 +132,7 @@ theorem toRingHom_gradedLift {A : Type v} {σ : Type*} [Ring A] [SetLike σ A]
   ringHom_ext fun a ↦ by
     simp only [GradedRingHom.coe_toRingHom, gradedLift_ofUnit, lift_ofUnit]
 
-/-- Evaluating `MilnorK.gradedLift` on a symbol multiplies the images of its entries. -/
+/-- Evaluating {name}`MilnorK.gradedLift` on a symbol multiplies the images of its entries. -/
 @[simp]
 theorem gradedLift_symbol {A : Type v} {σ : Type*} [Ring A] [SetLike σ A] [AddSubgroupClass σ A]
     (𝒜 : ℕ → σ) [SetLike.GradedMonoid 𝒜] (f : Additive Rˣ →+ A)
@@ -118,18 +142,21 @@ theorem gradedLift_symbol {A : Type v} {σ : Type*} [Ring A] [SetLike σ A] [Add
     gradedLift 𝒜 f hf_deg hf_rel (symbol l) = (l.map fun a ↦ f (Additive.ofMul a)).prod :=
   lift_symbol f hf_rel l
 
-/-- Functoriality of `MilnorK` as a graded ring homomorphism `degree R →+*ᵍ degree S`. -/
+/-- Functoriality of {name}`MilnorK` as a graded ring homomorphism {lean}`degree R →+*ᵍ degree S`.
+-/
 def gradedMap {S : Type w} [CommRing S] (f : R →+* S) : degree R →+*ᵍ degree S where
   __ := map f
   map_mem hx := map_mem_degree f hx
 
-/-- Evaluating `MilnorK.gradedMap f` on `ofUnit a` gives `ofUnit (Units.map f a)`. -/
+/-- Evaluating {lean}`MilnorK.gradedMap f` on {lean}`ofUnit a` gives
+{lean}`ofUnit (Units.map (f : R →* S) a)`. -/
 @[simp]
 theorem gradedMap_ofUnit {S : Type w} [CommRing S] (f : R →+* S) (a : Rˣ) :
     gradedMap f (ofUnit a) = ofUnit (Units.map f.toMonoidHom a) :=
   map_ofUnit f a
 
-/-- The underlying ring homomorphism of `MilnorK.gradedMap f` is that of `MilnorK.map f`. -/
+/-- The underlying ring homomorphism of {lean}`MilnorK.gradedMap f` is that of
+{lean}`MilnorK.map f`. -/
 @[simp]
 theorem toRingHom_gradedMap {S : Type w} [CommRing S] (f : R →+* S) :
     (gradedMap f).toRingHom = map f :=
@@ -137,19 +164,20 @@ theorem toRingHom_gradedMap {S : Type w} [CommRing S] (f : R →+* S) :
     simp only [GradedRingHom.coe_toRingHom, gradedMap_ofUnit, map_ofUnit,
       RingHom.toMonoidHom_eq_coe]
 
-/-- Evaluating `MilnorK.gradedMap f` on a symbol maps its entries in unchanged order. -/
+/-- Evaluating {lean}`MilnorK.gradedMap f` on a symbol maps its entries in unchanged order. -/
 @[simp]
 theorem gradedMap_symbol {S : Type w} [CommRing S] (f : R →+* S) (l : List Rˣ) :
     gradedMap f (symbol l) = symbol (l.map (Units.map f.toMonoidHom)) :=
   map_symbol f l
 
-/-- The identity ring homomorphism induces the identity graded ring homomorphism on `MilnorK`. -/
+/-- The identity ring homomorphism induces the identity graded ring homomorphism on {name}`MilnorK`.
+-/
 @[simp]
 theorem gradedMap_id (R : Type u) [CommRing R] :
     gradedMap (RingHom.id R) = GradedRingHom.id (degree R) :=
   GradedRingHom.toRingHom_injective (by simp [map_id])
 
-/-- `MilnorK.gradedMap` respects composition of ring homomorphisms. -/
+/-- {name}`MilnorK.gradedMap` respects composition of ring homomorphisms. -/
 theorem gradedMap_comp {S : Type v} {T : Type w} [CommRing S] [CommRing T]
     (g : S →+* T) (f : R →+* S) :
     gradedMap (g.comp f) = (gradedMap g).comp (gradedMap f) := by
@@ -161,25 +189,26 @@ theorem gradedMap_comp {S : Type v} {T : Type w} [CommRing S] [CommRing T]
       ext a
       simp
 
-/-- The `ℤ`-linear map `degree R n →ₗ[ℤ] degree S n` obtained by restricting `MilnorK.map f` to
-degree `n`. -/
+/-- The $`\mathbb{Z}`-linear map {lean}`degree R n →ₗ[ℤ] degree S n` obtained by restricting
+{lean}`MilnorK.map f` to degree {lean}`n`. -/
 def degreeMap {S : Type w} [CommRing S] (f : R →+* S) (n : ℕ) : degree R n →ₗ[ℤ] degree S n :=
   (map f).toIntAlgHom.toLinearMap.restrict fun _ hx ↦ map_mem_degree f hx
 
-/-- Coercing `MilnorK.degreeMap f n x` to `MilnorK S` gives `MilnorK.map f x`. -/
+/-- Coercing {lean}`MilnorK.degreeMap f n x` to {lean}`MilnorK S` gives {lean}`MilnorK.map f x`. -/
 @[simp]
 theorem coe_degreeMap {S : Type w} [CommRing S] (f : R →+* S) (n : ℕ) (x : degree R n) :
     (degreeMap f n x : MilnorK S) = map f x :=
   LinearMap.coe_restrict_apply _ x
 
-/-- The identity ring homomorphism induces the identity on each degree `MilnorK.degree R n`. -/
+/-- The identity ring homomorphism induces the identity on each degree {lean}`MilnorK.degree R n`.
+-/
 @[simp]
 theorem degreeMap_id (R : Type u) [CommRing R] (n : ℕ) :
     degreeMap (RingHom.id R) n = LinearMap.id :=
   LinearMap.ext fun x ↦ Subtype.ext (by simp)
 
-/-- In a tower `R → S → T` of algebras, restricting a class of `K_nᴹ(R)` to `K_nᴹ(S)` and then to
-`K_nᴹ(T)` is restricting it to `K_nᴹ(T)`. -/
+/-- In a tower $`R \to S \to T` of algebras, restricting a class of $`K_n^M(R)` to $`K_n^M(S)` and
+then to $`K_n^M(T)` is restricting it to $`K_n^M(T)`. -/
 theorem degreeMap_algebraMap_degreeMap_algebraMap (S : Type v) {T : Type w} [CommRing S]
     [CommRing T] [Algebra R S] [Algebra S T] [Algebra R T] [IsScalarTower R S T] (n : ℕ)
     (x : degree R n) :
@@ -188,34 +217,35 @@ theorem degreeMap_algebraMap_degreeMap_algebraMap (S : Type v) {T : Type w} [Com
   Subtype.ext (by
     rw [coe_degreeMap, coe_degreeMap, coe_degreeMap, map_map, ← IsScalarTower.algebraMap_eq])
 
-/-- If the structure map of an `R`-algebra `A` has an `R`-algebra retraction `A → R`, then it
-induces an injection `K_nᴹ(R) → K_nᴹ(A)`. -/
+/-- If the structure map of an {lean}`R`-algebra {lean}`A` has an {lean}`R`-algebra retraction
+$`A \to R`, then it induces an injection $`K_n^M(R) \to K_n^M(A)`. -/
 theorem degreeMap_algebraMap_injective_of_algHom {A : Type w} [CommRing A] [Algebra R A]
     (φ : A →ₐ[R] R) (n : ℕ) : Function.Injective (degreeMap (algebraMap R A) n) :=
   Function.LeftInverse.injective (g := degreeMap (φ : A →+* R) n) fun x ↦ Subtype.ext (by
     rw [coe_degreeMap, coe_degreeMap, map_map, AlgHom.comp_algebraMap, Algebra.algebraMap_self,
       map_id, RingHom.id_apply])
 
-/-- `MilnorK.degreeMap` fixes the integers in degree zero (`MilnorK.degreeZeroEquiv`). -/
+/-- {name}`MilnorK.degreeMap` fixes the integers in degree zero ({name}`MilnorK.degreeZeroEquiv`).
+-/
 @[simp]
 theorem degreeMap_degreeZeroEquiv {S : Type w} [CommRing S] (f : R →+* S) (m : ℤ) :
     degreeMap f 0 (degreeZeroEquiv m) = degreeZeroEquiv m :=
   Subtype.ext (by simp)
 
-/-- `MilnorK.degreeMap` respects composition of ring homomorphisms. -/
+/-- {name}`MilnorK.degreeMap` respects composition of ring homomorphisms. -/
 theorem degreeMap_comp {S : Type v} {T : Type w} [CommRing S] [CommRing T]
     (g : S →+* T) (f : R →+* S) (n : ℕ) :
     degreeMap (g.comp f) n = (degreeMap g n).comp (degreeMap f n) :=
   LinearMap.ext fun x ↦ Subtype.ext (by simp)
 
-/-- `MilnorK.degreeMap` respects composition of ring homomorphisms, pointwise. -/
+/-- {name}`MilnorK.degreeMap` respects composition of ring homomorphisms, pointwise. -/
 @[simp]
 theorem degreeMap_degreeMap {S : Type v} {T : Type w} [CommRing S] [CommRing T]
     (g : S →+* T) (f : R →+* S) (n : ℕ) (x : degree R n) :
     degreeMap g n (degreeMap f n x) = degreeMap (g.comp f) n x := by
   rw [degreeMap_comp, LinearMap.comp_apply]
 
-/-- In degree one, `MilnorK.degreeMap f` sends the symbol `{u}` to `{f u}`. -/
+/-- In degree one, {lean}`MilnorK.degreeMap f` sends the symbol $`\{u\}` to $`\{f(u)\}`. -/
 @[simp]
 theorem degreeMap_degreeOneEquiv {S : Type w} [CommRing S] (f : R →+* S) (u : Rˣ) :
     degreeMap f 1 (degreeOneEquiv (Additive.ofMul u)) =
@@ -223,16 +253,17 @@ theorem degreeMap_degreeOneEquiv {S : Type w} [CommRing S] (f : R →+* S) (u : 
   Subtype.ext (by rw [coe_degreeMap, coe_degreeOneEquiv, coe_degreeOneEquiv, toMul_ofMul,
     toMul_ofMul, map_ofUnit])
 
-/-! ### Degree-two identification `K₂ᴹ ≃ SymbolGroup R` -/
+/-! ### Degree-two identification $`K_2^M \simeq \operatorname{SymbolGroup}(R)` -/
 
-/-- Normalizing `Additive.ofMul` on a two-entry vector of units inside a tensor square. -/
+/-- Normalizing {name}`Additive.ofMul` on a two-entry vector of units inside a tensor square. -/
 private theorem tprod_ofMul_fin_two (a b : Rˣ) :
     PiTensorProduct.tprod ℤ (fun k : Fin 2 ↦ Additive.ofMul (![a, b] k)) =
       PiTensorProduct.tprod ℤ ![Additive.ofMul a, Additive.ofMul b] := by
   simpa using TauCeti.tprod_fin_two (R := ℤ) (fun k : Fin 2 ↦ Additive.ofMul (![a, b] k))
 
-/-- Under `TauCeti.tensorProductEquivTensorSquare`, the binary Steinberg relation submodule
-`TauCeti.SymbolGroup.relations R` corresponds to `TauCeti.MilnorK.steinbergRelations R 2`. -/
+/-- Under {name}`TauCeti.tensorProductEquivTensorSquare`, the binary Steinberg relation submodule
+{lean}`TauCeti.SymbolGroup.relations R` corresponds to
+{lean}`TauCeti.MilnorK.steinbergRelations R 2`. -/
 theorem map_symbolGroupRelations_eq (R : Type u) [CommRing R] :
     (SymbolGroup.relations R).map
       (TauCeti.tensorProductEquivTensorSquare ℤ (Additive Rˣ)).toLinearMap =
@@ -252,7 +283,7 @@ theorem map_symbolGroupRelations_eq (R : Type u) [CommRing R] :
     rw [TauCeti.tensorProductEquivTensorSquare_symm_tprod, SymbolGroup.relations_eq_span]
     exact Submodule.subset_span ⟨f 0, f 1, hab, rfl⟩
 
-/-- Canonical identification `MilnorK.degree R 2 ≃ₗ[ℤ] SymbolGroup R`. -/
+/-- Canonical identification {lean}`MilnorK.degree R 2 ≃ₗ[ℤ] SymbolGroup R`. -/
 noncomputable def degreeTwoEquiv (R : Type u) [CommRing R] :
     degree R 2 ≃ₗ[ℤ] SymbolGroup R :=
   (degreeEquiv R 2).symm.trans
@@ -268,7 +299,8 @@ noncomputable def degreeTwoEquiv (R : Type u) [CommRing R] :
         rw [← map_symbolGroupRelations_eq R]
         congr 1)).symm
 
-/-- `degreeTwoEquiv` sends the product `ofUnit a * ofUnit b` to `SymbolGroup.symbol a b`. -/
+/-- {name}`degreeTwoEquiv` sends the product {lean}`ofUnit a * ofUnit b` to
+{lean}`SymbolGroup.symbol a b`. -/
 @[simp]
 theorem degreeTwoEquiv_ofUnit_mul (a b : Rˣ) :
     degreeTwoEquiv R
@@ -283,7 +315,8 @@ theorem degreeTwoEquiv_ofUnit_mul (a b : Rˣ) :
   rw [degreeTwoEquiv, LinearEquiv.trans_apply, hsym, degreeEquiv_symm_symbol, tprod_ofMul_fin_two]
   simp [AddEquiv.coe_symm_toIntLinearEquiv]
 
-/-- The inverse of `degreeTwoEquiv` sends `SymbolGroup.symbol a b` to `ofUnit a * ofUnit b`. -/
+/-- The inverse of {name}`degreeTwoEquiv` sends {lean}`SymbolGroup.symbol a b` to
+{lean}`ofUnit a * ofUnit b`. -/
 @[simp]
 theorem coe_degreeTwoEquiv_symm_symbol (a b : Rˣ) :
     ((degreeTwoEquiv R).symm (SymbolGroup.symbol a b) : MilnorK R) = ofUnit a * ofUnit b := by
@@ -292,8 +325,8 @@ theorem coe_degreeTwoEquiv_symm_symbol (a b : Rˣ) :
       ⟨ofUnit a * ofUnit b,
         SetLike.GradedMul.mul_mem (ofUnit_mem_degree_one a) (ofUnit_mem_degree_one b)⟩)
 
-/-- Naturality of `degreeTwoEquiv`: for any ring homomorphism `f : R →+* S`, `degreeMap f 2`
-corresponds to `SymbolGroup.map f`. -/
+/-- Naturality of {name}`degreeTwoEquiv`: for any ring homomorphism {lean}`f : R →+* S`,
+{lean}`degreeMap f 2` corresponds to {lean}`SymbolGroup.map f`. -/
 theorem degreeTwoEquiv_map {S : Type w} [CommRing S] (f : R →+* S) (x : degree R 2) :
     degreeTwoEquiv S (degreeMap f 2 x) = SymbolGroup.map f (degreeTwoEquiv R x) := by
   have h :
@@ -313,8 +346,8 @@ end Ring
 
 /-! ### Arbitrary-degree naturality -/
 
-/-- Applying a ring homomorphism entrywise on `⨂[ℤ]^n (Additive Rˣ)` preserves
-`steinbergRelations`. -/
+/-- Applying a ring homomorphism entrywise on {lean}`⨂[ℤ]^n (Additive Rˣ)` preserves
+{name}`steinbergRelations`. -/
 theorem map_steinbergRelations_le {R : Type u} [CommRing R] {S : Type w} [CommRing S]
     (f : R →+* S) (n : ℕ) :
     (steinbergRelations R n).map (PiTensorProduct.map fun _ : Fin n ↦
@@ -330,10 +363,10 @@ theorem map_steinbergRelations_le {R : Type u} [CommRing R] {S : Type w} [CommRi
   rw [hfun]
   exact tprod_mem_steinbergRelations (Units.map f.toMonoidHom ∘ g) k hk (by simp [← map_add, hab])
 
-/-- Functoriality on the degree-`n` tensor-power quotient: a ring homomorphism `f : R →+* S`
-induces a `ℤ`-linear map
-`(⨂[ℤ]^n (Additive Rˣ)) ⧸ steinbergRelations R n →ₗ[ℤ]
-  (⨂[ℤ]^n (Additive Sˣ)) ⧸ steinbergRelations S n`. -/
+/-- Functoriality on the degree-{lean}`n` tensor-power quotient: a ring homomorphism
+{lean}`f : R →+* S` induces a $`\mathbb{Z}`-linear map
+{lean}`((⨂[ℤ]^n (Additive Rˣ)) ⧸ steinbergRelations R n) →ₗ[ℤ] ((⨂[ℤ]^n (Additive Sˣ)) ⧸ steinbergRelations S n)`.
+-/
 noncomputable def quotTensorPowerMap {R : Type u} [CommRing R] {S : Type w} [CommRing S]
     (f : R →+* S) (n : ℕ) :
     ((⨂[ℤ]^n (Additive Rˣ)) ⧸ steinbergRelations R n) →ₗ[ℤ]
@@ -342,8 +375,9 @@ noncomputable def quotTensorPowerMap {R : Type u} [CommRing R] {S : Type w} [Com
     (PiTensorProduct.map fun _ : Fin n ↦ (Units.map f.toMonoidHom).toAdditive.toIntLinearMap)
     (Submodule.map_le_iff_le_comap.mp (map_steinbergRelations_le f n))
 
-/-- Evaluating `quotTensorPowerMap f n` on `Submodule.Quotient.mk w` applies
-`PiTensorProduct.map` entrywise. -/
+/-- Evaluating {lean}`quotTensorPowerMap f n` on
+{lean}`(Submodule.Quotient.mk w : (⨂[ℤ]^n (Additive Rˣ)) ⧸ steinbergRelations R n)` applies
+{name}`PiTensorProduct.map` entrywise. -/
 theorem quotTensorPowerMap_mk {R : Type u} [CommRing R] {S : Type w} [CommRing S]
     (f : R →+* S) {n : ℕ} (w : ⨂[ℤ]^n (Additive Rˣ)) :
     quotTensorPowerMap f n (Submodule.Quotient.mk w) = Submodule.Quotient.mk
@@ -351,7 +385,7 @@ theorem quotTensorPowerMap_mk {R : Type u} [CommRing R] {S : Type w} [CommRing S
         w) :=
   Submodule.mapQ_apply _ _ _ w
 
-/-- `quotTensorPowerMap f n` sends the quotient class of a pure tensor of units to the pure
+/-- {lean}`quotTensorPowerMap f n` sends the quotient class of a pure tensor of units to the pure
 tensor of mapped units. -/
 @[simp]
 theorem quotTensorPowerMap_mk_tprod {R : Type u} [CommRing R] {S : Type w} [CommRing S]
@@ -364,7 +398,7 @@ theorem quotTensorPowerMap_mk_tprod {R : Type u} [CommRing R] {S : Type w} [Comm
     toMul_ofMul]
 
 /-- The identity ring homomorphism induces the identity on
-`(⨂[ℤ]^n (Additive Rˣ)) ⧸ steinbergRelations R n`. -/
+{lean}`(⨂[ℤ]^n (Additive Rˣ)) ⧸ steinbergRelations R n`. -/
 @[simp]
 theorem quotTensorPowerMap_id (R : Type u) [CommRing R] (n : ℕ) :
     quotTensorPowerMap (RingHom.id R) n = LinearMap.id := by
@@ -373,7 +407,7 @@ theorem quotTensorPowerMap_id (R : Type u) [CommRing R] (n : ℕ) :
     MonoidHom.toAdditive_id, AddMonoidHom.toIntLinearMap_id, PiTensorProduct.map_id]
   apply Submodule.mapQ_id
 
-/-- `quotTensorPowerMap` respects composition of ring homomorphisms. -/
+/-- {name}`quotTensorPowerMap` respects composition of ring homomorphisms. -/
 theorem quotTensorPowerMap_comp {R : Type u} [CommRing R] {S : Type v} {T : Type w}
     [CommRing S] [CommRing T] (g : S →+* T) (f : R →+* S) (n : ℕ) :
     quotTensorPowerMap (g.comp f) n = (quotTensorPowerMap g n).comp (quotTensorPowerMap f n) := by
@@ -382,8 +416,8 @@ theorem quotTensorPowerMap_comp {R : Type u} [CommRing R] {S : Type v} {T : Type
     AddMonoidHom.toIntLinearMap_comp, PiTensorProduct.map_comp]
   apply Submodule.mapQ_comp
 
-/-- Naturality of `degreeEquiv` in arbitrary degree `n`: for any ring homomorphism `f : R →+* S`,
-`degreeMap f n` corresponds to `quotTensorPowerMap f n`. -/
+/-- Naturality of {name}`degreeEquiv` in arbitrary degree {lean}`n`: for any ring homomorphism
+{lean}`f : R →+* S`, {lean}`degreeMap f n` corresponds to {lean}`quotTensorPowerMap f n`. -/
 theorem degreeEquiv_map {R : Type u} [CommRing R] {S : Type w} [CommRing S]
     (f : R →+* S) (n : ℕ) (x : (⨂[ℤ]^n (Additive Rˣ)) ⧸ steinbergRelations R n) :
     degreeMap f n (degreeEquiv R n x) = degreeEquiv S n (quotTensorPowerMap f n x) := by

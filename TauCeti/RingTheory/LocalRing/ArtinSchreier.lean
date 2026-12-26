@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.LocalRing.Defs
 import TauCeti.RingTheory.Idempotents.FrobeniusFixed
 import TauCeti.RingTheory.LocalRing.Basic
 
+set_option doc.verso true
+
 /-!
 # Artin–Schreier roots in a local ring
 
@@ -24,7 +26,7 @@ namespace IsLocalRing
 variable {p : ℕ} [Fact p.Prime]
 variable {R : Type*} [CommRing R] [IsLocalRing R]
 
-/-- In a local ring the roots of `X ^ p - X` are the images of the prime-field elements. -/
+/-- In a local ring the roots of $`X^p - X` are the images of the prime-field elements. -/
 theorem exists_zmod_eq_of_pow_eq_self (f : ZMod p →+* R) (r : R) (hr : r ^ p = r) :
     ∃ c : ZMod p, f c = r := by
   let : CharP R p := (CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)).2

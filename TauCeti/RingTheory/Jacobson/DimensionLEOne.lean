@@ -9,36 +9,40 @@ public import Mathlib.RingTheory.DedekindDomain.Basic
 public import Mathlib.RingTheory.Jacobson.Radical
 public import Mathlib.RingTheory.Jacobson.Ring
 import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jacobson radicals and Jacobson rings in dimension at most one
 
-In a Noetherian ring in which every nonzero prime ideal is maximal (`Ring.DimensionLEOne`), a
+In a Noetherian ring in which every nonzero prime ideal is maximal ({name}`Ring.DimensionLEOne`), a
 nonzero element lies in only finitely many maximal ideals: each of them is a minimal prime over the
 principal ideal it generates, and a Noetherian ring has finitely many such primes. So such a ring
-with infinitely many maximal ideals, for instance a principal ideal domain such as `ℤ` or a
-polynomial ring over a field, has zero Jacobson radical. An element lying in every maximal ideal is
-then zero, which is how a congruence modulo every maximal ideal becomes an equality.
+with infinitely many maximal ideals, for instance a principal ideal domain such as $`\mathbb{Z}` or
+a polynomial ring over a field, has zero Jacobson radical. An element lying in every maximal ideal
+is then zero, which is how a congruence modulo every maximal ideal becomes an equality.
 
 In a ring of dimension at most one the nonzero primes are maximal, so vanishing of the Jacobson
-radical alone makes it a Jacobson ring. In particular `ℤ` is a Jacobson ring: `0` is the only
-integer `n` with `n + 1` and `2n + 1` both units.
+radical alone makes it a Jacobson ring. In particular $`\mathbb{Z}` is a Jacobson ring: $`0` is the
+only integer $`n` with $`n + 1` and $`2n + 1` both units.
 
 ## Main results
 
-* `TauCeti.Ring.jacobson_eq_bot_of_infinite_setOf_isMaximal`: a Noetherian ring in which every
-  nonzero prime ideal is maximal, with infinitely many maximal ideals, has zero Jacobson radical.
-* `TauCeti.isJacobsonRing_of_dimensionLEOne`: a ring of dimension at most one with zero Jacobson
-  radical is a Jacobson ring.
-* `Int.instIsJacobsonRing`: the integers form a Jacobson ring.
+* {forward}`TauCeti.Ring.jacobson_eq_bot_of_infinite_setOf_isMaximal`: a Noetherian ring in which
+  every nonzero prime ideal is maximal, with infinitely many maximal ideals, has zero Jacobson
+  radical.
+* {forward}`TauCeti.isJacobsonRing_of_dimensionLEOne`: a ring of dimension at most one with zero
+  Jacobson radical is a Jacobson ring.
+* {forward}`Int.instIsJacobsonRing`: the integers form a Jacobson ring.
 -/
 
 public section
 
 namespace TauCeti.Ring
 
-/-- **A Noetherian ring in which every nonzero prime ideal is maximal, with infinitely many maximal
-ideals, has zero Jacobson radical.** Krull dimension at most one would not suffice for rings that
+/-- *A Noetherian ring in which every nonzero prime ideal is maximal, with infinitely many maximal
+ideals, has zero Jacobson radical.* Krull dimension at most one would not suffice for rings that
 are not domains. A nonzero element lies in only finitely many maximal ideals, the minimal primes
 over the principal ideal it generates. -/
 theorem jacobson_eq_bot_of_infinite_setOf_isMaximal {A : Type*} [CommRing A] [IsNoetherianRing A]
@@ -58,7 +62,7 @@ end TauCeti.Ring
 
 namespace TauCeti
 
-/-- **Jacobson rings of dimension at most one.** A ring of dimension at most one whose Jacobson
+/-- *Jacobson rings of dimension at most one.* A ring of dimension at most one whose Jacobson
 radical is zero is a Jacobson ring. -/
 theorem isJacobsonRing_of_dimensionLEOne {R : Type*} [CommRing R] [Ring.DimensionLEOne R]
     (hR : Ring.jacobson R = ⊥) : IsJacobsonRing R := by

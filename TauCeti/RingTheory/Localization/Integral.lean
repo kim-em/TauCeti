@@ -11,51 +11,59 @@ public import Mathlib.RingTheory.MvPolynomial.Basic
 
 import Mathlib.RingTheory.Localization.Finiteness
 import Mathlib.RingTheory.MvPolynomial.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral closures of localizations
 
-If `Rₘ` is a localization of `R` at a submonoid `M`, and `S`, `Sₘ` are integral closures of `R`,
-`Rₘ` in the same commutative ring `L`, then `Sₘ` is the localization of `S` at the image of `M`.
+If $`R_m` is a localization of $`R` at a submonoid $`M`, and $`S`, $`S_m` are integral closures of
+$`R`, $`R_m` in the same commutative ring $`L`, then $`S_m` is the localization of $`S` at the image
+of $`M`.
 
-Mathlib's `IsLocalization.integralClosure` states this for the literal subalgebra
-`integralClosure R L`; the version here applies to arbitrary types satisfying
-`IsIntegralClosure`.
+Mathlib's {name}`IsLocalization.integralClosure` states this for the literal subalgebra
+$`\operatorname{integralClosure}(R, L)`; the version here applies to arbitrary types satisfying
+{name}`IsIntegralClosure`.
 
 ## Main results
 
-* `TauCeti.isLocalization_algebraMapSubmonoid_of_isIntegralClosure`: an integral closure of a
-  localization is the corresponding localization of an integral closure.
-* `TauCeti.IsIntegralClosure.isLocalization_of_isIntegral`: an integral algebra `L` over a
-  localization `M⁻¹R` is the localization at `M` of the integral closure of `R` in `L`; for a
-  domain `R` and its fraction field, `L` is the generic fibre of that integral closure.
-* `TauCeti.finite_integralClosure_of_isLocalization`: finiteness of the integral closure passes
-  to localizations.
-* `TauCeti.finite_integralClosure_of_span_eq_top`: conversely, finiteness of the integral closure
-  is local on `Spec R`: it holds as soon as it holds for the localizations `R_{f_i}` at elements
-  `f_i` generating the unit ideal.
-* `TauCeti.integralClosureMapAlgebra`: the integral closure of `Rf` in `Sf` as an algebra over the
-  integral closure of `R` in `S`, with its scalar-tower lemmas
-  `isScalarTower_integralClosureMapAlgebra_left` and
-  `isScalarTower_integralClosureMapAlgebra_right`; this is the structure Mathlib's
-  `IsLocalization.integralClosure` asks its caller to supply.
-* `TauCeti.exists_isIntegral_smul_of_isLocalization`: if `M⁻¹R` is integral over `M⁻¹A` for an
-  `A`-algebra `R`, every element of `R` becomes integral over `A` after multiplication by an
-  element of `M`.
-* `TauCeti.IsLocalization.isIntegrallyClosedIn`: if `R` is integrally closed in `S`, then `M⁻¹R` is
-  integrally closed in `M⁻¹S`. Ported from T. Dupuy, T. Tucker and Z. Wang,
+* {forward}`TauCeti.isLocalization_algebraMapSubmonoid_of_isIntegralClosure`: an integral closure of
+  a localization is the corresponding localization of an integral closure.
+* {forward}`TauCeti.IsIntegralClosure.isLocalization_of_isIntegral`: an integral algebra $`L` over a
+  localization $`M^{-1}R` is the localization at $`M` of the integral closure of $`R` in $`L`; for a
+  domain $`R` and its fraction field, $`L` is the generic fibre of that integral closure.
+* {forward}`TauCeti.finite_integralClosure_of_isLocalization`: finiteness of the integral closure
+  passes to localizations.
+* {forward}`TauCeti.finite_integralClosure_of_span_eq_top`: conversely, finiteness of the integral
+  closure is local on $`\operatorname{Spec} R`: it holds as soon as it holds for the localizations
+  $`R_{f_i}` at elements $`f_i` generating the unit ideal.
+* {forward}`TauCeti.integralClosureMapAlgebra`: the integral closure of $`R_f` in $`S_f` as an
+  algebra over the integral closure of $`R` in $`S`, with its scalar-tower lemmas
+  {forward (full := TauCeti.isScalarTower_integralClosureMapAlgebra_left)}`isScalarTower_integralClosureMapAlgebra_left`
+  and
+  {forward (full := TauCeti.isScalarTower_integralClosureMapAlgebra_right)}`isScalarTower_integralClosureMapAlgebra_right`;
+  this is the structure Mathlib's {name}`IsLocalization.integralClosure` asks its caller to supply.
+* {forward}`TauCeti.exists_isIntegral_smul_of_isLocalization`: if $`M^{-1}R` is integral over
+  $`M^{-1}A` for an $`A`-algebra $`R`, every element of $`R` becomes integral over $`A` after
+  multiplication by an element of $`M`.
+* {forward}`TauCeti.IsLocalization.isIntegrallyClosedIn`: if $`R` is integrally closed in $`S`, then
+  $`M^{-1}R` is integrally closed in $`M^{-1}S`. Ported from T. Dupuy, T. Tucker and Z. Wang,
   [pcfawd-formalization](https://github.com/tdupu/pcfawd-formalization) at commit
-  `9a20b3f351446d64e6015d704198bc71c7002008` (Apache-2.0),
-  `lean/Pcf/Stacks/Common/EtaleNormal.lean`, where it is
-  `Pcf.Stacks.isIntegrallyClosedIn_of_isLocalization`.
-* `IsLocalization.finite_localizedModule_integralClosure`: if `B` is the localization of `A` at
-  `M`, the integral closure of `A` in `B` becomes finite after localizing at `M`.
-* `TauCeti.IsLocalization.exists_mul_eq_mul_of_isIntegral_mk'`: an element of a localization of
-  `R` at nonzerodivisors which is integral over `R` lies in `P⁻¹R` for every submonoid `P` with
-  `P⁻¹R` integrally closed.
-* `RingHom.IsIntegralElem.exists_leadingCoeff_eq_C_eval₂_eq_zero`: for `K` the fraction ring of
-  `R`, integral dependence over `K[y₁, …, y_e]` gives an equation over `R[y₁, …, y_e]` whose
-  leading coefficient is a nonzerodivisor of `R`.
+  [9a20b3f351446d64e6015d704198bc71c7002008][pcfawdformalization-9a20b3f] (Apache-2.0),
+  [lean/Pcf/Stacks/Common/EtaleNormal.lean][EtaleNormal], where it is
+  the source's lemma on integral closedness of localizations.
+* {forward}`IsLocalization.finite_localizedModule_integralClosure`: if $`B` is the localization of
+  $`A` at $`M`, the integral closure of $`A` in $`B` becomes finite after localizing at $`M`.
+* {forward}`TauCeti.IsLocalization.exists_mul_eq_mul_of_isIntegral_mk'`: an element of a
+  localization of $`R` at nonzerodivisors which is integral over $`R` lies in $`P^{-1}R` for every
+  submonoid $`P` with $`P^{-1}R` integrally closed.
+* {forward}`RingHom.IsIntegralElem.exists_leadingCoeff_eq_C_eval₂_eq_zero`: for $`K` the fraction
+  ring of $`R`, integral dependence over $`K[y_1, \ldots, y_e]` gives an equation over
+  $`R[y_1, \ldots, y_e]` whose leading coefficient is a nonzerodivisor of $`R`.
+
+[pcfawdformalization-9a20b3f]: https://github.com/tdupu/pcfawd-formalization/tree/9a20b3f351446d64e6015d704198bc71c7002008
+[EtaleNormal]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Stacks/Common/EtaleNormal.lean
 -/
 
 public section
@@ -76,13 +84,14 @@ variable [IsIntegralClosure S R L] [IsIntegralClosure Sₘ Rₘ L]
 variable [IsLocalization M Rₘ]
 
 include Rₘ L M in
-/-- If `Rₘ` is a localization of `R`, then an integral closure of `Rₘ` in a commutative ring `L`
-is the corresponding localization of an integral closure of `R` in `L`.
-The maps `R → Rₘ → L`, `R → S → L`, and `S → Sₘ → L` must agree with the direct maps
-to `L`.
+/-- If {lean}`Rₘ` is a localization of {lean}`R`, then an integral closure of {lean}`Rₘ` in a
+commutative ring {lean}`L` is the corresponding localization of an integral closure of {lean}`R` in
+{lean}`L`. The maps $`R \to R_m \to L`, $`R \to S \to L`, and $`S \to S_m \to L` must agree with the
+direct maps to {lean}`L`.
 
-Unlike `IsLocalization.integralClosure`, this applies when the original integral closure is an
-arbitrary type satisfying `IsIntegralClosure`, rather than the literal `integralClosure R L`. -/
+Unlike {name}`IsLocalization.integralClosure`, this applies when the original integral closure is an
+arbitrary type satisfying {name}`IsIntegralClosure`, rather than the literal
+{lean}`integralClosure R L`. -/
 theorem isLocalization_algebraMapSubmonoid_of_isIntegralClosure :
     IsLocalization (Algebra.algebraMapSubmonoid S M) Sₘ := by
   refine ⟨⟨?_, ?_, ?_⟩⟩
@@ -115,12 +124,12 @@ theorem isLocalization_algebraMapSubmonoid_of_isIntegralClosure :
     simpa only [IsScalarTower.algebraMap_apply S Sₘ L] using h
 
 variable (Rₘ) in
-/-- **The generic fibre of an integral closure.** If `Rₘ` is a localization of `R` at `M` and `L`
-is an integral `Rₘ`-algebra, not necessarily a domain, then `L` is the localization at `M` of an
-integral closure of `R` in `L`. This is the case `Sₘ = L` of
-`isLocalization_algebraMapSubmonoid_of_isIntegralClosure`; Mathlib's
-`IsIntegralClosure.isLocalization` is the case of a domain `R` with fraction field `Rₘ` and a
-field `L`. -/
+/-- *The generic fibre of an integral closure.* If {lean}`Rₘ` is a localization of {lean}`R` at
+{lean}`M` and {lean}`L` is an integral {lean}`Rₘ`-algebra, not necessarily a domain, then {lean}`L`
+is the localization at {lean}`M` of an integral closure of {lean}`R` in {lean}`L`. This is the case
+$`S_m = L` of {name}`isLocalization_algebraMapSubmonoid_of_isIntegralClosure`; Mathlib's
+{name (scope := "Mathlib.RingTheory.DedekindDomain.IntegralClosure")}`IsIntegralClosure.isLocalization`
+is the case of a domain {lean}`R` with fraction field {lean}`Rₘ` and a field {lean}`L`. -/
 theorem IsIntegralClosure.isLocalization_of_isIntegral [Algebra.IsIntegral Rₘ L] :
     IsLocalization (Algebra.algebraMapSubmonoid S M) L :=
   have : IsIntegralClosure L Rₘ L :=
@@ -134,9 +143,10 @@ section IntegralClosureLocalization
 variable {R : Type*} [CommRing R] (S L : Type*) [CommRing S] [Algebra R S] [CommRing L]
   [Algebra R L] [Algebra S L] [IsScalarTower R S L]
 
-/-- The integral closure of `Rf` in `Sf` as an algebra over the integral closure of `R` in `S`,
-where `Rf` and `Sf` are `R`- and `S`-algebras with `Rf → Sf` compatible: an element of `S` integral
-over `R` maps to an element of `Sf` integral over `Rf`. -/
+/-- The integral closure of {lean}`Rf` in {lean}`Sf` as an algebra over the integral closure of
+{lean}`R` in {lean}`S`, where {lean}`Rf` and {lean}`Sf` are {lean}`R`- and {lean}`S`-algebras with
+{lean}`Rf → Sf` compatible: an element of {lean}`S` integral over {lean}`R` maps to an element of
+{lean}`Sf` integral over {lean}`Rf`. -/
 abbrev integralClosureMapAlgebra (R S Rf Sf : Type*) [CommRing R] [CommRing S]
     [CommRing Rf] [CommRing Sf] [Algebra R S] [Algebra R Rf] [Algebra S Sf] [Algebra Rf Sf]
     [Algebra R Sf] [IsScalarTower R S Sf] [IsScalarTower R Rf Sf] :
@@ -148,8 +158,8 @@ abbrev integralClosureMapAlgebra (R S Rf Sf : Type*) [CommRing R] [CommRing S]
       map_zero' := Subtype.ext (map_zero _)
       map_add' _ _ := Subtype.ext (map_add _ _ _) }
 
-/-- The map `integralClosure R S → integralClosure Rf Sf` of `integralClosureMapAlgebra` is
-compatible with the inclusion into `Sf`. -/
+/-- The map {lean}`integralClosure R S → integralClosure Rf Sf` of {name}`integralClosureMapAlgebra`
+is compatible with the inclusion into {lean}`Sf`. -/
 theorem isScalarTower_integralClosureMapAlgebra_right (R S Rf Sf : Type*) [CommRing R]
     [CommRing S] [CommRing Rf] [CommRing Sf] [Algebra R S] [Algebra R Rf] [Algebra S Sf]
     [Algebra Rf Sf] [Algebra R Sf] [IsScalarTower R S Sf] [IsScalarTower R Rf Sf] :
@@ -158,8 +168,8 @@ theorem isScalarTower_integralClosureMapAlgebra_right (R S Rf Sf : Type*) [CommR
   letI := integralClosureMapAlgebra R S Rf Sf
   .of_algebraMap_eq fun _ ↦ rfl
 
-/-- The map `integralClosure R S → integralClosure Rf Sf` of `integralClosureMapAlgebra` is
-compatible with the structure maps from `R`. -/
+/-- The map {lean}`integralClosure R S → integralClosure Rf Sf` of {name}`integralClosureMapAlgebra`
+is compatible with the structure maps from {lean}`R`. -/
 theorem isScalarTower_integralClosureMapAlgebra_left (R S Rf Sf : Type*) [CommRing R]
     [CommRing S] [CommRing Rf] [CommRing Sf] [Algebra R S] [Algebra R Rf] [Algebra S Sf]
     [Algebra Rf Sf] [Algebra R Sf] [IsScalarTower R S Sf] [IsScalarTower R Rf Sf] :
@@ -169,7 +179,7 @@ theorem isScalarTower_integralClosureMapAlgebra_left (R S Rf Sf : Type*) [CommRi
   .of_algebraMap_eq fun _ ↦ Subtype.ext <| by
     simp [RingHom.algebraMap_toAlgebra, ← IsScalarTower.algebraMap_apply]
 
-/-- The structure map of `integralClosureMapAlgebra` is `algebraMap S Sf` on underlying
+/-- The structure map of {name}`integralClosureMapAlgebra` is {lean}`algebraMap S Sf` on underlying
 elements. -/
 @[simp]
 theorem coe_algebraMap_integralClosureMapAlgebra (R S Rf Sf : Type*) [CommRing R] [CommRing S]
@@ -179,9 +189,9 @@ theorem coe_algebraMap_integralClosureMapAlgebra (R S Rf Sf : Type*) [CommRing R
     ((algebraMap (integralClosure R S) (integralClosure Rf Sf) y : integralClosure Rf Sf) : Sf) =
       algebraMap S Sf y := rfl
 
-/-- If `S` is a localization of `R` at `M`, then the integral closure of `S` in `L` is the
-localization at `M` of the integral closure of `R` in `L`, as an algebra over it through the
-inclusion. -/
+/-- If {lean}`S` is a localization of {lean}`R` at {lean}`M`, then the integral closure of {lean}`S`
+in {lean}`L` is the localization at {lean}`M` of the integral closure of {lean}`R` in {lean}`L`, as
+an algebra over it through the inclusion. -/
 private theorem isLocalization_integralClosure (M : Submonoid R) [IsLocalization M S] :
     letI := integralClosureMapAlgebra R L S L
     IsScalarTower R (integralClosure R L) (integralClosure S L) ∧
@@ -195,9 +205,10 @@ private theorem isLocalization_integralClosure (M : Submonoid R) [IsLocalization
 
 end IntegralClosureLocalization
 
-/-- If `S` is a localization of `R` at a submonoid `M` and the integral closure of `R` in an
-`S`-algebra `L` is a finite `R`-module, then the integral closure of `S` in `L` is a finite
-`S`-module: it is the localization at `M` of the integral closure of `R`. -/
+/-- If {lean}`S` is a localization of {lean}`R` at a submonoid {lean}`M` and the integral closure of
+{lean}`R` in an {lean}`S`-algebra {lean}`L` is a finite {lean}`R`-module, then the integral closure
+of {lean}`S` in {lean}`L` is a finite {lean}`S`-module: it is the localization at {lean}`M` of the
+integral closure of {lean}`R`. -/
 theorem finite_integralClosure_of_isLocalization {R : Type*} [CommRing R] (M : Submonoid R)
     (S L : Type*) [CommRing S] [Algebra R S] [IsLocalization M S] [CommRing L] [Algebra R L]
     [Algebra S L] [IsScalarTower R S L] [Module.Finite R (integralClosure R L)] :
@@ -206,11 +217,12 @@ theorem finite_integralClosure_of_isLocalization {R : Type*} [CommRing R] (M : S
   obtain ⟨_, _⟩ := isLocalization_integralClosure S L M
   exact .of_isLocalization R (integralClosure R L) M
 
-/-- **Finiteness of the integral closure is local on `Spec R`.** Let `t` be a set of elements
-generating the unit ideal of `R`, and for each `f ∈ t` let `R_f` be a localization of `R` away
-from `f` with an `R`-compatible algebra structure on `L`. If the integral closure of each `R_f`
-in `L` is a finite `R_f`-module, then the integral closure of `R` in `L` is a finite `R`-module.
-This is the converse of `finite_integralClosure_of_isLocalization`. -/
+/-- *Finiteness of the integral closure is local on $`\operatorname{Spec} R`.* Let {lean}`t` be a
+set of elements generating the unit ideal of {lean}`R`, and for each $`f \in t` let $`R_f` be a
+localization of {lean}`R` away from $`f` with an {lean}`R`-compatible algebra structure on
+{lean}`L`. If the integral closure of each $`R_f` in {lean}`L` is a finite $`R_f`-module, then the
+integral closure of {lean}`R` in {lean}`L` is a finite {lean}`R`-module. This is the converse of
+{name}`finite_integralClosure_of_isLocalization`. -/
 theorem finite_integralClosure_of_span_eq_top {R : Type*} [CommRing R] (L : Type*) [CommRing L]
     [Algebra R L] {t : Set R} (ht : Ideal.span t = ⊤) {Rₚ : t → Type*}
     [∀ f, CommRing (Rₚ f)] [∀ f, Algebra R (Rₚ f)] [∀ f, IsLocalization.Away f.val (Rₚ f)]
@@ -231,9 +243,9 @@ variable {R S Rf Sf : Type*} [CommRing R] [CommRing S] [CommRing Rf] [CommRing S
   [IsScalarTower R S Sf] [IsScalarTower R Rf Sf]
 
 /-- Being integrally closed in an algebra is preserved by localizing both rings at the same
-submonoid of the base: if `R` is integrally closed in `S`, then `M⁻¹R` is integrally closed in
-`M⁻¹S`. It is not an instance: the submonoid `M` does not appear in the conclusion, so it
-cannot be found by typeclass search. -/
+submonoid of the base: if {lean}`R` is integrally closed in {lean}`S`, then $`M^{-1}R` is integrally
+closed in $`M^{-1}S`. It is not an instance: the submonoid {lean}`M` does not appear in the
+conclusion, so it cannot be found by typeclass search. -/
 theorem IsLocalization.isIntegrallyClosedIn (M : Submonoid R) [IsLocalization M Rf]
     [IsLocalization (Algebra.algebraMapSubmonoid S M) Sf] [IsIntegrallyClosedIn R S] :
     IsIntegrallyClosedIn Rf Sf := by
@@ -278,8 +290,8 @@ variable {A R : Type*} [CommRing A] [CommRing R] [Algebra A R] (M : Submonoid A)
   [Algebra A Rx] [Algebra R Rx] [IsScalarTower A Ax Rx] [IsScalarTower A R Rx]
   [IsLocalization M Ax] [IsLocalization (Algebra.algebraMapSubmonoid R M) Rx]
 
-/-- If the localization `M⁻¹R` is integral over `M⁻¹A`, every element of `R` becomes integral over
-`A` after multiplication by an element of `M`. -/
+/-- If the localization $`M^{-1}R` is integral over $`M^{-1}A`, every element of {lean}`R` becomes
+integral over {lean}`A` after multiplication by an element of {lean}`M`. -/
 theorem exists_isIntegral_smul_of_isLocalization [Algebra.IsIntegral Ax Rx] (r : R) :
     ∃ m ∈ M, IsIntegral A (m • r) := by
   obtain ⟨⟨m, hm⟩, hn⟩ := IsIntegral.exists_multiple_integral_of_isLocalization
@@ -299,10 +311,11 @@ open scoped nonZeroDivisors
 variable {B : Type*} [CommRing B] {T : Submonoid B} {E : Type*} [CommRing E] [Algebra B E]
   [IsLocalization T E]
 
-/-- Let `P` be a submonoid of `B` with `P⁻¹B` integrally closed, and `x / t` an element of a
-localization of `B` at nonzerodivisors which is integral over `B`. Then `x / t` lies in `P⁻¹B`:
-there are `b ∈ B` and `u, w ∈ P` with `w b t = w u x`. For `P` the complement of a prime `q`, this
-says that `x / t` lies in `B_q` when `B_q` is integrally closed. -/
+/-- Let {lean}`P` be a submonoid of {lean}`B` with $`P^{-1}B` integrally closed, and $`x / t` an
+element of a localization of {lean}`B` at nonzerodivisors which is integral over {lean}`B`. Then
+$`x / t` lies in $`P^{-1}B`: there are $`b \in B` and $`u, w \in P` with $`w b t = w u x`. For
+{lean}`P` the complement of a prime $`q`, this says that $`x / t` lies in $`B_q` when $`B_q` is
+integrally closed. -/
 theorem IsLocalization.exists_mul_eq_mul_of_isIntegral_mk' (hT : T ≤ B⁰) (x : B) (t : T)
     (hx : IsIntegral B (IsLocalization.mk' E x t)) (P : Submonoid B)
     [IsIntegrallyClosed (Localization P)] :
@@ -335,9 +348,9 @@ end IsIntegral
 
 end TauCeti
 
-/-- **The integral closure in a localization is finite after localizing.** If `B` is the
-localization of `A` at `M`, then the integral closure of `A` in `B`, localized at `M`, is a finite
-module over `M⁻¹A`: it is generated by `1`. -/
+/-- *The integral closure in a localization is finite after localizing.* If {lean}`B` is the
+localization of {lean}`A` at {lean}`M`, then the integral closure of {lean}`A` in {lean}`B`,
+localized at {lean}`M`, is a finite module over $`M^{-1}A`: it is generated by $`1`. -/
 theorem IsLocalization.finite_localizedModule_integralClosure {A B : Type*} [CommRing A]
     [CommRing B] [Algebra A B] (M : Submonoid A) [IsLocalization M B] :
     Module.Finite (Localization M) (LocalizedModule M (integralClosure A B)) := by
@@ -357,9 +370,10 @@ theorem IsLocalization.finite_localizedModule_integralClosure {A B : Type*} [Com
   exact ⟨hloc ▸ Submodule.localized'_fg _ _ _ (Submodule.fg_span_singleton 1)⟩
 
 
-/-- **Clearing denominators in integral dependence.** Let `K` be the fraction ring of `R`. If `z`
-is integral over `K[σ]` along `f`, it is a root, along `R[σ] → K[σ] → A`, of a polynomial over
-`R[σ]` whose leading coefficient is a nonzerodivisor of `R`. -/
+/-- *Clearing denominators in integral dependence.* Let {lean}`K` be the fraction ring of {lean}`R`.
+If {lean}`z` is integral over $`K[\sigma]` along {lean}`f`, it is a root, along
+$`R[\sigma] \to K[\sigma] \to A`, of a polynomial over $`R[\sigma]` whose leading coefficient is a
+nonzerodivisor of {lean}`R`. -/
 theorem RingHom.IsIntegralElem.exists_leadingCoeff_eq_C_eval₂_eq_zero {σ R K A : Type*}
     [CommRing R] [CommRing K] [Algebra R K] [IsFractionRing R K] [CommRing A]
     {f : MvPolynomial σ K →+* A} {z : A} (hz : f.IsIntegralElem z) :

@@ -17,21 +17,22 @@ set_option doc.verso true
 # Invariant rings and localization
 
 Let a monoid $`G` act on a commutative semiring $`A` by ring endomorphisms (automorphisms if $`G` is
-a group), and write `Aᴳ` for the invariants, as the subsemiring `FixedPoints.subsemiring A G` or,
-when $`A` is a ring, the subring `FixedPoints.subring A G`. This file shows that, when $`G` is
-finitely generated, for instance finite, taking invariants commutes with localization at invariant
-elements.
+a group), and write $`A^G` for the invariants, as the subsemiring {name}`FixedPoints.subsemiring` of
+$`A` and $`G` or, when $`A` is a ring, the subring {name}`FixedPoints.subring` of $`A` and $`G`.
+This file shows that, when $`G` is finitely generated, for instance finite, taking invariants
+commutes with localization at invariant elements.
 
-For a semiring $`R` with `[Algebra R A] [SMulCommClass G R A]`, for instance `R = Aᴳ`, and a
-submonoid $`M` of $`R`, $`G` fixes the denominators of $`M^{-1}A`
-(`Localization (Algebra.algebraMapSubmonoid A M)`) and acts on it
+For a semiring $`R` with instances {name}`Algebra` $`R` $`A` and {name}`SMulCommClass` $`G` $`R`
+$`A`, for instance $`R = A^G`, and a submonoid $`M` of $`R`, $`G` fixes the denominators of
+$`M^{-1}A` (the {name}`Localization` at {name}`Algebra.algebraMapSubmonoid` of $`A` and $`M`)
+and acts on it
 ({name}`TauCeti.Localization.instMulSemiringActionLocalization`), so the localization map
-$`A \to M^{-1}A` restricts to `Aᴳ → (M⁻¹A)ᴳ`. When $`G` is finitely generated, for instance finite,
-and $`M` is a submonoid of `Aᴳ` itself, `(M⁻¹A)ᴳ` is the localization of `Aᴳ` at $`M`. A fraction
-$`a / s` fixed by every generator $`g` satisfies $`t_g (g \cdot a) = t_g a` for some $`t_g \in M`,
-which can be replaced by the product $`t` of the $`t_g` because there are finitely many generators,
-and then `a / s = t a / (s t)` with `t a` invariant. Taking $`M` to be the powers of an invariant
-$`r` gives the localization $`A[1/r]` of $`A` at $`r`.
+$`A \to M^{-1}A` restricts to $`A^G \to (M^{-1}A)^G`. When $`G` is finitely generated, for instance
+finite, and $`M` is a submonoid of $`A^G` itself, $`(M^{-1}A)^G` is the localization of $`A^G` at
+$`M`. A fraction $`a / s` fixed by every generator $`g` satisfies $`t_g (g \cdot a) = t_g a` for
+some $`t_g \in M`, which can be replaced by the product $`t` of the $`t_g` because there are
+finitely many generators, and then $`a / s = t a / (s t)` with $`t a` invariant. Taking $`M` to be
+the powers of an invariant $`r` gives the localization $`A[1/r]` of $`A` at $`r`.
 
 The argument only uses finitely many ring endomorphisms $`\sigma i` of $`A` and $`\tau i` of a
 localization $`S` of $`A`, compatible with the localization map, and is stated in that form
@@ -41,22 +42,24 @@ by every $`\sigma i`, and the elements of $`S` fixed by every $`\tau i` are then
 $`R` at $`M`.
 
 Also for a finite group $`G` acting on a commutative ring $`A`, the local homomorphism
-`(Aᴳ)_P → A_Q` induced by `Aᴳ ⊆ A` at a prime $`Q` of $`A` lying over a prime $`P` of `Aᴳ` is
-injective. If an invariant $`a` is killed by some $`t \notin Q`, it is killed by an invariant
-outside $`Q` ({name}`Ideal.exists_mem_fixedPoints_notMem_mul_eq_zero_of_mul_eq_zero`), which lies
-outside $`P`.
+$`(A^G)_P \to A_Q` induced by $`A^G \subseteq A` at a prime $`Q` of $`A` lying over a prime $`P` of
+$`A^G` is injective. If an invariant $`a` is killed by some $`t \notin Q`, it is killed by an
+invariant outside $`Q` ({name}`Ideal.exists_mem_fixedPoints_notMem_mul_eq_zero_of_mul_eq_zero`),
+which lies outside $`P`.
 
 These are the two local facts behind the categorical universal property of the affine invariant
-quotient `Spec A ⟶ Spec Aᴳ` for arbitrary target schemes.
+quotient $`\operatorname{Spec} A \longrightarrow \operatorname{Spec} A^G` for arbitrary target
+schemes.
 
 ## Main definitions
 
-* For a semiring $`R` with `[Algebra R A] [SMulCommClass G R A]` (for instance `R = Aᴳ`) and a
-  submonoid $`M` of $`R`, the instances
-  `Algebra (FixedPoints.subsemiring A G) (FixedPoints.subsemiring (Localization (Algebra.algebraMapSubmonoid A M)) G)`
-  and, for a ring $`A`,
-  `Algebra (FixedPoints.subring A G) (FixedPoints.subring (Localization (Algebra.algebraMapSubmonoid A M)) G)`,
-  given by $`A \to M^{-1}A`.
+* For a semiring $`R` with instances {name}`Algebra` $`R` $`A` and {name}`SMulCommClass` $`G` $`R`
+  $`A` (for instance $`R = A^G`) and a submonoid $`M` of $`R`, the instances {name}`Algebra` from
+  {name}`FixedPoints.subsemiring` of $`A` and $`G` to {name}`FixedPoints.subsemiring` of the
+  {name}`Localization` at {name}`Algebra.algebraMapSubmonoid` of $`A` and $`M`, and $`G`,
+  and, for a ring $`A`, {name}`Algebra` from {name}`FixedPoints.subring` of $`A` and $`G` to
+  {name}`FixedPoints.subring` of the {name}`Localization` at {name}`Algebra.algebraMapSubmonoid` of
+  $`A` and $`M`, and $`G`, given by $`A \to M^{-1}A`.
 
 ## Main results
 
@@ -66,9 +69,9 @@ quotient `Spec A ⟶ Spec Aᴳ` for arbitrary target schemes.
   endomorphisms are the localization of $`R` at $`M`.
 * {forward}`TauCeti.FixedPoints.isLocalization_subsemiring` and, for a ring $`A`,
   {forward}`TauCeti.FixedPoints.isLocalization`: for finitely generated $`G` and a submonoid $`M` of
-  `Aᴳ`, `(M⁻¹A)ᴳ` is the localization of `Aᴳ` at $`M`.
-* {forward}`TauCeti.FixedPoints.localRingHom_injective`: for a finite group $`G`, `(Aᴳ)_P → A_Q` is
-  injective.
+  $`A^G`, $`(M^{-1}A)^G` is the localization of $`A^G` at $`M`.
+* {forward}`TauCeti.FixedPoints.localRingHom_injective`: for a finite group $`G`, $`(A^G)_P \to A_Q`
+  is injective.
 
 ## References
 
@@ -86,7 +89,7 @@ are injective with images the elements fixed by every $`\sigma i`, respectively 
 $`R \to R'` is compatible with them, then {lean}`R'` is the localization of {lean}`R` at {lean}`M`.
 A fraction $`a / s` fixed by every $`\tau i` satisfies $`t_i \sigma i a = t_i a` for some
 $`t_i \in M`, which can be replaced by the product $`t` of the $`t_i` since there are finitely many
-$`i`; then `a / s = t a / (s t)` with `t a` fixed. -/
+$`i`; then $`a / s = t a / (s t)` with $`t a` fixed. -/
 theorem isLocalization_of_mem_range_iff {ι R A R' S : Type*} [Finite ι] [CommSemiring R]
     [CommSemiring A] [CommSemiring R'] [CommSemiring S] [Algebra R A] [Algebra A S] [Algebra R' S]
     [Algebra R R'] {M : Submonoid R} [IsLocalization (Algebra.algebraMapSubmonoid A M) S]
@@ -157,7 +160,7 @@ theorem algebraMap_mem_fixedPoints {a : A} (ha : a ∈ FixedPoints.subsemiring A
       FixedPoints.subsemiring (Localization (Algebra.algebraMapSubmonoid A M)) G := fun g ↦ by
   rw [Localization.smul_algebraMap, ha g]
 
-/-- The algebra structure of `(M⁻¹A)ᴳ` over `Aᴳ`, as invariant subsemirings, given by the
+/-- The algebra structure of $`(M^{-1}A)^G` over $`A^G`, as invariant subsemirings, given by the
 localization map $`A \to M^{-1}A`. -/
 noncomputable instance instAlgebraLocalizationSubsemiring :
     Algebra (FixedPoints.subsemiring A G)
@@ -166,7 +169,7 @@ noncomputable instance instAlgebraLocalizationSubsemiring :
     (FixedPoints.subsemiring A G) (FixedPoints.subsemiring _ G)
       fun _ ha ↦ algebraMap_mem_fixedPoints ha).toAlgebra
 
-/-- The algebra map `Aᴳ → (M⁻¹A)ᴳ` of invariant subsemirings is the localization map
+/-- The algebra map $`A^G \to (M^{-1}A)^G` of invariant subsemirings is the localization map
 $`A \to M^{-1}A`. -/
 @[simp]
 theorem coe_algebraMap_localization_subsemiring (a : FixedPoints.subsemiring A G) :
@@ -179,8 +182,8 @@ theorem coe_algebraMap_localization_subsemiring (a : FixedPoints.subsemiring A G
 end Localization
 
 /-- *Invariants commute with localization at invariant elements.* For a finitely generated monoid
-{lean}`G`, for instance a finite one, and a submonoid {lean}`M` of the invariant subsemiring `Aᴳ`,
-the invariants of $`M^{-1}A` are the localization of `Aᴳ` at {lean}`M`. The elements fixed by
+{lean}`G`, for instance a finite one, and a submonoid {lean}`M` of the invariant subsemiring $`A^G`,
+the invariants of $`M^{-1}A` are the localization of $`A^G` at {lean}`M`. The elements fixed by
 {lean}`G` are those fixed by a finite generating set, to which
 {name}`isLocalization_of_mem_range_iff` applies. -/
 instance isLocalization_subsemiring [Monoid.FG G] {M : Submonoid (FixedPoints.subsemiring A G)} :
@@ -210,18 +213,18 @@ section Localization
 
 variable {R : Type*} [CommSemiring R] [Algebra R A] [SMulCommClass G R A] {M : Submonoid R}
 
-/-- The algebra structure of `(M⁻¹A)ᴳ` over `Aᴳ`, as invariant subrings, given by the localization
-map $`A \to M^{-1}A`. It is {name}`instAlgebraLocalizationSubsemiring`, since the invariant subring
-and subsemiring have the same elements. -/
+/-- The algebra structure of $`(M^{-1}A)^G` over $`A^G`, as invariant subrings, given by the
+localization map $`A \to M^{-1}A`. It is {name}`instAlgebraLocalizationSubsemiring`, since the
+invariant subring and subsemiring have the same elements. -/
 noncomputable instance instAlgebraLocalization :
     Algebra (FixedPoints.subring A G)
       (FixedPoints.subring (Localization (Algebra.algebraMapSubmonoid A M)) G) :=
   inferInstanceAs <| Algebra (FixedPoints.subsemiring A G)
     (FixedPoints.subsemiring (Localization (Algebra.algebraMapSubmonoid A M)) G)
 
-/-- The algebra map `Aᴳ → (M⁻¹A)ᴳ` of invariant subrings is the localization map $`A \to M^{-1}A`.
-This is {name}`coe_algebraMap_localization_subsemiring`, restated for the subring forms, which
-{tactic}`simp` does not identify with the subsemiring forms. -/
+/-- The algebra map $`A^G \to (M^{-1}A)^G` of invariant subrings is the localization map
+$`A \to M^{-1}A`. This is {name}`coe_algebraMap_localization_subsemiring`, restated for the subring
+forms, which {tactic}`simp` does not identify with the subsemiring forms. -/
 @[simp]
 theorem coe_algebraMap_localization (a : FixedPoints.subring A G) :
     (algebraMap (FixedPoints.subring A G)
@@ -233,8 +236,8 @@ theorem coe_algebraMap_localization (a : FixedPoints.subring A G) :
 end Localization
 
 /-- *Invariants commute with localization at invariant elements.* For a finitely generated monoid
-{lean}`G`, for instance a finite one, and a submonoid {lean}`M` of the invariant subring `Aᴳ`, the
-invariants of $`M^{-1}A` are the localization of `Aᴳ` at {lean}`M`. This is
+{lean}`G`, for instance a finite one, and a submonoid {lean}`M` of the invariant subring $`A^G`, the
+invariants of $`M^{-1}A` are the localization of $`A^G` at {lean}`M`. This is
 {name}`isLocalization_subsemiring`, since the invariant subring and subsemiring have the same
 elements. -/
 instance isLocalization [Monoid.FG G] {M : Submonoid (FixedPoints.subring A G)} :
@@ -248,8 +251,8 @@ section LocalRingHom
 variable {A G : Type*} [CommRing A] [Group G] [MulSemiringAction G A] [Finite G]
 
 /-- *Invariants inject into stalks.* For a finite group {lean}`G`, a prime {lean}`Q` of {lean}`A`
-and the prime {lean}`P` of `Aᴳ` below it, the induced homomorphism of local rings `(Aᴳ)_P → A_Q` is
-injective. -/
+and the prime {lean}`P` of $`A^G` below it, the induced homomorphism of local rings
+$`(A^G)_P \to A_Q` is injective. -/
 theorem localRingHom_injective (P : Ideal (FixedPoints.subring A G)) (Q : Ideal A) [P.IsPrime]
     [Q.IsPrime] (hPQ : P = Q.comap (algebraMap (FixedPoints.subring A G) A)) :
     Function.Injective

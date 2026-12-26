@@ -14,42 +14,47 @@ import Mathlib.RingTheory.Ideal.GoingDown
 import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 import Mathlib.RingTheory.TensorProduct.Quotient
 import TauCeti.Algebra.Module.Torsion.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat base change of the characteristic ideal
 
-Let `A → B` be a flat map of noetherian unique factorization domains and `M` a finitely generated
-torsion `A`-module. Then the characteristic ideal commutes with base change:
+Let $`A \to B` be a flat map of noetherian unique factorization domains and $`M` a finitely
+generated torsion $`A`-module. Then the characteristic ideal commutes with base change:
 
-  `char_B(B ⊗_A M) = char_A(M) · B`.
+  $`\operatorname{char}_B(B \otimes_A M) = \operatorname{char}_A(M) \cdot B`.
 
 The main application is to Iwasawa algebras: an extension of complete discrete valuation rings
-`O → O'`, such as a finite extension or the completed maximal unramified extension `Ô^ur` of `O`,
-induces a flat map `O⟦T⟧ → O'⟦T⟧` of regular local rings of dimension two, which are factorial.
-The theorem compares the characteristic ideal of an Iwasawa module with that of its coefficient
-extension, which is where `p`-adic `L`-functions with coefficients in `Ô^ur` live.
+$`O \to O'`, such as a finite extension or the completed maximal unramified extension
+$`\hat{O}^{ur}` of $`O`, induces a flat map $`O[[T]] \to O'[[T]]` of regular local rings of
+dimension two, which are factorial. The theorem compares the characteristic ideal of an Iwasawa
+module with that of its coefficient extension, which is where $`p`-adic $`L`-functions with
+coefficients in $`\hat{O}^{ur}` live.
 
-The proof runs through a prime filtration of `M` with factors `A ⧸ 𝔭`
-(`IsNoetherianRing.induction_on_isQuotientEquivQuotientPrime`). Both sides are multiplicative in
-short exact sequences, because base change along a flat map is exact and preserves torsion. For a
-factor `A ⧸ 𝔭` with `𝔭` of height one, `𝔭 = (π)` is principal and `B ⊗_A (A ⧸ (π)) = B ⧸ (π)`
-has characteristic ideal `(π)`. For a factor with `𝔭` of height at least two, `A ⧸ 𝔭` is
-pseudo-null, and so is `B ⧸ 𝔭 B`: by going down for the flat map `A → B`, a prime of `B`
-containing `𝔭 B` has height at least that of `𝔭`.
+The proof runs through a prime filtration of $`M` with factors $`A / \mathfrak{p}`
+({name}`IsNoetherianRing.induction_on_isQuotientEquivQuotientPrime`). Both sides are multiplicative
+in short exact sequences, because base change along a flat map is exact and preserves torsion. For a
+factor $`A / \mathfrak{p}` with $`\mathfrak{p}` of height one, $`\mathfrak{p} = (\pi)` is principal
+and $`B \otimes_A (A / (\pi)) = B / (\pi)` has characteristic ideal $`(\pi)`. For a factor with
+$`\mathfrak{p}` of height at least two, $`A / \mathfrak{p}` is pseudo-null, and so is
+$`B / \mathfrak{p} B`: by going down for the flat map $`A \to B`, a prime of $`B` containing
+$`\mathfrak{p} B` has height at least that of $`\mathfrak{p}`.
 
-Some hypothesis on `B` beyond flatness is needed: for the cusp `B = k[s, t] ⧸ (s ^ 2 - t ^ 3)`,
-free over `A = k[t]` with basis `1, s`, the module `B ⊗_A (A ⧸ (t)) = B ⧸ (t)` has characteristic
-ideal `(s, t) ^ 2`, which does not contain `t`.
+Some hypothesis on $`B` beyond flatness is needed: for the cusp $`B = k[s, t] / (s^2 - t^3)`, free
+over $`A = k[t]` with basis $`1, s`, the module $`B \otimes_A (A / (t)) = B / (t)` has
+characteristic ideal $`(s, t)^2`, which does not contain $`t`.
 
 ## Main results
 
-* `TauCeti.Iwasawa.charIdeal_baseChange`: for a flat map `A → B` of noetherian unique
-  factorization domains and a finitely generated torsion `A`-module `M`,
-  `char_B(B ⊗_A M) = char_A(M) · B`.
+* {forward}`TauCeti.Iwasawa.charIdeal_baseChange`: for a flat map $`A \to B` of noetherian unique
+  factorization domains and a finitely generated torsion $`A`-module $`M`,
+  $`\operatorname{char}_B(B \otimes_A M) = \operatorname{char}_A(M) \cdot B`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, (5.3.9), Remark 3.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, (5.3.9), Remark 3.
 -/
 
 public section
@@ -62,8 +67,10 @@ variable {A : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing A] [UniqueFacto
   (B : Type*) [CommRing B] [IsDomain B] [IsNoetherianRing B] [UniqueFactorizationMonoid B]
   [Algebra A B] [Module.Flat A B]
 
-/-- The case of a single factor `A ⧸ 𝔭` of a prime filtration: for a nonzero prime `𝔭`,
-`char_B(B ⊗_A (A ⧸ 𝔭)) = char_A(A ⧸ 𝔭) · B`. -/
+/-- The case of a single factor $`A / \mathfrak{p}` of a prime filtration: for a nonzero prime
+{lean}`𝔭`,
+$`\operatorname{char}_B(B \otimes_A (A / \mathfrak{p})) = \operatorname{char}_A(A / \mathfrak{p}) \cdot B`.
+-/
 private theorem charIdeal_baseChange_quotient {𝔭 : Ideal A} [𝔭.IsPrime] (h𝔭 : 𝔭 ≠ ⊥) :
     charIdeal B (B ⊗[A] (A ⧸ 𝔭)) = (charIdeal A (A ⧸ 𝔭)).map (algebraMap A B) := by
   have hinj : Function.Injective (algebraMap A B) := FaithfulSMul.algebraMap_injective A B
@@ -87,9 +94,9 @@ private theorem charIdeal_baseChange_quotient {𝔭 : Ideal A} [𝔭.IsPrime] (h
       rw [Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown (Q.asIdeal.under A) Q.asIdeal]
       exact (h1.trans_le (Ideal.height_mono hle)).trans_le le_self_add
 
-/-- **Flat base change of the characteristic ideal.** For a flat map `A → B` of noetherian unique
-factorization domains and a finitely generated torsion `A`-module `M`,
-`char_B(B ⊗_A M) = char_A(M) · B`. -/
+/-- *Flat base change of the characteristic ideal.* For a flat map $`A \to B` of noetherian unique
+factorization domains and a finitely generated torsion {lean}`A`-module {lean}`M`,
+$`\operatorname{char}_B(B \otimes_A M) = \operatorname{char}_A(M) \cdot B`. -/
 theorem charIdeal_baseChange {M : Type*} [AddCommGroup M] [Module A M] [Module.Finite A M]
     (hM : Module.IsTorsion A M) :
     charIdeal B (B ⊗[A] M) = (charIdeal A M).map (algebraMap A B) := by

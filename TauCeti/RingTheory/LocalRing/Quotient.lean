@@ -9,42 +9,48 @@ public import Mathlib.LinearAlgebra.Dimension.Free
 public import Mathlib.RingTheory.Ideal.Cotangent
 public import Mathlib.RingTheory.Ideal.Over
 public import Mathlib.RingTheory.LocalRing.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The maximal ideal and the cotangent space of a quotient of a local ring
 
-Let `π : Q → A` be a surjective homomorphism of local rings. Then `π` maps `𝔪_Q` onto `𝔪_A`, and
-an element of `Q` maps into `𝔪_A²` exactly when it lies in `ker π + 𝔪_Q²`. Consequently
-lifts to `Q` of a basis of the cotangent space `𝔪_A / 𝔪_A²` span `𝔪_Q` modulo `ker π + 𝔪_Q²`,
+Let $`\pi : Q \to A` be a surjective homomorphism of local rings. Then $`\pi` maps $`\mathfrak{m}_Q`
+onto $`\mathfrak{m}_A`, and an element of $`Q` maps into $`\mathfrak{m}_A^2` exactly when it lies in
+$`\ker \pi + \mathfrak{m}_Q^2`. Consequently lifts to $`Q` of a basis of the cotangent space
+$`\mathfrak{m}_A / \mathfrak{m}_A^2` span $`\mathfrak{m}_Q` modulo $`\ker \pi + \mathfrak{m}_Q^2`,
 and they are linearly independent modulo it.
 
-The quotient of a local ring by a proper ideal is again local. For a local homomorphism `R → S`
-with `S` local and an ideal `J` of `R`, the induced map `R ⧸ J → S ⧸ J S` is again local.
+The quotient of a local ring by a proper ideal is again local. For a local homomorphism $`R \to S`
+with $`S` local and an ideal $`J` of $`R`, the induced map $`R / J \to S / J S` is again local.
 Dividing both sides of a local homomorphism by an ideal of the base, as in inductions on the
 dimension of the base, therefore stays among local homomorphisms.
-When `J` is the maximal ideal of `R` and generates the maximal ideal of `S`, this map is the
-residue field extension, whose degree is then the rank of a finite free `S`.
+When $`J` is the maximal ideal of $`R` and generates the maximal ideal of $`S`, this map is the
+residue field extension, whose degree is then the rank of a finite free $`S`.
 
 ## Main results
 
-* `TauCeti.IsLocalRing.apply_mem_maximalIdeal_sq_iff`: `π a ∈ 𝔪_A²` if and only if
-  `a ∈ ker π + 𝔪_Q²`.
-* `TauCeti.IsLocalRing.not_isPrincipal_maximalIdeal_of_ker_le_sq`: if `ker π ≤ 𝔪_Q²` and no
-  single element spans `𝔪_Q` modulo `𝔪_Q²`, then `𝔪_A` is not principal.
-* `TauCeti.IsLocalRing.maximalIdeal_quotient_eq_span_range`: if `𝔪_Q = J + (yⱼ)`, then the images
-  of the `yⱼ` generate the maximal ideal of `Q ⧸ J`.
-* `TauCeti.IsLocalRing.exists_lift_finBasis_cotangentSpace`: lifts to `Q` of a basis of the
-  cotangent space of `A`.
-* `TauCeti.isLocalRing_quotient`: the quotient of a local ring by a proper ideal is local.
-* `Ideal.Quotient.isLocalHom_algebraMap_quotient_map_quotient`: `R ⧸ J → S ⧸ J S` is a local
-  homomorphism when `R → S` is one and `S` is local.
-* `TauCeti.IsLocalRing.finrank_residueField_eq_finrank`: if `S` is finite free over `R` and
-  `𝔪_R S = 𝔪_S`, the residue field extension has degree `[S : R]`, by Mathlib's
-  `IsLocalRing.finrank_quotient_map`.
-* `TauCeti.IsLocalRing.isLocalRing_quotient_maximalIdeal_pow`: the truncation `R ⧸ 𝔪_R ^ (n + 1)`
-  of a local ring is a local ring.
-* `TauCeti.IsLocalRing.exists_maximalIdeal_pow_le_ker`: a local homomorphism to an Artinian local
-  ring kills a power of the maximal ideal of the source.
+* {forward}`TauCeti.IsLocalRing.apply_mem_maximalIdeal_sq_iff`: $`\pi a \in \mathfrak{m}_A^2` if and
+  only if $`a \in \ker \pi + \mathfrak{m}_Q^2`.
+* {forward}`TauCeti.IsLocalRing.not_isPrincipal_maximalIdeal_of_ker_le_sq`: if
+  $`\ker \pi \le \mathfrak{m}_Q^2` and no single element spans $`\mathfrak{m}_Q` modulo
+  $`\mathfrak{m}_Q^2`, then $`\mathfrak{m}_A` is not principal.
+* {forward}`TauCeti.IsLocalRing.maximalIdeal_quotient_eq_span_range`: if
+  $`\mathfrak{m}_Q = J + (y_j)`, then the images of the $`y_j` generate the maximal ideal of
+  $`Q / J`.
+* {forward}`TauCeti.IsLocalRing.exists_lift_finBasis_cotangentSpace`: lifts to $`Q` of a basis of
+  the cotangent space of $`A`.
+* {forward}`TauCeti.isLocalRing_quotient`: the quotient of a local ring by a proper ideal is local.
+* {forward}`Ideal.Quotient.isLocalHom_algebraMap_quotient_map_quotient`: $`R / J \to S / J S` is a
+  local homomorphism when $`R \to S` is one and $`S` is local.
+* {forward}`TauCeti.IsLocalRing.finrank_residueField_eq_finrank`: if $`S` is finite free over $`R`
+  and $`\mathfrak{m}_R S = \mathfrak{m}_S`, the residue field extension has degree $`[S : R]`, by
+  Mathlib's {name}`IsLocalRing.finrank_quotient_map`.
+* {forward}`TauCeti.IsLocalRing.isLocalRing_quotient_maximalIdeal_pow`: the truncation
+  $`R / \mathfrak{m}_R^{n + 1}` of a local ring is a local ring.
+* {forward}`TauCeti.IsLocalRing.exists_maximalIdeal_pow_le_ker`: a local homomorphism to an Artinian
+  local ring kills a power of the maximal ideal of the source.
 -/
 
 public section
@@ -55,16 +61,18 @@ open _root_.IsLocalRing Module
 
 variable {Q A : Type*} [CommRing Q] [IsLocalRing Q] [CommRing A] [IsLocalRing A]
 
-/-- Along a surjective homomorphism of local rings `π : Q → A`, an element `a` maps into `𝔪_A²`
-if and only if it lies in `ker π + 𝔪_Q²`. -/
+/-- Along a surjective homomorphism of local rings $`\pi : Q \to A`, an element {lean}`a` maps into
+$`\mathfrak{m}_A^2` if and only if it lies in $`\ker \pi + \mathfrak{m}_Q^2`. -/
 theorem apply_mem_maximalIdeal_sq_iff {π : Q →+* A} (hπ : Function.Surjective π) (a : Q) :
     π a ∈ maximalIdeal A ^ 2 ↔ a ∈ RingHom.ker π ⊔ maximalIdeal Q ^ 2 := by
   rw [← map_maximalIdeal_of_surjective π hπ, ← Ideal.map_pow, ← Ideal.mem_comap,
     Ideal.comap_map_of_surjective' _ hπ, sup_comm]
 
-/-- Along a surjective homomorphism of local rings `π : Q → A` with `ker π ≤ 𝔪_Q²`, the maximal
-ideal of `A` is not principal as soon as no single element of `𝔪_Q` spans `𝔪_Q` modulo `𝔪_Q²`:
-a generator `π z` of `𝔪_A` would give `𝔪_Q ≤ (z) + ker π ≤ (z) + 𝔪_Q²`. -/
+/-- Along a surjective homomorphism of local rings $`\pi : Q \to A` with
+$`\ker \pi \le \mathfrak{m}_Q^2`, the maximal ideal of {lean}`A` is not principal as soon as no
+single element of $`\mathfrak{m}_Q` spans $`\mathfrak{m}_Q` modulo $`\mathfrak{m}_Q^2`: a generator
+$`\pi z` of $`\mathfrak{m}_A` would give
+$`\mathfrak{m}_Q \le (z) + \ker \pi \le (z) + \mathfrak{m}_Q^2`. -/
 theorem not_isPrincipal_maximalIdeal_of_ker_le_sq {π : Q →+* A} (hπ : Function.Surjective π)
     (hker : RingHom.ker π ≤ maximalIdeal Q ^ 2)
     (h : ∀ z ∈ maximalIdeal Q, ¬ maximalIdeal Q ≤ Ideal.span {z} ⊔ maximalIdeal Q ^ 2) :
@@ -84,8 +92,8 @@ theorem not_isPrincipal_maximalIdeal_of_ker_le_sq {π : Q →+* A} (hπ : Functi
     _ ≤ Ideal.span {z} ⊔ maximalIdeal Q ^ 2 := sup_le_sup_left hker _
 
 omit [IsLocalRing A] in
-/-- If the maximal ideal of `Q` is `J + (yⱼ)`, then the images of the `yⱼ` generate the maximal
-ideal of the local ring `Q ⧸ J`. -/
+/-- If the maximal ideal of {lean}`Q` is $`J + (y_j)`, then the images of the $`y_j` generate the
+maximal ideal of the local ring $`Q / J`. -/
 theorem maximalIdeal_quotient_eq_span_range {κ : Type*} {J : Ideal Q} [IsLocalRing (Q ⧸ J)]
     {y : κ → Q} (h : maximalIdeal Q = J ⊔ Ideal.span (Set.range y)) :
     maximalIdeal (Q ⧸ J) = Ideal.span (Set.range (Ideal.Quotient.mk J ∘ y)) := by
@@ -93,19 +101,20 @@ theorem maximalIdeal_quotient_eq_span_range {κ : Type*} {J : Ideal Q} [IsLocalR
     Ideal.map_quotient_self, bot_sup_eq, Ideal.map_span, Set.range_comp]
 
 omit [IsLocalRing A] in
-/-- If the maximal ideal of `Q` is generated by `ϖ`, then the maximal ideal of the local ring
-`Q ⧸ J` is generated by the image of `ϖ`. -/
+/-- If the maximal ideal of {lean}`Q` is generated by {lean}`ϖ`, then the maximal ideal of the local
+ring $`Q / J` is generated by the image of {lean}`ϖ`. -/
 theorem maximalIdeal_quotient_eq_span_singleton {J : Ideal Q} [IsLocalRing (Q ⧸ J)] {ϖ : Q}
     (h : maximalIdeal Q = Ideal.span {ϖ}) :
     maximalIdeal (Q ⧸ J) = Ideal.span {Ideal.Quotient.mk J ϖ} := by
   rw [← map_maximalIdeal_of_surjective _ Ideal.Quotient.mk_surjective, h, Ideal.map_span,
     Set.image_singleton]
 
-/-- **Lifts of a basis of the cotangent space of a quotient.** Let `π : Q → A` be a surjective
-homomorphism of local rings, where `𝔪_Q` is finitely generated. Then there are lifts
-`y : Fin e → Q` of a basis of `𝔪_A / 𝔪_A²`, where `e` is its dimension. They lie in `𝔪_Q`, span
-`𝔪_Q` modulo `ker π + 𝔪_Q²`, and are linearly independent modulo it: a combination `∑ cⱼ yⱼ` lies
-in `ker π + 𝔪_Q²` only if every `cⱼ ∈ 𝔪_Q`. -/
+/-- *Lifts of a basis of the cotangent space of a quotient.* Let $`\pi : Q \to A` be a surjective
+homomorphism of local rings, where $`\mathfrak{m}_Q` is finitely generated. Then there are lifts
+$`y : \operatorname{Fin}(e) \to Q` of a basis of $`\mathfrak{m}_A / \mathfrak{m}_A^2`, where $`e` is
+its dimension. They lie in $`\mathfrak{m}_Q`, span $`\mathfrak{m}_Q` modulo
+$`\ker \pi + \mathfrak{m}_Q^2`, and are linearly independent modulo it: a combination
+$`\sum c_j y_j` lies in $`\ker \pi + \mathfrak{m}_Q^2` only if every $`c_j \in \mathfrak{m}_Q`. -/
 theorem exists_lift_finBasis_cotangentSpace (hfg : (maximalIdeal Q).FG) {π : Q →+* A}
     (hπ : Function.Surjective π) :
     ∃ y : Fin (finrank (ResidueField A) (CotangentSpace A)) → Q,
@@ -183,8 +192,8 @@ open _root_.IsLocalRing
 variable {R S : Type*} [CommRing R] [CommRing S] [IsLocalRing S] [Algebra R S]
   [IsLocalHom (algebraMap R S)]
 
-/-- For a local homomorphism `R → S` to a local ring and an ideal `J` of `R`, the induced
-homomorphism `R ⧸ J → S ⧸ J S` is local. The ring `R` need not be local. -/
+/-- For a local homomorphism $`R \to S` to a local ring and an ideal {lean}`J` of {lean}`R`, the
+induced homomorphism $`R / J \to S / J S` is local. The ring {lean}`R` need not be local. -/
 instance isLocalHom_algebraMap_quotient_map_quotient (J : Ideal R) :
     IsLocalHom (algebraMap (R ⧸ J) (S ⧸ J.map (algebraMap R S))) := by
   refine ⟨fun a ha ↦ ?_⟩
@@ -210,12 +219,13 @@ open _root_.IsLocalRing Module
 variable {R S : Type*} [CommRing R] [IsLocalRing R] [CommRing S] [IsLocalRing S] [Algebra R S]
   [IsLocalHom (algebraMap R S)]
 
-/-- **Residue degree of a finite free extension in which the maximal ideal stays maximal.** If
-`S` is a finite free extension of the local ring `R` and the maximal ideal of `R` generates the
-maximal ideal of `S`, then the residue field extension has degree `[S : R]`.
+/-- *Residue degree of a finite free extension in which the maximal ideal stays maximal.* If
+{lean}`S` is a finite free extension of the local ring {lean}`R` and the maximal ideal of {lean}`R`
+generates the maximal ideal of {lean}`S`, then the residue field extension has degree $`[S : R]`.
 
-The proof is adapted from that of Mathlib's `IsLocalRing.finrank_eq_finrank_residueField`, the
-étale special case, and goes through Mathlib's `IsLocalRing.finrank_quotient_map`. -/
+The proof is adapted from that of Mathlib's
+{name (scope := "Mathlib.RingTheory.LocalRing.Etale")}`IsLocalRing.finrank_eq_finrank_residueField`,
+the étale special case, and goes through Mathlib's {name}`IsLocalRing.finrank_quotient_map`. -/
 theorem finrank_residueField_eq_finrank [Module.Free R S] [Module.Finite R S]
     (h : (maximalIdeal R).map (algebraMap R S) = maximalIdeal S) :
     finrank (ResidueField R) (ResidueField S) = finrank R S := by
@@ -248,9 +258,9 @@ instance isLocalRing_quotient_maximalIdeal_pow (n : ℕ) :
     IsLocalRing (R ⧸ maximalIdeal R ^ (n + 1)) :=
   .of_surjective' _ Ideal.Quotient.mk_surjective
 
-/-- A local homomorphism from a local ring `R` to an Artinian local ring kills a power of the
-maximal ideal of `R`, as the maximal ideal of the target is nilpotent. So it factors through a
-truncation `R ⧸ 𝔪_R ^ (n + 1)`. -/
+/-- A local homomorphism from a local ring {lean}`R` to an Artinian local ring kills a power of the
+maximal ideal of {lean}`R`, as the maximal ideal of the target is nilpotent. So it factors through a
+truncation $`R / \mathfrak{m}_R^{n + 1}`. -/
 theorem exists_maximalIdeal_pow_le_ker {S : Type*} [CommRing S] [IsLocalRing S] [IsArtinianRing S]
     (f : R →+* S) [IsLocalHom f] : ∃ n, maximalIdeal R ^ (n + 1) ≤ RingHom.ker f := by
   obtain ⟨n, hn⟩ : IsNilpotent (maximalIdeal S) := by

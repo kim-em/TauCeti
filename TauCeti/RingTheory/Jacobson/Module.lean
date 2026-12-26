@@ -7,19 +7,24 @@ module
 
 public import Mathlib.Order.Radical
 public import Mathlib.RingTheory.Jacobson.Radical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The radical of a module is the radical of its submodule lattice
 
-`Module.jacobson R M` is defined as the infimum of the maximal submodules of `M`, and
-`Order.radical` of a lattice is defined as the infimum of its coatoms. For the lattice
-`Submodule R M` these are the same infimum, but Mathlib defines the two independently and states no
-lemma connecting them. This file supplies that bridge, which makes the general `Order.radical` API
-— notably `Order.radical_nongenerating` — available for `Module.jacobson`.
+{name}`Module.jacobson` of the ring $`R` and the module $`M` is defined as the infimum of the
+maximal submodules of $`M`, and {name}`Order.radical` of a lattice is defined as the infimum of its
+coatoms. For the lattice {name}`Submodule` of the ring $`R` and the module $`M` these are the same
+infimum, but Mathlib defines the two independently and states no lemma connecting them. This file
+supplies that bridge, which makes the general {name}`Order.radical` API — notably
+{name}`Order.radical_nongenerating` — available for {name}`Module.jacobson`.
 
 ## Main results
 
-* `TauCeti.Module.jacobson_eq_radical`: `Module.jacobson R M = Order.radical (Submodule R M)`.
+* {forward}`TauCeti.Module.jacobson_eq_radical`: {name}`Module.jacobson` of $`R` and $`M` equals
+  {name}`Order.radical` of the lattice {name}`Submodule` of $`R` and $`M`.
 -/
 
 public section

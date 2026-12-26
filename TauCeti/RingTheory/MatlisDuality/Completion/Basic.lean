@@ -10,47 +10,63 @@ public import TauCeti.RingTheory.MatlisDuality.Completion.Envelope
 import TauCeti.Algebra.Module.Dual.Bidual
 import TauCeti.RingTheory.AdicCompletion.Small
 import TauCeti.RingTheory.Artinian.LocalRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # General Matlis duality over the completion
 
-Let `R` be a commutative Noetherian local ring with maximal ideal `𝔪`, residue field `κ`, and
-`𝔪`-adic completion `R̂`, and let `ι : κ →ₗ[R] E` be an injective envelope of `κ` with `E : Type v`
-and `[Small.{v} R]`. This file establishes the general Matlis duality between Artinian `R`-modules
-and finitely generated `R̂`-modules without assuming that `R` is complete or that `κ` is finite.
+Let $`R` be a commutative Noetherian local ring with maximal ideal $`\mathfrak{m}`, residue field
+$`\kappa`, and $`\mathfrak{m}`-adic completion $`\hat{R}`, and let $`\iota`, an $`R`-linear map from
+$`\kappa` to $`E`, be an injective envelope of $`\kappa` with {forward_lean}`(E : Type v)` and
+{forward_lean}`[Small.{v} R]`. This file establishes the general Matlis duality between Artinian
+$`R`-modules and finitely generated $`\hat{R}`-modules without assuming that $`R` is complete or
+that $`\kappa` is finite.
 
-Over an arbitrary Noetherian local ring `R`, the canonical `R̂`-module structure on `E` makes `E`
-an injective envelope of the residue field of `R̂` (`TauCeti.IsInjectiveEnvelope.adicCompletion`,
-in `TauCeti/RingTheory/MatlisDuality/Completion/Envelope.lean`, under `[Small.{v} R]`). Applying
-complete Matlis duality over `R̂` and the identification of `R`-linear and `R̂`-linear maps on
-`𝔪`-power-torsion modules then yields the anti-equivalence between Artinian `R`-modules and finite
-`R̂`-modules, and identifies the double Matlis dual `Hom_R(Hom_R(N, E), E)` of any finite
-`R`-module `N` with its `𝔪`-adic completion `AdicCompletion 𝔪 N`
-(`TauCeti.IsInjectiveEnvelope.adicCompletionEquivBidualOfFinite`).
+Over an arbitrary Noetherian local ring $`R`, the canonical $`\hat{R}`-module structure on $`E`
+makes $`E` an injective envelope of the residue field of $`\hat{R}`
+({name}`TauCeti.IsInjectiveEnvelope.adicCompletion`, in
+{module}`TauCeti.RingTheory.MatlisDuality.Completion.Envelope`, under
+{forward_lean}`[Small.{v} R]`). Applying complete Matlis duality over $`\hat{R}` and the
+identification of $`R`-linear and $`\hat{R}`-linear maps on $`\mathfrak{m}`-power-torsion modules
+then yields the anti-equivalence between Artinian $`R`-modules and finite $`\hat{R}`-modules, and
+identifies the double Matlis dual $`\operatorname{Hom}_R(\operatorname{Hom}_R(N, E), E)` of any
+finite $`R`-module $`N` with its $`\mathfrak{m}`-adic completion
+$`\operatorname{AdicCompletion}(\mathfrak{m}, N)`
+({forward}`TauCeti.IsInjectiveEnvelope.adicCompletionEquivBidualOfFinite`).
 
-The bundled categorical functors `matlisDualAdicCompletion` and `matlisDualOfAdicCompletion` live
-in `TauCeti/Algebra/Category/ModuleCat/MatlisDuality/Completion.lean` and do not require
-`[Small.{v} R]`, whereas their exactness (`PreservesFiniteColimits`, `PreservesHomology`) and the
-restricted anti-equivalence `TauCeti.IsInjectiveEnvelope.adicCompletionMatlisDuality` require
-`[Small.{v} R]`.
+The bundled categorical functors
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.MatlisDuality.Completion")}`TauCeti.IsInjectiveEnvelope.matlisDualAdicCompletion`
+and
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.MatlisDuality.Completion")}`TauCeti.IsInjectiveEnvelope.matlisDualOfAdicCompletion`
+live in {module -checked}`TauCeti.Algebra.Category.ModuleCat.MatlisDuality.Completion` and do not
+require {forward_lean}`[Small.{v} R]`, whereas their exactness
+({name}`CategoryTheory.Limits.PreservesFiniteColimits`,
+{name (scope := "Mathlib.Algebra.Homology.ShortComplex.PreservesHomology")}`CategoryTheory.Functor.PreservesHomology`)
+and the restricted anti-equivalence
+{name (scope := "TauCeti.Algebra.Category.ModuleCat.MatlisDuality.Completion")}`TauCeti.IsInjectiveEnvelope.adicCompletionMatlisDuality`
+require {forward_lean}`[Small.{v} R]`.
 
 ## Main results
 
-Assuming `[Small.{v} R]` for `E : Type v`:
+Assuming {forward_lean}`[Small.{v} R]` for {forward_lean}`(E : Type v)`:
 
-* `TauCeti.IsInjectiveEnvelope.isArtinian_adicCompletion_linearMap_of_finite`,
-  `TauCeti.IsInjectiveEnvelope.isArtinian_adicCompletion_linearMap_iff_finite`,
-  `TauCeti.IsInjectiveEnvelope.evalEquivAdicCompletionOfIsArtinian`, and
-  `TauCeti.IsInjectiveEnvelope.evalEquivOfFiniteAdicCompletion`: Matlis duality between Artinian
-  `R`-modules and finite `R̂`-modules over any Noetherian local ring.
-* `TauCeti.IsInjectiveEnvelope.adicCompletionEquivBidualOfFinite`: for any finite `R`-module `N`,
-  `AdicCompletion 𝔪 N ≃ₗ[R̂] Hom_R(Hom_R(N, E), E)`, intertwining `AdicCompletion.of` with
-  evaluation and `AdicCompletion.map` with double precomposition.
+* {forward}`TauCeti.IsInjectiveEnvelope.isArtinian_adicCompletion_linearMap_of_finite`,
+  {forward}`TauCeti.IsInjectiveEnvelope.isArtinian_adicCompletion_linearMap_iff_finite`,
+  {forward}`TauCeti.IsInjectiveEnvelope.evalEquivAdicCompletionOfIsArtinian`, and
+  {forward}`TauCeti.IsInjectiveEnvelope.evalEquivOfFiniteAdicCompletion`: Matlis duality between
+  Artinian $`R`-modules and finite $`\hat{R}`-modules over any Noetherian local ring.
+* {forward}`TauCeti.IsInjectiveEnvelope.adicCompletionEquivBidualOfFinite`: for any finite
+  $`R`-module $`N`,
+  $`\operatorname{AdicCompletion}(\mathfrak{m}, N) \simeq_{\hat{R}} \operatorname{Hom}_R(\operatorname{Hom}_R(N, E), E)`,
+  intertwining {name}`AdicCompletion.of` with evaluation and {name}`AdicCompletion.map` with double
+  precomposition.
 
 ## References
 
 * The Stacks Project, Proposition 47.7.8 and Remark 47.7.9, Tags 08Z9 and 0EGL.
-* W. Bruns, J. Herzog, *Cohen–Macaulay rings*, Theorem 3.2.13.
+* W. Bruns, J. Herzog, _Cohen–Macaulay rings_, Theorem 3.2.13.
 -/
 
 public section
@@ -75,10 +91,10 @@ section CompletionDuality
 
 variable [Small.{v} R]
 
-/-! ### General Matlis duality between Artinian `R`-modules and finite `R̂`-modules -/
+/-! ### General Matlis duality between Artinian $`R`-modules and finite $`\hat{R}`-modules -/
 
-/-- The Matlis dual `Hom_{R̂}(N, E)` of any finitely generated `R̂`-module is an Artinian
-`R`-module. -/
+/-- The Matlis dual $`\operatorname{Hom}_{\hat{R}}(N, E)` of any finitely generated
+$`\hat{R}`-module is an Artinian {lean}`R`-module. -/
 theorem isArtinian_adicCompletion_linearMap_of_finite (N : Type w) [AddCommGroup N]
     [Module (_root_.AdicCompletion (maximalIdeal R) R) N]
     [Module.Finite (_root_.AdicCompletion (maximalIdeal R) R) N] :
@@ -89,8 +105,9 @@ theorem isArtinian_adicCompletion_linearMap_of_finite (N : Type w) [AddCommGroup
   exact TauCeti.isArtinian_linearMap_of_finite (R := R)
     (S := _root_.AdicCompletion (maximalIdeal R) R) N
 
-/-- Over any Noetherian local ring `R`, the Matlis dual `Hom_{R̂}(N, E)` of an `R̂`-module `N` is
-Artinian over `R` iff `N` is finitely generated over `R̂`. -/
+/-- Over any Noetherian local ring {lean}`R`, the Matlis dual $`\operatorname{Hom}_{\hat{R}}(N, E)`
+of an $`\hat{R}`-module {lean}`N` is Artinian over {lean}`R` iff {lean}`N` is finitely generated
+over $`\hat{R}`. -/
 theorem isArtinian_adicCompletion_linearMap_iff_finite (N : Type w) [AddCommGroup N]
     [Module (_root_.AdicCompletion (maximalIdeal R) R) N] :
     letI := AdicCompletion.torsionModule hι.mem_primaryComponent
@@ -103,9 +120,9 @@ theorem isArtinian_adicCompletion_linearMap_iff_finite (N : Type w) [AddCommGrou
     isArtinian_of_tower R inferInstance
   exact (hι.adicCompletion.finite_iff_isArtinian_linearMap N).mpr this
 
-/-- **General Matlis biduality for Artinian `R`-modules**: over any Noetherian local ring `R`
-(assuming `[Small.{v} R]` for `E : Type v`), evaluation identifies an Artinian `R`-module `M` with
-`Hom_{R̂}(Hom_R(M, E), E)`. -/
+/-- *General Matlis biduality for Artinian {lean}`R`-modules*: over any Noetherian local ring
+{lean}`R` (assuming {lean}`[Small.{v} R]` for {lean}`E : Type v`), evaluation identifies an Artinian
+{lean}`R`-module {lean}`M` with $`\operatorname{Hom}_{\hat{R}}(\operatorname{Hom}_R(M, E), E)`. -/
 def evalEquivAdicCompletionOfIsArtinian (M : Type w) [AddCommGroup M] [Module R M]
     [IsArtinian R M] :
     letI := AdicCompletion.torsionModule hι.mem_primaryComponent
@@ -144,9 +161,10 @@ theorem evalEquivAdicCompletionOfIsArtinian_symm_apply_apply (M : Type w) [AddCo
     congrArg (fun ψ : (M →ₗ[R] E) →ₗ[_root_.AdicCompletion (maximalIdeal R) R] E ↦ ψ f)
       ((hι.evalEquivAdicCompletionOfIsArtinian M).apply_symm_apply φ)
 
-/-- **General Matlis biduality for finite `R̂`-modules**: over any Noetherian local ring `R`
-(assuming `[Small.{v} R]` for `E : Type v`), evaluation identifies a finitely generated `R̂`-module
-`N` with `Hom_R(Hom_{R̂}(N, E), E)`. -/
+/-- *General Matlis biduality for finite $`\hat{R}`-modules*: over any Noetherian local ring
+{lean}`R` (assuming {lean}`[Small.{v} R]` for {lean}`E : Type v`), evaluation identifies a finitely
+generated $`\hat{R}`-module {lean}`N` with
+$`\operatorname{Hom}_R(\operatorname{Hom}_{\hat{R}}(N, E), E)`. -/
 def evalEquivOfFiniteAdicCompletion (N : Type w) [AddCommGroup N]
     [Module (_root_.AdicCompletion (maximalIdeal R) R) N]
     [Module.Finite (_root_.AdicCompletion (maximalIdeal R) R) N] :
@@ -183,8 +201,8 @@ theorem evalEquivOfFiniteAdicCompletion_symm_apply_apply (N : Type w) [AddCommGr
     congrArg (fun ψ : (N →ₗ[_root_.AdicCompletion (maximalIdeal R) R] E) →ₗ[R] E ↦ ψ f)
       ((hι.evalEquivOfFiniteAdicCompletion N).apply_symm_apply φ)
 
-/-- Over any Noetherian local ring, `Hom_R(-, E)` is bijective on morphisms into an Artinian
-`R`-module, valued in `R̂`-linear maps between Matlis duals. -/
+/-- Over any Noetherian local ring, $`\operatorname{Hom}_R(-, E)` is bijective on morphisms into an
+Artinian {lean}`R`-module, valued in $`\hat{R}`-linear maps between Matlis duals. -/
 theorem bijective_lcomp_adicCompletion_of_isArtinian (M : Type w) [AddCommGroup M] [Module R M]
     (N : Type z) [AddCommGroup N] [Module R N] [IsArtinian R N] :
     letI := AdicCompletion.torsionModule hι.mem_primaryComponent
@@ -195,8 +213,8 @@ theorem bijective_lcomp_adicCompletion_of_isArtinian (M : Type w) [AddCommGroup 
     (hι.evalEquivAdicCompletionOfIsArtinian N)
     (hι.evalEquivAdicCompletionOfIsArtinian_apply_apply N)
 
-/-- Over any Noetherian local ring, `Hom_{R̂}(-, E)` is bijective on morphisms into a finite
-`R̂`-module, valued in `R`-linear maps between Matlis duals. -/
+/-- Over any Noetherian local ring, $`\operatorname{Hom}_{\hat{R}}(-, E)` is bijective on morphisms
+into a finite $`\hat{R}`-module, valued in {lean}`R`-linear maps between Matlis duals. -/
 theorem bijective_lcomp_of_finite_adicCompletion (M : Type w) [AddCommGroup M]
     [Module (_root_.AdicCompletion (maximalIdeal R) R) M]
     (N : Type z) [AddCommGroup N] [Module (_root_.AdicCompletion (maximalIdeal R) R) N]
@@ -210,10 +228,12 @@ theorem bijective_lcomp_of_finite_adicCompletion (M : Type w) [AddCommGroup M]
 
 /-! ### Double Matlis dual of a finite module as its completion -/
 
-/-- **The double Matlis dual of a finite module is its `𝔪`-adic completion.** For any finitely
-generated module `N` over a Noetherian local ring `R` (assuming `[Small.{v} R]` for `E : Type v`),
-there is a canonical `R̂`-linear isomorphism `AdicCompletion 𝔪 N ≃ₗ[R̂] Hom_R(Hom_R(N, E), E)`
-intertwining `AdicCompletion.of` with evaluation (`adicCompletionEquivBidualOfFinite_of`). -/
+/-- *The double Matlis dual of a finite module is its $`\mathfrak{m}`-adic completion.* For any
+finitely generated module {lean}`N` over a Noetherian local ring {lean}`R` (assuming
+{lean}`[Small.{v} R]` for {lean}`E : Type v`), there is a canonical $`\hat{R}`-linear isomorphism
+$`\operatorname{AdicCompletion}(\mathfrak{m}, N) \simeq_{\hat{R}} \operatorname{Hom}_R(\operatorname{Hom}_R(N, E), E)`
+intertwining {name}`AdicCompletion.of` with evaluation
+({forward}`adicCompletionEquivBidualOfFinite_of`). -/
 def adicCompletionEquivBidualOfFinite (N : Type w) [AddCommGroup N] [Module R N]
     [Module.Finite R N] :
     letI := AdicCompletion.torsionModule hι.mem_primaryComponent
@@ -225,8 +245,8 @@ def adicCompletionEquivBidualOfFinite (N : Type w) [AddCommGroup N] [Module R N]
   exact (hι.evalEquivOfFiniteAdicCompletion (_root_.AdicCompletion (maximalIdeal R) N)).trans
     (eLift.symm.congrLeft E (_root_.AdicCompletion (maximalIdeal R) R))
 
-/-- Evaluation of `adicCompletionEquivBidualOfFinite` applies the canonical lift of `f` to the
-completed element. -/
+/-- Evaluation of {name}`adicCompletionEquivBidualOfFinite` applies the canonical lift of {lean}`f`
+to the completed element. -/
 @[simp]
 theorem adicCompletionEquivBidualOfFinite_apply_apply (N : Type w) [AddCommGroup N] [Module R N]
     [Module.Finite R N] (y : _root_.AdicCompletion (maximalIdeal R) N) (f : N →ₗ[R] E) :
@@ -235,8 +255,9 @@ theorem adicCompletionEquivBidualOfFinite_apply_apply (N : Type w) [AddCommGroup
   let := AdicCompletion.torsionModule hι.mem_primaryComponent
   simp [adicCompletionEquivBidualOfFinite]
 
-/-- On the image of `N` in `AdicCompletion 𝔪 N`, `adicCompletionEquivBidualOfFinite` agrees with
-the Matlis evaluation map `LinearMap.applyₗ`. -/
+/-- On the image of {lean}`N` in $`\operatorname{AdicCompletion}(\mathfrak{m}, N)`,
+{name}`adicCompletionEquivBidualOfFinite` agrees with the Matlis evaluation map
+{name}`LinearMap.applyₗ`. -/
 @[simp]
 theorem adicCompletionEquivBidualOfFinite_of (N : Type w) [AddCommGroup N] [Module R N]
     [Module.Finite R N] (x : N) :
@@ -245,8 +266,8 @@ theorem adicCompletionEquivBidualOfFinite_of (N : Type w) [AddCommGroup N] [Modu
   ext f
   simp
 
-/-- The inverse of `adicCompletionEquivBidualOfFinite` sends the evaluation functional `applyₗ x`
-to `AdicCompletion.of 𝔪 N x`. -/
+/-- The inverse of {name}`adicCompletionEquivBidualOfFinite` sends the evaluation functional
+{lean}`(applyₗ x : (N →ₗ[R] E) →ₗ[R] E)` to $`\operatorname{of}(\mathfrak{m}, N, x)`. -/
 @[simp]
 theorem adicCompletionEquivBidualOfFinite_symm_applyₗ (N : Type w) [AddCommGroup N] [Module R N]
     [Module.Finite R N] (x : N) :
@@ -265,7 +286,7 @@ theorem adicCompletionEquivBidualOfFinite_symm_apply_apply (N : Type w) [AddComm
     congrArg (fun ψ : (N →ₗ[R] E) →ₗ[R] E ↦ ψ f)
       ((hι.adicCompletionEquivBidualOfFinite N).apply_symm_apply φ)
 
-/-- `adicCompletionEquivBidualOfFinite` intertwines `AdicCompletion.map` with double
+/-- {name}`adicCompletionEquivBidualOfFinite` intertwines {name}`AdicCompletion.map` with double
 precomposition. -/
 @[simp]
 theorem adicCompletionEquivBidualOfFinite_map {M : Type w} [AddCommGroup M] [Module R M]

@@ -10,42 +10,50 @@ import Mathlib.Algebra.Module.Torsion.Basic
 import Mathlib.RingTheory.Ideal.Quotient.Basic
 import TauCeti.RingTheory.Length
 import TauCeti.RingTheory.Length.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Length bounds from linear relations modulo a maximal ideal
 
-Let `R` be a commutative ring, `P` a maximal ideal of `R`, and `M` an `R`-module. If `P`
-annihilates `M` and every `m + 1` elements of `M` satisfy an `R`-linear relation with at least one
-coefficient outside `P`, then `M` has `R`-length at most `m`
-(`TauCeti.length_le_of_forall_linear_relation`): `M` is a vector space over the residue field
-`R ⧸ P`, and any such relation witnesses linear dependence over `R ⧸ P`.
+Let $`R` be a commutative ring, $`P` a maximal ideal of $`R`, and $`M` an $`R`-module. If $`P`
+annihilates $`M` and every $`m + 1` elements of $`M` satisfy an $`R`-linear relation with at least
+one coefficient outside $`P`, then $`M` has $`R`-length at most $`m`
+({forward}`TauCeti.length_le_of_forall_linear_relation`): $`M` is a vector space over the residue
+field $`R / P`, and any such relation witnesses linear dependence over $`R / P`.
 
-For a principal maximal ideal `(ϖ)` and submodules `L, L'` of `M` with `ϖ ^ t • L ≤ L'`, filtering
-`L` by the `ϖ`-torsion layers `{x ∈ L | ϖ • x ∈ L'}` and iterating the single-layer bound gives
-`Module.length R (↥L ⧸ L'.comap L.subtype) ≤ t * m` whenever every `m + 1` elements of `L` mapped
-into `L'` by `ϖ` satisfy a relation modulo `L'` with a coefficient outside `(ϖ)`
-(`TauCeti.length_quotient_comap_subtype_le_mul_of_pow_smul_mem`).
+For a principal maximal ideal $`(\varpi)` and submodules $`L, L'` of $`M` with
+$`\varpi^t \cdot L \le L'`, filtering $`L` by the $`\varpi`-torsion layers
+$`\{x \in L \mid \varpi \cdot x \in L'\}` and iterating the single-layer bound gives
+$`\operatorname{length}_R(L / (L' \cap L)) \le t \cdot m` whenever every $`m + 1` elements of $`L`
+mapped into $`L'` by $`\varpi` satisfy a relation modulo $`L'` with a coefficient outside
+$`(\varpi)` ({forward}`TauCeti.length_quotient_comap_subtype_le_mul_of_pow_smul_mem`).
 
 ## Main results
 
-* `TauCeti.length_le_of_forall_linear_relation`: length bound for a module annihilated by a maximal
-  ideal `P`.
-* `TauCeti.length_quotient_comap_subtype_le_of_forall_linear_relation`: relative length bound for a
-  quotient `T ⧸ (T ⊓ L')` annihilated by a maximal ideal `P`.
-* `TauCeti.length_quotient_comap_subtype_le_mul_of_pow_smul_mem`: iterated relative length bound
-  when `ϖ ^ t • L ≤ L'` for a principal maximal ideal `(ϖ)`.
-* `TauCeti.length_le_mul_of_pow_smul_eq_zero`: ambient-module specialization for a module killed
-  by `ϖ ^ t`.
+* {forward}`TauCeti.length_le_of_forall_linear_relation`: length bound for a module annihilated by a
+  maximal ideal $`P`.
+* {forward}`TauCeti.length_quotient_comap_subtype_le_of_forall_linear_relation`: relative length
+  bound for a quotient $`T / (T \sqcap L')` annihilated by a maximal ideal $`P`.
+* {forward}`TauCeti.length_quotient_comap_subtype_le_mul_of_pow_smul_mem`: iterated relative length
+  bound when $`\varpi^t \cdot L \le L'` for a principal maximal ideal $`(\varpi)`.
+* {forward}`TauCeti.length_le_mul_of_pow_smul_eq_zero`: ambient-module specialization for a module
+  killed by $`\varpi^t`.
 
 ## References
 
-* The shorter formal proof of the Riemann hypothesis for Dirichlet `L`-functions,
-  <https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh>
-  (Apache 2.0): `New.Lift.relLength_le_of_prime_smul_mem` and `New.Lift.relLength_le_of_relations`
-  in `src/Lib/General/Algebra/FittingIdealsAndLengths.lean` (used in
-  `src/New/Congruences/Lifting/FewLowJumps.lean`), generalized here from `ℤ_[p]` and coefficient
-  `a j = 1` to an arbitrary commutative ring, a maximal ideal `P` (or principal maximal ideal
-  `(ϖ)`), and any coefficient outside `P`.
+* The shorter formal proof of the Riemann hypothesis for Dirichlet $`L`-functions,
+  {url}`https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh`
+  (Apache 2.0): the source's single-layer relative-length bound (for the prime acting into the
+  submodule) and the source's relative-length bound from relations in
+  [src/Lib/General/Algebra/FittingIdealsAndLengths.lean][FittingIdealsAndLengths] (used in
+  [src/New/Congruences/Lifting/FewLowJumps.lean][FewLowJumps]), generalized here from
+  $`\mathbb{Z}_p` and coefficient $`a(j) = 1` to an arbitrary commutative ring, a maximal ideal $`P`
+  (or principal maximal ideal $`(\varpi)`), and any coefficient outside $`P`.
+
+[FittingIdealsAndLengths]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Algebra/FittingIdealsAndLengths.lean
+[FewLowJumps]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/Lifting/FewLowJumps.lean
 -/
 
 public section
@@ -56,8 +64,9 @@ section MaximalIdeal
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- If a maximal ideal `P` annihilates `M` and every `m + 1` elements of `M` satisfy an `R`-linear
-relation with at least one coefficient outside `P`, then `M` has `R`-length at most `m`. -/
+/-- If a maximal ideal {lean}`P` annihilates {lean}`M` and every $`m + 1` elements of {lean}`M`
+satisfy an {lean}`R`-linear relation with at least one coefficient outside {lean}`P`, then {lean}`M`
+has {lean}`R`-length at most {lean}`m`. -/
 theorem length_le_of_forall_linear_relation {P : Ideal R} [P.IsMaximal] {m : ℕ}
     (hP : ∀ r ∈ P, ∀ x : M, r • x = 0)
     (hrel : ∀ x : Fin (m + 1) → M,
@@ -79,9 +88,10 @@ theorem length_le_of_forall_linear_relation {P : Ideal R} [P.IsMaximal] {m : ℕ
     Fintype.linearIndependent_iff.1 hindep (fun i ↦ Ideal.Quotient.mk P (a i)) hcomb j
   exact haj (Ideal.Quotient.eq_zero_iff_mem.1 hzero)
 
-/-- If a maximal ideal `P` maps a submodule `T` into `L'` and every `m + 1` elements of `T` have an
-`R`-linear combination in `L'` with at least one coefficient outside `P`, then the relative length
-of `T` modulo `L'` is at most `m`. -/
+/-- If a maximal ideal {lean}`P` maps a submodule {lean}`T` into {lean}`L'` and every $`m + 1`
+elements of {lean}`T` have an {lean}`R`-linear combination in {lean}`L'` with at least one
+coefficient outside {lean}`P`, then the relative length of {lean}`T` modulo {lean}`L'` is at most
+{lean}`m`. -/
 theorem length_quotient_comap_subtype_le_of_forall_linear_relation {P : Ideal R} [P.IsMaximal]
     {T L' : Submodule R M} {m : ℕ}
     (hP : ∀ r ∈ P, ∀ x ∈ T, r • x ∈ L')
@@ -100,9 +110,10 @@ theorem length_quotient_comap_subtype_le_of_forall_linear_relation {P : Ideal R}
     Submodule.subtype_apply, Submodule.coe_sum]
   simp only [SetLike.val_smul, hsum]
 
-/-- Suppose `(ϖ)` is a principal maximal ideal and `ϖ ^ t • L ≤ L'`. If every `m + 1` elements of
-`L` mapped into `L'` by `ϖ` admit an `R`-linear combination in `L'` with at least one coefficient
-outside `(ϖ)`, then the relative length of `L` modulo `L'` is at most `t * m`. -/
+/-- Suppose $`(\varpi)` is a principal maximal ideal and $`\varpi^t \cdot L \le L'`. If every
+$`m + 1` elements of {lean}`L` mapped into {lean}`L'` by {lean}`ϖ` admit an {lean}`R`-linear
+combination in {lean}`L'` with at least one coefficient outside $`(\varpi)`, then the relative
+length of {lean}`L` modulo {lean}`L'` is at most $`t \cdot m`. -/
 theorem length_quotient_comap_subtype_le_mul_of_pow_smul_mem {ϖ : R}
     [(Ideal.span {ϖ}).IsMaximal] {L L' : Submodule R M} {t m : ℕ}
     (hkill : ∀ x ∈ L, ϖ ^ t • x ∈ L')
@@ -141,9 +152,10 @@ theorem length_quotient_comap_subtype_le_mul_of_pow_smul_mem {ϖ : R}
     _ ≤ t * m := mul_le_mul_right hbot _
     _ = ↑(t * m) := by rw [Nat.cast_mul]
 
-/-- Suppose `(ϖ)` is a principal maximal ideal and `ϖ ^ t` annihilates `M`. If every `m + 1`
-elements of `M` killed by `ϖ` satisfy an `R`-linear relation with at least one coefficient outside
-`(ϖ)`, then `M` has `R`-length at most `t * m`. -/
+/-- Suppose $`(\varpi)` is a principal maximal ideal and $`\varpi^t` annihilates {lean}`M`. If every
+$`m + 1` elements of {lean}`M` killed by {lean}`ϖ` satisfy an {lean}`R`-linear relation with at
+least one coefficient outside $`(\varpi)`, then {lean}`M` has {lean}`R`-length at most $`t \cdot m`.
+-/
 theorem length_le_mul_of_pow_smul_eq_zero {ϖ : R} [(Ideal.span {ϖ}).IsMaximal] {t m : ℕ}
     (hkill : ∀ x : M, ϖ ^ t • x = 0)
     (hrel : ∀ x : Fin (m + 1) → M, (∀ i, ϖ • x i = 0) →

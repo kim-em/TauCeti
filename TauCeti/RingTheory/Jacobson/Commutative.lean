@@ -9,24 +9,27 @@ public import Mathlib.RingTheory.HopkinsLevitzki
 public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 public import Mathlib.RingTheory.Noetherian.Nilpotent
 public import TauCeti.CategoryTheory.Preadditive.LeftPerfect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commutative semiperfect and perfect rings
 
-Over a commutative ring every idempotent is central, so a decomposition `1 = e₁ + ⋯ + eₙ` into
-orthogonal idempotents splits the ring itself as the product of the corners `eᵢR`
-(`CompleteOrthogonalIdempotents.ringEquivOfComm`). Combined with Lam's characterization of
+Over a commutative ring every idempotent is central, so a decomposition $`1 = e_1 + \cdots + e_n`
+into orthogonal idempotents splits the ring itself as the product of the corners $`e_iR`
+({name}`CompleteOrthogonalIdempotents.ringEquivOfComm`). Combined with Lam's characterization of
 semiperfect rings by orthogonal idempotents with local corners
-(`TauCeti.isSemiperfectRing_iff_exists_completeOrthogonalIdempotents_isLocalRing_corner`), this
-classifies the commutative semiperfect rings: they are exactly the finite products of local rings.
-Conversely local rings are semiperfect (`TauCeti.IsSemiperfectRing.of_isLocalRing`) and finite
-products of semiperfect rings are semiperfect (`TauCeti.IsSemiperfectRing.pi`).
+({name}`TauCeti.isSemiperfectRing_iff_exists_completeOrthogonalIdempotents_isLocalRing_corner`),
+this classifies the commutative semiperfect rings: they are exactly the finite products of local
+rings. Conversely local rings are semiperfect ({name}`TauCeti.IsSemiperfectRing.of_isLocalRing`) and
+finite products of semiperfect rings are semiperfect ({name}`TauCeti.IsSemiperfectRing.pi`).
 
 Since a left perfect ring is semiperfect, and left perfectness passes to quotient rings and to
-finite products (`TauCeti.IsLeftPerfectRing.pi`), the same decomposition classifies the commutative
-perfect rings: they are the finite products of local rings whose maximal ideals are T-nilpotent.
-For a commutative ring, left and right T-nilpotence agree, so these are the rings that are perfect
-on either side.
+finite products ({name}`TauCeti.IsLeftPerfectRing.pi`), the same decomposition classifies the
+commutative perfect rings: they are the finite products of local rings whose maximal ideals are
+T-nilpotent. For a commutative ring, left and right T-nilpotence agree, so these are the rings that
+are perfect on either side.
 
 Finally, a commutative Noetherian ring is perfect exactly when it is Artinian. An Artinian ring is
 semiprimary, hence perfect. Conversely, the radical of a perfect ring is nil, so it lies in the
@@ -35,18 +38,18 @@ Noetherian semiprimary ring is Artinian by the Hopkins–Levitzki theorem.
 
 ## Main results
 
-* `TauCeti.isSemiperfectRing_iff_exists_ringEquiv_pi`: a commutative ring is semiperfect if and
-  only if it is a finite product of local rings.
-* `TauCeti.isLeftPerfectRing_iff_isLeftTNilpotent_maximalIdeal`: a commutative local ring is perfect
-  if and only if its maximal ideal is T-nilpotent.
-* `TauCeti.isLeftPerfectRing_iff_exists_ringEquiv_pi`: a commutative ring is perfect if and only if
-  it is a finite product of local rings with T-nilpotent maximal ideals.
-* `TauCeti.isLeftPerfectRing_iff_isArtinianRing`: a commutative Noetherian ring is perfect if and
-  only if it is Artinian.
+* {forward}`TauCeti.isSemiperfectRing_iff_exists_ringEquiv_pi`: a commutative ring is semiperfect if
+  and only if it is a finite product of local rings.
+* {forward}`TauCeti.isLeftPerfectRing_iff_isLeftTNilpotent_maximalIdeal`: a commutative local ring
+  is perfect if and only if its maximal ideal is T-nilpotent.
+* {forward}`TauCeti.isLeftPerfectRing_iff_exists_ringEquiv_pi`: a commutative ring is perfect if and
+  only if it is a finite product of local rings with T-nilpotent maximal ideals.
+* {forward}`TauCeti.isLeftPerfectRing_iff_isArtinianRing`: a commutative Noetherian ring is perfect
+  if and only if it is Artinian.
 
 ## References
 
-* T. Y. Lam, *A First Course in Noncommutative Rings*, 1st ed., Graduate Texts in Mathematics 131,
+* T. Y. Lam, _A First Course in Noncommutative Rings_, 1st ed., Graduate Texts in Mathematics 131,
   Springer (1991): Theorem (23.11), p. 350, for semiperfect rings, and Theorem (23.24), p. 357,
   for perfect rings.
 -/
@@ -59,7 +62,7 @@ universe u
 
 variable {R : Type u} [CommRing R]
 
-/-- **Commutative semiperfect rings** (Lam (23.11)): a commutative ring is semiperfect if and only
+/-- *Commutative semiperfect rings* (Lam (23.11)): a commutative ring is semiperfect if and only
 if it is a finite product of local rings. -/
 theorem isSemiperfectRing_iff_exists_ringEquiv_pi :
     IsSemiperfectRing R ↔
@@ -77,7 +80,7 @@ theorem isLeftPerfectRing_iff_isLeftTNilpotent_maximalIdeal [IsLocalRing R] :
   rw [← IsLocalRing.ringJacobson_eq_maximalIdeal]
   exact ⟨fun h ↦ h.isLeftTNilpotent, fun h ↦ { isLeftTNilpotent := h }⟩
 
-/-- **Commutative perfect rings** (Lam (23.24)): a commutative ring is perfect if and only if it is
+/-- *Commutative perfect rings* (Lam (23.24)): a commutative ring is perfect if and only if it is
 a finite product of local rings whose maximal ideals are T-nilpotent. -/
 theorem isLeftPerfectRing_iff_exists_ringEquiv_pi :
     IsLeftPerfectRing R ↔
@@ -98,7 +101,7 @@ theorem isLeftPerfectRing_iff_exists_ringEquiv_pi :
       isLeftPerfectRing_iff_isLeftTNilpotent_maximalIdeal.mpr (hL i)
     exact e.symm.isLeftPerfectRing
 
-/-- **A commutative Noetherian ring is perfect if and only if it is Artinian.** -/
+/-- *A commutative Noetherian ring is perfect if and only if it is Artinian.* -/
 theorem isLeftPerfectRing_iff_isArtinianRing [IsNoetherianRing R] :
     IsLeftPerfectRing R ↔ IsArtinianRing R := by
   refine ⟨fun _ ↦ ?_, fun _ ↦ inferInstance⟩

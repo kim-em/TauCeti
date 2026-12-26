@@ -9,20 +9,23 @@ public import TauCeti.RingTheory.HahnSeries.TensorProduct
 public import TauCeti.RingTheory.LaurentSeries.Substitution.Basic
 public import TauCeti.RingTheory.LaurentSeries.ContinuousDual.HahnModule
 
+set_option doc.verso true
+
 /-!
 # Coordinate changes on module-valued Laurent series
 
-For a finite-dimensional coefficient space `V`, substitution on `V((t))` is scalar
-substitution on `K((t)) ⊗[K] V`, transported through the canonical comparison with
-`HahnModule ℤ K V`. Thus the construction is independent of a coefficient basis.
+For a finite-dimensional coefficient space $`V`, substitution on $`V((t))` is scalar substitution on
+$`K((t)) \otimes_{K} V`, transported through the canonical comparison with
+$`\operatorname{HahnModule}(\mathbb{Z}, K, V)`. Thus the construction is independent of a
+coefficient basis.
 
-The residue pairing with `V*((t)) dt` is coordinate invariant: both Laurent series are
+The residue pairing with $`V^*((t))\, dt` is coordinate invariant: both Laurent series are
 substituted, and the dual series is multiplied by the derivative of the new parameter.
 This Jacobian factor is essential to the interpretation of the continuous dual as one-forms.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §1.2.
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §1.2.
 -/
 
 public section
@@ -90,7 +93,7 @@ theorem coeff_subst {ι : Type*} [Fintype ι] (b : Module.Basis ι K V)
   rw [subst_eq_sum hφ hφ₀ b, ← ofLinearEquiv_symm_apply]
   simp
 
-/-- Substituting `X` is the identity on module-valued Laurent series. -/
+/-- Substituting $`X` is the identity on module-valued Laurent series. -/
 @[simp]
 theorem subst_X (x : HahnModule ℤ K V) :
     subst PowerSeries.constantCoeff_X PowerSeries.X_ne_zero x = x := by
@@ -197,7 +200,7 @@ theorem substEquiv_one : substEquiv (V := V) (1 : FormalCoordinate K) = LinearEq
   rw [substEquiv_apply]
   exact subst_eq_self_of_eq_X _ _ FormalCoordinate.toPowerSeries_one x
 
-/-- A substitution of order `e` maps the lattice `U_a(V)` into `U_(e a)(V)`. -/
+/-- A substitution of order $`e` maps the lattice $`U_a(V)` into $`U_{e a}(V)`. -/
 theorem subst_mem_lattice {a : ℤ} {x : HahnModule ℤ K V}
     (hx : x ∈ TauCeti.HahnModule.lattice K V a) :
     subst hφ hφ₀ x ∈ TauCeti.HahnModule.lattice K V (φ.order.toNat * a) := by
@@ -245,9 +248,9 @@ section Residue
 
 variable [TopologicalSpace K] [DiscreteTopology K]
 
-/-- Under a parameter substitution of order `e`, the contraction-residue pairing on
-module-valued series, with the Jacobian on the dual series, is multiplied by `e`.
-This holds in every characteristic, including when `e` vanishes in `K`. -/
+/-- Under a parameter substitution of order $`e`, the contraction-residue pairing on
+module-valued series, with the Jacobian on the dual series, is multiplied by $`e`.
+This holds in every characteristic, including when $`e` vanishes in {lean}`K`. -/
 theorem residueDual_derivative_smul_subst_eq_nsmul
     (g : HahnModule ℤ K (Module.Dual K V)) (x : HahnModule ℤ K V) :
     residueDual (_root_.LaurentSeries.derivative K (φ : K⸨X⸩) • subst hφ hφ₀ g)

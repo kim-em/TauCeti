@@ -13,25 +13,29 @@ import Mathlib.Algebra.Polynomial.FieldDivision
 import Mathlib.RingTheory.LocalRing.RingHom.Basic
 import TauCeti.Algebra.Polynomial.Derivative
 import TauCeti.RingTheory.Jacobson.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Values of polynomials on the Jacobson radical
 
-A polynomial `P` over a commutative ring satisfies `P(x) ≡ P(0)` modulo `x`. If `x` lies in the
-Jacobson radical and the constant term `P(0)` is a unit, then `P(x)` is a unit.
+A polynomial $`P` over a commutative ring satisfies $`P(x) \equiv P(0)` modulo $`x`. If $`x` lies in
+the Jacobson radical and the constant term $`P(0)` is a unit, then $`P(x)` is a unit.
 
-Applying this to the translated linear cofactor `(f /ₘ (X - C a)).comp (X + C a)` at `b - a` shows
-that when `b - a` lies in the Jacobson radical and `f'(a)` is a unit, the difference `f(b) - f(a)`
-is a unit multiple of `b - a`, and therefore lies in an ideal `K` exactly when `b - a` does.
+Applying this to the translated linear cofactor
+$`\left(f \mathbin{/_m} (X - C(a))\right) \circ (X + C(a))` at $`b - a` shows that when $`b - a`
+lies in the Jacobson radical and $`f'(a)` is a unit, the difference $`f(b) - f(a)` is a unit
+multiple of $`b - a`, and therefore lies in an ideal $`K` exactly when $`b - a` does.
 
 ## Main results
 
-* `Polynomial.isUnit_eval_of_isUnit_coeff_zero_of_mem_jacobson`: a polynomial with unit constant
-  term takes unit values on the Jacobson radical.
-* `Polynomial.isUnit_aeval_iff_isUnit_coeff_zero_of_mem_jacobson`: evaluation at an element of
-  the Jacobson radical detects unit constant coefficients when the scalar map is local.
-* `Polynomial.eval_sub_eval_mem_iff_sub_mem`: if `b - a` lies in the Jacobson radical and `f'(a)`
-  is a unit, then `f(b) - f(a) ∈ K ↔ b - a ∈ K` for every ideal `K`.
+* {forward}`Polynomial.isUnit_eval_of_isUnit_coeff_zero_of_mem_jacobson`: a polynomial with unit
+  constant term takes unit values on the Jacobson radical.
+* {forward}`Polynomial.isUnit_aeval_iff_isUnit_coeff_zero_of_mem_jacobson`: evaluation at an element
+  of the Jacobson radical detects unit constant coefficients when the scalar map is local.
+* {forward}`Polynomial.eval_sub_eval_mem_iff_sub_mem`: if $`b - a` lies in the Jacobson radical and
+  $`f'(a)` is a unit, then $`f(b) - f(a) \in K \leftrightarrow b - a \in K` for every ideal $`K`.
 -/
 
 public section
@@ -60,10 +64,10 @@ theorem isUnit_eval_of_isUnit_coeff_zero_of_mem_jacobson {R : Type*} [CommRing R
   simpa only [coe_aeval_eq_eval] using
     (isUnit_aeval_iff_isUnit_coeff_zero_of_mem_jacobson P hx).2 hP
 
-/-- If `b - a` lies in the Jacobson radical of `R` and `f'(a)` is a unit, then `f(b) - f(a)` lies
-in an ideal `K` exactly when `b - a` does: by monic division,
-`f(b) - f(a) = (b - a) * (f /ₘ (X - C a)).eval b`, and the cofactor evaluates to the unit `f'(a)`
-at `a`, so its value at `b` is also a unit. -/
+/-- If $`b - a` lies in the Jacobson radical of {lean}`R` and $`f'(a)` is a unit, then
+$`f(b) - f(a)` lies in an ideal {lean}`K` exactly when $`b - a` does: by monic division,
+{lean}`f.eval b - f.eval a = (b - a) * (f /ₘ (X - C a)).eval b`, and the cofactor evaluates to the
+unit $`f'(a)` at {lean}`a`, so its value at {lean}`b` is also a unit. -/
 theorem eval_sub_eval_mem_iff_sub_mem {R : Type*} [CommRing R] (f : R[X]) {K : Ideal R}
     {a b : R} (hba : b - a ∈ Ring.jacobson R) (hu : IsUnit (f.derivative.eval a)) :
     f.eval b - f.eval a ∈ K ↔ b - a ∈ K := by

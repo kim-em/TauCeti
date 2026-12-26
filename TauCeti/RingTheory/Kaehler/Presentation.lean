@@ -8,30 +8,35 @@ module
 public import Mathlib.Algebra.Module.Presentation.Differentials
 public import Mathlib.RingTheory.MvPolynomial.Basic
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentials of a presentation whose relations have zero differential
 
-Let `S` be an `R`-algebra presented as a quotient of a polynomial ring `R[Xᵢ]` by relations whose
-partial derivatives all vanish in `S`. Then `Ω[S⁄R]` is free on the differentials `dxᵢ` of the
-generators: Mathlib's presentation `Algebra.Presentation.differentials` of `Ω[S⁄R]` has no
-nonzero relation.
+Let $`S` be an $`R`-algebra presented as a quotient of a polynomial ring $`R[X_i]` by relations
+whose partial derivatives all vanish in $`S`. Then $`\Omega[S/R]` is free on the differentials
+$`dx_i` of the generators: Mathlib's presentation {name}`Algebra.Presentation.differentials` of
+$`\Omega[S/R]` has no nonzero relation.
 
-The main example is a quotient by `p`-th powers in characteristic `p`. For a ring `k` of
-characteristic `p` and `t : σ → k`, the differentials of `S = k[Xᵢ] ⧸ (Xᵢ ^ p - tᵢ)` are free on
-the `dxᵢ`. For instance, over a field `k` of characteristic `p` such as `𝔽_p(t)`,
-`K = k[y] ⧸ (y ^ p - t)` has `Ω[K⁄k] = K dy`, and `X' = k[τ, y] ⧸ (τ ^ p - t, y ^ p - t)` has
-`Ω[X'⁄k]` free on `dτ, dy`, so the image `dy` of the generator of `Ω[K⁄k]` does not generate
-`Ω[X'⁄k]`; see `TauCeti.Examples.span_D_ne_top_powSubCQuotient`.
+The main example is a quotient by $`p`-th powers in characteristic $`p`. For a ring $`k` of
+characteristic $`p` and $`t : \sigma \to k`, the differentials of $`S = k[X_i] / (X_i^p - t_i)` are
+free on the $`dx_i`. For instance, over a field $`k` of characteristic $`p` such as
+$`\mathbb{F}_p(t)`, $`K = k[y] / (y^p - t)` has $`\Omega[K/k] = K\, dy`, and
+$`X' = k[\tau, y] / (\tau^p - t, y^p - t)` has $`\Omega[X'/k]` free on $`d\tau, dy`, so the image
+$`dy` of the generator of $`\Omega[K/k]` does not generate $`\Omega[X'/k]`; see
+{name (scope := "TauCeti.Examples.RingTheory.Kaehler.Presentation")}`TauCeti.Examples.span_D_ne_top_powSubCQuotient`.
 
 ## Main declarations
 
-* `Algebra.Presentation.differentialsBasis`: if the partial derivatives of every relation of a
-  presentation vanish, the differentials of the generators form a basis of `Ω[S⁄R]`.
-* `TauCeti.PowSubCQuotient k p t`: the quotient `k[Xᵢ] ⧸ (Xᵢ ^ p - tᵢ)`.
-* `TauCeti.PowSubCQuotient.nontrivial`: it is nontrivial over a nontrivial ring `k` when `p ≠ 0`.
-* `TauCeti.kaehlerDifferentialBasisPowSubC`: the basis `(dxᵢ)` of its differentials in
-  characteristic `p`.
+* {forward}`Algebra.Presentation.differentialsBasis`: if the partial derivatives of every relation
+  of a presentation vanish, the differentials of the generators form a basis of $`\Omega[S/R]`.
+* {forward}`TauCeti.PowSubCQuotient` of $`k`, $`p`, $`t`: the quotient $`k[X_i] / (X_i^p - t_i)`.
+* {forward}`TauCeti.PowSubCQuotient.nontrivial`: it is nontrivial over a nontrivial ring $`k` when
+  $`p \ne 0`.
+* {forward}`TauCeti.kaehlerDifferentialBasisPowSubC`: the basis $`(dx_i)` of its differentials in
+  characteristic $`p`.
 -/
 
 public section
@@ -45,8 +50,8 @@ universe w t u v
 variable {R : Type u} {S : Type v} {ι : Type w} {σ : Type t} [CommRing R] [CommRing S]
   [Algebra R S] (P : Algebra.Presentation R S ι σ)
 
-/-- If the partial derivatives of every relation of a presentation `P` of `S` vanish in `S`, the
-differentials of the generators form a basis of `Ω[S⁄R]`. -/
+/-- If the partial derivatives of every relation of a presentation {lean}`P` of {lean}`S` vanish in
+{lean}`S`, the differentials of the generators form a basis of {lean}`Ω[S⁄R]`. -/
 noncomputable def differentialsBasis
     (h : ∀ r i, algebraMap P.Ring S (pderiv i (P.relation r)) = 0) :
     Module.Basis ι S Ω[S⁄R] :=
@@ -67,7 +72,7 @@ noncomputable def differentialsBasis
       exact hrel r,
     hP.surjective_π⟩).symm
 
-/-- The basis `differentialsBasis` consists of the differentials of the generators. -/
+/-- The basis {name}`differentialsBasis` consists of the differentials of the generators. -/
 @[simp]
 theorem differentialsBasis_apply
     (h : ∀ r i, algebraMap P.Ring S (pderiv i (P.relation r)) = 0) (i : ι) :
@@ -78,7 +83,7 @@ theorem differentialsBasis_apply
   -- `Basis.coe_ofRepr` and `LinearEquiv.ofBijective_apply` cannot be used with `rw` here.
   P.differentialsSolution.π_single i
 
-/-- The coordinates of the differential of a generator in `differentialsBasis`. -/
+/-- The coordinates of the differential of a generator in {name}`differentialsBasis`. -/
 @[simp]
 theorem differentialsBasis_repr_D
     (h : ∀ r i, algebraMap P.Ring S (pderiv i (P.relation r)) = 0) (i : ι) :
@@ -93,14 +98,15 @@ section PowSubC
 
 variable (k : Type*) [CommRing k] (p : ℕ) {σ : Type*} (t : σ → k)
 
-/-- The quotient `k[Xᵢ] ⧸ (Xᵢ ^ p - tᵢ)` of the polynomial ring by the relations `Xᵢ ^ p = tᵢ`. -/
+/-- The quotient $`k[X_i] / (X_i^p - t_i)` of the polynomial ring by the relations $`X_i^p = t_i`.
+-/
 abbrev PowSubCQuotient : Type _ :=
   MvPolynomial σ k ⧸ Ideal.span (Set.range fun i ↦ X i ^ p - C (t i))
 
 variable {k p t} in
-/-- Over a nontrivial ring `k`, with `p ≠ 0`, the ring `k[Xᵢ] ⧸ (Xᵢ ^ p - tᵢ)` is nontrivial: it
-maps to an algebraic closure of a residue field of `k`, sending each `Xᵢ` to a `p`-th root of
-`tᵢ`. -/
+/-- Over a nontrivial ring {lean}`k`, with $`p \ne 0`, the ring $`k[X_i] / (X_i^p - t_i)` is
+nontrivial: it maps to an algebraic closure of a residue field of {lean}`k`, sending each $`X_i` to
+a {lean}`p`-th root of $`t_i`. -/
 theorem PowSubCQuotient.nontrivial [Nontrivial k] (hp : p ≠ 0) :
     Nontrivial (PowSubCQuotient k p t) := by
   obtain ⟨m, hm⟩ := Ideal.exists_maximal k
@@ -116,8 +122,8 @@ theorem PowSubCQuotient.nontrivial [Nontrivial k] (hp : p ≠ 0) :
 
 variable [CharP k p]
 
-/-- The differentials of `k[Xᵢ] ⧸ (Xᵢ ^ p - tᵢ)` over a ring `k` of characteristic `p` are free on
-the differentials `dxᵢ` of the generators. -/
+/-- The differentials of $`k[X_i] / (X_i^p - t_i)` over a ring {lean}`k` of characteristic {lean}`p`
+are free on the differentials $`dx_i` of the generators. -/
 noncomputable def kaehlerDifferentialBasisPowSubC :
     Module.Basis σ (PowSubCQuotient k p t) Ω[PowSubCQuotient k p t⁄k] :=
   (Algebra.Presentation.naive (v := fun i ↦ X i ^ p - C (t i))).differentialsBasis fun r i ↦ by
@@ -129,7 +135,7 @@ theorem kaehlerDifferentialBasisPowSubC_apply (i : σ) :
       D k (PowSubCQuotient k p t) (Ideal.Quotient.mk _ (X i)) := by
   simp [kaehlerDifferentialBasisPowSubC]
 
-/-- The coordinates of the differential `dxᵢ` in `kaehlerDifferentialBasisPowSubC`. -/
+/-- The coordinates of the differential $`dx_i` in {name}`kaehlerDifferentialBasisPowSubC`. -/
 @[simp]
 theorem kaehlerDifferentialBasisPowSubC_repr_D (i : σ) :
     (kaehlerDifferentialBasisPowSubC k p t).repr

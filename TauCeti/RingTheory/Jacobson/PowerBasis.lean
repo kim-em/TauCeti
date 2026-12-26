@@ -9,6 +9,8 @@ public import Mathlib.RingTheory.Jacobson.Ideal
 public import Mathlib.RingTheory.PowerBasis
 import TauCeti.RingTheory.Jacobson.Polynomial
 
+set_option doc.verso true
+
 /-!
 # Bounded polynomial unit lifts
 

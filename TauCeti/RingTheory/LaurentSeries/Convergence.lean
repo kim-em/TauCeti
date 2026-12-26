@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.LaurentSeries
 public import TauCeti.RingTheory.HahnSeries.EventualCoeff
 public import TauCeti.RingTheory.HahnSeries.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of formal Laurent series
@@ -17,8 +20,8 @@ converges precisely when its supports are eventually bounded below by one common
 coefficient eventually agrees with the corresponding coefficient of the limit. Equivalently, the
 order of the difference eventually exceeds every prescribed integer.
 
-The common lower bound is essential. The monomials `X⁻¹, X⁻², ...` have every fixed coefficient
-eventually equal to zero, but they have no limit in the valuation topology.
+The common lower bound is essential. The monomials $`X^{-1}, X^{-2}, \ldots` have every fixed
+coefficient eventually equal to zero, but they have no limit in the valuation topology.
 
 The order formulation is the form used to prove continuity of operations on Laurent series: a
 map is continuous once every prescribed order of the output difference is reached from some order of
@@ -26,18 +29,19 @@ the input difference. The coefficient formulation instead identifies limits conc
 by coefficient, once a common lower bound on the supports is known.
 
 The reverse implication in the coefficient criterion adapts
-`LaurentSeries.Cauchy.eventually_mem_nhds` from Mathlib: its coefficient agreement for a Cauchy
-limit is replaced here by the assumed pointwise agreement with the prescribed limit.
+{name}`LaurentSeries.Cauchy.eventually_mem_nhds` from Mathlib: its coefficient agreement for a
+Cauchy limit is replaced here by the assumed pointwise agreement with the prescribed limit.
 
 ## Main results
 
-* `TauCeti.tendsto_laurentSeries_iff_coeff` characterizes convergence by a common lower support
-  bound and eventual equality of every coefficient.
-* `TauCeti.tendsto_laurentSeries_iff_orderTop_sub` gives the equivalent order formulation.
-* `TauCeti.LaurentSeries.continuous_mapRingHom`: applying a field embedding to the coefficients
-  is continuous.
-* `TauCeti.laurentSeries_eventually_coeff_single_neg_succ_eq_zero` and
-  `TauCeti.laurentSeries_not_tendsto_single_neg_succ` exhibit the coefficientwise counterexample.
+* {forward}`TauCeti.tendsto_laurentSeries_iff_coeff` characterizes convergence by a common lower
+  support bound and eventual equality of every coefficient.
+* {forward}`TauCeti.tendsto_laurentSeries_iff_orderTop_sub` gives the equivalent order formulation.
+* {forward}`TauCeti.LaurentSeries.continuous_mapRingHom`: applying a field embedding to the
+  coefficients is continuous.
+* {forward}`TauCeti.laurentSeries_eventually_coeff_single_neg_succ_eq_zero` and
+  {forward}`TauCeti.laurentSeries_not_tendsto_single_neg_succ` exhibit the coefficientwise
+  counterexample.
 -/
 
 public section
@@ -89,8 +93,9 @@ theorem tendsto_laurentSeries_iff_coeff {ι : Type*} {l : Filter ι}
   · rw [Filter.not_neBot.mp hl]
     simp
 
-/-- Convergence of Laurent series is equivalent to the order of the difference eventually being
-at least every prescribed integer. This includes a zero difference, whose order is `⊤`. -/
+/-- Convergence of Laurent series is equivalent to the order of the difference eventually being at
+least every prescribed integer. This includes a zero difference, whose order is
+{lean}`(⊤ : WithTop ℤ)`. -/
 theorem tendsto_laurentSeries_iff_orderTop_sub {ι : Type*} {l : Filter ι}
     (f : ι → LaurentSeries K) (g : LaurentSeries K) :
     Tendsto f l (nhds g) ↔
@@ -114,8 +119,8 @@ theorem tendsto_laurentSeries_iff_orderTop_sub {ι : Type*} {l : Filter ι}
         (HahnSeries.le_orderTop_iff_forall.mp hi) z (by exact_mod_cast (lt_add_one z))
       simpa only [HahnSeries.coeff_sub, sub_eq_zero] using hdiff
 
-/-- Applying a field embedding `σ : K →+* L` to the coefficients is continuous for the valuation
-topologies, since it preserves orders. -/
+/-- Applying a field embedding {lean}`σ : K →+* L` to the coefficients is continuous for the
+valuation topologies, since it preserves orders. -/
 theorem LaurentSeries.continuous_mapRingHom {L : Type*} [Field L] (σ : K →+* L) :
     Continuous (HahnSeries.mapRingHom σ : K⸨X⸩ →+* L⸨X⸩) :=
   continuous_iff_continuousAt.mpr fun g ↦ by
@@ -124,8 +129,8 @@ theorem LaurentSeries.continuous_mapRingHom {L : Type*} [Field L] (σ : K →+* 
     rwa [← map_sub, HahnSeries.mapRingHom_apply,
       HahnSeries.orderTop_map_of_injective _ σ.injective]
 
-/-- Every fixed coefficient of the sequence of monomials with exponents `-1, -2, ...` and fixed
-coefficient `r` is eventually zero. -/
+/-- Every fixed coefficient of the sequence of monomials with exponents $`-1, -2, \ldots` and fixed
+coefficient {lean}`r` is eventually zero. -/
 theorem laurentSeries_eventually_coeff_single_neg_succ_eq_zero {R : Type*} [Zero R]
     (r : R) (z : ℤ) :
     ∀ᶠ n : ℕ in atTop,
@@ -136,7 +141,7 @@ theorem laurentSeries_eventually_coeff_single_neg_succ_eq_zero {R : Type*} [Zero
   · omega
   · rfl
 
-/-- The sequence `X⁻¹, X⁻², ...` has no limit in the Laurent valuation topology,
+/-- The sequence $`X^{-1}, X^{-2}, \ldots` has no limit in the Laurent valuation topology,
 despite the eventual vanishing of each fixed coefficient. -/
 theorem laurentSeries_not_tendsto_single_neg_succ {g : LaurentSeries K} :
     ¬ Tendsto (fun n : ℕ ↦

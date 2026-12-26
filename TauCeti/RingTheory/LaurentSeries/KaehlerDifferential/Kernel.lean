@@ -10,13 +10,15 @@ public import TauCeti.RingTheory.PowerSeries.Exp.Transcendental
 import TauCeti.RingTheory.Kaehler.Transcendental
 import TauCeti.RingTheory.LaurentSeries.RatFunc
 
+set_option doc.verso true
+
 /-!
 # A nonzero algebraic differential killed by passage to continuous one-forms
 
-For a field `K` of characteristic zero, put `g = exp(X)` in the Laurent series field `F`.
-The transcendence of `g` over `K(X)` gives a derivation that vanishes on `K(X)` and sends
-`g` to one. It detects the algebraic one-form `dg - g dX` and is discontinuous for the
-valuation topology. Since the formal derivative of `g` is `g`, this one-form maps to zero
+For a field $`K` of characteristic zero, put $`g = \exp(X)` in the Laurent series field $`F`.
+The transcendence of $`g` over $`K(X)` gives a derivation that vanishes on $`K(X)` and sends
+$`g` to one. It detects the algebraic one-form $`dg - g\,dX` and is discontinuous for the
+valuation topology. Since the formal derivative of $`g` is $`g`, this one-form maps to zero
 in the continuous differentials.
 -/
 
@@ -54,7 +56,7 @@ theorem exists_not_continuous_derivation_laurentSeries :
   simpa only [he, hX, smul_zero] using
     δ.apply_eq_laurentSeriesDerivation_smul hcont (PowerSeries.exp K)
 
-/-- The algebraic one-form `d(exp X) - exp(X) dX` is nonzero. -/
+/-- The algebraic one-form $`d(\exp(X)) - \exp(X)\,dX` is nonzero. -/
 theorem D_coe_exp_ne_smul_D_single_one :
     KaehlerDifferential.D K K⸨X⸩ (PowerSeries.exp K) ≠
       (PowerSeries.exp K : K⸨X⸩) • KaehlerDifferential.D K K⸨X⸩ (single 1 1) := by

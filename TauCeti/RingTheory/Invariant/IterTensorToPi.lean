@@ -19,9 +19,9 @@ set_option doc.verso true
 # The iterated Galois map of a group action
 
 Let a monoid $`G` act on a commutative $`R`-algebra $`A` by $`R`-algebra endomorphisms. The Galois
-map {name}`TauCeti.MulSemiringAction.tensorToPi` $`R`, $`A`, $`G` from $`A \otimes_R A` to $`(G \to A)` sends $`a \otimes b` to
-$`g \mapsto a \cdot g \cdot b`. This file constructs its iterate on the $`(k + 1)`-fold tensor
-power,
+map {name}`TauCeti.MulSemiringAction.tensorToPi` $`R`, $`A`, $`G` from $`A \otimes_R A` to
+$`(G \to A)` sends $`a \otimes b` to $`g \mapsto a \cdot g \cdot b`. This file constructs its
+iterate on the $`(k + 1)`-fold tensor power,
 
   $`A^{\otimes(k+1)} \to (G^k \to A)`,
   $`a_0 \otimes a_1 \otimes \cdots \otimes a_k \mapsto ((g_i)_i \mapsto a_0 \cdot g_0 \cdot a_1 \cdot \cdots \cdot g_{k-1} \cdot a_k)`,
@@ -40,8 +40,9 @@ coordinates.
 
 ## Main definitions
 
-* {forward}`TauCeti.MulSemiringAction.iterTensorToPi` applied to $`R`, $`A`, $`G` and $`k`: the $`R`-algebra map
-  from $`\bigotimes_{R,\, \_ : \operatorname{Fin}(k + 1)} A` to $`((\operatorname{Fin}(k) \to G) \to A)`.
+* {forward}`TauCeti.MulSemiringAction.iterTensorToPi` applied to $`R`, $`A`, $`G` and $`k`: the
+  $`R`-algebra map from $`\bigotimes_{R,\, \_ : \operatorname{Fin}(k + 1)} A` to
+  $`((\operatorname{Fin}(k) \to G) \to A)`.
 
 ## Main results
 
@@ -69,10 +70,11 @@ variable (R A G : Type*) [CommSemiring R] [CommSemiring A] [Algebra R A] [Monoid
   [MulSemiringAction G A] [SMulCommClass G R A]
 
 /-- The iterated Galois map $`A^{\otimes(k+1)} \to (G^k \to A)`, sending
-$`a_0 \otimes a_1 \otimes \cdots \otimes a_k` to $`(g_i)_i \mapsto a_0 \cdot \prod_i g_i \cdot a_{i+1}`. The $`j`-th tensor
-factor is moved by the $`j`-th vertex {name}`Fin.cons` applied to $`1`, $`g` and $`j`, so every group coordinate is measured from
-the zeroth factor. For $`k = 1` its value $`a_0 \cdot g \cdot a_1` on $`a_0 \otimes a_1` at $`g` is
-that of {lean}`tensorToPi R A G`. Each coordinate is the product map
+$`a_0 \otimes a_1 \otimes \cdots \otimes a_k` to
+$`(g_i)_i \mapsto a_0 \cdot \prod_i g_i \cdot a_{i+1}`. The $`j`-th tensor factor is moved by the
+$`j`-th vertex {name}`Fin.cons` applied to $`1`, $`g` and $`j`, so every group coordinate is
+measured from the zeroth factor. For $`k = 1` its value $`a_0 \cdot g \cdot a_1` on
+$`a_0 \otimes a_1` at $`g` is that of {lean}`tensorToPi R A G`. Each coordinate is the product map
 {name}`PiTensorProduct.productMap` of the actions of the vertices. -/
 noncomputable def iterTensorToPi (k : ℕ) : (⨂[R] _ : Fin (k + 1), A) →ₐ[R] ((Fin k → G) → A) :=
   AlgHom.pi fun g : Fin k → G ↦
@@ -81,7 +83,8 @@ noncomputable def iterTensorToPi (k : ℕ) : (⨂[R] _ : Fin (k + 1), A) →ₐ[
 variable {R A G}
 
 /-- The coordinate of the iterated Galois map at {lean}`g : Fin k → G` is the product map
-{name}`PiTensorProduct.productMap` of the actions of the vertices {name}`Fin.cons` applied to $`1`, $`g` and $`j`. -/
+{name}`PiTensorProduct.productMap` of the actions of the vertices {name}`Fin.cons` applied to $`1`,
+$`g` and $`j`. -/
 @[simp]
 theorem evalAlgHom_comp_iterTensorToPi (k : ℕ) (g : Fin k → G) :
     (Pi.evalAlgHom R (fun _ : Fin k → G ↦ A) g).comp (iterTensorToPi R A G k) =

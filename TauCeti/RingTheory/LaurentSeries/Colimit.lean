@@ -8,14 +8,17 @@ module
 public import Mathlib.Algebra.Category.CommAlgCat.Basic
 public import TauCeti.RingTheory.LaurentSeries.Puiseux.Basic
 public import TauCeti.RingTheory.LaurentSeries.RamificationIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Puiseux series as a colimit of ramified Laurent fields
 
-Ramified Laurent levels are indexed by `TauCeti.RamificationIndex`, the positive natural numbers
-ordered by divisibility. The transition from level `n` to level `m`, for `n ∣ m`, substitutes
-`X ^ (m / n)` for `X`. These transitions form a filtered diagram of commutative algebras over the
-coefficient field.
+Ramified Laurent levels are indexed by {name}`TauCeti.RamificationIndex`, the positive natural
+numbers ordered by divisibility. The transition from level $`n` to level $`m`, for $`n \mid m`,
+substitutes $`X^{m / n}` for $`X`. These transitions form a filtered diagram of commutative algebras
+over the coefficient field.
 
 The level embeddings into the Puiseux series field form a cocone on this diagram. This file
 proves its universal property: a compatible family of algebra maps out of all ramified levels
@@ -24,10 +27,10 @@ series is not merely the union of the levels; it is their colimit in commutative
 
 ## Main definitions
 
-* `TauCeti.puiseuxField.levelDiagram`: the diagram whose transition maps are ramified
+* {forward}`TauCeti.puiseuxField.levelDiagram`: the diagram whose transition maps are ramified
   substitutions.
-* `TauCeti.puiseuxField.levelCocone`: the level embeddings into the Puiseux field.
-* `TauCeti.puiseuxField.levelCoconeIsColimit`: the universal property of that cocone.
+* {forward}`TauCeti.puiseuxField.levelCocone`: the level embeddings into the Puiseux field.
+* {forward}`TauCeti.puiseuxField.levelCoconeIsColimit`: the universal property of that cocone.
 -/
 
 public section
@@ -41,8 +44,8 @@ namespace puiseuxField
 
 variable (K : Type*) [Field K]
 
-/-- The filtered diagram of ramified Laurent fields.  Its object at `n` is a copy of `K⸨X⸩`,
-and its map along `n ≤ m` substitutes `X ^ (m / n)` for `X`. -/
+/-- The filtered diagram of ramified Laurent fields.  Its object at $`n` is a copy of {lean}`K⸨X⸩`,
+and its map along $`n \le m` substitutes $`X^{m / n}` for $`X`. -/
 @[expose]
 noncomputable def levelDiagram : RamificationIndex ⥤ CommAlgCat K where
   obj _ := CommAlgCat.of K (LaurentSeries K)
@@ -59,12 +62,12 @@ noncomputable def levelDiagram : RamificationIndex ⥤ CommAlgCat K where
     rw [LaurentSeries.expand_expand, mul_comm,
       RamificationIndex.transitionDegree_trans f.le g.le]
 
-/-- The object at every ramification index is the Laurent-series `K`-algebra. -/
+/-- The object at every ramification index is the Laurent-series {lean}`K`-algebra. -/
 @[simp]
 theorem levelDiagram_obj (n : RamificationIndex) :
     (levelDiagram K).obj n = CommAlgCat.of K (LaurentSeries K) := rfl
 
-/-- The transition map along `n ≤ m` is the substitution `X ↦ X ^ (m / n)`. -/
+/-- The transition map along $`n \le m` is the substitution $`X \mapsto X^{m / n}`. -/
 @[simp]
 theorem levelDiagram_map_hom {n m : RamificationIndex} (f : n ⟶ m) :
     ((levelDiagram K).map f).hom =
@@ -89,7 +92,7 @@ noncomputable def levelCocone : Cocone (levelDiagram K) where
 @[simp]
 theorem levelCocone_pt : (levelCocone K).pt = CommAlgCat.of K (puiseuxField K) := rfl
 
-/-- The component of the level cocone at `n` is the level-`n` embedding. -/
+/-- The component of the level cocone at {lean}`n` is the level-{lean}`n` embedding. -/
 @[simp]
 theorem levelCocone_ι_app_hom (n : RamificationIndex) :
     ((levelCocone K).ι.app n).hom = levelEmbedding K n.toPNat := rfl
@@ -113,7 +116,7 @@ private theorem cocone_app_eq_of_levelEmbedding_eq (s : Cocone (levelDiagram K))
   exact congrArg (s.ι.app l) heq
 
 variable (K) in
-/-- The image of level `n` in the Puiseux field, as a `K`-subalgebra. -/
+/-- The image of level {lean}`n` in the Puiseux field, as a {lean}`K`-subalgebra. -/
 private noncomputable abbrev levelRange (n : RamificationIndex) : Subalgebra K (puiseuxField K) :=
   (levelEmbedding K n.toPNat).range
 
@@ -131,7 +134,7 @@ private theorem top_le_iSup_levelRange :
 attribute [local instance 2000] Algebra.toSMul
 
 variable (K) in
-/-- The level-`n` embedding, as an isomorphism onto its image. -/
+/-- The level-{lean}`n` embedding, as an isomorphism onto its image. -/
 private noncomputable abbrev levelRangeEquiv (n : RamificationIndex) :
     LaurentSeries K ≃ₐ[K] levelRange K n :=
   AlgEquiv.ofInjective _ (levelEmbedding K n.toPNat).injective
@@ -140,7 +143,7 @@ private theorem levelEmbedding_levelRangeEquiv_symm {n : RamificationIndex} (x :
     levelEmbedding K n.toPNat ((levelRangeEquiv K n).symm x) = x :=
   congrArg Subtype.val ((levelRangeEquiv K n).apply_symm_apply x)
 
-/-- The leg of a cocone at `n`, transported to the image of level `n`. -/
+/-- The leg of a cocone at {lean}`n`, transported to the image of level {lean}`n`. -/
 private noncomputable def levelRangeLift (s : Cocone (levelDiagram K)) (n : RamificationIndex) :
     levelRange K n →ₐ[K] s.pt :=
   (s.ι.app n).hom.comp (levelRangeEquiv K n).symm.toAlgHom
@@ -161,9 +164,9 @@ private theorem levelDesc_levelEmbedding (s : Cocone (levelDiagram K))
   refine (Subalgebra.iSupLift_of_mem (levelRange K) (i := n) _ ⟨f, rfl⟩).trans ?_
   exact cocone_app_eq_of_levelEmbedding_eq s (levelEmbedding_levelRangeEquiv_symm _)
 
-/-- The Puiseux field is the colimit of the ramified Laurent levels in `CommAlgCat K`.
+/-- The Puiseux field is the colimit of the ramified Laurent levels in {lean}`CommAlgCat K`.
 
-Equivalently, every compatible family of `K`-algebra maps from the levels factors uniquely
+Equivalently, every compatible family of {lean}`K`-algebra maps from the levels factors uniquely
 through the bounded-denominator Puiseux series field. -/
 noncomputable def levelCoconeIsColimit : IsColimit (levelCocone K) where
   desc s := CommAlgCat.ofHom (levelDesc s)

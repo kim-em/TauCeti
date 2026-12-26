@@ -9,14 +9,20 @@ public import Mathlib.Algebra.Module.Submodule.Ker
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import TauCeti.LinearAlgebra.Pi.Map
 import TauCeti.RingTheory.Ideal.Operations.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinatewise reduction to the residue field
 
-Reduction on a product of copies of a local ring `R` is a surjective semilinear map
-`IsLocalRing.residuePi R ι : (ι → R) →ₛₗ[residue R] (ι → ResidueField R)`
-(`residuePi_surjective`). For a finite product its kernel is `𝔪 • ⊤` (`ker_residuePi`), so inverse
-images under reduction identify residue subspaces with the submodules containing `𝔪 • ⊤`.
+Reduction on a product of copies of a local ring $`R` is a surjective map
+{forward}`IsLocalRing.residuePi` from $`\iota \to R` to $`\iota \to \operatorname{ResidueField}(R)`,
+semilinear over {name}`IsLocalRing.residue`
+({forward (full := IsLocalRing.residuePi_surjective)}`residuePi_surjective`). For a finite product
+its kernel is $`\mathfrak{m} \cdot \top`
+({forward (full := IsLocalRing.ker_residuePi)}`ker_residuePi`), so inverse images under reduction
+identify residue subspaces with the submodules containing $`\mathfrak{m} \cdot \top`.
 
 ## Provenance
 
@@ -52,7 +58,7 @@ theorem residuePi_surjective : Function.Surjective (residuePi R ι) := by
   exact residue_surjective.comp_left
 
 /-- A vector with finitely many coordinates reduces to zero exactly when it lies in
-`maximalIdeal R • ⊤`. -/
+$`\operatorname{maximalIdeal}(R) \cdot \top`. -/
 @[simp]
 theorem ker_residuePi [Finite ι] : LinearMap.ker (residuePi R ι) = maximalIdeal R • ⊤ := by
   rw [Submodule.smul_top_eq_pi]

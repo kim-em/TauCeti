@@ -8,34 +8,40 @@ module
 public import TauCeti.RingTheory.LaurentSeries.ContinuousDual.HahnModule
 public import Mathlib.Topology.Algebra.Nonarchimedean.Bases
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The annihilator topology on the continuous residue dual
 
-The continuous dual of `V((t))` carries a linear topology whose neighbourhoods of zero are the
-annihilators of the lattices `U_(-a)(V)`. With this topology, the residue identification
-`HahnModule.residueDualEquiv` is a continuous linear equivalence from `V*((t))` with its lattice
-topology. Thus convergence of residue functionals means eventual agreement on each entire
+The continuous dual of $`V((t))` carries a linear topology whose neighbourhoods of zero are the
+annihilators of the lattices $`U_{-a}(V)`. With this topology, the residue identification
+{name}`HahnModule.residueDualEquiv` is a continuous linear equivalence from $`V\cdot((t))` with its
+lattice topology. Thus convergence of residue functionals means eventual agreement on each entire
 lattice, not merely pointwise convergence on individual Laurent series.
 
-The topology is available only in the scope `TauCeti.HahnModuleDualTopology`; it does not replace
-any topology on spaces of continuous linear maps globally. No finite-dimensionality of `V` is
+The topology is available only in the scope TauCeti.HahnModuleDualTopology; it does not replace
+any topology on spaces of continuous linear maps globally. No finite-dimensionality of $`V` is
 needed, and the coefficient ring may be any discrete commutative ring. Coefficientwise linear
 maps induce continuous pullbacks on these duals, and the residue identification intertwines them
 with coefficientwise transposes.
 
 ## Main definitions
 
-* `TauCeti.HahnModuleDualTopology.annihilatorLattice`: functionals vanishing on `U_(-a)(V)`.
-* `HahnModule.residueDualContinuousLinearEquiv`: the topological residue-dual identification.
-* `LinearMap.hahnModuleDualMap`: pullback of continuous functionals along a coefficientwise map.
+* {forward}`TauCeti.HahnModuleDualTopology.annihilatorLattice`: functionals vanishing on
+  $`U_{-a}(V)`.
+* {forward}`HahnModule.residueDualContinuousLinearEquiv`: the topological residue-dual
+  identification.
+* {forward}`LinearMap.hahnModuleDualMap`: pullback of continuous functionals along a coefficientwise
+  map.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §1.2.
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §1.2.
 
 The algebraic identification and its annihilator computation are supplied by
-`HahnModule.residueDualEquiv` and `HahnModule.lattice_le_ker_residueDual_iff`.
+{name}`HahnModule.residueDualEquiv` and {name}`HahnModule.lattice_le_ker_residueDual_iff`.
 -/
 
 public section
@@ -49,12 +55,12 @@ open TauCeti.HahnModule
 variable (R V : Type*) [CommRing R] [AddCommGroup V] [Module R V]
   [TopologicalSpace R] [DiscreteTopology R]
 
-/-- The annihilator of `U_(-a)(V)` in the continuous dual of `V((t))`. The sign makes these
-submodules decrease with `a`, just like the lattices in `V*((t))`. -/
+/-- The annihilator of $`U_{-a}(V)` in the continuous dual of $`V((t))`. The sign makes these
+submodules decrease with {lean}`a`, just like the lattices in $`V\cdot((t))`. -/
 noncomputable def annihilatorLattice (a : ℤ) : Submodule R (HahnModule ℤ R V →L[R] R) :=
   (lattice R V (-a)).dualAnnihilator.comap (ContinuousLinearMap.coeLM R)
 
-/-- Membership means vanishing on the whole lattice `U_(-a)(V)`. -/
+/-- Membership means vanishing on the whole lattice $`U_{-a}(V)`. -/
 theorem mem_annihilatorLattice_iff {a : ℤ} {ℓ : HahnModule ℤ R V →L[R] R} :
     ℓ ∈ annihilatorLattice R V a ↔ lattice R V (-a) ≤ LinearMap.ker ℓ.toLinearMap := by
   simp only [annihilatorLattice, Submodule.mem_comap, Submodule.mem_dualAnnihilator,
@@ -82,7 +88,7 @@ noncomputable scoped instance instTopologicalSpace :
 scoped instance : IsTopologicalAddGroup (HahnModule ℤ R V →L[R] R) :=
   (annihilatorSubmodulesBasis R V).toModuleFilterBasis.toAddGroupFilterBasis.isTopologicalAddGroup
 
-/-- The annihilators of `U_(-a)(V)` form a neighbourhood basis at zero. -/
+/-- The annihilators of $`U_{-a}(V)` form a neighbourhood basis at zero. -/
 theorem hasBasis_nhds_zero :
     (𝓝 (0 : HahnModule ℤ R V →L[R] R)).HasBasis (fun _ : ℤ ↦ True)
       (fun a ↦ (annihilatorLattice R V a : Set (HahnModule ℤ R V →L[R] R))) := by
@@ -123,7 +129,7 @@ open TauCeti.HahnModule TauCeti.HahnModuleDualTopology
 variable (R V : Type*) [CommRing R] [AddCommGroup V] [Module R V]
   [TopologicalSpace R] [DiscreteTopology R]
 
-/-- Residue pairing identifies the lattice `U_a(V*)` with the annihilator of `U_(-a)(V)`. -/
+/-- Residue pairing identifies the lattice $`U_a(V^*)` with the annihilator of $`U_{-a}(V)`. -/
 @[simp]
 theorem residueDual_mem_annihilatorLattice_iff (g : HahnModule ℤ R (Module.Dual R V)) (a : ℤ) :
     residueDual g ∈ annihilatorLattice R V a ↔ g ∈ lattice R (Module.Dual R V) a := by
@@ -152,7 +158,7 @@ theorem continuous_residueDualEquiv_symm : Continuous (residueDualEquiv R V).sym
     ((residueDualEquiv R V).symm ℓ) a).mp (by simpa using hℓ)
 
 /-- Residue pairing is a homeomorphism and linear equivalence for the lattice topology on
-`V*((t))` and the annihilator topology on the continuous dual of `V((t))`. -/
+$`V\cdot((t))` and the annihilator topology on the continuous dual of $`V((t))`. -/
 noncomputable def residueDualContinuousLinearEquiv :
     HahnModule ℤ R (Module.Dual R V) ≃L[R] (HahnModule ℤ R V →L[R] R) where
   toLinearEquiv := residueDualEquiv R V

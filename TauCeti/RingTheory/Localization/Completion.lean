@@ -7,17 +7,21 @@ module
 
 public import Mathlib.RingTheory.Localization.Defs
 public import TauCeti.Topology.Algebra.UniformRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps out of the completion of a localisation
 
-A continuous ring homomorphism out of the completion of a localisation `S` of `A` is determined by
-its restriction to `A`. This factors into two independent steps:
+A continuous ring homomorphism out of the completion of a localisation $`S` of $`A` is determined by
+its restriction to $`A`. This factors into two independent steps:
 
-* agreeing on `S` forces agreement on `Ŝ`, because `S` is dense in it — that half is about
-  completions alone and lives in `TauCeti.Topology.Algebra.UniformRing` as
-  `UniformSpace.Completion.ringHom_ext_of_continuous`;
-* agreeing after `algebraMap A S` forces agreement on `S`, by `IsLocalization.ringHom_ext`.
+* agreeing on $`S` forces agreement on {forward_lean}`Ŝ`, because $`S` is dense in it — that half is
+  about completions alone and lives in {module}`TauCeti.Topology.Algebra.UniformRing` as
+  {name}`UniformSpace.Completion.ringHom_ext_of_continuous`;
+* agreeing after {name}`algebraMap` $`A` $`S` forces agreement on $`S`, by
+  {name}`IsLocalization.ringHom_ext`.
 
 Only continuity is required of the two maps, and the target need only be a semiring carrying a
 Hausdorff topology — no compatibility between the topology and the ring operations is used, and
@@ -25,13 +29,13 @@ nothing is asked of the submonoid.
 
 ## Main results
 
-* `TauCeti.completion_localization_ringHom_ext_of_continuous`: two continuous ring homomorphisms
-  out of `Ŝ` agreeing on `A` are equal.
+* {forward}`TauCeti.completion_localization_ringHom_ext_of_continuous`: two continuous ring
+  homomorphisms out of {forward_lean}`Ŝ` agreeing on $`A` are equal.
 
 ## References
 
-* [Wedhorn, *Adic Spaces*][wedhorn_adic], §8, where this is the reason a map out of `A⟨T/s⟩` is
-  pinned down by its restriction to `A`.
+* {cite "wedhorn_adic"}[Wedhorn, _Adic Spaces_], §8, where this is the reason a map out of
+  $`A\langle T/s\rangle` is pinned down by its restriction to $`A`.
 -/
 
 public section
@@ -40,9 +44,9 @@ namespace TauCeti
 
 open UniformSpace
 
-/-- **Maps out of the completion of a localisation are determined on the base ring.** Two
-continuous ring homomorphisms `Ŝ → B` into a semiring carrying a Hausdorff topology that agree after
-composing with `A → S → Ŝ` are equal. -/
+/-- *Maps out of the completion of a localisation are determined on the base ring.* Two continuous
+ring homomorphisms {forward_lean}`Ŝ → B` into a semiring carrying a Hausdorff topology that agree
+after composing with {forward_lean}`A → S → Ŝ` are equal. -/
 theorem completion_localization_ringHom_ext_of_continuous {A S : Type*} [CommSemiring A]
     [CommRing S] [Algebra A S] (M : Submonoid A) [IsLocalization M S]
     [UniformSpace S] [IsUniformAddGroup S] [IsTopologicalRing S]

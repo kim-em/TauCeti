@@ -8,18 +8,24 @@ module
 public import Mathlib.Algebra.Category.CommAlgCat.Basic
 public import TauCeti.Algebra.Homology.DG.Algebra.Category
 public import TauCeti.RingTheory.Kaehler.DeRham.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The algebraic de Rham functor
 
-The de Rham DG algebra of a commutative `R`-algebra `A` is `ExteriorAlgebra A Ω[A⁄R]`, with
+The de Rham DG algebra of a commutative $`R`-algebra $`A` is $`\bigwedge_A \Omega[A/R]`, with
 the existing integer grading and exterior derivative. Algebra maps induce DG algebra maps.
-This file bundles these constructions as `TauCeti.KaehlerDeRham.functor`, so a diagram of
+This file bundles these constructions as {forward}`TauCeti.KaehlerDeRham.functor`, so a diagram of
 commutative algebras gives a diagram of de Rham DG algebras by functor composition. In
 particular, this supplies the DG algebra step for polynomial forms on simplices.
 
-The construction reuses `KaehlerDeRham.isDGAlgebra`, `map`, `map_id` and `map_comp`.
-It requires no characteristic or smoothness assumptions.
+The construction reuses
+{name (full := TauCeti.KaehlerDeRham.isDGAlgebra)}`KaehlerDeRham.isDGAlgebra`, {attr}`map`,
+{name (full := TauCeti.KaehlerDeRham.map_id)}`map_id` and
+{name (full := TauCeti.KaehlerDeRham.map_comp)}`map_comp`. It requires no characteristic or
+smoothness assumptions.
 -/
 
 public section
@@ -30,7 +36,7 @@ universe u r
 
 namespace TauCeti.KaehlerDeRham
 
-/-- The algebraic de Rham DG algebra, functorially in a commutative algebra over `R`. -/
+/-- The algebraic de Rham DG algebra, functorially in a commutative algebra over {lean}`R`. -/
 noncomputable def functor (R : Type r) [CommRing R] :
     CommAlgCat.{u} R ⥤ DGAlgCat.{u} R where
   obj A := DGAlgCat.of R (A := ExteriorAlgebra A Ω[A⁄R]) (isDGAlgebra R A)

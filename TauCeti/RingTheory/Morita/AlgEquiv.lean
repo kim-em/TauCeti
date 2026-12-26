@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Morita.Basic
 
+set_option doc.verso true
+
 /-!
 # Transport of Morita equivalence along algebra isomorphisms
 

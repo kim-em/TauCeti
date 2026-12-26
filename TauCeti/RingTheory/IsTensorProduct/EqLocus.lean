@@ -11,57 +11,68 @@ public import TauCeti.RingTheory.Adjoin.EqLocus
 public import TauCeti.RingTheory.TensorProduct.IsBaseChange
 
 import Mathlib.LinearAlgebra.Basis.VectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equalizers of ring homomorphisms under flat base change
 
-Let `s = algebraMap A B` and `t : A →+* B` be two ring homomorphisms which agree on a ring of
-coefficients `R`, `t ∘ (R → A) = s ∘ (R → A)`. Base change along a map `R → R'` replaces `A` by
-`A' = R' ⊗[R] A` and `B` by `B' = A' ⊗[A] B`; these are expressed by `Algebra.IsPushout R R' A A'`
-and `Algebra.IsPushout A A' B B'`, so that localizations are allowed as well as tensor products.
-The results below take any `t' : A' →+* B'` which is `t` on `A` and `algebraMap A' B'` on `R'`.
+Let $`s = \operatorname{algebraMap}(A, B)` and $`t`, from $`A` to $`B` be two ring homomorphisms
+which agree on a ring of coefficients $`R`, $`t \circ (R \to A) = s \circ (R \to A)`. Base change
+along a map $`R \to R'` replaces $`A` by $`A' = R' \otimes_{R} A` and $`B` by
+$`B' = A' \otimes_{A} B`; these are expressed by {name}`Algebra.IsPushout` for $`R`, $`R'`, $`A`,
+$`A'` and {name}`Algebra.IsPushout` for $`A`, $`A'`, $`B`, $`B'`, so that localizations are allowed
+as well as tensor products. The results below take any $`t'`, from $`A'` to $`B'` which is $`t` on
+$`A` and {name}`algebraMap` from $`A'` to $`B'` on $`R'`.
 
-If `R'` is flat over `R`, the equalizer commutes with base change: the equalizer
-`{a' : s' a' = t' a'}` of `A'` is generated over `R'` by the image of the equalizer
-`{a : s a = t a}` of `A` (`RingHom.eqLocus_eq_adjoin_of_isPushout`). In particular, if the
-equalizer is the image of `R`, then the base-changed equalizer is the image of `R'`
-(`RingHom.eqLocus_eq_range_of_isPushout`). The proof applies Mathlib's
-`IsBaseChange.of_left_exact` to the exact sequence `0 → {s = t} → A → B`, `a ↦ s a - t a`.
-Mathlib's `AlgHom.tensorEqualizerEquiv` is the same fact for literal tensor products
-`R' ⊗[R] A → R' ⊗[R] B`.
+If $`R'` is flat over $`R`, the equalizer commutes with base change: the equalizer
+$`\{a' : s'(a') = t'(a')\}` of $`A'` is generated over $`R'` by the image of the equalizer
+$`\{a : s(a) = t(a)\}` of $`A` ({forward}`RingHom.eqLocus_eq_adjoin_of_isPushout`). In particular,
+if the equalizer is the image of $`R`, then the base-changed equalizer is the image of $`R'`
+({forward}`RingHom.eqLocus_eq_range_of_isPushout`). The proof applies Mathlib's
+{name}`IsBaseChange.of_left_exact` to the exact sequence $`0 \to \{s = t\} \to A \to B`,
+$`a \mapsto s a - t a`. Mathlib's
+{name (scope := "Mathlib.RingTheory.Flat.Equalizer")}`AlgHom.tensorEqualizerEquiv` is the same fact
+for literal tensor products $`R' \otimes_{R} A \to R' \otimes_{R} B`.
 
-For an affine equivalence relation `Spec B ⇉ Spec A` these equalizers are the rings of invariants,
-and these results say that invariants commute with flat base change
-(SGA 3, Exposé V, Théorème 4.1).
+For an affine equivalence relation $`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A`
+these equalizers are the rings of invariants, and these results say that invariants commute with
+flat base change (SGA 3, Exposé V, Théorème 4.1).
 
-For a `K`-algebra endomorphism `φ` of `R` whose fixed elements come from `K` and a flat
-`K`-algebra `S`, the elements of `S ⊗[K] R` fixed by `lTensor S φ = id ⊗ φ` are the tensors
-`s ⊗ 1` (`AlgHom.lTensor_apply_eq_self_iff`). Consequently, when `K → R` is injective or `K` is a
-field, the fixed idempotents of `lTensor S φ` are `0` or `1` when those of `S` are. For a finite
-field `K` and the Frobenius `φ = FiniteField.frobeniusAlgHom K R`, the map `lTensor S φ` is the
-partial Frobenius, and this is the step about Frobenius-invariant idempotents in the proof of
-Drinfeld's lemma by V. Lafforgue (§8, proof of Lemme 8.11).
+For a $`K`-algebra endomorphism $`\varphi` of $`R` whose fixed elements come from $`K` and a flat
+$`K`-algebra $`S`, the elements of $`S \otimes_{K} R` fixed by
+$`\operatorname{lTensor}(S, \varphi) = id \otimes \varphi` are the tensors $`s \otimes 1`
+({forward}`AlgHom.lTensor_apply_eq_self_iff`). Consequently, when $`K \to R` is injective or $`K` is
+a field, the fixed idempotents of $`\operatorname{lTensor}(S, \varphi)` are $`0` or $`1` when those
+of $`S` are. For a finite field $`K` and the Frobenius $`\varphi`, which is
+{name (scope := "Mathlib.FieldTheory.Finite.Basic")}`FiniteField.frobeniusAlgHom` for $`K` and $`R`,
+the map $`\operatorname{lTensor}(S, \varphi)` is the partial Frobenius, and this is the step about
+Frobenius-invariant idempotents in the proof of Drinfeld's lemma by V. Lafforgue (§8, proof of
+Lemme 8.11).
 
 ## Main results
 
-* `RingHom.eqLocus_eq_adjoin_of_isPushout`: after flat base change, the equalizer is generated
-  by the image of the equalizer.
-* `RingHom.eqLocus_eq_range_of_isPushout`: flat base change of an equalizer that is the image of
-  the coefficients is the image of the base-changed coefficients.
-* `AlgHom.lTensor_apply_eq_self_iff`: if `S` is flat over `K` and every fixed element of a
-  `K`-algebra endomorphism `φ` of `R` comes from `K`, the elements of `S ⊗[K] R` fixed by
-  `Algebra.TensorProduct.lTensor S φ` are exactly the tensors `s ⊗ 1`.
-* `AlgHom.eq_zero_or_eq_one_of_isIdempotentElem_of_lTensor_apply_eq_self_of_injective`: with
-  the same hypotheses, if every idempotent of `S` is `0` or `1` and `K → R` is injective, then
-  every idempotent of `S ⊗[K] R` fixed by `lTensor S φ` is `0` or `1`.
-* `AlgHom.eq_zero_or_eq_one_of_isIdempotentElem_of_lTensor_apply_eq_self`: the
-  fixed-idempotent criterion over a field, including when `R` is the zero ring.
+* {forward}`RingHom.eqLocus_eq_adjoin_of_isPushout`: after flat base change, the equalizer is
+  generated by the image of the equalizer.
+* {forward}`RingHom.eqLocus_eq_range_of_isPushout`: flat base change of an equalizer that is the
+  image of the coefficients is the image of the base-changed coefficients.
+* {forward}`AlgHom.lTensor_apply_eq_self_iff`: if $`S` is flat over $`K` and every fixed element of
+  a $`K`-algebra endomorphism $`\varphi` of $`R` comes from $`K`, the elements of $`S \otimes_{K} R`
+  fixed by {name}`Algebra.TensorProduct.lTensor` of $`S` and $`\varphi` are exactly the tensors
+  $`s \otimes 1`.
+* {forward}`AlgHom.eq_zero_or_eq_one_of_isIdempotentElem_of_lTensor_apply_eq_self_of_injective`:
+  with the same hypotheses, if every idempotent of $`S` is $`0` or $`1` and $`K \to R` is injective,
+  then every idempotent of $`S \otimes_{K} R` fixed by $`\operatorname{lTensor}(S, \varphi)` is $`0`
+  or $`1`.
+* {forward}`AlgHom.eq_zero_or_eq_one_of_isIdempotentElem_of_lTensor_apply_eq_self`: the
+  fixed-idempotent criterion over a field, including when $`R` is the zero ring.
 
 ## References
 
-* M. Demazure and A. Grothendieck, *Schémas en groupes (SGA 3)*, Exposé V, §4.
-* The Stacks Project, Chapter *Groupoid Schemes*, Section *Finite flat groupoids, affine case*.
-* V. Lafforgue, *Chtoucas pour les groupes réductifs et paramétrisation de Langlands globale*,
+* M. Demazure and A. Grothendieck, _Schémas en groupes (SGA 3)_, Exposé V, §4.
+* The Stacks Project, Chapter _Groupoid Schemes_, Section _Finite flat groupoids, affine case_.
+* V. Lafforgue, _Chtoucas pour les groupes réductifs et paramétrisation de Langlands globale_,
   J. Amer. Math. Soc. 31 (2018), 719–891, §8, proof of Lemme 8.11: the fixed idempotents of the
   partial Frobenius in the proof of Drinfeld's lemma.
 -/
@@ -99,11 +110,13 @@ private theorem diff_apply
     diff ht a = algebraMap A B a - t a :=
   rfl
 
-/-- **Invariants commute with flat base change.** Let `Spec B ⇉ Spec A`, given by
-`s = algebraMap A B` and `t`, agree on `R`, and let `A' = R' ⊗[R] A`, `B' = A' ⊗[A] B` and
-`t' : A' →+* B'` be the base change along a flat map `R → R'`. Then the invariants
-`{a' : s' a' = t' a'}` of `A'` form the `R'`-subalgebra generated by the image of the invariants
-`{a : s a = t a}` of `A`. -/
+/-- *Invariants commute with flat base change.* Let
+$`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A`, given by
+$`s = \operatorname{algebraMap}(A, B)` and {lean}`t`, agree on {lean}`R`, and let
+$`A' = R' \otimes_{R} A`, $`B' = A' \otimes_{A} B` and {lean}`t' : A' →+* B'` be the base change
+along a flat map $`R \to R'`. Then the invariants $`\{a' : s'(a') = t'(a')\}` of {lean}`A'` form the
+{lean}`R'`-subalgebra generated by the image of the invariants $`\{a : s(a) = t(a)\}` of {lean}`A`.
+-/
 theorem eqLocus_eq_adjoin_of_isPushout [Module.Flat R R']
     (ht : t.comp (algebraMap R A) = (algebraMap A B).comp (algebraMap R A))
     (ht₁ : t'.comp (algebraMap A A') = (algebraMap B B').comp t)
@@ -167,9 +180,10 @@ theorem eqLocus_eq_adjoin_of_isPushout [Module.Flat R R']
     ext a
     simp only [RingHom.comp_apply, ← IsScalarTower.algebraMap_apply]
 
-/-- **The ring of invariants commutes with flat base change.** If `R` is the ring of invariants
-of `Spec B ⇉ Spec A`, that is, the invariants `{a : s a = t a}` are the image of `R`, then after
-base change along a flat map `R → R'` the invariants of `A'` are the image of `R'`. -/
+/-- *The ring of invariants commutes with flat base change.* If {lean}`R` is the ring of invariants
+of $`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A`, that is, the invariants
+$`\{a : s(a) = t(a)\}` are the image of {lean}`R`, then after base change along a flat map
+$`R \to R'` the invariants of {lean}`A'` are the image of {lean}`R'`. -/
 theorem eqLocus_eq_range_of_isPushout [Module.Flat R R']
     (hR : (algebraMap A B).eqLocus t = (algebraMap R A).range)
     (ht₁ : t'.comp (algebraMap A A') = (algebraMap B B').comp t)
@@ -191,15 +205,16 @@ theorem eqLocus_eq_range_of_isPushout [Module.Flat R R']
 
 end RingHom
 
-/-! ### Fixed points of `lTensor S φ` -/
+/-! ### Fixed points of $`\operatorname{lTensor}(S, \varphi)` -/
 
 open scoped TensorProduct
 
 namespace AlgHom
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra in
-/-- If `S` is flat over `K` and every fixed element of `φ` comes from `K`, the elements fixed by
-`Algebra.TensorProduct.lTensor S φ` are exactly the tensors `s ⊗ 1`. -/
+/-- If {lean}`S` is flat over {lean}`K` and every fixed element of {lean}`φ` comes from {lean}`K`,
+the elements fixed by {lean}`Algebra.TensorProduct.lTensor (S := K) S φ` are exactly the tensors
+$`s \otimes 1`. -/
 theorem lTensor_apply_eq_self_iff {K S R : Type*} [CommRing K] [CommRing S] [CommRing R]
     [Algebra K S] [Algebra K R] [Module.Flat K S]
     (φ : R →ₐ[K] R) (hφ : ∀ r, φ r = r → r ∈ Set.range (algebraMap K R))
@@ -231,9 +246,9 @@ theorem lTensor_apply_eq_self_iff {K S R : Type*} [CommRing K] [CommRing S] [Com
   rw [← hrange, ← hfixed]
   simp [RingHom.mem_eqLocus, eq_comm]
 
-/-- If `S` is flat over `K`, every fixed element of `φ` comes from `K`, every idempotent of `S`
-is `0` or `1`, and `K → R` is injective, then every idempotent fixed by
-`Algebra.TensorProduct.lTensor S φ` is `0` or `1`. -/
+/-- If {lean}`S` is flat over {lean}`K`, every fixed element of {lean}`φ` comes from {lean}`K`,
+every idempotent of {lean}`S` is $`0` or $`1`, and $`K \to R` is injective, then every idempotent
+fixed by {lean}`Algebra.TensorProduct.lTensor (S := K) S φ` is $`0` or $`1`. -/
 theorem eq_zero_or_eq_one_of_isIdempotentElem_of_lTensor_apply_eq_self_of_injective
     {K S R : Type*} [CommRing K] [CommRing S] [CommRing R] [Algebra K S] [Algebra K R]
     [Module.Flat K S] (φ : R →ₐ[K] R) (hφ : ∀ r, φ r = r → r ∈ Set.range (algebraMap K R))
@@ -251,8 +266,9 @@ theorem eq_zero_or_eq_one_of_isIdempotentElem_of_lTensor_apply_eq_self_of_inject
   · exact Or.inl (TensorProduct.zero_tmul _ _)
   · exact Or.inr Algebra.TensorProduct.one_def.symm
 
-/-- If every fixed element of `φ` comes from the field `K` and every idempotent of `S` is
-`0` or `1`, then every idempotent fixed by `Algebra.TensorProduct.lTensor S φ` is `0` or `1`. -/
+/-- If every fixed element of {lean}`φ` comes from the field {lean}`K` and every idempotent of
+{lean}`S` is $`0` or $`1`, then every idempotent fixed by
+{lean}`Algebra.TensorProduct.lTensor (S := K) S φ` is $`0` or $`1`. -/
 theorem eq_zero_or_eq_one_of_isIdempotentElem_of_lTensor_apply_eq_self {K S R : Type*} [Field K]
     [CommRing S] [CommRing R] [Algebra K S] [Algebra K R]
     (φ : R →ₐ[K] R) (hφ : ∀ r, φ r = r → r ∈ Set.range (algebraMap K R))

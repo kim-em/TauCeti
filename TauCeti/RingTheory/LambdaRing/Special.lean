@@ -11,132 +11,148 @@ public import TauCeti.RingTheory.LambdaRing.Binomial
 public import TauCeti.RingTheory.LambdaRing.LocallyConstant
 public import TauCeti.RingTheory.LambdaRing.Pi
 public import TauCeti.RingTheory.LambdaRing.UniversalSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Special λ-rings
 
-A pre-λ structure is *special* when `λ_t 1 = 1 + t` and the operations on products and on
+A pre-λ structure is _special_ when $`\lambda_t(1) = 1 + t` and the operations on products and on
 iterated operations are given by the universal integral polynomials of
-`TauCeti.lambdaProductPoly` and `TauCeti.lambdaIterationPoly`:
+{name}`TauCeti.lambdaProductPoly` and {name}`TauCeti.lambdaIterationPoly`:
 
-```text
+```
 λⁿ (x y)  = Pₙ(λ¹ x, …, λⁿ x; λ¹ y, …, λⁿ y),
 λⁿ (λᵐ x) = P_{n,m}(λ¹ x, …, λⁿᵐ x).
 ```
 
-These are the identities that hold when `x` and `y` are sums of line elements. Grothendieck called
-such structures *special λ-rings*, keeping *λ-ring* for what is here a pre-λ structure; in later
-usage they are simply *λ-rings*. Specialness is the hypothesis under which the Adams operations
+These are the identities that hold when $`x` and $`y` are sums of line elements. Grothendieck called
+such structures _special λ-rings_, keeping _λ-ring_ for what is here a pre-λ structure; in later
+usage they are simply _λ-rings_. Specialness is the hypothesis under which the Adams operations
 are ring homomorphisms and the γ-filtration is multiplicative, and the exterior power operations
-on `K₀` of a commutative ring are its motivating example.
+on $`K_0` of a commutative ring are its motivating example.
 
-Multiplying by a line element `l` scales the operations of a special λ-ring:
-`λⁿ (x l) = λⁿ x lⁿ`, the universal product polynomial at the one-letter alphabet `{l}`. So the
-powers of a line element of a special λ-ring are line elements.
+Multiplying by a line element $`l` scales the operations of a special λ-ring:
+$`\lambda^n(x l) = \lambda^n(x)\, l^n`, the universal product polynomial at the one-letter alphabet
+$`\{l\}`. So the powers of a line element of a special λ-ring are line elements.
 
-In a special λ-ring the Adams operations `ψⁿ`, `n ≥ 1`, are ring endomorphisms, and
-`ψⁿ ∘ ψᵐ = ψⁿᵐ`. Since `ψⁿ x` is the universal Adams polynomial `TauCeti.lambdaAdamsPoly n` in the
-λ-operations of `x`, the product and iteration identities reduce both statements to identities
-between universal polynomials, which hold because they hold for power sums of finite multisets.
+In a special λ-ring the Adams operations $`\psi^n`, $`n \ge 1`, are ring endomorphisms, and
+$`\psi^n \circ \psi^m = \psi^{nm}`. Since $`\psi^n x` is the universal Adams polynomial
+{forward_lean}`TauCeti.lambdaAdamsPoly n` in the λ-operations of $`x`, the product and iteration
+identities reduce both statements to identities between universal polynomials, which hold because
+they hold for power sums of finite multisets.
 
 Specialness transfers along morphisms: it descends along injective morphisms and passes to the
 targets of surjective ones. In particular λ-subrings and quotients by λ-ideals of special λ-rings
-are special. The componentwise structure on a product of rings (`TauCeti.PreLambdaStructure.pi`)
-is special exactly when every factor is; hence the pointwise structure on locally constant
-functions with values in a special λ-ring is special.
+are special. The componentwise structure on a product of rings
+({name}`TauCeti.PreLambdaStructure.pi`) is special exactly when every factor is; hence the pointwise
+structure on locally constant functions with values in a special λ-ring is special.
 
-A ring homomorphism between special λ-rings is a morphism as soon as it commutes with the
-operations on a set `s` of λ-generators of the source, that is, a set for which the elements `λᵐ x`,
-`x ∈ s`, generate the ring: by the two identities, the operations on sums and products of such
+A ring homomorphism between special λ-rings is a morphism as soon as it commutes with the operations
+on a set $`s` of λ-generators of the source, that is, a set for which the elements $`\lambda^m(x)`,
+$`x \in s`, generate the ring: by the two identities, the operations on sums and products of such
 elements are integral polynomials in them. Likewise a special structure is determined by its
 operations on such a set.
 
-In terms of the total operation `λ_t x = ∑ₙ λⁿ x tⁿ`, specialness says that `λ_t` carries products
-and the operations `λᵐ` to the universal operations `PowerSeries.lambdaProduct` and
-`PowerSeries.lambdaIteration` on power series with constant coefficient `1`. Since `λ_t` turns sums
-into products, and the universal operations satisfy the corresponding distributive and sum laws, the
-two identities hold everywhere as soon as they hold on a set generating the ring as an additive
-group (`TauCeti.PreLambdaStructure.isSpecial_of_closure_of_totalSeries`).
+In terms of the total operation $`\lambda_t(x) = \sum_n \lambda^n(x)\, t^n`, specialness says that
+$`\lambda_t` carries products and the operations $`\lambda^m` to the universal operations
+{name}`PowerSeries.lambdaProduct` and {name}`PowerSeries.lambdaIteration` on power series with
+constant coefficient $`1`. Since $`\lambda_t` turns sums into products, and the universal operations
+satisfy the corresponding distributive and sum laws, the two identities hold everywhere as soon as
+they hold on a set generating the ring as an additive group
+({forward}`TauCeti.PreLambdaStructure.isSpecial_of_closure_of_totalSeries`).
 
-For the line-monomial structure on the monoid algebra `A[M]` of a commutative monoid the monomials
-`a [m]` are such generators, and the total operation of `a [m]` is that of `a` rescaled by `[m]`.
-Hence this structure is special exactly when the structure on `A` is. It is the only special
-structure on `A[M]` extending that of `A` in which every basis monomial is a line element, because
+For the line-monomial structure on the monoid algebra $`A[M]` of a commutative monoid the monomials
+$`a[m]` are such generators, and the total operation of $`a[m]` is that of $`a` rescaled by $`[m]`.
+Hence this structure is special exactly when the structure on $`A` is. It is the only special
+structure on $`A[M]` extending that of $`A` in which every basis monomial is a line element, because
 multiplying by a line element rescales the total operation.
 
 A pre-λ ring additively generated by a submonoid of line elements is special, since the two
 identities are immediate for line elements. Conversely, in a special λ-ring the line elements form a
-submonoid, and morphisms from the line-monomial structure on `ℤ[M]` correspond to monoid
-homomorphisms from `M` to this submonoid.
+submonoid, and morphisms from the line-monomial structure on $`\mathbb{Z}[M]` correspond to monoid
+homomorphisms from $`M` to this submonoid.
 
-The binomial structure `λⁿ m = (m choose n)` on `ℤ` is special, and it is the only special
-structure on `ℤ`: `ℤ` is additively generated by the line element `1`. Consequently the pointwise
-binomial structure on locally constant integer-valued functions, the target of the rank
-augmentation of projective `K₀`, is special. The sum-law structure `λ_t m = (1 + t + t²)ᵐ` on `ℤ`
-is a pre-λ structure that is not special. (The binomial structure on an arbitrary binomial ring is
-special as well, by Elliott's theorem; that case is not treated here.)
+The binomial structure $`\lambda^n(m) = \binom{m}{n}` on $`\mathbb{Z}` is special, and it is the
+only special structure on $`\mathbb{Z}`: $`\mathbb{Z}` is additively generated by the line element
+$`1`. Consequently the pointwise binomial structure on locally constant integer-valued functions,
+the target of the rank augmentation of projective $`K_0`, is special. The sum-law structure
+$`\lambda_t(m) = (1 + t + t^2)^m` on $`\mathbb{Z}` is a pre-λ structure that is not special. (The
+binomial structure on an arbitrary binomial ring is special as well, by Elliott's theorem; that case
+is not treated here.)
 
 ## Main definitions
 
-* `TauCeti.PreLambdaStructure.IsSpecial`: special pre-λ structures.
-* `TauCeti.PreLambdaStructure.IsSpecial.homOfClosureLambda`: a ring homomorphism between special
-  λ-rings that commutes with the operations on λ-generators, as a morphism.
-* `TauCeti.PreLambdaStructure.IsSpecial.adamsRingHom`: an Adams operation of a special λ-ring as a
-  ring endomorphism.
-* `TauCeti.PreLambdaStructure.IsSpecial.lineSubmonoid`: the line elements of a special λ-ring.
-* `TauCeti.PreLambdaStructure.IsSpecial.lineMonomialHomEquiv`: morphisms from the line-monomial
-  structure on `ℤ[M]` to a special λ-ring are monoid homomorphisms from `M` to its line elements.
+* {forward}`TauCeti.PreLambdaStructure.IsSpecial`: special pre-λ structures.
+* {forward}`TauCeti.PreLambdaStructure.IsSpecial.homOfClosureLambda`: a ring homomorphism between
+  special λ-rings that commutes with the operations on λ-generators, as a morphism.
+* {forward}`TauCeti.PreLambdaStructure.IsSpecial.adamsRingHom`: an Adams operation of a special
+  λ-ring as a ring endomorphism.
+* {forward}`TauCeti.PreLambdaStructure.IsSpecial.lineSubmonoid`: the line elements of a special
+  λ-ring.
+* {forward}`TauCeti.PreLambdaStructure.IsSpecial.lineMonomialHomEquiv`: morphisms from the
+  line-monomial structure on $`\mathbb{Z}[M]` to a special λ-ring are monoid homomorphisms from $`M`
+  to its line elements.
 
 ## Main results
 
-* `TauCeti.PreLambdaStructure.IsSpecial.of_injective` and
-  `TauCeti.PreLambdaStructure.IsSpecial.of_surjective`: transport of specialness along morphisms;
-  `TauCeti.PreLambdaStructure.IsSpecial.restrict` and
-  `TauCeti.PreLambdaStructure.IsSpecial.quotient`: λ-subrings and quotients by λ-ideals.
-* `TauCeti.PreLambdaStructure.isSpecial_map_iff`: specialness is invariant under isomorphism.
-* `TauCeti.PreLambdaStructure.IsSpecial.eq_of_closure_lambda`: a special structure is determined by
-  its operations on λ-generators.
-* `TauCeti.PreLambdaStructure.isSpecial_pi_iff`: a product is special exactly when every factor is.
-* `TauCeti.PreLambdaStructure.IsSpecial.locallyConstant`: pointwise structures on locally constant
-  functions with values in a special λ-ring are special.
-* `TauCeti.PreLambdaStructure.lambda_multiset_sum_of_isLine`: `λⁿ (l₁ + ⋯ + lₖ) = eₙ(l₁, …, lₖ)`
-  for line elements `lᵢ`.
-* `TauCeti.PreLambdaStructure.lambda_comp_mem_fwdDiffNilpotentSubring`: the λ-operations preserve
-  families annihilated by an iterated forward difference.
-* `TauCeti.PreLambdaStructure.isSpecial_iff_totalSeries`: specialness in terms of the total
+* {forward}`TauCeti.PreLambdaStructure.IsSpecial.of_injective` and
+  {forward}`TauCeti.PreLambdaStructure.IsSpecial.of_surjective`: transport of specialness along
+  morphisms; {forward}`TauCeti.PreLambdaStructure.IsSpecial.restrict` and
+  {forward}`TauCeti.PreLambdaStructure.IsSpecial.quotient`: λ-subrings and quotients by λ-ideals.
+* {forward}`TauCeti.PreLambdaStructure.isSpecial_map_iff`: specialness is invariant under
+  isomorphism.
+* {forward}`TauCeti.PreLambdaStructure.IsSpecial.eq_of_closure_lambda`: a special structure is
+  determined by its operations on λ-generators.
+* {forward}`TauCeti.PreLambdaStructure.isSpecial_pi_iff`: a product is special exactly when every
+  factor is.
+* {forward}`TauCeti.PreLambdaStructure.IsSpecial.locallyConstant`: pointwise structures on locally
+  constant functions with values in a special λ-ring are special.
+* {forward}`TauCeti.PreLambdaStructure.lambda_multiset_sum_of_isLine`:
+  $`\lambda^n(l_1 + \cdots + l_k) = e_n(l_1, \ldots, l_k)` for line elements $`l_i`.
+* {forward}`TauCeti.PreLambdaStructure.lambda_comp_mem_fwdDiffNilpotentSubring`: the λ-operations
+  preserve families annihilated by an iterated forward difference.
+* {forward}`TauCeti.PreLambdaStructure.isSpecial_iff_totalSeries`: specialness in terms of the total
   operation.
-* `TauCeti.PreLambdaStructure.isSpecial_of_closure_of_totalSeries`: specialness is checked on
-  additive generators.
-* `TauCeti.PreLambdaStructure.isSpecial_of_closure`: a pre-λ ring additively generated by a
+* {forward}`TauCeti.PreLambdaStructure.isSpecial_of_closure_of_totalSeries`: specialness is checked
+  on additive generators.
+* {forward}`TauCeti.PreLambdaStructure.isSpecial_of_closure`: a pre-λ ring additively generated by a
   submonoid of line elements is special.
-* `TauCeti.PreLambdaStructure.isSpecial_lineMonomial`,
-  `TauCeti.PreLambdaStructure.isSpecial_lineMonomial_iff`: the line-monomial structure on `A[M]` is
-  special exactly when the structure on `A` is; `isSpecial_lineMonomial_binomial_int` is the case
-  of `ℤ[M]`.
-* `TauCeti.PreLambdaStructure.eq_lineMonomial`: uniqueness of the line-monomial structure among
-  special structures extending that of the coefficients, with basis monomials as line elements.
-* `TauCeti.PreLambdaStructure.IsSpecial.isLine_mul`: in a special λ-ring, products of line
+* {forward}`TauCeti.PreLambdaStructure.isSpecial_lineMonomial`,
+  {forward}`TauCeti.PreLambdaStructure.isSpecial_lineMonomial_iff`: the line-monomial structure on
+  $`A[M]` is special exactly when the structure on $`A` is;
+  {forward (full := TauCeti.PreLambdaStructure.isSpecial_lineMonomial_binomial_int)}`isSpecial_lineMonomial_binomial_int`
+  is the case of $`\mathbb{Z}[M]`.
+* {forward}`TauCeti.PreLambdaStructure.eq_lineMonomial`: uniqueness of the line-monomial structure
+  among special structures extending that of the coefficients, with basis monomials as line
+  elements.
+* {forward}`TauCeti.PreLambdaStructure.IsSpecial.isLine_mul`: in a special λ-ring, products of line
   elements are line elements.
-* `TauCeti.PreLambdaStructure.isSpecial_binomial_int`: the binomial structure on `ℤ` is special.
-* `TauCeti.PreLambdaStructure.isSpecial_iff_eq_binomial`: it is the only special structure on `ℤ`.
-* `TauCeti.PreLambdaStructure.IsSpecial.lambda_mul_of_isLine`,
-  `TauCeti.PreLambdaStructure.IsSpecial.totalSeries_mul_of_isLine`: `λⁿ (x l) = λⁿ x lⁿ` and
-  `λ_t (x l) = λ_(l t) x` for a line element `l`.
-* `TauCeti.PreLambdaStructure.IsSpecial.isLine_pow`: powers of line elements are line elements.
-* `TauCeti.PreLambdaStructure.IsSpecial.adams_mul`,
-  `TauCeti.PreLambdaStructure.IsSpecial.adams_apply_one`: the Adams operations of a special λ-ring
-  are multiplicative and fix `1`.
-* `TauCeti.PreLambdaStructure.IsSpecial.adams_adams`: `ψⁿ (ψᵐ x) = ψⁿᵐ x`.
+* {forward}`TauCeti.PreLambdaStructure.isSpecial_binomial_int`: the binomial structure on
+  $`\mathbb{Z}` is special.
+* {forward}`TauCeti.PreLambdaStructure.isSpecial_iff_eq_binomial`: it is the only special structure
+  on $`\mathbb{Z}`.
+* {forward}`TauCeti.PreLambdaStructure.IsSpecial.lambda_mul_of_isLine`,
+  {forward}`TauCeti.PreLambdaStructure.IsSpecial.totalSeries_mul_of_isLine`:
+  $`\lambda^n(x l) = \lambda^n(x)\, l^n` and $`\lambda_t(x l) = \lambda_{l t}(x)` for a line element
+  $`l`.
+* {forward}`TauCeti.PreLambdaStructure.IsSpecial.isLine_pow`: powers of line elements are line
+  elements.
+* {forward}`TauCeti.PreLambdaStructure.IsSpecial.adams_mul`,
+  {forward}`TauCeti.PreLambdaStructure.IsSpecial.adams_apply_one`: the Adams operations of a special
+  λ-ring are multiplicative and fix $`1`.
+* {forward}`TauCeti.PreLambdaStructure.IsSpecial.adams_adams`: $`\psi^n(\psi^m(x)) = \psi^{nm}(x)`.
 
 ## References
 
-* C. A. Weibel, *The K-book*, §II.4, 4.3–4.3.2, and pp. 93–94 for the Adams operations.
-* D. Knutson, *λ-rings and the representation theory of the symmetric group*, Lecture Notes in
+* C. A. Weibel, _The K-book_, §II.4, 4.3–4.3.2, and pp. 93–94 for the Adams operations.
+* D. Knutson, _λ-rings and the representation theory of the symmetric group_, Lecture Notes in
   Mathematics 308, Chapter I.
-* M. F. Atiyah, D. O. Tall, *Group representations, λ-rings and the J-homomorphism*,
+* M. F. Atiyah, D. O. Tall, _Group representations, λ-rings and the J-homomorphism_,
   Topology 8 (1969), §I.1.
-* D. Yau, *Lambda-rings*, Chapter 1.
-* J. Elliott, *Binomial rings, integer-valued polynomials, and λ-rings*,
+* D. Yau, _Lambda-rings_, Chapter 1.
+* J. Elliott, _Binomial rings, integer-valued polynomials, and λ-rings_,
   J. Pure Appl. Algebra 207 (2006).
 -/
 
@@ -155,43 +171,49 @@ variable (Λ : PreLambdaStructure R) {Λ' : PreLambdaStructure S}
 
 /-! ### Special structures -/
 
-/-- A pre-λ structure is *special* if `1` is a line element, `λ_t 1 = 1 + t`, and the operations
-on products and on iterated operations are given by the universal polynomials:
-`λⁿ (x y) = Pₙ(λ¹ x, …, λⁿ x; λ¹ y, …, λⁿ y)` (`TauCeti.lambdaProductPoly`) and
-`λⁿ (λᵐ x) = P_{n,m}(λ¹ x, …, λⁿᵐ x)` (`TauCeti.lambdaIterationPoly`). -/
+/-- A pre-λ structure is _special_ if $`1` is a line element, $`\lambda_t(1) = 1 + t`, and the
+operations on products and on iterated operations are given by the universal polynomials:
+$`\lambda^n(x y) = P_n(\lambda^1(x), \ldots, \lambda^n(x); \lambda^1(y), \ldots, \lambda^n(y))`
+({name}`TauCeti.lambdaProductPoly`) and
+$`\lambda^n(\lambda^m(x)) = P_{n,m}(\lambda^1(x), \ldots, \lambda^{nm}(x))`
+({name}`TauCeti.lambdaIterationPoly`). -/
 structure IsSpecial : Prop where
-  /-- `λ_t 1 = 1 + t`: `λⁿ 1 = 0` for `n ≥ 2`. -/
+  /-- $`\lambda_t(1) = 1 + t`: $`\lambda^n(1) = 0` for $`n \ge 2`. -/
   isLine_one : Λ.IsLine 1
-  /-- The product identity `λⁿ (x y) = Pₙ(λ¹ x, …, λⁿ x; λ¹ y, …, λⁿ y)`. -/
+  /-- The product identity
+  $`\lambda^n(x y) = P_n(\lambda^1(x), \ldots, \lambda^n(x); \lambda^1(y), \ldots, \lambda^n(y))`.
+-/
   lambda_mul (n : ℕ) (x y : R) :
     Λ.lambda n (x * y) =
       aeval (Sum.elim (fun r => Λ.lambda (r + 1) x) fun r => Λ.lambda (r + 1) y)
         (lambdaProductPoly n)
-  /-- The iteration identity `λⁿ (λᵐ x) = P_{n,m}(λ¹ x, …, λⁿᵐ x)`. -/
+  /-- The iteration identity
+  $`\lambda^n(\lambda^m(x)) = P_{n,m}(\lambda^1(x), \ldots, \lambda^{nm}(x))`. -/
   lambda_lambda (n m : ℕ) (x : R) :
     Λ.lambda n (Λ.lambda m x) = aeval (fun r => Λ.lambda (r + 1) x) (lambdaIterationPoly n m)
 
 variable {Λ}
 
-/-- **The product identity in series form**: in a special λ-ring the total operation of a product is
-the universal product (`PowerSeries.lambdaProduct`) of the total operations,
-`λ_t (x y) = λ_t x ⊛ λ_t y`. -/
+/-- *The product identity in series form*: in a special λ-ring the total operation of a product is
+the universal product ({name}`PowerSeries.lambdaProduct`) of the total operations,
+$`\lambda_t(x y) = \lambda_t(x) \circledast \lambda_t(y)`. -/
 theorem IsSpecial.totalSeries_mul (h : Λ.IsSpecial) (x y : R) :
     Λ.totalSeries (x * y) = (Λ.totalSeries x).lambdaProduct (Λ.totalSeries y) := by
   ext n
   simp only [coeff_totalSeries, PowerSeries.coeff_lambdaProduct, h.lambda_mul]
 
-/-- **The iteration identity in series form**: in a special λ-ring the total operation of `λᵐ x` is
-the universal `m`th λ-operation (`PowerSeries.lambdaIteration`) of the total operation of `x`. -/
+/-- *The iteration identity in series form*: in a special λ-ring the total operation of
+$`\lambda^m(x)` is the universal {lean}`m`th λ-operation ({name}`PowerSeries.lambdaIteration`) of
+the total operation of {lean}`x`. -/
 theorem IsSpecial.totalSeries_lambda (h : Λ.IsSpecial) (m : ℕ) (x : R) :
     Λ.totalSeries (Λ.lambda m x) = (Λ.totalSeries x).lambdaIteration m := by
   ext n
   simp only [coeff_totalSeries, PowerSeries.coeff_lambdaIteration, h.lambda_lambda]
 
 variable (Λ) in
-/-- **Specialness in series form**: a pre-λ structure is special exactly when its total operation
-`λ_t` carries products to universal products and `λᵐ` to the universal `m`th λ-operation on power
-series. The case `m = 0` of the latter says that `1` is a line element. -/
+/-- *Specialness in series form*: a pre-λ structure is special exactly when its total operation
+$`\lambda_t` carries products to universal products and $`\lambda^m` to the universal $`m`th
+λ-operation on power series. The case $`m = 0` of the latter says that $`1` is a line element. -/
 theorem isSpecial_iff_totalSeries : Λ.IsSpecial ↔
     (∀ x y, Λ.totalSeries (x * y) = (Λ.totalSeries x).lambdaProduct (Λ.totalSeries y)) ∧
       ∀ m x, Λ.totalSeries (Λ.lambda m x) = (Λ.totalSeries x).lambdaIteration m := by
@@ -245,8 +267,8 @@ theorem isSpecial_map_iff (e : R ≃+* S) : (Λ.map e).IsSpecial ↔ Λ.IsSpecia
 
 /-! ### Morphisms out of a special λ-ring -/
 
-/-- If a ring homomorphism between special λ-rings commutes with the operations on a set `s`, then
-it commutes with the operations on the products of the elements `λᵐ x`, `x ∈ s`. -/
+/-- If a ring homomorphism between special λ-rings commutes with the operations on a set {lean}`s`,
+then it commutes with the operations on the products of the elements $`\lambda^m(x)`, $`x \in s`. -/
 private theorem map_lambda_of_mem_closure_lambda (h : Λ.IsSpecial) (h' : Λ'.IsSpecial)
     (f : R →+* S) {s : Set R} (hf : ∀ n, ∀ x ∈ s, f (Λ.lambda n x) = Λ'.lambda n (f x)) {y : R}
     (hy : y ∈ Submonoid.closure (⋃ n, Λ.lambda n '' s)) (n : ℕ) :
@@ -265,10 +287,10 @@ private theorem map_lambda_of_mem_closure_lambda (h : Λ.IsSpecial) (h' : Λ'.Is
     congr 2
     ext (r | r) <;> simp [hx, hy]
 
-/-- **Morphisms between special λ-rings are detected on λ-generators**: let `s` be a subset of a
-special λ-ring `R` such that the elements `λᵐ x`, for `x ∈ s`, generate `R` as a ring. A ring
-homomorphism from `R` to a special λ-ring that commutes with the λ-operations on the elements of
-`s` is a morphism of pre-λ structures. -/
+/-- *Morphisms between special λ-rings are detected on λ-generators*: let {lean}`s` be a subset of a
+special λ-ring {lean}`R` such that the elements $`\lambda^m(x)`, for $`x \in s`, generate {lean}`R`
+as a ring. A ring homomorphism from {lean}`R` to a special λ-ring that commutes with the
+λ-operations on the elements of {lean}`s` is a morphism of pre-λ structures. -/
 def IsSpecial.homOfClosureLambda (h : Λ.IsSpecial) (h' : Λ'.IsSpecial) (f : R →+* S) {s : Set R}
     (hs : Subring.closure (⋃ n, Λ.lambda n '' s) = ⊤)
     (hf : ∀ n, ∀ x ∈ s, f (Λ.lambda n x) = Λ'.lambda n (f x)) : PreLambdaHom Λ Λ' :=
@@ -284,9 +306,9 @@ theorem IsSpecial.coe_homOfClosureLambda (h : Λ.IsSpecial) (h' : Λ'.IsSpecial)
     ⇑(h.homOfClosureLambda h' f hs hf) = f :=
   PreLambdaHom.coe_ofClosure _ _ _
 
-/-- **A special structure is determined on λ-generators**: two special structures on `R` whose
-operations agree on a set `s` are equal, if the elements `λᵐ x`, for `x ∈ s`, generate `R` as a
-ring. -/
+/-- *A special structure is determined on λ-generators*: two special structures on {lean}`R` whose
+operations agree on a set {lean}`s` are equal, if the elements $`\lambda^m(x)`, for $`x \in s`,
+generate {lean}`R` as a ring. -/
 theorem IsSpecial.eq_of_closure_lambda {Λ₁ Λ₂ : PreLambdaStructure R} (h₁ : Λ₁.IsSpecial)
     (h₂ : Λ₂.IsSpecial) {s : Set R} (hs : Subring.closure (⋃ n, Λ₁.lambda n '' s) = ⊤)
     (h : ∀ n, ∀ x ∈ s, Λ₁.lambda n x = Λ₂.lambda n x) : Λ₁ = Λ₂ := by
@@ -321,8 +343,8 @@ theorem IsSpecial.locallyConstant (h : Λ.IsSpecial) (X : Type*) [TopologicalSpa
 
 /-! ### Sums of line elements -/
 
-/-- The total operation of a sum of line elements `l₁, …, lₖ` is `∏ᵢ (1 + lᵢ t)`, the generating
-series of their elementary symmetric functions. -/
+/-- The total operation of a sum of line elements $`l_1, \ldots, l_k` is $`\prod_i (1 + l_i t)`, the
+generating series of their elementary symmetric functions. -/
 theorem totalSeries_multiset_sum_of_isLine {s : Multiset R} (hs : ∀ l ∈ s, Λ.IsLine l) :
     Λ.totalSeries s.sum = PowerSeries.mk fun n => s.esymm n := by
   rw [Multiset.mk_esymm_eq_prod_one_add_X]
@@ -333,17 +355,17 @@ theorem totalSeries_multiset_sum_of_isLine {s : Multiset R} (hs : ∀ l ∈ s, �
       (hs a (Multiset.mem_cons_self a s)).totalSeries_eq,
       ih fun l hl => hs l (Multiset.mem_cons_of_mem hl)]
 
-/-- **The λ-operations of a sum of line elements are their elementary symmetric functions**:
-`λⁿ (l₁ + ⋯ + lₖ) = eₙ(l₁, …, lₖ)`. -/
+/-- *The λ-operations of a sum of line elements are their elementary symmetric functions*:
+$`\lambda^n(l_1 + \cdots + l_k) = e_n(l_1, \ldots, l_k)`. -/
 theorem lambda_multiset_sum_of_isLine {s : Multiset R} (hs : ∀ l ∈ s, Λ.IsLine l) (n : ℕ) :
     Λ.lambda n s.sum = s.esymm n := by
   rw [← coeff_totalSeries, totalSeries_multiset_sum_of_isLine hs, PowerSeries.coeff_mk]
 
 /-! ### Families annihilated by iterated differences -/
 
-/-- **The λ-operations preserve families annihilated by iterated differences**: if some iterate of
-the forward difference `Δ_[h]` annihilates `f : M → R`, then some iterate annihilates
-`c ↦ λⁿ (f c)`. -/
+/-- *The λ-operations preserve families annihilated by iterated differences*: if some iterate of
+the forward difference $`\Delta_h` annihilates $`f : M \to R`, then some iterate annihilates
+$`c \mapsto \lambda^n(f(c))`. -/
 theorem lambda_comp_mem_fwdDiffNilpotentSubring {M : Type*} [AddCommMonoid M] {h : M}
     {f : M → R} (hf : f ∈ fwdDiffNilpotentSubring R h) (n : ℕ) :
     (fun c => Λ.lambda n (f c)) ∈ fwdDiffNilpotentSubring R h := by
@@ -377,8 +399,8 @@ theorem lambda_comp_mem_fwdDiffNilpotentSubring {M : Type*} [AddCommMonoid M] {h
 
 /-! ### Specialness on additive generators -/
 
-/-- The product identity for the elements of a set generating `R` as an additive group implies it
-for all elements: both sides turn sums in either factor into products of power series. -/
+/-- The product identity for the elements of a set generating {lean}`R` as an additive group implies
+it for all elements: both sides turn sums in either factor into products of power series. -/
 private theorem totalSeries_mul_of_closure {s : Set R} (hs : AddSubgroup.closure s = ⊤)
     (hmul : ∀ x ∈ s, ∀ y ∈ s,
       Λ.totalSeries (x * y) = (Λ.totalSeries x).lambdaProduct (Λ.totalSeries y)) (x y : R) :
@@ -402,29 +424,29 @@ private theorem totalSeries_mul_of_closure {s : Set R} (hs : AddSubgroup.closure
   rw [mul_comm, PowerSeries.lambdaProduct_comm]
   exact key x (fun z hz => hmul z hz x hx) y
 
-/-- The sum law for `λᵐ` in series form, when the total operation carries products to universal
-products. -/
+/-- The sum law for $`\lambda^m` in series form, when the total operation carries products to
+universal products. -/
 private theorem totalSeries_lambda_add
     (hmul : ∀ x y, Λ.totalSeries (x * y) = (Λ.totalSeries x).lambdaProduct (Λ.totalSeries y))
     (m : ℕ) (x y : R) : Λ.totalSeries (Λ.lambda m (x + y)) = ∏ p ∈ Finset.antidiagonal m,
       (Λ.totalSeries (Λ.lambda p.1 x)).lambdaProduct (Λ.totalSeries (Λ.lambda p.2 y)) := by
   simp only [lambda_add, totalSeries_sum, hmul]
 
-/-- The sum law for the universal `m`th λ-operation on total operations. -/
+/-- The sum law for the universal {lean}`m`th λ-operation on total operations. -/
 private theorem lambdaIteration_totalSeries_add (m : ℕ) (x y : R) :
     (Λ.totalSeries (x + y)).lambdaIteration m = ∏ p ∈ Finset.antidiagonal m,
       ((Λ.totalSeries x).lambdaIteration p.1).lambdaProduct
         ((Λ.totalSeries y).lambdaIteration p.2) := by
   rw [totalSeries_add, PowerSeries.mul_lambdaIteration (by simp) (by simp)]
 
-/-- The iteration identity at `0`. -/
+/-- The iteration identity at $`0`. -/
 private theorem totalSeries_lambda_zero (h₁ : Λ.IsLine 1) (m : ℕ) :
     Λ.totalSeries (Λ.lambda m 0) = (Λ.totalSeries 0).lambdaIteration m := by
   rcases eq_or_ne m 0 with rfl | hm
   · simp [h₁.totalSeries_eq]
   · rw [Λ.lambda_apply_zero_of_ne_zero hm, totalSeries_zero, PowerSeries.one_lambdaIteration hm]
 
-/-- If the iteration identity holds at `x`, then it holds at `-x`. -/
+/-- If the iteration identity holds at {lean}`x`, then it holds at $`-x`. -/
 private theorem totalSeries_lambda_neg (h₁ : Λ.IsLine 1)
     (hmul : ∀ x y, Λ.totalSeries (x * y) = (Λ.totalSeries x).lambdaProduct (Λ.totalSeries y))
     {x : R} (hx : ∀ m, Λ.totalSeries (Λ.lambda m x) = (Λ.totalSeries x).lambdaIteration m)
@@ -444,9 +466,9 @@ private theorem totalSeries_lambda_neg (h₁ : Λ.IsLine 1)
       rw [Finset.mem_antidiagonal] at hp
       rw [hx, ih p.2 (by grind)]
 
-/-- **Specialness is checked on additive generators**: if the product and iteration identities hold
-for the elements of a set generating `R` as an additive group, then the structure is special. The
-generators need not be line elements. -/
+/-- *Specialness is checked on additive generators*: if the product and iteration identities hold
+for the elements of a set generating {lean}`R` as an additive group, then the structure is special.
+The generators need not be line elements. -/
 theorem isSpecial_of_closure_of_totalSeries {s : Set R} (hs : AddSubgroup.closure s = ⊤)
     (hmul : ∀ x ∈ s, ∀ y ∈ s,
       Λ.totalSeries (x * y) = (Λ.totalSeries x).lambdaProduct (Λ.totalSeries y))
@@ -470,9 +492,9 @@ theorem isSpecial_of_closure_of_totalSeries {s : Set R} (hs : AddSubgroup.closur
     simp only [totalSeries_lambda_add hmul', lambdaIteration_totalSeries_add, hx, hy]
   | neg x _ hx => exact totalSeries_lambda_neg h₁ hmul' hx m
 
-/-- **A pre-λ ring additively generated by a multiplicatively closed set of line elements is
-special**: if a submonoid `L` of `R` consists of line elements and generates `R` as an additive
-group, then the structure is special. -/
+/-- *A pre-λ ring additively generated by a multiplicatively closed set of line elements is
+special*: if a submonoid {lean}`L` of {lean}`R` consists of line elements and generates {lean}`R` as
+an additive group, then the structure is special. -/
 theorem isSpecial_of_closure {L : Submonoid R} (hL : ∀ l ∈ L, Λ.IsLine l)
     (hgen : AddSubgroup.closure (L : Set R) = ⊤) : Λ.IsSpecial := by
   refine isSpecial_of_closure_of_totalSeries hgen (fun x hx y hy => ?_) fun x hx m => ?_
@@ -486,16 +508,17 @@ theorem isSpecial_of_closure {L : Submonoid R} (hL : ∀ l ∈ L, Λ.IsLine l)
     · rw [(hL x hx).lambda_eq_zero (by omega), (hL x hx).totalSeries_eq,
         PowerSeries.one_add_C_mul_X_lambdaIteration x (by omega), totalSeries_zero]
 
-/-- The binomial structure on `ℤ` is special: `ℤ` is additively generated by the line element
-`1`. -/
+/-- The binomial structure on $`\mathbb{Z}` is special: $`\mathbb{Z}` is additively generated by the
+line element $`1`. -/
 theorem isSpecial_binomial_int : (binomial ℤ).IsSpecial :=
   isSpecial_of_closure (L := ⊥) (by simp) <| by
     rw [Submonoid.coe_bot, ← AddSubgroup.zmultiples_eq_closure, Int.zmultiples_one]
 
 /-! ### Line-monomial structures -/
 
-/-- **The line-monomial structure over a special λ-ring is special**: if `Λ` is special, then so is
-the structure `λⁿ (a [m]) = λⁿ(a) [mⁿ]` on the monoid algebra of a commutative monoid. -/
+/-- *The line-monomial structure over a special λ-ring is special*: if {lean}`Λ` is special, then so
+is the structure $`\lambda^n(a[m]) = \lambda^n(a)[m^n]` on the monoid algebra of a commutative
+monoid. -/
 theorem isSpecial_lineMonomial (h : Λ.IsSpecial) (M : Type*) [CommMonoid M] :
     (lineMonomial Λ M).IsSpecial := by
   -- the monomials `a [m]` generate additively, and the total operation of `a [m]` is that of `a`
@@ -510,22 +533,22 @@ theorem isSpecial_lineMonomial (h : Λ.IsSpecial) (M : Type*) [CommMonoid M] :
     simp only [lineMonomial_lambda_single, totalSeries_lineMonomial_single, h.totalSeries_lambda,
       PowerSeries.map_lambdaIteration, PowerSeries.rescale_lambdaIteration, map_pow]
 
-/-- The line-monomial structure on `A[M]` is special exactly when the structure on the
-coefficients `A` is. -/
+/-- The line-monomial structure on $`A[M]` is special exactly when the structure on the
+coefficients $`A` is. -/
 @[simp]
 theorem isSpecial_lineMonomial_iff {M : Type*} [CommMonoid M] :
     (lineMonomial Λ M).IsSpecial ↔ Λ.IsSpecial :=
   ⟨fun h => h.of_injective (lineMonomialSingleOneHom Λ M) fun a b hab => by
     simpa [MonoidAlgebra.single_right_inj] using hab, fun h => isSpecial_lineMonomial h M⟩
 
-/-- **The line-monomial structure on `ℤ[M]` is special.** -/
+/-- *The line-monomial structure on $`\mathbb{Z}[M]` is special.* -/
 theorem isSpecial_lineMonomial_binomial_int (M : Type*) [CommMonoid M] :
     (lineMonomial (binomial ℤ) M).IsSpecial :=
   isSpecial_lineMonomial isSpecial_binomial_int M
 
 /-! ### Line elements of a special λ-ring -/
 
-/-- **In a special λ-ring, a product of line elements is a line element.** -/
+/-- *In a special λ-ring, a product of line elements is a line element.* -/
 theorem IsSpecial.isLine_mul (h : Λ.IsSpecial) {a b : R} (ha : Λ.IsLine a) (hb : Λ.IsLine b) :
     Λ.IsLine (a * b) := by
   -- by the product identity, `λⁿ (a b)` is `eₙ` of the single element `a b`
@@ -549,9 +572,9 @@ theorem IsSpecial.mem_lineSubmonoid (h : Λ.IsSpecial) {l : R} :
     l ∈ h.lineSubmonoid ↔ Λ.IsLine l :=
   Iff.rfl
 
-/-- **The universal property of the line-monomial structure**: for a special λ-ring, morphisms
-from the line-monomial structure on `ℤ[M]` correspond to monoid homomorphisms from `M` to the
-line elements, by restriction to the basis monomials. -/
+/-- *The universal property of the line-monomial structure*: for a special λ-ring, morphisms from
+the line-monomial structure on $`\mathbb{Z}[M]` correspond to monoid homomorphisms from {lean}`M` to
+the line elements, by restriction to the basis monomials. -/
 def IsSpecial.lineMonomialHomEquiv (h : Λ.IsSpecial) (M : Type*) [CommMonoid M] :
     PreLambdaHom (lineMonomial (binomial ℤ) M) Λ ≃ (M →* h.lineSubmonoid) where
   toFun g := ((g : MonoidAlgebra ℤ M →+* R).toMonoidHom.comp (MonoidAlgebra.of ℤ M)).codRestrict
@@ -578,11 +601,11 @@ theorem IsSpecial.lineMonomialHomEquiv_symm_apply_of (h : Λ.IsSpecial) {M : Typ
     (h.lineMonomialHomEquiv M).symm f (MonoidAlgebra.of ℤ M m) = f m :=
   lineMonomialLift_of _ _ m
 
-/-! ### The binomial structure on `ℤ` -/
+/-! ### The binomial structure on $`\mathbb{Z}` -/
 
-/-- The binomial structure is the only special pre-λ structure on `ℤ`: in a special structure `1`
-is a line element, which forces `λⁿ m = (m choose n)`. In particular the sum-law structure
-`λ_t m = (1 + t + t²)ᵐ` is not special. -/
+/-- The binomial structure is the only special pre-λ structure on $`\mathbb{Z}`: in a special
+structure $`1` is a line element, which forces $`\lambda^n(m) = \binom{m}{n}`. In particular the
+sum-law structure $`\lambda_t(m) = (1 + t + t^2)^m` is not special. -/
 theorem isSpecial_iff_eq_binomial {Λ : PreLambdaStructure ℤ} : Λ.IsSpecial ↔ Λ = binomial ℤ := by
   refine ⟨fun h => ?_, fun h => h ▸ isSpecial_binomial_int⟩
   ext n m
@@ -590,23 +613,24 @@ theorem isSpecial_iff_eq_binomial {Λ : PreLambdaStructure ℤ} : Λ.IsSpecial �
 
 /-! ### Line elements -/
 
-/-- In a special λ-ring, multiplying by a line element `l` rescales the total operation:
-`λ_t (x l) = λ_(l t) x`. -/
+/-- In a special λ-ring, multiplying by a line element {lean}`l` rescales the total operation:
+$`\lambda_t(x l) = \lambda_{l t}(x)`. -/
 theorem IsSpecial.totalSeries_mul_of_isLine (h : Λ.IsSpecial) {l : R} (hl : Λ.IsLine l) (x : R) :
     Λ.totalSeries (x * l) = PowerSeries.rescale l (Λ.totalSeries x) := by
   rw [h.totalSeries_mul, hl.totalSeries_eq, PowerSeries.lambdaProduct_one_add_C_mul_X (by simp)]
 
-/-- **The operations on a multiple of a line element**: in a special λ-ring,
-`λⁿ (x l) = λⁿ x lⁿ` for a line element `l`. -/
+/-- *The operations on a multiple of a line element*: in a special λ-ring,
+$`\lambda^n(x l) = \lambda^n(x)\, l^n` for a line element {lean}`l`. -/
 theorem IsSpecial.lambda_mul_of_isLine (h : Λ.IsSpecial) {l : R} (hl : Λ.IsLine l) (n : ℕ)
     (x : R) : Λ.lambda n (x * l) = Λ.lambda n x * l ^ n := by
   rw [← coeff_totalSeries, h.totalSeries_mul_of_isLine hl, PowerSeries.coeff_rescale,
     coeff_totalSeries, mul_comm]
 
-/-- **Uniqueness of the line-monomial structure**: a special structure on `R[M]` for which the
-inclusion `a ↦ a [1]` of the coefficients commutes with the λ-operations and every basis monomial is
-a line element is the line-monomial structure. For the binomial structure on `ℤ` specialness need
-not be assumed (`TauCeti.PreLambdaStructure.eq_lineMonomial_binomial_int`). -/
+/-- *Uniqueness of the line-monomial structure*: a special structure on $`R[M]` for which the
+inclusion $`a \mapsto a [1]` of the coefficients commutes with the λ-operations and every basis
+monomial is a line element is the line-monomial structure. For the binomial structure on
+$`\mathbb{Z}` specialness need not be assumed
+({name}`TauCeti.PreLambdaStructure.eq_lineMonomial_binomial_int`). -/
 theorem eq_lineMonomial {M : Type*} [CommMonoid M] {Λ₁ : PreLambdaStructure (MonoidAlgebra R M)}
     (h : Λ₁.IsSpecial)
     (hcoeff : ∀ n a, Λ₁.lambda n (MonoidAlgebra.single 1 a) =
@@ -632,12 +656,13 @@ theorem IsSpecial.isLine_pow (h : Λ.IsSpecial) {l : R} (hl : Λ.IsLine l) (k : 
 
 /-! ### Adams operations -/
 
-/-- In a special λ-ring the Adams operations fix the unit: `ψⁿ 1 = 1` for `n ≠ 0`, since `1` is a
-line element. -/
+/-- In a special λ-ring the Adams operations fix the unit: $`\psi^n 1 = 1` for $`n \ne 0`, since
+$`1` is a line element. -/
 theorem IsSpecial.adams_apply_one (h : Λ.IsSpecial) {n : ℕ} (hn : n ≠ 0) : Λ.adams n 1 = 1 := by
   rw [h.isLine_one.adams_eq_pow hn, one_pow]
 
-/-- **The Adams operations of a special λ-ring are multiplicative**: `ψⁿ (x y) = ψⁿ x ψⁿ y`. -/
+/-- *The Adams operations of a special λ-ring are multiplicative*:
+$`\psi^n(x y) = \psi^n(x)\, \psi^n(y)`. -/
 theorem IsSpecial.adams_mul (h : Λ.IsSpecial) (n : ℕ) (x y : R) :
     Λ.adams n (x * y) = Λ.adams n x * Λ.adams n y := by
   have hxy : (fun r => Λ.lambda (r + 1) (x * y)) = fun r =>
@@ -649,7 +674,7 @@ theorem IsSpecial.adams_mul (h : Λ.IsSpecial) (n : ℕ) (x y : R) :
   simp only [map_mul, aeval_rename, Sum.elim_comp_inl, Sum.elim_comp_inr,
     ← adams_eq_aeval_lambdaAdamsPoly]
 
-/-- The `n`th Adams operation of a special λ-ring, for `n ≠ 0`, as a ring endomorphism. -/
+/-- The {lean}`n`th Adams operation of a special λ-ring, for $`n \ne 0`, as a ring endomorphism. -/
 def IsSpecial.adamsRingHom (h : Λ.IsSpecial) {n : ℕ} (hn : n ≠ 0) : R →+* R where
   __ := Λ.adams n
   map_one' := h.adams_apply_one hn
@@ -660,7 +685,7 @@ theorem IsSpecial.coe_adamsRingHom (h : Λ.IsSpecial) {n : ℕ} (hn : n ≠ 0) :
     ⇑(h.adamsRingHom hn) = Λ.adams n :=
   (rfl)
 
-/-- **Composition of Adams operations** in a special λ-ring: `ψⁿ (ψᵐ x) = ψⁿᵐ x`. -/
+/-- *Composition of Adams operations* in a special λ-ring: $`\psi^n(\psi^m(x)) = \psi^{nm}(x)`. -/
 theorem IsSpecial.adams_adams (h : Λ.IsSpecial) (n m : ℕ) (x : R) :
     Λ.adams n (Λ.adams m x) = Λ.adams (n * m) x := by
   rcases eq_or_ne n 0 with rfl | hn

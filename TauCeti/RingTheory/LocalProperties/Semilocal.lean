@@ -10,25 +10,30 @@ public import Mathlib.RingTheory.Spectrum.Maximal.Defs
 import Mathlib.RingTheory.LocalProperties.Basic
 import TauCeti.RingTheory.Localization.Annihilator
 import TauCeti.RingTheory.Localization.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally principal ideals over semilocal rings
 
-Over a commutative ring `B` with finitely many maximal ideals, Chinese remainder across the maximal
+Over a commutative ring $`B` with finitely many maximal ideals, Chinese remainder across the maximal
 ideals promotes stalkwise principal ideals—and stalkwise annihilator equations—to a single global
-generator `u ∈ B`, even when `B` has zero-divisors and is not Noetherian. This gives the algebraic
-local-to-global input for affine schemes with semilocal coordinate rings (e.g. finite over local).
+generator $`u \in B`, even when $`B` has zero-divisors and is not Noetherian. This gives the
+algebraic local-to-global input for affine schemes with semilocal coordinate rings (e.g. finite over
+local).
 
 ## Main results
 
-* `Ideal.exists_eq_span_singleton_of_finite_maximalSpectrum`: over a semilocal ring, an ideal that
-  is principal at every maximal ideal is principal.
-* `Ideal.exists_eq_span_singleton_and_annihilator_of_finite_maximalSpectrum`: if also `J` is locally
-  the annihilator of `I` at every maximal ideal, the generator `u` of `I` has annihilator `J`.
+* {forward}`Ideal.exists_eq_span_singleton_of_finite_maximalSpectrum`: over a semilocal ring, an
+  ideal that is principal at every maximal ideal is principal.
+* {forward}`Ideal.exists_eq_span_singleton_and_annihilator_of_finite_maximalSpectrum`: if also $`J`
+  is locally the annihilator of $`I` at every maximal ideal, the generator $`u` of $`I` has
+  annihilator $`J`.
 
 ## References
 
-* N. Bourbaki, *Commutative Algebra*, Chapter II, §5, no. 3, Proposition 5.
+* N. Bourbaki, _Commutative Algebra_, Chapter II, §5, no. 3, Proposition 5.
 -/
 
 public section
@@ -64,8 +69,10 @@ private lemma span_singleton_sum_eq_atPrime {B : Type*} [CommRing B] [Fintype (M
       (Ideal.eq_top_of_isUnit_mem _ (sub_sub_cancel v 1 ▸ sub_mem hvm hm1) isUnit_one)
   rw [hsum, Ideal.span_singleton_mul_left_unit hv]
 
-/-- **Locally principal ideals over a semilocal ring are principal.** Any ideal `I` of `B` whose
-extension to `Localization.AtPrime M` is principal for every maximal ideal `M` is principal. -/
+/-- *Locally principal ideals over a semilocal ring are principal.* Any ideal {lean}`I` of {lean}`B`
+whose extension to {name}`Localization.AtPrime` $`M` is principal for every maximal ideal $`M` is
+principal.
+-/
 theorem exists_eq_span_singleton_of_finite_maximalSpectrum {B : Type*} [CommRing B]
     [Finite (MaximalSpectrum B)] (I : Ideal B)
     (hI : ∀ (M : Ideal B) [M.IsMaximal], ∃ x : Localization.AtPrime M,
@@ -88,9 +95,9 @@ theorem exists_eq_span_singleton_of_finite_maximalSpectrum {B : Type*} [CommRing
     rwa [Pi.single_eq_same, ← map_one (Ideal.Quotient.mk m.asIdeal), Ideal.Quotient.eq] at h
   · have h := hc j m; rwa [Pi.single_eq_of_ne' hj, Ideal.Quotient.eq_zero_iff_mem] at h
 
-/-- **Locally principal ideals and their annihilators over a semilocal ring.** If `I` is principal
-at every maximal ideal of `B` and `J` agrees with its annihilator there, then `I = (u)` and
-`J = Ann(u)` for a global `u : B`. -/
+/-- *Locally principal ideals and their annihilators over a semilocal ring.* If {lean}`I` is
+principal at every maximal ideal of {lean}`B` and {lean}`J` agrees with its annihilator there, then
+$`I = (u)` and $`J = \operatorname{Ann}(u)` for a global $`u : B`. -/
 theorem exists_eq_span_singleton_and_annihilator_of_finite_maximalSpectrum {B : Type*} [CommRing B]
     [Finite (MaximalSpectrum B)] (I J : Ideal B)
     (hIJ : ∀ (M : Ideal B) [M.IsMaximal], ∃ x : Localization.AtPrime M,

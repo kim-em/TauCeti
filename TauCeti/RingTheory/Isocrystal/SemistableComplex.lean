@@ -8,64 +8,72 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.Algebra.Homology.ShortComplex.Basic
 public import Mathlib.LinearAlgebra.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The semistable complex of a Frobenius–monodromy datum
 
-Let `K` be a field, `p : K`, `r : ℤ`, let `D` and `E` be `K`-vector spaces, and let
-`φ N : D →ₗ[K] D` and `ι : D →ₗ[K] E` be linear maps satisfying the Frobenius–monodromy relation
-`N ∘ φ = p • φ ∘ N`. The *semistable complex* of this datum in weight `r` is the three-term complex
+Let $`K` be a field, $`p : K`, $`r : \mathbb{Z}`, let $`D` and $`E` be $`K`-vector spaces, and let
+$`\varphi, N : D \to D` and $`\iota : D \to E` be linear maps satisfying the Frobenius–monodromy
+relation $`N \circ \varphi = p \cdot \varphi \circ N`. The _semistable complex_ of this datum in
+weight $`r` is the three-term complex
 ```
 D ⟶ D × E × D ⟶ D,
 x ↦ ((1 - φ / p ^ r) x, ι x, N x),
 (a, b, c) ↦ N a - (1 - φ / p ^ (r - 1)) c.
 ```
-It is the total fibre of the commutative square with top `(1 - φ / p ^ r, ι) : D → D × E`, sides
-`N : D → D` and `(N, 0) : D × E → D`, and bottom `1 - φ / p ^ (r - 1) : D → D`; the square commutes
-because `N` intertwines `1 - φ / p ^ r` with `1 - φ / p ^ (r - 1)`.
+It is the total fibre of the commutative square with top
+$`(1 - \varphi / p^r, \iota) : D \to D \times E`, sides $`N : D \to D` and
+$`(N, 0) : D \times E \to D`, and bottom $`1 - \varphi / p^{r - 1} : D \to D`; the square commutes
+because $`N` intertwines $`1 - \varphi / p^r` with $`1 - \varphi / p^{r - 1}`.
 
-Nekovář and Nizioł identify the rational syntomic cohomology in weight `r` of a semistable
-arithmetic pair over a `p`-adic field with the total fibre of this square, where `D` is rational
-Hyodo–Kato cohomology with its Frobenius `φ` and monodromy `N`, `E` is the quotient `RΓ_dR / F^r` of
-de Rham cohomology by the `r`-th Hodge step, and `ι` is the Hyodo–Kato map attached to a
-uniformizer. When `D` and `E` are single vector spaces rather than complexes, that total fibre is
-the three-term complex above. In this application `φ` is only semilinear over `K₀ = W(k)[1/p]`;
-here `K` is any field over which `φ`, `N` and `ι` are all linear, such as `ℚ`.
+Nekovář and Nizioł identify the rational syntomic cohomology in weight $`r` of a semistable
+arithmetic pair over a $`p`-adic field with the total fibre of this square, where $`D` is rational
+Hyodo–Kato cohomology with its Frobenius $`\varphi` and monodromy $`N`, $`E` is the quotient
+$`R\Gamma_{dR} / F^r` of de Rham cohomology by the $`r`-th Hodge step, and $`\iota` is the
+Hyodo–Kato map attached to a uniformizer. When $`D` and $`E` are single vector spaces rather than
+complexes, that total fibre is the three-term complex above. In this application $`\varphi` is only
+semilinear over $`K_0 = W(k)[1/p]`; here $`K` is any field over which $`\varphi`, $`N` and $`\iota`
+are all linear, such as $`\mathbb{Q}`.
 
-The monodromy operator comes with two normalizations. Hyodo–Kato's operator `N_c` changes
-uniformizers by `exp(log(u) N_c)`, while the normalized convention uses `N_b = -N_c / e`, where `e`
-is the ramification index. Replacing `N` by `c • N` for a scalar `c` changes the semistable complex
-along the chain map `(id, id × id × c, c)`, which is an isomorphism when `c ≠ 0`; the conversion
-between the two conventions is the case `c = -1 / e`. This chain map fixes the Frobenius and de
-Rham components.
+The monodromy operator comes with two normalizations. Hyodo–Kato's operator $`N_c` changes
+uniformizers by $`\exp(\log(u) N_c)`, while the normalized convention uses $`N_b = -N_c / e`, where
+$`e` is the ramification index. Replacing $`N` by $`c \cdot N` for a scalar $`c` changes the
+semistable complex along the chain map $`(id, id \times id \times c, c)`, which is an isomorphism
+when $`c \ne 0`; the conversion between the two conventions is the case $`c = -1 / e`. This chain
+map fixes the Frobenius and de Rham components.
 
 ## Main definitions
 
-* `TauCeti.semistableComplexD₀`, `TauCeti.semistableComplexD₁`: the two differentials.
-* `TauCeti.semistableComplex`: the complex `D ⟶ D × E × D ⟶ D` as a short complex of `K`-modules.
-* `TauCeti.semistableComplexMap`: the morphism of semistable complexes induced by linear maps
-  compatible with `φ`, `ι` and `N`.
-* `TauCeti.semistableComplexRescale`: the chain map `(id, id × id × c, c)` from the complex of `N`
-  to that of `c • N`, and `TauCeti.semistableComplexRescaleIso`, which upgrades it to an
-  isomorphism when `c ≠ 0`.
+* {forward}`TauCeti.semistableComplexD₀`, {forward}`TauCeti.semistableComplexD₁`: the two
+  differentials.
+* {forward}`TauCeti.semistableComplex`: the complex
+  $`D \longrightarrow D \times E \times D \longrightarrow D` as a short complex of $`K`-modules.
+* {forward}`TauCeti.semistableComplexMap`: the morphism of semistable complexes induced by linear
+  maps compatible with $`\varphi`, $`\iota` and $`N`.
+* {forward}`TauCeti.semistableComplexRescale`: the chain map $`(id, id \times id \times c, c)` from
+  the complex of $`N` to that of $`c \cdot N`, and {forward}`TauCeti.semistableComplexRescaleIso`,
+  which upgrades it to an isomorphism when $`c \ne 0`.
 
 ## Main results
 
-* `LinearMap.comp_one_sub_smul_eq_of_comp_eq_smul_comp`: the relation `N φ = p φ N` gives
-  `N (1 - a φ) = (1 - a p φ) N` for every scalar `a`.
-* `LinearMap.smul_comp_eq_smul_comp_of_comp_eq`: the relation `N φ = p φ N` is preserved by
-  rescaling `N`.
-* `TauCeti.semistableComplexD₁_comp_semistableComplexD₀`: the differentials compose to zero
-  when `p ≠ 0` and `N φ = p φ N`, for every `r : ℤ`.
-* `TauCeti.semistableComplexD₀_smul`, `TauCeti.semistableComplexD₁_smul_comp`: the two squares of
-  the rescaling chain map. They hold for every scalar `c`, including `c = 0`, and need no relation
-  between `φ` and `N`.
+* {forward}`LinearMap.comp_one_sub_smul_eq_of_comp_eq_smul_comp`: the relation
+  $`N \varphi = p \varphi N` gives $`N (1 - a \varphi) = (1 - a p \varphi) N` for every scalar $`a`.
+* {forward}`LinearMap.smul_comp_eq_smul_comp_of_comp_eq`: the relation $`N \varphi = p \varphi N` is
+  preserved by rescaling $`N`.
+* {forward}`TauCeti.semistableComplexD₁_comp_semistableComplexD₀`: the differentials compose to zero
+  when $`p \ne 0` and $`N \varphi = p \varphi N`, for every $`r : \mathbb{Z}`.
+* {forward}`TauCeti.semistableComplexD₀_smul`, {forward}`TauCeti.semistableComplexD₁_smul_comp`: the
+  two squares of the rescaling chain map. They hold for every scalar $`c`, including $`c = 0`, and
+  need no relation between $`\varphi` and $`N`.
 
 ## References
 
 * J. Nekovář and W. Nizioł, *Syntomic cohomology and p-adic regulators for varieties over p-adic
   fields*, Algebra & Number Theory 10 (2016), §3.2 and Proposition 3.8.
-* O. Hyodo and K. Kato, *Semi-stable reduction and crystalline cohomology with logarithmic poles*,
+* O. Hyodo and K. Kato, _Semi-stable reduction and crystalline cohomology with logarithmic poles_,
   Astérisque 223 (1994), Theorem 5.1.
 -/
 
@@ -79,15 +87,16 @@ namespace LinearMap
 
 variable {K D : Type*} [CommSemiring K]
 
-/-- The Frobenius–monodromy relation `N φ = p φ N` makes `N` intertwine `1 - a φ` with
-`1 - a p φ`, for every scalar `a`. -/
+/-- The Frobenius–monodromy relation $`N \varphi = p \varphi N` makes {lean}`N` intertwine
+$`1 - a \varphi` with $`1 - a p \varphi`, for every scalar {lean}`a`. -/
 theorem comp_one_sub_smul_eq_of_comp_eq_smul_comp [AddCommGroup D] [Module K D] {p : K}
     {φ N : D →ₗ[K] D} (h : N ∘ₗ φ = p • (φ ∘ₗ N)) (a : K) :
     N ∘ₗ (1 - a • φ) = (1 - (a * p) • φ) ∘ₗ N := by
   ext x
   simpa [mul_smul] using congrArg (a • ·) (LinearMap.congr_fun h x)
 
-/-- The Frobenius–monodromy relation `N φ = p φ N` is preserved by rescaling the monodromy. -/
+/-- The Frobenius–monodromy relation $`N \varphi = p \varphi N` is preserved by rescaling the
+monodromy. -/
 theorem smul_comp_eq_smul_comp_of_comp_eq [AddCommMonoid D] [Module K D] {p : K}
     {φ N : D →ₗ[K] D} (h : N ∘ₗ φ = p • (φ ∘ₗ N)) (c : K) :
     (c • N) ∘ₗ φ = p • (φ ∘ₗ (c • N)) := by
@@ -103,11 +112,12 @@ variable {K D E : Type*} [Field K] [AddCommGroup D] [Module K D] [AddCommGroup E
 
 variable (p : K) (r : ℤ) (φ : D →ₗ[K] D) (ι : D →ₗ[K] E) (N : D →ₗ[K] D)
 
-/-- The first differential `x ↦ ((1 - φ / p ^ r) x, ι x, N x)` of the semistable complex. -/
+/-- The first differential $`x \mapsto ((1 - \varphi / p^r) x, \iota x, N x)` of the semistable
+complex. -/
 def semistableComplexD₀ : D →ₗ[K] D × E × D :=
   (1 - p ^ (-r) • φ).prod (ι.prod N)
 
-/-- The second differential `(a, b, c) ↦ N a - (1 - φ / p ^ (r - 1)) c` of the semistable
+/-- The second differential $`(a, b, c) \mapsto N a - (1 - \varphi / p^{r - 1}) c` of the semistable
 complex. -/
 def semistableComplexD₁ : D × E × D →ₗ[K] D :=
   N ∘ₗ LinearMap.fst K D (E × D) -
@@ -121,7 +131,8 @@ lemma semistableComplexD₀_apply (x : D) :
 lemma semistableComplexD₁_apply (x : D × E × D) :
     semistableComplexD₁ p r φ N x = N x.1 - (x.2.2 - p ^ (1 - r) • φ x.2.2) := (rfl)
 
-/-- The two differentials of the semistable complex compose to zero, for every weight `r : ℤ`. -/
+/-- The two differentials of the semistable complex compose to zero, for every weight
+$`r : \mathbb{Z}`. -/
 theorem semistableComplexD₁_comp_semistableComplexD₀ (hp : p ≠ 0)
     (h : N ∘ₗ φ = p • (φ ∘ₗ N)) :
     semistableComplexD₁ p r φ N ∘ₗ semistableComplexD₀ p r φ ι N = 0 := by
@@ -135,16 +146,17 @@ theorem semistableComplexD₁_comp_semistableComplexD₀ (hp : p ≠ 0)
   simp only [LinearMap.comp_apply, semistableComplexD₀_apply, semistableComplexD₁_apply,
     LinearMap.zero_apply, hx, sub_self]
 
-/-- Rescaling the monodromy by `c` multiplies the third component of the first differential by `c`.
-This holds for every scalar `c`, including `c = 0`. -/
+/-- Rescaling the monodromy by {lean}`c` multiplies the third component of the first differential by
+{lean}`c`. This holds for every scalar {lean}`c`, including $`c = 0`. -/
 theorem semistableComplexD₀_smul (c : K) :
     semistableComplexD₀ p r φ ι (c • N) =
       (LinearMap.id.prodMap (LinearMap.id.prodMap (c • LinearMap.id))) ∘ₗ
         semistableComplexD₀ p r φ ι N := by
   ext x <;> simp
 
-/-- Rescaling the monodromy by `c`, and the third component of the middle term by `c`, multiplies
-the second differential by `c`. This holds for every scalar `c`, including `c = 0`. -/
+/-- Rescaling the monodromy by {lean}`c`, and the third component of the middle term by {lean}`c`,
+multiplies the second differential by {lean}`c`. This holds for every scalar {lean}`c`, including
+$`c = 0`. -/
 theorem semistableComplexD₁_smul_comp (c : K) :
     semistableComplexD₁ p r φ (c • N) ∘ₗ
         (LinearMap.id.prodMap (LinearMap.id.prodMap (c • LinearMap.id))) =
@@ -154,7 +166,8 @@ theorem semistableComplexD₁_smul_comp (c : K) :
 variable {D' E' : Type*} [AddCommGroup D'] [Module K D'] [AddCommGroup E'] [Module K E']
   {φ ι N} {φ' : D' →ₗ[K] D'} {ι' : D' →ₗ[K] E'} {N' : D' →ₗ[K] D'}
 
-/-- Linear maps compatible with `φ`, `ι` and `N` commute with the first differentials. -/
+/-- Linear maps compatible with {lean}`φ`, {lean}`ι` and {lean}`N` commute with the first
+differentials. -/
 theorem prodMap_comp_semistableComplexD₀ {f : D →ₗ[K] D'} {g : E →ₗ[K] E'}
     (hφ : f ∘ₗ φ = φ' ∘ₗ f) (hι : g ∘ₗ ι = ι' ∘ₗ f) (hN : f ∘ₗ N = N' ∘ₗ f) :
     f.prodMap (g.prodMap f) ∘ₗ semistableComplexD₀ p r φ ι N =
@@ -164,7 +177,7 @@ theorem prodMap_comp_semistableComplexD₀ {f : D →ₗ[K] D'} {g : E →ₗ[K]
   have hN' (x : D) : f (N x) = N' (f x) := LinearMap.congr_fun hN x
   ext x <;> simp [hφ', hι', hN']
 
-/-- Linear maps compatible with `φ` and `N` commute with the second differentials. -/
+/-- Linear maps compatible with {lean}`φ` and {lean}`N` commute with the second differentials. -/
 theorem comp_semistableComplexD₁ {f : D →ₗ[K] D'} (g : E →ₗ[K] E')
     (hφ : f ∘ₗ φ = φ' ∘ₗ f) (hN : f ∘ₗ N = N' ∘ₗ f) :
     f ∘ₗ semistableComplexD₁ p r φ N =
@@ -180,8 +193,9 @@ section ShortComplex
 variable {K : Type u} {D E : Type v} [Field K] [AddCommGroup D] [Module K D] [AddCommGroup E]
   [Module K E] (p : K) (r : ℤ) (φ : D →ₗ[K] D) (ι : D →ₗ[K] E) (N : D →ₗ[K] D)
 
-/-- The semistable complex `D ⟶ D × E × D ⟶ D` of a Frobenius–monodromy datum in weight `r`, with
-differentials `semistableComplexD₀` and `semistableComplexD₁`. -/
+/-- The semistable complex $`D \longrightarrow D \times E \times D \longrightarrow D` of a
+Frobenius–monodromy datum in weight {lean}`r`, with differentials {name}`semistableComplexD₀` and
+{name}`semistableComplexD₁`. -/
 @[expose, implicit_reducible, simps]
 noncomputable def semistableComplex (hp : p ≠ 0) (h : N ∘ₗ φ = p • (φ ∘ₗ N)) :
     ShortComplex (ModuleCat.{v} K) where
@@ -194,8 +208,9 @@ noncomputable def semistableComplex (hp : p ≠ 0) (h : N ∘ₗ φ = p • (φ 
 
 variable {p r φ ι N}
 
-/-- The chain map `(id, id × id × c, c)` from the semistable complex of `N` to that of `c • N`. It
-is the identity on the Frobenius and de Rham components, and is defined for every scalar `c`. -/
+/-- The chain map $`(id, id \times id \times c, c)` from the semistable complex of {lean}`N` to that
+of $`c \cdot N`. It is the identity on the Frobenius and de Rham components, and is defined for
+every scalar {lean}`c`. -/
 @[expose, simps]
 noncomputable def semistableComplexRescale (hp : p ≠ 0) (h : N ∘ₗ φ = p • (φ ∘ₗ N)) (c : K) :
     semistableComplex p r φ ι N hp h ⟶
@@ -210,8 +225,8 @@ noncomputable def semistableComplexRescale (hp : p ≠ 0) (h : N ∘ₗ φ = p �
     simp only [semistableComplex_g, ← ModuleCat.ofHom_comp]
     rw [semistableComplexD₁_smul_comp, LinearMap.smul_comp, LinearMap.id_comp]
 
-/-- For `c ≠ 0`, rescaling the monodromy by `c` gives an isomorphism of semistable complexes,
-with hom `semistableComplexRescale`. -/
+/-- For $`c \ne 0`, rescaling the monodromy by {lean}`c` gives an isomorphism of semistable
+complexes, with hom {name}`semistableComplexRescale`. -/
 noncomputable def semistableComplexRescaleIso (hp : p ≠ 0) (h : N ∘ₗ φ = p • (φ ∘ₗ N)) {c : K}
     (hc : c ≠ 0) :
     semistableComplex p r φ ι N hp h ≅
@@ -257,8 +272,8 @@ variable {D' E' D'' E'' : Type v} [AddCommGroup D'] [Module K D'] [AddCommGroup 
   {φ' : D' →ₗ[K] D'} {ι' : D' →ₗ[K] E'} {N' : D' →ₗ[K] D'}
   {φ'' : D'' →ₗ[K] D''} {ι'' : D'' →ₗ[K] E''} {N'' : D'' →ₗ[K] D''}
 
-/-- Linear maps `f : D → D'` and `g : E → E'` compatible with `φ`, `ι` and `N` induce the morphism
-`(f, f × g × f, f)` of semistable complexes. -/
+/-- Linear maps $`f : D \to D'` and $`g : E \to E'` compatible with {lean}`φ`, {lean}`ι` and
+{lean}`N` induce the morphism $`(f, f \times g \times f, f)` of semistable complexes. -/
 @[expose, simps]
 noncomputable def semistableComplexMap (hp : p ≠ 0) (h : N ∘ₗ φ = p • (φ ∘ₗ N))
     (h' : N' ∘ₗ φ' = p • (φ' ∘ₗ N')) (f : D →ₗ[K] D') (g : E →ₗ[K] E')

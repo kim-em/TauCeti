@@ -10,63 +10,71 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
 public import TauCeti.RingTheory.MennickeSymbol.Dedekind
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Coprime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mennicke pairs as first rows of congruence matrices
 
-Let `A` be a commutative ring and `I` an ideal of `A`. Write `GL₂(A, I)` and `SL₂(A, I)` for the
-principal congruence subgroups of level `I`, the kernels of reduction modulo `I` on `GL₂(A)` and
-`SL₂(A)`. The first row `(a, b)` of a matrix `[[a, b], [c, d]]` of `GL₂(A, I)` is a Mennicke pair
-at level `I`: `a ≡ 1` and `b ≡ 0` modulo `I`, and `(a, b)` is unimodular since `a d - b c` is a
-unit. This file studies the resulting first-row maps `GL₂(A, I) → W(A, I)` and
-`SL₂(A, I) → W(A, I)`; they carry a Mennicke symbol `[b/a]` to a function `g ↦ [b/a]` on
-matrices, which Kubota and Bass–Milnor–Serre show to be a homomorphism over a Dedekind domain.
+Let $`A` be a commutative ring and $`I` an ideal of $`A`. Write $`\operatorname{GL}_2(A, I)` and
+$`\operatorname{SL}_2(A, I)` for the principal congruence subgroups of level $`I`, the kernels of
+reduction modulo $`I` on $`\operatorname{GL}_2(A)` and $`\operatorname{SL}_2(A)`. The first row
+$`(a, b)` of a matrix $`[[a, b], [c, d]]` of $`\operatorname{GL}_2(A, I)` is a Mennicke pair at
+level $`I`: $`a \equiv 1` and $`b \equiv 0` modulo $`I`, and $`(a, b)` is unimodular since
+$`a d - b c` is a unit. This file studies the resulting first-row maps
+$`\operatorname{GL}_2(A, I) \to W(A, I)` and $`\operatorname{SL}_2(A, I) \to W(A, I)`; they carry a
+Mennicke symbol $`[b/a]` to a function $`g \mapsto [b/a]` on matrices, which Kubota and
+Bass–Milnor–Serre show to be a homomorphism over a Dedekind domain.
 
-* **Surjectivity, already on `SL₂(A, I)`.** If `u a + v b = 1`, the matrix
-  `[[a, b], [(a - 1) v, u + b v]]` has determinant `1`, lower-left entry in `I` and lower-right
-  entry `≡ 1` modulo `I` (since `u ≡ 1` modulo `I`), so it completes `(a, b)` inside
-  `SL₂(A, I)`.
-* **Fibres.** Two matrices of `GL₂(A, I)` have the same first row exactly when they differ, on
-  the left, by a matrix of `GL₂(A, I)` with first row `(1, 0)`: a lower triangular matrix
-  `[[1, 0], [t, u]]` with `t ∈ I` and `u` a unit congruent to `1` modulo `I`. In `SL₂(A, I)` the
-  unit `u` is `1` and these are the lower transvections with parameter in `I`. Hence the first
-  row identifies the right cosets of these stabilizers with `W(A, I)`, with no preferred choice
-  of completion.
-* **Mennicke symbols on matrices.** For a Mennicke symbol `s`, transposition inverts the value
-  on matrices: `[c/a] = [b/a]⁻¹` for `[[a, b], [c, d]] ∈ GL₂(A, I)`, over every commutative
-  ring. Over a Dedekind domain the value can also be read off the second row:
-  `[b/a] = [c/d]`.
+* *Surjectivity, already on $`\operatorname{SL}_2(A, I)`.* If $`u a + v b = 1`, the matrix
+  $`[[a, b], [(a - 1) v, u + b v]]` has determinant $`1`, lower-left entry in $`I` and lower-right
+  entry $`\equiv 1` modulo $`I` (since $`u \equiv 1` modulo $`I`), so it completes $`(a, b)` inside
+  $`\operatorname{SL}_2(A, I)`.
+* *Fibres.* Two matrices of $`\operatorname{GL}_2(A, I)` have the same first row exactly when they
+  differ, on the left, by a matrix of $`\operatorname{GL}_2(A, I)` with first row $`(1, 0)`: a lower
+  triangular matrix $`[[1, 0], [t, u]]` with $`t \in I` and $`u` a unit congruent to $`1` modulo
+  $`I`. In $`\operatorname{SL}_2(A, I)` the unit $`u` is $`1` and these are the lower transvections
+  with parameter in $`I`. Hence the first row identifies the right cosets of these stabilizers with
+  $`W(A, I)`, with no preferred choice of completion.
+* *Mennicke symbols on matrices.* For a Mennicke symbol $`s`, transposition inverts the value on
+  matrices: $`[c/a] = [b/a]^{-1}` for $`[[a, b], [c, d]] \in \operatorname{GL}_2(A, I)`, over every
+  commutative ring. Over a Dedekind domain the value can also be read off the second row:
+  $`[b/a] = [c/d]`.
 
 ## Main definitions
 
-* `Ideal.MennickePair.ofGL`, `Ideal.MennickePair.ofSL`: the first-row maps from `GL₂(A, I)` and
-  `SL₂(A, I)` to `W(A, I)`.
-* `Ideal.MennickePair.toSL`: an explicit Bézout completion of a Mennicke pair in `SL₂(A, I)`.
-* `Ideal.MennickePair.stabilizerGL`, `Ideal.MennickePair.stabilizerSL`: the matrices of
-  `GL₂(A, I)` and `SL₂(A, I)` with first row `(1, 0)`.
-* `Ideal.MennickePair.rightCosetEquivGL`, `Ideal.MennickePair.rightCosetEquivSL`: the right
-  cosets of these stabilizers correspond to the Mennicke pairs.
+* {forward}`Ideal.MennickePair.ofGL`, {forward}`Ideal.MennickePair.ofSL`: the first-row maps from
+  $`\operatorname{GL}_2(A, I)` and $`\operatorname{SL}_2(A, I)` to $`W(A, I)`.
+* {forward}`Ideal.MennickePair.toSL`: an explicit Bézout completion of a Mennicke pair in
+  $`\operatorname{SL}_2(A, I)`.
+* {forward}`Ideal.MennickePair.stabilizerGL`, {forward}`Ideal.MennickePair.stabilizerSL`: the
+  matrices of $`\operatorname{GL}_2(A, I)` and $`\operatorname{SL}_2(A, I)` with first row
+  $`(1, 0)`.
+* {forward}`Ideal.MennickePair.rightCosetEquivGL`, {forward}`Ideal.MennickePair.rightCosetEquivSL`:
+  the right cosets of these stabilizers correspond to the Mennicke pairs.
 
 ## Main results
 
-* `Ideal.MennickePair.ofSL_toSL`, `Ideal.MennickePair.ofSL_surjective`,
-  `Ideal.MennickePair.ofGL_surjective`: every Mennicke pair is the first row of a matrix of
-  `SL₂(A, I)`.
-* `Ideal.MennickePair.mem_stabilizerGL_iff`, `Ideal.MennickePair.mem_stabilizerSL_iff`: the
-  stabilizers are the lower triangular matrices `[[1, 0], [t, u]]` with `t ∈ I` and
-  `u ≡ 1` modulo `I`, and `u = 1` in `SL₂(A, I)`.
-* `Ideal.MennickePair.ofGL_eq_ofGL_iff`, `Ideal.MennickePair.ofSL_eq_ofSL_iff`: two matrices have
-  the same first row exactly when they lie in one right coset of the stabilizer.
-* `Ideal.IsMennickeSymbol.map_ofGL_eq_inv_of_transpose`: transposition inverts the value of a
-  Mennicke symbol on `GL₂(A, I)`.
-* `Ideal.IsMennickeSymbol.map_ofGL_eq_of_row_one`: over a Dedekind domain, the value on
-  `[[a, b], [c, d]]` is also `[c/d]`.
+* {forward}`Ideal.MennickePair.ofSL_toSL`, {forward}`Ideal.MennickePair.ofSL_surjective`,
+  {forward}`Ideal.MennickePair.ofGL_surjective`: every Mennicke pair is the first row of a matrix of
+  $`\operatorname{SL}_2(A, I)`.
+* {forward}`Ideal.MennickePair.mem_stabilizerGL_iff`,
+  {forward}`Ideal.MennickePair.mem_stabilizerSL_iff`: the stabilizers are the lower triangular
+  matrices $`[[1, 0], [t, u]]` with $`t \in I` and $`u \equiv 1` modulo $`I`, and $`u = 1` in
+  $`\operatorname{SL}_2(A, I)`.
+* {forward}`Ideal.MennickePair.ofGL_eq_ofGL_iff`, {forward}`Ideal.MennickePair.ofSL_eq_ofSL_iff`:
+  two matrices have the same first row exactly when they lie in one right coset of the stabilizer.
+* {forward}`Ideal.IsMennickeSymbol.map_ofGL_eq_inv_of_transpose`: transposition inverts the value of
+  a Mennicke symbol on $`\operatorname{GL}_2(A, I)`.
+* {forward}`Ideal.IsMennickeSymbol.map_ofGL_eq_of_row_one`: over a Dedekind domain, the value on
+  $`[[a, b], [c, d]]` is also $`[c/d]`.
 
 ## References
 
-* H. Bass, J. Milnor and J.-P. Serre, *Solution of the congruence subgroup problem for `SLₙ`
-  (`n ≥ 3`) and `Sp₂ₙ` (`n ≥ 2`)*, Publ. Math. IHÉS 33 (1967), 59–137, Lemma 5.3, p. 101, and
-  §6, pp. 103–105.
+* H. Bass, J. Milnor and J.-P. Serre, *Solution of the congruence subgroup problem for
+  $`\operatorname{SL}_n` ($`n \ge 3`) and $`\operatorname{Sp}_{2n}` ($`n \ge 2`)*, Publ. Math. IHÉS
+  33 (1967), 59–137, Lemma 5.3, p. 101, and §6, pp. 103–105.
 -/
 
 public section
@@ -81,8 +89,8 @@ namespace MennickePair
 
 /-! ### The first-row maps -/
 
-/-- The **first row** `(a, b)` of a matrix `[[a, b], [c, d]]` of `GL₂(A)` congruent to `1` modulo
-`I`, as a Mennicke pair at level `I`. -/
+/-- The *first row* $`(a, b)` of a matrix $`[[a, b], [c, d]]` of $`\operatorname{GL}_2(A)` congruent
+to $`1` modulo {lean}`I`, as a Mennicke pair at level {lean}`I`. -/
 def ofGL (g : (GeneralLinearGroup.map (n := Fin 2) (Ideal.Quotient.mk I)).ker) :
     MennickePair I where
   fst := (g : GL (Fin 2) A) 0 0
@@ -102,8 +110,8 @@ theorem ofGL_snd (g : (GeneralLinearGroup.map (n := Fin 2) (Ideal.Quotient.mk I)
     (ofGL g).snd = (g : GL (Fin 2) A) 0 1 :=
   (rfl)
 
-/-- The **first row** `(a, b)` of a matrix `[[a, b], [c, d]]` of `SL₂(A)` congruent to `1` modulo
-`I`, as a Mennicke pair at level `I`. -/
+/-- The *first row* $`(a, b)` of a matrix $`[[a, b], [c, d]]` of $`\operatorname{SL}_2(A)` congruent
+to $`1` modulo {lean}`I`, as a Mennicke pair at level {lean}`I`. -/
 def ofSL (g : (SpecialLinearGroup.map (n := Fin 2) (Ideal.Quotient.mk I)).ker) :
     MennickePair I where
   fst := (g : SpecialLinearGroup (Fin 2) A) 0 0
@@ -123,7 +131,8 @@ theorem ofSL_snd (g : (SpecialLinearGroup.map (n := Fin 2) (Ideal.Quotient.mk I)
     (ofSL g).snd = (g : SpecialLinearGroup (Fin 2) A) 0 1 :=
   (rfl)
 
-/-- The first row of a matrix of `SL₂(A, I)` is its first row as a matrix of `GL₂(A, I)`. -/
+/-- The first row of a matrix of $`\operatorname{SL}_2(A, I)` is its first row as a matrix of
+$`\operatorname{GL}_2(A, I)`. -/
 @[simp]
 theorem ofGL_kerMapToGL
     (g : (SpecialLinearGroup.map (n := Fin 2) (Ideal.Quotient.mk I)).ker) :
@@ -140,7 +149,7 @@ theorem ofSL_one : ofSL (1 : (SpecialLinearGroup.map (n := Fin 2) (Ideal.Quotien
     .one := by
   rw [← ofGL_kerMapToGL, _root_.map_one, ofGL_one]
 
-/-- The first row of a product `g k` only depends on the first row of `g`. -/
+/-- The first row of a product {lean}`g * k` only depends on the first row of {lean}`g`. -/
 theorem ofGL_mul_eq_of_ofGL_eq {g g' : (GeneralLinearGroup.map (n := Fin 2)
     (Ideal.Quotient.mk I)).ker} (h : ofGL g = ofGL g') (k : (GeneralLinearGroup.map (n := Fin 2)
     (Ideal.Quotient.mk I)).ker) : ofGL (g * k) = ofGL (g' * k) := by
@@ -150,9 +159,9 @@ theorem ofGL_mul_eq_of_ofGL_eq {g g' : (GeneralLinearGroup.map (n := Fin 2)
 
 /-! ### Surjectivity: the Bézout completion -/
 
-/-- An **explicit Bézout completion** of a Mennicke pair `(a, b)`: with `u a + v b = 1` chosen,
-the matrix `[[a, b], [(a - 1) v, u + b v]]`, which lies in `SL₂(A)` and is congruent to `1`
-modulo `I`. -/
+/-- An *explicit Bézout completion* of a Mennicke pair $`(a, b)`: with $`u a + v b = 1` chosen, the
+matrix $`[[a, b], [(a - 1) v, u + b v]]`, which lies in $`\operatorname{SL}_2(A)` and is congruent
+to $`1` modulo {lean}`I`. -/
 noncomputable def toSL (p : MennickePair I) :
     (SpecialLinearGroup.map (n := Fin 2) (Ideal.Quotient.mk I)).ker :=
   let u := p.isCoprime.choose
@@ -170,25 +179,25 @@ noncomputable def toSL (p : MennickePair I) :
       simpa [M, show u + p.snd * v - 1 = -(u * (p.fst - 1)) by linear_combination huv] using
         I.mul_mem_left u p.fst_sub_one_mem⟩
 
-/-- The Bézout completion of `(a, b)` has first row `(a, b)`. -/
+/-- The Bézout completion of $`(a, b)` has first row $`(a, b)`. -/
 @[simp]
 theorem ofSL_toSL (p : MennickePair I) : ofSL p.toSL = p := by
   ext <;> simp [toSL]
 
-/-- **Every Mennicke pair is a first row in `SL₂(A, I)`.** -/
+/-- *Every Mennicke pair is a first row in $`\operatorname{SL}_2(A, I)`.* -/
 theorem ofSL_surjective : Function.Surjective (ofSL (I := I)) :=
   fun p ↦ ⟨p.toSL, ofSL_toSL p⟩
 
-/-- **Every Mennicke pair is a first row in `GL₂(A, I)`.** -/
+/-- *Every Mennicke pair is a first row in $`\operatorname{GL}_2(A, I)`.* -/
 theorem ofGL_surjective : Function.Surjective (ofGL (I := I)) :=
   fun p ↦ ⟨SpecialLinearGroup.kerMapToGL _ p.toSL, by rw [ofGL_kerMapToGL, ofSL_toSL]⟩
 
 /-! ### Fibres: the stabilizers of the base pair -/
 
 variable (I) in
-/-- The matrices of `GL₂(A, I)` with first row `(1, 0)`, the stabilizer of the base pair: the
-lower triangular matrices `[[1, 0], [t, u]]` with `t ∈ I` and `u` a unit congruent to `1`
-modulo `I` (`Ideal.MennickePair.mem_stabilizerGL_iff`). -/
+/-- The matrices of $`\operatorname{GL}_2(A, I)` with first row $`(1, 0)`, the stabilizer of the
+base pair: the lower triangular matrices $`[[1, 0], [t, u]]` with $`t \in I` and $`u` a unit
+congruent to $`1` modulo {lean}`I` ({forward}`Ideal.MennickePair.mem_stabilizerGL_iff`). -/
 def stabilizerGL : Subgroup (GeneralLinearGroup.map (n := Fin 2) (Ideal.Quotient.mk I)).ker where
   carrier := {k | ofGL k = .one}
   mul_mem' {k k'} hk hk' := by
@@ -204,8 +213,8 @@ theorem mem_stabilizerGL {k : (GeneralLinearGroup.map (n := Fin 2) (Ideal.Quotie
     k ∈ stabilizerGL I ↔ ofGL k = .one :=
   Iff.rfl
 
-/-- The stabilizer of the base pair in `GL₂(A, I)` consists of the lower triangular matrices
-`[[1, 0], [t, u]]` with `t ∈ I` and `u` a unit congruent to `1` modulo `I`. -/
+/-- The stabilizer of the base pair in $`\operatorname{GL}_2(A, I)` consists of the lower triangular
+matrices $`[[1, 0], [t, u]]` with $`t \in I` and $`u` a unit congruent to $`1` modulo {lean}`I`. -/
 theorem mem_stabilizerGL_iff
     {k : (GeneralLinearGroup.map (n := Fin 2) (Ideal.Quotient.mk I)).ker} :
     k ∈ stabilizerGL I ↔ ∃ t ∈ I, ∃ u : Aˣ, (u : A) - 1 ∈ I ∧
@@ -226,8 +235,9 @@ theorem mem_stabilizerGL_iff
   · rintro ⟨t, -, u, -, h⟩
     simp [h]
 
-/-- **Right cosets of the stabilizer in `GL₂(A, I)`**: two matrices of `GL₂(A, I)` lie in one right
-coset of the stabilizer of the base pair exactly when they have the same first row. -/
+/-- *Right cosets of the stabilizer in $`\operatorname{GL}_2(A, I)`*: two matrices of
+$`\operatorname{GL}_2(A, I)` lie in one right coset of the stabilizer of the base pair exactly when
+they have the same first row. -/
 theorem rightRel_stabilizerGL_iff
     {g h : (GeneralLinearGroup.map (n := Fin 2) (Ideal.Quotient.mk I)).ker} :
     QuotientGroup.rightRel (stabilizerGL I) g h ↔ ofGL g = ofGL h := by
@@ -238,15 +248,16 @@ theorem rightRel_stabilizerGL_iff
   · intro hgh
     rw [ofGL_mul_eq_of_ofGL_eq hgh.symm, mul_inv_cancel, ofGL_one]
 
-/-- **Fibres of the first-row map on `GL₂(A, I)`**: two matrices have the same first row exactly
-when they differ, on the left, by an element of the stabilizer of the base pair. -/
+/-- *Fibres of the first-row map on $`\operatorname{GL}_2(A, I)`*: two matrices have the same first
+row exactly when they differ, on the left, by an element of the stabilizer of the base pair. -/
 theorem ofGL_eq_ofGL_iff {g h : (GeneralLinearGroup.map (n := Fin 2) (Ideal.Quotient.mk I)).ker} :
     ofGL g = ofGL h ↔ h * g⁻¹ ∈ stabilizerGL I := by
   rw [← rightRel_stabilizerGL_iff, QuotientGroup.rightRel_apply]
 
 variable (I) in
-/-- The matrices of `SL₂(A, I)` with first row `(1, 0)`, the stabilizer of the base pair: the
-lower transvections `[[1, 0], [t, 1]]` with `t ∈ I` (`Ideal.MennickePair.mem_stabilizerSL_iff`). -/
+/-- The matrices of $`\operatorname{SL}_2(A, I)` with first row $`(1, 0)`, the stabilizer of the
+base pair: the lower transvections $`[[1, 0], [t, 1]]` with $`t \in I`
+({forward}`Ideal.MennickePair.mem_stabilizerSL_iff`). -/
 def stabilizerSL : Subgroup (SpecialLinearGroup.map (n := Fin 2) (Ideal.Quotient.mk I)).ker :=
   (stabilizerGL I).comap (SpecialLinearGroup.kerMapToGL _)
 
@@ -255,8 +266,8 @@ theorem mem_stabilizerSL {k : (SpecialLinearGroup.map (n := Fin 2) (Ideal.Quotie
     k ∈ stabilizerSL I ↔ ofSL k = .one := by
   rw [stabilizerSL, Subgroup.mem_comap, mem_stabilizerGL, ofGL_kerMapToGL]
 
-/-- The stabilizer of the base pair in `SL₂(A, I)` consists of the lower transvections
-`[[1, 0], [t, 1]]` with `t ∈ I`. -/
+/-- The stabilizer of the base pair in $`\operatorname{SL}_2(A, I)` consists of the lower
+transvections $`[[1, 0], [t, 1]]` with $`t \in I`. -/
 theorem mem_stabilizerSL_iff
     {k : (SpecialLinearGroup.map (n := Fin 2) (Ideal.Quotient.mk I)).ker} :
     k ∈ stabilizerSL I ↔ ∃ t ∈ I,
@@ -275,8 +286,9 @@ theorem mem_stabilizerSL_iff
   · rintro ⟨t, -, h⟩
     simp [h, SpecialLinearGroup.transvection_coe]
 
-/-- **Right cosets of the stabilizer in `SL₂(A, I)`**: two matrices of `SL₂(A, I)` lie in one right
-coset of the stabilizer of the base pair exactly when they have the same first row. -/
+/-- *Right cosets of the stabilizer in $`\operatorname{SL}_2(A, I)`*: two matrices of
+$`\operatorname{SL}_2(A, I)` lie in one right coset of the stabilizer of the base pair exactly when
+they have the same first row. -/
 theorem rightRel_stabilizerSL_iff
     {g h : (SpecialLinearGroup.map (n := Fin 2) (Ideal.Quotient.mk I)).ker} :
     QuotientGroup.rightRel (stabilizerSL I) g h ↔ ofSL g = ofSL h := by
@@ -284,15 +296,17 @@ theorem rightRel_stabilizerSL_iff
     _root_.map_inv, ← QuotientGroup.rightRel_apply, rightRel_stabilizerGL_iff, ofGL_kerMapToGL,
     ofGL_kerMapToGL]
 
-/-- **Fibres of the first-row map on `SL₂(A, I)`**: two matrices have the same first row exactly
-when they differ, on the left, by a lower transvection with parameter in `I`. -/
+/-- *Fibres of the first-row map on $`\operatorname{SL}_2(A, I)`*: two matrices have the same first
+row exactly when they differ, on the left, by a lower transvection with parameter in {lean}`I`. -/
 theorem ofSL_eq_ofSL_iff {g h : (SpecialLinearGroup.map (n := Fin 2) (Ideal.Quotient.mk I)).ker} :
     ofSL g = ofSL h ↔ h * g⁻¹ ∈ stabilizerSL I := by
   rw [← rightRel_stabilizerSL_iff, QuotientGroup.rightRel_apply]
 
 variable (I) in
-/-- **The right cosets of the stabilizer in `GL₂(A, I)` are the Mennicke pairs**: the first row
-identifies `stabilizerGL I \ GL₂(A, I)` with `W(A, I)`. -/
+/-- *The right cosets of the stabilizer in $`\operatorname{GL}_2(A, I)` are the Mennicke pairs*: the
+first row identifies the right cosets
+$`\operatorname{stabilizerGL}(I) \backslash \operatorname{GL}_2(A, I)` of {lean}`stabilizerGL I`
+with $`W(A, I)`. -/
 noncomputable def rightCosetEquivGL :
     Quotient (QuotientGroup.rightRel (stabilizerGL I)) ≃ MennickePair I :=
   (Quotient.congrRight fun _ _ ↦ rightRel_stabilizerGL_iff).trans
@@ -310,8 +324,10 @@ theorem rightCosetEquivGL_symm_apply (p : MennickePair I) :
   (rfl)
 
 variable (I) in
-/-- **The right cosets of the stabilizer in `SL₂(A, I)` are the Mennicke pairs**: the first row
-identifies `stabilizerSL I \ SL₂(A, I)` with `W(A, I)`. -/
+/-- *The right cosets of the stabilizer in $`\operatorname{SL}_2(A, I)` are the Mennicke pairs*: the
+first row identifies the right cosets
+$`\operatorname{stabilizerSL}(I) \backslash \operatorname{SL}_2(A, I)` of {lean}`stabilizerSL I`
+with $`W(A, I)`. -/
 noncomputable def rightCosetEquivSL :
     Quotient (QuotientGroup.rightRel (stabilizerSL I)) ≃ MennickePair I :=
   (Quotient.congrRight fun _ _ ↦ rightRel_stabilizerSL_iff).trans
@@ -336,9 +352,10 @@ namespace IsMennickeSymbol
 variable {C : Type*} [Group C] {s : MennickePair I → C}
 
 open MennickePair in
-/-- **Transposition inverts a Mennicke symbol on matrices**: if `h = gᵀ` in `GL₂(A, I)`, then the
-value of `s` on the first row of `h` is the inverse of its value on the first row of `g`, that is
-`[c/a] = [b/a]⁻¹` for `g = [[a, b], [c, d]]`. -/
+/-- *Transposition inverts a Mennicke symbol on matrices*: if $`h = g^T` in
+$`\operatorname{GL}_2(A, I)`, then the value of {lean}`s` on the first row of {lean}`h` is the
+inverse of its value on the first row of {lean}`g`, that is $`[c/a] = [b/a]^{-1}` for
+$`g = [[a, b], [c, d]]`. -/
 theorem map_ofGL_eq_inv_of_transpose (hs : IsMennickeSymbol s)
     {g h : (GeneralLinearGroup.map (n := Fin 2) (Ideal.Quotient.mk I)).ker}
     (hgh : ((h : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) =
@@ -354,9 +371,9 @@ theorem map_ofGL_eq_inv_of_transpose (hs : IsMennickeSymbol s)
   exact GeneralLinearGroup.isUnit_mul_sub_mul _
 
 open MennickePair in
-/-- **The value of a Mennicke symbol from the second row of a matrix.** Over a Dedekind domain,
-the value of a Mennicke symbol on the first row of `[[a, b], [c, d]] ∈ GL₂(A, I)` equals its value
-on the pair `(d, c)`: `[b/a] = [c/d]`. -/
+/-- *The value of a Mennicke symbol from the second row of a matrix.* Over a Dedekind domain, the
+value of a Mennicke symbol on the first row of $`[[a, b], [c, d]] \in \operatorname{GL}_2(A, I)`
+equals its value on the pair $`(d, c)`: $`[b/a] = [c/d]`. -/
 theorem map_ofGL_eq_of_row_one [IsDedekindDomain A] (hs : IsMennickeSymbol s)
     (g : (GeneralLinearGroup.map (n := Fin 2) (Ideal.Quotient.mk I)).ker) {p : MennickePair I}
     (hfst : p.fst = (g : GL (Fin 2) A) 1 1) (hsnd : p.snd = (g : GL (Fin 2) A) 1 0) :

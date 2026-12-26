@@ -13,64 +13,71 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import Mathlib.Data.Int.GCD
 import Mathlib.Data.Nat.Factorization.Basic
 import TauCeti.Algebra.Group.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic facts about local rings
 
 This file records basic facts about possibly noncommutative local rings. Their only idempotents
-are `0` and `1`; this fact applies to endomorphism rings in the Krull-Schmidt theorem. In
+are $`0` and $`1`; this fact applies to endomorphism rings in the Krull-Schmidt theorem. In
 characteristic two the idempotent criterion identifies the zeros of the Artin–Schreier map
-`t ↦ t² + t`, without a finiteness assumption.
+$`t \mapsto t^2 + t`, without a finiteness assumption.
 
 ## Main results
 
-* `TauCeti.DivisionRing.isLocalRing`: a possibly noncommutative division ring is a local ring.
-* `IsIdempotentElem.eq_zero_or_eq_one_of_isLocalRing`: an idempotent of a local ring is `0`
-  or `1`.
-* `TauCeti.IsLocalRing.isDedekindFiniteMonoid`: a local ring is Dedekind-finite.
-* `TauCeti.IsLocalRing.maximalIdeal_pow_ne_top`: a positive power of the maximal ideal is proper.
-* `TauCeti.isUnit_add_of_isUnit_of_not_isUnit`: adding a nonunit to a unit in a local ring
+* {forward}`TauCeti.DivisionRing.isLocalRing`: a possibly noncommutative division ring is a local
+  ring.
+* {forward}`IsIdempotentElem.eq_zero_or_eq_one_of_isLocalRing`: an idempotent of a local ring is
+  $`0` or $`1`.
+* {forward}`TauCeti.IsLocalRing.isDedekindFiniteMonoid`: a local ring is Dedekind-finite.
+* {forward}`TauCeti.IsLocalRing.maximalIdeal_pow_ne_top`: a positive power of the maximal ideal is
+  proper.
+* {forward}`TauCeti.isUnit_add_of_isUnit_of_not_isUnit`: adding a nonunit to a unit in a local ring
   yields a unit.
-* `TauCeti.isUnit_sub_of_not_isUnit_of_isUnit`: subtracting a unit from a nonunit in a local ring
-  yields a unit.
-* `TauCeti.IsLocalRing.exists_isUnit_add_eq`: in a local ring, an element is the sum of two
-  units when `2` is a unit or the element is not.
-* `TauCeti.IsLocalRing.exists_isUnit_sum_mul_eq_zero`: in a local ring, weights of
-  which two are units admit unit coefficients with `∑ w_k u_k = 0`, when `2` is a unit or the sum
+* {forward}`TauCeti.isUnit_sub_of_not_isUnit_of_isUnit`: subtracting a unit from a nonunit in a
+  local ring yields a unit.
+* {forward}`TauCeti.IsLocalRing.exists_isUnit_add_eq`: in a local ring, an element is the sum of two
+  units when $`2` is a unit or the element is not.
+* {forward}`TauCeti.IsLocalRing.exists_isUnit_sum_mul_eq_zero`: in a local ring, weights of which
+  two are units admit unit coefficients with $`\sum_k w_k u_k = 0`, when $`2` is a unit or the sum
   of the other weights is not.
-* `TauCeti.IsLocalRing.sq_add_self_eq_zero_iff`: in characteristic two, `t² + t = 0` exactly
-  when `t = 0` or `t = 1`.
-* `TauCeti.IsLocalRing.pow_eq_self_iff`: `x ^ n = x` with `n ≠ 0` exactly when `x = 0` or
-  `x ^ (n - 1) = 1`.
-* `TauCeti.IsLocalRing.mul_self_eq_one_iff`: when `2` is a unit, `z * z = 1` exactly when
-  `z = 1` or `z = -1`.
-* `Nat.Coprime.isUnit_natCast`: if a natural number is not a unit, every coprime natural
+* {forward}`TauCeti.IsLocalRing.sq_add_self_eq_zero_iff`: in characteristic two, $`t^2 + t = 0`
+  exactly when $`t = 0` or $`t = 1`.
+* {forward}`TauCeti.IsLocalRing.pow_eq_self_iff`: $`x^n = x` with $`n \ne 0` exactly when $`x = 0`
+  or $`x^{n - 1} = 1`.
+* {forward}`TauCeti.IsLocalRing.mul_self_eq_one_iff`: when $`2` is a unit, $`z \cdot z = 1` exactly
+  when $`z = 1` or $`z = -1`.
+* {forward}`Nat.Coprime.isUnit_natCast`: if a natural number is not a unit, every coprime natural
   number is a unit.
-* `Nat.Prime.exists_natCast_mul_eq_prime_pow`: a nonzero natural number divides a power of a
-  nonunit prime when the exponent bounds its prime multiplicity.
-* `IsCoprime.isUnit_or_isUnit`: of two coprime elements of a commutative local semiring, one is a
-  unit.
-* `IsLocalRing.sub_one_mem_maximalIdeal_of_card_residueField_eq_two`: when the residue field has
-  two elements, every unit is congruent to `1` modulo the maximal ideal, and
-  `IsLocalRing.two_mem_maximalIdeal_of_card_residueField_eq_two`: `2` lies in the maximal ideal,
-  and `IsLocalRing.isUnit_three_of_card_residueField_eq_two`: `3` is a unit.
-* `AlgHom.ker_isMaximal_residueField`: the kernel of an algebra map from a possibly
+* {forward}`Nat.Prime.exists_natCast_mul_eq_prime_pow`: a nonzero natural number divides a power of
+  a nonunit prime when the exponent bounds its prime multiplicity.
+* {forward}`IsCoprime.isUnit_or_isUnit`: of two coprime elements of a commutative local semiring,
+  one is a unit.
+* {forward}`IsLocalRing.sub_one_mem_maximalIdeal_of_card_residueField_eq_two`: when the residue
+  field has two elements, every unit is congruent to $`1` modulo the maximal ideal, and
+  {forward}`IsLocalRing.two_mem_maximalIdeal_of_card_residueField_eq_two`: $`2` lies in the maximal
+  ideal, and {forward}`IsLocalRing.isUnit_three_of_card_residueField_eq_two`: $`3` is a unit.
+* {forward}`AlgHom.ker_isMaximal_residueField`: the kernel of an algebra map from a possibly
   noncommutative algebra to the residue field of a commutative local ring is a maximal ideal.
-* `IsLocalRing.residue_eq_of_map_eq`: elements with equal images under a ring homomorphism to a
-  nontrivial ring have equal residues.
-* `IsLocalRing.isUnit_iff_map_ne_zero`: a ring homomorphism from a commutative local semiring to a
-  nontrivial semiring whose kernel contains the maximal ideal sends an element to a nonzero value
-  iff it is a unit.
-* `AlgHom.ker_residue_comp_eq_comap_maximalIdeal` and `AlgHom.comap_ker_residueField`: the kernel
-  of a reduced retraction and the preimage of the kernel of an algebra map to the residue field.
+* {forward}`IsLocalRing.residue_eq_of_map_eq`: elements with equal images under a ring homomorphism
+  to a nontrivial ring have equal residues.
+* {forward}`IsLocalRing.isUnit_iff_map_ne_zero`: a ring homomorphism from a commutative local
+  semiring to a nontrivial semiring whose kernel contains the maximal ideal sends an element to a
+  nonzero value iff it is a unit.
+* {forward}`AlgHom.ker_residue_comp_eq_comap_maximalIdeal` and
+  {forward}`AlgHom.comap_ker_residueField`: the kernel of a reduced retraction and the preimage of
+  the kernel of an algebra map to the residue field.
 -/
 
 public section
 
 namespace IsLocalRing
 
-/-- In a commutative local semiring `R`, a ring homomorphism `θ : R →+* F` to a nontrivial semiring
-whose kernel contains `maximalIdeal R` satisfies `IsUnit r ↔ θ r ≠ 0`. -/
+/-- In a commutative local semiring {lean}`R`, a ring homomorphism {lean}`θ : R →+* F` to a
+nontrivial semiring whose kernel contains {lean}`maximalIdeal R` satisfies
+{lean}`IsUnit r ↔ θ r ≠ 0`. -/
 theorem isUnit_iff_map_ne_zero {R F : Type*} [CommSemiring R] [IsLocalRing R] [Semiring F]
     [Nontrivial F] (θ : R →+* F) (h : maximalIdeal R ≤ RingHom.ker θ) (r : R) :
     IsUnit r ↔ θ r ≠ 0 := by
@@ -90,7 +97,7 @@ theorem residue_eq_of_map_eq {R S : Type*} [CommRing R] [IsLocalRing R] [Ring S]
 
 end IsLocalRing
 
-/-- An idempotent of a possibly noncommutative local ring is `0` or `1`. -/
+/-- An idempotent of a possibly noncommutative local ring is $`0` or $`1`. -/
 theorem IsIdempotentElem.eq_zero_or_eq_one_of_isLocalRing {R : Type*} [Ring R] [IsLocalRing R]
     {a : R} (ha : IsIdempotentElem a) : a = 0 ∨ a = 1 := by
   -- One of `a` and `1 - a` is a unit, and an idempotent unit is `1`.
@@ -136,8 +143,8 @@ theorem isUnit_sub_of_not_isUnit_of_isUnit {R : Type*} [Ring R] [IsLocalRing R] 
     ((IsUnit.neg_iff a).not.mpr ha)
   simpa only [sub_eq_add_neg, neg_add_rev, neg_neg] using h.neg
 
-/-- In a local ring, an element `c` is the sum of two units when `2` is a unit or `c` is not a
-unit. -/
+/-- In a local ring, an element {lean}`c` is the sum of two units when $`2` is a unit or {lean}`c`
+is not a unit. -/
 theorem IsLocalRing.exists_isUnit_add_eq {R : Type*} [Ring R] [IsLocalRing R] (c : R)
     (hc : IsUnit (2 : R) ∨ ¬IsUnit c) : ∃ s t : R, IsUnit s ∧ IsUnit t ∧ s + t = c := by
   by_cases h1 : IsUnit (c - 1)
@@ -148,9 +155,9 @@ theorem IsLocalRing.exists_isUnit_add_eq {R : Type*} [Ring R] [IsLocalRing R] (c
   · exact absurd (isUnit_sub_of_not_isUnit_of_isUnit hc isUnit_one) h1
 
 open Finset in
-/-- In a local ring, weights `w` of which two, `w i` and `w j`, are units admit unit
-coefficients `u` with `∑ w_k u_k = 0`, when `2` is a unit or the sum of the other weights is not
-a unit. -/
+/-- In a local ring, weights {lean}`w` of which two, {lean}`w i` and {lean}`w j`, are units admit
+unit coefficients $`u` with $`\sum_k w_k u_k = 0`, when $`2` is a unit or the sum of the other
+weights is not a unit. -/
 theorem IsLocalRing.exists_isUnit_sum_mul_eq_zero {R ι : Type*} [Ring R] [IsLocalRing R]
     [Fintype ι] [DecidableEq ι] (w : ι → R) {i j : ι} (hij : i ≠ j) (hi : IsUnit (w i))
     (hj : IsUnit (w j)) (h : IsUnit (2 : R) ∨ ¬IsUnit (∑ k ∈ (univ.erase i).erase j, w k)) :
@@ -176,7 +183,7 @@ theorem IsLocalRing.exists_isUnit_sum_mul_eq_zero {R ι : Type*} [Ring R] [IsLoc
     simp only [↓reduceIte, hij.symm, ← mul_assoc, IsUnit.mul_val_inv, one_mul]
     rw [← add_assoc, hst, neg_add_cancel]
 
-/-- Over a local ring of characteristic two, the zeros of `t ↦ t² + t` are `0` and `1`. -/
+/-- Over a local ring of characteristic two, the zeros of $`t \mapsto t^2 + t` are $`0` and $`1`. -/
 @[simp]
 theorem IsLocalRing.sq_add_self_eq_zero_iff {R : Type*} [Ring R] [IsLocalRing R] [CharP R 2]
     (t : R) : t ^ 2 + t = 0 ↔ t = 0 ∨ t = 1 := by
@@ -185,9 +192,9 @@ theorem IsLocalRing.sq_add_self_eq_zero_iff {R : Type*} [Ring R] [IsLocalRing R]
   · exact IsIdempotentElem.eq_zero_or_eq_one_of_isLocalRing
   · rintro (rfl | rfl) <;> simp
 
-/-- Over a local ring, `x ^ n = x` with `n ≠ 0` holds exactly when `x = 0` or `x ^ (n - 1) = 1`.
-For `n > 1` this says that `x` is `0` or a root of unity of order dividing `n - 1`; for `n = 1`
-both sides always hold. -/
+/-- Over a local ring, $`x^n = x` with $`n \ne 0` holds exactly when $`x = 0` or $`x^{n - 1} = 1`.
+For $`n > 1` this says that {lean}`x` is $`0` or a root of unity of order dividing $`n - 1`; for
+$`n = 1` both sides always hold. -/
 theorem IsLocalRing.pow_eq_self_iff {R : Type*} [Ring R] [IsLocalRing R] {n : ℕ} (hn : n ≠ 0)
     {x : R} : x ^ n = x ↔ x = 0 ∨ x ^ (n - 1) = 1 := by
   refine ⟨fun h ↦ ?_, ?_⟩
@@ -208,7 +215,7 @@ theorem IsLocalRing.pow_eq_self_iff {R : Type*} [Ring R] [IsLocalRing R] {n : �
     · exact zero_pow hn
     · exact pow_eq_self_of_pow_sub_one_eq_one hn h
 
-/-- Over a local ring in which `2` is a unit, the square roots of `1` are `1` and `-1`. -/
+/-- Over a local ring in which $`2` is a unit, the square roots of $`1` are $`1` and $`-1`. -/
 theorem IsLocalRing.mul_self_eq_one_iff {R : Type*} [Ring R] [IsLocalRing R]
     (h2 : IsUnit (2 : R)) {z : R} : z * z = 1 ↔ z = 1 ∨ z = -1 := by
   refine ⟨fun hz ↦ ?_, by rintro (rfl | rfl) <;> simp⟩
@@ -226,7 +233,7 @@ theorem IsLocalRing.mul_self_eq_one_iff {R : Type*} [Ring R] [IsLocalRing R]
 end TauCeti
 
 /-- Of two coprime elements of a commutative local semiring, one is a unit: a relation
-`u * a + v * b = 1` makes one of the two summands a unit. -/
+$`u \cdot a + v \cdot b = 1` makes one of the two summands a unit. -/
 theorem IsCoprime.isUnit_or_isUnit {R : Type*} [CommSemiring R] [IsLocalRing R] {a b : R}
     (h : IsCoprime a b) : IsUnit a ∨ IsUnit b := by
   obtain ⟨u, v, huv⟩ := h
@@ -244,8 +251,8 @@ theorem Nat.Coprime.isUnit_natCast {R : Type*} [Ring R] [IsLocalRing R] {m n : �
   exact ((IsLocalRing.isUnit_or_isUnit_of_add_one hab').imp isUnit_of_mul_isUnit_left
     isUnit_of_mul_isUnit_left).resolve_right hn
 
-/-- In a local ring where the prime `p` is not a unit, a nonzero natural number `n` divides
-`p ^ e` if `e` is at least the multiplicity of `p` in `n`. -/
+/-- In a local ring where the prime {lean}`p` is not a unit, a nonzero natural number {lean}`n`
+divides $`p^e` if {lean}`e` is at least the multiplicity of {lean}`p` in {lean}`n`. -/
 theorem Nat.Prime.exists_natCast_mul_eq_prime_pow {R : Type*} [Ring R] [IsLocalRing R]
     {n p e : ℕ} (hp : p.Prime) (hpR : ¬IsUnit (p : R)) (hn : n ≠ 0)
     (he : n.factorization p ≤ e) : ∃ c : R, (n : R) * c = (p : R) ^ e := by
@@ -264,7 +271,7 @@ theorem Nat.Prime.exists_natCast_mul_eq_prime_pow {R : Type*} [Ring R] [IsLocalR
     _ = (p : R) ^ e := by rw [← pow_add, Nat.add_sub_of_le he]
 
 /-- When the residue field of a commutative local ring has two elements, every unit is congruent
-to `1` modulo the maximal ideal: its residue is a nonzero element of `𝔽₂`. -/
+to $`1` modulo the maximal ideal: its residue is a nonzero element of $`\mathbb{F}_2`. -/
 theorem IsLocalRing.sub_one_mem_maximalIdeal_of_card_residueField_eq_two {R : Type*} [CommRing R]
     [IsLocalRing R] (hR : Nat.card (IsLocalRing.ResidueField R) = 2) {u : R} (hu : IsUnit u) :
     u - 1 ∈ IsLocalRing.maximalIdeal R := by
@@ -272,7 +279,7 @@ theorem IsLocalRing.sub_one_mem_maximalIdeal_of_card_residueField_eq_two {R : Ty
   obtain ⟨y, -, hy⟩ := (Nat.card_eq_two_iff' (0 : IsLocalRing.ResidueField R)).mp hR
   rw [hy _ ((IsLocalRing.residue_ne_zero_iff_isUnit u).mpr hu), hy 1 one_ne_zero]
 
-/-- When the residue field of a commutative local ring has two elements, `2` lies in the maximal
+/-- When the residue field of a commutative local ring has two elements, $`2` lies in the maximal
 ideal: the residue field has characteristic two. -/
 theorem IsLocalRing.two_mem_maximalIdeal_of_card_residueField_eq_two {R : Type*} [CommRing R]
     [IsLocalRing R] (hR : Nat.card (IsLocalRing.ResidueField R) = 2) :
@@ -281,8 +288,8 @@ theorem IsLocalRing.two_mem_maximalIdeal_of_card_residueField_eq_two {R : Type*}
     (IsLocalRing.sub_one_mem_maximalIdeal_of_card_residueField_eq_two hR isUnit_one.neg)
   rwa [show -(-1 - 1 : R) = 2 by ring] at h
 
-/-- When the residue field of a commutative local ring has two elements, `3` is a unit: it is
-coprime to the nonunit `2`. -/
+/-- When the residue field of a commutative local ring has two elements, $`3` is a unit: it is
+coprime to the nonunit $`2`. -/
 theorem IsLocalRing.isUnit_three_of_card_residueField_eq_two {R : Type*} [CommRing R]
     [IsLocalRing R] (hR : Nat.card (IsLocalRing.ResidueField R) = 2) : IsUnit (3 : R) := by
   have h2 : ¬IsUnit (2 : R) :=
@@ -290,9 +297,9 @@ theorem IsLocalRing.isUnit_three_of_card_residueField_eq_two {R : Type*} [CommRi
       (IsLocalRing.two_mem_maximalIdeal_of_card_residueField_eq_two hR)
   exact_mod_cast Nat.Coprime.isUnit_natCast (m := 3) (n := 2) (by decide) (by exact_mod_cast h2)
 
-/-- The kernel of a map from a possibly noncommutative `A`-algebra to the residue field of a
-commutative local ring `A` is a maximal ideal: the map is surjective, since the residue field is
-generated by the image of `A`. -/
+/-- The kernel of a map from a possibly noncommutative {lean}`A`-algebra to the residue field of a
+commutative local ring {lean}`A` is a maximal ideal: the map is surjective, since the residue field
+is generated by the image of {lean}`A`. -/
 theorem AlgHom.ker_isMaximal_residueField {A B : Type*} [CommRing A] [IsLocalRing A] [Ring B]
     [Algebra A B] (φ : B →ₐ[A] IsLocalRing.ResidueField A) :
     (RingHom.ker (φ : B →+* IsLocalRing.ResidueField A)).IsMaximal :=
@@ -309,8 +316,8 @@ open IsLocalRing
 
 variable {R S : Type*} [CommRing R] [IsLocalRing R] [Ring S] [Algebra R S]
 
-/-- The kernel of the reduction `S → R → ResidueField R` of an `R`-algebra retraction `τ : S → R`
-is `τ⁻¹(𝔪_R)`. -/
+/-- The kernel of the reduction {lean}`S → R → ResidueField R` of an {lean}`R`-algebra retraction
+$`\tau : S \to R` is $`\tau^{-1}(\mathfrak{m}_R)`. -/
 @[simp]
 theorem ker_residue_comp_eq_comap_maximalIdeal (τ : S →ₐ[R] R) :
     RingHom.ker ((Algebra.ofId R (ResidueField R)).comp τ : S →+* ResidueField R) =
@@ -318,7 +325,8 @@ theorem ker_residue_comp_eq_comap_maximalIdeal (τ : S →ₐ[R] R) :
   ext s
   simp [RingHom.mem_ker, ResidueField.algebraMap_eq]
 
-/-- The kernel of an `R`-algebra map from `S` to `ResidueField R` lies over `𝔪_R`. -/
+/-- The kernel of an {lean}`R`-algebra map from {lean}`S` to {lean}`ResidueField R` lies over
+$`\mathfrak{m}_R`. -/
 @[simp]
 theorem comap_ker_residueField (ψ : S →ₐ[R] ResidueField R) :
     (RingHom.ker (ψ : S →+* ResidueField R)).comap (algebraMap R S) = maximalIdeal R := by

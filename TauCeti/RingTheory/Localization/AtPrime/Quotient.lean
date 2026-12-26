@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Quotient
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prime-power quotients of a localization
@@ -18,9 +21,9 @@ on such quotients and the associated tensor product comparison.
 
 ## Main declarations
 
-* `Ideal.exists_smul_eq_atPrime`: modulo a maximal-ideal power, every localisation scalar acts as
-  a scalar from the original ring.
-* `Ideal.quotientTensorEquivAtPrime`: base change to the prime-power quotient agrees with
+* {forward}`Ideal.exists_smul_eq_atPrime`: modulo a maximal-ideal power, every localisation scalar
+  acts as a scalar from the original ring.
+* {forward}`Ideal.quotientTensorEquivAtPrime`: base change to the prime-power quotient agrees with
   reduction of the localised module modulo the maximal-ideal power.
 -/
 

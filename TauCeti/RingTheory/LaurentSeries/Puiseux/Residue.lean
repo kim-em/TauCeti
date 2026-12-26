@@ -10,55 +10,65 @@ public import TauCeti.RingTheory.LaurentSeries.Primitive
 public import TauCeti.RingTheory.LaurentSeries.Puiseux.ContinuousDerivation
 
 import TauCeti.RingTheory.LaurentSeries.LogDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residues and primitives of Puiseux series
 
-The residue of a Puiseux form `x dt` is the coefficient of `t ^ (-1)` in `x`, a rational-exponent
-coefficient: `TauCeti.puiseuxField.residue K`. It is `K`-linear and, through the level-one
-embedding, extends the residue of Laurent series.
+The residue of a Puiseux form $`x \, dt` is the coefficient of $`t^{-1}` in $`x`, a
+rational-exponent coefficient: {forward}`TauCeti.puiseuxField.residue` for $`K`. It is $`K`-linear
+and, through the level-one embedding, extends the residue of Laurent series.
 
-On the level `K⸨t ^ (1 / n)⸩`, written in the variable `u = t ^ (1 / n)`, the form `dt` is
-`d(u ^ n) = n u ^ (n - 1) du`, so the residue in `u` of a form is `n` times its residue in `t`:
-`Res_u (f dt) = n Res_t (f dt)`. More generally, for `x = f (t ^ (1 / n))` and
-`y = g (t ^ (1 / n))`, the residue in `u` of `f dg` is `n` times the residue in `t` of `x dy`.
+On the level $`K(\!(t^{1 / n})\!)`, written in the variable $`u = t^{1 / n}`, the form $`dt` is
+$`d(u^n) = n u^{n - 1} du`, so the residue in $`u` of a form is $`n` times its residue in $`t`:
+$`\operatorname{Res}_u(f \, dt) = n \operatorname{Res}_t(f \, dt)`. More generally, for
+$`x = f (t^{1 / n})` and $`y = g (t^{1 / n})`, the residue in $`u` of $`f \, dg` is $`n` times the
+residue in $`t` of $`x \, dy`.
 
-In characteristic zero, termwise integration restricts to a `K`-linear operator
-`TauCeti.puiseuxField.primitive K` on the Puiseux field. A Puiseux series is a derivative `dy/dt`
-exactly when its residue vanishes, and then `y` is its primitive up to a constant; the form
-`t⁻¹ dt` is not exact. On level `n` integration in `t` is integration in `u` of `n u ^ (n - 1) f`,
-the substitution `t = u ^ n`.
+In characteristic zero, termwise integration restricts to a $`K`-linear operator
+{forward}`TauCeti.puiseuxField.primitive` for $`K` on the Puiseux field. A Puiseux series is a
+derivative $`dy/dt` exactly when its residue vanishes, and then $`y` is its primitive up to a
+constant; the form $`t^{-1} dt` is not exact. On level $`n` integration in $`t` is integration in
+$`u` of $`n u^{n - 1} f`, the substitution $`t = u^n`.
 
-The residue of the logarithmic derivative `x⁻¹ dx` is the rational order of `x`. Together with
+The residue of the logarithmic derivative $`x^{-1} dx` is the rational order of $`x`. Together with
 the primitive criterion and the chain rule this gives the finite-map formula: for a continuous
-`K`-algebra endomorphism `ρ` of the Puiseux field, with `e` the rational order of `ρ t`,
-`Res (ρ (x) d(ρ t)) = e Res (x dt)`. Writing `x = a t⁻¹ + dy/dt`, the exact part stays exact and
-`a t⁻¹ dt` becomes `a (ρ t)⁻¹ d(ρ t)`. In particular a change of parameter `t ↦ ρ t` of order one
+$`K`-algebra endomorphism $`\rho` of the Puiseux field, with $`e` the rational order of $`\rho t`,
+$`\operatorname{Res}(\rho(x) \, d(\rho t)) = e \operatorname{Res}(x \, dt)`. Writing
+$`x = a t^{-1} + dy/dt`, the exact part stays exact and $`a t^{-1} dt` becomes
+$`a (\rho t)^{-1} d(\rho t)`. In particular a change of parameter $`t \mapsto \rho t` of order one
 preserves residues, as for Laurent series.
 
 ## Main definitions
 
-* `TauCeti.puiseuxField.residue K`: the residue of Puiseux forms, the coefficient of `t ^ (-1)`.
-* `TauCeti.puiseuxField.primitive K`: termwise integration of Puiseux series.
+* {forward}`TauCeti.puiseuxField.residue` for $`K`: the residue of Puiseux forms, the coefficient of
+  $`t^{-1}`.
+* {forward}`TauCeti.puiseuxField.primitive` for $`K`: termwise integration of Puiseux series.
 
 ## Main results
 
-* `TauCeti.puiseuxField.residue_algebraMap_laurentSeries`: the residue extends that of `K⸨X⸩`.
-* `TauCeti.puiseuxField.coeff_neg_one_mul_derivative_single_eq_nsmul_residue`:
-  `Res_u (f dt) = n Res_t (f dt)` on level `n`, in every characteristic.
-* `TauCeti.puiseuxField.coeff_neg_one_mul_derivative_eq_nsmul_residue`: the residue in `u` of
-  `f dg` is `n` times the residue in `t` of the corresponding Puiseux form.
-* `TauCeti.puiseuxField.range_derivation`: the derivatives are exactly the residue-zero Puiseux
-  series.
-* `TauCeti.puiseuxField.derivation_eq_iff_eq_primitive_add_algebraMap`: primitives are unique up
-  to a constant.
-* `TauCeti.puiseuxField.residue_derivation_mul_inv`: the residue of `x⁻¹ dx` is the order of `x`.
-* `TauCeti.puiseuxField.residue_map_mul_derivation_eq_mul` and
-  `TauCeti.puiseuxField.residue_map_mul_derivation`: the residue of `ρ (x) d(ρ t)` is the order of
-  `ρ t` times the residue of `x dt`, and equals it when `ρ t` has order one.
-* `TauCeti.puiseuxField.primitive_levelEmbedding`: integration on level `n` by substitution;
-  on level one, `TauCeti.puiseuxField.primitive_algebraMap_laurentSeries`, it extends termwise
-  integration of `K⸨X⸩`.
+* {forward}`TauCeti.puiseuxField.residue_algebraMap_laurentSeries`: the residue extends that of
+  $`K(\!(X)\!)`.
+* {forward}`TauCeti.puiseuxField.coeff_neg_one_mul_derivative_single_eq_nsmul_residue`:
+  $`\operatorname{Res}_u(f \, dt) = n \operatorname{Res}_t(f \, dt)` on level $`n`, in every
+  characteristic.
+* {forward}`TauCeti.puiseuxField.coeff_neg_one_mul_derivative_eq_nsmul_residue`: the residue in $`u`
+  of $`f \, dg` is $`n` times the residue in $`t` of the corresponding Puiseux form.
+* {forward}`TauCeti.puiseuxField.range_derivation`: the derivatives are exactly the residue-zero
+  Puiseux series.
+* {forward}`TauCeti.puiseuxField.derivation_eq_iff_eq_primitive_add_algebraMap`: primitives are
+  unique up to a constant.
+* {forward}`TauCeti.puiseuxField.residue_derivation_mul_inv`: the residue of $`x^{-1} dx` is the
+  order of $`x`.
+* {forward}`TauCeti.puiseuxField.residue_map_mul_derivation_eq_mul` and
+  {forward}`TauCeti.puiseuxField.residue_map_mul_derivation`: the residue of $`\rho (x) d(\rho t)`
+  is the order of $`\rho t` times the residue of $`x \, dt`, and equals it when $`\rho t` has order
+  one.
+* {forward}`TauCeti.puiseuxField.primitive_levelEmbedding`: integration on level $`n` by
+  substitution; on level one, {forward}`TauCeti.puiseuxField.primitive_algebraMap_laurentSeries`, it
+  extends termwise integration of $`K(\!(X)\!)`.
 -/
 
 public section
@@ -75,7 +85,7 @@ section Residue
 variable {K : Type*} [Field K]
 
 variable (K) in
-/-- The **residue** of the Puiseux form `x dt`: the coefficient of `t ^ (-1)` in `x`. -/
+/-- The *residue* of the Puiseux form $`x \, dt`: the coefficient of $`t^{-1}` in $`x`. -/
 noncomputable def residue : puiseuxField K →ₗ[K] K where
   toFun x := (x : HahnSeries ℚ K).coeff (-1)
   map_add' x y := by
@@ -84,21 +94,21 @@ noncomputable def residue : puiseuxField K →ₗ[K] K where
     -- The scalar action of `K` is multiplication by the image of `K`, which acts coefficientwise.
     simp [Algebra.smul_def, algebraMap_apply']
 
-/-- The residue of `x dt` is the coefficient of `t ^ (-1)` in `x`. -/
+/-- The residue of $`x \, dt` is the coefficient of $`t^{-1}` in {lean}`x`. -/
 theorem residue_apply (x : puiseuxField K) : residue K x = (x : HahnSeries ℚ K).coeff (-1) :=
   (rfl)
 
-/-- The residue of `a t⁻¹ dt` is `a`. -/
+/-- The residue of $`a t^{-1} dt` is {lean}`a`. -/
 @[simp]
 theorem residue_single_neg_one (a : K) : residue K (single K (-1) a) = a := by
   rw [residue_apply, coe_single, coeff_single_same]
 
-/-- The residue of `a t ^ q dt` vanishes for `q ≠ -1`. -/
+/-- The residue of $`a t^q dt` vanishes for $`q \ne -1`. -/
 theorem residue_single_of_ne {q : ℚ} (hq : q ≠ -1) (a : K) : residue K (single K q a) = 0 := by
   rw [residue_apply, coe_single, coeff_single_of_ne hq.symm]
 
-/-- The residue of a series on level `n`, with `u = t ^ (1 / n)`, is its coefficient of
-`u ^ (-n)`. -/
+/-- The residue of a series on level {lean}`n`, with $`u = t^{1 / n}`, is its coefficient of
+$`u^{-n}`. -/
 @[simp]
 theorem residue_levelEmbedding (n : ℕ+) (f : K⸨X⸩) :
     residue K (levelEmbedding K n f) = f.coeff (-n) := by
@@ -108,15 +118,15 @@ theorem residue_levelEmbedding (n : ℕ+) (f : K⸨X⸩) :
   rw [neg_div, div_self (by exact_mod_cast n.ne_zero)]
 
 /-- The residue of Puiseux forms extends the residue of Laurent series: on level one it is the
-coefficient of `X⁻¹`. -/
+coefficient of $`X^{-1}`. -/
 @[simp]
 theorem residue_algebraMap_laurentSeries (f : K⸨X⸩) :
     residue K (algebraMap K⸨X⸩ (puiseuxField K) f) = f.coeff (-1) := by
   rw [algebraMap_laurentSeries_apply, residue_levelEmbedding, PNat.one_coe, Nat.cast_one]
 
-/-- **Residues on a ramified level**: on level `n`, with `u = t ^ (1 / n)` and `t = u ^ n`, the
-form `dt` is `d(u ^ n)`, and the residue in `u` of `f dt` is `n` times its residue in `t`:
-`Res_u (f dt) = n Res_t (f dt)`. -/
+/-- *Residues on a ramified level*: on level {lean}`n`, with $`u = t^{1 / n}` and $`t = u^n`, the
+form $`dt` is $`d(u^n)`, and the residue in $`u` of $`f \, dt` is {lean}`n` times its residue in
+$`t`: $`\operatorname{Res}_u(f \, dt) = n \operatorname{Res}_t(f \, dt)`. -/
 theorem coeff_neg_one_mul_derivative_single_eq_nsmul_residue (n : ℕ+) (f : K⸨X⸩) :
     (f * derivative K (HahnSeries.single (n : ℤ) (1 : K))).coeff (-1) =
       (n : ℕ) • residue K (levelEmbedding K n f) := by
@@ -141,8 +151,8 @@ theorem ratHahnSeriesPrimitive_mem_puiseuxField {x : HahnSeries ℚ K} (hx : x �
 
 namespace puiseuxField
 
-/-- **Residues of forms on a ramified level**: for `x = f (t ^ (1 / n))` and `y = g (t ^ (1 / n))`,
-the residue in `u = t ^ (1 / n)` of `f dg` is `n` times the residue in `t` of `x dy`. -/
+/-- *Residues of forms on a ramified level*: for $`x = f (t^{1 / n})` and $`y = g (t^{1 / n})`, the
+residue in $`u = t^{1 / n}` of $`f \, dg` is {lean}`n` times the residue in $`t` of $`x \, dy`. -/
 theorem coeff_neg_one_mul_derivative_eq_nsmul_residue (n : ℕ+) (f g : K⸨X⸩) :
     (f * derivative K g).coeff (-1) =
       (n : ℕ) • residue K (levelEmbedding K n f * derivation K (levelEmbedding K n g)) := by
@@ -156,8 +166,8 @@ theorem residue_derivation (x : puiseuxField K) : residue K (derivation K x) = 0
   rw [residue_apply, coe_derivation, coeff_ratHahnSeriesDerivation, neg_add_cancel, zero_smul]
 
 variable (K) in
-/-- **Termwise integration of Puiseux series**, `t ^ q ↦ t ^ (q + 1) / (q + 1)`, discarding the
-residue term `t⁻¹`: the restriction of `TauCeti.ratHahnSeriesPrimitive K`. -/
+/-- *Termwise integration of Puiseux series*, $`t^q \mapsto t^{q + 1} / (q + 1)`, discarding the
+residue term $`t^{-1}`: the restriction of {lean}`TauCeti.ratHahnSeriesPrimitive K`. -/
 noncomputable def primitive : puiseuxField K →ₗ[K] puiseuxField K where
   toFun x := ⟨ratHahnSeriesPrimitive K x, ratHahnSeriesPrimitive_mem_puiseuxField x.property⟩
   map_add' x y := Subtype.ext ((ratHahnSeriesPrimitive K).map_add x y)
@@ -172,8 +182,8 @@ theorem coe_primitive (x : puiseuxField K) :
     (primitive K x : HahnSeries ℚ K) = ratHahnSeriesPrimitive K x :=
   (rfl)
 
-/-- Integration of a monomial: `a t ^ q` integrates to `(q + 1)⁻¹ a t ^ (q + 1)`, which is zero for
-`q = -1`. -/
+/-- Integration of a monomial: $`a t^q` integrates to $`(q + 1)^{-1} a t^{q + 1}`, which is zero for
+$`q = -1`. -/
 @[simp]
 theorem primitive_single (q : ℚ) (a : K) :
     primitive K (single K q a) = single K (q + 1) ((q + 1)⁻¹ • a) :=
@@ -198,7 +208,7 @@ theorem derivation_primitive_of_residue_eq_zero {x : puiseuxField K} (hx : resid
     derivation K (primitive K x) = x := by
   rw [derivation_primitive, hx, single_eq_zero_iff.mpr rfl, sub_zero]
 
-/-- **Primitive criterion**: a Puiseux series is a derivative `dy/dt` exactly when its residue
+/-- *Primitive criterion*: a Puiseux series is a derivative $`dy/dt` exactly when its residue
 vanishes. -/
 theorem mem_range_derivation_iff {x : puiseuxField K} :
     x ∈ LinearMap.range (derivation K : puiseuxField K →ₗ[K] puiseuxField K) ↔ residue K x = 0 :=
@@ -212,7 +222,7 @@ theorem range_derivation :
   ext x
   rw [mem_range_derivation_iff, LinearMap.mem_ker]
 
-/-- The form `t⁻¹ dt` is not exact. -/
+/-- The form $`t^{-1} dt` is not exact. -/
 theorem single_neg_one_notMem_range_derivation {a : K} (ha : a ≠ 0) :
     single K (-1) a ∉ LinearMap.range (derivation K : puiseuxField K →ₗ[K] puiseuxField K) := by
   rwa [mem_range_derivation_iff, residue_single_neg_one]
@@ -228,8 +238,8 @@ theorem derivation_eq_iff_eq_primitive_add_algebraMap {x y : puiseuxField K}
   · rintro ⟨c, rfl⟩
     rw [map_add, derivation_primitive_of_residue_eq_zero hx, Derivation.map_algebraMap, add_zero]
 
-/-- **Integration by substitution on a ramified level**: with `u = t ^ (1 / n)` and `t = u ^ n`,
-integration in `t` on level `n` is integration in `u` of `n u ^ (n - 1) f`. -/
+/-- *Integration by substitution on a ramified level*: with $`u = t^{1 / n}` and $`t = u^n`,
+integration in $`t` on level {lean}`n` is integration in $`u` of $`n u^{n - 1} f`. -/
 theorem primitive_levelEmbedding (n : ℕ+) (f : K⸨X⸩) :
     primitive K (levelEmbedding K n f) =
       levelEmbedding K n
@@ -256,7 +266,7 @@ theorem primitive_levelEmbedding (n : ℕ+) (f : K⸨X⸩) :
       coeff_ramifiedEmbedding_of_not_den_dvd n f (by rwa [← Int.cast_one, Rat.sub_intCast_den]),
       smul_zero]
 
-/-- Termwise integration of Puiseux series extends that of `K⸨X⸩`. -/
+/-- Termwise integration of Puiseux series extends that of {lean}`K⸨X⸩`. -/
 @[simp]
 theorem primitive_algebraMap_laurentSeries (f : K⸨X⸩) :
     primitive K (algebraMap K⸨X⸩ (puiseuxField K) f) =
@@ -264,8 +274,8 @@ theorem primitive_algebraMap_laurentSeries (f : K⸨X⸩) :
   rw [algebraMap_laurentSeries_apply, algebraMap_laurentSeries_apply, primitive_levelEmbedding]
   simp
 
-/-- **The residue of a logarithmic derivative is the order.** The residue of `x⁻¹ dx` is the
-rational order of the Puiseux series `x`. -/
+/-- *The residue of a logarithmic derivative is the order.* The residue of $`x^{-1} dx` is the
+rational order of the Puiseux series {lean}`x`. -/
 theorem residue_derivation_mul_inv (x : puiseuxField K) :
     residue K (derivation K x * x⁻¹) = ((x : HahnSeries ℚ K).order : K) := by
   -- On level `n`, with `u = t ^ (1 / n)`, `x⁻¹ dx/dt` is `(1 / n) u ^ (1 - n) f⁻¹ df/du`.
@@ -276,9 +286,9 @@ theorem residue_derivation_mul_inv (x : puiseuxField K) :
   simp [-derivative_apply, mul_assoc, coeff_single_mul, show -(n : ℤ) - (1 - n) = -1 by ring,
     LaurentSeries.coeff_neg_one_derivative_mul_inv, div_eq_inv_mul]
 
-/-- **The residue under a continuous endomorphism.** Let `ρ` be a continuous `K`-algebra
-endomorphism of the Puiseux field, and let `e` be the rational order of `ρ t`. Then the residue of
-`ρ (x) d(ρ t)` is `e` times the residue of `x dt`. -/
+/-- *The residue under a continuous endomorphism.* Let {lean}`ρ` be a continuous {lean}`K`-algebra
+endomorphism of the Puiseux field, and let $`e` be the rational order of $`\rho t`. Then the residue
+of $`\rho (x) d(\rho t)` is $`e` times the residue of $`x \, dt`. -/
 theorem residue_map_mul_derivation_eq_mul (ρ : puiseuxField K →ₐ[K] puiseuxField K)
     (hρ : Continuous ρ) (x : puiseuxField K) :
     residue K (ρ x * derivation K (ρ (single K 1 1))) =
@@ -299,9 +309,9 @@ theorem residue_map_mul_derivation_eq_mul (ρ : puiseuxField K →ₐ[K] puiseux
       mul_comm _ (derivation K s), residue_derivation_mul_inv, smul_eq_mul]
   rw [hx, map_add, add_mul, map_add, hlog, hexact, add_zero, mul_comm]
 
-/-- **Residues are invariant under a change of parameter of order one.** If a continuous
-`K`-algebra endomorphism `ρ` of the Puiseux field sends `t` to a series of order one, then the
-residue of `ρ (x) d(ρ t)` is the residue of `x dt`. -/
+/-- *Residues are invariant under a change of parameter of order one.* If a continuous
+{lean}`K`-algebra endomorphism {lean}`ρ` of the Puiseux field sends $`t` to a series of order one,
+then the residue of $`\rho (x) d(\rho t)` is the residue of $`x \, dt`. -/
 theorem residue_map_mul_derivation (ρ : puiseuxField K →ₐ[K] puiseuxField K) (hρ : Continuous ρ)
     (h : (ρ (single K 1 1) : HahnSeries ℚ K).order = 1) (x : puiseuxField K) :
     residue K (ρ x * derivation K (ρ (single K 1 1))) = residue K x := by

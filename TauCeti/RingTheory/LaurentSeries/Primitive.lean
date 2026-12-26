@@ -7,22 +7,26 @@ module
 
 public import Mathlib.RingTheory.LaurentSeries
 
+set_option doc.verso true
+
 /-!
 # Primitives of formal Laurent series
 
-Termwise integration gives a primitive of a Laurent series with coefficients in a `ℚ`-module
-exactly when its coefficient of exponent `-1` vanishes. Negative exponents are included: the
-only obstruction is the logarithmic term `X⁻¹`. The primitive is normalized to have constant
-coefficient zero, and every other primitive differs from it by a constant. Integration is linear
-over every semiring of scalars acting on the coefficients, like `LaurentSeries.derivative`.
+Termwise integration gives a primitive of a Laurent series with coefficients in a
+$`\mathbb{Q}`-module exactly when its coefficient of exponent $`-1` vanishes. Negative exponents are
+included: the only obstruction is the logarithmic term $`X^{-1}`. The primitive is normalized to
+have constant coefficient zero, and every other primitive differs from it by a constant. Integration
+is linear over every semiring of scalars acting on the coefficients, like
+{name}`LaurentSeries.derivative`.
 
-A formal one-form is written `f dX`; its residue is `f.coeff (-1)`. We use the existing
-coefficient linear map rather than introducing a separate residue operation. The derivative
-image is its kernel. The two integration identities also describe integration on arbitrary
-series, by removing the residue term, and integration of derivatives, by removing the constant.
+A formal one-form is written $`f\,dX`; its residue is {name}`HahnSeries.coeff` of $`f` at $`-1`. We
+use the existing coefficient linear map rather than introducing a separate residue operation. The
+derivative image is its kernel. The two integration identities also describe integration on
+arbitrary series, by removing the residue term, and integration of derivatives, by removing the
+constant.
 
-The construction uses Mathlib's `HahnSeries.ofSuppBddBelow` and
-`LaurentSeries.derivative`; it introduces no new differentiation operation.
+The construction uses Mathlib's {name}`HahnSeries.ofSuppBddBelow` and
+{name}`LaurentSeries.derivative`; it introduces no new differentiation operation.
 -/
 
 public section
@@ -33,7 +37,7 @@ namespace TauCeti
 
 variable (R : Type*) {V : Type*} [Semiring R] [AddCommGroup V] [Module R V]
 
-/-- A Laurent monomial at exponent `-1` with a nonzero module coefficient is not exact.
+/-- A Laurent monomial at exponent $`-1` with a nonzero module coefficient is not exact.
 This holds over any semiring of scalars, in any characteristic. -/
 theorem single_neg_one_not_mem_range_laurentSeries_derivative {a : V} (ha : a ≠ 0) :
     single (-1) a ∉ LinearMap.range (LaurentSeries.derivative R) := by
@@ -44,9 +48,10 @@ theorem single_neg_one_not_mem_range_laurentSeries_derivative {a : V} (ha : a �
 
 variable [Module ℚ V]
 
-/-- Termwise integration with constant coefficient zero. The coefficient at exponent `n` is
-`(n : ℚ)⁻¹ • f.coeff (n - 1)`. Since `(0 : ℚ)⁻¹ = 0`, this discards the residue term; the result
-is a primitive precisely when that residue vanishes. -/
+/-- Termwise integration with constant coefficient zero. The coefficient at exponent $`n` is
+{lean}`fun (f : LaurentSeries V) (n : ℤ) ↦ (n : ℚ)⁻¹ • f.coeff (n - 1)`. Since
+$`(0 : \mathbb{Q})^{-1} = 0`, this discards the residue term; the result is a primitive precisely
+when that residue vanishes. -/
 noncomputable def laurentSeriesPrimitive : LaurentSeries V →ₗ[R] LaurentSeries V where
   toFun f := ofSuppBddBelow (fun n : ℤ ↦ (n : ℚ)⁻¹ • f.coeff (n - 1)) <| by
     refine ⟨f.order + 1, fun n hn ↦ ?_⟩
@@ -66,7 +71,7 @@ noncomputable def laurentSeriesPrimitive : LaurentSeries V →ₗ[R] LaurentSeri
 theorem coeff_laurentSeriesPrimitive (f : LaurentSeries V) (n : ℤ) :
     (laurentSeriesPrimitive R f).coeff n = (n : ℚ)⁻¹ • f.coeff (n - 1) := (rfl)
 
-/-- Integration of a Laurent monomial. For exponent `-1` the result is zero. -/
+/-- Integration of a Laurent monomial. For exponent $`-1` the result is zero. -/
 @[simp]
 theorem laurentSeriesPrimitive_single (n : ℤ) (a : V) :
     laurentSeriesPrimitive R (single n a) = single (n + 1) (((n : ℚ) + 1)⁻¹ • a) := by
@@ -78,8 +83,9 @@ theorem laurentSeriesPrimitive_single (n : ℤ) (a : V) :
     simp [h, h']
 
 /-- Differentiating the termwise integral removes exactly the residue term.
-The priority is `high` so that `simp` uses this before Mathlib's simp lemma
-`LaurentSeries.derivative_apply` rewrites the outer `derivative R` to `hasseDeriv R 1`. -/
+The priority is {syntax prio}`high`
+so that {tactic}`simp` uses this before Mathlib's simp lemma {name}`LaurentSeries.derivative_apply`
+rewrites the outer $`\operatorname{derivative}(R)` to $`\operatorname{hasseDeriv}(R, 1)`. -/
 @[simp high]
 theorem derivative_laurentSeriesPrimitive (f : LaurentSeries V) :
     LaurentSeries.derivative R (laurentSeriesPrimitive R f) =
@@ -109,7 +115,8 @@ theorem derivative_laurentSeriesPrimitive_of_coeff_neg_one_eq_zero
   simp [hf]
 
 /-- The derivative image consists exactly of the residue-zero Laurent series.
-The priority is `high` so that `simp` uses this before the generic `LinearMap.mem_range`. -/
+The priority is {syntax prio}`high`
+so that {tactic}`simp` uses this before the generic {name}`LinearMap.mem_range`. -/
 @[simp high]
 theorem mem_range_laurentSeries_derivative_iff (f : LaurentSeries V) :
     f ∈ LinearMap.range (LaurentSeries.derivative R) ↔ f.coeff (-1) = 0 := by

@@ -10,19 +10,21 @@ public import Mathlib.RingTheory.Algebraic.Defs
 -- Proof-only: power series without constant term are transcendental.
 import TauCeti.RingTheory.PowerSeries.Substitution
 
+set_option doc.verso true
+
 /-!
 # Laurent series of nonzero order are transcendental
 
 For a Laurent series of negative order over a commutative ring without zero divisors,
 the leading term of a polynomial in the series cannot cancel against the lower powers.
 A series of positive order is the image of a nonzero power series without constant term, which
-is transcendental by `PowerSeries.transcendental_of_constantCoeff_eq_zero`. So every Laurent
+is transcendental by {name}`PowerSeries.transcendental_of_constantCoeff_eq_zero`. So every Laurent
 series of nonzero order is transcendental over the coefficients.
 
 ## Provenance
 
 Xiangmiao Yin proved injectivity for a Laurent series whose leading coefficient is one in
-[Cox.polynomial_eval₂_laurentSeries_injective](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/LaurentPolynomialEvaluation.lean#L178-L188).
+[Cox.polynomial\_eval₂\_laurentSeries\_injective](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/LaurentPolynomialEvaluation.lean#L178-L188).
 Here the leading coefficient formula removes that normalization.
 -/
 

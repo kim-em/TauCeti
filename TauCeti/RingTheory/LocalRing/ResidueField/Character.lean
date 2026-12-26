@@ -9,31 +9,34 @@ public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Mathlib.RingTheory.Ideal.GoingDown
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import Mathlib.RingTheory.Ideal.GoingUp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residual characters of algebras over a local ring
 
-Let `O` be a local ring with residue field `κ` and `H` a commutative `O`-algebra. An `O`-algebra
-map `χ : H → κ` is a residual character of `H`, such as the system of eigenvalues of a commuting
-family of operators on a residual eigenvector. Its kernel is a prime of `H` lying over the maximal
-ideal of `O`. When `O` is a domain and `H` has going down, some prime below that kernel meets `O`
-only in zero, and when `H` is moreover integral over `O`, the quotient by such a prime embeds in an
-algebraic closure of the fraction field of `O`. These are the first steps of Deligne–Serre's
-lifting of a residual character to characteristic zero.
+Let $`O` be a local ring with residue field $`\kappa` and $`H` a commutative $`O`-algebra. An
+$`O`-algebra map $`\chi : H \to \kappa` is a residual character of $`H`, such as the system of
+eigenvalues of a commuting family of operators on a residual eigenvector. Its kernel is a prime of
+$`H` lying over the maximal ideal of $`O`. When $`O` is a domain and $`H` has going down, some prime
+below that kernel meets $`O` only in zero, and when $`H` is moreover integral over $`O`, the
+quotient by such a prime embeds in an algebraic closure of the fraction field of $`O`. These are the
+first steps of Deligne–Serre's lifting of a residual character to characteristic zero.
 
 ## Main results
 
-* `AlgHom.under_ker_eq_maximalIdeal`: the kernel of a residual character lies over the maximal
-  ideal.
-* `AlgHom.exists_isPrime_le_ker_under_eq_bot`: under going down, a prime below the kernel of a
-  residual character meets the base only in zero.
-* `AlgHom.exists_algHom_algebraicClosure_ker_le`: an integral algebra with going down has an
-  `O`-algebra map to an algebraic closure of `K` whose kernel lies in the kernel of a given
+* {forward}`AlgHom.under_ker_eq_maximalIdeal`: the kernel of a residual character lies over the
+  maximal ideal.
+* {forward}`AlgHom.exists_isPrime_le_ker_under_eq_bot`: under going down, a prime below the kernel
+  of a residual character meets the base only in zero.
+* {forward}`AlgHom.exists_algHom_algebraicClosure_ker_le`: an integral algebra with going down has
+  an $`O`-algebra map to an algebraic closure of $`K` whose kernel lies in the kernel of a given
   residual character.
 
 ## References
 
-* P. Deligne and J.-P. Serre, *Formes modulaires de poids 1*, Ann. Sci. École Norm. Sup. (4) 7
+* P. Deligne and J.-P. Serre, _Formes modulaires de poids 1_, Ann. Sci. École Norm. Sup. (4) 7
   (1974), 507–530, proof of Lemme 6.11.
 -/
 
@@ -45,7 +48,8 @@ namespace AlgHom
 
 variable {O H : Type*} [CommRing O] [IsLocalRing O] [CommRing H] [Algebra O H]
 
-/-- The kernel of an `O`-algebra map to the residue field of `O` lies over the maximal ideal. -/
+/-- The kernel of an {lean}`O`-algebra map to the residue field of {lean}`O` lies over the maximal
+ideal. -/
 theorem under_ker_eq_maximalIdeal (χ : H →ₐ[O] ResidueField O) :
     (RingHom.ker (χ : H →+* ResidueField O)).under O = maximalIdeal O := by
   ext x
@@ -56,8 +60,8 @@ instance liesOver_ker (χ : H →ₐ[O] ResidueField O) :
     (RingHom.ker (χ : H →+* ResidueField O)).LiesOver (maximalIdeal O) :=
   ⟨χ.under_ker_eq_maximalIdeal.symm⟩
 
-/-- Under going down over a local domain `O`, some prime below the kernel of a residual character
-meets `O` only in zero. -/
+/-- Under going down over a local domain {lean}`O`, some prime below the kernel of a residual
+character meets {lean}`O` only in zero. -/
 theorem exists_isPrime_le_ker_under_eq_bot [IsDomain O] [Algebra.HasGoingDown O H]
     (χ : H →ₐ[O] ResidueField O) :
     ∃ P ≤ RingHom.ker (χ : H →+* ResidueField O), P.IsPrime ∧ P.under O = ⊥ := by
@@ -67,9 +71,9 @@ theorem exists_isPrime_le_ker_under_eq_bot [IsDomain O] [Algebra.HasGoingDown O 
       (q := maximalIdeal O) bot_le
   exact ⟨P, hPQ, hP, hlies.over.symm⟩
 
-/-- An integral algebra `H` with going down over a local domain `O` has an `O`-algebra map to an
-algebraic closure of the fraction field `K` of `O` whose kernel lies in the kernel of a given
-residual character. -/
+/-- An integral algebra {lean}`H` with going down over a local domain {lean}`O` has an
+{lean}`O`-algebra map to an algebraic closure of the fraction field {lean}`K` of {lean}`O` whose
+kernel lies in the kernel of a given residual character. -/
 theorem exists_algHom_algebraicClosure_ker_le [IsDomain O] [Algebra.HasGoingDown O H]
     [Algebra.IsIntegral O H] (χ : H →ₐ[O] ResidueField O) (K : Type*) [Field K] [Algebra O K]
     [IsFractionRing O K] :

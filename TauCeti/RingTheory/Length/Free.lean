@@ -8,20 +8,24 @@ module
 public import Mathlib.RingTheory.Length
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.RingTheory.AlgebraTower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Length of a free module under restriction of scalars
 
-The length over the base ring of a free module in a scalar tower is its rank over the middle
-ring times the length of that ring over the base. The formula includes infinite rank and is the
-restriction-of-scalars form of `Module.length_of_free`. Over a division ring, the natural-number
-length of any module is its dimension (`Module.toNat_length_eq_finrank`).
+The length over the base ring of a free module in a scalar tower is its rank over the middle ring
+times the length of that ring over the base. The formula includes infinite rank and is the
+restriction-of-scalars form of {name}`Module.length_of_free`. Over a division ring, the
+natural-number length of any module is its dimension ({forward}`Module.toNat_length_eq_finrank`).
 -/
 
 public section
 
-/-- In a scalar tower `R → S → M` with `M` free over `S`, its length over `R` is the product of
-the extended natural rank over `S` and the length of `S` over `R`. -/
+/-- In a scalar tower $`R \to S \to M` with {lean}`M` free over {lean}`S`, its length over {lean}`R`
+is the product of the extended natural rank over {lean}`S` and the length of {lean}`S` over
+{lean}`R`. -/
 theorem Module.length_eq_rank_mul_length_of_free (R S M : Type*) [Ring R] [Ring S]
     [AddCommGroup M] [Module R S] [Module S M] [Module R M]
     [IsScalarTower R S M] [Module.Free S M] :
@@ -38,8 +42,9 @@ theorem Module.length_eq_rank_mul_length_of_free (R S M : Type*) [Ring R] [Ring 
     (isFiniteLength_iff_isNoetherian_isArtinian.mp (Module.length_ne_top_iff.mp h)).1
   rw [Module.Free.rank_eq_card_chooseBasisIndex, ENat.card]
 
-/-- The `ENat.toNat` of the length of a restricted free module is its `finrank` over the
-middle ring times the `ENat.toNat` of that ring's length over the base. -/
+/-- The {name}`ENat.toNat` of the length of a restricted free module is its
+{forward_lean (ns := Module)}`finrank` over the middle ring times the {name}`ENat.toNat` of that
+ring's length over the base. -/
 theorem Module.toNat_length_eq_finrank_mul_of_free (R S M : Type*) [Ring R] [Ring S]
     [AddCommGroup M] [Module R S] [Module S M] [Module R M]
     [IsScalarTower R S M] [Module.Free S M] :
@@ -47,9 +52,9 @@ theorem Module.toNat_length_eq_finrank_mul_of_free (R S M : Type*) [Ring R] [Rin
   rw [Module.length_eq_rank_mul_length_of_free R S, ENat.toNat_mul, Cardinal.toNat_toENat,
     Module.finrank]
 
-/-- Over a division ring, the `ENat.toNat` of the length of a module is its `finrank`; both are
-`0` for an infinite-dimensional module. This is the case `R = S` of
-`Module.toNat_length_eq_finrank_mul_of_free`. -/
+/-- Over a division ring, the {name}`ENat.toNat` of the length of a module is its
+{forward_lean (ns := Module)}`finrank`; both are $`0` for an infinite-dimensional module. This is
+the case $`R = S` of {name}`Module.toNat_length_eq_finrank_mul_of_free`. -/
 theorem Module.toNat_length_eq_finrank (K M : Type*) [DivisionRing K] [AddCommGroup M]
     [Module K M] : (Module.length K M).toNat = Module.finrank K M := by
   simpa using Module.toNat_length_eq_finrank_mul_of_free K K M

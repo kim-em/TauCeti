@@ -8,21 +8,27 @@ module
 public import Mathlib.RingTheory.MatrixPolynomialAlgebra
 public import TauCeti.RingTheory.Polynomial.MulRightAction
 import Mathlib.LinearAlgebra.Matrix.ToLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebra homomorphisms and actions of polynomial matrices
 
-`AlgHom.polyToMatrix` extends a matrix-valued algebra homomorphism coefficientwise,
+{forward}`AlgHom.polyToMatrix` extends a matrix-valued algebra homomorphism coefficientwise,
 retaining compatibility with scalars over the polynomial ring.
-`TauCeti.matrixPolynomialMulRightAction` lifts the polynomial action by right multiplication
-to vectors, using the equivalence between matrices of endomorphisms and vector endomorphisms.
-Together these constructions transport polynomial matrix relations to algebra elements.
+{forward}`TauCeti.matrixPolynomialMulRightAction` lifts the polynomial action by right
+multiplication to vectors, using the equivalence between matrices of endomorphisms and vector
+endomorphisms. Together these constructions transport polynomial matrix relations to algebra
+elements.
 
 ## Provenance
 
-The coefficientwise extension and matrix action over `Λ[X]` follow
-`New.Selmer.exists_ribet_polynomial` (file `src/New/Congruences/FirstOrder/RibetMethod.lean`) in
-grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+The coefficientwise extension and matrix action over $`\Lambda[X]` follow
+{name (scope := "TauCeti.LinearAlgebra.Matrix.Charpoly.Ribet")}`New.Selmer.exists_ribet_polynomial`
+(file
+[src/New/Congruences/FirstOrder/RibetMethod.lean](https://github.com/lsernau/grh-lean/blob/main/src/New/Congruences/FirstOrder/RibetMethod.lean))
+in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -36,7 +42,8 @@ variable {R L Λ σ : Type*} [CommSemiring R] [CommSemiring L] [Algebra R L]
 
 attribute [local instance] Polynomial.algebra
 
-/-- The coefficientwise extension `Λ[X] →ₐ[R[X]] Matrix σ σ L[X]` of `ρ : Λ →ₐ[R] Matrix σ σ L`. -/
+/-- The coefficientwise extension {lean}`Λ[X] →ₐ[R[X]] Matrix σ σ L[X]` of
+{lean}`ρ : Λ →ₐ[R] Matrix σ σ L`. -/
 noncomputable def polyToMatrix (ρ : Λ →ₐ[R] Matrix σ σ L) :
     Λ[X] →ₐ[R[X]] Matrix σ σ L[X] where
   toRingHom := ρ.toRingHom.polyToMatrix
@@ -46,7 +53,7 @@ noncomputable def polyToMatrix (ρ : Λ →ₐ[R] Matrix σ σ L) :
     split_ifs <;>
       simp [RingHom.polyToMatrix, matPolyEquiv_symm_apply_coeff, algebraMap_matrix_apply, *]
 
-/-- The underlying ring homomorphism of the extension is Mathlib's `RingHom.polyToMatrix`. -/
+/-- The underlying ring homomorphism of the extension is Mathlib's {name}`RingHom.polyToMatrix`. -/
 theorem toRingHom_polyToMatrix (ρ : Λ →ₐ[R] Matrix σ σ L) :
     (polyToMatrix ρ).toRingHom = ρ.toRingHom.polyToMatrix := (rfl)
 
@@ -61,7 +68,7 @@ theorem toRingHom_polyToMatrix (ρ : Λ →ₐ[R] Matrix σ σ L) :
   ext s t k
   simp [coeff_C, apply_ite (ρ · s t)]
 
-/-- The variable is sent to the diagonal matrix with entries `X`. -/
+/-- The variable is sent to the diagonal matrix with entries {name}`X`. -/
 @[simp] theorem polyToMatrix_X (ρ : Λ →ₐ[R] Matrix σ σ L) :
     polyToMatrix ρ X = diagonal fun _ ↦ X := by
   have h := (polyToMatrix ρ).commutes X
@@ -79,7 +86,7 @@ variable {R Λ N : Type*} [CommSemiring R] [Semiring Λ] [Algebra R Λ]
   [Fintype N] [DecidableEq N]
 
 variable (R) in
-/-- Matrices over `Λ[X]` act on vectors through `polynomialMulRightAction R ρ₀`.
+/-- Matrices over $`\Lambda[X]` act on vectors through {lean}`polynomialMulRightAction R ρ₀`.
 Multiplication and addition are preserved by this ring homomorphism. -/
 noncomputable def matrixPolynomialMulRightAction (ρ₀ : Λ) :
     Matrix N N Λ[X] →+* Module.End R (N → Λ) :=
@@ -92,7 +99,7 @@ noncomputable def matrixPolynomialMulRightAction (ρ₀ : Λ) :
       ∑ j, polynomialMulRightAction R ρ₀ (M i j) (v j) := (rfl)
 
 attribute [local instance] Polynomial.algebra in
-/-- The scalar matrix of `F : R[X]` acts by right multiplication by `aeval ρ₀ F`. -/
+/-- The scalar matrix of $`F : R[X]` acts by right multiplication by {lean}`aeval ρ₀ F`. -/
 @[simp] theorem matrixPolynomialMulRightAction_algebraMap (ρ₀ : Λ) (F : R[X]) (v : N → Λ) :
     matrixPolynomialMulRightAction R ρ₀ (algebraMap R[X] (Matrix N N Λ[X]) F) v =
       fun i ↦ v i * aeval ρ₀ F := by

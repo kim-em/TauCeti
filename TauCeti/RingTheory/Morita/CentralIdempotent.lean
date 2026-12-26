@@ -12,76 +12,82 @@ public import TauCeti.RingTheory.Morita.ModuleEnd
 -- projections inside the two-factor bijectivity proof.
 import Mathlib.LinearAlgebra.Contraction
 import TauCeti.RingTheory.Idempotents.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morita evaluation at a central idempotent and over a two-block algebra
 
-Let `k` be a commutative semiring, `A` a `k`-algebra, and `S` a finite projective `k`-module on
-which `A` acts onto the whole endomorphism algebra `End_k S`, with a central element `e ∈ A`
-(`hc : e ∈ Set.center A`) that fixes `S` pointwise and annihilates the kernel of the action
-(`lsmul a = lsmul b → e * a = e * b`). Then `e` is automatically a central idempotent
-(`TauCeti.isIdempotentElem_of_smul_eq_self`), left multiplication `Module.End.smulLeft e hc` is
-`A`-linear so its fixed-point locus
+Let $`k` be a commutative semiring, $`A` a $`k`-algebra, and $`S` a finite projective $`k`-module on
+which $`A` acts onto the whole endomorphism algebra $`\operatorname{End}_k S`, with a central
+element $`e \in A` (`hc : e ∈ Set.center A`) that fixes $`S` pointwise and annihilates the kernel of
+the action ($`\operatorname{lsmul}(a) = \operatorname{lsmul}(b) \to e \cdot a = e \cdot b`). Then
+$`e` is automatically a central idempotent ({name}`TauCeti.isIdempotentElem_of_smul_eq_self`), left
+multiplication {name}`Module.End.smulLeft` applied to $`e` and $`hc` is $`A`-linear so its fixed-point locus
 
-`(Module.End.smulLeft (M := M) e hc).fixedSubmodule = {x : M | e • x = x}`
+$`\operatorname{fixedSubmodule}(\operatorname{smulLeft}_M(e, hc)) = \{x \in M \mid e \cdot x = x\}`
 
-is an `A`-submodule of any `A`-module `M` (unlike the piece `e • (⊤ : Submodule k M)` for a
-non-central idempotent in `TauCeti.RingTheory.Idempotents.Module`, which is only a `k`-submodule),
-and evaluation
+is an $`A`-submodule of any $`A`-module $`M` (unlike the piece $`e \cdot (\top : \operatorname{Submodule}_k M)` for a
+non-central idempotent in {module}`TauCeti.RingTheory.Idempotents.Module`, which is only a
+$`k`-submodule), and evaluation
 
-`TauCeti.isotypicEval k : S ⊗[k] (S →ₗ[A] M) →ₗ[A] M`,  `s ⊗ T ↦ T s`,
+`TauCeti.isotypicEval k : S ⊗[k] (S →ₗ[A] M) →ₗ[A] M`,  $`s \otimes T \mapsto T s`,
 
-is injective with range equal to `(Module.End.smulLeft (M := M) e hc).fixedSubmodule`. It therefore
-restricts to an `A`-linear isomorphism `TauCeti.isotypicTensorEquivOfCentral` onto
-`(Module.End.smulLeft (M := M) e hc).fixedSubmodule`, without requiring `k` to be a field or `M` to
-be finite, projective, or semisimple.
+is injective with range equal to $`\operatorname{fixedSubmodule}(\operatorname{smulLeft}_M(e, hc))`. It therefore
+restricts to an $`A`-linear isomorphism {forward}`TauCeti.isotypicTensorEquivOfCentral` onto
+$`\operatorname{fixedSubmodule}(\operatorname{smulLeft}_M(e, hc))`, without requiring $`k` to be a field or $`M`
+to be finite, projective, or semisimple.
 
-When `A` acts on two finite projective `k`-modules `S₁` and `S₂` so that the combined action
-`A →ₐ[k] End_k S₁ × End_k S₂` is bijective, the preimages `e₁` and `e₂` of `(1, 0)` and `(0, 1)`
-satisfy the single-factor hypotheses and sum to `1`. Assembling the two single-factor evaluations
-gives the **two-factor Morita evaluation**
+When $`A` acts on two finite projective $`k`-modules $`S_1` and $`S_2` so that the combined action
+$`A \to \operatorname{End}_k S_1 \times \operatorname{End}_k S_2` (a map of $`k`-algebras) is bijective, the preimages $`e_1` and $`e_2` of $`(1, 0)` and
+$`(0, 1)` satisfy the single-factor hypotheses and sum to $`1`. Assembling the two single-factor
+evaluations gives the *two-factor Morita evaluation*
 
-`TauCeti.isotypicProdTensorEquivOfBijective :`
-`  ((S₁ ⊗[k] (S₁ →ₗ[A] M)) × (S₂ ⊗[k] (S₂ →ₗ[A] M))) ≃ₗ[A] M`,
-sending `(s₁ ⊗ T₁, s₂ ⊗ T₂)` to `T₁ s₁ + T₂ s₂`.
+{forward}`TauCeti.isotypicProdTensorEquivOfBijective`:
+an $`A`-linear equivalence $`(S_1 \otimes_k \operatorname{Hom}_A(S_1, M)) \times (S_2 \otimes_k \operatorname{Hom}_A(S_2, M)) \simeq M`,
+sending $`(s_1 \otimes T_1, s_2 \otimes T_2)` to $`T_1 s_1 + T_2 s_2`.
 
 This is the situation of an odd-dimensional complexified Clifford algebra, which splits as
-`End_ℂ S_+ × End_ℂ S_-` along the `±1` eigenspaces of its central volume element.
+$`\operatorname{End}_{\mathbb{C}} S_+ \times \operatorname{End}_{\mathbb{C}} S_-` along the $`\pm1` eigenspaces of its central volume element.
 
 ## Main definitions
 
-* `TauCeti.homOfDualOfCentral`: the multiplicity map `M →ₗ[k] (S →ₗ[A] M)` attached to a dual
-  functional on `S` and a central idempotent factor.
-* `TauCeti.isotypicTensorEquivOfCentral`: single-factor evaluation
-  `S ⊗[k] (S →ₗ[A] M) ≃ₗ[A] (Module.End.smulLeft (M := M) e hc).fixedSubmodule`.
-* `TauCeti.isotypicProdTensorEquivOfBijective`: two-factor evaluation
-  `((S₁ ⊗[k] (S₁ →ₗ[A] M)) × (S₂ ⊗[k] (S₂ →ₗ[A] M))) ≃ₗ[A] M` for `A ≅ End_k S₁ × End_k S₂`.
+* {forward}`TauCeti.homOfDualOfCentral`: the multiplicity map `M →ₗ[k] (S →ₗ[A] M)` attached to a
+  dual functional on $`S` and a central idempotent factor.
+* {forward}`TauCeti.isotypicTensorEquivOfCentral`: single-factor evaluation
+  an $`A`-linear equivalence $`S \otimes_k \operatorname{Hom}_A(S, M) \simeq \operatorname{fixedSubmodule}(\operatorname{smulLeft}_M(e, hc))`.
+* {forward}`TauCeti.isotypicProdTensorEquivOfBijective`: two-factor evaluation
+  an $`A`-linear equivalence $`(S_1 \otimes_k \operatorname{Hom}_A(S_1, M)) \times (S_2 \otimes_k \operatorname{Hom}_A(S_2, M)) \simeq M` for
+  $`A \cong \operatorname{End}_k S_1 \times \operatorname{End}_k S_2`.
 
 ## Main results
 
-* `TauCeti.sum_homOfDualOfCentral_coord_apply`: coordinate reconstruction of `e • x` in a finite
-  basis of `S`.
-* `TauCeti.isotypicEval_injective_of_central` and
-  `TauCeti.range_isotypicEval_eq_fixedSubmodule_smulLeft`: injectivity and exact range of
+* {forward}`TauCeti.sum_homOfDualOfCentral_coord_apply`: coordinate reconstruction of $`e \cdot x`
+  in a finite basis of $`S`.
+* {forward}`TauCeti.isotypicEval_injective_of_central` and
+  {forward}`TauCeti.range_isotypicEval_eq_fixedSubmodule_smulLeft`: injectivity and exact range of
   single-factor evaluation.
-* `TauCeti.finrank_fixedSubmodule_smulLeft_eq_finrank_mul_finrank_linearMap` and
-  `TauCeti.finrank_eq_add_finrank_mul_finrank_linearMap_of_bijective_prod`: dimension formulas over
-  a field.
+* {forward}`TauCeti.finrank_fixedSubmodule_smulLeft_eq_finrank_mul_finrank_linearMap` and
+  {forward}`TauCeti.finrank_eq_add_finrank_mul_finrank_linearMap_of_bijective_prod`: dimension
+  formulas over a field.
 
 ## Relation to single-block Morita evaluation
 
-When the action `A →ₐ[k] End_k S` is already bijective (for example, for an even-dimensional
-complexified Clifford algebra), use `TauCeti.homOfDual` and `TauCeti.isotypicTensorEquivOfBijective`
-from `TauCeti.RingTheory.Morita.ModuleEnd`. The declarations `TauCeti.homOfDualOfCentral` and
-`TauCeti.isotypicTensorEquivOfCentral` adapt that single-block evaluation API to the case where
-`A →ₐ[k] End_k S` is only surjective and a central element `e ∈ A` isolates the corresponding block
-inside every `A`-module `M`; `TauCeti.isotypicProdTensorEquivOfBijective` packages the two-block
-product case `A →ₐ[k] End_k S₁ × End_k S₂` directly into an isomorphism onto `M`.
+When the action $`A \to \operatorname{End}_k S` (a map of $`k`-algebras) is already bijective (for example, for an even-dimensional
+complexified Clifford algebra), use {name}`TauCeti.homOfDual` and
+{name}`TauCeti.isotypicTensorEquivOfBijective` from {module}`TauCeti.RingTheory.Morita.ModuleEnd`.
+The declarations {forward}`TauCeti.homOfDualOfCentral` and
+{forward}`TauCeti.isotypicTensorEquivOfCentral` adapt that single-block evaluation API to the case
+where $`A \to \operatorname{End}_k S` (a map of $`k`-algebras) is only surjective and a central element $`e \in A` isolates the
+corresponding block inside every $`A`-module $`M`;
+{forward}`TauCeti.isotypicProdTensorEquivOfBijective` packages the two-block product case
+$`A \to \operatorname{End}_k S_1 \times \operatorname{End}_k S_2` (a map of $`k`-algebras) directly into an isomorphism onto $`M`.
 
 ## References
 
-* T. Y. Lam, *Lectures on Modules and Rings*, GTM 189 (1999), Chapter 7.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Chapter I, §5.
+* T. Y. Lam, _Lectures on Modules and Rings_, GTM 189 (1999), Chapter 7.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Chapter I, §5.
 -/
 
 public section
@@ -100,8 +106,9 @@ variable {k A S M N : Type*} [CommSemiring k] [Semiring A] [Algebra k A]
   [AddCommMonoid N] [Module k N] [Module A N] [IsScalarTower k A N]
   {e : A}
 
-/-- Canonical lift of an endomorphism `f : End_k S` into `e * A`, defined as `e * a` for any chosen
-preimage `a` of `f`. Under `hker`, this element does not depend on the choice of `a`. -/
+/-- Canonical lift of an endomorphism $`f : \operatorname{End}_k S` into $`e \cdot A`, defined as
+$`e \cdot a` for any chosen preimage $`a` of {lean}`f`. Under the kernel condition $`\operatorname{lsmul}(a) = \operatorname{lsmul}(b) \to e \cdot a = e \cdot b`, this element does not depend
+on the choice of $`a`. -/
 private noncomputable def centralLift (e : A)
     (hsurj : Function.Surjective (Algebra.lsmul k k S : A →ₐ[k] Module.End k S))
     (f : Module.End k S) : A :=
@@ -146,9 +153,10 @@ private theorem centralLift_smul_self (heS : ∀ s : S, e • s = s)
   rw [centralLift, mul_smul, heS]
   exact congr($(Classical.choose_spec (hsurj f)) s)
 
-/-- Given a central element `e ∈ A` killing the kernel of a surjective action `A →ₐ[k] End_k S`,
-a dual form `φ : Dual k S` and a vector `x : M` define the `A`-linear map `s ↦ (e * a) • x`, where
-`a ∈ A` acts on `S` as the rank-one endomorphism `t ↦ φ t • s`. -/
+/-- Given a central element $`e \in A` killing the kernel of a surjective action $`A \to \operatorname{End}_k S` (a map of $`k`-algebras),
+a dual form {lean}`φ : Dual k S` and a vector $`x : M` define the {lean}`A`-linear map
+$`s \mapsto (e \cdot a) \cdot x`, where $`a \in A` acts on {lean}`S` as the rank-one endomorphism
+$`t \mapsto \varphi t \cdot s`. -/
 noncomputable def homOfDualOfCentral (hc : e ∈ Set.center A)
     (hsurj : Function.Surjective (Algebra.lsmul k k S : A →ₐ[k] Module.End k S))
     (hker : ∀ a b : A, Algebra.lsmul k k S a = Algebra.lsmul k k S b → e * a = e * b)
@@ -178,8 +186,8 @@ private theorem homOfDualOfCentral_apply (hc : e ∈ Set.center A)
     homOfDualOfCentral hc hsurj hker φ x s = centralLift e hsurj (φ.smulRight s) • x :=
   (rfl)
 
-/-- Evaluating `homOfDualOfCentral` at `s` applies `e * a` to `x` for any `a ∈ A` acting on `S` as
-`t ↦ φ t • s`. -/
+/-- Evaluating {name}`homOfDualOfCentral` at {lean}`s` applies $`e \cdot a` to {lean}`x` for any
+$`a \in A` acting on {lean}`S` as $`t \mapsto \varphi t \cdot s`. -/
 theorem homOfDualOfCentral_apply_eq_mul_smul (hc : e ∈ Set.center A)
     (hsurj : Function.Surjective (Algebra.lsmul k k S : A →ₐ[k] Module.End k S))
     (hker : ∀ a b : A, Algebra.lsmul k k S a = Algebra.lsmul k k S b → e * a = e * b)
@@ -187,8 +195,9 @@ theorem homOfDualOfCentral_apply_eq_mul_smul (hc : e ∈ Set.center A)
     homOfDualOfCentral hc hsurj hker φ x s = (e * a) • x := by
   rw [homOfDualOfCentral_apply, centralLift_eq_mul hsurj hker ha]
 
-/-- **Matrix-unit relation at a central idempotent.** When `e` fixes `S` pointwise, evaluating
-`homOfDualOfCentral` on `T s` for any `A`-linear `T : S →ₗ[A] M` returns `φ s • T`. -/
+/-- *Matrix-unit relation at a central idempotent.* When {lean}`e` fixes {lean}`S` pointwise,
+evaluating {name}`homOfDualOfCentral` on {lean}`T s` for any {lean}`A`-linear {lean}`T : S →ₗ[A] M`
+returns {lean}`φ s • T`. -/
 @[simp]
 theorem homOfDualOfCentral_apply_map (hc : e ∈ Set.center A) (heS : ∀ s : S, e • s = s)
     (hsurj : Function.Surjective (Algebra.lsmul k k S : A →ₐ[k] Module.End k S))
@@ -199,8 +208,8 @@ theorem homOfDualOfCentral_apply_map (hc : e ∈ Set.center A) (heS : ∀ s : S,
   rw [homOfDualOfCentral_apply, ← T.map_smul, centralLift_smul_self heS hsurj,
     LinearMap.smulRight_apply, LinearMap.smul_apply, T.map_smul_of_tower]
 
-/-- The candidate projection-inverse `M →ₗ[k] S ⊗[k] (S →ₗ[A] M)` attached to a dual coordinate
-family `∑ᵢ φᵢ(t) vᵢ = t`. -/
+/-- The candidate projection-inverse {lean}`M →ₗ[k] S ⊗[k] (S →ₗ[A] M)` attached to a dual
+coordinate family $`\sum_i \varphi_i(t) v_i = t`. -/
 private noncomputable def isotypicEvalCentralInv (hc : e ∈ Set.center A)
     (hsurj : Function.Surjective (Algebra.lsmul k k S : A →ₐ[k] Module.End k S))
     (hker : ∀ a b : A, Algebra.lsmul k k S a = Algebra.lsmul k k S b → e * a = e * b)
@@ -249,8 +258,9 @@ private theorem isotypicEvalCentralInv_isotypicEval (hc : e ∈ Set.center A)
       ← TensorProduct.smul_tmul, ← TensorProduct.sum_tmul, hv t]
   | add y z hy hz => rw [map_add, map_add, hy, hz]
 
-/-- **Single-factor evaluation is injective** when `S` is finite projective over `k` and `e` is a
-central element fixing `S` and annihilating the kernel of a surjective action `A →ₐ[k] End_k S`. -/
+/-- *Single-factor evaluation is injective* when {lean}`S` is finite projective over {lean}`k` and
+{lean}`e` is a central element fixing {lean}`S` and annihilating the kernel of a surjective action
+$`A \to \operatorname{End}_k S` (a map of $`k`-algebras). -/
 theorem isotypicEval_injective_of_central [Module.Finite k S] [Module.Projective k S]
     (hc : e ∈ Set.center A) (heS : ∀ s : S, e • s = s)
     (hsurj : Function.Surjective (Algebra.lsmul k k S : A →ₐ[k] Module.End k S))
@@ -263,9 +273,9 @@ theorem isotypicEval_injective_of_central [Module.Finite k S] [Module.Projective
   exact Function.LeftInverse.injective
     (isotypicEvalCentralInv_isotypicEval hc heS hsurj hker s _ _ hs)
 
-/-- **Exact range of single-factor evaluation.** Under the single-factor Morita hypotheses, the
-image of `S ⊗[k] (S →ₗ[A] M) →ₗ[A] M` is precisely the fixed-point submodule
-`(Module.End.smulLeft (M := M) e hc).fixedSubmodule = {x : M | e • x = x}`. -/
+/-- *Exact range of single-factor evaluation.* Under the single-factor Morita hypotheses, the
+image of {lean}`S ⊗[k] (S →ₗ[A] M) →ₗ[A] M` is precisely the fixed-point submodule
+{lean}`(Module.End.smulLeft (M := M) e hc).fixedSubmodule = {x : M | e • x = x}`. -/
 theorem range_isotypicEval_eq_fixedSubmodule_smulLeft [Module.Finite k S] [Module.Projective k S]
     (hc : e ∈ Set.center A) (heS : ∀ s : S, e • s = s)
     (hsurj : Function.Surjective (Algebra.lsmul k k S : A →ₐ[k] Module.End k S))
@@ -289,8 +299,8 @@ theorem range_isotypicEval_eq_fixedSubmodule_smulLeft [Module.Finite k S] [Modul
     exact ⟨isotypicEvalCentralInv hc hsurj hker s _ _ x,
       (isotypicEval_isotypicEvalCentralInv hc hsurj hker s _ _ hs x).trans hx⟩
 
-/-- A finite basis of `S` reconstructs the projection `e • x` of any vector `x : M` from its
-single-factor multiplicity components `homOfDualOfCentral hc hsurj hker (b.coord i) x`. -/
+/-- A finite basis of {lean}`S` reconstructs the projection $`e \cdot x` of any vector $`x : M` from
+its single-factor multiplicity components {lean}`fun i => homOfDualOfCentral hc hsurj hker (b.coord i) x`. -/
 theorem sum_homOfDualOfCentral_coord_apply (hc : e ∈ Set.center A)
     (hsurj : Function.Surjective (Algebra.lsmul k k S : A →ₐ[k] Module.End k S))
     (hker : ∀ a b : A, Algebra.lsmul k k S a = Algebra.lsmul k k S b → e * a = e * b)
@@ -301,8 +311,9 @@ theorem sum_homOfDualOfCentral_coord_apply (hc : e ∈ Set.center A)
   simpa only [isotypicEvalCentralInv, LinearMap.sum_apply, LinearMap.comp_apply,
     TensorProduct.mk_apply, map_sum, isotypicEval_tmul] using hsum
 
-/-- **Single-factor Morita evaluation.** Evaluation `s ⊗ T ↦ T s` identifies `S ⊗[k] (S →ₗ[A] M)`
-with the `A`-submodule `(Module.End.smulLeft (M := M) e hc).fixedSubmodule = {x : M | e • x = x}`.
+/-- *Single-factor Morita evaluation.* Evaluation $`s \otimes T \mapsto T s` identifies
+{lean}`S ⊗[k] (S →ₗ[A] M)` with the {lean}`A`-submodule
+{lean}`(Module.End.smulLeft (M := M) e hc).fixedSubmodule = {x : M | e • x = x}`.
 -/
 noncomputable def isotypicTensorEquivOfCentral [Module.Finite k S] [Module.Projective k S]
     (hc : e ∈ Set.center A) (heS : ∀ s : S, e • s = s)
@@ -313,7 +324,8 @@ noncomputable def isotypicTensorEquivOfCentral [Module.Finite k S] [Module.Proje
       (isotypicEval_injective_of_central hc heS hsurj hker)).trans
     (LinearEquiv.ofEq _ _ (range_isotypicEval_eq_fixedSubmodule_smulLeft hc heS hsurj hker))
 
-/-- Coercing `isotypicTensorEquivOfCentral` to `M` recovers `isotypicEval k`. -/
+/-- Coercing {name}`isotypicTensorEquivOfCentral` to {lean}`M` recovers
+$`\operatorname{isotypicEval}(k)`. -/
 @[simp]
 theorem coe_isotypicTensorEquivOfCentral_apply [Module.Finite k S] [Module.Projective k S]
     (hc : e ∈ Set.center A) (heS : ∀ s : S, e • s = s)
@@ -323,8 +335,8 @@ theorem coe_isotypicTensorEquivOfCentral_apply [Module.Finite k S] [Module.Proje
     (isotypicTensorEquivOfCentral hc heS hsurj hker x : M) = isotypicEval k x :=
   (rfl)
 
-/-- The inverse of `isotypicTensorEquivOfCentral` for any finite coordinate family
-`∑ᵢ φᵢ(t) vᵢ = t` on `S`. -/
+/-- The inverse of {name}`isotypicTensorEquivOfCentral` for any finite coordinate family
+$`\sum_i \varphi_i(t) v_i = t` on {lean}`S`. -/
 theorem isotypicTensorEquivOfCentral_symm_apply [Module.Finite k S] [Module.Projective k S]
     (hc : e ∈ Set.center A) (heS : ∀ s : S, e • s = s)
     (hsurj : Function.Surjective (Algebra.lsmul k k S : A →ₐ[k] Module.End k S))
@@ -346,7 +358,7 @@ theorem isotypicTensorEquivOfCentral_symm_apply [Module.Finite k S] [Module.Proj
     _ = isotypicEval k (∑ i ∈ s, v i ⊗ₜ homOfDualOfCentral hc hsurj hker (φ i) (x : M)) := by
       simp [isotypicEvalCentralInv]
 
-/-- The inverse of `isotypicTensorEquivOfCentral` in a finite basis `b` of `S`. -/
+/-- The inverse of {name}`isotypicTensorEquivOfCentral` in a finite basis {lean}`b` of {lean}`S`. -/
 theorem isotypicTensorEquivOfCentral_symm_apply_basis [Module.Finite k S] [Module.Projective k S]
     (hc : e ∈ Set.center A) (heS : ∀ s : S, e • s = s)
     (hsurj : Function.Surjective (Algebra.lsmul k k S : A →ₐ[k] Module.End k S))
@@ -358,7 +370,8 @@ theorem isotypicTensorEquivOfCentral_symm_apply_basis [Module.Finite k S] [Modul
   isotypicTensorEquivOfCentral_symm_apply hc heS hsurj hker Finset.univ b.coord b
     (fun t ↦ by simp [Basis.coord_apply]) x
 
-/-- **Naturality of the single-factor inverse** along any `A`-linear map `g : M →ₗ[A] N`. -/
+/-- *Naturality of the single-factor inverse* along any {lean}`A`-linear map {lean}`g : M →ₗ[A] N`.
+-/
 @[simp]
 theorem isotypicTensorEquivOfCentral_symm_apply_map [Module.Finite k S] [Module.Projective k S]
     (hc : e ∈ Set.center A) (heS : ∀ s : S, e • s = s)
@@ -379,7 +392,8 @@ theorem isotypicTensorEquivOfCentral_symm_apply_map [Module.Finite k S] [Module.
 
 end SingleFactor
 
-/-! ### Two-factor Morita evaluation for `A ≅ End_k S₁ × End_k S₂` -/
+/-! ### Two-factor Morita evaluation for
+$`A \cong \operatorname{End}_k S_1 \times \operatorname{End}_k S_2` -/
 
 section TwoFactor
 
@@ -475,8 +489,8 @@ variable [Module.Finite k S₁] [Module.Projective k S₁]
   [Module.Finite k S₂] [Module.Projective k S₂]
 
 include h in
-/-- **Two-factor evaluation is bijective** when `A` acts on the finite projective modules `S₁` and
-`S₂` as `End_k S₁ × End_k S₂`. -/
+/-- *Two-factor evaluation is bijective* when {lean}`A` acts on the finite projective modules
+{lean}`S₁` and {lean}`S₂` as $`\operatorname{End}_k S_1 \times \operatorname{End}_k S_2`. -/
 theorem isotypicProdEval_bijective_of_bijective_prod :
     Function.Bijective
       ((isotypicEval k (A := A) (S := S₁) (M := M)).coprod
@@ -517,23 +531,24 @@ theorem isotypicProdEval_bijective_of_bijective_prod :
       e₂.apply_symm_apply]
     rw [← add_smul, prodIdempotent_add h, one_smul]
 
-/-- **Two-factor Morita evaluation.** When `A` acts on two finite projective `k`-modules `S₁` and
-`S₂` via a bijection `A →ₐ[k] End_k S₁ × End_k S₂`, every `A`-module `M` decomposes canonically as
-`(S₁ ⊗[k] (S₁ →ₗ[A] M)) × (S₂ ⊗[k] (S₂ →ₗ[A] M))` under `(s₁ ⊗ T₁, s₂ ⊗ T₂) ↦ T₁ s₁ + T₂ s₂`. -/
+/-- *Two-factor Morita evaluation.* When {lean}`A` acts on two finite projective {lean}`k`-modules
+{lean}`S₁` and {lean}`S₂` via a bijection $`A \to \operatorname{End}_k S_1 \times \operatorname{End}_k S_2` (a map of $`k`-algebras), every {lean}`A`-module
+{lean}`M` decomposes canonically as {lean}`(S₁ ⊗[k] (S₁ →ₗ[A] M)) × (S₂ ⊗[k] (S₂ →ₗ[A] M))` under
+$`(s_1 \otimes T_1, s_2 \otimes T_2) \mapsto T_1 s_1 + T_2 s_2`. -/
 noncomputable def isotypicProdTensorEquivOfBijective :
     ((S₁ ⊗[k] (S₁ →ₗ[A] M)) × (S₂ ⊗[k] (S₂ →ₗ[A] M))) ≃ₗ[A] M :=
   .ofBijective ((isotypicEval k).coprod (isotypicEval k))
     (isotypicProdEval_bijective_of_bijective_prod h)
 
-/-- Applying `isotypicProdTensorEquivOfBijective` sums the two single-factor evaluations. -/
+/-- Applying {name}`isotypicProdTensorEquivOfBijective` sums the two single-factor evaluations. -/
 @[simp]
 theorem isotypicProdTensorEquivOfBijective_apply
     (p : (S₁ ⊗[k] (S₁ →ₗ[A] M)) × (S₂ ⊗[k] (S₂ →ₗ[A] M))) :
     isotypicProdTensorEquivOfBijective h p = isotypicEval k p.1 + isotypicEval k p.2 :=
   (rfl)
 
-/-- **Naturality of the two-factor inverse**: through the two-factor decomposition, an `A`-linear
-map `g : M →ₗ[A] N` acts by `1 ⊗ (g ∘ ·)` on each factor. -/
+/-- *Naturality of the two-factor inverse*: through the two-factor decomposition, an
+{lean}`A`-linear map {lean}`g : M →ₗ[A] N` acts by $`1 \otimes (g \circ \cdot)` on each factor. -/
 @[simp]
 theorem isotypicProdTensorEquivOfBijective_symm_apply_map (g : M →ₗ[A] N) (m : M) :
     (isotypicProdTensorEquivOfBijective (M := N) h).symm (g m) =
@@ -560,8 +575,8 @@ variable {k A S S₁ S₂ M : Type*} [Field k] [Semiring A] [Algebra k A]
   [AddCommGroup S₂] [Module k S₂] [Module A S₂] [IsScalarTower k A S₂] [FiniteDimensional k S₂]
   [AddCommGroup M] [Module k M] [Module A M] [IsScalarTower k A M]
 
-/-- Over a field, the dimension of `(Module.End.smulLeft (M := M) e hc).fixedSubmodule` is
-`dim S · dim (S →ₗ[A] M)`, without assuming `M` is finite-dimensional. -/
+/-- Over a field, the dimension of {lean}`(Module.End.smulLeft (M := M) e hc).fixedSubmodule` is
+$`\dim S \cdot \dim \operatorname{Hom}_A(S, M)`, without assuming {lean}`M` is finite-dimensional. -/
 theorem finrank_fixedSubmodule_smulLeft_eq_finrank_mul_finrank_linearMap
     {e : A} (hc : e ∈ Set.center A) (heS : ∀ s : S, e • s = s)
     (hsurj : Function.Surjective (Algebra.lsmul k k S : A →ₐ[k] Module.End k S))
@@ -571,9 +586,10 @@ theorem finrank_fixedSubmodule_smulLeft_eq_finrank_mul_finrank_linearMap
   rw [← ((isotypicTensorEquivOfCentral (M := M) hc heS hsurj hker).restrictScalars k).finrank_eq,
     finrank_tensorProduct]
 
-/-- Over a field, a finite-dimensional module `M` over `A ≅ End_k S₁ × End_k S₂` has dimension
-`dim S₁ · dim (S₁ →ₗ[A] M) + dim S₂ · dim (S₂ →ₗ[A] M)`. Finite-dimensionality of `M` is needed
-because `finrank` returns zero on infinite-dimensional spaces. -/
+/-- Over a field, a finite-dimensional module {lean}`M` over
+$`A \cong \operatorname{End}_k S_1 \times \operatorname{End}_k S_2` has dimension
+$`\dim S_1 \cdot \dim \operatorname{Hom}_A(S_1, M) + \dim S_2 \cdot \dim \operatorname{Hom}_A(S_2, M)`. Finite-dimensionality of {lean}`M` is
+needed because {name}`finrank` returns zero on infinite-dimensional spaces. -/
 theorem finrank_eq_add_finrank_mul_finrank_linearMap_of_bijective_prod [FiniteDimensional k M]
     (h : Function.Bijective
       ((Algebra.lsmul k k S₁).prod (Algebra.lsmul k k S₂) :

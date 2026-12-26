@@ -8,6 +8,9 @@ module
 public import TauCeti.RingTheory.Kaehler.Trace.Basic
 public import TauCeti.Algebra.Module.LinearMap.Precomp.TorsionFree
 public import TauCeti.LinearAlgebra.LinearMap.CyclicAtMaximal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injectivity of the differential trace pairing
@@ -19,7 +22,8 @@ Surjectivity and the residue-field hypotheses needed for full duality are separa
 
 ## Main results
 
-* `Derivation.injective_liftKaehlerDifferential_traceDerivation`: injectivity of the trace pairing.
+* {forward}`Derivation.injective_liftKaehlerDifferential_traceDerivation`: injectivity of the trace
+  pairing.
 -/
 
 public section
@@ -33,7 +37,7 @@ variable {k R B : Type*} [CommRing k] [CommRing R] [CommRing B]
   [Module.Free R B] [Module.Finite R B]
 
 /-- If the differential module is cyclic at every maximal ideal, the algebraic trace is nonzero,
-and `D` is a nonzero derivation into a torsion-free module, the differential trace pairing
+and {lean}`D` is a nonzero derivation into a torsion-free module, the differential trace pairing
 is injective. -/
 theorem injective_liftKaehlerDifferential_traceDerivation [IsDomain R] [IsDomain B]
     {M : Type*} [AddCommGroup M] [Module R M] [Module k M] [IsScalarTower k R M]

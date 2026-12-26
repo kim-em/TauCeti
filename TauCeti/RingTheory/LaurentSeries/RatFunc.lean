@@ -16,45 +16,55 @@ public import TauCeti.RingTheory.LaurentSeries.LaurentPolynomial
 public import TauCeti.Algebra.Polynomial.Laurent.Basic
 import TauCeti.FieldTheory.RatFunc.Map
 import TauCeti.RingTheory.LaurentSeries.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laurent expansions of rational functions
 
-The Laurent expansion at `0` of a nonconstant rational function `p ∈ K(X)` is transcendental over
-`K` in `K⸨X⸩`: the embedding `K(X) → K⸨X⸩` is an injective `K`-algebra map, and `p` itself is
-transcendental over `K` by `RatFunc.transcendental_of_ne_C`.
-The scalar tower `K → K(X) → K⸨X⸩` lets linear maps and derivations over `K(X)` be
-restricted to `K`.
+The Laurent expansion at $`0` of a nonconstant rational function $`p \in K(X)` is transcendental
+over $`K` in $`K(\!(X)\!)`: the embedding $`K(X) \to K(\!(X)\!)` is an injective $`K`-algebra map,
+and $`p` itself is transcendental over $`K` by {name}`RatFunc.transcendental_of_ne_C`. The scalar
+tower $`K \to K(X) \to K(\!(X)\!)` lets linear maps and derivations over $`K(X)` be restricted to
+$`K`.
 
-Moreover, substituting `X ↦ X ^ N` on rational functions (`RatFunc.expand K N`) is compatible with
-Laurent-series expansion `LaurentSeries.expand K N` via the embedding `K(X) → K⸨X⸩`.
+Moreover, substituting $`X \mapsto X^N` on rational functions ({name}`RatFunc.expand` applied to
+$`K` and $`N`) is compatible with Laurent-series expansion {name}`LaurentSeries.expand` applied to
+$`K` and $`N` via the embedding $`K(X) \to K(\!(X)\!)`.
 
 ## Main results
 
-* `LaurentPolynomial.algebraMap_ratFunc_laurentEval`: Laurent evaluation followed by rational
-  expansion agrees with the finite-support inclusion and coefficient extension.
-* `TauCeti.RatFunc.coe_C`: the Laurent expansion of `RatFunc.C c` is `HahnSeries.C c`.
-* `RatFunc.leadingCoeffAtZero`: writing a nonzero `f ∈ K(X)` as `f = X ^ a · u` with `u` regular
-  and nonzero at `0`, the value `u(0)`, read off the Laurent expansion, as a monoid-with-zero hom.
-  `RatFunc.units_map_leadingCoeffAtZero_of_eq_C_mul_X_zpow` computes it on units `c X ^ n`. The
-  order `a` is the order at the place `X = 0`,
-  `(TauCeti.Place.adicOfIrreducible Polynomial.irreducible_X).ord`.
-* `RatFunc.algebraMap_mapRingHom`: the Laurent expansion of the image of a rational
-  function under a coefficient map `f : K →+* L` is the coefficientwise image of its Laurent
-  expansion; consequently `RatFunc.leadingCoeffAtZero_mapRingHom`, the leading coefficient at `0`
-  of the image is the image of the leading coefficient.
-* `TauCeti.RatFunc.isScalarTower_laurentSeries_algebra`,
-  `TauCeti.RatFunc.isScalarTower_laurentSeries`: the scalar tower for the algebra-map and
-  coefficientwise actions of `K` on `K⸨X⸩`.
-* `TauCeti.RatFunc.transcendental_coe`: the Laurent expansion of a nonconstant rational function is
-  transcendental over the constants.
-* `TauCeti.LaurentSeries.expand_algebraMap_ratFunc` and
-  `TauCeti.LaurentSeries.expand_comp_algebraMap_ratFunc`: evaluating `r(X ^ N)` in `K⸨X⸩` agrees
-  with applying `LaurentSeries.expand K N` to `r`.
-* `TauCeti.LaurentSeries.rescale_algebraMap_ratFunc`: Laurent expansion commutes with rescaling.
-* `RatFunc.rescale_eq_self_iff_mem_range_C`: an infinite-order shift fixes exactly the constants.
-* `TauCeti.LaurentSeries.isAlgebraic_powerSeriesPart`: `g.powerSeriesPart` is algebraic over `K(X)`
-  whenever `g` is.
+* {forward}`LaurentPolynomial.algebraMap_ratFunc_laurentEval`: Laurent evaluation followed by
+  rational expansion agrees with the finite-support inclusion and coefficient extension.
+* {forward}`TauCeti.RatFunc.coe_C`: the Laurent expansion of {name}`RatFunc.C` applied to $`c` is
+  {name}`HahnSeries.C` applied to $`c`.
+* {forward}`RatFunc.leadingCoeffAtZero`: writing a nonzero $`f \in K(X)` as $`f = X^a \cdot u` with
+  $`u` regular and nonzero at $`0`, the value $`u(0)`, read off the Laurent expansion, as a
+  monoid-with-zero hom. {forward}`RatFunc.units_map_leadingCoeffAtZero_of_eq_C_mul_X_zpow` computes
+  it on units $`c X^n`. The order $`a` is the order at the place $`X = 0`, that is,
+  {name (scope := "TauCeti.FieldTheory.FunctionField.Place.Basic")}`TauCeti.Place.ord` of
+  {name (scope := "TauCeti.FieldTheory.FunctionField.Place.RatFunc.Basic")}`TauCeti.Place.adicOfIrreducible`
+  applied to {name}`Polynomial.irreducible_X`.
+* {forward}`RatFunc.algebraMap_mapRingHom`: the Laurent expansion of the image of a rational
+  function under a coefficient map a ring homomorphism $`f` from $`K` to $`L` is the coefficientwise
+  image of its Laurent expansion; consequently {forward}`RatFunc.leadingCoeffAtZero_mapRingHom`, the
+  leading coefficient at $`0` of the image is the image of the leading coefficient.
+* {forward}`TauCeti.RatFunc.isScalarTower_laurentSeries_algebra`,
+  {forward}`TauCeti.RatFunc.isScalarTower_laurentSeries`: the scalar tower for the algebra-map and
+  coefficientwise actions of $`K` on $`K(\!(X)\!)`.
+* {forward}`TauCeti.RatFunc.transcendental_coe`: the Laurent expansion of a nonconstant rational
+  function is transcendental over the constants.
+* {forward}`TauCeti.LaurentSeries.expand_algebraMap_ratFunc` and
+  {forward}`TauCeti.LaurentSeries.expand_comp_algebraMap_ratFunc`: evaluating $`r(X^N)` in
+  $`K(\!(X)\!)` agrees with applying
+  {name}`LaurentSeries.expand` (at $`K` and $`N`) to $`r`.
+* {forward}`TauCeti.LaurentSeries.rescale_algebraMap_ratFunc`: Laurent expansion commutes with
+  rescaling.
+* {forward}`RatFunc.rescale_eq_self_iff_mem_range_C`: an infinite-order shift fixes exactly the
+  constants.
+* {forward}`TauCeti.LaurentSeries.isAlgebraic_powerSeriesPart`:
+  {name}`LaurentSeries.powerSeriesPart` of $`g` is algebraic over $`K(X)` whenever $`g` is.
 -/
 
 public section
@@ -67,29 +77,31 @@ open _root_.RatFunc
 
 variable {K : Type*} [Field K]
 
-/-- The constant rational function `RatFunc.C c` embeds into `K⸨X⸩` as `HahnSeries.C c`. -/
+/-- The constant rational function {lean}`RatFunc.C c` embeds into {lean}`K⸨X⸩` as
+{name}`HahnSeries.C` applied to $`c`.
+-/
 @[simp]
 theorem coe_C (c : K) : algebraMap (RatFunc K) K⸨X⸩ (C c) = HahnSeries.C c := by
   rw [← RatFunc.algebraMap_C, ← RatFunc.coePolynomial_eq_algebraMap, ← RatFunc.coe_coe,
     Polynomial.coe_C, PowerSeries.coe_C]
 
-/-- The scalar tower for the action of `K` on `K⸨X⸩` by multiplication by its image under
-`algebraMap`. Algebraic lemmas such as `transcendental_algebraMap_iff` use this action.
-The coefficientwise Hahn series action is definitionally distinct. -/
+/-- The scalar tower for the action of {lean}`K` on {lean}`K⸨X⸩` by multiplication by its image
+under {name}`algebraMap`. Algebraic lemmas such as {name}`transcendental_algebraMap_iff` use this
+action. The coefficientwise Hahn series action is definitionally distinct. -/
 instance isScalarTower_laurentSeries_algebra :
     @IsScalarTower K (RatFunc K) K⸨X⸩ Algebra.toSMul Algebra.toSMul Algebra.toSMul :=
   .of_algebraMap_eq (R := K) (S := RatFunc K) (A := K⸨X⸩) fun c ↦ by
     simp [← RatFunc.algebraMap_C, ← IsScalarTower.algebraMap_apply,
       HahnSeries.algebraMap_apply', PowerSeries.algebraMap_apply']
 
-/-- The scalar tower for the coefficientwise action of `K` on Laurent series, used by
-`Derivation.restrictScalars` when the target is the Laurent series field. -/
+/-- The scalar tower for the coefficientwise action of {lean}`K` on Laurent series, used by
+{name}`Derivation.restrictScalars` when the target is the Laurent series field. -/
 instance isScalarTower_laurentSeries : IsScalarTower K (RatFunc K) K⸨X⸩ :=
   .of_algebraMap_smul fun c f ↦ by
     rw [Algebra.smul_def, ← IsScalarTower.algebraMap_apply,
       TauCeti.laurentSeries_algebraMap_mul_eq_smul]
 
-/-- The Laurent expansion at `0` of a nonconstant rational function is transcendental over the
+/-- The Laurent expansion at $`0` of a nonconstant rational function is transcendental over the
 field of constants. -/
 theorem transcendental_coe {p : RatFunc K} (hp : ¬∃ c, p = C c) :
     Transcendental K (p : K⸨X⸩) :=
@@ -128,9 +140,9 @@ namespace RatFunc
 
 variable {K : Type*} [Field K]
 
-/-- The **leading coefficient at `0`** of a rational function `f`: the leading coefficient of its
-Laurent expansion, that is, the value `u(0)` in `f = X ^ a · u` with `u` regular and nonzero
-at `0`. It is multiplicative. -/
+/-- The *leading coefficient at $`0`* of a rational function $`f`: the leading coefficient of its
+Laurent expansion, that is, the value $`u(0)` in $`f = X^a \cdot u` with $`u` regular and nonzero
+at $`0`. It is multiplicative. -/
 noncomputable def leadingCoeffAtZero : RatFunc K →*₀ K :=
   HahnSeries.leadingCoeffHom.comp (algebraMap (RatFunc K) K⸨X⸩ : RatFunc K →*₀ K⸨X⸩)
 
@@ -146,15 +158,16 @@ theorem leadingCoeffAtZero_C (c : K) : leadingCoeffAtZero (C c) = c := by
 theorem leadingCoeffAtZero_X : leadingCoeffAtZero (X : RatFunc K) = 1 := by
   simp [leadingCoeffAtZero_apply]
 
-/-- The leading unit at `0` of a unit `c X ^ n` of `K(X)` is `c`. -/
+/-- The leading unit at $`0` of a unit $`c X^n` of $`K(X)` is {lean}`c`. -/
 theorem units_map_leadingCoeffAtZero_of_eq_C_mul_X_zpow {x : (RatFunc K)ˣ} {c : Kˣ} {n : ℤ}
     (hx : (x : RatFunc K) = C (c : K) * X ^ n) :
     Units.map leadingCoeffAtZero.toMonoidHom x = c :=
   Units.ext (by simp [hx])
 
-/-- The Laurent expansion at `0` commutes with coefficient maps: for a ring hom `f : K →+* L`, the
-Laurent expansion of the image of `x` under the induced map `K(X) → L(X)` is the Laurent expansion
-of `x` with `f` applied to every coefficient. -/
+/-- The Laurent expansion at $`0` commutes with coefficient maps: for a ring hom
+{lean}`f : K →+* L`, the Laurent expansion of the image of {lean}`x` under the induced map
+$`K(X) \to L(X)` is the Laurent expansion of {lean}`x` with {lean}`f` applied to every coefficient.
+-/
 theorem algebraMap_mapRingHom {L : Type*} [Field L] (f : K →+* L)
     (hf : K[X]⁰ ≤ L[X]⁰.comap (Polynomial.mapRingHom f)) (x : RatFunc K) :
     algebraMap (RatFunc L) L⸨X⸩ (mapRingHom (Polynomial.mapRingHom f) hf x) =
@@ -169,8 +182,8 @@ theorem algebraMap_mapRingHom {L : Type*} [Field L] (f : K →+* L)
       simp [HahnSeries.mapRingHom_single]
   exact RingHom.congr_fun h x
 
-/-- The leading coefficient at `0` commutes with the coefficient map `K(X) → L(X)` induced by a
-field embedding `f : K →+* L`. -/
+/-- The leading coefficient at $`0` commutes with the coefficient map $`K(X) \to L(X)` induced by a
+field embedding {lean}`f : K →+* L`. -/
 @[simp]
 theorem leadingCoeffAtZero_mapRingHom {L : Type*} [Field L] (f : K →+* L)
     (hf : K[X]⁰ ≤ L[X]⁰.comap (Polynomial.mapRingHom f)) (x : RatFunc K) :
@@ -189,7 +202,7 @@ open _root_.LaurentSeries
 
 variable {K : Type*} [Field K]
 
-/-- Composition form of `TauCeti.LaurentSeries.expand_algebraMap_ratFunc`. -/
+/-- Composition form of {forward}`TauCeti.LaurentSeries.expand_algebraMap_ratFunc`. -/
 theorem expand_comp_algebraMap_ratFunc (N : ℕ+) :
     (expand K N).toRingHom.comp (algebraMap K⟮X⟯ K⸨X⸩) =
       (algebraMap K⟮X⟯ K⸨X⸩).comp (RatFunc.expand K N).toRingHom := by
@@ -202,14 +215,15 @@ theorem expand_comp_algebraMap_ratFunc (N : ℕ+) :
       RatFunc.algebraMap_X, RatFunc.expand_X, map_pow, RatFunc.coe_X, expand_single,
       HahnSeries.single_pow, one_pow, nsmul_eq_mul, mul_one]
 
-/-- Evaluating `r(X ^ N)` in `K⸨X⸩` agrees with applying `LaurentSeries.expand K N` to `r`. -/
+/-- Evaluating $`r(X^N)` in {lean}`K⸨X⸩` agrees with applying {lean}`LaurentSeries.expand K N` to
+{lean}`r`. -/
 @[simp]
 theorem expand_algebraMap_ratFunc (N : ℕ+) (r : K⟮X⟯) :
     expand K N (algebraMap K⟮X⟯ K⸨X⸩ r) = algebraMap K⟮X⟯ K⸨X⸩ (RatFunc.expand K N r) :=
   RingHom.congr_fun (expand_comp_algebraMap_ratFunc N) r
 
-/-- The power series part `g.powerSeriesPart` of a Laurent series `g` algebraic over `K(X)` is
-again algebraic over `K(X)`. -/
+/-- The power series part {lean}`g.powerSeriesPart` of a Laurent series {lean}`g` algebraic over
+$`K(X)` is again algebraic over $`K(X)`. -/
 theorem isAlgebraic_powerSeriesPart {g : K⸨X⸩} (hg : IsAlgebraic K⟮X⟯ g) :
     IsAlgebraic K⟮X⟯ (g.powerSeriesPart : K⸨X⸩) := by
   have hsingle : (HahnSeries.single (-g.order) (1 : K) : K⸨X⸩) =

@@ -7,37 +7,43 @@ module
 
 public import TauCeti.RingTheory.LaurentSeries.Derivative
 public import TauCeti.RingTheory.LaurentSeries.Puiseux.Valuation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative of Puiseux series
 
-Over a field `K` of characteristic zero, the derivative `d/dt` of rational-exponent Hahn series,
-`d/dt (t ^ q) = q t ^ (q - 1)`, preserves the Puiseux field. This file restricts it to a
-`K`-derivation `TauCeti.puiseuxField.derivation K` of `puiseuxField K`.
+Over a field $`K` of characteristic zero, the derivative $`d/dt` of rational-exponent Hahn series,
+$`d/dt (t^q) = q t^{q - 1}`, preserves the Puiseux field. This file restricts it to a
+$`K`-derivation {forward}`TauCeti.puiseuxField.derivation` applied to $`K` of
+$`\operatorname{puiseuxField}(K)`.
 
-Differentiation does not change the denominators of exponents, so it preserves every ramified
-level `K⸨t ^ (1 / n)⸩`. On that level, written in the variable `u = t ^ (1 / n)` with `t = u ^ n`,
-it is the chain rule `d/dt = (1 / n) u ^ (1 - n) d/du`: for a Laurent series `f`,
+Differentiation does not change the denominators of exponents, so it preserves every ramified level
+$`K(\!(t^{1 / n})\!)`. On that level, written in the variable $`u = t^{1 / n}` with $`t = u^n`, it
+is the chain rule $`d/dt = (1 / n) u^{1 - n} d/du`: for a Laurent series $`f`,
 
-`d/dt (f (t ^ (1 / n))) = ((1 / n) u ^ (1 - n) f'(u)) (u = t ^ (1 / n))`.
+$`d/dt (f (t^{1 / n})) = ((1 / n) u^{1 - n} f'(u)) (u = t^{1 / n})`.
 
-For `n = 1` this says that `d/dt` extends the derivative of `K⸨X⸩`. Since differentiation lowers
-the order by at most one, it is continuous for the valuation topology, and in characteristic
+For $`n = 1` this says that $`d/dt` extends the derivative of $`K(\!(X)\!)`. Since differentiation
+lowers the order by at most one, it is continuous for the valuation topology, and in characteristic
 zero its kernel consists of the constants.
 
 ## Main definitions
 
-* `TauCeti.puiseuxField.derivation K`: the derivative `d/dt` of Puiseux series.
+* {forward}`TauCeti.puiseuxField.derivation` applied to $`K`: the derivative $`d/dt` of Puiseux
+  series.
 
 ## Main results
 
-* `TauCeti.puiseuxField.derivation_levelEmbedding`: the chain rule on level `n`, deduced from
-  `LaurentSeries.ratHahnSeriesDerivation_ramifiedEmbedding`.
-* `TauCeti.puiseuxField.derivation_algebraMap_laurentSeries`: `d/dt` extends the derivative of
-  `K⸨X⸩`.
-* `TauCeti.puiseuxField.derivation_mem_range_levelEmbedding`: `d/dt` preserves every level.
-* `TauCeti.puiseuxField.continuous_derivation`: `d/dt` is continuous.
-* `TauCeti.puiseuxField.derivation_eq_zero_iff`: the kernel of `d/dt` is `K`.
+* {forward}`TauCeti.puiseuxField.derivation_levelEmbedding`: the chain rule on level $`n`, deduced
+  from {name}`LaurentSeries.ratHahnSeriesDerivation_ramifiedEmbedding`.
+* {forward}`TauCeti.puiseuxField.derivation_algebraMap_laurentSeries`: $`d/dt` extends the
+  derivative of $`K(\!(X)\!)`.
+* {forward}`TauCeti.puiseuxField.derivation_mem_range_levelEmbedding`: $`d/dt` preserves every
+  level.
+* {forward}`TauCeti.puiseuxField.continuous_derivation`: $`d/dt` is continuous.
+* {forward}`TauCeti.puiseuxField.derivation_eq_zero_iff`: the kernel of $`d/dt` is $`K`.
 -/
 
 public section
@@ -60,7 +66,7 @@ theorem ratHahnSeriesDerivation_mem_puiseuxField {x : HahnSeries ℚ K} (hx : x 
 namespace puiseuxField
 
 variable (K) in
-/-- The **derivative `d/dt` of Puiseux series**, `d/dt (t ^ q) = q t ^ (q - 1)`: the restriction of
+/-- The *derivative $`d/dt` of Puiseux series*, $`d/dt (t^q) = q t^{q - 1}`: the restriction of
 the derivative of rational-exponent Hahn series to the Puiseux field. -/
 noncomputable def derivation : Derivation K (puiseuxField K) (puiseuxField K) where
   toFun x := ⟨ratHahnSeriesDerivation K x, ratHahnSeriesDerivation_mem_puiseuxField x.property⟩
@@ -80,18 +86,18 @@ theorem coe_derivation (x : puiseuxField K) :
     (derivation K x : HahnSeries ℚ K) = ratHahnSeriesDerivation K x :=
   (rfl)
 
-/-- **Power rule**: the derivative of `a t ^ q` is `q a t ^ (q - 1)`. -/
+/-- *Power rule*: the derivative of $`a t^q` is $`q a t^{q - 1}`. -/
 @[simp]
 theorem derivation_single (q : ℚ) (a : K) :
     derivation K (single K q a) = single K (q - 1) (q • a) :=
   Subtype.ext <| by rw [coe_derivation, coe_single, coe_single, ratHahnSeriesDerivation_single]
 
-/-- The derivative of the parameter `t` is `1`. -/
+/-- The derivative of the parameter $`t` is $`1`. -/
 theorem derivation_single_one : derivation K (single K 1 1) = 1 :=
   Subtype.ext <| by simp
 
-/-- **Chain rule on ramified levels**: on level `n`, with `u = t ^ (1 / n)`, the derivative `d/dt`
-is `(1 / n) u ^ (1 - n) d/du`. -/
+/-- *Chain rule on ramified levels*: on level {lean}`n`, with $`u = t^{1 / n}`, the derivative
+$`d/dt` is $`(1 / n) u^{1 - n} d/du`. -/
 theorem derivation_levelEmbedding (n : ℕ+) (f : K⸨X⸩) :
     derivation K (levelEmbedding K n f) =
       levelEmbedding K n (HahnSeries.single (1 - n : ℤ) (n : K)⁻¹ * derivative K f) := by
@@ -99,7 +105,7 @@ theorem derivation_levelEmbedding (n : ℕ+) (f : K⸨X⸩) :
   rw [coe_derivation, coe_levelEmbedding, coe_levelEmbedding,
     ratHahnSeriesDerivation_ramifiedEmbedding, eq_ratCast, Rat.cast_inv, Rat.cast_natCast]
 
-/-- The derivative `d/dt` of Puiseux series extends the derivative of `K⸨X⸩`. -/
+/-- The derivative $`d/dt` of Puiseux series extends the derivative of {lean}`K⸨X⸩`. -/
 -- Apply the chain rule while the Laurent-series embedding is still an algebraMap.
 @[simp↓]
 theorem derivation_algebraMap_laurentSeries (f : K⸨X⸩) :
@@ -108,13 +114,14 @@ theorem derivation_algebraMap_laurentSeries (f : K⸨X⸩) :
   rw [algebraMap_laurentSeries_apply, algebraMap_laurentSeries_apply, derivation_levelEmbedding]
   simp
 
-/-- The derivative preserves every level `K⸨t ^ (1 / n)⸩`. -/
+/-- The derivative preserves every level $`K(\!(t^{1 / n})\!)`. -/
 theorem derivation_mem_range_levelEmbedding {n : ℕ+} {x : puiseuxField K}
     (hx : x ∈ (levelEmbedding K n).range) : derivation K x ∈ (levelEmbedding K n).range := by
   obtain ⟨f, rfl⟩ := hx
   exact ⟨_, (derivation_levelEmbedding n f).symm⟩
 
-/-- **Differentiation lowers the order by at most one**: `ord x ≤ ord (dx/dt) + 1`. -/
+/-- *Differentiation lowers the order by at most one*:
+$`\operatorname{ord} x \le \operatorname{ord} (dx/dt) + 1`. -/
 theorem addVal_le_addVal_derivation_add_one (x : puiseuxField K) :
     addVal K x ≤ addVal K (derivation K x) + 1 := by
   rw [addVal_apply, addVal_apply, coe_derivation]
@@ -129,7 +136,7 @@ theorem continuous_derivation : Continuous (derivation K) := by
   have h := hx.trans (addVal_le_addVal_derivation_add_one x)
   rwa [WithTop.coe_add, WithTop.coe_one, WithTop.add_le_add_iff_right WithTop.one_ne_top] at h
 
-/-- **The kernel of `d/dt`**: in characteristic zero, the Puiseux series with derivative zero are
+/-- *The kernel of $`d/dt`*: in characteristic zero, the Puiseux series with derivative zero are
 the constants. -/
 theorem derivation_eq_zero_iff {x : puiseuxField K} :
     derivation K x = 0 ↔ ∃ a : K, algebraMap K (puiseuxField K) a = x := by

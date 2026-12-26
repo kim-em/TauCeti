@@ -10,49 +10,57 @@ public import Mathlib.RingTheory.PrincipalIdealDomain
 public import TauCeti.Algebra.Module.Injective.Cogenerator.Basic
 import TauCeti.Algebra.Module.Injective.PrincipalIdealRing
 import TauCeti.Algebra.Module.Submodule.LinearMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matlis duality over a principal ideal domain
 
-Let `O` be a commutative ring with fraction field `K`. For `a ≠ 0`, division by `a` identifies
-`O/a` with the elements of `K/O` killed by `a`, and so identifies `Hom_O(Q, O/a)` with
-`Hom_O(Q, K/O)` for every `O`-module `Q` killed by `a`.
+Let $`O` be a commutative ring with fraction field $`K`. For $`a \ne 0`, division by $`a` identifies
+$`O/a` with the elements of $`K/O` killed by $`a`, and so identifies $`\operatorname{Hom}_O(Q, O/a)`
+with $`\operatorname{Hom}_O(Q, K/O)` for every $`O`-module $`Q` killed by $`a`.
 
-Let `O` moreover be a principal ideal domain that is not a field. The module `K/O` is injective
-over `O`, and `Hom_O(O/𝔪, K/O)` is simple for every maximal ideal `𝔪`, so `Hom_O(-, K/O)`
-preserves lengths (`TauCeti.length_linearMap_of_forall_isMaximal`). Through the identification
-above, for `a ≠ 0` the duality `Hom_O(-, O/a)` preserves the lengths of modules killed by `a`,
-`O/a` separates their points, and linear maps to `O/a` extend along injections into them. Over a
-field these hold trivially, since `a` is a unit and every module killed by `a` is zero.
+Let $`O` moreover be a principal ideal domain that is not a field. The module $`K/O` is injective
+over $`O`, and $`\operatorname{Hom}_O(O/\mathfrak{m}, K/O)` is simple for every maximal ideal
+$`\mathfrak{m}`, so $`\operatorname{Hom}_O(-, K/O)` preserves lengths
+({name}`TauCeti.length_linearMap_of_forall_isMaximal`). Through the identification above, for
+$`a \ne 0` the duality $`\operatorname{Hom}_O(-, O/a)` preserves the lengths of modules killed by
+$`a`, $`O/a` separates their points, and linear maps to $`O/a` extend along injections into them.
+Over a field these hold trivially, since $`a` is a unit and every module killed by $`a` is zero.
 
 ## Main definitions
 
-* `TauCeti.divQuotient`: division by `a`, the map `O/a → K/O`, `t ↦ t/a`.
-* `TauCeti.quotientEquivTorsionBySet`: for `a ≠ 0`, the identification of `O/a` with the
-  elements of `K/O` killed by `a`.
-* `TauCeti.linearMapQuotientSpanEquivFractionRingQuotient`: for `a ≠ 0` and an `O`-module `Q`
-  killed by `a`, the identification `Hom_O(Q, O/a) ≃ₗ[O] Hom_O(Q, K/O)`.
+* {forward}`TauCeti.divQuotient`: division by $`a`, the map $`O/a \to K/O`, $`t \mapsto t/a`.
+* {forward}`TauCeti.quotientEquivTorsionBySet`: for $`a \ne 0`, the identification of $`O/a` with
+  the elements of $`K/O` killed by $`a`.
+* {forward}`TauCeti.linearMapQuotientSpanEquivFractionRingQuotient`: for $`a \ne 0` and an
+  $`O`-module $`Q` killed by $`a`, the identification
+  $`\operatorname{Hom}_O(Q, O/a) \simeq_{O} \operatorname{Hom}_O(Q, K/O)` of $`O`-modules.
 
 ## Main results
 
-* `TauCeti.divQuotient_injective`, `TauCeti.range_divQuotient`: for `a ≠ 0`, division by `a` is
-  injective with image the `a`-torsion of `K/O`.
-* `TauCeti.divQuotient_mul_mk_mul`: for `b ≠ 0`, division by `ab` after multiplication by `b` is
-  division by `a`.
-* `TauCeti.length_linearMap_quotient_of_isMaximal`: over a principal ideal domain that is not a
-  field, `Hom_O(O/𝔪, K/O)` has length one for every maximal ideal `𝔪`.
-* `TauCeti.length_linearMap_fractionRing_quotient`: over a principal ideal domain that is not a
-  field, `Hom_O(M, K/O)` has the length of `M`, for every `O`-module `M` (Matlis duality).
-* `TauCeti.length_linearMap_quotient_span_singleton_right`: over a principal ideal domain, for
-  `a ≠ 0` and an `O`-module `Q` killed by `a`, `Hom_O(Q, O/a)` has the length of `Q`.
-* `TauCeti.exists_linearMap_quotient_span_singleton_apply_ne_zero`,
-  `TauCeti.exists_linearMap_quotient_span_singleton_comp_eq`: over a principal ideal domain, for
-  `a ≠ 0`, `O/a` separates the points of modules killed by `a`, and linear maps to `O/a` extend
-  along injections into such modules.
+* {forward}`TauCeti.divQuotient_injective`, {forward}`TauCeti.range_divQuotient`: for $`a \ne 0`,
+  division by $`a` is injective with image the $`a`-torsion of $`K/O`.
+* {forward}`TauCeti.divQuotient_mul_mk_mul`: for $`b \ne 0`, division by $`ab` after multiplication
+  by $`b` is division by $`a`.
+* {forward}`TauCeti.length_linearMap_quotient_of_isMaximal`: over a principal ideal domain that is
+  not a field, $`\operatorname{Hom}_O(O/\mathfrak{m}, K/O)` has length one for every maximal ideal
+  $`\mathfrak{m}`.
+* {forward}`TauCeti.length_linearMap_fractionRing_quotient`: over a principal ideal domain that is
+  not a field, $`\operatorname{Hom}_O(M, K/O)` has the length of $`M`, for every $`O`-module $`M`
+  (Matlis duality).
+* {forward}`TauCeti.length_linearMap_quotient_span_singleton_right`: over a principal ideal domain,
+  for $`a \ne 0` and an $`O`-module $`Q` killed by $`a`, $`\operatorname{Hom}_O(Q, O/a)` has the
+  length of $`Q`.
+* {forward}`TauCeti.exists_linearMap_quotient_span_singleton_apply_ne_zero`,
+  {forward}`TauCeti.exists_linearMap_quotient_span_singleton_comp_eq`: over a principal ideal
+  domain, for $`a \ne 0`, $`O/a` separates the points of modules killed by $`a`, and linear maps to
+  $`O/a` extend along injections into such modules.
 
 ## References
 
-* E. Matlis, *Injective modules over Noetherian rings*, Pacific J. Math. 8 (1958).
+* E. Matlis, _Injective modules over Noetherian rings_, Pacific J. Math. 8 (1958).
 * The Stacks Project, Section 47.7, Matlis duality, Tag 08Z1.
 -/
 
@@ -67,9 +75,9 @@ universe u v
 variable {O : Type u} {K : Type v} [CommRing O] [IsDomain O] [Field K] [Algebra O K]
   [IsFractionRing O K]
 
-/-- Division by `a`, the functional `O/a → K/O` sending the class of `t` to the class of `t/a`.
-For `a ≠ 0` it identifies `O/a` with the elements of `K/O` killed by `a`
-(`TauCeti.quotientEquivTorsionBySet`). -/
+/-- Division by {lean}`a`, the functional $`O/a \to K/O` sending the class of $`t` to the class of
+$`t/a`. For $`a \ne 0` it identifies $`O/a` with the elements of $`K/O` killed by {lean}`a`
+({forward}`TauCeti.quotientEquivTorsionBySet`). -/
 noncomputable def divQuotient (a : O) :
     O ⧸ Ideal.span {a} →ₗ[O] K ⧸ range (Algebra.linearMap O K) :=
   (Ideal.span {a}).liftQ
@@ -90,9 +98,9 @@ theorem divQuotient_mk (a t : O) :
     toSpanSingleton_apply, Submodule.mkQ_apply]
 
 omit [IsDomain O] in
-/-- Multiplication by `b ≠ 0`, from `O/a` to `O/ab`, is compatible with division: dividing `bt`
-by `ab` is dividing `t` by `a`. For `a = ϖᵐ` and `b = ϖᵏ` it is the inclusion of the
-`ϖᵐ`-torsion of `K/O` into its `ϖᵐ⁺ᵏ`-torsion. -/
+/-- Multiplication by $`b \ne 0`, from $`O/a` to $`O/ab`, is compatible with division: dividing
+$`bt` by $`ab` is dividing {lean}`t` by {lean}`a`. For $`a = \varpi^m` and $`b = \varpi^k` it is the
+inclusion of the $`\varpi^m`-torsion of $`K/O` into its $`\varpi^{m+k}`-torsion. -/
 theorem divQuotient_mul_mk_mul {b : O} (hb : b ≠ 0) (a t : O) :
     divQuotient (K := K) (a * b) (Ideal.Quotient.mk (Ideal.span {a * b}) (b * t)) =
       divQuotient a (Ideal.Quotient.mk (Ideal.span {a}) t) := by
@@ -101,7 +109,8 @@ theorem divQuotient_mul_mk_mul {b : O} (hb : b ≠ 0) (a t : O) :
   congr 1
   field_simp
 
-/-- For `a ≠ 0`, `divQuotient a` identifies `O/a` with the elements of `K/O` killed by `a`. -/
+/-- For $`a \ne 0`, {lean}`divQuotient (K := K) a` identifies $`O/a` with the elements of $`K/O`
+killed by {lean}`a`. -/
 noncomputable def quotientEquivTorsionBySet {a : O} (ha : a ≠ 0) :
     (O ⧸ Ideal.span {a}) ≃ₗ[O]
       Submodule.torsionBySet O (K ⧸ range (Algebra.linearMap O K)) (Ideal.span {a}) := by
@@ -147,8 +156,9 @@ theorem coe_quotientEquivTorsionBySet_apply_mk {a : O} (ha : a ≠ 0) (t : O) :
       Submodule.Quotient.mk (t • (algebraMap O K a)⁻¹) :=
   divQuotient_mk a t
 
-/-- For `a ≠ 0` and an `O`-module `Q` killed by `a`, `divQuotient a` induces an equivalence
-`Hom_O(Q, O ⧸ Ideal.span {a}) ≃ₗ[O] Hom_O(Q, K ⧸ O)`. -/
+/-- For $`a \ne 0` and an {lean}`O`-module {lean}`Q` killed by {lean}`a`,
+{lean}`divQuotient (K := K) a` induces an equivalence
+$`\operatorname{Hom}_O(Q, O/(a)) \simeq_{O} \operatorname{Hom}_O(Q, K/O)` of $`O`-modules. -/
 noncomputable def linearMapQuotientSpanEquivFractionRingQuotient
     {Q : Type*} [AddCommMonoid Q] [Module O Q] {a : O} (ha : a ≠ 0) (h : ∀ x : Q, a • x = 0) :
     (Q →ₗ[O] O ⧸ Ideal.span {a}) ≃ₗ[O] (Q →ₗ[O] K ⧸ range (Algebra.linearMap O K)) :=
@@ -168,21 +178,22 @@ theorem linearMapQuotientSpanEquivFractionRingQuotient_apply
   rfl
 
 omit [IsDomain O] in
-/-- `quotientEquivTorsionBySet` is division by `a`. -/
+/-- {name}`quotientEquivTorsionBySet` is division by {lean}`a`. -/
 theorem coe_quotientEquivTorsionBySet_apply {a : O} (ha : a ≠ 0) (x : O ⧸ Ideal.span {a}) :
     (quotientEquivTorsionBySet (K := K) ha x : K ⧸ range (Algebra.linearMap O K)) =
       divQuotient a x :=
   (rfl)
 
 omit [IsDomain O] in
-/-- For `a ≠ 0`, division by `a`, `O/a → K/O`, is injective. -/
+/-- For $`a \ne 0`, division by {lean}`a`, $`O/a \to K/O`, is injective. -/
 theorem divQuotient_injective {a : O} (ha : a ≠ 0) :
     Function.Injective (divQuotient (K := K) a) := fun x y h ↦
   (quotientEquivTorsionBySet (K := K) ha).injective <| Subtype.ext <| by
     rwa [coe_quotientEquivTorsionBySet_apply, coe_quotientEquivTorsionBySet_apply]
 
 omit [IsDomain O] in
-/-- For `a ≠ 0`, the image of division by `a`, `O/a → K/O`, is the `a`-torsion of `K/O`. -/
+/-- For $`a \ne 0`, the image of division by {lean}`a`, $`O/a \to K/O`, is the {lean}`a`-torsion of
+$`K/O`. -/
 theorem range_divQuotient {a : O} (ha : a ≠ 0) :
     range (divQuotient (K := K) a) =
       Submodule.torsionBy O (K ⧸ range (Algebra.linearMap O K)) a := by
@@ -195,8 +206,9 @@ theorem range_divQuotient {a : O} (ha : a ≠ 0) :
   · rw [← coe_quotientEquivTorsionBySet_apply ha, LinearEquiv.apply_symm_apply]
 
 omit [IsDomain O] in
-/-- Over a principal ideal domain that is not a field, `Hom_O(O/𝔪, K/O)` is simple for every
-maximal ideal `𝔪 = (π)`: it is the `π`-torsion of `K/O`, a copy of `O/𝔪`. -/
+/-- Over a principal ideal domain that is not a field, $`\operatorname{Hom}_O(O/\mathfrak{m}, K/O)`
+is simple for every maximal ideal $`\mathfrak{m} = (\pi)`: it is the $`\pi`-torsion of $`K/O`, a
+copy of $`O/\mathfrak{m}`. -/
 theorem length_linearMap_quotient_of_isMaximal [IsPrincipalIdealRing O] (hO : ¬IsField O)
     {𝔪 : Ideal O} (h𝔪 : 𝔪.IsMaximal) :
     Module.length O (O ⧸ 𝔪 →ₗ[O] K ⧸ range (Algebra.linearMap O K)) = 1 := by
@@ -207,9 +219,10 @@ theorem length_linearMap_quotient_of_isMaximal [IsPrincipalIdealRing O] (hO : ¬
     ← (quotientEquivTorsionBySet hπ).length_eq, Ideal.length_quotient_eq_one]
 
 omit [IsDomain O] in
-/-- **Matlis duality over a principal ideal domain.** For a principal ideal domain `O` that is not
-a field, `Hom_O(M, K/O)` has the length of `M`, for every `O`-module `M`: `K/O` is injective, and
-`Hom_O(O/𝔪, K/O)` has length one for every maximal ideal `𝔪`. Over a field `K/O` is zero. -/
+/-- *Matlis duality over a principal ideal domain.* For a principal ideal domain {lean}`O` that is
+not a field, $`\operatorname{Hom}_O(M, K/O)` has the length of {lean}`M`, for every {lean}`O`-module
+{lean}`M`: $`K/O` is injective, and $`\operatorname{Hom}_O(O/\mathfrak{m}, K/O)` has length one for
+every maximal ideal $`\mathfrak{m}`. Over a field $`K/O` is zero. -/
 theorem length_linearMap_fractionRing_quotient [IsPrincipalIdealRing O] (hO : ¬IsField O)
     (M : Type*) [AddCommGroup M] [Module O M] :
     Module.length O (M →ₗ[O] K ⧸ range (Algebra.linearMap O K)) = Module.length O M := by
@@ -218,8 +231,8 @@ theorem length_linearMap_fractionRing_quotient [IsPrincipalIdealRing O] (hO : ¬
     (fun _ h𝔪 ↦ length_linearMap_quotient_of_isMaximal hO h𝔪) M
 
 omit [Field K] [Algebra O K] [IsFractionRing O K] in
-/-- For an `O`-module `Q` killed by `a ≠ 0` over a principal ideal domain,
-`Hom_O(Q, O ⧸ Ideal.span {a})` has the same length as `Q`. -/
+/-- For an {lean}`O`-module {lean}`Q` killed by $`a \ne 0` over a principal ideal domain,
+$`\operatorname{Hom}_O(Q, O/(a))` has the same length as {lean}`Q`. -/
 theorem length_linearMap_quotient_span_singleton_right [IsPrincipalIdealRing O]
     {Q : Type*} [AddCommGroup Q] [Module O Q] {a : O} (ha : a ≠ 0) (h : ∀ x : Q, a • x = 0) :
     Module.length O (Q →ₗ[O] O ⧸ Ideal.span {a}) = Module.length O Q := by
@@ -233,9 +246,9 @@ theorem length_linearMap_quotient_span_singleton_right [IsPrincipalIdealRing O]
     length_linearMap_fractionRing_quotient hO]
 
 omit [Field K] [Algebra O K] [IsFractionRing O K] in
-/-- **`O ⧸ (a)` separates the points of a module killed by `a`.** Over a principal ideal domain,
-for `a ≠ 0`, a nonzero element of an `O`-module killed by `a` has a nonzero image under some
-linear map to `O ⧸ (a)`. -/
+/-- *$`O / (a)` separates the points of a module killed by {lean}`a`.* Over a principal ideal
+domain, for $`a \ne 0`, a nonzero element of an {lean}`O`-module killed by {lean}`a` has a nonzero
+image under some linear map to $`O / (a)`. -/
 theorem exists_linearMap_quotient_span_singleton_apply_ne_zero [IsPrincipalIdealRing O]
     {Q : Type*} [AddCommGroup Q] [Module O Q] {a : O} (ha : a ≠ 0) (h : ∀ x : Q, a • x = 0)
     {x : Q} (hx : x ≠ 0) : ∃ Ψ : Q →ₗ[O] O ⧸ Ideal.span {a}, Ψ x ≠ 0 := by
@@ -251,9 +264,9 @@ theorem exists_linearMap_quotient_span_singleton_apply_ne_zero [IsPrincipalIdeal
   rw [← e.apply_symm_apply ψ, linearMapQuotientSpanEquivFractionRingQuotient_apply, h0, map_zero]
 
 omit [Field K] [Algebra O K] [IsFractionRing O K] in
-/-- **`O ⧸ (a)` is injective for modules killed by `a`.** Over a principal ideal domain, for
-`a ≠ 0`, every linear map to `O ⧸ (a)` extends along an injective linear map `f : Q₁ → Q₂` into a
-module killed by `a`. -/
+/-- *$`O / (a)` is injective for modules killed by {lean}`a`.* Over a principal ideal domain, for
+$`a \ne 0`, every linear map to $`O / (a)` extends along an injective linear map $`f : Q_1 \to Q_2`
+into a module killed by {lean}`a`. -/
 theorem exists_linearMap_quotient_span_singleton_comp_eq [IsPrincipalIdealRing O]
     {Q₁ Q₂ : Type*} [AddCommGroup Q₁] [Module O Q₁] [AddCommGroup Q₂] [Module O Q₂] {a : O}
     (ha : a ≠ 0) (h : ∀ x : Q₂, a • x = 0) {f : Q₁ →ₗ[O] Q₂} (hf : Function.Injective f)

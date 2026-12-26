@@ -12,48 +12,58 @@ public import TauCeti.RingTheory.Length
 import TauCeti.RingTheory.AdicCompletion.Algebra
 import TauCeti.RingTheory.Length.Endomorphism
 import TauCeti.RingTheory.LocalRing.SystemOfParameters
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hilbert–Samuel function of a quotient of a local ring
 
-For a local ring `(A, 𝔪)` and an ideal `I` of `A`, `I.localQuotientHilbertSamuel n` is the length
-over `A` of `A ⧸ (I + 𝔪 ^ (n + 1))`. When `I` is proper, `B = A ⧸ I` is local and this is the
-Hilbert–Samuel function `n ↦ ℓ_B(B ⧸ 𝔪_B ^ (n + 1))` of `B`
-(`Ideal.localQuotientHilbertSamuel_bot_quotient`). For the unit ideal it vanishes identically.
-Indexing by ideals of a fixed ambient local ring keeps the unit ideal in scope and lets the
-functions of different ideals of the same ring be compared, which is how they are used to
+For a local ring $`(A, \mathfrak{m})` and an ideal $`I` of $`A`,
+{name}`Ideal.localQuotientHilbertSamuel` of $`I` at $`n` is the length over $`A` of
+$`A / (I + \mathfrak{m}^{n + 1})`. When $`I` is proper, $`B = A / I` is local and this
+is the Hilbert–Samuel function $`n \mapsto \mathcal{l}_B(B / \mathfrak{m}_B^{n + 1})` of $`B`
+({forward}`Ideal.localQuotientHilbertSamuel_bot_quotient`). For the unit ideal it vanishes
+identically. Indexing by ideals of a fixed ambient local ring keeps the unit ideal in scope and lets
+the functions of different ideals of the same ring be compared, which is how they are used to
 measure singularities of closed subschemes of a fixed regular ambient space.
 
-The values lie in `ℕ∞` and are finite when `A` is noetherian. The function is monotone in `n` and
-antitone in `I`, its value at `n` only depends on `I + 𝔪 ^ (n + 1)`, and for a proper ideal its
-value at `0` is `1`. Lengths are taken over the local ring: at a closed point whose residue field
-has degree two over a ground field `k`, the value at `0` is still `1`, not `2`.
+The values lie in {lean}`ℕ∞` and are finite when $`A` is noetherian. The function is monotone in
+$`n` and antitone in $`I`, its value at $`n` only depends on $`I + \mathfrak{m}^{n + 1}`, and for a
+proper ideal its value at $`0` is $`1`. Lengths are taken over the local ring: at a closed point
+whose residue field has degree two over a ground field $`k`, the value at $`0` is still $`1`, not
+$`2`.
 
-The function only sees the jets `A ⧸ 𝔪 ^ (n + 1)` of `A`. A ring homomorphism `A → B` into a local
-ring that induces isomorphisms `A ⧸ 𝔪 ^ (n + 1) ≃ B ⧸ 𝔪_B ^ (n + 1)` therefore carries the function
-of `I` to that of the extended ideal `I B`. In particular a noetherian local ring and its
-`𝔪`-adic completion `Â` have the same Hilbert–Samuel functions: the value at `n` of `I` equals that
-of `I Â`. This links the Hilbert–Samuel function of a local ring to computations in complete local
-rings, such as formal power series rings over a field.
+The function only sees the jets $`A / \mathfrak{m}^{n + 1}` of $`A`. A ring homomorphism $`A \to B`
+into a local ring that induces isomorphisms
+$`A / \mathfrak{m}^{n + 1} \simeq B / \mathfrak{m}_B^{n + 1}` therefore carries the function of $`I`
+to that of the extended ideal $`I B`. In particular a noetherian local ring and its
+$`\mathfrak{m}`-adic completion {forward_lean}`Â` have the same Hilbert–Samuel functions: the value
+at $`n` of $`I` equals that of $`I \hat{A}`. This links the Hilbert–Samuel function of a local ring
+to computations in complete local rings, such as formal power series rings over a field.
 
 ## Main definitions
 
-* `Ideal.localQuotientHilbertSamuel I n`: the length of `A ⧸ (I ⊔ 𝔪 ^ (n + 1))` over `A`.
+* {forward}`Ideal.localQuotientHilbertSamuel` $`I` $`n`: the length of
+  $`A / (I \sqcup \mathfrak{m}^{n + 1})` over $`A`.
 
 ## Main results
 
-* `Ideal.localQuotientHilbertSamuel_ne_top`: over a noetherian local ring the values are finite.
-* `Ideal.localQuotientHilbertSamuel_eq_zero_iff`: a value vanishes exactly for the unit ideal.
-* `Ideal.localQuotientHilbertSamuel_zero`: the value at `0` of a proper ideal is `1`.
-* `Ideal.localQuotientHilbertSamuel_bot_quotient`: for a proper ideal `I`, the function of `I` is
-  the Hilbert–Samuel function of the local ring `A ⧸ I`.
-* `Ideal.localQuotientHilbertSamuel_map_of_surjective`: a ring homomorphism `A → B` of local rings
-  inducing an isomorphism `A ⧸ 𝔪 ^ (n + 1) ≃ B ⧸ 𝔪_B ^ (n + 1)` preserves the value at `n`.
-* `Ideal.localQuotientHilbertSamuel_map_algebraMap_adicCompletion`: completion preserves the
-  Hilbert–Samuel function of every ideal of a noetherian local ring.
-* `TauCeti.exists_localQuotientHilbertSamuel_bot_le_mul_of_ringKrullDim_le_one`: in Krull
+* {forward}`Ideal.localQuotientHilbertSamuel_ne_top`: over a noetherian local ring the values are
+  finite.
+* {forward}`Ideal.localQuotientHilbertSamuel_eq_zero_iff`: a value vanishes exactly for the unit
+  ideal.
+* {forward}`Ideal.localQuotientHilbertSamuel_zero`: the value at $`0` of a proper ideal is $`1`.
+* {forward}`Ideal.localQuotientHilbertSamuel_bot_quotient`: for a proper ideal $`I`, the function of
+  $`I` is the Hilbert–Samuel function of the local ring $`A / I`.
+* {forward}`Ideal.localQuotientHilbertSamuel_map_of_surjective`: a ring homomorphism $`A \to B` of
+  local rings inducing an isomorphism $`A / \mathfrak{m}^{n + 1} \simeq B / \mathfrak{m}_B^{n + 1}`
+  preserves the value at $`n`.
+* {forward}`Ideal.localQuotientHilbertSamuel_map_algebraMap_adicCompletion`: completion preserves
+  the Hilbert–Samuel function of every ideal of a noetherian local ring.
+* {forward}`TauCeti.exists_localQuotientHilbertSamuel_bot_le_mul_of_ringKrullDim_le_one`: in Krull
   dimension at most one the Hilbert–Samuel function grows at most linearly.
-* `TauCeti.isRegularLocalRing_and_ringKrullDim_eq_two_of_localQuotientHilbertSamuel`: a
+* {forward}`TauCeti.isRegularLocalRing_and_ringKrullDim_eq_two_of_localQuotientHilbertSamuel`: a
   noetherian local ring with the Hilbert–Samuel function of a regular surface point is regular of
   dimension two.
 
@@ -62,9 +72,9 @@ rings, such as formal power series rings over a field.
 * Edward Bierstone and Pierre D. Milman, *Canonical desingularization in characteristic zero by
   blowing up the maximum strata of a local invariant*, Invent. Math. 128 (1997), 207–302,
   Remarks 1.3, pp. 213–214, and Corollary 3.20, p. 239.
-* H. Matsumura, *Commutative Ring Theory*, §13.
-* The length criterion for regularity adapts
-  [QPainleve's Hilbert function criterion](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/RingTheory/AdicCompletion/HilbertFunction.lean)
+* H. Matsumura, _Commutative Ring Theory_, §13.
+* The length criterion for regularity adapts [QPainleve's Hilbert function
+  criterion](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/RingTheory/AdicCompletion/HilbertFunction.lean)
   (Apache-2.0) to local rings of arbitrary characteristic.
 -/
 
@@ -76,9 +86,10 @@ open IsLocalRing
 
 variable {A : Type*} [CommRing A] [IsLocalRing A]
 
-/-- The Hilbert–Samuel function of the quotient of a local ring `(A, 𝔪)` by an ideal `I`: its
-value at `n` is the length over `A` of `A ⧸ (I + 𝔪 ^ (n + 1))`. It vanishes for `I = ⊤`; for a
-proper ideal it is the Hilbert–Samuel function of the local ring `A ⧸ I`. -/
+/-- The Hilbert–Samuel function of the quotient of a local ring $`(A, \mathfrak{m})` by an ideal
+{lean}`I`: its value at {lean}`n` is the length over {lean}`A` of $`A / (I + \mathfrak{m}^{n + 1})`.
+It vanishes for $`I = \top`; for a proper ideal it is the Hilbert–Samuel function of the local ring
+$`A / I`. -/
 noncomputable def localQuotientHilbertSamuel (I : Ideal A) (n : ℕ) : ℕ∞ :=
   Module.length A (A ⧸ (I ⊔ maximalIdeal A ^ (n + 1)))
 
@@ -108,8 +119,8 @@ theorem localQuotientHilbertSamuel_eq_zero_iff {I : Ideal A} {n : ℕ} :
 theorem localQuotientHilbertSamuel_top (n : ℕ) : (⊤ : Ideal A).localQuotientHilbertSamuel n = 0 :=
   localQuotientHilbertSamuel_eq_zero_iff.mpr rfl
 
-/-- The Hilbert–Samuel function of a proper ideal takes the value `1` at `0`: the quotient by
-`I + 𝔪 = 𝔪` is the residue field. -/
+/-- The Hilbert–Samuel function of a proper ideal takes the value $`1` at $`0`: the quotient by
+$`I + \mathfrak{m} = \mathfrak{m}` is the residue field. -/
 theorem localQuotientHilbertSamuel_zero {I : Ideal A} (hI : I ≠ ⊤) :
     I.localQuotientHilbertSamuel 0 = 1 := by
   rw [localQuotientHilbertSamuel_def, zero_add, pow_one, sup_eq_right.mpr (le_maximalIdeal hI)]
@@ -146,8 +157,8 @@ theorem localQuotientHilbertSamuel_anti {I J : Ideal A} (h : I ≤ J) (n : ℕ) 
     J.localQuotientHilbertSamuel n ≤ I.localQuotientHilbertSamuel n :=
   TauCeti.length_quotient_anti (sup_le_sup_right h _)
 
-/-- The value at `n` only depends on `I + 𝔪 ^ (n + 1)`: adding a power `𝔪 ^ k` with `n < k`
-does not change it. -/
+/-- The value at {lean}`n` only depends on $`I + \mathfrak{m}^{n + 1}`: adding a power
+$`\mathfrak{m}^k` with $`n < k` does not change it. -/
 theorem localQuotientHilbertSamuel_sup_maximalIdeal_pow (I : Ideal A) {k n : ℕ} (h : n < k) :
     (I ⊔ maximalIdeal A ^ k).localQuotientHilbertSamuel n = I.localQuotientHilbertSamuel n := by
   rw [localQuotientHilbertSamuel_def, localQuotientHilbertSamuel_def, sup_assoc,
@@ -160,8 +171,8 @@ theorem localQuotientHilbertSamuel_ne_top [IsNoetherianRing A] (I : Ideal A) (n 
     (Module.length_ne_top_iff.mpr (TauCeti.isFiniteLength_quotient_maximalIdeal_pow (n + 1)))
     (TauCeti.length_quotient_anti le_sup_right)
 
-/-- For a proper ideal `I`, the Hilbert–Samuel function of `I` is that of the local ring
-`A ⧸ I`, measured by lengths over `A ⧸ I`. -/
+/-- For a proper ideal {lean}`I`, the Hilbert–Samuel function of {lean}`I` is that of the local ring
+$`A / I`, measured by lengths over $`A / I`. -/
 @[simp]
 theorem localQuotientHilbertSamuel_bot_quotient (I : Ideal A) [IsLocalRing (A ⧸ I)] (n : ℕ) :
     (⊥ : Ideal (A ⧸ I)).localQuotientHilbertSamuel n = I.localQuotientHilbertSamuel n := by
@@ -172,11 +183,11 @@ theorem localQuotientHilbertSamuel_bot_quotient (I : Ideal A) [IsLocalRing (A �
     ← map_maximalIdeal_of_surjective (Quotient.mk I) Quotient.mk_surjective, ← Ideal.map_pow, h,
     mk_ker, sup_comm, localQuotientHilbertSamuel_def]
 
-/-- **Invariance under maps inducing isomorphisms of jets.** Let `f : A → B` be a ring
-homomorphism into a local ring such that the composite `A → B ⧸ 𝔪_B ^ (n + 1)` is surjective with
-kernel `𝔪_A ^ (n + 1)`, that is, `f` induces an isomorphism `A ⧸ 𝔪_A ^ (n + 1) ≃ B ⧸ 𝔪_B ^ (n + 1)`.
-Then the Hilbert–Samuel function of the extended ideal `I B` takes the same value at `n` as that
-of `I`. -/
+/-- *Invariance under maps inducing isomorphisms of jets.* Let $`f : A \to B` be a ring homomorphism
+into a local ring such that the composite $`A \to B / \mathfrak{m}_B^{n + 1}` is surjective with
+kernel $`\mathfrak{m}_A^{n + 1}`, that is, {lean}`f` induces an isomorphism
+$`A / \mathfrak{m}_A^{n + 1} \simeq B / \mathfrak{m}_B^{n + 1}`. Then the Hilbert–Samuel function of
+the extended ideal $`I B` takes the same value at {lean}`n` as that of {lean}`I`. -/
 theorem localQuotientHilbertSamuel_map_of_surjective {B : Type*} [CommRing B] [IsLocalRing B]
     (f : A →+* B) {n : ℕ}
     (hf : Function.Surjective ((Quotient.mk (maximalIdeal B ^ (n + 1))).comp f))
@@ -197,9 +208,10 @@ theorem localQuotientHilbertSamuel_map_of_surjective {B : Type*} [CommRing B] [I
   rw [localQuotientHilbertSamuel_def, localQuotientHilbertSamuel_def, ← mk_ker (I := _ ^ (n + 1)),
     ← hB, map_map, hA, hker']
 
-/-- **Completion preserves the Hilbert–Samuel function.** For an ideal `I` of a noetherian local
-ring `A` with `𝔪`-adic completion `Â`, the Hilbert–Samuel function of the extended ideal `I Â`
-agrees with that of `I`: both measure `A ⧸ (I + 𝔪 ^ (n + 1)) ≃ Â ⧸ (I Â + 𝔪_Â ^ (n + 1))`. -/
+/-- *Completion preserves the Hilbert–Samuel function.* For an ideal {lean}`I` of a noetherian local
+ring {lean}`A` with $`\mathfrak{m}`-adic completion {forward_lean}`Â`, the Hilbert–Samuel function
+of the extended ideal $`I \hat{A}` agrees with that of {lean}`I`: both measure
+$`A / (I + \mathfrak{m}^{n + 1}) \simeq \hat{A} / (I \hat{A} + \mathfrak{m}_{\hat{A}}^{n + 1})`. -/
 @[simp]
 theorem localQuotientHilbertSamuel_map_algebraMap_adicCompletion [IsNoetherianRing A]
     (I : Ideal A) (n : ℕ) :
@@ -236,8 +248,9 @@ open Ideal IsLocalRing
 
 variable {A : Type*} [CommRing A] [IsLocalRing A]
 
-/-- In a Noetherian local ring of Krull dimension at most one, the Hilbert–Samuel function grows
-at most linearly: `ℓ(A ⧸ 𝔪 ^ (n + 1)) ≤ (n + 1) * c` for some `c : ℕ` and every `n`. -/
+/-- In a Noetherian local ring of Krull dimension at most one, the Hilbert–Samuel function grows at
+most linearly: $`\mathcal{l}(A / \mathfrak{m}^{n + 1}) \le (n + 1) \cdot c` for some
+$`c : \mathbb{N}` and every $`n`. -/
 theorem exists_localQuotientHilbertSamuel_bot_le_mul_of_ringKrullDim_le_one [IsNoetherianRing A]
     (hd : ringKrullDim A ≤ 1) :
     ∃ c : ℕ, ∀ n, (⊥ : Ideal A).localQuotientHilbertSamuel n ≤ (n + 1) * c := by
@@ -249,9 +262,9 @@ theorem exists_localQuotientHilbertSamuel_bot_le_mul_of_ringKrullDim_le_one [IsN
   rw [ENat.natCast_toNat hfin]
   exact localQuotientHilbertSamuel_bot_le_mul_of_mem_maximalIdeal ham n
 
-/-- A Noetherian local ring `(A, 𝔪)` with `ℓ(A ⧸ 𝔪 ^ (n + 1)) = (n + 2).choose 2` for every `n`,
-the Hilbert–Samuel function of a regular surface point, is a regular local ring of Krull
-dimension two. -/
+/-- A Noetherian local ring $`(A, \mathfrak{m})` with
+$`\ell(A / \mathfrak{m}^{n + 1}) = \binom{n + 2}{2}` for every $`n`, the Hilbert–Samuel function of
+a regular surface point, is a regular local ring of Krull dimension two. -/
 theorem isRegularLocalRing_and_ringKrullDim_eq_two_of_localQuotientHilbertSamuel
     [IsNoetherianRing A]
     (h : ∀ n, (⊥ : Ideal A).localQuotientHilbertSamuel n = ((n + 2).choose 2 : ℕ)) :

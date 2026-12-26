@@ -10,64 +10,72 @@ public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.PowerSeries.Inverse
 
 import TauCeti.RingTheory.PowerSeries.Geometric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pre-λ structures
 
-A *pre-λ structure* on a commutative ring `R` is a sequence of operations `λⁿ : R → R` with
-`λ⁰ x = 1`, `λ¹ x = x` and the sum law
+A _pre-λ structure_ on a commutative ring $`R` is a sequence of operations $`\lambda^n : R \to R`
+with $`\lambda^0(x) = 1`, $`\lambda^1(x) = x` and the sum law
 
-```text
+```
 λⁿ (x + y) = ∑ i + j = n, λⁱ x * λʲ y.
 ```
 
-Equivalently, the *total operation* `λ_t x = ∑ₙ λⁿ x tⁿ` is a homomorphism from the additive
-group of `R` to the multiplicative monoid of `R⟦t⟧`, taking values in power series with constant
-coefficient `1` and linear coefficient `x`. In Grothendieck's terminology these are
-"λ-rings"; the stronger notion, with the universal product and iteration identities, is that of
-a *special* λ-ring. Pre-λ structures are the common carrier of the binomial structure on a
-binomial ring, of the exterior-power operations on `K₀`, and of the line-monomial structure on a
-monoid algebra.
+Equivalently, the _total operation_ $`\lambda_t(x) = \sum_n \lambda^n(x) t^n` is a homomorphism from
+the additive group of $`R` to the multiplicative monoid of $`R[[t]]`, taking values in power series
+with constant coefficient $`1` and linear coefficient $`x`. In Grothendieck's terminology these are
+"λ-rings"; the stronger notion, with the universal product and iteration identities, is that of a
+_special_ λ-ring. Pre-λ structures are the common carrier of the binomial structure on a binomial
+ring, of the exterior-power operations on $`K_0`, and of the line-monomial structure on a monoid
+algebra.
 
-A ring can carry several pre-λ structures (for instance `ℤ` carries both the binomial structure
-`λ_t m = (1 + t)ᵐ` and `λ_t m = (1 + t + t²)ᵐ`), so a pre-λ structure is a bundled structure
-rather than a class.
+A ring can carry several pre-λ structures (for instance $`\mathbb{Z}` carries both the binomial
+structure $`\lambda_t(m) = (1 + t)^m` and $`\lambda_t(m) = (1 + t + t^2)^m`), so a pre-λ structure
+is a bundled structure rather than a class.
 
 ## Main definitions
 
-* `TauCeti.PreLambdaStructure R`: pre-λ structures on `R`.
-* `TauCeti.PreLambdaStructure.totalSeries`: the total operation `λ_t x`.
-* `TauCeti.PreLambdaStructure.totalHom`: the total operation as a monoid homomorphism
-  `Multiplicative R →* R⟦X⟧`, and `TauCeti.PreLambdaStructure.ofTotalHom`, its inverse
-  construction; `TauCeti.PreLambdaStructure.equivTotalHom` identifies the two descriptions.
-* `TauCeti.PreLambdaStructure.IsLine`: line elements, those with `λ_t l = 1 + l t`.
-* `TauCeti.PreLambdaHom`: ring homomorphisms commuting with every `λⁿ`.
-* `TauCeti.PreLambdaStructure.map`: the structure transported along a ring isomorphism, and
-  `TauCeti.PreLambdaStructure.mapHom`, the isomorphism as a morphism of pre-λ structures.
-* `TauCeti.PreLambdaStructure.IsLambdaIdeal`: ideals stable under the positive operations, and
-  `TauCeti.PreLambdaStructure.quotient`, the induced structure on the quotient ring, with
-  `TauCeti.PreLambdaStructure.quotientLift`, its universal property.
-* `TauCeti.PreLambdaStructure.IsLambdaSubring`: subrings stable under every operation, and
-  `TauCeti.PreLambdaStructure.restrict`, the induced structure on such a subring, with
-  `TauCeti.PreLambdaHom.codRestrict`, its universal property.
+* {forward}`TauCeti.PreLambdaStructure` $`R`: pre-λ structures on $`R`.
+* {forward}`TauCeti.PreLambdaStructure.totalSeries`: the total operation $`\lambda_t(x)`.
+* {forward}`TauCeti.PreLambdaStructure.totalHom`: the total operation as a monoid homomorphism from
+  {name}`Multiplicative` $`R` to $`R[[X]]`, and {forward}`TauCeti.PreLambdaStructure.ofTotalHom`,
+  its inverse construction; {forward}`TauCeti.PreLambdaStructure.equivTotalHom` identifies the two
+  descriptions.
+* {forward}`TauCeti.PreLambdaStructure.IsLine`: line elements, those with $`\lambda_t(l) = 1 + l t`.
+* {forward}`TauCeti.PreLambdaHom`: ring homomorphisms commuting with every $`\lambda^n`.
+* {forward}`TauCeti.PreLambdaStructure.map`: the structure transported along a ring isomorphism, and
+  {forward}`TauCeti.PreLambdaStructure.mapHom`, the isomorphism as a morphism of pre-λ structures.
+* {forward}`TauCeti.PreLambdaStructure.IsLambdaIdeal`: ideals stable under the positive operations,
+  and {forward}`TauCeti.PreLambdaStructure.quotient`, the induced structure on the quotient ring,
+  with {forward}`TauCeti.PreLambdaStructure.quotientLift`, its universal property.
+* {forward}`TauCeti.PreLambdaStructure.IsLambdaSubring`: subrings stable under every operation, and
+  {forward}`TauCeti.PreLambdaStructure.restrict`, the induced structure on such a subring, with
+  {forward}`TauCeti.PreLambdaHom.codRestrict`, its universal property.
 
 ## Main results
 
-* `TauCeti.PreLambdaStructure.totalSeries_add`: the total operation turns sums into products.
-* `TauCeti.PreLambdaStructure.lambda_apply_zero` and `TauCeti.PreLambdaStructure.totalSeries_neg`:
-  the zero formula `λ_t 0 = 1` and the virtual-negative formula `λ_t (-x) = (λ_t x)⁻¹`.
-* `TauCeti.PreLambdaStructure.IsLine.lambda_neg`: for a line element `l`, `λᵏ (-l) = (-l)ᵏ`.
-* `TauCeti.PreLambdaHom.map_aeval_lambda` and `TauCeti.PreLambdaHom.map_aeval_lambda_sumElim`:
-  morphisms commute with integer polynomials in the λ-operations.
-* `TauCeti.PreLambdaHom.isLambdaIdeal_ker`: kernels of morphisms are λ-ideals.
-* `TauCeti.PreLambdaStructure.eq_of_surjective` and
-  `TauCeti.PreLambdaStructure.eq_of_injective`: uniqueness of the quotient and restricted
+* {forward}`TauCeti.PreLambdaStructure.totalSeries_add`: the total operation turns sums into
+  products.
+* {forward}`TauCeti.PreLambdaStructure.lambda_apply_zero` and
+  {forward}`TauCeti.PreLambdaStructure.totalSeries_neg`: the zero formula $`\lambda_t(0) = 1` and
+  the virtual-negative formula $`\lambda_t(-x) = (\lambda_t(x))^{-1}`.
+* {forward}`TauCeti.PreLambdaStructure.IsLine.lambda_neg`: for a line element $`l`,
+  $`\lambda^k(-l) = (-l)^k`.
+* {forward}`TauCeti.PreLambdaHom.map_aeval_lambda` and
+  {forward}`TauCeti.PreLambdaHom.map_aeval_lambda_sumElim`: morphisms commute with integer
+  polynomials in the λ-operations.
+* {forward}`TauCeti.PreLambdaHom.isLambdaIdeal_ker`: kernels of morphisms are λ-ideals.
+* {forward}`TauCeti.PreLambdaStructure.eq_of_surjective` and
+  {forward}`TauCeti.PreLambdaStructure.eq_of_injective`: uniqueness of the quotient and restricted
   structures.
 
 ## References
 
-* C. A. Weibel, *The K-book*, §II.4.
-* D. Yau, *Lambda-rings*, Chapter 1.
+* C. A. Weibel, _The K-book_, §II.4.
+* D. Yau, _Lambda-rings_, Chapter 1.
 -/
 
 public noncomputable section
@@ -76,11 +84,12 @@ open PowerSeries
 
 namespace TauCeti
 
-/-- A pre-λ structure on a commutative ring `R`: operations `λⁿ : R → R` with `λ⁰ x = 1`,
-`λ¹ x = x` and `λⁿ (x + y) = ∑ i + j = n, λⁱ x * λʲ y`. -/
+/-- A pre-λ structure on a commutative ring {lean}`R`: operations $`\lambda^n : R \to R` with
+$`\lambda^0(x) = 1`, $`\lambda^1(x) = x` and
+$`\lambda^n(x + y) = \sum_{i + j = n} \lambda^i(x) \lambda^j(y)`. -/
 @[ext]
 structure PreLambdaStructure (R : Type*) [CommRing R] where
-  /-- The `n`th λ-operation `λⁿ`. -/
+  /-- The $`n`th λ-operation $`\lambda^n`. -/
   lambda : ℕ → R → R
   lambda_zero (x : R) : lambda 0 x = 1
   lambda_one (x : R) : lambda 1 x = x
@@ -96,7 +105,7 @@ variable (Λ : PreLambdaStructure R)
 
 /-! ### The total operation -/
 
-/-- The total operation `λ_t x = ∑ₙ λⁿ x tⁿ`. -/
+/-- The total operation $`\lambda_t(x) = \sum_n \lambda^n(x) t^n`. -/
 def totalSeries (x : R) : R⟦X⟧ :=
   PowerSeries.mk fun n => Λ.lambda n x
 
@@ -127,7 +136,7 @@ theorem totalSeries_zero : Λ.totalSeries 0 = 1 := by
   rw [add_zero] at h
   exact (Λ.isUnit_totalSeries 0).mul_left_cancel (h.symm.trans (mul_one _).symm)
 
-/-- The zero formula: `λ⁰ 0 = 1` and `λⁿ 0 = 0` for `n ≠ 0`. -/
+/-- The zero formula: $`\lambda^0(0) = 1` and $`\lambda^n(0) = 0` for $`n \ne 0`. -/
 @[simp]
 theorem lambda_apply_zero (n : ℕ) : Λ.lambda n 0 = if n = 0 then 1 else 0 := by
   rw [← coeff_totalSeries, totalSeries_zero, coeff_one]
@@ -141,12 +150,12 @@ theorem totalSeries_neg_mul (x : R) : Λ.totalSeries (-x) * Λ.totalSeries x = 1
 theorem totalSeries_mul_neg (x : R) : Λ.totalSeries x * Λ.totalSeries (-x) = 1 := by
   rw [mul_comm, totalSeries_neg_mul]
 
-/-- The virtual-negative formula: `λ_t (-x)` is the inverse of `λ_t x`. -/
+/-- The virtual-negative formula: $`\lambda_t(-x)` is the inverse of $`\lambda_t(x)`. -/
 theorem totalSeries_neg (x : R) : Λ.totalSeries (-x) = invOfUnit (Λ.totalSeries x) 1 := by
   rw [← mul_one (Λ.totalSeries (-x)), ← mul_invOfUnit (Λ.totalSeries x) 1 (by simp), ← mul_assoc,
     totalSeries_neg_mul, one_mul]
 
-/-- The sum law with the term `λⁿ x * λ⁰ y` separated from the others. -/
+/-- The sum law with the term $`\lambda^n(x) \lambda^0(y)` separated from the others. -/
 theorem lambda_add_eq_add_sum (n : ℕ) (x y : R) :
     Λ.lambda n (x + y) =
       Λ.lambda n x + ∑ p ∈ Finset.antidiagonal n with p.2 ≠ 0, Λ.lambda p.1 x * Λ.lambda p.2 y := by
@@ -158,8 +167,8 @@ theorem lambda_add_eq_add_sum (n : ℕ) (x y : R) :
     obtain ⟨hij, rfl⟩ := hij
     simp_all
 
-/-- The virtual-negative formula in coefficient form: for `n ≠ 0`, `λⁿ (-x)` is determined
-recursively by the lower operations on `-x` and the operations on `x`. -/
+/-- The virtual-negative formula in coefficient form: for $`n \ne 0`, $`\lambda^n(-x)` is determined
+recursively by the lower operations on $`-x` and the operations on {lean}`x`. -/
 theorem lambda_neg_of_ne_zero {n : ℕ} (hn : n ≠ 0) (x : R) :
     Λ.lambda n (-x) =
       -∑ p ∈ Finset.antidiagonal n with p.2 ≠ 0, Λ.lambda p.1 (-x) * Λ.lambda p.2 x := by
@@ -171,8 +180,8 @@ theorem totalSeries_sub (x y : R) :
     Λ.totalSeries (x - y) = Λ.totalSeries x * invOfUnit (Λ.totalSeries y) 1 := by
   rw [sub_eq_add_neg, totalSeries_add, totalSeries_neg]
 
-/-- The total operation as a homomorphism from the additive group of `R`, written
-multiplicatively, to the multiplicative monoid of `R⟦X⟧`. -/
+/-- The total operation as a homomorphism from the additive group of {lean}`R`, written
+multiplicatively, to the multiplicative monoid of {lean}`R⟦X⟧`. -/
 def totalHom : Multiplicative R →* R⟦X⟧ where
   toFun x := Λ.totalSeries x.toAdd
   map_one' := Λ.totalSeries_zero
@@ -194,7 +203,7 @@ theorem totalSeries_nsmul (n : ℕ) (x : R) : Λ.totalSeries (n • x) = Λ.tota
   | succ n ih => rw [succ_nsmul, totalSeries_add, ih, pow_succ]
 
 /-- The pre-λ structure with a prescribed total operation: a monoid homomorphism
-`Multiplicative R →* R⟦X⟧` whose values have constant coefficient `1` and linear coefficient
+{lean}`Multiplicative R →* R⟦X⟧` whose values have constant coefficient $`1` and linear coefficient
 the argument. -/
 def ofTotalHom (f : Multiplicative R →* R⟦X⟧) (h₀ : ∀ x, constantCoeff (f x) = 1)
     (h₁ : ∀ x, coeff 1 (f x) = x.toAdd) : PreLambdaStructure R where
@@ -222,8 +231,8 @@ theorem ofTotalHom_totalHom :
   ext n x
   simp
 
-/-- Pre-λ structures on `R` are the same as their total operations: monoid homomorphisms
-`Multiplicative R →* R⟦X⟧` with values of constant coefficient `1` and linear coefficient the
+/-- Pre-λ structures on {lean}`R` are the same as their total operations: monoid homomorphisms
+{lean}`Multiplicative R →* R⟦X⟧` with values of constant coefficient $`1` and linear coefficient the
 argument. -/
 def equivTotalHom : PreLambdaStructure R ≃
     {f : Multiplicative R →* R⟦X⟧ // ∀ x, constantCoeff (f x) = 1 ∧ coeff 1 (f x) = x.toAdd} where
@@ -245,8 +254,8 @@ theorem equivTotalHom_symm_apply
 
 /-! ### Line elements -/
 
-/-- A line element of a pre-λ structure: an element `l` with `λ_t l = 1 + l t`, that is
-`λⁿ l = 0` for `n ≥ 2`. A line element need not be a unit. -/
+/-- A line element of a pre-λ structure: an element {lean}`l` with $`\lambda_t(l) = 1 + l t`, that
+is $`\lambda^n(l) = 0` for $`n \ge 2`. A line element need not be a unit. -/
 def IsLine (l : R) : Prop :=
   ∀ n, 2 ≤ n → Λ.lambda n l = 0
 
@@ -274,12 +283,13 @@ variable {Λ} in
 theorem IsLine.totalSeries_eq {l : R} (h : Λ.IsLine l) : Λ.totalSeries l = 1 + C l * X :=
   Λ.isLine_iff_totalSeries.1 h
 
-/-- `0` is a line element. -/
+/-- $`0` is a line element. -/
 @[simp]
 theorem isLine_zero : Λ.IsLine 0 := fun _ hn => Λ.lambda_apply_zero_of_ne_zero (by omega)
 
 variable {Λ} in
-/-- The negative of a line element `l` has total operation `(1 + l t)⁻¹ = ∑ₖ (-l)ᵏ tᵏ`. -/
+/-- The negative of a line element {lean}`l` has total operation
+$`(1 + l t)^{-1} = \sum_k (-l)^k t^k`. -/
 theorem IsLine.totalSeries_neg {l : R} (h : Λ.IsLine l) :
     Λ.totalSeries (-l) = PowerSeries.mk fun k => (-l) ^ k := by
   -- `∑ (-l)ᵏ tᵏ` is the geometric series inverting `1 - (-l) t = 1 + l t`
@@ -290,14 +300,15 @@ theorem IsLine.totalSeries_neg {l : R} (h : Λ.IsLine l) :
   exact (Λ.isUnit_totalSeries l).mul_left_inj.1 ((Λ.totalSeries_neg_mul l).trans hinv.symm)
 
 variable {Λ} in
-/-- The operations on the negative of a line element `l` are the powers `λᵏ (-l) = (-l)ᵏ`. -/
+/-- The operations on the negative of a line element {lean}`l` are the powers
+$`\lambda^k(-l) = (-l)^k`. -/
 theorem IsLine.lambda_neg {l : R} (h : Λ.IsLine l) (k : ℕ) : Λ.lambda k (-l) = (-l) ^ k := by
   rw [← coeff_totalSeries, h.totalSeries_neg, coeff_mk]
 
 /-! ### Uniqueness of induced structures -/
 
 /-- A pre-λ structure on the target of a surjective ring homomorphism is determined by the
-requirement that the homomorphism commute with every `λⁿ`. -/
+requirement that the homomorphism commute with every $`\lambda^n`. -/
 theorem eq_of_surjective {Λ₁ Λ₂ : PreLambdaStructure S} (f : R →+* S)
     (hf : Function.Surjective f) (h₁ : ∀ n x, f (Λ.lambda n x) = Λ₁.lambda n (f x))
     (h₂ : ∀ n x, f (Λ.lambda n x) = Λ₂.lambda n (f x)) : Λ₁ = Λ₂ := by
@@ -306,7 +317,7 @@ theorem eq_of_surjective {Λ₁ Λ₂ : PreLambdaStructure S} (f : R →+* S)
   rw [← h₁, h₂]
 
 /-- A pre-λ structure on the source of an injective ring homomorphism is determined by the
-requirement that the homomorphism commute with every `λⁿ`. -/
+requirement that the homomorphism commute with every $`\lambda^n`. -/
 theorem eq_of_injective {Λ₁ Λ₂ : PreLambdaStructure R} (Λ : PreLambdaStructure S) (f : R →+* S)
     (hf : Function.Injective f) (h₁ : ∀ n x, f (Λ₁.lambda n x) = Λ.lambda n (f x))
     (h₂ : ∀ n x, f (Λ₂.lambda n x) = Λ.lambda n (f x)) : Λ₁ = Λ₂ := by
@@ -315,8 +326,8 @@ theorem eq_of_injective {Λ₁ Λ₂ : PreLambdaStructure R} (Λ : PreLambdaStru
 
 /-! ### Structures and morphisms determined on additive generators -/
 
-/-- If a ring homomorphism carries the total operation of `Λ` to that of `Λ'` on a set
-generating `R` as an additive group, then it does so everywhere. -/
+/-- If a ring homomorphism carries the total operation of {lean}`Λ` to that of {lean}`Λ'` on a set
+generating {lean}`R` as an additive group, then it does so everywhere. -/
 theorem map_totalSeries_eq_of_closure {Λ' : PreLambdaStructure S} (f : R →+* S) {s : Set R}
     (hs : AddSubgroup.closure s = ⊤)
     (h : ∀ x ∈ s, PowerSeries.map f (Λ.totalSeries x) = Λ'.totalSeries (f x)) (x : R) :
@@ -330,7 +341,7 @@ theorem map_totalSeries_eq_of_closure {Λ' : PreLambdaStructure S} (f : R →+* 
     refine (Λ'.isUnit_totalSeries (f x)).mul_right_cancel ?_
     rw [map_neg, Λ'.totalSeries_neg_mul, ← hx, ← map_mul, totalSeries_neg_mul, map_one]
 
-/-- Two pre-λ structures whose total operations agree on a set generating `R` as an additive
+/-- Two pre-λ structures whose total operations agree on a set generating {lean}`R` as an additive
 group are equal. -/
 theorem ext_of_closure {Λ₁ Λ₂ : PreLambdaStructure R} {s : Set R}
     (hs : AddSubgroup.closure s = ⊤) (h : ∀ x ∈ s, Λ₁.totalSeries x = Λ₂.totalSeries x) :
@@ -344,7 +355,7 @@ end PreLambdaStructure
 
 /-! ### Morphisms -/
 
-/-- A morphism of pre-λ structures: a ring homomorphism commuting with every `λⁿ`. -/
+/-- A morphism of pre-λ structures: a ring homomorphism commuting with every $`\lambda^n`. -/
 structure PreLambdaHom {R S : Type*} [CommRing R] [CommRing S] (Λ : PreLambdaStructure R)
     (Λ' : PreLambdaStructure S) extends R →+* S where
   map_lambda' (n : ℕ) (x : R) : toFun (Λ.lambda n x) = Λ'.lambda n (toFun x)
@@ -394,8 +405,8 @@ theorem map_totalSeries (f : PreLambdaHom Λ Λ') (x : R) :
   ext n
   simp
 
-/-- A ring homomorphism carrying the total operation of `Λ` to that of `Λ'` on a set generating
-`R` as an additive group is a morphism of pre-λ structures. -/
+/-- A ring homomorphism carrying the total operation of {lean}`Λ` to that of {lean}`Λ'` on a set
+generating {lean}`R` as an additive group is a morphism of pre-λ structures. -/
 def ofClosure (f : R →+* S) {s : Set R} (hs : AddSubgroup.closure s = ⊤)
     (h : ∀ x ∈ s, PowerSeries.map f (Λ.totalSeries x) = Λ'.totalSeries (f x)) :
     PreLambdaHom Λ Λ' where
@@ -409,8 +420,8 @@ theorem coe_ofClosure (f : R →+* S) {s : Set R} (hs : AddSubgroup.closure s = 
     ⇑(ofClosure f hs h) = f :=
   (rfl)
 
-/-- Two morphisms of pre-λ structures that agree on a set `s` agree everywhere, if the elements
-`λⁿ x`, for `x ∈ s`, generate `R` as a ring. -/
+/-- Two morphisms of pre-λ structures that agree on a set {lean}`s` agree everywhere, if the
+elements $`\lambda^n(x)`, for $`x \in s`, generate {lean}`R` as a ring. -/
 theorem ext_of_closure_lambda {f g : PreLambdaHom Λ Λ'} {s : Set R}
     (hs : Subring.closure (⋃ n, Λ.lambda n '' s) = ⊤) (h : Set.EqOn f g s) : f = g := by
   have hfg : (f : R →+* S) = g := RingHom.eq_of_eqOn_set_dense hs fun y hy => by
@@ -425,15 +436,15 @@ section MvPolynomial
 
 open MvPolynomial
 
-/-- A morphism carries an integer polynomial in the operations `λ¹ x, λ² x, …` to the same
-polynomial in the operations on `f x`. -/
+/-- A morphism carries an integer polynomial in the operations $`\lambda^1(x), \lambda^2(x), \ldots`
+to the same polynomial in the operations on {lean}`f x`. -/
 theorem map_aeval_lambda (f : PreLambdaHom Λ Λ') (x : R) (p : MvPolynomial ℕ ℤ) :
     f (aeval (fun r => Λ.lambda (r + 1) x) p) = aeval (fun r => Λ'.lambda (r + 1) (f x)) p := by
   rw [← f.coe_toRingHom, ← RingHom.toIntAlgHom_coe, comp_aeval_apply]
   simp
 
-/-- A morphism carries an integer polynomial in the operations on `x` and on `y` to the same
-polynomial in the operations on `f x` and on `f y`. -/
+/-- A morphism carries an integer polynomial in the operations on {lean}`x` and on {lean}`y` to the
+same polynomial in the operations on {lean}`f x` and on {lean}`f y`. -/
 theorem map_aeval_lambda_sumElim (f : PreLambdaHom Λ Λ') (x y : R)
     (p : MvPolynomial (ℕ ⊕ ℕ) ℤ) :
     f (aeval (Sum.elim (fun r => Λ.lambda (r + 1) x) fun r => Λ.lambda (r + 1) y) p) =
@@ -488,8 +499,8 @@ variable (Λ : PreLambdaStructure R) {Λ' : PreLambdaStructure S}
 
 /-! ### Transport along ring isomorphisms -/
 
-/-- The pre-λ structure transported along a ring isomorphism `e : R ≃+* S`:
-`λⁿ y = e (λⁿ (e.symm y))`. -/
+/-- The pre-λ structure transported along a ring isomorphism {lean}`e : R ≃+* S`:
+$`\lambda^n(y) = e(\lambda^n(e^{-1}(y)))`. -/
 def map (e : R ≃+* S) : PreLambdaStructure S where
   lambda n y := e (Λ.lambda n (e.symm y))
   lambda_zero y := by simp
@@ -520,8 +531,8 @@ theorem totalSeries_map (e : R ≃+* S) (y : S) :
 theorem isLine_map_iff (e : R ≃+* S) {y : S} : (Λ.map e).IsLine y ↔ Λ.IsLine (e.symm y) := by
   simp [isLine_iff]
 
-/-- A ring isomorphism `e : R ≃+* S`, as a morphism from a pre-λ structure to its transport
-along `e`. -/
+/-- A ring isomorphism {lean}`e : R ≃+* S`, as a morphism from a pre-λ structure to its transport
+along {lean}`e`. -/
 def mapHom (e : R ≃+* S) : PreLambdaHom Λ (Λ.map e) where
   __ := (e : R →+* S)
   map_lambda' n x := by simp
@@ -569,7 +580,7 @@ theorem _root_.TauCeti.PreLambdaHom.isLambdaIdeal_ker (f : PreLambdaHom Λ Λ') 
   exact Λ'.isLambdaIdeal_bot.comap f
 
 variable {Λ} in
-/-- Modulo a λ-ideal, each `λⁿ` respects congruence. -/
+/-- Modulo a λ-ideal, each $`\lambda^n` respects congruence. -/
 theorem IsLambdaIdeal.lambda_sub_mem {I : Ideal R} (hI : Λ.IsLambdaIdeal I) (n : ℕ) {x y : R}
     (h : x - y ∈ I) : Λ.lambda n x - Λ.lambda n y ∈ I := by
   have hx : x = y + (x - y) := by abel
@@ -577,7 +588,7 @@ theorem IsLambdaIdeal.lambda_sub_mem {I : Ideal R} (hI : Λ.IsLambdaIdeal I) (n 
   refine Submodule.sum_mem _ fun p hp => Ideal.mul_mem_left _ _ (hI ?_ _ h)
   exact (Finset.mem_filter.1 hp).2
 
-/-- The operation `λⁿ` induced on the quotient by a λ-ideal. -/
+/-- The operation $`\lambda^n` induced on the quotient by a λ-ideal. -/
 private def quotientLambda {I : Ideal R} (hI : Λ.IsLambdaIdeal I) (n : ℕ) : R ⧸ I → R ⧸ I :=
   Quotient.map' (Λ.lambda n) fun _ _ h =>
     (Submodule.quotientRel_def I).2 (hI.lambda_sub_mem n ((Submodule.quotientRel_def I).1 h))
@@ -647,22 +658,22 @@ theorem quotient_hom_ext {I : Ideal R} {hI : Λ.IsLambdaIdeal I}
   obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective z
   exact congrArg (· x) h
 
-/-- `quotientLift` is the unique morphism out of the quotient structure whose composite with the
-quotient map is the given morphism. -/
+/-- {name}`quotientLift` is the unique morphism out of the quotient structure whose composite with
+the quotient map is the given morphism. -/
 theorem quotientLift_unique (I : Ideal R) (hI : Λ.IsLambdaIdeal I) (f : PreLambdaHom Λ Λ')
     (hf : ∀ x ∈ I, f x = 0) (g : PreLambdaHom (Λ.quotient I hI) Λ')
     (hg : g.comp (Λ.quotientMk I hI) = f) : g = Λ.quotientLift I hI f hf :=
   quotient_hom_ext (by rw [hg, quotientLift_comp_quotientMk])
 
-/-- The quotient structure is the only pre-λ structure on `R ⧸ I` for which the quotient map
-commutes with every `λⁿ`. -/
+/-- The quotient structure is the only pre-λ structure on $`R / I` for which the quotient map
+commutes with every $`\lambda^n`. -/
 theorem eq_quotient {I : Ideal R} (hI : Λ.IsLambdaIdeal I) {Λ' : PreLambdaStructure (R ⧸ I)}
     (h : ∀ n x, Ideal.Quotient.mk I (Λ.lambda n x) = Λ'.lambda n (Ideal.Quotient.mk I x)) :
     Λ' = Λ.quotient I hI :=
   Λ.eq_of_surjective (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective h fun _ _ => rfl
 
 /-- An ideal is a λ-ideal exactly when the quotient ring carries a pre-λ structure for which
-the quotient map commutes with every `λⁿ`. -/
+the quotient map commutes with every $`\lambda^n`. -/
 theorem isLambdaIdeal_iff_exists (I : Ideal R) :
     Λ.IsLambdaIdeal I ↔ ∃ Λ' : PreLambdaStructure (R ⧸ I),
       ∀ n x, Ideal.Quotient.mk I (Λ.lambda n x) = Λ'.lambda n (Ideal.Quotient.mk I x) := by
@@ -746,7 +757,7 @@ theorem subtype_comp_codRestrict (f : PreLambdaHom Λ' Λ) (A : Subring R)
   (rfl)
 
 /-- The restricted structure is the only pre-λ structure on a λ-subring for which the inclusion
-commutes with every `λⁿ`. -/
+commutes with every $`\lambda^n`. -/
 theorem eq_restrict {A : Subring R} (hA : Λ.IsLambdaSubring A) {Λ' : PreLambdaStructure A}
     (h : ∀ n (x : A), (Λ'.lambda n x : R) = Λ.lambda n x) : Λ' = Λ.restrict A hA :=
   eq_of_injective Λ A.subtype Subtype.val_injective h fun _ _ => rfl

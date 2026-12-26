@@ -10,61 +10,68 @@ public import TauCeti.RingTheory.KrullSchmidt.Uniqueness
 import Mathlib.RingTheory.LocalRing.RingHom.Basic
 import TauCeti.Data.Fintype.Fiber
 import TauCeti.LinearAlgebra.DirectSum.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Krull-Schmidt theorem for external direct sums
 
-`TauCeti.exists_indecomposable_decomposition` and
-`TauCeti.exists_equiv_linearEquiv_of_iSupIndep` state the two halves of the Krull-Schmidt theorem
-for families of *submodules* of one fixed module. A client that starts from an external
-decomposition `M ≃ₗ[A] ⨁ i, N i`, with the summands `N i` abstract modules of their own, cannot
-apply them without first transporting every summand into the submodule lattice of `M` and rebuilding
-the independence data by hand. This file does that transport once and restates both halves against
-external direct sums.
+{name}`TauCeti.exists_indecomposable_decomposition` and
+{name}`TauCeti.exists_equiv_linearEquiv_of_iSupIndep` state the two halves of the Krull-Schmidt
+theorem for families of _submodules_ of one fixed module. A client that starts from an external
+decomposition $`M \simeq_{A} \bigoplus_i N(i)`, with the summands $`N(i)` abstract modules of their
+own, cannot apply them without first transporting every summand into the submodule lattice of $`M`
+and rebuilding the independence data by hand. This file does that transport once and restates both
+halves against external direct sums.
 
 ## Main results
 
-* `TauCeti.exists_iSupIndep_linearEquiv_of_directSum`: an external decomposition
-  `M ≃ₗ[A] ⨁ i, N i` induces an internal one, a family of submodules of `M` that is `iSupIndep`,
-  spans `M`, and whose `i`-th member is isomorphic to `N i`. This is the transport the two theorems
-  below run on, and it is stated separately because it is what a client needs in order to reach any
-  other statement about internal decompositions.
-* `TauCeti.IsIndecomposableModule.exists_nonempty_linearEquiv_of_directSum`: an indecomposable
-  module isomorphic to `⨁ i, N i` is isomorphic to one of the summands `N i`.
-* `TauCeti.exists_linearEquiv_directSum_isIndecomposableModule`: **existence**, externally: an
-  Artinian module is isomorphic to a direct sum of indecomposable modules.
-* `TauCeti.exists_equiv_linearEquiv_of_directSum`: **the Krull-Schmidt theorem**, externally: two
-  decompositions `M ≃ₗ[A] ⨁ i, N i` and `M ≃ₗ[A] ⨁ j, Q j` of a module of finite length into
-  indecomposable summands are matched by a bijection `ι ≃ κ` under which corresponding summands are
-  isomorphic, with `TauCeti.exists_equiv_linearEquiv_of_directSum_of_isLocalRing_end` in Azumaya's
-  generality and `TauCeti.card_eq_card_of_directSum` for the number of summands.
-* `TauCeti.exists_equiv_linearEquiv_of_directSumEquiv`: the same for a family `N` of modules with
-  local endomorphism rings and a finite family `Q` of indecomposable modules, compared by an
-  isomorphism `(⨁ i, N i) ≃ₗ[A] ⨁ j, Q j`, with no ambient module.
-* `Module.sumIsoSetoid`: the isomorphism equivalence relation on the disjoint union `ι ⊕ κ` of two
-  indexed families of `A`-modules.
-* `LinearEquiv.nonempty_linearEquiv_of_fun_linearEquiv`:
-  Krull-Schmidt cancellation of a finite nonempty direct-power factor `(ι → M) ≃ₗ[A] (ι → N)` for a
-  finite-length module `M`.
+* {forward}`TauCeti.exists_iSupIndep_linearEquiv_of_directSum`: an external decomposition
+  $`M \simeq_{A} \bigoplus_i N(i)` induces an internal one, a family of submodules of $`M` that is
+  {name}`iSupIndep`, spans $`M`, and whose $`i`-th member is isomorphic to $`N(i)`. This is the
+  transport the two theorems below run on, and it is stated separately because it is what a client
+  needs in order to reach any other statement about internal decompositions.
+* {forward}`TauCeti.IsIndecomposableModule.exists_nonempty_linearEquiv_of_directSum`: an
+  indecomposable module isomorphic to $`\bigoplus i, N i` is isomorphic to one of the summands
+  $`N(i)`.
+* {forward}`TauCeti.exists_linearEquiv_directSum_isIndecomposableModule`: *existence*, externally:
+  an Artinian module is isomorphic to a direct sum of indecomposable modules.
+* {forward}`TauCeti.exists_equiv_linearEquiv_of_directSum`: *the Krull-Schmidt theorem*, externally:
+  two decompositions $`M \simeq_{A} \bigoplus_i N(i)` and $`M \simeq_{A} \bigoplus_j Q(j)` of a
+  module of finite length into indecomposable summands are matched by a bijection
+  $`\iota \simeq \kappa` under which corresponding summands are isomorphic, with
+  {forward}`TauCeti.exists_equiv_linearEquiv_of_directSum_of_isLocalRing_end` in Azumaya's
+  generality and {forward}`TauCeti.card_eq_card_of_directSum` for the number of summands.
+* {forward}`TauCeti.exists_equiv_linearEquiv_of_directSumEquiv`: the same for a family $`N` of
+  modules with local endomorphism rings and a finite family $`Q` of indecomposable modules, compared
+  by an isomorphism $`\left(\bigoplus_i N(i)\right) \simeq_{A} \bigoplus_j Q(j)`, with no ambient
+  module.
+* {forward}`Module.sumIsoSetoid`: the isomorphism equivalence relation on the disjoint union
+  $`\iota \oplus \kappa` of two indexed families of $`A`-modules.
+* {forward}`LinearEquiv.nonempty_linearEquiv_of_fun_linearEquiv`: Krull-Schmidt cancellation of a
+  finite nonempty direct-power factor $`(\iota \to M) \simeq_{A} (\iota \to N)` for a finite-length
+  module $`M`.
 
 ## Implementation notes
 
-The transport goes through `LinearMap.range (DirectSum.lof A ι N i)`, the copy of `N i` inside
-`⨁ i, N i`. That these ranges span is Mathlib's `DFinsupp.iSup_range_lsingle`, `DirectSum.lof`
-being by definition `DFinsupp.lsingle`; that they are
-independent is the one private lemma below, read off the components. Their images under `e.symm`
-are the internal decomposition of `M`, independent by `LinearMap.iSupIndep_map`. The transport is
-stated existentially rather than as a named family of submodules, so that `DecidableEq ι` — which
-`DirectSum.lof` needs but no statement here does — can be produced by `classical` inside the proof
-instead of appearing as a hypothesis. This matches the choice made in
-`TauCeti/RingTheory/KrullSchmidt/Uniqueness.lean` to spell decompositions as `iSupIndep` together
-with `⨆ i, P i = ⊤` rather than as `DirectSum.IsInternal`.
+The transport goes through $`\operatorname{range}(\operatorname{lof}(A, \iota, N, i))`, the copy of
+$`N(i)` inside $`\bigoplus i, N i`. That these ranges span is Mathlib's
+{name}`DFinsupp.iSup_range_lsingle`, {name}`DirectSum.lof` being by definition
+{name}`DFinsupp.lsingle`; that they are independent is the one private lemma below, read off the
+components. Their images under {name}`LinearEquiv.symm` of $`e` are the internal decomposition of
+$`M`, independent by {name}`LinearMap.iSupIndep_map`. The transport is stated existentially rather
+than as a named family of submodules, so that {forward_lean}`DecidableEq ι` — which
+{name}`DirectSum.lof` needs but no statement here does — can be produced by {tactic}`classical`
+inside the proof instead of appearing as a hypothesis. This matches the choice made in
+{module}`TauCeti.RingTheory.KrullSchmidt.Uniqueness` to spell decompositions as {name}`iSupIndep`
+together with $`\bigsqcup_i P(i) = \top` rather than as {name}`DirectSum.IsInternal`.
 
-Comparing two abstract families `N` and `Q` directly, with no ambient module, is the case
-`M := ⨁ i, N i`, taking the first equivalence to be `LinearEquiv.refl`; that is
-`TauCeti.exists_equiv_linearEquiv_of_directSumEquiv`. The statements are given with an ambient `M`
-rather than only in that special case because the finiteness hypothesis is then read on the direct
-sum itself, which is not where a client holds it.
+Comparing two abstract families $`N` and $`Q` directly, with no ambient module, is the case
+$`M := \bigoplus_i N(i)`, taking the first equivalence to be {name}`LinearEquiv.refl`; that is
+{forward}`TauCeti.exists_equiv_linearEquiv_of_directSumEquiv`. The statements are given with an
+ambient $`M` rather than only in that special case because the finiteness hypothesis is then read on
+the direct sum itself, which is not where a client holds it.
 
 The transport lemmas need no subtraction, so they are stated for a semimodule over a semiring; the
 decomposition theorems are over a ring, which is the generality of the internal statements they
@@ -93,7 +100,7 @@ variable {A : Type u} [Semiring A] {M : Type v} [AddCommMonoid M] [Module A M]
 variable {ι : Type w} {N : ι → Type y} [∀ i, AddCommMonoid (N i)] [∀ i, Module A (N i)]
 
 /-- The copies of the summands inside an external direct sum are independent: an element of the
-`i`-th copy meeting the span of the others has vanishing `i`-th component. -/
+{lean}`i`-th copy meeting the span of the others has vanishing {lean}`i`-th component. -/
 private theorem iSupIndep_range_lof [DecidableEq ι] :
     iSupIndep fun i ↦ LinearMap.range (lof A ι N i) := by
   intro i
@@ -107,12 +114,13 @@ private theorem iSupIndep_range_lof [DecidableEq ι] :
   have hb : b = 0 := by simpa using hle hx
   rw [hb, map_zero]
 
-/-- **An external direct-sum decomposition induces an internal one.** An isomorphism
-`M ≃ₗ[A] ⨁ i, N i` carries the copies of the summands to a family of submodules of `M` that is
-independent, spans `M`, and reproduces the `N i` up to isomorphism.
+/-- *An external direct-sum decomposition induces an internal one.* An isomorphism
+$`M \simeq_{A} \bigoplus_i N(i)` carries the copies of the summands to a family of submodules of
+{lean}`M` that is independent, spans {lean}`M`, and reproduces the $`N(i)` up to isomorphism.
 
 This is the transport that lets the internal statements of the Krull-Schmidt theorem be applied to
-an external decomposition; `TauCeti.exists_equiv_linearEquiv_of_directSum` is that application. -/
+an external decomposition; {forward}`TauCeti.exists_equiv_linearEquiv_of_directSum` is that
+application. -/
 theorem exists_iSupIndep_linearEquiv_of_directSum (e : M ≃ₗ[A] ⨁ i, N i) :
     ∃ P : ι → Submodule A M, iSupIndep P ∧ ⨆ i, P i = ⊤ ∧ ∀ i, Nonempty (N i ≃ₗ[A] P i) := by
   classical
@@ -127,8 +135,8 @@ theorem exists_iSupIndep_linearEquiv_of_directSum (e : M ≃ₗ[A] ⨁ i, N i) :
   · exact (LinearEquiv.ofInjective (lof A ι N i) DFinsupp.single_injective).trans
       (Submodule.equivMapOfInjective _ e.symm.injective _)
 
-/-- **An indecomposable direct sum has a single summand**: a module isomorphic to `⨁ i, N i` that is
-indecomposable is isomorphic to one of the `N i`, namely to the unique nonzero summand. -/
+/-- *An indecomposable direct sum has a single summand*: a module isomorphic to $`\bigoplus i, N i`
+that is indecomposable is isomorphic to one of the $`N(i)`, namely to the unique nonzero summand. -/
 theorem IsIndecomposableModule.exists_nonempty_linearEquiv_of_directSum
     (h : IsIndecomposableModule A M) (e : M ≃ₗ[A] ⨁ i, N i) :
     ∃ i, Nonempty (M ≃ₗ[A] N i) := by
@@ -149,14 +157,14 @@ end Transport
 
 variable {A : Type u} [Ring A] {M : Type v} [AddCommGroup M] [Module A M]
 
-/-- **Existence of an indecomposable decomposition**, externally: an Artinian module — in
+/-- *Existence of an indecomposable decomposition*, externally: an Artinian module — in
 particular one of finite length — is isomorphic to the direct sum of a finite family of
 indecomposable modules.
 
-The summands are produced as submodules of `M`, by
-`TauCeti.exists_isInternal_isIndecomposableModule`; the point of this form is that the conclusion
-is a linear equivalence with a direct sum, which is what
-`TauCeti.exists_equiv_linearEquiv_of_directSum` consumes. -/
+The summands are produced as submodules of {lean}`M`, by
+{name}`TauCeti.exists_isInternal_isIndecomposableModule`; the point of this form is that the
+conclusion is a linear equivalence with a direct sum, which is what
+{forward}`TauCeti.exists_equiv_linearEquiv_of_directSum` consumes. -/
 theorem exists_linearEquiv_directSum_isIndecomposableModule [IsArtinian A M] :
     ∃ s : Finset (Submodule A M), (∀ N ∈ s, IsIndecomposableModule A N) ∧
       Nonempty (M ≃ₗ[A] ⨁ N : s, (N : Submodule A M)) := by
@@ -167,13 +175,14 @@ variable {ι : Type w} {κ : Type x}
 variable {N : ι → Type y} [∀ i, AddCommGroup (N i)] [∀ i, Module A (N i)]
 variable {Q : κ → Type z} [∀ j, AddCommGroup (Q j)] [∀ j, Module A (Q j)]
 
-/-- **The Krull-Schmidt theorem for external direct sums**, in Azumaya's generality: if a module is
+/-- *The Krull-Schmidt theorem for external direct sums*, in Azumaya's generality: if a module is
 isomorphic to a direct sum of modules with local endomorphism rings, and also to a finite direct
 sum of indecomposable modules, then the two families are matched by a bijection of their
 index sets under which corresponding summands are isomorphic.
 
-No finiteness hypothesis on `M` is needed; for a module of finite length Fitting's lemma supplies
-the locality hypothesis, which is `TauCeti.exists_equiv_linearEquiv_of_directSum` below. -/
+No finiteness hypothesis on {lean}`M` is needed; for a module of finite length Fitting's lemma
+supplies the locality hypothesis, which is {forward}`TauCeti.exists_equiv_linearEquiv_of_directSum`
+below. -/
 theorem exists_equiv_linearEquiv_of_directSum_of_isLocalRing_end
     [Finite κ]
     (eN : M ≃ₗ[A] ⨁ i, N i) (eQ : M ≃ₗ[A] ⨁ j, Q j)
@@ -187,12 +196,12 @@ theorem exists_equiv_linearEquiv_of_directSum_of_isLocalRing_end
     (fun j ↦ (hQ j).of_linearEquiv (hRe j).some)
   exact ⟨e, fun i ↦ ⟨(hPe i).some ≪≫ₗ (he i).some ≪≫ₗ (hRe (e i)).some.symm⟩⟩
 
-/-- **The Krull-Schmidt theorem for two abstract families of summands**: a direct sum of modules
+/-- *The Krull-Schmidt theorem for two abstract families of summands*: a direct sum of modules
 with local endomorphism rings that is isomorphic to a finite direct sum of indecomposable modules
 has its summands matched by a bijection of the index sets, corresponding summands being isomorphic.
 
-This is `TauCeti.exists_equiv_linearEquiv_of_directSum_of_isLocalRing_end` with the ambient module
-taken to be the first direct sum; it is the form to use when no ambient module is in play. -/
+This is {name}`TauCeti.exists_equiv_linearEquiv_of_directSum_of_isLocalRing_end` with the ambient
+module taken to be the first direct sum; it is the form to use when no ambient module is in play. -/
 theorem exists_equiv_linearEquiv_of_directSumEquiv [Finite κ]
     (e : (⨁ i, N i) ≃ₗ[A] ⨁ j, Q j)
     (hN : ∀ i, IsLocalRing (Module.End A (N i)))
@@ -200,13 +209,13 @@ theorem exists_equiv_linearEquiv_of_directSumEquiv [Finite κ]
     ∃ f : ι ≃ κ, ∀ i, Nonempty (N i ≃ₗ[A] Q (f i)) :=
   exists_equiv_linearEquiv_of_directSum_of_isLocalRing_end (LinearEquiv.refl A _) e hN hQ
 
-/-- **The Krull-Schmidt theorem for external direct sums.** Two decompositions of a module of finite
+/-- *The Krull-Schmidt theorem for external direct sums.* Two decompositions of a module of finite
 length as a direct sum of indecomposable modules are matched by a bijection of their index sets
 under which corresponding summands are isomorphic.
 
-`TauCeti.exists_linearEquiv_directSum_isIndecomposableModule` supplies such a decomposition, and
-`TauCeti.exists_equiv_linearEquiv_of_iSupIndep` is the same statement for families of submodules of
-`M`. Neither theorem requires finiteness instances on the index types. -/
+{name}`TauCeti.exists_linearEquiv_directSum_isIndecomposableModule` supplies such a decomposition,
+and {name}`TauCeti.exists_equiv_linearEquiv_of_iSupIndep` is the same statement for families of
+submodules of {lean}`M`. Neither theorem requires finiteness instances on the index types. -/
 theorem exists_equiv_linearEquiv_of_directSum [IsNoetherian A M] [IsArtinian A M]
     (eN : M ≃ₗ[A] ⨁ i, N i) (eQ : M ≃ₗ[A] ⨁ j, Q j)
     (hN : ∀ i, IsIndecomposableModule A (N i))
@@ -230,9 +239,9 @@ theorem card_eq_card_of_directSum [IsNoetherian A M] [IsArtinian A M]
 
 end TauCeti
 
-/-- The isomorphism equivalence relation on the disjoint union `ι ⊕ κ` of two indexed families of
-`A`-modules `F` and `G` (possibly in different universes): two indices are related when their
-corresponding modules are `A`-linearly equivalent. -/
+/-- The isomorphism equivalence relation on the disjoint union $`\iota \oplus \kappa` of two indexed
+families of {lean}`A`-modules {lean}`F` and {lean}`G` (possibly in different universes): two indices
+are related when their corresponding modules are {lean}`A`-linearly equivalent. -/
 def Module.sumIsoSetoid (A : Type*) [Semiring A] {ι κ : Type*} (F : ι → Type*) (G : κ → Type*)
     [∀ i, AddCommMonoid (F i)] [∀ i, Module A (F i)]
     [∀ j, AddCommMonoid (G j)] [∀ j, Module A (G j)] : Setoid (ι ⊕ κ) where
@@ -254,25 +263,25 @@ variable (A : Type*) [Semiring A] {ι κ : Type*} (F : ι → Type*) (G : κ →
   [∀ i, AddCommMonoid (F i)] [∀ i, Module A (F i)]
   [∀ j, AddCommMonoid (G j)] [∀ j, Module A (G j)]
 
-/-- Evaluation of `Module.sumIsoSetoid` on two left indices. -/
+/-- Evaluation of {name}`Module.sumIsoSetoid` on two left indices. -/
 @[simp]
 theorem Module.sumIsoSetoid_inl_inl (i i' : ι) :
     (Module.sumIsoSetoid A F G) (.inl i) (.inl i') ↔ Nonempty (F i ≃ₗ[A] F i') :=
   Iff.rfl
 
-/-- Evaluation of `Module.sumIsoSetoid` on a left and a right index. -/
+/-- Evaluation of {name}`Module.sumIsoSetoid` on a left and a right index. -/
 @[simp]
 theorem Module.sumIsoSetoid_inl_inr (i : ι) (j : κ) :
     (Module.sumIsoSetoid A F G) (.inl i) (.inr j) ↔ Nonempty (F i ≃ₗ[A] G j) :=
   Iff.rfl
 
-/-- Evaluation of `Module.sumIsoSetoid` on a right and a left index. -/
+/-- Evaluation of {name}`Module.sumIsoSetoid` on a right and a left index. -/
 @[simp]
 theorem Module.sumIsoSetoid_inr_inl (j : κ) (i : ι) :
     (Module.sumIsoSetoid A F G) (.inr j) (.inl i) ↔ Nonempty (G j ≃ₗ[A] F i) :=
   Iff.rfl
 
-/-- Evaluation of `Module.sumIsoSetoid` on two right indices. -/
+/-- Evaluation of {name}`Module.sumIsoSetoid` on two right indices. -/
 @[simp]
 theorem Module.sumIsoSetoid_inr_inr (j j' : κ) :
     (Module.sumIsoSetoid A F G) (.inr j) (.inr j') ↔ Nonempty (G j ≃ₗ[A] G j') :=
@@ -284,8 +293,8 @@ namespace LinearEquiv
 
 open TauCeti
 
-/-- **Krull-Schmidt cancellation of a finite nonempty power**: if `M` has finite length and
-`(ι → M) ≃ₗ[A] (ι → N)` for a finite nonempty index type `ι`, then `M ≃ₗ[A] N`. -/
+/-- *Krull-Schmidt cancellation of a finite nonempty power*: if {lean}`M` has finite length and
+{lean}`(ι → M) ≃ₗ[A] (ι → N)` for a finite nonempty index type {lean}`ι`, then {lean}`M ≃ₗ[A] N`. -/
 theorem nonempty_linearEquiv_of_fun_linearEquiv {A M N ι : Type*} [Ring A]
     [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N]
     [IsNoetherian A M] [IsArtinian A M]

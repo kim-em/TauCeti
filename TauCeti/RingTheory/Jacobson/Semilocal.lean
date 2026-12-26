@@ -12,42 +12,48 @@ public import TauCeti.RingTheory.LocalRing.Residue
 import TauCeti.RingTheory.Ideal.GoingUp
 import TauCeti.RingTheory.Ideal.Quotient.Semilocal
 import TauCeti.RingTheory.Jacobson.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semilocal rings
 
-A possibly noncommutative ring `R` is **semilocal** when its quotient `R ⧸ Ring.jacobson R` by the
-Jacobson radical is a semisimple ring. For commutative rings this agrees with having finitely many
-maximal ideals (`TauCeti.isSemilocalRing_iff_finite_maximalSpectrum`), but in general a semilocal
-ring, such as a matrix ring over an infinite field, may have infinitely many maximal left ideals.
+A possibly noncommutative ring $`R` is *semilocal* when its quotient
+$`R / \operatorname{jacobson}(R)` by the Jacobson radical is a semisimple ring. For commutative
+rings this agrees with having finitely many maximal ideals
+({forward}`TauCeti.isSemilocalRing_iff_finite_maximalSpectrum`), but in general a semilocal ring,
+such as a matrix ring over an infinite field, may have infinitely many maximal left ideals.
 
 Semilocality is the ring-theoretic half of left perfectness: a left perfect ring is a semilocal ring
 whose Jacobson radical is left T-nilpotent. It is also the condition imposed on every endomorphism
-ring in a semilocal preadditive category, `TauCeti.IsSemilocalCategory`.
+ring in a semilocal preadditive category,
+{name (scope := "TauCeti.CategoryTheory.Preadditive.Semilocal")}`TauCeti.IsSemilocalCategory`.
 
 ## Main definitions
 
-* `TauCeti.IsSemilocalRing R`: the radical quotient `R ⧸ Ring.jacobson R` is semisimple.
+* {forward}`TauCeti.IsSemilocalRing` $`R`: the radical quotient $`R / \operatorname{jacobson}(R)` is
+  semisimple.
 
 ## Main results
 
-* `RingHom.map_jacobson_of_surjective`: the radical of a surjective image of a semilocal ring is
-  the image of the radical.
-* `RingHom.isSemilocalRing_of_surjective`: the image of a semilocal ring under a surjective ring
-  homomorphism is semilocal.
-* `TauCeti.IsSemilocalRing.of_surjective_of_ker_le_jacobson`: conversely, a ring is semilocal when
-  it maps onto a semilocal ring with kernel inside its Jacobson radical.
-* `TauCeti.isSemilocalRing_mulOpposite_iff`: semilocality is left-right symmetric.
-* `TauCeti.jacobson_le_iff_isMaximal_of_isIntegral`: in an integral algebra over a semilocal
-  commutative ring, the primes containing the Jacobson radical are the maximal ideals.
-* `TauCeti.isSemilocalRing_iff_finite_maximalSpectrum`: a commutative ring is semilocal iff it has
-  finitely many maximal ideals.
+* {forward}`RingHom.map_jacobson_of_surjective`: the radical of a surjective image of a semilocal
+  ring is the image of the radical.
+* {forward}`RingHom.isSemilocalRing_of_surjective`: the image of a semilocal ring under a surjective
+  ring homomorphism is semilocal.
+* {forward}`TauCeti.IsSemilocalRing.of_surjective_of_ker_le_jacobson`: conversely, a ring is
+  semilocal when it maps onto a semilocal ring with kernel inside its Jacobson radical.
+* {forward}`TauCeti.isSemilocalRing_mulOpposite_iff`: semilocality is left-right symmetric.
+* {forward}`TauCeti.jacobson_le_iff_isMaximal_of_isIntegral`: in an integral algebra over a
+  semilocal commutative ring, the primes containing the Jacobson radical are the maximal ideals.
+* {forward}`TauCeti.isSemilocalRing_iff_finite_maximalSpectrum`: a commutative ring is semilocal iff
+  it has finitely many maximal ideals.
 * Instances: semiperfect rings (in particular semiprimary, Artinian and semisimple rings) and local
   rings are semilocal.
 
 ## References
 
-* T. Y. Lam, *A First Course in Noncommutative Rings*, 2nd ed., Definition (20.1), Propositions
+* T. Y. Lam, _A First Course in Noncommutative Rings_, 2nd ed., Definition (20.1), Propositions
   (20.2) and (20.7), and Examples (20.3).
 -/
 
@@ -57,7 +63,7 @@ namespace TauCeti
 
 universe u v
 
-/-- A ring is **semilocal** if its quotient by the Jacobson radical is a semisimple ring. -/
+/-- A ring is *semilocal* if its quotient by the Jacobson radical is a semisimple ring. -/
 @[mk_iff]
 class IsSemilocalRing (R : Type u) [Ring R] : Prop where
   /-- The radical quotient of a semilocal ring is a semisimple ring. -/
@@ -67,7 +73,7 @@ attribute [instance] IsSemilocalRing.isSemisimpleRing
 
 variable {R : Type u} {S : Type v} [Ring R] [Ring S]
 
-/-- **A surjective image of a semilocal ring is semilocal** (Lam, Proposition (20.7)). -/
+/-- *A surjective image of a semilocal ring is semilocal* (Lam, Proposition (20.7)). -/
 theorem _root_.RingHom.isSemilocalRing_of_surjective [IsSemilocalRing R] (f : R →+* S)
     (hf : Function.Surjective f) : IsSemilocalRing S := by
   have : RingHomSurjective f := ⟨hf⟩
@@ -76,8 +82,8 @@ theorem _root_.RingHom.isSemilocalRing_of_surjective [IsSemilocalRing R] (f : R 
   exact ⟨(Ideal.quotientMap (Ring.jacobson S) f
     (Ring.le_comap_jacobson f)).isSemisimpleRing_of_surjective (Ideal.quotientMap_surjective hf)⟩
 
-/-- **The Jacobson radical of a surjective image of a semilocal ring is the image of its
-Jacobson radical.** -/
+/-- *The Jacobson radical of a surjective image of a semilocal ring is the image of its
+Jacobson radical.* -/
 theorem _root_.RingHom.map_jacobson_of_surjective [IsSemilocalRing R] (f : R →+* S)
     (hf : Function.Surjective f) : (Ring.jacobson R).map f = Ring.jacobson S := by
   have : RingHomSurjective f := ⟨hf⟩
@@ -90,9 +96,10 @@ theorem _root_.RingHom.map_jacobson_of_surjective [IsSemilocalRing R] (f : R →
       (Ideal.quotientMap_surjective hf)
   exact Ring.jacobson_le_of_eq_bot (IsSemisimpleRing.jacobson_eq_bot _)
 
-/-- **Semilocality lifts along a surjection with radical kernel.** If `f : R →+* S` is surjective,
-its kernel lies in the Jacobson radical of `R` and `S` is semilocal, then `R` is semilocal: its
-radical quotient is that of `S` (`RingHom.quotientJacobsonEquivOfSurjective`). -/
+/-- *Semilocality lifts along a surjection with radical kernel.* If {lean}`f : R →+* S` is
+surjective, its kernel lies in the Jacobson radical of {lean}`R` and {lean}`S` is semilocal, then
+{lean}`R` is semilocal: its radical quotient is that of {lean}`S`
+({name}`RingHom.quotientJacobsonEquivOfSurjective`). -/
 theorem IsSemilocalRing.of_surjective_of_ker_le_jacobson [IsSemilocalRing S] (f : R →+* S)
     (hf : Function.Surjective f) (h : RingHom.ker f ≤ Ring.jacobson R) : IsSemilocalRing R :=
   ⟨(f.quotientJacobsonEquivOfSurjective hf h).symm.isSemisimpleRing⟩
@@ -107,7 +114,7 @@ theorem _root_.RingEquiv.isSemilocalRing_iff (e : R ≃+* S) :
   ⟨fun _ ↦ e.isSemilocalRing, fun _ ↦ e.symm.isSemilocalRing⟩
 
 variable (R) in
-/-- **Semilocality is left-right symmetric**: `Rᵐᵒᵖ` is semilocal iff `R` is. -/
+/-- *Semilocality is left-right symmetric*: $`R^{mop}` is semilocal iff {lean}`R` is. -/
 @[simp]
 theorem isSemilocalRing_mulOpposite_iff : IsSemilocalRing Rᵐᵒᵖ ↔ IsSemilocalRing R := by
   rw [isSemilocalRing_iff, isSemilocalRing_iff,
@@ -117,12 +124,12 @@ theorem isSemilocalRing_mulOpposite_iff : IsSemilocalRing Rᵐᵒᵖ ↔ IsSemil
 instance IsSemilocalRing.mulOpposite [IsSemilocalRing R] : IsSemilocalRing Rᵐᵒᵖ :=
   (isSemilocalRing_mulOpposite_iff R).mpr ‹_›
 
-/-- **A semiperfect ring is semilocal**; in particular semiprimary, Artinian and semisimple rings
+/-- *A semiperfect ring is semilocal*; in particular semiprimary, Artinian and semisimple rings
 are semilocal (Lam, Examples (20.3)). -/
 instance IsSemilocalRing.of_isSemiperfectRing [IsSemiperfectRing R] : IsSemilocalRing R :=
   ⟨inferInstance⟩
 
-/-- **A local ring is semilocal** (Lam, Examples (20.3)): its radical quotient is a division
+/-- *A local ring is semilocal* (Lam, Examples (20.3)): its radical quotient is a division
 ring. -/
 instance IsSemilocalRing.of_isLocalRing [IsLocalRing R] : IsSemilocalRing R :=
   ⟨inferInstance⟩
@@ -141,9 +148,9 @@ theorem jacobson_le_iff_isMaximal_of_isPrime (R : Type u) [CommRing R] [IsSemilo
   rw [← Ideal.comap_map_mk h]
   exact Ideal.comap_isMaximal_of_surjective q Ideal.Quotient.mk_surjective (H := hmaximal)
 
-/-- In an integral algebra `S` over a semilocal commutative ring `R`, a prime ideal contains the
-Jacobson radical exactly when it is maximal. For `S = R` this is
-`TauCeti.jacobson_le_iff_isMaximal_of_isPrime`; `S` itself need not be semilocal. -/
+/-- In an integral algebra {lean}`S` over a semilocal commutative ring {lean}`R`, a prime ideal
+contains the Jacobson radical exactly when it is maximal. For $`S = R` this is
+{name}`TauCeti.jacobson_le_iff_isMaximal_of_isPrime`; {lean}`S` itself need not be semilocal. -/
 theorem jacobson_le_iff_isMaximal_of_isIntegral (R : Type u) {S : Type v} [CommRing R] [CommRing S]
     [Algebra R S] [IsSemilocalRing R] [Algebra.IsIntegral R S] (Q : Ideal S) [Q.IsPrime] :
     Ring.jacobson S ≤ Q ↔ Q.IsMaximal := by
@@ -152,9 +159,9 @@ theorem jacobson_le_iff_isMaximal_of_isIntegral (R : Type u) {S : Type v} [CommR
     ((jacobson_le_iff_isMaximal_of_isPrime R _).mp fun r hr ↦
       h (Ideal.map_le_ringJacobson_of_isIntegral le_rfl (Ideal.mem_map_of_mem _ hr)))
 
-/-- **A commutative ring is semilocal exactly when it has finitely many maximal ideals** (Lam,
-Proposition (20.2)), matching the convention `Finite (MaximalSpectrum R)` of commutative algebra
-used by Mathlib. -/
+/-- *A commutative ring is semilocal exactly when it has finitely many maximal ideals* (Lam,
+Proposition (20.2)), matching the convention {lean}`Finite (MaximalSpectrum R)` of commutative
+algebra used by Mathlib. -/
 theorem isSemilocalRing_iff_finite_maximalSpectrum (R : Type u) [CommRing R] :
     IsSemilocalRing R ↔ Finite (MaximalSpectrum R) := by
   have hJ : Ring.jacobson R = ⨅ I : MaximalSpectrum R, I.asIdeal := by

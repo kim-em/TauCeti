@@ -28,7 +28,7 @@ set_option doc.verso true
 # Free actions of finite groups on rings
 
 Let a finite group $`G` act on a commutative $`R`-algebra $`A` by $`R`-algebra automorphisms, and
-suppose that $`R` is the ring of invariants (`Algebra.IsInvariant R A G`), for instance $`R = A^G`.
+suppose that $`R` is the ring of invariants ({name}`Algebra.IsInvariant`), for instance $`R = A^G`.
 The action of $`G` on $`\operatorname{Spec} A` is *free* when no $`g \ne 1` fixes a geometric point.
 The fixed locus of $`g` is the closed subscheme cut out by the elements $`g \cdot a - a`, so
 freeness says that for every $`g \ne 1` these elements generate the unit ideal of $`A`.

@@ -8,13 +8,16 @@ module
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 public import TauCeti.RingTheory.Ideal.AssociatedGraded
 
+set_option doc.verso true
+
 /-!
 # The associated graded ring of a local ring over its residue field
 
-For a commutative local ring `(R, 𝔪, κ)`, the associated graded ring `gr_𝔪 R = ⨁ ν, 𝔪ᵛ ⧸ 𝔪ᵛ⁺¹`
-is an algebra over `R ⧸ 𝔪` through its degree-zero part. This file transports that structure to
-the residue field `κ = IsLocalRing.ResidueField R`, so that `gr_𝔪 R` is a `κ`-algebra with `R`
-acting through `κ`.
+For a commutative local ring $`(R, \mathfrak{m}, \kappa)`, the associated graded ring
+$`gr_{\mathfrak{m}} R = \bigoplus \nu, \mathfrak{m}^v / \mathfrak{m}^{v+1}` is an algebra over
+$`R / \mathfrak{m}` through its degree-zero part. This file transports that structure to the residue
+field $`\kappa` = {name}`IsLocalRing.ResidueField` of $`R`, so that $`gr_{\mathfrak{m}} R` is a
+$`\kappa`-algebra with $`R` acting through $`\kappa`.
 -/
 
 public section

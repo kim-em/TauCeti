@@ -14,32 +14,41 @@ public import TauCeti.LinearAlgebra.ExteriorPower.WedgePairing
 public import TauCeti.LinearAlgebra.Pi
 public import TauCeti.RingTheory.KoszulComplex.Basic
 import TauCeti.Algebra.Homology.ComplexShape.Signs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Koszul complex of a direct sum
 
-For linear functionals `φ : M → R` and `ψ : N → R`, the Koszul complex of `φ.coprod ψ` on `M × N`
-is the tensor product of the Koszul complexes of `φ` and `ψ`:
-`K(φ) ⊗ K(ψ) ≅ K(φ.coprod ψ)`. The tensor product is Mathlib's monoidal structure on chain
-complexes, with the sign convention `d (a ⊗ b) = d a ⊗ b + (-1) ^ p a ⊗ d b` for `a` of degree `p`.
-For finite sequences this says that the Koszul complex of a concatenated sequence is the tensor
-product of the Koszul complexes of its two parts, `K(x, y) ≅ K(x) ⊗ K(y)`, which reduces questions
-about Koszul complexes of long sequences to one element at a time.
+For linear functionals $`\varphi : M \to R` and $`\psi : N \to R`, the Koszul complex of
+{name}`LinearMap.coprod` φ ψ on $`M \times N` is the tensor product of the Koszul complexes of
+$`\varphi` and $`\psi`: $`K(\varphi) \otimes K(\psi) \cong K(\operatorname{coprod}(\varphi, \psi))`.
+The tensor product is Mathlib's monoidal structure on chain complexes, with the sign convention
+$`d (a \otimes b) = d a \otimes b + (-1)^p a \otimes d b` for $`a` of degree $`p`. For finite
+sequences this says that the Koszul complex of a concatenated sequence is the tensor product of the
+Koszul complexes of its two parts, $`K(x, y) \cong K(x) \otimes K(y)`, which reduces questions about
+Koszul complexes of long sequences to one element at a time.
 
-In degree `n` the isomorphism is `⊕_{p + q = n} ⋀ᵖ M ⊗ ⋀^q N ≅ ⋀ⁿ (M × N)`, `a ⊗ b ↦ a ∧ b`, the
-degree-`n` part of Mathlib's algebra isomorphism `ExteriorAlgebra.prodEquivTensor` between
-`⋀ (M × N)` and the graded tensor product of `⋀ M` and `⋀ N`. That it commutes with the
-differentials is the graded Leibniz rule `CliffordAlgebra.contractLeft_mul` for contraction.
+In degree $`n` the isomorphism is
+$`\bigoplus_{p + q = n} \bigwedge^p M \otimes \bigwedge^q N \cong \bigwedge^n (M \times N)`,
+$`a \otimes b \mapsto a \land b`, the degree-$`n` part of Mathlib's algebra isomorphism
+{name}`ExteriorAlgebra.prodEquivTensor` between $`\bigwedge (M \times N)` and the graded tensor
+product of $`\bigwedge M` and $`\bigwedge N`. That it commutes with the differentials is the graded
+Leibniz rule {name}`CliffordAlgebra.contractLeft_mul` for contraction.
 
-The modules are taken in the universe of the ring, where Mathlib's `ModuleCat` is monoidal.
+The modules are taken in the universe of the ring, where Mathlib's {name}`ModuleCat` is monoidal.
 
 ## Main declarations
 
-* `TauCeti.koszulComplex.tensorIso`: the isomorphism `K(φ) ⊗ K(ψ) ≅ K(φ.coprod ψ)`, with
-  `TauCeti.koszulComplex.subtype_tensorIso_hom_f_ιTensorObj_tmul` computing it on `a ⊗ b`.
-* `TauCeti.koszulComplex.tensorIsoAppend`: for finite sequences `x` and `y`,
-  `K(x) ⊗ K(y) ≅ K(x, y)` with `(x, y) = Fin.append x y`, with
-  `TauCeti.koszulComplex.subtype_tensorIsoAppend_hom_f_ιTensorObj_tmul` computing it on `a ⊗ b`.
+* {forward}`TauCeti.koszulComplex.tensorIso`: the isomorphism
+  $`K(\varphi) \otimes K(\psi) \cong K(\operatorname{coprod}(\varphi, \psi))`, with
+  {forward}`TauCeti.koszulComplex.subtype_tensorIso_hom_f_ιTensorObj_tmul` computing it on
+  $`a \otimes b`.
+* {forward}`TauCeti.koszulComplex.tensorIsoAppend`: for finite sequences $`x` and $`y`,
+  $`K(x) \otimes K(y) \cong K(x, y)` with $`(x, y)` being {name}`Fin.append` of $`x` and $`y`, with
+  {forward}`TauCeti.koszulComplex.subtype_tensorIsoAppend_hom_f_ιTensorObj_tmul` computing it on
+  $`a \otimes b`.
 
 ## References
 
@@ -70,7 +79,7 @@ variable {R : Type u} [CommRing R] {M N : Type u} [AddCommGroup M] [Module R M]
 
 variable (φ : Module.Dual R M) (ψ : Module.Dual R N)
 
-/-- The graded Leibniz rule for the Koszul differential of `φ.coprod ψ` on a wedge product. -/
+/-- The graded Leibniz rule for the Koszul differential of {lean}`φ.coprod ψ` on a wedge product. -/
 private theorem coe_koszulDifferential_wedgeTensor_tmul (p q n : ℕ) (h : p + q = n + 1)
     (a : ⋀[R]^p M) (b : ⋀[R]^q N) :
     (koszulDifferential (φ.coprod ψ) n (wedgeTensor R M N p q (n + 1) h (a ⊗ₜ b)) :
@@ -90,7 +99,7 @@ private theorem coe_koszulDifferential_wedgeTensor_tmul (p q n : ℕ) (h : p + q
     LinearMap.coprod_inr, TauCeti.ExteriorAlgebra.involute_of_mem_exteriorPower ha,
     smul_mul_assoc]
 
-/-- The comparison map in degree `n`. -/
+/-- The comparison map in degree {lean}`n`. -/
 private def toKoszul (n : ℕ) :
     (koszulComplex φ ⊗ koszulComplex ψ).X n ⟶ (koszulComplex (φ.coprod ψ)).X n :=
   mapBifunctorDesc fun p q h ↦ ModuleCat.ofHom (wedgeTensor R M N p q n h)
@@ -103,14 +112,14 @@ private theorem toKoszul_ιTensorObj_apply (p q n : ℕ) (h : p + q = n)
     (F := curriedTensor (ModuleCat.{u} R)) (c := ComplexShape.down ℕ)
     (fun p q h ↦ ModuleCat.ofHom (wedgeTensor R M N p q n h)) p q h).hom z)
 
-/-- The inverse comparison map in degree `n`, as a linear map. -/
+/-- The inverse comparison map in degree {lean}`n`, as a linear map. -/
 private def fromKoszulLinear (n : ℕ) :
     ⋀[R]^n (M × N) →ₗ[R] (koszulComplex φ ⊗ koszulComplex ψ).X n :=
   ∑ i : Fin (n + 1),
     (ιTensorObj (koszulComplex φ) (koszulComplex ψ) i (n - i) n (by omega)).hom ∘ₗ
       DirectSum.component R _ _ i ∘ₗ (prodEquivTensor R M N n).toLinearMap
 
-/-- The inverse comparison map in degree `n`. -/
+/-- The inverse comparison map in degree {lean}`n`. -/
 private def fromKoszul (n : ℕ) :
     (koszulComplex (φ.coprod ψ)).X n ⟶ (koszulComplex φ ⊗ koszulComplex ψ).X n :=
   ModuleCat.ofHom (fromKoszulLinear φ ψ n)
@@ -153,8 +162,8 @@ private theorem toKoszul_fromKoszul (n : ℕ) (x : ⋀[R]^n (M × N)) :
   rw [← map_sum]
   simp only [DirectSum.lof_eq_of, DirectSum.sum_univ_of, LinearEquiv.symm_apply_apply]
 
-/-- Morphisms out of a summand `⋀ᵖ M ⊗ ⋀^q N` of `K(φ) ⊗ K(ψ)` agree once they agree on pure
-tensors. -/
+/-- Morphisms out of a summand $`\bigwedge^p M \otimes \bigwedge^q N` of
+$`K(\varphi) \otimes K(\psi)` agree once they agree on pure tensors. -/
 private theorem summand_hom_ext {p q : ℕ} {Y : ModuleCat.{u} R}
     {f g : (koszulComplex φ).X p ⊗ (koszulComplex ψ).X q ⟶ Y}
     (h : ∀ (a : ⋀[R]^p M) (b : ⋀[R]^q N),
@@ -162,7 +171,8 @@ private theorem summand_hom_ext {p q : ℕ} {Y : ModuleCat.{u} R}
     f = g :=
   ModuleCat.MonoidalCategory.tensor_ext h
 
-/-- Morphisms out of `(K(φ) ⊗ K(ψ))ₙ` agree once they agree on pure tensors of every summand. -/
+/-- Morphisms out of $`(K(\varphi) \otimes K(\psi))_n` agree once they agree on pure tensors of
+every summand. -/
 private theorem tensor_hom_ext {n : ℕ} {Y : ModuleCat.{u} R}
     {f g : (koszulComplex φ ⊗ koszulComplex ψ).X n ⟶ Y}
     (h : ∀ (p q : ℕ) (hpq : p + q = n) (a : ⋀[R]^p M) (b : ⋀[R]^q N),
@@ -173,7 +183,7 @@ private theorem tensor_hom_ext {n : ℕ} {Y : ModuleCat.{u} R}
     f = g :=
   mapBifunctor.hom_ext fun p q hpq ↦ summand_hom_ext φ ψ fun a b ↦ h p q hpq a b
 
-/-- The comparison in degree `n` is an isomorphism. -/
+/-- The comparison in degree {lean}`n` is an isomorphism. -/
 private def degreeIso (n : ℕ) :
     (koszulComplex φ ⊗ koszulComplex ψ).X n ≅ (koszulComplex (φ.coprod ψ)).X n where
   hom := toKoszul φ ψ n
@@ -299,18 +309,20 @@ private theorem toKoszul_comm (n : ℕ) :
           (congrArg (_ • ·) (whiskerLeft_d_ιTensorObj_toKoszul_tmul φ ψ (r + 1) s n _ a b))).symm)
 
 
-/-- **The Koszul complex of a direct sum is the tensor product of Koszul complexes**:
-`K(φ) ⊗ K(ψ) ≅ K(φ.coprod ψ)` for linear functionals `φ` on `M` and `ψ` on `N`. In degree `n` it
-sends `a ⊗ b ∈ ⋀ᵖ M ⊗ ⋀^q N`, for `p + q = n`, to `a ∧ b ∈ ⋀ⁿ (M × N)`, see
-`subtype_tensorIso_hom_f_ιTensorObj_tmul`; the tensor product carries the differential
-`d (a ⊗ b) = d a ⊗ b + (-1) ^ p a ⊗ d b`. -/
+/-- *The Koszul complex of a direct sum is the tensor product of Koszul complexes*:
+$`K(\varphi) \otimes K(\psi) \cong K(\operatorname{coprod}(\varphi, \psi))` for linear functionals
+{lean}`φ` on {lean}`M` and {lean}`ψ` on {lean}`N`. In degree $`n` it sends
+$`a \otimes b \in \bigwedge^p M \otimes \bigwedge^q N`, for $`p + q = n`, to
+$`a \land b \in \bigwedge^n (M \times N)`, see {forward}`subtype_tensorIso_hom_f_ιTensorObj_tmul`;
+the tensor product carries the differential
+$`d (a \otimes b) = d a \otimes b + (-1)^p a \otimes d b`. -/
 def tensorIso : koszulComplex φ ⊗ koszulComplex ψ ≅ koszulComplex (φ.coprod ψ) :=
   Hom.isoOfComponents (degreeIso φ ψ) <| by
     rintro _ n rfl
     exact toKoszul_comm φ ψ n
 
-/-- `tensorIso φ ψ` sends `a ⊗ b ∈ ⋀ᵖ M ⊗ ⋀^q N` to the wedge product `a ∧ b` of the images of
-`a` and `b` in `⋀ (M × N)`. -/
+/-- {lean}`tensorIso φ ψ` sends $`a \otimes b \in \bigwedge^p M \otimes \bigwedge^q N` to the wedge
+product $`a \land b` of the images of {lean}`a` and {lean}`b` in $`\bigwedge (M \times N)`. -/
 theorem subtype_tensorIso_hom_f_ιTensorObj_tmul (p q n : ℕ) (h : p + q = n) (a : ⋀[R]^p M)
     (b : ⋀[R]^q N) :
     (⋀[R]^n (M × N)).subtype (((tensorIso φ ψ).hom.f n).hom
@@ -322,18 +334,20 @@ theorem subtype_tensorIso_hom_f_ιTensorObj_tmul (p q n : ℕ) (h : p + q = n) (
 
 section Sequence
 
-/-- **Koszul complexes of concatenated sequences**: for finite sequences `x = (x₁, …, xₘ)` and
-`y = (y₁, …, yₙ)` in `R`, `K(x) ⊗ K(y) ≅ K(x, y)`, where `K(x)` is the Koszul complex of the
-functional `v ↦ ∑ᵢ vᵢ xᵢ` on `Rᵐ` and `(x, y)` is the concatenation `Fin.append x y`. -/
+/-- *Koszul complexes of concatenated sequences*: for finite sequences $`x = (x_1, \ldots, x_m)` and
+$`y = (y_1, \ldots, y_n)` in {lean}`R`, $`K(x) \otimes K(y) \cong K(x, y)`, where $`K(x)` is the
+Koszul complex of the functional $`v \mapsto \sum_i v_i x_i` on $`R^m` and $`(x, y)` is the
+concatenation {lean}`Fin.append x y`. -/
 def tensorIsoAppend {m n : ℕ} (x : Fin m → R) (y : Fin n → R) :
     koszulComplex (Fintype.linearCombination R x) ⊗ koszulComplex (Fintype.linearCombination R y) ≅
       koszulComplex (Fintype.linearCombination R (Fin.append x y)) :=
   tensorIso _ _ ≪≫ (mapIso (LinearEquiv.piFinAppend R R m n)
     (LinearEquiv.coprod_linearCombination_comp_piFinAppend x y)).symm
 
-/-- `tensorIsoAppend x y` sends `a ⊗ b ∈ ⋀ᵖ Rᵐ ⊗ ⋀^q Rⁿ` to the wedge product `a ∧ b` of the images
-of `a` and `b` in `⋀ R^(m + n)`, where `Rᵐ` and `Rⁿ` are included in `R^(m + n)` as the first `m`
-and the last `n` coordinates. -/
+/-- {lean}`tensorIsoAppend x y` sends $`a \otimes b \in \bigwedge^p R^m \otimes \bigwedge^q R^n` to
+the wedge product $`a \land b` of the images of {lean}`a` and {lean}`b` in $`\bigwedge R^{m + n}`,
+where $`R^m` and $`R^n` are included in $`R^{m + n}` as the first {lean}`m` and the last {lean}`n`
+coordinates. -/
 @[simp]
 theorem subtype_tensorIsoAppend_hom_f_ιTensorObj_tmul {m n : ℕ} (x : Fin m → R) (y : Fin n → R)
     (p q k : ℕ) (h : p + q = k) (a : ⋀[R]^p (Fin m → R)) (b : ⋀[R]^q (Fin n → R)) :

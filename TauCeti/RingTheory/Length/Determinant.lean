@@ -17,54 +17,59 @@ import TauCeti.Algebra.Module.Torsion.Localization
 import TauCeti.LinearAlgebra.Dimension.Localization
 import TauCeti.LinearAlgebra.Matrix.Diagonal.Length
 import TauCeti.RingTheory.OrderOfVanishing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cokernel length and determinant
 
-Let `A` be a Noetherian domain of Krull dimension at most one, for example a principal ideal
-domain or a one-dimensional local ring of a variety. For a square matrix `ψ` over `A` with nonzero
-determinant, the cokernel of `ψ` on `Aⁿ` has length `ord_A (det ψ)`
-(`Matrix.length_quotient_range_mulVecLin_eq_ord_det`; Fulton, *Intersection Theory*,
-Appendix A.2, for free modules). Applied to a trace Gram matrix, this is the linear algebra input
-to the discriminant-length formula; applied to multiplication by an element of a finite free
-`A`-algebra, it computes the order of a norm.
+Let $`A` be a Noetherian domain of Krull dimension at most one, for example a principal ideal domain
+or a one-dimensional local ring of a variety. For a square matrix $`\psi` over $`A` with nonzero
+determinant, the cokernel of $`\psi` on $`A^n` has length $`\operatorname{ord}_A(\det \psi)`
+({forward}`Matrix.length_quotient_range_mulVecLin_eq_ord_det`; Fulton, _Intersection Theory_,
+Appendix A.2, for free modules). Applied to a trace Gram matrix, this is the linear algebra input to
+the discriminant-length formula; applied to multiplication by an element of a finite free
+$`A`-algebra, it computes the order of a norm.
 
-Both sides are additive in `ψ` (`TauCeti.length_quotient_range_comp` and `Ring.ord_mul`), and
-they agree on diagonal matrices (`Matrix.length_quotient_range_diagonal_mulVecLin`, which
-holds over any commutative ring) and on transvections. Since `A` need not have a Smith normal
-form, the comparison rests on a rigidity statement,
-`Matrix.eq_zero_of_map_mul_of_diagonal_of_transvection`: a function on nonsingular
-matrices over a domain `A` that is additive under products and vanishes on nonsingular diagonal
-matrices and on transvections vanishes identically. To prove it, extend the function to
-nonsingular matrices over the fraction field `K`, by evaluating at any integral multiple `sN` of
-`N` (the value does not depend on `s`, since it vanishes on scalars). Over `K` every nonsingular
-matrix is a product of transvections and a diagonal matrix, and a transvection with entry `x / t`
-is the conjugate of the one with entry `x` by a diagonal matrix.
+Both sides are additive in $`\psi` ({name}`TauCeti.length_quotient_range_comp` and
+{name}`Ring.ord_mul`), and they agree on diagonal matrices
+({name}`Matrix.length_quotient_range_diagonal_mulVecLin`, which holds over any commutative ring) and
+on transvections. Since $`A` need not have a Smith normal form, the comparison rests on a rigidity
+statement, {name}`Matrix.eq_zero_of_map_mul_of_diagonal_of_transvection`: a function on nonsingular
+matrices over a domain $`A` that is additive under products and vanishes on nonsingular diagonal
+matrices and on transvections vanishes identically. To prove it, extend the function to nonsingular
+matrices over the fraction field $`K`, by evaluating at any integral multiple $`sN` of $`N` (the
+value does not depend on $`s`, since it vanishes on scalars). Over $`K` every nonsingular matrix is
+a product of transvections and a diagonal matrix, and a transvection with entry $`x / t` is the
+conjugate of the one with entry $`x` by a diagonal matrix.
 
-For an endomorphism `f` of a finitely generated `A`-module `M` that need not be free, and that
-is injective on `K ⊗ M` (`K` the fraction field), the kernel of `f` need not vanish, and what the
-determinant of `f ⊗ K` measures is the difference `length (M ⧸ f(M)) - length (ker f)`, Fulton's
-order `e_A(f, M)`.
-`LinearMap.exists_length_quotient_range_eq_length_ker_add_and_ordFrac_det_baseChange_eq` computes
-it as the order of `det (f ⊗ K)`, both lengths being finite
-(`LinearMap.length_ker_ne_top_of_injective_baseChange`,
-`LinearMap.length_quotient_range_ne_top_of_injective_baseChange`). Over a discrete valuation ring
-the determinant lies in `A`, and the difference is its valuation `Ring.ord A d`
-(`LinearMap.exists_algebraMap_eq_det_baseChange_and_length_quotient_range_eq`). The proof passes
-from `f` to its action on the image `L` of `M` in `K ⊗ M`, a lattice to which
-`LinearMap.ordFrac_det_eq_coe_of_length_eq` applies; the kernel of `M → L` is the torsion of `M`,
-of finite length, and `TauCeti.length_quotient_range_eq_length_ker_add_of_comp_eq` gives
-`length (M ⧸ f(M)) = length (ker f) + length (L ⧸ (f ⊗ K)(L))`.
+For an endomorphism $`f` of a finitely generated $`A`-module $`M` that need not be free, and that is
+injective on $`K \otimes M` ($`K` the fraction field), the kernel of $`f` need not vanish, and what
+the determinant of $`f \otimes K` measures is the difference
+$`\operatorname{length}(M / f(M)) - \operatorname{length}(\ker f)`, Fulton's order $`e_A(f, M)`.
+{forward}`LinearMap.exists_length_quotient_range_eq_length_ker_add_and_ordFrac_det_baseChange_eq`
+computes it as the order of $`\det (f \otimes K)`, both lengths being finite
+({forward}`LinearMap.length_ker_ne_top_of_injective_baseChange`,
+{forward}`LinearMap.length_quotient_range_ne_top_of_injective_baseChange`). Over a discrete
+valuation ring the determinant lies in $`A`, and the difference is its valuation
+$`\operatorname{ord}_A(d)`
+({forward}`LinearMap.exists_algebraMap_eq_det_baseChange_and_length_quotient_range_eq`). The proof
+passes from $`f` to its action on the image $`L` of $`M` in $`K \otimes M`, a lattice to which
+{forward}`LinearMap.ordFrac_det_eq_coe_of_length_eq` applies; the kernel of $`M \to L` is the
+torsion of $`M`, of finite length, and
+{name}`TauCeti.length_quotient_range_eq_length_ker_add_of_comp_eq` gives
+$`\operatorname{length}(M / f(M)) = \operatorname{length}(\ker f) + \operatorname{length}(L / (f \otimes K)(L))`.
 
-Over a discrete valuation ring with fraction field `K`, a `K`-linear automorphism `g` of `V` whose
-determinant has valuation divisible by `dim V` can be rescaled by a nonzero scalar to an
+Over a discrete valuation ring with fraction field $`K`, a $`K`-linear automorphism $`g` of $`V`
+whose determinant has valuation divisible by $`\dim V` can be rescaled by a nonzero scalar to an
 automorphism whose determinant is a unit of the ring
-(`LinearEquiv.exists_det_smulOfUnit_mul_eq_algebraMap`).
+({forward}`LinearEquiv.exists_det_smulOfUnit_mul_eq_algebraMap`).
 
 ## References
 
-* W. Fulton, *Intersection Theory*, Appendix A.2.
-* J.-P. Serre, *Local Fields*, Chapter III, Section 3 (discriminants and differents).
+* W. Fulton, _Intersection Theory_, Appendix A.2.
+* J.-P. Serre, _Local Fields_, Chapter III, Section 3 (discriminants and differents).
 -/
 public section
 
@@ -80,7 +85,7 @@ variable [IsNoetherianRing A] [Ring.KrullDimLE 1 A]
 
 /-- Over a Noetherian domain of dimension at most one, a matrix with nonzero determinant has a
 cokernel of finite length: it is a quotient of the cokernel of multiplication by the determinant,
-since `ψ * adj ψ = det ψ • 1`. -/
+since $`\psi \cdot \operatorname{adj}(\psi) = \det \psi \cdot 1`. -/
 theorem _root_.Matrix.length_quotient_range_mulVecLin_ne_top {ψ : Matrix ι ι A}
     (hψ : ψ.det ≠ 0) :
     Module.length A ((ι → A) ⧸ LinearMap.range ψ.mulVecLin) ≠ ⊤ := by
@@ -94,9 +99,10 @@ theorem _root_.Matrix.length_quotient_range_mulVecLin_ne_top {ψ : Matrix ι ι 
   exact WithTop.mul_ne_top (ENat.natCast_ne_top _)
     (Ring.ord_ne_top (mem_nonZeroDivisors_of_ne_zero hψ))
 
-/-- **Cokernel length and determinant** (Fulton, *Intersection Theory*, Appendix A.2, for free
-modules). Over a Noetherian domain `A` of dimension at most one, such as a principal ideal domain,
-the cokernel of a square matrix with nonzero determinant has length `ord_A (det ψ)`. -/
+/-- *Cokernel length and determinant* (Fulton, _Intersection Theory_, Appendix A.2, for free
+modules). Over a Noetherian domain {lean}`A` of dimension at most one, such as a principal ideal
+domain, the cokernel of a square matrix with nonzero determinant has length
+$`\operatorname{ord}_A(\det \psi)`. -/
 theorem _root_.Matrix.length_quotient_range_mulVecLin_eq_ord_det (ψ : Matrix ι ι A)
     (hψ : ψ.det ≠ 0) :
     Module.length A ((ι → A) ⧸ LinearMap.range ψ.mulVecLin) = Ring.ord A ψ.det := by
@@ -139,11 +145,11 @@ variable {A K V : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing A] [Ring.Kr
   [Field K] [Algebra A K] [IsFractionRing A K]
   [AddCommGroup V] [Module K V] [Module A V] [IsScalarTower A K V]
 
-/-- **The order of a determinant is a cokernel length** (Fulton, *Intersection Theory*,
-Appendix A.2). Let `A` be a Noetherian domain of dimension at most one with fraction field `K`, let
-`M` be a finitely generated `A`-submodule spanning a `K`-vector space `V`, and let `φ` be a
-nonsingular `K`-linear endomorphism of `V` preserving `M`. If `M ⧸ φ(M)` has length `n`, then
-`det φ` has order `n`. -/
+/-- *The order of a determinant is a cokernel length* (Fulton, _Intersection Theory_, Appendix A.2).
+Let {lean}`A` be a Noetherian domain of dimension at most one with fraction field {lean}`K`, let
+{lean}`M` be a finitely generated {lean}`A`-submodule spanning a {lean}`K`-vector space {lean}`V`,
+and let {lean}`φ` be a nonsingular {lean}`K`-linear endomorphism of {lean}`V` preserving {lean}`M`.
+If $`M / \varphi(M)` has length {lean}`n`, then $`\det \varphi` has order {lean}`n`. -/
 theorem _root_.LinearMap.ordFrac_det_eq_coe_of_length_eq (φ : V →ₗ[K] V) (M : Submodule A V)
     (hfg : M.FG) (hM : Submodule.span K (M : Set V) = ⊤) (hφM : ∀ x ∈ M, φ x ∈ M)
     (hφ : LinearMap.det φ ≠ 0) {n : ℕ}
@@ -262,11 +268,11 @@ variable {A K M V : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing A] [Ring.
   [Field K] [Algebra A K] [IsFractionRing A K] [AddCommGroup M] [Module A M] [Module.Finite A M]
   [AddCommGroup V] [Module K V] [Module A V] [IsScalarTower A K V]
 
-/-- Let `A` be a Noetherian domain of dimension at most one with fraction field `K`, let
-`ι : M → V` be a localization of a finitely generated `A`-module `M` at the non-zero-divisors,
-and let `f` on `M` lie over an injective `K`-linear `φ` on `V`. Then
-`length (M ⧸ f(M)) = length (ker f) + n` for a natural number `n` with
-`ordFrac A (det φ) = ofAdd n`. -/
+/-- Let {lean}`A` be a Noetherian domain of dimension at most one with fraction field {lean}`K`, let
+$`\iota : M \to V` be a localization of a finitely generated {lean}`A`-module {lean}`M` at the
+non-zero-divisors, and let {lean}`f` on {lean}`M` lie over an injective {lean}`K`-linear {lean}`φ`
+on {lean}`V`. Then $`\operatorname{length}(M / f(M)) = \operatorname{length}(\ker f) + n` for a
+natural number $`n` with $`\operatorname{ordFrac}(A, \det \varphi) = \operatorname{ofAdd}(n)`. -/
 theorem exists_length_quotient_range_eq_length_ker_add_and_ordFrac_det_eq_of_isLocalizedModule
     (ι : M →ₗ[A] V) [IsLocalizedModule (nonZeroDivisors A) ι]
     {f : M →ₗ[A] M} {φ : V →ₗ[K] V} (hφ : Function.Injective φ)
@@ -306,14 +312,15 @@ theorem exists_length_quotient_range_eq_length_ker_add_and_ordFrac_det_eq_of_isL
       span_eq_top_of_isLocalizedModule K (nonZeroDivisors A) ι (v := Set.univ) Submodule.span_univ
   · exact fun h ↦ LinearMap.det_eq_zero_iff_ker_ne_bot.1 h (LinearMap.ker_eq_bot.2 hφ)
 
-/-- **The order of an endomorphism** (Fulton, *Intersection Theory*, Appendix A.2). Let `A` be a
-Noetherian domain of dimension at most one with fraction field `K`, `M` a finitely generated
-`A`-module and `f` an endomorphism of `M` that is injective on `K ⊗ M`. Then the cokernel of `f`
-exceeds its kernel in length by a natural number `n`, the order of the determinant of `f` on
-`K ⊗ M`. Both lengths are finite (`LinearMap.length_ker_ne_top_of_injective_baseChange`,
-`LinearMap.length_quotient_range_ne_top_of_injective_baseChange`). This is the case
-`ι = 1 ⊗ - : M → K ⊗ M` of
-`LinearMap.exists_length_quotient_range_eq_length_ker_add_and_ordFrac_det_eq_of_isLocalizedModule`.
+/-- *The order of an endomorphism* (Fulton, _Intersection Theory_, Appendix A.2). Let {lean}`A` be a
+Noetherian domain of dimension at most one with fraction field {lean}`K`, {lean}`M` a finitely
+generated {lean}`A`-module and {lean}`f` an endomorphism of {lean}`M` that is injective on
+$`K \otimes M`. Then the cokernel of {lean}`f` exceeds its kernel in length by a natural number
+$`n`, the order of the determinant of {lean}`f` on $`K \otimes M`. Both lengths are finite
+({forward}`LinearMap.length_ker_ne_top_of_injective_baseChange`,
+{forward}`LinearMap.length_quotient_range_ne_top_of_injective_baseChange`). This is the case
+$`\iota = 1 \otimes - : M \to K \otimes M` of
+{name}`LinearMap.exists_length_quotient_range_eq_length_ker_add_and_ordFrac_det_eq_of_isLocalizedModule`.
 -/
 theorem exists_length_quotient_range_eq_length_ker_add_and_ordFrac_det_baseChange_eq
     (f : M →ₗ[A] M) (hf : Function.Injective (f.baseChange K)) :
@@ -349,12 +356,12 @@ section DiscreteValuationRing
 variable {O K M : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Field K]
   [Algebra O K] [IsFractionRing O K] [AddCommGroup M] [Module O M] [Module.Finite O M]
 
-/-- **The order of an endomorphism over a discrete valuation ring** (Fulton, *Intersection
-Theory*, Appendix A.2). Let `O` be a discrete valuation ring with fraction field `K`, `M` a finitely
-generated `O`-module and `f` an endomorphism of `M` that is injective on `K ⊗ M`. Then the
-determinant of `f` on `K ⊗ M` is the image of some `d ∈ O`, and
-`length (M ⧸ f(M)) = length (ker f) + ord_O d`: the difference of the two lengths is the valuation
-of the determinant. -/
+/-- *The order of an endomorphism over a discrete valuation ring* (Fulton, *Intersection Theory*,
+Appendix A.2). Let {lean}`O` be a discrete valuation ring with fraction field {lean}`K`, {lean}`M` a
+finitely generated {lean}`O`-module and {lean}`f` an endomorphism of {lean}`M` that is injective on
+$`K \otimes M`. Then the determinant of {lean}`f` on $`K \otimes M` is the image of some $`d \in O`,
+and $`\operatorname{length}(M / f(M)) = \operatorname{length}(\ker f) + \operatorname{ord}_O(d)`:
+the difference of the two lengths is the valuation of the determinant. -/
 theorem exists_algebraMap_eq_det_baseChange_and_length_quotient_range_eq
     (f : M →ₗ[O] M) (hf : Function.Injective (f.baseChange K)) :
     ∃ d : O, algebraMap O K d = LinearMap.det (f.baseChange K) ∧
@@ -382,9 +389,10 @@ namespace LinearEquiv
 variable {O K V : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Field K]
   [Algebra O K] [IsFractionRing O K] [AddCommGroup V] [Module K V]
 
-/-- **Rescaling an automorphism to a unit determinant.** Let `O` be a discrete valuation ring with
-fraction field `K`. If the valuation of the determinant of `g : V ≃ₗ[K] V` is divisible by
-`dim V`, some scalar multiple `a g` of `g`, with `a ∈ Kˣ`, has a unit of `O` as determinant. -/
+/-- *Rescaling an automorphism to a unit determinant.* Let {lean}`O` be a discrete valuation ring
+with fraction field {lean}`K`. If the valuation of the determinant of {lean}`g : V ≃ₗ[K] V` is
+divisible by $`\dim V`, some scalar multiple $`a g` of {lean}`g`, with $`a \in K^x`, has a unit of
+{lean}`O` as determinant. -/
 theorem exists_det_smulOfUnit_mul_eq_algebraMap {g : V ≃ₗ[K] V}
     (hg : ((WithZero.log (Ring.ordFrac O (LinearMap.det (g : V →ₗ[K] V))) : ℤ) :
       ZMod (Module.finrank K V)) = 0) :

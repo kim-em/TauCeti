@@ -13,17 +13,19 @@ import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
 import Mathlib.RingTheory.KrullDimension.PID
 import TauCeti.RingTheory.Jacobson.FiniteType
 
+set_option doc.verso true
+
 /-!
 # Residue fields of finite-type algebras over the integers
 
-The integers are a Jacobson ring (`Int.instIsJacobsonRing`). Consequently, maximal ideals of
+The integers are a Jacobson ring ({name}`Int.instIsJacobsonRing`). Consequently, maximal ideals of
 finitely generated algebras over the integers have finite residue fields, and so contain a prime
 number.
 -/
 
 public section
 
-/-- The residue field at a maximal ideal of a finite-type `ℤ`-algebra is finite. -/
+/-- The residue field at a maximal ideal of a finite-type $`\mathbb{Z}`-algebra is finite. -/
 theorem Ideal.finite_quotient_of_isMaximal_of_finiteType_int {A : Type*} [CommRing A]
     [inst : Algebra ℤ A] [Algebra.FiniteType ℤ A] (P : Ideal A) [P.IsMaximal] :
     Finite (A ⧸ P) := by
@@ -37,7 +39,7 @@ theorem Ideal.finite_quotient_of_isMaximal_of_finiteType_int {A : Type*} [CommRi
   have : Module.Finite (ℤ ⧸ P.under ℤ) (A ⧸ P) := .of_restrictScalars_finite ℤ _ _
   exact Module.finite_of_finite (ℤ ⧸ P.under ℤ)
 
-/-- Every maximal ideal of a finite-type `ℤ`-algebra contains a prime number. -/
+/-- Every maximal ideal of a finite-type $`\mathbb{Z}`-algebra contains a prime number. -/
 theorem Ideal.exists_prime_natCast_mem_of_isMaximal_of_finiteType_int {A : Type*} [CommRing A]
     [Algebra ℤ A] [Algebra.FiniteType ℤ A] (P : Ideal A) [P.IsMaximal] :
     ∃ p : ℕ, p.Prime ∧ (p : A) ∈ P := by

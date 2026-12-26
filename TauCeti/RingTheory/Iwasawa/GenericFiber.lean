@@ -17,43 +17,48 @@ import TauCeti.RingTheory.Polynomial.Distinguished
 import TauCeti.RingTheory.Polynomial.Eisenstein.DiscreteValuationRing
 import TauCeti.RingTheory.PowerSeries.Weierstrass.Charpoly
 import TauCeti.RingTheory.RegularLocalRing.PowerSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generic fiber of an Iwasawa module
 
-Let `O` be a discrete valuation ring with fraction field `K`, complete for its maximal ideal, and
-let `M` be a finitely generated torsion module over `Λ = O⟦X⟧`. Then `K ⊗[O] M` is a
-finite-dimensional `K`-vector space, and multiplication by `X` on `M` induces an endomorphism of it.
-This file shows that the characteristic polynomial of that endomorphism is the characteristic
-polynomial `F_M` of `M` (`TauCeti.Iwasawa.charPoly`), and hence that the `λ`-invariant of `M` is
-the dimension of `K ⊗[O] M`. In this form `F_M` and `λ(M)` are read off the action of `X` alone,
-with no reference to the characteristic divisor.
+Let $`O` be a discrete valuation ring with fraction field $`K`, complete for its maximal ideal, and
+let $`M` be a finitely generated torsion module over $`\Lambda = O[\![X]\!]`. Then
+$`K \otimes_{O} M` is a finite-dimensional $`K`-vector space, and multiplication by $`X` on $`M`
+induces an endomorphism of it. This file shows that the characteristic polynomial of that
+endomorphism is the characteristic polynomial $`F_M` of $`M` ({name}`TauCeti.Iwasawa.charPoly`), and
+hence that the $`\lambda`-invariant of $`M` is the dimension of $`K \otimes_{O} M`. In this form
+$`F_M` and $`\lambda(M)` are read off the action of $`X` alone, with no reference to the
+characteristic divisor.
 
-Base change to `K` forgets everything that a power of a uniformiser `ϖ` kills. A pseudo-null
-`Λ`-module is killed by a power of the maximal ideal `(ϖ, X)` of `Λ`, so a pseudo-isomorphism
-becomes an isomorphism after base change to `K`. By the structure theorem
-(`TauCeti.Iwasawa.exists_isPseudoIsomorphism_elementary`), this reduces the computation to an
-elementary module. Its free part vanishes because `M` is torsion, and its vertical factors
-`Λ ⧸ (ϖ ^ mᵢ)` die over `K`. Each horizontal factor `Λ ⧸ (Fⱼ ^ nⱼ)` is free over `O` of rank
-`nⱼ deg Fⱼ`, and `X` acts on it with characteristic polynomial `Fⱼ ^ nⱼ`
-(`PowerSeries.IsWeierstrassFactorizationAt.charpoly_lmul_mk_X`).
+Base change to $`K` forgets everything that a power of a uniformiser $`\varpi` kills. A pseudo-null
+$`\Lambda`-module is killed by a power of the maximal ideal $`(\varpi, X)` of $`\Lambda`, so a
+pseudo-isomorphism becomes an isomorphism after base change to $`K`. By the structure theorem
+({name}`TauCeti.Iwasawa.exists_isPseudoIsomorphism_elementary`), this reduces the computation to an
+elementary module. Its free part vanishes because $`M` is torsion, and its vertical factors
+$`\Lambda / (\varpi^m_i)` die over $`K`. Each horizontal factor $`\Lambda / (F_j^{n_j})` is free
+over $`O` of rank $`n_j \deg F_j`, and $`X` acts on it with characteristic polynomial $`F_j^{n_j}`
+({name}`PowerSeries.IsWeierstrassFactorizationAt.charpoly_lmul_mk_X`).
 
 ## Main results
 
-* `TauCeti.Iwasawa.IsPseudoNull.isTorsion_of_isScalarTower`: a pseudo-null `O⟦X⟧`-module is torsion
-  over `O`.
-* `TauCeti.Iwasawa.IsPseudoIsomorphism.baseChange_bijective`: a pseudo-isomorphism of
-  `O⟦X⟧`-modules becomes bijective after base change to `K`.
-* `TauCeti.Iwasawa.finite_tensorProduct_of_isTorsion`: `K ⊗[O] M` is finite-dimensional.
-* `TauCeti.Iwasawa.map_charPoly_eq_charpoly`: `F_M` is the characteristic polynomial of `X` on
-  `K ⊗[O] M`.
-* `TauCeti.Iwasawa.lambdaInvariant_eq_finrank`: `λ(M) = dim_K (K ⊗[O] M)`.
+* {forward}`TauCeti.Iwasawa.IsPseudoNull.isTorsion_of_isScalarTower`: a pseudo-null
+  $`O[\![X]\!]`-module is torsion over $`O`.
+* {forward}`TauCeti.Iwasawa.IsPseudoIsomorphism.baseChange_bijective`: a pseudo-isomorphism of
+  $`O[\![X]\!]`-modules becomes bijective after base change to $`K`.
+* {forward}`TauCeti.Iwasawa.finite_tensorProduct_of_isTorsion`: $`K \otimes_{O} M` is
+  finite-dimensional.
+* {forward}`TauCeti.Iwasawa.map_charPoly_eq_charpoly`: $`F_M` is the characteristic polynomial of
+  $`X` on $`K \otimes_{O} M`.
+* {forward}`TauCeti.Iwasawa.lambdaInvariant_eq_finrank`: $`\lambda(M) = \dim_K (K \otimes_{O} M)`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, second edition, (5.3.9)
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, second edition, (5.3.9)
   and Remark 3 following it.
-* L. Washington, *Introduction to Cyclotomic Fields*, second edition, GTM 83, §13.2.
+* L. Washington, _Introduction to Cyclotomic Fields_, second edition, GTM 83, §13.2.
 -/
 
 public section
@@ -63,7 +68,7 @@ open scoped Polynomial PowerSeries
 
 namespace TauCeti.Iwasawa
 
-/-- In the vertical factor `O⟦X⟧ ⧸ (ϖ ^ m)`, multiplication by `ϖ ^ m` is zero. -/
+/-- In the vertical factor $`O[\![X]\!] / (\varpi^m)`, multiplication by $`\varpi^m` is zero. -/
 private theorem pow_smul_quotient_span_C_pow {O : Type*} [CommRing O] (ϖ : O) (m : ℕ)
     (q : O⟦X⟧ ⧸ Ideal.span {C (ϖ ^ m)}) : ϖ ^ m • q = 0 := by
   induction q using Submodule.Quotient.induction_on with | _ p
@@ -75,9 +80,9 @@ variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] (K : 
   [Algebra O K] [IsFractionRing O K] {M N : Type*} [AddCommGroup M] [Module O⟦X⟧ M] [Module O M]
   [IsScalarTower O O⟦X⟧ M] [AddCommGroup N] [Module O⟦X⟧ N] [Module O N] [IsScalarTower O O⟦X⟧ N]
 
-/-- Over a discrete valuation ring `O`, a pseudo-null `O⟦X⟧`-module is torsion over `O`: since
-`O⟦X⟧` is a two-dimensional local ring, a power of its maximal ideal kills the module, and that
-power contains a power of a uniformiser of `O`. -/
+/-- Over a discrete valuation ring {lean}`O`, a pseudo-null {lean}`O⟦X⟧`-module is torsion over
+{lean}`O`: since {lean}`O⟦X⟧` is a two-dimensional local ring, a power of its maximal ideal kills
+the module, and that power contains a power of a uniformiser of {lean}`O`. -/
 theorem IsPseudoNull.isTorsion_of_isScalarTower (h : IsPseudoNull O⟦X⟧ M) :
     Module.IsTorsion O M := by
   have := h.finite
@@ -92,9 +97,9 @@ theorem IsPseudoNull.isTorsion_of_isScalarTower (h : IsPseudoNull O⟦X⟧ M) :
   rw [Submonoid.mk_smul, ← algebraMap_smul O⟦X⟧, algebraMap_eq, map_pow]
   exact Module.mem_annihilator.mp (hk (Ideal.pow_mem_pow hC k)) x
 
-/-- Over a discrete valuation ring `O` with fraction field `K`, a pseudo-isomorphism of
-`O⟦X⟧`-modules becomes bijective after base change to `K`: its kernel and cokernel are
-pseudo-null, hence torsion over `O`. -/
+/-- Over a discrete valuation ring {lean}`O` with fraction field {lean}`K`, a pseudo-isomorphism of
+{lean}`O⟦X⟧`-modules becomes bijective after base change to {lean}`K`: its kernel and cokernel are
+pseudo-null, hence torsion over {lean}`O`. -/
 theorem IsPseudoIsomorphism.baseChange_bijective {f : M →ₗ[O⟦X⟧] N}
     (hf : IsPseudoIsomorphism f) : Function.Bijective ((f.restrictScalars O).baseChange K) := by
   refine ((f.restrictScalars O).baseChange_bijective_iff_isTorsion K).mpr ⟨?_, fun y ↦ ?_⟩
@@ -111,9 +116,9 @@ theorem IsPseudoIsomorphism.baseChange_bijective {f : M →ₗ[O⟦X⟧] N}
 
 variable [IsAdicComplete (maximalIdeal O) O]
 
-/-- A finitely generated torsion `O⟦X⟧`-module `M` maps to a finite product of horizontal factors
-`O⟦X⟧ ⧸ (Fⱼ ^ nⱼ)`, with each `Fⱼ` distinguished and `F_M = ∏ Fⱼ ^ nⱼ`, by a map that becomes
-bijective after base change to `K`. -/
+/-- A finitely generated torsion {lean}`O⟦X⟧`-module {lean}`M` maps to a finite product of
+horizontal factors $`O[\![X]\!] / (F_j^{n_j})`, with each $`F_j` distinguished and
+$`F_M = \prod_j F_j^{n_j}`, by a map that becomes bijective after base change to {lean}`K`. -/
 private theorem exists_bijective_baseChange_pi (hM : Module.IsTorsion O⟦X⟧ M)
     [Module.Finite O⟦X⟧ M] :
     ∃ (b : ℕ) (F : Fin b → O[X]) (n : Fin b → ℕ),
@@ -145,20 +150,22 @@ private theorem exists_bijective_baseChange_pi (hM : Module.IsTorsion O⟦X⟧ M
     rw [one_smul, Submodule.Quotient.mk_eq_zero]
     exact LinearMap.mem_range.mpr ⟨(0, 0, h), by simp⟩
 
-/-- **The generic fiber of a torsion Iwasawa module is finite-dimensional.** Over a complete
-discrete valuation ring `O` with fraction field `K`, for a finitely generated torsion
-`O⟦X⟧`-module `M`, the `K`-vector space `K ⊗[O] M` is finite-dimensional. -/
+/-- *The generic fiber of a torsion Iwasawa module is finite-dimensional.* Over a complete discrete
+valuation ring {lean}`O` with fraction field {lean}`K`, for a finitely generated torsion
+{lean}`O⟦X⟧`-module {lean}`M`, the {lean}`K`-vector space $`K \otimes_{O} M` is finite-dimensional.
+-/
 theorem finite_tensorProduct_of_isTorsion (hM : Module.IsTorsion O⟦X⟧ M)
     [Module.Finite O⟦X⟧ M] : Module.Finite K (K ⊗[O] M) := by
   obtain ⟨b, F, n, hF, -, g, hg⟩ := exists_bijective_baseChange_pi K hM
   have (j : Fin b) := ((hF j).pow (n j)).isWeierstrassFactorizationAt.finite_quotient
   exact .equiv (LinearEquiv.ofBijective _ hg).symm
 
-/-- **The characteristic polynomial of an Iwasawa module as a characteristic polynomial.** Over a
-complete discrete valuation ring `O` with fraction field `K`, let `M` be a finitely generated
-torsion `O⟦X⟧`-module. The characteristic polynomial `F_M` of `M`, mapped to `K`, is the
-characteristic polynomial of multiplication by `X` on the finite-dimensional `K`-vector space
-`K ⊗[O] M` (see `finite_tensorProduct_of_isTorsion`). -/
+/-- *The characteristic polynomial of an Iwasawa module as a characteristic polynomial.* Over a
+complete discrete valuation ring {lean}`O` with fraction field {lean}`K`, let {lean}`M` be a
+finitely generated torsion {lean}`O⟦X⟧`-module. The characteristic polynomial $`F_M` of {lean}`M`,
+mapped to {lean}`K`, is the characteristic polynomial of multiplication by {name}`X` on the
+finite-dimensional {lean}`K`-vector space $`K \otimes_{O} M` (see
+{name}`finite_tensorProduct_of_isTorsion`). -/
 theorem map_charPoly_eq_charpoly (hM : Module.IsTorsion O⟦X⟧ M) [Module.Finite O⟦X⟧ M]
     [Module.Finite K (K ⊗[O] M)] :
     (charPoly O M).map (algebraMap O K) =
@@ -191,9 +198,9 @@ theorem map_charPoly_eq_charpoly (hM : Module.IsTorsion O⟦X⟧ M) [Module.Fini
   rw [← e.charpoly_conj, hconj, LinearMap.charpoly_baseChange, hpi, LinearMap.charpoly_piMap, hchar]
   simp only [fun j ↦ (hW j).charpoly_lmul_mk_X]
 
-/-- **The `λ`-invariant is a dimension.** Over a complete discrete valuation ring `O` with fraction
-field `K`, the `λ`-invariant of a finitely generated torsion `O⟦X⟧`-module `M` is the dimension of
-the `K`-vector space `K ⊗[O] M`. -/
+/-- *The $`\lambda`-invariant is a dimension.* Over a complete discrete valuation ring {lean}`O`
+with fraction field {lean}`K`, the $`\lambda`-invariant of a finitely generated torsion
+{lean}`O⟦X⟧`-module {lean}`M` is the dimension of the {lean}`K`-vector space $`K \otimes_{O} M`. -/
 theorem lambdaInvariant_eq_finrank (hM : Module.IsTorsion O⟦X⟧ M) [Module.Finite O⟦X⟧ M] :
     lambdaInvariant O M = Module.finrank K (K ⊗[O] M) := by
   have := finite_tensorProduct_of_isTorsion K hM

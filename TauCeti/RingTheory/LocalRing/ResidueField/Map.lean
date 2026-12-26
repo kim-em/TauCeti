@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import Mathlib.Algebra.Polynomial.Degree.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Induced maps between residue fields of local rings
@@ -15,21 +18,25 @@ import Mathlib.Algebra.Polynomial.Degree.Operations
 This file provides typeclass infrastructure for maps and equivalences between residue fields
 induced by local ring homomorphisms and ring isomorphisms of local rings, allowing semilinear
 maps and equivalences (including their identity, composition, and inverse laws) to be stated
-directly over `IsLocalRing.ResidueField.map` and `IsLocalRing.ResidueField.mapEquiv`.
+directly over {name}`IsLocalRing.ResidueField.map` and {name}`IsLocalRing.ResidueField.mapEquiv`.
 
 ## Main declarations
 
-* `IsLocalRing.ResidueField.ringHomId_map`, `IsLocalRing.ResidueField.ringHomId_mapEquiv`,
-  `IsLocalRing.ResidueField.ringHomId_mapEquiv_symm`: identity instances for residue-field maps.
-* `IsLocalRing.ResidueField.ringHomInvPair_mapEquiv`,
-  `IsLocalRing.ResidueField.ringHomInvPair_mapEquiv_symm`: inverse-pair instances for
-  `ResidueField.mapEquiv σ` and `ResidueField.mapEquiv σ.symm`.
-* `IsLocalRing.ResidueField.ringHomCompTriple_map`,
-  `IsLocalRing.ResidueField.ringHomCompTriple_mapEquiv`: low-priority composition-triple instances
-  for induced residue-field maps and equivalences.
-* `IsLocalRing.isUnit_and_not_isUnit_of_transcendental`: if `φ a = u * φ b` for a local
-  homomorphism `φ` and the residue of `u` is transcendental over the residue field of the source,
-  then `u` is a unit and neither `a` nor `b` is.
+* {forward}`IsLocalRing.ResidueField.ringHomId_map`,
+  {forward}`IsLocalRing.ResidueField.ringHomId_mapEquiv`,
+  {forward}`IsLocalRing.ResidueField.ringHomId_mapEquiv_symm`: identity instances for residue-field
+  maps.
+* {forward}`IsLocalRing.ResidueField.ringHomInvPair_mapEquiv`,
+  {forward}`IsLocalRing.ResidueField.ringHomInvPair_mapEquiv_symm`: inverse-pair instances for
+  {name}`IsLocalRing.ResidueField.mapEquiv` applied to a ring isomorphism $`\sigma` and to its
+  inverse $`\sigma^{-1}`.
+* {forward}`IsLocalRing.ResidueField.ringHomCompTriple_map`,
+  {forward}`IsLocalRing.ResidueField.ringHomCompTriple_mapEquiv`: low-priority composition-triple
+  instances for induced residue-field maps and equivalences.
+* {forward}`IsLocalRing.isUnit_and_not_isUnit_of_transcendental`: if
+  $`\varphi(a) = u \cdot \varphi(b)` for a local homomorphism $`\varphi` and the residue of $`u` is
+  transcendental over the residue field of the source, then $`u` is a unit and neither $`a` nor $`b`
+  is.
 -/
 
 public section
@@ -41,34 +48,35 @@ section ResidueField
 variable {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
   [IsLocalRing R] [IsLocalRing S] [IsLocalRing T]
 
-/-- `ResidueField.map (RingHom.id R)` is propositionally the identity ring homomorphism. -/
+/-- {lean}`ResidueField.map (RingHom.id R)` is propositionally the identity ring homomorphism. -/
 instance ResidueField.ringHomId_map :
     RingHomId (ResidueField.map (RingHom.id R)) where
   eq_id := ResidueField.map_id
 
-/-- `ResidueField.mapEquiv (RingEquiv.refl R)` is propositionally the identity ring homomorphism. -/
+/-- {lean}`ResidueField.mapEquiv (RingEquiv.refl R)` is propositionally the identity ring
+homomorphism. -/
 instance ResidueField.ringHomId_mapEquiv :
     RingHomId (ResidueField.mapEquiv (RingEquiv.refl R) : ResidueField R →+* ResidueField R) where
   eq_id := RingHom.ext fun x ↦ by simp
 
-/-- `ResidueField.mapEquiv (RingEquiv.refl R).symm` is propositionally the identity ring
+/-- {lean}`ResidueField.mapEquiv (RingEquiv.refl R).symm` is propositionally the identity ring
 homomorphism. -/
 instance ResidueField.ringHomId_mapEquiv_symm :
     RingHomId (ResidueField.mapEquiv (RingEquiv.refl R).symm :
       ResidueField R →+* ResidueField R) where
   eq_id := RingHom.ext fun x ↦ by simp
 
-/-- `ResidueField.mapEquiv σ` and `ResidueField.mapEquiv σ.symm` form an inverse pair of ring
-homomorphisms, allowing semilinear equivalences over `ResidueField.mapEquiv σ`. -/
+/-- {lean}`ResidueField.mapEquiv σ` and {lean}`ResidueField.mapEquiv σ.symm` form an inverse pair of
+ring homomorphisms, allowing semilinear equivalences over {lean}`ResidueField.mapEquiv σ`. -/
 instance ResidueField.ringHomInvPair_mapEquiv (σ : R ≃+* S) :
     RingHomInvPair (ResidueField.mapEquiv σ : ResidueField R →+* ResidueField S)
       (ResidueField.mapEquiv σ.symm : ResidueField S →+* ResidueField R) := by
   simpa only [ResidueField.mapEquiv.symm] using
     RingHomInvPair.of_ringEquiv (ResidueField.mapEquiv σ)
 
-/-- `ResidueField.mapEquiv σ.symm` and `ResidueField.mapEquiv σ` form the reverse inverse pair
-of ring homomorphisms, supplying the inverse residue-field map needed for semilinear
-equivalences over `ResidueField.mapEquiv σ.symm`. -/
+/-- {lean}`ResidueField.mapEquiv σ.symm` and {lean}`ResidueField.mapEquiv σ` form the reverse
+inverse pair of ring homomorphisms, supplying the inverse residue-field map needed for semilinear
+equivalences over {lean}`ResidueField.mapEquiv σ.symm`. -/
 instance (priority := high) ResidueField.ringHomInvPair_mapEquiv_symm (σ : R ≃+* S) :
     RingHomInvPair (ResidueField.mapEquiv σ.symm : ResidueField S →+* ResidueField R)
       (ResidueField.mapEquiv σ : ResidueField R →+* ResidueField S) :=
@@ -91,10 +99,12 @@ instance (priority := low) ResidueField.ringHomCompTriple_mapEquiv
     rw [← RingEquiv.toRingHom_trans, ← ResidueField.mapEquiv_trans]
 
 open Polynomial in
-/-- Let `φ : A →+* B` be a local homomorphism of local rings with `φ a = u * φ b`. If the residue
-of `u` is transcendental over the residue field of `A` (no nonzero polynomial over it vanishes at
-the residue of `u` along `ResidueField.map φ`), then `u` is a unit and neither `a` nor `b` is a
-unit: otherwise the residue of `u` would be `0` or the quotient of the residues of `a` and `b`. -/
+/-- Let {lean}`φ`, a ring homomorphism from $`A` to $`B` be a local homomorphism of local rings with
+{lean}`φ a = u * φ b`. If the residue of {lean}`u` is transcendental over the residue field of $`A`
+(no nonzero polynomial over it vanishes at the residue of {lean}`u` along
+{lean}`ResidueField.map φ`), then {lean}`u` is a unit and neither {lean}`a` nor {lean}`b` is a unit:
+otherwise the residue of {lean}`u` would be $`0` or the quotient of the residues of {lean}`a` and
+{lean}`b`. -/
 theorem isUnit_and_not_isUnit_of_transcendental (φ : R →+* S) [IsLocalHom φ] {a b : R} {u : S}
     (hab : φ a = u * φ b)
     (hu : ∀ p : (ResidueField R)[X], p.eval₂ (ResidueField.map φ) (residue S u) = 0 → p = 0) :

@@ -9,72 +9,90 @@ public import TauCeti.RingTheory.LaurentSeries.Derivative
 public import TauCeti.RingTheory.LaurentSeries.Rescale
 public import TauCeti.RingTheory.LaurentSeries.Substitution.OfIsUnit
 public import TauCeti.RingTheory.PowerSeries.Coordinate.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Substituting formal coordinates into Laurent series over a commutative ring
 
-Let `R` be a commutative ring and `φ = u X + ⋯` a formal coordinate over `R`, so that `u` is a
-unit (`TauCeti.FormalCoordinate R`). Then `φ = X v` for a unit power series `v`, so `φ` is a unit
-of `R⸨X⸩`. Since `R⸨X⸩` is the localization of `R⟦X⟧` at the powers of `X`, the substitution
-automorphism `f ↦ f (φ)` of `R⟦X⟧` extends uniquely to an `R`-algebra automorphism
-`TauCeti.LaurentSeries.substAlgEquiv φ` of `R⸨X⸩`, the ring endomorphism
-`TauCeti.LaurentSeries.substOfIsUnitRingHom` substituting the unit `φ`. No hypothesis on `R` is
-needed: it may have zero divisors, nilpotents or positive characteristic.
+Let $`R` be a commutative ring and $`\varphi = u X + \cdots` a formal coordinate over $`R`, so that
+$`u` is a unit ({name}`TauCeti.FormalCoordinate` over $`R`). Then $`\varphi = X v` for a unit power
+series $`v`, so $`\varphi` is a unit of $`R(\!(X)\!)`. Since $`R(\!(X)\!)` is the localization of
+$`R[\![X]\!]` at the powers of $`X`, the substitution automorphism $`f \mapsto f (\varphi)` of
+$`R[\![X]\!]` extends uniquely to an $`R`-algebra automorphism
+{forward}`TauCeti.LaurentSeries.substAlgEquiv` $`\varphi` of $`R(\!(X)\!)`, the ring endomorphism
+{name}`TauCeti.LaurentSeries.substOfIsUnitRingHom` substituting the unit $`\varphi`. No hypothesis
+on $`R` is needed: it may have zero divisors, nilpotents or positive characteristic.
 
-Substitution is contravariant, `σ_(φ ∘ ψ) = σ_ψ ∘ σ_φ`, where `φ * ψ = φ ∘ ψ` in
-`FormalCoordinate R`; so pulling back Laurent series is a right action of the coordinate group,
-and `φ ↦ σ_φ` is an injective homomorphism to the opposite of the automorphism group. It is
-natural in the coefficients: a ring homomorphism `R →+* S` applied to every coefficient
-intertwines `σ_φ` with the substitution of the base-changed coordinate. The homothety `X ↦ a X`
-by a unit `a` gives the rescaling `TauCeti.LaurentSeries.rescale a`.
+Substitution is contravariant,
+$`\sigma_{\varphi \circ \psi} = \sigma_{\psi} \circ \sigma_{\varphi}`, where
+$`\varphi \cdot \psi = \varphi \circ \psi` in {name}`TauCeti.FormalCoordinate` $`R`; so pulling back
+Laurent series is a right action of the coordinate group, and $`\varphi \mapsto \sigma_{\varphi}` is
+an injective homomorphism to the opposite of the automorphism group. It is natural in the
+coefficients: a ring homomorphism from $`R` to $`S` applied to every coefficient intertwines
+$`\sigma_{\varphi}` with the substitution of the base-changed coordinate. The homothety
+$`X \mapsto a X` by a unit $`a` gives the rescaling {name}`TauCeti.LaurentSeries.rescale` $`a`.
 
-Each `σ_φ` preserves the power series and, by
-`TauCeti.RingTheory.LaurentSeries.Substitution.Lattice`, every lattice `Xᵃ R⟦X⟧`, so it is a
-homeomorphism for the `X`-adic topology. Formal differentiation obeys the chain rule
-`D(f (φ)) = (Df)(φ) Dφ`, so that `f dX ↦ f (φ) dφ` is the pullback of differential forms. Residues
-are invariant: `Res(f (φ) dφ) = Res(f dX)`. Over a field of characteristic zero this follows from
-`Res(dg) = 0`, since `φ⁻ⁿ dφ` is exact for `n ≠ 1`. Over an arbitrary ring, writing `φ = X v`, it
-rests on the identity `coeff n (v⁻¹ ^ n) + coeff (n - 1) (v⁻¹ ^ (n + 1) v') = 0` for `n ≥ 1`,
-which holds over every commutative ring (`TauCeti.RingTheory.PowerSeries.Derivative`).
+Each $`\sigma_{\varphi}` preserves the power series and, by
+{module -checked}`TauCeti.RingTheory.LaurentSeries.Substitution.Lattice`, every lattice
+$`X^a R[\![X]\!]`, so it is a homeomorphism for the $`X`-adic topology. Formal differentiation obeys
+the chain rule $`D(f(\varphi)) = (Df)(\varphi)\, D\varphi`, so that
+$`f\,dX \mapsto f(\varphi)\,d\varphi` is the pullback of differential forms. Residues are invariant:
+$`\operatorname{Res}(f(\varphi)\,d\varphi) = \operatorname{Res}(f\,dX)`. Over a field of
+characteristic zero this follows from $`\operatorname{Res}(dg) = 0`, since $`\varphi^{-n}\,d\varphi`
+is exact for $`n \ne 1`. Over an arbitrary ring, writing $`\varphi = X v`, it rests on the identity
+$`\operatorname{coeff}(n, (v^{-1})^n) + \operatorname{coeff}(n - 1, (v^{-1})^{n+1} v') = 0` for
+$`n \ge 1`, which holds over every commutative ring
+({module}`TauCeti.RingTheory.PowerSeries.Derivative`).
 
-Over a field these automorphisms agree with the substitution `TauCeti.LaurentSeries.substAlgHom`
-of nonzero series of positive order (`TauCeti.LaurentSeries.coe_substAlgEquiv`).
+Over a field these automorphisms agree with the substitution
+{name (scope := "TauCeti.RingTheory.LaurentSeries.Substitution.Basic")}`TauCeti.LaurentSeries.substAlgHom`
+of nonzero series of positive order
+({name (scope := "TauCeti.RingTheory.LaurentSeries.Substitution.Basic")}`TauCeti.LaurentSeries.coe_substAlgEquiv`).
 
-The final examples check the composition order for `φ = 2 X` and `ψ = X + X²` over `ℚ`:
-`σ_φ (σ_ψ X) = 2 X + 4 X²` while `σ_ψ (σ_φ X) = 2 X + 2 X²`.
+The final examples check the composition order for $`\varphi = 2 X` and $`\psi = X + X^2` over
+$`\mathbb{Q}`: $`\sigma_{\varphi}(\sigma_{\psi}(X)) = 2 X + 4 X^2` while
+$`\sigma_{\psi}(\sigma_{\varphi}(X)) = 2 X + 2 X^2`.
 
 ## Main definitions
 
-* `TauCeti.LaurentSeries.substAlgEquiv φ`: the substitution automorphism `f ↦ f (φ)` of `R⸨X⸩`.
-* `TauCeti.LaurentSeries.substAlgEquivHom`: `φ ↦ σ_φ` as a homomorphism to the opposite of the
-  automorphism group.
-* `TauCeti.LaurentSeries.substAlgEquivRestrictScalars k φ`: `σ_φ` as an automorphism of
-  `k`-algebras for a `k`-algebra `R`, with the coefficientwise `k`-algebra structure of `R⸨X⸩`.
+* {forward}`TauCeti.LaurentSeries.substAlgEquiv` $`\varphi`: the substitution automorphism
+  $`f \mapsto f (\varphi)` of $`R(\!(X)\!)`.
+* {forward}`TauCeti.LaurentSeries.substAlgEquivHom`: $`\varphi \mapsto \sigma_{\varphi}` as a
+  homomorphism to the opposite of the automorphism group.
+* {forward}`TauCeti.LaurentSeries.substAlgEquivRestrictScalars` $`k` $`\varphi`:
+  $`\sigma_{\varphi}` as an automorphism of $`k`-algebras for a $`k`-algebra $`R`, with the
+  coefficientwise $`k`-algebra structure of $`R(\!(X)\!)`.
 
 ## Main results
 
-* `TauCeti.LaurentSeries.isUnit_coe_of_isUnit_coeff_one`: a power series without constant
-  coefficient whose linear coefficient is a unit is a unit of `R⸨X⸩`.
-* `PowerSeries.isUnit_coe_substInvOfIsUnit`: the compositional inverse of a formal coordinate
-  is a Laurent unit.
-* `TauCeti.LaurentSeries.substAlgEquiv_coe`: on power series it is
-  `TauCeti.FormalCoordinate.substAlgEquiv`.
-* `TauCeti.LaurentSeries.algHom_eq_substAlgEquiv`: it is the only `R`-algebra endomorphism of
-  `R⸨X⸩` extending substitution of power series.
-* `TauCeti.LaurentSeries.substOfIsUnit_eq_substAlgEquiv`: `σ_φ` is the substitution
-  `TauCeti.LaurentSeries.substOfIsUnit` of the unit `φ` of `R⸨X⸩`.
-* `PowerSeries.substAlgEquiv_substOfIsUnit_substInvOfIsUnit` shows that `σ_φ` undoes
-  substitution of the compositional inverse of `φ`.
-* `TauCeti.LaurentSeries.substAlgEquiv_single`: `σ_φ (a X ^ n) = a φ ^ n` for every integer `n`.
-* `TauCeti.LaurentSeries.substAlgEquiv_mul`: `σ_(φ ∘ ψ) = σ_ψ ∘ σ_φ`.
-* `TauCeti.LaurentSeries.mapRingHom_substAlgEquiv`: naturality in the coefficient ring.
-* `TauCeti.LaurentSeries.substAlgEquiv_homothety`: the homothety by `a` gives rescaling by `a`.
-* `TauCeti.LaurentSeries.derivative_substAlgEquiv`: the chain rule.
-* `TauCeti.LaurentSeries.coeff_neg_one_substAlgEquiv_mul_derivative`: invariance of the residue.
+* {forward}`TauCeti.LaurentSeries.isUnit_coe_of_isUnit_coeff_one`: a power series without constant
+  coefficient whose linear coefficient is a unit is a unit of $`R(\!(X)\!)`.
+* {forward}`PowerSeries.isUnit_coe_substInvOfIsUnit`: the compositional inverse of a formal
+  coordinate is a Laurent unit.
+* {forward}`TauCeti.LaurentSeries.substAlgEquiv_coe`: on power series it is
+  {name}`TauCeti.FormalCoordinate.substAlgEquiv`.
+* {forward}`TauCeti.LaurentSeries.algHom_eq_substAlgEquiv`: it is the only $`R`-algebra endomorphism
+  of $`R(\!(X)\!)` extending substitution of power series.
+* {forward}`TauCeti.LaurentSeries.substOfIsUnit_eq_substAlgEquiv`: $`\sigma_{\varphi}` is the
+  substitution {name}`TauCeti.LaurentSeries.substOfIsUnit` of the unit $`\varphi` of $`R(\!(X)\!)`.
+* {forward}`PowerSeries.substAlgEquiv_substOfIsUnit_substInvOfIsUnit` shows that $`\sigma_{\varphi}`
+  undoes substitution of the compositional inverse of $`\varphi`.
+* {forward}`TauCeti.LaurentSeries.substAlgEquiv_single`: $`\sigma_{\varphi}(a X^n) = a \varphi^n`
+  for every integer $`n`.
+* {forward}`TauCeti.LaurentSeries.substAlgEquiv_mul`:
+  $`\sigma_{\varphi \circ \psi} = \sigma_{\psi} \circ \sigma_{\varphi}`.
+* {forward}`TauCeti.LaurentSeries.mapRingHom_substAlgEquiv`: naturality in the coefficient ring.
+* {forward}`TauCeti.LaurentSeries.substAlgEquiv_homothety`: the homothety by $`a` gives rescaling by
+  $`a`.
+* {forward}`TauCeti.LaurentSeries.derivative_substAlgEquiv`: the chain rule.
+* {forward}`TauCeti.LaurentSeries.coeff_neg_one_substAlgEquiv_mul_derivative`: invariance of the
+  residue.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §3.5, for the group of coordinate
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §3.5, for the group of coordinate
   changes of the formal disc and its action on Laurent series and differential forms.
 -/
 
@@ -96,12 +114,12 @@ theorem isUnit_coe_toPowerSeries (φ : FormalCoordinate R) : IsUnit (φ.toPowerS
     Submonoid.powers (X : R⟦X⟧))
 
 /-- A power series without constant coefficient whose linear coefficient is a unit is a unit of
-`R⸨X⸩`: it is `X` times a unit power series. -/
+{lean}`R⸨X⸩`: it is {name}`X` times a unit power series. -/
 theorem isUnit_coe_of_isUnit_coeff_one {f : R⟦X⟧} (h₀ : constantCoeff f = 0)
     (h₁ : IsUnit (coeff 1 f)) : IsUnit (f : R⸨X⸩) :=
   isUnit_coe_toPowerSeries ⟨f, h₀, h₁⟩
 
-/-- For any series with unit linear coefficient, `substInvOfIsUnit` produces a Laurent unit.
+/-- For any series with unit linear coefficient, {name}`substInvOfIsUnit` produces a Laurent unit.
 Only the interpretation as a compositional inverse requires the constant term to vanish. -/
 @[simp]
 theorem _root_.PowerSeries.isUnit_coe_substInvOfIsUnit (g : R⟦X⟧)
@@ -109,7 +127,7 @@ theorem _root_.PowerSeries.isUnit_coe_substInvOfIsUnit (g : R⟦X⟧)
     IsUnit ((substInvOfIsUnit g hg₁ : R⟦X⟧) : R⸨X⸩) :=
   isUnit_coe_of_isUnit_coeff_one (constantCoeff_substInvOfIsUnit g hg₁) (by simp)
 
-/-- Substituting a formal coordinate into `X ^ n` gives a unit of `R⸨X⸩`. -/
+/-- Substituting a formal coordinate into $`X^n` gives a unit of {lean}`R⸨X⸩`. -/
 private theorem isUnit_coe_substAlgEquiv_X_pow (φ : FormalCoordinate R) (n : ℕ) :
     IsUnit ((φ.substAlgEquiv (X ^ n) : R⟦X⟧) : R⸨X⸩) := by
   rw [map_pow, FormalCoordinate.substAlgEquiv_X, PowerSeries.coe_pow]
@@ -136,10 +154,11 @@ private theorem substOfIsUnitRingHom_one :
     rw [substOfIsUnitRingHom_coe_toPowerSeries, FormalCoordinate.substAlgEquiv_one,
       AlgEquiv.one_apply, RingHom.id_apply]
 
-/-- The substitution automorphism `σ_φ : f ↦ f (φ)` of `R⸨X⸩` attached to a formal coordinate `φ`
-over a commutative ring, with inverse the substitution of the compositional inverse `φ⁻¹`. It
-extends the substitution automorphism `TauCeti.FormalCoordinate.substAlgEquiv` of `R⟦X⟧`, and is
-the substitution `TauCeti.LaurentSeries.substOfIsUnitRingHom` of the unit `φ` of `R⸨X⸩`. -/
+/-- The substitution automorphism $`\sigma_{\varphi} : f \mapsto f (\varphi)` of {lean}`R⸨X⸩`
+attached to a formal coordinate {lean}`φ` over a commutative ring, with inverse the substitution of
+the compositional inverse $`\varphi^{-1}`. It extends the substitution automorphism
+{name}`TauCeti.FormalCoordinate.substAlgEquiv` of {lean}`R⟦X⟧`, and is the substitution
+{name}`TauCeti.LaurentSeries.substOfIsUnitRingHom` of the unit {lean}`φ` of {lean}`R⸨X⸩`. -/
 noncomputable def substAlgEquiv (φ : FormalCoordinate R) : R⸨X⸩ ≃ₐ[R] R⸨X⸩ where
   __ := RingEquiv.ofRingHom (substOfIsUnitRingHom (isUnit_coe_toPowerSeries φ) φ.hasSubst)
     (substOfIsUnitRingHom (isUnit_coe_toPowerSeries φ⁻¹) φ⁻¹.hasSubst)
@@ -155,43 +174,43 @@ noncomputable def substAlgEquiv (φ : FormalCoordinate R) : R⸨X⸩ ≃ₐ[R] R
     rw [← ofPowerSeries_C, substOfIsUnitRingHom_coe_toPowerSeries, ← PowerSeries.algebraMap_eq,
       AlgEquiv.commutes]
 
-/-- For a formal coordinate `φ = u X + ⋯`, `u` a unit, the substitution
-`TauCeti.LaurentSeries.substOfIsUnit` of the unit `φ` of `R⸨X⸩` is the substitution automorphism
-`TauCeti.LaurentSeries.substAlgEquiv φ`. -/
+/-- For a formal coordinate $`\varphi = u X + \cdots`, $`u` a unit, the substitution
+{name}`TauCeti.LaurentSeries.substOfIsUnit` of the unit {lean}`φ` of {lean}`R⸨X⸩` is the
+substitution automorphism {lean}`TauCeti.LaurentSeries.substAlgEquiv φ`. -/
 theorem substOfIsUnit_eq_substAlgEquiv (φ : FormalCoordinate R)
     (hf : IsUnit (φ.toPowerSeries : R⸨X⸩)) (H : R⸨X⸩) :
     substOfIsUnit hf H = substAlgEquiv φ H :=
   (substOfIsUnitRingHom_apply hf φ.hasSubst H).symm
 
-/-- On power series, the substitution automorphism of `R⸨X⸩` is that of `R⟦X⟧`. -/
+/-- On power series, the substitution automorphism of {lean}`R⸨X⸩` is that of {lean}`R⟦X⟧`. -/
 @[simp]
 theorem substAlgEquiv_coe (φ : FormalCoordinate R) (f : R⟦X⟧) :
     substAlgEquiv φ (f : R⸨X⸩) = ((φ.substAlgEquiv f : R⟦X⟧) : R⸨X⸩) :=
   substOfIsUnitRingHom_coe_toPowerSeries φ f
 
-/-- Substitution sends the variable `X = single 1 1` to `φ`. -/
+/-- Substitution sends the variable $`X` = {lean}`(single 1 1 : R⸨X⸩)` to {lean}`φ`. -/
 @[simp]
 theorem substAlgEquiv_single_one (φ : FormalCoordinate R) :
     substAlgEquiv φ (single 1 1) = (φ.toPowerSeries : R⸨X⸩) := by
   rw [← PowerSeries.coe_X, substAlgEquiv_coe, FormalCoordinate.substAlgEquiv_X]
 
-/-- **Uniqueness of the extension.** An `R`-algebra endomorphism of `R⸨X⸩` that substitutes `φ`
-into power series is the substitution automorphism `σ_φ`. -/
+/-- *Uniqueness of the extension.* An {lean}`R`-algebra endomorphism of {lean}`R⸨X⸩` that
+substitutes {lean}`φ` into power series is the substitution automorphism $`\sigma_{\varphi}`. -/
 theorem algHom_eq_substAlgEquiv (φ : FormalCoordinate R) (σ : R⸨X⸩ →ₐ[R] R⸨X⸩)
     (h : ∀ f : R⟦X⟧, σ f = ((φ.substAlgEquiv f : R⟦X⟧) : R⸨X⸩)) :
     ⇑σ = substAlgEquiv φ :=
   congr(⇑$(ringHom_eq_substOfIsUnitRingHom (isUnit_coe_toPowerSeries φ) φ.hasSubst σ fun f ↦ by
     rw [RingHom.coe_coe, h, FormalCoordinate.substAlgEquiv_apply]))
 
-/-- Substitution fixes the constants, in the simp-normal form `single 0 a` of `C a`. -/
+/-- Substitution fixes the constants, in the simp-normal form {lean}`single 0 a` of {lean}`C a`. -/
 @[simp]
 theorem substAlgEquiv_single_zero (φ : FormalCoordinate R) (a : R) :
     substAlgEquiv φ (single 0 a) = single 0 a := by
   rw [← HahnSeries.C_apply, ← ofPowerSeries_C, substAlgEquiv_coe, ← PowerSeries.algebraMap_eq,
     AlgEquiv.commutes]
 
-/-- Write `φ = X v` with `v` a unit power series. Substitution sends the monomial `a X ^ n`, for
-every integer `n`, to `a φ ^ n = a X ^ n v ^ n`. -/
+/-- Write $`\varphi = X v` with {lean}`v` a unit power series. Substitution sends the monomial
+$`a X^n`, for every integer {lean}`n`, to $`a \varphi^n = a X^n v^n`. -/
 theorem substAlgEquiv_single_of_eq_X_mul (φ : FormalCoordinate R) {v : R⟦X⟧ˣ}
     (hv : φ.toPowerSeries = X * (v : R⟦X⟧)) (n : ℤ) (a : R) :
     substAlgEquiv φ (single n a) = single n a * ((↑(v ^ n) : R⟦X⟧) : R⸨X⸩) := by
@@ -205,15 +224,16 @@ theorem substAlgEquiv_single_of_eq_X_mul (φ : FormalCoordinate R) {v : R⟦X⟧
     rw [single_mul_single, zero_add, mul_one]
   rw [hC, map_mul, substAlgEquiv_single_zero, hone, mul_assoc]
 
-/-- Substitution sends the monomial `a X ^ n`, for every integer `n`, to `a φ ^ n`, a power of the
-unit `φ` of `R⸨X⸩`. -/
+/-- Substitution sends the monomial $`a X^n`, for every integer {lean}`n`, to $`a \varphi^n`, a
+power of the unit {lean}`φ` of {lean}`R⸨X⸩`. -/
 theorem substAlgEquiv_single (φ : FormalCoordinate R) (n : ℤ) (a : R) :
     substAlgEquiv φ (single n a) =
       (HahnSeries.C a : R⸨X⸩) * (((isUnit_coe_toPowerSeries φ).unit ^ n : R⸨X⸩ˣ) : R⸨X⸩) := by
   rw [← substOfIsUnit_eq_substAlgEquiv φ (isUnit_coe_toPowerSeries φ),
     substOfIsUnit_single _ φ.hasSubst, C_mul_eq_smul]
 
-/-- Substitution automorphisms reverse composition: `σ_(φ ∘ ψ) = σ_ψ ∘ σ_φ`. -/
+/-- Substitution automorphisms reverse composition:
+$`\sigma_{\varphi \circ \psi} = \sigma_{\psi} \circ \sigma_{\varphi}`. -/
 @[simp]
 theorem substAlgEquiv_mul (φ ψ : FormalCoordinate R) :
     substAlgEquiv (φ * ψ) = substAlgEquiv ψ * substAlgEquiv φ :=
@@ -221,18 +241,19 @@ theorem substAlgEquiv_mul (φ ψ : FormalCoordinate R) :
     rw [AlgEquiv.mul_apply]
     exact (congr($(substOfIsUnitRingHom_comp φ ψ) f)).symm
 
-/-- Substituting the identity coordinate `X` is the identity. -/
+/-- Substituting the identity coordinate {name}`X` is the identity. -/
 @[simp]
 theorem substAlgEquiv_one : substAlgEquiv (1 : FormalCoordinate R) = 1 :=
   AlgEquiv.ext fun f ↦ congr($(substOfIsUnitRingHom_one) f)
 
-/-- The inverse of `σ_φ` is the substitution of the compositional inverse `φ⁻¹`. -/
+/-- The inverse of $`\sigma_{\varphi}` is the substitution of the compositional inverse
+$`\varphi^{-1}`. -/
 @[simp]
 theorem substAlgEquiv_symm (φ : FormalCoordinate R) :
     (substAlgEquiv φ).symm = substAlgEquiv φ⁻¹ :=
   AlgEquiv.ext fun _ ↦ rfl
 
-/-- Substituting the compositional inverse of `g` and then `g` into a Laurent series
+/-- Substituting the compositional inverse of {lean}`g` and then {lean}`g` into a Laurent series
 recovers the original series. -/
 @[simp]
 theorem _root_.PowerSeries.substAlgEquiv_substOfIsUnit_substInvOfIsUnit (g : R⟦X⟧)
@@ -244,8 +265,9 @@ theorem _root_.PowerSeries.substAlgEquiv_substOfIsUnit_substInvOfIsUnit (g : R�
   simp only [FormalCoordinate.toPowerSeries_inv] at h
   rw [h, AlgEquiv.apply_symm_apply]
 
-/-- The map `φ ↦ σ_φ` from formal coordinates to the opposite of the automorphism group of
-`R⸨X⸩`. It is a homomorphism because `σ_(φ ∘ ψ) = σ_ψ ∘ σ_φ`. -/
+/-- The map $`\varphi \mapsto \sigma_{\varphi}` from formal coordinates to the opposite of the
+automorphism group of {lean}`R⸨X⸩`. It is a homomorphism because
+$`\sigma_{\varphi \circ \psi} = \sigma_{\psi} \circ \sigma_{\varphi}`. -/
 noncomputable def substAlgEquivHom : FormalCoordinate R →* (R⸨X⸩ ≃ₐ[R] R⸨X⸩)ᵐᵒᵖ where
   toFun φ := .op (substAlgEquiv φ)
   map_one' := by simp
@@ -255,33 +277,34 @@ noncomputable def substAlgEquivHom : FormalCoordinate R →* (R⸨X⸩ ≃ₐ[R]
 theorem substAlgEquivHom_apply (φ : FormalCoordinate R) :
     substAlgEquivHom φ = .op (substAlgEquiv φ) := (rfl)
 
-/-- A formal coordinate is determined by its substitution automorphism of `R⸨X⸩`. -/
+/-- A formal coordinate is determined by its substitution automorphism of {lean}`R⸨X⸩`. -/
 theorem substAlgEquiv_injective :
     Function.Injective (substAlgEquiv : FormalCoordinate R → R⸨X⸩ ≃ₐ[R] R⸨X⸩) := fun φ ψ h ↦
   FormalCoordinate.ext <| HahnSeries.ofPowerSeries_injective <| by
     rw [← substAlgEquiv_single_one, h, substAlgEquiv_single_one]
 
-/-- The homomorphism `φ ↦ σ_φ` is injective. -/
+/-- The homomorphism $`\varphi \mapsto \sigma_{\varphi}` is injective. -/
 theorem substAlgEquivHom_injective :
     Function.Injective (substAlgEquivHom : FormalCoordinate R →* (R⸨X⸩ ≃ₐ[R] R⸨X⸩)ᵐᵒᵖ) :=
   MulOpposite.op_injective.comp substAlgEquiv_injective
 
-/-- The ring homomorphisms underlying `σ_φ` and its inverse are inverse to each other, so that
-`σ_φ`-semilinear equivalences can be formed. -/
+/-- The ring homomorphisms underlying $`\sigma_{\varphi}` and its inverse are inverse to each other,
+so that $`\sigma_{\varphi}`-semilinear equivalences can be formed. -/
 instance (φ : FormalCoordinate R) :
     RingHomInvPair ((substAlgEquiv φ).toRingEquiv : R⸨X⸩ →+* R⸨X⸩)
       ((substAlgEquiv φ).toRingEquiv.symm : R⸨X⸩ →+* R⸨X⸩) :=
   .of_ringEquiv _
 
-/-- The ring homomorphisms underlying the inverse of `σ_φ` and `σ_φ` are inverse to each other. -/
+/-- The ring homomorphisms underlying the inverse of $`\sigma_{\varphi}` and $`\sigma_{\varphi}` are
+inverse to each other. -/
 instance (φ : FormalCoordinate R) :
     RingHomInvPair ((substAlgEquiv φ).toRingEquiv.symm : R⸨X⸩ →+* R⸨X⸩)
       ((substAlgEquiv φ).toRingEquiv : R⸨X⸩ →+* R⸨X⸩) :=
   .of_ringEquiv_symm _
 
 /-- Substitution automorphisms are natural in the coefficient ring: applying a ring homomorphism
-`σ : R →+* S` to the coefficients intertwines `σ_φ` with the substitution automorphism of the
-base-changed coordinate. -/
+{lean}`σ : R →+* S` to the coefficients intertwines $`\sigma_{\varphi}` with the substitution
+automorphism of the base-changed coordinate. -/
 theorem mapRingHom_substAlgEquiv {S : Type*} [CommRing S] (σ : R →+* S) (φ : FormalCoordinate R)
     (f : R⸨X⸩) :
     mapRingHom σ (substAlgEquiv φ f) =
@@ -292,8 +315,8 @@ theorem mapRingHom_substAlgEquiv {S : Type*} [CommRing S] (σ : R →+* S) (φ :
   simp only [FormalCoordinate.toPowerSeries_map]
   exact map_substOfIsUnit σ _ φ.hasSubst _ f
 
-/-- The substitution automorphism of the homothety `X ↦ a X` by a unit `a` is the rescaling by
-`a`. -/
+/-- The substitution automorphism of the homothety $`X \mapsto a X` by a unit {lean}`a` is the
+rescaling by {lean}`a`. -/
 @[simp]
 theorem substAlgEquiv_homothety (a : Rˣ) :
     substAlgEquiv (FormalCoordinate.homothety a) = rescale a :=
@@ -314,12 +337,13 @@ attribute [local instance 1100] HahnSeries.instAlgebra
 
 variable (k : Type*) [CommSemiring k] [Algebra k R]
 
-/-- The substitution automorphism `σ_φ` of `R⸨X⸩` as an automorphism of `k`-algebras, for a
-`k`-algebra `R` and the coefficientwise `k`-algebra structure `HahnSeries.instAlgebra` of `R⸨X⸩`,
-the one carried by the loop groups `G(R⸨X⸩)`. Since `substAlgEquiv φ` is `R`-linear for the
-structure inherited from `R⟦X⟧`, which agrees with the coefficientwise one only propositionally,
-`AlgEquiv.restrictScalars` does not apply directly. Statements using it select the
-coefficientwise structure with `attribute [local instance 1100] HahnSeries.instAlgebra`. -/
+/-- The substitution automorphism $`\sigma_{\varphi}` of {lean}`R⸨X⸩` as an automorphism of
+{lean}`k`-algebras, for a {lean}`k`-algebra {lean}`R` and the coefficientwise {lean}`k`-algebra
+structure {name}`HahnSeries.instAlgebra` of {lean}`R⸨X⸩`, the one carried by the loop groups
+$`G(R(\!(X)\!))`. Since {lean}`substAlgEquiv φ` is {lean}`R`-linear for the structure inherited from
+{lean}`R⟦X⟧`, which agrees with the coefficientwise one only propositionally,
+{name}`AlgEquiv.restrictScalars` does not apply directly. Statements using it select the
+coefficientwise structure with {lit}`attribute [local instance 1100] HahnSeries.instAlgebra`. -/
 noncomputable def substAlgEquivRestrictScalars (φ : FormalCoordinate R) : R⸨X⸩ ≃ₐ[k] R⸨X⸩ :=
   -- `substAlgEquiv φ` is stated for the `R`-algebra structure inherited from `R⟦X⟧`, which the
   -- local instance would otherwise replace by the coefficientwise one.
@@ -327,7 +351,7 @@ noncomputable def substAlgEquivRestrictScalars (φ : FormalCoordinate R) : R⸨X
     rw [HahnSeries.algebraMap_apply, HahnSeries.C_apply]
     exact substAlgEquiv_single_zero φ _
 
-/-- The `k`-algebra form of `σ_φ` has the same values as `σ_φ`. -/
+/-- The {lean}`k`-algebra form of $`\sigma_{\varphi}` has the same values as $`\sigma_{\varphi}`. -/
 @[simp]
 theorem substAlgEquivRestrictScalars_apply (φ : FormalCoordinate R) (f : R⸨X⸩) :
     substAlgEquivRestrictScalars k φ f = substAlgEquiv φ f :=
@@ -337,8 +361,8 @@ end RestrictScalars
 
 /-! ### Differentiation and residues -/
 
-/-- **Chain rule for substitution of a formal coordinate.** The derivative of `f (φ)` is
-`(Df)(φ) * Dφ`, over every commutative ring. -/
+/-- *Chain rule for substitution of a formal coordinate.* The derivative of $`f (\varphi)` is
+$`(Df)(\varphi) \cdot D\varphi`, over every commutative ring. -/
 theorem derivative_substAlgEquiv (φ : FormalCoordinate R) (f : R⸨X⸩) :
     _root_.LaurentSeries.derivative R (substAlgEquiv φ f) =
       substAlgEquiv φ (_root_.LaurentSeries.derivative R f) *
@@ -365,7 +389,7 @@ theorem derivative_substAlgEquiv (φ : FormalCoordinate R) (f : R⸨X⸩) :
   refine hx.mul_left_cancel ?_
   linear_combination h₁ - D φ.toPowerSeries * h₂
 
-/-- The residue of `φ ^ (-(k + 1)) dφ` is `1` for `k = 0` and `0` otherwise, over every
+/-- The residue of $`\varphi^{-(k+1)}\,d\varphi` is $`1` for $`k = 0` and $`0` otherwise, over every
 commutative ring. -/
 private theorem coeff_neg_one_substAlgEquiv_single_mul_derivative (φ : FormalCoordinate R)
     (k : ℕ) (c : R) :
@@ -398,9 +422,9 @@ private theorem coeff_neg_one_substAlgEquiv_single_mul_derivative (φ : FormalCo
     rw [one_smul, one_mul] at h
     exact (congrArg (c * ·) h).trans (mul_zero c)
 
-/-- **Invariance of the residue under a formal coordinate change.** Over every commutative ring,
-the residue of `f (φ) dφ` is that of `f dX`: the coefficient of `X⁻¹` in `f (φ) * Dφ` is the
-coefficient of `X⁻¹` in `f`. -/
+/-- *Invariance of the residue under a formal coordinate change.* Over every commutative ring, the
+residue of $`f(\varphi)\,d\varphi` is that of $`f\,dX`: the coefficient of $`X^{-1}` in
+$`f(\varphi) \cdot D\varphi` is the coefficient of $`X^{-1}` in {lean}`f`. -/
 theorem coeff_neg_one_substAlgEquiv_mul_derivative (φ : FormalCoordinate R) (f : R⸨X⸩) :
     (substAlgEquiv φ f * _root_.LaurentSeries.derivative R (φ.toPowerSeries : R⸨X⸩)).coeff (-1) =
       f.coeff (-1) := by
@@ -438,11 +462,11 @@ theorem coeff_neg_one_substAlgEquiv_mul_derivative (φ : FormalCoordinate R) (f 
           split_ifs <;> first | rfl | omega
       _ = f.coeff (-1) := by rw [coeff_sub, sub_add_cancel]
 
-/-! ### The composition order for `φ = 2 X` and `ψ = X + X²` -/
+/-! ### The composition order for $`\varphi = 2 X` and $`\psi = X + X^2` -/
 
 section Check
 
-/-- `ψ = X + X²` over `ℚ` is the Laurent series `X + X²`. -/
+/-- $`\psi = X + X^2` over $`\mathbb{Q}` is the Laurent series $`X + X^2`. -/
 private theorem coe_toPowerSeries_X_add_X_sq :
     ((FormalCoordinate.ofStrictCoeffs (Pi.single 1 1) : FormalCoordinate ℚ).toPowerSeries :
       ℚ⸨X⸩) = single 1 1 + single 2 1 := by
@@ -450,7 +474,8 @@ private theorem coe_toPowerSeries_X_add_X_sq :
     ofPowerSeries_X, ofPowerSeries_C, HahnSeries.C_apply, single_pow, single_mul_single]
   simp
 
-/-- For `φ = 2 X` and `ψ = X + X²`: `σ_φ (σ_ψ X) = (ψ ∘ φ) (X) = 2 X + 4 X²`. -/
+/-- For $`\varphi = 2 X` and $`\psi = X + X^2`:
+$`\sigma_{\varphi}(\sigma_{\psi}(X)) = (\psi \circ \varphi)(X) = 2 X + 4 X^2`. -/
 private theorem substAlgEquiv_two_X_mul_X_add_X_sq :
     (substAlgEquiv (FormalCoordinate.homothety (Units.mk0 (2 : ℚ) two_ne_zero)) *
       substAlgEquiv (FormalCoordinate.ofStrictCoeffs (Pi.single 1 1)) : ℚ⸨X⸩ ≃ₐ[ℚ] ℚ⸨X⸩)
@@ -459,7 +484,8 @@ private theorem substAlgEquiv_two_X_mul_X_add_X_sq :
     substAlgEquiv_homothety, map_add, rescale_single, rescale_single]
   norm_num
 
-/-- For `φ = 2 X` and `ψ = X + X²`: `σ_ψ (σ_φ X) = (φ ∘ ψ) (X) = 2 X + 2 X²`. -/
+/-- For $`\varphi = 2 X` and $`\psi = X + X^2`:
+$`\sigma_{\psi}(\sigma_{\varphi}(X)) = (\varphi \circ \psi)(X) = 2 X + 2 X^2`. -/
 private theorem substAlgEquiv_X_add_X_sq_mul_two_X :
     (substAlgEquiv (FormalCoordinate.ofStrictCoeffs (Pi.single 1 1)) *
       substAlgEquiv (FormalCoordinate.homothety (Units.mk0 (2 : ℚ) two_ne_zero)) :

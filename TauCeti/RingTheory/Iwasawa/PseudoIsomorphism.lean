@@ -20,73 +20,78 @@ import TauCeti.NumberTheory.Padics.PowerSeries.Ideal
 import TauCeti.RingTheory.Finiteness.Finsupp
 import TauCeti.RingTheory.Localization.Module
 import TauCeti.RingTheory.Support.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudo-isomorphisms
 
-A linear map `f : M → N` of modules over a commutative ring `A` is a *pseudo-isomorphism* if its
+A linear map $`f : M \to N` of modules over a commutative ring $`A` is a _pseudo-isomorphism_ if its
 kernel and cokernel are pseudo-null. The structure theory of finitely generated modules over a
-noetherian normal domain, and in particular of Iwasawa modules over `Λ = O⟦T⟧`, classifies modules
-up to pseudo-isomorphism: a finitely generated `Λ`-module admits a pseudo-isomorphism to an
-elementary module, and the characteristic ideal and the invariants `μ` and `λ` are invariant under
-pseudo-isomorphism.
+noetherian normal domain, and in particular of Iwasawa modules over $`\Lambda = O[[T]]`, classifies
+modules up to pseudo-isomorphism: a finitely generated $`\Lambda`-module admits a pseudo-isomorphism
+to an elementary module, and the characteristic ideal and the invariants $`\mu` and $`\lambda` are
+invariant under pseudo-isomorphism.
 
 Over a noetherian ring a map of finitely generated modules is a pseudo-isomorphism exactly when it
-becomes an isomorphism after localizing at every prime of height at most one. This local
-criterion drives the rest of the file: pseudo-isomorphisms compose, multiplication by an element
-lying in no prime of height at most one of the support is a pseudo-isomorphism, and a
-pseudo-isomorphism onto a finitely generated torsion module can be reversed. The last statement
-fails for modules that are not torsion: over `ℤ_p⟦T⟧` the inclusion of the maximal ideal is a
-pseudo-isomorphism, while no pseudo-isomorphism goes the other way (Neukirch–Schmidt–Wingberg,
-Chapter V, §3, Exercise 1).
+becomes an isomorphism after localizing at every prime of height at most one. This local criterion
+drives the rest of the file: pseudo-isomorphisms compose, multiplication by an element lying in no
+prime of height at most one of the support is a pseudo-isomorphism, and a pseudo-isomorphism onto a
+finitely generated torsion module can be reversed. The last statement fails for modules that are not
+torsion: over $`\mathbb{Z}_p[[T]]` the inclusion of the maximal ideal is a pseudo-isomorphism, while
+no pseudo-isomorphism goes the other way (Neukirch–Schmidt–Wingberg, Chapter V, §3, Exercise 1).
 
 ## Main definitions
 
-* `TauCeti.Iwasawa.IsPseudoIsomorphism f`: the kernel and the cokernel of `f` are pseudo-null.
+* {forward}`TauCeti.Iwasawa.IsPseudoIsomorphism` $`f`: the kernel and the cokernel of $`f` are
+  pseudo-null.
 
 ## Main results
 
-* `TauCeti.Iwasawa.isPseudoIsomorphism_iff_bijective_localizedModule_map`: the local criterion,
-  over a noetherian ring and for finitely generated modules.
-* `TauCeti.Iwasawa.IsPseudoIsomorphism.comp`: over a noetherian ring, composites of
+* {forward}`TauCeti.Iwasawa.isPseudoIsomorphism_iff_bijective_localizedModule_map`: the local
+  criterion, over a noetherian ring and for finitely generated modules.
+* {forward}`TauCeti.Iwasawa.IsPseudoIsomorphism.comp`: over a noetherian ring, composites of
   pseudo-isomorphisms are pseudo-isomorphisms.
-* `TauCeti.Iwasawa.IsPseudoIsomorphism.prodMap`: a product of pseudo-isomorphisms is a
+* {forward}`TauCeti.Iwasawa.IsPseudoIsomorphism.prodMap`: a product of pseudo-isomorphisms is a
   pseudo-isomorphism.
-* `TauCeti.Iwasawa.IsPseudoIsomorphism.restrict_torsion`: over a noetherian domain, a
+* {forward}`TauCeti.Iwasawa.IsPseudoIsomorphism.restrict_torsion`: over a noetherian domain, a
   pseudo-isomorphism restricts to a pseudo-isomorphism between the torsion submodules.
-* `TauCeti.Iwasawa.IsPseudoIsomorphism.isTorsion_iff`: over a domain, the source of a
+* {forward}`TauCeti.Iwasawa.IsPseudoIsomorphism.isTorsion_iff`: over a domain, the source of a
   pseudo-isomorphism is torsion iff its target is.
-* `TauCeti.Iwasawa.IsPseudoIsomorphism.finite_iff`: over a noetherian ring, the source of a
+* {forward}`TauCeti.Iwasawa.IsPseudoIsomorphism.finite_iff`: over a noetherian ring, the source of a
   pseudo-isomorphism is finitely generated iff its target is.
-* `TauCeti.Iwasawa.isPseudoIsomorphism_lsmul`: multiplication by `a` on a finitely generated
-  module `M` is a pseudo-isomorphism if `a` lies in no prime of height at most one in the support
-  of `M`.
-* `TauCeti.Iwasawa.isPseudoIsomorphism_prod_mkQ`: if `φ : M → N` restricts to multiplication by
-  `a` on a finitely generated submodule `N`, and `a` lies in no prime of height at most one in the
-  support of `N`, then `φ.prod N.mkQ : M → N × M ⧸ N` is a pseudo-isomorphism.
-* `TauCeti.Iwasawa.IsPseudoIsomorphism.exists_reverse`: over a noetherian ring, a
-  pseudo-isomorphism `M → N` onto a finitely generated torsion module gives a pseudo-isomorphism
-  `N → M`.
-* `TauCeti.Iwasawa.isPseudoIsomorphism_iff_bijective`: over a ring of dimension at most one, such
-  as a Dedekind domain, pseudo-isomorphisms are the isomorphisms.
-* `TauCeti.Iwasawa.isPseudoIsomorphism_iff_finite`: over a noetherian local ring of dimension two
-  with finite residue field, such as `O⟦T⟧`, a pseudo-isomorphism is a map with finite kernel and
-  cokernel.
-* `TauCeti.Iwasawa.IsPseudoIsomorphism.natCard_quotSMulTop_div_natCard_torsionBy_eq`: over such a
-  ring, a pseudo-isomorphism `M → N` preserves the Euler quotient `#(M ⧸ rM) / #M[r]` of every
-  scalar `r`; `TauCeti.Iwasawa.IsPseudoIsomorphism.finite_torsionBy_iff` and
-  `TauCeti.Iwasawa.IsPseudoIsomorphism.finite_quotSMulTop_iff` say that it preserves the finiteness
-  of `M[r]` and of `M ⧸ rM`.
+* {forward}`TauCeti.Iwasawa.isPseudoIsomorphism_lsmul`: multiplication by $`a` on a finitely
+  generated module $`M` is a pseudo-isomorphism if $`a` lies in no prime of height at most one in
+  the support of $`M`.
+* {forward}`TauCeti.Iwasawa.isPseudoIsomorphism_prod_mkQ`: if $`\varphi : M \to N` restricts to
+  multiplication by $`a` on a finitely generated submodule $`N`, and $`a` lies in no prime of height
+  at most one in the support of $`N`, then the map $`M \to N \times M / N` built by
+  {name}`LinearMap.prod` from $`\varphi` and {name}`Submodule.mkQ` of $`N` is a pseudo-isomorphism.
+* {forward}`TauCeti.Iwasawa.IsPseudoIsomorphism.exists_reverse`: over a noetherian ring, a
+  pseudo-isomorphism $`M \to N` onto a finitely generated torsion module gives a pseudo-isomorphism
+  $`N \to M`.
+* {forward}`TauCeti.Iwasawa.isPseudoIsomorphism_iff_bijective`: over a ring of dimension at most
+  one, such as a Dedekind domain, pseudo-isomorphisms are the isomorphisms.
+* {forward}`TauCeti.Iwasawa.isPseudoIsomorphism_iff_finite`: over a noetherian local ring of
+  dimension two with finite residue field, such as $`O[[T]]`, a pseudo-isomorphism is a map with
+  finite kernel and cokernel.
+* {forward}`TauCeti.Iwasawa.IsPseudoIsomorphism.natCard_quotSMulTop_div_natCard_torsionBy_eq`: over
+  such a ring, a pseudo-isomorphism $`M \to N` preserves the Euler quotient $`\#(M / rM) / \#M[r]`
+  of every scalar $`r`; {forward}`TauCeti.Iwasawa.IsPseudoIsomorphism.finite_torsionBy_iff` and
+  {forward}`TauCeti.Iwasawa.IsPseudoIsomorphism.finite_quotSMulTop_iff` say that it preserves the
+  finiteness of $`M[r]` and of $`M / rM`.
 
-The examples at the end of the file are over `Λ = ℤ_p⟦T⟧`. The first checks the multiplication
-criterion: multiplication by `p` on `Λ ⧸ (T) ≅ ℤ_p` is a pseudo-isomorphism, although it is not
-surjective. The second shows that the relation is not symmetric on modules that are not torsion:
-the inclusion of the maximal ideal `𝔪` is a pseudo-isomorphism, but no map `Λ → 𝔪` is one.
+The examples at the end of the file are over $`\Lambda = \mathbb{Z}_p[[T]]`. The first checks the
+multiplication criterion: multiplication by $`p` on $`\Lambda / (T) \cong \mathbb{Z}_p` is a
+pseudo-isomorphism, although it is not surjective. The second shows that the relation is not
+symmetric on modules that are not torsion: the inclusion of the maximal ideal $`\mathfrak{m}` is a
+pseudo-isomorphism, but no map $`\Lambda \to \mathfrak{m}` is one.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, (5.1.5)–(5.1.7).
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, §13.1.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, (5.1.5)–(5.1.7).
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, §13.1.
 -/
 
 public section
@@ -96,8 +101,8 @@ namespace TauCeti.Iwasawa
 variable {A : Type*} [CommRing A] {M N P : Type*} [AddCommGroup M] [Module A M] [AddCommGroup N]
   [Module A N] [AddCommGroup P] [Module A P]
 
-/-- A linear map `f : M → N` is a *pseudo-isomorphism* if its kernel and its cokernel
-`N ⧸ range f` are pseudo-null. -/
+/-- A linear map $`f : M \to N` is a _pseudo-isomorphism_ if its kernel and its cokernel
+{lean}`N ⧸ LinearMap.range f` are pseudo-null. -/
 structure IsPseudoIsomorphism (f : M →ₗ[A] N) : Prop where
   /-- The kernel of a pseudo-isomorphism is pseudo-null. -/
   isPseudoNull_ker : IsPseudoNull A (LinearMap.ker f)
@@ -252,9 +257,9 @@ theorem IsPseudoIsomorphism.isTorsion_iff [IsDomain A] {f : M →ₗ[A] N}
       rw [LinearMap.mem_ker, LinearMap.map_smul_of_tower, ha]⟩)
     exact ⟨b * a, by rw [mul_smul]; exact congr(($hb : M))⟩
 
-/-- The multiplication criterion: over a noetherian ring, multiplication by `a` on a finitely
-generated module `M` is a pseudo-isomorphism if `a` lies in no prime of height at most one in the
-support of `M`. -/
+/-- The multiplication criterion: over a noetherian ring, multiplication by {lean}`a` on a finitely
+generated module {lean}`M` is a pseudo-isomorphism if {lean}`a` lies in no prime of height at most
+one in the support of {lean}`M`. -/
 theorem isPseudoIsomorphism_lsmul [IsNoetherianRing A] [Module.Finite A M] (a : A)
     (ha : ∀ 𝔭 ∈ Module.support A M, 𝔭.asIdeal.height ≤ 1 → a ∉ 𝔭.asIdeal) :
     IsPseudoIsomorphism (LinearMap.lsmul A M a) := by
@@ -264,9 +269,10 @@ theorem isPseudoIsomorphism_lsmul [IsNoetherianRing A] [Module.Finite A M] (a : 
   · have := Module.notMem_support_iff.mp hmem
     exact ⟨Function.injective_of_subsingleton _, Function.surjective_to_subsingleton _⟩
 
-/-- Let `N` be a finitely generated submodule of a module `M` over a noetherian ring, and let
-`φ : M → N` restrict to multiplication by `a` on `N`. If `a` lies in no prime of height at most
-one in the support of `N`, then `m ↦ (φ m, m mod N)` is a pseudo-isomorphism `M → N × M ⧸ N`. -/
+/-- Let {lean}`N` be a finitely generated submodule of a module {lean}`M` over a noetherian ring,
+and let $`\varphi : M \to N` restrict to multiplication by {lean}`a` on {lean}`N`. If {lean}`a` lies
+in no prime of height at most one in the support of {lean}`N`, then
+$`m \mapsto (\varphi(m), m \bmod N)` is a pseudo-isomorphism $`M \to N \times M / N`. -/
 theorem isPseudoIsomorphism_prod_mkQ [IsNoetherianRing A] {N : Submodule A M} [Module.Finite A N]
     {φ : M →ₗ[A] N} {a : A} (hφ : φ ∘ₗ N.subtype = LinearMap.lsmul A N a)
     (ha : ∀ 𝔭 ∈ Module.support A N, 𝔭.asIdeal.height ≤ 1 → a ∉ 𝔭.asIdeal) :
@@ -301,9 +307,9 @@ theorem isPseudoIsomorphism_prod_mkQ [IsNoetherianRing A] {N : Submodule A M} [M
     simp only [π, LinearMap.comp_apply, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
     exact ⟨n, by simp [hφa]⟩
 
-/-- Prime avoidance for a pseudo-isomorphism `f : M → N` onto a finitely generated torsion module
-over a noetherian ring: some `γ` kills `ker f` and `coker f` and lies in no prime of height at most
-one in the support of `N`. -/
+/-- Prime avoidance for a pseudo-isomorphism $`f : M \to N` onto a finitely generated torsion module
+over a noetherian ring: some $`\gamma` kills $`\ker f` and $`\operatorname{coker}(f)` and lies in no
+prime of height at most one in the support of {lean}`N`. -/
 theorem IsPseudoIsomorphism.exists_mem_annihilator_notMem [IsNoetherianRing A] [Module.Finite A N]
     (hN : Module.IsTorsion A N) {f : M →ₗ[A] N} (hf : IsPseudoIsomorphism f) :
     ∃ γ ∈ Module.annihilator A (LinearMap.ker f),
@@ -323,10 +329,10 @@ theorem IsPseudoIsomorphism.exists_mem_annihilator_notMem [IsNoetherianRing A] [
           (Module.mem_support_iff_of_finite.mpr hJ)).not_ge hht
   exact ⟨γ, (Submodule.mem_inf.mp hγJ).1, (Submodule.mem_inf.mp hγJ).2, hγ⟩
 
-/-- Over a noetherian ring, a pseudo-isomorphism `M → N` onto a finitely generated torsion module
-can be reversed: there is a pseudo-isomorphism `N → M`. Without the torsion hypothesis the
-statement fails: the inclusion of the maximal ideal of `ℤ_p⟦T⟧` is a pseudo-isomorphism, but there
-is none in the other direction. -/
+/-- Over a noetherian ring, a pseudo-isomorphism $`M \to N` onto a finitely generated torsion module
+can be reversed: there is a pseudo-isomorphism $`N \to M`. Without the torsion hypothesis the
+statement fails: the inclusion of the maximal ideal of $`\mathbb{Z}_p[[T]]` is a pseudo-isomorphism,
+but there is none in the other direction. -/
 theorem IsPseudoIsomorphism.exists_reverse [IsNoetherianRing A] [Module.Finite A N]
     (hN : Module.IsTorsion A N) {f : M →ₗ[A] N} (hf : IsPseudoIsomorphism f) :
     ∃ g : N →ₗ[A] M, IsPseudoIsomorphism g := by
@@ -358,9 +364,9 @@ theorem isPseudoIsomorphism_iff_bijective [Ring.KrullDimLE 1 A] {f : M →ₗ[A]
       ← isPseudoNull_iff_subsingleton (A := A)]
     exact hf.isPseudoNull_coker
 
-/-- Over a noetherian local ring of dimension two with finite residue field, for example the
-Iwasawa algebra `O⟦T⟧` of a complete discrete valuation ring `O` with finite residue field, a map
-is a pseudo-isomorphism iff its kernel and cokernel are finite. -/
+/-- Over a noetherian local ring of dimension two with finite residue field, for example the Iwasawa
+algebra $`O[[T]]` of a complete discrete valuation ring $`O` with finite residue field, a map is a
+pseudo-isomorphism iff its kernel and cokernel are finite. -/
 theorem isPseudoIsomorphism_iff_finite [IsLocalRing A] [IsNoetherianRing A]
     [Finite (IsLocalRing.ResidueField A)] (hdim : ringKrullDim A = 2) {f : M →ₗ[A] N} :
     IsPseudoIsomorphism f ↔ Finite (LinearMap.ker f) ∧ Finite (N ⧸ LinearMap.range f) :=
@@ -375,32 +381,32 @@ variable [IsLocalRing A] [IsNoetherianRing A] [Finite (IsLocalRing.ResidueField 
 
 include hdim
 
-/-- Over a noetherian local ring of dimension two with finite residue field, such as `O⟦T⟧`, a
-pseudo-isomorphism `M → N` preserves the finiteness of the `r`-torsion: `M[r]` is finite iff
-`N[r]` is. -/
+/-- Over a noetherian local ring of dimension two with finite residue field, such as $`O[[T]]`, a
+pseudo-isomorphism $`M \to N` preserves the finiteness of the {lean}`r`-torsion: $`M[r]` is finite
+iff $`N[r]` is. -/
 theorem IsPseudoIsomorphism.finite_torsionBy_iff (hf : IsPseudoIsomorphism f) :
     Finite (Submodule.torsionBy A M r) ↔ Finite (Submodule.torsionBy A N r) :=
   have := ((isPseudoIsomorphism_iff_finite hdim).1 hf).1
   have := ((isPseudoIsomorphism_iff_finite hdim).1 hf).2
   finite_torsionBy_iff_of_finite_ker_of_finite_coker r f
 
-/-- Over a noetherian local ring of dimension two with finite residue field, such as `O⟦T⟧`, a
-pseudo-isomorphism `M → N` preserves the finiteness of the cokernel of multiplication by `r`:
-`M ⧸ rM` is finite iff `N ⧸ rN` is. -/
+/-- Over a noetherian local ring of dimension two with finite residue field, such as $`O[[T]]`, a
+pseudo-isomorphism $`M \to N` preserves the finiteness of the cokernel of multiplication by
+{lean}`r`: $`M / rM` is finite iff $`N / rN` is. -/
 theorem IsPseudoIsomorphism.finite_quotSMulTop_iff (hf : IsPseudoIsomorphism f) :
     Finite (QuotSMulTop r M) ↔ Finite (QuotSMulTop r N) :=
   have := ((isPseudoIsomorphism_iff_finite hdim).1 hf).1
   have := ((isPseudoIsomorphism_iff_finite hdim).1 hf).2
   finite_quotSMulTop_iff_of_finite_ker_of_finite_coker r f
 
-/-- **The Euler quotient is invariant under pseudo-isomorphism.** Over a noetherian local ring of
-dimension two with finite residue field, such as `O⟦T⟧`, a pseudo-isomorphism `M → N` satisfies
-`#(M ⧸ rM) / #M[r] = #(N ⧸ rN) / #N[r]` for every scalar `r`. Both sides are `0` when the torsion
-groups are infinite. For `r = ω_n` this lets the Euler quotient `#(M ⧸ ω_n M) / #M[ω_n]` of a
-finitely generated module be computed on an elementary module, while the finiteness of the
-coinvariants `M ⧸ ω_n M` and of the invariants `M[ω_n]` transfers by
-`IsPseudoIsomorphism.finite_quotSMulTop_iff` and `IsPseudoIsomorphism.finite_torsionBy_iff`;
-the individual orders need not agree. -/
+/-- *The Euler quotient is invariant under pseudo-isomorphism.* Over a noetherian local ring of
+dimension two with finite residue field, such as $`O[[T]]`, a pseudo-isomorphism $`M \to N`
+satisfies $`\#(M / rM) / \#M[r] = \#(N / rN) / \#N[r]` for every scalar {lean}`r`. Both sides are
+$`0` when the torsion groups are infinite. For $`r = \omega_n` this lets the Euler quotient
+$`\#(M / \omega_n M) / \#M[\omega_n]` of a finitely generated module be computed on an elementary
+module, while the finiteness of the coinvariants $`M / \omega_n M` and of the invariants
+$`M[\omega_n]` transfers by {name}`IsPseudoIsomorphism.finite_quotSMulTop_iff` and
+{name}`IsPseudoIsomorphism.finite_torsionBy_iff`; the individual orders need not agree. -/
 theorem IsPseudoIsomorphism.natCard_quotSMulTop_div_natCard_torsionBy_eq
     (hf : IsPseudoIsomorphism f) :
     (Nat.card (QuotSMulTop r M) : ℚ) / Nat.card (Submodule.torsionBy A M r) =

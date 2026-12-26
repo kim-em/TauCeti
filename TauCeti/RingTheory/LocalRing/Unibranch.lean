@@ -9,33 +9,36 @@ public import Mathlib.FieldTheory.PurelyInseparable.Basic
 public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 public import Mathlib.RingTheory.Nilpotent.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unibranch and geometrically unibranch local rings
 
-Let `A` be a local ring, `A_red = A ⧸ nilradical A` its reduction and `A'` the integral closure of
-`A_red` in its fraction field. Then `A` is *unibranch* if `A_red` is a domain and `A'` is local,
-and *geometrically unibranch* if moreover the residue field of `A'` is purely inseparable over the
-residue field of `A` (Stacks, Definition 15.108.1 (0BPZ)). Geometrically, the points of the
-normalization lying over the closed point are the branches through it: a unibranch singularity has
-one branch, and a geometrically unibranch one stays unibranch after any separable extension of the
-residue field. These conditions govern the behaviour of étale fundamental groups and of finite
-étale covers near a singular point.
+Let $`A` be a local ring, $`A_{\mathrm{red}} = A / \operatorname{nilradical}(A)` its reduction and
+$`A'` the integral closure of $`A_{\mathrm{red}}` in its fraction field. Then $`A` is _unibranch_ if
+$`A_{\mathrm{red}}` is a domain and $`A'` is local, and _geometrically unibranch_ if moreover the
+residue field of $`A'` is purely inseparable over the residue field of $`A` (Stacks, Definition
+15.108.1 (0BPZ)). Geometrically, the points of the normalization lying over the closed point are the
+branches through it: a unibranch singularity has one branch, and a geometrically unibranch one stays
+unibranch after any separable extension of the residue field. These conditions govern the behaviour
+of étale fundamental groups and of finite étale covers near a singular point.
 
 ## Main definitions
 
-* `IsLocalRing.IsUnibranch A`: the reduction of `A` is a domain whose integral closure in its
-  fraction field is local.
-* `IsLocalRing.IsGeometricallyUnibranch A`: `A` is unibranch and the residue field extension of
-  that integral closure over `A` is purely inseparable.
+* {forward}`IsLocalRing.IsUnibranch` $`A`: the reduction of $`A` is a domain whose integral closure
+  in its fraction field is local.
+* {forward}`IsLocalRing.IsGeometricallyUnibranch` $`A`: $`A` is unibranch and the residue field
+  extension of that integral closure over $`A` is purely inseparable.
 
 ## Main results
 
-* `IsLocalRing.isUnibranch_iff_isLocalRing_integralClosure`: a domain is unibranch if and only if
-  its integral closure in its fraction field is local.
-* `IsLocalRing.IsGeometricallyUnibranch.of_isIntegrallyClosed_quotient`: if the reduction of `A`
-  is an integrally closed domain, then `A` is geometrically unibranch.
-* `IsLocalRing.IsGeometricallyUnibranch.of_isIntegrallyClosed`: a normal local domain, for
+* {forward}`IsLocalRing.isUnibranch_iff_isLocalRing_integralClosure`: a domain is unibranch if and
+  only if its integral closure in its fraction field is local.
+* {forward}`IsLocalRing.IsGeometricallyUnibranch.of_isIntegrallyClosed_quotient`: if the reduction
+  of $`A` is an integrally closed domain, then $`A` is geometrically unibranch.
+* {forward}`IsLocalRing.IsGeometricallyUnibranch.of_isIntegrallyClosed`: a normal local domain, for
   instance a field or a discrete valuation ring, is geometrically unibranch.
 
 ## References
@@ -49,22 +52,22 @@ namespace IsLocalRing
 
 variable (A : Type*) [CommRing A]
 
-/-- A ring `A` is **unibranch** if its reduction `A ⧸ nilradical A` is a domain and the integral
-closure of that domain in its fraction field is a local ring (Stacks, Definition 15.108.1
-(0BPZ)). For a local ring `A` this says that exactly one branch of `Spec A` passes through the
-closed point. -/
+/-- A ring {lean}`A` is *unibranch* if its reduction {lean}`A ⧸ nilradical A` is a domain and the
+integral closure of that domain in its fraction field is a local ring (Stacks, Definition 15.108.1
+(0BPZ)). For a local ring {lean}`A` this says that exactly one branch of $`\operatorname{Spec} A`
+passes through the closed point. -/
 @[stacks 0BPZ]
 class IsUnibranch : Prop where
-  /-- The reduction of `A` is a domain. -/
+  /-- The reduction of {lean}`A` is a domain. -/
   isDomain : IsDomain (A ⧸ nilradical A)
-  /-- The integral closure of the reduction of `A` in its fraction field is local. -/
+  /-- The integral closure of the reduction of {lean}`A` in its fraction field is local. -/
   isLocalRing :
     IsLocalRing (integralClosure (A ⧸ nilradical A) (FractionRing (A ⧸ nilradical A)))
 
 attribute [instance] IsUnibranch.isDomain IsUnibranch.isLocalRing
 
 variable {A} in
-/-- A domain `A` is unibranch if and only if its integral closure in its fraction field is a
+/-- A domain {lean}`A` is unibranch if and only if its integral closure in its fraction field is a
 local ring. -/
 theorem isUnibranch_iff_isLocalRing_integralClosure [IsDomain A] :
     IsUnibranch A ↔ IsLocalRing (integralClosure A (FractionRing A)) := by
@@ -90,10 +93,10 @@ theorem isUnibranch_iff_isLocalRing_integralClosure [IsDomain A] :
   have := h.isLocalRing
   exact .of_surjective' f.symm.toRingHom f.symm.surjective
 
-/-- If `A` is local and its reduction is a domain, then the structure map from `A` to the
-integral closure `A'` of `A ⧸ nilradical A` in its fraction field is a local homomorphism. When
-`A'` is local, this supplies the residue field extension of `A'` over `A` used in the definition
-of a geometrically unibranch local ring. -/
+/-- If {lean}`A` is local and its reduction is a domain, then the structure map from {lean}`A` to
+the integral closure $`A'` of {lean}`A ⧸ nilradical A` in its fraction field is a local
+homomorphism. When $`A'` is local, this supplies the residue field extension of $`A'` over {lean}`A`
+used in the definition of a geometrically unibranch local ring. -/
 instance isLocalHom_algebraMap_integralClosure [IsLocalRing A] [IsDomain (A ⧸ nilradical A)] :
     IsLocalHom (algebraMap A
       (integralClosure (A ⧸ nilradical A) (FractionRing (A ⧸ nilradical A)))) := by
@@ -102,14 +105,15 @@ instance isLocalHom_algebraMap_integralClosure [IsLocalRing A] [IsDomain (A ⧸ 
   rw [IsScalarTower.algebraMap_eq A (A ⧸ nilradical A)]
   infer_instance
 
-/-- A local ring `A` is **geometrically unibranch** if it is unibranch and the residue field of
-the integral closure `A'` of `A ⧸ nilradical A` in its fraction field is purely inseparable over
-the residue field of `A` (Stacks, Definition 15.108.1 (0BPZ)). The residue field extension is the
-one induced by the local homomorphism `A → A'` of `isLocalHom_algebraMap_integralClosure`. -/
+/-- A local ring {lean}`A` is *geometrically unibranch* if it is unibranch and the residue field of
+the integral closure $`A'` of {lean}`A ⧸ nilradical A` in its fraction field is purely inseparable
+over the residue field of {lean}`A` (Stacks, Definition 15.108.1 (0BPZ)). The residue field
+extension is the one induced by the local homomorphism $`A \to A'` of
+{name}`isLocalHom_algebraMap_integralClosure`. -/
 @[stacks 0BPZ]
 class IsGeometricallyUnibranch [IsLocalRing A] : Prop extends IsUnibranch A where
   /-- The residue field of the integral closure of the reduction is purely inseparable over the
-  residue field of `A`. -/
+  residue field of {lean}`A`. -/
   isPurelyInseparable :
     letI := toIsUnibranch
     IsPurelyInseparable (ResidueField A)
@@ -119,9 +123,9 @@ attribute [instance] IsGeometricallyUnibranch.isPurelyInseparable
 
 variable {A}
 
-/-- If the reduction of a local ring `A` is an integrally closed domain, then `A` is
-geometrically unibranch: the integral closure of `A ⧸ nilradical A` is `A ⧸ nilradical A` itself,
-so it is local and has the same residue field as `A`. -/
+/-- If the reduction of a local ring {lean}`A` is an integrally closed domain, then {lean}`A` is
+geometrically unibranch: the integral closure of {lean}`A ⧸ nilradical A` is
+{lean}`A ⧸ nilradical A` itself, so it is local and has the same residue field as {lean}`A`. -/
 theorem IsGeometricallyUnibranch.of_isIntegrallyClosed_quotient [IsLocalRing A]
     [IsDomain (A ⧸ nilradical A)] [IsIntegrallyClosed (A ⧸ nilradical A)] :
     IsGeometricallyUnibranch A := by

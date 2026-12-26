@@ -17,47 +17,57 @@ import Mathlib.Algebra.Group.Units.Hom
 import Mathlib.Algebra.Module.Submodule.Ker
 import Mathlib.LinearAlgebra.Quotient.Basic
 import TauCeti.Algebra.Ring.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Steinberg pairings and the degree-two symbol group
 
-A **Steinberg pairing** on the unit group `Rˣ` of a semiring `R` with values in an additive monoid
-`A` is a bimultiplicative map `c : Rˣ → Rˣ → A` that vanishes on complementary units, i.e.,
-`c a b = 0` whenever `(a : R) + b = 1`. Over a field `F`, the Steinberg relation forces the
-classical integral symbol identities: `c a (-a) = 0`, skew-symmetry `c a b = -c b a`, the diagonal
-relation `c a a = c a (-1)`, and hence `2 • c a a = 0` (with `c a a = 0` in characteristic `2`).
+A *Steinberg pairing* on the unit group $`R^x` of a semiring $`R` with values in an additive monoid
+$`A` is a bimultiplicative map $`c : R^x \to R^x \to A` that vanishes on complementary units, i.e.,
+$`c(a, b) = 0` whenever $`(a : R) + b = 1`. Over a field $`F`, the Steinberg relation forces the
+classical integral symbol identities: $`c(a, -a) = 0`, skew-symmetry $`c(a, b) = -c(b, a)`, the
+diagonal relation $`c(a, a) = c(a, -1)`, and hence $`2 \cdot c a a = 0` (with $`c(a, a) = 0` in
+characteristic $`2`).
 
-For a commutative semiring `R`, the quotient
-`TauCeti.SymbolGroup R := (Additive Rˣ ⊗[ℤ] Additive Rˣ) ⧸ SymbolGroup.relations R`
-is the universal target of Steinberg pairings out of `Rˣ × Rˣ` into abelian groups. When `R` is
-a commutative ring, it is canonically isomorphic to Milnor's `K₂ᴹ(R)`
-(`TauCeti.MilnorK.degreeTwoEquiv`).
+For a commutative semiring $`R`, the quotient
+$`\operatorname{SymbolGroup}(R) := (\operatorname{Additive}(R^x) \otimes_{\mathbb{Z}} \operatorname{Additive}(R^x)) / \operatorname{relations}(R)`
+is the universal target of Steinberg pairings out of $`R^x \times R^x` into abelian groups. When
+$`R` is a commutative ring, it is canonically isomorphic to Milnor's $`K_2^M(R)`
+({name (scope := "TauCeti.RingTheory.MilnorK.Grading")}`TauCeti.MilnorK.degreeTwoEquiv`).
 
 ## Main definitions
 
-* `TauCeti.IsSteinbergPairing`: predicate on `c : Rˣ → Rˣ → A` asserting bimultiplicativity and
-  vanishing on complementary units `a + b = 1`.
-* `TauCeti.SymbolGroup.relations`: the `ℤ`-submodule of `Additive Rˣ ⊗[ℤ] Additive Rˣ` spanned by
-  tensors `a ⊗ b` with `(a : R) + b = 1`.
-* `TauCeti.SymbolGroup`: the degree-two symbol group
-  `(Additive Rˣ ⊗[ℤ] Additive Rˣ) ⧸ SymbolGroup.relations R`.
-* `TauCeti.SymbolGroup.symbol`: the universal Steinberg pairing `Rˣ → Rˣ → SymbolGroup R`.
-* `TauCeti.SymbolGroup.lift`, `TauCeti.SymbolGroup.liftEquiv`: the universal property identifying
-  additive homomorphisms out of `SymbolGroup R` with Steinberg pairings.
-* `TauCeti.SymbolGroup.map`: functoriality of `SymbolGroup` along ring homomorphisms.
+* {forward}`TauCeti.IsSteinbergPairing`: predicate on $`c : R^x \to R^x \to A` asserting
+  bimultiplicativity and vanishing on complementary units $`a + b = 1`.
+* {forward}`TauCeti.SymbolGroup.relations`: the $`\mathbb{Z}`-submodule of
+  $`\operatorname{Additive}(R^x) \otimes_{\mathbb{Z}} \operatorname{Additive}(R^x)` spanned by
+  tensors $`a \otimes b` with $`(a : R) + b = 1`.
+* {forward}`TauCeti.SymbolGroup`: the degree-two symbol group
+  $`\operatorname{Additive}(R^x) \otimes_{\mathbb{Z}} \operatorname{Additive}(R^x)` modulo
+  {forward}`TauCeti.SymbolGroup.relations` $`R`.
+* {forward}`TauCeti.SymbolGroup.symbol`: the universal Steinberg pairing
+  $`R^x \to R^x \to \operatorname{SymbolGroup}(R)`.
+* {forward}`TauCeti.SymbolGroup.lift`, {forward}`TauCeti.SymbolGroup.liftEquiv`: the universal
+  property identifying additive homomorphisms out of {forward}`TauCeti.SymbolGroup` $`R` with
+  Steinberg pairings.
+* {forward}`TauCeti.SymbolGroup.map`: functoriality of
+  {forward (full := TauCeti.SymbolGroup)}`SymbolGroup` along ring homomorphisms.
 
 ## Main results
 
-* `TauCeti.IsSteinbergPairing.map_neg_self`, `TauCeti.IsSteinbergPairing.map_swap`,
-  `TauCeti.IsSteinbergPairing.map_self`, `TauCeti.IsSteinbergPairing.two_nsmul_map_self`,
-  `TauCeti.IsSteinbergPairing.map_self_of_charTwo`: integral symbol identities for every Steinberg
-  pairing on a field.
-* `TauCeti.SymbolGroup.isSteinbergPairing_symbol`: `TauCeti.SymbolGroup.symbol` is a Steinberg
-  pairing.
+* {forward}`TauCeti.IsSteinbergPairing.map_neg_self`,
+  {forward}`TauCeti.IsSteinbergPairing.map_swap`, {forward}`TauCeti.IsSteinbergPairing.map_self`,
+  {forward}`TauCeti.IsSteinbergPairing.two_nsmul_map_self`,
+  {forward}`TauCeti.IsSteinbergPairing.map_self_of_charTwo`: integral symbol identities for every
+  Steinberg pairing on a field.
+* {forward}`TauCeti.SymbolGroup.isSteinbergPairing_symbol`: {forward}`TauCeti.SymbolGroup.symbol` is
+  a Steinberg pairing.
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Ch. III, §6.1.
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Ch. III, §6.1.
 -/
 
 public section
@@ -68,17 +78,18 @@ namespace TauCeti
 
 universe u v w
 
-/-- A **Steinberg pairing** on the units of a semiring `R` with values in an additive monoid `A`
-is a bimultiplicative map vanishing on `1` and on pairs of units that sum to `1` in `R`. -/
+/-- A *Steinberg pairing* on the units of a semiring {lean}`R` with values in an additive monoid
+{lean}`A` is a bimultiplicative map vanishing on $`1` and on pairs of units that sum to $`1` in
+{lean}`R`. -/
 structure IsSteinbergPairing {R : Type u} [Semiring R] {A : Type v} [AddMonoid A]
     (c : Rˣ → Rˣ → A) : Prop where
   /-- Multiplicativity in the first argument. -/
   map_mul_left : ∀ a₁ a₂ b : Rˣ, c (a₁ * a₂) b = c a₁ b + c a₂ b
   /-- Multiplicativity in the second argument. -/
   map_mul_right : ∀ a b₁ b₂ : Rˣ, c a (b₁ * b₂) = c a b₁ + c a b₂
-  /-- Vanishing when the first argument is `1`. -/
+  /-- Vanishing when the first argument is $`1`. -/
   map_one_left : ∀ b : Rˣ, c 1 b = 0
-  /-- Vanishing when the second argument is `1`. -/
+  /-- Vanishing when the second argument is $`1`. -/
   map_one_right : ∀ a : Rˣ, c a 1 = 0
   /-- The Steinberg relation: complementary units pair to zero. -/
   map_add_eq_one : ∀ a b : Rˣ, (a : R) + b = 1 → c a b = 0
@@ -120,7 +131,7 @@ theorem comp_ringHom {S : Type w} [Semiring S] {c : Sˣ → Sˣ → A}
   map_add_eq_one a b h := hc.map_add_eq_one _ _ (by simp [← map_add, h])
 
 /-- Fixing the second argument of a Steinberg pairing gives an additive homomorphism out of
-`Additive Rˣ`. -/
+{lean}`Additive Rˣ`. -/
 private def addHomLeft {c : Rˣ → Rˣ → A} (hc : IsSteinbergPairing c) (b : Rˣ) :
     Additive Rˣ →+ A where
   toFun a := c a.toMul b
@@ -128,7 +139,7 @@ private def addHomLeft {c : Rˣ → Rˣ → A} (hc : IsSteinbergPairing c) (b : 
   map_add' _ _ := hc.map_mul_left _ _ b
 
 /-- Fixing the first argument of a Steinberg pairing gives an additive homomorphism out of
-`Additive Rˣ`. -/
+{lean}`Additive Rˣ`. -/
 private def addHomRight {c : Rˣ → Rˣ → A} (hc : IsSteinbergPairing c) (a : Rˣ) :
     Additive Rˣ →+ A where
   toFun b := c a b.toMul
@@ -159,7 +170,7 @@ section Ring
 
 variable {R : Type u} [Ring R] {A : Type v} [AddMonoid A] {c : Rˣ → Rˣ → A}
 
-/-- Pairing with `-1` on the right gives a `2`-torsion value. -/
+/-- Pairing with $`-1` on the right gives a $`2`-torsion value. -/
 theorem two_nsmul_map_neg_one_right (hc : IsSteinbergPairing c) (a : Rˣ) :
     2 • c a (-1) = 0 := by
   rw [two_nsmul, ← hc.map_mul_right, neg_mul_neg, one_mul, hc.map_one_right]
@@ -194,8 +205,8 @@ section Field
 
 variable {F : Type u} [Field F] {A : Type v} [AddGroup A] {c : Fˣ → Fˣ → A}
 
-/-- **Steinberg identity `c(a, -a) = 0`.** For any unit `a` of a field, a Steinberg pairing kills
-`(a, -a)`. -/
+/-- *Steinberg identity $`c(a, -a) = 0`.* For any unit {lean}`a` of a field, a Steinberg pairing
+kills $`(a, -a)`. -/
 theorem map_neg_self (hc : IsSteinbergPairing c) (a : Fˣ) : c a (-a) = 0 := by
   by_cases ha : a = 1
   · subst ha; exact hc.map_one_left _
@@ -212,11 +223,11 @@ theorem map_neg_self (hc : IsSteinbergPairing c) (a : Fˣ) : c a (-a) = 0 := by
       rw [← hc.map_inv_left]; exact hc.map_add_eq_one a⁻¹ v (by simp [v])
     rwa [huv, hc.map_mul_right, hcv, add_zero] at hcu
 
-/-- For any unit `a` of a field, a Steinberg pairing kills `(-a, a)`. -/
+/-- For any unit {lean}`a` of a field, a Steinberg pairing kills $`(-a, a)`. -/
 theorem map_neg_self_left (hc : IsSteinbergPairing c) (a : Fˣ) : c (-a) a = 0 := by
   simpa only [neg_neg] using hc.map_neg_self (-a)
 
-/-- **Skew-symmetry of Steinberg pairings.** Over a field, swapping the two arguments negates the
+/-- *Skew-symmetry of Steinberg pairings.* Over a field, swapping the two arguments negates the
 value of any Steinberg pairing. -/
 theorem map_swap (hc : IsSteinbergPairing c) (a b : Fˣ) : c a b = -c b a := by
   have h : c a b + c b a = 0 := by
@@ -231,8 +242,8 @@ theorem map_swap (hc : IsSteinbergPairing c) (a b : Fˣ) : c a b = -c b a := by
       _ = 0 := hc.map_neg_self (a * b)
   exact eq_neg_of_add_eq_zero_left h
 
-/-- **Diagonal identity `c(a, a) = c(a, -1)`.** Over a field, pairing a unit with itself equals
-pairing it with `-1`. -/
+/-- *Diagonal identity $`c(a, a) = c(a, -1)`.* Over a field, pairing a unit with itself equals
+pairing it with $`-1`. -/
 theorem map_self (hc : IsSteinbergPairing c) (a : Fˣ) : c a a = c a (-1) := by
   have hneg : c a (-1) + c a a = 0 := by
     rw [← hc.map_mul_right, neg_one_mul, hc.map_neg_self]
@@ -240,17 +251,17 @@ theorem map_self (hc : IsSteinbergPairing c) (a : Fˣ) : c a a = c a (-1) := by
   rw [two_nsmul] at htwo
   exact add_left_cancel (hneg.trans htwo.symm)
 
-/-- The diagonal value `c(a, a)` of a Steinberg pairing on a field is `2`-torsion. -/
+/-- The diagonal value $`c(a, a)` of a Steinberg pairing on a field is $`2`-torsion. -/
 theorem two_nsmul_map_self (hc : IsSteinbergPairing c) (a : Fˣ) : 2 • c a a = 0 := by
   rw [hc.map_self, hc.two_nsmul_map_neg_one_right]
 
-/-- Pairing `-1` on the left equals pairing `-1` on the right. -/
+/-- Pairing $`-1` on the left equals pairing $`-1` on the right. -/
 theorem map_neg_one_left (hc : IsSteinbergPairing c) (a : Fˣ) : c (-1) a = c a (-1) := by
   have htwo := hc.two_nsmul_map_neg_one_right a
   rw [two_nsmul] at htwo
   rw [hc.map_swap, ← eq_neg_of_add_eq_zero_left htwo]
 
-/-- In characteristic `2`, every Steinberg pairing is alternating: `c(a, a) = 0`. -/
+/-- In characteristic $`2`, every Steinberg pairing is alternating: $`c(a, a) = 0`. -/
 theorem map_self_of_charTwo [CharP F 2] (hc : IsSteinbergPairing c) (a : Fˣ) : c a a = 0 := by
   have hneg : (-1 : Fˣ) = 1 := Units.ext (by simp [CharTwo.neg_eq])
   rw [hc.map_self, hneg, hc.map_one_right]
@@ -265,12 +276,12 @@ variable (R : Type u) [CommSemiring R]
 
 namespace SymbolGroup
 
-/-- The `ℤ`-submodule of `Additive Rˣ ⊗[ℤ] Additive Rˣ` spanned by the Steinberg relations
-`a ⊗ b` with `(a : R) + b = 1`. -/
+/-- The $`\mathbb{Z}`-submodule of {lean}`Additive Rˣ ⊗[ℤ] Additive Rˣ` spanned by the Steinberg
+relations $`a \otimes b` with $`(a : R) + b = 1`. -/
 def relations : Submodule ℤ (Additive Rˣ ⊗[ℤ] Additive Rˣ) :=
   Submodule.span ℤ {x | ∃ a b : Rˣ, (a : R) + b = 1 ∧ x = Additive.ofMul a ⊗ₜ Additive.ofMul b}
 
-/-- Unfolding lemma for `SymbolGroup.relations R`. -/
+/-- Unfolding lemma for {lean}`SymbolGroup.relations R`. -/
 theorem relations_eq_span :
     relations R =
       Submodule.span ℤ
@@ -279,25 +290,27 @@ theorem relations_eq_span :
 
 end SymbolGroup
 
-/-- The degree-two symbol group `(Additive Rˣ ⊗[ℤ] Additive Rˣ) ⧸ SymbolGroup.relations R`, the
-universal target of Steinberg pairings on `Rˣ`; for a commutative ring `R`, it is canonically
-isomorphic to `K₂ᴹ(R)`. -/
+/-- The degree-two symbol group {lean}`(Additive Rˣ ⊗[ℤ] Additive Rˣ) ⧸ SymbolGroup.relations R`,
+the universal target of Steinberg pairings on $`R^x`; for a commutative ring {lean}`R`, it is
+canonically isomorphic to $`K_2^M(R)`. -/
 abbrev SymbolGroup : Type u := (Additive Rˣ ⊗[ℤ] Additive Rˣ) ⧸ SymbolGroup.relations R
 
 namespace SymbolGroup
 
 variable {R}
 
-/-- The universal symbol `{a, b}` in `SymbolGroup R`, the quotient class of `a ⊗ b`. -/
+/-- The universal symbol $`\{a, b\}` in {lean}`SymbolGroup R`, the quotient class of $`a \otimes b`.
+-/
 def symbol (a b : Rˣ) : SymbolGroup R :=
   Submodule.Quotient.mk (Additive.ofMul a ⊗ₜ Additive.ofMul b)
 
-/-- Unfolding lemma expressing `symbol a b` as the quotient class of `ofMul a ⊗ₜ ofMul b`. -/
+/-- Unfolding lemma expressing {lean}`symbol a b` as the quotient class of
+{lean}`(Additive.ofMul a ⊗ₜ[ℤ] Additive.ofMul b : Additive Rˣ ⊗[ℤ] Additive Rˣ)`. -/
 theorem symbol_def (a b : Rˣ) :
     symbol a b = Submodule.Quotient.mk (Additive.ofMul a ⊗ₜ Additive.ofMul b) := by
   rfl
 
-/-- `TauCeti.SymbolGroup.symbol` is a Steinberg pairing. -/
+/-- {name}`TauCeti.SymbolGroup.symbol` is a Steinberg pairing. -/
 theorem isSteinbergPairing_symbol : IsSteinbergPairing (symbol (R := R)) where
   map_mul_left a₁ a₂ b := by
     simp only [symbol_def, ofMul_mul, TensorProduct.add_tmul, Submodule.Quotient.mk_add]
@@ -308,26 +321,26 @@ theorem isSteinbergPairing_symbol : IsSteinbergPairing (symbol (R := R)) where
   map_add_eq_one a b h :=
     (Submodule.Quotient.mk_eq_zero _).mpr (Submodule.subset_span ⟨a, b, h, rfl⟩)
 
-/-- Multiplicativity of `symbol` in the first entry. -/
+/-- Multiplicativity of {name}`symbol` in the first entry. -/
 @[simp]
 theorem symbol_mul_left (a₁ a₂ b : Rˣ) : symbol (a₁ * a₂) b = symbol a₁ b + symbol a₂ b :=
   isSteinbergPairing_symbol.map_mul_left a₁ a₂ b
 
-/-- Multiplicativity of `symbol` in the second entry. -/
+/-- Multiplicativity of {name}`symbol` in the second entry. -/
 @[simp]
 theorem symbol_mul_right (a b₁ b₂ : Rˣ) : symbol a (b₁ * b₂) = symbol a b₁ + symbol a b₂ :=
   isSteinbergPairing_symbol.map_mul_right a b₁ b₂
 
-/-- The Steinberg relation for `symbol`: complementary units give zero. -/
+/-- The Steinberg relation for {name}`symbol`: complementary units give zero. -/
 theorem symbol_eq_zero_of_add_eq_one {a b : Rˣ} (h : (a : R) + b = 1) : symbol a b = 0 :=
   isSteinbergPairing_symbol.map_add_eq_one a b h
 
-/-- The symbol `{1, b}` vanishes. -/
+/-- The symbol $`\{1, b\}` vanishes. -/
 @[simp]
 theorem symbol_one_left (b : Rˣ) : symbol 1 b = 0 :=
   isSteinbergPairing_symbol.map_one_left b
 
-/-- The symbol `{a, 1}` vanishes. -/
+/-- The symbol $`\{a, 1\}` vanishes. -/
 @[simp]
 theorem symbol_one_right (a : Rˣ) : symbol a 1 = 0 :=
   isSteinbergPairing_symbol.map_one_right a
@@ -362,7 +375,7 @@ theorem symbol_zpow_left (a b : Rˣ) (n : ℤ) : symbol (a ^ n) b = n • symbol
 theorem symbol_zpow_right (a b : Rˣ) (n : ℤ) : symbol a (b ^ n) = n • symbol a b :=
   isSteinbergPairing_symbol.map_zpow_right a b n
 
-/-- Over a commutative ring, `{a, -1}` has order dividing two. -/
+/-- Over a commutative ring, $`\{a, -1\}` has order dividing two. -/
 theorem two_nsmul_symbol_neg_one {R : Type u} [CommRing R] (a : Rˣ) :
     2 • symbol a (-1) = 0 :=
   isSteinbergPairing_symbol.two_nsmul_map_neg_one_right a
@@ -371,38 +384,38 @@ section FieldSymbols
 
 variable {F : Type u} [Field F]
 
-/-- Over a field, `{a, 1 - a} = 0` for `a ≠ 1`. -/
+/-- Over a field, $`\{a, 1 - a\} = 0` for $`a \ne 1`. -/
 theorem symbol_mk0_one_sub (a : Fˣ) (ha : (1 : F) - a ≠ 0) :
     symbol a (Units.mk0 (1 - a) ha) = 0 :=
   symbol_eq_zero_of_add_eq_one (by simp)
 
-/-- Over a field, `{a, -a} = 0`. -/
+/-- Over a field, $`\{a, -a\} = 0`. -/
 @[simp]
 theorem symbol_neg_self (a : Fˣ) : symbol a (-a) = 0 :=
   isSteinbergPairing_symbol.map_neg_self a
 
-/-- Over a field, `{-a, a} = 0`. -/
+/-- Over a field, $`\{-a, a\} = 0`. -/
 @[simp]
 theorem symbol_neg_self_left (a : Fˣ) : symbol (-a) a = 0 :=
   isSteinbergPairing_symbol.map_neg_self_left a
 
-/-- Over a field, symbols are skew-symmetric: `{a, b} = -{b, a}`. -/
+/-- Over a field, symbols are skew-symmetric: $`\{a, b\} = -\{b, a\}`. -/
 theorem symbol_swap (a b : Fˣ) : symbol a b = -symbol b a :=
   isSteinbergPairing_symbol.map_swap a b
 
-/-- Over a field, `{a, b} + {b, a} = 0`. -/
+/-- Over a field, $`\{a, b\} + \{b, a\} = 0`. -/
 theorem symbol_add_symbol_swap (a b : Fˣ) : symbol a b + symbol b a = 0 := by
   rw [symbol_swap a b, neg_add_cancel]
 
-/-- Over a field, `{a, a} = {a, -1}`. -/
+/-- Over a field, $`\{a, a\} = \{a, -1\}`. -/
 theorem symbol_self (a : Fˣ) : symbol a a = symbol a (-1) :=
   isSteinbergPairing_symbol.map_self a
 
-/-- Over a field, `2 • {a, a} = 0`. -/
+/-- Over a field, $`2 \cdot \{a, a\} = 0`. -/
 theorem two_nsmul_symbol_self (a : Fˣ) : 2 • symbol a a = 0 :=
   isSteinbergPairing_symbol.two_nsmul_map_self a
 
-/-- Over a field of characteristic `2`, `{a, a} = 0`. -/
+/-- Over a field of characteristic $`2`, $`\{a, a\} = 0`. -/
 @[simp]
 theorem symbol_self_of_charTwo [CharP F 2] (a : Fˣ) : symbol a a = 0 :=
   isSteinbergPairing_symbol.map_self_of_charTwo a
@@ -416,7 +429,8 @@ theorem mk_tmul (a b : Rˣ) :
       symbol a b :=
   (symbol_def a b).symm
 
-/-- Induction principle for `SymbolGroup R`: it is additively generated by symbols `symbol a b`. -/
+/-- Induction principle for {lean}`SymbolGroup R`: it is additively generated by symbols
+{name}`symbol` applied to $`a` and $`b`. -/
 @[elab_as_elim]
 theorem induction_on {P : SymbolGroup R → Prop} (x : SymbolGroup R)
     (symbol : ∀ a b : Rˣ, P (symbol a b))
@@ -430,7 +444,8 @@ theorem induction_on {P : SymbolGroup R → Prop} (x : SymbolGroup R)
     exact symbol x y
   | add x y hx hy => simpa using add _ _ hx hy
 
-/-- Two `ℤ`-linear maps out of `SymbolGroup R` agree if they agree on all symbols. -/
+/-- Two $`\mathbb{Z}`-linear maps out of {lean}`SymbolGroup R` agree if they agree on all symbols.
+-/
 @[ext]
 theorem linearMap_ext {A : Type v} [AddCommMonoid A] [Module ℤ A] {f g : SymbolGroup R →ₗ[ℤ] A}
     (h : ∀ a b : Rˣ, f (symbol a b) = g (symbol a b)) : f = g := by
@@ -444,7 +459,7 @@ theorem linearMap_ext {A : Type v} [AddCommMonoid A] [Module ℤ A] {f g : Symbo
   -- `Submodule.quot_hom_ext` requires `[AddCommGroup A]`, whereas `A` is only `[AddCommMonoid A]`.
   exact LinearMap.ext fun x ↦ Submodule.Quotient.induction_on _ x (LinearMap.congr_fun hq ·)
 
-/-- Two additive homomorphisms out of `SymbolGroup R` agree if they agree on all symbols. -/
+/-- Two additive homomorphisms out of {lean}`SymbolGroup R` agree if they agree on all symbols. -/
 @[ext]
 theorem addMonoidHom_ext {A : Type v} [AddMonoid A] {f g : SymbolGroup R →+ A}
     (h : ∀ a b : Rˣ, f (symbol a b) = g (symbol a b)) : f = g := by
@@ -453,7 +468,7 @@ theorem addMonoidHom_ext {A : Type v} [AddMonoid A] {f g : SymbolGroup R →+ A}
   | symbol a b => exact h a b
   | add x y hx hy => simp [hx, hy]
 
-/-- The `ℤ`-bilinear map on `Additive Rˣ` associated to a Steinberg pairing. -/
+/-- The $`\mathbb{Z}`-bilinear map on {lean}`Additive Rˣ` associated to a Steinberg pairing. -/
 private def pairingBilin {A : Type v} [AddCommGroup A] (c : Rˣ → Rˣ → A)
     (hc : IsSteinbergPairing c) : Additive Rˣ →ₗ[ℤ] Additive Rˣ →ₗ[ℤ] A :=
   AddMonoidHom.toIntLinearMap
@@ -461,7 +476,7 @@ private def pairingBilin {A : Type v} [AddCommGroup A] (c : Rˣ → Rˣ → A)
       map_zero' := LinearMap.ext fun b ↦ hc.map_one_left b.toMul
       map_add' := fun a₁ a₂ ↦ LinearMap.ext fun b ↦ hc.map_mul_left a₁.toMul a₂.toMul b.toMul }
 
-/-- Evaluating the lifted bilinear map on a pure tensor of units recovers `c a b`. -/
+/-- Evaluating the lifted bilinear map on a pure tensor of units recovers {lean}`c a b`. -/
 private theorem lift_pairingBilin_tmul {A : Type v} [AddCommGroup A] (c : Rˣ → Rˣ → A)
     (hc : IsSteinbergPairing c) (a b : Rˣ) :
     TensorProduct.lift (pairingBilin c hc) (Additive.ofMul a ⊗ₜ Additive.ofMul b) = c a b := by
@@ -469,8 +484,9 @@ private theorem lift_pairingBilin_tmul {A : Type v} [AddCommGroup A] (c : Rˣ �
     AddMonoidHom.coe_mk, ZeroHom.coe_mk, AddMonoidHom.coe_toIntLinearMap, toMul_ofMul,
     IsSteinbergPairing.addHomRight_ofMul]
 
-/-- **Universal property of `SymbolGroup R`.** Any Steinberg pairing `c : Rˣ → Rˣ → A` into an
-abelian group factors uniquely through a `ℤ`-linear map `SymbolGroup R →ₗ[ℤ] A`. -/
+/-- *Universal property of {lean}`SymbolGroup R`.* Any Steinberg pairing $`c : R^x \to R^x \to A`
+into an abelian group factors uniquely through a $`\mathbb{Z}`-linear map
+{lean}`SymbolGroup R →ₗ[ℤ] A`. -/
 noncomputable def lift {A : Type v} [AddCommGroup A] (c : Rˣ → Rˣ → A)
     (hc : IsSteinbergPairing c) : SymbolGroup R →ₗ[ℤ] A :=
   Submodule.liftQ (relations R) (TensorProduct.lift (pairingBilin c hc)) (by
@@ -479,7 +495,7 @@ noncomputable def lift {A : Type v} [AddCommGroup A] (c : Rˣ → Rˣ → A)
     refine LinearMap.mem_ker.mpr ?_
     exact (lift_pairingBilin_tmul c hc a b).trans (hc.map_add_eq_one a b hab))
 
-/-- Evaluating `SymbolGroup.lift c hc` on `symbol a b` recovers `c a b`. -/
+/-- Evaluating {lean}`SymbolGroup.lift c hc` on {lean}`symbol a b` recovers {lean}`c a b`. -/
 @[simp]
 theorem lift_symbol {A : Type v} [AddCommGroup A] (c : Rˣ → Rˣ → A)
     (hc : IsSteinbergPairing c) (a b : Rˣ) :
@@ -488,8 +504,8 @@ theorem lift_symbol {A : Type v} [AddCommGroup A] (c : Rˣ → Rˣ → A)
   exact (Submodule.liftQ_apply (relations R) (TensorProduct.lift (pairingBilin c hc))
     (Additive.ofMul a ⊗ₜ Additive.ofMul b)).trans (lift_pairingBilin_tmul c hc a b)
 
-/-- Additive homomorphisms `SymbolGroup R →+ A` are in canonical bijection with Steinberg pairings
-`Rˣ → Rˣ → A`. -/
+/-- Additive homomorphisms {lean}`SymbolGroup R →+ A` are in canonical bijection with Steinberg
+pairings $`R^x \to R^x \to A`. -/
 noncomputable def liftEquiv {A : Type v} [AddCommGroup A] :
     (SymbolGroup R →+ A) ≃ {c : Rˣ → Rˣ → A // IsSteinbergPairing c} where
   toFun f := ⟨fun a b ↦ f (symbol a b), isSteinbergPairing_symbol.comp_addMonoidHom f⟩
@@ -498,38 +514,39 @@ noncomputable def liftEquiv {A : Type v} [AddCommGroup A] :
     lift_symbol (fun a b ↦ f (symbol a b)) (isSteinbergPairing_symbol.comp_addMonoidHom f) a b
   right_inv c := Subtype.ext (funext₂ fun a b ↦ lift_symbol c.val c.property a b)
 
-/-- Evaluating `liftEquiv f` on `(a, b)` returns `f (symbol a b)`. -/
+/-- Evaluating {lean}`liftEquiv f` on $`(a, b)` returns {lean}`f (symbol a b)`. -/
 @[simp]
 theorem liftEquiv_apply {A : Type v} [AddCommGroup A] (f : SymbolGroup R →+ A) (a b : Rˣ) :
     (liftEquiv f).val a b = f (symbol a b) := by
   rfl
 
-/-- Evaluating the inverse of `liftEquiv` on a symbol returns the pairing value. -/
+/-- Evaluating the inverse of {name}`liftEquiv` on a symbol returns the pairing value. -/
 @[simp]
 theorem liftEquiv_symm_symbol {A : Type v} [AddCommGroup A]
     (c : {c : Rˣ → Rˣ → A // IsSteinbergPairing c}) (a b : Rˣ) :
     liftEquiv.symm c (symbol a b) = c.val a b :=
   lift_symbol c.val c.property a b
 
-/-- Functoriality of `SymbolGroup`: a ring homomorphism `f : R →+* S` induces a `ℤ`-linear map
-`SymbolGroup R →ₗ[ℤ] SymbolGroup S` sending `{a, b}` to `{f(a), f(b)}`. -/
+/-- Functoriality of {name}`SymbolGroup`: a ring homomorphism {lean}`f : R →+* S` induces a
+$`\mathbb{Z}`-linear map {lean}`SymbolGroup R →ₗ[ℤ] SymbolGroup S` sending $`\{a, b\}` to
+$`\{f(a), f(b)\}`. -/
 noncomputable def map {S : Type w} [CommSemiring S] (f : R →+* S) :
     SymbolGroup R →ₗ[ℤ] SymbolGroup S :=
   lift (fun a b ↦ symbol (Units.map f.toMonoidHom a) (Units.map f.toMonoidHom b))
     (isSteinbergPairing_symbol.comp_ringHom f)
 
-/-- `SymbolGroup.map f` sends `{a, b}` to `{f(a), f(b)}`. -/
+/-- {lean}`SymbolGroup.map f` sends $`\{a, b\}` to $`\{f(a), f(b)\}`. -/
 @[simp]
 theorem map_symbol {S : Type w} [CommSemiring S] (f : R →+* S) (a b : Rˣ) :
     map f (symbol a b) = symbol (Units.map f.toMonoidHom a) (Units.map f.toMonoidHom b) :=
   lift_symbol _ _ a b
 
-/-- The identity ring homomorphism induces the identity on `SymbolGroup`. -/
+/-- The identity ring homomorphism induces the identity on {name}`SymbolGroup`. -/
 @[simp]
 theorem map_id : map (RingHom.id R) = LinearMap.id :=
   linearMap_ext fun a b ↦ by simp
 
-/-- `SymbolGroup.map` respects composition of ring homomorphisms. -/
+/-- {name}`SymbolGroup.map` respects composition of ring homomorphisms. -/
 theorem map_comp {S : Type v} {T : Type w} [CommSemiring S] [CommSemiring T]
     (g : S →+* T) (f : R →+* S) :
     map (g.comp f) = (map g).comp (map f) :=

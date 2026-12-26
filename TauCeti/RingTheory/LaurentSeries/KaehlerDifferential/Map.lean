@@ -8,19 +8,22 @@ module
 public import TauCeti.RingTheory.LaurentSeries.KaehlerDifferential.Basic
 public import TauCeti.RingTheory.LaurentSeries.Convergence
 
+set_option doc.verso true
+
 /-!
 # Coefficient-field maps on continuous Laurent differentials
 
-A field embedding `σ : K →+* L` sends the continuous one-form `f dX` over `K` to
-`σ(f) dX` over `L`, where `σ(f)` applies `σ` to every Laurent coefficient. This is a continuous
-semilinear injection for the valuation topologies, characterized by its value on `dX`.
-It commutes with the universal continuous derivations and with substitution, so extending
-coefficients and changing the formal parameter give the same differential. Residues extend
-by `σ` as well.
+A field embedding $`\sigma` from $`K` to $`L` sends the continuous one-form $`f \, dX` over $`K` to
+$`\sigma(f) \, dX` over $`L`, where $`\sigma(f)` applies $`\sigma` to every Laurent coefficient.
+This is a continuous semilinear injection for the valuation topologies, characterized by its value
+on $`dX`. It commutes with the universal continuous derivations and with substitution, so extending
+coefficients and changing the formal parameter give the same differential. Residues extend by
+$`\sigma` as well.
 
-The construction uses `ContinuousKaehlerDifferential.equivLaurentSeries`, which identifies the
-quotient of algebraic Kähler differentials by the kernel of formal differentiation with the
-Laurent field. No topology on either coefficient field is required.
+The construction uses
+{name (full := TauCeti.ContinuousKaehlerDifferential.equivLaurentSeries)}`ContinuousKaehlerDifferential.equivLaurentSeries`,
+which identifies the quotient of algebraic Kähler differentials by the kernel of formal
+differentiation with the Laurent field. No topology on either coefficient field is required.
 -/
 
 public section
@@ -32,15 +35,15 @@ namespace TauCeti.ContinuousKaehlerDifferential
 
 variable {K L M : Type*} [Field K] [Field L] [Field M]
 
-/-- Extension of coefficients on continuous one-forms: `f dX ↦ σ(f) dX`. It is semilinear over
-the coefficientwise Laurent-field embedding. -/
+/-- Extension of coefficients on continuous one-forms: $`f \, dX \mapsto \sigma(f) \, dX`. It is
+semilinear over the coefficientwise Laurent-field embedding. -/
 noncomputable def map (σ : K →+* L) :
     ContinuousKaehlerDifferential K →ₛₗ[(mapRingHom σ : K⸨X⸩ →+* L⸨X⸩)]
       ContinuousKaehlerDifferential L :=
   (equivLaurentSeries L).symm.toLinearMap.comp
     ((mapRingHom σ).toSemilinearMap.comp (equivLaurentSeries K).toLinearMap)
 
-/-- In the coordinate `dX`, extension of coefficients is the coefficientwise Laurent-field map. -/
+/-- In the coordinate $`dX`, extension of coefficients is the coefficientwise Laurent-field map. -/
 @[simp]
 theorem equivLaurentSeries_map (σ : K →+* L) (ω : ContinuousKaehlerDifferential K) :
     equivLaurentSeries L (map σ ω) = mapRingHom σ (equivLaurentSeries K ω) :=
@@ -54,7 +57,7 @@ theorem map_D (σ : K →+* L) (f : K⸨X⸩) :
   ext n
   simp [LaurentSeries.derivative_apply]
 
-/-- The coefficient extension sends `dX` to `dX`. -/
+/-- The coefficient extension sends $`dX` to $`dX`. -/
 theorem map_D_single_one (σ : K →+* L) :
     map σ (D K (single 1 1)) = D L (single 1 1) := by
   rw [map_D]
@@ -62,7 +65,7 @@ theorem map_D_single_one (σ : K →+* L) :
   ext n
   simp [coeff_single]
 
-/-- Coefficient extension is the unique semilinear map sending `dX` to `dX`. -/
+/-- Coefficient extension is the unique semilinear map sending $`dX` to $`dX`. -/
 theorem eq_map_of_apply_D_single_one (σ : K →+* L)
     (ℓ : ContinuousKaehlerDifferential K →ₛₗ[(mapRingHom σ : K⸨X⸩ →+* L⸨X⸩)]
       ContinuousKaehlerDifferential L)
@@ -96,7 +99,7 @@ theorem map_comp (σ : K →+* L) (τ : L →+* M) (ω : ContinuousKaehlerDiffer
 open PowerSeries
 
 /-- Extending coefficients commutes with substitution into continuous one-forms. The target
-parameter `ψ` is explicit so that it can be supplied in a convenient normal form. -/
+parameter {lean}`ψ` is explicit so that it can be supplied in a convenient normal form. -/
 theorem map_subst (σ : K →+* L) {φ : K⟦X⟧} {ψ : L⟦X⟧}
     (hφ : PowerSeries.constantCoeff φ = 0) (hφ₀ : φ ≠ 0)
     (hψ : PowerSeries.constantCoeff ψ = 0) (hψ₀ : ψ ≠ 0)

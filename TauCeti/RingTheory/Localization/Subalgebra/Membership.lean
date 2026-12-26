@@ -8,12 +8,14 @@ module
 public import TauCeti.RingTheory.Localization.DenIdeal
 public import Mathlib.Algebra.Algebra.Subalgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Membership in embedded localizations
 
-For an arbitrary subalgebra of an ambient commutative semiring, an `IsLocalization` instance
+For an arbitrary subalgebra of an ambient commutative semiring, an {name}`IsLocalization` instance
 characterizes its elements by the denominators that clear them into the coefficient image.
-The general criterion uses `Algebra.denIdeal`; for principal localizations it specializes to
+The general criterion uses {name}`Algebra.denIdeal`; for principal localizations it specializes to
 power-denominator clearing. No field, total-quotient-ring or Dedekind hypothesis is required.
 -/
 
@@ -24,7 +26,7 @@ namespace TauCeti.IsLocalization
 variable {R K : Type*} [CommSemiring R] [CommSemiring K] [Algebra R K]
 
 /-- An element belongs to an embedded localization precisely when its denominator ideal
-`Algebra.denIdeal K x` meets the denominator monoid. -/
+{name}`Algebra.denIdeal` of $`x` over $`K` meets the denominator monoid. -/
 theorem mem_subalgebra_iff_exists_mem_denIdeal (S : Submonoid R) (A : Subalgebra R K)
     [IsLocalization S A] (x : K) :
     x ∈ A ↔ ∃ s ∈ S, s ∈ Algebra.denIdeal K x := by

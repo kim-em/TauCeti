@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.Ideal.Pointwise
 public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The maximal-ideal filtration is invariant under ring automorphisms
@@ -17,9 +20,10 @@ as an equality of ideals for the pointwise action and in membership form.
 
 ## Main results
 
-* `TauCeti.IsLocalRing.smul_maximalIdeal`: the pointwise action fixes `𝔪`.
-* `TauCeti.IsLocalRing.smul_maximalIdeal_pow`: the pointwise action fixes `𝔪 ^ n`.
-* `TauCeti.IsLocalRing.smul_mem_maximalIdeal_pow_iff`: the membership form of the same
+* {forward}`TauCeti.IsLocalRing.smul_maximalIdeal`: the pointwise action fixes $`\mathfrak{m}`.
+* {forward}`TauCeti.IsLocalRing.smul_maximalIdeal_pow`: the pointwise action fixes
+  $`\mathfrak{m}^n`.
+* {forward}`TauCeti.IsLocalRing.smul_mem_maximalIdeal_pow_iff`: the membership form of the same
   statement.
 -/
 

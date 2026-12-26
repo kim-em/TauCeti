@@ -7,44 +7,49 @@ module
 
 public import TauCeti.LinearAlgebra.Projection
 public import TauCeti.RingTheory.KrullSchmidt.Indecomposable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Azumaya's exchange lemma
 
 This file proves the step that drives the uniqueness half of the Krull-Schmidt theorem. Suppose a
-module `M` is the internal direct sum of a finite family `Q` of indecomposable submodules, and
-suppose `N` is a direct summand of `M` whose endomorphism ring is local. Then `N` is isomorphic
-to one of the summands `Q i₀`, and it may be *exchanged* for it: `M` is also the direct sum of `N`
-and the remaining summands `⨆ j ≠ i₀, Q j`.
+module $`M` is the internal direct sum of a finite family $`Q` of indecomposable submodules, and
+suppose $`N` is a direct summand of $`M` whose endomorphism ring is local. Then $`N` is isomorphic
+to one of the summands $`Q i_0`, and it may be _exchanged_ for it: $`M` is also the direct sum of
+$`N` and the remaining summands $`\bigsqcup_{j \ne i_0} Q(j)`.
 
-The argument is the classical one. The endomorphisms of `N` obtained by projecting `N` into `Q i`
-and back sum to the identity, because the
-projections `TauCeti.internalProjection` onto the summands do
-(`TauCeti.sum_coe_internalProjection`). The hypothesis is that `Module.End A N` is local, and in a
-local ring a finite sum can only be a unit if one of its terms is
-(`IsLocalRing.exists_of_isUnit_sum`); so one of those endomorphisms is an isomorphism. It factors
-through `Q i₀`, and a split injection into an *indecomposable* module is already an isomorphism
-(`TauCeti.IsIndecomposableModule.bijective_of_bijective_comp`), so `N ≃ₗ Q i₀`. The exchange is then
-read off from the injectivity and surjectivity of that isomorphism. Locality of `Module.End A N` is
-what Fitting's lemma `TauCeti.isLocalRing_end_of_isIndecomposable` supplies when `M` has finite
-length.
+The argument is the classical one. The endomorphisms of $`N` obtained by projecting $`N` into
+$`Q(i)` and back sum to the identity, because the projections {name}`TauCeti.internalProjection`
+onto the summands do ({name}`TauCeti.sum_coe_internalProjection`). The hypothesis is that the ring
+{name}`Module.End` of $`A`-linear endomorphisms of $`N` is local, and in a local ring a finite sum
+can only be a unit if one of its terms is ({name}`IsLocalRing.exists_of_isUnit_sum`); so one of
+those endomorphisms is an isomorphism. It factors through $`Q i_0`, and a split injection into an
+_indecomposable_ module is already an isomorphism
+({name}`TauCeti.IsIndecomposableModule.bijective_of_bijective_comp`), so $`N` and $`Q(i_0)` are
+linearly equivalent. The exchange is then read off from the injectivity and surjectivity of that
+isomorphism. Locality of $`\operatorname{End}_A(N)` is what Fitting's lemma
+{name}`TauCeti.isLocalRing_end_of_isIndecomposable` supplies when $`M` has finite length.
 
 ## Main results
 
-* `TauCeti.exists_linearEquiv_and_isCompl_biSup_ne`: **the exchange lemma**.
+* {forward}`TauCeti.exists_linearEquiv_and_isCompl_biSup_ne`: *the exchange lemma*.
 
 ## Implementation notes
 
-The exchange lemma states the decomposition of `M` as `iSupIndep` together with `⨆ i, Q i = ⊤`
-rather than as `DirectSum.IsInternal`, which carries a `DecidableEq` hypothesis on the index type
-that the statement does not otherwise need; that is also the form the projections of
-`TauCeti/LinearAlgebra/Projection.lean` are built from. The lemma asks for `N` to come with an
-explicit complement `S`, rather than deducing one, because that is how it is used: `N` is one
-summand of a second decomposition of `M`, whose other summands supply `S`.
+The exchange lemma states the decomposition of $`M` as {name}`iSupIndep` together with
+$`\bigsqcup_i Q(i) = \top` rather than as {name}`DirectSum.IsInternal`, which carries a
+{name}`DecidableEq` hypothesis on the index type that the statement does not otherwise need; that is
+also the form the projections of {module}`TauCeti.LinearAlgebra.Projection` are built from. The
+lemma asks for $`N` to come with an explicit complement $`S`, rather than deducing one, because that
+is how it is used: $`N` is one summand of a second decomposition of $`M`, whose other summands
+supply $`S`.
 
-Of `N` the proof needs only that `Module.End A N` is local, so that is the hypothesis; it already
-makes `N` nonzero (`TauCeti.nontrivial_of_nontrivial_end`) and indecomposable
-(`TauCeti.isIndecomposableModule_of_isLocalRing_end`), and indecomposability is never used.
+Of $`N` the proof needs only that the ring {name}`Module.End` of $`A`-linear endomorphisms of $`N`
+is local, so that is the hypothesis; it already makes $`N` nonzero
+({name}`TauCeti.nontrivial_of_nontrivial_end`) and indecomposable
+({name}`TauCeti.isIndecomposableModule_of_isLocalRing_end`), and indecomposability is never used.
 
 ## References
 
@@ -60,9 +65,10 @@ universe u v w
 
 variable {A : Type u} {M : Type v} [Ring A] [AddCommGroup M] [Module A M]
 
-/-- The components of the identity of `N` along the decomposition `Q`: projecting `N` into the
-summand `Q i` and back onto `N` along its complement `S` gives a family of endomorphisms of `N`
-summing to the identity, because the projections onto the summands sum to the identity of `M`. -/
+/-- The components of the identity of {lean}`N` along the decomposition {lean}`Q`: projecting
+{lean}`N` into the summand $`Q(i)` and back onto {lean}`N` along its complement {lean}`S` gives a
+family of endomorphisms of {lean}`N` summing to the identity, because the projections onto the
+summands sum to the identity of {lean}`M`. -/
 private theorem sum_projectionOnto_comp_internalProjection_eq_one {ι : Type w} [Fintype ι]
     {Q : ι → Submodule A M} (hQi : iSupIndep Q) (hQt : ⨆ i, Q i = ⊤) {N S : Submodule A M}
     (hNS : IsCompl N S) :
@@ -76,13 +82,14 @@ private theorem sum_projectionOnto_comp_internalProjection_eq_one {ι : Type w} 
   simpa only [LinearMap.comp_apply, LinearMap.domRestrict_apply, Submodule.subtype_apply,
     one_apply_eq_self] using hx
 
-/-- **Azumaya's exchange lemma.** Let `M` be the internal direct sum of a finite family `Q` of
-indecomposable submodules, and let `N` be a direct summand of `M` whose endomorphism ring is local
-(so in particular `N` is nonzero). Then `N` is isomorphic to one of the `Q i₀`, and can be exchanged
-for it: `N` and the remaining summands `⨆ j ≠ i₀, Q j` are complementary in `M`.
+/-- *Azumaya's exchange lemma.* Let {lean}`M` be the internal direct sum of a finite family
+{lean}`Q` of indecomposable submodules, and let {lean}`N` be a direct summand of {lean}`M` whose
+endomorphism ring is local (so in particular {lean}`N` is nonzero). Then {lean}`N` is isomorphic to
+one of the $`Q i_0`, and can be exchanged for it: {lean}`N` and the remaining summands
+$`\bigsqcup_{j \ne i_0} Q(j)` are complementary in {lean}`M`.
 
-The locality of `Module.End A N` is what Fitting's lemma
-`TauCeti.isLocalRing_end_of_isIndecomposable` supplies when `M` has finite length. -/
+The locality of {lean}`Module.End A N` is what Fitting's lemma
+{name}`TauCeti.isLocalRing_end_of_isIndecomposable` supplies when {lean}`M` has finite length. -/
 theorem exists_linearEquiv_and_isCompl_biSup_ne
     {ι : Type w} [Finite ι] {Q : ι → Submodule A M} (hQi : iSupIndep Q) (hQt : ⨆ i, Q i = ⊤)
     (hQind : ∀ i, IsIndecomposableModule A (Q i)) {N S : Submodule A M}

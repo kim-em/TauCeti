@@ -11,13 +11,15 @@ public import TauCeti.RingTheory.KoszulComplex.GradedFree
 public import TauCeti.RingTheory.KoszulComplex.Regular
 import TauCeti.Algebra.DirectSum.FiniteSupport
 
+set_option doc.verso true
+
 /-!
 # Linear Koszul resolutions of graded augmentation modules
 
 A weakly regular sequence of degree-one elements gives a graded free resolution of the
 regular augmentation module when the sequence generates the positive ideal. The augmentation
 sends the empty wedge to the class of one. Exactness follows from the comparison with the
-ordinary Koszul complex, and the exterior basis of the `n`th term gives linearity.
+ordinary Koszul complex, and the exterior basis of the $`n`th term gives linearity.
 -/
 
 public noncomputable section

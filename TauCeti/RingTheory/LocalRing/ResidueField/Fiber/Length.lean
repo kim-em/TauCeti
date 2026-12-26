@@ -13,15 +13,18 @@ import Mathlib.RingTheory.Artinian.Ring
 import Mathlib.RingTheory.HopkinsLevitzki
 import TauCeti.Algebra.Module.Equiv.Length
 
+set_option doc.verso true
+
 /-!
 # Local lengths in affine fibres
 
-The multiplicity at a prime over a base point is the length of the localization at the
-corresponding prime of the affine fibre algebra. Its natural-number value is Mathlib's
-ramification index. This localization is the one used in the
-comparison with the scheme-theoretic fibre in AxiomMath/Mordell at revision
-`5678849972bbad0fb58362c61b553f413a33c86a`,
-`Mordell/AlgebraicGeometry/Norm/FibreValues.lean`, lines 198–206 (Apache 2.0).
+The multiplicity at a prime over a base point is the length of the localization at the corresponding
+prime of the affine fibre algebra. Its natural-number value is Mathlib's ramification index. This
+localization is the one used in the comparison with the scheme-theoretic fibre in AxiomMath/Mordell
+at revision
+[5678849972bbad0fb58362c61b553f413a33c86a](https://github.com/AxiomMath/Mordell/commit/5678849972bbad0fb58362c61b553f413a33c86a),
+[Mordell/AlgebraicGeometry/Norm/FibreValues.lean](https://github.com/AxiomMath/Mordell/blob/5678849972bbad0fb58362c61b553f413a33c86a/Mordell/AlgebraicGeometry/Norm/FibreValues.lean#L198-L206),
+lines 198–206 (Apache 2.0).
 -/
 
 public section
@@ -33,7 +36,7 @@ open PrimeSpectrum (primesOverOrderIsoFiber)
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 variable (p : Ideal R) [p.IsPrime]
 
-/-- The length of the local ring of the fibre algebra at the point corresponding to `q`. -/
+/-- The length of the local ring of the fibre algebra at the point corresponding to {lean}`q`. -/
 noncomputable def primesOverFiberLength (q : p.primesOver S) : ℕ∞ :=
   Module.length (Localization.AtPrime (primesOverOrderIsoFiber R S p q).asIdeal)
     (Localization.AtPrime (primesOverOrderIsoFiber R S p q).asIdeal)

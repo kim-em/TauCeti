@@ -8,39 +8,46 @@ module
 public import Mathlib.RingTheory.Localization.BaseChange
 public import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.RingTheory.Localization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear maps over a localization tensored with an algebra
 
-Let `K` be a localization of `R` and let `A` be an `R`-algebra. Mathlib's
-`IsLocalization.linearMap_compatibleSMul` says that an `R`-linear map between `K`-modules is
-automatically `K`-linear. This file records the analogue for the ring `K ⊗[R] A`: on modules where
-`q ⊗ₜ a` acts as `q • a • _`, every `A`-linear map is `K ⊗[R] A`-linear.
+Let $`K` be a localization of $`R` and let $`A` be an $`R`-algebra. Mathlib's
+{name}`IsLocalization.linearMap_compatibleSMul` says that an $`R`-linear map between $`K`-modules is
+automatically $`K`-linear. This file records the analogue for the ring $`K \otimes_{R} A`: on
+modules where $`q \otimes a` acts as $`q \cdot a \cdot \_`, every $`A`-linear map is
+$`K \otimes_{R} A`-linear.
 
-Localizing the first factor of a tensor product localizes the tensor product: if `B` is a
-localization of `A` at `M`, then `B ⊗[R] S` is the localization of `A ⊗[R] S` at the image of `M`.
-Mathlib's `IsLocalization.tensorProduct_tensorProduct` asks for the scalar tower and the
-compatibility with `S`; here both follow from the algebra map being the map induced by `A → B`.
+Localizing the first factor of a tensor product localizes the tensor product: if $`B` is a
+localization of $`A` at $`M`, then $`B \otimes_{R} S` is the localization of $`A \otimes_{R} S` at
+the image of $`M`. Mathlib's {name}`IsLocalization.tensorProduct_tensorProduct` asks for the scalar
+tower and the compatibility with $`S`; here both follow from the algebra map being the map induced
+by $`A \to B`.
 
-For `R`-algebras `S` and `A` and a localization `B` of `A` away from `f : A`, Mathlib's isomorphism
-`IsLocalization.Away.tensorProductEquivTMulRight : S ⊗[R] B ≃ₐ[S] Localization.Away (1 ⊗ₜ f)` is
-computed on elements `1 ⊗ₜ z` by the map of localizations induced by `a ↦ 1 ⊗ₜ a`.
+For $`R`-algebras $`S` and $`A` and a localization $`B` of $`A` away from $`f : A`, Mathlib's
+isomorphism of $`S`-algebras {name}`IsLocalization.Away.tensorProductEquivTMulRight`, from
+$`S \otimes_{R} B` to the localization $`(S \otimes_{R} A)[(1 \otimes f)^{-1}]`, is computed on
+elements $`1 \otimes z` by the map of localizations induced by $`a \mapsto 1 \otimes a`.
 
-Finally, `ℚ ⊗[ℤ] M` is the localization of an additive group `M` at the positive integers, so
-each of its elements is a single fraction: a common denominator clears every rational coefficient
-of a finite sum of elementary tensors.
+Finally, $`\mathbb{Q} \otimes_{\mathbb{Z}} M` is the localization of an additive group $`M` at the
+positive integers, so each of its elements is a single fraction: a common denominator clears every
+rational coefficient of a finite sum of elementary tensors.
 
 ## Main results
 
-* `TauCeti.IsLocalization.linearMap_compatibleSMul_tensorProduct`: `A`-linear maps between such
-  modules commute with the action of `K ⊗[R] A`.
-* `TauCeti.IsLocalization.tensorProduct_tensorProduct_of_algebraMap_eq`: if `B` is a localization
-  of `A` at `M`, then `B ⊗[R] S` is the localization of `A ⊗[R] S` at the image of `M`, along the
-  map induced by `A → B`.
-* `IsLocalization.Away.tensorProductEquivTMulRight_one_tmul`: the base-change isomorphism on
-  elements `1 ⊗ₜ z` is the induced map of localizations.
-* `TensorProduct.exists_eq_inv_natCast_tmul`: every element of `ℚ ⊗[ℤ] M` is an elementary
-  tensor `(n : ℚ)⁻¹ ⊗ₜ m` with `n ≠ 0`.
+* {forward}`TauCeti.IsLocalization.linearMap_compatibleSMul_tensorProduct`: $`A`-linear maps between
+  such modules commute with the action of $`K \otimes_{R} A`.
+* {forward}`TauCeti.IsLocalization.tensorProduct_tensorProduct_of_algebraMap_eq`: if $`B` is a
+  localization of $`A` at $`M`, then $`B \otimes_{R} S` is the localization of $`A \otimes_{R} S` at
+  the image of $`M`, along the map induced by $`A \to B`.
+* {forward}`IsLocalization.Away.tensorProductEquivTMulRight_one_tmul`: the base-change isomorphism
+  on elements $`1 \otimes z` is the induced map of localizations.
+* {forward}`TensorProduct.exists_eq_inv_natCast_tmul`: every element of
+  $`\mathbb{Q} \otimes_{\mathbb{Z}} M` is an elementary tensor $`(n : \mathbb{Q})^{-1} \otimes m`
+  with $`n \ne 0`.
 -/
 
 public section
@@ -53,9 +60,10 @@ variable {R : Type*} [CommSemiring R] (S : Submonoid R) (K : Type*) [CommSemirin
   [Algebra R K] [IsLocalization S K] {A : Type*} [Semiring A] [Algebra R A]
 
 include S in
-/-- Let `K` be a localization of `R` and `A` an `R`-algebra. Between modules on which
-`q ⊗ₜ a ∈ K ⊗[R] A` acts as `q • a • _`, an `A`-linear map is `K ⊗[R] A`-linear: it is `K`-linear
-because `K` is a localization of `R` (`IsLocalization.linearMap_compatibleSMul`). -/
+/-- Let {lean}`K` be a localization of {lean}`R` and {lean}`A` an {lean}`R`-algebra. Between modules
+on which $`q \otimes a \in K \otimes_{R} A` acts as $`q \cdot a \cdot \_`, an {lean}`A`-linear map
+is $`K \otimes_{R} A`-linear: it is {lean}`K`-linear because {lean}`K` is a localization of
+{lean}`R` ({name}`IsLocalization.linearMap_compatibleSMul`). -/
 theorem linearMap_compatibleSMul_tensorProduct {V W : Type*} [AddCommMonoid V] [Module R V]
     [Module K V] [Module A V] [Module (K ⊗[R] A) V] [IsScalarTower R K V] [IsScalarTower R A V]
     [AddCommMonoid W] [Module R W] [Module K W] [Module A W] [Module (K ⊗[R] A) W]
@@ -71,9 +79,10 @@ theorem linearMap_compatibleSMul_tensorProduct {V W : Type*} [AddCommMonoid V] [
       exact (f.restrictScalars R).map_smul_of_tower q (a • v)
     | add b c hb hc => rw [add_smul, map_add, hb, hc, add_smul]
 
-/-- Let `B` be a localization of the `R`-algebra `A` at `M`, and give `B ⊗[R] S` the
-`A ⊗[R] S`-algebra structure of the map `A ⊗[R] S → B ⊗[R] S` induced by `A → B`. Then
-`B ⊗[R] S` is the localization of `A ⊗[R] S` at the image of `M`. -/
+/-- Let {lean}`B` be a localization of the {lean}`R`-algebra {lean}`A` at {lean}`M`, and give
+$`B \otimes_{R} S` the $`A \otimes_{R} S`-algebra structure of the map
+$`A \otimes_{R} S \to B \otimes_{R} S` induced by $`A \to B`. Then $`B \otimes_{R} S` is the
+localization of $`A \otimes_{R} S` at the image of {lean}`M`. -/
 theorem tensorProduct_tensorProduct_of_algebraMap_eq (R : Type*) [CommSemiring R]
     (S : Type*) [CommSemiring S] [Algebra R S] {A : Type*} [CommSemiring A] [Algebra R A]
     (M : Submonoid A) (B : Type*) [CommSemiring B] [Algebra R B] [Algebra A B]
@@ -95,9 +104,11 @@ variable {R A : Type*} [CommSemiring R] [CommSemiring A] [Algebra R A]
   (f : A) (B : Type*) [CommSemiring B] [Algebra R B] [Algebra A B]
   [IsScalarTower R A B] [IsLocalization.Away f B]
 
-/-- On elements `1 ⊗ₜ z`, the base-change isomorphism
-`tensorProductEquivTMulRight : S ⊗[R] B ≃ₐ[S] Localization.Away (1 ⊗ₜ f)` is the map of
-localizations away from `f` induced by the inclusion `A → S ⊗[R] A`, `a ↦ 1 ⊗ₜ a`. -/
+/-- On elements $`1 \otimes z`, the base-change isomorphism
+{lean}`tensorProductEquivTMulRight : S ⊗[R] B ≃ₐ[S] Localization.Away (1 ⊗ₜ f)` is the map of
+localizations away from {lean}`f` induced by the inclusion $`A \to S \otimes_{R} A`,
+$`a \mapsto 1 \otimes a`.
+-/
 @[simp]
 theorem tensorProductEquivTMulRight_one_tmul (z : B) :
     tensorProductEquivTMulRight R S f B (1 ⊗ₜ[R] z) =
@@ -119,15 +130,15 @@ end IsLocalization.Away
 
 namespace TensorProduct
 
-/-! ## A common denominator in `ℚ ⊗[ℤ] M` -/
+/-! ## A common denominator in $`\mathbb{Q} \otimes_{\mathbb{Z}} M` -/
 
 open scoped TensorProduct
 
 variable {M : Type*} [AddCommGroup M]
 
-/-- Every element of `ℚ ⊗[ℤ] M` is a single elementary tensor with a natural-number denominator:
-the rational coefficients of a finite sum can be put over a common denominator, and the numerators
-absorbed into the right-hand factor. -/
+/-- Every element of $`\mathbb{Q} \otimes_{\mathbb{Z}} M` is a single elementary tensor with a
+natural-number denominator: the rational coefficients of a finite sum can be put over a common
+denominator, and the numerators absorbed into the right-hand factor. -/
 theorem exists_eq_inv_natCast_tmul (z : ℚ ⊗[ℤ] M) :
     ∃ n : ℕ, ∃ m : M, n ≠ 0 ∧ z = (n : ℚ)⁻¹ ⊗ₜ[ℤ] m := by
   -- `ℚ ⊗[ℤ] M` is the localization of `M` at the positive integers, so `z` is a fraction `m / s`

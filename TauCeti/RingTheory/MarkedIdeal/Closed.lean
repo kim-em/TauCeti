@@ -7,26 +7,30 @@ module
 
 public import TauCeti.RingTheory.Derivation.Order.Topology
 public import TauCeti.RingTheory.MarkedIdeal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zariski closedness of marked ideal cosupports
 
-Over a characteristic-zero field `k`, on a regular `k`-algebra `R` with finitely generated
-projective Kähler differentials `Ω[R⁄k]` — in particular on a smooth `k`-algebra or a regular
-`k`-algebra of finite type — the cosupport of every marked ideal `(I, d)` is Zariski closed, cut
-out by the `(d - 1)`-st iterated derivative ideal of `I`.
+Over a characteristic-zero field $`k`, on a regular $`k`-algebra $`R` with finitely generated
+projective Kähler differentials $`\Omega_{R/k}` — in particular on a smooth $`k`-algebra or a
+regular $`k`-algebra of finite type — the cosupport of every marked ideal $`(I, d)` is Zariski
+closed, cut out by the $`(d - 1)`-st iterated derivative ideal of $`I`.
 
 ## Main results
 
-* `TauCeti.MarkedIdeal.cosupport_eq_zeroLocus_iterate_derivativeIdeal`: over a characteristic-zero
-  field, on a regular ring with finitely generated projective differentials, the cosupport of `M`
-  is `PrimeSpectrum.zeroLocus ((Ideal.derivativeIdeal k)^[M.mark - 1] M.ideal)`.
-* `TauCeti.MarkedIdeal.isClosed_cosupport`: Zariski closedness under finitely generated projective
-  differentials and regularity.
-* `TauCeti.MarkedIdeal.isClosed_cosupport_of_smooth`: Zariski closedness for smooth algebras over
-  a characteristic-zero field.
-* `TauCeti.MarkedIdeal.isClosed_cosupport_of_finiteType`: Zariski closedness for regular algebras
-  of finite type over a characteristic-zero field.
+* {forward}`TauCeti.MarkedIdeal.cosupport_eq_zeroLocus_iterate_derivativeIdeal`: over a
+  characteristic-zero field, on a regular ring with finitely generated projective differentials, the
+  cosupport of $`M = (I, d)` is the {name}`PrimeSpectrum.zeroLocus` of the $`(d - 1)`-fold iterate
+  of {name}`Ideal.derivativeIdeal` applied to $`I`.
+* {forward}`TauCeti.MarkedIdeal.isClosed_cosupport`: Zariski closedness under finitely generated
+  projective differentials and regularity.
+* {forward}`TauCeti.MarkedIdeal.isClosed_cosupport_of_smooth`: Zariski closedness for smooth
+  algebras over a characteristic-zero field.
+* {forward}`TauCeti.MarkedIdeal.isClosed_cosupport_of_finiteType`: Zariski closedness for regular
+  algebras of finite type over a characteristic-zero field.
 
 ## References
 
@@ -44,8 +48,8 @@ open scoped KaehlerDifferential
 variable (k : Type*) {R : Type*} [Field k] [CharZero k] [CommRing R] [Algebra k R]
 
 /-- Over a characteristic-zero field, on a regular ring with finitely generated projective
-differentials, the cosupport of a marked ideal `M` is the zero locus of the `(M.mark - 1)`-st
-iterated derivative ideal of `M.ideal`. -/
+differentials, the cosupport of a marked ideal {lean}`M` is the zero locus of the
+{lean}`(M.mark - 1)`-st iterated derivative ideal of {lean}`M.ideal`. -/
 theorem cosupport_eq_zeroLocus_iterate_derivativeIdeal [Module.Projective R Ω[R⁄k]]
     [Module.Finite R Ω[R⁄k]] [IsRegularRing R] (M : MarkedIdeal R) :
     M.cosupport =

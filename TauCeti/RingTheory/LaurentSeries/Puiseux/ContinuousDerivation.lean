@@ -7,32 +7,36 @@ module
 
 public import TauCeti.RingTheory.LaurentSeries.ContinuousDerivation
 public import TauCeti.RingTheory.LaurentSeries.Puiseux.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous derivations of Puiseux series
 
-Let `K` be a field of characteristic zero and `P = puiseuxField K`, with its valuation topology
-and the derivative `d/dt` of `TauCeti.puiseuxField.derivation K`. This file shows that every
-continuous `K`-derivation `δ` of `P` into a Hausdorff `P`-module with continuous scalar
-multiplication is `δ x = (dx/dt) • δ t`.
+Let $`K` be a field of characteristic zero and $`P = \operatorname{puiseuxField}(K)`, with its
+valuation topology and the derivative $`d/dt` of {name}`TauCeti.puiseuxField.derivation` for $`K`.
+This file shows that every continuous $`K`-derivation $`\delta` of $`P` into a Hausdorff $`P`-module
+with continuous scalar multiplication is $`\delta x = (dx/dt) \cdot \delta t`.
 
-On level `n`, written in the variable `u = t ^ (1 / n)`, the derivation `δ` restricts to a
-continuous derivation of `K⸨u⸩`, to which the classification
-`Derivation.apply_eq_laurentSeriesDerivation_smul` of continuous derivations of Laurent series
-applies. Comparing `δ` with `d/dt` at `t = u ^ n` then expresses `δ u` through `δ t`.
+On level $`n`, written in the variable $`u = t^{1 / n}`, the derivation $`\delta` restricts to a
+continuous derivation of $`K(\!(u)\!)`, to which the classification
+{name}`Derivation.apply_eq_laurentSeriesDerivation_smul` of continuous derivations of Laurent series
+applies. Comparing $`\delta` with $`d/dt` at $`t = u^n` then expresses $`\delta u` through
+$`\delta t`.
 
-Applied to `x ↦ d/dt (ρ x)` for a continuous `K`-algebra endomorphism `ρ` of `P`, with `P` viewed
-as a module over itself through `ρ`, the classification gives the chain rule
-`d/dt (ρ x) = ρ (dx/dt) * d/dt (ρ t)`.
+Applied to $`x \mapsto d/dt(\rho(x))` for a continuous $`K`-algebra endomorphism $`\rho` of $`P`,
+with $`P` viewed as a module over itself through $`\rho`, the classification gives the chain rule
+$`d/dt(\rho(x)) = \rho(dx/dt) \cdot d/dt(\rho(t))`.
 
 ## Main results
 
-* `Derivation.apply_eq_puiseuxFieldDerivation_smul`: continuous derivations of `P` are multiples
-  of `d/dt`.
-* `Derivation.continuous_iff_exists_apply_eq_puiseuxFieldDerivation_smul`: a derivation of `P` is
-  continuous if and only if it is `x ↦ (dx/dt) • m` for some `m`.
-* `TauCeti.puiseuxField.derivation_algHom_apply`: the chain rule for continuous `K`-algebra
-  endomorphisms of `P`.
+* {forward}`Derivation.apply_eq_puiseuxFieldDerivation_smul`: continuous derivations of $`P` are
+  multiples of $`d/dt`.
+* {forward}`Derivation.continuous_iff_exists_apply_eq_puiseuxFieldDerivation_smul`: a derivation of
+  $`P` is continuous if and only if it is $`x \mapsto (dx/dt) \cdot m` for some $`m`.
+* {forward}`TauCeti.puiseuxField.derivation_algHom_apply`: the chain rule for continuous
+  $`K`-algebra endomorphisms of $`P`.
 -/
 
 public section
@@ -53,8 +57,8 @@ variable {M : Type*} [AddCommGroup M] [Module (puiseuxField K) M] [Module K M]
   [T2Space M]
 
 omit [CharZero K] in
-/-- On level `n`, a continuous derivation `δ` satisfies `δ (f (u)) = (D f) (u) • δ u`, where
-`u = t ^ (1 / n)`. -/
+/-- On level {lean}`n`, a continuous derivation {lean}`δ` satisfies
+$`\delta (f (u)) = (D f) (u) \cdot \delta u`, where $`u = t^{1 / n}`. -/
 private theorem apply_levelEmbedding_eq_smul (δ : Derivation K (puiseuxField K) M)
     (hδ : Continuous δ) (n : ℕ+) (f : K⸨X⸩) :
     δ (levelEmbedding K n f) =
@@ -80,9 +84,9 @@ private theorem apply_levelEmbedding_eq_smul (δ : Derivation K (puiseuxField K)
   rw [laurentSeriesDerivation_apply] at h
   exact h
 
-/-- **Continuous derivations of Puiseux series.** A `K`-derivation `δ` of the Puiseux field into
-a Hausdorff module with continuous scalar multiplication that is continuous for the valuation
-topology satisfies `δ x = (dx/dt) • δ t`. -/
+/-- *Continuous derivations of Puiseux series.* A {lean}`K`-derivation {lean}`δ` of the Puiseux
+field into a Hausdorff module with continuous scalar multiplication that is continuous for the
+valuation topology satisfies $`\delta x = (dx/dt) \cdot \delta t`. -/
 theorem _root_.Derivation.apply_eq_puiseuxFieldDerivation_smul
     (δ : Derivation K (puiseuxField K) M) (hδ : Continuous δ) (x : puiseuxField K) :
     δ x = derivation K x • δ (single K 1 1) := by
@@ -98,8 +102,8 @@ theorem _root_.Derivation.apply_eq_puiseuxFieldDerivation_smul
   rw [apply_levelEmbedding_eq_smul δ hδ n f, hD f, ht, smul_eq_mul, mul_smul, smul_smul _ _ (δ _),
     mul_comm, ← ht', one_smul]
 
-/-- A `K`-derivation of the Puiseux field into a Hausdorff module with continuous scalar
-multiplication is continuous if and only if it is `x ↦ (dx/dt) • m` for some `m`. -/
+/-- A {lean}`K`-derivation of the Puiseux field into a Hausdorff module with continuous scalar
+multiplication is continuous if and only if it is $`x \mapsto (dx/dt) \cdot m` for some $`m`. -/
 theorem _root_.Derivation.continuous_iff_exists_apply_eq_puiseuxFieldDerivation_smul
     {δ : Derivation K (puiseuxField K) M} :
     Continuous δ ↔ ∃ m : M, ∀ x, δ x = derivation K x • m := by
@@ -113,9 +117,9 @@ end Module
 
 section ChainRule
 
-/-- The Puiseux field as a module over itself through a `K`-algebra endomorphism `ρ`, with
-`a • m = ρ a * m`. It is the target of the derivation `x ↦ d/dt (ρ x)`; a separate type avoids the
-action of the Puiseux field on itself by multiplication. -/
+/-- The Puiseux field as a module over itself through a {lean}`K`-algebra endomorphism $`\rho`, with
+$`a \cdot m = \rho(a) \cdot m`. It is the target of the derivation $`x \mapsto d/dt(\rho(x))`; a
+separate type avoids the action of the Puiseux field on itself by multiplication. -/
 private def Pullback (_ρ : puiseuxField K →ₐ[K] puiseuxField K) : Type _ := puiseuxField K
 
 variable (ρ : puiseuxField K →ₐ[K] puiseuxField K)
@@ -134,7 +138,7 @@ private instance : T2Space (Pullback ρ) := inferInstanceAs (T2Space (puiseuxFie
 private noncomputable instance : Module (puiseuxField K) (Pullback ρ) :=
   Module.compHom (puiseuxField K) (ρ : puiseuxField K →+* puiseuxField K)
 
-/-- The identification of the Puiseux field with `Pullback ρ`, as `K`-vector spaces. -/
+/-- The identification of the Puiseux field with {lean}`Pullback ρ`, as {lean}`K`-vector spaces. -/
 private noncomputable def Pullback.equiv : puiseuxField K ≃ₗ[K] Pullback ρ := LinearEquiv.refl K _
 
 omit [CharZero K] in
@@ -157,15 +161,16 @@ private theorem continuousSMul_pullback (hρ : Continuous ρ) :
     ContinuousSMul (puiseuxField K) (Pullback ρ) :=
   ⟨(hρ.comp continuous_fst).mul (continuous_snd (X := puiseuxField K) (Y := puiseuxField K))⟩
 
-/-- The derivation `x ↦ d/dt (ρ x)` into the Puiseux field viewed as a module through `ρ`. -/
+/-- The derivation $`x \mapsto d/dt(\rho(x))` into the Puiseux field viewed as a module through
+{lean}`ρ`. -/
 private noncomputable def pullbackDerivation : Derivation K (puiseuxField K) (Pullback ρ) where
   toLinearMap := (Pullback.equiv ρ).toLinearMap ∘ₗ (derivation K).toLinearMap ∘ₗ ρ.toLinearMap
   map_one_eq_zero' := by simp
   leibniz' a b := (Pullback.equiv ρ).symm.injective <| by
     simp [Pullback.equiv_symm_smul, Derivation.leibniz]
 
-/-- **The chain rule for continuous endomorphisms.** A continuous `K`-algebra endomorphism `ρ`
-of the Puiseux field satisfies `d/dt (ρ x) = ρ (dx/dt) * d/dt (ρ t)`. -/
+/-- *The chain rule for continuous endomorphisms.* A continuous {lean}`K`-algebra endomorphism
+{lean}`ρ` of the Puiseux field satisfies $`d/dt(\rho(x)) = \rho(dx/dt) \cdot d/dt(\rho(t))`. -/
 theorem derivation_algHom_apply (hρ : Continuous ρ) (x : puiseuxField K) :
     derivation K (ρ x) = ρ (derivation K x) * derivation K (ρ (single K 1 1)) := by
   have := continuousSMul_pullback ρ hρ

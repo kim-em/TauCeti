@@ -12,70 +12,87 @@ public import TauCeti.RingTheory.PowerSeries.Coordinate.Basic
 public import TauCeti.RingTheory.PowerSeries.Substitution
 import TauCeti.RingTheory.LaurentSeries.Substitution.Order
 import TauCeti.RingTheory.MvPowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Substitution into formal Laurent series
 
-Let `K` be a field and `φ ∈ K⟦X⟧` a nonzero power series with zero constant coefficient. Mathlib's
-`PowerSeries.subst` substitutes `φ` into power series, `f ↦ f (φ)`. Since `φ` is nonzero, this
-is injective (`PowerSeries.subst_eq_zero_iff`), and so it extends uniquely to a `K`-algebra map
-`f ↦ f (φ)` of the fraction field `K⸨X⸩`. This file constructs that extension and computes its
-effect on orders, valuations and coefficients.
+Let $`K` be a field and $`\varphi \in K[[X]]` a nonzero power series with zero constant coefficient.
+Mathlib's {name}`PowerSeries.subst` substitutes $`\varphi` into power series,
+$`f \mapsto f (\varphi)`. Since $`\varphi` is nonzero, this is injective
+({name}`PowerSeries.subst_eq_zero_iff`), and so it extends uniquely to a $`K`-algebra map
+$`f \mapsto f (\varphi)` of the fraction field $`K((X))`. This file constructs that extension and
+computes its effect on orders, valuations and coefficients.
 
-Writing a Laurent series as `f = X ^ N * f₊` with `N ∈ ℤ` and `f₊ ∈ K⟦X⟧`, the substitution is
-`f (φ) = φ ^ N * f₊ (φ)`, for every such representation
-(`TauCeti.LaurentSeries.substAlgHom_single_mul_coe`). If `φ` has order `e ≥ 1`, then
-`ord (f (φ)) = e * ord f`, so the valuation is raised to the power `e`. In particular the
-substitution is injective and continuous for the valuation topology. Substitutions compose as
-power series do: substituting `φ` and then `ψ` is substituting `φ (ψ)`. The ramified substitution
-`X ↦ X ^ e` is the exponent embedding `n ↦ e * n` of Hahn series. Formal differentiation obeys
-the chain rule `D(f (φ)) = (Df)(φ) Dφ`, and the residue obeys the finite-map formula
-`Res(f (φ) Dφ dX) = ord φ • Res(f dX)` in all characteristics (in particular, coordinate changes of
-order `1` preserve the residue). For a formal coordinate `φ = u X + ⋯`, `u ≠ 0`, the
-substitution is the automorphism `TauCeti.LaurentSeries.substAlgEquiv φ`, which
-`TauCeti.RingTheory.LaurentSeries.Substitution.Coordinate` constructs over every commutative ring.
-Substitution is natural in the coefficient field: a field embedding `K → L`, applied to every
-coefficient, carries `f (φ)` to the substitution of the image of `φ` into the image of `f`.
+Writing a Laurent series as $`f = X^N \cdot f_+` with $`N \in \mathbb{Z}` and $`f_+ \in K[[X]]`, the
+substitution is $`f(\varphi) = \varphi^N \cdot f_+(\varphi)`, for every such representation
+({forward}`TauCeti.LaurentSeries.substAlgHom_single_mul_coe`). If $`\varphi` has order $`e \ge 1`,
+then $`\operatorname{ord}(f(\varphi)) = e \cdot \operatorname{ord} f`, so the valuation is raised to
+the power $`e`. In particular the substitution is injective and continuous for the valuation
+topology. Substitutions compose as power series do: substituting $`\varphi` and then $`\psi` is
+substituting $`\varphi (\psi)`. The ramified substitution $`X \mapsto X^e` is the exponent embedding
+$`n \mapsto e \cdot n` of Hahn series. Formal differentiation obeys the chain rule
+$`D(f(\varphi)) = (Df)(\varphi)\, D\varphi`, and the residue obeys the finite-map formula
+$`\operatorname{Res}(f(\varphi)\, D\varphi\, dX) = \operatorname{ord} \varphi \cdot \operatorname{Res}(f\, dX)`
+in all characteristics (in particular, coordinate changes of order $`1` preserve the residue). For a
+formal coordinate $`\varphi = u X + \cdots`, $`u \ne 0`, the substitution is the automorphism
+$`\operatorname{substAlgEquiv}(\varphi)`, which
+{module}`TauCeti.RingTheory.LaurentSeries.Substitution.Coordinate` constructs over every commutative
+ring. Substitution is natural in the coefficient field: a field embedding $`K \to L`, applied to
+every coefficient, carries $`f (\varphi)` to the substitution of the image of $`\varphi` into the
+image of $`f`.
 
 ## Main definitions
 
-* `TauCeti.LaurentSeries.substAlgHom`: the substitution `f ↦ f (φ)` as a `K`-algebra map
-  `K⸨X⸩ →ₐ[K] K⸨X⸩`.
-* `TauCeti.LaurentSeries.mvSubstAlgHom`: the multivariate substitution `f ↦ f (q)` as a
-  `K`-algebra map `K⸨X⸩ →ₐ[K] KK` into any field extension `KK` of `MvPowerSeries σ K`.
+* {forward}`TauCeti.LaurentSeries.substAlgHom`: the substitution $`f \mapsto f (\varphi)` as a
+  $`K`-algebra map from $`K((X))` to $`K((X))`.
+* {forward}`TauCeti.LaurentSeries.mvSubstAlgHom`: the multivariate substitution $`f \mapsto f (q)`
+  as a $`K`-algebra map from $`K((X))` to $`KK` into any field extension $`KK` of
+  {forward_lean}`MvPowerSeries σ K`.
 
 ## Main results
 
-* `TauCeti.LaurentSeries.substAlgHom_coe` and `TauCeti.LaurentSeries.mvSubstAlgHom_coe`: on power
-  series they evaluate `PowerSeries.subst`.
-* `TauCeti.LaurentSeries.substAlgHom_single_mul_coe`: `(X ^ N * f₊) (φ) = φ ^ N * f₊ (φ)`.
-* `TauCeti.LaurentSeries.orderTop_substAlgHom`: `ord (f (φ)) = ord φ * ord f`.
-* `TauCeti.LaurentSeries.valuation_substAlgHom`: `v (f (φ)) = v f ^ ord φ`.
-* `TauCeti.LaurentSeries.continuous_substAlgHom`: the substitution is continuous.
-* `TauCeti.LaurentSeries.derivative_substAlgHom`: the chain rule for Laurent substitution.
-* `TauCeti.LaurentSeries.coeff_neg_one_substAlgHom_mul_derivative_eq_nsmul`: the finite-map
+* {forward}`TauCeti.LaurentSeries.substAlgHom_coe` and
+  {forward}`TauCeti.LaurentSeries.mvSubstAlgHom_coe`: on power series they evaluate
+  {name}`PowerSeries.subst`.
+* {forward}`TauCeti.LaurentSeries.substAlgHom_single_mul_coe`:
+  $`(X^N \cdot f_+)(\varphi) = \varphi^N \cdot f_+(\varphi)`.
+* {forward}`TauCeti.LaurentSeries.orderTop_substAlgHom`:
+  $`\operatorname{ord}(f(\varphi)) = \operatorname{ord} \varphi \cdot \operatorname{ord} f`.
+* {forward}`TauCeti.LaurentSeries.valuation_substAlgHom`:
+  $`v(f(\varphi)) = v(f)^{\operatorname{ord} \varphi}`.
+* {forward}`TauCeti.LaurentSeries.continuous_substAlgHom`: the substitution is continuous.
+* {forward}`TauCeti.LaurentSeries.derivative_substAlgHom`: the chain rule for Laurent substitution.
+* {forward}`TauCeti.LaurentSeries.coeff_neg_one_substAlgHom_mul_derivative_eq_nsmul`: the finite-map
   residue formula
-  `Res(f(φ) Dφ dX) = φ.order.toNat • Res(f dX)`, with coordinate-change invariance
-  `TauCeti.LaurentSeries.coeff_neg_one_substAlgHom_mul_derivative` when
-  `φ.order = 1`.
-* `TauCeti.LaurentSeries.substAlgHom_comp_substAlgHom`: `(f (φ)) (ψ) = f (φ (ψ))`.
-* `TauCeti.LaurentSeries.coe_substAlgEquiv`: for a formal coordinate, the substitution automorphism
-  `substAlgEquiv φ` is `substAlgHom`.
-* `TauCeti.LaurentSeries.substOfIsUnit_eq_substAlgHom`: over a field, the substitution
-  `TauCeti.LaurentSeries.substOfIsUnit` of a unit of `K⸨X⸩` is `substAlgHom`.
-* `TauCeti.LaurentSeries.mapRingHom_substAlgHom`: naturality of substitution under
+  $`\operatorname{Res}(f(\varphi)\, D\varphi\, dX) = \operatorname{ord} \varphi \cdot \operatorname{Res}(f\, dX)`,
+  with coordinate-change invariance
+  {forward}`TauCeti.LaurentSeries.coeff_neg_one_substAlgHom_mul_derivative` when
+  $`\operatorname{ord} \varphi = 1`.
+* {forward}`TauCeti.LaurentSeries.substAlgHom_comp_substAlgHom`:
+  $`(f (\varphi)) (\psi) = f (\varphi (\psi))`.
+* {forward}`TauCeti.LaurentSeries.coe_substAlgEquiv`: for a formal coordinate, the substitution
+  automorphism $`\operatorname{substAlgEquiv}(\varphi)` is
+  {forward (full := TauCeti.LaurentSeries.substAlgHom)}`substAlgHom`.
+* {forward}`TauCeti.LaurentSeries.substOfIsUnit_eq_substAlgHom`: over a field, the substitution
+  {name}`TauCeti.LaurentSeries.substOfIsUnit` of a unit of $`K((X))` is
+  {forward (full := TauCeti.LaurentSeries.substAlgHom)}`substAlgHom`.
+* {forward}`TauCeti.LaurentSeries.mapRingHom_substAlgHom`: naturality of substitution under
   coefficient-field embeddings.
-* `TauCeti.LaurentSeries.substAlgHom_X_pow`: the substitution `X ↦ X ^ e` is
-  `HahnSeries.embDomainRingHom` along `n ↦ e * n`, with coefficient formulas
-  `TauCeti.LaurentSeries.coeff_substAlgHom_X_pow_mul` and
-  `TauCeti.LaurentSeries.coeff_substAlgHom_X_pow_of_not_dvd`.
-* `TauCeti.LaurentSeries.substAlgHom_X_pow_eq_expand`: for `d > 0`, the substitution `X ↦ X ^ d` is
-  the expansion `LaurentSeries.expand K d`.
-* `TauCeti.LaurentSeries.rescale_toAlgHom`: unit rescaling agrees with substitution `X ↦ a X`.
-* `TauCeti.LaurentSeries.coeff_substAlgHom_C_mul_X`: the substitution `X ↦ a X` multiplies
-  the coefficient of `Xⁿ` by `a ^ n`, for every integer `n`.
-* `TauCeti.LaurentSeries.eq_zero_of_subst_X_single_smul_X`: a two-variable power series over a
-  commutative ring `R` whose substitution at `(X, T X)` in `R⸨T⸩⟦X⟧` vanishes is zero.
+* {forward}`TauCeti.LaurentSeries.substAlgHom_X_pow`: the substitution $`X \mapsto X^e` is
+  {name}`HahnSeries.embDomainRingHom` along $`n \mapsto e \cdot n`, with coefficient formulas
+  {forward}`TauCeti.LaurentSeries.coeff_substAlgHom_X_pow_mul` and
+  {forward}`TauCeti.LaurentSeries.coeff_substAlgHom_X_pow_of_not_dvd`.
+* {forward}`TauCeti.LaurentSeries.substAlgHom_X_pow_eq_expand`: for $`d > 0`, the substitution
+  $`X \mapsto X^d` is the expansion {name}`LaurentSeries.expand` applied to $`K` and $`d`.
+* {forward}`TauCeti.LaurentSeries.rescale_toAlgHom`: unit rescaling agrees with substitution
+  $`X \mapsto a X`.
+* {forward}`TauCeti.LaurentSeries.coeff_substAlgHom_C_mul_X`: the substitution $`X \mapsto a X`
+  multiplies the coefficient of $`X^n` by $`a^n`, for every integer $`n`.
+* {forward}`TauCeti.LaurentSeries.eq_zero_of_subst_X_single_smul_X`: a two-variable power series
+  over a commutative ring $`R` whose substitution at $`(X, T X)` in $`R((T))[[X]]` vanishes is zero.
 -/
 
 public section
@@ -93,9 +110,9 @@ variable {σ : Type*} (KK : Type*) [Field KK] [Algebra K KK]
   [Algebra (MvPowerSeries σ K) KK] [IsScalarTower K (MvPowerSeries σ K) KK]
   [FaithfulSMul (MvPowerSeries σ K) KK] {q : MvPowerSeries σ K}
 
-/-- Substitution `f ↦ f (q)` of a nonzero multivariate power series `q : MvPowerSeries σ K` of zero
-constant coefficient into Laurent series, valued in any field extension `KK` of
-`MvPowerSeries σ K`. -/
+/-- Substitution $`f \mapsto f (q)` of a nonzero multivariate power series
+{lean}`q : MvPowerSeries σ K` of zero constant coefficient into Laurent series, valued in any field
+extension {lean}`KK` of {lean}`MvPowerSeries σ K`. -/
 noncomputable def mvSubstAlgHom (hq : MvPowerSeries.constantCoeff q = 0) (hq₀ : q ≠ 0) :
     K⸨X⸩ →ₐ[K] KK :=
   have hinj : Function.Injective ((IsScalarTower.toAlgHom K (MvPowerSeries σ K) KK).comp
@@ -105,7 +122,8 @@ noncomputable def mvSubstAlgHom (hq : MvPowerSeries.constantCoeff q = 0) (hq₀ 
       (PowerSeries.substAlgHom_injective (.of_constantCoeff_zero hq) hq₀)
   IsFractionRing.liftAlgHom hinj
 
-/-- On power series, `mvSubstAlgHom` evaluates `PowerSeries.subst q` inside `KK`. -/
+/-- On power series, {name}`mvSubstAlgHom` evaluates {name}`PowerSeries.subst` at $`q` inside
+{lean}`KK`. -/
 @[simp]
 theorem mvSubstAlgHom_coe (hq : MvPowerSeries.constantCoeff q = 0) (hq₀ : q ≠ 0) (f : K⟦X⟧) :
     mvSubstAlgHom KK hq hq₀ (f : K⸨X⸩) = algebraMap (MvPowerSeries σ K) KK (f.subst q) := by
@@ -113,12 +131,13 @@ theorem mvSubstAlgHom_coe (hq : MvPowerSeries.constantCoeff q = 0) (hq₀ : q �
     IsFractionRing.lift_algebraMap]
   simp [coe_substAlgHom]
 
-/-- Multivariate substitution sends the variable `X = single 1 1` to `q`. -/
+/-- Multivariate substitution sends the variable $`X` = {lean}`(single 1 1 : K⸨X⸩)` to {lean}`q`. -/
 theorem mvSubstAlgHom_single_one (hq : MvPowerSeries.constantCoeff q = 0) (hq₀ : q ≠ 0) :
     mvSubstAlgHom KK hq hq₀ (single 1 1) = algebraMap (MvPowerSeries σ K) KK q := by
   rw [← PowerSeries.coe_X, mvSubstAlgHom_coe, subst_X (.of_constantCoeff_zero hq)]
 
-/-- Multivariate substitution sends the monomial `a X ^ n`, for every integer `n`, to `a q ^ n`. -/
+/-- Multivariate substitution sends the monomial $`a X^n`, for every integer {lean}`n`, to $`a q^n`.
+-/
 @[simp]
 theorem mvSubstAlgHom_single (hq : MvPowerSeries.constantCoeff q = 0) (hq₀ : q ≠ 0)
     (n : ℤ) (a : K) :
@@ -128,8 +147,8 @@ theorem mvSubstAlgHom_single (hq : MvPowerSeries.constantCoeff q = 0) (hq₀ : q
     RatFunc.single_zpow, map_zpow₀, mvSubstAlgHom_single_one, ← HahnSeries.C_apply,
     ← _root_.LaurentSeries.algebraMap_apply, AlgHom.commutes]
 
-/-- Writing a Laurent series as `X ^ N * f₊` with `f₊` a power series, its multivariate substitution
-is `q ^ N * f₊ (q)`. -/
+/-- Writing a Laurent series as $`X^N \cdot f_+` with $`f_+` a power series, its multivariate
+substitution is $`q^N \cdot f_+(q)`. -/
 theorem mvSubstAlgHom_single_mul_coe (hq : MvPowerSeries.constantCoeff q = 0) (hq₀ : q ≠ 0)
     (N : ℤ) (f : K⟦X⟧) :
     mvSubstAlgHom KK hq hq₀ (single N 1 * (f : K⸨X⸩)) =
@@ -141,23 +160,23 @@ end MvSubst
 
 variable {φ : K⟦X⟧} (hφ : constantCoeff φ = 0) (hφ₀ : φ ≠ 0)
 
-/-- Substitution `f ↦ f (φ)` of a nonzero power series `φ` with zero constant coefficient into
-Laurent series, as a `K`-algebra map. It is the unique extension of `PowerSeries.subst` to the
-fraction field `K⸨X⸩` of `K⟦X⟧`. -/
+/-- Substitution $`f \mapsto f (\varphi)` of a nonzero power series {lean}`φ` with zero constant
+coefficient into Laurent series, as a {lean}`K`-algebra map. It is the unique extension of
+{name}`PowerSeries.subst` to the fraction field {lean}`K⸨X⸩` of {lean}`K⟦X⟧`. -/
 noncomputable def substAlgHom : K⸨X⸩ →ₐ[K] K⸨X⸩ :=
   mvSubstAlgHom K⸨X⸩ hφ hφ₀
 
-/-- On power series, substitution into Laurent series is `PowerSeries.subst`. -/
+/-- On power series, substitution into Laurent series is {name}`PowerSeries.subst`. -/
 @[simp]
 theorem substAlgHom_coe (f : K⟦X⟧) :
     substAlgHom hφ hφ₀ (f : K⸨X⸩) = ((f.subst φ : K⟦X⟧) : K⸨X⸩) :=
   (mvSubstAlgHom_coe K⸨X⸩ hφ hφ₀ f).trans <| by rw [_root_.LaurentSeries.coe_algebraMap]
 
-/-- Substitution sends the variable `X = single 1 1` to `φ`. -/
+/-- Substitution sends the variable $`X` = {lean}`(single 1 1 : K⸨X⸩)` to {lean}`φ`. -/
 theorem substAlgHom_single_one : substAlgHom hφ hφ₀ (single 1 1) = (φ : K⸨X⸩) :=
   (mvSubstAlgHom_single_one K⸨X⸩ hφ hφ₀).trans <| by rw [_root_.LaurentSeries.coe_algebraMap]
 
-/-- Substitution sends the monomial `a X ^ n`, for every integer `n`, to `a φ ^ n`. -/
+/-- Substitution sends the monomial $`a X^n`, for every integer {lean}`n`, to $`a \varphi^n`. -/
 @[simp]
 theorem substAlgHom_single (n : ℤ) (a : K) :
     substAlgHom hφ hφ₀ (single n a) = HahnSeries.C a * (φ : K⸨X⸩) ^ n :=
@@ -165,18 +184,18 @@ theorem substAlgHom_single (n : ℤ) (a : K) :
     rw [_root_.LaurentSeries.algebraMap_apply, HahnSeries.C_apply,
       _root_.LaurentSeries.coe_algebraMap]
 
-/-- Writing a Laurent series as `X ^ N * f₊` with `f₊` a power series, its substitution is
-`φ ^ N * f₊ (φ)`. Since `substAlgHom` does not depend on the representation, neither does this
-expression. -/
+/-- Writing a Laurent series as $`X^N \cdot f_+` with $`f_+` a power series, its substitution is
+$`\varphi^N \cdot f_+(\varphi)`. Since {name}`substAlgHom` does not depend on the representation,
+neither does this expression. -/
 theorem substAlgHom_single_mul_coe (N : ℤ) (f : K⟦X⟧) :
     substAlgHom hφ hφ₀ (single N 1 * (f : K⸨X⸩)) =
       (φ : K⸨X⸩) ^ N * ((f.subst φ : K⟦X⟧) : K⸨X⸩) :=
   (mvSubstAlgHom_single_mul_coe K⸨X⸩ hφ hφ₀ N f).trans <| by
     rw [_root_.LaurentSeries.coe_algebraMap]
 
-/-- Over a field, the substitution `TauCeti.LaurentSeries.substOfIsUnit` of a power series `f`
-that is a unit of `K⸨X⸩` is the substitution `substAlgHom` of the nonzero series `f` of zero
-constant coefficient. -/
+/-- Over a field, the substitution {name}`TauCeti.LaurentSeries.substOfIsUnit` of a power series
+{lean}`f` that is a unit of {lean}`K⸨X⸩` is the substitution {name}`substAlgHom` of the nonzero
+series {lean}`f` of zero constant coefficient. -/
 theorem substOfIsUnit_eq_substAlgHom {f : K⟦X⟧} (hf : IsUnit (f : K⸨X⸩))
     (h₀ : constantCoeff f = 0) (hf₀ : f ≠ 0) (H : K⸨X⸩) :
     substOfIsUnit hf H = substAlgHom h₀ hf₀ H := by
@@ -190,7 +209,8 @@ variable {σ : Type*} (KK : Type*) [Field KK] [Algebra K KK]
   [Algebra (MvPowerSeries σ K) KK] [IsScalarTower K (MvPowerSeries σ K) KK]
   [FaithfulSMul (MvPowerSeries σ K) KK] {q : MvPowerSeries σ K}
 
-/-- Substituting `φ : K⟦X⟧` and then `q : MvPowerSeries σ K` is substituting `φ (q)`. -/
+/-- Substituting {lean}`φ : K⟦X⟧` and then {lean}`q : MvPowerSeries σ K` is substituting
+$`\varphi (q)`. -/
 theorem mvSubstAlgHom_comp_substAlgHom (hq : MvPowerSeries.constantCoeff q = 0) (hq₀ : q ≠ 0) :
     (mvSubstAlgHom KK hq hq₀).comp (substAlgHom hφ hφ₀) =
       mvSubstAlgHom KK (constantCoeff_subst_eq_zero hq φ hφ)
@@ -201,7 +221,8 @@ theorem mvSubstAlgHom_comp_substAlgHom (hq : MvPowerSeries.constantCoeff q = 0) 
     subst_comp_subst_apply (.of_constantCoeff_zero' hφ) (.of_constantCoeff_zero hq)]
   exact (mvSubstAlgHom_coe KK _ _ f).symm
 
-/-- Substituting `φ : K⟦X⟧` and then `q : MvPowerSeries σ K` is substituting `φ (q)`. -/
+/-- Substituting {lean}`φ : K⟦X⟧` and then {lean}`q : MvPowerSeries σ K` is substituting
+$`\varphi (q)`. -/
 theorem mvSubstAlgHom_comp_substAlgHom_apply (hq : MvPowerSeries.constantCoeff q = 0)
     (hq₀ : q ≠ 0) (f : K⸨X⸩) :
     mvSubstAlgHom KK hq hq₀ (substAlgHom hφ hφ₀ f) =
@@ -215,7 +236,7 @@ end MvSubstComp
 theorem substAlgHom_injective : Function.Injective (substAlgHom hφ hφ₀) :=
   (substAlgHom hφ hφ₀).toRingHom.injective
 
-/-- Substituting `φ` raises the valuation to the power `ord φ`. -/
+/-- Substituting {lean}`φ` raises the valuation to the power $`\operatorname{ord} \varphi`. -/
 theorem valuation_substAlgHom (f : K⸨X⸩) :
     Valued.v (substAlgHom hφ hφ₀ f) = Valued.v f ^ φ.order.toNat := by
   rcases eq_or_ne f 0 with rfl | hf
@@ -228,7 +249,8 @@ theorem valuation_substAlgHom (f : K⸨X⸩) :
     valuation_coe_of_isUnit hg, mul_one, valuation_eq_exp_neg_order hf, ← exp_zsmul,
     ← exp_nsmul, exp_inj, smul_neg, smul_neg, smul_eq_mul, nsmul_eq_mul, mul_comm]
 
-/-- Substitution multiplies the order by `ord φ`, including the value `⊤` of the zero series. -/
+/-- Substitution multiplies the order by $`\operatorname{ord} \varphi`, including the value
+{lean}`(⊤ : WithTop ℤ)` of the zero series. -/
 theorem orderTop_substAlgHom (f : K⸨X⸩) :
     (substAlgHom hφ hφ₀ f).orderTop = φ.order.toNat • f.orderTop := by
   let d : ℕ+ := ⟨φ.order.toNat, Nat.pos_of_ne_zero (toNat_order_ne_zero hφ hφ₀)⟩
@@ -238,7 +260,7 @@ theorem orderTop_substAlgHom (f : K⸨X⸩) :
   simp [d, u, Unit_of_divided_by_X_pow_order_nonzero hφ₀, X_pow_order_mul_divXPowOrder,
     substAlgHom_coe]
 
-/-- Substituting `φ` multiplies the order by `ord φ`. -/
+/-- Substituting {lean}`φ` multiplies the order by $`\operatorname{ord} \varphi`. -/
 theorem order_substAlgHom (f : K⸨X⸩) :
     (substAlgHom hφ hφ₀ f).order = φ.order.toNat * f.order := by
   rcases eq_or_ne f 0 with rfl | hf
@@ -262,8 +284,8 @@ theorem continuous_substAlgHom : Continuous (substAlgHom hφ hφ₀) := by
   rw [h, hm, pow_succ]
   exact (mul_le_of_le_one_left' (pow_le_one hf.2.le m)).trans_lt hf.1
 
-/-- **Chain rule for Laurent series substitution.** The derivative of `f (φ)` is
-`(Df)(φ) * Dφ`. -/
+/-- *Chain rule for Laurent series substitution.* The derivative of $`f (\varphi)` is
+$`(Df)(\varphi) \cdot D\varphi`. -/
 theorem derivative_substAlgHom (f : K⸨X⸩) :
     _root_.LaurentSeries.derivative K (substAlgHom hφ hφ₀ f) =
       substAlgHom hφ hφ₀ (_root_.LaurentSeries.derivative K f) *
@@ -289,9 +311,11 @@ theorem derivative_substAlgHom (f : K⸨X⸩) :
   simp only [HahnSeries.C_one, mul_one, smul_eq_mul, zsmul_eq_mul, map_intCast]
   ring
 
-/-- **Finite-map residue formula for Laurent series substitution.** Substituting a nonzero power
-series `φ` of zero constant coefficient multiplies the residue of `f dX` by `φ.order.toNat`, in all
-characteristics: `Res(f(φ) Dφ dX) = φ.order.toNat • Res(f dX)`. -/
+/-- *Finite-map residue formula for Laurent series substitution.* Substituting a nonzero power
+series {lean}`φ` of zero constant coefficient multiplies the residue of $`f\, dX` by
+{lean}`φ.order.toNat`, in all characteristics:
+$`\operatorname{Res}(f(\varphi)\, D\varphi\, dX) = \operatorname{ord} \varphi \cdot \operatorname{Res}(f\, dX)`.
+-/
 theorem coeff_neg_one_substAlgHom_mul_derivative_eq_nsmul (f : K⸨X⸩) :
     (substAlgHom hφ hφ₀ f * _root_.LaurentSeries.derivative K (φ : K⸨X⸩)).coeff (-1) =
       φ.order.toNat • f.coeff (-1) := by
@@ -304,23 +328,24 @@ theorem coeff_neg_one_substAlgHom_mul_derivative_eq_nsmul (f : K⸨X⸩) :
     rw [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, valuation_substAlgHom]
     exact pow_le_one hg _
 
-/-- **Coordinate-change invariance of the residue (`ord φ = 1`).** If `φ` has order one, then
-`Res(f(φ) Dφ dX) = Res(f dX)`. -/
+/-- *Coordinate-change invariance of the residue ($`\operatorname{ord} \varphi = 1`).* If {lean}`φ`
+has order one, then $`\operatorname{Res}(f(\varphi)\, D\varphi\, dX) = \operatorname{Res}(f\, dX)`.
+-/
 theorem coeff_neg_one_substAlgHom_mul_derivative (hφ₁ : φ.order = 1) (f : K⸨X⸩) :
     (substAlgHom hφ hφ₀ f * _root_.LaurentSeries.derivative K (φ : K⸨X⸩)).coeff (-1) =
       f.coeff (-1) := by
   rw [coeff_neg_one_substAlgHom_mul_derivative_eq_nsmul, hφ₁, ENat.toNat_one, one_smul]
 
-/-- Substituting `φ` and then `ψ` is substituting `φ (ψ)`. The hypotheses on `φ (ψ)` follow from
-those on `φ` and `ψ` (`PowerSeries.constantCoeff_subst_eq_zero`,
-`PowerSeries.subst_eq_zero_iff`). -/
+/-- Substituting {lean}`φ` and then {lean}`ψ` is substituting $`\varphi (\psi)`. The hypotheses on
+$`\varphi (\psi)` follow from those on {lean}`φ` and {lean}`ψ`
+({name}`PowerSeries.constantCoeff_subst_eq_zero`, {name}`PowerSeries.subst_eq_zero_iff`). -/
 theorem substAlgHom_comp_substAlgHom {ψ : K⟦X⟧} (hψ : constantCoeff ψ = 0) (hψ₀ : ψ ≠ 0) :
     (substAlgHom hψ hψ₀).comp (substAlgHom hφ hφ₀) =
       substAlgHom (constantCoeff_subst_eq_zero hψ φ hφ)
         ((subst_eq_zero_iff hψ hψ₀).not.mpr hφ₀) :=
   mvSubstAlgHom_comp_substAlgHom hφ hφ₀ K⸨X⸩ hψ hψ₀
 
-/-- Substituting `φ` and then `ψ` is substituting `φ (ψ)`. -/
+/-- Substituting {lean}`φ` and then {lean}`ψ` is substituting $`\varphi (\psi)`. -/
 theorem substAlgHom_comp_substAlgHom_apply {ψ : K⟦X⟧} (hψ : constantCoeff ψ = 0) (hψ₀ : ψ ≠ 0)
     (f : K⸨X⸩) :
     substAlgHom hψ hψ₀ (substAlgHom hφ hφ₀ f) =
@@ -328,7 +353,7 @@ theorem substAlgHom_comp_substAlgHom_apply {ψ : K⟦X⟧} (hψ : constantCoeff 
         ((subst_eq_zero_iff hψ hψ₀).not.mpr hφ₀) f :=
   mvSubstAlgHom_comp_substAlgHom_apply hφ hφ₀ K⸨X⸩ hψ hψ₀ f
 
-/-- Substituting `X` is the identity. -/
+/-- Substituting {name}`X` is the identity. -/
 @[simp]
 theorem substAlgHom_X :
     substAlgHom (K := K) (φ := X) constantCoeff_X X_ne_zero = AlgHom.id K K⸨X⸩ := by
@@ -336,8 +361,9 @@ theorem substAlgHom_X :
   rw [RingHom.coe_coe, RingHom.coe_coe, _root_.LaurentSeries.coe_algebraMap, substAlgHom_coe,
     X_subst, AlgHom.id_apply]
 
-/-- The ramified substitution `X ↦ X ^ e`, for `e ≠ 0`, multiplies all exponents by `e`: it is the
-exponent embedding `HahnSeries.embDomainRingHom` along `n ↦ e * n`. -/
+/-- The ramified substitution $`X \mapsto X^e`, for $`e \ne 0`, multiplies all exponents by
+{lean}`e`: it is the exponent embedding {name}`HahnSeries.embDomainRingHom` along
+$`n \mapsto e \cdot n`. -/
 theorem substAlgHom_X_pow {e : ℕ} (he : e ≠ 0) :
     (substAlgHom (K := K) (φ := X ^ e) (by simp [he]) (pow_ne_zero e X_ne_zero) :
         K⸨X⸩ →+* K⸨X⸩) =
@@ -362,7 +388,8 @@ theorem substAlgHom_X_pow {e : ℕ} (he : e ≠ 0) :
     · exact fun _ ↦ rfl
     · exact fun h ↦ hn (Int.natCast_dvd.mpr h)
 
-/-- The ramified substitution `X ↦ X ^ e` moves the coefficient of `Xⁿ` to `X ^ (e * n)`. -/
+/-- The ramified substitution $`X \mapsto X^e` moves the coefficient of $`X^n` to $`X^{e \cdot n}`.
+-/
 @[simp]
 theorem coeff_substAlgHom_X_pow_mul {e : ℕ} (he : e ≠ 0) (f : K⸨X⸩) (n : ℤ) :
     (substAlgHom (φ := X ^ e) (by simp [he]) (pow_ne_zero e X_ne_zero) f).coeff (e * n) =
@@ -370,15 +397,16 @@ theorem coeff_substAlgHom_X_pow_mul {e : ℕ} (he : e ≠ 0) (f : K⸨X⸩) (n :
   rw [← AlgHom.coe_toRingHom, substAlgHom_X_pow he]
   exact embDomain_coeff
 
-/-- After the ramified substitution `X ↦ X ^ e`, only exponents divisible by `e` occur. -/
+/-- After the ramified substitution $`X \mapsto X^e`, only exponents divisible by {lean}`e` occur.
+-/
 theorem coeff_substAlgHom_X_pow_of_not_dvd {e : ℕ} (he : e ≠ 0) (f : K⸨X⸩) {n : ℤ}
     (hn : ¬(e : ℤ) ∣ n) :
     (substAlgHom (φ := X ^ e) (by simp [he]) (pow_ne_zero e X_ne_zero) f).coeff n = 0 := by
   rw [← AlgHom.coe_toRingHom, substAlgHom_X_pow he]
   exact embDomain_of_notMem_range fun ⟨k, hk⟩ ↦ hn ⟨k, hk.symm⟩
 
-/-- The ramified substitution `X ↦ X ^ d`, for `d > 0`, is the expansion
-`LaurentSeries.expand K d`. -/
+/-- The ramified substitution $`X \mapsto X^d`, for $`d > 0`, is the expansion
+{lean}`LaurentSeries.expand K d`. -/
 theorem substAlgHom_X_pow_eq_expand (d : ℕ+) :
     substAlgHom (K := K) (φ := X ^ (d : ℕ)) (by simp) (pow_ne_zero _ X_ne_zero) =
       _root_.LaurentSeries.expand K d := by
@@ -390,8 +418,8 @@ theorem substAlgHom_X_pow_eq_expand (d : ℕ+) :
   · rw [_root_.LaurentSeries.coeff_expand_of_not_dvd d f hn]
     exact coeff_substAlgHom_X_pow_of_not_dvd d.ne_zero f hn
 
-/-- Rescaling by `a` is the substitution `X ↦ a X`, so it inherits, for instance, continuity and
-the chain rule from `substAlgHom`. -/
+/-- Rescaling by {lean}`a` is the substitution $`X \mapsto a X`, so it inherits, for instance,
+continuity and the chain rule from {name}`substAlgHom`. -/
 theorem rescale_toAlgHom (a : Kˣ) :
     ⇑(rescale a) = substAlgHom (φ := PowerSeries.C (a : K) * X) (by simp) (by simp) := by
   -- `rescale a` is linear for the coefficientwise `K`-action on `K⸨X⸩`, so it is compared with
@@ -402,8 +430,8 @@ theorem rescale_toAlgHom (a : Kˣ) :
     simp [rescale_coe, substAlgHom_coe, ← smul_eq_C_mul, ← rescale_eq_subst]
   exact congr(⇑$h)
 
-/-- Substituting `X ↦ a X`, for `a ≠ 0`, multiplies the coefficient of `Xⁿ` by `a ^ n`, for every
-integer `n`. -/
+/-- Substituting $`X \mapsto a X`, for $`a \ne 0`, multiplies the coefficient of $`X^n` by $`a^n`,
+for every integer {lean}`n`. -/
 @[simp]
 theorem coeff_substAlgHom_C_mul_X {a : K} (ha : a ≠ 0) (f : K⸨X⸩) (n : ℤ) :
     (substAlgHom (φ := C a * X) (by simp) (by simp [ha]) f).coeff n = a ^ n * f.coeff n := by
@@ -417,10 +445,11 @@ section map
 
 variable {L : Type*} [Field L] (σ : K →+* L)
 
-/-- Substitution into Laurent series is natural in the coefficient field: applying a field
-embedding `σ : K →+* L` to the coefficients of `f (φ)` gives the substitution of the image `ψ` of
-`φ` into the image of `f`. The image `ψ` is passed explicitly, with its (automatic) side conditions,
-so that it can be given in normal form, such as `X ^ e` for the ramified substitution. -/
+/-- Substitution into Laurent series is natural in the coefficient field: applying a field embedding
+{lean}`σ : K →+* L` to the coefficients of $`f (\varphi)` gives the substitution of the image
+{lean}`ψ` of {lean}`φ` into the image of {lean}`f`. The image {lean}`ψ` is passed explicitly, with
+its (automatic) side conditions, so that it can be given in normal form, such as $`X^e` for the
+ramified substitution. -/
 theorem mapRingHom_substAlgHom {ψ : L⟦X⟧} (hψ : constantCoeff ψ = 0) (hψ₀ : ψ ≠ 0)
     (h : PowerSeries.map σ φ = ψ) (f : K⸨X⸩) :
     mapRingHom σ (substAlgHom hφ hφ₀ f) = substAlgHom hψ hψ₀ (mapRingHom σ f) := by
@@ -436,16 +465,17 @@ end map
 
 /-! ### Substitution of formal coordinates -/
 
-/-- Over a field, the substitution automorphism `TauCeti.LaurentSeries.substAlgEquiv φ` of a
-formal coordinate, defined over any commutative ring, is the substitution `substAlgHom` of the
-nonzero series `φ` of zero constant coefficient. -/
+/-- Over a field, the substitution automorphism {lean}`TauCeti.LaurentSeries.substAlgEquiv φ` of a
+formal coordinate, defined over any commutative ring, is the substitution {name}`substAlgHom` of the
+nonzero series {lean}`φ` of zero constant coefficient. -/
 theorem coe_substAlgEquiv (φ : FormalCoordinate K) :
     ⇑(substAlgEquiv φ) = substAlgHom φ.constantCoeff_toPowerSeries φ.toPowerSeries_ne_zero :=
   congr($((algHom_eq_substAlgEquiv φ _ fun f ↦ by
     rw [substAlgHom_coe, FormalCoordinate.substAlgEquiv_apply]).symm))
 
-/-- A two-variable power series `f ∈ R⟦X₀, X₁⟧` over a commutative ring `R` whose substitution
-along `(X, T X)` in `R⸨T⸩⟦X⟧` (with `T = HahnSeries.single 1 1`) vanishes is zero. -/
+/-- A two-variable power series $`f \in R[[X_0, X_1]]` over a commutative ring {lean}`R` whose
+substitution along $`(X, T X)` in $`R((T))[[X]]` (with {forward_lean}`T = HahnSeries.single 1 1`)
+vanishes is zero. -/
 theorem eq_zero_of_subst_X_single_smul_X {R : Type*} [CommRing R] {f : MvPowerSeries (Fin 2) R}
     (h : MvPowerSeries.subst
       ![(PowerSeries.X : R⸨X⸩⟦X⟧), (HahnSeries.single 1 (1 : R) : R⸨X⸩) • PowerSeries.X]

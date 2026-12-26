@@ -19,43 +19,46 @@ import Mathlib.RingTheory.Ideal.Quotient.Noetherian
 import TauCeti.Algebra.Homology.Ext.Equivalence
 import TauCeti.RingTheory.GlobalDimension.MulOpposite
 import TauCeti.RingTheory.Regular.InjectiveDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iwanaga–Gorenstein rings
 
-A ring `A` is **Iwanaga–Gorenstein** when it is left and right noetherian and the regular module
-has finite injective dimension on both sides. Right modules are left `Aᵐᵒᵖ`-modules, so the
-right-hand conditions are stated for `Aᵐᵒᵖ`. These are the rings of Buchweitz's comparison between
-Gorenstein-projective modules and the singularity category.
+A ring $`A` is *Iwanaga–Gorenstein* when it is left and right noetherian and the regular module has
+finite injective dimension on both sides. Right modules are left $`A^{mop}`-modules, so the
+right-hand conditions are stated for $`A^{mop}`. These are the rings of Buchweitz's comparison
+between Gorenstein-projective modules and the singularity category.
 
 A left and right noetherian ring that is self-injective on both sides, a quasi-Frobenius ring, is
 Iwanaga–Gorenstein with both injective dimensions zero
-(`TauCeti.IsIwanagaGorenstein.of_injective`). In particular division rings are
-Iwanaga–Gorenstein. More generally, any left and right noetherian ring of finite global dimension
-is Iwanaga–Gorenstein (`TauCeti.IsIwanagaGorenstein.of_globalDimension_lt_top`), since its left
-and right global dimensions coincide by Auslander's theorem. Finally, if `R` is an
-Iwanaga–Gorenstein commutative ring and `x` is a nonzerodivisor of `R`, then the hypersurface
-quotient `R ⧸ (x)` is again Iwanaga–Gorenstein
-(`TauCeti.IsIwanagaGorenstein.quotient_span_singleton`).
+({forward}`TauCeti.IsIwanagaGorenstein.of_injective`). In particular division rings are
+Iwanaga–Gorenstein. More generally, any left and right noetherian ring of finite global dimension is
+Iwanaga–Gorenstein ({forward}`TauCeti.IsIwanagaGorenstein.of_globalDimension_lt_top`), since its
+left and right global dimensions coincide by Auslander's theorem. Finally, if $`R` is an
+Iwanaga–Gorenstein commutative ring and $`x` is a nonzerodivisor of $`R`, then the hypersurface
+quotient $`R / (x)` is again Iwanaga–Gorenstein
+({forward}`TauCeti.IsIwanagaGorenstein.quotient_span_singleton`).
 
 ## Main definitions and results
 
-* `TauCeti.IsIwanagaGorenstein`: left and right noetherian with both self-injective dimensions
-  finite.
-* `TauCeti.IsIwanagaGorenstein.of_exists_hasInjectiveDimensionLE`: for a commutative noetherian
-  ring, finite left self-injective dimension suffices.
-* `TauCeti.IsIwanagaGorenstein.of_globalDimension_lt_top` and
-  `TauCeti.IsIwanagaGorenstein.of_hasProjectiveDimensionLE`: left and right noetherian rings of
-  finite global dimension are Iwanaga–Gorenstein.
-* `TauCeti.IsIwanagaGorenstein.quotient_span_singleton`: the quotient of a commutative
+* {forward}`TauCeti.IsIwanagaGorenstein`: left and right noetherian with both self-injective
+  dimensions finite.
+* {forward}`TauCeti.IsIwanagaGorenstein.of_exists_hasInjectiveDimensionLE`: for a commutative
+  noetherian ring, finite left self-injective dimension suffices.
+* {forward}`TauCeti.IsIwanagaGorenstein.of_globalDimension_lt_top` and
+  {forward}`TauCeti.IsIwanagaGorenstein.of_hasProjectiveDimensionLE`: left and right noetherian
+  rings of finite global dimension are Iwanaga–Gorenstein.
+* {forward}`TauCeti.IsIwanagaGorenstein.quotient_span_singleton`: the quotient of a commutative
   Iwanaga–Gorenstein ring by a nonzerodivisor is Iwanaga–Gorenstein.
 
 ## References
 
-* Yasuo Iwanaga, *On rings with finite self-injective dimension*, Comm. Algebra **7** (1979).
-* Ragnar-Olaf Buchweitz, *Maximal Cohen–Macaulay Modules and Tate Cohomology*, Section 4.
-* Edgar E. Enochs and Overtoun M. G. Jenda, *Relative Homological Algebra*, Section 9.1.
-* D. Rees, *A theorem of homological algebra*, Proc. Cambridge Philos. Soc. **52** (1956), 605–610.
+* Yasuo Iwanaga, _On rings with finite self-injective dimension_, Comm. Algebra *7* (1979).
+* Ragnar-Olaf Buchweitz, _Maximal Cohen–Macaulay Modules and Tate Cohomology_, Section 4.
+* Edgar E. Enochs and Overtoun M. G. Jenda, _Relative Homological Algebra_, Section 9.1.
+* D. Rees, _A theorem of homological algebra_, Proc. Cambridge Philos. Soc. *52* (1956), 605–610.
 -/
 
 public section
@@ -66,7 +69,7 @@ open CategoryTheory
 
 universe u
 
-/-- A ring is **Iwanaga–Gorenstein** if it is left and right noetherian and the regular module has
+/-- A ring is *Iwanaga–Gorenstein* if it is left and right noetherian and the regular module has
 finite injective dimension both as a left and as a right module. -/
 class IsIwanagaGorenstein (A : Type u) [Ring A] : Prop where
   isNoetherianRing : IsNoetherianRing A
@@ -78,7 +81,7 @@ namespace IsIwanagaGorenstein
 
 attribute [instance] isNoetherianRing isNoetherianRing_op
 
-/-- **Quasi-Frobenius rings are Iwanaga–Gorenstein**: a left and right noetherian ring that is
+/-- *Quasi-Frobenius rings are Iwanaga–Gorenstein*: a left and right noetherian ring that is
 self-injective on both sides has both self-injective dimensions zero. -/
 theorem of_injective (A : Type u) [Ring A] [IsNoetherianRing A] [IsNoetherianRing Aᵐᵒᵖ]
     [Module.Injective A A] [Module.Injective Aᵐᵒᵖ A] : IsIwanagaGorenstein A where
@@ -95,8 +98,9 @@ theorem of_injective (A : Type u) [Ring A] [IsNoetherianRing A] [IsNoetherianRin
 instance (D : Type u) [DivisionRing D] : IsIwanagaGorenstein D :=
   of_injective D
 
-/-- For a commutative noetherian ring, finite injective dimension of the regular module on one
-side implies `IsIwanagaGorenstein`: `RingEquiv.toOpposite` identifies left and right modules. -/
+/-- For a commutative noetherian ring, finite injective dimension of the regular module on one side
+implies {name}`IsIwanagaGorenstein`: {name}`RingEquiv.toOpposite` identifies left and right modules.
+-/
 theorem of_exists_hasInjectiveDimensionLE (R : Type u) [CommRing R] [IsNoetherianRing R]
     (h : ∃ n : ℕ, HasInjectiveDimensionLE (ModuleCat.of R R) n) : IsIwanagaGorenstein R where
   isNoetherianRing := inferInstance
@@ -113,8 +117,8 @@ theorem of_exists_hasInjectiveDimensionLE (R : Type u) [CommRing R] [IsNoetheria
       (ModuleCat.restrictScalarsIsoOfEquiv e ≪≫
         (MulOpposite.opLinearEquiv Rᵐᵒᵖ (M := R)).symm.toModuleIso) (n + 1)⟩
 
-/-- **Noetherian rings of finite global dimension are Iwanaga–Gorenstein.** By Auslander's theorem
-(`TauCeti.globalDimension_mulOpposite`), left and right global dimensions agree, bounding both
+/-- *Noetherian rings of finite global dimension are Iwanaga–Gorenstein.* By Auslander's theorem
+({name}`TauCeti.globalDimension_mulOpposite`), left and right global dimensions agree, bounding both
 self-injective dimensions. -/
 theorem of_globalDimension_lt_top (A : Type u) [Ring A] [IsNoetherianRing A]
     [IsNoetherianRing Aᵐᵒᵖ] (h : globalDimension.{u} A < ⊤) : IsIwanagaGorenstein A := by
@@ -128,7 +132,7 @@ theorem of_globalDimension_lt_top (A : Type u) [Ring A] [IsNoetherianRing A]
       ((globalDimension_mulOpposite A).trans_le hn) _⟩⟩
 
 /-- A left and right noetherian ring over which every left module in the ring's universe has
-projective dimension at most `d` is Iwanaga–Gorenstein. -/
+projective dimension at most {lean}`d` is Iwanaga–Gorenstein. -/
 theorem of_hasProjectiveDimensionLE (A : Type u) [Ring A] [IsNoetherianRing A]
     [IsNoetherianRing Aᵐᵒᵖ] (d : ℕ)
     (hd : ∀ M : ModuleCat.{u} A, HasProjectiveDimensionLE M d) : IsIwanagaGorenstein A :=
@@ -136,8 +140,9 @@ theorem of_hasProjectiveDimensionLE (A : Type u) [Ring A] [IsNoetherianRing A]
     ((Abelian.globalDimension_le_iff_hasProjectiveDimensionLE (ModuleCat A) d).mpr hd).trans_lt
       (WithBot.coe_lt_coe.mpr (ENat.natCast_lt_top d))
 
-/-- **Hypersurface quotients of Iwanaga–Gorenstein commutative rings.** If `R` is a commutative
-Iwanaga–Gorenstein ring and `x` is a nonzerodivisor of `R`, then `R ⧸ (x)` is Iwanaga–Gorenstein.
+/-- *Hypersurface quotients of Iwanaga–Gorenstein commutative rings.* If {lean}`R` is a commutative
+Iwanaga–Gorenstein ring and {lean}`x` is a nonzerodivisor of {lean}`R`, then $`R / (x)` is
+Iwanaga–Gorenstein.
 -/
 theorem quotient_span_singleton {R : Type u} [CommRing R] [IsIwanagaGorenstein R] {x : R}
     (hx : x ∈ nonZeroDivisors R) : IsIwanagaGorenstein (R ⧸ Ideal.span {x}) := by

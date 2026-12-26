@@ -9,17 +9,20 @@ public import Mathlib.Algebra.MvPolynomial.Eval
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import Mathlib.RingTheory.Polynomial.Basic
 import TauCeti.Algebra.MvPolynomial.Funext
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multivariate polynomials over a local ring
 
-Over a local ring `O`, a finite product of multivariate polynomials each having a unit coefficient
-has a unit coefficient (`IsLocalRing.exists_isUnit_coeff_prod`). Indeed, the reductions of the
-factors modulo the maximal ideal are nonzero polynomials over the residue field, a domain, so their
-product is nonzero.
+Over a local ring $`O`, a finite product of multivariate polynomials each having a unit coefficient
+has a unit coefficient ({forward}`IsLocalRing.exists_isUnit_coeff_prod`). Indeed, the reductions of
+the factors modulo the maximal ideal are nonzero polynomials over the residue field, a domain, so
+their product is nonzero.
 
 If the residue field is infinite, a multivariate polynomial takes a unit value exactly when
-its reduction is nonzero (`MvPolynomial.exists_isUnit_eval_iff`).
+its reduction is nonzero ({forward}`MvPolynomial.exists_isUnit_eval_iff`).
 -/
 
 public section
@@ -28,7 +31,7 @@ open MvPolynomial
 
 namespace IsLocalRing
 
-/-- **Gauss's lemma over a local ring.** A finite product of multivariate polynomials each having
+/-- *Gauss's lemma over a local ring.* A finite product of multivariate polynomials each having
 a unit coefficient has a unit coefficient: the reductions modulo the maximal ideal are nonzero,
 and so is their product over the residue field. -/
 theorem exists_isUnit_coeff_prod {O σ B : Type*} [CommRing O] [IsLocalRing O] (s : Finset B)

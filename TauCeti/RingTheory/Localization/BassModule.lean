@@ -10,17 +10,19 @@ public import Mathlib.RingTheory.Localization.Away.Basic
 public import TauCeti.Algebra.Module.LocalizedModule.Sequential
 public import TauCeti.RingTheory.Flat.Balanced.BassModule
 
+set_option doc.verso true
+
 /-!
 # Bass modules of sequences of denominators
 
 Over a commutative ring, the Bass module of a sequence of denominators is the localized ring
 as a module, provided every denominator divides a finite product in every tail. The class of
-an element at stage `n` is the fraction with that numerator and the first `n` terms as
-denominator. In particular a constant sequence with value `r` presents the localization at `r`.
+an element at stage $`n` is the fraction with that numerator and the first $`n` terms as
+denominator. In particular a constant sequence with value $`r` presents the localization at $`r`.
 
 The equivalence compares the Bass colimit of right multiplications
-(`TauCeti.BassModule.isColimitCocone`) with the colimit of scalar multiplications computing
-localization (`LinearMap.localizationSequentialCoconeIsColimit`).
+({name}`TauCeti.BassModule.isColimitCocone`) with the colimit of scalar multiplications computing
+localization ({name}`LinearMap.localizationSequentialCoconeIsColimit`).
 -/
 
 public section
@@ -61,7 +63,7 @@ noncomputable def localizationEquiv [IsLocalization S L] :
   (localizationIso a h).toLinearEquiv.trans
     (IsLocalization.algEquiv S (Localization S) L).toLinearEquiv
 
-/-- At stage `n`, the denominator is the product of the preceding terms. -/
+/-- At stage {lean}`n`, the denominator is the product of the preceding terms. -/
 @[simp]
 theorem localizationEquiv_ι [IsLocalization S L] (n : ℕ) (x : R) :
     localizationEquiv a h L (ι (fun k ↦ (a k : R)) n x) =
@@ -81,13 +83,13 @@ theorem localizationEquiv_ι [IsLocalization S L] (n : ℕ) (x : R) :
 
 variable (r : R) [IsLocalization.Away r L]
 
-/-- Bass's module for the constant sequence `r` is the localization away from `r`. -/
+/-- Bass's module for the constant sequence {lean}`r` is the localization away from {lean}`r`. -/
 noncomputable def localizationAwayEquiv : BassModule (fun _ ↦ r) ≃ₗ[R] L :=
   localizationEquiv (fun _ ↦ (⟨r, Submonoid.mem_powers r⟩ : Submonoid.powers r)) (by
     rintro i ⟨_, n, rfl⟩
     exact ⟨i + n, Nat.le_add_right _ _, by simp⟩) L
 
-/-- The constant-sequence equivalence sends `x` at stage `n` to `x / rⁿ`. -/
+/-- The constant-sequence equivalence sends {lean}`x` at stage {lean}`n` to $`x / r^n`. -/
 @[simp]
 theorem localizationAwayEquiv_ι (n : ℕ) (x : R) :
     localizationAwayEquiv L r (ι (fun _ ↦ r) n x) =

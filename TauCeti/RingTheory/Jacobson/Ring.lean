@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Jacobson.Ring
 
+set_option doc.verso true
+
 /-!
 # Jacobson rings via principal quotients
 
@@ -15,13 +17,14 @@ every nonzero principal ideal is a Jacobson ring. Indeed, every nonzero prime id
 nonzero element, and so is the preimage of a prime ideal of such a quotient.
 
 This is the shape of the Jacobson criterion of Bosch–Güntzer–Remmert for rings with a Weierstrass
-theory: Weierstrass division makes the quotient by a nonzero element finite over a smaller ring,
-so that `isJacobsonRing_of_isIntegral` applies to it, while the vanishing of the Jacobson radical
+theory: Weierstrass division makes the quotient by a nonzero element finite over a smaller ring, so
+that {name}`isJacobsonRing_of_isIntegral` applies to it, while the vanishing of the Jacobson radical
 is checked separately.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §§5.2.5–5.2.6.
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_],
+  §§5.2.5–5.2.6.
 -/
 
 public section
@@ -30,7 +33,7 @@ namespace TauCeti
 
 open Ideal
 
-/-- **Jacobson rings via principal quotients.** A commutative ring whose Jacobson radical is
+/-- *Jacobson rings via principal quotients.* A commutative ring whose Jacobson radical is
 zero, and whose quotient by every nonzero principal ideal is a Jacobson ring, is a Jacobson
 ring. -/
 theorem isJacobsonRing_of_quotient_span_singleton {R : Type*} [CommRing R]

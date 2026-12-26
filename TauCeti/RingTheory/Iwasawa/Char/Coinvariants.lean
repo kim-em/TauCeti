@@ -19,45 +19,54 @@ import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
 import TauCeti.RingTheory.PowerSeries.Ideal
 import TauCeti.RingTheory.QuotSMulTop
 import TauCeti.RingTheory.Support.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coinvariants of positive rank and the characteristic ideal
 
-Let `M` be a finitely generated module over a noetherian domain `A`, and `𝔭` a prime of height one.
-The reduction `M ⧸ 𝔭 M` has positive rank over `A ⧸ 𝔭` exactly when either `M` has positive rank
-over `A`, or `M` is torsion with characteristic ideal contained in `𝔭`
-(`TauCeti.Iwasawa.rank_quotient_smul_top_pos_iff`). Both conditions say that `𝔭` lies in the
-support of `M`; the containment may be checked after inverting elements outside `𝔭`
-(`TauCeti.Iwasawa.rank_quotient_smul_top_pos_of_map_charIdeal_le`).
+Let $`M` be a finitely generated module over a noetherian domain $`A`, and $`\mathfrak{p}` a prime
+of height one. The reduction $`M / \mathfrak{p} M` has positive rank over $`A / \mathfrak{p}`
+exactly when either $`M` has positive rank over $`A`, or $`M` is torsion with characteristic ideal
+contained in $`\mathfrak{p}` ({forward}`TauCeti.Iwasawa.rank_quotient_smul_top_pos_iff`). Both
+conditions say that $`\mathfrak{p}` lies in the support of $`M`; the containment may be checked
+after inverting elements outside $`\mathfrak{p}`
+({forward}`TauCeti.Iwasawa.rank_quotient_smul_top_pos_of_map_charIdeal_le`).
 
-For the Iwasawa algebra `Λ = O⟦X⟧`, read in the coordinate `γ = 1 + X`, the prime `(X)` is the
-augmentation ideal `(γ - 1)`, the reduction `M ⧸ X M` is the module of coinvariants of `Γ`, and
-`Λ ⧸ (X)` is `O`. So the coinvariants of `M` have positive `O`-rank exactly when `M` has positive
-`Λ`-rank or `char_Λ(M) ⊆ (X)` (`TauCeti.Iwasawa.rank_quotSMulTop_X_pos_iff`); the containment may
-be checked after inverting a nonzero `p ∈ O`
-(`TauCeti.Iwasawa.rank_quotSMulTop_X_pos_of_map_charIdeal_le`). So if the characteristic
-ideal of a module is divisible by a power series vanishing at `X = 0`, such as a `p`-adic
-`L`-function vanishing at the trivial character, its coinvariants have positive `O`-rank.
+For the Iwasawa algebra $`\Lambda = O[[X]]`, read in the coordinate $`\gamma = 1 + X`, the prime
+$`(X)` is the augmentation ideal $`(\gamma - 1)`, the reduction $`M / X M` is the module of
+coinvariants of $`\Gamma`, and $`\Lambda / (X)` is $`O`. So the coinvariants of $`M` have positive
+$`O`-rank exactly when $`M` has positive $`\Lambda`-rank or
+$`\operatorname{char}_{\Lambda}(M) \subseteq (X)`
+({forward}`TauCeti.Iwasawa.rank_quotSMulTop_X_pos_iff`); the containment may be checked after
+inverting a nonzero $`p \in O`
+({forward}`TauCeti.Iwasawa.rank_quotSMulTop_X_pos_of_map_charIdeal_le`). So if the characteristic
+ideal of a module is divisible by a power series vanishing at $`X = 0`, such as a $`p`-adic
+$`L`-function vanishing at the trivial character, its coinvariants have positive $`O`-rank.
 
-For instance, let `O` be a discrete valuation ring with uniformizer `p`. Then `Λ ⧸ (X ^ 2)` has
-characteristic ideal `(X ^ 2) ⊆ (X)` and coinvariants `O`, and `Λ` itself has positive rank and
-coinvariants `O`, while `Λ ⧸ (X - p)` and the finite module `Λ ⧸ (p, X)` have characteristic ideals
-`(X - p)` and `Λ`, not contained in `(X)`, and coinvariants `O ⧸ (p)` of rank zero.
+For instance, let $`O` be a discrete valuation ring with uniformizer $`p`. Then $`\Lambda / (X^2)`
+has characteristic ideal $`(X^2) \subseteq (X)` and coinvariants $`O`, and $`\Lambda` itself has
+positive rank and coinvariants $`O`, while $`\Lambda / (X - p)` and the finite module
+$`\Lambda / (p, X)` have characteristic ideals $`(X - p)` and $`\Lambda`, not contained in $`(X)`,
+and coinvariants $`O / (p)` of rank zero.
 
 ## Main results
 
-* `TauCeti.Iwasawa.rank_quotient_smul_top_pos_iff`: `M ⧸ 𝔭 M` has positive rank over `A ⧸ 𝔭` iff
-  `M` has positive rank or `char_A(M) ≤ 𝔭`.
-* `TauCeti.Iwasawa.rank_quotient_smul_top_pos_of_map_charIdeal_le`: it suffices that `char_A(M)`
-  lies in `𝔭` after localizing at a submonoid disjoint from `𝔭`.
-* `TauCeti.Iwasawa.rank_quotSMulTop_X_pos_iff`: for `O⟦X⟧`-modules, `M ⧸ X M` has positive
-  `O`-rank iff `M` has positive `O⟦X⟧`-rank or `char(M) ≤ (X)`.
-* `TauCeti.Iwasawa.rank_quotSMulTop_X_pos_of_map_charIdeal_le`: it suffices that `char(M)` lies in
-  `(X)` after inverting a nonzero `p ∈ O`.
+* {forward}`TauCeti.Iwasawa.rank_quotient_smul_top_pos_iff`: $`M / \mathfrak{p} M` has positive rank
+  over $`A / \mathfrak{p}` iff $`M` has positive rank or
+  $`\operatorname{char}_A(M) \le \mathfrak{p}`.
+* {forward}`TauCeti.Iwasawa.rank_quotient_smul_top_pos_of_map_charIdeal_le`: it suffices that
+  $`\operatorname{char}_A(M)` lies in $`\mathfrak{p}` after localizing at a submonoid disjoint from
+  $`\mathfrak{p}`.
+* {forward}`TauCeti.Iwasawa.rank_quotSMulTop_X_pos_iff`: for $`O[[X]]`-modules, $`M / X M` has
+  positive $`O`-rank iff $`M` has positive $`O[[X]]`-rank or $`\operatorname{char}(M) \le (X)`.
+* {forward}`TauCeti.Iwasawa.rank_quotSMulTop_X_pos_of_map_charIdeal_le`: it suffices that
+  $`\operatorname{char}(M)` lies in $`(X)` after inverting a nonzero $`p \in O`.
 
 ## References
 
-* C. Skinner, *A converse to a theorem of Gross, Zagier, and Kolyvagin*, Ann. of Math. 191 (2020),
+* C. Skinner, _A converse to a theorem of Gross, Zagier, and Kolyvagin_, Ann. of Math. 191 (2020),
   329–354, proof of Proposition 2.7.3.
 -/
 
@@ -72,9 +81,10 @@ section General
 
 variable {A M : Type*} [CommRing A] [AddCommGroup M] [Module A M]
 
-/-- Let `M` be a finitely generated module over a noetherian domain `A` and `𝔭` a prime of height
-one. The reduction `M ⧸ 𝔭 M` has positive rank over `A ⧸ 𝔭` exactly when `M` has positive rank
-over `A` or the characteristic ideal of `M` lies in `𝔭`. -/
+/-- Let {lean}`M` be a finitely generated module over a noetherian domain {lean}`A` and {lean}`𝔭` a
+prime of height one. The reduction $`M / \mathfrak{p} M` has positive rank over $`A / \mathfrak{p}`
+exactly when {lean}`M` has positive rank over {lean}`A` or the characteristic ideal of {lean}`M`
+lies in {lean}`𝔭`. -/
 theorem rank_quotient_smul_top_pos_iff [IsDomain A] [IsNoetherianRing A] [Module.Finite A M]
     {𝔭 : PrimeSpectrum A} (h : 𝔭.asIdeal.height = 1) :
     0 < Module.rank (A ⧸ 𝔭.asIdeal) (M ⧸ 𝔭.asIdeal • (⊤ : Submodule A M)) ↔
@@ -85,9 +95,10 @@ theorem rank_quotient_smul_top_pos_iff [IsDomain A] [IsNoetherianRing A] [Module
   · simp [hM, charIdeal_le_iff_mem_support hM h]
   · simp [hM, Module.mem_support_of_not_isTorsion hM]
 
-/-- Let `M` be a finitely generated module over a noetherian domain `A`, `𝔭` a prime of height one
-and `B` the localization of `A` at a submonoid disjoint from `𝔭`. If the characteristic ideal of
-`M` lies in `𝔭` after extension to `B`, then `M ⧸ 𝔭 M` has positive rank over `A ⧸ 𝔭`. -/
+/-- Let {lean}`M` be a finitely generated module over a noetherian domain {lean}`A`, {lean}`𝔭` a
+prime of height one and {lean}`B` the localization of {lean}`A` at a submonoid disjoint from
+{lean}`𝔭`. If the characteristic ideal of {lean}`M` lies in {lean}`𝔭` after extension to {lean}`B`,
+then $`M / \mathfrak{p} M` has positive rank over $`A / \mathfrak{p}`. -/
 theorem rank_quotient_smul_top_pos_of_map_charIdeal_le [IsDomain A] [IsNoetherianRing A]
     [Module.Finite A M] {𝔭 : PrimeSpectrum A} (h : 𝔭.asIdeal.height = 1) {S : Submonoid A}
     {B : Type*} [CommRing B] [Algebra A B] [IsLocalization S B]
@@ -106,9 +117,9 @@ variable {O M : Type*} [CommRing O] [AddCommGroup M] [Module O⟦X⟧ M] [Module
 
 variable [IsDomain O] [IsNoetherianRing O] [Module.Finite O⟦X⟧ M]
 
-/-- Let `O` be a noetherian domain and `M` a finitely generated `O⟦X⟧`-module. The quotient
-`M ⧸ X M` has positive `O`-rank exactly when `M` has positive `O⟦X⟧`-rank or the characteristic
-ideal of `M` lies in `(X)`. -/
+/-- Let {lean}`O` be a noetherian domain and {lean}`M` a finitely generated {lean}`O⟦X⟧`-module. The
+quotient $`M / X M` has positive {lean}`O`-rank exactly when {lean}`M` has positive
+{lean}`O⟦X⟧`-rank or the characteristic ideal of {lean}`M` lies in $`(X)`. -/
 theorem rank_quotSMulTop_X_pos_iff :
     0 < Module.rank O (QuotSMulTop (X : O⟦X⟧) M) ↔
       0 < Module.rank O⟦X⟧ M ∨ charIdeal O⟦X⟧ M ≤ Ideal.span {X} := by
@@ -116,9 +127,9 @@ theorem rank_quotSMulTop_X_pos_iff :
   exact rank_quotient_smul_top_pos_iff
     (𝔭 := ⟨_, (Ideal.span_singleton_prime X_ne_zero).mpr prime_X⟩) height_span_X
 
-/-- Let `O` be a noetherian domain, `M` a finitely generated `O⟦X⟧`-module and `p ∈ O` nonzero. If
-the characteristic ideal of `M` lies in `(X)` after inverting `p`, then `M ⧸ X M` has positive
-`O`-rank. -/
+/-- Let {lean}`O` be a noetherian domain, {lean}`M` a finitely generated {lean}`O⟦X⟧`-module and
+$`p \in O` nonzero. If the characteristic ideal of {lean}`M` lies in $`(X)` after inverting
+{lean}`p`, then $`M / X M` has positive {lean}`O`-rank. -/
 theorem rank_quotSMulTop_X_pos_of_map_charIdeal_le {p : O} (hp : p ≠ 0) {B : Type*} [CommRing B]
     [Algebra O⟦X⟧ B] [IsLocalization.Away (C p : O⟦X⟧) B]
     (hle : (charIdeal O⟦X⟧ M).map (algebraMap O⟦X⟧ B) ≤

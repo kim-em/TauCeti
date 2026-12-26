@@ -8,22 +8,27 @@ module
 public import TauCeti.RingTheory.IntegralClosure.FixedField
 public import TauCeti.RingTheory.LocalRing.FixedPoints.Basic
 public import TauCeti.RingTheory.LocalRing.RamificationGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral-closure and fixed-field transport of lower ramification groups
 
 This module transports the lower ramification filtration along algebra equivalences of
-`integralClosure` (`AlgEquiv.autCongr`) and along Galois fixed fields
-(`IsGalois.normalAutEquivQuotient`).
+{name}`integralClosure` ({name}`AlgEquiv.autCongr`) and along Galois fixed fields
+({name}`IsGalois.normalAutEquivQuotient`).
 
 ## Main results
 
-* `AlgEquiv.ramificationGroup_integralClosure_eq_comap_autCongr`: `e : E ≃ₐ[K] E'` over `A` pulls
-  back lower ramification groups on `integralClosure`.
-* `TauCeti.IsLocalRing.ramificationGroup_fixedPoints_integralClosure_eq_comap`:
-  `IsGalois.normalAutEquivQuotient H` pulls back lower ramification groups from
-  `integralClosure A (IntermediateField.fixedField H)` to
-  `FixedPoints.subalgebra A (integralClosure A L) H`.
+* {forward}`AlgEquiv.ramificationGroup_integralClosure_eq_comap_autCongr`: a $`K`-algebra
+  equivalence $`e` from $`E` to $`E'` ({name}`AlgEquiv`) over $`A` pulls back lower ramification
+  groups on {name}`integralClosure`.
+* {forward}`TauCeti.IsLocalRing.ramificationGroup_fixedPoints_integralClosure_eq_comap`:
+  {name}`IsGalois.normalAutEquivQuotient` applied to $`H` pulls back lower ramification groups from
+  {name}`integralClosure` of $`A` in {name}`IntermediateField.fixedField` $`H` to
+  {name}`FixedPoints.subalgebra` over $`A` of the {name}`integralClosure` of $`A` in $`L`, fixed by
+  $`H`.
 -/
 
 public section
@@ -32,7 +37,8 @@ open IsLocalRing
 
 namespace TauCeti.IsLocalRing
 
-/-- `e : E ≃ₐ[K] E'` over `A` pulls back lower ramification groups on `integralClosure`. -/
+/-- {lean}`e : E ≃ₐ[K] E'` over {lean}`A` pulls back lower ramification groups on
+{name}`integralClosure`. -/
 theorem _root_.AlgEquiv.ramificationGroup_integralClosure_eq_comap_autCongr {A K E E' : Type*}
     [CommRing A] [CommRing K] [CommRing E] [CommRing E'] [Algebra A K] [Algebra K E] [Algebra A E]
     [IsScalarTower A K E] [Algebra K E'] [Algebra A E'] [IsScalarTower A K E']
@@ -45,8 +51,9 @@ theorem _root_.AlgEquiv.ramificationGroup_integralClosure_eq_comap_autCongr {A K
     (fun _ _ ↦ Subtype.ext <| by simp [AlgEquiv.smul_def, AlgEquiv.autCongr_apply]) i
 
 open _root_.IntermediateField in
-/-- `IsGalois.normalAutEquivQuotient H` pulls back lower ramification groups from
-`integralClosure A (fixedField H)` to `FixedPoints.subalgebra A (integralClosure A L) H`. -/
+/-- {lean}`IsGalois.normalAutEquivQuotient H` pulls back lower ramification groups from
+{lean}`integralClosure A (fixedField H)` to
+{lean}`FixedPoints.subalgebra A (integralClosure A L) H`. -/
 theorem ramificationGroup_fixedPoints_integralClosure_eq_comap (A : Type*) {K L : Type*}
     [CommRing A] [Field K] [Field L] [Algebra A K] [Algebra K L] [Algebra A L]
     [IsScalarTower A K L] [FiniteDimensional K L] [IsGalois K L]

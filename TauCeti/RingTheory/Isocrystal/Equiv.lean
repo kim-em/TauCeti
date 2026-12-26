@@ -6,27 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.WittVector.Isocrystal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphisms of isocrystals
 
-Mathlib defines an isomorphism `V ≃ᶠⁱ[p, k] V₂` of isocrystals as a linear equivalence that commutes
-with the Frobenius maps. This file adds the identity, the inverse and the composite, so that
-isomorphism of isocrystals is an equivalence relation.
+Mathlib defines an isomorphism $`V \simeq^{\mathrm{fi}}_{p, k} V_2` of isocrystals as a linear
+equivalence that commutes with the Frobenius maps. This file adds the identity, the inverse and the
+composite, so that isomorphism of isocrystals is an equivalence relation.
 
 ## Main definitions
 
-* `WittVector.IsocrystalEquiv.refl`, `WittVector.IsocrystalEquiv.symm`,
-  `WittVector.IsocrystalEquiv.trans`: the identity, the inverse and the composite.
+* {forward}`WittVector.IsocrystalEquiv.refl`, {forward}`WittVector.IsocrystalEquiv.symm`,
+  {forward}`WittVector.IsocrystalEquiv.trans`: the identity, the inverse and the composite.
 
 ## Main results
 
-* `WittVector.IsocrystalEquiv.ext`: isomorphisms that agree at every element are equal.
-* `WittVector.IsocrystalEquiv.trans_assoc`, `WittVector.IsocrystalEquiv.self_trans_symm` and the
-  lemmas next to them: the laws of a groupoid.
+* {forward}`WittVector.IsocrystalEquiv.ext`: isomorphisms that agree at every element are equal.
+* {forward}`WittVector.IsocrystalEquiv.trans_assoc`,
+  {forward}`WittVector.IsocrystalEquiv.self_trans_symm` and the lemmas next to them: the laws of a
+  groupoid.
 
-Mathlib evaluates an isomorphism through `toLinearEquiv`. So the simp lemmas on `toLinearEquiv` give
-the values of the identity, the inverse and the composite.
+Mathlib evaluates an isomorphism through
+{name (full := WittVector.IsocrystalEquiv.toLinearEquiv)}`toLinearEquiv`. So the simp lemmas on
+{name (full := WittVector.IsocrystalEquiv.toLinearEquiv)}`toLinearEquiv` give the values of the
+identity, the inverse and the composite.
 -/
 
 public section

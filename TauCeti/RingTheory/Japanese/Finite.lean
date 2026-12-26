@@ -10,13 +10,15 @@ public import TauCeti.RingTheory.Japanese
 import TauCeti.FieldTheory.IntermediateField.Adjoin.EqTop
 import TauCeti.RingTheory.IntegralClosure.Transfer
 
+set_option doc.verso true
+
 /-!
 # Testing the Japanese property on finite extension domains
 
-The finite model argument of the [Stacks Project, Tag 0351](https://stacks.math.columbia.edu/tag/0351)
-reduces the Japanese property to finiteness of normalization in fraction fields.
-Mathlib's `FiniteDimensional.exists_is_basis_integral` supplies generators for a model
-inside each finite extension, including inseparable ones.
+The finite model argument of the [Stacks Project, Tag
+0351](https://stacks.math.columbia.edu/tag/0351) reduces the Japanese property to finiteness of
+normalization in fraction fields. Mathlib's {name}`FiniteDimensional.exists_is_basis_integral`
+supplies generators for a model inside each finite extension, including inseparable ones.
 -/
 
 public section

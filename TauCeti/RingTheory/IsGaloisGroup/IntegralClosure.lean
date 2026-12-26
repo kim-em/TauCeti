@@ -11,47 +11,54 @@ public import Mathlib.RingTheory.Invariant.Galois
 import Mathlib.RingTheory.DedekindDomain.IntegralClosure
 import TauCeti.FieldTheory.Galois.IsGaloisGroup
 import TauCeti.RingTheory.IntegralClosure.Transfer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois groups of integral closures
 
-If `G` is a Galois group of an algebraic field extension `M / L` and `C` is an integrally closed
-domain with fraction field `L`, then `G` is a Galois group of the integral closure `B` of `C` in
-`M` over `C`, for any action of `G` on `B` compatible with its action on `M`. The group `G` need
-not be finite.
+If $`G` is a Galois group of an algebraic field extension $`M / L` and $`C` is an integrally closed
+domain with fraction field $`L`, then $`G` is a Galois group of the integral closure $`B` of $`C` in
+$`M` over $`C`, for any action of $`G` on $`B` compatible with its action on $`M`. The group $`G`
+need not be finite.
 
-Mathlib's `IsGaloisGroup.of_isFractionRing` states this with `M` a fraction field of `B` and
-`B / C` integral; both follow from `B` being the integral closure of `C` in `M`, which is how the
-rings arise over a Dedekind base. The second statement is the form needed for a tower: for a
-domain `A` with fraction field `K`, an algebraic extension `L` of `K`, an algebraic extension `M`
-of `L`, and the integral closures `C` and `B` of `A` in `L` and in `M`, a Galois group of `M / L`
-is a Galois group of `B / C`. The third statement specializes the tower to a fixed field: for a
-finite extension `M / K` and a subgroup `H` of `Gal(M/K)`, with `C` the integral closure of `A`
-in `M ^ H`, the subgroup `H` is a Galois group of `B / C`. The fourth statement records the
-analogous result for the image of `Gal(M/L)` inside `Gal(M/K)` under restriction of scalars.
+Mathlib's {name}`IsGaloisGroup.of_isFractionRing` states this with $`M` a fraction field of $`B` and
+$`B / C` integral; both follow from $`B` being the integral closure of $`C` in $`M`, which is how
+the rings arise over a Dedekind base. The second statement is the form needed for a tower: for a
+domain $`A` with fraction field $`K`, an algebraic extension $`L` of $`K`, an algebraic extension
+$`M` of $`L`, and the integral closures $`C` and $`B` of $`A` in $`L` and in $`M`, a Galois group of
+$`M / L` is a Galois group of $`B / C`. The third statement specializes the tower to a fixed field:
+for a finite extension $`M / K` and a subgroup $`H` of $`\operatorname{Gal}(M/K)`, with $`C` the
+integral closure of $`A` in $`M^H`, the subgroup $`H` is a Galois group of $`B / C`. The fourth
+statement records the analogous result for the image of $`\operatorname{Gal}(M/L)` inside
+$`\operatorname{Gal}(M/K)` under restriction of scalars.
 
 ## Main results
 
-* `IsGaloisGroup.of_isIntegralClosure`: a Galois group of `M / L` is a Galois group of the
-  integral closure of `C` in `M` over `C`.
-* `IsGaloisGroup.of_isIntegralClosure_tower`: the same for the integral closures of a common
-  base `A` in `L` and in `M`.
-* `IsGaloisGroup.of_isIntegralClosure_fixedField`: a subgroup `H` of `Gal(M/K)` is a Galois group
-  of the integral closures of a common base in `M ^ H` and in `M`.
-* `TauCeti.IsIntegralClosure.isGaloisGroup_fixedField_and_faithfulSMul`: the same, bundled with
-  the injectivity of `C → B`, as used to set up instances for the fixed-field integral closure.
-* `IsGaloisGroup.of_isIntegralClosure_range_restrictScalarsHom`: the image of `Gal(M/L)` in
-  `Gal(M/K)` under restriction of scalars is a Galois group of the integral closure of `C` in `M`
-  over `C`.
-* `TauCeti.IsGaloisGroup.moduleFinite_of_isIntegrallyClosed`: conversely, starting from the
-  rings, a domain `B` with a finite Galois group over a Noetherian integrally closed domain `A`
-  embedding in `B` is a finite `A`-module.
+* {forward}`IsGaloisGroup.of_isIntegralClosure`: a Galois group of $`M / L` is a Galois group of the
+  integral closure of $`C` in $`M` over $`C`.
+* {forward}`IsGaloisGroup.of_isIntegralClosure_tower`: the same for the integral closures of a
+  common base $`A` in $`L` and in $`M`.
+* {forward}`IsGaloisGroup.of_isIntegralClosure_fixedField`: a subgroup $`H` of
+  $`\operatorname{Gal}(M/K)` is a Galois group of the integral closures of a common base in $`M^H`
+  and in $`M`.
+* {forward}`TauCeti.IsIntegralClosure.isGaloisGroup_fixedField_and_faithfulSMul`: the same, bundled
+  with the injectivity of $`C \to B`, as used to set up instances for the fixed-field integral
+  closure.
+* {forward}`IsGaloisGroup.of_isIntegralClosure_range_restrictScalarsHom`: the image of
+  $`\operatorname{Gal}(M/L)` in $`\operatorname{Gal}(M/K)` under restriction of scalars is a Galois
+  group of the integral closure of $`C` in $`M` over $`C`.
+* {forward}`TauCeti.IsGaloisGroup.moduleFinite_of_isIntegrallyClosed`: conversely, starting from the
+  rings, a domain $`B` with a finite Galois group over a Noetherian integrally closed domain $`A`
+  embedding in $`B` is a finite $`A`-module.
 -/
 
 public section
 
-/-- The action of `Gal(L/K)` on an integral closure `B` of `A` in `L` commutes with the action of
-`A`, since it is the restriction of the action by `K`-algebra automorphisms of `L`. -/
+/-- The action of $`\operatorname{Gal}(L/K)` on an integral closure {lean}`B` of {lean}`A` in
+{lean}`L` commutes with the action of {lean}`A`, since it is the restriction of the action by
+{lean}`K`-algebra automorphisms of {lean}`L`. -/
 theorem IsIntegralClosure.smulCommClass (A K L B : Type*)
     [CommRing A] [CommRing B] [Field K] [Field L]
     [Algebra A K] [Algebra K L] [Algebra A L] [IsScalarTower A K L]
@@ -72,10 +79,10 @@ variable (G C B L M : Type*) [Group G] [CommRing C] [CommRing B]
   [IsIntegrallyClosed C] [IsIntegralClosure B C M] [MulSemiringAction G M] [MulSemiringAction G B]
   [SMulDistribClass G B M]
 
-/-- **A Galois group of fields is a Galois group of integral closures.** If `G` is a Galois group
-of an algebraic extension `M / L`, where `L` is the fraction field of an integrally closed domain
-`C`, then `G` is a Galois group of the integral closure of `C` in `M` over `C`. The group `G` need
-not be finite. -/
+/-- *A Galois group of fields is a Galois group of integral closures.* If {lean}`G` is a Galois
+group of an algebraic extension $`M / L`, where {lean}`L` is the fraction field of an integrally
+closed domain {lean}`C`, then {lean}`G` is a Galois group of the integral closure of {lean}`C` in
+{lean}`M` over {lean}`C`. The group {lean}`G` need not be finite. -/
 theorem of_isIntegralClosure [IsGaloisGroup G L M] : IsGaloisGroup G C B :=
   have : IsDomain C := (IsFractionRing.injective C L).isDomain _
   have : IsDomain B := (IsIntegralClosure.algebraMap_injective B C M).isDomain _
@@ -100,10 +107,10 @@ variable (G A K L M C B : Type*) [Group G] [CommRing A] [IsDomain A] [Field K]
   [MulSemiringAction G M] [MulSemiringAction G B] [SMulDistribClass G B M]
 
 include A K in
-/-- **Galois groups in a tower of integral closures.** Let `A` be a domain with fraction field
-`K`, let `L` be an algebraic extension of `K` and `M` an algebraic extension of `L`, and let `C`
-and `B` be the integral closures of `A` in `L` and in `M`. A Galois group of `M / L` is then a
-Galois group of `B` over `C`. -/
+/-- *Galois groups in a tower of integral closures.* Let {lean}`A` be a domain with fraction field
+{lean}`K`, let {lean}`L` be an algebraic extension of {lean}`K` and {lean}`M` an algebraic extension
+of {lean}`L`, and let {lean}`C` and {lean}`B` be the integral closures of {lean}`A` in {lean}`L` and
+in {lean}`M`. A Galois group of $`M / L` is then a Galois group of {lean}`B` over {lean}`C`. -/
 theorem of_isIntegralClosure_tower [IsGaloisGroup G L M] : IsGaloisGroup G C B :=
   have : IsDomain C := (IsIntegralClosure.algebraMap_injective C A L).isDomain _
   have : Algebra.IsAlgebraic A L := IsFractionRing.comap_isAlgebraic_iff.mpr ‹_›
@@ -138,10 +145,11 @@ variable (A : Type*) {K M : Type*} [CommRing A] [IsDomain A] [Field K] [Algebra 
   [MulSemiringAction Gal(M/K) B] [SMulDistribClass Gal(M/K) B M]
 
 include A K in
-/-- **Fixed-field subgroups as Galois groups of integral closures.** Let `A` be a domain with
-fraction field `K`, let `M / K` be a finite extension, and let `H` be a subgroup of `Gal(M/K)`. If
-`C` and `B` are the integral closures of `A` in the fixed field `M ^ H` and in `M`, then `H` is a
-Galois group of `B` over `C`. The extension `M / K` need not be Galois. -/
+/-- *Fixed-field subgroups as Galois groups of integral closures.* Let {lean}`A` be a domain with
+fraction field {lean}`K`, let $`M / K` be a finite extension, and let {lean}`H` be a subgroup of
+$`\operatorname{Gal}(M/K)`. If {lean}`C` and {lean}`B` are the integral closures of {lean}`A` in the
+fixed field $`M^H` and in {lean}`M`, then {lean}`H` is a Galois group of {lean}`B` over {lean}`C`.
+The extension $`M / K` need not be Galois. -/
 theorem of_isIntegralClosure_fixedField : IsGaloisGroup H C B :=
   have : IsGalois (IntermediateField.fixedField H) M := IsGalois.of_fixed_field M H
   have : IsGaloisGroup H (IntermediateField.fixedField H) M :=
@@ -149,7 +157,8 @@ theorem of_isIntegralClosure_fixedField : IsGaloisGroup H C B :=
   of_isIntegralClosure_tower H A K (IntermediateField.fixedField H) M C B
 
 include A in
-/-- The subgroup `H` is a Galois group of `B` over `C`, and `C` embeds in `B`. -/
+/-- The subgroup {lean}`H` is a Galois group of {lean}`B` over {lean}`C`, and {lean}`C` embeds in
+{lean}`B`. -/
 theorem _root_.TauCeti.IsIntegralClosure.isGaloisGroup_fixedField_and_faithfulSMul :
     IsGaloisGroup H C B ∧ FaithfulSMul C B := by
   have : FaithfulSMul C (IntermediateField.fixedField H) :=
@@ -167,10 +176,11 @@ variable (K L M C B : Type*) [Field K] [Field L] [Field M]
   [IsScalarTower C L M] [IsScalarTower C B M] [IsFractionRing C L] [IsIntegrallyClosed C]
   [IsIntegralClosure B C M] [MulSemiringAction Gal(M/K) B] [SMulDistribClass Gal(M/K) B M]
 
-/-- **Restricted-scalars subgroups as Galois groups of integral closures.** Let `K ⊆ L ⊆ M` be a
-tower of fields with `M / L` Galois, let `C` be an integrally closed domain with fraction field `L`,
-and let `B` be the integral closure of `C` in `M`. Then the image of `Gal(M/L)` in `Gal(M/K)` under
-restriction of scalars is a Galois group of `B` over `C`. -/
+/-- *Restricted-scalars subgroups as Galois groups of integral closures.* Let
+$`K \subseteq L \subseteq M` be a tower of fields with $`M / L` Galois, let {lean}`C` be an
+integrally closed domain with fraction field {lean}`L`, and let {lean}`B` be the integral closure of
+{lean}`C` in {lean}`M`. Then the image of $`\operatorname{Gal}(M/L)` in $`\operatorname{Gal}(M/K)`
+under restriction of scalars is a Galois group of {lean}`B` over {lean}`C`. -/
 theorem of_isIntegralClosure_range_restrictScalarsHom :
     IsGaloisGroup (AlgEquiv.restrictScalarsHom K : Gal(M/L) →* Gal(M/K)).range C B :=
   have : IsGaloisGroup (AlgEquiv.restrictScalarsHom K : Gal(M/L) →* Gal(M/K)).range L M :=
@@ -182,8 +192,8 @@ end RestrictScalars
 end IsGaloisGroup
 
 attribute [local instance] FractionRing.liftAlgebra FractionRing.isScalarTower_liftAlgebra in
-/-- If a finite group `G` is a Galois group of a domain `B` over a Noetherian integrally closed
-domain `A` embedding in `B`, then `B` is a finite `A`-module. -/
+/-- If a finite group {lean}`G` is a Galois group of a domain {lean}`B` over a Noetherian integrally
+closed domain {lean}`A` embedding in {lean}`B`, then {lean}`B` is a finite {lean}`A`-module. -/
 theorem TauCeti.IsGaloisGroup.moduleFinite_of_isIntegrallyClosed (G A B : Type*) [Group G]
     [Finite G] [CommRing A] [IsIntegrallyClosed A] [IsNoetherianRing A] [CommRing B] [IsDomain B]
     [Algebra A B] [FaithfulSMul A B] [MulSemiringAction G B] [IsGaloisGroup G A B] :

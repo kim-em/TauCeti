@@ -10,56 +10,62 @@ public import TauCeti.RingTheory.LaurentSeries.Basic
 public import TauCeti.RingTheory.LaurentSeries.Derivative
 import TauCeti.RingTheory.PowerSeries.Log.Basic
 import TauCeti.RingTheory.PowerSeries.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Logarithmic derivatives of Laurent series
 
-The logarithmic derivative `u ↦ u⁻¹ u'` of the units of `R⸨X⸩`
-(`Derivation.logDeriv` of `TauCeti.laurentSeriesDerivation R`) is the map `dlog` that sends a
-loop of the multiplicative group to the change it causes in a rank-one connection `d + f dX` on
-the punctured formal disc under gauge transformation. This file computes its image.
+The logarithmic derivative $`u \mapsto u^{-1} u'` of the units of $`R(\!(X)\!)`
+({name}`Derivation.logDeriv` of {name}`TauCeti.laurentSeriesDerivation` at $`R`) is the map
+$`\operatorname{dlog}` that sends a loop of the multiplicative group to the change it causes in a
+rank-one connection $`d + f\,dX` on the punctured formal disc under gauge transformation. This file
+computes its image.
 
-Over an integral domain `R` every unit of `R⸨X⸩` is `Xⁿ v` with `n` its order and `v` a unit
-power series (`TauCeti.LaurentSeries.exists_eq_unitX_zpow_mul`, in
-`TauCeti.RingTheory.LaurentSeries.Basic`), so
-`dlog (Xⁿ v) = n X⁻¹ + v⁻¹ v'`. Hence the logarithmic derivative of a unit has no
-coefficients below `X⁻¹`, and its residue, the coefficient of `X⁻¹`, is the order of the unit.
-Over a `ℚ`-algebra conversely every power series `g` is `v⁻¹ v'` for `v = exp (∫ g dX)`, so
-every Laurent series without coefficients below `X⁻¹` and with integral residue is a
-logarithmic derivative. Over an integral domain that is a `ℚ`-algebra, for instance a field of
-characteristic zero, these are exactly the logarithmic derivatives of units
-(`TauCeti.LaurentSeries.mem_range_logDeriv_iff`). So the rank-one connections `d + f dX`
-up to gauge equivalence are classified by the coefficients of `f` below `X⁻¹` (the irregular
-part) and the residue of `f` modulo `ℤ`.
+Over an integral domain $`R` every unit of $`R(\!(X)\!)` is $`X^n v` with $`n` its order and $`v` a
+unit power series ({name}`TauCeti.LaurentSeries.exists_eq_unitX_zpow_mul`, in
+{module}`TauCeti.RingTheory.LaurentSeries.Basic`), so
+$`\operatorname{dlog}(X^n(v)) = n(X^{-1}) + v^{-1}(v')`. Hence the logarithmic derivative of a unit
+has no coefficients below $`X^{-1}`, and its residue, the coefficient of $`X^{-1}`, is the order of
+the unit. Over a $`\mathbb{Q}`-algebra conversely every power series $`g` is $`v^{-1} v'` for
+$`v = \exp(\int g\,dX)`, so every Laurent series without coefficients below $`X^{-1}` and with
+integral residue is a logarithmic derivative. Over an integral domain that is a
+$`\mathbb{Q}`-algebra, for instance a field of characteristic zero, these are exactly the
+logarithmic derivatives of units ({forward}`TauCeti.LaurentSeries.mem_range_logDeriv_iff`). So the
+rank-one connections $`d + f\,dX` up to gauge equivalence are classified by the coefficients of $`f`
+below $`X^{-1}` (the irregular part) and the residue of $`f` modulo $`\mathbb{Z}`.
 
-Neither hypothesis can be dropped. Over `ZMod p` the residue of `X ^ (p - 1)` vanishes but it is
-not a logarithmic derivative: it would be `v⁻¹ v'` for a unit power series `v`, and the
-coefficients of `X ^ (p - 1)` in `v' = X ^ (p - 1) v` are `p` times a coefficient of `v`, that is
-`0`, on the left and the unit `v(0)` on the right. Over a nonreduced ring, the unit `1 + ε X⁻¹`
-with `ε² = 0` has the logarithmic derivative `-ε X⁻²`
-(`TauCeti.LaurentSeries.exists_coe_eq_one_add_single_and_logDeriv_eq`), which has a coefficient
-below `X⁻¹`.
+Neither hypothesis can be dropped. Over {forward_lean}`ZMod p` the residue of $`X^{p - 1}` vanishes
+but it is not a logarithmic derivative: it would be $`v^{-1} v'` for a unit power series $`v`, and
+the coefficients of $`X^{p - 1}` in $`v' = X^{p - 1} v` are $`p` times a coefficient of $`v`, that
+is $`0`, on the left and the unit $`v(0)` on the right. Over a nonreduced ring, the unit
+$`1 + \varepsilon X^{-1}` with $`\varepsilon^2 = 0` has the logarithmic derivative
+$`-\varepsilon X^{-2}`
+({forward}`TauCeti.LaurentSeries.exists_coe_eq_one_add_single_and_logDeriv_eq`), which has a
+coefficient below $`X^{-1}`.
 
 ## Main results
 
-* `TauCeti.LaurentSeries.logDeriv_unitX_zpow`: `dlog Xⁿ = n X⁻¹`.
-* `TauCeti.LaurentSeries.logDeriv_map_ofPowerSeries`: the logarithmic derivative of a unit power
-  series is the power series `v⁻¹ v'`.
-* `TauCeti.LaurentSeries.coeff_logDeriv_of_lt_neg_one` and
-  `TauCeti.LaurentSeries.coeff_neg_one_logDeriv`: over an integral domain, the logarithmic
-  derivative of a unit has no coefficients below `X⁻¹`, and its residue is the order of the unit.
-* `LaurentSeries.coeff_neg_one_derivative_mul_inv`: over a field, the residue of `f' / f` is the
-  order of `f`.
-* `TauCeti.LaurentSeries.exists_logDeriv_eq`: over a `ℚ`-algebra, a Laurent series without
-  coefficients below `X⁻¹` and with integral residue is a logarithmic derivative.
-* `TauCeti.LaurentSeries.mem_range_logDeriv_iff`: over an integral domain that is a `ℚ`-algebra,
-  the logarithmic derivatives of units are exactly these Laurent series.
-* `TauCeti.LaurentSeries.exists_coe_eq_one_add_single_and_logDeriv_eq`: over a nonreduced ring
-  the description fails.
+* {forward}`TauCeti.LaurentSeries.logDeriv_unitX_zpow`: $`\operatorname{dlog}(X^n) = n(X^{-1})`.
+* {forward}`TauCeti.LaurentSeries.logDeriv_map_ofPowerSeries`: the logarithmic derivative of a unit
+  power series is the power series $`v^{-1} v'`.
+* {forward}`TauCeti.LaurentSeries.coeff_logDeriv_of_lt_neg_one` and
+  {forward}`TauCeti.LaurentSeries.coeff_neg_one_logDeriv`: over an integral domain, the logarithmic
+  derivative of a unit has no coefficients below $`X^{-1}`, and its residue is the order of the
+  unit.
+* {forward}`LaurentSeries.coeff_neg_one_derivative_mul_inv`: over a field, the residue of $`f' / f`
+  is the order of $`f`.
+* {forward}`TauCeti.LaurentSeries.exists_logDeriv_eq`: over a $`\mathbb{Q}`-algebra, a Laurent
+  series without coefficients below $`X^{-1}` and with integral residue is a logarithmic derivative.
+* {forward}`TauCeti.LaurentSeries.mem_range_logDeriv_iff`: over an integral domain that is a
+  $`\mathbb{Q}`-algebra, the logarithmic derivatives of units are exactly these Laurent series.
+* {forward}`TauCeti.LaurentSeries.exists_coe_eq_one_add_single_and_logDeriv_eq`: over a nonreduced
+  ring the description fails.
 
 ## References
 
-* E. Frenkel, *Langlands correspondence for loop groups*, Cambridge Stud. Adv. Math. 103 (2007),
+* E. Frenkel, _Langlands correspondence for loop groups_, Cambridge Stud. Adv. Math. 103 (2007),
   §1.2.6, for the gauge classes of connections on the punctured disc.
 -/
 
@@ -72,7 +78,7 @@ namespace TauCeti.LaurentSeries
 
 variable {R : Type*} [CommRing R]
 
-/-- **The logarithmic derivative of `Xⁿ`** is `n X⁻¹`. -/
+/-- *The logarithmic derivative of $`X^n`* is $`n X^{-1}`. -/
 theorem logDeriv_unitX_zpow (n : ℤ) :
     (laurentSeriesDerivation R).logDeriv (.ofMul (unitX ^ n)) = single (-1) (n : R) := by
   have h : (laurentSeriesDerivation R).logDeriv (.ofMul unitX) = single (-1) 1 := by
@@ -81,7 +87,8 @@ theorem logDeriv_unitX_zpow (n : ℤ) :
   ext m
   simp [coeff_single, -zsmul_eq_mul]
 
-/-- **The logarithmic derivative of a unit power series** `v` is the power series `v⁻¹ v'`. -/
+/-- *The logarithmic derivative of a unit power series* {lean}`v` is the power series $`v^{-1} v'`.
+-/
 theorem logDeriv_map_ofPowerSeries (v : R⟦X⟧ˣ) :
     (laurentSeriesDerivation R).logDeriv (.ofMul (Units.map (ofPowerSeries ℤ R : R⟦X⟧ →* R⸨X⸩) v)) =
       ofPowerSeries ℤ R (↑v⁻¹ * d⁄dX (v : R⟦X⟧)) := by
@@ -90,8 +97,8 @@ theorem logDeriv_map_ofPowerSeries (v : R⟦X⟧ˣ) :
   simp only [MonoidHom.coe_ofClass]
   rw [← coe_derivative, smul_eq_mul, map_mul]
 
-/-- Over an integral domain, the logarithmic derivative of a unit is `n X⁻¹ + v⁻¹ v'` for `n` the
-order of the unit and a unit power series `v`. -/
+/-- Over an integral domain, the logarithmic derivative of a unit is $`n X^{-1} + v^{-1} v'` for
+$`n` the order of the unit and a unit power series $`v`. -/
 private theorem exists_logDeriv_eq_single_add [IsDomain R] (u : R⸨X⸩ˣ) :
     ∃ v : R⟦X⟧ˣ, (laurentSeriesDerivation R).logDeriv (.ofMul u) =
       single (-1) ((u : R⸨X⸩).order : R) + ofPowerSeries ℤ R (↑v⁻¹ * d⁄dX (v : R⟦X⟧)) := by
@@ -100,33 +107,33 @@ private theorem exists_logDeriv_eq_single_add [IsDomain R] (u : R⸨X⸩ˣ) :
   conv_lhs => rw [hv]
   rw [ofMul_mul, map_add, logDeriv_unitX_zpow, logDeriv_map_ofPowerSeries]
 
-/-- **The logarithmic derivative of a unit has at most a simple pole**: over an integral domain,
-the coefficients of `u⁻¹ u'` below `X⁻¹` vanish. -/
+/-- *The logarithmic derivative of a unit has at most a simple pole*: over an integral domain,
+the coefficients of $`u^{-1} u'` below $`X^{-1}` vanish. -/
 theorem coeff_logDeriv_of_lt_neg_one [IsDomain R] (u : R⸨X⸩ˣ) {n : ℤ} (hn : n < -1) :
     ((laurentSeriesDerivation R).logDeriv (.ofMul u)).coeff n = 0 := by
   obtain ⟨v, hv⟩ := exists_logDeriv_eq_single_add u
   rw [hv, coeff_add, coeff_single_of_ne (by omega), _root_.PowerSeries.coeff_coe]
   simp [show n < 0 by omega]
 
-/-- **The residue of `du / u` is the order of `u`**: over an integral domain, the coefficient of
-`X⁻¹` in the logarithmic derivative of a unit is its order. -/
+/-- *The residue of $`du / u` is the order of {lean}`u`*: over an integral domain, the coefficient
+of $`X^{-1}` in the logarithmic derivative of a unit is its order. -/
 theorem coeff_neg_one_logDeriv [IsDomain R] (u : R⸨X⸩ˣ) :
     ((laurentSeriesDerivation R).logDeriv (.ofMul u)).coeff (-1) = ((u : R⸨X⸩).order : R) := by
   obtain ⟨v, hv⟩ := exists_logDeriv_eq_single_add u
   rw [hv, coeff_add, coeff_single_same, _root_.PowerSeries.coeff_coe]
   simp
 
-/-- **The residue of a logarithmic derivative is the order.** Over a field, the coefficient of
-`X⁻¹` in `f' / f` is the order of `f`. -/
+/-- *The residue of a logarithmic derivative is the order.* Over a field, the coefficient of
+$`X^{-1}` in $`f' / f` is the order of {lean}`f`. -/
 theorem _root_.LaurentSeries.coeff_neg_one_derivative_mul_inv {K : Type*} [Field K] (f : K⸨X⸩) :
     (_root_.LaurentSeries.derivative K f * f⁻¹).coeff (-1) = f.order := by
   rcases eq_or_ne f 0 with rfl | hf
   · simp
   simpa [laurentSeriesDerivation_apply, mul_comm] using coeff_neg_one_logDeriv (Units.mk0 f hf)
 
-/-- **Logarithmic derivatives over a `ℚ`-algebra**: a Laurent series without coefficients below
-`X⁻¹` whose residue is an integer `m` is the logarithmic derivative of the unit
-`Xᵐ exp (∫ g dX)`, where `g` is its regular part (the coefficients of degree `≥ 0`). -/
+/-- *Logarithmic derivatives over a $`\mathbb{Q}`-algebra*: a Laurent series without coefficients
+below $`X^{-1}` whose residue is an integer {lean}`m` is the logarithmic derivative of the unit
+$`X^m \exp(\int g\,dX)`, where $`g` is its regular part (the coefficients of degree $`\ge 0`). -/
 theorem exists_logDeriv_eq [Algebra ℚ R] {f : R⸨X⸩} (hf : ∀ n < -1, f.coeff n = 0) {m : ℤ}
     (hm : f.coeff (-1) = m) : ∃ u : R⸨X⸩ˣ, (laurentSeriesDerivation R).logDeriv (.ofMul u) = f := by
   -- Split `f` as `m X⁻¹ + g` with `g` a power series.
@@ -150,12 +157,12 @@ theorem exists_logDeriv_eq [Algebra ℚ R] {f : R⸨X⸩} (hf : ∀ n < -1, f.co
   refine ⟨unitX ^ m * Units.map (ofPowerSeries ℤ R : R⟦X⟧ →* R⸨X⸩) v, ?_⟩
   rw [ofMul_mul, map_add, logDeriv_unitX_zpow, logDeriv_map_ofPowerSeries, hv, ← hfg]
 
-/-- **The logarithmic derivatives of Laurent series.** Over an integral domain that is a
-`ℚ`-algebra, for instance a field of characteristic zero, a Laurent series `f` is the logarithmic
-derivative `u⁻¹ u'` of a unit exactly when it has no coefficients below `X⁻¹` and its residue is
-an integer. Hence two rank-one connections `d + f dX` and `d + f' dX` are gauge equivalent
-exactly when `f` and `f'` have the same coefficients below `X⁻¹` and residues differing by an
-integer. -/
+/-- *The logarithmic derivatives of Laurent series.* Over an integral domain that is a
+$`\mathbb{Q}`-algebra, for instance a field of characteristic zero, a Laurent series {lean}`f` is
+the logarithmic derivative $`u^{-1} u'` of a unit exactly when it has no coefficients below
+$`X^{-1}` and its residue is an integer. Hence two rank-one connections $`d + f\,dX` and
+$`d + f'\,dX` are gauge equivalent exactly when {lean}`f` and $`f'` have the same coefficients below
+$`X^{-1}` and residues differing by an integer. -/
 theorem mem_range_logDeriv_iff [IsDomain R] [Algebra ℚ R] {f : R⸨X⸩} :
     f ∈ (laurentSeriesDerivation R).logDeriv.range ↔
       (∀ n < -1, f.coeff n = 0) ∧ ∃ m : ℤ, f.coeff (-1) = m := by
@@ -166,9 +173,10 @@ theorem mem_range_logDeriv_iff [IsDomain R] [Algebra ℚ R] {f : R⸨X⸩} :
   · obtain ⟨u, hu⟩ := exists_logDeriv_eq hf hm
     exact ⟨.ofMul u, hu⟩
 
-/-- **The description fails over nonreduced rings.** If `ε² = 0`, then `1 + ε X⁻¹` is a unit of
-`R⸨X⸩`, with inverse `1 - ε X⁻¹`, whose logarithmic derivative is `-ε X⁻²`. For `ε ≠ 0` it has a
-nonzero coefficient below `X⁻¹`. -/
+/-- *The description fails over nonreduced rings.* If $`\varepsilon^2 = 0`, then
+$`1 + \varepsilon X^{-1}` is a unit of {lean}`R⸨X⸩`, with inverse $`1 - \varepsilon X^{-1}`, whose
+logarithmic derivative is $`-\varepsilon X^{-2}`. For $`\varepsilon \ne 0` it has a nonzero
+coefficient below $`X^{-1}`. -/
 theorem exists_coe_eq_one_add_single_and_logDeriv_eq {ε : R} (hε : ε * ε = 0) :
     ∃ u : R⸨X⸩ˣ, (u : R⸨X⸩) = 1 + single (-1) ε ∧
       (laurentSeriesDerivation R).logDeriv (.ofMul u) = single (-2) (-ε) := by

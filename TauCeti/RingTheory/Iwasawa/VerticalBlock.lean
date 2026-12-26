@@ -12,43 +12,51 @@ import TauCeti.NumberTheory.Padics.RingHoms
 import TauCeti.RingTheory.DiscreteValuationRing.Basic
 import TauCeti.RingTheory.Polynomial.Distinguished
 import TauCeti.RingTheory.PowerSeries.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vertical blocks of an elementary Iwasawa module
 
-Let `O` be a discrete valuation ring with uniformiser `ϖ`, complete for its maximal ideal, with
-residue field `k` of cardinality `q`, and let `Λ = O⟦X⟧`. The vertical factors of an elementary
-`Λ`-module (`TauCeti.Iwasawa.Elementary`) are the blocks `Λ ⧸ (ϖ ^ m)`. This file computes how a
-power series `g` with nonzero reduction modulo `ϖ` acts on such a block, where `d` is the degree
-of the distinguished factor of `g` in its Weierstrass factorization:
+Let $`O` be a discrete valuation ring with uniformiser $`\varpi`, complete for its maximal ideal,
+with residue field $`k` of cardinality $`q`, and let $`\Lambda = O[[X]]`. The vertical factors of an
+elementary $`\Lambda`-module
+({name (scope := "TauCeti.RingTheory.Iwasawa.Elementary")}`TauCeti.Iwasawa.Elementary`) are the
+blocks $`\Lambda / (\varpi^m)`. This file computes how a power series $`g` with nonzero reduction
+modulo $`\varpi` acts on such a block, where $`d` is the degree of the distinguished factor of $`g`
+in its Weierstrass factorization:
 
-* `g` acts injectively on `Λ ⧸ (ϖ ^ m)`, since `ϖ` is a prime of `Λ` not dividing `g`;
-* the quotient `Λ ⧸ (ϖ ^ m, g)` has `q ^ (m d)` elements: it is the reduction modulo `ϖ ^ m` of
-  `Λ ⧸ (g)`, which is free of rank `d` over `O`.
+* $`g` acts injectively on $`\Lambda / (\varpi^m)`, since $`\varpi` is a prime of $`\Lambda` not
+  dividing $`g`;
+* the quotient $`\Lambda / (\varpi^m, g)` has $`q^{m d}` elements: it is the reduction modulo
+  $`\varpi^m` of $`\Lambda / (g)`, which is free of rank $`d` over $`O`.
 
-For `ω_n = (1 + X) ^ p ^ n - 1`, distinguished of degree `p ^ n` when `k` has characteristic `p`,
-this says that `(Λ ⧸ (ϖ ^ m))[ω_n] = 0` and `#(Λ ⧸ (ϖ ^ m, ω_n)) = q ^ (m p ^ n)`. So the vertical
-block has Euler quotient `#(M ⧸ ω_n M) / #M[ω_n] = q ^ (m p ^ n)`. This is the vertical
-contribution `q ^ (μ p ^ n)` to the orders of the quotients `M ⧸ ω_n M` of a finitely generated
-torsion `Λ`-module, in the Euler quotient at finite level and in Iwasawa's growth formula, where
-`μ` is the sum of the vertical exponents `m`.
+For $`\omega_n = (1 + X)^{p^n} - 1`, distinguished of degree $`p^n` when $`k` has characteristic
+$`p`, this says that $`(\Lambda / (\varpi^m))[\omega_n] = 0` and
+$`\#(\Lambda / (\varpi^m, \omega_n)) = q^{m p^n}`. So the vertical block has Euler quotient
+$`\#(M / \omega_n M) / \#M[\omega_n] = q^{m p^n}`. This is the vertical contribution $`q^{\mu p^n}`
+to the orders of the quotients $`M / \omega_n M` of a finitely generated torsion $`\Lambda`-module,
+in the Euler quotient at finite level and in Iwasawa's growth formula, where $`\mu` is the sum of
+the vertical exponents $`m`.
 
 The torsion statements hold over any local domain and are in the power-series library:
-`PowerSeries.torsionBy_quotient_span_C_pow_eq_bot` and its case `g = (1 + X) ^ N - 1`,
-`PowerSeries.torsionBy_quotient_span_C_pow_one_add_X_pow_sub_one_eq_bot`.
+{name}`PowerSeries.torsionBy_quotient_span_C_pow_eq_bot` and its case $`g = (1 + X)^N - 1`,
+{name (scope := "TauCeti.RingTheory.PowerSeries.OneAddXPow")}`PowerSeries.torsionBy_quotient_span_C_pow_one_add_X_pow_sub_one_eq_bot`.
 
 ## Main results
 
-* `TauCeti.Iwasawa.natCard_quotSMulTop_quotient_span_C_pow`: for a Weierstrass factorization
-  `g = f * h`, the quotient `Λ ⧸ (ϖ ^ m, g)` has `q ^ (m deg f)` elements.
-* `TauCeti.Iwasawa.natCard_quotSMulTop_quotient_span_C_pow_one_add_X_pow_sub_one`: the case
-  `g = ω_n`, with `#(Λ ⧸ (ϖ ^ m, ω_n)) = q ^ (m p ^ n)`.
+* {forward}`TauCeti.Iwasawa.natCard_quotSMulTop_quotient_span_C_pow`: for a Weierstrass
+  factorization $`g = f \cdot h`, the quotient $`\Lambda / (\varpi^m, g)` has $`q^{m \deg f}`
+  elements.
+* {forward}`TauCeti.Iwasawa.natCard_quotSMulTop_quotient_span_C_pow_one_add_X_pow_sub_one`: the case
+  $`g = \omega_n`, with $`\#(\Lambda / (\varpi^m, \omega_n)) = q^{m p^n}`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, second edition,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, second edition,
   Grundlehren 323, (5.3.11)–(5.3.18).
-* L. Washington, *Introduction to Cyclotomic Fields*, second edition, GTM 83, §13.3.
+* L. Washington, _Introduction to Cyclotomic Fields_, second edition, GTM 83, §13.3.
 -/
 
 public section
@@ -60,10 +68,10 @@ namespace TauCeti.Iwasawa
 
 variable {O : Type*} [CommRing O]
 
-/-- **The order of a vertical block modulo a Weierstrass series.** Let `O` be a discrete valuation
-ring with uniformiser `ϖ`, complete for its maximal ideal, and `g = f * h` a Weierstrass
-factorization in `O⟦X⟧`. Then `O⟦X⟧ ⧸ (ϖ ^ m, g)` has `q ^ (m deg f)` elements, where `q` is the
-cardinality of the residue field. -/
+/-- *The order of a vertical block modulo a Weierstrass series.* Let {lean}`O` be a discrete
+valuation ring with uniformiser {lean}`ϖ`, complete for its maximal ideal, and $`g = f \cdot h` a
+Weierstrass factorization in {lean}`O⟦X⟧`. Then $`O[[X]] / (\varpi^m, g)` has $`q^{m \deg f}`
+elements, where $`q` is the cardinality of the residue field. -/
 theorem natCard_quotSMulTop_quotient_span_C_pow [IsDomain O] [IsDiscreteValuationRing O]
     [IsAdicComplete (maximalIdeal O) O] {ϖ : O} (hϖ : Irreducible ϖ) {g h : O⟦X⟧}
     {f : Polynomial O} (H : g.IsWeierstrassFactorization f h) (m : ℕ) :
@@ -72,10 +80,10 @@ theorem natCard_quotSMulTop_quotient_span_C_pow [IsDomain O] [IsDiscreteValuatio
   rw [H.natCard_quotSMulTop_quotient_span_C, ← Ideal.span_singleton_pow, ← hϖ.maximalIdeal_eq,
     TauCeti.IsDiscreteValuationRing.natCard_quotient_maximalIdeal_pow, pow_mul]
 
-/-- **The cyclotomic quotient of a vertical block.** Let `O` be a discrete valuation ring with
-uniformiser `ϖ`, complete for its maximal ideal, whose residue field has characteristic `p`, with
-cardinality `q`. Then `O⟦X⟧ ⧸ (ϖ ^ m, ω_n)` has `q ^ (m p ^ n)` elements, where
-`ω_n = (1 + X) ^ p ^ n - 1`. -/
+/-- *The cyclotomic quotient of a vertical block.* Let {lean}`O` be a discrete valuation ring with
+uniformiser {lean}`ϖ`, complete for its maximal ideal, whose residue field has characteristic
+{lean}`p`, with cardinality $`q`. Then $`O[[X]] / (\varpi^m, \omega_n)` has $`q^{m p^n}` elements,
+where $`\omega_n = (1 + X)^{p^n} - 1`. -/
 theorem natCard_quotSMulTop_quotient_span_C_pow_one_add_X_pow_sub_one [IsDomain O]
     [IsDiscreteValuationRing O] [IsAdicComplete (maximalIdeal O) O] {ϖ : O} (hϖ : Irreducible ϖ)
     {p : ℕ} (hp : p.Prime) (hpO : (p : O) ∈ maximalIdeal O) (m n : ℕ) :

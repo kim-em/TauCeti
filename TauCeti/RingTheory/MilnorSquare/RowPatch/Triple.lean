@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.MilnorSquare.RowPatch
 public import TauCeti.RingTheory.Patching.PatchedModule
 
+set_option doc.verso true
+
 /-!
 # Row coordinates on patched modules of free triples
 
@@ -49,7 +51,7 @@ theorem piScalarRight_rowPatchTransition_tmul (a : GL n Q) (s : Q) (q : n → A�
     Matrix.vecMulLinear_apply]
 
 variable (π₁ π₂) in
-/-- Row coordinates realize the free case of `TauCeti.PatchedModule`, with the triple
+/-- Row coordinates realize the free case of {name}`TauCeti.PatchedModule`, with the triple
 ordered from the second endpoint to the first. -/
 def rowPatchEquivPatchedModule (a : GL n Q) :
     π₁.rowPatch π₂ a ≃ₗ[π₁.pullback π₂]

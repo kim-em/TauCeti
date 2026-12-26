@@ -7,25 +7,30 @@ module
 
 public import Mathlib.RingTheory.Localization.AtPrime.Extension
 public import Mathlib.RingTheory.Localization.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal ideals of the semilocalization over a prime
 
-Let `S` be an `R`-algebra, `p` a prime ideal of `R`, `Rₚ` the localization of `R` at `p` and `Sₚ`
-the localization of `S` at the image of `R \ p`. When `Sₚ` is integral over `Rₚ`, the maximal ideals
-of `Sₚ` are the primes of `S` over `p`: `m ↦ m ∩ S`, with inverse `q ↦ q Sₚ`
-(`IsLocalization.AtPrime.maximalSpectrumEquivPrimesOver`). Mathlib's
-`IsDedekindDomain.primesOverEquivPrimesOver` is the same bijection for Dedekind domains, with the
-maximal ideals of `Sₚ` described as the primes over the maximal ideal of `Rₚ`.
+Let $`S` be an $`R`-algebra, $`p` a prime ideal of $`R`, $`R_p` the localization of $`R` at $`p` and
+$`S_p` the localization of $`S` at the image of $`R \setminus p`. When $`S_p` is integral over
+$`R_p`, the maximal ideals of $`S_p` are the primes of $`S` over $`p`: $`m \mapsto m \cap S`, with
+inverse $`q \mapsto q S_p` ({forward}`IsLocalization.AtPrime.maximalSpectrumEquivPrimesOver`).
+Mathlib's {name}`IsDedekindDomain.primesOverEquivPrimesOver` is the same bijection for Dedekind
+domains, with the maximal ideals of $`S_p` described as the primes over the maximal ideal of $`R_p`.
 
-For `S` finite over `R`, `Sₚ` is the semilocal ring of `S` over `p`, and this is the
-correspondence between its maximal ideals and the points of the fibre over `p`.
+For $`S` finite over $`R`, $`S_p` is the semilocal ring of $`S` over $`p`, and this is the
+correspondence between its maximal ideals and the points of the fibre over $`p`.
 
-Suppose that among the ideals of `S` contracting into `p` there is a greatest one `q`, for
-instance when `S` is a valuation ring and the kernel of `R → S` lies in `p`
-(`Ideal.exists_isGreatest_comap_le`). Then `Sₚ` is the localization of `S` at `q`
-(`IsLocalization.isLocalization_atPrime_of_isGreatest_comap_le`); in particular so is
-`S ⊗[R] Rₚ` (`IsLocalization.isLocalization_atPrime_tensorProduct_of_isGreatest_comap_le`).
+Suppose that among the ideals of $`S` contracting into $`p` there is a greatest one $`q`, for
+instance when $`S` is a valuation ring and the kernel of $`R \to S` lies in $`p`
+({name (scope := "TauCeti.RingTheory.Valuation.Ideal.Map")}`Ideal.exists_isGreatest_comap_le`). Then
+$`S_p` is the localization of $`S` at $`q`
+({forward}`IsLocalization.isLocalization_atPrime_of_isGreatest_comap_le`); in particular so is
+$`S \otimes_{R} R_p`
+({forward}`IsLocalization.isLocalization_atPrime_tensorProduct_of_isGreatest_comap_le`).
 -/
 
 public section
@@ -41,8 +46,9 @@ variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] (p : Ideal R) [p.
   [Algebra.IsIntegral Rₚ Sₚ]
 
 include Rₚ in
-/-- For `Sₚ` integral over `Rₚ`, the maximal ideals of the semilocalization `Sₚ` of `S` over `p`
-are the primes of `S` over `p`: `m ↦ m ∩ S`, with inverse `q ↦ q Sₚ`. -/
+/-- For {lean}`Sₚ` integral over {lean}`Rₚ`, the maximal ideals of the semilocalization {lean}`Sₚ`
+of {lean}`S` over {lean}`p` are the primes of {lean}`S` over {lean}`p`: $`m \mapsto m \cap S`, with
+inverse $`q \mapsto q S_p`. -/
 noncomputable def maximalSpectrumEquivPrimesOver : MaximalSpectrum Sₚ ≃ p.primesOver S where
   toFun m :=
     have := IsLocalization.AtPrime.isLocalRing Rₚ p
@@ -78,9 +84,11 @@ namespace IsLocalization
 variable {R B : Type*} [CommRing R] [CommRing B] [Algebra R B] {p : Ideal R} [p.IsPrime]
   {q : Ideal B} [q.IsPrime]
 
-/-- Let `B` be an algebra over `R`, `p` a prime of `R` and `q` the greatest ideal of `B`
-contracting into `p` (which is prime by `Ideal.isPrime_of_isGreatest_comap_le`). Then a
-localization of `B` at the image of `R \ p` is a localization of `B` at `q`. -/
+/-- Let {lean}`B` be an algebra over {lean}`R`, {lean}`p` a prime of {lean}`R` and {lean}`q` the
+greatest ideal of {lean}`B` contracting into {lean}`p` (which is prime by
+{name (scope := "TauCeti.RingTheory.Ideal.Maps")}`Ideal.isPrime_of_isGreatest_comap_le`). Then a
+localization of {lean}`B` at the image of $`R \setminus p` is a localization of {lean}`B` at
+{lean}`q`. -/
 theorem isLocalization_atPrime_of_isGreatest_comap_le
     (hq : IsGreatest {J : Ideal B | J.comap (algebraMap R B) ≤ p} q) (S : Type*) [CommRing S]
     [Algebra B S] [IsLocalization (Algebra.algebraMapSubmonoid B p.primeCompl) S] :
@@ -96,8 +104,9 @@ theorem isLocalization_atPrime_of_isGreatest_comap_le
     M).mp hM.isPrime).2.symm
   exact hw (hq.2 (Ideal.disjoint_map_primeCompl_iff_comap_le.mp hdisj) hwM)
 
-/-- Let `B` be an algebra over `R`, `p` a prime of `R` and `q` the greatest ideal of `B`
-contracting into `p`. Then `B ⊗[R] R_p` is a localization of `B` at `q`. -/
+/-- Let {lean}`B` be an algebra over {lean}`R`, {lean}`p` a prime of {lean}`R` and {lean}`q` the
+greatest ideal of {lean}`B` contracting into {lean}`p`. Then $`B \otimes_{R} R_p` is a localization
+of {lean}`B` at {lean}`q`. -/
 theorem isLocalization_atPrime_tensorProduct_of_isGreatest_comap_le
     (hq : IsGreatest {J : Ideal B | J.comap (algebraMap R B) ≤ p} q) :
     IsLocalization.AtPrime (TensorProduct R B (Localization.AtPrime p)) q :=

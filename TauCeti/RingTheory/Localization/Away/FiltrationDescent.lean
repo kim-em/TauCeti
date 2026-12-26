@@ -8,33 +8,43 @@ module
 public import Mathlib.LinearAlgebra.Span.Basic
 public import Mathlib.RingTheory.Localization.Away.Basic
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded-pole denominator cancellation and fixed-point descent in away localizations
 
-Let `S` be a localization of a commutative semiring `R` away from `μ : R`, with compatible
-endomorphisms `φR : R →+* R` and `φS : S →+* S`, and an `S`-algebra `K` carrying a multiplicative
-`ℤ`-filtration `F : ℤ → Submodule R K`. If every `φR^[n] μ ∈ F 1` and `μ` divides every `c : R`
-whose iterates `φR^[n] c` all lie in `F 1`, then any `y : S` with `φS^[n] y ∈ F (-a)` for all `n`
-satisfies `ν ^ a • y ∈ range (algebraMap R S)` whenever `μ ∣ ν`.
+Let $`S` be a localization of a commutative semiring $`R` away from $`\mu : R`, with compatible
+endomorphisms $`\varphi_R`, a ring endomorphism of $`R`, and $`\varphi_S`, a ring endomorphism of
+$`S`,, and an $`S`-algebra $`K` carrying a multiplicative $`\mathbb{Z}`-filtration
+$`F : \mathbb{Z} \to \operatorname{Submodule}(R, K)`. If every $`\varphi_R^{\circ n}(\mu) \in F(1)`
+and $`\mu` divides every $`c : R` whose iterates $`\varphi_R^{\circ n}(c)` all lie in $`F(1)`, then
+any $`y : S` with $`\varphi_S^{\circ n}(y) \in F(-a)` for all $`n` satisfies
+$`\nu^a \cdot y \in \operatorname{range}(\operatorname{algebraMap}(R, S))` whenever $`\mu \mid \nu`.
 
 ## Main results
 
-* `IsLocalization.Away.exists_algebraMap_eq_pow_smul_of_mem_filtration`,
-  `IsLocalization.Away.exists_algebraMap_eq_and_fixed_of_mem_filtration`: bounded-pole denominator
-  cancellation and `φS`-fixed descent along a multiplicative `ℤ`-filtration.
-* `IsLocalization.Away.exists_algebraMap_eq_pow_smul_of_mem_span_zpow`,
-  `IsLocalization.Away.exists_algebraMap_eq_and_fixed_of_mem_range`: specializations to
-  `D ∙ (t ^ k : K)`.
-* `IsLocalization.Away.exists_algebraMap_eq_of_pow_mul_mem_range_fixed`: fixed-point descent from
-  `R` to an away localization `K₀` of `A₀` via an intermediate ring `A`.
+* {forward}`IsLocalization.Away.exists_algebraMap_eq_pow_smul_of_mem_filtration`,
+  {forward}`IsLocalization.Away.exists_algebraMap_eq_and_fixed_of_mem_filtration`: bounded-pole
+  denominator cancellation and $`\varphi_S`-fixed descent along a multiplicative
+  $`\mathbb{Z}`-filtration.
+* {forward}`IsLocalization.Away.exists_algebraMap_eq_pow_smul_of_mem_span_zpow`,
+  {forward}`IsLocalization.Away.exists_algebraMap_eq_and_fixed_of_mem_range`: specializations to
+  $`D \cdot (t^k : K)`.
+* {forward}`IsLocalization.Away.exists_algebraMap_eq_of_pow_mul_mem_range_fixed`: fixed-point
+  descent from $`R` to an away localization $`K_0` of $`A_0` via an intermediate ring $`A`.
 
 ## Attribution
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicHodge/Crystalline/FixedRatios.lean` (`New.Period.pow_smul_mem_range_BPlus` and
-`New.Period.Bmax.exists_padic_eq_of_frobEnd_fixed`).
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicHodge/Crystalline/FixedRatios.lean][FixedRatios] (the source's lemma on
+power multiples lying in the range of BPlus and the source's descent lemma for Frobenius-fixed
+elements of Bmax).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[FixedRatios]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Crystalline/FixedRatios.lean
 -/
 
 public section
@@ -52,8 +62,9 @@ variable {R S K : Type*} [CommSemiring R] [CommSemiring S] [CommSemiring K]
   (hμ_dvd : ∀ c : R, (∀ n : ℕ, algebraMap R K (φR^[n] c) ∈ F 1) → μ ∣ c)
 
 include hφ hF_mul hμ_mem hμ_dvd in
-/-- **Bounded-pole denominator cancellation along a multiplicative `ℤ`-filtration.** Any `y : S`
-with `φS^[n] y ∈ F (-a)` for all `n` satisfies `ν ^ a • y ∈ range (algebraMap R S)` for `μ ∣ ν`. -/
+/-- *Bounded-pole denominator cancellation along a multiplicative $`\mathbb{Z}`-filtration.* Any
+$`y : S` with $`\varphi_S^{\circ n}(y) \in F(-a)` for all $`n` satisfies
+$`\nu^a \cdot y \in \operatorname{range}(\operatorname{algebraMap}(R, S))` for $`\mu \mid \nu`. -/
 theorem exists_algebraMap_eq_pow_smul_of_mem_filtration {y : S} {a : ℕ} {ν : R} (hν : μ ∣ ν)
     (hy : ∀ n : ℕ, algebraMap S K (φS^[n] y) ∈ F (-(a : ℤ))) :
     ∃ c : R, algebraMap R S c = ν ^ a • y := by
@@ -83,8 +94,9 @@ theorem exists_algebraMap_eq_pow_smul_of_mem_filtration {y : S} {a : ℕ} {ν : 
     rw [← map_mul, ← hc]; ring
 
 include hφ hF_mul hμ_mem hμ_dvd in
-/-- **Fixed-point descent along a multiplicative `ℤ`-filtration.** When `algebraMap R S` is
-injective, any `φS`-fixed element of `S` lying in `F 0` descends to a `φR`-fixed element of `R`. -/
+/-- *Fixed-point descent along a multiplicative $`\mathbb{Z}`-filtration.* When
+{lean}`algebraMap R S` is injective, any {lean}`φS`-fixed element of {lean}`S` lying in {lean}`F 0`
+descends to a {lean}`φR`-fixed element of {lean}`R`. -/
 theorem exists_algebraMap_eq_and_fixed_of_mem_filtration
     (hinj : Function.Injective (algebraMap R S))
     {y : S} (hfix : φS y = y) (hy : algebraMap S K y ∈ F 0) :
@@ -107,8 +119,8 @@ variable {R S D K : Type*} [CommSemiring R] [CommSemiring S] [CommSemiring D] [C
   (hμ_dvd : ∀ c : R, (∀ n : ℕ, algebraMap R K (φR^[n] c) ∈ D ∙ (t : K)) → μ ∣ c)
 
 include hφ hμ_mem hμ_dvd in
-/-- **Bounded-pole denominator cancellation for a principal `zpow`-filtration.** Specialization to
-the filtration `k ↦ D ∙ (t ^ k : K)` defined by a unit `t : Kˣ`. -/
+/-- *Bounded-pole denominator cancellation for a principal {name}`ZPow.zpow`-filtration.*
+Specialization to the filtration $`k \mapsto D \cdot (t^k : K)` defined by a unit $`t : K^x`. -/
 theorem exists_algebraMap_eq_pow_smul_of_mem_span_zpow {y : S} {a : ℕ} {ν : R} (hν : μ ∣ ν)
     (hy : ∀ n : ℕ, algebraMap S K (φS^[n] y) ∈ D ∙ ((t ^ (-(a : ℤ)) : Kˣ) : K)) :
     ∃ c : R, algebraMap R S c = ν ^ a • y := by
@@ -123,8 +135,9 @@ theorem exists_algebraMap_eq_pow_smul_of_mem_span_zpow {y : S} {a : ℕ} {ν : R
     (fun c hc ↦ hμ_dvd c fun n ↦ by simpa [F] using hc n) hν hy
 
 include hφ hμ_mem hμ_dvd in
-/-- **Fixed-point descent for a principal `zpow`-filtration.** When `algebraMap R S` is injective,
-any `φS`-fixed element of `S` landing in `D` descends to a `φR`-fixed element of `R`. -/
+/-- *Fixed-point descent for a principal {name}`ZPow.zpow`-filtration.* When {lean}`algebraMap R S`
+is injective, any {lean}`φS`-fixed element of {lean}`S` landing in {lean}`D` descends to a
+{lean}`φR`-fixed element of {lean}`R`. -/
 theorem exists_algebraMap_eq_and_fixed_of_mem_range (hinj : Function.Injective (algebraMap R S))
     {y : S} (hfix : φS y = y) {x : D} (hx : algebraMap S K y = algebraMap D K x) :
     ∃ c : R, algebraMap R S c = y ∧ φR c = c := by
@@ -143,10 +156,11 @@ variable {A₀ K₀ A R : Type*} [CommSemiring A₀] [CommSemiring K₀] [CommSe
   [Algebra A₀ K₀] [Algebra A₀ A] [Algebra A₀ R] [Algebra A R] [Algebra K₀ R]
   [IsScalarTower A₀ A R] [IsScalarTower A₀ K₀ R]
 
-/-- **Fixed-point localization descent.** If `K₀` is a localization of `A₀` away from `p`, `φA` and
-`φR` are compatible with `algebraMap A R` injective and `φR` fixing `p`, and every `φA`-fixed
-element of `A` lies in `A₀`, then any `φR`-fixed `c : R` with `p ^ m * c` lifting to `A` lies in
-the image of `K₀`. -/
+/-- *Fixed-point localization descent.* If {lean}`K₀` is a localization of {lean}`A₀` away from
+{lean}`p`, {lean}`φA` and {lean}`φR` are compatible with {lean}`algebraMap A R` injective and
+{lean}`φR` fixing {lean}`p`, and every {lean}`φA`-fixed element of {lean}`A` lies in {lean}`A₀`,
+then any {lean}`φR`-fixed $`c : R` with $`p^m \cdot c` lifting to {lean}`A` lies in the image of
+{lean}`K₀`. -/
 theorem exists_algebraMap_eq_of_pow_mul_mem_range_fixed
     (p : A₀) [IsLocalization.Away p K₀] {φA : A →+* A} {φR : R →+* R}
     (hφ : ∀ a : A, φR (algebraMap A R a) = algebraMap A R (φA a))

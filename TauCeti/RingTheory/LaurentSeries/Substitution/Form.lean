@@ -9,66 +9,77 @@ public import TauCeti.RingTheory.LaurentSeries.Substitution.Coordinate
 public import TauCeti.RingTheory.PowerSeries.Coordinate.Infinitesimal
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Ring.SquareZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Coordinate changes acting on `n`-forms on the punctured formal disc
+# Coordinate changes acting on $`n`-forms on the punctured formal disc
 
-Let `R` be a commutative ring and `n` an integer. An `n`-form on the punctured formal disc over `R`
-is an expression `f (dX) ^ n` with `f ∈ R⸨X⸩`; the `n`-forms are a free `R⸨X⸩`-module of rank one
-with generator `(dX) ^ n`, and we identify `f (dX) ^ n` with `f`. For `n = 0` these are functions,
-for `n = 1` differentials and for `n = -1` vector fields. A formal coordinate `φ` (a series
-`u X + ⋯` with `u` a unit) pulls an `n`-form back to
+Let $`R` be a commutative ring and $`n` an integer. An $`n`-form on the punctured formal disc over
+$`R` is an expression $`f \, (dX)^n` with $`f \in R(\!(X)\!)`; the $`n`-forms are a free
+$`R(\!(X)\!)`-module of rank one with generator $`(dX)^n`, and we identify $`f \, (dX)^n` with $`f`.
+For $`n = 0` these are functions, for $`n = 1` differentials and for $`n = -1` vector fields. A
+formal coordinate $`\varphi` (a series $`u X + \cdots` with $`u` a unit) pulls an $`n`-form back to
 
-`f (dX) ^ n ↦ f (φ) (dφ) ^ n = f (φ) (φ') ^ n (dX) ^ n`.
+$`f \, (dX)^n \mapsto f(\varphi) \, (d\varphi)^n = f(\varphi) \, (\varphi')^n \, (dX)^n`.
 
-The derivative `φ'` is a unit of `R⟦X⟧`, since its constant coefficient is `u`, so this makes
-sense for every integer `n` (`TauCeti.LaurentSeries.substFormEquiv n φ`). By the chain rule
-`(φ ∘ ψ)' = φ' (ψ) ψ'` the pullbacks compose contravariantly, like the substitution
-automorphisms themselves: the pullback along `φ ∘ ψ` is the pullback along `φ` followed by the
-pullback along `ψ`, a right action of the coordinate group. The pullback is semilinear over the
-substitution `f ↦ f (φ)`, and the product of an `m`-form and an `n`-form, an `(m + n)`-form, is
-compatible with pullback. For `n = 1` the residue of the pullback is that of the form,
-`TauCeti.LaurentSeries.coeff_neg_one_substAlgEquiv_mul_derivative`.
+The derivative $`\varphi'` is a unit of $`R[\![X]\!]`, since its constant coefficient is $`u`, so
+this makes sense for every integer $`n` ({forward}`TauCeti.LaurentSeries.substFormEquiv` applied to
+$`n` and $`\varphi`). By the chain rule
+$`(\varphi \circ \psi)' = \varphi' (\psi) \psi'` the pullbacks compose contravariantly, like the
+substitution automorphisms themselves: the pullback along $`\varphi \circ \psi` is the pullback
+along $`\varphi` followed by the pullback along $`\psi`, a right action of the coordinate group. The
+pullback is semilinear over the substitution $`f \mapsto f (\varphi)`, and the product of an
+$`m`-form and an $`n`-form, an $`(m + n)`-form, is compatible with pullback. For $`n = 1` the
+residue of the pullback is that of the form,
+{name}`TauCeti.LaurentSeries.coeff_neg_one_substAlgEquiv_mul_derivative`.
 
-Infinitesimally, a vector field `a ∂_X` acts on `n`-forms, and more generally on `c`-forms for any
-weight `c ∈ R`, by the Lie derivative
+Infinitesimally, a vector field $`a \, \partial_X` acts on $`n`-forms, and more generally on
+$`c`-forms for any weight $`c \in R`, by the Lie derivative
 
-`L_a (f (dX) ^ c) = (a f' + c a' f) (dX) ^ c`
+$`L_a(f \, (dX)^c) = (a f' + c a' f) \, (dX)^c`
 
-(`TauCeti.LaurentSeries.lieDerivForm c a`). These operators represent the Lie algebra of vector
-fields: `[L_a, L_b] = L_(a b' - b a')`, the bracket `[a ∂_X, b ∂_X] = (a b' - b a') ∂_X` of
-`LaurentSeries.lie_smul_laurentSeriesDerivation`. The Lie derivative is the first-order part of
-the pullback along an infinitesimal coordinate change: if `e ^ 2 = 0` and `X + e a` is a formal
-coordinate, its pullback on `n`-forms is `f ↦ f + e L_a f`
-(`TauCeti.LaurentSeries.substFormEquiv_infinitesimal_apply`).
+({forward}`TauCeti.LaurentSeries.lieDerivForm` applied to $`c` and $`a`). These operators represent
+the Lie algebra of vector fields: $`[L_a, L_b] = L_{a b' - b a'}`, the bracket
+$`[a \, \partial_X, b \, \partial_X] = (a b' - b a') \, \partial_X` of
+{name}`LaurentSeries.lie_smul_laurentSeriesDerivation`. The Lie derivative is the first-order part
+of the pullback along an infinitesimal coordinate change: if $`e^2 = 0` and $`X + e a` is a formal
+coordinate, its pullback on $`n`-forms is $`f \mapsto f + e L_a f`
+({forward}`TauCeti.LaurentSeries.substFormEquiv_infinitesimal_apply`).
 
 ## Main definitions
 
-* `TauCeti.FormalCoordinate.derivativeUnit φ`: the derivative `φ'`, as a unit of `R⸨X⸩`.
-* `TauCeti.LaurentSeries.substFormEquiv n φ`: the pullback `f ↦ f (φ) (φ') ^ n` of `n`-forms.
-* `TauCeti.LaurentSeries.substFormEquivHom n`: `φ ↦ substFormEquiv n φ` as a homomorphism to the
-  opposite of the group of `R`-linear automorphisms of `R⸨X⸩`.
-* `TauCeti.LaurentSeries.lieDerivForm c a`: the Lie derivative `f ↦ a f' + c a' f` of `c`-forms
-  along the vector field `a ∂_X`.
+* {forward}`TauCeti.FormalCoordinate.derivativeUnit` applied to $`\varphi`: the derivative
+  $`\varphi'`, as a unit of $`R(\!(X)\!)`.
+* {forward}`TauCeti.LaurentSeries.substFormEquiv` applied to $`n` and $`\varphi`: the pullback
+  $`f \mapsto f (\varphi) (\varphi')^n` of $`n`-forms.
+* {forward}`TauCeti.LaurentSeries.substFormEquivHom` applied to $`n`:
+  $`\varphi \mapsto \operatorname{substFormEquiv}(n, \varphi)` as a homomorphism to the opposite of
+  the group of $`R`-linear automorphisms of $`R(\!(X)\!)`.
+* {forward}`TauCeti.LaurentSeries.lieDerivForm` applied to $`c` and $`a`: the Lie derivative
+  $`f \mapsto a f' + c a' f` of $`c`-forms along the vector field $`a \, \partial_X`.
 
 ## Main results
 
-* `TauCeti.FormalCoordinate.derivativeUnit_mul`: the chain rule `(φ ∘ ψ)' = φ' (ψ) ψ'`.
-* `TauCeti.LaurentSeries.substFormEquiv_mul`: the pullback along `φ ∘ ψ` is the pullback along `φ`
-  followed by the pullback along `ψ`.
-* `TauCeti.LaurentSeries.substFormEquiv_add_apply_mul`: compatibility with products of forms,
-  and its case `TauCeti.LaurentSeries.substFormEquiv_apply_mul`, semilinearity over `f ↦ f (φ)`.
-* `TauCeti.LaurentSeries.mapRingHom_substFormEquiv`: naturality in the coefficient ring.
-* `TauCeti.LaurentSeries.lieDerivForm_commutator`: `[L_a, L_b] = L_(a b' - b a')`.
-* `TauCeti.LaurentSeries.substAlgEquiv_infinitesimal_apply`: the substitution `X ↦ X + e a` acts on
-  Laurent series by `f ↦ f + e a f'`.
-* `TauCeti.LaurentSeries.substFormEquiv_infinitesimal_apply`: the pullback of `n`-forms along
-  `X + e a` is `f ↦ f + e (a f' + n a' f)`.
+* {forward}`TauCeti.FormalCoordinate.derivativeUnit_mul`: the chain rule
+  $`(\varphi \circ \psi)' = \varphi' (\psi) \psi'`.
+* {forward}`TauCeti.LaurentSeries.substFormEquiv_mul`: the pullback along $`\varphi \circ \psi` is
+  the pullback along $`\varphi` followed by the pullback along $`\psi`.
+* {forward}`TauCeti.LaurentSeries.substFormEquiv_add_apply_mul`: compatibility with products of
+  forms, and its case {forward}`TauCeti.LaurentSeries.substFormEquiv_apply_mul`, semilinearity over
+  $`f \mapsto f (\varphi)`.
+* {forward}`TauCeti.LaurentSeries.mapRingHom_substFormEquiv`: naturality in the coefficient ring.
+* {forward}`TauCeti.LaurentSeries.lieDerivForm_commutator`: $`[L_a, L_b] = L_{a b' - b a'}`.
+* {forward}`TauCeti.LaurentSeries.substAlgEquiv_infinitesimal_apply`: the substitution
+  $`X \mapsto X + e a` acts on Laurent series by $`f \mapsto f + e a f'`.
+* {forward}`TauCeti.LaurentSeries.substFormEquiv_infinitesimal_apply`: the pullback of $`n`-forms
+  along $`X + e a` is $`f \mapsto f + e \, (a f' + n a' f)`.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §3.5.7, for the action of formal
-  coordinate changes and of vector fields on `λ`-forms on the formal disc.
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §3.5.7, for the action of formal
+  coordinate changes and of vector fields on $`\lambda`-forms on the formal disc.
 -/
 
 public section
@@ -92,8 +103,8 @@ theorem isUnit_derivative_coe_toPowerSeries (φ : FormalCoordinate R) :
     PowerSeries.coeff_derivative]
   simpa using φ.isUnit_coeff_one
 
-/-- The derivative `φ'` of a formal coordinate `φ`, as a unit of `R⸨X⸩`. The pullback of
-`(dX) ^ n` along `φ` is `(φ') ^ n (dX) ^ n`. -/
+/-- The derivative $`\varphi'` of a formal coordinate {lean}`φ`, as a unit of {lean}`R⸨X⸩`. The
+pullback of $`(dX)^n` along {lean}`φ` is $`(\varphi')^n \, (dX)^n`. -/
 noncomputable def derivativeUnit (φ : FormalCoordinate R) : R⸨X⸩ˣ :=
   φ.isUnit_derivative_coe_toPowerSeries.unit
 
@@ -102,15 +113,15 @@ theorem val_derivativeUnit (φ : FormalCoordinate R) :
     (φ.derivativeUnit : R⸨X⸩) = _root_.LaurentSeries.derivative R (φ.toPowerSeries : R⸨X⸩) :=
   φ.isUnit_derivative_coe_toPowerSeries.unit_spec
 
-/-- The derivative of the identity coordinate `X` is `1`. -/
+/-- The derivative of the identity coordinate {name}`X` is $`1`. -/
 @[simp]
 theorem derivativeUnit_one : (1 : FormalCoordinate R).derivativeUnit = 1 :=
   Units.ext <| by
     rw [val_derivativeUnit, toPowerSeries_one, ← PowerSeries.coe_derivative, derivative_X,
       PowerSeries.coe_one, Units.val_one]
 
-/-- **The chain rule for formal coordinates.** The derivative of `φ ∘ ψ = φ * ψ` is
-`φ' (ψ) ψ'`. -/
+/-- *The chain rule for formal coordinates.* The derivative of
+$`\varphi \circ \psi = \varphi \cdot \psi` is $`\varphi' (\psi) \psi'`. -/
 theorem derivativeUnit_mul (φ ψ : FormalCoordinate R) :
     (φ * ψ).derivativeUnit =
       Units.map (LaurentSeries.substAlgEquiv ψ : R⸨X⸩ →* R⸨X⸩) φ.derivativeUnit *
@@ -135,9 +146,10 @@ namespace LaurentSeries
 
 variable {R : Type*} [CommRing R]
 
-/-! ### The pullback of `n`-forms -/
+/-! ### The pullback of $`n`-forms -/
 
-/-- The pullback `f (dX) ^ n ↦ f (φ) (φ') ^ n (dX) ^ n` of `n`-forms, as a function. -/
+/-- The pullback $`f \, (dX)^n \mapsto f(\varphi) \, (\varphi')^n \, (dX)^n` of {lean}`n`-forms, as
+a function. -/
 private noncomputable def substForm (n : ℤ) (φ : FormalCoordinate R) (f : R⸨X⸩) : R⸨X⸩ :=
   substAlgEquiv φ f * ((φ.derivativeUnit ^ n : R⸨X⸩ˣ) : R⸨X⸩)
 
@@ -149,10 +161,12 @@ private theorem substForm_mul (n : ℤ) (φ ψ : FormalCoordinate R) (f : R⸨X�
 private theorem substForm_one (n : ℤ) (f : R⸨X⸩) : substForm n 1 f = f := by
   simp [substForm]
 
-/-- The pullback `f (dX) ^ n ↦ f (φ) (dφ) ^ n = f (φ) (φ') ^ n (dX) ^ n` of `n`-forms along a
-formal coordinate `φ`, where an `n`-form `f (dX) ^ n` is identified with `f ∈ R⸨X⸩`. For `n = 0`
-it is the substitution automorphism `f ↦ f (φ)`, and for `n = 1` the pullback `f dX ↦ f (φ) dφ`
-of differentials. -/
+/-- The pullback
+$`f \, (dX)^n \mapsto f(\varphi) \, (d\varphi)^n = f(\varphi) \, (\varphi')^n \, (dX)^n` of
+{lean}`n`-forms along a formal coordinate {lean}`φ`, where an {lean}`n`-form $`f \, (dX)^n` is
+identified with $`f \in R(\!(X)\!)`. For $`n = 0` it is the substitution automorphism
+$`f \mapsto f (\varphi)`, and for $`n = 1` the pullback $`f \, dX \mapsto f(\varphi) \, d\varphi` of
+differentials. -/
 noncomputable def substFormEquiv (n : ℤ) (φ : FormalCoordinate R) : R⸨X⸩ ≃ₗ[R] R⸨X⸩ where
   toFun := substForm n φ
   invFun := substForm n φ⁻¹
@@ -161,46 +175,49 @@ noncomputable def substFormEquiv (n : ℤ) (φ : FormalCoordinate R) : R⸨X⸩ 
   left_inv f := by rw [← substForm_mul, mul_inv_cancel, substForm_one]
   right_inv f := by rw [← substForm_mul, inv_mul_cancel, substForm_one]
 
-/-- The pullback of `f (dX) ^ n` along `φ` is `f (φ) (φ') ^ n (dX) ^ n`. -/
+/-- The pullback of $`f \, (dX)^n` along {lean}`φ` is $`f(\varphi) \, (\varphi')^n \, (dX)^n`. -/
 theorem substFormEquiv_apply (n : ℤ) (φ : FormalCoordinate R) (f : R⸨X⸩) :
     substFormEquiv n φ f = substAlgEquiv φ f * ((φ.derivativeUnit ^ n : R⸨X⸩ˣ) : R⸨X⸩) :=
   (rfl)
 
-/-- On functions, the `0`-forms, the pullback is the substitution `f ↦ f (φ)`. -/
+/-- On functions, the $`0`-forms, the pullback is the substitution $`f \mapsto f (\varphi)`. -/
 @[simp]
 theorem substFormEquiv_zero_apply (φ : FormalCoordinate R) (f : R⸨X⸩) :
     substFormEquiv 0 φ f = substAlgEquiv φ f := by
   simp [substFormEquiv_apply]
 
-/-- On differentials, the `1`-forms, the pullback is `f dX ↦ f (φ) dφ = f (φ) φ' dX`. -/
+/-- On differentials, the $`1`-forms, the pullback is
+$`f \, dX \mapsto f(\varphi) \, d\varphi = f(\varphi) \, \varphi' \, dX`. -/
 @[simp]
 theorem substFormEquiv_one_apply (φ : FormalCoordinate R) (f : R⸨X⸩) :
     substFormEquiv 1 φ f =
       substAlgEquiv φ f * _root_.LaurentSeries.derivative R (φ.toPowerSeries : R⸨X⸩) := by
   simp [substFormEquiv_apply]
 
-/-- Pulling back along the identity coordinate `X` is the identity. -/
+/-- Pulling back along the identity coordinate {name}`X` is the identity. -/
 @[simp]
 theorem substFormEquiv_one (n : ℤ) : substFormEquiv n (1 : FormalCoordinate R) = .refl R R⸨X⸩ :=
   LinearEquiv.ext <| substForm_one n
 
-/-- **Pullbacks of `n`-forms compose contravariantly.** The pullback along `φ ∘ ψ = φ * ψ` is the
-pullback along `φ` followed by the pullback along `ψ`: coordinate pullback of `n`-forms is a right
-action of the coordinate group. -/
+/-- *Pullbacks of {lean}`n`-forms compose contravariantly.* The pullback along
+$`\varphi \circ \psi = \varphi \cdot \psi` is the pullback along {lean}`φ` followed by the pullback
+along {lean}`ψ`: coordinate pullback of {lean}`n`-forms is a right action of the coordinate group.
+-/
 @[simp]
 theorem substFormEquiv_mul (n : ℤ) (φ ψ : FormalCoordinate R) :
     substFormEquiv n (φ * ψ) = (substFormEquiv n φ).trans (substFormEquiv n ψ) :=
   LinearEquiv.ext <| substForm_mul n φ ψ
 
-/-- The inverse of the pullback along `φ` is the pullback along the compositional inverse `φ⁻¹`. -/
+/-- The inverse of the pullback along {lean}`φ` is the pullback along the compositional inverse
+$`\varphi^{-1}`. -/
 @[simp]
 theorem substFormEquiv_symm (n : ℤ) (φ : FormalCoordinate R) :
     (substFormEquiv n φ).symm = substFormEquiv n φ⁻¹ :=
   LinearEquiv.ext fun _ ↦ (rfl)
 
-/-- The map `φ ↦ substFormEquiv n φ` from formal coordinates to the opposite of the group of
-`R`-linear automorphisms of `R⸨X⸩`. It is a homomorphism because pullbacks compose
-contravariantly. -/
+/-- The map $`\varphi \mapsto \operatorname{substFormEquiv}(n, \varphi)` from formal coordinates to
+the opposite of the group of {lean}`R`-linear automorphisms of {lean}`R⸨X⸩`. It is a homomorphism
+because pullbacks compose contravariantly. -/
 noncomputable def substFormEquivHom (n : ℤ) : FormalCoordinate R →* (R⸨X⸩ ≃ₗ[R] R⸨X⸩)ᵐᵒᵖ where
   toFun φ := .op (substFormEquiv n φ)
   map_one' := by rw [substFormEquiv_one, ← LinearEquiv.one_eq_refl, MulOpposite.op_one]
@@ -212,21 +229,24 @@ theorem substFormEquivHom_apply (n : ℤ) (φ : FormalCoordinate R) :
     substFormEquivHom n φ = .op (substFormEquiv n φ) :=
   (rfl)
 
-/-- The pullback is compatible with products of forms: the product of an `m`-form `f` and an
-`n`-form `g` is an `(m + n)`-form, whose pullback is the product of the pullbacks. -/
+/-- The pullback is compatible with products of forms: the product of an {lean}`m`-form {lean}`f`
+and an {lean}`n`-form {lean}`g` is an $`(m + n)`-form, whose pullback is the product of the
+pullbacks. -/
 theorem substFormEquiv_add_apply_mul (m n : ℤ) (φ : FormalCoordinate R) (f g : R⸨X⸩) :
     substFormEquiv (m + n) φ (f * g) = substFormEquiv m φ f * substFormEquiv n φ g := by
   simp only [substFormEquiv_apply, map_mul, zpow_add, Units.val_mul]
   ring
 
-/-- The pullback of `n`-forms is semilinear over the substitution `f ↦ f (φ)`: the pullback of
-the product of a function `g` and an `n`-form `f` is `g (φ)` times the pullback of `f`. -/
+/-- The pullback of {lean}`n`-forms is semilinear over the substitution $`f \mapsto f (\varphi)`:
+the pullback of the product of a function {lean}`g` and an {lean}`n`-form {lean}`f` is
+$`g (\varphi)` times the pullback of {lean}`f`. -/
 theorem substFormEquiv_apply_mul (n : ℤ) (φ : FormalCoordinate R) (g f : R⸨X⸩) :
     substFormEquiv n φ (g * f) = substAlgEquiv φ g * substFormEquiv n φ f := by
   simpa using substFormEquiv_add_apply_mul 0 n φ g f
 
-/-- Pullbacks of `n`-forms are natural in the coefficient ring: applying a ring homomorphism
-`σ : R →+* S` to the coefficients intertwines the pullbacks along `φ` and along its base change. -/
+/-- Pullbacks of {lean}`n`-forms are natural in the coefficient ring: applying a ring homomorphism
+{lean}`σ : R →+* S` to the coefficients intertwines the pullbacks along {lean}`φ` and along its base
+change. -/
 theorem mapRingHom_substFormEquiv {S : Type*} [CommRing S] (σ : R →+* S) (n : ℤ)
     (φ : FormalCoordinate R) (f : R⸨X⸩) :
     mapRingHom σ (substFormEquiv n φ f) =
@@ -234,13 +254,13 @@ theorem mapRingHom_substFormEquiv {S : Type*} [CommRing S] (σ : R →+* S) (n :
   rw [substFormEquiv_apply, substFormEquiv_apply, map_mul, mapRingHom_substAlgEquiv,
     ← FormalCoordinate.map_derivativeUnit, ← map_zpow, Units.coe_map, RingHom.coe_toMonoidHom]
 
-/-! ### The Lie derivative of `c`-forms -/
+/-! ### The Lie derivative of $`c`-forms -/
 
-/-- The Lie derivative `L_a (f (dX) ^ c) = (a f' + c a' f) (dX) ^ c` of `c`-forms along the
-vector field `a ∂_X`, for a weight `c ∈ R`. For an integer weight `n` and a power series `a`
-with `e * a (0) = 0`, where `e ^ 2 = 0`, it is the first-order part of the pullback of `n`-forms
-along the infinitesimal coordinate change `X ↦ X + e a`
-(`TauCeti.LaurentSeries.substFormEquiv_infinitesimal_apply`). -/
+/-- The Lie derivative $`L_a(f \, (dX)^c) = (a f' + c a' f) \, (dX)^c` of {lean}`c`-forms along the
+vector field $`a \, \partial_X`, for a weight $`c \in R`. For an integer weight $`n` and a power
+series {lean}`a` with $`e \cdot a(0) = 0`, where $`e^2 = 0`, it is the first-order part of the
+pullback of $`n`-forms along the infinitesimal coordinate change $`X \mapsto X + e a`
+({forward}`TauCeti.LaurentSeries.substFormEquiv_infinitesimal_apply`). -/
 noncomputable def lieDerivForm (c : R) (a : R⸨X⸩) : R⸨X⸩ →ₗ[R] R⸨X⸩ where
   toFun f := a * _root_.LaurentSeries.derivative R f +
     HahnSeries.C c * (_root_.LaurentSeries.derivative R a * f)
@@ -254,9 +274,10 @@ theorem lieDerivForm_apply (c : R) (a f : R⸨X⸩) :
       HahnSeries.C c * (_root_.LaurentSeries.derivative R a * f) :=
   (rfl)
 
-/-- **The Lie derivatives of `c`-forms represent the vector fields.** For every weight `c`,
-`[L_a, L_b] = L_(a b' - b a')`, where `[a ∂_X, b ∂_X] = (a b' - b a') ∂_X` is the bracket of vector
-fields (`LaurentSeries.lie_smul_laurentSeriesDerivation`). -/
+/-- *The Lie derivatives of {lean}`c`-forms represent the vector fields.* For every weight
+{lean}`c`, $`[L_a, L_b] = L_{a b' - b a'}`, where
+$`[a \, \partial_X, b \, \partial_X] = (a b' - b a') \, \partial_X` is the bracket of vector fields
+({name}`LaurentSeries.lie_smul_laurentSeriesDerivation`). -/
 theorem lieDerivForm_commutator (c : R) (a b f : R⸨X⸩) :
     lieDerivForm c a (lieDerivForm c b f) - lieDerivForm c b (lieDerivForm c a f) =
       lieDerivForm c (a * _root_.LaurentSeries.derivative R b -
@@ -275,8 +296,8 @@ section Infinitesimal
 
 variable {e : R}
 
-/-- If `e ^ 2 = 0`, then `g ↦ g + e a g'` is a ring endomorphism of `R⸨X⸩`: the cross term
-`e ^ 2 a ^ 2 g' h'` of the Leibniz rule vanishes. -/
+/-- If $`e^2 = 0`, then $`g \mapsto g + e a g'` is a ring endomorphism of {lean}`R⸨X⸩`: the cross
+term $`e^2 a^2 g' h'` of the Leibniz rule vanishes. -/
 private noncomputable def infinitesimalRingHom (he : e ^ 2 = 0) (a : R⸨X⸩) : R⸨X⸩ →+* R⸨X⸩ where
   toFun g := g + HahnSeries.C e * (a * _root_.LaurentSeries.derivative R g)
   map_one' := by
@@ -293,9 +314,9 @@ private theorem infinitesimalRingHom_apply (he : e ^ 2 = 0) (a g : R⸨X⸩) :
       g + HahnSeries.C e * (a * _root_.LaurentSeries.derivative R g) :=
   (rfl)
 
-/-- **The infinitesimal substitution on Laurent series.** If `e ^ 2 = 0` and `X + e a` is a formal
-coordinate, its substitution automorphism of `R⸨X⸩` is `f ↦ f + e a f'`, as on power series
-(`TauCeti.infinitesimalSubstAlgEquiv_apply`). -/
+/-- *The infinitesimal substitution on Laurent series.* If $`e^2 = 0` and $`X + e a` is a formal
+coordinate, its substitution automorphism of {lean}`R⸨X⸩` is $`f \mapsto f + e a f'`, as on power
+series ({name}`TauCeti.infinitesimalSubstAlgEquiv_apply`). -/
 @[simp]
 theorem substAlgEquiv_infinitesimal_apply (he : e ^ 2 = 0) {a : R⟦X⟧} (ha : e * constantCoeff a = 0)
     (f : R⸨X⸩) :
@@ -308,7 +329,7 @@ theorem substAlgEquiv_infinitesimal_apply (he : e ^ 2 = 0) {a : R⟦X⟧} (ha : 
         smul_eq_C_mul]
   exact congr($h f).trans (infinitesimalRingHom_apply he _ f)
 
-/-- The derivative of the infinitesimal coordinate `X + e a` is `1 + e a'`. -/
+/-- The derivative of the infinitesimal coordinate $`X + e a` is $`1 + e a'`. -/
 theorem val_derivativeUnit_infinitesimal (he : e ^ 2 = 0) {a : R⟦X⟧}
     (ha : e * constantCoeff a = 0) :
     ((FormalCoordinate.infinitesimal e he a ha).derivativeUnit : R⸨X⸩) =
@@ -317,9 +338,10 @@ theorem val_derivativeUnit_infinitesimal (he : e ^ 2 = 0) {a : R⟦X⟧}
     ← PowerSeries.coe_derivative]
   simp [smul_eq_C_mul]
 
-/-- **The infinitesimal action of vector fields on `n`-forms.** If `e ^ 2 = 0` and `X + e a` is a
-formal coordinate, the pullback of `n`-forms along it is `f ↦ f + e (a f' + n a' f)`: the first
-order part of the pullback along `X ↦ X + e a` is the Lie derivative along `a ∂_X`. -/
+/-- *The infinitesimal action of vector fields on {lean}`n`-forms.* If $`e^2 = 0` and $`X + e a` is
+a formal coordinate, the pullback of {lean}`n`-forms along it is
+$`f \mapsto f + e \, (a f' + n a' f)`: the first order part of the pullback along
+$`X \mapsto X + e a` is the Lie derivative along $`a \, \partial_X`. -/
 @[simp]
 theorem substFormEquiv_infinitesimal_apply (he : e ^ 2 = 0) {a : R⟦X⟧}
     (ha : e * constantCoeff a = 0) (n : ℤ) (f : R⸨X⸩) :

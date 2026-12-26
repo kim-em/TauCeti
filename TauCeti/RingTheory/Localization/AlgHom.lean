@@ -6,28 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Localization.Away.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebra homomorphisms out of a localization
 
-Let `B` be a localization of a commutative `k`-algebra `A` at a submonoid `M`. Restriction along
-`A → B` identifies the `k`-algebra homomorphisms `B →ₐ[k] R` with those `A →ₐ[k] R` sending every
-element of `M` to a unit: it is injective by `IsLocalization.algHom_ext`, and this file computes
-its image. For a localization away from `f`, the image consists of the homomorphisms sending `f`
-to a unit. In the language of points, the `R`-points of the basic open `Spec A_f` of `Spec A` are
-the `R`-points of `Spec A` at which `f` takes a unit value. It also records the tower-composition
-law for `IsLocalization.liftAlgHom`.
+Let $`B` be a localization of a commutative $`k`-algebra $`A` at a submonoid $`M`. Restriction along
+$`A \to B` identifies the $`k`-algebra homomorphisms from $`B` to $`R` with those from $`A` to $`R`
+sending every element of $`M` to a unit: it is injective by {name}`IsLocalization.algHom_ext`, and
+this file computes its image. For a localization away from $`f`, the image consists of the
+homomorphisms sending $`f` to a unit. In the language of points, the $`R`-points of the basic open
+$`\operatorname{Spec} A_f` of $`\operatorname{Spec} A` are the $`R`-points of
+$`\operatorname{Spec} A` at which $`f` takes a unit value. It also records the tower-composition law
+for {name}`IsLocalization.liftAlgHom`.
 
 ## Main results
 
-* `IsLocalization.range_comp_toAlgHom`: the image of restriction along `A → B` for a localization
-  at `M` is `{x | ∀ m ∈ M, IsUnit (x m)}`.
-* `IsLocalization.Away.range_comp_toAlgHom`: for a localization away from `f`, the image is
-  `{x | IsUnit (x f)}`.
-* `IsLocalization.liftAlgHom_liftAlgHom`: lifting a homomorphism through a tower of localizations
-  `A → B → C` agrees with lifting directly from `A` to `C`.
-* `AlgHom.extendScalarsOfIsLocalizationEquiv`: scalar extension and restriction give a bijection
-  `(A →ₐ[R] B) ≃ (A →ₐ[S] B)` whenever `S` is a localization of `R` at a submonoid `M`.
+* {forward}`IsLocalization.range_comp_toAlgHom`: the image of restriction along $`A \to B` for a
+  localization at $`M` is $`\{x \mid \forall m \in M,\ \operatorname{IsUnit}(x(m))\}`.
+* {forward}`IsLocalization.Away.range_comp_toAlgHom`: for a localization away from $`f`, the image
+  is $`\{x \mid \operatorname{IsUnit}(x(f))\}`.
+* {forward}`IsLocalization.liftAlgHom_liftAlgHom`: lifting a homomorphism through a tower of
+  localizations $`A \to B \to C` agrees with lifting directly from $`A` to $`C`.
+* {forward}`AlgHom.extendScalarsOfIsLocalizationEquiv`: scalar extension and restriction give a
+  bijection from the $`R`-algebra homomorphisms $`A \to B` to the $`S`-algebra homomorphisms
+  $`A \to B` whenever $`S` is a localization of $`R` at a submonoid $`M`.
 -/
 
 public section
@@ -36,8 +41,8 @@ variable {k A B R : Type*} [CommSemiring k] [CommSemiring A] [Algebra k A]
   [CommSemiring B] [Algebra k B] [Algebra A B] [IsScalarTower k A B]
   [CommSemiring R] [Algebra k R]
 
-/-- A `k`-algebra homomorphism out of `A` extends to the localization `B` of `A` at `M` exactly
-when it sends every element of `M` to a unit. -/
+/-- A {lean}`k`-algebra homomorphism out of {lean}`A` extends to the localization {lean}`B` of
+{lean}`A` at {lean}`M` exactly when it sends every element of {lean}`M` to a unit. -/
 theorem IsLocalization.range_comp_toAlgHom (M : Submonoid A) [IsLocalization M B] :
     Set.range (fun x : B →ₐ[k] R ↦ x.comp (IsScalarTower.toAlgHom k A B)) =
       {x | ∀ m ∈ M, IsUnit (x m)} := by
@@ -49,8 +54,8 @@ theorem IsLocalization.range_comp_toAlgHom (M : Submonoid A) [IsLocalization M B
     exact ⟨IsLocalization.liftAlgHom (S := B) fun m : M ↦ hx m m.property,
       AlgHom.ext fun a ↦ IsLocalization.lift_eq _ a⟩
 
-/-- A `k`-algebra homomorphism out of `A` extends to the localization `B` of `A` away from `f`
-exactly when it sends `f` to a unit. -/
+/-- A {lean}`k`-algebra homomorphism out of {lean}`A` extends to the localization {lean}`B` of
+{lean}`A` away from {lean}`f` exactly when it sends {lean}`f` to a unit. -/
 theorem IsLocalization.Away.range_comp_toAlgHom (f : A) [IsLocalization.Away f B] :
     Set.range (fun x : B →ₐ[k] R ↦ x.comp (IsScalarTower.toAlgHom k A B)) =
       {x | IsUnit (x f)} := by
@@ -60,8 +65,8 @@ theorem IsLocalization.Away.range_comp_toAlgHom (f : A) [IsLocalization.Away f B
   rintro hx _ ⟨n, rfl⟩
   simpa only [map_pow] using hx.pow n
 
-/-- Lifting a `k`-algebra homomorphism through a tower of localizations `A → B → C` agrees
-with lifting directly from `A` to `C`. -/
+/-- Lifting a {lean}`k`-algebra homomorphism through a tower of localizations $`A \to B \to C`
+agrees with lifting directly from {lean}`A` to {lean}`C`. -/
 theorem IsLocalization.liftAlgHom_liftAlgHom {C : Type*} [CommSemiring C] [Algebra k C]
     [Algebra B C] [IsScalarTower k B C] [Algebra A C] [IsScalarTower k A C]
     [IsScalarTower A B C] {M : Submonoid A} {N : Submonoid B} {P : Submonoid A}
@@ -86,8 +91,8 @@ variable {R : Type*} [CommSemiring R] (M : Submonoid R) (S : Type*) [CommSemirin
   [Algebra R A] [Algebra S A] [IsScalarTower R S A]
   [Algebra R B] [Algebra S B] [IsScalarTower R S B]
 
-/-- Extending and restricting scalars along a localization `R → S` at a submonoid `M` gives a
-canonical equivalence `(A →ₐ[R] B) ≃ (A →ₐ[S] B)`. -/
+/-- Extending and restricting scalars along a localization $`R \to S` at a submonoid {lean}`M` gives
+a canonical equivalence {lean}`(A →ₐ[R] B) ≃ (A →ₐ[S] B)`. -/
 noncomputable def AlgHom.extendScalarsOfIsLocalizationEquiv : (A →ₐ[R] B) ≃ (A →ₐ[S] B) where
   toFun γ := γ.extendScalarsOfIsLocalization S M
   invFun f := f.restrictScalars R

@@ -7,45 +7,50 @@ module
 
 public import TauCeti.RingTheory.LaurentSeries.LaurentPolynomial
 public import TauCeti.RingTheory.LaurentSeries.Substitution.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The residue pairing on Laurent series
 
 For Laurent series over a commutative ring, this file packages the bilinear form
 
-`(f, g) ↦ Res(f dg) = (f * g').coeff (-1)`.
+$`(f, g) \mapsto \operatorname{Res}(f\,dg) = \operatorname{coeff}_{-1}(f \cdot g')`.
 
 The pairing is alternating, hence skew-symmetric, over every commutative ring: in the residue of
-`f df` the terms indexed by `Xⁱ` and `X⁻ⁱ` cancel in pairs, so no characteristic assumption is
-needed.  It satisfies the cyclic identity obtained by taking the residue of `d(fgh)`, and every
-vector field `h d/dX` is skew for it, since `Res(h f' dg) + Res(f d(h g'))` is the residue of
-`d(f h g')`.  Its value on monomials fixes the sign convention; more
-generally it is the finite sum `∑ n f₋ₙ gₙ` over the exponents allowed by the orders of `f` and
-`g`, and it vanishes on two power series.  Over a field it is continuous for the Laurent
-valuation topology.
+$`f\,df` the terms indexed by $`X^i` and $`X^{-i}` cancel in pairs, so no characteristic assumption
+is needed. It satisfies the cyclic identity obtained by taking the residue of $`d(fgh)`, and every
+vector field $`h\,d/dX` is skew for it, since
+$`\operatorname{Res}(h f'\,dg) + \operatorname{Res}(f\,d(h g'))` is the residue of $`d(f h g')`. Its
+value on monomials fixes the sign convention; more generally it is the finite sum
+$`\sum n f_{-n} g_n` over the exponents allowed by the orders of $`f` and $`g`, and it vanishes on
+two power series. Over a field it is continuous for the Laurent valuation topology.
 
-The convention agrees with `LieAlgebra.LoopAlgebra.residuePairing`: on monomials it is
-`Res(aX^m d(bX^n)) = n(ab)` when `m + n = 0` and zero otherwise.
+The convention agrees with
+{name (scope := "Mathlib.Algebra.Lie.Loop")}`LieAlgebra.LoopAlgebra.residuePairing`: on monomials it
+is $`\operatorname{Res}(aX^m\,d(bX^n)) = n(ab)` when $`m + n = 0` and zero otherwise.
 
 ## Main results
 
-* `LaurentSeries.residuePairing`: the bilinear form `Res(f dg)`.
-* `LaurentSeries.residueProductPairing`: the bilinear form `Res(f g dX)`, through which
-  `Res(f dg)` factors as `Res(f g' dX)`.
-* `LaurentSeries.residuePairing_eq_neg_swap`: integration by parts for residues.
-* `LaurentSeries.residuePairing_self`: alternation over every commutative ring.
-* `LaurentSeries.residuePairing_mul_add_cyclic`: the cyclic identity.
-* `LaurentSeries.residuePairing_mul_derivative_add`: vector fields `h d/dX` are skew for the
-  pairing.
-* `LaurentSeries.residuePairing_single`: its value on Laurent monomials.
-* `LaurentSeries.residuePairing_eq_sum`: its finite coefficient formula.
-* `LaurentSeries.map_residuePairing`: compatibility with coefficient extension along a ring
+* {forward}`LaurentSeries.residuePairing`: the bilinear form $`\operatorname{Res}(f\,dg)`.
+* {forward}`LaurentSeries.residueProductPairing`: the bilinear form $`\operatorname{Res}(f g\,dX)`,
+  through which $`\operatorname{Res}(f\,dg)` factors as $`\operatorname{Res}(f g'\,dX)`.
+* {forward}`LaurentSeries.residuePairing_eq_neg_swap`: integration by parts for residues.
+* {forward}`LaurentSeries.residuePairing_self`: alternation over every commutative ring.
+* {forward}`LaurentSeries.residuePairing_mul_add_cyclic`: the cyclic identity.
+* {forward}`LaurentSeries.residuePairing_mul_derivative_add`: vector fields $`h\,d/dX` are skew for
+  the pairing.
+* {forward}`LaurentSeries.residuePairing_single`: its value on Laurent monomials.
+* {forward}`LaurentSeries.residuePairing_eq_sum`: its finite coefficient formula.
+* {forward}`LaurentSeries.map_residuePairing`: compatibility with coefficient extension along a ring
   homomorphism.
-* `LaurentSeries.residuePairing_coe_powerSeries`: vanishing on formal power series.
-* `LaurentSeries.residuePairing_toLaurentSeries`: on Laurent polynomials it is the coefficient of
-  `T⁻¹` in `f * g'`, for the derivative `LaurentPolynomial.derivative`.
-* `LaurentSeries.continuous_residuePairing`: joint continuity over a field.
-* `LaurentSeries.residuePairing_substAlgHom`: substitution multiplies the pairing by the
+* {forward}`LaurentSeries.residuePairing_coe_powerSeries`: vanishing on formal power series.
+* {forward}`LaurentSeries.residuePairing_toLaurentSeries`: on Laurent polynomials it is the
+  coefficient of $`T^{-1}` in $`f \cdot g'`, for the derivative
+  {name}`LaurentPolynomial.derivative`.
+* {forward}`LaurentSeries.continuous_residuePairing`: joint continuity over a field.
+* {forward}`LaurentSeries.residuePairing_substAlgHom`: substitution multiplies the pairing by the
   order of the substituted parameter, so formal coordinate changes preserve it.
 -/
 
@@ -58,31 +63,34 @@ namespace LaurentSeries
 
 variable (R : Type*) [CommRing R]
 
-/-- The Laurent residue pairing `Res(f dg)`, as a bilinear form over the coefficient ring. -/
+/-- The Laurent residue pairing $`\operatorname{Res}(f\,dg)`, as a bilinear form over the
+coefficient ring. -/
 noncomputable def residuePairing : LinearMap.BilinForm R R⸨X⸩ :=
   ((LinearMap.mul R R⸨X⸩).compl₂ (derivative R)).compr₂ (coeff.linearMap (-1))
 
-/-- The residue pairing evaluates as the coefficient of `X⁻¹` in `f * g'`. -/
+/-- The residue pairing evaluates as the coefficient of $`X^{-1}` in $`f \cdot g'`. -/
 theorem residuePairing_apply (f g : R⸨X⸩) :
     residuePairing R f g = (f * derivative R g).coeff (-1) := (rfl)
 
-/-- The residue product pairing `Res(f g dX)`, the coefficient of `X⁻¹` in `f * g`. It is the
-pairing of a Laurent series with a differential `g dX`, and the residue pairing `Res(f dg)` is
-the residue product pairing of `f` with the derivative of `g`
-(`LaurentSeries.residuePairing_eq_residueProductPairing`). -/
+/-- The residue product pairing $`\operatorname{Res}(f g\,dX)`, the coefficient of $`X^{-1}` in
+$`f \cdot g`. It is the pairing of a Laurent series with a differential $`g\,dX`, and the residue
+pairing $`\operatorname{Res}(f\,dg)` is the residue product pairing of $`f` with the derivative of
+$`g` ({forward}`LaurentSeries.residuePairing_eq_residueProductPairing`). -/
 noncomputable def residueProductPairing : LinearMap.BilinForm R R⸨X⸩ :=
   (LinearMap.mul R R⸨X⸩).compr₂ (coeff.linearMap (-1))
 
-/-- The residue product pairing evaluates as the coefficient of `X⁻¹` in `f * g`. -/
+/-- The residue product pairing evaluates as the coefficient of $`X^{-1}` in $`f \cdot g`. -/
 theorem residueProductPairing_apply (f g : R⸨X⸩) :
     residueProductPairing R f g = (f * g).coeff (-1) := (rfl)
 
-/-- The residue pairing `Res(f dg)` is the residue product pairing of `f` with `g'`. -/
+/-- The residue pairing $`\operatorname{Res}(f\,dg)` is the residue product pairing of {lean}`f`
+with $`g'`. -/
 theorem residuePairing_eq_residueProductPairing (f g : R⸨X⸩) :
     residuePairing R f g = residueProductPairing R f (derivative R g) := by
   rw [residuePairing_apply, residueProductPairing_apply]
 
-/-- Integration by parts for formal residues: `Res(f dg) = -Res(g df)`. -/
+/-- Integration by parts for formal residues:
+$`\operatorname{Res}(f\,dg) = -\operatorname{Res}(g\,df)`. -/
 theorem residuePairing_eq_neg_swap (f g : R⸨X⸩) :
     residuePairing R f g = -residuePairing R g f := by
   have h := congrArg (fun q : R⸨X⸩ ↦ q.coeff (-1)) (derivative_mul f g)
@@ -133,7 +141,7 @@ theorem residuePairing_mul_right (f g h : R⸨X⸩) :
   simp only [residuePairing_apply, derivative_mul, mul_add, coeff_add]
   congr 2 <;> ring
 
-/-- The three logarithmic terms in `d(fgh)` have residues summing to zero. -/
+/-- The three logarithmic terms in $`d(fgh)` have residues summing to zero. -/
 theorem residuePairing_mul_add_cyclic (f g h : R⸨X⸩) :
     residuePairing R (f * g) h + residuePairing R (g * h) f +
         residuePairing R (h * f) g = 0 := by
@@ -142,9 +150,10 @@ theorem residuePairing_mul_add_cyclic (f g h : R⸨X⸩) :
   rw [mul_comm g h]
   abel
 
-/-- **Vector fields are skew for the residue pairing.** For every Laurent series `h`, the
-derivation `f ↦ h f'` satisfies `Res(h f' dg) + Res(f d(h g')) = 0`: the sum is the residue of the
-exact differential `d(f h g')`. -/
+/-- *Vector fields are skew for the residue pairing.* For every Laurent series {lean}`h`, the
+derivation $`f \mapsto h f'` satisfies
+$`\operatorname{Res}(h f'\,dg) + \operatorname{Res}(f\,d(h g')) = 0`: the sum is the residue of the
+exact differential $`d(f h g')`. -/
 theorem residuePairing_mul_derivative_add (h f g : R⸨X⸩) :
     residuePairing R (h * derivative R f) g + residuePairing R f (h * derivative R g) = 0 := by
   have hd : (derivative R f * (h * derivative R g) + f * derivative R (h * derivative R g)).coeff
@@ -167,8 +176,9 @@ theorem residuePairing_single (m n : ℤ) (a b : R) :
     rw [residuePairing_apply, coeff_single_mul, coeff_derivative,
       coeff_single_of_ne hi, smul_zero, mul_zero, ite_eq_right hmn]
 
-/-- The residue pairing is a finite sum of coefficients: if `f` has order at least `M` and `g`
-has order at least `N`, then `Res(f dg) = ∑_{N ≤ n ≤ -M} n f₋ₙ gₙ`. -/
+/-- The residue pairing is a finite sum of coefficients: if {lean}`f` has order at least {lean}`M`
+and {lean}`g` has order at least {lean}`N`, then
+$`\operatorname{Res}(f dg) = \sum_{N \le n \le -M} n f_{-n} g_n`. -/
 theorem residuePairing_eq_sum {M N : ℤ} {f g : R⸨X⸩} (hf : (M : WithTop ℤ) ≤ f.orderTop)
     (hg : (N : WithTop ℤ) ≤ g.orderTop) :
     residuePairing R f g = ∑ n ∈ Finset.Icc N (-M), n • (f.coeff (-n) * g.coeff n) := by
@@ -219,8 +229,8 @@ theorem residuePairing_coe_powerSeries (f g : R⟦X⟧) :
     PowerSeries.coeff_coe]
   simp
 
-/-- On Laurent polynomials, the residue pairing `Res(f dg)` is the coefficient of `T⁻¹` in
-`f * g'`, for the derivative of Laurent polynomials. -/
+/-- On Laurent polynomials, the residue pairing $`\operatorname{Res}(f\,dg)` is the coefficient of
+$`T^{-1}` in $`f \cdot g'`, for the derivative of Laurent polynomials. -/
 @[simp]
 theorem residuePairing_toLaurentSeries (f g : R[T;T⁻¹]) :
     residuePairing R f.toLaurentSeries g.toLaurentSeries =
@@ -228,8 +238,9 @@ theorem residuePairing_toLaurentSeries (f g : R[T;T⁻¹]) :
   rw [residuePairing_apply, ← LaurentPolynomial.toLaurentSeries_derivative, ← map_mul,
     LaurentPolynomial.coeff_toLaurentSeries]
 
-/-- **Coefficient extension commutes with the residue pairing**: a ring homomorphism
-`φ : R →+* S` sends `Res(f dg)` to the residue pairing of the coefficientwise images. -/
+/-- *Coefficient extension commutes with the residue pairing*: a ring homomorphism
+{lean}`φ : R →+* S` sends $`\operatorname{Res}(f\,dg)` to the residue pairing of the coefficientwise
+images. -/
 @[simp]
 theorem map_residuePairing {S : Type*} [CommRing S] (φ : R →+* S) (f g : R⸨X⸩) :
     φ (residuePairing R f g) = residuePairing S (mapRingHom φ f) (mapRingHom φ g) := by
@@ -240,7 +251,7 @@ section Substitution
 
 variable {K : Type*} [Field K]
 
-/-- Substitution by a nonzero parameter of order `e` multiplies the residue pairing by `e`.
+/-- Substitution by a nonzero parameter of order $`e` multiplies the residue pairing by $`e`.
 This includes ramified substitutions and holds in every characteristic. -/
 @[simp]
 theorem residuePairing_substAlgHom {φ : K⟦X⟧}

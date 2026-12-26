@@ -8,45 +8,51 @@ module
 public import TauCeti.Algebra.Module.Submodule.Superfluous
 
 import TauCeti.Algebra.Module.BassModule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Left T-nilpotence and Nakayama's lemma for all modules
 
-A subset `S` of a ring is **left T-nilpotent** (*transfinitely nilpotent*, after Bass) when every
-sequence `a 0, a 1, a 2, …` of elements of `S` has a vanishing initial product
-`a 0 * a 1 * ⋯ * a (n - 1) = 0`. Taking a constant sequence shows that a left T-nilpotent set is
-nil, and a nilpotent ideal is left T-nilpotent, but neither implication reverses in general.
+A subset $`S` of a ring is *left T-nilpotent* (_transfinitely nilpotent_, after Bass) when every
+sequence $`a 0, a 1, a 2, \ldots` of elements of $`S` has a vanishing initial product
+$`a(0) \cdot a(1) \cdot \cdots \cdot a(n - 1) = 0`. Taking a constant sequence shows that a left
+T-nilpotent set is nil, and a nilpotent ideal is left T-nilpotent, but neither implication reverses
+in general.
 
-Nakayama's lemma says that `J • M` is superfluous in `M` when `J` is the Jacobson radical and `M`
-is finitely generated. Left T-nilpotence is exactly what makes this hold for *every* left module,
-with no finiteness assumption: this is Bass's characterization, which underlies projective covers
-over left perfect rings.
+Nakayama's lemma says that $`J \cdot M` is superfluous in $`M` when $`J` is the Jacobson radical and
+$`M` is finitely generated. Left T-nilpotence is exactly what makes this hold for _every_ left
+module, with no finiteness assumption: this is Bass's characterization, which underlies projective
+covers over left perfect rings.
 
 ## Main definitions
 
-* `TauCeti.IsLeftTNilpotent`: every sequence in `S` has a vanishing initial product.
+* {forward}`TauCeti.IsLeftTNilpotent`: every sequence in $`S` has a vanishing initial product.
 
 ## Main results
 
-* `TauCeti.IsLeftTNilpotent.isNilpotent`: the members of a left T-nilpotent set are nilpotent.
-* `TauCeti.IsLeftTNilpotent.of_isNilpotent`: a nilpotent ideal is left T-nilpotent.
-* `TauCeti.IsLeftTNilpotent.isSuperfluous_smul_top`: **Nakayama's lemma for all modules**. If the
-  left ideal `J` is left T-nilpotent, then `J • M` is superfluous in every module `M`, in every
-  universe; `TauCeti.IsLeftTNilpotent.subsingleton_of_smul_top_eq_top` is the form `J • M = M →
-  M = 0`.
-* `TauCeti.isSuperfluous_smul_top_of_isNilpotent`: the special case of a nilpotent ideal.
-* `TauCeti.isLeftTNilpotent_of_isSuperfluous_smul_top_finsupp`: conversely, superfluity of `J • F`
-  in the single free module `F = ℕ →₀ A` already forces left T-nilpotence. For a sequence `a` in
-  `J` with no vanishing initial product, the submodule spanned by the `eᵢ - a i • eᵢ₊₁` supplements
-  `J • F` without being all of `F` (Bass's module).
-* `TauCeti.isLeftTNilpotent_tfae`: the four conditions agree.
+* {forward}`TauCeti.IsLeftTNilpotent.isNilpotent`: the members of a left T-nilpotent set are
+  nilpotent.
+* {forward}`TauCeti.IsLeftTNilpotent.of_isNilpotent`: a nilpotent ideal is left T-nilpotent.
+* {forward}`TauCeti.IsLeftTNilpotent.isSuperfluous_smul_top`: *Nakayama's lemma for all modules*. If
+  the left ideal $`J` is left T-nilpotent, then $`J \cdot M` is superfluous in every module $`M`, in
+  every universe; {forward}`TauCeti.IsLeftTNilpotent.subsingleton_of_smul_top_eq_top` is the form
+  $`J \cdot M = M \to M = 0`.
+* {forward}`TauCeti.isSuperfluous_smul_top_of_isNilpotent`: the special case of a nilpotent ideal.
+* {forward}`TauCeti.isLeftTNilpotent_of_isSuperfluous_smul_top_finsupp`: conversely, superfluity of
+  $`J \cdot F` in the single free module $`F = \mathbb{N} \to_0 A` already forces left
+  T-nilpotence. For a sequence $`a` in $`J` with no vanishing initial product, the submodule
+  spanned by the $`e_i - a i \cdot e_{i+1}` supplements $`J \cdot F` without being all of $`F`
+  (Bass's module).
+* {forward}`TauCeti.isLeftTNilpotent_tfae`: the four conditions agree.
 
 ## References
 
-* H. Bass, *Finitistic dimension and a homological generalization of semi-primary rings*,
+* H. Bass, _Finitistic dimension and a homological generalization of semi-primary rings_,
   Trans. Amer. Math. Soc. 95 (1960), 466–488, pp. 473–474.
-* F. W. Anderson, K. R. Fuller, *Rings and Categories of Modules*, 2nd ed., 28.3.
-* T. Y. Lam, *A First Course in Noncommutative Rings*, 2nd ed., (23.16).
+* F. W. Anderson, K. R. Fuller, _Rings and Categories of Modules_, 2nd ed., 28.3.
+* T. Y. Lam, _A First Course in Noncommutative Rings_, 2nd ed., (23.16).
 -/
 
 public section
@@ -59,21 +65,23 @@ section MonoidWithZero
 
 variable {A : Type u} [MonoidWithZero A]
 
-/-- A subset `S` of a ring is **left T-nilpotent** when every sequence `a 0, a 1, …` of elements of
-`S` has a vanishing initial product `a 0 * a 1 * ⋯ * a (n - 1)`. New factors enter on the right,
-which is the side matching Nakayama's lemma for left modules
-(`TauCeti.IsLeftTNilpotent.isSuperfluous_smul_top`). -/
+/-- A subset {lean}`S` of a ring is *left T-nilpotent* when every sequence $`a 0, a 1, \ldots` of
+elements of {lean}`S` has a vanishing initial product
+$`a(0) \cdot a(1) \cdot \cdots \cdot a(n - 1)`. New factors enter on the right, which is the side
+matching Nakayama's lemma for left modules
+({forward}`TauCeti.IsLeftTNilpotent.isSuperfluous_smul_top`). -/
 def IsLeftTNilpotent (S : Set A) : Prop :=
   ∀ a : ℕ → A, (∀ i, a i ∈ S) → ∃ n, ((List.range n).map a).prod = 0
 
 /-- Left T-nilpotence, restated: this is the introduction and elimination rule for
-`TauCeti.IsLeftTNilpotent`, whose body is not exposed outside this module. -/
+{name}`TauCeti.IsLeftTNilpotent`, whose body is not exposed outside this module. -/
 theorem isLeftTNilpotent_iff {S : Set A} :
     IsLeftTNilpotent S ↔ ∀ a : ℕ → A, (∀ i, a i ∈ S) → ∃ n, ((List.range n).map a).prod = 0 :=
   (Iff.rfl)
 
-/-- An initial product `a 0 * ⋯ * a (n - 1)` that vanishes stays zero when further factors are
-appended on the right, so a witness `n` of `TauCeti.IsLeftTNilpotent` may be enlarged. -/
+/-- An initial product $`a(0) \cdot \cdots \cdot a(n - 1)` that vanishes stays zero when further
+factors are appended on the right, so a witness {lean}`n` of {name}`TauCeti.IsLeftTNilpotent` may
+be enlarged. -/
 theorem prod_range_eq_zero_of_le {a : ℕ → A} {n m : ℕ} (hnm : n ≤ m)
     (h : ((List.range n).map a).prod = 0) : ((List.range m).map a).prod = 0 := by
   induction m, hnm using Nat.le_induction with
@@ -114,9 +122,10 @@ theorem IsLeftTNilpotent.of_isNilpotent {I : Ideal A} (hI : IsNilpotent I) :
       exact Ideal.mul_mem_mul ih (ha k)
   simpa [hn] using key n
 
-/-- The step of Nakayama's lemma for all modules: if `J • ⊤ ⊔ K = ⊤` and `b • y ∉ K`, then some
-`(b * a) • m` with `a ∈ J` is still outside `K`. The implication is stated inside the existential,
-so that the witnesses can be chosen as total functions of `b` and `y`. -/
+/-- The step of Nakayama's lemma for all modules: if $`J \cdot \top \sqcup K = \top` and
+$`b \cdot y \notin K`, then some $`(b \cdot a) \cdot m` with $`a \in J` is still outside {lean}`K`.
+The implication is stated inside the existential, so that the witnesses can be chosen as total
+functions of {lean}`b` and {lean}`y`. -/
 private theorem exists_mul_smul_notMem {J : Ideal A} {K : Submodule A M}
     (hK : J • (⊤ : Submodule A M) ⊔ K = ⊤) (b : A) (y : M) :
     ∃ a ∈ J, ∃ m : M, b • y ∉ K → (b * a) • m ∉ K := by
@@ -134,10 +143,11 @@ private theorem exists_mul_smul_notMem {J : Ideal A} {K : Submodule A M}
   rw [smul_smul]
   exact (H a ha m).2
 
-/-- **Nakayama's lemma for all modules.** If the left ideal `J` is left T-nilpotent, then `J • M`
-is superfluous in every module `M`. Unlike `TauCeti.isSuperfluous_jacobson`, no finiteness of `M`
-is needed; `TauCeti.isSuperfluous_smul_top_of_isNilpotent` is the special case of a nilpotent
-ideal. -/
+/-- *Nakayama's lemma for all modules.* If the left ideal {lean}`J` is left T-nilpotent, then
+$`J \cdot M` is superfluous in every module {lean}`M`. Unlike
+{name}`TauCeti.isSuperfluous_jacobson`, no finiteness of {lean}`M` is needed;
+{forward}`TauCeti.isSuperfluous_smul_top_of_isNilpotent` is the special case of a nilpotent ideal.
+-/
 theorem IsLeftTNilpotent.isSuperfluous_smul_top {J : Ideal A} (hJ : IsLeftTNilpotent (J : Set A)) :
     IsSuperfluous (J • (⊤ : Submodule A M)) := by
   refine isSuperfluous_iff.mpr fun K hK ↦ ?_
@@ -161,15 +171,15 @@ theorem IsLeftTNilpotent.isSuperfluous_smul_top {J : Ideal A} (hJ : IsLeftTNilpo
   rw [(key n).1, hn, zero_smul] at hnK
   exact hnK K.zero_mem
 
-/-- **Nakayama's lemma for a nilpotent ideal.** If `I` is a nilpotent ideal, then `I • M` is
-superfluous in every module `M`: a nilpotent ideal is left T-nilpotent
-(`TauCeti.IsLeftTNilpotent.of_isNilpotent`). -/
+/-- *Nakayama's lemma for a nilpotent ideal.* If {lean}`I` is a nilpotent ideal, then $`I \cdot M`
+is superfluous in every module {lean}`M`: a nilpotent ideal is left T-nilpotent
+({name}`TauCeti.IsLeftTNilpotent.of_isNilpotent`). -/
 theorem isSuperfluous_smul_top_of_isNilpotent {I : Ideal A} (hI : IsNilpotent I) :
     IsSuperfluous (I • (⊤ : Submodule A M)) :=
   (IsLeftTNilpotent.of_isNilpotent hI).isSuperfluous_smul_top
 
-/-- **Nakayama's lemma for all modules**, in the form `J • M = M → M = 0`: over a left
-T-nilpotent left ideal `J`, no nonzero module satisfies `J • M = M`. -/
+/-- *Nakayama's lemma for all modules*, in the form $`J \cdot M = M \to M = 0`: over a left
+T-nilpotent left ideal {lean}`J`, no nonzero module satisfies $`J \cdot M = M`. -/
 theorem IsLeftTNilpotent.subsingleton_of_smul_top_eq_top {J : Ideal A}
     (hJ : IsLeftTNilpotent (J : Set A)) (h : J • (⊤ : Submodule A M) = ⊤) : Subsingleton M :=
   (Submodule.subsingleton_iff A).mp (isSuperfluous_top_iff.mp (h ▸ hJ.isSuperfluous_smul_top))
@@ -180,7 +190,7 @@ section Ring
 
 variable {A : Type u} [Ring A]
 
-/-- The range of the shift lies in `J • ⊤` when the sequence lies in `J`. -/
+/-- The range of the shift lies in $`J \cdot \top` when the sequence lies in {lean}`J`. -/
 private theorem bassShift_mem_smul_top {J : Ideal A} {a : ℕ → A} (ha : ∀ i, a i ∈ J)
     (f : ℕ →₀ A) : bassShift a f ∈ J • (⊤ : Submodule A (ℕ →₀ A)) := by
   induction f using Finsupp.induction_linear with
@@ -190,9 +200,10 @@ private theorem bassShift_mem_smul_top {J : Ideal A} {a : ℕ → A} (ha : ∀ i
     simpa [Finsupp.smul_single] using Submodule.smul_mem_smul (J.mul_mem_left x (ha i))
       (Submodule.mem_top (x := Finsupp.single (i + 1) (1 : A)))
 
-/-- If `J • (ℕ →₀ A)` is superfluous in the free module `ℕ →₀ A`, then the left ideal `J` is left
-T-nilpotent. Together with `TauCeti.IsLeftTNilpotent.isSuperfluous_smul_top`, a single countably
-generated free module detects left T-nilpotence. -/
+/-- If {lean}`J • (⊤ : Submodule A (ℕ →₀ A))` is superfluous in the free module {lean}`ℕ →₀ A`, then
+the left ideal {lean}`J` is left T-nilpotent. Together with
+{name}`TauCeti.IsLeftTNilpotent.isSuperfluous_smul_top`, a single countably generated free module
+detects left T-nilpotence. -/
 theorem isLeftTNilpotent_of_isSuperfluous_smul_top_finsupp {J : Ideal A}
     (h : IsSuperfluous (J • (⊤ : Submodule A (ℕ →₀ A)))) : IsLeftTNilpotent (J : Set A) := by
   intro a ha
@@ -222,16 +233,16 @@ theorem isLeftTNilpotent_of_isSuperfluous_smul_top_finsupp {J : Ideal A}
   obtain ⟨n, hn⟩ := Infinite.exists_notMem_finset f.support
   exact hne n (hcoef n ▸ Finsupp.notMem_support_iff.mp hn)
 
-/-- **Bass's characterization of left T-nilpotence** (Nakayama's lemma for all modules). For a left
-ideal `J` of `A`, the following are equivalent:
-1. `J` is left T-nilpotent;
-2. `J • M = M` forces `M = 0` for every module `M`;
-3. `J • M` is superfluous in every module `M`;
-4. `J • (ℕ →₀ A)` is superfluous in the free module `ℕ →₀ A`.
+/-- *Bass's characterization of left T-nilpotence* (Nakayama's lemma for all modules). For a left
+ideal {lean}`J` of {lean}`A`, the following are equivalent:
+1. {lean}`J` is left T-nilpotent;
+2. $`J \cdot M = M` forces $`M = 0` for every module $`M`;
+3. $`J \cdot M` is superfluous in every module $`M`;
+4. {lean}`J • (⊤ : Submodule A (ℕ →₀ A))` is superfluous in the free module {lean}`ℕ →₀ A`.
 
-The modules range over the universe of `A`; the implications from (1) hold in every universe
-(`TauCeti.IsLeftTNilpotent.isSuperfluous_smul_top`,
-`TauCeti.IsLeftTNilpotent.subsingleton_of_smul_top_eq_top`). -/
+The modules range over the universe of {lean}`A`; the implications from (1) hold in every universe
+({name}`TauCeti.IsLeftTNilpotent.isSuperfluous_smul_top`,
+{name}`TauCeti.IsLeftTNilpotent.subsingleton_of_smul_top_eq_top`). -/
 theorem isLeftTNilpotent_tfae (J : Ideal A) :
     List.TFAE
       [IsLeftTNilpotent (J : Set A),

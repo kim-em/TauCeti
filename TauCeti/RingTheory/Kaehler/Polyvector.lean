@@ -9,6 +9,9 @@ public import Mathlib.RingTheory.Kaehler.Basic
 public import Mathlib.LinearAlgebra.ExteriorPower.Pairing
 import TauCeti.LinearAlgebra.ExteriorPower.Basic
 import TauCeti.LinearAlgebra.ExteriorPower.PairingDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polyvector fields and differential forms
@@ -20,14 +23,14 @@ an isomorphism to the dual of the corresponding exterior power.
 
 ## Main declarations
 
-* `KaehlerDifferential.Polyvector` is the module of polyvector fields of a given degree.
-* `KaehlerDifferential.polyvectorPairing` is the map to the dual of differential forms.
-* `KaehlerDifferential.polyvectorPairingEquiv` is its finite-projective refinement.
+* {forward}`KaehlerDifferential.Polyvector` is the module of polyvector fields of a given degree.
+* {forward}`KaehlerDifferential.polyvectorPairing` is the map to the dual of differential forms.
+* {forward}`KaehlerDifferential.polyvectorPairingEquiv` is its finite-projective refinement.
 
 ## References
 
-* V. Ginzburg, *Lectures on noncommutative geometry*, arXiv:math/0506603, §6.1.
-* G. Hochschild, B. Kostant and A. Rosenberg, *Differential forms on regular affine algebras*,
+* V. Ginzburg, _Lectures on noncommutative geometry_, arXiv:math/0506603, §6.1.
+* G. Hochschild, B. Kostant and A. Rosenberg, _Differential forms on regular affine algebras_,
   Trans. Amer. Math. Soc. 102 (1962), §5.
 -/
 
@@ -39,7 +42,8 @@ namespace KaehlerDifferential
 
 variable (k A : Type*) [CommRing k] [CommRing A] [Algebra k A]
 
-/-- Polyvectors of degree `n` are the `n`th exterior power of the module of derivations. -/
+/-- Polyvectors of degree {lean}`n` are the {lean}`n`th exterior power of the module of derivations.
+-/
 abbrev Polyvector (n : ℕ) := ⋀[A]^n (Derivation k A A)
 
 /-- The exterior pairing of polyvector fields with differential forms. -/
@@ -83,8 +87,8 @@ noncomputable def polyvectorPairingEquiv [Module.Finite A Ω[A⁄k]] [Module.Pro
     exteriorPower.coe_pairingDualEquiv, LinearMap.comp_apply, ← LinearEquiv.coe_toLinearMap,
     LinearEquiv.exteriorPower_toLinearMap]
 
-/-- The linear map underlying `KaehlerDifferential.polyvectorPairingEquiv` is
-`KaehlerDifferential.polyvectorPairing`. -/
+/-- The linear map underlying {name}`KaehlerDifferential.polyvectorPairingEquiv` is
+{name}`KaehlerDifferential.polyvectorPairing`. -/
 @[simp] lemma toLinearMap_polyvectorPairingEquiv
     [Module.Finite A Ω[A⁄k]] [Module.Projective A Ω[A⁄k]] (n : ℕ) :
     (polyvectorPairingEquiv k A n).toLinearMap = polyvectorPairing k A n :=

@@ -11,38 +11,46 @@ public import TauCeti.RingTheory.LaurentSeries.Ramified
 public import TauCeti.RingTheory.Valuation.AddValuation
 import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
 import TauCeti.Topology.Algebra.Valued.Nonarchimedean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real order valuation on Laurent series
 
-For a domain `R`, the order of vanishing `ord = HahnSeries.orderTop` on `R⸨X⸩`, with
-`ord(0) = ⊤` and `ord(X) = 1`, becomes a real additive valuation `LaurentSeries.realAddVal R`
-after the inclusion `ℤ → ℝ`. Real values are what the general Newton-polygon API expects of
-coefficient heights, so this lets it apply to polynomials over `R⸨X⸩`.
+For a domain $`R`, the order of vanishing $`\operatorname{ord}` = {name}`HahnSeries.orderTop` on
+$`R(\!(X)\!)`, with $`\operatorname{ord}(0) = \top` and $`\operatorname{ord}(X) = 1`, becomes a real
+additive valuation {forward}`LaurentSeries.realAddVal` of $`R` after the inclusion
+$`\mathbb{Z} \to \mathbb{R}`. Real values are what the general Newton-polygon API expects of
+coefficient heights, so this lets it apply to polynomials over $`R(\!(X)\!)`.
 
 ## Main definitions
 
-* `LaurentSeries.realAddVal R`: the real additive valuation `ord` on `R⸨X⸩`.
-* `LaurentSeries.embReal R`: `R⸨X⸩` read in the Hahn series with real exponents.
+* {forward}`LaurentSeries.realAddVal` of $`R`: the real additive valuation $`\operatorname{ord}` on
+  $`R(\!(X)\!)`.
+* {forward}`LaurentSeries.embReal` of $`R`: $`R(\!(X)\!)` read in the Hahn series with real
+  exponents.
 
 ## Main results
 
-* `LaurentSeries.realAddVal_apply`: `realAddVal R f` is `f.orderTop` cast to the reals.
-* `LaurentSeries.realAddVal_eq_top_iff`: only zero has infinite valuation.
-* `LaurentSeries.realAddVal_le_of_coeff_ne_zero`: a nonzero coefficient at `k` bounds the
-  valuation by `k`.
-* `LaurentSeries.realAddVal_expand`: the ramification `X ↦ X ^ d` multiplies the valuation by
-  `d`.
-* `LaurentSeries.isSeqComplete_realAddVal`: sequential completeness of `k⸨X⸩` with respect to
-  `realAddVal k`.
+* {forward}`LaurentSeries.realAddVal_apply`: $`\operatorname{realAddVal}(R, f)` is
+  {name}`HahnSeries.orderTop` of $`f` cast to the reals.
+* {forward}`LaurentSeries.realAddVal_eq_top_iff`: only zero has infinite valuation.
+* {forward}`LaurentSeries.realAddVal_le_of_coeff_ne_zero`: a nonzero coefficient at $`k` bounds the
+  valuation by $`k`.
+* {forward}`LaurentSeries.realAddVal_expand`: the ramification $`X \mapsto X^d` multiplies the
+  valuation by $`d`.
+* {forward}`LaurentSeries.isSeqComplete_realAddVal`: sequential completeness of $`k(\!(X)\!)` with
+  respect to {forward}`LaurentSeries.realAddVal` of $`k`.
 
 The valuation can also be read in the Hahn series with real exponents, through the embedding
-`LaurentSeries.embReal R`, which is `HahnSeries.embDomainRingHom` along `ℤ → ℝ`:
-`realAddVal R f` is the order of the image of `f` (`LaurentSeries.realAddVal_eq_orderTop_embReal`),
-and it is at least `s` exactly when every real exponent of that image is
-(`LaurentSeries.le_realAddVal_iff_forall_mem_support`). `LaurentSeries.coeff_embReal_intCast`
-reads its coefficients at integers, and `LaurentSeries.coeff_embReal_of_notMem_range` says they
-vanish elsewhere.
+{forward}`LaurentSeries.embReal` of $`R`, which is {name}`HahnSeries.embDomainRingHom` along
+$`\mathbb{Z} \to \mathbb{R}`: $`\operatorname{realAddVal}(R, f)` is the order of the image of $`f`
+({forward}`LaurentSeries.realAddVal_eq_orderTop_embReal`), and it is at least $`s` exactly when
+every real exponent of that image is
+({forward}`LaurentSeries.le_realAddVal_iff_forall_mem_support`).
+{forward}`LaurentSeries.coeff_embReal_intCast` reads its coefficients at integers, and
+{forward}`LaurentSeries.coeff_embReal_of_notMem_range` says they vanish elsewhere.
 -/
 
 public section
@@ -57,13 +65,14 @@ section embReal
 variable (R : Type*) [NonAssocSemiring R]
 
 /-- A Laurent series read in the Hahn series with real exponents: the embedding
-`HahnSeries.embDomainRingHom` along the inclusion `ℤ → ℝ`. -/
+{name}`HahnSeries.embDomainRingHom` along the inclusion $`\mathbb{Z} \to \mathbb{R}`. -/
 noncomputable def embReal : R⸨X⸩ →+* HahnSeries ℝ R :=
   embDomainRingHom (Int.castAddHom ℝ) Int.cast_injective (fun _ _ => Int.cast_le)
 
 variable {R}
 
-/-- `embReal R` is `HahnSeries.embDomain` along `ℤ → ℝ`, as an order embedding. -/
+/-- {lean}`embReal R` is {name}`HahnSeries.embDomain` along $`\mathbb{Z} \to \mathbb{R}`, as an
+order embedding. -/
 theorem embReal_apply (f : R⸨X⸩) :
     embReal R f = embDomain ⟨⟨Int.castAddHom ℝ, Int.cast_injective⟩, Int.cast_le⟩ f :=
   -- The ring homomorphism `HahnSeries.embDomainRingHom` has this `embDomain` as its underlying
@@ -90,8 +99,9 @@ end embReal
 
 variable (R : Type*) [Ring R] [IsDomain R]
 
-/-- The order of vanishing `ord = orderTop` on `R⸨X⸩` as a real additive valuation: a nonzero
-Laurent series of order `n` has valuation `n`, and zero has valuation `⊤`. -/
+/-- The order of vanishing $`\operatorname{ord}` = {name}`orderTop` on {lean}`R⸨X⸩` as a real
+additive valuation: a nonzero Laurent series of order $`n` has valuation $`n`, and zero has
+valuation {lean}`(⊤ : WithTop ℝ)`. -/
 noncomputable def realAddVal : AddValuation R⸨X⸩ (WithTop ℝ) :=
   (HahnSeries.addVal ℤ R).map
     { (Int.castAddHom ℝ).withTopMap with
@@ -117,12 +127,13 @@ theorem realAddVal_of_ne_zero {f : R⸨X⸩} (hf : f ≠ 0) :
 theorem realAddVal_eq_top_iff {f : R⸨X⸩} : realAddVal R f = ⊤ ↔ f = 0 := by
   simp
 
-/-- The monomial `r Xⁿ`, for `r ≠ 0`, has valuation `n`; in particular `X` has valuation one. -/
+/-- The monomial $`r X^n`, for $`r \ne 0`, has valuation {lean}`n`; in particular $`X` has valuation
+one. -/
 theorem realAddVal_single (n : ℤ) {r : R} (hr : r ≠ 0) :
     realAddVal R (single n r) = ((n : ℝ) : WithTop ℝ) := by
   rw [realAddVal_apply, orderTop_single hr, WithTop.map_coe]
 
-/-- A Laurent series with a nonzero coefficient at `k` has valuation at most `k`. -/
+/-- A Laurent series with a nonzero coefficient at {lean}`k` has valuation at most {lean}`k`. -/
 theorem realAddVal_le_of_coeff_ne_zero {f : R⸨X⸩} {k : ℤ} (hk : f.coeff k ≠ 0) :
     realAddVal R f ≤ ((k : ℝ) : WithTop ℝ) := by
   rw [realAddVal_of_ne_zero (ne_zero_of_coeff_ne_zero hk), WithTop.coe_le_coe, Int.cast_le]
@@ -136,14 +147,14 @@ theorem realAddVal_eq_orderTop_embReal (f : R⸨X⸩) : realAddVal R f = (embRea
   rfl
 
 /-- A Laurent series whose reading in the Hahn series with real exponents has a nonzero coefficient
-at `r` has valuation at most `r`. -/
+at {lean}`r` has valuation at most {lean}`r`. -/
 theorem realAddVal_le_of_coeff_embReal_ne_zero {f : R⸨X⸩} {r : ℝ}
     (hr : (embReal R f).coeff r ≠ 0) : realAddVal R f ≤ (r : WithTop ℝ) := by
   rw [realAddVal_eq_orderTop_embReal]
   exact orderTop_le_of_coeff_ne_zero hr
 
-/-- The real valuation of a Laurent series is at least `s` exactly when every exponent of the
-series, read in the Hahn series with real exponents, is at least `s`. -/
+/-- The real valuation of a Laurent series is at least {lean}`s` exactly when every exponent of the
+series, read in the Hahn series with real exponents, is at least {lean}`s`. -/
 theorem le_realAddVal_iff_forall_mem_support {f : R⸨X⸩} {s : ℝ} :
     (s : WithTop ℝ) ≤ realAddVal R f ↔
       ∀ r ∈ (embReal R f).support, s ≤ r := by
@@ -152,7 +163,7 @@ theorem le_realAddVal_iff_forall_mem_support {f : R⸨X⸩} {s : ℝ} :
   rw [realAddVal_eq_orderTop_embReal, le_orderTop_iff_forall]
   exact fun r hr => by_contra fun hne => (WithTop.coe_lt_coe.mp hr).not_ge (h r hne)
 
-/-- The ramification `X ↦ X ^ d` multiplies the valuation by `d`. -/
+/-- The ramification $`X \mapsto X^d` multiplies the valuation by {lean}`d`. -/
 theorem realAddVal_expand {R : Type*} [CommRing R] [IsDomain R] (d : ℕ+) (f : R⸨X⸩) :
     realAddVal R (expand R d f) = (realAddVal R f).map ((d : ℝ) * ·) := by
   rcases eq_or_ne f 0 with rfl | hf
@@ -162,7 +173,7 @@ theorem realAddVal_expand {R : Type*} [CommRing R] [IsDomain R] (d : ℕ+) (f : 
   norm_cast
 
 /-- Formal Laurent series over a field are sequentially complete with respect to
-`LaurentSeries.realAddVal`. -/
+{name}`LaurentSeries.realAddVal`. -/
 theorem isSeqComplete_realAddVal (k : Type*) [Field k] :
     (realAddVal k).IsSeqComplete := by
   rw [AddValuation.isSeqComplete_iff]

@@ -10,27 +10,34 @@ public import TauCeti.RingTheory.MatlisDuality.Endomorphism
 import TauCeti.RingTheory.AdicCompletion.Injective
 import TauCeti.RingTheory.AdicCompletion.Noetherian
 import TauCeti.RingTheory.AdicCompletion.Small
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The injective hull of the residue field over the completion
 
-Let `R` be a commutative Noetherian local ring with maximal ideal `𝔪`, residue field `κ`, and
-`𝔪`-adic completion `R̂`, and let `ι : κ →ₗ[R] E` be an injective envelope of `κ`. Because every
-element of `E` is killed by a power of `𝔪`, `E` carries a canonical `R̂`-module structure
-(`TauCeti.AdicCompletion.torsionModule`), and `ι` induces an `R̂`-linear map
-`TauCeti.IsInjectiveEnvelope.adicCompletionResidueMap` from the residue field of `R̂` into `E`.
+Let $`R` be a commutative Noetherian local ring with maximal ideal $`\mathfrak{m}`, residue field
+$`\kappa`, and $`\mathfrak{m}`-adic completion $`\hat{R}`, and let the $`R`-linear map
+$`\iota \colon \kappa \to E` be an injective envelope of $`\kappa`. Because every element of $`E` is
+killed by a power of $`\mathfrak{m}`, $`E` carries a canonical $`\hat{R}`-module structure
+({name}`TauCeti.AdicCompletion.torsionModule`), and $`\iota` induces an $`\hat{R}`-linear map
+{forward}`TauCeti.IsInjectiveEnvelope.adicCompletionResidueMap` from the residue field of $`\hat{R}`
+into $`E`.
 
-This file shows that when `[Small.{v} R]` holds (for `E : Type v`), `E`, with that `R̂`-module
-structure, is an injective envelope of the residue field of `R̂`
-(`TauCeti.IsInjectiveEnvelope.adicCompletion`), without needing complete Matlis biduality. Note
-that `TauCeti.IsInjectiveEnvelope.adicCompletionResidueMap` does not require `[Small.{v} R]`.
+This file shows that when {forward_lean}`[Small.{v} R]` holds (for {forward_lean}`(E : Type v)`),
+$`E`, with that $`\hat{R}`-module structure, is an injective envelope of the residue field of
+$`\hat{R}` ({forward}`TauCeti.IsInjectiveEnvelope.adicCompletion`), without needing complete Matlis
+biduality. Note that {forward}`TauCeti.IsInjectiveEnvelope.adicCompletionResidueMap` does not
+require {forward_lean}`[Small.{v} R]`.
 
 ## Main results
 
-* `TauCeti.IsInjectiveEnvelope.adicCompletionResidueMap`: the induced embedding of the residue field
-  of `R̂` into `E` (without `[Small.{v} R]`).
-* `TauCeti.IsInjectiveEnvelope.adicCompletion`: assuming `[Small.{v} R]` for `E : Type v`, `E`
-  with its canonical `R̂`-module structure is an injective envelope of the residue field of `R̂`.
+* {forward}`TauCeti.IsInjectiveEnvelope.adicCompletionResidueMap`: the induced embedding of the
+  residue field of $`\hat{R}` into $`E` (without {forward_lean}`[Small.{v} R]`).
+* {forward}`TauCeti.IsInjectiveEnvelope.adicCompletion`: assuming {forward_lean}`[Small.{v} R]` for
+  {forward_lean}`(E : Type v)`, $`E` with its canonical $`\hat{R}`-module structure is an injective
+  envelope of the residue field of $`\hat{R}`.
 
 ## References
 
@@ -55,8 +62,9 @@ variable {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
 
 include hι
 
-/-- The embedding of the residue field of `R̂` into `E`, induced by `ι : κ →ₗ[R] E` via the
-`R`-algebra equivalence `ResidueField R ≃ₐ[R] ResidueField R̂`. -/
+/-- The embedding of the residue field of $`\hat{R}` into {lean}`E`, induced by the $`R`-linear map
+$`\iota \colon \kappa \to E` via the {lean}`R`-algebra equivalence
+{lean}`ResidueField R ≃ₐ[R] ResidueField (_root_.AdicCompletion (maximalIdeal R) R)`. -/
 def adicCompletionResidueMap :
     letI := AdicCompletion.torsionModule hι.mem_primaryComponent
     ResidueField (_root_.AdicCompletion (maximalIdeal R) R) →ₗ[_root_.AdicCompletion
@@ -67,8 +75,8 @@ def adicCompletionResidueMap :
     (AdicCompletion.mem_primaryComponent_maximalIdeal_residueField (R := R))).symm
     (ι.comp (AdicCompletion.residueFieldEquiv R).symm.toLinearMap)
 
-/-- Restricting scalars to `R` identifies `adicCompletionResidueMap` with `ι` composed with the
-inverse of `AdicCompletion.residueFieldEquiv`. -/
+/-- Restricting scalars to {lean}`R` identifies {name}`adicCompletionResidueMap` with {lean}`ι`
+composed with the inverse of {name}`AdicCompletion.residueFieldEquiv`. -/
 theorem adicCompletionResidueMap_restrictScalars :
     letI := AdicCompletion.torsionModule hι.mem_primaryComponent
     hι.adicCompletionResidueMap.restrictScalars R =
@@ -94,8 +102,9 @@ theorem adicCompletionResidueMap_residue_algebraMap (r : R) :
 
 variable [Small.{v} R]
 
-/-- **The injective hull of `κ` over `R` is also an injective hull of the residue field of `R̂`
-over `R̂`** (Stacks Remark 47.7.9, Tag 0EGL), assuming `[Small.{v} R]` for `E : Type v`. -/
+/-- *The injective hull of $`\kappa` over {lean}`R` is also an injective hull of the residue field
+of $`\hat{R}` over $`\hat{R}`* (Stacks Remark 47.7.9, Tag 0EGL), assuming {lean}`[Small.{v} R]` for
+{lean}`E : Type v`. -/
 theorem adicCompletion :
     letI := AdicCompletion.torsionModule hι.mem_primaryComponent
     IsInjectiveEnvelope hι.adicCompletionResidueMap := by

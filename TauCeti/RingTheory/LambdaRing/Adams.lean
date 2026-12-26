@@ -11,74 +11,86 @@ public import TauCeti.RingTheory.LambdaRing.MonoidAlgebra
 public import TauCeti.RingTheory.LambdaRing.UniversalPolynomial
 import TauCeti.RingTheory.PowerSeries.Binomial.Basic
 import TauCeti.RingTheory.PowerSeries.Rescale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adams operations of a pre-λ structure
 
-The Adams operations `ψⁿ`, `n ≥ 1`, of a pre-λ structure are the coefficients of `-t` times the
-logarithmic derivative of the total operation at `-t`:
+The Adams operations $`\psi^n`, $`n \ge 1`, of a pre-λ structure are the coefficients of $`-t` times
+the logarithmic derivative of the total operation at $`-t`:
 
-```text
+```
 ∑_{n ≥ 1} ψⁿ x tⁿ = -t λ_{-t}'(x) / λ_{-t}(x).
 ```
 
-Since `λ_t` turns sums into products, its logarithmic derivative turns them into sums, so every
-`ψⁿ` is additive, although `λⁿ` for `n ≥ 2` in general is not. Comparing coefficients gives Newton's
-recurrence
+Since $`\lambda_t` turns sums into products, its logarithmic derivative turns them into sums, so
+every $`\psi^n` is additive, although $`\lambda^n` for $`n \ge 2` in general is not. Comparing
+coefficients gives Newton's recurrence
 
-```text
+```
 ψⁿ x = ∑_{i = 1}^{n - 1} (-1)^(i - 1) λⁱ x ψⁿ⁻ⁱ x + (-1)^(n - 1) n λⁿ x,
 ```
 
-so `ψⁿ` is an integral polynomial in `λ¹, …, λⁿ` and no denominator is inverted: `ψ¹ x = x`,
-`ψ² x = x² - 2 λ² x` and `ψ³ x = x³ - 3 x λ² x + 3 λ³ x`. Morphisms of pre-λ structures commute
-with Adams operations, a line element `l` has `ψⁿ l = lⁿ`, and the Adams operations of the binomial
-structure are all the identity. In particular Adams operations are not power maps: in binomial `ℤ`,
-`ψ² (-1) = -1`, while in the line-monomial structure of `ℤ[M]` (more generally, of `A[M]` when `1`
-is a line element of `A`) `ψ² [m] = [m]²`.
+so $`\psi^n` is an integral polynomial in $`\lambda^1, \ldots, \lambda^n` and no denominator is
+inverted: $`\psi^1 x = x`, $`\psi^2 x = x^2 - 2 \lambda^2 x` and
+$`\psi^3 x = x^3 - 3 x \lambda^2 x + 3 \lambda^3 x`. Morphisms of pre-λ structures commute with
+Adams operations, a line element $`l` has $`\psi^n l = l^n`, and the Adams operations of the
+binomial structure are all the identity. In particular Adams operations are not power maps: in
+binomial $`\mathbb{Z}`, $`\psi^2 (-1) = -1`, while in the line-monomial structure of
+$`\mathbb{Z}[M]` (more generally, of $`A[M]` when $`1` is a line element of $`A`)
+$`\psi^2 [m] = [m]^2`.
 
-The series has no constant term, so `ψ⁰` is the zero map here. An Adams operation `ψ⁰` in the
-sense of an augmented λ-ring, the augmentation followed by a section, needs that extra data and is
-not this zero map.
+The series has no constant term, so $`\psi^0` is the zero map here. An Adams operation $`\psi^0` in
+the sense of an augmented λ-ring, the augmentation followed by a section, needs that extra data and
+is not this zero map.
 
-Newton's recurrence makes `ψⁿ x` the value at `λ¹ x, λ² x, …` of the universal Adams polynomial
-`TauCeti.lambdaAdamsPoly n`, which expresses the power sum `pₙ` through the elementary symmetric
-functions. Since that polynomial is congruent to `a₁ᵖ` modulo a prime `p`, every pre-λ ring
-satisfies `ψᵖ x ≡ xᵖ` modulo `p`. Multiplicativity and `ψⁿ ∘ ψᵐ = ψⁿᵐ` hold for special λ-rings
-(`TauCeti.PreLambdaStructure.IsSpecial.adams_mul`,
-`TauCeti.PreLambdaStructure.IsSpecial.adams_adams`).
+Newton's recurrence makes $`\psi^n x` the value at $`\lambda^1 x, \lambda^2 x, \ldots` of the
+universal Adams polynomial {forward_lean}`TauCeti.lambdaAdamsPoly n`, which expresses the power sum
+$`p_n` through the elementary symmetric functions. Since that polynomial is congruent to $`a_1^p`
+modulo a prime $`p`, every pre-λ ring satisfies $`\psi^p x \equiv x^p` modulo $`p`. Multiplicativity
+and $`\psi^n \circ \psi^m = \psi^{nm}` hold for special λ-rings
+({name (scope := "TauCeti.RingTheory.LambdaRing.Special")}`TauCeti.PreLambdaStructure.IsSpecial.adams_mul`,
+{name (scope := "TauCeti.RingTheory.LambdaRing.Special")}`TauCeti.PreLambdaStructure.IsSpecial.adams_adams`).
 
 ## Main definitions
 
-* `TauCeti.PreLambdaStructure.adamsSeries`: the generating series `ψ_t x = ∑ₙ ψⁿ x tⁿ`.
-* `TauCeti.PreLambdaStructure.adams`: the `n`th Adams operation `ψⁿ`, as an additive map.
+* {forward}`TauCeti.PreLambdaStructure.adamsSeries`: the generating series
+  $`\psi_t x = \sum_n \psi^n x \, t^n`.
+* {forward}`TauCeti.PreLambdaStructure.adams`: the $`n`th Adams operation $`\psi^n`, as an additive
+  map.
 
 ## Main results
 
-* `TauCeti.PreLambdaStructure.rescale_totalSeries_mul_adamsSeries`: the generating-series identity
-  `λ_{-t}(x) ψ_t(x) = -t λ_{-t}'(x)`, which characterizes `ψ_t`
-  (`TauCeti.PreLambdaStructure.eq_adamsSeries_iff`).
-* `TauCeti.PreLambdaStructure.adamsSeries_add`: the Adams series is additive.
-* `TauCeti.PreLambdaStructure.sum_antidiagonal_lambda_mul_adams`: Newton's identity
-  `∑_{i + j = n} (-1)ⁱ λⁱ x ψʲ x = (-1)^(n + 1) n λⁿ x`.
-* `TauCeti.PreLambdaStructure.adams_eq_sum`: Newton's recurrence for `ψⁿ`.
-* `TauCeti.PreLambdaStructure.adams_one`, `TauCeti.PreLambdaStructure.adams_two`,
-  `TauCeti.PreLambdaStructure.adams_three`: the first three Adams operations.
-* `TauCeti.PreLambdaStructure.adams_eq_aeval_lambdaAdamsPoly`: `ψⁿ x = Nₙ(λ¹ x, λ² x, …)`.
-* `TauCeti.PreLambdaStructure.natCast_dvd_adams_sub_pow`: `ψᵖ x ≡ xᵖ` modulo a prime `p`.
-* `TauCeti.PreLambdaHom.map_adams`: morphisms of pre-λ structures commute with Adams operations.
-* `TauCeti.PreLambdaStructure.IsLine.adams_eq_pow`: `ψⁿ l = lⁿ` for a line element `l` and `n ≥ 1`.
-* `TauCeti.PreLambdaStructure.binomial_adamsSeries`,
-  `TauCeti.PreLambdaStructure.binomial_adams_apply`: the binomial Adams series is `∑_{n ≥ 1} x tⁿ`,
-  so the binomial Adams operations are the identity.
-* `TauCeti.PreLambdaStructure.lineMonomial_adams_single`: in the line-monomial structure on
-  `A[M]`, `ψⁿ (a [m]) = ψⁿ(a) [mⁿ]`.
-* `TauCeti.PreLambdaStructure.lineMonomial_adams`: in the line-monomial structure on `ℤ[M]`,
-  `ψⁿ (∑ cₘ [m]) = ∑ cₘ [m]ⁿ` for `n ≥ 1`.
+* {forward}`TauCeti.PreLambdaStructure.rescale_totalSeries_mul_adamsSeries`: the generating-series
+  identity $`\lambda_{-t}(x) \psi_t(x) = -t \lambda_{-t}'(x)`, which characterizes $`\psi_t`
+  ({forward}`TauCeti.PreLambdaStructure.eq_adamsSeries_iff`).
+* {forward}`TauCeti.PreLambdaStructure.adamsSeries_add`: the Adams series is additive.
+* {forward}`TauCeti.PreLambdaStructure.sum_antidiagonal_lambda_mul_adams`: Newton's identity
+  $`\sum_{i + j = n} (-1)^i \lambda^i x \, \psi^j x = (-1)^{n + 1} n \lambda^n x`.
+* {forward}`TauCeti.PreLambdaStructure.adams_eq_sum`: Newton's recurrence for $`\psi^n`.
+* {forward}`TauCeti.PreLambdaStructure.adams_one`, {forward}`TauCeti.PreLambdaStructure.adams_two`,
+  {forward}`TauCeti.PreLambdaStructure.adams_three`: the first three Adams operations.
+* {forward}`TauCeti.PreLambdaStructure.adams_eq_aeval_lambdaAdamsPoly`:
+  $`\psi^n x = N_n(\lambda^1 x, \lambda^2 x, \ldots)`.
+* {forward}`TauCeti.PreLambdaStructure.natCast_dvd_adams_sub_pow`: $`\psi^p x \equiv x^p` modulo a
+  prime $`p`.
+* {forward}`TauCeti.PreLambdaHom.map_adams`: morphisms of pre-λ structures commute with Adams
+  operations.
+* {forward}`TauCeti.PreLambdaStructure.IsLine.adams_eq_pow`: $`\psi^n l = l^n` for a line element
+  $`l` and $`n \ge 1`.
+* {forward}`TauCeti.PreLambdaStructure.binomial_adamsSeries`,
+  {forward}`TauCeti.PreLambdaStructure.binomial_adams_apply`: the binomial Adams series is
+  $`\sum_{n \ge 1} x t^n`, so the binomial Adams operations are the identity.
+* {forward}`TauCeti.PreLambdaStructure.lineMonomial_adams_single`: in the line-monomial structure on
+  $`A[M]`, $`\psi^n (a [m]) = \psi^n(a) [m^n]`.
+* {forward}`TauCeti.PreLambdaStructure.lineMonomial_adams`: in the line-monomial structure on
+  $`\mathbb{Z}[M]`, $`\psi^n (\sum c_m [m]) = \sum c_m [m]^n` for $`n \ge 1`.
 
 ## References
 
-* C. A. Weibel, *The K-book*, §II.4, pp. 93–94, and Exercises II.4.6–4.7.
+* C. A. Weibel, _The K-book_, §II.4, pp. 93–94, and Exercises II.4.6–4.7.
 -/
 
 public noncomputable section
@@ -94,35 +106,37 @@ variable (Λ : PreLambdaStructure R)
 
 /-! ### The Adams series -/
 
-/-- The coefficients of the total operation at `-t` are `(-1)ⁿ λⁿ x`. -/
+/-- The coefficients of the total operation at $`-t` are $`(-1)^n \lambda^n x`. -/
 theorem coeff_rescale_totalSeries (n : ℕ) (x : R) :
     coeff n (rescale (-1) (Λ.totalSeries x)) = (-1) ^ n * Λ.lambda n x := by
   rw [coeff_rescale, coeff_totalSeries]
 
-/-- The total operation at `-t` is a unit of `R⟦X⟧`. -/
+/-- The total operation at $`-t` is a unit of {lean}`R⟦X⟧`. -/
 theorem isUnit_rescale_totalSeries (x : R) : IsUnit (rescale (-1) (Λ.totalSeries x)) :=
   (Λ.isUnit_totalSeries x).map _
 
-/-- The coefficients of `-t λ_{-t}'(x)`: the coefficient of `tⁿ` is `(-1)^(n + 1) n λⁿ x`. -/
+/-- The coefficients of $`-t \lambda_{-t}'(x)`: the coefficient of $`t^n` is
+$`(-1)^{n + 1} n \lambda^n x`. -/
 theorem coeff_neg_X_mul_derivative_rescale_totalSeries (n : ℕ) (x : R) :
     coeff n (-(X * d⁄dX (rescale (-1) (Λ.totalSeries x)))) = (-1) ^ (n + 1) * n * Λ.lambda n x := by
   rw [map_neg, coeff_X_mul_derivative, coeff_rescale_totalSeries]
   ring
 
-/-- The **Adams series** `ψ_t x = -t λ_{-t}'(x) / λ_{-t}(x)`, the generating series of the Adams
-operations: minus `PowerSeries.xLogDeriv` of the unit `λ_{-t}(x)`. -/
+/-- The *Adams series* $`\psi_t x = -t \lambda_{-t}'(x) / \lambda_{-t}(x)`, the generating series of
+the Adams operations: minus {name}`PowerSeries.xLogDeriv` of the unit $`\lambda_{-t}(x)`. -/
 def adamsSeries (x : R) : R⟦X⟧ :=
   -(xLogDeriv (Λ.isUnit_rescale_totalSeries x).unit).toAdd
 
-/-- The **generating-series identity** of the Adams operations:
-`λ_{-t}(x) ψ_t(x) = -t λ_{-t}'(x)`. -/
+/-- The *generating-series identity* of the Adams operations:
+$`\lambda_{-t}(x) \psi_t(x) = -t \lambda_{-t}'(x)`. -/
 theorem rescale_totalSeries_mul_adamsSeries (x : R) :
     rescale (-1) (Λ.totalSeries x) * Λ.adamsSeries x =
       -(X * d⁄dX (rescale (-1) (Λ.totalSeries x))) := by
   rw [adamsSeries, toAdd_xLogDeriv, IsUnit.unit_spec, mul_neg, mul_comm, mul_assoc,
     IsUnit.val_inv_mul, mul_one]
 
-/-- The generating-series identity characterizes the Adams series, since `λ_{-t}(x)` is a unit. -/
+/-- The generating-series identity characterizes the Adams series, since $`\lambda_{-t}(x)` is a
+unit. -/
 theorem eq_adamsSeries_iff {x : R} {φ : R⟦X⟧} :
     φ = Λ.adamsSeries x ↔
       rescale (-1) (Λ.totalSeries x) * φ = -(X * d⁄dX (rescale (-1) (Λ.totalSeries x))) := by
@@ -149,8 +163,8 @@ theorem constantCoeff_adamsSeries (x : R) : constantCoeff (Λ.adamsSeries x) = 0
 
 /-! ### Adams operations -/
 
-/-- The `n`th **Adams operation** `ψⁿ`, the `n`th coefficient of the Adams series. It is additive.
-For `n = 0` it is the zero map, since the Adams series has no constant term. -/
+/-- The {lean}`n`th *Adams operation* $`\psi^n`, the {lean}`n`th coefficient of the Adams series. It
+is additive. For $`n = 0` it is the zero map, since the Adams series has no constant term. -/
 def adams (n : ℕ) : R →+ R where
   toFun x := coeff n (Λ.adamsSeries x)
   map_zero' := by simp
@@ -173,9 +187,9 @@ theorem adams_zero : Λ.adams 0 = 0 := by
   rw [adams_apply, coeff_zero_eq_constantCoeff_apply, constantCoeff_adamsSeries,
     AddMonoidHom.zero_apply]
 
-/-- **Newton's identity** for the Adams operations:
-`∑_{i + j = n} (-1)ⁱ λⁱ x ψʲ x = (-1)^(n + 1) n λⁿ x`. It is the coefficient of `tⁿ` in the
-generating-series identity. -/
+/-- *Newton's identity* for the Adams operations:
+$`\sum_{i + j = n} (-1)^i \lambda^i x \, \psi^j x = (-1)^{n + 1} n \lambda^n x`. It is the
+coefficient of $`t^n` in the generating-series identity. -/
 theorem sum_antidiagonal_lambda_mul_adams (n : ℕ) (x : R) :
     ∑ p ∈ antidiagonal n, (-1) ^ p.1 * Λ.lambda p.1 x * Λ.adams p.2 x =
       (-1) ^ (n + 1) * n * Λ.lambda n x := by
@@ -183,9 +197,9 @@ theorem sum_antidiagonal_lambda_mul_adams (n : ℕ) (x : R) :
   simpa only [coeff_mul, coeff_neg_X_mul_derivative_rescale_totalSeries, coeff_rescale_totalSeries,
     coeff_adamsSeries] using h
 
-/-- **Newton's recurrence** for the Adams operations:
-`ψⁿ x = ∑_{0 < i < n} (-1)^(i + 1) λⁱ x ψⁿ⁻ⁱ x + (-1)^(n + 1) n λⁿ x`. In particular `ψⁿ` is an
-integral polynomial in `λ¹ x, …, λⁿ x`. -/
+/-- *Newton's recurrence* for the Adams operations:
+$`\psi^n x = \sum_{0 < i < n} (-1)^{i + 1} \lambda^i x \, \psi^{n - i} x + (-1)^{n + 1} n \lambda^n x`.
+In particular $`\psi^n` is an integral polynomial in $`\lambda^1 x, \ldots, \lambda^n x`. -/
 theorem adams_eq_sum (n : ℕ) (x : R) :
     Λ.adams n x = ∑ i ∈ Ico 1 n, (-1) ^ (i + 1) * Λ.lambda i x * Λ.adams (n - i) x +
       (-1) ^ (n + 1) * n * Λ.lambda n x := by
@@ -203,13 +217,13 @@ theorem adams_one : Λ.adams 1 = AddMonoidHom.id R := by
   rw [adams_eq_sum]
   simp
 
-/-- `ψ² x = x² - 2 λ² x`. -/
+/-- $`\psi^2 x = x^2 - 2 \lambda^2 x`. -/
 theorem adams_two (x : R) : Λ.adams 2 x = x ^ 2 - 2 * Λ.lambda 2 x := by
   rw [adams_eq_sum, Nat.Ico_succ_singleton]
   simp only [sum_singleton, lambda_one, Nat.reduceSub, adams_one, AddMonoidHom.id_apply]
   ring
 
-/-- `ψ³ x = x³ - 3 x λ² x + 3 λ³ x`. -/
+/-- $`\psi^3 x = x^3 - 3 x \lambda^2 x + 3 \lambda^3 x`. -/
 theorem adams_three (x : R) :
     Λ.adams 3 x = x ^ 3 - 3 * x * Λ.lambda 2 x + 3 * Λ.lambda 3 x := by
   rw [adams_eq_sum, show Ico 1 3 = {1, 2} by decide, sum_pair (by decide)]
@@ -218,8 +232,8 @@ theorem adams_three (x : R) :
 
 /-! ### The universal Adams polynomials -/
 
-/-- **The Adams operations are the universal Adams polynomials in the λ-operations**:
-`ψⁿ x = Nₙ(λ¹ x, λ² x, …)` for `TauCeti.lambdaAdamsPoly n`. -/
+/-- *The Adams operations are the universal Adams polynomials in the λ-operations*:
+$`\psi^n x = N_n(\lambda^1 x, \lambda^2 x, \ldots)` for {lean}`TauCeti.lambdaAdamsPoly n`. -/
 theorem adams_eq_aeval_lambdaAdamsPoly (n : ℕ) (x : R) :
     Λ.adams n x = MvPolynomial.aeval (fun r => Λ.lambda (r + 1) x) (lambdaAdamsPoly n) := by
   induction n using Nat.strong_induction_on with
@@ -234,9 +248,10 @@ theorem adams_eq_aeval_lambdaAdamsPoly (n : ℕ) (x : R) :
     obtain ⟨hi1, hin⟩ := mem_Ico.mp hi
     rw [ih (n - i) (Nat.sub_lt_self hi1 hin.le), Nat.sub_add_cancel hi1]
 
-/-- **The Adams operation at a prime lifts the Frobenius**: `ψᵖ x ≡ xᵖ` modulo `p`. This holds in
-every pre-λ ring, since `ψᵖ x - xᵖ` is an integer polynomial in `λ¹ x, …, λᵖ x` whose coefficients
-are divisible by `p` (`TauCeti.natCast_dvd_lambdaAdamsPoly_sub_X_pow`). -/
+/-- *The Adams operation at a prime lifts the Frobenius*: $`\psi^p x \equiv x^p` modulo {lean}`p`.
+This holds in every pre-λ ring, since $`\psi^p x - x^p` is an integer polynomial in
+$`\lambda^1 x, \ldots, \lambda^p x` whose coefficients are divisible by {lean}`p`
+({name}`TauCeti.natCast_dvd_lambdaAdamsPoly_sub_X_pow`). -/
 theorem natCast_dvd_adams_sub_pow {p : ℕ} (hp : p.Prime) (x : R) :
     (p : R) ∣ Λ.adams p x - x ^ p := by
   have h := map_dvd (MvPolynomial.aeval fun r => Λ.lambda (r + 1) x)
@@ -246,7 +261,7 @@ theorem natCast_dvd_adams_sub_pow {p : ℕ} (hp : p.Prime) (x : R) :
 
 /-! ### Line elements -/
 
-/-- A line element `l` has Adams operations `ψⁿ l = lⁿ` for `n ≥ 1`. -/
+/-- A line element {lean}`l` has Adams operations $`\psi^n l = l^n` for $`n \ge 1`. -/
 theorem IsLine.adams_eq_pow {Λ : PreLambdaStructure R} {l : R} (h : Λ.IsLine l) {n : ℕ}
     (hn : n ≠ 0) :
     Λ.adams n l = l ^ n := by
@@ -271,7 +286,7 @@ namespace PreLambdaHom
 variable {R S : Type*} [CommRing R] [CommRing S]
 variable {Λ : PreLambdaStructure R} {Λ' : PreLambdaStructure S}
 
-/-- A morphism of pre-λ structures carries the Adams series of `x` to that of its image. -/
+/-- A morphism of pre-λ structures carries the Adams series of {lean}`x` to that of its image. -/
 theorem map_adamsSeries (f : PreLambdaHom Λ Λ') (x : R) :
     PowerSeries.map (f : R →+* S) (Λ.adamsSeries x) = Λ'.adamsSeries (f x) := by
   have hrescale : PowerSeries.map (f : R →+* S) (rescale (-1) (Λ.totalSeries x)) =
@@ -280,7 +295,7 @@ theorem map_adamsSeries (f : PreLambdaHom Λ Λ') (x : R) :
   rw [Λ'.eq_adamsSeries_iff, ← hrescale, ← map_mul, Λ.rescale_totalSeries_mul_adamsSeries,
     map_neg, map_mul, map_X, ← derivative_map]
 
-/-- **Morphisms of pre-λ structures commute with Adams operations.** -/
+/-- *Morphisms of pre-λ structures commute with Adams operations.* -/
 @[simp]
 theorem map_adams (f : PreLambdaHom Λ Λ') (n : ℕ) (x : R) :
     f (Λ.adams n x) = Λ'.adams n (f x) := by
@@ -296,7 +311,7 @@ section Binomial
 
 variable {R : Type*} [CommRing R] [BinomialRing R]
 
-/-- The binomial Adams series is `∑_{n ≥ 1} x tⁿ`. -/
+/-- The binomial Adams series is $`\sum_{n \ge 1} x t^n`. -/
 theorem binomial_adamsSeries (x : R) :
     (binomial R).adamsSeries x = PowerSeries.mk fun k => if k = 0 then 0 else x := by
   -- Rescale the differential equation `(1 + X) (1 + X)^x' = x (1 + X)^x` of `λ_t(x)` to `-t`,
@@ -314,7 +329,7 @@ theorem binomial_adamsSeries (x : R) :
   rw [mul_left_comm, hφ]
   linear_combination h
 
-/-- **The binomial Adams operations are the identity**: `ψⁿ x = x` for `n ≥ 1`. -/
+/-- *The binomial Adams operations are the identity*: $`\psi^n x = x` for $`n \ge 1`. -/
 @[simp]
 theorem binomial_adams_apply {n : ℕ} (hn : n ≠ 0) (x : R) : (binomial R).adams n x = x := by
   rw [adams_apply, binomial_adamsSeries, coeff_mk]
@@ -322,8 +337,8 @@ theorem binomial_adams_apply {n : ℕ} (hn : n ≠ 0) (x : R) : (binomial R).ada
 
 end Binomial
 
-/-- The Adams series, in the line-monomial structure, of a coefficient `a` placed at a monomial
-`[m]` is the Adams series of `a` with `t` rescaled by `[m]`. -/
+/-- The Adams series, in the line-monomial structure, of a coefficient {lean}`a` placed at a
+monomial $`[m]` is the Adams series of {lean}`a` with $`t` rescaled by $`[m]`. -/
 theorem adamsSeries_lineMonomial_single {A M : Type*} [CommRing A] [CommMonoid M]
     {Λ : PreLambdaStructure A} (m : M) (a : A) :
     (lineMonomial Λ M).adamsSeries (MonoidAlgebra.single m a) =
@@ -339,7 +354,7 @@ theorem adamsSeries_lineMonomial_single {A M : Type*} [CommRing A] [CommMonoid M
   simp only [map_neg, map_mul (PowerSeries.map _), map_X, ← derivative_map,
     rescale_X_mul_derivative]
 
-/-- In the line-monomial structure on `A[M]`, `ψⁿ (a [m]) = ψⁿ(a) [mⁿ]`. -/
+/-- In the line-monomial structure on $`A[M]`, $`\psi^n (a [m]) = \psi^n(a) [m^n]`. -/
 @[simp]
 theorem lineMonomial_adams_single {A M : Type*} [CommRing A] [CommMonoid M]
     {Λ : PreLambdaStructure A} (n : ℕ) (m : M) (a : A) :
@@ -348,7 +363,9 @@ theorem lineMonomial_adams_single {A M : Type*} [CommRing A] [CommMonoid M]
   rw [adams_apply, adamsSeries_lineMonomial_single, coeff_rescale]
   simp [MonoidAlgebra.of_apply, MonoidAlgebra.single_pow]
 
-/-- In the line-monomial structure on `ℤ[M]`, `ψⁿ (∑ cₘ [m]) = ∑ cₘ [m]ⁿ` for `n ≥ 1`. -/
+/-- In the line-monomial structure on $`\mathbb{Z}[M]`, $`\psi^n (\sum c_m [m]) = \sum c_m [m]^n`
+for $`n \ge 1`.
+-/
 theorem lineMonomial_adams {M : Type*} [CommMonoid M] {n : ℕ} (hn : n ≠ 0)
     (x : MonoidAlgebra ℤ M) :
     (lineMonomial (binomial ℤ) M).adams n x =
@@ -358,8 +375,8 @@ theorem lineMonomial_adams {M : Type*} [CommMonoid M] {n : ℕ} (hn : n ≠ 0)
   rw [lineMonomial_adams_single, binomial_adams_apply hn]
   simp [MonoidAlgebra.of_apply, MonoidAlgebra.single_pow]
 
-/-- In the line-monomial structure on a monoid algebra over a ring in which `1` is a line element,
-`ψⁿ [m] = [mⁿ]` for `n ≥ 1`. -/
+/-- In the line-monomial structure on a monoid algebra over a ring in which $`1` is a line element,
+$`\psi^n [m] = [m^n]` for $`n \ge 1`. -/
 theorem lineMonomial_adams_of {A M : Type*} [CommRing A] [CommMonoid M] {Λ : PreLambdaStructure A}
     (h : Λ.IsLine 1) {n : ℕ} (hn : n ≠ 0) (m : M) :
     (lineMonomial Λ M).adams n (MonoidAlgebra.of A M m) = MonoidAlgebra.of A M (m ^ n) := by

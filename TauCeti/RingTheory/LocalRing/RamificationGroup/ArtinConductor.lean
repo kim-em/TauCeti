@@ -7,19 +7,26 @@ module
 
 public import Mathlib.RepresentationTheory.Invariants
 public import TauCeti.RingTheory.LocalRing.RamificationGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower Artin conductors
 
-For a group acting on a local ring, `lowerArtinConductor` weights the quotient finranks of
-`Representation.invariants` by the orders of the lower `ramificationGroup`s relative to inertia.
-The sum truncates at any index where the representation becomes trivial on the corresponding
-ramification group (`lowerArtinConductor_eq_sum_range_of_le_ker`) over a nontrivial coefficient
-ring. In the tame case, only the inertia term contributes
-(`lowerArtinConductor_eq_inertia_codimension_of_tame`). If inertia acts trivially, the conductor
-vanishes (`lowerArtinConductor_eq_zero_of_isTrivial`).
+For a group acting on a local ring,
+{forward (full := Representation.lowerArtinConductor)}`lowerArtinConductor` weights the quotient
+finranks of {name}`Representation.invariants` by the orders of the lower
+{name (full := TauCeti.IsLocalRing.ramificationGroup)}`ramificationGroup`s relative to inertia. The
+sum truncates at any index where the representation becomes trivial on the corresponding
+ramification group
+({forward (full := Representation.lowerArtinConductor_eq_sum_range_of_le_ker)}`lowerArtinConductor_eq_sum_range_of_le_ker`)
+over a nontrivial coefficient ring. In the tame case, only the inertia term contributes
+({forward (full := Representation.lowerArtinConductor_eq_inertia_codimension_of_tame)}`lowerArtinConductor_eq_inertia_codimension_of_tame`).
+If inertia acts trivially, the conductor vanishes
+({forward (full := Representation.lowerArtinConductor_eq_zero_of_isTrivial)}`lowerArtinConductor_eq_zero_of_isTrivial`).
 
-See Serre, *Corps Locaux*, Chapter VI, §2.
+See Serre, _Corps Locaux_, Chapter VI, §2.
 -/
 
 public noncomputable section
@@ -31,17 +38,17 @@ open TauCeti.IsLocalRing (ramificationGroup ramificationGroup_antitone)
 variable {G k V : Type*} [Group G] [CommRing k] [AddCommGroup V] [Module k V]
 variable (ρ : Representation k G V) (S : Type*) [CommRing S] [IsLocalRing S] [MulSemiringAction G S]
 
-/-- The lower Artin conductor of `ρ` for the action on `S` is the rational sum over the
-nonnegative lower ramification indices, weighted by `|Gᵢ| / |G₀|`. For a finite-dimensional
-representation over a field, each quotient finrank is the codimension of the `Gᵢ`-invariants.
-The sum uses `finsum`, so it is zero by convention if the summands have infinite support.
-See Serre, *Corps Locaux*, Chapter VI, §2. -/
+/-- The lower Artin conductor of {lean}`ρ` for the action on {lean}`S` is the rational sum over the
+nonnegative lower ramification indices, weighted by $`|G_i| / |G_0|`. For a finite-dimensional
+representation over a field, each quotient finrank is the codimension of the $`G_i`-invariants.
+The sum uses {name}`finsum`, so it is zero by convention if the summands have infinite support.
+See Serre, _Corps Locaux_, Chapter VI, §2. -/
 def lowerArtinConductor : ℚ :=
   ∑ᶠ i : ℕ, (Nat.card (ramificationGroup G S i) : ℚ) / Nat.card (ramificationGroup G S 0) *
     Module.finrank k (V ⧸ invariants (ρ.comp (ramificationGroup G S i).subtype))
 
-/-- Over a nontrivial coefficient ring, if `ρ` is trivial on `Gₙ`, only lower ramification
-indices strictly below `n` contribute to the lower Artin conductor. -/
+/-- Over a nontrivial coefficient ring, if {lean}`ρ` is trivial on $`G_n`, only lower ramification
+indices strictly below {lean}`n` contribute to the lower Artin conductor. -/
 theorem lowerArtinConductor_eq_sum_range_of_le_ker [Nontrivial k]
     {n : ℕ} (hn : ramificationGroup G S n ≤ ρ.ker) :
     ρ.lowerArtinConductor S = ∑ i ∈ Finset.range n,
@@ -60,7 +67,7 @@ theorem lowerArtinConductor_eq_sum_range_of_le_ker [Nontrivial k]
     Module.finrank_zero_of_subsingleton, Nat.cast_zero, mul_zero] at hi
   exact hi rfl
 
-/-- The lower Artin conductor vanishes if the restriction of `ρ` to inertia is trivial. -/
+/-- The lower Artin conductor vanishes if the restriction of {lean}`ρ` to inertia is trivial. -/
 @[simp]
 theorem lowerArtinConductor_eq_zero_of_isTrivial
     [Representation.IsTrivial (ρ.comp (ramificationGroup G S 0).subtype)] :
@@ -86,7 +93,7 @@ theorem lowerArtinConductor_eq_zero_of_isTrivial
     rw [ρ.lowerArtinConductor_eq_sum_range_of_le_ker S hker,
       Finset.range_zero, Finset.sum_empty]
 
-/-- If inertia is finite and `ρ` over a nontrivial coefficient ring is trivial on `G₁`, its
+/-- If inertia is finite and {lean}`ρ` over a nontrivial coefficient ring is trivial on $`G_1`, its
 lower Artin conductor is the finrank of the quotient by its inertia invariants.
 Over the zero ring, Mathlib assigns finrank one to every module, so this formula does not
 extend to that case. -/

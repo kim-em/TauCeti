@@ -6,20 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.LocalRing.Herbrand.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper ramification jumps of a group acting on a local ring
 
-This module extends `TauCeti.RingTheory.LocalRing.Herbrand.Basic` with
-`TauCeti.IsLocalRing.UpperJump` for a group acting on a local ring, its correspondence with
-`LowerJump` under the Herbrand functions, and transport along bijective action-compatible or
-filtration-preserving homomorphisms.
+This module extends {module}`TauCeti.RingTheory.LocalRing.Herbrand.Basic` with
+{forward}`TauCeti.IsLocalRing.UpperJump` for a group acting on a local ring, its correspondence with
+{forward_lean (ns := TauCeti.IsLocalRing.UpperJump)}`LowerJump` under the Herbrand functions, and
+transport along bijective action-compatible or filtration-preserving homomorphisms.
 
-Adapts `NumberTheory/LocalField/Herbrand/Jump.lean`.
+Adapts {module -checked}`TauCeti.NumberTheory.LocalField.Herbrand.Jump`.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §§1, 3.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §§1, 3.
 -/
 
 public section
@@ -29,8 +32,8 @@ namespace TauCeti.IsLocalRing
 section Defs
 variable (G : Type*) [Group G] (S : Type*) [CommRing S] [IsLocalRing S] [MulSemiringAction G S]
 
-/-- An **upper break** of the ramification filtration of a finite group `G`: `G^v < G^u` for every
-`v > u`. -/
+/-- An *upper break* of the ramification filtration of a finite group {lean}`G`: $`G^v < G^u` for
+every $`v > u`. -/
 def UpperJump (u : ℝ) : Prop :=
   ∀ v : ℝ, u < v → upperRamificationGroup G S v < upperRamificationGroup G S u
 
@@ -43,7 +46,7 @@ section Finite
 variable (G : Type*) [Group G] [Finite G] (S : Type*) [CommRing S] [IsLocalRing S]
   [MulSemiringAction G S]
 
-/-- `herbrandFun G S u` is an upper break if and only if `u` is a lower break. -/
+/-- {lean}`herbrandFun G S u` is an upper break if and only if {lean}`u` is a lower break. -/
 @[simp] theorem upperJump_herbrandFun_iff (u : ℝ) :
     UpperJump G S (herbrandFun G S u) ↔ LowerJump G S u := by
   rw [upperJump_iff, lowerJump_iff]
@@ -52,13 +55,13 @@ variable (G : Type*) [Group G] [Finite G] (S : Type*) [CommRing S] [IsLocalRing 
   · rw [upperRamificationGroup_herbrandFun, upperRamificationGroup_def]
     exact h _ (lt_inverseHerbrandFun_iff.2 huv)
 
-/-- `inverseHerbrandFun G S v` is a lower break if and only if `v` is an upper break. -/
+/-- {lean}`inverseHerbrandFun G S v` is a lower break if and only if {lean}`v` is an upper break. -/
 @[simp] theorem lowerJump_inverseHerbrandFun_iff (v : ℝ) :
     LowerJump G S (inverseHerbrandFun G S v) ↔ UpperJump G S v := by
   simpa using (upperJump_herbrandFun_iff G S (inverseHerbrandFun G S v)).symm
 
 variable {G S} in
-/-- Every upper break of a finite group action is at least `-1`. -/
+/-- Every upper break of a finite group action is at least $`-1`. -/
 theorem UpperJump.neg_one_le {v : ℝ} (hv : UpperJump G S v) : -1 ≤ v :=
   neg_one_le_inverseHerbrandFun_iff.1
     ((lowerJump_inverseHerbrandFun_iff G S v).2 hv).neg_one_le
@@ -76,7 +79,7 @@ variable {T : Type*} [CommRing T] [IsLocalRing T] [MulSemiringAction H T] {φ : 
   (he : ∀ i : ℤ, ramificationGroup G S i = (ramificationGroup H T i).comap φ)
 include hφ he
 
-/-- A bijective `φ : G →* H` pulling back lower groups preserves `UpperJump`. -/
+/-- A bijective {lean}`φ : G →* H` pulling back lower groups preserves {name}`UpperJump`. -/
 theorem upperJump_iff_of_ramificationGroup_eq_comap (u : ℝ) :
     UpperJump G S u ↔ UpperJump H T u := by
   simp_rw [upperJump_iff, upperRamificationGroup_eq_comap_of_ramificationGroup_eq_comap hφ he,
@@ -89,7 +92,7 @@ variable {φ : G →* H} (hφ : Function.Bijective φ) [MulSemiringAction H S]
   (he : ∀ (g : G) (x : S), g • x = φ g • x)
 include hφ he
 
-/-- Two groups linked by a bijective action-compatible homomorphism share `UpperJump`. -/
+/-- Two groups linked by a bijective action-compatible homomorphism share {name}`UpperJump`. -/
 theorem upperJump_iff_of_smul_eq (u : ℝ) :
     UpperJump G S u ↔ UpperJump H S u :=
   upperJump_iff_of_ramificationGroup_eq_comap hφ (ramificationGroup_eq_comap_of_smul_eq he) u

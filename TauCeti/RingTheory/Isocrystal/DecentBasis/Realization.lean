@@ -11,54 +11,59 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Rat.Lemmas
 import Mathlib.LinearAlgebra.StdBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Every Newton vector is a tuple of Newton slopes
 
-Let `L` be a field with an automorphism `σ` and let `π ∈ L` be nonzero and fixed by `σ`. This file
-shows that every tuple of rationals `s : ι → ℚ` in which each slope `λ`, occurring with
-multiplicity `m`, has `m λ ∈ ℤ`, is the tuple of Newton slopes
-(`LinearMap.HasNewtonSlopes`) of a bijective `σ`-semilinear map on `L ^ ι`. The map is the
-direct sum, over the distinct slopes `λ` with multiplicities `m`, of the standard blocks
-`D(m λ, m)` of `TauCeti.standardBlockFrobenius`, each of which has the constant slope
-`(m λ) / m = λ`.
+Let $`L` be a field with an automorphism $`\sigma` and let $`\pi \in L` be nonzero and fixed by
+$`\sigma`. This file shows that every tuple of rationals $`s : \iota \to \mathbb{Q}` in which each
+slope $`\lambda`, occurring with multiplicity $`m`, has $`m \lambda \in \mathbb{Z}`, is the tuple of
+Newton slopes ({name}`LinearMap.HasNewtonSlopes`) of a bijective $`\sigma`-semilinear map on
+$`L^{\iota}`. The map is the direct sum, over the distinct slopes $`\lambda` with multiplicities
+$`m`, of the standard blocks $`D(m \lambda, m)` of {name}`TauCeti.standardBlockFrobenius`, each of
+which has the constant slope $`(m \lambda) / m = \lambda`.
 
-When `σ` moreover preserves a rank-one discrete valuation of which `π` is a uniformizer, the
-condition `m λ ∈ ℤ` is also necessary (`LinearMap.HasNewtonSlopes.exists_int_card_mul_eq`). So
-the decreasing tuples of Newton slopes of isocrystals of height `n` are exactly the Newton vectors
-`TauCeti.IsNewtonVector` of height `n`. Over the fraction field `K(p, k)` of the Witt vectors of a
-perfect field (`WittVector.isNewtonVector_iff_antitone_and_exists_bijective_hasNewtonSlopes`, in
-`TauCeti.RingTheory.Isocrystal.DecentBasis.WittVector`) this says that every Newton vector is the
-Newton vector of an isocrystal: the existence half of the classification of isocrystals over an
-algebraically closed residue field by their Newton vectors.
+When $`\sigma` moreover preserves a rank-one discrete valuation of which $`\pi` is a uniformizer,
+the condition $`m \lambda \in \mathbb{Z}` is also necessary
+({name}`LinearMap.HasNewtonSlopes.exists_int_card_mul_eq`). So the decreasing tuples of Newton
+slopes of isocrystals of height $`n` are exactly the Newton vectors {name}`TauCeti.IsNewtonVector`
+of height $`n`. Over the fraction field $`K(p, k)` of the Witt vectors of a perfect field
+({name (scope := "TauCeti.RingTheory.Isocrystal.DecentBasis.WittVector")}`TauCeti.WittVector.isNewtonVector_iff_antitone_and_exists_bijective_hasNewtonSlopes`,
+in {module -checked}`TauCeti.RingTheory.Isocrystal.DecentBasis.WittVector`) this says that every
+Newton vector is the Newton vector of an isocrystal: the existence half of the classification of
+isocrystals over an algebraically closed residue field by their Newton vectors.
 
-For a finite direct sum of standard blocks `D(sᵢ, rᵢ)`, any tuple of Newton slopes of the sum
-contains each rational `q` as often as the total rank of the blocks of slope `q`. If each
-`sᵢ / rᵢ` is in lowest terms, this is `q.den` times the number of blocks of slope `q`: the multiset
-of slopes with block multiplicities is recovered from the Newton slopes.
+For a finite direct sum of standard blocks $`D(s_i, r_i)`, any tuple of Newton slopes of the sum
+contains each rational $`q` as often as the total rank of the blocks of slope $`q`. If each
+$`s_i / r_i` is in lowest terms, this is {name}`Rat.den` of $`q` times the number of blocks of slope
+$`q`: the multiset of slopes with block multiplicities is recovered from the Newton slopes.
 
 ## Main results
 
-* `LinearMap.HasNewtonSlopes.piMap`: Newton slopes of a coordinatewise map on a finite product
-  are the concatenation of the Newton slopes of its components.
-* `LinearMap.HasNewtonSlopes.card_filter_eq_sum_of_standardBlockFrobenius`: a tuple of Newton
-  slopes of a direct sum of standard blocks `D(sᵢ, rᵢ)` takes the value `q` as often as the total
-  rank of the blocks of slope `q`.
-* `LinearMap.HasNewtonSlopes.card_filter_eq_den_mul_of_standardBlockFrobenius`: a tuple of Newton
-  slopes of a direct sum of standard blocks `D(sᵢ, rᵢ)` with `sᵢ / rᵢ` in lowest terms takes the
-  value `q` exactly `q.den` times the number of blocks of slope `q`.
-* `TauCeti.exists_bijective_hasNewtonSlopes`: every tuple with `m λ ∈ ℤ` for each slope `λ` of
-  multiplicity `m` is the tuple of Newton slopes of a bijective `σ`-semilinear map on `L ^ ι`.
-* `TauCeti.exists_bijective_hasNewtonSlopes_iff`: for a uniformizer `π` of a discrete valuation
-  preserved by `σ`, this condition is also necessary.
-* `TauCeti.isNewtonVector_iff_antitone_and_exists_bijective_hasNewtonSlopes`: the Newton vectors
-  of height `n` are exactly the decreasing tuples of Newton slopes of bijective `σ`-semilinear
-  maps on `L ^ n`.
+* {forward}`LinearMap.HasNewtonSlopes.piMap`: Newton slopes of a coordinatewise map on a finite
+  product are the concatenation of the Newton slopes of its components.
+* {forward}`LinearMap.HasNewtonSlopes.card_filter_eq_sum_of_standardBlockFrobenius`: a tuple of
+  Newton slopes of a direct sum of standard blocks $`D(s_i, r_i)` takes the value $`q` as often as
+  the total rank of the blocks of slope $`q`.
+* {forward}`LinearMap.HasNewtonSlopes.card_filter_eq_den_mul_of_standardBlockFrobenius`: a tuple of
+  Newton slopes of a direct sum of standard blocks $`D(s_i, r_i)` with $`s_i / r_i` in lowest terms
+  takes the value $`q` exactly {name}`Rat.den` of $`q` times the number of blocks of slope $`q`.
+* {forward}`TauCeti.exists_bijective_hasNewtonSlopes`: every tuple with $`m \lambda \in \mathbb{Z}`
+  for each slope $`\lambda` of multiplicity $`m` is the tuple of Newton slopes of a bijective
+  $`\sigma`-semilinear map on $`L^{\iota}`.
+* {forward}`TauCeti.exists_bijective_hasNewtonSlopes_iff`: for a uniformizer $`\pi` of a discrete
+  valuation preserved by $`\sigma`, this condition is also necessary.
+* {forward}`TauCeti.isNewtonVector_iff_antitone_and_exists_bijective_hasNewtonSlopes`: the Newton
+  vectors of height $`n` are exactly the decreasing tuples of Newton slopes of bijective
+  $`\sigma`-semilinear maps on $`L^n`.
 
 ## References
 
-* R. E. Kottwitz, *Isocrystals with additional structure*, Compositio Math. 56 (1985), §4.3.
-* J. Lurie, *Lecture 26: Isocrystals*, Math 205 notes, Theorem 6.
+* R. E. Kottwitz, _Isocrystals with additional structure_, Compositio Math. 56 (1985), §4.3.
+* J. Lurie, _Lecture 26: Isocrystals_, Math 205 notes, Theorem 6.
 -/
 
 public section
@@ -70,9 +75,9 @@ namespace LinearMap
 variable {L : Type*} [Field L] {σ : L →+* L} {π : L} {J : Type*}
   {V : J → Type*} [∀ j, AddCommGroup (V j)] [∀ j, Module L (V j)] {κ : J → Type*}
 
-/-- **Newton slopes of a direct sum.** If `σ` fixes `π` and `Ψ` acts on a finite product
-`∏ j, V j` coordinatewise by maps `Φ j` with Newton slopes `s j`, then `Ψ` has the Newton slopes
-`s j i`, indexed by the pairs `⟨j, i⟩`. -/
+/-- *Newton slopes of a direct sum.* If {lean}`σ` fixes {lean}`π` and {lean}`Ψ` acts on a finite
+product $`\prod_j V(j)` coordinatewise by maps $`\Phi j` with Newton slopes $`s(j)`, then {lean}`Ψ`
+has the Newton slopes $`s(j, i)`, indexed by the pairs $`\langle j, i\rangle`. -/
 theorem HasNewtonSlopes.piMap [Finite J] (hσπ : σ π = π) {Φ : ∀ j, V j →ₛₗ[σ] V j}
     {Ψ : (∀ j, V j) →ₛₗ[σ] (∀ j, V j)} (hΨ : ∀ x j, Ψ x j = Φ j (x j)) {s : ∀ j, κ j → ℚ}
     (hs : ∀ j, (Φ j).HasNewtonSlopes π (s j)) :
@@ -98,8 +103,8 @@ namespace TauCeti
 
 variable {L : Type*} [Field L] {ι : Type*} [Fintype ι]
 
-/-- The multiplicity condition `m λ ∈ ℤ` on the slopes of `s`, stated for every rational `q`:
-a rational that is not a slope has multiplicity `0`. -/
+/-- The multiplicity condition $`m \lambda \in \mathbb{Z}` on the slopes of {lean}`s`, stated for
+every rational {lean}`q`: a rational that is not a slope has multiplicity $`0`. -/
 private theorem exists_int_card_mul_eq_of_forall {s : ι → ℚ}
     (hs : ∀ i, ∃ z : ℤ, (#{j | s j = s i} : ℚ) * s i = z) (q : ℚ) :
     ∃ z : ℤ, (#{j | s j = q} : ℚ) * q = z := by
@@ -109,10 +114,11 @@ private theorem exists_int_card_mul_eq_of_forall {s : ι → ℚ}
   · push Not at h
     exact ⟨0, by simp [filter_false_of_mem fun i _ => h i]⟩
 
-/-- **Every Newton vector is realized.** If `σ` fixes `π ≠ 0`, then every tuple `s` of rationals
-in which each slope `λ`, occurring with multiplicity `m`, has `m λ ∈ ℤ` is the tuple of Newton
-slopes of a bijective `σ`-semilinear map on `L ^ ι`: the direct sum of the standard blocks
-`D(m λ, m)` over the distinct slopes `λ`. -/
+/-- *Every Newton vector is realized.* If {lean}`σ` fixes $`\pi \ne 0`, then every tuple {lean}`s`
+of rationals in which each slope $`\lambda`, occurring with multiplicity $`m`, has
+$`m \lambda \in \mathbb{Z}` is the tuple of Newton slopes of a bijective {lean}`σ`-semilinear map on
+$`L^{\iota}`: the direct sum of the standard blocks $`D(m \lambda, m)` over the distinct slopes
+$`\lambda`. -/
 theorem exists_bijective_hasNewtonSlopes {σ : L ≃+* L} {π : L} (hπ : π ≠ 0) (hσπ : σ π = π)
     {s : ι → ℚ} (hs : ∀ i, ∃ z : ℤ, (#{j | s j = s i} : ℚ) * s i = z) :
     ∃ Φ : (ι → L) →ₛₗ[(σ : L →+* L)] (ι → L), Bijective Φ ∧ Φ.HasNewtonSlopes π s := by
@@ -152,10 +158,10 @@ theorem exists_bijective_hasNewtonSlopes {σ : L ≃+* L} {π : L} (hπ : π ≠
       simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply]
   rwa [hs'] at h
 
-/-- **Slope counts of a sum of standard blocks.** Let `σ` fix `π ≠ 0` and preserve a valuation `v`
-with `v π ≠ 1`. Let `Ψ` act coordinatewise on `∏ i, L ^ (r i)` by the standard blocks `D(s i, r i)`.
-Then every tuple `t` of Newton slopes of `Ψ` takes each rational value `q` as often as the total
-rank of the blocks of slope `q`. -/
+/-- *Slope counts of a sum of standard blocks.* Let {lean}`σ` fix $`\pi \ne 0` and preserve a
+valuation {lean}`v` with {lean}`v π ≠ 1`. Let {lean}`Ψ` act coordinatewise on $`\prod_i L^{r(i)}` by
+the standard blocks $`D(s(i), r(i))`. Then every tuple {lean}`t` of Newton slopes of {lean}`Ψ` takes
+each rational value {lean}`q` as often as the total rank of the blocks of slope {lean}`q`. -/
 theorem _root_.LinearMap.HasNewtonSlopes.card_filter_eq_sum_of_standardBlockFrobenius
     {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀] {v : Valuation L Γ₀} {σ : L ≃+* L} {π : L}
     (hv : ∀ x, v (σ x) = v x) (hπ : π ≠ 0) (hvπ : v π ≠ 1) (hσπ : σ π = π) {I : Type*} [Fintype I]
@@ -173,10 +179,11 @@ theorem _root_.LinearMap.HasNewtonSlopes.card_filter_eq_sum_of_standardBlockFrob
   refine Finset.sum_congr rfl fun i _ => ?_
   by_cases hi : (s i : ℚ) / r i = q <;> simp [hi]
 
-/-- **Block counts from Newton slopes.** Let `σ` fix `π ≠ 0` and preserve a valuation `v` with
-`v π ≠ 1`. Let `Ψ` act coordinatewise on `∏ i, L ^ (r i)` by the standard blocks `D(s i, r i)`,
-where each fraction `s i / r i` is in lowest terms. Then every tuple `t` of Newton slopes of `Ψ`
-takes each rational value `q` exactly `q.den` times the number of blocks of slope `q`. -/
+/-- *Block counts from Newton slopes.* Let {lean}`σ` fix $`\pi \ne 0` and preserve a valuation
+{lean}`v` with {lean}`v π ≠ 1`. Let {lean}`Ψ` act coordinatewise on $`\prod_i L^{r(i)}` by the
+standard blocks $`D(s(i), r(i))`, where each fraction $`s(i) / r(i)` is in lowest terms. Then every
+tuple {lean}`t` of Newton slopes of {lean}`Ψ` takes each rational value {lean}`q` exactly
+{lean}`q.den` times the number of blocks of slope {lean}`q`. -/
 theorem _root_.LinearMap.HasNewtonSlopes.card_filter_eq_den_mul_of_standardBlockFrobenius
     {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀] {v : Valuation L Γ₀} {σ : L ≃+* L} {π : L}
     (hv : ∀ x, v (σ x) = v x) (hπ : π ≠ 0) (hvπ : v π ≠ 1) (hσπ : σ π = π) {I : Type*} [Fintype I]
@@ -198,10 +205,10 @@ theorem _root_.LinearMap.HasNewtonSlopes.card_filter_eq_den_mul_of_standardBlock
 variable {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀] {v : Valuation L Γ₀}
   [v.IsRankOneDiscrete] {σ : L ≃+* L} {π : L}
 
-/-- **The tuples of Newton slopes.** If `σ` fixes a uniformizer `π` of a rank-one discrete
-valuation which it preserves, a tuple `s` of rationals is the tuple of Newton slopes of a bijective
-`σ`-semilinear map on `L ^ ι` exactly when each slope `λ`, occurring with multiplicity `m`, has
-`m λ ∈ ℤ`. -/
+/-- *The tuples of Newton slopes.* If {lean}`σ` fixes a uniformizer {lean}`π` of a rank-one discrete
+valuation which it preserves, a tuple {lean}`s` of rationals is the tuple of Newton slopes of a
+bijective {lean}`σ`-semilinear map on $`L^{\iota}` exactly when each slope $`\lambda`, occurring
+with multiplicity $`m`, has $`m \lambda \in \mathbb{Z}`. -/
 theorem exists_bijective_hasNewtonSlopes_iff (hv : ∀ x, v (σ x) = v x) (hπ : v.IsUniformizer π)
     (hσπ : σ π = π) {s : ι → ℚ} :
     (∃ Φ : (ι → L) →ₛₗ[(σ : L →+* L)] (ι → L), Bijective Φ ∧ Φ.HasNewtonSlopes π s) ↔
@@ -209,10 +216,10 @@ theorem exists_bijective_hasNewtonSlopes_iff (hv : ∀ x, v (σ x) = v x) (hπ :
   ⟨fun ⟨_, _, h⟩ => h.exists_int_card_mul_eq hv hπ hσπ,
     exists_bijective_hasNewtonSlopes hπ.ne_zero hσπ⟩
 
-/-- **Newton vectors are the decreasing tuples of Newton slopes.** If `σ` fixes a uniformizer `π`
-of a rank-one discrete valuation which it preserves, a tuple `ν` of rationals of length `n` is a
-Newton vector exactly when it is decreasing and is the tuple of Newton slopes of a bijective
-`σ`-semilinear map on `L ^ n`. -/
+/-- *Newton vectors are the decreasing tuples of Newton slopes.* If {lean}`σ` fixes a uniformizer
+{lean}`π` of a rank-one discrete valuation which it preserves, a tuple {lean}`ν` of rationals of
+length {lean}`n` is a Newton vector exactly when it is decreasing and is the tuple of Newton slopes
+of a bijective {lean}`σ`-semilinear map on $`L^n`. -/
 theorem isNewtonVector_iff_antitone_and_exists_bijective_hasNewtonSlopes (hv : ∀ x, v (σ x) = v x)
     (hπ : v.IsUniformizer π) (hσπ : σ π = π) {n : ℕ} {ν : Fin n → ℚ} :
     IsNewtonVector ν ↔ Antitone ν ∧

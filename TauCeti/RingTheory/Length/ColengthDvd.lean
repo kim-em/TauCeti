@@ -13,49 +13,63 @@ public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import TauCeti.RingTheory.DiscreteValuationRing.Length
 import TauCeti.RingTheory.Length
 import TauCeti.RingTheory.Length.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Colength bounds and lengths
 
-Over a noetherian domain `O` of Krull dimension at most one, for instance a discrete valuation
-ring, a colength bound `M ⊸_z N` (`Submodule.ColengthDvd M N z`) with `z ≠ 0` bounds the length of
-`M / (M ∩ N)` by the length of `O / (z)`. Over a discrete valuation ring the converse holds, so
-there the predicate is exactly the standard bound for a colength:
-`length (M / (M ∩ N)) ≤ length (O / (z)) = v(z)`. Neither `N ≤ M` nor finite generation of `M` is
-assumed.
+Over a noetherian domain $`O` of Krull dimension at most one, for instance a discrete valuation
+ring, a colength bound $`M \multimap_z N` ({forward}`Submodule.ColengthDvd` applied to $`M`, $`N`
+and $`z`) with $`z \ne 0` bounds the length of $`M / (M \cap N)` by the length of $`O / (z)`. Over a
+discrete valuation ring the converse holds, so there the predicate is exactly the standard bound for
+a colength: $`\operatorname{length}(M / (M \cap N)) \le \operatorname{length}(O / (z)) = v(z)`.
+Neither $`N \le M` nor finite generation of $`M` is assumed.
 
-For generators `Φ₁, …, Φₙ` of `M`, the matrix `m` given by the hypothesis carries them into `N`,
-so `M / (M ∩ N)` is a quotient of the cokernel of the transpose of `m` on `Oⁿ`. That cokernel has
-length `ord_O (det m)` (`Matrix.length_quotient_range_mulVecLin_eq_ord_det`), which is at most
-`ord_O z = length (O / (z))` since `det m ∣ z`; a general `M` is handled through its finitely
-generated submodules (`TauCeti.length_le_of_forall_fg`). Conversely, over a discrete valuation
-ring, the coefficient vectors of a family in `M` whose combinations lie in `N` form a submodule of
-`Oⁿ` of colength at most `v(z)`, spanned by the rows of a square matrix whose determinant has that
-colength as valuation (`IsDiscreteValuationRing.exists_matrix_span_range_row_eq`,
-`Matrix.length_quotient_span_range_eq_addVal_det`).
+For generators $`\Phi_1, \ldots, \Phi_n` of $`M`, the matrix $`m` given by the hypothesis carries
+them into $`N`, so $`M / (M \cap N)` is a quotient of the cokernel of the transpose of $`m` on
+$`O^n`. That cokernel has length $`\operatorname{ord}_O(\det m)`
+({name}`Matrix.length_quotient_range_mulVecLin_eq_ord_det`), which is at most
+$`\operatorname{ord}_O(z) = \operatorname{length}(O / (z))` since $`\det m \mid z`; a general $`M`
+is handled through its finitely generated submodules ({name}`TauCeti.length_le_of_forall_fg`).
+Conversely, over a discrete valuation ring, the coefficient vectors of a family in $`M` whose
+combinations lie in $`N` form a submodule of $`O^n` of colength at most $`v(z)`, spanned by the rows
+of a square matrix whose determinant has that colength as valuation
+({name}`IsDiscreteValuationRing.exists_matrix_span_range_row_eq`,
+{name}`Matrix.length_quotient_span_range_eq_addVal_det`).
 
 ## Main results
 
-* `Submodule.ColengthDvd.length_quotient_le`: `length (M / (M ∩ N)) ≤ length (O / (z))`.
-* `Module.End.IsOntoUpToColength.exists_length_quotient_le`: for an endomorphism `y` onto `M` modulo
-  `p ^ n` up to colength `c`, the length of `M / (y (M) + p ^ n M)` is at most `l` times the length
-  of `O / (p)` for some natural number `l ≤ c`.
-* `Submodule.colengthDvd_of_length_quotient_le`, `Submodule.colengthDvd_iff_length_quotient_le`:
-  over a discrete valuation ring, `M ⊸_z N` holds exactly when
-  `length (M / (M ∩ N)) ≤ length (O / (z))`.
-* `Module.End.isOntoUpToColength_iff_length_quotient_le`: over a discrete valuation ring, for
-  `c ≥ 0`, `y` is onto `M` modulo `p ^ n` up to colength `c` exactly when `y(M) ⊆ M`
-  and `length (M / (y (M) + p ^ n M)) ≤ ⌊c⌋ * length (O / (p))`.
+* {forward}`Submodule.ColengthDvd.length_quotient_le`:
+  $`\operatorname{length}(M / (M \cap N)) \le \operatorname{length}(O / (z))`.
+* {forward}`Module.End.IsOntoUpToColength.exists_length_quotient_le`: for an endomorphism $`y` onto
+  $`M` modulo $`p^n` up to colength $`c`, the length of $`M / (y (M) + p^n M)` is at most $`l` times
+  the length of $`O / (p)` for some natural number $`l \le c`.
+* {forward}`Submodule.colengthDvd_of_length_quotient_le`,
+  {forward}`Submodule.colengthDvd_iff_length_quotient_le`: over a discrete valuation ring,
+  $`M \multimap_z N` holds exactly when
+  $`\operatorname{length}(M / (M \cap N)) \le \operatorname{length}(O / (z))`.
+* {forward}`Module.End.isOntoUpToColength_iff_length_quotient_le`: over a discrete valuation ring,
+  for $`c \ge 0`, $`y` is onto $`M` modulo $`p^n` up to colength $`c` exactly when
+  $`y(M) \subseteq M` and
+  $`\operatorname{length}(M / (y(M) + p^n M)) \le \lfloor c \rfloor \cdot \operatorname{length}(O / (p))`.
 
 ## References
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic
 PBC) at commit 72fead102f663d5c7a407964a13dc0cf9d977207, file
-`grh/src/New/Reduction/Lattices/Colength.lean` (`New.ColengthDvd.relLength_le`,
-`New.IsOntoUpToColength.exists_relLength_le`), stated there over a discrete valuation ring and
+[grh/src/New/Reduction/Lattices/Colength.lean][Colength]
+([New.ColengthDvd.relLength\_le][Colength-216],
+[New.IsOntoUpToColength.exists\_relLength\_le][Colength-257]), stated there over a discrete
+valuation ring and
 proved through the Smith normal form. The converse comparisons over a discrete valuation ring are
-not in grh-lean; they rest on the elementary divisor theorem (N. Bourbaki, *Algebra*, Chapter VII,
+not in grh-lean; they rest on the elementary divisor theorem (N. Bourbaki, _Algebra_, Chapter VII,
 §4).
+
+[Colength]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/Colength.lean
+[Colength-216]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/Colength.lean#L216
+[Colength-257]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/Colength.lean#L257
 -/
 
 public section
@@ -69,7 +83,8 @@ section KrullDimLE
 variable {O V : Type*} [CommRing O] [IsDomain O] [IsNoetherianRing O] [Ring.KrullDimLE 1 O]
   [AddCommGroup V] [Module O V] {M N : Submodule O V} {z : O}
 
-/-- The case of a finitely generated `M` of `Submodule.ColengthDvd.length_quotient_le`. -/
+/-- The case of a finitely generated {lean}`M` of
+{forward}`Submodule.ColengthDvd.length_quotient_le`. -/
 private theorem ColengthDvd.length_quotient_le_of_fg (hMN : ColengthDvd M N z) (hM : M.FG)
     (hz : z ≠ 0) :
     Module.length O (M ⧸ N.comap M.subtype) ≤ Module.length O (O ⧸ Ideal.span {z}) := by
@@ -110,10 +125,10 @@ private theorem ColengthDvd.length_quotient_le_of_fg (hMN : ColengthDvd M N z) (
     _ ≤ Ring.ord O z := Ring.ord_le_ord_of_dvd hm_det
     _ = Module.length O (O ⧸ Ideal.span {z}) := by rw [Ring.ord]
 
-/-- **A colength bound bounds a length.** Over a noetherian domain of dimension at most one, for
-instance a discrete valuation ring, let the colength of `N` in `M` divide `z ≠ 0` (`N ≤ M` is not
-assumed, nor that `M` is finitely generated). Then `M / (M ∩ N)` has length at most that of
-`O / (z)`. -/
+/-- *A colength bound bounds a length.* Over a noetherian domain of dimension at most one, for
+instance a discrete valuation ring, let the colength of {lean}`N` in {lean}`M` divide $`z \ne 0`
+($`N \le M` is not assumed, nor that {lean}`M` is finitely generated). Then $`M / (M \cap N)` has
+length at most that of $`O / (z)`. -/
 theorem ColengthDvd.length_quotient_le (hMN : ColengthDvd M N z) (hz : z ≠ 0) :
     Module.length O (M ⧸ N.comap M.subtype) ≤ Module.length O (O ⧸ Ideal.span {z}) := by
   set K := N.comap M.subtype
@@ -138,9 +153,9 @@ theorem ColengthDvd.length_quotient_le (hMN : ColengthDvd M N z) (hz : z ≠ 0) 
         (hMN.mono hM₀ le_rfl).length_quotient_le_of_fg (fg_span (Set.finite_range _)) hz
 
 /-- Over a noetherian domain of dimension at most one, for instance a discrete valuation ring, let
-`p ≠ 0`, and let the endomorphism `y` be onto `M` modulo `p ^ n` up to colength `c`. Then for some
-natural number `l ≤ c` the length of `M / (y (M) + p ^ n M)` is at most `l` times the length of
-`O / (p)`. -/
+$`p \ne 0`, and let the endomorphism {lean}`y` be onto {lean}`M` modulo $`p^n` up to colength
+{lean}`c`. Then for some natural number $`l \le c` the length of $`M / (y (M) + p^n M)` is at most
+$`l` times the length of $`O / (p)`. -/
 theorem _root_.Module.End.IsOntoUpToColength.exists_length_quotient_le {p : O} {n : ℕ}
     {y : Module.End O V} {c : ℝ} (h_onto : y.IsOntoUpToColength M p n c) (hp : p ≠ 0) :
     ∃ l : ℕ, l ≤ c ∧ Module.length O (M ⧸ (M.map y ⊔ p ^ n • M).comap M.subtype) ≤
@@ -158,9 +173,9 @@ open IsDiscreteValuationRing
 variable {O V : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
   [AddCommGroup V] [Module O V] {M N : Submodule O V} {z : O}
 
-/-- **A length bound gives a colength bound.** Over a discrete valuation ring, if `M / (M ∩ N)`
-has length at most that of `O / (z)`, then the colength of `N` in `M` divides `z`. Neither
-`N ≤ M` nor finite generation of `M` is assumed. -/
+/-- *A length bound gives a colength bound.* Over a discrete valuation ring, if $`M / (M \cap N)`
+has length at most that of $`O / (z)`, then the colength of {lean}`N` in {lean}`M` divides
+{lean}`z`. Neither $`N \le M` nor finite generation of {lean}`M` is assumed. -/
 theorem colengthDvd_of_length_quotient_le
     (h : Module.length O (M ⧸ N.comap M.subtype) ≤ Module.length O (O ⧸ Ideal.span {z})) :
     M.ColengthDvd N z := by
@@ -189,10 +204,11 @@ theorem colengthDvd_of_length_quotient_le
     exact hlen
   · simpa only [Matrix.row] using (hker (m i)).1 (hm ▸ subset_span ⟨i, rfl⟩)
 
-/-- **Colength and length.** Over a discrete valuation ring, the colength of `N` in `M` divides
-`z` exactly when `M / (M ∩ N)` has length at most that of `O / (z)`, that is, at most the
-valuation of `z` (`IsDiscreteValuationRing.length_quotient_span_singleton_eq_addVal`). For
-`z = 0` both sides hold. -/
+/-- *Colength and length.* Over a discrete valuation ring, the colength of {lean}`N` in {lean}`M`
+divides {lean}`z` exactly when $`M / (M \cap N)` has length at most that of $`O / (z)`, that is, at
+most the valuation of {lean}`z`
+({name}`IsDiscreteValuationRing.length_quotient_span_singleton_eq_addVal`). For $`z = 0` both sides
+hold. -/
 theorem colengthDvd_iff_length_quotient_le :
     M.ColengthDvd N z ↔
       Module.length O (M ⧸ N.comap M.subtype) ≤ Module.length O (O ⧸ Ideal.span {z}) := by
@@ -213,10 +229,10 @@ open Submodule
 variable {O V : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
   [AddCommGroup V] [Module O V] {M : Submodule O V}
 
-/-- **Onto up to colength, and length.** Over a discrete valuation ring, for `c ≥ 0`, an
-endomorphism `y` is onto `M` modulo `p ^ n` up to colength `c` exactly when `y(M) ⊆ M` and
-`M / (y(M) + p ^ n M)` has length at most `⌊c⌋` times that of `O / (p)`, that is, at most `⌊c⌋`
-times the valuation of `p`. -/
+/-- *Onto up to colength, and length.* Over a discrete valuation ring, for $`c \ge 0`, an
+endomorphism {lean}`y` is onto {lean}`M` modulo $`p^n` up to colength {lean}`c` exactly when
+$`y(M) \subseteq M` and $`M / (y(M) + p^n M)` has length at most $`\lfloor c\rfloor` times that of
+$`O / (p)`, that is, at most $`\lfloor c\rfloor` times the valuation of {lean}`p`. -/
 theorem isOntoUpToColength_iff_length_quotient_le {p : O} {n : ℕ} {c : ℝ} (hc : 0 ≤ c)
     {y : Module.End O V} :
     y.IsOntoUpToColength M p n c ↔ M.map y ≤ M ∧

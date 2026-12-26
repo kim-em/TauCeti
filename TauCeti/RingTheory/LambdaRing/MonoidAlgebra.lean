@@ -7,64 +7,72 @@ module
 
 public import TauCeti.Algebra.MonoidAlgebra.Basic
 public import TauCeti.RingTheory.LambdaRing.Binomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The line-monomial pre-λ structure on a monoid algebra
 
-Let `A` be a commutative ring with a pre-λ structure and `M` a commutative monoid. The monoid
-algebra `A[M]` carries the *line-monomial* pre-λ structure, in which a coefficient `a` placed at
-a basis monomial `[m]` has the total operation of `a`, with `t` rescaled by `[m]`. Since the total
+Let $`A` be a commutative ring with a pre-λ structure and $`M` a commutative monoid. The monoid
+algebra $`A[M]` carries the _line-monomial_ pre-λ structure, in which a coefficient $`a` placed at a
+basis monomial $`[m]` has the total operation of $`a`, with $`t` rescaled by $`[m]`. Since the total
 operation turns sums into products, it is
 
-```text
+```
 λ_t (∑ aₘ [m]) = ∏ₘ ∑ₖ λᵏ(aₘ) [m]ᵏ tᵏ,
 ```
 
-so `λⁿ (a [m]) = λⁿ(a) [mⁿ]`. When `1` is a line element of `A`, every basis monomial `[m]` is a
-line element of `A[M]`, `λ_t [m] = 1 + [m] t`. The structure is natural in the coefficients, along
-morphisms of pre-λ structures, and in the monoid, along monoid homomorphisms.
+so $`\lambda^n(a [m]) = \lambda^n(a) [m^n]`. When $`1` is a line element of $`A`, every basis
+monomial $`[m]` is a line element of $`A[M]`, $`\lambda_t([m]) = 1 + [m] t`. The structure is
+natural in the coefficients, along morphisms of pre-λ structures, and in the monoid, along monoid
+homomorphisms.
 
-For the binomial structure on `ℤ` and any commutative monoid `M`, every basis monomial is a line
-element: `λ_t (∑ cₘ [m]) = ∏ (1 + [m] t) ^ cₘ` and `λⁿ (c [m]) = (c choose n) [mⁿ]`. It is the
-unique pre-λ structure on `ℤ[M]` in which every basis monomial is a line element, and for the
-trivial monoid it is the binomial structure on `ℤ`. Laurent polynomials `ℤ[u, u⁻¹]` and
-polynomials `ℤ[u]` are the cases `M = Multiplicative ℤ` and `M = Multiplicative ℕ`. When `M` is
-the character group of a diagonalizable group, `ℤ[M]` is the representation ring of that group,
-and this is its λ-structure, the characters being lines. A monoid homomorphism from `M` to a pre-λ
-ring with values in line elements extends to a morphism from the line-monomial structure on
-`ℤ[M]`. The line-monomial structure on `A[M]` is special exactly when the structure on `A` is
-(`TauCeti.PreLambdaStructure.isSpecial_lineMonomial_iff`); in particular it is special on `ℤ[M]`.
+For the binomial structure on $`\mathbb{Z}` and any commutative monoid $`M`, every basis monomial is
+a line element: $`\lambda_t\left(\sum c_m [m]\right) = \prod (1 + [m] t)^{c_m}` and
+$`\lambda^n(c [m]) = \binom{c}{n} [m^n]`. It is the unique pre-λ structure on $`\mathbb{Z}[M]` in
+which every basis monomial is a line element, and for the trivial monoid it is the binomial
+structure on $`\mathbb{Z}`. Laurent polynomials $`\mathbb{Z}[u, u^{-1}]` and polynomials
+$`\mathbb{Z}[u]` are the cases {forward_lean}`M = Multiplicative ℤ` and
+{forward_lean}`M = Multiplicative ℕ`. When $`M` is the character group of a diagonalizable group,
+$`\mathbb{Z}[M]` is the representation ring of that group, and this is its λ-structure, the
+characters being lines. A monoid homomorphism from $`M` to a pre-λ ring with values in line elements
+extends to a morphism from the line-monomial structure on $`\mathbb{Z}[M]`. The line-monomial
+structure on $`A[M]` is special exactly when the structure on $`A` is
+({name (scope := "TauCeti.RingTheory.LambdaRing.Special")}`TauCeti.PreLambdaStructure.isSpecial_lineMonomial_iff`);
+in particular it is special on $`\mathbb{Z}[M]`.
 
 ## Main definitions
 
-* `TauCeti.PreLambdaStructure.lineMonomial Λ M`: the line-monomial structure on `A[M]`, for a
-  pre-λ structure `Λ` on `A`.
-* `TauCeti.PreLambdaStructure.lineMonomialMap`: the coefficientwise map `A[M] → B[M]` induced by a
-  morphism of pre-λ structures `A → B`, as a morphism of line-monomial structures.
-* `TauCeti.PreLambdaStructure.lineMonomialMapDomain`: the map `A[M] → A[N]` induced by a monoid
-  homomorphism `M →* N`, as a morphism of line-monomial structures.
-* `TauCeti.PreLambdaStructure.lineMonomialSingleOneHom`: the inclusion `a ↦ a [1]` of the
-  coefficients, as a morphism of pre-λ structures.
-* `TauCeti.PreLambdaStructure.lineMonomialLift`: the morphism `ℤ[M] → R` to a pre-λ ring induced
-  by a monoid homomorphism `M →* R` with values in line elements.
+* {forward}`TauCeti.PreLambdaStructure.lineMonomial` applied to $`\Lambda` and $`M`: the
+  line-monomial structure on $`A[M]`, for a pre-λ structure $`\Lambda` on $`A`.
+* {forward}`TauCeti.PreLambdaStructure.lineMonomialMap`: the coefficientwise map $`A[M] \to B[M]`
+  induced by a morphism of pre-λ structures $`A \to B`, as a morphism of line-monomial structures.
+* {forward}`TauCeti.PreLambdaStructure.lineMonomialMapDomain`: the map $`A[M] \to A[N]` induced by a
+  monoid homomorphism $`M \to N`, as a morphism of line-monomial structures.
+* {forward}`TauCeti.PreLambdaStructure.lineMonomialSingleOneHom`: the inclusion $`a \mapsto a [1]`
+  of the coefficients, as a morphism of pre-λ structures.
+* {forward}`TauCeti.PreLambdaStructure.lineMonomialLift`: the morphism $`\mathbb{Z}[M] \to R` to a
+  pre-λ ring induced by a monoid homomorphism $`M \to R` with values in line elements.
 
 ## Main results
 
-* `TauCeti.PreLambdaStructure.lineMonomial_lambda_single`: `λⁿ (a [m]) = λⁿ(a) [mⁿ]`.
-* `TauCeti.PreLambdaStructure.totalSeries_lineMonomial`: the product formula for the total
-  operation, and `TauCeti.PreLambdaStructure.totalSeries_lineMonomial_binomial_int` on `ℤ[M]`:
-  `λ_t (∑ cₘ [m]) = ∏ (1 + [m] t) ^ cₘ`.
-* `TauCeti.PreLambdaStructure.isLine_lineMonomial_of`: if `1` is a line element of `A`, basis
-  monomials are line elements.
-* `TauCeti.PreLambdaStructure.eq_lineMonomial_binomial_int`: uniqueness, among pre-λ structures
-  on `ℤ[M]` in which every basis monomial is a line element.
-* `TauCeti.PreLambdaStructure.lineMonomial_hom_ext`: a morphism out of the line-monomial
-  structure on `ℤ[M]` is determined by its values on the basis monomials.
+* {forward}`TauCeti.PreLambdaStructure.lineMonomial_lambda_single`:
+  $`\lambda^n(a [m]) = \lambda^n(a) [m^n]`.
+* {forward}`TauCeti.PreLambdaStructure.totalSeries_lineMonomial`: the product formula for the total
+  operation, and {forward}`TauCeti.PreLambdaStructure.totalSeries_lineMonomial_binomial_int` on
+  $`\mathbb{Z}[M]`: $`\lambda_t\left(\sum c_m [m]\right) = \prod (1 + [m] t)^{c_m}`.
+* {forward}`TauCeti.PreLambdaStructure.isLine_lineMonomial_of`: if $`1` is a line element of $`A`,
+  basis monomials are line elements.
+* {forward}`TauCeti.PreLambdaStructure.eq_lineMonomial_binomial_int`: uniqueness, among pre-λ
+  structures on $`\mathbb{Z}[M]` in which every basis monomial is a line element.
+* {forward}`TauCeti.PreLambdaStructure.lineMonomial_hom_ext`: a morphism out of the line-monomial
+  structure on $`\mathbb{Z}[M]` is determined by its values on the basis monomials.
 
 ## References
 
-* C. A. Weibel, *The K-book*, §II.4 and its exercises.
-* D. Knutson, *λ-rings and the representation theory of the symmetric group*, Lecture Notes in
+* C. A. Weibel, _The K-book_, §II.4 and its exercises.
+* D. Knutson, _λ-rings and the representation theory of the symmetric group_, Lecture Notes in
   Mathematics 308, Chapter I.
 -/
 
@@ -80,8 +88,9 @@ variable {A : Type*} [CommRing A] (Λ : PreLambdaStructure A) (M : Type*) [CommM
 variable {B : Type*} [CommRing B] {Λ' : PreLambdaStructure B} {N : Type*} [CommMonoid N]
 variable {B' : Type*} [CommRing B'] {Λ'' : PreLambdaStructure B'}
 
-/-- The total operation of the line-monomial structure: `∑ aₘ [m] ↦ ∏ λ_{[m] t}(aₘ)`, where
-`λ_{[m] t}(a)` is the total operation of `a` with `t` rescaled by `[m]`. -/
+/-- The total operation of the line-monomial structure:
+$`\sum a_m [m] \mapsto \prod \lambda_{[m] t}(a_m)`, where $`\lambda_{[m] t}(a)` is the total
+operation of $`a` with $`t` rescaled by $`[m]`. -/
 private def lineMonomialTotal : Multiplicative (MonoidAlgebra A M) →* (MonoidAlgebra A M)⟦X⟧ where
   toFun x := x.toAdd.coeff.prod fun m a =>
     rescale (of A M m) (PowerSeries.map singleOneRingHom (Λ.totalSeries a))
@@ -122,8 +131,10 @@ private theorem coeff_one_lineMonomialTotal (x : Multiplicative (MonoidAlgebra A
     simp
   | single m a => simp [coeff_lineMonomialTotal_single]
 
-/-- The line-monomial pre-λ structure on the monoid algebra `A[M]` of a commutative monoid over a
-ring with a pre-λ structure `Λ`: `λⁿ (a [m]) = λⁿ(a) [mⁿ]`, extended to sums by the sum law. -/
+/-- The line-monomial pre-λ structure on the monoid algebra $`A[M]` of a commutative monoid over a
+ring with a pre-λ structure {lean}`Λ`: $`\lambda^n(a [m]) = \lambda^n(a) [m^n]`, extended to sums by
+the sum law.
+-/
 def lineMonomial : PreLambdaStructure (MonoidAlgebra A M) :=
   ofTotalHom (lineMonomialTotal Λ M) (constantCoeff_lineMonomialTotal Λ M)
     (coeff_one_lineMonomialTotal Λ M)
@@ -131,14 +142,14 @@ def lineMonomial : PreLambdaStructure (MonoidAlgebra A M) :=
 variable {Λ M}
 
 /-- The operations of the line-monomial structure on a coefficient placed at a monomial:
-`λⁿ (a [m]) = λⁿ(a) [mⁿ]`. -/
+$`\lambda^n(a [m]) = \lambda^n(a) [m^n]`. -/
 @[simp]
 theorem lineMonomial_lambda_single (n : ℕ) (m : M) (a : A) :
     (lineMonomial Λ M).lambda n (single m a) = single (m ^ n) (Λ.lambda n a) := by
   simp [lineMonomial, coeff_lineMonomialTotal_single]
 
-/-- The total operation of the line-monomial structure on a coefficient `a` placed at a monomial
-`[m]` is the total operation of `a`, with `t` rescaled by `[m]`. -/
+/-- The total operation of the line-monomial structure on a coefficient {lean}`a` placed at a
+monomial $`[m]` is the total operation of {lean}`a`, with $`t` rescaled by $`[m]`. -/
 theorem totalSeries_lineMonomial_single (m : M) (a : A) :
     (lineMonomial Λ M).totalSeries (single m a) =
       rescale (of A M m) (PowerSeries.map singleOneRingHom (Λ.totalSeries a)) := by
@@ -147,15 +158,15 @@ theorem totalSeries_lineMonomial_single (m : M) (a : A) :
     lineMonomialTotal_single]
 
 /-- The total operation of the line-monomial structure is the product, over the monomials, of the
-total operations of the coefficients with `t` rescaled by the monomial:
-`λ_t (∑ aₘ [m]) = ∏ₘ ∑ₖ λᵏ(aₘ) [m]ᵏ tᵏ`. -/
+total operations of the coefficients with $`t` rescaled by the monomial:
+$`\lambda_t\left(\sum a_m [m]\right) = \prod_m \sum_k \lambda^k(a_m) [m]^k t^k`. -/
 theorem totalSeries_lineMonomial (x : MonoidAlgebra A M) :
     (lineMonomial Λ M).totalSeries x = x.coeff.prod fun m a =>
       rescale (of A M m) (PowerSeries.map singleOneRingHom (Λ.totalSeries a)) := by
   ext n
   simp [lineMonomial, lineMonomialTotal]
 
-/-- If `1` is a line element of the coefficients, every basis monomial is a line element of the
+/-- If $`1` is a line element of the coefficients, every basis monomial is a line element of the
 line-monomial structure. -/
 theorem isLine_lineMonomial_of (h : Λ.IsLine 1) (m : M) : (lineMonomial Λ M).IsLine (of A M m) := by
   refine (isLine_iff _).2 fun n hn => ?_
@@ -165,8 +176,9 @@ theorem totalSeries_lineMonomial_of (h : Λ.IsLine 1) (m : M) :
     (lineMonomial Λ M).totalSeries (of A M m) = 1 + C (of A M m) * X :=
   (isLine_lineMonomial_of h m).totalSeries_eq
 
-/-- The total operation of the line-monomial structure on `ℤ[M]` is the product of binomial
-series `λ_t (∑ cₘ [m]) = ∏ (1 + [m] t) ^ cₘ`, over the support. -/
+/-- The total operation of the line-monomial structure on $`\mathbb{Z}[M]` is the product of
+binomial series $`\lambda_t\left(\sum c_m [m]\right) = \prod (1 + [m] t)^{c_m}`, over the support.
+-/
 theorem totalSeries_lineMonomial_binomial_int (x : MonoidAlgebra ℤ M) :
     (lineMonomial (binomial ℤ) M).totalSeries x =
       ∏ m ∈ x.coeff.support, rescale (of ℤ M m) (binomialSeries _ (x.coeff m)) := by
@@ -175,9 +187,9 @@ theorem totalSeries_lineMonomial_binomial_int (x : MonoidAlgebra ℤ M) :
   ext n
   simp [coeff_rescale, binomialSeries_coeff, of_apply, single_pow, intCast_def]
 
-/-- Uniqueness of the line-monomial structure on `ℤ[M]`: a pre-λ structure on `ℤ[M]` in which
-every basis monomial is a line element is the line-monomial structure over the binomial
-structure on `ℤ`. -/
+/-- Uniqueness of the line-monomial structure on $`\mathbb{Z}[M]`: a pre-λ structure on
+$`\mathbb{Z}[M]` in which every basis monomial is a line element is the line-monomial structure over
+the binomial structure on $`\mathbb{Z}`. -/
 theorem eq_lineMonomial_binomial_int {Λ : PreLambdaStructure (MonoidAlgebra ℤ M)}
     (h : ∀ m, Λ.IsLine (of ℤ M m)) : Λ = lineMonomial (binomial ℤ) M := by
   refine ext_of_closure addSubgroupClosure_range_of ?_
@@ -185,8 +197,8 @@ theorem eq_lineMonomial_binomial_int {Λ : PreLambdaStructure (MonoidAlgebra ℤ
   rw [(h m).totalSeries_eq, totalSeries_lineMonomial_of isLine_binomial_one]
 
 variable (M) in
-/-- The coefficientwise map `A[M] → B[M]` induced by a morphism of pre-λ structures `A → B` is a
-morphism of line-monomial structures. -/
+/-- The coefficientwise map $`A[M] \to B[M]` induced by a morphism of pre-λ structures $`A \to B` is
+a morphism of line-monomial structures. -/
 def lineMonomialMap (f : PreLambdaHom Λ Λ') :
     PreLambdaHom (lineMonomial Λ M) (lineMonomial Λ' M) :=
   PreLambdaHom.ofClosure (mapRingHom M (f : A →+* B)) addSubgroupClosure_single <| by
@@ -228,8 +240,8 @@ theorem coe_lineMonomialMapDomain (f : M →* N) :
   PreLambdaHom.coe_ofClosure _ _ _
 
 variable (Λ M) in
-/-- The inclusion `a ↦ a [1]` of the coefficients into the monoid algebra, as a morphism into the
-line-monomial structure. -/
+/-- The inclusion $`a \mapsto a [1]` of the coefficients into the monoid algebra, as a morphism into
+the line-monomial structure. -/
 def lineMonomialSingleOneHom : PreLambdaHom Λ (lineMonomial Λ M) where
   __ := singleOneRingHom
   map_lambda' n a := by simp
@@ -243,9 +255,9 @@ section Lift
 
 variable {R : Type*} [CommRing R] {Λ : PreLambdaStructure R}
 
-/-- A monoid homomorphism `f : M →* R` with values in the line elements of `Λ` extends to a
-morphism of pre-λ structures from the line-monomial structure on `ℤ[M]`, sending `[m]` to
-`f m`. -/
+/-- A monoid homomorphism {lean}`f : M →* R` with values in the line elements of {lean}`Λ` extends
+to a morphism of pre-λ structures from the line-monomial structure on $`\mathbb{Z}[M]`, sending
+$`[m]` to $`f(m)`. -/
 def lineMonomialLift (f : M →* R) (hf : ∀ m, Λ.IsLine (f m)) :
     PreLambdaHom (lineMonomial (binomial ℤ) M) Λ :=
   PreLambdaHom.ofClosure (lift ℤ R M f : MonoidAlgebra ℤ M →+* R) addSubgroupClosure_range_of <| by
@@ -263,8 +275,8 @@ theorem lineMonomialLift_of (f : M →* R) (hf : ∀ m, Λ.IsLine (f m)) (m : M)
     lineMonomialLift f hf (of ℤ M m) = f m := by
   rw [coe_lineMonomialLift, lift_of]
 
-/-- A morphism out of the line-monomial structure on `ℤ[M]` is determined by its values on the
-basis monomials. -/
+/-- A morphism out of the line-monomial structure on $`\mathbb{Z}[M]` is determined by its values on
+the basis monomials. -/
 @[ext 1100]
 theorem lineMonomial_hom_ext {g g' : PreLambdaHom (lineMonomial (binomial ℤ) M) Λ}
     (h : ∀ m, g (of ℤ M m) = g' (of ℤ M m)) : g = g' := by

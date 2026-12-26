@@ -13,57 +13,62 @@ public import TauCeti.LinearAlgebra.PiTensorProduct.Divisible
 public import TauCeti.LinearAlgebra.TensorProduct.Basic
 public import TauCeti.RingTheory.MilnorK.Homogeneous
 public import TauCeti.RingTheory.Regular.IsSMulRegular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unique divisibility of Milnor K-groups
 
-Let `R` be a commutative ring and write the unit group additively, `U = Additive Rˣ`. The
-degree-two relations of Milnor K-theory are the *Steinberg tensors* `a ⊗ b ∈ U ⊗[ℤ] U` for units
-`a, b` with `a + b = 1`. This file proves that if `Xⁿ - a` splits into linear factors over `R`,
-the Steinberg tensor `a ⊗ b` is `n` times a sum of Steinberg tensors, and deduces that the Milnor
-K-groups `K_nᴹ(F)` of an algebraically closed field `F` are uniquely divisible for `n ≥ 2`.
+Let $`R` be a commutative ring and write the unit group additively,
+$`U = \operatorname{Additive}(R^\times)`. The degree-two relations of Milnor K-theory are the
+_Steinberg tensors_ $`a \otimes b \in U \otimes_{\mathbb{Z}} U` for units $`a, b` with $`a + b = 1`.
+This file proves that if $`X^n - a` splits into linear factors over $`R`, the Steinberg tensor
+$`a \otimes b` is $`n` times a sum of Steinberg tensors, and deduces that the Milnor K-groups
+$`K_n^M(F)` of an algebraically closed field $`F` are uniquely divisible for $`n \ge 2`.
 
-The argument is the root factorization of `Xⁿ - a`. Write `Xⁿ - a = ∏ (X - cᵢ)`, with roots
-counted with multiplicity. Evaluating at `1` gives `b = 1 - a = ∏ (1 - cᵢ)`. Each root is a unit
-with `cᵢⁿ = a`, and each `1 - cᵢ` divides the unit `b`, so it is a unit with
-`cᵢ + (1 - cᵢ) = 1`. Hence
+The argument is the root factorization of $`X^n - a`. Write $`X^n - a = \prod (X - c_i)`, with roots
+counted with multiplicity. Evaluating at $`1` gives $`b = 1 - a = \prod (1 - c_i)`. Each root is a
+unit with $`c_i^n = a`, and each $`1 - c_i` divides the unit $`b`, so it is a unit with
+$`c_i + (1 - c_i) = 1`. Hence
 
-`a ⊗ b = ∑ᵢ a ⊗ (1 - cᵢ) = ∑ᵢ cᵢⁿ ⊗ (1 - cᵢ) = n • ∑ᵢ cᵢ ⊗ (1 - cᵢ)`.
+$`a \otimes b = \sum_i a \otimes (1 - c_i) = \sum_i c_i^n \otimes (1 - c_i) = n \cdot \sum_i c_i \otimes (1 - c_i)`.
 
-Now let `m ≠ 0` be the multiplier and suppose every `Xᵐ - a` splits. Placing the identity above,
-with `m` in place of `n`, in two neighbouring entries of a pure tensor shows that every Steinberg
-relation module `R_n ⊆ U^{⊗ n}` of `TauCeti.MilnorK.steinbergRelations` is `m`-divisible. By
-`TauCeti.MilnorK.degreeEquiv`, `K_nᴹ(R)` is the quotient `U^{⊗ n} / R_n`. For `n ≥ 2` the tensor
-power has at least two `m`-divisible factors, so multiplication by `m` is bijective on it
-(`TauCeti.LinearAlgebra.PiTensorProduct.Divisible`), and it stays bijective on the quotient by
-the `m`-divisible submodule `R_n` (`TauCeti.RingTheory.Regular.IsSMulRegular`). Over a field of
-characteristic `p` the roots of `Xᵖ - a` all coincide, and the argument uses them with their
-multiplicity. Degree one is genuinely excluded: `Fˣ` is divisible but contains the roots of
-unity.
+Now let $`m \ne 0` be the multiplier and suppose every $`X^m - a` splits. Placing the identity
+above, with $`m` in place of $`n`, in two neighbouring entries of a pure tensor shows that every
+Steinberg relation module $`R_n \subseteq U^{\otimes n}` of
+{name}`TauCeti.MilnorK.steinbergRelations` is $`m`-divisible. By
+{name}`TauCeti.MilnorK.degreeEquiv`, $`K_n^M(R)` is the quotient $`U^{\otimes n} / R_n`. For
+$`n \ge 2` the tensor power has at least two $`m`-divisible factors, so multiplication by $`m` is
+bijective on it ({module}`TauCeti.LinearAlgebra.PiTensorProduct.Divisible`), and it stays bijective
+on the quotient by the $`m`-divisible submodule $`R_n`
+({module}`TauCeti.RingTheory.Regular.IsSMulRegular`). Over a field of characteristic $`p` the roots
+of $`X^p - a` all coincide, and the argument uses them with their multiplicity. Degree one is
+genuinely excluded: $`F^x` is divisible but contains the roots of unity.
 
-More elementarily, a product `{bᵐ} y` is `m ({b} y)`. So if every element of a set `S` of units
-is an `m`-th power, the subgroup `S · K_nᴹ(R)` spanned by the products `{a} y` with `a ∈ S` lies
-in `m K_{n+1}ᴹ(R)`. When `m` is invertible in the residue field of a henselian discretely valued
-field, its principal units are `m`-th powers, and this gives the rigidity of its Milnor K-groups
-modulo `m`.
+More elementarily, a product $`\{b^m\} y` is $`m (\{b\} y)`. So if every element of a set $`S` of
+units is an $`m`-th power, the subgroup $`S \cdot K_n^M(R)` spanned by the products $`\{a\} y` with
+$`a \in S` lies in $`m K_{n+1}^M(R)`. When $`m` is invertible in the residue field of a henselian
+discretely valued field, its principal units are $`m`-th powers, and this gives the rigidity of its
+Milnor K-groups modulo $`m`.
 
 ## Main results
 
-* `TauCeti.MilnorK.exists_nsmul_eq_of_mem_span_mul`: if every element of `S` is an `m`-th power,
-  then `S · K_nᴹ(R) ⊆ m K_{n+1}ᴹ(R)`.
-* `TauCeti.exists_ofMul_tmul_ofMul_eq_nsmul_sum`: if `a + b = 1` and `Xⁿ - a` splits, then
-  `a ⊗ b = n • ∑ᵢ cᵢ ⊗ dᵢ` for finitely many unit pairs with `cᵢ + dᵢ = 1` and `cᵢⁿ = a`; here
-  `n` is the multiplier.
-* `TauCeti.MilnorK.steinbergRelations_le_smul`: if every `Xᵐ - a` splits, the Steinberg relation
-  modules `R_n` are `m`-divisible.
-* `TauCeti.MilnorK.bijective_nsmul_degree`: if every `Xᵐ - a` splits, multiplication by `m ≠ 0`
-  is bijective on `K_nᴹ(R)` for `n ≥ 2`.
-* `TauCeti.MilnorK.bijective_nsmul_degree_of_isAlgClosed`: the Milnor K-groups of an
+* {forward}`TauCeti.MilnorK.exists_nsmul_eq_of_mem_span_mul`: if every element of $`S` is an $`m`-th
+  power, then $`S \cdot K_n^M(R) \subseteq m K_{n+1}^M(R)`.
+* {forward}`TauCeti.exists_ofMul_tmul_ofMul_eq_nsmul_sum`: if $`a + b = 1` and $`X^n - a` splits,
+  then $`a \otimes b = n \cdot \sum_i c_i \otimes d_i` for finitely many unit pairs with
+  $`c_i + d_i = 1` and $`c_i^n = a`; here $`n` is the multiplier.
+* {forward}`TauCeti.MilnorK.steinbergRelations_le_smul`: if every $`X^m - a` splits, the Steinberg
+  relation modules $`R_n` are $`m`-divisible.
+* {forward}`TauCeti.MilnorK.bijective_nsmul_degree`: if every $`X^m - a` splits, multiplication by
+  $`m \ne 0` is bijective on $`K_n^M(R)` for $`n \ge 2`.
+* {forward}`TauCeti.MilnorK.bijective_nsmul_degree_of_isAlgClosed`: the Milnor K-groups of an
   algebraically closed field are uniquely divisible in degrees at least two.
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
   Mathematics 145 (2013), Chapter III, Proposition 6.4.1, Example 7.2(b) and Exercise 7.3.
 -/
 
@@ -76,10 +81,10 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R]
 
-/-- **Root factorization of a Steinberg tensor.** Let `a, b` be units of a commutative ring
-with `a + b = 1`, and suppose `Xⁿ - a` splits for some `n ≠ 0`. Then in
-`Additive Rˣ ⊗[ℤ] Additive Rˣ` the Steinberg tensor `a ⊗ b` is `n` times a finite sum of Steinberg
-tensors `c ⊗ d` of unit pairs with `c + d = 1` and `cⁿ = a`. -/
+/-- *Root factorization of a Steinberg tensor.* Let $`a, b` be units of a commutative ring with
+$`a + b = 1`, and suppose $`X^n - a` splits for some $`n \ne 0`. Then in
+{lean}`Additive Rˣ ⊗[ℤ] Additive Rˣ` the Steinberg tensor $`a \otimes b` is {lean}`n` times a finite
+sum of Steinberg tensors $`c \otimes d` of unit pairs with $`c + d = 1` and $`c^n = a`. -/
 theorem exists_ofMul_tmul_ofMul_eq_nsmul_sum {n : ℕ} (hn : n ≠ 0) {a b : Rˣ}
     (hab : (a : R) + b = 1) (hsplit : (X ^ n - C (a : R)).Splits) :
     ∃ s : Multiset (Rˣ × Rˣ), (∀ x ∈ s, (x.1 : R) + x.2 = 1 ∧ x.1 ^ n = a) ∧
@@ -123,9 +128,9 @@ namespace MilnorK
 
 open Function
 
-/-- If every element of a set `S` of units is an `m`-th power, then `S · K_nᴹ(R) ⊆ m K_{n+1}ᴹ(R)`:
-every sum of products `{a} y` with `a ∈ S` and `y ∈ K_nᴹ(R)` is `m` times an element of
-`K_{n+1}ᴹ(R)`. -/
+/-- If every element of a set {lean}`S` of units is an {lean}`m`-th power, then
+$`S \cdot K_n^M(R) \subseteq m K_{n+1}^M(R)`: every sum of products $`\{a\} y` with $`a \in S` and
+$`y \in K_n^M(R)` is {lean}`m` times an element of $`K_{n+1}^M(R)`. -/
 theorem exists_nsmul_eq_of_mem_span_mul {S : Set Rˣ} {m : ℕ} (hS : ∀ a ∈ S, ∃ b, b ^ m = a)
     {n : ℕ} {x : MilnorK R} (hx : x ∈ Submodule.span ℤ (ofUnit '' S) * degree R n) :
     ∃ y ∈ degree R (n + 1), m • y = x := by
@@ -146,7 +151,8 @@ theorem exists_nsmul_eq_of_mem_span_mul {S : Set Rˣ} {m : ℕ} (hS : ∀ a ∈ 
     obtain ⟨y, hy, hyx⟩ := h
     exact ⟨r • y, zsmul_mem hy r, by rw [smul_comm, hyx, smul_mul_assoc]⟩
 
-/-- If `Xᵐ - a` splits for every unit `a`, the Steinberg relation modules are `m`-divisible. -/
+/-- If $`X^m - a` splits for every unit $`a`, the Steinberg relation modules are
+{lean}`m`-divisible. -/
 theorem steinbergRelations_le_smul {m : ℕ} (hm : m ≠ 0)
     (hsplit : ∀ a : Rˣ, (X ^ m - C (a : R)).Splits) (n : ℕ) :
     steinbergRelations R n ≤ (m : ℤ) • steinbergRelations R n := by
@@ -175,9 +181,9 @@ theorem steinbergRelations_le_smul {m : ℕ} (hm : m ≠ 0)
   exact tprod_mem_steinbergRelations (update (update f j' x.2) i' x.1) i hi (by
     simpa [i', j', update_apply, Fin.ext_iff] using (hs x hx).1)
 
-/-- **Unique divisibility of Milnor K-groups.** If every polynomial `Xᵐ - a`, `a` a unit, splits,
-then multiplication by `m ≠ 0` is bijective on the Milnor K-group `K_nᴹ(R)` of every degree
-`n ≥ 2`. -/
+/-- *Unique divisibility of Milnor K-groups.* If every polynomial $`X^m - a`, $`a` a unit, splits,
+then multiplication by $`m \ne 0` is bijective on the Milnor K-group $`K_n^M(R)` of every degree
+$`n \ge 2`. -/
 theorem bijective_nsmul_degree {m : ℕ} (hm : m ≠ 0)
     (hsplit : ∀ a : Rˣ, (X ^ m - C (a : R)).Splits) {n : ℕ} (hn : 2 ≤ n) :
     Function.Bijective fun x : degree R n ↦ m • x := by
@@ -201,8 +207,8 @@ theorem bijective_nsmul_degree {m : ℕ} (hm : m ≠ 0)
   rw [h]
   exact (degreeEquiv R n).bijective.comp (hQ.comp (degreeEquiv R n).symm.bijective)
 
-/-- **Milnor K-groups of an algebraically closed field are uniquely divisible** in every degree
-`n ≥ 2`: multiplication by every `m ≠ 0` is bijective on `K_nᴹ(F)`. -/
+/-- *Milnor K-groups of an algebraically closed field are uniquely divisible* in every degree
+$`n \ge 2`: multiplication by every $`m \ne 0` is bijective on $`K_n^M(F)`. -/
 theorem bijective_nsmul_degree_of_isAlgClosed {F : Type*} [Field F] [IsAlgClosed F] {m : ℕ}
     (hm : m ≠ 0) {n : ℕ} (hn : 2 ≤ n) : Function.Bijective fun x : degree F n ↦ m • x :=
   bijective_nsmul_degree hm (fun _ ↦ IsAlgClosed.splits _) hn

@@ -8,26 +8,32 @@ module
 public import TauCeti.RingTheory.Isocrystal.DecentBasis.Realization
 public import TauCeti.RingTheory.Isocrystal.Equiv
 public import TauCeti.RingTheory.WittVector.FractionRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Newton slopes of isocrystals over Witt vectors
 
-Over the fraction field `K(p, k)` of the Witt vectors of a perfect field `k`, the Frobenius `φ`
-preserves the valuation attached to the discrete valuation ring `W(k)`, and `p` is a uniformizer
-of it. So the general results on Newton slopes of `TauCeti.RingTheory.Isocrystal.DecentBasis` and
-`TauCeti.RingTheory.Isocrystal.DecentBasis.Realization` apply to isocrystals over `K(p, k)`.
+Over the fraction field $`K(p, k)` of the Witt vectors of a perfect field $`k`, the Frobenius
+$`\varphi` preserves the valuation attached to the discrete valuation ring $`W(k)`, and $`p` is a
+uniformizer of it. So the general results on Newton slopes of
+{module}`TauCeti.RingTheory.Isocrystal.DecentBasis` and
+{module}`TauCeti.RingTheory.Isocrystal.DecentBasis.Realization` apply to isocrystals over
+$`K(p, k)`.
 
 ## Main results
 
-* `WittVector.hasNewtonSlopes_standardOneDimIsocrystal_iff`: the rank-one isocrystal
-  `WittVector.StandardOneDimIsocrystal p k m` has the single Newton slope `m` and no other.
-* `WittVector.nonempty_standardOneDimIsocrystal_equiv_iff`: the standard rank-one isocrystals of
-  slopes `m` and `m'` are isomorphic only for `m = m'`.
-* `WittVector.existsUnique_nonempty_standardOneDimIsocrystal_equiv`: over an algebraically closed
-  field, a one-dimensional isocrystal is isomorphic to exactly one standard isocrystal.
-* `WittVector.isNewtonVector_iff_antitone_and_exists_bijective_hasNewtonSlopes`: the Newton
-  vectors of height `n` are exactly the decreasing tuples of Newton slopes, with respect to `p`,
-  of bijective Frobenius-semilinear maps on `K(p, k) ^ n`.
+* {forward}`WittVector.hasNewtonSlopes_standardOneDimIsocrystal_iff`: the rank-one isocrystal
+  {forward}`WittVector.StandardOneDimIsocrystal` of $`p`, $`k` and $`m` has the single Newton slope
+  $`m` and no other.
+* {forward}`WittVector.nonempty_standardOneDimIsocrystal_equiv_iff`: the standard rank-one
+  isocrystals of slopes $`m` and $`m'` are isomorphic only for $`m = m'`.
+* {forward}`WittVector.existsUnique_nonempty_standardOneDimIsocrystal_equiv`: over an algebraically
+  closed field, a one-dimensional isocrystal is isomorphic to exactly one standard isocrystal.
+* {forward}`WittVector.isNewtonVector_iff_antitone_and_exists_bijective_hasNewtonSlopes`: the Newton
+  vectors of height $`n` are exactly the decreasing tuples of Newton slopes, with respect to $`p`,
+  of bijective Frobenius-semilinear maps on $`K(p, k)^n`.
 -/
 
 public section
@@ -39,9 +45,9 @@ namespace WittVector
 variable (p : ℕ) [Fact p.Prime] (k : Type*) [Field k] [CharP k p] [PerfectRing k p]
 
 /-- Over the fraction field of the Witt vectors of a perfect field, the rank-one isocrystal
-`StandardOneDimIsocrystal p k m`, with Frobenius `p ^ m • φ`, has the single Newton slope `m`, and
-no other Newton slope. In particular `StandardOneDimIsocrystal p k m` does not have the slope
-`1 / 2`. -/
+{lean}`StandardOneDimIsocrystal p k m`, with Frobenius $`p^m \cdot \varphi`, has the single Newton
+slope {lean}`m`, and no other Newton slope. In particular {lean}`StandardOneDimIsocrystal p k m`
+does not have the slope $`1 / 2`. -/
 theorem hasNewtonSlopes_standardOneDimIsocrystal_iff (m : ℤ) (s : ℚ) :
     (Isocrystal.frobenius p k (V := StandardOneDimIsocrystal p k m)).toLinearMap.HasNewtonSlopes
       (p : K(p, k)) (fun _ : Fin 1 => s) ↔ s = m := by
@@ -63,8 +69,8 @@ theorem hasNewtonSlopes_standardOneDimIsocrystal_iff (m : ℤ) (s : ℚ) :
   simp [Ne.symm hs] at this
 
 variable {p k} in
-/-- Over a perfect field, the standard rank-one isocrystals of slopes `m` and `m'` are isomorphic
-exactly when `m = m'`. -/
+/-- Over a perfect field, the standard rank-one isocrystals of slopes {lean}`m` and {lean}`m'` are
+isomorphic exactly when $`m = m'`. -/
 @[simp]
 theorem nonempty_standardOneDimIsocrystal_equiv_iff {m m' : ℤ} :
     Nonempty (StandardOneDimIsocrystal p k m ≃ᶠⁱ[p, k] StandardOneDimIsocrystal p k m') ↔
@@ -84,10 +90,11 @@ theorem existsUnique_nonempty_standardOneDimIsocrystal_equiv (p : ℕ) [Fact p.P
   obtain ⟨m, ⟨e⟩⟩ := isocrystal_classification p k V hV
   exact ⟨m, ⟨e⟩, fun m' ⟨e'⟩ ↦ nonempty_standardOneDimIsocrystal_equiv_iff.1 ⟨e'.trans e.symm⟩⟩
 
-/-- **Newton vectors of isocrystals over Witt vectors.** Over the fraction field `K(p, k)` of the
-Witt vectors of a perfect field, a tuple `ν` of rationals of length `n` is a Newton vector exactly
-when it is decreasing and is the tuple of Newton slopes, with respect to `p`, of a bijective
-Frobenius-semilinear map on `K(p, k) ^ n`, that is, of an isocrystal of height `n`. -/
+/-- *Newton vectors of isocrystals over Witt vectors.* Over the fraction field $`K(p, k)` of the
+Witt vectors of a perfect field, a tuple {lean}`ν` of rationals of length {lean}`n` is a Newton
+vector exactly when it is decreasing and is the tuple of Newton slopes, with respect to {lean}`p`,
+of a bijective Frobenius-semilinear map on $`K(p, k)^n`, that is, of an isocrystal of height
+{lean}`n`. -/
 theorem isNewtonVector_iff_antitone_and_exists_bijective_hasNewtonSlopes {n : ℕ} {ν : Fin n → ℚ} :
     TauCeti.IsNewtonVector ν ↔ Antitone ν ∧
       ∃ Φ : (Fin n → K(p, k)) →ₛₗ[(FractionRing.frobenius p k : K(p, k) →+* K(p, k))]

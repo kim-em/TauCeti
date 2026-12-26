@@ -7,23 +7,29 @@ module
 
 public import TauCeti.RingTheory.LaurentSeries.Lattice
 public import TauCeti.RingTheory.LaurentSeries.Substitution.Coordinate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Coordinate substitution and the `X`-adic topology
+# Coordinate substitution and the $`X`-adic topology
 
-Over a commutative ring `R`, the substitution automorphism `TauCeti.LaurentSeries.substAlgEquiv φ`
-of a formal coordinate `φ = X v`, with `v` a unit power series, sends `Xᵃ p` to `Xᵃ (vᵃ p(φ))`,
-with `vᵃ p(φ)` again a power series. Hence it preserves every lattice `Xᵃ R⟦X⟧` of Laurent
-series, in particular the power series (`a = 0`), and so does its inverse, the substitution of
-`φ⁻¹`. As these lattices form a basis of neighbourhoods of zero for the `X`-adic topology on
-`R⸨X⸩ = HahnModule ℤ R R`, with the coefficients discrete, each substitution is continuous for
-this topology.
+Over a commutative ring $`R`, the substitution automorphism $`\sigma_{\varphi}` of a formal
+coordinate $`\varphi = X v`, with $`v` a unit power series, sends $`X^a p` to
+$`X^a (v^a p(\varphi))`, with $`v^a p(\varphi)` again a power series. Hence it preserves every
+lattice $`X^a R[[X]]` of Laurent series, in particular the power series ($`a = 0`), and so does its
+inverse, the substitution of $`\varphi^{-1}`. As these lattices form a basis of neighbourhoods of
+zero for the $`X`-adic topology on $`R((X)) = \operatorname{HahnModule}(\mathbb{Z}, R, R)`, with the
+coefficients discrete, each substitution is continuous for this topology.
 
 ## Main results
 
-* `TauCeti.LaurentSeries.substAlgEquiv_mem_lattice_iff`: `σ_φ f ∈ Xᵃ R⟦X⟧ ↔ f ∈ Xᵃ R⟦X⟧`.
-* `TauCeti.LaurentSeries.image_substAlgEquiv_lattice`: `σ_φ` maps `Xᵃ R⟦X⟧` onto itself.
-* `TauCeti.LaurentSeries.continuous_substAlgEquiv`: `σ_φ` is continuous for the `X`-adic topology.
+* {forward}`TauCeti.LaurentSeries.substAlgEquiv_mem_lattice_iff`:
+  $`\sigma_{\varphi}(f) \in X^a R[[X]] \iff f \in X^a R[[X]]`.
+* {forward}`TauCeti.LaurentSeries.image_substAlgEquiv_lattice`: $`\sigma_{\varphi}` maps
+  $`X^a R[[X]]` onto itself.
+* {forward}`TauCeti.LaurentSeries.continuous_substAlgEquiv`: $`\sigma_{\varphi}` is continuous for
+  the $`X`-adic topology.
 -/
 
 public section
@@ -35,8 +41,8 @@ namespace TauCeti.LaurentSeries
 
 variable {R : Type*} [CommRing R]
 
-/-- Substitution of a formal coordinate preserves and reflects every lattice `Xᵃ R⟦X⟧`. For
-`a = 0`: a Laurent series is a power series exactly when its substitution is. -/
+/-- Substitution of a formal coordinate preserves and reflects every lattice $`X^a R[[X]]`. For
+$`a = 0`: a Laurent series is a power series exactly when its substitution is. -/
 theorem substAlgEquiv_mem_lattice_iff (φ : FormalCoordinate R) {a : ℤ} {f : R⸨X⸩} :
     substAlgEquiv φ f ∈ lattice R R a ↔ f ∈ lattice R R a := by
   have key (φ : FormalCoordinate R) {f : R⸨X⸩} (hf : f ∈ lattice R R a) :
@@ -49,16 +55,17 @@ theorem substAlgEquiv_mem_lattice_iff (φ : FormalCoordinate R) {a : ℤ} {f : R
   refine ⟨fun h ↦ ?_, key φ⟩
   simpa [← substAlgEquiv_symm] using key φ⁻¹ h
 
-/-- Substitution of a formal coordinate maps the lattice `Xᵃ R⟦X⟧` onto itself. -/
+/-- Substitution of a formal coordinate maps the lattice $`X^a R[[X]]` onto itself. -/
 theorem image_substAlgEquiv_lattice (φ : FormalCoordinate R) (a : ℤ) :
     substAlgEquiv φ '' (lattice R R a : Set R⸨X⸩) = lattice R R a := by
   ext f
   rw [← AlgEquiv.coe_toEquiv, Equiv.image_eq_preimage_symm]
   simp [substAlgEquiv_mem_lattice_iff]
 
-/-- Substitution of a formal coordinate is continuous for the `X`-adic topology on
-`R⸨X⸩ = HahnModule ℤ R R`, in which the lattices `Xᵃ R⟦X⟧` form a basis of neighbourhoods of
-zero. Its inverse, the substitution of `φ⁻¹`, is continuous too, so `σ_φ` is a homeomorphism. -/
+/-- Substitution of a formal coordinate is continuous for the {name}`X`-adic topology on
+{lean}`R⸨X⸩ = HahnModule ℤ R R`, in which the lattices $`X^a R[[X]]` form a basis of neighbourhoods
+of zero. Its inverse, the substitution of $`\varphi^{-1}`, is continuous too, so $`\sigma_{\varphi}`
+is a homeomorphism. -/
 theorem continuous_substAlgEquiv (φ : FormalCoordinate R) :
     Continuous fun f : _root_.HahnModule ℤ R R ↦
       _root_.HahnModule.of R (substAlgEquiv φ ((_root_.HahnModule.of R).symm f)) := by

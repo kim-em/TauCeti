@@ -9,48 +9,54 @@ public import TauCeti.RingTheory.LaurentSeries.Puiseux.Valuation
 public import TauCeti.RingTheory.PowerSeries.Eisenstein
 import TauCeti.RingTheory.LaurentSeries.RatFunc
 import TauCeti.RingTheory.PowerSeries.SqrtOneAddFour
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eisenstein denominators for algebraic Puiseux series
 
-Let `K` be an algebraic extension of `ℚ` in characteristic zero, and let `x ∈ puiseuxField K`
-be a Puiseux series that is algebraic over the rational function field `K(X)`. Any Puiseux series
-lies in some ramified level `K⸨t ^ (1 / N)⸩`, i.e., `x = levelEmbedding K N g` for some `N : ℕ+`
-and `g ∈ K⸨X⸩`. Pulling back rational functions along `X ↦ X ^ N` shows that `g` is itself
-algebraic over `K(X)` (`TauCeti.puiseuxField.isAlgebraic_of_levelEmbedding`).
+Let $`K` be an algebraic extension of $`\mathbb{Q}` in characteristic zero, and let
+$`x \in \operatorname{puiseuxField}(K)` be a Puiseux series that is algebraic over the rational
+function field $`K(X)`. Any Puiseux series lies in some ramified level $`K(\!(t^{1/N})\!)`, i.e.,
+$`x = \operatorname{levelEmbedding}(K, N, g)` for some $`N : \mathbb{N}+` and $`g \in K(\!(X)\!)`.
+Pulling back rational functions along $`X \mapsto X^N` shows that $`g` is itself algebraic over
+$`K(X)` ({forward}`TauCeti.puiseuxField.isAlgebraic_of_levelEmbedding`).
 
-When `x` has nonnegative rational order (`0 ≤ addVal K x`, equivalently `x` is integral over
-`K⟦X⟧`), the Laurent series `g` is a power series `f ∈ K⟦X⟧` algebraic over `K(X)`.
-Applying Eisenstein's theorem for power series (`TauCeti.RingTheory.PowerSeries.Eisenstein`) to `f`
-yields positive rational integers `c` and `M` such that `(c : K) * (M : K)ⁿ * x_{n / N}` is an
-algebraic integer for all `n ≥ 0`, with `c = 1` when the constant term `x₀` is integral over `ℤ`
-(and in particular for `x - x₀`). Moreover, for every algebraic Puiseux series `x` (without
-assuming nonnegative valuation), all coefficients of `x` lie in a single intermediate number field
-of `K`.
+When $`x` has nonnegative rational order ($`0 \le \operatorname{addVal}(K, x)`, equivalently $`x` is
+integral over $`K[\![X]\!]`), the Laurent series $`g` is a power series $`f \in K[\![X]\!]`
+algebraic over $`K(X)`. Applying Eisenstein's theorem for power series
+({module}`TauCeti.RingTheory.PowerSeries.Eisenstein`) to $`f` yields positive rational integers $`c`
+and $`M` such that $`(c : K) \cdot (M : K)^n \cdot x_{n / N}` is an algebraic integer for all
+$`n \ge 0`, with $`c = 1` when the constant term $`x_0` is integral over $`\mathbb{Z}` (and in
+particular for $`x - x_0`). Moreover, for every algebraic Puiseux series $`x` (without assuming
+nonnegative valuation), all coefficients of $`x` lie in a single intermediate number field of $`K`.
 
 ## Main results
 
-* `TauCeti.puiseuxField.isAlgebraic_of_levelEmbedding`: if `levelEmbedding K N g` is algebraic
-  over `K(X)`, then `g ∈ K⸨X⸩` is algebraic over `K(X)`.
-* `TauCeti.puiseuxField.exists_levelEmbedding_powerSeries_isAlgebraic`: if `x` has nonnegative
-  additive valuation and is algebraic over `K(X)`, then `x = levelEmbedding K N (f : K⸨X⸩)` for
-  some `N : ℕ+` and some algebraic power series `f ∈ K⟦X⟧`.
-* `TauCeti.puiseuxField.exists_finiteDimensional_intermediateField_of_isAlgebraic` and
-  `TauCeti.puiseuxField.exists_numberField_of_isAlgebraic`: all coefficients of an algebraic
-  Puiseux series lie in a single finite-dimensional intermediate field (and hence in an intermediate
-  `NumberField` over `ℚ`).
-* `TauCeti.puiseuxField.exists_pos_nat_sub_C_mem_scaledIntegralSeries`,
-  `TauCeti.puiseuxField.exists_pos_nat_smul_mem_scaledIntegralSeries`,
-  `TauCeti.puiseuxField.exists_pos_nat_mem_scaledIntegralSeries_of_isIntegral`,
-  `TauCeti.puiseuxField.exists_pos_nat_mul_isIntegral_coeff`,
-  `TauCeti.puiseuxField.exists_pos_nat_smul_mem_scaledIntegralSeries_rat`, and
-  `TauCeti.puiseuxField.exists_pos_nat_mem_scaledIntegralSeries_rat`: Eisenstein denominator
-  bounds for algebraic Puiseux series of nonnegative order.
+* {forward}`TauCeti.puiseuxField.isAlgebraic_of_levelEmbedding`: if
+  $`\operatorname{levelEmbedding}(K, N, g)` is algebraic over $`K(X)`, then $`g \in K(\!(X)\!)` is
+  algebraic over $`K(X)`.
+* {forward}`TauCeti.puiseuxField.exists_levelEmbedding_powerSeries_isAlgebraic`: if $`x` has
+  nonnegative additive valuation and is algebraic over $`K(X)`, then
+  $`x = \operatorname{levelEmbedding}(K, N, f)` with $`f \in K(\!(X)\!)` for some $`N : \mathbb{N}+`
+  and some algebraic power series $`f \in K[\![X]\!]`.
+* {forward}`TauCeti.puiseuxField.exists_finiteDimensional_intermediateField_of_isAlgebraic` and
+  {forward}`TauCeti.puiseuxField.exists_numberField_of_isAlgebraic`: all coefficients of an
+  algebraic Puiseux series lie in a single finite-dimensional intermediate field (and hence in an
+  intermediate {name}`NumberField` over $`\mathbb{Q}`).
+* {forward}`TauCeti.puiseuxField.exists_pos_nat_sub_C_mem_scaledIntegralSeries`,
+  {forward}`TauCeti.puiseuxField.exists_pos_nat_smul_mem_scaledIntegralSeries`,
+  {forward}`TauCeti.puiseuxField.exists_pos_nat_mem_scaledIntegralSeries_of_isIntegral`,
+  {forward}`TauCeti.puiseuxField.exists_pos_nat_mul_isIntegral_coeff`,
+  {forward}`TauCeti.puiseuxField.exists_pos_nat_smul_mem_scaledIntegralSeries_rat`, and
+  {forward}`TauCeti.puiseuxField.exists_pos_nat_mem_scaledIntegralSeries_rat`: Eisenstein
+  denominator bounds for algebraic Puiseux series of nonnegative order.
 
 ## References
 
-* Yu. Bilu and A. Borichev, *Remarks on Eisenstein*, J. Aust. Math. Soc. **94** (2013), 158–180
-  (`arXiv:1112.2290v2`), §1 and Theorem 6.1.
+* Yu. Bilu and A. Borichev, _Remarks on Eisenstein_, J. Aust. Math. Soc. *94* (2013), 158–180
+  ([arXiv:1112.2290v2](https://arxiv.org/abs/1112.2290v2)), §1 and Theorem 6.1.
 -/
 
 public section
@@ -64,8 +70,8 @@ section Pullback
 
 variable {K : Type*} [Field K]
 
-/-- If `levelEmbedding K N f` is algebraic over `K(X)` in the Puiseux field, then `f ∈ K⸨X⸩` is
-algebraic over `K(X)`. -/
+/-- If {lean}`levelEmbedding K N f` is algebraic over $`K(X)` in the Puiseux field, then
+{lean}`(f : K⸨X⸩)` is algebraic over $`K(X)`. -/
 theorem isAlgebraic_of_levelEmbedding {N : ℕ+} {f : K⸨X⸩}
     (hf : IsAlgebraic K⟮X⟯ (levelEmbedding K N f)) : IsAlgebraic K⟮X⟯ f := by
   obtain ⟨P, hP_ne, hP_eval⟩ := hf
@@ -81,9 +87,9 @@ theorem isAlgebraic_of_levelEmbedding {N : ℕ+} {f : K⸨X⸩}
   rw [hcomp]
   simpa [Polynomial.aeval_def] using hP_eval
 
-/-- If `x ∈ puiseuxField K` has nonnegative additive valuation and is algebraic over `K(X)`, then
-`x = levelEmbedding K N (f : K⸨X⸩)` for some `N : ℕ+` and some power series `f ∈ K⟦X⟧` algebraic
-over `K(X)`. -/
+/-- If $`x \in \operatorname{puiseuxField}(K)` has nonnegative additive valuation and is algebraic
+over $`K(X)`, then $`x = \operatorname{levelEmbedding}(K, N, f)` with $`f \in K(\!(X)\!)` for some
+$`N : \mathbb{N}+` and some power series $`f \in K[\![X]\!]` algebraic over $`K(X)`. -/
 theorem exists_levelEmbedding_powerSeries_isAlgebraic {x : puiseuxField K} (hx : 0 ≤ addVal K x)
     (halg : IsAlgebraic K⟮X⟯ x) :
     ∃ (N : ℕ+) (f : K⟦X⟧), x = levelEmbedding K N (f : K⸨X⸩) ∧ IsAlgebraic K⟮X⟯ (f : K⸨X⸩) := by
@@ -94,9 +100,9 @@ end Pullback
 
 section Eisenstein
 
-/-- If `K / F` is an algebraic extension in characteristic zero and `x ∈ puiseuxField K` is
-algebraic over `K(X)`, then all coefficients of `x` lie in a single finite-dimensional intermediate
-field of `K / F`. -/
+/-- If $`K / F` is an algebraic extension in characteristic zero and
+$`x \in \operatorname{puiseuxField}(K)` is algebraic over $`K(X)`, then all coefficients of
+{lean}`x` lie in a single finite-dimensional intermediate field of $`K / F`. -/
 theorem exists_finiteDimensional_intermediateField_of_isAlgebraic {F K : Type*} [Field F]
     [Field K] [CharZero K] [Algebra F K] [Algebra.IsAlgebraic F K] (x : puiseuxField K)
     (halg : IsAlgebraic K⟮X⟯ x) :
@@ -123,8 +129,9 @@ theorem exists_finiteDimensional_intermediateField_of_isAlgebraic {F K : Type*} 
   · rw [coe_levelEmbedding, coeff_ramifiedEmbedding_of_not_den_dvd N g hq]
     exact E.zero_mem
 
-/-- If `K / ℚ` is an algebraic extension and `x ∈ puiseuxField K` is algebraic over `K(X)`,
-then all coefficients of `x` lie in a single intermediate number field of `K`. -/
+/-- If $`K / \mathbb{Q}` is an algebraic extension and $`x \in \operatorname{puiseuxField}(K)` is
+algebraic over $`K(X)`, then all coefficients of {lean}`x` lie in a single intermediate number field
+of {lean}`K`. -/
 theorem exists_numberField_of_isAlgebraic {K : Type*} [Field K] [CharZero K]
     [Algebra.IsAlgebraic ℚ K] (x : puiseuxField K) (halg : IsAlgebraic K⟮X⟯ x) :
     ∃ (E : IntermediateField ℚ K) (_ : NumberField E),
@@ -136,10 +143,12 @@ theorem exists_numberField_of_isAlgebraic {K : Type*} [Field K] [CharZero K]
 
 variable {K : Type*} [Field K] [CharZero K] [Algebra.IsAlgebraic ℚ K]
 
-/-- **Eisenstein's theorem for nonnegative Puiseux series (nonconstant part).** If `K / ℚ` is an
-algebraic extension and `x ∈ puiseuxField K` of nonnegative rational order is algebraic over
-`K(X)`, then `x = levelEmbedding K N (f : K⸨X⸩)` for some `N : ℕ+` and `f ∈ K⟦X⟧` with
-`f - C (constantCoeff f) ∈ scaledIntegralSeries (integralClosure ℤ K) M` for some `M > 0`. -/
+/-- *Eisenstein's theorem for nonnegative Puiseux series (nonconstant part).* If $`K / \mathbb{Q}`
+is an algebraic extension and $`x \in \operatorname{puiseuxField}(K)` of nonnegative rational order
+is algebraic over $`K(X)`, then $`x = \operatorname{levelEmbedding}(K, N, f)` with
+$`f \in K(\!(X)\!)` for some $`N : \mathbb{N}+` and $`f \in K[\![X]\!]` with
+$`f - C(\operatorname{constantCoeff}(f)) \in \operatorname{scaledIntegralSeries}(\operatorname{integralClosure}(\mathbb{Z}, K), M)`
+for some $`M > 0`. -/
 theorem exists_pos_nat_sub_C_mem_scaledIntegralSeries {x : puiseuxField K}
     (hx : 0 ≤ addVal K x) (halg : IsAlgebraic K⟮X⟯ x) :
     ∃ (N : ℕ+) (M : ℕ) (f : K⟦X⟧), 0 < M ∧ x = levelEmbedding K N (f : K⸨X⸩) ∧
@@ -149,10 +158,12 @@ theorem exists_pos_nat_sub_C_mem_scaledIntegralSeries {x : puiseuxField K}
   obtain ⟨M, hM, hmem⟩ := TauCeti.exists_pos_nat_sub_C_mem_scaledIntegralSeries hf
   exact ⟨N, M, f, hM, rfl, hmem⟩
 
-/-- **Eisenstein's theorem for nonnegative Puiseux series.** If `K / ℚ` is an algebraic
-extension and `x ∈ puiseuxField K` of nonnegative rational order is algebraic over `K(X)`, then
-`x = levelEmbedding K N (f : K⸨X⸩)` for some `N : ℕ+` and `f ∈ K⟦X⟧` with
-`(c : K) • f ∈ scaledIntegralSeries (integralClosure ℤ K) M` for some positive integers `c, M`. -/
+/-- *Eisenstein's theorem for nonnegative Puiseux series.* If $`K / \mathbb{Q}` is an algebraic
+extension and $`x \in \operatorname{puiseuxField}(K)` of nonnegative rational order is algebraic
+over $`K(X)`, then $`x = \operatorname{levelEmbedding}(K, N, f)` with $`f \in K(\!(X)\!)` for some
+$`N : \mathbb{N}+` and $`f \in K[\![X]\!]` with
+$`(c : K) \cdot f \in \operatorname{scaledIntegralSeries}(\operatorname{integralClosure}(\mathbb{Z}, K), M)`
+for some positive integers $`c, M`. -/
 theorem exists_pos_nat_smul_mem_scaledIntegralSeries {x : puiseuxField K}
     (hx : 0 ≤ addVal K x) (halg : IsAlgebraic K⟮X⟯ x) :
     ∃ (N : ℕ+) (c M : ℕ) (f : K⟦X⟧), 0 < c ∧ 0 < M ∧ x = levelEmbedding K N (f : K⸨X⸩) ∧
@@ -161,11 +172,13 @@ theorem exists_pos_nat_smul_mem_scaledIntegralSeries {x : puiseuxField K}
   obtain ⟨c, M, hc, hM, hmem⟩ := TauCeti.exists_pos_nat_smul_mem_scaledIntegralSeries hf
   exact ⟨N, c, M, f, hc, hM, rfl, hmem⟩
 
-/-- **Eisenstein's theorem for nonnegative Puiseux series (integral constant term).** If `K / ℚ` is
-algebraic, `x ∈ puiseuxField K` has `0 ≤ addVal K x`, `x` is algebraic over `K(X)`, and its
-constant coefficient `(x : HahnSeries ℚ K).coeff 0` is integral over `ℤ`, then
-`x = levelEmbedding K N (f : K⸨X⸩)` for some `N : ℕ+` and `f ∈ scaledIntegralSeries
-(integralClosure ℤ K) M` with `M > 0`. -/
+/-- *Eisenstein's theorem for nonnegative Puiseux series (integral constant term).* If
+$`K / \mathbb{Q}` is algebraic, $`x \in \operatorname{puiseuxField}(K)` has {lean}`0 ≤ addVal K x`,
+{lean}`x` is algebraic over $`K(X)`, and its constant coefficient
+{lean}`(x : HahnSeries ℚ K).coeff 0` is integral over $`\mathbb{Z}`, then
+$`x = \operatorname{levelEmbedding}(K, N, f)` with $`f \in K(\!(X)\!)` for some $`N : \mathbb{N}+`
+and $`f \in \operatorname{scaledIntegralSeries}(\operatorname{integralClosure}(\mathbb{Z}, K), M)`
+with $`M > 0`. -/
 theorem exists_pos_nat_mem_scaledIntegralSeries_of_isIntegral {x : puiseuxField K}
     (hx : 0 ≤ addVal K x) (halg : IsAlgebraic K⟮X⟯ x)
     (hx₀ : IsIntegral ℤ ((x : HahnSeries ℚ K).coeff 0)) :
@@ -181,9 +194,10 @@ theorem exists_pos_nat_mem_scaledIntegralSeries_of_isIntegral {x : puiseuxField 
   obtain ⟨M, hM, hmem⟩ := TauCeti.exists_pos_nat_mem_scaledIntegralSeries_of_isIntegral hf hf₀
   exact ⟨N, M, f, hM, rfl, hmem⟩
 
-/-- **Coefficientwise Eisenstein bound for nonnegative Puiseux series.** Every exponent in the
-support of `x` is of the form `n / N` (`n : ℕ`), and `(c : K) * (M : K)ⁿ * x_{n / N}` is integral
-over `ℤ` for all `n : ℕ`. -/
+/-- *Coefficientwise Eisenstein bound for nonnegative Puiseux series.* Every exponent in the support
+of {lean}`x` is of the form $`n / N` ($`n : \mathbb{N}`), and
+$`(c : K) \cdot (M : K)^n \cdot x_{n / N}` is integral over $`\mathbb{Z}` for all $`n : \mathbb{N}`.
+-/
 theorem exists_pos_nat_mul_isIntegral_coeff {x : puiseuxField K} (hx : 0 ≤ addVal K x)
     (halg : IsAlgebraic K⟮X⟯ x) :
     ∃ (N : ℕ+) (c M : ℕ), 0 < c ∧ 0 < M ∧
@@ -202,10 +216,11 @@ theorem exists_pos_nat_mul_isIntegral_coeff {x : puiseuxField K} (hx : 0 ≤ add
     rw [PowerSeries.coeff_smul, smul_eq_mul, ← mul_assoc, mul_comm ((M : K) ^ n) (c : K)] at hint
     rwa [coe_levelEmbedding, coeff_ramifiedEmbedding_coe_natCast_div]
 
-/-- Specialization of `TauCeti.puiseuxField.exists_pos_nat_smul_mem_scaledIntegralSeries` to
-rational Puiseux series: if `x ∈ puiseuxField ℚ` has `0 ≤ addVal ℚ x` and is algebraic over `ℚ(X)`,
-then `x = levelEmbedding ℚ N (f : ℚ⸨X⸩)` for some `N : ℕ+` and `(c : ℚ) • f ∈ scaledIntegralSeries
-ℤ M` with `c, M > 0`. -/
+/-- Specialization of {name}`TauCeti.puiseuxField.exists_pos_nat_smul_mem_scaledIntegralSeries` to
+rational Puiseux series: if {forward_lean}`x ∈ puiseuxField ℚ` has {lean}`0 ≤ addVal ℚ x` and is
+algebraic over $`\mathbb{Q}(X)`, then {forward_lean}`x = levelEmbedding ℚ N (f : ℚ⸨X⸩)` for some
+$`N : \mathbb{N}+` and {forward_lean}`(c : ℚ) • (f : ℚ⟦X⟧) ∈ TauCeti.scaledIntegralSeries ℤ (M : ℚ)`
+with $`c, M > 0`. -/
 theorem exists_pos_nat_smul_mem_scaledIntegralSeries_rat {x : puiseuxField ℚ}
     (hx : 0 ≤ addVal ℚ x) (halg : IsAlgebraic ℚ⟮X⟯ x) :
     ∃ (N : ℕ+) (c M : ℕ) (f : ℚ⟦X⟧), 0 < c ∧ 0 < M ∧ x = levelEmbedding ℚ N (f : ℚ⸨X⸩) ∧
@@ -214,11 +229,12 @@ theorem exists_pos_nat_smul_mem_scaledIntegralSeries_rat {x : puiseuxField ℚ}
   obtain ⟨c, M, hc, hM, hmem⟩ := TauCeti.exists_pos_nat_smul_mem_scaledIntegralSeries_rat hf
   exact ⟨N, c, M, f, hc, hM, rfl, hmem⟩
 
-/-- Specialization of `TauCeti.puiseuxField.exists_pos_nat_mem_scaledIntegralSeries_of_isIntegral`
-to rational Puiseux series: if `x ∈ puiseuxField ℚ` has `0 ≤ addVal ℚ x`, is algebraic over
-`ℚ(X)`, and its constant coefficient `(x : HahnSeries ℚ ℚ).coeff 0` is an integer, then
-`x = levelEmbedding ℚ N (f : ℚ⸨X⸩)` for some `N : ℕ+` and `f ∈ scaledIntegralSeries ℤ M` with
-`M > 0`. -/
+/-- Specialization of
+{name}`TauCeti.puiseuxField.exists_pos_nat_mem_scaledIntegralSeries_of_isIntegral` to rational
+Puiseux series: if {forward_lean}`x ∈ puiseuxField ℚ` has {lean}`0 ≤ addVal ℚ x`, is algebraic over
+$`\mathbb{Q}(X)`, and its constant coefficient {lean}`(x : HahnSeries ℚ ℚ).coeff 0` is an integer,
+then {forward_lean}`x = levelEmbedding ℚ N (f : ℚ⸨X⸩)` for some $`N : \mathbb{N}+` and
+$`f \in \operatorname{scaledIntegralSeries}(\mathbb{Z}, M)` with $`M > 0`. -/
 theorem exists_pos_nat_mem_scaledIntegralSeries_rat {x : puiseuxField ℚ}
     (hx : 0 ≤ addVal ℚ x) (halg : IsAlgebraic ℚ⟮X⟯ x)
     (hx₀ : ∃ a : ℤ, (a : ℚ) = (x : HahnSeries ℚ ℚ).coeff 0) :

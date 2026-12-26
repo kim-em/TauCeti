@@ -12,67 +12,76 @@ public import TauCeti.RingTheory.LaurentSeries.HasseDeriv
 public import TauCeti.RingTheory.LaurentSeries.Ramified
 public import Mathlib.RingTheory.Derivation.Lie
 public import Mathlib.Algebra.Lie.TransferInstance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiation of Laurent series
 
-This file bundles the coefficientwise formal derivative `D` of Laurent series as a derivation over
-any commutative ring, using the Leibniz rule from `LaurentSeries.HasseDeriv`. The bundle allows the
-universal property of Kähler differentials to compare it with differentiation of algebraic
-functions in a local parameter. Laurent derivations carry the commutator Lie algebra structure
-over the coefficient ring, with `[aD, bD] = (a Db - b Da)D` over any commutative ring.
+This file bundles the coefficientwise formal derivative $`D` of Laurent series as a derivation over
+any commutative ring, using the Leibniz rule from
+{module}`TauCeti.RingTheory.LaurentSeries.HasseDeriv`. The bundle allows the universal property of
+Kähler differentials to compare it with differentiation of algebraic functions in a local parameter.
+Laurent derivations carry the commutator Lie algebra structure over the coefficient ring, with
+$`[aD, bD] = (a\,Db - b\,Da)D` over any commutative ring.
 
-It then records how `D` interacts with the order `ord = HahnSeries.orderTop` and with the
-valuation topology of `K⸨X⸩`. The coefficient of `Xⁿ⁻¹` in `D f` is `n` times the coefficient of
-`Xⁿ` in `f`, so `D` lowers the order by at most one. The order drops by exactly one when the
-leading exponent `r` times the leading coefficient is nonzero, for instance over a field in which
-`r` is nonzero. In general the order of `D f` is one less than the first exponent `n` with
-`n • f.coeff n ≠ 0`, and `D f = 0` when there is no such exponent. Without additive torsion, as
-in characteristic zero, the kernel of `D` is the constants. Over a field, `D` satisfies the
-inverse and quotient rules, and it maps the neighbourhood `{f | v f ≤ exp (-m)}` of zero into
-`{f | v f ≤ exp (-(m - 1))}`, so it is continuous for the valuation topology.
+It then records how $`D` interacts with the order $`\operatorname{ord}` =
+{name}`HahnSeries.orderTop` and with the valuation topology of $`K(\!(X)\!)`. The coefficient of
+$`X^{n-1}` in $`D f` is $`n` times the coefficient of $`X^n` in $`f`, so $`D` lowers the order by at
+most one. The order drops by exactly one when the leading exponent $`r` times the leading
+coefficient is nonzero, for instance over a field in which $`r` is nonzero. In general the order of
+$`D f` is one less than the first exponent $`n` with $`n \cdot \operatorname{coeff}_n(f) \neq 0`,
+and $`D f = 0` when there is no such exponent. Without additive torsion, as in characteristic zero,
+the kernel of $`D` is the constants. Over a field, $`D` satisfies the inverse and quotient rules,
+and it maps the neighbourhood $`\{f \mid v(f) \le \exp(-m)\}` of zero into
+$`\{f \mid v(f) \le \exp(-(m - 1))\}`, so it is continuous for the valuation topology.
 
-The underlying linear map is Mathlib's `LaurentSeries.derivative`; no new differentiation
+The underlying linear map is Mathlib's {name}`LaurentSeries.derivative`; no new differentiation
 operation is introduced.
 
 ## Main results
 
-* `TauCeti.laurentSeriesDerivation` and `TauCeti.laurentSeriesAlgebraDerivation`: `D` as a
-  derivation for the coefficientwise and `Algebra.toModule` scalar actions.
-* `TauCeti.relativeLaurentSeriesDerivation k R`: `D` as a `k`-derivation of `R⸨X⸩` for a
-  `k`-algebra `R`, with the coefficientwise `k`-algebra structure; it commutes with coefficient
-  maps (`TauCeti.relativeLaurentSeriesDerivation_mapAlgHom`).
-* `Derivation.laurentSeries_module_eq_algebraModule`: agreement of the coefficientwise and
-  `Algebra.toModule` scalar actions of `R` on `R⸨X⸩`.
-* `Derivation.laurentSeriesLieRing` and `Derivation.laurentSeriesLieAlgebra`: the commutator
-  Lie structures on Laurent derivations.
-* `LaurentSeries.lie_smul_laurentSeriesDerivation`: the coefficient formula for the commutator.
-* `LaurentSeries.weightDerivation_intCastAddHom`: the weight derivation of the integer cast is
-  the Euler operator `X D`.
-* `LaurentSeries.coeff_neg_one_single_neg_mul_derivative`: `n` times the coefficient of `Xⁿ` in
-  `f` is the residue of `X⁻ⁿ D f`.
-* `LaurentSeries.coeff_derivative_order_sub_one`: the coefficient of `X ^ (r - 1)` in `D f` is
-  `r` times the leading coefficient of `f`, where `r = f.order`.
-* `LaurentSeries.orderTop_le_orderTop_derivative_add_one`: `ord f ≤ ord (D f) + 1`.
-* `LaurentSeries.zero_le_orderTop_derivative`: `D` maps power series to power series.
-* `LaurentSeries.zero_le_orderTop_mul_derivative`: if `f` and `g` are power series, so is `f D g`.
-* `LaurentSeries.orderTop_derivative_eq_sub_one`: the order of `D f` is one less than the first
-  exponent whose coefficient survives differentiation.
-* `LaurentSeries.orderTop_derivative_eq_order_sub_one_of_cast_ne_zero`: if the order `r` of
-  `f` is nonzero in a ring without zero divisors, then `ord (D f) = r - 1`.
-* `LaurentSeries.derivative_eq_zero_iff_exists_C`: without additive torsion the kernel of `D`
-  consists of the constants.
-* `LaurentSeries.derivative_map_addMonoidHom`: differentiation commutes with applying an additive
-  map to the coefficients.
-* `LaurentSeries.derivative_mapRingHom`: differentiation commutes with coefficient extension along
-  a ring homomorphism.
-* `LaurentSeries.derivative_inv` and `LaurentSeries.derivative_div`: the inverse and quotient
-  rules over a field.
-* `LaurentSeries.continuous_derivative`: `D` is continuous for the valuation topology.
-* `LaurentSeries.derivative_expand`: the chain rule for Laurent expansion `X ↦ X ^ d`.
-* `LaurentSeries.ratHahnSeriesDerivation_ramifiedEmbedding`: **the chain rule on ramified
-  levels**. Under the level-`n` embedding `u ↦ t ^ (1 / n)` into rational-exponent Hahn series,
-  the derivative `d/dt` is `(1 / n) u ^ (1 - n) D`.
+* {forward}`TauCeti.laurentSeriesDerivation` and {forward}`TauCeti.laurentSeriesAlgebraDerivation`:
+  $`D` as a derivation for the coefficientwise and {name}`Algebra.toModule` scalar actions.
+* {forward}`TauCeti.relativeLaurentSeriesDerivation` applied to $`k` and $`R`: $`D` as a
+  $`k`-derivation of $`R(\!(X)\!)` for a $`k`-algebra $`R`, with the coefficientwise $`k`-algebra
+  structure; it commutes with coefficient maps
+  ({forward}`TauCeti.relativeLaurentSeriesDerivation_mapAlgHom`).
+* {forward}`Derivation.laurentSeries_module_eq_algebraModule`: agreement of the coefficientwise and
+  {name}`Algebra.toModule` scalar actions of $`R` on $`R(\!(X)\!)`.
+* {forward}`Derivation.laurentSeriesLieRing` and {forward}`Derivation.laurentSeriesLieAlgebra`: the
+  commutator Lie structures on Laurent derivations.
+* {forward}`LaurentSeries.lie_smul_laurentSeriesDerivation`: the coefficient formula for the
+  commutator.
+* {forward}`LaurentSeries.weightDerivation_intCastAddHom`: the weight derivation of the integer cast
+  is the Euler operator $`X D`.
+* {forward}`LaurentSeries.coeff_neg_one_single_neg_mul_derivative`: $`n` times the coefficient of
+  $`X^n` in $`f` is the residue of $`X^{-n} D f`.
+* {forward}`LaurentSeries.coeff_derivative_order_sub_one`: the coefficient of $`X^{r - 1}` in $`D f`
+  is $`r` times the leading coefficient of $`f`, where $`r = \operatorname{order}(f)`.
+* {forward}`LaurentSeries.orderTop_le_orderTop_derivative_add_one`:
+  $`\operatorname{ord} f \le \operatorname{ord}(D(f)) + 1`.
+* {forward}`LaurentSeries.zero_le_orderTop_derivative`: $`D` maps power series to power series.
+* {forward}`LaurentSeries.zero_le_orderTop_mul_derivative`: if $`f` and $`g` are power series, so is
+  $`f D g`.
+* {forward}`LaurentSeries.orderTop_derivative_eq_sub_one`: the order of $`D f` is one less than the
+  first exponent whose coefficient survives differentiation.
+* {forward}`LaurentSeries.orderTop_derivative_eq_order_sub_one_of_cast_ne_zero`: if the order $`r`
+  of $`f` is nonzero in a ring without zero divisors, then $`\operatorname{ord}(D(f)) = r - 1`.
+* {forward}`LaurentSeries.derivative_eq_zero_iff_exists_C`: without additive torsion the kernel of
+  $`D` consists of the constants.
+* {forward}`LaurentSeries.derivative_map_addMonoidHom`: differentiation commutes with applying an
+  additive map to the coefficients.
+* {forward}`LaurentSeries.derivative_mapRingHom`: differentiation commutes with coefficient
+  extension along a ring homomorphism.
+* {forward}`LaurentSeries.derivative_inv` and {forward}`LaurentSeries.derivative_div`: the inverse
+  and quotient rules over a field.
+* {forward}`LaurentSeries.continuous_derivative`: $`D` is continuous for the valuation topology.
+* {forward}`LaurentSeries.derivative_expand`: the chain rule for Laurent expansion $`X \mapsto X^d`.
+* {forward}`LaurentSeries.ratHahnSeriesDerivation_ramifiedEmbedding`: *the chain rule on ramified
+  levels*. Under the level-$`n` embedding $`u \mapsto t^{1 / n}` into rational-exponent Hahn series,
+  the derivative $`d/dt` is $`(1 / n) u^{1 - n} D`.
 -/
 
 public section
@@ -114,7 +123,8 @@ end TauCeti
 
 namespace Derivation
 
-/-- The coefficientwise `R`-module structure on `R⸨X⸩` coincides with `Algebra.toModule`. -/
+/-- The coefficientwise {lean}`R`-module structure on {lean}`R⸨X⸩` coincides with
+{name}`Algebra.toModule`. -/
 theorem laurentSeries_module_eq_algebraModule {R : Type*} [CommRing R] :
     (inferInstance : Module R R⸨X⸩) = (inferInstance : Algebra R R⸨X⸩).toModule :=
   Module.ext <| funext fun r ↦ funext fun f ↦
@@ -124,16 +134,18 @@ end Derivation
 
 namespace TauCeti
 
-/-- `TauCeti.laurentSeriesDerivation` transported along
-`Derivation.laurentSeries_module_eq_algebraModule` to the `Algebra.toModule` scalar action on
-`R⸨X⸩`, for APIs (such as `Derivation.liftOfRightInverse`, `Derivation.map_trace`, and
-`Derivation.leibniz_norm`) that synthesize `Algebra.toModule` on the target. -/
+/-- {name}`TauCeti.laurentSeriesDerivation` transported along
+{name}`Derivation.laurentSeries_module_eq_algebraModule` to the {name}`Algebra.toModule` scalar
+action on {lean}`R⸨X⸩`, for APIs (such as {name}`Derivation.liftOfRightInverse`,
+{name (scope := "TauCeti.RingTheory.Derivation.Determinant")}`Derivation.map_trace`, and
+{name (scope := "TauCeti.RingTheory.Derivation.Determinant")}`Derivation.leibniz_norm`) that
+synthesize {name}`Algebra.toModule` on the target. -/
 noncomputable def laurentSeriesAlgebraDerivation (R : Type*) [CommRing R] :
     @Derivation R R⸨X⸩ R⸨X⸩ _ _ _ _ _ Algebra.toModule :=
   Derivation.laurentSeries_module_eq_algebraModule (R := R) ▸ laurentSeriesDerivation R
 
-/-- `TauCeti.laurentSeriesAlgebraDerivation` has the same underlying function as
-`TauCeti.laurentSeriesDerivation`. -/
+/-- {name}`TauCeti.laurentSeriesAlgebraDerivation` has the same underlying function as
+{name}`TauCeti.laurentSeriesDerivation`. -/
 @[simp]
 theorem coe_laurentSeriesAlgebraDerivation {R : Type*} [CommRing R] :
     ⇑(laurentSeriesAlgebraDerivation R) = ⇑(laurentSeriesDerivation R) := by
@@ -145,7 +157,8 @@ theorem coe_laurentSeriesAlgebraDerivation {R : Type*} [CommRing R] :
   exact aux _ (Derivation.laurentSeries_module_eq_algebraModule (R := R))
     (laurentSeriesDerivation R)
 
-/-- The `Algebra.toModule`-typed Laurent derivation evaluates as the coefficientwise derivative. -/
+/-- The {name}`Algebra.toModule`-typed Laurent derivation evaluates as the coefficientwise
+derivative. -/
 theorem laurentSeriesAlgebraDerivation_apply {R : Type*} [CommRing R] (f : R⸨X⸩) :
     laurentSeriesAlgebraDerivation R f = _root_.LaurentSeries.derivative R f := by
   simp
@@ -196,7 +209,7 @@ end Derivation
 
 namespace LaurentSeries
 
-/-- The commutator of Laurent vector fields has coefficient `a D b - b D a`.
+/-- The commutator of Laurent vector fields has coefficient $`a D b - b D a`.
 This formula uses no characteristic assumption. -/
 theorem lie_smul_laurentSeriesDerivation {R : Type*} [CommRing R] (a b : R⸨X⸩) :
     ⁅a • TauCeti.laurentSeriesDerivation R, b • TauCeti.laurentSeriesDerivation R⁆ =
@@ -211,12 +224,14 @@ section Module
 
 variable {R V : Type*} [Semiring R] [AddCommGroup V] [Module R V]
 
-/-- The coefficient of `Xⁿ` in `f'` is `n + 1` times the coefficient of `Xⁿ⁺¹` in `f`. -/
+/-- The coefficient of $`X^n` in $`f'` is $`n + 1` times the coefficient of $`X^{n+1}` in {lean}`f`.
+-/
 theorem coeff_derivative (f : LaurentSeries V) (n : ℤ) :
     (derivative R f).coeff n = (n + 1) • f.coeff (n + 1) := by
   simp
 
-/-- The coefficient of `Xⁿ⁻¹` in `f'` is `n` times the coefficient of `Xⁿ` in `f`. -/
+/-- The coefficient of $`X^{n-1}` in $`f'` is {lean}`n` times the coefficient of $`X^n` in
+{lean}`f`. -/
 theorem coeff_derivative_sub_one (f : LaurentSeries V) (n : ℤ) :
     (derivative R f).coeff (n - 1) = n • f.coeff n := by
   simp
@@ -226,13 +241,14 @@ theorem coeff_neg_one_derivative (f : LaurentSeries V) :
     (derivative R f).coeff (-1) = 0 := by
   simp
 
-/-- The coefficient of `X ^ (r - 1)` in `f'`, where `r` is the order of `f`, is `r` times the
-leading coefficient of `f`. -/
+/-- The coefficient of $`X^{r - 1}` in $`f'`, where $`r` is the order of {lean}`f`, is $`r` times
+the leading coefficient of {lean}`f`. -/
 theorem coeff_derivative_order_sub_one (f : LaurentSeries V) :
     (derivative R f).coeff (f.order - 1) = f.order • f.leadingCoeff := by
   rw [coeff_derivative_sub_one, leadingCoeff_eq]
 
-/-- **Differentiation lowers the order by at most one**: `ord f ≤ ord f' + 1`. -/
+/-- *Differentiation lowers the order by at most one*:
+$`\operatorname{ord} f \le \operatorname{ord} f' + 1`. -/
 theorem orderTop_le_orderTop_derivative_add_one (f : LaurentSeries V) :
     f.orderTop ≤ (derivative R f).orderTop + 1 := by
   obtain h | h := eq_or_ne (derivative R f) 0
@@ -243,8 +259,8 @@ theorem orderTop_le_orderTop_derivative_add_one (f : LaurentSeries V) :
   rw [← hk, ← WithTop.coe_one, ← WithTop.coe_add]
   exact orderTop_le_of_coeff_ne_zero (right_ne_zero_of_smul hc)
 
-/-- **Differentiation preserves power series**: if `f` has no negative powers of `X`, neither has
-`f'`. -/
+/-- *Differentiation preserves power series*: if {lean}`f` has no negative powers of $`X`, neither
+has $`f'`. -/
 theorem zero_le_orderTop_derivative {f : LaurentSeries V} (hf : 0 ≤ f.orderTop) :
     0 ≤ (derivative R f).orderTop := by
   refine le_orderTop_iff_forall.2 fun n hn ↦ ?_
@@ -254,7 +270,8 @@ theorem zero_le_orderTop_derivative {f : LaurentSeries V} (hf : 0 ≤ f.orderTop
   · rw [coeff_eq_zero_of_lt_orderTop (hf.trans_lt' (by exact_mod_cast hn')), smul_zero]
   · rw [hn', zero_smul]
 
-/-- If `n` is the first exponent with `n • f.coeff n ≠ 0`, then `f'` has order `n - 1`. -/
+/-- If {lean}`n` is the first exponent with {lean}`n • f.coeff n ≠ 0`, then $`f'` has order
+$`n - 1`. -/
 theorem orderTop_derivative_eq_sub_one {f : LaurentSeries V} {n : ℤ} (hn : n • f.coeff n ≠ 0)
     (hlt : ∀ m < n, m • f.coeff m = 0) :
     (derivative R f).orderTop = (n - 1 : ℤ) := by
@@ -263,16 +280,16 @@ theorem orderTop_derivative_eq_sub_one {f : LaurentSeries V} {n : ℤ} (hn : n �
   rw [mem_support, ← add_sub_cancel_right m 1, coeff_derivative_sub_one] at hm
   exact hm (hlt _ (by omega))
 
-/-- If the order `r` of `f` times its leading coefficient is nonzero, then `f'` has order
-`r - 1`. -/
+/-- If the order $`r` of {lean}`f` times its leading coefficient is nonzero, then $`f'` has order
+$`r - 1`. -/
 theorem orderTop_derivative_eq_order_sub_one {f : LaurentSeries V}
     (h : f.order • f.leadingCoeff ≠ 0) :
     (derivative R f).orderTop = (f.order - 1 : ℤ) := by
   rw [leadingCoeff_eq] at h
   exact orderTop_derivative_eq_sub_one h fun m hm ↦ by rw [coeff_eq_zero_of_lt_order hm, smul_zero]
 
-/-- A Laurent series has derivative zero exactly when `n • f.coeff n = 0` for every exponent
-`n`. -/
+/-- A Laurent series has derivative zero exactly when {lean}`∀ n : ℤ, n • f.coeff n = 0` for every
+exponent $`n`. -/
 theorem derivative_eq_zero_iff {f : LaurentSeries V} :
     derivative R f = 0 ↔ ∀ n : ℤ, n • f.coeff n = 0 := by
   refine ⟨fun h n ↦ ?_, fun h ↦ ?_⟩
@@ -295,43 +312,44 @@ theorem derivative_eq_zero_iff_eq_single [IsAddTorsionFree V] {f : LaurentSeries
 
 end Module
 
-/-- Over any ring, the derivative of `X ^ n` vanishes if and only if `n` vanishes in `R`. -/
+/-- Over any ring, the derivative of $`X^n` vanishes if and only if {lean}`n` vanishes in {lean}`R`.
+-/
 theorem derivative_single_one_eq_zero_iff {R : Type*} [Ring R] {n : ℤ} :
     derivative R (single n (1 : R)) = 0 ↔ (n : R) = 0 := by
   simp
 
-/-- When `(d : R) ≠ 0`, the derivative of `X ^ d` is nonzero. -/
+/-- When $`(d : R) \ne 0`, the derivative of $`X^d` is nonzero. -/
 theorem derivative_single_natCast_one_ne_zero {R : Type*} [Ring R] {d : ℕ} [NeZero (d : R)] :
     derivative R (single (d : ℤ) (1 : R)) ≠ 0 := by
   simpa [derivative_single_one_eq_zero_iff] using NeZero.ne (d : R)
 
-/-- **Vector fields regular at the origin preserve power series**: if `f` and `g` have no
-negative powers of `X`, neither has `f g'`. -/
+/-- *Vector fields regular at the origin preserve power series*: if {lean}`f` and {lean}`g` have no
+negative powers of $`X`, neither has $`f g'`. -/
 theorem zero_le_orderTop_mul_derivative {R : Type*} [Ring R] {f g : R⸨X⸩} (hf : 0 ≤ f.orderTop)
     (hg : 0 ≤ g.orderTop) : 0 ≤ (f * derivative R g).orderTop :=
   (zero_add (0 : WithTop ℤ)).symm.le.trans
     ((add_le_add hf (zero_le_orderTop_derivative hg)).trans orderTop_add_le_mul)
 
-/-- The Euler operator `X D` multiplies the coefficient of `Xⁿ` by `n`. -/
+/-- The Euler operator $`X D` multiplies the coefficient of $`X^n` by {lean}`n`. -/
 theorem coeff_single_one_mul_derivative {R : Type*} [Ring R] (f : R⸨X⸩) (n : ℤ) :
     (single (1 : ℤ) (1 : R) * derivative R f).coeff n = n • f.coeff n := by
   rw [coeff_single_mul, one_mul, coeff_derivative_sub_one]
 
-/-- `n` times the coefficient of `Xⁿ` in `f` is the residue, the coefficient of `X⁻¹`, of
-`X⁻ⁿ D f`. -/
+/-- {lean}`n` times the coefficient of $`X^n` in {lean}`f` is the residue, the coefficient of
+$`X^{-1}`, of $`X^{-n} D f`. -/
 theorem coeff_neg_one_single_neg_mul_derivative {R : Type*} [Ring R] (f : R⸨X⸩) (n : ℤ) :
     (single (-n) (1 : R) * derivative R f).coeff (-1) = n • f.coeff n := by
   rw [coeff_single_mul, one_mul, show (-1 : ℤ) - -n = n - 1 by ring, coeff_derivative_sub_one]
 
-/-- The weight derivation of the integer cast is the Euler operator `X D`. -/
+/-- The weight derivation of the integer cast is the Euler operator $`X D`. -/
 theorem weightDerivation_intCastAddHom {R : Type*} [CommRing R] (f : R⸨X⸩) :
     weightDerivation (Int.castAddHom R) f = single (1 : ℤ) (1 : R) * derivative R f := by
   ext n
   rw [coeff_weightDerivation, coeff_single_one_mul_derivative, Int.coe_castAddHom, zsmul_eq_mul]
 
-/-- If the order `r` of `f` is nonzero in a ring `R` without zero divisors, for instance a field
-in which `r` is nonzero, then `f'` has order `r - 1`. Nonvanishing of `r` forces `f ≠ 0`, because
-the zero series has order `0`. -/
+/-- If the order $`r` of {lean}`f` is nonzero in a ring {lean}`R` without zero divisors, for
+instance a field in which $`r` is nonzero, then $`f'` has order $`r - 1`. Nonvanishing of $`r`
+forces $`f \ne 0`, because the zero series has order $`0`. -/
 theorem orderTop_derivative_eq_order_sub_one_of_cast_ne_zero {R : Type*} [Ring R]
     [NoZeroDivisors R] {f : R⸨X⸩} (h : (f.order : R) ≠ 0) :
     (derivative R f).orderTop = (f.order - 1 : ℤ) :=
@@ -341,7 +359,7 @@ theorem orderTop_derivative_eq_order_sub_one_of_cast_ne_zero {R : Type*} [Ring R
     rintro rfl
     simp at h
 
-/-- **The kernel of the derivative.** Over a ring without additive torsion, for instance a field
+/-- *The kernel of the derivative.* Over a ring without additive torsion, for instance a field
 of characteristic zero, the Laurent series with derivative zero are exactly the constants. -/
 theorem derivative_eq_zero_iff_exists_C {R : Type*} [Ring R] [IsAddTorsionFree R] {f : R⸨X⸩} :
     derivative R f = 0 ↔ ∃ c : R, C c = f := by
@@ -350,9 +368,9 @@ theorem derivative_eq_zero_iff_exists_C {R : Type*} [Ring R] [IsAddTorsionFree R
   rintro ⟨c, rfl⟩
   simp
 
-/-- **Coefficient maps commute with differentiation**: differentiation only multiplies
-coefficients by integers, so applying an additive map `g : V → W` to the coefficients of `f'`
-gives the derivative of the image of `f`, for any scalar rings of `V` and `W`. -/
+/-- *Coefficient maps commute with differentiation*: differentiation only multiplies
+coefficients by integers, so applying an additive map $`g : V \to W` to the coefficients of $`f'`
+gives the derivative of the image of {lean}`f`, for any scalar rings of {lean}`V` and {lean}`W`. -/
 theorem derivative_map_addMonoidHom {R S V W F : Type*} [Semiring R] [Semiring S]
     [AddCommGroup V] [AddCommGroup W] [Module R V] [Module S W] [FunLike F V W]
     [AddMonoidHomClass F V W] (g : F) (f : LaurentSeries V) :
@@ -360,16 +378,17 @@ theorem derivative_map_addMonoidHom {R S V W F : Type*} [Semiring R] [Semiring S
   ext n
   simp only [coeff_derivative, map_coeff, map_zsmul]
 
-/-- **Coefficient extension commutes with differentiation**: for a ring homomorphism
-`φ : R →+* S`, applying `φ` to the coefficients of `f'` gives the derivative of the image of `f`. -/
+/-- *Coefficient extension commutes with differentiation*: for a ring homomorphism
+{lean}`φ : R →+* S`, applying {lean}`φ` to the coefficients of $`f'` gives the derivative of the
+image of {lean}`f`. -/
 theorem derivative_mapRingHom {R S : Type*} [Ring R] [Ring S] (φ : R →+* S) (f : R⸨X⸩) :
     derivative S (mapRingHom φ f) = mapRingHom φ (derivative R f) := by
   simpa only [mapRingHom_apply] using derivative_map_addMonoidHom (R := R) φ f
 
 section Ramified
 
-/-- **Chain rule for Laurent expansion**: the derivative of `f (X ^ d)` is
-`(Df)(X ^ d) * d X ^ (d - 1)`. -/
+/-- *Chain rule for Laurent expansion*: the derivative of $`f (X^d)` is
+$`(Df)(X^d) \cdot d X^{d - 1}`. -/
 theorem derivative_expand {R : Type*} [CommRing R] (d : ℕ+) (f : R⸨X⸩) :
     derivative R (expand R d f) =
       expand R d (derivative R f) * derivative R (single (d : ℤ) 1) := by
@@ -391,8 +410,8 @@ theorem derivative_expand {R : Type*} [CommRing R] (d : ℕ+) (f : R⸨X⸩) :
 
 variable {R : Type*} [CommRing R] [Algebra ℚ R]
 
-/-- **Chain rule on ramified levels**: under the level-`n` embedding `u ↦ t ^ (1 / n)`, the
-derivative `d/dt` of rational-exponent Hahn series is `(1 / n) u ^ (1 - n) d/du`. -/
+/-- *Chain rule on ramified levels*: under the level-{lean}`n` embedding $`u \mapsto t^{1 / n}`, the
+derivative $`d/dt` of rational-exponent Hahn series is $`(1 / n) u^{1 - n} d/du`. -/
 theorem ratHahnSeriesDerivation_ramifiedEmbedding (n : ℕ+) (f : R⸨X⸩) :
     TauCeti.ratHahnSeriesDerivation R (ramifiedEmbedding R n f) =
       ramifiedEmbedding R n (single (1 - n : ℤ) (algebraMap ℚ R (n : ℚ)⁻¹) * derivative R f) := by
@@ -420,12 +439,12 @@ section Field
 
 variable {K : Type*} [Field K]
 
-/-- **The inverse rule**: `(f⁻¹)' = -(f⁻¹ ^ 2 * f')`. -/
+/-- *The inverse rule*: $`(f^{-1})' = -({f^{-1}}^2 \cdot f')`. -/
 theorem derivative_inv (f : K⸨X⸩) :
     derivative K f⁻¹ = -(f⁻¹ ^ 2 * derivative K f) := by
   simpa using (TauCeti.laurentSeriesDerivation K).leibniz_inv f
 
-/-- **The quotient rule**: `(f / g)' = (f' * g - f * g') / g ^ 2`. -/
+/-- *The quotient rule*: $`(f / g)' = (f' \cdot g - f \cdot g') / g^2`. -/
 theorem derivative_div (f g : K⸨X⸩) :
     derivative K (f / g) = (derivative K f * g - f * derivative K g) / g ^ 2 := by
   have h := (TauCeti.laurentSeriesDerivation K).leibniz_div f g
@@ -433,7 +452,8 @@ theorem derivative_div (f g : K⸨X⸩) :
   rw [h]
   ring
 
-/-- If `f` vanishes to order at least `m`, then `f'` vanishes to order at least `m - 1`. -/
+/-- If {lean}`f` vanishes to order at least {lean}`m`, then $`f'` vanishes to order at least
+$`m - 1`. -/
 theorem valuation_derivative_le {m : ℤ} {f : K⸨X⸩} (hf : Valued.v f ≤ WithZero.exp (-m)) :
     Valued.v (derivative K f) ≤ WithZero.exp (-(m - 1)) := by
   rw [valuation_le_iff_coeff_lt_eq_zero] at hf ⊢
@@ -474,9 +494,9 @@ attribute [local instance 1100] HahnSeries.instAlgebra
 
 variable (k R : Type*) [CommRing k] [CommRing R] [Algebra k R]
 
-/-- **The relative derivative** `d/dt` of Laurent series over a `k`-algebra `R`, as a
-`k`-derivation of `R⸨X⸩` with its coefficientwise `k`-algebra structure `HahnSeries.instAlgebra`.
-It is `R`-linear, so it kills the coefficients `R`. -/
+/-- *The relative derivative* $`d/dt` of Laurent series over a {lean}`k`-algebra {lean}`R`, as a
+{lean}`k`-derivation of {lean}`R⸨X⸩` with its coefficientwise {lean}`k`-algebra structure
+{name}`HahnSeries.instAlgebra`. It is {lean}`R`-linear, so it kills the coefficients {lean}`R`. -/
 noncomputable def relativeLaurentSeriesDerivation : Derivation k R⸨X⸩ R⸨X⸩ where
   toLinearMap := (_root_.LaurentSeries.derivative R).restrictScalars k
   -- `laurentSeriesDerivation R` uses the default `R`-algebra structure on `R⸨X⸩`, not the local
@@ -491,8 +511,9 @@ theorem relativeLaurentSeriesDerivation_apply (f : R⸨X⸩) :
   (rfl)
 
 variable {k R} in
-/-- **Coefficient maps commute with the relative derivative**: for a `k`-algebra map
-`φ : R → S`, applying `φ` to the coefficients of `f'` gives the derivative of the image of `f`. -/
+/-- *Coefficient maps commute with the relative derivative*: for a {lean}`k`-algebra map
+$`\varphi : R \to S`, applying {lean}`φ` to the coefficients of $`f'` gives the derivative of the
+image of {lean}`f`. -/
 theorem relativeLaurentSeriesDerivation_mapAlgHom {S : Type*} [CommRing S] [Algebra k S]
     (φ : R →ₐ[k] S) (f : R⸨X⸩) :
     relativeLaurentSeriesDerivation k S (HahnSeries.mapAlgHom φ f) =

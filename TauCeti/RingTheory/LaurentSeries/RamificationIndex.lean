@@ -11,21 +11,25 @@ public import Mathlib.Order.BoundedOrder.Basic
 public import Mathlib.Order.Directed
 public import Mathlib.Order.Interval.Finset.Defs
 public import TauCeti.Data.Nat.Factorial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ramification indices
 
 Ramified Laurent levels are indexed by positive natural numbers ordered by divisibility. This
 file introduces that index type, shows it is a locally finite directed order with bottom
-element `1`, and records the transition degree `m / n` attached to `n ∣ m`. The factorial
-indices `(i + 1)!` are monotone and cofinal in this order.
+element $`1`, and records the transition degree $`m / n` attached to $`n \mid m`. The factorial
+indices $`(i + 1)!` are monotone and cofinal in this order.
 
 ## Main definitions
 
-* `TauCeti.RamificationIndex`: positive natural numbers ordered by divisibility.
-* `TauCeti.RamificationIndex.divisors`: the finite set of indices below a given index.
-* `TauCeti.RamificationIndex.transitionDegree`: the quotient `m / n` attached to `n ≤ m`.
-* `TauCeti.RamificationIndex.factorial`: the index `(i + 1)!`.
+* {forward}`TauCeti.RamificationIndex`: positive natural numbers ordered by divisibility.
+* {forward}`TauCeti.RamificationIndex.divisors`: the finite set of indices below a given index.
+* {forward}`TauCeti.RamificationIndex.transitionDegree`: the quotient $`m / n` attached to
+  $`n \le m`.
+* {forward}`TauCeti.RamificationIndex.factorial`: the index $`(i + 1)!`.
 -/
 
 public section
@@ -62,15 +66,15 @@ instance : OrderBot RamificationIndex where
   bot := ⟨1⟩
   bot_le n := one_dvd n.toPNat
 
-/-- The least ramification index is `1`. -/
+/-- The least ramification index is $`1`. -/
 @[simp]
 theorem toPNat_bot : (⊥ : RamificationIndex).toPNat = 1 := rfl
 
-/-- The quotient `m / n` attached to a divisibility relation `n ≤ m`. -/
+/-- The quotient $`m / n` attached to a divisibility relation $`n \le m`. -/
 def transitionDegree {n m : RamificationIndex} (_h : n ≤ m) : ℕ+ :=
   PNat.divExact m.toPNat n.toPNat
 
-/-- The transition degree along `n ≤ m` is the exact quotient `m / n` of positive naturals. -/
+/-- The transition degree along $`n \le m` is the exact quotient $`m / n` of positive naturals. -/
 theorem transitionDegree_def {n m : RamificationIndex} (h : n ≤ m) :
     transitionDegree h = PNat.divExact m.toPNat n.toPNat := (rfl)
 
@@ -99,29 +103,29 @@ theorem transitionDegree_trans {n m l : RamificationIndex} (hnm : n ≤ m) (hml 
 
 /-! ### Factorial ramification indices -/
 
-/-- The factorial index of exponent `(i + 1)!`. -/
+/-- The factorial index of exponent $`(i + 1)!`. -/
 def factorial (i : ℕ) : RamificationIndex :=
   ⟨⟨(i + 1)!, Nat.factorial_pos _⟩⟩
 
-/-- The factorial index `factorial i` has exponent `(i + 1)!`. -/
+/-- The factorial index {lean}`factorial i` has exponent $`(i + 1)!`. -/
 @[simp]
 theorem coe_toPNat_factorial (i : ℕ) : ((factorial i).toPNat : ℕ) = (i + 1)! :=
   (rfl)
 
-/-- The factorial indices are monotone: `(i + 1)! ∣ (j + 1)!` for `i ≤ j`. -/
+/-- The factorial indices are monotone: $`(i + 1)! \mid (j + 1)!` for $`i \le j`. -/
 theorem monotone_factorial : Monotone factorial := fun _ _ h =>
   le_iff_dvd.2 (PNat.dvd_iff.2 (Nat.factorial_dvd_factorial (Nat.succ_le_succ h)))
 
-/-- The factorial indices are cofinal: every index `n` divides the factorial index
-`n! = (n - 1 + 1)!`. -/
+/-- The factorial indices are cofinal: every index {lean}`n` divides the factorial index
+$`n! = (n - 1 + 1)!`. -/
 theorem le_factorial_coe_toPNat_sub_one (n : RamificationIndex) :
     n ≤ factorial ((n.toPNat : ℕ) - 1) :=
   le_iff_dvd.2 (PNat.dvd_iff.2 (Nat.dvd_factorial_sub_one_add_one (n.toPNat : ℕ)))
 
 /-! ### Divisor intervals
 
-Adapted from B. Braams, `lean-COMB`, `COMB/GeneratingFunctions/Mobius.lean`,
-<https://github.com/bjbraams/lean-COMB>. -/
+Adapted from B. Braams, [lean-COMB](https://github.com/bjbraams/lean-COMB), file
+COMB/GeneratingFunctions/Mobius.lean, {url}`https://github.com/bjbraams/lean-COMB`. -/
 
 open Finset
 
@@ -131,13 +135,13 @@ instance : DecidableEq RamificationIndex := fun a b ↦
 instance : DecidableLE RamificationIndex := fun a b ↦
   decidable_of_iff ((a.toPNat : ℕ) ∣ b.toPNat) (by rw [le_iff_dvd, PNat.dvd_iff])
 
-/-- The divisors of `n`, as a finite set of elements of the divisor poset. -/
+/-- The divisors of {lean}`n`, as a finite set of elements of the divisor poset. -/
 def divisors (n : RamificationIndex) : Finset RamificationIndex :=
   (n.toPNat : ℕ).divisors.attach.map
     ⟨fun d ↦ ⟨⟨d.val, Nat.pos_of_mem_divisors d.property⟩⟩, fun d d' h ↦
       Subtype.ext (by injection h with h; exact congrArg PNat.val h)⟩
 
-/-- The divisors of `n` are the elements below `n`. -/
+/-- The divisors of {lean}`n` are the elements below {lean}`n`. -/
 @[simp]
 theorem mem_divisors {a n : RamificationIndex} : a ∈ divisors n ↔ a ≤ n := by
   rw [le_iff_dvd, PNat.dvd_iff, divisors, mem_map]
@@ -147,19 +151,20 @@ theorem mem_divisors {a n : RamificationIndex} : a ∈ divisors n ↔ a ≤ n :=
   · intro h
     exact ⟨⟨a.toPNat, Nat.mem_divisors.2 ⟨h, n.toPNat.ne_zero⟩⟩, mem_attach _ _, rfl⟩
 
-/-- A sum over `divisors n` is a sum over the natural number divisors of `n`. -/
+/-- A sum over {lean}`divisors n` is a sum over the natural number divisors of {lean}`n`. -/
 theorem sum_divisors {M : Type*} [AddCommMonoid M] (n : RamificationIndex) (f : ℕ → M) :
     ∑ a ∈ divisors n, f a.toPNat = ∑ d ∈ (n.toPNat : ℕ).divisors, f d := by
   rw [divisors, sum_map]
   exact sum_attach _ f
 
-/-- The intervals of the divisor poset: `[a, b]` is the set of the divisors of `b` that are
-multiples of `a`. -/
+/-- The intervals of the divisor poset: $`[a, b]` is the set of the divisors of $`b` that are
+multiples of $`a`. -/
 instance : LocallyFiniteOrder RamificationIndex :=
   LocallyFiniteOrder.ofIcc RamificationIndex (fun a b ↦ (divisors b).filter (a ≤ ·)) fun a b x ↦ by
     rw [mem_filter, mem_divisors, and_comm]
 
-/-- The principal order ideal of `n` in the divisor poset is the set of the divisors of `n`. -/
+/-- The principal order ideal of {lean}`n` in the divisor poset is the set of the divisors of
+{lean}`n`. -/
 theorem Iic_eq_divisors (n : RamificationIndex) : Iic n = divisors n := by
   ext
   rw [mem_Iic, mem_divisors]

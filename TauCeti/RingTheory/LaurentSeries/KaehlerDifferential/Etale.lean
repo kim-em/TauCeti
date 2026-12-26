@@ -11,77 +11,108 @@ public import TauCeti.RingTheory.LaurentSeries.KaehlerDifferential.Basic
 public import TauCeti.Topology.Algebra.Module.ModuleTopology
 
 import TauCeti.RingTheory.Derivation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous one-forms of étale extensions of Laurent series
 
-Let `K` be a field, `F = K⸨t⸩` and `L` a formally étale `F`-algebra, for instance a finite
-separable field extension of `F` (`Algebra.FormallyEtale.of_isSeparable`). The formal derivative
-`D = d/dt` of `F` extends uniquely to a `K`-derivation `D_L` of `L`
-(`TauCeti.LaurentSeries.Extension.derivation`), by the extension of derivations along formally
-étale maps (`Derivation.extendOfFormallyEtale`).
+Let $`K` be a field, $`F = K(\!(t)\!)` and $`L` a formally étale $`F`-algebra, for instance a finite
+separable field extension of $`F`
+({name (scope := "Mathlib.RingTheory.Etale.Field")}`Algebra.FormallyEtale.of_isSeparable`). The
+formal derivative $`D = d/dt` of $`F` extends uniquely to a $`K`-derivation $`D_L` of $`L`
+({forward}`TauCeti.LaurentSeries.Extension.derivation`), by the extension of derivations along
+formally étale maps ({name}`Derivation.extendOfFormallyEtale`).
 
-The continuous one-forms `Ω¹_cont(L/K)` are built from `D_L` exactly as `Ω¹_cont(F/K)` is built
-from `D` (`TauCeti.ContinuousKaehlerDifferential`): they are the quotient of the algebraic Kähler
-differentials `Ω[L⁄K]` by the kernel of the `L`-linear map `λ_L : Ω[L⁄K] → L`, `x dy ↦ x * D_L y`,
-induced by `D_L`. This file shows:
+The continuous one-forms $`\Omega^1_{\mathrm{cont}}(L/K)` are built from $`D_L` exactly as
+$`\Omega^1_{\mathrm{cont}}(F/K)` is built from
+{forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.D)}`D`
+({name}`TauCeti.ContinuousKaehlerDifferential`): they are the quotient of the algebraic Kähler
+differentials $`\Omega[L/K]` by the kernel of the $`L`-linear map $`\lambda_L : \Omega[L/K] \to L`,
+$`x\,dy \mapsto x \cdot D_L(y)`, induced by $`D_L`. This file shows:
 
-* `λ_L` induces an `L`-linear equivalence `Ω¹_cont(L/K) ≃ L` sending `dt` to `1`, so every
-  continuous one-form on `L` is uniquely `x dt`, and `dy = D_L y dt`.
-* The pullback `Ω¹_cont(F/K) → Ω¹_cont(L/K)`, `f dg ↦ f dg`, is induced by the map
-  `Ω[F⁄K] → Ω[L⁄K]` of Kähler differentials, and it extends to an `L`-linear equivalence
-  `L ⊗_F Ω¹_cont(F/K) ≃ Ω¹_cont(L/K)`, `x ⊗ ω ↦ x ω`. More generally, any `F`-algebra homomorphism
-  `φ : L →ₐ[F] L'` between formally étale `F`-algebras intertwines `D_L` and `D_{L'}` and induces a
-  `φ`-semilinear pullback `Ω¹_cont(L/K) → Ω¹_cont(L'/K)`.
-* `d : L → Ω¹_cont(L/K)` is the universal derivation among `K`-derivations of `L` whose restriction
-  to `F` is continuous for the valuation topology: for an `L`-module `M` with a Hausdorff topology
-  for which scalar multiplication by `F` is continuous, a `K`-derivation `δ : L → M` factors as
-  `ℓ ∘ d` with `ℓ` an `L`-linear map exactly when `δ` is continuous on `F`, and then `ℓ` is unique.
-* When `L` carries a topology, `Ω¹_cont(L/K)` carries the `L`-module topology; when `L` carries the
-  `F`-module topology, both `D_L` and `d` are continuous without any finiteness assumption on `L`,
-  a `K`-derivation into a Hausdorff topological `L`-module is continuous on `L` if and only if it
-  is continuous on `F` (hence if and only if it factors uniquely through `d`), and when `L` is also
-  finite over `F`, `Ω¹_cont(L/K)` carries the `F`-module topology.
+* $`\lambda_L` induces an $`L`-linear equivalence $`\Omega^1_{\mathrm{cont}}(L/K) \simeq L` sending
+  $`dt` to $`1`, so every continuous one-form on $`L` is uniquely $`x\,dt`, and $`dy = D_L y dt`.
+* The pullback $`\Omega^1_{\mathrm{cont}}(F/K) \to \Omega^1_{\mathrm{cont}}(L/K)`,
+  $`f dg \mapsto f dg`, is induced by the map $`\Omega[F/K] \to \Omega[L/K]` of Kähler
+  differentials, and it extends to an $`L`-linear equivalence
+  $`L \otimes_F \Omega^1_{\mathrm{cont}}(F/K) \simeq \Omega^1_{\mathrm{cont}}(L/K)`,
+  $`x \otimes \omega \mapsto x \omega`. More generally, any $`F`-algebra homomorphism $`\varphi`
+  from $`L` to $`L'` between formally étale $`F`-algebras intertwines $`D_L` and $`D_{L'}` and
+  induces a $`\varphi`-semilinear pullback
+  $`\Omega^1_{\mathrm{cont}}(L/K) \to \Omega^1_{\mathrm{cont}}(L'/K)`.
+* $`d : L \to \Omega^1_{\mathrm{cont}}(L/K)` is the universal derivation among $`K`-derivations of
+  $`L` whose restriction to $`F` is continuous for the valuation topology: for an $`L`-module $`M`
+  with a Hausdorff topology for which scalar multiplication by $`F` is continuous, a $`K`-derivation
+  $`\delta : L \to M` factors as $`\mathcal{l} \circ d` with $`\mathcal{l}` an $`L`-linear map
+  exactly when $`\delta` is continuous on $`F`, and then $`\mathcal{l}` is unique.
+* When $`L` carries a topology, $`\Omega^1_{\mathrm{cont}}(L/K)` carries the $`L`-module topology;
+  when $`L` carries the $`F`-module topology, both $`D_L` and $`d` are continuous without any
+  finiteness assumption on $`L`, a $`K`-derivation into a Hausdorff topological $`L`-module is
+  continuous on $`L` if and only if it is continuous on $`F` (hence if and only if it factors
+  uniquely through $`d`), and when $`L` is also finite over $`F`, $`\Omega^1_{\mathrm{cont}}(L/K)`
+  carries the $`F`-module topology.
 
 ## Main definitions
 
-* `TauCeti.LaurentSeries.Extension.derivation K L`: the derivation `D_L = d/dt` of `L`.
-* `TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential K L`: the continuous one-forms
-  `Ω¹_cont(L/K)`.
-* `Extension.ContinuousKaehlerDifferential.D K L`: the universal derivation `d`.
-* `Extension.ContinuousKaehlerDifferential.equivSelf K L`: the `L`-linear equivalence
-  `Ω¹_cont(L/K) ≃ L` sending `d t` to `1`, upgraded to `continuousEquivSelf K L` when `L` is a
-  topological semiring.
-* `Extension.ContinuousKaehlerDifferential.map K L`: the pullback `Ω¹_cont(F/K) → Ω¹_cont(L/K)`.
-* `Extension.ContinuousKaehlerDifferential.tensorEquiv K L`: the `L`-linear equivalence
-  `L ⊗_F Ω¹_cont(F/K) ≃ Ω¹_cont(L/K)`.
-* `Extension.ContinuousKaehlerDifferential.mapAlgHom` and `mapAlgEquiv`: semilinear functoriality
-  along `F`-algebra homomorphisms and isomorphisms, and `relativeTensorEquiv` in towers.
-* `Extension.ContinuousKaehlerDifferential.lift` and `continuousLift`: the factorization of a
-  derivation that is continuous on `F` (or on `L` when `F → L` is continuous) through `d`.
+* {forward}`TauCeti.LaurentSeries.Extension.derivation` applied to $`K` and $`L`: the derivation
+  $`D_L = d/dt` of $`L`.
+* {forward}`TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential` applied to $`K` and $`L`:
+  the continuous one-forms $`\Omega^1_{\mathrm{cont}}(L/K)`.
+* {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.D)}`Extension.ContinuousKaehlerDifferential.D`
+  applied to $`K` and $`L`: the universal derivation $`d`.
+* {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.equivSelf)}`Extension.ContinuousKaehlerDifferential.equivSelf`
+  applied to $`K` and $`L`: the $`L`-linear equivalence $`\Omega^1_{\mathrm{cont}}(L/K) \simeq L`
+  sending $`d t` to $`1`, upgraded to
+  {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.continuousEquivSelf)}`Extension.ContinuousKaehlerDifferential.continuousEquivSelf`
+  when $`L` is a topological semiring.
+* {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.map)}`Extension.ContinuousKaehlerDifferential.map`
+  applied to $`K` and $`L`: the pullback
+  $`\Omega^1_{\mathrm{cont}}(F/K) \to \Omega^1_{\mathrm{cont}}(L/K)`.
+* {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.tensorEquiv)}`Extension.ContinuousKaehlerDifferential.tensorEquiv`
+  applied to $`K` and $`L`: the $`L`-linear equivalence
+  $`L \otimes_F \Omega^1_{\mathrm{cont}}(F/K) \simeq \Omega^1_{\mathrm{cont}}(L/K)`.
+* {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.mapAlgHom)}`Extension.ContinuousKaehlerDifferential.mapAlgHom`
+  and
+  {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.mapAlgEquiv)}`mapAlgEquiv`:
+  semilinear functoriality along $`F`-algebra homomorphisms and isomorphisms, and
+  {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.relativeTensorEquiv)}`relativeTensorEquiv`
+  in towers.
+* {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.lift)}`Extension.ContinuousKaehlerDifferential.lift`
+  and
+  {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.continuousLift)}`continuousLift`:
+  the factorization of a derivation that is continuous on $`F` (or on $`L` when $`F \to L` is
+  continuous) through $`d`.
 
 ## Main results
 
-* `TauCeti.LaurentSeries.Extension.derivation_algebraMap` and `derivation_algHom`: `D_L` extends
-  `D` and commutes with `F`-algebra homomorphisms.
-* `TauCeti.LaurentSeries.Extension.eq_derivation`: `D_L` is the only derivation of `L` extending
-  `D`.
-* `TauCeti.LaurentSeries.Extension.continuous_derivation`: `D_L` is continuous whenever `L` carries
-  the `F`-module topology.
-* `Extension.ContinuousKaehlerDifferential.map_mk`: the pullback is induced by the map of Kähler
-  differentials.
-* `Extension.ContinuousKaehlerDifferential.tensorEquiv_tmul`: the equivalence sends `x ⊗ ω` to
-  `x` times the pullback of `ω`.
-* `Extension.ContinuousKaehlerDifferential.existsUnique_compDer_eq` and
-  `existsUnique_compDer_eq_of_continuous`: a derivation continuous on `F` (or on `L` when `F → L`
-  is continuous) factors uniquely through `d`.
-* `Extension.ContinuousKaehlerDifferential.exists_compDer_eq_iff` and
-  `exists_compDer_eq_iff_continuous`: a derivation factors through `d` if and only if it is
-  continuous on `F` (or on `L` in the `F`-module topology).
+* {forward}`TauCeti.LaurentSeries.Extension.derivation_algebraMap` and
+  {forward (full := TauCeti.LaurentSeries.Extension.derivation_algHom)}`derivation_algHom`: $`D_L`
+  extends {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.D)}`D` and
+  commutes with $`F`-algebra homomorphisms.
+* {forward}`TauCeti.LaurentSeries.Extension.eq_derivation`: $`D_L` is the only derivation of $`L`
+  extending {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.D)}`D`.
+* {forward}`TauCeti.LaurentSeries.Extension.continuous_derivation`: $`D_L` is continuous whenever
+  $`L` carries the $`F`-module topology.
+* {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.map_mk)}`Extension.ContinuousKaehlerDifferential.map_mk`:
+  the pullback is induced by the map of Kähler differentials.
+* {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.tensorEquiv_tmul)}`Extension.ContinuousKaehlerDifferential.tensorEquiv_tmul`:
+  the equivalence sends $`x \otimes \omega` to $`x` times the pullback of $`\omega`.
+* {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.existsUnique_compDer_eq)}`Extension.ContinuousKaehlerDifferential.existsUnique_compDer_eq`
+  and
+  {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.existsUnique_compDer_eq_of_continuous)}`existsUnique_compDer_eq_of_continuous`:
+  a derivation continuous on $`F` (or on $`L` when $`F \to L` is continuous) factors uniquely
+  through $`d`.
+* {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.exists_compDer_eq_iff)}`Extension.ContinuousKaehlerDifferential.exists_compDer_eq_iff`
+  and
+  {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.exists_compDer_eq_iff_continuous)}`exists_compDer_eq_iff_continuous`:
+  a derivation factors through $`d` if and only if it is continuous on $`F` (or on $`L` in the
+  $`F`-module topology).
 
 ## References
 
-* J. Tate, *Residues of differentials on curves*, Ann. Sci. ÉNS 1 (1968), for the continuous
+* J. Tate, _Residues of differentials on curves_, Ann. Sci. ÉNS 1 (1968), for the continuous
   differentials of a finite separable extension of a complete discretely valued field.
 -/
 
@@ -95,49 +126,53 @@ namespace TauCeti.LaurentSeries.Extension
 variable (K : Type*) [Field K] (L : Type*) [CommRing L] [Algebra K⸨X⸩ L] [Algebra K L]
   [IsScalarTower K K⸨X⸩ L] [Algebra.FormallyEtale K⸨X⸩ L]
 
-/-! ### The derivation `d/dt` of an étale extension -/
+/-! ### The derivation $`d/dt` of an étale extension -/
 
-/-- The derivation `D_L = d/dt` of a formally étale `K⸨X⸩`-algebra `L`: the unique extension of the
-formal derivative of `K⸨X⸩` (`TauCeti.LaurentSeries.Extension.eq_derivation`). -/
+/-- The derivation $`D_L = d/dt` of a formally étale {lean}`K⸨X⸩`-algebra {lean}`L`: the unique
+extension of the formal derivative of {lean}`K⸨X⸩`
+({forward}`TauCeti.LaurentSeries.Extension.eq_derivation`). -/
 noncomputable def derivation : Derivation K L L :=
   ((Algebra.linearMap K⸨X⸩ L).compDer (laurentSeriesDerivation K)).extendOfFormallyEtale L
 
 variable {K L}
 
-/-- The derivation `D_L` extends the formal derivative of `K⸨X⸩`. -/
+/-- The derivation $`D_L` extends the formal derivative of {lean}`K⸨X⸩`. -/
 @[simp]
 theorem derivation_algebraMap (f : K⸨X⸩) :
     derivation K L (algebraMap K⸨X⸩ L f) =
       algebraMap K⸨X⸩ L (laurentSeriesDerivation K f) := by
   simp [derivation]
 
-/-- `D_L t = 1`. -/
+/-- $`D_L t = 1`. -/
 theorem derivation_algebraMap_single_one :
     derivation K L (algebraMap K⸨X⸩ L (single 1 1)) = 1 := by
   simp
 
-/-- **Uniqueness of `d/dt`.** The derivation `D_L` is the only `K`-derivation of `L` extending the
-formal derivative of `K⸨X⸩`. -/
+/-- *Uniqueness of $`d/dt`.* The derivation $`D_L` is the only {lean}`K`-derivation of {lean}`L`
+extending the formal derivative of {lean}`K⸨X⸩`. -/
 theorem eq_derivation {δ : Derivation K L L}
     (h : ∀ f : K⸨X⸩, δ (algebraMap K⸨X⸩ L f) = algebraMap K⸨X⸩ L (laurentSeriesDerivation K f)) :
     δ = derivation K L :=
   Derivation.eq_extendOfFormallyEtale _ h
 
-/-- Any `K⸨X⸩`-algebra homomorphism between formally étale `K⸨X⸩`-algebras commutes with `d/dt`. -/
+/-- Any {lean}`K⸨X⸩`-algebra homomorphism between formally étale {lean}`K⸨X⸩`-algebras commutes with
+$`d/dt`. -/
 @[simp]
 theorem derivation_algHom {M : Type*} [CommRing M] [Algebra K⸨X⸩ M] [Algebra K M]
     [IsScalarTower K K⸨X⸩ M] [Algebra.FormallyEtale K⸨X⸩ M] (φ : M →ₐ[K⸨X⸩] L) (x : M) :
     derivation K L (φ x) = φ (derivation K M x) :=
   ((derivation K M).algHom_apply_of_formallyUnramified φ (fun f ↦ by simp) x).symm
 
-/-- Any `K⸨X⸩`-algebra isomorphism between formally étale `K⸨X⸩`-algebras commutes with `d/dt`. -/
+/-- Any {lean}`K⸨X⸩`-algebra isomorphism between formally étale {lean}`K⸨X⸩`-algebras commutes with
+$`d/dt`. -/
 @[simp]
 theorem derivation_algEquiv {M : Type*} [CommRing M] [Algebra K⸨X⸩ M] [Algebra K M]
     [IsScalarTower K K⸨X⸩ M] [Algebra.FormallyEtale K⸨X⸩ M] (e : M ≃ₐ[K⸨X⸩] L) (x : M) :
     derivation K L (e x) = e (derivation K M x) :=
   derivation_algHom e.toAlgHom x
 
-/-- In a tower `K⸨X⸩ → M → L` of formally étale `K⸨X⸩`-algebras, `D_L` extends `D_M`. -/
+/-- In a tower {lean}`K⸨X⸩ → M → L` of formally étale {lean}`K⸨X⸩`-algebras, $`D_L` extends $`D_M`.
+-/
 theorem derivation_algebraMap_of_tower (M : Type*) [CommRing M] [Algebra K⸨X⸩ M] [Algebra K M]
     [IsScalarTower K K⸨X⸩ M] [Algebra.FormallyEtale K⸨X⸩ M] [Algebra M L]
     [IsScalarTower K⸨X⸩ M L] (x : M) :
@@ -145,7 +180,8 @@ theorem derivation_algebraMap_of_tower (M : Type*) [CommRing M] [Algebra K⸨X�
   derivation_algHom (IsScalarTower.toAlgHom K⸨X⸩ M L) x
 
 variable (K L) in
-/-- The map `x dy ↦ x * D_L y` from the Kähler differentials is surjective: `x dt ↦ x`. -/
+/-- The map $`x\,dy \mapsto x \cdot D_L(y)` from the Kähler differentials is surjective:
+$`x dt \mapsto x`. -/
 theorem derivation_liftKaehlerDifferential_surjective :
     Function.Surjective (derivation K L).liftKaehlerDifferential :=
   fun x ↦ ⟨x • KaehlerDifferential.D K L (algebraMap K⸨X⸩ L (single 1 1)), by
@@ -153,8 +189,8 @@ theorem derivation_liftKaehlerDifferential_surjective :
       smul_eq_mul, mul_one]⟩
 
 variable (K L) in
-/-- **Continuity of `d/dt` on an étale extension.** When `L` carries the `K⸨X⸩`-module topology,
-`derivation K L` is continuous. -/
+/-- *Continuity of $`d/dt` on an étale extension.* When {lean}`L` carries the {lean}`K⸨X⸩`-module
+topology, {lean}`derivation K L` is continuous. -/
 @[fun_prop]
 theorem continuous_derivation [τ₀ : TopologicalSpace L] [IsModuleTopology K⸨X⸩ L] :
     Continuous (derivation K L) := by
@@ -185,9 +221,10 @@ theorem continuous_derivation [τ₀ : TopologicalSpace L] [IsModuleTopology K�
 /-! ### Continuous one-forms -/
 
 variable (K L) in
-/-- The **continuous one-forms** `Ω¹_cont(L/K)` of a formally étale `K⸨X⸩`-algebra `L`: the
-quotient of the Kähler differentials `Ω[L⁄K]` by the kernel of the `L`-linear map
-`x dy ↦ x * D_L y` induced by the derivation `D_L = d/dt` of `L`. -/
+/-- The *continuous one-forms* $`\Omega^1_{\mathrm{cont}}(L/K)` of a formally étale
+{lean}`K⸨X⸩`-algebra {lean}`L`: the quotient of the Kähler differentials {lean}`Ω[L⁄K]` by the
+kernel of the {lean}`L`-linear map $`x\,dy \mapsto x \cdot D_L(y)` induced by the derivation
+$`D_L = d/dt` of {lean}`L`. -/
 def ContinuousKaehlerDifferential : Type _ :=
   Ω[L⁄K] ⧸ LinearMap.ker (derivation K L).liftKaehlerDifferential
 
@@ -223,21 +260,22 @@ theorem mk_surjective : Function.Surjective (mk K L) :=
   Submodule.mkQ_surjective _
 
 variable {K L} in
-/-- A Kähler differential vanishes in `Ω¹_cont(L/K)` exactly when its image `Σ xᵢ * D_L yᵢ` under
-the map induced by `D_L` vanishes. -/
+/-- A Kähler differential vanishes in $`\Omega^1_{\mathrm{cont}}(L/K)` exactly when its image
+$`\Sigma(x_i) \cdot D_L(y_i)` under the map induced by $`D_L` vanishes. -/
 theorem mk_eq_zero_iff {ω : Ω[L⁄K]} :
     mk K L ω = 0 ↔ (derivation K L).liftKaehlerDifferential ω = 0 :=
   Submodule.Quotient.mk_eq_zero _
 
-/-- The universal derivation `d : L → Ω¹_cont(L/K)`. -/
+/-- The universal derivation $`d : L \to \Omega^1_{\mathrm{cont}}(L/K)`. -/
 noncomputable def D : Derivation K L (ContinuousKaehlerDifferential K L) :=
   (mk K L).compDer (KaehlerDifferential.D K L)
 
 theorem D_apply (x : L) : D K L x = mk K L (KaehlerDifferential.D K L x) :=
   (rfl)
 
-/-- **Continuous one-forms are multiples of `dt`.** The `L`-linear equivalence
-`Ω¹_cont(L/K) ≃ L` induced by `D_L`, sending `x dy` to `x * D_L y` and `d t` to `1`. -/
+/-- *Continuous one-forms are multiples of $`dt`.* The {lean}`L`-linear equivalence
+$`\Omega^1_{\mathrm{cont}}(L/K) \simeq L` induced by $`D_L`, sending $`x\,dy` to $`x \cdot D_L(y)`
+and $`d t` to $`1`. -/
 noncomputable def equivSelf : ContinuousKaehlerDifferential K L ≃ₗ[L] L :=
   (derivation K L).liftKaehlerDifferential.quotKerEquivOfSurjective
     (derivation_liftKaehlerDifferential_surjective K L)
@@ -249,34 +287,36 @@ theorem equivSelf_mk (ω : Ω[L⁄K]) :
     equivSelf K L (mk K L ω) = (derivation K L).liftKaehlerDifferential ω :=
   (rfl)
 
-/-- The equivalence sends `d y` to `D_L y`. -/
+/-- The equivalence sends $`d y` to $`D_L y`. -/
 @[simp]
 theorem equivSelf_D (x : L) : equivSelf K L (D K L x) = derivation K L x := by
   simp [D_apply]
 
-/-- The continuous one-form corresponding to `x` is `x dt`. -/
+/-- The continuous one-form corresponding to {lean}`x` is $`x\,dt`. -/
 @[simp]
 theorem equivSelf_symm_apply (x : L) :
     (equivSelf K L).symm x = x • D K L (algebraMap K⸨X⸩ L (single 1 1)) := by
   rw [LinearEquiv.symm_apply_eq, map_smul, equivSelf_D, derivation_algebraMap_single_one,
     smul_eq_mul, mul_one]
 
-/-- Every continuous one-form is `x dt` for the unique `x = equivSelf K L ω`. -/
+/-- Every continuous one-form is $`x\,dt` for the unique
+$`x = \operatorname{equivSelf}(K, L, \omega)`. -/
 theorem equivSelf_smul_D_algebraMap_single_one (ω : ContinuousKaehlerDifferential K L) :
     equivSelf K L ω • D K L (algebraMap K⸨X⸩ L (single 1 1)) = ω := by
   rw [← equivSelf_symm_apply, LinearEquiv.symm_apply_apply]
 
-/-- **`dy = D_L y dt`.** -/
+/-- *$`dy = D_L y dt`.* -/
 theorem derivation_smul_D_algebraMap_single_one (x : L) :
     derivation K L x • D K L (algebraMap K⸨X⸩ L (single 1 1)) = D K L x := by
   rw [← equivSelf_D, equivSelf_smul_D_algebraMap_single_one]
 
 variable (K L) in
-/-- `Ω¹_cont(L/K)` is free of rank one over `L`. -/
+/-- $`\Omega^1_{\mathrm{cont}}(L/K)` is free of rank one over {lean}`L`. -/
 theorem finrank_eq_one [Nontrivial L] : Module.finrank L (ContinuousKaehlerDifferential K L) = 1 :=
   (equivSelf K L).finrank_eq.trans (Module.finrank_self L)
 
-/-- Semilinear maps out of `Ω¹_cont(L/K)` agree as soon as they agree on `d t`. -/
+/-- Semilinear maps out of $`\Omega^1_{\mathrm{cont}}(L/K)` agree as soon as they agree on $`d t`.
+-/
 @[ext]
 theorem hom_ext {S N : Type*} [Semiring S] [AddCommMonoid N] [Module S N] {σ : L →+* S}
     {ℓ ℓ' : ContinuousKaehlerDifferential K L →ₛₗ[σ] N}
@@ -285,25 +325,27 @@ theorem hom_ext {S N : Type*} [Semiring S] [AddCommMonoid N] [Module S N] {σ : 
   ext ω
   rw [← equivSelf_smul_D_algebraMap_single_one ω, map_smulₛₗ, map_smulₛₗ, h]
 
-/-! ### Comparison with the one-forms of `K⸨X⸩` -/
+/-! ### Comparison with the one-forms of {lean}`K⸨X⸩` -/
 
 variable (K L) in
-/-- The **pullback of one-forms** `Ω¹_cont(K⸨X⸩/K) → Ω¹_cont(L/K)`, `f dg ↦ f dg`, read through
-the rank-one normal forms: it sends `f dt` to `f dt`. It is induced by the map of Kähler
-differentials (`TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.map_mk`). -/
+/-- The *pullback of one-forms*
+$`\Omega^1_{\mathrm{cont}}(K(\!(X)\!)/K) \to \Omega^1_{\mathrm{cont}}(L/K)`, $`f dg \mapsto f dg`,
+read through the rank-one normal forms: it sends $`f\,dt` to $`f\,dt`. It is induced by the map of
+Kähler differentials
+({forward}`TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.map_mk`). -/
 noncomputable def map :
     TauCeti.ContinuousKaehlerDifferential K →ₗ[K⸨X⸩] ContinuousKaehlerDifferential K L :=
   (equivSelf K L).symm.toLinearMap.restrictScalars K⸨X⸩ ∘ₗ Algebra.linearMap K⸨X⸩ L ∘ₗ
     (TauCeti.ContinuousKaehlerDifferential.equivLaurentSeries K).toLinearMap
 
-/-- The pullback sends `f dt` to `f dt`. -/
+/-- The pullback sends $`f\,dt` to $`f\,dt`. -/
 @[simp]
 theorem equivSelf_map (ω : TauCeti.ContinuousKaehlerDifferential K) :
     equivSelf K L (map K L ω) =
       algebraMap K⸨X⸩ L (TauCeti.ContinuousKaehlerDifferential.equivLaurentSeries K ω) := by
   simp [map, -equivSelf_symm_apply]
 
-/-- The pullback sends `d g` to `d g`. -/
+/-- The pullback sends $`d g` to $`d g`. -/
 @[simp]
 theorem map_D (g : K⸨X⸩) :
     map K L (TauCeti.ContinuousKaehlerDifferential.D K g) = D K L (algebraMap K⸨X⸩ L g) :=
@@ -311,7 +353,7 @@ theorem map_D (g : K⸨X⸩) :
     rw [equivSelf_map, equivSelf_D, derivation_algebraMap,
       TauCeti.ContinuousKaehlerDifferential.equivLaurentSeries_D, laurentSeriesDerivation_apply]
 
-/-- The pullback of one-forms is induced by the map `Ω[K⸨X⸩⁄K] → Ω[L⁄K]` of Kähler
+/-- The pullback of one-forms is induced by the map {lean}`Ω[K⸨X⸩⁄K] → Ω[L⁄K]` of Kähler
 differentials. -/
 theorem map_mk (ω : Ω[K⸨X⸩⁄K]) :
     map K L (TauCeti.ContinuousKaehlerDifferential.mk K ω) =
@@ -329,36 +371,43 @@ theorem map_injective [FaithfulSMul K⸨X⸩ L] : Function.Injective (map K L) :
   simpa using congr(equivSelf K L $h)
 
 variable (K L) in
-/-- **`Ω¹_cont(L/K) = L ⊗_F Ω¹_cont(F/K)`.** For a formally étale `F`-algebra `L`, `F = K⸨X⸩`, the
-pullback of one-forms extends to an `L`-linear equivalence
-`L ⊗_F Ω¹_cont(F/K) ≃ Ω¹_cont(L/K)`, `x ⊗ ω ↦ x ω`
-(`TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.tensorEquiv_tmul`). -/
+/-- *$`\Omega^1_{\mathrm{cont}}(L/K) = L \otimes_F \Omega^1_{\mathrm{cont}}(F/K)`.* For a formally
+étale $`F`-algebra {lean}`L`, $`F = K(\!(X)\!)`, the pullback of one-forms extends to an
+{lean}`L`-linear equivalence
+$`L \otimes_F \Omega^1_{\mathrm{cont}}(F/K) \simeq \Omega^1_{\mathrm{cont}}(L/K)`,
+$`x \otimes \omega \mapsto x \omega`
+({forward}`TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.tensorEquiv_tmul`). -/
 noncomputable def tensorEquiv :
     L ⊗[K⸨X⸩] TauCeti.ContinuousKaehlerDifferential K ≃ₗ[L] ContinuousKaehlerDifferential K L :=
   LinearEquiv.baseChange K⸨X⸩ L _ _
       (TauCeti.ContinuousKaehlerDifferential.equivLaurentSeries K).toLinearEquiv ≪≫ₗ
     AlgebraTensorModule.rid K⸨X⸩ L L ≪≫ₗ (equivSelf K L).symm
 
-/-- The equivalence `L ⊗_F Ω¹_cont(F/K) ≃ Ω¹_cont(L/K)` sends `x ⊗ ω` to `x` times the pullback
-of `ω`. -/
+/-- The equivalence
+$`L \otimes_F \Omega^1_{\mathrm{cont}}(F/K) \simeq \Omega^1_{\mathrm{cont}}(L/K)` sends
+$`x \otimes \omega` to {lean}`x` times the pullback of {lean}`ω`. -/
 @[simp]
 theorem tensorEquiv_tmul (x : L) (ω : TauCeti.ContinuousKaehlerDifferential K) :
     tensorEquiv K L (x ⊗ₜ ω) = x • map K L ω := by
   apply (equivSelf K L).injective
   simp [tensorEquiv, LinearEquiv.baseChange, Algebra.smul_def, mul_comm]
 
-/-- The inverse of `tensorEquiv` sends `x` times a pulled-back one-form `ω` to `x ⊗ ω`. -/
+/-- The inverse of {name}`tensorEquiv` sends {lean}`x` times a pulled-back one-form {lean}`ω` to
+$`x \otimes \omega`. -/
 theorem tensorEquiv_symm_smul_map (x : L) (ω : TauCeti.ContinuousKaehlerDifferential K) :
     (tensorEquiv K L).symm (x • map K L ω) = x ⊗ₜ ω :=
   (tensorEquiv K L).symm_apply_eq.mpr (tensorEquiv_tmul x ω).symm
 
-/-- The inverse of `tensorEquiv` sends a pulled-back one-form `ω` to `1 ⊗ ω`. -/
+/-- The inverse of {name}`tensorEquiv` sends a pulled-back one-form {lean}`ω` to
+$`1 \otimes \omega`. -/
 @[simp]
 theorem tensorEquiv_symm_map (ω : TauCeti.ContinuousKaehlerDifferential K) :
     (tensorEquiv K L).symm (map K L ω) = 1 ⊗ₜ ω := by
   simpa using tensorEquiv_symm_smul_map (1 : L) ω
 
-/-- The equivalence `L ⊗_F Ω¹_cont(F/K) ≃ Ω¹_cont(L/K)` is the `L`-linear lift of `map K L`. -/
+/-- The equivalence
+$`L \otimes_F \Omega^1_{\mathrm{cont}}(F/K) \simeq \Omega^1_{\mathrm{cont}}(L/K)` is the
+{lean}`L`-linear lift of {lean}`map K L`. -/
 theorem toLinearMap_tensorEquiv :
     (tensorEquiv K L).toLinearMap = (map K L).liftBaseChange L :=
   TensorProduct.AlgebraTensorModule.curry_injective <| LinearMap.ext₂ fun x ω ↦ by simp
@@ -371,34 +420,36 @@ variable {M E : Type*} [CommRing M] [Algebra K⸨X⸩ M] [Algebra K M] [IsScalar
   [Algebra.FormallyEtale K⸨X⸩ M] [CommRing E] [Algebra K⸨X⸩ E] [Algebra K E]
   [IsScalarTower K K⸨X⸩ E] [Algebra.FormallyEtale K⸨X⸩ E]
 
-/-- **Functoriality of continuous one-forms.** A `K⸨X⸩`-algebra homomorphism `φ : M →ₐ[K⸨X⸩] L`
-between formally étale `K⸨X⸩`-algebras induces a `φ`-semilinear pullback
-`Ω¹_cont(M/K) → Ω¹_cont(L/K)`, sending `x dt` to `φ x dt` and `d x` to `d (φ x)`. -/
+/-- *Functoriality of continuous one-forms.* A {lean}`K⸨X⸩`-algebra homomorphism
+{lean}`φ : M →ₐ[K⸨X⸩] L` between formally étale {lean}`K⸨X⸩`-algebras induces a {lean}`φ`-semilinear
+pullback $`\Omega^1_{\mathrm{cont}}(M/K) \to \Omega^1_{\mathrm{cont}}(L/K)`, sending $`x\,dt` to
+$`\varphi x dt` and $`d x` to $`d(\varphi(x))`. -/
 noncomputable def mapAlgHom (φ : M →ₐ[K⸨X⸩] L) :
     ContinuousKaehlerDifferential K M →ₛₗ[φ.toRingHom] ContinuousKaehlerDifferential K L :=
   (equivSelf K L).symm.toLinearMap.comp
     (φ.toRingHom.toSemilinearMap.comp (equivSelf K M).toLinearMap)
 
-/-- In the coordinate `dt`, pullback along `φ` applies `φ` to the coefficient. -/
+/-- In the coordinate $`dt`, pullback along {lean}`φ` applies {lean}`φ` to the coefficient. -/
 @[simp]
 theorem equivSelf_mapAlgHom (φ : M →ₐ[K⸨X⸩] L) (ω : ContinuousKaehlerDifferential K M) :
     equivSelf K L (mapAlgHom φ ω) = φ (equivSelf K M ω) :=
   (equivSelf K L).apply_symm_apply _
 
-/-- The `φ`-semilinearity law of `mapAlgHom`, stated with `φ` rather than `φ.toRingHom`. -/
+/-- The {lean}`φ`-semilinearity law of {name}`mapAlgHom`, stated with {lean}`φ` rather than
+{lean}`φ.toRingHom`. -/
 @[simp]
 theorem mapAlgHom_smul (φ : M →ₐ[K⸨X⸩] L) (x : M) (ω : ContinuousKaehlerDifferential K M) :
     mapAlgHom φ (x • ω) = φ x • mapAlgHom φ ω :=
   (mapAlgHom φ).map_smulₛₗ x ω
 
-/-- Pullback along `φ` commutes with the universal derivations `d`. -/
+/-- Pullback along {lean}`φ` commutes with the universal derivations $`d`. -/
 @[simp]
 theorem mapAlgHom_D (φ : M →ₐ[K⸨X⸩] L) (x : M) :
     mapAlgHom φ (D K M x) = D K L (φ x) := by
   apply (equivSelf K L).injective
   rw [equivSelf_mapAlgHom, equivSelf_D, equivSelf_D, derivation_algHom]
 
-/-- Pullback on the continuous quotient is induced by `KaehlerDifferential.mapSemilinear`. -/
+/-- Pullback on the continuous quotient is induced by {name}`KaehlerDifferential.mapSemilinear`. -/
 @[simp]
 theorem mapAlgHom_mk (φ : M →ₐ[K⸨X⸩] L) (ω : Ω[M⁄K]) :
     mapAlgHom φ (mk K M ω) =
@@ -418,21 +469,21 @@ theorem mapAlgHom_mk (φ : M →ₐ[K⸨X⸩] L) (ω : Ω[M⁄K]) :
     rw [map_smul, mapAlgHom_smul, KaehlerDifferential.mapSemilinear_smul, map_smul, ih,
       AlgHom.restrictScalars_apply]
 
-/-- Pullback from `Ω¹_cont(K⸨X⸩/K)` commutes with `mapAlgHom`. -/
+/-- Pullback from $`\Omega^1_{\mathrm{cont}}(K(\!(X)\!)/K)` commutes with {name}`mapAlgHom`. -/
 @[simp]
 theorem mapAlgHom_map (φ : M →ₐ[K⸨X⸩] L) (ω : TauCeti.ContinuousKaehlerDifferential K) :
     mapAlgHom φ (map K M ω) = map K L ω := by
   apply (equivSelf K L).injective
   rw [equivSelf_mapAlgHom, equivSelf_map, equivSelf_map, φ.commutes]
 
-/-- `mapAlgHom φ` is the unique `φ`-semilinear map sending `dt` to `dt`. -/
+/-- {lean}`mapAlgHom φ` is the unique {lean}`φ`-semilinear map sending $`dt` to $`dt`. -/
 theorem eq_mapAlgHom_of_apply_D_algebraMap_single_one (φ : M →ₐ[K⸨X⸩] L)
     (ℓ : ContinuousKaehlerDifferential K M →ₛₗ[φ.toRingHom] ContinuousKaehlerDifferential K L)
     (h : ℓ (D K M (algebraMap K⸨X⸩ M (single 1 1))) = D K L (algebraMap K⸨X⸩ L (single 1 1))) :
     ℓ = mapAlgHom φ :=
   hom_ext <| by rw [h, mapAlgHom_D, φ.commutes]
 
-/-- Pullback along an injective `K⸨X⸩`-algebra homomorphism is injective. -/
+/-- Pullback along an injective {lean}`K⸨X⸩`-algebra homomorphism is injective. -/
 theorem mapAlgHom_injective (φ : M →ₐ[K⸨X⸩] L) (hφ : Function.Injective φ) :
     Function.Injective (mapAlgHom (K := K) φ) := by
   intro ω η h
@@ -440,21 +491,23 @@ theorem mapAlgHom_injective (φ : M →ₐ[K⸨X⸩] L) (hφ : Function.Injectiv
   apply hφ
   simpa only [equivSelf_mapAlgHom] using congrArg (equivSelf K L) h
 
-/-- Pullback along the identity `K⸨X⸩`-algebra homomorphism fixes every continuous one-form. -/
+/-- Pullback along the identity {lean}`K⸨X⸩`-algebra homomorphism fixes every continuous one-form.
+-/
 @[simp]
 theorem mapAlgHom_id_apply (ω : ContinuousKaehlerDifferential K L) :
     mapAlgHom (AlgHom.id K⸨X⸩ L) ω = ω := by
   apply (equivSelf K L).injective
   rw [equivSelf_mapAlgHom, AlgHom.id_apply]
 
-/-- Pullback along the identity `K⸨X⸩`-algebra homomorphism is the identity, as a linear map. -/
+/-- Pullback along the identity {lean}`K⸨X⸩`-algebra homomorphism is the identity, as a linear map.
+-/
 theorem mapAlgHom_id :
     (mapAlgHom (AlgHom.id K⸨X⸩ L) :
       ContinuousKaehlerDifferential K L →ₗ[L] ContinuousKaehlerDifferential K L) =
       LinearMap.id :=
   LinearMap.ext mapAlgHom_id_apply
 
-/-- Pullback of continuous one-forms is functorial in `K⸨X⸩`-algebra homomorphisms. -/
+/-- Pullback of continuous one-forms is functorial in {lean}`K⸨X⸩`-algebra homomorphisms. -/
 @[simp]
 theorem mapAlgHom_comp_apply (ψ : L →ₐ[K⸨X⸩] E) (φ : M →ₐ[K⸨X⸩] L)
     (ω : ContinuousKaehlerDifferential K M) :
@@ -481,8 +534,8 @@ theorem mapAlgHom_apply_symm_apply (e : M ≃ₐ[K⸨X⸩] L) (ω : ContinuousKa
 
 attribute [local instance] RingHomInvPair.of_ringEquiv RingHomInvPair.of_ringEquiv_symm
 
-/-- A `K⸨X⸩`-algebra isomorphism `e : M ≃ₐ[K⸨X⸩] L` between formally étale `K⸨X⸩`-algebras induces a
-semilinear equivalence of continuous one-forms. -/
+/-- A {lean}`K⸨X⸩`-algebra isomorphism {lean}`e : M ≃ₐ[K⸨X⸩] L` between formally étale
+{lean}`K⸨X⸩`-algebras induces a semilinear equivalence of continuous one-forms. -/
 noncomputable def mapAlgEquiv (e : M ≃ₐ[K⸨X⸩] L) :
     ContinuousKaehlerDifferential K M
       ≃ₛₗ[(e.toRingEquiv : M →+* L)] ContinuousKaehlerDifferential K L where
@@ -511,8 +564,8 @@ section UniversalProperty
 variable {M : Type*} [AddCommGroup M] [Module L M] [Module K M] [IsScalarTower K L M]
   [Module K⸨X⸩ M] [IsScalarTower K⸨X⸩ L M] [TopologicalSpace M] [ContinuousSMul K⸨X⸩ M]
 
-/-- Every derivation factoring through `d` is continuous on `K⸨X⸩` when scalar multiplication by
-`K⸨X⸩` on its target is continuous. -/
+/-- Every derivation factoring through $`d` is continuous on {lean}`K⸨X⸩` when scalar multiplication
+by {lean}`K⸨X⸩` on its target is continuous. -/
 theorem continuous_compAlgebraMap_compDer (ℓ : ContinuousKaehlerDifferential K L →ₗ[L] M) :
     Continuous ((ℓ.compDer (D K L)).compAlgebraMap K⸨X⸩) := by
   have : IsScalarTower K K⸨X⸩ M := IsScalarTower.to₁₂₄ K K⸨X⸩ L M
@@ -526,8 +579,8 @@ section Hausdorff
 
 variable [T2Space M]
 
-/-- A `K`-derivation `δ : L → M` into a Hausdorff module that is continuous on `K⸨X⸩` satisfies
-`δ y = D_L y • δ t`. -/
+/-- A {lean}`K`-derivation $`\delta : L \to M` into a Hausdorff module that is continuous on
+{lean}`K⸨X⸩` satisfies $`\delta y = D_L y \cdot \delta t`. -/
 theorem apply_eq_derivation_smul (δ : Derivation K L M) (hδ : Continuous (δ.compAlgebraMap K⸨X⸩))
     (x : L) : δ x = derivation K L x • δ (algebraMap K⸨X⸩ L (single 1 1)) := by
   have : IsScalarTower K K⸨X⸩ M := IsScalarTower.to₁₂₄ K K⸨X⸩ L M
@@ -538,8 +591,9 @@ theorem apply_eq_derivation_smul (δ : Derivation K L M) (hδ : Continuous (δ.c
     exact (δ.compAlgebraMap K⸨X⸩).apply_eq_laurentSeriesDerivation_smul hδ f
   exact congr($h x)
 
-/-- For a derivation `δ` continuous on `K⸨X⸩`, the map `Ω[L⁄K] → M` it induces is `λ_L` followed
-by `x ↦ x • δ t`, where `λ_L` is the map induced by `D_L`. -/
+/-- For a derivation {lean}`δ` continuous on {lean}`K⸨X⸩`, the map {lean}`Ω[L⁄K] → M` it induces is
+$`\lambda_L` followed by $`x \mapsto x \cdot \delta t`, where $`\lambda_L` is the map induced by
+$`D_L`. -/
 theorem liftKaehlerDifferential_eq_toSpanSingleton_comp (δ : Derivation K L M)
     (hδ : Continuous (δ.compAlgebraMap K⸨X⸩)) :
     δ.liftKaehlerDifferential = LinearMap.toSpanSingleton L M
@@ -547,9 +601,9 @@ theorem liftKaehlerDifferential_eq_toSpanSingleton_comp (δ : Derivation K L M)
   ext x
   simp [apply_eq_derivation_smul δ hδ x]
 
-/-- **The factorization of a derivation through `d`.** A `K`-derivation `δ : L → M` that is
-continuous on `K⸨X⸩` factors through `Ω¹_cont(L/K)`, by the `L`-linear map induced by its Kähler
-lift. -/
+/-- *The factorization of a derivation through $`d`.* A {lean}`K`-derivation $`\delta : L \to M`
+that is continuous on {lean}`K⸨X⸩` factors through $`\Omega^1_{\mathrm{cont}}(L/K)`, by the
+{lean}`L`-linear map induced by its Kähler lift. -/
 noncomputable def lift (δ : Derivation K L M) (hδ : Continuous (δ.compAlgebraMap K⸨X⸩)) :
     ContinuousKaehlerDifferential K L →ₗ[L] M :=
   Submodule.liftQ _ δ.liftKaehlerDifferential fun ω hω ↦ by
@@ -566,26 +620,26 @@ theorem lift_D (δ : Derivation K L M) (hδ : Continuous (δ.compAlgebraMap K⸨
     lift δ hδ (D K L x) = δ x := by
   simp [D_apply]
 
-/-- The factorization of `δ` through `d` recovers `δ`. -/
+/-- The factorization of {lean}`δ` through $`d` recovers {lean}`δ`. -/
 theorem compDer_lift (δ : Derivation K L M) (hδ : Continuous (δ.compAlgebraMap K⸨X⸩)) :
     (lift δ hδ).compDer (D K L) = δ :=
   Derivation.ext (lift_D δ hδ)
 
-/-- The factorization of `δ` through `d` is unique. -/
+/-- The factorization of {lean}`δ` through $`d` is unique. -/
 theorem lift_unique (δ : Derivation K L M) (hδ : Continuous (δ.compAlgebraMap K⸨X⸩))
     (ℓ : ContinuousKaehlerDifferential K L →ₗ[L] M) (h : ℓ.compDer (D K L) = δ) :
     ℓ = lift δ hδ :=
   hom_ext <| by rw [lift_D, ← h]; simp
 
-/-- **Universal property of the continuous one-forms.** Every `K`-derivation of `L` into a
-Hausdorff module that is continuous on `K⸨X⸩` factors uniquely through `d` by an `L`-linear
-map. -/
+/-- *Universal property of the continuous one-forms.* Every {lean}`K`-derivation of {lean}`L` into a
+Hausdorff module that is continuous on {lean}`K⸨X⸩` factors uniquely through $`d` by an
+{lean}`L`-linear map. -/
 theorem existsUnique_compDer_eq (δ : Derivation K L M) (hδ : Continuous (δ.compAlgebraMap K⸨X⸩)) :
     ∃! ℓ : ContinuousKaehlerDifferential K L →ₗ[L] M, ℓ.compDer (D K L) = δ :=
   ⟨lift δ hδ, compDer_lift δ hδ, fun ℓ h ↦ lift_unique δ hδ ℓ h⟩
 
-/-- A `K`-derivation of `L` into a Hausdorff module factors through `d` if and only if it is
-continuous on `K⸨X⸩`. -/
+/-- A {lean}`K`-derivation of {lean}`L` into a Hausdorff module factors through $`d` if and only if
+it is continuous on {lean}`K⸨X⸩`. -/
 theorem exists_compDer_eq_iff (δ : Derivation K L M) :
     (∃ ℓ : ContinuousKaehlerDifferential K L →ₗ[L] M, ℓ.compDer (D K L) = δ) ↔
       Continuous (δ.compAlgebraMap K⸨X⸩) :=
@@ -602,8 +656,8 @@ section Functoriality
 variable {L' : Type*} [CommRing L'] [Algebra K⸨X⸩ L'] [Algebra K L']
   [IsScalarTower K K⸨X⸩ L'] [Algebra.FormallyEtale K⸨X⸩ L']
 
-/-- An isomorphism `e : L ≃ₐ[K⸨X⸩] L'` of formally étale `K⸨X⸩`-algebras induces a `K⸨X⸩`-linear
-equivalence of continuous one-forms, semilinear with respect to `e`. -/
+/-- An isomorphism {lean}`e : L ≃ₐ[K⸨X⸩] L'` of formally étale {lean}`K⸨X⸩`-algebras induces a
+{lean}`K⸨X⸩`-linear equivalence of continuous one-forms, semilinear with respect to {lean}`e`. -/
 noncomputable def congrLinearEquiv (e : L ≃ₐ[K⸨X⸩] L') :
     ContinuousKaehlerDifferential K L ≃ₗ[K⸨X⸩] ContinuousKaehlerDifferential K L' :=
   ((equivSelf K L).restrictScalars K⸨X⸩).trans <|
@@ -631,7 +685,7 @@ section Topology
 
 variable [TopologicalSpace L]
 
-/-- Continuous one-forms of `L` carry the `L`-module topology. -/
+/-- Continuous one-forms of {lean}`L` carry the {lean}`L`-module topology. -/
 noncomputable instance : TopologicalSpace (ContinuousKaehlerDifferential K L) :=
   moduleTopology L (ContinuousKaehlerDifferential K L)
 
@@ -641,8 +695,8 @@ instance : IsTopologicalAddGroup (ContinuousKaehlerDifferential K L) :=
   IsModuleTopology.isTopologicalAddGroup L _
 
 variable (K L) in
-/-- When `L` is a topological semiring, `equivSelf K L` is a continuous `L`-linear equivalence for
-the `L`-module topology on `Ω¹_cont(L/K)`. -/
+/-- When {lean}`L` is a topological semiring, {lean}`equivSelf K L` is a continuous {lean}`L`-linear
+equivalence for the {lean}`L`-module topology on $`\Omega^1_{\mathrm{cont}}(L/K)`. -/
 noncomputable def continuousEquivSelf [IsTopologicalSemiring L] :
     ContinuousKaehlerDifferential K L ≃L[L] L :=
   (equivSelf K L).toContinuousLinearEquivOfIsModuleTopology
@@ -658,7 +712,7 @@ theorem continuousEquivSelf_symm_apply [IsTopologicalSemiring L] (x : L) :
     (continuousEquivSelf K L).symm x = (equivSelf K L).symm x := by
   simp [continuousEquivSelf, -equivSelf_symm_apply]
 
-/-- When `L` is a topological semiring, `equivSelf K L` is continuous. -/
+/-- When {lean}`L` is a topological semiring, {lean}`equivSelf K L` is continuous. -/
 @[fun_prop]
 theorem continuous_equivSelf [IsTopologicalSemiring L] : Continuous (equivSelf K L) :=
   (continuousEquivSelf K L).continuous.congr continuousEquivSelf_apply
@@ -669,8 +723,9 @@ instance [IsTopologicalSemiring L] [T2Space L] : T2Space (ContinuousKaehlerDiffe
 instance [ContinuousSMul K⸨X⸩ L] : ContinuousSMul K⸨X⸩ (ContinuousKaehlerDifferential K L) :=
   IsScalarTower.continuousSMul L
 
-/-- Over a topological semiring `L`, every `L`-linear map out of `Ω¹_cont(L/K)` into a module with
-continuous `L`-scalar multiplication is continuous, without assuming continuity of addition. -/
+/-- Over a topological semiring {lean}`L`, every {lean}`L`-linear map out of
+$`\Omega^1_{\mathrm{cont}}(L/K)` into a module with continuous {lean}`L`-scalar multiplication is
+continuous, without assuming continuity of addition. -/
 @[fun_prop]
 theorem continuous_of_linearMap [IsTopologicalSemiring L] {N : Type*} [AddCommMonoid N] [Module L N]
     [TopologicalSpace N] [ContinuousSMul L N] (ℓ : ContinuousKaehlerDifferential K L →ₗ[L] N) :
@@ -683,8 +738,8 @@ theorem continuous_of_linearMap [IsTopologicalSemiring L] {N : Type*} [AddCommMo
       congrArg ℓ (equivSelf_smul_D_algebraMap_single_one ω)
 
 variable (K L) in
-/-- The pullback `Ω¹_cont(K⸨X⸩/K) → Ω¹_cont(L/K)` is continuous whenever `K⸨X⸩`-scalar
-multiplication on `L` is continuous. -/
+/-- The pullback $`\Omega^1_{\mathrm{cont}}(K(\!(X)\!)/K) \to \Omega^1_{\mathrm{cont}}(L/K)` is
+continuous whenever {lean}`K⸨X⸩`-scalar multiplication on {lean}`L` is continuous. -/
 @[fun_prop]
 theorem continuous_map [ContinuousSMul K⸨X⸩ L] : Continuous (map K L) :=
   TauCeti.ContinuousKaehlerDifferential.continuous_of_linearMap (map K L)
@@ -715,25 +770,26 @@ private theorem withContinuousSMul_apply (M : Type*) [AddCommGroup M] [Module L 
 variable {M : Type*} [AddCommGroup M] [Module L M] [Module K M] [IsScalarTower K L M]
   [TopologicalSpace M] [T2Space M] [ContinuousSMul L M]
 
-/-- When `algebraMap K⸨X⸩ L` is continuous, every continuous `K`-derivation `δ : L → M` into
-a Hausdorff `L`-module with continuous `L`-scalar multiplication factors uniquely through `d`. -/
+/-- When {lean}`algebraMap K⸨X⸩ L` is continuous, every continuous {lean}`K`-derivation
+$`\delta : L \to M` into a Hausdorff {lean}`L`-module with continuous {lean}`L`-scalar
+multiplication factors uniquely through $`d`. -/
 theorem existsUnique_compDer_eq_of_continuous (hL : Continuous (algebraMap K⸨X⸩ L))
     (δ : Derivation K L M) (hδ : Continuous δ) :
     ∃! ℓ : ContinuousKaehlerDifferential K L →ₗ[L] M, ℓ.compDer (D K L) = δ :=
   withContinuousSMul M hL (existsUnique_compDer_eq δ (hδ.comp hL))
 
-/-- **Topological universal property of `Ω¹_cont(L/K)` as a continuous linear map.** When
-`algebraMap K⸨X⸩ L` is continuous, every continuous `K`-derivation `δ : L → M` into a Hausdorff
-`L`-module with continuous addition and `L`-scalar multiplication factors through `d` by a
-continuous `L`-linear map. -/
+/-- *Topological universal property of $`\Omega^1_{\mathrm{cont}}(L/K)` as a continuous linear map.*
+When {lean}`algebraMap K⸨X⸩ L` is continuous, every continuous {lean}`K`-derivation
+$`\delta : L \to M` into a Hausdorff {lean}`L`-module with continuous addition and {lean}`L`-scalar
+multiplication factors through $`d` by a continuous {lean}`L`-linear map. -/
 noncomputable def continuousLift [ContinuousAdd M] (hL : Continuous (algebraMap K⸨X⸩ L))
     (δ : Derivation K L M) (hδ : Continuous δ) :
     ContinuousKaehlerDifferential K L →L[L] M :=
   { withContinuousSMul M hL (lift δ (hδ.comp hL)) with
     cont := IsModuleTopology.continuous_of_linearMap _ }
 
-/-- Evaluating `continuousLift hL δ hδ` on a quotient representative `mk K L ω` recovers the
-algebraic Kähler lift `δ.liftKaehlerDifferential ω`. -/
+/-- Evaluating {lean}`continuousLift hL δ hδ` on a quotient representative {lean}`mk K L ω` recovers
+the algebraic Kähler lift {lean}`δ.liftKaehlerDifferential ω`. -/
 @[simp]
 theorem continuousLift_mk [ContinuousAdd M] (hL : Continuous (algebraMap K⸨X⸩ L))
     (δ : Derivation K L M) (hδ : Continuous δ) (ω : Ω[L⁄K]) :
@@ -745,22 +801,22 @@ theorem continuousLift_mk [ContinuousAdd M] (hL : Continuous (algebraMap K⸨X�
     rw [continuousLift, ContinuousLinearMap.coe_mk', withContinuousSMul_apply]
     exact lift_mk δ (hδ.comp hL) ω
 
-/-- Evaluating `continuousLift hL δ hδ` on `d x` recovers `δ x`. -/
+/-- Evaluating {lean}`continuousLift hL δ hδ` on $`d x` recovers {lean}`δ x`. -/
 @[simp]
 theorem continuousLift_D [ContinuousAdd M] (hL : Continuous (algebraMap K⸨X⸩ L))
     (δ : Derivation K L M) (hδ : Continuous δ) (x : L) :
     continuousLift hL δ hδ (D K L x) = δ x := by
   simp [D_apply]
 
-/-- The continuous factorization `continuousLift hL δ hδ` recovers `δ` upon precomposition with
-`d`. -/
+/-- The continuous factorization {lean}`continuousLift hL δ hδ` recovers {lean}`δ` upon
+precomposition with $`d`. -/
 theorem compDer_continuousLift [ContinuousAdd M] (hL : Continuous (algebraMap K⸨X⸩ L))
     (δ : Derivation K L M) (hδ : Continuous δ) :
     (continuousLift hL δ hδ).toLinearMap.compDer (D K L) = δ :=
   Derivation.ext (continuousLift_D hL δ hδ)
 
-/-- The continuous factorization `continuousLift hL δ hδ` is unique among continuous `L`-linear
-maps factoring `δ` through `d`. -/
+/-- The continuous factorization {lean}`continuousLift hL δ hδ` is unique among continuous
+{lean}`L`-linear maps factoring {lean}`δ` through $`d`. -/
 theorem continuousLift_unique [ContinuousAdd M] (hL : Continuous (algebraMap K⸨X⸩ L))
     (δ : Derivation K L M) (hδ : Continuous δ)
     (ℓ : ContinuousKaehlerDifferential K L →L[L] M)
@@ -777,8 +833,8 @@ section ModuleTopology
 
 variable [IsModuleTopology K⸨X⸩ L]
 
-/-- When `L` carries the `K⸨X⸩`-module topology, every derivation factoring through `d` is
-continuous when `L`-scalar multiplication on its target is continuous. -/
+/-- When {lean}`L` carries the {lean}`K⸨X⸩`-module topology, every derivation factoring through $`d`
+is continuous when {lean}`L`-scalar multiplication on its target is continuous. -/
 @[fun_prop]
 theorem continuous_compDer {M : Type*} [AddCommMonoid M] [Module L M] [Module K M]
     [IsScalarTower K L M] [TopologicalSpace M] [ContinuousSMul L M]
@@ -790,17 +846,17 @@ theorem continuous_compDer {M : Type*} [AddCommMonoid M] [Module L M] [Module K 
       map_smul]
 
 variable (K L) in
-/-- The universal derivation `d : L → Ω¹_cont(L/K)` is continuous whenever `L` carries the
-`K⸨X⸩`-module topology. -/
+/-- The universal derivation $`d : L \to \Omega^1_{\mathrm{cont}}(L/K)` is continuous whenever
+{lean}`L` carries the {lean}`K⸨X⸩`-module topology. -/
 @[fun_prop]
 theorem continuous_D : Continuous (D K L) :=
   (continuous_compDer (LinearMap.id :
       ContinuousKaehlerDifferential K L →ₗ[L] ContinuousKaehlerDifferential K L)).congr
     fun _ ↦ by rw [LinearMap.compDer_apply, LinearMap.id_apply]
 
-/-- For a formally étale `K⸨X⸩`-algebra `L` carrying the `K⸨X⸩`-module topology and a Hausdorff
-topological `L`-module `N`, a `K`-derivation `δ : L → N` is continuous on `L` if and only if its
-restriction to `K⸨X⸩` is continuous. -/
+/-- For a formally étale {lean}`K⸨X⸩`-algebra {lean}`L` carrying the {lean}`K⸨X⸩`-module topology
+and a Hausdorff topological {lean}`L`-module {lean}`N`, a {lean}`K`-derivation $`\delta : L \to N`
+is continuous on {lean}`L` if and only if its restriction to {lean}`K⸨X⸩` is continuous. -/
 theorem _root_.Derivation.continuous_iff_continuous_compAlgebraMap_laurentSeries {N : Type*}
     [AddCommGroup N] [Module L N] [Module K N] [IsScalarTower K L N] [Module K⸨X⸩ N]
     [IsScalarTower K⸨X⸩ L N] [TopologicalSpace N] [ContinuousSMul L N]
@@ -811,9 +867,10 @@ theorem _root_.Derivation.continuous_iff_continuous_compAlgebraMap_laurentSeries
   rw [← compDer_lift δ h]
   exact continuous_compDer (lift δ h)
 
-/-- **Topological universal property of `Ω¹_cont(L/K)`.** When `L` carries the `K⸨X⸩`-module
-topology, a `K`-derivation `δ : L → M` into a Hausdorff `L`-module with continuous `L`-scalar
-multiplication factors through `d` if and only if `δ` is continuous on `L`. -/
+/-- *Topological universal property of $`\Omega^1_{\mathrm{cont}}(L/K)`.* When {lean}`L` carries the
+{lean}`K⸨X⸩`-module topology, a {lean}`K`-derivation $`\delta : L \to M` into a Hausdorff
+{lean}`L`-module with continuous {lean}`L`-scalar multiplication factors through $`d` if and only if
+{lean}`δ` is continuous on {lean}`L`. -/
 theorem exists_compDer_eq_iff_continuous {M : Type*} [AddCommGroup M] [Module L M] [Module K M]
     [IsScalarTower K L M] [TopologicalSpace M] [T2Space M] [ContinuousSMul L M]
     (δ : Derivation K L M) :
@@ -821,8 +878,9 @@ theorem exists_compDer_eq_iff_continuous {M : Type*} [AddCommGroup M] [Module L 
   ⟨fun ⟨ℓ, h⟩ ↦ h ▸ continuous_compDer ℓ,
     fun hδ ↦ (existsUnique_compDer_eq_of_continuous (continuous_algebraMap K⸨X⸩ L) δ hδ).exists⟩
 
-/-- For a finite formally étale `K⸨X⸩`-algebra carrying the `K⸨X⸩`-module topology, the `L`-module
-topology on `Ω¹_cont(L/K)` is also its `K⸨X⸩`-module topology. -/
+/-- For a finite formally étale {lean}`K⸨X⸩`-algebra carrying the {lean}`K⸨X⸩`-module topology, the
+{lean}`L`-module topology on $`\Omega^1_{\mathrm{cont}}(L/K)` is also its {lean}`K⸨X⸩`-module
+topology. -/
 instance [Module.Finite K⸨X⸩ L] : IsModuleTopology K⸨X⸩ (ContinuousKaehlerDifferential K L) :=
   IsModuleTopology.restrictScalars K⸨X⸩ L _
 end ModuleTopology
@@ -842,9 +900,11 @@ variable (K M L : Type*) [Field K] [CommRing M] [CommRing L]
   [Algebra K⸨X⸩ L] [Algebra K L] [IsScalarTower K K⸨X⸩ L] [Algebra.FormallyEtale K⸨X⸩ L]
   [Algebra M L] [IsScalarTower K⸨X⸩ M L]
 
-/-- **Relative base change of continuous one-forms in a tower.** For a tower `K⸨X⸩ → M → L` of
-formally étale `K⸨X⸩`-algebras, `L ⊗_M Ω¹_cont(M/K) ≃ Ω¹_cont(L/K)` as `L`-modules, sending
-`x ⊗ ω` to `x` times the pullback of `ω` along `M → L`. -/
+/-- *Relative base change of continuous one-forms in a tower.* For a tower {lean}`K⸨X⸩ → M → L` of
+formally étale {lean}`K⸨X⸩`-algebras,
+$`L \otimes_M \Omega^1_{\mathrm{cont}}(M/K) \simeq \Omega^1_{\mathrm{cont}}(L/K)` as
+{lean}`L`-modules, sending $`x \otimes \omega` to $`x` times the pullback of $`\omega` along
+$`M \to L`. -/
 noncomputable def relativeTensorEquiv :
     L ⊗[M] ContinuousKaehlerDifferential K M ≃ₗ[L] ContinuousKaehlerDifferential K L :=
   LinearEquiv.baseChange M L _ _ (equivSelf K M) ≪≫ₗ
@@ -852,7 +912,8 @@ noncomputable def relativeTensorEquiv :
 
 variable {K M L}
 
-/-- `relativeTensorEquiv` sends `x ⊗ ω` to `x` times the pullback of `ω` along `M → L`. -/
+/-- {name}`relativeTensorEquiv` sends $`x \otimes \omega` to {lean}`x` times the pullback of
+{lean}`ω` along $`M \to L`. -/
 @[simp]
 theorem relativeTensorEquiv_tmul (x : L) (ω : ContinuousKaehlerDifferential K M) :
     relativeTensorEquiv K M L (x ⊗ₜ ω) = x • mapAlgHom (IsScalarTower.toAlgHom K⸨X⸩ M L) ω := by
@@ -860,13 +921,15 @@ theorem relativeTensorEquiv_tmul (x : L) (ω : ContinuousKaehlerDifferential K M
   rw [map_smul, equivSelf_mapAlgHom, IsScalarTower.coe_toAlgHom', smul_eq_mul]
   simp [relativeTensorEquiv, LinearEquiv.baseChange, Algebra.smul_def, mul_comm]
 
-/-- The inverse of `relativeTensorEquiv` sends `x` times the pullback of `ω` to `x ⊗ ω`. -/
+/-- The inverse of {name}`relativeTensorEquiv` sends {lean}`x` times the pullback of {lean}`ω` to
+$`x \otimes \omega`. -/
 theorem relativeTensorEquiv_symm_smul_mapAlgHom (x : L) (ω : ContinuousKaehlerDifferential K M) :
     (relativeTensorEquiv K M L).symm (x • mapAlgHom (IsScalarTower.toAlgHom K⸨X⸩ M L) ω) =
       x ⊗ₜ ω :=
   (relativeTensorEquiv K M L).symm_apply_eq.mpr (relativeTensorEquiv_tmul x ω).symm
 
-/-- The inverse of `relativeTensorEquiv` sends the pullback of `ω` along `M → L` to `1 ⊗ ω`. -/
+/-- The inverse of {name}`relativeTensorEquiv` sends the pullback of {lean}`ω` along $`M \to L` to
+$`1 \otimes \omega`. -/
 @[simp]
 theorem relativeTensorEquiv_symm_mapAlgHom (ω : ContinuousKaehlerDifferential K M) :
     (relativeTensorEquiv K M L).symm (mapAlgHom (IsScalarTower.toAlgHom K⸨X⸩ M L) ω) =

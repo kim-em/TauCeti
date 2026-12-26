@@ -8,62 +8,70 @@ module
 public import TauCeti.Logic.Equiv.Option
 public import TauCeti.RingTheory.KrullSchmidt.Exchange
 import Mathlib.RingTheory.LocalRing.RingHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Krull-Schmidt theorem
 
-`TauCeti.exists_indecomposable_decomposition` writes a module of finite length as an internal
-direct sum of indecomposable submodules. This file proves that the decomposition is **unique**:
-any two of them have the same number of summands, matched up to isomorphism by a bijection of the
-index sets.
+{name (scope := "TauCeti.RingTheory.KrullSchmidt.Existence")}`TauCeti.exists_indecomposable_decomposition`
+writes a module of finite length as an internal direct sum of indecomposable submodules. This file
+proves that the decomposition is *unique*: any two of them have the same number of summands, matched
+up to isomorphism by a bijection of the index sets.
 
-The proof is the exchange induction. Given decompositions `⨆ i, P i = ⊤ = ⨆ j, Q j`, pick an index
-`i₀`. The summand `P i₀` is an indecomposable direct summand of `M`, so Azumaya's exchange lemma
-`TauCeti.exists_linearEquiv_and_isCompl_biSup_ne` produces a `j₀` with `P i₀ ≃ₗ Q j₀` and with `M`
-the direct sum of `P i₀` and `⨆ j ≠ j₀, Q j`. Both `⨆ i ≠ i₀, P i` and `⨆ j ≠ j₀, Q j` are then
-complements of `P i₀`, hence isomorphic; transporting the first decomposition along that
-isomorphism gives two decompositions of one module with one fewer summand, and the induction
-closes.
+The proof is the exchange induction. Given decompositions
+$`\bigsqcup_i P(i) = \top = \bigsqcup_j Q(j)`, pick an index $`i_0`. The summand $`P i_0` is an
+indecomposable direct summand of $`M`, so Azumaya's exchange lemma
+{name}`TauCeti.exists_linearEquiv_and_isCompl_biSup_ne` produces a $`j_0` with a linear equivalence
+$`P(i_0) \simeq Q(j_0)` and with $`M` the direct sum of $`P i_0` and $`\bigsqcup_{j \ne j_0} Q(j)`.
+Both $`\bigsqcup_{i \ne i_0} P(i)` and $`\bigsqcup_{j \ne j_0} Q(j)` are then complements of
+$`P i_0`, hence isomorphic; transporting the first decomposition along that isomorphism gives two
+decompositions of one module with one fewer summand, and the induction closes.
 
-What the induction asks of the first decomposition is only that each `Module.End A (P i)` is local,
-which is all the exchange lemma consumes, so that is how the theorem is stated. In the corollaries,
-finite length ensures finite index types and supplies locality through Fitting's lemma
-`TauCeti.isLocalRing_end_of_isIndecomposable`.
+What the induction asks of the first decomposition is only that each {name}`Module.End` of $`P(i)`
+over $`A` is local, which is all the exchange lemma consumes, so that is how the theorem is stated.
+In the corollaries, finite length ensures finite index types and supplies locality through Fitting's
+lemma {name}`TauCeti.isLocalRing_end_of_isIndecomposable`.
 
 ## Main results
 
-* `TauCeti.exists_equiv_linearEquiv_of_isLocalRing_end`: **the Krull-Schmidt theorem** in Azumaya's
-  generality, for a first family whose summands have local endomorphism rings and a finite second
-  family of indecomposable summands.
-* `TauCeti.exists_equiv_linearEquiv_of_iSupIndep`: the same for two families of indecomposable
-  submodules of a module of finite length; finiteness of the index types follows automatically.
-* `TauCeti.exists_equiv_linearEquiv_of_finset`: the same in the `Finset` and `DirectSum.IsInternal`
-  packaging produced by `TauCeti.exists_indecomposable_decomposition`.
-* `TauCeti.card_eq_card_of_iSupIndep` and `TauCeti.card_eq_card_of_finset`: in particular the two
-  decompositions have the same number of summands.
+* {forward}`TauCeti.exists_equiv_linearEquiv_of_isLocalRing_end`: *the Krull-Schmidt theorem* in
+  Azumaya's generality, for a first family whose summands have local endomorphism rings and a finite
+  second family of indecomposable summands.
+* {forward}`TauCeti.exists_equiv_linearEquiv_of_iSupIndep`: the same for two families of
+  indecomposable submodules of a module of finite length; finiteness of the index types follows
+  automatically.
+* {forward}`TauCeti.exists_equiv_linearEquiv_of_finset`: the same in the {name}`Finset` and
+  {name}`DirectSum.IsInternal` packaging produced by
+  {name (scope := "TauCeti.RingTheory.KrullSchmidt.Existence")}`TauCeti.exists_indecomposable_decomposition`.
+* {forward}`TauCeti.card_eq_card_of_iSupIndep` and {forward}`TauCeti.card_eq_card_of_finset`: in
+  particular the two decompositions have the same number of summands.
 
 ## Implementation notes
 
-The decompositions are spelled as `iSupIndep` together with `⨆ i, P i = ⊤` rather than as
-`DirectSum.IsInternal`, which carries a `DecidableEq` hypothesis on the index type that the
-statement does not need; the two are interchanged inside the proofs by
-`DirectSum.isInternal_submodule_iff_iSupIndep_and_iSup_eq_top`, and the `Finset` results are stated
-in the `DirectSum.IsInternal` form because that is what
-`TauCeti.exists_indecomposable_decomposition` produces. The finiteness of `M` is carried as the
-instance pair `[IsNoetherian A M] [IsArtinian A M]` on the results indexed by a type, and in the
-`IsFiniteLength A M` spelling on the `Finset` results. Independence and nontriviality of the
-summands imply that both index types are finite, by Noetherianity of the ambient module.
+The decompositions are spelled as {name}`iSupIndep` together with $`\bigsqcup_i P(i) = \top` rather
+than as {name}`DirectSum.IsInternal`, which carries a {name}`DecidableEq` hypothesis on the index
+type that the statement does not need; the two are interchanged inside the proofs by
+{name}`DirectSum.isInternal_submodule_iff_iSupIndep_and_iSup_eq_top`, and the {name}`Finset` results
+are stated in the {name}`DirectSum.IsInternal` form because that is what
+{name (scope := "TauCeti.RingTheory.KrullSchmidt.Existence")}`TauCeti.exists_indecomposable_decomposition`
+produces. The finiteness of $`M` is carried as the instance pair {name}`IsNoetherian` and
+{name}`IsArtinian` for $`M` over $`A` on the results indexed by a type, and in the
+{name}`IsFiniteLength` (for $`M` over $`A`) spelling on the {name}`Finset` results. Independence and
+nontriviality of the summands imply that both index types are finite, by Noetherianity of the
+ambient module.
 
-The induction is on `Nat.card κ`, the cardinality of the index type of the second family `Q`
-(this is why only `κ` needs to be `Finite` in the auxiliary statement), and it changes the ambient
-module: the recursive call is made on `↥(⨆ j ≠ j₀, Q j)`. That is why it is packaged as a private
-auxiliary statement quantifying over the module as well, rather than run inside the theorem
-below.
+The induction is on {forward_lean}`Nat.card κ`, the cardinality of the index type of the second
+family $`Q` (this is why only $`\kappa` needs to be {name}`Finite` in the auxiliary statement), and
+it changes the ambient module: the recursive call is made on
+$`\uparrow\left(\bigsqcup_{j \ne j_0} Q(j)\right)`. That is why it is packaged as a private
+auxiliary statement quantifying over the module as well, rather than run inside the theorem below.
 Restricting a decomposition to the submodule it spans is Mathlib's
-`DirectSum.isInternal_biSup_submodule_of_iSupIndep`; transporting one along a linear equivalence is
-Mathlib's `LinearMap.iSupIndep_map` and `Submodule.map_iSup`, and transporting
-locality of an endomorphism ring along one is Mathlib's `RingEquiv.isLocalRing` applied to
-`LinearEquiv.conjRingEquiv`.
+{name}`DirectSum.isInternal_biSup_submodule_of_iSupIndep`; transporting one along a linear
+equivalence is Mathlib's {name}`LinearMap.iSupIndep_map` and {name}`Submodule.map_iSup`, and
+transporting locality of an endomorphism ring along one is Mathlib's {name}`RingEquiv.isLocalRing`
+applied to {name}`LinearEquiv.conjRingEquiv`.
 
 ## References
 
@@ -81,8 +89,8 @@ variable {A : Type u} [Ring A]
 
 /-! ### The exchange induction -/
 
-/-- The induction behind `TauCeti.exists_equiv_linearEquiv_of_isLocalRing_end`, stated with the
-ambient module universally quantified because the inductive step passes to a proper submodule of
+/-- The induction behind {forward}`TauCeti.exists_equiv_linearEquiv_of_isLocalRing_end`, stated with
+the ambient module universally quantified because the inductive step passes to a proper submodule of
 it. -/
 private theorem exists_equiv_linearEquiv_aux :
     ∀ (n : ℕ) {M : Type v} [AddCommGroup M] [Module A M]
@@ -159,14 +167,14 @@ private theorem exists_equiv_linearEquiv_aux :
 
 variable {M : Type v} [AddCommGroup M] [Module A M]
 
-/-- **The Krull-Schmidt theorem**, in Azumaya's generality: if a module is the internal direct sum
+/-- *The Krull-Schmidt theorem*, in Azumaya's generality: if a module is the internal direct sum
 of a family of submodules with local endomorphism rings, and also of a finite family of
 indecomposable submodules, then the two families are matched by a bijection of their index sets
 under which corresponding summands are isomorphic.
 
 Each summand of the first family is automatically indecomposable, by
-`TauCeti.isIndecomposableModule_of_isLocalRing_end`; for a module of finite length the converse
-holds too, which is `TauCeti.exists_equiv_linearEquiv_of_iSupIndep` below. -/
+{name}`TauCeti.isIndecomposableModule_of_isLocalRing_end`; for a module of finite length the
+converse holds too, which is {forward}`TauCeti.exists_equiv_linearEquiv_of_iSupIndep` below. -/
 theorem exists_equiv_linearEquiv_of_isLocalRing_end
     {ι : Type w} {κ : Type x} [Finite κ] {P : ι → Submodule A M}
     {Q : κ → Submodule A M} (hP : iSupIndep P) (hPt : ⨆ i, P i = ⊤)
@@ -175,7 +183,7 @@ theorem exists_equiv_linearEquiv_of_isLocalRing_end
     ∃ e : ι ≃ κ, ∀ i, Nonempty (P i ≃ₗ[A] Q (e i)) :=
   exists_equiv_linearEquiv_aux (Nat.card κ) rfl hP hPt hPloc hQ hQt hQind
 
-/-- **The Krull-Schmidt theorem.** Two decompositions of a module of finite length into
+/-- *The Krull-Schmidt theorem.* Two decompositions of a module of finite length into
 indecomposable submodules are matched by a bijection of their index sets under which corresponding
 summands are isomorphic.
 
@@ -183,8 +191,9 @@ The index types need not carry finiteness instances: independence and the nonzer
 them to be finite because the ambient module is Noetherian.
 
 Fitting's lemma makes the endomorphism ring of each summand local, as needed by
-`TauCeti.exists_equiv_linearEquiv_of_isLocalRing_end`. Existence of such a decomposition is
-`TauCeti.exists_indecomposable_decomposition`. -/
+{name}`TauCeti.exists_equiv_linearEquiv_of_isLocalRing_end`. Existence of such a decomposition is
+{name (scope := "TauCeti.RingTheory.KrullSchmidt.Existence")}`TauCeti.exists_indecomposable_decomposition`.
+-/
 theorem exists_equiv_linearEquiv_of_iSupIndep [IsNoetherian A M] [IsArtinian A M]
     {ι : Type w} {κ : Type x} {P : ι → Submodule A M}
     {Q : κ → Submodule A M} (hP : iSupIndep P) (hPt : ⨆ i, P i = ⊤)
@@ -208,10 +217,10 @@ theorem card_eq_card_of_iSupIndep [IsNoetherian A M] [IsArtinian A M]
   let ⟨e, _⟩ := exists_equiv_linearEquiv_of_iSupIndep hP hPt hPind hQ hQt hQind
   Nat.card_eq_of_bijective e e.bijective
 
-/-- **The Krull-Schmidt theorem**, in the `Finset` packaging that
-`TauCeti.exists_indecomposable_decomposition` produces: two `Finset`s of indecomposable submodules
-each presenting the module as an internal direct sum are matched by a bijection under which
-corresponding summands are isomorphic. -/
+/-- *The Krull-Schmidt theorem*, in the {name}`Finset` packaging that
+{name (scope := "TauCeti.RingTheory.KrullSchmidt.Existence")}`TauCeti.exists_indecomposable_decomposition`
+produces: two {name}`Finset`s of indecomposable submodules each presenting the module as an internal
+direct sum are matched by a bijection under which corresponding summands are isomorphic. -/
 theorem exists_equiv_linearEquiv_of_finset (hM : IsFiniteLength A M)
     {s t : Finset (Submodule A M)} (hs : ∀ N ∈ s, IsIndecomposableModule A N)
     (hsi : DirectSum.IsInternal fun N : s ↦ (N : Submodule A M))
@@ -223,8 +232,9 @@ theorem exists_equiv_linearEquiv_of_finset (hM : IsFiniteLength A M)
     (fun N ↦ hs N N.property) hti.submodule_iSupIndep hti.submodule_iSup_eq_top
         (fun N ↦ ht N N.property)
 
-/-- Two indecomposable decompositions of a module of finite length, in the `Finset` packaging
-`TauCeti.exists_indecomposable_decomposition` produces, consist of the same number of summands. -/
+/-- Two indecomposable decompositions of a module of finite length, in the {name}`Finset` packaging
+{name (scope := "TauCeti.RingTheory.KrullSchmidt.Existence")}`TauCeti.exists_indecomposable_decomposition`
+produces, consist of the same number of summands. -/
 theorem card_eq_card_of_finset (hM : IsFiniteLength A M) {s t : Finset (Submodule A M)}
     (hs : ∀ N ∈ s, IsIndecomposableModule A N)
     (hsi : DirectSum.IsInternal fun N : s ↦ (N : Submodule A M))

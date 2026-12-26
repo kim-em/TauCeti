@@ -15,16 +15,16 @@ set_option doc.verso true
 # Invariants of a finite group separate orbits of rational points
 
 Let a finite group $`G` act on a commutative algebra $`S` over a field $`K` by $`K`-algebra
-automorphisms. The $`K`-points of $`S`, the $`K`-algebra homomorphisms `χ : S →ₐ[K] K`, are permuted
-by $`G` through precomposition: $`g` sends $`\chi` to $`\chi \circ (g \cdot \cdot)`. Two points in
-the same orbit agree on every invariant. Conversely, two points in distinct orbits are separated by
-an invariant taking the values $`0` and $`1` on them.
+automorphisms. The $`K`-points of $`S`, the $`K`-algebra homomorphisms $`\chi` from $`S` to $`K`,
+are permuted by $`G` through precomposition: $`g` sends $`\chi` to $`\chi \circ (g \cdot \cdot)`.
+Two points in the same orbit agree on every invariant. Conversely, two points in distinct orbits are
+separated by an invariant taking the values $`0` and $`1` on them.
 
 To construct it, interpolate on the finitely many points of the two orbits
 ({name}`AlgHom.surjective_pi_of_injective`): some $`q : S` vanishes on the first orbit and equals
-$`1` on the second. The product `∏ g, g • q` of the translates of $`q` is invariant and still takes
-the values $`0` and $`1` on the two points. No hypothesis on the characteristic of $`K` is needed,
-since the separating invariant is a product of translates rather than an average.
+$`1` on the second. The product $`\prod_{g} g \cdot q` of the translates of $`q` is invariant and
+still takes the values $`0` and $`1` on the two points. No hypothesis on the characteristic of $`K`
+is needed, since the separating invariant is a product of translates rather than an average.
 
 For the action of a finite linear group on polynomial functions, this is the statement that the
 invariant polynomials separate the orbits of points, which identifies the fibres of the quotient
@@ -38,7 +38,8 @@ map by the invariant ring.
   when they lie in the same orbit.
 
 The construction is the one used for dot orbits of weights in
-`TauCeti.exists_mem_dotInvariants_lift_eq_zero_one`, stated here for an arbitrary finite action.
+{name (scope := "TauCeti.Algebra.Lie.HighestWeight.CentralCharacter.OrbitSeparation")}`TauCeti.exists_mem_dotInvariants_lift_eq_zero_one`,
+stated here for an arbitrary finite action.
 
 ## References
 

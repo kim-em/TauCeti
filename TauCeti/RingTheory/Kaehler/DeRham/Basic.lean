@@ -13,78 +13,107 @@ public import TauCeti.RingTheory.Derivation.ExtDeriv
 import TauCeti.Algebra.Algebra.Subalgebra.Centralizer
 import TauCeti.LinearAlgebra.ExteriorAlgebra.Derivation.Basic
 import TauCeti.LinearAlgebra.ExteriorPower.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The algebraic de Rham complex of a commutative algebra
 
-For an algebra `S` over a commutative ring `R`, the exterior algebra `ExteriorAlgebra S Ω[S⁄R]` of
-its module of Kähler differentials carries a unique `R`-linear exterior differential `extDeriv R S`
-extending `KaehlerDifferential.D R S` in degree zero, annihilating exact `1`-forms `D R S s`, and
-satisfying the graded Leibniz rule
+For an algebra $`S` over a commutative ring $`R`, the exterior algebra
+$`\operatorname{ExteriorAlgebra}(S, \Omega[S/R])` of its module of Kähler differentials carries a
+unique $`R`-linear exterior differential
+{forward (full := TauCeti.KaehlerDeRham.extDeriv)}`extDeriv` (for $`R` and $`S`) extending
+{name}`KaehlerDifferential.D` (for $`R` and $`S`) in degree zero, annihilating exact $`1`-forms
+$`D(R, S, s)`, and satisfying the graded Leibniz rule
 
-`extDeriv R S (x * y) = extDeriv R S x * y + involute x * extDeriv R S y`.
+$`\operatorname{extDeriv}(R, S, x \cdot y) = \operatorname{extDeriv}(R, S, x) \cdot y + \operatorname{involute}(x) \cdot \operatorname{extDeriv}(R, S, y)`.
 
-Equipped with the cohomological `ℤ`-grading
-`TauCeti.ExteriorAlgebra.restrictScalarsIntegerGrading R S Ω[S⁄R]`, obtained by restricting
-scalars from `TauCeti.ExteriorAlgebra.integerGrading S Ω[S⁄R]` to `R`, this makes
-`ExteriorAlgebra S Ω[S⁄R]` a differential graded `R`-algebra (`isDGAlgebra R S`), valid in
-arbitrary characteristic without smoothness or finiteness assumptions on `R → S`.
+Equipped with the cohomological $`\mathbb{Z}`-grading
+$`\operatorname{restrictScalarsIntegerGrading}(R, S, \Omega[S/R])`, obtained by restricting scalars
+from $`\operatorname{integerGrading}(S, \Omega[S/R])` to $`R`, this makes
+$`\operatorname{ExteriorAlgebra}(S, \Omega[S/R])` a differential graded $`R`-algebra
+({forward (full := TauCeti.KaehlerDeRham.isDGAlgebra)}`isDGAlgebra` for $`R` and $`S`), valid in
+arbitrary characteristic without smoothness or finiteness assumptions on $`R \to S`.
 
-We prove the universal property (`liftDGAlgHom`, `dgAlgHom_ext`) of the algebraic de Rham complex
-for `R`-algebra maps `f : S →ₐ[R] B` into a differential graded `R`-algebra `(B, ℬ, dB)` whose
-values lie in degree zero, commute with the differentials `dB (f t)`, and have square-zero
-differentials `dB (f s) * dB (f s) = 0`; and establish covariant functoriality (`map`) along
-arbitrary `R`-algebra homomorphisms, acting on `1`-forms through
-`KaehlerDifferential.mapSemilinear` (`map_ι`).
+We prove the universal property
+({forward (full := TauCeti.KaehlerDeRham.liftDGAlgHom)}`liftDGAlgHom`,
+{forward (full := TauCeti.KaehlerDeRham.dgAlgHom_ext)}`dgAlgHom_ext`) of the algebraic de Rham
+complex for $`R`-algebra maps $`f` from $`S` to $`B` into a differential graded $`R`-algebra
+$`(B, \mathcal{B}, \operatorname{dB})` whose values lie in degree zero, commute with the
+differentials $`\operatorname{dB}(f(t))`, and have square-zero differentials
+$`\operatorname{dB}(f(s)) \cdot \operatorname{dB}(f(s)) = 0`; and establish covariant functoriality
+({forward (full := TauCeti.KaehlerDeRham.map)}`map`) along arbitrary $`R`-algebra homomorphisms,
+acting on $`1`-forms through {name}`KaehlerDifferential.mapSemilinear`
+({forward (full := TauCeti.KaehlerDeRham.map_ι)}`map_ι`).
 
 ## Main definitions
 
-* `TauCeti.KaehlerDeRham.extDeriv R S`: the algebraic exterior derivative on
-  `ExteriorAlgebra S Ω[S⁄R]`, as an `R`-linear endomorphism.
-* `TauCeti.KaehlerDeRham.liftDGAlgHom`: universal property lifting an `R`-algebra homomorphism
-  `f : S →ₐ[R] B` into degree zero of a DG `R`-algebra `(B, ℬ, dB)` with
-  `f s * dB (f t) = dB (f t) * f s` and `dB (f s) * dB (f s) = 0` to a morphism of DG `R`-algebras
-  out of `ExteriorAlgebra S Ω[S⁄R]`.
-* `TauCeti.KaehlerDeRham.map`: functoriality of the algebraic de Rham DG algebra along an
-  `R`-algebra homomorphism `A →ₐ[R] B`.
+* {forward}`TauCeti.KaehlerDeRham.extDeriv` (for $`R` and $`S`): the algebraic exterior derivative
+  on $`\operatorname{ExteriorAlgebra}(S, \Omega[S/R])`, as an $`R`-linear endomorphism.
+* {forward}`TauCeti.KaehlerDeRham.liftDGAlgHom`: universal property lifting an $`R`-algebra
+  homomorphism $`f` from $`S` to $`B` into degree zero of a DG $`R`-algebra
+  $`(B, \mathcal{B}, \operatorname{dB})` with
+  $`f(s) \cdot \operatorname{dB}(f(t)) = \operatorname{dB}(f(t)) \cdot f(s)` and
+  $`\operatorname{dB}(f(s)) \cdot \operatorname{dB}(f(s)) = 0` to a morphism of DG $`R`-algebras out
+  of $`\operatorname{ExteriorAlgebra}(S, \Omega[S/R])`.
+* {forward}`TauCeti.KaehlerDeRham.map`: functoriality of the algebraic de Rham DG algebra along an
+  $`R`-algebra homomorphism from $`A` to $`B`.
 
 ## Main results
 
-* `TauCeti.KaehlerDeRham.inductionOn`: algebra induction on `ExteriorAlgebra S Ω[S⁄R]` from degree
-  zero (`algebraMap S _ s`) and exact `1`-forms (`ι (D R S s)`).
-* `TauCeti.KaehlerDeRham.extDeriv_mul`, `extDeriv_mul_of_mem_exteriorPower`,
-  `extDeriv_mul_of_mem_grading`: the graded Leibniz rule for `extDeriv R S`.
-* `TauCeti.KaehlerDeRham.extDeriv_extDeriv`, `extDeriv_comp_extDeriv`: `extDeriv R S` squares to
-  zero.
-* `TauCeti.KaehlerDeRham.extDeriv_units_inv_smul_ι_D`: the logarithmic differential `u⁻¹ du` of a
-  unit is closed.
-* `TauCeti.KaehlerDeRham.isDGAlgebra`: `ExteriorAlgebra S Ω[S⁄R]` is a differential graded
-  `R`-algebra under the restricted integer grading and `extDeriv R S`.
-* `TauCeti.KaehlerDeRham.extDeriv_unique`, `extDeriv_unique_of_isDGAlgebra`: uniqueness of the
-  algebraic exterior derivative.
-* `TauCeti.KaehlerDeRham.ringHom_ext`: two ring homomorphisms out of `ExteriorAlgebra S Ω[S⁄R]`
-  agree if they agree on functions and on exact `1`-forms `db`.
-* `TauCeti.KaehlerDeRham.dgAlgHom_ext`, `dgAlgHom_ext_iff`, `eq_liftDGAlgHom_iff`: two DG algebra
-  morphisms out of `ExteriorAlgebra S Ω[S⁄R]` agree if and only if they agree on `S`, and
-  uniqueness in the universal property of `liftDGAlgHom`.
+* {forward}`TauCeti.KaehlerDeRham.inductionOn`: algebra induction on
+  $`\operatorname{ExteriorAlgebra}(S, \Omega[S/R])` from degree zero
+  ($`\operatorname{algebraMap}(S, s)`) and exact $`1`-forms ($`\iota(D(R, S, s))`).
+* {forward}`TauCeti.KaehlerDeRham.extDeriv_mul`,
+  {forward (full := TauCeti.KaehlerDeRham.extDeriv_mul_of_mem_exteriorPower)}`extDeriv_mul_of_mem_exteriorPower`,
+  {forward (full := TauCeti.KaehlerDeRham.extDeriv_mul_of_mem_grading)}`extDeriv_mul_of_mem_grading`:
+  the graded Leibniz rule for $`\operatorname{extDeriv}(R, S)`.
+* {forward}`TauCeti.KaehlerDeRham.extDeriv_extDeriv`,
+  {forward (full := TauCeti.KaehlerDeRham.extDeriv_comp_extDeriv)}`extDeriv_comp_extDeriv`:
+  {forward (full := TauCeti.KaehlerDeRham.extDeriv)}`extDeriv` (for $`R` and $`S`) squares to zero.
+* {forward}`TauCeti.KaehlerDeRham.extDeriv_units_inv_smul_ι_D`: the logarithmic differential
+  $`u^{-1} du` of a unit is closed.
+* {forward}`TauCeti.KaehlerDeRham.isDGAlgebra`: $`\operatorname{ExteriorAlgebra}(S, \Omega[S/R])` is
+  a differential graded $`R`-algebra under the restricted integer grading and
+  $`\operatorname{extDeriv}(R, S)`.
+* {forward}`TauCeti.KaehlerDeRham.extDeriv_unique`,
+  {forward (full := TauCeti.KaehlerDeRham.extDeriv_unique_of_isDGAlgebra)}`extDeriv_unique_of_isDGAlgebra`:
+  uniqueness of the algebraic exterior derivative.
+* {forward}`TauCeti.KaehlerDeRham.ringHom_ext`: two ring homomorphisms out of
+  $`\operatorname{ExteriorAlgebra}(S, \Omega[S/R])` agree if they agree on functions and on exact
+  $`1`-forms $`db`.
+* {forward}`TauCeti.KaehlerDeRham.dgAlgHom_ext`,
+  {forward (full := TauCeti.KaehlerDeRham.dgAlgHom_ext_iff)}`dgAlgHom_ext_iff`,
+  {forward (full := TauCeti.KaehlerDeRham.eq_liftDGAlgHom_iff)}`eq_liftDGAlgHom_iff`: two DG algebra
+  morphisms out of $`\operatorname{ExteriorAlgebra}(S, \Omega[S/R])` agree if and only if they agree
+  on $`S`, and uniqueness in the universal property of
+  {forward (full := TauCeti.KaehlerDeRham.liftDGAlgHom)}`liftDGAlgHom`.
 
 ## Implementation notes
 
-To avoid division by `2` or basis hypotheses, `extDeriv R S` is constructed in two steps:
+To avoid division by $`2` or basis hypotheses,
+{forward (full := TauCeti.KaehlerDeRham.extDeriv)}`extDeriv` (for $`R` and $`S`) is constructed in
+two steps:
 
-1. Using `TauCeti.KaehlerDifferential.liftOfKerTotal`, the `R`-linear map on `S →₀ S` sending
-   `single x c` to `ι (D c) * ι (D x)` descends to `extDerivOne : Ω[S⁄R] →ₗ[R] ExteriorAlgebra S
-   Ω[S⁄R]`, taking values in `⋀[S]^2 Ω[S⁄R]`, vanishing on `D x`, and satisfying
-   `extDerivOne (s • ω) = ι (D s) * ι ω + s • extDerivOne ω`.
-2. Applying `ExteriorAlgebra.liftTwistedDerivation` with twist `σ = involute`, degree-zero
-   derivation `ι ∘ D R S`, and degree-one map `extDerivOne` extends this data to the odd graded
-   `R`-linear derivation `extDeriv R S` without division by `2` or `SMul S` diamonds.
+1. Using {name}`TauCeti.KaehlerDifferential.liftOfKerTotal`, the $`R`-linear map on finitely
+   supported functions from $`S` to $`S` sending $`\operatorname{single}(x, c)` to
+   $`\iota(D(c)) \cdot \iota(D(x))` descends to the $`R`-linear map
+   {forward (full := TauCeti.KaehlerDeRham.extDerivOne)}`extDerivOne` from $`\Omega[S/R]` to
+   $`\operatorname{ExteriorAlgebra}(S, \Omega[S/R])`, taking values in
+   $`\bigwedge^2_S \Omega[S/R]`, vanishing on $`D(x)`, and satisfying
+   $`\operatorname{extDerivOne}(s \bullet \omega) = \iota(D(s)) \cdot \iota(\omega) + s \bullet \operatorname{extDerivOne}(\omega)`.
+2. Applying {name}`ExteriorAlgebra.liftTwistedDerivation` with twist $`\sigma` =
+   {name}`CliffordAlgebra.involute`, degree-zero derivation $`\iota \circ D R S`, and degree-one map
+   $`\operatorname{extDerivOne}` extends this data to the odd graded $`R`-linear derivation
+   {forward (full := TauCeti.KaehlerDeRham.extDeriv)}`extDeriv` (for $`R` and $`S`) without division
+   by $`2` or {forward_lean}`SMul S` diamonds.
 
 ## References
 
-* A. Grothendieck, *On the de Rham cohomology of algebraic varieties*, Publ. Math. IHÉS **29**
+* A. Grothendieck, _On the de Rham cohomology of algebraic varieties_, Publ. Math. IHÉS *29*
   (1966), 95–103.
-* N. Bourbaki, *Algebra*, Chapter III, §10.
+* N. Bourbaki, _Algebra_, Chapter III, §10.
 -/
 
 public section
@@ -98,10 +127,10 @@ section Induction
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- **Algebra induction on the algebraic de Rham complex `ExteriorAlgebra S Ω[S⁄R]`**: to prove a
-predicate on `x : ExteriorAlgebra S Ω[S⁄R]`, it suffices to check it on degree-zero scalars
-`algebraMap S _ s` and exact `1`-forms `ι (D R S s)`, and show closure under multiplication and
-addition. -/
+/-- *Algebra induction on the algebraic de Rham complex {lean}`ExteriorAlgebra S Ω[S⁄R]`*: to prove
+a predicate on {lean}`x : ExteriorAlgebra S Ω[S⁄R]`, it suffices to check it on degree-zero scalars
+$`\operatorname{algebraMap}(S, s)` and exact $`1`-forms $`\iota(D(R, S, s))`, and show closure under
+multiplication and addition. -/
 @[elab_as_elim]
 theorem inductionOn {motive : ExteriorAlgebra S Ω[S⁄R] → Prop} (x : ExteriorAlgebra S Ω[S⁄R])
     (algebraMap : ∀ s : S, motive (algebraMap S (ExteriorAlgebra S Ω[S⁄R]) s))
@@ -123,9 +152,9 @@ theorem inductionOn {motive : ExteriorAlgebra S Ω[S⁄R] → Prop} (x : Exterio
   | mul x y ihx ihy => exact mul x y ihx ihy
   | add x y ihx ihy => exact add x y ihx ihy
 
-/-- **Extensionality of ring homomorphisms out of the algebraic de Rham complex**: two ring
-homomorphisms out of `ExteriorAlgebra S Ω[S⁄R]` agree as soon as they agree on functions
-`algebraMap S _ a` and on exact `1`-forms `ι (D R S b)`. -/
+/-- *Extensionality of ring homomorphisms out of the algebraic de Rham complex*: two ring
+homomorphisms out of {lean}`ExteriorAlgebra S Ω[S⁄R]` agree as soon as they agree on functions
+$`\operatorname{algebraMap}(S, a)` and on exact $`1`-forms $`\iota(D(R, S, b))`. -/
 theorem ringHom_ext {A : Type*} [Semiring A] {f g : ExteriorAlgebra S Ω[S⁄R] →+* A}
     (h_algebraMap : ∀ a : S, f (algebraMap S (ExteriorAlgebra S Ω[S⁄R]) a) =
       g (algebraMap S (ExteriorAlgebra S Ω[S⁄R]) a))
@@ -147,8 +176,8 @@ section Construction
 
 variable (R S : Type*) [CommRing R] [CommRing S] [Algebra R S]
 
-/-- Auxiliary `R`-linear map `(S →₀ S) →ₗ[R] ExteriorAlgebra S Ω[S⁄R]` sending `single x c` to
-`ι (D c) * ι (D x)`. -/
+/-- Auxiliary {lean}`R`-linear map {lean}`(S →₀ S) →ₗ[R] ExteriorAlgebra S Ω[S⁄R]` sending
+$`\operatorname{single}(x, c)` to $`\iota(D(c)) \cdot \iota(D(x))`. -/
 private noncomputable def preExtDerivOne : (S →₀ S) →ₗ[R] ExteriorAlgebra S Ω[S⁄R] :=
   Finsupp.lsum R fun x : S ↦
     (LinearMap.mulRight R (ExteriorAlgebra.ι S (KaehlerDifferential.D R S x))).comp
@@ -185,7 +214,7 @@ private theorem preExtDerivOne_eq_zero_of_mem_kerTotal {v : S →₀ S}
     (fun s v hker ih ↦ by simp [preExtDerivOne_smul, ih, hker])
     hv
 
-/-- Auxiliary degree-one exterior derivative `Ω[S⁄R] →ₗ[R] ExteriorAlgebra S Ω[S⁄R]`. -/
+/-- Auxiliary degree-one exterior derivative {lean}`Ω[S⁄R] →ₗ[R] ExteriorAlgebra S Ω[S⁄R]`. -/
 private noncomputable def extDerivOne : Ω[S⁄R] →ₗ[R] ExteriorAlgebra S Ω[S⁄R] :=
   TauCeti.KaehlerDifferential.liftOfKerTotal R (preExtDerivOne R S)
     fun _ hv ↦ preExtDerivOne_eq_zero_of_mem_kerTotal R S hv
@@ -219,10 +248,12 @@ private theorem extDerivOne_mem_exteriorPower_two (ω : Ω[S⁄R]) :
     rw [map_add]
     exact add_mem ih₁ ih₂
 
-/-- **The algebraic exterior derivative** on the algebraic de Rham algebra
-`ExteriorAlgebra S Ω[S⁄R]`, the unique `R`-linear endomorphism extending
-`KaehlerDifferential.D R S` in degree zero, annihilating exact `1`-forms `ι (D R S s)`, and
-satisfying `extDeriv R S (x * y) = extDeriv R S x * y + involute x * extDeriv R S y`. -/
+/-- *The algebraic exterior derivative* on the algebraic de Rham algebra
+{lean}`ExteriorAlgebra S Ω[S⁄R]`, the unique {lean}`R`-linear endomorphism extending
+{lean}`KaehlerDifferential.D R S` in degree zero, annihilating exact $`1`-forms
+$`\iota(D(R, S, s))`, and satisfying
+$`\operatorname{extDeriv}(R, S, x \cdot y) = \operatorname{extDeriv}(R, S, x) \cdot y + \operatorname{involute}(x) \cdot \operatorname{extDeriv}(R, S, y)`.
+-/
 noncomputable def extDeriv : ExteriorAlgebra S Ω[S⁄R] →ₗ[R] ExteriorAlgebra S Ω[S⁄R] :=
   ExteriorAlgebra.liftTwistedDerivation
     (involute (Q := (0 : QuadraticForm S Ω[S⁄R])))
@@ -241,59 +272,62 @@ private theorem extDeriv_ι_eq_extDerivOne (ω : Ω[S⁄R]) :
     extDeriv R S (ExteriorAlgebra.ι S ω) = extDerivOne R S ω := by
   simp [extDeriv]
 
-/-- On degree-zero elements `algebraMap S _ s`, the exterior derivative is the universal Kähler
-differential `ι (D R S s)`. -/
+/-- On degree-zero elements $`\operatorname{algebraMap}(S, s)`, the exterior derivative is the
+universal Kähler differential $`\iota(D(R, S, s))`. -/
 @[simp]
 theorem extDeriv_algebraMap (s : S) :
     extDeriv R S (algebraMap S (ExteriorAlgebra S Ω[S⁄R]) s) =
       ExteriorAlgebra.ι S (KaehlerDifferential.D R S s) := by
   simp [extDeriv]
 
-/-- The exterior derivative annihilates `1`. -/
+/-- The exterior derivative annihilates $`1`. -/
 @[simp]
 theorem extDeriv_one : extDeriv R S 1 = 0 := by
   simp [extDeriv]
 
-/-- The exterior derivative annihilates scalars from the base ring `R`. -/
+/-- The exterior derivative annihilates scalars from the base ring {lean}`R`. -/
 @[simp]
 theorem extDeriv_algebraMap_base (r : R) :
     extDeriv R S (algebraMap R (ExteriorAlgebra S Ω[S⁄R]) r) = 0 := by
   rw [Algebra.algebraMap_eq_smul_one, map_smul, extDeriv_one, smul_zero]
 
-/-- Exact `1`-forms `ι (D R S s)` are closed under the exterior derivative. -/
+/-- Exact $`1`-forms $`\iota(D(R, S, s))` are closed under the exterior derivative. -/
 @[simp]
 theorem extDeriv_ι_D (s : S) :
     extDeriv R S (ExteriorAlgebra.ι S (KaehlerDifferential.D R S s)) = 0 := by
   rw [extDeriv_ι_eq_extDerivOne, extDerivOne_D]
 
-/-- **The graded Leibniz rule** for `extDeriv R S`, expressed uniformly via the grade involution. -/
+/-- *The graded Leibniz rule* for {lean}`extDeriv R S`, expressed uniformly via the grade
+involution. -/
 theorem extDeriv_mul (x y : ExteriorAlgebra S Ω[S⁄R]) :
     extDeriv R S (x * y) =
       extDeriv R S x * y +
         involute (Q := (0 : QuadraticForm S Ω[S⁄R])) x * extDeriv R S y :=
   ExteriorAlgebra.liftTwistedDerivation_mul _ _ _ _ _ _ x y
 
-/-- Scalar multiplication by `s : S` satisfies the Leibniz rule
-`extDeriv R S (s • x) = ι (D R S s) * x + s • extDeriv R S x`. -/
+/-- Scalar multiplication by $`s : S` satisfies the Leibniz rule
+{lean}`extDeriv R S (s • x) = ExteriorAlgebra.ι S (KaehlerDifferential.D R S s) * x + s • extDeriv R S x`.
+-/
 @[simp]
 theorem extDeriv_smul (s : S) (x : ExteriorAlgebra S Ω[S⁄R]) :
     extDeriv R S (s • x) =
       ExteriorAlgebra.ι S (KaehlerDifferential.D R S s) * x + s • extDeriv R S x := by
   simp [extDeriv]
 
-/-- The logarithmic differential `u⁻¹ du` of a unit `u` is closed: its exterior derivative is
-`du⁻¹ ∧ du = -u⁻² du ∧ du = 0`. -/
+/-- The logarithmic differential $`u^{-1} du` of a unit {lean}`u` is closed: its exterior derivative
+is $`du^{-1} \land du = -u^{-2} du \land du = 0`. -/
 theorem extDeriv_units_inv_smul_ι_D (u : Sˣ) :
     extDeriv R S ((↑u⁻¹ : S) • ExteriorAlgebra.ι S (KaehlerDifferential.D R S u)) = 0 := by
   simp [extDeriv_smul, (KaehlerDifferential.D R S).leibniz_of_mul_eq_one u.inv_mul]
 
-/-- The graded Leibniz rule for a left factor in the `n`-th exterior power `⋀[S]^n Ω[S⁄R]`. -/
+/-- The graded Leibniz rule for a left factor in the {lean}`n`-th exterior power
+{lean}`⋀[S]^n Ω[S⁄R]`. -/
 theorem extDeriv_mul_of_mem_exteriorPower {n : ℕ} {x : ExteriorAlgebra S Ω[S⁄R]}
     (hx : x ∈ ⋀[S]^n Ω[S⁄R]) (y : ExteriorAlgebra S Ω[S⁄R]) :
     extDeriv R S (x * y) = extDeriv R S x * y + (-1 : S) ^ n • (x * extDeriv R S y) := by
   rw [extDeriv_mul, TauCeti.ExteriorAlgebra.involute_of_mem_exteriorPower hx, smul_mul_assoc]
 
-/-- `extDeriv R S` carries `⋀[S]^n Ω[S⁄R]` into `⋀[S]^(n + 1) Ω[S⁄R]`. -/
+/-- {lean}`extDeriv R S` carries {lean}`⋀[S]^n Ω[S⁄R]` into {lean}`⋀[S]^(n + 1) Ω[S⁄R]`. -/
 theorem extDeriv_mem_exteriorPower {n : ℕ} {x : ExteriorAlgebra S Ω[S⁄R]}
     (hx : x ∈ ⋀[S]^n Ω[S⁄R]) : extDeriv R S x ∈ ⋀[S]^(n + 1) Ω[S⁄R] :=
   ExteriorAlgebra.liftTwistedDerivation_mem_exteriorPower _ _ _ _ _ _ (r := 1)
@@ -301,14 +335,15 @@ theorem extDeriv_mem_exteriorPower {n : ℕ} {x : ExteriorAlgebra S Ω[S⁄R]}
     (fun s ↦ ExteriorAlgebra.ι_mem_exteriorPower_one _)
     (extDerivOne_mem_exteriorPower_two R S) hx
 
-/-- `extDeriv R S` raises the integer degree by one. -/
+/-- {lean}`extDeriv R S` raises the integer degree by one. -/
 theorem extDeriv_mem_grading {p : ℤ} {x : ExteriorAlgebra S Ω[S⁄R]}
     (hx : x ∈ restrictScalarsIntegerGrading R S Ω[S⁄R] p) :
     extDeriv R S x ∈ restrictScalarsIntegerGrading R S Ω[S⁄R] (p + 1) := by
   simpa using ExteriorAlgebra.map_mem_integerGrading_of_map_mem_exteriorPower (extDeriv R S) 1
     extDeriv_mem_exteriorPower (ExteriorAlgebra.mem_restrictScalarsIntegerGrading_iff.mp hx)
 
-/-- `extDeriv R S` anticommutes with the grade involution on `ExteriorAlgebra S Ω[S⁄R]`. -/
+/-- {lean}`extDeriv R S` anticommutes with the grade involution on {lean}`ExteriorAlgebra S Ω[S⁄R]`.
+-/
 theorem extDeriv_involute (x : ExteriorAlgebra S Ω[S⁄R]) :
     extDeriv R S (involute (Q := (0 : QuadraticForm S Ω[S⁄R])) x) =
       -involute (Q := (0 : QuadraticForm S Ω[S⁄R])) (extDeriv R S x) := by
@@ -316,7 +351,7 @@ theorem extDeriv_involute (x : ExteriorAlgebra S Ω[S⁄R]) :
     (fun hx ↦ ExteriorAlgebra.mem_restrictScalarsIntegerGrading_iff.mp <|
       extDeriv_mem_grading (ExteriorAlgebra.mem_restrictScalarsIntegerGrading_iff.mpr hx)) x
 
-/-- **The exterior derivative squares to zero** in arbitrary characteristic. -/
+/-- *The exterior derivative squares to zero* in arbitrary characteristic. -/
 @[simp]
 theorem extDeriv_extDeriv (x : ExteriorAlgebra S Ω[S⁄R]) :
     extDeriv R S (extDeriv R S x) = 0 := by
@@ -329,19 +364,19 @@ theorem extDeriv_extDeriv (x : ExteriorAlgebra S Ω[S⁄R]) :
     abel
   | add x y ihx ihy => rw [map_add, map_add, ihx, ihy, add_zero]
 
-/-- As an `R`-linear endomorphism, `extDeriv R S` composes with itself to zero. -/
+/-- As an {lean}`R`-linear endomorphism, {lean}`extDeriv R S` composes with itself to zero. -/
 @[simp]
 theorem extDeriv_comp_extDeriv : (extDeriv R S).comp (extDeriv R S) = 0 :=
   LinearMap.ext extDeriv_extDeriv
 
 variable (R S) in
-/-- **The algebraic de Rham complex is a differential graded `R`-algebra.** -/
+/-- *The algebraic de Rham complex is a differential graded {lean}`R`-algebra.* -/
 theorem isDGAlgebra :
     TauCeti.IsDGAlgebra (restrictScalarsIntegerGrading R S Ω[S⁄R]) (extDeriv R S) :=
   ExteriorAlgebra.isDGAlgebra_restrictScalarsIntegerGrading extDeriv_mem_exteriorPower
     extDeriv_extDeriv extDeriv_mul
 
-/-- The graded Leibniz rule for a homogeneous left factor of integer degree `p`. -/
+/-- The graded Leibniz rule for a homogeneous left factor of integer degree {lean}`p`. -/
 theorem extDeriv_mul_of_mem_grading {p : ℤ} {x : ExteriorAlgebra S Ω[S⁄R]}
     (hx : x ∈ restrictScalarsIntegerGrading R S Ω[S⁄R] p) (y : ExteriorAlgebra S Ω[S⁄R]) :
     extDeriv R S (x * y) = extDeriv R S x * y + p.negOnePow • (x * extDeriv R S y) :=
@@ -349,14 +384,14 @@ theorem extDeriv_mul_of_mem_grading {p : ℤ} {x : ExteriorAlgebra S Ω[S⁄R]}
 
 variable (R S) in
 /-- The algebraic exterior derivative is an exterior derivative extending the universal derivation
-`KaehlerDifferential.D R S`. -/
+{lean}`KaehlerDifferential.D R S`. -/
 theorem isExtDeriv_extDeriv : (KaehlerDifferential.D R S).IsExtDeriv (extDeriv R S) where
   toIsDGAlgebra := isDGAlgebra R S
   map_algebraMap_eq_ι := extDeriv_algebraMap
 
-/-- **Uniqueness of the algebraic exterior derivative**: any `R`-linear map on
-`ExteriorAlgebra S Ω[S⁄R]` that extends `ι ∘ D R S` on `S`, satisfies `d (d s) = 0` on `S`, and
-obeys the graded Leibniz rule equals `extDeriv R S`. -/
+/-- *Uniqueness of the algebraic exterior derivative*: any {lean}`R`-linear map on
+{lean}`ExteriorAlgebra S Ω[S⁄R]` that extends $`\iota \circ D R S` on {lean}`S`, satisfies
+$`d(d(s)) = 0` on {lean}`S`, and obeys the graded Leibniz rule equals {lean}`extDeriv R S`. -/
 theorem extDeriv_unique {d : ExteriorAlgebra S Ω[S⁄R] →ₗ[R] ExteriorAlgebra S Ω[S⁄R]}
     (h_alg : ∀ s : S,
       d (algebraMap S _ s) = ExteriorAlgebra.ι S (KaehlerDifferential.D R S s))
@@ -371,9 +406,9 @@ theorem extDeriv_unique {d : ExteriorAlgebra S Ω[S⁄R] →ₗ[R] ExteriorAlgeb
   | mul x y ihx ihy => rw [h_mul, extDeriv_mul, ihx, ihy]
   | add x y ihx ihy => rw [map_add, map_add, ihx, ihy]
 
-/-- For any grading-preserving `R`-algebra homomorphism `F` from `ExteriorAlgebra S Ω[S⁄R]` into a
-differential graded `R`-algebra `(B, ℬ, dB)`, `dB` obeys the `involute`-twisted Leibniz rule on
-products `F z * b`. -/
+/-- For any grading-preserving {lean}`R`-algebra homomorphism {lean}`F` from
+{lean}`ExteriorAlgebra S Ω[S⁄R]` into a differential graded {lean}`R`-algebra {lean}`(B, ℬ, dB)`,
+{lean}`dB` obeys the {name}`involute`-twisted Leibniz rule on products {lean}`F z * b`. -/
 private theorem d_mul_eq_involute {B : Type*} [Ring B] [Algebra R B]
     {ℬ : ℤ → Submodule R B} [GradedAlgebra ℬ] {dB : B →ₗ[R] B}
     (hB : TauCeti.IsDGAlgebra ℬ dB) (F : ExteriorAlgebra S Ω[S⁄R] →ₐ[R] B)
@@ -393,8 +428,9 @@ private theorem d_mul_eq_involute {B : Type*} [Ring B] [Algebra R B]
     simp only [map_add, add_mul, ihz, ihz']
     abel
 
-/-- A differential making `ExteriorAlgebra S Ω[S⁄R]`, with the restricted integer grading, a
-differential graded `R`-algebra and extending `ι ∘ D R S` on `S` is necessarily `extDeriv R S`. -/
+/-- A differential making {lean}`ExteriorAlgebra S Ω[S⁄R]`, with the restricted integer grading, a
+differential graded {lean}`R`-algebra and extending $`\iota \circ D R S` on {lean}`S` is necessarily
+{lean}`extDeriv R S`. -/
 theorem extDeriv_unique_of_isDGAlgebra
     {d : ExteriorAlgebra S Ω[S⁄R] →ₗ[R] ExteriorAlgebra S Ω[S⁄R]}
     (hd : TauCeti.IsDGAlgebra (restrictScalarsIntegerGrading R S Ω[S⁄R]) d)
@@ -413,8 +449,9 @@ section UniversalProperty
 variable {R S B : Type*} [CommRing R] [CommRing S] [Algebra R S] [Ring B] [Algebra R B]
   {ℬ : ℤ → Submodule R B} [GradedAlgebra ℬ] {dB : B →ₗ[R] B}
 
-/-- **Extensionality of DG algebra morphisms out of the algebraic de Rham complex**: two DG algebra
-morphisms out of `ExteriorAlgebra S Ω[S⁄R]` agree as soon as they agree on degree zero (`S`). -/
+/-- *Extensionality of DG algebra morphisms out of the algebraic de Rham complex*: two DG algebra
+morphisms out of {lean}`ExteriorAlgebra S Ω[S⁄R]` agree as soon as they agree on degree zero
+({lean}`S`). -/
 @[ext]
 theorem dgAlgHom_ext {hB : TauCeti.IsDGAlgebra ℬ dB}
     {Φ Ψ : TauCeti.DGAlgHom (isDGAlgebra R S) hB}
@@ -578,10 +615,11 @@ private theorem liftAlgHomAux_map_d (hB : TauCeti.IsDGAlgebra ℬ dB) (f : S →
 
 end LiftCentralizer
 
-/-- **Universal property of the algebraic de Rham DG algebra**: an `R`-algebra homomorphism
-`f : S →ₐ[R] B` into a differential graded `R`-algebra `(B, ℬ, dB)` whose image lies in degree
-zero, commutes with the differentials `dB (f t)`, and satisfies `dB (f s) * dB (f s) = 0` extends
-to a morphism of differential graded `R`-algebras `ExteriorAlgebra S Ω[S⁄R] → B`. -/
+/-- *Universal property of the algebraic de Rham DG algebra*: an {lean}`R`-algebra homomorphism
+{lean}`f : S →ₐ[R] B` into a differential graded {lean}`R`-algebra {lean}`(B, ℬ, dB)` whose image
+lies in degree zero, commutes with the differentials $`\operatorname{dB}(f(t))`, and satisfies
+$`\operatorname{dB}(f(s)) \cdot \operatorname{dB}(f(s)) = 0` extends to a morphism of differential
+graded {lean}`R`-algebras {lean}`ExteriorAlgebra S Ω[S⁄R] → B`. -/
 noncomputable def liftDGAlgHom (hB : TauCeti.IsDGAlgebra ℬ dB) (f : S →ₐ[R] B)
     (hf₀ : ∀ s : S, f s ∈ ℬ 0) (hcomm : ∀ s t : S, f s * dB (f t) = dB (f t) * f s)
     (hsq : ∀ s : S, dB (f s) * dB (f s) = 0) :
@@ -591,7 +629,8 @@ noncomputable def liftDGAlgHom (hB : TauCeti.IsDGAlgebra ℬ dB) (f : S →ₐ[R
       map_mem := liftAlgHomAux_mem hB f hf₀ hcomm hsq }
   map_d' := liftAlgHomAux_map_d hB f hf₀ hcomm hsq
 
-/-- `liftDGAlgHom` extends `f` on degree-zero elements `algebraMap S _ s`. -/
+/-- {name}`liftDGAlgHom` extends {lean}`f` on degree-zero elements
+$`\operatorname{algebraMap}(S, s)`. -/
 @[simp]
 theorem liftDGAlgHom_algebraMap (hB : TauCeti.IsDGAlgebra ℬ dB) (f : S →ₐ[R] B)
     (hf₀ : ∀ s : S, f s ∈ ℬ 0) (hcomm : ∀ s t : S, f s * dB (f t) = dB (f t) * f s)
@@ -599,7 +638,7 @@ theorem liftDGAlgHom_algebraMap (hB : TauCeti.IsDGAlgebra ℬ dB) (f : S →ₐ[
     liftDGAlgHom hB f hf₀ hcomm hsq (algebraMap S (ExteriorAlgebra S Ω[S⁄R]) s) = f s :=
   liftAlgHomAux_algebraMap hB f hf₀ hcomm hsq s
 
-/-- `liftDGAlgHom` sends an exact `1`-form `ι (D R S s)` to `dB (f s)`. -/
+/-- {name}`liftDGAlgHom` sends an exact $`1`-form $`\iota(D(R, S, s))` to {lean}`dB (f s)`. -/
 @[simp]
 theorem liftDGAlgHom_ι_D (hB : TauCeti.IsDGAlgebra ℬ dB) (f : S →ₐ[R] B)
     (hf₀ : ∀ s : S, f s ∈ ℬ 0) (hcomm : ∀ s t : S, f s * dB (f t) = dB (f t) * f s)
@@ -608,7 +647,8 @@ theorem liftDGAlgHom_ι_D (hB : TauCeti.IsDGAlgebra ℬ dB) (f : S →ₐ[R] B)
       dB (f s) :=
   liftAlgHomAux_ι_D hB f hf₀ hcomm hsq s
 
-/-- `liftDGAlgHom` turns `S`-scalar multiplication into left multiplication by `f s`. -/
+/-- {name}`liftDGAlgHom` turns {lean}`S`-scalar multiplication into left multiplication by
+{lean}`f s`. -/
 @[simp]
 theorem liftDGAlgHom_smul (hB : TauCeti.IsDGAlgebra ℬ dB) (f : S →ₐ[R] B)
     (hf₀ : ∀ s : S, f s ∈ ℬ 0) (hcomm : ∀ s t : S, f s * dB (f t) = dB (f t) * f s)
@@ -617,9 +657,9 @@ theorem liftDGAlgHom_smul (hB : TauCeti.IsDGAlgebra ℬ dB) (f : S →ₐ[R] B)
       f s * liftDGAlgHom hB f hf₀ hcomm hsq x := by
   rw [Algebra.smul_def, map_mul, liftDGAlgHom_algebraMap]
 
-/-- **Uniqueness in the universal property of the algebraic de Rham DG algebra**: a DG algebra
-morphism out of `ExteriorAlgebra S Ω[S⁄R]` equals `liftDGAlgHom hB f hf₀ hcomm hsq` if and only if
-it extends `f` on degree-zero elements `algebraMap S _ s`. -/
+/-- *Uniqueness in the universal property of the algebraic de Rham DG algebra*: a DG algebra
+morphism out of {lean}`ExteriorAlgebra S Ω[S⁄R]` equals {lean}`liftDGAlgHom hB f hf₀ hcomm hsq` if
+and only if it extends {lean}`f` on degree-zero elements $`\operatorname{algebraMap}(S, s)`. -/
 theorem eq_liftDGAlgHom_iff (hB : TauCeti.IsDGAlgebra ℬ dB) (f : S →ₐ[R] B)
     (hf₀ : ∀ s : S, f s ∈ ℬ 0) (hcomm : ∀ s t : S, f s * dB (f t) = dB (f t) * f s)
     (hsq : ∀ s : S, dB (f s) * dB (f s) = 0)
@@ -635,8 +675,8 @@ section Functoriality
 variable {R A B C : Type*} [CommRing R] [CommRing A] [CommRing B] [CommRing C]
   [Algebra R A] [Algebra R B] [Algebra R C]
 
-/-- **Functoriality of the algebraic de Rham DG algebra** along an `R`-algebra homomorphism
-`f : A →ₐ[R] B`. -/
+/-- *Functoriality of the algebraic de Rham DG algebra* along an {lean}`R`-algebra homomorphism
+{lean}`f : A →ₐ[R] B`. -/
 noncomputable def map (f : A →ₐ[R] B) : TauCeti.DGAlgHom (isDGAlgebra R A) (isDGAlgebra R B) :=
   liftDGAlgHom (isDGAlgebra R B)
     ((IsScalarTower.toAlgHom R B (ExteriorAlgebra B Ω[B⁄R])).comp f)
@@ -646,20 +686,22 @@ noncomputable def map (f : A →ₐ[R] B) : TauCeti.DGAlgHom (isDGAlgebra R A) (
       simp only [AlgHom.comp_apply, IsScalarTower.toAlgHom_apply, extDeriv_algebraMap]
       exact ExteriorAlgebra.ι_sq_zero _
 
-/-- On degree-zero elements `algebraMap A _ a`, `map f` applies `f`. -/
+/-- On degree-zero elements $`\operatorname{algebraMap}(A, a)`, {lean}`map f` applies {lean}`f`. -/
 @[simp]
 theorem map_algebraMap (f : A →ₐ[R] B) (a : A) :
     map f (algebraMap A (ExteriorAlgebra A Ω[A⁄R]) a) =
       algebraMap B (ExteriorAlgebra B Ω[B⁄R]) (f a) :=
   liftDGAlgHom_algebraMap _ _ _ _ _ a
 
-/-- `map f` is `f`-semilinear with respect to scalar multiplication by `A` and `B`. -/
+/-- {lean}`map f` is {lean}`f`-semilinear with respect to scalar multiplication by {lean}`A` and
+{lean}`B`. -/
 @[simp]
 theorem map_smul (f : A →ₐ[R] B) (a : A) (x : ExteriorAlgebra A Ω[A⁄R]) :
     map f (a • x) = f a • map f x := by
   rw [Algebra.smul_def, map_mul, map_algebraMap, ← Algebra.smul_def]
 
-/-- On degree-one generators `ι ω`, `map f` acts through `KaehlerDifferential.mapSemilinear f`. -/
+/-- On degree-one generators $`\iota \omega`, {lean}`map f` acts through
+{lean}`KaehlerDifferential.mapSemilinear f`. -/
 @[simp]
 theorem map_ι (f : A →ₐ[R] B) (ω : Ω[A⁄R]) :
     map f (ExteriorAlgebra.ι A ω) =
@@ -672,12 +714,13 @@ theorem map_ι (f : A →ₐ[R] B) (ω : Ω[A⁄R]) :
     simp only [LinearMap.map_smul, map_smul, ih, KaehlerDifferential.mapSemilinear_smul]
   | add _ _ ih₁ ih₂ => simp only [map_add, ih₁, ih₂]
 
-/-- `map` carries the identity `R`-algebra homomorphism to the identity `DGAlgHom`. -/
+/-- {name}`map` carries the identity {lean}`R`-algebra homomorphism to the identity
+{name}`DGAlgHom`. -/
 @[simp]
 theorem map_id : map (AlgHom.id R A) = TauCeti.DGAlgHom.id (isDGAlgebra R A) :=
   dgAlgHom_ext fun a ↦ by simp
 
-/-- `map` respects composition of `R`-algebra homomorphisms. -/
+/-- {name}`map` respects composition of {lean}`R`-algebra homomorphisms. -/
 @[simp]
 theorem map_comp (g : B →ₐ[R] C) (f : A →ₐ[R] B) :
     map (g.comp f) = (map g).comp (map f) :=

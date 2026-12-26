@@ -7,24 +7,27 @@ module
 
 public import TauCeti.RingTheory.Japanese
 public import Mathlib.RingTheory.ZariskisMainTheorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-finite extensions of Japanese domains
 
 A domain that is a quasi-finite, finite-type extension of a Japanese domain is Japanese
 (Stacks, Lemma 10.161.5 (032I)). By the algebraic Zariski main theorem, every prime of the
-extension `S` avoids some `r` such that `S[1/r]` is the localization at `r` of a subalgebra
-`S'` of `S` that is finite over `R`. The finite extension domain `S'` is Japanese, hence so are
-its localization and `S[1/r]`, and being Japanese is local on `Spec S`.
+extension $`S` avoids some $`r` such that $`S[1/r]` is the localization at $`r` of a subalgebra
+$`S'` of $`S` that is finite over $`R`. The finite extension domain $`S'` is Japanese, hence so are
+its localization and $`S[1/r]`, and being Japanese is local on $`\operatorname{Spec} S`.
 
-The Stacks statement assumes `R` Noetherian; the argument here does not use it, since the finite
-case `TauCeti.Ring.IsJapanese.of_finite` and Mathlib's Zariski main theorem need no Noetherian
+The Stacks statement assumes $`R` Noetherian; the argument here does not use it, since the finite
+case {name}`TauCeti.Ring.IsJapanese.of_finite` and Mathlib's Zariski main theorem need no Noetherian
 hypothesis.
 
 ## Main results
 
-* `TauCeti.Ring.IsJapanese.of_quasiFinite`: a quasi-finite finite-type extension domain of a
-  Japanese domain is Japanese.
+* {forward}`TauCeti.Ring.IsJapanese.of_quasiFinite`: a quasi-finite finite-type extension domain of
+  a Japanese domain is Japanese.
 
 ## References
 
@@ -42,9 +45,9 @@ namespace TauCeti.Ring
 variable {R : Type u} [CommRing R] [IsDomain R]
 
 variable (R) in
-/-- **A quasi-finite extension domain of a Japanese domain is Japanese.** If `R ⊆ S` is an
-injective, finite-type and quasi-finite map of domains and `R` is Japanese, then `S` is Japanese.
-Stacks, Lemma 10.161.5 (032I), without its Noetherian hypothesis. -/
+/-- *A quasi-finite extension domain of a Japanese domain is Japanese.* If $`R \subseteq S` is an
+injective, finite-type and quasi-finite map of domains and {lean}`R` is Japanese, then {lean}`S` is
+Japanese. Stacks, Lemma 10.161.5 (032I), without its Noetherian hypothesis. -/
 theorem IsJapanese.of_quasiFinite (S : Type v) [CommRing S] [IsDomain S] [Algebra R S]
     [FaithfulSMul R S] [Algebra.FiniteType R S] [Algebra.QuasiFinite R S] [IsJapanese R] :
     IsJapanese S := by

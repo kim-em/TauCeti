@@ -13,61 +13,66 @@ import Mathlib.FieldTheory.Finite.Basic
 import TauCeti.LinearAlgebra.ExteriorAlgebra.Contraction
 import TauCeti.RingTheory.Kaehler.DeRham.LieDerivative
 import TauCeti.RingTheory.Kaehler.DeRham.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cartier isomorphism for polynomial algebras
 
-Let `A` be a commutative ring of prime characteristic `p` and `F = A[X_i : i ∈ σ]` a polynomial
-algebra over `A`, with algebraic de Rham complex `Ω•_(F/A) = ⋀_F Ω[F⁄A]`. As an `A`-module,
-`Ω•_(F/A)` is free on the monomial forms `X ^ b • dX_{s₁} ∧ ⋯ ∧ dX_{sₖ}`, indexed by an exponent
-`b : σ →₀ ℕ` and a finite set `s = {s₁ < ⋯ < sₖ}` of variables
-(`TauCeti.KaehlerDeRham.mvPolynomialFormBasis`). The **Cartier isomorphism** says
-that the inverse Cartier operator `C⁻¹` (`TauCeti.KaehlerDeRham.inverseCartier`) carries this
-basis to an `A`-basis of the de Rham cohomology `H(Ω•_(F/A))`:
+Let $`A` be a commutative ring of prime characteristic $`p` and $`F = A[X_i : i \in \sigma]` a
+polynomial algebra over $`A`, with algebraic de Rham complex
+$`\Omega^\bullet_{F/A} = \bigwedge_F \Omega_{F/A}`. As an $`A`-module, $`\Omega^\bullet_{F/A}` is
+free on the monomial forms $`X^b \cdot dX_{s_1} \wedge \cdots \wedge dX_{s_k}`, indexed by an
+exponent {forward_lean}`(b : σ →₀ ℕ)` and a finite set $`s = \{s_1 < \cdots < s_k\}` of variables
+({name}`TauCeti.KaehlerDeRham.mvPolynomialFormBasis`). The *Cartier isomorphism* says that the
+inverse Cartier operator $`C^{-1}` ({name}`TauCeti.KaehlerDeRham.inverseCartier`) carries this basis
+to an $`A`-basis of the de Rham cohomology $`H(\Omega^\bullet_{F/A})`:
 
-`C⁻¹ (X ^ b • dXₛ) = [X ^ (p • b) * ∏_{i ∈ s} X i ^ (p - 1) • dXₛ]`, where
-`dXₛ = dX_{s₁} ∧ ⋯ ∧ dX_{sₖ}`.
+$`C^{-1}(X^b \cdot dX_s) = [X^{p \cdot b} \prod_{i \in s} X_i^{p - 1} \cdot dX_s]`, where
+$`dX_s = dX_{s_1} \wedge \cdots \wedge dX_{s_k}`.
 
-The Frobenius twist `F^(1) = F ⊗_(A, Frob) A` is again the polynomial algebra on `σ`, and its de
-Rham complex has the same monomial basis, so this is Cartier's theorem `Ω•_(F^(1)/A) ≃ H(Ω•_(F/A))`
-for polynomial algebras, stated in coordinates.
+The Frobenius twist $`F^{(1)} = F \otimes_{A, \operatorname{Frob}} A` is again the polynomial
+algebra on $`\sigma`, and its de Rham complex has the same monomial basis, so this is Cartier's
+theorem $`\Omega^\bullet_{F^{(1)}/A} \simeq H(\Omega^\bullet_{F/A})` for polynomial algebras, stated
+in coordinates.
 
 ## Main definitions
 
-* `TauCeti.KaehlerDeRham.mvPolynomialCohomologyBasis p A σ`: the `A`-basis of
-  `H(Ω•_(F/A))` indexed by `(σ →₀ ℕ) × Finset σ`.
+* {forward}`TauCeti.KaehlerDeRham.mvPolynomialCohomologyBasis` applied to p, A and σ: the $`A`-basis
+  of $`H(\Omega^\bullet_{F/A})` indexed by {forward_lean}`(σ →₀ ℕ) × Finset σ`.
 
 ## Main results
 
-* `TauCeti.KaehlerDeRham.mvPolynomialCohomologyBasis_apply`: its basis vectors are the images of
-  the monomial forms under the inverse Cartier operator.
-* `TauCeti.KaehlerDeRham.mvPolynomialCohomologyBasis_eq_mk`: the basis vector of index `(b, s)` is
-  the class of `X ^ (p • b) * ∏_{i ∈ s} X i ^ (p - 1) • dXₛ`.
-* `TauCeti.KaehlerDeRham.monomial_smul_exteriorAlgebra_mem_cycles`: in characteristic `p`, the
-  monomial form `X ^ a • dXₛ` is closed when `p ∣ a i` for every `i ∉ s`.
-* `TauCeti.KaehlerDeRham.mvPolynomialCohomologyBasis_mem_cohomologyGrading`: the basis vector of
-  index `(b, s)` has cohomological degree `s.card`.
+* {forward}`TauCeti.KaehlerDeRham.mvPolynomialCohomologyBasis_apply`: its basis vectors are the
+  images of the monomial forms under the inverse Cartier operator.
+* {forward}`TauCeti.KaehlerDeRham.mvPolynomialCohomologyBasis_eq_mk`: the basis vector of index
+  $`(b, s)` is the class of $`X^{p \cdot b} \prod_{i \in s} X_i^{p - 1} \cdot dX_s`.
+* {forward}`TauCeti.KaehlerDeRham.monomial_smul_exteriorAlgebra_mem_cycles`: in characteristic $`p`,
+  the monomial form $`X^a \cdot dX_s` is closed when $`p \mid a i` for every $`i \notin s`.
+* {forward}`TauCeti.KaehlerDeRham.mvPolynomialCohomologyBasis_mem_cohomologyGrading`: the basis
+  vector of index $`(b, s)` has cohomological degree {forward_lean}`(s : Finset σ).card`.
 
 ## Implementation notes
 
-The monomial form `X ^ a • dXₛ` has *weight* `a i + [i ∈ s]` in the variable `i`: this is its
-eigenvalue for the Lie derivative `Lᵢ` along the Euler derivation `X i ∂ᵢ`. By the Cartan
-formula `Lᵢ = d ιᵢ + ιᵢ d` (`Derivation.deRhamLieDeriv_eq_extDeriv_contractLeft_add`), `Lᵢ`
-maps closed forms to exact forms, and it commutes with `d`. By Fermat's little theorem,
-`1 - Lᵢ ^ (p - 1)` is the projection onto the monomial forms of weight divisible by `p` in `i`.
-Applying these projections in the finitely many variables occurring in a form shows that every
-closed form is cohomologous to a combination of monomial forms whose weights are all divisible by
-`p`, and that such a combination is exact only if it vanishes, because `d` kills it. The monomial
-forms of weights all divisible by `p` are exactly the representatives
-`X ^ (p • b) * ∏_{i ∈ s} X i ^ (p - 1) • dXₛ` above.
+The monomial form $`X^a \cdot dX_s` has _weight_ $`a i + [i \in s]` in the variable $`i`: this is
+its eigenvalue for the Lie derivative $`L_i` along the Euler derivation $`X_i \partial_i`. By the
+Cartan formula $`L_i = d \iota_i + \iota_i d`
+({name}`Derivation.deRhamLieDeriv_eq_extDeriv_contractLeft_add`), $`L_i` maps closed forms to exact
+forms, and it commutes with $`d`. By Fermat's little theorem, $`1 - L_i^{p - 1}` is the projection
+onto the monomial forms of weight divisible by $`p` in $`i`. Applying these projections in the
+finitely many variables occurring in a form shows that every closed form is cohomologous to a
+combination of monomial forms whose weights are all divisible by $`p`, and that such a combination
+is exact only if it vanishes, because $`d` kills it. The monomial forms of weights all divisible by
+$`p` are exactly the representatives $`X^{p \cdot b} \prod_{i \in s} X_i^{p - 1} \cdot dX_s` above.
 
 ## References
 
-* P. Cartier, *Une nouvelle opération sur les formes différentielles*, C. R. Acad. Sci. Paris
-  **244** (1957), 426–428.
-* N. Katz, *Nilpotent connections and the monodromy theorem*, Publ. Math. IHÉS **39** (1970),
+* P. Cartier, _Une nouvelle opération sur les formes différentielles_, C. R. Acad. Sci. Paris
+  *244* (1957), 426–428.
+* N. Katz, _Nilpotent connections and the monodromy theorem_, Publ. Math. IHÉS *39* (1970),
   Theorem 7.2.
-* B. Bhatt, *p-adic derived de Rham cohomology*, arXiv:1204.6560, Theorem 3.2.
+* B. Bhatt, _p-adic derived de Rham cohomology_, arXiv:1204.6560, Theorem 3.2.
 -/
 
 public section
@@ -82,11 +87,12 @@ variable {A σ : Type*} [CommRing A]
 
 /-! ### Euler derivations -/
 
-/-- The Euler derivation `X i ∂ᵢ` of `MvPolynomial σ A`. -/
+/-- The Euler derivation $`X_i \partial_i` of {lean}`MvPolynomial σ A`. -/
 private noncomputable abbrev euler (i : σ) : Derivation A (MvPolynomial σ A) (MvPolynomial σ A) :=
   (X i : MvPolynomial σ A) • pderiv i
 
-/-- The Lie derivative `Lᵢ` along the Euler derivation `X i ∂ᵢ` on the de Rham complex. -/
+/-- The Lie derivative $`L_i` along the Euler derivation $`X_i \partial_i` on the de Rham complex.
+-/
 private noncomputable abbrev eulerOp (i : σ) :
     Module.End A (ExteriorAlgebra (MvPolynomial σ A) Ω[MvPolynomial σ A⁄A]) :=
   (euler i).deRhamLieDeriv (euler i).D_apply_algebraMap_eq_zero
@@ -109,7 +115,8 @@ private theorem eulerOp_ι_D_X (i j : σ) :
     simp
   · simp [h]
 
-/-- `Lᵢ` multiplies a product of coordinate differentials by the multiplicity of `dX i`. -/
+/-- $`L_i` multiplies a product of coordinate differentials by the multiplicity of
+$`\operatorname{dX}(i)`. -/
 private theorem eulerOp_prod (i : σ) (l : List σ) :
     eulerOp (A := A) i ((l.map fun j ↦ ExteriorAlgebra.ι _ (D A (MvPolynomial σ A) (X j))).prod) =
       (l.count i : A) •
@@ -137,8 +144,8 @@ private theorem mvPolynomialFormBasis_eq_smul_prod (x : (σ →₀ ℕ) × Finse
   rw [mvPolynomialFormBasis_apply, Module.Basis.exteriorAlgebra_eq_prod_map_sort, List.map_map]
   simp [Function.comp_def]
 
-/-- The weight of the monomial form `X ^ a • dXₛ` in the variable `i`: its eigenvalue for the Lie
-derivative along `X i ∂ᵢ`. -/
+/-- The weight of the monomial form $`X^a \cdot dX_s` in the variable {lean}`i`: its eigenvalue for
+the Lie derivative along $`X_i \partial_i`. -/
 private def weight (x : (σ →₀ ℕ) × Finset σ) (i : σ) : ℕ :=
   x.1 i + if i ∈ x.2 then 1 else 0
 
@@ -162,14 +169,14 @@ private theorem eulerOp_pow_formBasis (i : σ) (n : ℕ) (x : (σ →₀ ℕ) ×
 
 end Basis
 
-/-! ### The weight projections in characteristic `p` -/
+/-! ### The weight projections in characteristic $`p` -/
 
 section CharP
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
-/-- The projection `1 - Lᵢ ^ (p - 1)` onto the monomial forms of weight divisible by `p` in
-`i`. -/
+/-- The projection $`1 - L_i^{p - 1}` onto the monomial forms of weight divisible by {lean}`p` in
+{lean}`i`. -/
 private noncomputable def proj (i : σ) :
     Module.End A (ExteriorAlgebra (MvPolynomial σ A) Ω[MvPolynomial σ A⁄A]) :=
   1 - eulerOp i ^ (p - 1)
@@ -187,7 +194,9 @@ private theorem extDeriv_proj (i : σ)
     extDeriv A (MvPolynomial σ A) (proj p i z) = proj p i (extDeriv A (MvPolynomial σ A) z) := by
   simp [proj, extDeriv_eulerOp_pow_apply]
 
-/-- On a closed form `z`, `z - proj p i z = Lᵢ ^ (p - 1) z` is exact, by the Cartan formula. -/
+/-- On a closed form {lean}`z`, $`z - \operatorname{proj}(p, i, z) = L_i^{p - 1}(z)` is exact, by
+the Cartan formula.
+-/
 private theorem sub_proj_mem_range {z : ExteriorAlgebra (MvPolynomial σ A) Ω[MvPolynomial σ A⁄A]}
     (hz : extDeriv A (MvPolynomial σ A) z = 0) (i : σ) :
     z - proj p i z ∈ LinearMap.range (extDeriv A (MvPolynomial σ A)) := by
@@ -200,7 +209,7 @@ private theorem sub_proj_mem_range {z : ExteriorAlgebra (MvPolynomial σ A) Ω[M
 
 variable [LinearOrder σ]
 
-/-- The monomial forms of weight divisible by `p` in every variable. -/
+/-- The monomial forms of weight divisible by {lean}`p` in every variable. -/
 private def dvdWeight : Set ((σ →₀ ℕ) × Finset σ) :=
   {x | ∀ i, p ∣ weight x i}
 
@@ -239,8 +248,9 @@ private theorem formBasis_repr_proj (i : σ)
   split_ifs at this ⊢ <;> simpa using this
 
 omit hp in
-/-- In characteristic `p`, the monomial form `X ^ a • dX_{s₁} ∧ ⋯ ∧ dX_{sₖ}` is closed when `p`
-divides the exponent `a i` of every variable `i ∉ s`. -/
+/-- In characteristic {lean}`p`, the monomial form
+$`X^a \cdot dX_{s_1} \wedge \cdots \wedge dX_{s_k}` is closed when {lean}`p` divides the exponent
+$`a(i)` of every variable $`i \notin s`. -/
 theorem monomial_smul_exteriorAlgebra_mem_cycles {a : σ →₀ ℕ} {s : Finset σ}
     (h : ∀ i ∉ s, p ∣ a i) :
     monomial a (1 : A) • (mvPolynomialBasis A σ).ExteriorAlgebra s ∈
@@ -262,7 +272,7 @@ theorem monomial_smul_exteriorAlgebra_mem_cycles {a : σ →₀ ℕ} {s : Finset
       zero_smul]
 
 omit hp in
-/-- A monomial form whose weights are all divisible by `p` is closed. -/
+/-- A monomial form whose weights are all divisible by {lean}`p` is closed. -/
 private theorem extDeriv_formBasis_of_dvd {x : (σ →₀ ℕ) × Finset σ} (hx : x ∈ dvdWeight p) :
     extDeriv A (MvPolynomial σ A) (mvPolynomialFormBasis A σ x) = 0 := by
   rw [mvPolynomialFormBasis_apply, ← IsDGAlgebra.mem_cycles (isDGAlgebra A (MvPolynomial σ A))]
@@ -281,9 +291,9 @@ private theorem extDeriv_eq_zero_of_mem_span
   | add y₁ y₂ _ _ h₁ h₂ => rw [map_add, h₁, h₂, add_zero]
   | smul c y _ h => rw [LinearMap.map_smul, h, smul_zero]
 
-/-- If the monomial forms in the support of `z'` lie in the support of `z` and have weights
-divisible by `p` in the variables of `T`, then those in the support of `proj p k z'` also have
-weight divisible by `p` in `k`. -/
+/-- If the monomial forms in the support of {lean}`z'` lie in the support of {lean}`z` and have
+weights divisible by {lean}`p` in the variables of {lean}`T`, then those in the support of
+{lean}`proj p k z'` also have weight divisible by {lean}`p` in {lean}`k`. -/
 private theorem mem_support_repr_proj_insert {k : σ} {T : Finset σ}
     {z z' : ExteriorAlgebra (MvPolynomial σ A) Ω[MvPolynomial σ A⁄A]}
     (hsupp : ∀ x ∈ ((mvPolynomialFormBasis A σ).repr z').support,
@@ -297,7 +307,7 @@ private theorem mem_support_repr_proj_insert {k : σ} {T : Finset σ}
   · exact absurd rfl hx
 
 /-- Every closed form is cohomologous to a closed form supported on monomial forms of weight
-divisible by `p` in every variable of `T`. -/
+divisible by {lean}`p` in every variable of {lean}`T`. -/
 private theorem exists_sub_mem_range_of_extDeriv_eq_zero (T : Finset σ)
     {z : ExteriorAlgebra (MvPolynomial σ A) Ω[MvPolynomial σ A⁄A]}
     (hz : extDeriv A (MvPolynomial σ A) z = 0) :
@@ -314,9 +324,9 @@ private theorem exists_sub_mem_range_of_extDeriv_eq_zero (T : Finset σ)
       fun x ↦ mem_support_repr_proj_insert p hsupp⟩
     simpa using add_mem hzz' (sub_proj_mem_range p hz' k)
 
-/-- An exact form supported on monomial forms of weight divisible by `p` in every variable is the
-differential of a form supported on monomial forms of weight divisible by `p` in every variable
-of `T`. -/
+/-- An exact form supported on monomial forms of weight divisible by {lean}`p` in every variable is
+the differential of a form supported on monomial forms of weight divisible by {lean}`p` in every
+variable of {lean}`T`. -/
 private theorem exists_extDeriv_eq_of_dvd (T : Finset σ)
     {y η : ExteriorAlgebra (MvPolynomial σ A) Ω[MvPolynomial σ A⁄A]}
     (hy : ∀ x ∈ ((mvPolynomialFormBasis A σ).repr y).support, x ∈ dvdWeight p)
@@ -341,8 +351,9 @@ private theorem exists_extDeriv_eq_of_dvd (T : Finset σ)
 end Coefficients
 
 omit hp in
-/-- A monomial form in the support of `z` lies in `dvdWeight p` once its weights are divisible by
-`p` in the variables occurring in the support of `z`; outside them its weights vanish. -/
+/-- A monomial form in the support of {lean}`z` lies in $`\operatorname{dvdWeight}(p)` once its
+weights are divisible by {lean}`p` in the variables occurring in the support of {lean}`z`; outside
+them its weights vanish. -/
 private theorem mem_dvdWeight_of_mem_support
     {z : ExteriorAlgebra (MvPolynomial σ A) Ω[MvPolynomial σ A⁄A]}
     {x : (σ →₀ ℕ) × Finset σ} (hx : x ∈ ((mvPolynomialFormBasis A σ).repr z).support)
@@ -360,7 +371,7 @@ private theorem mem_dvdWeight_of_mem_support
 variable [CharP A p]
 
 /-- Every closed form is cohomologous to a form in the span of the monomial forms of weight
-divisible by `p` in every variable. -/
+divisible by {lean}`p` in every variable. -/
 private theorem exists_sub_mem_range_mem_span
     {z : ExteriorAlgebra (MvPolynomial σ A) Ω[MvPolynomial σ A⁄A]}
     (hz : extDeriv A (MvPolynomial σ A) z = 0) :
@@ -371,8 +382,8 @@ private theorem exists_sub_mem_range_mem_span
   refine ⟨z', (mvPolynomialFormBasis A σ).mem_span_image.mpr fun x hx ↦ ?_, hzz'⟩
   exact mem_dvdWeight_of_mem_support p (hsupp x hx).1 (hsupp x hx).2
 
-/-- A form in the span of the monomial forms of weight divisible by `p` in every variable is exact
-only if it vanishes. -/
+/-- A form in the span of the monomial forms of weight divisible by {lean}`p` in every variable is
+exact only if it vanishes. -/
 private theorem eq_zero_of_mem_span_of_mem_range
     {y : ExteriorAlgebra (MvPolynomial σ A) Ω[MvPolynomial σ A⁄A]}
     (hy : y ∈ Submodule.span A (mvPolynomialFormBasis A σ '' dvdWeight p))
@@ -395,9 +406,9 @@ section Index
 
 variable {σ : Type*} [LinearOrder σ] (p : ℕ) [hp : Fact p.Prime]
 
-/-- The index `(p • b + ∑_{i ∈ s} (p - 1) eᵢ, s)` of the representative
-`X ^ (p • b) * ∏_{i ∈ s} X i ^ (p - 1) • dXₛ` of the image of `X ^ b • dXₛ` under the inverse
-Cartier operator. -/
+/-- The index $`(p \cdot b + \sum_{i \in s} (p - 1) e_i, s)` of the representative
+$`X^{p \cdot b} \prod_{i \in s} X_i^{p - 1} \cdot dX_s` of the image of $`X^b \cdot dX_s` under the
+inverse Cartier operator. -/
 private noncomputable def cartierIndex (x : (σ →₀ ℕ) × Finset σ) : (σ →₀ ℕ) × Finset σ :=
   (p • x.1 + ∑ i ∈ x.2, Finsupp.single i (p - 1), x.2)
 
@@ -465,8 +476,8 @@ private theorem coe_list_prod_pow_smul_ι_D_X (l : List σ) :
 
 variable [LinearOrder σ]
 
-/-- The inverse Cartier operator sends the monomial form of index `x` to the class of the
-monomial form of index `cartierIndex p x`. -/
+/-- The inverse Cartier operator sends the monomial form of index {lean}`x` to the class of the
+monomial form of index {lean}`cartierIndex p x`. -/
 private theorem inverseCartier_formBasis (x : (σ →₀ ℕ) × Finset σ) :
     inverseCartier p A (MvPolynomial σ A) (mvPolynomialFormBasis A σ x) =
       Ideal.Quotient.mk (isDGAlgebra A (MvPolynomial σ A)).boundaries.asIdeal
@@ -513,7 +524,7 @@ private theorem linearIndependent_inverseCartier_formBasis :
   rintro _ ⟨x, rfl⟩
   exact ⟨cartierIndex p x, cartierIndex_mem_dvdWeight p x, rfl⟩
 
-/-- The class of a cycle in the span of the monomial forms of weight divisible by `p` is a
+/-- The class of a cycle in the span of the monomial forms of weight divisible by {lean}`p` is a
 combination of the images of monomial forms under the inverse Cartier operator. -/
 private theorem quotientMk_mem_span_inverseCartier_formBasis
     {c : (isDGAlgebra A (MvPolynomial σ A)).cycles}
@@ -554,24 +565,27 @@ private theorem top_le_span_inverseCartier_formBasis :
   exact quotientMk_mem_span_inverseCartier_formBasis p (c := ⟨z', hcz'⟩) hz'
 
 variable (A σ) in
-/-- **The Cartier isomorphism for polynomial algebras.** For a ring `A` of prime characteristic
-`p` and a linearly ordered set of variables `σ`, the de Rham cohomology of `MvPolynomial σ A` over
-`A` is a free `A`-module, with basis the images under the inverse Cartier operator of the monomial
-forms `X ^ b • dX_{s₁} ∧ ⋯ ∧ dX_{sₖ}` (`s = {s₁ < ⋯ < sₖ}`), namely the classes
-`[X ^ (p • b) * ∏_{i ∈ s} X i ^ (p - 1) • dX_{s₁} ∧ ⋯ ∧ dX_{sₖ}]`. -/
+/-- *The Cartier isomorphism for polynomial algebras.* For a ring {lean}`A` of prime characteristic
+{lean}`p` and a linearly ordered set of variables {lean}`σ`, the de Rham cohomology of
+{lean}`MvPolynomial σ A` over {lean}`A` is a free {lean}`A`-module, with basis the images under the
+inverse Cartier operator of the monomial forms $`X^b \cdot dX_{s_1} \wedge \cdots \wedge dX_{s_k}`
+($`s = \{s_1 < \cdots < s_k\}`), namely the classes
+$`[X^{p \cdot b} \prod_{i \in s} X_i^{p - 1} \cdot dX_{s_1} \wedge \cdots \wedge dX_{s_k}]`. -/
 noncomputable def mvPolynomialCohomologyBasis :
     Module.Basis ((σ →₀ ℕ) × Finset σ) A (isDGAlgebra A (MvPolynomial σ A)).Cohomology :=
   .mk (linearIndependent_inverseCartier_formBasis p) (top_le_span_inverseCartier_formBasis p)
 
-/-- The basis vector of `mvPolynomialCohomologyBasis` of index `(b, s)` is the image under the
-inverse Cartier operator of the monomial form `X ^ b • dX_{s₁} ∧ ⋯ ∧ dX_{sₖ}`. -/
+/-- The basis vector of {name}`mvPolynomialCohomologyBasis` of index $`(b, s)` is the image under
+the inverse Cartier operator of the monomial form
+$`X^b \cdot dX_{s_1} \wedge \cdots \wedge dX_{s_k}`. -/
 theorem mvPolynomialCohomologyBasis_apply (x : (σ →₀ ℕ) × Finset σ) :
     mvPolynomialCohomologyBasis p A σ x = inverseCartier p A (MvPolynomial σ A)
       (monomial x.1 (1 : A) • (mvPolynomialBasis A σ).ExteriorAlgebra x.2) := by
   rw [mvPolynomialCohomologyBasis, Module.Basis.mk_apply, mvPolynomialFormBasis_apply]
 
-/-- The basis vector of `mvPolynomialCohomologyBasis` of index `(b, s)` is the class of the closed
-monomial form `X ^ (p • b) * ∏_{i ∈ s} X i ^ (p - 1) • dX_{s₁} ∧ ⋯ ∧ dX_{sₖ}`. -/
+/-- The basis vector of {name}`mvPolynomialCohomologyBasis` of index $`(b, s)` is the class of the
+closed monomial form
+$`X^{p \cdot b} \prod_{i \in s} X_i^{p - 1} \cdot dX_{s_1} \wedge \cdots \wedge dX_{s_k}`. -/
 theorem mvPolynomialCohomologyBasis_eq_mk (x : (σ →₀ ℕ) × Finset σ) :
     mvPolynomialCohomologyBasis p A σ x = Ideal.Quotient.mk _
       ⟨monomial (p • x.1 + ∑ i ∈ x.2, Finsupp.single i (p - 1)) (1 : A) •
@@ -581,8 +595,8 @@ theorem mvPolynomialCohomologyBasis_eq_mk (x : (σ →₀ ℕ) × Finset σ) :
   rw [mvPolynomialCohomologyBasis, Module.Basis.mk_apply, inverseCartier_formBasis]
   simp [cartierIndex]
 
-/-- The basis vector of `mvPolynomialCohomologyBasis` of index `(b, s)` has cohomological degree
-the cardinality of `s`. -/
+/-- The basis vector of {name}`mvPolynomialCohomologyBasis` of index $`(b, s)` has cohomological
+degree the cardinality of $`s`. -/
 theorem mvPolynomialCohomologyBasis_mem_cohomologyGrading (x : (σ →₀ ℕ) × Finset σ) :
     mvPolynomialCohomologyBasis p A σ x ∈
       (isDGAlgebra A (MvPolynomial σ A)).cohomologyGrading x.2.card := by

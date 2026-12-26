@@ -8,21 +8,23 @@ module
 public import TauCeti.RingTheory.LocalRing.Basic
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # Integral unit values of a quadratic norm form
 
-Over a local ring, an integral value `x² - a y²` that is a unit has a unit coordinate.
+Over a local ring, an integral value $`x^2 - a y^2` that is a unit has a unit coordinate.
 If the second coordinate is used, the radicand is also a unit. Dividing by that coordinate
 gives one of two normal forms,
-`u² (1 - a t²)` or `-a u² (1 - a t²)`. This is the integral part of the local norm
+$`u^2 (1 - a t^2)` or $`-a u^2 (1 - a t^2)`. This is the integral part of the local norm
 calculation used to compute the quadratic norm index in residue characteristic two.
 
 The assertion concerns integral witnesses. It does not assert that every field norm of a unit
-has an integral witness in the basis `1, √a`.
+has an integral witness in the basis $`1, \sqrt{a}`.
 
 ## References
 
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A.
 -/
 
 public section
@@ -33,7 +35,7 @@ section
 
 variable {R : Type*} [Ring R] [IsLocalRing R]
 
-/-- An integral unit value of `x² - a y²` has a unit coordinate; if the second coordinate
+/-- An integral unit value of $`x^2 - a y^2` has a unit coordinate; if the second coordinate
 is used, the radicand is also a unit. -/
 theorem isUnit_or_isUnit_and_isUnit_of_isUnit_sq_sub_mul_sq {a x y : R}
     (h : IsUnit (x ^ 2 - a * y ^ 2)) : IsUnit x ∨ (IsUnit a ∧ IsUnit y) := by
@@ -50,8 +52,8 @@ end
 variable {R : Type*} [CommRing R] [IsLocalRing R]
 
 /-- An integral unit is represented by the quadratic norm form exactly
-when it has one of the two unit normal forms `u² (1 - a t²)` and
-`-a u² (1 - a t²)`. -/
+when it has one of the two unit normal forms $`u^2 (1 - a t^2)` and
+$`-a u^2 (1 - a t^2)`. -/
 theorem exists_eq_sq_sub_mul_sq_iff_exists_unit_normal_form {a b : R} (hb : IsUnit b) :
     (∃ x y : R, b = x ^ 2 - a * y ^ 2) ↔
       (∃ (u : Rˣ) (t : R), b = (u : R) ^ 2 * (1 - a * t ^ 2)) ∨

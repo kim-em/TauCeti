@@ -13,24 +13,28 @@ public import TauCeti.Algebra.Regular.Submonoid
 public import TauCeti.RingTheory.Localization.Defs
 
 import Mathlib.RingTheory.Localization.LocalizationLocalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Total quotients of commutative semirings
 
-The total quotient `TauCeti.TotalQuotient R` of a commutative semiring `R` is its localization at
-the submonoid `TauCeti.regulars R` of regular elements. The canonical map from `R` is injective,
-and Mathlib's `IsLocalization` API supplies the universal property: a semiring map out of `R`
-extends to the total quotient, necessarily uniquely, exactly when it sends regular elements to
-units (`IsLocalization.lift`, `IsLocalization.ringHom_ext` and `IsLocalization.isUnit_comp`).
-A zero-reflecting semiring homomorphism into a semifield extends via
-`TauCeti.TotalQuotient.liftToSemifield`.
+The total quotient {forward}`TauCeti.TotalQuotient` of a commutative semiring $`R` is its
+localization at the submonoid {name}`TauCeti.regulars` of regular elements of $`R`. The canonical
+map from $`R` is injective, and Mathlib's {name}`IsLocalization` API supplies the universal
+property: a semiring map out of $`R` extends to the total quotient, necessarily uniquely, exactly
+when it sends regular elements to units ({name}`IsLocalization.lift`,
+{name}`IsLocalization.ringHom_ext` and {name}`IsLocalization.isUnit_comp`). A zero-reflecting
+semiring homomorphism into a semifield extends via {forward}`TauCeti.TotalQuotient.liftToSemifield`.
 
 For a commutative ring the regular elements are the non-zero-divisors
-(`TauCeti.regulars_eq_nonZeroDivisors`), so the total quotient is Mathlib's `FractionRing`. For
-semirings the two submonoids can differ, and this localization is the one that keeps `R` inside.
+({name}`TauCeti.regulars_eq_nonZeroDivisors`), so the total quotient is Mathlib's
+{name}`FractionRing`. For semirings the two submonoids can differ, and this localization is the one
+that keeps $`R` inside.
 
 Any localization of a commutative semiring in which sums vanish only when every summand does
-inherits this property (`IsLocalization.subsingleton_addUnits`). The total quotient of a
+inherits this property ({name}`IsLocalization.subsingleton_addUnits`). The total quotient of a
 semiring domain is a semifield, in which a fraction is the quotient of its numerator by its
 denominator.
 -/
@@ -114,8 +118,9 @@ theorem liftToSemifield_mk' (f : R →+* S) (hf : ∀ a, f a = 0 → a = 0) (a :
   rw [liftToSemifield, IsLocalization.lift_mk'_spec, mul_comm, div_mul_cancel₀]
   exact (isUnit_apply_of_reflectsZero f hf s).ne_zero
 
-/-- The total quotient of a semiring domain satisfies `IsField`: every nonzero element has a
-multiplicative inverse, so it carries a semifield structure (a field only when `R` is a ring). -/
+/-- The total quotient of a semiring domain satisfies {name}`IsField`: every nonzero element has a
+multiplicative inverse, so it carries a semifield structure (a field only when {lean}`R` is a ring).
+-/
 theorem isField [IsDomain R] : IsField (TotalQuotient R) where
   exists_pair_ne := ⟨0, 1, fun h ↦ zero_ne_one <|
     FaithfulSMul.algebraMap_injective R (TotalQuotient R) (by simpa using h)⟩

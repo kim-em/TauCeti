@@ -14,6 +14,8 @@ import TauCeti.Algebra.Module.FinitePresentation
 import TauCeti.LinearAlgebra.TensorProduct.Tower
 import TauCeti.RingTheory.Flat.Extensions
 
+set_option doc.verso true
+
 /-!
 # The surjectivity locus for homology base change
 
@@ -24,7 +26,7 @@ arbitrary extension of scalars.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Theorem III.12.11.
+* R. Hartshorne, _Algebraic Geometry_, Theorem III.12.11.
 -/
 
 public section

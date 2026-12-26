@@ -8,46 +8,51 @@ module
 public import TauCeti.Algebra.Homology.ModuleCat.Decalage.Basic
 public import TauCeti.Algebra.Ring.Commute
 public import TauCeti.RingTheory.KoszulComplex.CochainComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Décalage of Koszul complexes
 
-Let `M` be a module over a commutative ring `R` on which multiplication by `f ∈ R` is injective,
-and `D : ι → Module.End R M` a pairwise commuting family. This file computes the principal
-décalage `E_f(K_M(D))` of the Koszul complex `K_M(D)` (`TauCeti.koszulCochainComplex`) in the two
-cases of Bhatt–Morrow–Scholze, Lemma 7.9, which drive the local computation of `Lη_μ` on
-Koszul complexes of the operators `γᵢ - 1` of a torus.
+Let $`M` be a module over a commutative ring $`R` on which multiplication by $`f \in R` is
+injective, and $`D : \iota \to \operatorname{End}_R(M)` a pairwise commuting family. This file
+computes the principal décalage $`E_f(K_M(D))` of the Koszul complex $`K_M(D)`
+({name}`TauCeti.koszulCochainComplex`) in the two cases of Bhatt–Morrow–Scholze, Lemma 7.9, which
+drive the local computation of $`L\eta_\mu` on Koszul complexes of the operators $`\gamma_i - 1` of
+a torus.
 
-* If some member of the family divides `f`, that is `E * D i = f • 1` for an endomorphism `E`
-  commuting with the family, then `f` annihilates the cohomology of `K_M(D)`, and `E_f(K_M(D))`
-  is acyclic (`TauCeti.exactAt_principalDecalage_koszulCochainComplex`). For scalars
-  `D j = g j • 1` the hypothesis is that `g i` divides `f`
-  (`TauCeti.exactAt_principalDecalage_koszulCochainComplex_smul_one`).
-* If `f` divides every member of the family, `D = f • D'`, then the Koszul differential of `D` is
-  `f` times that of `D'`, so every cochain lies in the divisibility submodule and the divided
-  differential is the Koszul differential of `D'`: `E_f(K_M(f • D')) ≅ K_M(D')`
-  (`TauCeti.principalDecalageKoszulCochainComplexIso`). For scalars this is
-  `E_f(K_M(f h₁, …, f h_d)) ≅ K_M(h₁, …, h_d)`
-  (`TauCeti.principalDecalageKoszulCochainComplexSMulOneIso`).
+* If some member of the family divides $`f`, that is $`E \cdot D(i) = f \cdot 1` for an endomorphism
+  $`E` commuting with the family, then $`f` annihilates the cohomology of $`K_M(D)`, and
+  $`E_f(K_M(D))` is acyclic ({forward}`TauCeti.exactAt_principalDecalage_koszulCochainComplex`). For
+  scalars $`D j = g j \cdot 1` the hypothesis is that $`g(i)` divides $`f`
+  ({forward}`TauCeti.exactAt_principalDecalage_koszulCochainComplex_smul_one`).
+* If $`f` divides every member of the family, $`D = f \cdot D'`, then the Koszul differential of
+  $`D` is $`f` times that of $`D'`, so every cochain lies in the divisibility submodule and the
+  divided differential is the Koszul differential of $`D'`: $`E_f(K_M(f \cdot D')) \cong K_M(D')`
+  ({forward}`TauCeti.principalDecalageKoszulCochainComplexIso`). For scalars this is
+  $`E_f(K_M(f h_1, \ldots, f h_d)) \cong K_M(h_1, \ldots, h_d)`
+  ({forward}`TauCeti.principalDecalageKoszulCochainComplexSMulOneIso`).
 
-In the normalized model `E_f` the second isomorphism is the identity on cochains; under the
-identification of `E_f` with `η_f ⊆ K_M(D)[1/f]` it is multiplication by `fⁿ` in degree `n`.
-For instance, for the scalars `f²` and `f³` on `M = R`, décalage along `f` gives the Koszul
-complex of `f` and `f²`.
+In the normalized model $`E_f` the second isomorphism is the identity on cochains; under the
+identification of $`E_f` with $`\eta_f \subseteq K_M(D)[1/f]` it is multiplication by $`f^n` in
+degree $`n`. For instance, for the scalars $`f^2` and $`f^3` on $`M = R`, décalage along $`f` gives
+the Koszul complex of $`f` and $`f^2`.
 
 ## Main results
 
-* `TauCeti.exactAt_principalDecalage_koszulCochainComplex`: `E_f(K_M(D))` is acyclic when some
-  `D i` divides `f`.
-* `TauCeti.exactAt_principalDecalage_koszulCochainComplex_smul_one`: the scalar case.
-* `TauCeti.decalageSubmodule_koszulCochainComplex_eq_top`: if `D = f • D'`, every cochain of
-  `K_M(D)` has differential divisible by `f`.
-* `TauCeti.principalDecalageKoszulCochainComplexIso`: `E_f(K_M(D)) ≅ K_M(D')` if `D = f • D'`.
-* `TauCeti.principalDecalageKoszulCochainComplexSMulOneIso`: the scalar case.
+* {forward}`TauCeti.exactAt_principalDecalage_koszulCochainComplex`: $`E_f(K_M(D))` is acyclic when
+  some $`D(i)` divides $`f`.
+* {forward}`TauCeti.exactAt_principalDecalage_koszulCochainComplex_smul_one`: the scalar case.
+* {forward}`TauCeti.decalageSubmodule_koszulCochainComplex_eq_top`: if $`D = f \cdot D'`, every
+  cochain of $`K_M(D)` has differential divisible by $`f`.
+* {forward}`TauCeti.principalDecalageKoszulCochainComplexIso`: $`E_f(K_M(D)) \cong K_M(D')` if
+  $`D = f \cdot D'`.
+* {forward}`TauCeti.principalDecalageKoszulCochainComplexSMulOneIso`: the scalar case.
 
 ## References
 
-* B. Bhatt, M. Morrow and P. Scholze, *Integral `p`-adic Hodge theory*, Publ. Math. IHÉS 128
+* B. Bhatt, M. Morrow and P. Scholze, _Integral $`p`-adic Hodge theory_, Publ. Math. IHÉS 128
   (2018), arXiv:1602.03148, Lemma 7.9.
 -/
 
@@ -66,9 +71,9 @@ variable (D : ι → Module.End R M) (hD : Pairwise fun i j ↦ Commute (D i) (D
 
 section Acyclic
 
-/-- **Décalage kills the Koszul complex of a family with a divisor of `f`** (BMS1, Lemma 7.9(i)).
-If `E * D i = f • 1` for an endomorphism `E` commuting with every `D j`, then the principal
-décalage `E_f(K_M(D))` is acyclic. -/
+/-- *Décalage kills the Koszul complex of a family with a divisor of {lean}`f`* (BMS1, Lemma
+7.9(i)). If {lean}`E * D i = f • 1` for an endomorphism {lean}`E` commuting with every $`D(j)`, then
+the principal décalage $`E_f(K_M(D))` is acyclic. -/
 theorem exactAt_principalDecalage_koszulCochainComplex (i : ι) (E : Module.End R M)
     (hE : ∀ j, Commute (D j) E) (hEf : E * D i = f • 1) (n : ℤ) :
     ((koszulCochainComplex D hD).principalDecalage f
@@ -76,8 +81,8 @@ theorem exactAt_principalDecalage_koszulCochainComplex (i : ι) (E : Module.End 
   (CochainComplex.exactAt_principalDecalage_iff _).2 fun x ↦
     smul_homology_koszulCochainComplex_eq_zero D hD i E hE hEf x
 
-/-- **Décalage kills a Koszul complex of scalars one of which divides `f`** (BMS1, Lemma 7.9(i)).
-If `g i` divides `f`, then the principal décalage `E_f(K_M(g))` is acyclic. -/
+/-- *Décalage kills a Koszul complex of scalars one of which divides {lean}`f`* (BMS1, Lemma
+7.9(i)). If {lean}`g i` divides {lean}`f`, then the principal décalage $`E_f(K_M(g))` is acyclic. -/
 theorem exactAt_principalDecalage_koszulCochainComplex_smul_one {g : ι → R} {i : ι}
     (hi : g i ∣ f) (n : ℤ) :
     ((koszulCochainComplex (fun j ↦ g j • (1 : Module.End R M))
@@ -94,8 +99,8 @@ section Divisible
 variable {D} (D' : ι → Module.End R M) (hDD' : ∀ j, D j = f • D' j)
 include hDD'
 
-/-- If `f` divides every member of the family, `D = f • D'`, then every Koszul cochain has
-differential divisible by `f`. -/
+/-- If {lean}`f` divides every member of the family, $`D = f \cdot D'`, then every Koszul cochain
+has differential divisible by {lean}`f`. -/
 theorem decalageSubmodule_koszulCochainComplex_eq_top (n : ℤ) :
     (koszulCochainComplex D hD).decalageSubmodule f n = ⊤ := by
   obtain rfl : D = f • D' := funext hDD'
@@ -108,10 +113,10 @@ theorem decalageSubmodule_koszulCochainComplex_eq_top (n : ℤ) :
 
 variable (hD' : Pairwise fun i j ↦ Commute (D' i) (D' j))
 
-/-- **The décalage of a Koszul complex divisible by `f`** (BMS1, Lemma 7.9(ii)). If
-`D j = f • D' j` for every `j`, the principal décalage `E_f(K_M(D))` is the Koszul complex
-`K_M(D')`: every cochain lies in `E_f(K_M(D))`, and the divided differential is the Koszul
-differential of `D'`. -/
+/-- *The décalage of a Koszul complex divisible by {lean}`f`* (BMS1, Lemma 7.9(ii)). If
+$`D j = f \cdot D' j` for every $`j`, the principal décalage $`E_f(K_M(D))` is the Koszul complex
+$`K_M(D')`: every cochain lies in $`E_f(K_M(D))`, and the divided differential is the Koszul
+differential of {lean}`D'`. -/
 noncomputable def principalDecalageKoszulCochainComplexIso :
     (koszulCochainComplex D hD).principalDecalage f
         (isSMulRegular_koszulCochainComplex_X D hD hM) ≅ koszulCochainComplex D' hD' :=
@@ -131,7 +136,7 @@ noncomputable def principalDecalageKoszulCochainComplexIso :
       exact (congrArg (f • ·) (koszulCochainComplex_d_apply D' hD' rfl
         (show (koszulCochainComplex D' hD').X n from ω.val))).trans h.symm)
 
-/-- `principalDecalageKoszulCochainComplexIso` does not change the underlying cochain. -/
+/-- {name}`principalDecalageKoszulCochainComplexIso` does not change the underlying cochain. -/
 @[simp]
 theorem principalDecalageKoszulCochainComplexIso_hom_f_apply (n : ℤ)
     (ω : (koszulCochainComplex D hD).decalageSubmodule f n) :
@@ -139,7 +144,7 @@ theorem principalDecalageKoszulCochainComplexIso_hom_f_apply (n : ℤ)
       Subtype.val ω.val :=
   (rfl)
 
-/-- The inverse of `principalDecalageKoszulCochainComplexIso` does not change the underlying
+/-- The inverse of {name}`principalDecalageKoszulCochainComplexIso` does not change the underlying
 cochain. -/
 @[simp]
 theorem principalDecalageKoszulCochainComplexIso_inv_f_apply (n : ℤ)
@@ -151,8 +156,9 @@ theorem principalDecalageKoszulCochainComplexIso_inv_f_apply (n : ℤ)
 
 end Divisible
 
-/-- **The décalage of a Koszul complex of scalars divisible by `f`** (BMS1, Lemma 7.9(ii)): the
-principal décalage `E_f(K_M(f h₁, …, f h_d))` is the Koszul complex `K_M(h₁, …, h_d)`. -/
+/-- *The décalage of a Koszul complex of scalars divisible by {lean}`f`* (BMS1, Lemma 7.9(ii)): the
+principal décalage $`E_f(K_M(f h_1, \ldots, f h_d))` is the Koszul complex $`K_M(h_1, \ldots, h_d)`.
+-/
 noncomputable def principalDecalageKoszulCochainComplexSMulOneIso (h : ι → R) :
     (koszulCochainComplex (fun j ↦ (f * h j) • (1 : Module.End R M))
       (pairwise_commute_smul_one _)).principalDecalage f
@@ -160,7 +166,8 @@ noncomputable def principalDecalageKoszulCochainComplexSMulOneIso (h : ι → R)
       koszulCochainComplex (fun j ↦ h j • (1 : Module.End R M)) (pairwise_commute_smul_one h) :=
   principalDecalageKoszulCochainComplexIso hM _ _ (fun j ↦ by rw [mul_smul]) _
 
-/-- `principalDecalageKoszulCochainComplexSMulOneIso` does not change the underlying cochain. -/
+/-- {name}`principalDecalageKoszulCochainComplexSMulOneIso` does not change the underlying cochain.
+-/
 @[simp]
 theorem principalDecalageKoszulCochainComplexSMulOneIso_hom_f_apply (h : ι → R) (n : ℤ)
     (ω : (koszulCochainComplex (fun j ↦ (f * h j) • (1 : Module.End R M))
@@ -169,7 +176,7 @@ theorem principalDecalageKoszulCochainComplexSMulOneIso_hom_f_apply (h : ι → 
       Subtype.val ω.val :=
   (rfl)
 
-/-- The inverse of `principalDecalageKoszulCochainComplexSMulOneIso` does not change the
+/-- The inverse of {name}`principalDecalageKoszulCochainComplexSMulOneIso` does not change the
 underlying cochain. -/
 @[simp]
 theorem principalDecalageKoszulCochainComplexSMulOneIso_inv_f_apply (h : ι → R) (n : ℤ)

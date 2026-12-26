@@ -9,38 +9,43 @@ public import TauCeti.RingTheory.MennickeSymbol.Reciprocity
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Basic
 import TauCeti.RingTheory.DedekindDomain.Ideal.SupSpan
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mennicke symbols over a Dedekind domain
 
-Over a Dedekind domain `A`, every admissible pair `(a, b) ∈ W(A, I)` can be moved, without changing
-its Mennicke symbol, so that `b` generates `I` together with any prescribed nonzero `y ∈ I`
-(`IsDedekindDomain.exists_mem_sup_span_add_mul_eq`). This file draws three consequences.
+Over a Dedekind domain $`A`, every admissible pair $`(a, b) \in W(A, I)` can be moved, without
+changing its Mennicke symbol, so that $`b` generates $`I` together with any prescribed nonzero
+$`y \in I` ({name}`IsDedekindDomain.exists_mem_sup_span_add_mul_eq`). This file draws three
+consequences.
 
-* **Descent to a deeper level.** For `0 ≠ J ≤ I` the transition map `C_J → C_I` is surjective.
-* **Common denominators** (the Mennicke–Newman lemma). Finitely many symbols `[bᵢ/aᵢ]` can be
-  rewritten as `[bᵢ'/a]` with one common denominator `a`. Since symbols with a common denominator
+* *Descent to a deeper level.* For $`0 \ne J \le I` the transition map $`C_J \to C_I` is surjective.
+* *Common denominators* (the Mennicke–Newman lemma). Finitely many symbols $`[b_i/a_i]` can be
+  rewritten as $`[b_i'/a]` with one common denominator $`a`. Since symbols with a common denominator
   commute, the universal Mennicke group is commutative, and so is the image of every Mennicke
   symbol, whatever its group of values.
-* **Lam's identity** `[b/(a₁ a₂)] = [b/a₁] [b/a₂]`: multiplicativity in the denominator, deduced
+* *Lam's identity* $`[b/(a_1 a_2)] = [b/a_1] [b/a_2]`: multiplicativity in the denominator, deduced
   from Kervaire reciprocity.
 
 ## Main results
 
-* `Ideal.MennickeGroup.ofLE_surjective`: the transition map `C_J → C_I` is surjective for
-  `0 ≠ J ≤ I`.
-* `Ideal.MennickeGroup.exists_common_denominator`: the Mennicke–Newman lemma.
-* `Ideal.MennickeGroup.commute`, `Ideal.MennickeGroup.instIsMulCommutative`: the universal
-  Mennicke group is commutative.
-* `Ideal.IsMennickeSymbol.commute`: any two values of a Mennicke symbol commute.
-* `Ideal.IsMennickeSymbol.map_eq_mul_of_fst_eq_mul`: Lam's identity.
-* `Ideal.IsMennickeSymbol.map_eq_of_isUnit_mul_sub_mul`: `[b/a] = [c/d]` whenever `a d - b c` is
-  a unit.
+* {forward}`Ideal.MennickeGroup.ofLE_surjective`: the transition map $`C_J \to C_I` is surjective
+  for $`0 \ne J \le I`.
+* {forward}`Ideal.MennickeGroup.exists_common_denominator`: the Mennicke–Newman lemma.
+* {forward}`Ideal.MennickeGroup.commute`, {forward}`Ideal.MennickeGroup.instIsMulCommutative`: the
+  universal Mennicke group is commutative.
+* {forward}`Ideal.IsMennickeSymbol.commute`: any two values of a Mennicke symbol commute.
+* {forward}`Ideal.IsMennickeSymbol.map_eq_mul_of_fst_eq_mul`: Lam's identity.
+* {forward}`Ideal.IsMennickeSymbol.map_eq_of_isUnit_mul_sub_mul`: $`[b/a] = [c/d]` whenever
+  $`a d - b c` is a unit.
 
 ## References
 
-* H. Bass, J. Milnor and J.-P. Serre, *Solution of the congruence subgroup problem for `SLₙ`
-  (`n ≥ 3`) and `Sp₂ₙ` (`n ≥ 2`)*, Publ. Math. IHÉS 33 (1967), 59–137, §2, pp. 65–71.
+* H. Bass, J. Milnor and J.-P. Serre, *Solution of the congruence subgroup problem for
+  $`\operatorname{SL}_n` ($`n \ge 3`) and $`\operatorname{Sp}_{2n}` ($`n \ge 2`)*, Publ. Math. IHÉS
+  33 (1967), 59–137, §2, pp. 65–71.
 -/
 
 public section
@@ -51,8 +56,8 @@ variable {A : Type*} [CommRing A] [IsDedekindDomain A] {I : Ideal A}
 
 namespace MennickeGroup
 
-/-- **Descent to a deeper level.** Over a Dedekind domain, the transition map `C_J → C_I` of an
-inclusion `J ≤ I` with `J ≠ 0` is surjective. -/
+/-- *Descent to a deeper level.* Over a Dedekind domain, the transition map $`C_J \to C_I` of an
+inclusion $`J \le I` with $`J \ne 0` is surjective. -/
 theorem ofLE_surjective {J : Ideal A} (h : J ≤ I) (hJ : J ≠ ⊥) : Function.Surjective (ofLE h) := by
   rw [← MonoidHom.range_eq_top, eq_top_iff, ← closure_range_of, Subgroup.closure_le]
   rintro _ ⟨p, rfl⟩
@@ -73,8 +78,9 @@ theorem ofLE_surjective {J : Ideal A} (h : J ≤ I) (hJ : J ≠ ⊥) : Function.
   refine (isMennickeSymbol_of.map_eq_of_snd_eq_mul_one_sub (p := p₁) (by simp) (by simp)).trans ?_
   simp only [p₁, isMennickeSymbol_of.map_shiftFst, isMennickeSymbol_of.map_shiftSnd]
 
-/-- One step of the Mennicke–Newman lemma: a symbol `[b/c]` can be rewritten with a nonzero
-numerator and with denominator `r + x β`, for any `r ≡ 1` modulo `I` and nonzero `β ∈ I`. -/
+/-- One step of the Mennicke–Newman lemma: a symbol $`[b/c]` can be rewritten with a nonzero
+numerator and with denominator $`r + x \beta`, for any $`r \equiv 1` modulo {lean}`I` and nonzero
+$`\beta \in I`. -/
 private theorem exists_fst_eq_add_mul {r β : A} (hr : r - 1 ∈ I) (hβI : β ∈ I) (hβ : β ≠ 0)
     (p : MennickePair I) :
     ∃ x : A, ∃ p' : MennickePair I, p'.fst = r + x * β ∧ p'.snd ≠ 0 ∧ of p' = of p := by
@@ -110,9 +116,9 @@ private theorem exists_fst_eq_add_mul {r β : A} (hr : r - 1 ∈ I) (hβI : β �
       linear_combination hxz
     · rw [hs.map_shiftFst, hs.map_shiftSnd]
 
-/-- **The Mennicke–Newman lemma.** Over a Dedekind domain, finitely many Mennicke symbols can be
-written with a common denominator: for pairs `(aᵢ, bᵢ) ∈ W(A, I)` indexed by a finite type there
-are pairs `(a, bᵢ')` with the same symbols. -/
+/-- *The Mennicke–Newman lemma.* Over a Dedekind domain, finitely many Mennicke symbols can be
+written with a common denominator: for pairs $`(a_i, b_i) \in W(A, I)` indexed by a finite type
+there are pairs $`(a, b_i')` with the same symbols. -/
 theorem exists_common_denominator {ι : Type*} [Finite ι] (p : ι → MennickePair I) :
     ∃ (a : A) (q : ι → MennickePair I), ∀ i, (q i).fst = a ∧ of (q i) = of (p i) := by
   classical
@@ -166,7 +172,7 @@ theorem commute_of (p q : MennickePair I) : Commute (of p) (of q) := by
   rw [← h₁', ← h₂']
   exact commute_of_of_fst_eq (h₁.trans h₂.symm)
 
-/-- **The universal Mennicke group of a Dedekind domain is commutative.** -/
+/-- *The universal Mennicke group of a Dedekind domain is commutative.* -/
 theorem commute (x y : MennickeGroup I) : Commute x y := by
   have h := Subgroup.closure_le_centralizer_centralizer (Set.range (of : MennickePair I → _))
   rw [closure_range_of] at h
@@ -183,13 +189,13 @@ namespace IsMennickeSymbol
 
 variable {C : Type*} [Group C] {s : MennickePair I → C}
 
-/-- **The values of a Mennicke symbol commute.** Over a Dedekind domain the image of a Mennicke
+/-- *The values of a Mennicke symbol commute.* Over a Dedekind domain the image of a Mennicke
 symbol is commutative, whatever its group of values. -/
 theorem commute (hs : IsMennickeSymbol s) (p q : MennickePair I) : Commute (s p) (s q) := by
   simpa using (MennickeGroup.commute_of p q).map (MennickeGroup.lift ⟨s, hs⟩)
 
-/-- **Lam's identity.** Over a Dedekind domain a Mennicke symbol is multiplicative in the
-denominator: `[b/(a₁ a₂)] = [b/a₁] [b/a₂]` for admissible pairs `(a₁, b)` and `(a₂, b)`. -/
+/-- *Lam's identity.* Over a Dedekind domain a Mennicke symbol is multiplicative in the
+denominator: $`[b/(a_1 a_2)] = [b/a_1] [b/a_2]` for admissible pairs $`(a_1, b)` and $`(a_2, b)`. -/
 theorem map_eq_mul_of_fst_eq_mul (hs : IsMennickeSymbol s) {p₁ p₂ q : MennickePair I}
     (h₁ : p₁.snd = q.snd) (h₂ : p₂.snd = q.snd) (hfst : q.fst = p₁.fst * p₂.fst) :
     s q = s p₁ * s p₂ := by
@@ -224,8 +230,8 @@ theorem map_eq_mul_of_fst_eq_mul (hs : IsMennickeSymbol s) {p₁ p₂ q : Mennic
         linear_combination (1 - p₁.fst * m * t) * hfst + p₁.fst * m * h₂)
   simpa only [hs.map_shiftFst, hs.map_shiftSnd] using H
 
-/-- **A Mennicke symbol from the second row.** `[b/a] = [c/d]` for admissible pairs `(a, b)` and
-`(d, c)` such that `a d - b c` is a unit. -/
+/-- *A Mennicke symbol from the second row.* $`[b/a] = [c/d]` for admissible pairs $`(a, b)` and
+$`(d, c)` such that $`a d - b c` is a unit. -/
 theorem map_eq_of_isUnit_mul_sub_mul (hs : IsMennickeSymbol s) {p q : MennickePair I}
     (h : IsUnit (p.fst * q.fst - p.snd * q.snd)) : s p = s q := by
   -- With the pairs `r = (a, c)` and `r' = (a d, c)`: `[b/a] [c/a] = 1`, while Lam's identity gives

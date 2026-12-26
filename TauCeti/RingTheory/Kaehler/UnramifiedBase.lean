@@ -7,11 +7,13 @@ module
 
 public import Mathlib.RingTheory.Unramified.Basic
 
+set_option doc.verso true
+
 /-!
 # Kähler differentials over a formally unramified base
 
-For a scalar tower `R → S → A`, formal unramifiedness of `S/R` identifies
-`Ω[A⁄R]` with `Ω[A⁄S]`. Thus differentials, and their Fitting ideals, do not depend on
+For a scalar tower $`R \to S \to A`, formal unramifiedness of $`S/R` identifies
+$`\Omega_{A/R}` with $`\Omega_{A/S}`. Thus differentials, and their Fitting ideals, do not depend on
 which of these two base rings is used. In particular this applies to changing affine
 base charts along an open immersion.
 
@@ -40,7 +42,7 @@ theorem map_bijective_of_formallyUnramified_base :
   obtain ⟨y, rfl⟩ := (exact_mapBaseChange_map R S A x).mp hx
   rw [Subsingleton.elim y 0, map_zero]
 
-/-- The canonical identification `Ω[A⁄R] ≃ₗ[A] Ω[A⁄S]` when `S/R` is formally
+/-- The canonical identification {lean}`Ω[A⁄R] ≃ₗ[A] Ω[A⁄S]` when $`S/R` is formally
 unramified. -/
 def equivOfFormallyUnramifiedBase : Ω[A⁄R] ≃ₗ[A] Ω[A⁄S] :=
   LinearEquiv.ofBijective (map R S A A)

@@ -16,28 +16,29 @@ import TauCeti.GroupTheory.Index.Exact
 import TauCeti.RingTheory.PowerSeries.OneAddXPow
 import TauCeti.RingTheory.RegularLocalRing.PowerSeries
 
+set_option doc.verso true
+
 /-!
 # The cyclotomic delta submodule
 
-For a module `M` over `O⟦X⟧`, its delta submodule is the increasing union of the kernels of
-`ωₙ = (1 + X) ^ (p ^ n) - 1`. Linear maps preserve this submodule, injective maps reflect it, and
+For a module $`M` over $`O[\![X]\!]`, its delta submodule is the increasing union of the kernels of
+$`\omega_n = (1 + X)^{p^n} - 1`. Linear maps preserve this submodule, injective maps reflect it, and
 linear maps with finite kernel and cokernel (in particular pseudo-isomorphisms over a local
-noetherian `O` with finite residue field when `O⟦X⟧` has Krull dimension `2`) preserve the
-finiteness of scalar multiples `a • M_δ`.
-On a vertical block `O⟦X⟧ ⧸ (ϖ ^ m)` over a local domain with prime `ϖ` and `p ≠ 0`, the delta
-submodule vanishes.
+noetherian $`O` with finite residue field when $`O[\![X]\!]` has Krull dimension $`2`) preserve the
+finiteness of scalar multiples $`a \cdot M_{\delta}`. On a vertical block $`O[\![X]\!] / (\varpi^m)`
+over a local domain with prime $`\varpi` and $`p \ne 0`, the delta submodule vanishes.
 
-On a noetherian module the union stabilizes at a single kernel. If `O` is noetherian and
-`I`-adically complete for an ideal `I` containing the prime `p`, this makes the delta submodule of
-a finite `O⟦X⟧`-module finite over `O`: it is a finite module over the quotient by a distinguished
-polynomial `ωₙ`. This is the finiteness input for separating cyclotomic factors in growth formulas.
-No torsion, characteristic-zero, discrete-valuation or finite-residue-field hypothesis is needed
-for this step. The delta submodule is not the whole cyclotomic-primary part: higher powers of a
-cyclotomic factor need not be killed by any `ωₙ`.
+On a noetherian module the union stabilizes at a single kernel. If $`O` is noetherian and
+$`I`-adically complete for an ideal $`I` containing the prime $`p`, this makes the delta submodule
+of a finite $`O[\![X]\!]`-module finite over $`O`: it is a finite module over the quotient by a
+distinguished polynomial $`\omega_n`. This is the finiteness input for separating cyclotomic factors
+in growth formulas. No torsion, characteristic-zero, discrete-valuation or finite-residue-field
+hypothesis is needed for this step. The delta submodule is not the whole cyclotomic-primary part:
+higher powers of a cyclotomic factor need not be killed by any $`\omega_n`.
 
 ## References
 
-J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, second edition,
+J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, second edition,
 §5.3, especially Proposition 5.3.17.
 -/
 
@@ -50,7 +51,7 @@ namespace TauCeti.Iwasawa
 
 variable (p : ℕ) (O M : Type*) [CommRing O] [AddCommGroup M] [Module O⟦X⟧ M]
 
-/-- The elements killed by some cyclotomic element `(1 + X) ^ (p ^ n) - 1`. -/
+/-- The elements killed by some cyclotomic element $`(1 + X)^{p^n} - 1`. -/
 def deltaSubmodule : Submodule O⟦X⟧ M :=
   ⨆ n : ℕ, torsionBy O⟦X⟧ M ((1 + X) ^ p ^ n - 1)
 
@@ -113,8 +114,8 @@ theorem deltaSubmodule_eq_bot [NeZero p] [IsDomain O] [Module.IsTorsionFree O⟦
     simpa using (Polynomial.coe_injective O).ne h
   exact (smul_eq_zero_iff_right hne).mp hn
 
-/-- Over a complete noetherian coefficient ring, the delta submodule of a finite power-series
-module is finite over the coefficients, whenever `p` is prime and lies in the completeness ideal. -/
+/-- Over a complete noetherian coefficient ring, the delta submodule of a finite power-series module
+is finite over the coefficients, whenever {lean}`p` is prime and lies in the completeness ideal. -/
 theorem finite_deltaSubmodule [Fact p.Prime] [IsNoetherianRing O]
     [Module O M] [IsScalarTower O O⟦X⟧ M] [Module.Finite O⟦X⟧ M]
     {I : Ideal O} [IsAdicComplete I O] (hp : (p : O) ∈ I) :
@@ -191,7 +192,7 @@ namespace TauCeti.Iwasawa
 
 section Transport
 
-/-- A linear map with finite kernel reflects the finiteness of `a • deltaSubmodule p O _`. -/
+/-- A linear map with finite kernel reflects the finiteness of $`a \cdot M_{\delta}`. -/
 theorem finite_smul_deltaSubmodule_of_finite_ker {p : ℕ} {O M N : Type*} [CommRing O]
     [AddCommGroup M] [Module O⟦X⟧ M] [AddCommGroup N] [Module O⟦X⟧ N] {f : M →ₗ[O⟦X⟧] N}
     (hker : Finite (LinearMap.ker f)) (a : O⟦X⟧)
@@ -210,7 +211,7 @@ theorem finite_smul_deltaSubmodule_of_finite_ker {p : ℕ} {O M N : Type*} [Comm
   exact (LinearMap.exact_subtype_ker_map g).finite
 
 /-- A surjective linear map with finite kernel preserves the finiteness of
-`a • deltaSubmodule p O _`. -/
+$`a \cdot M_{\delta}`. -/
 private theorem finite_smul_deltaSubmodule_of_surjective_of_finite_ker {p : ℕ} {O M P : Type*}
     [CommRing O] [AddCommGroup M] [Module O⟦X⟧ M] [AddCommGroup P] [Module O⟦X⟧ P]
     {g : M →ₗ[O⟦X⟧] P} (hg : Function.Surjective g) (hker : Finite (LinearMap.ker g)) (a : O⟦X⟧)
@@ -268,8 +269,8 @@ private theorem finite_smul_deltaSubmodule_of_surjective_of_finite_ker {p : ℕ}
   rw [Fintype.card_fin, Fintype.card_prod] at hcard
   omega
 
-/-- Passage from a submodule `I` of finite index in `N` preserves the finiteness of
-`a • deltaSubmodule p O _`. -/
+/-- Passage from a submodule {lean}`I` of finite index in {lean}`N` preserves the finiteness of
+$`a \cdot M_{\delta}`. -/
 private theorem finite_smul_deltaSubmodule_of_finite_quotient {p : ℕ} {O N : Type*} [CommRing O]
     [AddCommGroup N] [Module O⟦X⟧ N] (I : Submodule O⟦X⟧ N) (hcoker : Finite (N ⧸ I)) (a : O⟦X⟧)
     (hI : Finite ↥(a • deltaSubmodule p O I)) :
@@ -280,7 +281,7 @@ private theorem finite_smul_deltaSubmodule_of_finite_quotient {p : ℕ} {O N : T
   exact Submodule.finite_pointwise_smul_of_finite_quotient hcoker hmap
 
 /-- A linear map with finite kernel and finite cokernel preserves and reflects the finiteness of
-`a • deltaSubmodule p O _`. -/
+$`a \cdot M_{\delta}`. -/
 theorem finite_smul_deltaSubmodule_iff_of_finite_ker_of_finite_coker {p : ℕ} {O M N : Type*}
     [CommRing O] [AddCommGroup M] [Module O⟦X⟧ M] [AddCommGroup N] [Module O⟦X⟧ N]
     {f : M →ₗ[O⟦X⟧] N} (hker : Finite (LinearMap.ker f))
@@ -293,8 +294,9 @@ theorem finite_smul_deltaSubmodule_iff_of_finite_ker_of_finite_coker {p : ℕ} {
   exact finite_smul_deltaSubmodule_of_finite_quotient (LinearMap.range f) hcoker a
     (finite_smul_deltaSubmodule_of_surjective_of_finite_ker f.surjective_rangeRestrict hker' a hM)
 
-/-- Over a local Noetherian coefficient ring `O` with finite residue field such that `O⟦X⟧` has
-Krull dimension `2`, a pseudo-isomorphism preserves the finiteness of `a • deltaSubmodule p O _`. -/
+/-- Over a local Noetherian coefficient ring {lean}`O` with finite residue field such that
+{lean}`O⟦X⟧` has Krull dimension $`2`, a pseudo-isomorphism preserves the finiteness of
+$`a \cdot M_{\delta}`. -/
 theorem IsPseudoIsomorphism.finite_smul_deltaSubmodule_iff {p : ℕ} {O M N : Type*} [CommRing O]
     [IsLocalRing O] [IsNoetherianRing O] [Finite (IsLocalRing.ResidueField O)]
     (hdim : ringKrullDim O⟦X⟧ = 2) [AddCommGroup M] [Module O⟦X⟧ M] [AddCommGroup N]
@@ -305,7 +307,7 @@ theorem IsPseudoIsomorphism.finite_smul_deltaSubmodule_iff {p : ℕ} {O M N : Ty
 
 end Transport
 
-/-- The cyclotomic delta submodule of a vertical block `O⟦X⟧ ⧸ (ϖ ^ m)` vanishes. -/
+/-- The cyclotomic delta submodule of a vertical block $`O[\![X]\!] / (\varpi^m)` vanishes. -/
 theorem deltaSubmodule_quotient_span_C_pow_eq_bot {p : ℕ} [NeZero p] {O : Type*} [CommRing O]
     [IsDomain O] [IsLocalRing O] {ϖ : O} (hϖ : Prime ϖ) (m : ℕ) :
     deltaSubmodule p O (O⟦X⟧ ⧸ Ideal.span {C (ϖ ^ m)}) = ⊥ := by

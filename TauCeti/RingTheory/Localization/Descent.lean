@@ -7,14 +7,18 @@ module
 
 public import Mathlib.RingTheory.EssentialFiniteness
 public import Mathlib.RingTheory.Localization.Away.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equality of algebra maps after shrinking a localization
 
-For an essentially finite-type `R`-algebra `A`, two maps `A →ₐ[R] B` that agree after inverting
-a submonoid of `R` already agree after inverting one element of that submonoid. In particular,
-equality over a prime localization spreads to a principal neighbourhood of that prime. This is
-the uniqueness input for spreading morphisms of affine schemes from a local scheme.
+For an essentially finite-type $`R`-algebra $`A`, two {name}`AlgHom`s $`A \to B` over $`R` that
+agree after inverting a submonoid of $`R` already agree after inverting one element of that
+submonoid. In particular, equality over a prime localization spreads to a principal
+neighbourhood of that prime. This is the uniqueness input for spreading morphisms of affine
+schemes from a local scheme.
 
 No Noetherianity, reducedness, or finiteness hypothesis on the target algebra is needed.
 Essential finite type suffices because maps out of a localization are determined by their
@@ -22,19 +26,21 @@ restriction to a finite-type subalgebra.
 
 ## Main results
 
-* `AlgHom.comp_eq_iff_exists_localizationAway`: equality after localization is equivalent to
-equality after one principal localization.
+* {forward}`AlgHom.comp_eq_iff_exists_localizationAway`: equality after localization is equivalent
+  to equality after one principal localization.
 
-Taking the submonoid to be `p.primeCompl` gives the prime-localization form, with the principal
-neighbourhood specified by an element outside `p`.
+Taking the submonoid to be {name (scope := "Mathlib.RingTheory.Ideal.Prime")}`Ideal.primeCompl` of
+$`p` gives the prime-localization form, with the principal neighbourhood specified by an element
+outside $`p`.
 
 ## References
 
 * The Stacks Project, Lemma 10.127.8 (05N9), the eventual-equality assertion for maps from a
 finite-type algebra; and Lemma 32.20.3 (0BQ5), uniqueness after shrinking.
-* Mathlib's `Algebra.EssFiniteType.algHom_ext` supplies the finite set of essential generators.
-The result is the principal-localization form of the eventual-equality argument in
-`RingHom.EssFiniteType.exists_comp_map_eq_of_isColimit`, without categorical colimit data.
+* Mathlib's {name}`Algebra.EssFiniteType.algHom_ext` supplies the finite set of essential
+  generators. The result is the principal-localization form of the eventual-equality argument in
+  {name (scope := "Mathlib.Algebra.Category.Ring.FinitePresentation")}`RingHom.EssFiniteType.exists_comp_map_eq_of_isColimit`,
+  without categorical colimit data.
 -/
 
 public section
@@ -46,7 +52,7 @@ variable {R A B L : Type*} [CommRing R] [CommRing A] [CommRing B] [CommRing L]
 
 /-- Two maps from an essentially finite-type algebra agree after inverting a submonoid of the
 base exactly when they agree after inverting one element of that submonoid. The localization
-`L` may be any model of the localization of `B` at the image of the submonoid. -/
+{lean}`L` may be any model of the localization of {lean}`B` at the image of the submonoid. -/
 theorem comp_eq_iff_exists_localizationAway [Algebra.EssFiniteType R A]
     (f g : A →ₐ[R] B) (M : Submonoid R)
     [IsLocalization (Algebra.algebraMapSubmonoid B M) L] :

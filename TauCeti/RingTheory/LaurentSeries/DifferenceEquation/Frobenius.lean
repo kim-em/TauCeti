@@ -9,16 +9,18 @@ public import TauCeti.RingTheory.LaurentSeries.CoefficientFrobenius
 import TauCeti.FieldTheory.IsAlgClosed.Frobenius
 import TauCeti.RingTheory.LaurentSeries.DifferenceEquation.Basic
 
+set_option doc.verso true
+
 /-!
 # Difference equations for coefficient Frobenius on Laurent series
 
-Dividing the multipliers by their common power of `X` reduces solvability to a residue
-polynomial. Over an algebraically closed field `k`, this makes every nonzero scalar
-twisted polynomial in positive coefficient Frobenius surjective on `k((X))`.
+Dividing the multipliers by their common power of $`X` reduces solvability to a residue
+polynomial. Over an algebraically closed field $`k`, this makes every nonzero scalar
+twisted polynomial in positive coefficient Frobenius surjective on $`k((X))`.
 
 ## References
 
-* K. S. Kedlaya, *A p-adic local monodromy theorem*, Ann. of Math. 160 (2004),
+* K. S. Kedlaya, _A p-adic local monodromy theorem_, Ann. of Math. 160 (2004),
   Proposition 3.17, for the use of reduction to a polynomial over the residue field.
 -/
 
@@ -32,7 +34,7 @@ namespace TauCeti.LaurentSeries
 variable {p : ℕ} {k : Type*} [Field k] [Fact p.Prime] [CharP k p] [IsAlgClosed k]
 
 /-- A nonzero scalar twisted polynomial in positive coefficient Frobenius is surjective on
-Laurent series over an algebraically closed field. Each index in `s` denotes an iterate
+Laurent series over an algebraically closed field. Each index in {lean}`s` denotes an iterate
 of the same coefficient automorphism. -/
 theorem surjective_sum_mul_coefficientFrobenius {f : ℕ} (hf : 0 < f) {s : Finset ℕ}
     (a : ℕ → k⸨X⸩) (ha : ∃ i ∈ s, a i ≠ 0) :

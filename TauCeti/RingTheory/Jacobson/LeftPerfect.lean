@@ -8,49 +8,56 @@ module
 public import TauCeti.RingTheory.Idempotents.Semiperfect
 public import TauCeti.RingTheory.Jacobson.Semilocal
 public import TauCeti.RingTheory.Jacobson.TNilpotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Left perfect rings
 
-A ring `A` is **left perfect** (`TauCeti.IsLeftPerfectRing A`) when it is semilocal, that is when
-`A ⧸ Ring.jacobson A` is a semisimple ring, and its Jacobson radical is left T-nilpotent: every
-sequence `a₀, a₁, …` of elements of the radical has a vanishing product `a₀ ⋯ aₙ₋₁`
-(`TauCeti.IsLeftTNilpotent`). By Bass's Theorem P these are exactly the rings over which every left
-module has a projective cover. A ring `A` is *right perfect* when `Aᵐᵒᵖ` is left perfect.
+A ring $`A` is *left perfect* ({forward}`TauCeti.IsLeftPerfectRing` $`A`) when it is semilocal, that
+is when $`A / \operatorname{jacobson}(A)` is a semisimple ring, and its Jacobson radical is left
+T-nilpotent: every sequence $`a_0, a_1, \ldots` of elements of the radical has a vanishing product
+$`a_0 \cdots a_{n-1}` ({name}`TauCeti.IsLeftTNilpotent`). By Bass's Theorem P these are exactly the
+rings over which every left module has a projective cover. A ring $`A` is _right perfect_ when
+$`A^{mop}` is left perfect.
 
-A left perfect ring is the one-object case of a left perfect preadditive category: `A` is left
-perfect exactly when `SingleObj Aᵐᵒᵖ` is (`TauCeti.isLeftPerfectCategory_singleObj_iff`). Some
-properties of left perfect rings, for instance that semiprimary rings are left perfect
-(`TauCeti.IsLeftPerfectRing.of_isSemiprimaryRing`), are deduced from the categorical statements in
-`TauCeti.CategoryTheory.Preadditive.LeftPerfect`; semiperfectness and transfer along surjections
-and to finite products are proved directly here.
+A left perfect ring is the one-object case of a left perfect preadditive category: $`A` is left
+perfect exactly when $`\operatorname{SingleObj}(A^{\mathrm{op}})` is
+({name (scope := "TauCeti.CategoryTheory.Preadditive.LeftPerfect")}`TauCeti.isLeftPerfectCategory_singleObj_iff`).
+Some properties of left perfect rings, for instance that semiprimary rings are left perfect
+({name (scope := "TauCeti.CategoryTheory.Preadditive.LeftPerfect")}`TauCeti.IsLeftPerfectRing.of_isSemiprimaryRing`),
+are deduced from the categorical statements in
+{module -checked}`TauCeti.CategoryTheory.Preadditive.LeftPerfect`; semiperfectness and transfer
+along surjections and to finite products are proved directly here.
 
 Left T-nilpotence makes every element of the radical nilpotent, so idempotents lift modulo the
 radical and a left perfect ring is semiperfect. Left perfectness passes to surjective images: the
 radical of a surjective image of a semilocal ring is the image of the radical
-(`RingHom.map_jacobson_of_surjective`), so a sequence in the radical of the image lifts to a
+({name}`RingHom.map_jacobson_of_surjective`), so a sequence in the radical of the image lifts to a
 sequence in the radical of the source. A finite product of left perfect rings is semiperfect,
 hence semilocal, and the components of a sequence in its radical lie in the radicals of the
 factors, so T-nilpotence holds in each component and therefore in the product.
 
 ## Main definitions
 
-* `TauCeti.IsLeftPerfectRing A`: `A` is semilocal and its Jacobson radical is left T-nilpotent.
+* {forward}`TauCeti.IsLeftPerfectRing` $`A`: $`A` is semilocal and its Jacobson radical is left
+  T-nilpotent.
 
 ## Main results
 
-* `TauCeti.IsLeftPerfectRing.isSemiperfectRing`: a left perfect ring is semiperfect.
-* `RingHom.isLeftPerfectRing_of_surjective`: a surjective image of a left perfect ring is left
-  perfect.
-* `TauCeti.IsLeftPerfectRing.pi`: a finite product of left perfect rings is left perfect.
-* `RingEquiv.isLeftPerfectRing_iff`: left perfectness is invariant under ring isomorphism.
+* {forward}`TauCeti.IsLeftPerfectRing.isSemiperfectRing`: a left perfect ring is semiperfect.
+* {forward}`RingHom.isLeftPerfectRing_of_surjective`: a surjective image of a left perfect ring is
+  left perfect.
+* {forward}`TauCeti.IsLeftPerfectRing.pi`: a finite product of left perfect rings is left perfect.
+* {forward}`RingEquiv.isLeftPerfectRing_iff`: left perfectness is invariant under ring isomorphism.
 
 ## References
 
-* H. Bass, *Finitistic dimension and a homological generalization of semi-primary rings*,
+* H. Bass, _Finitistic dimension and a homological generalization of semi-primary rings_,
   Trans. Amer. Math. Soc. 95 (1960), 466–488, the definition of left T-nilpotence on p. 466 and
   Theorem P, (1) ⇔ (2).
-* T. Y. Lam, *A First Course in Noncommutative Rings*, 2nd ed., Graduate Texts in Mathematics 131,
+* T. Y. Lam, _A First Course in Noncommutative Rings_, 2nd ed., Graduate Texts in Mathematics 131,
   Springer, 2001, Definitions (23.13) and (23.18).
 -/
 
@@ -58,8 +65,8 @@ public section
 
 namespace TauCeti
 
-/-- A ring is **left perfect** if it is semilocal and its Jacobson radical is left T-nilpotent:
-every sequence `a₀, a₁, …` in the radical has a vanishing product `a₀ ⋯ aₙ₋₁`. -/
+/-- A ring is *left perfect* if it is semilocal and its Jacobson radical is left T-nilpotent:
+every sequence $`a_0, a_1, \ldots` in the radical has a vanishing product $`a_0 \cdots a_{n-1}`. -/
 class IsLeftPerfectRing (A : Type*) [Ring A] : Prop extends IsSemilocalRing A where
   /-- The Jacobson radical of a left perfect ring is left T-nilpotent. -/
   isLeftTNilpotent : IsLeftTNilpotent (Ring.jacobson A : Set A)
@@ -73,13 +80,13 @@ theorem isNilpotent_of_mem_jacobson [IsLeftPerfectRing A] {a : A} (ha : a ∈ Ri
     IsNilpotent a :=
   isLeftTNilpotent.isNilpotent ha
 
-/-- **A left perfect ring is semiperfect**: its radical is nil, so idempotents lift modulo it. -/
+/-- *A left perfect ring is semiperfect*: its radical is nil, so idempotents lift modulo it. -/
 instance isSemiperfectRing [IsLeftPerfectRing A] : IsSemiperfectRing A :=
   .of_forall_isNilpotent A fun _ ↦ isNilpotent_of_mem_jacobson
 
 end IsLeftPerfectRing
 
-/-- **A surjective image of a left perfect ring is left perfect.** -/
+/-- *A surjective image of a left perfect ring is left perfect.* -/
 theorem _root_.RingHom.isLeftPerfectRing_of_surjective [IsLeftPerfectRing A] (f : A →+* B)
     (hf : Function.Surjective f) : IsLeftPerfectRing B where
   toIsSemilocalRing := f.isSemilocalRing_of_surjective hf
@@ -94,7 +101,7 @@ theorem _root_.RingHom.isLeftPerfectRing_of_surjective [IsLeftPerfectRing A] (f 
     have hb' : b = f ∘ a := funext fun i ↦ (hab i).symm
     rw [hb', ← List.map_map, ← map_list_prod, hn, map_zero]
 
-/-- **A finite product of left perfect rings is left perfect.** -/
+/-- *A finite product of left perfect rings is left perfect.* -/
 instance IsLeftPerfectRing.pi {ι : Type*} [Finite ι] (L : ι → Type*) [∀ i, Ring (L i)]
     [∀ i, IsLeftPerfectRing (L i)] : IsLeftPerfectRing (∀ i, L i) where
   toIsSemilocalRing := inferInstance

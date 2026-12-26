@@ -11,45 +11,51 @@ public import TauCeti.RingTheory.KoszulComplex.Commuting
 
 import Mathlib.RingTheory.Regular.IsSMulRegular
 import TauCeti.Algebra.Homology.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Koszul complex of a commuting family as a cochain complex
 
-Let `D : ι → Module.End R M` be a pairwise commuting family of endomorphisms of a module `M`,
-indexed by a linearly ordered type `ι`. The Koszul cochains `Finset ι → M` and the Koszul
-differential `d = ∑ⱼ e_j ∧ D j` of `TauCeti.RingTheory.KoszulComplex.Commuting` assemble into a
-`ℤ`-indexed cochain complex of `R`-modules `K_M(D)` (`TauCeti.koszulCochainComplex`). Its term
-in degree `n` is the module of cochains supported on index sets of cardinality `n`
-(`TauCeti.koszulCochainsInt`), which is zero for `n < 0`; it does not depend on `D`. For
-`ι = Fin d` this is the complex in degrees `0, …, d` with `K^q = M ⊗ ⋀^q(R^d)`, written in the
-basis of exterior monomials `e_J`.
+Let $`D : \iota \to \operatorname{End}_R(M)` be a pairwise commuting family of endomorphisms of a
+module $`M`, indexed by a linearly ordered type $`\iota`. The Koszul cochains
+{forward_lean}`Finset ι → M` and the Koszul differential $`d = \sum_j e_j \wedge D(j)` of
+{module}`TauCeti.RingTheory.KoszulComplex.Commuting` assemble into a $`\mathbb{Z}`-indexed cochain
+complex of $`R`-modules $`K_M(D)` ({forward}`TauCeti.koszulCochainComplex`). Its term in degree $`n`
+is the module of cochains supported on index sets of cardinality $`n`
+({forward}`TauCeti.koszulCochainsInt`), which is zero for $`n < 0`; it does not depend on $`D`. For
+{forward_lean}`ι = Fin d` this is the complex in degrees $`0, \ldots, d` with
+$`K^q = M \otimes \bigwedge^q(R^d)`, written in the basis of exterior monomials $`e_J`.
 
-Indexing by all integers lets the Koszul complex be fed to constructions on `ℤ`-indexed cochain
-complexes, such as the principal décalage `CochainComplex.principalDecalage`.
+Indexing by all integers lets the Koszul complex be fed to constructions on $`\mathbb{Z}`-indexed
+cochain complexes, such as the principal décalage
+{name (scope := "TauCeti.Algebra.Homology.ModuleCat.Decalage.Basic")}`CochainComplex.principalDecalage`.
 
-By Cartan's formula `d ∘ ι_i + ι_i ∘ d = D i`, the Koszul contraction `ι_i` is a null-homotopy of
-`D i` acting on the coefficients. Consequently, if `E * D i = f • 1` for an endomorphism `E`
-commuting with every `D j`, then `f` annihilates the cohomology of `K_M(D)`
-(`TauCeti.smul_homology_koszulCochainComplex_eq_zero`); for scalars `D j = g j • 1` this says
-that every `g i` annihilates Koszul cohomology, and so does every multiple of `g i`.
+By Cartan's formula $`d \circ \iota_i + \iota_i \circ d = D i`, the Koszul contraction $`\iota_i` is
+a null-homotopy of $`D(i)` acting on the coefficients. Consequently, if $`E \cdot D(i) = f \cdot 1`
+for an endomorphism $`E` commuting with every $`D(j)`, then $`f` annihilates the cohomology of
+$`K_M(D)` ({forward}`TauCeti.smul_homology_koszulCochainComplex_eq_zero`); for scalars
+$`D j = g j \cdot 1` this says that every $`g(i)` annihilates Koszul cohomology, and so does every
+multiple of $`g(i)`.
 
 ## Main definitions
 
-* `TauCeti.koszulCochainsInt R ι M n`: the Koszul cochains of integer degree `n`.
-* `TauCeti.koszulCochainComplex D hD`: the Koszul complex `K_M(D)` of a commuting family.
+* {forward}`TauCeti.koszulCochainsInt` R ι M n: the Koszul cochains of integer degree $`n`.
+* {forward}`TauCeti.koszulCochainComplex` D hD: the Koszul complex $`K_M(D)` of a commuting family.
 
 ## Main results
 
-* `TauCeti.koszulCochainComplex_d_apply`: the differential of `K_M(D)` is the Koszul
+* {forward}`TauCeti.koszulCochainComplex_d_apply`: the differential of $`K_M(D)` is the Koszul
   differential.
-* `TauCeti.isSMulRegular_koszulCochainComplex_X`: if `f` is a nonzerodivisor on `M`, it is one on
-  every term of `K_M(D)`.
-* `TauCeti.smul_homology_koszulCochainComplex_eq_zero`: if `E * D i = f • 1` with `E` commuting
-  with the family, then `f` annihilates the cohomology of `K_M(D)`.
+* {forward}`TauCeti.isSMulRegular_koszulCochainComplex_X`: if $`f` is a nonzerodivisor on $`M`, it
+  is one on every term of $`K_M(D)`.
+* {forward}`TauCeti.smul_homology_koszulCochainComplex_eq_zero`: if $`E \cdot D(i) = f \cdot 1` with
+  $`E` commuting with the family, then $`f` annihilates the cohomology of $`K_M(D)`.
 
 ## References
 
-* B. Bhatt, M. Morrow and P. Scholze, *Integral `p`-adic Hodge theory*, Publ. Math. IHÉS 128
+* B. Bhatt, M. Morrow and P. Scholze, _Integral $`p`-adic Hodge theory_, Publ. Math. IHÉS 128
   (2018), arXiv:1602.03148, Definitions 7.1–7.2 and Lemma 7.5.
 -/
 
@@ -65,8 +71,9 @@ section Cochains
 
 variable (R ι M : Type*) [Semiring R] [AddCommGroup M] [Module R M]
 
-/-- The **Koszul cochains of integer degree `n`**: in a natural number degree `q` these are the
-Koszul cochains `koszulCochains R ι M q`, and in negative degrees there are none. -/
+/-- The *Koszul cochains of integer degree $`n`*: in a natural number degree $`q` these are the
+Koszul cochains $`\operatorname{koszulCochains}(R, \iota, M, q)`, and in negative degrees there are
+none. -/
 def koszulCochainsInt : ℤ → Submodule R (Finset ι → M)
   | (q : ℕ) => koszulCochains R ι M q
   | Int.negSucc _ => ⊥
@@ -143,13 +150,14 @@ section Complex
 variable {R : Type u} [Ring R] {ι : Type w} [LinearOrder ι] {M : Type v} [AddCommGroup M]
   [Module R M] (D : ι → Module.End R M) (hD : Pairwise fun i j ↦ Commute (D i) (D j))
 
-/-- The **Koszul complex `K_M(D)` of a commuting family of endomorphisms**, as a `ℤ`-indexed
-cochain complex of `R`-modules: in degree `n` the Koszul cochains supported on index sets of
-cardinality `n`, with the Koszul differential `d = ∑ⱼ e_j ∧ D j`.
+/-- The *Koszul complex $`K_M(D)` of a commuting family of endomorphisms*, as a
+$`\mathbb{Z}`-indexed cochain complex of {lean}`R`-modules: in degree $`n` the Koszul cochains
+supported on index sets of cardinality $`n`, with the Koszul differential
+$`d = \sum_j e_j \wedge D(j)`.
 
-The body is exposed so that the term of degree `n` is, definitionally, the submodule
-`koszulCochainsInt R ι M n`: consumers build and read cochains as its elements
-(`TauCeti.koszulCochainComplex_X`). -/
+The body is exposed so that the term of degree $`n` is, definitionally, the submodule
+{name}`koszulCochainsInt` R ι M n: consumers build and read cochains as its elements
+({forward}`TauCeti.koszulCochainComplex_X`). -/
 @[expose] noncomputable def koszulCochainComplex : CochainComplex (ModuleCat.{max w v} R) ℤ :=
   CochainComplex.of (fun n ↦ ModuleCat.of R (koszulCochainsInt R ι M n))
     (fun _ ↦ ModuleCat.ofHom ((koszulCochainDifferential D).restrict fun _ ↦
@@ -158,12 +166,13 @@ The body is exposed so that the term of degree `n` is, definitionally, the submo
       ext ω : 2
       exact Subtype.ext (koszulCochainDifferential_koszulCochainDifferential D hD ω.val))
 
-/-- The terms of `K_M(D)` are the integer-degree Koszul cochains; they do not depend on `D`. -/
+/-- The terms of $`K_M(D)` are the integer-degree Koszul cochains; they do not depend on {lean}`D`.
+-/
 theorem koszulCochainComplex_X (n : ℤ) :
     (koszulCochainComplex D hD).X n = ModuleCat.of R (koszulCochainsInt R ι M n) :=
   (rfl)
 
-/-- The differential of `K_M(D)` is the Koszul differential. -/
+/-- The differential of $`K_M(D)` is the Koszul differential. -/
 @[simp]
 theorem koszulCochainComplex_d_apply {i j : ℤ} (hij : i + 1 = j)
     (ω : (koszulCochainComplex D hD).X i) :
@@ -173,13 +182,14 @@ theorem koszulCochainComplex_d_apply {i j : ℤ} (hij : i + 1 = j)
   simp only [koszulCochainComplex, CochainComplex.of_d, ModuleCat.hom_ofHom]
   exact LinearMap.coe_restrict_apply _ _
 
-/-- The scalar action on a term of `K_M(D)` is the scalar action on the underlying cochains. -/
+/-- The scalar action on a term of $`K_M(D)` is the scalar action on the underlying cochains. -/
 @[simp]
 theorem koszulCochainComplex_X_smul_val (r : R) {n : ℤ} (ω : (koszulCochainComplex D hD).X n) :
     Subtype.val (r • ω) = r • Subtype.val ω :=
   rfl
 
-/-- If `f` is a nonzerodivisor on `M`, it is a nonzerodivisor on every term of `K_M(D)`. -/
+/-- If {lean}`f` is a nonzerodivisor on {lean}`M`, it is a nonzerodivisor on every term of
+$`K_M(D)`. -/
 theorem isSMulRegular_koszulCochainComplex_X {f : R} (hM : IsSMulRegular M f) (n : ℤ) :
     IsSMulRegular ((koszulCochainComplex D hD).X n) f :=
   IsSMulRegular.submodule _ f (IsSMulRegular.pi fun _ ↦ hM)
@@ -191,10 +201,10 @@ section Annihilator
 variable {R : Type u} [CommRing R] {ι : Type w} [LinearOrder ι] {M : Type v} [AddCommGroup M]
   [Module R M] (D : ι → Module.End R M) (hD : Pairwise fun i j ↦ Commute (D i) (D j))
 
-/-- **Koszul cohomology is annihilated by the factors of the family.** If `E * D i = f • 1` for
-an endomorphism `E` commuting with every `D j`, then `f` annihilates the cohomology of `K_M(D)`:
-the Koszul contraction `ι_i`, followed by `E` on the coefficients, is a null-homotopy of
-multiplication by `f`. -/
+/-- *Koszul cohomology is annihilated by the factors of the family.* If {lean}`E * D i = f • 1` for
+an endomorphism {lean}`E` commuting with every $`D(j)`, then {lean}`f` annihilates the cohomology of
+$`K_M(D)`: the Koszul contraction $`\iota_i`, followed by {lean}`E` on the coefficients, is a
+null-homotopy of multiplication by {lean}`f`. -/
 theorem smul_homology_koszulCochainComplex_eq_zero {f : R} (i : ι) (E : Module.End R M)
     (hE : ∀ j, Commute (D j) E) (hEf : E * D i = f • 1) {n : ℤ}
     (x : (koszulCochainComplex D hD).homology n) : f • x = 0 := by

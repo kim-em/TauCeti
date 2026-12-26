@@ -11,28 +11,33 @@ public import Mathlib.RingTheory.PowerSeries.Basic
 import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
 import Mathlib.RingTheory.PowerSeries.Ideal
 import TauCeti.RingTheory.PowerSeries.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Krull dimension of a power series ring
 
-For a Noetherian ring `R`, the variable `X` is a non-zero-divisor in the Jacobson radical of
-`R⟦X⟧` with quotient `R`, so the Krull dimension of the ring of formal power series is
+For a Noetherian ring $`R`, the variable $`X` is a non-zero-divisor in the Jacobson radical of
+$`R[\![X]\!]` with quotient $`R`, so the Krull dimension of the ring of formal power series is
 
-```text
+```
 dim R⟦X⟧ = dim R + 1.
 ```
 
-This is the power series analogue of Mathlib's `Polynomial.ringKrullDim_of_isNoetherianRing`.
-Adjoining the variables one at a time gives `dim R⟦X₁, …, Xₙ⟧ = dim R + n`, the analogue of
-`MvPolynomial.ringKrullDim_of_isNoetherianRing_of_finite`. Over a field, a power series ring in
-`n` variables therefore has dimension exactly `n`.
+This is the power series analogue of Mathlib's
+{name (scope := "Mathlib.RingTheory.KrullDimension.Polynomial")}`Polynomial.ringKrullDim_of_isNoetherianRing`.
+Adjoining the variables one at a time gives $`\dim R[\![X_1, \ldots, X_n]\!] = \dim R + n`, the
+analogue of
+{name (scope := "Mathlib.RingTheory.KrullDimension.Polynomial")}`MvPolynomial.ringKrullDim_of_isNoetherianRing_of_finite`.
+Over a field, a power series ring in $`n` variables therefore has dimension exactly $`n`.
 
 ## Main results
 
-* `PowerSeries.ringKrullDim_of_isNoetherianRing`: for a Noetherian ring `R`,
-  `dim R⟦X⟧ = dim R + 1`.
-* `TauCeti.MvPowerSeries.ringKrullDim_of_isNoetherianRing_of_finite`: for a Noetherian ring `R` and
-  finitely many variables, `dim R⟦X₁, …, Xₙ⟧ = dim R + n`.
+* {forward}`PowerSeries.ringKrullDim_of_isNoetherianRing`: for a Noetherian ring $`R`,
+  $`\dim R[\![X]\!] = \dim R + 1`.
+* {forward}`TauCeti.MvPowerSeries.ringKrullDim_of_isNoetherianRing_of_finite`: for a Noetherian ring
+  $`R` and finitely many variables, $`\dim R[\![X_1, \ldots, X_n]\!] = \dim R + n`.
 -/
 
 public section
@@ -41,8 +46,8 @@ namespace PowerSeries
 
 variable {R : Type*} [CommRing R]
 
-/-- **The dimension of a power series ring.** Over a Noetherian ring `R`, adjoining a formal power
-series variable raises the Krull dimension by exactly one. -/
+/-- *The dimension of a power series ring.* Over a Noetherian ring {lean}`R`, adjoining a formal
+power series variable raises the Krull dimension by exactly one. -/
 theorem ringKrullDim_of_isNoetherianRing [IsNoetherianRing R] :
     ringKrullDim R⟦X⟧ = ringKrullDim R + 1 := by
   -- `X` is a non-zero-divisor in the Jacobson radical, so it cuts the dimension down by one, and
@@ -63,11 +68,12 @@ open _root_.MvPowerSeries
 
 variable {R : Type*} [CommRing R]
 
-/-- **The dimension of a power series ring in finitely many variables.** Over a Noetherian ring
-`R`, `dim R⟦X₁, …, Xₙ⟧ = dim R + n`.
+/-- *The dimension of a power series ring in finitely many variables.* Over a Noetherian ring
+{lean}`R`, $`\dim R[\![X_1, \ldots, X_n]\!] = \dim R + n`.
 
-The proof is adapted from Mathlib's `MvPolynomial.ringKrullDim_of_isNoetherianRing_of_finite`, with
-`PowerSeries.ringKrullDim_of_isNoetherianRing` in place of its polynomial counterpart. -/
+The proof is adapted from Mathlib's
+{name (scope := "Mathlib.RingTheory.KrullDimension.Polynomial")}`MvPolynomial.ringKrullDim_of_isNoetherianRing_of_finite`,
+with {name}`PowerSeries.ringKrullDim_of_isNoetherianRing` in place of its polynomial counterpart. -/
 theorem ringKrullDim_of_isNoetherianRing_of_finite [IsNoetherianRing R] {σ : Type*} [Finite σ] :
     ringKrullDim (MvPowerSeries σ R) = ringKrullDim R + Nat.card σ := by
   induction σ using Finite.induction_empty_option with

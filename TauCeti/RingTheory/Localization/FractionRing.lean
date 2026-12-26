@@ -7,42 +7,46 @@ module
 
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.Localization.LocalizationLocalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fraction rings of a localization, the base ring, and fields
 
-Let `S` be the localization of `R` at a submonoid `M`, and let `T` receive compatible algebra maps
-from `R` and `S` (`IsScalarTower R S T`). This file compares total rings of fractions of `R` and
-of `S`, one direction per theorem, and records a criterion for when a field is the fraction field
-of a commutative ring via injectivity and field generation.
+Let $`S` be the localization of $`R` at a submonoid $`M`, and let $`T` receive compatible algebra
+maps from $`R` and $`S` ({name}`IsScalarTower` for $`R`, $`S`, $`T`). This file compares total rings
+of fractions of $`R` and of $`S`, one direction per theorem, and records a criterion for when a
+field is the fraction field of a commutative ring via injectivity and field generation.
 
 ## Main results
 
-* `TauCeti.IsFractionRing.iff_injective_and_closure_range`: a field is the fraction field of
-  a ring exactly when the algebra map is injective and its image generates the field.
-* `TauCeti.IsFractionRing.of_isLocalization_of_isFractionRing`: for commutative rings and
-  `M ≤ nonZeroDivisors R`, a total ring of fractions of `S` is one of `R`. The bound on `M` is a
-  hypothesis here. The proof uses that `R → S` is injective, which needs commutative rings: in a
-  commutative semiring a non-zero-divisor need not be cancellative, so localizing at
-  non-zero-divisors need not be injective. This reduces a statement about the fraction field of a
-  localization of a domain to the fraction field of the domain itself; the bound on `M` holds
-  whenever a domain is localized to a nontrivial ring
-  (`TauCeti.IsLocalization.le_nonZeroDivisors_of_nontrivial`, in
-  `TauCeti.RingTheory.Localization.Defs`).
-* `Submonoid.isFractionRing_of_isLocalization`: for commutative semirings and any `M`, a total
-  ring of fractions of `R` is one of `S`. It needs no bound on `M`: `M ≤ nonZeroDivisors R`
-  follows from the other hypotheses, since the elements of `M` become units in `T`. It
-  generalizes Mathlib's `IsFractionRing.isFractionRing_of_isLocalization`, which is stated for
-  commutative rings and takes that bound as a hypothesis.
-* `TauCeti.IsFractionRing.inv_mul_mem_bot_iff_dvd`: a fraction `s⁻¹ c` lies in the coefficient
-  ring exactly when `s ∣ c`, for nonzero `s`.
-* `TauCeti.IsFractionRing.surjective_smul_quotient_one`: a nonzero element of a domain acts
-  surjectively on the quotient `K/R` of its fraction field, by division on representatives.
+* {forward}`TauCeti.IsFractionRing.iff_injective_and_closure_range`: a field is the fraction field
+  of a ring exactly when the algebra map is injective and its image generates the field.
+* {forward}`TauCeti.IsFractionRing.of_isLocalization_of_isFractionRing`: for commutative rings and
+  $`M \le \operatorname{nonZeroDivisors}(R)`, a total ring of fractions of $`S` is one of $`R`. The
+  bound on $`M` is a hypothesis here. The proof uses that $`R \to S` is injective, which needs
+  commutative rings: in a commutative semiring a non-zero-divisor need not be cancellative, so
+  localizing at non-zero-divisors need not be injective. This reduces a statement about the fraction
+  field of a localization of a domain to the fraction field of the domain itself; the bound on $`M`
+  holds whenever a domain is localized to a nontrivial ring
+  ({name (scope := "TauCeti.RingTheory.Localization.Defs")}`TauCeti.IsLocalization.le_nonZeroDivisors_of_nontrivial`,
+  in {module -checked}`TauCeti.RingTheory.Localization.Defs`).
+* {forward}`Submonoid.isFractionRing_of_isLocalization`: for commutative semirings and any $`M`, a
+  total ring of fractions of $`R` is one of $`S`. It needs no bound on $`M`:
+  $`M \le \operatorname{nonZeroDivisors}(R)` follows from the other hypotheses, since the elements
+  of $`M` become units in $`T`. It generalizes Mathlib's
+  {name}`IsFractionRing.isFractionRing_of_isLocalization`, which is stated for commutative rings and
+  takes that bound as a hypothesis.
+* {forward}`TauCeti.IsFractionRing.inv_mul_mem_bot_iff_dvd`: a fraction $`s^{-1} c` lies in the
+  coefficient ring exactly when $`s \mid c`, for nonzero $`s`.
+* {forward}`TauCeti.IsFractionRing.surjective_smul_quotient_one`: a nonzero element of a domain acts
+  surjectively on the quotient $`K/R` of its fraction field, by division on representatives.
 
 The file also records how a ring isomorphism acts on fraction rings of quotients:
 
-* `RingEquiv.fractionRingQuotientComap`: a ring isomorphism `f : A ≃+* B` identifies the fraction
-  rings of `A ⧸ p.comap f` and `B ⧸ p`.
+* {forward}`RingEquiv.fractionRingQuotientComap`: a ring isomorphism $`f : A \simeq_{+*} B`
+  identifies the fraction rings of $`A / \operatorname{comap}(f, p)` and $`B / p`.
 -/
 
 public section
@@ -66,7 +70,7 @@ theorem iff_injective_and_closure_range (R F : Type*) [CommRing R] [Field F] [Al
     obtain ⟨_, ⟨a, rfl⟩, _, ⟨b, rfl⟩, hab⟩ := hz
     exact ⟨a, b, hab.symm⟩
 
-/-- For `s ≠ 0`, `s⁻¹ c` lies in `A` exactly when `s ∣ c`. -/
+/-- For $`s \ne 0`, $`s^{-1} c` lies in {lean}`A` exactly when $`s \mid c`. -/
 theorem inv_mul_mem_bot_iff_dvd {A K : Type*} [CommRing A] [Field K] [Algebra A K]
     [IsFractionRing A K] {s : A} (hs : algebraMap A K s ≠ 0) (c : A) :
     (algebraMap A K s)⁻¹ * algebraMap A K c ∈ (⊥ : Subalgebra A K) ↔ s ∣ c := by
@@ -82,8 +86,8 @@ theorem inv_mul_mem_bot_iff_dvd {A K : Type*} [CommRing A] [Field K] [Algebra A 
 variable {R : Type*} [CommRing R] (M : Submonoid R) (S T : Type*) [CommRing S] [CommRing T]
   [Algebra R S] [Algebra R T] [Algebra S T] [IsScalarTower R S T]
 
-/-- If `S` is the localization of `R` at a submonoid `M` of non-zero-divisors, then a total ring of
-fractions of `S` is a total ring of fractions of `R`. -/
+/-- If {lean}`S` is the localization of {lean}`R` at a submonoid {lean}`M` of non-zero-divisors,
+then a total ring of fractions of {lean}`S` is a total ring of fractions of {lean}`R`. -/
 theorem of_isLocalization_of_isFractionRing [IsLocalization M S] [IsFractionRing S T]
     (hM : M ≤ nonZeroDivisors R) : IsFractionRing R T := by
   -- `T` is the localization of `R` at the preimage of the non-zero-divisors of `S`, which are
@@ -94,8 +98,8 @@ theorem of_isLocalization_of_isFractionRing [IsLocalization M S] [IsFractionRing
   rwa [le_antisymm (comap_nonZeroDivisors_le_of_injective (IsLocalization.injective S hM))
     (IsLocalization.nonZeroDivisors_le_comap M S)] at this
 
-/-- A nonzero element `a` of `R` acts surjectively on the quotient `K/R` of a fraction field `K`
-of `R`: a representative `v` is the image of `v / a`. -/
+/-- A nonzero element {lean}`a` of {lean}`R` acts surjectively on the quotient $`K/R` of a fraction
+field {lean}`K` of {lean}`R`: a representative $`v` is the image of $`v / a`. -/
 theorem surjective_smul_quotient_one {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
     {a : R} (ha : a ≠ 0) :
     Function.Surjective fun x : K ⧸ (1 : Submodule R K) ↦ a • x := by
@@ -122,10 +126,11 @@ namespace Submonoid
 variable {R : Type*} [CommSemiring R] (M : Submonoid R) (S T : Type*) [CommSemiring S]
   [CommSemiring T] [Algebra R S] [Algebra R T] [Algebra S T] [IsScalarTower R S T]
 
-/-- If `S` is the localization of a commutative semiring `R` at a submonoid `M`, then a total ring
-of fractions `T` of `R` receiving a compatible map from `S` is a total ring of fractions of `S`.
-This is Mathlib's `IsFractionRing.isFractionRing_of_isLocalization` for commutative semirings,
-without its hypothesis `M ≤ nonZeroDivisors R`, which follows from the others. -/
+/-- If {lean}`S` is the localization of a commutative semiring {lean}`R` at a submonoid {lean}`M`,
+then a total ring of fractions {lean}`T` of {lean}`R` receiving a compatible map from {lean}`S` is a
+total ring of fractions of {lean}`S`. This is Mathlib's
+{name}`IsFractionRing.isFractionRing_of_isLocalization` for commutative semirings, without its
+hypothesis {lean}`M ≤ nonZeroDivisors R`, which follows from the others. -/
 theorem isFractionRing_of_isLocalization [IsLocalization M S] [IsFractionRing R T] :
     IsFractionRing S T := by
   -- `M` consists of non-zero-divisors, since its elements become units in `T`.
@@ -154,15 +159,15 @@ namespace RingEquiv
 
 variable {A B : Type*} [CommRing A] [CommRing B]
 
-/-- A ring isomorphism `f : A ≃+* B` identifies the fraction rings of `A ⧸ p.comap f` and
-`B ⧸ p`. -/
+/-- A ring isomorphism {lean}`f : A ≃+* B` identifies the fraction rings of
+$`A / \operatorname{comap}(f, p)` and $`B / p`. -/
 noncomputable def fractionRingQuotientComap (f : A ≃+* B) (p : Ideal B) :
     FractionRing (A ⧸ p.comap (f : A →+* B)) ≃+* FractionRing (B ⧸ p) :=
   IsFractionRing.ringEquivOfRingEquiv
     (Ideal.quotientEquiv (p.comap (f : A →+* B)) p f
       (Ideal.map_comap_of_surjective (f : A →+* B) f.surjective p).symm)
 
-/-- The identification of fraction rings reduces `f`. -/
+/-- The identification of fraction rings reduces {lean}`f`. -/
 @[simp]
 theorem fractionRingQuotientComap_algebraMap_mk (f : A ≃+* B) (p : Ideal B) (a : A) :
     f.fractionRingQuotientComap p (algebraMap _ _ (Ideal.Quotient.mk (p.comap (f : A →+* B)) a)) =

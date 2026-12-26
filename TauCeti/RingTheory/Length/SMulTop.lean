@@ -17,42 +17,47 @@ import TauCeti.LinearAlgebra.Quotient.Basic
 import TauCeti.RingTheory.Ideal.Operations
 import TauCeti.RingTheory.Ideal.Operations.Pi
 import TauCeti.RingTheory.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Lengths of the quotients `M ⧸ I • N`
+# Lengths of the quotients $`M / I \cdot N`
 
-For an ideal `I` of a ring `A` and a submodule `N` of an `A`-module `M`, this file records how
-the lengths of the quotients `M ⧸ I • N` behave: `M ⧸ I • N` is filtered by `N ⧸ I • N` and
-`M ⧸ N`, the length of `M ⧸ I • M` is invariant under linear equivalence, and it is additive over
-finite products, since there `I • ⊤` is the product of the `I • ⊤` of the factors
-(`Submodule.smul_top_eq_pi`). For `N = I ^ k • ⊤`, the quotient `M ⧸ I • N` is the truncation
-`M ⧸ I ^ (k + 1) M` of the `I`-adic filtration, and the first fact computes the length of the
-graded piece `I ^ k M ⧸ I ^ (k + 1) M` from the lengths of these truncations. Over the quotient
-ring, the base change `(A ⧸ I) ⊗[A] M` has the length of `M ⧸ I • M`; for `M` killed by `I` this is
-the length of `M` itself, which over a field `A ⧸ I` is its rank.
+For an ideal $`I` of a ring $`A` and a submodule $`N` of an $`A`-module $`M`, this file records how
+the lengths of the quotients $`M / I \cdot N` behave: $`M / I \cdot N` is filtered by
+$`N / I \cdot N` and $`M / N`, the length of $`M / I \cdot M` is invariant under linear equivalence,
+and it is additive over finite products, since there $`I \cdot \top` is the product of the
+$`I \cdot \top` of the factors ({name}`Submodule.smul_top_eq_pi`). For $`N = I^k \cdot \top`, the
+quotient $`M / I \cdot N` is the truncation $`M / I^{k + 1} M` of the $`I`-adic filtration, and the
+first fact computes the length of the graded piece $`I^k M / I^{k + 1} M` from the lengths of these
+truncations. Over the quotient ring, the base change $`(A / I) \otimes_{A} M` has the length of
+$`M / I \cdot M`; for $`M` killed by $`I` this is the length of $`M` itself, which over a field
+$`A / I` is its rank.
 
 ## Main results
 
-* `TauCeti.length_quotient_smul_eq_length_quotient_smul_top_add`: `M ⧸ I • N` is filtered by
-  `N ⧸ I • N` and `M ⧸ N`.
-* `TauCeti.length_quotient_smul_top_congr`: the length of `M ⧸ I • M` is a linear-equivalence
-  invariant.
-* `TauCeti.length_quotient_pi`: the length of `(∀ i, M i) ⧸ ∏ i, p i` is the sum of the lengths
-  of the `M i ⧸ p i`.
-* `TauCeti.length_pi_quotient_smul_top`: the length of `(∀ i, M i) ⧸ I • ⊤` is the sum of the
-  lengths of the `M i ⧸ I • ⊤`.
-* `Ideal.length_quotient_quotient_smul_top`: the quotient of `R ⧸ I` by `J • ⊤` has the length of
-  `R ⧸ (I ⊔ J)`.
-* `Ideal.length_quotient_pow_succ_smul_top`: the length of the next adic truncation is the sum of
-  the current truncation length and the graded-piece length.
-* `Ideal.isFiniteLength_smul_top_quotient_smul_top` and
-  `Ideal.isFiniteLength_quotient_pow_smul_top`: finite colength of `IM` implies finite length of
-  `(JM)/I(JM)` for finitely generated `J`, and finite colength of all powers of finitely generated
-  `I`.
-* `TauCeti.length_quotient_tensor`: the length of `(A ⧸ I) ⊗[A] M` over `A ⧸ I` is the length of
-  `M ⧸ I • M` over `A`.
-* `TauCeti.rankAtStalk_quotient_tensor_eq_length`: for a maximal ideal `I` and `M` killed by `I`,
-  the rank of `(A ⧸ I) ⊗[A] M` over the field `A ⧸ I` is the length of `M` over `A`.
+* {forward}`TauCeti.length_quotient_smul_eq_length_quotient_smul_top_add`: $`M / I \cdot N` is
+  filtered by $`N / I \cdot N` and $`M / N`.
+* {forward}`TauCeti.length_quotient_smul_top_congr`: the length of $`M / I \cdot M` is a
+  linear-equivalence invariant.
+* {forward}`TauCeti.length_quotient_pi`: the length of $`(\prod_i M_i) / \prod_i p_i` is the sum of
+  the lengths of the $`M i / p i`.
+* {forward}`TauCeti.length_pi_quotient_smul_top`: the length of $`(\prod_i M_i) / I \cdot \top` is
+  the sum of the lengths of the $`M i / I \cdot \top`.
+* {forward}`Ideal.length_quotient_quotient_smul_top`: the quotient of $`R / I` by $`J \cdot \top`
+  has the length of $`R / (I \sqcup J)`.
+* {forward}`Ideal.length_quotient_pow_succ_smul_top`: the length of the next adic truncation is the
+  sum of the current truncation length and the graded-piece length.
+* {forward}`Ideal.isFiniteLength_smul_top_quotient_smul_top` and
+  {forward}`Ideal.isFiniteLength_quotient_pow_smul_top`: finite colength of $`IM` implies finite
+  length of $`(JM)/I(JM)` for finitely generated $`J`, and finite colength of all powers of finitely
+  generated $`I`.
+* {forward}`TauCeti.length_quotient_tensor`: the length of $`(A / I) \otimes_{A} M` over $`A / I` is
+  the length of $`M / I \cdot M` over $`A`.
+* {forward}`TauCeti.rankAtStalk_quotient_tensor_eq_length`: for a maximal ideal $`I` and $`M` killed
+  by $`I`, the rank of $`(A / I) \otimes_{A} M` over the field $`A / I` is the length of $`M` over
+  $`A`.
 -/
 
 public section
@@ -63,15 +68,15 @@ section Ring
 
 variable {A M : Type*} [Ring A] [AddCommGroup M] [Module A M]
 
-/-- For an ideal `I` and a submodule `N`, the quotient `M ⧸ I • N` is filtered by `N ⧸ I • N` and
-`M ⧸ N`. -/
+/-- For an ideal {lean}`I` and a submodule {lean}`N`, the quotient $`M / I \cdot N` is filtered by
+$`N / I \cdot N` and $`M / N`. -/
 theorem length_quotient_smul_eq_length_quotient_smul_top_add (I : Ideal A) (N : Submodule A M) :
     Module.length A (M ⧸ I • N) =
       Module.length A (↥N ⧸ I • (⊤ : Submodule A N)) + Module.length A (M ⧸ N) := by
   rw [length_quotient_eq_length_quotient_comap_subtype_add Submodule.smul_le_right,
     Submodule.comap_subtype_smul]
 
-/-- The length of `M ⧸ I • M` is a linear-equivalence invariant. -/
+/-- The length of $`M / I \cdot M` is a linear-equivalence invariant. -/
 theorem length_quotient_smul_top_congr {N : Type*} [AddCommGroup N] [Module A N] (e : M ≃ₗ[A] N)
     (I : Ideal A) :
     Module.length A (M ⧸ I • (⊤ : Submodule A M)) =
@@ -89,8 +94,8 @@ theorem length_quotient_pi {A : Type*} [CommRing A] {ι : Type*} [Fintype ι] {M
   classical
   rw [(Submodule.quotientPi p).length_eq, Module.length_pi_of_fintype]
 
-/-- Over a finite product, the length of the quotient by `I • ⊤` is the sum of the lengths of the
-quotients of the factors by `I • ⊤`. -/
+/-- Over a finite product, the length of the quotient by $`I \cdot \top` is the sum of the lengths
+of the quotients of the factors by $`I \cdot \top`. -/
 theorem length_pi_quotient_smul_top {A : Type*} [CommRing A] {ι : Type*} [Fintype ι] {M : ι → Type*}
     [∀ i, AddCommGroup (M i)] [∀ i, Module A (M i)] (I : Ideal A) :
     Module.length A ((∀ i, M i) ⧸ I • (⊤ : Submodule A (∀ i, M i))) =
@@ -105,13 +110,14 @@ open scoped TensorProduct
 variable {A : Type*} [CommRing A] (I : Ideal A) {M : Type*} [AddCommGroup M] [Module A M]
 
 variable (M) in
-/-- The base change `(A ⧸ I) ⊗[A] M` has the same length over `A ⧸ I` as `M ⧸ I • M` over `A`. -/
+/-- The base change $`(A / I) \otimes_{A} M` has the same length over $`A / I` as $`M / I \cdot M`
+over {lean}`A`. -/
 theorem length_quotient_tensor :
     Module.length (A ⧸ I) ((A ⧸ I) ⊗[A] M) = Module.length A (M ⧸ I • (⊤ : Submodule A M)) := by
   rw [← Module.length_eq_of_surjective (S := A) Ideal.Quotient.mk_surjective,
     (TensorProduct.quotTensorEquivQuotSMul M I).length_eq]
 
-/-- The base change to `A ⧸ I` of a module of finite length is finite over `A ⧸ I`. -/
+/-- The base change to $`A / I` of a module of finite length is finite over $`A / I`. -/
 theorem finite_quotient_tensor_of_length_ne_top (hM : Module.length A M ≠ ⊤) :
     Module.Finite (A ⧸ I) ((A ⧸ I) ⊗[A] M) := by
   have h : Module.length (A ⧸ I) ((A ⧸ I) ⊗[A] M) ≠ ⊤ := by
@@ -120,8 +126,9 @@ theorem finite_quotient_tensor_of_length_ne_top (hM : Module.length A M ≠ ⊤)
   have := (isFiniteLength_iff_isNoetherian_isArtinian.1 (Module.length_ne_top_iff.1 h)).1
   infer_instance
 
-/-- For a maximal ideal `I` and a module `M` killed by `I`, the base change `(A ⧸ I) ⊗[A] M`, a
-vector space over the field `A ⧸ I`, has rank the length of `M` over `A` at the unique prime. -/
+/-- For a maximal ideal {lean}`I` and a module {lean}`M` killed by {lean}`I`, the base change
+$`(A / I) \otimes_{A} M`, a vector space over the field $`A / I`, has rank the length of {lean}`M`
+over {lean}`A` at the unique prime. -/
 theorem rankAtStalk_quotient_tensor_eq_length [I.IsMaximal] (hM : I • (⊤ : Submodule A M) = ⊥)
     [Module.Finite (A ⧸ I) ((A ⧸ I) ⊗[A] M)] (𝔭 : PrimeSpectrum (A ⧸ I)) :
     (Module.rankAtStalk (R := A ⧸ I) ((A ⧸ I) ⊗[A] M) 𝔭 : ℕ∞) = Module.length A M := by
@@ -150,8 +157,8 @@ namespace Ideal
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- For ideals `I` and `J`, the quotient of `R ⧸ I` by `J` times itself is `R ⧸ (I ⊔ J)`, so the two
-have the same length. -/
+/-- For ideals {lean}`I` and {lean}`J`, the quotient of $`R / I` by {lean}`J` times itself is
+$`R / (I \sqcup J)`, so the two have the same length. -/
 theorem length_quotient_quotient_smul_top (I J : Ideal R) :
     Module.length R ((R ⧸ I) ⧸ (J • ⊤ : Submodule R (R ⧸ I))) = Module.length R (R ⧸ I ⊔ J) := by
   -- `J` times `R ⧸ I` is the image of `J`.
@@ -161,8 +168,8 @@ theorem length_quotient_quotient_smul_top (I J : Ideal R) :
   rw [(Submodule.quotEquivOfEq _ _ hmap).length_eq,
     (Submodule.quotientQuotientEquivQuotientSup I J).length_eq]
 
-/-- If `M / IM` has finite length and `J` is finitely generated, then `JM / I(JM)` has finite
-length. In particular this applies to `J = I ^ n` when `I` is finitely generated. -/
+/-- If $`M / IM` has finite length and {lean}`J` is finitely generated, then $`JM / I(JM)` has
+finite length. In particular this applies to $`J = I^n` when {lean}`I` is finitely generated. -/
 theorem isFiniteLength_smul_top_quotient_smul_top (I : Ideal R) {J : Ideal R} (hJ : J.FG)
     (hM : IsFiniteLength R (M ⧸ (I • (⊤ : Submodule R M)))) :
     IsFiniteLength R (↥(J • (⊤ : Submodule R M)) ⧸
@@ -188,8 +195,8 @@ theorem isFiniteLength_smul_top_quotient_smul_top (I : Ideal R) {J : Ideal R} (h
   exact hfin.of_surjective (Submodule.mapQ_surjective _ _ g
     (Submodule.smul_top_le_comap_smul_top I g) hf)
 
-/-- The length of `M / I ^ (n + 1) M` is the length of the degree-`n` adic graded piece plus
-that of `M / I ^ n M`, also when these lengths are infinite. -/
+/-- The length of $`M / I^{n + 1} M` is the length of the degree-{lean}`n` adic graded piece plus
+that of $`M / I^n M`, also when these lengths are infinite. -/
 theorem length_quotient_pow_succ_smul_top (I : Ideal R) (n : ℕ) :
     Module.length R (M ⧸ (I ^ (n + 1) • (⊤ : Submodule R M))) =
       Module.length R (↥(I ^ n • (⊤ : Submodule R M)) ⧸
@@ -197,8 +204,8 @@ theorem length_quotient_pow_succ_smul_top (I : Ideal R) (n : ℕ) :
       Module.length R (M ⧸ (I ^ n • (⊤ : Submodule R M))) := by
   rw [pow_succ', Submodule.mul_smul, TauCeti.length_quotient_smul_eq_length_quotient_smul_top_add]
 
-/-- If `I` is finitely generated and `M / IM` has finite length, then `M / I ^ n M` has finite
-length for every `n`. No finiteness assumption on `M` or on the ring is required. -/
+/-- If {lean}`I` is finitely generated and $`M / IM` has finite length, then $`M / I^n M` has finite
+length for every {lean}`n`. No finiteness assumption on {lean}`M` or on the ring is required. -/
 theorem isFiniteLength_quotient_pow_smul_top (I : Ideal R) (hI : I.FG)
     (hM : IsFiniteLength R (M ⧸ (I • (⊤ : Submodule R M)))) (n : ℕ) :
     IsFiniteLength R (M ⧸ (I ^ n • (⊤ : Submodule R M))) := by

@@ -10,24 +10,32 @@ public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 public import TauCeti.RingTheory.LocalRing.FixedPoints.Basic
 import Mathlib.RingTheory.Invariant.Basic
 import TauCeti.RingTheory.LocalRing.RingHom.Subalgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residue-field separability for fixed-point subalgebras of local rings
 
-Separability of `ResidueField B / ResidueField A` along a local homomorphism `A → B` descends to
-`ResidueField B / ResidueField B^G` (`isSeparable_residueField_fixedPoints_subalgebra`) and
-`ResidueField B^H / ResidueField B^G` (`isSeparable_residueField_fixedPoints_subalgebra_of_le`).
-When `G` is finite, `ResidueField B / ResidueField B^G` is integral
-(`isIntegral_residueField_fixedPoints_subalgebra`), and when `ResidueField B` also has
-characteristic zero it is automatically separable
-(`isSeparable_residueField_fixedPoints_subalgebra_of_charZero`).
+Separability of $`\operatorname{ResidueField}(B) / \operatorname{ResidueField}(A)` along a local
+homomorphism $`A \to B` descends to
+$`\operatorname{ResidueField}(B) / \operatorname{ResidueField}(B^G)`
+({forward (full := TauCeti.isSeparable_residueField_fixedPoints_subalgebra)}`isSeparable_residueField_fixedPoints_subalgebra`)
+and $`\operatorname{ResidueField}(B^H) / \operatorname{ResidueField}(B^G)`
+({forward (full := TauCeti.isSeparable_residueField_fixedPoints_subalgebra_of_le)}`isSeparable_residueField_fixedPoints_subalgebra_of_le`).
+When $`G` is finite, $`\operatorname{ResidueField}(B) / \operatorname{ResidueField}(B^G)` is
+integral
+({forward (full := TauCeti.isIntegral_residueField_fixedPoints_subalgebra)}`isIntegral_residueField_fixedPoints_subalgebra`),
+and when {name}`IsLocalRing.ResidueField` of $`B` also has characteristic zero it is automatically
+separable
+({forward (full := TauCeti.isSeparable_residueField_fixedPoints_subalgebra_of_charZero)}`isSeparable_residueField_fixedPoints_subalgebra_of_charZero`).
 -/
 
 public section
 namespace TauCeti
 
-/-- If a local homomorphism `A → B` has separable residue extension and `G` acts on `B` over `A`,
-then the residue extension of `B^G → B` is separable. -/
+/-- If a local homomorphism $`A \to B` has separable residue extension and {lean}`G` acts on
+{lean}`B` over {lean}`A`, then the residue extension of $`B^G \to B` is separable. -/
 theorem isSeparable_residueField_fixedPoints_subalgebra (A B G : Type*) [CommRing A]
     [IsLocalRing A] [CommRing B] [IsLocalRing B] [Algebra A B] [IsLocalHom (algebraMap A B)]
     [Monoid G] [MulSemiringAction G B] [SMulCommClass G A B]
@@ -37,9 +45,9 @@ theorem isSeparable_residueField_fixedPoints_subalgebra (A B G : Type*) [CommRin
   Algebra.isSeparable_tower_top_of_isSeparable (IsLocalRing.ResidueField A)
     (IsLocalRing.ResidueField (FixedPoints.subalgebra A B G)) (IsLocalRing.ResidueField B)
 
-/-- If a local homomorphism `A → B` has separable residue extension and `G` acts on `B` over `A`,
-then for any submonoid-like subobject `H` of `G` the residue extension of `B^G → B^H` is
-separable. -/
+/-- If a local homomorphism $`A \to B` has separable residue extension and {lean}`G` acts on
+{lean}`B` over {lean}`A`, then for any submonoid-like subobject {lean}`H` of {lean}`G` the residue
+extension of $`B^G \to B^H` is separable. -/
 theorem isSeparable_residueField_fixedPoints_subalgebra_of_le (A B : Type*) {G S : Type*}
     [CommRing A] [IsLocalRing A] [CommRing B] [IsLocalRing B] [Algebra A B]
     [IsLocalHom (algebraMap A B)] [Monoid G] [MulSemiringAction G B] [SMulCommClass G A B]
@@ -57,8 +65,9 @@ theorem isSeparable_residueField_fixedPoints_subalgebra_of_le (A B : Type*) {G S
     (IsLocalRing.ResidueField (FixedPoints.subalgebra A B G))
     (IsLocalRing.ResidueField (FixedPoints.subalgebra A B H)) (IsLocalRing.ResidueField B)
 
-/-- If a finite group `G` acts on a local ring `B` over `A`, then `ResidueField B` is integral
-over `ResidueField (B^G)`. -/
+/-- If a finite group {lean}`G` acts on a local ring {lean}`B` over {lean}`A`, then
+{name}`IsLocalRing.ResidueField` of $`B` is integral over {name}`IsLocalRing.ResidueField` of
+$`B^G`. -/
 theorem isIntegral_residueField_fixedPoints_subalgebra (A B G : Type*)
     [CommRing A] [CommRing B] [IsLocalRing B] [Algebra A B] [Group G] [Finite G]
     [MulSemiringAction G B] [SMulCommClass G A B] :
@@ -76,8 +85,9 @@ theorem isIntegral_residueField_fixedPoints_subalgebra (A B G : Type*)
       IsLocalRing.ResidueField.algebraMap_eq]
   exact .tower_top R
 
-/-- If a finite group `G` acts on a local ring `B` over `A` and `ResidueField B` has
-characteristic zero, then the residue extension of `B^G → B` is separable. -/
+/-- If a finite group {lean}`G` acts on a local ring {lean}`B` over {lean}`A` and
+{name}`IsLocalRing.ResidueField` of $`B` has characteristic zero, then the residue extension of
+$`B^G \to B` is separable. -/
 theorem isSeparable_residueField_fixedPoints_subalgebra_of_charZero (A B G : Type*)
     [CommRing A] [CommRing B] [IsLocalRing B] [Algebra A B] [Group G] [Finite G]
     [MulSemiringAction G B] [SMulCommClass G A B] [CharZero (IsLocalRing.ResidueField B)] :

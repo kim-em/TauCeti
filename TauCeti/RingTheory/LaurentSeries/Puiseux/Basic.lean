@@ -10,58 +10,69 @@ public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 public import Mathlib.Order.Filter.AtTopBot.Archimedean
 public import TauCeti.RingTheory.LaurentSeries.Ramified
 import TauCeti.RingTheory.LaurentSeries.RatFunc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Puiseux series field
 
-For a field `K`, the field of Puiseux series over `K` is the subfield of the rational-exponent
-Hahn series field `HahnSeries ℚ K` consisting of the series whose exponents have a common
-denominator: for some `n > 0`, every exponent in the support is of the form `k / n` with `k ∈ ℤ`.
-Equivalently, it is the union of the ramified levels `K⸨t ^ (1 / n)⸩`, the images of the
-embeddings `LaurentSeries.ramifiedEmbedding K n : K⸨X⸩ → HahnSeries ℚ K`, which form a directed
-system under divisibility of `n`.
+For a field $`K`, the field of Puiseux series over $`K` is the subfield of the rational-exponent
+Hahn series field $`\operatorname{HahnSeries}(\mathbb{Q}, K)` consisting of the series whose
+exponents have a common denominator: for some $`n > 0`, every exponent in the support is of the form
+$`k / n` with $`k \in \mathbb{Z}`. Equivalently, it is the union of the ramified levels
+$`K(\!(t^{1/n})\!)`, the images of the embeddings
+$`\operatorname{ramifiedEmbedding}(K, n) : K((X)) \to \operatorname{HahnSeries}(\mathbb{Q}, K)`,
+which form a directed system under divisibility of $`n`.
 
-This file constructs the Puiseux field as an intermediate field of `HahnSeries ℚ K` over `K`,
-proves that it is the union of the levels, and that any finite family of Puiseux series, in
-particular the coefficients of a polynomial, lies in a single common level. The Laurent series
-field `K⸨X⸩` acts on it through the level-one embedding `X ↦ t`, and every level embedding is
-compatible with this action after the expansion `X ↦ X ^ n`. In characteristic zero with `K`
-algebraically closed the Puiseux field is an algebraic closure of `K⸨X⸩` (the Newton–Puiseux
-theorem); the common-level lift of polynomial coefficients is what reduces root finding over the
-Puiseux field to a single level. Finally, the series `∑ j, t ^ ((j + 1) + 1 / (j + 2))`, whose
-exponents have unbounded denominators, shows that the Puiseux field is a proper subfield of
-`HahnSeries ℚ K`.
+This file constructs the Puiseux field as an intermediate field of
+$`\operatorname{HahnSeries}(\mathbb{Q}, K)` over $`K`, proves that it is the union of the levels,
+and that any finite family of Puiseux series, in particular the coefficients of a polynomial, lies
+in a single common level. The Laurent series field $`K(\!(X)\!)` acts on it through the level-one
+embedding $`X \mapsto t`, and every level embedding is compatible with this action after the
+expansion $`X \mapsto X^n`. In characteristic zero with $`K` algebraically closed the Puiseux field
+is an algebraic closure of $`K(\!(X)\!)` (the Newton–Puiseux theorem); the common-level lift of
+polynomial coefficients is what reduces root finding over the Puiseux field to a single level.
+Finally, the series $`\sum_j t^{(j + 1) + 1 / (j + 2)}`, whose exponents have unbounded
+denominators, shows that the Puiseux field is a proper subfield of
+$`\operatorname{HahnSeries}(\mathbb{Q}, K)`.
 
 ## Main definitions
 
-* `TauCeti.puiseuxField K`: the Puiseux series field, as an `IntermediateField K (HahnSeries ℚ K)`.
-* `TauCeti.puiseuxField.single K q a`: the monomial `a t ^ q` as a Puiseux series.
-* `TauCeti.puiseuxField.levelEmbedding K n`: the level-`n` embedding `K⸨X⸩ →ₐ[K] puiseuxField K`,
-  `X ↦ t ^ (1 / n)`.
-* The `K⸨X⸩`-algebra, `K⟦X⟧`-algebra (`TauCeti.puiseuxField.algebraPowerSeries`), and
-  `K⟮X⟯`-algebra (`TauCeti.puiseuxField.algebraRatFunc`) structures on `puiseuxField K` given by
-  `levelEmbedding K 1`, with their `IsScalarTower` and `Module.IsTorsionFree` instances.
+* {forward}`TauCeti.puiseuxField` $`K`: the Puiseux series field, as an
+  {name}`IntermediateField` of $`\operatorname{HahnSeries}(\mathbb{Q}, K)` over $`K`.
+* {forward}`TauCeti.puiseuxField.single` $`K` $`q` $`a`: the monomial $`a t^q` as a Puiseux series.
+* {forward}`TauCeti.puiseuxField.levelEmbedding` $`K` $`n`: the level-$`n` embedding a $`K`-algebra
+  homomorphism from $`K(\!(X)\!)` to {forward}`TauCeti.puiseuxField` $`K`, $`X \mapsto t^{1 / n}`.
+* The $`K(\!(X)\!)`-algebra, $`K[\![X]\!]`-algebra
+  ({forward}`TauCeti.puiseuxField.algebraPowerSeries`), and $`K(X)`-algebra
+  ({forward}`TauCeti.puiseuxField.algebraRatFunc`) structures on {forward}`TauCeti.puiseuxField`
+  $`K` given by {forward}`TauCeti.puiseuxField.levelEmbedding` $`K` $`1`, with their
+  {name}`IsScalarTower` and {name}`Module.IsTorsionFree` instances.
 
 ## Main results
 
-* `TauCeti.mem_puiseuxField_iff`: a Hahn series is a Puiseux series exactly when it lies in some
-  level.
-* `TauCeti.mem_puiseuxField_iff_exists_den_dvd`: a Hahn series is a Puiseux series exactly when
-  the denominators of its exponents are bounded in divisibility by a single `n`.
-* `TauCeti.puiseuxField_eq_iSup_fieldRange`: the Puiseux field is the supremum of the levels.
-* `TauCeti.puiseuxField.single_zero_one`, `TauCeti.puiseuxField.single_zpow`,
-  `TauCeti.puiseuxField.algebraMap_eq_single`: unit, integer-power, and constant formulas for
-  Puiseux monomials.
-* `TauCeti.puiseuxField.exists_forall_mem_range_levelEmbedding`: a finite family of Puiseux series
-  lies in a common level.
-* `TauCeti.puiseuxField.exists_map_levelEmbedding_eq`: every polynomial over the Puiseux field is
-  the image of a polynomial over `K⸨X⸩` under a single level embedding.
-* `TauCeti.puiseuxField.levelEmbedding_expand_self`: the level-`n` embedding restricted along
-  `X ↦ X ^ n` is the `K⸨X⸩`-algebra map.
-* `TauCeti.puiseuxField.algebraMap_laurentSeries_single_one`,
-  `TauCeti.puiseuxField.algebraMap_powerSeries_X`: the `K⸨X⸩`- and `K⟦X⟧`-algebra maps send `X` to
-  the Puiseux parameter `single K 1 1`.
-* `TauCeti.puiseuxField_lt_top`: the Puiseux field is a proper subfield of `HahnSeries ℚ K`.
+* {forward}`TauCeti.mem_puiseuxField_iff`: a Hahn series is a Puiseux series exactly when it lies in
+  some level.
+* {forward}`TauCeti.mem_puiseuxField_iff_exists_den_dvd`: a Hahn series is a Puiseux series exactly
+  when the denominators of its exponents are bounded in divisibility by a single $`n`.
+* {forward}`TauCeti.puiseuxField_eq_iSup_fieldRange`: the Puiseux field is the supremum of the
+  levels.
+* {forward}`TauCeti.puiseuxField.single_zero_one`, {forward}`TauCeti.puiseuxField.single_zpow`,
+  {forward}`TauCeti.puiseuxField.algebraMap_eq_single`: unit, integer-power, and constant formulas
+  for Puiseux monomials.
+* {forward}`TauCeti.puiseuxField.exists_forall_mem_range_levelEmbedding`: a finite family of Puiseux
+  series lies in a common level.
+* {forward}`TauCeti.puiseuxField.exists_map_levelEmbedding_eq`: every polynomial over the Puiseux
+  field is the image of a polynomial over $`K(\!(X)\!)` under a single level embedding.
+* {forward}`TauCeti.puiseuxField.levelEmbedding_expand_self`: the level-$`n` embedding restricted
+  along $`X \mapsto X^n` is the $`K(\!(X)\!)`-algebra map.
+* {forward}`TauCeti.puiseuxField.algebraMap_laurentSeries_single_one`,
+  {forward}`TauCeti.puiseuxField.algebraMap_powerSeries_X`: the $`K(\!(X)\!)`- and
+  $`K[\![X]\!]`-algebra maps send $`X` to the Puiseux parameter
+  {forward}`TauCeti.puiseuxField.single` $`K` $`1` $`1`.
+* {forward}`TauCeti.puiseuxField_lt_top`: the Puiseux field is a proper subfield of
+  $`\operatorname{HahnSeries}(\mathbb{Q}, K)`.
 -/
 
 public section
@@ -73,8 +84,9 @@ namespace TauCeti
 
 variable (K : Type*) [Field K]
 
-/-- The **Puiseux series field** over `K`: the Hahn series with rational exponents whose exponents
-have a common denominator, that is, the union of the ramified levels `K⸨t ^ (1 / n)⸩`. -/
+/-- The *Puiseux series field* over {lean}`K`: the Hahn series with rational exponents whose
+exponents have a common denominator, that is, the union of the ramified levels $`K(\!(t^{1/n})\!)`.
+-/
 noncomputable def puiseuxField : IntermediateField K (HahnSeries ℚ K) where
   carrier := {x | ∃ n : ℕ+, ∃ f, ramifiedEmbedding K n f = x}
   mul_mem' := by
@@ -92,26 +104,26 @@ noncomputable def puiseuxField : IntermediateField K (HahnSeries ℚ K) where
 
 variable {K}
 
-/-- A Hahn series is a Puiseux series exactly when it lies in the level-`n` image
-`K⸨t ^ (1 / n)⸩` for some `n`. -/
+/-- A Hahn series is a Puiseux series exactly when it lies in the level-$`n` image
+$`K(\!(t^{1/n})\!)` for some $`n`. -/
 theorem mem_puiseuxField_iff {x : HahnSeries ℚ K} :
     x ∈ puiseuxField K ↔ ∃ n : ℕ+, x ∈ (ramifiedEmbedding K n).range := by
   simp only [AlgHom.mem_range]
   exact Iff.rfl
 
 /-- A Hahn series is a Puiseux series exactly when the denominators of all of its exponents divide
-a single positive integer `n`. -/
+a single positive integer $`n`. -/
 theorem mem_puiseuxField_iff_exists_den_dvd {x : HahnSeries ℚ K} :
     x ∈ puiseuxField K ↔ ∃ n : ℕ+, ∀ q ∈ x.support, q.den ∣ n := by
   simp only [mem_puiseuxField_iff, mem_range_ramifiedEmbedding_iff]
 
-/-- The level-`n` image of a Laurent series is a Puiseux series. -/
+/-- The level-{lean}`n` image of a Laurent series is a Puiseux series. -/
 @[simp]
 theorem ramifiedEmbedding_mem_puiseuxField (n : ℕ+) (f : K⸨X⸩) :
     ramifiedEmbedding K n f ∈ puiseuxField K :=
   ⟨n, f, rfl⟩
 
-/-- The monomial `a t ^ q` is a Puiseux series for every rational exponent `q`. -/
+/-- The monomial $`a t^q` is a Puiseux series for every rational exponent {lean}`q`. -/
 @[simp]
 theorem single_mem_puiseuxField (q : ℚ) (a : K) : single q a ∈ puiseuxField K := by
   refine mem_puiseuxField_iff_exists_den_dvd.mpr ⟨⟨q.den, q.den_pos⟩, fun r hr ↦ ?_⟩
@@ -121,37 +133,37 @@ theorem single_mem_puiseuxField (q : ℚ) (a : K) : single q a ∈ puiseuxField 
 namespace puiseuxField
 
 variable (K) in
-/-- The monomial `a t ^ q` as a Puiseux series. -/
+/-- The monomial $`a t^q` as a Puiseux series. -/
 noncomputable def single (q : ℚ) (a : K) : puiseuxField K :=
   ⟨HahnSeries.single q a, single_mem_puiseuxField q a⟩
 
-/-- As a Hahn series, the monomial `single K q a` is `HahnSeries.single q a`. -/
+/-- As a Hahn series, the monomial {lean}`single K q a` is {lean}`HahnSeries.single q a`. -/
 @[simp]
 theorem coe_single (q : ℚ) (a : K) : (single K q a : HahnSeries ℚ K) = HahnSeries.single q a :=
   (rfl)
 
-/-- The monomial `a t ^ q` vanishes exactly when `a = 0`. -/
+/-- The monomial $`a t^q` vanishes exactly when $`a = 0`. -/
 @[simp]
 theorem single_eq_zero_iff {q : ℚ} {a : K} : single K q a = 0 ↔ a = 0 := by
   rw [← Subtype.coe_inj, coe_single, ZeroMemClass.coe_zero, HahnSeries.single_eq_zero_iff]
 
-/-- The monomial `1 * t ^ 0` is the multiplicative identity `1`. -/
+/-- The monomial $`1 \cdot t^0` is the multiplicative identity $`1`. -/
 @[simp]
 theorem single_zero_one : single K 0 (1 : K) = 1 :=
   Subtype.ext (by rw [coe_single, ← HahnSeries.C_apply, map_one, OneMemClass.coe_one])
 
-/-- The `n`-th power of a monomial `a t ^ q` is the monomial `a ^ n t ^ (n * q)`. -/
+/-- The {lean}`n`-th power of a monomial $`a t^q` is the monomial $`a^n t^{n \cdot q}`. -/
 @[simp]
 theorem single_pow (q : ℚ) (a : K) (n : ℕ) : single K q a ^ n = single K (n * q) (a ^ n) := by
   apply Subtype.ext
   simp [HahnSeries.single_pow, nsmul_eq_mul]
 
-/-- The inverse of a monomial `a t ^ q` is the monomial `a⁻¹ t ^ (-q)`. -/
+/-- The inverse of a monomial $`a t^q` is the monomial $`a^{-1} t^{-q}`. -/
 @[simp]
 theorem inv_single (q : ℚ) (a : K) : (single K q a)⁻¹ = single K (-q) a⁻¹ :=
   Subtype.ext <| by rw [IntermediateField.coe_inv, coe_single, coe_single, HahnSeries.inv_single]
 
-/-- Integer power of a Puiseux monomial `single K q a`. -/
+/-- Integer power of a Puiseux monomial {lean}`single K q a`. -/
 @[simp]
 theorem single_zpow (q : ℚ) (a : K) (k : ℤ) :
     single K q a ^ k = single K (k * q) (a ^ k) := by
@@ -168,26 +180,26 @@ theorem algebraMap_mul_single (c : K) (q : ℚ) (a : K) :
   apply Subtype.ext
   simp [HahnSeries.algebraMap_apply', HahnSeries.single_mul_single]
 
-/-- A constant `c : K` in the Puiseux field is the degree-zero monomial `single K 0 c`. -/
+/-- A constant $`c : K` in the Puiseux field is the degree-zero monomial {lean}`single K 0 c`. -/
 theorem algebraMap_eq_single (c : K) :
     algebraMap K (puiseuxField K) c = single K 0 c := by
   simpa using algebraMap_mul_single c 0 (1 : K)
 
 end puiseuxField
 
-/-- Each level `K⸨t ^ (1 / n)⸩` is contained in the Puiseux field. -/
+/-- Each level $`K(\!(t^{1/n})\!)` is contained in the Puiseux field. -/
 theorem fieldRange_ramifiedEmbedding_le_puiseuxField (n : ℕ+) :
     (ramifiedEmbedding K n).fieldRange ≤ puiseuxField K := by
   rintro _ ⟨f, rfl⟩
   exact ramifiedEmbedding_mem_puiseuxField n f
 
-/-- The levels `K⸨t ^ (1 / n)⸩` form a directed family of subfields under divisibility. -/
+/-- The levels $`K(\!(t^{1/n})\!)` form a directed family of subfields under divisibility. -/
 theorem directed_fieldRange_ramifiedEmbedding :
     Directed (· ≤ ·) fun n : ℕ+ ↦ (ramifiedEmbedding K n).fieldRange := fun n m ↦
   ⟨n * m, fun _ hx ↦ range_ramifiedEmbedding_le_of_dvd (dvd_mul_right n m) hx,
     fun _ hx ↦ range_ramifiedEmbedding_le_of_dvd (dvd_mul_left m n) hx⟩
 
-/-- The Puiseux field is the supremum of the levels `K⸨t ^ (1 / n)⸩`. -/
+/-- The Puiseux field is the supremum of the levels $`K(\!(t^{1/n})\!)`. -/
 theorem puiseuxField_eq_iSup_fieldRange :
     puiseuxField K = ⨆ n : ℕ+, (ramifiedEmbedding K n).fieldRange := by
   refine SetLike.coe_injective ?_
@@ -198,45 +210,48 @@ theorem puiseuxField_eq_iSup_fieldRange :
 namespace puiseuxField
 
 variable (K) in
-/-- The level-`n` embedding `K⸨X⸩ → puiseuxField K`, substituting `X ↦ t ^ (1 / n)`. -/
+/-- The level-{lean}`n` embedding {lean}`K⸨X⸩ → puiseuxField K`, substituting
+$`X \mapsto t^{1 / n}`. -/
 noncomputable def levelEmbedding (n : ℕ+) : K⸨X⸩ →ₐ[K] puiseuxField K :=
   (ramifiedEmbedding K n).codRestrict (puiseuxField K).toSubalgebra
     (ramifiedEmbedding_mem_puiseuxField n)
 
-/-- As a Hahn series, the level-`n` embedding of `f` is `ramifiedEmbedding K n f`. -/
+/-- As a Hahn series, the level-{lean}`n` embedding of {lean}`f` is {lean}`ramifiedEmbedding K n f`.
+-/
 @[simp]
 theorem coe_levelEmbedding (n : ℕ+) (f : K⸨X⸩) :
     (levelEmbedding K n f : HahnSeries ℚ K) = ramifiedEmbedding K n f :=
   (rfl)
 
-/-- The parameter `t` is the level-`n` image of `u ^ n`. -/
+/-- The parameter $`t` is the level-{lean}`n` image of $`u^n`. -/
 theorem levelEmbedding_single_self (n : ℕ+) :
     levelEmbedding K n (HahnSeries.single (n : ℤ) 1) = single K 1 1 :=
   Subtype.ext <| by
     rw [coe_levelEmbedding, ramifiedEmbedding_single, coe_single, Int.cast_natCast,
       div_self (by exact_mod_cast n.ne_zero)]
 
-/-- The transition map `X ↦ X ^ d` from level `n` to level `n * d` commutes with the level
-embeddings into the Puiseux field. -/
+/-- The transition map $`X \mapsto X^d` from level {lean}`n` to level $`n \cdot d` commutes with the
+level embeddings into the Puiseux field. -/
 @[simp]
 theorem levelEmbedding_expand (n d : ℕ+) (f : K⸨X⸩) :
     levelEmbedding K (n * d) (expand K d f) = levelEmbedding K n f :=
   Subtype.ext (ramifiedEmbedding_expand n d f)
 
-/-- `levelEmbedding_expand` for a level `m` divisible by `n`: the transition map
-`X ↦ X ^ (m / n)` from level `n` to level `m` commutes with the level embeddings. -/
+/-- {name}`levelEmbedding_expand` for a level {lean}`m` divisible by {lean}`n`: the transition map
+$`X \mapsto X^{m / n}` from level {lean}`n` to level {lean}`m` commutes with the level embeddings.
+-/
 @[simp]
 theorem levelEmbedding_expand_divExact {n m : ℕ+} (h : n ∣ m) (f : K⸨X⸩) :
     levelEmbedding K m (expand K (m.divExact n) f) = levelEmbedding K n f := by
   rw [← levelEmbedding_expand n (m.divExact n) f, PNat.mul_div_exact h]
 
-/-- `levelEmbedding_expand` as an equality of algebra maps. -/
+/-- {name}`levelEmbedding_expand` as an equality of algebra maps. -/
 theorem levelEmbedding_comp_expand (n d : ℕ+) :
     (levelEmbedding K (n * d)).comp (expand K d) = levelEmbedding K n :=
   AlgHom.ext (levelEmbedding_expand n d)
 
-/-- A Puiseux series lies in the image of the level-`n` embedding exactly when, as a Hahn series,
-it lies in the level-`n` image `K⸨t ^ (1 / n)⸩`. -/
+/-- A Puiseux series lies in the image of the level-{lean}`n` embedding exactly when, as a Hahn
+series, it lies in the level-{lean}`n` image $`K(\!(t^{1/n})\!)`. -/
 theorem mem_range_levelEmbedding_iff {n : ℕ+} {x : puiseuxField K} :
     x ∈ (levelEmbedding K n).range ↔ (x : HahnSeries ℚ K) ∈ (ramifiedEmbedding K n).range :=
   ⟨fun ⟨f, hf⟩ ↦ ⟨f, congrArg Subtype.val hf⟩, fun ⟨f, hf⟩ ↦ ⟨f, Subtype.ext hf⟩⟩
@@ -246,13 +261,14 @@ theorem exists_mem_range_levelEmbedding (x : puiseuxField K) :
     ∃ n : ℕ+, x ∈ (levelEmbedding K n).range := by
   simpa only [mem_range_levelEmbedding_iff] using mem_puiseuxField_iff.mp x.property
 
-/-- For `n ∣ m`, the image of level `n` in the Puiseux field is contained in that of level `m`. -/
+/-- For $`n \mid m`, the image of level {lean}`n` in the Puiseux field is contained in that of level
+{lean}`m`. -/
 theorem range_levelEmbedding_le_of_dvd {n m : ℕ+} (h : n ∣ m) :
     (levelEmbedding K n).range ≤ (levelEmbedding K m).range := fun _ hx ↦
   mem_range_levelEmbedding_iff.mpr
     (range_ramifiedEmbedding_le_of_dvd h (mem_range_levelEmbedding_iff.mp hx))
 
-/-- **Common level**: a finite family of Puiseux series lies in a single level. -/
+/-- *Common level*: a finite family of Puiseux series lies in a single level. -/
 theorem exists_forall_mem_range_levelEmbedding {ι : Type*} [Finite ι] (x : ι → puiseuxField K) :
     ∃ n : ℕ+, ∀ i, x i ∈ (levelEmbedding K n).range := by
   choose N hN using fun i ↦ exists_mem_range_levelEmbedding (x i)
@@ -260,8 +276,8 @@ theorem exists_forall_mem_range_levelEmbedding {ι : Type*} [Finite ι] (x : ι 
   exact ⟨∏ i, N i, fun i ↦
     range_levelEmbedding_le_of_dvd (Finset.dvd_prod_of_mem N (Finset.mem_univ i)) (hN i)⟩
 
-/-- **Common-level lift of polynomial coefficients**: every polynomial over the Puiseux field is
-the image of a polynomial over `K⸨X⸩` under a single level embedding. -/
+/-- *Common-level lift of polynomial coefficients*: every polynomial over the Puiseux field is
+the image of a polynomial over {lean}`K⸨X⸩` under a single level embedding. -/
 theorem exists_map_levelEmbedding_eq (p : (puiseuxField K)[X]) :
     ∃ n : ℕ+, ∃ q : K⸨X⸩[X], q.map (levelEmbedding K n : K⸨X⸩ →+* puiseuxField K) = p := by
   obtain ⟨n, hn⟩ := exists_forall_mem_range_levelEmbedding fun i : p.support ↦ p.coeff i
@@ -271,23 +287,23 @@ theorem exists_map_levelEmbedding_eq (p : (puiseuxField K)[X]) :
   · rw [notMem_support_iff.mp hi]
     exact ⟨0, map_zero _⟩
 
-/-- The Puiseux field is a `K⸨X⸩`-algebra through the level-one embedding `X ↦ t`. -/
+/-- The Puiseux field is a {lean}`K⸨X⸩`-algebra through the level-one embedding $`X \mapsto t`. -/
 noncomputable instance : Algebra K⸨X⸩ (puiseuxField K) :=
   (levelEmbedding K 1).toAlgebra
 
-/-- The `K⸨X⸩`-algebra map to the Puiseux field is the level-one embedding. -/
+/-- The {lean}`K⸨X⸩`-algebra map to the Puiseux field is the level-one embedding. -/
 theorem algebraMap_laurentSeries_apply (f : K⸨X⸩) :
     algebraMap K⸨X⸩ (puiseuxField K) f = levelEmbedding K 1 f :=
   (rfl)
 
-/-- As a Hahn series, the image of `f` under the `K⸨X⸩`-algebra map is the level-one image
-`ramifiedEmbedding K 1 f`. -/
+/-- As a Hahn series, the image of {lean}`f` under the {lean}`K⸨X⸩`-algebra map is the level-one
+image {lean}`ramifiedEmbedding K 1 f`. -/
 @[simp]
 theorem coe_algebraMap_laurentSeries (f : K⸨X⸩) :
     (algebraMap K⸨X⸩ (puiseuxField K) f : HahnSeries ℚ K) = ramifiedEmbedding K 1 f :=
   (rfl)
 
-/-- The `K`-algebra structure on the Puiseux field factors through the `K⸨X⸩`-algebra
+/-- The {lean}`K`-algebra structure on the Puiseux field factors through the {lean}`K⸨X⸩`-algebra
 structure. -/
 instance : IsScalarTower K K⸨X⸩ (puiseuxField K) where
   smul_assoc r f x := by
@@ -296,15 +312,16 @@ instance : IsScalarTower K K⸨X⸩ (puiseuxField K) where
     rw [← C_mul_eq_smul, ← LaurentSeries.algebraMap_apply, ← Algebra.smul_def]
     exact (IsScalarTower.of_algHom (levelEmbedding K 1)).smul_assoc r f x
 
-/-- The level-`n` embedding restricted along the expansion `X ↦ X ^ n` is the `K⸨X⸩`-algebra
-map: as a subfield of the Puiseux field, level `n` contains `K⸨X⸩` with `X` acting as
-`t = (t ^ (1 / n)) ^ n`. -/
+/-- The level-{lean}`n` embedding restricted along the expansion $`X \mapsto X^n` is the
+{lean}`K⸨X⸩`-algebra map: as a subfield of the Puiseux field, level {lean}`n` contains {lean}`K⸨X⸩`
+with {name}`X` acting as $`t = (t^{1 / n})^n`. -/
 @[simp]
 theorem levelEmbedding_expand_self (n : ℕ+) (f : K⸨X⸩) :
     levelEmbedding K n (expand K n f) = algebraMap K⸨X⸩ (puiseuxField K) f := by
   rw [algebraMap_laurentSeries_apply, ← levelEmbedding_expand 1 n, one_mul]
 
-/-- The `K⸨X⸩`-algebra map sends `single 1 1` to the Puiseux parameter `t = single K 1 1`. -/
+/-- The {lean}`K⸨X⸩`-algebra map sends {forward_lean (ns := TauCeti)}`single 1 1` to the Puiseux
+parameter $`t` = {lean}`single K 1 1`. -/
 @[simp]
 theorem algebraMap_laurentSeries_single_one :
     algebraMap K⸨X⸩ (puiseuxField K) (HahnSeries.single 1 1) = single K 1 1 := by
@@ -312,73 +329,79 @@ theorem algebraMap_laurentSeries_single_one :
   exact levelEmbedding_single_self 1
 
 variable (K) in
-/-- The Puiseux field is a `K⟦X⟧`-algebra through `K⟦X⟧ → K⸨X⸩ → puiseuxField K`. -/
+/-- The Puiseux field is a {lean}`K⟦X⟧`-algebra through {lean}`K⟦X⟧ → K⸨X⸩ → puiseuxField K`. -/
 noncomputable instance algebraPowerSeries : Algebra K⟦X⟧ (puiseuxField K) :=
   ((algebraMap K⸨X⸩ (puiseuxField K)).comp (algebraMap K⟦X⟧ K⸨X⸩)).toAlgebra
 
-/-- The `K⟦X⟧`-algebra map into the Puiseux field factors through coercion to `K⸨X⸩`. -/
+/-- The {lean}`K⟦X⟧`-algebra map into the Puiseux field factors through coercion to {lean}`K⸨X⸩`. -/
 theorem algebraMap_powerSeries_apply (f : K⟦X⟧) :
     algebraMap K⟦X⟧ (puiseuxField K) f = algebraMap K⸨X⸩ (puiseuxField K) (f : K⸨X⸩) :=
   (rfl)
 
-/-- As a Hahn series, the image of `f : K⟦X⟧` in the Puiseux field is its level-one embedding. -/
+/-- As a Hahn series, the image of {lean}`f : K⟦X⟧` in the Puiseux field is its level-one embedding.
+-/
 @[simp]
 theorem coe_algebraMap_powerSeries (f : K⟦X⟧) :
     (algebraMap K⟦X⟧ (puiseuxField K) f : HahnSeries ℚ K) = ramifiedEmbedding K 1 (f : K⸨X⸩) := by
   rw [algebraMap_powerSeries_apply, coe_algebraMap_laurentSeries]
 
-/-- Scalar actions of `K⟦X⟧` and `K⸨X⸩` on `puiseuxField K` form a scalar tower. -/
+/-- Scalar actions of {lean}`K⟦X⟧` and {lean}`K⸨X⸩` on {lean}`puiseuxField K` form a scalar tower.
+-/
 instance isScalarTower_powerSeries_laurentSeries :
     IsScalarTower K⟦X⟧ K⸨X⸩ (puiseuxField K) :=
   IsScalarTower.of_algebraMap_eq' rfl
 
-/-- Scalar actions of `K` and `K⟦X⟧` on `puiseuxField K` form a scalar tower. -/
+/-- Scalar actions of {lean}`K` and {lean}`K⟦X⟧` on {lean}`puiseuxField K` form a scalar tower. -/
 instance isScalarTower_powerSeries : IsScalarTower K K⟦X⟧ (puiseuxField K) :=
   IsScalarTower.of_algebraMap_eq fun c ↦ by
     rw [algebraMap_powerSeries_apply, ← _root_.LaurentSeries.coe_algebraMap,
       ← IsScalarTower.algebraMap_apply K K⟦X⟧ K⸨X⸩,
       ← IsScalarTower.algebraMap_apply K K⸨X⸩ (puiseuxField K)]
 
-/-- The Puiseux field is torsion-free as a `K⟦X⟧`-module. -/
+/-- The Puiseux field is torsion-free as a {lean}`K⟦X⟧`-module. -/
 instance isTorsionFree_powerSeries : Module.IsTorsionFree K⟦X⟧ (puiseuxField K) :=
   .trans_faithfulSMul K⟦X⟧ K⸨X⸩ (puiseuxField K)
 
-/-- The `K⟦X⟧`-algebra map sends `X` to the Puiseux parameter `t = single K 1 1`. -/
+/-- The {lean}`K⟦X⟧`-algebra map sends {name}`X` to the Puiseux parameter $`t` =
+{lean}`single K 1 1`. -/
 @[simp]
 theorem algebraMap_powerSeries_X :
     algebraMap K⟦X⟧ (puiseuxField K) PowerSeries.X = single K 1 1 := by
   rw [algebraMap_powerSeries_apply, PowerSeries.coe_X, algebraMap_laurentSeries_single_one]
 
 variable (K) in
-/-- The Puiseux field is a `K⟮X⟯`-algebra through `K⟮X⟯ → K⸨X⸩ → puiseuxField K`. -/
+/-- The Puiseux field is a {lean}`K⟮X⟯`-algebra through {lean}`K⟮X⟯ → K⸨X⸩ → puiseuxField K`. -/
 noncomputable instance algebraRatFunc : Algebra K⟮X⟯ (puiseuxField K) :=
   ((algebraMap K⸨X⸩ (puiseuxField K)).comp (algebraMap K⟮X⟯ K⸨X⸩)).toAlgebra
 
-/-- The `K⟮X⟯`-algebra map into the Puiseux field factors through `K⸨X⸩`. -/
+/-- The {lean}`K⟮X⟯`-algebra map into the Puiseux field factors through {lean}`K⸨X⸩`. -/
 theorem algebraMap_ratFunc_apply (r : K⟮X⟯) :
     algebraMap K⟮X⟯ (puiseuxField K) r =
       algebraMap K⸨X⸩ (puiseuxField K) (algebraMap K⟮X⟯ K⸨X⸩ r) :=
   (rfl)
 
-/-- As a Hahn series, the image of `r : K⟮X⟯` in the Puiseux field is its level-one embedding. -/
+/-- As a Hahn series, the image of {lean}`r : K⟮X⟯` in the Puiseux field is its level-one embedding.
+-/
 @[simp]
 theorem coe_algebraMap_ratFunc (r : K⟮X⟯) :
     (algebraMap K⟮X⟯ (puiseuxField K) r : HahnSeries ℚ K) =
       ramifiedEmbedding K 1 (algebraMap K⟮X⟯ K⸨X⸩ r) :=
   (rfl)
 
-/-- Scalar actions of `K⟮X⟯` and `K⸨X⸩` on `puiseuxField K` form a scalar tower. -/
+/-- Scalar actions of {lean}`K⟮X⟯` and {lean}`K⸨X⸩` on {lean}`puiseuxField K` form a scalar tower.
+-/
 instance isScalarTower_ratFunc_laurentSeries :
     IsScalarTower K⟮X⟯ K⸨X⸩ (puiseuxField K) :=
   IsScalarTower.of_algebraMap_eq' rfl
 
-/-- Scalar actions of `K` and `K⟮X⟯` on `puiseuxField K` form a scalar tower. -/
+/-- Scalar actions of {lean}`K` and {lean}`K⟮X⟯` on {lean}`puiseuxField K` form a scalar tower. -/
 instance isScalarTower_ratFunc : IsScalarTower K K⟮X⟯ (puiseuxField K) :=
   IsScalarTower.of_algebraMap_eq fun c ↦ by
     rw [algebraMap_ratFunc_apply, ← IsScalarTower.algebraMap_apply K K⟮X⟯ K⸨X⸩,
       ← IsScalarTower.algebraMap_apply K K⸨X⸩]
 
-/-- The `K⟮X⟯`-algebra map sends `RatFunc.X` to the Puiseux parameter `t = single K 1 1`. -/
+/-- The {lean}`K⟮X⟯`-algebra map sends {name}`RatFunc.X` to the Puiseux parameter
+$`t` = {lean}`single K 1 1`. -/
 @[simp]
 theorem algebraMap_ratFunc_X :
     algebraMap K⟮X⟯ (puiseuxField K) RatFunc.X = single K 1 1 := by
@@ -386,14 +409,14 @@ theorem algebraMap_ratFunc_X :
 
 /-! ### A series with exponents of unbounded denominator -/
 
-/-- The exponents `(j + 1) + 1 / (j + 2)` of the series `∑ j, t ^ ((j + 1) + 1 / (j + 2))`, whose
-denominators `j + 2` are unbounded. -/
+/-- The exponents $`(j + 1) + 1 / (j + 2)` of the series $`\sum_j t^{(j + 1) + 1 / (j + 2)}`, whose
+denominators $`j + 2` are unbounded. -/
 def unboundedDenExponent (j : ℕ) : ℚ := (j + 1 : ℕ) + 1 / (j + 2 : ℕ)
 
 private theorem den_unboundedDenExponent (j : ℕ) : (unboundedDenExponent j).den = j + 2 := by
   rw [unboundedDenExponent, Rat.natCast_add_den, one_div, Rat.inv_natCast_den_of_pos (by omega)]
 
-/-- The exponents `(j + 1) + 1 / (j + 2)` are strictly increasing. -/
+/-- The exponents $`(j + 1) + 1 / (j + 2)` are strictly increasing. -/
 theorem strictMono_unboundedDenExponent : StrictMono unboundedDenExponent := by
   refine strictMono_nat_of_lt_succ fun j ↦ ?_
   simp only [unboundedDenExponent]
@@ -404,7 +427,7 @@ theorem strictMono_unboundedDenExponent : StrictMono unboundedDenExponent := by
   have h₂ : (0 : ℚ) < 1 / (j + 1 + 2) := by positivity
   linarith
 
-/-- The exponents `(j + 1) + 1 / (j + 2)` tend to infinity. -/
+/-- The exponents $`(j + 1) + 1 / (j + 2)` tend to infinity. -/
 theorem tendsto_unboundedDenExponent : Filter.Tendsto unboundedDenExponent .atTop .atTop :=
   Filter.tendsto_atTop_mono (fun j ↦ by
     simp only [unboundedDenExponent]
@@ -412,7 +435,7 @@ theorem tendsto_unboundedDenExponent : Filter.Tendsto unboundedDenExponent .atTo
     have : (0 : ℚ) ≤ 1 / (j + 2) := by positivity
     linarith) tendsto_natCast_atTop_atTop
 
-/-- The denominator `n + 2` of the exponent `(n + 1) + 1 / (n + 2)` does not divide `n`. -/
+/-- The denominator $`n + 2` of the exponent $`(n + 1) + 1 / (n + 2)` does not divide {lean}`n`. -/
 theorem not_den_unboundedDenExponent_dvd (n : ℕ+) :
     ¬ (unboundedDenExponent n).den ∣ n := by
   rw [den_unboundedDenExponent]
@@ -421,8 +444,8 @@ theorem not_den_unboundedDenExponent_dvd (n : ℕ+) :
 end puiseuxField
 
 variable (K) in
-/-- **The Puiseux field is a proper subfield of `HahnSeries ℚ K`**: the rational Hahn series
-`∑ j, t ^ ((j + 1) + 1 / (j + 2))` has exponents of unbounded denominator. -/
+/-- *The Puiseux field is a proper subfield of {lean}`HahnSeries ℚ K`*: the rational Hahn series
+$`\sum_j t^{(j + 1) + 1 / (j + 2)}` has exponents of unbounded denominator. -/
 theorem puiseuxField_lt_top : puiseuxField K < ⊤ := by
   refine lt_top_iff_ne_top.mpr fun h ↦ ?_
   let x : HahnSeries ℚ K := embDomain

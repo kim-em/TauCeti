@@ -13,16 +13,18 @@ import TauCeti.RingTheory.PowerSeries.Ideal
 import TauCeti.RingTheory.PowerSeries.OneAddXPow
 import TauCeti.RingTheory.RegularLocalRing.PowerSeries
 
+set_option doc.verso true
+
 /-!
 # The topology of the Iwasawa coordinate
 
-The level coordinates are continuous from the maximal-ideal-adic topology on `O⟦X⟧` to the
-coefficient-adic topology on the finite group algebras. For noetherian `O`, the completed
+The level coordinates are continuous from the maximal-ideal-adic topology on $`O[[X]]` to the
+coefficient-adic topology on the finite group algebras. For noetherian $`O`, the completed
 coordinate is a homeomorphism for the inverse-limit topology. The forward comparison uses
 nilpotence modulo the coefficient maximal ideal at each level, and the reverse comparison uses
-`PowerSeries.one_add_X_pow_sub_one_mem_maximalIdeal_pow` to control the level kernels.
+{name}`PowerSeries.one_add_X_pow_sub_one_mem_maximalIdeal_pow` to control the level kernels.
 
-See Neukirch, Schmidt and Wingberg, *Cohomology of Number Fields*, Proposition (5.3.5).
+See Neukirch, Schmidt and Wingberg, _Cohomology of Number Fields_, Proposition (5.3.5).
 -/
 
 public section
@@ -40,7 +42,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type*} [CommRing O] [IsLocalRing O]
 local notation "Λ" => O⟦X⟧
 local notation "B" n => MonoidAlgebra O (Multiplicative (ZMod (p ^ n)))
 
-/-- At level `n`, the `p ^ n`-th power of the image of the parameter lies in the extended
+/-- At level {lean}`n`, the $`p^n`-th power of the image of the parameter lies in the extended
 coefficient maximal ideal. -/
 theorem levelCoordinate_X_pow_mem (n : ℕ) :
     levelCoordinate hp n X ^ p ^ n ∈ (maximalIdeal O).map (algebraMap O (B n)) := by
@@ -60,8 +62,8 @@ theorem levelCoordinate_X_pow_mem (n : ℕ) :
   rw [Ideal.map_map, (levelCoordinate hp n).comp_algebraMap, map_sub, map_pow, hω, sub_zero] at hm
   exact Ideal.map_mono ((Ideal.span_singleton_le_iff_mem _).mpr hp) hm
 
-/-- The level coordinate is continuous for the maximal-ideal-adic topology on `O⟦X⟧` and
-the module topology (equivalently the coefficient maximal-ideal-adic topology) at level `n`. -/
+/-- The level coordinate is continuous for the maximal-ideal-adic topology on {lean}`O⟦X⟧` and the
+module topology (equivalently the coefficient maximal-ideal-adic topology) at level {lean}`n`. -/
 theorem continuous_levelCoordinate (n : ℕ) [TopologicalSpace O] [TopologicalSpace Λ]
     [TopologicalSpace (B n)] [IsModuleTopology O (B n)]
     (hO : IsAdic (maximalIdeal O)) (hΛ : IsAdic (maximalIdeal Λ)) :
@@ -104,8 +106,8 @@ theorem comap_levelCoordinate_map_maximalIdeal_pow_le {k n : ℕ} (hkn : k ≤ n
     Ideal.span_singleton_le_iff_mem]
   exact ⟨le_rfl, Ideal.pow_le_pow_right hkn (one_add_X_pow_sub_one_mem_maximalIdeal_pow hp n)⟩
 
-/-- The completed coordinate identifies the maximal-ideal-adic topology on `O⟦X⟧` with
-the inverse-limit topology on the completed group algebra of `ℤ_p`. -/
+/-- The completed coordinate identifies the maximal-ideal-adic topology on {lean}`O⟦X⟧` with
+the inverse-limit topology on the completed group algebra of $`\mathbb{Z}_p`. -/
 theorem isHomeomorph_completedCoordinateEquiv [IsNoetherianRing O] [TopologicalSpace O]
     [TopologicalSpace Λ] (hO : IsAdic (maximalIdeal O)) (hΛ : IsAdic (maximalIdeal Λ)) :
     IsHomeomorph (completedCoordinateEquiv hp) := by

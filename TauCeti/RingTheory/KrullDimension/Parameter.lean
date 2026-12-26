@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Jacobson.Artinian
 public import Mathlib.RingTheory.Ideal.Quotient.Noetherian
 import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
 
+set_option doc.verso true
+
 /-!
 # Functions with finite zero fibres on affine curves
 

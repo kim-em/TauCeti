@@ -13,39 +13,46 @@ import Mathlib.Data.ENat.BigOperators
 import TauCeti.RingTheory.Ideal.Quotient.Semilocal
 import TauCeti.RingTheory.Localization.FiniteDimensional
 import TauCeti.RingTheory.OrderOfVanishing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order of a norm
 
-Let `A` be a Noetherian domain of Krull dimension at most one with fraction field `K`, and let `B`
-be a domain that is a finite `A`-algebra, with fraction field `L`. For a nonzero `b : B`, this
-file computes the order of the norm `N_{L/K}(b)` in two steps (Fulton, *Intersection Theory*,
+Let $`A` be a Noetherian domain of Krull dimension at most one with fraction field $`K`, and let
+$`B` be a domain that is a finite $`A`-algebra, with fraction field $`L`. For a nonzero $`b : B`,
+this file computes the order of the norm $`N_{L/K}(b)` in two steps (Fulton, _Intersection Theory_,
 Appendix A.3):
 
-* `TauCeti.ordFrac_norm_eq_coe_of_length_eq`: the order of `N_{L/K}(b)` is the `A`-length of
-  `B ⧸ bB`. The norm need not lie in `A`, since `A` need not be integrally closed, so its order is
-  Mathlib's `Ring.ordFrac A` on `K`. This is Fulton's determinant lemma (Appendix A.2)
-  (`LinearMap.ordFrac_det_eq_coe_of_length_eq`) for multiplication by `b` on the lattice `B ⊆ L`,
-  which spans `L` over `K` because `B` is integral over `A`
-  (`TauCeti.span_range_algebraMap_eq_top`).
-* `TauCeti.length_quotient_span_singleton_eq_finsum_ord`: for `A` local, that length is
-  `Σ_m ord_{B_m}(b) [κ(B_m) : κ(A)]` over the maximal ideals `m` of `B`.
-  It is the principal case of `Ideal.length_quotient_eq_finsum_length_localization`, which
-  decomposes the `A`-length of `B ⧸ J` over the localizations of `B` at its maximal ideals.
+* {forward}`TauCeti.ordFrac_norm_eq_coe_of_length_eq`: the order of $`N_{L/K}(b)` is the $`A`-length
+  of $`B / bB`. The norm need not lie in $`A`, since $`A` need not be integrally closed, so its
+  order is Mathlib's {name}`Ring.ordFrac` $`A` on $`K`. This is Fulton's determinant lemma (Appendix
+  A.2) ({name}`LinearMap.ordFrac_det_eq_coe_of_length_eq`) for multiplication by $`b` on the lattice
+  $`B \subseteq L`, which spans $`L` over $`K` because $`B` is integral over $`A`
+  ({name}`TauCeti.span_range_algebraMap_eq_top`).
+* {name}`TauCeti.length_quotient_span_singleton_eq_finsum_ord`: for $`A` local, that length is
+  $`\Sigma_m \operatorname{ord}_{B_m}(b) [\kappa(B_m) : \kappa(A)]` over the maximal ideals $`m` of
+  $`B`. It is the principal case of
+  {name (scope := "TauCeti.RingTheory.Length.Localization")}`Ideal.length_quotient_eq_finsum_length_localization`,
+  which decomposes the $`A`-length of $`B / J` over the localizations of $`B` at its maximal ideals.
 
-Together they give `ord_A N_{L/K}(b) = Σ_m [κ(B_m) : κ(A)] ord_{B_m}(b)`, the coefficient identity
-behind the pushforward of principal divisors along finite maps (Fulton, Proposition 1.4(b)).
-`TauCeti.ordFrac_norm_eq_finprod` states it for every nonzero `r` in `L`, multiplicatively in
-`ℤᵐ⁰`, with the orders taken in arbitrary localizations `R m` of `B` at its maximal ideals (such as
-the local rings of a scheme at the points of a fibre) and the residue degree read as the `A`-length
-of `B ⧸ m`. The orders are transported from `B_m` to `R m` by `TauCeti.Ring.ord_ringEquiv`.
-`TauCeti.ordFrac_norm_eq_finprod_of_isLocalization` is the same identity when `B` is a localization
-of a ring `B₀` and the orders are taken in localizations of `B₀` at the primes `m ∩ B₀`.
+Together they give
+$`\operatorname{ord}_A N_{L/K}(b) = \Sigma_m [\kappa(B_m) : \kappa(A)] \operatorname{ord}_{B_m}(b)`,
+the coefficient identity behind the pushforward of principal divisors along finite maps (Fulton,
+Proposition 1.4(b)). {forward}`TauCeti.ordFrac_norm_eq_finprod` states it for every nonzero $`r` in
+$`L`, multiplicatively in $`\mathbb{Z}^{m0}`, with the orders taken in arbitrary localizations
+$`R(m)` of $`B` at its maximal ideals (such as the local rings of a scheme at the points of a fibre)
+and the residue degree read as the $`A`-length of $`B / m`. The orders are transported from $`B_m`
+to $`R(m)` by {name}`TauCeti.Ring.ord_ringEquiv`.
+{forward}`TauCeti.ordFrac_norm_eq_finprod_of_isLocalization` is the same identity when $`B` is a
+localization of a ring $`B_0` and the orders are taken in localizations of $`B_0` at the primes
+$`m \cap B_0`.
 
-When `B` is free over `A`, the norm `N_{B/A}(b)` lies in `A` and the first step reads
-`length_A (B ⧸ bB) = ord_A N_{B/A}(b)` directly in `A`
-(`TauCeti.length_quotient_span_singleton_eq_ord_norm`), with no fraction fields and no
-hypothesis that `B` is a domain: `B ⧸ bB` is the cokernel of a matrix of multiplication by `b`.
+When $`B` is free over $`A`, the norm $`N_{B/A}(b)` lies in $`A` and the first step reads
+$`\operatorname{length}_A(B / bB) = \operatorname{ord}_A N_{B/A}(b)` directly in $`A`
+({forward}`TauCeti.length_quotient_span_singleton_eq_ord_norm`), with no fraction fields and no
+hypothesis that $`B` is a domain: $`B / bB` is the cokernel of a matrix of multiplication by $`b`.
 -/
 
 public section
@@ -59,10 +66,10 @@ variable {A K B L : Type*} [CommRing A] [Field K] [Algebra A K] [CommRing B] [Al
 variable [Nontrivial A] [IsNoetherianRing A] [Ring.KrullDimLE 1 A] [IsFractionRing A K]
   [Module.Finite A B]
 
-/-- **The order of a norm is a length** (Fulton, *Intersection Theory*, Appendix A.3, first step).
-Let `A` be a Noetherian domain of dimension at most one with fraction field `K`, and let `B` be a
-domain finite over `A`, with fraction field `L`. For nonzero `b : B` with `B ⧸ bB` of `A`-length
-`n`, the norm `N_{L/K}(b)` has order `n`. -/
+/-- *The order of a norm is a length* (Fulton, _Intersection Theory_, Appendix A.3, first step). Let
+{lean}`A` be a Noetherian domain of dimension at most one with fraction field {lean}`K`, and let
+{lean}`B` be a domain finite over {lean}`A`, with fraction field {lean}`L`. For nonzero $`b : B`
+with $`B / bB` of {lean}`A`-length {lean}`n`, the norm $`N_{L/K}(b)` has order {lean}`n`. -/
 theorem ordFrac_norm_eq_coe_of_length_eq {b : B} (hb : b ≠ 0) {n : ℕ}
     (hn : Module.length A (B ⧸ Ideal.span {b}) = n) :
     Ring.ordFrac A (Algebra.norm K (algebraMap B L b)) = Multiplicative.ofAdd (n : ℤ) := by
@@ -107,9 +114,9 @@ section Free
 variable {A B : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing A] [Ring.KrullDimLE 1 A]
   [CommRing B] [Algebra A B] [Module.Free A B] [Module.Finite A B]
 
-/-- **The length of `B ⧸ bB` is the order of the norm**, for a finite free algebra `B` over a
-Noetherian domain `A` of dimension at most one: `B ⧸ bB` is the cokernel of multiplication by `b`,
-whose determinant is `N_{B/A}(b)`. -/
+/-- *The length of $`B / bB` is the order of the norm*, for a finite free algebra {lean}`B` over a
+Noetherian domain {lean}`A` of dimension at most one: $`B / bB` is the cokernel of multiplication by
+{lean}`b`, whose determinant is $`N_{B/A}(b)`. -/
 theorem length_quotient_span_singleton_eq_ord_norm {b : B} (hb : Algebra.norm A b ≠ 0) :
     Module.length A (B ⧸ Ideal.span {b}) = Ring.ord A (Algebra.norm A b) := by
   classical
@@ -135,11 +142,13 @@ variable {A K B L : Type*} [CommRing A] [IsNoetherianRing A] [Ring.KrullDimLE 1 
   [∀ m, IsLocalization.AtPrime (R m) m.asIdeal] [∀ m, Algebra (R m) L]
   [∀ m, IsScalarTower B (R m) L] [∀ m, IsFractionRing (R m) L]
 
-/-- **The order of a norm, multiplicative form** (Fulton, *Intersection Theory*, Appendix A.3).
-Let `A` be a local Noetherian domain of dimension at most one with fraction field `K`, `B` a domain
-finite over `A` with fraction field `L`, and `R m` a localization of `B` at each maximal ideal
-`m`. For `b ≠ 0` in `B`, `ord_A N_{L/K}(b) = Σ_m [B ⧸ m : κ(A)] ord_{R m}(b)`, written
-multiplicatively in `ℤᵐ⁰`, with the residue degree read as the `A`-length of `B ⧸ m`. -/
+/-- *The order of a norm, multiplicative form* (Fulton, _Intersection Theory_, Appendix A.3). Let
+{lean}`A` be a local Noetherian domain of dimension at most one with fraction field {lean}`K`,
+{lean}`B` a domain finite over {lean}`A` with fraction field {lean}`L`, and $`R(m)` a localization
+of {lean}`B` at each maximal ideal $`m`. For $`b \ne 0` in {lean}`B`,
+$`\operatorname{ord}_A N_{L/K}(b) = \Sigma_m [B / m : \kappa(A)] \operatorname{ord}_{R m}(b)`,
+written multiplicatively in $`\mathbb{Z}^{m0}`, with the residue degree read as the {lean}`A`-length
+of $`B / m`. -/
 theorem ordFrac_norm_algebraMap_eq_finprod {b : B} (hb : b ≠ 0) :
     Ring.ordFrac A (Algebra.norm K (algebraMap B L b)) =
       ∏ᶠ m, Ring.ordFrac (R m) (algebraMap B L b) ^ (Module.length A (B ⧸ m.asIdeal)).toNat := by
@@ -167,12 +176,14 @@ theorem ordFrac_norm_algebraMap_eq_finprod {b : B} (hb : b ≠ 0) :
     Nat.cast_sum, Nat.cast_mul, nsmul_eq_mul, mul_comm, ofAdd_sum]
   exact map_prod (WithZero.coeMonoidHom (α := Multiplicative ℤ)) _ _
 
-/-- **The order of a norm** (Fulton, *Intersection Theory*, Appendix A.3). Let `A` be a local
-Noetherian domain of dimension at most one with fraction field `K`, `B` a domain finite over `A`
-with fraction field `L`, and `R m` a localization of `B` at each maximal ideal `m`. For `r ≠ 0`
-in `L`, `ord_A N_{L/K}(r) = Σ_m [B ⧸ m : κ(A)] ord_{R m}(r)`, written multiplicatively in `ℤᵐ⁰`,
-with the residue degree read as the `A`-length of `B ⧸ m`. This is the coefficient identity behind
-the pushforward of principal divisors along finite maps (Fulton, Proposition 1.4(b)). -/
+/-- *The order of a norm* (Fulton, _Intersection Theory_, Appendix A.3). Let {lean}`A` be a local
+Noetherian domain of dimension at most one with fraction field {lean}`K`, {lean}`B` a domain finite
+over {lean}`A` with fraction field {lean}`L`, and $`R(m)` a localization of {lean}`B` at each
+maximal ideal $`m`. For $`r \ne 0` in {lean}`L`,
+$`\operatorname{ord}_A N_{L/K}(r) = \Sigma_m [B / m : \kappa(A)] \operatorname{ord}_{R m}(r)`,
+written multiplicatively in $`\mathbb{Z}^{m0}`, with the residue degree read as the {lean}`A`-length
+of $`B / m`. This is the coefficient identity behind the pushforward of principal divisors along
+finite maps (Fulton, Proposition 1.4(b)). -/
 theorem ordFrac_norm_eq_finprod {r : L} (hr : r ≠ 0) :
     Ring.ordFrac A (Algebra.norm K r) =
       ∏ᶠ m, Ring.ordFrac (R m) r ^ (Module.length A (B ⧸ m.asIdeal)).toNat := by
@@ -207,11 +218,12 @@ variable {A K B L B₀ : Type*} [CommRing A] [IsNoetherianRing A] [Ring.KrullDim
   [∀ m, IsScalarTower B₀ (R m) L] [∀ m, IsFractionRing (R m) L]
 
 include S in
-/-- **The order of a norm, over a base ring** (Fulton, *Intersection Theory*, Appendix A.3).
-`TauCeti.ordFrac_norm_eq_finprod` when `B` is a localization of a ring `B₀` and the orders are
-taken in localizations `R m` of `B₀` at the primes `m ∩ B₀`. This is the form met on a scheme
-finite over an affine neighbourhood of a point: `B₀` is the ring of the affine preimage, `B` its
-semilocalization over the point, and `R m` the local rings of the points of the fibre. -/
+/-- *The order of a norm, over a base ring* (Fulton, _Intersection Theory_, Appendix A.3).
+{name}`TauCeti.ordFrac_norm_eq_finprod` when {lean}`B` is a localization of a ring {lean}`B₀` and
+the orders are taken in localizations $`R(m)` of {lean}`B₀` at the primes $`m \cap B_0`. This is the
+form met on a scheme finite over an affine neighbourhood of a point: {lean}`B₀` is the ring of the
+affine preimage, {lean}`B` its semilocalization over the point, and $`R(m)` the local rings of the
+points of the fibre. -/
 theorem ordFrac_norm_eq_finprod_of_isLocalization {r : L} (hr : r ≠ 0) :
     Ring.ordFrac A (Algebra.norm K r) =
       ∏ᶠ m, Ring.ordFrac (R m) r ^ (Module.length A (B ⧸ m.asIdeal)).toNat := by

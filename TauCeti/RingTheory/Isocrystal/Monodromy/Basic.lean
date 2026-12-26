@@ -10,43 +10,48 @@ public import Mathlib.RingTheory.Valuation.Basic
 public import Mathlib.RingTheory.WittVector.Isocrystal
 import TauCeti.LinearAlgebra.Charpoly.Projective
 import TauCeti.RingTheory.WittVector.FractionRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nilpotence of monodromy
 
-Let `R` be a commutative ring with an automorphism `σ`, and let `V` be a finite free `R`-module
-with a bijective `σ`-semilinear Frobenius `φ`. A *monodromy operator* is an `R`-linear
-endomorphism `N` of `V` satisfying the Frobenius–monodromy relation `N φ = c φ N` for a fixed
-scalar `c`. For `(φ, N)`-modules over the fraction field `K₀ = W(k)[1/p]` of the Witt vectors of a
-perfect field `k`, such as the Hyodo–Kato cohomology of a semistable degeneration, `σ` is the
-Witt vector Frobenius and `c = p`.
+Let $`R` be a commutative ring with an automorphism $`\sigma`, and let $`V` be a finite free
+$`R`-module with a bijective $`\sigma`-semilinear Frobenius $`\varphi`. A _monodromy operator_ is an
+$`R`-linear endomorphism $`N` of $`V` satisfying the Frobenius–monodromy relation
+$`N \varphi = c \varphi N` for a fixed scalar $`c`. For $`(\varphi, N)`-modules over the fraction
+field $`K_0 = W(k)[1/p]` of the Witt vectors of a perfect field $`k`, such as the Hyodo–Kato
+cohomology of a semistable degeneration, $`\sigma` is the Witt vector Frobenius and $`c = p`.
 
-If `σ` preserves a valuation `v` with `v c ≠ 1`, the relation forces `N ^ dim V = 0`. The
-general statements only ask that the equation `σ(a) c ^ k = a` with `k ≥ 1` have no solution
-`a ≠ 0`; over `K₀` with `c = p` this holds without choosing a valuation. The coefficients of the
-reversed characteristic polynomial of `N` satisfy this equation, because `φ` conjugates `N` to a
-scalar multiple of itself.
+If $`\sigma` preserves a valuation $`v` with $`v c \ne 1`, the relation forces $`N^{\dim V} = 0`.
+The general statements only ask that the equation $`\sigma(a) c^k = a` with $`k \ge 1` have no
+solution $`a \ne 0`; over $`K_0` with $`c = p` this holds without choosing a valuation. The
+coefficients of the reversed characteristic polynomial of $`N` satisfy this equation, because
+$`\varphi` conjugates $`N` to a scalar multiple of itself.
 
-Neither the bijectivity of `φ` nor the finiteness of `V` can be dropped: for `φ = 0` every `N`
-satisfies the relation, and on the `ℚ_p`-vector space with basis `(e_i)_(i ∈ ℤ)` the shift
-`φ (e_i) = e_(i+1)` and `N (e_i) = p ^ i e_(i-1)` satisfy `N φ = p φ N`, while `N` is not
-nilpotent.
+Neither the bijectivity of $`\varphi` nor the finiteness of $`V` can be dropped: for $`\varphi = 0`
+every $`N` satisfies the relation, and on the $`\mathbb{Q}_p`-vector space with basis
+$`(e_i)_{i \in \mathbb{Z}}` the shift $`\varphi (e_i) = e_{i+1}` and $`N (e_i) = p^i e_{i-1}`
+satisfy $`N \varphi = p \varphi N`, while $`N` is not nilpotent.
 
 ## Main results
 
-* `TauCeti.charpoly_eq_X_pow_finrank_of_frobenius_monodromy`,
-  `TauCeti.pow_finrank_eq_zero_of_frobenius_monodromy`: if `N φ = c φ N` and `σ(a) c ^ k = a`
-  with `k ≥ 1` forces `a = 0`, then `N.charpoly = X ^ dim V` and `N ^ dim V = 0`.
-* `TauCeti.pow_finrank_eq_zero_of_frobenius_monodromy_of_valuation`: the same conclusion over a
-  field when `σ` preserves a valuation `v` with `v c ≠ 1`.
-* `TauCeti.pow_finrank_eq_zero_of_isocrystal_monodromy`: on a finite-dimensional isocrystal over
-  the fraction field `K(p, k)` of `W(k)` in the sense of Mathlib's `WittVector.Isocrystal`, every
-  linear `N` with `N Φ = p Φ N` satisfies `N ^ dim V = 0`. The input over `K(p, k)` is
-  `WittVector.FractionRing.eq_zero_of_frobenius_mul_p_pow_eq`.
+* {forward}`TauCeti.charpoly_eq_X_pow_finrank_of_frobenius_monodromy`,
+  {forward}`TauCeti.pow_finrank_eq_zero_of_frobenius_monodromy`: if $`N \varphi = c \varphi N` and
+  $`\sigma(a) c^k = a` with $`k \ge 1` forces $`a = 0`, then
+  $`\operatorname{charpoly}(N) = X^{\dim V}` and $`N^{\dim V} = 0`.
+* {forward}`TauCeti.pow_finrank_eq_zero_of_frobenius_monodromy_of_valuation`: the same conclusion
+  over a field when $`\sigma` preserves a valuation $`v` with $`v c \ne 1`.
+* {forward}`TauCeti.pow_finrank_eq_zero_of_isocrystal_monodromy`: on a finite-dimensional isocrystal
+  over the fraction field $`K(p, k)` of $`W(k)` in the sense of Mathlib's
+  {name}`WittVector.Isocrystal`, every linear $`N` with $`N \Phi = p \Phi N` satisfies
+  $`N^{\dim V} = 0`. The input over $`K(p, k)` is
+  {name}`WittVector.FractionRing.eq_zero_of_frobenius_mul_p_pow_eq`.
 
 ## References
 
-* O. Hyodo and K. Kato, *Semi-stable reduction and crystalline cohomology with logarithmic poles*,
+* O. Hyodo and K. Kato, _Semi-stable reduction and crystalline cohomology with logarithmic poles_,
   Astérisque 223 (1994), 221–268, §3.2 and §3.4.
 -/
 
@@ -62,8 +67,8 @@ variable {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V] [Module.Free R
   [Module.Finite R V] {σ σ' : R →+* R} [RingHomInvPair σ σ'] [RingHomInvPair σ' σ]
   {φ : V ≃ₛₗ[σ] V} {N : Module.End R V} {c : R}
 
-/-- Under the Frobenius–monodromy relation `N φ = c φ N`, the coefficient `a_k` of `X ^ k` in the
-reversed characteristic polynomial of `N` satisfies `σ(a_k) c ^ k = a_k`. -/
+/-- Under the Frobenius–monodromy relation $`N \varphi = c \varphi N`, the coefficient $`a_k` of
+$`X^k` in the reversed characteristic polynomial of {lean}`N` satisfies $`\sigma(a_k) c^k = a_k`. -/
 private theorem map_coeff_reverse_charpoly_mul_pow (hN : ∀ x, N (φ x) = c • φ (N x)) (k : ℕ) :
     σ (N.charpoly.reverse.coeff k) * c ^ k = N.charpoly.reverse.coeff k := by
   -- `φ` conjugates `σ⁻¹(c) • N` to `N`.
@@ -74,10 +79,10 @@ private theorem map_coeff_reverse_charpoly_mul_pow (hN : ∀ x, N (φ x) = c •
     RingHomInvPair.comp_apply_eq₂, LinearMap.projectiveCharpolyRev_eq_reverse_charpoly] at h
   exact (mul_comm _ _).trans h.symm
 
-/-- **Nilpotence of monodromy**, characteristic polynomial form. Let `φ` be a `σ`-semilinear
-automorphism of a finite free module `V` and `N` an endomorphism with `N φ = c φ N`. If the only
-solution of `σ(a) c ^ k = a` with `k ≥ 1` is `a = 0`, then the characteristic polynomial of `N`
-is `X ^ dim V`. -/
+/-- *Nilpotence of monodromy*, characteristic polynomial form. Let {lean}`φ` be a
+{lean}`σ`-semilinear automorphism of a finite free module {lean}`V` and {lean}`N` an endomorphism
+with $`N \varphi = c \varphi N`. If the only solution of $`\sigma(a) c^k = a` with $`k \ge 1` is
+$`a = 0`, then the characteristic polynomial of {lean}`N` is $`X^{\dim V}`. -/
 theorem charpoly_eq_X_pow_finrank_of_frobenius_monodromy (hN : ∀ x, N (φ x) = c • φ (N x))
     (hc : ∀ a : R, ∀ k : ℕ, k ≠ 0 → σ a * c ^ k = a → a = 0) :
     N.charpoly = X ^ finrank R V := by
@@ -94,9 +99,9 @@ theorem charpoly_eq_X_pow_finrank_of_frobenius_monodromy (hN : ∀ x, N (φ x) =
     exact (LinearMap.charpoly_monic N).coeff_natDegree
   · rw [ite_eq_right hj.ne', coeff_eq_zero_of_natDegree_lt (by rwa [LinearMap.charpoly_natDegree])]
 
-/-- **Nilpotence of monodromy**. Let `φ` be a `σ`-semilinear automorphism of a finite free
-module `V` and `N` an endomorphism with `N φ = c φ N`. If the only solution of `σ(a) c ^ k = a`
-with `k ≥ 1` is `a = 0`, then `N ^ dim V = 0`. -/
+/-- *Nilpotence of monodromy*. Let {lean}`φ` be a {lean}`σ`-semilinear automorphism of a finite free
+module {lean}`V` and {lean}`N` an endomorphism with $`N \varphi = c \varphi N`. If the only solution
+of $`\sigma(a) c^k = a` with $`k \ge 1` is $`a = 0`, then $`N^{\dim V} = 0`. -/
 theorem pow_finrank_eq_zero_of_frobenius_monodromy (hN : ∀ x, N (φ x) = c • φ (N x))
     (hc : ∀ a : R, ∀ k : ℕ, k ≠ 0 → σ a * c ^ k = a → a = 0) :
     N ^ finrank R V = 0 := by
@@ -110,10 +115,10 @@ variable {L V Γ₀ : Type*} [Field L] [AddCommGroup V] [Module L V] [FiniteDime
   [LinearOrderedCommGroupWithZero Γ₀] {σ σ' : L →+* L} [RingHomInvPair σ σ']
   [RingHomInvPair σ' σ] {φ : V ≃ₛₗ[σ] V} {N : Module.End L V} {c : L}
 
-/-- **Nilpotence of monodromy** over a valued field. Let `σ` be an automorphism of a field `L`
-preserving a valuation `v`, let `φ` be a `σ`-semilinear automorphism of a finite-dimensional
-`L`-vector space `V`, and let `N` be an endomorphism with `N φ = c φ N`, where `v c ≠ 1`. Then
-`N ^ dim V = 0`. -/
+/-- *Nilpotence of monodromy* over a valued field. Let {lean}`σ` be an automorphism of a field
+{lean}`L` preserving a valuation {lean}`v`, let {lean}`φ` be a {lean}`σ`-semilinear automorphism of
+a finite-dimensional {lean}`L`-vector space {lean}`V`, and let {lean}`N` be an endomorphism with
+$`N \varphi = c \varphi N`, where {lean}`v c ≠ 1`. Then $`N^{\dim V} = 0`. -/
 theorem pow_finrank_eq_zero_of_frobenius_monodromy_of_valuation {v : Valuation L Γ₀}
     (hv : ∀ x, v (σ x) = v x) (hvc : v c ≠ 1) (hN : ∀ x, N (φ x) = c • φ (N x)) :
     N ^ finrank L V = 0 :=
@@ -135,10 +140,10 @@ open scoped Isocrystal
 variable (p : ℕ) [Fact p.Prime] (k : Type*) [CommRing k] [IsDomain k] [CharP k p]
   [PerfectRing k p]
 
-/-- **Nilpotence of Hyodo–Kato monodromy**. On a finite-dimensional isocrystal `V` over the
-fraction field `K(p, k)` of the Witt vectors `W(k)` of a perfect domain `k` of characteristic `p`,
-every linear endomorphism `N` satisfying `N Φ = p Φ N` with the Frobenius `Φ` of `V` has
-`N ^ dim V = 0`. -/
+/-- *Nilpotence of Hyodo–Kato monodromy*. On a finite-dimensional isocrystal {lean}`V` over the
+fraction field $`K(p, k)` of the Witt vectors $`W(k)` of a perfect domain {lean}`k` of
+characteristic {lean}`p`, every linear endomorphism {lean}`N` satisfying $`N \Phi = p \Phi N` with
+the Frobenius $`\Phi` of {lean}`V` has $`N^{\dim V} = 0`. -/
 theorem pow_finrank_eq_zero_of_isocrystal_monodromy {V : Type*} [AddCommGroup V]
     [Isocrystal p k V] [FiniteDimensional K(p, k) V] {N : V →ₗ[K(p, k)] V}
     (hN : ∀ x, N (Φ(p, k) x) = (p : K(p, k)) • Φ(p, k) (N x)) :

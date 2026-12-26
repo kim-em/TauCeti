@@ -8,57 +8,65 @@ module
 public import TauCeti.RingTheory.MilnorK.Transfer
 public import TauCeti.RingTheory.Polynomial.Factors
 import TauCeti.Algebra.BigOperators.Finprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the simple transfer
 
-Let `F' / F` be a field extension, not necessarily finite or algebraic, and let `π` be a monic
-irreducible polynomial over `F`. Over `F'` it factors as `π = ∏ᵢ πᵢ ^ eᵢ` with distinct monic
-irreducible `πᵢ`, indexed by `Polynomial.Factors`. The transfer
-`N_π : K_nᴹ(F[t]/(π)) → K_nᴹ(F)` at the place `π` of `F(t)` (`TauCeti.MilnorK.ratFuncPlaceTransfer`)
-satisfies the **base change formula**
+Let $`F' / F` be a field extension, not necessarily finite or algebraic, and let $`\pi` be a monic
+irreducible polynomial over $`F`. Over $`F'` it factors as $`\pi = \prod_i \pi_i^{e_i}` with
+distinct monic irreducible $`\pi_i`, indexed by {name}`Polynomial.Factors`. The transfer
+$`N_\pi : K_n^M(F[t]/(\pi)) \to K_n^M(F)` at the place $`\pi` of $`F(t)`
+({name}`TauCeti.MilnorK.ratFuncPlaceTransfer`) satisfies the *base change formula*
 
-`res_{F'/F} ∘ N_π = Σᵢ eᵢ · N_{πᵢ} ∘ resᵢ`,
+$`\operatorname{res}_{F'/F} \circ N_\pi = \sum_i e_i \cdot N_{\pi_i} \circ \operatorname{res}_i`,
 
-where `res_{F'/F}` is the map `K_nᴹ(F) → K_nᴹ(F')` and `resᵢ` is induced by the map
-`F[t]/(π) → F'[t]/(πᵢ)` applying `F → F'` to the coefficients
-(`TauCeti.MilnorK.degreeMap_algebraMap_ratFuncPlaceTransfer`). When `π` stays irreducible over
-`F'` there is a single term, `res_{F'/F} ∘ N_π = N_π ∘ res`
-(`TauCeti.MilnorK.degreeMap_algebraMap_ratFuncPlaceTransfer_of_irreducible`). When `π` is
-separable, as it always is in characteristic zero, the multiplicities `eᵢ` are all one, over every
-extension `F'`, such as a completion of `F`
-(`TauCeti.MilnorK.degreeMap_algebraMap_ratFuncPlaceTransfer_of_separable`).
+where $`\operatorname{res}_{F'/F}` is the map $`K_n^M(F) \to K_n^M(F')` and $`\operatorname{res}_i`
+is induced by the map $`F[t]/(\pi) \to F'[t]/(\pi_i)` applying $`F \to F'` to the coefficients
+({forward}`TauCeti.MilnorK.degreeMap_algebraMap_ratFuncPlaceTransfer`). When $`\pi` stays
+irreducible over $`F'` there is a single term,
+$`\operatorname{res}_{F'/F} \circ N_\pi = N_\pi \circ \operatorname{res}`
+({forward}`TauCeti.MilnorK.degreeMap_algebraMap_ratFuncPlaceTransfer_of_irreducible`). When $`\pi`
+is separable, as it always is in characteristic zero, the multiplicities $`e_i` are all one, over
+every extension $`F'`, such as a completion of $`F`
+({forward}`TauCeti.MilnorK.degreeMap_algebraMap_ratFuncPlaceTransfer_of_separable`).
 
-For a finite simple extension `F⟮a⟯ / F` with minimal polynomial `π`, the field `F'[t]/(πᵢ)` is
-`F'(aᵢ)` for the root `aᵢ` of `πᵢ` given by the class of `t`, and the formula reads
-`res_{F'/F} ∘ N_{a/F} = Σᵢ eᵢ · N_{aᵢ/F'} ∘ resᵢ`, with `resᵢ` induced by the `F`-embedding
-`F⟮a⟯ → F'(aᵢ)` sending `a` to `aᵢ` (`TauCeti.MilnorK.degreeMap_algebraMap_simpleTransfer`).
+For a finite simple extension $`F(a) / F` with minimal polynomial $`\pi`, the field $`F'[t]/(\pi_i)`
+is $`F'(a_i)` for the root $`a_i` of $`\pi_i` given by the class of $`t`, and the formula reads
+$`\operatorname{res}_{F'/F} \circ N_{a/F} = \sum_i e_i \cdot N_{a_i/F'} \circ \operatorname{res}_i`,
+with $`\operatorname{res}_i` induced by the $`F`-embedding $`F(a) \to F'(a_i)` sending $`a` to
+$`a_i` ({forward}`TauCeti.MilnorK.degreeMap_algebraMap_simpleTransfer`).
 
-The proof goes through Weil's formula. Choose `y ∈ K_{n+1}ᴹ(F(t))` with residue `x` at `π` and zero
-at the other finite places, so that `N_π(x) = -∂_∞(y)`. The image of `y` in `K_{n+1}ᴹ(F'(t))` has
-residue at infinity the image of `∂_∞ y`, residue `eᵢ resᵢ(x)` at `πᵢ`, and residue zero at every
-other monic irreducible `q` over `F'`: the monic irreducible polynomials over `F` whose images `q`
-divides all differ from `π`, so `y` has residue zero at each of them
-(`TauCeti.MilnorK.ratFuncInftyResidue_map_ratFuncMapRingHom`,
-`TauCeti.MilnorK.ratFuncResidue_map_ratFuncMapRingHom` and
-`TauCeti.MilnorK.ratFuncResidue_map_ratFuncMapRingHom_eq_zero`). Weil's formula over `F'`
-(`TauCeti.MilnorK.neg_ratFuncInftyResidue_eq_finsum`) then expresses the image of `N_π(x)` as the
-sum of the terms `eᵢ N_{πᵢ}(resᵢ x)`.
+The proof goes through Weil's formula. Choose $`y \in K_{n+1}^M(F(t))` with residue $`x` at $`\pi`
+and zero at the other finite places, so that $`N_\pi(x) = -\partial_\infty(y)`. The image of $`y` in
+$`K_{n+1}^M(F'(t))` has residue at infinity the image of $`\partial_\infty(y)`, residue
+$`e_i \operatorname{res}_i(x)` at $`\pi_i`, and residue zero at every other monic irreducible $`q`
+over $`F'`: the monic irreducible polynomials over $`F` whose images $`q` divides all differ from
+$`\pi`, so $`y` has residue zero at each of them
+({name}`TauCeti.MilnorK.ratFuncInftyResidue_map_ratFuncMapRingHom`,
+{name}`TauCeti.MilnorK.ratFuncResidue_map_ratFuncMapRingHom` and
+{name}`TauCeti.MilnorK.ratFuncResidue_map_ratFuncMapRingHom_eq_zero`). Weil's formula over $`F'`
+({name}`TauCeti.MilnorK.neg_ratFuncInftyResidue_eq_finsum`) then expresses the image of
+$`N_{\pi}(x)` as the sum of the terms $`e_i N_{\pi_i}(\operatorname{res}_i(x))`.
 
 ## Main results
 
-* `TauCeti.MilnorK.degreeMap_algebraMap_ratFuncPlaceTransfer`: the base change formula
-  `res_{F'/F} ∘ N_π = Σᵢ eᵢ · N_{πᵢ} ∘ resᵢ` for the transfer at a finite place of `F(t)`.
-* `TauCeti.MilnorK.degreeMap_algebraMap_ratFuncPlaceTransfer_of_irreducible`: the case where `π`
-  stays irreducible over `F'`.
-* `TauCeti.MilnorK.degreeMap_algebraMap_ratFuncPlaceTransfer_of_separable`: the case where `π` is
-  separable, so that all the multiplicities `eᵢ` are one.
-* `TauCeti.MilnorK.degreeMap_algebraMap_simpleTransfer`: the base change formula
-  `res_{F'/F} ∘ N_{a/F} = Σᵢ eᵢ · N_{aᵢ/F'} ∘ resᵢ` for the simple transfer.
+* {forward}`TauCeti.MilnorK.degreeMap_algebraMap_ratFuncPlaceTransfer`: the base change formula
+  $`\operatorname{res}_{F'/F} \circ N_\pi = \sum_i e_i \cdot N_{\pi_i} \circ \operatorname{res}_i`
+  for the transfer at a finite place of $`F(t)`.
+* {forward}`TauCeti.MilnorK.degreeMap_algebraMap_ratFuncPlaceTransfer_of_irreducible`: the case
+  where $`\pi` stays irreducible over $`F'`.
+* {forward}`TauCeti.MilnorK.degreeMap_algebraMap_ratFuncPlaceTransfer_of_separable`: the case where
+  $`\pi` is separable, so that all the multiplicities $`e_i` are one.
+* {forward}`TauCeti.MilnorK.degreeMap_algebraMap_simpleTransfer`: the base change formula
+  $`\operatorname{res}_{F'/F} \circ N_{a/F} = \sum_i e_i \cdot N_{a_i/F'} \circ \operatorname{res}_i`
+  for the simple transfer.
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
   Mathematics 145 (2013), Exercise III.7.7.
 -/
 
@@ -71,11 +79,12 @@ namespace TauCeti.MilnorK
 
 variable {F F' : Type*} [Field F] [Field F'] [Algebra F F']
 
-/-- **Base change of the transfer at a finite place.** Let `F' / F` be a field extension, not
-necessarily finite or algebraic, and `π` a monic irreducible polynomial over `F`, with factorization
-`π = ∏ᵢ πᵢ ^ eᵢ` over `F'` into distinct monic irreducible `πᵢ`. Then for `x ∈ K_nᴹ(F[t]/(π))` the
-image of `N_π(x)` in `K_nᴹ(F')` is `Σᵢ eᵢ N_{πᵢ}(resᵢ x)`, where `resᵢ x` is the image of `x` under
-the map `F[t]/(π) → F'[t]/(πᵢ)` induced by `F → F'`. -/
+/-- *Base change of the transfer at a finite place.* Let $`F' / F` be a field extension, not
+necessarily finite or algebraic, and {lean}`π` a monic irreducible polynomial over {lean}`F`, with
+factorization $`\pi = \prod_i \pi_i^{e_i}` over {lean}`F'` into distinct monic irreducible $`\pi_i`.
+Then for $`x \in K_n^M(F[t]/(\pi))` the image of $`N_{\pi}(x)` in $`K_n^M(F')` is
+$`\sum_i e_i N_{\pi_i}(\operatorname{res}_i(x))`, where $`\operatorname{res}_i(x)` is the image of
+{lean}`x` under the map $`F[t]/(\pi) \to F'[t]/(\pi_i)` induced by $`F \to F'`. -/
 theorem degreeMap_algebraMap_ratFuncPlaceTransfer {n : ℕ}
     (π : {π : F[X] // π.Monic ∧ Irreducible π}) (x : degree (F[X] ⧸ Ideal.span {(π : F[X])}) n) :
     degreeMap (algebraMap F F') n (ratFuncPlaceTransfer F n π x) =
@@ -124,9 +133,11 @@ theorem degreeMap_algebraMap_ratFuncPlaceTransfer {n : ℕ}
         π.property.2 q.irreducible q.dvd, hπ, Submodule.coe_smul_of_tower, coe_degreeMap])
   rw [hres, map_nsmul, Submodule.coe_smul_of_tower]
 
-/-- **Base change of the transfer at a place that stays irreducible.** If the monic irreducible
-polynomial `π` over `F` stays irreducible over `F'`, then `res_{F'/F} ∘ N_π = N_π ∘ res`, where
-`res` is induced by the map `F[t]/(π) → F'[t]/(π)` applying `F → F'` to the coefficients. -/
+/-- *Base change of the transfer at a place that stays irreducible.* If the monic irreducible
+polynomial {lean}`π` over {lean}`F` stays irreducible over {lean}`F'`, then
+$`\operatorname{res}_{F'/F} \circ N_\pi = N_\pi \circ \operatorname{res}`, where
+$`\operatorname{res}` is induced by the map $`F[t]/(\pi) \to F'[t]/(\pi)` applying $`F \to F'` to
+the coefficients. -/
 theorem degreeMap_algebraMap_ratFuncPlaceTransfer_of_irreducible {n : ℕ}
     (π : {π : F[X] // π.Monic ∧ Irreducible π})
     (hπ : Irreducible ((π : F[X]).map (algebraMap F F')))
@@ -145,9 +156,10 @@ theorem degreeMap_algebraMap_ratFuncPlaceTransfer_of_irreducible {n : ℕ}
     finsum_eq_single _ q₀ fun q hq ↦ (hq (huniq q)).elim,
     multiplicity_self (.of_not_isUnit hπ.not_isUnit hπ.ne_zero), one_smul]
 
-/-- **Base change of the transfer at a separable place.** If the monic irreducible polynomial `π`
-over `F` is separable, its monic irreducible factors `πᵢ` over `F'` all have multiplicity one, so
-that `res_{F'/F} ∘ N_π = Σᵢ N_{πᵢ} ∘ resᵢ`. -/
+/-- *Base change of the transfer at a separable place.* If the monic irreducible polynomial
+{lean}`π` over {lean}`F` is separable, its monic irreducible factors $`\pi_i` over {lean}`F'` all
+have multiplicity one, so that
+$`\operatorname{res}_{F'/F} \circ N_\pi = \sum_i N_{\pi_i} \circ \operatorname{res}_i`. -/
 theorem degreeMap_algebraMap_ratFuncPlaceTransfer_of_separable {n : ℕ}
     (π : {π : F[X] // π.Monic ∧ Irreducible π}) (hπ : (π : F[X]).Separable)
     (x : degree (F[X] ⧸ Ideal.span {(π : F[X])}) n) :
@@ -163,15 +175,17 @@ theorem degreeMap_algebraMap_ratFuncPlaceTransfer_of_separable {n : ℕ}
     q.irreducible.not_isUnit (hπ.map.squarefree _ (by rwa [← sq]))
   rw [multiplicity_eq_of_dvd_of_not_dvd (by rw [pow_one]; exact q.dvd) hsq, one_smul]
 
-/-- **Base change of the simple transfer** (Weibel, *K-book*, Exercise III.7.7). Let `F' / F` be a
-field extension, `a` integral over `F` with minimal polynomial `π`, and `π = ∏ᵢ πᵢ ^ eᵢ` the
-factorization over `F'` into distinct monic irreducible `πᵢ`. Let `aᵢ` be the class of `t` in
-`F'[t]/(πᵢ)`, a root of `πᵢ`, so that `N_{πᵢ}` is the simple transfer `N_{aᵢ/F'}`. Then
-`res_{F'/F} ∘ N_{a/F} = Σᵢ eᵢ · N_{aᵢ/F'} ∘ resᵢ` on `K_nᴹ(F⟮a⟯)`, where `resᵢ` is induced by the
-`F`-embedding `F⟮a⟯ → F'[t]/(πᵢ)` sending `a` to `aᵢ`: the identification `F⟮a⟯ ≅ F[t]/(π)` followed
-by the map `F[t]/(π) → F'[t]/(πᵢ)` applying `F → F'` to the coefficients. As in
-`TauCeti.MilnorK.simpleTransfer`, the identification lands in `AdjoinRoot π`, which is by
-definition `F[t]/(π)`. -/
+/-- *Base change of the simple transfer* (Weibel, _K-book_, Exercise III.7.7). Let $`F' / F` be a
+field extension, {lean}`a` integral over {lean}`F` with minimal polynomial $`\pi`, and
+$`\pi = \prod_i \pi_i^{e_i}` the factorization over {lean}`F'` into distinct monic irreducible
+$`\pi_i`. Let $`a_i` be the class of $`t` in $`F'[t]/(\pi_i)`, a root of $`\pi_i`, so that
+$`N_{\pi_i}` is the simple transfer $`N_{a_i/F'}`. Then
+$`\operatorname{res}_{F'/F} \circ N_{a/F} = \sum_i e_i \cdot N_{a_i/F'} \circ \operatorname{res}_i`
+on $`K_n^M(F(a))`, where $`\operatorname{res}_i` is induced by the {lean}`F`-embedding
+$`F(a) \to F'[t]/(\pi_i)` sending {lean}`a` to $`a_i`: the identification $`F(a) \simeq F[t]/(\pi)`
+followed by the map $`F[t]/(\pi) \to F'[t]/(\pi_i)` applying $`F \to F'` to the coefficients. As in
+{name}`TauCeti.MilnorK.simpleTransfer`, the identification lands in
+$`\operatorname{AdjoinRoot}(\pi)`, which is by definition $`F[t]/(\pi)`. -/
 theorem degreeMap_algebraMap_simpleTransfer {E : Type*} [Field E] [Algebra F E] {a : E}
     (h : IsIntegral F a) {n : ℕ} (x : degree F⟮a⟯ n) :
     degreeMap (algebraMap F F') n (simpleTransfer h n x) =

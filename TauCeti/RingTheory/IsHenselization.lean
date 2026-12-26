@@ -11,60 +11,75 @@ public import TauCeti.RingTheory.LocalRing.ResidueField.Quotient
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.RingTheory.Flat.TorsionFree
 import TauCeti.RingTheory.Henselian.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recognising a henselization at a field-valued point
 
-Let `R` be a commutative ring and `L` a field equipped with an `R`-algebra structure, determining
-the prime `𝔭 = ker (R → L)` of `R`. An `R`-algebra `A` (in the universe of `R`) together with an
-`R`-algebra map `ψ : A →ₐ[R] L` is a *henselization* of `R` at `R → L` (`TauCeti.IsHenselization ψ`)
-if:
+Let $`R` be a commutative ring and $`L` a field equipped with an $`R`-algebra structure, determining
+the prime $`\mathfrak{p} = \ker (R \to L)` of $`R`. An $`R`-algebra $`A` (in the universe of $`R`)
+together with an $`R`-algebra map $`\psi` from $`A` to $`L` is a _henselization_ of $`R` at
+$`R \to L` ({forward}`TauCeti.IsHenselization` for $`\psi`) if:
 
-1. `A` is a Henselian local ring (`henselianLocalRing`),
-2. `A` is ind-étale over `R` (`indEtale`), and
-3. `ψ` is surjective (`surjective`), so its kernel is the maximal ideal of `A` and `ψ` identifies
-   the residue field of `A` with `L` (`residueFieldEquiv`).
+1. $`A` is a Henselian local ring
+   ({forward (full := TauCeti.IsHenselization.henselianLocalRing)}`henselianLocalRing`),
+2. $`A` is ind-étale over $`R` ({forward (full := TauCeti.IsHenselization.indEtale)}`indEtale`), and
+3. $`\psi` is surjective ({forward (full := TauCeti.IsHenselization.surjective)}`surjective`), so
+   its kernel is the maximal ideal of $`A` and $`\psi` identifies the residue field of $`A` with
+   $`L` ({forward (full := TauCeti.IsHenselization.residueFieldEquiv)}`residueFieldEquiv`).
 
-No local-ring hypothesis is placed on `R`: when `R` is local with residue field `κ`, taking
-`L = κ` recognises the ordinary henselization of `R`, while taking `L` to be a separable closure of
-`κ` recognises the strict henselization (Stacks, Definition 10.155.3 (04GQ)). Every model —
-whether a colimit of pointed étale neighbourhoods or a stalk in the étale topology — can then be
-compared through this predicate without reference to its construction.
+No local-ring hypothesis is placed on $`R`: when $`R` is local with residue field $`\kappa`, taking
+$`L = \kappa` recognises the ordinary henselization of $`R`, while taking $`L` to be a separable
+closure of $`\kappa` recognises the strict henselization (Stacks, Definition 10.155.3 (04GQ)). Every
+model — whether a colimit of pointed étale neighbourhoods or a stalk in the étale topology — can
+then be compared through this predicate without reference to its construction.
 
 The comparison rests on two theorems:
 
-* `TauCeti.IsHenselization.existsUnique_comp_eq` (Stacks, Lemma 10.154.6 (08HR)): if `A` is any
-  ind-étale `R`-algebra with an `R`-algebra map `ψ : A →ₐ[R] L` and `χ : B →ₐ[R] L` is a surjective
-  `R`-algebra map out of a Henselian local `R`-algebra `B`, there is a unique `R`-algebra map
-  `f : A →ₐ[R] B` satisfying `χ ∘ f = ψ`. Neither Henselianity of `A` nor surjectivity of `ψ` is
-  used, so this applies both to a henselization and to each étale stage of a colimit presentation.
-* `TauCeti.IsHenselization.bijective_of_comp_eq` (Stacks, Lemma 10.154.7 (08HT)): when both `ψ`
-  and `χ` satisfy `IsHenselization`, every `R`-algebra map `f : A →ₐ[R] B` with `χ ∘ f = ψ` is
-  bijective. Assembling the unique compatible map (`lift`) into an isomorphism via
-  `AlgEquiv.ofBijective` produces the canonical `R`-algebra isomorphism `algEquiv ψ χ : A ≃ₐ[R] B`
-  over `L`.
+* {forward}`TauCeti.IsHenselization.existsUnique_comp_eq` (Stacks, Lemma 10.154.6 (08HR)): if $`A`
+  is any ind-étale $`R`-algebra with an $`R`-algebra map $`\psi` from $`A` to $`L` and $`\chi` from
+  $`B` to $`L` is a surjective $`R`-algebra map out of a Henselian local $`R`-algebra $`B`, there is
+  a unique $`R`-algebra map $`f` from $`A` to $`B` satisfying $`\chi \circ f = \psi`. Neither
+  Henselianity of $`A` nor surjectivity of $`\psi` is used, so this applies both to a henselization
+  and to each étale stage of a colimit presentation.
+* {forward}`TauCeti.IsHenselization.bijective_of_comp_eq` (Stacks, Lemma 10.154.7 (08HT)): when both
+  $`\psi` and $`\chi` satisfy {forward (full := TauCeti.IsHenselization)}`IsHenselization`, every
+  $`R`-algebra map $`f` from $`A` to $`B` with $`\chi \circ f = \psi` is bijective. Assembling the
+  unique compatible map ({forward (full := TauCeti.IsHenselization.lift)}`lift`) into an isomorphism
+  via {name}`AlgEquiv.ofBijective` produces the canonical $`R`-algebra isomorphism
+  {forward}`TauCeti.IsHenselization.algEquiv` of $`\psi` and $`\chi`, from $`A` to $`B` over $`L`.
 
 ## Implementation notes
 
-Neither `IsHenselization.henselianLocalRing` nor `IsHenselization.indEtale` can be registered as a
-global typeclass instance, because `L` and `ψ` (and `R` in the first case) do not appear in the
-target type. Helper lemmas whose statements mention local-ring operations such as `maximalIdeal A`
-or `ResidueField A` take `[IsLocalRing A]` as a typeclass argument so callers that already carry a
-local-ring instance on `A` find it automatically, while callers working with an abstract
-`[h : IsHenselization ψ]` obtain `IsLocalRing A` from `h.isLocalRing`. By contrast, `IsLocalHom ψ`
-mentions `ψ` directly and is registered as a global instance (`IsHenselization.isLocalHom`).
+Neither
+{forward (full := TauCeti.IsHenselization.henselianLocalRing)}`IsHenselization.henselianLocalRing`
+nor {forward (full := TauCeti.IsHenselization.indEtale)}`IsHenselization.indEtale` can be registered
+as a global typeclass instance, because $`L` and $`\psi` (and $`R` in the first case) do not appear
+in the target type. Helper lemmas whose statements mention local-ring operations such as
+$`\operatorname{maximalIdeal}(A)` or {name (full := IsLocalRing.ResidueField)}`ResidueField` of $`A`
+take {name}`IsLocalRing` of $`A` as a typeclass argument so callers that already carry a local-ring
+instance on $`A` find it automatically, while callers working with an abstract instance $`h` of
+{forward}`TauCeti.IsHenselization` for $`\psi` obtain {name}`IsLocalRing` of $`A` from
+{forward}`TauCeti.IsHenselization.isLocalRing` applied to $`h`. By contrast,
+{name}`IsLocalHom` of $`\psi` mentions $`\psi` directly and is registered as a global instance
+({forward (full := TauCeti.IsHenselization.isLocalHom)}`IsHenselization.isLocalHom`).
 
 ## Main declarations
 
-* `TauCeti.IsHenselization`: recognition predicate for a henselization of `R` at a field-valued
-  point `ψ : A →ₐ[R] L`.
-* `TauCeti.IsHenselization.residueFieldEquiv`: the `R`-algebra isomorphism `κ(A) ≃ₐ[R] L` induced
-  by `ψ`.
-* `TauCeti.IsHenselization.existsUnique_comp_eq`, `TauCeti.IsHenselization.lift`: existence and
-  uniqueness of compatible `R`-algebra maps from an ind-étale algebra into a Henselian local ring.
-* `TauCeti.IsHenselization.bijective_of_comp_eq`, `TauCeti.IsHenselization.algEquiv`: uniqueness up
-  to unique compatible isomorphism of henselizations at the same point.
-* `TauCeti.IsHenselization.restrictScalars`: transitivity along an ind-étale base change `R → S`.
+* {forward}`TauCeti.IsHenselization`: recognition predicate for a henselization of $`R` at a
+  field-valued point $`\psi` from $`A` to $`L`.
+* {forward}`TauCeti.IsHenselization.residueFieldEquiv`: the $`R`-algebra isomorphism from
+  $`\kappa(A)` to $`L` induced by $`\psi`.
+* {forward}`TauCeti.IsHenselization.existsUnique_comp_eq`, {forward}`TauCeti.IsHenselization.lift`:
+  existence and uniqueness of compatible $`R`-algebra maps from an ind-étale algebra into a
+  Henselian local ring.
+* {forward}`TauCeti.IsHenselization.bijective_of_comp_eq`,
+  {forward}`TauCeti.IsHenselization.algEquiv`: uniqueness up to unique compatible isomorphism of
+  henselizations at the same point.
+* {forward}`TauCeti.IsHenselization.restrictScalars`: transitivity along an ind-étale base change
+  $`R \to S`.
 
 ## References
 
@@ -81,22 +96,24 @@ universe u v w
 
 namespace TauCeti
 
-/-- A *henselization* of the ring `R` at the field-valued point `R → L`, recognised by its
-properties: `A` is a Henselian local ring, ind-étale over `R` (a small filtered colimit of étale
-`R`-algebras), and `ψ : A → L` is surjective, so that it identifies `L` with the residue field of
-`A`. Nothing is assumed of `R`: `A` is a henselization of `R` at the prime `ker (R → L)`. For `R`
-local with residue field `κ`, `L = κ` gives the henselization and a separable closure `L` of `κ`
-the strict henselization, Stacks, Definition 10.155.3 (04GQ); any two henselizations at the same
-point are uniquely isomorphic over `L`, Stacks, Lemma 10.154.7 (08HT)
-(`IsHenselization.existsUnique_comp_eq` with `IsHenselization.bijective_of_comp_eq`). -/
+/-- A _henselization_ of the ring {lean}`R` at the field-valued point $`R \to L`, recognised by its
+properties: {lean}`A` is a Henselian local ring, ind-étale over {lean}`R` (a small filtered colimit
+of étale {lean}`R`-algebras), and $`\psi : A \to L` is surjective, so that it identifies {lean}`L`
+with the residue field of {lean}`A`. Nothing is assumed of {lean}`R`: {lean}`A` is a henselization
+of {lean}`R` at the prime $`\ker (R \to L)`. For {lean}`R` local with residue field $`\kappa`,
+$`L = \kappa` gives the henselization and a separable closure {lean}`L` of $`\kappa` the strict
+henselization, Stacks, Definition 10.155.3 (04GQ); any two henselizations at the same point are
+uniquely isomorphic over {lean}`L`, Stacks, Lemma 10.154.7 (08HT)
+({forward}`IsHenselization.existsUnique_comp_eq` with
+{forward}`IsHenselization.bijective_of_comp_eq`). -/
 @[stacks 04GQ "recognised by the properties of 08HT, at any field-valued point"]
 class IsHenselization {R A : Type u} {L : Type*} [CommRing R] [CommRing A] [Algebra R A]
     [Field L] [Algebra R L] (ψ : A →ₐ[R] L) : Prop where
-  /-- `A` is a Henselian local ring. -/
+  /-- {lean}`A` is a Henselian local ring. -/
   henselianLocalRing : HenselianLocalRing A
-  /-- `A` is a small filtered colimit of étale `R`-algebras. -/
+  /-- {lean}`A` is a small filtered colimit of étale {lean}`R`-algebras. -/
   indEtale : Algebra.IndEtale R A
-  /-- `ψ` is surjective, hence identifies `L` with the residue field of `A`. -/
+  /-- {lean}`ψ` is surjective, hence identifies {lean}`L` with the residue field of {lean}`A`. -/
   surjective : Function.Surjective ψ
 
 namespace IsHenselization
@@ -110,28 +127,28 @@ variable {R A : Type u} {L : Type w} [CommRing R] [CommRing A] [Algebra R A]
 theorem isLocalRing (ψ : A →ₐ[R] L) [h : IsHenselization ψ] : IsLocalRing A :=
   h.henselianLocalRing.toIsLocalRing
 
-/-- A henselization of `R` is flat over `R`, since it is ind-étale over `R`. -/
+/-- A henselization of {lean}`R` is flat over {lean}`R`, since it is ind-étale over {lean}`R`. -/
 theorem flat (ψ : A →ₐ[R] L) [h : IsHenselization ψ] : Module.Flat R A := by
   have := h.indEtale
   infer_instance
 
 /-- The pointing map of a henselization is a local homomorphism: its kernel is the maximal ideal
-of `A`. -/
+of {lean}`A`. -/
 instance isLocalHom (ψ : A →ₐ[R] L) [h : IsHenselization ψ] : IsLocalHom ψ := by
   have := h.isLocalRing
   refine ⟨fun a ha ↦ notMem_maximalIdeal.mp ?_⟩
   rw [← IsLocalRing.ker_eq_maximalIdeal ψ.toRingHom h.surjective, RingHom.mem_ker]
   exact ha.ne_zero
 
-/-- An element of a henselization is a unit if and only if its image in the residue field `L` is
-nonzero. -/
+/-- An element of a henselization is a unit if and only if its image in the residue field {lean}`L`
+is nonzero. -/
 theorem isUnit_iff (ψ : A →ₐ[R] L) [IsHenselization ψ] (a : A) :
     IsUnit a ↔ ψ a ≠ 0 :=
   ⟨fun ha ↦ (ha.map ψ).ne_zero,
     fun ha ↦ isUnit_of_map_unit ψ a (isUnit_iff_ne_zero.mpr ha)⟩
 
-/-- Over a ring `R` with a local point `R → L` (which forces `R` to be local), every henselization
-at `R → L` is faithfully flat over `R`. -/
+/-- Over a ring {lean}`R` with a local point $`R \to L` (which forces {lean}`R` to be local), every
+henselization at $`R \to L` is faithfully flat over {lean}`R`. -/
 theorem faithfullyFlat (ψ : A →ₐ[R] L) [IsHenselization ψ]
     [hRL : IsLocalHom (algebraMap R L)] : Module.FaithfullyFlat R A := by
   have := (algebraMap R L).domain_isLocalRing
@@ -145,37 +162,38 @@ section IsLocalRing
 
 variable [IsLocalRing A]
 
-/-- The kernel of the pointing map `ψ : A →ₐ[R] L` is the maximal ideal of `A`. -/
+/-- The kernel of the pointing map {lean}`ψ : A →ₐ[R] L` is the maximal ideal of {lean}`A`. -/
 theorem ker_eq_maximalIdeal (ψ : A →ₐ[R] L) [h : IsHenselization ψ] :
     RingHom.ker (ψ : A →+* L) = maximalIdeal A :=
   IsLocalRing.ker_eq_maximalIdeal ψ.toRingHom h.surjective
 
-/-- The maximal ideal of `A` contracts in `R` to the prime ideal `ker (R → L)` determined by the
-point. -/
+/-- The maximal ideal of {lean}`A` contracts in {lean}`R` to the prime ideal $`\ker (R \to L)`
+determined by the point. -/
 theorem comap_maximalIdeal (ψ : A →ₐ[R] L) [IsHenselization ψ] :
     (maximalIdeal A).comap (algebraMap R A) = RingHom.ker (algebraMap R L) := by
   rw [← ker_eq_maximalIdeal ψ]
   ext r
   simp
 
-/-- The `R`-algebra isomorphism `κ(A) ≃ₐ[R] L` induced by the surjective map `ψ : A →ₐ[R] L`. -/
+/-- The {lean}`R`-algebra isomorphism from $`\kappa(A)` to $`L` induced by the surjective map
+{lean}`ψ : A →ₐ[R] L`. -/
 noncomputable def residueFieldEquiv (ψ : A →ₐ[R] L) [h : IsHenselization ψ] :
     ResidueField A ≃ₐ[R] L :=
   residueFieldAlgEquivOfSurjective h.surjective
 
-/-- `residueFieldEquiv ψ` unfolds to `residueFieldAlgEquivOfSurjective` applied to
-`IsHenselization.surjective`. -/
+/-- {lean}`residueFieldEquiv ψ` unfolds to {name}`residueFieldAlgEquivOfSurjective` applied to
+{name}`IsHenselization.surjective`. -/
 theorem residueFieldEquiv_def (ψ : A →ₐ[R] L) [h : IsHenselization ψ] :
     residueFieldEquiv ψ = residueFieldAlgEquivOfSurjective h.surjective :=
   (rfl)
 
-/-- `residueFieldEquiv ψ` sends the residue of `a` to `ψ a`. -/
+/-- {lean}`residueFieldEquiv ψ` sends the residue of {lean}`a` to {lean}`ψ a`. -/
 @[simp]
 theorem residueFieldEquiv_residue (ψ : A →ₐ[R] L) [h : IsHenselization ψ] (a : A) :
     residueFieldEquiv ψ (residue A a) = ψ a :=
   residueFieldAlgEquivOfSurjective_residue h.surjective a
 
-/-- The inverse of `residueFieldEquiv ψ` sends `ψ a` to the residue of `a`. -/
+/-- The inverse of {lean}`residueFieldEquiv ψ` sends {lean}`ψ a` to the residue of {lean}`a`. -/
 @[simp]
 theorem residueFieldEquiv_symm_apply (ψ : A →ₐ[R] L) [h : IsHenselization ψ] (a : A) :
     (residueFieldEquiv ψ).symm (ψ a) = residue A a :=
@@ -187,13 +205,14 @@ end Basic
 
 section Lift
 
-/-- **Maps out of an ind-étale algebra into a Henselian local ring.** If `A` is ind-étale over
-`R`, `ψ : A → L` is an `R`-algebra map to a field, and `χ : B → L` is a surjective `R`-algebra map
-from a Henselian local ring, there is a unique `R`-algebra map `f : A → B` with `χ ∘ f = ψ`
-(`IsHenselization.lift`), Stacks, Lemma 10.154.6 (08HR). Neither Henselianity of `A` nor
-surjectivity of `ψ` is needed, so the theorem applies to every étale stage `A_i` of a henselization
-as well as to the henselization itself. Without surjectivity of `χ` there is in general no such
-map, as `L` need not embed in `κ(B)` over `R`. -/
+/-- *Maps out of an ind-étale algebra into a Henselian local ring.* If {lean}`A` is ind-étale over
+{lean}`R`, $`\psi : A \to L` is an {lean}`R`-algebra map to a field, and $`\chi : B \to L` is a
+surjective {lean}`R`-algebra map from a Henselian local ring, there is a unique {lean}`R`-algebra
+map $`f : A \to B` with $`\chi \circ f = \psi` ({forward}`IsHenselization.lift`), Stacks, Lemma
+10.154.6 (08HR). Neither Henselianity of {lean}`A` nor surjectivity of {lean}`ψ` is needed, so the
+theorem applies to every étale stage $`A_i` of a henselization as well as to the henselization
+itself. Without surjectivity of {lean}`χ` there is in general no such map, as {lean}`L` need not
+embed in $`\kappa(B)` over {lean}`R`. -/
 @[stacks 08HR "for an ind-étale algebra and the residue map induced by ψ and χ"]
 theorem existsUnique_comp_eq {R A : Type u} {B L : Type*} [CommRing R]
     [CommRing A] [Algebra R A] [Algebra.IndEtale R A] [CommRing B] [Algebra R B]
@@ -205,37 +224,39 @@ variable {R A : Type u} {B : Type v} {L : Type w} [CommRing R]
   [CommRing A] [Algebra R A] [Algebra.IndEtale R A] [CommRing B] [Algebra R B]
   [HenselianLocalRing B] [Field L] [Algebra R L]
 
-/-- The unique `R`-algebra map `A →ₐ[R] B` from an ind-étale `R`-algebra `A` to a Henselian local
-`R`-algebra `B` lifting `ψ : A →ₐ[R] L` along a surjective `R`-algebra map `χ : B →ₐ[R] L`. -/
+/-- The unique {lean}`R`-algebra map {lean}`A →ₐ[R] B` from an ind-étale {lean}`R`-algebra {lean}`A`
+to a Henselian local {lean}`R`-algebra {lean}`B` lifting {lean}`ψ : A →ₐ[R] L` along a surjective
+{lean}`R`-algebra map {lean}`χ : B →ₐ[R] L`. -/
 noncomputable def lift (ψ : A →ₐ[R] L) {χ : B →ₐ[R] L} (hχ : Function.Surjective χ) :
     A →ₐ[R] B :=
   Function.surjInv (HenselianLocalRing.comp_bijective_of_surjective χ hχ).2 ψ
 
-/-- Composing `lift ψ hχ` with `χ` recovers `ψ`. -/
+/-- Composing {lean}`lift ψ hχ` with {lean}`χ` recovers {lean}`ψ`. -/
 @[simp]
 theorem comp_lift (ψ : A →ₐ[R] L) {χ : B →ₐ[R] L} (hχ : Function.Surjective χ) :
     χ.comp (lift ψ hχ) = ψ :=
   Function.surjInv_eq (HenselianLocalRing.comp_bijective_of_surjective χ hχ).2 ψ
 
-/-- Elementwise form of `comp_lift`. -/
+/-- Elementwise form of {name}`comp_lift`. -/
 @[simp]
 theorem apply_lift (ψ : A →ₐ[R] L) {χ : B →ₐ[R] L} (hχ : Function.Surjective χ) (a : A) :
     χ (lift ψ hχ a) = ψ a :=
   DFunLike.congr_fun (comp_lift ψ hχ) a
 
-/-- Every `R`-algebra map `f : A →ₐ[R] B` satisfying `χ ∘ f = ψ` agrees with `lift ψ hχ`. -/
+/-- Every {lean}`R`-algebra map {lean}`f : A →ₐ[R] B` satisfying $`\chi \circ f = \psi` agrees with
+{lean}`lift ψ hχ`. -/
 theorem eq_lift {ψ : A →ₐ[R] L} {χ : B →ₐ[R] L} (hχ : Function.Surjective χ)
     {f : A →ₐ[R] B} (hf : χ.comp f = ψ) : f = lift ψ hχ :=
   (HenselianLocalRing.comp_bijective_of_surjective χ hχ).1 (hf.trans (comp_lift ψ hχ).symm)
 
-/-- Lifting `ψ` along itself gives the identity map. -/
+/-- Lifting {lean}`ψ` along itself gives the identity map. -/
 @[simp]
 theorem lift_self [HenselianLocalRing A] (ψ : A →ₐ[R] L) (hψ : Function.Surjective ψ) :
     lift ψ hψ = AlgHom.id R A :=
   (eq_lift hψ (AlgHom.comp_id ψ)).symm
 
-/-- Compatible lifts compose: lifting `ψ` to `B'` and then `χ` to `C` equals lifting `ψ` directly
-to `C`. -/
+/-- Compatible lifts compose: lifting {lean}`ψ` to {lean}`B'` and then {lean}`χ` to {lean}`C` equals
+lifting {lean}`ψ` directly to {lean}`C`. -/
 @[simp]
 theorem lift_comp_lift {B' : Type u} {C : Type v} [CommRing B'] [Algebra R B']
     [Algebra.IndEtale R B'] [HenselianLocalRing B'] [CommRing C] [Algebra R C]
@@ -244,7 +265,7 @@ theorem lift_comp_lift {B' : Type u} {C : Type v} [CommRing B'] [Algebra R B']
     (lift χ hω).comp (lift ψ hχ) = lift ψ hω :=
   eq_lift hω (by rw [← AlgHom.comp_assoc, comp_lift, comp_lift])
 
-/-- Elementwise form of `lift_comp_lift`. -/
+/-- Elementwise form of {name}`lift_comp_lift`. -/
 @[simp]
 theorem lift_apply_lift {B' : Type u} {C : Type v} [CommRing B'] [Algebra R B']
     [Algebra.IndEtale R B'] [HenselianLocalRing B'] [CommRing C] [Algebra R C]
@@ -253,8 +274,8 @@ theorem lift_apply_lift {B' : Type u} {C : Type v} [CommRing B'] [Algebra R B']
     lift χ hω (lift ψ hχ a) = lift ψ hω a :=
   DFunLike.congr_fun (lift_comp_lift ψ hχ hω) a
 
-/-- When `ψ` is a local homomorphism (in particular whenever `IsHenselization ψ` holds), the lift
-`lift ψ hχ` is a local homomorphism. -/
+/-- When {lean}`ψ` is a local homomorphism (in particular whenever {lean}`IsHenselization ψ` holds),
+the lift {lean}`lift ψ hχ` is a local homomorphism. -/
 instance isLocalHom_lift (ψ : A →ₐ[R] L) [IsLocalHom ψ] {χ : B →ₐ[R] L}
     (hχ : Function.Surjective χ) : IsLocalHom (lift ψ hχ) where
   map_nonunit a ha := isUnit_of_map_unit ψ a (by simpa using ha.map χ)
@@ -263,11 +284,12 @@ end Lift
 
 section Uniqueness
 
-/-- **Uniqueness of henselizations.** If `ψ : A → L` and `χ : B → L` are henselizations of `R` at
-the same point, every `R`-algebra map `f : A → B` with `χ ∘ f = ψ` is bijective. Together with
-`existsUnique_comp_eq`, which supplies the unique compatible map `lift ψ hχ.surjective`, this is
-Stacks, Lemma 10.154.7 (08HT); `IsHenselization.algEquiv` packages that map into an `R`-algebra
-isomorphism `A ≃ₐ[R] B`. -/
+/-- *Uniqueness of henselizations.* If $`\psi : A \to L` and $`\chi : B \to L` are henselizations of
+{lean}`R` at the same point, every {lean}`R`-algebra map $`f : A \to B` with $`\chi \circ f = \psi`
+is bijective. Together with {name}`existsUnique_comp_eq`, which supplies the unique compatible map
+{name}`lift` applied to {lean}`ψ` and {lean}`hχ.surjective`, this is Stacks, Lemma 10.154.7
+(08HT); {forward}`IsHenselization.algEquiv` packages that map into an {lean}`R`-algebra isomorphism
+{lean}`A ≃ₐ[R] B`. -/
 @[stacks 08HT "bijectivity of every compatible map"]
 theorem bijective_of_comp_eq {R A B : Type u} {L : Type*} [CommRing R]
     [CommRing A] [Algebra R A] [CommRing B] [Algebra R B] [Field L] [Algebra R L]
@@ -285,9 +307,9 @@ variable {R A B C : Type u} {L : Type w} [CommRing R]
   [CommRing A] [Algebra R A] [CommRing B] [Algebra R B] [CommRing C] [Algebra R C]
   [Field L] [Algebra R L]
 
-/-- The canonical `R`-algebra isomorphism `A ≃ₐ[R] B` between two henselizations of `R` at the same
-field-valued point `R → L`, obtained by promoting the unique compatible map `lift` via
-`AlgEquiv.ofBijective`. -/
+/-- The canonical {lean}`R`-algebra isomorphism {lean}`A ≃ₐ[R] B` between two henselizations of
+{lean}`R` at the same field-valued point $`R \to L`, obtained by promoting the unique compatible map
+{name}`lift` via {name}`AlgEquiv.ofBijective`. -/
 @[stacks 08HT "unique isomorphism of henselizations at the same point"]
 noncomputable def algEquiv (ψ : A →ₐ[R] L) (χ : B →ₐ[R] L)
     [hψ : IsHenselization ψ] [hχ : IsHenselization χ] : A ≃ₐ[R] B :=
@@ -296,7 +318,8 @@ noncomputable def algEquiv (ψ : A →ₐ[R] L) (χ : B →ₐ[R] L)
   AlgEquiv.ofBijective (lift ψ hχ.surjective)
     (bijective_of_comp_eq ψ χ _ (comp_lift ψ hχ.surjective))
 
-/-- The underlying `R`-algebra map of `algEquiv ψ χ` is `lift ψ hχ.surjective`. -/
+/-- The underlying {lean}`R`-algebra map of {lean}`algEquiv ψ χ` is {name}`lift` applied to
+{lean}`ψ` and {lean}`hχ.surjective`. -/
 theorem toAlgHom_algEquiv (ψ : A →ₐ[R] L) (χ : B →ₐ[R] L)
     [hψ : IsHenselization ψ] [hχ : IsHenselization χ] :
     have := hψ.indEtale
@@ -304,7 +327,7 @@ theorem toAlgHom_algEquiv (ψ : A →ₐ[R] L) (χ : B →ₐ[R] L)
     (algEquiv ψ χ).toAlgHom = lift ψ hχ.surjective :=
   (rfl)
 
-/-- Composing `algEquiv ψ χ` with `χ` gives `ψ`. -/
+/-- Composing {lean}`algEquiv ψ χ` with {lean}`χ` gives {lean}`ψ`. -/
 @[simp]
 theorem comp_algEquiv (ψ : A →ₐ[R] L) (χ : B →ₐ[R] L)
     [hψ : IsHenselization ψ] [hχ : IsHenselization χ] :
@@ -313,14 +336,15 @@ theorem comp_algEquiv (ψ : A →ₐ[R] L) (χ : B →ₐ[R] L)
   have := hχ.henselianLocalRing
   exact comp_lift ψ hχ.surjective
 
-/-- Elementwise form of `comp_algEquiv`. -/
+/-- Elementwise form of {name}`comp_algEquiv`. -/
 @[simp]
 theorem apply_algEquiv (ψ : A →ₐ[R] L) (χ : B →ₐ[R] L)
     [IsHenselization ψ] [IsHenselization χ] (a : A) :
     χ (algEquiv ψ χ a) = ψ a :=
   DFunLike.congr_fun (comp_algEquiv ψ χ) a
 
-/-- Any `R`-algebra map `f : A →ₐ[R] B` satisfying `χ ∘ f = ψ` agrees with `algEquiv ψ χ`. -/
+/-- Any {lean}`R`-algebra map {lean}`f : A →ₐ[R] B` satisfying $`\chi \circ f = \psi` agrees with
+{lean}`algEquiv ψ χ`. -/
 theorem eq_algEquiv_toAlgHom {ψ : A →ₐ[R] L} {χ : B →ₐ[R] L}
     [hψ : IsHenselization ψ] [hχ : IsHenselization χ] {f : A →ₐ[R] B} (hf : χ.comp f = ψ) :
     f = (algEquiv ψ χ).toAlgHom := by
@@ -328,7 +352,8 @@ theorem eq_algEquiv_toAlgHom {ψ : A →ₐ[R] L} {χ : B →ₐ[R] L}
   have := hχ.henselianLocalRing
   exact eq_lift hχ.surjective hf
 
-/-- Any `R`-algebra isomorphism `e : A ≃ₐ[R] B` satisfying `χ ∘ e = ψ` equals `algEquiv ψ χ`. -/
+/-- Any {lean}`R`-algebra isomorphism {lean}`e : A ≃ₐ[R] B` satisfying $`\chi \circ e = \psi` equals
+{lean}`algEquiv ψ χ`. -/
 theorem eq_algEquiv {ψ : A →ₐ[R] L} {χ : B →ₐ[R] L}
     [IsHenselization ψ] [IsHenselization χ] {e : A ≃ₐ[R] B} (he : χ.comp e.toAlgHom = ψ) :
     e = algEquiv ψ χ :=
@@ -355,7 +380,7 @@ theorem algEquiv_trans (ψ : A →ₐ[R] L) (χ : B →ₐ[R] L) (ω : C →ₐ[
     (algEquiv ψ χ).trans (algEquiv χ ω) = algEquiv ψ ω :=
   eq_algEquiv (AlgHom.ext fun a ↦ by simp)
 
-/-- Elementwise form of `algEquiv_trans`. -/
+/-- Elementwise form of {name}`algEquiv_trans`. -/
 @[simp]
 theorem algEquiv_apply_algEquiv (ψ : A →ₐ[R] L) (χ : B →ₐ[R] L) (ω : C →ₐ[R] L)
     [IsHenselization ψ] [IsHenselization χ] [IsHenselization ω] (a : A) :
@@ -366,8 +391,8 @@ end Uniqueness
 
 section Permanence
 
-/-- A Henselian local ring `R` equipped with a surjective `R`-algebra map `ψ : R →ₐ[R] L` onto a
-field is already its own henselization at `ψ`. -/
+/-- A Henselian local ring {lean}`R` equipped with a surjective {lean}`R`-algebra map
+{lean}`ψ : R →ₐ[R] L` onto a field is already its own henselization at {lean}`ψ`. -/
 theorem of_surjective_of_henselianLocalRing {R : Type u} {L : Type*} [CommRing R]
     [HenselianLocalRing R] [Field L] [Algebra R L] (ψ : R →ₐ[R] L) (hψ : Function.Surjective ψ) :
     IsHenselization ψ where
@@ -375,18 +400,20 @@ theorem of_surjective_of_henselianLocalRing {R : Type u} {L : Type*} [CommRing R
   indEtale := inferInstance
   surjective := hψ
 
-/-- A Henselian local ring `R` is its own henselization at the residue map `R →ₐ[R] κ(R)`. -/
+/-- A Henselian local ring {lean}`R` is its own henselization at the residue map $`R \to \kappa(R)`.
+-/
 instance ofId_residueField (R : Type u) [CommRing R] [HenselianLocalRing R] :
     IsHenselization (Algebra.ofId R (ResidueField R)) :=
   of_surjective_of_henselianLocalRing _ residue_surjective
 
-/-- An ind-étale field `R`-algebra `L` (in particular a field over itself) is its own
-henselization at the identity map `AlgHom.id R L`. -/
+/-- An ind-étale field {lean}`R`-algebra {lean}`L` (in particular a field over itself) is its own
+henselization at the identity map {lean}`AlgHom.id R L`. -/
 instance id (R L : Type u) [CommRing R] [Field L] [Algebra R L] [Algebra.IndEtale R L] :
     IsHenselization (AlgHom.id R L) :=
   ⟨inferInstance, inferInstance, Function.surjective_id⟩
 
-/-- Transport `IsHenselization` along an `R`-algebra isomorphism `e : A ≃ₐ[R] B`. -/
+/-- Transport {name}`IsHenselization` along an {lean}`R`-algebra isomorphism {lean}`e : A ≃ₐ[R] B`.
+-/
 theorem of_algEquiv {R A B : Type u} {L : Type*} [CommRing R] [CommRing A] [Algebra R A]
     [CommRing B] [Algebra R B] [Field L] [Algebra R L] (ψ : A →ₐ[R] L) [h : IsHenselization ψ]
     (e : A ≃ₐ[R] B) : IsHenselization (ψ.comp e.symm.toAlgHom) := by
@@ -398,7 +425,8 @@ theorem of_algEquiv {R A B : Type u} {L : Type*} [CommRing R] [CommRing A] [Alge
       indEtale := Algebra.IndEtale.of_equiv e
       surjective := h.surjective.comp e.symm.surjective }
 
-/-- Pre-composing the pointing map with an `R`-algebra isomorphism preserves `IsHenselization`. -/
+/-- Pre-composing the pointing map with an {lean}`R`-algebra isomorphism preserves
+{name}`IsHenselization`. -/
 @[simp]
 theorem comp_algEquiv_iff {R A B : Type u} {L : Type*} [CommRing R] [CommRing A] [Algebra R A]
     [CommRing B] [Algebra R B] [Field L] [Algebra R L] (ψ : B →ₐ[R] L) (e : A ≃ₐ[R] B) :
@@ -406,8 +434,8 @@ theorem comp_algEquiv_iff {R A B : Type u} {L : Type*} [CommRing R] [CommRing A]
   have hEq : (ψ.comp e.toAlgHom).comp e.symm.toAlgHom = ψ := AlgHom.ext fun b ↦ by simp
   exact ⟨fun _ ↦ hEq ▸ of_algEquiv (ψ.comp e.toAlgHom) e, fun _ ↦ of_algEquiv ψ e.symm⟩
 
-/-- Post-composing the pointing map with an `R`-algebra isomorphism of fields preserves
-`IsHenselization`. -/
+/-- Post-composing the pointing map with an {lean}`R`-algebra isomorphism of fields preserves
+{name}`IsHenselization`. -/
 @[simp]
 theorem algEquiv_comp_iff {R A : Type u} {L L' : Type*} [CommRing R] [CommRing A] [Algebra R A]
     [Field L] [Algebra R L] [Field L'] [Algebra R L'] (e : L ≃ₐ[R] L') (ψ : A →ₐ[R] L) :
@@ -417,9 +445,9 @@ theorem algEquiv_comp_iff {R A : Type u} {L L' : Type*} [CommRing R] [CommRing A
       exact ⟨a, e.injective ha⟩⟩,
     fun h ↦ ⟨h.henselianLocalRing, h.indEtale, e.surjective.comp h.surjective⟩⟩
 
-/-- **Transitivity along ind-étale extensions.** If `S` is ind-étale over `R` (for instance a
-localization of `R` at a prime) and `ψ : A →ₐ[S] L` is a henselization of `S`, then `ψ` restricted
-to `R` is a henselization of `R`. -/
+/-- *Transitivity along ind-étale extensions.* If {lean}`S` is ind-étale over {lean}`R` (for
+instance a localization of {lean}`R` at a prime) and {lean}`ψ : A →ₐ[S] L` is a henselization of
+{lean}`S`, then {lean}`ψ` restricted to {lean}`R` is a henselization of {lean}`R`. -/
 theorem restrictScalars (R : Type u) {S A : Type u} {L : Type*} [CommRing R] [CommRing S]
     [Algebra R S] [Algebra.IndEtale R S] [CommRing A] [Algebra R A] [Algebra S A]
     [IsScalarTower R S A] [Field L] [Algebra R L] [Algebra S L] [IsScalarTower R S L]

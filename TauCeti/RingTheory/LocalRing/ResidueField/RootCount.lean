@@ -11,36 +11,41 @@ public import Mathlib.SetTheory.Cardinal.Finite
 -- Non-public: `Polynomial.sum_rootMultiplicity_le_natDegree_of_pairwise_isUnit_sub` is used only
 -- inside the proofs.
 import TauCeti.Algebra.Polynomial.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zeros of polynomials at representatives of residue classes
 
-Let `W` be a local ring and `ι : W →+* R` a ring homomorphism to a commutative ring. Elements of
-`W` in distinct residue classes differ by units, and so do their images in `R`. Over any
-commutative ring, the root multiplicities of a polynomial at points with unit differences add up
-to at most its degree (`Polynomial.sum_rootMultiplicity_le_natDegree_of_pairwise_isUnit_sub`), so
-a nonzero polynomial `Φ ∈ R[X]` that vanishes to order at least `E` at the images of `q`
-representatives of distinct residue classes has degree at least `E * q`.
+Let $`W` be a local ring and $`\iota : W \to R` a ring homomorphism to a commutative ring. Elements
+of $`W` in distinct residue classes differ by units, and so do their images in $`R`. Over any
+commutative ring, the root multiplicities of a polynomial at points with unit differences add up to
+at most its degree ({name}`Polynomial.sum_rootMultiplicity_le_natDegree_of_pairwise_isUnit_sub`), so
+a nonzero polynomial $`\Phi \in R[X]` that vanishes to order at least $`E` at the images of $`q`
+representatives of distinct residue classes has degree at least $`E \cdot q`.
 
 ## Main results
 
-* `Polynomial.mul_card_le_natDegree_of_injOn_residue`: if `s` is a finite set of elements of `W`
-  in distinct residue classes, `Φ ≠ 0` and `X ^ E ∣ Φ.comp (X + C (ι y))` for every `y ∈ s`, then
-  `E * #s ≤ Φ.natDegree`.
-* `Polynomial.mul_natCard_residueField_le_natDegree` (Stepanov's count): if `Φ ≠ 0` and
-  `X ^ E ∣ Φ.comp (X + C (ι y))` for every `y : W`, then
-  `E * Nat.card (ResidueField W) ≤ Φ.natDegree`. When the residue field is infinite, its
-  `Nat.card` is `0` and the statement is trivial.
+* {forward}`Polynomial.mul_card_le_natDegree_of_injOn_residue`: if $`s` is a finite set of elements
+  of $`W` in distinct residue classes, $`\Phi \ne 0` and $`X^E \mid \Phi(X + \iota(y))` for every
+  $`y \in s`, then $`E \cdot \#s \le \operatorname{natDegree}(\Phi)`.
+* {forward}`Polynomial.mul_natCard_residueField_le_natDegree` (Stepanov's count): if $`\Phi \ne 0`
+  and $`X^E \mid \Phi(X + \iota(y))` for every $`y : W`, then $`E` times the {name}`Nat.card` of
+  the {name}`IsLocalRing.ResidueField` of $`W` is at most $`\operatorname{natDegree}(\Phi)`. When
+  the residue field is infinite, its {name}`Nat.card` is $`0` and the statement is trivial.
 
 ## References
 
-* E. Bombieri, *Counting points on curves over finite fields (d'après S. A. Stepanov)*,
-  Séminaire Bourbaki, exposé 430 (1973): a polynomial with zeros of multiplicity at least `E`
-  at `q` points has degree at least `E * q`.
-* The statement of `Polynomial.mul_natCard_residueField_le_natDegree` is that of
-  `New.stepanov_count` (file `New/UpperBound/ElementaryDivisors/RootLemma.lean`) in the folder
-  `grh` of https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207.
+* E. Bombieri, _Counting points on curves over finite fields (d'après S. A. Stepanov)_,
+  Séminaire Bourbaki, exposé 430 (1973): a polynomial with zeros of multiplicity at least $`E`
+  at $`q` points has degree at least $`E \cdot q`.
+* The statement of {forward}`Polynomial.mul_natCard_residueField_le_natDegree` is that of the
+  source's lemma New.stepanov\_count (file
+  [New/UpperBound/ElementaryDivisors/RootLemma.lean][RootLemma]) in the folder grh of
+  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207.
+
+[RootLemma]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/RootLemma.lean
 -/
 
 public section
@@ -50,9 +55,10 @@ namespace Polynomial
 variable {W R : Type*} [CommRing W] [IsLocalRing W] [CommRing R] {ι : W →+* R} {E : ℕ}
   {Φ : R[X]}
 
-/-- Let `ι : W →+* R` be a ring homomorphism from a local ring and `s` a finite set of elements
-of `W` in pairwise distinct residue classes. If `Φ ≠ 0` and `X ^ E ∣ Φ.comp (X + C (ι y))` for
-every `y ∈ s`, then `E * #s ≤ Φ.natDegree`. -/
+/-- Let {lean}`ι : W →+* R` be a ring homomorphism from a local ring and {lean}`s` a finite set of
+elements of {lean}`W` in pairwise distinct residue classes. If $`\Phi \ne 0` and
+$`X^E \mid \Phi(X + \iota(y))` for every $`y \in s`, then
+$`E \cdot \#s \le \operatorname{natDegree}(\Phi)`. -/
 theorem mul_card_le_natDegree_of_injOn_residue (hΦ0 : Φ ≠ 0) {s : Finset W}
     (hs : Set.InjOn (IsLocalRing.residue W) s) (hΦ : ∀ y ∈ s, X ^ E ∣ Φ.comp (X + C (ι y))) :
     E * s.card ≤ Φ.natDegree := by
@@ -66,9 +72,10 @@ theorem mul_card_le_natDegree_of_injOn_residue (hΦ0 : Φ ≠ 0) {s : Finset W}
         (le_rootMultiplicity_iff hΦ0).mpr (X_sub_C_pow_dvd_iff.mpr (hΦ y hy))
     _ ≤ Φ.natDegree := sum_rootMultiplicity_le_natDegree_of_pairwise_isUnit_sub ha Φ
 
-/-- **Stepanov's count.** Let `ι : W →+* R` be a ring homomorphism from a local ring to a
-commutative ring. If `Φ ≠ 0` and `X ^ E ∣ Φ.comp (X + C (ι y))` for every `y : W`, then
-`E * q ≤ Φ.natDegree`, where `q = Nat.card (ResidueField W)` (which is `0` when the residue field
+/-- *Stepanov's count.* Let {lean}`ι : W →+* R` be a ring homomorphism from a local ring to a
+commutative ring. If $`\Phi \ne 0` and $`X^E \mid \Phi(X + \iota(y))` for every $`y : W`, then
+$`E \cdot q \le \operatorname{natDegree}(\Phi)`, where
+$`q` = {lean}`Nat.card (IsLocalRing.ResidueField W)` (which is $`0` when the residue field
 is infinite). -/
 theorem mul_natCard_residueField_le_natDegree (hΦ0 : Φ ≠ 0)
     (hΦ : ∀ y, X ^ E ∣ Φ.comp (X + C (ι y))) :

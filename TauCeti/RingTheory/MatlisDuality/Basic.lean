@@ -10,63 +10,73 @@ import TauCeti.Algebra.Module.Opposite
 import TauCeti.RingTheory.Noetherian.LinearMap
 public import TauCeti.LinearAlgebra.Dual.RightAction
 public import TauCeti.Algebra.Module.Injective.Cogenerator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Matlis dual of a module over an algebra
 
-Let `R` be a commutative ring, `E` an `R`-module and `A` an `R`-algebra. The Matlis dual
-`D_R N = Hom_R(N, E)` exchanges left and right `A`-modules. This file defines it with its
-contravariant action on morphisms, shows that for injective `E` it sends projective modules to
-injective modules, and proves that evaluation `N → D_R (D_R N)` is an isomorphism of `A`-modules for
-`N` of finite length over `R`, when `E` is injective and `Hom_R(R ⧸ 𝔪, E)` has length one for every
-maximal ideal `𝔪`. Hence dualizing is fully faithful on modules of finite length over `R`. The
-hypothesis on `E` holds for an injective hull of `R ⧸ J(R)` when `R ⧸ J(R)` is semisimple
-(`TauCeti.IsInjectiveEnvelope.length_quotient_linearMap_eq_one`), for instance for `E = R` over a
-field, and also for `ℚ ⧸ ℤ` over `ℤ`.
+Let $`R` be a commutative ring, $`E` an $`R`-module and $`A` an $`R`-algebra. The Matlis dual
+$`D_R N = \operatorname{Hom}_R(N, E)` exchanges left and right $`A`-modules. This file defines it
+with its contravariant action on morphisms, shows that for injective $`E` it sends projective
+modules to injective modules, and proves that evaluation $`N \to D_R (D_R N)` is an isomorphism of
+$`A`-modules for $`N` of finite length over $`R`, when $`E` is injective and
+$`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has length one for every maximal ideal $`\mathfrak{m}`.
+Hence dualizing is fully faithful on modules of finite length over $`R`. The hypothesis on $`E`
+holds for an injective hull of $`R / J(R)` when $`R / J(R)` is semisimple
+({name (scope := "TauCeti.RingTheory.MatlisDuality.Semilocal")}`TauCeti.IsInjectiveEnvelope.length_quotient_linearMap_eq_one`),
+for instance for $`E = R` over a field, and also for $`\mathbb{Q} / \mathbb{Z}` over $`\mathbb{Z}`.
 
-Right `A`-modules are modules over `Aᵐᵒᵖ`.
+Right $`A`-modules are modules over $`A^{mop}`.
 
 ## Main definitions
 
-* `TauCeti.MatlisDual R E N`: the module `Hom_R(N, E)`, a right module when `N` is a left `A`-module
-  and a left module when `N` is a right `A`-module, in both cases by precomposition. It is a type
-  synonym, since the module of linear maps already carries the action on the codomain.
-* `TauCeti.MatlisDual.map` and `TauCeti.MatlisDual.mapOp`: the contravariant action on morphisms of
-  left and of right modules, with the isomorphisms `TauCeti.MatlisDual.congr` and
-  `TauCeti.MatlisDual.congrOp`, and `TauCeti.MatlisDual.congrCoeff` and
-  `TauCeti.MatlisDual.congrCoeffOp` for an isomorphism of the coefficient modules.
-* `TauCeti.MatlisDual.dualSelfEquiv`: the isomorphism `D_R (Hom_A(A, A)) ≅ D_R A` of left
-  `A`-modules.
-* `TauCeti.MatlisDual.equivLinearMapDualRegular`: the Hom-tensor adjunction
-  `D_R N ≅ Hom_A(N, D_R A)` for a left `A`-module `N`, where `D_R A` is the dual of the right
-  regular module.
-* `TauCeti.MatlisDual.evalEquiv` and `TauCeti.MatlisDual.evalEquivOp`: biduality for modules of
-  finite length over `R`, as an isomorphism of left and of right `A`-modules.
+* {forward}`TauCeti.MatlisDual` of $`R`, $`E` and $`N`: the module $`\operatorname{Hom}_R(N, E)`, a
+  right module when $`N` is a left $`A`-module and a left module when $`N` is a right $`A`-module,
+  in both cases by precomposition. It is a type synonym, since the module of linear maps already
+  carries the action on the codomain.
+* {forward}`TauCeti.MatlisDual.map` and {forward}`TauCeti.MatlisDual.mapOp`: the contravariant
+  action on morphisms of left and of right modules, with the isomorphisms
+  {forward}`TauCeti.MatlisDual.congr` and {forward}`TauCeti.MatlisDual.congrOp`, and
+  {forward}`TauCeti.MatlisDual.congrCoeff` and {forward}`TauCeti.MatlisDual.congrCoeffOp` for an
+  isomorphism of the coefficient modules.
+* {forward}`TauCeti.MatlisDual.dualSelfEquiv`: the isomorphism
+  $`D_R (\operatorname{Hom}_A(A, A)) \cong D_R A` of left $`A`-modules.
+* {forward}`TauCeti.MatlisDual.equivLinearMapDualRegular`: the Hom-tensor adjunction
+  $`D_R N \cong \operatorname{Hom}_A(N, D_R A)` for a left $`A`-module $`N`, where $`D_R A` is the
+  dual of the right regular module.
+* {forward}`TauCeti.MatlisDual.evalEquiv` and {forward}`TauCeti.MatlisDual.evalEquivOp`: biduality
+  for modules of finite length over $`R`, as an isomorphism of left and of right $`A`-modules.
 
 ## Main results
 
-* `TauCeti.subsingleton_matlisDual_iff`: `D_R N` is zero exactly when `N` is, for every `N`.
-* `TauCeti.MatlisDual.bijective_map` and `TauCeti.MatlisDual.bijective_mapOp`: dualizing is a
-  bijection on morphisms into a module of finite length over `R`.
-* `TauCeti.moduleInjective_of_projective_op_matlisDual` and
-  `TauCeti.moduleInjective_op_of_projective_matlisDual`: for an injective `E`, a left or right
-  module with bijective evaluation into its double dual and projective dual is injective.
-* `TauCeti.MatlisDual.exists_retract_of_retract`: a retract of `D_R N` dualizes to a retract of
-  `N`, for `N` of finite length over `R`.
+* {forward}`TauCeti.subsingleton_matlisDual_iff`: $`D_R N` is zero exactly when $`N` is, for every
+  $`N`.
+* {forward}`TauCeti.MatlisDual.bijective_map` and {forward}`TauCeti.MatlisDual.bijective_mapOp`:
+  dualizing is a bijection on morphisms into a module of finite length over $`R`.
+* {forward}`TauCeti.moduleInjective_of_projective_op_matlisDual` and
+  {forward}`TauCeti.moduleInjective_op_of_projective_matlisDual`: for an injective $`E`, a left or
+  right module with bijective evaluation into its double dual and projective dual is injective.
+* {forward}`TauCeti.MatlisDual.exists_retract_of_retract`: a retract of $`D_R N` dualizes to a
+  retract of $`N`, for $`N` of finite length over $`R`.
 
 ## Implementation notes
 
-The actions of `A` and `Aᵐᵒᵖ` on `MatlisDual R E N` are instances of low priority, so that instance
-search prefers the `R`-module structure on the values whenever `A` is `R` itself. The action of `R`
-through `A` is equal to it by the `IsScalarTower` instances, not definitionally.
+The actions of $`A` and $`A^{mop}` on {forward}`TauCeti.MatlisDual` of $`R`, $`E` and $`N` are
+instances of low priority, so that instance search prefers the $`R`-module structure on the values
+whenever $`A` is $`R` itself. The action of $`R` through $`A` is equal to it by the
+{name}`IsScalarTower` instances, not definitionally.
 
-The suffix `Op` on a construction marks a right-module source: `MatlisDual.map` dualizes morphisms
-of left modules, `MatlisDual.mapOp` those of right modules, and `MatlisDual.evalEquivOp` is
-biduality for right modules.
+The suffix $`\operatorname{Op}` on a construction marks a right-module source:
+{forward (full := TauCeti.MatlisDual.map)}`MatlisDual.map` dualizes morphisms of left modules,
+{forward (full := TauCeti.MatlisDual.mapOp)}`MatlisDual.mapOp` those of right modules, and
+{forward (full := TauCeti.MatlisDual.evalEquivOp)}`MatlisDual.evalEquivOp` is biduality for right
+modules.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Section II.3.
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Section II.3.
 -/
 
 public section
@@ -84,9 +94,10 @@ section Defs
 variable (R : Type u) [CommRing R] (E : Type v) [AddCommGroup E] [Module R E]
   (N : Type w) [AddCommGroup N] [Module R N]
 
-/-- The **Matlis dual** `D_R N = Hom_R(N, E)` of an `R`-module `N`, with values in `E`. A left
-`A`-module `N` has a right `A`-module as dual, and a right `A`-module has a left `A`-module as dual.
-The synonym keeps these actions apart from the action on the codomain of a linear map. -/
+/-- The *Matlis dual* $`D_R N = \operatorname{Hom}_R(N, E)` of an {lean}`R`-module {lean}`N`, with
+values in {lean}`E`. A left $`A`-module {lean}`N` has a right $`A`-module as dual, and a right
+$`A`-module has a left $`A`-module as dual. The synonym keeps these actions apart from the action on
+the codomain of a linear map. -/
 -- The module compiler needs the synonym exposed to compile its inherited operations.
 @[expose] def MatlisDual : Type _ := N →ₗ[R] E
 
@@ -100,7 +111,7 @@ instance : Module R (MatlisDual R E N) := inferInstanceAs (Module R (N →ₗ[R]
 instance [Subsingleton N] : Subsingleton (MatlisDual R E N) :=
   inferInstanceAs (Subsingleton (N →ₗ[R] E))
 
-/-- The underlying `R`-module of `D_R N` is the module of linear maps `N → E`. -/
+/-- The underlying {lean}`R`-module of $`D_R N` is the module of linear maps $`N \to E`. -/
 def equivLinearMap : MatlisDual R E N ≃ₗ[R] (N →ₗ[R] E) := LinearEquiv.refl R _
 
 variable {R E N}
@@ -123,7 +134,8 @@ section Left
 
 variable {N : Type w} [AddCommGroup N] [Module R N] [Module A N] [IsScalarTower R A N]
 
-/-- The dual of a left `A`-module is a right `A`-module: `(φ · a) x = φ (a • x)`. -/
+/-- The dual of a left {lean}`A`-module is a right {lean}`A`-module:
+$`(\varphi \cdot a) x = \varphi (a \cdot x)`. -/
 instance (priority := low) : Module Aᵐᵒᵖ (MatlisDual R E N) :=
   Module.compHom (N →ₗ[R] E) (linearMapOpAction R N E)
 
@@ -169,7 +181,7 @@ theorem map_comp {N'' : Type*} [AddCommGroup N''] [Module R N''] [Module A N'']
   ext
   simp
 
-/-- The right action of the endomorphism ring `Module.End A N` on `D_R N` is dualization of
+/-- The right action of the endomorphism ring {lean}`Module.End A N` on $`D_R N` is dualization of
 endomorphisms. -/
 @[simp]
 theorem end_op_smul_eq_map (γ : (Module.End A N)ᵐᵒᵖ) (φ : MatlisDual R E N) :
@@ -178,7 +190,7 @@ theorem end_op_smul_eq_map (γ : (Module.End A N)ᵐᵒᵖ) (φ : MatlisDual R E
   simp [Module.End.smul_def]
 
 /-- An isomorphism of left modules dualizes to an isomorphism of right modules. The two modules may
-carry any `R`-module structures compatible with the `A`-action. -/
+carry any {lean}`R`-module structures compatible with the {lean}`A`-action. -/
 def congr (e : N ≃ₗ[A] N') : MatlisDual R E N' ≃ₗ[Aᵐᵒᵖ] MatlisDual R E N :=
   LinearEquiv.ofLinearMap (map e.toLinearMap) (map e.symm.toLinearMap)
     (by ext; simp) (by ext; simp)
@@ -208,8 +220,8 @@ theorem congr_trans {N'' : Type*} [AddCommGroup N''] [Module R N''] [Module A N'
 
 variable {E' E'' : Type*} [AddCommGroup E'] [Module R E'] [AddCommGroup E''] [Module R E'']
 
-/-- An isomorphism `E ≃ E'` of coefficient modules induces an isomorphism of the duals of a left
-module, by postcomposition. -/
+/-- An isomorphism $`E \simeq E'` of coefficient modules induces an isomorphism of the duals of a
+left module, by postcomposition. -/
 def congrCoeff (f : E ≃ₗ[R] E') : MatlisDual R E N ≃ₗ[Aᵐᵒᵖ] MatlisDual R E' N where
   toFun φ := (equivLinearMap R E' N).symm (f.toLinearMap ∘ₗ equivLinearMap R E N φ)
   invFun φ := (equivLinearMap R E N).symm (f.symm.toLinearMap ∘ₗ equivLinearMap R E' N φ)
@@ -260,7 +272,8 @@ section Right
 
 variable {N : Type w} [AddCommGroup N] [Module R N] [Module Aᵐᵒᵖ N] [IsScalarTower R Aᵐᵒᵖ N]
 
-/-- The dual of a right `A`-module is a left `A`-module: `(a • φ) x = φ (x · a)`. -/
+/-- The dual of a right {lean}`A`-module is a left {lean}`A`-module:
+$`(a \cdot \varphi) x = \varphi (x \cdot a)`. -/
 instance (priority := low) : Module A (MatlisDual R E N) :=
   Module.compHom (N →ₗ[R] E) (linearMapRightAction R N E)
 
@@ -308,7 +321,7 @@ theorem mapOp_comp {N'' : Type*} [AddCommGroup N''] [Module R N''] [Module Aᵐ�
   simp
 
 /-- An isomorphism of right modules dualizes to an isomorphism of left modules. The two modules may
-carry any `R`-module structures compatible with the `A`-action. -/
+carry any {lean}`R`-module structures compatible with the {lean}`A`-action. -/
 def congrOp (e : N ≃ₗ[Aᵐᵒᵖ] N') : MatlisDual R E N' ≃ₗ[A] MatlisDual R E N :=
   LinearEquiv.ofLinearMap (mapOp e.toLinearMap) (mapOp e.symm.toLinearMap)
     (by ext; simp) (by ext; simp)
@@ -338,9 +351,9 @@ theorem congrOp_trans {N'' : Type*} [AddCommGroup N''] [Module R N''] [Module A�
 
 variable {E' E'' : Type*} [AddCommGroup E'] [Module R E'] [AddCommGroup E''] [Module R E'']
 
-/-- An isomorphism `E ≃ E'` of coefficient modules induces an isomorphism of the duals of a right
-module, by postcomposition. For instance, `ULift.moduleEquiv` compares the duals with values in `E`
-and in a universe lift of `E`. -/
+/-- An isomorphism $`E \simeq E'` of coefficient modules induces an isomorphism of the duals of a
+right module, by postcomposition. For instance, {name}`ULift.moduleEquiv` compares the duals with
+values in {lean}`E` and in a universe lift of {lean}`E`. -/
 def congrCoeffOp (f : E ≃ₗ[R] E') : MatlisDual R E N ≃ₗ[A] MatlisDual R E' N where
   toFun φ := (equivLinearMap R E' N).symm (f.toLinearMap ∘ₗ equivLinearMap R E N φ)
   invFun φ := (equivLinearMap R E N).symm (f.symm.toLinearMap ∘ₗ equivLinearMap R E' N φ)
@@ -389,9 +402,10 @@ end Right
 
 section Regular
 
-/-- **The dual of the endomorphisms of the regular module**: `D_R (Hom_A(A, A))` is isomorphic to
-`D_R A`, the dual of the right regular module. A functional `θ` on `Hom_A(A, A)` goes to
-`a ↦ θ (x ↦ x * a)`. This is the value `ν A` of the Nakayama functor on the regular module. -/
+/-- *The dual of the endomorphisms of the regular module*: $`D_R (\operatorname{Hom}_A(A, A))` is
+isomorphic to $`D_R A`, the dual of the right regular module. A functional $`\theta` on
+$`\operatorname{Hom}_A(A, A)` goes to $`a \mapsto \theta(x \mapsto x a)`. This is the value $`\nu A`
+of the Nakayama functor on the regular module. -/
 def dualSelfEquiv : MatlisDual R E (Module.Dual A A) ≃ₗ[A] MatlisDual R E A :=
   congrOp (LinearMap.ringLmapEquivSelf A Aᵐᵒᵖ A).symm
 
@@ -409,13 +423,15 @@ theorem dualSelfEquiv_symm_apply (φ : MatlisDual R E A) (ψ : Module.Dual A A) 
 
 variable {N : Type w} [AddCommGroup N] [Module R N] [Module A N] [IsScalarTower R A N]
 
-/-- **The Hom-tensor adjunction for the Matlis dual**: `D_R N` is isomorphic to `Hom_A(N, D_R A)`,
-where `D_R A` is the dual of the right regular module, a left `A`-module. A functional `φ` goes to
-`x ↦ (a ↦ φ (a • x))`, and a morphism `g : N → D_R A` goes back to `x ↦ g x 1`.
+/-- *The Hom-tensor adjunction for the Matlis dual*: $`D_R N` is isomorphic to
+$`\operatorname{Hom}_A(N, D_R A)`, where $`D_R A` is the dual of the right regular module, a left
+{lean}`A`-module. A functional $`\varphi` goes to $`x \mapsto (a \mapsto \varphi (a \cdot x))`, and
+a morphism $`g : N \to D_R A` goes back to $`x \mapsto g x 1`.
 
-This is the restriction-coextension adjunction along `R → A`, stated directly: Mathlib's
-`ModuleCat.restrictCoextendScalarsAdj` needs the module in the universe `max v u₂` and gives only a
-bijection of Hom sets, while this is an `R`-linear equivalence with all universes independent. -/
+This is the restriction-coextension adjunction along $`R \to A`, stated directly: Mathlib's
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.ChangeOfRings")}`ModuleCat.restrictCoextendScalarsAdj`
+needs the module in the universe $`\max v u_2` and gives only a bijection of Hom sets, while this is
+an {lean}`R`-linear equivalence with all universes independent. -/
 def equivLinearMapDualRegular : MatlisDual R E N ≃ₗ[R] (N →ₗ[A] MatlisDual R E A) where
   toFun φ :=
     { toFun x := (equivLinearMap R E A).symm <|
@@ -439,8 +455,8 @@ theorem equivLinearMapDualRegular_symm_apply (g : N →ₗ[A] MatlisDual R E A) 
     equivLinearMap R E N (equivLinearMapDualRegular.symm g) x = equivLinearMap R E A (g x) 1 :=
   (rfl)
 
-/-- **Naturality of the Hom-tensor adjunction**: dualizing a morphism `g : N → N'` corresponds to
-precomposition with `g`. -/
+/-- *Naturality of the Hom-tensor adjunction*: dualizing a morphism $`g : N \to N'` corresponds to
+precomposition with {lean}`g`. -/
 @[simp]
 theorem equivLinearMapDualRegular_map {N' : Type*} [AddCommGroup N'] [Module R N'] [Module A N']
     [IsScalarTower R A N'] (g : N →ₗ[A] N') (ψ : MatlisDual R E N') :
@@ -448,8 +464,8 @@ theorem equivLinearMapDualRegular_map {N' : Type*} [AddCommGroup N'] [Module R N
   ext x a
   simp
 
-/-- **Naturality of the inverse of the Hom-tensor adjunction**: precomposition with `g : N → N'`
-corresponds to dualizing `g`. -/
+/-- *Naturality of the inverse of the Hom-tensor adjunction*: precomposition with $`g : N \to N'`
+corresponds to dualizing {lean}`g`. -/
 @[simp]
 theorem equivLinearMapDualRegular_symm_comp {N' : Type*} [AddCommGroup N'] [Module R N']
     [Module A N'] [IsScalarTower R A N'] (h : N' →ₗ[A] MatlisDual R E A) (g : N →ₗ[A] N') :
@@ -482,8 +498,8 @@ instance [Module A N] [IsScalarTower R A N] [Module.Projective A N] :
   (equivLinearMap R E N).moduleInjective_of_dual_projective (A := Aᵐᵒᵖ)
     fun a φ x => smul_op_apply a φ x
 
-/-- `D_R A`, the dual of the right regular module with action `(a • φ) x = φ (x * a)`, is an
-injective left `A`-module. -/
+/-- $`D_R A`, the dual of the right regular module with action
+$`(a \cdot \varphi)(x) = \varphi(x \cdot a)`, is an injective left {lean}`A`-module. -/
 instance : Module.Injective A (MatlisDual R E A) :=
   (equivLinearMap R E A).moduleInjective_of_dual_regular fun a φ x =>
     (smul_apply a φ x).trans (by rw [op_smul_eq_mul])
@@ -496,8 +512,8 @@ variable {R : Type u} [CommRing R] {E : Type v} [AddCommGroup E] [Module R E] [I
   {N : Type w} [AddCommGroup N] [Module R N] [Module.Finite R N]
 
 /-- The dual of a finitely generated module with values in a Noetherian module is Noetherian, as
-linear maps between such modules are (`TauCeti.isNoetherian_linearMap_of_finite`); in particular it
-is finitely generated. -/
+linear maps between such modules are ({name}`TauCeti.isNoetherian_linearMap_of_finite`); in
+particular it is finitely generated. -/
 instance : IsNoetherian R (MatlisDual R E N) :=
   isNoetherian_of_linearEquiv (equivLinearMap R E N).symm
 
@@ -507,7 +523,7 @@ section Biduality
 
 variable {R : Type u} [CommRing R] {E : Type v} [AddCommGroup E] [Module R E]
 
-/-- Evaluation `N → D_R (D_R N)`, as a map of `R`-modules. -/
+/-- Evaluation $`N \to D_R (D_R N)`, as a map of {lean}`R`-modules. -/
 def MatlisDual.evalₗ (R : Type u) [CommRing R] (E : Type v) [AddCommGroup E] [Module R E]
     (N : Type w) [AddCommGroup N] [Module R N] :
     N →ₗ[R] MatlisDual R E (MatlisDual R E N) :=
@@ -520,7 +536,7 @@ theorem MatlisDual.evalₗ_apply (N : Type w) [AddCommGroup N] [Module R N] (x :
     equivLinearMap R E _ (evalₗ R E N x) φ = equivLinearMap R E N φ x :=
   (rfl)
 
-/-- **Evaluation into the bidual is injective exactly when the maps `N → E` separate points.** -/
+/-- *Evaluation into the bidual is injective exactly when the maps $`N \to E` separate points.* -/
 theorem MatlisDual.injective_evalₗ_iff {N : Type w} [AddCommGroup N] [Module R N] :
     Function.Injective (evalₗ R E N) ↔ ∀ x y : N, (∀ φ : N →ₗ[R] E, φ x = φ y) → x = y := by
   refine ⟨fun hN x y h ↦ hN (MatlisDual.ext fun φ ↦ ?_), fun h x y hxy ↦ h x y fun φ ↦ ?_⟩
@@ -576,9 +592,10 @@ end Faithful
 variable [Module.Injective R E] [Small.{v} R] {A : Type t} [Ring A] [Algebra R A]
   {N : Type w} [AddCommGroup N] [Module R N]
 
-/-- **Matlis duality is faithful on objects.** If `E` is injective and receives a nonzero map from
-every `R ⧸ 𝔪`, in particular if each `Hom_R(R ⧸ 𝔪, E)` has length one, then `E` is a cogenerator:
-evaluation `N → D_R (D_R N)` is injective for every `R`-module `N`. -/
+/-- *Matlis duality is faithful on objects.* If {lean}`E` is injective and receives a nonzero map
+from every $`R / \mathfrak{m}`, in particular if each $`\operatorname{Hom}_R(R / \mathfrak{m}, E)`
+has length one, then {lean}`E` is a cogenerator: evaluation $`N \to D_R (D_R N)` is injective for
+every {lean}`R`-module {lean}`N`. -/
 theorem MatlisDual.injective_evalₗ
     (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Nontrivial (R ⧸ 𝔪 →ₗ[R] E)) :
     Function.Injective (evalₗ R E N) :=
@@ -586,8 +603,8 @@ theorem MatlisDual.injective_evalₗ
     (((equivLinearMap R E N).arrowCongr (LinearEquiv.refl R E)).injective.comp
       (injective_applyₗ_of_forall_isMaximal hE))
 
-/-- **Matlis duality detects zero modules**: `D_R N` is zero exactly when `N` is, for every
-`R`-module `N`, of finite length or not. -/
+/-- *Matlis duality detects zero modules*: $`D_R N` is zero exactly when {lean}`N` is, for every
+{lean}`R`-module {lean}`N`, of finite length or not. -/
 theorem subsingleton_matlisDual_iff
     (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Nontrivial (R ⧸ 𝔪 →ₗ[R] E)) :
     Subsingleton (MatlisDual R E N) ↔ Subsingleton N := by
@@ -596,16 +613,17 @@ theorem subsingleton_matlisDual_iff
     (equivLinearMap R E (MatlisDual R E N)).toEquiv.subsingleton
   exact (MatlisDual.injective_evalₗ hE).subsingleton
 
-/-- The Matlis dual of a module of finite length has finite length, if `E` is injective and each
-`Hom_R(R ⧸ 𝔪, E)` has length one: dualizing preserves length. -/
+/-- The Matlis dual of a module of finite length has finite length, if {lean}`E` is injective and
+each $`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has length one: dualizing preserves length. -/
 theorem MatlisDual.isFiniteLength
     (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] E) = 1)
     (hN : IsFiniteLength R N) : IsFiniteLength R (MatlisDual R E N) := by
   rw [← Module.length_ne_top_iff] at hN ⊢
   rwa [(equivLinearMap R E N).length_eq, length_linearMap_of_forall_isMaximal hE]
 
-/-- **Matlis biduality.** If `E` is injective and each `Hom_R(R ⧸ 𝔪, E)` has length one, then
-evaluation `N → D_R (D_R N)` is bijective for every `R`-module `N` of finite length. -/
+/-- *Matlis biduality.* If {lean}`E` is injective and each
+$`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has length one, then evaluation $`N \to D_R (D_R N)` is
+bijective for every {lean}`R`-module {lean}`N` of finite length. -/
 theorem MatlisDual.bijective_evalₗ
     (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] E) = 1)
     (hN : IsFiniteLength R N) : Function.Bijective (evalₗ R E N) :=
@@ -613,8 +631,8 @@ theorem MatlisDual.bijective_evalₗ
     (((equivLinearMap R E N).arrowCongr (LinearEquiv.refl R E)).bijective.comp
       (bijective_applyₗ_of_forall_isMaximal hE hN))
 
-/-- **Matlis biduality for left modules.** Evaluation `N → D_R (D_R N)` is an isomorphism of left
-`A`-modules for every left `A`-module `N` of finite length over `R`. -/
+/-- *Matlis biduality for left modules.* Evaluation $`N \to D_R (D_R N)` is an isomorphism of left
+{lean}`A`-modules for every left {lean}`A`-module {lean}`N` of finite length over {lean}`R`. -/
 def MatlisDual.evalEquiv [Module A N] [IsScalarTower R A N]
     (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] E) = 1)
     (hN : IsFiniteLength R N) : N ≃ₗ[A] MatlisDual R E (MatlisDual R E N) :=
@@ -631,8 +649,8 @@ theorem MatlisDual.evalEquiv_apply [Module A N] [IsScalarTower R A N]
     equivLinearMap R E _ (evalEquiv (A := A) hE hN x) φ = equivLinearMap R E N φ x :=
   (rfl)
 
-/-- **Matlis biduality for right modules.** Evaluation `N → D_R (D_R N)` is an isomorphism of right
-`A`-modules for every right `A`-module `N` of finite length over `R`. -/
+/-- *Matlis biduality for right modules.* Evaluation $`N \to D_R (D_R N)` is an isomorphism of right
+{lean}`A`-modules for every right {lean}`A`-module {lean}`N` of finite length over {lean}`R`. -/
 def MatlisDual.evalEquivOp [Module Aᵐᵒᵖ N] [IsScalarTower R Aᵐᵒᵖ N]
     (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] E) = 1)
     (hN : IsFiniteLength R N) : N ≃ₗ[Aᵐᵒᵖ] MatlisDual R E (MatlisDual R E N) :=
@@ -649,9 +667,9 @@ theorem MatlisDual.evalEquivOp_apply [Module Aᵐᵒᵖ N] [IsScalarTower R Aᵐ
     equivLinearMap R E _ (evalEquivOp (A := A) hE hN x) φ = equivLinearMap R E N φ x :=
   (rfl)
 
-/-- **Matlis duality is fully faithful on left modules.** Dualizing is a bijection from morphisms
-of left `A`-modules `N → N'` to morphisms of their dual right modules, for `N'` of finite length
-over `R`; the source `N` is arbitrary. -/
+/-- *Matlis duality is fully faithful on left modules.* Dualizing is a bijection from morphisms of
+left {lean}`A`-modules $`N \to N'` to morphisms of their dual right modules, for {lean}`N'` of
+finite length over {lean}`R`; the source {lean}`N` is arbitrary. -/
 theorem MatlisDual.bijective_map [Module A N] [IsScalarTower R A N]
     {N' : Type*} [AddCommGroup N'] [Module R N'] [Module A N'] [IsScalarTower R A N']
     (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] E) = 1)
@@ -673,9 +691,9 @@ theorem MatlisDual.bijective_map [Module A N] [IsScalarTower R A N]
       LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
     simp [ev]
 
-/-- **Matlis duality is fully faithful on right modules.** Dualizing is a bijection from morphisms
-of right `A`-modules `N → N'` to morphisms of their dual left modules, for `N'` of finite length
-over `R`; the source `N` is arbitrary. -/
+/-- *Matlis duality is fully faithful on right modules.* Dualizing is a bijection from morphisms of
+right {lean}`A`-modules $`N \to N'` to morphisms of their dual left modules, for {lean}`N'` of
+finite length over {lean}`R`; the source {lean}`N` is arbitrary. -/
 theorem MatlisDual.bijective_mapOp [Module Aᵐᵒᵖ N] [IsScalarTower R Aᵐᵒᵖ N]
     {N' : Type*} [AddCommGroup N'] [Module R N'] [Module Aᵐᵒᵖ N'] [IsScalarTower R Aᵐᵒᵖ N']
     (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] E) = 1)
@@ -697,9 +715,9 @@ theorem MatlisDual.bijective_mapOp [Module Aᵐᵒᵖ N] [IsScalarTower R Aᵐ�
       LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
     simp [ev]
 
-/-- **A retract of a Matlis dual dualizes to a retract**: if a left `A`-module `I` is a retract of
-`D_R N`, for a right `A`-module `N` of finite length over `R`, then `D_R I` is a retract of `N`,
-through the duals of the two maps and biduality. -/
+/-- *A retract of a Matlis dual dualizes to a retract*: if a left {lean}`A`-module {lean}`I` is a
+retract of $`D_R N`, for a right {lean}`A`-module {lean}`N` of finite length over {lean}`R`, then
+$`D_R I` is a retract of {lean}`N`, through the duals of the two maps and biduality. -/
 theorem MatlisDual.exists_retract_of_retract [Module Aᵐᵒᵖ N] [IsScalarTower R Aᵐᵒᵖ N]
     (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] E) = 1)
     (hN : IsFiniteLength R N) {I : Type*} [AddCommGroup I] [Module R I] [Module A I]
@@ -712,11 +730,12 @@ theorem MatlisDual.exists_retract_of_retract [Module Aᵐᵒᵖ N] [IsScalarTowe
   simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
   rw [← LinearMap.comp_apply (map s), ← map_comp, hrs, map_id, LinearMap.id_apply]
 
-/-- **A module with projective dual is injective.** If `E` is injective and `R` is small in its
-universe, then a left `A`-module `N` for which evaluation `N → D_R (D_R N)` is bijective, and whose
-dual `D_R N` is a projective right `A`-module, is an injective `A`-module. Evaluation is bijective
-for `N` of finite length over `R` when each `Hom_R(R ⧸ 𝔪, E)` has length one
-(`TauCeti.MatlisDual.bijective_evalₗ`). -/
+/-- *A module with projective dual is injective.* If {lean}`E` is injective and {lean}`R` is small
+in its universe, then a left {lean}`A`-module {lean}`N` for which evaluation $`N \to D_R (D_R N)` is
+bijective, and whose dual $`D_R N` is a projective right {lean}`A`-module, is an injective
+{lean}`A`-module. Evaluation is bijective for {lean}`N` of finite length over {lean}`R` when each
+$`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has length one
+({name}`TauCeti.MatlisDual.bijective_evalₗ`). -/
 theorem moduleInjective_of_projective_op_matlisDual [Module A N] [IsScalarTower R A N]
     (hN : Function.Bijective (evalₗ R E N)) [Module.Projective Aᵐᵒᵖ (MatlisDual R E N)] :
     Module.Injective A N :=
@@ -725,9 +744,10 @@ theorem moduleInjective_of_projective_op_matlisDual [Module A N] [IsScalarTower 
     (equivLinearMap R E _)).moduleInjective_of_dual_projective fun a x φ ↦ by simp
 
 attribute [local instance] RingHomInvPair.of_ringEquiv in
-/-- **A right module with projective dual is injective.** If `E` is injective and `R` is small in
-its universe, then a right `A`-module `N` for which evaluation `N → D_R (D_R N)` is bijective, and
-whose dual `D_R N` is a projective left `A`-module, is an injective right `A`-module. -/
+/-- *A right module with projective dual is injective.* If {lean}`E` is injective and {lean}`R` is
+small in its universe, then a right {lean}`A`-module {lean}`N` for which evaluation
+$`N \to D_R (D_R N)` is bijective, and whose dual $`D_R N` is a projective left {lean}`A`-module, is
+an injective right {lean}`A`-module. -/
 theorem moduleInjective_op_of_projective_matlisDual [Module Aᵐᵒᵖ N] [IsScalarTower R Aᵐᵒᵖ N]
     (hN : Function.Bijective (evalₗ R E N)) [Module.Projective A (MatlisDual R E N)] :
     Module.Injective Aᵐᵒᵖ N :=

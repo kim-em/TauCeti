@@ -9,30 +9,35 @@ public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 public import Mathlib.RingTheory.Localization.BaseChange
 public import Mathlib.RingTheory.Localization.LocalizationLocalization
 import TauCeti.RingTheory.Localization.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal rings under isomorphisms and localization
 
-A ring `R` is *normal* when its localization at every prime is an integrally closed domain
-(Stacks, Definition 10.37.11 (00GV)); this is the condition
-`∀ p [p.IsPrime], IsDomain (Localization.AtPrime p) ∧ IsIntegrallyClosed (Localization.AtPrime p)`,
-which `TauCeti.AlgebraicGeometry.isNormalScheme_Spec_iff_forall_localization` identifies with the
-normality of `Spec R`. This file shows that integrally closed domains are normal and that
-normality is preserved by localization and by ring isomorphisms, and by localizing the first factor
-of a tensor product. No Noetherian hypothesis is made.
+A ring $`R` is _normal_ when its localization at every prime is an integrally closed domain (Stacks,
+Definition 10.37.11 (00GV)); this is the condition
+{lean}`∀ {R : Type} [CommRing R] (p : Ideal R) [p.IsPrime], IsDomain (Localization.AtPrime p) ∧ IsIntegrallyClosed (Localization.AtPrime p)`,
+which
+{name (scope := "TauCeti.AlgebraicGeometry.Scheme.Normal")}`TauCeti.AlgebraicGeometry.isNormalScheme_Spec_iff_forall_localization`
+identifies with the normality of $`\operatorname{Spec} R`. This file shows that integrally closed
+domains are normal and that normality is preserved by localization and by ring isomorphisms, and by
+localizing the first factor of a tensor product. No Noetherian hypothesis is made.
 
 ## Main results
 
-* `Localization.AtPrime.isIntegrallyClosed`: the localization of an integrally closed domain at a
-  prime is integrally closed.
-* `IsLocalization.forall_isDomain_and_isIntegrallyClosed`: a localization of a normal ring is
-  normal (Stacks, Lemma 10.37.13 (030B)).
-* `RingEquiv.forall_isDomain_and_isIntegrallyClosed`: normality is invariant under ring
+* {forward}`Localization.AtPrime.isIntegrallyClosed`: the localization of an integrally closed
+  domain at a prime is integrally closed.
+* {forward}`IsLocalization.forall_isDomain_and_isIntegrallyClosed`: a localization of a normal ring
+  is normal (Stacks, Lemma 10.37.13 (030B)).
+* {forward}`RingEquiv.forall_isDomain_and_isIntegrallyClosed`: normality is invariant under ring
   isomorphisms.
-* `TauCeti.forall_isDomain_and_isIntegrallyClosed_of_isIntegrallyClosed`: an integrally closed
-  domain is a normal ring.
-* `TauCeti.forall_isDomain_and_isIntegrallyClosed_tensorProduct_of_isLocalization`: if `C` is a
-  localization of the `k`-algebra `A` and `A ⊗[k] B` is a normal ring, then so is `C ⊗[k] B`.
+* {forward}`TauCeti.forall_isDomain_and_isIntegrallyClosed_of_isIntegrallyClosed`: an integrally
+  closed domain is a normal ring.
+* {forward}`TauCeti.forall_isDomain_and_isIntegrallyClosed_tensorProduct_of_isLocalization`: if $`C`
+  is a localization of the $`k`-algebra $`A` and $`A \otimes_{k} B` is a normal ring, then so is
+  $`C \otimes_{k} B`.
 
 ## References
 
@@ -42,15 +47,15 @@ of a tensor product. No Noetherian hypothesis is made.
 
 public section
 
-/-- **Localizations at primes of an integrally closed domain are integrally closed.** -/
+/-- *Localizations at primes of an integrally closed domain are integrally closed.* -/
 instance Localization.AtPrime.isIntegrallyClosed {R : Type*} [CommRing R] [IsDomain R]
     [IsIntegrallyClosed R] (p : Ideal R) [p.IsPrime] :
     IsIntegrallyClosed (Localization.AtPrime p) :=
   isIntegrallyClosed_of_isLocalization _ _ p.primeCompl_le_nonZeroDivisors
 
-/-- **A localization of a normal ring is normal.** If every localization of `R` at a prime is an
-integrally closed domain, then so is every localization at a prime of a localization `S` of `R`:
-it is a localization of `R` at a prime. Stacks, Lemma 10.37.13 (030B). -/
+/-- *A localization of a normal ring is normal.* If every localization of {lean}`R` at a prime is an
+integrally closed domain, then so is every localization at a prime of a localization {lean}`S` of
+{lean}`R`: it is a localization of {lean}`R` at a prime. Stacks, Lemma 10.37.13 (030B). -/
 @[stacks 030B]
 theorem IsLocalization.forall_isDomain_and_isIntegrallyClosed {R : Type*} [CommRing R]
     (M : Submonoid R)
@@ -66,9 +71,10 @@ theorem IsLocalization.forall_isDomain_and_isIntegrallyClosed {R : Type*} [CommR
   obtain ⟨_, _⟩ := hR (q.under R)
   exact ⟨e.symm.toMulEquiv.isDomain _, IsIntegrallyClosed.of_equiv e⟩
 
-/-- **Normality is invariant under ring isomorphisms.** If every localization of `R` at a prime is
-an integrally closed domain and `R ≃+* S`, then so is every localization of `S` at a prime: along
-`e`, the ring `S` is a localization of `R` at the trivial submonoid. -/
+/-- *Normality is invariant under ring isomorphisms.* If every localization of {lean}`R` at a prime
+is an integrally closed domain and {lean}`R ≃+* S`, then so is every localization of {lean}`S` at a
+prime: along {lean}`e`, the ring {lean}`S` is a localization of {lean}`R` at the trivial submonoid.
+-/
 theorem RingEquiv.forall_isDomain_and_isIntegrallyClosed {R S : Type*} [CommRing R]
     [CommRing S] (e : R ≃+* S)
     (hR : ∀ (p : Ideal R) [p.IsPrime],
@@ -85,17 +91,17 @@ namespace TauCeti
 
 open scoped TensorProduct
 
-/-- **An integrally closed domain is normal**: every localization at a prime of an integrally
-closed domain `R` is an integrally closed domain. -/
+/-- *An integrally closed domain is normal*: every localization at a prime of an integrally
+closed domain {lean}`R` is an integrally closed domain. -/
 theorem forall_isDomain_and_isIntegrallyClosed_of_isIntegrallyClosed (R : Type*) [CommRing R]
     [IsDomain R] [IsIntegrallyClosed R] (p : Ideal R) [p.IsPrime] :
     IsDomain (Localization.AtPrime p) ∧ IsIntegrallyClosed (Localization.AtPrime p) :=
   ⟨inferInstance, inferInstance⟩
 
-/-- **Localization of the first factor preserves normality of a tensor product.** Let `C` be a
-localization of the `k`-algebra `A` at `M`. If the localizations at primes of `A ⊗[k] B` are
-integrally closed domains, then so are those of `C ⊗[k] B`, which is the localization of
-`A ⊗[k] B` at the image of `M`. -/
+/-- *Localization of the first factor preserves normality of a tensor product.* Let {lean}`C` be a
+localization of the {lean}`k`-algebra {lean}`A` at {lean}`M`. If the localizations at primes of
+$`A \otimes_{k} B` are integrally closed domains, then so are those of $`C \otimes_{k} B`, which is
+the localization of $`A \otimes_{k} B` at the image of {lean}`M`. -/
 theorem forall_isDomain_and_isIntegrallyClosed_tensorProduct_of_isLocalization {k A B : Type*}
     [CommRing k] [CommRing A] [CommRing B] [Algebra k A] [Algebra k B] (M : Submonoid A)
     (C : Type*) [CommRing C] [Algebra k C] [Algebra A C] [IsScalarTower k A C]

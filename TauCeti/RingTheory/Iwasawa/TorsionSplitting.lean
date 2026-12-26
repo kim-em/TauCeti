@@ -15,35 +15,41 @@ import Mathlib.RingTheory.Localization.Finiteness
 import TauCeti.RingTheory.DiscreteValuationRing.IntegrallyClosed
 import TauCeti.RingTheory.Localization.Module
 import TauCeti.RingTheory.Support.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting off the torsion submodule up to pseudo-isomorphism
 
-Let `A` be a noetherian integrally closed domain and `M` a finitely generated `A`-module with
-torsion submodule `T = torsion A M`. The exact sequence `0 → T → M → M ⧸ T → 0` need not split,
-but it splits up to pseudo-isomorphism: there is a linear map `φ : M → T` such that
-`m ↦ (φ m, m mod T)` is a pseudo-isomorphism `M → T × M ⧸ T`. This reduces the structure theory of
-finitely generated modules over such rings, and in particular over the Iwasawa algebra
-`Λ = O⟦T⟧`, to the torsion and the torsion-free cases separately.
+Let $`A` be a noetherian integrally closed domain and $`M` a finitely generated $`A`-module with
+torsion submodule $`T = \operatorname{torsion}(A, M)`. The exact sequence
+$`0 \to T \to M \to M / T \to 0` need not split, but it splits up to pseudo-isomorphism: there is a
+linear map $`\varphi : M \to T` such that $`m \mapsto (\varphi(m), m \bmod T)` is a
+pseudo-isomorphism $`M \to T \times M / T`. This reduces the structure theory of finitely generated
+modules over such rings, and in particular over the Iwasawa algebra $`\Lambda = O[[T]]`, to the
+torsion and the torsion-free cases separately.
 
-The proof is local at the finitely many primes of height one in the support of `T`. At such a
-prime `𝔭` the ring `A_𝔭` is a discrete valuation ring, so the finitely generated torsion-free
-module `(M ⧸ T)_𝔭` is free and the localized sequence splits. Its splitting descends to a map
-`φ : M → T` restricting to multiplication by some `s ∉ 𝔭` on `T`, and by prime avoidance one `s`
-works at every such prime. The final step is `TauCeti.Iwasawa.isPseudoIsomorphism_prod_mkQ`: if
-`φ : M → N` restricts to multiplication by `a` on a finitely generated submodule `N`, then
-`(φ, mod N)` is a pseudo-isomorphism once `a` lies in no prime of height at most one in the
-support of `N`.
+The proof is local at the finitely many primes of height one in the support of $`T`. At such a prime
+$`\mathfrak{p}` the ring $`A_{\mathfrak{p}}` is a discrete valuation ring, so the finitely generated
+torsion-free module $`(M / T)_{\mathfrak{p}}` is free and the localized sequence splits. Its
+splitting descends to a map $`\varphi : M \to T` restricting to multiplication by some
+$`s \notin \mathfrak{p}` on $`T`, and by prime avoidance one $`s` works at every such prime. The
+final step is {name}`TauCeti.Iwasawa.isPseudoIsomorphism_prod_mkQ`: if $`\varphi : M \to N`
+restricts to multiplication by $`a` on a finitely generated submodule $`N`, then
+$`(\varphi, \operatorname{mod}(N))` is a pseudo-isomorphism once $`a` lies in no prime of height at
+most one in the support of $`N`.
 
 ## Main results
 
-* `TauCeti.Iwasawa.exists_isPseudoIsomorphism_prod_torsion_mkQ`: over a noetherian integrally
-  closed domain, a finitely generated module `M` admits a pseudo-isomorphism
-  `M → torsion A M × M ⧸ torsion A M` whose second component is the quotient map.
+* {forward}`TauCeti.Iwasawa.exists_isPseudoIsomorphism_prod_torsion_mkQ`: over a noetherian
+  integrally closed domain, a finitely generated module $`M` admits a pseudo-isomorphism
+  $`M \to \operatorname{torsion}(A, M) \times M / \operatorname{torsion}(A, M)` whose second
+  component is the quotient map.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, (5.1.7) and Remarks 1–2
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, (5.1.7) and Remarks 1–2
   after it.
 -/
 
@@ -55,10 +61,11 @@ open _root_.Submodule
 
 variable {A : Type*} [CommRing A] {M : Type*} [AddCommGroup M] [Module A M]
 
-/-- Over a noetherian integrally closed domain, at a prime `𝔭` of height one, some `φ : M → T`
-restricts to multiplication by an element `s ∉ 𝔭` on the torsion submodule `T`: the localized
-sequence `0 → T_𝔭 → M_𝔭 → (M ⧸ T)_𝔭 → 0` splits, as `(M ⧸ T)_𝔭` is free over the discrete
-valuation ring `A_𝔭`. -/
+/-- Over a noetherian integrally closed domain, at a prime {lean}`𝔭` of height one, some
+$`\varphi : M \to T` restricts to multiplication by an element $`s \notin \mathfrak{p}` on the
+torsion submodule $`T`: the localized sequence
+$`0 \to T_{\mathfrak{p}} \to M_{\mathfrak{p}} \to (M / T)_{\mathfrak{p}} \to 0` splits, as
+$`(M / T)_{\mathfrak{p}}` is free over the discrete valuation ring $`A_{\mathfrak{p}}`. -/
 private theorem exists_comp_torsion_subtype_eq_lsmul [IsDomain A] [IsNoetherianRing A]
     [IsIntegrallyClosed A] [Module.Finite A M] {𝔭 : Ideal A} [𝔭.IsPrime] (h𝔭 : 𝔭.height = 1) :
     ∃ s ∉ 𝔭, ∃ φ : M →ₗ[A] torsion A M,
@@ -83,9 +90,10 @@ private theorem exists_comp_torsion_subtype_eq_lsmul [IsDomain A] [IsNoetherianR
   obtain ⟨ρ, hρ⟩ := (hsplit.out 1 2 rfl rfl).mp ⟨σ, hσ⟩
   exact T.subtype.exists_comp_eq_lsmul_of_comp_localizedModule_map_eq_id hρ
 
-/-- **Splitting off the torsion submodule.** Over a noetherian integrally closed domain `A`, a
-finitely generated module `M` admits a pseudo-isomorphism `M → torsion A M × M ⧸ torsion A M`
-whose second component is the quotient map. Neukirch–Schmidt–Wingberg, (5.1.7). -/
+/-- *Splitting off the torsion submodule.* Over a noetherian integrally closed domain {lean}`A`, a
+finitely generated module {lean}`M` admits a pseudo-isomorphism
+{lean}`M → torsion A M × M ⧸ torsion A M` whose second component is the quotient map.
+Neukirch–Schmidt–Wingberg, (5.1.7). -/
 theorem exists_isPseudoIsomorphism_prod_torsion_mkQ [IsDomain A] [IsNoetherianRing A]
     [IsIntegrallyClosed A] [Module.Finite A M] :
     ∃ φ : M →ₗ[A] torsion A M, IsPseudoIsomorphism (φ.prod (torsion A M).mkQ) := by

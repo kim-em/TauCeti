@@ -16,103 +16,120 @@ import TauCeti.FieldTheory.FunctionField.Place.RatFunc.Support
 import TauCeti.RingTheory.MilnorK.Ramification
 import TauCeti.RingTheory.MilnorK.TotalResidue
 import TauCeti.RingTheory.Polynomial.Factors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The leading-coefficient specialization and the residues of `K_*ᴹ(F(t))`
+# The leading-coefficient specialization and the residues of $`K_*^M(F(t))`
 
-Let `F` be a field. The place at infinity `P_∞` of the rational function field `F(t)` has order
-`ord_∞ f = -deg f`, uniformizer `t⁻¹` and residue field `F`. The specialization of Milnor
-K-theory at `P_∞` with respect to `t⁻¹`, read through the identification of the residue field
-with `F`, is a ring homomorphism
+Let $`F` be a field. The place at infinity $`P_{\infty}` of the rational function field $`F(t)` has
+order $`\operatorname{ord}_{\infty} f = -\deg f`, uniformizer $`t^{-1}` and residue field $`F`. The
+specialization of Milnor K-theory at $`P_{\infty}` with respect to $`t^{-1}`, read through the
+identification of the residue field with $`F`, is a ring homomorphism
 
-`λ : K_*ᴹ(F(t)) → K_*ᴹ(F)`, `λ{f₁, …, fₙ} = {lc f₁, …, lc fₙ}`,
+$`\lambda : K_*^M(F(t)) \to K_*^M(F)`,
+$`\lambda\{f_1, \ldots, f_n\} = \{\operatorname{lc}(f_1), \ldots, \operatorname{lc}(f_n)\}`,
 
-where `lc f` is the leading coefficient `RatFunc.leadingCoeffHom f`, the quotient of the leading
-coefficients of the numerator and denominator of `f`. Indeed the unit part of `f` relative to
-`t⁻¹` is `f t^{-deg f}`, a function of degree `0` whose value at infinity is `lc f`.
+where $`\operatorname{lc}(f)` is the leading coefficient {name}`RatFunc.leadingCoeffHom` of $`f`,
+the quotient of the leading coefficients of the numerator and denominator of $`f`. Indeed the unit
+part of $`f` relative to $`t^{-1}` is $`f t^{-\deg f}`, a function of degree $`0` whose value at
+infinity is $`\operatorname{lc}(f)`.
 
-Since `λ` sends the symbol of constants `{c₁, …, cₙ}` to itself, it retracts the map
-`K_*ᴹ(F) → K_*ᴹ(F(t))` induced by the inclusion of constants. So this map is a split injection,
-in every degree since both maps preserve degrees. This splitting is the first step of the
-computation of `K_nᴹ(F(t))` by the Bass–Tate (Milnor) exact sequence.
+Since $`\lambda` sends the symbol of constants $`\{c_1, \ldots, c_n\}` to itself, it retracts the
+map $`K_*^M(F) \to K_*^M(F(t))` induced by the inclusion of constants. So this map is a split
+injection, in every degree since both maps preserve degrees. This splitting is the first step of the
+computation of $`K_n^M(F(t))` by the Bass–Tate (Milnor) exact sequence.
 
-The specialization depends on the uniformizer: with `c t⁻¹` in place of `t⁻¹` the degree-one
-class `{t}` would specialize to `{c}` rather than to `0`.
+The specialization depends on the uniformizer: with $`c t^{-1}` in place of $`t^{-1}` the degree-one
+class $`\{t\}` would specialize to $`\{c\}` rather than to $`0`.
 
-The finite places of `F(t)` are those of the irreducible polynomials `π`, with residue field
-`F[t]/(π)`. The residue of Milnor K-theory at such a place, read through this identification, is
+The finite places of $`F(t)` are those of the irreducible polynomials $`\pi`, with residue field
+$`F[t]/(\pi)`. The residue of Milnor K-theory at such a place, read through this identification, is
 the additive map
 
-`∂_π : K_*ᴹ(F(t)) → K_*ᴹ(F[t]/(π))`, `∂_π{a₁, …, aₙ, π} = {ā₁, …, āₙ}`
+$`\partial_\pi : K_*^M(F(t)) \to K_*^M(F[t]/(\pi))`,
+$`\partial_\pi\{a_1, \ldots, a_n, \pi\} = \{\bar a_1, \ldots, \bar a_n\}`
 
-for polynomials `aᵢ` prime to `π`. These are the components of the boundary map of the Bass–Tate
-sequence `0 → K_nᴹ(F) → K_nᴹ(F(t)) → ⊕_π K_{n-1}ᴹ(F[t]/(π)) → 0`.
+for polynomials $`a_i` prime to $`\pi`. These are the components of the boundary map of the
+Bass–Tate sequence $`0 \to K_n^M(F) \to K_n^M(F(t)) \to \bigoplus_\pi K_{n-1}^M(F[t]/(\pi)) \to 0`.
 
-The residue at the place at infinity, read through the same identification of its residue field
-with `F`, is the additive map `∂_∞ : K_*ᴹ(F(t)) → K_*ᴹ(F)`, with `∂_∞{f} = -deg f`. Since a nonzero
-constant has order zero at every place, all these residues are linear over `K_*ᴹ(F)`: for `x` in
-the image of `K_*ᴹ(F)`, `∂_π(x y) = res_π(x) ∂_π(y)`, with `res_π(x)` the image of `x` in
-`K_*ᴹ(F[t]/(π))`, and `∂_∞(x y) = x ∂_∞(y)`; in particular `∂_∞` kills that image.
+The residue at the place at infinity, read through the same identification of its residue field with
+$`F`, is the additive map $`\partial_\infty : K_*^M(F(t)) \to K_*^M(F)`, with
+$`\partial_\infty\{f\} = -\deg f`. Since a nonzero constant has order zero at every place, all these
+residues are linear over $`K_*^M(F)`: for $`x` in the image of $`K_*^M(F)`,
+$`\partial_\pi(x y) = \operatorname{res}_\pi(x)\, \partial_\pi(y)`, with
+$`\operatorname{res}_\pi(x)` the image of $`x` in $`K_*^M(F[t]/(\pi))`, and
+$`\partial_\infty(x y) = x\, \partial_\infty(y)`; in particular $`\partial_\infty` kills that image.
 
-The residues are compatible with extending the constants along a field extension `F' / F`, not
-necessarily finite or algebraic. Write `res y` for the image in `K_*ᴹ(F'(t))` of a class `y` of
-`K_*ᴹ(F(t))`, and let `q` be an irreducible polynomial over `F'`. If `q` divides an irreducible
-polynomial `p` over `F` in `F'[t]`, with multiplicity `e`, then `∂_q(res y)` is `e` times the image
-of `∂_p y` under the map `F[t]/(p) → F'[t]/(q)` induced by `F → F'`. If `q` divides no irreducible
-polynomial over `F`, then `∂_q(res y) = 0`; so `∂_q(res y) = 0` as soon as `∂_p y = 0` at every
-monic irreducible `p` over `F` that `q` divides. At infinity, `∂_∞(res y)` is the image of `∂_∞ y`
-in `K_*ᴹ(F')`. These are the ramification formula for the residue
-(`Valuation.milnorResidue_map_algebraMap`) applied to the comparison of orders under the coefficient
-map `F(t) → F'(t)` (`TauCeti.Place.ord_adicOfIrreducible_mapRingHom_of_dvd_map`,
-`TauCeti.Place.ord_adicOfIrreducible_mapRingHom_eq_zero` and `TauCeti.Place.ord_infty_mapRingHom`).
+The residues are compatible with extending the constants along a field extension $`F' / F`, not
+necessarily finite or algebraic. Write $`\operatorname{res}(y)` for the image in $`K_*^M(F'(t))` of
+a class $`y` of $`K_*^M(F(t))`, and let $`q` be an irreducible polynomial over $`F'`. If $`q`
+divides an irreducible polynomial $`p` over $`F` in $`F'[t]`, with multiplicity $`e`, then
+$`\partial_q(\operatorname{res}(y))` is $`e` times the image of $`\partial_p(y)` under the map
+$`F[t]/(p) \to F'[t]/(q)` induced by $`F \to F'`. If $`q` divides no irreducible polynomial over
+$`F`, then $`\partial_q(\operatorname{res}(y)) = 0`; so $`\partial_q(\operatorname{res}(y)) = 0` as
+soon as $`\partial_p(y) = 0` at every monic irreducible $`p` over $`F` that $`q` divides. At
+infinity, $`\partial_\infty(\operatorname{res}(y))` is the image of $`\partial_\infty(y)` in
+$`K_*^M(F')`. These are the ramification formula for the residue
+({name}`Valuation.milnorResidue_map_algebraMap`) applied to the comparison of orders under the
+coefficient map $`F(t) \to F'(t)`
+({name}`TauCeti.Place.ord_adicOfIrreducible_mapRingHom_of_dvd_map`,
+{name}`TauCeti.Place.ord_adicOfIrreducible_mapRingHom_eq_zero` and
+{name}`TauCeti.Place.ord_infty_mapRingHom`).
 
 ## Main definitions
 
-* `TauCeti.MilnorK.leadingCoeffSpecialization F`: the ring homomorphism
-  `λ : K_*ᴹ(F(t)) → K_*ᴹ(F)`.
-* `TauCeti.MilnorK.ratFuncResidue F hi`: the residue `∂_π : K_*ᴹ(F(t)) → K_*ᴹ(F[t]/(π))` at the
-  finite place of an irreducible polynomial `π`.
-* `TauCeti.MilnorK.ratFuncInftyResidue F`: the residue `∂_∞ : K_*ᴹ(F(t)) → K_*ᴹ(F)` at the place
-  at infinity.
-* `TauCeti.MilnorK.degreeRatFuncInftyResidue F n`: its restriction
-  `∂_∞ : K_{n+1}ᴹ(F(t)) → K_nᴹ(F)` to the graded pieces.
+* {forward}`TauCeti.MilnorK.leadingCoeffSpecialization` $`F`: the ring homomorphism
+  $`\lambda : K_*^M(F(t)) \to K_*^M(F)`.
+* {forward}`TauCeti.MilnorK.ratFuncResidue` $`F` hi: the residue
+  $`\partial_\pi : K_*^M(F(t)) \to K_*^M(F[t]/(\pi))` at the finite place of an irreducible
+  polynomial $`\pi`.
+* {forward}`TauCeti.MilnorK.ratFuncInftyResidue` $`F`: the residue
+  $`\partial_\infty : K_*^M(F(t)) \to K_*^M(F)` at the place at infinity.
+* {forward}`TauCeti.MilnorK.degreeRatFuncInftyResidue` $`F` $`n`: its restriction
+  $`\partial_\infty : K_{n+1}^M(F(t)) \to K_n^M(F)` to the graded pieces.
 
 ## Main results
 
-* `TauCeti.MilnorK.map_comp_leadingCoeffSpecialization`: the specialization
-  `Valuation.milnorSpecialization` at the place at infinity with respect to `t⁻¹` is `λ` followed
-  by the inclusion of `F` in the residue field at infinity.
-* `TauCeti.MilnorK.leadingCoeffSpecialization_ofUnit`,
-  `TauCeti.MilnorK.leadingCoeffSpecialization_symbol`: `λ{f₁, …, fₙ} = {lc f₁, …, lc fₙ}`.
-* `TauCeti.MilnorK.leadingCoeffSpecialization_map_C`: `λ` retracts
-  `K_*ᴹ(F) → K_*ᴹ(F(t))`, which is therefore injective
-  (`TauCeti.MilnorK.map_ratFunc_C_injective`), and `λ` is surjective
-  (`TauCeti.MilnorK.leadingCoeffSpecialization_surjective`).
-* `TauCeti.MilnorK.leadingCoeffSpecialization_mem_degree`: `λ` preserves degrees.
-* `TauCeti.MilnorK.ratFuncResidue_symbol_ofFn_append`,
-  `TauCeti.MilnorK.ratFuncResidue_symbol_of_forall_ord_eq_zero`: `∂_π{a₁, …, aₙ, π} = {ā₁, …, āₙ}`,
-  and `∂_π` kills the symbols of units at `π`.
-* `TauCeti.MilnorK.ratFuncResidue_mem_degree`: `∂_π` lowers degrees by one.
-* `TauCeti.MilnorK.finite_setOf_ratFuncResidue_ne_zero`: every class of `K_*ᴹ(F(t))` has nonzero
-  residue at only finitely many monic irreducible polynomials.
-* `TauCeti.MilnorK.ratFuncResidue_ofUnit`, `TauCeti.MilnorK.ratFuncInftyResidue_ofUnit`: in degree
-  one the residues are the orders, `∂_π{f} = ord_π f` and `∂_∞{f} = -deg f`.
-* `TauCeti.MilnorK.ratFuncInftyResidue_ofUnit_mul_ofUnit`: in degree two `∂_∞` is the tame symbol
-  at infinity, read through the degrees and leading coefficients.
-* `TauCeti.MilnorK.ratFuncResidue_map_C_mul`, `TauCeti.MilnorK.ratFuncInftyResidue_map_C_mul`,
-  `TauCeti.MilnorK.ratFuncInftyResidue_map_C`: the residues are linear over `K_*ᴹ(F)`, and `∂_∞`
-  kills the image of `K_*ᴹ(F)`.
-* `TauCeti.MilnorK.ratFuncResidue_map_ratFuncMapRingHom`,
-  `TauCeti.MilnorK.ratFuncResidue_map_ratFuncMapRingHom_eq_zero`,
-  `TauCeti.MilnorK.ratFuncInftyResidue_map_ratFuncMapRingHom`: the residues under an extension of
-  the constants `F' / F`, at the finite places and at infinity.
+* {forward}`TauCeti.MilnorK.map_comp_leadingCoeffSpecialization`: the specialization
+  {name}`Valuation.milnorSpecialization` at the place at infinity with respect to $`t^{-1}` is
+  $`\lambda` followed by the inclusion of $`F` in the residue field at infinity.
+* {forward}`TauCeti.MilnorK.leadingCoeffSpecialization_ofUnit`,
+  {forward}`TauCeti.MilnorK.leadingCoeffSpecialization_symbol`:
+  $`\lambda\{f_1, \ldots, f_n\} = \{\operatorname{lc}(f_1), \ldots, \operatorname{lc}(f_n)\}`.
+* {forward}`TauCeti.MilnorK.leadingCoeffSpecialization_map_C`: $`\lambda` retracts
+  $`K_*^M(F) \to K_*^M(F(t))`, which is therefore injective
+  ({forward}`TauCeti.MilnorK.map_ratFunc_C_injective`), and $`\lambda` is surjective
+  ({forward}`TauCeti.MilnorK.leadingCoeffSpecialization_surjective`).
+* {forward}`TauCeti.MilnorK.leadingCoeffSpecialization_mem_degree`: $`\lambda` preserves degrees.
+* {forward}`TauCeti.MilnorK.ratFuncResidue_symbol_ofFn_append`,
+  {forward}`TauCeti.MilnorK.ratFuncResidue_symbol_of_forall_ord_eq_zero`:
+  $`\partial_\pi\{a_1, \ldots, a_n, \pi\} = \{\bar a_1, \ldots, \bar a_n\}`, and $`\partial_\pi`
+  kills the symbols of units at $`\pi`.
+* {forward}`TauCeti.MilnorK.ratFuncResidue_mem_degree`: $`\partial_\pi` lowers degrees by one.
+* {forward}`TauCeti.MilnorK.finite_setOf_ratFuncResidue_ne_zero`: every class of $`K_*^M(F(t))` has
+  nonzero residue at only finitely many monic irreducible polynomials.
+* {forward}`TauCeti.MilnorK.ratFuncResidue_ofUnit`,
+  {forward}`TauCeti.MilnorK.ratFuncInftyResidue_ofUnit`: in degree one the residues are the orders,
+  $`\partial_\pi\{f\} = \operatorname{ord}_\pi(f)` and $`\partial_\infty\{f\} = -\deg f`.
+* {forward}`TauCeti.MilnorK.ratFuncInftyResidue_ofUnit_mul_ofUnit`: in degree two $`\partial_\infty`
+  is the tame symbol at infinity, read through the degrees and leading coefficients.
+* {forward}`TauCeti.MilnorK.ratFuncResidue_map_C_mul`,
+  {forward}`TauCeti.MilnorK.ratFuncInftyResidue_map_C_mul`,
+  {forward}`TauCeti.MilnorK.ratFuncInftyResidue_map_C`: the residues are linear over $`K_*^M(F)`,
+  and $`\partial_\infty` kills the image of $`K_*^M(F)`.
+* {forward}`TauCeti.MilnorK.ratFuncResidue_map_ratFuncMapRingHom`,
+  {forward}`TauCeti.MilnorK.ratFuncResidue_map_ratFuncMapRingHom_eq_zero`,
+  {forward}`TauCeti.MilnorK.ratFuncInftyResidue_map_ratFuncMapRingHom`: the residues under an
+  extension of the constants $`F' / F`, at the finite places and at infinity.
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
   Mathematics 145 (2013), Example III.7.3.2, Example III.6.1.2, Theorem III.7.4 and
   Exercises III.7.7 and III.7.8.
-* J. Milnor, *Algebraic K-theory and quadratic forms*, Invent. Math. 9 (1970), 318–344, §2.
+* J. Milnor, _Algebraic K-theory and quadratic forms_, Invent. Math. 9 (1970), 318–344, §2.
 -/
 
 public section
@@ -123,36 +140,38 @@ namespace TauCeti.MilnorK
 
 variable (F : Type*) [Field F]
 
-/-- The order of `t⁻¹` at the place at infinity of `F(t)` is one. -/
+/-- The order of $`t^{-1}` at the place at infinity of $`F(t)` is one. -/
 private theorem ord_infty_inv_mk0_X :
     (infty F).valuation.ord (((Units.mk0 RatFunc.X RatFunc.X_ne_zero)⁻¹ : (RatFunc F)ˣ) :
       RatFunc F) = 1 := by
   rw [Units.val_inv_eq_inv_val, Units.val_mk0, Place.ord_valuation, ord_infty_inv_X]
 
 /-- The identification of the residue field at infinity, in the form on which the residue
-constructions for the valuation of `P_∞` take values, with `F`. -/
+constructions for the valuation of $`P_{\infty}` take values, with {lean}`F`. -/
 private noncomputable def inftyResidueFieldToConst :
     IsLocalRing.ResidueField (infty F).valuation.valuationSubring →+* F :=
   ((inftyResidueFieldEquiv F).symm : (infty F).ResidueField →+* F).comp
     ((infty F).residueFieldEquivValuationSubring.symm :
       IsLocalRing.ResidueField (infty F).valuation.valuationSubring →+* (infty F).ResidueField)
 
-/-- The **leading-coefficient specialization** `λ : K_*ᴹ(F(t)) → K_*ᴹ(F)`: the ring homomorphism
-with `λ{f₁, …, fₙ} = {lc f₁, …, lc fₙ}` (`TauCeti.MilnorK.leadingCoeffSpecialization_symbol`),
-where `lc` is the leading coefficient `RatFunc.leadingCoeffHom`. It is the specialization of
-Milnor K-theory at the place at infinity of `F(t)` with respect to the uniformizer `t⁻¹`, read
-through the identification of the residue field at infinity with `F`
-(`TauCeti.MilnorK.map_comp_leadingCoeffSpecialization`), and it retracts the map induced by the
-inclusion of constants (`TauCeti.MilnorK.leadingCoeffSpecialization_map_C`). -/
+/-- The *leading-coefficient specialization* $`\lambda : K_*^M(F(t)) \to K_*^M(F)`: the ring
+homomorphism with
+$`\lambda\{f_1, \ldots, f_n\} = \{\operatorname{lc}(f_1), \ldots, \operatorname{lc}(f_n)\}`
+({forward}`TauCeti.MilnorK.leadingCoeffSpecialization_symbol`), where $`\operatorname{lc}` is the
+leading coefficient {name}`RatFunc.leadingCoeffHom`. It is the specialization of Milnor K-theory at
+the place at infinity of $`F(t)` with respect to the uniformizer $`t^{-1}`, read through the
+identification of the residue field at infinity with {lean}`F`
+({forward}`TauCeti.MilnorK.map_comp_leadingCoeffSpecialization`), and it retracts the map induced by
+the inclusion of constants ({forward}`TauCeti.MilnorK.leadingCoeffSpecialization_map_C`). -/
 noncomputable def leadingCoeffSpecialization : MilnorK (RatFunc F) →+* MilnorK F :=
   (map (inftyResidueFieldToConst F)).comp
     ((infty F).valuation.milnorSpecialization _ (ord_infty_inv_mk0_X F))
 
 variable {F}
 
-/-- The reduced unit part at infinity of `f`, relative to `t⁻¹`, is the leading coefficient of
-`f`: the unit part is `f t^{-deg f}`, a function of degree `0` with the same leading
-coefficient. -/
+/-- The reduced unit part at infinity of {lean}`f`, relative to $`t^{-1}`, is the leading
+coefficient of {lean}`f`: the unit part is $`f t^{-\deg f}`, a function of degree $`0` with the same
+leading coefficient. -/
 private theorem inftyResidueFieldToConst_unitPartResidue (f : (RatFunc F)ˣ) :
     inftyResidueFieldToConst F
         ((infty F).valuation.unitPartResidue _ (ord_infty_inv_mk0_X F) f) =
@@ -171,7 +190,7 @@ private theorem inftyResidueFieldToConst_unitPartResidue (f : (RatFunc F)ˣ) :
   simpa [inftyResidueFieldToConst, residue_infty_eq_algebraMap_leadingCoeff (x := ⟨_, hmem⟩) hu,
     ← inftyResidueFieldEquiv_apply, RatFunc.leadingCoeffHom_apply] using hlc
 
-/-- `λ{f} = {lc f}`. -/
+/-- $`\lambda\{f\} = \{\operatorname{lc}(f)\}`. -/
 @[simp]
 theorem leadingCoeffSpecialization_ofUnit (f : (RatFunc F)ˣ) :
     leadingCoeffSpecialization F (ofUnit f) =
@@ -182,7 +201,7 @@ theorem leadingCoeffSpecialization_ofUnit (f : (RatFunc F)ˣ) :
   ext
   exact inftyResidueFieldToConst_unitPartResidue f
 
-/-- `λ{f₁, …, fₙ} = {lc f₁, …, lc fₙ}`. -/
+/-- $`\lambda\{f_1, \ldots, f_n\} = \{\operatorname{lc}(f_1), \ldots, \operatorname{lc}(f_n)\}`. -/
 @[simp]
 theorem leadingCoeffSpecialization_symbol (l : List (RatFunc F)ˣ) :
     leadingCoeffSpecialization F (symbol l) =
@@ -191,7 +210,7 @@ theorem leadingCoeffSpecialization_symbol (l : List (RatFunc F)ˣ) :
   | nil => simp
   | cons a l ih => simp [symbol_cons, ih]
 
-/-- The leading-coefficient specialization retracts the map `K_*ᴹ(F) → K_*ᴹ(F(t))` induced by
+/-- The leading-coefficient specialization retracts the map $`K_*^M(F) \to K_*^M(F(t))` induced by
 the inclusion of constants. -/
 theorem leadingCoeffSpecialization_comp_map_C :
     (leadingCoeffSpecialization F).comp (map (RatFunc.C : F →+* RatFunc F)) = RingHom.id _ :=
@@ -201,14 +220,15 @@ theorem leadingCoeffSpecialization_comp_map_C :
     ext
     simp
 
-/-- `λ` is the identity on the image of `K_*ᴹ(F)`: `λ (map C x) = x`. -/
+/-- $`\lambda` is the identity on the image of $`K_*^M(F)`:
+$`\lambda(\operatorname{map}(C, x)) = x`. -/
 @[simp]
 theorem leadingCoeffSpecialization_map_C (x : MilnorK F) :
     leadingCoeffSpecialization F (map (RatFunc.C : F →+* RatFunc F) x) = x :=
   RingHom.congr_fun leadingCoeffSpecialization_comp_map_C x
 
-/-- The specialization at the place at infinity with respect to the uniformizer `t⁻¹` is the
-leading-coefficient specialization followed by the inclusion of `F` in the residue field at
+/-- The specialization at the place at infinity with respect to the uniformizer $`t^{-1}` is the
+leading-coefficient specialization followed by the inclusion of {lean}`F` in the residue field at
 infinity. -/
 theorem map_comp_leadingCoeffSpecialization {t : (RatFunc F)ˣ}
     (ht : (infty F).valuation.ord (t : RatFunc F) = 1) (htX : (t : RatFunc F) = RatFunc.X⁻¹) :
@@ -223,8 +243,8 @@ theorem map_comp_leadingCoeffSpecialization {t : (RatFunc F)ˣ}
     simp [inftyResidueFieldToConst, ← inftyResidueFieldEquiv_apply]
   rw [leadingCoeffSpecialization, ← RingHom.comp_assoc, ← map_comp, h, map_id, RingHom.id_comp]
 
-/-- **`K_*ᴹ(F)` embeds in `K_*ᴹ(F(t))`**: the map induced by the inclusion of constants is a
-split injection, split by `TauCeti.MilnorK.leadingCoeffSpecialization`. -/
+/-- *$`K_*^M(F)` embeds in $`K_*^M(F(t))`*: the map induced by the inclusion of constants is a
+split injection, split by {name}`TauCeti.MilnorK.leadingCoeffSpecialization`. -/
 theorem map_ratFunc_C_injective :
     Function.Injective (map (RatFunc.C : F →+* RatFunc F)) :=
   Function.LeftInverse.injective leadingCoeffSpecialization_map_C
@@ -250,16 +270,16 @@ private theorem ord_polyUnit_self (hi : Irreducible π) :
   rw [Place.ord_valuation, RatFunc.coe_polyUnit, ord_adicOfIrreducible_algebraMap_irreducible hi hi]
   simp
 
-/-- The identification of `F[t]/(π)` with the residue field at `π`, in the form on which the
-residue constructions for the valuation of the place of `π` take values. -/
+/-- The identification of $`F[t]/(\pi)` with the residue field at {lean}`π`, in the form on which
+the residue constructions for the valuation of the place of {lean}`π` take values. -/
 private noncomputable def residueFieldToQuotient (hi : Irreducible π) :
     IsLocalRing.ResidueField (adicOfIrreducible hi).valuation.valuationSubring ≃+*
       F[X] ⧸ Ideal.span {π} :=
   (adicOfIrreducible hi).residueFieldEquivValuationSubring.symm.trans
     (adicOfIrreducibleResidueFieldEquiv hi).symm.toRingEquiv
 
-/-- Reduction at a place equal to `P` is reduction at `P` followed by the cast between the residue
-fields. -/
+/-- Reduction at a place equal to {lean}`P` is reduction at {lean}`P` followed by the cast between
+the residue fields. -/
 private theorem residue_eq_cast {P Q : Place F (RatFunc F)} (h : P = Q) (x : P.integers)
     (hx : (x : RatFunc F) ∈ Q.integers) :
     IsLocalRing.residue Q.integers ⟨x, hx⟩ =
@@ -267,7 +287,7 @@ private theorem residue_eq_cast {P Q : Place F (RatFunc F)} (h : P = Q) (x : P.i
   subst h
   rfl
 
-/-- The residue at `π` of a polynomial regular at `π` is its class modulo `π`. -/
+/-- The residue at {lean}`π` of a polynomial regular at {lean}`π` is its class modulo {lean}`π`. -/
 private theorem residueFieldToQuotient_residue (hi : Irreducible π) (a : F[X])
     (ha : algebraMap F[X] (RatFunc F) a ∈ (adicOfIrreducible hi).valuation.valuationSubring) :
     residueFieldToQuotient hi (IsLocalRing.residue _ ⟨algebraMap F[X] (RatFunc F) a, ha⟩) =
@@ -288,8 +308,8 @@ private theorem residueFieldToQuotient_residue (hi : Irreducible π) (a : F[X])
     exact congrArg _ (Subtype.ext hx.symm)
   simpa [residueFieldToQuotient, AlgEquiv.symm_apply_eq] using key
 
-/-- The reduced unit part at `π` of a polynomial `a` prime to `π` is the class of `a` modulo
-`π`. -/
+/-- The reduced unit part at {lean}`π` of a polynomial {lean}`a` prime to {lean}`π` is the class of
+{lean}`a` modulo {lean}`π`. -/
 private theorem residueFieldToQuotient_unitPartResidue (hi : Irreducible π) {a : F[X]}
     {u : (RatFunc F)ˣ} (hu : algebraMap F[X] (RatFunc F) a = u)
     (hord : (adicOfIrreducible hi).valuation.ord (u : RatFunc F) = 0) :
@@ -305,18 +325,19 @@ private theorem residueFieldToQuotient_unitPartResidue (hi : Irreducible π) {a 
   simp [hu]
 
 variable (F) in
-/-- **The residue at a finite place of `F(t)`.** For an irreducible polynomial `π`, the residue
-`∂_π : K_*ᴹ(F(t)) → K_*ᴹ(F[t]/(π))` of Milnor K-theory (`Valuation.milnorResidue`) at the place
-of `π`, read through the identification `TauCeti.Place.adicOfIrreducibleResidueFieldEquiv` of its
-residue field with `F[t]/(π)`. It sends `{a₁, …, aₙ, π}` to `{ā₁, …, āₙ}` for polynomials `aᵢ`
-prime to `π` (`TauCeti.MilnorK.ratFuncResidue_symbol_ofFn_append`). -/
+/-- *The residue at a finite place of $`F(t)`.* For an irreducible polynomial {lean}`π`, the residue
+$`\partial_\pi : K_*^M(F(t)) \to K_*^M(F[t]/(\pi))` of Milnor K-theory
+({name}`Valuation.milnorResidue`) at the place of {lean}`π`, read through the identification
+{name}`TauCeti.Place.adicOfIrreducibleResidueFieldEquiv` of its residue field with $`F[t]/(\pi)`. It
+sends $`\{a_1, \ldots, a_n, \pi\}` to $`\{\bar a_1, \ldots, \bar a_n\}` for polynomials $`a_i` prime
+to {lean}`π` ({forward}`TauCeti.MilnorK.ratFuncResidue_symbol_ofFn_append`). -/
 noncomputable def ratFuncResidue (hi : Irreducible π) :
     MilnorK (RatFunc F) →+ MilnorK (F[X] ⧸ Ideal.span {π}) :=
   (map (residueFieldToQuotient hi).toRingHom).toAddMonoidHom.comp
     ((adicOfIrreducible hi).valuation.milnorResidue (RatFunc.polyUnit π hi.ne_zero)
       (ord_polyUnit_self hi))
 
-/-- The residue at `π` kills the symbols of units at `π`. -/
+/-- The residue at {lean}`π` kills the symbols of units at {lean}`π`. -/
 theorem ratFuncResidue_symbol_of_forall_ord_eq_zero (hi : Irreducible π) {l : List (RatFunc F)ˣ}
     (hl : ∀ f ∈ l, (adicOfIrreducible hi).ord (f : RatFunc F) = 0) :
     ratFuncResidue F hi (symbol l) = 0 := by
@@ -325,8 +346,8 @@ theorem ratFuncResidue_symbol_of_forall_ord_eq_zero (hi : Irreducible π) {l : L
     fun f hf ↦ (Place.ord_valuation _ _).trans (hl f hf)]
   simp
 
-/-- `∂_π{a₁, …, aₙ, π} = {ā₁, …, āₙ}` for polynomials `aᵢ` whose classes `āᵢ` modulo `π` are
-units. -/
+/-- $`\partial_\pi\{a_1, \ldots, a_n, \pi\} = \{\bar a_1, \ldots, \bar a_n\}` for polynomials $`a_i`
+whose classes {forward_lean}`āᵢ` modulo {lean}`π` are units. -/
 theorem ratFuncResidue_symbol_ofFn_append (hi : Irreducible π) {n : ℕ}
     (g : Fin n → (F[X] ⧸ Ideal.span {π})ˣ) (a : Fin n → F[X])
     (hag : ∀ i, Ideal.Quotient.mk _ (a i) = (g i : F[X] ⧸ Ideal.span {π}))
@@ -354,14 +375,14 @@ theorem ratFuncResidue_symbol_ofFn_append (hi : Irreducible π) {n : ℕ}
   ext
   exact (residueFieldToQuotient_unitPartResidue hi (hu i) (hord i)).trans (hag i)
 
-/-- The residue at `π` lowers degrees by one: it sends `K_{n+1}ᴹ(F(t))` into
-`K_nᴹ(F[t]/(π))`. -/
+/-- The residue at {lean}`π` lowers degrees by one: it sends $`K_{n+1}^M(F(t))` into
+$`K_n^M(F[t]/(\pi))`. -/
 theorem ratFuncResidue_mem_degree (hi : Irreducible π) {n : ℕ} {x : MilnorK (RatFunc F)}
     (hx : x ∈ degree (RatFunc F) (n + 1)) : ratFuncResidue F hi x ∈ degree _ n :=
   map_mem_degree _ (Valuation.milnorResidue_mem_degree _ _ _ hx)
 
-/-- **Finite support of the residues at the finite places of `F(t)`.** Every class of `K_*ᴹ(F(t))`
-has nonzero residue `∂_π` at only finitely many monic irreducible polynomials `π`. -/
+/-- *Finite support of the residues at the finite places of $`F(t)`.* Every class of $`K_*^M(F(t))`
+has nonzero residue $`\partial_\pi` at only finitely many monic irreducible polynomials $`\pi`. -/
 theorem finite_setOf_ratFuncResidue_ne_zero (x : MilnorK (RatFunc F)) :
     {π : {π : F[X] // π.Monic ∧ Irreducible π} | ratFuncResidue F π.property.2 x ≠ 0}.Finite :=
   (finite_setOf_milnorResidue_ne_zero (fun π ↦ (adicOfIrreducible π.property.2).valuation)
@@ -370,7 +391,8 @@ theorem finite_setOf_ratFuncResidue_ne_zero (x : MilnorK (RatFunc F)) :
       finite_setOf_ord_adicOfIrreducible_ne_zero (f : RatFunc F)) x).subset
     fun π hπ h ↦ hπ (by simp [ratFuncResidue, h])
 
-/-- In degree one the residue at `π` is the order at `π`: `∂_π{f} = ord_π f`. -/
+/-- In degree one the residue at {lean}`π` is the order at {lean}`π`:
+$`\partial_\pi\{f\} = \operatorname{ord}_\pi(f)`. -/
 @[simp]
 theorem ratFuncResidue_ofUnit (hi : Irreducible π) (f : (RatFunc F)ˣ) :
     ratFuncResidue F hi (ofUnit f) = ((adicOfIrreducible hi).ord (f : RatFunc F) : MilnorK _) := by
@@ -382,8 +404,8 @@ private theorem ord_adicOfIrreducible_C (hi : Irreducible π) (c : Fˣ) :
   rw [Place.ord_valuation, ← RatFunc.algebraMap_eq_C]
   exact Place.ord_algebraMap _ _
 
-/-- The specialization at `π` sends the image of `x ∈ K_*ᴹ(F)` to its image in
-`K_*ᴹ(F[t]/(π))`. -/
+/-- The specialization at {lean}`π` sends the image of $`x \in K_*^M(F)` to its image in
+$`K_*^M(F[t]/(\pi))`. -/
 private theorem map_milnorSpecialization_map_C (hi : Irreducible π) (x : MilnorK F) :
     map (residueFieldToQuotient hi).toRingHom ((adicOfIrreducible hi).valuation.milnorSpecialization
         (RatFunc.polyUnit π hi.ne_zero) (ord_polyUnit_self hi)
@@ -403,8 +425,10 @@ private theorem map_milnorSpecialization_map_C (hi : Irreducible π) (x : Milnor
     (by simp [RatFunc.algebraMap_C]) (by simpa using ord_adicOfIrreducible_C hi c)).trans ?_
   rw [← Polynomial.algebraMap_eq, Ideal.Quotient.mk_algebraMap]
 
-/-- **The residue at `π` is linear over `K_*ᴹ(F)`**: `∂_π(x y) = res_π(x) ∂_π(y)` for `x` in the
-image of `K_*ᴹ(F)`, where `res_π(x)` is the image of `x` in `K_*ᴹ(F[t]/(π))`. -/
+/-- *The residue at {lean}`π` is linear over $`K_*^M(F)`*:
+$`\partial_\pi(x y) = \operatorname{res}_\pi(x)\, \partial_\pi(y)` for {lean}`x` in the image of
+$`K_*^M(F)`, where $`\operatorname{res}_\pi(x)` is the image of {lean}`x` in $`K_*^M(F[t]/(\pi))`.
+-/
 @[simp]
 theorem ratFuncResidue_map_C_mul (hi : Irreducible π) (x : MilnorK F) (y : MilnorK (RatFunc F)) :
     ratFuncResidue F hi (map (RatFunc.C : F →+* RatFunc F) x * y) =
@@ -417,44 +441,47 @@ theorem ratFuncResidue_map_C_mul (hi : Irreducible π) (x : MilnorK F) (y : Miln
 /-! ### The residue at infinity -/
 
 variable (F) in
-/-- **The residue at infinity** `∂_∞ : K_*ᴹ(F(t)) → K_*ᴹ(F)`: the residue of Milnor K-theory
-(`Valuation.milnorResidue`) at the place at infinity of `F(t)`, read through the identification
-of its residue field with `F`. It lowers degrees by one
-(`TauCeti.MilnorK.ratFuncInftyResidue_mem_degree`), sends `{f}` to the order `-deg f` of `f` at
-infinity (`TauCeti.MilnorK.ratFuncInftyResidue_ofUnit`) and is linear over `K_*ᴹ(F)`
-(`TauCeti.MilnorK.ratFuncInftyResidue_map_C_mul`). -/
+/-- *The residue at infinity* $`\partial_\infty : K_*^M(F(t)) \to K_*^M(F)`: the residue of Milnor
+K-theory ({name}`Valuation.milnorResidue`) at the place at infinity of $`F(t)`, read through the
+identification of its residue field with {lean}`F`. It lowers degrees by one
+({forward}`TauCeti.MilnorK.ratFuncInftyResidue_mem_degree`), sends $`\{f\}` to the order $`-\deg f`
+of $`f` at infinity ({forward}`TauCeti.MilnorK.ratFuncInftyResidue_ofUnit`) and is linear over
+$`K_*^M(F)` ({forward}`TauCeti.MilnorK.ratFuncInftyResidue_map_C_mul`). -/
 noncomputable def ratFuncInftyResidue : MilnorK (RatFunc F) →+ MilnorK F :=
   (map (inftyResidueFieldToConst F)).toAddMonoidHom.comp
     ((infty F).valuation.milnorResidue _ (ord_infty_inv_mk0_X F))
 
-/-- The residue at infinity lowers degrees by one: it sends `K_{n+1}ᴹ(F(t))` into `K_nᴹ(F)`. -/
+/-- The residue at infinity lowers degrees by one: it sends $`K_{n+1}^M(F(t))` into $`K_n^M(F)`. -/
 theorem ratFuncInftyResidue_mem_degree {n : ℕ} {x : MilnorK (RatFunc F)}
     (hx : x ∈ degree (RatFunc F) (n + 1)) : ratFuncInftyResidue F x ∈ degree F n :=
   map_mem_degree _ (Valuation.milnorResidue_mem_degree _ _ _ hx)
 
 variable (F) in
-/-- The residue at infinity `∂_∞ : K_{n+1}ᴹ(F(t)) → K_nᴹ(F)` in degree `n + 1`: the restriction of
-`TauCeti.MilnorK.ratFuncInftyResidue` to the graded pieces
-(`TauCeti.MilnorK.coe_degreeRatFuncInftyResidue_apply`). -/
+/-- The residue at infinity $`\partial_\infty : K_{n+1}^M(F(t)) \to K_n^M(F)` in degree $`n + 1`:
+the restriction of {name}`TauCeti.MilnorK.ratFuncInftyResidue` to the graded pieces
+({forward}`TauCeti.MilnorK.coe_degreeRatFuncInftyResidue_apply`). -/
 noncomputable def degreeRatFuncInftyResidue (n : ℕ) :
     degree (RatFunc F) (n + 1) →ₗ[ℤ] degree F n :=
   (ratFuncInftyResidue F).toIntLinearMap.restrict fun _ hx ↦ ratFuncInftyResidue_mem_degree hx
 
-/-- Read in `K_*ᴹ(F)`, the residue at infinity in degree `n + 1` is `∂_∞`. -/
+/-- Read in $`K_*^M(F)`, the residue at infinity in degree $`n + 1` is $`\partial_\infty`. -/
 @[simp]
 theorem coe_degreeRatFuncInftyResidue_apply {n : ℕ} (y : degree (RatFunc F) (n + 1)) :
     (degreeRatFuncInftyResidue F n y : MilnorK F) = ratFuncInftyResidue F y :=
   LinearMap.coe_restrict_apply _ y
 
-/-- In degree one the residue at infinity is the order at infinity: `∂_∞{f} = -deg f`. -/
+/-- In degree one the residue at infinity is the order at infinity:
+$`\partial_\infty\{f\} = -\deg f`. -/
 @[simp]
 theorem ratFuncInftyResidue_ofUnit (f : (RatFunc F)ˣ) :
     ratFuncInftyResidue F (ofUnit f) = -((f : RatFunc F).intDegree : MilnorK F) := by
   simp [ratFuncInftyResidue, Place.ord_valuation, ord_infty]
 
-/-- **The residue at infinity in degree two** is the tame symbol at infinity, read through the
-leading coefficients: `∂_∞{f, g} = {(-1) ^ (deg f deg g) lc(f) ^ (-deg g) lc(g) ^ (deg f)}`, where
-`deg` is `RatFunc.intDegree` and `lc` is `RatFunc.leadingCoeffHom`. -/
+/-- *The residue at infinity in degree two* is the tame symbol at infinity, read through the leading
+coefficients:
+$`\partial_\infty\{f, g\} = \{(-1)^{\deg f \deg g} \operatorname{lc}(f)^{-\deg g} \operatorname{lc}(g)^{\deg f}\}`,
+where $`\deg` is {name}`RatFunc.intDegree` and $`\operatorname{lc}` is
+{name}`RatFunc.leadingCoeffHom`. -/
 @[simp]
 theorem ratFuncInftyResidue_ofUnit_mul_ofUnit (f g : (RatFunc F)ˣ) :
     ratFuncInftyResidue F (ofUnit f * ofUnit g) =
@@ -480,8 +507,8 @@ theorem ratFuncInftyResidue_ofUnit_mul_ofUnit (f g : (RatFunc F)ˣ) :
 private theorem ord_infty_C (c : Fˣ) : (infty F).valuation.ord (RatFunc.C (c : F)) = 0 := by
   simp [Place.ord_valuation]
 
-/-- **The residue at infinity is linear over `K_*ᴹ(F)`**: `∂_∞(x y) = x ∂_∞(y)` for `x` in the
-image of `K_*ᴹ(F)`. -/
+/-- *The residue at infinity is linear over $`K_*^M(F)`*:
+$`\partial_\infty(x y) = x\, \partial_\infty(y)` for {lean}`x` in the image of $`K_*^M(F)`. -/
 @[simp]
 theorem ratFuncInftyResidue_map_C_mul (x : MilnorK F) (y : MilnorK (RatFunc F)) :
     ratFuncInftyResidue F (map (RatFunc.C : F →+* RatFunc F) x * y) =
@@ -494,7 +521,7 @@ theorem ratFuncInftyResidue_map_C_mul (x : MilnorK F) (y : MilnorK (RatFunc F)) 
     simpa [leadingCoeffSpecialization] using leadingCoeffSpecialization_map_C x
   simp [ratFuncInftyResidue, Valuation.milnorResidue_mul, h0, hspec]
 
-/-- The residue at infinity kills the image of `K_*ᴹ(F)`. -/
+/-- The residue at infinity kills the image of $`K_*^M(F)`. -/
 @[simp]
 theorem ratFuncInftyResidue_map_C (x : MilnorK F) :
     ratFuncInftyResidue F (map (RatFunc.C : F →+* RatFunc F) x) = 0 := by
@@ -508,16 +535,16 @@ section ConstantExtension
 
 variable {F' : Type*} [Field F'] [Algebra F F']
 
-/-- A polynomial is regular at the place of an irreducible polynomial: the place is `ofPrime` of
-`(π)`, at which the elements of `F[X]` are integers. -/
+/-- A polynomial is regular at the place of an irreducible polynomial: the place is {name}`ofPrime`
+of $`(\pi)`, at which the elements of $`F[X]` are integers. -/
 private theorem algebraMap_mem_valuationSubring_adicOfIrreducible (hi : Irreducible π) (g : F[X]) :
     algebraMap F[X] (RatFunc F) g ∈ (adicOfIrreducible hi).valuation.valuationSubring := by
   rw [← integers_def, adicOfIrreducible_def]
   exact algebraMap_mem_integers_ofPrime F (RatFunc F) _ g
 
-/-- Read through `F[t]/(p)` and `F'[t]/(q)`, the residue-field embedding at a place `q` of `F'(t)`
-over the place `p` of `F(t)` is the map induced by `F → F'`: both send the residue of a polynomial
-`g` to the class of `g` in `F'[t]/(q)`. -/
+/-- Read through $`F[t]/(p)` and $`F'[t]/(q)`, the residue-field embedding at a place {lean}`q` of
+$`F'(t)` over the place {lean}`p` of $`F(t)` is the map induced by $`F \to F'`: both send the
+residue of a polynomial $`g` to the class of $`g` in $`F'[t]/(q)`. -/
 private theorem residueFieldToQuotient_comp_algebraMap [Algebra (RatFunc F) (RatFunc F')]
     (hψ : algebraMap (RatFunc F) (RatFunc F') = ratFuncMapRingHom F F') {p : F[X]} {q : F'[X]}
     (hp : Irreducible p) (hq : Irreducible q)
@@ -544,12 +571,13 @@ private theorem residueFieldToQuotient_comp_algebraMap [Algebra (RatFunc F) (Rat
     Valuation.HasExtension.algebraMap_residue_eq_residue_algebraMap, hmap,
     residueFieldToQuotient_residue, Ideal.quotientMap_mk, coe_mapRingHom]
 
-/-- **Residues at a place over a finite place.** Let `F' / F` be a field extension, `p` an
-irreducible polynomial over `F` and `q` an irreducible polynomial over `F'` dividing `p` in `F'[t]`
-with multiplicity `e`. Then the residue at `q` of the image in `K_*ᴹ(F'(t))` of a class `y` of
-`K_*ᴹ(F(t))` is `e` times the image of `∂_p y` under the map `F[t]/(p) → F'[t]/(q)` induced by
-`F → F'`. This map is `Ideal.quotientMap`, for the inclusion `(p) ≤ (q) ∩ F[t]` given by
-`Ideal.span_singleton_le_comap_span_singleton_iff`. -/
+/-- *Residues at a place over a finite place.* Let $`F' / F` be a field extension, {lean}`p` an
+irreducible polynomial over {lean}`F` and {lean}`q` an irreducible polynomial over {lean}`F'`
+dividing {lean}`p` in $`F'[t]` with multiplicity $`e`. Then the residue at {lean}`q` of the image in
+$`K_*^M(F'(t))` of a class {lean}`y` of $`K_*^M(F(t))` is $`e` times the image of $`\partial_p(y)`
+under the map $`F[t]/(p) \to F'[t]/(q)` induced by $`F \to F'`. This map is
+{name}`Ideal.quotientMap`, for the inclusion $`(p) \le (q) \cap F[t]` given by
+{name}`Ideal.span_singleton_le_comap_span_singleton_iff`. -/
 theorem ratFuncResidue_map_ratFuncMapRingHom {p : F[X]} {q : F'[X]} (hp : Irreducible p)
     (hq : Irreducible q) (hqp : q ∣ p.map (algebraMap F F')) (y : MilnorK (RatFunc F)) :
     ratFuncResidue F' hq (map (ratFuncMapRingHom F F') y) =
@@ -579,11 +607,12 @@ theorem ratFuncResidue_map_ratFuncMapRingHom {p : F[X]} {q : F'[X]} (hp : Irredu
   simp only [ratFuncResidue, AddMonoidHom.coe_comp, Function.comp_apply,
     RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_ofClass, key, natCast_zsmul, map_nsmul, hmap]
 
-/-- **Vanishing of residues under an extension of the constants.** Let `F' / F` be a field
-extension and `q` an irreducible polynomial over `F'`. If a class `y` of `K_*ᴹ(F(t))` has residue
-zero at every monic irreducible polynomial over `F` that `q` divides in `F'[t]`, then its image in
-`K_*ᴹ(F'(t))` has residue zero at `q`. In particular this holds for every `y` when `q` divides no
-irreducible polynomial over `F`, so that the place of `q` is trivial on `F(t)`. -/
+/-- *Vanishing of residues under an extension of the constants.* Let $`F' / F` be a field extension
+and {lean}`q` an irreducible polynomial over {lean}`F'`. If a class {lean}`y` of $`K_*^M(F(t))` has
+residue zero at every monic irreducible polynomial over {lean}`F` that {lean}`q` divides in
+$`F'[t]`, then its image in $`K_*^M(F'(t))` has residue zero at {lean}`q`. In particular this holds
+for every {lean}`y` when {lean}`q` divides no irreducible polynomial over {lean}`F`, so that the
+place of {lean}`q` is trivial on $`F(t)`. -/
 theorem ratFuncResidue_map_ratFuncMapRingHom_eq_zero {q : F'[X]} (hq : Irreducible q)
     {y : MilnorK (RatFunc F)}
     (hy : ∀ p : {p : F[X] // p.Monic ∧ Irreducible p}, q ∣ (p : F[X]).map (algebraMap F F') →
@@ -604,8 +633,8 @@ theorem ratFuncResidue_map_ratFuncMapRingHom_eq_zero {q : F'[X]} (hq : Irreducib
     simp only [ratFuncResidue, RingEquiv.toRingHom_eq_coe, RingHom.toAddMonoidHom_eq_coe,
       AddMonoidHom.coe_comp, AddMonoidHom.coe_ofClass, Function.comp_apply, h0, map_zero]
 
-/-- The residue at infinity of a constant `c`, read through the identification of the residue field
-at infinity with `F`, is `c`. -/
+/-- The residue at infinity of a constant {lean}`c`, read through the identification of the residue
+field at infinity with {lean}`F`, is {lean}`c`. -/
 private theorem inftyResidueFieldToConst_residue_algebraMap (c : F)
     (hc : algebraMap F (RatFunc F) c ∈ (infty F).valuation.valuationSubring) :
     inftyResidueFieldToConst F (IsLocalRing.residue _ ⟨algebraMap F (RatFunc F) c, hc⟩) = c := by
@@ -616,8 +645,9 @@ private theorem inftyResidueFieldToConst_residue_algebraMap (c : F)
     exact congrArg _ (Subtype.ext (coe_algebraMap_constants _ c).symm)
   simpa [inftyResidueFieldToConst] using congrArg (inftyResidueFieldEquiv F).symm h
 
-/-- Read through `F` and `F'`, the residue-field embedding at the place at infinity of `F'(t)` over
-that of `F(t)` is `F → F'`, since the residue at infinity of a constant `c` is `c`. -/
+/-- Read through {lean}`F` and {lean}`F'`, the residue-field embedding at the place at infinity of
+$`F'(t)` over that of $`F(t)` is $`F \to F'`, since the residue at infinity of a constant $`c` is
+$`c`. -/
 private theorem inftyResidueFieldToConst_comp_algebraMap [Algebra (RatFunc F) (RatFunc F')]
     (hψ : algebraMap (RatFunc F) (RatFunc F') = ratFuncMapRingHom F F')
     [(infty F).valuation.HasExtension (infty F').valuation] :
@@ -643,10 +673,10 @@ private theorem inftyResidueFieldToConst_comp_algebraMap [Algebra (RatFunc F) (R
     inftyResidueFieldToConst_residue_algebraMap, RingHom.comp_apply,
     inftyResidueFieldToConst_residue_algebraMap]
 
-/-- **The residue at infinity under an extension of the constants**: for a field extension
-`F' / F` and `y ∈ K_*ᴹ(F(t))`, the residue at infinity of the image of `y` in `K_*ᴹ(F'(t))` is the
-image of `∂_∞ y` in `K_*ᴹ(F')`. The place at infinity of `F'(t)` lies over that of `F(t)`, with
-ramification index one. -/
+/-- *The residue at infinity under an extension of the constants*: for a field extension $`F' / F`
+and $`y \in K_*^M(F(t))`, the residue at infinity of the image of {lean}`y` in $`K_*^M(F'(t))` is
+the image of $`\partial_\infty(y)` in $`K_*^M(F')`. The place at infinity of $`F'(t)` lies over that
+of $`F(t)`, with ramification index one. -/
 @[simp]
 theorem ratFuncInftyResidue_map_ratFuncMapRingHom (y : MilnorK (RatFunc F)) :
     ratFuncInftyResidue F' (map (ratFuncMapRingHom F F') y) =

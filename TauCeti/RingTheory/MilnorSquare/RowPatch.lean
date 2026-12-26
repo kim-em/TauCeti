@@ -9,28 +9,31 @@ public import TauCeti.Algebra.Ring.Opposite
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Opposite
 public import TauCeti.RingTheory.MilnorSquare.PatchedModule
 public import TauCeti.RingTheory.Pullback.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Row patching and the opposite ring
 
-For a fibre product `D = A₁ ×_Q A₂`, glue free left modules by a transition matrix
-`a ∈ GLₙ(Q)` from the second endpoint to the first. The row patch consists of pairs
-`(p, q)` satisfying `π₁(p) = π₂(q) a`, with componentwise left scalar multiplication.
+For a fibre product $`D = A_1 \times_Q A_2`, glue free left modules by a transition matrix
+$`a \in \operatorname{GL}_n(Q)` from the second endpoint to the first. The row patch consists of
+pairs $`(p, q)` satisfying $`\pi_1(p) = \pi_2(q) a`, with componentwise left scalar multiplication.
 
 Taking opposite coefficients converts this equation to the column equation with transition
-`aᵀ`. The library construction `RingHom.patchedSubgroup` takes a first-to-second parameter,
+$`a^T`. The library construction {name}`RingHom.patchedSubgroup` takes a first-to-second parameter,
 so it is evaluated at the inverse of that transpose. The semilinear equivalence
-`RingHom.patchedSubgroupOpEquivRowPatch` identifies the two patches for arbitrary legs.
+{forward}`RingHom.patchedSubgroupOpEquivRowPatch` identifies the two patches for arbitrary legs.
 Surjectivity of either leg gives finiteness and projectivity of the row patch.
 
-The equivalences `RingHom.rowPatchOneEquiv`, `RingHom.rowPatchProdEquiv`,
-`RingHom.rowPatchProdOneEquiv`, and `RingHom.rowPatchEquivOfMul` describe the identity
-transition, block sums, identity padding, and changes of endpoint trivializations.
+The equivalences {forward}`RingHom.rowPatchOneEquiv`, {forward}`RingHom.rowPatchProdEquiv`,
+{forward}`RingHom.rowPatchProdOneEquiv`, and {forward}`RingHom.rowPatchEquivOfMul` describe the
+identity transition, block sums, identity padding, and changes of endpoint trivializations.
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter I, §2.7.
-* J. Milnor, *Introduction to Algebraic K-Theory*, §2.
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter I, §2.7.
+* J. Milnor, _Introduction to Algebraic K-Theory_, §2.
 -/
 
 public section
@@ -284,8 +287,9 @@ theorem coe_rowPatchProdOneEquiv_symm_apply_snd {a : GL n Q}
       (x.val.1 (Sum.inr i), x.val.2 (Sum.inr i)) :=
   (rfl)
 
-/-- If `a π₁(X₁) = π₂(X₂) b` for rectangular matrices `X₁` and `X₂`, then right multiplication
-by these matrices sends the row patch for `a` into the row patch for `b`. -/
+/-- If $`a \pi_1(X_1) = \pi_2(X_2) b` for rectangular matrices {lean}`X₁` and {lean}`X₂`, then right
+multiplication by these matrices sends the row patch for {lean}`a` into the row patch for {lean}`b`.
+-/
 theorem vecMul_mem_rowPatch {a : GL n Q} {b : GL m Q} {X₁ : Matrix n m A₁}
     {X₂ : Matrix n m A₂} (h : (a : Matrix n n Q) * X₁.map π₁ = X₂.map π₂ * (b : Matrix m m Q))
     {x : (n → A₁) × (n → A₂)} (hx : x ∈ π₁.rowPatch π₂ a) :

@@ -8,37 +8,40 @@ module
 public import TauCeti.RingTheory.MatlisDuality.Endomorphism
 public import TauCeti.RingTheory.AdicCompletion.Noetherian
 public import TauCeti.RingTheory.Artinian.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Artinian modules and their Matlis duals
 
-Let `E` be an injective module containing the residue field of a commutative local ring `R`.
-The dual annihilator embedding (`TauCeti.dualAnnihilatorOrderEmbedding`, in
-`TauCeti/Algebra/Module/Injective/Cogenerator/Basic.lean`) implies that if `Hom_R(M, E)` is
-Noetherian over any semiring of scalars acting on `E` and commuting with `R`, then `M` is
-Artinian. In particular, for the injective hull of the residue field of a Noetherian local ring, a
-Matlis dual finite over the completion detects Artinianness of the original module, with no
-torsion or completeness assumptions on `M` or `R`.
+Let $`E` be an injective module containing the residue field of a commutative local ring $`R`. The
+dual annihilator embedding ({name}`TauCeti.dualAnnihilatorOrderEmbedding`, in
+{module}`TauCeti.Algebra.Module.Injective.Cogenerator.Basic`) implies that if
+$`\operatorname{Hom}_R(M, E)` is Noetherian over any semiring of scalars acting on $`E` and
+commuting with $`R`, then $`M` is Artinian. In particular, for the injective hull of the residue
+field of a Noetherian local ring, a Matlis dual finite over the completion detects Artinianness of
+the original module, with no torsion or completeness assumptions on $`M` or $`R`.
 
-Conversely, an Artinian module embeds into a finite power of `E`
-(`IsArtinian.exists_injective_linearMap_pi`), so its dual is a quotient of a finite power of
-`End_R(E)`. Hence the dual is finite over every semiring of scalars over which `End_R(E)` is
-finite; for the injective hull this is the completion, which acts on `End_R(E)` as a cyclic
-module. So a module over a Noetherian local ring is Artinian exactly when its Matlis dual is
-finite over the completion.
+Conversely, an Artinian module embeds into a finite power of $`E`
+({name}`IsArtinian.exists_injective_linearMap_pi`), so its dual is a quotient of a finite power of
+$`\operatorname{End}_R(E)`. Hence the dual is finite over every semiring of scalars over which
+$`\operatorname{End}_R(E)` is finite; for the injective hull this is the completion, which acts on
+$`\operatorname{End}_R(E)` as a cyclic module. So a module over a Noetherian local ring is Artinian
+exactly when its Matlis dual is finite over the completion.
 
 ## Main results
 
-* `TauCeti.finite_linearMap_of_isArtinian`: the dual of an Artinian module is finite over any
-  scalars over which `End_R(E)` is finite.
-* `TauCeti.IsInjectiveEnvelope.isArtinian_iff_finite_adicCompletion_linearMap`: for the injective
-  hull of the residue field of a Noetherian local ring, a module is Artinian exactly when its dual
-  is finite over the completion.
+* {forward}`TauCeti.finite_linearMap_of_isArtinian`: the dual of an Artinian module is finite over
+  any scalars over which $`\operatorname{End}_R(E)` is finite.
+* {forward}`TauCeti.IsInjectiveEnvelope.isArtinian_iff_finite_adicCompletion_linearMap`: for the
+  injective hull of the residue field of a Noetherian local ring, a module is Artinian exactly when
+  its dual is finite over the completion.
 
 ## References
 
 * The Stacks Project, Section 47.7, Matlis duality, Tag 08Z1 and Remark 47.7.9.
-* W. Bruns, J. Herzog, *Cohen–Macaulay rings*, Section 3.2.
+* W. Bruns, J. Herzog, _Cohen–Macaulay rings_, Section 3.2.
 -/
 
 public section
@@ -57,10 +60,10 @@ variable {R : Type u} [CommRing R] [IsLocalRing R]
   {M : Type w} [AddCommGroup M] [Module R M]
   (S : Type t) [Semiring S] [Module S E] [SMulCommClass R S E]
 
-/-- **The Matlis dual of an Artinian module is finite.** Let `E` be an injective module containing
-the residue field and `S` a semiring acting on `E`, commuting with `R`, over which the
-endomorphisms of `E` form a finite module. Then the dual of every Artinian module is finite over
-`S`. -/
+/-- *The Matlis dual of an Artinian module is finite.* Let {lean}`E` be an injective module
+containing the residue field and {lean}`S` a semiring acting on {lean}`E`, commuting with {lean}`R`,
+over which the endomorphisms of {lean}`E` form a finite module. Then the dual of every Artinian
+module is finite over {lean}`S`. -/
 theorem finite_linearMap_of_isArtinian [Module.Injective R E] (hι : Function.Injective ι)
     [IsArtinian R M] [Module.Finite S (Module.End R E)] : Module.Finite S (M →ₗ[R] E) := by
   -- `E` separates the points of `M`, so `M` embeds into some `Eⁿ`.
@@ -92,10 +95,10 @@ theorem IsInjectiveEnvelope.isArtinian_of_finite_adicCompletion_linearMap
   exact isArtinian_of_isNoetherian_linearMap
     (_root_.AdicCompletion (maximalIdeal R) R) hι.injective
 
-/-- **The Matlis dual of an Artinian module is finite over the completion.** For an injective hull
-`E` of the residue field of a Noetherian local ring, the dual of every Artinian module is finite
-over the completion, which acts on `E` through its canonical torsion-module action. The ring need
-not be complete. -/
+/-- *The Matlis dual of an Artinian module is finite over the completion.* For an injective hull
+{lean}`E` of the residue field of a Noetherian local ring, the dual of every Artinian module is
+finite over the completion, which acts on {lean}`E` through its canonical torsion-module action. The
+ring need not be complete. -/
 theorem IsInjectiveEnvelope.finite_adicCompletion_linearMap_of_isArtinian
     (hι : IsInjectiveEnvelope ι) [IsArtinian R M] :
     letI := AdicCompletion.torsionModule hι.mem_primaryComponent
@@ -105,8 +108,8 @@ theorem IsInjectiveEnvelope.finite_adicCompletion_linearMap_of_isArtinian
   have := hι.moduleInjective
   exact finite_linearMap_of_isArtinian _ hι.injective
 
-/-- **Artinian modules are those with Matlis dual finite over the completion.** For an injective
-hull `E` of the residue field of a Noetherian local ring, a module is Artinian exactly when its
+/-- *Artinian modules are those with Matlis dual finite over the completion.* For an injective hull
+{lean}`E` of the residue field of a Noetherian local ring, a module is Artinian exactly when its
 dual is finite over the completion. -/
 theorem IsInjectiveEnvelope.isArtinian_iff_finite_adicCompletion_linearMap
     (hι : IsInjectiveEnvelope ι) :

@@ -7,41 +7,44 @@ module
 
 public import TauCeti.RingTheory.MatlisDuality.Finite
 import TauCeti.Algebra.Module.Dual.Bidual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matlis duality for Artinian modules over a complete local ring
 
-Let `R` be a Noetherian local ring, complete for its maximal ideal, and let `E` be an injective
-hull of its residue field, with Matlis dual `D(M) = Hom_R(M, E)`. For an Artinian module `M`, this
-file proves that `D(M)` is finitely generated, that evaluation `M → D(D(M))` is bijective, and
-that `Hom_R(-, E)` is bijective on morphisms into `M`. With the finitely generated case of
-`TauCeti/RingTheory/MatlisDuality/Finite.lean`, the dual exchanges the two classes: `M` is Artinian
-exactly when `D(M)` is finitely generated, and finitely generated exactly when `D(M)` is Artinian.
-The residue field may be infinite.
+Let $`R` be a Noetherian local ring, complete for its maximal ideal, and let $`E` be an injective
+hull of its residue field, with Matlis dual $`D(M) = \operatorname{Hom}_R(M, E)`. For an Artinian
+module $`M`, this file proves that $`D(M)` is finitely generated, that evaluation $`M \to D(D(M))`
+is bijective, and that $`\operatorname{Hom}_R(-, E)` is bijective on morphisms into $`M`. With the
+finitely generated case of {module}`TauCeti.RingTheory.MatlisDuality.Finite`, the dual exchanges the
+two classes: $`M` is Artinian exactly when $`D(M)` is finitely generated, and finitely generated
+exactly when $`D(M)` is Artinian. The residue field may be infinite.
 
-Finiteness of `D(M)` is `TauCeti.finite_linearMap_of_isArtinian`, since completeness makes every
-endomorphism of `E` a scalar. For biduality, evaluation on `M` is injective because `E` is a
-cogenerator. Evaluation on `D(M)` is bijective, by finite biduality, and a functional on
-`D(D(M))` vanishing on the image of `M` is evaluation at some `f ∈ D(M)` that vanishes on `M`;
-so no nonzero functional vanishes on that image, and evaluation on `M` is surjective.
+Finiteness of $`D(M)` is {name}`TauCeti.finite_linearMap_of_isArtinian`, since completeness makes
+every endomorphism of $`E` a scalar. For biduality, evaluation on $`M` is injective because $`E` is
+a cogenerator. Evaluation on $`D(M)` is bijective, by finite biduality, and a functional on
+$`D(D(M))` vanishing on the image of $`M` is evaluation at some $`f \in D(M)` that vanishes on $`M`;
+so no nonzero functional vanishes on that image, and evaluation on $`M` is surjective.
 
 ## Main declarations
 
-* `TauCeti.IsInjectiveEnvelope.finite_linearMap_of_isArtinian`: the dual of an Artinian module is
-  finitely generated.
-* `TauCeti.IsInjectiveEnvelope.bijective_applyₗ_of_isArtinian` and
-  `TauCeti.IsInjectiveEnvelope.evalEquivOfIsArtinian`: biduality for Artinian modules.
-* `TauCeti.IsInjectiveEnvelope.bijective_lcomp_of_isArtinian`: `Hom_R(-, E)` is bijective on
-  morphisms into any Artinian module.
-* `TauCeti.IsInjectiveEnvelope.isArtinian_iff_finite_linearMap`: over a complete local ring,
-  `M` is Artinian exactly when `D(M)` is finitely generated (the dual characterization
-  `finite_iff_isArtinian_linearMap` holds without completeness in
-  `TauCeti/RingTheory/MatlisDuality/Finite.lean`).
+* {forward}`TauCeti.IsInjectiveEnvelope.finite_linearMap_of_isArtinian`: the dual of an Artinian
+  module is finitely generated.
+* {forward}`TauCeti.IsInjectiveEnvelope.bijective_applyₗ_of_isArtinian` and
+  {forward}`TauCeti.IsInjectiveEnvelope.evalEquivOfIsArtinian`: biduality for Artinian modules.
+* {forward}`TauCeti.IsInjectiveEnvelope.bijective_lcomp_of_isArtinian`:
+  $`\operatorname{Hom}_R(-, E)` is bijective on morphisms into any Artinian module.
+* {forward}`TauCeti.IsInjectiveEnvelope.isArtinian_iff_finite_linearMap`: over a complete local
+  ring, $`M` is Artinian exactly when $`D(M)` is finitely generated (the dual characterization
+  {name (full := TauCeti.IsInjectiveEnvelope.finite_iff_isArtinian_linearMap)}`finite_iff_isArtinian_linearMap`
+  holds without completeness in {module}`TauCeti.RingTheory.MatlisDuality.Finite`).
 
 ## References
 
 * The Stacks Project, Proposition 47.7.8, Tag 08Z9.
-* W. Bruns, J. Herzog, *Cohen–Macaulay rings*, Theorem 3.2.13.
+* W. Bruns, J. Herzog, _Cohen–Macaulay rings_, Theorem 3.2.13.
 -/
 
 public section
@@ -69,7 +72,7 @@ theorem finite_linearMap_of_isArtinian [IsArtinian R M] : Module.Finite R (M →
   have := hι.finite_end
   exact TauCeti.finite_linearMap_of_isArtinian R hι.injective
 
-/-- **Matlis biduality for Artinian modules** over a complete Noetherian local ring: the canonical
+/-- *Matlis biduality for Artinian modules* over a complete Noetherian local ring: the canonical
 evaluation map is bijective. -/
 theorem bijective_applyₗ_of_isArtinian [IsArtinian R M] :
     Function.Bijective (applyₗ : M →ₗ[R] (M →ₗ[R] E) →ₗ[R] E) := by

@@ -8,17 +8,21 @@ module
 public import TauCeti.RingTheory.LaurentSeries.Lattice
 public import Mathlib.Algebra.Module.Submodule.Pointwise
 
+set_option doc.verso true
+
 /-!
 # Power-series lattices in module-valued Laurent series
 
-Convolution makes `HahnModule ℤ R V` a module over `R⟦X⟧`. The series whose coefficients
-vanish below `a` form a power-series submodule `powerSeriesLattice R V a`, with underlying
-`R`-submodule `TauCeti.HahnModule.lattice R V a`. Multiplication by the invertible Laurent
-monomial `X^k` identifies the lattice at `a` with the lattice at `a + k`.
+Convolution makes {name}`HahnModule` ℤ R V, i.e. $`\operatorname{HahnModule}(\mathbb{Z}, R, V)` a
+module over $`R[\![X]\!]`. The series whose coefficients vanish below $`a` form a power-series
+submodule {forward}`TauCeti.HahnModule.powerSeriesLattice` applied to $`R`, $`V`, $`a` (written
+powerSeriesLattice R V a), with underlying $`R`-submodule {forward}`TauCeti.HahnModule.lattice`
+applied to $`R`, $`V`, $`a` (written TauCeti.HahnModule.lattice R V a). Multiplication by the
+invertible Laurent monomial $`X^k` identifies the lattice at $`a` with the lattice at $`a + k`.
 
-In particular, multiplication by `X^n` takes `U_a(V)` onto `U_(a+n)(V)`. Thus the lattice
-filtration is the `X`-adic filtration on every fixed lattice, and its finite-jet quotients
-inherit the power-series action. No freeness or finite-dimensionality of `V` is needed.
+In particular, multiplication by $`X^n` takes $`U_a(V)` onto $`U_{a+n}(V)`. Thus the lattice
+filtration is the $`X`-adic filtration on every fixed lattice, and its finite-jet quotients
+inherit the power-series action. No freeness or finite-dimensionality of $`V` is needed.
 -/
 
 public section
@@ -50,7 +54,8 @@ instance powerSeriesScalarTower : IsScalarTower R R⟦X⟧ (HahnModule ℤ R V) 
     rw [powerSeries_smul, powerSeries_smul, PowerSeries.coe_smul, smul_assoc]
 
 open HahnSeries in
-/-- The coefficient of `p X ^ a v` at `a + k` is the `k`-th coefficient of `p` times `v`. -/
+/-- The coefficient of $`p X^a v` at $`a + k` is the {lean}`k`-th coefficient of {lean}`p` times
+{lean}`v`. -/
 @[simp]
 theorem coeff_powerSeries_smul_single_add (p : R⟦X⟧) (a : ℤ) (v : V) (k : ℕ) :
     ((of R).symm (p • of R (single a v))).coeff (a + k) = PowerSeries.coeff k p • v := by
@@ -60,7 +65,7 @@ theorem coeff_powerSeries_smul_single_add (p : R⟦X⟧) (a : ℤ) (v : V) (k : 
   simp [add_comm a, coeff_mul_single_add]
 
 open HahnSeries in
-/-- Multiplying by `X ^ k` shifts a monomial `X ^ a v` to `X ^ (a + k) v`. -/
+/-- Multiplying by $`X^k` shifts a monomial $`X^a v` to $`X^{a + k} v`. -/
 @[simp]
 theorem X_pow_smul_single (k : ℕ) (a : ℤ) (v : V) :
     (PowerSeries.X ^ k : R⟦X⟧) • of R (single a v) = of R (single (a + k) v) := by
@@ -88,7 +93,8 @@ section Semiring
 
 variable (R V : Type*) [Semiring R] [AddCommMonoid V] [Module R V]
 
-/-- The power-series submodule `U_a(V)` of module-valued Laurent series vanishing below `a`. -/
+/-- The power-series submodule $`U_a(V)` of module-valued Laurent series vanishing below {lean}`a`.
+-/
 noncomputable def powerSeriesLattice (a : ℤ) : Submodule R⟦X⟧ (HahnModule ℤ R V) where
   carrier := lattice R V a
   zero_mem' := (lattice R V a).zero_mem
@@ -111,7 +117,7 @@ theorem restrictScalars_powerSeriesLattice (a : ℤ) :
 theorem powerSeriesLattice_antitone : Antitone (powerSeriesLattice R V) :=
   fun _ _ h _ hf ↦ lattice_antitone R V h hf
 
-/-- The series `p v Xⁿ` lies in `U_a(V)` once `a ≤ n`. -/
+/-- The series $`p v X^n` lies in $`U_a(V)` once $`a \le n`. -/
 theorem powerSeries_smul_of_single_mem_lattice (p : R⟦X⟧) {a n : ℤ} (h : a ≤ n) (v : V) :
     p • of R (single n v) ∈ lattice R V a :=
   (powerSeriesLattice R V a).smul_mem p (of_single_mem_lattice R V h v)
@@ -126,7 +132,7 @@ open TauCeti.HahnModule
 
 variable {R V : Type*} [Semiring R] [AddCommMonoid V] [Module R V]
 
-/-- Multiplying by a power of `X` translates the power-series lattice bound. -/
+/-- Multiplying by a power of $`X` translates the power-series lattice bound. -/
 theorem X_pow_smul_mem_powerSeriesLattice_iff (a : ℤ) (n : ℕ) (f : HahnModule ℤ R V) :
     (PowerSeries.X ^ n : R⟦X⟧) • f ∈ powerSeriesLattice R V (a + n) ↔
       f ∈ powerSeriesLattice R V a := by
@@ -180,7 +186,7 @@ section CommSemiring
 
 variable {R V : Type*} [CommSemiring R] [AddCommMonoid V] [Module R V]
 
-/-- Multiplication by `X^n` carries a lattice onto the lattice shifted by `n`. -/
+/-- Multiplication by $`X^n` carries a lattice onto the lattice shifted by {lean}`n`. -/
 theorem X_pow_smul_powerSeriesLattice (a : ℤ) (n : ℕ) :
     (PowerSeries.X ^ n : R⟦X⟧) • powerSeriesLattice R V a =
       powerSeriesLattice R V (a + n) := by
@@ -203,7 +209,7 @@ section Ring
 variable (R V : Type*) [Ring R] [AddCommGroup V] [Module R V]
 
 /-- Finite jets retain the power-series action on the lattices. The underlying quotient
-and its coefficient-ring module structure are the existing `latticeQuotient`. -/
+and its coefficient-ring module structure are the existing {name}`latticeQuotient`. -/
 noncomputable instance latticeQuotientPowerSeriesModule (a b : ℤ) :
     Module R⟦X⟧ (latticeQuotient R V a b) :=
   -- Restriction of scalars does not change the underlying additive quotient.
@@ -234,7 +240,7 @@ theorem C_smul_latticeQuotient (a b : ℤ) (r : R) (q : latticeQuotient R V a b)
     congr 1
     exact Subtype.ext (_root_.HahnModule.C_smul r f.val)
 
-/-- A jet on `[a,b)` is killed by `X^n` whenever `b ≤ a + n`. -/
+/-- A jet on $`[a,b)` is killed by $`X^n` whenever $`b \le a + n`. -/
 theorem X_pow_smul_latticeQuotient_eq_zero (a b : ℤ) (n : ℕ) (h : b ≤ a + n)
     (f : latticeQuotient R V a b) : (PowerSeries.X ^ n : R⟦X⟧) • f = 0 := by
   induction f using Submodule.Quotient.induction_on with
@@ -245,7 +251,7 @@ theorem X_pow_smul_latticeQuotient_eq_zero (a b : ℤ) (n : ℕ) (h : b ≤ a + 
       ((X_pow_smul_mem_powerSeriesLattice_iff a n f.val).2
         ((mem_powerSeriesLattice R V).mpr f.property))
 
-/-- Truncated multiplication by the central series `X` on a finite Laurent window
+/-- Truncated multiplication by the central series $`X` on a finite Laurent window
 over an arbitrary coefficient ring. -/
 noncomputable def latticeQuotientShift (a b : ℤ) : Module.End R (latticeQuotient R V a b) :=
   (Module.End.smulLeft (M := latticeQuotient R V a b) (PowerSeries.X : R⟦X⟧)
@@ -279,7 +285,7 @@ theorem latticeQuotientEquiv_shift (q : latticeQuotient R V a b) (k : Finset.Ico
     · rfl
     · exact (mem_lattice_iff R V).mp f.property _ (by omega)
 
-/-- Multiplication by `X` takes the class of `v Xᵏ` to the class of `v X^(k+1)`,
+/-- Multiplication by $`X` takes the class of $`v X^k` to the class of $`v X^{k+1}`,
 including when the latter monomial lies beyond the upper cut. -/
 @[simp]
 theorem latticeQuotientShift_mk_single {k : ℤ} (h : a ≤ k) (v : V) :

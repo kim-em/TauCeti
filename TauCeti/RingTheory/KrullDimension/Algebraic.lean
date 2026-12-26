@@ -11,6 +11,8 @@ public import TauCeti.RingTheory.KrullDimension.Basic
 import Mathlib.RingTheory.Adjoin.Polynomial.Basic
 import Mathlib.RingTheory.KrullDimension.Polynomial
 
+set_option doc.verso true
+
 /-!
 # Krull dimension of algebraic extensions of Noetherian domains
 
@@ -19,7 +21,7 @@ Dimension can drop, for example on passing to the fraction field of a discrete v
 ring. The bound applies to valuation rings algebraic over a finitely generated subring,
 even when the valuation ring itself is far from Noetherian.
 
-We use `TauCeti.ringKrullDim_le_of_forall_fg` to reduce to
+We use {name}`TauCeti.ringKrullDim_le_of_forall_fg` to reduce to
 finitely many generators. Adjoining one algebraic element cannot increase dimension, since the
 nonzero polynomial relation lowers the dimension of the polynomial ring by at least one.
 -/

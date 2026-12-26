@@ -9,52 +9,64 @@ public import TauCeti.RingTheory.LaurentSeries.Puiseux.Valuation
 
 import TauCeti.RingTheory.HahnSeries.Inverse
 import TauCeti.RingTheory.Valuation.Integral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Valuation scaling and continuity of homomorphisms between Puiseux fields
 
-Let `K` and `L` be fields and `ρ : puiseuxField K →+* puiseuxField L` a ring homomorphism between
-Puiseux fields. Since the valuation ring `{x | valuation K x ≤ 1}` is the integral closure of
-`K⟦X⟧` in `puiseuxField K` (`isIntegral_powerSeries_iff`), whenever `ρ` maps `K⟦X⟧` into the
-valuation ring of `puiseuxField L`, it maps the entire valuation ring of `puiseuxField K` into that
-of `puiseuxField L` (`valuation_map_le_one_of_le_one_of_forall_valuation_le_one`) and scales every
-rational order by the rational order of `ρ (single K 1 1)`
-(`order_map_eq_mul_of_forall_addVal_nonneg`).
+Let $`K` and $`L` be fields and $`\rho` from $`\operatorname{puiseuxField}(K)` to
+$`\operatorname{puiseuxField}(L)` a ring homomorphism between Puiseux fields. Since the valuation
+ring $`\{x \mid \operatorname{valuation}(K, x) \le 1\}` is the integral closure of $`K[[X]]` in
+$`\operatorname{puiseuxField}(K)`
+({name (full := TauCeti.puiseuxField.isIntegral_powerSeries_iff)}`isIntegral_powerSeries_iff`),
+whenever $`\rho` maps $`K[[X]]` into the valuation ring of $`\operatorname{puiseuxField}(L)`, it
+maps the entire valuation ring of $`\operatorname{puiseuxField}(K)` into that of
+$`\operatorname{puiseuxField}(L)`
+({forward (full := TauCeti.puiseuxField.valuation_map_le_one_of_le_one_of_forall_valuation_le_one)}`valuation_map_le_one_of_le_one_of_forall_valuation_le_one`)
+and scales every rational order by the rational order of $`\rho(\operatorname{single}(K, 1, 1))`
+({forward (full := TauCeti.puiseuxField.order_map_eq_mul_of_forall_addVal_nonneg)}`order_map_eq_mul_of_forall_addVal_nonneg`).
 
 Consequently, the following are equivalent for any ring homomorphism
-`ρ : puiseuxField K →+* puiseuxField L`:
+$`\rho` from $`\operatorname{puiseuxField}(K)` to $`\operatorname{puiseuxField}(L)`:
 
-* `ρ` is a topological embedding (`isEmbedding_ringHom_iff_continuous`);
-* `ρ` is continuous (`continuous_ringHom_iff`);
-* the restriction of `ρ` to `K⸨X⸩` is continuous
-  (`continuous_ringHom_iff_continuous_comp_algebraMap`);
-* `ρ` sends `K⟦X⟧` into the valuation ring of `puiseuxField L` and sends `t = single K 1 1` to a
-  series of strictly positive rational order.
+* $`\rho` is a topological embedding
+  ({forward (full := TauCeti.puiseuxField.isEmbedding_ringHom_iff_continuous)}`isEmbedding_ringHom_iff_continuous`);
+* $`\rho` is continuous
+  ({forward (full := TauCeti.puiseuxField.continuous_ringHom_iff)}`continuous_ringHom_iff`);
+* the restriction of $`\rho` to $`K((X))` is continuous
+  ({forward (full := TauCeti.puiseuxField.continuous_ringHom_iff_continuous_comp_algebraMap)}`continuous_ringHom_iff_continuous_comp_algebraMap`);
+* $`\rho` sends $`K[[X]]` into the valuation ring of $`\operatorname{puiseuxField}(L)` and sends
+  $`t = \operatorname{single}(K, 1, 1)` to a series of strictly positive rational order.
 
 In particular, every continuous ring isomorphism between Puiseux fields is a homeomorphism
-(`isHomeomorph_ringEquiv_iff`, `continuous_symm_of_continuous_ringEquiv`), and for a `K`-algebra
-endomorphism of `puiseuxField K`, strict positivity of the order of `ρ t` follows automatically
-from sending `K⟦X⟧` into the valuation ring (`continuous_algHom_iff`).
+({forward (full := TauCeti.puiseuxField.isHomeomorph_ringEquiv_iff)}`isHomeomorph_ringEquiv_iff`,
+{forward (full := TauCeti.puiseuxField.continuous_symm_of_continuous_ringEquiv)}`continuous_symm_of_continuous_ringEquiv`),
+and for a $`K`-algebra endomorphism of $`\operatorname{puiseuxField}(K)`, strict positivity of the
+order of $`\rho t` follows automatically from sending $`K[[X]]` into the valuation ring
+({forward (full := TauCeti.puiseuxField.continuous_algHom_iff)}`continuous_algHom_iff`).
 
 ## Main results
 
-* `TauCeti.puiseuxField.valuation_map_le_one_of_le_one_of_forall_valuation_le_one`,
-  `TauCeti.puiseuxField.addVal_map_nonneg_of_nonneg_of_forall_addVal_nonneg`: preserving the
-  valuation ring on `K⟦X⟧` extends to the whole valuation ring of `puiseuxField K`.
-* `TauCeti.puiseuxField.order_map_eq_mul_of_forall_addVal_nonneg`: valuation scaling on rational
-  orders.
-* `TauCeti.puiseuxField.mul_le_addVal_map_iff_of_forall_addVal_nonneg_of_order_pos`: order-ball
-  comparison when `0 < (ρ t).order`.
-* `TauCeti.puiseuxField.isEmbedding_of_forall_addVal_nonneg_of_order_pos`,
-  `TauCeti.puiseuxField.isEmbedding_ringHom_iff_continuous`,
-  `TauCeti.puiseuxField.continuous_ringHom_iff_continuous_comp_algebraMap`,
-  `TauCeti.puiseuxField.continuous_ringHom_iff`,
-  `TauCeti.puiseuxField.isHomeomorph_ringEquiv_iff`,
-  `TauCeti.puiseuxField.continuous_symm_of_continuous_ringEquiv`: characterizations of continuity,
-  topological embeddings, and homeomorphisms between Puiseux fields.
-* `TauCeti.puiseuxField.order_map_single_one_pos_of_forall_addVal_nonneg`,
-  `TauCeti.puiseuxField.continuous_algHom_iff`: continuity of a `K`-algebra endomorphism of
-  `puiseuxField K` is equivalent to sending `K⟦X⟧` into the valuation ring.
+* {forward}`TauCeti.puiseuxField.valuation_map_le_one_of_le_one_of_forall_valuation_le_one`,
+  {forward}`TauCeti.puiseuxField.addVal_map_nonneg_of_nonneg_of_forall_addVal_nonneg`: preserving
+  the valuation ring on $`K[[X]]` extends to the whole valuation ring of
+  $`\operatorname{puiseuxField}(K)`.
+* {forward}`TauCeti.puiseuxField.order_map_eq_mul_of_forall_addVal_nonneg`: valuation scaling on
+  rational orders.
+* {forward}`TauCeti.puiseuxField.mul_le_addVal_map_iff_of_forall_addVal_nonneg_of_order_pos`:
+  order-ball comparison when $`0 < \operatorname{order}(\rho(t))`.
+* {forward}`TauCeti.puiseuxField.isEmbedding_of_forall_addVal_nonneg_of_order_pos`,
+  {forward}`TauCeti.puiseuxField.isEmbedding_ringHom_iff_continuous`,
+  {forward}`TauCeti.puiseuxField.continuous_ringHom_iff_continuous_comp_algebraMap`,
+  {forward}`TauCeti.puiseuxField.continuous_ringHom_iff`,
+  {forward}`TauCeti.puiseuxField.isHomeomorph_ringEquiv_iff`,
+  {forward}`TauCeti.puiseuxField.continuous_symm_of_continuous_ringEquiv`: characterizations of
+  continuity, topological embeddings, and homeomorphisms between Puiseux fields.
+* {forward}`TauCeti.puiseuxField.order_map_single_one_pos_of_forall_addVal_nonneg`,
+  {forward}`TauCeti.puiseuxField.continuous_algHom_iff`: continuity of a $`K`-algebra endomorphism
+  of $`\operatorname{puiseuxField}(K)` is equivalent to sending $`K[[X]]` into the valuation ring.
 -/
 
 public section
@@ -70,9 +82,9 @@ private theorem coe_ne_zero {x : puiseuxField K} (hx : x ≠ 0) :
     (x : HahnSeries ℚ K) ≠ 0 :=
   ZeroMemClass.coe_eq_zero.not.mpr hx
 
-/-- A ring homomorphism between Puiseux fields that maps `K⟦X⟧` into the valuation ring of
-`puiseuxField L` maps the entire valuation ring of `puiseuxField K` into that of
-`puiseuxField L`. -/
+/-- A ring homomorphism between Puiseux fields that maps {lean}`K⟦X⟧` into the valuation ring of
+{lean}`puiseuxField L` maps the entire valuation ring of {lean}`puiseuxField K` into that of
+{lean}`puiseuxField L`. -/
 theorem valuation_map_le_one_of_le_one_of_forall_valuation_le_one
     (ρ : puiseuxField K →+* puiseuxField L)
     (hρ : ∀ f : K⟦X⟧, valuation L (ρ (algebraMap K⟦X⟧ (puiseuxField K) f)) ≤ 1)
@@ -81,9 +93,9 @@ theorem valuation_map_le_one_of_le_one_of_forall_valuation_le_one
   (Subring.integralClosure_le_iff (T := ((valuation L).comap ρ).integer)).mpr hρ
     (isIntegral_powerSeries_iff.mpr hx)
 
-/-- Additive-valuation form of `valuation_map_le_one_of_le_one_of_forall_valuation_le_one`:
-nonnegativity of rational orders on `K⟦X⟧` propagates to all series of nonnegative order in
-`puiseuxField K`. -/
+/-- Additive-valuation form of {name}`valuation_map_le_one_of_le_one_of_forall_valuation_le_one`:
+nonnegativity of rational orders on {lean}`K⟦X⟧` propagates to all series of nonnegative order in
+{lean}`puiseuxField K`. -/
 theorem addVal_map_nonneg_of_nonneg_of_forall_addVal_nonneg
     (ρ : puiseuxField K →+* puiseuxField L)
     (hρ : ∀ f : K⟦X⟧, 0 ≤ addVal L (ρ (algebraMap K⟦X⟧ (puiseuxField K) f)))
@@ -93,8 +105,8 @@ theorem addVal_map_nonneg_of_nonneg_of_forall_addVal_nonneg
     valuation_map_le_one_of_le_one_of_forall_valuation_le_one ρ
       (fun f ↦ valuation_le_one_iff.mpr (hρ f)) (valuation_le_one_iff.mpr hx)
 
-/-- Under a ring homomorphism sending `K⟦X⟧` into the valuation ring, any valuation unit `u` maps
-to a series of rational order `0`. -/
+/-- Under a ring homomorphism sending {lean}`K⟦X⟧` into the valuation ring, any valuation unit
+{lean}`u` maps to a series of rational order $`0`. -/
 private theorem order_map_eq_zero_of_valuation_eq_one (ρ : puiseuxField K →+* puiseuxField L)
     (hv : ∀ f : K⟦X⟧, valuation L (ρ (algebraMap K⟦X⟧ (puiseuxField K) f)) ≤ 1)
     {u : puiseuxField K} (hu_val : valuation K u = 1) :
@@ -113,9 +125,9 @@ private theorem order_map_eq_zero_of_valuation_eq_one (ρ : puiseuxField K →+*
   rw [← valuation_apply, hρu_val, ← exp_zero, eq_comm, exp_inj, neg_eq_zero] at hexp
   exact hexp
 
-/-- **Valuation scaling**: any ring homomorphism `ρ : puiseuxField K →+* puiseuxField L` that sends
-`K⟦X⟧` into the valuation ring multiplies the rational order of every Puiseux series by the
-rational order of `ρ (single K 1 1)`. -/
+/-- *Valuation scaling*: any ring homomorphism {lean}`ρ : puiseuxField K →+* puiseuxField L` that
+sends {lean}`K⟦X⟧` into the valuation ring multiplies the rational order of every Puiseux series by
+the rational order of {lean}`ρ (single K 1 1)`. -/
 theorem order_map_eq_mul_of_forall_addVal_nonneg (ρ : puiseuxField K →+* puiseuxField L)
     (hρ : ∀ f : K⟦X⟧, 0 ≤ addVal L (ρ (algebraMap K⟦X⟧ (puiseuxField K) f)))
     (x : puiseuxField K) :
@@ -160,8 +172,8 @@ theorem order_map_eq_mul_of_forall_addVal_nonneg (ρ : puiseuxField K →+* puis
   rw [hx_eq, map_mul, IntermediateField.coe_mul,
     order_mul (coe_ne_zero hρu_ne) (coe_ne_zero hρq_ne), hρu_ord, zero_add, hq_ord]
 
-/-- Order-ball comparison under a ring homomorphism mapping `K⟦X⟧` into the valuation ring and
-sending `t` to an element of strictly positive order. -/
+/-- Order-ball comparison under a ring homomorphism mapping {lean}`K⟦X⟧` into the valuation ring and
+sending $`t` to an element of strictly positive order. -/
 theorem mul_le_addVal_map_iff_of_forall_addVal_nonneg_of_order_pos
     (ρ : puiseuxField K →+* puiseuxField L)
     (hρ : ∀ f : K⟦X⟧, 0 ≤ addVal L (ρ (algebraMap K⟦X⟧ (puiseuxField K) f)))
@@ -175,7 +187,8 @@ theorem mul_le_addVal_map_iff_of_forall_addVal_nonneg_of_order_pos
     ← order_eq_orderTop_of_ne_zero (coe_ne_zero hx0), WithTop.coe_le_coe, WithTop.coe_le_coe,
     order_map_eq_mul_of_forall_addVal_nonneg ρ hρ x, mul_le_mul_iff_of_pos_right he]
 
-/-- If `ρ` is continuous on `K⸨X⸩`, then `ρ (single K 1 1)` has strictly positive rational order. -/
+/-- If {lean}`ρ` is continuous on {lean}`K⸨X⸩`, then {lean}`ρ (single K 1 1)` has strictly positive
+rational order. -/
 private theorem order_map_single_one_pos_of_continuous_comp_algebraMap
     (ρ : puiseuxField K →+* puiseuxField L)
     (hcont : Continuous fun f : K⸨X⸩ ↦ ρ (algebraMap K⸨X⸩ (puiseuxField K) f)) :
@@ -200,7 +213,8 @@ private theorem order_map_single_one_pos_of_continuous_comp_algebraMap
   have : (0 : ℚ) < k := by exact_mod_cast hk_pos
   nlinarith
 
-/-- If `ρ` is continuous on `K⸨X⸩`, then every constant `c : K` has nonnegative order under `ρ`. -/
+/-- If {lean}`ρ` is continuous on {lean}`K⸨X⸩`, then every constant $`c : K` has nonnegative order
+under {lean}`ρ`. -/
 private theorem addVal_map_algebraMap_nonneg_of_continuous_comp_algebraMap
     (ρ : puiseuxField K →+* puiseuxField L)
     (hcont : Continuous fun f : K⸨X⸩ ↦ ρ (algebraMap K⸨X⸩ (puiseuxField K) f)) (c : K) :
@@ -250,7 +264,8 @@ private theorem addVal_map_algebraMap_nonneg_of_continuous_comp_algebraMap
   push_cast at hk1
   linarith [mul_nonpos_of_nonneg_of_nonpos (Nat.cast_nonneg k) hMq]
 
-/-- Polynomial case of `forall_addVal_nonneg_and_order_pos_of_continuous_comp_algebraMap`. -/
+/-- Polynomial case of
+{forward}`TauCeti.puiseuxField.forall_addVal_nonneg_and_order_pos_of_continuous_comp_algebraMap`. -/
 private theorem addVal_map_polynomial_nonneg_of_continuous_comp_algebraMap
     (ρ : puiseuxField K →+* puiseuxField L)
     (he : 0 ≤ (ρ (single K 1 1) : HahnSeries ℚ L).order)
@@ -283,8 +298,8 @@ private theorem addVal_map_polynomial_nonneg_of_continuous_comp_algebraMap
       (pow_le_one (valuation_le_one_iff.mpr hρt_pos) j)).trans
       (valuation_le_one_iff.mpr (hconst c))
 
-/-- If `ρ : puiseuxField K →+* puiseuxField L` is continuous on `K⸨X⸩`, then `ρ` sends `K⟦X⟧` into
-the valuation ring and sends `t` to a series of strictly positive order. -/
+/-- If {lean}`ρ : puiseuxField K →+* puiseuxField L` is continuous on {lean}`K⸨X⸩`, then {lean}`ρ`
+sends {lean}`K⟦X⟧` into the valuation ring and sends $`t` to a series of strictly positive order. -/
 private theorem forall_addVal_nonneg_and_order_pos_of_continuous_comp_algebraMap
     (ρ : puiseuxField K →+* puiseuxField L)
     (hcont : Continuous fun f : K⸨X⸩ ↦ ρ (algebraMap K⸨X⸩ (puiseuxField K) f)) :
@@ -321,8 +336,8 @@ private theorem forall_addVal_nonneg_and_order_pos_of_continuous_comp_algebraMap
       (addVal_map_polynomial_nonneg_of_continuous_comp_algebraMap ρ he.le hconst (f.trunc N)) hN)
     (AddValuation.map_sub _ _ _)
 
-/-- If `ρ : puiseuxField K →+* puiseuxField L` maps `K⟦X⟧` into the valuation ring and sends `t` to
-an element of strictly positive order, then `ρ` is a topological embedding. -/
+/-- If {lean}`ρ : puiseuxField K →+* puiseuxField L` maps {lean}`K⟦X⟧` into the valuation ring and
+sends $`t` to an element of strictly positive order, then {lean}`ρ` is a topological embedding. -/
 theorem isEmbedding_of_forall_addVal_nonneg_of_order_pos (ρ : puiseuxField K →+* puiseuxField L)
     (hρ : ∀ f : K⟦X⟧, 0 ≤ addVal L (ρ (algebraMap K⟦X⟧ (puiseuxField K) f)))
     (he : 0 < (ρ (single K 1 1) : HahnSeries ℚ L).order) :
@@ -342,7 +357,7 @@ theorem isEmbedding_of_forall_addVal_nonneg_of_order_pos (ρ : puiseuxField K �
     rintro _ hy x rfl
     exact (mul_le_addVal_map_iff_of_forall_addVal_nonneg_of_order_pos ρ hρ he q x).mp hy
 
-/-- **Automatic topological embedding**: a ring homomorphism between Puiseux fields is a
+/-- *Automatic topological embedding*: a ring homomorphism between Puiseux fields is a
 topological embedding if and only if it is continuous. -/
 theorem isEmbedding_ringHom_iff_continuous (ρ : puiseuxField K →+* puiseuxField L) :
     IsEmbedding ρ ↔ Continuous ρ := by
@@ -351,8 +366,8 @@ theorem isEmbedding_ringHom_iff_continuous (ρ : puiseuxField K →+* puiseuxFie
     (hcont.comp continuous_algebraMap_laurentSeries)
   exact isEmbedding_of_forall_addVal_nonneg_of_order_pos ρ hpow he
 
-/-- Continuity of a ring homomorphism out of `puiseuxField K` into `puiseuxField L` is equivalent
-to continuity of its restriction to `K⸨X⸩`. -/
+/-- Continuity of a ring homomorphism out of {lean}`puiseuxField K` into {lean}`puiseuxField L` is
+equivalent to continuity of its restriction to {lean}`K⸨X⸩`. -/
 theorem continuous_ringHom_iff_continuous_comp_algebraMap
     (ρ : puiseuxField K →+* puiseuxField L) :
     Continuous ρ ↔ Continuous fun f : K⸨X⸩ ↦ ρ (algebraMap K⸨X⸩ (puiseuxField K) f) := by
@@ -360,9 +375,9 @@ theorem continuous_ringHom_iff_continuous_comp_algebraMap
   obtain ⟨hpow, he⟩ := forall_addVal_nonneg_and_order_pos_of_continuous_comp_algebraMap ρ h
   exact (isEmbedding_of_forall_addVal_nonneg_of_order_pos ρ hpow he).continuous
 
-/-- **Continuity criterion for ring homomorphisms between Puiseux fields**: `ρ` is continuous if
-and only if it sends `K⟦X⟧` into the valuation ring and sends `t` to a series of strictly positive
-order. -/
+/-- *Continuity criterion for ring homomorphisms between Puiseux fields*: {lean}`ρ` is continuous if
+and only if it sends {lean}`K⟦X⟧` into the valuation ring and sends $`t` to a series of strictly
+positive order. -/
 theorem continuous_ringHom_iff (ρ : puiseuxField K →+* puiseuxField L) :
     Continuous ρ ↔
       (∀ f : K⟦X⟧, 0 ≤ addVal L (ρ (algebraMap K⟦X⟧ (puiseuxField K) f))) ∧
@@ -371,7 +386,7 @@ theorem continuous_ringHom_iff (ρ : puiseuxField K →+* puiseuxField L) :
     (h.comp continuous_algebraMap_laurentSeries),
     fun ⟨hpow, he⟩ ↦ (isEmbedding_of_forall_addVal_nonneg_of_order_pos ρ hpow he).continuous⟩
 
-/-- **Automatic bicontinuity**: every continuous ring isomorphism between Puiseux fields is a
+/-- *Automatic bicontinuity*: every continuous ring isomorphism between Puiseux fields is a
 homeomorphism. -/
 theorem isHomeomorph_ringEquiv_iff (e : puiseuxField K ≃+* puiseuxField L) :
     IsHomeomorph e ↔ Continuous e :=
@@ -384,8 +399,8 @@ theorem continuous_symm_of_continuous_ringEquiv {e : puiseuxField K ≃+* puiseu
     (he : Continuous e) : Continuous e.symm :=
   ((e.toEquiv.isHomeomorph_iff).mp ((isHomeomorph_ringEquiv_iff e).mpr he)).2
 
-/-- For a `K`-algebra endomorphism `ρ` of `puiseuxField K` sending `K⟦X⟧` into the valuation ring,
-the image of `t` automatically has strictly positive order. -/
+/-- For a {lean}`K`-algebra endomorphism {lean}`ρ` of {lean}`puiseuxField K` sending {lean}`K⟦X⟧`
+into the valuation ring, the image of $`t` automatically has strictly positive order. -/
 theorem order_map_single_one_pos_of_forall_addVal_nonneg
     (ρ : puiseuxField K →ₐ[K] puiseuxField K)
     (hρ : ∀ f : K⟦X⟧, 0 ≤ addVal K (ρ (algebraMap K⟦X⟧ (puiseuxField K) f))) :
@@ -425,8 +440,9 @@ theorem order_map_single_one_pos_of_forall_addVal_nonneg
   rw [hmul, map_one] at hval_lt
   exact lt_irrefl _ hval_lt
 
-/-- **Continuity criterion for `K`-algebra endomorphisms of the Puiseux field**: a `K`-algebra
-endomorphism is continuous if and only if it maps `K⟦X⟧` into the valuation ring. -/
+/-- *Continuity criterion for {lean}`K`-algebra endomorphisms of the Puiseux field*: a
+{lean}`K`-algebra endomorphism is continuous if and only if it maps {lean}`K⟦X⟧` into the valuation
+ring. -/
 theorem continuous_algHom_iff (ρ : puiseuxField K →ₐ[K] puiseuxField K) :
     Continuous ρ ↔ ∀ f : K⟦X⟧, 0 ≤ addVal K (ρ (algebraMap K⟦X⟧ (puiseuxField K) f)) :=
   ⟨fun h ↦ ((continuous_ringHom_iff ρ.toRingHom).mp h).1,

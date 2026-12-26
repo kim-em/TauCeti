@@ -20,39 +20,48 @@ import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.RingTheory.Nakayama
 import TauCeti.RingTheory.Ideal.Cotangent.Basic
 import TauCeti.RingTheory.Ideal.Cotangent.LinearIndependent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Elements of `𝔪 \ 𝔪²` in a local ring
+# Elements of $`\mathfrak{m} \setminus \mathfrak{m}^2` in a local ring
 
-For a local ring `R` with maximal ideal `𝔪`, elements of `𝔪 \ 𝔪²` are the ones that can be part
-of a minimal system of generators of `𝔪`.
+For a local ring $`R` with maximal ideal $`\mathfrak{m}`, elements of
+$`\mathfrak{m} \setminus \mathfrak{m}^2` are the ones that can be part of a minimal system of
+generators of $`\mathfrak{m}`.
 
 ## Main declarations
 
-* `TauCeti.IsLocalRing.spanFinrank_map_maximalIdeal_quotient_add_one_le`: for `x ∈ 𝔪 \ 𝔪²`, the
-  maximal ideal of `R ⧸ (x)` needs at least one generator fewer than `𝔪`;
-* `TauCeti.IsLocalRing.spanFinrank_map_maximalIdeal_quotient_of_le_sq`: dividing out an ideal
-  contained in `𝔪²` does not change the number of generators of the maximal ideal;
-* `TauCeti.IsLocalRing.exists_mem_maximalIdeal_notMem_sq_forall_notMem`: prime avoidance for
-  `𝔪 \ 𝔪²` and finitely many primes other than `𝔪`;
-* `TauCeti.IsLocalRing.exists_mem_maximalIdeal_notMem_sq_notMem_minimalPrimes`: in a Noetherian
-  local ring of positive dimension there is `x ∈ 𝔪 \ 𝔪²` outside every minimal prime;
-* `TauCeti.IsLocalRing.exists_mem_maximalIdeal_notMem_sq_mem_nonZeroDivisors`: in a Noetherian
-  local ring whose maximal ideal is not an associated prime there is a nonzerodivisor in
-  `𝔪 \ 𝔪²`;
-* `TauCeti.IsLocalRing.exists_comp_eq_id_of_notMem_sq`: for `x ∈ 𝔪 \ 𝔪²`, the residue field of
-  `R ⧸ (x)` is a direct summand of `𝔪 ⧸ x 𝔪` as an `R ⧸ (x)`-module;
-* `TauCeti.IsLocalRing.linearIndependent_toCotangent`: a minimal system of generators of `𝔪` is
-  linearly independent in `𝔪 ⧸ 𝔪²` over the residue field;
-* `TauCeti.IsLocalRing.mem_maximalIdeal_of_sum_mul_mem_sq`: a minimal system of generators of `𝔪`
-  is linearly independent modulo `𝔪²`;
-* `TauCeti.IsLocalRing.notMem_sq_of_mem_of_span_eq_maximalIdeal`: each member of a minimal system
-  of generators of `𝔪` lies outside `𝔪²`.
+* {forward}`TauCeti.IsLocalRing.spanFinrank_map_maximalIdeal_quotient_add_one_le`: for
+  $`x \in \mathfrak{m} \setminus \mathfrak{m}^2`, the maximal ideal of $`R / (x)` needs at least one
+  generator fewer than $`\mathfrak{m}`;
+* {forward}`TauCeti.IsLocalRing.spanFinrank_map_maximalIdeal_quotient_of_le_sq`: dividing out an
+  ideal contained in $`\mathfrak{m}^2` does not change the number of generators of the maximal
+  ideal;
+* {forward}`TauCeti.IsLocalRing.exists_mem_maximalIdeal_notMem_sq_forall_notMem`: prime avoidance
+  for $`\mathfrak{m} \setminus \mathfrak{m}^2` and finitely many primes other than $`\mathfrak{m}`;
+* {forward}`TauCeti.IsLocalRing.exists_mem_maximalIdeal_notMem_sq_notMem_minimalPrimes`: in a
+  Noetherian local ring of positive dimension there is
+  $`x \in \mathfrak{m} \setminus \mathfrak{m}^2` outside every minimal prime;
+* {forward}`TauCeti.IsLocalRing.exists_mem_maximalIdeal_notMem_sq_mem_nonZeroDivisors`: in a
+  Noetherian local ring whose maximal ideal is not an associated prime there is a nonzerodivisor in
+  $`\mathfrak{m} \setminus \mathfrak{m}^2`;
+* {forward}`TauCeti.IsLocalRing.exists_comp_eq_id_of_notMem_sq`: for
+  $`x \in \mathfrak{m} \setminus \mathfrak{m}^2`, the residue field of $`R / (x)` is a direct
+  summand of $`\mathfrak{m} / x \mathfrak{m}` as an $`R / (x)`-module;
+* {forward}`TauCeti.IsLocalRing.linearIndependent_toCotangent`: a minimal system of generators of
+  $`\mathfrak{m}` is linearly independent in $`\mathfrak{m} / \mathfrak{m}^2` over the residue
+  field;
+* {forward}`TauCeti.IsLocalRing.mem_maximalIdeal_of_sum_mul_mem_sq`: a minimal system of generators
+  of $`\mathfrak{m}` is linearly independent modulo $`\mathfrak{m}^2`;
+* {forward}`TauCeti.IsLocalRing.notMem_sq_of_mem_of_span_eq_maximalIdeal`: each member of a minimal
+  system of generators of $`\mathfrak{m}` lies outside $`\mathfrak{m}^2`.
 
 ## References
 
-* H. Matsumura, *Commutative Ring Theory*, Section 19, the proof of Theorem 19.2, for the direct
-  summand `𝔪 ⧸ x 𝔪 ≅ κ ⊕ 𝔪 ⧸ (x)`.
+* H. Matsumura, _Commutative Ring Theory_, Section 19, the proof of Theorem 19.2, for the direct
+  summand $`\mathfrak{m} / x \mathfrak{m} \cong \kappa \oplus \mathfrak{m} / (x)`.
 -/
 
 public section
@@ -63,8 +72,9 @@ open _root_.IsLocalRing Ideal Pointwise
 
 variable {R : Type*} [CommRing R] [IsLocalRing R]
 
-/-- If `x ∈ 𝔪 \ 𝔪²`, then the image of `𝔪` in `R ⧸ (x)`, which is the maximal ideal of `R ⧸ (x)`,
-needs at least one generator fewer than `𝔪`. -/
+/-- If $`x \in \mathfrak{m} \setminus \mathfrak{m}^2`, then the image of $`\mathfrak{m}` in
+$`R / (x)`, which is the maximal ideal of $`R / (x)`, needs at least one generator fewer than
+$`\mathfrak{m}`. -/
 theorem spanFinrank_map_maximalIdeal_quotient_add_one_le (hfg : (maximalIdeal R).FG) {x : R}
     (hxm : x ∈ maximalIdeal R) (hx : x ∉ maximalIdeal R ^ 2) :
     ((maximalIdeal R).map (Ideal.Quotient.mk (span {x}))).spanFinrank + 1 ≤
@@ -93,8 +103,9 @@ theorem spanFinrank_map_maximalIdeal_quotient_add_one_le (hfg : (maximalIdeal R)
   rw [Set.ncard_coe_finset]
   exact Finset.card_image_le
 
-/-- Dividing out an ideal contained in `𝔪²` does not change the number of generators needed for
-the maximal ideal: the image of `𝔪` in `R ⧸ I` needs exactly as many generators as `𝔪`. -/
+/-- Dividing out an ideal contained in $`\mathfrak{m}^2` does not change the number of generators
+needed for the maximal ideal: the image of $`\mathfrak{m}` in $`R / I` needs exactly as many
+generators as $`\mathfrak{m}`. -/
 theorem spanFinrank_map_maximalIdeal_quotient_of_le_sq (hfg : (maximalIdeal R).FG) {I : Ideal R}
     (hI : I ≤ maximalIdeal R ^ 2) :
     ((maximalIdeal R).map (Ideal.Quotient.mk I)).spanFinrank = (maximalIdeal R).spanFinrank := by
@@ -130,8 +141,9 @@ theorem spanFinrank_map_maximalIdeal_quotient_of_le_sq (hfg : (maximalIdeal R).F
   rw [Set.ncard_coe_finset]
   exact Finset.card_image_le
 
-/-- **Prime avoidance for `𝔪 \ 𝔪²`.** If the maximal ideal is neither contained in its square
-nor one of finitely many primes `S`, then some element of `𝔪 \ 𝔪²` lies in no prime of `S`. -/
+/-- *Prime avoidance for $`\mathfrak{m} \setminus \mathfrak{m}^2`.* If the maximal ideal is neither
+contained in its square nor one of finitely many primes {lean}`S`, then some element of
+$`\mathfrak{m} \setminus \mathfrak{m}^2` lies in no prime of {lean}`S`. -/
 theorem exists_mem_maximalIdeal_notMem_sq_forall_notMem {S : Set (Ideal R)} (hS : S.Finite)
     (hprime : ∀ p ∈ S, p.IsPrime) (hsq : ¬maximalIdeal R ≤ maximalIdeal R ^ 2)
     (hm : maximalIdeal R ∉ S) :
@@ -164,7 +176,7 @@ theorem exists_mem_maximalIdeal_notMem_sq_notMem_minimalPrimes [IsNoetherianRing
   exact h.false
 
 /-- In a Noetherian local ring whose maximal ideal is not an associated prime, that is, of
-positive depth, there is a nonzerodivisor in `𝔪 \ 𝔪²`. -/
+positive depth, there is a nonzerodivisor in $`\mathfrak{m} \setminus \mathfrak{m}^2`. -/
 theorem exists_mem_maximalIdeal_notMem_sq_mem_nonZeroDivisors [IsNoetherianRing R]
     (h : maximalIdeal R ∉ associatedPrimes R R) :
     ∃ x ∈ maximalIdeal R, x ∉ maximalIdeal R ^ 2 ∧ x ∈ nonZeroDivisors R := by
@@ -184,10 +196,12 @@ theorem exists_mem_maximalIdeal_notMem_sq_mem_nonZeroDivisors [IsNoetherianRing 
   rw [biUnion_associatedPrimes_eq_compl_nonZeroDivisors, Set.notMem_compl_iff] at this
   exact ⟨x, hxm, hx2, this⟩
 
-/-- **The residue field is a direct summand of `𝔪 ⧸ x 𝔪`.** For `x ∈ 𝔪 \ 𝔪²`, the residue field
-`(R ⧸ (x)) ⧸ 𝔪 (R ⧸ (x))` of `R ⧸ (x)` is a retract of the `R ⧸ (x)`-module `𝔪 ⧸ x 𝔪`: the
-section sends `1` to the class of `x`, and the retraction is a linear form on the cotangent space
-`𝔪 ⧸ 𝔪²` taking the value `1` at `x`. -/
+/-- *The residue field is a direct summand of $`\mathfrak{m} / x \mathfrak{m}`.* For
+$`x \in \mathfrak{m} \setminus \mathfrak{m}^2`, the residue field
+$`(R / (x)) / \mathfrak{m} (R / (x))` of $`R / (x)` is a retract of the $`R / (x)`-module
+$`\mathfrak{m} / x \mathfrak{m}`: the section sends $`1` to the class of {lean}`x`, and the
+retraction is a linear form on the cotangent space $`\mathfrak{m} / \mathfrak{m}^2` taking the value
+$`1` at {lean}`x`. -/
 theorem exists_comp_eq_id_of_notMem_sq {x : R} (hxm : x ∈ maximalIdeal R)
     (hx : x ∉ maximalIdeal R ^ 2) :
     ∃ (i : (R ⧸ span {x}) ⧸ (maximalIdeal R).map (Ideal.Quotient.mk (span {x})) →ₗ[R ⧸ span {x}]
@@ -240,8 +254,8 @@ theorem exists_comp_eq_id_of_notMem_sq {x : R} (hxm : x ∈ maximalIdeal R)
     LinearMap.comp_apply, LinearMap.id_apply, Submodule.mkQ_apply, Ideal.Quotient.mk_eq_mk,
     map_one]
 
-/-- A minimal system of generators of `𝔪` is linearly independent in the cotangent space
-`𝔪 ⧸ 𝔪²` over the residue field. -/
+/-- A minimal system of generators of $`\mathfrak{m}` is linearly independent in the cotangent space
+$`\mathfrak{m} / \mathfrak{m}^2` over the residue field. -/
 theorem linearIndependent_toCotangent {n : ℕ} {x : Fin n → R}
     (hx : span (Set.range x) = maximalIdeal R) (hn : (maximalIdeal R).spanFinrank = n) :
     LinearIndependent (ResidueField R) fun i ↦
@@ -251,9 +265,10 @@ theorem linearIndependent_toCotangent {n : ℕ} {x : Fin n → R}
       rw [Fintype.card_fin, ← hn, spanFinrank_maximalIdeal_eq_finrank_cotangentSpace_of_fg
         (hx ▸ Submodule.fg_span (Set.finite_range x))])
 
-/-- **A minimal system of generators of `𝔪` is linearly independent modulo `𝔪²`.** Let
-`x₁, …, xₙ` generate the maximal ideal `𝔪` of a local ring, with `n` the least number of
-generators of `𝔪`. If `∑ cᵢ xᵢ ∈ 𝔪²`, then every coefficient `cᵢ` lies in `𝔪`. -/
+/-- *A minimal system of generators of $`\mathfrak{m}` is linearly independent modulo
+$`\mathfrak{m}^2`.* Let $`x_1, \ldots, x_n` generate the maximal ideal $`\mathfrak{m}` of a local
+ring, with {lean}`n` the least number of generators of $`\mathfrak{m}`. If
+$`\sum_i c_i x_i \in \mathfrak{m}^2`, then every coefficient $`c_i` lies in $`\mathfrak{m}`. -/
 theorem mem_maximalIdeal_of_sum_mul_mem_sq {n : ℕ} {x : Fin n → R}
     (hx : span (Set.range x) = maximalIdeal R) (hn : (maximalIdeal R).spanFinrank = n)
     {c : Fin n → R} (hc : ∑ i, c i * x i ∈ maximalIdeal R ^ 2) (i : Fin n) :
@@ -261,9 +276,9 @@ theorem mem_maximalIdeal_of_sum_mul_mem_sq {n : ℕ} {x : Fin n → R}
   ((maximalIdeal R).linearIndependent_toCotangent_iff _).mp
     (linearIndependent_toCotangent hx hn) c hc i
 
-/-- **A minimal system of generators of `𝔪` lies outside `𝔪²`.** If a finite set `s` generates
-the maximal ideal `𝔪` of a local ring and has the least possible number of elements, then no
-member of `s` lies in `𝔪²`. -/
+/-- *A minimal system of generators of $`\mathfrak{m}` lies outside $`\mathfrak{m}^2`.* If a finite
+set {lean}`s` generates the maximal ideal $`\mathfrak{m}` of a local ring and has the least possible
+number of elements, then no member of {lean}`s` lies in $`\mathfrak{m}^2`. -/
 theorem notMem_sq_of_mem_of_span_eq_maximalIdeal {s : Finset R}
     (hspan : span (s : Set R) = maximalIdeal R) (hcard : s.card = (maximalIdeal R).spanFinrank)
     {x : R} (hx : x ∈ s) : x ∉ maximalIdeal R ^ 2 := fun hx2 ↦ by

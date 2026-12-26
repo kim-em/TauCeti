@@ -7,23 +7,25 @@ module
 
 public import TauCeti.RingTheory.LaurentSeries.Level.KaehlerDifferential
 
+set_option doc.verso true
+
 /-!
 # Topology and continuous trace of ramified-level one-forms
 
-The ramified level `L = K⸨u⸩`, with `t = u ^ d`, carries the valuation topology in the
-variable `u`. Its continuous one-forms carry the same topology through `g du ↦ g`.
+The ramified level $`L = K⸨u⸩`, with $`t = u^d`, carries the valuation topology in the
+variable $`u`. Its continuous one-forms carry the same topology through $`g du \mapsto g`.
 This file puts these topologies on the level carriers and proves continuity of the
 pullback and trace of one-forms. In particular the residue identity for trace can be
 used together with valuation limits, not just as an algebraic identity.
 
-The coefficient trace is continuous in every characteristic: it is `d` times the
-exponent-congruence projection `contract d · 0`. For the trace of one-forms we assume
-that `d` is nonzero in `K`, exactly the separability condition for the level extension.
+The coefficient trace is continuous in every characteristic: it is $`d` times the
+exponent-congruence projection $`\operatorname{contract}(d) \cdot 0`. For the trace of one-forms we
+assume that $`d` is nonzero in $`K`, exactly the separability condition for the level extension.
 Neither construction uses a topology on the coefficient field.
 
 ## References
 
-* J. Tate, *Residues of differentials on curves*, Ann. Sci. ÉNS 1 (1968).
+* J. Tate, _Residues of differentials on curves_, Ann. Sci. ÉNS 1 (1968).
 -/
 
 public section
@@ -35,7 +37,7 @@ namespace TauCeti.LaurentSeries.Level
 
 variable {K : Type*} [Field K] {d : ℕ+}
 
-/-- The valuation topology of the level, read in its Laurent variable `u`. -/
+/-- The valuation topology of the level, read in its Laurent variable $`u`. -/
 noncomputable instance : TopologicalSpace (Level K d) :=
   .induced (ringEquivLaurentSeries K d) inferInstance
 
@@ -87,15 +89,15 @@ theorem continuous_trace : Continuous (Algebra.trace K⸨X⸩ (Level K d)) := by
 
 namespace ContinuousKaehlerDifferential
 
-/-- One-forms of a level have the valuation topology of their coefficient in `du`. -/
+/-- One-forms of a level have the valuation topology of their coefficient in $`du`. -/
 noncomputable instance : TopologicalSpace (Level.ContinuousKaehlerDifferential K d) :=
   .induced (equivLevel K d) inferInstance
 
-/-- The coefficient in `du` induces the topology on level one-forms. -/
+/-- The coefficient in $`du` induces the topology on level one-forms. -/
 theorem isInducing_equivLevel : IsInducing (equivLevel K d) := .induced _
 
 variable (K d) in
-/-- The valuation coordinate `g du ↦ g` is a continuous linear equivalence. -/
+/-- The valuation coordinate $`g du \mapsto g` is a continuous linear equivalence. -/
 noncomputable def continuousEquivLevel : Level.ContinuousKaehlerDifferential K d ≃L[Level K d]
     Level K d where
   toLinearEquiv := equivLevel K d
@@ -136,7 +138,7 @@ theorem homeomorphForm_apply (ω : Level.ContinuousKaehlerDifferential K d) :
   simp [homeomorphForm]
 
 /-- Reading an ordinary continuous Laurent one-form in the level variable inverts
-`homeomorphForm`. -/
+{name}`homeomorphForm`. -/
 @[simp]
 theorem homeomorphForm_symm_apply (ω : TauCeti.ContinuousKaehlerDifferential K) :
     (homeomorphForm K d).symm ω =
@@ -144,7 +146,8 @@ theorem homeomorphForm_symm_apply (ω : TauCeti.ContinuousKaehlerDifferential K)
   apply (homeomorphForm K d).injective
   simp
 
-/-- The level differential `d_u : L → Ω¹_cont(L/K)` is continuous in every characteristic. -/
+/-- The level differential $`d_u : L \to \Omega^1_{\mathrm{cont}}(L/K)` is continuous in every
+characteristic. -/
 @[fun_prop]
 theorem continuous_D : Continuous (D K d) := by
   apply (homeomorphForm K d).comp_continuous_iff.mp
@@ -153,7 +156,7 @@ theorem continuous_D : Continuous (D K d) := by
     using (TauCeti.ContinuousKaehlerDifferential.continuous_D K).comp
       (homeomorphLaurentSeries K d).continuous
 
-/-- Pulling back one-forms along `t = u ^ d` is continuous, in every characteristic. -/
+/-- Pulling back one-forms along $`t = u^d` is continuous, in every characteristic. -/
 theorem continuous_map : Continuous (map K d) := by
   apply (homeomorphForm K d).comp_continuous_iff.mp
   simpa only [Function.comp_def, homeomorphForm_apply,

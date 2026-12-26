@@ -15,6 +15,8 @@ import Mathlib.RingTheory.HopkinsLevitzki
 import TauCeti.Algebra.Category.FGModuleCat.RepresentationFinite
 import TauCeti.RingTheory.Morita.EndomorphismRing
 
+set_option doc.verso true
+
 /-!
 # The Auslander correspondence on Morita classes
 
@@ -23,16 +25,17 @@ correspond to the Morita classes of Auslander algebras that are Artin algebras. 
 sends the class of an algebra to the class of the endomorphism algebra of any additive generator
 of its finitely generated modules.
 
-The correspondence includes the semisimple classes. Auslander, Reiten and Smalø,
-*Representation Theory of Artin Algebras*, Theorem VI.5.7, p. 215, state the nonsemisimple case
-using opposite endomorphism rings. Here the correspondence uses `Module.End` and assembles
-`isAuslanderAlgebra_end`, `exists_isAdditiveGenerator_algEquiv_end`, and
-`isMoritaEquivalent_end_iff`.
+The correspondence includes the semisimple classes. Auslander, Reiten and Smalø, _Representation
+Theory of Artin Algebras_, Theorem VI.5.7, p. 215, state the nonsemisimple case using opposite
+endomorphism rings. Here the correspondence uses {name}`Module.End` and assembles
+{name (full := TauCeti.isAuslanderAlgebra_end)}`isAuslanderAlgebra_end`,
+{name (full := TauCeti.exists_isAdditiveGenerator_algEquiv_end)}`exists_isAdditiveGenerator_algEquiv_end`,
+and {name (full := TauCeti.isMoritaEquivalent_end_iff)}`isMoritaEquivalent_end_iff`.
 
 ## References
 
-* M. Auslander, I. Reiten and S. O. Smalø, *Representation Theory of Artin Algebras*, Chapter VI,
-  <https://doi.org/10.1017/CBO9780511623608.007>.
+* M. Auslander, I. Reiten and S. O. Smalø, _Representation Theory of Artin Algebras_, Chapter VI,
+  {url}`https://doi.org/10.1017/CBO9780511623608.007`.
 -/
 
 public section
@@ -45,12 +48,12 @@ universe u
 
 variable (R : Type*) [CommRing R]
 
-/-- The Morita classes of representation-finite, module-finite `R`-algebras. -/
+/-- The Morita classes of representation-finite, module-finite {lean}`R`-algebras. -/
 abbrev RepresentationFiniteMoritaClass :=
   Quotient (moritaSetoid R fun A : AlgCat.{u} R ↦
     Module.Finite R A ∧ IsRepresentationFinite.{u} A)
 
-/-- The Morita classes of module-finite Auslander algebras over `R`. -/
+/-- The Morita classes of module-finite Auslander algebras over {lean}`R`. -/
 abbrev AuslanderMoritaClass :=
   Quotient (moritaSetoid R fun Γ : AlgCat.{u} R ↦
     Module.Finite R Γ ∧ IsAuslanderAlgebra Γ)
@@ -133,9 +136,9 @@ noncomputable def auslanderCorrespondence :
     RepresentationFiniteMoritaClass.{u} R ≃ AuslanderMoritaClass.{u} R :=
   Equiv.ofBijective (auslanderCorrespondenceFun R) (auslanderCorrespondenceFun_bijective R)
 
-/-- The image of a representative is the class of `Γ` exactly when `Γ` is Morita equivalent
-to the endomorphism algebra of any given additive generator of the representative's module
-category. -/
+/-- The image of a representative is the class of {lean}`Γ` exactly when {lean}`Γ` is Morita
+equivalent to the endomorphism algebra of any given additive generator of the representative's
+module category. -/
 theorem auslanderCorrespondence_apply_mk_eq_iff
     (A : {A : AlgCat.{u} R // Module.Finite R A ∧ IsRepresentationFinite.{u} A})
     (Γ : {Γ : AlgCat.{u} R // Module.Finite R Γ ∧ IsAuslanderAlgebra Γ})

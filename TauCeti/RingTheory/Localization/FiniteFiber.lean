@@ -8,13 +8,15 @@ module
 public import Mathlib.RingTheory.Ideal.GoingUp
 public import Mathlib.RingTheory.Localization.Finiteness
 
+set_option doc.verso true
+
 /-!
 # Localization at a singleton fibre of a finite algebra
 
-For an integral algebra `R → S`, suppose `q` is the only prime over a prime `p` of `R`.
-Localizing `S` at the image of `R ∖ p` then already inverts every element outside `q`.
-Consequently `S_q` is the base localization of `S`, and if `S` is finite over `R`, then
-`S_q` is finite over `R_p`.
+For an integral algebra $`R \to S`, suppose $`q` is the only prime over a prime $`p` of $`R`.
+Localizing $`S` at the image of $`R \setminus p` then already inverts every element outside $`q`.
+Consequently $`S_q` is the base localization of $`S`, and if $`S` is finite over $`R`, then
+$`S_q` is finite over $`R_p`.
 
 This is the algebraic step that turns a finite morphism with a single point over a chosen
 base point into a finite homomorphism of local rings. Without the singleton-fibre hypothesis,
@@ -32,9 +34,9 @@ namespace Ideal
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- If an integral algebra has exactly one prime `q` above `p`, localization at `q` is
-already localization at the image of the complement of `p`. No finiteness or Noetherian
-hypothesis is needed. -/
+/-- If an integral algebra has exactly one prime {lean}`q` above {lean}`p`, localization at
+{lean}`q` is already localization at the image of the complement of {lean}`p`. No finiteness or
+Noetherian hypothesis is needed. -/
 theorem isLocalization_atPrime_of_unique_liesOver [Algebra.IsIntegral R S]
     (p : Ideal R) [p.IsPrime] (q : Ideal S) [q.IsPrime] [q.LiesOver p]
     (h : ∀ q' : Ideal S, q'.IsPrime → q'.LiesOver p → q' = q)

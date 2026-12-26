@@ -7,26 +7,30 @@ module
 
 public import Mathlib.RingTheory.Localization.Away.Basic
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed points of a ring map on a localization away from an eigenvector
 
-Let `σ` be a ring endomorphism of `R`, let `f : R` satisfy `σ f = u * f` for a unit `u`, and let
-`A` be the localization of `R` away from `f`. Let `τ` be an endomorphism of `A` that lifts `σ`.
-The elements of `A` fixed by `τ` are the fractions `x / f ^ k` with `σ x = u ^ k * x`.
-This applies to the fixed points of a power of an automorphism on `B[1/f]`, where `B` is a domain
-and `f` lies in an eigenspace of that power for a unit scalar.
+Let $`\sigma` be a ring endomorphism of $`R`, let $`f : R` satisfy $`\sigma(f) = u \cdot f` for a
+unit $`u`, and let $`A` be the localization of $`R` away from $`f`. Let $`\tau` be an endomorphism
+of $`A` that lifts $`\sigma`. The elements of $`A` fixed by $`\tau` are the fractions $`x / f^k`
+with $`\sigma(x) = u^k \cdot x`. This applies to the fixed points of a power of an automorphism on
+$`B[1/f]`, where $`B` is a domain and $`f` lies in an eigenspace of that power for a unit scalar.
 
 ## Main results
 
-* `TauCeti.ringHom_apply_eq_self_iff_of_away`: an element `y` of `A` is fixed by `τ` if and only
-  if `y * f ^ k = x` in `A` for some `k` and some `x` with `σ x = u ^ k * x`.
-* `TauCeti.exists_mul_algebraMap_pow_eq_iff_of_pow`: for `a ≠ 0`, this description for `f ^ a`
-  and `u ^ a` gives the same elements as the description for `f` and `u`.
+* {forward}`TauCeti.ringHom_apply_eq_self_iff_of_away`: an element $`y` of $`A` is fixed by $`\tau`
+  if and only if $`y \cdot f^k = x` in $`A` for some $`k` and some $`x` with
+  $`\sigma(x) = u^k \cdot x`.
+* {forward}`TauCeti.exists_mul_algebraMap_pow_eq_iff_of_pow`: for $`a \ne 0`, this description for
+  $`f^a` and $`u^a` gives the same elements as the description for $`f` and $`u`.
 
 ## References
 
-* L. Fargues and P. Scholze, *Geometrization of the local Langlands correspondence*,
+* L. Fargues and P. Scholze, _Geometrization of the local Langlands correspondence_,
   arXiv:2102.13459 (2021), Proposition II.2.7 and its proof.
 -/
 
@@ -36,9 +40,10 @@ namespace TauCeti
 
 variable {R A : Type*} [CommSemiring R] [CommSemiring A] [Algebra R A]
 
-/-- Let `A` be the localization of `R` away from an element `f` with `σ f = u * f` for a
-unit `u`, and let `τ` lift `σ` to `A`. Then `τ y = y` if and only if `y * f ^ k = x` for some `k`
-and some `x : R` with `σ x = u ^ k * x`. -/
+/-- Let {lean}`A` be the localization of {lean}`R` away from an element {lean}`f` with
+{lean}`σ f = u * f` for a unit {lean}`u`, and let {lean}`τ` lift {lean}`σ` to {lean}`A`. Then
+{lean}`τ y = y` if and only if $`y \cdot f^k = x` for some $`k` and some $`x : R` with
+$`\sigma(x) = u^k \cdot x`. -/
 theorem ringHom_apply_eq_self_iff_of_away (f : R) [IsLocalization.Away f A] (σ : R →+* R)
     (τ : A →+* A) (hτ : ∀ r, τ (algebraMap R A r) = algebraMap R A (σ r)) {u : Rˣ}
     (hσ : σ f = u * f) (y : A) :
@@ -76,9 +81,9 @@ theorem ringHom_apply_eq_self_iff_of_away (f : R) [IsLocalization.Away f A] (σ 
     rw [h1, ← hy]
     ring
 
-/-- **Replacing `(f, u)` by `(f ^ a, u ^ a)`.** Let `σ f = u * f` and `a ≠ 0`.
-The elements `y` of an `R`-algebra with `y * f ^ k = x` for some `k` and some `x` with
-`σ x = u ^ k * x` are the same for `f ^ a` and `u ^ a` as for `f` and `u`. -/
+/-- *Replacing $`(f, u)` by $`(f^a, u^a)`.* Let {lean}`σ f = u * f` and $`a \ne 0`. The elements
+{lean}`y` of an {lean}`R`-algebra with $`y \cdot f^k = x` for some $`k` and some $`x` with
+$`\sigma(x) = u^k \cdot x` are the same for $`f^a` and $`u^a` as for {lean}`f` and {lean}`u`. -/
 theorem exists_mul_algebraMap_pow_eq_iff_of_pow
     (σ : R →+* R) {f u : R} (hσ : σ f = u * f) {a : ℕ} (ha : a ≠ 0) (y : A) :
     (∃ (k : ℕ) (x : R), σ x = (u ^ a) ^ k * x ∧

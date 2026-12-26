@@ -10,55 +10,63 @@ public import TauCeti.RingTheory.Regular.Prefix.Quotient
 import TauCeti.RingTheory.Depth.Basic
 import TauCeti.RingTheory.KrullDimension.Module
 import TauCeti.RingTheory.KrullDimension.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Secant sequences
 
-For a module `M` over a commutative ring and a list `rs = (r₁, …, rₛ)`, the *prefix quotient*
-`TauCeti.prefixQuotient M rs` is `M ⧸ (r₁, …, rₛ) M`. Over a local ring `(R, 𝔪)`, a list
-`r₁, …, rₛ` is *secant* for `M` when every `rᵢ` lies in `𝔪` and every step strictly lowers the
-dimension of the support:
-`dim Supp M ⧸ (r₁, …, rᵢ) M < dim Supp M ⧸ (r₁, …, rᵢ₋₁) M` for `1 ≤ i ≤ s`. Only the empty list
-is secant for the zero module. Secant sequences weaken regular sequences: the entries of a secant
-sequence are parameters, but need not be regular. Česnavičius uses them to reformulate Kawasaki's
-Macaulayfication, which blows up a Noetherian scheme along ideals built from products of such
-sequences.
+For a module $`M` over a commutative ring and a list $`rs = (r_1, \ldots, r_s)`, the _prefix
+quotient_ {forward}`TauCeti.prefixQuotient` $`M` $`rs` is $`M / (r_1, \ldots, r_s) M`. Over a local
+ring $`(R, \mathfrak{m})`, a list $`r_1, \ldots, r_s` is _secant_ for $`M` when every $`r_i` lies in
+$`\mathfrak{m}` and every step strictly lowers the dimension of the support:
+$`\dim \operatorname{Supp} M / (r_1, \ldots, r_i) M < \dim \operatorname{Supp} M / (r_1, \ldots, r_{i-1}) M`
+for $`1 \le i \le s`. Only the empty list is secant for the zero module. Secant sequences weaken
+regular sequences: the entries of a secant sequence are parameters, but need not be regular.
+Česnavičius uses them to reformulate Kawasaki's Macaulayfication, which blows up a Noetherian scheme
+along ideals built from products of such sequences.
 
 ## Main definitions
 
-* `TauCeti.IsSecant M rs`: the list `rs` is secant for `M`.
+* {forward}`TauCeti.IsSecant` $`M` $`rs`: the list $`rs` is secant for $`M`.
 
 ## Main results
 
-* `TauCeti.supportDim_prefixQuotient_nil`, `TauCeti.supportDim_prefixQuotient_cons`: the support
-  dimension of the prefix quotient by `[]` and by `r :: ts`;
-  `TauCeti.supportDim_prefixQuotient_take_succ_cons` is the form used along prefixes of `r :: rs`.
-* `TauCeti.isSecant_cons_iff`, `TauCeti.isSecant_append_iff`: secancy of a concatenation
-  `rs ++ qs` is secancy of `rs` for `M` together with secancy of `qs` for `M ⧸ (rs) M`.
-* `TauCeti.isSecant_iff_of_support_eq`: secancy for a finite module depends only on its support.
-* `TauCeti.isSecant_iff_supportDim_add_length_eq`: for a nonzero finite module over a Noetherian
-  local ring, `rs` is secant if and only if its entries lie in `𝔪` and
-  `dim Supp M ⧸ (rs) M + length rs = dim Supp M`.
-* `TauCeti.IsSecant.length_le_supportDim`: a secant list has length at most `dim Supp M`.
-* `TauCeti.IsSecant.perm`, `TauCeti.IsSecant.sublist`: permutations and sublists of secant lists
-  are secant.
-* `TauCeti.isSecant_append_pow_cons_iff`: replacing an entry by a positive power of itself does
-  not affect secancy.
-* `TauCeti.IsSecant.append_mul`: if `r₁, …, rₙ` is secant and `i ≤ j ≤ n`, then
-  `r₁, …, rᵢ₋₁, rᵢ rⱼ` is secant.
-* `RingTheory.Sequence.IsRegular.isSecant`: a regular sequence is secant.
-* `TauCeti.exists_isSecant_singleton`: a finite module over a Noetherian local ring whose support
-  has positive dimension admits an element of `𝔪` that lowers that dimension.
-* `TauCeti.exists_isSecant_supportDim_eq_zero`, `TauCeti.IsSecant.exists_append`: **secant
-  parameter completion**. Every secant list for a nonzero finite module over a Noetherian local
-  ring, in particular the empty one, extends to a secant list whose terminal quotient has
+* {forward}`TauCeti.supportDim_prefixQuotient_nil`,
+  {forward}`TauCeti.supportDim_prefixQuotient_cons`: the support dimension of the prefix quotient by
+  {lean}`[]` and by $`r \mathbin{::} ts`;
+  {forward}`TauCeti.supportDim_prefixQuotient_take_succ_cons` is the form used along prefixes of
+  $`r \mathbin{::} rs`.
+* {forward}`TauCeti.isSecant_cons_iff`, {forward}`TauCeti.isSecant_append_iff`: secancy of a
+  concatenation $`rs \mathbin{++} qs` is secancy of $`rs` for $`M` together with secancy of $`qs`
+  for $`M / (rs) M`.
+* {forward}`TauCeti.isSecant_iff_of_support_eq`: secancy for a finite module depends only on its
+  support.
+* {forward}`TauCeti.isSecant_iff_supportDim_add_length_eq`: for a nonzero finite module over a
+  Noetherian local ring, $`rs` is secant if and only if its entries lie in $`\mathfrak{m}` and
+  $`\dim \operatorname{Supp} M / (rs) M + \operatorname{length}(rs) = \dim \operatorname{Supp} M`.
+* {forward}`TauCeti.IsSecant.length_le_supportDim`: a secant list has length at most
+  $`\dim \operatorname{Supp} M`.
+* {forward}`TauCeti.IsSecant.perm`, {forward}`TauCeti.IsSecant.sublist`: permutations and sublists
+  of secant lists are secant.
+* {forward}`TauCeti.isSecant_append_pow_cons_iff`: replacing an entry by a positive power of itself
+  does not affect secancy.
+* {forward}`TauCeti.IsSecant.append_mul`: if $`r_1, \ldots, r_n` is secant and $`i \le j \le n`,
+  then $`r_1, \ldots, r_{i-1}, r_i r_j` is secant.
+* {forward}`RingTheory.Sequence.IsRegular.isSecant`: a regular sequence is secant.
+* {forward}`TauCeti.exists_isSecant_singleton`: a finite module over a Noetherian local ring whose
+  support has positive dimension admits an element of $`\mathfrak{m}` that lowers that dimension.
+* {forward}`TauCeti.exists_isSecant_supportDim_eq_zero`, {forward}`TauCeti.IsSecant.exists_append`:
+  *secant parameter completion*. Every secant list for a nonzero finite module over a Noetherian
+  local ring, in particular the empty one, extends to a secant list whose terminal quotient has
   zero-dimensional support.
 
 ## References
 
-* K. Česnavičius, *Macaulayfication of Noetherian schemes*, Duke Math. J. 170 (2021),
+* K. Česnavičius, _Macaulayfication of Noetherian schemes_, Duke Math. J. 170 (2021),
   Definition 3.1(i) and Remark 3.2.
-* T. Kawasaki, *On Macaulayfication of Noetherian schemes*, Trans. Amer. Math. Soc. 352 (2000).
+* T. Kawasaki, _On Macaulayfication of Noetherian schemes_, Trans. Amer. Math. Soc. 352 (2000).
 -/
 
 public section
@@ -78,16 +86,17 @@ theorem supportDim_prefixQuotient_nil :
     supportDim R (prefixQuotient M ([] : List R)) = supportDim R M :=
   supportDim_eq_of_equiv (prefixQuotient.nilEquiv M)
 
-/-- The prefix quotient of `M` by `r :: ts` has the support dimension of the prefix quotient of
-`M ⧸ r M` by `ts`. -/
+/-- The prefix quotient of {lean}`M` by {lean}`r :: ts` has the support dimension of the prefix
+quotient of $`M / r M` by {lean}`ts`. -/
 @[simp]
 theorem supportDim_prefixQuotient_cons (r : R) (ts : List R) :
     supportDim R (prefixQuotient M (r :: ts)) =
       supportDim R (prefixQuotient (QuotSMulTop r M) ts) :=
   supportDim_eq_of_equiv (Submodule.quotOfListConsSMulTopEquivQuotSMulTopInner M r ts)
 
-/-- The prefix quotient of `M` by the first `i + 1` entries of `r :: rs` has the support dimension
-of the prefix quotient of `M ⧸ r M` by the first `i` entries of `rs`. -/
+/-- The prefix quotient of {lean}`M` by the first $`i + 1` entries of {lean}`r :: rs` has the
+support dimension of the prefix quotient of $`M / r M` by the first {lean}`i` entries of {lean}`rs`.
+-/
 theorem supportDim_prefixQuotient_take_succ_cons (r : R) (rs : List R) (i : ℕ) :
     supportDim R (prefixQuotient M ((r :: rs).take (i + 1))) =
       supportDim R (prefixQuotient (QuotSMulTop r M) (rs.take i)) := by
@@ -99,10 +108,11 @@ section Secant
 
 variable [IsLocalRing R]
 
-/-- A list `r₁, …, rₛ` is *secant* for `M` when each `rᵢ` lies in the maximal ideal and each step
-strictly lowers the dimension of the support of the prefix quotient:
-`dim Supp M ⧸ (r₁, …, rᵢ) M < dim Supp M ⧸ (r₁, …, rᵢ₋₁) M`. Since the zero module has support
-dimension `⊥`, only the empty list is secant for it. -/
+/-- A list $`r_1, \ldots, r_s` is _secant_ for {lean}`M` when each $`r_i` lies in the maximal ideal
+and each step strictly lowers the dimension of the support of the prefix quotient:
+$`\dim \operatorname{Supp} M / (r_1, \ldots, r_i) M < \dim \operatorname{Supp} M / (r_1, \ldots, r_{i-1}) M`.
+Since the zero module has support dimension {lean}`(⊥ : WithBot ℕ∞)`, only the empty list is secant
+for it. -/
 @[mk_iff]
 structure IsSecant (rs : List R) : Prop where
   mem_maximalIdeal : ∀ r ∈ rs, r ∈ maximalIdeal R
@@ -123,8 +133,8 @@ theorem _root_.LinearEquiv.isSecant_iff (e : M ≃ₗ[R] N) {rs : List R} :
     supportDim_eq_of_equiv (prefixQuotient.congr qs e)
   simp only [TauCeti.isSecant_iff, h]
 
-/-- The list `r :: rs` is secant for `M` if and only if `r ∈ 𝔪`, `r` lowers the dimension of the
-support of `M`, and `rs` is secant for `M ⧸ r M`. -/
+/-- The list {lean}`r :: rs` is secant for {lean}`M` if and only if $`r \in \mathfrak{m}`, {lean}`r`
+lowers the dimension of the support of {lean}`M`, and {lean}`rs` is secant for $`M / r M`. -/
 theorem isSecant_cons_iff (r : R) (rs : List R) :
     IsSecant M (r :: rs) ↔ r ∈ maximalIdeal R ∧
       supportDim R (QuotSMulTop r M) < supportDim R M ∧ IsSecant (QuotSMulTop r M) rs := by
@@ -133,14 +143,14 @@ theorem isSecant_cons_iff (r : R) (rs : List R) :
   rw [List.take_zero, List.take_zero, supportDim_prefixQuotient_nil, supportDim_prefixQuotient_nil]
   tauto
 
-/-- A one-element list `[r]` is secant for `M` if and only if `r ∈ 𝔪` lowers the dimension of the
-support of `M`. -/
+/-- A one-element list $`[r]` is secant for {lean}`M` if and only if $`r \in \mathfrak{m}` lowers
+the dimension of the support of {lean}`M`. -/
 theorem isSecant_singleton_iff (r : R) :
     IsSecant M [r] ↔ r ∈ maximalIdeal R ∧ supportDim R (QuotSMulTop r M) < supportDim R M := by
   simp [isSecant_cons_iff, IsSecant.nil]
 
-/-- **Secant concatenation.** The list `rs ++ qs` is secant for `M` if and only if `rs` is secant
-for `M` and `qs` is secant for `M ⧸ (rs) M`. -/
+/-- *Secant concatenation.* The list {lean}`rs ++ qs` is secant for {lean}`M` if and only if
+{lean}`rs` is secant for {lean}`M` and {lean}`qs` is secant for $`M / (rs) M`. -/
 theorem isSecant_append_iff (rs qs : List R) :
     IsSecant M (rs ++ qs) ↔ IsSecant M rs ∧ IsSecant (prefixQuotient M rs) qs := by
   induction rs generalizing M with
@@ -185,8 +195,9 @@ section Noetherian
 
 variable [IsNoetherianRing R] [Module.Finite R M]
 
-/-- **The secant dimension formula.** Along a secant list the dimension of the support drops by
-exactly one at each step: `dim Supp M ⧸ (rs) M + length rs = dim Supp M`. -/
+/-- *The secant dimension formula.* Along a secant list the dimension of the support drops by
+exactly one at each step:
+$`\dim \operatorname{Supp} M / (rs) M + \operatorname{length}(rs) = \dim \operatorname{Supp} M`. -/
 theorem IsSecant.supportDim_add_length_eq {rs : List R} (h : IsSecant M rs) :
     supportDim R (prefixQuotient M rs) + rs.length = supportDim R M := by
   rcases subsingleton_or_nontrivial M with _ | _
@@ -201,10 +212,11 @@ theorem IsSecant.supportDim_add_length_eq {rs : List R} (h : IsSecant M rs) :
       ih hrs this]
     exact supportDim_quotSMulTop_succ_eq_supportDim_of_lt (maximalIdeal_le_jacobson _ hr) hlt
 
-/-- **The secant dimension formula.** For a nonzero finite module `M` over a Noetherian local ring,
-a list `rs` is secant for `M` if and only if its entries lie in `𝔪` and
-`dim Supp M ⧸ (rs) M + length rs = dim Supp M`. The hypothesis that `M` is nonzero is needed: for
-the zero module both sides of the formula are `⊥` for every list. -/
+/-- *The secant dimension formula.* For a nonzero finite module {lean}`M` over a Noetherian local
+ring, a list {lean}`rs` is secant for {lean}`M` if and only if its entries lie in $`\mathfrak{m}`
+and $`\dim \operatorname{Supp} M / (rs) M + \operatorname{length}(rs) = \dim \operatorname{Supp} M`.
+The hypothesis that {lean}`M` is nonzero is needed: for the zero module both sides of the formula
+are {lean}`(⊥ : WithBot ℕ∞)` for every list. -/
 theorem isSecant_iff_supportDim_add_length_eq [Nontrivial M] (rs : List R) :
     IsSecant M rs ↔ (∀ r ∈ rs, r ∈ maximalIdeal R) ∧
       supportDim R (prefixQuotient M rs) + rs.length = supportDim R M := by
@@ -249,8 +261,9 @@ theorem IsSecant.sublist {rs qs : List R} (h : IsSecant M rs) (hs : qs.Sublist r
   obtain ⟨ts, hts⟩ := hs.exists_perm_append
   exact ((isSecant_append_iff qs ts).1 (h.perm hts)).1
 
-/-- **The truncated-product property.** If `r₁, …, rₙ` is secant and `i ≤ j ≤ n`, then
-`r₁, …, rᵢ₋₁, rᵢ rⱼ` is secant. Here `rs = (r₁, …, rᵢ₋₁)`, `r = rᵢ` and `s = rⱼ`. -/
+/-- *The truncated-product property.* If $`r_1, \ldots, r_n` is secant and $`i \le j \le n`, then
+$`r_1, \ldots, r_{i-1}, r_i r_j` is secant. Here $`rs = (r_1, \ldots, r_{i-1})`, $`r = r_i` and
+$`s = r_j`. -/
 theorem IsSecant.append_mul {rs qs : List R} {r s : R} (h : IsSecant M (rs ++ r :: qs))
     (hs : s ∈ r :: qs) : IsSecant M (rs ++ [r * s]) := by
   rw [isSecant_append_iff] at h ⊢
@@ -267,7 +280,8 @@ theorem IsSecant.append_mul {rs qs : List R} {r s : R} (h : IsSecant M (rs ++ r 
   exact ⟨mul_mem_right _ _ hr, by rw [supportDim_quotSMulTop_mul]; exact max_lt hlt hs'.2⟩
 
 /-- A finite module over a Noetherian local ring whose support has positive dimension admits a
-one-element secant list, that is, an element of `𝔪` that lowers the dimension of its support. -/
+one-element secant list, that is, an element of $`\mathfrak{m}` that lowers the dimension of its
+support. -/
 theorem exists_isSecant_singleton (h : 0 < supportDim R M) : ∃ x : R, IsSecant M [x] := by
   -- An element of `𝔪` outside every minimal prime of the annihilator of `M` lowers the dimension
   -- by one, and prime avoidance provides one.
@@ -282,7 +296,7 @@ theorem exists_isSecant_singleton (h : 0 < supportDim R M) : ∃ x : R, IsSecant
     (M := M) (fun p hp hxp ↦ hxS (Set.mem_biUnion hp hxp)) hx
   exact ⟨x, (isSecant_singleton_iff x).2 ⟨hx, lt_supportDim_of_add_one_eq hdrop⟩⟩
 
-/-- **Existence of secant parameter lists.** A nonzero finite module over a Noetherian local ring
+/-- *Existence of secant parameter lists.* A nonzero finite module over a Noetherian local ring
 has a secant list whose terminal quotient has zero-dimensional support. -/
 theorem exists_isSecant_supportDim_eq_zero [Nontrivial M] :
     ∃ qs : List R, IsSecant M qs ∧ supportDim R (prefixQuotient M qs) = 0 := by
@@ -300,8 +314,8 @@ theorem exists_isSecant_supportDim_eq_zero [Nontrivial M] :
     refine ⟨x :: qs, (isSecant_cons_iff x qs).2 ⟨hxm, hlt, hqs⟩, ?_⟩
     rwa [supportDim_prefixQuotient_cons]
 
-/-- **Secant parameter completion.** Every secant list `rs` for a nonzero finite module over a
-Noetherian local ring extends to a secant list `rs ++ qs` whose terminal quotient has
+/-- *Secant parameter completion.* Every secant list {lean}`rs` for a nonzero finite module over a
+Noetherian local ring extends to a secant list $`rs \mathbin{++} qs` whose terminal quotient has
 zero-dimensional support. -/
 theorem IsSecant.exists_append [Nontrivial M] {rs : List R} (h : IsSecant M rs) :
     ∃ qs : List R, IsSecant M (rs ++ qs) ∧ supportDim R (prefixQuotient M (rs ++ qs)) = 0 := by

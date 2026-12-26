@@ -10,6 +10,8 @@ import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 import TauCeti.Algebra.Regular.SMul
 import TauCeti.Algebra.TensorProduct.Mul
 
+set_option doc.verso true
+
 /-! # Regularity on a residue-field fibre after base change -/
 
 public section
@@ -18,9 +20,10 @@ open TensorProduct Algebra.TensorProduct
 
 variable {A R B : Type*} [CommRing A] [CommRing R] [CommRing B] [Algebra A R] [Algebra A B]
 
-/-- Let `B` and `R` be `A`-algebras and `p` a prime of `R`, lying over the prime
-`p₀` of `A`. Then `1 ⊗ (1 ⊗ b)` is regular on `κ(p) ⊗[R] (R ⊗[A] B)` if and only if
-`1 ⊗ b` is regular on `κ(p₀) ⊗[A] B`. -/
+/-- Let {lean}`B` and {lean}`R` be {lean}`A`-algebras and {lean}`p` a prime of {lean}`R`, lying over
+the prime $`p_0` of {lean}`A`. Then $`1 \otimes (1 \otimes b)` is regular on
+$`\kappa(p) \otimes_{R} (R \otimes_{A} B)` if and only if $`1 \otimes b` is regular on
+$`\kappa(p_0) \otimes_{A} B`. -/
 @[simp]
 theorem Ideal.isSMulRegular_fiber_baseChange_iff (p : Ideal R) [p.IsPrime] {b : B} :
     IsSMulRegular (p.Fiber (R ⊗[A] B)) ((1 : p.ResidueField) ⊗ₜ[R] ((1 : R) ⊗ₜ[A] b)) ↔

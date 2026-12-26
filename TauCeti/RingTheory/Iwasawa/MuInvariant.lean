@@ -15,57 +15,65 @@ import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 import Mathlib.RingTheory.PowerSeries.Ideal
 import TauCeti.Algebra.Module.Torsion.Basic
 import TauCeti.RingTheory.PowerSeries.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `μ`-invariant of an Iwasawa module
+# The $`\mu`-invariant of an Iwasawa module
 
-Let `O` be a discrete valuation ring with maximal ideal `𝔪 = (ϖ)` and let `Λ = O⟦X⟧`. The extended
-ideal `𝔪Λ = (ϖ)` is a prime of height one, the *vertical prime* of `Λ`. The *`μ`-invariant* of a
-`Λ`-module `M` is the multiplicity of `(ϖ)` in the characteristic divisor of its torsion submodule
-`T_Λ(M)`. For finitely generated `M` this is the length of the localization of `T_Λ(M)` at `(ϖ)`.
-The torsion submodule matters: localizing `M` itself at `(ϖ)` would also see free summands, of
-infinite length.
+Let $`O` be a discrete valuation ring with maximal ideal $`\mathfrak{m} = (\varpi)` and let
+$`\Lambda = O[[X]]`. The extended ideal $`\mathfrak{m}\Lambda = (\varpi)` is a prime of height one,
+the _vertical prime_ of $`\Lambda`. The _$`\mu`-invariant_ of a $`\Lambda`-module $`M` is the
+multiplicity of $`(\varpi)` in the characteristic divisor of its torsion submodule
+$`T_{\Lambda}(M)`. For finitely generated $`M` this is the length of the localization of
+$`T_{\Lambda}(M)` at $`(\varpi)`. The torsion submodule matters: localizing $`M` itself at
+$`(\varpi)` would also see free summands, of infinite length.
 
-The `μ`-invariant is invariant under pseudo-isomorphism, and it is additive on products of finitely
-generated modules and in short exact sequences of finitely generated torsion modules. On an
+The $`\mu`-invariant is invariant under pseudo-isomorphism, and it is additive on products of
+finitely generated modules and in short exact sequences of finitely generated torsion modules. On an
 elementary module
-`Λʳ × ∏ᵢ Λ ⧸ (ϖ ^ mᵢ) × ∏ⱼ Λ ⧸ (Fⱼ ^ nⱼ)` with monic `Fⱼ` it is `Σ mᵢ`: the free part is
-torsion-free, and a monic polynomial is not divisible by `ϖ`. By the structure theorem for Iwasawa
-modules (`TauCeti.Iwasawa.exists_isPseudoIsomorphism_elementary`), the `μ`-invariant of a finitely
-generated `Λ`-module is therefore the sum `Σ mᵢ` of the exponents of the vertical factors of any
-elementary module pseudo-isomorphic to it. Together with the `λ`-invariant, it governs the growth
-of the quotients `M ⧸ ω_n M` in Iwasawa's growth formula.
+$`\Lambda^r \times \prod_i \Lambda / (\varpi^{m_i}) \times \prod_j \Lambda / (F_j^{n_j})` with monic
+$`F_j` it is $`\Sigma m_i`: the free part is torsion-free, and a monic polynomial is not divisible
+by $`\varpi`. By the structure theorem for Iwasawa modules
+({name}`TauCeti.Iwasawa.exists_isPseudoIsomorphism_elementary`), the $`\mu`-invariant of a finitely
+generated $`\Lambda`-module is therefore the sum $`\Sigma m_i` of the exponents of the vertical
+factors of any elementary module pseudo-isomorphic to it. Together with the $`\lambda`-invariant, it
+governs the growth of the quotients $`M / \omega_n M` in Iwasawa's growth formula.
 
 ## Main definitions
 
-* `TauCeti.Iwasawa.verticalPrime O`: the prime `𝔪 O⟦X⟧ = (ϖ)` of height one of `O⟦X⟧`.
-* `TauCeti.Iwasawa.muInvariant O M`: the `μ`-invariant of an `O⟦X⟧`-module `M`.
+* {forward}`TauCeti.Iwasawa.verticalPrime` applied to $`O`: the prime
+  $`\mathfrak{m} O[[X]] = (\varpi)` of height one of $`O[[X]]`.
+* {forward}`TauCeti.Iwasawa.muInvariant` applied to $`O` and $`M`: the $`\mu`-invariant of an
+  $`O[[X]]`-module $`M`.
 
 ## Main results
 
-* `TauCeti.Iwasawa.coe_muInvariant`: `μ(M)` is the length of the localization of `T_Λ(M)` at
-  `(ϖ)`.
-* `TauCeti.Iwasawa.muInvariant_eq_charDivisor`: for torsion `M`, `μ(M)` is the multiplicity of
-  `(ϖ)` in the characteristic divisor of `M`.
-* `TauCeti.Iwasawa.IsPseudoIsomorphism.muInvariant_eq`: `μ` is invariant under
+* {forward}`TauCeti.Iwasawa.coe_muInvariant`: $`\mu(M)` is the length of the localization of
+  $`T_{\Lambda}(M)` at $`(\varpi)`.
+* {forward}`TauCeti.Iwasawa.muInvariant_eq_charDivisor`: for torsion $`M`, $`\mu(M)` is the
+  multiplicity of $`(\varpi)` in the characteristic divisor of $`M`.
+* {forward}`TauCeti.Iwasawa.IsPseudoIsomorphism.muInvariant_eq`: $`\mu` is invariant under
   pseudo-isomorphism.
-* `TauCeti.Iwasawa.muInvariant_eq_add_of_exact`: `μ` is additive in short exact sequences of
-  finitely generated torsion modules.
-* `TauCeti.Iwasawa.muInvariant_prod`, `TauCeti.Iwasawa.muInvariant_pi`: `μ` is additive on finite
-  products of finitely generated modules.
-* `TauCeti.Iwasawa.muInvariant_quotient_span_C_pow`: `μ(Λ ⧸ (ϖ ^ m)) = m`.
-* `TauCeti.Iwasawa.muInvariant_elementary`: the `μ`-invariant of an elementary module is `Σ mᵢ`.
-* `TauCeti.Iwasawa.IsPseudoIsomorphism.muInvariant_eq_sum`: if `M` is pseudo-isomorphic to an
-  elementary module, then `μ(M) = Σ mᵢ`.
+* {forward}`TauCeti.Iwasawa.muInvariant_eq_add_of_exact`: $`\mu` is additive in short exact
+  sequences of finitely generated torsion modules.
+* {forward}`TauCeti.Iwasawa.muInvariant_prod`, {forward}`TauCeti.Iwasawa.muInvariant_pi`: $`\mu` is
+  additive on finite products of finitely generated modules.
+* {forward}`TauCeti.Iwasawa.muInvariant_quotient_span_C_pow`: $`\mu(\Lambda / (\varpi^m)) = m`.
+* {forward}`TauCeti.Iwasawa.muInvariant_elementary`: the $`\mu`-invariant of an elementary module is
+  $`\Sigma m_i`.
+* {forward}`TauCeti.Iwasawa.IsPseudoIsomorphism.muInvariant_eq_sum`: if $`M` is pseudo-isomorphic to
+  an elementary module, then $`\mu(M) = \Sigma m_i`.
 
-The examples at the end of the file are over `Λ = ℤ_p⟦T⟧`: `μ(Λ ⧸ (p)) = 1`, while the finite
-module `Λ ⧸ (p, T)` and the module `Λ ⧸ (T² + pT + p)` cut out by an Eisenstein polynomial have
-`μ = 0`.
+The examples at the end of the file are over $`\Lambda = \mathbb{Z}_p[[T]]`:
+$`\mu(\Lambda / (p)) = 1`, while the finite module $`\Lambda / (p, T)` and the module
+$`\Lambda / (T^2 + pT + p)` cut out by an Eisenstein polynomial have $`\mu = 0`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, (5.3.9).
-* L. Washington, *Introduction to Cyclotomic Fields*, second edition, GTM 83, §13.2.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, (5.3.9).
+* L. Washington, _Introduction to Cyclotomic Fields_, second edition, GTM 83, §13.2.
 -/
 
 public section
@@ -81,9 +89,9 @@ section VerticalPrime
 
 variable (O : Type*) [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
 
-/-- The *vertical prime* `𝔪 O⟦X⟧ = (ϖ)` of `O⟦X⟧`, for a discrete valuation ring `O` with
-maximal ideal `𝔪 = (ϖ)`. It has height one, and it is the prime at which the `μ`-invariant of an
-`O⟦X⟧`-module is measured. -/
+/-- The _vertical prime_ $`\mathfrak{m} O[[X]] = (\varpi)` of {lean}`O⟦X⟧`, for a discrete valuation
+ring {lean}`O` with maximal ideal $`\mathfrak{m} = (\varpi)`. It has height one, and it is the prime
+at which the $`\mu`-invariant of an {lean}`O⟦X⟧`-module is measured. -/
 noncomputable def verticalPrime : PrimeSpectrum O⟦X⟧ :=
   ⟨(maximalIdeal O).map C, isPrime_map_C_of_fg (IsNoetherian.noetherian _)⟩
 
@@ -91,24 +99,24 @@ variable {O}
 
 theorem verticalPrime_asIdeal : (verticalPrime O).asIdeal = (maximalIdeal O).map C := (rfl)
 
-/-- The vertical prime is generated by `C ϖ`, for any uniformiser `ϖ`. -/
+/-- The vertical prime is generated by {lean}`C ϖ`, for any uniformiser {lean}`ϖ`. -/
 theorem verticalPrime_asIdeal_eq_span {ϖ : O} (hϖ : Irreducible ϖ) :
     (verticalPrime O).asIdeal = Ideal.span {C ϖ} := by
   rw [verticalPrime_asIdeal, hϖ.maximalIdeal_eq, Ideal.map_span, Set.image_singleton]
 
 /-- A power series lies in the vertical prime iff all of its coefficients lie in the maximal ideal
-of `O`. -/
+of {lean}`O`. -/
 theorem mem_verticalPrime_iff {f : O⟦X⟧} :
     f ∈ (verticalPrime O).asIdeal ↔ ∀ n, coeff n f ∈ maximalIdeal O :=
   mem_map_C_iff_of_fg (IsNoetherian.noetherian _)
 
-/-- The vertical prime is the kernel of reduction modulo the maximal ideal of `O`: a power series
-reduces to zero iff it lies in the vertical prime. -/
+/-- The vertical prime is the kernel of reduction modulo the maximal ideal of {lean}`O`: a power
+series reduces to zero iff it lies in the vertical prime. -/
 theorem map_mk_eq_zero_iff_mem_verticalPrime {f : O⟦X⟧} :
     map (Ideal.Quotient.mk (maximalIdeal O)) f = 0 ↔ f ∈ (verticalPrime O).asIdeal := by
   simp [mem_verticalPrime_iff, PowerSeries.ext_iff, coeff_map, Ideal.Quotient.eq_zero_iff_mem]
 
-/-- A monic polynomial does not lie in the vertical prime: its leading coefficient is `1`. -/
+/-- A monic polynomial does not lie in the vertical prime: its leading coefficient is $`1`. -/
 theorem coe_notMem_verticalPrime_of_monic {F : O[X]} (hF : F.Monic) :
     (F : O⟦X⟧) ∉ (verticalPrime O).asIdeal := fun h ↦ by
   simpa [Polynomial.coeff_coe, hF.leadingCoeff] using
@@ -130,10 +138,10 @@ section MuInvariant
 variable (O : Type*) [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
   (M : Type*) [AddCommGroup M] [Module O⟦X⟧ M]
 
-/-- The *`μ`-invariant* of a module `M` over `O⟦X⟧`, for a discrete valuation ring `O`: the
-multiplicity of the vertical prime `(ϖ)` in the characteristic divisor of the torsion submodule of
-`M`. For finitely generated `M` it is the length of the localization of the torsion submodule at
-`(ϖ)` (`coe_muInvariant`). -/
+/-- The _$`\mu`-invariant_ of a module {lean}`M` over {lean}`O⟦X⟧`, for a discrete valuation ring
+{lean}`O`: the multiplicity of the vertical prime $`(\varpi)` in the characteristic divisor of the
+torsion submodule of {lean}`M`. For finitely generated {lean}`M` it is the length of the
+localization of the torsion submodule at $`(\varpi)` ({forward}`coe_muInvariant`). -/
 noncomputable def muInvariant : ℕ :=
   charDivisor O⟦X⟧ (torsion O⟦X⟧ M) (verticalPrime O)
 
@@ -142,26 +150,26 @@ variable {O M}
 theorem muInvariant_def : muInvariant O M = charDivisor O⟦X⟧ (torsion O⟦X⟧ M) (verticalPrime O) :=
   (rfl)
 
-/-- The `μ`-invariant of a finitely generated `O⟦X⟧`-module is the length of the localization of
-its torsion submodule at the vertical prime `(ϖ)`. -/
+/-- The $`\mu`-invariant of a finitely generated {lean}`O⟦X⟧`-module is the length of the
+localization of its torsion submodule at the vertical prime $`(\varpi)`. -/
 theorem coe_muInvariant [Module.Finite O⟦X⟧ M] :
     (muInvariant O M : ℕ∞) = Module.length (Localization.AtPrime (verticalPrime O).asIdeal)
       (LocalizedModule (verticalPrime O).asIdeal.primeCompl (torsion O⟦X⟧ M)) :=
   coe_charDivisor_apply torsion_isTorsion height_verticalPrime
 
-/-- The `μ`-invariant of a torsion `O⟦X⟧`-module is the multiplicity of the vertical prime `(ϖ)`
-in its characteristic divisor. -/
+/-- The $`\mu`-invariant of a torsion {lean}`O⟦X⟧`-module is the multiplicity of the vertical prime
+$`(\varpi)` in its characteristic divisor. -/
 theorem muInvariant_eq_charDivisor (hM : Module.IsTorsion O⟦X⟧ M) :
     muInvariant O M = charDivisor O⟦X⟧ M (verticalPrime O) := by
   rw [muInvariant_def, (LinearEquiv.ofTop _
     (eq_top_iff.mpr fun x _ ↦ (mem_torsion_iff x).mpr (@hM x))).charDivisor_eq]
 
-/-- The `μ`-invariant of `M` is that of its torsion submodule. -/
+/-- The $`\mu`-invariant of {lean}`M` is that of its torsion submodule. -/
 @[simp]
 theorem muInvariant_torsion : muInvariant O (torsion O⟦X⟧ M) = muInvariant O M := by
   rw [muInvariant_eq_charDivisor (M := torsion O⟦X⟧ M) torsion_isTorsion, muInvariant_def]
 
-/-- The `μ`-invariant of a torsion-free module is zero. -/
+/-- The $`\mu`-invariant of a torsion-free module is zero. -/
 @[simp]
 theorem muInvariant_eq_zero_of_isTorsionFree [Module.IsTorsionFree O⟦X⟧ M] :
     muInvariant O M = 0 := by
@@ -169,7 +177,7 @@ theorem muInvariant_eq_zero_of_isTorsionFree [Module.IsTorsionFree O⟦X⟧ M] :
     ((isTorsionFree_iff_torsion_eq_bot (R := O⟦X⟧) (M := M)).mp inferInstance)
   rw [muInvariant_def, charDivisor_of_subsingleton, FunLike.coe_zero, Pi.zero_apply]
 
-/-- The `μ`-invariant vanishes when the vertical prime is not in the support of the module. -/
+/-- The $`\mu`-invariant vanishes when the vertical prime is not in the support of the module. -/
 theorem muInvariant_eq_zero_of_notMem_support (h : verticalPrime O ∉ Module.support O⟦X⟧ M) :
     muInvariant O M = 0 :=
   charDivisor_apply_eq_zero_of_notMem_support fun h' ↦
@@ -177,18 +185,18 @@ theorem muInvariant_eq_zero_of_notMem_support (h : verticalPrime O ∉ Module.su
 
 variable {N P : Type*} [AddCommGroup N] [Module O⟦X⟧ N] [AddCommGroup P] [Module O⟦X⟧ P]
 
-/-- The `μ`-invariant is invariant under pseudo-isomorphism. -/
+/-- The $`\mu`-invariant is invariant under pseudo-isomorphism. -/
 theorem IsPseudoIsomorphism.muInvariant_eq {f : M →ₗ[O⟦X⟧] N} (hf : IsPseudoIsomorphism f) :
     muInvariant O M = muInvariant O N := by
   rw [muInvariant_def, muInvariant_def, hf.restrict_torsion.charDivisor_eq]
 
-/-- The `μ`-invariant is invariant under linear equivalence. -/
+/-- The $`\mu`-invariant is invariant under linear equivalence. -/
 theorem _root_.LinearEquiv.muInvariant_eq (e : M ≃ₗ[O⟦X⟧] N) :
     muInvariant O M = muInvariant O N :=
   (IsPseudoIsomorphism.of_bijective e.bijective).muInvariant_eq
 
-/-- **Additivity of the `μ`-invariant.** In a short exact sequence `0 → M → N → P → 0` of finitely
-generated torsion `O⟦X⟧`-modules, `μ(N) = μ(M) + μ(P)`. -/
+/-- *Additivity of the $`\mu`-invariant.* In a short exact sequence $`0 \to M \to N \to P \to 0` of
+finitely generated torsion {lean}`O⟦X⟧`-modules, $`\mu(N) = \mu(M) + \mu(P)`. -/
 theorem muInvariant_eq_add_of_exact [Module.Finite O⟦X⟧ N] (hN : Module.IsTorsion O⟦X⟧ N)
     {f : M →ₗ[O⟦X⟧] N} {g : N →ₗ[O⟦X⟧] P} (hfg : Function.Exact f g) (hf : Function.Injective f)
     (hg : Function.Surjective g) : muInvariant O N = muInvariant O M + muInvariant O P := by
@@ -196,24 +204,24 @@ theorem muInvariant_eq_add_of_exact [Module.Finite O⟦X⟧ N] (hN : Module.IsTo
     muInvariant_eq_charDivisor (hN.of_surjective hg),
     charDivisor_eq_add_of_exact hN hfg hf hg, add_apply]
 
-/-- The `μ`-invariant of a product of two finitely generated modules is the sum of their
-`μ`-invariants. -/
+/-- The $`\mu`-invariant of a product of two finitely generated modules is the sum of their
+$`\mu`-invariants. -/
 @[simp]
 theorem muInvariant_prod [Module.Finite O⟦X⟧ M] [Module.Finite O⟦X⟧ N] :
     muInvariant O (M × N) = muInvariant O M + muInvariant O N := by
   rw [muInvariant_def, charDivisor_torsion_prod, add_apply, muInvariant_def,
     muInvariant_def]
 
-/-- The `μ`-invariant of a finite product of finitely generated modules is the sum of their
-`μ`-invariants. -/
+/-- The $`\mu`-invariant of a finite product of finitely generated modules is the sum of their
+$`\mu`-invariants. -/
 @[simp]
 theorem muInvariant_pi {ι : Type*} [Fintype ι] (M : ι → Type u) [∀ i, AddCommGroup (M i)]
     [∀ i, Module O⟦X⟧ (M i)] [∀ i, Module.Finite O⟦X⟧ (M i)] :
     muInvariant O (∀ i, M i) = ∑ i, muInvariant O (M i) := by
   simp only [muInvariant_def, charDivisor_torsion_pi, sum_apply]
 
-/-- **The `μ`-invariant of a vertical factor.** For a uniformiser `ϖ` of `O`,
-`μ(O⟦X⟧ ⧸ (ϖ ^ m)) = m`. -/
+/-- *The $`\mu`-invariant of a vertical factor.* For a uniformiser {lean}`ϖ` of {lean}`O`,
+$`\mu(O[[X]] / (\varpi^m)) = m`. -/
 theorem muInvariant_quotient_span_C_pow {ϖ : O} (hϖ : Irreducible ϖ) (m : ℕ) :
     muInvariant O (O⟦X⟧ ⧸ Ideal.span {C (ϖ ^ m)}) = m := by
   have hϖ' : Prime (C ϖ : O⟦X⟧) := prime_C_iff.mpr hϖ.prime
@@ -227,15 +235,17 @@ theorem muInvariant_quotient_span_C_pow {ϖ : O} (hϖ : Irreducible ϖ) (m : ℕ
     PrimeSpectrum.ext (verticalPrime_asIdeal_eq_span hϖ)
   rw [this, smul_apply, Finsupp.single_eq_same, smul_eq_mul, mul_one]
 
-/-- The `μ`-invariant of `O⟦X⟧ ⧸ I` vanishes when `I` is not contained in the vertical prime. -/
+/-- The $`\mu`-invariant of {lean}`O⟦X⟧ ⧸ I` vanishes when {lean}`I` is not contained in the
+vertical prime. -/
 theorem muInvariant_quotient_eq_zero {I : Ideal O⟦X⟧} (hI : ¬I ≤ (verticalPrime O).asIdeal) :
     muInvariant O (O⟦X⟧ ⧸ I) = 0 :=
   muInvariant_eq_zero_of_notMem_support (by
     rwa [Module.mem_support_iff_of_finite, Ideal.annihilator_quotient])
 
-/-- **The `μ`-invariant of an elementary module.** Let `ϖ` be a uniformiser of `O` and let the
-`Fⱼ` be monic. The `μ`-invariant of `O⟦X⟧ʳ × ∏ᵢ O⟦X⟧ ⧸ (ϖ ^ mᵢ) × ∏ⱼ O⟦X⟧ ⧸ (Fⱼ ^ nⱼ)` is
-`Σ mᵢ`. -/
+/-- *The $`\mu`-invariant of an elementary module.* Let {lean}`ϖ` be a uniformiser of {lean}`O` and
+let the $`F_j` be monic. The $`\mu`-invariant of
+$`O[[X]]^r \times \prod_i O[[X]] / (\varpi^{m_i}) \times \prod_j O[[X]] / (F_j^{n_j})` is
+$`\Sigma m_i`. -/
 theorem muInvariant_elementary {ϖ : O} (hϖ : Irreducible ϖ) (r : ℕ) {a b : ℕ} (m : Fin a → ℕ)
     {F : Fin b → O[X]} (hF : ∀ j, (F j).Monic) (n : Fin b → ℕ) :
     muInvariant O (Elementary O ϖ r m F n) = ∑ i, m i := by
@@ -247,10 +257,11 @@ theorem muInvariant_elementary {ϖ : O} (hϖ : Irreducible ϖ) (r : ℕ) {a b : 
   simp only [muInvariant_quotient_span_C_pow hϖ, muInvariant_quotient_eq_zero (hFn _),
     Finset.sum_const_zero, zero_add, add_zero]
 
-/-- **The `μ`-invariant from an elementary module.** If a module `M` over `O⟦X⟧` is
-pseudo-isomorphic to an elementary module `O⟦X⟧ʳ × ∏ᵢ O⟦X⟧ ⧸ (ϖ ^ mᵢ) × ∏ⱼ O⟦X⟧ ⧸ (Fⱼ ^ nⱼ)` with
-monic `Fⱼ`, then `μ(M) = Σ mᵢ`. In particular `Σ mᵢ` does not depend on the elementary module
-chosen in the structure theorem `exists_isPseudoIsomorphism_elementary`. -/
+/-- *The $`\mu`-invariant from an elementary module.* If a module {lean}`M` over {lean}`O⟦X⟧` is
+pseudo-isomorphic to an elementary module
+$`O[[X]]^r \times \prod_i O[[X]] / (\varpi^{m_i}) \times \prod_j O[[X]] / (F_j^{n_j})` with monic
+$`F_j`, then $`\mu(M) = \Sigma m_i`. In particular $`\Sigma m_i` does not depend on the elementary
+module chosen in the structure theorem {name}`exists_isPseudoIsomorphism_elementary`. -/
 theorem IsPseudoIsomorphism.muInvariant_eq_sum {ϖ : O} (hϖ : Irreducible ϖ) {r a b : ℕ}
     {m : Fin a → ℕ} {F : Fin b → O[X]} {n : Fin b → ℕ} (hF : ∀ j, (F j).Monic)
     {f : M →ₗ[O⟦X⟧] Elementary O ϖ r m F n} (hf : IsPseudoIsomorphism f) :

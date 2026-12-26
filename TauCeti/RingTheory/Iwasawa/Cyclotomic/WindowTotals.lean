@@ -11,13 +11,16 @@ public import Mathlib.Basic.Real.ENatENNReal
 public import Mathlib.Order.Interval.Finset.Nat
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Summing twisted lengths on cyclotomic windows
 
-In a power window selected at a large cutoff `X`, the regular contributions to the
+In a power window selected at a large cutoff $`X`, the regular contributions to the
 pointwise length bound are logarithmic in the running scale. The torsion term can depend on a
-field whose log discriminant grows with `X`. The lower end of the window converts that growth
+field whose log discriminant grows with $`X`. The lower end of the window converts that growth
 into a power of the running scale, leaving a strict gap in the exponent even after summing over
 all twists. The argument bounds extended lengths directly, without assuming finiteness.
 
@@ -32,14 +35,14 @@ open scoped BigOperators ENNReal NNReal
 
 namespace TauCeti.Iwasawa
 
-/-- Window totals for an abstract length function. Let `0 < δ` and `0 < J`. For all
-sufficiently large `X`, every `x ≥ X ^ (1 / J)`, every `t : ℕ` with `t ≤ x ^ κ`, every
-`b ≤ D * X ^ (δ / (4 * J))` and every `L : ℕ → ℕ∞` with
-`L e ≤ R * log x + 2 * exp (b * x ^ (δ / 2))` for `0 < e < t`, the extended sum
-`∑ e ∈ Finset.Ioo 0 t, L e` is at most `exp (x ^ δ)`. The threshold for `X` depends only on
-`δ`, `J`, `κ`, `R` and `D`.
+/-- Window totals for an abstract length function. Let $`0 < \delta` and $`0 < J`. For all
+sufficiently large $`X`, every $`x \ge X^{1 / J}`, every $`t : \mathbb{N}` with $`t \le x^{\kappa}`,
+every $`b \le D \cdot X^{\delta / (4 \cdot J)}` and every $`L` of type {lean}`ℕ → ℕ∞` with
+$`L(e) \le R \cdot \log x + 2 \cdot \exp(b \cdot x^{\delta / 2})` for $`0 < e < t`, the extended sum
+$`\sum_{0 < e < t} L(e)` is at most $`\exp (x^{\delta})`. The threshold for $`X` depends only on
+{lean}`δ`, {lean}`J`, {lean}`κ`, {lean}`R` and {lean}`D`.
 
-In the intended application `L e` is the length of the `e`-th cyclotomic twist and `b` is
+In the intended application $`L(e)` is the length of the $`e`-th cyclotomic twist and $`b` is
 the torsion coefficient; the statement itself does not refer to any field. -/
 theorem eventually_sum_le_exp_rpow {δ J : ℝ} (hδ : 0 < δ) (hJ : 0 < J)
     (κ : ℝ) (R D : ℝ≥0) :
@@ -75,14 +78,15 @@ theorem eventually_sum_le_exp_rpow {δ J : ℝ} (hδ : 0 < δ) (hJ : 0 < J)
     _ ≤ ENNReal.ofReal (exp (x ^ δ)) := ENNReal.ofReal_le_ofReal
       ((mul_le_mul_of_nonneg_right ht hB).trans (hx₀ x (hXlarge.trans hx)))
 
-/-- Window totals on a dyadic layer. Let `0 < δ` and `0 < J`. For all sufficiently large `X`,
-every `x ≥ X ^ (1 / J)`, all `n m t : ℕ` with `2 ^ n ≤ x ^ α`, `m ≤ n + k` and `t ≤ x ^ κ`,
-every `b ≤ D * X ^ (δ / (4 * J))` and every `L : ℕ → ℕ∞` with
-`L e ≤ 1 + r * (max m j + c + κ * logb p X) + 2 * exp (b * x ^ (δ / 2))` for `0 < e < t`,
-the extended sum `∑ e ∈ Finset.Ioo 0 t, L e` is at most `exp (x ^ δ)`.
+/-- Window totals on a dyadic layer. Let $`0 < \delta` and $`0 < J`. For all sufficiently large
+$`X`, every $`x \ge X^{1 / J}`, all $`n m t : \mathbb{N}` with $`2^n \le x^{\alpha}`, $`m \le n + k`
+and $`t \le x^{\kappa}`, every $`b \le D \cdot X^{\delta / (4 \cdot J)}` and every $`L` of type
+{lean}`ℕ → ℕ∞` with
+$`L(e) \le 1 + r \cdot (\max(m, j) + c + \kappa \cdot \operatorname{logb}(p, X)) + 2 \cdot \exp(b \cdot x^{\delta / 2})`
+for $`0 < e < t`, the extended sum $`\sum_{0 < e < t} L(e)` is at most $`\exp (x^{\delta})`.
 
-Here `p` is the base of the logarithm in the twist-cutoff term `κ * logb p X`, and the
-summand `1` accounts for the length lost on restricting to an extension of degree two. -/
+Here {lean}`p` is the base of the logarithm in the twist-cutoff term {forward_lean}`κ * logb p X`,
+and the summand $`1` accounts for the length lost on restricting to an extension of degree two. -/
 theorem eventually_sum_le_exp_rpow_of_layer {δ J : ℝ} (hδ : 0 < δ) (hJ : 0 < J)
     (α κ p : ℝ) (r j c k : ℕ) (D : ℝ≥0) :
     ∀ᶠ X : ℝ in atTop, ∀ x ≥ X ^ (1 / J),

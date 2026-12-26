@@ -9,30 +9,33 @@ public import Mathlib.Algebra.Polynomial.Degree.Defs
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import Mathlib.Algebra.Polynomial.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial evaluation over local rings with large residue field
 
-Over a local ring `R`, any finite family of polynomials in `R[X]` with nonzero reductions modulo
+Over a local ring $`R`, any finite family of polynomials in $`R[X]` with nonzero reductions modulo
 the maximal ideal whose total degree is strictly less than the cardinality of the residue field
-simultaneously evaluates to units at some element of `R`. In particular, this holds for every
+simultaneously evaluates to units at some element of $`R`. In particular, this holds for every
 finite family when the residue field is infinite.
 
 ## Main results
 
-* `Polynomial.exists_forall_isUnit_eval_of_sum_map_residue_natDegree_lt`: simultaneous unit
+* {forward}`Polynomial.exists_forall_isUnit_eval_of_sum_map_residue_natDegree_lt`: simultaneous unit
   evaluation when the sum of the degrees of the reductions is strictly less than
-  `ENat.card (ResidueField R)`.
-* `Polynomial.exists_forall_isUnit_eval`: the infinite-residue-field corollary.
+  {name}`ENat.card` of {name}`IsLocalRing.ResidueField` $`R`.
+* {forward}`Polynomial.exists_forall_isUnit_eval`: the infinite-residue-field corollary.
 -/
 
 public section
 
 namespace Polynomial
 
-/-- Over a local ring `R`, finitely many polynomials with nonzero reductions modulo the maximal
-ideal whose total degree is strictly less than `ENat.card (ResidueField R)` simultaneously
-evaluate to units at some ring element. -/
+/-- Over a local ring {lean}`R`, finitely many polynomials with nonzero reductions modulo the
+maximal ideal whose total degree is strictly less than {name}`ENat.card` of
+{name}`IsLocalRing.ResidueField` $`R` simultaneously evaluate to units at some ring element. -/
 theorem exists_forall_isUnit_eval_of_sum_map_residue_natDegree_lt {R ι : Type*}
     [CommRing R] [IsLocalRing R]
     (s : Finset ι) (f : ι → R[X])

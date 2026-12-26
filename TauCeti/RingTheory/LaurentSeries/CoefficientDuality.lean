@@ -9,42 +9,46 @@ public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 public import Mathlib.LinearAlgebra.Quotient.Bilinear
 public import TauCeti.RingTheory.LaurentSeries.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residue duality for Laurent series
 
-For Laurent series over a commutative ring `R`, this file studies the symmetric bilinear form
+For Laurent series over a commutative ring $`R`, this file studies the symmetric bilinear form
 
-`(f, g) ↦ Res(f g dX) = (f * g).coeff (-1)`,
+$`(f, g) \mapsto \operatorname{Res}(f g \, dX)`, the coefficient of $`X^{-1}` in $`f \cdot g`,
 
-the residue analogue of the trace form `Algebra.traceForm`, and its interaction with the lattices
-`U_a = Xᵃ R⟦X⟧` of `TauCeti.LaurentSeries.lattice`.
+the residue analogue of the trace form {name}`Algebra.traceForm`, and its interaction with the
+lattices $`U_a = X^a R[[X]]` of {name}`TauCeti.LaurentSeries.lattice`.
 
-The form is nondegenerate, since pairing with the monomial `X⁻¹⁻ⁿ` reads off the coefficient of
-`Xⁿ`. The orthogonal complement of `U_a` is exactly `U_{-a}`: the product of a series in `U_a`
-and a series in `U_{-a}` has no negative exponents, and the monomials `Xᵏ`, `k ≥ a`, detect every
-coefficient below `-a`. Consequently the form descends to a pairing
-`U_a / U_b × U_{-b} / U_{-a} → R`, which is perfect over every commutative ring. We use the
-coefficient identification `TauCeti.LaurentSeries.latticeQuotientEquiv` from
-`TauCeti.RingTheory.LaurentSeries.Lattice`. In these coordinates the pairing matches the
-coefficient of `Xⁿ` with that of `X⁻¹⁻ⁿ`. This finite-level duality is the input for describing
-continuous linear functionals on a Laurent-series field, which vanish on some `U_a`, through
-the residue form.
+The form is nondegenerate, since pairing with the monomial $`X^{-1-n}` reads off the coefficient of
+$`X^n`. The orthogonal complement of $`U_a` is exactly $`U_{-a}`: the product of a series in $`U_a`
+and a series in $`U_{-a}` has no negative exponents, and the monomials $`X^k`, $`k \ge a`, detect
+every coefficient below $`-a`. Consequently the form descends to a pairing
+$`U_a / U_b \times U_{-b} / U_{-a} \to R`, which is perfect over every commutative ring. We use the
+coefficient identification {name}`TauCeti.LaurentSeries.latticeQuotientEquiv` from
+{module}`TauCeti.RingTheory.LaurentSeries.Lattice`. In these coordinates the pairing matches the
+coefficient of $`X^n` with that of $`X^{-1-n}`. This finite-level duality is the input for
+describing continuous linear functionals on a Laurent-series field, which vanish on some $`U_a`,
+through the residue form.
 
 ## Main definitions
 
-* `TauCeti.LaurentSeries.residueForm R`: the bilinear form `Res(f g dX)`.
-* `TauCeti.LaurentSeries.residueFormQuotientPairing R a b`: the induced pairing
-  `U_a / U_b × U_{-b} / U_{-a} → R`.
+* {forward}`TauCeti.LaurentSeries.residueForm` applied to $`R`: the bilinear form
+  $`\operatorname{Res}(f g \, dX)`.
+* {forward}`TauCeti.LaurentSeries.residueFormQuotientPairing` applied to $`R`, $`a` and $`b`: the
+  induced pairing $`U_a / U_b \times U_{-b} / U_{-a} \to R`.
 
 ## Main results
 
-* `TauCeti.LaurentSeries.residueForm_nondegenerate`: the residue form is nondegenerate.
-* `TauCeti.LaurentSeries.residueForm_orthogonal_lattice`: the orthogonal complement of `U_a` is
-  `U_{-a}`.
-* `TauCeti.LaurentSeries.residueFormQuotientPairing_nondegenerate`: the induced pairing is
+* {forward}`TauCeti.LaurentSeries.residueForm_nondegenerate`: the residue form is nondegenerate.
+* {forward}`TauCeti.LaurentSeries.residueForm_orthogonal_lattice`: the orthogonal complement of
+  $`U_a` is $`U_{-a}`.
+* {forward}`TauCeti.LaurentSeries.residueFormQuotientPairing_nondegenerate`: the induced pairing is
   nondegenerate.
-* `TauCeti.LaurentSeries.residueFormQuotientPairing.instIsPerfPair`: the induced pairing is
+* {forward}`TauCeti.LaurentSeries.residueFormQuotientPairing.instIsPerfPair`: the induced pairing is
   perfect.
 -/
 
@@ -59,7 +63,8 @@ section Form
 
 variable (R : Type*) [CommSemiring R]
 
-/-- The residue form `(f, g) ↦ Res(f g dX)`, the coefficient of `X⁻¹` in `f * g`. -/
+/-- The residue form $`(f, g) \mapsto \operatorname{Res}(f g \, dX)`, the coefficient of $`X^{-1}`
+in $`f \cdot g`. -/
 noncomputable def residueForm : LinearMap.BilinForm R R⸨X⸩ :=
   LinearMap.mk₂ R (fun f g ↦ (f * g).coeff (-1))
     (fun f₁ f₂ g ↦ by rw [add_mul, coeff_add])
@@ -69,7 +74,7 @@ noncomputable def residueForm : LinearMap.BilinForm R R⸨X⸩ :=
 
 variable {R}
 
-/-- The residue form evaluates as the coefficient of `X⁻¹` in the product. -/
+/-- The residue form evaluates as the coefficient of $`X^{-1}` in the product. -/
 @[simp]
 theorem residueForm_apply (f g : R⸨X⸩) : residueForm R f g = (f * g).coeff (-1) := (rfl)
 
@@ -77,12 +82,12 @@ theorem residueForm_apply (f g : R⸨X⸩) : residueForm R f g = (f * g).coeff (
 theorem residueForm_isSymm : (residueForm R).IsSymm :=
   ⟨fun f g ↦ by rw [residueForm_apply, residueForm_apply, mul_comm]⟩
 
-/-- Pairing with the monomial `r Xⁿ` reads off the coefficient of `X⁻¹⁻ⁿ`. -/
+/-- Pairing with the monomial $`r X^n` reads off the coefficient of $`X^{-1-n}`. -/
 theorem residueForm_single_right (f : R⸨X⸩) (n : ℤ) (r : R) :
     residueForm R f (single n r) = f.coeff (-1 - n) * r := by
   simpa using coeff_mul_single_add (r := r) (x := f) (a := -1 - n) (b := n)
 
-/-- Pairing the monomial `r Xⁿ` with `f` reads off the coefficient of `X⁻¹⁻ⁿ`. -/
+/-- Pairing the monomial $`r X^n` with {lean}`f` reads off the coefficient of $`X^{-1-n}`. -/
 theorem residueForm_single_left (n : ℤ) (r : R) (f : R⸨X⸩) :
     residueForm R (single n r) f = r * f.coeff (-1 - n) := by
   simpa using coeff_single_mul_add (r := r) (x := f) (a := -1 - n) (b := n)
@@ -95,12 +100,12 @@ theorem residueForm_nondegenerate : (residueForm R).Nondegenerate := by
     rwa [residueForm_single_right, sub_sub_cancel, mul_one] at this
   exact ⟨hleft, fun g hg ↦ hleft g fun f ↦ by rw [residueForm_isSymm.eq, hg]⟩
 
-/-- Series in `U_a` and `U_b` with `0 ≤ a + b` have zero residue pairing. -/
+/-- Series in $`U_a` and $`U_b` with $`0 \le a + b` have zero residue pairing. -/
 theorem residueForm_eq_zero_of_mem_lattice {a b : ℤ} {f g : R⸨X⸩} (hf : f ∈ lattice R R a)
     (hg : g ∈ lattice R R b) (hab : 0 ≤ a + b) : residueForm R f g = 0 :=
   coeff_eq_zero_of_mem_lattice (mul_mem_lattice hf hg) (by omega)
 
-/-- The orthogonal complement of the lattice `U_a` for the residue form is `U_{-a}`. -/
+/-- The orthogonal complement of the lattice $`U_a` for the residue form is $`U_{-a}`. -/
 theorem residueForm_orthogonal_lattice (a : ℤ) :
     (residueForm R).orthogonal (lattice R R a) = lattice R R (-a) := by
   ext g
@@ -116,8 +121,8 @@ section Pairing
 
 variable (R : Type*) [CommRing R]
 
-/-- The residue form descends to a pairing `U_a / U_b × U_{-b} / U_{-a} → R`: series in `U_a` and
-`U_{-a}`, or in `U_b` and `U_{-b}`, have zero residue pairing. -/
+/-- The residue form descends to a pairing $`U_a / U_b \times U_{-b} / U_{-a} \to R`: series in
+$`U_a` and $`U_{-a}`, or in $`U_b` and $`U_{-b}`, have zero residue pairing. -/
 noncomputable def residueFormQuotientPairing (a b : ℤ) :
     latticeQuotient R R a b →ₗ[R]
       latticeQuotient R R (-b) (-a) →ₗ[R] R :=
@@ -135,8 +140,8 @@ theorem residueFormQuotientPairing_mk_mk (a b : ℤ) (f : lattice R R a) (g : la
   rw [residueFormQuotientPairing, LinearMap.liftQ₂_mk, LinearMap.compl₁₂_apply,
     Submodule.subtype_apply, Submodule.subtype_apply]
 
-/-- The pairing `U_a / U_b × U_{-b} / U_{-a} → R` induced by the residue form is nondegenerate on
-both sides. -/
+/-- The pairing $`U_a / U_b \times U_{-b} / U_{-a} \to R` induced by the residue form is
+nondegenerate on both sides. -/
 theorem residueFormQuotientPairing_nondegenerate (a b : ℤ) :
     (residueFormQuotientPairing R a b).Nondegenerate := by
   constructor
@@ -163,9 +168,9 @@ private theorem residueForm_sum_single_right (a b j : ℤ) (c : Finset.Ico a b �
     coeff_single_same]
   exact fun h ↦ hk (Subtype.ext h.symm)
 
-/-- The residue form induces a perfect pairing between the finite free quotients `U_a / U_b` and
-`U_{-b} / U_{-a}`: every functional `φ` on `U_{-b} / U_{-a}` is the residue pairing with the
-class of `∑ₖ φ(X⁻¹⁻ᵏ) Xᵏ`, the sum over `a ≤ k < b`. -/
+/-- The residue form induces a perfect pairing between the finite free quotients $`U_a / U_b` and
+$`U_{-b} / U_{-a}`: every functional $`\varphi` on $`U_{-b} / U_{-a}` is the residue pairing with
+the class of $`\sum_k \varphi(X^{-1-k}) X^k`, the sum over $`a \le k < b`. -/
 instance residueFormQuotientPairing.instIsPerfPair (a b : ℤ) :
     (residueFormQuotientPairing R a b).IsPerfPair := by
   refine .of_bijective _ ⟨LinearMap.ker_eq_bot.mp (LinearMap.separatingLeft_iff_ker_eq_bot.mp

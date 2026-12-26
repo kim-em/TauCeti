@@ -9,28 +9,33 @@ public import Mathlib.LinearAlgebra.ExteriorPower.Basis
 public import TauCeti.Data.Set.PowersetCard
 public import TauCeti.RingTheory.KoszulComplex.Basic
 import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Koszul differential in a basis
 
-Let `M` be a free module with basis `(bᵢ)` and let `φ : M → R` be a linear functional. In the
-exterior-power basis, the contraction by the coordinate `bᵢ*` deletes the index `i`, so the Koszul
-differential of `φ` is `d(z) = ∑ᵢ φ(bᵢ) ιᵢ(z)` with `ιᵢ` the contraction by `bᵢ*`. The family of
-all contractions `z ↦ (ιᵢ(z))ᵢ` is the linearized Koszul differential `⋀ⁿ⁺¹ M → ⋀ⁿ M ⊗ M`, and it
-is split injective coordinatewise: the coordinate of `z` at an index set `s ∋ i` is, up to sign,
-the coordinate of `ιᵢ(z)` at `s \ {i}`. Hence for every ideal `I`, an element `z` of positive
-degree lies in `I • ⋀ M` exactly when all its contractions `ιᵢ(z)` do.
+Let $`M` be a free module with basis $`(b_i)` and let $`\varphi : M \to R` be a linear functional.
+In the exterior-power basis, the contraction by the coordinate $`b_i^*` deletes the index $`i`, so
+the Koszul differential of $`\varphi` is $`d(z) = \sum_i \varphi(b_i) \iota_i(z)` with $`\iota_i`
+the contraction by $`b_i^*`. The family of all contractions $`z \mapsto (\iota_i(z))_i` is the
+linearized Koszul differential $`\bigwedge^{n+1} M \to \bigwedge^n M \otimes M`, and it is split
+injective coordinatewise: the coordinate of $`z` at an index set $`s \ni i` is, up to sign, the
+coordinate of $`\iota_i(z)` at $`s \setminus \{i\}`. Hence for every ideal $`I`, an element $`z` of
+positive degree lies in $`I \bullet \bigwedge M` exactly when all its contractions $`\iota_i(z)` do.
 
 ## Main results
 
-* `Module.Basis.koszulDifferential_eq_sum`: the Koszul differential of `φ` is `∑ᵢ φ(bᵢ) ιᵢ`.
-* `Module.Basis.koszulDifferential_coord_exteriorPower_basis_of_mem` and
-  `Module.Basis.koszulDifferential_coord_exteriorPower_basis_of_notMem`: contraction by a
+* {forward}`Module.Basis.koszulDifferential_eq_sum`: the Koszul differential of $`\varphi` is
+  $`\sum_i \varphi(b_i) \iota_i`.
+* {forward}`Module.Basis.koszulDifferential_coord_exteriorPower_basis_of_mem` and
+  {forward}`Module.Basis.koszulDifferential_coord_exteriorPower_basis_of_notMem`: contraction by a
   coordinate on the exterior-power basis.
-* `Module.Basis.exteriorPower_basis_repr_koszulDifferential_coord`: the coordinates of a
+* {forward}`Module.Basis.exteriorPower_basis_repr_koszulDifferential_coord`: the coordinates of a
   contraction.
-* `Module.Basis.mem_smul_top_iff_forall_koszulDifferential_coord_mem`: an element of positive
-  degree lies in `I • ⋀ M` exactly when all its coordinate contractions do.
+* {forward}`Module.Basis.mem_smul_top_iff_forall_koszulDifferential_coord_mem`: an element of
+  positive degree lies in $`I \bullet \bigwedge M` exactly when all its coordinate contractions do.
 
 ## References
 
@@ -49,8 +54,8 @@ namespace Module.Basis
 
 variable {R : Type u} [CommRing R] {M : Type v} [AddCommGroup M] [Module R M] {ι : Type*}
 
-/-- The Koszul differential of `φ` is the combination of the contractions by the coordinates of a
-finite basis, with coefficients `φ(bᵢ)`: `d(z) = ∑ᵢ φ(bᵢ) ιᵢ(z)`. -/
+/-- The Koszul differential of {lean}`φ` is the combination of the contractions by the coordinates
+of a finite basis, with coefficients $`\varphi(b_i)`: $`d(z) = \sum_i \varphi(b_i) \iota_i(z)`. -/
 theorem koszulDifferential_eq_sum [Fintype ι] (b : Module.Basis ι R M) (φ : Module.Dual R M)
     (n : ℕ) (z : ⋀[R]^(n + 1) M) :
     koszulDifferential φ n z = ∑ i, φ (b i) • koszulDifferential (b.coord i) n z := by
@@ -65,8 +70,8 @@ section Basis
 
 variable [LinearOrder ι] (b : Module.Basis ι R M) {n : ℕ}
 
-/-- Contraction by the coordinate `bᵢ*` erases `i` from an exterior-basis vector whose index set
-contains it, with the shuffle sign that moves `i` to the front. -/
+/-- Contraction by the coordinate $`b_i^*` erases {lean}`i` from an exterior-basis vector whose
+index set contains it, with the shuffle sign that moves {lean}`i` to the front. -/
 theorem koszulDifferential_coord_exteriorPower_basis_of_mem {i : ι}
     {s : Set.powersetCard ι (n + 1)} (h : i ∈ s.val) :
     koszulDifferential (b.coord i) n (b.exteriorPower (n + 1) s) =
@@ -78,8 +83,8 @@ theorem koszulDifferential_coord_exteriorPower_basis_of_mem {i : ι}
   simp only [h, ↓reduceIte, Submodule.coe_smul_of_tower]
   rw [← _root_.ExteriorAlgebra.basis_eq_coe_basis, Set.powersetCard.val_eraseOfMem]
 
-/-- Contraction by the coordinate `bᵢ*` kills an exterior-basis vector whose index set does not
-contain `i`. -/
+/-- Contraction by the coordinate $`b_i^*` kills an exterior-basis vector whose index set does not
+contain {lean}`i`. -/
 theorem koszulDifferential_coord_exteriorPower_basis_of_notMem {i : ι}
     {s : Set.powersetCard ι (n + 1)} (h : i ∉ s.val) :
     koszulDifferential (b.coord i) n (b.exteriorPower (n + 1) s) = 0 := by
@@ -88,8 +93,9 @@ theorem koszulDifferential_coord_exteriorPower_basis_of_notMem {i : ι}
     ExteriorAlgebra.contractLeft_coord_basis]
   simp [h]
 
-/-- The coordinates of a contraction: for `i ∈ s`, the coordinate of `ιᵢ(z)` at `s \ {i}` is the
-coordinate of `z` at `s`, up to the shuffle sign moving `i` to the front of `s`. -/
+/-- The coordinates of a contraction: for $`i \in s`, the coordinate of $`\iota_i(z)` at
+$`s \setminus \{i\}` is the coordinate of {lean}`z` at {lean}`s`, up to the shuffle sign moving
+{lean}`i` to the front of {lean}`s`. -/
 theorem exteriorPower_basis_repr_koszulDifferential_coord (z : ⋀[R]^(n + 1) M)
     {i : ι} {s : Set.powersetCard ι (n + 1)} (h : i ∈ s.val) :
     (b.exteriorPower n).repr (koszulDifferential (b.coord i) n z)
@@ -121,9 +127,9 @@ theorem exteriorPower_basis_repr_koszulDifferential_coord (z : ⋀[R]^(n + 1) M)
 
 end Basis
 
-/-- **The linearized Koszul differential is injective modulo every ideal.** For a module with a
-basis `(bᵢ)`, an element `z` of positive exterior degree lies in `I • ⋀ M` exactly when its
-contractions by all coordinates `bᵢ*` do. -/
+/-- *The linearized Koszul differential is injective modulo every ideal.* For a module with a basis
+$`(b_i)`, an element {lean}`z` of positive exterior degree lies in $`I \bullet \bigwedge M` exactly
+when its contractions by all coordinates $`b_i^*` do. -/
 theorem mem_smul_top_iff_forall_koszulDifferential_coord_mem (b : Module.Basis ι R M)
     (I : Ideal R) {n : ℕ} (z : ⋀[R]^(n + 1) M) :
     z ∈ I • (⊤ : Submodule R (⋀[R]^(n + 1) M)) ↔

@@ -7,37 +7,42 @@ module
 
 public import TauCeti.RingTheory.MilnorK.Transfer.BaseChange
 import TauCeti.RingTheory.AdjoinRoot.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The transfer restricted to a splitting field
 
-Let `π` be a monic irreducible polynomial over a field `F`, and `L / F` a field extension over
-which `π` splits, for instance a normal extension containing a root of `π`. The base change
-formula (`TauCeti.MilnorK.degreeMap_algebraMap_ratFuncPlaceTransfer`) expresses the image in
-`K_nᴹ(L)` of the transfer `N_π : K_nᴹ(F[t]/(π)) → K_nᴹ(F)` as a sum over the monic irreducible
-factors of `π` over `L`. These factors are the `t - c` for the roots `c` of `π` in `L`, and the
-roots correspond to the `F`-algebra maps `τ : F[t]/(π) → L`, by `c = τ(t)`. The transfer at a
-place of degree one is the identity, read through the isomorphism of its residue field with the
-base (`TauCeti.MilnorK.ratFuncPlaceTransfer_eq_degreeMap_algHom`, in
-`TauCeti.RingTheory.MilnorK.Transfer`). So
+Let $`\pi` be a monic irreducible polynomial over a field $`F`, and $`L / F` a field extension over
+which $`\pi` splits, for instance a normal extension containing a root of $`\pi`. The base change
+formula ({name}`TauCeti.MilnorK.degreeMap_algebraMap_ratFuncPlaceTransfer`) expresses the image in
+$`K_n^M(L)` of the transfer $`N_{\pi} : K_n^M(F[t]/(\pi)) \to K_n^M(F)` as a sum over the monic
+irreducible factors of $`\pi` over $`L`. These factors are the $`t - c` for the roots $`c` of $`\pi`
+in $`L`, and the roots correspond to the $`F`-algebra maps $`\tau : F[t]/(\pi) \to L`, by
+$`c = \tau(t)`. The transfer at a place of degree one is the identity, read through the isomorphism
+of its residue field with the base
+({name}`TauCeti.MilnorK.ratFuncPlaceTransfer_eq_degreeMap_algHom`, in
+{module}`TauCeti.RingTheory.MilnorK.Transfer`). So
 
-`res_{L/F} ∘ N_π = Σ_τ m_τ · τ_*`,
+$`\operatorname{res}_{L/F} \circ N_{\pi} = \sum_{\tau} m_{\tau} \cdot \tau_*`,
 
-the sum over the `F`-algebra maps `τ : F[t]/(π) → L`, where `m_τ` is the multiplicity of the root
-`τ(t)` of `π` (`TauCeti.MilnorK.degreeMap_algebraMap_ratFuncPlaceTransfer_of_splits`). For a
-separable `π` every `m_τ` is one, and for a purely inseparable `F[t]/(π)` there is a single `τ`,
-with `m_τ = deg π`. This identity is the input, in Weibel's proof that the simple transfer of a
-normal extension of prime degree does not depend on the generator, for the fact that the
-difference of two such transfers vanishes in `K_*ᴹ(L)`.
+the sum over the $`F`-algebra maps $`\tau : F[t]/(\pi) \to L`, where $`m_{\tau}` is the multiplicity
+of the root $`\tau(t)` of $`\pi`
+({forward}`TauCeti.MilnorK.degreeMap_algebraMap_ratFuncPlaceTransfer_of_splits`). For a separable
+$`\pi` every $`m_{\tau}` is one, and for a purely inseparable $`F[t]/(\pi)` there is a single
+$`\tau`, with $`m_{\tau} = \deg \pi`. This identity is the input, in Weibel's proof that the simple
+transfer of a normal extension of prime degree does not depend on the generator, for the fact that
+the difference of two such transfers vanishes in $`K_*^M(L)`.
 
 ## Main results
 
-* `TauCeti.MilnorK.degreeMap_algebraMap_ratFuncPlaceTransfer_of_splits`: if `π` splits over `L`,
-  then `res_{L/F} ∘ N_π = Σ_τ m_τ · τ_*`.
+* {forward}`TauCeti.MilnorK.degreeMap_algebraMap_ratFuncPlaceTransfer_of_splits`: if $`\pi` splits
+  over $`L`, then $`\operatorname{res}_{L/F} \circ N_{\pi} = \sum_{\tau} m_{\tau} \cdot \tau_*`.
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
   Mathematics 145 (2013), Exercise III.7.7 and the proof of Lemma III.7.6.2.
 -/
 
@@ -55,8 +60,9 @@ section Splits
 
 variable {L : Type*} [Field L] [Algebra F L]
 
-/-- The transfer at the place `t - c` of `L(t)`, a factor of `π` with `c = τ(t)`, applied to the
-image of a class of `F[t]/(π)`, is the map induced by `τ : F[t]/(π) → L`. -/
+/-- The transfer at the place $`t - c` of $`L(t)`, a factor of {lean}`π` with $`c = \tau(t)`,
+applied to the image of a class of $`F[t]/(\pi)`, is the map induced by $`\tau : F[t]/(\pi) \to L`.
+-/
 private theorem ratFuncPlaceTransfer_X_sub_C {π : F[X]} (τ : (F[X] ⧸ Ideal.span {π}) →ₐ[F] L)
     {c : L} (hτ : τ (Ideal.Quotient.mk (Ideal.span {π}) X) = c)
     (h : X - C c ∣ π.map (algebraMap F L)) {n : ℕ} (x : degree (F[X] ⧸ Ideal.span {π}) n) :
@@ -70,10 +76,11 @@ private theorem ratFuncPlaceTransfer_X_sub_C {π : F[X]} (τ : (F[X] ⧸ Ideal.s
   -- Both ring maps `F[t]/(π) → L` are `F`-linear and send `t` to `c`.
   rw [degreeMap_degreeMap, quotientSpanAlgHomEquiv_symm_comp_quotientMap h ⟨c, hc⟩ τ τ.commutes hτ]
 
-/-- **The transfer restricted to a splitting field.** Let `π` be a monic irreducible polynomial
-over `F` that splits over `L`. For `x ∈ K_nᴹ(F[t]/(π))`, the image of `N_π(x)` in `K_nᴹ(L)` is
-`Σ_τ m_τ τ_*(x)`, the sum over the `F`-algebra maps `τ : F[t]/(π) → L`, where `m_τ` is the
-multiplicity of `τ(t)` as a root of `π`. -/
+/-- *The transfer restricted to a splitting field.* Let {lean}`π` be a monic irreducible polynomial
+over {lean}`F` that splits over {lean}`L`. For $`x \in K_n^M(F[t]/(\pi))`, the image of
+$`N_{\pi}(x)` in $`K_n^M(L)` is $`\sum_{\tau} m_{\tau} \tau_*(x)`, the sum over the
+{lean}`F`-algebra maps $`\tau : F[t]/(\pi) \to L`, where $`m_{\tau}` is the multiplicity of
+$`\tau(t)` as a root of {lean}`π`. -/
 theorem degreeMap_algebraMap_ratFuncPlaceTransfer_of_splits
     (π : {π : F[X] // π.Monic ∧ Irreducible π})
     (hπ : ((π : F[X]).map (algebraMap F L)).Splits) {n : ℕ}

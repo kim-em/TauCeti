@@ -10,63 +10,72 @@ public import Mathlib.Algebra.Lie.Subalgebra
 public import TauCeti.RingTheory.Derivation.Localization
 public import TauCeti.RingTheory.LaurentSeries.Derivative
 public import TauCeti.RingTheory.PowerSeries.Coordinate.Infinitesimal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous derivations of formal Laurent series
 
-Let `K` be a field and `F = K⸨X⸩`, with the valuation topology, and let `D` be the formal
-derivative `TauCeti.laurentSeriesDerivation K`. This file shows that the continuous
-`K`-derivations `F → F` are exactly the multiples `a • D` with `a : F`, and that `a = δ X` is
-the value of such a derivation `δ` at the parameter `X = single 1 1`.
+Let $`K` be a field and $`F = K(\!(X)\!)`, with the valuation topology, and let $`D` be the formal
+derivative {name}`TauCeti.laurentSeriesDerivation` of $`K`. This file shows that the continuous
+$`K`-derivations $`F \to F` are exactly the multiples $`a \cdot D` with $`a : F`, and that
+$`a = \delta X` is the value of such a derivation $`\delta` at the parameter
+$`X = \operatorname{single}(1, 1)`.
 
-The algebraic part holds for every derivation `δ : F → M` into an `F`-module: on the rational
-functions `K(X)`, it agrees with `f ↦ D f • δ X`, since both are derivations of the fraction field
-of `K[X]` with the same value at `X`. When `M` is Hausdorff with continuous scalar multiplication,
-continuity extends this agreement to `F`, since `K(X)` is dense in `F`
-(`LaurentSeries.coe_range_dense`) and continuous maps to a Hausdorff space that agree on a dense
-subset are equal.
+The algebraic part holds for every derivation $`\delta : F \to M` into an $`F`-module: on the
+rational functions $`K(X)`, it agrees with $`f \mapsto D f \cdot \delta X`, since both are
+derivations of the fraction field of $`K[X]` with the same value at $`X`. When $`M` is Hausdorff
+with continuous scalar multiplication, continuity extends this agreement to $`F`, since $`K(X)` is
+dense in $`F` ({name}`LaurentSeries.coe_range_dense`) and continuous maps to a Hausdorff space that
+agree on a dense subset are equal.
 
-The continuous derivations form an `F`-submodule `TauCeti.continuousDerivations K` of
-`Derivation K F F`, which `TauCeti.continuousDerivationsEquiv K` identifies with `F` itself.
-Their commutator makes them a Lie subalgebra of the Laurent derivations, whose Lie structure
-and coefficient formula are defined in `LaurentSeries.Derivative`. The subalgebras preserving the
-embedded power-series ring and its maximal ideal are respectively `K⟦X⟧ D` and `X K⟦X⟧ D`. These
-classifications hold in every characteristic.
+The continuous derivations form an $`F`-submodule
+{forward}`TauCeti.continuousDerivations` of $`K`, inside {name}`Derivation`
+(the $`K`-derivations $`F \to F`), which
+{forward}`TauCeti.continuousDerivationsEquiv` of $`K` identifies with $`F` itself. Their commutator
+makes them a Lie subalgebra of the Laurent derivations, whose Lie structure and coefficient formula
+are defined in {module}`TauCeti.RingTheory.LaurentSeries.Derivative`. The subalgebras preserving the
+embedded power-series ring and its maximal ideal are respectively $`K[\![X]\!] D` and
+$`X K[\![X]\!] D`. These classifications hold in every characteristic.
 
-The vector fields `X K⟦X⟧ D` are the infinitesimal coordinate changes. The infinitesimal
-substitutions `1 + ε a D` of `K[ε]⟦X⟧`, for `a ∈ X K⟦X⟧`
-(`TauCeti.infinitesimalSubstitutions`), correspond to the vector fields `a D`, and the
-`ε`-coefficient of such a substitution on a power series `f` is the value of its vector field at
-`f`. Composition of substitutions corresponds to addition of vector fields.
+The vector fields $`X K[\![X]\!] D` are the infinitesimal coordinate changes. The infinitesimal
+substitutions $`1 + \varepsilon a D` of $`K[\varepsilon][\![X]\!]`, for $`a \in X K[\![X]\!]`
+({name}`TauCeti.infinitesimalSubstitutions`), correspond to the vector fields $`a D`, and the
+$`\varepsilon`-coefficient of such a substitution on a power series $`f` is the value of its vector
+field at $`f`. Composition of substitutions corresponds to addition of vector fields.
 
 ## Main results
 
-* `Polynomial.aeval_single_one_eq_algebraMap`: a polynomial evaluated at `X = single 1 1` is its
-  image as a Laurent series.
-* `Derivation.apply_coe_ratFunc`: on rational functions every module-valued `K`-derivation
-  satisfies `δ r = D r • δ X`.
-* `Derivation.eq_smul_laurentSeriesDerivation`: a continuous derivation `δ` equals `δ X • D`.
-* `TauCeti.continuous_smul_laurentSeriesDerivation`: conversely every `a • D` is continuous.
-* `Derivation.continuous_iff_exists_eq_smul_laurentSeriesDerivation`: a derivation is continuous
-  if and only if it is a multiple of `D`, and `TauCeti.smul_laurentSeriesDerivation_inj`: the
-  multiple is unique.
-* `Derivation.apply_eq_laurentSeriesDerivation_smul` and
-  `Derivation.continuous_iff_exists_apply_eq_laurentSeriesDerivation_smul`: the same
-  classification for derivations into any Hausdorff `F`-module with continuous scalar
-  multiplication, `δ f = D f • δ X`.
-* `TauCeti.continuousDerivations`: the `F`-submodule of continuous derivations, and
-  `TauCeti.continuousDerivationsEquiv`: its identification with `F` sending `a` to `a • D`.
-* `TauCeti.continuousDerivationsLieSubalgebra`: continuous derivations as a Lie subalgebra.
-* `TauCeti.mem_powerSeriesPreservingDerivations_iff` and
-  `TauCeti.mem_maximalIdealPreservingDerivations_iff`: the two coefficient classifications, and
-  `TauCeti.powerSeriesPreservingDerivationsEquiv` and
-  `TauCeti.maximalIdealPreservingDerivationsEquiv`: the `K`-linear parametrizations `a ↦ a D` by
-  `K⟦X⟧` and by its ideal `(X)`.
-* `TauCeti.infinitesimalSubstitutionsEquivDerivations`: the isomorphism from the group of
-  infinitesimal substitutions of `K[ε]⟦X⟧` to the additive group `X K⟦X⟧ D`, sending `1 + ε a D`
-  to `a D`.
-* `TauCeti.infinitesimalSubstitutions_apply_map_eq_iff`: `σ f = f + ε g` exactly when `g` is the
-  value at `f` of the vector field of `σ`.
+* {forward}`Polynomial.aeval_single_one_eq_algebraMap`: a polynomial evaluated at
+  $`X = \operatorname{single}(1, 1)` is its image as a Laurent series.
+* {forward}`Derivation.apply_coe_ratFunc`: on rational functions every module-valued $`K`-derivation
+  satisfies $`\delta r = D r \cdot \delta X`.
+* {forward}`Derivation.eq_smul_laurentSeriesDerivation`: a continuous derivation $`\delta` equals
+  $`\delta X \cdot D`.
+* {forward}`TauCeti.continuous_smul_laurentSeriesDerivation`: conversely every $`a \cdot D` is
+  continuous.
+* {forward}`Derivation.continuous_iff_exists_eq_smul_laurentSeriesDerivation`: a derivation is
+  continuous if and only if it is a multiple of $`D`, and
+  {forward}`TauCeti.smul_laurentSeriesDerivation_inj`: the multiple is unique.
+* {forward}`Derivation.apply_eq_laurentSeriesDerivation_smul` and
+  {forward}`Derivation.continuous_iff_exists_apply_eq_laurentSeriesDerivation_smul`: the same
+  classification for derivations into any Hausdorff $`F`-module with continuous scalar
+  multiplication, $`\delta f = D f \cdot \delta X`.
+* {forward}`TauCeti.continuousDerivations`: the $`F`-submodule of continuous derivations, and
+  {forward}`TauCeti.continuousDerivationsEquiv`: its identification with $`F` sending $`a` to
+  $`a \cdot D`.
+* {forward}`TauCeti.continuousDerivationsLieSubalgebra`: continuous derivations as a Lie subalgebra.
+* {forward}`TauCeti.mem_powerSeriesPreservingDerivations_iff` and
+  {forward}`TauCeti.mem_maximalIdealPreservingDerivations_iff`: the two coefficient classifications,
+  and {forward}`TauCeti.powerSeriesPreservingDerivationsEquiv` and
+  {forward}`TauCeti.maximalIdealPreservingDerivationsEquiv`: the $`K`-linear parametrizations
+  $`a \mapsto a D` by $`K[\![X]\!]` and by its ideal $`(X)`.
+* {forward}`TauCeti.infinitesimalSubstitutionsEquivDerivations`: the isomorphism from the group of
+  infinitesimal substitutions of $`K[\varepsilon][\![X]\!]` to the additive group $`X K[\![X]\!] D`,
+  sending $`1 + \varepsilon a D` to $`a D`.
+* {forward}`TauCeti.infinitesimalSubstitutions_apply_map_eq_iff`: $`\sigma f = f + \varepsilon g`
+  exactly when $`g` is the value at $`f` of the vector field of $`\sigma`.
 -/
 
 public section
@@ -74,8 +83,8 @@ public section
 open HahnSeries Polynomial RatFunc
 open scoped LaurentSeries PowerSeries
 
-/-- A polynomial evaluated at the parameter `X = single 1 1` of `R⸨X⸩` is its image as a Laurent
-series. -/
+/-- A polynomial evaluated at the parameter $`X = \operatorname{single}(1, 1)` of {lean}`R⸨X⸩` is
+its image as a Laurent series. -/
 theorem Polynomial.aeval_single_one_eq_algebraMap {R : Type*} [CommSemiring R] (p : R[X]) :
     aeval (single 1 1 : R⸨X⸩) p = algebraMap R[X] R⸨X⸩ p := by
   induction p using Polynomial.induction_on with
@@ -109,8 +118,9 @@ variable {K : Type*} [Field K]
 
 namespace Derivation
 
-/-- On rational functions, every `K`-derivation `δ : K⸨X⸩ → M` into a `K⸨X⸩`-module agrees
-with `f ↦ D f • δ X`, where `D` is the formal derivative. -/
+/-- On rational functions, every {lean}`K`-derivation {lean}`δ : K⸨X⸩ → M` into a
+{lean}`K⸨X⸩`-module agrees with $`f \mapsto D f \cdot \delta X`, where $`D` is the formal
+derivative. -/
 theorem apply_coe_ratFunc {M : Type*} [AddCommGroup M] [Module K⸨X⸩ M] [Module K M]
     [IsScalarTower K K⸨X⸩ M] (δ : Derivation K K⸨X⸩ M) (r : RatFunc K) :
     δ r = TauCeti.laurentSeriesDerivation K r • δ (single 1 1) := by
@@ -133,10 +143,10 @@ section Module
 variable {M : Type*} [AddCommGroup M] [Module K⸨X⸩ M] [Module K M]
   [IsScalarTower K K⸨X⸩ M] [TopologicalSpace M] [T2Space M] [ContinuousSMul K⸨X⸩ M]
 
-/-- **Continuous derivations of Laurent series into a topological module.** A `K`-derivation
-`δ : K⸨X⸩ → M` into a Hausdorff `K⸨X⸩`-module with continuous scalar multiplication that is
-continuous for the valuation topology satisfies `δ f = D f • δ X`, where `D` is the formal
-derivative. -/
+/-- *Continuous derivations of Laurent series into a topological module.* A {lean}`K`-derivation
+{lean}`δ : K⸨X⸩ → M` into a Hausdorff {lean}`K⸨X⸩`-module with continuous scalar multiplication that
+is continuous for the valuation topology satisfies $`\delta f = D f \cdot \delta X`, where $`D` is
+the formal derivative. -/
 theorem apply_eq_laurentSeriesDerivation_smul (δ : Derivation K K⸨X⸩ M) (hδ : Continuous δ)
     (f : K⸨X⸩) : δ f = TauCeti.laurentSeriesDerivation K f • δ (single 1 1) := by
   have h : (δ : K⸨X⸩ → M) = fun g ↦ LaurentSeries.derivative K g • δ (single 1 1) :=
@@ -147,9 +157,9 @@ theorem apply_eq_laurentSeriesDerivation_smul (δ : Derivation K K⸨X⸩ M) (h�
         using δ.apply_coe_ratFunc r
   simpa only [TauCeti.laurentSeriesDerivation_apply] using congrFun h f
 
-/-- A `K`-derivation of `K⸨X⸩` into a Hausdorff `K⸨X⸩`-module with continuous scalar
-multiplication is continuous if and only if it is `f ↦ D f • m` for some `m`, where `D` is the
-formal derivative. -/
+/-- A {lean}`K`-derivation of {lean}`K⸨X⸩` into a Hausdorff {lean}`K⸨X⸩`-module with continuous
+scalar multiplication is continuous if and only if it is $`f \mapsto D f \cdot m` for some $`m`,
+where $`D` is the formal derivative. -/
 theorem continuous_iff_exists_apply_eq_laurentSeriesDerivation_smul {δ : Derivation K K⸨X⸩ M} :
     Continuous δ ↔ ∃ m : M, ∀ f, δ f = TauCeti.laurentSeriesDerivation K f • m := by
   refine ⟨fun hδ ↦ ⟨_, δ.apply_eq_laurentSeriesDerivation_smul hδ⟩, ?_⟩
@@ -161,16 +171,17 @@ theorem continuous_iff_exists_apply_eq_laurentSeriesDerivation_smul {δ : Deriva
 
 end Module
 
-/-- **Continuous derivations of Laurent series.** A `K`-derivation `δ` of `K⸨X⸩` that is continuous
-for the valuation topology is the multiple `δ X • D` of the formal derivative `D`. -/
+/-- *Continuous derivations of Laurent series.* A {lean}`K`-derivation {lean}`δ` of {lean}`K⸨X⸩`
+that is continuous for the valuation topology is the multiple $`\delta X \cdot D` of the formal
+derivative $`D`. -/
 theorem eq_smul_laurentSeriesDerivation (δ : Derivation K K⸨X⸩ K⸨X⸩) (hδ : Continuous δ) :
     δ = δ (single 1 1) • TauCeti.laurentSeriesDerivation K := by
   refine Derivation.ext fun f ↦ ?_
   simpa only [smul_apply, smul_eq_mul, mul_comm] using
     δ.apply_eq_laurentSeriesDerivation_smul hδ f
 
-/-- A `K`-derivation of `K⸨X⸩` is continuous for the valuation topology if and only if it is a
-multiple of the formal derivative. -/
+/-- A {lean}`K`-derivation of {lean}`K⸨X⸩` is continuous for the valuation topology if and only if
+it is a multiple of the formal derivative. -/
 theorem continuous_iff_exists_eq_smul_laurentSeriesDerivation {δ : Derivation K K⸨X⸩ K⸨X⸩} :
     Continuous δ ↔ ∃ a : K⸨X⸩, δ = a • TauCeti.laurentSeriesDerivation K := by
   refine ⟨fun hδ ↦ ⟨_, δ.eq_smul_laurentSeriesDerivation hδ⟩, ?_⟩
@@ -182,8 +193,8 @@ end Derivation
 namespace TauCeti
 
 variable (K) in
-/-- The `K⸨X⸩`-submodule of `K`-derivations of `K⸨X⸩` that are continuous for the valuation
-topology. -/
+/-- The {lean}`K⸨X⸩`-submodule of {lean}`K`-derivations of {lean}`K⸨X⸩` that are continuous for the
+valuation topology. -/
 def continuousDerivations : Submodule K⸨X⸩ (Derivation K K⸨X⸩ K⸨X⸩) where
   carrier := {δ | Continuous δ}
   add_mem' hδ hδ' := hδ.add hδ'
@@ -196,9 +207,9 @@ theorem mem_continuousDerivations {δ : Derivation K K⸨X⸩ K⸨X⸩} :
   Iff.rfl
 
 variable (K) in
-/-- **The continuous derivations of `K⸨X⸩` form a free module of rank one** with basis the formal
-derivative `D`: the equivalence sends `a` to `a • D`, and its inverse evaluates a derivation at the
-parameter `X`. -/
+/-- *The continuous derivations of {lean}`K⸨X⸩` form a free module of rank one* with basis the
+formal derivative $`D`: the equivalence sends $`a` to $`a \cdot D`, and its inverse evaluates a
+derivation at the parameter $`X`. -/
 noncomputable def continuousDerivationsEquiv : K⸨X⸩ ≃ₗ[K⸨X⸩] continuousDerivations K where
   toFun a := ⟨a • laurentSeriesDerivation K, continuous_smul_laurentSeriesDerivation a⟩
   map_add' a b := Subtype.ext (add_smul a b _)
@@ -218,7 +229,7 @@ theorem continuousDerivationsEquiv_symm_apply (δ : continuousDerivations K) :
   (rfl)
 
 variable (K) in
-/-- Continuous Laurent derivations, with their commutator Lie algebra structure over `K`. -/
+/-- Continuous Laurent derivations, with their commutator Lie algebra structure over {lean}`K`. -/
 noncomputable def continuousDerivationsLieSubalgebra :
     LieSubalgebra K (Derivation K K⸨X⸩ K⸨X⸩) where
   toSubmodule := (continuousDerivations K).restrictScalars K
@@ -232,7 +243,7 @@ theorem mem_continuousDerivationsLieSubalgebra {δ : Derivation K K⸨X⸩ K⸨X
   Iff.rfl
 
 variable (K) in
-/-- Continuous Laurent vector fields preserving the power-series ring `K⟦X⟧`. -/
+/-- Continuous Laurent vector fields preserving the power-series ring {lean}`K⟦X⟧`. -/
 noncomputable def powerSeriesPreservingDerivations :
     LieSubalgebra K (Derivation K K⸨X⸩ K⸨X⸩) where
   carrier := {δ | Continuous δ ∧ ∀ f : K⟦X⟧, ∃ g : K⟦X⟧, δ (f : K⸨X⸩) = g}
@@ -268,7 +279,7 @@ theorem mem_powerSeriesPreservingDerivations {δ : Derivation K K⸨X⸩ K⸨X�
   Iff.rfl
 
 /-- A continuous Laurent vector field preserves power series exactly when its coefficient
-is a power series: the subalgebra is `K⟦X⟧ D`. -/
+is a power series: the subalgebra is $`K[\![X]\!] D`. -/
 theorem mem_powerSeriesPreservingDerivations_iff {δ : Derivation K K⸨X⸩ K⸨X⸩} :
     δ ∈ powerSeriesPreservingDerivations K ↔
       ∃ a : K⟦X⟧, δ = (a : K⸨X⸩) • laurentSeriesDerivation K := by
@@ -285,8 +296,8 @@ theorem mem_powerSeriesPreservingDerivations_iff {δ : Derivation K K⸨X⸩ K�
         PowerSeries.coe_mul, PowerSeries.coe_derivative]⟩
 
 variable (K) in
-/-- Continuous Laurent vector fields preserving the maximal ideal `X K⟦X⟧` of `K⟦X⟧`.
-The ideal is presented by its multiples of `X`, avoiding a new carrier for the embedded ideal. -/
+/-- Continuous Laurent vector fields preserving the maximal ideal $`X K[\![X]\!]` of {lean}`K⟦X⟧`.
+The ideal is presented by its multiples of $`X`, avoiding a new carrier for the embedded ideal. -/
 noncomputable def maximalIdealPreservingDerivations :
     LieSubalgebra K (Derivation K K⸨X⸩ K⸨X⸩) where
   carrier := {δ | Continuous δ ∧ ∀ f : K⟦X⟧, ∃ g : K⟦X⟧,
@@ -318,7 +329,7 @@ noncomputable def maximalIdealPreservingDerivations :
           PowerSeries.coe_sub]⟩
 
 /-- Membership in the maximal-ideal-preserving Lie subalgebra means continuity and
-preservation of all power-series multiples of `X`. -/
+preservation of all power-series multiples of $`X`. -/
 @[simp]
 theorem mem_maximalIdealPreservingDerivations {δ : Derivation K K⸨X⸩ K⸨X⸩} :
     δ ∈ maximalIdealPreservingDerivations K ↔
@@ -328,7 +339,7 @@ theorem mem_maximalIdealPreservingDerivations {δ : Derivation K K⸨X⸩ K⸨X�
   Iff.rfl
 
 /-- A continuous Laurent vector field preserves the maximal ideal exactly when its coefficient
-is a multiple of `X` in the power-series ring: the subalgebra is `X K⟦X⟧ D`. -/
+is a multiple of $`X` in the power-series ring: the subalgebra is $`X K[\![X]\!] D`. -/
 theorem mem_maximalIdealPreservingDerivations_iff {δ : Derivation K K⸨X⸩ K⸨X⸩} :
     δ ∈ maximalIdealPreservingDerivations K ↔
       ∃ a : K⟦X⟧, δ =
@@ -358,8 +369,8 @@ section Infinitesimal
 open DualNumber PowerSeries
 
 variable (K) in
-/-- The power-series-preserving continuous Laurent vector fields are parametrized by `K⟦X⟧`,
-through the `K`-linear isomorphism `a ↦ a D`. -/
+/-- The power-series-preserving continuous Laurent vector fields are parametrized by {lean}`K⟦X⟧`,
+through the {lean}`K`-linear isomorphism $`a \mapsto a D`. -/
 noncomputable def powerSeriesPreservingDerivationsEquiv :
     K⟦X⟧ ≃ₗ[K] powerSeriesPreservingDerivations K :=
   LinearEquiv.ofBijective
@@ -377,15 +388,17 @@ noncomputable def powerSeriesPreservingDerivationsEquiv :
         obtain ⟨a, ha⟩ := mem_powerSeriesPreservingDerivations_iff.1 δ.property
         exact ⟨a, Subtype.ext ha.symm⟩⟩
 
-/-- `TauCeti.powerSeriesPreservingDerivationsEquiv` sends `a` to the vector field `a D`. -/
+/-- {name}`TauCeti.powerSeriesPreservingDerivationsEquiv` sends {lean}`a` to the vector field
+$`a D`.
+-/
 @[simp]
 theorem coe_powerSeriesPreservingDerivationsEquiv_apply (a : K⟦X⟧) :
     (powerSeriesPreservingDerivationsEquiv K a : Derivation K K⸨X⸩ K⸨X⸩) =
       (a : K⸨X⸩) • laurentSeriesDerivation K :=
   (rfl)
 
-/-- The inverse of `TauCeti.powerSeriesPreservingDerivationsEquiv` evaluates a vector field at
-the parameter `X = single 1 1`. -/
+/-- The inverse of {name}`TauCeti.powerSeriesPreservingDerivationsEquiv` evaluates a vector field at
+the parameter $`X = \operatorname{single}(1, 1)`. -/
 @[simp]
 theorem coe_powerSeriesPreservingDerivationsEquiv_symm_apply
     (δ : powerSeriesPreservingDerivations K) :
@@ -394,7 +407,8 @@ theorem coe_powerSeriesPreservingDerivationsEquiv_symm_apply
   obtain ⟨a, rfl⟩ := (powerSeriesPreservingDerivationsEquiv K).surjective δ
   simp
 
-/-- The vector field `a D` preserves the maximal ideal of `K⟦X⟧` for every `a ∈ X K⟦X⟧`. -/
+/-- The vector field $`a D` preserves the maximal ideal of {lean}`K⟦X⟧` for every
+$`a \in X K[\![X]\!]`. -/
 theorem smul_laurentSeriesDerivation_mem_maximalIdealPreservingDerivations {a : K⟦X⟧}
     (ha : a ∈ Ideal.span {(PowerSeries.X : K⟦X⟧)}) :
     (a : K⸨X⸩) • laurentSeriesDerivation K ∈ maximalIdealPreservingDerivations K := by
@@ -403,7 +417,7 @@ theorem smul_laurentSeriesDerivation_mem_maximalIdealPreservingDerivations {a : 
 
 variable (K) in
 /-- The maximal-ideal-preserving continuous Laurent vector fields are parametrized by the ideal
-`(X)` of `K⟦X⟧`, through the `K`-linear isomorphism `a ↦ a D`. -/
+$`(X)` of {lean}`K⟦X⟧`, through the {lean}`K`-linear isomorphism $`a \mapsto a D`. -/
 noncomputable def maximalIdealPreservingDerivationsEquiv :
     Ideal.span {(PowerSeries.X : K⟦X⟧)} ≃ₗ[K] maximalIdealPreservingDerivations K :=
   LinearEquiv.ofBijective
@@ -422,7 +436,8 @@ noncomputable def maximalIdealPreservingDerivationsEquiv :
         exact ⟨⟨PowerSeries.X * a, Ideal.mem_span_singleton.2 (dvd_mul_right _ _)⟩,
           Subtype.ext ha.symm⟩⟩
 
-/-- `TauCeti.maximalIdealPreservingDerivationsEquiv` sends `a` to the vector field `a D`. -/
+/-- {name}`TauCeti.maximalIdealPreservingDerivationsEquiv` sends {lean}`a` to the vector field
+$`a D`. -/
 @[simp]
 theorem coe_maximalIdealPreservingDerivationsEquiv_apply
     (a : Ideal.span {(PowerSeries.X : K⟦X⟧)}) :
@@ -430,8 +445,8 @@ theorem coe_maximalIdealPreservingDerivationsEquiv_apply
       ((a : K⟦X⟧) : K⸨X⸩) • laurentSeriesDerivation K :=
   (rfl)
 
-/-- The inverse of `TauCeti.maximalIdealPreservingDerivationsEquiv` evaluates a vector field at
-the parameter `X = single 1 1`. -/
+/-- The inverse of {name}`TauCeti.maximalIdealPreservingDerivationsEquiv` evaluates a vector field
+at the parameter $`X = \operatorname{single}(1, 1)`. -/
 @[simp]
 theorem coe_maximalIdealPreservingDerivationsEquiv_symm_apply
     (δ : maximalIdealPreservingDerivations K) :
@@ -441,16 +456,17 @@ theorem coe_maximalIdealPreservingDerivationsEquiv_symm_apply
   simp
 
 variable (K) in
-/-- The infinitesimal substitutions of `K[ε]⟦X⟧` are identified with the maximal-ideal-preserving
-continuous vector fields of `K⸨X⸩`: the substitution `1 + ε a D` corresponds to the vector field
-`a D`, for `a ∈ X K⟦X⟧`. Composition of substitutions corresponds to addition of vector fields. -/
+/-- The infinitesimal substitutions of {lean}`K[ε]⟦X⟧` are identified with the
+maximal-ideal-preserving continuous vector fields of {lean}`K⸨X⸩`: the substitution
+$`1 + \varepsilon a D` corresponds to the vector field $`a D`, for $`a \in X K[\![X]\!]`.
+Composition of substitutions corresponds to addition of vector fields. -/
 noncomputable def infinitesimalSubstitutionsEquivDerivations :
     infinitesimalSubstitutions K ≃* Multiplicative (maximalIdealPreservingDerivations K) :=
   (infinitesimalSubstitutionsEquiv K).symm.trans
     (AddEquiv.toMultiplicative (maximalIdealPreservingDerivationsEquiv K).toAddEquiv)
 
-/-- The vector field of an infinitesimal substitution `σ` is `a D`, where `a` is the
-`ε`-coefficient of `σ X`. -/
+/-- The vector field of an infinitesimal substitution {lean}`σ` is $`a D`, where $`a` is the
+$`\varepsilon`-coefficient of $`\sigma X`. -/
 @[simp]
 theorem coe_toAdd_infinitesimalSubstitutionsEquivDerivations_apply
     (σ : infinitesimalSubstitutions K) :
@@ -459,7 +475,7 @@ theorem coe_toAdd_infinitesimalSubstitutionsEquivDerivations_apply
         PowerSeries.X)).snd : K⟦X⟧) : K⸨X⸩) • laurentSeriesDerivation K := by
   simp [infinitesimalSubstitutionsEquivDerivations]
 
-/-- The infinitesimal substitution of a vector field `a D` is `1 + ε a D`. -/
+/-- The infinitesimal substitution of a vector field $`a D` is $`1 + \varepsilon a D`. -/
 @[simp]
 theorem coe_infinitesimalSubstitutionsEquivDerivations_symm_apply
     (δ : Multiplicative (maximalIdealPreservingDerivations K)) :
@@ -470,8 +486,9 @@ theorem coe_infinitesimalSubstitutionsEquivDerivations_symm_apply
           ((maximalIdealPreservingDerivationsEquiv K).symm δ.toAdd)) := by
   simp [infinitesimalSubstitutionsEquivDerivations]
 
-/-- The `ε`-coefficient of an infinitesimal substitution `σ` on a power series `f` is the image
-of `f` under the vector field `δ` of `σ`: `σ f = f + ε g` exactly when `g = δ f`. -/
+/-- The $`\varepsilon`-coefficient of an infinitesimal substitution {lean}`σ` on a power series
+{lean}`f` is the image of {lean}`f` under the vector field $`\delta` of {lean}`σ`:
+$`\sigma f = f + \varepsilon g` exactly when $`g = \delta f`. -/
 theorem infinitesimalSubstitutions_apply_map_eq_iff (σ : infinitesimalSubstitutions K)
     (f g : K⟦X⟧) :
     (σ : (DualNumber K)⟦X⟧ ≃ₐ[DualNumber K] (DualNumber K)⟦X⟧)

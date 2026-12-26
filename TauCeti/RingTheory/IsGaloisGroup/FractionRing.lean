@@ -10,31 +10,34 @@ public import Mathlib.RingTheory.IsGaloisGroup.Defs
 public import Mathlib.RingTheory.Localization.FractionRing
 import TauCeti.RingTheory.Flat.FaithfullyFlat.Algebra
 
+set_option doc.verso true
+
 /-!
 # Galois groups of faithfully flat extensions
 
-Let `B` be a faithfully flat `A`-algebra, with total quotient rings `K` of `A` and `L` of `B`.
-Suppose `G` acts on `B` and `L` and the map `B → L` is equivariant. If the action on `L`
-is faithful with fixed ring `K`, the action on `B` is faithful with fixed ring `A`.
+Let $`B` be a faithfully flat $`A`-algebra, with total quotient rings $`K` of $`A` and $`L` of $`B`.
+Suppose $`G` acts on $`B` and $`L` and the map $`B \to L` is equivariant. If the action on $`L`
+is faithful with fixed ring $`K`, the action on $`B` is faithful with fixed ring $`A`.
 The rings may have zero divisors.
 
 ## References
 
 * The restriction of the group action adapts Thomas Browning's
-  `IsGaloisGroup.of_isFractionRing` in `Mathlib/RingTheory/IsGaloisGroup/Basic.lean`.
-* The divisibility argument is shared with Taylor Dupuy, Thomas Tucker and
-  Zhuoran Wang's `TauCeti.IsIntegrallyClosed.of_faithfullyFlat` in
-  `TauCeti/RingTheory/Flat/IntegrallyClosed.lean`.
+  {name (scope := "Mathlib.RingTheory.IsGaloisGroup.Basic")}`IsGaloisGroup.of_isFractionRing` in
+  {module -checked}`Mathlib.RingTheory.IsGaloisGroup.Basic`.
+* The divisibility argument is shared with Taylor Dupuy, Thomas Tucker and Zhuoran Wang's
+  {name (scope := "TauCeti.RingTheory.Flat.IntegrallyClosed")}`TauCeti.IsIntegrallyClosed.of_faithfullyFlat`
+  in {module -checked}`TauCeti.RingTheory.Flat.IntegrallyClosed`.
 -/
 
 public section
 
 open scoped nonZeroDivisors
 
-/-- Suppose `G` acts on `B` and its total quotient ring `L`, and `B → L` is equivariant.
-Let `B` be faithfully flat over `A` with `A → B → L` factoring through the total quotient
-ring `K` of `A`. If `G` is a Galois group of `L/K`, then the given action on `B` makes `G`
-a Galois group of `B/A`. -/
+/-- Suppose {lean}`G` acts on {lean}`B` and its total quotient ring {lean}`L`, and $`B \to L` is
+equivariant. Let {lean}`B` be faithfully flat over {lean}`A` with $`A \to B \to L` factoring through
+the total quotient ring {lean}`K` of {lean}`A`. If {lean}`G` is a Galois group of $`L/K`, then the
+given action on {lean}`B` makes {lean}`G` a Galois group of $`B/A`. -/
 theorem TauCeti.isGaloisGroup_of_isFractionRing_of_faithfullyFlat (G A B K L : Type*) [Group G]
     [CommRing A] [CommRing B] [Algebra A B] [Module.FaithfullyFlat A B]
     [CommSemiring K] [CommSemiring L] [Algebra K L] [Algebra A K] [IsFractionRing A K]

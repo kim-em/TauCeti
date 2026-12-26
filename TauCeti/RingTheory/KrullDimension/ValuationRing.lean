@@ -13,30 +13,35 @@ import TauCeti.RingTheory.AlgebraicIndependent.BaseChange
 import TauCeti.RingTheory.AlgebraicIndependent.ValuationRing
 import TauCeti.RingTheory.KrullDimension.FiniteType
 import Mathlib.RingTheory.Flat.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibre dimensions of a flat finitely generated algebra over a valuation ring
 
-Let `A` be a finitely generated torsion-free algebra over a valuation ring `R`, for instance a flat
-finitely generated algebra over a discrete valuation ring. Every fibre `κ(p) ⊗[R] A` of
-`Spec A → Spec R` has Krull dimension at most that of the generic fibre `K ⊗[R] A`, where `K` is
-the fraction field of `R` (`Ideal.ringKrullDim_fiber_le_ringKrullDim_fiber_bot`).
+Let $`A` be a finitely generated torsion-free algebra over a valuation ring $`R`, for instance a
+flat finitely generated algebra over a discrete valuation ring. Every fibre
+$`\kappa(p) \otimes_{R} A` of $`\operatorname{Spec} A \to \operatorname{Spec} R` has Krull dimension
+at most that of the generic fibre $`K \otimes_{R} A`, where $`K` is the fraction field of $`R`
+({forward}`Ideal.ringKrullDim_fiber_le_ringKrullDim_fiber_bot`).
 
 The Krull dimension of a finitely generated algebra over a field is the largest number of its
-elements algebraically independent over the field, and these can be chosen among any generators.
-So if `κ(p) ⊗[R] A` has dimension `n`, there are `a₁, …, aₙ ∈ A` with the `1 ⊗ aᵢ` algebraically
-independent over `κ(p)`. Over a valuation ring, the `aᵢ` are then algebraically independent over
-`R` (`AlgebraicIndependent.of_comp_of_valuationRing`), and the `1 ⊗ aᵢ` are algebraically
-independent over `K` in the generic fibre, since `K` is flat over `R`.
+elements algebraically independent over the field, and these can be chosen among any generators. So
+if $`\kappa(p) \otimes_{R} A` has dimension $`n`, there are $`a_1, \ldots, a_n \in A` with the
+$`1 \otimes a_i` algebraically independent over $`\kappa(p)`. Over a valuation ring, the $`a_i` are
+then algebraically independent over $`R` ({name}`AlgebraicIndependent.of_comp_of_valuationRing`),
+and the $`1 \otimes a_i` are algebraically independent over $`K` in the generic fibre, since $`K` is
+flat over $`R`.
 
 Geometrically, a scheme flat and locally of finite type over a valuation ring has no fibre of
 larger dimension than its generic fibre. For models of curves over a discrete valuation ring this
 bounds the dimension of the special fibre by one.
 
-Torsion-freeness is necessary: `A = R ⧸ 𝔪` has a special fibre of dimension `0` and an empty
-generic fibre. Finiteness is necessary too: a valuation ring `A` of rank two of `K(x)` with
-`v(π) = (1, 0)` and `v(x) = (0, 1)` is torsion-free over a discrete valuation ring `R` with
-uniformizer `π`, and its special fibre has dimension one while its generic fibre is a field.
+Torsion-freeness is necessary: $`A = R / \mathfrak{m}` has a special fibre of dimension $`0` and an
+empty generic fibre. Finiteness is necessary too: a valuation ring $`A` of rank two of $`K(x)` with
+$`v(\pi) = (1, 0)` and $`v(x) = (0, 1)` is torsion-free over a discrete valuation ring $`R` with
+uniformizer $`\pi`, and its special fibre has dimension one while its generic fibre is a field.
 -/
 
 public section
@@ -45,10 +50,11 @@ open scoped TensorProduct
 
 namespace Ideal
 
-/-- **Fibre dimensions over a valuation ring.** Let `A` be a finitely generated torsion-free
-algebra over a valuation ring `R`, for instance a flat finitely generated algebra over a discrete
-valuation ring. Every fibre `κ(p) ⊗[R] A` of `Spec A → Spec R` has Krull dimension at most that
-of the generic fibre `Frac R ⊗[R] A`. -/
+/-- *Fibre dimensions over a valuation ring.* Let {lean}`A` be a finitely generated torsion-free
+algebra over a valuation ring {lean}`R`, for instance a flat finitely generated algebra over a
+discrete valuation ring. Every fibre $`\kappa(p) \otimes_{R} A` of
+$`\operatorname{Spec} A \to \operatorname{Spec} R` has Krull dimension at most that of the generic
+fibre $`\operatorname{Frac} R \otimes_{R} A`. -/
 theorem ringKrullDim_fiber_le_ringKrullDim_fiber_bot {R A : Type*} [CommRing R] [IsDomain R]
     [ValuationRing R] [CommRing A] [Algebra R A] [Algebra.FiniteType R A]
     [Module.IsTorsionFree R A] (p : Ideal R) [p.IsPrime] :

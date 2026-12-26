@@ -12,17 +12,19 @@ public import TauCeti.LinearAlgebra.Pi
 import TauCeti.LinearAlgebra.Isomorphisms
 import TauCeti.LinearAlgebra.TensorProduct.Tower
 
+set_option doc.verso true
+
 /-!
 # Flags of finite Laurent coefficient windows
 
-The native lattice quotient `latticeQuotient R V a b` records the coefficients in `[a,b)`.
-Decreasing the upper bound gives a quotient map; decreasing the lower bound gives an
-inclusion. These are the maps induced by the quotient and inclusion of Laurent-series
-lattices, respectively. They commute with multiplication by `X`.
+The native lattice quotient $`\operatorname{latticeQuotient}(R, V, a, b)` records the coefficients
+in $`[a,b)`. Decreasing the upper bound gives a quotient map; decreasing the lower bound gives an
+inclusion. These are the maps induced by the quotient and inclusion of Laurent-series lattices,
+respectively. They commute with multiplication by $`X`.
 
 Cutting an interval at an intermediate exponent splits its underlying coefficient module
 into two windows. The resulting splittings are coefficient-linear; they need not respect
-multiplication by `X`. This distinction matters when imposing stability conditions on
+multiplication by $`X`. This distinction matters when imposing stability conditions on
 submodules of successively larger windows.
 
 All scalar extension comparisons use finite coefficient products, so apply to arbitrary
@@ -43,7 +45,7 @@ section Maps
 variable (R V : Type*) [Ring R] [AddCommGroup V] [Module R V]
 variable {a a' b b' c : ℤ}
 
-/-- Drop the coefficients at and above `b` from the window `[a,b')`. -/
+/-- Drop the coefficients at and above {lean}`b` from the window $`[a,b')`. -/
 noncomputable def latticeQuotientProjection (a : ℤ) (h : b ≤ b') :
     latticeQuotient R V a b' →ₗ[R] latticeQuotient R V a b :=
   Submodule.factor (Submodule.comap_mono (lattice_antitone R V h))
@@ -55,7 +57,7 @@ theorem latticeQuotientProjection_mk (h : b ≤ b') (f : lattice R V a) :
       Submodule.Quotient.mk f :=
   Submodule.factor_mk (Submodule.comap_mono (lattice_antitone R V h)) f
 
-/-- Include `[a,b)` in `[a',b)` by its Laurent-series lattice inclusion. -/
+/-- Include $`[a,b)` in $`[a',b)` by its Laurent-series lattice inclusion. -/
 noncomputable def latticeQuotientInclusion (h : a' ≤ a) (b : ℤ) :
     latticeQuotient R V a b →ₗ[R] latticeQuotient R V a' b :=
   Submodule.mapQ _ _ (Submodule.inclusion (lattice_antitone R V h))
@@ -146,7 +148,7 @@ variable (R V : Type*) [Ring R] [AddCommGroup V] [Module R V]
 variable {a b c : ℤ}
 
 /-- Split a finite Laurent window into its bottom and top coefficient windows.
-This equivalence is coefficient-linear and need not commute with multiplication by `X`. -/
+This equivalence is coefficient-linear and need not commute with multiplication by $`X`. -/
 noncomputable def latticeQuotientSplit (hab : a ≤ b) (hbc : b ≤ c) :
     latticeQuotient R V a c ≃ₗ[R]
       latticeQuotient R V a b × latticeQuotient R V b c :=
@@ -233,7 +235,7 @@ noncomputable def latticeQuotientInclusionCokerEquiv (hab : a ≤ b) (hbc : b �
 
 /-- The inverse splitting concatenates the two coefficient vectors. In particular, setting the
 second component to zero gives a coefficient-linear section of the upper projection, and setting
-the first to zero gives the lower inclusion (`latticeQuotientSplit_inclusion`). -/
+the first to zero gives the lower inclusion ({name}`latticeQuotientSplit_inclusion`). -/
 @[simp]
 theorem latticeQuotientEquiv_split_symm (hab : a ≤ b) (hbc : b ≤ c)
     (q : latticeQuotient R V a b) (r : latticeQuotient R V b c) (k : Finset.Ico a c) :
@@ -363,13 +365,13 @@ theorem latticeQuotientInclusion_smul (h : a' ≤ a) (p : R⟦X⟧)
   induction q using Submodule.Quotient.induction_on with
   | _ f => simp
 
-/-- Upper projections intertwine truncated multiplication by `X`. -/
+/-- Upper projections intertwine truncated multiplication by $`X`. -/
 theorem latticeQuotientProjection_shift (h : b ≤ b') (q : latticeQuotient R V a b') :
     latticeQuotientProjection R V a h (latticeQuotientShift R V a b' q) =
       latticeQuotientShift R V a b (latticeQuotientProjection R V a h q) := by
   simp only [latticeQuotientShift_apply, latticeQuotientProjection_smul]
 
-/-- Lower inclusions intertwine truncated multiplication by `X`. -/
+/-- Lower inclusions intertwine truncated multiplication by $`X`. -/
 theorem latticeQuotientInclusion_shift (h : a' ≤ a) (q : latticeQuotient R V a b) :
     latticeQuotientInclusion R V h b (latticeQuotientShift R V a b q) =
       latticeQuotientShift R V a' b (latticeQuotientInclusion R V h b q) := by

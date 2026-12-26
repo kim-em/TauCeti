@@ -19,69 +19,77 @@ import TauCeti.RingTheory.GlobalDimension.AdditiveGenerator
 import TauCeti.RingTheory.GlobalDimension.MulOpposite
 import TauCeti.RingTheory.Morita.GlobalDimension
 import TauCeti.RingTheory.Morita.Tachikawa.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Auslander algebras
 
-An **Auslander algebra** is an Artin algebra `Γ` with `gl.dim Γ ≤ 2 ≤ dom.dim Γ`
-(`TauCeti.IsAuslanderAlgebra`). Like `TauCeti.dominantDimension`, the predicate is stated for any
-ring, but it is the notion of the literature only for Artin algebras.
+An *Auslander algebra* is an Artin algebra $`\Gamma` with
+$`\operatorname{gl.dim}(\Gamma) \le 2 \le \operatorname{dom.dim}(\Gamma)`
+({forward}`TauCeti.IsAuslanderAlgebra`). Like {name}`TauCeti.dominantDimension`, the predicate is
+stated for any ring, but it is the notion of the literature only for Artin algebras.
 
-The Auslander correspondence says that `A ↦ Module.End A M`, for an additive generator `M` of
-`mod A = FGModuleCat A`, induces a bijection from the Morita classes of representation-finite Artin
-algebras onto the Morita classes of Auslander algebras. This file proves the forward direction
-(`TauCeti.isAuslanderAlgebra_end`): the endomorphism ring `Γ = Module.End A M` of an additive
-generator `M` of `mod A`, for an Artin algebra `A`, is an Auslander algebra. Its global dimension is
-at most two (`TauCeti.IsAdditiveGenerator.globalDimension_moduleEnd_le_two`), and since an additive
-generator is a generator-cogenerator (`TauCeti.IsAdditiveGenerator.isGeneratorCogenerator`), its
-dominant dimension is at least two by the forward direction of the Morita-Tachikawa correspondence
-(`TauCeti.two_le_dominantDimension_end`).
+The Auslander correspondence says that $`A \mapsto \operatorname{End}_A(M)`, for an additive
+generator $`M` of $`\operatorname{mod}(A) = \operatorname{FGModuleCat}(A)`, induces a bijection from
+the Morita classes of representation-finite Artin algebras onto the Morita classes of Auslander
+algebras. This file proves the forward direction ({forward}`TauCeti.isAuslanderAlgebra_end`): the
+endomorphism ring $`\Gamma = \operatorname{End}_A(M)` of an additive generator $`M` of
+$`\operatorname{mod}(A)`, for an Artin algebra $`A`, is an Auslander algebra. Its global dimension
+is at most two ({name}`TauCeti.IsAdditiveGenerator.globalDimension_moduleEnd_le_two`), and since an
+additive generator is a generator-cogenerator
+({name}`TauCeti.IsAdditiveGenerator.isGeneratorCogenerator`), its dominant dimension is at least two
+by the forward direction of the Morita-Tachikawa correspondence
+({name}`TauCeti.two_le_dominantDimension_end`).
 
-For nonsemisimple `A` both dimensions of `Γ` are exactly two
-(`IsAdditiveGenerator.globalDimension_moduleEnd_eq_two_and_dominantDimension_moduleEnd_eq_two`).
+For nonsemisimple $`A` both dimensions of $`\Gamma` are exactly two
+({forward (full := TauCeti.IsAdditiveGenerator.globalDimension_moduleEnd_eq_two_and_dominantDimension_moduleEnd_eq_two)}`IsAdditiveGenerator.globalDimension_moduleEnd_eq_two_and_dominantDimension_moduleEnd_eq_two`).
 The bound on dominant dimension uses the projective-injective coresolution of the left regular
-module (`TauCeti.dominantDimension`). For semisimple `A` the ring `Γ` is semisimple, of global
-dimension `0` (or `⊥` when `M = 0`) and of dominant dimension `⊤`.
+module ({name}`TauCeti.dominantDimension`). For semisimple $`A` the ring $`\Gamma` is semisimple, of
+global dimension $`0` (or $`\bot` when $`M = 0`) and of dominant dimension $`\top`.
 
-It also proves the converse (`TauCeti.exists_isAdditiveGenerator_algEquiv_end`): every Auslander
-algebra `Γ` that is an Artin algebra is `Module.End B M` for an additive generator `M` of `mod B`,
-for some Artin algebra `B`. The converse of the Morita-Tachikawa correspondence
-(`TauCeti.exists_algEquiv_end_of_two_le_dominantDimension`) writes `Γ` as `Module.End B M` for a
-generator-cogenerator `M`, and the key step is that such an `M` is an additive generator once
-`Module.End B M` has global dimension at most two
-(`TauCeti.IsGeneratorCogenerator.isAdditiveGenerator_of_globalDimension_le_two`). For `X` in
-`mod B`, the cogenerator `M` gives an exact sequence `0 → X → Q₀ → Q₁` with `Q₀`, `Q₁` in `add M`.
-The functor `Hom(M, -)` is left exact and sends `add M` to finitely generated projective right
-`Γ`-modules, so `Hom(M, X)` is a second syzygy of a module of projective dimension at most two,
-hence projective. By projectivization it is `Hom(M, Q')` for some `Q'` in `add M`, the isomorphism
-is composition with a morphism `Q' ⟶ X`, and this morphism is an isomorphism since `M` is a
-generator. This part works in any abelian category
-(`CategoryTheory.IsSeparator.isAdditiveGenerator_of_globalDimension_le_two`, in
-`TauCeti.CategoryTheory.Preadditive.Projectivization.GlobalDimension`).
+It also proves the converse ({forward}`TauCeti.exists_isAdditiveGenerator_algEquiv_end`): every
+Auslander algebra $`\Gamma` that is an Artin algebra is $`\operatorname{End}_B(M)` for an additive
+generator $`M` of $`\operatorname{mod}(B)`, for some Artin algebra $`B`. The converse of the
+Morita-Tachikawa correspondence ({name}`TauCeti.exists_algEquiv_end_of_two_le_dominantDimension`)
+writes $`\Gamma` as $`\operatorname{End}_B(M)` for a generator-cogenerator $`M`, and the key step is
+that such an $`M` is an additive generator once $`\operatorname{End}_B(M)` has global dimension at
+most two ({forward}`TauCeti.IsGeneratorCogenerator.isAdditiveGenerator_of_globalDimension_le_two`).
+For $`X` in $`\operatorname{mod}(B)`, the cogenerator $`M` gives an exact sequence
+$`0 \to X \to Q_0 \to Q_1` with $`Q_0`, $`Q_1` in $`\operatorname{add}(M)`. The functor
+$`\operatorname{Hom}(M, -)` is left exact and sends $`\operatorname{add}(M)` to finitely generated
+projective right $`\Gamma`-modules, so $`\operatorname{Hom}(M, X)` is a second syzygy of a module of
+projective dimension at most two, hence projective. By projectivization it is
+$`\operatorname{Hom}(M, Q')` for some $`Q'` in $`\operatorname{add}(M)`, the isomorphism is
+composition with a morphism $`Q' \longrightarrow X`, and this morphism is an isomorphism since $`M`
+is a generator. This part works in any abelian category
+({name}`CategoryTheory.IsSeparator.isAdditiveGenerator_of_globalDimension_le_two`, in
+{module}`TauCeti.CategoryTheory.Preadditive.Projectivization.GlobalDimension`).
 
 ## Main definitions
 
-* `TauCeti.IsAuslanderAlgebra Γ`: `Γ` has global dimension at most two and dominant dimension at
-  least two.
+* {forward}`TauCeti.IsAuslanderAlgebra` $`\Gamma`: $`\Gamma` has global dimension at most two and
+  dominant dimension at least two.
 
 ## Main results
 
-* `TauCeti.isAuslanderAlgebra_end`: **the Auslander correspondence, forward direction**: the
-  endomorphism ring of an additive generator of `mod A`, for an Artin algebra `A`, is an Auslander
-  algebra.
-* `TauCeti.IsGeneratorCogenerator.isAdditiveGenerator_of_globalDimension_le_two`: a
-  generator-cogenerator `M` of `mod B`, for an Artin algebra `B`, with `Module.End B M` of global
-  dimension at most two is an additive generator.
-* `TauCeti.exists_isAdditiveGenerator_algEquiv_end`: **the Auslander correspondence, converse**:
-  an Auslander algebra that is an Artin algebra is the endomorphism algebra of an additive
-  generator of `mod B` for some Artin algebra `B`.
+* {forward}`TauCeti.isAuslanderAlgebra_end`: *the Auslander correspondence, forward direction*: the
+  endomorphism ring of an additive generator of $`\operatorname{mod}(A)`, for an Artin algebra $`A`,
+  is an Auslander algebra.
+* {forward}`TauCeti.IsGeneratorCogenerator.isAdditiveGenerator_of_globalDimension_le_two`: a
+  generator-cogenerator $`M` of $`\operatorname{mod}(B)`, for an Artin algebra $`B`, with
+  $`\operatorname{End}_B(M)` of global dimension at most two is an additive generator.
+* {forward}`TauCeti.exists_isAdditiveGenerator_algEquiv_end`: *the Auslander correspondence,
+  converse*: an Auslander algebra that is an Artin algebra is the endomorphism algebra of an
+  additive generator of $`\operatorname{mod}(B)` for some Artin algebra $`B`.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   Studies in Advanced Mathematics 36, CUP (1995), §VI.5, Proposition VI.5.4(a) and
   Proposition VI.5.6 (p. 214).
-* M. Auslander, *Representation dimension of Artin algebras*, Queen Mary College Mathematics Notes,
+* M. Auslander, _Representation dimension of Artin algebras_, Queen Mary College Mathematics Notes,
   London (1971).
 -/
 
@@ -93,9 +101,10 @@ open CategoryTheory
 
 universe u v w
 
-/-- An **Auslander algebra**: a ring `Γ` with `gl.dim Γ ≤ 2 ≤ dom.dim Γ`. Like
-`TauCeti.dominantDimension`, it is stated for any ring, but it is the notion of the literature only
-for Artin algebras. -/
+/-- An *Auslander algebra*: a ring {lean}`Γ` with
+$`\operatorname{gl.dim}(\Gamma) \le 2 \le \operatorname{dom.dim}(\Gamma)`. Like
+{name}`TauCeti.dominantDimension`, it is stated for any ring, but it is the notion of the literature
+only for Artin algebras. -/
 def IsAuslanderAlgebra (Γ : Type u) [Ring Γ] : Prop :=
   TauCeti.globalDimension.{u} Γ ≤ 2 ∧ 2 ≤ dominantDimension Γ
 
@@ -120,20 +129,21 @@ theorem IsAuslanderAlgebra.globalDimension_eq_two_and_dominantDimension_eq_two
     dominantDimension_le_of_globalDimension_le (n := 1) (by simpa using hgl_one) hinj
   exact (by decide : ¬ (2 : ℕ∞) ≤ 1) (hdom.trans hdom_one)
 
-/-- **The Auslander correspondence, forward direction.** For an additive generator `M` of `mod A`,
-for an Artin algebra `A`, the endomorphism ring `Module.End A M` is an Auslander algebra. The base
-ring `R` may live in any universe, and the modules in any universe in which `A` is small. -/
+/-- *The Auslander correspondence, forward direction.* For an additive generator {lean}`M` of
+$`\operatorname{mod}(A)`, for an Artin algebra {lean}`A`, the endomorphism ring
+{lean}`Module.End A M` is an Auslander algebra. The base ring {lean}`R` may live in any universe,
+and the modules in any universe in which {lean}`A` is small. -/
 theorem isAuslanderAlgebra_end (R : Type u) [CommRing R] [IsArtinianRing R] {A : Type v} [Ring A]
     [Algebra R A] [Module.Finite R A] [Small.{w} A] (M : FGModuleCat.{w} A)
     (hM : IsAdditiveGenerator M) : IsAuslanderAlgebra (Module.End A M.obj) :=
   isAuslanderAlgebra_iff.2 ⟨hM.globalDimension_moduleEnd_le_two R,
     two_le_dominantDimension_end R M hM.isGeneratorCogenerator⟩
 
-/-- **Both dimensions of a nonsemisimple Auslander algebra are two**, after Auslander, Reiten and
-Smalø, Proposition VI.5.4(a). For an additive generator `M` of `mod A`, with `A` a nonsemisimple
-Artin algebra, the ring `Module.End A M` has global dimension two and dominant dimension two. This
-is the formulation for left modules over `Module.End A M`; the cited proposition is stated for
-the opposite ring of this endomorphism ring. -/
+/-- *Both dimensions of a nonsemisimple Auslander algebra are two*, after Auslander, Reiten and
+Smalø, Proposition VI.5.4(a). For an additive generator {lean}`M` of $`\operatorname{mod}(A)`, with
+{lean}`A` a nonsemisimple Artin algebra, the ring {lean}`Module.End A M` has global dimension two
+and dominant dimension two. This is the formulation for left modules over {lean}`Module.End A M`;
+the cited proposition is stated for the opposite ring of this endomorphism ring. -/
 theorem IsAdditiveGenerator.globalDimension_moduleEnd_eq_two_and_dominantDimension_moduleEnd_eq_two
     (R : Type u) [CommRing R] [IsArtinianRing R] {A : Type v} [Ring A] [Algebra R A]
     [Module.Finite R A] [Small.{w} A] {M : FGModuleCat.{w} A} (hM : IsAdditiveGenerator M)
@@ -144,10 +154,11 @@ theorem IsAdditiveGenerator.globalDimension_moduleEnd_eq_two_and_dominantDimensi
       (fun _ _ ↦ hM.additiveClosure _) hinj)
 
 open scoped ModuleCat.Algebra in
-/-- **Generator-cogenerators with endomorphism ring of global dimension at most two are additive
-generators.** Let `Q` be a generator-cogenerator of `mod B`, for an Artin algebra `B`. If
-`Module.End B Q` has global dimension at most two, then `Q` is an additive generator of `mod B`.
-This is the key step of the converse of the Auslander correspondence. -/
+/-- *Generator-cogenerators with endomorphism ring of global dimension at most two are additive
+generators.* Let {lean}`Q` be a generator-cogenerator of $`\operatorname{mod}(B)`, for an Artin
+algebra {lean}`B`. If {lean}`Module.End B Q` has global dimension at most two, then {lean}`Q` is an
+additive generator of $`\operatorname{mod}(B)`. This is the key step of the converse of the
+Auslander correspondence. -/
 theorem IsGeneratorCogenerator.isAdditiveGenerator_of_globalDimension_le_two (R : Type u)
     [CommRing R] [IsArtinianRing R] {B : Type v} [Ring B] [Algebra R B] [Module.Finite R B]
     {Q : FGModuleCat.{w} B} (hQ : IsGeneratorCogenerator Q)
@@ -165,11 +176,11 @@ theorem IsGeneratorCogenerator.isAdditiveGenerator_of_globalDimension_le_two (R 
     exact ⟨_, i, additiveClosure_biproduct n, hi⟩
 
 open scoped ModuleCat.Algebra in
-/-- **The Auslander correspondence, converse.** An Auslander algebra `Γ` that is an Artin algebra
-is isomorphic, as an `R`-algebra, to the endomorphism algebra of an additive generator `M` of
-`mod B` for some Artin `R`-algebra `B`. The base ring `R` may live in any universe. Dominant
-dimension alone does not suffice: `k[ε]/(ε²)` has infinite dominant dimension and infinite global
-dimension. -/
+/-- *The Auslander correspondence, converse.* An Auslander algebra {lean}`Γ` that is an Artin
+algebra is isomorphic, as an {lean}`R`-algebra, to the endomorphism algebra of an additive generator
+$`M` of $`\operatorname{mod}(B)` for some Artin {lean}`R`-algebra $`B`. The base ring {lean}`R` may
+live in any universe. Dominant dimension alone does not suffice: $`k[\varepsilon]/(\varepsilon^2)`
+has infinite dominant dimension and infinite global dimension. -/
 theorem exists_isAdditiveGenerator_algEquiv_end (R : Type*) [CommRing R] [IsArtinianRing R]
     (Γ : Type u) [Ring Γ] [Algebra R Γ] [Module.Finite R Γ] (hΓ : IsAuslanderAlgebra Γ) :
     ∃ (B : Type u) (_ : Ring B) (_ : Algebra R B) (_ : Module.Finite R B) (M : FGModuleCat.{u} B),

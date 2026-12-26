@@ -14,18 +14,20 @@ import TauCeti.Topology.Algebra.Nonarchimedean.GeometricSeries
 import TauCeti.Topology.Algebra.Nonarchimedean.Pi
 import TauCeti.Topology.Algebra.Valued.Nonarchimedean
 
+set_option doc.verso true
+
 /-!
 # Formal difference equations over the Laurent field
 
 On a finite tuple of Laurent series, an additive operator that raises the lower bound on
 exponents has iterates tending to zero. The nonarchimedean Neumann series
-(`NonarchimedeanAddGroup.tsum_iterate_sub_apply_tsum_iterate`) then solves the inhomogeneous
+({name}`NonarchimedeanAddGroup.tsum_iterate_sub_apply_tsum_iterate`) then solves the inhomogeneous
 difference equation, with uniqueness from the Hausdorff topology.
 It suffices for one positive iterate to raise the bound, by the finite geometric-sum identity.
 
-In particular, for a matrix `B` with entries of positive order and the dilation `σ`, the equation
-`σ(x) - Bx = y` has a unique formal Laurent solution. This is the formal calculation used for
-nonzero slopes in Ramis, Sauloy and Zhang, *Local analytic classification of q-difference
+In particular, for a matrix $`B` with entries of positive order and the dilation $`\sigma`, the
+equation $`\sigma(x) - Bx = y` has a unique formal Laurent solution. This is the formal calculation
+used for nonzero slopes in Ramis, Sauloy and Zhang, *Local analytic classification of q-difference
 equations*, §3.1.1 and Appendix A.7.
 -/
 
@@ -124,7 +126,7 @@ variable {K ι : Type*} [Field K]
 
 variable [Fintype ι]
 
-/-- A matrix with entries in `X K[[X]]`, followed in its argument by dilation, is a contracting
+/-- A matrix with entries in $`X K[[X]]`, followed in its argument by dilation, is a contracting
 Laurent-series operator. Subtracting the identity gives a bijection. -/
 theorem mulVec_rescale_sub_bijective (B : Matrix ι ι K⸨X⸩) (q : Kˣ)
     (hB : ∀ i j, B i j ∈ lattice K K 1) :
@@ -150,8 +152,8 @@ theorem mulVec_rescale_sub_bijective (B : Matrix ι ι K⸨X⸩) (q : Kˣ)
   rw [← hdiff]
   exact sub_one_bijective_of_mem_lattice_succ T hT
 
-/-- If the entries of `B` have positive order, the inhomogeneous equation
-`σ(x) - Bx = y` has a unique Laurent-series solution for every right-hand side. -/
+/-- If the entries of {lean}`B` have positive order, the inhomogeneous equation
+$`\sigma(x) - Bx = y` has a unique Laurent-series solution for every right-hand side. -/
 theorem rescale_sub_mulVec_bijective (B : Matrix ι ι K⸨X⸩) (q : Kˣ)
     (hB : ∀ i j, B i j ∈ lattice K K 1) :
     Function.Bijective (fun x : ι → K⸨X⸩ ↦ (fun j ↦ rescale q (x j)) - B *ᵥ x) := by
@@ -166,8 +168,8 @@ theorem rescale_sub_mulVec_bijective (B : Matrix ι ι K⸨X⸩) (q : Kˣ)
     rw [map_inv, AlgEquiv.coe_inv, AlgEquiv.symm_apply_apply]
   simpa only [Function.comp_def, hmap, neg_sub, hinv] using hneg.comp h
 
-/-- The normalized formal block equation `σ(X) - A X B = Y` has a unique solution if
-`A` has entries of positive order and `B` has entries of nonnegative order. -/
+/-- The normalized formal block equation $`\sigma(X) - A X B = Y` has a unique solution if
+{lean}`A` has entries of positive order and {lean}`B` has entries of nonnegative order. -/
 theorem rescale_map_sub_mul_mul_bijective {κ : Type*} [Fintype κ]
     (A : Matrix ι ι K⸨X⸩) (B : Matrix κ κ K⸨X⸩) (q : Kˣ)
     (hA : ∀ i j, A i j ∈ lattice K K 1) (hB : ∀ i j, B i j ∈ lattice K K 0) :

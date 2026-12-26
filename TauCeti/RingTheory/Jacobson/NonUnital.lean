@@ -11,6 +11,9 @@ public import Mathlib.RingTheory.Jacobson.Radical
 
 import TauCeti.Algebra.Algebra.Unitization
 import TauCeti.RingTheory.Jacobson.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jacobson radical of a nonunital algebra
@@ -18,36 +21,39 @@ import TauCeti.RingTheory.Jacobson.Basic
 The radical is the inverse image of the Jacobson radical of the external unitization.
 We provide both its two-sided ring ideal and its scalar submodule, so scalar closure is
 retained even without an identity. Quasiregularity characterizes membership and shows
-that this construction agrees with `Ring.jacobson` when the algebra already has a unit.
+that this construction agrees with {name}`Ring.jacobson` when the algebra already has a unit.
 
-For a two-sided ideal `J` of `A`, given as a `NonUnitalSubalgebra` closed under multiplication
-by `A` on both sides, the radical of `J`, viewed as a nonunital algebra in its own right, is
-`J ∩ rad A`. This is the identity `rad J = J ∩ rad A` used in the structure theory of ideals of
+For a two-sided ideal $`J` of $`A`, given as a {name}`NonUnitalSubalgebra` closed under
+multiplication by $`A` on both sides, the radical of $`J`, viewed as a nonunital algebra in its own
+right, is $`J \cap \operatorname{rad} A`. This is the identity
+$`\operatorname{rad} J = J \cap \operatorname{rad} A` used in the structure theory of ideals of
 Banach algebras; in particular ideals of semisimple algebras are semisimple, and an ideal is a
-radical algebra exactly when it lies in `rad A`.
+radical algebra exactly when it lies in $`\operatorname{rad} A`.
 
 These constructions are algebraic; no completeness or norm is required.
 
 ## Main results
 
-* `TauCeti.mem_nonUnitalJacobson_iff_isQuasiregular_smul_add_mul`: radical membership by
+* {forward}`TauCeti.mem_nonUnitalJacobson_iff_isQuasiregular_smul_add_mul`: radical membership by
   quasiregularity.
-* `TauCeti.jacobson_unitization_eq_bot_iff`: over a base ring with zero radical, the unitization
-  is semisimple exactly when the algebra is.
-* `NonUnitalSubalgebra.coe_mem_nonUnitalJacobson_iff`: an element of a two-sided ideal `J` lies
-  in `rad A` exactly when it lies in `rad J`.
-* `NonUnitalSubalgebra.image_coe_nonUnitalJacobson`: `rad J = J ∩ rad A`, as subsets of `A`.
-* `RingHom.le_jacobson_iff_forall_exists_mul_eq_one`: if a ring map restricts to a bijection from a
-  left ideal `I` onto a nonunital subring `J`, then `I` lies in the Jacobson radical exactly when
-  every element of `J` has a quasi-inverse in `J`; `RingHom.forall_exists_mul_eq_one_of_le_jacobson`
-  is the forward implication for a map of `I` onto `J`.
+* {forward}`TauCeti.jacobson_unitization_eq_bot_iff`: over a base ring with zero radical, the
+  unitization is semisimple exactly when the algebra is.
+* {forward}`NonUnitalSubalgebra.coe_mem_nonUnitalJacobson_iff`: an element of a two-sided ideal $`J`
+  lies in $`\operatorname{rad} A` exactly when it lies in $`\operatorname{rad} J`.
+* {forward}`NonUnitalSubalgebra.image_coe_nonUnitalJacobson`:
+  $`\operatorname{rad} J = J \cap \operatorname{rad} A`, as subsets of $`A`.
+* {forward}`RingHom.le_jacobson_iff_forall_exists_mul_eq_one`: if a ring map restricts to a
+  bijection from a left ideal $`I` onto a nonunital subring $`J`, then $`I` lies in the Jacobson
+  radical exactly when every element of $`J` has a quasi-inverse in $`J`;
+  {forward}`RingHom.forall_exists_mul_eq_one_of_le_jacobson` is the forward implication for a map of
+  $`I` onto $`J`.
 
 ## References
 
-* Dales, *Banach Algebras and Automatic Continuity*, §§1.3–1.5.
-* The unitization and quasiregularity interfaces are Mathlib's `Unitization` and
-  `isQuasiregular_iff_isUnit'`. Radical membership uses
-  `TauCeti.Ring.mem_jacobson_iff_isUnit_one_add_mul_left`.
+* Dales, _Banach Algebras and Automatic Continuity_, §§1.3–1.5.
+* The unitization and quasiregularity interfaces are Mathlib's {name}`Unitization` and
+  {name}`isQuasiregular_iff_isUnit'`. Radical membership uses
+  {name}`TauCeti.Ring.mem_jacobson_iff_isUnit_one_add_mul_left`.
 -/
 
 public section
@@ -109,7 +115,7 @@ theorem mem_nonUnitalJacobson_iff_isQuasiregular_smul_add_mul {a : A} :
 variable {R A} in
 /-- Over a base ring with zero Jacobson radical, the external unitization of a nonunital algebra
 has zero Jacobson radical exactly when the algebra does. The radical of the unitization lies in
-the kernel of the augmentation `Unitization.fst`, because its image under the augmentation lies
+the kernel of the augmentation $`\operatorname{fst}`, because its image under the augmentation lies
 in the radical of the base ring. -/
 theorem jacobson_unitization_eq_bot_iff (hR : Ring.jacobson R = ⊥) :
     Ring.jacobson (Unitization R A) = ⊥ ↔ nonUnitalJacobson R A = ⊥ := by
@@ -156,7 +162,7 @@ end Unital
 end TauCeti
 
 /-- Quasiregularity of an element of a right ideal may be tested in the ambient ring: its
-quasi-inverse `y` satisfies `y = -(x + x * y)`, so it lies in the ideal again. -/
+quasi-inverse $`y` satisfies $`y = -(x + x \cdot y)`, so it lies in the ideal again. -/
 theorem NonUnitalSubringClass.isQuasiregular_coe_iff {S A : Type*} [NonUnitalRing A]
     [SetLike S A] [NonUnitalSubringClass S A] {s : S}
     (hr : ∀ (b : A) {y : A}, y ∈ s → y * b ∈ s) {x : s} :
@@ -175,8 +181,8 @@ open TauCeti
 variable {R A : Type*} [CommRing R] [NonUnitalRing A] [Module R A]
   [IsScalarTower R A A] [SMulCommClass R A A] {S : NonUnitalSubalgebra R A}
 
-/-- An element of a right ideal `S` that lies in the radical of the ambient algebra lies in the
-radical of `S`, viewed as a nonunital algebra. -/
+/-- An element of a right ideal {lean}`S` that lies in the radical of the ambient algebra lies in
+the radical of {lean}`S`, viewed as a nonunital algebra. -/
 theorem mem_nonUnitalJacobson_of_coe_mem (hr : ∀ (b : A) {y : A}, y ∈ S → y * b ∈ S) {a : S}
     (ha : (a : A) ∈ nonUnitalJacobson R A) : a ∈ nonUnitalJacobson R S := by
   rw [mem_nonUnitalJacobson_iff_isQuasiregular_smul_add_mul] at ha ⊢
@@ -184,8 +190,8 @@ theorem mem_nonUnitalJacobson_of_coe_mem (hr : ∀ (b : A) {y : A}, y ∈ S → 
   rw [← NonUnitalSubringClass.isQuasiregular_coe_iff hr]
   simpa using ha r b
 
-/-- For a two-sided ideal `S`, an element of `S` lies in the radical of the ambient algebra
-exactly when it lies in the radical of `S`, viewed as a nonunital algebra. -/
+/-- For a two-sided ideal {lean}`S`, an element of {lean}`S` lies in the radical of the ambient
+algebra exactly when it lies in the radical of {lean}`S`, viewed as a nonunital algebra. -/
 theorem coe_mem_nonUnitalJacobson_iff (hl : ∀ (b : A) {y : A}, y ∈ S → b * y ∈ S)
     (hr : ∀ (b : A) {y : A}, y ∈ S → y * b ∈ S) {a : S} :
     (a : A) ∈ nonUnitalJacobson R A ↔ a ∈ nonUnitalJacobson R S := by
@@ -209,8 +215,8 @@ theorem coe_mem_nonUnitalJacobson_iff (hl : ∀ (b : A) {y : A}, y ∈ S → b *
     noncomm_ring
   exact (hcomm.isUnit_mul_iff.mp (hfac ▸ hsq)).1
 
-/-- **The radical of an ideal.** For a two-sided ideal `S`, the radical of `S`, viewed as a
-nonunital algebra, is `S ∩ rad A`. -/
+/-- *The radical of an ideal.* For a two-sided ideal {lean}`S`, the radical of {lean}`S`, viewed as
+a nonunital algebra, is $`S \cap \operatorname{rad} A`. -/
 theorem image_coe_nonUnitalJacobson (hl : ∀ (b : A) {y : A}, y ∈ S → b * y ∈ S)
     (hr : ∀ (b : A) {y : A}, y ∈ S → y * b ∈ S) :
     ((↑) : S → A) '' (nonUnitalJacobson R S : Set S) = (S : Set A) ∩ nonUnitalJacobson R A := by
@@ -245,8 +251,9 @@ namespace RingHom
 
 variable {U B : Type*} [Ring U] [Ring B] (φ : U →+* B) {I : Ideal U} {J : NonUnitalSubring B}
 
-/-- If a ring map `φ : U → B` sends a left ideal `I` contained in the Jacobson radical of `U` onto
-a nonunital subring `J`, then every element of `J` has a quasi-inverse in `J`. -/
+/-- If a ring map $`\varphi : U \to B` sends a left ideal {lean}`I` contained in the Jacobson
+radical of {lean}`U` onto a nonunital subring {lean}`J`, then every element of {lean}`J` has a
+quasi-inverse in {lean}`J`. -/
 theorem forall_exists_mul_eq_one_of_le_jacobson (hmaps : Set.MapsTo φ I J)
     (hsurj : Set.SurjOn φ I J) (hI : I ≤ Ring.jacobson U) :
     ∀ x ∈ J, ∃ y ∈ J, (1 + x) * (1 + y) = 1 := by
@@ -262,8 +269,9 @@ theorem forall_exists_mul_eq_one_of_le_jacobson (hmaps : Set.MapsTo φ I J)
   refine ⟨φ (↑u⁻¹ - 1), hmaps hu1, ?_⟩
   simp only [← map_one φ, ← map_add, ← map_mul, add_sub_cancel, ← hu, u.mul_inv]
 
-/-- Let `φ : U → B` restrict to a bijection from the left ideal `I` onto `J`. Then `I` lies in the
-Jacobson radical of `U` exactly when every element of `J` has a quasi-inverse in `J`. -/
+/-- Let $`\varphi : U \to B` restrict to a bijection from the left ideal {lean}`I` onto {lean}`J`.
+Then {lean}`I` lies in the Jacobson radical of {lean}`U` exactly when every element of {lean}`J` has
+a quasi-inverse in {lean}`J`. -/
 theorem le_jacobson_iff_forall_exists_mul_eq_one (hφ : Set.BijOn φ I J) :
     I ≤ Ring.jacobson U ↔ ∀ x ∈ J, ∃ y ∈ J, (1 + x) * (1 + y) = 1 := by
   refine ⟨φ.forall_exists_mul_eq_one_of_le_jacobson hφ.mapsTo hφ.surjOn, fun h => ?_⟩

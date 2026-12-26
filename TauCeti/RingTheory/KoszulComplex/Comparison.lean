@@ -10,34 +10,40 @@ public import Mathlib.RingTheory.Ideal.Cotangent
 public import TauCeti.RingTheory.KoszulComplex.Basis
 import Mathlib.RingTheory.Ideal.Colon
 import TauCeti.RingTheory.Ideal.Cotangent.LinearIndependent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps out of a Koszul complex that are injective modulo an ideal
 
-Let `M` be a free module with basis `(bᵢ)` and let `φ : M → R` be a linear functional, with
-values `xᵢ = φ(bᵢ)`. This file proves the inductive step of the proof of Stacks, Lemma 10.110.3
-(00OA). Suppose the `xᵢ` lie in an ideal `I` and are linearly independent in `I/I²`, and compare
-the Koszul complex with a complex whose differential `d'` lands in `I` times its target, as for a
-minimal free resolution over a local ring with `I` the maximal ideal. If a chain map `α` is
-injective modulo `I` in degree `n`, with free target, then it is injective modulo `I` in degree
-`n + 1`: if `α(z) ∈ I F'` then `α(d z) = d'(α z) ∈ I² F`, so `∑ xᵢ α(ιᵢ z) ∈ I² F`, where `ιᵢ` is
-the contraction by the coordinate `bᵢ*`, whence every `α(ιᵢ z) ∈ I F`, every `ιᵢ z ∈ I ⋀ⁿ M`,
-and finally `z ∈ I ⋀ⁿ⁺¹ M` by `Module.Basis.mem_smul_top_iff_forall_koszulDifferential_coord_mem`.
+Let $`M` be a free module with basis $`(b_i)` and let $`\varphi : M \to R` be a linear functional,
+with values $`x_i = \varphi(b_i)`. This file proves the inductive step of the proof of Stacks, Lemma
+10.110.3 (00OA). Suppose the $`x_i` lie in an ideal $`I` and are linearly independent in $`I/I^2`,
+and compare the Koszul complex with a complex whose differential $`d'` lands in $`I` times its
+target, as for a minimal free resolution over a local ring with $`I` the maximal ideal. If a chain
+map $`\alpha` is injective modulo $`I` in degree $`n`, with free target, then it is injective modulo
+$`I` in degree $`n + 1`: if $`\alpha(z) \in I F'` then $`\alpha(d z) = d'(\alpha z) \in I^2 F`, so
+$`\sum_i x_i \alpha(\iota_i z) \in I^2 F`, where $`\iota_i` is the contraction by the coordinate
+$`b_i^*`, whence every $`\alpha(\iota_i z) \in I F`, every $`\iota_i z \in I \bigwedge^n M`, and
+finally $`z \in I \bigwedge^{n+1} M` by
+{name}`Module.Basis.mem_smul_top_iff_forall_koszulDifferential_coord_mem`.
 
 Iterating the step, a chain map from the Koszul complex into a complex of free modules whose
-differentials land in `I` times their targets is injective modulo `I` in every degree as soon as
-it is so in degree `0`. In degree `0` this holds whenever the chain map lies over the augmentation
-`⋀⁰ M ≅ R → R ⧸ I`.
+differentials land in $`I` times their targets is injective modulo $`I` in every degree as soon as
+it is so in degree $`0`. In degree $`0` this holds whenever the chain map lies over the augmentation
+$`\bigwedge^0 M \cong R \to R / I`.
 
 ## Main results
 
-* `LinearMap.comap_smul_top_le_of_comp_eq_mkQ_zeroEquiv`: a map out of `⋀⁰ M` lifting the
-  augmentation `⋀⁰ M ≅ R → R ⧸ I` is injective modulo `I`.
-* `Module.Basis.comap_smul_top_le_of_comp_koszulDifferential`: a map compatible with the Koszul
-  differential and a differential landing in `I` times its target is injective modulo `I` in
-  degree `n + 1` if it is so in degree `n`.
-* `Module.Basis.comap_smul_top_le_of_hom_koszulComplex`: a chain map from the Koszul complex into
-  such a complex of free modules is injective modulo `I` in every degree if it is so in degree `0`.
+* {forward}`LinearMap.comap_smul_top_le_of_comp_eq_mkQ_zeroEquiv`: a map out of $`\bigwedge^0 M`
+  lifting the augmentation $`\bigwedge^0 M \cong R \to R / I` is injective modulo $`I`.
+* {forward}`Module.Basis.comap_smul_top_le_of_comp_koszulDifferential`: a map compatible with the
+  Koszul differential and a differential landing in $`I` times its target is injective modulo $`I`
+  in degree $`n + 1` if it is so in degree $`n`.
+* {forward}`Module.Basis.comap_smul_top_le_of_hom_koszulComplex`: a chain map from the Koszul
+  complex into such a complex of free modules is injective modulo $`I` in every degree if it is so
+  in degree $`0`.
 
 ## References
 
@@ -54,9 +60,10 @@ namespace LinearMap
 
 variable {R : Type u} [CommRing R] {M : Type v} [AddCommGroup M] [Module R M]
 
-/-- **Degree `0` of the comparison with a Koszul complex.** A map `α : ⋀⁰ M → F` lifting the
-augmentation `⋀⁰ M ≅ R → R ⧸ I` along some `π : F → R ⧸ I` is injective modulo `I`: `α(z) ∈ I F`
-forces `z ∈ I ⋀⁰ M`, as `π` carries `I F` into `I (R ⧸ I) = 0`. -/
+/-- *Degree $`0` of the comparison with a Koszul complex.* A map $`\alpha : \bigwedge^0 M \to F`
+lifting the augmentation $`\bigwedge^0 M \cong R \to R / I` along some $`\pi : F \to R / I` is
+injective modulo {lean}`I`: $`\alpha(z) \in I F` forces $`z \in I \bigwedge^0 M`, as {lean}`π`
+carries $`I F` into $`I (R / I) = 0`. -/
 theorem comap_smul_top_le_of_comp_eq_mkQ_zeroEquiv {F : Type*} [AddCommGroup F] [Module R F]
     {I : Ideal R} (α : ⋀[R]^0 M →ₗ[R] F) (π : F →ₗ[R] R ⧸ I)
     (h : π ∘ₗ α = I.mkQ ∘ₗ (exteriorPower.zeroEquiv R M).toLinearMap) :
@@ -84,10 +91,12 @@ namespace Module.Basis
 variable {R : Type u} [CommRing R] {M : Type v} [AddCommGroup M] [Module R M] {ι : Type*}
 
 
-/-- **The inductive step of Stacks 00OA.** Let `φ(bᵢ) ∈ I` be linearly independent in `I/I²`,
-let `d : F' → F` be a map into a free module with image in `I F`, and let `α`, `α'` be maps out of
-`⋀ⁿ M` and `⋀ⁿ⁺¹ M` with `d ∘ α' = α ∘ d_φ`, where `d_φ` is the Koszul differential of `φ`. If
-`α` is injective modulo `I`, i.e. `α(z) ∈ I F` forces `z ∈ I ⋀ⁿ M`, then so is `α'`. -/
+/-- *The inductive step of Stacks 00OA.* Let $`\varphi(b_i) \in I` be linearly independent in
+$`I/I^2`, let $`d : F' \to F` be a map into a free module with image in $`I F`, and let {lean}`α`,
+{lean}`α'` be maps out of $`\bigwedge^n M` and $`\bigwedge^{n+1} M` with
+$`d \circ \alpha' = \alpha \circ d_{\varphi}`, where $`d_{\varphi}` is the Koszul differential of
+{lean}`φ`. If {lean}`α` is injective modulo {lean}`I`, i.e. $`\alpha(z) \in I F` forces
+$`z \in I \bigwedge^n M`, then so is {lean}`α'`. -/
 theorem comap_smul_top_le_of_comp_koszulDifferential [Finite ι] (b : Module.Basis ι R M)
     (φ : Module.Dual R M) {I : Ideal R} (hφ : ∀ i, φ (b i) ∈ I)
     (hli : LinearIndependent (R ⧸ I) fun i ↦ I.toCotangent ⟨φ (b i), hφ i⟩)
@@ -112,11 +121,11 @@ theorem comap_smul_top_le_of_comp_koszulDifferential [Finite ι] (b : Module.Bas
   refine (b.mem_smul_top_iff_forall_koszulDifferential_coord_mem I z).mpr fun i ↦ hα ?_
   exact I.mem_smul_top_of_sum_smul_mem_sq_smul_top hli hd' i
 
-/-- **Comparison of a Koszul complex with a minimal complex** (Stacks 00OA). Let `φ(bᵢ) ∈ I` be
-linearly independent in `I/I²`, and let `α : K(φ) → F` be a chain map into a complex of free
-modules whose differentials land in `I` times their targets. If `α` is injective modulo `I` in
-degree `0`, then it is injective modulo `I` in every degree: `α(z) ∈ I Fₙ` forces
-`z ∈ I ⋀ⁿ M`. -/
+/-- *Comparison of a Koszul complex with a minimal complex* (Stacks 00OA). Let $`\varphi(b_i) \in I`
+be linearly independent in $`I/I^2`, and let $`\alpha : K(\varphi) \to F` be a chain map into a
+complex of free modules whose differentials land in {lean}`I` times their targets. If {lean}`α` is
+injective modulo {lean}`I` in degree $`0`, then it is injective modulo {lean}`I` in every degree:
+$`\alpha(z) \in I F_n` forces $`z \in I \bigwedge^n M`. -/
 theorem comap_smul_top_le_of_hom_koszulComplex [Finite ι] (b : Module.Basis ι R M)
     (φ : Module.Dual R M) {I : Ideal R} (hφ : ∀ i, φ (b i) ∈ I)
     (hli : LinearIndependent (R ⧸ I) fun i ↦ I.toCotangent ⟨φ (b i), hφ i⟩)

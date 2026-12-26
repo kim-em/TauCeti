@@ -10,37 +10,41 @@ public import Mathlib.Algebra.Module.Projective
 public import TauCeti.RingTheory.KrullSchmidt.Existence
 
 import TauCeti.LinearAlgebra.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cancellation of direct summands
 
-Azumaya's cancellation argument says that a module whose endomorphism ring is local cancels from
-a finite direct sum.  Concretely, if `End(P)` is local and `M × P ≃ N × P`, then `M ≃ N`.
-This is the one-summand form of Krull--Schmidt cancellation; iterating it over an indecomposable
-decomposition cancels an arbitrary Krull--Schmidt module.
+Azumaya's cancellation argument says that a module whose endomorphism ring is local cancels from a
+finite direct sum. Concretely, if $`\operatorname{End}(P)` is local and
+$`M \times P \simeq N \times P`, then $`M \simeq N`. This is the one-summand form of Krull--Schmidt
+cancellation; iterating it over an indecomposable decomposition cancels an arbitrary Krull--Schmidt
+module.
 
 This theorem does not require finite generation.  Finiteness enters applications only in proving
 that the common summand decomposes into pieces with local endomorphism rings.  A module of finite
 length does, by Fitting's lemma, so every common summand of finite length cancels.  The modules
 being compared need not have finite length themselves.
 
-A consequence is that two surjections `s t : M → P` onto a projective module of finite length
-differ by an automorphism of `M`.
+A consequence is that two surjections $`s t : M \to P` onto a projective module of finite length
+differ by an automorphism of $`M`.
 
 ## Main results
 
-* `TauCeti.nonempty_linearEquiv_of_prod_linearEquiv_of_isLocalRing_end`: a common summand with
-  local endomorphism ring cancels from a linear equivalence.
-* `TauCeti.nonempty_linearEquiv_of_prod_linearEquiv_of_isFiniteLength`: a common summand of finite
-  length cancels from a linear equivalence.
-* `TauCeti.exists_linearEquiv_comp_eq_of_surjective`: two surjections onto a projective module of
-  finite length differ by an automorphism of their source.
+* {forward}`TauCeti.nonempty_linearEquiv_of_prod_linearEquiv_of_isLocalRing_end`: a common summand
+  with local endomorphism ring cancels from a linear equivalence.
+* {forward}`TauCeti.nonempty_linearEquiv_of_prod_linearEquiv_of_isFiniteLength`: a common summand of
+  finite length cancels from a linear equivalence.
+* {forward}`TauCeti.exists_linearEquiv_comp_eq_of_surjective`: two surjections onto a projective
+  module of finite length differ by an automorphism of their source.
 
 ## References
 
 * G. Azumaya, *Corrections and supplementaries to my paper concerning Krull--Remak--Schmidt's
   theorem*, Nagoya Math. J. 1 (1950), 117--124.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, second edition,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, second edition,
   Proposition (5.6.10)(i).
 * I. Assem, D. Simson, A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras, Vol. 1*, Section I.4.
@@ -59,9 +63,9 @@ variable {M : Type v} [AddCommMonoid M] [Module A M]
 variable {N : Type w} [AddCommMonoid N] [Module A N]
 variable {P : Type x} [AddCommGroup P] [Module A P]
 
-/-- **Block Gaussian elimination for a summand with local endomorphism ring.** If `End_A(P)` is
-local and `e : M × P ≃ N × P`, then some linear equivalence `M × P ≃ N × P` has an invertible
-lower-right block `P → P`. -/
+/-- *Block Gaussian elimination for a summand with local endomorphism ring.* If
+$`\operatorname{End}_A(P)` is local and $`e : M \times P \simeq N \times P`, then some linear
+equivalence $`M \times P \simeq N \times P` has an invertible lower-right block $`P \to P`. -/
 theorem _root_.LinearEquiv.exists_linearEquiv_isUnit_snd_comp_inr_of_isLocalRing_end
     [IsLocalRing (Module.End A P)] (e : (M × P) ≃ₗ[A] (N × P)) :
     ∃ e₁ : (M × P) ≃ₗ[A] (N × P), IsUnit
@@ -114,11 +118,12 @@ theorem _root_.LinearEquiv.exists_linearEquiv_isUnit_snd_comp_inr_of_isLocalRing
     ext p
     simp [b, d, LinearMap.add_apply]
 
-/-- **Cancellation of a summand with local endomorphism ring.** If `End_A(P)` is local, a linear
-equivalence `M × P ≃ N × P` induces a linear equivalence `M ≃ N`.
+/-- *Cancellation of a summand with local endomorphism ring.* If $`\operatorname{End}_A(P)` is
+local, a linear equivalence $`M \times P \simeq N \times P` induces a linear equivalence
+$`M \simeq N`.
 
-Only `P` needs additive inverses; `M` and `N` may be semimodules over a semiring. No finiteness
-assumption is needed. The local endomorphism hypothesis already implies that `P`
+Only {lean}`P` needs additive inverses; {lean}`M` and {lean}`N` may be semimodules over a semiring.
+No finiteness assumption is needed. The local endomorphism hypothesis already implies that {lean}`P`
 is indecomposable; this is the one-summand cancellation step iterated in Krull--Schmidt--Azumaya
 cancellation. -/
 theorem nonempty_linearEquiv_of_prod_linearEquiv_of_isLocalRing_end
@@ -136,10 +141,10 @@ variable {M : Type v} [AddCommMonoid M] [Module A M]
 variable {N : Type w} [AddCommMonoid N] [Module A N]
 variable {P : Type x} [AddCommGroup P] [Module A P]
 
-/-- **Cancellation of a summand of finite length.** If `P` has finite length, a linear equivalence
-`M × P ≃ N × P` induces a linear equivalence `M ≃ N`.
+/-- *Cancellation of a summand of finite length.* If {lean}`P` has finite length, a linear
+equivalence $`M \times P \simeq N \times P` induces a linear equivalence $`M \simeq N`.
 
-No finiteness is required of `M` and `N`. -/
+No finiteness is required of {lean}`M` and {lean}`N`. -/
 theorem nonempty_linearEquiv_of_prod_linearEquiv_of_isFiniteLength (hP : IsFiniteLength A P)
     (h : Nonempty ((M × P) ≃ₗ[A] (N × P))) : Nonempty (M ≃ₗ[A] N) := by
   obtain ⟨_, _⟩ := isFiniteLength_iff_isNoetherian_isArtinian.mp hP
@@ -186,9 +191,9 @@ variable {M : Type v} [AddCommGroup M] [Module A M]
 variable {N : Type w} [AddCommGroup N] [Module A N]
 variable {P : Type x} [AddCommGroup P] [Module A P]
 
-/-- **Two surjections onto a projective module of finite length differ by an automorphism.** If
-`P` is projective of finite length and `s t : M → P` are surjective, then `t ∘ θ = s` for some
-automorphism `θ` of `M`. -/
+/-- *Two surjections onto a projective module of finite length differ by an automorphism.* If
+{lean}`P` is projective of finite length and $`s t : M \to P` are surjective, then
+$`t \circ \theta = s` for some automorphism $`\theta` of {lean}`M`. -/
 theorem exists_linearEquiv_comp_eq_of_surjective [Module.Projective A P] (hP : IsFiniteLength A P)
     {s t : M →ₗ[A] P} (hs : Function.Surjective s) (ht : Function.Surjective t) :
     ∃ θ : M ≃ₗ[A] M, t ∘ₗ θ.toLinearMap = s := by

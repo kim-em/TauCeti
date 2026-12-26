@@ -8,35 +8,40 @@ module
 public import Mathlib.RingTheory.Localization.Away.Basic
 
 import TauCeti.RingTheory.Localization.Away.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localization commutes with binary products of commutative semirings
 
-If ring homomorphisms `f₁ : A →+* B₁` and `f₂ : A →+* B₂` identify `A` with `B₁ × B₂` (that is,
-`x ↦ (f₁ x, f₂ x)` is bijective), and `M : Submonoid A` is a submonoid, then for any localizations
-`S` of `A` at `M`, `S₁` of `B₁` at `M.map f₁`, and `S₂` of `B₂` at `M.map f₂`, the product
-`S₁ × S₂` is itself a localization of `A` at `M` (`IsLocalization.prod_of_bijective`), and hence
-the induced product map `S → S₁ × S₂` is bijective (`IsLocalization.bijective_prod_map`).
-Specializing to `M = Submonoid.powers r` gives the corresponding result for away localizations
-(`IsLocalization.Away.bijective_prod_map`).
+If ring homomorphisms $`f_1` from $`A` to $`B_1` and $`f_2` from $`A` to $`B_2` identify $`A` with
+$`B_1 \times B_2` (that is, $`x \mapsto (f_1 x, f_2 x)` is bijective), and $`M \subseteq A` is a
+submonoid, then for any localizations $`S` of $`A` at $`M`, $`S_1` of $`B_1` at the image $`f_1(M)`
+({name}`Submonoid.map`), and $`S_2` of $`B_2` at $`f_2(M)`, the product $`S_1 \times S_2` is itself
+a localization of $`A` at $`M` ({forward}`IsLocalization.prod_of_bijective`), and hence the induced
+product map $`S \to S_1 \times S_2` is bijective ({forward}`IsLocalization.bijective_prod_map`).
+Specializing to $`M = \operatorname{powers}(r)` gives the corresponding result for away
+localizations ({forward}`IsLocalization.Away.bijective_prod_map`).
 
 ## Main results
 
-* `IsLocalization.prod_of_bijective`: if `f₁ : A →+* B₁` and `f₂ : A →+* B₂` identify `A` with
-  `B₁ × B₂`, then `S₁ × S₂` is a localization of `A` at `M` via the induced `A`-algebra structure.
-* `IsLocalization.bijective_prod_map`: localization at an arbitrary submonoid `M` preserves
-  binary-product decompositions of commutative semirings.
-* `IsLocalization.Away.bijective_prod_map`: specialization to away localizations
-  `IsLocalization.Away r S`.
+* {forward}`IsLocalization.prod_of_bijective`: if $`f_1` from $`A` to $`B_1` and $`f_2` from $`A` to
+  $`B_2` identify $`A` with $`B_1 \times B_2`, then $`S_1 \times S_2` is a localization of $`A` at
+  $`M` via the induced $`A`-algebra structure.
+* {forward}`IsLocalization.bijective_prod_map`: localization at an arbitrary submonoid $`M`
+  preserves binary-product decompositions of commutative semirings.
+* {forward}`IsLocalization.Away.bijective_prod_map`: specialization to away localizations
+  {name}`IsLocalization.Away` of $`r` and $`S`.
 -/
 
 public section
 
 namespace IsLocalization
 
-/-- If `f₁ : A →+* B₁` and `f₂ : A →+* B₂` identify `A` with `B₁ × B₂`, and `S₁ × S₂` carries an
-`A`-algebra structure compatible with `f₁` and `f₂`, then `S₁ × S₂` is a localization of `A` at
-`M`. -/
+/-- If {lean}`f₁ : A →+* B₁` and {lean}`f₂ : A →+* B₂` identify {lean}`A` with $`B_1 \times B_2`,
+and $`S_1 \times S_2` carries an {lean}`A`-algebra structure compatible with {lean}`f₁` and
+{lean}`f₂`, then $`S_1 \times S_2` is a localization of {lean}`A` at {lean}`M`. -/
 theorem prod_of_bijective {A B₁ B₂ S₁ S₂ : Type*} [CommSemiring A] [CommSemiring B₁]
     [CommSemiring B₂] [CommSemiring S₁] [CommSemiring S₂]
     [Algebra B₁ S₁] [Algebra B₂ S₂] [Algebra A (S₁ × S₂)]
@@ -75,9 +80,10 @@ theorem prod_of_bijective {A B₁ B₂ S₁ S₂ : Type*} [CommSemiring A] [Comm
     · simpa only [map_mul, mul_assoc, mul_left_comm] using congrArg (f₁ m₂ * ·) hm₁_eq
     · simpa only [map_mul, mul_assoc] using congrArg (f₂ m₁ * ·) hm₂_eq
 
-/-- If `f₁ : A →+* B₁` and `f₂ : A →+* B₂` identify `A` with `B₁ × B₂`, then the induced map from
-a localization `S` of `A` at `M` to `S₁ × S₂` (localizations of `B₁` at `M.map f₁` and `B₂` at
-`M.map f₂`) is bijective. -/
+/-- If {lean}`f₁ : A →+* B₁` and {lean}`f₂ : A →+* B₂` identify {lean}`A` with $`B_1 \times B_2`,
+then the induced map from a localization {lean}`S` of {lean}`A` at {lean}`M` to $`S_1 \times S_2`
+(localizations of {lean}`B₁` at {lean}`M.map f₁` and {lean}`B₂` at {lean}`M.map f₂`) is bijective.
+-/
 theorem bijective_prod_map {A B₁ B₂ S S₁ S₂ : Type*} [CommSemiring A] [CommSemiring B₁]
     [CommSemiring B₂] [CommSemiring S] [CommSemiring S₁] [CommSemiring S₂]
     [Algebra A S] [Algebra B₁ S₁] [Algebra B₂ S₂]
@@ -104,9 +110,10 @@ theorem bijective_prod_map {A B₁ B₂ S S₁ S₂ : Type*} [CommSemiring A] [C
   rw [heq]
   exact e.bijective
 
-/-- Specialization of `IsLocalization.bijective_prod_map` to away localizations: if `f₁ : A →+* B₁`
-and `f₂ : A →+* B₂` identify `A` with `B₁ × B₂`, then the induced map
-`S → S₁ × S₂` on localizations away from `r`, `f₁ r`, `f₂ r` is bijective. -/
+/-- Specialization of {name}`IsLocalization.bijective_prod_map` to away localizations: if
+{lean}`f₁ : A →+* B₁` and {lean}`f₂ : A →+* B₂` identify {lean}`A` with $`B_1 \times B_2`, then the
+induced map $`S \to S_1 \times S_2` on localizations away from {lean}`r`, {lean}`f₁ r`, {lean}`f₂ r`
+is bijective. -/
 theorem Away.bijective_prod_map {A B₁ B₂ S S₁ S₂ : Type*} [CommSemiring A] [CommSemiring B₁]
     [CommSemiring B₂] [CommSemiring S] [CommSemiring S₁] [CommSemiring S₂]
     [Algebra A S] [Algebra B₁ S₁] [Algebra B₂ S₂]

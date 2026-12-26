@@ -8,13 +8,16 @@ module
 public import Mathlib.Algebra.EuclideanDomain.Int
 public import Mathlib.LinearAlgebra.FreeModule.PID
 public import TauCeti.RingTheory.KrullSchmidt.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Indecomposable integral lattices
 
-`TauCeti.exists_isInternal_isIndecomposableModule_of_finite_of_isTorsionFree` applies
-`TauCeti.exists_isInternal_isIndecomposableModule_of_isNoetherian` to an integral lattice
-over any ring, retaining freeness and finiteness over `ℤ` on each summand.
+{forward}`TauCeti.exists_isInternal_isIndecomposableModule_of_finite_of_isTorsionFree` applies
+{name}`TauCeti.exists_isInternal_isIndecomposableModule_of_isNoetherian` to an integral lattice
+over any ring, retaining freeness and finiteness over $`\mathbb{Z}` on each summand.
 -/
 
 public section
@@ -23,9 +26,10 @@ open Module
 
 namespace TauCeti
 
-/-- A module over a ring `A` that is finite and torsion-free over `ℤ` is the internal direct sum
-of finitely many indecomposable `A`-submodules that are finite and free over `ℤ`. This applies in
-particular to lattices over `ℤ`-orders and to `ℤ[G]`-lattices. -/
+/-- A module over a ring {lean}`A` that is finite and torsion-free over $`\mathbb{Z}` is the
+internal direct sum of finitely many indecomposable {lean}`A`-submodules that are finite and free
+over $`\mathbb{Z}`. This applies in particular to lattices over $`\mathbb{Z}`-orders and to
+$`\mathbb{Z}[G]`-lattices. -/
 theorem exists_isInternal_isIndecomposableModule_of_finite_of_isTorsionFree
     {A L : Type*} [Ring A] [AddCommGroup L] [Module A L]
     [Module.Finite ℤ L] [IsTorsionFree ℤ L] :

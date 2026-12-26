@@ -11,34 +11,40 @@ public import Mathlib.RingTheory.Length
 public import Mathlib.RingTheory.PrincipalIdealDomain
 import TauCeti.RingTheory.Length
 import TauCeti.RingTheory.Length.Endomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Colengths of lattices exchanged by two operators
 
-Let `S, B, P` be submodules of a module `M` over a commutative ring, `U, D` endomorphisms of `M`
-and `c, d` scalars such that `D(S) ≤ B`, `D(P) ≤ P`, `U (D x) = c • x` on `S ⊓ P` and
-`d • x ∈ P → x ∈ P`. Writing `S' = S ⊓ P`, this file proves the exchange bound
-`length (S' ⧸ d U(S')) ≤ length (B ⧸ dS) + length (S' ⧸ cS')` in `ℕ∞`, all lengths being
-`Module.length`. For submodules `X, Y` of `M` the quotient `X ⧸ Y` is written
-`↥X ⧸ Y.comap X.subtype`, that is `X ⧸ (X ⊓ Y)`, which is `X ⧸ Y` when `Y ≤ X`.
+Let $`S, B, P` be submodules of a module $`M` over a commutative ring, $`U, D` endomorphisms of $`M`
+and $`c, d` scalars such that $`D(S) \le B`, $`D(P) \le P`, $`U(D(x)) = c \cdot x` on $`S \sqcap P`
+and $`d \cdot x \in P \to x \in P`. Writing $`S' = S \sqcap P`, this file proves the exchange bound
+$`\operatorname{length}(S' / d\,U(S')) \le \operatorname{length}(B / dS) + \operatorname{length}(S' / cS')`
+in {lean}`ℕ∞`, all lengths being {name}`Module.length`. For submodules $`X, Y` of $`M` the quotient
+$`X / Y` is written the quotient of $`X` by the {name}`Submodule.comap` of $`Y` along the
+{name}`Submodule.subtype` of $`X`, that is $`X / (X \sqcap Y)`, which is $`X / Y` when $`Y \le X`.
 
-Let `B'` be the set of `x ∈ B ⊓ P` with `U x ∈ S'` (all of `B ⊓ P` when `U(B) ≤ S` and
-`U(P) ≤ P`). The left side is filtered by the image of `U(B')` and by `S' ⧸ U(B')`. The latter is
-a quotient of `S' ⧸ cS'`, since `cs = U(Ds)` with `Ds ∈ B'`. The former is the image of
-`B' ⧸ (B' ⊓ dS)` under `U`, because an element `ds` of `B'` with `s ∈ S` has `s ∈ P`, and
-`B' ⧸ (B' ⊓ dS)` embeds in `B ⧸ (B ⊓ dS)`. No inclusion `U(B) ≤ S`, `U(P) ≤ P` or `dS ≤ B` is
-needed. Over a principal ideal domain with an irreducible `ϖ`, `c = ϖ ^ e`, `d = ϖ ^ b` and `S`
-finitely generated and torsion-free, the last term is at most `e * rank S` by the sandwich bound
-`TauCeti.length_quotient_le_mul_finrank`.
+Let $`B'` be the set of $`x \in B \sqcap P` with $`U x \in S'` (all of $`B \sqcap P` when
+$`U(B) \le S` and $`U(P) \le P`). The left side is filtered by the image of $`U(B')` and by
+$`S' / U(B')`. The latter is a quotient of $`S' / cS'`, since $`cs = U(Ds)` with $`Ds \in B'`. The
+former is the image of $`B' / (B' \sqcap dS)` under $`U`, because an element $`ds` of $`B'` with
+$`s \in S` has $`s \in P`, and $`B' / (B' \sqcap dS)` embeds in $`B / (B \sqcap dS)`. No inclusion
+$`U(B) \le S`, $`U(P) \le P` or $`dS \le B` is needed. Over a principal ideal domain with an
+irreducible $`\varpi`, $`c = \varpi^e`, $`d = \varpi^b` and $`S` finitely generated and
+torsion-free, the last term is at most $`e \cdot \operatorname{rank} S` by the sandwich bound
+{name}`TauCeti.length_quotient_le_mul_finrank`.
 
 ## Main results
 
-* `TauCeti.length_quotient_smul_map_inf_le_add`: the exchange bound, with scalars `c, d`.
-* `TauCeti.length_quotient_pow_smul_map_inf_le_add_mul_finrank`: the exchange bound over a
-  principal ideal domain, with `c = ϖ ^ e`, `d = ϖ ^ b` and the last term `e * rank S`.
+* {forward}`TauCeti.length_quotient_smul_map_inf_le_add`: the exchange bound, with scalars $`c, d`.
+* {forward}`TauCeti.length_quotient_pow_smul_map_inf_le_add_mul_finrank`: the exchange bound over a
+  principal ideal domain, with $`c = \varpi^e`, $`d = \varpi^b` and the last term
+  $`e \cdot \operatorname{rank} S`.
 
 The subadditivity of colengths used together with it is
-`TauCeti.length_quotient_comap_subtype_map_comp_le` and its consequences.
+{name}`TauCeti.length_quotient_comap_subtype_map_comp_le` and its consequences.
 -/
 
 public section
@@ -51,12 +57,13 @@ section Exchange
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
-/-- **The exchange bound.** Let `S, B, P` be submodules of `M`, `U, D` endomorphisms of `M` and
-`c, d : R` with `D(S) ≤ B`, `D(P) ≤ P`, `U (D x) = c • x` for `x ∈ S ⊓ P`, and
-`d • x ∈ P → x ∈ P` for every `x`. Then, in `ℕ∞`, writing `S' = S ⊓ P`,
-`length (S' ⧸ (S' ⊓ d • U(S'))) ≤ length (B ⧸ (B ⊓ d • S)) + length (S' ⧸ c S')`.
-No inclusion `U(B) ≤ S`, `U(P) ≤ P` or `d • S ≤ B` is assumed; when they hold, the quotients are
-`S' ⧸ d • U(S')` and `B ⧸ d • S`. -/
+/-- *The exchange bound.* Let $`S, B, P` be submodules of {lean}`M`, $`U, D` endomorphisms of
+{lean}`M` and $`c, d : R` with $`D(S) \le B`, $`D(P) \le P`, $`U(D(x)) = c \cdot x` for
+$`x \in S \sqcap P`, and $`d \cdot x \in P \to x \in P` for every $`x`. Then, in {lean}`ℕ∞`, writing
+$`S' = S \sqcap P`,
+$`\operatorname{length}(S' / (S' \sqcap d \cdot U(S'))) \le \operatorname{length}(B / (B \sqcap d \cdot S)) + \operatorname{length}(S' / c S')`.
+No inclusion $`U(B) \le S`, $`U(P) \le P` or $`d \cdot S \le B` is assumed; when they hold, the
+quotients are $`S' / d \cdot U(S')` and $`B / d \cdot S`. -/
 theorem length_quotient_smul_map_inf_le_add {S B P : Submodule R M} {U D : M →ₗ[R] M} {c d : R}
     (hDS : S.map D ≤ B) (hDP : P.map D ≤ P) (hUD : ∀ x ∈ S ⊓ P, U (D x) = c • x)
     (hP : ∀ x, d • x ∈ P → x ∈ P) :
@@ -98,14 +105,16 @@ theorem length_quotient_smul_map_inf_le_add {S B P : Submodule R M} {U D : M →
 
 variable [IsDomain R] [IsPrincipalIdealRing R] {ϖ : R}
 
-/-- **The exchange bound over a principal ideal domain.** Let `ϖ` be an irreducible element of a
-principal ideal domain `R`, `S, B, P` submodules of an `R`-module `M` with `S` finitely generated
-and torsion-free, `U, D` endomorphisms of `M` and `b, e : ℕ` with `D(S) ≤ B`, `D(P) ≤ P`,
-`U (D x) = ϖ ^ e • x` for `x ∈ S ⊓ P`, and `ϖ • x ∈ P → x ∈ P` for every `x`. Then, in `ℕ∞`,
-writing `S' = S ⊓ P`,
-`length (S' ⧸ (S' ⊓ ϖ ^ b • U(S'))) ≤ length (B ⧸ (B ⊓ ϖ ^ b • S)) + e * rank S`.
-This is `TauCeti.length_quotient_smul_map_inf_le_add` with the last term bounded by the sandwich
-bound `TauCeti.length_quotient_le_mul_finrank`, as `rank S' ≤ rank S`. -/
+/-- *The exchange bound over a principal ideal domain.* Let {lean}`ϖ` be an irreducible element of a
+principal ideal domain {lean}`R`, $`S, B, P` submodules of an {lean}`R`-module {lean}`M` with
+{lean}`S` finitely generated and torsion-free, $`U, D` endomorphisms of {lean}`M` and
+$`b, e : \mathbb{N}` with $`D(S) \le B`, $`D(P) \le P`, $`U(D(x)) = \varpi^e \cdot x` for
+$`x \in S \sqcap P`, and $`\varpi \cdot x \in P \to x \in P` for every $`x`. Then, in {lean}`ℕ∞`,
+writing $`S' = S \sqcap P`,
+$`\operatorname{length}(S' / (S' \sqcap \varpi^b \cdot U(S'))) \le \operatorname{length}(B / (B \sqcap \varpi^b \cdot S)) + e \cdot \operatorname{rank} S`.
+This is {name}`TauCeti.length_quotient_smul_map_inf_le_add` with the last term bounded by the
+sandwich bound {name}`TauCeti.length_quotient_le_mul_finrank`, as
+$`\operatorname{rank} S' \le \operatorname{rank} S`. -/
 theorem length_quotient_pow_smul_map_inf_le_add_mul_finrank (hϖ : Irreducible ϖ)
     {S B P : Submodule R M} [Module.Finite R S] [Module.IsTorsionFree R S] {U D : M →ₗ[R] M}
     {b e : ℕ} (hDS : S.map D ≤ B) (hDP : P.map D ≤ P) (hUD : ∀ x ∈ S ⊓ P, U (D x) = ϖ ^ e • x)

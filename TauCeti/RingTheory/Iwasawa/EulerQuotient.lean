@@ -23,67 +23,74 @@ import TauCeti.RingTheory.Polynomial.Resultant.Basic
 import TauCeti.RingTheory.PowerSeries.Ideal
 import TauCeti.RingTheory.PowerSeries.Weierstrass.Norm
 import TauCeti.RingTheory.RegularLocalRing.PowerSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler quotient of an Iwasawa module at finite level
 
-Let `O` be a discrete valuation ring, complete for its maximal ideal, with finite residue field of
-cardinality `q`, let `Λ = O⟦X⟧`, and let `M` be a finitely generated `Λ`-module with `μ`-invariant
-`μ = μ(M)` and characteristic polynomial `F_M` (`TauCeti.Iwasawa.muInvariant`,
-`TauCeti.Iwasawa.charPoly`). For a polynomial `G` distinguished at the maximal ideal of `O`, write
-`M[G]` and `M ⧸ GM` for the kernel and the cokernel of multiplication by `G` on `M`. This file
-proves that if `M ⧸ GM` is finite, then `M[G]` is finite, the resultant `Res(F_M, G)` is nonzero,
-and the Euler quotient is
+Let $`O` be a discrete valuation ring, complete for its maximal ideal, with finite residue field of
+cardinality $`q`, let $`\Lambda = O[\![X]\!]`, and let $`M` be a finitely generated
+$`\Lambda`-module with $`\mu`-invariant $`\mu = \mu(M)` and characteristic polynomial $`F_M`
+({name}`TauCeti.Iwasawa.muInvariant`, {name}`TauCeti.Iwasawa.charPoly`). For a polynomial $`G`
+distinguished at the maximal ideal of $`O`, write $`M[G]` and $`M / GM` for the kernel and the
+cokernel of multiplication by $`G` on $`M`. This file proves that if $`M / GM` is finite, then
+$`M[G]` is finite, the resultant $`\operatorname{Res}(F_M, G)` is nonzero, and the Euler quotient is
 
-`#(M ⧸ GM) / #M[G] = q ^ (μ deg G) · #(O ⧸ Res(F_M, G))`.
+$`\#(M / GM) / \#M[G] = q^{\mu \deg G} \cdot \#(O / \operatorname{Res}(F_M, G))`.
 
-For `G = ω_n = (1 + X) ^ pⁿ - 1`, where `p` is the residue characteristic, `M ⧸ ω_n M` and
-`M[ω_n]` are the coinvariants and the invariants of the subgroup of index `pⁿ` of `Γ ≅ ℤ_p` acting
-on `M`, and the formula reads `#M_{Γ_n} / #M^{Γ_n} = q ^ (μ pⁿ) · #(O ⧸ Res(F_M, ω_n))`. It is an
-identity at each finite level and depends on `F_M`, not only on `μ` and the `λ`-invariant. No
-assumption on the characteristic of `O` is needed.
+For $`G = \omega_n = (1 + X)^{p^n} - 1`, where $`p` is the residue characteristic, $`M / \omega_n M`
+and $`M[\omega_n]` are the coinvariants and the invariants of the subgroup of index $`p^n` of
+$`\Gamma \cong \mathbb{Z}_p` acting on $`M`, and the formula reads
+$`\#M_{\Gamma_n} / \#M^{\Gamma_n} = q^{\mu p^n} \cdot \#(O / \operatorname{Res}(F_M, \omega_n))`. It
+is an identity at each finite level and depends on $`F_M`, not only on $`\mu` and the
+$`\lambda`-invariant. No assumption on the characteristic of $`O` is needed.
 
 The proof passes through a pseudo-isomorphism onto an elementary module
-`Λʳ × ∏ᵢ Λ ⧸ (ϖ ^ mᵢ) × ∏ⱼ Λ ⧸ (Fⱼ ^ nⱼ)` (`TauCeti.Iwasawa.exists_isPseudoIsomorphism_elementary`),
-which preserves the Euler quotient and the finiteness of `M ⧸ GM` and of `M[G]`
-(`TauCeti.Iwasawa.IsPseudoIsomorphism.natCard_quotSMulTop_div_natCard_torsionBy_eq`), and computes
-the Euler quotient block by block:
+$`\Lambda^r \times \prod_i \Lambda / (\varpi^{m_i}) \times \prod_j \Lambda / (F_j^{n_j})`
+({name}`TauCeti.Iwasawa.exists_isPseudoIsomorphism_elementary`), which preserves the Euler quotient
+and the finiteness of $`M / GM` and of $`M[G]`
+({name}`TauCeti.Iwasawa.IsPseudoIsomorphism.natCard_quotSMulTop_div_natCard_torsionBy_eq`), and
+computes the Euler quotient block by block:
 
-* `G` acts injectively on a vertical block `Λ ⧸ (ϖ ^ m)`, with cokernel of order `q ^ (m deg G)`
-  (`TauCeti.Iwasawa.natCard_quotSMulTop_quotient_span_C_pow`);
-* on a horizontal block `Λ ⧸ (Fⱼ ^ nⱼ)`, free of rank `nⱼ deg Fⱼ` over `O`, the determinant of
-  multiplication by `G` is the resultant `Res(Fⱼ ^ nⱼ, G)`; the cokernel is finite exactly when this
-  resultant is nonzero, and then `G` acts injectively with cokernel of order
-  `#(O ⧸ Res(Fⱼ ^ nⱼ, G))`;
-* the free part `Λʳ` has infinite cokernel unless `r = 0` or `G = 1`.
+* $`G` acts injectively on a vertical block $`\Lambda / (\varpi^m)`, with cokernel of order
+  $`q^{m \deg G}` ({name}`TauCeti.Iwasawa.natCard_quotSMulTop_quotient_span_C_pow`);
+* on a horizontal block $`\Lambda / (F_j^{n_j})`, free of rank $`n_j \deg F_j` over $`O`, the
+  determinant of multiplication by $`G` is the resultant $`\operatorname{Res}(F_j^{n_j}, G)`; the
+  cokernel is finite exactly when this resultant is nonzero, and then $`G` acts injectively with
+  cokernel of order $`\#(O / \operatorname{Res}(F_j^{n_j}, G))`;
+* the free part $`\Lambda^r` has infinite cokernel unless $`r = 0` or $`G = 1`.
 
 The resultant is multiplicative in its monic first argument
-(`Polynomial.resultant_prod_left_of_monic`) and the order of a quotient of the Dedekind domain `O`
-is multiplicative in the ideal, so the horizontal blocks together contribute
-`#(O ⧸ Res(∏ⱼ Fⱼ ^ nⱼ, G)) = #(O ⧸ Res(F_M, G))`.
+({name}`Polynomial.resultant_prod_left_of_monic`) and the order of a quotient of the Dedekind domain
+$`O` is multiplicative in the ideal, so the horizontal blocks together contribute
+$`\#(O / \operatorname{Res}(\prod_j F_j^{n_j}, G)) = \#(O / \operatorname{Res}(F_M, G))`.
 
 ## Main results
 
-* `TauCeti.Iwasawa.torsionBy_elementary_eq_bot`,
-  `TauCeti.Iwasawa.eq_zero_of_finite_quotSMulTop_elementary`,
-  `TauCeti.Iwasawa.resultant_ne_zero_of_finite_quotSMulTop_elementary` and
-  `TauCeti.Iwasawa.natCard_quotSMulTop_elementary`: the kernel, free-rank vanishing, and cokernel
-  of multiplication by `G` on an elementary module.
-* `TauCeti.Iwasawa.resultant_charPoly_ne_zero_of_finite_quotSMulTop` and
-  `TauCeti.Iwasawa.finite_quotSMulTop_iff_resultant_charPoly_ne_zero`: `M ⧸ GM` finite implies
-  `Res(F_M, G) ≠ 0`, and for torsion `M` and distinguished `G` the converse holds as well.
-* `TauCeti.Iwasawa.finite_torsionBy_of_finite_quotSMulTop`: if `M ⧸ GM` is finite, then so is
-  `M[G]`.
-* `TauCeti.Iwasawa.natCard_quotSMulTop_div_natCard_torsionBy`: the Euler quotient
-  `#(M ⧸ GM) / #M[G] = q ^ (μ deg G) · #(O ⧸ Res(F_M, G))`.
-* `TauCeti.Iwasawa.natCard_quotSMulTop_one_add_X_pow_sub_one_div_natCard_torsionBy`: the case
-  `G = ω_n`, `#(M ⧸ ω_n M) / #M[ω_n] = q ^ (μ pⁿ) · #(O ⧸ Res(F_M, ω_n))`.
+* {forward}`TauCeti.Iwasawa.torsionBy_elementary_eq_bot`,
+  {forward}`TauCeti.Iwasawa.eq_zero_of_finite_quotSMulTop_elementary`,
+  {forward}`TauCeti.Iwasawa.resultant_ne_zero_of_finite_quotSMulTop_elementary` and
+  {forward}`TauCeti.Iwasawa.natCard_quotSMulTop_elementary`: the kernel, free-rank vanishing, and
+  cokernel of multiplication by $`G` on an elementary module.
+* {forward}`TauCeti.Iwasawa.resultant_charPoly_ne_zero_of_finite_quotSMulTop` and
+  {forward}`TauCeti.Iwasawa.finite_quotSMulTop_iff_resultant_charPoly_ne_zero`: $`M / GM` finite
+  implies $`\operatorname{Res}(F_M, G) \ne 0`, and for torsion $`M` and distinguished $`G` the
+  converse holds as well.
+* {forward}`TauCeti.Iwasawa.finite_torsionBy_of_finite_quotSMulTop`: if $`M / GM` is finite, then so
+  is $`M[G]`.
+* {forward}`TauCeti.Iwasawa.natCard_quotSMulTop_div_natCard_torsionBy`: the Euler quotient
+  $`\#(M / GM) / \#M[G] = q^{\mu \deg G} \cdot \#(O / \operatorname{Res}(F_M, G))`.
+* {forward}`TauCeti.Iwasawa.natCard_quotSMulTop_one_add_X_pow_sub_one_div_natCard_torsionBy`: the
+  case $`G = \omega_n`,
+  $`\#(M / \omega_n M) / \#M[\omega_n] = q^{\mu p^n} \cdot \#(O / \operatorname{Res}(F_M, \omega_n))`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, second edition,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, second edition,
   Grundlehren 323, (5.3.11)–(5.3.16).
-* L. Washington, *Introduction to Cyclotomic Fields*, second edition, GTM 83, §13.3.
+* L. Washington, _Introduction to Cyclotomic Fields_, second edition, GTM 83, §13.3.
 -/
 
 public section
@@ -93,9 +100,9 @@ open scoped Pointwise Polynomial PowerSeries
 
 namespace TauCeti.Iwasawa
 
-/-- Over an infinite `I`-adically complete coefficient ring `O`, if a polynomial `G` distinguished
-at `I` has positive degree and finite cokernel on `Elementary O ϖ r m F n`, then the free rank `r`
-is zero. -/
+/-- Over an infinite {lean}`I`-adically complete coefficient ring {lean}`O`, if a polynomial
+{lean}`G` distinguished at {lean}`I` has positive degree and finite cokernel on
+{lean}`Elementary O ϖ r m F n`, then the free rank {lean}`r` is zero. -/
 theorem eq_zero_of_finite_quotSMulTop_elementary {O : Type*} [CommRing O] [Infinite O]
     {I : Ideal O} [IsAdicComplete I O] {ϖ : O} {r a b : ℕ} {m : Fin a → ℕ} {F : Fin b → O[X]}
     {n : Fin b → ℕ} {G : O[X]} (hG : G.IsDistinguishedAt I) (hd : 0 < G.natDegree)
@@ -117,10 +124,11 @@ variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
 
 section Elementary
 
-/-- **The kernel of a monic polynomial on an elementary module.** Let `G` be a monic polynomial,
-and let the `Fⱼ` be distinguished with
-`Res(∏ⱼ Fⱼ ^ nⱼ, G) ≠ 0`. Then `G` acts injectively on the elementary module
-`O⟦X⟧ʳ × ∏ᵢ O⟦X⟧ ⧸ (ϖ ^ mᵢ) × ∏ⱼ O⟦X⟧ ⧸ (Fⱼ ^ nⱼ)`. -/
+/-- *The kernel of a monic polynomial on an elementary module.* Let {lean}`G` be a monic polynomial,
+and let the $`F_j` be distinguished with $`\operatorname{Res}(\prod_j F_j^{n_j}, G) \ne 0`. Then
+{lean}`G` acts injectively on the elementary module
+$`O[\![X]\!]^r \times \prod_i O[\![X]\!] / (\varpi^{m_i}) \times \prod_j O[\![X]\!] / (F_j^{n_j})`.
+-/
 theorem torsionBy_elementary_eq_bot {ϖ : O} (hϖ : Irreducible ϖ) (r : ℕ) {a b : ℕ} (m : Fin a → ℕ)
     {F : Fin b → O[X]} (hF : ∀ j, (F j).IsDistinguishedAt (maximalIdeal O)) (n : Fin b → ℕ)
     (hG : G.Monic) (hres : (∏ j, F j ^ n j).resultant G ≠ 0) :
@@ -142,9 +150,10 @@ theorem torsionBy_elementary_eq_bot {ϖ : O} (hϖ : Irreducible ϖ) (r : ℕ) {a
     rw [isSMulRegular_iff_torsionBy_eq_bot, H.torsionBy_eq_bot_iff, H.norm_mk_coe_eq_resultant]
     exact hres j (Finset.mem_univ j)
 
-/-- **A finite cokernel on an elementary module has nonzero resultant.** Let the `Fⱼ` be
-distinguished. If `G` has finite cokernel on the elementary module
-`O⟦X⟧ʳ × ∏ᵢ O⟦X⟧ ⧸ (ϖ ^ mᵢ) × ∏ⱼ O⟦X⟧ ⧸ (Fⱼ ^ nⱼ)`, then `Res(∏ⱼ Fⱼ ^ nⱼ, G) ≠ 0`. -/
+/-- *A finite cokernel on an elementary module has nonzero resultant.* Let the $`F_j` be
+distinguished. If {lean}`G` has finite cokernel on the elementary module
+$`O[\![X]\!]^r \times \prod_i O[\![X]\!] / (\varpi^{m_i}) \times \prod_j O[\![X]\!] / (F_j^{n_j})`,
+then $`\operatorname{Res}(\prod_j F_j^{n_j}, G) \ne 0`. -/
 theorem resultant_ne_zero_of_finite_quotSMulTop_elementary {ϖ : O}
     (r : ℕ) {a b : ℕ} (m : Fin a → ℕ) {F : Fin b → O[X]}
     (hF : ∀ j, (F j).IsDistinguishedAt (maximalIdeal O)) (n : Fin b → ℕ)
@@ -165,11 +174,12 @@ theorem resultant_ne_zero_of_finite_quotSMulTop_elementary {ϖ : O}
   have hsurj : Function.Surjective π := fun y ↦ ⟨(0, 0, Pi.single j y), by simp [π]⟩
   exact Finite.of_surjective _ (QuotSMulTop.map_surjective _ hsurj)
 
-/-- **The cokernel of a distinguished polynomial on a torsion elementary module.** Let `G` be a
-polynomial distinguished at the maximal ideal, and let the `Fⱼ` be distinguished with
-`Res(∏ⱼ Fⱼ ^ nⱼ, G) ≠ 0`. Then the cokernel of `G` on
-`∏ᵢ O⟦X⟧ ⧸ (ϖ ^ mᵢ) × ∏ⱼ O⟦X⟧ ⧸ (Fⱼ ^ nⱼ)` has `q ^ ((Σ mᵢ) deg G) · #(O ⧸ Res(∏ⱼ Fⱼ ^ nⱼ, G))`
-elements, where `q` is the cardinality of the residue field. -/
+/-- *The cokernel of a distinguished polynomial on a torsion elementary module.* Let {lean}`G` be a
+polynomial distinguished at the maximal ideal, and let the $`F_j` be distinguished with
+$`\operatorname{Res}(\prod_j F_j^{n_j}, G) \ne 0`. Then the cokernel of {lean}`G` on
+$`\prod_i O[\![X]\!] / (\varpi^{m_i}) \times \prod_j O[\![X]\!] / (F_j^{n_j})` has
+$`q^{(\sum_i m_i) \deg G} \cdot \#(O / \operatorname{Res}(\prod_j F_j^{n_j}, G))` elements, where
+$`q` is the cardinality of the residue field. -/
 theorem natCard_quotSMulTop_elementary {ϖ : O} (hϖ : Irreducible ϖ) {a b : ℕ} (m : Fin a → ℕ)
     {F : Fin b → O[X]} (hF : ∀ j, (F j).IsDistinguishedAt (maximalIdeal O)) (n : Fin b → ℕ)
     (hG : G.IsDistinguishedAt (maximalIdeal O)) (hres : (∏ j, F j ^ n j).resultant G ≠ 0) :
@@ -200,8 +210,9 @@ section Module
 variable [Finite (ResidueField O)] {M : Type*} [AddCommGroup M] [Module O⟦X⟧ M]
   [Module.Finite O⟦X⟧ M]
 
-/-- **The resultant of the characteristic polynomial.** If `M ⧸ GM` is finite for a polynomial `G`,
-then the resultant `Res(F_M, G)` of the characteristic polynomial of `M` and `G` is nonzero. -/
+/-- *The resultant of the characteristic polynomial.* If $`M / GM` is finite for a polynomial
+{lean}`G`, then the resultant $`\operatorname{Res}(F_M, G)` of the characteristic polynomial of
+{lean}`M` and {lean}`G` is nonzero. -/
 theorem resultant_charPoly_ne_zero_of_finite_quotSMulTop
     (hfin : Finite (QuotSMulTop (G : O⟦X⟧) M)) : (charPoly O M).resultant G ≠ 0 := by
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible O
@@ -211,8 +222,9 @@ theorem resultant_charPoly_ne_zero_of_finite_quotSMulTop
     ((hf.finite_quotSMulTop_iff TauCeti.PowerSeries.ringKrullDim_of_isDiscreteValuationRing _).1
       hfin)
 
-/-- For a finitely generated torsion `O⟦X⟧`-module `M` and a polynomial `G` distinguished at
-`maximalIdeal O`, the cokernel `M ⧸ GM` is finite if and only if `Res(F_M, G) ≠ 0`. -/
+/-- For a finitely generated torsion {lean}`O⟦X⟧`-module {lean}`M` and a polynomial {lean}`G`
+distinguished at {lean}`maximalIdeal O`, the cokernel $`M / GM` is finite if and only if
+$`\operatorname{Res}(F_M, G) \ne 0`. -/
 theorem finite_quotSMulTop_iff_resultant_charPoly_ne_zero (hM : Module.IsTorsion O⟦X⟧ M)
     (hG : G.IsDistinguishedAt (maximalIdeal O)) :
     Finite (QuotSMulTop (G : O⟦X⟧) M) ↔ (charPoly O M).resultant G ≠ 0 := by
@@ -230,8 +242,8 @@ theorem finite_quotSMulTop_iff_resultant_charPoly_ne_zero (hM : Module.IsTorsion
     Ring.HasFiniteQuotients.finiteQuotient (mt Ideal.span_singleton_eq_bot.mp hres)
   exact mul_ne_zero (pow_ne_zero _ Nat.card_pos.ne') Nat.card_pos.ne'
 
-/-- **Finite invariants.** Let `G` be a monic polynomial. If `M ⧸ GM` is finite, then so is
-`M[G]`. -/
+/-- *Finite invariants.* Let {lean}`G` be a monic polynomial. If $`M / GM` is finite, then so is
+$`M[G]`. -/
 theorem finite_torsionBy_of_finite_quotSMulTop (hG : G.Monic)
     (hfin : Finite (QuotSMulTop (G : O⟦X⟧) M)) : Finite (torsionBy O⟦X⟧ M (G : O⟦X⟧)) := by
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible O
@@ -242,11 +254,12 @@ theorem finite_torsionBy_of_finite_quotSMulTop (hG : G.Monic)
     (resultant_ne_zero_of_finite_quotSMulTop_elementary r m (fun j ↦ (hFn j).1) n hE)]
   infer_instance
 
-/-- **The Euler quotient of an Iwasawa module.** Let `O` be a discrete valuation ring, complete for
-its maximal ideal, with finite residue field of cardinality `q`, let `M` be a finitely generated
-`O⟦X⟧`-module, and let `G` be a polynomial distinguished at the maximal ideal. If `M ⧸ GM` is
-finite, then `#(M ⧸ GM) / #M[G] = q ^ (μ(M) deg G) · #(O ⧸ Res(F_M, G))`, where `F_M` is the
-characteristic polynomial of `M`. -/
+/-- *The Euler quotient of an Iwasawa module.* Let {lean}`O` be a discrete valuation ring, complete
+for its maximal ideal, with finite residue field of cardinality $`q`, let {lean}`M` be a finitely
+generated {lean}`O⟦X⟧`-module, and let {lean}`G` be a polynomial distinguished at the maximal ideal.
+If $`M / GM` is finite, then
+$`\#(M / GM) / \#M[G] = q^{\mu(M) \deg G} \cdot \#(O / \operatorname{Res}(F_M, G))`, where $`F_M` is
+the characteristic polynomial of {lean}`M`. -/
 theorem natCard_quotSMulTop_div_natCard_torsionBy (hG : G.IsDistinguishedAt (maximalIdeal O))
     (hfin : Finite (QuotSMulTop (G : O⟦X⟧) M)) :
     (Nat.card (QuotSMulTop (G : O⟦X⟧) M) : ℚ) / Nat.card (torsionBy O⟦X⟧ M (G : O⟦X⟧)) =
@@ -272,11 +285,12 @@ theorem natCard_quotSMulTop_div_natCard_torsionBy (hG : G.IsDistinguishedAt (max
     rw [natCard_quotSMulTop_elementary hϖ m hF n hG hres]
     simp
 
-/-- **The Euler quotient at finite level.** Let `O` be a discrete valuation ring, complete for its
-maximal ideal, whose residue field is finite of cardinality `q` and characteristic `p`, and let `M`
-be a finitely generated `O⟦X⟧`-module. Write `ω_k = (1 + X) ^ pᵏ - 1`. If the coinvariants
-`M ⧸ ω_k M` are finite, then `#(M ⧸ ω_k M) / #M[ω_k] = q ^ (μ(M) pᵏ) · #(O ⧸ Res(F_M, ω_k))`,
-where `F_M` is the characteristic polynomial of `M`. -/
+/-- *The Euler quotient at finite level.* Let {lean}`O` be a discrete valuation ring, complete for
+its maximal ideal, whose residue field is finite of cardinality $`q` and characteristic {lean}`p`,
+and let {lean}`M` be a finitely generated {lean}`O⟦X⟧`-module. Write
+$`\omega_k = (1 + X)^{p^k} - 1`. If the coinvariants $`M / \omega_k M` are finite, then
+$`\#(M / \omega_k M) / \#M[\omega_k] = q^{\mu(M) p^k} \cdot \#(O / \operatorname{Res}(F_M, \omega_k))`,
+where $`F_M` is the characteristic polynomial of {lean}`M`. -/
 theorem natCard_quotSMulTop_one_add_X_pow_sub_one_div_natCard_torsionBy {p : ℕ} (hp : p.Prime)
     (hpO : (p : O) ∈ maximalIdeal O) (k : ℕ)
     (hfin : Finite (QuotSMulTop ((1 + X) ^ p ^ k - 1 : O⟦X⟧) M)) :

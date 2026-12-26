@@ -7,30 +7,36 @@ module
 
 public import Mathlib.RingTheory.Localization.BaseChange
 public import Mathlib.RingTheory.Localization.Away.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Base change of `N ⊗[R] B → N ⊗[R] T` along a localization of `R`
+# Base change of $`N \otimes_{R} B \to N \otimes_{R} T` along a localization of $`R`
 
-For a commutative ring `R`, an `R`-algebra `B`, an `R`-module `N`, and a submonoid
-`M : Submonoid R`, if `S` is a localization of `R` at `M` and `T` is a localization of `B` at
-`Algebra.algebraMapSubmonoid B M`, then the `R`-linear map `N ⊗[R] B →ₗ[R] N ⊗[R] T` induced by
-`algebraMap B T` becomes bijective after base change to `S`.
+For a commutative ring $`R`, an $`R`-algebra $`B`, an $`R`-module $`N`, and a submonoid $`M` (a
+{name}`Submonoid` of $`R`), if $`S` is a localization of $`R` at $`M` and $`T` is a localization of
+$`B` at {name}`Algebra.algebraMapSubmonoid` of $`B` and $`M`, then the $`R`-linear map from
+$`N \otimes_R B` to $`N \otimes_R T` induced by {name}`algebraMap` from $`B` to $`T` becomes
+bijective after base change to $`S`.
 
 ## Main results
 
-* `TauCeti.IsLocalization.bijective_lTensor_lTensor_toAlgHom`: `S ⊗[R] (N ⊗[R] B) →ₗ[R]
-  S ⊗[R] (N ⊗[R] T)` is bijective.
-* `TauCeti.IsLocalization.lTensorTensorLocalizationEquiv`: the resulting `R`-linear equivalence
-  `S ⊗[R] (N ⊗[R] B) ≃ₗ[R] S ⊗[R] (N ⊗[R] T)`, together with the `@[simp]` evaluation lemma
-  `lTensorTensorLocalizationEquiv_tmul`.
-* `TauCeti.IsLocalization.Away.bijective_lTensor_lTensor_toAlgHom`: specialization to
-  `Localization.Away a` and `Localization.Away (algebraMap R B a)`.
+* {forward}`TauCeti.IsLocalization.bijective_lTensor_lTensor_toAlgHom`: the $`R`-linear map from
+  $`S \otimes_R (N \otimes_R B)` to $`S \otimes_R (N \otimes_R T)` is bijective.
+* {forward}`TauCeti.IsLocalization.lTensorTensorLocalizationEquiv`: the resulting $`R`-linear
+  equivalence between $`S \otimes_R (N \otimes_R B)` and $`S \otimes_R (N \otimes_R T)`, together
+  with the {attr}`@[simp]` evaluation lemma
+  {forward (full := TauCeti.IsLocalization.lTensorTensorLocalizationEquiv_tmul)}`lTensorTensorLocalizationEquiv_tmul`.
+* {forward}`TauCeti.IsLocalization.Away.bijective_lTensor_lTensor_toAlgHom`: specialization to
+  {name}`Localization.Away` of $`a` and {name}`Localization.Away` of the image of $`a` under
+  {name}`algebraMap` from $`R` to $`B`.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0,
-Copyright 2026 Anthropic, PBC), file `src/Lib/Cohomology/Hodge/DepthVanishing.lean`
-(`bijective_lTensor_lTensor_toAlgHom_away`).
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0,
+Copyright 2026 Anthropic, PBC), file src/Lib/Cohomology/Hodge/DepthVanishing.lean
+(the source's bijectivity lemma for localizations away from an element).
 -/
 
 public section
@@ -42,9 +48,9 @@ open TensorProduct LinearMap
 variable {R B : Type*} [CommRing R] [CommRing B] [Algebra R B]
   (N : Type*) [AddCommGroup N] [Module R N]
 
-/-- The map `N ⊗[R] B → N ⊗[R] T`, induced by localizing `B` at
-`Algebra.algebraMapSubmonoid B M`, becomes bijective after tensoring on the left with a
-localization `S` of `R` at `M`. -/
+/-- The map $`N \otimes_{R} B \to N \otimes_{R} T`, induced by localizing {lean}`B` at
+{lean}`Algebra.algebraMapSubmonoid B M`, becomes bijective after tensoring on the left with a
+localization {lean}`S` of {lean}`R` at {lean}`M`. -/
 theorem bijective_lTensor_lTensor_toAlgHom (M : Submonoid R)
     (S : Type*) [CommRing S] [Algebra R S] [IsLocalization M S]
     (T : Type*) [CommRing T] [Algebra B T] [Algebra R T] [IsScalarTower R B T]
@@ -61,8 +67,8 @@ theorem bijective_lTensor_lTensor_toAlgHom (M : Submonoid R)
   rw [← h_eq, LinearMap.coe_restrictScalars]
   exact IsLocalizedModule.isBaseChange M S F
 
-/-- The `R`-linear equivalence `S ⊗[R] (N ⊗[R] B) ≃ₗ[R] S ⊗[R] (N ⊗[R] T)` obtained by base
-changing `N ⊗[R] B → N ⊗[R] T` along the localization `R → S`. -/
+/-- The {lean}`R`-linear equivalence {lean}`S ⊗[R] (N ⊗[R] B) ≃ₗ[R] S ⊗[R] (N ⊗[R] T)` obtained by
+base changing $`N \otimes_{R} B \to N \otimes_{R} T` along the localization $`R \to S`. -/
 noncomputable def lTensorTensorLocalizationEquiv (M : Submonoid R)
     (S : Type*) [CommRing S] [Algebra R S] [IsLocalization M S]
     (T : Type*) [CommRing T] [Algebra B T] [Algebra R T] [IsScalarTower R B T]
@@ -80,8 +86,8 @@ theorem lTensorTensorLocalizationEquiv_tmul (M : Submonoid R)
       s ⊗ₜ[R] (n ⊗ₜ[R] algebraMap B T b) := by
   rfl
 
-/-- Specialization of `bijective_lTensor_lTensor_toAlgHom` to `Localization.Away a` and
-`Localization.Away (algebraMap R B a)`. -/
+/-- Specialization of {name}`bijective_lTensor_lTensor_toAlgHom` to {lean}`Localization.Away a` and
+{lean}`Localization.Away (algebraMap R B a)`. -/
 theorem Away.bijective_lTensor_lTensor_toAlgHom (a : R) :
     Function.Bijective
       (((IsScalarTower.toAlgHom R B

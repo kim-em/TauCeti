@@ -8,20 +8,23 @@ module
 public import TauCeti.RingTheory.KrullSchmidt.Cancellation
 public import TauCeti.RingTheory.KrullSchmidt.Existence
 import TauCeti.LinearAlgebra.Projection.ProdEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cancellation of a Noetherian summand
 
-A Noetherian module `P` cancels from direct sums, `M × P ≃ N × P → M ≃ N`, as soon as each of its
-indecomposable direct summands has a local endomorphism ring. The summands with local endomorphism
-ring cancel one at a time by Azumaya's argument
-`TauCeti.nonempty_linearEquiv_of_prod_linearEquiv_of_isLocalRing_end`; the ascending chain
-condition makes the splitting of `P` into indecomposable summands terminate.
+A Noetherian module $`P` cancels from direct sums, $`M \times P \simeq N \times P \to M \simeq N`,
+as soon as each of its indecomposable direct summands has a local endomorphism ring. The summands
+with local endomorphism ring cancel one at a time by Azumaya's argument
+{name}`TauCeti.nonempty_linearEquiv_of_prod_linearEquiv_of_isLocalRing_end`; the ascending chain
+condition makes the splitting of $`P` into indecomposable summands terminate.
 
 Cancellation proceeds by induction on proper direct summands, using
-`Submodule.acc_isProperDirectSummand_of_isNoetherian`. If a summand `Q` with complement `K` is
-neither zero nor indecomposable, split it as `Q₁ ⊕ Q₂`. The two parts have complements `Q₂ ⊔ K`
-and `Q₁ ⊔ K` respectively, and the induction cancels them in turn.
+{name}`Submodule.acc_isProperDirectSummand_of_isNoetherian`. If a summand $`Q` with complement $`K`
+is neither zero nor indecomposable, split it as $`Q_1 \oplus Q_2`. The two parts have complements
+$`Q_2 \sqcup K` and $`Q_1 \sqcup K` respectively, and the induction cancels them in turn.
 
 This is the form in which Krull-Schmidt cancellation is applied to finitely generated modules over
 a finite algebra over a complete Noetherian local ring, where the endomorphism rings of
@@ -29,13 +32,14 @@ indecomposable modules are local but the modules need not have finite length.
 
 ## Main results
 
-* `TauCeti.nonempty_linearEquiv_of_prod_linearEquiv_of_isNoetherian`: a Noetherian module whose
-  indecomposable direct summands have local endomorphism rings cancels from a linear equivalence.
+* {forward}`TauCeti.nonempty_linearEquiv_of_prod_linearEquiv_of_isNoetherian`: a Noetherian module
+  whose indecomposable direct summands have local endomorphism rings cancels from a linear
+  equivalence.
 
 ## References
 
-* C. W. Curtis, I. Reiner, *Methods of Representation Theory, Vol. I*, §6.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, second edition,
+* C. W. Curtis, I. Reiner, _Methods of Representation Theory, Vol. I_, §6.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, second edition,
   Proposition (5.6.10)(i).
 -/
 
@@ -47,10 +51,11 @@ universe u v w x y
 
 variable {A : Type u} [Ring A] {P : Type x} [AddCommGroup P] [Module A P]
 
-/-- The induction behind `TauCeti.nonempty_linearEquiv_of_prod_linearEquiv_of_isNoetherian`, run
-over the proper direct summands of `Q`. The modules being cancelled from live in a universe that
-also contains `P`, so that the recursive calls, which enlarge them by summands of `P`, stay
-inside it. -/
+/-- The induction behind
+{forward}`TauCeti.nonempty_linearEquiv_of_prod_linearEquiv_of_isNoetherian`, run over the proper
+direct summands of {lean}`Q`. The modules being cancelled from live in a universe that also contains
+{lean}`P`, so that the recursive calls, which enlarge them by summands of {lean}`P`, stay inside it.
+-/
 private theorem nonempty_linearEquiv_of_prod_linearEquiv_of_isCompl [IsNoetherian A P]
     (hP : ∀ Q K : Submodule A P, IsCompl Q K → IsIndecomposableModule A Q →
       IsLocalRing (Module.End A Q))
@@ -78,9 +83,10 @@ private theorem nonempty_linearEquiv_of_prod_linearEquiv_of_isCompl [IsNoetheria
     (Q₁ ⊔ K) hcompl₂ (M × Q₁) (N × Q₁) ⟨(split M).trans (e.trans (split N).symm)⟩
   exact ih Q₁ ⟨hQ₁, Q₂, hd, hs⟩ (Q₂ ⊔ K) hcompl₁ M N ⟨e₁⟩
 
-/-- **Cancellation of a Noetherian summand.** If `P` is a Noetherian module each of whose
+/-- *Cancellation of a Noetherian summand.* If {lean}`P` is a Noetherian module each of whose
 indecomposable direct summands has a local endomorphism ring, then a linear equivalence
-`M × P ≃ N × P` induces a linear equivalence `M ≃ N`. No hypothesis is placed on `M` and `N`. -/
+$`M \times P \simeq N \times P` induces a linear equivalence $`M \simeq N`. No hypothesis is placed
+on {lean}`M` and {lean}`N`. -/
 theorem nonempty_linearEquiv_of_prod_linearEquiv_of_isNoetherian {M : Type v} {N : Type w}
     [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N] [IsNoetherian A P]
     (hP : ∀ Q K : Submodule A P, IsCompl Q K → IsIndecomposableModule A Q →

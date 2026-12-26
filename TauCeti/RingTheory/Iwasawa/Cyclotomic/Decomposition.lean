@@ -14,37 +14,39 @@ import TauCeti.LinearAlgebra.Isomorphisms
 import TauCeti.LinearAlgebra.TensorProduct.Basic
 import TauCeti.RingTheory.Finiteness.Cardinality
 import TauCeti.RingTheory.PowerSeries.Weierstrass.Charpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-level signed decomposition over the Iwasawa algebra
 
-Write `Λ = O⟦X⟧`, `γ = 1 + X` and `ω⁺, ω⁻` for the signed control polynomials evaluated at
-`γ`. Given a finite-level module `M` killed by `γ ^ p ^ n - 1` and two quotients `P` and `N`
-whose kernels are killed by `ω⁻` and `ω⁺`, respectively, consider the comparison
+Write $`\Lambda = O[[X]]`, $`\gamma = 1 + X` and $`\omega^+, \omega^-` for the signed control
+polynomials evaluated at $`\gamma`. Given a finite-level module $`M` killed by $`\gamma^{p^n} - 1`
+and two quotients $`P` and $`N` whose kernels are killed by $`\omega^-` and $`\omega^+`,
+respectively, consider the comparison
 
-```text
-M → P / ω⁺ P × N / ω⁻ N.
-```
+$$`M \to P / \omega^+ P \times N / \omega^- N.`
 
 For example, on Pontryagin duals the kernel condition for the first quotient comes from
-`ω⁻` carrying ordinary classes into the plus subgroup, with the involution preserving
+$`\omega^-` carrying ordinary classes into the plus subgroup, with the involution preserving
 the principal control ideal. The two projections need not realize complementary summands
 integrally.
 
-* `TauCeti.Iwasawa.finite_quotient_span_signedControl` proves the common error ring
-  `Λ / (ω⁺, ω⁻)` is finite when `O` is complete for an ideal containing `p` and `O / pO` is
-  finite.
-* `TauCeti.Iwasawa.finite_ker_prodQuotSMulTop_signedControl` and
-  `TauCeti.Iwasawa.finite_coker_prodQuotSMulTop_signedControl` give finite kernel and
+* {forward}`TauCeti.Iwasawa.finite_quotient_span_signedControl` proves the common error ring
+  $`\Lambda / (\omega^+, \omega^-)` is finite when $`O` is complete for an ideal containing $`p` and
+  $`O / pO` is finite.
+* {forward}`TauCeti.Iwasawa.finite_ker_prodQuotSMulTop_signedControl` and
+  {forward}`TauCeti.Iwasawa.finite_coker_prodQuotSMulTop_signedControl` give finite kernel and
   cokernel for a noetherian source and finitely generated targets, respectively.
-* `TauCeti.Iwasawa.bijective_baseChange_prodQuotSMulTop_signedControl` gives the isomorphism
-  after extending coefficients to any algebra in which `p` is invertible.
-* `TauCeti.Iwasawa.signedControlEquiv` exhibits the two factors separately and is linear
+* {forward}`TauCeti.Iwasawa.bijective_baseChange_prodQuotSMulTop_signedControl` gives the
+  isomorphism after extending coefficients to any algebra in which $`p` is invertible.
+* {forward}`TauCeti.Iwasawa.signedControlEquiv` exhibits the two factors separately and is linear
   over the extended Iwasawa algebra, so it respects character projectors.
 
 ## References
 
-* A. Agboola and B. Howard, *Anticyclotomic Iwasawa theory of CM elliptic curves II*,
+* A. Agboola and B. Howard, _Anticyclotomic Iwasawa theory of CM elliptic curves II_,
   Math. Res. Lett. 12 (2005), §5, Proposition 5.3, p. 620.
 -/
 
@@ -62,13 +64,13 @@ local notation "ω⁺[" A ", " q ", " m "]" =>
 local notation "ω⁻[" A ", " q ", " m "]" =>
   (Polynomial.comp (signedControlMinus A q m) (X + 1) : PowerSeries A)
 
-/-- Product of the signed factors in the coordinate `γ = 1 + X`. -/
+/-- Product of the signed factors in the coordinate $`\gamma = 1 + X`. -/
 theorem signedControlPlus_comp_X_add_one_mul_signedControlMinus_comp_X_add_one :
     ω⁺[O, p, n] * ω⁻[O, p, n] = (1 + PowerSeries.X) ^ p ^ n - 1 := by
   rw [← coe_mul, ← mul_comp, signedControlPlus_mul_signedControlMinus]
   simp [Polynomial.sub_comp, pow_comp, add_comm]
 
-/-- The common error ring at level `n` is killed by `p ^ (n - 1)`. In particular the
+/-- The common error ring at level {lean}`n` is killed by $`p^{n - 1}`. In particular the
 ideal is the whole ring at levels zero and one. -/
 theorem pow_mem_span_signedControl :
     (p : O⟦X⟧) ^ (n - 1) ∈ Ideal.span {ω⁺[O, p, n], ω⁻[O, p, n]} := by
@@ -79,8 +81,8 @@ theorem pow_mem_span_signedControl :
   simpa only [φ, RingHom.comp_apply, coe_compRingHom_apply, coeToPowerSeries.ringHom_apply] using h
 
 /-- The two signed factors generate the whole ring precisely at the first two levels
-or when `p` is a unit. In particular the error ring is nonzero from level two onwards
-over a ring of integers of residue characteristic `p`. -/
+or when {lean}`p` is a unit. In particular the error ring is nonzero from level two onwards
+over a ring of integers of residue characteristic {lean}`p`. -/
 theorem span_signedControl_eq_top_iff :
     Ideal.span {ω⁺[O, p, n], ω⁻[O, p, n]} = ⊤ ↔ n ≤ 1 ∨ IsUnit (p : O) := by
   constructor
@@ -167,7 +169,7 @@ variable [Module O M] [IsScalarTower O O⟦X⟧ M] [Module O P] [IsScalarTower O
   [Module O N] [IsScalarTower O O⟦X⟧ N]
 
 /-- The signed comparison becomes an isomorphism over any coefficient algebra in which
-`p` is a unit. This applies to character fields and requires no finite generation. -/
+{lean}`p` is a unit. This applies to character fields and requires no finite generation. -/
 theorem bijective_baseChange_prodQuotSMulTop_signedControl
     (hf : Function.Surjective f) (hg : Function.Surjective g)
     (hM : (1 + PowerSeries.X) ^ p ^ n - 1 ∈ Module.annihilator O⟦X⟧ M)
@@ -202,9 +204,9 @@ variable (hf : Function.Surjective f) (hg : Function.Surjective g)
   (hP : ω⁻[O, p, n] ∈ (ker f).annihilator) (hN : ω⁺[O, p, n] ∈ (ker g).annihilator)
   (L : Type*) [CommRing L] [Algebra O L] (hp : IsUnit (p : L))
 
-/-- The decomposition into the two signed pieces after inverting `p`. Linearity over
-`L ⊗[O] O⟦X⟧` gives compatibility with any projector expressed as an `L`-linear combination
-of powers of the generator. -/
+/-- The decomposition into the two signed pieces after inverting {lean}`p`. Linearity over
+{lean}`L ⊗[O] O⟦X⟧` gives compatibility with any projector expressed as an {lean}`L`-linear
+combination of powers of the generator. -/
 noncomputable def signedControlEquiv :
     L ⊗[O] M ≃ₗ[L ⊗[O] O⟦X⟧]
       (L ⊗[O] QuotSMulTop ω⁺[O, p, n] P) × (L ⊗[O] QuotSMulTop ω⁻[O, p, n] N) :=

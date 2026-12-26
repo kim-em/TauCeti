@@ -11,6 +11,8 @@ import Mathlib.Basic.ENNReal.Real
 import TauCeti.Analysis.SpecialFunctions.Log.Base
 import TauCeti.Combinatorics.Pigeonhole.PowerWindow
 
+set_option doc.verso true
+
 /-!
 # A common window for bounds on twisted lengths
 
@@ -19,8 +21,9 @@ window ensures that exceptions within the active twist range are small. Thus eve
 exponential in a power of the twist becomes uniform on the window. We use the extended
 natural lengths themselves, so a finite upper bound also rules out infinite length.
 
-The window argument is due to Levent Alpöge (`UpperTheory.V.Win.window` in
-`Development/AutomorphicArithmetic/AutomorphicVarieties/LayeredIsomorphisms/Window.lean`).
+The window argument is due to Levent Alpöge (UpperTheory.V.Win.window, the source's window lemma in
+the source file
+Development/AutomorphicArithmetic/AutomorphicVarieties/LayeredIsomorphisms/Window.lean).
 -/
 
 public section
@@ -30,15 +33,16 @@ open Finset Real Set
 
 namespace TauCeti
 
-/-- Simultaneous bounds for a finite family of towers. For each `i ∈ S`, `E i` is a list of
-exceptions (only positive twists up to `⌊X ^ κ⌋₊` are tested), `r i` bounds its cardinality, and
-`L i m e` is the length at layer `m` and twist `e`. The regular estimate is logarithmic in the
-cutoff; the exceptional
-estimate has exponential term `2 * exp (A i * e ^ C)`. On one window `[Y, Y²]`, the latter term
-can be replaced by `2 * exp (A i * x ^ (κ * C / B))` for all twists `1 ≤ e ≤ x ^ κ`.
+/-- Simultaneous bounds for a finite family of towers. For each $`i \in S`, $`E(i)` is a list of
+exceptions (only positive twists up to $`\lfloor X^{\kappa}\rfloor_+` are tested), $`r(i)` bounds
+its cardinality, and $`L(i, m, e)` is the length at layer $`m` and twist $`e`. The regular estimate
+is logarithmic in the cutoff; the exceptional estimate has exponential term
+$`2 \cdot \exp(A(i) \cdot e^C)`. On one window $`[Y, Y^2]`, the latter term can be replaced by
+$`2 \cdot \exp(A(i) \cdot x^{\kappa \cdot C / B})` for all twists $`1 \le e \le x^{\kappa}`.
 
-For a torsion estimate with `A i = (2 * d) ^ C * log (2 * |disc i|)`, taking
-`B = 2 * C * κ / δ` gives the exponent `δ / 2` of the scale in the exponential bound. -/
+For a torsion estimate with $`A(i) = (2 \cdot d)^C \cdot \log(2 \cdot |\operatorname{disc}(i)|)`,
+taking $`B = 2 \cdot C \cdot \kappa / \delta` gives the exponent $`\delta / 2` of the scale in the
+exponential bound. -/
 theorem exists_twist_length_window {ι : Type*} (S : Finset ι) (E : ι → Finset ℕ)
     (p r j c : ι → ℕ) (A : ι → ℝ≥0) (L : ι → ℕ → ℕ → ℕ∞)
     {R : ℕ} {X B κ C : ℝ} (hX : 1 ≤ X) (hB : 1 ≤ 2 * B) (hκ : 0 ≤ κ) (hC : 0 ≤ C)

@@ -8,44 +8,50 @@ module
 public import Mathlib.RingTheory.Spectrum.Prime.Basic
 public import TauCeti.RingTheory.Ideal.Order.Basic
 public import TauCeti.RingTheory.RegularLocalRing.AssociatedGraded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Marked ideals on a commutative ring
 
-A marked ideal `(I, d)` on a commutative ring `R` is an ideal `I` together with a positive integer
-mark `d`. Its cosupport is the set of primes `p` at which `I` has local order at least `d`, that
-is, at which the localization `I_p` lies in the `d`-th power of the maximal ideal of `R_p`. For
-mark one this is the zero locus of `I`; larger marks record the multiplicity of `I` rather than
-its reduced support.
+A marked ideal $`(I, d)` on a commutative ring $`R` is an ideal $`I` together with a positive
+integer mark $`d`. Its cosupport is the set of primes $`p` at which $`I` has local order at least
+$`d`, that is, at which the localization $`I_p` lies in the $`d`-th power of the maximal ideal of
+$`R_p`. For mark one this is the zero locus of $`I`; larger marks record the multiplicity of $`I`
+rather than its reduced support.
 
 Two operations of Bierstone–Milman act on marked ideals:
 
-* rescaling `(I, d) ↦ (Iᵏ, k d)` for `k > 0`, which passes to a common mark;
-* the marked sum `(I, a) + (J, b) = (Iᵇ + Jᵃ, a b)`, in which each ideal is raised to the mark of
+* rescaling $`(I, d) \mapsto (I^k, k d)` for $`k > 0`, which passes to a common mark;
+* the marked sum $`(I, a) + (J, b) = (I^b + J^a, a b)`, in which each ideal is raised to the mark of
   the other summand.
 
-At every prime the cosupport only grows under rescaling, and the marked sum cosupport contains
-the intersection of the two cosupports. At a prime whose localization is a regular local ring, or
-more generally whose local ring has an associated graded ring without zero divisors, the order of
-ideals is multiplicative (`Ideal.orderAt_pow`), which turns both inclusions into equalities.
-Over a regular ring, rescaling therefore preserves the cosupport and the cosupport of a marked sum
-is the intersection of the cosupports. The regularity is needed: in `k[ε] ⧸ (ε²)` the
-maximal ideal `𝔪` has order one and `𝔪²` has order `∞`, so `(𝔪, 2)` has empty cosupport while
-`(𝔪², 4)` has full cosupport.
+At every prime the cosupport only grows under rescaling, and the marked sum cosupport contains the
+intersection of the two cosupports. At a prime whose localization is a regular local ring, or more
+generally whose local ring has an associated graded ring without zero divisors, the order of ideals
+is multiplicative ({name}`Ideal.orderAt_pow`), which turns both inclusions into equalities. Over a
+regular ring, rescaling therefore preserves the cosupport and the cosupport of a marked sum is the
+intersection of the cosupports. The regularity is needed: in $`k[\varepsilon] / (\varepsilon^2)` the
+maximal ideal $`\mathfrak{m}` has order one and $`\mathfrak{m}^2` has order $`\infty`, so
+$`(\mathfrak{m}, 2)` has empty cosupport while $`(\mathfrak{m}^2, 4)` has full cosupport.
 
 ## Main definitions
 
-* `TauCeti.MarkedIdeal`: an ideal with a positive integer mark.
-* `TauCeti.MarkedIdeal.cosupport`: the primes at which the order of the ideal reaches the mark.
-* `TauCeti.MarkedIdeal.pow`: rescaling `(I, d) ↦ (Iᵏ, k d)`.
-* `TauCeti.MarkedIdeal.sum`: the marked sum `(Iᵇ + Jᵃ, a b)`.
+* {forward}`TauCeti.MarkedIdeal`: an ideal with a positive integer mark.
+* {forward}`TauCeti.MarkedIdeal.cosupport`: the primes at which the order of the ideal reaches the
+  mark.
+* {forward}`TauCeti.MarkedIdeal.pow`: rescaling $`(I, d) \mapsto (I^k, k d)`.
+* {forward}`TauCeti.MarkedIdeal.sum`: the marked sum $`(I^b + J^a, a b)`.
 
 ## Main results
 
-* `TauCeti.MarkedIdeal.cosupport_eq_zeroLocus_of_mark_eq_one`: mark one gives the zero locus.
-* `TauCeti.MarkedIdeal.cosupport_pow`: over a regular ring, rescaling preserves the cosupport.
-* `TauCeti.MarkedIdeal.cosupport_sum`: over a regular ring, the cosupport of a marked sum is the
-  intersection of the cosupports.
+* {forward}`TauCeti.MarkedIdeal.cosupport_eq_zeroLocus_of_mark_eq_one`: mark one gives the zero
+  locus.
+* {forward}`TauCeti.MarkedIdeal.cosupport_pow`: over a regular ring, rescaling preserves the
+  cosupport.
+* {forward}`TauCeti.MarkedIdeal.cosupport_sum`: over a regular ring, the cosupport of a marked sum
+  is the intersection of the cosupports.
 
 ## References
 
@@ -60,8 +66,8 @@ namespace TauCeti
 
 open _root_.IsLocalRing
 
-/-- A marked ideal on a commutative ring: an ideal `I` together with a positive integer mark `d`,
-recording the condition that `I` vanishes to order at least `d`. -/
+/-- A marked ideal on a commutative ring: an ideal $`I` together with a positive integer mark $`d`,
+recording the condition that $`I` vanishes to order at least $`d`. -/
 @[ext]
 structure MarkedIdeal (R : Type*) [CommRing R] where
   /-- The underlying ideal. -/
@@ -78,12 +84,12 @@ variable {R : Type*} [CommRing R]
 /-- The mark of a marked ideal is nonzero. -/
 instance (P : MarkedIdeal R) : NeZero P.mark := ⟨P.mark_pos.ne'⟩
 
-/-- The cosupport of a marked ideal `(I, d)`: the primes at which `I` has local order at
-least `d`. -/
+/-- The cosupport of a marked ideal $`(I, d)`: the primes at which $`I` has local order at
+least $`d`. -/
 def cosupport (P : MarkedIdeal R) : Set (PrimeSpectrum R) :=
   {p | (P.mark : ℕ∞) ≤ P.ideal.orderAt p}
 
-/-- The defining threshold locus of `MarkedIdeal.cosupport`. -/
+/-- The defining threshold locus of {name}`MarkedIdeal.cosupport`. -/
 theorem cosupport_def (P : MarkedIdeal R) :
     P.cosupport = {p | (P.mark : ℕ∞) ≤ P.ideal.orderAt p} := (rfl)
 
@@ -143,8 +149,9 @@ theorem cosupport_anti {P Q : MarkedIdeal R} (hI : P.ideal ≤ Q.ideal) (hd : P.
     Q.cosupport ⊆ P.cosupport := fun p hp ↦
   le_trans (by exact_mod_cast hd) (hp.trans (Ideal.orderAt_anti hI p))
 
-/-- If the ideal of `S` is the sum of the ideals of `A` and `B`, and all three carry the same
-mark, then the cosupport of `S` is the intersection of the cosupports of `A` and `B`. -/
+/-- If the ideal of {lean}`S` is the sum of the ideals of {lean}`A` and {lean}`B`, and all three
+carry the same mark, then the cosupport of {lean}`S` is the intersection of the cosupports of
+{lean}`A` and {lean}`B`. -/
 theorem cosupport_eq_inter_of_ideal_eq_sup {S A B : MarkedIdeal R}
     (hI : S.ideal = A.ideal ⊔ B.ideal) (hA : A.mark = S.mark) (hB : B.mark = S.mark) :
     S.cosupport = A.cosupport ∩ B.cosupport := by
@@ -153,7 +160,7 @@ theorem cosupport_eq_inter_of_ideal_eq_sup {S A B : MarkedIdeal R}
 
 section Pow
 
-/-- Rescaling a marked ideal `(I, d)` by a positive integer `k` gives `(Iᵏ, k d)`. -/
+/-- Rescaling a marked ideal $`(I, d)` by a positive integer {lean}`k` gives $`(I^k, k d)`. -/
 def pow (P : MarkedIdeal R) (k : ℕ) [NeZero k] : MarkedIdeal R where
   ideal := P.ideal ^ k
   mark := k * P.mark
@@ -161,7 +168,7 @@ def pow (P : MarkedIdeal R) (k : ℕ) [NeZero k] : MarkedIdeal R where
 
 variable (P : MarkedIdeal R)
 
-/-- Rescaling by `1` is the identity. -/
+/-- Rescaling by $`1` is the identity. -/
 @[simp]
 theorem pow_one : P.pow 1 = P :=
   MarkedIdeal.ext (_root_.pow_one P.ideal) (one_mul P.mark)
@@ -196,7 +203,8 @@ theorem pow_bot (d : ℕ) (hd : 0 < d) :
       ⟨⊥, k * d, Nat.mul_pos (Nat.pos_of_ne_zero (NeZero.ne k)) hd⟩ :=
   MarkedIdeal.ext (by rw [pow_ideal, Ideal.bot_pow (NeZero.ne k)]) rfl
 
-/-- Rescaling a principal marked ideal `(⟨f⟩, d)` by `k` gives `(⟨f ^ k⟩, k * d)`. -/
+/-- Rescaling a principal marked ideal $`(\langle f\rangle, d)` by {lean}`k` gives
+$`(\langle f^k\rangle, k \cdot d)`. -/
 theorem pow_span_singleton (f : R) (d : ℕ) (hd : 0 < d) :
     (⟨Ideal.span {f}, d, hd⟩ : MarkedIdeal R).pow k =
       ⟨Ideal.span {f ^ k}, k * d, Nat.mul_pos (Nat.pos_of_ne_zero (NeZero.ne k)) hd⟩ :=
@@ -215,7 +223,7 @@ theorem mem_cosupport_pow_iff (p : PrimeSpectrum R)
     p ∈ (P.pow k).cosupport ↔ p ∈ P.cosupport := by
   simp [nsmul_eq_mul, ENat.mul_le_mul_left_iff, NeZero.ne k]
 
-/-- **Rescaling invariance of the cosupport.** Over a regular ring, `(I, d)` and `(Iᵏ, k d)`
+/-- *Rescaling invariance of the cosupport.* Over a regular ring, $`(I, d)` and $`(I^k, k d)`
 have the same cosupport. -/
 @[simp]
 theorem cosupport_pow [IsRegularRing R] : (P.pow k).cosupport = P.cosupport := by
@@ -226,8 +234,8 @@ end Pow
 
 section Sum
 
-/-- The marked sum of `(I, a)` and `(J, b)` is `(Iᵇ + Jᵃ, a b)`: each ideal is raised to the mark
-of the other summand, so that both summands carry the common mark `a b`. -/
+/-- The marked sum of $`(I, a)` and $`(J, b)` is $`(I^b + J^a, a b)`: each ideal is raised to the
+mark of the other summand, so that both summands carry the common mark $`a b`. -/
 def sum (P Q : MarkedIdeal R) : MarkedIdeal R where
   ideal := P.ideal ^ Q.mark ⊔ Q.ideal ^ P.mark
   mark := P.mark * Q.mark
@@ -235,11 +243,11 @@ def sum (P Q : MarkedIdeal R) : MarkedIdeal R where
 
 variable (P Q : MarkedIdeal R)
 
-/-- The ideal of the marked sum of `(I, a)` and `(J, b)` is `Iᵇ + Jᵃ`. -/
+/-- The ideal of the marked sum of $`(I, a)` and $`(J, b)` is $`I^b + J^a`. -/
 @[simp]
 theorem sum_ideal : (P.sum Q).ideal = P.ideal ^ Q.mark ⊔ Q.ideal ^ P.mark := (rfl)
 
-/-- The mark of the marked sum of `(I, a)` and `(J, b)` is `a b`. -/
+/-- The mark of the marked sum of $`(I, a)` and $`(J, b)` is $`a b`. -/
 @[simp]
 theorem sum_mark : (P.sum Q).mark = P.mark * Q.mark := (rfl)
 
@@ -275,8 +283,8 @@ theorem sum_bot_right (d : ℕ) (hd : 0 < d) :
     P.sum ⟨⊥, d, hd⟩ = P.pow d := by
   rw [sum_comm, sum_bot_left]
 
-/-- The marked sum of two principal marked ideals `(⟨f⟩, a)` and `(⟨g⟩, b)` has ideal
-`⟨f ^ b, g ^ a⟩` and mark `a * b`. -/
+/-- The marked sum of two principal marked ideals $`(\langle f\rangle, a)` and
+$`(\langle g\rangle, b)` has ideal $`\langle f^b, g^a\rangle` and mark $`a \cdot b`. -/
 theorem sum_span_singleton (f g : R) {a b : ℕ} (ha : 0 < a) (hb : 0 < b) :
     (⟨Ideal.span {f}, a, ha⟩ : MarkedIdeal R).sum ⟨Ideal.span {g}, b, hb⟩ =
       ⟨Ideal.span {f ^ b, g ^ a}, a * b, Nat.mul_pos ha hb⟩ :=
@@ -284,8 +292,8 @@ theorem sum_span_singleton (f g : R) {a b : ℕ} (ha : 0 < a) (hb : 0 < b) :
     (by rw [sum_ideal, Ideal.span_singleton_pow, Ideal.span_singleton_pow, ← Ideal.span_union,
       Set.singleton_union]) rfl
 
-/-- The cosupport of the marked sum of `(I, a)` and `(J, b)` is the intersection of the
-cosupports of the rescalings `(Iᵇ, b a)` and `(Jᵃ, a b)`. -/
+/-- The cosupport of the marked sum of $`(I, a)` and $`(J, b)` is the intersection of the
+cosupports of the rescalings $`(I^b, b a)` and $`(J^a, a b)`. -/
 theorem cosupport_sum_eq_inter_cosupport_pow :
     (P.sum Q).cosupport = (P.pow Q.mark).cosupport ∩ (Q.pow P.mark).cosupport :=
   cosupport_eq_inter_of_ideal_eq_sup (by simp) (by simp [mul_comm]) (by simp)
@@ -307,8 +315,8 @@ theorem mem_cosupport_sum_iff (p : PrimeSpectrum R)
   rw [cosupport_sum_eq_inter_cosupport_pow, Set.mem_inter_iff, mem_cosupport_pow_iff,
     mem_cosupport_pow_iff]
 
-/-- **The cosupport of a marked sum.** Over a regular ring, the cosupport of `(Iᵇ + Jᵃ, a b)` is
-the intersection of the cosupports of `(I, a)` and `(J, b)`. -/
+/-- *The cosupport of a marked sum.* Over a regular ring, the cosupport of $`(I^b + J^a, a b)` is
+the intersection of the cosupports of $`(I, a)` and $`(J, b)`. -/
 @[simp]
 theorem cosupport_sum [IsRegularRing R] : (P.sum Q).cosupport = P.cosupport ∩ Q.cosupport := by
   ext p

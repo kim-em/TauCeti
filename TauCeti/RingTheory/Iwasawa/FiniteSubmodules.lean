@@ -8,20 +8,23 @@ module
 public import Mathlib.CategoryTheory.Abelian.Projective.Dimension
 public import TauCeti.RingTheory.RegularLocalRing.PowerSeries
 import TauCeti.RingTheory.RegularLocalRing.AuslanderBuchsbaum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective dimension and finite Iwasawa submodules
 
-`TauCeti.Iwasawa.hasProjectiveDimensionLE_one_iff_forall_finite_eq_bot` says that a finitely
-generated module over a power series ring over a discrete valuation ring with finite residue field
-has projective dimension at most one exactly when every submodule with finitely many elements
-is zero.
-It specializes `TauCeti.projectiveDimension_lt_ringKrullDim_iff_forall_finite_eq_bot`, which
-uses Auslander–Buchsbaum and the associated-prime criterion for positive depth.
+{forward}`TauCeti.Iwasawa.hasProjectiveDimensionLE_one_iff_forall_finite_eq_bot` says that a
+finitely generated module over a power series ring over a discrete valuation ring with finite
+residue field has projective dimension at most one exactly when every submodule with finitely many
+elements is zero. It specializes
+{name}`TauCeti.projectiveDimension_lt_ringKrullDim_iff_forall_finite_eq_bot`, which uses
+Auslander–Buchsbaum and the associated-prime criterion for positive depth.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, (5.3.19).
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, (5.3.19).
 -/
 
 public section
@@ -35,9 +38,9 @@ universe u v
 
 variable {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M]
 
-/-- For a finitely generated module over `R⟦X⟧`, with `R` a discrete valuation ring of finite
-residue field, projective dimension is at most one if and only if every submodule with finitely
-many elements is zero (NSW (5.3.19)). -/
+/-- For a finitely generated module over {lean}`R⟦X⟧`, with {lean}`R` a discrete valuation ring of
+finite residue field, projective dimension is at most one if and only if every submodule with
+finitely many elements is zero (NSW (5.3.19)). -/
 theorem hasProjectiveDimensionLE_one_iff_forall_finite_eq_bot [IsDomain R]
     [IsDiscreteValuationRing R] [Finite (ResidueField R)] [Small.{v} (R⟦X⟧)] [Module R⟦X⟧ M]
     [Module.Finite R⟦X⟧ M] :

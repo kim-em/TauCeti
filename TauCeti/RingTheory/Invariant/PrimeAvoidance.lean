@@ -6,38 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Algebra.Subalgebra.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prime avoidance for the translates of a prime
 
-Let a monoid `G` act on a commutative ring `A` by ring endomorphisms and let `Q` be a prime of `A`.
-The preimages `{a | g • a ∈ Q}` are primes, the translates `g⁻¹ • Q` when `G` is a group. If only
-finitely many of them occur, prime avoidance gives an element of an ideal outside all of them as
-soon as the ideal lies in none of them. For a group `G`, if such an element `u` has finite orbit,
-for instance when `G` is finite, its invariant norm, the product of the distinct elements of its
-orbit, lies outside `Q`. For a finite group `G`, applied to the annihilator of an invariant, which
-is `G`-stable, this shows that an invariant killed by an element outside `Q` is killed by an
-invariant outside `Q`.
+Let a monoid $`G` act on a commutative ring $`A` by ring endomorphisms and let $`Q` be a prime of
+$`A`. The preimages $`\{a \mid g \cdot a \in Q\}` are primes, the translates $`g^{-1} \cdot Q` when
+$`G` is a group. If only finitely many of them occur, prime avoidance gives an element of an ideal
+outside all of them as soon as the ideal lies in none of them. For a group $`G`, if such an element
+$`u` has finite orbit, for instance when $`G` is finite, its invariant norm, the product of the
+distinct elements of its orbit, lies outside $`Q`. For a finite group $`G`, applied to the
+annihilator of an invariant, which is $`G`-stable, this shows that an invariant killed by an element
+outside $`Q` is killed by an invariant outside $`Q`.
 
 ## Main results
 
-* `Ideal.exists_mem_forall_smul_notMem`: prime avoidance for finitely many preimages
-  `{a | g • a ∈ Q}` of a prime `Q`.
-* `Ideal.exists_mem_fixedPoints_notMem_dvd_of_forall_smul_notMem`: for a group `G` acting on a
-  commutative semiring, an element with finite orbit outside every `g⁻¹ • Q` divides an invariant
-  outside `Q`.
-* `Ideal.exists_mem_fixedPoints_notMem_mul_eq_zero_of_mul_eq_zero`: for a finite group `G`, an
-  invariant killed by an element outside a prime `Q` is killed by an invariant outside `Q`.
+* {forward}`Ideal.exists_mem_forall_smul_notMem`: prime avoidance for finitely many preimages
+  $`\{a \mid g \cdot a \in Q\}` of a prime $`Q`.
+* {forward}`Ideal.exists_mem_fixedPoints_notMem_dvd_of_forall_smul_notMem`: for a group $`G` acting
+  on a commutative semiring, an element with finite orbit outside every $`g^{-1} \cdot Q` divides an
+  invariant outside $`Q`.
+* {forward}`Ideal.exists_mem_fixedPoints_notMem_mul_eq_zero_of_mul_eq_zero`: for a finite group
+  $`G`, an invariant killed by an element outside a prime $`Q` is killed by an invariant outside
+  $`Q`.
 -/
 
 public section
 
 namespace Ideal
 
-/-- **Prime avoidance for the preimages of a prime.** If only finitely many preimages
-`{a | g • a ∈ Q}` of a prime `Q` occur, for instance when `G` is finite, and an ideal `I` of `A` is
-contained in none of them, then some `u ∈ I` satisfies `g • u ∉ Q` for every `g`. For a group `G`
-these preimages are the translates `g⁻¹ • Q`. -/
+/-- *Prime avoidance for the preimages of a prime.* If only finitely many preimages
+$`\{a \mid g \cdot a \in Q\}` of a prime {lean}`Q` occur, for instance when {lean}`G` is finite, and
+an ideal {lean}`I` of {lean}`A` is contained in none of them, then some $`u \in I` satisfies
+$`g \cdot u \notin Q` for every $`g`. For a group {lean}`G` these preimages are the translates
+$`g^{-1} \cdot Q`. -/
 theorem exists_mem_forall_smul_notMem {G A : Type*} [Monoid G] [CommRing A]
     [MulSemiringAction G A] (Q : Ideal A) [Q.IsPrime]
     (hQ : (Set.range fun g : G ↦ Q.comap (MulSemiringAction.toRingHom G A g)).Finite)
@@ -51,9 +56,10 @@ theorem exists_mem_forall_smul_notMem {G A : Type*} [Monoid G] [CommRing A]
         exact Set.mem_biUnion (Set.mem_range_self g) hg
   exact hI g hg
 
-/-- **Norms of elements avoiding every translate of a prime.** For a group `G`, if the orbit of
-`u` is finite and `g • u ∉ Q` for every `g`, then the invariant norm of `u`, the product of the
-distinct elements of its orbit, lies outside `Q` and is divisible by `u`. -/
+/-- *Norms of elements avoiding every translate of a prime.* For a group {lean}`G`, if the orbit of
+{lean}`u` is finite and $`g \cdot u \notin Q` for every $`g`, then the invariant norm of {lean}`u`,
+the product of the distinct elements of its orbit, lies outside {lean}`Q` and is divisible by
+{lean}`u`. -/
 theorem exists_mem_fixedPoints_notMem_dvd_of_forall_smul_notMem {G A : Type*} [Group G]
     [CommSemiring A] [MulSemiringAction G A] (Q : Ideal A) [Q.IsPrime] {u : A}
     (hfin : (MulAction.orbit G u).Finite) (hu : ∀ g : G, g • u ∉ Q) :
@@ -73,9 +79,10 @@ section Group
 
 variable {G : Type*} [Group G] [Finite G] {A : Type*} [CommRing A] [MulSemiringAction G A]
 
-/-- For a finite group `G`, if an invariant `x` is killed by an element outside a prime `Q`, it is
-killed by an invariant element outside `Q`. This is prime avoidance for the `G`-stable annihilator
-of `x` and the finitely many primes `g⁻¹ • Q`, followed by the invariant norm. -/
+/-- For a finite group {lean}`G`, if an invariant {lean}`x` is killed by an element outside a prime
+{lean}`Q`, it is killed by an invariant element outside {lean}`Q`. This is prime avoidance for the
+{lean}`G`-stable annihilator of {lean}`x` and the finitely many primes $`g^{-1} \cdot Q`, followed
+by the invariant norm. -/
 theorem exists_mem_fixedPoints_notMem_mul_eq_zero_of_mul_eq_zero (Q : Ideal A)
     [Q.IsPrime] (x : FixedPoints.subring A G) {t : A} (htQ : t ∉ Q) (htx : t * x = 0) :
     ∃ s ∈ FixedPoints.subring A G, s ∉ Q ∧ s * x = 0 := by

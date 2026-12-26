@@ -13,32 +13,38 @@ import Mathlib.LinearAlgebra.TensorProduct.Lift
 import Mathlib.RingTheory.Derivation.ToSquareZero
 import Mathlib.RingTheory.TensorProduct.Finite
 import TauCeti.RingTheory.LocalRing.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The number of equations from tangent and obstruction spaces
 
-Let `I` be an ideal of an `R`-algebra `P`, and let `L` be a local `P`-algebra with residue field
-`κ`, for example a localization of `P`. This file bounds the number of generators of `I L` by
-deformation theory. A space `T` of derivations `P → κ` that vanish on `I` is a space of tangent
-vectors of `P ⧸ I`. A linear form `φ` on `I L` defines the small extension `L ⧸ ker φ` of
-`L ⧸ I L`. If a linear map `o` to a space `O` detects the linear forms for which the point lifts to
-the small extension, and if `I L` is finitely generated, then `I L` has at most
-`dim Der_R(P, κ) - dim T + dim O` generators. (For an ideal that is not finitely generated,
-`Submodule.spanFinrank` is `0` by convention, and the theorem says only `dim T ≤ dim Der + dim O`.)
+Let $`I` be an ideal of an $`R`-algebra $`P`, and let $`L` be a local $`P`-algebra with residue
+field $`\kappa`, for example a localization of $`P`. This file bounds the number of generators of
+$`I L` by deformation theory. A space $`T` of derivations $`P \to \kappa` that vanish on $`I` is a
+space of tangent vectors of $`P / I`. A linear form $`\varphi` on $`I L` defines the small extension
+$`L / \ker \varphi` of $`L / I L`. If a linear map $`o` to a space $`O` detects the linear forms for
+which the point lifts to the small extension, and if $`I L` is finitely generated, then $`I L` has
+at most $`\dim \operatorname{Der}_R(P, \kappa) - \dim T + \dim O` generators. (For an ideal that is
+not finitely generated, {name}`Submodule.spanFinrank` is $`0` by convention, and the theorem says
+only $`\dim T \le \dim \operatorname{Der} + \dim O`.)
 
-For a lift, the difference of the two maps `P → L ⧸ ker φ` is a derivation with values in `κ`, and
-it restricts to `φ` on `I`. Hence each form in the kernel of `o` comes from a derivation of `P`.
+For a lift, the difference of the two maps $`P \to L / \ker \varphi` is a derivation with values in
+$`\kappa`, and it restricts to $`\varphi` on $`I`. Hence each form in the kernel of $`o` comes from
+a derivation of $`P`.
 
 ## Main results
 
-* `Ideal.exists_derivation_residueField_of_lift`: the derivation of a lift to a small extension.
-* `Ideal.finrank_add_spanFinrank_map_le`: the bound for the number of equations.
+* {forward}`Ideal.exists_derivation_residueField_of_lift`: the derivation of a lift to a small
+  extension.
+* {forward}`Ideal.finrank_add_spanFinrank_map_le`: the bound for the number of equations.
 
 ## References
 
-* L. Fargues and P. Scholze, *Geometrization of the local Langlands correspondence*,
+* L. Fargues and P. Scholze, _Geometrization of the local Langlands correspondence_,
   arXiv:2102.13459, proof of Theorem VIII.1.3.
-* B. Mazur, *Deforming Galois representations*, in: Galois Groups over ℚ, MSRI Publications 16
+* B. Mazur, _Deforming Galois representations_, in: Galois Groups over ℚ, MSRI Publications 16
   (1989), Section 1.6.
 -/
 
@@ -53,7 +59,7 @@ variable {R P L : Type*} [CommRing R] [CommRing P] [CommRing L] [IsLocalRing L]
 
 local notation "κ" => IsLocalRing.ResidueField L
 
-/-- The ideal `J ⧸ ker φ` of the small extension `L ⧸ ker φ` has square zero. -/
+/-- The ideal $`J / \ker \varphi` of the small extension $`L / \ker \varphi` has square zero. -/
 private theorem map_mk_ker_sq {J : Ideal L} (hJ : J ≤ maximalIdeal L)
     (φ : J →ₗ[L] κ) :
     J.map (Ideal.Quotient.mk ((LinearMap.ker φ).map J.subtype)) ^ 2 = ⊥ := by
@@ -62,7 +68,8 @@ private theorem map_mk_ker_sq {J : Ideal L} (hJ : J ≤ maximalIdeal L)
   rw [LinearMap.mem_ker, map_smul, Algebra.smul_def, IsLocalRing.ResidueField.algebraMap_eq,
     (residue_eq_zero_iff x).mpr (hJ hx), zero_mul]
 
-/-- A linear form `φ` on `J` factors through the ideal `J ⧸ ker φ` of `L ⧸ ker φ`. -/
+/-- A linear form {lean}`φ` on {lean}`J` factors through the ideal $`J / \ker \varphi` of
+$`L / \ker \varphi`. -/
 private theorem exists_linearMap_map_mk_ker {J : Ideal L} (φ : J →ₗ[L] κ) :
     ∃ ψ : J.map (Ideal.Quotient.mk ((LinearMap.ker φ).map J.subtype)) →ₗ[L] κ,
       ∀ (x : L) (hx : x ∈ J), ψ ⟨_, Ideal.mem_map_of_mem _ hx⟩ = φ ⟨x, hx⟩ := by
@@ -84,10 +91,11 @@ private theorem exists_linearMap_map_mk_ker {J : Ideal L} (φ : J →ₗ[L] κ) 
   have h := LinearMap.quotKerEquivOfSurjective_symm_apply q hq ⟨x, hx⟩
   exact congrArg ((LinearMap.ker q).liftQ φ hk) h
 
-/-- Let `J` be a proper ideal of a local `P`-algebra `L`, and let `φ : J → κ` be linear, with
-values in the residue field. If the map `P → L ⧸ J` has a lift `w` to the small extension
-`L ⧸ ker φ`, then the difference of the given map `P → L ⧸ ker φ` and `w` is a derivation of `P`
-with values in `κ`. At an element `x` with image in `J` and with `w x = 0`, it has the value `φ x`.
+/-- Let {lean}`J` be a proper ideal of a local {lean}`P`-algebra {lean}`L`, and let
+$`\varphi : J \to \kappa` be linear, with values in the residue field. If the map $`P \to L / J` has
+a lift {lean}`w` to the small extension $`L / \ker \varphi`, then the difference of the given map
+$`P \to L / \ker \varphi` and {lean}`w` is a derivation of {lean}`P` with values in $`\kappa`. At an
+element $`x` with image in {lean}`J` and with $`w(x) = 0`, it has the value $`\varphi x`.
 -/
 theorem exists_derivation_residueField_of_lift {J : Ideal L} (hJ : J ≤ maximalIdeal L)
     (φ : J →ₗ[L] κ) (w : P →ₐ[R] L ⧸ (LinearMap.ker φ).map J.subtype)
@@ -115,15 +123,16 @@ theorem exists_derivation_residueField_of_lift {J : Ideal L} (hJ : J ≤ maximal
   calc (-ψ.restrictScalars P).compDer D x = -ψ (D x) := rfl
     _ = φ ⟨algebraMap P L x, hx⟩ := by rw [hD, map_neg, neg_neg, hψ]
 
-/-- **The number of equations from tangent and obstruction spaces.** Let `I` be an ideal of an
-`R`-algebra `P`, and let `L` be a local `P`-algebra with residue field `κ` such that `I L` is a
-proper ideal. Let `T` be a space of derivations `P → κ` that vanish on `I`, and let `o` be a linear
-map from the linear forms on `I L` to a finite-dimensional space `O` of obstructions: if `o φ = 0`,
-then the point `P ⧸ I → L ⧸ I L` lifts to the small extension `L ⧸ ker φ` of `L ⧸ I L`. If
-`Der_R(P, κ)` has finite dimension and `I L` is finitely generated, then the minimal number of
-generators of `I L` is at most `dim Der_R(P, κ) - dim T + dim O`. If `I L` is not finitely
-generated, `Submodule.spanFinrank` is `0` by convention and the statement does not bound
-generators. -/
+/-- *The number of equations from tangent and obstruction spaces.* Let {lean}`I` be an ideal of an
+{lean}`R`-algebra {lean}`P`, and let {lean}`L` be a local {lean}`P`-algebra with residue field
+$`\kappa` such that $`I L` is a proper ideal. Let {lean}`T` be a space of derivations
+$`P \to \kappa` that vanish on {lean}`I`, and let {lean}`o` be a linear map from the linear forms on
+$`I L` to a finite-dimensional space {lean}`O` of obstructions: if $`o \varphi = 0`, then the point
+$`P / I \to L / I L` lifts to the small extension $`L / \ker \varphi` of $`L / I L`. If
+$`\operatorname{Der}_R(P, \kappa)` has finite dimension and $`I L` is finitely generated, then the
+minimal number of generators of $`I L` is at most
+$`\dim \operatorname{Der}_R(P, \kappa) - \dim T + \dim O`. If $`I L` is not finitely generated,
+{name}`Submodule.spanFinrank` is $`0` by convention and the statement does not bound generators. -/
 theorem finrank_add_spanFinrank_map_le (I : Ideal P)
     (hI : I.map (algebraMap P L) ≤ maximalIdeal L)
     [Module.Finite κ (Derivation R P κ)]

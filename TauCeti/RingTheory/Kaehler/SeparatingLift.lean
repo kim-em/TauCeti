@@ -10,32 +10,35 @@ public import Mathlib.RingTheory.Unramified.Basic
 public import TauCeti.RingTheory.QuasiFinite.Parameter
 import TauCeti.LinearAlgebra.LinearMap.Avoidance
 import TauCeti.RingTheory.Derivation.FormallyEtale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simultaneous separating lifts in a prescribed congruence class
 
-Let `R` be an infinite ring embedded in a field `K` (hence a domain), and let `A` be an
-`R`-algebra. Suppose finitely many formally unramified `A`-algebras `Fᵢ` (for example
-localizations of `A`) are finitely generated transcendental field extensions of `K` with
-one-dimensional Kähler differentials. For any `a : A` and nonzero
-`π : R`, there is a perturbation `a + π • b` that is a separating transcendental in every
-`Fᵢ`. Thus a lift of a function on the special fibre of a model over a discrete valuation
+Let $`R` be an infinite ring embedded in a field $`K` (hence a domain), and let $`A` be an
+$`R`-algebra. Suppose finitely many formally unramified $`A`-algebras $`F_i` (for example
+localizations of $`A`) are finitely generated transcendental field extensions of $`K` with
+one-dimensional Kähler differentials. For any $`a : A` and nonzero
+$`\pi : R`, there is a perturbation $`a + \pi \cdot b` that is a separating transcendental in every
+$`F_i`. Thus a lift of a function on the special fibre of a model over a discrete valuation
 ring can be made separating on all generic components without changing its reduction.
-No perfectness assumption on `K` is needed, and `A` need not be a domain.
+No perfectness assumption on $`K` is needed, and $`A` need not be a domain.
 
 The proof uses the differential criterion for a separating element. A nonzero derivation
-of a formally unramified `A`-algebra cannot vanish on `A`. One can then avoid the finitely many
-kernels on the coset `a + πA`, because `R` is infinite and the differential modules are
-torsion-free over `R`.
+of a formally unramified $`A`-algebra cannot vanish on $`A`. One can then avoid the finitely many
+kernels on the coset $`a + \pi A`, because $`R` is infinite and the differential modules are
+torsion-free over $`R`.
 
 For a finite type algebra with a one-dimensional special fibre, the theorem
-`exists_quasiFiniteAt_and_forall_isSeparable_adjoin` combines these lifts with a function
-having finite zero fibre. The resulting coordinate is quasi-finite at the chosen closed
-point and separating on every specified generic component field.
+{forward (full := TauCeti.exists_quasiFiniteAt_and_forall_isSeparable_adjoin)}`exists_quasiFiniteAt_and_forall_isSeparable_adjoin`
+combines these lifts with a function having finite zero fibre. The resulting coordinate is
+quasi-finite at the chosen closed point and separating on every specified generic component field.
 
 ## References
 
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Section 4.1.2 (normalization).
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Section 4.1.2 (normalization).
 * The Stacks Project, Lemma 55.8.2, https://stacks.math.columbia.edu/tag/0C2T.
 -/
 
@@ -55,13 +58,13 @@ variable {R K A ι : Type*} [CommRing R] [Infinite R]
   [∀ i, Algebra A (F i)] [∀ i, IsScalarTower R A (F i)]
   [∀ i, Algebra.EssFiniteType K (F i)] [∀ i, Algebra.Transcendental K (F i)]
 
-/-- Let `R` be an infinite ring embedded in a field `K`, and let finitely many formally
-unramified `A`-algebras `F i` (for example localizations of `A`) be finitely generated
-transcendental field extensions of `K` with one-dimensional Kähler differentials `Ω[F i⁄K]`.
-Then in a prescribed congruence class `a + π • A` modulo a nonzero `π : R` there is an element
-whose image in every `F i` is transcendental and separating over `K`. This applies to the
-generic component fields of an affine chart `Spec A` of a model of a smooth curve over a
-discrete valuation ring. -/
+/-- Let {lean}`R` be an infinite ring embedded in a field {lean}`K`, and let finitely many formally
+unramified {lean}`A`-algebras $`F(i)` (for example localizations of {lean}`A`) be finitely generated
+transcendental field extensions of {lean}`K` with one-dimensional Kähler differentials
+$`\Omega[F(i)/K]`. Then in a prescribed congruence class $`a + \pi \cdot A` modulo a nonzero
+$`\pi : R` there is an element whose image in every $`F(i)` is transcendental and separating over
+{lean}`K`. This applies to the generic component fields of an affine chart $`\operatorname{Spec} A`
+of a model of a smooth curve over a discrete valuation ring. -/
 theorem exists_forall_transcendental_and_isSeparable_adjoin_add_smul
     [∀ i, Algebra.FormallyUnramified A (F i)]
     (hdim : ∀ i, Module.finrank (F i) Ω[F i⁄K] = 1) (a : A) {π : R} (hπ : π ≠ 0) :
@@ -96,14 +99,15 @@ theorem exists_forall_transcendental_and_isSeparable_adjoin_add_smul
 open Polynomial
 
 omit [Infinite R] in
-/-- Let `R` be a ring embedded in a field `K`, let `A` be a finite type `R`-algebra, and let
-finitely many formally unramified `A`-algebras `F i` be finitely generated transcendental field
-extensions of `K` with one-dimensional Kähler differentials `Ω[F i⁄K]`. Let `f : A → B` present
-a special fibre: `f` is surjective, a nonzero base element `π` vanishes on `B`, the kernel of `f`
-is contained in the ideal generated by base elements vanishing at the closed point `m`, and `B`
-is Noetherian of dimension at most one. Then some `x : A` with `f x ∈ m` is a quasi-finite
-coordinate at `m.comap f` whose image in every `F i` is transcendental and separating over `K`.
-In particular this applies to affine charts of models of a smooth curve over a DVR. -/
+/-- Let {lean}`R` be a ring embedded in a field {lean}`K`, let {lean}`A` be a finite type
+{lean}`R`-algebra, and let finitely many formally unramified {lean}`A`-algebras $`F(i)` be finitely
+generated transcendental field extensions of {lean}`K` with one-dimensional Kähler differentials
+$`\Omega[F(i)/K]`. Let $`f : A \to B` present a special fibre: {lean}`f` is surjective, a nonzero
+base element {lean}`π` vanishes on {lean}`B`, the kernel of {lean}`f` is contained in the ideal
+generated by base elements vanishing at the closed point {lean}`m`, and {lean}`B` is Noetherian of
+dimension at most one. Then some $`x : A` with $`f x \in m` is a quasi-finite coordinate at
+{lean}`m.comap (f : A →+* B)` whose image in every $`F(i)` is transcendental and separating over
+{lean}`K`. In particular this applies to affine charts of models of a smooth curve over a DVR. -/
 theorem exists_quasiFiniteAt_and_forall_isSeparable_adjoin
     [Algebra.FiniteType R A] [∀ i, Algebra.FormallyUnramified A (F i)]
     {B : Type*} [CommRing B] [IsNoetherianRing B] [Algebra R B] [Ring.KrullDimLE 1 B]

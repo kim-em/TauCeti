@@ -9,48 +9,55 @@ public import Mathlib.RingTheory.Etale.Kaehler
 public import Mathlib.RingTheory.LocalProperties.Submodule
 import TauCeti.RingTheory.Finiteness.Nakayama.Basic
 import TauCeti.RingTheory.Localization.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localization of Kähler differentials
 
-Let `A` be an `R`-algebra and `F` a commutative `A`-algebra. For a localization `B` of `A`
-receiving a compatible map to `F`, the image of `Ω[B⁄R]` in `Ω[F⁄R]` is the localization of
-the image of `Ω[A⁄R]`. Consequently, a differential in `Ω[F⁄R]` comes from `Ω[A⁄R]` if and
-only if it comes from the differentials of `A` localized at every maximal ideal. No
-domain, fraction-field, perfectness, finite type, or Noetherian hypothesis is needed.
+Let $`A` be an $`R`-algebra and $`F` a commutative $`A`-algebra. For a localization $`B` of $`A`
+receiving a compatible map to $`F`, the image of $`\Omega[B/R]` in $`\Omega[F/R]` is the
+localization of the image of $`\Omega[A/R]`. Consequently, a differential in $`\Omega[F/R]` comes
+from $`\Omega[A/R]` if and only if it comes from the differentials of $`A` localized at every
+maximal ideal. No domain, fraction-field, perfectness, finite type, or Noetherian hypothesis is
+needed.
 
-The main application is to a domain `A` with fraction field `F`: there the criterion says that
-regularity of a rational differential can be checked in the local rings of `A`. When
-`Ω[A⁄R]` is torsion-free, for instance when `A` is formally smooth over `R`, the map
-`Ω[A⁄R] → Ω[F⁄R]` is injective, so regular differentials can be treated as rational
+The main application is to a domain $`A` with fraction field $`F`: there the criterion says that
+regularity of a rational differential can be checked in the local rings of $`A`. When $`\Omega[A/R]`
+is torsion-free, for instance when $`A` is formally smooth over $`R`, the map
+$`\Omega[A/R] \to \Omega[F/R]` is injective, so regular differentials can be treated as rational
 differentials. This injectivity is not restated here: it follows from Mathlib's
-`IsLocalizedModule.injective_iff_isRegular`, applied to the instance
-`KaehlerDifferential.isLocalizedModule_map`, together with
-`Module.Flat.isSMulRegular_of_nonZeroDivisors` in the formally smooth case.
+{name}`IsLocalizedModule.injective_iff_isRegular`, applied to the instance
+{name}`KaehlerDifferential.isLocalizedModule_map`, together with
+{name (scope := "Mathlib.RingTheory.Flat.TorsionFree")}`Module.Flat.isSMulRegular_of_nonZeroDivisors`
+in the formally smooth case.
 
-Differentials forming a basis along a closed subscheme `V(J)` form a basis on a neighbourhood
-of it: if `Ω[A⁄R]` is finite projective and the classes of `D xᵢ` form a basis of
-`Ω[A⁄R] ⧸ J • Ω[A⁄R]` over `A ⧸ J`, then the `D xᵢ` form a basis of `Ω[A[1/g]⁄R]` for some
-`g ≡ 1 (mod J)`. This is Nakayama's lemma for the map `Aⁿ → Ω[A⁄R]` they define.
+Differentials forming a basis along a closed subscheme $`V(J)` form a basis on a neighbourhood of
+it: if $`\Omega[A/R]` is finite projective and the classes of $`D x_i` form a basis of
+$`\Omega[A/R] / J \cdot \Omega[A/R]` over $`A / J`, then the $`D x_i` form a basis of
+$`\Omega[A[1/g]/R]` for some $`g \equiv 1 (\operatorname{mod}(J))`. This is Nakayama's lemma for the
+map $`A^n \to \Omega[A/R]` they define.
 
 ## Main results
 
-* `TauCeti.KaehlerDifferential.range_map_eq_localized₀_range`: localization of differentials
-  localizes their image in the target differential module.
-* `TauCeti.KaehlerDifferential.mem_range_map_iff_forall_isMaximal`: membership in the global
-  image can be checked using any family of maximal localizations.
-* `TauCeti.KaehlerDifferential.exists_sub_one_mem_and_basis_localizationAway`: if `Ω[A⁄R]` is
-  finite projective and differentials `D xᵢ` reduce to a basis of `Ω[A⁄R] ⧸ J • Ω[A⁄R]`, they
-  form a basis of `Ω[A[1/g]⁄R]` for some `g ≡ 1 (mod J)`.
+* {forward}`TauCeti.KaehlerDifferential.range_map_eq_localized₀_range`: localization of
+  differentials localizes their image in the target differential module.
+* {forward}`TauCeti.KaehlerDifferential.mem_range_map_iff_forall_isMaximal`: membership in the
+  global image can be checked using any family of maximal localizations.
+* {forward}`TauCeti.KaehlerDifferential.exists_sub_one_mem_and_basis_localizationAway`: if
+  $`\Omega[A/R]` is finite projective and differentials $`D x_i` reduce to a basis of
+  $`\Omega[A/R] / J \cdot \Omega[A/R]`, they form a basis of $`\Omega[A[1/g]/R]` for some
+  $`g \equiv 1 (\operatorname{mod}(J))`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Section 8.
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Section 8.
 * The Stacks Project, Tag 00RM (localization of differentials) and Tag 031J
   (projectivity of differentials of a formally smooth algebra).
 * The Stacks Project, Lemma 15.9.14 (Tag 07M7): the proof of its free case contains the step
-  where a lifted basis of `Ω[A⁄R] ⧸ J • Ω[A⁄R]` becomes a basis after inverting some
-  `g ≡ 1 (mod J)`.
+  where a lifted basis of $`\Omega[A/R] / J \cdot \Omega[A/R]` becomes a basis after inverting some
+  $`g \equiv 1 (\operatorname{mod}(J))`.
 -/
 
 public section
@@ -69,9 +76,9 @@ variable (R A B F : Type*) [CommRing R] [CommRing A] [CommRing B] [CommRing F]
   [Algebra B F] [IsScalarTower R A B] [IsScalarTower R A F]
   [IsScalarTower R B F] [IsScalarTower A B F]
 
-/-- The image of the differentials of `S⁻¹A` in `Ω[F⁄R]` is the localization at `S` of the
-image of the differentials of `A`. Here `F` is any commutative algebra receiving `B`, and
-the equality is in `A`-submodules of `Ω[F⁄R]`. -/
+/-- The image of the differentials of $`S^{-1}A` in {lean}`Ω[F⁄R]` is the localization at {lean}`S`
+of the image of the differentials of {lean}`A`. Here {lean}`F` is any commutative algebra receiving
+{lean}`B`, and the equality is in {lean}`A`-submodules of {lean}`Ω[F⁄R]`. -/
 theorem range_map_eq_localized₀_range (S : Submonoid A) [IsLocalization S B] :
     haveI := isLocalizedModule_id S Ω[F⁄R] B
     ((map R R B F).restrictScalars A).range =
@@ -102,9 +109,9 @@ variable (Aₚ : ∀ (P : Ideal A) [P.IsMaximal], Type*)
   [∀ (P : Ideal A) [P.IsMaximal], IsScalarTower R (Aₚ P) F]
   [∀ (P : Ideal A) [P.IsMaximal], IsScalarTower A (Aₚ P) F]
 
-/-- A differential in `Ω[F⁄R]` comes from `Ω[A⁄R]` exactly when it comes from the
+/-- A differential in {lean}`Ω[F⁄R]` comes from {lean}`Ω[A⁄R]` exactly when it comes from the
 differentials of every maximal localization, using any family of localization models
-mapping compatibly to `F`. -/
+mapping compatibly to {lean}`F`. -/
 theorem mem_range_map_iff_forall_isMaximal (ω : Ω[F⁄R]) :
     ω ∈ (map R R A F).range ↔
       ∀ (P : Ideal A) [P.IsMaximal],
@@ -129,14 +136,15 @@ section Basis
 
 variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]
 
-/-- **Differentials forming a basis along `V(J)` form a basis nearby.** Let `Ω[A⁄R]` be finite
-projective, as when `A` is smooth over `R`, and let `D xᵢ` be differentials whose classes form a
-basis of `Ω[A⁄R] ⧸ J • Ω[A⁄R]` over `A ⧸ J`. Then for some `g ≡ 1 (mod J)` the `D xᵢ` form a basis
-of `Ω[A[1/g]⁄R]`.
+/-- *Differentials forming a basis along $`V(J)` form a basis nearby.* Let {lean}`Ω[A⁄R]` be finite
+projective, as when {lean}`A` is smooth over {lean}`R`, and let $`D x_i` be differentials whose
+classes form a basis of $`\Omega[A/R] / J \cdot \Omega[A/R]` over $`A / J`. Then for some
+$`g \equiv 1 (\operatorname{mod}(J))` the $`D x_i` form a basis of $`\Omega[A[1/g]/R]`.
 
-This is a step of the proof of Stacks Lemma 15.9.14 (Tag 07M7). The proof is adapted from the end
-of Mathlib's `Algebra.IsSmoothAt.exists_notMem_isStandardSmooth`, with the prime replaced by the
-condition `g ≡ 1 (mod J)`. -/
+This is a step of the proof of Stacks Lemma 15.9.14 (Tag 07M7). The proof is adapted from the end of
+Mathlib's
+{name (scope := "Mathlib.RingTheory.Smooth.StandardSmoothOfFree")}`Algebra.IsSmoothAt.exists_notMem_isStandardSmooth`,
+with the prime replaced by the condition $`g \equiv 1 (\operatorname{mod}(J))`. -/
 theorem exists_sub_one_mem_and_basis_localizationAway [Module.Finite A Ω[A⁄R]]
     [Module.Projective A Ω[A⁄R]] (J : Ideal A) {ι : Type*} [Finite ι] {x : ι → A}
     (b : Module.Basis ι (A ⧸ J) (Ω[A⁄R] ⧸ J • (⊤ : Submodule A Ω[A⁄R])))

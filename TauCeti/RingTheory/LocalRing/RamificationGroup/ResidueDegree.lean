@@ -13,30 +13,35 @@ public import TauCeti.RingTheory.LocalRing.RingHom.Subalgebra
 import TauCeti.GroupTheory.Index.Basic
 import TauCeti.NumberTheory.RamificationInertia.SeparableDegree
 import TauCeti.RingTheory.LocalRing.FixedPoints.ResidueField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ramification groups and separable residue degrees
 
-Let a finite group `G` act faithfully on the local ring `B` by `A`-algebra automorphisms, with
-invariants the local ring `A`. Every element of `G` stabilizes the maximal ideal of `B`, so the
-orbit-stabilizer count for the inertia group gives `#G = #G_0 · f_s(B/A)`, where `G_0` is the
-ramification group of index `0` and `f_s` is the separable degree of the residue extension.
+Let a finite group $`G` act faithfully on the local ring $`B` by $`A`-algebra automorphisms, with
+invariants the local ring $`A`. Every element of $`G` stabilizes the maximal ideal of $`B`, so the
+orbit-stabilizer count for the inertia group gives $`\#G = \#G_0 \cdot f_s(B/A)`, where $`G_0` is
+the ramification group of index $`0` and $`f_s` is the separable degree of the residue extension.
 
-Applying this to `G` and to a subgroup `H`, acting on `B` with invariants the fixed ring `B^H`,
-the index `[G : G_0 H]` is the separable degree of the residue extension of `B^H` over `A`. For a
-finite Galois extension `M/K` of complete discretely valued fields, with `G = Gal(M/K)` acting on
-the integer ring of `M` and `H = Gal(M/L)`, this is the separable residue degree of `L/K`.
+Applying this to $`G` and to a subgroup $`H`, acting on $`B` with invariants the fixed ring $`B^H`,
+the index $`[G : G_0 H]` is the separable degree of the residue extension of $`B^H` over $`A`. For a
+finite Galois extension $`M/K` of complete discretely valued fields, with
+$`G = \operatorname{Gal}(M/K)` acting on the integer ring of $`M` and
+$`H = \operatorname{Gal}(M/L)`, this is the separable residue degree of $`L/K`.
 
 ## Main results
 
-* `TauCeti.IsLocalRing.natCard_eq_natCard_ramificationGroup_zero_mul_finSepDegree`:
-  `#G = #G_0 · f_s(B/A)`.
-* `TauCeti.IsLocalRing.index_ramificationGroup_zero_sup_eq_finSepDegree`: `[G : G_0 H]` is the
-  separable residue degree of `B^H` over `A`.
+* {forward}`TauCeti.IsLocalRing.natCard_eq_natCard_ramificationGroup_zero_mul_finSepDegree`:
+  $`\#G = \#G_0 \cdot f_s(B/A)`.
+* {forward}`TauCeti.IsLocalRing.index_ramificationGroup_zero_sup_eq_finSepDegree`: $`[G : G_0 H]` is
+  the separable residue degree of $`B^H` over $`A`.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter I, §7, Proposition 20, and Chapter IV, §1.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter I, §7, Proposition 20, and Chapter IV,
+  §1.
 -/
 
 public section
@@ -54,9 +59,9 @@ variable {A B : Type*} [CommRing A] [IsLocalRing A] [CommRing B] [IsLocalRing B]
 
 variable (A G) in
 attribute [local instance] Ideal.Quotient.field in
-/-- `#G = #G_0 · f_s`, with `G_0` the ramification group of index `0` and `f_s` the separable
-degree of the residue extension of `B` over `A`: every element of `G` stabilizes the maximal ideal
-of `B`, and `G_0` is its inertia group. -/
+/-- $`\#G = \#G_0 \cdot f_s`, with $`G_0` the ramification group of index $`0` and $`f_s` the
+separable degree of the residue extension of {lean}`B` over {lean}`A`: every element of {lean}`G`
+stabilizes the maximal ideal of {lean}`B`, and $`G_0` is its inertia group. -/
 theorem natCard_eq_natCard_ramificationGroup_zero_mul_finSepDegree :
     Nat.card G = Nat.card (ramificationGroup G B 0) *
       Field.finSepDegree (ResidueField A) (ResidueField B) := by
@@ -71,11 +76,11 @@ theorem natCard_eq_natCard_ramificationGroup_zero_mul_finSepDegree :
   rfl
 
 variable (A) in
-/-- **The index `[G : G_0 H]` is the separable residue degree.** Let a finite group `G` act
-faithfully on the local ring `B` by `A`-algebra automorphisms, with invariants the local ring
-`A`, and let `H` be a subgroup. Then `[G : G_0 H]` is the separable degree of the residue
-extension of the fixed ring `B^H` over `A`. For `G = Gal(M/K)` and `H = Gal(M/L)` this is the
-separable residue degree of `L/K`. -/
+/-- *The index $`[G : G_0 H]` is the separable residue degree.* Let a finite group {lean}`G` act
+faithfully on the local ring {lean}`B` by {lean}`A`-algebra automorphisms, with invariants the local
+ring {lean}`A`, and let {lean}`H` be a subgroup. Then $`[G : G_0 H]` is the separable degree of the
+residue extension of the fixed ring $`B^H` over {lean}`A`. For $`G = \operatorname{Gal}(M/K)` and
+$`H = \operatorname{Gal}(M/L)` this is the separable residue degree of $`L/K`. -/
 theorem index_ramificationGroup_zero_sup_eq_finSepDegree (H : Subgroup G) :
     (ramificationGroup G B 0 ⊔ H).index =
       Field.finSepDegree (ResidueField A) (ResidueField (FixedPoints.subalgebra A B H)) := by

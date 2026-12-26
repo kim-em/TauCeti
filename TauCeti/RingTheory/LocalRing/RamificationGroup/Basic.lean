@@ -17,96 +17,113 @@ public import TauCeti.RingTheory.Ideal.Inertia
 public import TauCeti.RingTheory.Ideal.RamificationGroup
 public import TauCeti.RingTheory.LocalRing.Pointwise
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ramification filtration of a group acting on a local ring
 
-Let `G` act by ring automorphisms on a local ring `S`. The **ramification groups** of the action
+Let $`G` act by ring automorphisms on a local ring $`S`. The *ramification groups* of the action
 are the decreasing family of subgroups
 
-`ramificationGroup G S i = {σ | ∀ x : S, σ • x - x ∈ 𝔪 ^ (i + 1)}`,
+$`\operatorname{ramificationGroup}(G, S, i) = \{\sigma \mid \forall x \in S,\ \sigma \cdot x - x \in \mathfrak{m}^{i + 1}\}`,
 
-indexed by `i : ℤ` with the convention that `𝔪 ^ 0 = ⊤`, so that the family is total and equals
-`⊤` below `0`. This is Serre's lower-numbering filtration `G_i`, written here for the pair
-`(G, S)` rather than for an extension of local fields: nothing in the definition, and nothing in
-the results below, uses a valuation on a fraction field. The filtration of a finite Galois
-extension of nonarchimedean local fields is the case `G = L ≃ₐ[K] L`, `S = 𝒪[L]`.
+indexed by $`i : \mathbb{Z}` with the convention that $`\mathfrak{m}^0 = \top`, so that the family
+is total and equals $`\top` below $`0`. This is Serre's lower-numbering filtration $`G_i`, written
+here for the pair $`(G, S)` rather than for an extension of local fields: nothing in the definition,
+and nothing in the results below, uses a valuation on a fraction field. The filtration of a finite
+Galois extension of nonarchimedean local fields is the case $`G` the group of $`K`-algebra
+automorphisms of $`L`, $`S = \mathcal{O}[L]`.
 
-Mathlib's `Ideal.inertia` already names `{σ | ∀ x, σ • x - x ∈ I}` for an ideal `I`; the content
-here is the family it forms as `I` runs through the powers of the maximal ideal, together with the
-integer indexing that Herbrand theory uses. The coset-maximizer lemmas for `lowerIndex` adapt
-`TauCeti/NumberTheory/LocalField/LowerIndex.lean`, and `LowerJump` adapts
-`TauCeti/NumberTheory/LocalField/RamificationGroup.lean`.
+Mathlib's {name}`Ideal.inertia` already names
+$`\{\sigma \mid \forall x,\ \sigma \cdot x - x \in I\}` for an ideal $`I`; the content here is the
+family it forms as $`I` runs through the powers of the maximal ideal, together with the integer
+indexing that Herbrand theory uses. The coset-maximizer lemmas for
+{forward (full := TauCeti.IsLocalRing.lowerIndex)}`lowerIndex` adapt
+{module -checked}`TauCeti.NumberTheory.LocalField.LowerIndex`, and
+{forward (full := TauCeti.IsLocalRing.LowerJump)}`LowerJump` adapts
+{module -checked}`TauCeti.NumberTheory.LocalField.RamificationGroup`.
 
 ## Main definitions
 
-* `TauCeti.IsLocalRing.ramificationGroup G S i`: the `i`-th ramification group, for `i : ℤ`.
-* `TauCeti.IsLocalRing.ramificationGroupReal G S u`: the same family reindexed by a real number
-  through `⌈·⌉`, the convention under which the step function is constant on `(i - 1, i]`.
-* `TauCeti.IsLocalRing.RamificationGroupGraded G S i`: the successive quotient `G_i / G_{i+1}`.
-* `TauCeti.IsLocalRing.LowerJump G S u`: a strict break of the real-indexed lower filtration.
-* `TauCeti.IsLocalRing.lowerIndex S σ`: over a discrete valuation ring, Serre's lower index
-  `i_G(σ) = min_x v (σ x - x)` in `ℕ∞`.
+* {forward}`TauCeti.IsLocalRing.ramificationGroup` $`G` $`S` $`i`: the $`i`-th ramification group,
+  for $`i : \mathbb{Z}`.
+* {forward}`TauCeti.IsLocalRing.ramificationGroupReal` $`G` $`S` $`u`: the same family reindexed by
+  a real number through $`\lceil \cdot \rceil`, the convention under which the step function is
+  constant on $`(i - 1, i]`.
+* {forward}`TauCeti.IsLocalRing.RamificationGroupGraded` $`G` $`S` $`i`: the successive quotient
+  $`G_i / G_{i+1}`.
+* {forward}`TauCeti.IsLocalRing.LowerJump` $`G` $`S` $`u`: a strict break of the real-indexed lower
+  filtration.
+* {forward}`TauCeti.IsLocalRing.lowerIndex` $`S` $`σ`: over a discrete valuation ring, Serre's lower
+  index $`i_G(\sigma) = \min_x(v, \sigma(x) - x)` in {lean}`ℕ∞`.
 
 ## Main results
 
-* `TauCeti.IsLocalRing.ramificationGroup_natCast`: at a nonnegative index `G_i` is
-  `Ideal.ramificationGroup` of the maximal ideal.
-* `TauCeti.IsLocalRing.ramificationGroup_eq_top_of_le_neg_one` and
-  `TauCeti.IsLocalRing.ramificationGroup_antitone`: the filtration starts at `⊤` and decreases.
-* `TauCeti.IsLocalRing.ramificationGroup_zero_eq_inertia`: `G_0` is the inertia subgroup of the
-  maximal ideal, `TauCeti.IsLocalRing.ramificationGroup_zero_eq_ker_toRingAut` identifies it with
-  the kernel of the action on the residue field, and
-  `TauCeti.IsLocalRing.residue_smul_eq_of_mem_ramificationGroup_zero` is its pointwise form, while
-  `TauCeti.IsLocalRing.ramificationGroup_zero_eq_inertiaSubgroup` reads that off as Mathlib's
-  `ValuationSubring.inertiaSubgroup` for a valuation subring of a field.
-* `TauCeti.IsLocalRing.instNormalRamificationGroup`: each `G_i` is normal in `G`.
-* `TauCeti.IsLocalRing.ramificationGroupGradedSubgroupHom`: subgroup inclusion induces an
-  injective homomorphism `H_i / H_{i+1} → G_i / G_{i+1}` on successive quotients.
-* `TauCeti.IsLocalRing.ramificationGroupGradedConj`: conjugation by an element of the ambient
-  group induces an automorphism of each successive quotient.
-* `TauCeti.IsLocalRing.iInf_ramificationGroup_eq_ker` and
-  `TauCeti.IsLocalRing.exists_forall_ramificationGroup_eq_ker`: over a Noetherian local ring the
-  filtration cuts out the kernel of the action, and reaches it at a finite index once `G_0` is
-  finite; `TauCeti.IsLocalRing.iInf_ramificationGroup_eq_bot` and
-  `TauCeti.IsLocalRing.exists_forall_ramificationGroup_eq_bot` are the faithful case.
-* `TauCeti.IsLocalRing.mem_ramificationGroup_iff_of_adjoin_eq_top`: when `S` is generated over a
-  base ring `R` whose elements `G` fixes by a set `s`, membership in `G_i` is decided on `s`
-  alone; `TauCeti.IsLocalRing.mem_ramificationGroup_iff_of_adjoin_singleton_eq_top` is the
-  monogenic case, where a single generator decides it.
-* `TauCeti.IsLocalRing.mem_ramificationGroup_iff_le_addVal`: over a discrete valuation ring the
-  defining condition is the valuation inequality `v (σ x - x) ≥ i + 1`;
-  `TauCeti.IsLocalRing.mem_ramificationGroup_iff_le_lowerIndex` reads it as `i + 1 ≤ i_G(σ)`.
-* `TauCeti.IsLocalRing.lowerIndex_eq_top_iff`: for a faithful action only the identity has lower
-  index `⊤`, and `TauCeti.IsLocalRing.lowerIndex_eq_addVal_of_adjoin_singleton_eq_top` computes
-  the lower index at a single generator.
-* `TauCeti.IsLocalRing.mem_ramificationGroup_natCast_iff_le_addVal_of_adjoin_singleton_eq_top`
-  tests membership in `G_n` at a single generator.
-* `TauCeti.IsLocalRing.sum_addVal_smul_sub_eq_finsum_card_ramificationGroup_sub_one`:
-  **Hilbert's counting identity** `∑_{σ ≠ 1} v (σ ξ - ξ) = ∑_{i ≥ 0} (#G_i - 1)` for a generator
-  `ξ` of a discrete valuation ring under a faithful action of a finite group.
-* `TauCeti.IsLocalRing.sum_min_lowerIndex_natCast`: the truncated count
-  `∑_{σ ∈ G} min (i_G(σ), m) = ∑_{k < m} #G_k` for a finite group `G`.
-* `TauCeti.IsLocalRing.sum_lowerIndex_mul_eq_sum_card`: the count for a coset with a
+* {forward}`TauCeti.IsLocalRing.ramificationGroup_natCast`: at a nonnegative index $`G_i` is
+  {name}`Ideal.ramificationGroup` of the maximal ideal.
+* {forward}`TauCeti.IsLocalRing.ramificationGroup_eq_top_of_le_neg_one` and
+  {forward}`TauCeti.IsLocalRing.ramificationGroup_antitone`: the filtration starts at $`\top` and
+  decreases.
+* {forward}`TauCeti.IsLocalRing.ramificationGroup_zero_eq_inertia`: $`G_0` is the inertia subgroup
+  of the maximal ideal, {forward}`TauCeti.IsLocalRing.ramificationGroup_zero_eq_ker_toRingAut`
+  identifies it with the kernel of the action on the residue field, and
+  {forward}`TauCeti.IsLocalRing.residue_smul_eq_of_mem_ramificationGroup_zero` is its pointwise
+  form, while {forward}`TauCeti.IsLocalRing.ramificationGroup_zero_eq_inertiaSubgroup` reads that
+  off as Mathlib's {name}`ValuationSubring.inertiaSubgroup` for a valuation subring of a field.
+* {forward}`TauCeti.IsLocalRing.instNormalRamificationGroup`: each $`G_i` is normal in $`G`.
+* {forward}`TauCeti.IsLocalRing.ramificationGroupGradedSubgroupHom`: subgroup inclusion induces an
+  injective homomorphism $`H_i / H_{i+1} \to G_i / G_{i+1}` on successive quotients.
+* {forward}`TauCeti.IsLocalRing.ramificationGroupGradedConj`: conjugation by an element of the
+  ambient group induces an automorphism of each successive quotient.
+* {forward}`TauCeti.IsLocalRing.iInf_ramificationGroup_eq_ker` and
+  {forward}`TauCeti.IsLocalRing.exists_forall_ramificationGroup_eq_ker`: over a Noetherian local
+  ring the filtration cuts out the kernel of the action, and reaches it at a finite index once
+  $`G_0` is finite; {forward}`TauCeti.IsLocalRing.iInf_ramificationGroup_eq_bot` and
+  {forward}`TauCeti.IsLocalRing.exists_forall_ramificationGroup_eq_bot` are the faithful case.
+* {forward}`TauCeti.IsLocalRing.mem_ramificationGroup_iff_of_adjoin_eq_top`: when $`S` is generated
+  over a base ring $`R` whose elements $`G` fixes by a set $`s`, membership in $`G_i` is decided on
+  $`s` alone; {forward}`TauCeti.IsLocalRing.mem_ramificationGroup_iff_of_adjoin_singleton_eq_top` is
+  the monogenic case, where a single generator decides it.
+* {forward}`TauCeti.IsLocalRing.mem_ramificationGroup_iff_le_addVal`: over a discrete valuation ring
+  the defining condition is the valuation inequality $`v(\sigma(x) - x) \ge i + 1`;
+  {forward}`TauCeti.IsLocalRing.mem_ramificationGroup_iff_le_lowerIndex` reads it as
+  $`i + 1 \le i_G(\sigma)`.
+* {forward}`TauCeti.IsLocalRing.lowerIndex_eq_top_iff`: for a faithful action only the identity has
+  lower index $`\top`, and
+  {forward}`TauCeti.IsLocalRing.lowerIndex_eq_addVal_of_adjoin_singleton_eq_top` computes the lower
+  index at a single generator.
+* {forward}`TauCeti.IsLocalRing.mem_ramificationGroup_natCast_iff_le_addVal_of_adjoin_singleton_eq_top`
+  tests membership in $`G_n` at a single generator.
+* {forward}`TauCeti.IsLocalRing.sum_addVal_smul_sub_eq_finsum_card_ramificationGroup_sub_one`:
+  *Hilbert's counting identity*
+  $`\sum_{\sigma \ne 1} v(\sigma(\xi) - \xi) = \sum_{i \ge 0} (\#G_i - 1)` for a generator $`\xi` of
+  a discrete valuation ring under a faithful action of a finite group.
+* {forward}`TauCeti.IsLocalRing.sum_min_lowerIndex_natCast`: the truncated count
+  $`\sum_{\sigma \in G} \min(i_G(\sigma), m) = \sum_{k < m} \#G_k` for a finite group $`G`.
+* {forward}`TauCeti.IsLocalRing.sum_lowerIndex_mul_eq_sum_card`: the count for a coset with a
   maximizing representative of finite lower index.
-* `TauCeti.IsLocalRing.ramificationGroup_eq_comap_of_comap_maximalIdeal_pow`: along an
-  equivariant homomorphism of local rings inducing isomorphisms `S ⧸ 𝔪 ^ n ≃ T ⧸ 𝔪 ^ n`, such as
-  the inclusion of a discrete valuation ring into its completion, the ramification groups are the
-  preimages of each other.
-* `TauCeti.IsLocalRing.mem_ramificationGroup_iff_of_lowerIndex_eq` and
-  `TauCeti.IsLocalRing.mem_ramificationGroupReal_iff_of_lowerIndex_eq`: when `i_G(σ) = n` is
-  finite, `σ ∈ G_i ↔ i + 1 ≤ n` and `σ ∈ G_u ↔ u ≤ n - 1`.
-* `TauCeti.IsLocalRing.lowerJump_eq_intCast` and `TauCeti.IsLocalRing.lowerJump_intCast_iff`:
-  every lower break is an integer `i ≥ -1`, characterized by `G_{i+1} < G_i`, and
-  `TauCeti.IsLocalRing.lowerJump_iff_of_ramificationGroup_eq_comap` transports lower breaks along
-  surjective homomorphisms pulling back the lower filtration.
-* `TauCeti.IsLocalRing.apply_mem_ramificationGroupReal_iff` and
-  `TauCeti.IsLocalRing.map_ramificationGroupReal_eq_of_surjective`: general maximal-lift
+* {forward}`TauCeti.IsLocalRing.ramificationGroup_eq_comap_of_comap_maximalIdeal_pow`: along an
+  equivariant homomorphism of local rings inducing isomorphisms
+  $`S / \mathfrak{m}^n \simeq T / \mathfrak{m}^n`, such as the inclusion of a discrete valuation
+  ring into its completion, the ramification groups are the preimages of each other.
+* {forward}`TauCeti.IsLocalRing.mem_ramificationGroup_iff_of_lowerIndex_eq` and
+  {forward}`TauCeti.IsLocalRing.mem_ramificationGroupReal_iff_of_lowerIndex_eq`: when
+  $`i_G(\sigma) = n` is finite, $`\sigma \in G_i \leftrightarrow i + 1 \le n` and
+  $`\sigma \in G_u \leftrightarrow u \le n - 1`.
+* {forward}`TauCeti.IsLocalRing.lowerJump_eq_intCast` and
+  {forward}`TauCeti.IsLocalRing.lowerJump_intCast_iff`: every lower break is an integer $`i \ge -1`,
+  characterized by $`G_{i+1} < G_i`, and
+  {forward}`TauCeti.IsLocalRing.lowerJump_iff_of_ramificationGroup_eq_comap` transports lower breaks
+  along surjective homomorphisms pulling back the lower filtration.
+* {forward}`TauCeti.IsLocalRing.apply_mem_ramificationGroupReal_iff` and
+  {forward}`TauCeti.IsLocalRing.map_ramificationGroupReal_eq_of_surjective`: general maximal-lift
   membership and surjective-image comparisons for real-indexed lower ramification groups on DVRs.
 
 ## References
 
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §1 and §3 (Lemma 4).
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §1 and §3 (Lemma 4).
 -/
 
 public section
@@ -123,10 +140,11 @@ section Defs
 
 variable (G : Type*) [Group G] (S : Type*) [CommRing S] [IsLocalRing S] [MulSemiringAction G S]
 
-/-- The `i`-th **ramification group**, in the lower numbering, of a group `G` acting by ring
-automorphisms on a local ring `S`: the subgroup of elements acting trivially on `S ⧸ 𝔪 ^ (i + 1)`.
-The index is an integer, and `𝔪 ^ (i + 1)` is read as `𝔪 ^ (i + 1).toNat`, so that the family is
-total and constantly `⊤` for `i ≤ -1`. -/
+/-- The {lean}`i`-th *ramification group*, in the lower numbering, of a group {lean}`G` acting by
+ring automorphisms on a local ring {lean}`S`: the subgroup of elements acting trivially on
+$`S / \mathfrak{m}^{i + 1}`. The index is an integer, and $`\mathfrak{m}^{i + 1}` is read as
+$`\mathfrak{m}^{\operatorname{toNat}(i + 1)}`, so that the family is total and constantly $`\top`
+for $`i \le -1`. -/
 def ramificationGroup (i : ℤ) : Subgroup G :=
   Ideal.inertia G (maximalIdeal S ^ (i + 1).toNat)
 
@@ -152,20 +170,20 @@ theorem mem_ramificationGroup_natCast_iff {n : ℕ} {σ : G} :
   rw [mem_ramificationGroup_iff, h]
 
 /-- At a nonnegative index, the ramification group of the local ring is the ramification group
-`Ideal.ramificationGroup` of its maximal ideal. -/
+{name}`Ideal.ramificationGroup` of its maximal ideal. -/
 @[simp]
 theorem ramificationGroup_natCast (n : ℕ) :
     ramificationGroup G S n = (maximalIdeal S).ramificationGroup G n := by
   have h : ((n : ℤ) + 1).toNat = n + 1 := by omega
   rw [ramificationGroup_def, Ideal.ramificationGroup_def, h]
 
-/-- At the index `0` the defining condition is congruence modulo the maximal ideal itself. -/
+/-- At the index $`0` the defining condition is congruence modulo the maximal ideal itself. -/
 theorem mem_ramificationGroup_zero_iff {σ : G} :
     σ ∈ ramificationGroup G S 0 ↔ ∀ x : S, σ • x - x ∈ maximalIdeal S := by
   have h : ((0 : ℤ) + 1).toNat = 1 := by omega
   rw [mem_ramificationGroup_iff, h, pow_one]
 
-/-- Membership in `G_i` says that `σ` acts trivially on `S ⧸ 𝔪 ^ (i + 1)`. -/
+/-- Membership in $`G_i` says that {lean}`σ` acts trivially on $`S / \mathfrak{m}^{i + 1}`. -/
 theorem mem_ramificationGroup_iff_quotient_mk_smul_eq {i : ℤ} {σ : G} :
     σ ∈ ramificationGroup G S i ↔ ∀ x : S,
       Ideal.Quotient.mk (maximalIdeal S ^ (i + 1).toNat) (σ • x) =
@@ -174,7 +192,7 @@ theorem mem_ramificationGroup_iff_quotient_mk_smul_eq {i : ℤ} {σ : G} :
 
 variable (G S)
 
-/-- Below the index `0` the filtration is the whole group. -/
+/-- Below the index $`0` the filtration is the whole group. -/
 theorem ramificationGroup_eq_top_of_le_neg_one {i : ℤ} (hi : i ≤ -1) :
     ramificationGroup G S i = ⊤ := by
   have h : (i + 1).toNat = 0 := by omega
@@ -187,7 +205,7 @@ theorem ramificationGroup_zero_eq_inertia :
   have h : ((0 : ℤ) + 1).toNat = 1 := by omega
   rw [ramificationGroup_def, h, pow_one]
 
-/-- The successive quotient `G_i / G_{i+1}` of the ramification filtration. -/
+/-- The successive quotient $`G_i / G_{i+1}` of the ramification filtration. -/
 abbrev RamificationGroupGraded (i : ℤ) :=
   ramificationGroup G S i ⧸ (ramificationGroup G S (i + 1)).subgroupOf (ramificationGroup G S i)
 
@@ -197,7 +215,7 @@ theorem ramificationGroup_antitone : Antitone (ramificationGroup G S) := by
   rw [mem_ramificationGroup_iff] at hσ ⊢
   exact fun x ↦ Ideal.pow_le_pow_right (by omega) (hσ x)
 
-/-- If `G_i` is finite and `i ≤ j`, then `G_j` is finite. -/
+/-- If $`G_i` is finite and $`i \le j`, then $`G_j` is finite. -/
 theorem finite_ramificationGroup_of_le {i j : ℤ} (h : i ≤ j)
     [Finite (ramificationGroup G S i)] : Finite (ramificationGroup G S j) :=
   Finite.of_injective _ (Subgroup.inclusion_injective (ramificationGroup_antitone G S h))
@@ -209,18 +227,19 @@ section Adjoin
 variable {G : Type*} [Group G] {S : Type*} [CommRing S] [IsLocalRing S] [MulSemiringAction G S]
 variable {R : Type*} [CommSemiring R] [Algebra R S] [SMulCommClass G R S]
 
-/-- **Serre's criterion** for the ramification filtration: when `S` is generated over `R` by a set
-`s` and `G` acts by `R`-algebra automorphisms, membership in `G_i` is decided on `s` alone. This
-is `TauCeti.Ideal.mem_inertia_iff_of_adjoin_eq_top` at a power of the maximal ideal. -/
+/-- *Serre's criterion* for the ramification filtration: when {lean}`S` is generated over {lean}`R`
+by a set {lean}`s` and {lean}`G` acts by {lean}`R`-algebra automorphisms, membership in $`G_i` is
+decided on {lean}`s` alone. This is {name}`TauCeti.Ideal.mem_inertia_iff_of_adjoin_eq_top` at a
+power of the maximal ideal. -/
 theorem mem_ramificationGroup_iff_of_adjoin_eq_top {s : Set S} (hs : Algebra.adjoin R s = ⊤)
     {i : ℤ} {σ : G} :
     σ ∈ ramificationGroup G S i ↔ ∀ x ∈ s, σ • x - x ∈ maximalIdeal S ^ (i + 1).toNat := by
   rw [ramificationGroup_def, TauCeti.Ideal.mem_inertia_iff_of_adjoin_eq_top hs]
 
-/-- The monogenic case of **Serre's criterion**: when `S` is generated over `R` by a single
-element `ξ`, membership in `G_i` is decided at `ξ` alone. This is what makes the filtration
-computable, and it applies to the integer ring of a finite separable extension of local fields
-through local monogenicity. -/
+/-- The monogenic case of *Serre's criterion*: when {lean}`S` is generated over {lean}`R` by a
+single element {lean}`ξ`, membership in $`G_i` is decided at {lean}`ξ` alone. This is what makes the
+filtration computable, and it applies to the integer ring of a finite separable extension of local
+fields through local monogenicity. -/
 theorem mem_ramificationGroup_iff_of_adjoin_singleton_eq_top {ξ : S}
     (hξ : Algebra.adjoin R {ξ} = ⊤) {i : ℤ} {σ : G} :
     σ ∈ ramificationGroup G S i ↔ σ • ξ - ξ ∈ maximalIdeal S ^ (i + 1).toNat := by
@@ -272,8 +291,8 @@ theorem residue_smul_eq_of_mem_ramificationGroup_zero {g : G}
   rw [← residue_eq_zero_iff, map_sub, sub_eq_zero] at hx
   exact hx
 
-/-- For a valuation subring of a field, the zeroth ramification group of the decomposition
-subgroup is Mathlib's `ValuationSubring.inertiaSubgroup`, which is defined as that same kernel. -/
+/-- For a valuation subring of a field, the zeroth ramification group of the decomposition subgroup
+is Mathlib's {name}`ValuationSubring.inertiaSubgroup`, which is defined as that same kernel. -/
 theorem ramificationGroup_zero_eq_inertiaSubgroup (K : Type*) {L : Type*} [Field K] [Field L]
     [Algebra K L] (A : ValuationSubring L) :
     ramificationGroup (A.decompositionSubgroup K) A 0 = A.inertiaSubgroup K := by
@@ -287,7 +306,7 @@ variable (G : Type*) [Group G] (S : Type*) [CommRing S] [IsLocalRing S] [MulSemi
 variable [IsNoetherianRing S]
 
 /-- Over a Noetherian local ring the ramification filtration cuts out the kernel of the action:
-an element moving no point of `S` into every power of the maximal ideal is one that moves no
+an element moving no point of {lean}`S` into every power of the maximal ideal is one that moves no
 point at all. -/
 theorem iInf_ramificationGroup_eq_ker :
     ⨅ i : ℤ, ramificationGroup G S i = MonoidHom.ker (MulSemiringAction.toRingAut G S) := by
@@ -312,7 +331,7 @@ theorem iInf_ramificationGroup_eq_bot [FaithfulSMul G S] :
 
 omit [IsNoetherianRing S] in
 /-- The intersection over the integer indices is already attained over the natural ones, since the
-filtration is constantly `⊤` below `0`. -/
+filtration is constantly $`\top` below $`0`. -/
 private theorem iInf_natCast_ramificationGroup :
     ⨅ n : ℕ, ramificationGroup G S (n : ℤ) = ⨅ i : ℤ, ramificationGroup G S i :=
   le_antisymm
@@ -353,7 +372,7 @@ variable {G : Type*} [Group G] {S : Type*} [CommRing S] [IsDomain S] [IsDiscrete
 variable [MulSemiringAction G S]
 
 /-- Over a discrete valuation ring the ramification groups are cut out by the valuation
-inequality `v (σ x - x) ≥ i + 1`, which is Serre's definition. -/
+inequality $`v(\sigma(x) - x) \ge i + 1`, which is Serre's definition. -/
 theorem mem_ramificationGroup_iff_le_addVal {i : ℤ} {σ : G} :
     σ ∈ ramificationGroup G S i ↔
       ∀ x : S, ((i + 1).toNat : ℕ∞) ≤ IsDiscreteValuationRing.addVal S (σ • x - x) := by
@@ -361,10 +380,10 @@ theorem mem_ramificationGroup_iff_le_addVal {i : ℤ} {σ : G} :
     TauCeti.IsDiscreteValuationRing.mem_maximalIdeal_pow_iff_le_addVal]
 
 variable (S) in
-/-- Serre's **lower index** `i_G(σ)` of an element `σ` acting on a discrete valuation ring `S`:
-the least valuation `v (σ x - x)` over all `x : S`, with value `⊤` when `σ` acts trivially.
-Its superlevel sets are the ramification groups:
-`σ ∈ G_i ↔ i + 1 ≤ i_G(σ)`. -/
+/-- Serre's *lower index* $`i_G(\sigma)` of an element {lean}`σ` acting on a discrete valuation ring
+{lean}`S`: the least valuation $`v(\sigma(x) - x)` over all $`x : S`, with value $`\top` when
+{lean}`σ` acts trivially. Its superlevel sets are the ramification groups:
+$`\sigma \in G_i \leftrightarrow i + 1 \le i_G(\sigma)`. -/
 noncomputable def lowerIndex (σ : G) : ℕ∞ :=
   ⨅ x : S, IsDiscreteValuationRing.addVal S (σ • x - x)
 
@@ -373,24 +392,24 @@ theorem lowerIndex_def (σ : G) :
     lowerIndex S σ = ⨅ x : S, IsDiscreteValuationRing.addVal S (σ • x - x) :=
   (rfl)
 
-/-- A lower bound for the lower index is a lower bound for every `v (σ x - x)`. -/
+/-- A lower bound for the lower index is a lower bound for every $`v(\sigma(x) - x)`. -/
 theorem le_lowerIndex_iff {n : ℕ∞} {σ : G} :
     n ≤ lowerIndex S σ ↔ ∀ x : S, n ≤ IsDiscreteValuationRing.addVal S (σ • x - x) :=
   le_iInf_iff
 
-/-- An element of a subgroup `H`, acting on `S` by restriction, has the same lower index in `H` as
-in `G`. -/
+/-- An element of a subgroup {lean}`H`, acting on {lean}`S` by restriction, has the same lower index
+in {lean}`H` as in {lean}`G`. -/
 @[simp]
 theorem lowerIndex_coe {H : Subgroup G} (τ : H) : lowerIndex S (τ : G) = lowerIndex S τ :=
   (rfl)
 
-/-- The lower index is at most the valuation `v (σ x - x)` at any `x`. -/
+/-- The lower index is at most the valuation $`v(\sigma(x) - x)` at any {lean}`x`. -/
 theorem lowerIndex_le_addVal (σ : G) (x : S) :
     lowerIndex S σ ≤ IsDiscreteValuationRing.addVal S (σ • x - x) :=
   iInf_le _ x
 
-/-- The ramification groups are the superlevel sets of the lower index: `σ ∈ G_i` exactly when
-`i + 1 ≤ i_G(σ)`. -/
+/-- The ramification groups are the superlevel sets of the lower index: $`\sigma \in G_i` exactly
+when $`i + 1 \le i_G(\sigma)`. -/
 theorem mem_ramificationGroup_iff_le_lowerIndex {i : ℤ} {σ : G} :
     σ ∈ ramificationGroup G S i ↔ ((i + 1).toNat : ℕ∞) ≤ lowerIndex S σ := by
   rw [mem_ramificationGroup_iff_le_addVal, le_lowerIndex_iff]
@@ -402,7 +421,8 @@ theorem natCast_le_lowerIndex_iff_mem_ramificationGroup {n : ℕ} {σ : G} :
   rw [mem_ramificationGroup_iff_le_lowerIndex]
   norm_num
 
-/-- When the lower index of `σ` is the natural number `n`, `σ ∈ G_i` exactly when `i + 1 ≤ n`. -/
+/-- When the lower index of {lean}`σ` is the natural number {lean}`n`, $`\sigma \in G_i` exactly
+when $`i + 1 \le n`. -/
 theorem mem_ramificationGroup_iff_of_lowerIndex_eq {i : ℤ} {σ : G} {n : ℕ}
     (hn : lowerIndex S σ = n) :
     σ ∈ ramificationGroup G S i ↔ i + 1 ≤ n := by
@@ -445,9 +465,9 @@ theorem min_le_lowerIndex_mul (σ τ : G) :
     (natCast_le_lowerIndex_iff_mem_ramificationGroup (n := n) (σ := τ) |>.mp
       (le_trans hn (min_le_right ..)))
 
-/-- If the product `σ τ` has lower index at most that of `σ`, then
-`i_G(σ τ) = min (i_G(τ), i_G(σ))`. This applies to every `τ ∈ H` when `σ` has the largest lower
-index in its coset `σ H`. -/
+/-- If the product $`\sigma \tau` has lower index at most that of {lean}`σ`, then
+$`i_G(\sigma \tau) = \min (i_G(\tau), i_G(\sigma))`. This applies to every $`\tau \in H` when
+{lean}`σ` has the largest lower index in its coset $`\sigma H`. -/
 theorem lowerIndex_mul_eq_min_of_le {σ τ : G} (h : lowerIndex S (σ * τ) ≤ lowerIndex S σ) :
     lowerIndex S (σ * τ) = min (lowerIndex S τ) (lowerIndex S σ) := by
   -- `i(τ) = i(σ⁻¹ (σ τ)) ≥ min (i(σ), i(σ τ)) = i(σ τ)`.
@@ -456,12 +476,12 @@ theorem lowerIndex_mul_eq_min_of_le {σ τ : G} (h : lowerIndex S (σ * τ) ≤ 
   exact le_antisymm (le_min h₂ h) (min_comm (lowerIndex S τ) _ ▸ min_le_lowerIndex_mul σ τ)
 
 variable (S) in
-/-- The identity has lower index `⊤`. -/
+/-- The identity has lower index $`\top`. -/
 @[simp]
 theorem lowerIndex_one : lowerIndex S (1 : G) = ⊤ := by
   simp [lowerIndex]
 
-/-- For a faithful action, only the identity has lower index `⊤`. -/
+/-- For a faithful action, only the identity has lower index $`\top`. -/
 @[simp]
 theorem lowerIndex_eq_top_iff [FaithfulSMul G S] {σ : G} : lowerIndex S σ = ⊤ ↔ σ = 1 := by
   refine ⟨fun h ↦ FaithfulSMul.eq_of_smul_eq_smul (α := S) fun x ↦ ?_, ?_⟩
@@ -471,9 +491,9 @@ theorem lowerIndex_eq_top_iff [FaithfulSMul G S] {σ : G} : lowerIndex S σ = �
   · rintro rfl
     exact lowerIndex_one S
 
-/-- When `S` is generated over a base ring `R` fixed by `G` by a single element `ξ`, the lower
-index is read at `ξ` alone: `i_G(σ) = v (σ ξ - ξ)`. This recovers Serre's monogenic
-computation formula. -/
+/-- When {lean}`S` is generated over a base ring {lean}`R` fixed by {lean}`G` by a single element
+{lean}`ξ`, the lower index is read at {lean}`ξ` alone: $`i_G(\sigma) = v(\sigma(\xi) - \xi)`. This
+recovers Serre's monogenic computation formula. -/
 theorem lowerIndex_eq_addVal_of_adjoin_singleton_eq_top {R : Type*} [CommSemiring R]
     [Algebra R S] [SMulCommClass G R S] {ξ : S} (hξ : Algebra.adjoin R {ξ} = ⊤) (σ : G) :
     lowerIndex S σ = IsDiscreteValuationRing.addVal S (σ • ξ - ξ) := by
@@ -483,8 +503,9 @@ theorem lowerIndex_eq_addVal_of_adjoin_singleton_eq_top {R : Type*} [CommSemirin
 
 variable {R : Type*} [CommSemiring R] [Algebra R S] [SMulCommClass G R S]
 
-/-- When the discrete valuation ring `S` is generated over a base `R` fixed by `G` by a single
-element `ξ`, membership in `G_n` for `n : ℕ` is the single inequality `v (σ • ξ - ξ) ≥ n + 1`. -/
+/-- When the discrete valuation ring {lean}`S` is generated over a base {lean}`R` fixed by {lean}`G`
+by a single element {lean}`ξ`, membership in $`G_n` for $`n : \mathbb{N}` is the single inequality
+$`v (\sigma \cdot \xi - \xi) \ge n + 1`. -/
 theorem mem_ramificationGroup_natCast_iff_le_addVal_of_adjoin_singleton_eq_top {ξ : S}
     (hξ : Algebra.adjoin R {ξ} = ⊤) {n : ℕ} {σ : G} :
     σ ∈ ramificationGroup G S n ↔
@@ -494,11 +515,12 @@ theorem mem_ramificationGroup_natCast_iff_le_addVal_of_adjoin_singleton_eq_top {
     lowerIndex_eq_addVal_of_adjoin_singleton_eq_top hξ, h]
 
 open Finset in
-/-- **Hilbert's counting identity.** Let a finite group `G` act faithfully on a discrete valuation
-ring `S` generated over a base `R` fixed by `G` by a single element `ξ`. Then the sum over the
-nontrivial `σ ∈ G` of the valuations `v (σ • ξ - ξ)` is `∑_{i ≥ 0} (#G_i - 1)`, where `G_i` is
-the `i`-th ramification group: each `σ ≠ 1` lies in exactly `v (σ • ξ - ξ)` of the groups
-`G_0, G_1, …`, and the sum is finite because the filtration is eventually trivial. -/
+/-- *Hilbert's counting identity.* Let a finite group {lean}`G` act faithfully on a discrete
+valuation ring {lean}`S` generated over a base {lean}`R` fixed by {lean}`G` by a single element
+{lean}`ξ`. Then the sum over the nontrivial $`\sigma \in G` of the valuations
+$`v (\sigma \cdot \xi - \xi)` is $`\sum_{i \ge 0} (\#G_i - 1)`, where $`G_i` is the $`i`-th
+ramification group: each $`\sigma \ne 1` lies in exactly $`v (\sigma \cdot \xi - \xi)` of the groups
+$`G_0, G_1, \ldots`, and the sum is finite because the filtration is eventually trivial. -/
 theorem sum_addVal_smul_sub_eq_finsum_card_ramificationGroup_sub_one [Fintype G] [DecidableEq G]
     [FaithfulSMul G S] {ξ : S} (hξ : Algebra.adjoin R {ξ} = ⊤) :
     ∑ σ ∈ (univ : Finset G).erase 1, IsDiscreteValuationRing.addVal S (σ • ξ - ξ) =
@@ -547,9 +569,9 @@ theorem sum_addVal_smul_sub_eq_finsum_card_ramificationGroup_sub_one [Fintype G]
     exact hi rfl
 
 open Finset in
-/-- **Counting the filtration by truncated lower indices.** For a finite group `G`,
-`∑_{σ ∈ G} min (i_G(σ), m) = ∑_{k < m} #G_k`: each `σ` lies in exactly `min (i_G(σ), m)` of the
-groups `G_0, …, G_{m-1}`. -/
+/-- *Counting the filtration by truncated lower indices.* For a finite group {lean}`G`,
+$`\sum_{\sigma \in G} \min(i_G(\sigma), m) = \sum_{k < m} \#G_k`: each $`\sigma` lies in exactly
+$`\min (i_G(\sigma), m)` of the groups $`G_0, \ldots, G_{m-1}`. -/
 theorem sum_min_lowerIndex_natCast [Fintype G] (m : ℕ) :
     ∑ σ : G, min (lowerIndex S σ) (m : ℕ∞) =
       ∑ k ∈ range m, (Nat.card (ramificationGroup G S k) : ℕ∞) := by
@@ -582,9 +604,10 @@ theorem sum_min_lowerIndex_natCast [Fintype G] (m : ℕ) :
     simp_rw [key]
     rw [sum_add_distrib, ih, sum_boole, sum_range_succ, hcard]
 
-/-- Suppose `σ` has natural-number lower index `j` and every `σ * ι τ` has lower index at most
-`j`. The sum of the indices of these products is the sum of the orders of the ramification
-groups of `H` at indices `0 ≤ k < j`, provided `ι` preserves lower indices. -/
+/-- Suppose {lean}`σ` has natural-number lower index {lean}`j` and every $`\sigma \cdot \iota(\tau)`
+has lower index at most {lean}`j`. The sum of the indices of these products is the sum of the orders
+of the ramification groups of {lean}`H` at indices $`0 \le k < j`, provided {lean}`ι` preserves
+lower indices. -/
 theorem sum_lowerIndex_mul_eq_sum_card {H : Type*} [Group H] [Fintype H] [MulSemiringAction H S]
     (ι : H → G) (hι : ∀ τ, lowerIndex S (ι τ) = lowerIndex S τ) {σ : G} {j : ℕ}
     (hj : lowerIndex S σ = j) (hσ : ∀ τ, lowerIndex S (σ * ι τ) ≤ lowerIndex S σ) :
@@ -607,8 +630,8 @@ theorem subgroupOf_ramificationGroup (H : Subgroup G) (i : ℤ) :
     (ramificationGroup G S i).subgroupOf H = ramificationGroup H S i :=
   AddSubgroup.subgroupOf_inertia _ H
 
-/-- Inclusion of the `i`-th ramification group for a subgroup `H ≤ G` into the `i`-th
-ramification group for `G`. -/
+/-- Inclusion of the {lean}`i`-th ramification group for a subgroup $`H \le G` into the {lean}`i`-th
+ramification group for {lean}`G`. -/
 def ramificationGroupSubgroupHom (H : Subgroup G) (i : ℤ) :
     ramificationGroup H S i →* ramificationGroup G S i where
   toFun σ := ⟨((σ : H) : G), by
@@ -626,7 +649,7 @@ theorem coe_ramificationGroupSubgroupHom (H : Subgroup G) (i : ℤ)
     (ramificationGroupSubgroupHom G S H i σ : G) = σ := by
   simp [ramificationGroupSubgroupHom]
 
-/-- Inclusion `H → G` induces a homomorphism `H_i/H_{i+1} → G_i/G_{i+1}` on every
+/-- Inclusion $`H \to G` induces a homomorphism $`H_i/H_{i+1} \to G_i/G_{i+1}` on every
 successive ramification quotient. -/
 def ramificationGroupGradedSubgroupHom (H : Subgroup G) (i : ℤ) :
     RamificationGroupGraded H S i →* RamificationGroupGraded G S i :=
@@ -650,7 +673,7 @@ theorem ramificationGroupGradedSubgroupHom_mk (H : Subgroup G) (i : ℤ)
       QuotientGroup.mk (ramificationGroupSubgroupHom G S H i σ) :=
   QuotientGroup.map_mk _ _ _ _ _
 
-/-- The map `H_i/H_{i+1} → G_i/G_{i+1}` induced by subgroup inclusion is injective. -/
+/-- The map $`H_i/H_{i+1} \to G_i/G_{i+1}` induced by subgroup inclusion is injective. -/
 theorem ramificationGroupGradedSubgroupHom_injective (H : Subgroup G) (i : ℤ) :
     Function.Injective (ramificationGroupGradedSubgroupHom G S H i) := by
   intro x y hxy
@@ -673,7 +696,7 @@ theorem ramificationGroupGradedSubgroupHom_injective (H : Subgroup G) (i : ℤ) 
 /-! ### Conjugation on the graded pieces -/
 
 /-- Conjugation by an element of the ambient group induces an automorphism on every successive
-quotient `G_i/G_{i+1}` of the ramification filtration. -/
+quotient $`G_i/G_{i+1}` of the ramification filtration. -/
 noncomputable def ramificationGroupGradedConj (g : G) (i : ℤ) :
     RamificationGroupGraded G S i ≃* RamificationGroupGraded G S i :=
   QuotientGroup.congr
@@ -692,8 +715,8 @@ noncomputable def ramificationGroupGradedConj (g : G) (i : ℤ) :
           ((inferInstance : (ramificationGroup G S (i + 1)).Normal).conj_mem x
             (Subgroup.mem_subgroupOf.mp hx) g⁻¹)
 
-/-- On a class represented by `x ∈ G_i`, the induced conjugation is represented by
-`g * x * g⁻¹`. -/
+/-- On a class represented by $`x \in G_i`, the induced conjugation is represented by
+$`g \cdot x \cdot g^{-1}`. -/
 @[simp]
 theorem ramificationGroupGradedConj_mk (g : G) (i : ℤ)
     (x : ramificationGroup G S i) :
@@ -725,15 +748,15 @@ section Comap
 variable {G : Type*} [Group G] {S : Type*} [CommRing S] [IsLocalRing S] [MulSemiringAction G S]
   {H : Type*} [Group H] {T : Type*} [CommRing T] [IsLocalRing T] [MulSemiringAction H T]
 
-/-- **Ramification groups along a map that is an isomorphism modulo every power of the maximal
-ideal.** Let `f : S →+* T` be a homomorphism of local rings, equivariant along `φ : G →* H`, such
-that `f⁻¹ (𝔪_T ^ n) = 𝔪_S ^ n` and `S` surjects onto `T ⧸ 𝔪_T ^ n` for every `n`, as for the
-inclusion of a discrete valuation ring into its completion. Then `G_i` is the preimage of `H_i`
-under `φ`.
+/-- *Ramification groups along a map that is an isomorphism modulo every power of the maximal
+ideal.* Let {lean}`f : S →+* T` be a homomorphism of local rings, equivariant along
+{lean}`φ : G →* H`, such that $`f^{-1} (\mathfrak{m}_T^n) = \mathfrak{m}_S^n` and {lean}`S` surjects
+onto $`T / \mathfrak{m}_T^n` for every $`n`, as for the inclusion of a discrete valuation ring into
+its completion. Then $`G_i` is the preimage of $`H_i` under {lean}`φ`.
 
 The approximation argument generalizes
-`IsDedekindDomain.HeightOneSpectrum.mem_ramificationGroup_iff_decompositionHom_mem` from
-`TauCeti/NumberTheory/NumberField/LocalGlobal/RamificationGroup.lean`. -/
+{name (scope := "TauCeti.NumberTheory.NumberField.LocalGlobal.RamificationGroup")}`IsDedekindDomain.HeightOneSpectrum.mem_ramificationGroup_iff_decompositionHom_mem`
+from {module -checked}`TauCeti.NumberTheory.NumberField.LocalGlobal.RamificationGroup`. -/
 theorem ramificationGroup_eq_comap_of_comap_maximalIdeal_pow (φ : G →* H) (f : S →+* T)
     (hf : ∀ (g : G) (x : S), f (g • x) = φ g • f x)
     (hcomap : ∀ n : ℕ, (maximalIdeal T ^ n).comap f = maximalIdeal S ^ n)
@@ -756,15 +779,17 @@ theorem ramificationGroup_eq_comap_of_comap_maximalIdeal_pow (φ : G →* H) (f 
   · rw [← hcomap, Ideal.mem_comap, map_sub, hf]
     exact h (f x)
 
-/-- If a ring isomorphism `e : S ≃+* T` is equivariant along `φ : G →* H`, then every lower
-ramification group on `S` is the preimage under `φ` of the corresponding group on `T`. -/
+/-- If a ring isomorphism {lean}`e : S ≃+* T` is equivariant along {lean}`φ : G →* H`, then every
+lower ramification group on {lean}`S` is the preimage under {lean}`φ` of the corresponding group on
+{lean}`T`. -/
 theorem ramificationGroup_eq_comap_of_ringEquiv {φ : G →* H} {e : S ≃+* T}
     (he : ∀ (g : G) (x : S), e (g • x) = φ g • e x) (i : ℤ) :
     ramificationGroup G S i = (ramificationGroup H T i).comap φ :=
   ramificationGroup_eq_comap_of_comap_maximalIdeal_pow φ (e : S →+* T) he
     (fun n ↦ by rw [← Ideal.map_symm e, Ideal.map_pow, map_ringEquiv_maximalIdeal])
     (fun _ y ↦ ⟨e.symm y, by simp⟩) i
-/-- If `e : G →* H` is compatible with the actions on `S`, then `G_i = (H_i).comap e`. -/
+/-- If {lean}`e : G →* H` is compatible with the actions on {lean}`S`, then $`G_i = e^{-1}(H_i)`.
+-/
 theorem ramificationGroup_eq_comap_of_smul_eq {e : G →* H} {S : Type*} [CommRing S] [IsLocalRing S]
     [MulSemiringAction G S] [MulSemiringAction H S] (he : ∀ (g : G) (x : S), g • x = e g • x)
     (i : ℤ) : ramificationGroup G S i = (ramificationGroup H S i).comap e := by
@@ -777,11 +802,11 @@ section Real
 variable (G : Type*) [Group G] (S : Type*) [CommRing S] [IsLocalRing S] [MulSemiringAction G S]
 
 /-- The ramification filtration reindexed by a real number, through the ceiling. This is the
-indexing convention of Herbrand theory: the resulting step function is constant on `(i - 1, i]`. -/
+indexing convention of Herbrand theory: the resulting step function is constant on $`(i - 1, i]`. -/
 noncomputable def ramificationGroupReal (u : ℝ) : Subgroup G :=
   ramificationGroup G S ⌈u⌉
 
-/-- The real-indexed filtration at `u` is the integer-indexed one at `⌈u⌉`. -/
+/-- The real-indexed filtration at {lean}`u` is the integer-indexed one at $`\lceil u\rceil`. -/
 theorem ramificationGroupReal_def (u : ℝ) :
     ramificationGroupReal G S u = ramificationGroup G S ⌈u⌉ :=
   -- `(rfl)` for the same reason as in `ramificationGroup_def`.
@@ -794,7 +819,7 @@ theorem mem_ramificationGroupReal_iff {u : ℝ} {σ : G} :
     σ ∈ ramificationGroupReal G S u ↔ ∀ x : S, σ • x - x ∈ maximalIdeal S ^ (⌈u⌉ + 1).toNat := by
   rw [ramificationGroupReal_def, mem_ramificationGroup_iff]
 
-/-- Every real-indexed ramification group is normal in `G`. -/
+/-- Every real-indexed ramification group is normal in {lean}`G`. -/
 instance instNormalRamificationGroupReal (u : ℝ) : (ramificationGroupReal G S u).Normal := by
   rw [ramificationGroupReal_def]
   infer_instance
@@ -803,7 +828,7 @@ instance instNormalRamificationGroupReal (u : ℝ) : (ramificationGroupReal G S 
 theorem ramificationGroupReal_antitone : Antitone (ramificationGroupReal G S) :=
   fun _ _ huv ↦ ramificationGroup_antitone G S (Int.ceil_mono huv)
 
-/-- Below `-1`, the real-indexed ramification filtration is constantly `⊤`. -/
+/-- Below $`-1`, the real-indexed ramification filtration is constantly $`\top`. -/
 theorem ramificationGroupReal_eq_top_of_le_neg_one {u : ℝ} (hu : u ≤ -1) :
     ramificationGroupReal G S u = ⊤ :=
   (ramificationGroupReal_def G S u).trans
@@ -822,13 +847,13 @@ theorem ramificationGroupReal_intCast (i : ℤ) :
     ramificationGroupReal G S (i : ℝ) = ramificationGroup G S i := by
   rw [ramificationGroupReal_def, Int.ceil_intCast]
 
-/-- The real indexing is constant on the interval `(i - 1, i]`. -/
+/-- The real indexing is constant on the interval $`(i - 1, i]`. -/
 theorem ramificationGroupReal_eq_of_sub_one_lt_of_le {i : ℤ} {u : ℝ} (hleft : (i : ℝ) - 1 < u)
     (hright : u ≤ i) : ramificationGroupReal G S u = ramificationGroup G S i := by
   rw [ramificationGroupReal_def, Int.ceil_eq_iff.2 ⟨hleft, hright⟩]
 
 variable {G S} in
-/-- Any two points in `(m, m + 1]` have the same real-indexed ramification group. -/
+/-- Any two points in $`(m, m + 1]` have the same real-indexed ramification group. -/
 theorem ramificationGroupReal_eq_of_mem_Ioc {m : ℤ} {t u : ℝ} (ht : t ∈ Set.Ioc (m : ℝ) (m + 1))
     (hu : u ∈ Set.Ioc (m : ℝ) (m + 1)) :
     ramificationGroupReal G S t = ramificationGroupReal G S u := by
@@ -837,7 +862,7 @@ theorem ramificationGroupReal_eq_of_mem_Ioc {m : ℤ} {t u : ℝ} (ht : t ∈ Se
       (by push_cast; linarith [hx.1]) (by push_cast; linarith [hx.2])
   exact (heq ht).trans (heq hu).symm
 
-/-- A **lower break** of the ramification filtration: `G_v < G_u` for every `v > u`. -/
+/-- A *lower break* of the ramification filtration: $`G_v < G_u` for every $`v > u`. -/
 def LowerJump (u : ℝ) : Prop :=
   ∀ v : ℝ, u < v → ramificationGroupReal G S v < ramificationGroupReal G S u
 theorem lowerJump_iff (u : ℝ) : LowerJump G S u ↔
@@ -847,13 +872,13 @@ theorem LowerJump.neg_one_le {u : ℝ} (hu : LowerJump G S u) : -1 ≤ u := by
   by_contra! hlt; have h := hu (-1) hlt
   simp [ramificationGroupReal_eq_top_of_le_neg_one G S, hlt.le] at h
 variable {G S} in
-/-- Every lower break is an integer `i ≥ -1`. -/
+/-- Every lower break is an integer $`i \ge -1`. -/
 theorem lowerJump_eq_intCast {u : ℝ} (hu : LowerJump G S u) : ∃ i : ℤ, -1 ≤ i ∧ u = i :=
   ⟨⌈u⌉, Int.le_ceil_iff.2 (by push_cast; linarith [hu.neg_one_le]),
     (eq_or_lt_of_le (Int.le_ceil u)).resolve_right fun hlt ↦ by
       have h := hu ⌈u⌉ hlt; rw [ramificationGroupReal_intCast, ← ramificationGroupReal_def] at h
       exact h.false⟩
-/-- An integer `i` is a lower break if and only if `G_{i+1} < G_i`. -/
+/-- An integer {lean}`i` is a lower break if and only if $`G_{i+1} < G_i`. -/
 @[simp] theorem lowerJump_intCast_iff (i : ℤ) :
     LowerJump G S i ↔ ramificationGroup G S (i + 1) < ramificationGroup G S i :=
   ⟨fun h ↦ by simpa only [ramificationGroupReal_intCast] using h ↑(i + 1) (by push_cast; linarith),
@@ -861,7 +886,8 @@ theorem lowerJump_eq_intCast {u : ℝ} (hu : LowerJump G S u) : ∃ i : ℤ, -1 
      rw [ramificationGroupReal_intCast, ramificationGroupReal_def]
      exact (ramificationGroup_antitone G S (Int.add_one_le_iff.2 (Int.lt_ceil.2 hv))).trans_lt h⟩
 
-/-- A surjective `φ : G →* H` pulling back lower ramification groups preserves `LowerJump`. -/
+/-- A surjective {lean}`φ : G →* H` pulling back lower ramification groups preserves
+{name}`LowerJump`. -/
 theorem lowerJump_iff_of_ramificationGroup_eq_comap {G : Type*} [Group G] {S : Type*}
     [CommRing S] [IsLocalRing S] [MulSemiringAction G S] {H : Type*} [Group H] {T : Type*}
     [CommRing T] [IsLocalRing T] [MulSemiringAction H T] {φ : G →* H}
@@ -883,7 +909,8 @@ open TauCeti.IsLocalRing
 variable {G : Type*} [Group G] {S : Type*} [CommRing S] [IsDomain S] [IsDiscreteValuationRing S]
   [MulSemiringAction G S]
 
-/-- Every coset `σ H` of a finite subgroup contains an element `σ τ₀` of largest lower index. -/
+/-- Every coset $`\sigma H` of a finite subgroup contains an element $`\sigma \tau_0` of largest
+lower index. -/
 theorem exists_mem_forall_lowerIndex_mul_le (H : Subgroup G) [Finite H] (σ : G) :
     ∃ τ₀ ∈ H, ∀ τ ∈ H, lowerIndex S (σ * τ₀ * τ) ≤ lowerIndex S (σ * τ₀) := by
   obtain ⟨τ₀, hτ₀⟩ := Finite.exists_max fun τ : H ↦ lowerIndex S (σ * τ)
@@ -899,8 +926,8 @@ section RealDiscreteValuationRing
 variable {G : Type*} [Group G] {S : Type*} [CommRing S] [IsDomain S] [IsDiscreteValuationRing S]
 variable [MulSemiringAction G S]
 
-/-- When the lower index of `σ` is the natural number `n`, `σ ∈ G_u` for a real `u` exactly when
-`u ≤ n - 1`. -/
+/-- When the lower index of {lean}`σ` is the natural number {lean}`n`, $`\sigma \in G_u` for a real
+{lean}`u` exactly when $`u \le n - 1`. -/
 theorem mem_ramificationGroupReal_iff_of_lowerIndex_eq {u : ℝ} {σ : G} {n : ℕ}
     (hn : lowerIndex S σ = n) :
     σ ∈ ramificationGroupReal G S u ↔ u ≤ (n : ℝ) - 1 := by
@@ -909,9 +936,10 @@ theorem mem_ramificationGroupReal_iff_of_lowerIndex_eq {u : ℝ} {σ : G} {n : �
   push_cast
   exact Iff.rfl
 
-/-- If `π : G →* G'` sends `g` to an element whose `C`-lower index stays finite when `i_B(g) ≠ ⊤`
-and satisfies `φ (i_B(g) - 1) = i_C(π g) - 1` for a strictly monotone `φ : ℝ → ℝ`, then
-`π g ∈ G'_{φ(u)} ↔ g ∈ G_u`. -/
+/-- If {lean}`π : G →* G'` sends {lean}`g` to an element whose {lean}`C`-lower index stays finite
+when $`i_B(g) \ne \top` and satisfies $`\varphi (i_B(g) - 1) = i_C(\pi g) - 1` for a strictly
+monotone $`\varphi : \mathbb{R} \to \mathbb{R}`, then
+$`\pi g \in G'_{\varphi(u)} \leftrightarrow g \in G_u`. -/
 theorem apply_mem_ramificationGroupReal_iff
     {G G' B C : Type*} [Group G] [Group G']
     [CommRing B] [IsDomain B] [IsDiscreteValuationRing B] [MulSemiringAction G B]
@@ -930,8 +958,9 @@ theorem apply_mem_ramificationGroupReal_iff
   rw [mem_ramificationGroupReal_iff_of_lowerIndex_eq (ENat.natCast_toNat (hne htop)).symm,
     ← h_eq hj.symm, mem_ramificationGroupReal_iff_of_lowerIndex_eq hj.symm, hφ.le_iff_le]
 
-/-- If `g` has finite lower index and maximizes `lowerIndex` in its coset `g * π.ker`,
-then `π g` also has finite lower index when `G'` acts faithfully on `C`. -/
+/-- If {lean}`g` has finite lower index and maximizes {name}`lowerIndex` in its coset
+$`g \cdot \ker \pi`, then {lean}`π g` also has finite lower index when {lean}`G'` acts faithfully on
+{lean}`C`. -/
 theorem lowerIndex_ne_top_of_forall_mem_ker_le
     {G G' B C : Type*} [Group G] [Group G']
     [CommRing B] [IsDomain B] [IsDiscreteValuationRing B] [MulSemiringAction G B]
@@ -943,9 +972,10 @@ theorem lowerIndex_ne_top_of_forall_mem_ker_le
   exact fun hker ↦ hg_ne <| top_le_iff.1 <| by
     simpa [mul_inv_cancel] using hg g⁻¹ (π.ker.inv_mem hker)
 
-/-- **Herbrand-style quotient image**: if `π : G →* G'` is surjective with finite kernel, `φ` is
-strictly monotone, and coset-maximal lifts `g` satisfy `i_B(g) ≠ ⊤ → i_C(π g) ≠ ⊤` and
-`φ (i_B(g) - 1) = i_C(π g) - 1`, then `(G_u).map π = G'_{φ(u)}`. -/
+/-- *Herbrand-style quotient image*: if {lean}`π : G →* G'` is surjective with finite kernel,
+{lean}`φ` is strictly monotone, and coset-maximal lifts $`g` satisfy
+$`i_B(g) \ne \top \to i_C(\pi g) \ne \top` and $`\varphi (i_B(g) - 1) = i_C(\pi g) - 1`, then
+$`\pi(G_u) = G'_{\varphi(u)}`. -/
 theorem map_ramificationGroupReal_eq_of_surjective
     {G G' B C : Type*} [Group G] [Group G']
     [CommRing B] [IsDomain B] [IsDiscreteValuationRing B] [MulSemiringAction G B]

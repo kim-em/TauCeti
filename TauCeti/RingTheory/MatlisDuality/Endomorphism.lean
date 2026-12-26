@@ -9,38 +9,48 @@ public import TauCeti.Algebra.Module.Torsion.ResidueField
 public import TauCeti.RingTheory.AdicCompletion.Torsion
 public import TauCeti.RingTheory.Length
 public import TauCeti.RingTheory.MatlisDuality.FiniteLength
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The endomorphisms of the injective hull of the residue field
 
-Let `R` be a Noetherian local ring with maximal ideal `𝔪` and residue field `κ`, and let
-`ι : κ → E` be an injective envelope of `κ`. Every element of `E` is killed by a power of `𝔪`, so
-the `𝔪`-adic completion `R̂` acts on `E` (`TauCeti.AdicCompletion.torsionModule`). This file proves
-that this action identifies `R̂` with the ring of `R`-linear endomorphisms of `E`: in Matlis duality
-notation, `D(E) = Hom_R(E, E) ≅ R̂`. Neither completeness of `R` nor finiteness of `κ` is assumed.
+Let $`R` be a Noetherian local ring with maximal ideal $`\mathfrak{m}` and residue field $`\kappa`,
+and let $`\iota : \kappa \to E` be an injective envelope of $`\kappa`. Every element of $`E` is
+killed by a power of $`\mathfrak{m}`, so the $`\mathfrak{m}`-adic completion $`\hat{R}` acts on $`E`
+({name}`TauCeti.AdicCompletion.torsionModule`). This file proves that this action identifies
+$`\hat{R}` with the ring of $`R`-linear endomorphisms of $`E`: in Matlis duality notation,
+$`D(E) = \operatorname{Hom}_R(E, E) \cong \hat{R}`. Neither completeness of $`R` nor finiteness of
+$`\kappa` is assumed.
 
-The identification is assembled from the layers `E[𝔪ⁿ]` of elements killed by `𝔪ⁿ`. Each layer
-is the Matlis dual `Hom_R(R ⧸ 𝔪ⁿ, E)` of a module of finite length, so finite-length biduality makes
-every linear map `E[𝔪ⁿ] → E` a multiplication by a scalar, and that scalar is determined modulo
-`𝔪ⁿ`, because the annihilator of `E[J]` is `J` for every ideal `J`. An endomorphism of `E` is
-therefore a compatible system of residues modulo `𝔪ⁿ`, that is, an element of `R̂`.
+The identification is assembled from the layers $`E[\mathfrak{m}^n]` of elements killed by
+$`\mathfrak{m}^n`. Each layer is the Matlis dual $`\operatorname{Hom}_R(R / \mathfrak{m}^n, E)` of a
+module of finite length, so finite-length biduality makes every linear map
+$`E[\mathfrak{m}^n] \to E` a multiplication by a scalar, and that scalar is determined modulo
+$`\mathfrak{m}^n`, because the annihilator of $`E[J]` is $`J` for every ideal $`J`. An endomorphism
+of $`E` is therefore a compatible system of residues modulo $`\mathfrak{m}^n`, that is, an element
+of $`\hat{R}`.
 
 ## Main declarations
 
-* `TauCeti.IsInjectiveEnvelope.mem_primaryComponent`: every element of `E` is killed by a power
-  of `𝔪`, the hypothesis of `TauCeti.AdicCompletion.torsionModule`.
-* `TauCeti.IsInjectiveEnvelope.adicCompletionEquivEnd`: the `R`-algebra isomorphism
-  `R̂ ≃ End_R(E)` given by the completion action, with `adicCompletionEquivEnd_apply_of_mem` and
-  `evalₐ_adicCompletionEquivEnd_symm` computing it and its inverse through residues modulo `𝔪ⁿ`.
-* `TauCeti.IsInjectiveEnvelope.finite_adicCompletion_end`: `End_R(E)` is a cyclic, hence finite,
-  module over the completion.
-* `TauCeti.IsInjectiveEnvelope.finite_end`: when `R` is complete, `End_R(E)` is a finite
-  `R`-module.
+* {forward}`TauCeti.IsInjectiveEnvelope.mem_primaryComponent`: every element of $`E` is killed by a
+  power of $`\mathfrak{m}`, the hypothesis of {name}`TauCeti.AdicCompletion.torsionModule`.
+* {forward}`TauCeti.IsInjectiveEnvelope.adicCompletionEquivEnd`: the $`R`-algebra isomorphism
+  $`\hat{R} \simeq \operatorname{End}_R(E)` given by the completion action, with
+  {forward (full := TauCeti.IsInjectiveEnvelope.adicCompletionEquivEnd_apply_of_mem)}`adicCompletionEquivEnd_apply_of_mem`
+  and
+  {forward (full := TauCeti.IsInjectiveEnvelope.evalₐ_adicCompletionEquivEnd_symm)}`evalₐ_adicCompletionEquivEnd_symm`
+  computing it and its inverse through residues modulo $`\mathfrak{m}^n`.
+* {forward}`TauCeti.IsInjectiveEnvelope.finite_adicCompletion_end`: $`\operatorname{End}_R(E)` is a
+  cyclic, hence finite, module over the completion.
+* {forward}`TauCeti.IsInjectiveEnvelope.finite_end`: when $`R` is complete,
+  $`\operatorname{End}_R(E)` is a finite $`R`-module.
 
 ## References
 
 * The Stacks Project, Section 47.7, Matlis duality, Tag 08Z1, and Lemma 47.7.5, Tag 08Z6.
-* W. Bruns, J. Herzog, *Cohen–Macaulay rings*, Section 3.2.
+* W. Bruns, J. Herzog, _Cohen–Macaulay rings_, Section 3.2.
 -/
 
 public section
@@ -60,7 +70,8 @@ variable [IsNoetherianRing R]
 
 namespace IsInjectiveEnvelope
 
-/-- Every element of an injective envelope of the residue field is killed by a power of `𝔪`. -/
+/-- Every element of an injective envelope of the residue field is killed by a power of
+$`\mathfrak{m}`. -/
 theorem mem_primaryComponent (hι : IsInjectiveEnvelope ι) (x : E) :
     x ∈ (maximalIdeal R).primaryComponent E :=
   hι.isEssential_range.primaryComponent_maximalIdeal_eq_top ▸ mem_top
@@ -113,16 +124,17 @@ private theorem toEnd_surjective [Small.{v} R] (hι : IsInjectiveEnvelope ι) :
 
 variable [Small.{v} R]
 
-/-- **The endomorphisms of the injective hull of the residue field are the completion.** For an
-injective envelope `E` of the residue field of a Noetherian local ring `R`, the action of the
-`𝔪`-adic completion on `E` is an isomorphism of `R`-algebras `R̂ ≃ End_R(E)`. In Matlis duality
-notation, `D(E) = Hom_R(E, E) ≅ R̂`. -/
+/-- *The endomorphisms of the injective hull of the residue field are the completion.* For an
+injective envelope {lean}`E` of the residue field of a Noetherian local ring {lean}`R`, the action
+of the $`\mathfrak{m}`-adic completion on {lean}`E` is an isomorphism of {lean}`R`-algebras
+$`\hat{R} \simeq \operatorname{End}_R(E)`. In Matlis duality notation,
+$`D(E) = \operatorname{Hom}_R(E, E) \cong \hat{R}`. -/
 def adicCompletionEquivEnd (hι : IsInjectiveEnvelope ι) :
     AdicCompletion (maximalIdeal R) R ≃ₐ[R] Module.End R E :=
   AlgEquiv.ofBijective (toEnd hι) ⟨toEnd_injective hι, toEnd_surjective hι⟩
 
-/-- A completed scalar acts on an element killed by `𝔪ⁿ` through any representative of its
-residue modulo `𝔪ⁿ`. -/
+/-- A completed scalar acts on an element killed by $`\mathfrak{m}^n` through any representative of
+its residue modulo $`\mathfrak{m}^n`. -/
 theorem adicCompletionEquivEnd_apply_of_mem (hι : IsInjectiveEnvelope ι)
     (a : AdicCompletion (maximalIdeal R) R) {x : E} {n : ℕ}
     (hx : x ∈ torsionBySet R E ↑(maximalIdeal R ^ n)) {r : R}
@@ -130,7 +142,8 @@ theorem adicCompletionEquivEnd_apply_of_mem (hι : IsInjectiveEnvelope ι)
     hι.adicCompletionEquivEnd a x = r • x :=
   toEnd_apply hι a hx ha
 
-/-- The isomorphism is the canonical completion action on the `𝔪`-power-torsion module `E`. -/
+/-- The isomorphism is the canonical completion action on the $`\mathfrak{m}`-power-torsion module
+{lean}`E`. -/
 theorem adicCompletionEquivEnd_apply (hι : IsInjectiveEnvelope ι)
     (hM : ∀ x : E, x ∈ (maximalIdeal R).primaryComponent E)
     (a : AdicCompletion (maximalIdeal R) R) (x : E) :
@@ -140,8 +153,9 @@ theorem adicCompletionEquivEnd_apply (hι : IsInjectiveEnvelope ι)
   obtain ⟨r, hr⟩ := Ideal.Quotient.mk_surjective (AdicCompletion.evalₐ (maximalIdeal R) n a)
   rw [hι.adicCompletionEquivEnd_apply_of_mem a hn hr.symm, a.torsion_smul_eq hM x r hn hr.symm]
 
-/-- The endomorphisms of `E` form a cyclic module over the completion, generated by the identity.
-In Matlis duality notation, `D(E) = Hom_R(E, E)` is a finite `R̂`-module. -/
+/-- The endomorphisms of {lean}`E` form a cyclic module over the completion, generated by the
+identity. In Matlis duality notation, $`D(E) = \operatorname{Hom}_R(E, E)` is a finite
+$`\hat{R}`-module. -/
 theorem finite_adicCompletion_end (hι : IsInjectiveEnvelope ι) :
     letI := AdicCompletion.torsionModule hι.mem_primaryComponent
     Module.Finite (AdicCompletion (maximalIdeal R) R) (Module.End R E) := by
@@ -152,7 +166,7 @@ theorem finite_adicCompletion_end (hι : IsInjectiveEnvelope ι) :
   simpa using (hι.adicCompletionEquivEnd_apply hι.mem_primaryComponent
     (hι.adicCompletionEquivEnd.symm φ) x).symm
 
-/-- The image of an element of `R` acts by its scalar multiplication. -/
+/-- The image of an element of {lean}`R` acts by its scalar multiplication. -/
 @[simp]
 theorem adicCompletionEquivEnd_of (hι : IsInjectiveEnvelope ι) (r : R) (x : E) :
     hι.adicCompletionEquivEnd (AdicCompletion.of (maximalIdeal R) R r) x = r • x := by
@@ -171,16 +185,16 @@ theorem exists_eq_smul_id [IsAdicComplete (maximalIdeal R) R]
   exact h
 
 /-- Over a complete Noetherian local ring, the endomorphisms of the injective hull of the residue
-field form a cyclic, hence finite, `R`-module, generated by the identity. In Matlis duality
-notation, `D(E) = Hom_R(E, E) ≅ R` is finite. -/
+field form a cyclic, hence finite, {lean}`R`-module, generated by the identity. In Matlis duality
+notation, $`D(E) = \operatorname{Hom}_R(E, E) \cong R` is finite. -/
 theorem finite_end [IsAdicComplete (maximalIdeal R) R] (hι : IsInjectiveEnvelope ι) :
     Module.Finite R (Module.End R E) :=
   Module.Finite.of_surjective (LinearMap.toSpanSingleton R _ LinearMap.id) fun φ ↦ by
     obtain ⟨r, rfl⟩ := hι.exists_eq_smul_id φ
     exact ⟨r, by simp⟩
 
-/-- The completed scalar of an endomorphism `φ` has residue `[r]` modulo `𝔪ⁿ` whenever `φ` is
-multiplication by `r` on the elements killed by `𝔪ⁿ`. -/
+/-- The completed scalar of an endomorphism {lean}`φ` has residue $`[r]` modulo $`\mathfrak{m}^n`
+whenever {lean}`φ` is multiplication by {lean}`r` on the elements killed by $`\mathfrak{m}^n`. -/
 theorem evalₐ_adicCompletionEquivEnd_symm (hι : IsInjectiveEnvelope ι) (φ : Module.End R E)
     {n : ℕ} {r : R} (hφ : ∀ x ∈ torsionBySet R E ↑(maximalIdeal R ^ n), φ x = r • x) :
     AdicCompletion.evalₐ (maximalIdeal R) n (hι.adicCompletionEquivEnd.symm φ) =

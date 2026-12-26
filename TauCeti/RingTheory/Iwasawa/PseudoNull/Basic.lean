@@ -16,55 +16,63 @@ import Mathlib.RingTheory.LocalRing.Quotient
 import TauCeti.NumberTheory.Padics.PowerSeries.Ideal
 import TauCeti.RingTheory.Finiteness.Cardinality
 import TauCeti.RingTheory.Ideal.Height
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudo-null modules
 
-A module `M` over a commutative ring `A` is *pseudo-null* if it is finitely generated and its
-localization `M_𝔭` vanishes at every prime `𝔭` of height at most one; equivalently, every prime in
-the support of `M` has height at least two. Pseudo-null modules are the modules that the structure
-theory of finitely generated modules over a noetherian normal domain ignores: that theory
-classifies modules up to maps with pseudo-null kernel and cokernel (pseudo-isomorphisms), and the
-characteristic ideal of a torsion module only sees its localizations at height-one primes.
+A module $`M` over a commutative ring $`A` is _pseudo-null_ if it is finitely generated and its
+localization $`M_{\mathfrak{p}}` vanishes at every prime $`\mathfrak{p}` of height at most one;
+equivalently, every prime in the support of $`M` has height at least two. Pseudo-null modules are
+the modules that the structure theory of finitely generated modules over a noetherian normal domain
+ignores: that theory classifies modules up to maps with pseudo-null kernel and cokernel
+(pseudo-isomorphisms), and the characteristic ideal of a torsion module only sees its localizations
+at height-one primes.
 
-Over the Iwasawa algebra `Λ = O⟦T⟧` of a complete discrete valuation ring `O` with finite residue
-field, a two-dimensional noetherian local ring, the pseudo-null modules are exactly the finite
-ones (`isPseudoNull_iff_finite`). The statement is proved for any noetherian local ring of Krull
-dimension two with finite residue field.
+Over the Iwasawa algebra $`\Lambda = O[[T]]` of a complete discrete valuation ring $`O` with finite
+residue field, a two-dimensional noetherian local ring, the pseudo-null modules are exactly the
+finite ones ({forward (full := TauCeti.Iwasawa.isPseudoNull_iff_finite)}`isPseudoNull_iff_finite`).
+The statement is proved for any noetherian local ring of Krull dimension two with finite residue
+field.
 
 ## Main definitions
 
-* `TauCeti.Iwasawa.IsPseudoNull A M`: `M` is finitely generated and `M_𝔭 = 0` for every prime
-  `𝔭` of `A` of height at most one.
+* {forward}`TauCeti.Iwasawa.IsPseudoNull` $`A` $`M`: $`M` is finitely generated and
+  $`M_{\mathfrak{p}} = 0` for every prime $`\mathfrak{p}` of $`A` of height at most one.
 
 ## Main results
 
-* `TauCeti.Iwasawa.isPseudoNull_iff_support`: `M` is pseudo-null iff it is finitely generated and
-  every prime of its support has height at least two.
-* `TauCeti.Iwasawa.isPseudoNull_iff_annihilator`: the annihilator criterion, every prime
-  containing `ann_A M` has height at least two; for a quotient `A ⧸ I` this is
-  `TauCeti.Iwasawa.isPseudoNull_quotient_iff`. A variant relative to another module `N`,
-  `TauCeti.Iwasawa.isPseudoNull_of_mem_annihilator`, needs only one annihilating element lying in
-  no prime of height at most one in the support of `N`.
-* `TauCeti.Iwasawa.IsPseudoNull.isTorsion`: over a domain, pseudo-null modules are torsion.
-* `TauCeti.Iwasawa.isPseudoNull_iff_subsingleton`: over a ring of dimension at most one, such as a
-  Dedekind domain, only the zero module is pseudo-null.
-* `TauCeti.Iwasawa.IsPseudoNull.of_injective`, `TauCeti.Iwasawa.IsPseudoNull.of_surjective` and
-  `TauCeti.Iwasawa.IsPseudoNull.of_exact`: over a noetherian ring, submodules, quotients and
-  extensions of pseudo-null modules are pseudo-null.
-* `TauCeti.Iwasawa.isPseudoNull_iff_exists_pow_le_annihilator`: over a two-dimensional noetherian
-  local ring, a finitely generated module is pseudo-null iff a power of the maximal ideal kills it.
-* `TauCeti.Iwasawa.isPseudoNull_iff_finite`: over a noetherian local ring of dimension two with
-  finite residue field, a module is pseudo-null iff it is finite.
+* {forward}`TauCeti.Iwasawa.isPseudoNull_iff_support`: $`M` is pseudo-null iff it is finitely
+  generated and every prime of its support has height at least two.
+* {forward}`TauCeti.Iwasawa.isPseudoNull_iff_annihilator`: the annihilator criterion, every prime
+  containing $`\operatorname{ann}_A(M)` has height at least two; for a quotient $`A / I` this is
+  {forward}`TauCeti.Iwasawa.isPseudoNull_quotient_iff`. A variant relative to another module $`N`,
+  {forward}`TauCeti.Iwasawa.isPseudoNull_of_mem_annihilator`, needs only one annihilating element
+  lying in no prime of height at most one in the support of $`N`.
+* {forward}`TauCeti.Iwasawa.IsPseudoNull.isTorsion`: over a domain, pseudo-null modules are torsion.
+* {forward}`TauCeti.Iwasawa.isPseudoNull_iff_subsingleton`: over a ring of dimension at most one,
+  such as a Dedekind domain, only the zero module is pseudo-null.
+* {forward}`TauCeti.Iwasawa.IsPseudoNull.of_injective`,
+  {forward}`TauCeti.Iwasawa.IsPseudoNull.of_surjective` and
+  {forward}`TauCeti.Iwasawa.IsPseudoNull.of_exact`: over a noetherian ring, submodules, quotients
+  and extensions of pseudo-null modules are pseudo-null.
+* {forward}`TauCeti.Iwasawa.isPseudoNull_iff_exists_pow_le_annihilator`: over a two-dimensional
+  noetherian local ring, a finitely generated module is pseudo-null iff a power of the maximal ideal
+  kills it.
+* {forward}`TauCeti.Iwasawa.isPseudoNull_iff_finite`: over a noetherian local ring of dimension two
+  with finite residue field, a module is pseudo-null iff it is finite.
 
-The examples at the end of the file check the definition over `Λ = ℤ_p⟦T⟧`: the module
-`Λ ⧸ (p, T) = 𝔽_p` is pseudo-null, while `Λ ⧸ (p)` is not, because its support contains the
-height-one prime `(p)`; and over `ℤ_p` itself, `𝔽_p` is not pseudo-null.
+The examples at the end of the file check the definition over $`\Lambda = \mathbb{Z}_p[[T]]`: the
+module $`\Lambda / (p, T) = \mathbb{F}_p` is pseudo-null, while $`\Lambda / (p)` is not, because its
+support contains the height-one prime $`(p)`; and over $`\mathbb{Z}_p` itself, $`\mathbb{F}_p` is
+not pseudo-null.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, (5.1.4) with Remarks 1–4.
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, §13.1.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, (5.1.4) with Remarks 1–4.
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, §13.1.
 -/
 
 public section
@@ -75,8 +83,8 @@ open IsLocalRing
 
 variable (A : Type*) [CommRing A] (M : Type*) [AddCommGroup M] [Module A M]
 
-/-- A module `M` over a commutative ring `A` is *pseudo-null* if it is finitely generated and its
-localization at every prime of height at most one vanishes. -/
+/-- A module {lean}`M` over a commutative ring {lean}`A` is _pseudo-null_ if it is finitely
+generated and its localization at every prime of height at most one vanishes. -/
 structure IsPseudoNull : Prop where
   /-- A pseudo-null module is finitely generated. -/
   finite : Module.Finite A M
@@ -108,13 +116,15 @@ theorem isPseudoNull_iff_annihilator [Module.Finite A M] :
       ∀ 𝔭 : PrimeSpectrum A, Module.annihilator A M ≤ 𝔭.asIdeal → 1 < 𝔭.asIdeal.height := by
   simp [isPseudoNull_iff_support, Module.mem_support_iff_of_finite, ‹Module.Finite A M›]
 
-/-- The quotient `A ⧸ I` is pseudo-null iff every prime containing `I` has height at least two. -/
+/-- The quotient $`A / I` is pseudo-null iff every prime containing {lean}`I` has height at least
+two. -/
 theorem isPseudoNull_quotient_iff (I : Ideal A) :
     IsPseudoNull A (A ⧸ I) ↔ ∀ 𝔭 : PrimeSpectrum A, I ≤ 𝔭.asIdeal → 1 < 𝔭.asIdeal.height := by
   rw [isPseudoNull_iff_annihilator, Ideal.annihilator_quotient]
 
-/-- A finitely generated module `M` killed by `a`, with support inside the support of `N`, is
-pseudo-null, provided `a` lies in no prime of height at most one in the support of `N`. -/
+/-- A finitely generated module {lean}`M` killed by {lean}`a`, with support inside the support of
+{lean}`N`, is pseudo-null, provided {lean}`a` lies in no prime of height at most one in the support
+of {lean}`N`. -/
 theorem isPseudoNull_of_mem_annihilator {N : Type*} [AddCommGroup N] [Module A N]
     [Module.Finite A M] {a : A}
     (ha : ∀ 𝔭 ∈ Module.support A N, 𝔭.asIdeal.height ≤ 1 → a ∉ 𝔭.asIdeal)
@@ -127,8 +137,8 @@ theorem isPseudoNull_of_mem_annihilator {N : Type*} [AddCommGroup N] [Module A N
 theorem IsPseudoNull.of_subsingleton [Subsingleton M] : IsPseudoNull A M :=
   isPseudoNull_iff_support.mpr ⟨inferInstance, by simp [Module.support_eq_empty]⟩
 
-/-- Over a domain, a pseudo-null module is torsion: its localization at the height-zero prime `⊥`
-vanishes. -/
+/-- Over a domain, a pseudo-null module is torsion: its localization at the height-zero prime
+{lean}`(⊥ : PrimeSpectrum A)` vanishes. -/
 theorem IsPseudoNull.isTorsion [IsDomain A] (h : IsPseudoNull A M) : Module.IsTorsion A M := by
   intro m
   have hbot : ((⊥ : PrimeSpectrum A).asIdeal).height ≤ 1 := by
@@ -192,8 +202,8 @@ section Local
 
 variable [IsLocalRing A]
 
-/-- Over a noetherian local ring of dimension two, for example the Iwasawa algebra `O⟦T⟧` of a
-complete discrete valuation ring `O`, a finitely generated module is pseudo-null iff it is killed
+/-- Over a noetherian local ring of dimension two, for example the Iwasawa algebra $`O[[T]]` of a
+complete discrete valuation ring $`O`, a finitely generated module is pseudo-null iff it is killed
 by a power of the maximal ideal. -/
 theorem isPseudoNull_iff_exists_pow_le_annihilator [IsNoetherianRing A] [Module.Finite A M]
     (hdim : ringKrullDim A = 2) :
@@ -212,7 +222,7 @@ theorem isPseudoNull_iff_exists_pow_le_annihilator [IsNoetherianRing A] [Module.
       (Ideal.IsPrime.le_of_pow_le (hn.trans h𝔭))
 
 /-- Over a noetherian local ring of dimension two with finite residue field, for example the
-Iwasawa algebra `O⟦T⟧` of a complete discrete valuation ring `O` with finite residue field, a
+Iwasawa algebra $`O[[T]]` of a complete discrete valuation ring $`O` with finite residue field, a
 module is pseudo-null iff it is finite. -/
 theorem isPseudoNull_iff_finite [IsNoetherianRing A] [Finite (ResidueField A)]
     (hdim : ringKrullDim A = 2) : IsPseudoNull A M ↔ Finite M := by

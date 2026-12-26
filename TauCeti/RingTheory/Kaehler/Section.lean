@@ -7,12 +7,14 @@ module
 
 public import TauCeti.RingTheory.Kaehler.Conormal
 
+set_option doc.verso true
+
 /-!
 # The conormal module of a section
 
-For a section of an affine scheme over `R`, given by an algebra homomorphism
-`s : A →ₐ[R] R`, the conormal module of its image identifies with the pullback of
-`Ω[A⁄R]` along the section. In particular the conormal of a group scheme at its
+For a section of an affine scheme over $`R`, given by an $`R`-algebra homomorphism
+$`s : A \to R` (an {name}`AlgHom`), the conormal module of its image identifies with the pullback of
+$`\Omega_{A/R}` along the section. In particular the conormal of a group scheme at its
 identity is the fibre of its relative differentials there.
 
 Finite presentation of relative differentials therefore implies finite presentation of
@@ -29,8 +31,8 @@ namespace AlgHom
 variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]
 variable (s : A →ₐ[R] R)
 
-/-- Pulling back relative differentials along a section identifies them with the conormal
-module of the section. The tensor product uses the action of `A` on `R` through `s`. -/
+/-- Pulling back relative differentials along a section identifies them with the conormal module of
+the section. The tensor product uses the action of {lean}`A` on {lean}`R` through {lean}`s`. -/
 noncomputable def kerCotangentEquivTensorKaehler :
     letI := s.toAlgebra
     (RingHom.ker (s : A →+* R)).Cotangent ≃ₗ[R] R ⊗[A] Ω[A⁄R] := by

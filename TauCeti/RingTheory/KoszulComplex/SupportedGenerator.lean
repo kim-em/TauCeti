@@ -11,12 +11,14 @@ import Mathlib.Algebra.GroupWithZero.Action.Regular
 import TauCeti.Algebra.Homology.ModuleCat.DerivedCategory.Generator
 import TauCeti.CategoryTheory.Generator.GeneratorCogenerator
 
+set_option doc.verso true
+
 /-!
 # The Koszul object detects vanishing on its support
 
-Let `E` have cohomology that is power torsion for each entry of a finite family `f`.
-If all maps from shifts of the Koszul object of `f` to `E` vanish, then `E` is zero.
-This is the affine supported generator property for the closed set cut out by `f`.
+Let $`E` have cohomology that is power torsion for each entry of a finite family $`f`.
+If all maps from shifts of the Koszul object of $`f` to $`E` vanish, then $`E` is zero.
+This is the affine supported generator property for the closed set cut out by $`f`.
 
 The proof adds the entries one at a time using the distinguished triangle of multiplication
 by the last entry. For a scalar acting locally nilpotently on cohomology, exactness along
@@ -40,8 +42,8 @@ namespace TauCeti.koszulDerived
 variable {A : Type u} [CommRing A] [HasDerivedCategory.{w} (ModuleCat.{u} A)]
   {r : ℕ} {E : DerivedCategory (ModuleCat.{u} A)}
 
-/-- If the cohomology of `E` in degrees `-n-r` through `-n` is power torsion for `x`,
-so is the module of maps from the Koszul object shifted by `n` to `E`. -/
+/-- If the cohomology of {lean}`E` in degrees $`-n-r` through $`-n` is power torsion for {lean}`x`,
+so is the module of maps from the Koszul object shifted by {lean}`n` to {lean}`E`. -/
 theorem isTorsion'_shift_hom (f : Fin r → A) (x : A) (n : ℤ)
     (hE : ∀ d : ℤ, -n - (r : ℤ) ≤ d → d ≤ -n →
       Module.IsTorsion' ((homologyFunctor (ModuleCat A) d).obj E) (Submonoid.powers x)) :
@@ -69,7 +71,7 @@ theorem isTorsion'_shift_hom (f : Fin r → A) (x : A) (n : ℤ)
     have hl' : x ^ l • b = 0 := (cancel_epi c.hom).1 (by simpa [Linear.comp_smul] using hl)
     exact ⟨l + k, by rw [pow_add, mul_smul, hb, ← Linear.comp_smul, hl', comp_zero]⟩
 
-/-- On objects with cohomology power torsion for each entry of `f`, orthogonality to
+/-- On objects with cohomology power torsion for each entry of {lean}`f`, orthogonality to
 every integer shift of the Koszul object implies vanishing. -/
 theorem isZero_of_forall_shift_hom_eq_zero (f : Fin r → A)
     (hE : ∀ (i : Fin r) (d : ℤ), Module.IsTorsion' ((homologyFunctor (ModuleCat A) d).obj E)

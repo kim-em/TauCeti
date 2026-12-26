@@ -8,58 +8,70 @@ module
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import TauCeti.RingTheory.Derivation.HasseSchmidt
 import Mathlib.RingTheory.Adjoin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jet algebras and arc algebras
 
-For a commutative ring `R`, an `R`-algebra `A` and `n ∈ ℕ ∪ {∞}`, the *algebra of Hasse–Schmidt
-derivations of order `n`* of `A` over `R` is the quotient of the polynomial ring on symbols
-`X (a, k)`, `a : A`, `k : ℕ`, by the relations saying that `a ↦ X (a, k)` are the components of a
-Hasse–Schmidt derivation of order `n`: additivity, `X (r, 0) = r` and `X (r, k) = 0` for `k > 0`
-on the image of `R`, the Leibniz rule `X (a * b, k) = ∑_{i + j = k} X (a, i) * X (b, j)` for
-`k ≤ n`, and `X (a, k) = 0` for `k > n`. Its `R`-algebra maps to `T` are the Hasse–Schmidt
-derivations of order `n` from `A` to `T` (`TauCeti.HasseSchmidtAlgebra.homEquiv`).
+For a commutative ring $`R`, an $`R`-algebra $`A` and $`n \in \mathbb{N} \cup \{\infty\}`, the
+*algebra of Hasse–Schmidt derivations of order $`n`* of $`A` over $`R` is the quotient of the
+polynomial ring on symbols $`X(a, k)`, $`a : A`, $`k : \mathbb{N}`, by the relations saying that
+$`a \mapsto X (a, k)` are the components of a Hasse–Schmidt derivation of order $`n`: additivity,
+$`X(r, 0) = r` and $`X(r, k) = 0` for $`k > 0` on the image of $`R`, the Leibniz rule
+$`X(a b, k) = \sum_{i + j = k} X(a, i) X(b, j)` for $`k \le n`, and $`X(a, k) = 0` for $`k > n`. Its
+$`R`-algebra maps to $`T` are the Hasse–Schmidt derivations of order $`n` from $`A` to $`T`
+({forward}`TauCeti.HasseSchmidtAlgebra.homEquiv`).
 
-For finite `n = m` this is the *jet algebra* `TauCeti.JetAlgebra R A m`, the coordinate ring of
-the jet scheme `J_m(Spec A / Spec R)`: by `TauCeti.HasseSchmidtDerivation.equivAlgHomAdjoinRoot`
-its `T`-points are the `T[u]/(u^{m+1})`-points of `Spec A` (`TauCeti.JetAlgebra.homEquiv`). For
-`n = ∞` it is the *arc algebra* `TauCeti.ArcAlgebra R A`, the coordinate ring of the arc space,
-whose `T`-points are the `T⟦u⟧`-points of `Spec A` (`TauCeti.ArcAlgebra.homEquiv`). The class
-`a⁽ᵏ⁾ = jetCoord R n a k` of `X (a, k)` is the `k`-th jet coordinate of the function `a`: the
-universal jet or arc is `a ↦ ∑ₖ a⁽ᵏ⁾ uᵏ`. The construction is characteristic-free and needs no
-finiteness hypothesis on `A`.
+For finite $`n = m` this is the _jet algebra_ {forward}`TauCeti.JetAlgebra` applied to $`R`, $`A`
+and $`m`, the coordinate ring of the jet scheme
+$`J_m(\operatorname{Spec} A / \operatorname{Spec} R)`: by
+{name}`TauCeti.HasseSchmidtDerivation.equivAlgHomAdjoinRoot` its $`T`-points are the
+$`T[u]/(u^{m+1})`-points of $`\operatorname{Spec} A` ({forward}`TauCeti.JetAlgebra.homEquiv`). For
+$`n = \infty` it is the _arc algebra_ {forward}`TauCeti.ArcAlgebra` applied to $`R` and $`A`, the
+coordinate ring of the arc space, whose $`T`-points are the $`T[\![u]\!]`-points of
+$`\operatorname{Spec} A` ({forward}`TauCeti.ArcAlgebra.homEquiv`). The class
+$`a^{(k)} = \operatorname{jetCoord}(R, n, a, k)` of $`X(a, k)` is the $`k`-th jet coordinate of the
+function $`a`: the universal jet or arc is $`a \mapsto \sum_k a^{(k)} u^k`. The construction is
+characteristic-free and needs no finiteness hypothesis on $`A`.
 
 ## Main definitions
 
-* `TauCeti.hasseSchmidtRelations R A n`: the relations defining Hasse–Schmidt derivations of
-  order `n`, in the polynomial ring `MvPolynomial (A × ℕ) R`.
-* `TauCeti.HasseSchmidtAlgebra R A n`: the algebra of Hasse–Schmidt derivations of order `n`.
-* `TauCeti.HasseSchmidtAlgebra.mkₐ R A n`: its presentation as a quotient of the polynomial ring,
-  with kernel `TauCeti.HasseSchmidtAlgebra.ker_mkₐ`.
-* `TauCeti.JetAlgebra R A m`, `TauCeti.ArcAlgebra R A`: the jet algebra of order `m` and the arc
-  algebra.
-* `TauCeti.jetCoord R n a k`: the jet coordinate `a⁽ᵏ⁾`.
-* `TauCeti.HasseSchmidtAlgebra.universalDerivation`: the universal Hasse–Schmidt derivation
-  `a ↦ (a⁽ᵏ⁾)ₖ`.
-* `TauCeti.HasseSchmidtAlgebra.map`: the map of Hasse–Schmidt algebras induced by an algebra map,
-  `a⁽ᵏ⁾ ↦ (φ a)⁽ᵏ⁾`.
-* `TauCeti.JetAlgebra.zeroAlgEquiv`: the jet algebra of order zero is `A`.
+* {forward}`TauCeti.hasseSchmidtRelations` applied to $`R`, $`A` and $`n`: the relations defining
+  Hasse–Schmidt derivations of order $`n`, in the polynomial ring {name}`MvPolynomial` over $`R`
+  in the variables $`A \times \mathbb{N}`.
+* {forward}`TauCeti.HasseSchmidtAlgebra` applied to $`R`, $`A` and $`n`: the algebra of
+  Hasse–Schmidt derivations of order $`n`.
+* {forward}`TauCeti.HasseSchmidtAlgebra.mkₐ` applied to $`R`, $`A` and $`n`: its presentation as a
+  quotient of the polynomial ring, with kernel {forward}`TauCeti.HasseSchmidtAlgebra.ker_mkₐ`.
+* {forward}`TauCeti.JetAlgebra` applied to $`R`, $`A` and $`m`, {forward}`TauCeti.ArcAlgebra`
+  applied to $`R` and $`A`: the jet algebra of order $`m` and the arc algebra.
+* {forward}`TauCeti.jetCoord` applied to $`R`, $`n`, $`a` and $`k`: the jet coordinate $`a^{(k)}`.
+* {forward}`TauCeti.HasseSchmidtAlgebra.universalDerivation`: the universal Hasse–Schmidt derivation
+  $`a \mapsto (a^{(k)})_k`.
+* {forward}`TauCeti.HasseSchmidtAlgebra.map`: the map of Hasse–Schmidt algebras induced by an
+  algebra map, $`a^{(k)} \mapsto (\varphi a)^{(k)}`.
+* {forward}`TauCeti.JetAlgebra.zeroAlgEquiv`: the jet algebra of order zero is $`A`.
 
 ## Main results
 
-* `TauCeti.HasseSchmidtAlgebra.homEquiv`: `R`-algebra maps `HasseSchmidtAlgebra R A n → T` are the
-  Hasse–Schmidt derivations of order `n` from `A` to `T`.
-* `TauCeti.JetAlgebra.homEquiv`: `R`-algebra maps `JetAlgebra R A m → T` are the `R`-algebra maps
-  `A → T[u]/(u^{m+1})`, the map `g` giving `a ↦ ∑_{k ≤ m} g (a⁽ᵏ⁾) uᵏ`.
-* `TauCeti.ArcAlgebra.homEquiv`: `R`-algebra maps `ArcAlgebra R A → T` are the `R`-algebra maps
-  `A → T⟦u⟧`, the map `g` giving the power series with coefficients `g (a⁽ᵏ⁾)`.
-* `TauCeti.HasseSchmidtAlgebra.adjoin_range_jetCoord`: the jet coordinates generate.
-* `TauCeti.HasseSchmidtAlgebra.map_surjective`: surjections (closed immersions) induce
+* {forward}`TauCeti.HasseSchmidtAlgebra.homEquiv`: $`R`-algebra maps
+  $`\operatorname{HasseSchmidtAlgebra}(R, A, n) \to T` are the Hasse–Schmidt derivations of order
+  $`n` from $`A` to $`T`.
+* {forward}`TauCeti.JetAlgebra.homEquiv`: $`R`-algebra maps
+  $`\operatorname{JetAlgebra}(R, A, m) \to T` are the $`R`-algebra maps $`A \to T[u]/(u^{m+1})`, the
+  map $`g` giving $`a \mapsto \sum_{k \le m} g (a^{(k)}) u^k`.
+* {forward}`TauCeti.ArcAlgebra.homEquiv`: $`R`-algebra maps $`\operatorname{ArcAlgebra}(R, A) \to T`
+  are the $`R`-algebra maps $`A \to T[\![u]\!]`, the map $`g` giving the power series with
+  coefficients $`g (a^{(k)})`.
+* {forward}`TauCeti.HasseSchmidtAlgebra.adjoin_range_jetCoord`: the jet coordinates generate.
+* {forward}`TauCeti.HasseSchmidtAlgebra.map_surjective`: surjections (closed immersions) induce
   surjections.
 
 ## References
 
-* P. Vojta, *Jets via Hasse–Schmidt derivations*, in *Diophantine geometry*, CRM Series 4,
+* P. Vojta, _Jets via Hasse–Schmidt derivations_, in _Diophantine geometry_, CRM Series 4,
   Ed. Norm., Pisa (2007), 335–361, Definition 1.3, Proposition 1.6 and Corollary 1.8.
 -/
 
@@ -74,11 +86,12 @@ namespace TauCeti
 
 variable (R A : Type*) [CommRing R] [CommSemiring A] [Algebra R A]
 
-/-- The **Hasse–Schmidt relations of order `n`** in the polynomial ring on the symbols `X (a, k)`,
-which stand for the `k`-th component of a Hasse–Schmidt derivation at `a`: additivity in `a`,
-`X (r, 0) = r` and `X (r, k) = 0` for `k > 0` and `r` in the image of `R`, the Leibniz rule
-`X (a * b, k) = ∑_{i + j = k} X (a, i) * X (b, j)` for `k ≤ n`, and `X (a, k) = 0` for `k > n`.
-For `n = ⊤` the Leibniz rule is imposed in every degree and the last family is empty. -/
+/-- The *Hasse–Schmidt relations of order {lean}`n`* in the polynomial ring on the symbols
+$`X(a, k)`, which stand for the $`k`-th component of a Hasse–Schmidt derivation at $`a`: additivity
+in $`a`, $`X(r, 0) = r` and $`X(r, k) = 0` for $`k > 0` and $`r` in the image of {lean}`R`, the
+Leibniz rule $`X(a b, k) = \sum_{i + j = k} X(a, i) X(b, j)` for $`k \le n`, and $`X(a, k) = 0`
+for $`k > n`. For $`n = \top` the Leibniz rule is imposed in every degree and the last family is
+empty. -/
 def hasseSchmidtRelations (n : ℕ∞) : Set (MvPolynomial (A × ℕ) R) :=
   {p | (∃ a b : A, ∃ k : ℕ, p = X (a + b, k) - X (a, k) - X (b, k)) ∨
     (∃ r : R, p = X (algebraMap R A r, 0) - C r) ∨
@@ -97,22 +110,24 @@ theorem mem_hasseSchmidtRelations_iff {n : ℕ∞} {p : MvPolynomial (A × ℕ) 
       (∃ a : A, ∃ k : ℕ, n < k ∧ p = X (a, k)) :=
   Iff.rfl
 
-/-- The **algebra of Hasse–Schmidt derivations of order `n`** of `A` over `R` (Vojta,
-Definition 1.3): the quotient of the polynomial ring on the symbols `X (a, k)` by the Hasse–Schmidt
-relations of order `n`. Its `R`-algebra maps to `T` are the Hasse–Schmidt derivations of order `n`
-from `A` to `T`, see `TauCeti.HasseSchmidtAlgebra.homEquiv`. -/
+/-- The *algebra of Hasse–Schmidt derivations of order {lean}`n`* of {lean}`A` over {lean}`R`
+(Vojta, Definition 1.3): the quotient of the polynomial ring on the symbols $`X(a, k)` by the
+Hasse–Schmidt relations of order {lean}`n`. Its {lean}`R`-algebra maps to $`T` are the Hasse–Schmidt
+derivations of order {lean}`n` from {lean}`A` to $`T`, see
+{forward}`TauCeti.HasseSchmidtAlgebra.homEquiv`. -/
 def HasseSchmidtAlgebra (n : ℕ∞) : Type _ :=
   MvPolynomial (A × ℕ) R ⧸ Ideal.span (hasseSchmidtRelations R A n)
 deriving CommRing, Algebra R
 
-/-- The **jet algebra of order `m`** of `A` over `R`, the coordinate ring of the jet scheme
-`J_m(Spec A / Spec R)`: its `T`-points are the `T[u]/(u^{m+1})`-points of `Spec A`, see
-`TauCeti.JetAlgebra.homEquiv`. -/
+/-- The *jet algebra of order {lean}`m`* of {lean}`A` over {lean}`R`, the coordinate ring of the jet
+scheme $`J_m(\operatorname{Spec} A / \operatorname{Spec} R)`: its $`T`-points are the
+$`T[u]/(u^{m+1})`-points of $`\operatorname{Spec} A`, see {forward}`TauCeti.JetAlgebra.homEquiv`. -/
 abbrev JetAlgebra (m : ℕ) : Type _ :=
   HasseSchmidtAlgebra R A m
 
-/-- The **arc algebra** of `A` over `R`, the coordinate ring of the arc space of `Spec A`: its
-`T`-points are the `T⟦u⟧`-points of `Spec A`, see `TauCeti.ArcAlgebra.homEquiv`. -/
+/-- The *arc algebra* of {lean}`A` over {lean}`R`, the coordinate ring of the arc space of
+$`\operatorname{Spec} A`: its $`T`-points are the $`T[\![u]\!]`-points of $`\operatorname{Spec} A`,
+see {forward}`TauCeti.ArcAlgebra.homEquiv`. -/
 abbrev ArcAlgebra : Type _ :=
   HasseSchmidtAlgebra R A ⊤
 
@@ -120,9 +135,9 @@ namespace HasseSchmidtAlgebra
 
 variable (n : ℕ∞)
 
-/-- The quotient map from the polynomial ring on the symbols `X (a, k)` onto the algebra of
-Hasse–Schmidt derivations of order `n`; it sends `X (a, k)` to the jet coordinate `a⁽ᵏ⁾`, see
-`TauCeti.HasseSchmidtAlgebra.mkₐ_X`. -/
+/-- The quotient map from the polynomial ring on the symbols $`X(a, k)` onto the algebra of
+Hasse–Schmidt derivations of order {lean}`n`; it sends $`X(a, k)` to the jet coordinate $`a^{(k)}`,
+see {forward}`TauCeti.HasseSchmidtAlgebra.mkₐ_X`. -/
 def mkₐ : MvPolynomial (A × ℕ) R →ₐ[R] HasseSchmidtAlgebra R A n :=
   Ideal.Quotient.mkₐ R _
 
@@ -144,9 +159,9 @@ end HasseSchmidtAlgebra
 
 variable {A}
 
-/-- The **jet coordinate** `a⁽ᵏ⁾` of `a : A` in the algebra of Hasse–Schmidt derivations of order
-`n`, the class of the symbol `X (a, k)`: the `k`-th coefficient of the universal jet or arc at `a`.
-It vanishes for `k > n`. -/
+/-- The *jet coordinate* $`a^{(k)}` of $`a : A` in the algebra of Hasse–Schmidt derivations of order
+{lean}`n`, the class of the symbol $`X(a, k)`: the {lean}`k`-th coefficient of the universal jet or
+arc at {lean}`a`. It vanishes for $`k > n`. -/
 def jetCoord (n : ℕ∞) (a : A) (k : ℕ) : HasseSchmidtAlgebra R A n :=
   HasseSchmidtAlgebra.mkₐ R A n (X (a, k))
 
@@ -177,7 +192,7 @@ theorem jetCoord_algebraMap_of_pos (r : R) {k : ℕ} (hk : 0 < k) :
   rw [← mkₐ_X]
   exact mkₐ_eq_zero (Or.inr (Or.inr (Or.inl ⟨r, k, hk, rfl⟩)))
 
-/-- The **Leibniz rule** for jet coordinates of order `k ≤ n`. -/
+/-- The *Leibniz rule* for jet coordinates of order $`k \le n`. -/
 theorem jetCoord_mul {k : ℕ} (hk : (k : ℕ∞) ≤ n) (a b : A) :
     jetCoord R n (a * b) k =
       ∑ q ∈ Finset.antidiagonal k, jetCoord R n a q.1 * jetCoord R n b q.2 := by
@@ -185,7 +200,7 @@ theorem jetCoord_mul {k : ℕ} (hk : (k : ℕ∞) ≤ n) (a b : A) :
     (Or.inr (Or.inr (Or.inr (Or.inl ⟨a, b, k, hk, rfl⟩))))
   simpa only [map_sub, sub_eq_zero, map_sum, map_mul, mkₐ_X] using h
 
-/-- The jet coordinates of order above `n` vanish. -/
+/-- The jet coordinates of order above {lean}`n` vanish. -/
 theorem jetCoord_eq_zero_of_lt {k : ℕ} (hk : n < k) (a : A) : jetCoord R n a k = 0 := by
   rw [← mkₐ_X]
   exact mkₐ_eq_zero (Or.inr (Or.inr (Or.inr (Or.inr ⟨a, k, hk, rfl⟩))))
@@ -206,9 +221,10 @@ theorem jetCoord_smul (r : R) (a : A) (k : ℕ) : jetCoord R n (r • a) k = r �
 /-! ### The universal Hasse–Schmidt derivation -/
 
 variable (R A n) in
-/-- The **universal Hasse–Schmidt derivation** of order `n`, `a ↦ (a⁽ᵏ⁾)ₖ`, from `A` to its
-algebra of Hasse–Schmidt derivations: every Hasse–Schmidt derivation of order `n` from `A` is its
-composite with a unique `R`-algebra map, see `TauCeti.HasseSchmidtAlgebra.homEquiv`. -/
+/-- The *universal Hasse–Schmidt derivation* of order {lean}`n`, $`a \mapsto (a^{(k)})_k`, from
+{lean}`A` to its algebra of Hasse–Schmidt derivations: every Hasse–Schmidt derivation of order
+{lean}`n` from {lean}`A` is its composite with a unique {lean}`R`-algebra map, see
+{forward}`TauCeti.HasseSchmidtAlgebra.homEquiv`. -/
 def universalDerivation : HasseSchmidtDerivation R A (HasseSchmidtAlgebra R A n) n where
   toFun k :=
     { toFun a := jetCoord R n a k
@@ -240,7 +256,7 @@ theorem jetCoord_algebraMap (r : R) (k : ℕ) :
 
 variable {T : Type*} [CommRing T] [Algebra R T]
 
-/-- The `R`-algebra map from the polynomial ring sending `X (a, k)` to `D k a`. -/
+/-- The {lean}`R`-algebra map from the polynomial ring sending $`X(a, k)` to $`D(k)(a)`. -/
 private noncomputable def liftAux (D : HasseSchmidtDerivation R A T n) :
     MvPolynomial (A × ℕ) R →ₐ[R] T :=
   aeval fun p ↦ D p.2 p.1
@@ -258,7 +274,8 @@ private theorem liftAux_eq_zero (D : HasseSchmidtDerivation R A T n) :
   · simp [liftAux, D.leibniz hk]
   · simp [liftAux, D.apply_apply_eq_zero_of_lt hk]
 
-/-- The `R`-algebra map out of the algebra of Hasse–Schmidt derivations classifying `D`. -/
+/-- The {lean}`R`-algebra map out of the algebra of Hasse–Schmidt derivations classifying {lean}`D`.
+-/
 private noncomputable def lift (D : HasseSchmidtDerivation R A T n) :
     HasseSchmidtAlgebra R A n →ₐ[R] T :=
   Ideal.Quotient.liftₐ _ (liftAux D) (liftAux_eq_zero D)
@@ -270,8 +287,8 @@ private theorem lift_jetCoord (D : HasseSchmidtDerivation R A T n) (a : A) (k : 
   exact (AlgHom.congr_fun (Ideal.Quotient.liftₐ_comp _ _ (liftAux_eq_zero D)) (X (a, k))).trans
     (aeval_X _ _)
 
-/-- Two `R`-algebra maps out of the algebra of Hasse–Schmidt derivations agree if they agree on
-the jet coordinates. -/
+/-- Two {lean}`R`-algebra maps out of the algebra of Hasse–Schmidt derivations agree if they agree
+on the jet coordinates. -/
 @[ext]
 theorem hom_ext {g₁ g₂ : HasseSchmidtAlgebra R A n →ₐ[R] T}
     (h : ∀ a k, g₁ (jetCoord R n a k) = g₂ (jetCoord R n a k)) : g₁ = g₂ :=
@@ -279,10 +296,10 @@ theorem hom_ext {g₁ g₂ : HasseSchmidtAlgebra R A n →ₐ[R] T}
   Ideal.Quotient.algHom_ext R (MvPolynomial.algHom_ext fun p ↦ h p.1 p.2)
 
 variable (R A n T) in
-/-- **The universal property of the algebra of Hasse–Schmidt derivations** (Vojta,
-Proposition 1.6): `R`-algebra maps `g : HasseSchmidtAlgebra R A n → T` are the Hasse–Schmidt
-derivations of order `n` from `A` to `T`, the map `g` giving `a ↦ (g (a⁽ᵏ⁾))ₖ`, the composite of
-`g` with the universal Hasse–Schmidt derivation. -/
+/-- *The universal property of the algebra of Hasse–Schmidt derivations* (Vojta, Proposition 1.6):
+{lean}`R`-algebra maps $`g` : {lean}`HasseSchmidtAlgebra R A n → T` are the Hasse–Schmidt
+derivations of order {lean}`n` from {lean}`A` to {lean}`T`, the map $`g` giving
+$`a \mapsto (g (a^{(k)}))_k`, the composite of $`g` with the universal Hasse–Schmidt derivation. -/
 noncomputable def homEquiv : (HasseSchmidtAlgebra R A n →ₐ[R] T) ≃ HasseSchmidtDerivation R A T n
     where
   toFun g := g.compHasseSchmidtDerivation (universalDerivation R A n)
@@ -309,8 +326,8 @@ Hasse–Schmidt derivation. -/
 theorem homEquiv_id : homEquiv R A n _ (AlgHom.id R _) = universalDerivation R A n := by
   ext; simp
 
-/-- `TauCeti.HasseSchmidtAlgebra.homEquiv` is natural in the target: post-composing with
-`h : T →ₐ[R] T'` corresponds to composing the Hasse–Schmidt derivation with `h`. -/
+/-- {name}`TauCeti.HasseSchmidtAlgebra.homEquiv` is natural in the target: post-composing with
+{lean}`h : T →ₐ[R] T'` corresponds to composing the Hasse–Schmidt derivation with {lean}`h`. -/
 theorem homEquiv_comp {T' : Type*} [CommRing T'] [Algebra R T']
     (g : HasseSchmidtAlgebra R A n →ₐ[R] T) (h : T →ₐ[R] T') :
     homEquiv R A n T' (h.comp g) = h.compHasseSchmidtDerivation (homEquiv R A n T g) := by
@@ -330,8 +347,9 @@ theorem adjoin_range_jetCoord :
 
 variable {A' A'' : Type*} [CommSemiring A'] [Algebra R A'] [CommSemiring A''] [Algebra R A'']
 
-/-- The `R`-algebra map of algebras of Hasse–Schmidt derivations induced by `φ : A →ₐ[R] A'`,
-`a⁽ᵏ⁾ ↦ (φ a)⁽ᵏ⁾`. On points, it sends a jet or arc of `Spec A'` to its image in `Spec A`. -/
+/-- The {lean}`R`-algebra map of algebras of Hasse–Schmidt derivations induced by
+{lean}`φ : A →ₐ[R] A'`, $`a^{(k)} \mapsto (\varphi a)^{(k)}`. On points, it sends a jet or arc of
+$`\operatorname{Spec} A'` to its image in $`\operatorname{Spec} A`. -/
 noncomputable def map (φ : A →ₐ[R] A') :
     HasseSchmidtAlgebra R A n →ₐ[R] HasseSchmidtAlgebra R A' n :=
   (homEquiv R A n _).symm ((universalDerivation R A' n).compAlgHom φ)
@@ -349,8 +367,9 @@ theorem map_comp (φ : A →ₐ[R] A') (ψ : A' →ₐ[R] A'') :
     map (n := n) (ψ.comp φ) = (map ψ).comp (map φ) := by
   ext; simp
 
-/-- `TauCeti.HasseSchmidtAlgebra.homEquiv` is natural in the source: pre-composing with the map
-induced by `φ : A →ₐ[R] A'` corresponds to composing the Hasse–Schmidt derivation with `φ`. -/
+/-- {name}`TauCeti.HasseSchmidtAlgebra.homEquiv` is natural in the source: pre-composing with the
+map induced by {lean}`φ : A →ₐ[R] A'` corresponds to composing the Hasse–Schmidt derivation with
+{lean}`φ`. -/
 theorem homEquiv_comp_map (g : HasseSchmidtAlgebra R A' n →ₐ[R] T) (φ : A →ₐ[R] A') :
     homEquiv R A n T (g.comp (map φ)) = (homEquiv R A' n T g).compAlgHom φ := by
   ext; simp
@@ -374,9 +393,10 @@ open HasseSchmidtAlgebra HasseSchmidtDerivation
 
 variable (A) (m : ℕ) (T : Type*) [CommRing T] [Algebra R T]
 
-/-- **The universal property of the jet algebra** (Vojta, Corollary 1.8): `R`-algebra maps
-`g : JetAlgebra R A m → T` are the `T[u]/(u^{m+1})`-points of `Spec A`, the map `g` giving the
-point `a ↦ ∑_{k ≤ m} g (a⁽ᵏ⁾) uᵏ`. -/
+/-- *The universal property of the jet algebra* (Vojta, Corollary 1.8): {lean}`R`-algebra maps
+$`g` : {lean}`JetAlgebra R A m → T` are the $`T[u]/(u^{m+1})`-points of
+$`\operatorname{Spec} A`, the map $`g` giving the point
+$`a \mapsto \sum_{k \le m} g (a^{(k)}) u^k`. -/
 noncomputable def homEquiv :
     (JetAlgebra R A m →ₐ[R] T) ≃ (A →ₐ[R] AdjoinRoot (Polynomial.X ^ (m + 1) : T[X])) :=
   (HasseSchmidtAlgebra.homEquiv R A m T).trans equivAlgHomAdjoinRoot
@@ -390,23 +410,23 @@ theorem homEquiv_apply (g : JetAlgebra R A m →ₐ[R] T) (a : A) :
         AdjoinRoot.root _ ^ k := by
   simp [homEquiv]
 
-/-- The jet algebra map classifying a `T[u]/(u^{m+1})`-point `φ` of `Spec A` sends `a⁽ᵏ⁾` to the
-coefficient of `uᵏ` in `φ a`. -/
+/-- The jet algebra map classifying a $`T[u]/(u^{m+1})`-point {lean}`φ` of $`\operatorname{Spec} A`
+sends $`a^{(k)}` to the coefficient of $`u^k` in {lean}`φ a`. -/
 @[simp]
 theorem homEquiv_symm_apply_jetCoord (φ : A →ₐ[R] AdjoinRoot (Polynomial.X ^ (m + 1) : T[X]))
     (a : A) (k : ℕ) : (homEquiv R A m T).symm φ (jetCoord R m a k) =
       (AdjoinRoot.modByMonicHom (Polynomial.monic_X_pow (m + 1)) (φ a)).coeff k := by
   simp [homEquiv]
 
-/-- `TauCeti.JetAlgebra.homEquiv` is natural in the source. -/
+/-- {name}`TauCeti.JetAlgebra.homEquiv` is natural in the source. -/
 theorem homEquiv_comp_map {A' : Type*} [CommSemiring A'] [Algebra R A']
     (g : JetAlgebra R A' m →ₐ[R] T) (φ : A →ₐ[R] A') :
     homEquiv R A m T (g.comp (map φ)) = (homEquiv R A' m T g).comp φ := by
   simp only [homEquiv, Equiv.trans_apply, HasseSchmidtAlgebra.homEquiv_comp_map,
     equivAlgHomAdjoinRoot_compAlgHom]
 
-/-- `TauCeti.JetAlgebra.homEquiv` is natural in the target: post-composing with `h : T →ₐ[R] T'`
-corresponds to applying `h` to the coefficients of the point. -/
+/-- {name}`TauCeti.JetAlgebra.homEquiv` is natural in the target: post-composing with
+{lean}`h : T →ₐ[R] T'` corresponds to applying {lean}`h` to the coefficients of the point. -/
 theorem homEquiv_comp_apply {T' : Type*} [CommRing T'] [Algebra R T']
     (g : JetAlgebra R A m →ₐ[R] T) (h : T →ₐ[R] T') (a : A) :
     homEquiv R A m T' (h.comp g) a =
@@ -419,8 +439,8 @@ section Zero
 
 variable (R) (S : Type*) [CommRing S] [Algebra R S]
 
-/-- **The jet algebra of order zero of `S` is `S`**: `a⁽⁰⁾ ↦ a`, the jets of order zero of `Spec S`
-being its points. -/
+/-- *The jet algebra of order zero of {lean}`S` is {lean}`S`*: $`a^{(0)} \mapsto a`, the jets of
+order zero of $`\operatorname{Spec} S` being its points. -/
 noncomputable def zeroAlgEquiv : JetAlgebra R S 0 ≃ₐ[R] S :=
   AlgEquiv.ofAlgHom
     ((HasseSchmidtAlgebra.homEquiv R S _ S).symm
@@ -455,9 +475,10 @@ open HasseSchmidtAlgebra HasseSchmidtDerivation
 
 variable (A) (T : Type*) [CommRing T] [Algebra R T]
 
-/-- **The universal property of the arc algebra** (Vojta, Corollary 1.8 with `m = ∞`):
-`R`-algebra maps `g : ArcAlgebra R A → T` are the `T⟦u⟧`-points of `Spec A`, the map `g` giving
-the point whose `k`-th coefficient at `a` is `g (a⁽ᵏ⁾)`. -/
+/-- *The universal property of the arc algebra* (Vojta, Corollary 1.8 with $`m = \infty`):
+{lean}`R`-algebra maps $`g` : {lean}`ArcAlgebra R A → T` are the $`T[\![u]\!]`-points of
+$`\operatorname{Spec} A`, the map $`g` giving the point whose $`k`-th coefficient at $`a` is
+$`g (a^{(k)})`. -/
 noncomputable def homEquiv : (ArcAlgebra R A →ₐ[R] T) ≃ (A →ₐ[R] PowerSeries T) :=
   (HasseSchmidtAlgebra.homEquiv R A ⊤ T).trans equivAlgHomPowerSeries
 
@@ -473,14 +494,14 @@ theorem homEquiv_symm_apply_jetCoord (φ : A →ₐ[R] PowerSeries T) (a : A) (k
     (homEquiv R A T).symm φ (jetCoord R ⊤ a k) = PowerSeries.coeff k (φ a) := by
   simp [homEquiv]
 
-/-- `TauCeti.ArcAlgebra.homEquiv` is natural in the source. -/
+/-- {name}`TauCeti.ArcAlgebra.homEquiv` is natural in the source. -/
 theorem homEquiv_comp_map {A' : Type*} [CommSemiring A'] [Algebra R A']
     (g : ArcAlgebra R A' →ₐ[R] T) (φ : A →ₐ[R] A') :
     homEquiv R A T (g.comp (map φ)) = (homEquiv R A' T g).comp φ := by
   ext; simp
 
-/-- `TauCeti.ArcAlgebra.homEquiv` is natural in the target: post-composing with `h : T →ₐ[R] T'`
-corresponds to applying `h` to the coefficients of the arc. -/
+/-- {name}`TauCeti.ArcAlgebra.homEquiv` is natural in the target: post-composing with
+{lean}`h : T →ₐ[R] T'` corresponds to applying {lean}`h` to the coefficients of the arc. -/
 theorem homEquiv_comp {T' : Type*} [CommRing T'] [Algebra R T'] (g : ArcAlgebra R A →ₐ[R] T)
     (h : T →ₐ[R] T') :
     homEquiv R A T' (h.comp g) = (PowerSeries.mapAlgHom h).comp (homEquiv R A T g) := by

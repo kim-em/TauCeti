@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Category.Ring.FinitePresentation
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import TauCeti.Algebra.Category.CommAlgCat.Localization
 
+set_option doc.verso true
+
 /-!
 # Factoring finitely presented maps through principal localizations
 
@@ -28,10 +30,10 @@ universe u
 
 namespace RingHom
 
-/-- A map from a finitely presented algebra to `M⁻¹R` factors, over its base, through
-`R[1/∏ s]` for some finite set `s` of elements of `M`, as a stage of the filtered presentation
-`Submonoid.localizationAwayRingCocone`. The base map `a` need not be injective or of finite
-type. -/
+/-- A map from a finitely presented algebra to $`M^{-1}R` factors, over its base, through
+$`R[1/\prod s]` for some finite set $`s` of elements of {lean}`M`, as a stage of the filtered
+presentation {name}`Submonoid.localizationAwayRingCocone`. The base map {lean}`a` need not be
+injective or of finite type. -/
 theorem exists_factorization_localizationAwayRingCocone
     {A B R S : Type u} [CommRing A] [CommRing B] [CommRing R] [CommRing S]
     [Algebra R S] (f : A →+* B) (hf : f.FinitePresentation)
@@ -56,8 +58,8 @@ theorem exists_factorization_localizationAwayRingCocone
           (RingHom.congr_fun (M.localizationAwayRingCocone_ι_app_comp_algebraMap S s) (a x)).symm)
   exact ⟨s, g'.hom, congrArg CommRingCat.Hom.hom hg', (congrArg CommRingCat.Hom.hom hg).symm⟩
 
-/-- A map from a finitely presented algebra to `M⁻¹R` factors, over its base, through `R[1/s]`
-for some `s ∈ M`. The base map `a` need not be injective or of finite type. -/
+/-- A map from a finitely presented algebra to $`M^{-1}R` factors, over its base, through $`R[1/s]`
+for some $`s \in M`. The base map {lean}`a` need not be injective or of finite type. -/
 theorem exists_factorization_localizationAway
     {A B R S : Type u} [CommRing A] [CommRing B] [CommRing R] [CommRing S]
     [Algebra R S] (f : A →+* B) (hf : f.FinitePresentation)

@@ -10,28 +10,32 @@ public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 public import TauCeti.RingTheory.Ideal.Span.Basic
 import TauCeti.RingTheory.Ideal.Basic
 import Mathlib.RingTheory.IntegralDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elements in the maximal ideal of a local ring
 
 In a commutative local semiring, every nonunit belongs to the unique maximal ideal
-`IsLocalRing.maximalIdeal R`. In particular, any element that fails to divide another lies in the
-maximal ideal (`TauCeti.IsLocalRing.mem_maximalIdeal_of_not_dvd`), and every irreducible element
-lies in `IsLocalRing.maximalIdeal R` (`Irreducible.mem_maximalIdeal`) and is never a product of two
-elements of `IsLocalRing.maximalIdeal R` (`Irreducible.ne_mul_of_mem_maximalIdeal`).
+{name}`IsLocalRing.maximalIdeal` of $`R`. In particular, any element that fails to divide another
+lies in the maximal ideal ({forward}`TauCeti.IsLocalRing.mem_maximalIdeal_of_not_dvd`), and every
+irreducible element lies in {name}`IsLocalRing.maximalIdeal` of $`R`
+({forward}`Irreducible.mem_maximalIdeal`) and is never a product of two elements of
+$`\operatorname{maximalIdeal}(R)` ({forward}`Irreducible.ne_mul_of_mem_maximalIdeal`).
 
-In a commutative local ring, `1 - xⁿ` is a unit for every `x` in the maximal ideal and every
-`n ≠ 0` (`TauCeti.IsLocalRing.isUnit_one_sub_pow_of_mem_maximalIdeal`).
+In a commutative local ring, $`1 - x^n` is a unit for every $`x` in the maximal ideal and every
+$`n \ne 0` ({forward}`TauCeti.IsLocalRing.isUnit_one_sub_pow_of_mem_maximalIdeal`).
 
 In a commutative local ring, a minimal nonzero ideal is annihilated by the maximal ideal
-(`IsAtom.maximalIdeal_mul_eq_bot`).
+({forward}`IsAtom.maximalIdeal_mul_eq_bot`).
 
-For a homomorphism `f` of commutative local rings, the maximal ideal of the target is the greatest
-ideal whose contraction along `f` is contained in the maximal ideal of the source
-(`Ideal.isGreatest_comap_le_maximalIdeal`).
+For a homomorphism $`f` of commutative local rings, the maximal ideal of the target is the greatest
+ideal whose contraction along $`f` is contained in the maximal ideal of the source
+({forward}`Ideal.isGreatest_comap_le_maximalIdeal`).
 
 In a local domain that is not a field, such as a discrete valuation ring, the maximal ideal is
-infinite (`TauCeti.IsLocalRing.infinite_maximalIdeal`).
+infinite ({forward}`TauCeti.IsLocalRing.infinite_maximalIdeal`).
 -/
 
 public section
@@ -52,8 +56,8 @@ theorem infinite_maximalIdeal {R : Type*} [CommRing R] [IsDomain R] [IsLocalRing
   have : Infinite R := not_finite_iff_infinite.mp fun _ ↦ hR (Finite.isField_of_domain R)
   Ideal.infinite_of_ne_bot (_root_.IsLocalRing.isField_iff_maximalIdeal_eq.not.mp hR)
 
-/-- In a commutative local ring, `1 - xⁿ` is a unit for every `x` in the maximal ideal and every
-`n ≠ 0`. -/
+/-- In a commutative local ring, $`1 - x^n` is a unit for every {lean}`x` in the maximal ideal and
+every $`n \ne 0`. -/
 theorem isUnit_one_sub_pow_of_mem_maximalIdeal {R : Type*} [CommRing R] [IsLocalRing R] {x : R}
     (hx : x ∈ _root_.IsLocalRing.maximalIdeal R) {n : ℕ} (hn : n ≠ 0) : IsUnit (1 - x ^ n) :=
   _root_.IsLocalRing.isUnit_one_sub_self_of_mem_nonunits _
@@ -80,7 +84,7 @@ theorem ne_mul_of_mem_maximalIdeal {c x y : R} (hc : Irreducible c)
 
 end Irreducible
 
-/-- In a commutative local ring, a minimal nonzero ideal `I` is annihilated by the maximal
+/-- In a commutative local ring, a minimal nonzero ideal {lean}`I` is annihilated by the maximal
 ideal. -/
 theorem IsAtom.maximalIdeal_mul_eq_bot {R : Type*} [CommRing R] [IsLocalRing R] {I : Ideal R}
     (hI : IsAtom I) : IsLocalRing.maximalIdeal R * I = ⊥ := by
@@ -96,10 +100,10 @@ theorem IsAtom.maximalIdeal_mul_eq_bot {R : Type*} [CommRing R] [IsLocalRing R] 
 
 namespace Ideal
 
-/-- For any homomorphism `f` of local rings, the maximal ideal of the target is the greatest ideal
-contracting into the maximal ideal of the source. For instance, if `V` is a field inside a
-local domain `W` and `p = 0`, then `p.map f = 0` while the greatest ideal of `W` contracting into
-`p` is the maximal ideal of `W`. -/
+/-- For any homomorphism {lean}`f` of local rings, the maximal ideal of the target is the greatest
+ideal contracting into the maximal ideal of the source. For instance, if {lean}`V` is a field inside
+a local domain {lean}`W` and $`p = 0`, then {name}`Ideal.map` of $`p` under {lean}`f` is $`0` while
+the greatest ideal of {lean}`W` contracting into $`p` is the maximal ideal of {lean}`W`. -/
 theorem isGreatest_comap_le_maximalIdeal {V W : Type*} [CommSemiring V] [CommSemiring W]
     (f : V →+* W) [IsLocalRing V] [IsLocalRing W] :
     IsGreatest {J : Ideal W | J.comap f ≤ IsLocalRing.maximalIdeal V}

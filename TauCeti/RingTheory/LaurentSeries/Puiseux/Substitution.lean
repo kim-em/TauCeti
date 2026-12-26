@@ -14,65 +14,93 @@ import TauCeti.GroupTheory.Divisible.Basic
 import TauCeti.RingTheory.LaurentSeries.Colimit
 import TauCeti.RingTheory.LaurentSeries.LaurentPolynomial
 import TauCeti.RingTheory.LaurentSeries.Puiseux.Root
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Substitution and formal-coordinate lifts on the Puiseux field
 
-Let `K` be a field and `puiseuxField K` the field of Puiseux series over `K`, endowed with its
-valuation topology (`Puiseux/Valuation.lean`) and homomorphism continuity criteria
-(`Puiseux/Continuity.lean`).
+Let $`K` be a field and $`\operatorname{puiseuxField}(K)` the field of Puiseux series over $`K`,
+endowed with its valuation topology ({module}`TauCeti.RingTheory.LaurentSeries.Puiseux.Valuation`)
+and homomorphism continuity criteria
+({module}`TauCeti.RingTheory.LaurentSeries.Puiseux.Continuity`).
 
-This file studies lifts of Laurent-series substitutions `LaurentSeries.substAlgHom hφ hφ₀` and
-formal-coordinate automorphisms `LaurentSeries.substAlgEquiv φ` from `K⸨X⸩` to `puiseuxField K`:
+This file studies lifts of Laurent-series substitutions
+{name (full := TauCeti.LaurentSeries.substAlgHom)}`LaurentSeries.substAlgHom`
+applied to hφ and hφ₀ and
+formal-coordinate automorphisms
+{name (full := TauCeti.LaurentSeries.substAlgEquiv)}`LaurentSeries.substAlgEquiv` applied to φ from
+$`K(\!(X)\!)` to $`\operatorname{puiseuxField}(K)`:
 
-* **Automatic continuity and valuation scaling**: every ring endomorphism intertwining any pair of
-  ramified levels `n` and `m` via a Laurent-series substitution `LaurentSeries.substAlgHom hφ hφ₀`
-  is automatically continuous (`continuous_of_apply_levelEmbedding_substAlgHom`). For level-one
-  lifts, every ring endomorphism extending `LaurentSeries.substAlgHom hφ hφ₀` on `K⸨X⸩` is
-  automatically continuous (`continuous_of_apply_algebraMap_substAlgHom`), multiplies rational
-  orders (`order_of_apply_algebraMap_substAlgHom`) and `addVal K`
-  (`addVal_of_apply_algebraMap_substAlgHom`) by `φ.order.toNat`, and raises `valuation K` to the
-  `φ.order.toNat`-th power (`valuation_of_apply_algebraMap_substAlgHom`). Every ring endomorphism
-  extending `LaurentSeries.substAlgEquiv φ` on `K⸨X⸩` preserves rational orders, `addVal K`, and
-  valuations (`order_of_apply_algebraMap_substAlgEquiv`, `addVal_of_apply_algebraMap_substAlgEquiv`,
-  `valuation_of_apply_algebraMap_substAlgEquiv`), and every ring automorphism extending it is
-  automatically a homeomorphism (`isHomeomorph_of_apply_algebraMap_substAlgEquiv`).
-* **Automatic level compatibility**: every `K`-algebra lift `ρ` of `LaurentSeries.substAlgHom`
-  preserves each ramified level `n` via a Laurent substitution `ψ` satisfying `ψ ^ n = φ.expand n`
-  (`exists_substAlgHom_apply_levelEmbedding`).
-* **Existence of lifts**: whenever `Kˣ` is `ℕ`-rootable (for instance when `K` is algebraically
-  closed, in any characteristic), `(puiseuxField K)ˣ` is `ℕ`-rootable (`Puiseux/Root.lean`);
-  choosing a compatible family of `n`-th roots of `φ` and descending along the colimit presentation
-  `levelCoconeIsColimit` constructs continuous `K`-algebra endomorphisms lifting arbitrary nonzero
-  substitutions `X ↦ φ` with `constantCoeff φ = 0`, and bicontinuous `K`-algebra automorphisms
-  lifting arbitrary formal coordinates `φ : FormalCoordinate K`.
+* *Automatic continuity and valuation scaling*: every ring endomorphism intertwining any pair of
+  ramified levels $`n` and $`m` via a Laurent-series substitution
+  {name (full := TauCeti.LaurentSeries.substAlgHom)}`LaurentSeries.substAlgHom` applied to the
+  hypotheses hφ and hφ₀ is automatically continuous
+  ({forward (full := TauCeti.puiseuxField.continuous_of_apply_levelEmbedding_substAlgHom)}`continuous_of_apply_levelEmbedding_substAlgHom`).
+  For level-one lifts, every ring endomorphism extending
+  {name (full := TauCeti.LaurentSeries.substAlgHom)}`LaurentSeries.substAlgHom` applied to the
+  hypotheses hφ and hφ₀ on $`K(\!(X)\!)` is automatically continuous
+  ({forward (full := TauCeti.puiseuxField.continuous_of_apply_algebraMap_substAlgHom)}`continuous_of_apply_algebraMap_substAlgHom`),
+  multiplies rational orders
+  ({forward (full := TauCeti.puiseuxField.order_of_apply_algebraMap_substAlgHom)}`order_of_apply_algebraMap_substAlgHom`)
+  and $`\operatorname{addVal}(K)`
+  ({forward (full := TauCeti.puiseuxField.addVal_of_apply_algebraMap_substAlgHom)}`addVal_of_apply_algebraMap_substAlgHom`)
+  by $`\operatorname{order}(\varphi) \in \mathbb{N}`, and raises $`\operatorname{valuation}(K)` to
+  the $`\operatorname{order}(\varphi) \in \mathbb{N}`-th power
+  ({forward (full := TauCeti.puiseuxField.valuation_of_apply_algebraMap_substAlgHom)}`valuation_of_apply_algebraMap_substAlgHom`).
+  Every ring endomorphism extending
+  {name (full := TauCeti.LaurentSeries.substAlgEquiv)}`LaurentSeries.substAlgEquiv` applied to φ on
+  $`K(\!(X)\!)` preserves rational orders, $`\operatorname{addVal}(K)`, and valuations
+  ({forward (full := TauCeti.puiseuxField.order_of_apply_algebraMap_substAlgEquiv)}`order_of_apply_algebraMap_substAlgEquiv`,
+  {forward (full := TauCeti.puiseuxField.addVal_of_apply_algebraMap_substAlgEquiv)}`addVal_of_apply_algebraMap_substAlgEquiv`,
+  {forward (full := TauCeti.puiseuxField.valuation_of_apply_algebraMap_substAlgEquiv)}`valuation_of_apply_algebraMap_substAlgEquiv`),
+  and every ring automorphism extending it is automatically a homeomorphism
+  ({forward (full := TauCeti.puiseuxField.isHomeomorph_of_apply_algebraMap_substAlgEquiv)}`isHomeomorph_of_apply_algebraMap_substAlgEquiv`).
+* *Automatic level compatibility*: every $`K`-algebra lift $`\rho` of
+  {name (full := TauCeti.LaurentSeries.substAlgHom)}`LaurentSeries.substAlgHom` preserves each
+  ramified level $`n` via a Laurent substitution $`\psi` satisfying
+  $`\psi^n = \operatorname{expand}(n, \varphi)`
+  ({forward (full := TauCeti.puiseuxField.exists_substAlgHom_apply_levelEmbedding)}`exists_substAlgHom_apply_levelEmbedding`).
+* *Existence of lifts*: whenever $`K^x` is $`\mathbb{N}`-rootable (for instance when $`K` is
+  algebraically closed, in any characteristic), $`(\operatorname{puiseuxField}(K))^\times` is
+  $`\mathbb{N}`-rootable ({module}`TauCeti.RingTheory.LaurentSeries.Puiseux.Root`); choosing a
+  compatible family of $`n`-th roots of $`\varphi` and descending along the colimit presentation
+  {forward}`TauCeti.puiseuxField.levelCoconeIsColimit` constructs continuous $`K`-algebra
+  endomorphisms lifting arbitrary nonzero substitutions $`X \mapsto \varphi` with
+  $`\operatorname{constantCoeff}(\varphi) = 0`, and bicontinuous $`K`-algebra automorphisms lifting
+  arbitrary formal coordinates $`\varphi \in \operatorname{FormalCoordinate}(K)`.
 
 ## Main definitions
 
-* `TauCeti.puiseuxField.continuousAlgHomOfSubstAlgHom`: bundles any `K`-algebra lift of
-  `LaurentSeries.substAlgHom` as a continuous `K`-algebra endomorphism of `puiseuxField K`.
-* `TauCeti.puiseuxField.continuousAlgEquivOfSubstAlgEquiv`: bundles any `K`-algebra automorphism
-  lifting `LaurentSeries.substAlgEquiv` as a bicontinuous `K`-algebra automorphism.
+* {forward}`TauCeti.puiseuxField.continuousAlgHomOfSubstAlgHom`: bundles any $`K`-algebra lift of
+  {name (full := TauCeti.LaurentSeries.substAlgHom)}`LaurentSeries.substAlgHom` as a continuous
+  $`K`-algebra endomorphism of $`\operatorname{puiseuxField}(K)`.
+* {forward}`TauCeti.puiseuxField.continuousAlgEquivOfSubstAlgEquiv`: bundles any $`K`-algebra
+  automorphism lifting
+  {name (full := TauCeti.LaurentSeries.substAlgEquiv)}`LaurentSeries.substAlgEquiv` as a
+  bicontinuous $`K`-algebra automorphism.
 
 ## Main results
 
-* `TauCeti.puiseuxField.continuous_of_apply_levelEmbedding_substAlgHom`,
-  `TauCeti.puiseuxField.continuous_of_apply_algebraMap_substAlgHom`,
-  `TauCeti.puiseuxField.isHomeomorph_of_apply_algebraMap_substAlgEquiv`: automatic continuity and
-  bicontinuity of substitution and formal-coordinate lifts.
-* `TauCeti.puiseuxField.exists_substAlgHom_apply_levelEmbedding`: every `K`-algebra lift of
-  `LaurentSeries.substAlgHom` preserves each ramified level via a Laurent substitution.
-* `TauCeti.puiseuxField.order_of_apply_algebraMap_substAlgHom`,
-  `TauCeti.puiseuxField.valuation_of_apply_algebraMap_substAlgHom`,
-  `TauCeti.puiseuxField.addVal_of_apply_algebraMap_substAlgHom`,
-  `TauCeti.puiseuxField.order_of_apply_algebraMap_substAlgEquiv`,
-  `TauCeti.puiseuxField.valuation_of_apply_algebraMap_substAlgEquiv`,
-  `TauCeti.puiseuxField.addVal_of_apply_algebraMap_substAlgEquiv`: order and valuation formulas for
-  substitution and formal-coordinate lifts.
-* `TauCeti.puiseuxField.exists_continuousAlgHom_apply_algebraMap_substAlgHom`,
-  `TauCeti.puiseuxField.exists_continuousAlgEquiv_apply_algebraMap_substAlgEquiv`: existence of
-  continuous substitution endomorphisms and bicontinuous coordinate automorphisms when
-  `[IsRootableBy Kˣ ℕ]`, in arbitrary characteristic.
+* {forward}`TauCeti.puiseuxField.continuous_of_apply_levelEmbedding_substAlgHom`,
+  {forward}`TauCeti.puiseuxField.continuous_of_apply_algebraMap_substAlgHom`,
+  {forward}`TauCeti.puiseuxField.isHomeomorph_of_apply_algebraMap_substAlgEquiv`: automatic
+  continuity and bicontinuity of substitution and formal-coordinate lifts.
+* {forward}`TauCeti.puiseuxField.exists_substAlgHom_apply_levelEmbedding`: every $`K`-algebra lift
+  of {name (full := TauCeti.LaurentSeries.substAlgHom)}`LaurentSeries.substAlgHom` preserves each
+  ramified level via a Laurent substitution.
+* {forward}`TauCeti.puiseuxField.order_of_apply_algebraMap_substAlgHom`,
+  {forward}`TauCeti.puiseuxField.valuation_of_apply_algebraMap_substAlgHom`,
+  {forward}`TauCeti.puiseuxField.addVal_of_apply_algebraMap_substAlgHom`,
+  {forward}`TauCeti.puiseuxField.order_of_apply_algebraMap_substAlgEquiv`,
+  {forward}`TauCeti.puiseuxField.valuation_of_apply_algebraMap_substAlgEquiv`,
+  {forward}`TauCeti.puiseuxField.addVal_of_apply_algebraMap_substAlgEquiv`: order and valuation
+  formulas for substitution and formal-coordinate lifts.
+* {forward}`TauCeti.puiseuxField.exists_continuousAlgHom_apply_algebraMap_substAlgHom`,
+  {forward}`TauCeti.puiseuxField.exists_continuousAlgEquiv_apply_algebraMap_substAlgEquiv`:
+  existence of continuous substitution endomorphisms and bicontinuous coordinate automorphisms when
+  $`K^\times` is $`\mathbb{N}`-rootable, in arbitrary characteristic.
 -/
 
 public section
@@ -92,9 +120,10 @@ private theorem coe_ne_zero {x : puiseuxField K} (hx : x ≠ 0) :
 
 section SubstLift
 
-/-- If `y ^ n` is the level-one image of a nonzero power series `φ` with `constantCoeff φ = 0`,
-then `y` is the level-`n` image of a nonzero power series `ψ` with `constantCoeff ψ = 0` and
-`ψ ^ n = φ.expand n`. -/
+/-- If $`y^n` is the level-one image of a nonzero power series {lean}`φ` with
+$`\operatorname{constantCoeff}(\varphi) = 0`, then {lean}`y` is the level-{lean}`n` image of a
+nonzero power series $`\psi` with $`\operatorname{constantCoeff}(\psi) = 0` and
+$`\psi^n = \operatorname{expand}(n, \varphi)`. -/
 private theorem exists_powerSeries_levelEmbedding_eq_of_pow_eq {φ : K⟦X⟧}
     (hφ : PowerSeries.constantCoeff φ = 0) (hφ₀ : φ ≠ 0) (n : ℕ+) {y : puiseuxField K}
     (hy : y ^ (n : ℕ) = algebraMap K⸨X⸩ (puiseuxField K) (φ : K⸨X⸩)) :
@@ -140,8 +169,8 @@ private theorem exists_powerSeries_levelEmbedding_eq_of_pow_eq {φ : K⟦X⟧}
     simpa [PowerSeries.coeff_coe] using h0
   exact ⟨ψ, hψ, hψ₀, hψ_pow, hg⟩
 
-/-- Any ring endomorphism of `puiseuxField K` that intertwines a ramified level `n` with a
-Laurent-series substitution into level `m` is automatically continuous on the entire Puiseux
+/-- Any ring endomorphism of {lean}`puiseuxField K` that intertwines a ramified level {lean}`n` with
+a Laurent-series substitution into level {lean}`m` is automatically continuous on the entire Puiseux
 field. -/
 theorem continuous_of_apply_levelEmbedding_substAlgHom {ρ : puiseuxField K →+* puiseuxField K}
     (n m : ℕ+) {φ : K⟦X⟧} (hφ : PowerSeries.constantCoeff φ = 0) (hφ₀ : φ ≠ 0)
@@ -158,8 +187,9 @@ theorem continuous_of_apply_levelEmbedding_substAlgHom {ρ : puiseuxField K →+
   exact (continuous_levelEmbedding m).comp
     ((LaurentSeries.continuous_substAlgHom hφ hφ₀).comp (_root_.LaurentSeries.continuous_expand n))
 
-/-- Any ring endomorphism of `puiseuxField K` extending `LaurentSeries.substAlgHom hφ hφ₀` on
-`K⸨X⸩` is automatically continuous on `puiseuxField K`. -/
+/-- Any ring endomorphism of {lean}`puiseuxField K` extending
+{lean}`LaurentSeries.substAlgHom hφ hφ₀` on {lean}`K⸨X⸩` is automatically continuous on
+{lean}`puiseuxField K`. -/
 theorem continuous_of_apply_algebraMap_substAlgHom {ρ : puiseuxField K →+* puiseuxField K}
     {φ : K⟦X⟧} (hφ : PowerSeries.constantCoeff φ = 0) (hφ₀ : φ ≠ 0)
     (hρ : ∀ f, ρ (algebraMap K⸨X⸩ (puiseuxField K) f) =
@@ -168,8 +198,8 @@ theorem continuous_of_apply_algebraMap_substAlgHom {ρ : puiseuxField K →+* pu
   continuous_of_apply_levelEmbedding_substAlgHom 1 1 hφ hφ₀
     (by simpa only [← algebraMap_laurentSeries_apply] using hρ)
 
-/-- Any ring automorphism of `puiseuxField K` extending `LaurentSeries.substAlgEquiv φ` on `K⸨X⸩`
-is automatically a homeomorphism of `puiseuxField K`. -/
+/-- Any ring automorphism of {lean}`puiseuxField K` extending {lean}`LaurentSeries.substAlgEquiv φ`
+on {lean}`K⸨X⸩` is automatically a homeomorphism of {lean}`puiseuxField K`. -/
 theorem isHomeomorph_of_apply_algebraMap_substAlgEquiv {ρ : puiseuxField K ≃+* puiseuxField K}
     (φ : FormalCoordinate K)
     (hρ : ∀ f, ρ (algebraMap K⸨X⸩ (puiseuxField K) f) =
@@ -180,9 +210,10 @@ theorem isHomeomorph_of_apply_algebraMap_substAlgEquiv {ρ : puiseuxField K ≃+
       φ.constantCoeff_toPowerSeries φ.toPowerSeries_ne_zero
       (by simpa only [RingEquiv.coe_toRingHom, LaurentSeries.coe_substAlgEquiv] using hρ))
 
-/-- **Automatic level compatibility**: every `K`-algebra endomorphism `ρ` of `puiseuxField K`
-extending `LaurentSeries.substAlgHom hφ hφ₀` preserves each ramified level `n` via a Laurent
-substitution `ψ` satisfying `ψ ^ n = φ.expand n`. -/
+/-- *Automatic level compatibility*: every {lean}`K`-algebra endomorphism {lean}`ρ` of
+{lean}`puiseuxField K` extending {lean}`LaurentSeries.substAlgHom hφ hφ₀` preserves each ramified
+level {lean}`n` via a Laurent substitution $`\psi` satisfying
+$`\psi^n = \operatorname{expand}(n, \varphi)`. -/
 theorem exists_substAlgHom_apply_levelEmbedding {ρ : puiseuxField K →ₐ[K] puiseuxField K}
     {φ : K⟦X⟧} (hφ : PowerSeries.constantCoeff φ = 0) (hφ₀ : φ ≠ 0)
     (hρ : ∀ f, ρ (algebraMap K⸨X⸩ (puiseuxField K) f) =
@@ -209,8 +240,8 @@ theorem exists_substAlgHom_apply_levelEmbedding {ρ : puiseuxField K →ₐ[K] p
     (by simp [y, hg])
   exact AlgHom.congr_fun h_eq f
 
-/-- Bundles any `K`-algebra endomorphism `ρ` of `puiseuxField K` extending
-`LaurentSeries.substAlgHom hφ hφ₀` as a continuous `K`-algebra endomorphism. -/
+/-- Bundles any {lean}`K`-algebra endomorphism {lean}`ρ` of {lean}`puiseuxField K` extending
+{lean}`LaurentSeries.substAlgHom hφ hφ₀` as a continuous {lean}`K`-algebra endomorphism. -/
 noncomputable def continuousAlgHomOfSubstAlgHom (ρ : puiseuxField K →ₐ[K] puiseuxField K)
     {φ : K⟦X⟧} (hφ : PowerSeries.constantCoeff φ = 0) (hφ₀ : φ ≠ 0)
     (hρ : ∀ f, ρ (algebraMap K⸨X⸩ (puiseuxField K) f) =
@@ -219,7 +250,7 @@ noncomputable def continuousAlgHomOfSubstAlgHom (ρ : puiseuxField K →ₐ[K] p
   toAlgHom := ρ
   cont := continuous_of_apply_algebraMap_substAlgHom hφ hφ₀ hρ
 
-/-- Evaluation of `continuousAlgHomOfSubstAlgHom` is the underlying algebra endomorphism. -/
+/-- Evaluation of {name}`continuousAlgHomOfSubstAlgHom` is the underlying algebra endomorphism. -/
 @[simp]
 theorem continuousAlgHomOfSubstAlgHom_apply (ρ : puiseuxField K →ₐ[K] puiseuxField K)
     {φ : K⟦X⟧} (hφ : PowerSeries.constantCoeff φ = 0) (hφ₀ : φ ≠ 0)
@@ -229,7 +260,7 @@ theorem continuousAlgHomOfSubstAlgHom_apply (ρ : puiseuxField K →ₐ[K] puise
     continuousAlgHomOfSubstAlgHom ρ hφ hφ₀ hρ x = ρ x :=
   (rfl)
 
-/-- Forgetting continuity of `continuousAlgHomOfSubstAlgHom` recovers `ρ`. -/
+/-- Forgetting continuity of {name}`continuousAlgHomOfSubstAlgHom` recovers {lean}`ρ`. -/
 @[simp]
 theorem toAlgHom_continuousAlgHomOfSubstAlgHom (ρ : puiseuxField K →ₐ[K] puiseuxField K)
     {φ : K⟦X⟧} (hφ : PowerSeries.constantCoeff φ = 0) (hφ₀ : φ ≠ 0)
@@ -247,8 +278,8 @@ theorem continuousAlgHomOfSubstAlgHom_toAlgHom (ρ : puiseuxField K →A[K] puis
     continuousAlgHomOfSubstAlgHom ρ.toAlgHom hφ hφ₀ hρ = ρ :=
   DFunLike.ext _ _ fun _ ↦ rfl
 
-/-- Under any lift `ρ` of `LaurentSeries.substAlgHom hφ hφ₀`, the image of `t` has rational order
-`φ.order.toNat`. -/
+/-- Under any lift {lean}`ρ` of {lean}`LaurentSeries.substAlgHom hφ hφ₀`, the image of $`t` has
+rational order {lean}`φ.order.toNat`. -/
 theorem order_single_one_of_apply_algebraMap_substAlgHom {ρ : puiseuxField K →+* puiseuxField K}
     {φ : K⟦X⟧} (hφ : PowerSeries.constantCoeff φ = 0) (hφ₀ : φ ≠ 0)
     (hρ : ∀ f, ρ (algebraMap K⸨X⸩ (puiseuxField K) f) =
@@ -258,8 +289,8 @@ theorem order_single_one_of_apply_algebraMap_substAlgHom {ρ : puiseuxField K �
     coe_algebraMap_laurentSeries, order_ramifiedEmbedding, PowerSeries.order_coe, PNat.one_coe,
     Nat.cast_one, div_one, Int.cast_natCast]
 
-/-- Any lift `ρ` of `LaurentSeries.substAlgHom hφ hφ₀` multiplies the rational order of every
-Puiseux series by `φ.order.toNat`. -/
+/-- Any lift {lean}`ρ` of {lean}`LaurentSeries.substAlgHom hφ hφ₀` multiplies the rational order of
+every Puiseux series by {lean}`φ.order.toNat`. -/
 theorem order_of_apply_algebraMap_substAlgHom {ρ : puiseuxField K →+* puiseuxField K}
     {φ : K⟦X⟧} (hφ : PowerSeries.constantCoeff φ = 0) (hφ₀ : φ ≠ 0)
     (hρ : ∀ f, ρ (algebraMap K⸨X⸩ (puiseuxField K) f) =
@@ -271,8 +302,8 @@ theorem order_of_apply_algebraMap_substAlgHom {ρ : puiseuxField K →+* puiseux
   rw [order_map_eq_mul_of_forall_addVal_nonneg ρ hpow x,
     order_single_one_of_apply_algebraMap_substAlgHom hφ hφ₀ hρ, mul_comm]
 
-/-- Any lift `ρ` of `LaurentSeries.substAlgHom hφ hφ₀` raises the Puiseux valuation to the power
-`φ.order.toNat`. -/
+/-- Any lift {lean}`ρ` of {lean}`LaurentSeries.substAlgHom hφ hφ₀` raises the Puiseux valuation to
+the power {lean}`φ.order.toNat`. -/
 theorem valuation_of_apply_algebraMap_substAlgHom {ρ : puiseuxField K →+* puiseuxField K}
     {φ : K⟦X⟧} (hφ : PowerSeries.constantCoeff φ = 0) (hφ₀ : φ ≠ 0)
     (hρ : ∀ f, ρ (algebraMap K⸨X⸩ (puiseuxField K) f) =
@@ -286,8 +317,8 @@ theorem valuation_of_apply_algebraMap_substAlgHom {ρ : puiseuxField K →+* pui
     valuation_eq_exp_neg_order (coe_ne_zero hx0), ← exp_nsmul,
     order_of_apply_algebraMap_substAlgHom hφ hφ₀ hρ x, nsmul_eq_mul, mul_neg]
 
-/-- Any lift `ρ` of `LaurentSeries.substAlgHom hφ hφ₀` multiplies the `WithTop ℚ`-valued order
-`addVal K` by `φ.order.toNat`. -/
+/-- Any lift {lean}`ρ` of {lean}`LaurentSeries.substAlgHom hφ hφ₀` multiplies the
+{lean}`WithTop ℚ`-valued order {lean}`addVal K` by {lean}`φ.order.toNat`. -/
 theorem addVal_of_apply_algebraMap_substAlgHom {ρ : puiseuxField K →+* puiseuxField K}
     {φ : K⟦X⟧} (hφ : PowerSeries.constantCoeff φ = 0) (hφ₀ : φ ≠ 0)
     (hρ : ∀ f, ρ (algebraMap K⸨X⸩ (puiseuxField K) f) =
@@ -302,8 +333,8 @@ theorem addVal_of_apply_algebraMap_substAlgHom {ρ : puiseuxField K →+* puiseu
     ← order_eq_orderTop_of_ne_zero (coe_ne_zero hx0),
     order_of_apply_algebraMap_substAlgHom hφ hφ₀ hρ x, ← WithTop.coe_nsmul, nsmul_eq_mul]
 
-/-- Bundles any `K`-algebra automorphism `ρ` of `puiseuxField K` extending
-`LaurentSeries.substAlgEquiv φ` as a bicontinuous `K`-algebra automorphism. -/
+/-- Bundles any {lean}`K`-algebra automorphism {lean}`ρ` of {lean}`puiseuxField K` extending
+{lean}`LaurentSeries.substAlgEquiv φ` as a bicontinuous {lean}`K`-algebra automorphism. -/
 noncomputable def continuousAlgEquivOfSubstAlgEquiv (ρ : puiseuxField K ≃ₐ[K] puiseuxField K)
     (φ : FormalCoordinate K)
     (hρ : ∀ f, ρ (algebraMap K⸨X⸩ (puiseuxField K) f) =
@@ -317,7 +348,8 @@ noncomputable def continuousAlgEquivOfSubstAlgEquiv (ρ : puiseuxField K ≃ₐ[
     ((ρ.toRingEquiv.toEquiv.isHomeomorph_iff).mp
       (isHomeomorph_of_apply_algebraMap_substAlgEquiv (ρ := ρ.toRingEquiv) φ hρ)).2
 
-/-- Evaluation of `continuousAlgEquivOfSubstAlgEquiv` is the underlying algebra automorphism. -/
+/-- Evaluation of {name}`continuousAlgEquivOfSubstAlgEquiv` is the underlying algebra automorphism.
+-/
 @[simp]
 theorem continuousAlgEquivOfSubstAlgEquiv_apply (ρ : puiseuxField K ≃ₐ[K] puiseuxField K)
     (φ : FormalCoordinate K)
@@ -327,7 +359,7 @@ theorem continuousAlgEquivOfSubstAlgEquiv_apply (ρ : puiseuxField K ≃ₐ[K] p
     continuousAlgEquivOfSubstAlgEquiv ρ φ hρ x = ρ x :=
   (rfl)
 
-/-- Inverse evaluation of `continuousAlgEquivOfSubstAlgEquiv` is `ρ.symm`. -/
+/-- Inverse evaluation of {name}`continuousAlgEquivOfSubstAlgEquiv` is {lean}`ρ.symm`. -/
 @[simp]
 theorem continuousAlgEquivOfSubstAlgEquiv_symm_apply (ρ : puiseuxField K ≃ₐ[K] puiseuxField K)
     (φ : FormalCoordinate K)
@@ -337,7 +369,7 @@ theorem continuousAlgEquivOfSubstAlgEquiv_symm_apply (ρ : puiseuxField K ≃ₐ
     (continuousAlgEquivOfSubstAlgEquiv ρ φ hρ).symm x = ρ.symm x :=
   (rfl)
 
-/-- Forgetting bicontinuity of `continuousAlgEquivOfSubstAlgEquiv` recovers `ρ`. -/
+/-- Forgetting bicontinuity of {name}`continuousAlgEquivOfSubstAlgEquiv` recovers {lean}`ρ`. -/
 @[simp]
 theorem toAlgEquiv_continuousAlgEquivOfSubstAlgEquiv (ρ : puiseuxField K ≃ₐ[K] puiseuxField K)
     (φ : FormalCoordinate K)
@@ -355,8 +387,8 @@ theorem continuousAlgEquivOfSubstAlgEquiv_toAlgEquiv (ρ : puiseuxField K ≃A[K
     continuousAlgEquivOfSubstAlgEquiv ρ.toAlgEquiv φ hρ = ρ :=
   DFunLike.ext _ _ fun _ ↦ rfl
 
-/-- Viewing `continuousAlgEquivOfSubstAlgEquiv` as a continuous algebra endomorphism agrees with
-`continuousAlgHomOfSubstAlgHom`. -/
+/-- Viewing {name}`continuousAlgEquivOfSubstAlgEquiv` as a continuous algebra endomorphism agrees
+with {name}`continuousAlgHomOfSubstAlgHom`. -/
 @[simp]
 theorem toContinuousAlgHom_continuousAlgEquivOfSubstAlgEquiv
     (ρ : puiseuxField K ≃ₐ[K] puiseuxField K) (φ : FormalCoordinate K)
@@ -368,7 +400,8 @@ theorem toContinuousAlgHom_continuousAlgEquivOfSubstAlgEquiv
         (by simpa only [AlgEquiv.coe_toAlgHom, LaurentSeries.coe_substAlgEquiv] using hρ) :=
   DFunLike.ext _ _ fun _ ↦ rfl
 
-/-- Any lift of a formal-coordinate substitution preserves rational orders on `puiseuxField K`. -/
+/-- Any lift of a formal-coordinate substitution preserves rational orders on
+{lean}`puiseuxField K`. -/
 theorem order_of_apply_algebraMap_substAlgEquiv {ρ : puiseuxField K →+* puiseuxField K}
     (φ : FormalCoordinate K)
     (hρ : ∀ f, ρ (algebraMap K⸨X⸩ (puiseuxField K) f) =
@@ -379,7 +412,8 @@ theorem order_of_apply_algebraMap_substAlgEquiv {ρ : puiseuxField K →+* puise
     order_of_apply_algebraMap_substAlgHom φ.constantCoeff_toPowerSeries
       φ.toPowerSeries_ne_zero (by simpa only [LaurentSeries.coe_substAlgEquiv] using hρ) x
 
-/-- Any lift of a formal-coordinate substitution preserves the valuation of `puiseuxField K`. -/
+/-- Any lift of a formal-coordinate substitution preserves the valuation of {lean}`puiseuxField K`.
+-/
 theorem valuation_of_apply_algebraMap_substAlgEquiv {ρ : puiseuxField K →+* puiseuxField K}
     (φ : FormalCoordinate K)
     (hρ : ∀ f, ρ (algebraMap K⸨X⸩ (puiseuxField K) f) =
@@ -390,8 +424,8 @@ theorem valuation_of_apply_algebraMap_substAlgEquiv {ρ : puiseuxField K →+* p
     valuation_of_apply_algebraMap_substAlgHom φ.constantCoeff_toPowerSeries
       φ.toPowerSeries_ne_zero (by simpa only [LaurentSeries.coe_substAlgEquiv] using hρ) x
 
-/-- Any lift of a formal-coordinate substitution preserves the `WithTop ℚ`-valued order
-`addVal K`. -/
+/-- Any lift of a formal-coordinate substitution preserves the {lean}`WithTop ℚ`-valued order
+{lean}`addVal K`. -/
 theorem addVal_of_apply_algebraMap_substAlgEquiv {ρ : puiseuxField K →+* puiseuxField K}
     (φ : FormalCoordinate K)
     (hρ : ∀ f, ρ (algebraMap K⸨X⸩ (puiseuxField K) f) =
@@ -408,8 +442,8 @@ end SubstLift
 
 section Existence
 
-/-- Assembles a compatible family of level-`n` substitution maps into a cocone over
-`levelDiagram K`. -/
+/-- Assembles a compatible family of level-$`n` substitution maps into a cocone over
+{lean}`levelDiagram K`. -/
 private noncomputable def substCocone (leg : ℕ+ → (K⸨X⸩ →ₐ[K] puiseuxField K))
     (hleg_compat : ∀ {n m : ℕ+}, n ∣ m →
       (leg m).comp (_root_.LaurentSeries.expand K (m.divExact n)) = leg n) :
@@ -425,10 +459,10 @@ private noncomputable def substCocone (leg : ℕ+ → (K⸨X⸩ →ₐ[K] puiseu
         rw [RamificationIndex.transitionDegree_def]
         exact hleg_compat f.le }
 
-/-- **Existence of continuous substitution endomorphisms**: over a field `K` with
-`[IsRootableBy Kˣ ℕ]` (in arbitrary characteristic), every nonzero power series `φ` with
-`constantCoeff φ = 0` lifts to a continuous `K`-algebra endomorphism of `puiseuxField K` extending
-`LaurentSeries.substAlgHom`. -/
+/-- *Existence of continuous substitution endomorphisms*: over a field {lean}`K` with
+{lean}`[IsRootableBy Kˣ ℕ]` (in arbitrary characteristic), every nonzero power series {lean}`φ` with
+$`\operatorname{constantCoeff}(\varphi) = 0` lifts to a continuous {lean}`K`-algebra endomorphism of
+{lean}`puiseuxField K` extending {name}`LaurentSeries.substAlgHom`. -/
 theorem exists_continuousAlgHom_apply_algebraMap_substAlgHom [IsRootableBy Kˣ ℕ]
     {φ : K⟦X⟧} (hφ : PowerSeries.constantCoeff φ = 0) (hφ₀ : φ ≠ 0) :
     ∃ ρ : puiseuxField K →A[K] puiseuxField K,
@@ -475,10 +509,10 @@ theorem exists_continuousAlgHom_apply_algebraMap_substAlgHom [IsRootableBy Kˣ �
     rw [hsubst]
   exact ⟨continuousAlgHomOfSubstAlgHom ρ₀ hφ hφ₀ hρ₀, hρ₀⟩
 
-/-- **Existence of bicontinuous coordinate automorphisms**: over a field `K` with
-`[IsRootableBy Kˣ ℕ]` (in arbitrary characteristic), every formal coordinate `φ` lifts to a
-bicontinuous `K`-algebra automorphism of `puiseuxField K` extending
-`LaurentSeries.substAlgEquiv φ`. -/
+/-- *Existence of bicontinuous coordinate automorphisms*: over a field {lean}`K` with
+{lean}`[IsRootableBy Kˣ ℕ]` (in arbitrary characteristic), every formal coordinate {lean}`φ` lifts
+to a bicontinuous {lean}`K`-algebra automorphism of {lean}`puiseuxField K` extending
+{lean}`LaurentSeries.substAlgEquiv φ`. -/
 theorem exists_continuousAlgEquiv_apply_algebraMap_substAlgEquiv [IsRootableBy Kˣ ℕ]
     (φ : FormalCoordinate K) :
     ∃ ρ : puiseuxField K ≃A[K] puiseuxField K,

@@ -9,17 +9,21 @@ public import Mathlib.RingTheory.FinitePresentation
 public import Mathlib.RingTheory.Ideal.Height
 public import TauCeti.RingTheory.Ideal.GoingDown
 import Mathlib.RingTheory.Spectrum.Prime.Chevalley
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Heights near the image of a going-down map
 
-Going down does not lower heights: `ht (P ∩ A) ≤ ht P` for every ideal `P` of `B`
-(`Ideal.height_under_le_height_of_hasGoingDown`, in `TauCeti.RingTheory.Ideal.GoingDown`). Now let
-`B` be a finitely presented `A`-algebra satisfying going down, for instance a flat one.
-Chevalley's theorem makes the image of `Spec B → Spec A` constructible, and going down makes it
-stable under generalization, so it is open. Hence every prime of `A` under a prime of `B` has a
-basic open neighbourhood on which all heights are at most `dim B`
-(`Ideal.exists_notMem_forall_height_le_ringKrullDim_of_hasGoingDown`).
+Going down does not lower heights: $`ht (P \cap A) \le ht P` for every ideal $`P` of $`B`
+({name}`Ideal.height_under_le_height_of_hasGoingDown`, in
+{module}`TauCeti.RingTheory.Ideal.GoingDown`). Now let $`B` be a finitely presented $`A`-algebra
+satisfying going down, for instance a flat one. Chevalley's theorem makes the image of
+$`\operatorname{Spec} B \to \operatorname{Spec} A` constructible, and going down makes it stable
+under generalization, so it is open. Hence every prime of $`A` under a prime of $`B` has a basic
+open neighbourhood on which all heights are at most $`\dim B`
+({forward}`Ideal.exists_notMem_forall_height_le_ringKrullDim_of_hasGoingDown`).
 -/
 
 public section
@@ -28,9 +32,10 @@ namespace Ideal
 
 variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
 
-/-- Near a prime of `A` under a prime `Q` of a finitely presented `A`-algebra `B` which satisfies
-going down, every prime of `A` has height at most `dim B`: the image of `Spec B → Spec A` is an
-open neighbourhood of `Q ∩ A`, and going down does not lower heights. -/
+/-- Near a prime of {lean}`A` under a prime {lean}`Q` of a finitely presented {lean}`A`-algebra
+{lean}`B` which satisfies going down, every prime of {lean}`A` has height at most $`\dim B`: the
+image of $`\operatorname{Spec} B \to \operatorname{Spec} A` is an open neighbourhood of $`Q \cap A`,
+and going down does not lower heights. -/
 theorem exists_notMem_forall_height_le_ringKrullDim_of_hasGoingDown [Algebra.HasGoingDown A B]
     [Algebra.FinitePresentation A B] (Q : Ideal B) [Q.IsPrime] :
     ∃ a ∉ Q.comap (algebraMap A B), ∀ p : Ideal A, p.IsPrime → a ∉ p →

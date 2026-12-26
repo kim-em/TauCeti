@@ -13,70 +13,113 @@ public import TauCeti.RingTheory.LaurentSeries.KaehlerDifferential.Residue
 import TauCeti.LinearAlgebra.Trace.RestrictScalars
 import TauCeti.RingTheory.Derivation.Determinant
 import TauCeti.RingTheory.LaurentSeries.LogDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential traces and residues on formally étale Laurent extensions
 
-Write `F = K⸨X⸩` and `Ω = TauCeti.ContinuousKaehlerDifferential K`.
+Write $`F = K(\!(X)\!)` and $`\Omega` $`=` {name}`TauCeti.ContinuousKaehlerDifferential` $`K`.
 
-For any `F`-algebra `L`, the scalar-extension trace `traceBaseChange L : L ⊗[F] Ω →ₗ[F] Ω` applies
-`Algebra.trace F L` to the first tensor factor, sending `x ⊗ ω` to `Tr_{L/F}(x) ω`, and
-`residueBaseChange L` takes the residue of that trace.
+For any $`F`-algebra $`L`, the scalar-extension trace
+{forward (full := TauCeti.ContinuousKaehlerDifferential.traceBaseChange)}`traceBaseChange` $`L`, an
+$`F`-linear map $`L \otimes_{F} \Omega \to \Omega`, applies {name}`Algebra.trace` $`F` $`L` to the
+first tensor factor, sending $`x \otimes \omega` to
+$`\operatorname{Tr}_{L/F}(x) \omega`, and
+{forward (full := TauCeti.ContinuousKaehlerDifferential.residueBaseChange)}`residueBaseChange` $`L`
+takes the residue of that trace.
 
-When `L` is a formally étale `F`-algebra (for instance a finite separable field extension of `F`),
-`Extension.ContinuousKaehlerDifferential K L` (`Ω¹_cont(L/K)`) is canonically isomorphic to
-`L ⊗[F] Ω` via `Extension.ContinuousKaehlerDifferential.tensorEquiv`. Transporting `traceBaseChange`
-and `residueBaseChange` along this equivalence defines the intrinsic `F`-linear differential trace
-`Extension.ContinuousKaehlerDifferential.trace K L : Ω¹_cont(L/K) →ₗ[F] Ω` and the `K`-linear
-residue `Extension.ContinuousKaehlerDifferential.residue K L : Ω¹_cont(L/K) →ₗ[K] K`. In a tower
-`F → M → L` of formally étale `F`-algebras, `traceTower K M L : Ω¹_cont(L/K) →ₗ[M] Ω¹_cont(M/K)`
-defines the relative `M`-linear differential trace.
+When $`L` is a formally étale $`F`-algebra (for instance a finite separable field extension of
+$`F`),
+{name (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential)}`Extension.ContinuousKaehlerDifferential`
+$`K` $`L` ($`\Omega^1_{\mathrm{cont}}(L/K)`) is canonically isomorphic to $`L \otimes_{F} \Omega`
+via
+{name (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.tensorEquiv)}`Extension.ContinuousKaehlerDifferential.tensorEquiv`.
+Transporting
+{forward (full := TauCeti.ContinuousKaehlerDifferential.traceBaseChange)}`traceBaseChange` and
+{forward (full := TauCeti.ContinuousKaehlerDifferential.residueBaseChange)}`residueBaseChange` along
+this equivalence defines the intrinsic $`F`-linear differential trace
+{forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.trace)}`Extension.ContinuousKaehlerDifferential.trace`
+$`K` $`L` $`: \Omega^1_{\mathrm{cont}}(L/K) \to \Omega` and the $`K`-linear residue
+{forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.residue)}`Extension.ContinuousKaehlerDifferential.residue`
+$`K` $`L` $`: \Omega^1_{\mathrm{cont}}(L/K) \to K`. In a tower $`F \to M \to L` of formally étale
+$`F`-algebras,
+{forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.traceTower)}`traceTower`
+$`K` $`M` $`L` $`: \Omega^1_{\mathrm{cont}}(L/K) \to \Omega^1_{\mathrm{cont}}(M/K)` defines the
+relative $`M`-linear differential trace.
 
 This intrinsic trace and residue satisfy Tate's identities in every characteristic:
 
-* `trace_mk`: when `L` is finite over `F`, `trace K L` is induced on algebraic Kähler differentials
-  `Ω[L⁄K]` by the Kunz-Lipman trace `Derivation.traceLin (KaehlerDifferential.D K F)`.
-* `trace_D` and `traceTower_D`: `Tr_{L/F}(d x) = d(Tr_{L/F} x)` and
-  `Tr_{L/M}(d x) = d(Tr_{L/M} x)`.
-* `trace_traceTower` and `residue_traceTower`: transitivity in towers `F → M → L` of formally étale
-  extensions with `L` free over `M`.
-* `residue_D` and `residue_smul_D`: exact forms `d x` have residue zero, and `Res_L(x d y) =
-  -Res_L(y d x)`.
-* `residue_units_inv_smul_D` and `residue_inv_smul_D`: logarithmic differentials satisfy
-  `Res_L(u⁻¹ d u) = ord_F(N_{L/F}(u))`.
-* `continuous_trace`: when `L` carries the `F`-module topology, `trace K L` is continuous.
+* {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.trace_mk)}`trace_mk`:
+  when $`L` is finite over $`F`, {tactic}`trace K L` is induced on algebraic Kähler differentials
+  $`\Omega[L/K]` by the Kunz-Lipman trace {name}`Derivation.traceLin` applied to
+  {name}`KaehlerDifferential.D` $`K` $`F`.
+* {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.trace_D)}`trace_D`
+  and
+  {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.traceTower_D)}`traceTower_D`:
+  $`\operatorname{Tr}_{L/F}(d x) = d(\operatorname{Tr}_{L/F} x)` and
+  $`\operatorname{Tr}_{L/M}(d x) = d(\operatorname{Tr}_{L/M} x)`.
+* {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.trace_traceTower)}`trace_traceTower`
+  and
+  {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.residue_traceTower)}`residue_traceTower`:
+  transitivity in towers $`F \to M \to L` of formally étale extensions with $`L` free over $`M`.
+* {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.residue_D)}`residue_D`
+  and
+  {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.residue_smul_D)}`residue_smul_D`:
+  exact forms $`d x` have residue zero, and
+  $`\operatorname{Res}_L(x\, d y) = -\operatorname{Res}_L(y\, d x)`.
+* {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.residue_units_inv_smul_D)}`residue_units_inv_smul_D`
+  and
+  {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.residue_inv_smul_D)}`residue_inv_smul_D`:
+  logarithmic differentials satisfy
+  $`\operatorname{Res}_L(u^{-1} d u) = \operatorname{ord}_F(N_{L/F}(u))`.
+* {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.continuous_trace)}`continuous_trace`:
+  when $`L` carries the $`F`-module topology, {tactic}`trace K L` is continuous.
 
 ## Main definitions
 
-* `TauCeti.ContinuousKaehlerDifferential.traceBaseChange L`: the differential trace
-  `L ⊗[F] Ω →ₗ[F] Ω` on scalar-extended forms.
-* `TauCeti.ContinuousKaehlerDifferential.residueBaseChange L`: the residue on scalar-extended forms.
-* `Extension.ContinuousKaehlerDifferential.trace K L`: the intrinsic differential trace
-  `Ω¹_cont(L/K) →ₗ[F] Ω`.
-* `Extension.ContinuousKaehlerDifferential.residue K L`: the intrinsic `K`-linear residue
-  `Ω¹_cont(L/K) →ₗ[K] K`.
-* `Extension.ContinuousKaehlerDifferential.traceTower K M L`: the `M`-linear relative differential
-  trace `Ω¹_cont(L/K) →ₗ[M] Ω¹_cont(M/K)` in a tower `F → M → L`.
+* {forward}`TauCeti.ContinuousKaehlerDifferential.traceBaseChange` $`L`: the differential trace
+  (an $`F`-linear map from $`L \otimes_{F} \Omega` to $`\Omega`) on scalar-extended forms.
+* {forward}`TauCeti.ContinuousKaehlerDifferential.residueBaseChange` $`L`: the residue on
+  scalar-extended forms.
+* {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.trace)}`Extension.ContinuousKaehlerDifferential.trace`
+  $`K` $`L`: the intrinsic differential trace (an $`F`-linear map from
+  $`\Omega^1_{\mathrm{cont}}(L/K)` to $`\Omega`).
+* {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.residue)}`Extension.ContinuousKaehlerDifferential.residue`
+  $`K` $`L`: the intrinsic $`K`-linear residue (a $`K`-linear map from
+  $`\Omega^1_{\mathrm{cont}}(L/K)` to $`K`).
+* {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.traceTower)}`Extension.ContinuousKaehlerDifferential.traceTower`
+  $`K` $`M` $`L`: the $`M`-linear relative differential trace (an $`M`-linear map from
+  $`\Omega^1_{\mathrm{cont}}(L/K)` to $`\Omega^1_{\mathrm{cont}}(M/K)`) in a tower $`F \to M \to L`.
 
 ## Main results
 
-* `TauCeti.LaurentSeries.Extension.derivative_trace` and `derivative_norm_units`: compatibility of
-  `d/dt` with `Algebra.trace` and `Algebra.norm`.
-* `Extension.ContinuousKaehlerDifferential.trace_mk`: compatibility with the Kunz-Lipman trace.
-* `Extension.ContinuousKaehlerDifferential.trace_D` and `traceTower_D`: differential traces commute
-  with `d`.
-* `Extension.ContinuousKaehlerDifferential.trace_traceTower` and `residue_traceTower`: tower
-  transitivity of traces and residues.
-* `Extension.ContinuousKaehlerDifferential.residue_D` and `residue_units_inv_smul_D`: Tate's `(R3)`
-  and `(R4)` identities.
+* {forward}`TauCeti.LaurentSeries.Extension.derivative_trace` and
+  {forward (full := TauCeti.LaurentSeries.Extension.derivative_norm_units)}`derivative_norm_units`:
+  compatibility of $`d/dt` with {name}`Algebra.trace` and {name}`Algebra.norm`.
+* {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.trace_mk)}`Extension.ContinuousKaehlerDifferential.trace_mk`:
+  compatibility with the Kunz-Lipman trace.
+* {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.trace_D)}`Extension.ContinuousKaehlerDifferential.trace_D`
+  and
+  {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.traceTower_D)}`traceTower_D`:
+  differential traces commute with $`d`.
+* {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.trace_traceTower)}`Extension.ContinuousKaehlerDifferential.trace_traceTower`
+  and
+  {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.residue_traceTower)}`residue_traceTower`:
+  tower transitivity of traces and residues.
+* {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.residue_D)}`Extension.ContinuousKaehlerDifferential.residue_D`
+  and
+  {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.residue_units_inv_smul_D)}`residue_units_inv_smul_D`:
+  Tate's $`(R_3)` and $`(R_4)` identities.
 
 ## References
 
-* J. Tate, *Residues of differentials on curves*, Ann. Sci. ÉNS 1 (1968), Theorem 1, for the
-  construction of residues via differential traces and properties `(R1)`, `(R3)`, and `(R4)`.
-* E. Kunz, *Kähler Differentials*, Vieweg, 1986, §16, for the algebraic differential trace on
+* J. Tate, _Residues of differentials on curves_, Ann. Sci. ÉNS 1 (1968), Theorem 1, for the
+  construction of residues via differential traces and properties $`(R_1)`, $`(R_3)`, and $`(R_4)`.
+* E. Kunz, _Kähler Differentials_, Vieweg, 1986, §16, for the algebraic differential trace on
   finite locally free extensions.
-* J. Lipman, *Dualizing sheaves, differentials and residues on algebraic varieties*, Astérisque 117,
+* J. Lipman, _Dualizing sheaves, differentials and residues on algebraic varieties_, Astérisque 117,
   1984, §I.4, for the Kunz-Lipman trace of Kähler differentials.
 -/
 
@@ -89,9 +132,9 @@ namespace TauCeti.ContinuousKaehlerDifferential
 
 variable {K : Type*} [Field K] (L : Type*) [CommRing L] [Algebra K⸨X⸩ L]
 
-/-- The differential trace on scalar-extended continuous forms: apply the algebra trace
-on the first tensor factor, so that `x ⊗ ω` maps to `Tr(x) ω`. As with `Algebra.trace`,
-this is zero for infinite-dimensional extensions. -/
+/-- The differential trace on scalar-extended continuous forms: apply the algebra trace on the first
+tensor factor, so that $`x \otimes \omega` maps to $`\operatorname{Tr}(x) \omega`. As with
+{name}`Algebra.trace`, this is zero for infinite-dimensional extensions. -/
 noncomputable def traceBaseChange :
     L ⊗[K⸨X⸩] ContinuousKaehlerDifferential K →ₗ[K⸨X⸩] ContinuousKaehlerDifferential K :=
   (TensorProduct.lid K⸨X⸩ _).toLinearMap ∘ₗ (Algebra.trace K⸨X⸩ L).rTensor _
@@ -120,8 +163,8 @@ theorem residueBaseChange_apply (η : L ⊗[K⸨X⸩] ContinuousKaehlerDifferent
     residueBaseChange L η = residue K (traceBaseChange L η) :=
   (rfl)
 
-/-- On a pure tensor `x ⊗ f dt`, the residue is the coefficient of `t⁻¹` in
-`Tr(x) f`, equivalently in `Tr(x f)`. -/
+/-- On a pure tensor $`x \otimes f dt`, the residue is the coefficient of $`t^{-1}` in
+$`\operatorname{Tr}(x) f`, equivalently in $`\operatorname{Tr}(x f)`. -/
 @[simp]
 theorem residueBaseChange_tmul (x : L) (ω : ContinuousKaehlerDifferential K) :
     residueBaseChange L (x ⊗ₜ ω) =
@@ -143,13 +186,16 @@ section TraceAndNorm
 variable {K L : Type*} [Field K] [CommRing L] [Algebra K⸨X⸩ L] [Algebra K L]
   [IsScalarTower K K⸨X⸩ L] [Algebra.FormallyEtale K⸨X⸩ L]
 
-/-- The formal derivative of `K⸨X⸩` commutes with `Algebra.trace K⸨X⸩ L` via `derivation K L`. -/
+/-- The formal derivative of {lean}`K⸨X⸩` commutes with {lean}`Algebra.trace K⸨X⸩ L` via
+{lean}`derivation K L`. -/
 theorem derivative_trace (x : L) :
     _root_.LaurentSeries.derivative K (Algebra.trace K⸨X⸩ L x) =
       Algebra.trace K⸨X⸩ L (derivation K L x) := by
   simpa using (laurentSeriesAlgebraDerivation K).map_trace (derivation K L) (by simp) x
 
-/-- Logarithmic derivative of `Algebra.norm K⸨X⸩` on units of a formally étale `K⸨X⸩`-algebra. -/
+/-- Logarithmic derivative of {lean}`(Algebra.norm K⸨X⸩ : L →* K⸨X⸩)` on units of a formally étale
+{lean}`K⸨X⸩`-algebra.
+-/
 theorem derivative_norm_units (u : Lˣ) :
     _root_.LaurentSeries.derivative K (Algebra.norm K⸨X⸩ (u : L)) =
       Algebra.norm K⸨X⸩ (u : L) * Algebra.trace K⸨X⸩ L (↑u⁻¹ * derivation K L u) := by
@@ -166,9 +212,12 @@ section TraceAndResidue
 variable (K L : Type*) [Field K] [CommRing L] [Algebra K⸨X⸩ L] [Algebra K L]
   [IsScalarTower K K⸨X⸩ L] [Algebra.FormallyEtale K⸨X⸩ L]
 
-/-- **The differential trace** `Tr_{L/F} : Ω¹_cont(L/K) → Ω¹_cont(F/K)` of a formally étale
-`K⸨X⸩`-algebra `L`: it transports `traceBaseChange L` along `L ⊗_F Ω¹_cont(F/K) ≃ Ω¹_cont(L/K)`,
-sending `x dt` to `Tr_{L/F}(x) dt`. -/
+/-- *The differential trace*
+$`\operatorname{Tr}_{L/F} : \Omega^1_{\mathrm{cont}}(L/K) \to \Omega^1_{\mathrm{cont}}(F/K)` of a
+formally étale {lean}`K⸨X⸩`-algebra {lean}`L`: it transports
+{name}`TauCeti.ContinuousKaehlerDifferential.traceBaseChange` $`L` along
+$`L \otimes_F \Omega^1_{\mathrm{cont}}(F/K) \simeq \Omega^1_{\mathrm{cont}}(L/K)`, sending $`x\, dt`
+to $`\operatorname{Tr}_{L/F}(x) dt`. -/
 noncomputable def trace :
     ContinuousKaehlerDifferential K L →ₗ[K⸨X⸩] TauCeti.ContinuousKaehlerDifferential K :=
   TauCeti.ContinuousKaehlerDifferential.traceBaseChange L ∘ₗ
@@ -188,15 +237,15 @@ theorem trace_smul_map (x : L) (ω : TauCeti.ContinuousKaehlerDifferential K) :
   rw [← tensorEquiv_tmul, trace_tensorEquiv,
     TauCeti.ContinuousKaehlerDifferential.traceBaseChange_tmul]
 
-/-- Tracing a pulled-back continuous one-form multiplies it by `finrank K⸨X⸩ L`. -/
+/-- Tracing a pulled-back continuous one-form multiplies it by {lean}`Module.finrank K⸨X⸩ L`. -/
 @[simp]
 theorem trace_map (ω : TauCeti.ContinuousKaehlerDifferential K) :
     trace K L (map K L ω) = Module.finrank K⸨X⸩ L • ω := by
   rw [← one_smul L (map K L ω), ← tensorEquiv_tmul, trace_tensorEquiv,
     TauCeti.ContinuousKaehlerDifferential.traceBaseChange_one_tmul]
 
-/-- In coordinates in `dt`, the differential trace applies `Algebra.trace K⸨X⸩ L` to the
-coefficient `equivSelf K L ω`. -/
+/-- In coordinates in $`dt`, the differential trace applies {lean}`Algebra.trace K⸨X⸩ L` to the
+coefficient {lean}`equivSelf K L ω`. -/
 @[simp]
 theorem equivLaurentSeries_trace (ω : ContinuousKaehlerDifferential K L) :
     TauCeti.ContinuousKaehlerDifferential.equivLaurentSeries K (trace K L ω) =
@@ -204,7 +253,7 @@ theorem equivLaurentSeries_trace (ω : ContinuousKaehlerDifferential K L) :
   conv_lhs => rw [← equivSelf_smul_D_algebraMap_single_one ω, ← map_D, trace_smul_map]
   simp
 
-/-- Isomorphisms of formally étale `K⸨X⸩`-algebras preserve the differential trace. -/
+/-- Isomorphisms of formally étale {lean}`K⸨X⸩`-algebras preserve the differential trace. -/
 @[simp]
 theorem trace_mapAlgHom_algEquiv {L' : Type*} [CommRing L'] [Algebra K⸨X⸩ L'] [Algebra K L']
     [IsScalarTower K K⸨X⸩ L'] [Algebra.FormallyEtale K⸨X⸩ L'] (e : L ≃ₐ[K⸨X⸩] L')
@@ -214,9 +263,9 @@ theorem trace_mapAlgHom_algEquiv {L' : Type*} [CommRing L'] [Algebra K⸨X⸩ L'
   rw [equivLaurentSeries_trace, equivLaurentSeries_trace, equivSelf_mapAlgHom,
     AlgEquiv.coe_toAlgHom, Algebra.trace_eq_of_algEquiv]
 
-/-- **Compatibility with the Kunz-Lipman algebraic trace.** On a finite formally étale
-`K⸨X⸩`-algebra `L`, the continuous differential trace of `mk K L ω` is the projection of
-`Derivation.traceLin (KaehlerDifferential.D K K⸨X⸩) ω`. -/
+/-- *Compatibility with the Kunz-Lipman algebraic trace.* On a finite formally étale
+{lean}`K⸨X⸩`-algebra {lean}`L`, the continuous differential trace of {lean}`mk K L ω` is the
+projection of {lean}`Derivation.traceLin (KaehlerDifferential.D K K⸨X⸩) ω`. -/
 theorem trace_mk [Module.Finite K⸨X⸩ L] (ω : Ω[L⁄K]) :
     trace K L (mk K L ω) =
       TauCeti.ContinuousKaehlerDifferential.mk K
@@ -231,8 +280,8 @@ theorem trace_mk [Module.Finite K⸨X⸩ L] (ω : Ω[L⁄K]) :
   | add x y hx hy =>
     rw [map_add, map_add, map_add, map_add, map_add, hx, hy]
 
-/-- **`Tr_{L/F}(d x) = d(Tr_{L/F} x)`.** On a formally étale `K⸨X⸩`-algebra, the differential trace
-commutes with the universal continuous derivation. -/
+/-- *$`\operatorname{Tr}_{L/F}(d x) = d(\operatorname{Tr}_{L/F} x)`.* On a formally étale
+{lean}`K⸨X⸩`-algebra, the differential trace commutes with the universal continuous derivation. -/
 @[simp]
 theorem trace_D (x : L) :
     trace K L (D K L x) =
@@ -242,7 +291,8 @@ theorem trace_D (x : L) :
     TauCeti.ContinuousKaehlerDifferential.equivLaurentSeries_D, derivative_trace]
 
 variable (K L) in
-/-- When `L` carries the `K⸨X⸩`-module topology, the differential trace is continuous. -/
+/-- When {lean}`L` carries the {lean}`K⸨X⸩`-module topology, the differential trace is continuous.
+-/
 @[fun_prop]
 theorem continuous_trace [TopologicalSpace L] [IsModuleTopology K⸨X⸩ L] :
     Continuous (trace K L) := by
@@ -253,17 +303,19 @@ theorem continuous_trace [TopologicalSpace L] [IsModuleTopology K⸨X⸩ L] :
     simp [TauCeti.Algebra.trace_eq_zero_of_not_finite h]
 
 variable (K L) in
-/-- **The residue** `Res_L : Ω¹_cont(L/K) →ₗ[K] K` on continuous one-forms of a formally étale
-`K⸨X⸩`-algebra `L`, defined as the residue `Res_F(Tr_{L/F} ω)` of the differential trace. -/
+/-- *The residue* $`\operatorname{Res}_L`, a $`K`-linear map from $`\Omega^1_{\mathrm{cont}}(L/K)`
+to $`K`, on continuous one-forms of a formally étale {lean}`K⸨X⸩`-algebra {lean}`L`, defined as the
+residue $`\operatorname{Res}_F(\operatorname{Tr}_{L/F} \omega)` of the differential trace. -/
 noncomputable def residue : ContinuousKaehlerDifferential K L →ₗ[K] K :=
   (TauCeti.ContinuousKaehlerDifferential.residue K).comp ((trace K L).restrictScalars K)
 
-/-- **`Res_L(ω) = Res_F(Tr_{L/F} ω)`.** -/
+/-- *$`\operatorname{Res}_L(\omega) = \operatorname{Res}_F(\operatorname{Tr}_{L/F} \omega)`.* -/
 theorem residue_apply (ω : ContinuousKaehlerDifferential K L) :
     residue K L ω = TauCeti.ContinuousKaehlerDifferential.residue K (trace K L ω) :=
   (rfl)
 
-/-- In coordinates in `dt`, `Res_L(x dt)` is the `t⁻¹`-coefficient of `Tr_{L/F}(x)`. -/
+/-- In coordinates in $`dt`, $`\operatorname{Res}_L(x dt)` is the $`t^{-1}`-coefficient of
+$`\operatorname{Tr}_{L/F}(x)`. -/
 theorem residue_eq_coeff_neg_one_trace (ω : ContinuousKaehlerDifferential K L) :
     residue K L ω = (Algebra.trace K⸨X⸩ L (equivSelf K L ω)).coeff (-1) := by
   rw [residue_apply, TauCeti.ContinuousKaehlerDifferential.residue_apply, equivLaurentSeries_trace]
@@ -289,7 +341,7 @@ theorem residue_map (ω : TauCeti.ContinuousKaehlerDifferential K) :
       Module.finrank K⸨X⸩ L • TauCeti.ContinuousKaehlerDifferential.residue K ω := by
   rw [residue_apply, trace_map, map_nsmul]
 
-/-- Isomorphisms of formally étale `K⸨X⸩`-algebras preserve the residue. -/
+/-- Isomorphisms of formally étale {lean}`K⸨X⸩`-algebras preserve the residue. -/
 @[simp]
 theorem residue_mapAlgHom_algEquiv {L' : Type*} [CommRing L'] [Algebra K⸨X⸩ L'] [Algebra K L']
     [IsScalarTower K K⸨X⸩ L'] [Algebra.FormallyEtale K⸨X⸩ L'] (e : L ≃ₐ[K⸨X⸩] L')
@@ -297,21 +349,23 @@ theorem residue_mapAlgHom_algEquiv {L' : Type*} [CommRing L'] [Algebra K⸨X⸩ 
     residue K L' (mapAlgHom (e : L →ₐ[K⸨X⸩] L') ω) = residue K L ω := by
   rw [residue_apply, residue_apply, trace_mapAlgHom_algEquiv]
 
-/-- **Exact differentials have residue zero** (Tate `(R3)`), in every characteristic. -/
+/-- *Exact differentials have residue zero* (Tate $`(R_3)`), in every characteristic. -/
 @[simp]
 theorem residue_D (x : L) :
     residue K L (D K L x) = 0 := by
   rw [residue_apply, trace_D, TauCeti.ContinuousKaehlerDifferential.residue_D]
 
-/-- **Integration by parts for residues**: `Res_L(x d y) = -Res_L(y d x)`. -/
+/-- *Integration by parts for residues*:
+$`\operatorname{Res}_L(x d y) = -\operatorname{Res}_L(y d x)`. -/
 theorem residue_smul_D (x y : L) :
     residue K L (x • D K L y) = -residue K L (y • D K L x) := by
   have h := residue_D (K := K) (L := L) (x * y)
   rw [(D K L).leibniz, map_add] at h
   exact eq_neg_of_add_eq_zero_left h
 
-/-- **Residue of a logarithmic differential** (Tate `(R4)`): for any unit `u` of a formally étale
-`K⸨X⸩`-algebra `L`, `Res_L(u⁻¹ d u)` is the `X`-adic order of `N_{L/K⸨X⸩}(u)` in `K`. -/
+/-- *Residue of a logarithmic differential* (Tate $`(R_4)`): for any unit {lean}`u` of a formally
+étale {lean}`K⸨X⸩`-algebra {lean}`L`, $`\operatorname{Res}_L(u^{-1} d u)` is the $`X`-adic order of
+$`N_{L/K(\!(X)\!)}(u)` in {lean}`K`. -/
 theorem residue_units_inv_smul_D (u : Lˣ) :
     residue K L ((↑u⁻¹ : L) • D K L u) = ((Algebra.norm K⸨X⸩ (u : L)).order : K) := by
   have hnu : Algebra.norm K⸨X⸩ (u : L) ≠ 0 := (Units.map (Algebra.norm K⸨X⸩) u).ne_zero
@@ -322,8 +376,9 @@ theorem residue_units_inv_smul_D (u : Lˣ) :
   rw [residue_eq_coeff_neg_one_trace, LinearEquiv.map_smul, equivSelf_D, smul_eq_mul, hlog,
     _root_.LaurentSeries.coeff_neg_one_derivative_mul_inv]
 
-/-- On a formally étale field extension `F'/K⸨X⸩`, `Res_{F'}(x⁻¹ d x) = ord(N_{F'/K⸨X⸩}(x))` for
-every `x : F'` (including `x = 0`, where both sides vanish). -/
+/-- On a formally étale field extension $`F'/K(\!(X)\!)`,
+$`\operatorname{Res}_{F'}(x^{-1}\, d x) = \operatorname{ord}(N_{F'/K(\!(X)\!)}(x))` for every
+$`x : F'` (including $`x = 0`, where both sides vanish). -/
 theorem residue_inv_smul_D {F' : Type*} [Field F'] [Algebra K⸨X⸩ F'] [Algebra K F']
     [IsScalarTower K K⸨X⸩ F'] [Algebra.FormallyEtale K⸨X⸩ F'] (x : F') :
     residue K F' (x⁻¹ • D K F' x) = ((Algebra.norm K⸨X⸩ x).order : K) := by
@@ -344,8 +399,9 @@ variable (K M L : Type*) [Field K] [CommRing M] [Algebra K⸨X⸩ M] [Algebra K 
   [CommRing L] [Algebra K⸨X⸩ L] [Algebra K L] [IsScalarTower K K⸨X⸩ L]
   [Algebra M L] [Algebra.FormallyEtale K⸨X⸩ L]
 
-/-- Relative differential trace `Tr_{L/M} : Ω¹_cont(L/K) →ₗ[M] Ω¹_cont(M/K)` in a tower
-`K⸨X⸩ → M → L` of formally étale `K⸨X⸩`-algebras. -/
+/-- Relative differential trace $`\operatorname{Tr}_{L/M}`, an $`M`-linear map from
+$`\Omega^1_{\mathrm{cont}}(L/K)` to $`\Omega^1_{\mathrm{cont}}(M/K)`, in a tower
+{lean}`K⸨X⸩ → M → L` of formally étale {lean}`K⸨X⸩`-algebras. -/
 noncomputable def traceTower :
     ContinuousKaehlerDifferential K L →ₗ[M] ContinuousKaehlerDifferential K M :=
   (equivSelf K M).symm.toLinearMap ∘ₗ
@@ -361,8 +417,8 @@ theorem equivSelf_traceTower (ω : ContinuousKaehlerDifferential K L) :
 
 variable [IsScalarTower K⸨X⸩ M L]
 
-/-- On a form `x • ω` pulled back from `M` along `M → L`, the relative differential trace applies
-`Algebra.trace M L` to `x`. -/
+/-- On a form $`x \cdot \omega` pulled back from {lean}`M` along $`M \to L`, the relative
+differential trace applies {lean}`Algebra.trace M L` to {lean}`x`. -/
 @[simp]
 theorem traceTower_smul_mapAlgHom (x : L) (ω : ContinuousKaehlerDifferential K M) :
     traceTower K M L (x • mapAlgHom (IsScalarTower.toAlgHom K⸨X⸩ M L) ω) =
@@ -372,7 +428,8 @@ theorem traceTower_smul_mapAlgHom (x : L) (ω : ContinuousKaehlerDifferential K 
       smul_eq_mul, ← Algebra.smul_def, mul_comm x]
     exact mul_comm _ _
 
-/-- Tracing a form pulled back along a free step `M → L` multiplies it by `finrank M L`. -/
+/-- Tracing a form pulled back along a free step $`M \to L` multiplies it by
+$`\operatorname{finrank}(M, L)`. -/
 @[simp]
 theorem traceTower_mapAlgHom [Module.Free M L] (ω : ContinuousKaehlerDifferential K M) :
     traceTower K M L (mapAlgHom (IsScalarTower.toAlgHom K⸨X⸩ M L) ω) =
@@ -380,8 +437,9 @@ theorem traceTower_mapAlgHom [Module.Free M L] (ω : ContinuousKaehlerDifferenti
   rw [← one_smul L (mapAlgHom _ ω), traceTower_smul_mapAlgHom,
     TauCeti.Algebra.trace_one_smul]
 
-/-- **`Tr_{L/M}(d x) = d(Tr_{L/M} x)`.** In a tower `K⸨X⸩ → M → L` of formally étale
-`K⸨X⸩`-algebras, the relative differential trace commutes with `d`. -/
+/-- *$`\operatorname{Tr}_{L/M}(d x) = d(\operatorname{Tr}_{L/M} x)`.* In a tower
+{lean}`K⸨X⸩ → M → L` of formally étale {lean}`K⸨X⸩`-algebras, the relative differential trace
+commutes with $`d`. -/
 @[simp]
 theorem traceTower_D (x : L) :
     traceTower K M L (D K L x) = D K M (Algebra.trace M L x) :=
@@ -389,7 +447,8 @@ theorem traceTower_D (x : L) :
     rw [equivSelf_traceTower, equivSelf_D, equivSelf_D,
       (derivation K M).map_trace (derivation K L) (derivation_algebraMap_of_tower M)]
 
-/-- **Transitivity of the differential trace** in a tower `K⸨X⸩ → M → L` with `L` free over `M`. -/
+/-- *Transitivity of the differential trace* in a tower {lean}`K⸨X⸩ → M → L` with {lean}`L` free
+over {lean}`M`. -/
 @[simp]
 theorem trace_traceTower [Module.Free M L] (ω : ContinuousKaehlerDifferential K L) :
     trace K M (traceTower K M L ω) = trace K L ω := by
@@ -397,7 +456,8 @@ theorem trace_traceTower [Module.Free M L] (ω : ContinuousKaehlerDifferential K
   rw [equivLaurentSeries_trace, equivSelf_traceTower, equivLaurentSeries_trace,
     TauCeti.Algebra.trace_trace_of_free]
 
-/-- **Trace invariance of the residue in towers**: `Res_M(Tr_{L/M} ω) = Res_L(ω)`. -/
+/-- *Trace invariance of the residue in towers*:
+$`\operatorname{Res}_M(\operatorname{Tr}_{L/M} \omega) = \operatorname{Res}_L(\omega)`. -/
 @[simp]
 theorem residue_traceTower [Module.Free M L] (ω : ContinuousKaehlerDifferential K L) :
     residue K M (traceTower K M L ω) = residue K L ω := by

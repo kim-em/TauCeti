@@ -22,79 +22,90 @@ import TauCeti.RingTheory.Polynomial.Cyclotomic.PrimePow
 import TauCeti.RingTheory.Polynomial.Distinguished
 import TauCeti.RingTheory.PowerSeries.Weierstrass.Norm
 import TauCeti.RingTheory.RegularLocalRing.PowerSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iwasawa's growth formula
 
-Let `p` be a prime and `O` a complete discrete valuation ring of characteristic zero with finite
-residue field of cardinality `q` and absolute ramification index `e`, so that `(p) = 𝔪 ^ e`. Let
-`Λ = O⟦X⟧`, where `1 + X` plays the role of a topological generator `γ` of `Γ ≅ ℤ_p`, and write
+Let $`p` be a prime and $`O` a complete discrete valuation ring of characteristic zero with finite
+residue field of cardinality $`q` and absolute ramification index $`e`, so that
+$`(p) = \mathfrak{m}^e`. Let $`\Lambda = O[[X]]`, where $`1 + X` plays the role of a topological
+generator $`\gamma` of $`\Gamma \cong \mathbb{Z}_p`, and write
 
-```text
+```
 ξ_j = Φ_{p ^ j}(1 + X),    ω_n = (1 + X) ^ pⁿ - 1 = ξ_0 ξ_1 ⋯ ξ_n,
 ```
 
-so that `ξ_0 = X`. The *transition polynomial* `ν_{n₀,n} = ξ_{n₀} ξ_{n₀+1} ⋯ ξ_n`
-(`TauCeti.Iwasawa.growthTransition`) is `ω_n / ω_{n₀-1}`; for `n₀ = 0` it is `ω_n` itself, and for
-`n₀ ≥ 1` its constant coefficient is a power of `p`.
+so that $`\xi_0 = X`. The _transition polynomial_
+$`\nu_{n_0,n} = \xi_{n_0} \xi_{n_0+1} \cdots \xi_n` ({forward}`TauCeti.Iwasawa.growthTransition`) is
+$`\omega_n / \omega_{n_0-1}`; for $`n_0 = 0` it is $`\omega_n` itself, and for $`n_0 \ge 1` its
+constant coefficient is a power of $`p`.
 
 The main theorem is Iwasawa's formula for the orders of the quotients of a finitely generated
-`Λ`-module `M` by the transitions: if `M ⧸ ν_{n₀,n} M` is finite for all large `n`, then there is
-an integer `ν` with
+$`\Lambda`-module $`M` by the transitions: if $`M / \nu_{n_0,n} M` is finite for all large $`n`,
+then there is an integer $`\nu` with
 
-`#(M ⧸ ν_{n₀,n} M) = q ^ (μ pⁿ + e λ n + ν)`
+$`\#(M / \nu_{n_0,n} M) = q^{\mu p^n + e \lambda n + \nu}`
 
-for all large `n`, where `μ = μ(M)` and `λ = λ(M)` are the Iwasawa invariants of `M`
-(`TauCeti.Iwasawa.muInvariant`, `TauCeti.Iwasawa.lambdaInvariant`). For `n₀ = 0` these quotients
-are the coinvariants `M_{Γ_n} = M ⧸ ω_n M` of the subgroup `Γ_n = Γ ^ pⁿ`. Allowing `n₀ > 0` is
-what makes the formula apply when `F_M` shares a factor with some `ξ_j`, `j < n₀`: then
-`M ⧸ ω_n M` is infinite, while the quotients by the transitions stay finite. Over `ℤ_p`, where
-`q = p` and `e = 1`, the formula reads `#(M ⧸ ν_{n₀,n} M) = p ^ (μ pⁿ + λ n + ν)`
-(`TauCeti.Iwasawa.exists_eventually_natCard_quotSMulTop_growthTransition_eq_padicInt`).
+for all large $`n`, where $`\mu = \mu(M)` and $`\lambda = \lambda(M)` are the Iwasawa invariants of
+$`M` ({name}`TauCeti.Iwasawa.muInvariant`, {name}`TauCeti.Iwasawa.lambdaInvariant`). For $`n_0 = 0`
+these quotients are the coinvariants $`M_{\Gamma_n} = M / \omega_n M` of the subgroup
+$`\Gamma_n = \Gamma^{p^n}`. Allowing $`n_0 > 0` is what makes the formula apply when $`F_M` shares a
+factor with some $`\xi_j`, $`j < n_0`: then $`M / \omega_n M` is infinite, while the quotients by
+the transitions stay finite. Over $`\mathbb{Z}_p`, where $`q = p` and $`e = 1`, the formula reads
+$`\#(M / \nu_{n_0,n} M) = p^{\mu p^n + \lambda n + \nu}`
+({forward}`TauCeti.Iwasawa.exists_eventually_natCard_quotSMulTop_growthTransition_eq_padicInt`).
 
 The proof combines three inputs. The Euler quotient at finite level
-(`TauCeti.Iwasawa.natCard_quotSMulTop_div_natCard_torsionBy`) gives, whenever `M ⧸ ν M` is finite,
+({name}`TauCeti.Iwasawa.natCard_quotSMulTop_div_natCard_torsionBy`) gives, whenever $`M / \nu M` is
+finite,
 
-`#(M ⧸ ν M) = #M[ν] · q ^ (μ deg ν) · #(O ⧸ Res(F_M, ν))`,
+$`\#(M / \nu M) = \#M[\nu] \cdot q^{\mu \deg \nu} \cdot \#(O / \operatorname{Res}(F_M, \nu))`,
 
-with `F_M` the characteristic polynomial of `M`. The kernels `M[ν_{n₀,n}]` increase with `n`, so
-they stabilize since `M` is noetherian; they are finite, so their orders are a constant power of
-`q` (`TauCeti.natCard_eq_pow_of_length_eq`). Finally, once `n > λ e`, each further cyclotomic
-factor `ξ_{n+1}` acts on `O⟦X⟧ ⧸ (F_M)` as `p` times an automorphism
-(`Polynomial.IsDistinguishedAt.associated_norm_mk_prod_cyclotomic_prime_pow_comp_X_add_one`), so the
-resultant `Res(F_M, ν_{n₀,n})` gains a factor associated to `p ^ λ`, of index `q ^ (e λ)`, at each
-step. The degree `deg ν_{n₀,n} = pⁿ - deg ω_{n₀-1}` contributes `μ pⁿ` up to a constant.
+with $`F_M` the characteristic polynomial of $`M`. The kernels $`M[\nu_{n_0,n}]` increase with $`n`,
+so they stabilize since $`M` is noetherian; they are finite, so their orders are a constant power of
+$`q` ({name}`TauCeti.natCard_eq_pow_of_length_eq`). Finally, once $`n > \lambda e`, each further
+cyclotomic factor $`\xi_{n+1}` acts on $`O[[X]] / (F_M)` as $`p` times an automorphism
+({name}`Polynomial.IsDistinguishedAt.associated_norm_mk_prod_cyclotomic_prime_pow_comp_X_add_one`),
+so the resultant $`\operatorname{Res}(F_M, \nu_{n_0,n})` gains a factor associated to
+$`p^{\lambda}`, of index $`q^{e \lambda}`, at each step. The degree
+$`\deg \nu_{n_0,n} = p^n - \deg \omega_{n_0-1}` contributes $`\mu p^n` up to a constant.
 
-In characteristic `p` the formula is false: then `ξ_j = X ^ φ(p ^ j)`, and for `O = 𝔽_p⟦ϖ⟧` the
-module `Λ ⧸ (X - ϖ)` has `μ = 0` and `λ = 1`, but `#(M ⧸ ω_n M) = p ^ pⁿ`. The hypothesis
-`(p) = 𝔪 ^ e` with `e > 0` excludes this case, as it forces `p ≠ 0`.
+In characteristic $`p` the formula is false: then $`\xi_j = X^{\varphi}(p^j)`, and for
+$`O = \mathbb{F}_p[[\varpi]]` the module $`\Lambda / (X - \varpi)` has $`\mu = 0` and
+$`\lambda = 1`, but $`\#(M / \omega_n M) = p^{p^n}`. The hypothesis $`(p) = \mathfrak{m}^e` with
+$`e > 0` excludes this case, as it forces $`p \ne 0`.
 
 ## Main definitions
 
-* `TauCeti.Iwasawa.growthTransition p O n₀ n`: the transition polynomial `ξ_{n₀} ⋯ ξ_n`.
+* {forward}`TauCeti.Iwasawa.growthTransition` applied to $`p`, $`O`, $`n_0` and $`n`:
+  the transition polynomial $`\xi_{n_0} \cdots \xi_n`.
 
 ## Main results
 
-* `TauCeti.Iwasawa.growthTransition_self`, `TauCeti.Iwasawa.growthTransition_succ` and
-  `TauCeti.Iwasawa.monic_growthTransition`: `ν_{j,j} = ξ_j`, `ν_{n₀,n+1} = ν_{n₀,n} ξ_{n+1}`, and
-  `ν_{n₀,n}` is monic.
-* `TauCeti.Iwasawa.prod_range_mul_growthTransition`: `ω_{n₀-1} · ν_{n₀,n} = ω_n`, and
-  `TauCeti.Iwasawa.natDegree_prod_range_add_natDegree_growthTransition`: the degrees add up to
-  `pⁿ`.
-* `TauCeti.Iwasawa.isDistinguishedAt_growthTransition`: `ν_{n₀,n}` is distinguished at every
-  ideal containing `p`.
-* `TauCeti.Iwasawa.coeff_zero_growthTransition`: for `n₀ ≥ 1` the constant coefficient of
-  `ν_{n₀,n}` is `p ^ (n + 1 - n₀)`.
-* `TauCeti.Iwasawa.exists_eventually_natCard_quotSMulTop_growthTransition_eq`: Iwasawa's growth
-  formula `#(M ⧸ ν_{n₀,n} M) = q ^ (μ pⁿ + e λ n + ν)` for all large `n`.
-* `TauCeti.Iwasawa.exists_eventually_natCard_quotSMulTop_growthTransition_eq_padicInt`: the
-  case `O = ℤ_p`.
+* {forward}`TauCeti.Iwasawa.growthTransition_self`, {forward}`TauCeti.Iwasawa.growthTransition_succ`
+  and {forward}`TauCeti.Iwasawa.monic_growthTransition`: $`\nu_{j,j} = \xi_j`,
+  $`\nu_{n_0,n+1} = \nu_{n_0,n} \xi_{n+1}`, and $`\nu_{n_0,n}` is monic.
+* {forward}`TauCeti.Iwasawa.prod_range_mul_growthTransition`:
+  $`\omega_{n_0-1} \cdot \nu_{n_0,n} = \omega_n`, and
+  {forward}`TauCeti.Iwasawa.natDegree_prod_range_add_natDegree_growthTransition`: the degrees add up
+  to $`p^n`.
+* {forward}`TauCeti.Iwasawa.isDistinguishedAt_growthTransition`: $`\nu_{n_0,n}` is distinguished at
+  every ideal containing $`p`.
+* {forward}`TauCeti.Iwasawa.coeff_zero_growthTransition`: for $`n_0 \ge 1` the constant coefficient
+  of $`\nu_{n_0,n}` is $`p^{n + 1 - n_0}`.
+* {forward}`TauCeti.Iwasawa.exists_eventually_natCard_quotSMulTop_growthTransition_eq`: Iwasawa's
+  growth formula $`\#(M / \nu_{n_0,n} M) = q^{\mu p^n + e \lambda n + \nu}` for all large $`n`.
+* {forward}`TauCeti.Iwasawa.exists_eventually_natCard_quotSMulTop_growthTransition_eq_padicInt`: the
+  case $`O = \mathbb{Z}_p`.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, second edition,
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, second edition,
   Grundlehren 323, Proposition 5.3.17 and (5.3.17)–(5.3.18).
-* L. Washington, *Introduction to Cyclotomic Fields*, second edition, GTM 83, Theorem 13.13.
+* L. Washington, _Introduction to Cyclotomic Fields_, second edition, GTM 83, Theorem 13.13.
 -/
 
 public section
@@ -108,10 +119,11 @@ section Transition
 
 variable (p : ℕ) (O : Type*) [CommRing O]
 
-/-- The *transition polynomial* `ν_{n₀,n} = ξ_{n₀} ξ_{n₀+1} ⋯ ξ_n`, where `ξ_j = Φ_{p ^ j}(1 + X)`
-is the `j`-th cyclotomic factor of `ω_n = (1 + X) ^ pⁿ - 1 = ξ_0 ⋯ ξ_n`. It is the quotient
-`ω_n / ω_{n₀-1}` (`prod_range_mul_growthTransition`), equal to `ω_n` for `n₀ = 0`, and to `1`
-for `n < n₀`. -/
+/-- The _transition polynomial_ $`\nu_{n_0,n} = \xi_{n_0} \xi_{n_0+1} \cdots \xi_n`, where
+$`\xi_j = \Phi_{p^j}(1 + X)` is the $`j`-th cyclotomic factor of
+$`\omega_n = (1 + X)^{p^n} - 1 = \xi_0 \cdots \xi_n`. It is the quotient
+$`\omega_n / \omega_{n_0-1}` ({forward}`prod_range_mul_growthTransition`), equal to $`\omega_n` for
+$`n_0 = 0`, and to $`1` for $`n < n_0`. -/
 noncomputable def growthTransition (n₀ n : ℕ) : O[X] :=
   ∏ j ∈ Finset.Icc n₀ n, (Polynomial.cyclotomic (p ^ j) O).comp (Polynomial.X + 1)
 
@@ -122,12 +134,12 @@ theorem growthTransition_def (n₀ n : ℕ) :
 
 variable {p O}
 
-/-- Below the bottom level the transition is the empty product `1`. -/
+/-- Below the bottom level the transition is the empty product $`1`. -/
 @[simp]
 theorem growthTransition_of_lt {n₀ n : ℕ} (h : n < n₀) : growthTransition p O n₀ n = 1 := by
   rw [growthTransition_def, Finset.Icc_eq_empty_of_lt h, Finset.prod_empty]
 
-/-- The transition from level `j` to itself is the single cyclotomic factor `ξ_j`. -/
+/-- The transition from level {lean}`j` to itself is the single cyclotomic factor $`\xi_j`. -/
 theorem growthTransition_self (j : ℕ) :
     growthTransition p O j j = (Polynomial.cyclotomic (p ^ j) O).comp (Polynomial.X + 1) := by
   rw [growthTransition_def, Finset.Icc_self, Finset.prod_singleton]
@@ -142,7 +154,8 @@ theorem growthTransition_succ {n₀ n : ℕ} (h : n₀ ≤ n + 1) :
 theorem monic_growthTransition (n₀ n : ℕ) : (growthTransition p O n₀ n).Monic :=
   Polynomial.monic_prod_of_monic _ _ fun _ _ ↦ Polynomial.monic_cyclotomic_comp_X_add_one _
 
-/-- Raising the top level from `a` to `k` multiplies the transition by `ξ_{a+1} ⋯ ξ_k`. -/
+/-- Raising the top level from {lean}`a` to {lean}`k` multiplies the transition by
+$`\xi_{a+1} \cdots \xi_k`. -/
 theorem growthTransition_mul_prod_Ico {n₀ a k : ℕ} (h₀ : n₀ ≤ a + 1) (hak : a ≤ k) :
     growthTransition p O n₀ a *
         ∏ j ∈ Finset.Ico a k, (Polynomial.cyclotomic (p ^ (j + 1)) O).comp (Polynomial.X + 1) =
@@ -159,9 +172,9 @@ theorem growthTransition_dvd_growthTransition (n₀ : ℕ) {n k : ℕ} (h : n �
 
 variable [Fact p.Prime]
 
-/-- `ω_{n₀-1} · ν_{n₀,n} = ω_n`: the transition `ν_{n₀,n}` is the quotient of
-`ω_n = (1 + X) ^ pⁿ - 1` by the product `ω_{n₀-1} = ξ_0 ⋯ ξ_{n₀-1}` of the lower cyclotomic
-factors, for `n₀ ≤ n + 1`. -/
+/-- $`\omega_{n_0-1} \cdot \nu_{n_0,n} = \omega_n`: the transition $`\nu_{n_0,n}` is the quotient of
+$`\omega_n = (1 + X)^{p^n} - 1` by the product $`\omega_{n_0-1} = \xi_0 \cdots \xi_{n_0-1}` of the
+lower cyclotomic factors, for $`n_0 \le n + 1`. -/
 theorem prod_range_mul_growthTransition {n₀ n : ℕ} (h : n₀ ≤ n + 1) :
     (∏ j ∈ Finset.range n₀, growthTransition p O j j) * growthTransition p O n₀ n =
       (1 + Polynomial.X) ^ p ^ n - 1 := by
@@ -170,20 +183,21 @@ theorem prod_range_mul_growthTransition {n₀ n : ℕ} (h : n₀ ≤ n + 1) :
     Finset.prod_Ico_consecutive _ (Nat.zero_le n₀) h, ← Finset.range_eq_Ico,
     Polynomial.prod_range_cyclotomic_prime_pow_comp_X_add_one]
 
-/-- For `n₀ = 0` the transition is `ω_n = (1 + X) ^ pⁿ - 1`. -/
+/-- For $`n_0 = 0` the transition is $`\omega_n = (1 + X)^{p^n} - 1`. -/
 @[simp]
 theorem growthTransition_zero_left (n : ℕ) :
     growthTransition p O 0 n = (1 + Polynomial.X) ^ p ^ n - 1 := by
   simpa using prod_range_mul_growthTransition (p := p) (O := O) (Nat.zero_le (n + 1))
 
-/-- The transition polynomial is distinguished at every ideal containing `p`. -/
+/-- The transition polynomial is distinguished at every ideal containing {lean}`p`. -/
 theorem isDistinguishedAt_growthTransition {I : Ideal O} (hI : (p : O) ∈ I) (n₀ n : ℕ) :
     (growthTransition p O n₀ n).IsDistinguishedAt I :=
   Polynomial.isDistinguishedAt_prod fun j _ ↦
     Polynomial.cyclotomic_prime_pow_comp_X_add_one_isDistinguishedAt p hI j
 
-/-- For `n₀ ≥ 1` the constant coefficient of `ν_{n₀,n}` is `p ^ (n + 1 - n₀)`: each factor `ξ_j`
-with `j ≥ 1` has constant coefficient `p`. By contrast `ω_n` has constant coefficient `0`. -/
+/-- For $`n_0 \ge 1` the constant coefficient of $`\nu_{n_0,n}` is $`p^{n + 1 - n_0}`: each factor
+$`\xi_j` with $`j \ge 1` has constant coefficient {lean}`p`. By contrast $`\omega_n` has constant
+coefficient $`0`. -/
 theorem coeff_zero_growthTransition {n₀ : ℕ} (h₀ : 0 < n₀) (n : ℕ) :
     (growthTransition p O n₀ n).coeff 0 = (p : O) ^ (n + 1 - n₀) := by
   rw [growthTransition_def, Polynomial.coeff_zero_eq_eval_zero, Polynomial.eval_prod,
@@ -193,7 +207,8 @@ theorem coeff_zero_growthTransition {n₀ : ℕ} (h₀ : 0 < n₀) (n : ℕ) :
   rw [← Polynomial.coeff_zero_eq_eval_zero,
     Polynomial.coeff_zero_cyclotomic_prime_pow_comp_X_add_one]
 
-/-- The degrees of `ω_{n₀-1}` and of `ν_{n₀,n}` add up to `deg ω_n = pⁿ`, for `n₀ ≤ n + 1`. -/
+/-- The degrees of $`\omega_{n_0-1}` and of $`\nu_{n_0,n}` add up to $`\deg \omega_n = p^n`, for
+$`n_0 \le n + 1`. -/
 theorem natDegree_prod_range_add_natDegree_growthTransition [Nontrivial O] {n₀ n : ℕ}
     (h : n₀ ≤ n + 1) :
     (∏ j ∈ Finset.range n₀, growthTransition p O j j).natDegree +
@@ -215,16 +230,17 @@ variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
 
 omit [IsAdicComplete (maximalIdeal O) O] [Finite (ResidueField O)] [Module.Finite O⟦X⟧ M]
   [Fact p.Prime] in
-/-- If `(p) = 𝔪 ^ e` with `e > 0`, then `p` lies in the maximal ideal. -/
+/-- If $`(p) = \mathfrak{m}^e` with $`e > 0`, then {lean}`p` lies in the maximal ideal. -/
 private theorem natCast_mem_maximalIdeal {e : ℕ} (he : 0 < e)
     (hpe : Ideal.span {(p : O)} = maximalIdeal O ^ e) : (p : O) ∈ maximalIdeal O :=
   Ideal.pow_le_self he.ne' (hpe ▸ Ideal.mem_span_singleton_self _)
 
 omit [Finite (ResidueField O)] [Module.Finite O⟦X⟧ M] in
-/-- **The resultant along the transitions.** If `(p) = 𝔪 ^ e` and `a > λ(M) e`, then for `k ≥ a`
-the quotient of `O` by `Res(F_M, ν_{n₀,k})` has `#(O ⧸ Res(F_M, ν_{n₀,a})) · q ^ (e λ(M) (k - a))`
-elements: each cyclotomic factor `ξ_{j+1}`, `a ≤ j < k`, contributes a factor associated to
-`p ^ λ(M)`. -/
+/-- *The resultant along the transitions.* If $`(p) = \mathfrak{m}^e` and $`a > \lambda(M) e`, then
+for $`k \ge a` the quotient of {lean}`O` by $`\operatorname{Res}(F_M, \nu_{n_0,k})` has
+$`\#(O / \operatorname{Res}(F_M, \nu_{n_0,a})) \cdot q^{e \lambda(M) (k - a)}` elements: each
+cyclotomic factor $`\xi_{j+1}`, $`a \le j < k`, contributes a factor associated to
+$`p^{\lambda(M)}`. -/
 private theorem natCard_quotient_resultant_growthTransition {e : ℕ}
     (hpe : Ideal.span {(p : O)} = maximalIdeal O ^ e) {n₀ a k : ℕ} (h₀ : n₀ ≤ a + 1)
     (ha : lambdaInvariant O M * e < a) (hak : a ≤ k) :
@@ -258,10 +274,12 @@ private theorem natCard_quotient_resultant_growthTransition {e : ℕ}
   rw [hres, ← Ideal.absNorm_eq_natCard, map_mul, Ideal.absNorm_eq_natCard,
     Ideal.absNorm_eq_natCard, hidx]
 
-/-- **The order of a quotient by a transition, at a deep level.** Let `(p) = 𝔪 ^ e` with `e > 0`,
-let `a ≥ n₀ - 1` with `a > λ(M) e`, and let `k ≥ a` be a level at which `M ⧸ ν_{n₀,k} M` is
-finite and the kernel `M[ν_{n₀,k}]` equals `M[ν_{n₀,a}]`. Then `#(M ⧸ ν_{n₀,k} M)` is
-`#M[ν_{n₀,a}] · q ^ (μ deg ν_{n₀,k}) · #(O ⧸ Res(F_M, ν_{n₀,a})) · q ^ (e λ (k - a))`. -/
+/-- *The order of a quotient by a transition, at a deep level.* Let $`(p) = \mathfrak{m}^e` with
+$`e > 0`, let $`a \ge n_0 - 1` with $`a > \lambda(M) e`, and let $`k \ge a` be a level at which
+$`M / \nu_{n_0,k} M` is finite and the kernel $`M[\nu_{n_0,k}]` equals $`M[\nu_{n_0,a}]`. Then
+$`\#(M / \nu_{n_0,k} M)` is
+$`\#M[\nu_{n_0,a}] \cdot q^{\mu \deg \nu_{n_0,k}} \cdot \#(O / \operatorname{Res}(F_M, \nu_{n_0,a})) \cdot q^{e \lambda (k - a)}`.
+-/
 private theorem natCard_quotSMulTop_growthTransition_eq_mul {e : ℕ} (he : 0 < e)
     (hpe : Ideal.span {(p : O)} = maximalIdeal O ^ e) {n₀ a k : ℕ} (h₀ : n₀ ≤ a + 1)
     (ha : lambdaInvariant O M * e < a) (hak : a ≤ k)
@@ -283,12 +301,13 @@ private theorem natCard_quotSMulTop_growthTransition_eq_mul {e : ℕ} (he : 0 < 
   push_cast
   ring
 
-/-- **Iwasawa's growth formula.** Let `O` be a complete discrete valuation ring with finite residue
-field of cardinality `q`, in which `(p) = 𝔪 ^ e` for a prime `p` and some `e > 0`, and let `M` be a
-finitely generated `O⟦X⟧`-module with Iwasawa invariants `μ = μ(M)` and `λ = λ(M)`. If the
-quotients `M ⧸ ν_{n₀,n} M` by the transition polynomials `ν_{n₀,n} = ω_n / ω_{n₀-1}` are finite for
-all large `n`, then there is an integer `ν` such that `#(M ⧸ ν_{n₀,n} M) = q ^ (μ pⁿ + e λ n + ν)`
-for all large `n`. -/
+/-- *Iwasawa's growth formula.* Let {lean}`O` be a complete discrete valuation ring with finite
+residue field of cardinality $`q`, in which $`(p) = \mathfrak{m}^e` for a prime {lean}`p` and some
+$`e > 0`, and let {lean}`M` be a finitely generated {lean}`O⟦X⟧`-module with Iwasawa invariants
+$`\mu = \mu(M)` and $`\lambda = \lambda(M)`. If the quotients $`M / \nu_{n_0,n} M` by the transition
+polynomials $`\nu_{n_0,n} = \omega_n / \omega_{n_0-1}` are finite for all large $`n`, then there is
+an integer $`\nu` such that $`\#(M / \nu_{n_0,n} M) = q^{\mu p^n + e \lambda n + \nu}` for all large
+$`n`. -/
 theorem exists_eventually_natCard_quotSMulTop_growthTransition_eq {e : ℕ} (he : 0 < e)
     (hpe : Ideal.span {(p : O)} = maximalIdeal O ^ e) (n₀ : ℕ)
     (hfin : ∀ᶠ k in atTop, Finite (QuotSMulTop (growthTransition p O n₀ k : O⟦X⟧) M)) :
@@ -341,10 +360,11 @@ theorem exists_eventually_natCard_quotSMulTop_growthTransition_eq {e : ℕ} (he 
 
 end Growth
 
-/-- **Iwasawa's growth formula over `ℤ_p`.** Let `M` be a finitely generated `ℤ_p⟦X⟧`-module with
-Iwasawa invariants `μ = μ(M)` and `λ = λ(M)`. If the quotients `M ⧸ ν_{n₀,n} M` by the transition
-polynomials are finite for all large `n`, then there is an integer `ν` such that
-`#(M ⧸ ν_{n₀,n} M) = p ^ (μ pⁿ + λ n + ν)` for all large `n`. -/
+/-- *Iwasawa's growth formula over $`\mathbb{Z}_p`.* Let {lean}`M` be a finitely generated
+$`\mathbb{Z}_p[[X]]`-module with Iwasawa invariants $`\mu = \mu(M)` and $`\lambda = \lambda(M)`. If
+the quotients $`M / \nu_{n_0,n} M` by the transition polynomials are finite for all large $`n`, then
+there is an integer $`\nu` such that $`\#(M / \nu_{n_0,n} M) = p^{\mu p^n + \lambda n + \nu}` for
+all large $`n`. -/
 theorem exists_eventually_natCard_quotSMulTop_growthTransition_eq_padicInt (p : ℕ)
     [Fact p.Prime] {M : Type*} [AddCommGroup M] [Module ℤ_[p]⟦X⟧ M] [Module.Finite ℤ_[p]⟦X⟧ M]
     (n₀ : ℕ)

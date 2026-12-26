@@ -10,55 +10,67 @@ public import TauCeti.RingTheory.LocalRing.Basic
 public import TauCeti.RingTheory.LocalRing.Localization
 import Mathlib.RingTheory.KrullDimension.Zero
 import TauCeti.RingTheory.Spectrum.Prime.Point
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality and local-ring identifications for prime residue fields
 
-For ring maps `f : R → S` and `g : S → T` and primes `P`, `Q`, `Q'` of `R`, `S`, `T` lying over
-one another, the maps `κ(P) → κ(Q) → κ(Q')` of Mathlib's `Ideal.ResidueField.map` compose to the
-map `κ(P) → κ(Q')` induced by `g ∘ f`. Thus residue fields are preserved along a composite when
-they are preserved along each step, as for a tower of étale neighbourhoods that do not extend the
-residue field at a point. At maximal ideals, the residue field map is bijective exactly when the
-map of quotients is. Any localization `S` of `R` at a prime `P` has residue field `κ(P)`.
+For ring maps $`f : R \to S` and $`g : S \to T` and primes $`P`, $`Q`, $`Q'` of $`R`, $`S`, $`T`
+lying over one another, the maps $`\kappa(P) \to \kappa(Q) \to \kappa(Q')` of Mathlib's
+{name}`Ideal.ResidueField.map` compose to the map $`\kappa(P) \to \kappa(Q')` induced by
+$`g \circ f`. Thus residue fields are preserved along a composite when they are preserved along each
+step, as for a tower of étale neighbourhoods that do not extend the residue field at a point. At
+maximal ideals, the residue field map is bijective exactly when the map of quotients is. Any
+localization $`S` of $`R` at a prime $`P` has residue field $`\kappa(P)`.
 
-For a local ring `R`, localizing at `maximalIdeal R` inverts only units, identifying the prime
-residue field `(maximalIdeal R).ResidueField` with `IsLocalRing.ResidueField R` as an `R`-algebra
-(`TauCeti.IsLocalRing.maximalIdealResidueFieldAlgEquiv`). Transporting field-valued points along
-this equivalence relates `R`-algebra maps `S →ₐ[R] IsLocalRing.ResidueField R` to primes `𝔮` of
-`S` lying over `maximalIdeal R` whose residue-field map `κ(𝔪_R) → κ(𝔮)` is surjective or bijective.
+For a local ring $`R`, localizing at $`\operatorname{maximalIdeal}(R)` inverts only units,
+identifying the prime residue field {name}`Ideal.ResidueField` of $`\operatorname{maximalIdeal}(R)`
+with {name}`IsLocalRing.ResidueField` of $`R` as an $`R`-algebra
+({forward}`TauCeti.IsLocalRing.maximalIdealResidueFieldAlgEquiv`). Transporting field-valued points
+along this equivalence relates $`R`-algebra maps from $`S` to {name}`IsLocalRing.ResidueField` of
+$`R` to primes $`\mathfrak{q}` of $`S` lying over $`\operatorname{maximalIdeal}(R)` whose
+residue-field map $`\kappa(\mathfrak{m}_R) \to \kappa(\mathfrak{q})` is surjective or bijective.
 
-At a minimal prime `p` of a reduced ring, the local ring `R_p` is already a field, so it maps
-isomorphically onto the residue field `κ(p)`: the residue field of a generic point of a reduced
-scheme is its local ring.
+At a minimal prime $`p` of a reduced ring, the local ring $`R_p` is already a field, so it maps
+isomorphically onto the residue field $`\kappa(p)`: the residue field of a generic point of a
+reduced scheme is its local ring.
 
 ## Main definitions and results
 
-* `Ideal.ResidueField.map_comp_map`: the residue field maps of `f` and `g` compose to that of
-  `g ∘ f`.
-* `Ideal.ResidueField.map_bijective_of_comap`: if an `R`-algebra retraction `τ : S →ₐ[R] R` pulls a
-  prime `P` of `R` back to `𝔮`, then `κ(P) → κ(𝔮)` is bijective.
-* `Ideal.ResidueField.map_bijective_iff_quotientMap_bijective`: at maximal ideals, `κ(P) → κ(Q)` is
-  bijective exactly when `R ⧸ P → S ⧸ Q` is.
-* `Ideal.residueFieldAlgEquivOfIsLocalization`: for a localization `S` of `R` at a prime `P`,
-  canonical `R`-algebra equivalence `P.ResidueField ≃ₐ[R] IsLocalRing.ResidueField S`.
-* `TauCeti.IsLocalRing.maximalIdealResidueFieldAlgEquiv`: canonical `R`-algebra equivalence
-  `(maximalIdeal R).ResidueField ≃ₐ[R] IsLocalRing.ResidueField R`.
-* `AlgHom.residueFieldMap_bijective_of_ker_eq`: a prime cut out by an `R`-algebra map to
-  `ResidueField R` has bijective residue-field map over `𝔪_R`.
-* `TauCeti.IsLocalRing.exists_algHom_residueField_ker_eq`: every prime `𝔮` over `𝔪_R` with
-  `κ(𝔪_R) → κ(𝔮)` surjective is the kernel of an `R`-algebra map `S →ₐ[R] ResidueField R`.
-* `Ideal.bijective_algebraMap_residueField_of_mem_minimalPrimes`: at a minimal prime `p` with
-  `R_p` reduced, for instance a minimal prime of a reduced ring, `R_p → κ(p)` is bijective.
-* `Ideal.map_algebraMap_residueField_eq_top_iff`: an ideal `I` extends to the unit ideal of `κ(p)`
-  iff `I ⊄ p`.
+* {forward}`Ideal.ResidueField.map_comp_map`: the residue field maps of $`f` and $`g` compose to
+  that of $`g \circ f`.
+* {forward}`Ideal.ResidueField.map_bijective_of_comap`: if an $`R`-algebra retraction
+  $`\tau` from $`S` to $`R` pulls a prime $`P` of $`R` back to $`\mathfrak{q}`, then
+  $`\kappa(P) \to \kappa(\mathfrak{q})` is bijective.
+* {forward}`Ideal.ResidueField.map_bijective_iff_quotientMap_bijective`: at maximal ideals,
+  $`\kappa(P) \to \kappa(Q)` is bijective exactly when $`R / P \to S / Q` is.
+* {forward}`Ideal.residueFieldAlgEquivOfIsLocalization`: for a localization $`S` of $`R` at a prime
+  $`P`, canonical $`R`-algebra equivalence between {name}`Ideal.ResidueField` of $`P` and
+  {name}`IsLocalRing.ResidueField` of $`S`.
+* {forward}`TauCeti.IsLocalRing.maximalIdealResidueFieldAlgEquiv`: canonical $`R`-algebra
+  equivalence between {name}`Ideal.ResidueField` of $`\operatorname{maximalIdeal}(R)` and
+  {name}`IsLocalRing.ResidueField` of $`R`.
+* {forward}`AlgHom.residueFieldMap_bijective_of_ker_eq`: a prime cut out by an $`R`-algebra map to
+  {name}`IsLocalRing.ResidueField` of $`R` has bijective residue-field map over $`\mathfrak{m}_R`.
+* {forward}`TauCeti.IsLocalRing.exists_algHom_residueField_ker_eq`: every prime $`\mathfrak{q}` over
+  $`\mathfrak{m}_R` with $`\kappa(\mathfrak{m}_R) \to \kappa(\mathfrak{q})` surjective is the kernel
+  of an $`R`-algebra map from $`S` to {name}`IsLocalRing.ResidueField` of $`R`.
+* {forward}`Ideal.bijective_algebraMap_residueField_of_mem_minimalPrimes`: at a minimal prime $`p`
+  with $`R_p` reduced, for instance a minimal prime of a reduced ring, $`R_p \to \kappa(p)` is
+  bijective.
+* {forward}`Ideal.map_algebraMap_residueField_eq_top_iff`: an ideal $`I` extends to the unit ideal
+  of $`\kappa(p)` iff $`I \not\subseteq p`.
 -/
 
 public section
 
 variable {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
 
-/-- The residue field maps `κ(P) → κ(Q)` along `f` and `κ(Q) → κ(Q')` along `g` compose to the
-residue field map `κ(P) → κ(Q')` along `g ∘ f`. -/
+/-- The residue field maps $`\kappa(P) \to \kappa(Q)` along {lean}`f` and
+$`\kappa(Q) \to \kappa(Q')` along {lean}`g` compose to the residue field map
+$`\kappa(P) \to \kappa(Q')` along $`g \circ f`. -/
 theorem Ideal.ResidueField.map_comp_map (P : Ideal R) (Q : Ideal S) (Q' : Ideal T) [P.IsPrime]
     [Q.IsPrime] [Q'.IsPrime] (f : R →+* S) (g : S →+* T) (hf : P = Q.comap f)
     (hg : Q = Q'.comap g) :
@@ -67,8 +79,9 @@ theorem Ideal.ResidueField.map_comp_map (P : Ideal R) (Q : Ideal S) (Q' : Ideal 
   Ideal.ResidueField.ringHom_ext <| RingHom.ext fun r ↦ by
     simp [Ideal.ResidueField.map_algebraMap]
 
-/-- If an `R`-algebra retraction `τ : S →ₐ[R] R` pulls a prime `P` of `R` back to a prime `𝔮` of
-`S`, then `𝔮` lies over `P` and the induced map `κ(P) → κ(𝔮)` on residue fields is bijective. -/
+/-- If an {lean}`R`-algebra retraction {lean}`τ : S →ₐ[R] R` pulls a prime {lean}`P` of {lean}`R`
+back to a prime {lean}`𝔮` of {lean}`S`, then {lean}`𝔮` lies over {lean}`P` and the induced map
+$`\kappa(P) \to \kappa(\mathfrak{q})` on residue fields is bijective. -/
 theorem Ideal.ResidueField.map_bijective_of_comap {P : Ideal R} [P.IsPrime] [Algebra R S]
     {τ : S →ₐ[R] R} {𝔮 : Ideal S} [𝔮.IsPrime] (hτ : P.comap τ = 𝔮)
     (h𝔮 : 𝔮.comap (algebraMap R S) = P := by
@@ -81,9 +94,9 @@ theorem Ideal.ResidueField.map_bijective_of_comap {P : Ideal R} [P.IsPrime] [Alg
   subst hker
   exact ((Algebra.ofId R P.ResidueField).comp τ).residueFieldMap_bijective
 
-/-- At maximal ideals `P` of `R` and `Q` of `S` with `Q` over `P` along `f`, the residue field map
-`κ(P) → κ(Q)` is bijective exactly when `R ⧸ P → S ⧸ Q` is: at a maximal ideal, the quotient is
-already the residue field. -/
+/-- At maximal ideals {lean}`P` of {lean}`R` and {lean}`Q` of {lean}`S` with {lean}`Q` over
+{lean}`P` along {lean}`f`, the residue field map $`\kappa(P) \to \kappa(Q)` is bijective exactly
+when $`R / P \to S / Q` is: at a maximal ideal, the quotient is already the residue field. -/
 theorem Ideal.ResidueField.map_bijective_iff_quotientMap_bijective (P : Ideal R) (Q : Ideal S)
     [P.IsMaximal] [Q.IsMaximal] (f : R →+* S) (hf : P = Q.comap f) :
     Function.Bijective (Ideal.ResidueField.map P Q f hf) ↔
@@ -101,24 +114,24 @@ section IsLocalization
 variable (P : Ideal R) [P.IsPrime] (S) [Algebra R S] [IsLocalization.AtPrime S P]
   [IsLocalRing S]
 
-/-- For a localization `S` of `R` at a prime `P`, the residue field `κ(P)` is canonically
-`R`-isomorphic to the residue field of the local ring `S`, because `S` and `R_P` are canonically
-isomorphic `R`-algebras. -/
+/-- For a localization {lean}`S` of {lean}`R` at a prime {lean}`P`, the residue field $`\kappa(P)`
+is canonically {lean}`R`-isomorphic to the residue field of the local ring {lean}`S`, because
+{lean}`S` and $`R_P` are canonically isomorphic {lean}`R`-algebras. -/
 noncomputable def Ideal.residueFieldAlgEquivOfIsLocalization :
     P.ResidueField ≃ₐ[R] IsLocalRing.ResidueField S :=
   IsLocalRing.ResidueField.mapAlgEquiv
     (IsLocalization.algEquiv P.primeCompl (Localization.AtPrime P) S)
 
-/-- `Ideal.residueFieldAlgEquivOfIsLocalization` sends the image of `r : R` in `κ(P)` to the
-residue of its image in `S`. -/
+/-- {name}`Ideal.residueFieldAlgEquivOfIsLocalization` sends the image of $`r : R` in $`\kappa(P)`
+to the residue of its image in {lean}`S`. -/
 theorem Ideal.residueFieldAlgEquivOfIsLocalization_algebraMap (r : R) :
     P.residueFieldAlgEquivOfIsLocalization S (algebraMap R P.ResidueField r) =
       IsLocalRing.residue S (algebraMap R S r) := by
   rw [AlgEquiv.commutes, IsScalarTower.algebraMap_apply R S (IsLocalRing.ResidueField S),
     IsLocalRing.ResidueField.algebraMap_eq]
 
-/-- The inverse of `Ideal.residueFieldAlgEquivOfIsLocalization` sends the residue of the image of
-`r : R` in `S` to the image of `r` in `κ(P)`. -/
+/-- The inverse of {name}`Ideal.residueFieldAlgEquivOfIsLocalization` sends the residue of the image
+of $`r : R` in {lean}`S` to the image of {lean}`r` in $`\kappa(P)`. -/
 @[simp]
 theorem Ideal.residueFieldAlgEquivOfIsLocalization_symm_residue (r : R) :
     (P.residueFieldAlgEquivOfIsLocalization S).symm (IsLocalRing.residue S (algebraMap R S r)) =
@@ -135,30 +148,30 @@ section Equiv
 
 variable (R) [_root_.IsLocalRing R]
 
-/-- For a local ring `R`, the prime residue field `(maximalIdeal R).ResidueField` at the maximal
-ideal is canonically `R`-isomorphic to `IsLocalRing.ResidueField R`, because localizing `R` at
-`maximalIdeal R` inverts only units. -/
+/-- For a local ring {lean}`R`, the prime residue field {lean}`(maximalIdeal R).ResidueField` at the
+maximal ideal is canonically {lean}`R`-isomorphic to {lean}`IsLocalRing.ResidueField R`, because
+localizing {lean}`R` at {lean}`maximalIdeal R` inverts only units. -/
 noncomputable def maximalIdealResidueFieldAlgEquiv :
     (maximalIdeal R).ResidueField ≃ₐ[R] ResidueField R :=
   (ResidueField.mapAlgEquiv (algEquivLocalizationAtMaximalIdeal R R)).symm
 
-/-- `maximalIdealResidueFieldAlgEquiv` sends the residue of `x` in the localization at
-`maximalIdeal R` to the residue of its preimage in `R`. -/
+/-- {name}`maximalIdealResidueFieldAlgEquiv` sends the residue of {lean}`x` in the localization at
+{lean}`maximalIdeal R` to the residue of its preimage in {lean}`R`. -/
 @[simp]
 theorem maximalIdealResidueFieldAlgEquiv_residue (x : Localization.AtPrime (maximalIdeal R)) :
     maximalIdealResidueFieldAlgEquiv R (residue _ x) =
       residue R ((algEquivLocalizationAtMaximalIdeal R R).symm x) := by
   rfl
 
-/-- `maximalIdealResidueFieldAlgEquiv` sends the image of `r : R` in
-`(maximalIdeal R).ResidueField` to `residue R r`. -/
+/-- {name}`maximalIdealResidueFieldAlgEquiv` sends the image of $`r : R` in
+{lean}`(maximalIdeal R).ResidueField` to {lean}`residue R r`. -/
 theorem maximalIdealResidueFieldAlgEquiv_algebraMap (r : R) :
     maximalIdealResidueFieldAlgEquiv R (algebraMap R (maximalIdeal R).ResidueField r) =
       residue R r := by
   simp
 
-/-- The inverse of `maximalIdealResidueFieldAlgEquiv` sends `residue R r` to the image of `r` in
-`(maximalIdeal R).ResidueField`. -/
+/-- The inverse of {name}`maximalIdealResidueFieldAlgEquiv` sends {lean}`residue R r` to the image
+of {lean}`r` in {lean}`(maximalIdeal R).ResidueField`. -/
 @[simp]
 theorem maximalIdealResidueFieldAlgEquiv_symm_residue (r : R) :
     (maximalIdealResidueFieldAlgEquiv R).symm (residue R r) =
@@ -169,8 +182,9 @@ theorem maximalIdealResidueFieldAlgEquiv_symm_residue (r : R) :
 
 end Equiv
 
-/-- A prime `𝔮` of `S` over `𝔪_R` with `κ(𝔪_R) → κ(𝔮)` surjective is the kernel of an
-`R`-algebra map `S →ₐ[R] ResidueField R`. -/
+/-- A prime {lean}`𝔮` of {lean}`S` over $`\mathfrak{m}_R` with
+$`\kappa(\mathfrak{m}_R) \to \kappa(\mathfrak{q})` surjective is the kernel of an {lean}`R`-algebra
+map {lean}`S →ₐ[R] ResidueField R`. -/
 theorem exists_algHom_residueField_ker_eq [_root_.IsLocalRing R] [Algebra R S] {𝔮 : Ideal S}
     [𝔮.IsPrime] (h𝔮 : 𝔮.comap (algebraMap R S) = maximalIdeal R)
     (hκ : Function.Surjective
@@ -186,8 +200,9 @@ theorem exists_algHom_residueField_ker_eq [_root_.IsLocalRing R] [Algebra R S] {
 
 end TauCeti.IsLocalRing
 
-/-- If `𝔮` is the kernel of an `R`-algebra map `ψ : S →ₐ[R] ResidueField R`, then the induced map
-`κ(𝔪_R) → κ(𝔮)` on residue fields is bijective. -/
+/-- If {lean}`𝔮` is the kernel of an {lean}`R`-algebra map
+{lean}`(ψ : S →ₐ[R] IsLocalRing.ResidueField R)`, then the induced map
+$`\kappa(\mathfrak{m}_R) \to \kappa(\mathfrak{q})` on residue fields is bijective. -/
 theorem AlgHom.residueFieldMap_bijective_of_ker_eq [IsLocalRing R] [Algebra R S]
     (ψ : S →ₐ[R] IsLocalRing.ResidueField R) {𝔮 : Ideal S} [𝔮.IsPrime]
     (hker : RingHom.ker (ψ : S →+* IsLocalRing.ResidueField R) = 𝔮)
@@ -204,8 +219,9 @@ theorem AlgHom.residueFieldMap_bijective_of_ker_eq [IsLocalRing R] [Algebra R S]
   subst hker'
   exact ψ'.residueFieldMap_bijective
 
-/-- At a minimal prime `p` of a ring `R` whose local ring `R_p` is reduced, for instance a minimal
-prime of a reduced ring, `R_p` is a field, so the residue map `R_p → κ(p)` is bijective. -/
+/-- At a minimal prime {lean}`p` of a ring {lean}`R` whose local ring $`R_p` is reduced, for
+instance a minimal prime of a reduced ring, $`R_p` is a field, so the residue map
+$`R_p \to \kappa(p)` is bijective. -/
 theorem Ideal.bijective_algebraMap_residueField_of_mem_minimalPrimes (p : Ideal R) [p.IsPrime]
     [IsReduced (Localization.AtPrime p)] (hp : p ∈ minimalPrimes R) :
     Function.Bijective (algebraMap (Localization.AtPrime p) p.ResidueField) := by
@@ -217,8 +233,8 @@ theorem Ideal.bijective_algebraMap_residueField_of_mem_minimalPrimes (p : Ideal 
   rw [IsLocalRing.residue_eq_zero_iff, hm] at hx
   exact Ideal.mem_bot.mp hx
 
-/-- The extension of an ideal `I` to the residue field `κ(p)` of a prime `p` is the unit ideal iff
-`I` is not contained in `p`. -/
+/-- The extension of an ideal {lean}`I` to the residue field $`\kappa(p)` of a prime {lean}`p` is
+the unit ideal iff {lean}`I` is not contained in {lean}`p`. -/
 theorem Ideal.map_algebraMap_residueField_eq_top_iff (I p : Ideal R) [p.IsPrime] :
     I.map (algebraMap R p.ResidueField) = ⊤ ↔ ¬ I ≤ p := by
   have h := Ideal.map_eq_bot_iff_le_ker (I := I) (algebraMap R p.ResidueField)

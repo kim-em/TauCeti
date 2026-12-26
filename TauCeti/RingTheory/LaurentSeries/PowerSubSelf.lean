@@ -7,15 +7,17 @@ module
 
 public import TauCeti.RingTheory.LaurentSeries.Multiplication
 
+set_option doc.verso true
+
 /-!
 # Orders and leading coefficients of power-sub-self Laurent series
 
-If `a` is not an `n`-th power in `k` and `n > 1`, the pole `a T⁻ⁿ` cannot be improved by
-subtracting `wⁿ - w` in `k((T))`. Every such representative still has a negative order divisible
-by `n`. In characteristic `p`, with `n = p`, this shows why a general theorem guaranteeing
+If $`a` is not an $`n`-th power in $`k` and $`n > 1`, the pole $`a T^{-n}` cannot be improved by
+subtracting $`w^n - w` in $`k((T))`. Every such representative still has a negative order divisible
+by $`n`. In characteristic $`p`, with $`n = p`, this shows why a general theorem guaranteeing
 reduced Artin–Schreier representatives for all classes needs a perfect-residue-field
 hypothesis: over an imperfect residue field, neither an integral representative nor a
-prime-to-`p` pole need exist.
+prime-to-$`p` pole need exist.
 
 The argument uses the leading coefficient, and does not require a characteristic hypothesis.
 It complements the perfect-residue-field reduction in Stichtenoth, *Algebraic Function Fields
@@ -36,7 +38,7 @@ section IsReduced
 
 variable [IsReduced k]
 
-/-- At a negative order, the power term determines the order of `wⁿ - w` when `n > 1`. -/
+/-- At a negative order, the power term determines the order of $`w^n - w` when $`n > 1`. -/
 theorem laurentSeries_orderTop_pow_sub_self_of_order_neg
     (hn : 1 < n) {w : k⸨X⸩} (hw : w.order < 0) :
     (w ^ n - w).orderTop = ((n : ℤ) * w.order : ℤ) := by
@@ -44,7 +46,8 @@ theorem laurentSeries_orderTop_pow_sub_self_of_order_neg
   rw [orderTop_sub (laurentSeries_orderTop_pow_lt_orderTop_of_order_neg hn hw),
     laurentSeries_orderTop_pow_of_ne_zero n hw0]
 
-/-- At a negative order, the leading coefficient of `wⁿ - w` is that of `w`, raised to `n`. -/
+/-- At a negative order, the leading coefficient of $`w^n - w` is that of {lean}`w`, raised to
+{lean}`n`. -/
 theorem laurentSeries_leadingCoeff_pow_sub_self_of_order_neg
     (hn : 1 < n) {w : k⸨X⸩} (hw : w.order < 0) :
     (w ^ n - w).leadingCoeff = w.leadingCoeff ^ n := by
@@ -55,8 +58,8 @@ end IsReduced
 
 variable [IsDomain k]
 
-/-- If the coefficient of `a T⁻ⁿ` is not an `n`-th power, subtracting `wⁿ - w` never
-cancels its pole. A pole of `w` of order greater than one only makes the pole worse. -/
+/-- If the coefficient of $`a T^{-n}` is not an {lean}`n`-th power, subtracting $`w^n - w` never
+cancels its pole. A pole of {lean}`w` of order greater than one only makes the pole worse. -/
 theorem orderTop_single_sub_pow_sub_self
     (hn : 1 < n) (ha : ∀ b : k, b ^ n ≠ a) (w : k⸨X⸩) :
     (single (-(n : ℤ)) a - (w ^ n - w)).orderTop =
@@ -104,8 +107,8 @@ theorem orderTop_single_sub_pow_sub_self
     rw [orderTop_sub hlt, hu]
     simp only [ite_eq_right (by omega : ¬w.order < -1)]
 
-/-- Every translate of `a T⁻ⁿ` by `wⁿ - w` is nonzero, has a pole of order at least `n`,
-and its order is divisible by `n`, if `a` is not an `n`-th power. -/
+/-- Every translate of $`a T^{-n}` by $`w^n - w` is nonzero, has a pole of order at least {lean}`n`,
+and its order is divisible by {lean}`n`, if {lean}`a` is not an {lean}`n`-th power. -/
 theorem single_sub_pow_sub_self_ne_zero_and_order_le_and_dvd
     (hn : 1 < n) (ha : ∀ b : k, b ^ n ≠ a) (w : k⸨X⸩) :
     single (-(n : ℤ)) a - (w ^ n - w) ≠ 0 ∧
@@ -122,8 +125,9 @@ theorem single_sub_pow_sub_self_ne_zero_and_order_le_and_dvd
     · exact dvd_mul_right _ _
     · exact dvd_neg.mpr (dvd_refl _)
 
-/-- If `a` is not an `n`-th power, no translate of `a T⁻ⁿ` by `wⁿ - w` is integral or has
-negative order not divisible by `n`. The integral alternative explicitly includes zero. -/
+/-- If {lean}`a` is not an {lean}`n`-th power, no translate of $`a T^{-n}` by $`w^n - w` is integral
+or has negative order not divisible by {lean}`n`. The integral alternative explicitly includes zero.
+-/
 theorem not_exists_reduced_representative_single_sub_pow_sub_self
     (hn : 1 < n) (ha : ∀ b : k, b ^ n ≠ a) :
     ¬ ∃ w : k⸨X⸩,

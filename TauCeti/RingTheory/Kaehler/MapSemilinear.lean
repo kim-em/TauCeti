@@ -6,62 +6,76 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Kaehler.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semilinear functoriality of Kähler differentials along algebra homomorphisms
 
-For an `R`-algebra homomorphism `f : A →ₐ[R] B`, the induced map on Kähler differentials sends
-`D x` to `D (f x)`. It is `R`-linear, since `f` fixes `R`, but it moves the `A`-action through
-`f` — it is `f`-**semilinear**, `mapSemilinear f (a • ω) = f a • mapSemilinear f ω` — so it is
-packaged as a semilinear map `Ω[A⁄R] →ₛₗ[f.toRingHom] Ω[B⁄R]`, following the precedent of
-`LinearMap.frobenius`. The motivating special case is an algebra *endomorphism*
-`f : S →ₐ[R] S` (for instance Frobenius), where this is the pullback of differentials along `f`
-and where the map need not be `S`-linear.
+For an $`R`-algebra homomorphism $`f` from $`A` to $`B`, the induced map on Kähler differentials
+sends {forward_lean (ns := KaehlerDifferential)}`D x` to $`D(f(x))`. It is $`R`-linear, since $`f`
+fixes $`R`, but it moves the $`A`-action through $`f` — it is $`f`-*semilinear*,
+$`\operatorname{mapSemilinear}(f)(a \cdot \omega) = f(a) \cdot \operatorname{mapSemilinear}(f)(\omega)`
+— so it is packaged as a semilinear map from $`\Omega[A/R]` to $`\Omega[B/R]`, semilinear along
+{name}`AlgHom.toRingHom` of $`f`, following the precedent of
+{name (scope := "Mathlib.Algebra.CharP.Frobenius")}`LinearMap.frobenius`. The motivating special
+case is an algebra _endomorphism_ $`f` from $`S` to itself (for instance Frobenius), where this is
+the pullback of differentials along $`f` and where the map need not be $`S`-linear.
 
-Mathlib's `KaehlerDifferential.map` is functoriality for a *tower* `[Algebra A B]`
-`[IsScalarTower R A B]`, so it cannot state this map: for an arbitrary `f : A →ₐ[R] B` no
-`Algebra A B` instance exists, and for an endomorphism, installing one would clash with
-`Algebra.id`. The two structures induced by `f` do exist *locally*, however, and `mapSemilinear` is
-`KaehlerDifferential.map` under those local `letI` instances, repackaged with the `A`-action on
-the target unfolded into `f`-semilinearity — which is exactly the statement that survives
-outside the `letI` scope.
+Mathlib's {name}`KaehlerDifferential.map` is functoriality for a _tower_ {name}`Algebra` structure
+of $`B` over $`A` with {name}`IsScalarTower` for $`R`, $`A`, $`B`, so it cannot state this map: for
+an arbitrary $`f` from $`A` to $`B` no {name}`Algebra` instance of $`B`
+over $`A` exists, and for an endomorphism,
+installing one would clash with {name}`Algebra.id`. The two structures induced by $`f` do exist
+_locally_, however, and {forward (full := KaehlerDifferential.mapSemilinear)}`mapSemilinear` is
+{name}`KaehlerDifferential.map` under those local {tactic}`letI` instances, repackaged with the
+$`A`-action on the target unfolded into $`f`-semilinearity — which is exactly the statement that
+survives outside the {tactic}`letI` scope.
 
 ## Main definitions
 
-* `KaehlerDifferential.mapSemilinear f : Ω[A⁄R] →ₛₗ[f.toRingHom] Ω[B⁄R]`
-* `KaehlerDifferential.mapSemilinearEquiv e : Ω[A⁄R] ≃ₛₗ[e] Ω[B⁄R]`: the semilinear
-  equivalence along an algebra isomorphism `e`.
+* {forward}`KaehlerDifferential.mapSemilinear` of $`f`: a semilinear map from $`\Omega[A/R]` to
+  $`\Omega[B/R]` along {name}`AlgHom.toRingHom` of $`f`.
+* {forward}`KaehlerDifferential.mapSemilinearEquiv` of $`e`: the semilinear equivalence from
+  $`\Omega[A/R]` to $`\Omega[B/R]` along an algebra isomorphism $`e`.
 
 ## Main results
 
-* `KaehlerDifferential.mapSemilinear_D`: `mapSemilinear f (D x) = D (f x)`. This
-  characterises the map: `Ω[A⁄R]` is spanned by the range of `D` (`span_range_derivation`), so
-  two semilinear maps agreeing there are equal by `LinearMap.ext_on`.
-* `KaehlerDifferential.mapSemilinear_toAlgHom_apply`: on a tower it agrees with Mathlib's
-  `KaehlerDifferential.map`.
-* `KaehlerDifferential.mapSemilinear_smul`: the semilinearity law, with `f` applied rather than
-  `f.toRingHom`.
-* `KaehlerDifferential.mapSemilinear_id`, `mapSemilinear_id_apply`: the identity acts as the
-  identity.
-* `KaehlerDifferential.mapSemilinear_comp_apply`, `mapSemilinear_comp`: compatibility with
+* {forward}`KaehlerDifferential.mapSemilinear_D`:
+  $`\operatorname{mapSemilinear}(f)(D(x)) = D(f(x))`. This characterises the map: $`\Omega[A/R]` is
+  spanned by the range of $`D`
+  ({name (full := KaehlerDifferential.span_range_derivation)}`span_range_derivation`), so two
+  semilinear maps agreeing there are equal by {name}`LinearMap.ext_on`.
+* {forward}`KaehlerDifferential.mapSemilinear_toAlgHom_apply`: on a tower it agrees with Mathlib's
+  {name}`KaehlerDifferential.map`.
+* {forward}`KaehlerDifferential.mapSemilinear_smul`: the semilinearity law, with $`f` applied rather
+  than {name}`AlgHom.toRingHom` of $`f`.
+* {forward}`KaehlerDifferential.mapSemilinear_id`,
+  {forward (full := KaehlerDifferential.mapSemilinear_id_apply)}`mapSemilinear_id_apply`: the
+  identity acts as the identity.
+* {forward}`KaehlerDifferential.mapSemilinear_comp_apply`,
+  {forward (full := KaehlerDifferential.mapSemilinear_comp)}`mapSemilinear_comp`: compatibility with
   composition.
-* `KaehlerDifferential.mapSemilinear_apply_symm_apply`, `mapSemilinear_symm_apply_apply`: along
-  an algebra isomorphism the maps for `e` and `e.symm` are mutually inverse.
-* `KaehlerDifferential.span_singleton_mapSemilinear_eq_top_iff`: a generating differential
+* {forward}`KaehlerDifferential.mapSemilinear_apply_symm_apply`,
+  {forward (full := KaehlerDifferential.mapSemilinear_symm_apply_apply)}`mapSemilinear_symm_apply_apply`:
+  along an algebra isomorphism the maps for $`e` and {name}`AlgEquiv.symm` of $`e` are mutually
+  inverse.
+* {forward}`KaehlerDifferential.span_singleton_mapSemilinear_eq_top_iff`: a generating differential
   transfers along an algebra isomorphism.
-* `KaehlerDifferential.nonempty_linearEquiv_pi_of_algEquiv`: freeness of the Kähler
+* {forward}`KaehlerDifferential.nonempty_linearEquiv_pi_of_algEquiv`: freeness of the Kähler
   differentials on a given index type passes along an algebra isomorphism.
 
 ## Provenance
 
-Ported from the AINTLIB `HasseWeil` project (Apache-2.0), revision `513e83879e2f`, file
-`HasseWeil/Auxiliary/PullbackKaehler.lean`, declarations `AlgHom.pullbackKaehler`,
-`pullbackKaehler_D`, `pullbackKaehler_smul_R`, `pullbackKaehler_smul_S`, `pullbackKaehler_comp`
-and `pullbackKaehler_id`. The source treats an endomorphism of a fixed `S`, exports an
-`AddMonoidHom` with hand-stated semilinearity lemmas, and builds the map from scratch through a
-public `TwistedKaehler` module; here the map is generalised to an arbitrary `R`-algebra
-homomorphism `A →ₐ[R] B`, constructed from Mathlib's `KaehlerDifferential.map`, and exported as
-the semilinear map, whose type already carries the scalar law the source stated by hand.
+Ported from the AINTLIB HasseWeil project (Apache-2.0), revision 513e83879e2f, file
+HasseWeil/Auxiliary/PullbackKaehler.lean, declarations the source's AlgHom.pullbackKaehler, its
+evaluation lemma on $`D`, its $`R`-scalar lemma, its $`S`-scalar lemma, its composition lemma and
+its identity lemma. The source treats an endomorphism of a fixed $`S`, exports an
+{name}`AddMonoidHom` with hand-stated semilinearity lemmas, and builds the map from scratch through
+a public TwistedKaehler module; here the map is generalised to an arbitrary $`R`-algebra
+homomorphism from $`A` to $`B`, constructed from Mathlib's {name}`KaehlerDifferential.map`, and
+exported as the semilinear map, whose type already carries the scalar law the source stated by hand.
 -/
 
 namespace KaehlerDifferential
@@ -71,12 +85,13 @@ variable {R A B C : Type*} [CommRing R] [CommRing A] [CommRing B] [CommRing C]
 
 public section
 
-/-- **The map of Kähler differentials along an `R`-algebra homomorphism** `f : A →ₐ[R] B`,
-characterised by `mapSemilinear f (D x) = D (f x)`. It is `f`-semilinear:
-`mapSemilinear f (a • ω) = f a • mapSemilinear f ω` (`mapSemilinear_smul`).
+/-- *The map of Kähler differentials along an {lean}`R`-algebra homomorphism* {lean}`f : A →ₐ[R] B`,
+characterised by $`\operatorname{mapSemilinear}(f)(D(x)) = D(f(x))`. It is {lean}`f`-semilinear:
+$`\operatorname{mapSemilinear}(f)(a \cdot \omega) = f(a) \cdot \operatorname{mapSemilinear}(f)(\omega)`
+({forward}`mapSemilinear_smul`).
 
-This is `KaehlerDifferential.map` under the local `Algebra A B` structure induced by `f`,
-repackaged semilinearly so that the statement survives outside that instance's scope. -/
+This is {name}`KaehlerDifferential.map` under the local {lean}`Algebra A B` structure induced by
+{lean}`f`, repackaged semilinearly so that the statement survives outside that instance's scope. -/
 noncomputable def mapSemilinear (f : A →ₐ[R] B) : Ω[A⁄R] →ₛₗ[f.toRingHom] Ω[B⁄R] :=
   letI : Algebra A B := f.toRingHom.toAlgebra
   letI : IsScalarTower R A B := IsScalarTower.of_algebraMap_eq' f.comp_algebraMap.symm
@@ -87,19 +102,20 @@ noncomputable def mapSemilinear (f : A →ₐ[R] B) : Ω[A⁄R] →ₛₗ[f.toRi
       rw [LinearMap.map_smul]
       exact (IsScalarTower.algebraMap_smul B a (KaehlerDifferential.map R R A B ω)).symm }
 
-/-- `mapSemilinear f` sends `D x` to `D (f x)`. -/
+/-- {lean}`mapSemilinear f` sends {forward_lean}`D x` to $`D(f(x))`. -/
 @[simp]
 theorem mapSemilinear_D (f : A →ₐ[R] B) (x : A) : mapSemilinear f (D R A x) = D R B (f x) :=
   letI : Algebra A B := f.toRingHom.toAlgebra
   letI : IsScalarTower R A B := IsScalarTower.of_algebraMap_eq' f.comp_algebraMap.symm
   KaehlerDifferential.map_D R R A B x
 
-/-- The semilinearity law of `mapSemilinear`, stated with `f` applied rather than
-`f.toRingHom`.
+/-- The semilinearity law of {name}`mapSemilinear`, stated with {lean}`f` applied rather than
+{lean}`f.toRingHom`.
 
-This is not interchangeable with the generic `map_smulₛₗ`: that lemma produces the coefficient
-`f.toRingHom a`, which is only *definitionally* `f a`, and it carries no `@[simp]` attribute, so
-`simp` alone leaves `mapSemilinear f (a • ω)` untouched. This is the simp-normal form. -/
+This is not interchangeable with the generic {name}`map_smulₛₗ`: that lemma produces the coefficient
+{lean}`f.toRingHom a`, which is only _definitionally_ {lean}`f a`, and it carries no {attr}`@[simp]`
+attribute, so {tactic}`simp` alone leaves {lean}`mapSemilinear f (a • ω)` untouched. This is the
+simp-normal form. -/
 @[simp]
 theorem mapSemilinear_smul (f : A →ₐ[R] B) (a : A) (ω : Ω[A⁄R]) :
     mapSemilinear f (a • ω) = f a • mapSemilinear f ω :=
@@ -116,27 +132,27 @@ theorem mapSemilinear_id :
 theorem mapSemilinear_id_apply (ω : Ω[A⁄R]) : mapSemilinear (AlgHom.id R A) ω = ω :=
   DFunLike.congr_fun mapSemilinear_id ω
 
-/-- Functoriality of `mapSemilinear`, at map level. -/
+/-- Functoriality of {name}`mapSemilinear`, at map level. -/
 theorem mapSemilinear_comp (f : B →ₐ[R] C) (g : A →ₐ[R] B) :
     mapSemilinear (f.comp g) = (mapSemilinear f).comp (mapSemilinear g) :=
   LinearMap.ext_on (span_range_derivation R A) <| by
     rintro _ ⟨x, rfl⟩
     rw [mapSemilinear_D, LinearMap.comp_apply, mapSemilinear_D, mapSemilinear_D, AlgHom.comp_apply]
 
-/-- `mapSemilinear` is functorial: mapping along `f.comp g` is mapping along `g`, then along
-`f`. -/
+/-- {name}`mapSemilinear` is functorial: mapping along {lean}`f.comp g` is mapping along {lean}`g`,
+then along {lean}`f`. -/
 @[simp]
 theorem mapSemilinear_comp_apply (f : B →ₐ[R] C) (g : A →ₐ[R] B) (ω : Ω[A⁄R]) :
     mapSemilinear (f.comp g) ω = mapSemilinear f (mapSemilinear g ω) :=
   DFunLike.congr_fun (mapSemilinear_comp f g) ω
 
-/-- Mapping along `e.symm` and then along `e` fixes every differential. -/
+/-- Mapping along {lean}`e.symm` and then along {lean}`e` fixes every differential. -/
 @[simp]
 theorem mapSemilinear_apply_symm_apply (e : A ≃ₐ[R] B) (ω : Ω[B⁄R]) :
     mapSemilinear e.toAlgHom (mapSemilinear e.symm.toAlgHom ω) = ω := by
   rw [← mapSemilinear_comp_apply, AlgEquiv.comp_symm, mapSemilinear_id_apply]
 
-/-- Mapping along `e` and then along `e.symm` fixes every differential. -/
+/-- Mapping along {lean}`e` and then along {lean}`e.symm` fixes every differential. -/
 @[simp]
 theorem mapSemilinear_symm_apply_apply (e : A ≃ₐ[R] B) (ω : Ω[A⁄R]) :
     mapSemilinear e.symm.toAlgHom (mapSemilinear e.toAlgHom ω) = ω :=
@@ -151,8 +167,8 @@ private theorem span_singleton_mapSemilinear_eq_top_of_eq_top (e : A ≃ₐ[R] B
   refine ⟨e c, ?_⟩
   rw [← mapSemilinear_apply_symm_apply e ξ, ← hc, mapSemilinear_smul, AlgEquiv.toAlgHom_apply]
 
-/-- A single differential `ω` generates the Kähler differentials exactly when its transport
-`mapSemilinear e ω` along an algebra isomorphism `e` does. -/
+/-- A single differential {lean}`ω` generates the Kähler differentials exactly when its transport
+{lean}`mapSemilinear e.toAlgHom ω` along an algebra isomorphism {lean}`e` does. -/
 theorem span_singleton_mapSemilinear_eq_top_iff (e : A ≃ₐ[R] B) (ω : Ω[A⁄R]) :
     Submodule.span B {mapSemilinear e.toAlgHom ω} = ⊤ ↔ Submodule.span A {ω} = ⊤ :=
   ⟨fun h ↦ by
@@ -161,9 +177,9 @@ theorem span_singleton_mapSemilinear_eq_top_iff (e : A ≃ₐ[R] B) (ω : Ω[A�
     span_singleton_mapSemilinear_eq_top_of_eq_top e⟩
 
 attribute [local instance] RingHomInvPair.of_ringEquiv in
-/-- **The isomorphism of Kähler differentials along an `R`-algebra isomorphism**
-`e : A ≃ₐ[R] B`: `mapSemilinear e` and `mapSemilinear e.symm` are mutually inverse, so they form an
-`e`-semilinear equivalence. -/
+/-- *The isomorphism of Kähler differentials along an {lean}`R`-algebra isomorphism*
+{lean}`e : A ≃ₐ[R] B`: {lean}`mapSemilinear e.toAlgHom` and {lean}`mapSemilinear e.symm.toAlgHom`
+are mutually inverse, so they form an {lean}`e`-semilinear equivalence. -/
 noncomputable def mapSemilinearEquiv (e : A ≃ₐ[R] B) :
     Ω[A⁄R] ≃ₛₗ[(e.toRingEquiv : A →+* B)] Ω[B⁄R] where
   __ := mapSemilinear e.toAlgHom
@@ -172,23 +188,23 @@ noncomputable def mapSemilinearEquiv (e : A ≃ₐ[R] B) :
   right_inv := mapSemilinear_apply_symm_apply e
 
 attribute [local instance] RingHomInvPair.of_ringEquiv in
-/-- `mapSemilinearEquiv e` is `mapSemilinear e`. -/
+/-- {lean}`mapSemilinearEquiv e` is {lean}`mapSemilinear e.toAlgHom`. -/
 @[simp]
 theorem mapSemilinearEquiv_apply (e : A ≃ₐ[R] B) (ω : Ω[A⁄R]) :
     mapSemilinearEquiv e ω = mapSemilinear e.toAlgHom ω :=
   (rfl)
 
 attribute [local instance] RingHomInvPair.of_ringEquiv in
-/-- The inverse of `mapSemilinearEquiv e` is `mapSemilinear e.symm`. -/
+/-- The inverse of {lean}`mapSemilinearEquiv e` is {lean}`mapSemilinear e.symm.toAlgHom`. -/
 @[simp]
 theorem mapSemilinearEquiv_symm_apply (e : A ≃ₐ[R] B) (ω : Ω[B⁄R]) :
     (mapSemilinearEquiv e).symm ω = mapSemilinear e.symm.toAlgHom ω :=
   (rfl)
 
 attribute [local instance] RingHomInvPair.of_ringEquiv in
-/-- If the Kähler differentials of `B` over `R` are free on an index type `ι`, so are those of an
-isomorphic `R`-algebra `A`: compose `mapSemilinearEquiv e` with the coordinatewise transport
-along `e.symm`. -/
+/-- If the Kähler differentials of {lean}`B` over {lean}`R` are free on an index type {lean}`ι`, so
+are those of an isomorphic {lean}`R`-algebra {lean}`A`: compose {lean}`mapSemilinearEquiv e` with
+the coordinatewise transport along {lean}`e.symm`. -/
 theorem nonempty_linearEquiv_pi_of_algEquiv {ι : Type*} (e : A ≃ₐ[R] B)
     (h : Nonempty (Ω[B⁄R] ≃ₗ[B] (ι → B))) : Nonempty (Ω[A⁄R] ≃ₗ[A] (ι → A)) := by
   obtain ⟨g⟩ := h
@@ -201,9 +217,9 @@ theorem nonempty_linearEquiv_pi_of_algEquiv {ι : Type*} (e : A ≃ₐ[R] B)
       right_inv _ := funext fun _ ↦ e.symm_apply_apply _ }
   exact ⟨((mapSemilinearEquiv e).trans g).trans p⟩
 
-/-- On a tower, `mapSemilinear` along the structure map is Mathlib's `KaehlerDifferential.map`
-— the sense in which this construction extends the tower functoriality to arbitrary algebra
-homomorphisms. -/
+/-- On a tower, {name}`mapSemilinear` along the structure map is Mathlib's
+{name}`KaehlerDifferential.map` — the sense in which this construction extends the tower
+functoriality to arbitrary algebra homomorphisms. -/
 @[simp]
 theorem mapSemilinear_toAlgHom_apply [Algebra A B] [IsScalarTower R A B] (ω : Ω[A⁄R]) :
     mapSemilinear (IsScalarTower.toAlgHom R A B) ω = KaehlerDifferential.map R R A B ω := by

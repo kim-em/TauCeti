@@ -12,39 +12,50 @@ import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Data.Nat.Choose.Dvd
 import Mathlib.RingTheory.ZMod.UnitsCyclic
 import TauCeti.RingTheory.Jacobson.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting the exponent in rings via the Jacobson radical
 
-For an element `x` of any ring `R` with `x - 1 ∈ Ring.jacobson R` and a natural number `m` that is
-a unit in `R`, the geometric sum `∑ i ∈ Finset.range m, x ^ i` is congruent to `m` modulo the
-Jacobson radical and is therefore a unit (`TauCeti.isUnit_geom_sum_of_sub_one_mem_jacobson`).
+For an element $`x` of any ring $`R` with $`x - 1` in the Jacobson radical {name}`Ring.jacobson` of
+$`R` and a natural number $`m` that is a unit in $`R`, the geometric sum
+$`\sum_{i \in \operatorname{range}(m)} x^i` is congruent to $`m` modulo the Jacobson radical and is
+therefore a unit ({forward}`TauCeti.isUnit_geom_sum_of_sub_one_mem_jacobson`).
 
 Combined with the prime-power binomial expansion relative to the Jacobson radical
-(`TauCeti.exists_one_add_mul_pow_prime_pow_eq_of_mem_jacobson`), this yields an exact
-unit-factorization form of lifting the exponent: if `p` is prime, `v ∈ Ring.jacobson R`,
-`p * (x - 1) * v ∣ (x - 1) ^ p`, and `n.divMaxPow p` is a unit in `R`, then
-`x ^ n - 1 = p ^ padicValNat p n * (x - 1) * u` for a unit `u : Rˣ`
-(`TauCeti.exists_pow_sub_one_eq_mul_unit`), so `x ^ n - 1` and `p ^ padicValNat p n * (x - 1)` are
-associated (`TauCeti.associated_pow_sub_one`). Along a surjective ring homomorphism `f : A →+* R`,
-the `Associated` form transfers directly (`TauCeti.associated_map_pow_sub_one`), and with the
-additional hypothesis `v ∣ x - 1` (using `ZMod.exists_one_add_mul_pow_prime_pow_eq`) the unit lifts
-to `Aˣ` (`TauCeti.exists_map_pow_sub_one_eq_mul_unit`). In particular, `IsAdicComplete.le_jacobson`
-supplies `v ∈ Ring.jacobson R` for any element of the ideal of definition of an adically complete
-ring.
+({forward}`TauCeti.exists_one_add_mul_pow_prime_pow_eq_of_mem_jacobson`), this yields an exact
+unit-factorization form of lifting the exponent: if $`p` is prime, $`v` in the Jacobson radical
+{name}`Ring.jacobson` of $`R`, $`p \cdot (x - 1) \cdot v \mid (x - 1)^p`, and $`n` divided by its
+largest power of $`p` ({name}`Nat.divMaxPow`) is a unit in $`R`, then
+{forward_lean}`x ^ n - 1 = p ^ padicValNat p n * (x - 1) * u` for a unit $`u : R^x`
+({forward}`TauCeti.exists_pow_sub_one_eq_mul_unit`), so $`x^n - 1` and
+{forward_lean}`p ^ padicValNat p n * (x - 1)` are associated
+({forward}`TauCeti.associated_pow_sub_one`). Along a surjective ring homomorphism $`f` from $`A` to
+$`R`, the {name}`Associated` form transfers directly
+({forward}`TauCeti.associated_map_pow_sub_one`), and with the additional hypothesis $`v \mid x - 1`
+(using {name}`ZMod.exists_one_add_mul_pow_prime_pow_eq`) the unit lifts to $`A^x`
+({forward}`TauCeti.exists_map_pow_sub_one_eq_mul_unit`). In particular,
+{name (scope := "Mathlib.RingTheory.AdicCompletion.Basic")}`IsAdicComplete.le_jacobson` supplies
+$`v` in the Jacobson radical {name}`Ring.jacobson` of $`R` for any element of the ideal of
+definition of an adically complete ring.
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicHodge/Kisin/PeriodMatrixBasis.lean` (`New.Lift.isUnit_geom_sum`,
-`New.Lift.lifting_the_exponent`).
+Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicHodge/Kisin/PeriodMatrixBasis.lean][PeriodMatrixBasis]
+(the source's geometric-sum unit lemma, the source's lifting-the-exponent theorem).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[PeriodMatrixBasis]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/PeriodMatrixBasis.lean
 -/
 
 public section
 
 namespace TauCeti
 
-/-- If `x - 1` lies in the Jacobson radical of a ring `R` and `(m : R)` is a unit, then the
-geometric sum `∑ i ∈ Finset.range m, x ^ i` is a unit. -/
+/-- If $`x - 1` lies in the Jacobson radical of a ring {lean}`R` and $`(m : R)` is a unit, then the
+geometric sum {lean}`∑ i ∈ Finset.range m, x ^ i` is a unit. -/
 theorem isUnit_geom_sum_of_sub_one_mem_jacobson {R : Type*} [Ring R] {x : R} {m : ℕ}
     (hx : x - 1 ∈ Ring.jacobson R) (hm : IsUnit (m : R)) :
     IsUnit (∑ i ∈ Finset.range m, x ^ i) := by
@@ -62,9 +73,10 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- Prime-power lifting-the-exponent step relative to the Jacobson radical: if `p` is prime,
-`v ∈ Ring.jacobson R`, and `p * u * v ∣ u ^ p`, then for every `s : R` and `k : ℕ` there exists
-`j ∈ Ring.jacobson R` such that `(1 + u * s) ^ (p ^ k) = 1 + p ^ k * u * (s + j)`. -/
+/-- Prime-power lifting-the-exponent step relative to the Jacobson radical: if {lean}`p` is prime,
+{lean}`v ∈ Ring.jacobson R`, and $`p \cdot u \cdot v \mid u^p`, then for every $`s : R` and
+$`k : \mathbb{N}` there exists $`j` in the Jacobson radical {name}`Ring.jacobson` of {lean}`R` such
+that $`(1 + u \cdot s)^{p^k} = 1 + p^k \cdot u \cdot (s + j)`. -/
 theorem exists_one_add_mul_pow_prime_pow_eq_of_mem_jacobson {p : ℕ} (hp : p.Prime) {u v : R}
     (hv : v ∈ Ring.jacobson R) (hdvd : (p : R) * u * v ∣ u ^ p) (s : R) (k : ℕ) :
     ∃ j ∈ Ring.jacobson R, (1 + u * s) ^ (p ^ k) = 1 + (p : R) ^ k * u * (s + j) := by
@@ -109,9 +121,9 @@ theorem exists_one_add_mul_pow_prime_pow_eq_of_mem_jacobson {p : ℕ} (hp : p.Pr
     obtain ⟨j₂, hj₂, h₂⟩ := ih (Ideal.mul_mem_left _ _ hv) hdvd' (s + j₁)
     exact ⟨j₁ + j₂, add_mem hj₁ hj₂, by rw [h₁, h₂]; ring⟩
 
-/-- **Lifting the exponent (factorization form).** If `p` is prime, `v ∈ Ring.jacobson R`,
-`p * (x - 1) * v ∣ (x - 1) ^ p`, and `n.divMaxPow p` is a unit in `R`, then
-`x ^ n - 1 = p ^ padicValNat p n * (x - 1) * u` for some unit `u : Rˣ`. -/
+/-- *Lifting the exponent (factorization form).* If {lean}`p` is prime, {lean}`v ∈ Ring.jacobson R`,
+$`p \cdot (x - 1) \cdot v \mid (x - 1)^p`, and {lean}`n.divMaxPow p` is a unit in {lean}`R`, then
+{forward_lean}`x ^ n - 1 = p ^ padicValNat p n * (x - 1) * u` for some unit $`u : R^x`. -/
 theorem exists_pow_sub_one_eq_mul_unit {p n : ℕ} (hp : p.Prime) {x v : R}
     (hv : v ∈ Ring.jacobson R) (hdvd : (p : R) * (x - 1) * v ∣ (x - 1) ^ p)
     (hm : IsUnit ((n.divMaxPow p : ℕ) : R)) :
@@ -130,9 +142,9 @@ theorem exists_pow_sub_one_eq_mul_unit {p n : ℕ} (hp : p.Prime) {x v : R}
   rw [hpow, hpow', add_sub_cancel_left]
   simp only [IsUnit.unit_spec]
 
-/-- **Lifting the exponent (`Associated` form).** Under the hypotheses of
-`exists_pow_sub_one_eq_mul_unit`, `x ^ n - 1` is associated to
-`p ^ padicValNat p n * (x - 1)`. -/
+/-- *Lifting the exponent ({name}`Associated` form).* Under the hypotheses of
+{name}`exists_pow_sub_one_eq_mul_unit`, $`x^n - 1` is associated to
+{lean}`p ^ padicValNat p n * (x - 1)`. -/
 theorem associated_pow_sub_one {p n : ℕ} (hp : p.Prime) {x v : R}
     (hv : v ∈ Ring.jacobson R) (hdvd : (p : R) * (x - 1) * v ∣ (x - 1) ^ p)
     (hm : IsUnit ((n.divMaxPow p : ℕ) : R)) :
@@ -140,10 +152,10 @@ theorem associated_pow_sub_one {p n : ℕ} (hp : p.Prime) {x v : R}
   obtain ⟨u, hu⟩ := exists_pow_sub_one_eq_mul_unit hp hv hdvd hm
   exact hu ▸ (associated_mul_unit_right _ _ u.isUnit).symm
 
-/-- **Lifting the exponent along a surjective ring homomorphism (`Associated` form).** Let `p` be
-prime, `f : A →+* R` a surjective ring homomorphism, `v ∈ Ring.jacobson A`, and
-`p * f (x - 1) * f v ∣ f (x - 1) ^ p`. If `n.divMaxPow p` is a unit in `A`, then
-`f (x ^ n - 1)` is associated to `p ^ padicValNat p n * f (x - 1)` in `R`. -/
+/-- *Lifting the exponent along a surjective ring homomorphism ({name}`Associated` form).* Let
+{lean}`p` be prime, {lean}`f : A →+* R` a surjective ring homomorphism, {lean}`v ∈ Ring.jacobson A`,
+and {lean}`p * f (x - 1) * f v ∣ f (x - 1) ^ p`. If {lean}`n.divMaxPow p` is a unit in {lean}`A`,
+then {lean}`f (x ^ n - 1)` is associated to {lean}`p ^ padicValNat p n * f (x - 1)` in {lean}`R`. -/
 theorem associated_map_pow_sub_one {A : Type*} [CommRing A] {f : A →+* R}
     (hf : Function.Surjective f) {p n : ℕ} (hp : p.Prime) {x v : A}
     (hv : v ∈ Ring.jacobson A) (hdvd : (p : R) * f (x - 1) * f v ∣ f (x - 1) ^ p)
@@ -156,10 +168,11 @@ theorem associated_map_pow_sub_one {A : Type*} [CommRing A] {f : A →+* R}
   have hm' : IsUnit ((n.divMaxPow p : ℕ) : R) := by simpa using hm.map f
   simpa using associated_pow_sub_one hp hfv hdvd' hm'
 
-/-- **Lifting the exponent along a surjective ring homomorphism (factorization form).** Let `p` be
-prime, `f : A →+* R` a surjective ring homomorphism, `v ∈ Ring.jacobson A` dividing `x - 1`, and
-`p * f (x - 1) * f v ∣ f (x - 1) ^ p`. If `n.divMaxPow p` is a unit in `A`, then there exists a
-unit `u : Aˣ` such that `f (x ^ n - 1) = p ^ padicValNat p n * f (x - 1) * f u`. -/
+/-- *Lifting the exponent along a surjective ring homomorphism (factorization form).* Let {lean}`p`
+be prime, {lean}`f : A →+* R` a surjective ring homomorphism, {lean}`v ∈ Ring.jacobson A` dividing
+$`x - 1`, and {lean}`p * f (x - 1) * f v ∣ f (x - 1) ^ p`. If {lean}`n.divMaxPow p` is a unit in
+{lean}`A`, then there exists a unit $`u : A^x` such that
+$`f(x^n - 1) = p^{\operatorname{padicValNat}(p, n)} \cdot f(x - 1) \cdot f(u)`. -/
 theorem exists_map_pow_sub_one_eq_mul_unit {A : Type*} [CommRing A] {f : A →+* R}
     (hf : Function.Surjective f) {p n : ℕ} (hp : p.Prime) {x v : A}
     (hv : v ∈ Ring.jacobson A) (hvx : v ∣ x - 1)

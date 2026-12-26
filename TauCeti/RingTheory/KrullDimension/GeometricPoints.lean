@@ -10,17 +10,20 @@ public import Mathlib.RingTheory.AlgebraicIndependent.Basic
 public import Mathlib.RingTheory.KrullDimension.Basic
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import TauCeti.RingTheory.KrullDimension.FiniteType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krull dimension and fields of definition of geometric points
 
-Let `B` be an algebra over a field `K`. A geometric point of `B` is a `K`-algebra homomorphism from
-`B` to an algebraically closed extension `E` of `K`. This file bounds the Krull dimension of `B` by
-the transcendence degrees of fields of definition of the geometric points.
+Let $`B` be an algebra over a field $`K`. A geometric point of $`B` is a $`K`-algebra homomorphism
+from $`B` to an algebraically closed extension $`E` of $`K`. This file bounds the Krull dimension of
+$`B` by the transcendence degrees of fields of definition of the geometric points.
 
-If each geometric point of `B` has values in a subextension of transcendence degree at most `d`,
-then the Krull dimension of `B` is at most `d`. No finiteness condition on `B` is necessary. If
-`B` is of finite type, then the converse holds.
+If each geometric point of $`B` has values in a subextension of transcendence degree at most $`d`,
+then the Krull dimension of $`B` is at most $`d`. No finiteness condition on $`B` is necessary. If
+$`B` is of finite type, then the converse holds.
 
 This criterion bounds the dimension of a moduli scheme from a parametrization of its geometric
 points. For example, it applies to the scheme of Langlands parameters: after a stratification, the
@@ -28,12 +31,14 @@ parameters in one stratum are given by a conjugating element and an element of a
 
 ## Main results
 
-* `TauCeti.ringKrullDim_le_of_forall_exists_intermediateField`: the bound by fields of definition.
-* `TauCeti.ringKrullDim_le_iff_forall_exists_intermediateField`: the equivalence in finite type.
+* {forward}`TauCeti.ringKrullDim_le_of_forall_exists_intermediateField`: the bound by fields of
+  definition.
+* {forward}`TauCeti.ringKrullDim_le_iff_forall_exists_intermediateField`: the equivalence in finite
+  type.
 
 ## References
 
-* L. Fargues, P. Scholze, *Geometrization of the local Langlands correspondence*, Lemma VIII.1.4.
+* L. Fargues, P. Scholze, _Geometrization of the local Langlands correspondence_, Lemma VIII.1.4.
 * [Stacks Project, Tag 00P0](https://stacks.math.columbia.edu/tag/00P0)
 -/
 
@@ -45,9 +50,9 @@ universe u v
 
 variable {K : Type u} [Field K] {B : Type v} [CommRing B] [Algebra K B] {d : ℕ}
 
-/-- **Krull dimension from fields of definition.** If each point of `B` in an algebraically closed
-extension of `K` has values in a subextension of transcendence degree at most `d`, then the Krull
-dimension of `B` is at most `d`. -/
+/-- *Krull dimension from fields of definition.* If each point of {lean}`B` in an algebraically
+closed extension of {lean}`K` has values in a subextension of transcendence degree at most
+{lean}`d`, then the Krull dimension of {lean}`B` is at most {lean}`d`. -/
 theorem ringKrullDim_le_of_forall_exists_intermediateField
     (h : ∀ (E : Type v) [Field E] [IsAlgClosed E] [Algebra K E] (f : B →ₐ[K] E),
       ∃ T : IntermediateField K E, Algebra.trdeg K T ≤ d ∧ ∀ b, f b ∈ T) :
@@ -69,8 +74,8 @@ theorem ringKrullDim_le_of_forall_exists_intermediateField
   refine WithBot.coe_le_coe.mpr ((Cardinal.toENat.monotone' hle).trans_eq ?_)
   simp
 
-/-- A point of an algebra of finite type and of Krull dimension at most `d` has values in a
-subextension of transcendence degree at most `d`. -/
+/-- A point of an algebra of finite type and of Krull dimension at most {lean}`d` has values in a
+subextension of transcendence degree at most {lean}`d`. -/
 theorem exists_intermediateField_of_ringKrullDim_le [Algebra.FiniteType K B]
     (hB : ringKrullDim B ≤ d) {E : Type*} [Field E] [Algebra K E] (f : B →ₐ[K] E) :
     ∃ T : IntermediateField K E, Algebra.trdeg K T ≤ d ∧ ∀ b, f b ∈ T := by
@@ -94,9 +99,9 @@ theorem exists_intermediateField_of_ringKrullDim_le [Algebra.FiniteType K B]
   rw [← Cardinal.cast_toNat_of_lt_aleph0 hfin]
   exact_mod_cast hdim
 
-/-- An algebra of finite type over a field has Krull dimension at most `d` exactly when each point
-in an algebraically closed extension has values in a subextension of transcendence degree at most
-`d`. -/
+/-- An algebra of finite type over a field has Krull dimension at most {lean}`d` exactly when each
+point in an algebraically closed extension has values in a subextension of transcendence degree at
+most {lean}`d`. -/
 theorem ringKrullDim_le_iff_forall_exists_intermediateField [Algebra.FiniteType K B] :
     ringKrullDim B ≤ d ↔ ∀ (E : Type v) [Field E] [IsAlgClosed E] [Algebra K E] (f : B →ₐ[K] E),
       ∃ T : IntermediateField K E, Algebra.trdeg K T ≤ d ∧ ∀ b, f b ∈ T :=

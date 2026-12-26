@@ -9,49 +9,57 @@ public import Mathlib.RingTheory.Artinian.Module
 public import TauCeti.RingTheory.MatlisDuality.Basic
 
 import TauCeti.RingTheory.Artinian.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Embedding Artinian modules into finite powers of the dual regular module
 
-Let `R` be a commutative ring, `E` an `R`-module and `A` an `R`-algebra. If evaluation
-`N → D_R (D_R N)` is injective for an Artinian left `A`-module `N`, as it is when `E` is an
-injective cogenerator of `R`-modules, then `N` embeds into a finite power of `D_R A`, the dual of
-the right regular module (`TauCeti.exists_injective_linearMap_pi_matlisDual`). A functional on `N`
-that does not kill an element gives, through the Hom-tensor adjunction
-`TauCeti.MatlisDual.equivLinearMapDualRegular`, a map `N → D_R A` that does not kill it, and
-finitely many such maps suffice as `N` is Artinian (`IsArtinian.exists_injective_linearMap_pi`).
+Let $`R` be a commutative ring, $`E` an $`R`-module and $`A` an $`R`-algebra. If evaluation
+$`N \to D_R(D_R(N))` is injective for an Artinian left $`A`-module $`N`, as it is when $`E` is an
+injective cogenerator of $`R`-modules, then $`N` embeds into a finite power of $`D_R A`, the dual of
+the right regular module ({forward}`TauCeti.exists_injective_linearMap_pi_matlisDual`). A functional
+on $`N` that does not kill an element gives, through the Hom-tensor adjunction
+{name}`TauCeti.MatlisDual.equivLinearMapDualRegular`, a map $`N \to D_R A` that does not kill it,
+and finitely many such maps suffice as $`N` is Artinian
+({name}`IsArtinian.exists_injective_linearMap_pi`).
 
-If `N` is moreover injective, the embedding splits (`TauCeti.exists_retract_pi_matlisDual`).
+If $`N` is moreover injective, the embedding splits
+({forward}`TauCeti.exists_retract_pi_matlisDual`).
 
-Suppose now that `E` is injective and that each `Hom_R(R ⧸ 𝔪, E)` has length one, the conditions
-under which `D_R` is Matlis duality on modules of finite length over `R`. Then an injective
-`A`-module `N` of finite length over `R` is a cogenerator over its endomorphism ring
-`B = Module.End A N`: every nonzero element of every `B`-module is detected by a `B`-linear map to
-`N` (`TauCeti.exists_linearMap_end_apply_ne_zero_of_injective`).
+Suppose now that $`E` is injective and that each $`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has
+length one, the conditions under which $`D_R` is Matlis duality on modules of finite length over
+$`R`. Then an injective $`A`-module $`N` of finite length over $`R` is a cogenerator over its
+endomorphism ring $`B = \operatorname{End}_A(N)`: every nonzero element of every $`B`-module is
+detected by a $`B`-linear map to $`N`
+({forward}`TauCeti.exists_linearMap_end_apply_ne_zero_of_injective`).
 
 ## Implementation notes
 
-Write `D = D_R = Hom_R(-, E)`, with `E` injective and each `Hom_R(R ⧸ 𝔪, E)` of length one; then
-`E` separates points, so evaluation `N → D (D N)` is injective, and Matlis biduality holds for
-modules of finite length over `R`. As `N` is Artinian, it is a retract of a finite power `(D A)ⁿ`,
-with split embedding `s` and retraction `r`; write `sᵢ` and `rᵢ` for their coordinates. By
-naturality of the Hom-tensor adjunction `adj` (`TauCeti.MatlisDual.equivLinearMapDualRegular`) each
-map `D N → B`, `χ ↦ rᵢ ∘ adj χ`, is right `B`-linear; dualizing it and applying biduality gives a
-`B`-linear map `D B → N`. Together these maps embed `D B` into `Nⁿ`
-(`TauCeti.exists_injective_matlisDual_end`), because `b = ∑ᵢ rᵢ ∘ sᵢ ∘ b` for every `b ∈ B`. As
-`D B` detects the nonzero elements of every `B`-module, by the adjunction for `B`, so does `N`.
+Write $`D = D_R = \operatorname{Hom}_R(-, E)`, with $`E` injective and each
+$`\operatorname{Hom}_R(R / \mathfrak{m}, E)` of length one; then $`E` separates points, so
+evaluation $`N \to D(D(N))` is injective, and Matlis biduality holds for modules of finite length
+over $`R`. As $`N` is Artinian, it is a retract of a finite power $`(D A)^n`, with split embedding
+$`s` and retraction $`r`; write $`s_i` and $`r_i` for their coordinates. By naturality of the
+Hom-tensor adjunction $`\operatorname{adj}` ({name}`TauCeti.MatlisDual.equivLinearMapDualRegular`)
+each map $`D N \to B`, $`\chi \mapsto r_i \circ \operatorname{adj}(\chi)`, is right $`B`-linear;
+dualizing it and applying biduality gives a $`B`-linear map $`D B \to N`. Together these maps embed
+$`D B` into $`N^n` ({forward}`TauCeti.exists_injective_matlisDual_end`), because
+$`b = \sum_i r_i \circ s_i \circ b` for every $`b \in B`. As $`D B` detects the nonzero elements of
+every $`B`-module, by the adjunction for $`B`, so does $`N`.
 
 ## Main results
 
-* `TauCeti.exists_injective_linearMap_pi_matlisDual`: an Artinian module with injective evaluation
-  into its double dual embeds into a finite power of `D_R A`.
-* `TauCeti.exists_retract_pi_matlisDual`: if it is moreover injective, it is a retract of a finite
-  power of `D_R A`.
-* `TauCeti.exists_injective_matlisDual_end`: if `E` is injective and each `Hom_R(R ⧸ 𝔪, E)` has
-  length one, the dual of the endomorphism ring of an injective module `N` of finite length over
-  `R` embeds into a finite power of `N`.
-* `TauCeti.exists_linearMap_end_apply_ne_zero_of_injective`: under the same hypotheses, `N` is a
-  cogenerator over its endomorphism ring.
+* {forward}`TauCeti.exists_injective_linearMap_pi_matlisDual`: an Artinian module with injective
+  evaluation into its double dual embeds into a finite power of $`D_R A`.
+* {forward}`TauCeti.exists_retract_pi_matlisDual`: if it is moreover injective, it is a retract of a
+  finite power of $`D_R A`.
+* {forward}`TauCeti.exists_injective_matlisDual_end`: if $`E` is injective and each
+  $`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has length one, the dual of the endomorphism ring of
+  an injective module $`N` of finite length over $`R` embeds into a finite power of $`N`.
+* {forward}`TauCeti.exists_linearMap_end_apply_ne_zero_of_injective`: under the same hypotheses,
+  $`N` is a cogenerator over its endomorphism ring.
 -/
 
 public section
@@ -67,9 +75,9 @@ section Cogenerator
 variable {R : Type u} [CommRing R] {E : Type v} [AddCommGroup E] [Module R E] {A : Type t} [Ring A]
   [Algebra R A] {N : Type w} [AddCommGroup N] [Module R N] [Module A N] [IsScalarTower R A N]
 
-/-- **Embedding into a finite power of `D_R A`.** An Artinian left `A`-module `N` for which
-evaluation `N → D_R (D_R N)` is injective, as it is when `E` is an injective cogenerator of
-`R`-modules, embeds into a finite power of `D_R A`. -/
+/-- *Embedding into a finite power of $`D_R A`.* An Artinian left {lean}`A`-module {lean}`N` for
+which evaluation $`N \to D_R(D_R(N))` is injective, as it is when {lean}`E` is an injective
+cogenerator of {lean}`R`-modules, embeds into a finite power of $`D_R A`. -/
 theorem exists_injective_linearMap_pi_matlisDual [IsArtinian A N]
     (hEval : Function.Injective (MatlisDual.evalₗ R E N)) :
     ∃ (n : ℕ) (g : N →ₗ[A] (Fin n → MatlisDual R E A)), Function.Injective g := by
@@ -90,11 +98,11 @@ variable {R : Type u} [CommRing R] {E : Type v} [AddCommGroup E] [Module R E] {A
   [Algebra R A] [Small.{w} A] {N : Type w} [AddCommGroup N] [Module R N] [Module A N]
   [IsScalarTower R A N] [Module.Injective A N]
 
-/-- **A retract of a finite power of `D_R A`.** An injective Artinian left `A`-module `N` for which
-evaluation `N → D_R (D_R N)` is injective, as it is when `E` is an injective cogenerator of
-`R`-modules, is a retract of a finite power of `D_R A`: the embedding of
-`TauCeti.exists_injective_linearMap_pi_matlisDual` splits. The module `N` may live in any universe
-in which `A` is small. -/
+/-- *A retract of a finite power of $`D_R A`.* An injective Artinian left {lean}`A`-module {lean}`N`
+for which evaluation $`N \to D_R(D_R(N))` is injective, as it is when {lean}`E` is an injective
+cogenerator of {lean}`R`-modules, is a retract of a finite power of $`D_R A`: the embedding of
+{name}`TauCeti.exists_injective_linearMap_pi_matlisDual` splits. The module {lean}`N` may live in
+any universe in which {lean}`A` is small. -/
 theorem exists_retract_pi_matlisDual [IsArtinian A N]
     (hEval : Function.Injective (MatlisDual.evalₗ R E N)) :
     ∃ (n : ℕ) (s : N →ₗ[A] Fin n → MatlisDual R E A) (r : (Fin n → MatlisDual R E A) →ₗ[A] N),
@@ -107,11 +115,12 @@ variable [Module.Injective R E] [Small.{v} R]
   (hE : ∀ 𝔪 : Ideal R, 𝔪.IsMaximal → Module.length R (R ⧸ 𝔪 →ₗ[R] E) = 1)
 include hE
 
-/-- **The dual of the endomorphism ring embeds into a finite power.** Let `E` be an injective
-`R`-module such that each `Hom_R(R ⧸ 𝔪, E)` has length one, and let `N` be an injective left
-`A`-module of finite length over `R`, with endomorphism ring `B = Module.End A N`. Then `D_R B`
-embeds into a finite power `Nⁿ` as a left `B`-module. The hypotheses on `E` give the split
-embedding of `N` into a finite power of `D_R A` and Matlis biduality for `N`. -/
+/-- *The dual of the endomorphism ring embeds into a finite power.* Let {lean}`E` be an injective
+{lean}`R`-module such that each $`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has length one, and let
+{lean}`N` be an injective left {lean}`A`-module of finite length over {lean}`R`, with endomorphism
+ring $`B` = {lean}`Module.End A N`. Then $`D_R B` embeds into a finite power $`N^n` as a left
+$`B`-module. The hypotheses on {lean}`E` give the split embedding of {lean}`N` into a finite power
+of $`D_R A` and Matlis biduality for {lean}`N`. -/
 theorem exists_injective_matlisDual_end (hN : IsFiniteLength R N) :
     ∃ (n : ℕ) (σ : MatlisDual R E (Module.End A N) →ₗ[Module.End A N] Fin n → N),
       Function.Injective σ := by
@@ -149,10 +158,11 @@ theorem exists_injective_matlisDual_end (hN : IsFiniteLength R N) :
   rw [hb b, map_sum]
   simp [h0]
 
-/-- **An injective module is a cogenerator over its endomorphism ring.** Let `E` be an injective
-`R`-module such that each `Hom_R(R ⧸ 𝔪, E)` has length one, and let `N` be an injective left
-`A`-module of finite length over `R`. Then every nonzero element `y` of every module `Y` over
-`B = Module.End A N` is detected by a `B`-linear map `Y → N`. -/
+/-- *An injective module is a cogenerator over its endomorphism ring.* Let {lean}`E` be an injective
+{lean}`R`-module such that each $`\operatorname{Hom}_R(R / \mathfrak{m}, E)` has length one, and let
+{lean}`N` be an injective left {lean}`A`-module of finite length over {lean}`R`. Then every nonzero
+element {lean}`y` of every module {lean}`Y` over $`B` = {lean}`Module.End A N` is detected by a
+$`B`-linear map $`Y \to N`. -/
 theorem exists_linearMap_end_apply_ne_zero_of_injective (hN : IsFiniteLength R N) {Y : Type*}
     [AddCommGroup Y] [Module (Module.End A N) Y] {y : Y} (hy : y ≠ 0) :
     ∃ h : Y →ₗ[Module.End A N] N, h y ≠ 0 := by

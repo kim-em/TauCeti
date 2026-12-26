@@ -7,16 +7,21 @@ module
 
 public import TauCeti.RingTheory.LaurentSeries.Basic
 public import TauCeti.RingTheory.PowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constants are integrally closed in Laurent series
 
-For an integral domain `R`, every Laurent series integral over `R` is the constant series
-given by its degree-zero coefficient. The instance `TauCeti.LaurentSeries.isIntegrallyClosedIn`
-lets `TauCeti.rootsOfUnityMulEquiv` identify the roots of unity of `R⸨X⸩` with those of `R`.
+For an integral domain $`R`, every Laurent series integral over $`R` is the constant series given by
+its degree-zero coefficient. The instance {forward}`TauCeti.LaurentSeries.isIntegrallyClosedIn` lets
+{name (scope := "TauCeti.RingTheory.RootsOfUnity.IntegrallyClosed")}`TauCeti.rootsOfUnityMulEquiv`
+identify the roots of unity of $`R((X))` with those of $`R`.
 
-For a field `K` this identifies the automorphisms of a ramified extension
-`K⸨X⸩ ⊆ K⸨u⸩`, `u ^ d = X`, with rescalings `u ↦ η u` by roots of unity `η ∈ K`.
+For a field $`K` this identifies the automorphisms of a ramified extension
+$`K((X)) \subseteq K((u))`, $`u^d = X`, with rescalings $`u \mapsto \eta u` by roots of unity
+$`\eta \in K`.
 -/
 
 public section
@@ -36,8 +41,8 @@ private theorem isIntegrallyClosedIn_of_field (K : Type*) [Field K] :
       (IsFractionRing.injective K⟦X⟧ K⸨X⸩)).mp hf)
   exact ⟨c, (IsScalarTower.algebraMap_apply K K⟦X⟧ K⸨X⸩ c).symm⟩
 
-/-- A domain `R` is integrally closed in its Laurent series ring. Every series integral over
-`R` is the constant series given by its coefficient of degree zero. -/
+/-- A domain {lean}`R` is integrally closed in its Laurent series ring. Every series integral over
+{lean}`R` is the constant series given by its coefficient of degree zero. -/
 instance isIntegrallyClosedIn (R : Type*) [CommRing R] [IsDomain R] :
     IsIntegrallyClosedIn R R⸨X⸩ := by
   let K := FractionRing R

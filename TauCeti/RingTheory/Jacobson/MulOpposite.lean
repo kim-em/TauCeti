@@ -10,46 +10,53 @@ public import Mathlib.RingTheory.Length
 public import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 public import TauCeti.RingTheory.Jacobson.Basic
 public import TauCeti.RingTheory.Jacobson.Semiperfect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jacobson radical, and semiprimary and semiperfect rings, are left-right symmetric
 
-`Ring.jacobson R` is the intersection of the maximal *left* ideals of `R`, so nothing about the
-definition is symmetric in the two sides. Mathlib knows the resulting ideal is two-sided, but it
-does not record the sharper statement that the *same* ideal is cut out by the maximal right
-ideals, and consequently it leaves the transfer of `IsSemiprimaryRing` to the opposite ring as a
-`proof_wanted` in `Mathlib/RingTheory/SimpleModule/WedderburnArtin.lean`, annotated "Need
+{name}`Ring.jacobson` of $`R` is the intersection of the maximal _left_ ideals of $`R`, so nothing
+about the definition is symmetric in the two sides. Mathlib knows the resulting ideal is two-sided,
+but it does not record the sharper statement that the _same_ ideal is cut out by the maximal right
+ideals, and consequently it leaves the transfer of {name}`IsSemiprimaryRing` to the opposite ring as
+a {name}`proof_wanted` in {module}`Mathlib.RingTheory.SimpleModule.WedderburnArtin`, annotated "Need
 left-right symmetry of Jacobson radical".
 
 This file supplies that symmetry and the transfer of semiprimarity it was wanted for. The route is
-the elementwise description of the radical proved in `TauCeti/RingTheory/Jacobson/Basic.lean`: `x`
-lies in `Ring.jacobson R` exactly when `1 + y * x` is a unit for every `y`, and hence, by
-`TauCeti.isUnit_one_add_mul_comm`, exactly when `1 + x * y` is a unit for every `y`. The second
-description is the first one read in `Rᵐᵒᵖ`, so the radical of the opposite ring is the opposite
-of the radical.
+the elementwise description of the radical proved in {module}`TauCeti.RingTheory.Jacobson.Basic`:
+$`x` lies in {name}`Ring.jacobson` of $`R` exactly when $`1 + y \cdot x` is a unit for every $`y`,
+and hence, by {name}`TauCeti.isUnit_one_add_mul_comm`, exactly when $`1 + x \cdot y` is a unit for
+every $`y`. The second description is the first one read in $`R^{mop}`, so the radical of the
+opposite ring is the opposite of the radical.
 
 ## Main results
 
-* `TauCeti.Ring.op_mem_jacobson_mulOpposite_iff`: `MulOpposite.op x` lies in `Ring.jacobson Rᵐᵒᵖ`
-  exactly when `x` lies in `Ring.jacobson R` -- the left-right symmetry, in membership form.
-* `TauCeti.Ring.quotientJacobsonMulOppositeRingEquiv`: the resulting identification
-  `Rᵐᵒᵖ ⧸ Ring.jacobson Rᵐᵒᵖ ≃+* (R ⧸ Ring.jacobson R)ᵐᵒᵖ`, as an isomorphism of algebras
-  `TauCeti.Ring.quotientJacobsonMulOppositeAlgEquiv`. The two residue rings have the same length
-  (`TauCeti.Ring.length_quotient_jacobson_mulOpposite`) and the same dimension
-  (`TauCeti.Ring.finrank_quotient_jacobson_mulOpposite`).
-* `TauCeti.isSemiprimaryRing_mulOpposite_iff` and `TauCeti.IsSemiprimaryRing.mulOpposite`:
-  semiprimarity passes to the opposite ring.
-* `TauCeti.isSemiperfectRing_mulOpposite_iff` and `TauCeti.IsSemiperfectRing.mulOpposite`:
-  so does semiperfectness, since idempotents of the two radical quotients correspond.
+* {forward}`TauCeti.Ring.op_mem_jacobson_mulOpposite_iff`: {forward_lean}`MulOpposite.op x` lies in
+  {name}`Ring.jacobson` of $`R^{mop}` exactly when $`x` lies in {name}`Ring.jacobson` of $`R` --
+  the left-right symmetry, in membership form.
+* {forward}`TauCeti.Ring.quotientJacobsonMulOppositeRingEquiv`: the resulting identification
+  $`R^{mop} / \operatorname{jacobson}(R^{mop}) \simeq_{+*} (R / \operatorname{jacobson}(R))^{mop}`,
+  a ring isomorphism, and as an isomorphism of algebras
+  {forward}`TauCeti.Ring.quotientJacobsonMulOppositeAlgEquiv`. The two residue rings have the same
+  length ({forward}`TauCeti.Ring.length_quotient_jacobson_mulOpposite`) and the same dimension
+  ({forward}`TauCeti.Ring.finrank_quotient_jacobson_mulOpposite`).
+* {forward}`TauCeti.isSemiprimaryRing_mulOpposite_iff` and
+  {forward}`TauCeti.IsSemiprimaryRing.mulOpposite`: semiprimarity passes to the opposite ring.
+* {forward}`TauCeti.isSemiperfectRing_mulOpposite_iff` and
+  {forward}`TauCeti.IsSemiperfectRing.mulOpposite`: so does semiperfectness, since idempotents of
+  the two radical quotients correspond.
 
-Hopkins-Levitzki, `IsSemiprimaryRing.isNoetherian_iff_isArtinian`, applies to `Rᵐᵒᵖ` through the
-instance `TauCeti.IsSemiprimaryRing.mulOpposite`. For a semiprimary ring `R` (for instance a left
-Artinian ring) this settles that `Rᵐᵒᵖ` is Noetherian exactly when it is Artinian, the statement
-that `WedderburnArtin.lean` records as waiting on the same symmetry.
+Hopkins-Levitzki, {name}`IsSemiprimaryRing.isNoetherian_iff_isArtinian`, applies to $`R^{mop}`
+through the instance {forward}`TauCeti.IsSemiprimaryRing.mulOpposite`. For a semiprimary ring $`R`
+(for instance a left Artinian ring) this settles that $`R^{mop}` is Noetherian exactly when it is
+Artinian, the statement that
+{module}`Mathlib.RingTheory.SimpleModule.WedderburnArtin` records as waiting on the same symmetry.
 
 ## References
 
-* T. Y. Lam, *A First Course in Noncommutative Rings*, 2nd ed., Chapter 8, introduction, p. 345,
+* T. Y. Lam, _A First Course in Noncommutative Rings_, 2nd ed., Chapter 8, introduction, p. 345,
   for the left-right symmetry of semiperfectness.
 -/
 
@@ -65,33 +72,34 @@ namespace Ring
 
 variable {R}
 
-/-- **Left-right symmetry of the Jacobson radical**: the intersection of the maximal left ideals
-of `Rᵐᵒᵖ` is the opposite of the intersection of the maximal left ideals of `R`, which is to say
-that the Jacobson radical of `R` is also the intersection of its maximal right ideals. -/
+/-- *Left-right symmetry of the Jacobson radical*: the intersection of the maximal left ideals of
+$`R^{mop}` is the opposite of the intersection of the maximal left ideals of {lean}`R`, which is to
+say that the Jacobson radical of {lean}`R` is also the intersection of its maximal right ideals. -/
 theorem op_mem_jacobson_mulOpposite_iff {x : R} :
     op x ∈ Ring.jacobson Rᵐᵒᵖ ↔ x ∈ Ring.jacobson R := by
   rw [mem_jacobson_iff_isUnit_one_add_mul_left, mem_jacobson_iff_isUnit_one_add_mul_right,
     op_surjective.forall]
   exact forall_congr' fun y => by rw [← op_one, ← op_mul, ← op_add, isUnit_op]
 
-/-- `TauCeti.Ring.op_mem_jacobson_mulOpposite_iff` phrased for an element of `Rᵐᵒᵖ`. -/
+/-- {name}`TauCeti.Ring.op_mem_jacobson_mulOpposite_iff` phrased for an element of $`R^{mop}`. -/
 @[simp]
 theorem mem_jacobson_mulOpposite_iff {X : Rᵐᵒᵖ} :
     X ∈ Ring.jacobson Rᵐᵒᵖ ↔ X.unop ∈ Ring.jacobson R := by
   conv_lhs => rw [← op_unop X]
   exact op_mem_jacobson_mulOpposite_iff
 
-/-- The Jacobson radical of `Rᵐᵒᵖ` is, as a set, the `op`-image of the Jacobson radical of `R`. -/
+/-- The Jacobson radical of $`R^{mop}` is, as a set, the {name}`op`-image of the Jacobson radical of
+{lean}`R`. -/
 theorem coe_jacobson_mulOpposite (R : Type*) [Ring R] :
     (Ring.jacobson Rᵐᵒᵖ : Set Rᵐᵒᵖ) = unop ⁻¹' (Ring.jacobson R) :=
   Set.ext fun _ => mem_jacobson_mulOpposite_iff
 
-/-- The symmetry passes to the powers of the radical: `op` reverses products, so a product of `n`
-elements of `Ring.jacobson R` is the opposite of a product of `n` elements of
-`Ring.jacobson Rᵐᵒᵖ`, taken in the other order.
+/-- The symmetry passes to the powers of the radical: {name}`op` reverses products, so a product of
+{lean}`n` elements of {lean}`Ring.jacobson R` is the opposite of a product of {lean}`n` elements of
+{lean}`Ring.jacobson Rᵐᵒᵖ`, taken in the other order.
 
-This is the forward half of `TauCeti.Ring.op_mem_jacobson_mulOpposite_pow_iff`, which is the form
-to use. -/
+This is the forward half of {forward}`TauCeti.Ring.op_mem_jacobson_mulOpposite_pow_iff`, which is
+the form to use. -/
 private theorem op_mem_jacobson_pow (n : ℕ) (x : R) (hx : x ∈ Ring.jacobson R ^ n) :
     op x ∈ Ring.jacobson Rᵐᵒᵖ ^ n := by
   induction n generalizing x with
@@ -104,8 +112,8 @@ private theorem op_mem_jacobson_pow (n : ℕ) (x : R) (hx : x ∈ Ring.jacobson 
     · rw [op_add]
       exact Ideal.add_mem _ ha hb
 
-/-- The reverse half of `TauCeti.Ring.op_mem_jacobson_mulOpposite_pow_iff`, the same induction run
-in the opposite ring. -/
+/-- The reverse half of {forward}`TauCeti.Ring.op_mem_jacobson_mulOpposite_pow_iff`, the same
+induction run in the opposite ring. -/
 private theorem unop_mem_jacobson_pow (n : ℕ) (X : Rᵐᵒᵖ) (hX : X ∈ Ring.jacobson Rᵐᵒᵖ ^ n) :
     X.unop ∈ Ring.jacobson R ^ n := by
   induction n generalizing X with
@@ -118,16 +126,17 @@ private theorem unop_mem_jacobson_pow (n : ℕ) (X : Rᵐᵒᵖ) (hX : X ∈ Rin
     · rw [unop_add]
       exact Ideal.add_mem _ hA hB
 
-/-- The left-right symmetry of the Jacobson radical, at the level of powers: `op x` lies in the
-`n`-th power of `Ring.jacobson Rᵐᵒᵖ` exactly when `x` lies in the `n`-th power of
-`Ring.jacobson R`. -/
+/-- The left-right symmetry of the Jacobson radical, at the level of powers: {lean}`op x` lies in
+the {lean}`n`-th power of {lean}`Ring.jacobson Rᵐᵒᵖ` exactly when {lean}`x` lies in the {lean}`n`-th
+power of {lean}`Ring.jacobson R`. -/
 theorem op_mem_jacobson_mulOpposite_pow_iff {x : R} {n : ℕ} :
     op x ∈ Ring.jacobson Rᵐᵒᵖ ^ n ↔ x ∈ Ring.jacobson R ^ n := by
   refine ⟨fun h => ?_, op_mem_jacobson_pow n x⟩
   have h' := unop_mem_jacobson_pow n (op x) h
   rwa [unop_op] at h'
 
-/-- `TauCeti.Ring.op_mem_jacobson_mulOpposite_pow_iff` phrased for an element of `Rᵐᵒᵖ`. -/
+/-- {name}`TauCeti.Ring.op_mem_jacobson_mulOpposite_pow_iff` phrased for an element of $`R^{mop}`.
+-/
 @[simp]
 theorem mem_jacobson_mulOpposite_pow_iff {X : Rᵐᵒᵖ} {n : ℕ} :
     X ∈ Ring.jacobson Rᵐᵒᵖ ^ n ↔ X.unop ∈ Ring.jacobson R ^ n := by
@@ -152,24 +161,24 @@ theorem isNilpotent_jacobson_mulOpposite_iff :
     rw [hn] at hX'
     simpa [Ideal.mem_bot] using hX'
 
-/-- Reduction modulo the Jacobson radical, read in the opposite ring: this sends `op x` to
-`op (Ideal.Quotient.mk (Ring.jacobson R) x)`. -/
+/-- Reduction modulo the Jacobson radical, read in the opposite ring: this sends
+$`\operatorname{op} x` to {lean}`fun x : R => op (Ideal.Quotient.mk (Ring.jacobson R) x)`. -/
 private def opQuotientMk : Rᵐᵒᵖ →+* (R ⧸ Ring.jacobson R)ᵐᵒᵖ :=
   RingHom.op (Ideal.Quotient.mk (Ring.jacobson R))
 
-/-- `TauCeti.Ring.opQuotientMk` on `op`-generators. This is how `RingHom.op` is defined, so the
-computation is definitional; every later use of `TauCeti.Ring.opQuotientMk` goes through this
-lemma rather than through the definition. -/
+/-- {name}`TauCeti.Ring.opQuotientMk` on {name}`op`-generators. This is how {name}`RingHom.op` is
+defined, so the computation is definitional; every later use of {name}`TauCeti.Ring.opQuotientMk`
+goes through this lemma rather than through the definition. -/
 private theorem opQuotientMk_op (x : R) :
     opQuotientMk R (op x) = op (Ideal.Quotient.mk (Ring.jacobson R) x) := rfl
 
-/-- `TauCeti.Ring.opQuotientMk` is surjective, since `Ideal.Quotient.mk` is. -/
+/-- {name}`TauCeti.Ring.opQuotientMk` is surjective, since {name}`Ideal.Quotient.mk` is. -/
 private theorem opQuotientMk_surjective : Function.Surjective (opQuotientMk R) := fun Y => by
   obtain ⟨x, hx⟩ := Ideal.Quotient.mk_surjective Y.unop
   exact ⟨op x, by rw [opQuotientMk_op, hx, op_unop]⟩
 
-/-- The kernel of `TauCeti.Ring.opQuotientMk` is the Jacobson radical of `Rᵐᵒᵖ`: this is the
-left-right symmetry again. -/
+/-- The kernel of {name}`TauCeti.Ring.opQuotientMk` is the Jacobson radical of $`R^{mop}`: this is
+the left-right symmetry again. -/
 private theorem ker_opQuotientMk : RingHom.ker (opQuotientMk R) = Ring.jacobson Rᵐᵒᵖ := by
   ext X
   induction X using MulOpposite.rec' with
@@ -183,8 +192,8 @@ noncomputable def quotientJacobsonMulOppositeRingEquiv :
   (Ideal.quotEquivOfEq (ker_opQuotientMk R).symm).trans
     (RingHom.quotientKerEquivOfSurjective (opQuotientMk_surjective R))
 
-/-- `TauCeti.Ring.quotientJacobsonMulOppositeRingEquiv` is reduction modulo the radical read in
-`Rᵐᵒᵖ`: it sends the class of `op x` to the opposite of the class of `x`. -/
+/-- {name}`TauCeti.Ring.quotientJacobsonMulOppositeRingEquiv` is reduction modulo the radical read
+in $`R^{mop}`: it sends the class of {lean}`op x` to the opposite of the class of {lean}`x`. -/
 @[simp]
 theorem quotientJacobsonMulOppositeRingEquiv_mk (x : R) :
     quotientJacobsonMulOppositeRingEquiv R (Ideal.Quotient.mk (Ring.jacobson Rᵐᵒᵖ) (op x)) =
@@ -192,15 +201,15 @@ theorem quotientJacobsonMulOppositeRingEquiv_mk (x : R) :
   rw [quotientJacobsonMulOppositeRingEquiv, RingEquiv.trans_apply, Ideal.quotEquivOfEq_mk,
     RingHom.quotientKerEquivOfSurjective_apply_mk, opQuotientMk_op]
 
-/-- The inverse of `TauCeti.Ring.quotientJacobsonMulOppositeRingEquiv`, on generators. -/
+/-- The inverse of {name}`TauCeti.Ring.quotientJacobsonMulOppositeRingEquiv`, on generators. -/
 @[simp]
 theorem quotientJacobsonMulOppositeRingEquiv_symm_op_mk (x : R) :
     (quotientJacobsonMulOppositeRingEquiv R).symm (op (Ideal.Quotient.mk (Ring.jacobson R) x)) =
       Ideal.Quotient.mk (Ring.jacobson Rᵐᵒᵖ) (op x) :=
   (RingEquiv.symm_apply_eq _).mpr (quotientJacobsonMulOppositeRingEquiv_mk R x).symm
 
-/-- `TauCeti.Ring.quotientJacobsonMulOppositeRingEquiv` as an isomorphism of `k`-algebras, for an
-algebra `R` over a commutative ring `k`. -/
+/-- {name}`TauCeti.Ring.quotientJacobsonMulOppositeRingEquiv` as an isomorphism of
+{lean}`k`-algebras, for an algebra {lean}`R` over a commutative ring {lean}`k`. -/
 noncomputable def quotientJacobsonMulOppositeAlgEquiv (k : Type*) [CommRing k] [Algebra k R] :
     (Rᵐᵒᵖ ⧸ Ring.jacobson Rᵐᵒᵖ) ≃ₐ[k] (R ⧸ Ring.jacobson R)ᵐᵒᵖ :=
   .ofCommutes (e := quotientJacobsonMulOppositeRingEquiv R) fun c ↦ by
@@ -208,8 +217,8 @@ noncomputable def quotientJacobsonMulOppositeAlgEquiv (k : Type*) [CommRing k] [
       quotientJacobsonMulOppositeRingEquiv_mk, Ideal.Quotient.mk_algebraMap,
       MulOpposite.algebraMap_apply]
 
-/-- `TauCeti.Ring.quotientJacobsonMulOppositeAlgEquiv` is the ring isomorphism
-`TauCeti.Ring.quotientJacobsonMulOppositeRingEquiv`. -/
+/-- {name}`TauCeti.Ring.quotientJacobsonMulOppositeAlgEquiv` is the ring isomorphism
+{name}`TauCeti.Ring.quotientJacobsonMulOppositeRingEquiv`. -/
 @[simp]
 theorem quotientJacobsonMulOppositeAlgEquiv_apply (k : Type*) [CommRing k] [Algebra k R]
     (x : Rᵐᵒᵖ ⧸ Ring.jacobson Rᵐᵒᵖ) :
@@ -223,9 +232,10 @@ theorem length_quotient_jacobson_mulOpposite (k : Type*) [CommRing k] [Algebra k
   ((quotientJacobsonMulOppositeAlgEquiv R k).toLinearEquiv.trans
     (MulOpposite.opLinearEquiv k).symm).length_eq
 
-/-- **The residue ring modulo the Jacobson radical has the same dimension for the opposite
-algebra**: over a commutative ring `k`, `Rᵐᵒᵖ ⧸ Ring.jacobson Rᵐᵒᵖ` and `R ⧸ Ring.jacobson R` have
-the same `k`-dimension, through `TauCeti.Ring.quotientJacobsonMulOppositeAlgEquiv`. -/
+/-- *The residue ring modulo the Jacobson radical has the same dimension for the opposite algebra*:
+over a commutative ring {lean}`k`, {lean}`Rᵐᵒᵖ ⧸ Ring.jacobson Rᵐᵒᵖ` and {lean}`R ⧸ Ring.jacobson R`
+have the same {lean}`k`-dimension, through {name}`TauCeti.Ring.quotientJacobsonMulOppositeAlgEquiv`.
+-/
 theorem finrank_quotient_jacobson_mulOpposite (k : Type*) [CommRing k] [Algebra k R] :
     Module.finrank k (Rᵐᵒᵖ ⧸ Ring.jacobson Rᵐᵒᵖ) = Module.finrank k (R ⧸ Ring.jacobson R) :=
   (quotientJacobsonMulOppositeAlgEquiv R k).toLinearEquiv.finrank_eq.trans
@@ -239,21 +249,21 @@ theorem isSemisimpleRing_quotient_jacobson_mulOpposite_iff :
 
 end Ring
 
-/-- **Semiprimarity is left-right symmetric**, discharging Mathlib's `proof_wanted`
-`isSemiprimaryRing_mulOpposite_iff`. -/
+/-- *Semiprimarity is left-right symmetric*, discharging Mathlib's {name}`proof_wanted`
+{name}`isSemiprimaryRing_mulOpposite_iff`. -/
 theorem isSemiprimaryRing_mulOpposite_iff : IsSemiprimaryRing Rᵐᵒᵖ ↔ IsSemiprimaryRing R := by
   rw [isSemiprimaryRing_iff, isSemiprimaryRing_iff,
     Ring.isSemisimpleRing_quotient_jacobson_mulOpposite_iff,
     Ring.isNilpotent_jacobson_mulOpposite_iff]
 
-/-- The opposite of a semiprimary ring is semiprimary, discharging Mathlib's `proof_wanted`
-`IsSemiprimaryRing.mulOpposite`. -/
+/-- The opposite of a semiprimary ring is semiprimary, discharging Mathlib's {name}`proof_wanted`
+{name}`IsSemiprimaryRing.mulOpposite`. -/
 instance IsSemiprimaryRing.mulOpposite [IsSemiprimaryRing R] : IsSemiprimaryRing Rᵐᵒᵖ :=
   (isSemiprimaryRing_mulOpposite_iff R).mpr ‹_›
 
-/-- **Semiperfectness is left-right symmetric** (Lam, Chapter 8, introduction, p. 345): the radical
-quotients of `R` and `Rᵐᵒᵖ` are opposite rings, and an idempotent lifts in one exactly when its
-opposite lifts in the other. -/
+/-- *Semiperfectness is left-right symmetric* (Lam, Chapter 8, introduction, p. 345): the radical
+quotients of {lean}`R` and $`R^{mop}` are opposite rings, and an idempotent lifts in one exactly
+when its opposite lifts in the other. -/
 @[simp]
 theorem isSemiperfectRing_mulOpposite_iff : IsSemiperfectRing Rᵐᵒᵖ ↔ IsSemiperfectRing R := by
   let e := Ring.quotientJacobsonMulOppositeRingEquiv R

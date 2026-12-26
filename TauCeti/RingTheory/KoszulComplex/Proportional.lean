@@ -6,32 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.KoszulComplex.Commuting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Koszul cohomology of a proportional family
 
-Let `E` be an endomorphism of a module `M` over a commutative ring `R`, and let `c : ι → R` be
-scalars indexed by a linearly ordered type, one of which, `c i`, is a unit. This file computes the
-cohomology of the Koszul complex of the proportional family `D j = c j • E`: in degree `q` it is
-the product of one copy of `ker E` for each `q`-element index set avoiding `i`, and one copy of
-`M ⧸ range E` for each `q`-element index set containing `i`
-(`TauCeti.koszulCohomologySMulEquiv`). When `ι` has `m` elements, these are `(m - 1).choose q`
-copies of the kernel and, for `q ≥ 1`, `(m - 1).choose (q - 1)` copies of the cokernel.
+Let $`E` be an endomorphism of a module $`M` over a commutative ring $`R`, and let
+$`c : \iota \to R` be scalars indexed by a linearly ordered type, one of which, $`c(i)`, is a unit.
+This file computes the cohomology of the Koszul complex of the proportional family
+$`D j = c j \cdot E`: in degree $`q` it is the product of one copy of $`\ker E` for each
+$`q`-element index set avoiding $`i`, and one copy of $`M / \operatorname{range} E` for each
+$`q`-element index set containing $`i` ({forward}`TauCeti.koszulCohomologySMulEquiv`). When $`\iota`
+has $`m` elements, these are {forward_lean}`(m - 1).choose q` copies of the kernel and, for
+$`q \ge 1`, {forward_lean}`(m - 1).choose (q - 1)` copies of the cokernel.
 
-For scalars `g_j = c_j * g` with `c_i` a unit, acting on `M` by multiplication, take `E` to be
-multiplication by `g`. The Koszul cohomology of `g_1, …, g_m` is then a product of copies of the
-`g`-torsion `{x ∈ M | g • x = 0}` and of `M ⧸ g M`; in particular it is annihilated by `g`.
+For scalars $`g_j = c_j \cdot g` with $`c_i` a unit, acting on $`M` by multiplication, take $`E` to
+be multiplication by $`g`. The Koszul cohomology of $`g_1, \ldots, g_m` is then a product of copies
+of the $`g`-torsion $`\{x \in M \mid g \cdot x = 0\}` and of $`M / g M`; in particular it is
+annihilated by $`g`.
 
-The class of a cocycle `ω` is sent to the coefficients of `ι_i (d₀ ω)` on the index sets
-avoiding `i`, and to the classes of the coefficients of `ω` on the index sets containing `i`.
-Here `d₀` is the Koszul differential of the scalars `c j` and `ι_i` is the Koszul contraction
-`TauCeti.koszulCochainContraction`. The Koszul differential of the family is `E ∘ d₀`
-(`TauCeti.koszulCochainDifferential_smul_eq_comp`), and Cartan's formula
-`d₀ ∘ ι_i + ι_i ∘ d₀ = c i` makes the complex of `d₀` contractible.
+The class of a cocycle $`\omega` is sent to the coefficients of $`\iota_i(d_0(\omega))` on the index
+sets avoiding $`i`, and to the classes of the coefficients of $`\omega` on the index sets containing
+$`i`. Here $`d_0` is the Koszul differential of the scalars $`c(j)` and $`\iota_i` is the Koszul
+contraction {name}`TauCeti.koszulCochainContraction`. The Koszul differential of the family is
+$`E \circ d_0` ({forward}`TauCeti.koszulCochainDifferential_smul_eq_comp`), and Cartan's formula
+$`d_0 \circ \iota_i + \iota_i \circ d_0 = c i` makes the complex of $`d_0` contractible.
 
 ## References
 
-* B. Bhatt, M. Morrow and P. Scholze, *Integral `p`-adic Hodge theory*,
+* B. Bhatt, M. Morrow and P. Scholze, _Integral $`p`-adic Hodge theory_,
   Publ. Math. IHÉS 128 (2018), Lemma 7.10.
 -/
 
@@ -47,8 +52,8 @@ section CommSemiring
 
 variable [CommSemiring R] [Module R M] (c : ι → R) (E : Module.End R M)
 
-/-- The Koszul differential of the proportional family `c j • E` applies `E` to the coefficients
-of the Koszul differential of the scalars `c j`. -/
+/-- The Koszul differential of the proportional family $`c j \cdot E` applies {lean}`E` to the
+coefficients of the Koszul differential of the scalars $`c(j)`. -/
 theorem koszulCochainDifferential_smul_eq_comp (ω : Finset ι → M) :
     koszulCochainDifferential (fun j ↦ c j • E) ω =
       E ∘ koszulCochainDifferential (fun j ↦ c j • (1 : Module.End R M)) ω := by
@@ -79,7 +84,8 @@ private theorem d₀_contraction_add (ω : Finset ι → M) :
   funext J
   simp
 
-/-- The coefficients of `ι_i (d₀ ω)` on the `q`-element index sets avoiding `i`. -/
+/-- The coefficients of $`\iota_i(d_0(\omega))` on the {lean}`q`-element index sets avoiding
+{lean}`i`. -/
 private noncomputable def toKer (q : ℕ) :
     koszulCocycles (fun j ↦ c j • E) q →ₗ[R]
       ({J : Finset ι // #J = q ∧ i ∉ J} → LinearMap.ker E) :=
@@ -93,7 +99,7 @@ private noncomputable def toKer (q : ℕ) :
     rw [hω, map_zero] at h
     exact LinearMap.mem_ker.mpr h.symm
 
-/-- The classes of the coefficients on the `q`-element index sets containing `i`. -/
+/-- The classes of the coefficients on the {lean}`q`-element index sets containing {lean}`i`. -/
 private noncomputable def toCoker (q : ℕ) :
     koszulCocycles (fun j ↦ c j • E) q →ₗ[R]
       ({J : Finset ι // #J = q ∧ i ∈ J} → M ⧸ LinearMap.range E) :=
@@ -110,8 +116,8 @@ private theorem toCoker_apply {q : ℕ} (ω : koszulCocycles (fun j ↦ c j • 
     toCoker c E i q ω J = Submodule.Quotient.mk (ω.val J.val) :=
   (rfl)
 
-/-- A cocycle whose invariants vanish is a coboundary: the contraction of `ω` has coefficients in
-the range of `E` and Cartan's formula gives `c i • ω = d₀ (ι_i ω)`. -/
+/-- A cocycle whose invariants vanish is a coboundary: the contraction of {lean}`ω` has coefficients
+in the range of {lean}`E` and Cartan's formula gives $`c(i) \cdot \omega = d_0(\iota_i(\omega))`. -/
 private theorem mem_koszulCoboundaries_of_toKer_eq_zero (hu : IsUnit (c i)) {q : ℕ}
     (ω : koszulCocycles (fun j ↦ c j • E) q) (h1 : toKer c E i q ω = 0)
     (h2 : toCoker c E i q ω = 0) : ω.val ∈ koszulCoboundaries (fun j ↦ c j • E) q := by
@@ -229,10 +235,10 @@ private theorem toKer_prod_toCoker_surjective (hu : IsUnit (c i)) (q : ℕ) :
     dsimp only
     rw [toCoker_apply, ← hb', ← hJ]
 
-/-- **Koszul cohomology of a proportional family.** If `c i` is a unit, the degree-`q` cohomology
-of the Koszul complex of the family `c j • E` is the product of one copy of `ker E` for each
-`q`-element index set avoiding `i` and one copy of `M ⧸ range E` for each `q`-element index set
-containing `i`. -/
+/-- *Koszul cohomology of a proportional family.* If {lean}`c i` is a unit, the degree-{lean}`q`
+cohomology of the Koszul complex of the family $`c j \cdot E` is the product of one copy of
+$`\ker E` for each {lean}`q`-element index set avoiding {lean}`i` and one copy of
+$`M / \operatorname{range} E` for each {lean}`q`-element index set containing {lean}`i`. -/
 noncomputable def koszulCohomologySMulEquiv (hu : IsUnit (c i)) (q : ℕ) :
     (koszulCocycles (fun j ↦ c j • E) q ⧸ (koszulCoboundaries (fun j ↦ c j • E) q).comap
         (koszulCocycles (fun j ↦ c j • E) q).subtype) ≃ₗ[R]
@@ -241,8 +247,8 @@ noncomputable def koszulCohomologySMulEquiv (hu : IsUnit (c i)) (q : ℕ) :
   (Submodule.quotEquivOfEq _ _ (ker_toKer_prod_toCoker c E i hu q).symm).trans
     (LinearMap.quotKerEquivOfSurjective _ (toKer_prod_toCoker_surjective c E i hu q))
 
-/-- On index sets avoiding `i`, the class of a cocycle `ω` has the coefficients of
-`ι_i (d₀ ω)`, where `d₀` is the Koszul differential of the scalars `c j`. -/
+/-- On index sets avoiding {lean}`i`, the class of a cocycle {lean}`ω` has the coefficients of
+$`\iota_i(d_0(\omega))`, where $`d_0` is the Koszul differential of the scalars $`c(j)`. -/
 @[simp]
 theorem coe_koszulCohomologySMulEquiv_mk_fst (hu : IsUnit (c i)) {q : ℕ}
     (ω : koszulCocycles (fun j ↦ c j • E) q) (J : {J : Finset ι // #J = q ∧ i ∉ J}) :
@@ -253,8 +259,8 @@ theorem coe_koszulCohomologySMulEquiv_mk_fst (hu : IsUnit (c i)) {q : ℕ}
     LinearMap.quotKerEquivOfSurjective_apply_mk, LinearMap.prod_apply, Function.prod_apply,
     coe_toKer_apply]
 
-/-- On index sets containing `i`, the class of a cocycle `ω` has the classes of the coefficients
-of `ω`. -/
+/-- On index sets containing {lean}`i`, the class of a cocycle {lean}`ω` has the classes of the
+coefficients of {lean}`ω`. -/
 @[simp]
 theorem koszulCohomologySMulEquiv_mk_snd (hu : IsUnit (c i)) {q : ℕ}
     (ω : koszulCocycles (fun j ↦ c j • E) q) (J : {J : Finset ι // #J = q ∧ i ∈ J}) :

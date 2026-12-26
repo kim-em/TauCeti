@@ -12,96 +12,104 @@ public import TauCeti.RingTheory.Valuation.Ramification.Group
 import TauCeti.FieldTheory.Galois.FiniteLevel
 import TauCeti.RingTheory.Valuation.Henselian
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The absolute upper ramification filtration relative to a valuation subring
 
-Let `K` be a field, `G_K = Field.absoluteGaloisGroup K` the group of `K`-automorphisms of
-`AlgebraicClosure K`, and `O` a valuation subring of `AlgebraicClosure K`. For each finite Galois
-intermediate field `M`, the valuation subring `O ∩ M = O.comap (algebraMap M _)` of `M` is a local
-ring, on which its decomposition group `D_M ≤ Gal(M/K)` acts, so it carries the upper ramification
-filtration `D_M^u = TauCeti.IsLocalRing.upperRamificationGroup D_M (O ∩ M) u`. The **absolute upper
-ramification group**
+Let $`K` be a field, $`G_K`, written {name}`Field.absoluteGaloisGroup` $`K`, the group of
+$`K`-automorphisms of {name}`AlgebraicClosure` $`K`, and $`O` a valuation subring of
+{name}`AlgebraicClosure` $`K`. For each finite Galois intermediate field $`M`, the valuation subring
+$`O \cap M = \operatorname{comap}(\operatorname{algebraMap}(M, \_), O)` of $`M` is a local ring, on
+which its decomposition group $`D_M \le \operatorname{Gal}(M/K)` acts, so it carries the upper
+ramification filtration $`D_M^u`, that is {name}`TauCeti.IsLocalRing.upperRamificationGroup` applied
+to $`D_M`, $`O \cap M` and $`u`. The *absolute upper ramification group*
 
-`ValuationSubring.absoluteUpperRamificationGroup K O u`
+{forward}`ValuationSubring.absoluteUpperRamificationGroup` of $`K`, $`O` and $`u`
 
-is the set of `σ ∈ G_K` whose restriction to every finite Galois `M` lies in `D_M^u`, read in
-`Gal(M/K)`. When `O ∩ K` is a complete discrete valuation ring, `O` is the only valuation subring
-of `AlgebraicClosure K` over it, every `D_M` is all of `Gal(M/K)`, and `G_K^u` is the classical
-upper filtration of the absolute Galois group: the `σ` whose restriction to every finite Galois
-`M/K` lies in `Gal(M/K)^u`. The definition itself needs no completeness, no discreteness and no
-condition on the residue field, and neither do the results here, the last few of which only ask
-the base `O ∩ K` to be henselian.
+is the set of $`\sigma \in G_K` whose restriction to every finite Galois $`M` lies in $`D_M^u`, read
+in $`\operatorname{Gal}(M/K)`. When $`O \cap K` is a complete discrete valuation ring, $`O` is the
+only valuation subring of {name}`AlgebraicClosure` $`K` over it, every $`D_M` is all of
+$`\operatorname{Gal}(M/K)`, and $`G_K^u` is the classical upper filtration of the absolute Galois
+group: the $`\sigma` whose restriction to every finite Galois $`M/K` lies in
+$`\operatorname{Gal}(M/K)^u`. The definition itself needs no completeness, no discreteness and no
+condition on the residue field, and neither do the results here, the last few of which only ask the
+base $`O \cap K` to be henselian.
 
-The decomposition and inertia groups of `O` are determined at the finite Galois levels
-(`ValuationSubring.decompositionSubgroup_eq_iInf_comap_restrictNormalHom` and
-`ValuationSubring.map_inertiaSubgroup_eq_iInf_comap_restrictNormalHom`). At each level the upper
-group at `0` is the lower group `G_0`, which is the inertia group of `O ∩ M`
-(`TauCeti.IsLocalRing.ramificationGroup_zero_eq_inertiaSubgroup`), and below `-1` it is all of
-`D_M`. Hence `G_K^0` is Mathlib's inertia group `ValuationSubring.inertiaSubgroup K O`, read in
-`G_K`, and `G_K^u` is the decomposition group of `O` for `u ≤ -1`; for every `u`, `G_K^u` is a
-closed subgroup of the decomposition group of `O`, decreasing in `u`, and it contains the closure
-`G_K^(u+)` of the union of the `G_K^w` with `w > u`. For `w > 0` the upper group at every level lies
-in the first lower group `G_1`, so `G_K^(0+)` lies in the **absolute first ramification group**
-`ValuationSubring.absoluteFirstRamificationGroup K O`, the set of elements restricting into `G_1` at
-every finite Galois level, which itself lies in `G_K^0`.
+The decomposition and inertia groups of $`O` are determined at the finite Galois levels
+({name}`ValuationSubring.decompositionSubgroup_eq_iInf_comap_restrictNormalHom` and
+{name}`ValuationSubring.map_inertiaSubgroup_eq_iInf_comap_restrictNormalHom`). At each level the
+upper group at $`0` is the lower group $`G_0`, which is the inertia group of $`O \cap M`
+({name}`TauCeti.IsLocalRing.ramificationGroup_zero_eq_inertiaSubgroup`), and below $`-1` it is all
+of $`D_M`. Hence $`G_K^0` is Mathlib's inertia group {name}`ValuationSubring.inertiaSubgroup` of
+$`K` and $`O`, read in $`G_K`, and $`G_K^u` is the decomposition group of $`O` for $`u \le -1`; for
+every $`u`, $`G_K^u` is a closed subgroup of the decomposition group of $`O`, decreasing in $`u`,
+and it contains the closure $`G_K^{u+}` of the union of the $`G_K^w` with $`w > u`. For $`w > 0` the
+upper group at every level lies in the first lower group $`G_1`, so $`G_K^{0+}` lies in the
+*absolute first ramification group* {forward}`ValuationSubring.absoluteFirstRamificationGroup` of
+$`K` and $`O`, the set of elements restricting into $`G_1` at every finite Galois level, which
+itself lies in $`G_K^0`.
 
-When `O ∩ K` is a henselian discrete valuation ring with perfect residue field, the absolute first
-ramification group is wild inertia `P_K`, the inverse limit of the finite groups `G_1`, and it
-equals `G_K^(0+)` (`ValuationSubring.topologicalClosure_iSup_absoluteUpperRamificationGroup`). In
-general it is only the intersection of the conditions at the finite levels: over an imperfect
-residue field `G_1` can be smaller than the wild inertia group of a finite level, and restriction
-need not carry the group `G_1` of one level into that of a lower one.
+When $`O \cap K` is a henselian discrete valuation ring with perfect residue field, the absolute
+first ramification group is wild inertia $`P_K`, the inverse limit of the finite groups $`G_1`, and
+it equals $`G_K^{0+}`
+({name (scope := "TauCeti.RingTheory.DiscreteValuationRing.Herbrand.AbsoluteGaloisGroup")}`ValuationSubring.topologicalClosure_iSup_absoluteUpperRamificationGroup`).
+In general it is only the intersection of the conditions at the finite levels: over an imperfect
+residue field $`G_1` can be smaller than the wild inertia group of a finite level, and restriction
+need not carry the group $`G_1` of one level into that of a lower one.
 
-Over a henselian base `O ∩ K`, every `K`-automorphism of `AlgebraicClosure K` preserves `O`, so
-`G_K^u = G_K` for `u ≤ -1`, and every `G_K^u` and the absolute first ramification group are normal
-in `G_K`.
+Over a henselian base $`O \cap K`, every $`K`-automorphism of {name}`AlgebraicClosure` $`K`
+preserves $`O`, so $`G_K^u = G_K` for $`u \le -1`, and every $`G_K^u` and the absolute first
+ramification group are normal in $`G_K`.
 
 ## Main definitions
 
-* `ValuationSubring.absoluteUpperRamificationGroup K O u`: the absolute upper ramification group
-  `G_K^u` relative to `O`.
-* `ValuationSubring.absoluteFirstRamificationGroup K O`: the absolute first ramification group
-  relative to `O`, the elements restricting into the first lower ramification group at every finite
-  Galois level.
+* {forward}`ValuationSubring.absoluteUpperRamificationGroup` of $`K`, $`O` and $`u`: the absolute
+  upper ramification group $`G_K^u` relative to $`O`.
+* {forward}`ValuationSubring.absoluteFirstRamificationGroup` of $`K` and $`O`: the absolute first
+  ramification group relative to $`O`, the elements restricting into the first lower ramification
+  group at every finite Galois level.
 
 ## Main results
 
-* `ValuationSubring.absoluteFirstRamificationGroup_def`,
-  `ValuationSubring.mem_absoluteFirstRamificationGroup_iff`: the absolute first ramification group
-  is cut out by its conditions at the finite Galois levels.
-* `ValuationSubring.mem_absoluteUpperRamificationGroup_iff`: membership is decided by the
+* {forward}`ValuationSubring.absoluteFirstRamificationGroup_def`,
+  {forward}`ValuationSubring.mem_absoluteFirstRamificationGroup_iff`: the absolute first
+  ramification group is cut out by its conditions at the finite Galois levels.
+* {forward}`ValuationSubring.mem_absoluteUpperRamificationGroup_iff`: membership is decided by the
   restrictions to the finite Galois intermediate fields.
-* `ValuationSubring.isClosed_absoluteUpperRamificationGroup`: `G_K^u` is closed in the Krull
-  topology.
-* `ValuationSubring.absoluteUpperRamificationGroup_antitone`: `G_K^u` decreases in `u`.
-* `ValuationSubring.conj_mem_absoluteUpperRamificationGroup`: the decomposition subgroup normalizes
-  `G_K^u`.
-* `ValuationSubring.normal_absoluteUpperRamificationGroup`: `G_K^u` is normal when every
-  `K`-automorphism of `AlgebraicClosure K` preserves `O`.
-* `ValuationSubring.absoluteUpperRamificationGroup_le_decompositionSubgroup`: `G_K^u` lies in the
-  decomposition group of `O`.
-* `ValuationSubring.absoluteUpperRamificationGroup_eq_decompositionSubgroup_of_le_neg_one`: for
-  `u ≤ -1`, `G_K^u` is the decomposition group of `O`.
-* `ValuationSubring.absoluteUpperRamificationGroup_zero`: `G_K^0` is the inertia group of `O`.
-* `ValuationSubring.topologicalClosure_iSup_absoluteUpperRamificationGroup_le_self`:
-  `G_K^(u+) ≤ G_K^u`.
-* `ValuationSubring.absoluteFirstRamificationGroup_le_absoluteUpperRamificationGroup_zero`: the
-  absolute first ramification group lies in `G_K^0`.
-* `ValuationSubring.topologicalClosure_iSup_absoluteUpperRamificationGroup_le`: `G_K^(0+)` lies in
-  the absolute first ramification group.
-* `ValuationSubring.absoluteUpperRamificationGroup_eq_top_of_le_neg_one`: over a henselian base,
-  `G_K^u = G_K` for `u ≤ -1`.
-* `ValuationSubring.normal_absoluteUpperRamificationGroup_of_henselianRing`,
-  `ValuationSubring.normal_absoluteFirstRamificationGroup_of_henselianRing`: over a henselian base,
-  every `G_K^u` and the absolute first ramification group are normal in `G_K`.
+* {forward}`ValuationSubring.isClosed_absoluteUpperRamificationGroup`: $`G_K^u` is closed in the
+  Krull topology.
+* {forward}`ValuationSubring.absoluteUpperRamificationGroup_antitone`: $`G_K^u` decreases in $`u`.
+* {forward}`ValuationSubring.conj_mem_absoluteUpperRamificationGroup`: the decomposition subgroup
+  normalizes $`G_K^u`.
+* {forward}`ValuationSubring.normal_absoluteUpperRamificationGroup`: $`G_K^u` is normal when every
+  $`K`-automorphism of {name}`AlgebraicClosure` $`K` preserves $`O`.
+* {forward}`ValuationSubring.absoluteUpperRamificationGroup_le_decompositionSubgroup`: $`G_K^u` lies
+  in the decomposition group of $`O`.
+* {forward}`ValuationSubring.absoluteUpperRamificationGroup_eq_decompositionSubgroup_of_le_neg_one`:
+  for $`u \le -1`, $`G_K^u` is the decomposition group of $`O`.
+* {forward}`ValuationSubring.absoluteUpperRamificationGroup_zero`: $`G_K^0` is the inertia group of
+  $`O`.
+* {forward}`ValuationSubring.topologicalClosure_iSup_absoluteUpperRamificationGroup_le_self`:
+  $`G_K^{u+} \le G_K^u`.
+* {forward}`ValuationSubring.absoluteFirstRamificationGroup_le_absoluteUpperRamificationGroup_zero`:
+  the absolute first ramification group lies in $`G_K^0`.
+* {forward}`ValuationSubring.topologicalClosure_iSup_absoluteUpperRamificationGroup_le`: $`G_K^{0+}`
+  lies in the absolute first ramification group.
+* {forward}`ValuationSubring.absoluteUpperRamificationGroup_eq_top_of_le_neg_one`: over a henselian
+  base, $`G_K^u = G_K` for $`u \le -1`.
+* {forward}`ValuationSubring.normal_absoluteUpperRamificationGroup_of_henselianRing`,
+  {forward}`ValuationSubring.normal_absoluteFirstRamificationGroup_of_henselianRing`: over a
+  henselian base, every $`G_K^u` and the absolute first ramification group are normal in $`G_K`.
 
 ## References
 
-* J.-P. Serre, *Sur les corps locaux à corps résiduel algébriquement clos*, Bull. Soc. Math.
+* J.-P. Serre, _Sur les corps locaux à corps résiduel algébriquement clos_, Bull. Soc. Math.
   France 89 (1961), n° 3.1, the paragraph after Proposition 3, for the upper filtration of an
   infinite Galois extension as the limit of the finite ones.
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter IV, §3.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter IV, §3.
 -/
 
 public section
@@ -114,12 +122,14 @@ namespace ValuationSubring
 
 variable (K : Type*) [Field K]
 
-/-- The **absolute upper ramification group** `G_K^u` of `G_K = Field.absoluteGaloisGroup K`
-relative to a valuation subring `O` of `AlgebraicClosure K`: the elements `σ` whose restriction to
-every finite Galois intermediate field `M` lies in the image in `Gal(M/K)` of the upper
-ramification group `D_M^u` of the decomposition group `D_M` of the valuation subring `O ∩ M` of `M`,
-acting on `O ∩ M`. When `O ∩ K` is a complete discrete valuation ring, every `D_M` is all of
-`Gal(M/K)` and this is the classical upper filtration of the absolute Galois group. -/
+/-- The *absolute upper ramification group* $`G_K^u` of $`G_K`, written
+{name}`Field.absoluteGaloisGroup` $`K`, relative to a valuation subring {lean}`O` of
+{lean}`AlgebraicClosure K`: the elements $`\sigma` whose restriction to every finite Galois
+intermediate field $`M` lies in the image in $`\operatorname{Gal}(M/K)` of the upper ramification
+group $`D_M^u` of the decomposition group $`D_M` of the valuation subring $`O \cap M` of $`M`,
+acting on $`O \cap M`. When $`O \cap K` is a complete discrete valuation ring, every $`D_M` is all
+of $`\operatorname{Gal}(M/K)` and this is the classical upper filtration of the absolute Galois
+group. -/
 def absoluteUpperRamificationGroup (O : ValuationSubring (AlgebraicClosure K)) (u : ℝ) :
     Subgroup (Field.absoluteGaloisGroup K) :=
   ⨅ M : FiniteGaloisIntermediateField K (AlgebraicClosure K),
@@ -131,9 +141,9 @@ def absoluteUpperRamificationGroup (O : ValuationSubring (AlgebraicClosure K)) (
 
 variable {K} (O : ValuationSubring (AlgebraicClosure K))
 
-/-- **Membership in `G_K^u`**: `σ ∈ G_K^u` exactly when, for every finite Galois intermediate field
-`M`, the restriction of `σ` to `M` lies in the image of the upper ramification group `D_M^u` of the
-decomposition group of `O ∩ M`. -/
+/-- *Membership in $`G_K^u`*: $`\sigma \in G_K^u` exactly when, for every finite Galois intermediate
+field $`M`, the restriction of {lean}`σ` to $`M` lies in the image of the upper ramification group
+$`D_M^u` of the decomposition group of $`O \cap M`. -/
 theorem mem_absoluteUpperRamificationGroup_iff {u : ℝ} {σ : Field.absoluteGaloisGroup K} :
     σ ∈ absoluteUpperRamificationGroup K O u ↔
       ∀ M : FiniteGaloisIntermediateField K (AlgebraicClosure K),
@@ -147,7 +157,7 @@ theorem mem_absoluteUpperRamificationGroup_iff {u : ℝ} {σ : Field.absoluteGal
   -- unfolding `Field.absoluteGaloisGroup K` to `AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K`
   rfl
 
-/-- **`G_K^u` is closed** in the Krull topology, being cut out by conditions on the restrictions to
+/-- *$`G_K^u` is closed* in the Krull topology, being cut out by conditions on the restrictions to
 finite Galois intermediate fields. -/
 theorem isClosed_absoluteUpperRamificationGroup (u : ℝ) :
     IsClosed (absoluteUpperRamificationGroup K O u : Set (Field.absoluteGaloisGroup K)) :=
@@ -157,16 +167,16 @@ theorem isClosed_absoluteUpperRamificationGroup (u : ℝ) :
         (O.comap (algebraMap M (AlgebraicClosure K))) u).map
       ((O.comap (algebraMap M (AlgebraicClosure K))).decompositionSubgroup K).subtype
 
-/-- **The absolute upper filtration is decreasing**, since it is so at every finite Galois
+/-- *The absolute upper filtration is decreasing*, since it is so at every finite Galois
 level. -/
 theorem absoluteUpperRamificationGroup_antitone :
     Antitone (absoluteUpperRamificationGroup K O) := fun _ _ huv ↦
   iInf_mono fun _ ↦ Subgroup.comap_mono <| Subgroup.map_mono <|
     upperRamificationGroup_antitone _ _ huv
 
-/-- **`G_K^u` lies in the decomposition group of `O`**, because at every finite Galois level the
-upper ramification groups lie in the decomposition group of `O ∩ M`, and the decomposition group of
-`O` is determined at the finite Galois levels. -/
+/-- *$`G_K^u` lies in the decomposition group of {lean}`O`*, because at every finite Galois level
+the upper ramification groups lie in the decomposition group of $`O \cap M`, and the decomposition
+group of {lean}`O` is determined at the finite Galois levels. -/
 theorem absoluteUpperRamificationGroup_le_decompositionSubgroup (u : ℝ) :
     absoluteUpperRamificationGroup K O u ≤ O.decompositionSubgroup K := by
   rw [O.decompositionSubgroup_eq_iInf_comap_restrictNormalHom]
@@ -202,18 +212,18 @@ theorem conj_mem_absoluteUpperRamificationGroup {u : ℝ} {τ σ : Field.absolut
         (map_inv (G := Field.absoluteGaloisGroup K)
           (AlgEquiv.restrictNormalHom M.toIntermediateField) τ)
 
-/-- The absolute upper ramification group is normal if every `K`-automorphism of
-`AlgebraicClosure K` preserves `O`, as when `O` is the unique extension of its restriction to
-`K`. -/
+/-- The absolute upper ramification group is normal if every {lean}`K`-automorphism of
+{lean}`AlgebraicClosure K` preserves {lean}`O`, as when {lean}`O` is the unique extension of its
+restriction to {lean}`K`. -/
 theorem normal_absoluteUpperRamificationGroup (hO : O.decompositionSubgroup K = ⊤) (u : ℝ) :
     (absoluteUpperRamificationGroup K O u).Normal := by
   constructor
   intro σ hσ τ
   exact conj_mem_absoluteUpperRamificationGroup O (hO.ge (Subgroup.mem_top τ)) hσ
 
-/-- **Below `-1` the absolute upper filtration is the decomposition group of `O`**: at every
-finite Galois level the upper ramification group at `u ≤ -1` is the whole decomposition group of
-`O ∩ M`. -/
+/-- *Below $`-1` the absolute upper filtration is the decomposition group of {lean}`O`*: at every
+finite Galois level the upper ramification group at $`u \le -1` is the whole decomposition group of
+$`O \cap M`. -/
 theorem absoluteUpperRamificationGroup_eq_decompositionSubgroup_of_le_neg_one {u : ℝ}
     (hu : u ≤ -1) :
     absoluteUpperRamificationGroup K O u = O.decompositionSubgroup K := by
@@ -225,17 +235,18 @@ theorem absoluteUpperRamificationGroup_eq_decompositionSubgroup_of_le_neg_one {u
   -- `AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K`, in which the finite-level lemma is stated
   rfl
 
-/-- At `-1` the absolute upper filtration is the decomposition group of `O`. -/
+/-- At $`-1` the absolute upper filtration is the decomposition group of {lean}`O`. -/
 @[simp]
 theorem absoluteUpperRamificationGroup_neg_one :
     absoluteUpperRamificationGroup K O (-1) = O.decompositionSubgroup K :=
   absoluteUpperRamificationGroup_eq_decompositionSubgroup_of_le_neg_one O le_rfl
 
-/-- **Inertia as the term at `0`.** For every field `K` and every valuation subring `O` of
-`AlgebraicClosure K`, the absolute upper ramification group `G_K^0` is Mathlib's inertia group of
-`O`, the elements of the decomposition group of `O` acting trivially on its residue field, read in
-`G_K`. At each finite Galois level the upper group at `0` is the lower group `G_0`, the inertia
-group of `O ∩ M`, and the inertia group of `O` is determined at the finite Galois levels. -/
+/-- *Inertia as the term at $`0`.* For every field {lean}`K` and every valuation subring {lean}`O`
+of {lean}`AlgebraicClosure K`, the absolute upper ramification group $`G_K^0` is Mathlib's inertia
+group of {lean}`O`, the elements of the decomposition group of {lean}`O` acting trivially on its
+residue field, read in $`G_K`. At each finite Galois level the upper group at $`0` is the lower
+group $`G_0`, the inertia group of $`O \cap M`, and the inertia group of {lean}`O` is determined at
+the finite Galois levels. -/
 theorem absoluteUpperRamificationGroup_zero :
     absoluteUpperRamificationGroup K O 0 =
       (O.inertiaSubgroup K).map (O.decompositionSubgroup K).subtype := by
@@ -246,15 +257,16 @@ theorem absoluteUpperRamificationGroup_zero :
   -- `AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K`, in which the finite-level lemma is stated
   rfl
 
-/-- The **absolute first ramification group** relative to a valuation subring `O` of
-`AlgebraicClosure K`: the elements `σ` of `G_K` whose restriction to every finite Galois
-intermediate field `M` lies in the image in `Gal(M/K)` of the first lower ramification group `G_1`
-of the decomposition group `D_M` of the valuation subring `O ∩ M` of `M`, acting on `O ∩ M`.
+/-- The *absolute first ramification group* relative to a valuation subring {lean}`O` of
+{lean}`AlgebraicClosure K`: the elements $`\sigma` of $`G_K` whose restriction to every finite
+Galois intermediate field $`M` lies in the image in $`\operatorname{Gal}(M/K)` of the first lower
+ramification group $`G_1` of the decomposition group $`D_M` of the valuation subring $`O \cap M` of
+$`M`, acting on $`O \cap M`.
 
-When `O ∩ K` is a henselian discrete valuation ring with perfect residue field, this is the wild
-inertia group `P_K`, the inverse limit of the finite groups `G_1`. Over an imperfect residue field
-it need not be: `G_1` can then be smaller than the wild inertia group of a finite level, and the
-groups `G_1` need not be compatible under restriction. -/
+When $`O \cap K` is a henselian discrete valuation ring with perfect residue field, this is the wild
+inertia group $`P_K`, the inverse limit of the finite groups $`G_1`. Over an imperfect residue field
+it need not be: $`G_1` can then be smaller than the wild inertia group of a finite level, and the
+groups $`G_1` need not be compatible under restriction. -/
 def absoluteFirstRamificationGroup (K : Type*) [Field K]
     (O : ValuationSubring (AlgebraicClosure K)) : Subgroup (Field.absoluteGaloisGroup K) :=
   ⨅ M : FiniteGaloisIntermediateField K (AlgebraicClosure K),
@@ -277,9 +289,9 @@ theorem absoluteFirstRamificationGroup_def :
   -- `(rfl)`, not `rfl`: the body of `absoluteFirstRamificationGroup` is not exposed
   (rfl)
 
-/-- **Membership in the absolute first ramification group**: `σ` lies in it exactly when, for every
-finite Galois intermediate field `M`, its restriction to `M` lies in the image of the first lower
-ramification group of the decomposition group of `O ∩ M`. -/
+/-- *Membership in the absolute first ramification group*: {lean}`σ` lies in it exactly when, for
+every finite Galois intermediate field $`M`, its restriction to $`M` lies in the image of the first
+lower ramification group of the decomposition group of $`O \cap M`. -/
 theorem mem_absoluteFirstRamificationGroup_iff {σ : Field.absoluteGaloisGroup K} :
     σ ∈ absoluteFirstRamificationGroup K O ↔
       ∀ M : FiniteGaloisIntermediateField K (AlgebraicClosure K),
@@ -293,7 +305,7 @@ theorem mem_absoluteFirstRamificationGroup_iff {σ : Field.absoluteGaloisGroup K
   -- unfolding `Field.absoluteGaloisGroup K` to `AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K`
   rfl
 
-/-- **The absolute first ramification group is closed** in the Krull topology, being cut out by
+/-- *The absolute first ramification group is closed* in the Krull topology, being cut out by
 conditions on the restrictions to finite Galois intermediate fields. -/
 theorem isClosed_absoluteFirstRamificationGroup :
     IsClosed (absoluteFirstRamificationGroup K O : Set (Field.absoluteGaloisGroup K)) :=
@@ -303,26 +315,27 @@ theorem isClosed_absoluteFirstRamificationGroup :
         (O.comap (algebraMap M (AlgebraicClosure K))) 1).map
       ((O.comap (algebraMap M (AlgebraicClosure K))).decompositionSubgroup K).subtype
 
-/-- **The absolute first ramification group lies in inertia** `G_K^0`, since at every finite Galois
-level the first lower ramification group lies in the inertia group `G_0`, which is the upper group
-at `0`. -/
+/-- *The absolute first ramification group lies in inertia* $`G_K^0`, since at every finite Galois
+level the first lower ramification group lies in the inertia group $`G_0`, which is the upper group
+at $`0`. -/
 theorem absoluteFirstRamificationGroup_le_absoluteUpperRamificationGroup_zero :
     absoluteFirstRamificationGroup K O ≤ absoluteUpperRamificationGroup K O 0 :=
   iInf_mono fun _ ↦ Subgroup.comap_mono <| Subgroup.map_mono <| by
     rw [upperRamificationGroup_zero]
     exact ramificationGroup_antitone _ _ zero_le_one
 
-/-- **Above `0` the absolute upper filtration lies in the absolute first ramification group**: for
-`w > 0`, every element of `G_K^w` restricts, at every finite Galois intermediate field `M`, into the
-image of the first lower ramification group `G_1` of the decomposition group of `O ∩ M`. -/
+/-- *Above $`0` the absolute upper filtration lies in the absolute first ramification group*: for
+$`w > 0`, every element of $`G_K^w` restricts, at every finite Galois intermediate field $`M`, into
+the image of the first lower ramification group $`G_1` of the decomposition group of $`O \cap M`. -/
 theorem absoluteUpperRamificationGroup_le_absoluteFirstRamificationGroup
     {w : ℝ} (hw : 0 < w) :
     absoluteUpperRamificationGroup K O w ≤ absoluteFirstRamificationGroup K O :=
   iInf_mono fun _ ↦ Subgroup.comap_mono <| Subgroup.map_mono <|
     upperRamificationGroup_le_ramificationGroup_one _ _ hw
 
-/-- **`G_K^(u+)` lies in `G_K^u`.** For every real `u`, the closure in the Krull topology of the
-union of the `G_K^w` with `w > u` lies in `G_K^u`, which is closed and contains each of them. -/
+/-- *$`G_K^{u+}` lies in $`G_K^u`.* For every real {lean}`u`, the closure in the Krull topology of
+the union of the $`G_K^w` with $`w > u` lies in $`G_K^u`, which is closed and contains each of them.
+-/
 theorem topologicalClosure_iSup_absoluteUpperRamificationGroup_le_self (u : ℝ) :
     (⨆ w : Set.Ioi u, absoluteUpperRamificationGroup K O w).topologicalClosure ≤
       absoluteUpperRamificationGroup K O u :=
@@ -330,10 +343,10 @@ theorem topologicalClosure_iSup_absoluteUpperRamificationGroup_le_self (u : ℝ)
     (iSup_le fun w ↦ absoluteUpperRamificationGroup_antitone O (le_of_lt w.property))
     (isClosed_absoluteUpperRamificationGroup O u)
 
-/-- **`G_K^(0+)` lies in the absolute first ramification group.** For every field `K` and every
-valuation subring `O` of `AlgebraicClosure K`, the closure in the Krull topology of the union of the
-`G_K^w` with `w > 0` lies in the absolute first ramification group: the latter is closed and
-contains every `G_K^w` with `w > 0`. -/
+/-- *$`G_K^{0+}` lies in the absolute first ramification group.* For every field {lean}`K` and every
+valuation subring {lean}`O` of {lean}`AlgebraicClosure K`, the closure in the Krull topology of the
+union of the $`G_K^w` with $`w > 0` lies in the absolute first ramification group: the latter is
+closed and contains every $`G_K^w` with $`w > 0`. -/
 theorem topologicalClosure_iSup_absoluteUpperRamificationGroup_le :
     (⨆ w : Set.Ioi (0 : ℝ), absoluteUpperRamificationGroup K O w).topologicalClosure ≤
       absoluteFirstRamificationGroup K O :=
@@ -346,23 +359,25 @@ section Henselian
 variable [HenselianRing (O.comap (algebraMap K (AlgebraicClosure K)))
     (IsLocalRing.maximalIdeal (O.comap (algebraMap K (AlgebraicClosure K))))]
 
-/-- **Over a henselian base the absolute upper filtration starts at `G_K`.** If the trace of `O` on
-`K` is henselian, every `K`-automorphism of `AlgebraicClosure K` preserves `O`, so for `u ≤ -1` the
-absolute upper ramification group `G_K^u`, the decomposition group of `O`, is all of `G_K`. -/
+/-- *Over a henselian base the absolute upper filtration starts at $`G_K`.* If the trace of
+{lean}`O` on {lean}`K` is henselian, every {lean}`K`-automorphism of {lean}`AlgebraicClosure K`
+preserves {lean}`O`, so for $`u \le -1` the absolute upper ramification group $`G_K^u`, the
+decomposition group of {lean}`O`, is all of $`G_K`. -/
 theorem absoluteUpperRamificationGroup_eq_top_of_le_neg_one {u : ℝ} (hu : u ≤ -1) :
     absoluteUpperRamificationGroup K O u = ⊤ := by
   rw [absoluteUpperRamificationGroup_eq_decompositionSubgroup_of_le_neg_one O hu]
   exact O.decompositionSubgroup_eq_top_of_comap_eq rfl
 
-/-- **Over a henselian base the absolute upper ramification groups are normal** in `G_K`: every
-`K`-automorphism of `AlgebraicClosure K` preserves `O`. -/
+/-- *Over a henselian base the absolute upper ramification groups are normal* in $`G_K`: every
+{lean}`K`-automorphism of {lean}`AlgebraicClosure K` preserves {lean}`O`. -/
 instance normal_absoluteUpperRamificationGroup_of_henselianRing (u : ℝ) :
     (absoluteUpperRamificationGroup K O u).Normal :=
   normal_absoluteUpperRamificationGroup O (O.decompositionSubgroup_eq_top_of_comap_eq rfl) u
 
-/-- **Over a henselian base the absolute first ramification group is normal** in `G_K`: at every
-finite Galois level `M` the decomposition group of `O ∩ M` is all of `Gal(M/K)`, in which the
-first lower ramification group `G_1` is therefore normal. -/
+/-- *Over a henselian base the absolute first ramification group is normal* in $`G_K`: at every
+finite Galois level $`M` the decomposition group of $`O \cap M` is all of
+$`\operatorname{Gal}(M/K)`, in which the first lower ramification group $`G_1` is therefore normal.
+-/
 instance normal_absoluteFirstRamificationGroup_of_henselianRing :
     (absoluteFirstRamificationGroup K O).Normal := by
   rw [O.absoluteFirstRamificationGroup_def]

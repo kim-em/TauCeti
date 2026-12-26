@@ -10,11 +10,13 @@ public import TauCeti.RingTheory.LaurentSeries.Basic
 import TauCeti.RingTheory.PowerSeries.Order
 import TauCeti.RingTheory.PowerSeries.Substitution
 
+set_option doc.verso true
+
 /-!
 # Orders under ramified Laurent-series substitutions
 
-Substitution of `X^d u` into a Laurent series multiplies its order by `d` when `d` is positive
-and `u` is a unit power series. Substitution multiplies the first nonzero coefficient by a unit,
+Substitution of $`X^d u` into a Laurent series multiplies its order by $`d` when $`d` is positive
+and $`u` is a unit power series. Substitution multiplies the first nonzero coefficient by a unit,
 so it stays nonzero even over a ring with zero divisors.
 -/
 
@@ -27,8 +29,9 @@ namespace TauCeti.LaurentSeries
 
 variable {R : Type*} [CommRing R]
 
-/-- A Laurent-series homomorphism extending substitution of `X^d u`, with positive `d` and a
-unit power series `u`, multiplies the order by `d`, including the value `⊤` at zero. -/
+/-- A Laurent-series homomorphism extending substitution of $`X^d u`, with positive {lean}`d` and a
+unit power series {lean}`u`, multiplies the order by {lean}`d`, including the value
+{lean}`(⊤ : WithTop ℤ)` at zero. -/
 theorem orderTop_map_of_subst_X_pow_mul (d : ℕ+) (u : R⟦X⟧ˣ) (σ : R⸨X⸩ →+* R⸨X⸩)
     (hσ : ∀ p : R⟦X⟧, σ p = ((p.subst ((X : R⟦X⟧) ^ (d : ℕ) * (u : R⟦X⟧)) : R⟦X⟧) : R⸨X⸩))
     (f : R⸨X⸩) : (σ f).orderTop = (d : ℕ) • f.orderTop := by
@@ -71,8 +74,8 @@ theorem orderTop_map_of_subst_X_pow_mul (d : ℕ+) (u : R⟦X⟧ˣ) (σ : R⸨X�
     _ = (d : ℕ) • f.orderTop := by
       rw [← order_eq_orderTop_of_ne_zero hf, ← WithTop.coe_nsmul, nsmul_eq_mul]
 
-/-- A Laurent-series homomorphism extending substitution of `X^d u`, with positive `d` and a
-unit power series `u`, multiplies the integer order by `d`. -/
+/-- A Laurent-series homomorphism extending substitution of $`X^d u`, with positive {lean}`d` and a
+unit power series {lean}`u`, multiplies the integer order by {lean}`d`. -/
 theorem order_map_of_subst_X_pow_mul (d : ℕ+) (u : R⟦X⟧ˣ) (σ : R⸨X⸩ →+* R⸨X⸩)
     (hσ : ∀ p : R⟦X⟧, σ p = ((p.subst ((X : R⟦X⟧) ^ (d : ℕ) * (u : R⟦X⟧)) : R⟦X⟧) : R⸨X⸩))
     (f : R⸨X⸩) : (σ f).order = (d : ℤ) * f.order := by

@@ -9,35 +9,38 @@ public import TauCeti.RingTheory.Jacobson.NonUnital
 
 import Mathlib.FieldTheory.IsAlgClosed.Spectrum
 import TauCeti.RingTheory.Jacobson.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral characterization of the Jacobson radical
 
-For an algebra over a semifield, an element `a` lies in the Jacobson radical exactly when every
-left multiple `b * a` has spectrum contained in `{0}`. In a complex Banach algebra this says
+For an algebra over a semifield, an element $`a` lies in the Jacobson radical exactly when every
+left multiple $`b \cdot a` has spectrum contained in $`\{0\}`. In a complex Banach algebra this says
 that the radical consists of the elements all of whose left multiples are quasinilpotent.
 
-For a nonunital algebra over a field, with the radical `TauCeti.nonUnitalJacobson` defined
-through the external unitization, the same holds with the quasispectrum and with `b` ranging over
+For a nonunital algebra over a field, with the radical {name}`TauCeti.nonUnitalJacobson` defined
+through the external unitization, the same holds with the quasispectrum and with $`b` ranging over
 the algebra itself rather than over its unitization. The reduction squares a left multiple
-`x * a` by an element `x` of the unitization: the square is a left multiple of `a` by an
+$`x \cdot a` by an element $`x` of the unitization: the square is a left multiple of $`a` by an
 element of the original algebra.
 
 ## Main results
 
-* `TauCeti.Ring.mem_jacobson_iff_forall_spectrum_mul_subset_singleton_zero`: the unital
+* {forward}`TauCeti.Ring.mem_jacobson_iff_forall_spectrum_mul_subset_singleton_zero`: the unital
   characterization.
-* `TauCeti.Ring.le_jacobson_of_forall_spectrum_subset_singleton_zero`: the radical contains
-  every left ideal consisting of elements with spectrum in `{0}`.
-* `TauCeti.mem_nonUnitalJacobson_iff_forall_quasispectrum_mul_subset_singleton_zero`: the
+* {forward}`TauCeti.Ring.le_jacobson_of_forall_spectrum_subset_singleton_zero`: the radical contains
+  every left ideal consisting of elements with spectrum in $`\{0\}`.
+* {forward}`TauCeti.mem_nonUnitalJacobson_iff_forall_quasispectrum_mul_subset_singleton_zero`: the
   nonunital characterization.
-* `AlgHom.apply_eq_zero_of_mem_jacobson`,
-  `NonUnitalAlgHom.apply_eq_zero_of_mem_nonUnitalJacobson`: characters, unital or nonunital,
-  kill the radical.
+* {forward}`AlgHom.apply_eq_zero_of_mem_jacobson`,
+  {forward}`NonUnitalAlgHom.apply_eq_zero_of_mem_nonUnitalJacobson`: characters, unital or
+  nonunital, kill the radical.
 
 ## References
 
-* Dales, *Banach Algebras and Automatic Continuity*, §1.5.
+* Dales, _Banach Algebras and Automatic Continuity_, §1.5.
 -/
 
 public section
@@ -49,7 +52,7 @@ namespace Ring
 variable {𝕜 A : Type*} [Semifield 𝕜] [Ring A] [Algebra 𝕜 A]
 
 /-- An element of an algebra over a semifield lies in the Jacobson radical exactly when every
-left multiple of it has spectrum contained in `{0}`. -/
+left multiple of it has spectrum contained in $`\{0\}`. -/
 theorem mem_jacobson_iff_forall_spectrum_mul_subset_singleton_zero {a : A} :
     a ∈ Ring.jacobson A ↔ ∀ b : A, spectrum 𝕜 (b * a) ⊆ {0} := by
   rw [mem_jacobson_iff_isUnit_one_add_mul_left]
@@ -65,13 +68,13 @@ theorem mem_jacobson_iff_forall_spectrum_mul_subset_singleton_zero {a : A} :
     simpa [spectrum.notMem_iff, sub_eq_add_neg] using h1
 
 /-- Every element of the Jacobson radical of an algebra over a semifield has spectrum contained
-in `{0}`. -/
+in $`\{0\}`. -/
 theorem spectrum_subset_singleton_zero_of_mem_jacobson {a : A} (ha : a ∈ Ring.jacobson A) :
     spectrum 𝕜 a ⊆ {0} := by
   simpa using mem_jacobson_iff_forall_spectrum_mul_subset_singleton_zero.mp ha 1
 
-/-- A left ideal all of whose elements have spectrum contained in `{0}` lies in the Jacobson
-radical. Together with `spectrum_subset_singleton_zero_of_mem_jacobson`, the radical is the
+/-- A left ideal all of whose elements have spectrum contained in $`\{0\}` lies in the Jacobson
+radical. Together with {name}`spectrum_subset_singleton_zero_of_mem_jacobson`, the radical is the
 largest such left ideal. -/
 theorem le_jacobson_of_forall_spectrum_subset_singleton_zero {I : Ideal A}
     (h : ∀ x ∈ I, spectrum 𝕜 x ⊆ {0}) : I ≤ Ring.jacobson A :=
@@ -84,7 +87,7 @@ variable {𝕜 A : Type*} [Field 𝕜] [NonUnitalRing A] [Module 𝕜 A]
   [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A]
 
 /-- An element of a nonunital algebra over a field lies in its Jacobson radical exactly when
-every left multiple of it by an element of the algebra has quasispectrum contained in `{0}`.
+every left multiple of it by an element of the algebra has quasispectrum contained in $`\{0\}`.
 Left multiples by scalars need not be tested separately. -/
 theorem mem_nonUnitalJacobson_iff_forall_quasispectrum_mul_subset_singleton_zero {a : A} :
     a ∈ nonUnitalJacobson 𝕜 A ↔ ∀ b : A, quasispectrum 𝕜 (b * a) ⊆ {0} := by

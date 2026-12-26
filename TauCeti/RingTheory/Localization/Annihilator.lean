@@ -9,33 +9,39 @@ public import Mathlib.Algebra.Module.LocalizedModule.Basic
 public import Mathlib.RingTheory.Finiteness.Defs
 public import Mathlib.RingTheory.Ideal.Maps
 import Mathlib.RingTheory.Localization.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Annihilators of finite modules commute with localization
 
-Let `M` be a finitely generated module over a commutative semiring `R`, and let `M'` be its
-localization at a submonoid `S`, a module over the localization `A` of `R` at `S`. Then
+Let $`M` be a finitely generated module over a commutative semiring $`R`, and let $`M'` be its
+localization at a submonoid $`S`, a module over the localization $`A` of $`R` at $`S`. Then
 
-`Ann_A(M') = Ann_R(M) A`.
+$`\operatorname{Ann}_A(M') = \operatorname{Ann}_R(M) A`.
 
-An element `r / s` annihilates `M'` exactly when every generator of `M` is killed by `r` after
-multiplication by some element of `S`; the product of these finitely many elements of `S` then
-multiplies `r` into `Ann_R(M)`. Without finite generation only the inclusion `⊇` holds.
+An element $`r / s` annihilates $`M'` exactly when every generator of $`M` is killed by $`r` after
+multiplication by some element of $`S`; the product of these finitely many elements of $`S` then
+multiplies $`r` into $`\operatorname{Ann}_R(M)`. Without finite generation only the inclusion
+$`\supseteq` holds.
 
 This is the compatibility that lets the annihilators of the modules of sections of a
 quasi-coherent module of finite type glue to an ideal sheaf.
 
 ## Main results
 
-* `IsLocalizedModule.map_annihilator_le`: `Ann_R(M) A ≤ Ann_A(M')` for an arbitrary module `M`
-  and an arbitrary `R`-algebra `A`.
-* `IsLocalizedModule.annihilator_eq_map`: `Ann_A(M') = Ann_R(M) A` for a finite module `M`.
-* `IsLocalization.map_annihilator_span_singleton`: the annihilator of an element `a` of `R`,
-  extended to `A`, is the annihilator of the image of `a`.
+* {forward}`IsLocalizedModule.map_annihilator_le`:
+  $`\operatorname{Ann}_R(M) A \le \operatorname{Ann}_A(M')` for an arbitrary module $`M` and an
+  arbitrary $`R`-algebra $`A`.
+* {forward}`IsLocalizedModule.annihilator_eq_map`:
+  $`\operatorname{Ann}_A(M') = \operatorname{Ann}_R(M) A` for a finite module $`M`.
+* {forward}`IsLocalization.map_annihilator_span_singleton`: the annihilator of an element $`a` of
+  $`R`, extended to $`A`, is the annihilator of the image of $`a`.
 
 ## References
 
-* M. F. Atiyah and I. G. Macdonald, *Introduction to Commutative Algebra*, Proposition 3.14.
+* M. F. Atiyah and I. G. Macdonald, _Introduction to Commutative Algebra_, Proposition 3.14.
 -/
 
 public section
@@ -49,8 +55,9 @@ variable {R : Type*} [CommSemiring R] (S : Submonoid R) (A : Type*) {M M' : Type
 namespace IsLocalizedModule
 
 include S f in
-/-- The extension of the annihilator of `M` annihilates every localization of `M`. This holds
-without any finiteness assumption on `M`, and for any `R`-algebra `A` acting compatibly on `M'`. -/
+/-- The extension of the annihilator of {lean}`M` annihilates every localization of {lean}`M`. This
+holds without any finiteness assumption on {lean}`M`, and for any {lean}`R`-algebra {lean}`A` acting
+compatibly on {lean}`M'`. -/
 theorem map_annihilator_le [Semiring A] [Algebra R A] [Module A M'] [IsScalarTower R A M'] :
     (Module.annihilator R M).map (algebraMap R A) ≤ Module.annihilator A M' := by
   refine Ideal.map_le_iff_le_comap.mpr fun r hr ↦ Module.mem_annihilator.mpr fun m' ↦ ?_
@@ -59,9 +66,10 @@ theorem map_annihilator_le [Semiring A] [Algebra R A] [Module A M'] [IsScalarTow
   simp [algebraMap_smul, ← IsLocalizedModule.mk'_smul, Module.mem_annihilator.mp hr]
 
 include f in
-/-- **Annihilators of finite modules commute with localization.** If `M` is a finite `R`-module
-and `f : M → M'` is the localization of `M` at a submonoid `S`, with `A` the localization of `R`
-at `S`, then the annihilator of `M'` over `A` is the extension of the annihilator of `M`. -/
+/-- *Annihilators of finite modules commute with localization.* If {lean}`M` is a finite
+{lean}`R`-module and $`f : M \to M'` is the localization of {lean}`M` at a submonoid {lean}`S`, with
+{lean}`A` the localization of {lean}`R` at {lean}`S`, then the annihilator of {lean}`M'` over
+{lean}`A` is the extension of the annihilator of {lean}`M`. -/
 theorem annihilator_eq_map [CommSemiring A] [Algebra R A] [IsLocalization S A] [Module A M']
     [IsScalarTower R A M'] [Module.Finite R M] :
     Module.annihilator A M' = (Module.annihilator R M).map (algebraMap R A) := by
@@ -93,10 +101,11 @@ namespace IsLocalization
 variable [CommSemiring A] [Algebra R A] [IsLocalization S A]
 
 include S in
-/-- **The annihilator of an element commutes with localization.** The ideal of elements of the
-localization `A` killing the image of `a` is the extension of the ideal of elements of `R` killing
-`a`. This is the cyclic case `M = R ∙ a` of `IsLocalizedModule.annihilator_eq_map`, stated for the
-principal ideal `(a)` of `R` and its image in `A` rather than for an abstract localized module. -/
+/-- *The annihilator of an element commutes with localization.* The ideal of elements of the
+localization {lean}`A` killing the image of {lean}`a` is the extension of the ideal of elements of
+{lean}`R` killing {lean}`a`. This is the cyclic case $`M = R \cdot a` of
+{name}`IsLocalizedModule.annihilator_eq_map`, stated for the principal ideal $`(a)` of {lean}`R` and
+its image in {lean}`A` rather than for an abstract localized module. -/
 theorem map_annihilator_span_singleton (a : R) :
     (Ideal.span {a}).annihilator.map (algebraMap R A) =
       (Ideal.span {algebraMap R A a}).annihilator := by

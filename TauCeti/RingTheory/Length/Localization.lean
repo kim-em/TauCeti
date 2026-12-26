@@ -18,49 +18,56 @@ import Mathlib.RingTheory.RingHom.Surjective
 import Mathlib.RingTheory.SurjectiveOnStalks
 import TauCeti.RingTheory.Ideal.Quotient.Semilocal
 import TauCeti.RingTheory.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The length of a quotient as a sum of local lengths
 
-Let `A` be a local ring, `B` an integral `A`-algebra and `J` an ideal of `B` with Artinian quotient
-`B ⧸ J`. The `A`-length of `B ⧸ J` is a sum of local contributions, one for each maximal ideal `m`
-of `B` containing `J`:
+Let $`A` be a local ring, $`B` an integral $`A`-algebra and $`J` an ideal of $`B` with Artinian
+quotient $`B / J`. The $`A`-length of $`B / J` is a sum of local contributions, one for each maximal
+ideal $`m` of $`B` containing $`J`:
 
-`length_A (B ⧸ J) = Σ_m length_{B_m} (B_m ⧸ J B_m) · length_A κ(B_m)`.
+$`\operatorname{length}_A(B / J) = \sum_m \operatorname{length}_{B_m}(B_m / J B_m) \cdot \operatorname{length}_A \kappa(B_m)`.
 
-The factor `length_A κ(B_m)` is the residue degree `[κ(m) : κ(A)]` read as a length, and the
-first factor is the local multiplicity of `J` at `m`; over a Dedekind domain it is the exponent of
-`m` in the factorization of `J`. When `A = R_p` and `B = S_p` are the localizations of a finite
-extension `R → S` at a prime `p` of `R`, this is the formula
-`length_{R_p} (S_p ⧸ J_p) = Σ_{q ∣ p} [κ(q) : κ(p)] length_{S_q} (S_q ⧸ J_q)`
-through which ideal norms and determinants of lattices are compared with the factorization of `J`.
+The factor $`\operatorname{length}_A \kappa(B_m)` is the residue degree $`[\kappa(m) : \kappa(A)]`
+read as a length, and the first factor is the local multiplicity of $`J` at $`m`; over a Dedekind
+domain it is the exponent of $`m` in the factorization of $`J`. When $`A = R_p` and $`B = S_p` are
+the localizations of a finite extension $`R \to S` at a prime $`p` of $`R`, this is the formula
+$`\operatorname{length}_{R_p}(S_p / J_p) = \sum_{q \mid p} [\kappa(q) : \kappa(p)] \operatorname{length}_{S_q}(S_q / J_q)`
+through which ideal norms and determinants of lattices are compared with the factorization of $`J`.
 
-The proof decomposes the Artinian ring `C = B ⧸ J` as the product of its localizations `C_q`
-(`MaximalSpectrum.toPiLocalizationEquiv`), computes the `A`-length of each local factor by
-`IsLocalRing.length_restrictScalars`, and identifies `C_q` with `B_m ⧸ J B_m` for the maximal
-ideal `m` of `B` under `q`.
+The proof decomposes the Artinian ring $`C = B / J` as the product of its localizations $`C_q`
+({name}`MaximalSpectrum.toPiLocalizationEquiv`), computes the $`A`-length of each local factor by
+{name}`IsLocalRing.length_restrictScalars`, and identifies $`C_q` with $`B_m / J B_m` for the
+maximal ideal $`m` of $`B` under $`q`.
 
-If `S` is a localization of `R`, the length over `S_q` of the scalar extension of `M`
-localized at `q` equals the length of `M_p` over `R_p`, where `p` is the contraction of `q`.
-The comparison uses Mathlib's `isLocalizedModule_iff_isBaseChange` and `IsLocalizedModule.iso`.
+If $`S` is a localization of $`R`, the length over $`S_q` of the scalar extension of $`M` localized
+at $`q` equals the length of $`M_p` over $`R_p`, where $`p` is the contraction of $`q`. The
+comparison uses Mathlib's {name}`isLocalizedModule_iff_isBaseChange` and
+{name}`IsLocalizedModule.iso`.
 
 ## Main results
 
-* `IsLocalizedModule.length_eq_length_localizedModule`: the length of a localization of a module
-  over the localized ring does not depend on the model of the localization.
-* `Submonoid.length_localizedModule_under`: local lengths are unchanged
+* {forward}`IsLocalizedModule.length_eq_length_localizedModule`: the length of a localization of a
+  module over the localized ring does not depend on the model of the localization.
+* {forward}`Submonoid.length_localizedModule_under`: local lengths are unchanged
   after localizing the base ring and module.
-* `Module.length_le_of_isLocalizedModule`: localizing a module does not increase its length.
-* `Ideal.length_quotient_eq_finsum`: `length_A (B ⧸ J)` is the sum over the maximal ideals `q` of
-  `C = B ⧸ J` of `length_{C_q} C_q · length_A κ(C_q)`.
-* `Ideal.length_localization_quotient`: `(B ⧸ J)_q` has the same length over itself as
-  `B_m ⧸ J B_m` over `B_m`, where `m` is the prime of `B` under `q`.
-* `Ideal.length_quotient_eq_finsum_length_localization`: `length_A (B ⧸ J)` is the sum over the
-  maximal ideals `m` of `B` of `length_{B_m} (B_m ⧸ J B_m) · length_A κ(B_m)`.
+* {forward}`Module.length_le_of_isLocalizedModule`: localizing a module does not increase its
+  length.
+* {forward}`Ideal.length_quotient_eq_finsum`: $`\operatorname{length}_A(B / J)` is the sum over the
+  maximal ideals $`q` of $`C = B / J` of
+  $`\operatorname{length}_{C_q} C_q \cdot \operatorname{length}_A \kappa(C_q)`.
+* {forward}`Ideal.length_localization_quotient`: $`(B / J)_q` has the same length over itself as
+  $`B_m / J B_m` over $`B_m`, where $`m` is the prime of $`B` under $`q`.
+* {forward}`Ideal.length_quotient_eq_finsum_length_localization`: $`\operatorname{length}_A(B / J)`
+  is the sum over the maximal ideals $`m` of $`B` of
+  $`\operatorname{length}_{B_m}(B_m / J B_m) \cdot \operatorname{length}_A \kappa(B_m)`.
 
 ## References
 
-* W. Fulton, *Intersection Theory*, Appendix A.3.
+* W. Fulton, _Intersection Theory_, Appendix A.3.
 -/
 
 public section
@@ -78,8 +85,9 @@ theorem Module.length_localizedModule_of_le_isUnit {R : Type*} [CommRing R] (M :
   rw [← length_eq_of_surjective hsurj]
   exact (IsLocalizedModule.iso S (LinearMap.id : M →ₗ[R] M)).length_eq
 
-/-- **Localization does not increase length.** If `N` is a localization at `p` of an `R`-module
-`M`, then the length of `N` over the localized ring `S` is at most the length of `M` over `R`. -/
+/-- *Localization does not increase length.* If {lean}`N` is a localization at {lean}`p` of an
+{lean}`R`-module {lean}`M`, then the length of {lean}`N` over the localized ring {lean}`S` is at
+most the length of {lean}`M` over {lean}`R`. -/
 theorem Module.length_le_of_isLocalizedModule {R : Type*} [CommRing R] (p : Submonoid R)
     (S : Type*) [CommRing S] [Algebra R S] [IsLocalization p S] {M N : Type*} [AddCommGroup M]
     [Module R M] [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R S N]
@@ -89,11 +97,12 @@ theorem Module.length_le_of_isLocalizedModule {R : Type*} [CommRing R] (p : Subm
   rw [← WithBot.coe_le_coe, coe_length, coe_length]
   exact Order.krullDim_le_of_strictMono _ (Submodule.localized'gi S p f).strictMono_u
 
-/-- **Length does not depend on the model of a localization.** If `S` is a localization of `A` at
-`T` and `f : M →ₗ[A] N` exhibits the `S`-module `N` as the localization of `M` at `T`, then the
-length of `N` over `S` is the length of `LocalizedModule T M` over `Localization T`. For
-instance, the stalk of a quasi-coherent sheaf at a point of an affine open has the length of the
-localization of its sections at the corresponding prime. -/
+/-- *Length does not depend on the model of a localization.* If {lean}`S` is a localization of
+{lean}`A` at {lean}`T` and {lean}`f : M →ₗ[A] N` exhibits the {lean}`S`-module {lean}`N` as the
+localization of {lean}`M` at {lean}`T`, then the length of {lean}`N` over {lean}`S` is the length of
+{lean}`LocalizedModule T M` over {lean}`Localization T`. For instance, the stalk of a quasi-coherent
+sheaf at a point of an affine open has the length of the localization of its sections at the
+corresponding prime. -/
 theorem IsLocalizedModule.length_eq_length_localizedModule {A S M N : Type*} [CommRing A]
     [CommRing S] [Algebra A S] (T : Submonoid A) [IsLocalization T S] [AddCommGroup M]
     [Module A M] [AddCommGroup N] [Module A N] [Module S N] [IsScalarTower A S N]
@@ -149,8 +158,9 @@ theorem Module.length_localizedModule_under_of_surjective {R S : Type*} [CommRin
     p.primeCompl Rp).length_eq
 
 open TensorProduct in
-/-- If `S` is a localization of `R` and `q` is a prime of `S`, the local length of
-`S ⊗[R] M` at `q` is the local length of `M` at the contraction of `q`. -/
+/-- If {lean}`S` is a localization of {lean}`R` and {lean}`q` is a prime of {lean}`S`, the local
+length of $`S \otimes_{R} M` at {lean}`q` is the local length of {lean}`M` at the contraction of
+{lean}`q`. -/
 theorem Submonoid.length_localizedModule_under {R S : Type*} [CommRing R]
     [CommRing S] [Algebra R S] (U : Submonoid R) [IsLocalization U S] (M : Type*)
     [AddCommGroup M] [Module R M] (q : Ideal S) [q.IsPrime] :
@@ -183,8 +193,9 @@ namespace Ideal
 
 variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
 
-/-- For an ideal `J` of `B` and a prime `q` of `B ⧸ J`, with preimage `m` in `B`, the localization
-`(B ⧸ J)_q` has the same length over itself as `B_m ⧸ J B_m` over `B_m`. -/
+/-- For an ideal {lean}`J` of {lean}`B` and a prime {lean}`q` of $`B / J`, with preimage $`m` in
+{lean}`B`, the localization $`(B / J)_q` has the same length over itself as $`B_m / J B_m` over
+$`B_m`. -/
 theorem length_localization_quotient (J : Ideal B) (q : Ideal (B ⧸ J)) [q.IsPrime] :
     Module.length (Localization.AtPrime q) (Localization.AtPrime q) =
       Module.length (Localization.AtPrime (q.comap (Quotient.mk J)))
@@ -213,10 +224,12 @@ theorem length_localization_quotient (J : Ideal B) (q : Ideal (B ⧸ J)) [q.IsPr
 
 variable [IsLocalRing A] [Algebra.IsIntegral A B]
 
-/-- **The length of `B ⧸ J` is a sum of local lengths** (Fulton, *Intersection Theory*,
-Appendix A.3). For an integral algebra `B` over a local ring `A` and an ideal `J` of `B` with
-Artinian quotient `C = B ⧸ J`, `length_A C = Σ_q length_{C_q} C_q · length_A κ(C_q)`, summed over
-the maximal ideals `q` of `C`. -/
+/-- *The length of $`B / J` is a sum of local lengths* (Fulton, _Intersection Theory_, Appendix
+A.3). For an integral algebra {lean}`B` over a local ring {lean}`A` and an ideal {lean}`J` of
+{lean}`B` with Artinian quotient $`C = B / J`,
+$`\operatorname{length}_A C = \sum_q \operatorname{length}_{C_q} C_q \cdot \operatorname{length}_A \kappa(C_q)`,
+summed over the maximal ideals $`q` of $`C`.
+-/
 theorem length_quotient_eq_finsum (J : Ideal B) [IsArtinianRing (B ⧸ J)] :
     Module.length A (B ⧸ J) =
       ∑ᶠ q : MaximalSpectrum (B ⧸ J),
@@ -240,12 +253,12 @@ theorem length_quotient_eq_finsum (J : Ideal B) [IsArtinianRing (B ⧸ J)] :
       (M := IsLocalRing.ResidueField (Localization.AtPrime q.asIdeal))
       (IsLocalRing.residue_surjective (R := A))]
 
-/-- **The length of `B ⧸ J` as a sum of local multiplicities** (Fulton, *Intersection Theory*,
-Appendix A.3). For an integral algebra `B` over a local ring `A` and an ideal `J` of `B` with
-Artinian quotient,
-`length_A (B ⧸ J) = Σ_m length_{B_m} (B_m ⧸ J B_m) · length_A κ(B_m)`, the sum over the maximal
-ideals `m` of `B` (only those containing `J` contribute), with the residue degree `[κ(B_m) : κ(A)]`
-read as the `A`-length of `κ(B_m)`. -/
+/-- *The length of $`B / J` as a sum of local multiplicities* (Fulton, _Intersection Theory_,
+Appendix A.3). For an integral algebra {lean}`B` over a local ring {lean}`A` and an ideal {lean}`J`
+of {lean}`B` with Artinian quotient,
+$`\operatorname{length}_A(B / J) = \sum_m \operatorname{length}_{B_m}(B_m / J B_m) \cdot \operatorname{length}_A \kappa(B_m)`,
+the sum over the maximal ideals $`m` of {lean}`B` (only those containing {lean}`J` contribute), with
+the residue degree $`[\kappa(B_m) : \kappa(A)]` read as the {lean}`A`-length of $`\kappa(B_m)`. -/
 theorem length_quotient_eq_finsum_length_localization (J : Ideal B) [IsArtinianRing (B ⧸ J)] :
     Module.length A (B ⧸ J) =
       ∑ᶠ m : MaximalSpectrum B,

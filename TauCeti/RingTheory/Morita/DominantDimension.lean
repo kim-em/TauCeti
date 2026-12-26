@@ -8,36 +8,41 @@ module
 public import Mathlib.RingTheory.Morita.Matrix
 public import TauCeti.Algebra.Category.ModuleCat.Generator
 public import TauCeti.RingTheory.DominantDimension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morita invariance of the dominant dimension
 
-A **progenerator** `P` of a ring `Γ`, a finitely generated projective generator, has the dominant
-dimension of `Γ` (`ModuleCat.dominantDimension_eq_of_isGenerator`). Indeed each of `P` and `Γ` is a
-retract of a finite power of the other (`ModuleCat.exists_retract_pi_of_isGenerator_of_projective`),
-a finite power has at least the dominant dimension of its factor, with equality for a nonempty
-power (`ModuleCat.dominantDimension_pi`), and a retract has at least the dominant dimension of the
-ambient object (`CategoryTheory.Retract.dominantDimension_le`).
+A *progenerator* $`P` of a ring $`\Gamma`, a finitely generated projective generator, has the
+dominant dimension of $`\Gamma` ({forward}`ModuleCat.dominantDimension_eq_of_isGenerator`). Indeed
+each of $`P` and $`\Gamma` is a retract of a finite power of the other
+({name}`ModuleCat.exists_retract_pi_of_isGenerator_of_projective`), a finite power has at least the
+dominant dimension of its factor, with equality for a nonempty power
+({name}`ModuleCat.dominantDimension_pi`), and a retract has at least the dominant dimension of the
+ambient object ({name}`CategoryTheory.Retract.dominantDimension_le`).
 
 An equivalence `e : ModuleCat A ≌ ModuleCat B` preserves the dominant dimension of objects
-(`CategoryTheory.Functor.dominantDimension_obj`) and carries the regular module `A` to a
-progenerator of `B` (`CategoryTheory.Equivalence.isGenerator_functor_obj_self`). So the two rings
-have the same dominant dimension (`CategoryTheory.Equivalence.dominantDimension_eq`). No finiteness
-of the rings is needed, and the equivalence need not be linear.
+({name}`CategoryTheory.Functor.dominantDimension_obj`) and carries the regular module $`A` to a
+progenerator of $`B` ({name}`CategoryTheory.Equivalence.isGenerator_functor_obj_self`). So the two
+rings have the same dominant dimension ({forward}`CategoryTheory.Equivalence.dominantDimension_eq`).
+No finiteness of the rings is needed, and the equivalence need not be linear.
 
 ## Main results
 
-* `ModuleCat.dominantDimension_eq_of_isGenerator`: a progenerator of `Γ` has the dominant dimension
-  of `Γ`.
-* `CategoryTheory.Equivalence.dominantDimension_eq`: rings with equivalent module categories have
-  the same dominant dimension.
-* `IsMoritaEquivalent.dominantDimension_eq`: **Morita equivalent algebras have the same dominant
-  dimension.**
-* `TauCeti.dominantDimension_matrix`: a matrix ring has the dominant dimension of its coefficients.
+* {forward}`ModuleCat.dominantDimension_eq_of_isGenerator`: a progenerator of $`\Gamma` has the
+  dominant dimension of $`\Gamma`.
+* {forward}`CategoryTheory.Equivalence.dominantDimension_eq`: rings with equivalent module
+  categories have the same dominant dimension.
+* {forward}`IsMoritaEquivalent.dominantDimension_eq`: *Morita equivalent algebras have the same
+  dominant dimension.*
+* {forward}`TauCeti.dominantDimension_matrix`: a matrix ring has the dominant dimension of its
+  coefficients.
 
 ## References
 
-* M. Auslander, I. Reiten, S. O. Smalø, *Representation Theory of Artin Algebras*, Cambridge
+* M. Auslander, I. Reiten, S. O. Smalø, _Representation Theory of Artin Algebras_, Cambridge
   Studies in Advanced Mathematics 36, CUP (1995), §II.2 and §VI.5.
 -/
 
@@ -47,9 +52,10 @@ universe u u'
 
 open CategoryTheory TauCeti
 
-/-- **The dominant dimension of a progenerator.** A finitely generated projective generator `P` of
-`Γ` has the dominant dimension of `Γ`: each of `P` and `Γ` is a retract of a finite power of the
-other, and a finite power has at least the dominant dimension of its factor. -/
+/-- *The dominant dimension of a progenerator.* A finitely generated projective generator {lean}`P`
+of {lean}`Γ` has the dominant dimension of {lean}`Γ`: each of {lean}`P` and {lean}`Γ` is a retract
+of a finite power of the other, and a finite power has at least the dominant dimension of its
+factor. -/
 theorem ModuleCat.dominantDimension_eq_of_isGenerator {Γ : Type u} [Ring Γ] (P : ModuleCat.{u} Γ)
     [Module.Finite Γ P] [Module.Projective Γ P] [Module.IsGenerator Γ P] :
     CategoryTheory.dominantDimension P = dominantDimension Γ := by
@@ -66,9 +72,9 @@ theorem ModuleCat.dominantDimension_eq_of_isGenerator {Γ : Type u} [Ring Γ] (P
 
 namespace TauCeti
 
-/-- **Rings with equivalent module categories have the same dominant dimension.** The equivalence
-carries the regular module of `A` to a progenerator of `B`, which has the dominant dimension of `B`.
-The two module categories may live in different universes. -/
+/-- *Rings with equivalent module categories have the same dominant dimension.* The equivalence
+carries the regular module of {lean}`A` to a progenerator of {lean}`B`, which has the dominant
+dimension of {lean}`B`. The two module categories may live in different universes. -/
 theorem _root_.CategoryTheory.Equivalence.dominantDimension_eq {A : Type u} [Ring A] {B : Type u'}
     [Ring B] (e : ModuleCat.{u} A ≌ ModuleCat.{u'} B) :
     dominantDimension A = dominantDimension B :=
@@ -76,13 +82,13 @@ theorem _root_.CategoryTheory.Equivalence.dominantDimension_eq {A : Type u} [Rin
     (e.functor.dominantDimension_obj (ModuleCat.of A A)).symm).trans
     (ModuleCat.dominantDimension_eq_of_isGenerator _)
 
-/-- **Morita equivalent algebras have the same dominant dimension.** -/
+/-- *Morita equivalent algebras have the same dominant dimension.* -/
 theorem _root_.IsMoritaEquivalent.dominantDimension_eq {R : Type*} [CommSemiring R] {A B : Type u}
     [Ring A] [Ring B] [Algebra R A] [Algebra R B] (h : IsMoritaEquivalent R A B) :
     dominantDimension A = dominantDimension B :=
   h.cond.some.eqv.dominantDimension_eq
 
-/-- **A matrix ring has the dominant dimension of its coefficients.** -/
+/-- *A matrix ring has the dominant dimension of its coefficients.* -/
 @[simp]
 theorem dominantDimension_matrix {A : Type u} [Ring A] (ι : Type u) [Fintype ι] [DecidableEq ι]
     [Nonempty ι] : dominantDimension (Matrix ι ι A) = dominantDimension A :=

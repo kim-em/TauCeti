@@ -12,6 +12,8 @@ import Mathlib.RingTheory.Ideal.Quotient.Noetherian
 import Mathlib.RingTheory.Localization.Finiteness
 import TauCeti.RingTheory.Artinian.FiniteLength
 
+set_option doc.verso true
+
 /-!
 # Finite length on the support of a module
 

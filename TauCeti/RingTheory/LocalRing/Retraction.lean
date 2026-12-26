@@ -7,22 +7,27 @@ module
 
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 public import Mathlib.RingTheory.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local algebras with a retraction to the base
 
-Let `A` be an `R`-algebra with an `R`-algebra retraction `g : A →ₐ[R] R`, the algebraic form of a
-section of `Spec A → Spec R` through a point. The structure map `R → A` is then local, and when
-`R` and `A` are local rings the maximal ideal of `A` splits as the extension `𝔪_R A` of the
-maximal ideal of `R` plus the kernel of `g`. In particular the closed fibre `k ⊗[R] A`, where `k`
-is the residue field of `R`, has residue field `k`.
+Let $`A` be an $`R`-algebra with an $`R`-algebra retraction $`g` from $`A` to $`R`, the algebraic
+form of a section of $`\operatorname{Spec} A \to \operatorname{Spec} R` through a point. The
+structure map $`R \to A` is then local, and when $`R` and $`A` are local rings the maximal ideal of
+$`A` splits as the extension $`\mathfrak{m}_R A` of the maximal ideal of $`R` plus the kernel of
+$`g`. In particular the closed fibre $`k \otimes_{R} A`, where $`k` is the residue field of $`R`,
+has residue field $`k`.
 
 ## Main results
 
-* `AlgHom.isLocalHom_algebraMap`: the structure map `R → A` is local.
-* `AlgHom.maximalIdeal_eq_map_sup_ker`: `𝔪_A = 𝔪_R A + ker g`, for local rings `R` and `A`.
-* `AlgHom.bijective_algebraMap_residueField_tensor`: the residue field of the closed fibre
-  `k ⊗[R] A` is `k`.
+* {forward}`AlgHom.isLocalHom_algebraMap`: the structure map $`R \to A` is local.
+* {forward}`AlgHom.maximalIdeal_eq_map_sup_ker`: $`\mathfrak{m}_A = \mathfrak{m}_R A + \ker g`, for
+  local rings $`R` and $`A`.
+* {forward}`AlgHom.bijective_algebraMap_residueField_tensor`: the residue field of the closed fibre
+  $`k \otimes_{R} A` is $`k`.
 -/
 
 public section
@@ -39,8 +44,8 @@ theorem isLocalHom_algebraMap (g : A →ₐ[R] R) : IsLocalHom (algebraMap R A) 
 
 variable [IsLocalRing R] [IsLocalRing A]
 
-/-- The maximal ideal of `A` is the sum of the extension of the maximal ideal of `R` and the
-kernel of the retraction. -/
+/-- The maximal ideal of {lean}`A` is the sum of the extension of the maximal ideal of {lean}`R` and
+the kernel of the retraction. -/
 theorem maximalIdeal_eq_map_sup_ker (g : A →ₐ[R] R) :
     maximalIdeal A = (maximalIdeal R).map (algebraMap R A) ⊔ RingHom.ker (g : A →+* R) := by
   have := g.isLocalHom_algebraMap
@@ -53,9 +58,10 @@ theorem maximalIdeal_eq_map_sup_ker (g : A →ₐ[R] R) :
       (by simp [RingHom.mem_ker])
   · exact map_le_iff_le_comap.mpr fun r hr ↦ map_nonunit _ r hr
 
-/-- **The closed fibre of a local algebra with a retraction has the same residue field as the
-base.** If `R` and `A` are local and `A` has an `R`-algebra retraction, then the residue field
-`k` of `R` maps isomorphically onto the residue field of the closed fibre `k ⊗[R] A`. -/
+/-- *The closed fibre of a local algebra with a retraction has the same residue field as the base.*
+If {lean}`R` and {lean}`A` are local and {lean}`A` has an {lean}`R`-algebra retraction, then the
+residue field $`k` of {lean}`R` maps isomorphically onto the residue field of the closed fibre
+$`k \otimes_{R} A`. -/
 theorem bijective_algebraMap_residueField_tensor (g : A →ₐ[R] R)
     [IsLocalRing (ResidueField R ⊗[R] A)] :
     Function.Bijective (algebraMap (ResidueField R) (ResidueField (ResidueField R ⊗[R] A))) := by

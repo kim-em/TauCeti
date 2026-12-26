@@ -6,20 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Localization.LocalizationLocalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localizing a prime that survives in a localization
 
-Let `S` be a localization of `R` at a submonoid `M`, and let `q` be a prime of `R` disjoint from
-`M`. Then `q S` is a prime of `S` lying over `q`, and the localization of `R` at `q` is the
-localization of `S` at `q S`. Mathlib records the converse direction, starting from a prime of
-`S`, as `IsLocalization.isLocalization_isLocalization_atPrime_isLocalization` and
-`IsLocalization.localizationLocalizationAtPrimeIsoLocalization`.
+Let $`S` be a localization of $`R` at a submonoid $`M`, and let $`q` be a prime of $`R` disjoint
+from $`M`. Then $`q S` is a prime of $`S` lying over $`q`, and the localization of $`R` at $`q` is
+the localization of $`S` at $`q S`. Mathlib records the converse direction, starting from a prime of
+$`S`, as {name}`IsLocalization.isLocalization_isLocalization_atPrime_isLocalization` and
+{name}`IsLocalization.localizationLocalizationAtPrimeIsoLocalization`.
 
 ## Main results
 
-* `IsLocalization.exists_ringEquiv_localization_atPrime`: for a prime `q` of `R` disjoint from
-  `M`, there is a prime `P` of `S` lying over `q` with `R_q ≃+* S_P`.
+* {forward}`IsLocalization.exists_ringEquiv_localization_atPrime`: for a prime $`q` of $`R` disjoint
+  from $`M`, there is a prime $`P` of $`S` lying over $`q` with $`R_q \simeq_{+*} S_P`.
 -/
 
 public section
@@ -29,9 +32,9 @@ namespace IsLocalization
 variable {R : Type*} [CommSemiring R] (M : Submonoid R) (S : Type*) [CommSemiring S]
   [Algebra R S] [IsLocalization M S]
 
-/-- If `S` is a localization of `R` at `M` and `q` is a prime of `R` disjoint from `M`, then
-there is a prime `P` of `S` lying over `q` (namely `q S`) such that `R_q` is isomorphic to
-`S_P`. -/
+/-- If {lean}`S` is a localization of {lean}`R` at {lean}`M` and {lean}`q` is a prime of {lean}`R`
+disjoint from {lean}`M`, then there is a prime $`P` of {lean}`S` lying over {lean}`q` (namely
+$`q S`) such that $`R_q` is isomorphic to $`S_P`. -/
 theorem exists_ringEquiv_localization_atPrime (q : Ideal R) [q.IsPrime]
     (hq : Disjoint (M : Set R) q) :
     ∃ (P : Ideal S) (_ : P.IsPrime), P.under R = q ∧

@@ -13,6 +13,9 @@ import TauCeti.RingTheory.Kaehler.BaseChange
 import TauCeti.RingTheory.Kaehler.Separable
 import TauCeti.RingTheory.Smooth.Field
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Detecting transcendence by derivations
@@ -24,9 +27,9 @@ injective. This applies also to extensions of infinite transcendence degree.
 
 ## Main results
 
-* `TauCeti.D_eq_zero_iff_isAlgebraic`: vanishing of the universal differential characterizes
-  algebraicity in characteristic zero.
-* `Transcendental.exists_derivation_apply_eq_one`: a transcendental element admits a
+* {forward}`TauCeti.D_eq_zero_iff_isAlgebraic`: vanishing of the universal differential
+  characterizes algebraicity in characteristic zero.
+* {forward}`Transcendental.exists_derivation_apply_eq_one`: a transcendental element admits a
   field-valued derivation sending it to one.
 -/
 

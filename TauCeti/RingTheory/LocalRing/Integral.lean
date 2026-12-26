@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.LocalRing.SystemOfParameters
 import TauCeti.RingTheory.Ideal.GoingUp
 import TauCeti.RingTheory.KrullDimension.Integral
 
+set_option doc.verso true
+
 /-!
 # Systems of parameters along integral local extensions
 

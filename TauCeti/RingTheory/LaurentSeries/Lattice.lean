@@ -15,77 +15,87 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import TauCeti.RingTheory.LaurentSeries.Convergence
 import Mathlib.Data.Fintype.Order
 import TauCeti.RingTheory.LaurentSeries.Multiplication
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The lattices `U_a` of Laurent series
+# The lattices $`U_a` of Laurent series
 
-For a module `V` over a semiring `R`, this file defines the `R`-submodules
+For a module $`V` over a semiring $`R`, this file defines the $`R`-submodules
 
-`U_a(V) = Xᵃ V⟦X⟧ = {f | f.coeff n = 0 for all n < a}`
+$`U_a(V) = X^a V[\![X]\!] = \{f \mid \operatorname{coeff}(f, n) = 0 \text{ for all } n < a\}`
 
-of `V`-valued Laurent series `HahnSeries ℤ V`. They decrease in `a`, exhaust all series and meet
-in `0`. For `V = R` they are the translates `Xᵃ R⟦X⟧` of the power series, they multiply as
-`U_a U_b ⊆ U_{a + b}`, and over a field they are the closed balls of the valuation topology.
+of $`V`-valued Laurent series $`\operatorname{HahnSeries}(\mathbb{Z}, V)`. They decrease in $`a`,
+exhaust all series and meet in $`0`. For $`V = R` they are the translates $`X^a R[\![X]\!]` of the
+power series, they multiply as $`U_a U_b \subseteq U_{a + b}`, and over a field they are the closed
+balls of the valuation topology.
 
-For coefficients in an `R`-module, the quotient `U_a(V) / (U_a(V) ∩ U_b(V))` records exactly
-the coefficients at the exponents `a ≤ n < b`. It is thus a finite product of copies of `V`,
-with dimension `(b - a).toNat * Module.finrank R V` when `V` is finite free and `R` satisfies
-the strong rank condition. The construction uses coefficients directly, without choosing a
-basis of `V`.
+For coefficients in an $`R`-module, the quotient $`U_a(V) / (U_a(V) \cap U_b(V))` records exactly
+the coefficients at the exponents $`a \le n < b`. It is thus a finite product of copies of $`V`,
+with dimension {name}`Int.toNat` of $`b - a` times {name}`Module.finrank` of $`V` over $`R` when
+$`V` is finite free and $`R` satisfies the strong rank condition. The construction uses coefficients
+directly, without choosing a basis of $`V`.
 
-The same lattices and finite jets on `HahnModule ℤ R V` are obtained through the
-coefficient-preserving comparison `HahnModule.ofLinearEquiv`. This allows finite jets to be
-used together with the action of scalar Laurent series on module-valued Laurent series.
+The same lattices and finite jets on $`\operatorname{HahnModule}(\mathbb{Z}, R, V)` are obtained
+through the coefficient-preserving comparison {name}`HahnModule.ofLinearEquiv`. This allows finite
+jets to be used together with the action of scalar Laurent series on module-valued Laurent series.
 
-The lattices also topologize `V((t)) = HahnModule ℤ R V`: its topology is the one for which the
-`U_a(V)` form a basis of neighbourhoods of zero. The coefficients carry no topology here, so this
-is the analogue for a discrete coefficient module of the valuation topology of a Laurent-series
-field. It is a Hausdorff linear topology, and the lattices are open. Finite sums of monomials
-are dense, so continuous linear maps out of `V((t))` are determined by their values on monomials,
-and a linear map to a discrete module is continuous exactly when it vanishes on some lattice.
-The associated additive uniformity is complete for every coefficient module: Cauchy filters
-stabilize all coefficients below each exponent bound.
-Applying a linear map to every coefficient gives `LinearMap.hahnModuleMap`, a continuous map
-preserving every lattice; these maps respect identities, composition, and monomials.
+The lattices also topologize $`V((t)) = \operatorname{HahnModule}(\mathbb{Z}, R, V)`: its topology
+is the one for which the $`U_a(V)` form a basis of neighbourhoods of zero. The coefficients carry no
+topology here, so this is the analogue for a discrete coefficient module of the valuation topology
+of a Laurent-series field. It is a Hausdorff linear topology, and the lattices are open. Finite sums
+of monomials are dense, so continuous linear maps out of $`V((t))` are determined by their values on
+monomials, and a linear map to a discrete module is continuous exactly when it vanishes on some
+lattice. The associated additive uniformity is complete for every coefficient module: Cauchy filters
+stabilize all coefficients below each exponent bound. Applying a linear map to every coefficient
+gives {forward}`LinearMap.hahnModuleMap`, a continuous map preserving every lattice; these maps
+respect identities, composition, and monomials.
 
 ## Main definitions
 
-* `TauCeti.LaurentSeries.lattice R V a`: the `R`-submodule `U_a(V)`.
-* `TauCeti.LaurentSeries.latticeQuotient R V a b`: the finite-jet module.
-* `TauCeti.LaurentSeries.latticeQuotientEquiv R V a b`: coefficients on `[a, b)` identify the
-  finite-jet quotient with `Finset.Ico a b → V`.
-* `TauCeti.HahnModule.lattice`, `TauCeti.HahnModule.latticeQuotient` and
-  `TauCeti.HahnModule.latticeQuotientEquiv`:
-  the corresponding lattice and finite-jet comparison on `HahnModule ℤ R V`.
-* The lattice topology on `HahnModule ℤ R V`, an instance.
+* {forward}`TauCeti.LaurentSeries.lattice` applied to $`R`, $`V`, $`a`: the $`R`-submodule
+  $`U_a(V)`.
+* {forward}`TauCeti.LaurentSeries.latticeQuotient` applied to $`R`, $`V`, $`a`, $`b`: the finite-jet
+  module.
+* {forward}`TauCeti.LaurentSeries.latticeQuotientEquiv` applied to $`R`, $`V`, $`a`, $`b`:
+  coefficients on $`[a, b)` identify the finite-jet quotient with
+  {forward_lean (ns := TauCeti.LaurentSeries)}`Finset.Ico (a : ℤ) b → V`.
+* {forward}`TauCeti.HahnModule.lattice`, {forward}`TauCeti.HahnModule.latticeQuotient` and
+  {forward}`TauCeti.HahnModule.latticeQuotientEquiv`: the corresponding lattice and finite-jet
+  comparison on $`\operatorname{HahnModule}(\mathbb{Z}, R, V)`.
+* The lattice topology on $`\operatorname{HahnModule}(\mathbb{Z}, R, V)`, an instance.
 
 ## Main results
 
-* `TauCeti.LaurentSeries.single_mem_lattice_iff`: the monomial `v Xⁿ` lies in `U_a(V)` exactly
-  when `v = 0` or `a ≤ n`.
-* `TauCeti.LaurentSeries.iSup_lattice`, `TauCeti.LaurentSeries.iInf_lattice`: the lattices
-  exhaust all series and meet in `0`.
-* `TauCeti.LaurentSeries.mem_lattice_iff_exists`: `U_a(R) = Xᵃ R⟦X⟧`.
-* `TauCeti.LaurentSeries.mul_mem_lattice`: `U_a U_b ⊆ U_{a + b}`, and
-  `TauCeti.LaurentSeries.coeff_mul_of_mem_lattice`: the coefficient of `Xᵃ⁺ᵇ` of such a product.
-* `TauCeti.LaurentSeries.mul_mem_lattice_add_one_iff`: such a product lies in `U_{a + b + 1}`
-  exactly when the product of the coefficients of `Xᵃ` and `Xᵇ` vanishes.
-* `TauCeti.LaurentSeries.exists_forall_apply_mem_lattice`: for `k`-algebra maps to `R⸨X⸩`,
-  lattice bounds on a family of algebra generators give lattice bounds on every element,
-  uniformly in the coefficient algebra `R`.
-* `TauCeti.LaurentSeries.mem_lattice_iff_valuation_le`: over a field, `U_a` is a closed
+* {forward}`TauCeti.LaurentSeries.single_mem_lattice_iff`: the monomial $`v X^n` lies in $`U_a(V)`
+  exactly when $`v = 0` or $`a \le n`.
+* {forward}`TauCeti.LaurentSeries.iSup_lattice`, {forward}`TauCeti.LaurentSeries.iInf_lattice`: the
+  lattices exhaust all series and meet in $`0`.
+* {forward}`TauCeti.LaurentSeries.mem_lattice_iff_exists`: $`U_a(R) = X^a R[\![X]\!]`.
+* {forward}`TauCeti.LaurentSeries.mul_mem_lattice`: $`U_a U_b \subseteq U_{a + b}`, and
+  {forward}`TauCeti.LaurentSeries.coeff_mul_of_mem_lattice`: the coefficient of $`X^{a+b}` of such a
+  product.
+* {forward}`TauCeti.LaurentSeries.mul_mem_lattice_add_one_iff`: such a product lies in
+  $`U_{a + b + 1}` exactly when the product of the coefficients of $`X^a` and $`X^b` vanishes.
+* {forward}`TauCeti.LaurentSeries.exists_forall_apply_mem_lattice`: for $`k`-algebra maps to
+  $`R(\!(X)\!)`, lattice bounds on a family of algebra generators give lattice bounds on every
+  element, uniformly in the coefficient algebra $`R`.
+* {forward}`TauCeti.LaurentSeries.mem_lattice_iff_valuation_le`: over a field, $`U_a` is a closed
   valuation ball.
-* `TauCeti.LaurentSeries.hasBasis_nhds_zero_lattice`: the lattices form a neighbourhood basis
-  of zero in the valuation topology.
-* `TauCeti.LaurentSeries.finrank_latticeQuotient`,
-  `TauCeti.HahnModule.finrank_latticeQuotient`: finite jets have `finrank` equal to
-  `(b - a).toNat * Module.finrank R V`.
-* `TauCeti.HahnModule.hasBasis_nhds_zero_lattice`: the lattices form a neighbourhood basis of
-  zero in `HahnModule ℤ R V`.
-* `TauCeti.HahnModule.dense_span_single`, `TauCeti.HahnModule.continuousLinearMap_ext_single`:
-  the monomials `v tⁿ` span a dense submodule, so they determine continuous linear maps.
-* `LinearMap.continuous_iff_exists_hahnModule_lattice_le_ker`: a linear map to a discrete module
-  is continuous exactly when it vanishes on some lattice.
+* {forward}`TauCeti.LaurentSeries.hasBasis_nhds_zero_lattice`: the lattices form a neighbourhood
+  basis of zero in the valuation topology.
+* {forward}`TauCeti.LaurentSeries.finrank_latticeQuotient`,
+  {forward}`TauCeti.HahnModule.finrank_latticeQuotient`: finite jets have
+  {name (full := Module.finrank)}`finrank` equal to {name}`Int.toNat` of $`b - a` times
+  {name}`Module.finrank` of $`V` over $`R`.
+* {forward}`TauCeti.HahnModule.hasBasis_nhds_zero_lattice`: the lattices form a neighbourhood basis
+  of zero in $`\operatorname{HahnModule}(\mathbb{Z}, R, V)`.
+* {forward}`TauCeti.HahnModule.dense_span_single`,
+  {forward}`TauCeti.HahnModule.continuousLinearMap_ext_single`: the monomials $`v t^n` span a dense
+  submodule, so they determine continuous linear maps.
+* {forward}`LinearMap.continuous_iff_exists_hahnModule_lattice_le_ker`: a linear map to a discrete
+  module is continuous exactly when it vanishes on some lattice.
 -/
 
 public section
@@ -99,8 +109,8 @@ section Module
 
 variable (R V : Type*) [Semiring R] [AddCommMonoid V] [Module R V]
 
-/-- The lattice `U_a(V) = Xᵃ V⟦X⟧` of `V`-valued Laurent series whose coefficients vanish at
-every exponent below `a`, as an `R`-submodule of `HahnSeries ℤ V`. -/
+/-- The lattice $`U_a(V) = X^a V[\![X]\!]` of {lean}`V`-valued Laurent series whose coefficients
+vanish at every exponent below {lean}`a`, as an {lean}`R`-submodule of {lean}`HahnSeries ℤ V`. -/
 def lattice (a : ℤ) : Submodule R (HahnSeries ℤ V) where
   carrier := {f | ∀ n < a, f.coeff n = 0}
   add_mem' hf hg n hn := by rw [coeff_add, hf n hn, hg n hn, add_zero]
@@ -109,12 +119,12 @@ def lattice (a : ℤ) : Submodule R (HahnSeries ℤ V) where
 
 variable {R V}
 
-/-- Membership in `U_a(V)` is the vanishing of every coefficient below `a`. -/
+/-- Membership in $`U_a(V)` is the vanishing of every coefficient below {lean}`a`. -/
 theorem mem_lattice_iff {a : ℤ} {f : HahnSeries ℤ V} :
     f ∈ lattice R V a ↔ ∀ n < a, f.coeff n = 0 :=
   Iff.rfl
 
-/-- Membership in `U_a(V)` is the order bound `a ≤ ord f`. -/
+/-- Membership in $`U_a(V)` is the order bound $`a \le \operatorname{ord} f`. -/
 theorem mem_lattice_iff_le_orderTop {a : ℤ} {f : HahnSeries ℤ V} :
     f ∈ lattice R V a ↔ (a : WithTop ℤ) ≤ f.orderTop := by
   rw [mem_lattice_iff, le_orderTop_iff_forall]
@@ -131,16 +141,16 @@ theorem exists_forall_mem_lattice (R : Type*) {V ι : Type*} [Semiring R] [AddCo
   · simp [hx]
   · rwa [← HahnSeries.order_eq_orderTop_of_ne_zero hx, WithTop.coe_le_coe]
 
-/-- A series in `U_a(V)` has zero coefficient at every exponent below `a`. -/
+/-- A series in $`U_a(V)` has zero coefficient at every exponent below {lean}`a`. -/
 theorem coeff_eq_zero_of_mem_lattice {a n : ℤ} {f : HahnSeries ℤ V} (hf : f ∈ lattice R V a)
     (hn : n < a) : f.coeff n = 0 :=
   hf n hn
 
-/-- The monomial `v Xⁿ` lies in `U_a(V)` once `a ≤ n`. -/
+/-- The monomial $`v X^n` lies in $`U_a(V)` once $`a \le n`. -/
 theorem single_mem_lattice {a n : ℤ} (h : a ≤ n) (v : V) : single n v ∈ lattice R V a :=
   fun _ hm ↦ coeff_single_of_ne (by omega)
 
-/-- The monomial `v Xⁿ` lies in `U_a(V)` exactly when `v = 0` or `a ≤ n`. -/
+/-- The monomial $`v X^n` lies in $`U_a(V)` exactly when $`v = 0` or $`a \le n`. -/
 @[simp]
 theorem single_mem_lattice_iff {a n : ℤ} {v : V} : single n v ∈ lattice R V a ↔ v = 0 ∨ a ≤ n := by
   refine ⟨fun h ↦ or_iff_not_imp_right.mpr fun hn ↦ ?_, ?_⟩
@@ -154,19 +164,19 @@ theorem single_mem_lattice_iff {a n : ℤ} {v : V} : single n v ∈ lattice R V 
 theorem lattice_antitone : Antitone (lattice R V) :=
   fun _ _ h _ hf n hn ↦ hf n (hn.trans_le h)
 
-/-- For a nontrivial module `V`, `U_b(V) ⊆ U_a(V)` exactly when `a ≤ b`. -/
+/-- For a nontrivial module {lean}`V`, $`U_b(V) \subseteq U_a(V)` exactly when $`a \le b`. -/
 theorem lattice_le_lattice_iff [Nontrivial V] {a b : ℤ} :
     lattice R V b ≤ lattice R V a ↔ a ≤ b := by
   refine ⟨fun h ↦ ?_, fun h ↦ lattice_antitone h⟩
   obtain ⟨v, hv⟩ := exists_ne (0 : V)
   simpa [hv] using h (single_mem_lattice le_rfl v)
 
-/-- Every `V`-valued Laurent series lies in some lattice `U_a(V)`. -/
+/-- Every {lean}`V`-valued Laurent series lies in some lattice $`U_a(V)`. -/
 theorem iSup_lattice : ⨆ a, lattice R V a = ⊤ :=
   eq_top_iff.mpr fun f _ ↦ Submodule.mem_iSup_of_mem f.order fun _ hn ↦
     coeff_eq_zero_of_lt_order hn
 
-/-- Only `0` lies in every lattice `U_a(V)`. -/
+/-- Only $`0` lies in every lattice $`U_a(V)`. -/
 theorem iInf_lattice : ⨅ a, lattice R V a = ⊥ := by
   refine eq_bot_iff.mpr fun f hf ↦ ?_
   rw [Submodule.mem_iInf] at hf
@@ -174,7 +184,7 @@ theorem iInf_lattice : ⨅ a, lattice R V a = ⊥ := by
   ext n
   exact hf (n + 1) n (Int.lt_succ n)
 
-/-- Two series of `U_a(V)` are equal once their coefficients agree at every exponent `n ≥ a`. -/
+/-- Two series of $`U_a(V)` are equal once their coefficients agree at every exponent $`n \ge a`. -/
 theorem eq_of_mem_lattice_of_coeff_eq {a : ℤ} {f f' : HahnSeries ℤ V} (hf : f ∈ lattice R V a)
     (hf' : f' ∈ lattice R V a) (h : ∀ n, a ≤ n → f.coeff n = f'.coeff n) : f = f' := by
   ext n
@@ -182,7 +192,8 @@ theorem eq_of_mem_lattice_of_coeff_eq {a : ℤ} {f f' : HahnSeries ℤ V} (hf : 
   · rw [hf n hn, hf' n hn]
   · exact h n hn
 
-/-- A series of `U_a(V)` lies in `U_{a + 1}(V)` exactly when its coefficient of `Xᵃ` vanishes. -/
+/-- A series of $`U_a(V)` lies in $`U_{a + 1}(V)` exactly when its coefficient of $`X^a` vanishes.
+-/
 theorem mem_lattice_add_one_iff {a : ℤ} {f : HahnSeries ℤ V} (hf : f ∈ lattice R V a) :
     f ∈ lattice R V (a + 1) ↔ f.coeff a = 0 := by
   refine ⟨fun h ↦ h a (Int.lt_succ a), fun h n hn ↦ ?_⟩
@@ -196,17 +207,17 @@ section Ring
 
 variable {R : Type*} [Semiring R]
 
-/-- The lattices multiply as `U_a U_b ⊆ U_{a + b}`. -/
+/-- The lattices multiply as $`U_a U_b \subseteq U_{a + b}`. -/
 theorem mul_mem_lattice {a b : ℤ} {f g : R⸨X⸩} (hf : f ∈ lattice R R a)
     (hg : g ∈ lattice R R b) : f * g ∈ lattice R R (a + b) := by
   rw [mem_lattice_iff_le_orderTop] at hf hg ⊢
   exact (WithTop.coe_add a b ▸ add_le_add hf hg).trans orderTop_add_le_mul
 
-/-- A formal power series lies in `U_0`. -/
+/-- A formal power series lies in $`U_0`. -/
 theorem coe_powerSeries_mem_lattice_zero (p : R⟦X⟧) : (p : R⸨X⸩) ∈ lattice R R 0 :=
   fun n hn ↦ by rw [PowerSeries.coeff_coe, ite_eq_left hn]
 
-/-- The lattice `U_a` is `Xᵃ R⟦X⟧`: its members are the series `Xᵃ p` with `p` a power
+/-- The lattice $`U_a` is $`X^a R[\![X]\!]`: its members are the series $`X^a p` with $`p` a power
 series. -/
 theorem mem_lattice_iff_exists {a : ℤ} {f : R⸨X⸩} :
     f ∈ lattice R R a ↔ ∃ p : R⟦X⟧, single a 1 * (p : R⸨X⸩) = f := by
@@ -215,24 +226,24 @@ theorem mem_lattice_iff_exists {a : ℤ} {f : R⸨X⸩} :
   simpa using mul_mem_lattice (single_mem_lattice (R := R) (le_refl a) (1 : R))
     (coe_powerSeries_mem_lattice_zero p)
 
-/-- The lattice `U_0` consists of the formal power series. -/
+/-- The lattice $`U_0` consists of the formal power series. -/
 theorem mem_lattice_zero_iff {f : R⸨X⸩} : f ∈ lattice R R 0 ↔ ∃ p : R⟦X⟧, (p : R⸨X⸩) = f := by
   simp only [mem_lattice_iff_exists, single_zero_one, one_mul]
 
-/-- The coefficient of `Xᵃ⁺ᵇ` in a product of series of `U_a` and `U_b` is the product of their
-coefficients of `Xᵃ` and `Xᵇ`. -/
+/-- The coefficient of $`X^{a+b}` in a product of series of $`U_a` and $`U_b` is the product of
+their coefficients of $`X^a` and $`X^b`. -/
 theorem coeff_mul_of_mem_lattice {a b : ℤ} {f g : R⸨X⸩} (hf : f ∈ lattice R R a)
     (hg : g ∈ lattice R R b) : (f * g).coeff (a + b) = f.coeff a * g.coeff b :=
   coeff_mul_add_of_forall_le (fun _ hi ↦ not_lt.1 fun h ↦ hi (hf _ h))
     fun _ hj ↦ not_lt.1 fun h ↦ hj (hg _ h)
 
-/-- A product of series of `U_a` and `U_b` lies in `U_{a + b + 1}` exactly when the product of
-their coefficients of `Xᵃ` and `Xᵇ` vanishes. -/
+/-- A product of series of $`U_a` and $`U_b` lies in $`U_{a + b + 1}` exactly when the product of
+their coefficients of $`X^a` and $`X^b` vanishes. -/
 theorem mul_mem_lattice_add_one_iff {a b : ℤ} {f g : R⸨X⸩} (hf : f ∈ lattice R R a)
     (hg : g ∈ lattice R R b) : f * g ∈ lattice R R (a + b + 1) ↔ f.coeff a * g.coeff b = 0 := by
   rw [mem_lattice_add_one_iff (mul_mem_lattice hf hg), coeff_mul_of_mem_lattice hf hg]
 
-/-- Over a field, `U_a` is the closed valuation ball `{f | v f ≤ exp (-a)}`. -/
+/-- Over a field, $`U_a` is the closed valuation ball $`\{f \mid v(f) \le \exp(-a)\}`. -/
 theorem mem_lattice_iff_valuation_le {K : Type*} [Field K] {a : ℤ} {f : K⸨X⸩} :
     f ∈ lattice K K a ↔ Valued.v f ≤ WithZero.exp (-a) :=
   (_root_.LaurentSeries.valuation_le_iff_coeff_lt_eq_zero K).symm
@@ -248,10 +259,11 @@ universe u v w
 variable {k : Type u} {H : Type v} [CommSemiring k] [Semiring H] [Algebra k H] {ι : Type*}
   (x : ι → H)
 
-/-- Lattice bounds on a generating family propagate to every element, uniformly in the
-coefficient algebra: for each `h : H` there is `d` such that every `k`-algebra map
-`g : H → R⸨X⸩` sending all `x i` into `X^(-N) R⟦X⟧` sends `h` into `X^(-N d) R⟦X⟧`. For `N = 0`
-this says that `g` then takes values in `R⟦X⟧`. -/
+/-- Lattice bounds on a generating family propagate to every element, uniformly in the coefficient
+algebra: for each $`h : H` there is $`d` such that every {lean}`k`-algebra map
+$`g : H \to R(\!(X)\!)` sending all $`x(i)` into $`X^{-N} R[\![X]\!]` sends {lean}`h` into
+$`X^{-N d} R[\![X]\!]`. For $`N = 0` this says that $`g` then takes values in {forward_lean}`R⟦X⟧`.
+-/
 theorem exists_forall_apply_mem_lattice (hx : Algebra.adjoin k (Set.range x) = ⊤) (N : ℕ)
     (h : H) : ∃ d : ℕ, ∀ (R : Type w) [Semiring R] [Algebra k R] (g : H →ₐ[k] R⸨X⸩),
       (∀ i, g (x i) ∈ lattice R R (-N)) → g h ∈ lattice R R (-(N * d : ℕ)) := by
@@ -282,7 +294,7 @@ theorem exists_forall_apply_mem_lattice (hx : Algebra.adjoin k (Set.range x) = �
 
 end Algebra
 
-/-- The lattices `U_a` form a neighbourhood basis of zero for the Laurent valuation topology. -/
+/-- The lattices $`U_a` form a neighbourhood basis of zero for the Laurent valuation topology. -/
 theorem hasBasis_nhds_zero_lattice {K : Type*} [Field K] :
     (nhds (0 : K⸨X⸩)).HasBasis (fun _ : ℤ ↦ True)
       (fun a ↦ (lattice K K a : Set K⸨X⸩)) := by
@@ -313,7 +325,7 @@ section Coefficients
 
 variable (R V : Type*) [Semiring R] [AddCommMonoid V] [Module R V]
 
-/-- The coefficient map `U_a(V) → V^{[a, b)}`, whose kernel is `U_a(V) ∩ U_b(V)`. -/
+/-- The coefficient map $`U_a(V) \to V^{[a, b)}`, whose kernel is $`U_a(V) \cap U_b(V)`. -/
 private noncomputable def latticeCoeff (a b : ℤ) : lattice R V a →ₗ[R] Finset.Ico a b → V :=
   LinearMap.pi fun k ↦ (coeff.linearMap (k : ℤ)).comp (lattice R V a).subtype
 
@@ -343,29 +355,29 @@ section Quotient
 
 variable (R V : Type*) [Ring R] [AddCommGroup V] [Module R V]
 
-/-- The finite-jet module `U_a(V) / (U_a(V) ∩ U_b(V))` of classes of series in `U_a(V)`.
-Two series define the same class when their difference lies in `U_b(V)`; the quotient is zero
-when `b ≤ a`. -/
+/-- The finite-jet module $`U_a(V) / (U_a(V) \cap U_b(V))` of classes of series in $`U_a(V)`.
+Two series define the same class when their difference lies in $`U_b(V)`; the quotient is zero
+when $`b \le a`. -/
 abbrev latticeQuotient (a b : ℤ) :=
   lattice R V a ⧸ (lattice R V b).comap (lattice R V a).subtype
 
-/-- The coefficients at `a ≤ n < b` identify `U_a(V) / (U_a(V) ∩ U_b(V))` with functions
+/-- The coefficients at $`a \le n < b` identify $`U_a(V) / (U_a(V) \cap U_b(V))` with functions
 on these exponents. -/
 noncomputable def latticeQuotientEquiv (a b : ℤ) :
     latticeQuotient R V a b ≃ₗ[R] (Finset.Ico a b → V) :=
   (Submodule.quotEquivOfEq _ _ (ker_latticeCoeff R V a b).symm).trans
     ((latticeCoeff R V a b).quotKerEquivOfSurjective (latticeCoeff_surjective R V a b))
 
-/-- The class of `f ∈ U_a(V)` in the lattice quotient corresponds to the coefficients of `f` at the
-exponents `a ≤ n < b`. -/
+/-- The class of $`f \in U_a(V)` in the lattice quotient corresponds to the coefficients of
+{lean}`f` at the exponents $`a \le n < b`. -/
 @[simp]
 theorem latticeQuotientEquiv_mk (a b : ℤ) (f : lattice R V a) (k : Finset.Ico a b) :
     latticeQuotientEquiv R V a b (Submodule.Quotient.mk f) k = (f : HahnSeries ℤ V).coeff k := by
   rw [latticeQuotientEquiv, LinearEquiv.trans_apply, Submodule.quotEquivOfEq_mk,
     LinearMap.quotKerEquivOfSurjective_apply_mk, latticeCoeff_apply]
 
-/-- The function supported at one exponent `a ≤ k < b` corresponds to the class of the monomial
-`v Xᵏ` in the lattice quotient. -/
+/-- The function supported at one exponent $`a \le k < b` corresponds to the class of the monomial
+$`v X^k` in the lattice quotient. -/
 @[simp]
 theorem latticeQuotientEquiv_symm_single (a b : ℤ) (k : Finset.Ico a b) (v : V) :
     (latticeQuotientEquiv R V a b).symm (Pi.single k v) =
@@ -378,17 +390,19 @@ theorem latticeQuotientEquiv_symm_single (a b : ℤ) (k : Finset.Ico a b) (v : V
   · rw [coeff_single_same, Pi.single_eq_same]
   · rw [coeff_single_of_ne (Subtype.coe_ne_coe.mpr hjk), Pi.single_eq_of_ne hjk]
 
-/-- The lattice quotient is free when `V` is free, via its coefficients at `a ≤ n < b`. -/
+/-- The lattice quotient is free when {lean}`V` is free, via its coefficients at $`a \le n < b`. -/
 instance [Module.Free R V] (a b : ℤ) :
     Module.Free R (latticeQuotient R V a b) :=
   .of_equiv (latticeQuotientEquiv R V a b).symm
 
-/-- The lattice quotient is finite when `V` is finite, via its coefficients at `a ≤ n < b`. -/
+/-- The lattice quotient is finite when {lean}`V` is finite, via its coefficients at $`a \le n < b`.
+-/
 instance [Module.Finite R V] (a b : ℤ) :
     Module.Finite R (latticeQuotient R V a b) :=
   .equiv (latticeQuotientEquiv R V a b).symm
 
-/-- The finite-jet quotient has `finrank` equal to the interval length times that of `V`. -/
+/-- The finite-jet quotient has {name (full := Module.finrank)}`finrank` equal to the interval
+length times that of {lean}`V`. -/
 theorem finrank_latticeQuotient [StrongRankCondition R] [Module.Free R V]
     (a b : ℤ) :
     Module.finrank R (latticeQuotient R V a b) =
@@ -409,7 +423,8 @@ section Lattice
 
 variable (R V : Type*) [Semiring R] [AddCommMonoid V] [Module R V]
 
-/-- The `R`-linear lattice of module-valued Laurent series with zero coefficients below `a`. -/
+/-- The {lean}`R`-linear lattice of module-valued Laurent series with zero coefficients below
+{lean}`a`. -/
 noncomputable def lattice (a : ℤ) : Submodule R (HahnModule ℤ R V) :=
   (TauCeti.LaurentSeries.lattice R V a).comap (ofLinearEquiv R).symm.toLinearMap
 
@@ -418,7 +433,7 @@ theorem mem_lattice_iff {a : ℤ} {f : HahnModule ℤ R V} :
     f ∈ lattice R V a ↔ ∀ n < a, ((of R).symm f).coeff n = 0 := by
   simp [lattice, TauCeti.LaurentSeries.mem_lattice_iff]
 
-/-- Membership in the Hahn-module lattice is the order bound `a ≤ ord f`. -/
+/-- Membership in the Hahn-module lattice is the order bound $`a \le \operatorname{ord} f`. -/
 theorem mem_lattice_iff_le_orderTop {a : ℤ} {f : HahnModule ℤ R V} :
     f ∈ lattice R V a ↔ (a : WithTop ℤ) ≤ ((of R).symm f).orderTop := by
   rw [mem_lattice_iff, ← LaurentSeries.mem_lattice_iff (R := R),
@@ -430,7 +445,7 @@ theorem of_mem_lattice_iff {a : ℤ} {f : HahnSeries ℤ V} :
     of R f ∈ lattice R V a ↔ f ∈ TauCeti.LaurentSeries.lattice R V a := by
   simp [mem_lattice_iff, TauCeti.LaurentSeries.mem_lattice_iff]
 
-/-- The monomial `v Xⁿ` lies in the Hahn-module lattice `U_a(V)` once `a ≤ n`. -/
+/-- The monomial $`v X^n` lies in the Hahn-module lattice $`U_a(V)` once $`a \le n`. -/
 theorem of_single_mem_lattice {a n : ℤ} (h : a ≤ n) (v : V) : of R (single n v) ∈ lattice R V a :=
   (of_mem_lattice_iff R V).2 (LaurentSeries.single_mem_lattice h v)
 
@@ -461,7 +476,7 @@ theorem latticeEquiv_symm_apply (a : ℤ) (f : TauCeti.LaurentSeries.lattice R V
 theorem lattice_antitone : Antitone (lattice R V) :=
   fun _ _ h ↦ Submodule.comap_mono (TauCeti.LaurentSeries.lattice_antitone h)
 
-/-- Convolution by a scalar series in `U_a(R)` sends `U_b(V)` into `U_(a+b)(V)`. -/
+/-- Convolution by a scalar series in $`U_a(R)` sends $`U_b(V)` into $`U_{a+b}(V)`. -/
 theorem smul_mem_lattice {R V : Type*} [Semiring R] [AddCommMonoid V] [Module R V]
     {a b : ℤ} {f : HahnSeries ℤ R} {g : HahnModule ℤ R V}
     (hf : f ∈ TauCeti.LaurentSeries.lattice R R a) (hg : g ∈ lattice R V b) :
@@ -483,14 +498,14 @@ section Quotient
 
 variable (R V : Type*) [Ring R] [AddCommGroup V] [Module R V]
 
-/-- The finite-jet module `U_a(V) / (U_a(V) ∩ U_b(V))` of classes of series in `U_a(V)`.
-Two series define the same class when their difference lies in `U_b(V)`; the quotient is zero
-when `b ≤ a`. -/
+/-- The finite-jet module $`U_a(V) / (U_a(V) \cap U_b(V))` of classes of series in $`U_a(V)`.
+Two series define the same class when their difference lies in $`U_b(V)`; the quotient is zero
+when $`b \le a`. -/
 abbrev latticeQuotient (a b : ℤ) :=
   lattice R V a ⧸ (lattice R V b).comap (lattice R V a).subtype
 
-/-- The class of `f` in the Hahn-module lattice quotient maps to the coefficients of
-`(of R).symm f` at the exponents `a ≤ n < b`. -/
+/-- The class of $`f` in the Hahn-module lattice quotient maps to the coefficients of
+$`\operatorname{of}(R)^{-1}(f)` at the exponents $`a \le n < b`. -/
 noncomputable def latticeQuotientEquiv (a b : ℤ) :
     latticeQuotient R V a b ≃ₗ[R] (Finset.Ico a b → V) :=
   (Submodule.Quotient.equiv _ _ (latticeEquiv R V a) (by
@@ -530,8 +545,8 @@ instance [Module.Finite R V] (a b : ℤ) :
     Module.Finite R (latticeQuotient R V a b) :=
   .equiv (latticeQuotientEquiv R V a b).symm
 
-/-- The `finrank` of module-valued finite jets is the interval length times the coefficient
-`finrank`. -/
+/-- The {name (full := Module.finrank)}`finrank` of module-valued finite jets is the interval length
+times the coefficient {name (full := Module.finrank)}`finrank`. -/
 theorem finrank_latticeQuotient [StrongRankCondition R] [Module.Free R V]
     (a b : ℤ) :
     Module.finrank R (latticeQuotient R V a b) =
@@ -591,7 +606,7 @@ section RankAtStalk
 variable (R V : Type*) [CommRing R] [AddCommGroup V] [Module R V]
 
 /-- At every prime, the rank of module-valued finite jets with free coefficients is the interval
-length times the coefficient `finrank`. -/
+length times the coefficient {name (full := Module.finrank)}`finrank`. -/
 theorem rankAtStalk_latticeQuotient [Module.Free R V] (a b : ℤ) (p : PrimeSpectrum R) :
     Module.rankAtStalk (latticeQuotient R V a b) p = (b - a).toNat * Module.finrank R V := by
   have : Nontrivial R := p.nontrivial
@@ -631,7 +646,8 @@ theorem single_smul_mem_lattice_iff {R V : Type*} [Semiring R] [AddCommMonoid V]
 
 variable {R V : Type*} [Ring R] [AddCommGroup V] [Module R V]
 
-/-- A series agrees with its finite truncation at the exponents `[ord f, a)` modulo `U_a(V)`. -/
+/-- A series agrees with its finite truncation at the exponents $`[\operatorname{ord} f, a)` modulo
+$`U_a(V)`. -/
 private theorem sub_sum_single_mem_lattice (f : HahnModule ℤ R V) (a : ℤ) :
     f - ∑ n ∈ Finset.Ico ((of R).symm f).order a, of R (single n (((of R).symm f).coeff n)) ∈
       lattice R V a := by
@@ -660,7 +676,7 @@ open Topology Pointwise
 
 variable (R V : Type*) [Ring R] [AddCommGroup V] [Module R V]
 
-/-- The lattices `U_a(V)`, as a filter basis of the additive group of `HahnModule ℤ R V`. -/
+/-- The lattices $`U_a(V)`, as a filter basis of the additive group of {lean}`HahnModule ℤ R V`. -/
 @[instance_reducible]
 noncomputable def latticeFilterBasis : AddGroupFilterBasis (HahnModule ℤ R V) :=
   addGroupFilterBasisOfComm (Set.range fun a ↦ (lattice R V a : Set (HahnModule ℤ R V)))
@@ -679,10 +695,10 @@ noncomputable def latticeFilterBasis : AddGroupFilterBasis (HahnModule ℤ R V) 
       rintro _ ⟨a, rfl⟩
       exact ⟨_, ⟨a, rfl⟩, fun _ hx ↦ neg_mem hx⟩)
 
-/-- The lattice topology on module-valued Laurent series `V((t)) = HahnModule ℤ R V`: the
-lattices `U_a(V)` form a basis of neighbourhoods of zero (`hasBasis_nhds_zero_lattice`). The
-coefficient module carries no topology, as for the valuation topology of a Laurent-series
-field. -/
+/-- The lattice topology on module-valued Laurent series
+$`V((t)) = \operatorname{HahnModule}(\mathbb{Z}, R, V)`: the lattices $`U_a(V)` form a basis of
+neighbourhoods of zero ({forward}`hasBasis_nhds_zero_lattice`). The coefficient module carries no
+topology, as for the valuation topology of a Laurent-series field. -/
 noncomputable instance instTopologicalSpace : TopologicalSpace (HahnModule ℤ R V) :=
   (latticeFilterBasis R V).topology
 
@@ -697,7 +713,7 @@ noncomputable instance instUniformSpace : UniformSpace (HahnModule ℤ R V) :=
 instance instIsUniformAddGroup : IsUniformAddGroup (HahnModule ℤ R V) :=
   isUniformAddGroup_of_addCommGroup
 
-/-- The lattices `U_a(V)` form a basis of neighbourhoods of zero in `HahnModule ℤ R V`. -/
+/-- The lattices $`U_a(V)` form a basis of neighbourhoods of zero in {lean}`HahnModule ℤ R V`. -/
 theorem hasBasis_nhds_zero_lattice :
     (𝓝 (0 : HahnModule ℤ R V)).HasBasis (fun _ : ℤ ↦ True)
       (fun a ↦ (lattice R V a : Set (HahnModule ℤ R V))) := by
@@ -706,7 +722,7 @@ theorem hasBasis_nhds_zero_lattice :
     exact ⟨a, trivial, subset_rfl⟩
   · exact fun a _ ↦ ⟨_, ⟨a, rfl⟩, subset_rfl⟩
 
-/-- Every lattice `U_a(V)` is a neighbourhood of zero in `HahnModule ℤ R V`. -/
+/-- Every lattice $`U_a(V)` is a neighbourhood of zero in {lean}`HahnModule ℤ R V`. -/
 theorem lattice_mem_nhds_zero (a : ℤ) :
     (lattice R V a : Set (HahnModule ℤ R V)) ∈ 𝓝 0 :=
   (hasBasis_nhds_zero_lattice R V).mem_of_mem trivial
@@ -754,12 +770,12 @@ instance instCompleteSpace : CompleteSpace (HahnModule ℤ R V) where
       sub_eq_zero]
     exact (hy n hn).trans (hc a n hn).symm
 
-/-- Every lattice `U_a(V)` is open in `HahnModule ℤ R V`. -/
+/-- Every lattice $`U_a(V)` is open in {lean}`HahnModule ℤ R V`. -/
 theorem isOpen_lattice (a : ℤ) : IsOpen (lattice R V a : Set (HahnModule ℤ R V)) :=
   (lattice R V a).toAddSubgroup.isOpen_of_mem_nhds (lattice_mem_nhds_zero R V a)
 
-/-- The lattice topology is Hausdorff: a series with a nonzero coefficient at `n` lies outside
-`U_(n + 1)(V)`. -/
+/-- The lattice topology is Hausdorff: a series with a nonzero coefficient at $`n` lies outside
+$`U_{n + 1}(V)`. -/
 instance : T2Space (HahnModule ℤ R V) :=
   IsTopologicalAddGroup.t2Space_of_zero_sep fun f hf ↦ by
     obtain ⟨n, hn⟩ : ∃ n, ((of R).symm f).coeff n ≠ 0 := by
@@ -772,7 +788,7 @@ instance : T2Space (HahnModule ℤ R V) :=
 instance : IsLinearTopology R (HahnModule ℤ R V) :=
   IsLinearTopology.mk_of_hasBasis R (hasBasis_nhds_zero_lattice R V)
 
-/-- The monomials `v tⁿ` span a dense submodule of `HahnModule ℤ R V`. -/
+/-- The monomials $`v t^n` span a dense submodule of {lean}`HahnModule ℤ R V`. -/
 theorem dense_span_single :
     Dense (Submodule.span R (Set.range fun p : ℤ × V ↦ of R (single p.1 p.2)) :
       Set (HahnModule ℤ R V)) := by
@@ -784,8 +800,8 @@ theorem dense_span_single :
   exact neg_mem (f.sub_sum_single_mem_lattice a)
 
 variable {R V} in
-/-- Continuous linear maps from `HahnModule ℤ R V` to a Hausdorff module are determined by their
-values on the monomials `v tⁿ`. -/
+/-- Continuous linear maps from {lean}`HahnModule ℤ R V` to a Hausdorff module are determined by
+their values on the monomials $`v t^n`. -/
 @[ext]
 theorem continuousLinearMap_ext_single {M : Type*} [AddCommMonoid M] [Module R M]
     [TopologicalSpace M] [T2Space M] {ℓ m : HahnModule ℤ R V →L[R] M}
@@ -828,7 +844,7 @@ noncomputable def hahnModuleMap (u : V →ₗ[R] W) : HahnModule ℤ R V →L[R]
       ⟨a, trivial, fun x hx ↦ (mem_lattice_iff R W).mpr fun n hn ↦ by
         simp [f, map_coeff, (mem_lattice_iff R V).mp hx n hn]⟩
 
-/-- The coefficientwise map agrees with `HahnSeries.map` through `HahnModule.of`. -/
+/-- The coefficientwise map agrees with {name}`HahnSeries.map` through {name}`HahnModule.of`. -/
 theorem hahnModuleMap_apply (u : V →ₗ[R] W) (f : HahnModule ℤ R V) :
     u.hahnModuleMap f = of R (((of R).symm f).map u) :=
   (rfl)
@@ -839,7 +855,8 @@ theorem hahnModuleMap_mem_lattice (u : V →ₗ[R] W) {a : ℤ} {f : HahnModule 
   (mem_lattice_iff R W).mpr fun n hn ↦ by
     simp [hahnModuleMap_apply, map_coeff, (mem_lattice_iff R V).mp hf n hn]
 
-/-- The coefficients of `hahnModuleMap u f` are the images under `u` of the coefficients of `f`. -/
+/-- The coefficients of {lean}`hahnModuleMap u f` are the images under {lean}`u` of the coefficients
+of {lean}`f`. -/
 @[simp]
 theorem coeff_hahnModuleMap (u : V →ₗ[R] W) (f : HahnModule ℤ R V) (n : ℤ) :
     ((of R).symm (u.hahnModuleMap f)).coeff n = u (((of R).symm f).coeff n) :=
@@ -866,8 +883,8 @@ end Map
 
 variable {R V : Type*} [Ring R] [AddCommGroup V] [Module R V]
 
-/-- A linear map from `HahnModule ℤ R V` to a discrete module is continuous exactly when it
-vanishes on some lattice `U_a(V)`. -/
+/-- A linear map from {lean}`HahnModule ℤ R V` to a discrete module is continuous exactly when it
+vanishes on some lattice $`U_a(V)`. -/
 theorem continuous_iff_exists_hahnModule_lattice_le_ker {M : Type*} [AddCommMonoid M]
     [Module R M] [TopologicalSpace M] [DiscreteTopology M] (ℓ : HahnModule ℤ R V →ₗ[R] M) :
     Continuous ℓ ↔ ∃ a : ℤ, lattice R V a ≤ LinearMap.ker ℓ := by

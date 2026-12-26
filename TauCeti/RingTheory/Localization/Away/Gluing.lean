@@ -7,51 +7,58 @@ module
 
 public import Mathlib.RingTheory.Localization.Away.Basic
 import Mathlib.RingTheory.Localization.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing elements of localizations along a family generating the unit ideal
 
-Let `B` be a commutative semiring and `(gᵢ)` a family of elements generating the unit ideal, so
-that the basic open subsets `D(gᵢ)` cover `Spec B`. Elements `xᵢ ∈ B[1/gᵢ]` whose images in
-every `B[1/(gᵢgⱼ)]` agree are the images of a unique element of `B`. This is the sheaf property
-of the structure sheaf of `Spec B` for a cover by basic opens.
+Let $`B` be a commutative semiring and $`(g_i)` a family of elements generating the unit ideal, so
+that the basic open subsets $`D(g_i)` cover $`\operatorname{Spec} B`. Elements $`x_i \in B[1/g_i]`
+whose images in every $`B[1/(g_ig_j)]` agree are the images of a unique element of $`B`. This is the
+sheaf property of the structure sheaf of $`\operatorname{Spec} B` for a cover by basic opens.
 
-Mathlib states this as `Localization.existsUnique_algebraMap_eq_of_span_eq_top`, for the
-localizations `Localization.Away a` at the elements `a` of a subset of `B`. Here the cover is an
-arbitrary family, which may repeat elements, the localizations are arbitrary
-`IsLocalization.Away` models, and the maps to `B[1/(gᵢgⱼ)]` are any ring homomorphisms compatible
-with the maps from `B` (they are unique, for instance `IsLocalization.Away.awayToAwayRight`).
-This is the form in which the sheaf property is met by a presheaf whose sections over the
-members of a cover and over their pairwise intersections are only known to be localizations
-of `B`.
+Mathlib states this as {name}`Localization.existsUnique_algebraMap_eq_of_span_eq_top`, for the
+localizations {name}`Localization.Away` $`a` at the elements $`a` of a subset of $`B`. Here the
+cover is an arbitrary family, which may repeat elements, the localizations are arbitrary
+{name}`IsLocalization.Away` models, and the maps to $`B[1/(g_ig_j)]` are any ring homomorphisms
+compatible with the maps from $`B` (they are unique, for instance
+{name}`IsLocalization.Away.awayToAwayRight`). This is the form in which the sheaf property is met by
+a presheaf whose sections over the members of a cover and over their pairwise intersections are only
+known to be localizations of $`B`.
 
-The second statement is relative to a basic open `D(s)`: the members of the cover and their
-pairwise intersections are `D(σᵢ)` and `D(σᵢσⱼ)` inside `D(s)`, and the rings involved are all
-localizations of the same base ring. This is how the sections of a presheaf over rational
-subsets of an adic spectrum arise for a discrete Huber ring.
+The second statement is relative to a basic open $`D(s)`: the members of the cover and their
+pairwise intersections are $`D(\sigma_i)` and $`D(\sigma_i\sigma_j)` inside $`D(s)`, and the rings
+involved are all localizations of the same base ring. This is how the sections of a presheaf over
+rational subsets of an adic spectrum arise for a discrete Huber ring.
 
 ## Main results
 
-* `IsLocalization.Away.injective_of_mul_self`: a ring homomorphism `B[1/g] → B[1/(g · g)]`
-  compatible with the maps from `B` is injective.
-* `IsLocalization.Away.existsUnique_algebraMap_eq_of_span_eq_top`: compatible elements of the
-  localizations `B[1/gᵢ]` come from a unique element of `B`.
-* `IsLocalization.Away.existsUnique_forall_eq_of_span_eq_top`: if the `σᵢ` generate the unit
-  ideal of `R[1/s]`, compatible elements of the localizations `R[1/σᵢ]` come from a unique element
-  of `R[1/s]`.
+* {forward}`IsLocalization.Away.injective_of_mul_self`: a ring homomorphism
+  $`B[1/g] \to B[1/(g \cdot g)]` compatible with the maps from $`B` is injective.
+* {forward}`IsLocalization.Away.existsUnique_algebraMap_eq_of_span_eq_top`: compatible elements of
+  the localizations $`B[1/g_i]` come from a unique element of $`B`.
+* {forward}`IsLocalization.Away.existsUnique_forall_eq_of_span_eq_top`: if the $`\sigma_i` generate
+  the unit ideal of $`R[1/s]`, compatible elements of the localizations $`R[1/\sigma_i]` come from a
+  unique element of $`R[1/s]`.
 
-The same localness holds for ideals and elements, for any localizations `B[1/gᵢ]` of a commutative
-semiring: an ideal whose images in all the `B[1/gᵢ]` are the unit ideal is the unit ideal
-(`Ideal.eq_top_of_map_algebraMap_away_eq_top`), and two elements whose images all agree are equal
-(`IsLocalization.Away.eq_of_span_eq_top`, with the zero form
-`IsLocalization.Away.eq_zero_of_span_eq_top`). Mathlib states these for a subset of generators as
-`Submodule.eq_top_of_isLocalized'_span`, `Module.eq_of_isLocalized_span` and
-`Module.eq_zero_of_isLocalized_span`; here the family is indexed and may repeat elements, and
-`IsLocalization.Away.eq_of_span_eq_top` follows the proof of `Module.eq_of_isLocalized_span`.
-The set-indexed form of the ideal statement is
-`Ideal.eq_top_of_map_algebraMap_away_eq_top_of_span_eq_top`, and
-`IsLocalization.Away.le_map_of_mul_mem` bounds an ideal of `A[1/f]` by the image of an ideal
-of `A`.
+The same localness holds for ideals and elements, for any localizations $`B[1/g_i]` of a commutative
+semiring: an ideal whose images in all the $`B[1/g_i]` are the unit ideal is the unit ideal
+({forward}`Ideal.eq_top_of_map_algebraMap_away_eq_top`), and two elements whose images all agree are
+equal ({forward}`IsLocalization.Away.eq_of_span_eq_top`, with the zero form
+{forward}`IsLocalization.Away.eq_zero_of_span_eq_top`). Mathlib states these for a subset of
+generators as
+{name (scope := "Mathlib.RingTheory.LocalProperties.Submodule")}`Submodule.eq_top_of_isLocalized'_span`,
+{name (scope := "Mathlib.RingTheory.LocalProperties.Submodule")}`Module.eq_of_isLocalized_span` and
+{name (scope := "Mathlib.RingTheory.LocalProperties.Submodule")}`Module.eq_zero_of_isLocalized_span`;
+here the family is indexed and may repeat elements, and
+{forward}`IsLocalization.Away.eq_of_span_eq_top` follows the proof of
+{name (scope := "Mathlib.RingTheory.LocalProperties.Submodule")}`Module.eq_of_isLocalized_span`. The
+set-indexed form of the ideal statement is
+{forward}`Ideal.eq_top_of_map_algebraMap_away_eq_top_of_span_eq_top`, and
+{forward}`IsLocalization.Away.le_map_of_mul_mem` bounds an ideal of $`A[1/f]` by the image of an
+ideal of $`A`.
 
 ## References
 
@@ -70,9 +77,9 @@ variable {B : Type*} [CommSemiring B] {ι : Type*} {g : ι → B}
   {Bij : ι → ι → Type*} [∀ i j, CommSemiring (Bij i j)] [∀ i j, Algebra B (Bij i j)]
   [∀ i j, IsLocalization.Away (g i * g j) (Bij i j)]
 
-/-- A ring homomorphism `B[1/g] → B[1/(g · g)]` compatible with the maps from `B` is injective:
-`g · g` is already invertible in `B[1/g]`, so both rings are localizations of `B` away from
-`g · g`. -/
+/-- A ring homomorphism $`B[1/g] \to B[1/(g \cdot g)]` compatible with the maps from {lean}`B` is
+injective: $`g \cdot g` is already invertible in $`B[1/g]`, so both rings are localizations of
+{lean}`B` away from $`g \cdot g`. -/
 theorem injective_of_mul_self {g : B} {Bg Bgg : Type*} [CommSemiring Bg]
     [CommSemiring Bgg] [Algebra B Bg] [Algebra B Bgg] [IsLocalization.Away g Bg]
     [IsLocalization.Away (g * g) Bgg] {ρ : Bg →+* Bgg}
@@ -85,8 +92,8 @@ variable {ρl : ∀ i j, Bi i →+* Bij i j} {ρr : ∀ i j, Bi j →+* Bij i j}
   (hρr : ∀ i j b, ρr i j (algebraMap B (Bi j) b) = algebraMap B (Bij i j) b)
 include hρl hρr
 
-/-- Members of a compatible family at two indices with the same element `g k = g i` determine each
-other: an element of `B` mapping to `x k` maps to `x i`. -/
+/-- Members of a compatible family at two indices with the same element {lean}`g k = g i` determine
+each other: an element of {lean}`B` mapping to {lean}`x k` maps to {lean}`x i`. -/
 private theorem algebraMap_eq_of_eq {x : ∀ i, Bi i} (hx : ∀ i j, ρl i j (x i) = ρr i j (x j))
     {i k : ι} (hki : g k = g i) {b : B} (hb : algebraMap B (Bi k) b = x k) :
     algebraMap B (Bi i) b = x i := by
@@ -99,10 +106,10 @@ private theorem algebraMap_eq_of_eq {x : ∀ i, Bi i} (hx : ∀ i j, ρl i j (x 
 variable (hg : Ideal.span (Set.range g) = ⊤)
 include hg
 
-/-- **Gluing along a family generating the unit ideal.** Let `(gᵢ)` generate the unit ideal of
-`B`, and let `xᵢ ∈ B[1/gᵢ]` have the same images in `B[1/(gᵢgⱼ)]` for all `i` and `j`, along
-ring homomorphisms compatible with the maps from `B`. Then the `xᵢ` are the images of a unique
-element of `B`. The family may be infinite and may repeat elements. -/
+/-- *Gluing along a family generating the unit ideal.* Let $`(g_i)` generate the unit ideal of
+{lean}`B`, and let $`x_i \in B[1/g_i]` have the same images in $`B[1/(g_ig_j)]` for all $`i` and
+$`j`, along ring homomorphisms compatible with the maps from {lean}`B`. Then the $`x_i` are the
+images of a unique element of {lean}`B`. The family may be infinite and may repeat elements. -/
 theorem existsUnique_algebraMap_eq_of_span_eq_top (x : ∀ i, Bi i)
     (hx : ∀ i j, ρl i j (x i) = ρr i j (x j)) :
     ∃! b : B, ∀ i, algebraMap B (Bi i) b = x i := by
@@ -166,15 +173,16 @@ variable {R : Type*} [CommSemiring R] {S : Type*} [CommSemiring S] [Algebra R S]
   {Sij : ι → ι → Type*} [∀ i j, CommSemiring (Sij i j)] [∀ i j, Algebra R (Sij i j)]
   [∀ i j, IsLocalization.Away (σ i * σ j) (Sij i j)]
 
-/-- **Gluing over a basic open.** Let `S = R[1/s]`, and let `(σᵢ)` be a family whose images
-generate the unit ideal of `S`, so that the `D(σᵢ)` cover `D(s)` in `Spec R`. Let `Sᵢ = R[1/σᵢ]`
-and `Sᵢⱼ = R[1/(σᵢσⱼ)]`, with ring homomorphisms `S → Sᵢ`, `Sᵢ → Sᵢⱼ` and `Sⱼ → Sᵢⱼ` compatible
-with the maps from `R`. If `xᵢ ∈ Sᵢ` have the same images in every `Sᵢⱼ`, they are the images of
-a unique element of `S`.
+/-- *Gluing over a basic open.* Let $`S = R[1/s]`, and let $`(\sigma_i)` be a family whose images
+generate the unit ideal of {lean}`S`, so that the $`D(\sigma_i)` cover $`D(s)` in
+$`\operatorname{Spec} R`. Let $`S_i = R[1/\sigma_i]` and $`S_{ij} = R[1/(\sigma_i\sigma_j)]`, with
+ring homomorphisms $`S \to S_i`, $`S_i \to S_{ij}` and $`S_j \to S_{ij}` compatible with the maps
+from {lean}`R`. If $`x_i \in S_i` have the same images in every $`S_{ij}`, they are the images of a
+unique element of {lean}`S`.
 
-The case `s = 1` is `IsLocalization.Away.existsUnique_algebraMap_eq_of_span_eq_top`, which this
-reduces to: since `s` becomes a unit in `Sᵢ`, the ring `Sᵢ` is also the localization of `S` away
-from the image of `σᵢ`. -/
+The case $`s = 1` is {name}`IsLocalization.Away.existsUnique_algebraMap_eq_of_span_eq_top`, which
+this reduces to: since {lean}`s` becomes a unit in $`S_i`, the ring $`S_i` is also the localization
+of {lean}`S` away from the image of $`\sigma_i`. -/
 theorem existsUnique_forall_eq_of_span_eq_top (s : R) [IsLocalization.Away s S]
     (hσ : Ideal.span (Set.range fun i ↦ algebraMap R S (σ i)) = ⊤)
     {ρ : ∀ i, S →+* Si i} (hρ : ∀ i r, ρ i (algebraMap R S r) = algebraMap R (Si i) r)
@@ -238,7 +246,7 @@ variable {A : Type*} [CommSemiring A] {ι : Type*} {f : ι → A}
   {S : ι → Type*} [∀ k, CommSemiring (S k)] [∀ k, Algebra A (S k)]
   [∀ k, IsLocalization.Away (f k) (S k)]
 
-/-- An ideal whose images in the localizations `A[1/fₖ]` at a family generating the unit ideal
+/-- An ideal whose images in the localizations $`A[1/f_k]` at a family generating the unit ideal
 are all the unit ideal is the unit ideal. -/
 theorem Ideal.eq_top_of_map_algebraMap_away_eq_top (hf : Ideal.span (Set.range f) = ⊤)
     {I : Ideal A} (hI : ∀ k, I.map (algebraMap A (S k)) = ⊤) : I = ⊤ := by
@@ -251,7 +259,7 @@ theorem Ideal.eq_top_of_map_algebraMap_away_eq_top (hf : Ideal.span (Set.range f
   obtain ⟨_, ⟨n, rfl⟩, hn⟩ := Set.not_disjoint_iff.1 this
   exact ⟨n, by simpa using hn⟩
 
-/-- Two elements whose images in the localizations `A[1/fₖ]` at a family generating the unit ideal
+/-- Two elements whose images in the localizations $`A[1/f_k]` at a family generating the unit ideal
 all agree are equal. -/
 theorem IsLocalization.Away.eq_of_span_eq_top (hf : Ideal.span (Set.range f) = ⊤) {a b : A}
     (h : ∀ k, algebraMap A (S k) a = algebraMap A (S k) b) : a = b := by
@@ -262,7 +270,7 @@ theorem IsLocalization.Away.eq_of_span_eq_top (hf : Ideal.span (Set.range f) = �
   obtain ⟨⟨_, n, rfl⟩, hn⟩ := (IsLocalization.eq_iff_exists (Submonoid.powers (f k)) (S k)).1 (h k)
   exact ⟨n, by simpa [Module.eqIdeal] using hn⟩
 
-/-- An element whose images in the localizations `A[1/fₖ]` at a family generating the unit ideal
+/-- An element whose images in the localizations $`A[1/f_k]` at a family generating the unit ideal
 all vanish is zero. -/
 theorem IsLocalization.Away.eq_zero_of_span_eq_top (hf : Ideal.span (Set.range f) = ⊤) {a : A}
     (ha : ∀ k, algebraMap A (S k) a = 0) : a = 0 :=
@@ -270,15 +278,16 @@ theorem IsLocalization.Away.eq_zero_of_span_eq_top (hf : Ideal.span (Set.range f
 
 end Localness
 
-/-- An ideal whose images in the localizations `A[1/g]` at the elements `g` of a set generating the
-unit ideal are all the unit ideal is the unit ideal. -/
+/-- An ideal whose images in the localizations $`A[1/g]` at the elements $`g` of a set generating
+the unit ideal are all the unit ideal is the unit ideal. -/
 theorem Ideal.eq_top_of_map_algebraMap_away_eq_top_of_span_eq_top {A : Type*} [CommSemiring A]
     {s : Set A} (hs : Ideal.span s = ⊤) {I : Ideal A}
     (hI : ∀ g ∈ s, I.map (algebraMap A (Localization.Away g)) = ⊤) : I = ⊤ :=
   Ideal.eq_top_of_map_algebraMap_away_eq_top (f := ((↑) : s → A))
     (S := fun g ↦ Localization.Away (g : A)) (by rwa [Subtype.range_coe]) fun g ↦ hI g g.property
 
-/-- If `f c ∈ K` whenever `c / 1 ∈ J`, then the ideal `J` of `A[1/f]` lies in the image of `K`. -/
+/-- If $`f c \in K` whenever $`c / 1 \in J`, then the ideal {lean}`J` of $`A[1/f]` lies in the image
+of {lean}`K`. -/
 theorem IsLocalization.Away.le_map_of_mul_mem {A : Type*} [CommSemiring A] {f : A}
     {S : Type*} [CommSemiring S] [Algebra A S] [IsLocalization.Away f S] (J : Ideal S)
     {K : Ideal A} (hT : ∀ c, algebraMap A S c ∈ J → f * c ∈ K) :

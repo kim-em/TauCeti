@@ -10,39 +10,48 @@ public import TauCeti.LinearAlgebra.ExteriorAlgebra.IntegerGrading
 public import TauCeti.RingTheory.GradedAlgebra.Coarsen
 public import TauCeti.RingTheory.KoszulComplex.Basic
 import TauCeti.LinearAlgebra.CliffordAlgebra.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Koszul complex as a differential graded algebra
 
-For a linear functional `φ : M → R`, the terms `⋀ⁿ M` of the Koszul complex `K(φ)` are the
-graded pieces of the exterior algebra `⋀ M`, and its differential is the restriction of the
-contraction `φ ⌋ ·`. This file records the multiplicative structure of `K(φ)`: the exterior
-algebra, graded with `⋀ⁿ M` in cohomological degree `-n` (`TauCeti.koszulGrading`), is a
-differential graded algebra for the contraction by `φ`, which satisfies the graded Leibniz rule
-`φ ⌋ (a ∧ b) = (φ ⌋ a) ∧ b + (-1) ^ n a ∧ (φ ⌋ b)` for `a ∈ ⋀ⁿ M`. A linear map `g : M → N` with
-`ψ ∘ g = φ` induces a morphism of differential graded algebras `K(φ) → K(ψ)`, functorially in `g`,
-which in each degree `n` is the chain map `TauCeti.koszulComplex.map` induced by `g`, namely
-`⋀ⁿ g`.
+For a linear functional $`\varphi : M \to R`, the terms $`\bigwedge^n M` of the Koszul complex
+$`K(\varphi)` are the graded pieces of the exterior algebra $`\bigwedge M`, and its differential is
+the restriction of the contraction $`\varphi \rfloor \cdot`. This file records the multiplicative
+structure of $`K(\varphi)`: the exterior algebra, graded with $`\bigwedge^n M` in cohomological
+degree $`-n` ({forward}`TauCeti.koszulGrading`), is a differential graded algebra for the
+contraction by $`\varphi`, which satisfies the graded Leibniz rule
+$`\varphi \rfloor (a \land b) = (\varphi \rfloor a) \land b + (-1)^n a \land (\varphi \rfloor b)`
+for $`a \in \bigwedge^n M`. A linear map $`g : M \to N` with $`\psi \circ g = \varphi` induces a
+morphism of differential graded algebras $`K(\varphi) \to K(\psi)`, functorially in $`g`, which in
+each degree $`n` is the chain map {name}`TauCeti.koszulComplex.map` induced by $`g`, namely
+$`\bigwedge^n g`.
 
-Placing `⋀ⁿ M` in degree `-n` turns the homological Koszul complex into a cochain complex
+Placing $`\bigwedge^n M` in degree $`-n` turns the homological Koszul complex into a cochain complex
 concentrated in nonpositive degrees, so that its differential raises the degree by one, as
-`TauCeti.IsDGAlgebra` requires. The grade involution on `⋀ⁿ M` is the sign `(-1) ^ n`, which is
-also `(-1) ^ (-n)`, so the Leibniz sign is the same in either convention.
+{name}`TauCeti.IsDGAlgebra` requires. The grade involution on $`\bigwedge^n M` is the sign
+$`(-1)^n`, which is also $`(-1)^{-n}`, so the Leibniz sign is the same in either convention.
 
 ## Main definitions
 
-* `TauCeti.koszulGrading R M`: the `ℤ`-grading of the exterior algebra with `⋀ⁿ M` in degree `-n`.
-* `TauCeti.koszulComplex.mapDGAlgHom g h`: the morphism of differential graded algebras
-  `K(φ) → K(ψ)` induced by a linear map `g` with `h : ψ ∘ g = φ`.
+* {forward}`TauCeti.koszulGrading` applied to $`R` and $`M`: the $`\mathbb{Z}`-grading of the
+  exterior algebra with $`\bigwedge^n M` in degree $`-n`.
+* {forward}`TauCeti.koszulComplex.mapDGAlgHom` applied to $`g` and $`h`: the morphism of
+  differential graded algebras $`K(\varphi) \to K(\psi)` induced by a linear map $`g` with
+  $`h : \psi \circ g = \varphi`.
 
 ## Main results
 
-* `TauCeti.koszulComplex.isDGAlgebra`: the exterior algebra, with the grading `koszulGrading` and
-  the contraction by `φ`, is a differential graded algebra.
-* `TauCeti.koszulComplex.mapDGAlgHom_id` and `TauCeti.koszulComplex.mapDGAlgHom_comp`:
-  functoriality of the induced morphisms.
-* `TauCeti.koszulComplex.subtype_map_f_hom_apply`: in degree `n`, the chain map
-  `TauCeti.koszulComplex.map g h` is the restriction of `mapDGAlgHom g h`.
+* {forward}`TauCeti.koszulComplex.isDGAlgebra`: the exterior algebra, with the grading
+  {forward (full := TauCeti.koszulGrading)}`koszulGrading` and the contraction by $`\varphi`, is a
+  differential graded algebra.
+* {forward}`TauCeti.koszulComplex.mapDGAlgHom_id` and
+  {forward}`TauCeti.koszulComplex.mapDGAlgHom_comp`: functoriality of the induced morphisms.
+* {forward}`TauCeti.koszulComplex.subtype_map_f_hom_apply`: in degree $`n`, the chain map
+  {name}`TauCeti.koszulComplex.map` applied to $`g` and $`h` is the restriction of
+  {forward (full := TauCeti.koszulComplex.mapDGAlgHom)}`mapDGAlgHom` applied to $`g` and $`h`.
 
 ## References
 
@@ -65,21 +74,21 @@ section Grading
 
 variable (R M)
 
-/-- The grading of the exterior algebra underlying the Koszul complex: `⋀ⁿ M` sits in degree
-`-n`, and the positive degrees are zero (see `koszulGrading_apply`). It is the negative of the
-grading `TauCeti.ExteriorAlgebra.integerGrading` by exterior degree. -/
+/-- The grading of the exterior algebra underlying the Koszul complex: $`\bigwedge^n M` sits in
+degree $`-n`, and the positive degrees are zero (see {forward}`koszulGrading_apply`). It is the
+negative of the grading {name}`TauCeti.ExteriorAlgebra.integerGrading` by exterior degree. -/
 def koszulGrading : ℤ → Submodule R (ExteriorAlgebra R M) :=
   coarsenGrading (ExteriorAlgebra.integerGrading R M) (-AddMonoidHom.id ℤ)
 
-/-- The exterior algebra is a `ℤ`-graded algebra for `koszulGrading`, obtained by reindexing the
-grading by exterior degree along the negation of `ℤ`. -/
+/-- The exterior algebra is a $`\mathbb{Z}`-graded algebra for {name}`koszulGrading`, obtained by
+reindexing the grading by exterior degree along the negation of $`\mathbb{Z}`. -/
 instance koszulGradedAlgebra : GradedAlgebra (koszulGrading R M) :=
   inferInstanceAs (GradedAlgebra (coarsenGrading (ExteriorAlgebra.integerGrading R M)
     (-AddMonoidHom.id ℤ)))
 
 variable {R M}
 
-/-- The piece of degree `p` of `koszulGrading` is the piece of exterior degree `-p`. -/
+/-- The piece of degree {lean}`p` of {name}`koszulGrading` is the piece of exterior degree $`-p`. -/
 theorem koszulGrading_apply (p : ℤ) :
     koszulGrading R M p = ExteriorAlgebra.integerGrading R M (-p) := by
   rw [koszulGrading]
@@ -89,12 +98,12 @@ theorem koszulGrading_apply (p : ℤ) :
   · have h := le_coarsenGrading (ExteriorAlgebra.integerGrading R M) (-AddMonoidHom.id ℤ) (-p)
     rwa [AddMonoidHom.neg_apply, AddMonoidHom.id_apply, neg_neg] at h
 
-/-- In degree `-n`, `koszulGrading` is the `n`-th exterior power. -/
+/-- In degree $`-n`, {name}`koszulGrading` is the {lean}`n`-th exterior power. -/
 @[simp]
 theorem koszulGrading_neg_natCast (n : ℕ) : koszulGrading R M (-n) = ⋀[R]^n M := by
   rw [koszulGrading_apply, neg_neg, ExteriorAlgebra.integerGrading_natCast]
 
-/-- In positive degrees, `koszulGrading` vanishes. -/
+/-- In positive degrees, {name}`koszulGrading` vanishes. -/
 theorem koszulGrading_of_pos {p : ℤ} (hp : 0 < p) : koszulGrading R M p = ⊥ := by
   rw [koszulGrading_apply, ExteriorAlgebra.integerGrading_of_neg (by omega)]
 
@@ -104,9 +113,11 @@ namespace koszulComplex
 
 variable (φ : Module.Dual R M)
 
-/-- **The Koszul complex is a differential graded algebra**: the exterior algebra, with `⋀ⁿ M` in
-degree `-n`, is a differential graded algebra for the contraction by `φ`. The Leibniz rule reads
-`φ ⌋ (a * b) = (φ ⌋ a) * b + (-1) ^ n a * (φ ⌋ b)` for `a ∈ ⋀ⁿ M`. -/
+/-- *The Koszul complex is a differential graded algebra*: the exterior algebra, with
+$`\bigwedge^n M` in degree $`-n`, is a differential graded algebra for the contraction by {lean}`φ`.
+The Leibniz rule reads
+$`\varphi \rfloor (a \cdot b) = (\varphi \rfloor a) \cdot b + (-1)^n a \cdot (\varphi \rfloor b)`
+for $`a \in \bigwedge^n M`. -/
 theorem isDGAlgebra :
     IsDGAlgebra (koszulGrading R M) (contractLeft (Q := (0 : QuadraticForm R M)) φ) where
   map_mem {p _} hx := by
@@ -124,9 +135,11 @@ section Map
 variable {N P : Type*} [AddCommGroup N] [Module R N] [AddCommGroup P] [Module R P]
   {φ} {ψ : Module.Dual R N} {χ : Module.Dual R P}
 
-/-- The morphism of differential graded algebras `K(φ) → K(ψ)` induced by a linear map
-`g : M → N` with `ψ ∘ g = φ`: the map `⋀ g` of exterior algebras. In degree `n` it is the chain
-map `koszulComplex.map g h` (see `subtype_map_f_hom_apply`). -/
+/-- The morphism of differential graded algebras $`K(\varphi) \to K(\psi)` induced by a linear map
+$`g : M \to N` with $`\psi \circ g = \varphi`: the map {lean}`ExteriorAlgebra.map g` of exterior
+algebras. In degree $`n` it is the chain map
+{name (full := TauCeti.koszulComplex.map)}`koszulComplex.map` applied to {lean}`g` and {lean}`h`
+(see {forward}`subtype_map_f_hom_apply`). -/
 def mapDGAlgHom (g : M →ₗ[R] N) (h : ψ ∘ₗ g = φ) :
     DGAlgHom (isDGAlgebra φ) (isDGAlgebra ψ) where
   toAlgHom := ExteriorAlgebra.map g
@@ -137,13 +150,14 @@ def mapDGAlgHom (g : M →ₗ[R] N) (h : ψ ∘ₗ g = φ) :
     rw [← h]
     exact ExteriorAlgebra.contractLeft_map g ψ x
 
-/-- The morphism induced by `g` is the map `⋀ g` of exterior algebras. -/
+/-- The morphism induced by {lean}`g` is the map {lean}`ExteriorAlgebra.map g` of exterior algebras.
+-/
 @[simp]
 theorem mapDGAlgHom_apply (g : M →ₗ[R] N) (h : ψ ∘ₗ g = φ) (x : ExteriorAlgebra R M) :
     mapDGAlgHom g h x = ExteriorAlgebra.map g x :=
   (rfl)
 
-/-- The identity of `M` induces the identity of `K(φ)`. -/
+/-- The identity of {lean}`M` induces the identity of $`K(\varphi)`. -/
 @[simp]
 theorem mapDGAlgHom_id :
     mapDGAlgHom (φ := φ) LinearMap.id (LinearMap.comp_id φ) = DGAlgHom.id (isDGAlgebra φ) := by
@@ -164,9 +178,9 @@ section ChainMap
 
 variable {N : Type v} [AddCommGroup N] [Module R N] {φ} {ψ : Module.Dual R N}
 
-/-- **The induced morphism acts in degree `n` as `⋀ⁿ g`**: on `⋀ⁿ M`, the morphism of
-differential graded algebras induced by `g` is the degree-`n` component of the chain map
-`koszulComplex.map g h`. -/
+/-- *The induced morphism acts in degree {lean}`n` as $`\bigwedge^n g`*: on $`\bigwedge^n M`, the
+morphism of differential graded algebras induced by {lean}`g` is the degree-{lean}`n` component of
+the chain map {lean}`koszulComplex.map g h`. -/
 theorem subtype_map_f_hom_apply (g : M →ₗ[R] N) (h : ψ ∘ₗ g = φ) (n : ℕ) (x : ⋀[R]^n M) :
     (⋀[R]^n N).subtype (((map g h).f n).hom x) = mapDGAlgHom g h x := by
   rw [map_f, mapDGAlgHom_apply]

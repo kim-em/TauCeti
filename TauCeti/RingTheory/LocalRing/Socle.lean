@@ -13,40 +13,43 @@ public import Mathlib.RingTheory.SimpleModule.Basic
 public import TauCeti.Algebra.Module.Submodule.Essential
 
 import TauCeti.Algebra.Module.Injective.SelfInjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The socle of a module over a local ring
 
-Over a local ring `R` with maximal ideal `m`, the elements of a module `M` killed by `m` form the
-submodule `Submodule.torsionBySet R M m`, the **socle** of `M`. It is an `R ⧸ m`-vector space, and
-its simple `R`-submodules are its lines.
+Over a local ring $`R` with maximal ideal $`m`, the elements of a module $`M` killed by $`m` form
+the submodule {name}`Submodule.torsionBySet` applied to $`R`, $`M` and $`m`, the *socle* of $`M`. It
+is an $`R / m`-vector space, and its simple $`R`-submodules are its lines.
 
-When `M` is artinian, the socle is essential: every nonzero submodule of `M` contains a nonzero
-element of the socle (`TauCeti.IsEssential`). Indeed a nonzero submodule contains a minimal
-nonzero submodule `A`, which is simple, so its annihilator is a maximal ideal, namely `m`, and
-hence `m • A = 0`.
+When $`M` is artinian, the socle is essential: every nonzero submodule of $`M` contains a nonzero
+element of the socle ({name}`TauCeti.IsEssential`). Indeed a nonzero submodule contains a minimal
+nonzero submodule $`A`, which is simple, so its annihilator is a maximal ideal, namely $`m`, and
+hence $`m \cdot A = 0`.
 
-In a self-injective local ring, every nonzero principal ideal `R x` contains the socle. Indeed, if
-`y` is in the socle, any `r` with `r x = 0` is not a unit, so `r ∈ m` and `r y = 0`; the
-Ikeda–Nakayama annihilator criterion then puts `y` in `R x`. Hence a self-injective artinian local
-ring has a simple socle. This is the `R`-module form of the statement that the socle is
+In a self-injective local ring, every nonzero principal ideal $`R x` contains the socle. Indeed, if
+$`y` is in the socle, any $`r` with $`r x = 0` is not a unit, so $`r \in m` and $`r y = 0`; the
+Ikeda–Nakayama annihilator criterion then puts $`y` in $`R x`. Hence a self-injective artinian local
+ring has a simple socle. This is the $`R`-module form of the statement that the socle is
 one-dimensional over the residue field; it is the condition under which a finite local ring is its
 own Matlis dual.
 
 ## Main results
 
-* `TauCeti.IsLocalRing.isEssential_torsionBySet_maximalIdeal`: in an artinian module over a local
-  ring, the socle is essential.
-* `TauCeti.IsLocalRing.torsionBySet_maximalIdeal_ne_bot`: a nonzero artinian module has a nonzero
-  socle.
-* `TauCeti.IsLocalRing.mem_span_singleton_of_mem_torsionBySet`: in a self-injective local ring,
-  every nonzero principal ideal contains the socle.
-* `TauCeti.IsLocalRing.isSimpleModule_torsionBySet_maximalIdeal_of_injective`: a self-injective
-  artinian local ring has a simple socle.
+* {forward}`TauCeti.IsLocalRing.isEssential_torsionBySet_maximalIdeal`: in an artinian module over a
+  local ring, the socle is essential.
+* {forward}`TauCeti.IsLocalRing.torsionBySet_maximalIdeal_ne_bot`: a nonzero artinian module has a
+  nonzero socle.
+* {forward}`TauCeti.IsLocalRing.mem_span_singleton_of_mem_torsionBySet`: in a self-injective local
+  ring, every nonzero principal ideal contains the socle.
+* {forward}`TauCeti.IsLocalRing.isSimpleModule_torsionBySet_maximalIdeal_of_injective`: a
+  self-injective artinian local ring has a simple socle.
 
 ## References
 
-* T. Y. Lam, *Lectures on modules and rings*, Graduate Texts in Mathematics 189, Springer, 1999,
+* T. Y. Lam, _Lectures on modules and rings_, Graduate Texts in Mathematics 189, Springer, 1999,
   §3D and Theorem 15.27.
 -/
 
@@ -62,7 +65,7 @@ section Module
 
 variable {M : Type*} [AddCommGroup M] [Module R M]
 
-/-- **The socle is essential.** In an artinian module over a local ring, the elements killed by
+/-- *The socle is essential.* In an artinian module over a local ring, the elements killed by
 the maximal ideal form an essential submodule: every simple submodule is killed by the maximal
 ideal. -/
 theorem isEssential_torsionBySet_maximalIdeal [IsArtinian R M] :
@@ -98,7 +101,7 @@ theorem mem_span_singleton_of_mem_torsionBySet [Module.Injective R R] {x y : R} 
       hx0 ((isUnit_of_mul_ne_zero_of_mem_torsionBySet hy hry).mul_right_eq_zero.mp (hr ()))
   exact Ideal.mem_span_singleton.mpr ⟨c (), by simpa using hc⟩
 
-/-- **A self-injective artinian local ring has a simple socle**: the ideal of elements killed by
+/-- *A self-injective artinian local ring has a simple socle*: the ideal of elements killed by
 the maximal ideal is a simple module, that is, a line over the residue field. -/
 theorem isSimpleModule_torsionBySet_maximalIdeal_of_injective [IsArtinianRing R]
     [Module.Injective R R] : IsSimpleModule R (torsionBySet R R (maximalIdeal R)) := by

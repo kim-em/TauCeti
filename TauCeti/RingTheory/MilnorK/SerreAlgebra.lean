@@ -8,66 +8,77 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Notation
 public import TauCeti.RingTheory.MilnorK.Basic
 import TauCeti.Algebra.Ring.Parity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Serre's algebra `L(k)` over the Milnor K-ring
+# Serre's algebra $`L(k)` over the Milnor K-ring
 
-For a field `k`, **Serre's algebra** `L(k)` is the ring obtained from the Milnor K-ring
-`K_*ᴹ(k)` by adjoining an indeterminate `Π` of degree one subject to
+For a field $`k`, *Serre's algebra* $`L(k)` is the ring obtained from the Milnor K-ring
+$`K_*^M(k)` by adjoining an indeterminate $`\Pi` of degree one subject to
 
-* `Π x = σ(x) Π` for `x ∈ K_*ᴹ(k)`, where `σ` is the grade involution, so that
-  `Π x = (-1) ^ n x Π` for `x ∈ K_nᴹ(k)`;
-* `Π Π = {-1} Π`.
+* $`\Pi x = \sigma(x) \Pi` for $`x \in K_*^M(k)`, where $`\sigma` is the grade involution, so that
+  $`\Pi x = (-1)^n x \Pi` for $`x \in K_n^M(k)`;
+* $`\Pi \Pi = \{-1\} \Pi`.
 
-Every element is uniquely `a + b Π` with `a, b ∈ K_*ᴹ(k)`, and
+Every element is uniquely $`a + b \Pi` with $`a, b \in K_*^M(k)`, and
 
-`(a + b Π) (c + d Π) = a c + (a d + b σ(c) + b σ(d) {-1}) Π`.
+$`(a + b \Pi) (c + d \Pi) = a c + (a d + b \sigma(c) + b \sigma(d) \{-1\}) \Pi`.
 
 This is the target of Serre's construction of the residue maps of Milnor K-theory: for a discrete
-valuation on a field `F` with residue field `k` and a uniformizer `t`, the assignment
-`u tⁱ ↦ {ū} + i Π` extends to a ring homomorphism `K_*ᴹ(F) → L(k)`, whose `Π`-coefficient is the
-residue `K_nᴹ(F) → K_{n-1}ᴹ(k)`. The relation `Π Π = {-1} Π`, rather than `Π Π = 0`, is what
-makes `{x, -x}` go to zero.
+valuation on a field $`F` with residue field $`k` and a uniformizer $`t`, the assignment
+$`u t^i \mapsto \{\bar{u}\} + i \Pi` extends to a ring homomorphism $`K_*^M(F) \to L(k)`, whose
+$`\Pi`-coefficient is the residue $`K_n^M(F) \to K_{n-1}^M(k)`. The relation
+$`\Pi \Pi = \{-1\} \Pi`, rather than $`\Pi \Pi = 0`, is what makes $`\{x, -x\}` go to zero.
 
-We model `L(k)` as the structure `TauCeti.SerreAlgebra k` of pairs `(a, b)` standing for `a + b Π`.
-The ring axioms are transported from `2 × 2` matrices over `K_*ᴹ(k)`: right multiplication by
-`c + d Π` on the free left `K_*ᴹ(k)`-module with basis `1, Π` has the upper triangular matrix
-`!![c, d; 0, σ(c) + σ(d) {-1}]`, and this representation is faithful.
+We model $`L(k)` as the structure {forward}`TauCeti.SerreAlgebra` applied to $`k` of pairs $`(a, b)`
+standing for $`a + b \Pi`. The ring axioms are transported from $`2 \times 2` matrices over
+$`K_*^M(k)`: right multiplication by $`c + d \Pi` on the free left $`K_*^M(k)`-module with basis
+$`1, \Pi` has the upper triangular matrix
+$`\begin{pmatrix} c & d \\ 0 & \sigma(c) + \sigma(d) \{-1\} \end{pmatrix}`, and this representation
+is faithful.
 
 ## Main definitions
 
-* `TauCeti.SerreAlgebra k`: Serre's algebra `L(k)`, with components `fst` and `snd`.
-* `TauCeti.SerreAlgebra.C`: the ring embedding `K_*ᴹ(k) → L(k)`.
-* `TauCeti.SerreAlgebra.X`: the indeterminate `Π`.
-* `TauCeti.SerreAlgebra.lift`: the universal property: a ring homomorphism `φ` out of `K_*ᴹ(k)`
-  and an element `p` with `p φ(x) = φ(σ x) p` and `p p = φ {-1} p` determine a ring homomorphism
-  out of `L(k)`.
-* `TauCeti.SerreAlgebra.fstHom`, `TauCeti.SerreAlgebra.rho`: the ring homomorphisms
-  `a + b Π ↦ a` and `a + b Π ↦ a + b {-1}` to `K_*ᴹ(k)`.
-* `TauCeti.SerreAlgebra.shift c`: for `c ∈ kˣ`, the ring automorphism fixing `K_*ᴹ(k)` and sending
-  `Π` to `Π - {c}`.
-* `TauCeti.SerreAlgebra.rescale n`: for `n : ℤ`, the ring endomorphism fixing `K_*ᴹ(k)` and sending
-  `Π` to `n Π`.
-* `TauCeti.SerreAlgebra.map`: the ring homomorphism `L(k) → L(k')` induced by a field homomorphism.
-* `TauCeti.SerreAlgebra.degree n`: the degree-`n` piece `K_nᴹ(k) ⊕ K_{n-1}ᴹ(k) Π`, making `L(k)`
-  a graded monoid, with `degreeZeroEquiv` and `degreeSuccEquiv` identifying the pieces.
+* {forward}`TauCeti.SerreAlgebra` applied to $`k`: Serre's algebra $`L(k)`, with components
+  {forward (full := TauCeti.SerreAlgebra.fst)}`fst` and
+  {forward (full := TauCeti.SerreAlgebra.snd)}`snd`.
+* {forward}`TauCeti.SerreAlgebra.C`: the ring embedding $`K_*^M(k) \to L(k)`.
+* {forward}`TauCeti.SerreAlgebra.X`: the indeterminate $`\Pi`.
+* {forward}`TauCeti.SerreAlgebra.lift`: the universal property: a ring homomorphism $`\varphi` out
+  of $`K_*^M(k)` and an element $`p` with $`p \varphi(x) = \varphi(\sigma x) p` and
+  $`p p = \varphi(\{-1\}) p` determine a ring homomorphism out of $`L(k)`.
+* {forward}`TauCeti.SerreAlgebra.fstHom`, {forward}`TauCeti.SerreAlgebra.rho`: the ring
+  homomorphisms $`a + b \Pi \mapsto a` and $`a + b \Pi \mapsto a + b \{-1\}` to $`K_*^M(k)`.
+* {forward}`TauCeti.SerreAlgebra.shift` applied to $`c \in k^x`: the ring automorphism fixing
+  $`K_*^M(k)` and sending $`\Pi` to $`\Pi - \{c\}`.
+* {forward}`TauCeti.SerreAlgebra.rescale` applied to $`n : \mathbb{Z}`: the ring endomorphism
+  fixing $`K_*^M(k)` and sending $`\Pi` to $`n \Pi`.
+* {forward}`TauCeti.SerreAlgebra.map`: the ring homomorphism $`L(k) \to L(k')` induced by a field
+  homomorphism.
+* {forward}`TauCeti.SerreAlgebra.degree` applied to $`n`: the degree-$`n` piece
+  $`K_n^M(k) \oplus K_{n-1}^M(k) \Pi`, making $`L(k)` a graded monoid, with
+  {forward (full := TauCeti.SerreAlgebra.degreeZeroEquiv)}`degreeZeroEquiv` and
+  {forward (full := TauCeti.SerreAlgebra.degreeSuccEquiv)}`degreeSuccEquiv` identifying the pieces.
 
 ## Main results
 
-* `TauCeti.SerreAlgebra.X_mul_X`, `TauCeti.SerreAlgebra.X_mul_C`,
-  `TauCeti.SerreAlgebra.X_mul_C_of_mem_degree`: the defining relations of `Π`.
-* `TauCeti.SerreAlgebra.C_add_C_mul_X`: every element is `a + b Π`.
-* `TauCeti.SerreAlgebra.ringHom_ext`: ring homomorphisms out of `L(k)` are determined by their
-  values on `K_*ᴹ(k)` and on `Π`.
-* `TauCeti.SerreAlgebra.shift_shift`: `shift c ∘ shift c' = shift (c c')`.
-* `TauCeti.SerreAlgebra.mul_comm_of_mem_degree`: `L(k)` is graded-commutative,
-  `x y = (-1) ^ (m n) y x` for `x` of degree `m` and `y` of degree `n`.
+* {forward}`TauCeti.SerreAlgebra.X_mul_X`, {forward}`TauCeti.SerreAlgebra.X_mul_C`,
+  {forward}`TauCeti.SerreAlgebra.X_mul_C_of_mem_degree`: the defining relations of $`\Pi`.
+* {forward}`TauCeti.SerreAlgebra.C_add_C_mul_X`: every element is $`a + b \Pi`.
+* {forward}`TauCeti.SerreAlgebra.ringHom_ext`: ring homomorphisms out of $`L(k)` are determined by
+  their values on $`K_*^M(k)` and on $`\Pi`.
+* {forward}`TauCeti.SerreAlgebra.shift_shift`:
+  $`\operatorname{shift}(c) \circ \operatorname{shift}(c') = \operatorname{shift}(c c')`.
+* {forward}`TauCeti.SerreAlgebra.mul_comm_of_mem_degree`: $`L(k)` is graded-commutative,
+  $`x y = (-1)^{m n} y x` for $`x` of degree $`m` and $`y` of degree $`n`.
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
   Mathematics 145 (2013), Chapter III, proof of Theorem 7.3.
-* J. Milnor, *Algebraic K-theory and quadratic forms*, Invent. Math. 9 (1970), 318–344, §2,
+* J. Milnor, _Algebraic K-theory and quadratic forms_, Invent. Math. 9 (1970), 318–344, §2,
   where the construction is attributed to Serre.
 -/
 
@@ -81,13 +92,15 @@ open MilnorK
 
 variable (k : Type*) [Field k]
 
-/-- **Serre's algebra** `L(k)`: the Milnor K-ring `K_*ᴹ(k)` with an adjoined indeterminate `Π`
-satisfying `Π x = σ(x) Π` and `Π Π = {-1} Π`. The pair `(fst, snd)` stands for `fst + snd Π`. -/
+/-- *Serre's algebra* $`L(k)`: the Milnor K-ring $`K_*^M(k)` with an adjoined indeterminate $`\Pi`
+satisfying $`\Pi x = \sigma(x) \Pi` and $`\Pi \Pi = \{-1\} \Pi`. The pair
+({forward}`TauCeti.SerreAlgebra.fst`, {forward}`TauCeti.SerreAlgebra.snd`) stands for
+$`\operatorname{fst} + \operatorname{snd} \Pi`. -/
 @[ext]
 structure SerreAlgebra where
-  /-- The component `a` of `a + b Π`. -/
+  /-- The component $`a` of $`a + b \Pi`. -/
   fst : MilnorK k
-  /-- The coefficient `b` of `Π`, written on the left, in `a + b Π`. -/
+  /-- The coefficient $`b` of $`\Pi`, written on the left, in $`a + b \Pi`. -/
   snd : MilnorK k
 
 namespace SerreAlgebra
@@ -106,7 +119,7 @@ instance : SMul ℤ (SerreAlgebra k) := ⟨fun n x ↦ ⟨n • x.fst, n • x.s
 instance : NatCast (SerreAlgebra k) := ⟨fun n ↦ ⟨n, 0⟩⟩
 instance : IntCast (SerreAlgebra k) := ⟨fun n ↦ ⟨n, 0⟩⟩
 
-/-- The product `(a + b Π) (c + d Π) = a c + (a d + b σ(c) + b σ(d) {-1}) Π`. -/
+/-- The product $`(a + b \Pi) (c + d \Pi) = a c + (a d + b \sigma(c) + b \sigma(d) \{-1\}) \Pi`. -/
 instance : Mul (SerreAlgebra k) :=
   ⟨fun x y ↦ ⟨x.fst * y.fst,
     x.fst * y.snd + x.snd * involute y.fst + x.snd * involute y.snd * ofUnit (-1)⟩⟩
@@ -139,9 +152,10 @@ theorem fst_mul (x y : SerreAlgebra k) : (x * y).fst = x.fst * y.fst := rfl
 theorem snd_mul (x y : SerreAlgebra k) : (x * y).snd =
     x.fst * y.snd + x.snd * involute y.fst + x.snd * involute y.snd * ofUnit (-1) := rfl
 
-/-- The matrix `!![c, d; 0, σ(c) + σ(d) {-1}]` of right multiplication by `x = c + d Π` on the free
-left `K_*ᴹ(k)`-module with basis `1, Π`, acting on row vectors. This representation is faithful
-and multiplicative, and the ring structure of `L(k)` is transported along it. -/
+/-- The matrix $`\begin{pmatrix} c & d \\ 0 & \sigma(c) + \sigma(d) \{-1\} \end{pmatrix}` of right
+multiplication by $`x = c + d \Pi` on the free left $`K_*^M(k)`-module with basis $`1, \Pi`, acting
+on row vectors. This representation is faithful and multiplicative, and the ring structure of
+$`L(k)` is transported along it. -/
 private def toMatrix (x : SerreAlgebra k) : Matrix (Fin 2) (Fin 2) (MilnorK k) :=
   !![x.fst, x.snd; 0, involute x.fst + involute x.snd * ofUnit (-1)]
 
@@ -152,7 +166,8 @@ private theorem toMatrix_injective : Function.Injective (toMatrix (k := k)) := f
     Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one] at h₀ h₁
   exact SerreAlgebra.ext h₀ h₁
 
-/-- Moving `{-1}` past `σ(x)` turns it into `x`; used to reassociate products in `L(k)`. -/
+/-- Moving $`\{-1\}` past $`\sigma(x)` turns it into {lean}`x`; used to reassociate products in
+$`L(k)`. -/
 private theorem ofUnit_neg_one_mul_involute_mul (x y : MilnorK k) :
     ofUnit (-1) * (involute x * y) = x * (ofUnit (-1) * y) := by
   rw [← mul_assoc, ofUnit_mul_involute, mul_assoc]
@@ -194,9 +209,9 @@ instance instRing : Ring (SerreAlgebra k) :=
     (fun n ↦ by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.natCast_apply])
     (fun n ↦ by ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.intCast_apply])
 
-/-! ### The embedding of `K_*ᴹ(k)` and the indeterminate `Π` -/
+/-! ### The embedding of $`K_*^M(k)` and the indeterminate $`\Pi` -/
 
-/-- The ring embedding `K_*ᴹ(k) → L(k)`, `a ↦ a + 0 Π`. -/
+/-- The ring embedding $`K_*^M(k) \to L(k)`, $`a \mapsto a + 0 \Pi`. -/
 def C : MilnorK k →+* SerreAlgebra k where
   toFun a := ⟨a, 0⟩
   map_one' := rfl
@@ -210,29 +225,29 @@ def C : MilnorK k →+* SerreAlgebra k where
 theorem C_injective : Function.Injective (C (k := k)) := fun a b h ↦ by
   simpa using congrArg fst h
 
-/-- The indeterminate `Π` of degree one. -/
+/-- The indeterminate $`\Pi` of degree one. -/
 def X : SerreAlgebra k := ⟨0, 1⟩
 
 @[simp] theorem fst_X : (X : SerreAlgebra k).fst = 0 := (rfl)
 @[simp] theorem snd_X : (X : SerreAlgebra k).snd = 1 := (rfl)
 
-/-- The pair `(a, b)` is the element `a + b Π`. -/
+/-- The pair $`(a, b)` is the element $`a + b \Pi`. -/
 theorem C_add_C_mul_X (a b : MilnorK k) : C a + C b * X = ⟨a, b⟩ := by
   ext <;> simp
 
-/-- Every element of `L(k)` is `a + b Π` for its components `a` and `b`. -/
+/-- Every element of $`L(k)` is $`a + b \Pi` for its components $`a` and $`b`. -/
 theorem C_fst_add_C_snd_mul_X (x : SerreAlgebra k) : C x.fst + C x.snd * X = x :=
   C_add_C_mul_X _ _
 
-/-- The defining relation `Π Π = {-1} Π`. -/
+/-- The defining relation $`\Pi \Pi = \{-1\} \Pi`. -/
 theorem X_mul_X : X * X = C (ofUnit (-1)) * (X : SerreAlgebra k) := by
   ext <;> simp
 
-/-- The defining relation `Π a = σ(a) Π`, where `σ` is the grade involution. -/
+/-- The defining relation $`\Pi a = \sigma(a) \Pi`, where $`\sigma` is the grade involution. -/
 theorem X_mul_C (a : MilnorK k) : X * C a = C (involute a) * X := by
   ext <;> simp
 
-/-- For `a ∈ K_nᴹ(k)`, `Π a = (-1) ^ n a Π`. -/
+/-- For $`a \in K_n^M(k)`, $`\Pi a = (-1)^n a \Pi`. -/
 theorem X_mul_C_of_mem_degree {n : ℕ} {a : MilnorK k} (ha : a ∈ degree k n) :
     X * C a = (-1) ^ n * (C a * X) := by
   simp [X_mul_C, involute_of_mem_degree ha, mul_assoc]
@@ -243,9 +258,9 @@ section Lift
 
 variable {A : Type*} [Semiring A]
 
-/-- The ring homomorphism `L(k) → A` sending `a + b Π` to `φ a + φ b p`, for a ring homomorphism
-`φ : K_*ᴹ(k) → A` and an element `p` satisfying the relations `p φ(x) = φ(σ x) p` and
-`p p = φ {-1} p` of `Π`. -/
+/-- The ring homomorphism $`L(k) \to A` sending $`a + b \Pi` to $`\varphi a + \varphi b p`, for a
+ring homomorphism $`\varphi : K_*^M(k) \to A` and an element {lean}`p` satisfying the relations
+$`p \varphi(x) = \varphi(\sigma x) p` and $`p p = \varphi(\{-1\}) p` of $`\Pi`. -/
 def lift (φ : MilnorK k →+* A) (p : A) (hp : ∀ x, p * φ x = φ (involute x) * p)
     (hpp : p * p = φ (ofUnit (-1)) * p) : SerreAlgebra k →+* A where
   toFun x := φ x.fst + φ x.snd * p
@@ -278,7 +293,7 @@ theorem lift_comp_C : (lift φ p hp hpp).comp C = φ :=
 
 end Lift
 
-/-- Ring homomorphisms out of `L(k)` agreeing on `K_*ᴹ(k)` and on `Π` are equal. -/
+/-- Ring homomorphisms out of $`L(k)` agreeing on $`K_*^M(k)` and on $`\Pi` are equal. -/
 @[ext]
 theorem ringHom_ext {A : Type*} [Semiring A] {f g : SerreAlgebra k →+* A}
     (hC : f.comp C = g.comp C) (hX : f X = g X) : f = g := by
@@ -287,16 +302,17 @@ theorem ringHom_ext {A : Type*} [Semiring A] {f g : SerreAlgebra k →+* A}
   rw [← C_fst_add_C_snd_mul_X x]
   simp [hX, hC']
 
-/-- `lift φ p hp hpp` is the unique ring homomorphism restricting to `φ` and sending `Π` to `p`. -/
+/-- {lean}`lift φ p hp hpp` is the unique ring homomorphism restricting to {lean}`φ` and sending
+$`\Pi` to {lean}`p`. -/
 theorem eq_lift_iff {A : Type*} [Semiring A] (φ : MilnorK k →+* A) (p : A)
     (hp : ∀ x, p * φ x = φ (involute x) * p) (hpp : p * p = φ (ofUnit (-1)) * p)
     (f : SerreAlgebra k →+* A) : f = lift φ p hp hpp ↔ f.comp C = φ ∧ f X = p :=
   ⟨fun h ↦ h ▸ ⟨lift_comp_C .., lift_X ..⟩, fun h ↦ ringHom_ext (by simp [h.1]) (by simp [h.2])⟩
 
-/-! ### The `λ`- and `ρ`-parts -/
+/-! ### The $`\lambda`- and $`\rho`-parts -/
 
-/-- The `λ`-part `a + b Π ↦ a`, the ring homomorphism `L(k) → K_*ᴹ(k)` fixing `K_*ᴹ(k)` and killing
-`Π`. -/
+/-- The $`\lambda`-part $`a + b \Pi \mapsto a`, the ring homomorphism $`L(k) \to K_*^M(k)` fixing
+$`K_*^M(k)` and killing $`\Pi`. -/
 def fstHom : SerreAlgebra k →+* MilnorK k :=
   lift (RingHom.id _) 0 (by simp) (by simp)
 
@@ -308,8 +324,8 @@ theorem fstHom_apply (x : SerreAlgebra k) : fstHom x = x.fst := by
 theorem fst_pow (x : SerreAlgebra k) (n : ℕ) : (x ^ n).fst = x.fst ^ n := by
   simpa using map_pow fstHom x n
 
-/-- The `ρ`-part `a + b Π ↦ a + b {-1}`, the ring homomorphism `L(k) → K_*ᴹ(k)` fixing
-`K_*ᴹ(k)` and sending `Π` to `{-1}`. -/
+/-- The $`\rho`-part $`a + b \Pi \mapsto a + b \{-1\}`, the ring homomorphism $`L(k) \to K_*^M(k)`
+fixing $`K_*^M(k)` and sending $`\Pi` to $`\{-1\}`. -/
 def rho : SerreAlgebra k →+* MilnorK k :=
   lift (RingHom.id _) (ofUnit (-1)) (ofUnit_mul_eq_involute_mul _) rfl
 
@@ -319,7 +335,7 @@ theorem rho_apply (x : SerreAlgebra k) : rho x = x.fst + x.snd * ofUnit (-1) := 
 
 /-! ### Change of the indeterminate -/
 
-/-- The ring endomorphism of `L(k)` fixing `K_*ᴹ(k)` and sending `Π` to `Π - {c}`. -/
+/-- The ring endomorphism of $`L(k)` fixing $`K_*^M(k)` and sending $`\Pi` to $`\Pi - \{c\}`. -/
 private def shiftHom (c : kˣ) : SerreAlgebra k →+* SerreAlgebra k :=
   lift C (X - C (ofUnit c))
     (fun x ↦ by
@@ -337,9 +353,11 @@ private theorem shiftHom_apply (c : kˣ) (x : SerreAlgebra k) :
     shiftHom c x = ⟨x.fst - x.snd * ofUnit c, x.snd⟩ := by
   ext <;> simp [shiftHom, lift_apply, sub_eq_add_neg]
 
-/-- For `c ∈ kˣ`, the ring automorphism `shift c` of `L(k)` fixing `K_*ᴹ(k)` and sending `Π` to
-`Π - {c}`, so `a + b Π ↦ (a - b {c}) + b Π`. Two such automorphisms compose as
-`shift c ∘ shift c' = shift (c c')` (`TauCeti.SerreAlgebra.shift_shift`). -/
+/-- For $`c \in k^x`, the ring automorphism {lean}`shift c` of $`L(k)` fixing $`K_*^M(k)` and
+sending $`\Pi` to $`\Pi - \{c\}`, so $`a + b \Pi \mapsto (a - b \{c\}) + b \Pi`. Two such
+automorphisms compose as
+$`\operatorname{shift}(c) \circ \operatorname{shift}(c') = \operatorname{shift}(c c')`
+({forward}`TauCeti.SerreAlgebra.shift_shift`). -/
 def shift (c : kˣ) : SerreAlgebra k ≃+* SerreAlgebra k :=
   .ofRingHom (shiftHom c) (shiftHom c⁻¹)
     (RingHom.ext fun x ↦ by ext <;> simp [shiftHom_apply])
@@ -361,7 +379,7 @@ theorem shift_C (c : kˣ) (a : MilnorK k) : shift c (C a) = C a := by
 theorem shift_X (c : kˣ) : shift c X = X - C (ofUnit c) := by
   ext <;> simp
 
-/-- Shifts compose multiplicatively: `shift c (shift c' x) = shift (c c') x`. -/
+/-- Shifts compose multiplicatively: {lean}`shift c (shift c' x) = shift (c * c') x`. -/
 @[simp]
 theorem shift_shift (c c' : kˣ) (x : SerreAlgebra k) : shift c (shift c' x) = shift (c * c') x := by
   ext <;> simp [mul_add, sub_sub, add_comm]
@@ -377,10 +395,12 @@ theorem shift_symm (c : kˣ) : (shift c).symm = shift c⁻¹ := by
 
 /-! ### Rescaling the indeterminate -/
 
-/-- For `n : ℤ`, the ring endomorphism `rescale n` of `L(k)` fixing `K_*ᴹ(k)` and sending `Π` to
-`n Π`, so `a + b Π ↦ a + n b Π`. It respects `Π Π = {-1} Π` because `n²` and `n` have the same
-parity while `{-1}` is killed by two. Two rescalings compose as
-`rescale m ∘ rescale n = rescale (m n)` (`TauCeti.SerreAlgebra.rescale_rescale`). -/
+/-- For $`n : \mathbb{Z}`, the ring endomorphism
+{lean}`(rescale n : SerreAlgebra k →+* SerreAlgebra k)` of $`L(k)` fixing $`K_*^M(k)` and sending
+$`\Pi` to $`n \Pi`, so $`a + b \Pi \mapsto a + n b \Pi`. It respects $`\Pi \Pi = \{-1\} \Pi` because
+$`n^2` and {lean}`n` have the same parity while $`\{-1\}` is killed by two. Two rescalings compose
+as $`\operatorname{rescale}(m) \circ \operatorname{rescale}(n) = \operatorname{rescale}(m n)`
+({forward}`TauCeti.SerreAlgebra.rescale_rescale`). -/
 def rescale (n : ℤ) : SerreAlgebra k →+* SerreAlgebra k :=
   lift C (n • X) (fun x ↦ by rw [smul_mul_assoc, X_mul_C, mul_smul_comm])
     (by
@@ -410,7 +430,7 @@ theorem rescale_X (n : ℤ) : rescale n X = n • (X : SerreAlgebra k) := by
 theorem rescale_one : rescale 1 = RingHom.id (SerreAlgebra k) := by
   ext <;> simp
 
-/-- Rescalings compose multiplicatively: `rescale m (rescale n x) = rescale (m n) x`. -/
+/-- Rescalings compose multiplicatively: {lean}`rescale m (rescale n x) = rescale (m * n) x`. -/
 @[simp]
 theorem rescale_rescale (m n : ℤ) (x : SerreAlgebra k) :
     rescale m (rescale n x) = rescale (m * n) x := by
@@ -422,8 +442,8 @@ section Map
 
 variable {k' k'' : Type*} [Field k'] [Field k'']
 
-/-- The ring homomorphism `L(k) → L(k')` induced by a field homomorphism `f : k →+* k'`: it acts
-as `K_*ᴹ(f)` on both components and fixes `Π`. -/
+/-- The ring homomorphism $`L(k) \to L(k')` induced by a field homomorphism {lean}`f : k →+* k'`: it
+acts as $`K_*^M(f)` on both components and fixes $`\Pi`. -/
 def map (f : k →+* k') : SerreAlgebra k →+* SerreAlgebra k' :=
   lift (C.comp (MilnorK.map f)) X (fun x ↦ by simp [X_mul_C, map_involute])
     (by
@@ -458,8 +478,8 @@ end Map
 /-! ### The grading -/
 
 variable (k) in
-/-- The degree-`n` piece of `L(k)`: `K_0ᴹ(k)` in degree zero, and `K_{n+1}ᴹ(k) ⊕ K_nᴹ(k) Π` in
-degree `n + 1`, so that `Π` has degree one. -/
+/-- The degree-$`n` piece of $`L(k)`: $`K_0^M(k)` in degree zero, and
+$`K_{n+1}^M(k) \oplus K_n^M(k) \Pi` in degree $`n + 1`, so that $`\Pi` has degree one. -/
 def degree : ℕ → Submodule ℤ (SerreAlgebra k)
   | 0 =>
     { carrier := {x | x.fst ∈ MilnorK.degree k 0 ∧ x.snd = 0}
@@ -480,7 +500,7 @@ theorem mem_degree_succ {n : ℕ} {x : SerreAlgebra k} :
     x ∈ degree k (n + 1) ↔ x.fst ∈ MilnorK.degree k (n + 1) ∧ x.snd ∈ MilnorK.degree k n :=
   Iff.rfl
 
-/-- The `λ`-part is a graded map: it sends `L(k)_n` into `K_nᴹ(k)`. -/
+/-- The $`\lambda`-part is a graded map: it sends $`L(k)_n` into $`K_n^M(k)`. -/
 theorem fst_mem_degree {n : ℕ} {x : SerreAlgebra k} (hx : x ∈ degree k n) :
     x.fst ∈ MilnorK.degree k n := by
   cases n with
@@ -496,7 +516,7 @@ theorem C_mem_degree {n : ℕ} {a : MilnorK k} (ha : a ∈ MilnorK.degree k n) :
 theorem X_mem_degree_one : (X : SerreAlgebra k) ∈ degree k 1 :=
   mem_degree_succ.2 ⟨zero_mem _, by rw [snd_X]; exact SetLike.one_mem_graded _⟩
 
-/-- `K_iᴹ(k) K_jᴹ(k) ⊆ K_{i+j}ᴹ(k)`, with the indices rewritten to `n`. -/
+/-- $`K_i^M(k) K_j^M(k) \subseteq K_{i+j}^M(k)`, with the indices rewritten to {lean}`n`. -/
 private theorem mul_mem_degree_of_add_eq {i j n : ℕ} (h : i + j = n) {a b : MilnorK k}
     (ha : a ∈ MilnorK.degree k i) (hb : b ∈ MilnorK.degree k j) : a * b ∈ MilnorK.degree k n :=
   h ▸ SetLike.mul_mem_graded ha hb
@@ -532,12 +552,12 @@ private theorem mul_mem_degree {i j : ℕ} {x y : SerreAlgebra k} (hx : x ∈ de
         (mul_mem_degree_of_add_eq rfl (SetLike.mul_mem_graded hx₂ (involute_mem_degree hy₂))
           (ofUnit_mem_degree_one _))⟩
 
-/-- The degree submodules make `L(k)` a graded monoid. -/
+/-- The degree submodules make $`L(k)` a graded monoid. -/
 instance instGradedMonoidDegree : SetLike.GradedMonoid (degree k) where
   one_mem := C_mem_degree (SetLike.one_mem_graded _)
   mul_mem _ _ _ _ := mul_mem_degree
 
-/-- Degree zero of `L(k)` is degree zero of `K_*ᴹ(k)`, embedded by `C`. -/
+/-- Degree zero of $`L(k)` is degree zero of $`K_*^M(k)`, embedded by {name}`C`. -/
 def degreeZeroEquiv : degree k 0 ≃ₗ[ℤ] MilnorK.degree k 0 where
   toFun x := ⟨x.val.fst, (mem_degree_zero.1 x.property).1⟩
   invFun a := ⟨C a.val, C_mem_degree a.property⟩
@@ -555,7 +575,8 @@ theorem coe_degreeZeroEquiv_symm (a : MilnorK.degree k 0) :
     (degreeZeroEquiv.symm a : SerreAlgebra k) = C a.val :=
   (rfl)
 
-/-- Degree `n + 1` of `L(k)` is `K_{n+1}ᴹ(k) ⊕ K_nᴹ(k)`, through `(a, b) ↦ a + b Π`. -/
+/-- Degree $`n + 1` of $`L(k)` is $`K_{n+1}^M(k) \oplus K_n^M(k)`, through
+$`(a, b) \mapsto a + b \Pi`. -/
 def degreeSuccEquiv (n : ℕ) :
     degree k (n + 1) ≃ₗ[ℤ] MilnorK.degree k (n + 1) × MilnorK.degree k n where
   toFun x := (⟨x.val.fst, (mem_degree_succ.1 x.property).1⟩,
@@ -582,7 +603,7 @@ theorem coe_degreeSuccEquiv_symm (n : ℕ) (a : MilnorK.degree k (n + 1) × Miln
   rw [C_add_C_mul_X]
   rfl
 
-/-- The `ρ`-part is a graded map: it sends `L(k)_n` into `K_nᴹ(k)`. -/
+/-- The $`\rho`-part is a graded map: it sends $`L(k)_n` into $`K_n^M(k)`. -/
 theorem rho_mem_degree {n : ℕ} {x : SerreAlgebra k} (hx : x ∈ degree k n) :
     rho x ∈ MilnorK.degree k n := by
   cases n with
@@ -594,7 +615,7 @@ theorem rho_mem_degree {n : ℕ} {x : SerreAlgebra k} (hx : x ∈ degree k n) :
     rw [rho_apply]
     exact add_mem ha (SetLike.mul_mem_graded hb (ofUnit_mem_degree_one _))
 
-/-- The automorphism `shift c` preserves the grading. -/
+/-- The automorphism {lean}`shift c` preserves the grading. -/
 theorem shift_mem_degree (c : kˣ) {n : ℕ} {x : SerreAlgebra k} (hx : x ∈ degree k n) :
     shift c x ∈ degree k n := by
   cases n with
@@ -607,7 +628,8 @@ theorem shift_mem_degree (c : kˣ) {n : ℕ} {x : SerreAlgebra k} (hx : x ∈ de
       ⟨by simpa using sub_mem ha (SetLike.mul_mem_graded hb (ofUnit_mem_degree_one c)),
         by simpa using hb⟩
 
-/-- The endomorphism `rescale n` preserves the grading. -/
+/-- The endomorphism {lean}`(rescale n : SerreAlgebra k →+* SerreAlgebra k)` preserves the grading.
+-/
 theorem rescale_mem_degree (m : ℤ) {n : ℕ} {x : SerreAlgebra k} (hx : x ∈ degree k n) :
     rescale m x ∈ degree k n := by
   cases n with
@@ -632,15 +654,15 @@ theorem map_mem_degree {k' : Type*} [Field k'] (f : k →+* k') {n : ℕ} {x : S
 
 /-! ### Graded commutativity -/
 
-/-- A sign does not change an element of the form `z w {-1}`, which has order dividing two. -/
+/-- A sign does not change an element of the form $`z w \{-1\}`, which has order dividing two. -/
 private theorem neg_one_pow_mul_mul_ofUnit_neg_one (N : ℕ) (z w : MilnorK k) :
     (-1) ^ N * (z * (w * ofUnit (-1))) = z * (w * ofUnit (-1)) := by
   rcases neg_one_pow_eq_or (MilnorK k) N with h | h
   · rw [h, one_mul]
   · rw [h, neg_one_mul, ← mul_neg, ← mul_neg, neg_ofUnit_neg_one]
 
-/-- **Graded commutativity** of Serre's algebra: for `x ∈ L(k)_m` and `y ∈ L(k)_n`,
-`x y = (-1) ^ (m n) y x`. -/
+/-- *Graded commutativity* of Serre's algebra: for $`x \in L(k)_m` and $`y \in L(k)_n`,
+$`x y = (-1)^{m n} y x`. -/
 theorem mul_comm_of_mem_degree {m n : ℕ} {x y : SerreAlgebra k} (hx : x ∈ degree k m)
     (hy : y ∈ degree k n) : x * y = (-1) ^ (m * n) * (y * x) := by
   have hs : ((-1) ^ (m * n) : SerreAlgebra k) = C ((-1) ^ (m * n)) := by simp

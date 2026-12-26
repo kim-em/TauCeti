@@ -9,12 +9,14 @@ public import TauCeti.RingTheory.Morita.Corner.Basic
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.Algebra.Homology.ShortComplex.ExactFunctor
 
+set_option doc.verso true
+
 /-!
 # Exactness of the corner functor
 
-For any idempotent `e` of a ring `A`, taking the corner `M ↦ eM` preserves exact
+For any idempotent $`e` of a ring $`A`, taking the corner $`M \mapsto eM` preserves exact
 sequences, hence finite limits and finite colimits. Fullness of the idempotent is not
-needed. A lift of an element of `eM` can be projected by `e` to obtain a lift in the
+needed. A lift of an element of $`eM` can be projected by $`e` to obtain a lift in the
 corner. This applies in particular to restriction functors defined by block idempotents.
 -/
 

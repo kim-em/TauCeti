@@ -16,68 +16,74 @@ import Mathlib.RingTheory.LocalRing.Module
 import Mathlib.RingTheory.Smooth.Basic
 import Mathlib.RingTheory.TensorProduct.Quotient
 import TauCeti.RingTheory.MvPolynomial.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kähler differentials along a formally étale extension
 
-For a tower `R → S → T` with `T` formally étale over `S`, Mathlib's
-`KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale` identifies `T ⊗[S] Ω[S⁄R]` with
-`Ω[T⁄R]`. This file records what that says about bases, and proves a converse.
+For a tower $`R \to S \to T` with $`T` formally étale over $`S`, Mathlib's
+{name}`KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale` identifies $`T \otimes_S \Omega_{S/R}`
+with $`\Omega_{T/R}`. This file records what that says about bases, and proves a converse.
 
-An `S`-basis of `Ω[S⁄R]` becomes a `T`-basis of `Ω[T⁄R]` on the same index type, each basis
-vector going to its image under `KaehlerDifferential.map`. The motivating application is a tower of
-fields `k → K → F` with `F/K` separable algebraic, so that `Algebra.FormallyEtale.of_isSeparable`
-supplies the hypothesis: the differentials of `F` over `k` are then computed by those of `K`
-over `k`.
+An $`S`-basis of $`\Omega_{S/R}` becomes a $`T`-basis of $`\Omega_{T/R}` on the same index type,
+each basis vector going to its image under {name}`KaehlerDifferential.map`. The motivating
+application is a tower of fields $`k \to K \to F` with $`F/K` separable algebraic, so that
+{name}`Algebra.FormallyEtale.of_isSeparable` supplies the hypothesis: the differentials of $`F` over
+$`k` are then computed by those of $`K` over $`k`.
 
-Conversely, if `T` is formally smooth over `R` and `T ⊗[S] Ω[S⁄R] → Ω[T⁄R]` is bijective, then `T`
-is formally étale over `S`. By the Jacobi–Zariski sequence
+Conversely, if $`T` is formally smooth over $`R` and $`T \otimes_S \Omega_{S/R} \to \Omega_{T/R}` is
+bijective, then $`T` is formally étale over $`S`. By the Jacobi–Zariski sequence
 
-`H¹(L_{T/R}) → H¹(L_{T/S}) → T ⊗[S] Ω[S⁄R] → Ω[T⁄R] → Ω[T⁄S] → 0`,
+$`H^1(L_{T/R}) \to H^1(L_{T/S}) \to T \otimes_S \Omega_{S/R} \to \Omega_{T/R} \to \Omega_{T/S} \to 0`,
 
-`Ω[T⁄S]` vanishes when the middle map is surjective, and `H¹(L_{T/S})` vanishes when it is
-injective, since `H¹(L_{T/R}) = 0` by formal smoothness. The typical use is with `S` a polynomial
-ring over `R`: if the differentials `d aᵢ` of elements `aᵢ` of a formally smooth `R`-algebra `T`
-form a basis of `Ω[T⁄R]`, then `T` is formally étale over `R[Xᵢ]` via `Xᵢ ↦ aᵢ`, and étale when `T`
-is smooth over `R` (`TauCeti.etale_aeval_of_basis`). Base changing along `R[Xᵢ] → R`, `Xᵢ ↦ 0`,
-the common zero locus `T ⧸ (aᵢ)` of such elements is then étale over `R`
-(`Module.Basis.etale_quotient_span_range`).
+$`\Omega_{T/S}` vanishes when the middle map is surjective, and $`H^1(L_{T/S})` vanishes when it is
+injective, since $`H^1(L_{T/R}) = 0` by formal smoothness. The typical use is with $`S` a polynomial
+ring over $`R`: if the differentials $`d a_i` of elements $`a_i` of a formally smooth $`R`-algebra
+$`T` form a basis of $`\Omega_{T/R}`, then $`T` is formally étale over $`R[X_i]` via
+$`X_i \mapsto a_i`, and étale when $`T` is smooth over $`R`
+({forward}`TauCeti.etale_aeval_of_basis`). Base changing along $`R[X_i] \to R`, $`X_i \mapsto 0`,
+the common zero locus $`T / (a_i)` of such elements is then étale over $`R`
+({forward}`Module.Basis.etale_quotient_span_range`).
 
 ## Main declarations
 
-* `TauCeti.kaehlerBasisOfFormallyEtale`: the induced basis of `Ω[T⁄R]`, with coordinates
-  computed by `TauCeti.kaehlerBasisOfFormallyEtale_repr_map` and determinants by
-  `TauCeti.kaehlerBasisOfFormallyEtale_det_map`;
-* `TauCeti.formallyEtale_of_bijective_mapBaseChange` and
-  `TauCeti.formallyEtale_iff_bijective_mapBaseChange`: formal étaleness of `T` over `S` when `T`
-  is formally smooth over `R`;
-* `TauCeti.bijective_mapBaseChange_of_basis`: `T ⊗[S] Ω[S⁄R] → Ω[T⁄R]` is bijective when it
-  carries a basis to a basis;
-* `Module.Basis.finitePresentation_mvPolynomial`: a finitely presented `R`-algebra over
-  `R[Xᵢ]` whose Kähler differentials admit an `ι`-indexed basis is finitely presented over `R[Xᵢ]`;
-* `TauCeti.formallyEtale_polynomial_aeval_of_basis`: the one-variable criterion for a formally
-  smooth algebra.
-* `TauCeti.etale_aeval_of_basis`: a smooth algebra is étale over the polynomial ring on elements
-  whose differentials form a basis of its differentials;
-* `Module.Basis.etale_aeval_localization_away_det`: after inverting the determinant of the
+* {forward}`TauCeti.kaehlerBasisOfFormallyEtale`: the induced basis of $`\Omega_{T/R}`, with
+  coordinates computed by {forward}`TauCeti.kaehlerBasisOfFormallyEtale_repr_map` and determinants
+  by {forward}`TauCeti.kaehlerBasisOfFormallyEtale_det_map`;
+* {forward}`TauCeti.formallyEtale_of_bijective_mapBaseChange` and
+  {forward}`TauCeti.formallyEtale_iff_bijective_mapBaseChange`: formal étaleness of $`T` over $`S`
+  when $`T` is formally smooth over $`R`;
+* {forward}`TauCeti.bijective_mapBaseChange_of_basis`: $`T \otimes_S \Omega_{S/R} \to \Omega_{T/R}`
+  is bijective when it carries a basis to a basis;
+* {forward}`Module.Basis.finitePresentation_mvPolynomial`: a finitely presented $`R`-algebra over
+  $`R[X_i]` whose Kähler differentials admit an $`\iota`-indexed basis is finitely presented over
+  $`R[X_i]`;
+* {forward}`TauCeti.formallyEtale_polynomial_aeval_of_basis`: the one-variable criterion for a
+  formally smooth algebra.
+* {forward}`TauCeti.etale_aeval_of_basis`: a smooth algebra is étale over the polynomial ring on
+  elements whose differentials form a basis of its differentials;
+* {forward}`Module.Basis.etale_aeval_localization_away_det`: after inverting the determinant of the
   differentials of finitely many elements in a basis of the differentials of a smooth algebra, it is
   étale over the polynomial ring on those elements;
-* `Module.Basis.etale_quotient_span_range`: the common zero locus of such elements is étale over
-  the base.
-* `Ideal.exists_etale_comp_aeval_of_linearIndependent_residueField`: the Jacobian criterion at a
-  prime `q` of a finitely presented algebra `A`, formally smooth at `q`: if the differentials of
-  `a₁, …, aₙ ∈ A` reduce to a basis of the fibre of the differentials at `q`, then
-  `R[Xᵢ] → A`, `Xᵢ ↦ aᵢ`, is étale after inverting some element outside `q`.
+* {forward}`Module.Basis.etale_quotient_span_range`: the common zero locus of such elements is étale
+  over the base.
+* {forward}`Ideal.exists_etale_comp_aeval_of_linearIndependent_residueField`: the Jacobian criterion
+  at a prime $`q` of a finitely presented algebra $`A`, formally smooth at $`q`: if the
+  differentials of $`a_1, \ldots, a_n \in A` reduce to a basis of the fibre of the differentials at
+  $`q`, then $`R[X_i] \to A`, $`X_i \mapsto a_i`, is étale after inverting some element outside
+  $`q`.
 
 ## References
 
 * The Stacks Project, Tag 00S2, for the Jacobi–Zariski sequence.
 * [The Stacks Project, Lemma 29.37.15 (02GU)](https://stacks.math.columbia.edu/tag/02GU), for the
   Jacobian criterion at a point.
-* The QPainleve project (<https://github.com/q-painleve-lean/QPainleve>, Apache-2.0), file
-  `QPainleve/AlgebraicGeometry/Curves/Node/Transverse.lean`, whose two-variable étale coordinate
+* The QPainleve project ({url}`https://github.com/q-painleve-lean/QPainleve`, Apache-2.0), file
+  QPainleve/AlgebraicGeometry/Curves/Node/Transverse.lean, whose two-variable étale coordinate
   map on a smooth surface is adapted in
-  `Ideal.exists_etale_comp_aeval_of_linearIndependent_residueField`.
+  {forward}`Ideal.exists_etale_comp_aeval_of_linearIndependent_residueField`.
 -/
 
 public section
@@ -95,9 +101,10 @@ section Basis
 
 variable [Algebra.FormallyEtale S T]
 
-/-- The `T`-basis of `Ω[T⁄R]` induced by an `S`-basis of `Ω[S⁄R]`, when `T` is formally étale
-over `S`. Its vectors are the images of the given ones under `KaehlerDifferential.map`, as
-recorded in `TauCeti.kaehlerBasisOfFormallyEtale_apply`. -/
+/-- The {lean}`T`-basis of {lean}`Ω[T⁄R]` induced by an {lean}`S`-basis of {lean}`Ω[S⁄R]`, when
+{lean}`T` is formally étale over {lean}`S`. Its vectors are the images of the given ones under
+{name}`KaehlerDifferential.map`, as recorded in
+{forward}`TauCeti.kaehlerBasisOfFormallyEtale_apply`. -/
 def kaehlerBasisOfFormallyEtale {ι : Type*} (b : Basis ι S Ω[S⁄R]) : Basis ι T Ω[T⁄R] :=
   (b.baseChange T).map (KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale R S T)
 
@@ -106,8 +113,8 @@ theorem kaehlerBasisOfFormallyEtale_apply {ι : Type*} (b : Basis ι S Ω[S⁄R]
     kaehlerBasisOfFormallyEtale R S T b i = KaehlerDifferential.map R R S T (b i) := by
   simp [kaehlerBasisOfFormallyEtale, KaehlerDifferential.mapBaseChange_tmul]
 
-/-- The coordinates of the image of `ω ∈ Ω[S⁄R]` in the induced basis of `Ω[T⁄R]` are the images
-of the coordinates of `ω`. -/
+/-- The coordinates of the image of {lean}`(ω : Ω[S⁄R])` in the induced basis of {lean}`Ω[T⁄R]` are
+the images of the coordinates of {lean}`ω`. -/
 @[simp]
 theorem kaehlerBasisOfFormallyEtale_repr_map {ι : Type*} (b : Basis ι S Ω[S⁄R]) (ω : Ω[S⁄R])
     (i : ι) :
@@ -117,8 +124,8 @@ theorem kaehlerBasisOfFormallyEtale_repr_map {ι : Type*} (b : Basis ι S Ω[S�
   simp [kaehlerBasisOfFormallyEtale, -tensorKaehlerEquivOfFormallyEtale_apply, this,
     Algebra.smul_def]
 
-/-- The determinant, in the induced basis of `Ω[T⁄R]`, of the images of differentials of `S` is
-the image of their determinant in the original basis. -/
+/-- The determinant, in the induced basis of {lean}`Ω[T⁄R]`, of the images of differentials of
+{lean}`S` is the image of their determinant in the original basis. -/
 theorem kaehlerBasisOfFormallyEtale_det_map {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Basis ι S Ω[S⁄R]) (v : ι → Ω[S⁄R]) :
     (kaehlerBasisOfFormallyEtale R S T b).det (fun i ↦ map R R S T (v i)) =
@@ -132,8 +139,8 @@ end Basis
 
 variable {R S T}
 
-/-- If `T` is formally smooth over `R` and `T ⊗[S] Ω[S⁄R] → Ω[T⁄R]` is bijective, then `T` is
-formally étale over `S`. -/
+/-- If {lean}`T` is formally smooth over {lean}`R` and {lean}`T ⊗[S] Ω[S⁄R] → Ω[T⁄R]` is bijective,
+then {lean}`T` is formally étale over {lean}`S`. -/
 theorem formallyEtale_of_bijective_mapBaseChange [Algebra.FormallySmooth R T]
     (h : Function.Bijective (mapBaseChange R S T)) : Algebra.FormallyEtale S T := by
   refine ⟨subsingleton_of_forall_eq 0 fun x ↦ ?_, subsingleton_of_forall_eq 0 fun x ↦ ?_⟩
@@ -146,15 +153,15 @@ theorem formallyEtale_of_bijective_mapBaseChange [Algebra.FormallySmooth R T]
     obtain ⟨y, rfl⟩ := (Algebra.H1Cotangent.exact_map_δ R S T x).mp hδ
     rw [Subsingleton.elim y 0, map_zero]
 
-/-- For `T` formally smooth over `R`, `T` is formally étale over `S` exactly when
-`T ⊗[S] Ω[S⁄R] → Ω[T⁄R]` is bijective. -/
+/-- For {lean}`T` formally smooth over {lean}`R`, {lean}`T` is formally étale over {lean}`S` exactly
+when {lean}`T ⊗[S] Ω[S⁄R] → Ω[T⁄R]` is bijective. -/
 theorem formallyEtale_iff_bijective_mapBaseChange [Algebra.FormallySmooth R T] :
     Algebra.FormallyEtale S T ↔ Function.Bijective (mapBaseChange R S T) :=
   ⟨fun _ ↦ (tensorKaehlerEquivOfFormallyEtale R S T).bijective,
     formallyEtale_of_bijective_mapBaseChange⟩
 
-/-- The map `T ⊗[S] Ω[S⁄R] → Ω[T⁄R]` is bijective when it carries the base change of a basis of
-`Ω[S⁄R]` to a basis of `Ω[T⁄R]`. -/
+/-- The map {lean}`T ⊗[S] Ω[S⁄R] → Ω[T⁄R]` is bijective when it carries the base change of a basis
+of {lean}`Ω[S⁄R]` to a basis of {lean}`Ω[T⁄R]`. -/
 theorem bijective_mapBaseChange_of_basis {ι : Type*} (bS : Basis ι S Ω[S⁄R])
     (bT : Basis ι T Ω[T⁄R]) (h : ∀ i, map R R S T (bS i) = bT i) :
     Function.Bijective (mapBaseChange R S T) := by
@@ -165,8 +172,8 @@ theorem bijective_mapBaseChange_of_basis {ι : Type*} (bS : Basis ι S Ω[S⁄R]
   rw [this]
   exact LinearEquiv.bijective _
 
-/-- A finitely presented `R`-algebra `T` over `R[Xᵢ]` whose Kähler differentials admit an
-`ι`-indexed basis is finitely presented over `R[Xᵢ]`. -/
+/-- A finitely presented {lean}`R`-algebra {lean}`T` over $`R[X_i]` whose Kähler differentials admit
+an {lean}`ι`-indexed basis is finitely presented over $`R[X_i]`. -/
 theorem _root_.Module.Basis.finitePresentation_mvPolynomial {ι : Type*}
     [Algebra (MvPolynomial ι R) T] [IsScalarTower R (MvPolynomial ι R) T]
     [Algebra.FinitePresentation R T]
@@ -180,10 +187,10 @@ theorem _root_.Module.Basis.finitePresentation_mvPolynomial {ι : Type*}
     have : Finite ι := Module.Finite.finite_basis b
     exact .of_restrict_scalars_finitePresentation R _ _
 
-/-- **The Jacobian criterion for étaleness.** If `T` is smooth over `R` and the differentials
-`d aᵢ` of elements `aᵢ` of `T` form a basis of `Ω[T⁄R]`, then `T` is étale over the
-polynomial ring `R[Xᵢ]` via `Xᵢ ↦ aᵢ`. The index type is then automatically finite unless `T` is
-trivial. -/
+/-- *The Jacobian criterion for étaleness.* If {lean}`T` is smooth over {lean}`R` and the
+differentials $`d a_i` of elements $`a_i` of {lean}`T` form a basis of {lean}`Ω[T⁄R]`, then
+{lean}`T` is étale over the polynomial ring $`R[X_i]` via $`X_i \mapsto a_i`. The index type is then
+automatically finite unless {lean}`T` is trivial. -/
 theorem etale_aeval_of_basis [Algebra.Smooth R T] {ι : Type*} (a : ι → T)
     (b : Basis ι T Ω[T⁄R]) (hb : ∀ i, b i = D R T (a i)) :
     (MvPolynomial.aeval (R := R) a).toRingHom.Etale := by
@@ -198,7 +205,7 @@ theorem etale_aeval_of_basis [Algebra.Smooth R T] {ι : Type*} (a : ι → T)
   have := b.finitePresentation_mvPolynomial
   exact RingHom.etale_algebraMap.mpr ⟨inferInstance, inferInstance⟩
 
-/-- A formally smooth algebra is formally étale over `R[X]` via `X ↦ x` when `dx` is a
+/-- A formally smooth algebra is formally étale over $`R[X]` via $`X \mapsto x` when $`dx` is a
 basis of its Kähler differentials. -/
 theorem formallyEtale_polynomial_aeval_of_basis [Algebra.FormallySmooth R T]
     (x : T) (b : Basis Unit T Ω[T⁄R]) (hb : ∀ i, b i = D R T x) :
@@ -220,8 +227,9 @@ namespace Module.Basis
 
 open KaehlerDifferential MvPolynomial
 
-/-- If `W₁` is smooth over `A` and `d` is the determinant of the differentials `d aᵢ` in a basis
-of `Ω[W₁⁄A]`, then after inverting `d` the map `A[Xᵢ] → W₁[1/d]` given by `Xᵢ ↦ aᵢ` is étale. -/
+/-- If {lean}`W₁` is smooth over {lean}`A` and {lean}`d` is the determinant of the differentials
+$`d a_i` in a basis of {lean}`Ω[W₁⁄A]`, then after inverting {lean}`d` the map
+$`A[X_i] \to W_1[1/d]` given by $`X_i \mapsto a_i` is étale. -/
 theorem etale_aeval_localization_away_det {A W₁ : Type*} [CommRing A] [CommRing W₁]
     [Algebra A W₁] [Algebra.Smooth A W₁] {ι : Type*} [Fintype ι] [DecidableEq ι]
     (bW₁ : Basis ι W₁ Ω[W₁⁄A]) (a : ι → W₁) (d : W₁)
@@ -244,10 +252,11 @@ theorem etale_aeval_localization_away_det {A W₁ : Type*} [CommRing A] [CommRin
   have : Algebra.Smooth A (Localization.Away d) := .comp A W₁ _
   exact TauCeti.etale_aeval_of_basis _ (.mk hli hspan.ge) fun i ↦ by simp
 
-/-- **The common zero locus of étale coordinates is étale over the base.** If `W` is smooth over
-`A` and the differentials of `x : ι → W` form a basis of `Ω[W⁄A]`, then `W ⧸ (x)` is étale over
-`A`. It is the base change of the étale map `A[Xᵢ] → W`, `Xᵢ ↦ xᵢ`
-(`TauCeti.etale_aeval_of_basis`), along `A[Xᵢ] → A[Xᵢ] ⧸ (Xᵢ) ≃ A`. -/
+/-- *The common zero locus of étale coordinates is étale over the base.* If {lean}`W` is smooth over
+{lean}`A` and the differentials of $`x : \iota \to W` form a basis of {lean}`Ω[W⁄A]`, then
+$`W / (x)` is étale over {lean}`A`. It is the base change of the étale map $`A[X_i] \to W`,
+$`X_i \mapsto x_i` ({name}`TauCeti.etale_aeval_of_basis`), along
+$`A[X_i] \to A[X_i] / (X_i) \simeq A`. -/
 theorem etale_quotient_span_range {A W : Type*} [CommRing A] [CommRing W] [Algebra A W]
     [Algebra.Smooth A W] {ι : Type*} {x : ι → W}
     (b : Basis ι W Ω[W⁄A]) (hb : ∀ i, b i = D A W (x i)) :
@@ -286,11 +295,12 @@ open KaehlerDifferential MvPolynomial IsLocalRing
 variable {R A L : Type*} [CommRing R] [CommRing A] [Algebra R A] [CommRing L] [Algebra A L]
   [Algebra R L] [IsScalarTower R A L]
 
-/-- **The Jacobian criterion at a prime.** Let `A` be a finitely presented `R`-algebra, `q` a prime
-of `A` and `L = A_q`, formally smooth over `R`. If the differentials `d aᵢ` of finitely many
-elements `aᵢ ∈ A` reduce to a basis of the fibre `κ(q) ⊗ Ω[L⁄R]`, then `R[Xᵢ] → A`, `Xᵢ ↦ aᵢ`, is
-étale on a neighbourhood `D(d)` of `q`: it becomes étale after inverting `d`, or any multiple
-`d * e`. -/
+/-- *The Jacobian criterion at a prime.* Let {lean}`A` be a finitely presented {lean}`R`-algebra,
+{lean}`q` a prime of {lean}`A` and $`L = A_q`, formally smooth over {lean}`R`. If the differentials
+$`d a_i` of finitely many elements $`a_i \in A` reduce to a basis of the fibre
+$`\kappa(q) \otimes \Omega_{L/R}`, then $`R[X_i] \to A`, $`X_i \mapsto a_i`, is étale on a
+neighbourhood $`D(d)` of {lean}`q`: it becomes étale after inverting $`d`, or any multiple
+$`d \cdot e`. -/
 theorem exists_etale_comp_aeval_of_linearIndependent_residueField [Algebra.FinitePresentation R A]
     (q : Ideal A) [q.IsPrime] [IsLocalization.AtPrime L q] [IsLocalRing L]
     [Algebra.FormallySmooth R L] {ι : Type*} [Finite ι] (a : ι → A)

@@ -10,40 +10,47 @@ public import Mathlib.RingTheory.FractionalIdeal.Operations
 public import Mathlib.RingTheory.Localization.Finiteness
 public import Mathlib.RingTheory.Regular.RegularSequence
 import TauCeti.RingTheory.Regular.Pair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reflexive hull of a domain extension
 
-Let `A ⊆ S` be an algebraic extension of domains with fraction fields `K ⊆ L`. Every `A`-linear
-functional `f : S → A` extends uniquely to a `K`-linear functional `L → K`
-(`TauCeti.dualExtend`). The *reflexive hull* of `S` over `A` is the set of `ℓ ∈ L` on which every
-such extension takes values in `A`. Classically, for `S` finite over a Noetherian `A`, it is the
-image of the double dual `Hom_A(Hom_A(S, A), A)` in `L`; this file works with the description
-inside `L` and does not use that identification.
+Let $`A \subseteq S` be an algebraic extension of domains with fraction fields $`K \subseteq L`.
+Every $`A`-linear functional $`f : S \to A` extends uniquely to a $`K`-linear functional $`L \to K`
+({forward}`TauCeti.dualExtend`). The _reflexive hull_ of $`S` over $`A` is the set of
+$`\mathcal{l} \in L` on which every such extension takes values in $`A`. Classically, for $`S`
+finite over a Noetherian $`A`, it is the image of the double dual
+$`\operatorname{Hom}_A(\operatorname{Hom}_A(S, A), A)` in $`L`; this file works with the description
+inside $`L` and does not use that identification.
 
-The point of the construction is that the reflexive hull is a ring: it is an `A`-subalgebra of
-`L` containing `S`. If `ℓ` lies in the hull and `f` is a functional, then `x ↦ f(ℓ x)` is again a
-functional on `S`, so the hull is stable under multiplication. It is finite over `A` when `A` is
-Noetherian and `S` is finite, and a weakly regular pair on `A` stays weakly regular on it, as on a
-dual module. Over a regular local ring of dimension two this makes the hull a finite free algebra,
-which is how the direct summand theorem is proved in dimension at most two.
+The point of the construction is that the reflexive hull is a ring: it is an $`A`-subalgebra of $`L`
+containing $`S`. If $`\mathcal{l}` lies in the hull and $`f` is a functional, then
+$`x \mapsto f(\mathcal{l} x)` is again a functional on $`S`, so the hull is stable under
+multiplication. It is finite over $`A` when $`A` is Noetherian and $`S` is finite, and a weakly
+regular pair on $`A` stays weakly regular on it, as on a dual module. Over a regular local ring of
+dimension two this makes the hull a finite free algebra, which is how the direct summand theorem is
+proved in dimension at most two.
 
 ## Main definitions and results
 
-* `TauCeti.dualExtend`: the `K`-linear extension `L → K` of a functional `S → A`, characterized
-  by `TauCeti.dualExtend_algebraMap` and `TauCeti.dualExtend_unique`.
-* `TauCeti.reflexiveHull A K S L`: the `A`-subalgebra of `L` of elements on which the extension of
-  every functional `S → A` is integral.
-* `TauCeti.algebraMap_mem_reflexiveHull`: the hull contains `S`.
-* `TauCeti.reflexiveHull.finite`: the hull is finite over a Noetherian `A` when `S` is finite.
-* `TauCeti.reflexiveHull.isTorsionFree`: the hull is a torsion-free `A`-module.
-* `TauCeti.reflexiveHull.isWeaklyRegular`: a weakly regular pair on `A` is weakly regular on the
-  hull.
+* {forward}`TauCeti.dualExtend`: the $`K`-linear extension $`L \to K` of a functional $`S \to A`,
+  characterized by {forward}`TauCeti.dualExtend_algebraMap` and
+  {forward}`TauCeti.dualExtend_unique`.
+* {forward}`TauCeti.reflexiveHull` of $`A`, $`K`, $`S` and $`L`: the $`A`-subalgebra of $`L` of
+  elements on which the extension of every functional $`S \to A` is integral.
+* {forward}`TauCeti.algebraMap_mem_reflexiveHull`: the hull contains $`S`.
+* {forward}`TauCeti.reflexiveHull.finite`: the hull is finite over a Noetherian $`A` when $`S` is
+  finite.
+* {forward}`TauCeti.reflexiveHull.isTorsionFree`: the hull is a torsion-free $`A`-module.
+* {forward}`TauCeti.reflexiveHull.isWeaklyRegular`: a weakly regular pair on $`A` is weakly regular
+  on the hull.
 
 ## References
 
-* Y. André, *La conjecture du facteur direct*, Publ. Math. IHÉS 127 (2018), §0.2.
-* W. Bruns, J. Herzog, *Cohen–Macaulay rings*, Proposition 1.4.1, the depth of a module of
+* Y. André, _La conjecture du facteur direct_, Publ. Math. IHÉS 127 (2018), §0.2.
+* W. Bruns, J. Herzog, _Cohen–Macaulay rings_, Proposition 1.4.1, the depth of a module of
   homomorphisms.
 -/
 
@@ -58,9 +65,9 @@ variable (A K S L : Type*) [CommRing A] [Field K] [Algebra A K] [IsFractionRing 
   [Field L] [Algebra S L] [IsFractionRing S L] [Algebra A L] [IsScalarTower A S L]
   [Algebra K L] [IsScalarTower A K L]
 
-/-- The `K`-linear extension `L → K` of an `A`-linear functional `f : S → A`, where `K` and `L`
-are the fraction fields of the domains `A ⊆ S`. It is characterized by
-`TauCeti.dualExtend_algebraMap`. -/
+/-- The {lean}`K`-linear extension $`L \to K` of an {lean}`A`-linear functional $`f : S \to A`,
+where {lean}`K` and {lean}`L` are the fraction fields of the domains $`A \subseteq S`. It is
+characterized by {forward}`TauCeti.dualExtend_algebraMap`. -/
 noncomputable def dualExtend (f : Module.Dual A S) : L →ₗ[K] K :=
   (Algebra.IsAlgebraic.isBaseChange_of_isFractionRing A S K L).lift (Algebra.linearMap A K ∘ₗ f)
 
@@ -71,14 +78,15 @@ theorem dualExtend_algebraMap (f : Module.Dual A S) (s : S) :
     dualExtend A K S L f (algebraMap S L s) = algebraMap A K (f s) :=
   (Algebra.IsAlgebraic.isBaseChange_of_isFractionRing A S K L).lift_eq _ s
 
-/-- `TauCeti.dualExtend f` is the unique `K`-linear map `L → K` extending `f` along `S → L`. -/
+/-- {forward_lean}`TauCeti.dualExtend f` is the unique {lean}`K`-linear map $`L \to K` extending
+{lean}`f` along $`S \to L`. -/
 theorem dualExtend_unique (f : Module.Dual A S) (φ : L →ₗ[K] K)
     (h : ∀ s, φ (algebraMap S L s) = algebraMap A K (f s)) : dualExtend A K S L f = φ :=
   (Algebra.IsAlgebraic.isBaseChange_of_isFractionRing A S K L).algHom_ext _ _ fun s ↦ by
     simpa using (h s).symm
 
-/-- The extension of `f ∘ (x * ·)` is the extension of `f` precomposed with multiplication by
-`x`. -/
+/-- The extension of $`f \circ (x \cdot \cdot)` is the extension of {lean}`f` precomposed with
+multiplication by {lean}`x`. -/
 theorem dualExtend_comp_mulLeft (f : Module.Dual A S) (x : S) (ℓ : L) :
     dualExtend A K S L (f ∘ₗ LinearMap.mulLeft A x) ℓ =
       dualExtend A K S L f (algebraMap S L x * ℓ) := by
@@ -87,8 +95,9 @@ theorem dualExtend_comp_mulLeft (f : Module.Dual A S) (x : S) (ℓ : L) :
     dualExtend_unique _ _ fun s ↦ by simp [← map_mul]
   exact LinearMap.congr_fun this ℓ
 
-/-- The extension of an `A`-linear map `g : S → K` with integral values, viewed as a functional
-`S → A` through `LinearMap.codLift`, is any `K`-linear map `L → K` agreeing with `g` on `S`. -/
+/-- The extension of an {lean}`A`-linear map $`g : S \to K` with integral values, viewed as a
+functional $`S \to A` through {name}`LinearMap.codLift`, is any {lean}`K`-linear map $`L \to K`
+agreeing with {lean}`g` on {lean}`S`. -/
 theorem dualExtend_codLift (g : S →ₗ[A] K) (hg : ∀ s, g s ∈ LinearMap.range (Algebra.linearMap A K))
     (φ : L →ₗ[K] K) (hφ : ∀ s, φ (algebraMap S L s) = g s) :
     dualExtend A K S L (g.codLift (Algebra.linearMap A K) (IsFractionRing.injective A K) hg) = φ :=
@@ -98,10 +107,10 @@ theorem dualExtend_codLift (g : S →ₗ[A] K) (hg : ∀ s, g s ∈ LinearMap.ra
 
 variable (A K S L)
 
-/-- The *reflexive hull* of a domain `S` over a subring `A`, inside the fraction field `L` of `S`:
-the elements `ℓ ∈ L` such that, for every `A`-linear functional `f : S → A`, the `K`-linear
-extension of `f` to `L` takes an integral value at `ℓ`. It is an `A`-subalgebra of `L` containing
-`S`. -/
+/-- The _reflexive hull_ of a domain {lean}`S` over a subring {lean}`A`, inside the fraction field
+{lean}`L` of {lean}`S`: the elements $`\mathcal{l} \in L` such that, for every {lean}`A`-linear
+functional $`f : S \to A`, the {lean}`K`-linear extension of $`f` to {lean}`L` takes an integral
+value at $`\mathcal{l}`. It is an {lean}`A`-subalgebra of {lean}`L` containing {lean}`S`. -/
 noncomputable def reflexiveHull : Subalgebra A L where
   carrier := {ℓ | ∀ f : Module.Dual A S, IsLocalization.IsInteger A (dualExtend A K S L f ℓ)}
   mul_mem' {ℓ ℓ'} hℓ hℓ' f := by
@@ -124,14 +133,14 @@ theorem mem_reflexiveHull_iff {ℓ : L} : ℓ ∈ reflexiveHull A K S L ↔
     ∀ f : Module.Dual A S, IsLocalization.IsInteger A (dualExtend A K S L f ℓ) :=
   Iff.rfl
 
-/-- The reflexive hull of `S` contains `S`. -/
+/-- The reflexive hull of {lean}`S` contains {lean}`S`. -/
 @[simp]
 theorem algebraMap_mem_reflexiveHull (s : S) : algebraMap S L s ∈ reflexiveHull A K S L :=
   fun f ↦ ⟨f s, (dualExtend_algebraMap f s).symm⟩
 
 variable (A K S L)
 
-/-- The inclusion of `S` into its reflexive hull, as an `A`-algebra map. -/
+/-- The inclusion of {lean}`S` into its reflexive hull, as an {lean}`A`-algebra map. -/
 noncomputable def toReflexiveHull : S →ₐ[A] reflexiveHull A K S L :=
   (IsScalarTower.toAlgHom A S L).codRestrict _ algebraMap_mem_reflexiveHull
 
@@ -143,7 +152,8 @@ theorem coe_toReflexiveHull (s : S) : (toReflexiveHull A K S L s : L) = algebraM
 
 namespace reflexiveHull
 
-/-- The reflexive hull is a torsion-free `A`-module, being contained in the field `L`. -/
+/-- The reflexive hull is a torsion-free {lean}`A`-module, being contained in the field {lean}`L`.
+-/
 instance isTorsionFree : Module.IsTorsionFree A (reflexiveHull A K S L) :=
   have : Nontrivial A := (algebraMap A K).domain_nontrivial
   have : FaithfulSMul A L := (faithfulSMul_iff_algebraMap_injective A L).2 <| by
@@ -151,9 +161,9 @@ instance isTorsionFree : Module.IsTorsionFree A (reflexiveHull A K S L) :=
     exact (algebraMap K L).injective.comp (IsFractionRing.injective A K)
   inferInstance
 
-/-- The reflexive hull of a finite extension of a Noetherian domain is finite. If `d • c_i` are
-integral functionals on `S`, for `c_i` the coordinates of a `K`-basis `b` of `L`, then `d` times
-the hull lies in the `A`-span of `b`. -/
+/-- The reflexive hull of a finite extension of a Noetherian domain is finite. If $`d \cdot c_i` are
+integral functionals on {lean}`S`, for $`c_i` the coordinates of a {lean}`K`-basis $`b` of
+{lean}`L`, then $`d` times the hull lies in the {lean}`A`-span of $`b`. -/
 instance finite [IsNoetherianRing A] [Module.Finite A S] :
     Module.Finite A (reflexiveHull A K S L) := by
   have : Module.Finite K L := .of_isLocalization A S A⁰
@@ -192,8 +202,8 @@ instance finite [IsNoetherianRing A] [Module.Finite A S] :
   exact .of_injective φ fun ℓ ℓ' h ↦ (isRegular_iff_mem_nonZeroDivisors.2 hd).isSMulRegular
     (Subtype.ext (congrArg Subtype.val h : d • (ℓ : L) = d • (ℓ' : L)))
 
-/-- A weakly regular pair on `A` is weakly regular on the reflexive hull of `S`, as it is on any
-dual module. -/
+/-- A weakly regular pair on {lean}`A` is weakly regular on the reflexive hull of {lean}`S`, as it
+is on any dual module. -/
 theorem isWeaklyRegular {x y : A} (h : IsWeaklyRegular A [x, y]) :
     IsWeaklyRegular (reflexiveHull A K S L) [x, y] := by
   obtain ⟨hx, hy⟩ := (isWeaklyRegular_cons_iff A x [y]).1 h

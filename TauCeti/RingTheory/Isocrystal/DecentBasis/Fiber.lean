@@ -9,54 +9,64 @@ public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 public import TauCeti.LinearAlgebra.Basis.RangeSpan
 public import TauCeti.RingTheory.Isocrystal.DecentBasis
 public import TauCeti.RingTheory.Isocrystal.StandardBlock
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The decent fibre of a semilinear map
 
-Let `L` be a field with a ring endomorphism `σ`, let `π ∈ L`, and let `Φ : N →ₛₗ[σ] N` be a
-`σ`-semilinear map of `L`-vector spaces. Let `K` be a commutative ring with an algebra map to `L`
-and a compatible action on `N`. For `r : ℕ`, the *decent fibre* `Φ.decentFiber K π r` is the
-`K`-span of the vectors `x` with `Φ ^ r x = π ^ c • x` for some integer `c`.
+Let $`L` be a field with a ring endomorphism $`\sigma`, let $`\pi \in L`, and let $`\Phi : N \to N`
+be a $`\sigma`-semilinear map of $`L`-vector spaces. Let $`K` be a commutative ring with an algebra
+map to $`L` and a compatible action on $`N`. For $`r : \mathbb{N}`, the _decent fibre_
+$`\operatorname{decentFiber}_K(\Phi, \pi, r)` is the $`K`-span of the vectors $`x` with
+$`\Phi^r x = \pi^c \cdot x` for some integer $`c`.
 
-In the motivating case `L` is the completion of the maximal unramified extension of `ℚ_p`,
-`σ` is its arithmetic Frobenius, `π = p`, and `K = ℚ_{p^r}` is the unramified extension of degree
-`r`, the subfield of `L` fixed by `σ ^ r`. For an isocrystal `N` whose slopes have denominators
-dividing `r`, a vector with `Φ ^ r x = p ^ c • x` lies in the part of `N` of slope `c / r`, and
-the decent fibre is the `ℚ_{p^r}`-vector space `ω_r(N) = ⊕_λ {x ∈ N_λ | Φ ^ r x = p ^ (r λ) • x}`
-of Chen. Chen's invariant-line criterion describes the crystalline monodromy group of an
-admissible pair `(b, μ)` with `b` decent as the common stabilizer of certain lines in the decent
-fibres of the representations of the group.
+In the motivating case $`L` is the completion of the maximal unramified extension of
+$`\mathbb{Q}_p`, $`\sigma` is its arithmetic Frobenius, $`\pi = p`, and $`K = \mathbb{Q}_{p^r}` is
+the unramified extension of degree $`r`, the subfield of $`L` fixed by $`\sigma^r`. For an
+isocrystal $`N` whose slopes have denominators dividing $`r`, a vector with
+$`\Phi^r x = p^c \cdot x` lies in the part of $`N` of slope $`c / r`, and the decent fibre is the
+$`\mathbb{Q}_{p^r}`-vector space
+$`\omega_r(N) = \bigoplus_\lambda \{x \in N_\lambda \mid \Phi^r x = p^{r \lambda} \cdot x\}` of
+Chen. Chen's invariant-line criterion describes the crystalline monodromy group of an admissible
+pair $`(b, \mu)` with $`b` decent as the common stabilizer of certain lines in the decent fibres of
+the representations of the group.
 
-The normalization by `π ^ c` matters: for the rank-one isocrystal `Φ = p σ` no nonzero vector
-satisfies `Φ ^ r x = x`, while the decent fibre is the line `ℚ_{p^r}`.
+The normalization by $`\pi^c` matters: for the rank-one isocrystal $`\Phi = p \sigma` no nonzero
+vector satisfies $`\Phi^r x = x`, while the decent fibre is the line $`\mathbb{Q}_{p^r}`.
 
-The main result is the scalar extension isomorphism for a *decent basis*, an `L`-basis `e` of `N`
-with `Φ ^ r (e i) = π ^ (a i) • e i`. If `σ` preserves a valuation `v` with `v π ≠ 1` and every
-element of `L` fixed by `σ ^ r` comes from `K`, then `e` is a `K`-basis of the decent fibre, so
-`L ⊗[K] Φ.decentFiber K π r → N` is an isomorphism. For `N = V ⊗ L` with Frobenius `ρ(b) σ`
-and `b` decent of period `r`, a basis of `V ⊗ ℚ_{p^r}` of eigenvectors of the Newton cocharacter
-is such a basis, and the result identifies the decent fibre with `V ⊗ ℚ_{p^r}`.
+The main result is the scalar extension isomorphism for a _decent basis_, an $`L`-basis $`e` of $`N`
+with $`\Phi^r(e_i) = \pi^{a_i} \cdot e_i`. If $`\sigma` preserves a valuation $`v` with
+$`v \pi \ne 1` and every element of $`L` fixed by $`\sigma^r` comes from $`K`, then $`e` is a
+$`K`-basis of the decent fibre, so $`L \otimes_K \operatorname{decentFiber}_K(\Phi, \pi, r) \to N`
+is an isomorphism. For $`N = V \otimes L` with Frobenius $`\rho(b) \sigma` and $`b` decent of period
+$`r`, a basis of $`V \otimes \mathbb{Q}_{p^r}` of eigenvectors of the Newton cocharacter is such a
+basis, and the result identifies the decent fibre with $`V \otimes \mathbb{Q}_{p^r}`.
 
 ## Main definitions
 
-* `LinearMap.decentFiber K Φ π r`: the `K`-span of the vectors `x` with `Φ ^ r x = π ^ c • x`.
-* `LinearMap.decentFiberBasis`: for a decent basis `e` of `N`, the `K`-basis of the decent fibre
-  with the same vectors.
+* $`\operatorname{decentFiber}_K(\Phi, \pi, r)`: the $`K`-span of the vectors $`x` with
+  $`\Phi^r x = \pi^c \cdot x`.
+* {forward}`LinearMap.decentFiberBasis`: for a decent basis $`e` of $`N`, the $`K`-basis of the
+  decent fibre with the same vectors.
 
 ## Main results
 
-* `LinearMap.mem_decentFiber_of_iterate_eq`, `LinearMap.decentFiber_le_iff`: introduction and
-  elimination for the decent fibre.
-* `LinearMap.map_decentFiber_le`: a Frobenius-equivariant linear map sends decent fibres into
-  decent fibres.
-* `LinearMap.mapsTo_decentFiber`: if `σ` fixes `π` and preserves the scalars from `K`, the
-  decent fibre is stable under `Φ`.
-* `LinearMap.decentFiber_eq_span_range`: the decent fibre is the `K`-span of a decent basis.
-* `LinearMap.isBaseChange_decentFiber_subtype`: the inclusion of the decent fibre into `N` is a
-  base change from `K` to `L`, that is, `L ⊗[K] Φ.decentFiber K π r ≃ N`.
-* `LinearMap.finrank_decentFiber`: the decent fibre has `K`-dimension `dim_L N`.
-* `TauCeti.finrank_decentFiber_standardBlockFrobenius`: for the standard block `D(s, r)` and a
-  multiple `n` of `r`, the decent fibre of period `n` has dimension `r`.
+* {forward}`LinearMap.mem_decentFiber_of_iterate_eq`, {forward}`LinearMap.decentFiber_le_iff`:
+  introduction and elimination for the decent fibre.
+* {forward}`LinearMap.map_decentFiber_le`: a Frobenius-equivariant linear map sends decent fibres
+  into decent fibres.
+* {forward}`LinearMap.mapsTo_decentFiber`: if $`\sigma` fixes $`\pi` and preserves the scalars from
+  $`K`, the decent fibre is stable under $`\Phi`.
+* {forward}`LinearMap.decentFiber_eq_span_range`: the decent fibre is the $`K`-span of a decent
+  basis.
+* {forward}`LinearMap.isBaseChange_decentFiber_subtype`: the inclusion of the decent fibre into $`N`
+  is a base change from $`K` to $`L`, that is,
+  $`L \otimes_K \operatorname{decentFiber}_K(\Phi, \pi, r) \simeq N`.
+* {forward}`LinearMap.finrank_decentFiber`: the decent fibre has $`K`-dimension $`\dim_L N`.
+* {forward}`TauCeti.finrank_decentFiber_standardBlockFrobenius`: for the standard block $`D(s, r)`
+  and a multiple $`n` of $`r`, the decent fibre of period $`n` has dimension $`r`.
 
 ## References
 
@@ -75,27 +85,28 @@ namespace LinearMap
 variable {L N N' : Type*} [Field L] [AddCommGroup N] [Module L N] [AddCommGroup N'] [Module L N']
   {σ : L →+* L} (K : Type*) [CommRing K] [Module K N]
 
-/-- The **decent fibre** of a `σ`-semilinear map `Φ` with respect to `π` and a period `r`: the
-`K`-span of the vectors `x` with `Φ ^ r x = π ^ c • x` for some integer `c`. When `K` is the
-subfield of `L` fixed by `σ ^ r` and `Φ` is the Frobenius of an isocrystal whose slopes have
-denominators dividing `r`, it is the fibre `ω_r` of Chen. -/
+/-- The *decent fibre* of a {lean}`σ`-semilinear map {lean}`Φ` with respect to {lean}`π` and a
+period {lean}`r`: the {lean}`K`-span of the vectors $`x` with $`\Phi^r x = \pi^c \cdot x` for some
+integer $`c`. When {lean}`K` is the subfield of {lean}`L` fixed by $`\sigma^r` and {lean}`Φ` is the
+Frobenius of an isocrystal whose slopes have denominators dividing {lean}`r`, it is the fibre
+$`\omega_r` of Chen. -/
 def decentFiber (Φ : N →ₛₗ[σ] N) (π : L) (r : ℕ) : Submodule K N :=
   Submodule.span K {x | ∃ c : ℤ, Φ^[r] x = π ^ c • x}
 
 variable {K} {Φ : N →ₛₗ[σ] N} {Φ' : N' →ₛₗ[σ] N'} {π : L} {r : ℕ}
 
-/-- Unfolds `LinearMap.decentFiber`. -/
+/-- Unfolds {name}`LinearMap.decentFiber`. -/
 theorem decentFiber_def :
     Φ.decentFiber K π r = Submodule.span K {x | ∃ c : ℤ, Φ^[r] x = π ^ c • x} :=
   (rfl)
 
-/-- A vector with `Φ ^ r x = π ^ c • x` lies in the decent fibre. -/
+/-- A vector with $`\Phi^r x = \pi^c \cdot x` lies in the decent fibre. -/
 theorem mem_decentFiber_of_iterate_eq {x : N} {c : ℤ} (hx : Φ^[r] x = π ^ c • x) :
     x ∈ Φ.decentFiber K π r :=
   Submodule.subset_span ⟨c, hx⟩
 
-/-- The decent fibre is the smallest `K`-submodule containing every vector `x` with
-`Φ ^ r x = π ^ c • x`. -/
+/-- The decent fibre is the smallest {lean}`K`-submodule containing every vector $`x` with
+$`\Phi^r x = \pi^c \cdot x`. -/
 theorem decentFiber_le_iff {W : Submodule K N} :
     Φ.decentFiber K π r ≤ W ↔ ∀ x (c : ℤ), Φ^[r] x = π ^ c • x → x ∈ W := by
   simp only [decentFiber, Submodule.span_le, Set.subset_def, Set.mem_ofPred_eq,
@@ -103,8 +114,8 @@ theorem decentFiber_le_iff {W : Submodule K N} :
 
 variable [Algebra K L] [IsScalarTower K L N] [Module K N'] [IsScalarTower K L N']
 
-/-- An `L`-linear map intertwining the semilinear maps `Φ` and `Φ'` sends the decent fibre of `Φ`
-into the decent fibre of `Φ'`. -/
+/-- An {lean}`L`-linear map intertwining the semilinear maps {lean}`Φ` and {lean}`Φ'` sends the
+decent fibre of {lean}`Φ` into the decent fibre of {lean}`Φ'`. -/
 theorem map_decentFiber_le (f : N →ₗ[L] N') (hf : ∀ x, f (Φ x) = Φ' (f x)) :
     (Φ.decentFiber K π r).map (f.restrictScalars K) ≤ Φ'.decentFiber K π r := by
   rw [Submodule.map_le_iff_le_comap, decentFiber_le_iff]
@@ -112,9 +123,10 @@ theorem map_decentFiber_le (f : N →ₗ[L] N') (hf : ∀ x, f (Φ x) = Φ' (f x
   refine mem_decentFiber_of_iterate_eq (c := c) ?_
   rw [coe_restrictScalars, ← (Function.Semiconj.iterate_right hf r) x, hx, map_smul]
 
-/-- If `σ` fixes `π` and sends the scalars coming from `K` to scalars coming from `K`, then `Φ`
-maps the decent fibre into itself. For `N = V ⊗ L` with Frobenius `ρ(b) σ` and
-`K = ℚ_{p^r}`, this is the stability of `V ⊗ ℚ_{p^r}` under `ρ(b) σ`. -/
+/-- If {lean}`σ` fixes {lean}`π` and sends the scalars coming from {lean}`K` to scalars coming from
+{lean}`K`, then {lean}`Φ` maps the decent fibre into itself. For $`N = V \otimes L` with Frobenius
+$`\rho(b) \sigma` and $`K = \mathbb{Q}_{p^r}`, this is the stability of
+$`V \otimes \mathbb{Q}_{p^r}` under $`\rho(b) \sigma`. -/
 theorem mapsTo_decentFiber (hσπ : σ π = π)
     (hσK : ∀ k : K, σ (algebraMap K L k) ∈ Set.range (algebraMap K L)) :
     Set.MapsTo Φ (Φ.decentFiber K π r) (Φ.decentFiber K π r) := by
@@ -139,9 +151,9 @@ section DecentBasis
 variable {ι : Type*} [Finite ι] {e : Basis ι L N} {a : ι → ℤ} {Γ₀ : Type*}
   [LinearOrderedCommGroupWithZero Γ₀] {v : Valuation L Γ₀}
 
-/-- If `σ` preserves a valuation `v` with `v π ≠ 1` and every element of `L` fixed by `σ ^ r`
-comes from `K`, then the decent fibre of `Φ` is the `K`-span of any basis `e` with
-`Φ ^ r (e i) = π ^ (a i) • e i`. -/
+/-- If {lean}`σ` preserves a valuation {lean}`v` with {lean}`v π ≠ 1` and every element of {lean}`L`
+fixed by $`\sigma^r` comes from {lean}`K`, then the decent fibre of {lean}`Φ` is the {lean}`K`-span
+of any basis {lean}`e` with $`\Phi^r(e_i) = \pi^{a_i} \cdot e_i`. -/
 theorem decentFiber_eq_span_range (hv : ∀ x, v (σ x) = v x) (hπ : π ≠ 0) (hvπ : v π ≠ 1)
     (hK : ∀ x, σ^[r] x = x → x ∈ Set.range (algebraMap K L))
     (he : ∀ i, Φ^[r] (e i) = π ^ a i • e i) :
@@ -157,10 +169,11 @@ theorem decentFiber_eq_span_range (hv : ∀ x, v (σ x) = v x) (hπ : π ≠ 0) 
     rwa [hx, map_smul, smul_apply, smul_eq_mul, hi, mul_comm (σ^[r] _)] at h
   · exact ⟨0, by rw [map_zero, repr_eq_zero_of_iterate_eq hv hπ hvπ he hx hi]⟩
 
-/-- **Scalar extension of the decent fibre.** If `N` has a basis `e` with
-`Φ ^ r (e i) = π ^ (a i) • e i`, `σ` preserves a valuation `v` with `v π ≠ 1` and every element of
-`L` fixed by `σ ^ r` comes from `K`, then the inclusion of the decent fibre into `N` is a base
-change from `K` to `L`: the natural map `L ⊗[K] Φ.decentFiber K π r → N` is an isomorphism. -/
+/-- *Scalar extension of the decent fibre.* If {lean}`N` has a basis {lean}`e` with
+$`\Phi^r(e_i) = \pi^{a_i} \cdot e_i`, {lean}`σ` preserves a valuation {lean}`v` with {lean}`v π ≠ 1`
+and every element of {lean}`L` fixed by $`\sigma^r` comes from {lean}`K`, then the inclusion of the
+decent fibre into {lean}`N` is a base change from {lean}`K` to {lean}`L`: the natural map
+$`L \otimes_K \operatorname{decentFiber}_K(\Phi, \pi, r) \to N` is an isomorphism. -/
 theorem isBaseChange_decentFiber_subtype (hv : ∀ x, v (σ x) = v x) (hπ : π ≠ 0)
     (hvπ : v π ≠ 1) (hK : ∀ x, σ^[r] x = x → x ∈ Set.range (algebraMap K L))
     (he : ∀ i, Φ^[r] (e i) = π ^ a i • e i) :
@@ -170,9 +183,10 @@ theorem isBaseChange_decentFiber_subtype (hv : ∀ x, v (σ x) = v x) (hπ : π 
 
 variable [FaithfulSMul K L]
 
-/-- For a basis `e` of `N` with `Φ ^ r (e i) = π ^ (a i) • e i`, the `K`-basis of the decent fibre
-with the same vectors, when `σ` preserves a valuation `v` with `v π ≠ 1` and every element of `L`
-fixed by `σ ^ r` comes from `K`. -/
+/-- For a basis {lean}`e` of {lean}`N` with $`\Phi^r(e_i) = \pi^{a_i} \cdot e_i`, the
+{lean}`K`-basis of the decent fibre with the same vectors, when {lean}`σ` preserves a valuation
+{lean}`v` with {lean}`v π ≠ 1` and every element of {lean}`L` fixed by $`\sigma^r` comes from
+{lean}`K`. -/
 noncomputable def decentFiberBasis (hv : ∀ x, v (σ x) = v x) (hπ : π ≠ 0) (hvπ : v π ≠ 1)
     (hK : ∀ x, σ^[r] x = x → x ∈ Set.range (algebraMap K L))
     (he : ∀ i, Φ^[r] (e i) = π ^ a i • e i) : Basis ι K (Φ.decentFiber K π r) :=
@@ -186,9 +200,10 @@ theorem coe_decentFiberBasis (hv : ∀ x, v (σ x) = v x) (hπ : π ≠ 0) (hvπ
     (decentFiberBasis hv hπ hvπ hK he i : N) = e i := by
   simp [decentFiberBasis]
 
-/-- If `N` has a basis `e` with `Φ ^ r (e i) = π ^ (a i) • e i`, `σ` preserves a valuation `v`
-with `v π ≠ 1` and every element of `L` fixed by `σ ^ r` comes from `K`, then the `K`-dimension
-of the decent fibre is the `L`-dimension of `N`. -/
+/-- If {lean}`N` has a basis {lean}`e` with $`\Phi^r(e_i) = \pi^{a_i} \cdot e_i`, {lean}`σ`
+preserves a valuation {lean}`v` with {lean}`v π ≠ 1` and every element of {lean}`L` fixed by
+$`\sigma^r` comes from {lean}`K`, then the {lean}`K`-dimension of the decent fibre is the
+{lean}`L`-dimension of {lean}`N`. -/
 theorem finrank_decentFiber (hv : ∀ x, v (σ x) = v x) (hπ : π ≠ 0) (hvπ : v π ≠ 1)
     (hK : ∀ x, σ^[r] x = x → x ∈ Set.range (algebraMap K L))
     (he : ∀ i, Φ^[r] (e i) = π ^ a i • e i) :
@@ -205,10 +220,11 @@ namespace TauCeti
 variable {L : Type*} [Field L] {σ : L ≃+* L} {π : L} (K : Type*) [CommRing K] [Algebra K L]
   [FaithfulSMul K L] {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀] {v : Valuation L Γ₀}
 
-/-- If `σ` fixes `π` and preserves a valuation `v` with `v π ≠ 1`, and every element of `L` fixed
-by `σ ^ n` comes from `K`, then for every multiple `n` of `r` the decent fibre of period `n` of the
-standard block `D(s, r)` has `K`-dimension `r`. For instance the block `D(1, 2)` of slope `1 / 2`
-has a decent fibre of dimension `2` over `ℚ_{p^2}` at period `2`. -/
+/-- If {lean}`σ` fixes {lean}`π` and preserves a valuation {lean}`v` with {lean}`v π ≠ 1`, and every
+element of {lean}`L` fixed by $`\sigma^n` comes from {lean}`K`, then for every multiple {lean}`n` of
+{lean}`r` the decent fibre of period {lean}`n` of the standard block $`D(s, r)` has
+{lean}`K`-dimension {lean}`r`. For instance the block $`D(1, 2)` of slope $`1 / 2` has a decent
+fibre of dimension $`2` over $`\mathbb{Q}_{p^2}` at period $`2`. -/
 theorem finrank_decentFiber_standardBlockFrobenius (hσπ : σ π = π) (hv : ∀ x, v (σ x) = v x)
     (hπ : π ≠ 0) (hvπ : v π ≠ 1) {n : ℕ} (hK : ∀ x, σ^[n] x = x → x ∈ Set.range (algebraMap K L))
     (s : ℤ) {r : ℕ} (hrn : r ∣ n) :

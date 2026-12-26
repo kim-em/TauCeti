@@ -9,25 +9,32 @@ public import TauCeti.RingTheory.Kaehler.MapSemilinear
 public import TauCeti.RingTheory.LaurentSeries.Puiseux.KaehlerDifferential.Basic
 public import TauCeti.RingTheory.LaurentSeries.Puiseux.Residue
 public import TauCeti.RingTheory.LaurentSeries.Puiseux.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of continuous Puiseux differentials
 
-A continuous coefficient-field algebra endomorphism `ρ` of the Puiseux field acts on continuous
-one-forms by `f dt ↦ ρ(f) d(ρ(t))`. This agrees with the algebraic map
-`KaehlerDifferential.mapSemilinear ρ` on the quotient defining continuous differentials.
+A continuous coefficient-field algebra endomorphism $`\rho` of the Puiseux field acts on continuous
+one-forms by $`f dt \mapsto \rho(f) d(\rho(t))`. This agrees with the algebraic map
+{name}`KaehlerDifferential.mapSemilinear` of $`\rho` on the quotient defining continuous
+differentials.
 Thus pullback commutes with the universal differential, not just with its coordinate expression.
 
 Pullback is continuous and functorial. A bicontinuous algebra automorphism induces a semilinear
 equivalence of one-forms, with inverse the pullback along its inverse. The comparison with forms
 on a ramified level intertwines any compatible Laurent substitution with Puiseux pullback.
-Residues are multiplied by the order of `ρ(t)`, so order-one changes preserve them.
+Residues are multiplied by the order of $`\rho(t)`, so order-one changes preserve them.
 
-In particular, for any continuous `K`-algebra lift of a Laurent-series substitution
-`LaurentSeries.substAlgHom`, pullback intertwines every ramified level `n` with a Laurent
-substitution on one-forms and multiplies residues by `φ.order.toNat`; for a lift of a
-formal-coordinate automorphism `LaurentSeries.substAlgEquiv`, pullback (and `pullbackEquiv` for
-bicontinuous automorphisms) preserves residues.
+In particular, for any continuous $`K`-algebra lift of a Laurent-series substitution
+{name (full := TauCeti.LaurentSeries.substAlgHom)}`LaurentSeries.substAlgHom`, pullback intertwines
+every ramified level $`n` with a Laurent substitution on one-forms and multiplies residues by
+$`\operatorname{order}(\varphi)` (as a natural number); for a lift of a formal-coordinate
+automorphism {name (full := TauCeti.LaurentSeries.substAlgEquiv)}`LaurentSeries.substAlgEquiv`,
+pullback (and
+{forward (full := TauCeti.puiseuxField.ContinuousKaehlerDifferential.pullbackEquiv)}`pullbackEquiv`
+for bicontinuous automorphisms) preserves residues.
 -/
 
 public section
@@ -38,8 +45,8 @@ namespace TauCeti.puiseuxField.ContinuousKaehlerDifferential
 
 variable {K : Type*} [Field K] [CharZero K]
 
-/-- Pullback along a continuous Puiseux endomorphism: `f dt ↦ ρ(f) d(ρ(t))`.
-It is semilinear over `ρ` and agrees with the algebraic Kähler map on the continuous quotient. -/
+/-- Pullback along a continuous Puiseux endomorphism: $`f dt \mapsto \rho(f) d(\rho(t))`. It is
+semilinear over {lean}`ρ` and agrees with the algebraic Kähler map on the continuous quotient. -/
 noncomputable def pullback (ρ : puiseuxField K →A[K] puiseuxField K) :
     ContinuousKaehlerDifferential K →ₛₗ[ρ.toAlgHom.toRingHom]
       ContinuousKaehlerDifferential K where
@@ -51,7 +58,7 @@ noncomputable def pullback (ρ : puiseuxField K →A[K] puiseuxField K) :
     rw [← smul_eq_mul, map_smul]
     simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, ContinuousAlgHom.coe_coe]
 
-/-- In the frame `dt`, pullback includes the Jacobian `d(ρ(t))/dt`. -/
+/-- In the frame $`dt`, pullback includes the Jacobian $`d(\rho(t))/dt`. -/
 @[simp]
 theorem equivPuiseuxField_pullback (ρ : puiseuxField K →A[K] puiseuxField K)
     (ω : ContinuousKaehlerDifferential K) :
@@ -81,7 +88,7 @@ theorem pullback_mk (ρ : puiseuxField K →A[K] puiseuxField K)
     simp only [ContinuousAlgHom.coe_coe]
   simpa only [LinearMap.comp_apply] using LinearMap.congr_fun h ω
 
-/-- Pullback is characterized among semilinear maps by sending `dt` to `d(ρ(t))`. -/
+/-- Pullback is characterized among semilinear maps by sending $`dt` to $`d(\rho(t))`. -/
 theorem eq_pullback_of_apply_D_single_one (ρ : puiseuxField K →A[K] puiseuxField K)
     (ℓ : ContinuousKaehlerDifferential K →ₛₗ[ρ.toAlgHom.toRingHom]
       ContinuousKaehlerDifferential K)
@@ -195,8 +202,8 @@ theorem residue_equivPuiseuxField_pullback_of_order_eq_one
   rw [equivPuiseuxField_pullback]
   exact residue_map_mul_derivation ρ.toAlgHom ρ.continuous h _
 
-/-- On level one (`K⸨X⸩`), pullback along any continuous `K`-algebra lift of
-`LaurentSeries.substAlgHom` agrees with substitution on continuous Laurent one-forms. -/
+/-- On level one ({lean}`K⸨X⸩`), pullback along any continuous {lean}`K`-algebra lift of
+{name}`LaurentSeries.substAlgHom` agrees with substitution on continuous Laurent one-forms. -/
 theorem pullback_levelMap_one_of_apply_algebraMap_substAlgHom
     (ρ : puiseuxField K →A[K] puiseuxField K)
     {φ : K⟦X⟧} (hφ : PowerSeries.constantCoeff φ = 0) (hφ₀ : φ ≠ 0)
@@ -208,9 +215,10 @@ theorem pullback_levelMap_one_of_apply_algebraMap_substAlgHom
   pullback_levelMap_subst ρ 1 1 hφ hφ₀
     (by simpa only [← algebraMap_laurentSeries_apply] using hρ) ω
 
-/-- On every ramified level `n`, pullback along any continuous `K`-algebra lift of
-`LaurentSeries.substAlgHom hφ hφ₀` intertwines `levelMap K n` with substitution on continuous
-Laurent one-forms by a power series `ψ` satisfying `ψ ^ n = φ.expand n`. -/
+/-- On every ramified level {lean}`n`, pullback along any continuous {lean}`K`-algebra lift of
+{lean}`LaurentSeries.substAlgHom hφ hφ₀` intertwines {lean}`levelMap K n` with substitution on
+continuous Laurent one-forms by a power series $`\psi` satisfying
+$`\psi^n = \operatorname{expand}(n, \varphi)`. -/
 theorem exists_pullback_levelMap_of_apply_algebraMap_substAlgHom
     (ρ : puiseuxField K →A[K] puiseuxField K)
     {φ : K⟦X⟧} (hφ : PowerSeries.constantCoeff φ = 0) (hφ₀ : φ ≠ 0)
@@ -226,8 +234,8 @@ theorem exists_pullback_levelMap_of_apply_algebraMap_substAlgHom
     exists_substAlgHom_apply_levelEmbedding (ρ := ρ.toAlgHom) hφ hφ₀ hρ n
   exact ⟨ψ, hψ, hψ₀, hψ_pow, pullback_levelMap_subst ρ n n hψ hψ₀ hψ_level⟩
 
-/-- Pullback along any continuous `K`-algebra lift of `LaurentSeries.substAlgHom hφ hφ₀` multiplies
-the residue of a continuous Puiseux one-form by `φ.order.toNat`. -/
+/-- Pullback along any continuous {lean}`K`-algebra lift of {lean}`LaurentSeries.substAlgHom hφ hφ₀`
+multiplies the residue of a continuous Puiseux one-form by {lean}`φ.order.toNat`. -/
 theorem residue_equivPuiseuxField_pullback_of_apply_algebraMap_substAlgHom
     (ρ : puiseuxField K →A[K] puiseuxField K)
     {φ : K⟦X⟧} (hφ : PowerSeries.constantCoeff φ = 0) (hφ₀ : φ ≠ 0)
@@ -240,8 +248,8 @@ theorem residue_equivPuiseuxField_pullback_of_apply_algebraMap_substAlgHom
     order_single_one_of_apply_algebraMap_substAlgHom (ρ := ρ.toAlgHom.toRingHom) hφ hφ₀ hρ
   rw [residue_equivPuiseuxField_pullback, hord, Rat.cast_natCast]
 
-/-- Pullback along any continuous `K`-algebra lift of a formal-coordinate substitution
-`LaurentSeries.substAlgEquiv φ` preserves the residue of every continuous Puiseux one-form. -/
+/-- Pullback along any continuous {lean}`K`-algebra lift of a formal-coordinate substitution
+{lean}`LaurentSeries.substAlgEquiv φ` preserves the residue of every continuous Puiseux one-form. -/
 theorem residue_equivPuiseuxField_pullback_of_apply_algebraMap_substAlgEquiv
     (ρ : puiseuxField K →A[K] puiseuxField K) (φ : FormalCoordinate K)
     (hρ : ∀ f, ρ (algebraMap K⸨X⸩ (puiseuxField K) f) =
@@ -253,8 +261,8 @@ theorem residue_equivPuiseuxField_pullback_of_apply_algebraMap_substAlgEquiv
       φ.constantCoeff_toPowerSeries φ.toPowerSeries_ne_zero
       (by simpa only [LaurentSeries.coe_substAlgEquiv] using hρ) ω
 
-/-- Pullback along any bicontinuous `K`-algebra automorphism lifting a formal-coordinate
-substitution `LaurentSeries.substAlgEquiv φ` preserves the residue of every continuous Puiseux
+/-- Pullback along any bicontinuous {lean}`K`-algebra automorphism lifting a formal-coordinate
+substitution {lean}`LaurentSeries.substAlgEquiv φ` preserves the residue of every continuous Puiseux
 one-form. -/
 theorem residue_equivPuiseuxField_pullbackEquiv_of_apply_algebraMap_substAlgEquiv
     (ρ : puiseuxField K ≃A[K] puiseuxField K) (φ : FormalCoordinate K)

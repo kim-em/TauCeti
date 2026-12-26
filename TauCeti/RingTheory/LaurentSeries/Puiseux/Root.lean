@@ -14,40 +14,50 @@ import TauCeti.RingTheory.LaurentSeries.Root
 import TauCeti.RingTheory.PowerSeries.Hensel
 import TauCeti.RingTheory.RootsOfUnity.IntegrallyClosed
 import TauCeti.RingTheory.RootsOfUnity.PowFiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roots and level membership in the Puiseux field
 
-This file develops the purely algebraic theory of `d`-th roots in the Puiseux field
-`puiseuxField K`, in arbitrary characteristic:
+This file develops the purely algebraic theory of $`d`-th roots in the Puiseux field
+$`\operatorname{puiseuxField}(K)`, in arbitrary characteristic:
 
-* **Level membership of roots**: over any field `K`, if `y ^ d` lies in the level-`m` subfield of
-  `puiseuxField K`, then `y` lies in the level-`(m * d)` subfield
-  (`mem_range_levelEmbedding_of_pow_mem_range`). Factoring `d` into primes splits this into the
-  characteristic-`p` coefficient formula (`coeff_pow_charP`) and the tame case `(p : K) ≠ 0`, which
-  uses Hensel's lemma and descent of roots of unity (`TauCeti.rootsOfUnityMulEquiv`).
-* **Rootability of the unit group**: `(puiseuxField K)ˣ` is `ℕ`-rootable if and only if `Kˣ` is
-  `ℕ`-rootable (`isRootableBy_units_nat_iff`), with `instIsRootableByUnitsNat` registered when
-  `[IsRootableBy Kˣ ℕ]`.
+* *Level membership of roots*: over any field $`K`, if $`y^d` lies in the level-$`m` subfield of
+  $`\operatorname{puiseuxField}(K)`, then $`y` lies in the level-$`(m \cdot d)` subfield
+  ({forward (full := TauCeti.puiseuxField.mem_range_levelEmbedding_of_pow_mem_range)}`mem_range_levelEmbedding_of_pow_mem_range`).
+  Factoring $`d` into primes splits this into the characteristic-$`p` coefficient formula
+  ({forward (full := TauCeti.puiseuxField.coeff_pow_charP)}`coeff_pow_charP`) and the tame case
+  $`(p : K) \ne 0`, which uses Hensel's lemma and descent of roots of unity
+  ({name}`TauCeti.rootsOfUnityMulEquiv`).
+* *Rootability of the unit group*: $`\operatorname{puiseuxField}(K)^\times` is
+  $`\mathbb{N}`-rootable if and only if $`K^x` is $`\mathbb{N}`-rootable
+  ({forward (full := TauCeti.puiseuxField.isRootableBy_units_nat_iff)}`isRootableBy_units_nat_iff`),
+  with {forward (full := TauCeti.puiseuxField.instIsRootableByUnitsNat)}`instIsRootableByUnitsNat`
+  registered when $`K^\times` is $`\mathbb{N}`-rootable.
 
 ## Main results
 
-* `TauCeti.puiseuxField.instIsRootableByUnitsNat`: `(puiseuxField K)ˣ` is `ℕ`-rootable whenever
-  `Kˣ` is `ℕ`-rootable.
+* {forward}`TauCeti.puiseuxField.instIsRootableByUnitsNat`:
+  {forward_lean (ns := TauCeti.puiseuxField)}`(TauCeti.puiseuxField K)ˣ` is $`\mathbb{N}`-rootable
+  whenever $`K^x` is $`\mathbb{N}`-rootable.
 
-* `TauCeti.puiseuxField.coeff_pow_charP`: in characteristic `p`,
-  `(y ^ p).coeff (p * q) = (y.coeff q) ^ p`.
-* `TauCeti.puiseuxField.mul_mem_support_pow_charP_iff`: in positive characteristic `p`, `p * q`
-  lies in the support of `y ^ p` if and only if `q` lies in the support of `y`.
-* `TauCeti.puiseuxField.mul_mem_range_levelEmbedding_of_pow_eq`: tame rescaling of a `d`-th root
-  back into level `m`.
-* `TauCeti.puiseuxField.mem_range_levelEmbedding_of_pow_mem_range`,
-  `TauCeti.puiseuxField.mem_range_levelEmbedding_of_pow_eq_algebraMap`: if `y ^ d` lies in level
-  `m` (or `K⸨X⸩`), then `y` lies in level `m * d` (or level `d`).
-* `TauCeti.puiseuxField.exists_pow_eq`: over a field `K` with `[IsRootableBy Kˣ ℕ]`, every Puiseux
-  series has a `d`-th root in `puiseuxField K`.
-* `TauCeti.puiseuxField.isRootableBy_units_nat_iff`: `(puiseuxField K)ˣ` is `ℕ`-rootable if and
-  only if `Kˣ` is `ℕ`-rootable.
+* {forward}`TauCeti.puiseuxField.coeff_pow_charP`: in characteristic $`p`,
+  $`\operatorname{coeff}(y^p, p \cdot q) = \operatorname{coeff}(y, q)^p`.
+* {forward}`TauCeti.puiseuxField.mul_mem_support_pow_charP_iff`: in positive characteristic $`p`,
+  $`p \cdot q` lies in the support of $`y^p` if and only if $`q` lies in the support of $`y`.
+* {forward}`TauCeti.puiseuxField.mul_mem_range_levelEmbedding_of_pow_eq`: tame rescaling of a
+  $`d`-th root back into level $`m`.
+* {forward}`TauCeti.puiseuxField.mem_range_levelEmbedding_of_pow_mem_range`,
+  {forward}`TauCeti.puiseuxField.mem_range_levelEmbedding_of_pow_eq_algebraMap`: if $`y^d` lies in
+  level $`m` (or $`K(\!(X)\!)`), then $`y` lies in level $`m \cdot d` (or level $`d`).
+* {forward}`TauCeti.puiseuxField.exists_pow_eq`: over a field $`K` with $`K^\times`
+  {name}`IsRootableBy` $`\mathbb{N}`, every Puiseux series has a $`d`-th root in
+  $`\operatorname{puiseuxField}(K)`.
+* {forward}`TauCeti.puiseuxField.isRootableBy_units_nat_iff`:
+  {forward_lean (ns := TauCeti.puiseuxField)}`(TauCeti.puiseuxField K)ˣ` is
+  $`\mathbb{N}`-rootable if and only if $`K^x` is $`\mathbb{N}`-rootable.
 -/
 
 public section
@@ -63,8 +73,8 @@ private theorem coe_ne_zero {x : puiseuxField K} (hx : x ≠ 0) :
     (x : HahnSeries ℚ K) ≠ 0 :=
   ZeroMemClass.coe_eq_zero.not.mpr hx
 
-/-- In characteristic `p`, raising a Puiseux series `y` to the `p`-th power moves its `q`-th
-coefficient (raised to the `p`-th power) to exponent `p * q`. -/
+/-- In characteristic {lean}`p`, raising a Puiseux series {lean}`y` to the {lean}`p`-th power moves
+its {lean}`q`-th coefficient (raised to the {lean}`p`-th power) to exponent $`p \cdot q`. -/
 theorem coeff_pow_charP (p : ℕ) [CharP K p] (y : puiseuxField K) (q : ℚ) :
     ((y ^ p : puiseuxField K) : HahnSeries ℚ K).coeff ((p : ℚ) * q) =
       ((y : HahnSeries ℚ K).coeff q) ^ p := by
@@ -101,16 +111,16 @@ theorem coeff_pow_charP (p : ℕ) [CharP K p] (y : puiseuxField K) (q : ℚ) :
       rw [_root_.LaurentSeries.coeff_expand_of_not_dvd d g hndvd, map_zero]
     · exact coeff_ramifiedEmbedding_of_not_den_dvd n _ hmq
 
-/-- In positive characteristic `p`, an exponent `p * q` lies in the support of `y ^ p` if and only
-if `q` lies in the support of `y`. -/
+/-- In positive characteristic {lean}`p`, an exponent $`p \cdot q` lies in the support of $`y^p` if
+and only if {lean}`q` lies in the support of {lean}`y`. -/
 theorem mul_mem_support_pow_charP_iff {p : ℕ} [CharP K p] (hp : p ≠ 0)
     (y : puiseuxField K) (q : ℚ) :
     (p : ℚ) * q ∈ ((y ^ p : puiseuxField K) : HahnSeries ℚ K).support ↔
       q ∈ (y : HahnSeries ℚ K).support := by
   rw [mem_support, mem_support, coeff_pow_charP p y q, pow_ne_zero_iff hp]
 
-/-- If `z ^ d` is the level-`m` embedding of a unit power series `u`, then `z` has order `0` and
-the `d`-th power of its constant term is `constantCoeff u`. -/
+/-- If $`z^d` is the level-{lean}`m` embedding of a unit power series {lean}`u`, then {lean}`z` has
+order $`0` and the {lean}`d`-th power of its constant term is $`\operatorname{constantCoeff}(u)`. -/
 private theorem coeff_zero_pow_eq_constantCoeff_of_pow_eq_levelEmbedding {m d : ℕ+}
     {z : puiseuxField K} {u : K⟦X⟧} (hu : IsUnit u)
     (hzd : z ^ (d : ℕ) = levelEmbedding K m (u : K⸨X⸩)) :
@@ -138,8 +148,9 @@ private theorem coeff_zero_pow_eq_constantCoeff_of_pow_eq_levelEmbedding {m d : 
     simp [PowerSeries.coeff_coe]
   rw [← hlhs, IntermediateField.coe_pow, HahnSeries.leadingCoeff_pow, leadingCoeff_eq, hz_ord]
 
-/-- When `(d : K) ≠ 0`, if `y ^ d = levelEmbedding K m f`, then rescaling `y` by
-`levelEmbedding K (m * d) (single (-f.order) 1)` places it in the unramified level `m`. -/
+/-- When $`(d : K) \ne 0`, if $`y^d = \operatorname{levelEmbedding}(K, m, f)`, then rescaling
+{lean}`y` by {lean}`levelEmbedding K (m * d) (HahnSeries.single (-f.order) 1)` places it in the
+unramified level {lean}`m`. -/
 theorem mul_mem_range_levelEmbedding_of_pow_eq {m d : ℕ+} (hd : ((d : ℕ) : K) ≠ 0)
     {y : puiseuxField K} {f : K⸨X⸩} (hf : y ^ (d : ℕ) = levelEmbedding K m f) :
     levelEmbedding K (m * d) (HahnSeries.single (-f.order) 1) * y ∈
@@ -172,8 +183,8 @@ theorem mul_mem_range_levelEmbedding_of_pow_eq {m d : ℕ+} (hd : ((d : ℕ) : K
   rw [map_mul, AlgHom.commutes, TauCeti.algebraMap_rootsOfUnityMulEquiv_symm_apply,
     ← rootsOfUnity.smul_eq_mul, hζ]
 
-/-- **Level membership of roots**: over any field `K`, if `y ^ d` lies in the level-`m` subfield
-of `puiseuxField K`, then `y` lies in the level-`(m * d)` subfield. -/
+/-- *Level membership of roots*: over any field {lean}`K`, if $`y^d` lies in the level-{lean}`m`
+subfield of {lean}`puiseuxField K`, then {lean}`y` lies in the level-$`(m \cdot d)` subfield. -/
 theorem mem_range_levelEmbedding_of_pow_mem_range {m d : ℕ+} {y : puiseuxField K}
     (hy : y ^ (d : ℕ) ∈ (levelEmbedding K m).range) :
     y ∈ (levelEmbedding K (m * d)).range := by
@@ -217,7 +228,7 @@ theorem mem_range_levelEmbedding_of_pow_mem_range {m d : ℕ+} {y : puiseuxField
           rw [← map_inv₀ (levelEmbedding K (m * k * p)), HahnSeries.inv_single, inv_one, neg_neg]
       rwa [mul_assoc, hdk] at hy_mem
 
-/-- If `y ^ d` lies in `K⸨X⸩` (level one), then `y` lies in level `d`. -/
+/-- If $`y^d` lies in {lean}`K⸨X⸩` (level one), then {lean}`y` lies in level {lean}`d`. -/
 theorem mem_range_levelEmbedding_of_pow_eq_algebraMap {d : ℕ+} {y : puiseuxField K} {f : K⸨X⸩}
     (hy : y ^ (d : ℕ) = algebraMap K⸨X⸩ (puiseuxField K) f) :
     y ∈ (levelEmbedding K d).range := by
@@ -225,8 +236,8 @@ theorem mem_range_levelEmbedding_of_pow_eq_algebraMap {d : ℕ+} {y : puiseuxFie
     (AlgHom.mem_range _).mpr ⟨f, (algebraMap_laurentSeries_apply f).symm.trans hy.symm⟩
   simpa using mem_range_levelEmbedding_of_pow_mem_range h1
 
-/-- Over a field `K` with `ℕ`-rootable unit group, every Puiseux series has a `d`-th root in
-`puiseuxField K`, in arbitrary characteristic. -/
+/-- Over a field {lean}`K` with $`\mathbb{N}`-rootable unit group, every Puiseux series has a
+{lean}`d`-th root in {lean}`puiseuxField K`, in arbitrary characteristic. -/
 theorem exists_pow_eq [IsRootableBy Kˣ ℕ] (d : ℕ+) (x : puiseuxField K) :
     ∃ y : puiseuxField K, y ^ (d : ℕ) = x := by
   obtain ⟨n, hn⟩ := exists_mem_range_levelEmbedding x
@@ -234,7 +245,8 @@ theorem exists_pow_eq [IsRootableBy Kˣ ℕ] (d : ℕ+) (x : puiseuxField K) :
   obtain ⟨g, hg⟩ := exists_pow_eq_expand d f
   exact ⟨levelEmbedding K (n * d) g, by rw [← map_pow, hg, levelEmbedding_expand]⟩
 
-/-- When `Kˣ` is `ℕ`-rootable, the unit group `(puiseuxField K)ˣ` is `ℕ`-rootable. -/
+/-- When $`K^x` is $`\mathbb{N}`-rootable, the unit group {lean}`(puiseuxField K)ˣ` is
+$`\mathbb{N}`-rootable. -/
 instance instIsRootableByUnitsNat [IsRootableBy Kˣ ℕ] :
     IsRootableBy (puiseuxField K)ˣ ℕ :=
   (isRootableBy_iff_pow_surjective _ _).2 fun {n} hn u ↦ by
@@ -244,7 +256,8 @@ instance instIsRootableByUnitsNat [IsRootableBy Kˣ ℕ] :
     have hy0 : y ≠ 0 := fun h0 ↦ u.ne_zero (by rw [← hy', h0, zero_pow hn])
     exact ⟨Units.mk0 y hy0, Units.ext hy'⟩
 
-/-- The unit group `(puiseuxField K)ˣ` is `ℕ`-rootable if and only if `Kˣ` is `ℕ`-rootable. -/
+/-- The unit group {lean}`(puiseuxField K)ˣ` is $`\mathbb{N}`-rootable if and only if $`K^x` is
+$`\mathbb{N}`-rootable. -/
 theorem isRootableBy_units_nat_iff :
     IsRootableBy (puiseuxField K)ˣ ℕ ↔ IsRootableBy Kˣ ℕ := by
   refine ⟨fun _ ↦ (isRootableBy_iff_pow_surjective _ _).2 fun {n} hn u ↦ ?_,

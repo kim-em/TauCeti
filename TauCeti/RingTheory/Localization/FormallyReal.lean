@@ -14,21 +14,24 @@ import Mathlib.Tactic.Ring
 import TauCeti.Algebra.Ring.IsFormallyReal
 import TauCeti.Algebra.Ring.Semireal
 import TauCeti.Algebra.Ring.SumsOfSquares
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localizations of formally real rings
 
 A localization of a formally real commutative ring is formally real: a relation
-`a ^ 2 + ∑ i, qᵢ ^ 2 = 0` in the localization becomes, after multiplication by the square of a
+$`a^2 + \sum_i q_i^2 = 0` in the localization becomes, after multiplication by the square of a
 common denominator, the image of such a relation in the ring, up to one more denominator.
 Conversely a ring is formally real if its total ring of fractions is, so a domain is formally real
 exactly when its fraction field is.
 
 ## Main results
 
-* `IsLocalization.isFormallyReal`: a localization of a formally real ring is formally real.
-* `IsFractionRing.isFormallyReal_iff`: a ring is formally real exactly when its total ring of
-  fractions is.
+* {forward}`IsLocalization.isFormallyReal`: a localization of a formally real ring is formally real.
+* {forward}`IsFractionRing.isFormallyReal_iff`: a ring is formally real exactly when its total ring
+  of fractions is.
 -/
 
 public section

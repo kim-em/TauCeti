@@ -19,117 +19,132 @@ import Mathlib.RingTheory.KrullDimension.Regular
 import TauCeti.Algebra.Algebra.Subalgebra.Lattice
 import TauCeti.RingTheory.Ideal.Height
 import TauCeti.RingTheory.KrullDimension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krull dimension of finitely generated algebras over a field
 
-Let `A` be a nontrivial finitely generated algebra over a field `k`. Noether normalization gives an
-injective finite map `k[X₁, …, Xₛ] → A`, so `A` has Krull dimension `s`. Extending scalars along
-any Noetherian `k`-algebra `K` keeps the map `K[X₁, …, Xₛ] → K ⊗[k] A` injective (every
-`k`-module is flat) and finite, so `K ⊗[k] A` has the dimension of `K[X₁, …, Xₛ]`, namely
-`dim K + s`. The tensor-product theorem handles the subsingleton case separately.
+Let $`A` be a nontrivial finitely generated algebra over a field $`k`. Noether normalization gives
+an injective finite map $`k[X_1, \ldots, X_s] \to A`, so $`A` has Krull dimension $`s`. Extending
+scalars along any Noetherian $`k`-algebra $`K` keeps the map
+$`K[X_1, \ldots, X_s] \to K \otimes_{k} A` injective (every $`k`-module is flat) and finite, so
+$`K \otimes_{k} A` has the dimension of $`K[X_1, \ldots, X_s]`, namely $`\dim K + s`. The
+tensor-product theorem handles the subsingleton case separately.
 
 In particular the Krull dimension of a finitely generated algebra over a field does not change
 under extension of the base field. This is the affine form of the invariance of the dimension of
 a scheme locally of finite type over a field under field extension, which is what makes
 fibrewise dimension bounds on morphisms stable under base change.
 
-For a domain `A`, the same Noether normalization identifies `s` with the transcendence degree of
-`A` over `k`: the variables form a transcendence basis because `A` is integral over them. The
+For a domain $`A`, the same Noether normalization identifies $`s` with the transcendence degree of
+$`A` over $`k`: the variables form a transcendence basis because $`A` is integral over them. The
 transcendence degree only sees the fraction field, so an algebraic extension of finitely generated
-domains, such as a localization `A[1/f]` with `f ≠ 0`, does not change the Krull dimension.
+domains, such as a localization $`A[1/f]` with $`f \ne 0`, does not change the Krull dimension.
 
-For an arbitrary finitely generated algebra `A`, the Krull dimension is the largest number of
-elements of `A` algebraically independent over `k`. Such a family stays algebraically independent
-modulo a prime `Q` meeting the polynomial subalgebra it generates in `0`, and `dim (A ⧸ Q)` is a
-transcendence degree. Conversely, a chain of primes of length `n` starts at a prime `Q` with
-`n ≤ dim (A ⧸ Q)`, and a transcendence basis of the domain `A ⧸ Q` can be chosen among the images
-of any generators of `A`. This direction needs no finite generation, because the Krull dimension of
-any algebra over `k` is at most its transcendence degree: one element from each step of a chain of
-primes of length `n` gives `n` algebraically independent elements, since the chain contracts to a
-strict chain in the finitely generated subalgebra they generate.
+For an arbitrary finitely generated algebra $`A`, the Krull dimension is the largest number of
+elements of $`A` algebraically independent over $`k`. Such a family stays algebraically independent
+modulo a prime $`Q` meeting the polynomial subalgebra it generates in $`0`, and $`\dim (A / Q)` is a
+transcendence degree. Conversely, a chain of primes of length $`n` starts at a prime $`Q` with
+$`n \le \dim (A / Q)`, and a transcendence basis of the domain $`A / Q` can be chosen among the
+images of any generators of $`A`. This direction needs no finite generation, because the Krull
+dimension of any algebra over $`k` is at most its transcendence degree: one element from each step
+of a chain of primes of length $`n` gives $`n` algebraically independent elements, since the chain
+contracts to a strict chain in the finitely generated subalgebra they generate.
 
-Every maximal ideal of the polynomial ring `k[X₁, …, Xₛ]` has height `s`, by induction on `s`: a
-maximal ideal of `R[X]`, for `R` a Jacobson ring, contracts to a maximal ideal of `R`, and its
-height is one more than the height of that contraction.
+Every maximal ideal of the polynomial ring $`k[X_1, \ldots, X_s]` has height $`s`, by induction on
+$`s`: a maximal ideal of $`R[X]`, for $`R` a Jacobson ring, contracts to a maximal ideal of $`R`,
+and its height is one more than the height of that contraction.
 
-Geometrically, a nonempty open part of an irreducible closed subset of `Spec A` has the dimension
-of the whole closed subset; this is what makes pure-dimensionality of schemes locally of finite
-type over a field a local property.
+Geometrically, a nonempty open part of an irreducible closed subset of $`\operatorname{Spec} A` has
+the dimension of the whole closed subset; this is what makes pure-dimensionality of schemes locally
+of finite type over a field a local property.
 
-The dimension formula `ht p + dim (A ⧸ p) = dim A` holds for every prime `p` of a finitely
-generated algebra `A` with irreducible spectrum over `k`. The inequality `≤` holds in every ring.
-For a domain `A`, the reverse inequality follows by induction on `dim A`. A nonzero prime `p`
-contains a prime `P` of height one, minimal over a nonzero principal ideal. Over a Noether
-normalization `k[X₁, …, Xₛ] ⊆ A` the prime `P` contracts to a height-one prime of the factorial
-ring `k[X₁, …, Xₛ]`, which is principal, so `dim (A ⧸ P) = dim A - 1`; and the image of `p` in
-`A ⧸ P` has height at most `ht p - 1`. The general case follows by quotienting by the
-nilradical, which preserves dimension and prime heights. The dimension of `A ⧸ p` is the
-transcendence degree of the residue field `κ(p)`. For a maximal ideal `m` the quotient `A ⧸ m` is
-a field, so `ht m = dim A`: geometrically, all closed points of an irreducible variety have local
-dimension the dimension of the variety.
+The dimension formula $`ht p + \dim (A / p) = \dim A` holds for every prime $`p` of a finitely
+generated algebra $`A` with irreducible spectrum over $`k`. The inequality $`\le` holds in every
+ring. For a domain $`A`, the reverse inequality follows by induction on $`\dim A`. A nonzero prime
+$`p` contains a prime $`P` of height one, minimal over a nonzero principal ideal. Over a Noether
+normalization $`k[X_1, \ldots, X_s] \subseteq A` the prime $`P` contracts to a height-one prime of
+the factorial ring $`k[X_1, \ldots, X_s]`, which is principal, so $`\dim (A / P) = \dim A - 1`; and
+the image of $`p` in $`A / P` has height at most $`\operatorname{ht}(p) - 1`. The general case
+follows by quotienting by the nilradical, which preserves dimension and prime heights. The dimension
+of $`A / p` is the transcendence degree of the residue field $`\kappa(p)`. For a maximal ideal $`m`
+the quotient $`A / m` is a field, so $`\operatorname{ht}(m) = \dim A`: geometrically, all closed
+points of an irreducible variety have local dimension the dimension of the variety.
 
-Consequently the local Krull dimension of `Spec A` at `p`, for any finitely generated `A`, is
-`ht p + dim (A ⧸ p) = dim A_p + trdeg_k κ(p)`. Small open neighbourhoods of `p` meet only the
-irreducible components `V(q)` through `p`, and each of these satisfies the dimension formula in
-`A ⧸ q`; the height of `p` is attained on one of them.
+Consequently the local Krull dimension of $`\operatorname{Spec} A` at $`p`, for any finitely
+generated $`A`, is
+$`\operatorname{ht}(p) + \dim (A / p) = \dim A_p + \operatorname{trdeg}_k \kappa(p)`. Small open
+neighbourhoods of $`p` meet only the irreducible components $`V(q)` through $`p`, and each of these
+satisfies the dimension formula in $`A / q`; the height of $`p` is attained on one of them.
 
 ## Main results
 
-* `TauCeti.ringKrullDim_eq_of_injective_of_isIntegral_mvPolynomial`: an injective integral map
-  `k[X₁, …, Xₛ] → A` forces `dim A = s`, the number of variables.
-* `RingHom.injective_of_surjective_of_natCard_le_ringKrullDim_mvPolynomial`: a surjection
-  `k[X₁, …, Xₛ] → A` with `s ≤ dim A` is injective.
-* `TauCeti.finiteRingKrullDim_of_finiteType` and `TauCeti.ringKrullDim_lt_top_of_finiteType`: a
-  nontrivial finitely generated algebra over a field has finite Krull dimension, and every finitely
-  generated algebra over a field has Krull dimension strictly below `⊤`.
-* `TauCeti.ringKrullDim_tensorProduct_of_isNoetherianRing_of_finiteType`:
-  `dim (K ⊗[k] A) = dim K + dim A` for a Noetherian `k`-algebra `K`.
-* `TauCeti.ringKrullDim_tensorProduct_field_of_finiteType`: `dim (K ⊗[k] A) = dim A` for a field
-  extension `K / k`.
-* `TauCeti.ringKrullDim_eq_toNat_trdeg`: a finitely generated domain over `k` has Krull dimension
-  its transcendence degree over `k`.
-* `TauCeti.ringKrullDim_eq_toNat_trdeg_of_isFractionRing`: a finitely generated domain over `k` has
-  Krull dimension the transcendence degree of its fraction field.
-* `TauCeti.ringKrullDim_le_toENat_trdeg`: every algebra over `k`, finitely generated or not, has
-  Krull dimension at most its transcendence degree over `k`.
-* `AlgebraicIndependent.natCard_le_ringKrullDim` and
-  `TauCeti.exists_algebraicIndependent_of_le_ringKrullDim`: a finitely generated algebra over `k`
-  has Krull dimension at least `n` if and only if it contains `n` elements algebraically
-  independent over `k`. The second direction holds for every algebra over `k`, and the elements
+* {forward}`TauCeti.ringKrullDim_eq_of_injective_of_isIntegral_mvPolynomial`: an injective integral
+  map $`k[X_1, \ldots, X_s] \to A` forces $`\dim A = s`, the number of variables.
+* {forward}`RingHom.injective_of_surjective_of_natCard_le_ringKrullDim_mvPolynomial`: a surjection
+  $`k[X_1, \ldots, X_s] \to A` with $`s \le \dim A` is injective.
+* {forward}`TauCeti.finiteRingKrullDim_of_finiteType` and
+  {forward}`TauCeti.ringKrullDim_lt_top_of_finiteType`: a nontrivial finitely generated algebra over
+  a field has finite Krull dimension, and every finitely generated algebra over a field has Krull
+  dimension strictly below {lean}`(⊤ : WithBot ℕ∞)`.
+* {forward}`TauCeti.ringKrullDim_tensorProduct_of_isNoetherianRing_of_finiteType`:
+  $`\dim (K \otimes_{k} A) = \dim K + \dim A` for a Noetherian $`k`-algebra $`K`.
+* {forward}`TauCeti.ringKrullDim_tensorProduct_field_of_finiteType`:
+  $`\dim (K \otimes_{k} A) = \dim A` for a field extension $`K / k`.
+* {forward}`TauCeti.ringKrullDim_eq_toNat_trdeg`: a finitely generated domain over $`k` has Krull
+  dimension its transcendence degree over $`k`.
+* {forward}`TauCeti.ringKrullDim_eq_toNat_trdeg_of_isFractionRing`: a finitely generated domain over
+  $`k` has Krull dimension the transcendence degree of its fraction field.
+* {forward}`TauCeti.ringKrullDim_le_toENat_trdeg`: every algebra over $`k`, finitely generated or
+  not, has Krull dimension at most its transcendence degree over $`k`.
+* {forward}`AlgebraicIndependent.natCard_le_ringKrullDim` and
+  {forward}`TauCeti.exists_algebraicIndependent_of_le_ringKrullDim`: a finitely generated algebra
+  over $`k` has Krull dimension at least $`n` if and only if it contains $`n` elements algebraically
+  independent over $`k`. The second direction holds for every algebra over $`k`, and the elements
   can be taken among any given generators.
-* `TauCeti.ringKrullDim_eq_of_isAlgebraic`: an algebraic extension of finitely generated domains
-  over `k` preserves the Krull dimension; `TauCeti.ringKrullDim_localization_away` is the case of
-  `A[1/f]` with `f ≠ 0`.
-* `MvPolynomial.height_eq_natCard_of_isMaximal`: every maximal ideal of `k[Xᵢ | i ∈ ι]`, for `ι`
-  finite, has height the number of variables.
-* `Ideal.height_eq_height_under_of_isIntegral_of_finiteType`: an integral faithful extension of
-  domains preserves ideal heights when the base is a finitely generated algebra over a field.
-* `TauCeti.topologicalKrullDim_inter_eq_of_finiteType`: in `Spec A`, a nonempty open part of an
-  irreducible closed subset has the dimension of that subset.
-* `Ideal.height_add_ringKrullDim_quotient_of_finiteType`: the dimension formula
-  `ht p + dim (A ⧸ p) = dim A` for a finitely generated algebra `A` with irreducible spectrum.
-* `TauCeti.height_eq_ringKrullDim_of_isMaximal`: every maximal ideal of a finitely generated
-  algebra `A` with irreducible spectrum over `k` has height `dim A`.
-* `Ideal.ringKrullDim_quotient_eq_toNat_trdeg_residueField`: `dim (A ⧸ p) = trdeg_k κ(p)`.
-* `PrimeSpectrum.topologicalKrullDimAt_eq_height_add_ringKrullDim_quotient`,
-  `PrimeSpectrum.topologicalKrullDimAt_eq_ringKrullDim_localization_add_toNat_trdeg_residueField`:
-  the local Krull dimension of `Spec A` at `p` is `ht p + dim (A ⧸ p) = dim A_p + trdeg_k κ(p)`.
+* {forward}`TauCeti.ringKrullDim_eq_of_isAlgebraic`: an algebraic extension of finitely generated
+  domains over $`k` preserves the Krull dimension; {forward}`TauCeti.ringKrullDim_localization_away`
+  is the case of $`A[1/f]` with $`f \ne 0`.
+* {forward}`MvPolynomial.height_eq_natCard_of_isMaximal`: every maximal ideal of
+  $`k[X_i | i \in \iota]`, for $`\iota` finite, has height the number of variables.
+* {forward}`Ideal.height_eq_height_under_of_isIntegral_of_finiteType`: an integral faithful
+  extension of domains preserves ideal heights when the base is a finitely generated algebra over a
+  field.
+* {forward}`TauCeti.topologicalKrullDim_inter_eq_of_finiteType`: in $`\operatorname{Spec} A`, a
+  nonempty open part of an irreducible closed subset has the dimension of that subset.
+* {forward}`Ideal.height_add_ringKrullDim_quotient_of_finiteType`: the dimension formula
+  $`ht p + \dim (A / p) = \dim A` for a finitely generated algebra $`A` with irreducible spectrum.
+* {forward}`TauCeti.height_eq_ringKrullDim_of_isMaximal`: every maximal ideal of a finitely
+  generated algebra $`A` with irreducible spectrum over $`k` has height $`\dim A`.
+* {forward}`Ideal.ringKrullDim_quotient_eq_toNat_trdeg_residueField`:
+  $`\dim (A / p) = \operatorname{trdeg}_k \kappa(p)`.
+* {forward}`PrimeSpectrum.topologicalKrullDimAt_eq_height_add_ringKrullDim_quotient`,
+  {forward}`PrimeSpectrum.topologicalKrullDimAt_eq_ringKrullDim_localization_add_toNat_trdeg_residueField`:
+  the local Krull dimension of $`\operatorname{Spec} A` at $`p` is
+  $`\operatorname{ht}(p) + \dim (A / p) = \dim A_p + \operatorname{trdeg}_k \kappa(p)`.
 
 ## References
 
 * [Stacks Project, Tag 00OW](https://stacks.math.columbia.edu/tag/00OW) (Noether normalization)
 * [Stacks Project, Tag 00P0](https://stacks.math.columbia.edu/tag/00P0) (dimension and
   transcendence degree)
-* R. Hartshorne, *Algebraic Geometry* (1977), Chapter I, Theorem 1.8A (heights of
+* R. Hartshorne, _Algebraic Geometry_ (1977), Chapter I, Theorem 1.8A (heights of
   primes in finitely generated domains over a field, and the dimension formula)
 * [Stacks Project, Tag 00P1](https://stacks.math.columbia.edu/tag/00P1) (local dimension of
-  `Spec A` for `A` of finite type over a field: `dim_x X = dim A_p + trdeg_k κ(p)`)
+  $`\operatorname{Spec} A` for $`A` of finite type over a field:
+  $`\dim_x X = \dim A_p + \operatorname{trdeg}_k \kappa(p)`)
 * The height theorem for integral extensions generalises, from finite to integral extensions,
-  `Pcf.height_under_eq_of_finite_of_finiteType` in `lean/Pcf/Bounding/Divisors.lean`, ported from
-  T. Dupuy, T. Tucker and Z. Wang,
+  [Pcf.height\_under\_eq\_of\_finite\_of\_finiteType][Divisors-328] in
+  [lean/Pcf/Bounding/Divisors.lean][Divisors],
+  ported from T. Dupuy, T. Tucker and Z. Wang,
   [pcfawd-formalization](https://github.com/tdupu/pcfawd-formalization), commit
-  `9a20b3f351446d64e6015d704198bc71c7002008` (Apache-2.0).
+  [9a20b3f351446d64e6015d704198bc71c7002008][pcfawdformalization-9a20b3f] (Apache-2.0).
+
+[Divisors]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Bounding/Divisors.lean
+[Divisors-328]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Bounding/Divisors.lean#L328
+[pcfawdformalization-9a20b3f]: https://github.com/tdupu/pcfawd-formalization/tree/9a20b3f351446d64e6015d704198bc71c7002008
 -/
 
 public section
@@ -141,8 +156,8 @@ open Topology PrimeSpectrum
 
 variable {k : Type*} [Field k]
 
-/-- If a ring `A` is integral over a polynomial ring `k[Xᵢ | i ∈ ι]` in finitely many variables
-embedded in it, then `A` has Krull dimension the number of variables. -/
+/-- If a ring {lean}`A` is integral over a polynomial ring $`k[X_i | i \in \iota]` in finitely many
+variables embedded in it, then {lean}`A` has Krull dimension the number of variables. -/
 theorem ringKrullDim_eq_of_injective_of_isIntegral_mvPolynomial {ι A : Type*} [Finite ι]
     [CommRing A] (g : MvPolynomial ι k →+* A) (hinj : Function.Injective g)
     (hint : g.IsIntegral) : ringKrullDim A = Nat.card ι := by
@@ -152,8 +167,8 @@ theorem ringKrullDim_eq_of_injective_of_isIntegral_mvPolynomial {ι A : Type*} [
     MvPolynomial.ringKrullDim_of_isNoetherianRing_of_finite, ringKrullDim_eq_zero_of_field,
     zero_add]
 
-/-- A surjection from a polynomial ring `k[Xᵢ | i ∈ ι]` in finitely many variables onto a ring
-whose Krull dimension is at least the number of variables is injective. -/
+/-- A surjection from a polynomial ring $`k[X_i | i \in \iota]` in finitely many variables onto a
+ring whose Krull dimension is at least the number of variables is injective. -/
 theorem _root_.RingHom.injective_of_surjective_of_natCard_le_ringKrullDim_mvPolynomial
     {ι A : Type*} [Finite ι] [CommRing A] (g : MvPolynomial ι k →+* A)
     (hsurj : Function.Surjective g) (hdim : Nat.card ι ≤ ringKrullDim A) :
@@ -175,8 +190,9 @@ theorem finiteRingKrullDim_of_finiteType (A : Type*) [CommRing A] [Nontrivial A]
     (ringKrullDim_eq_of_injective_of_isIntegral_mvPolynomial g.toRingHom hinj hint)
 
 variable (k) in
-/-- Every finitely generated algebra over a field has Krull dimension strictly below `⊤` (including
-the zero ring, whose Krull dimension is `⊥`). -/
+/-- Every finitely generated algebra over a field has Krull dimension strictly below
+{lean}`(⊤ : WithBot ℕ∞)` (including the zero ring, whose Krull dimension is
+{lean}`(⊥ : WithBot ℕ∞)`). -/
 theorem ringKrullDim_lt_top_of_finiteType (A : Type*) [CommRing A] [Algebra k A]
     [Algebra.FiniteType k A] : ringKrullDim A < ⊤ := by
   rcases subsingleton_or_nontrivial A with hA | hA
@@ -214,8 +230,9 @@ theorem _root_.Ideal.height_eq_height_under_of_isIntegral_of_finiteType {R S : T
     _ = (prime.under R).height :=
       (Ideal.height_eq_height_under_of_isIntegral_of_hasGoingDown (prime.under R)).symm
 
-/-- The Krull dimension of `K ⊗[k] A`, for a Noetherian `k`-algebra `K` and a finitely generated
-`k`-algebra `A`, is the sum of the Krull dimensions of `K` and `A`. -/
+/-- The Krull dimension of $`K \otimes_{k} A`, for a Noetherian {lean}`k`-algebra {lean}`K` and a
+finitely generated {lean}`k`-algebra {lean}`A`, is the sum of the Krull dimensions of {lean}`K` and
+{lean}`A`. -/
 @[simp]
 theorem ringKrullDim_tensorProduct_of_isNoetherianRing_of_finiteType (K A : Type*) [CommRing K]
     [IsNoetherianRing K] [Algebra k K] [CommRing A] [Algebra k A] [Algebra.FiniteType k A] :
@@ -246,9 +263,9 @@ theorem ringKrullDim_tensorProduct_field_of_finiteType (K A : Type*) [Field K] [
   rw [ringKrullDim_tensorProduct_of_isNoetherianRing_of_finiteType, ringKrullDim_eq_zero_of_field,
     zero_add]
 
-/-- Let `B` be an `A`-algebra and `p` a prime ideal of `A`, such that the fibre of `B` over `p` is
-finitely generated over the residue field of `p`. This fibre has the same Krull dimension after each
-extension `K` of the residue field. -/
+/-- Let {lean}`B` be an {lean}`A`-algebra and {lean}`p` a prime ideal of {lean}`A`, such that the
+fibre of {lean}`B` over {lean}`p` is finitely generated over the residue field of {lean}`p`. This
+fibre has the same Krull dimension after each extension {lean}`K` of the residue field. -/
 theorem _root_.Ideal.ringKrullDim_tensorProduct_eq_ringKrullDim_fiber {A : Type*} [CommRing A]
     (p : Ideal A) [p.IsPrime] (K B : Type*) [Field K] [Algebra p.ResidueField K] [Algebra A K]
     [IsScalarTower A p.ResidueField K] [CommRing B] [Algebra A B]
@@ -259,8 +276,8 @@ theorem _root_.Ideal.ringKrullDim_tensorProduct_eq_ringKrullDim_fiber {A : Type*
     (Algebra.TensorProduct.cancelBaseChange A p.ResidueField K K B).symm.toRingEquiv
 
 variable (k) in
-/-- A finitely generated domain over a field `k` has Krull dimension its transcendence degree over
-`k`. The transcendence degree is finite by `trdeg_lt_aleph0_of_finiteType`. -/
+/-- A finitely generated domain over a field {lean}`k` has Krull dimension its transcendence degree
+over {lean}`k`. The transcendence degree is finite by {name}`trdeg_lt_aleph0_of_finiteType`. -/
 theorem ringKrullDim_eq_toNat_trdeg (A : Type*) [CommRing A] [IsDomain A] [Algebra k A]
     [Algebra.FiniteType k A] : ringKrullDim A = (Algebra.trdeg k A).toNat := by
   -- Noether normalization `k[X₁, …, Xₛ] → A` gives `dim A = s`, and the variables form a
@@ -276,8 +293,8 @@ theorem ringKrullDim_eq_toNat_trdeg (A : Type*) [CommRing A] [IsDomain A] [Algeb
   simp
 
 variable (k) in
-/-- A finitely generated domain `A` over a field `k` has Krull dimension the transcendence degree
-over `k` of its fraction field `K`. -/
+/-- A finitely generated domain {lean}`A` over a field {lean}`k` has Krull dimension the
+transcendence degree over {lean}`k` of its fraction field {lean}`K`. -/
 theorem ringKrullDim_eq_toNat_trdeg_of_isFractionRing (A K : Type*) [CommRing A] [Algebra k A]
     [Algebra.FiniteType k A] [Field K] [Algebra A K] [Algebra k K] [IsScalarTower k A K]
     [IsFractionRing A K] : ringKrullDim A = (Algebra.trdeg k K).toNat := by
@@ -288,8 +305,8 @@ theorem ringKrullDim_eq_toNat_trdeg_of_isFractionRing (A K : Type*) [CommRing A]
   rw [ringKrullDim_eq_toNat_trdeg k A, ← Cardinal.toNat_lift, h, Cardinal.toNat_lift]
 
 variable (k) in
-/-- The Krull dimension of any algebra `A` over a field `k`, finitely generated or not, is at most
-the transcendence degree of `A` over `k`. -/
+/-- The Krull dimension of any algebra {lean}`A` over a field {lean}`k`, finitely generated or not,
+is at most the transcendence degree of {lean}`A` over {lean}`k`. -/
 theorem ringKrullDim_le_toENat_trdeg (A : Type*) [CommRing A] [Algebra k A] :
     ringKrullDim A ≤ (Algebra.trdeg k A).toENat := by
   refine iSup_le fun l ↦ ?_
@@ -331,8 +348,9 @@ theorem _root_.AlgebraicIndependent.natCard_le_ringKrullDim {ι A : Type*} [Comm
     _ ≤ ringKrullDim A := ringKrullDim_quotient_le Q
 
 variable (k) in
-/-- If an algebra `A` over a field `k` is generated by a set `s` and has Krull dimension at least
-`n`, then some `n` members of `s` are algebraically independent over `k`. -/
+/-- If an algebra {lean}`A` over a field {lean}`k` is generated by a set {lean}`s` and has Krull
+dimension at least {lean}`n`, then some {lean}`n` members of {lean}`s` are algebraically independent
+over {lean}`k`. -/
 theorem exists_algebraicIndependent_of_le_ringKrullDim {A : Type*} [CommRing A] [Algebra k A]
     {s : Set A} (hs : Algebra.adjoin k s = ⊤) {n : ℕ} (hn : (n : WithBot ℕ∞) ≤ ringKrullDim A) :
     ∃ x : Fin n → A, (∀ i, x i ∈ s) ∧ AlgebraicIndependent k x := by
@@ -363,8 +381,8 @@ theorem exists_algebraicIndependent_of_le_ringKrullDim {A : Type*} [CommRing A] 
   exact ht.1.comp _ e.injective
 
 variable (k) in
-/-- An algebraic extension `B / A` of finitely generated domains over a field `k` does not change
-the Krull dimension: both have the transcendence degree of `B` over `k`. -/
+/-- An algebraic extension $`B / A` of finitely generated domains over a field {lean}`k` does not
+change the Krull dimension: both have the transcendence degree of {lean}`B` over {lean}`k`. -/
 theorem ringKrullDim_eq_of_isAlgebraic (A B : Type*) [CommRing A] [CommRing B] [IsDomain B]
     [Algebra k A] [Algebra k B] [Algebra A B] [IsScalarTower k A B] [FaithfulSMul A B]
     [Algebra.IsAlgebraic A B] [Algebra.FiniteType k A] [Algebra.FiniteType k B] :
@@ -377,7 +395,7 @@ theorem ringKrullDim_eq_of_isAlgebraic (A B : Type*) [CommRing A] [CommRing B] [
 
 variable (k) in
 /-- Inverting a nonzero element of a finitely generated domain over a field does not change its
-Krull dimension: this holds for any localization `B` of `A` away from `f`. -/
+Krull dimension: this holds for any localization {lean}`B` of {lean}`A` away from {lean}`f`. -/
 theorem ringKrullDim_localization_away {A : Type*} [CommRing A] [IsDomain A] [Algebra k A]
     [Algebra.FiniteType k A] {f : A} (hf : f ≠ 0) (B : Type*) [CommRing B] [Algebra A B]
     [IsLocalization.Away f B] : ringKrullDim B = ringKrullDim A := by
@@ -390,8 +408,8 @@ theorem ringKrullDim_localization_away {A : Type*} [CommRing A] [IsDomain A] [Al
   have := IsLocalization.isAlgebraic (Localization.Away f) (Submonoid.powers f)
   exact (ringKrullDim_eq_of_isAlgebraic k A _).symm
 
-/-- Every maximal ideal of the polynomial ring `k[Xᵢ | i ∈ ι]` over a field `k` in finitely many
-variables has height the number of variables. -/
+/-- Every maximal ideal of the polynomial ring $`k[X_i | i \in \iota]` over a field {lean}`k` in
+finitely many variables has height the number of variables. -/
 @[simp]
 theorem _root_.MvPolynomial.height_eq_natCard_of_isMaximal {ι : Type*} [Finite ι]
     (M : Ideal (MvPolynomial ι k)) [M.IsMaximal] : M.height = Nat.card ι := by
@@ -419,8 +437,8 @@ theorem _root_.MvPolynomial.height_eq_natCard_of_isMaximal {ι : Type*} [Finite 
       IH, Finite.card_option, Nat.cast_add, Nat.cast_one]
 
 variable (k) in
-/-- In the spectrum of a finitely generated algebra over a field, a nonempty open part `Z ∩ U` of
-an irreducible closed subset `Z` has the Krull dimension of `Z`. -/
+/-- In the spectrum of a finitely generated algebra over a field, a nonempty open part $`Z \cap U`
+of an irreducible closed subset {lean}`Z` has the Krull dimension of {lean}`Z`. -/
 theorem topologicalKrullDim_inter_eq_of_finiteType {A : Type*} [CommRing A] [Algebra k A]
     [Algebra.FiniteType k A] {Z U : Set (PrimeSpectrum A)} (hZ : IsIrreducible Z)
     (hZc : IsClosed Z) (hU : IsOpen U) (hZU : (Z ∩ U).Nonempty) :
@@ -483,8 +501,8 @@ private theorem ringKrullDim_quotient_add_one_of_height_eq_one {A : Type*} [Comm
     (mem_nonZeroDivisors_of_ne_zero hf0) hMR (hQM hfQ)
 
 variable (k) in
-/-- In a finitely generated domain of Krull dimension `n + 1` over a field, quotienting by a prime
-of height one gives Krull dimension `n`. -/
+/-- In a finitely generated domain of Krull dimension $`n + 1` over a field, quotienting by a prime
+of height one gives Krull dimension {lean}`n`. -/
 private theorem ringKrullDim_quotient_eq_of_height_eq_one {A : Type*} [CommRing A] [IsDomain A]
     [Algebra k A] [Algebra.FiniteType k A] (P : Ideal A) [P.IsPrime] (hP : P.height = 1) {n : ℕ}
     (hn : ringKrullDim A = (n + 1 : ℕ)) : ringKrullDim (A ⧸ P) = n := by
@@ -492,8 +510,8 @@ private theorem ringKrullDim_quotient_eq_of_height_eq_one {A : Type*} [CommRing 
   rwa [hn, Nat.cast_succ, ENat.WithBot.add_one_cancel] at h
 
 variable (k) in
-/-- The dimension formula `ht p + dim (A ⧸ p) = dim A` for a finitely generated domain `A` over a
-field. -/
+/-- The dimension formula $`ht p + \dim (A / p) = \dim A` for a finitely generated domain {lean}`A`
+over a field. -/
 private theorem height_add_ringKrullDim_quotient_of_isDomain {A : Type*} [CommRing A]
     [IsDomain A] [Algebra k A] [Algebra.FiniteType k A] (p : Ideal A) [p.IsPrime] :
     p.height + ringKrullDim (A ⧸ p) = ringKrullDim A := by
@@ -526,8 +544,8 @@ private theorem height_add_ringKrullDim_quotient_of_isDomain {A : Type*} [CommRi
       _ ≤ p.height + ringKrullDim (A ⧸ p) := by gcongr
 
 variable (k) in
-/-- **The dimension formula.** In a finitely generated algebra `A` with irreducible spectrum over a
-field, every prime `p` satisfies `ht p + dim (A ⧸ p) = dim A`. -/
+/-- *The dimension formula.* In a finitely generated algebra {lean}`A` with irreducible spectrum
+over a field, every prime {lean}`p` satisfies $`ht p + \dim (A / p) = \dim A`. -/
 theorem _root_.Ideal.height_add_ringKrullDim_quotient_of_finiteType {A : Type*} [CommRing A]
     [Algebra k A] [Algebra.FiniteType k A] [IrreducibleSpace (PrimeSpectrum A)] (p : Ideal A)
     [p.IsPrime] : p.height + ringKrullDim (A ⧸ p) = ringKrullDim A := by
@@ -551,18 +569,18 @@ theorem height_eq_ringKrullDim_of_isMaximal {A : Type*} [CommRing A] [Algebra k 
     add_zero]
 
 variable (k) in
-/-- For a prime `p` of a finitely generated algebra `A` over a field `k`, the Krull dimension of
-`A ⧸ p` is the transcendence degree over `k` of the residue field `κ(p)`, the fraction field of
-`A ⧸ p`. -/
+/-- For a prime {lean}`p` of a finitely generated algebra {lean}`A` over a field {lean}`k`, the
+Krull dimension of $`A / p` is the transcendence degree over {lean}`k` of the residue field
+$`\kappa(p)`, the fraction field of $`A / p`. -/
 theorem _root_.Ideal.ringKrullDim_quotient_eq_toNat_trdeg_residueField {A : Type*} [CommRing A]
     [Algebra k A] [Algebra.FiniteType k A] (p : Ideal A) [p.IsPrime] :
     ringKrullDim (A ⧸ p) = (Algebra.trdeg k p.ResidueField).toNat :=
   ringKrullDim_eq_toNat_trdeg_of_isFractionRing k (A ⧸ p) p.ResidueField
 
 variable (k) in
-/-- **Local dimension of an affine scheme of finite type over a field.** For a finitely generated
-algebra `A` over a field `k`, the local Krull dimension of `Spec A` at a prime `p` is
-`ht p + dim (A ⧸ p)`. -/
+/-- *Local dimension of an affine scheme of finite type over a field.* For a finitely generated
+algebra {lean}`A` over a field {lean}`k`, the local Krull dimension of $`\operatorname{Spec} A` at a
+prime {lean}`p` is $`ht p + \dim (A / p)`. -/
 theorem _root_.PrimeSpectrum.topologicalKrullDimAt_eq_height_add_ringKrullDim_quotient
     {A : Type*} [CommRing A] [Algebra k A] [Algebra.FiniteType k A] (p : PrimeSpectrum A) :
     topologicalKrullDimAt (PrimeSpectrum A) p =
@@ -610,9 +628,9 @@ open TauCeti Topology
 variable {k : Type*} [Field k]
 
 variable (k) in
-/-- **Local dimension of an affine scheme of finite type over a field, via the stalk.** For a
-finitely generated algebra `A` over a field `k`, the local Krull dimension of `Spec A` at a prime
-`p` is `dim A_p + trdeg_k κ(p)`. -/
+/-- *Local dimension of an affine scheme of finite type over a field, via the stalk.* For a finitely
+generated algebra {lean}`A` over a field {lean}`k`, the local Krull dimension of
+$`\operatorname{Spec} A` at a prime {lean}`p` is $`\dim A_p + \operatorname{trdeg}_k \kappa(p)`. -/
 theorem topologicalKrullDimAt_eq_ringKrullDim_localization_add_toNat_trdeg_residueField
     {A : Type*} [CommRing A] [Algebra k A] [Algebra.FiniteType k A] (p : PrimeSpectrum A) :
     topologicalKrullDimAt (PrimeSpectrum A) p = ringKrullDim (Localization.AtPrime p.asIdeal) +

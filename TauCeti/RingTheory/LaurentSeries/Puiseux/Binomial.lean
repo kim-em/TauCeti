@@ -7,21 +7,24 @@ module
 
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 public import TauCeti.RingTheory.LaurentSeries.Puiseux.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Binomial equations over the Puiseux field
 
-This file computes the roots of the binomials `Y ^ n - a t ^ (n * q)` in the Puiseux field
-`puiseuxField K` whenever `K` contains a primitive `n`-th root of unity: they are the monomials
-`ζ ^ i b t ^ q` with `b ^ n = a`. This covers the roots `ζ ^ i t ^ (1 / n)` of `Y ^ n - t`, whose
-leading order `1 / n` is fractional, and the branches `t ± t ^ (3 / 2)` of `(Y - t) ^ 2 = t ^ 3`,
-which share the initial term `t`.
+This file computes the roots of the binomials $`Y^n - a t^{n \cdot q}` in the Puiseux field
+$`\operatorname{puiseuxField}(K)` whenever $`K` contains a primitive $`n`-th root of unity: they are
+the monomials $`\zeta^i b t^q` with $`b^n = a`. This covers the roots $`\zeta^i t^{1 / n}` of
+$`Y^n - t`, whose leading order $`1 / n` is fractional, and the branches $`t \pm t^{3 / 2}` of
+$`(Y - t)^2 = t^3`, which share the initial term $`t`.
 
 ## Main results
 
-* `TauCeti.puiseuxField.pow_eq_single_iff`: the solutions of `y ^ n = a t ^ (n * q)`.
-* `TauCeti.puiseuxField.pow_eq_single_one_iff`: the solutions of `y ^ n = t`.
-* `TauCeti.puiseuxField.sub_single_sq_eq_single_iff`: the solutions of `(y - t) ^ 2 = t ^ 3`.
+* {forward}`TauCeti.puiseuxField.pow_eq_single_iff`: the solutions of $`y^n = a t^{n \cdot q}`.
+* {forward}`TauCeti.puiseuxField.pow_eq_single_one_iff`: the solutions of $`y^n = t`.
+* {forward}`TauCeti.puiseuxField.sub_single_sq_eq_single_iff`: the solutions of $`(y - t)^2 = t^3`.
 -/
 
 public section
@@ -32,8 +35,9 @@ namespace TauCeti.puiseuxField
 
 variable {K : Type*} [Field K]
 
-/-- If `K` contains a primitive `n`-th root of unity `ζ` and `b ^ n = a`, then the solutions of
-`y ^ n = a t ^ (n * q)` in the Puiseux field are the monomials `ζ ^ i b t ^ q` for `i < n`. -/
+/-- If {lean}`K` contains a primitive {lean}`n`-th root of unity {lean}`ζ` and $`b^n = a`, then the
+solutions of $`y^n = a t^{n \cdot q}` in the Puiseux field are the monomials $`\zeta^i b t^q` for
+$`i < n`. -/
 theorem pow_eq_single_iff {n : ℕ} (hn : 0 < n) {ζ : K} (hζ : IsPrimitiveRoot ζ n) (q : ℚ)
     (b : K) {y : puiseuxField K} :
     y ^ n = single K (n * q) (b ^ n) ↔ ∃ i < n, y = single K q (ζ ^ i * b) := by
@@ -42,16 +46,16 @@ theorem pow_eq_single_iff {n : ℕ} (hn : 0 < n) {ζ : K} (hζ : IsPrimitiveRoot
   rw [← mem_nthRoots hn, hroots, Multiset.mem_map]
   simp only [Multiset.mem_range, ← map_pow, algebraMap_mul_single, eq_comm (a := y)]
 
-/-- If `K` contains a primitive `n`-th root of unity `ζ`, then the roots of `Y ^ n - t` in the
-Puiseux field are the monomials `ζ ^ i t ^ (1 / n)` for `i < n`. -/
+/-- If {lean}`K` contains a primitive {lean}`n`-th root of unity {lean}`ζ`, then the roots of
+$`Y^n - t` in the Puiseux field are the monomials $`\zeta^i t^{1 / n}` for $`i < n`. -/
 theorem pow_eq_single_one_iff {n : ℕ} (hn : 0 < n) {ζ : K} (hζ : IsPrimitiveRoot ζ n)
     {y : puiseuxField K} :
     y ^ n = single K 1 1 ↔ ∃ i < n, y = single K (1 / n) (ζ ^ i) := by
   have hn' : (n : ℚ) ≠ 0 := Nat.cast_ne_zero.2 hn.ne'
   simpa [mul_inv_cancel₀ hn'] using pow_eq_single_iff hn hζ (1 / n) 1 (y := y)
 
-/-- The solutions of `(Y - t) ^ 2 = t ^ 3` in the Puiseux field are the branches
-`t ± t ^ (3 / 2)`, which share the initial term `t`. -/
+/-- The solutions of $`(Y - t)^2 = t^3` in the Puiseux field are the branches
+$`t \pm t^{3 / 2}`, which share the initial term $`t`. -/
 theorem sub_single_sq_eq_single_iff {y : puiseuxField K} :
     (y - single K 1 1) ^ 2 = single K 3 1 ↔
       y = single K 1 1 + single K (3 / 2) 1 ∨ y = single K 1 1 - single K (3 / 2) 1 := by

@@ -10,50 +10,59 @@ public import TauCeti.RingTheory.Isocrystal.DecentBasis.Fiber
 import TauCeti.InformationTheory.Coding.InformationSet
 import TauCeti.LinearAlgebra.LinearIndependent.Extend
 import TauCeti.LinearAlgebra.LinearMap.Semiconj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decent bases of stable subspaces and quotients
 
-Let `L` be a field with a ring endomorphism `σ`, let `Φ : N →ₛₗ[σ] N` be a `σ`-semilinear map
-and let `e` be a finite *decent basis* of `N`: `Φ ^ r (e i) = π ^ (a i) • e i` for integers
-`a i` and some `π ∈ L`. This file shows that every subspace `W` of `N` stable under `Φ ^ r`
-again has a decent basis with exponents among the `a i`, and that so does the quotient `N ⧸ W`
-when `W` is stable under `Φ`.
+Let $`L` be a field with a ring endomorphism $`\sigma`, let $`\Phi \colon N \to N` be a
+$`\sigma`-semilinear map and let $`e` be a finite _decent basis_ of $`N`:
+$`\Phi^r(e(i)) = \pi^{a(i)} \cdot e(i)` for integers $`a(i)` and some $`\pi \in L`. This file shows
+that every subspace $`W` of $`N` stable under $`\Phi^r` again has a decent basis with exponents
+among the $`a(i)`, and that so does the quotient $`N / W` when $`W` is stable under $`\Phi`.
 
-For the subspace, choose a set `s` of coordinates on which restriction is a linear isomorphism
-`W ≃ (s → L)` (an information set of `W`), and let `b j` be the vector of `W` whose
-`s`-coordinates are those of the `j`-th standard basis vector. In coordinates, `Φ ^ r` applies
-`σ ^ r` and multiplies the `i`-th coordinate by `π ^ (a i)`. Since `σ ^ r` fixes `0` and `1`, the
-vectors `Φ ^ r (b j)` and `π ^ (a j) • b j` of `W` have the same `s`-coordinates, so they are
-equal. No valuation is needed for this step. For the quotient, the images of some of the `e i`
-form a basis, and `Φ ^ r` acts on each of them by `π ^ (a i)`. For a `Φ`-stable `W`, the
-restriction `Φ.restrict hW` and the induced map `W.mapQ W Φ hW` are the Frobenii of the
-sub-isocrystal `TauCeti.FiniteIsocrystal.sub` and the quotient isocrystal
-`TauCeti.FiniteIsocrystal.quotient`.
+For the subspace, choose a set $`s` of coordinates on which restriction is a linear isomorphism
+$`W \simeq (s \to L)` (an information set of $`W`), and let $`b(j)` be the vector of $`W` whose
+$`s`-coordinates are those of the $`j`-th standard basis vector. In coordinates, $`\Phi^r` applies
+$`\sigma^r` and multiplies the $`i`-th coordinate by $`\pi^{a i}`. Since $`\sigma^r` fixes $`0` and
+$`1`, the vectors $`\Phi^r(b(j))` and $`\pi^{a j} \cdot b j` of $`W` have the same $`s`-coordinates,
+so they are equal. No valuation is needed for this step. For the quotient, the images of some of the
+$`e(i)` form a basis, and $`\Phi^r` acts on each of them by $`\pi^{a i}`. For a $`\Phi`-stable $`W`,
+the restriction of $`\Phi` to $`W` ({name}`LinearMap.restrict`) and the induced map of $`\Phi` on
+$`N / W` ({name}`Submodule.mapQ`) are the Frobenii of the sub-isocrystal
+{name (scope := "TauCeti.Algebra.Category.FiniteIsocrystal.Abelian")}`TauCeti.FiniteIsocrystal.sub`
+and the quotient isocrystal
+{name (scope := "TauCeti.Algebra.Category.FiniteIsocrystal.Abelian")}`TauCeti.FiniteIsocrystal.quotient`.
 
-In the motivating case `L` is the completion of the maximal unramified extension of `ℚ_p`,
-`σ` is its arithmetic Frobenius, `π = p` and `K = ℚ_{p^r}` is the subfield fixed by `σ ^ r`. For
-`N = V ⊗ L` with Frobenius `ρ(b) σ` and `b` decent of period `r`, the decent fibre of `N` is
-`V ⊗ ℚ_{p^r}`, and the results say that every Frobenius-stable subspace `D'` of `N`, a
-subobject tested for weak admissibility, is defined over the single field `ℚ_{p^r}`:
-`D' = L ⊗ (D' ∩ (V ⊗ ℚ_{p^r}))`. On the subcategory of isocrystals with a decent basis of
-period `r`, Chen's fibre functor `ω_r` (`LinearMap.decentFiber`) sends a subobject `N'` to
-`N' ∩ ω_r(N)` and a quotient `N ⧸ N'` to the image of `ω_r(N)`. So it carries the short exact
-sequence `0 → N' → N → N ⧸ N' → 0` to a short exact sequence of `ℚ_{p^r}`-vector spaces.
+In the motivating case $`L` is the completion of the maximal unramified extension of
+$`\mathbb{Q}_p`, $`\sigma` is its arithmetic Frobenius, $`\pi = p` and $`K = \mathbb{Q}_{p^r}` is
+the subfield fixed by $`\sigma^r`. For $`N = V \otimes L` with Frobenius $`\rho(b) \sigma` and $`b`
+decent of period $`r`, the decent fibre of $`N` is $`V \otimes \mathbb{Q}_{p^r}`, and the results
+say that every Frobenius-stable subspace $`D'` of $`N`, a subobject tested for weak admissibility,
+is defined over the single field $`\mathbb{Q}_{p^r}`:
+$`D' = L \otimes (D' \cap (V \otimes \mathbb{Q}_{p^r}))`. On the subcategory of isocrystals with a
+decent basis of period $`r`, Chen's fibre functor $`\omega_r` ({name}`LinearMap.decentFiber`) sends
+a subobject $`N'` to $`N' \cap \omega_r(N)` and a quotient $`N / N'` to the image of $`\omega_r(N)`.
+So it carries the short exact sequence $`0 \to N' \to N \to N / N' \to 0` to a short exact sequence
+of $`\mathbb{Q}_{p^r}`-vector spaces.
 
 ## Main results
 
-* `LinearMap.exists_basis_iterate_eq_of_mapsTo`: a subspace stable under `Φ ^ r` has a decent
-  basis whose coordinate functionals are coordinates of `e`.
-* `LinearMap.span_inf_decentFiber_eq`: a subspace stable under `Φ ^ r` is the `L`-span of its
-  intersection with the decent fibre.
-* `LinearMap.map_subtype_decentFiber_restrict` and
-  `LinearMap.isBaseChange_decentFiber_restrict`: for a subspace `W` stable under `Φ`, the decent
-  fibre of the restriction of `Φ` to `W` is `W ∩ ω_r(N)`, and `W` is its scalar extension.
-* `LinearMap.exists_basis_mapQ_iterate_eq`: the quotient by a `Φ`-stable subspace has a decent
-  basis formed by images of vectors of `e`.
-* `LinearMap.map_mkQ_decentFiber` and `LinearMap.isBaseChange_decentFiber_mapQ`: the decent fibre
-  of the quotient is the image of `ω_r(N)`, and the quotient is its scalar extension.
+* {forward}`LinearMap.exists_basis_iterate_eq_of_mapsTo`: a subspace stable under $`\Phi^r` has a
+  decent basis whose coordinate functionals are coordinates of $`e`.
+* {forward}`LinearMap.span_inf_decentFiber_eq`: a subspace stable under $`\Phi^r` is the $`L`-span
+  of its intersection with the decent fibre.
+* {forward}`LinearMap.map_subtype_decentFiber_restrict` and
+  {forward}`LinearMap.isBaseChange_decentFiber_restrict`: for a subspace $`W` stable under $`\Phi`,
+  the decent fibre of the restriction of $`\Phi` to $`W` is $`W \cap \omega_r(N)`, and $`W` is its
+  scalar extension.
+* {forward}`LinearMap.exists_basis_mapQ_iterate_eq`: the quotient by a $`\Phi`-stable subspace has a
+  decent basis formed by images of vectors of $`e`.
+* {forward}`LinearMap.map_mkQ_decentFiber` and {forward}`LinearMap.isBaseChange_decentFiber_mapQ`:
+  the decent fibre of the quotient is the image of $`\omega_r(N)`, and the quotient is its scalar
+  extension.
 
 ## References
 
@@ -73,10 +82,10 @@ variable {L N : Type*} [Field L] [AddCommGroup N] [Module L N] {σ : L →+* L}
   {Φ : N →ₛₗ[σ] N} {π : L} {r : ℕ} {ι : Type*} [Finite ι] {e : Basis ι L N} {a : ι → ℤ}
   {W : Submodule L N}
 
-/-- **Decent bases of stable subspaces.** If `Φ ^ r (e i) = π ^ (a i) • e i` on a finite basis
-`e`, every subspace `W` stable under `Φ ^ r` has a basis `b`, indexed by a set `s`
-of indices of `e`, with `Φ ^ r (b j) = π ^ (a j) • b j`. Its coordinate functionals are the
-`e`-coordinates at `s`. -/
+/-- *Decent bases of stable subspaces.* If $`\Phi^r(e(i)) = \pi^{a(i)} \cdot e(i)` on a finite basis
+{lean}`e`, every subspace {lean}`W` stable under $`\Phi^r` has a basis $`b`, indexed by a set $`s`
+of indices of {lean}`e`, with $`\Phi^r(b(j)) = \pi^{a(j)} \cdot b(j)`. Its coordinate functionals
+are the {lean}`e`-coordinates at $`s`. -/
 theorem exists_basis_iterate_eq_of_mapsTo (he : ∀ i, Φ^[r] (e i) = π ^ a i • e i)
     (hW : ∀ x ∈ W, Φ^[r] x ∈ W) :
     ∃ (s : Set ι) (b : Basis s L W), (∀ (x : W) (j : s), b.repr x j = e.repr x j) ∧
@@ -97,10 +106,10 @@ theorem exists_basis_iterate_eq_of_mapsTo (he : ∀ i, Φ^[r] (e i) = π ^ a i �
 
 variable (K : Type*) [CommRing K] [Module K N] [Algebra K L] [IsScalarTower K L N]
 
-/-- **Descent of stable subspaces.** If `Φ ^ r (e i) = π ^ (a i) • e i` on a finite basis `e`,
-every subspace `W` stable under `Φ ^ r` is spanned over `L` by its intersection
-with the decent fibre. For an isocrystal `V ⊗ L` with decent Frobenius, this says that every
-Frobenius-stable subspace is defined over `ℚ_{p^r}`. -/
+/-- *Descent of stable subspaces.* If $`\Phi^r(e(i)) = \pi^{a(i)} \cdot e(i)` on a finite basis
+{lean}`e`, every subspace {lean}`W` stable under $`\Phi^r` is spanned over {lean}`L` by its
+intersection with the decent fibre. For an isocrystal $`V \otimes L` with decent Frobenius, this
+says that every Frobenius-stable subspace is defined over $`\mathbb{Q}_{p^r}`. -/
 theorem span_inf_decentFiber_eq (he : ∀ i, Φ^[r] (e i) = π ^ a i • e i)
     (hW : ∀ x ∈ W, Φ^[r] x ∈ W) :
     Submodule.span L ((W.restrictScalars K ⊓ Φ.decentFiber K π r : Submodule K N) : Set N) =
@@ -121,9 +130,9 @@ section Stable
 variable (hW : ∀ x ∈ W, Φ x ∈ W)
 include hW
 
-/-- The restriction of `Φ` to a `Φ`-stable subspace `W` has a decent basis: one indexed by a
-set `s` of indices of `e`, with the same exponents `a j`, whose coordinate functionals are the
-`e`-coordinates at `s`. -/
+/-- The restriction of {lean}`Φ` to a {lean}`Φ`-stable subspace {lean}`W` has a decent basis: one
+indexed by a set $`s` of indices of {lean}`e`, with the same exponents $`a(j)`, whose coordinate
+functionals are the {lean}`e`-coordinates at $`s`. -/
 private theorem exists_basis_restrict_iterate_eq (he : ∀ i, Φ^[r] (e i) = π ^ a i • e i) :
     ∃ (s : Set ι) (b : Basis s L W), (∀ (x : W) (j : s), b.repr x j = e.repr x j) ∧
       ∀ j : s, (Φ.restrict hW)^[r] (b j) = π ^ a j • b j := by
@@ -132,10 +141,11 @@ private theorem exists_basis_restrict_iterate_eq (he : ∀ i, Φ^[r] (e i) = π 
   exact ⟨s, b, hb, fun j ↦ Subtype.ext <|
     ((semiconj_subtype_restrict hW).iterate_right r (b j)).trans (hbr j)⟩
 
-/-- **The decent fibre of a subobject.** Let `W` be a `Φ`-stable subspace. If `N` has a finite
-basis `e` with `Φ ^ r (e i) = π ^ (a i) • e i`, `σ` preserves a valuation `v` with `v π ≠ 1` and
-every element of `L` fixed by `σ ^ r` comes from `K`, then the decent fibre of the restriction of
-`Φ` to `W` is, inside `N`, the intersection of `W` with the decent fibre of `Φ`. -/
+/-- *The decent fibre of a subobject.* Let {lean}`W` be a {lean}`Φ`-stable subspace. If {lean}`N`
+has a finite basis {lean}`e` with $`\Phi^r(e(i)) = \pi^{a(i)} \cdot e(i)`, {lean}`σ` preserves a
+valuation {lean}`v` with {lean}`v π ≠ 1` and every element of {lean}`L` fixed by $`\sigma^r` comes
+from {lean}`K`, then the decent fibre of the restriction of {lean}`Φ` to {lean}`W` is, inside
+{lean}`N`, the intersection of {lean}`W` with the decent fibre of {lean}`Φ`. -/
 theorem map_subtype_decentFiber_restrict (hv : ∀ x, v (σ x) = v x) (hπ : π ≠ 0)
     (hvπ : v π ≠ 1) (hK : ∀ x, σ^[r] x = x → x ∈ Set.range (algebraMap K L))
     (he : ∀ i, Φ^[r] (e i) = π ^ a i • e i) :
@@ -153,10 +163,11 @@ theorem map_subtype_decentFiber_restrict (hv : ∀ x, v (σ x) = v x) (hπ : π 
     b.mem_span_range_iff_forall_repr_mem]
   exact fun j ↦ hb _ j ▸ hx j
 
-/-- **Scalar extension of the decent fibre of a subobject.** Let `W` be a `Φ`-stable subspace. If
-`N` has a finite basis `e` with `Φ ^ r (e i) = π ^ (a i) • e i`, `σ` preserves a valuation `v`
-with `v π ≠ 1` and every element of `L` fixed by `σ ^ r` comes from `K`, then
-`L ⊗[K] ω_r(W) → W` is an isomorphism for the decent fibre `ω_r(W)` of the restriction of `Φ`. -/
+/-- *Scalar extension of the decent fibre of a subobject.* Let {lean}`W` be a {lean}`Φ`-stable
+subspace. If {lean}`N` has a finite basis {lean}`e` with $`\Phi^r(e(i)) = \pi^{a(i)} \cdot e(i)`,
+{lean}`σ` preserves a valuation {lean}`v` with {lean}`v π ≠ 1` and every element of {lean}`L` fixed
+by $`\sigma^r` comes from {lean}`K`, then $`L \otimes_{K} \omega_r(W) \to W` is an isomorphism for
+the decent fibre $`\omega_r(W)` of the restriction of {lean}`Φ`. -/
 theorem isBaseChange_decentFiber_restrict (hv : ∀ x, v (σ x) = v x) (hπ : π ≠ 0)
     (hvπ : v π ≠ 1) (hK : ∀ x, σ^[r] x = x → x ∈ Set.range (algebraMap K L))
     (he : ∀ i, Φ^[r] (e i) = π ^ a i • e i) :
@@ -165,10 +176,10 @@ theorem isBaseChange_decentFiber_restrict (hv : ∀ x, v (σ x) = v x) (hπ : π
   exact isBaseChange_decentFiber_subtype hv hπ hvπ hK hbr
 
 omit [Finite ι] in
-/-- **Decent bases of quotients.** If `Φ ^ r (e i) = π ^ (a i) • e i` on a basis `e` and
-`W` is stable under `Φ`, then for some set `t` of indices of `e` the images of the `e j` with
-`j ∈ t` form a basis of `N ⧸ W`, on which the `r`-th iterate of the map induced by `Φ` acts by
-`π ^ (a j)`. -/
+/-- *Decent bases of quotients.* If $`\Phi^r(e(i)) = \pi^{a(i)} \cdot e(i)` on a basis {lean}`e` and
+{lean}`W` is stable under {lean}`Φ`, then for some set $`t` of indices of {lean}`e` the images of
+the $`e(j)` with $`j \in t` form a basis of $`N / W`, on which the {lean}`r`-th iterate of the map
+induced by {lean}`Φ` acts by $`\pi^{a j}`. -/
 theorem exists_basis_mapQ_iterate_eq (he : ∀ i, Φ^[r] (e i) = π ^ a i • e i) :
     ∃ (t : Set ι) (c : Basis t L (N ⧸ W)), (∀ j : t, c j = W.mkQ (e j)) ∧
       ∀ j : t, (W.mapQ W Φ hW)^[r] (c j) = π ^ a j • c j := by
@@ -180,10 +191,11 @@ theorem exists_basis_mapQ_iterate_eq (he : ∀ i, Φ^[r] (e i) = π ^ a i • e 
   rw [Basis.mk_apply, Function.comp_apply, ← (W.semiconj_mkQ_mapQ Φ hW).iterate_right r, he,
     map_smul]
 
-/-- **The decent fibre of a quotient.** Let `W` be a `Φ`-stable subspace. If `N` has a finite
-basis `e` with `Φ ^ r (e i) = π ^ (a i) • e i`, `σ` preserves a valuation `v` with `v π ≠ 1` and
-every element of `L` fixed by `σ ^ r` comes from `K`, then the decent fibre of the map induced by
-`Φ` on `N ⧸ W` is the image of the decent fibre of `Φ`. -/
+/-- *The decent fibre of a quotient.* Let {lean}`W` be a {lean}`Φ`-stable subspace. If {lean}`N` has
+a finite basis {lean}`e` with $`\Phi^r(e(i)) = \pi^{a(i)} \cdot e(i)`, {lean}`σ` preserves a
+valuation {lean}`v` with {lean}`v π ≠ 1` and every element of {lean}`L` fixed by $`\sigma^r` comes
+from {lean}`K`, then the decent fibre of the map induced by {lean}`Φ` on $`N / W` is the image of
+the decent fibre of {lean}`Φ`. -/
 theorem map_mkQ_decentFiber (hv : ∀ x, v (σ x) = v x) (hπ : π ≠ 0) (hvπ : v π ≠ 1)
     (hK : ∀ x, σ^[r] x = x → x ∈ Set.range (algebraMap K L))
     (he : ∀ i, Φ^[r] (e i) = π ^ a i • e i) :
@@ -195,11 +207,11 @@ theorem map_mkQ_decentFiber (hv : ∀ x, v (σ x) = v x) (hπ : π ≠ 0) (hvπ 
   rintro _ ⟨j, rfl⟩
   exact ⟨e j, mem_decentFiber_of_iterate_eq (he j), (hc j).symm⟩
 
-/-- **Scalar extension of the decent fibre of a quotient.** Let `W` be a `Φ`-stable subspace. If
-`N` has a finite basis `e` with `Φ ^ r (e i) = π ^ (a i) • e i`, `σ` preserves a valuation `v`
-with `v π ≠ 1` and every element of `L` fixed by `σ ^ r` comes from `K`, then
-`L ⊗[K] ω_r(N ⧸ W) → N ⧸ W` is an isomorphism for the decent fibre `ω_r(N ⧸ W)` of the map
-induced by `Φ`. -/
+/-- *Scalar extension of the decent fibre of a quotient.* Let {lean}`W` be a {lean}`Φ`-stable
+subspace. If {lean}`N` has a finite basis {lean}`e` with $`\Phi^r(e(i)) = \pi^{a(i)} \cdot e(i)`,
+{lean}`σ` preserves a valuation {lean}`v` with {lean}`v π ≠ 1` and every element of {lean}`L` fixed
+by $`\sigma^r` comes from {lean}`K`, then $`L \otimes_{K} \omega_r(N / W) \to N / W` is an
+isomorphism for the decent fibre $`\omega_r(N / W)` of the map induced by {lean}`Φ`. -/
 theorem isBaseChange_decentFiber_mapQ (hv : ∀ x, v (σ x) = v x) (hπ : π ≠ 0) (hvπ : v π ≠ 1)
     (hK : ∀ x, σ^[r] x = x → x ∈ Set.range (algebraMap K L))
     (he : ∀ i, Φ^[r] (e i) = π ^ a i • e i) :

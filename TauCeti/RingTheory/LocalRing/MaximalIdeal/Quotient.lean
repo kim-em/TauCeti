@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Regular.RegularSequence
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.RingTheory.LocalRing.RingHom.Basic
 
+set_option doc.verso true
+
 /-!
 # Maximal ideals and closed-fibre quotients
 
@@ -18,7 +20,8 @@ A map between local rings is local if its closed-fibre quotient is nontrivial. F
 map, the images of generators of the source maximal ideal together with lifts of generators
 of the closed-fibre maximal ideal generate the target maximal ideal.
 
-The generation argument is adapted from [Axiom Math's `MMP`](https://github.com/AxiomMath/MMP/blob/53e5ba1a99cff54a19cae10b910942ef991710e2/MMP/RingTheory/RegularLocalRing/FlatRegularParameters.lean#L59-L112).
+The generation argument is adapted from [Axiom Math's
+MMP](https://github.com/AxiomMath/MMP/blob/53e5ba1a99cff54a19cae10b910942ef991710e2/MMP/RingTheory/RegularLocalRing/FlatRegularParameters.lean#L59-L112).
 -/
 
 public section

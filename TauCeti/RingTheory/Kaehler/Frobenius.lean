@@ -8,19 +8,22 @@ module
 public import Mathlib.RingTheory.Kaehler.Basic
 public import TauCeti.RingTheory.Derivation.Frobenius
 import TauCeti.Algebra.Field.Subfield.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kähler differentials in prime characteristic and the Frobenius subfield
 
-Every derivation out of a field `k` of prime characteristic `p` vanishes on the Frobenius subfield
-`k ^ p = (frobenius k p).fieldRange`, so for any base ring `R` whose image in `k` lies in
-`k ^ p`, the module of Kähler differentials `Ω[k⁄R]` is canonically `k`-linearly isomorphic to
-`Ω[k⁄(frobenius k p).fieldRange]`.
+Every derivation out of a field $`k` of prime characteristic $`p` vanishes on the Frobenius subfield
+$`k^p = \operatorname{fieldRange}(\operatorname{frobenius}(k, p))`, so for any base ring $`R` whose
+image in $`k` lies in $`k^p`, the module of Kähler differentials $`\Omega[k/R]` is canonically
+$`k`-linearly isomorphic to $`\Omega[k/\operatorname{fieldRange}(\operatorname{frobenius}(k, p))]`.
 
 ## Main definitions
 
-* `TauCeti.kaehlerEquivFieldRangeFrobenius`: the canonical `k`-linear equivalence
-  `Ω[k⁄R] ≃ₗ[k] Ω[k⁄(frobenius k p).fieldRange]`.
+* {forward}`TauCeti.kaehlerEquivFieldRangeFrobenius`: the canonical $`k`-linear equivalence
+  $`\Omega[k/R] \simeq_{k} \Omega[k/\operatorname{fieldRange}(\operatorname{frobenius}(k, p))]`.
 -/
 
 public section
@@ -33,8 +36,8 @@ open KaehlerDifferential
 
 variable (p : ℕ) [Fact p.Prime] (R k : Type*) [CommRing R] [Field k] [ExpChar k p] [Algebra R k]
 
-/-- The canonical `k`-linear equivalence `Ω[k⁄R] ≃ₗ[k] Ω[k⁄k ^ p]` when the image of `R` in `k`
-lies in the Frobenius subfield `k ^ p`. -/
+/-- The canonical {lean}`k`-linear equivalence $`\Omega[k/R] \simeq_{k} \Omega[k/k^p]` when the
+image of {lean}`R` in {lean}`k` lies in the Frobenius subfield $`k^p`. -/
 def kaehlerEquivFieldRangeFrobenius
     (hR : ∀ r : R, algebraMap R k r ∈ (frobenius k p).fieldRange) :
     Ω[k⁄R] ≃ₗ[k] Ω[k⁄(frobenius k p).fieldRange] :=
@@ -53,7 +56,8 @@ def kaehlerEquivFieldRangeFrobenius
       ext x
       simp [fwd, bwd]))
 
-/-- `kaehlerEquivFieldRangeFrobenius` sends `D R k x` to `D (frobenius k p).fieldRange k x`. -/
+/-- {name}`kaehlerEquivFieldRangeFrobenius` sends {lean}`D R k x` to
+{lean}`D (frobenius k p).fieldRange k x`. -/
 @[simp]
 theorem kaehlerEquivFieldRangeFrobenius_D
     (hR : ∀ r : R, algebraMap R k r ∈ (frobenius k p).fieldRange) (x : k) :
@@ -63,8 +67,8 @@ theorem kaehlerEquivFieldRangeFrobenius_D
   rw [kaehlerEquivFieldRangeFrobenius, LinearEquiv.coe_ofLinearMap, KaehlerDifferential.map_D,
     Algebra.algebraMap_self, RingHom.id_apply]
 
-/-- The inverse of `kaehlerEquivFieldRangeFrobenius` sends `D (frobenius k p).fieldRange k x` to
-`D R k x`. -/
+/-- The inverse of {name}`kaehlerEquivFieldRangeFrobenius` sends
+{lean}`D (frobenius k p).fieldRange k x` to {lean}`D R k x`. -/
 @[simp]
 theorem kaehlerEquivFieldRangeFrobenius_symm_D
     (hR : ∀ r : R, algebraMap R k r ∈ (frobenius k p).fieldRange) (x : k) :

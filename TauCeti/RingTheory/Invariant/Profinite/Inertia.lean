@@ -6,27 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Invariant.Profinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Images of decomposition and inertia groups along profinite quotients
 
-Let `G` act on an `R`-algebra `S` and `G'` on `R`, and let `f : G →* G'` be surjective with
-`algebraMap R S (f g • x) = g • algebraMap R S x`. Suppose a subgroup `H ≤ ker f` has `R` as its
-invariants. Mathlib's `Ideal.map_stabilizer_of_surjective` and
-`Ideal.map_inertia_of_surjective` show that `f` maps the decomposition and inertia groups of a
-prime `q` of `S` onto those of `p = q ∩ R`, when `H` is finite.
+Let $`G` act on an $`R`-algebra $`S` and $`G'` on $`R`, and let $`f`, a surjective monoid
+homomorphism from $`G` to $`G'`, be surjective with
+$`\operatorname{algebraMap}_{R,S}(f(g) \cdot x) = g \cdot \operatorname{algebraMap}_{R,S}(x)`.
+Suppose a subgroup $`H \le \ker f` has $`R` as its invariants. Mathlib's
+{name}`Ideal.map_stabilizer_of_surjective` and {name}`Ideal.map_inertia_of_surjective` show that
+$`f` maps the decomposition and inertia groups of a prime $`q` of $`S` onto those of
+$`p = q \cap R`, when $`H` is finite.
 
-This file proves the same statements when `H` is a compact totally disconnected topological
-group acting continuously on `S` with the discrete topology, the setting of infinite Galois
+This file proves the same statements when $`H` is a compact totally disconnected topological
+group acting continuously on $`S` with the discrete topology, the setting of infinite Galois
 theory. The proofs are Mathlib's, with the finite transitivity and residue-field surjectivity
 theorems replaced by their profinite versions
-`Algebra.IsInvariant.exists_smul_of_under_eq_of_profinite` and
-`Ideal.Quotient.stabilizerHom_surjective_of_profinite`.
+{name}`Algebra.IsInvariant.exists_smul_of_under_eq_of_profinite` and
+{name}`Ideal.Quotient.stabilizerHom_surjective_of_profinite`.
 
 ## Main results
 
-* `Ideal.map_stabilizer_of_surjective_of_profinite`: `f(D_q) = D_p`.
-* `Ideal.map_inertia_of_surjective_of_profinite`: `f(I_q) = I_p`.
+* {forward}`Ideal.map_stabilizer_of_surjective_of_profinite`: $`f(D_q) = D_p`.
+* {forward}`Ideal.map_inertia_of_surjective_of_profinite`: $`f(I_q) = I_p`.
 -/
 
 public section
@@ -43,10 +48,10 @@ variable {R S G G' : Type*} [CommRing R] [CommRing S] [Algebra R S]
   [Algebra.IsInvariant R S H]
   (p : Ideal R) (q : Ideal S) [q.LiesOver p] [q.IsPrime]
 
-/-- **Decomposition groups along a profinite quotient.** If `f : G →* G'` is surjective, the
-action of `G'` on `R` is compatible with that of `G` on `S`, and a compact totally disconnected
-subgroup `H ≤ ker f` has invariants `R`, then `f` maps the decomposition group of `q` onto that of
-`p = q ∩ R`. -/
+/-- *Decomposition groups along a profinite quotient.* If {lean}`f : G →* G'` is surjective, the
+action of {lean}`G'` on {lean}`R` is compatible with that of {lean}`G` on {lean}`S`, and a compact
+totally disconnected subgroup $`H \le \ker f` has invariants {lean}`R`, then {lean}`f` maps the
+decomposition group of {lean}`q` onto that of $`p = q \cap R`. -/
 theorem map_stabilizer_of_surjective_of_profinite (hf_surj : Function.Surjective f)
     (hf_ker : H ≤ f.ker) (hf : ∀ g x, algebraMap R S (f g • x) = g • algebraMap R S x) :
     (stabilizer G q).map f = stabilizer G' p := by
@@ -68,10 +73,10 @@ theorem map_stabilizer_of_surjective_of_profinite (hf_surj : Function.Surjective
       (G := H) (g • q) q this
     exact ⟨g' * g, by simpa [mul_smul, eq_comm], by simp [hf_ker]⟩
 
-/-- **Inertia groups along a profinite quotient.** If `f : G →* G'` is surjective, the action of
-`G'` on `R` is compatible with that of `G` on `S`, and a compact totally disconnected subgroup
-`H ≤ ker f` has invariants `R`, then `f` maps the inertia group of `q` onto that of
-`p = q ∩ R`. -/
+/-- *Inertia groups along a profinite quotient.* If {lean}`f : G →* G'` is surjective, the action of
+{lean}`G'` on {lean}`R` is compatible with that of {lean}`G` on {lean}`S`, and a compact totally
+disconnected subgroup $`H \le \ker f` has invariants {lean}`R`, then {lean}`f` maps the inertia
+group of {lean}`q` onto that of $`p = q \cap R`. -/
 theorem map_inertia_of_surjective_of_profinite (hf_surj : Function.Surjective f)
     (hf_ker : H ≤ f.ker) (hf : ∀ g x, algebraMap R S (f g • x) = g • algebraMap R S x) :
     (q.inertia G).map f = p.inertia G' := by

@@ -10,28 +10,32 @@ public import TauCeti.Algebra.Homology.UniversalCoefficient.Naturality
 public import Mathlib.Algebra.Module.Torsion.Basic
 import Mathlib.Algebra.Category.ModuleCat.Projective
 import Mathlib.Algebra.FiveLemma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ext and first Koszul cohomology
 
-For a functional `φ : M → R`, there is a natural exact sequence
-`0 → Ext¹(R / φ(M), N) → H¹(Hom(K(φ), N)) → Hom(H₁(K(φ)), N)`.
-It is the degree-one universal coefficient sequence, using `H₀(K(φ)) = R / φ(M)`.
-Neither regularity nor exactness of the Koszul complex is assumed. This comparison
-is useful in descent of extensions: its obstruction term is a Hom module from a module
-annihilated by the image ideal. If `N` has no elements annihilated by that ideal, the
-comparison is an isomorphism. More generally,
-`postcomp_ext_bijective_of_cohomologyMap_bijective` compares first Ext groups along a
-coefficient morphism by comparing first Koszul cohomology and detecting the Hom obstruction.
+For a functional $`\varphi : M \to R`, there is a natural exact sequence
+$`0 \to \operatorname{Ext}^1(R / \varphi(M), N) \to H^1(\operatorname{Hom}(K(\varphi), N)) \to \operatorname{Hom}(H_1(K(\varphi)), N)`.
+It is the degree-one universal coefficient sequence, using $`H_0(K(\varphi)) = R / \varphi(M)`.
+Neither regularity nor exactness of the Koszul complex is assumed. This comparison is useful in
+descent of extensions: its obstruction term is a Hom module from a module annihilated by the image
+ideal. If $`N` has no elements annihilated by that ideal, the comparison is an isomorphism. More
+generally,
+{forward (full := TauCeti.koszulComplex.postcomp_ext_bijective_of_cohomologyMap_bijective)}`postcomp_ext_bijective_of_cohomologyMap_bijective`
+compares first Ext groups along a coefficient morphism by comparing first Koszul cohomology and
+detecting the Hom obstruction.
 
 For a finite list of generators of an ideal, this is Stacks 05EE. The kernel of the
-Koszul presentation onto the image ideal in 05ED is canonically `H₁(K(φ))`, so the
+Koszul presentation onto the image ideal in 05ED is canonically $`H_1(K(\varphi))`, so the
 obstruction is written here using Koszul homology rather than that presentation.
 
 ## References
 
 * [Stacks Project, Lemma 15.91.6](https://stacks.math.columbia.edu/tag/05EE).
-* C. A. Weibel, *An Introduction to Homological Algebra*, Theorem 3.6.5.
+* C. A. Weibel, _An Introduction to Homological Algebra_, Theorem 3.6.5.
 -/
 
 public section
@@ -84,7 +88,7 @@ theorem extToCohomology_injective : Function.Injective (extToCohomology φ N) :=
     (k := R) (X := koszulComplex φ) (Y := N) (i := 1) (j := 0) rfl).comp
     (extLinearEquivOfIso R (homologyZeroEquiv φ).symm.toModuleIso (Iso.refl N) 1).injective
 
-/-- An element of first Koszul cohomology comes from an extension of `R / φ(M)` exactly when
+/-- An element of first Koszul cohomology comes from an extension of $`R / \varphi(M)` exactly when
 its evaluation on first Koszul homology vanishes. -/
 @[stacks 05EE "exactness, with the obstruction written as Hom from first Koszul homology"]
 theorem exact_extToCohomology_kronecker :

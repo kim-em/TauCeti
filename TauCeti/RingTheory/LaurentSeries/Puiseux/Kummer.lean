@@ -8,48 +8,52 @@ module
 public import TauCeti.RingTheory.HahnSeries.Twist
 public import TauCeti.RingTheory.LaurentSeries.Level.Kummer
 public import TauCeti.RingTheory.RootsOfUnity.TateModule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kummer action of compatible roots of unity on Puiseux series
 
-A point `ζ = (ζₙ)ₙ` of the Tate module `lim_n μₙ(K)` of the roots of unity of `K`, the compatible
-families `ζₘ ^ (m / n) = ζₙ` for `n ∣ m`, acts on the Puiseux field by the `K⸨X⸩`-algebra
-automorphism `t ^ (k / n) ↦ ζₙ ^ k t ^ (k / n)`. Concretely the automorphism multiplies the
-coefficient of `t ^ q` by `ζ_{q.den} ^ q.num`: it is the twist of rational Hahn series by the
-character `TauCeti.PrimeToPTateModule.ratChar`, which preserves supports and is trivial on integer
-exponents.
+A point $`\zeta = (\zeta_n)_n` of the Tate module $`\lim_n \mu_n(K)` of the roots of unity of $`K`,
+the compatible families $`\zeta_m^{m / n} = \zeta_n` for $`n \mid m`, acts on the Puiseux field by
+the $`K(\!(X)\!)`-algebra automorphism $`t^{k / n} \mapsto \zeta_n^k t^{k / n}`. Concretely the
+automorphism multiplies the coefficient of $`t^q` by
+$`\zeta_{\operatorname{den}(q)}^{\operatorname{num}(q)}`: it is the twist of rational Hahn series by
+the character {name}`TauCeti.PrimeToPTateModule.ratChar`, which preserves supports and is trivial on
+integer exponents.
 
-On the level-`n` subfield `K⸨t ^ (1 / n)⸩` this automorphism restricts to the Kummer automorphism
-`t ^ (1 / n) ↦ ζₙ t ^ (1 / n)`, so the action assembles the finite-level Kummer actions of
-`TauCeti.puiseuxField.levelKummer` compatibly with the transition maps. The action is faithful.
-If every `ζₙ` is a primitive `n`-th root of unity, the series fixed by `ζ ^ n` are exactly those of
-level `n`; in particular the series fixed by `ζ` are the Laurent series in `t`. When `K` is
-algebraically closed of characteristic zero, these automorphisms are the candidates for the whole
-absolute Galois group of `K⸨X⸩` acting on the Puiseux field; that identification is not proved
-here.
+On the level-$`n` subfield $`K(\!(t^{1 / n})\!)` this automorphism restricts to the Kummer
+automorphism $`t^{1 / n} \mapsto \zeta_n t^{1 / n}`, so the action assembles the finite-level Kummer
+actions of {name}`TauCeti.puiseuxField.levelKummer` compatibly with the transition maps. The action
+is faithful. If every $`\zeta_n` is a primitive $`n`-th root of unity, the series fixed by
+$`\zeta^n` are exactly those of level $`n`; in particular the series fixed by $`\zeta` are the
+Laurent series in $`t`. When $`K` is algebraically closed of characteristic zero, these
+automorphisms are the candidates for the whole absolute Galois group of $`K(\!(X)\!)` acting on the
+Puiseux field; that identification is not proved here.
 
-The Tate module `lim_n μₙ(K)` is `TauCeti.PrimeToPTateModule 1 K`: every positive integer is prime
-to `1`, so it is the inverse limit of all the finite groups `μₙ(K)` along the power maps, with the
-inverse-limit topology of these discrete groups.
+The Tate module $`\lim_n \mu_n(K)` is {name}`TauCeti.PrimeToPTateModule` applied to $`1` and $`K`:
+every positive integer is prime to $`1`, so it is the inverse limit of all the finite groups
+$`\mu_n(K)` along the power maps, with the inverse-limit topology of these discrete groups.
 
 ## Main definitions
 
-* `TauCeti.puiseuxField.kummer K`: the action of `lim_n μₙ(K)` on the Puiseux field by
-  `K⸨X⸩`-algebra automorphisms, `t ^ (k / n) ↦ ζₙ ^ k t ^ (k / n)`.
+* {forward}`TauCeti.puiseuxField.kummer` applied to $`K`: the action of $`\lim_n \mu_n(K)` on the
+  Puiseux field by $`K(\!(X)\!)`-algebra automorphisms, $`t^{k / n} \mapsto \zeta_n^k t^{k / n}`.
 
 ## Main results
 
-* `TauCeti.puiseuxField.coeff_kummer`: the automorphism attached to `ζ` multiplies the
-  coefficient of `t ^ q` by the value of the character of `ζ` at `q`.
-* `TauCeti.puiseuxField.coeff_kummer_intCast_div`: it multiplies the coefficient of `t ^ (k / n)`
-  by `ζₙ ^ k`.
-* `TauCeti.puiseuxField.kummer_coe_level`: on the level-`n` subfield it is the Kummer automorphism
-  `TauCeti.puiseuxField.levelKummer` attached to `ζₙ`.
-* `TauCeti.puiseuxField.kummer_injective`: the action is faithful.
-* `TauCeti.puiseuxField.fixedField_zpowers_kummer_pow`: if every `ζₙ` is primitive, the fixed field
-  of `ζ ^ n` is the level-`n` subfield.
-* `TauCeti.puiseuxField.fixedField_zpowers_kummer`: if every `ζₙ` is primitive, the fixed field of
-  `ζ` is `K⸨X⸩`.
+* {forward}`TauCeti.puiseuxField.coeff_kummer`: the automorphism attached to $`\zeta` multiplies the
+  coefficient of $`t^q` by the value of the character of $`\zeta` at $`q`.
+* {forward}`TauCeti.puiseuxField.coeff_kummer_intCast_div`: it multiplies the coefficient of
+  $`t^{k / n}` by $`\zeta_n^k`.
+* {forward}`TauCeti.puiseuxField.kummer_coe_level`: on the level-$`n` subfield it is the Kummer
+  automorphism {name}`TauCeti.puiseuxField.levelKummer` attached to $`\zeta_n`.
+* {forward}`TauCeti.puiseuxField.kummer_injective`: the action is faithful.
+* {forward}`TauCeti.puiseuxField.fixedField_zpowers_kummer_pow`: if every $`\zeta_n` is primitive,
+  the fixed field of $`\zeta^n` is the level-$`n` subfield.
+* {forward}`TauCeti.puiseuxField.fixedField_zpowers_kummer`: if every $`\zeta_n` is primitive, the
+  fixed field of $`\zeta` is the Laurent series field {name}`LaurentSeries` over $`K`.
 -/
 
 public section
@@ -70,8 +74,8 @@ private theorem twistEquiv_ratChar_mem (ζ : PrimeToPTateModule 1 K) {x : HahnSe
   rw [mem_puiseuxField_iff_exists_den_dvd, support_twistEquiv]
   exact mem_puiseuxField_iff_exists_den_dvd.mp hx
 
-/-- The twist by the character of `ζ`, as a `K⸨X⸩`-algebra endomorphism of the Puiseux field. It
-fixes `K⸨X⸩` because the character is trivial on integer exponents. -/
+/-- The twist by the character of {lean}`ζ`, as a {lean}`K⸨X⸩`-algebra endomorphism of the Puiseux
+field. It fixes {lean}`K⸨X⸩` because the character is trivial on integer exponents. -/
 private noncomputable def kummerAlgHom (ζ : PrimeToPTateModule 1 K) :
     puiseuxField K →ₐ[K⸨X⸩] puiseuxField K where
   toFun x := ⟨twistEquiv (ratChar K ζ) x, twistEquiv_ratChar_mem K ζ x.property⟩
@@ -91,9 +95,10 @@ private theorem coe_kummerAlgHom_apply (ζ : PrimeToPTateModule 1 K) (x : puiseu
     (kummerAlgHom K ζ x : HahnSeries ℚ K) = twistEquiv (ratChar K ζ) x :=
   rfl
 
-/-- The **Kummer action** of the Tate module `lim_n μₙ(K)` on the Puiseux field: the point
-`ζ = (ζₙ)ₙ` acts by the `K⸨X⸩`-algebra automorphism `t ^ (k / n) ↦ ζₙ ^ k t ^ (k / n)`, which
-multiplies the coefficient of `t ^ q` by `ζ_{q.den} ^ q.num`. -/
+/-- The *Kummer action* of the Tate module $`\lim_n \mu_n(K)` on the Puiseux field: the point
+$`\zeta = (\zeta_n)_n` acts by the {lean}`K⸨X⸩`-algebra automorphism
+$`t^{k / n} \mapsto \zeta_n^k t^{k / n}`, which multiplies the coefficient of $`t^q` by
+$`\zeta_{\operatorname{den}(q)}^{\operatorname{num}(q)}`. -/
 noncomputable def kummer : PrimeToPTateModule 1 K →* Gal(puiseuxField K/K⸨X⸩) :=
   (AlgEquiv.algHomUnitsEquiv _ _).toMonoidHom.comp
     -- `HahnSeries ℚ K` carries a second `K`-algebra structure, `powerSeriesAlgebra ℚ K`, not
@@ -111,22 +116,24 @@ noncomputable def kummer : PrimeToPTateModule 1 K →* Gal(puiseuxField K/K⸨X�
 
 variable {K}
 
-/-- As a Hahn series, the image of `x` under the automorphism attached to `ζ` is the twist of `x`
-by the character of `ζ`. -/
+/-- As a Hahn series, the image of {lean}`x` under the automorphism attached to {lean}`ζ` is the
+twist of {lean}`x` by the character of {lean}`ζ`. -/
 theorem coe_kummer_apply (ζ : PrimeToPTateModule 1 K) (x : puiseuxField K) :
     (kummer K ζ x : HahnSeries ℚ K) = twistEquiv (ratChar K ζ) x := by
   rw [kummer, AlgEquiv.algHomUnitsEquiv_comp_toHomUnits_apply, MonoidHom.coe_mk, OneHom.coe_mk,
     coe_kummerAlgHom_apply]
 
-/-- The automorphism attached to `ζ` multiplies the coefficient of `t ^ q` by the value of the
-character of `ζ` at `q`, that is, by `ζ_{q.den} ^ q.num`. -/
+/-- The automorphism attached to {lean}`ζ` multiplies the coefficient of $`t^q` by the value of the
+character of {lean}`ζ` at {lean}`q`, that is, by
+$`\zeta_{\operatorname{den}(q)}^{\operatorname{num}(q)}`. -/
 @[simp]
 theorem coeff_kummer (ζ : PrimeToPTateModule 1 K) (x : puiseuxField K) (q : ℚ) :
     (kummer K ζ x : HahnSeries ℚ K).coeff q =
       (ratChar K ζ (.ofAdd q) : K) * (x : HahnSeries ℚ K).coeff q := by
   rw [coe_kummer_apply, coeff_twistEquiv, smul_eq_mul]
 
-/-- The automorphism attached to `ζ` multiplies the coefficient of `t ^ (k / n)` by `ζₙ ^ k`. -/
+/-- The automorphism attached to {lean}`ζ` multiplies the coefficient of $`t^{k / n}` by
+$`\zeta_n^k`. -/
 theorem coeff_kummer_intCast_div (ζ : PrimeToPTateModule 1 K) (x : puiseuxField K) (n : ℕ+)
     (k : ℤ) :
     (kummer K ζ x : HahnSeries ℚ K).coeff ((k : ℚ) / n) =
@@ -135,16 +142,19 @@ theorem coeff_kummer_intCast_div (ζ : PrimeToPTateModule 1 K) (x : puiseuxField
   rw [coeff_kummer, ratChar_ofAdd_eq_zpow ζ ⟨n, n.ne_zero, Nat.coprime_one_right _⟩
     (div_mul_cancel₀ _ (Nat.cast_ne_zero.mpr n.ne_zero)).symm, Units.val_zpow_eq_zpow_val]
 
-/-- The automorphism attached to `ζ` sends the monomial `a t ^ q` to `ζ_{q.den} ^ q.num a t ^ q`,
-where `ζ_{q.den} ^ q.num` is the value of the character of `ζ` at `q`. -/
+/-- The automorphism attached to {lean}`ζ` sends the monomial $`a t^q` to
+$`\zeta_{\operatorname{den}(q)}^{\operatorname{num}(q)} a t^q`, where
+$`\zeta_{\operatorname{den}(q)}^{\operatorname{num}(q)}` is the value of the character of {lean}`ζ`
+at {lean}`q`. -/
 @[simp]
 theorem kummer_single (ζ : PrimeToPTateModule 1 K) (q : ℚ) (a : K) :
     kummer K ζ (single K q a) = single K q ((ratChar K ζ (.ofAdd q) : K) * a) := by
   apply Subtype.ext
   rw [coe_kummer_apply, coe_single, coe_single, twistEquiv_single, smul_eq_mul]
 
-/-- **Compatibility with the finite levels.** On the level-`n` subfield `K⸨t ^ (1 / n)⸩`, the
-automorphism attached to `ζ` is the Kummer automorphism `t ^ (1 / n) ↦ ζₙ t ^ (1 / n)`. -/
+/-- *Compatibility with the finite levels.* On the level-{lean}`n` subfield $`K(\!(t^{1 / n})\!)`,
+the automorphism attached to {lean}`ζ` is the Kummer automorphism
+$`t^{1 / n} \mapsto \zeta_n t^{1 / n}`. -/
 theorem kummer_coe_level (ζ : PrimeToPTateModule 1 K) {n : ℕ+} (x : level K n) :
     kummer K ζ (x : puiseuxField K) = levelKummer K n
       (proj (⟨n, n.ne_zero, Nat.coprime_one_right _⟩ : {m : ℕ // m ≠ 0 ∧ m.Coprime 1}) ζ) x := by
@@ -161,8 +171,8 @@ theorem kummer_coe_level (ζ : PrimeToPTateModule 1 K) {n : ℕ+} (x : level K n
     coeff_ramifiedEmbedding_of_not_den_dvd n f hq, coeff_ramifiedEmbedding_of_not_den_dvd n g hq,
     mul_zero]
 
-/-- **Faithfulness.** Distinct points of the Tate module act by distinct automorphisms of the
-Puiseux field: the automorphism attached to `ζ` sends `t ^ (1 / n)` to `ζₙ t ^ (1 / n)`. -/
+/-- *Faithfulness.* Distinct points of the Tate module act by distinct automorphisms of the
+Puiseux field: the automorphism attached to $`\zeta` sends $`t^{1 / n}` to $`\zeta_n t^{1 / n}`. -/
 theorem kummer_injective : Function.Injective (kummer K) := by
   refine (injective_iff_map_eq_one _).2 fun ζ hζ ↦ ratChar_injective (E := K) ?_
   ext q
@@ -170,8 +180,8 @@ theorem kummer_injective : Function.Injective (kummer K) := by
     (AlgEquiv.ext_iff.mp hζ (single K q 1))
   simpa using h
 
-/-- **Fixed fields.** If every component `ζₙ` of `ζ` is a primitive `n`-th root of unity, then the
-Puiseux series fixed by `ζ ^ n` are exactly those of level `n`. -/
+/-- *Fixed fields.* If every component $`\zeta_n` of {lean}`ζ` is a primitive {lean}`n`-th root of
+unity, then the Puiseux series fixed by $`\zeta^n` are exactly those of level {lean}`n`. -/
 theorem fixedField_zpowers_kummer_pow {ζ : PrimeToPTateModule 1 K}
     (hζ : ∀ m : {m : ℕ // m ≠ 0 ∧ m.Coprime 1}, IsPrimitiveRoot (proj m ζ : Kˣ) m) (n : ℕ+) :
     IntermediateField.fixedField (Subgroup.zpowers (kummer K ζ ^ (n : ℕ))) = level K n := by
@@ -203,8 +213,8 @@ theorem fixedField_zpowers_kummer_pow {ζ : PrimeToPTateModule 1 K}
     rw [← map_pow, ← map_zpow, kummer_coe_level _ (⟨x, hx⟩ : level K n), h1, map_one,
       AlgEquiv.one_apply]
 
-/-- If every component `ζₙ` of `ζ` is a primitive `n`-th root of unity, then the Puiseux series
-fixed by `ζ` are exactly the Laurent series in `t`. -/
+/-- If every component $`\zeta_n` of {lean}`ζ` is a primitive $`n`-th root of unity, then the
+Puiseux series fixed by {lean}`ζ` are exactly the Laurent series in $`t`. -/
 theorem fixedField_zpowers_kummer {ζ : PrimeToPTateModule 1 K}
     (hζ : ∀ m : {m : ℕ // m ≠ 0 ∧ m.Coprime 1}, IsPrimitiveRoot (proj m ζ : Kˣ) m) :
     IntermediateField.fixedField (Subgroup.zpowers (kummer K ζ)) = ⊥ := by

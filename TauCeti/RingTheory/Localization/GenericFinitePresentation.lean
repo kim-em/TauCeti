@@ -14,6 +14,8 @@ import TauCeti.RingTheory.Localization.Module
 import TauCeti.RingTheory.MvPolynomial.SpanUpToTorsion
 import TauCeti.RingTheory.Spectrum.Prime.GenericFreeness
 
+set_option doc.verso true
+
 /-!
 # Finite presentation near the generic point of a domain
 
@@ -21,7 +23,7 @@ Over a domain, a finite-type algebra becomes finitely presented on a nonempty pr
 This allows properties such as étaleness to spread out from the generic point. The
 finite-presentation result applies the isomorphism criterion for surjections with torsion kernel
 to a finitely presented cover. The criterion uses
-`Module.exists_flat_localizedModule_away_of_finiteType`, a consequence of generic freeness.
+{name}`Module.exists_flat_localizedModule_away_of_finiteType`, a consequence of generic freeness.
 -/
 
 public section

@@ -8,53 +8,62 @@ module
 public import TauCeti.RingTheory.Derivation.Topology
 public import TauCeti.RingTheory.LaurentSeries.KaehlerDifferential.Basic
 public import TauCeti.RingTheory.LaurentSeries.Puiseux.ContinuousDerivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous Kähler differentials of Puiseux series
 
-Let `K` be a field of characteristic zero and `P = puiseuxField K`, with its valuation topology
-and the derivative `D = d/dt` of `TauCeti.puiseuxField.derivation K`. As for `K⸨X⸩` in
-`TauCeti.ContinuousKaehlerDifferential`, the module of continuous one-forms `Ω¹_cont(P/K)` is
-the quotient of the Kähler differentials `Ω[P⁄K]` by the kernel of the map `f dg ↦ f * D g`
-induced by `D`. This file constructs it as `TauCeti.puiseuxField.ContinuousKaehlerDifferential K`
-and shows, using the classification `Derivation.apply_eq_puiseuxFieldDerivation_smul` of continuous
-derivations of `P`:
+Let $`K` be a field of characteristic zero and $`P = \operatorname{puiseuxField}(K)`, with its
+valuation topology and the derivative $`D = d/dt` of {name}`TauCeti.puiseuxField.derivation` applied
+to $`K`. As for $`K(\!(X)\!)` in {name}`TauCeti.ContinuousKaehlerDifferential`, the module of
+continuous one-forms $`\Omega^1_{\mathrm{cont}}(P/K)` is the quotient of the Kähler differentials
+$`\Omega[P/K]` by the kernel of the map $`f\,dg \mapsto f \cdot D(g)` induced by
+{forward (full := TauCeti.puiseuxField.ContinuousKaehlerDifferential.D)}`D`. This file constructs it
+as {forward}`TauCeti.puiseuxField.ContinuousKaehlerDifferential` of $`K` and shows, using the
+classification {name}`Derivation.apply_eq_puiseuxFieldDerivation_smul` of continuous derivations of
+$`P`:
 
-* `Ω¹_cont(P/K)` is free of rank one on `dt`, through a homeomorphic `P`-linear equivalence with
-  `P` sending `dt` to `1`, and its universal derivation `d` is the universal continuous
-  derivation of `P`: for `M` Hausdorff with continuous scalar multiplication, `ℓ ↦ ℓ ∘ d` is a
-  bijection from `P`-linear maps `Ω¹_cont(P/K) → M` onto the continuous derivations, and a
-  `P`-linear equivalence when `M` also has continuous addition.
-* Each level `K⸨u⸩` has its own continuous one-forms `Ω¹_cont(K⸨u⸩/K)`, the module
-  `TauCeti.ContinuousKaehlerDifferential K` in the variable `u`. They map to `Ω¹_cont(P/K)` by
-  `f du ↦ f (t ^ (1 / n)) d(t ^ (1 / n))`, semilinearly over the level embedding, compatibly with
-  `d`. For `n ∣ m` the transition map from level `n` to level `m` is the substitution
-  `u_n ↦ u_m ^ (m / n)` into one-forms, and the level maps are compatible with it. Every
-  continuous one-form on `P` comes from some level.
+* $`\Omega^1_{\mathrm{cont}}(P/K)` is free of rank one on $`dt`, through a homeomorphic $`P`-linear
+  equivalence with $`P` sending $`dt` to $`1`, and its universal derivation $`d` is the universal
+  continuous derivation of $`P`: for $`M` Hausdorff with continuous scalar multiplication,
+  $`\mathcal{l} \mapsto \mathcal{l} \circ d` is a bijection from $`P`-linear maps
+  $`\Omega^1_{\mathrm{cont}}(P/K) \to M` onto the continuous derivations, and a $`P`-linear
+  equivalence when $`M` also has continuous addition.
+* Each level $`K(\!(u)\!)` has its own continuous one-forms
+  $`\Omega^1_{\mathrm{cont}}(K(\!(u)\!)/K)`, the module
+  {name}`TauCeti.ContinuousKaehlerDifferential` of $`K` in the variable $`u`. They map to
+  $`\Omega^1_{\mathrm{cont}}(P/K)` by $`f du \mapsto f (t^{1 / n}) d(t^{1 / n})`, semilinearly over
+  the level embedding, compatibly with $`d`. For $`n \mid m` the transition map from level $`n` to
+  level $`m` is the substitution $`u_n \mapsto u_m^{m / n}` into one-forms, and the level maps are
+  compatible with it. Every continuous one-form on $`P` comes from some level.
 
 ## Main definitions
 
-* `TauCeti.puiseuxField.ContinuousKaehlerDifferential K`: the continuous Kähler differentials
-  `Ω¹_cont(P/K)`.
-* `TauCeti.puiseuxField.ContinuousKaehlerDifferential.D K`: the universal continuous derivation.
-* `TauCeti.puiseuxField.ContinuousKaehlerDifferential.equivPuiseuxField K`: the continuous
-  `P`-linear equivalence `Ω¹_cont(P/K) ≃ P` sending `dt` to `1`.
-* `TauCeti.puiseuxField.ContinuousKaehlerDifferential.linearMapEquivContinuousDerivation`:
-  composition with `d`, as a bijection from linear maps out of `Ω¹_cont(P/K)` to continuous
-  derivations.
-* `TauCeti.puiseuxField.ContinuousKaehlerDifferential.linearMapLinearEquivContinuousDerivation`:
-  the same bijection as a linear equivalence, when `M` has continuous addition.
-* `TauCeti.puiseuxField.ContinuousKaehlerDifferential.levelMap K n`: the map from the continuous
-  one-forms of level `n` to those of `P`.
+* {forward}`TauCeti.puiseuxField.ContinuousKaehlerDifferential` of $`K`: the continuous Kähler
+  differentials $`\Omega^1_{\mathrm{cont}}(P/K)`.
+* {forward}`TauCeti.puiseuxField.ContinuousKaehlerDifferential.D` of $`K`: the universal continuous
+  derivation.
+* {forward}`TauCeti.puiseuxField.ContinuousKaehlerDifferential.equivPuiseuxField` of $`K`: the
+  continuous $`P`-linear equivalence $`\Omega^1_{\mathrm{cont}}(P/K) \simeq P` sending $`dt` to
+  $`1`.
+* {forward}`TauCeti.puiseuxField.ContinuousKaehlerDifferential.linearMapEquivContinuousDerivation`:
+  composition with $`d`, as a bijection from linear maps out of $`\Omega^1_{\mathrm{cont}}(P/K)` to
+  continuous derivations.
+* {forward}`TauCeti.puiseuxField.ContinuousKaehlerDifferential.linearMapLinearEquivContinuousDerivation`:
+  the same bijection as a linear equivalence, when $`M` has continuous addition.
+* {forward}`TauCeti.puiseuxField.ContinuousKaehlerDifferential.levelMap` of $`K` and $`n`: the map
+  from the continuous one-forms of level $`n` to those of $`P`.
 
 ## Main results
 
-* `TauCeti.puiseuxField.ContinuousKaehlerDifferential.levelMap_D`: the level maps commute with
-  `d`.
-* `TauCeti.puiseuxField.ContinuousKaehlerDifferential.levelMap_subst_X_pow`: the level maps are
-  compatible with the transition maps.
-* `TauCeti.puiseuxField.ContinuousKaehlerDifferential.exists_levelMap_eq`: every continuous
-  one-form on `P` comes from some level.
+* {forward}`TauCeti.puiseuxField.ContinuousKaehlerDifferential.levelMap_D`: the level maps commute
+  with $`d`.
+* {forward}`TauCeti.puiseuxField.ContinuousKaehlerDifferential.levelMap_subst_X_pow`: the level maps
+  are compatible with the transition maps.
+* {forward}`TauCeti.puiseuxField.ContinuousKaehlerDifferential.exists_levelMap_eq`: every continuous
+  one-form on $`P` comes from some level.
 -/
 
 public section
@@ -70,7 +79,8 @@ variable {K : Type*} [Field K] [CharZero K]
 
 /-! ### Continuous one-forms -/
 
-/-- The map `f dg ↦ f * dg/dt` from the Kähler differentials is surjective: `f dt ↦ f`. -/
+/-- The map $`f\,dg \mapsto f \cdot dg/dt` from the Kähler differentials is surjective:
+$`f dt \mapsto f`. -/
 theorem derivation_liftKaehlerDifferential_surjective :
     Function.Surjective (derivation K).liftKaehlerDifferential :=
   fun x ↦ ⟨x • KaehlerDifferential.D K (puiseuxField K) (single K 1 1), by
@@ -78,9 +88,9 @@ theorem derivation_liftKaehlerDifferential_surjective :
       mul_one]⟩
 
 variable (K) in
-/-- The **continuous Kähler differentials** `Ω¹_cont(P/K)` of the Puiseux field `P`: the quotient
-of the Kähler differentials `Ω[P⁄K]` by the kernel of the `P`-linear map `f dg ↦ f * dg/dt`
-induced by the derivative `d/dt`. -/
+/-- The *continuous Kähler differentials* $`\Omega^1_{\mathrm{cont}}(P/K)` of the Puiseux field
+$`P`: the quotient of the Kähler differentials $`\Omega[P/K]` by the kernel of the $`P`-linear map
+$`f\,dg \mapsto f \cdot dg/dt` induced by the derivative $`d/dt`. -/
 def ContinuousKaehlerDifferential : Type _ :=
   Ω[puiseuxField K⁄K] ⧸ LinearMap.ker (derivation K).liftKaehlerDifferential
 
@@ -94,7 +104,8 @@ noncomputable instance : Module (puiseuxField K) (ContinuousKaehlerDifferential 
   inferInstanceAs <| Module (puiseuxField K) <|
     Ω[puiseuxField K⁄K] ⧸ LinearMap.ker (derivation K).liftKaehlerDifferential
 
-/-- The `K`-module structure on `Ω¹_cont(P/K)` restricted from its `P`-module structure. -/
+/-- The {lean}`K`-module structure on $`\Omega^1_{\mathrm{cont}}(P/K)` restricted from its
+$`P`-module structure. -/
 noncomputable instance : Module K (ContinuousKaehlerDifferential K) :=
   Module.compHom _ (algebraMap K (puiseuxField K))
 
@@ -102,9 +113,9 @@ instance : IsScalarTower K (puiseuxField K) (ContinuousKaehlerDifferential K) :=
   -- `c • ω` is `algebraMap K P c • ω` by definition of the restricted action.
   ⟨fun c x ω ↦ by rw [Algebra.smul_def, mul_smul]; rfl⟩
 
-/-- `Ω¹_cont(P/K)` carries the module topology over the Puiseux field `P`. By
-`TauCeti.puiseuxField.ContinuousKaehlerDifferential.equivPuiseuxField` this is the valuation
-topology of `P` transported to the differentials. -/
+/-- $`\Omega^1_{\mathrm{cont}}(P/K)` carries the module topology over the Puiseux field $`P`. By
+{forward}`TauCeti.puiseuxField.ContinuousKaehlerDifferential.equivPuiseuxField` this is the
+valuation topology of $`P` transported to the differentials. -/
 noncomputable instance : TopologicalSpace (ContinuousKaehlerDifferential K) :=
   moduleTopology (puiseuxField K) _
 
@@ -122,14 +133,14 @@ variable (K) in
 theorem mk_surjective : Function.Surjective (mk K) :=
   Submodule.mkQ_surjective _
 
-/-- A Kähler differential vanishes in `Ω¹_cont(P/K)` exactly when its image `Σ fᵢ * dgᵢ/dt`
-under the map induced by the derivative vanishes. -/
+/-- A Kähler differential vanishes in $`\Omega^1_{\mathrm{cont}}(P/K)` exactly when its image
+$`\Sigma(f_i) \cdot dg_i/dt` under the map induced by the derivative vanishes. -/
 theorem mk_eq_zero_iff {ω : Ω[puiseuxField K⁄K]} :
     mk K ω = 0 ↔ (derivation K).liftKaehlerDifferential ω = 0 :=
   Submodule.Quotient.mk_eq_zero _
 
 variable (K) in
-/-- The universal continuous derivation `d : P → Ω¹_cont(P/K)`. -/
+/-- The universal continuous derivation $`d : P \to \Omega^1_{\mathrm{cont}}(P/K)`. -/
 noncomputable def D : Derivation K (puiseuxField K) (ContinuousKaehlerDifferential K) :=
   (mk K).compDer (KaehlerDifferential.D K (puiseuxField K))
 
@@ -137,9 +148,10 @@ theorem D_apply (x : puiseuxField K) : D K x = mk K (KaehlerDifferential.D K _ x
   (rfl)
 
 variable (K) in
-/-- **Continuous one-forms are multiples of `dt`.** The equivalence `Ω¹_cont(P/K) ≃ P` induced
-by the derivative, sending `f dg` to `f * dg/dt` and `dt` to `1`. It is a homeomorphism for the
-module topology on the differentials and the valuation topology on `P`. -/
+/-- *Continuous one-forms are multiples of $`dt`.* The equivalence
+$`\Omega^1_{\mathrm{cont}}(P/K) \simeq P` induced by the derivative, sending $`f\,dg` to
+$`f \cdot dg/dt` and $`dt` to $`1`. It is a homeomorphism for the module topology on the
+differentials and the valuation topology on $`P`. -/
 noncomputable def equivPuiseuxField :
     ContinuousKaehlerDifferential K ≃L[puiseuxField K] puiseuxField K :=
   let e : ContinuousKaehlerDifferential K ≃ₗ[puiseuxField K] puiseuxField K :=
@@ -154,43 +166,44 @@ theorem equivPuiseuxField_mk (ω : Ω[puiseuxField K⁄K]) :
     equivPuiseuxField K (mk K ω) = (derivation K).liftKaehlerDifferential ω :=
   (rfl)
 
-/-- The equivalence sends `dx` to the derivative `dx/dt`. -/
+/-- The equivalence sends $`dx` to the derivative $`dx/dt`. -/
 @[simp]
 theorem equivPuiseuxField_D (x : puiseuxField K) :
     equivPuiseuxField K (D K x) = derivation K x := by
   simp [D_apply]
 
-/-- The continuous one-form corresponding to `x` is `x dt`. -/
+/-- The continuous one-form corresponding to {lean}`x` is $`x\,dt`. -/
 @[simp]
 theorem equivPuiseuxField_symm_apply (x : puiseuxField K) :
     (equivPuiseuxField K).symm x = x • D K (single K 1 1) := by
   rw [ContinuousLinearEquiv.symm_apply_eq, map_smul, equivPuiseuxField_D, derivation_single_one,
     smul_eq_mul, mul_one]
 
-/-- Every continuous one-form is `x dt` for the unique `x = equivPuiseuxField K ω`. -/
+/-- Every continuous one-form is $`x\,dt` for the unique
+$`x = \operatorname{equivPuiseuxField}(K, \omega)`. -/
 theorem equivPuiseuxField_smul_D_single_one (ω : ContinuousKaehlerDifferential K) :
     equivPuiseuxField K ω • D K (single K 1 1) = ω := by
   rw [← equivPuiseuxField_symm_apply, ContinuousLinearEquiv.symm_apply_apply]
 
-/-- **`dx = (dx/dt) dt`.** -/
+/-- *$`dx = (dx/dt)\,dt`.* -/
 theorem derivation_smul_D_single_one (x : puiseuxField K) :
     derivation K x • D K (single K 1 1) = D K x := by
   rw [← equivPuiseuxField_D, equivPuiseuxField_smul_D_single_one]
 
 variable (K) in
-/-- `Ω¹_cont(P/K)` has rank one over `P`. -/
+/-- $`\Omega^1_{\mathrm{cont}}(P/K)` has rank one over $`P`. -/
 theorem finrank_eq_one :
     Module.finrank (puiseuxField K) (ContinuousKaehlerDifferential K) = 1 :=
   (equivPuiseuxField K).toLinearEquiv.finrank_eq.trans (Module.finrank_self _)
 
 variable (K) in
-/-- The universal derivation `d` is continuous. -/
+/-- The universal derivation $`d` is continuous. -/
 theorem continuous_D : Continuous (D K) :=
   (equivPuiseuxField K).toHomeomorph.comp_continuous_iff.mp <| by
     simpa only [ContinuousLinearEquiv.coe_toHomeomorph, Function.comp_def,
       equivPuiseuxField_D] using continuous_derivation (K := K)
 
-/-- Semilinear maps out of `Ω¹_cont(P/K)` agree as soon as they agree on `dt`. -/
+/-- Semilinear maps out of $`\Omega^1_{\mathrm{cont}}(P/K)` agree as soon as they agree on $`dt`. -/
 @[ext]
 theorem hom_ext {S N : Type*} [Semiring S] [AddCommMonoid N] [Module S N]
     {σ : puiseuxField K →+* S} {ℓ ℓ' : ContinuousKaehlerDifferential K →ₛₗ[σ] N}
@@ -210,7 +223,7 @@ theorem continuous_of_linearMap {M : Type*} [AddCommMonoid M] [Module (puiseuxFi
 variable {M : Type*} [AddCommGroup M] [Module (puiseuxField K) M] [Module K M]
   [IsScalarTower K (puiseuxField K) M] [TopologicalSpace M] [ContinuousSMul (puiseuxField K) M]
 
-/-- Every derivation factoring through `d` is continuous when scalar multiplication on its
+/-- Every derivation factoring through $`d` is continuous when scalar multiplication on its
 target is continuous. -/
 theorem continuous_compDer (ℓ : ContinuousKaehlerDifferential K →ₗ[puiseuxField K] M) :
     Continuous (ℓ.compDer (D K)) :=
@@ -220,9 +233,9 @@ section Hausdorff
 
 variable [T2Space M]
 
-/-- The factorization of a continuous derivation `δ` through `d`: the map induced on the quotient
-`Ω¹_cont(P/K)` by the Kähler lift of `δ`. This is the inverse of
-`linearMapEquivContinuousDerivation`. -/
+/-- The factorization of a continuous derivation {lean}`δ` through $`d`: the map induced on the
+quotient $`\Omega^1_{\mathrm{cont}}(P/K)` by the Kähler lift of {lean}`δ`. This is the inverse of
+{forward}`linearMapEquivContinuousDerivation`. -/
 private noncomputable def liftAux (δ : Derivation K (puiseuxField K) M) (hδ : Continuous δ) :
     ContinuousKaehlerDifferential K →ₗ[puiseuxField K] M :=
   Submodule.liftQ _ δ.liftKaehlerDifferential fun ω hω ↦ by
@@ -244,14 +257,15 @@ private theorem liftAux_D (δ : Derivation K (puiseuxField K) M) (hδ : Continuo
 
 variable (K M)
 
-/-- **Universal property of continuous differentials.** Composition with `d` is a bijection
-between `P`-linear maps `Ω¹_cont(P/K) → M` and continuous `K`-derivations `P → M`, for `M`
-Hausdorff with continuous scalar multiplication. The inverse sends `δ` to the map induced by its
-Kähler lift. When `M` also has continuous addition, this is the linear equivalence
-`linearMapLinearEquivContinuousDerivation`. This is the continuous analogue of Mathlib's
-`KaehlerDifferential.linearMapEquivDerivation`, in the shape of
-`TauCeti.Huber.ContinuousKaehlerDifferential.continuousLinearMapEquivDerivation` for Huber
-pairs. -/
+/-- *Universal property of continuous differentials.* Composition with $`d` is a bijection between
+$`P`-linear maps $`\Omega^1_{\mathrm{cont}}(P/K) \to M` and continuous {lean}`K`-derivations
+$`P \to M`, for {lean}`M` Hausdorff with continuous scalar multiplication. The inverse sends
+$`\delta` to the map induced by its Kähler lift. When {lean}`M` also has continuous addition, this
+is the linear equivalence {forward}`linearMapLinearEquivContinuousDerivation`. This is the
+continuous analogue of Mathlib's {name}`KaehlerDifferential.linearMapEquivDerivation`, in the shape
+of
+{name (scope := "TauCeti.RingTheory.Huber.Kaehler.UniversalProperty")}`TauCeti.Huber.ContinuousKaehlerDifferential.continuousLinearMapEquivDerivation`
+for Huber pairs. -/
 noncomputable def linearMapEquivContinuousDerivation :
     (ContinuousKaehlerDifferential K →ₗ[puiseuxField K] M) ≃
       {δ : Derivation K (puiseuxField K) M // Continuous δ} where
@@ -286,8 +300,8 @@ theorem linearMapEquivContinuousDerivation_symm_apply_D
 
 variable [ContinuousAdd M] (K M)
 
-/-- When `M` also has continuous addition, the universal property
-`linearMapEquivContinuousDerivation` is a `P`-linear equivalence onto the submodule of
+/-- When {lean}`M` also has continuous addition, the universal property
+{name}`linearMapEquivContinuousDerivation` is a $`P`-linear equivalence onto the submodule of
 continuous derivations. -/
 noncomputable def linearMapLinearEquivContinuousDerivation :
     (ContinuousKaehlerDifferential K →ₗ[puiseuxField K] M) ≃ₗ[puiseuxField K]
@@ -319,10 +333,10 @@ end Hausdorff
 /-! ### One-forms of the ramified levels -/
 
 variable (K) in
-/-- The map from the continuous one-forms of level `n` to those of the Puiseux field,
-`f du ↦ f (t ^ (1 / n)) d(t ^ (1 / n))`. Here `TauCeti.ContinuousKaehlerDifferential K` is read in
-the variable `u` of level `n`, and the map is semilinear over the level embedding
-`u ↦ t ^ (1 / n)`. -/
+/-- The map from the continuous one-forms of level {lean}`n` to those of the Puiseux field,
+$`f du \mapsto f (t^{1 / n}) d(t^{1 / n})`. Here {lean}`TauCeti.ContinuousKaehlerDifferential K` is
+read in the variable $`u` of level {lean}`n`, and the map is semilinear over the level embedding
+$`u \mapsto t^{1 / n}`. -/
 noncomputable def levelMap (n : ℕ+) :
     TauCeti.ContinuousKaehlerDifferential K
       →ₛₗ[(levelEmbedding K n : K⸨X⸩ →+* puiseuxField K)] ContinuousKaehlerDifferential K where
@@ -334,7 +348,7 @@ noncomputable def levelMap (n : ℕ+) :
     rw [map_smul, smul_eq_mul, map_mul (levelEmbedding K n), mul_assoc, ← smul_eq_mul,
       (equivPuiseuxField K).symm.map_smul, RingHom.coe_coe]
 
-/-- The level map sends `f du` to `f (t ^ (1 / n)) • d(t ^ (1 / n))`. -/
+/-- The level map sends $`f\,du` to $`f (t^{1 / n}) \cdot d(t^{1 / n})`. -/
 @[simp]
 theorem equivPuiseuxField_levelMap (n : ℕ+) (ω : TauCeti.ContinuousKaehlerDifferential K) :
     equivPuiseuxField K (levelMap K n ω) =
@@ -342,7 +356,7 @@ theorem equivPuiseuxField_levelMap (n : ℕ+) (ω : TauCeti.ContinuousKaehlerDif
         derivation K (levelEmbedding K n (HahnSeries.single 1 1)) :=
   (equivPuiseuxField K).apply_symm_apply _
 
-/-- **The level maps commute with `d`**: `levelMap K n (dg) = d (g (t ^ (1 / n)))`. -/
+/-- *The level maps commute with $`d`*: $`\operatorname{levelMap}(K, n, dg) = d(g(t^{1/n}))`. -/
 @[simp]
 theorem levelMap_D (n : ℕ+) (g : K⸨X⸩) :
     levelMap K n (TauCeti.ContinuousKaehlerDifferential.D K g) = D K (levelEmbedding K n g) :=
@@ -367,9 +381,9 @@ theorem levelMap_injective (n : ℕ+) : Function.Injective (levelMap K n) := by
   exact (TauCeti.ContinuousKaehlerDifferential.equivLaurentSeries K).injective
     ((levelEmbedding K n).injective h')
 
-/-- **Compatibility with the transition maps.** The transition map from level `n` to level
-`n * d` substitutes `u ^ d` for `u` in one-forms; following it by the level map of level `n * d`
-gives the level map of level `n`. -/
+/-- *Compatibility with the transition maps.* The transition map from level {lean}`n` to level
+$`n \cdot d` substitutes $`u^d` for $`u` in one-forms; following it by the level map of level
+$`n \cdot d` gives the level map of level {lean}`n`. -/
 theorem levelMap_subst_X_pow (n d : ℕ+) (ω : TauCeti.ContinuousKaehlerDifferential K) :
     levelMap K (n * d) (TauCeti.ContinuousKaehlerDifferential.subst (K := K)
       (φ := PowerSeries.X ^ (d : ℕ)) (by simp) (pow_ne_zero _ PowerSeries.X_ne_zero) ω) =
@@ -382,7 +396,7 @@ theorem levelMap_subst_X_pow (n d : ℕ+) (ω : TauCeti.ContinuousKaehlerDiffere
   simp only [map_smulₛₗ, TauCeti.ContinuousKaehlerDifferential.subst_D, levelMap_D,
     RingHom.coe_coe, h]
 
-/-- **Every continuous one-form on the Puiseux field comes from a level.** -/
+/-- *Every continuous one-form on the Puiseux field comes from a level.* -/
 theorem exists_levelMap_eq (ω : ContinuousKaehlerDifferential K) :
     ∃ n : ℕ+, ∃ η : TauCeti.ContinuousKaehlerDifferential K, levelMap K n η = ω := by
   obtain ⟨n, hn⟩ := exists_mem_range_levelEmbedding (equivPuiseuxField K ω)

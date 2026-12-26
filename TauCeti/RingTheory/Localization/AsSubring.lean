@@ -7,31 +7,36 @@ module
 
 public import Mathlib.RingTheory.Localization.AsSubring
 public import Mathlib.RingTheory.DedekindDomain.Dvr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dedekind localizations inside fraction fields
 
-Mathlib's `Localization.subalgebra.ofField K S hS` realizes the localization of a ring `A` at a
-submonoid `S` of non-zero-divisors inside the fraction field `K` of `A`. This file records that
-its elements are exactly the quotients `a / s` with `s ∈ S`, and that the localization of a
-Dedekind domain, so realized, is again a Dedekind domain. For the localization at a prime `P`, the
-hypothesis `S ≤ A⁰` holds for any ring with a fraction field. The underlying map
-`Localization.mapToFractionRing` from a localization of `A` at `S` to a total ring of fractions of
-`A` is injective, for any commutative ring `A`, and sends each fraction `a / s` to `a / s`.
+Mathlib's {name}`Localization.subalgebra.ofField` realizes the localization of a ring $`A` at a
+submonoid $`S` of non-zero-divisors inside the fraction field $`K` of $`A`. This file records that
+its elements are exactly the quotients $`a / s` with $`s \in S`, and that the localization of a
+Dedekind domain, so realized, is again a Dedekind domain. For the localization at a prime $`P`, the
+hypothesis $`S \le A^0` holds for any ring with a fraction field. The underlying map
+{name}`Localization.mapToFractionRing` from a localization of $`A` at $`S` to a total ring of
+fractions of $`A` is injective, for any commutative ring $`A`, and sends each fraction $`a / s` to
+$`a / s`.
 
 ## Main results
 
-* `Localization.mapToFractionRing_injective`: the map from a localization at non-zero-divisors to
-  a total ring of fractions is injective.
-* `Localization.mapToFractionRing_mk'`: that map sends the fraction `a / s` to the fraction
-  `a / s`.
-* `Ideal.primeCompl_le_nonZeroDivisors_of_isFractionRing`: the complement of a prime ideal of a
-  ring with a fraction field consists of non-zero-divisors.
-* `Ideal.algebraMap_ne_zero_of_notMem`: an element outside an ideal has nonzero image in the
-  fraction field.
-* `Localization.subalgebra.mem_ofField_iff`: membership in `A[S⁻¹] ⊆ K` as a quotient `a / s`.
-* `Localization.subalgebra.isDedekindDomain_ofField`: `A[S⁻¹] ⊆ K` is a Dedekind domain when `A`
-  is.
+* {forward}`Localization.mapToFractionRing_injective`: the map from a localization at
+  non-zero-divisors to a total ring of fractions is injective.
+* {forward}`Localization.mapToFractionRing_mk'`: that map sends the fraction $`a / s` to the
+  fraction $`a / s`.
+* {forward}`Ideal.primeCompl_le_nonZeroDivisors_of_isFractionRing`: the complement of a prime ideal
+  of a ring with a fraction field consists of non-zero-divisors.
+* {forward}`Ideal.algebraMap_ne_zero_of_notMem`: an element outside an ideal has nonzero image in
+  the fraction field.
+* {forward}`Localization.subalgebra.mem_ofField_iff`: membership in $`A[S^{-1}] \subseteq K` as a
+  quotient $`a / s`.
+* {forward}`Localization.subalgebra.isDedekindDomain_ofField`: $`A[S^{-1}] \subseteq K` is a
+  Dedekind domain when $`A` is.
 -/
 
 public section
@@ -43,17 +48,19 @@ open scoped nonZeroDivisors
 variable {A : Type*} (K : Type*) [CommRing A] [CommRing K] [Algebra A K] [IsFractionRing A K]
   (S : Submonoid A) (B : Type*) [CommRing B] [Algebra A B] [IsLocalization S B]
 
-/-- The map from a localization of `A` at a submonoid `S` of non-zero-divisors to a total ring of
-fractions of `A` is injective: both `A → B` and `A → K` are injective, and every element of `B`
-is a fraction with denominator in `S`. This is the injectivity argument inside Mathlib's instance
-`Localization.isLocalization_range_mapToFractionRing`, stated separately. -/
+/-- The map from a localization of {lean}`A` at a submonoid {lean}`S` of non-zero-divisors to a
+total ring of fractions of {lean}`A` is injective: both $`A \to B` and $`A \to K` are injective, and
+every element of {lean}`B` is a fraction with denominator in {lean}`S`. This is the injectivity
+argument inside Mathlib's instance {name}`Localization.isLocalization_range_mapToFractionRing`,
+stated separately. -/
 theorem mapToFractionRing_injective (hS : S ≤ A⁰) :
     Function.Injective (mapToFractionRing K S B hS) :=
   (IsLocalization.lift_injective_iff _).2 fun a b ↦ by
     rw [(IsLocalization.injective B hS).eq_iff, (IsFractionRing.injective A K).eq_iff]
 
-/-- The map from a localization of `A` at a submonoid `S` of non-zero-divisors to a total ring of
-fractions `K` of `A` sends the fraction `a / s` to the fraction `a / s` of `K`. -/
+/-- The map from a localization of {lean}`A` at a submonoid {lean}`S` of non-zero-divisors to a
+total ring of fractions {lean}`K` of {lean}`A` sends the fraction $`a / s` to the fraction $`a / s`
+of {lean}`K`. -/
 theorem mapToFractionRing_mk' (hS : S ≤ A⁰) (a : A) (s : S) :
     mapToFractionRing K S B hS (IsLocalization.mk' B a s) =
       IsLocalization.mk' K a ⟨s, hS s.property⟩ := by
@@ -68,8 +75,8 @@ open scoped nonZeroDivisors
 variable {A K : Type*} [CommRing A] [Field K] [Algebra A K] [IsFractionRing A K]
   (S : Submonoid A) (hS : S ≤ A⁰)
 
-/-- **Membership in `A[S⁻¹] ⊆ K` as a fraction**: `z` lies in the localization exactly when it is
-a quotient `a / s` with `a ∈ A` and `s ∈ S`. -/
+/-- *Membership in $`A[S^{-1}] \subseteq K` as a fraction*: {lean}`z` lies in the localization
+exactly when it is a quotient $`a / s` with $`a \in A` and $`s \in S`. -/
 theorem mem_ofField_iff {z : K} :
     z ∈ ofField K S hS ↔ ∃ a, ∃ s ∈ S, z = algebraMap A K a * (algebraMap A K s)⁻¹ := by
   rw [ofField, ← SetLike.mem_coe, Subalgebra.coe_copy, Set.mem_ofPred_eq]
@@ -88,7 +95,7 @@ open scoped nonZeroDivisors
 
 variable {A : Type*} {K : Type*} [CommRing A] [Field K] [Algebra A K] [IsFractionRing A K]
 
-/-- An element outside an ideal has nonzero image in the fraction field, as `0` lies in the
+/-- An element outside an ideal has nonzero image in the fraction field, as $`0` lies in the
 ideal. -/
 theorem algebraMap_ne_zero_of_notMem {P : Ideal A} {s : A} (hs : s ∉ P) : algebraMap A K s ≠ 0 :=
   fun h ↦ hs (IsFractionRing.to_map_eq_zero_iff.mp h ▸ P.zero_mem)
@@ -97,8 +104,8 @@ variable (K) (P : Ideal A) [P.IsPrime]
 
 include K in
 /-- The complement of a prime ideal of a ring with a fraction field consists of
-non-zero-divisors. This is the hypothesis under which Mathlib realizes the localization at `P`
-inside the fraction field (`Localization.subalgebra.ofField`). -/
+non-zero-divisors. This is the hypothesis under which Mathlib realizes the localization at {lean}`P`
+inside the fraction field ({name}`Localization.subalgebra.ofField`). -/
 theorem primeCompl_le_nonZeroDivisors_of_isFractionRing : P.primeCompl ≤ A⁰ :=
   have : IsDomain A := (IsFractionRing.isDomain_iff_isField (K := K)).mpr (Field.toIsField K)
   P.primeCompl_le_nonZeroDivisors

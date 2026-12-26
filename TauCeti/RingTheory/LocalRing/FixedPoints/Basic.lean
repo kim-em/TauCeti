@@ -8,15 +8,23 @@ module
 public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 public import TauCeti.Algebra.Ring.Action.Invariant
 import TauCeti.Algebra.Group.Action.MulDistribMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed-point submonoids, subrings, and subalgebras of local rings
 
-Unit reflection (`isUnit_coe_fixedPoints_*_iff`) makes inclusions from `FixedPoints.submonoid`,
-`FixedPoints.subring`, and `FixedPoints.subalgebra` into `B` `IsLocalHom`, transferring
-`IsLocalRing` from `B` to `FixedPoints.subring B G` and `FixedPoints.subalgebra A B G`.
-For a submonoid-like subobject `H` of `G`, the inclusion `B^G → B^H` is also a local homomorphism
-(`isLocalHom_algebraMap_fixedPoints_subalgebra`).
+Unit reflection
+({name}`TauCeti.isUnit_coe_fixedPoints_submonoid_iff`,
+{name}`TauCeti.isUnit_coe_fixedPoints_subring_iff`,
+{name}`TauCeti.isUnit_coe_fixedPoints_subalgebra_iff`) makes inclusions from
+{name}`FixedPoints.submonoid`, {name}`FixedPoints.subring`, and {name}`FixedPoints.subalgebra` into
+$`B` {name}`IsLocalHom`, transferring {name}`IsLocalRing` from $`B` to the fixed-point subring
+{name}`FixedPoints.subring` of $`B` under $`G` and the fixed-point subalgebra
+{name}`FixedPoints.subalgebra` of $`B` over $`A` under $`G`. For a
+submonoid-like subobject $`H` of $`G`, the inclusion $`B^G \to B^H` is also a local homomorphism
+({forward (full := TauCeti.isLocalHom_algebraMap_fixedPoints_subalgebra)}`isLocalHom_algebraMap_fixedPoints_subalgebra`).
 -/
 
 public section
@@ -47,7 +55,7 @@ instance FixedPoints.isLocalRing_subalgebra [CommSemiring B] [IsLocalRing B] [Al
     IsLocalRing (FixedPoints.subalgebra A B G) :=
   RingHom.domain_isLocalRing (algebraMap (FixedPoints.subalgebra A B G) B)
 
-/-- For any submonoid-like subobject `H` of `G`, the inclusion `B^G → B^H` is a local
+/-- For any submonoid-like subobject {lean}`H` of {lean}`G`, the inclusion $`B^G \to B^H` is a local
 homomorphism. -/
 theorem isLocalHom_algebraMap_fixedPoints_subalgebra (A B : Type*) {G S : Type*} [CommSemiring A]
     [CommSemiring B] [Algebra A B] [Monoid G] [MulSemiringAction G B]

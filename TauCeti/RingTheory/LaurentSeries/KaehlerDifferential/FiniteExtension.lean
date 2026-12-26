@@ -8,71 +8,110 @@ module
 public import TauCeti.RingTheory.LaurentSeries.KaehlerDifferential.Trace
 public import TauCeti.RingTheory.LaurentSeries.Level.ModuleTopology
 public import TauCeti.RingTheory.LaurentSeries.Level.Residue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Level and level-chart comparisons for continuous one-forms on Laurent extensions
 
-Write `F = K⸨X⸩` and `Ω = TauCeti.ContinuousKaehlerDifferential K`.
+Write $`F = K(\!(X)\!)` and $`\Omega =`
+{forward_lean (ns := TauCeti)}`TauCeti.ContinuousKaehlerDifferential K`.
 
-For the finite separable ramified level `Level K d` (`t = u ^ d`, `[NeZero ((d : ℕ) : K)]`), the
-canonical formally étale derivation `Extension.derivation K (Level K d)` acts in the level variable
-`u` as `(d x / d u) / (d(u ^ d) / d u)` (`ringEquivLaurentSeries_derivation_level`), and the general
-formally étale module `Extension.ContinuousKaehlerDifferential K (Level K d)` is identified with the
-explicit level module `Level.ContinuousKaehlerDifferential K d` by a continuous `Level K d`-linear
-equivalence `Extension.ContinuousKaehlerDifferential.equivLevelContinuousKaehlerDifferential K d`.
-Under this equivalence, `D K (Level K d) x` corresponds to
-`Level.ContinuousKaehlerDifferential.D K d x` in the level uniformizer `u`, the intrinsic and
-explicit differential traces agree (`trace_equivLevelContinuousKaehlerDifferential`), and
-`Res_F(Tr_{L/F} ω) = Res_L(ω)` holds on `Ω¹_cont(L/K)`
-(`residue_eq_coeff_equivLevelContinuousKaehlerDifferential`).
+For the finite separable ramified level {name (full := TauCeti.LaurentSeries.Level)}`Level` $`K`
+$`d` ($`t = u^d`, $`(d : K) \neq 0`), the canonical formally étale derivation
+{name (full := TauCeti.LaurentSeries.Extension.derivation)}`Extension.derivation` for $`K` and
+$`\operatorname{Level}(K, d)` acts in the level variable $`u` as $`(d x / d u) / (d(u^d) / d u)`
+({forward (full := TauCeti.LaurentSeries.Extension.ringEquivLaurentSeries_derivation_level)}`ringEquivLaurentSeries_derivation_level`),
+and the general formally étale module
+{name (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential)}`Extension.ContinuousKaehlerDifferential`
+of $`K` and $`\operatorname{Level}(K, d)` is identified with the explicit level module
+{name (full := TauCeti.LaurentSeries.Level.ContinuousKaehlerDifferential)}`Level.ContinuousKaehlerDifferential`
+$`K` $`d` by a continuous {name (full := TauCeti.LaurentSeries.Level)}`Level` $`K` $`d`-linear
+equivalence
+{forward}`TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.equivLevelContinuousKaehlerDifferential`
+applied to $`K` and $`d`. Under this equivalence,
+{name (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.D)}`D` $`K`
+$`(\operatorname{Level}(K, d))` $`x` corresponds to
+{name (full := TauCeti.LaurentSeries.Level.ContinuousKaehlerDifferential.D)}`Level.ContinuousKaehlerDifferential.D`
+$`K` $`d` $`x` in the level uniformizer $`u`, the intrinsic and explicit differential traces agree
+({forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.trace_equivLevelContinuousKaehlerDifferential)}`trace_equivLevelContinuousKaehlerDifferential`),
+and $`\operatorname{Res}_F(\operatorname{Tr}_{L/F} \omega) = \operatorname{Res}_L(\omega)` holds on
+$`\Omega^1_{\mathrm{cont}}(L/K)`
+({forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.residue_eq_coeff_equivLevelContinuousKaehlerDifferential)}`residue_eq_coeff_equivLevelContinuousKaehlerDifferential`).
 
-More generally, any level chart `e : L ≃ₐ[F] Level K d` identifies scalar-extended forms `L ⊗[F] Ω`
-(`AlgEquiv.laurentDifferentialTensorEquiv`) and, when `L` is formally étale over `F`, intrinsic
-continuous forms `Ω¹_cont(L/K)` (`AlgEquiv.laurentDifferentialEquiv`, upgraded to
-`AlgEquiv.laurentDifferentialContinuousEquiv` under `[IsModuleTopology F L]`) with
-`Level.ContinuousKaehlerDifferential K d`, sending `d x` to `d_u (e x)`, intertwining differential
-traces, and computing `Extension.ContinuousKaehlerDifferential.residue K L ω` as the
-`u⁻¹`-coefficient in the chart parameter `u` independently of the choice of chart.
+More generally, any level chart $`e`, an $`F`-algebra isomorphism from $`L` to
+$`\operatorname{Level}(K, d)` identifies scalar-extended forms $`L \otimes_{F} \Omega`
+({forward}`AlgEquiv.laurentDifferentialTensorEquiv`) and, when $`L` is formally étale over $`F`,
+intrinsic continuous forms $`\Omega^1_{\mathrm{cont}}(L/K)`
+({forward}`AlgEquiv.laurentDifferentialEquiv`, upgraded to
+{forward}`AlgEquiv.laurentDifferentialContinuousEquiv` under {name}`IsModuleTopology` $`F` $`L`)
+with
+{name (full := TauCeti.LaurentSeries.Level.ContinuousKaehlerDifferential)}`Level.ContinuousKaehlerDifferential`
+$`K` $`d`, sending $`d x` to $`d_u(e(x))`, intertwining differential traces, and computing
+{name (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.residue)}`Extension.ContinuousKaehlerDifferential.residue`
+$`K` $`L` $`\omega` as the $`u^{-1}`-coefficient in the chart parameter $`u` independently of the
+choice of chart.
 
 ## Main definitions
 
-* `Extension.ContinuousKaehlerDifferential.equivLevelContinuousKaehlerDifferential K d`: the
-  continuous `Level K d`-linear equivalence
-  `Extension.ContinuousKaehlerDifferential K (Level K d) ≃L[Level K d]
-  Level.ContinuousKaehlerDifferential K d`.
-* `AlgEquiv.laurentDifferentialTensorEquiv`: the `F`-linear equivalence
-  `L ⊗[F] Ω ≃ₗ[F] Level.ContinuousKaehlerDifferential K d` induced by `e : L ≃ₐ[F] Level K d`.
-* `AlgEquiv.laurentDifferentialEquiv` and `AlgEquiv.laurentDifferentialContinuousEquiv`: the
-  `F`-linear and continuous `F`-linear equivalences
-  `Extension.ContinuousKaehlerDifferential K L ≃ Level.ContinuousKaehlerDifferential K d` induced by
-  a level chart `e : L ≃ₐ[F] Level K d`.
+* {forward}`TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.equivLevelContinuousKaehlerDifferential`
+  applied to $`K` and $`d`: the continuous {name (full := TauCeti.LaurentSeries.Level)}`Level` $`K`
+  $`d`-linear equivalence from
+  {name (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential)}`Extension.ContinuousKaehlerDifferential`
+  $`K` $`(\operatorname{Level}(K, d))` to
+  {name (full := TauCeti.LaurentSeries.Level.ContinuousKaehlerDifferential)}`Level.ContinuousKaehlerDifferential`
+  $`K` $`d`.
+* {forward}`AlgEquiv.laurentDifferentialTensorEquiv`: the $`F`-linear equivalence from
+  $`L \otimes_{F} \Omega` to
+  {name (full := TauCeti.LaurentSeries.Level.ContinuousKaehlerDifferential)}`Level.ContinuousKaehlerDifferential`
+  $`K` $`d` induced by $`e`, an $`F`-algebra isomorphism from $`L` to $`\operatorname{Level}(K, d)`.
+* {forward}`AlgEquiv.laurentDifferentialEquiv` and
+  {forward}`AlgEquiv.laurentDifferentialContinuousEquiv`: the $`F`-linear and continuous $`F`-linear
+  equivalences from
+  {name (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential)}`Extension.ContinuousKaehlerDifferential`
+  $`K` $`L` to
+  {name (full := TauCeti.LaurentSeries.Level.ContinuousKaehlerDifferential)}`Level.ContinuousKaehlerDifferential`
+  $`K` $`d` induced by a level chart $`e`, an $`F`-algebra isomorphism from $`L` to
+  $`\operatorname{Level}(K, d)`.
 
 ## Main results
 
-* `TauCeti.LaurentSeries.Extension.ringEquivLaurentSeries_derivation_level`: `d/dt` on `Level K d`
-  in the level parameter `u`.
-* `Extension.ContinuousKaehlerDifferential.equivLevelContinuousKaehlerDifferential_D`:
-  `equivLevelContinuousKaehlerDifferential K d` sends `D K (Level K d) x` to
-  `Level.ContinuousKaehlerDifferential.D K d x`.
-* `Extension.ContinuousKaehlerDifferential.trace_equivLevelContinuousKaehlerDifferential`,
-  `Level.ContinuousKaehlerDifferential.trace_D`, and
-  `residue_eq_coeff_equivLevelContinuousKaehlerDifferential`: compatibility of
-  `equivLevelContinuousKaehlerDifferential K d` with traces, differentials, and `u⁻¹`-residues.
-* `Extension.ContinuousKaehlerDifferential.residue_eq_levelResidue` and
-  `Extension.ContinuousKaehlerDifferential.residue_eq_residueOfFinrankEq`: agreement of the
-  intrinsic differential residue on `Ω¹_cont(L/K)` with `Level.residue` and
-  `Level.residueOfFinrankEq`.
-* `AlgEquiv.trace_laurentDifferentialTensorEquiv`, `AlgEquiv.residueBaseChange_eq_coeff`, and
-  `AlgEquiv.coeff_laurentDifferentialTensorEquiv_eq`: chart compatibility and chart independence on
-  `L ⊗[F] Ω`.
-* `AlgEquiv.laurentDifferentialEquiv_D`, `AlgEquiv.trace_laurentDifferentialEquiv`,
-  `AlgEquiv.residue_eq_coeff_laurentDifferentialEquiv`, and
-  `AlgEquiv.coeff_laurentDifferentialEquiv_eq`: chart transport of `d`, trace-residue compatibility,
-  and chart independence on `Ω¹_cont(L/K)`.
+* {forward}`TauCeti.LaurentSeries.Extension.ringEquivLaurentSeries_derivation_level`: $`d/dt` on
+  {name (full := TauCeti.LaurentSeries.Level)}`Level` $`K` $`d` in the level parameter $`u`.
+* {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.equivLevelContinuousKaehlerDifferential_D)}`Extension.ContinuousKaehlerDifferential.equivLevelContinuousKaehlerDifferential_D`:
+  {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.equivLevelContinuousKaehlerDifferential)}`equivLevelContinuousKaehlerDifferential`
+  applied to $`K` and $`d` sends
+  {name (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.D)}`D` $`K`
+  $`(\operatorname{Level}(K, d))` $`x` to
+  {name (full := TauCeti.LaurentSeries.Level.ContinuousKaehlerDifferential.D)}`Level.ContinuousKaehlerDifferential.D`
+  $`K` $`d` $`x`.
+* {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.trace_equivLevelContinuousKaehlerDifferential)}`Extension.ContinuousKaehlerDifferential.trace_equivLevelContinuousKaehlerDifferential`,
+  {forward (full := TauCeti.LaurentSeries.Level.ContinuousKaehlerDifferential.trace_D)}`Level.ContinuousKaehlerDifferential.trace_D`,
+  and
+  {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.residue_eq_coeff_equivLevelContinuousKaehlerDifferential)}`residue_eq_coeff_equivLevelContinuousKaehlerDifferential`:
+  compatibility of
+  {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.equivLevelContinuousKaehlerDifferential)}`equivLevelContinuousKaehlerDifferential`
+  applied to $`K` and $`d` with traces, differentials, and $`u^{-1}`-residues.
+* {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.residue_eq_levelResidue)}`Extension.ContinuousKaehlerDifferential.residue_eq_levelResidue`
+  and
+  {forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.residue_eq_residueOfFinrankEq)}`Extension.ContinuousKaehlerDifferential.residue_eq_residueOfFinrankEq`:
+  agreement of the intrinsic differential residue on $`\Omega^1_{\mathrm{cont}}(L/K)` with
+  {name (full := TauCeti.LaurentSeries.Level.residue)}`Level.residue` and
+  {name (full := TauCeti.LaurentSeries.Level.residueOfFinrankEq)}`Level.residueOfFinrankEq`.
+* {forward}`AlgEquiv.trace_laurentDifferentialTensorEquiv`,
+  {forward}`AlgEquiv.residueBaseChange_eq_coeff`, and
+  {forward}`AlgEquiv.coeff_laurentDifferentialTensorEquiv_eq`: chart compatibility and chart
+  independence on $`L \otimes_{F} \Omega`.
+* {forward}`AlgEquiv.laurentDifferentialEquiv_D`,
+  {forward}`AlgEquiv.trace_laurentDifferentialEquiv`,
+  {forward}`AlgEquiv.residue_eq_coeff_laurentDifferentialEquiv`, and
+  {forward}`AlgEquiv.coeff_laurentDifferentialEquiv_eq`: chart transport of $`d`, trace-residue
+  compatibility, and chart independence on $`\Omega^1_{\mathrm{cont}}(L/K)`.
 
 ## References
 
-* J. Tate, *Residues of differentials on curves*, Ann. Sci. ÉNS 1 (1968), Theorem 1, for the
+* J. Tate, _Residues of differentials on curves_, Ann. Sci. ÉNS 1 (1968), Theorem 1, for the
   compatibility of trace-defined residues with local uniformizer coordinates.
 -/
 
@@ -87,8 +126,8 @@ namespace TauCeti.LaurentSeries.Extension
 
 section LevelDerivation
 
-/-- On a finite separable ramified level `Level K d` (`t = u ^ d`), the canonical derivation
-`d/dt` acts in the level variable `u` as `(d x / d u) / (d(u ^ d) / d u)`. -/
+/-- On a finite separable ramified level {lean}`Level K d` ($`t = u^d`), the canonical derivation
+$`d/dt` acts in the level variable $`u` as $`(d x / d u) / (d(u^d) / d u)`. -/
 theorem ringEquivLaurentSeries_derivation_level {K : Type*} [Field K] {d : ℕ+}
     [NeZero ((d : ℕ) : K)] (x : Level K d) :
     Level.ringEquivLaurentSeries K d (derivation K (Level K d) x) =
@@ -119,12 +158,12 @@ section Level
 
 variable (K : Type*) [Field K] (d : ℕ+) [NeZero ((d : ℕ) : K)]
 
-/-- **Equivalence with explicit ramified-level one-forms.** For `d` nonzero in `K`, `Level K d` is
-formally étale over `K⸨X⸩`, and the continuous `Level K d`-linear equivalence
-`equivLevelContinuousKaehlerDifferential K d` identifies
-`Extension.ContinuousKaehlerDifferential K (Level K d)` with
-`Level.ContinuousKaehlerDifferential K d` by matching their base-change decompositions over
-`Ω¹_cont(K⸨X⸩/K)`. -/
+/-- *Equivalence with explicit ramified-level one-forms.* For {lean}`d` nonzero in {lean}`K`,
+{lean}`Level K d` is formally étale over {lean}`K⸨X⸩`, and the continuous {lean}`Level K d`-linear
+equivalence {lean}`equivLevelContinuousKaehlerDifferential K d` identifies
+{lean}`Extension.ContinuousKaehlerDifferential K (Level K d)` with
+{lean}`Level.ContinuousKaehlerDifferential K d` by matching their base-change decompositions over
+$`\Omega^1_{\mathrm{cont}}(K(\!(X)\!)/K)`. -/
 noncomputable def equivLevelContinuousKaehlerDifferential :
     ContinuousKaehlerDifferential K (Level K d) ≃L[Level K d]
       Level.ContinuousKaehlerDifferential K d :=
@@ -163,8 +202,8 @@ theorem equivLevelContinuousKaehlerDifferential_symm_map
   simpa using
     equivLevelContinuousKaehlerDifferential_symm_tensorEquiv (K := K) (d := d) (1 ⊗ₜ[K⸨X⸩] ω)
 
-/-- In coordinates, `equivLevelContinuousKaehlerDifferential K d` converts `x dt` into
-`(x * d u ^ (d - 1)) du`. -/
+/-- In coordinates, {lean}`equivLevelContinuousKaehlerDifferential K d` converts $`x \, dt` into
+$`(x \cdot d(u)^{d - 1})(du)`. -/
 theorem equivLevel_equivLevelContinuousKaehlerDifferential
     (ω : ContinuousKaehlerDifferential K (Level K d)) :
     Level.ContinuousKaehlerDifferential.equivLevel K d
@@ -178,8 +217,9 @@ theorem equivLevel_equivLevelContinuousKaehlerDifferential
     TauCeti.ContinuousKaehlerDifferential.equivLaurentSeries_D_single_one]
   simp [smul_eq_mul]
 
-/-- Under `equivLevelContinuousKaehlerDifferential K d`, the formally étale differential
-`D K (Level K d) x` is the level differential `Level.ContinuousKaehlerDifferential.D K d x`. -/
+/-- Under {lean}`equivLevelContinuousKaehlerDifferential K d`, the formally étale differential
+{lean}`D K (Level K d) x` is the level differential
+{lean}`Level.ContinuousKaehlerDifferential.D K d x`. -/
 @[simp]
 theorem equivLevelContinuousKaehlerDifferential_D (x : Level K d) :
     equivLevelContinuousKaehlerDifferential K d (D K (Level K d) x) =
@@ -197,7 +237,7 @@ theorem equivLevelContinuousKaehlerDifferential_symm_D (x : Level K d) :
   (equivLevelContinuousKaehlerDifferential K d).symm_apply_eq.mpr
     (equivLevelContinuousKaehlerDifferential_D x).symm
 
-/-- `equivLevelContinuousKaehlerDifferential K d` intertwines the intrinsic formally étale
+/-- {lean}`equivLevelContinuousKaehlerDifferential K d` intertwines the intrinsic formally étale
 differential trace with the explicit level differential trace. -/
 @[simp]
 theorem trace_equivLevelContinuousKaehlerDifferential
@@ -211,7 +251,7 @@ theorem trace_equivLevelContinuousKaehlerDifferential
   | tmul g ω => simp
   | add x y hx hy => simp [hx, hy]
 
-/-- The trace of `d_u x` is the base differential `d(Tr_{L/F} x)`. -/
+/-- The trace of $`d_u x` is the base differential $`d(\operatorname{Tr}_{L/F} x)`. -/
 @[simp]
 theorem _root_.TauCeti.LaurentSeries.Level.ContinuousKaehlerDifferential.trace_D
     (x : Level K d) :
@@ -221,9 +261,10 @@ theorem _root_.TauCeti.LaurentSeries.Level.ContinuousKaehlerDifferential.trace_D
   rw [← equivLevelContinuousKaehlerDifferential_D,
     trace_equivLevelContinuousKaehlerDifferential, ContinuousKaehlerDifferential.trace_D]
 
-/-- **`Res_F(Tr_{L/F} ω) = Res_L(ω)` on a finite separable ramified level.** For `L = Level K d`
-with `d` nonzero in `K`, the trace-defined residue `residue K (Level K d) ω` equals the coefficient
-of `u⁻¹` of `ω` read in the level uniformizer `u`. -/
+/-- *$`\operatorname{Res}_F(\operatorname{Tr}_{L/F} \omega) = \operatorname{Res}_L(\omega)` on a
+finite separable ramified level.* For $`L =` {lean}`Level K d` with {lean}`d` nonzero in {lean}`K`,
+the trace-defined residue {lean}`residue K (Level K d) ω` equals the coefficient of $`u^{-1}` of
+{lean}`ω` read in the level uniformizer $`u`. -/
 theorem residue_eq_coeff_equivLevelContinuousKaehlerDifferential
     (ω : ContinuousKaehlerDifferential K (Level K d)) :
     residue K (Level K d) ω =
@@ -233,9 +274,9 @@ theorem residue_eq_coeff_equivLevelContinuousKaehlerDifferential
   rw [residue_apply, ← trace_equivLevelContinuousKaehlerDifferential,
     Level.ContinuousKaehlerDifferential.residue_trace]
 
-/-- On a finite separable ramified level `Level K d` (`[NeZero ((d : ℕ) : K)]`), the intrinsic
-differential residue `residue K (Level K d)` agrees with `Level.residue K d` on the `dt`-coordinate
-`equivSelf K (Level K d) ω`. -/
+/-- On a finite separable ramified level {lean}`Level K d` ({lean}`[NeZero ((d : ℕ) : K)]`), the
+intrinsic differential residue {lean}`residue K (Level K d)` agrees with {lean}`Level.residue K d`
+on the $`dt`-coordinate {lean}`equivSelf K (Level K d) ω`. -/
 theorem residue_eq_levelResidue (ω : ContinuousKaehlerDifferential K (Level K d)) :
     residue K (Level K d) ω = Level.residue K d (equivSelf K (Level K d) ω) := by
   rw [residue_eq_coeff_neg_one_trace, Level.coeff_neg_one_trace, ← Level.residue_apply]
@@ -244,9 +285,9 @@ end Level
 
 section FiniteExtension
 
-/-- Over an algebraically closed coefficient field `K` of characteristic zero, the intrinsic
-residue `residue K L` on `Ω¹_cont(L/K)` agrees with `Level.residueOfFinrankEq` applied to the
-`dt`-coordinate `equivSelf K L ω`. -/
+/-- Over an algebraically closed coefficient field {lean}`K` of characteristic zero, the intrinsic
+residue {lean}`residue K L` on $`\Omega^1_{\mathrm{cont}}(L/K)` agrees with
+{name}`Level.residueOfFinrankEq` applied to the $`dt`-coordinate {lean}`equivSelf K L ω`. -/
 theorem residue_eq_residueOfFinrankEq {K L : Type*} [Field K] [IsAlgClosed K] [CharZero K]
     [Field L] [Algebra K⸨X⸩ L] [Algebra K L] [IsScalarTower K K⸨X⸩ L]
     [Algebra.FormallyEtale K⸨X⸩ L] {d : ℕ+} (h : Module.finrank K⸨X⸩ L = d)
@@ -272,7 +313,7 @@ variable {K : Type*} [Field K] {L : Type*} [CommRing L] [Algebra K⸨X⸩ L]
 
 /-- A level chart identifies scalar-extended forms with the continuous forms of that
 level. This is an equivalence over the base Laurent field; scalar multiplication by
-`x : L` corresponds to multiplication by `e x` on the target. -/
+$`x : L` corresponds to multiplication by $`e(x)` on the target. -/
 noncomputable def laurentDifferentialTensorEquiv (e : L ≃ₐ[K⸨X⸩] TauCeti.LaurentSeries.Level K d) :
     L ⊗[K⸨X⸩] ContinuousKaehlerDifferential K ≃ₗ[K⸨X⸩]
       TauCeti.LaurentSeries.Level.ContinuousKaehlerDifferential K d :=
@@ -325,7 +366,7 @@ theorem trace_laurentDifferentialTensorEquiv
     rw [Algebra.trace_eq_of_algEquiv e]
   | add η θ hη hθ => simp [hη, hθ]
 
-/-- **Trace-residue compatibility in any level chart.** The residue of the trace
+/-- *Trace-residue compatibility in any level chart.* The residue of the trace
 of a scalar-extended form is the coefficient residue in the level parameter. -/
 theorem residueBaseChange_eq_coeff (e : L ≃ₐ[K⸨X⸩] TauCeti.LaurentSeries.Level K d)
     (η : L ⊗[K⸨X⸩] ContinuousKaehlerDifferential K) :
@@ -336,7 +377,7 @@ theorem residueBaseChange_eq_coeff (e : L ≃ₐ[K⸨X⸩] TauCeti.LaurentSeries
   rw [residueBaseChange_apply, ← trace_laurentDifferentialTensorEquiv e]
   exact residue_trace _
 
-/-- **Independence of the level chart.** Two isomorphisms with ramified levels give
+/-- *Independence of the level chart.* Two isomorphisms with ramified levels give
 the same coefficient residue on scalar-extended forms. The levels need not be
 identified in advance. -/
 theorem coeff_laurentDifferentialTensorEquiv_eq {n : ℕ+} [NeZero ((n : ℕ) : K)]
@@ -360,9 +401,10 @@ open TauCeti.LaurentSeries
 variable {K : Type*} [Field K] {L : Type*} [CommRing L] [Algebra K⸨X⸩ L] [Algebra K L]
   [IsScalarTower K K⸨X⸩ L] [Algebra.FormallyEtale K⸨X⸩ L] {d : ℕ+} [NeZero ((d : ℕ) : K)]
 
-/-- A level chart `e : L ≃ₐ[K⸨X⸩] Level K d` on a formally étale `K⸨X⸩`-algebra `L` identifies
-`Extension.ContinuousKaehlerDifferential K L` with `Level.ContinuousKaehlerDifferential K d` over
-`K⸨X⸩`, semilinearly with respect to `e`. -/
+/-- A level chart {lean}`e : L ≃ₐ[K⸨X⸩] Level K d` on a formally étale {lean}`K⸨X⸩`-algebra
+{lean}`L` identifies {lean}`Extension.ContinuousKaehlerDifferential K L` with
+{lean}`Level.ContinuousKaehlerDifferential K d` over {lean}`K⸨X⸩`, semilinearly with respect to
+{lean}`e`. -/
 noncomputable def laurentDifferentialEquiv (e : L ≃ₐ[K⸨X⸩] Level K d) :
     Extension.ContinuousKaehlerDifferential K L ≃ₗ[K⸨X⸩]
       Level.ContinuousKaehlerDifferential K d :=
@@ -370,8 +412,10 @@ noncomputable def laurentDifferentialEquiv (e : L ≃ₐ[K⸨X⸩] Level K d) :
     ((Extension.ContinuousKaehlerDifferential.equivLevelContinuousKaehlerDifferential
       K d).toLinearEquiv.restrictScalars K⸨X⸩)
 
-/-- `e.laurentDifferentialEquiv` transports along `e` via `mapAlgHom` and then identifies with
-explicit level one-forms via `equivLevelContinuousKaehlerDifferential K d`. -/
+/-- {lean}`e.laurentDifferentialEquiv` transports along {lean}`e` via {name}`mapAlgHom` and then
+identifies with explicit level one-forms via
+{forward (full := TauCeti.LaurentSeries.Extension.ContinuousKaehlerDifferential.equivLevelContinuousKaehlerDifferential)}`equivLevelContinuousKaehlerDifferential`
+applied to $`K` and $`d`. -/
 theorem laurentDifferentialEquiv_apply (e : L ≃ₐ[K⸨X⸩] Level K d)
     (ω : Extension.ContinuousKaehlerDifferential K L) :
     e.laurentDifferentialEquiv ω =
@@ -380,9 +424,10 @@ theorem laurentDifferentialEquiv_apply (e : L ≃ₐ[K⸨X⸩] Level K d)
           (e : L →ₐ[K⸨X⸩] Level K d) ω) := by
   simp [laurentDifferentialEquiv, Extension.ContinuousKaehlerDifferential.congrLinearEquiv_apply]
 
-/-- The inverse of `e.laurentDifferentialEquiv` applies
-`(equivLevelContinuousKaehlerDifferential K d).symm` followed by
-`mapAlgHom (e.symm : Level K d →ₐ[K⸨X⸩] L)`. -/
+/-- The inverse of {lean}`e.laurentDifferentialEquiv` applies
+{lean}`(Extension.ContinuousKaehlerDifferential.equivLevelContinuousKaehlerDifferential K d).symm`
+followed by
+{lean}`Extension.ContinuousKaehlerDifferential.mapAlgHom (e.symm : Level K d →ₐ[K⸨X⸩] L)`. -/
 theorem laurentDifferentialEquiv_symm_apply (e : L ≃ₐ[K⸨X⸩] Level K d)
     (ω : Level.ContinuousKaehlerDifferential K d) :
     e.laurentDifferentialEquiv.symm ω =
@@ -443,8 +488,8 @@ theorem laurentDifferentialEquiv_symm_smul (e : L ≃ₐ[K⸨X⸩] Level K d) (x
   apply e.laurentDifferentialEquiv.symm_apply_eq.mpr
   simp
 
-/-- A level chart sends the étale differential `d x` on `L` to the level differential `d_u (e x)`
-in the level parameter `u`. -/
+/-- A level chart sends the étale differential $`d x` on {lean}`L` to the level differential
+$`d_u(e(x))` in the level parameter $`u`. -/
 @[simp]
 theorem laurentDifferentialEquiv_D (e : L ≃ₐ[K⸨X⸩] Level K d) (x : L) :
     e.laurentDifferentialEquiv (Extension.ContinuousKaehlerDifferential.D K L x) =
@@ -460,8 +505,8 @@ theorem laurentDifferentialEquiv_symm_D (e : L ≃ₐ[K⸨X⸩] Level K d) (x : 
   apply e.laurentDifferentialEquiv.symm_apply_eq.mpr
   simp
 
-/-- A level chart intertwines the intrinsic differential trace on `Ω¹_cont(L/K)` with the explicit
-level differential trace. -/
+/-- A level chart intertwines the intrinsic differential trace on $`\Omega^1_{\mathrm{cont}}(L/K)`
+with the explicit level differential trace. -/
 @[simp]
 theorem trace_laurentDifferentialEquiv (e : L ≃ₐ[K⸨X⸩] Level K d)
     (ω : Extension.ContinuousKaehlerDifferential K L) :
@@ -478,9 +523,10 @@ theorem trace_laurentDifferentialEquiv_symm (e : L ≃ₐ[K⸨X⸩] Level K d)
       Level.ContinuousKaehlerDifferential.trace K d ω := by
   rw [← trace_laurentDifferentialEquiv e, LinearEquiv.apply_symm_apply]
 
-/-- **Trace-residue compatibility on `Ω¹_cont(L/K)` in any level chart.** For `e : L ≃ₐ[K⸨X⸩]
-Level K d` with `d` nonzero in `K`, the intrinsic trace-defined residue `residue K L ω` equals the
-`u⁻¹`-coefficient of `e.laurentDifferentialEquiv ω` in the level parameter `u`. -/
+/-- *Trace-residue compatibility on $`\Omega^1_{\mathrm{cont}}(L/K)` in any level chart.* For
+{lean}`(e : L ≃ₐ[K⸨X⸩] Level K d)` with {lean}`d` nonzero in {lean}`K`, the intrinsic trace-defined
+residue $`\operatorname{residue}(K, L, \omega)` equals the $`u^{-1}`-coefficient of
+{lean}`e.laurentDifferentialEquiv ω` in the level parameter $`u`. -/
 theorem residue_eq_coeff_laurentDifferentialEquiv (e : L ≃ₐ[K⸨X⸩] Level K d)
     (ω : Extension.ContinuousKaehlerDifferential K L) :
     Extension.ContinuousKaehlerDifferential.residue K L ω =
@@ -490,8 +536,8 @@ theorem residue_eq_coeff_laurentDifferentialEquiv (e : L ≃ₐ[K⸨X⸩] Level 
   rw [Extension.ContinuousKaehlerDifferential.residue_apply, ← trace_laurentDifferentialEquiv e,
     residue_trace]
 
-/-- **Chart-independence of residues on intrinsic continuous one-forms.** Any two separable level
-charts yield the same coefficient residue on `Ω¹_cont(L/K)`. -/
+/-- *Chart-independence of residues on intrinsic continuous one-forms.* Any two separable level
+charts yield the same coefficient residue on $`\Omega^1_{\mathrm{cont}}(L/K)`. -/
 theorem coeff_laurentDifferentialEquiv_eq {n : ℕ+} [NeZero ((n : ℕ) : K)]
     (e : L ≃ₐ[K⸨X⸩] Level K d) (e' : L ≃ₐ[K⸨X⸩] Level K n)
     (ω : Extension.ContinuousKaehlerDifferential K L) :
@@ -503,8 +549,9 @@ theorem coeff_laurentDifferentialEquiv_eq {n : ℕ+} [NeZero ((n : ℕ) : K)]
         (e'.laurentDifferentialEquiv ω))).coeff (-1) := by
   rw [← residue_eq_coeff_laurentDifferentialEquiv e, ← residue_eq_coeff_laurentDifferentialEquiv e']
 
-/-- When `L` carries the `K⸨X⸩`-module topology, `e.laurentDifferentialEquiv` upgrades to a
-continuous `K⸨X⸩`-linear equivalence with the valuation-topologized level one-forms. -/
+/-- When {lean}`L` carries the {lean}`K⸨X⸩`-module topology, {lean}`e.laurentDifferentialEquiv`
+upgrades to a continuous {lean}`K⸨X⸩`-linear equivalence with the valuation-topologized level
+one-forms. -/
 noncomputable def laurentDifferentialContinuousEquiv [TopologicalSpace L]
     [IsModuleTopology K⸨X⸩ L] (e : L ≃ₐ[K⸨X⸩] Level K d) :
     Extension.ContinuousKaehlerDifferential K L ≃L[K⸨X⸩]

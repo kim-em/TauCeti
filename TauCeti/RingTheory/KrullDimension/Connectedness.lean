@@ -13,52 +13,60 @@ import Mathlib.RingTheory.KrullDimension.Field
 import TauCeti.RingTheory.KrullDimension.Quotient
 import TauCeti.RingTheory.Spectrum.Prime.Basic
 import TauCeti.RingTheory.Spectrum.Prime.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The connectedness dimension of a ring
 
-The *connectedness dimension* `c(R)` of a commutative ring `R` measures how much of `Spec R`
-must be removed to disconnect it. It is the minimum of `dim R` and of the dimensions of the
-intersections `X₁ ∩ X₂`, where `X₁` and `X₂` are the closures of the unions of the two sides of a
-partition of the irreducible components of `Spec R` into two nonempty sets. The components are the
-closed sets `V(P)` for the minimal primes `P` of `R`, so `X₁ ∩ X₂ = V(⋂ 𝒞₁ + ⋂ 𝒞₂)`, and every
-dimension is that of a quotient ring. When `R` has finitely many minimal primes these unions are
-already closed.
+The _connectedness dimension_ $`c(R)` of a commutative ring $`R` measures how much of
+$`\operatorname{Spec} R` must be removed to disconnect it. It is the minimum of $`\dim R` and of the
+dimensions of the intersections $`X_1 \cap X_2`, where $`X_1` and $`X_2` are the closures of the
+unions of the two sides of a partition of the irreducible components of $`\operatorname{Spec} R`
+into two nonempty sets. The components are the closed sets $`V(P)` for the minimal primes $`P` of
+$`R`, so $`X_1 \cap X_2 = V(\bigcap \mathcal{C}_1 + \bigcap \mathcal{C}_2)`, and every dimension is
+that of a quotient ring. When $`R` has finitely many minimal primes these unions are already closed.
 
-When `R` has finitely many minimal primes, for instance when `R` is Noetherian, this is
-Grothendieck's closed-disconnector description: `c(R)` is the least dimension of a closed subset
-`Z = V(J)` of `Spec R` whose complement is not connected
-(`TauCeti.ringConnectednessDim_eq_iInf`). As in Mathlib, a connected space is nonempty, so
-`Z = Spec R` is always a candidate; it accounts for the term `dim R`, and is the only candidate
-when `Spec R` is irreducible (`TauCeti.ringConnectednessDim_eq_ringKrullDim`). A partition of the
-components gives the disconnector `X₁ ∩ X₂`, and conversely the components meeting either side of
-a disconnection of `Spec R ∖ Z` give a partition with `X₁ ∩ X₂ ⊆ Z`.
+When $`R` has finitely many minimal primes, for instance when $`R` is Noetherian, this is
+Grothendieck's closed-disconnector description: $`c(R)` is the least dimension of a closed subset
+$`Z = V(J)` of $`\operatorname{Spec} R` whose complement is not connected
+({forward}`TauCeti.ringConnectednessDim_eq_iInf`). As in Mathlib, a connected space is nonempty, so
+$`Z = \operatorname{Spec} R` is always a candidate; it accounts for the term $`\dim R`, and is the
+only candidate when $`\operatorname{Spec} R` is irreducible
+({forward}`TauCeti.ringConnectednessDim_eq_ringKrullDim`). A partition of the components gives the
+disconnector $`X_1 \cap X_2`, and conversely the components meeting either side of a disconnection
+of $`\operatorname{Spec} R \setminus Z` give a partition with $`X_1 \cap X_2 \subseteq Z`.
 
 For a local ring with finitely many minimal primes (for instance a Noetherian local ring),
-`c(R) ≥ 1` says exactly that the punctured spectrum `Spec R ∖ {𝔪}` is connected
-(`TauCeti.one_le_ringConnectednessDim_iff`). This is the form in which the connectedness
-dimension enters the theorems of Hartshorne and Grothendieck, the latter bounding the
-connectedness dimension of `A ⧸ I` below by `c(A) - ara(I) - 1` for a complete local ring `A`,
-with `ara` the arithmetic rank (`Ideal.arithmeticRank`).
+$`c(R) \ge 1` says exactly that the punctured spectrum
+$`\operatorname{Spec} R \setminus \{\mathfrak{m}\}` is connected
+({forward}`TauCeti.one_le_ringConnectednessDim_iff`). This is the form in which the connectedness
+dimension enters the theorems of Hartshorne and Grothendieck, the latter bounding the connectedness
+dimension of $`A / I` below by $`c(A) - \operatorname{ara}(I) - 1` for a complete local ring $`A`,
+with $`\operatorname{ara}` the arithmetic rank
+({name (scope := "TauCeti.RingTheory.Ideal.ArithmeticRank")}`Ideal.arithmeticRank`).
 
 ## Main definitions
 
-* `TauCeti.ringConnectednessDim R`: the connectedness dimension of `R`, in `WithBot ℕ∞`.
+* {forward}`TauCeti.ringConnectednessDim` $`R`: the connectedness dimension of $`R`, in
+  {lean}`WithBot ℕ∞`.
 
 ## Main results
 
-* `TauCeti.le_ringConnectednessDim_iff`: computation by partitions of the minimal primes.
-* `TauCeti.ringConnectednessDim_eq_ringKrullDim`: with at most one minimal prime, `c(R) = dim R`.
-* `TauCeti.ringConnectednessDim_le_of_not_isConnected` and `TauCeti.ringConnectednessDim_eq_iInf`:
-  the closed-disconnector description.
-* `TauCeti.one_le_ringConnectednessDim_iff`: for a local ring with finitely many minimal primes,
-  `1 ≤ c(R)` if and only if the punctured spectrum is connected.
+* {forward}`TauCeti.le_ringConnectednessDim_iff`: computation by partitions of the minimal primes.
+* {forward}`TauCeti.ringConnectednessDim_eq_ringKrullDim`: with at most one minimal prime,
+  $`c(R) = \dim R`.
+* {forward}`TauCeti.ringConnectednessDim_le_of_not_isConnected` and
+  {forward}`TauCeti.ringConnectednessDim_eq_iInf`: the closed-disconnector description.
+* {forward}`TauCeti.one_le_ringConnectednessDim_iff`: for a local ring with finitely many minimal
+  primes, $`1 \le c(R)` if and only if the punctured spectrum is connected.
 
 ## References
 
 * A. Grothendieck, *Cohomologie locale des faisceaux cohérents et théorèmes de Lefschetz locaux
   et globaux* (SGA 2), Exposé XIII, §2.
-* M. P. Brodmann and R. Y. Sharp, *Local cohomology*, 2nd ed., Cambridge University Press (2013),
+* M. P. Brodmann and R. Y. Sharp, _Local cohomology_, 2nd ed., Cambridge University Press (2013),
   Chapter 19.
 * [Stacks Project, Section 52.14](https://stacks.math.columbia.edu/tag/0ECM), connectedness.
 -/
@@ -71,11 +79,12 @@ namespace TauCeti
 
 variable (R : Type*) [CommRing R]
 
-/-- The **connectedness dimension** of `R`: the minimum of the Krull dimension of `R` and of the
-dimensions of `R ⧸ (⋂ 𝒞 + ⋂ 𝒞ᶜ)`, over all partitions of the minimal primes of `R` into two
-nonempty sets `𝒞` and `𝒞ᶜ`. Geometrically, `V(⋂ 𝒞 + ⋂ 𝒞ᶜ)` is the intersection of the closures
-of the unions of the irreducible components of `Spec R` on the two sides; when `R` has finitely
-many minimal primes, these unions are already closed. -/
+/-- The *connectedness dimension* of {lean}`R`: the minimum of the Krull dimension of {lean}`R` and
+of the dimensions of $`R / (\bigcap \mathcal{C} + \bigcap \mathcal{C}^c)`, over all partitions of
+the minimal primes of {lean}`R` into two nonempty sets $`\mathcal{C}` and $`\mathcal{C}^c`.
+Geometrically, $`V(\bigcap \mathcal{C} + \bigcap \mathcal{C}^c)` is the intersection of the closures
+of the unions of the irreducible components of $`\operatorname{Spec} R` on the two sides; when
+{lean}`R` has finitely many minimal primes, these unions are already closed. -/
 noncomputable def ringConnectednessDim : WithBot ℕ∞ :=
   ringKrullDim R ⊓ ⨅ (C : Set (Ideal R)) (_ : C ⊆ minimalPrimes R) (_ : C.Nonempty)
     (_ : (minimalPrimes R \ C).Nonempty), ringKrullDim (R ⧸ (sInf C ⊔ sInf (minimalPrimes R \ C)))
@@ -93,7 +102,7 @@ theorem ringConnectednessDim_le_ringKrullDim_quotient {C : Set (Ideal R)}
     ringConnectednessDim R ≤ ringKrullDim (R ⧸ (sInf C ⊔ sInf (minimalPrimes R \ C))) :=
   inf_le_right.trans (iInf₂_le_of_le C hC (iInf₂_le h₁ h₂))
 
-/-- **Computation by component partitions.** A lower bound for the connectedness dimension is a
+/-- *Computation by component partitions.* A lower bound for the connectedness dimension is a
 lower bound for the Krull dimension and for the dimension of the intersection of the two unions
 of components of every partition of the minimal primes into two nonempty sets. -/
 theorem le_ringConnectednessDim_iff {n : WithBot ℕ∞} :
@@ -102,8 +111,9 @@ theorem le_ringConnectednessDim_iff {n : WithBot ℕ∞} :
         n ≤ ringKrullDim (R ⧸ (sInf C ⊔ sInf (minimalPrimes R \ C))) := by
   simp only [ringConnectednessDim, le_inf_iff, le_iInf_iff]
 
-/-- **The irreducible value.** If `R` has at most one minimal prime, so that `Spec R` is
-irreducible or empty, its connectedness dimension is its Krull dimension. -/
+/-- *The irreducible value.* If {lean}`R` has at most one minimal prime, so that
+$`\operatorname{Spec} R` is irreducible or empty, its connectedness dimension is its Krull
+dimension. -/
 theorem ringConnectednessDim_eq_ringKrullDim (h : (minimalPrimes R).Subsingleton) :
     ringConnectednessDim R = ringKrullDim R :=
   le_antisymm ringConnectednessDim_le_ringKrullDim <| le_ringConnectednessDim_iff.mpr
@@ -124,9 +134,10 @@ theorem ringConnectednessDim_eq_zero_of_field (K : Type*) [Field K] :
 
 /-! ### The closed-disconnector description -/
 
-/-- **Closed disconnectors bound the connectedness dimension.** If `R` has finitely many minimal
-primes and removing `V(J)` from `Spec R` leaves a space that is not connected (possibly empty),
-then the connectedness dimension of `R` is at most the dimension of `V(J)`. -/
+/-- *Closed disconnectors bound the connectedness dimension.* If {lean}`R` has finitely many minimal
+primes and removing $`V(J)` from $`\operatorname{Spec} R` leaves a space that is not connected
+(possibly empty), then the connectedness dimension of {lean}`R` is at most the dimension of $`V(J)`.
+-/
 theorem ringConnectednessDim_le_of_not_isConnected (hM : (minimalPrimes R).Finite) {J : Ideal R}
     (hJ : ¬IsConnected (zeroLocus (J : Set R))ᶜ) :
     ringConnectednessDim R ≤ ringKrullDim (R ⧸ J) := by
@@ -177,10 +188,10 @@ theorem ringConnectednessDim_le_of_not_isConnected (hM : (minimalPrimes R).Finit
   · have hpv : p ∈ v := ((le_iff_specializes p z).mp hpz).mem_open hv hzv
     exact hWv p hpW hpv
 
-/-- **The closed-disconnector description of the connectedness dimension.** If `R` has finitely
-many minimal primes, its connectedness dimension is the least dimension of a closed subset
-`V(J)` of `Spec R` whose complement is not connected; with Mathlib's convention that connected
-spaces are nonempty, `V(J) = Spec R` is such a subset. -/
+/-- *The closed-disconnector description of the connectedness dimension.* If {lean}`R` has finitely
+many minimal primes, its connectedness dimension is the least dimension of a closed subset $`V(J)`
+of $`\operatorname{Spec} R` whose complement is not connected; with Mathlib's convention that
+connected spaces are nonempty, $`V(J) = \operatorname{Spec} R` is such a subset. -/
 theorem ringConnectednessDim_eq_iInf (hM : (minimalPrimes R).Finite) :
     ringConnectednessDim R =
       ⨅ (J : Ideal R) (_ : ¬IsConnected (zeroLocus (J : Set R))ᶜ), ringKrullDim (R ⧸ J) := by
@@ -203,9 +214,9 @@ theorem ringConnectednessDim_eq_iInf (hM : (minimalPrimes R).Finite) :
     ⟨_, by rw [zeroLocus_sup]; exact fun h ↦ hQC h.1, hQC⟩
   exact (mem_zeroLocus_sInf_or C z).elim hzv hzu
 
-/-- **Connectedness of the punctured spectrum.** A local ring with finitely many minimal primes
-has connectedness dimension at least one exactly when its punctured spectrum `Spec R ∖ {𝔪}` is
-connected, in particular nonempty. -/
+/-- *Connectedness of the punctured spectrum.* A local ring with finitely many minimal primes has
+connectedness dimension at least one exactly when its punctured spectrum
+$`\operatorname{Spec} R \setminus \{\mathfrak{m}\}` is connected, in particular nonempty. -/
 theorem one_le_ringConnectednessDim_iff [IsLocalRing R] (hM : (minimalPrimes R).Finite) :
     1 ≤ ringConnectednessDim R ↔
       IsConnected ({IsLocalRing.closedPoint R}ᶜ : Set (PrimeSpectrum R)) := by

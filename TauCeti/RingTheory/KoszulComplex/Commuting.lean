@@ -8,72 +8,82 @@ module
 public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.LinearAlgebra.Pi
 public import TauCeti.LinearAlgebra.ExteriorAlgebra.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cohomological Koszul complex of a commuting family of endomorphisms
 
-Let `D : ι → Module.End R M` be a family of endomorphisms of a module `M`, indexed by a linearly
-ordered type `ι`. A Koszul cochain is a family `ω : Finset ι → M`, the coefficient `ω J` being
-the coefficient of the exterior monomial `e_J = e_{j₁} ∧ ⋯ ∧ e_{j_q}` (`j₁ < ⋯ < j_q`); the
-cochains of degree `q` are those supported on index sets of cardinality `q`
-(`TauCeti.koszulCochains`). The Koszul differential (`TauCeti.koszulCochainDifferential`) is
-`d = ∑ⱼ e_j ∧ D j`, that is
+Let $`D : \iota \to \operatorname{End}_R(M)` be a family of endomorphisms of a module $`M`, indexed
+by a linearly ordered type $`\iota`. A Koszul cochain is a family
+$`\omega : \operatorname{Finset}(\iota) \to M`, the coefficient $`\omega J` being the coefficient of
+the exterior monomial $`e_J = e_{j_1} \land \cdots \land e_{j_q}` ($`j_1 < \cdots < j_q`); the
+cochains of degree $`q` are those supported on index sets of cardinality $`q`
+({forward}`TauCeti.koszulCochains`). The Koszul differential
+({forward}`TauCeti.koszulCochainDifferential`) is $`d = \sum_j e_j \land D(j)`, that is
 
-`(d ω) J = ∑_{j ∈ J} (-1) ^ #{i ∈ J | i < j} • D j (ω (J.erase j))`,
+$`(d \omega)(J) = \sum_{j \in J} (-1)^{\#\{i \in J \mid i < j\}} \cdot D(j)(\omega(J \setminus \{j\}))`,
 
-the sign being the shuffle sign `TauCeti.ExteriorAlgebra.basisEraseSign j J` that moves `j` to
-the front of `J`. It raises the degree by one, and it squares to zero as soon as the `D j`
-commute pairwise (`TauCeti.koszulCochainDifferential_koszulCochainDifferential`), since the two
-orders of applying `D j` and `D k` carry opposite signs. When the `D j` are multiplications by
-elements `x_j` of a commutative ring this is the cohomological Koszul complex `K^•(x; M)`; in
-general it is the Koszul complex of `M` regarded as a module over the polynomial ring through
-the commuting operators.
+the sign being the shuffle sign {name}`TauCeti.ExteriorAlgebra.basisEraseSign` of $`j` and $`J` that
+moves $`j` to the front of $`J`. It raises the degree by one, and it squares to zero as soon as the
+$`D(j)` commute pairwise ({forward}`TauCeti.koszulCochainDifferential_koszulCochainDifferential`),
+since the two orders of applying $`D(j)` and $`D(k)` carry opposite signs. When the $`D(j)` are
+multiplications by elements $`x_j` of a commutative ring this is the cohomological Koszul complex
+$`K^\bullet(x; M)`; in general it is the Koszul complex of $`M` regarded as a module over the
+polynomial ring through the commuting operators.
 
-The main example is the twisted de Rham complex `(Ω^•(T), d + dφ ∧)` of a split torus `T`,
-written in the basis `dlog x_J` of differential forms: it is the Koszul complex of the twisted
-Euler operators `x_j ∂/∂x_j + x_j ∂φ/∂x_j` on the Laurent polynomial ring.
+The main example is the twisted de Rham complex $`(\Omega^\bullet(T), d + d\varphi \land)` of a
+split torus $`T`, written in the basis $`\operatorname{dlog}(x_J)` of differential forms: it is the
+Koszul complex of the twisted Euler operators
+$`x_j \partial/\partial x_j + x_j \partial\varphi/\partial x_j` on the Laurent polynomial ring.
 
-The Koszul contraction `ι_i` (`TauCeti.koszulCochainContraction`), the interior product with
-the dual basis vector `e_i^*`, satisfies Cartan's formula `d ∘ ι_i + ι_i ∘ d = D i`
-(`TauCeti.koszulCochainDifferential_koszulCochainContraction_add`) for any family. When the
-`D j` commute pairwise, `D i` acting on the coefficients is a chain endomorphism of the Koszul
-complex and `ι_i` is a null-homotopy of it, so `D i` annihilates Koszul cohomology.
+The Koszul contraction $`\iota_i` ({forward}`TauCeti.koszulCochainContraction`), the interior
+product with the dual basis vector $`e_i^*`, satisfies Cartan's formula
+$`d \circ \iota_i + \iota_i \circ d = D i`
+({forward}`TauCeti.koszulCochainDifferential_koszulCochainContraction_add`) for any family. When the
+$`D(j)` commute pairwise, $`D(i)` acting on the coefficients is a chain endomorphism of the Koszul
+complex and $`\iota_i` is a null-homotopy of it, so $`D(i)` annihilates Koszul cohomology.
 
-For a finite index type, the top-degree cochains are all cocycles, and the top cohomology is
-the cokernel `M ⧸ ∑ᵢ range (D i)` of the family (`TauCeti.koszulTopCohomologyEquiv`).
+For a finite index type, the top-degree cochains are all cocycles, and the top cohomology is the
+cokernel $`M / \sum_i \operatorname{range}(D(i))` of the family
+({forward}`TauCeti.koszulTopCohomologyEquiv`).
 
 ## Main definitions
 
-* `TauCeti.koszulCochains R ι M q`: the cochains of degree `q`.
-* `TauCeti.koszulCochainDifferential D`: the Koszul differential.
-* `TauCeti.koszulCocycles D q` and `TauCeti.koszulCoboundaries D q`: the cocycles and the
-  coboundaries of degree `q`.
-* `TauCeti.koszulCochainContraction R i`: the Koszul contraction by the coordinate `i`.
-* `TauCeti.koszulCocyclesCardEquiv D`: a top-degree cocycle is its coefficient on the full
-  index set.
-* `TauCeti.koszulTopCohomologyEquiv D`: the top cohomology is `M ⧸ ∑ᵢ range (D i)`.
+* {forward}`TauCeti.koszulCochains` (with arguments R, ι, M and q): the cochains of degree $`q`.
+* {forward}`TauCeti.koszulCochainDifferential` of $`D`: the Koszul differential.
+* {forward}`TauCeti.koszulCocycles` and {forward}`TauCeti.koszulCoboundaries` of $`D` and $`q`:
+  the cocycles and the coboundaries of degree $`q`.
+* {forward}`TauCeti.koszulCochainContraction` of $`R` and $`i`: the Koszul contraction by the
+  coordinate $`i`.
+* {forward}`TauCeti.koszulCocyclesCardEquiv` of $`D`: a top-degree cocycle is its coefficient on the
+  full index set.
+* {forward}`TauCeti.koszulTopCohomologyEquiv` of $`D`: the top cohomology is
+  $`M / \sum_i \operatorname{range}(D(i))`.
 
 ## Main results
 
-* `TauCeti.koszulCochainDifferential_mem_koszulCochains`: `d` raises the degree by one.
-* `TauCeti.koszulCochainDifferential_koszulCochainDifferential`: `d ∘ d = 0` for a commuting
-  family.
-* `TauCeti.koszulCochainDifferential_mem_pi`: if each `D j` maps `P (J.erase j)` into `Q J`,
-  the Koszul differential maps cochains with coefficients in `P` to cochains with coefficients in
-  `Q`; this is how a filtration of `M` compatible with the `D j` filters the Koszul complex.
-* `TauCeti.koszulCoboundaries_le_koszulCocycles`: coboundaries are cocycles.
-* `TauCeti.koszulCochainDifferential_koszulCochainContraction_add`: Cartan's formula
-  `d ∘ ι_i + ι_i ∘ d = D i`, which holds for any family.
-* `TauCeti.comp_mem_koszulCoboundaries_of_mem_koszulCocycles`: applying `D i` to the
+* {forward}`TauCeti.koszulCochainDifferential_mem_koszulCochains`: $`d` raises the degree by one.
+* {forward}`TauCeti.koszulCochainDifferential_koszulCochainDifferential`: $`d \circ d = 0` for a
+  commuting family.
+* {forward}`TauCeti.koszulCochainDifferential_mem_pi`: if each $`D(j)` maps $`P(J \setminus \{j\})`
+  into $`Q(J)`, the Koszul differential maps cochains with coefficients in $`P` to cochains with
+  coefficients in $`Q`; this is how a filtration of $`M` compatible with the $`D(j)` filters the
+  Koszul complex.
+* {forward}`TauCeti.koszulCoboundaries_le_koszulCocycles`: coboundaries are cocycles.
+* {forward}`TauCeti.koszulCochainDifferential_koszulCochainContraction_add`: Cartan's formula
+  $`d \circ \iota_i + \iota_i \circ d = D i`, which holds for any family.
+* {forward}`TauCeti.comp_mem_koszulCoboundaries_of_mem_koszulCocycles`: applying $`D(i)` to the
   coefficients of a cocycle gives a coboundary.
-* `TauCeti.map_koszulCoboundaries_card`: the coefficients of the top-degree coboundaries on the
-  full index set are exactly the elements of `∑ᵢ range (D i)`.
+* {forward}`TauCeti.map_koszulCoboundaries_card`: the coefficients of the top-degree coboundaries on
+  the full index set are exactly the elements of $`\sum_i \operatorname{range}(D(i))`.
 
 ## References
 
 * [The Stacks Project, Tag 0621](https://stacks.math.columbia.edu/tag/0621), for the Koszul
   complex of a sequence of elements.
-* A. Adolphson and S. Sperber, *On twisted de Rham cohomology*, Nagoya Math. J. 146 (1997),
+* A. Adolphson and S. Sperber, _On twisted de Rham cohomology_, Nagoya Math. J. 146 (1997),
   for the twisted de Rham complex of a torus as the Koszul complex of the twisted Euler
   operators.
 -/
@@ -88,8 +98,10 @@ section Semiring
 
 variable (R ι M : Type*) [Semiring R] [AddCommGroup M] [Module R M]
 
-/-- The **Koszul cochains of degree `q`**: the families `ω : Finset ι → M` supported on index
-sets of cardinality `q`. The coefficient `ω J` is that of the exterior monomial `e_J`. -/
+/-- The *Koszul cochains of degree {lean}`q`*: the families
+$`\omega : \operatorname{Finset}(\iota) \to M` supported on index sets of cardinality {lean}`q`. The
+coefficient $`\omega J` is that of the exterior monomial $`e_J`.
+-/
 def koszulCochains (q : ℕ) : Submodule R (Finset ι → M) where
   carrier := {ω | ∀ J : Finset ι, #J ≠ q → ω J = 0}
   add_mem' hω hω' J hJ := by simp [hω J hJ, hω' J hJ]
@@ -113,10 +125,11 @@ theorem koszulCochains_eq_bot [Fintype ι] {q : ℕ} (hq : Fintype.card ι < q) 
 
 variable [LinearOrder ι] (D : ι → Module.End R M)
 
-/-- The **Koszul differential** `d = ∑ⱼ e_j ∧ D j` of a family of endomorphisms `D`, on the
-cochains `Finset ι → M`: the coefficient of `J` in `d ω` is
-`∑_{j ∈ J} (-1) ^ #{i ∈ J | i < j} • D j (ω (J.erase j))`, the sign
-`TauCeti.ExteriorAlgebra.basisEraseSign j J` being the shuffle sign of `e_j ∧ e_{J.erase j}`. -/
+/-- The *Koszul differential* $`d = \sum_j e_j \land D(j)` of a family of endomorphisms {lean}`D`,
+on the cochains {lean}`Finset ι → M`: the coefficient of $`J` in $`d \omega` is
+$`\sum_{j \in J} (-1)^{\#\{i \in J \mid i < j\}} \cdot D(j)(\omega(J \setminus \{j\}))`, the sign
+{name}`TauCeti.ExteriorAlgebra.basisEraseSign` of $`j` and $`J` being the shuffle sign of
+$`e_j \land e_{J \setminus \{j\}}`. -/
 noncomputable def koszulCochainDifferential : Module.End R (Finset ι → M) :=
   LinearMap.pi fun J ↦ ∑ j ∈ J, basisEraseSign j J • (D j ∘ₗ LinearMap.proj (J.erase j))
 
@@ -148,7 +161,7 @@ theorem koszulCochainDifferential_smul {S : Type*} [Monoid S] [DistribMulAction 
     koszulCochainDifferential (r • D) = r • koszulCochainDifferential D :=
   LinearMap.ext fun ω ↦ funext fun J ↦ by simp [smul_sum, smul_comm r]
 
-/-- **The Koszul differential of a commuting family squares to zero.** Only distinct members of
+/-- *The Koszul differential of a commuting family squares to zero.* Only distinct members of
 the family need to commute. -/
 theorem koszulCochainDifferential_koszulCochainDifferential
     (hD : Pairwise fun i j ↦ Commute (D i) (D j)) (ω : Finset ι → M) :
@@ -172,7 +185,7 @@ theorem koszulCochainDifferential_koszulCochainDifferential
   · simp only [mem_sigma, mem_erase] at hp ⊢
     exact ⟨hp.2.2, hp.2.1.symm, hp.1⟩
 
-/-- The **Koszul cocycles of degree `q`**: the cochains of degree `q` killed by the Koszul
+/-- The *Koszul cocycles of degree {lean}`q`*: the cochains of degree {lean}`q` killed by the Koszul
 differential. -/
 noncomputable def koszulCocycles (q : ℕ) : Submodule R (Finset ι → M) :=
   koszulCochains R ι M q ⊓ LinearMap.ker (koszulCochainDifferential D)
@@ -183,8 +196,8 @@ theorem mem_koszulCocycles {q : ℕ} {ω : Finset ι → M} :
       ω ∈ koszulCochains R ι M q ∧ koszulCochainDifferential D ω = 0 :=
   Iff.rfl
 
-/-- The **Koszul coboundaries of degree `q`**: the images of the cochains of degree `q - 1` under
-the Koszul differential, and zero in degree `0`. -/
+/-- The *Koszul coboundaries of degree $`q`*: the images of the cochains of degree $`q - 1` under
+the Koszul differential, and zero in degree $`0`. -/
 noncomputable def koszulCoboundaries : ℕ → Submodule R (Finset ι → M)
   | 0 => ⊥
   | q + 1 => (koszulCochains R ι M q).map (koszulCochainDifferential D)
@@ -221,8 +234,8 @@ theorem koszulCoboundaries_le_koszulCocycles (hD : Pairwise fun i j ↦ Commute 
     rintro _ ⟨ω, -, rfl⟩
     exact koszulCochainDifferential_koszulCochainDifferential D hD ω
 
-/-- Composing every member of the family on the right with `E` amounts to applying `E` to the
-coefficients before the Koszul differential. -/
+/-- Composing every member of the family on the right with {lean}`E` amounts to applying {lean}`E`
+to the coefficients before the Koszul differential. -/
 theorem koszulCochainDifferential_mul_right (E : Module.End R M) (ω : Finset ι → M) :
     koszulCochainDifferential (fun j ↦ D j * E) ω = koszulCochainDifferential D (E ∘ ω) :=
   funext fun J ↦ by simp
@@ -237,9 +250,11 @@ theorem koszulCochainDifferential_comp_of_commute {E : Module.End R M}
   exact sum_congr rfl fun j _ ↦ congrArg _ (by simpa using congr($((hE j).eq) (ω (J.erase j))))
 
 variable (R) in
-/-- The **Koszul contraction** `ι_i` by the coordinate `i`, the interior product with the dual
-basis vector `e_i^*`: the coefficient of `J` in `ι_i ω` is zero if `i ∈ J`, and otherwise the
-coefficient of `insert i J` in `ω`, with the shuffle sign of `e_i ∧ e_J`. -/
+/-- The *Koszul contraction* $`\iota_i` by the coordinate {lean}`i`, the interior product with the
+dual basis vector $`e_i^*`: the coefficient of $`J` in $`\iota_i \omega` is zero if $`i \in J`, and
+otherwise the coefficient of $`\operatorname{insert}(i, J)` in $`\omega`, with the shuffle sign of
+$`e_i \land e_J`.
+-/
 noncomputable def koszulCochainContraction (i : ι) : Module.End R (Finset ι → M) :=
   LinearMap.pi fun J ↦
     if i ∈ J then 0 else basisEraseSign i (insert i J) • LinearMap.proj (insert i J)
@@ -283,10 +298,10 @@ theorem koszulCochainContraction_comp {N : Type*} [AddCommGroup N] [Module R N]
   funext J
   by_cases hi : i ∈ J <;> simp [hi]
 
-/-- **Cartan's homotopy formula for the Koszul complex**: `d ∘ ι_i + ι_i ∘ d` applies `D i` to
-every coefficient. This identity holds for any family; when the `D j` commute pairwise, it makes
-the Koszul contraction a null-homotopy of the chain endomorphism of the Koszul complex given by
-`D i`. -/
+/-- *Cartan's homotopy formula for the Koszul complex*: $`d \circ \iota_i + \iota_i \circ d` applies
+{lean}`D i` to every coefficient. This identity holds for any family; when the $`D(j)` commute
+pairwise, it makes the Koszul contraction a null-homotopy of the chain endomorphism of the Koszul
+complex given by {lean}`D i`. -/
 theorem koszulCochainDifferential_koszulCochainContraction_add (i : ι) (ω : Finset ι → M) :
     koszulCochainDifferential D (koszulCochainContraction R i ω) +
       koszulCochainContraction R i (koszulCochainDifferential D ω) = D i ∘ ω := by
@@ -315,15 +330,16 @@ theorem koszulCochainDifferential_koszulCochainContraction_add (i : ι) (ω : Fi
     rw [add_left_comm, ← sum_add_distrib, sum_eq_zero fun j hj ↦ by
       simpa only [smul_smul] using hpair j hj, add_zero]
 
-/-- **Cartan's formula for a cocycle**: if `d ω = 0`, then `d (ι_i ω)` applies `D i` to every
-coefficient of `ω`. -/
+/-- *Cartan's formula for a cocycle*: if $`d \omega = 0`, then $`d(\iota_i \omega)` applies
+{lean}`D i` to every coefficient of {lean}`ω`. -/
 theorem koszulCochainDifferential_koszulCochainContraction_of_eq_zero (i : ι)
     {ω : Finset ι → M} (hω : koszulCochainDifferential D ω = 0) :
     koszulCochainDifferential D (koszulCochainContraction R i ω) = D i ∘ ω := by
   simpa [hω] using koszulCochainDifferential_koszulCochainContraction_add D i ω
 
-/-- Applying `D i` to the coefficients of a cocycle gives a coboundary. When the `D j` commute
-pairwise, so that Koszul cohomology is defined, this says that `D i` annihilates it. -/
+/-- Applying {lean}`D i` to the coefficients of a cocycle gives a coboundary. When the $`D(j)`
+commute pairwise, so that Koszul cohomology is defined, this says that {lean}`D i` annihilates it.
+-/
 theorem comp_mem_koszulCoboundaries_of_mem_koszulCocycles (i : ι) {q : ℕ} {ω : Finset ι → M}
     (hω : ω ∈ koszulCocycles D q) : D i ∘ ω ∈ koszulCoboundaries D q := by
   rw [← koszulCochainDifferential_koszulCochainContraction_of_eq_zero D i hω.2]
@@ -345,8 +361,8 @@ theorem koszulCocycles_card : koszulCocycles D (Fintype.card ι) =
   rw [koszulCochains_eq_bot (Nat.lt_succ_self _), Submodule.mem_bot] at h
   exact h
 
-/-- **The top-degree Koszul coboundaries**: their coefficients on the full index set are exactly
-the elements of `∑ᵢ range (D i)`. -/
+/-- *The top-degree Koszul coboundaries*: their coefficients on the full index set are exactly
+the elements of $`\sum_i \operatorname{range}(D(i))`. -/
 theorem map_koszulCoboundaries_card :
     (koszulCoboundaries D (Fintype.card ι)).map (LinearMap.proj (univ : Finset ι)) =
       ⨆ i, LinearMap.range (D i) := by
@@ -414,11 +430,11 @@ section Ring
 variable {R ι M : Type*} [Ring R] [AddCommGroup M] [Module R M] [LinearOrder ι]
   (D : ι → Module.End R M)
 
-/-- **The Koszul differential respects coefficientwise conditions.** If, for every `j ∈ J`, the
-endomorphism `D j` maps the submodule `P (J.erase j)` into `Q J`, then the Koszul differential
-maps a cochain whose coefficient on every `I` lies in `P I` to one whose coefficient on every `J`
-lies in `Q J`. This is how a filtration of the coefficients compatible with the `D j` passes to
-the Koszul complex. -/
+/-- *The Koszul differential respects coefficientwise conditions.* If, for every $`j \in J`, the
+endomorphism $`D(j)` maps the submodule $`P(J \setminus \{j\})` into $`Q(J)`, then the Koszul
+differential maps a cochain whose coefficient on every $`I` lies in $`P(I)` to one whose coefficient
+on every $`J` lies in $`Q(J)`. This is how a filtration of the coefficients compatible with the
+$`D(j)` passes to the Koszul complex. -/
 theorem koszulCochainDifferential_mem_pi {P Q : Finset ι → Submodule R M}
     (hD : ∀ J, ∀ j ∈ J, ∀ x ∈ P (J.erase j), D j x ∈ Q J) {ω : Finset ι → M}
     (hω : ω ∈ Submodule.pi Set.univ P) :
@@ -432,9 +448,9 @@ theorem koszulCochainDifferential_mem_pi {P Q : Finset ι → Submodule R M}
 
 variable [Fintype ι]
 
-/-- **The top Koszul cohomology is the cokernel of the family**: for a finite index type, the
-quotient of the top-degree cocycles by the coboundaries is `M ⧸ ∑ᵢ range (D i)`, through the
-coefficient on the full index set. No commutation hypothesis is needed. -/
+/-- *The top Koszul cohomology is the cokernel of the family*: for a finite index type, the quotient
+of the top-degree cocycles by the coboundaries is $`M / \sum_i \operatorname{range}(D(i))`, through
+the coefficient on the full index set. No commutation hypothesis is needed. -/
 noncomputable def koszulTopCohomologyEquiv :
     (koszulCocycles D (Fintype.card ι) ⧸ (koszulCoboundaries D (Fintype.card ι)).comap
         (koszulCocycles D (Fintype.card ι)).subtype) ≃ₗ[R]

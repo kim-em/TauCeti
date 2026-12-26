@@ -8,28 +8,32 @@ module
 public import TauCeti.Algebra.Lie.ExteriorPower
 public import TauCeti.RingTheory.KoszulComplex.Basic
 import TauCeti.LinearAlgebra.CliffordAlgebra.Derivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Leibniz rules for exterior multiplication and the Koszul differential
 
-The derivation action `exteriorPower.lieMap n f` of an endomorphism `f` on the exterior powers of
-a module over a commutative ring satisfies Leibniz rules with exterior multiplication by a vector
-(`TauCeti.ExteriorAlgebra.wedgeLeft`) and with the contraction by a linear functional
-(`TauCeti.koszulDifferential`):
+The derivation action {name}`exteriorPower.lieMap` applied to $`n` and $`f` of an endomorphism $`f`
+on the exterior powers of a module over a commutative ring satisfies Leibniz rules with exterior
+multiplication by a vector ({name}`TauCeti.ExteriorAlgebra.wedgeLeft`) and with the contraction by a
+linear functional ({name}`TauCeti.koszulDifferential`):
 
-* `exteriorPower.lieMap_wedgeLeft`: `D (m ∧ x) = f m ∧ x + m ∧ D x`;
-* `exteriorPower.lieMap_koszulDifferential`: `D (ι_φ y) = ι_φ (D y) - ι_{φ ∘ f} y`, the
-  exterior-power case of `CliffordAlgebra.derivation_contractLeft`.
+* {forward}`exteriorPower.lieMap_wedgeLeft`: $`D (m \land x) = f m \land x + m \land D x`;
+* {forward}`exteriorPower.lieMap_koszulDifferential`:
+  $`D(\iota_{\varphi}(y)) = \iota_{\varphi}(D(y)) - \iota_{\varphi \circ f}(y)`, the exterior-power
+  case of {name}`CliffordAlgebra.derivation_contractLeft`.
 -/
 
 public section
 
 open Module
 
-/-- **The Leibniz rule for exterior multiplication by a vector**: the derivation action of an
-endomorphism `f` on `m ∧ x` is `f m ∧ x + m ∧ f x`. This is the case of
-`exteriorPower.lieMap_wedge` for `TauCeti.ExteriorAlgebra.wedgeLeft`, whose target degree is
-`n + 1` rather than `1 + n`. -/
+/-- *The Leibniz rule for exterior multiplication by a vector*: the derivation action of an
+endomorphism {lean}`f` on $`m \land x` is $`f m \land x + m \land f x`. This is the case of
+{name}`exteriorPower.lieMap_wedge` for {name}`TauCeti.ExteriorAlgebra.wedgeLeft`, whose target
+degree is $`n + 1` rather than $`1 + n`. -/
 theorem exteriorPower.lieMap_wedgeLeft {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     (f : Module.End R M) (m : M) (n : ℕ) (x : ⋀[R]^n M) :
     lieMap (n + 1) f (TauCeti.ExteriorAlgebra.wedgeLeft m n x) =
@@ -40,9 +44,10 @@ theorem exteriorPower.lieMap_wedgeLeft {R M : Type*} [CommRing R] [AddCommGroup 
       TauCeti.ExteriorAlgebra.coe_wedgeLeft_apply, Submodule.coe_add,
       TauCeti.derivationLieAlgebra.leibniz, ExteriorAlgebra.derivationOfEnd_ι]
 
-/-- **The Leibniz rule for contraction**: the derivation action `D` of an endomorphism `f` and the
-contraction `ι_φ` by a linear functional `φ` (`TauCeti.koszulDifferential`) satisfy
-`D (ι_φ y) = ι_φ (D y) - ι_{φ ∘ f} y`. -/
+/-- *The Leibniz rule for contraction*: the derivation action $`D` of an endomorphism {lean}`f` and
+the contraction $`\iota_{\varphi}` by a linear functional {lean}`φ`
+({name}`TauCeti.koszulDifferential`) satisfy
+$`D(\iota_{\varphi}(y)) = \iota_{\varphi}(D(y)) - \iota_{\varphi \circ f}(y)`. -/
 theorem exteriorPower.lieMap_koszulDifferential {R M : Type*} [CommRing R] [AddCommGroup M]
     [Module R M] (f : Module.End R M) (φ : Module.Dual R M) (n : ℕ) (y : ⋀[R]^(n + 1) M) :
     lieMap n f (TauCeti.koszulDifferential φ n y) =

@@ -10,10 +10,12 @@ public import TauCeti.RingTheory.HahnSeries.Map
 import TauCeti.RingTheory.LaurentSeries.Multiplication
 import TauCeti.RingTheory.PowerSeries.Basic
 
+set_option doc.verso true
+
 /-!
 # Lifting difference equations to Laurent series
 
-Factoring a common power of `X` out of the multipliers reduces a finite sum of coefficient
+Factoring a common power of $`X` out of the multipliers reduces a finite sum of coefficient
 maps to a power-series equation. Surjectivity of its leading coefficient equation suffices
 over any ring.
 -/
@@ -26,7 +28,7 @@ open Finset Function HahnSeries
 namespace TauCeti.LaurentSeries
 
 /-- A finite sum of coefficient maps with Laurent-series multipliers acts surjectively if
-the multipliers have a common lower exponent `m` and their coefficients there give a
+the multipliers have a common lower exponent {lean}`m` and their coefficients there give a
 surjective equation on the coefficient ring. -/
 theorem surjective_sum_mul_mapRingHom_of_surjective_coeff {R ι : Type*} [Ring R]
     (s : Finset ι) (a : ι → R⸨X⸩) (τ : ι → R →+* R) (m : ℤ)

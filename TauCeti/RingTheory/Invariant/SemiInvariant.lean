@@ -10,13 +10,15 @@ public import Mathlib.Algebra.Algebra.Hom
 import Mathlib.Algebra.Module.Torsion.Field
 import Mathlib.Algebra.Ring.Divisibility.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Vanishing orders of semi-invariants along a fixed divisor
 
-Suppose an algebra endomorphism `σ` is the identity modulo a principal ideal `(x)` and
-sends the nonzerodivisor `x` to `ζ • x`, where `ζ` is a primitive `e`-th root of unity.
-An element transforming by `ζ ^ a`, with `a < e`, is divisible by `x ^ a`. The inverse normal
-character forces divisibility by `x ^ (e - 1)`.
+Suppose an algebra endomorphism $`\sigma` is the identity modulo a principal ideal $`(x)` and sends
+the nonzerodivisor $`x` to $`\zeta \cdot x`, where $`\zeta` is a primitive $`e`-th root of unity. An
+element transforming by $`\zeta^a`, with $`a < e`, is divisible by $`x^a`. The inverse normal
+character forces divisibility by $`x^{e - 1}`.
 
 This formulation works directly in an algebra, without choosing polynomial coordinates
 along the divisor. It applies to the determinant semi-invariant given by the Jacobian of
@@ -25,8 +27,8 @@ primitive-root hypothesis specifies the actual normal character.
 
 ## References
 
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Cambridge (1990), Chapter 3.
-* R. Kane, *Reflection Groups and Invariant Theory*, Springer (2001), §18.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Cambridge (1990), Chapter 3.
+* R. Kane, _Reflection Groups and Invariant Theory_, Springer (2001), §18.
 -/
 
 public section
@@ -35,8 +37,9 @@ namespace AlgHom
 
 variable {K A : Type*} [Field K] [CommRing A] [Algebra K A]
 
-/-- If `σ` is the identity modulo `(x)`, scales the nonzerodivisor `x` by a primitive
-`e`-th root `ζ`, and scales `p` by `ζ ^ a` with `a < e`, then `x ^ a` divides `p`. -/
+/-- If {lean}`σ` is the identity modulo $`(x)`, scales the nonzerodivisor {lean}`x` by a primitive
+{lean}`e`-th root {lean}`ζ`, and scales {lean}`p` by $`\zeta^a` with $`a < e`, then $`x^a` divides
+{lean}`p`. -/
 theorem pow_dvd_of_apply_eq_pow_smul (σ : A →ₐ[K] A) {x : A} (hx : IsLeftRegular x)
     {ζ : K} {e a : ℕ} (hζ : IsPrimitiveRoot ζ e) (ha : a < e)
     (hσ : ∀ q, x ∣ q - σ q) (hσx : σ x = ζ • x)
@@ -64,8 +67,8 @@ theorem pow_dvd_of_apply_eq_pow_smul (σ : A →ₐ[K] A) {x : A} (hx : IsLeftRe
     obtain ⟨r, hr⟩ := ih (by omega) hq
     exact ⟨r, by rw [hr, pow_succ']; ac_rfl⟩
 
-/-- An inverse normal character semi-invariant vanishes to order at least `e - 1`
-along the divisor fixed by `σ`. -/
+/-- An inverse normal character semi-invariant vanishes to order at least $`e - 1`
+along the divisor fixed by {lean}`σ`. -/
 theorem pow_sub_one_dvd_of_smul_apply_eq (σ : A →ₐ[K] A) {x : A} (hx : IsLeftRegular x)
     {ζ : K} {e : ℕ} (he : 0 < e) (hζ : IsPrimitiveRoot ζ e)
     (hσ : ∀ q, x ∣ q - σ q) (hσx : σ x = ζ • x)

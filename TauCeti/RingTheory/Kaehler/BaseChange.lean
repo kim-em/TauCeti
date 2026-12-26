@@ -11,43 +11,51 @@ public import Mathlib.RingTheory.Kaehler.JacobiZariski
 public import Mathlib.RingTheory.Kaehler.TensorProduct
 public import Mathlib.RingTheory.Kaehler.Polynomial
 public import Mathlib.RingTheory.Unramified.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base-change maps for Kähler differentials
 
-This file identifies the base-change map `B ⊗[A] Ω[A⁄R] → Ω[B⁄R]` with the `liftBaseChange`
-of `KaehlerDifferential.map R R A B`, gives an extensionality criterion for `B`-linear maps out of
-`B ⊗[A] Ω[A⁄R]`, and records reusable consequences of the Jacobi–Zariski sequence:
+This file identifies the base-change map $`B \otimes_A \Omega_{A/R} \to \Omega_{B/R}` with the
+{name}`LinearMap.liftBaseChange` of {name}`KaehlerDifferential.map` for $`R`, $`R`, $`A`, $`B`,
+gives an extensionality criterion for $`B`-linear maps out of $`B \otimes_A \Omega_{A/R}`, and
+records reusable consequences of the Jacobi–Zariski sequence:
 
-* the base-change map onto `Ω[B⁄R]` is surjective exactly when `Ω[B⁄A]` vanishes, and if `Ω[A⁄R]`
-  is spanned by a set `s` then its range is spanned by the image of `s`;
-* when `H¹(L_{B/A}) = 0` (for example, when `B` is formally smooth over `A`), the base-change map
-  `B ⊗[A] Ω[A⁄R] → Ω[B⁄R]` is injective, and if in addition `B` is faithfully flat over `A` then
-  `KaehlerDifferential.map R R A B : Ω[A⁄R] → Ω[B⁄R]` is injective.
+* the base-change map onto $`\Omega_{B/R}` is surjective exactly when $`\Omega_{B/A}` vanishes, and
+  if $`\Omega_{A/R}` is spanned by a set $`s` then its range is spanned by the image of $`s`;
+* when $`H^1(L_{B/A}) = 0` (for example, when $`B` is formally smooth over $`A`), the base-change
+  map $`B \otimes_A \Omega_{A/R} \to \Omega_{B/R}` is injective, and if in addition $`B` is
+  faithfully flat over $`A` then {name}`KaehlerDifferential.map` for $`R`, $`R`, $`A`, $`B`, the map
+  $`\Omega_{A/R} \to \Omega_{B/R}`, is injective.
 
-For a base change `B = S ⊗[R] A`, Mathlib's isomorphism `B ⊗[A] Ω[A⁄R] ≃ Ω[B⁄S]`
-(`KaehlerDifferential.tensorKaehlerEquiv`) is the base-change map into `Ω[B⁄R]` followed by the
-map `Ω[B⁄R] → Ω[B⁄S]` sending `d_R b` to `d_S b`.
+For a base change $`B = S \otimes_{R} A`, Mathlib's isomorphism
+$`B \otimes_A \Omega_{A/R} \simeq \Omega_{B/S}` ({name}`KaehlerDifferential.tensorKaehlerEquiv`) is
+the base-change map into $`\Omega_{B/R}` followed by the map $`\Omega_{B/R} \to \Omega_{B/S}`
+sending $`d_R b` to $`d_S b`.
 
 ## Main results
 
-* `TauCeti.mapBaseChange_eq_liftBaseChange`
-* `TauCeti.kaehlerBaseChange_linearMap_ext`
-* `TauCeti.subsingleton_kaehlerDifferential_iff_range_mapBaseChange_eq_top`
-* `TauCeti.range_mapBaseChange_eq_span_image`
-* `TauCeti.injective_mapBaseChange_of_subsingleton_h1Cotangent`
-* `TauCeti.injective_kaehlerDifferential_map_of_subsingleton_h1Cotangent`
-* `TauCeti.map_comp_mapBaseChange_eq_tensorKaehlerEquiv`
-* `KaehlerDifferential.mapBaseChange_surjective_of_formallyUnramified`: if `B` is formally
-  unramified over `A`, then `B ⊗[A] Ω[A⁄R] → Ω[B⁄R]` is surjective.
-* `KaehlerDifferential.tensorKaehlerEquiv_tmul`: for `B = S ⊗[R] A`, the isomorphism
-  `B ⊗[A] Ω[A⁄R] ≃ Ω[B⁄S]` sends `b ⊗ ω` to `b • map R S A B ω`.
-* `KaehlerDifferential.tensorKaehlerEquiv_symm_map`: its inverse sends `map R S A B ω` to `1 ⊗ ω`.
-* `KaehlerDifferential.isBaseChange_map`: for `B = S ⊗[R] A`, the map `Ω[A⁄R] → Ω[B⁄S]` is a base
-  change along `A → B`.
-* `TauCeti.finrank_kaehlerDifferential_le_of_formallyUnramified_mvPolynomial`: a field formally
-  unramified over a polynomial ring `K[X_i]` has Kähler differentials over `K` of dimension at most
-  the number of variables.
+* {forward}`TauCeti.mapBaseChange_eq_liftBaseChange`
+* {forward}`TauCeti.kaehlerBaseChange_linearMap_ext`
+* {forward}`TauCeti.subsingleton_kaehlerDifferential_iff_range_mapBaseChange_eq_top`
+* {forward}`TauCeti.range_mapBaseChange_eq_span_image`
+* {forward}`TauCeti.injective_mapBaseChange_of_subsingleton_h1Cotangent`
+* {forward}`TauCeti.injective_kaehlerDifferential_map_of_subsingleton_h1Cotangent`
+* {forward}`TauCeti.map_comp_mapBaseChange_eq_tensorKaehlerEquiv`
+* {forward}`KaehlerDifferential.mapBaseChange_surjective_of_formallyUnramified`: if $`B` is formally
+  unramified over $`A`, then $`B \otimes_A \Omega_{A/R} \to \Omega_{B/R}` is surjective.
+* {forward}`KaehlerDifferential.tensorKaehlerEquiv_tmul`: for $`B = S \otimes_{R} A`, the
+  isomorphism $`B \otimes_A \Omega_{A/R} \simeq \Omega_{B/S}` sends $`b \otimes \omega` to
+  $`b \cdot \operatorname{map}(R, S, A, B, \omega)`.
+* {forward}`KaehlerDifferential.tensorKaehlerEquiv_symm_map`: its inverse sends
+  $`\operatorname{map}(R, S, A, B, \omega)` to $`1 \otimes \omega`.
+* {forward}`KaehlerDifferential.isBaseChange_map`: for $`B = S \otimes_{R} A`, the map
+  $`\Omega_{A/R} \to \Omega_{B/S}` is a base change along $`A \to B`.
+* {forward}`TauCeti.finrank_kaehlerDifferential_le_of_formallyUnramified_mvPolynomial`: a field
+  formally unramified over a polynomial ring $`K[X_i]` has Kähler differentials over $`K` of
+  dimension at most the number of variables.
 -/
 
 public section
@@ -61,14 +69,14 @@ open KaehlerDifferential TensorProduct
 variable (R A B : Type*) [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
   [Algebra A B] [IsScalarTower R A B]
 
-/-- The base-change map `B ⊗[A] Ω[A⁄R] → Ω[B⁄R]` is the `B`-linear extension of the
-`A`-linear map `KaehlerDifferential.map R R A B : Ω[A⁄R] → Ω[B⁄R]`. -/
+/-- The base-change map {lean}`B ⊗[A] Ω[A⁄R] → Ω[B⁄R]` is the {lean}`B`-linear extension of the
+{lean}`A`-linear map {lean}`KaehlerDifferential.map R R A B : Ω[A⁄R] → Ω[B⁄R]`. -/
 theorem mapBaseChange_eq_liftBaseChange :
     mapBaseChange R A B = (map R R A B).liftBaseChange B := by
   ext; simp
 
-/-- Two `B`-linear maps out of `B ⊗[A] Ω[A⁄R]` agree as soon as they agree on `1 ⊗ₜ D R A a` for
-all `a : A`. -/
+/-- Two {lean}`B`-linear maps out of {lean}`B ⊗[A] Ω[A⁄R]` agree as soon as they agree on
+$`1 \otimes \operatorname{D}_{R,A}(a)` for all $`a : A`. -/
 theorem kaehlerBaseChange_linearMap_ext
     {R A B M : Type*} [CommRing R] [CommRing A] [CommRing B] [AddCommGroup M]
     [Algebra R A] [Algebra A B] [Module B M]
@@ -81,8 +89,8 @@ theorem kaehlerBaseChange_linearMap_ext
     LinearMap.ext_on_range (span_range_derivation R A) fun a ↦ by
       simpa using h a
 
-/-- In a tower `R → A → B`, the first map in the Jacobi–Zariski sequence is surjective
-exactly when the relative differential module `Ω[B⁄A]` vanishes. -/
+/-- In a tower $`R \to A \to B`, the first map in the Jacobi–Zariski sequence is surjective
+exactly when the relative differential module {lean}`Ω[B⁄A]` vanishes. -/
 theorem subsingleton_kaehlerDifferential_iff_range_mapBaseChange_eq_top :
     Subsingleton Ω[B⁄A] ↔ (mapBaseChange R A B).range = ⊤ := by
   -- The range of `mapBaseChange` is the kernel of `map R A B B : Ω[B⁄R] → Ω[B⁄A]`. That map
@@ -92,15 +100,15 @@ theorem subsingleton_kaehlerDifferential_iff_range_mapBaseChange_eq_top :
     LinearMap.range_eq_top.mpr (map_surjective R A B)]
   grind [subsingleton_iff_bot_eq_top, Submodule.subsingleton_iff]
 
-/-- If `Ω[A⁄R]` is spanned by `s`, then the range of the base-change map to `Ω[B⁄R]` is
-spanned by the image of `s`. -/
+/-- If {lean}`Ω[A⁄R]` is spanned by {lean}`s`, then the range of the base-change map to
+{lean}`Ω[B⁄R]` is spanned by the image of {lean}`s`. -/
 theorem range_mapBaseChange_eq_span_image {s : Set Ω[A⁄R]} (hs : Submodule.span A s = ⊤) :
     (mapBaseChange R A B).range = Submodule.span B (map R R A B '' s) := by
   rw [mapBaseChange_eq_liftBaseChange, LinearMap.range_liftBaseChange, LinearMap.range_eq_map,
     ← hs, ← Submodule.span_image, Submodule.span_span_of_tower]
 
-/-- In a tower `R → A → B` with `H¹(L_{B/A}) = 0` (in particular when `B` is formally smooth over
-`A`), the base-change map `B ⊗[A] Ω[A⁄R] → Ω[B⁄R]` is injective. -/
+/-- In a tower $`R \to A \to B` with $`H^1(L_{B/A}) = 0` (in particular when {lean}`B` is formally
+smooth over {lean}`A`), the base-change map {lean}`B ⊗[A] Ω[A⁄R] → Ω[B⁄R]` is injective. -/
 theorem injective_mapBaseChange_of_subsingleton_h1Cotangent
     [Subsingleton (Algebra.H1Cotangent A B)] :
     Function.Injective (mapBaseChange R A B) := by
@@ -109,9 +117,9 @@ theorem injective_mapBaseChange_of_subsingleton_h1Cotangent
   obtain ⟨y, rfl⟩ := (Algebra.H1Cotangent.exact_δ_mapBaseChange R A B x).mp hx
   rw [Subsingleton.elim y 0, map_zero]
 
-/-- In a tower `R → A → B` where `H¹(L_{B/A}) = 0` and `B` is faithfully flat over `A` (for
-instance, a formally smooth extension of fields), `KaehlerDifferential.map R R A B : Ω[A⁄R] →
-Ω[B⁄R]` is injective. -/
+/-- In a tower $`R \to A \to B` where $`H^1(L_{B/A}) = 0` and {lean}`B` is faithfully flat over
+{lean}`A` (for instance, a formally smooth extension of fields),
+{lean}`KaehlerDifferential.map R R A B : Ω[A⁄R] → Ω[B⁄R]` is injective. -/
 theorem injective_kaehlerDifferential_map_of_subsingleton_h1Cotangent
     [Subsingleton (Algebra.H1Cotangent A B)] [Module.FaithfullyFlat A B] :
     Function.Injective (map R R A B) := by
@@ -122,10 +130,11 @@ theorem injective_kaehlerDifferential_map_of_subsingleton_h1Cotangent
   simpa using
     (map_eq_zero_iff _ (injective_mapBaseChange_of_subsingleton_h1Cotangent R A B)).mp h0
 
-/-- For a base change `B = S ⊗[R] A`, Mathlib's isomorphism
-`KaehlerDifferential.tensorKaehlerEquiv : B ⊗[A] Ω[A⁄R] ≃ Ω[B⁄S]` is the base-change map
-`B ⊗[A] Ω[A⁄R] → Ω[B⁄R]` followed by `KaehlerDifferential.map R S B B : Ω[B⁄R] → Ω[B⁄S]`, which
-sends `d_R b` to `d_S b`. Neither factor need be an isomorphism. -/
+/-- For a base change $`B = S \otimes_{R} A`, Mathlib's isomorphism
+{lean}`KaehlerDifferential.tensorKaehlerEquiv : B ⊗[A] Ω[A⁄R] ≃ Ω[B⁄S]` is the base-change map
+{lean}`B ⊗[A] Ω[A⁄R] → Ω[B⁄R]` followed by
+{lean}`KaehlerDifferential.map R S B B : Ω[B⁄R] → Ω[B⁄S]`, which sends $`d_R b` to $`d_S b`. Neither
+factor need be an isomorphism. -/
 theorem map_comp_mapBaseChange_eq_tensorKaehlerEquiv (S : Type*) [CommRing S] [Algebra R S]
     [Algebra S B] [IsScalarTower R S B] [Algebra.IsPushout R S A B] :
     (map R S B B).comp (mapBaseChange R A B) = (tensorKaehlerEquiv R S A B).toLinearMap :=
@@ -135,8 +144,9 @@ end TauCeti
 
 namespace KaehlerDifferential
 
-/-- If `A` is formally unramified over `S`, then `A ⊗[S] Ω[S⁄R] → Ω[A⁄R]` is surjective. This
-generalizes `KaehlerDifferential.mapBaseChange_surjective`, for `S → A` surjective. -/
+/-- If {lean}`A` is formally unramified over {lean}`S`, then
+$`A \otimes_S \Omega_{S/R} \to \Omega_{A/R}` is surjective. This generalizes
+{name}`KaehlerDifferential.mapBaseChange_surjective`, for $`S \to A` surjective. -/
 theorem mapBaseChange_surjective_of_formallyUnramified (R S A : Type*) [CommRing R] [CommRing S]
     [CommRing A] [Algebra R S] [Algebra R A] [Algebra S A] [IsScalarTower R S A]
     [Algebra.FormallyUnramified S A] :
@@ -151,10 +161,11 @@ variable {R S A B : Type*} [CommRing R] [CommRing S] [CommRing A] [CommRing B]
   [Algebra R S] [Algebra R A] [Algebra R B] [Algebra A B] [Algebra S B] [IsScalarTower R A B]
   [IsScalarTower R S B] [Algebra.IsPushout R S A B]
 
-/-- For a base change `B = S ⊗[R] A`, the isomorphism
-`KaehlerDifferential.tensorKaehlerEquiv : B ⊗[A] Ω[A⁄R] ≃ Ω[B⁄S]` sends `b ⊗ ω` to `b` times the
-image of `ω` under `KaehlerDifferential.map R S A B`. This extends Mathlib's
-`KaehlerDifferential.tensorKaehlerEquiv_tmul_D` from exact forms to all forms. -/
+/-- For a base change $`B = S \otimes_{R} A`, the $`B`-linear isomorphism
+{lean}`KaehlerDifferential.tensorKaehlerEquiv R S A B` from $`B \otimes_A \Omega_{A/R}` to
+{lean}`Ω[B⁄S]` sends $`b \otimes \omega` to {lean}`b` times the image of {lean}`ω` under
+{lean}`KaehlerDifferential.map R S A B`. This extends
+Mathlib's {name}`KaehlerDifferential.tensorKaehlerEquiv_tmul_D` from exact forms to all forms. -/
 @[simp]
 theorem tensorKaehlerEquiv_tmul (b : B) (ω : Ω[A⁄R]) :
     tensorKaehlerEquiv R S A B (b ⊗ₜ ω) = b • map R S A B ω := by
@@ -167,18 +178,20 @@ theorem tensorKaehlerEquiv_tmul (b : B) (ω : Ω[A⁄R]) :
   ext a
   simp
 
-/-- For a base change `B = S ⊗[R] A`, the inverse of
-`KaehlerDifferential.tensorKaehlerEquiv : B ⊗[A] Ω[A⁄R] ≃ Ω[B⁄S]` sends the image of `ω` under
-`KaehlerDifferential.map R S A B` back to `1 ⊗ ω`. -/
+/-- For a base change $`B = S \otimes_{R} A`, the inverse of the
+$`B`-linear isomorphism {lean}`KaehlerDifferential.tensorKaehlerEquiv R S A B` from
+$`B \otimes_A \Omega_{A/R}` to {lean}`Ω[B⁄S]` sends the image of {lean}`ω` under
+{lean}`KaehlerDifferential.map R S A B` back to $`1 \otimes \omega`. -/
 @[simp]
 theorem tensorKaehlerEquiv_symm_map (ω : Ω[A⁄R]) :
     (tensorKaehlerEquiv R S A B).symm (map R S A B ω) = 1 ⊗ₜ ω :=
   (LinearEquiv.symm_apply_eq _).2 (by simp)
 
 variable (R S A B) in
-/-- For a base change `B = S ⊗[R] A`, the map `KaehlerDifferential.map R S A B : Ω[A⁄R] → Ω[B⁄S]`
-exhibits `Ω[B⁄S]` as the base change of `Ω[A⁄R]` along `A → B`. Compare
-`KaehlerDifferential.isBaseChange`, the base change along `R → S`. -/
+/-- For a base change $`B = S \otimes_{R} A`, the map
+{lean}`KaehlerDifferential.map R S A B : Ω[A⁄R] → Ω[B⁄S]` exhibits {lean}`Ω[B⁄S]` as the base change
+of {lean}`Ω[A⁄R]` along $`A \to B`. Compare {name}`KaehlerDifferential.isBaseChange`, the base
+change along $`R \to S`. -/
 theorem isBaseChange_map : IsBaseChange B (map R S A B) :=
   .of_equiv (tensorKaehlerEquiv R S A B) fun ω => by rw [tensorKaehlerEquiv_tmul, one_smul]
 
@@ -190,9 +203,9 @@ namespace TauCeti
 
 open KaehlerDifferential TensorProduct
 
-/-- **Differentials of a field unramified over a polynomial ring.** If a field `L` over a ring `K`
-is a formally unramified algebra over the polynomial ring `K[X_i]`, then `Ω[L⁄K]` is spanned by the
-images of the `d X_i`, so its dimension is at most the number of variables. -/
+/-- *Differentials of a field unramified over a polynomial ring.* If a field {lean}`L` over a ring
+{lean}`K` is a formally unramified algebra over the polynomial ring $`K[X_i]`, then {lean}`Ω[L⁄K]`
+is spanned by the images of the $`d X_i`, so its dimension is at most the number of variables. -/
 theorem finrank_kaehlerDifferential_le_of_formallyUnramified_mvPolynomial {σ K L : Type*}
     [Finite σ] [CommRing K] [Field L] [Algebra K L] [Algebra (MvPolynomial σ K) L]
     [IsScalarTower K (MvPolynomial σ K) L] [Algebra.FormallyUnramified (MvPolynomial σ K) L] :

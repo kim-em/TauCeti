@@ -10,18 +10,20 @@ public import TauCeti.RingTheory.HahnSeries.TensorProduct
 public import Mathlib.LinearAlgebra.TensorProduct.Basis
 public import Mathlib.Topology.Algebra.Module.ModuleTopology
 
+set_option doc.verso true
+
 /-!
 # Finite-dimensional Laurent modules and their topology
 
-A finite basis of `V` identifies `V((t))` with a finite product of copies of `K((t))`.
-This identification is a homeomorphism for the lattice topology: membership in `U_a(V)`
-is equivalent to membership of every scalar coordinate in `U_a(K)`. Thus the lattice topology
+A finite basis of $`V` identifies $`V((t))` with a finite product of copies of $`K((t))`.
+This identification is a homeomorphism for the lattice topology: membership in $`U_a(V)`
+is equivalent to membership of every scalar coordinate in $`U_a(K)`. Thus the lattice topology
 agrees with the module topology over the Laurent field, independently of the chosen basis,
 and the resulting uniform additive group is complete.
 
-The algebraic comparison uses `HahnModule.tensorProductEquiv` and Mathlib's
-`Module.Basis.baseChange`. These results make `V((t))` a complete topological module over
-`K((t))` for use in continuous residue duality.
+The algebraic comparison uses {name}`HahnModule.tensorProductEquiv` and Mathlib's
+{name}`Module.Basis.baseChange`. These results make $`V((t))` a complete topological module over
+$`K((t))` for use in continuous residue duality.
 -/
 
 public section
