@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Continuous.AlmostInvariant
 public import TauCeti.RepresentationTheory.Continuous.InvariantComplement
 
+set_option doc.verso true
+
 /-!
 # Spectral gap of a representation
 
@@ -16,14 +18,14 @@ squared norms on the orthogonal complement of its invariant vectors. The fixed s
 removed: in particular a trivial representation has spectral gap.
 
 For a unitary monoid representation the orthogonal complement carries a unitary representation,
-`IsUnitary.invariantsOrthogonal`. Spectral gap is equivalent to the absence of almost invariant
-vectors in this representation. A representation without almost invariant vectors has spectral
-gap, and for a representation without nonzero invariant vectors the converse holds. Every
-representation of a finite group has spectral gap.
-These criteria are the representation-theoretic starting point for spectral gap of actions.
+{name (full := ContRepresentation.IsUnitary.invariantsOrthogonal)}`IsUnitary.invariantsOrthogonal`.
+Spectral gap is equivalent to the absence of almost invariant vectors in this representation. A
+representation without almost invariant vectors has spectral gap, and for a representation without
+nonzero invariant vectors the converse holds. Every representation of a finite group has spectral
+gap. These criteria are the representation-theoretic starting point for spectral gap of actions.
 Neither completeness nor a topology on the acting group is needed here.
 
-The reference is Anantharaman–Popa, *An Introduction to II₁ Factors*, Definition 15.1.1 and
+The reference is Anantharaman–Popa, _An Introduction to II₁ Factors_, Definition 15.1.1 and
 Corollary 15.1.4. Almost invariant vectors express weak containment of the trivial representation;
 no general weak-containment relation is defined here.
 -/

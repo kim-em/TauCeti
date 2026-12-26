@@ -10,52 +10,56 @@ public import TauCeti.RepresentationTheory.GroupAlgebra.Block.CentralCharacter
 public import TauCeti.RepresentationTheory.GroupAlgebra.Block.Defect.Sylow
 public import TauCeti.RepresentationTheory.GroupAlgebra.Brauer.Correspondent
 public import TauCeti.RepresentationTheory.GroupAlgebra.DefectGroup.NormalPSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block induction
 
-Let `k` be a field of characteristic `p`, `G` a finite group and `f : H →* G` injective, for
-instance the inclusion of a subgroup. For `z ∈ k[G]`, `z_H ∈ k[H]` keeps the coefficients on `H`
-(`MonoidAlgebra.comapDomainLinearMap`); it maps `Z(k[G])` to `Z(k[H])`
-(`TauCeti.centerComapDomain`). A block `B` of `k[G]` is **induced** from a block `b` of `k[H]`,
-`b^G = B`, when the central characters satisfy `λ_B(z) = λ_b(z_H)` for every `z ∈ Z(k[G])`
-(`TauCeti.IsInducedBlock`; Sambale, Definition 1.10, p. 16, and Martínez, p. 25, over an
-algebraically closed field). The map
-`z ↦ λ_b(z_H)` is linear but need not be multiplicative, so `b^G` need not exist; it is unique
-when it does.
+Let $`k` be a field of characteristic $`p`, $`G` a finite group and a group homomorphism
+$`f \colon H \to G` injective, for instance the inclusion of a subgroup. For $`z \in k[G]`,
+$`z_H \in k[H]` keeps the coefficients on $`H` ({name}`MonoidAlgebra.comapDomainLinearMap`); it maps
+$`Z(k[G])` to $`Z(k[H])` ({forward}`TauCeti.centerComapDomain`). A block $`B` of $`k[G]` is
+*induced* from a block $`b` of $`k[H]`, $`b^G = B`, when the central characters satisfy
+$`\lambda_B(z) = \lambda_b(z_H)` for every $`z \in Z(k[G])` ({forward}`TauCeti.IsInducedBlock`;
+Sambale, Definition 1.10, p. 16, and Martínez, p. 25, over an algebraically closed field). The map
+$`z \mapsto \lambda_b(z_H)` is linear but need not be multiplicative, so $`b^G` need not exist; it
+is unique when it does.
 
 The basic tool is that a central character only sees the centralizer of a defect group
-(`TauCeti.IsBlockIdempotent.apply_eq_zero_of_brauerProjection_eq_zero`).
+({name}`TauCeti.IsBlockIdempotent.apply_eq_zero_of_brauerProjection_eq_zero`).
 
 ## Main results
 
-* `TauCeti.IsBlockIdempotent.exists_isInducedBlock`: `b^G` is defined for a block `b` with a
-  central character and a defect group `D` with `C_G(D) ≤ H` (Sambale, Proposition 1.11, p. 16):
-  for central `z, w` the elements `(z w)_H` and `z_H w_H` agree on `C_H(D)`
-  (`TauCeti.coeff_comapDomainLinearMap_mul_of_mem_centralizer`).
-* `TauCeti.IsInducedBlock.unique`, `TauCeti.IsInducedBlock.iff_centralCharacter`: uniqueness of
-  `b^G`, and the defining relation for the central characters over an algebraically closed field.
-* `TauCeti.IsInducedBlock.exists_isDefectGroup_le`: every defect group of `b` lies in a defect
-  group of `b^G` (Sambale, Proposition 1.11, p. 16).
-* `TauCeti.IsInducedBlock.trans`, `TauCeti.IsInducedBlock.of_comp`: block induction is
-  transitive.
-* `TauCeti.IsBlockIdempotent.centerBrauerCorrespondent_eq_sum`: for a `p`-subgroup `P` with
-  `P C_G(P) ≤ H ≤ N_G(P)`, if every block of `k[H]` has a character (for instance, `k`
-  algebraically closed), then `Br_P(e_B) = ∑_{b^G = B} e_b` (Martínez, Theorem 4.5 and
-  Corollary 4.6, p. 26); `TauCeti.IsBlockIdempotent.brauerCorrespondent_eq_sum` is the case
-  `H = N_G(P)`.
-* `TauCeti.IsInducedBlock.isDefectGroup_subgroupOf`: if `P` is a defect group of `B` and
-  `P ≤ H ≤ N_G(P)`, every block `b` of `k[H]` with `b^G = B` has defect group `P`.
+* {forward}`TauCeti.IsBlockIdempotent.exists_isInducedBlock`: $`b^G` is defined for a block $`b`
+  with a central character and a defect group $`D` with $`C_G(D) \le H` (Sambale, Proposition 1.11,
+  p. 16): for central $`z, w` the elements $`(z w)_H` and $`z_H w_H` agree on $`C_H(D)`
+  ({forward}`TauCeti.coeff_comapDomainLinearMap_mul_of_mem_centralizer`).
+* {forward}`TauCeti.IsInducedBlock.unique`, {forward}`TauCeti.IsInducedBlock.iff_centralCharacter`:
+  uniqueness of $`b^G`, and the defining relation for the central characters over an algebraically
+  closed field.
+* {forward}`TauCeti.IsInducedBlock.exists_isDefectGroup_le`: every defect group of $`b` lies in a
+  defect group of $`b^G` (Sambale, Proposition 1.11, p. 16).
+* {forward}`TauCeti.IsInducedBlock.trans`, {forward}`TauCeti.IsInducedBlock.of_comp`: block
+  induction is transitive.
+* {forward}`TauCeti.IsBlockIdempotent.centerBrauerCorrespondent_eq_sum`: for a $`p`-subgroup $`P`
+  with $`P C_G(P) \le H \le N_G(P)`, if every block of $`k[H]` has a character (for instance, $`k`
+  algebraically closed), then $`\operatorname{Br}_P(e_B) = \sum_{b^G = B} e_b` (Martínez, Theorem
+  4.5 and Corollary 4.6, p. 26); {forward}`TauCeti.IsBlockIdempotent.brauerCorrespondent_eq_sum` is
+  the case $`H = N_G(P)`.
+* {forward}`TauCeti.IsInducedBlock.isDefectGroup_subgroupOf`: if $`P` is a defect group of $`B` and
+  $`P \le H \le N_G(P)`, every block $`b` of $`k[H]` with $`b^G = B` has defect group $`P`.
 
-Together, over an algebraically closed field, the last two results say that `Br_D(e_B)`, for a
-block `B` with defect group `D`, is a sum of blocks of `k[N_G(D)]` with defect group `D` inducing
-`B`.
+Together, over an algebraically closed field, the last two results say that
+$`\operatorname{Br}_D(e_B)`, for a block $`B` with defect group $`D`, is a sum of blocks of
+$`k[N_G(D)]` with defect group $`D` inducing $`B`.
 
 ## References
 
-* B. Sambale, *Blocks of Finite Groups and Their Invariants*, Lecture Notes in Mathematics 2127,
+* B. Sambale, _Blocks of Finite Groups and Their Invariants_, Lecture Notes in Mathematics 2127,
   Definition 1.10 and Proposition 1.11, p. 16.
-* A. Martínez, *Modular representation theory of finite groups*, p. 25, and Theorem 4.5 and
+* A. Martínez, _Modular representation theory of finite groups_, p. 25, and Theorem 4.5 and
   Corollary 4.6, p. 26.
 -/
 
@@ -71,7 +75,7 @@ section CenterRestrict
 variable {k G H : Type*} [CommSemiring k] [Group G] [Group H]
 
 /-- The restriction of a central element is central: its coefficients are constant on conjugacy
-classes of `G`, hence on those of `H`. -/
+classes of {lean}`G`, hence on those of {lean}`H`. -/
 theorem comapDomainLinearMap_mem_center (f : H →* G) (hf : Function.Injective f)
     {z : MonoidAlgebra k G} (hz : z ∈ Subalgebra.center k (MonoidAlgebra k G)) :
     comapDomainLinearMap f hf z ∈ Subalgebra.center k (MonoidAlgebra k H) := by
@@ -79,14 +83,15 @@ theorem comapDomainLinearMap_mem_center (f : H →* G) (hf : Function.Injective 
   intro h _ g
   simpa using hz (f h) trivial (f g)
 
-/-- The restriction of coefficients `Z(k[G]) → Z(k[H])` on centres, `z ↦ z_H`. -/
+/-- The restriction of coefficients $`Z(k[G]) \to Z(k[H])` on centres, $`z \mapsto z_H`. -/
 noncomputable def centerComapDomain (f : H →* G) (hf : Function.Injective f) :
     Subalgebra.center k (MonoidAlgebra k G) →ₗ[k] Subalgebra.center k (MonoidAlgebra k H) where
   toFun z := ⟨comapDomainLinearMap f hf z, comapDomainLinearMap_mem_center f hf z.property⟩
   map_add' z w := Subtype.ext (map_add (comapDomainLinearMap f hf) (z : MonoidAlgebra k G) w)
   map_smul' c z := Subtype.ext (map_smul (comapDomainLinearMap f hf) c (z : MonoidAlgebra k G))
 
-/-- `centerComapDomain f hf z` is `comapDomainLinearMap f hf z`. -/
+/-- {lean}`centerComapDomain f hf z` is {name}`MonoidAlgebra.comapDomainLinearMap` applied to $`f`,
+$`hf` and $`z`. -/
 @[simp]
 theorem coe_centerComapDomain (f : H →* G) (hf : Function.Injective f)
     (z : Subalgebra.center k (MonoidAlgebra k G)) :
@@ -99,7 +104,7 @@ theorem centerComapDomain_id (z : Subalgebra.center k (MonoidAlgebra k G)) :
     centerComapDomain (MonoidHom.id G) Function.injective_id z = z :=
   Subtype.ext (comapDomainLinearMap_id _)
 
-/-- The restriction of `1` on centres is `1`. -/
+/-- The restriction of $`1` on centres is $`1`. -/
 @[simp]
 theorem centerComapDomain_one (f : H →* G) (hf : Function.Injective f) :
     centerComapDomain f hf (1 : Subalgebra.center k (MonoidAlgebra k G)) = 1 :=
@@ -119,10 +124,10 @@ section Multiplicative
 variable {k G H : Type*} [CommSemiring k] [Group G] [Group H] [Finite G] {p : ℕ} [Fact p.Prime]
   [CharP k p]
 
-/-- **Restriction is multiplicative on the centralizer of a `p`-subgroup.** Let `f : H →* G` be
-injective, `G` finite, `D` a `p`-subgroup of `H` with `C_G(f(D)) ≤ f(H)`, and `k` of
-characteristic `p`. For central `z, w ∈ k[G]` and `x ∈ C_H(D)`, the coefficients of `(z w)_H` and
-`z_H w_H` at `x` agree. -/
+/-- *Restriction is multiplicative on the centralizer of a {lean}`p`-subgroup.* Let
+{lean}`f : H →* G` be injective, {lean}`G` finite, {lean}`D` a {lean}`p`-subgroup of {lean}`H` with
+$`C_G(f(D)) \le f(H)`, and {lean}`k` of characteristic {lean}`p`. For central $`z, w \in k[G]` and
+$`x \in C_H(D)`, the coefficients of $`(z w)_H` and $`z_H w_H` at {lean}`x` agree. -/
 theorem coeff_comapDomainLinearMap_mul_of_mem_centralizer (f : H →* G) (hf : Function.Injective f)
     {D : Subgroup H} (hD : IsPGroup p D)
     (hC : Subgroup.centralizer ((D.map f : Subgroup G) : Set G) ≤ f.range)
@@ -185,13 +190,14 @@ section Induction
 variable {k G H : Type*} [Field k] [Group G] [Group H] [Finite G]
 
 variable (k) in
-/-- **Block induction.** For an injective homomorphism `f : H →* G`, for instance the inclusion
-of a subgroup, a block `B` of `k[G]` is **induced** from a block `b` of `k[H]`, written
-`b^G = B`, when the central characters satisfy `λ_B(z) = λ_b(z_H)` for every `z ∈ Z(k[G])`, where
-`z_H` keeps the coefficients on `H` (`TauCeti.centerComapDomain`). Central characters are unique
-when they exist (`TauCeti.IsPrimitiveIdempotent.algHom_ext`), and over an algebraically closed field
-they exist (`TauCeti.IsBlockIdempotent.centralCharacter`); `B` is then unique when it exists
-(`TauCeti.IsInducedBlock.unique`). -/
+/-- *Block induction.* For an injective homomorphism {lean}`f : H →* G`, for instance the inclusion
+of a subgroup, a block {lean}`B` of $`k[G]` is *induced* from a block {lean}`b` of $`k[H]`, written
+$`b^G = B`, when the central characters satisfy $`\lambda_B(z) = \lambda_b(z_H)` for every
+$`z \in Z(k[G])`, where $`z_H` keeps the coefficients on {lean}`H`
+({name}`TauCeti.centerComapDomain`). Central characters are unique when they exist
+({name}`TauCeti.IsPrimitiveIdempotent.algHom_ext`), and over an algebraically closed field they
+exist ({name}`TauCeti.IsBlockIdempotent.centralCharacter`); {lean}`B` is then unique when it exists
+({forward}`TauCeti.IsInducedBlock.unique`). -/
 def IsInducedBlock (f : H →* G) (hf : Function.Injective f)
     (b : Subalgebra.center k (MonoidAlgebra k H)) (B : Subalgebra.center k (MonoidAlgebra k G)) :
     Prop :=
@@ -201,8 +207,9 @@ def IsInducedBlock (f : H →* G) (hf : Function.Injective f)
       φ b = 1 ∧ ψ B = 1 ∧ ∀ z, ψ z = φ (centerComapDomain f hf z)
 
 omit [Finite G] in
-/-- Unfolding `TauCeti.IsInducedBlock`: `b^G = B` when `e_b`, `e_B` are block idempotents with
-characters `φ`, `ψ`, `φ(e_b) = 1`, `ψ(e_B) = 1`, such that `ψ(z) = φ(z_H)` for every `z`. -/
+/-- Unfolding {name}`TauCeti.IsInducedBlock`: $`b^G = B` when $`e_b`, $`e_B` are block idempotents
+with characters $`\varphi`, $`\psi`, $`\varphi(e_b) = 1`, $`\psi(e_B) = 1`, such that
+$`\psi(z) = \varphi(z_H)` for every $`z`. -/
 theorem isInducedBlock_iff {f : H →* G} {hf : Function.Injective f}
     {b : Subalgebra.center k (MonoidAlgebra k H)} {B : Subalgebra.center k (MonoidAlgebra k G)} :
     IsInducedBlock k f hf b B ↔ IsBlockIdempotent b ∧ IsBlockIdempotent B ∧
@@ -217,8 +224,9 @@ variable {f : H →* G} {hf : Function.Injective f} {b : Subalgebra.center k (Mo
   {B : Subalgebra.center k (MonoidAlgebra k G)}
 
 omit [Finite G] in
-/-- **Constructing an induced block.** If `e_b`, `e_B` are block idempotents and `φ`, `ψ` are
-characters with `φ(e_b) = 1`, `ψ(e_B) = 1` and `ψ(z) = φ(z_H)` for every `z`, then `b^G = B`. -/
+/-- *Constructing an induced block.* If $`e_b`, $`e_B` are block idempotents and {lean}`φ`,
+{lean}`ψ` are characters with $`\varphi(e_b) = 1`, $`\psi(e_B) = 1` and $`\psi(z) = \varphi(z_H)`
+for every $`z`, then $`b^G = B`. -/
 theorem of_apply_eq (hb : IsBlockIdempotent b) (hB : IsBlockIdempotent B)
     {φ : Subalgebra.center k (MonoidAlgebra k H) →ₐ[k] k}
     {ψ : Subalgebra.center k (MonoidAlgebra k G) →ₐ[k] k} (hφ : φ b = 1) (hψ : ψ B = 1)
@@ -226,27 +234,27 @@ theorem of_apply_eq (hb : IsBlockIdempotent b) (hB : IsBlockIdempotent B)
   ⟨hb, hB, φ, ψ, hφ, hψ, h⟩
 
 omit [Finite G] in
-/-- An induced block is a block of `k[H]`. -/
+/-- An induced block is a block of $`k[H]`. -/
 theorem isBlockIdempotent_left (h : IsInducedBlock k f hf b B) : IsBlockIdempotent b :=
   h.1
 
 omit [Finite G] in
-/-- The induced block is a block of `k[G]`. -/
+/-- The induced block is a block of $`k[G]`. -/
 theorem isBlockIdempotent_right (h : IsInducedBlock k f hf b B) : IsBlockIdempotent B :=
   h.2.1
 
 omit [Finite G] in
-/-- If `b^G = B`, there are characters `φ` of `Z(k[H])` and `ψ` of `Z(k[G])` with `φ(e_b) = 1`,
-`ψ(e_B) = 1` and `ψ(z) = φ(z_H)` for every `z`. -/
+/-- If $`b^G = B`, there are characters $`\varphi` of $`Z(k[H])` and $`\psi` of $`Z(k[G])` with
+$`\varphi(e_b) = 1`, $`\psi(e_B) = 1` and $`\psi(z) = \varphi(z_H)` for every $`z`. -/
 theorem exists_algHom (h : IsInducedBlock k f hf b B) :
     ∃ (φ : Subalgebra.center k (MonoidAlgebra k H) →ₐ[k] k)
       (ψ : Subalgebra.center k (MonoidAlgebra k G) →ₐ[k] k),
       φ b = 1 ∧ ψ B = 1 ∧ ∀ z, ψ z = φ (centerComapDomain f hf z) :=
   h.2.2
 
-/-- **The defining relation, for any choice of characters.** If `b^G = B`, then for all
-`k`-algebra homomorphisms `φ : Z(k[H]) → k` and `ψ : Z(k[G]) → k` with `φ(e_b) = 1` and
-`ψ(e_B) = 1`, `ψ(z) = φ(z_H)`. -/
+/-- *The defining relation, for any choice of characters.* If $`b^G = B`, then for all
+{lean}`k`-algebra homomorphisms $`\varphi : Z(k[H]) \to k` and $`\psi : Z(k[G]) \to k` with
+$`\varphi(e_b) = 1` and $`\psi(e_B) = 1`, $`\psi(z) = \varphi(z_H)`. -/
 theorem apply_eq (h : IsInducedBlock k f hf b B)
     {φ : Subalgebra.center k (MonoidAlgebra k H) →ₐ[k] k}
     {ψ : Subalgebra.center k (MonoidAlgebra k G) →ₐ[k] k} (hφ : φ b = 1) (hψ : ψ B = 1)
@@ -256,7 +264,7 @@ theorem apply_eq (h : IsInducedBlock k f hf b B)
   rw [h.isBlockIdempotent_right.algHom_ext hψ hψ', h.isBlockIdempotent_left.algHom_ext hφ hφ',
     hrel]
 
-/-- **Uniqueness of the induced block.** `b^G`, when defined, is unique. -/
+/-- *Uniqueness of the induced block.* $`b^G`, when defined, is unique. -/
 theorem unique {B' : Subalgebra.center k (MonoidAlgebra k G)} (h : IsInducedBlock k f hf b B)
     (h' : IsInducedBlock k f hf b B') : B = B' := by
   obtain ⟨φ, ψ, hφ, hψ, hrel⟩ := h.exists_algHom
@@ -264,8 +272,8 @@ theorem unique {B' : Subalgebra.center k (MonoidAlgebra k G)} (h : IsInducedBloc
   exact h.isBlockIdempotent_right.eq_of_apply_eq_one ψ h'.isBlockIdempotent_right hψ
     (by rw [hrel, ← h'.apply_eq hφ hψ', hψ'])
 
-/-- **Transitivity of block induction.** For injective `f₁ : K →* H` and `f₂ : H →* G`, if
-`b^H = c` and `c^G = B`, then `b^G = B` along `f₂ ∘ f₁`. -/
+/-- *Transitivity of block induction.* For injective {lean}`f₁ : K →* H` and a group homomorphism
+$`f_2 \colon H \to G`, if $`b^H = c` and $`c^G = B`, then $`b^G = B` along $`f_2 \circ f_1`. -/
 theorem trans {K : Type*} [Group K] {f₁ : K →* H} {hf₁ : Function.Injective f₁}
     {b : Subalgebra.center k (MonoidAlgebra k K)} {c : Subalgebra.center k (MonoidAlgebra k H)}
     (h₁ : IsInducedBlock k f₁ hf₁ b c) (h₂ : IsInducedBlock k f hf c B) :
@@ -276,8 +284,8 @@ theorem trans {K : Type*} [Group K] {f₁ : K →* H} {hf₁ : Function.Injectiv
   refine of_apply_eq h₁.isBlockIdempotent_left h₂.isBlockIdempotent_right hφ hψ fun z => ?_
   rw [h₂.apply_eq hχ hψ, hrel₁, centerComapDomain_comp]
 
-/-- **Block induction in stages.** For injective `f₁ : K →* H` and `f₂ : H →* G`, if `b^H = c`
-and `b^G = B` along `f₂ ∘ f₁`, then `c^G = B`. -/
+/-- *Block induction in stages.* For injective {lean}`f₁ : K →* H` and a group homomorphism
+$`f_2 \colon H \to G`, if $`b^H = c` and $`b^G = B` along $`f_2 \circ f_1`, then $`c^G = B`. -/
 theorem of_comp {K : Type*} [Group K] {f₁ : K →* H} {hf₁ : Function.Injective f₁}
     {b : Subalgebra.center k (MonoidAlgebra k K)} {c : Subalgebra.center k (MonoidAlgebra k H)}
     (h₁ : IsInducedBlock k f₁ hf₁ b c) (h : IsInducedBlock k (f.comp f₁) (hf.comp hf₁) b B) :
@@ -288,8 +296,8 @@ theorem of_comp {K : Type*} [Group K] {f₁ : K →* H} {hf₁ : Function.Inject
   refine of_apply_eq h₁.isBlockIdempotent_right h.isBlockIdempotent_right hχ hψ fun z => ?_
   rw [h.apply_eq hφ hψ, hrel₁, centerComapDomain_comp]
 
-/-- **The defining relation for central characters.** Over an algebraically closed field,
-`b^G = B` exactly when `λ_B(z) = λ_b(z_H)` for every `z ∈ Z(k[G])`. -/
+/-- *The defining relation for central characters.* Over an algebraically closed field,
+$`b^G = B` exactly when $`\lambda_B(z) = \lambda_b(z_H)` for every $`z \in Z(k[G])`. -/
 theorem iff_centralCharacter [Finite H] [IsAlgClosed k] (hb : IsBlockIdempotent b)
     (hB : IsBlockIdempotent B) :
     IsInducedBlock k f hf b B ↔
@@ -299,9 +307,9 @@ theorem iff_centralCharacter [Finite H] [IsAlgClosed k] (hb : IsBlockIdempotent 
 
 variable {p : ℕ} [Fact p.Prime] [CharP k p]
 
-/-- **Defect groups grow under block induction** (Sambale, Proposition 1.11, p. 16). If
-`b^G = B` along `f : H →* G` and `D` is a defect group of `b`, then `f(D)` lies in a defect group
-of `B`. -/
+/-- *Defect groups grow under block induction* (Sambale, Proposition 1.11, p. 16). If $`b^G = B`
+along {lean}`f : H →* G` and {lean}`D` is a defect group of {lean}`b`, then $`f(D)` lies in a defect
+group of {lean}`B`. -/
 theorem exists_isDefectGroup_le (h : IsInducedBlock k f hf b B) {D : Subgroup H}
     (hD : IsDefectGroup k p (b : MonoidAlgebra k H) D) :
     ∃ E, IsDefectGroup k p (B : MonoidAlgebra k G) E ∧ D.map f ≤ E := by
@@ -335,8 +343,8 @@ theorem exists_isDefectGroup_le (h : IsInducedBlock k f hf b B) {D : Subgroup H}
     fun d hd => ⟨⟨d, hDy hd⟩, hS hd, rfl⟩⟩
 
 omit [Finite G] in
-/-- **Induction along the identity.** A block with a central character induces itself along the
-identity of `H`. -/
+/-- *Induction along the identity.* A block with a central character induces itself along the
+identity of {lean}`H`. -/
 theorem _root_.TauCeti.IsBlockIdempotent.isInducedBlock_id
     {b : Subalgebra.center k (MonoidAlgebra k H)} (hb : IsBlockIdempotent b)
     {φ : Subalgebra.center k (MonoidAlgebra k H) →ₐ[k] k} (hφ : φ b = 1) :
@@ -354,9 +362,10 @@ variable {k G H : Type*} [Field k] [Group G] [Group H] [Finite G] {p : ℕ}
   {φ : Subalgebra.center k (MonoidAlgebra k H) →ₐ[k] k}
   {b : Subalgebra.center k (MonoidAlgebra k H)} {D : Subgroup H}
 
-/-- **Restriction is multiplicative under a central character.** Let `e_b` be a block idempotent
-of `k[H]` with a `k`-algebra homomorphism `φ : Z(k[H]) → k`, `φ(e_b) = 1`, and a defect group `D`
-with `C_G(f(D)) ≤ f(H)`. Then `z ↦ φ(z_H)` is multiplicative on `Z(k[G])`. -/
+/-- *Restriction is multiplicative under a central character.* Let $`e_b` be a block idempotent of
+$`k[H]` with a {lean}`k`-algebra homomorphism $`\varphi : Z(k[H]) \to k`, $`\varphi(e_b) = 1`, and a
+defect group {lean}`D` with $`C_G(f(D)) \le f(H)`. Then $`z \mapsto \varphi(z_H)` is multiplicative
+on $`Z(k[G])`. -/
 theorem IsBlockIdempotent.apply_centerComapDomain_mul (hb : IsBlockIdempotent b) (hφ : φ b = 1)
     (hD : IsDefectGroup k p (b : MonoidAlgebra k H) D)
     (hC : Subgroup.centralizer ((D.map f : Subgroup G) : Set G) ≤ f.range)
@@ -375,10 +384,10 @@ theorem IsBlockIdempotent.apply_centerComapDomain_mul (hb : IsBlockIdempotent b)
   exact coeff_comapDomainLinearMap_mul_of_mem_centralizer f hf hD.isPGroup hC z.property
     w.property hc
 
-/-- **Existence of the induced block** (Sambale, Proposition 1.11, p. 16). Let `e_b` be a block
-idempotent of `k[H]`, `k` a field of characteristic `p`, with a `k`-algebra homomorphism
-`φ : Z(k[H]) → k`, `φ(e_b) = 1`, and a defect group `D` whose centralizer satisfies
-`C_G(f(D)) ≤ f(H)`. Then `b^G` is defined. -/
+/-- *Existence of the induced block* (Sambale, Proposition 1.11, p. 16). Let $`e_b` be a block
+idempotent of $`k[H]`, {lean}`k` a field of characteristic {lean}`p`, with a {lean}`k`-algebra
+homomorphism $`\varphi : Z(k[H]) \to k`, $`\varphi(e_b) = 1`, and a defect group {lean}`D` whose
+centralizer satisfies $`C_G(f(D)) \le f(H)`. Then $`b^G` is defined. -/
 theorem IsBlockIdempotent.exists_isInducedBlock (hb : IsBlockIdempotent b) (hφ : φ b = 1)
     (hD : IsDefectGroup k p (b : MonoidAlgebra k H) D)
     (hC : Subgroup.centralizer ((D.map f : Subgroup G) : Set G) ≤ f.range) :
@@ -397,10 +406,11 @@ section BrauerFormula
 variable {k G : Type*} [Field k] [Group G] [Finite G] {P H : Subgroup G} {p : ℕ} [Fact p.Prime]
   [CharP k p]
 
-/-- Let `P` be a `p`-subgroup of `G`, `P C_G(P) ≤ H ≤ N_G(P)`, `k` a field of characteristic `p`,
-and `e_b` a block idempotent of `k[H]` with a character `φ : Z(k[H]) → k`, `φ(e_b) = 1`. Then `b`
-induces a block `B'` of `k[G]`, and `φ(Br_P(e_B)) = ψ(e_B)` for every block `B` of `k[G]` and
-every character `ψ` of `Z(k[G])` with `ψ(e_{B'}) = 1`. -/
+/-- Let {lean}`P` be a {lean}`p`-subgroup of {lean}`G`, $`P C_G(P) \le H \le N_G(P)`, {lean}`k` a
+field of characteristic {lean}`p`, and $`e_b` a block idempotent of $`k[H]` with a character
+$`\varphi : Z(k[H]) \to k`, $`\varphi(e_b) = 1`. Then {lean}`b` induces a block $`B'` of $`k[G]`,
+and $`\varphi(\operatorname{Br}_P(e_B)) = \psi(e_B)` for every block $`B` of $`k[G]` and every
+character $`\psi` of $`Z(k[G])` with $`\psi(e_{B'}) = 1`. -/
 theorem IsBlockIdempotent.exists_isInducedBlock_apply_centerBrauerCorrespondent (hP : IsPGroup p P)
     (hPH : P ≤ H) (hCH : Subgroup.centralizer (P : Set G) ≤ H)
     (hHN : H ≤ Subgroup.normalizer (P : Set G)) {b : Subalgebra.center k (MonoidAlgebra k H)}
@@ -429,9 +439,9 @@ theorem IsBlockIdempotent.exists_isInducedBlock_apply_centerBrauerCorrespondent 
     hCP (Subgroup.map_centralizer_le_centralizer_image _ H.subtype ⟨c, hc, rfl⟩)
   simp [hcP]
 
-/-- **`Br_P(e_B)` absorbs the blocks inducing `B`** (Martínez, Theorem 4.5, p. 26). Let `P` be a
-`p`-subgroup of `G`, `P C_G(P) ≤ H ≤ N_G(P)`, and `k` a field of characteristic `p`. If
-`b^G = B`, then `Br_P(e_B) e_b = e_b`. -/
+/-- *$`\operatorname{Br}_P(e_B)` absorbs the blocks inducing {lean}`B`* (Martínez, Theorem 4.5, p.
+26). Let {lean}`P` be a {lean}`p`-subgroup of {lean}`G`, $`P C_G(P) \le H \le N_G(P)`, and {lean}`k`
+a field of characteristic {lean}`p`. If $`b^G = B`, then $`\operatorname{Br}_P(e_B) e_b = e_b`. -/
 theorem IsInducedBlock.centerBrauerCorrespondent_mul_eq_right (hP : IsPGroup p P) (hPH : P ≤ H)
     (hCH : Subgroup.centralizer (P : Set G) ≤ H) (hHN : H ≤ Subgroup.normalizer (P : Set G))
     {B : Subalgebra.center k (MonoidAlgebra k G)} {b : Subalgebra.center k (MonoidAlgebra k H)}
@@ -451,10 +461,11 @@ theorem IsInducedBlock.centerBrauerCorrespondent_mul_eq_right (hP : IsPGroup p P
   exact one_ne_zero <| h1.symm.trans <|
     MulHomClass.map_eq_zero_of_map_eq_one_of_mul_eq_zero φ hφ h0
 
-/-- **`Br_P(e_B)` kills the blocks not inducing `B`** (Martínez, Theorem 4.5, p. 26). Let `P` be
-a `p`-subgroup of `G`, `P C_G(P) ≤ H ≤ N_G(P)`, and `k` a field of characteristic `p`. If `e_b` is
-a block idempotent of `k[H]` with a character `φ : Z(k[H]) → k`, `φ(e_b) = 1`, and `b^G ≠ B`, then
-`Br_P(e_B) e_b = 0`. -/
+/-- *$`\operatorname{Br}_P(e_B)` kills the blocks not inducing {lean}`B`* (Martínez, Theorem 4.5, p.
+26). Let {lean}`P` be a {lean}`p`-subgroup of {lean}`G`, $`P C_G(P) \le H \le N_G(P)`, and {lean}`k`
+a field of characteristic {lean}`p`. If $`e_b` is a block idempotent of $`k[H]` with a character
+$`\varphi : Z(k[H]) \to k`, $`\varphi(e_b) = 1`, and $`b^G \ne B`, then
+$`\operatorname{Br}_P(e_B) e_b = 0`. -/
 theorem IsBlockIdempotent.centerBrauerCorrespondent_mul_eq_zero (hP : IsPGroup p P)
     (hPH : P ≤ H) (hCH : Subgroup.centralizer (P : Set G) ≤ H)
     (hHN : H ≤ Subgroup.normalizer (P : Set G)) {B : Subalgebra.center k (MonoidAlgebra k G)}
@@ -474,11 +485,13 @@ theorem IsBlockIdempotent.centerBrauerCorrespondent_mul_eq_zero (hP : IsPGroup p
     (Commute.all _ _)).resolve_right fun h1 => ?_)
   simpa [h0, hφ] using congrArg φ h1
 
-/-- **Brauer's formula for `Br_P(e_B)`** (Martínez, Theorem 4.5 and Corollary 4.6, p. 26). Let `P`
-be a `p`-subgroup of `G`, `P C_G(P) ≤ H ≤ N_G(P)`, `k` a field of characteristic `p`, and `e_B` a
-block idempotent of `k[G]`. For a complete family `(e_i)` of block idempotents of `k[H]`, each with
-a character `φ_i : Z(k[H]) → k`, `φ_i(e_i) = 1` (automatic over an algebraically closed field, by
-`TauCeti.IsBlockIdempotent.centralCharacter_self`), `Br_P(e_B) = ∑_{b_i^G = B} e_i`. -/
+/-- *Brauer's formula for $`\operatorname{Br}_P(e_B)`* (Martínez, Theorem 4.5 and Corollary 4.6, p.
+26). Let {lean}`P` be a {lean}`p`-subgroup of {lean}`G`, $`P C_G(P) \le H \le N_G(P)`, {lean}`k` a
+field of characteristic {lean}`p`, and $`e_B` a block idempotent of $`k[G]`. For a complete family
+$`(e_i)` of block idempotents of $`k[H]`, each with a character $`\varphi_i : Z(k[H]) \to k`,
+$`\varphi_i(e_i) = 1` (automatic over an algebraically closed field, by
+{name}`TauCeti.IsBlockIdempotent.centralCharacter_self`),
+$`\operatorname{Br}_P(e_B) = \sum_{b_i^G = B} e_i`. -/
 theorem IsBlockIdempotent.centerBrauerCorrespondent_eq_sum (hP : IsPGroup p P)
     (hPH : P ≤ H) (hCH : Subgroup.centralizer (P : Set G) ≤ H)
     (hHN : H ≤ Subgroup.normalizer (P : Set G)) {B : Subalgebra.center k (MonoidAlgebra k G)}
@@ -497,11 +510,12 @@ theorem IsBlockIdempotent.centerBrauerCorrespondent_eq_sum (hP : IsPGroup p P)
   · obtain ⟨φ, hφ⟩ := hχ i
     exact hB.centerBrauerCorrespondent_mul_eq_zero hP hPH hCH hHN (hbl i) hφ hi
 
-/-- **Brauer's formula at the normalizer** (Martínez, Theorem 4.5 and Corollary 4.6, p. 26): for
-a `p`-subgroup `P` of `G` and `k` a field of characteristic `p`, the Brauer correspondent
-`Br_P(e_B) ∈ k[N_G(P)]` of a block idempotent `e_B` of `k[G]` is the sum of the block idempotents
-`e_b` of `k[N_G(P)]` with `b^G = B`, provided each block of `k[N_G(P)]` has a character
-`φ : Z(k[N_G(P)]) → k` with `φ(e_b) = 1` (automatic over an algebraically closed field). -/
+/-- *Brauer's formula at the normalizer* (Martínez, Theorem 4.5 and Corollary 4.6, p. 26): for a
+{lean}`p`-subgroup {lean}`P` of {lean}`G` and {lean}`k` a field of characteristic {lean}`p`, the
+Brauer correspondent $`\operatorname{Br}_P(e_B) \in k[N_G(P)]` of a block idempotent $`e_B` of
+$`k[G]` is the sum of the block idempotents $`e_b` of $`k[N_G(P)]` with $`b^G = B`, provided each
+block of $`k[N_G(P)]` has a character $`\varphi : Z(k[N_G(P)]) \to k` with $`\varphi(e_b) = 1`
+(automatic over an algebraically closed field). -/
 theorem IsBlockIdempotent.brauerCorrespondent_eq_sum (hP : IsPGroup p P)
     {B : Subalgebra.center k (MonoidAlgebra k G)} (hB : IsBlockIdempotent B) {ι : Type*}
     [Fintype ι] {e : ι → Subalgebra.center k (MonoidAlgebra k (Subgroup.normalizer (P : Set G)))}
@@ -517,9 +531,9 @@ theorem IsBlockIdempotent.brauerCorrespondent_eq_sum (hP : IsPGroup p P)
   rw [← coe_centerBrauerCorrespondent _ le_rfl, hB.centerBrauerCorrespondent_eq_sum hP
     Subgroup.le_normalizer _ le_rfl he hbl hχ, AddSubmonoidClass.coe_finsetSum]
 
-/-- **Defect groups of the blocks inducing `B`.** Let `P` be a defect group of a block `B` of
-`k[G]`, `k` a field of characteristic `p`, and `P ≤ H ≤ N_G(P)`. Every block `b` of `k[H]` with
-`b^G = B` has defect group `P`. -/
+/-- *Defect groups of the blocks inducing {lean}`B`.* Let {lean}`P` be a defect group of a block
+{lean}`B` of $`k[G]`, {lean}`k` a field of characteristic {lean}`p`, and $`P \le H \le N_G(P)`.
+Every block {lean}`b` of $`k[H]` with $`b^G = B` has defect group {lean}`P`. -/
 theorem IsInducedBlock.isDefectGroup_subgroupOf (hPH : P ≤ H)
     (hHN : H ≤ Subgroup.normalizer (P : Set G)) {B : Subalgebra.center k (MonoidAlgebra k G)}
     {b : Subalgebra.center k (MonoidAlgebra k H)}

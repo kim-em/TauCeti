@@ -8,53 +8,62 @@ module
 public import TauCeti.RepresentationTheory.Invariants
 public import TauCeti.RepresentationTheory.RelativeNorm
 import TauCeti.GroupTheory.Coset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The transfer of an operator along a contraction
 
-Let `ρ` be a representation of a group `U` on an `R`-module `V`, let `c : U →* U` be an
-endomorphism whose image `c(U)` has finite index, and let `A : V →ₗ[R] V` satisfy
+Let $`\rho` be a representation of a group $`U` on an $`R`-module $`V`, let $`c`, a monoid
+homomorphism from $`U` to $`U`, be an endomorphism whose image $`c(U)` has finite index, and let
+$`A`, an $`R`-linear map from $`V` to $`V`, satisfy
 
-`A ∘ ρ(u) = ρ(c u) ∘ A` for all `u ∈ U`.
+$`A \circ \rho(u) = \rho(c u) \circ A` for all $`u \in U`.
 
-For a `U`-invariant vector `v`, the vector `A v` is fixed by `c(U)`, so `ρ(r) (A v)` depends only
-on the left coset `r c(U)`. The **transfer** of `A` along `c` is the endomorphism
+For a $`U`-invariant vector $`v`, the vector $`A v` is fixed by $`c(U)`, so $`\rho(r) (A v)` depends
+only on the left coset $`r c(U)`. The *transfer* of $`A` along $`c` is the endomorphism
 
-`T_c(A) v = ∑_{r ∈ U ⧸ c(U)} ρ(r) (A v)`
+$`T_c(A) v = \sum_{r \in U / c(U)} \rho(r) (A v)`
 
-of the invariants `V^U` (`Representation.contractionTransfer`). It is the relative norm
-`Representation.relNorm ρ c.range` applied to `A v`, and it does not depend on the chosen coset
-representatives. The operator `A` need not be invertible, and no index is inverted, so the
+of the invariants $`V^U` ({forward}`Representation.contractionTransfer`). It is the relative norm
+$`\operatorname{relNorm}(\rho, c(U))` applied to $`A v`, and it does not depend on the chosen coset
+representatives. The operator $`A` need not be invertible, and no index is inverted, so the
 transfer is defined integrally.
 
 This is the action of the positive monoid on the invariants of a compact unipotent group in the
-theory of ordinary parts: for a smooth representation `π` of a monoid containing a group `U₀`,
-and an element `g` of the monoid with `g U₀ g⁻¹ ⊆ U₀` of finite index, take `c(u) = g u g⁻¹` and
-`A = π(g)`; then `T_c(A) v = ∑_{n ∈ U₀ ⧸ g U₀ g⁻¹} π(n g) v`. The raw operator `π(g)` need
-not preserve the `U₀`-invariants, since `π(g) v` is only guaranteed to be fixed by `g U₀ g⁻¹`;
-the sum over `U₀ ⧸ g U₀ g⁻¹` returns to them. Conjugation by `g` is injective, so `g ↦ T_g` is
-multiplicative by `Representation.contractionTransfer_comp_contractionTransfer`. The transfer can
-differ from the raw operator even when the latter preserves the invariants: for `U₀ = ℤ_p`,
-`c(z) = p z` and trivial coefficients `𝔽_p`, the transfer of the identity is `p • id = 0`.
+theory of ordinary parts: for a smooth representation $`\pi` of a monoid containing a group $`U_0`,
+and an element $`g` of the monoid with $`g U_0 g^{-1} \subseteq U_0` of finite index, take
+$`c(u) = g u g^{-1}` and $`A = \pi(g)`; then
+$`T_c(A) v = \sum_{n \in U_0 / g U_0 g^{-1}} \pi(n g) v`. The raw operator $`\pi(g)` need not
+preserve the $`U_0`-invariants, since $`\pi(g) v` is only guaranteed to be fixed by $`g U_0 g^{-1}`;
+the sum over $`U_0 / g U_0 g^{-1}` returns to them. Conjugation by $`g` is injective, so
+$`g \mapsto T_g` is multiplicative by
+{forward}`Representation.contractionTransfer_comp_contractionTransfer`. The transfer can differ from
+the raw operator even when the latter preserves the invariants: for $`U_0 = \mathbb{Z}_p`,
+$`c(z) = p z` and trivial coefficients $`\mathbb{F}_p`, the transfer of the identity is
+$`p \cdot id = 0`.
 
 ## Main definitions
 
-* `Representation.contractionTransfer ρ c A hA`: the transfer `T_c(A) : V^U →ₗ[R] V^U`.
+* {forward}`Representation.contractionTransfer` applied to $`\rho`, $`c`, $`A` and the hypothesis
+  on $`A`: the transfer, the $`R`-linear map $`T_c(A)` from $`V^U` to $`V^U`.
 
 ## Main results
 
-* `Representation.coe_contractionTransfer_apply`: `T_c(A) v = relNorm ρ c.range (A v)`.
-* `Representation.coe_contractionTransfer_apply_eq_sum_of_bijective`: the transfer is the sum
-  over any transversal of `c(U)`.
-* `Representation.coe_contractionTransfer_apply_of_surjective`: for surjective `c` the transfer
-  is `A` itself, and `Representation.contractionTransfer_id`: the transfer of the identity along
-  the identity is the identity.
-* `Representation.coe_contractionTransfer_apply_of_forall_apply_eq`: if `A v` is fixed by all of
-  `U`, its transfer is `[U : c(U)] • A v`.
-* `Representation.contractionTransfer_comp_contractionTransfer`: for injective `c`,
-  `T_c(A) ∘ T_d(B) = T_{c ∘ d}(A ∘ B)`.
-* `Representation.IntertwiningMap.invariantsMap_contractionTransfer`: an intertwining map `F`
-  with `F ∘ A = B ∘ F` intertwines the transfers of `A` and `B`.
+* {forward}`Representation.coe_contractionTransfer_apply`:
+  $`T_c(A) v = \operatorname{relNorm}(\rho, c(U))(A v)`.
+* {forward}`Representation.coe_contractionTransfer_apply_eq_sum_of_bijective`: the transfer is the
+  sum over any transversal of $`c(U)`.
+* {forward}`Representation.coe_contractionTransfer_apply_of_surjective`: for surjective $`c` the
+  transfer is $`A` itself, and {forward}`Representation.contractionTransfer_id`: the transfer of the
+  identity along the identity is the identity.
+* {forward}`Representation.coe_contractionTransfer_apply_of_forall_apply_eq`: if $`A v` is fixed by
+  all of $`U`, its transfer is $`[U : c(U)] \cdot A v`.
+* {forward}`Representation.contractionTransfer_comp_contractionTransfer`: for injective $`c`,
+  $`T_c(A) \circ T_d(B) = T_{c \circ d}(A \circ B)`.
+* {forward}`Representation.IntertwiningMap.invariantsMap_contractionTransfer`: an intertwining map
+  $`F` with $`F \circ A = B \circ F` intertwines the transfers of $`A` and $`B`.
 
 ## References
 
@@ -62,7 +71,7 @@ differ from the raw operator even when the latter preserves the invariants: for 
   fields*, §2.2.2, equation (2.2.1).
 * M. Emerton, *Ordinary parts of admissible representations of p-adic reductive groups I.
   Definition and first properties*, Astérisque 331 (2010), §3.1 (the Hecke action of the positive
-  monoid on `N₀`-invariants).
+  monoid on $`N_0`-invariants).
 -/
 
 public section
@@ -73,8 +82,8 @@ variable {R U V W : Type*} [CommRing R] [Group U] [AddCommGroup V] [Module R V]
   [AddCommGroup W] [Module R W] (ρ : Representation R U V) {σ : Representation R U W}
   {c : U →* U} {A : V →ₗ[R] V}
 
-/-- If `A ∘ ρ(u) = ρ(c u) ∘ A`, then `A` sends a `U`-invariant vector to a vector fixed by
-`c(U)`. -/
+/-- If $`A \circ \rho(u) = \rho(c u) \circ A`, then {lean}`A` sends a {lean}`U`-invariant vector to
+a vector fixed by $`c(U)`. -/
 private theorem apply_apply_eq_of_mem_invariants (hA : ∀ u x, A (ρ u x) = ρ (c u) (A x))
     {v : V} (hv : v ∈ ρ.invariants) (h : c.range) : ρ h (A v) = A v := by
   obtain ⟨_, u, rfl⟩ := h
@@ -83,10 +92,10 @@ private theorem apply_apply_eq_of_mem_invariants (hA : ∀ u x, A (ρ u x) = ρ 
 variable [Fintype (U ⧸ c.range)]
 
 variable (c A) in
-/-- The **transfer** of `A` along a contraction `c : U →* U` whose image has finite index:
-the endomorphism `v ↦ ∑_{r ∈ U ⧸ c(U)} ρ(r) (A v)` of the `U`-invariants, for `A` satisfying
-`A ∘ ρ(u) = ρ(c u) ∘ A`. The sum does not depend on the coset representatives
-(`Representation.coe_contractionTransfer_apply_eq_sum_of_bijective`). -/
+/-- The *transfer* of {lean}`A` along a contraction {lean}`c : U →* U` whose image has finite index:
+the endomorphism $`v \mapsto \sum_{r \in U / c(U)} \rho(r) (A v)` of the {lean}`U`-invariants, for
+{lean}`A` satisfying $`A \circ \rho(u) = \rho(c u) \circ A`. The sum does not depend on the coset
+representatives ({forward}`Representation.coe_contractionTransfer_apply_eq_sum_of_bijective`). -/
 noncomputable def contractionTransfer (hA : ∀ u x, A (ρ u x) = ρ (c u) (A x)) :
     ρ.invariants →ₗ[R] ρ.invariants :=
   relNormInvariants ρ c.range ∘ₗ
@@ -94,22 +103,23 @@ noncomputable def contractionTransfer (hA : ∀ u x, A (ρ u x) = ρ (c u) (A x)
 
 variable (hA : ∀ u x, A (ρ u x) = ρ (c u) (A x))
 
-/-- The transfer of `A` along `c` is the relative norm of `c(U)` applied to `A v`. -/
+/-- The transfer of {lean}`A` along {lean}`c` is the relative norm of $`c(U)` applied to
+{lean}`A v`. -/
 @[simp]
 theorem coe_contractionTransfer_apply (v : ρ.invariants) :
     (contractionTransfer ρ c A hA v : V) = relNorm ρ c.range (A v) :=
   coe_relNormInvariants ρ c.range _
 
-/-- **The transfer does not depend on the coset representatives.** For any family `f` whose
-classes exhaust `U ⧸ c(U)` bijectively, `T_c(A) v = ∑ i, ρ(f i) (A v)`. -/
+/-- *The transfer does not depend on the coset representatives.* For any family {lean}`f` whose
+classes exhaust $`U / c(U)` bijectively, $`T_c(A) v = \sum_i \rho(f(i)) (A v)`. -/
 theorem coe_contractionTransfer_apply_eq_sum_of_bijective {ι : Type*} [Fintype ι] (f : ι → U)
     (hf : Function.Bijective fun i ↦ ((f i : U) : U ⧸ c.range)) (v : ρ.invariants) :
     (contractionTransfer ρ c A hA v : V) = ∑ i, ρ (f i) (A v) := by
   rw [coe_contractionTransfer_apply,
     relNorm_apply_eq_sum_of_bijective ρ f hf (apply_apply_eq_of_mem_invariants ρ hA v.property)]
 
-/-- When `c` is surjective, the quotient `U ⧸ c(U)` has a single element and the transfer of `A`
-is `A` itself. -/
+/-- When {lean}`c` is surjective, the quotient $`U / c(U)` has a single element and the transfer of
+{lean}`A` is {lean}`A` itself. -/
 theorem coe_contractionTransfer_apply_of_surjective (hc : Function.Surjective c)
     (v : ρ.invariants) : (contractionTransfer ρ c A hA v : V) = A v := by
   have hf : Function.Bijective fun _ : Unit ↦ ((1 : U) : U ⧸ c.range) :=
@@ -118,7 +128,7 @@ theorem coe_contractionTransfer_apply_of_surjective (hc : Function.Surjective c)
       | H x => exact QuotientGroup.eq.2 (hc _)⟩⟩
   simp [coe_contractionTransfer_apply_eq_sum_of_bijective ρ hA _ hf]
 
-/-- If `A v` is fixed by all of `U`, its transfer is `[U : c(U)] • A v`. -/
+/-- If {lean}`A v` is fixed by all of {lean}`U`, its transfer is $`[U : c(U)] \cdot A v`. -/
 theorem coe_contractionTransfer_apply_of_forall_apply_eq {v : ρ.invariants}
     (hv : ∀ u, ρ u (A v) = A v) :
     (contractionTransfer ρ c A hA v : V) = c.range.index • A v := by
@@ -132,10 +142,11 @@ theorem contractionTransfer_id [Fintype (U ⧸ (MonoidHom.id U).range)] :
   LinearMap.ext fun v ↦ Subtype.ext <|
     coe_contractionTransfer_apply_of_surjective ρ _ Function.surjective_id v
 
-/-- **The transfer is multiplicative.** For contractions `c` and `d` with `c` injective, and
-operators with `A ∘ ρ(u) = ρ(c u) ∘ A` and `B ∘ ρ(u) = ρ(d u) ∘ B`,
-`T_c(A) ∘ T_d(B) = T_{c ∘ d}(A ∘ B)`: the products `r * c(s)` of representatives `r` of
-`U ⧸ c(U)` and `s` of `U ⧸ d(U)` represent the cosets of `c(d(U))`. -/
+/-- *The transfer is multiplicative.* For contractions {lean}`c` and {lean}`d` with {lean}`c`
+injective, and operators with $`A \circ \rho(u) = \rho(c u) \circ A` and
+$`B \circ \rho(u) = \rho(d u) \circ B`, $`T_c(A) \circ T_d(B) = T_{c \circ d}(A \circ B)`: the
+products $`r \cdot c(s)` of representatives $`r` of $`U / c(U)` and $`s` of $`U / d(U)` represent
+the cosets of $`c(d(U))`. -/
 theorem contractionTransfer_comp_contractionTransfer {d : U →* U} [Fintype (U ⧸ d.range)]
     [Fintype (U ⧸ (c.comp d).range)] (hc : Function.Injective c) {B : V →ₗ[R] V}
     (hB : ∀ u x, B (ρ u x) = ρ (d u) (B x)) :
@@ -147,8 +158,9 @@ theorem contractionTransfer_comp_contractionTransfer {d : U →* U} [Fintype (U 
   rw [coe_contractionTransfer_apply_eq_sum_of_bijective ρ _ _ hf, Fintype.sum_prod_type_right]
   simp [relNorm_apply, map_sum, hA]
 
-/-- **Intertwining maps commute with the transfer.** If `F : ρ → σ` intertwines the
-representations and `F ∘ A = B ∘ F`, then on invariants `F ∘ T_c(A) = T_c(B) ∘ F`. -/
+/-- *Intertwining maps commute with the transfer.* If $`F : \rho \to \sigma` intertwines the
+representations and $`F \circ A = B \circ F`, then on invariants $`F \circ T_c(A) = T_c(B) \circ F`.
+-/
 theorem IntertwiningMap.invariantsMap_contractionTransfer (F : ρ.IntertwiningMap σ)
     {B : W →ₗ[R] W} (hB : ∀ u y, B (σ u y) = σ (c u) (B y)) (hF : ∀ x, F (A x) = B (F x))
     (v : ρ.invariants) :

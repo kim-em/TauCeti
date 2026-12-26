@@ -19,62 +19,75 @@ import TauCeti.Topology.Algebra.Group.Units.TotallyDisconnected
 import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.Basic
 import TauCeti.Topology.Instances.Matrix
 import TauCeti.Topology.LocallyConstant.CompactSupport.Dirac
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The open triality kernel
 
-Let `F` be a nonarchimedean local field, `G = GL₂(F)` and `Y = S(M₂(F) × Fˣ)` Dor's triality
-kernel (`TauCeti.GL2Triality.KernelSpace`). Its **open part** is the space `Y° = S(G × Fˣ)` of
-locally constant compactly supported functions `Φ(g, t)` of an invertible matrix `g` and a unit `t`,
-embedded in `Y` by extension by zero in the coordinates `t = y det m`:
+Let $`F` be a nonarchimedean local field, $`G = \operatorname{GL}_2(F)` and
+$`Y = S(M_2(F) \times F^x)` Dor's triality kernel ({name}`TauCeti.GL2Triality.KernelSpace`). Its
+*open part* is the space $`Y^\circ = S(G \times F^x)` of locally constant compactly supported
+functions $`\Phi(g, t)` of an invertible matrix $`g` and a unit $`t`, embedded in $`Y` by extension
+by zero in the coordinates $`t = y \det m`:
 
-`ι Φ (m, y) = Φ (m, det m · y)` for invertible `m`, and `ι Φ (m, y) = 0` for singular `m`.
+$`\iota \Phi (m, y) = \Phi (m, \det m \cdot y)` for invertible $`m`, and $`\iota \Phi (m, y) = 0`
+for singular $`m`.
 
 In these coordinates the actions of the kernel separate. The two outer actions
-`Ψ(m, y) ↦ Ψ(g₁⁻¹ m g₃⁻ᵀ, y det (g₁ g₃))` preserve `y det m`, so on `Y°` they become the regular
-bimodule action on the first variable, `Φ(g, t) ↦ Φ(g₁⁻¹ g g₃⁻ᵀ, t)`, and leave `t` alone. The
-middle mirabolic element `!![a, b; 0, 1]`, acting by `Ψ(m, y) ↦ |a| e(b y det m) Ψ(m, a y)`, only
-sees `t`: on `Y°` it is `Φ(g, t) ↦ |a| e(b t) Φ(g, a t)`. This is the form in which the open part
-enters the spectral integral `Φ ↦ ∫_G β(g) Φ(g, t) dg` against a matrix coefficient `β` of a
-generic representation.
+$`\Psi(m, y) \mapsto \Psi(g_1^{-1} m g_3^{-T}, y \det (g_1 g_3))` preserve $`y \det m`, so on
+$`Y^\circ` they become the regular bimodule action on the first variable,
+$`\Phi(g, t) \mapsto \Phi(g_1^{-1} g g_3^{-T}, t)`, and leave $`t` alone. The middle mirabolic
+element {forward_lean}`!![a, b; 0, 1]`, acting by
+$`\Psi(m, y) \mapsto |a| e(b y \det m) \Psi(m, a y)`, only sees $`t`: on $`Y^\circ` it is
+$`\Phi(g, t) \mapsto |a| e(b t) \Phi(g, a t)`. This is the form in which the open part enters the
+spectral integral $`\Phi \mapsto \int_G \beta(g) \Phi(g, t) dg` against a matrix coefficient
+$`\beta` of a generic representation.
 
-The image of `ι` is the space of functions vanishing on the singular locus `{det m = 0}`, so it is
-stable under the outer actions and the middle mirabolic action, and restriction to the singular
-locus is a cokernel of `ι`. Over a local field the image is a proper subspace. It is not claimed
-to be stable under the middle Weyl operator `TauCeti.GL2Triality.middleWeyl`, a Fourier transform
-in `m`, which does not preserve vanishing on the singular locus.
+The image of $`\iota` is the space of functions vanishing on the singular locus $`\{\det m = 0\}`,
+so it is stable under the outer actions and the middle mirabolic action, and restriction to the
+singular locus is a cokernel of $`\iota`. Over a local field the image is a proper subspace. It is
+not claimed to be stable under the middle Weyl operator
+{name (scope := "TauCeti.RepresentationTheory.GL2.Triality.MiddleWeyl")}`TauCeti.GL2Triality.middleWeyl`,
+a Fourier transform in $`m`, which does not preserve vanishing on the singular locus.
 
 ## Main definitions
 
-* `TauCeti.GL2Triality.OpenKernelSpace R`: the space `S(GL₂(R) × Rˣ)`.
-* `TauCeti.GL2Triality.openKernelInclusion R`: extension by zero `Y° → Y` in the coordinates
-  `t = y det m`.
-* `TauCeti.GL2Triality.openOuterRep R`: the outer actions on `Y°`, by the regular bimodule action
-  on the first variable.
-* `TauCeti.GL2Triality.openMirabolicRep e`: the middle mirabolic action on `Y°`.
-* `TauCeti.GL2Triality.singularLocus R`: the closed set of pairs `(m, y)` with `m` singular.
+* {forward}`TauCeti.GL2Triality.OpenKernelSpace` $`R`: the space
+  $`S(\operatorname{GL}_2(R) \times R^x)`.
+* {forward}`TauCeti.GL2Triality.openKernelInclusion` $`R`: extension by zero $`Y^\circ \to Y` in the
+  coordinates $`t = y \det m`.
+* {forward}`TauCeti.GL2Triality.openOuterRep` $`R`: the outer actions on $`Y^\circ`, by the regular
+  bimodule action on the first variable.
+* {forward}`TauCeti.GL2Triality.openMirabolicRep` $`e`: the middle mirabolic action on $`Y^\circ`.
+* {forward}`TauCeti.GL2Triality.singularLocus` $`R`: the closed set of pairs $`(m, y)` with $`m`
+  singular.
 
 ## Main results
 
-* `TauCeti.GL2Triality.openKernelInclusion_apply_val`,
-  `TauCeti.GL2Triality.openKernelInclusion_apply_of_not_isUnit`: the values of `ι Φ`.
-* `TauCeti.GL2Triality.openKernelInclusion_injective`: extension by zero is injective.
-* `TauCeti.GL2Triality.exact_openKernelInclusion_restrict`: the image of `ι` is the kernel of
-  restriction to the singular locus, which is surjective
-  (`LocallyConstant.compactlySupported.restrict_surjective`) for a locally compact totally
+* {forward}`TauCeti.GL2Triality.openKernelInclusion_apply_val`,
+  {forward}`TauCeti.GL2Triality.openKernelInclusion_apply_of_not_isUnit`: the values of
+  $`\iota \Phi`.
+* {forward}`TauCeti.GL2Triality.openKernelInclusion_injective`: extension by zero is injective.
+* {forward}`TauCeti.GL2Triality.exact_openKernelInclusion_restrict`: the image of $`\iota` is the
+  kernel of restriction to the singular locus, which is surjective
+  ({name}`LocallyConstant.compactlySupported.restrict_surjective`) for a locally compact totally
   disconnected ring.
-* `TauCeti.GL2Triality.range_openKernelInclusion_ne_top`: over a nonarchimedean local field, `Y°`
-  is a proper subspace of `Y`.
-* `TauCeti.GL2Triality.openKernelInclusion_openOuterRep_apply`: `ι` intertwines the outer actions.
-* `TauCeti.GL2Triality.openKernelInclusion_openMirabolicRep_apply`,
-  `TauCeti.GL2Triality.openMirabolicRep_apply_apply`: `ι` intertwines the middle mirabolic
-  actions; on `Y°` the element `!![a, b; 0, 1]` acts by `Φ(g, t) ↦ |a| e(b t) Φ(g, a t)`.
-* `TauCeti.GL2Triality.commute_openOuterRep_openMirabolicRep`: the outer and middle mirabolic
-  actions on `Y°` commute.
+* {forward}`TauCeti.GL2Triality.range_openKernelInclusion_ne_top`: over a nonarchimedean local
+  field, $`Y^\circ` is a proper subspace of $`Y`.
+* {forward}`TauCeti.GL2Triality.openKernelInclusion_openOuterRep_apply`: $`\iota` intertwines the
+  outer actions.
+* {forward}`TauCeti.GL2Triality.openKernelInclusion_openMirabolicRep_apply`,
+  {forward}`TauCeti.GL2Triality.openMirabolicRep_apply_apply`: $`\iota` intertwines the middle
+  mirabolic actions; on $`Y^\circ` the element {forward_lean}`!![a, b; 0, 1]` acts by
+  $`\Phi(g, t) \mapsto |a| e(b t) \Phi(g, a t)`.
+* {forward}`TauCeti.GL2Triality.commute_openOuterRep_openMirabolicRep`: the outer and middle
+  mirabolic actions on $`Y^\circ` commute.
 
 ## References
 
-* Gal Dor, *Exotic Monoidal Structures and Abstractly Automorphic Representations for GL(2)*,
+* Gal Dor, _Exotic Monoidal Structures and Abstractly Automorphic Representations for GL(2)_,
   Forum of Mathematics, Pi 11 (2023), e20, §2.1, equations (2.1)–(2.2), p. 8.
 -/
 
@@ -91,8 +104,8 @@ section Ring
 variable {R : Type*} [CommRing R]
 
 variable (R) in
-/-- The **singular locus** `{(m, y) | m singular}` of `M₂(R) × Rˣ`, the complement of the support of
-the open part of the triality kernel. -/
+/-- The *singular locus* $`\{(m, y) \mid m \text{ singular}\}` of $`M_2(R) \times R^x`, the
+complement of the support of the open part of the triality kernel. -/
 def singularLocus : Set (Matrix (Fin 2) (Fin 2) R × Rˣ) :=
   {x | ¬IsUnit x.1}
 
@@ -104,17 +117,18 @@ theorem mem_singularLocus {x : Matrix (Fin 2) (Fin 2) R × Rˣ} :
 variable [TopologicalSpace R]
 
 variable (R) in
-/-- The space `S(GL₂(R) × Rˣ)` of locally constant compactly supported complex functions
-`Φ(g, t)` of an invertible matrix `g` and a unit `t`. For a nonarchimedean local field this is the
-open part of Dor's triality kernel, with `t = y det m` (`openKernelInclusion`). -/
+/-- The space $`S(\operatorname{GL}_2(R) \times R^x)` of locally constant compactly supported
+complex functions $`\Phi(g, t)` of an invertible matrix $`g` and a unit $`t`. For a nonarchimedean
+local field this is the open part of Dor's triality kernel, with $`t = y \det m`
+({forward}`openKernelInclusion`). -/
 abbrev OpenKernelSpace : Type _ :=
   LocallyConstant.compactlySupported ℂ (GL (Fin 2) R × Rˣ) ℂ
 
 variable [IsTopologicalRing R]
 
 variable (R) in
-/-- The coordinates `(g, t) ↦ (g, det g⁻¹ t)` of the invertible locus, as a homeomorphism of
-`GL₂(R) × Rˣ` with the units of the monoid `M₂(R) × Rˣ`. -/
+/-- The coordinates $`(g, t) \mapsto (g, \det g^{-1} t)` of the invertible locus, as a homeomorphism
+of $`\operatorname{GL}_2(R) \times R^x` with the units of the monoid $`M_2(R) \times R^x`. -/
 private def openCoord : GL (Fin 2) R × Rˣ ≃ₜ (Matrix (Fin 2) (Fin 2) R × Rˣ)ˣ :=
   (prodSMulHomeomorph (fun g : GL (Fin 2) R ↦ (GeneralLinearGroup.det g)⁻¹)
     GeneralLinearGroup.continuous_det.inv).trans <|
@@ -130,8 +144,9 @@ private theorem val_openCoord (g : GL (Fin 2) R) (t : Rˣ) :
 
 /-! ### The outer actions on the open part -/
 
-/-- The action `(g₁, g₃) • (g, t) = (g₁ g g₃ᵀ, t)` of `GL₂(R) × GL₂(R)` on `GL₂(R) × Rˣ`, through
-which the outer actions of the open triality kernel are translations. -/
+/-- The action $`(g_1, g_3) \cdot (g, t) = (g_1 g g_3^T, t)` of
+$`\operatorname{GL}_2(R) \times \operatorname{GL}_2(R)` on $`\operatorname{GL}_2(R) \times R^x`,
+through which the outer actions of the open triality kernel are translations. -/
 @[instance_reducible]
 private def openOuterMulAction : MulAction (GL (Fin 2) R × GL (Fin 2) R) (GL (Fin 2) R × Rˣ) where
   smul g x := (g.1 * x.1 * (GeneralLinearGroup.transposeMulEquiv (Fin 2) g.2).unop, x.2)
@@ -147,7 +162,8 @@ private def openOuterMulAction : MulAction (GL (Fin 2) R × GL (Fin 2) R) (GL (F
     simp [mul_assoc]
 
 omit [TopologicalSpace R] [IsTopologicalRing R] in
-/-- The defining formula `(g₁, g₃) • (g, t) = (g₁ g g₃ᵀ, t)` of `openOuterMulAction`. -/
+/-- The defining formula $`(g_1, g_3) \cdot (g, t) = (g_1 g g_3^T, t)` of
+{name}`openOuterMulAction`. -/
 private theorem openOuterMulAction_smul_def (g : GL (Fin 2) R × GL (Fin 2) R)
     (x : GL (Fin 2) R × Rˣ) :
     letI := openOuterMulAction (R := R)
@@ -162,15 +178,17 @@ private theorem continuousSMul_openOuterMulAction :
       (continuous_snd.comp continuous_fst)) |>.prodMk (continuous_snd.comp continuous_snd)⟩
 
 variable (R) in
-/-- The **outer actions on the open part** of the triality kernel, as one representation of
-`GL₂(R) × GL₂(R)`: the regular bimodule action `(g₁, g₃) · Φ (g, t) = Φ (g₁⁻¹ g g₃⁻ᵀ, t)` on the
-first variable (`openOuterRep_apply_apply`). -/
+/-- The *outer actions on the open part* of the triality kernel, as one representation of
+$`\operatorname{GL}_2(R) \times \operatorname{GL}_2(R)`: the regular bimodule action
+$`(g_1, g_3) \cdot \Phi (g, t) = \Phi (g_1^{-1} g g_3^{-T}, t)` on the first variable
+({forward}`openOuterRep_apply_apply`). -/
 def openOuterRep : Representation ℂ (GL (Fin 2) R × GL (Fin 2) R) (OpenKernelSpace R) :=
   letI := openOuterMulAction (R := R)
   letI := continuousSMul_openOuterMulAction (R := R)
   compactlySupportedRep ℂ _ _ ℂ
 
-/-- The outer actions on the open part: `(g₁, g₃) · Φ (g, t) = Φ (g₁⁻¹ g g₃⁻ᵀ, t)`. -/
+/-- The outer actions on the open part:
+$`(g_1, g_3) \cdot \Phi (g, t) = \Phi (g_1^{-1} g g_3^{-T}, t)`. -/
 @[simp]
 theorem openOuterRep_apply_apply (g : GL (Fin 2) R × GL (Fin 2) R) (Φ : OpenKernelSpace R)
     (h : GL (Fin 2) R) (t : Rˣ) :
@@ -202,15 +220,16 @@ theorem isClosed_singularLocus : IsClosed (singularLocus R) := by
 variable [T2Space R]
 
 variable (R) in
-/-- **The open part of the triality kernel**: extension by zero `S(GL₂(R) × Rˣ) → S(M₂(R) × Rˣ)`
-in the coordinates `t = y det m`, so that `openKernelInclusion R Φ (m, y) = Φ (m, det m y)` for
-invertible `m` (`openKernelInclusion_apply_val`) and `0` for singular `m`
-(`openKernelInclusion_apply_of_not_isUnit`). -/
+/-- *The open part of the triality kernel*: extension by zero
+$`S(\operatorname{GL}_2(R) \times R^x) \to S(M_2(R) \times R^x)` in the coordinates $`t = y \det m`,
+so that $`\operatorname{openKernelInclusion}(R, \Phi)(m, y) = \Phi (m, \det m \, y)` for invertible
+$`m` ({forward}`openKernelInclusion_apply_val`) and $`0` for singular $`m`
+({forward}`openKernelInclusion_apply_of_not_isUnit`). -/
 def openKernelInclusion : OpenKernelSpace R →ₗ[ℂ] KernelSpace R :=
   (extendByZeroUnits ℂ (Matrix (Fin 2) (Fin 2) R × Rˣ) ℂ).toLinearMap ∘ₗ
     (compactlySupported.congrLeftₗ ℂ ℂ (openCoord R)).toLinearMap
 
-/-- On invertible matrices, the open part is `Φ (g, y) ↦ Φ (g, det g y)`. -/
+/-- On invertible matrices, the open part is $`\Phi (g, y) \mapsto \Phi (g, \det g \, y)`. -/
 @[simp]
 theorem openKernelInclusion_apply_val (Φ : OpenKernelSpace R) (g : GL (Fin 2) R) (y : Rˣ) :
     (openKernelInclusion R Φ : LocallyConstant _ ℂ) ((g : Matrix (Fin 2) (Fin 2) R), y) =
@@ -232,8 +251,8 @@ theorem openKernelInclusion_apply_of_not_isUnit (Φ : OpenKernelSpace R)
 theorem openKernelInclusion_injective : Injective (openKernelInclusion R) :=
   (extendByZeroUnits_injective (R := ℂ)).comp (compactlySupported.congrLeftₗ ℂ ℂ _).injective
 
-/-- **The image of the open part**: a function on `M₂(R) × Rˣ` lies in the open part exactly when
-it vanishes at every singular matrix. -/
+/-- *The image of the open part*: a function on $`M_2(R) \times R^x` lies in the open part exactly
+when it vanishes at every singular matrix. -/
 theorem mem_range_openKernelInclusion_iff {Ψ : KernelSpace R} :
     Ψ ∈ LinearMap.range (openKernelInclusion R) ↔
       ∀ (m : Matrix (Fin 2) (Fin 2) R) (y : Rˣ), ¬IsUnit m →
@@ -243,11 +262,11 @@ theorem mem_range_openKernelInclusion_iff {Ψ : KernelSpace R} :
   -- A pair `(m, y)` with `y` a unit is a unit of `M₂(R) × Rˣ` exactly when `m` is a unit.
   simp only [Prod.forall, Prod.isUnit_iff, Group.isUnit, and_true]
 
-/-- **The open-singular exact sequence** of the triality kernel, exactness in the middle: a function
-on `M₂(R) × Rˣ` vanishes on the singular locus exactly when it lies in the open part. Restriction
-to the singular locus is surjective when `R` is locally compact and totally disconnected
-(`LocallyConstant.compactlySupported.restrict_surjective`), so it identifies `Y / Y°` with
-`S(singularLocus R)`. -/
+/-- *The open-singular exact sequence* of the triality kernel, exactness in the middle: a function
+on $`M_2(R) \times R^x` vanishes on the singular locus exactly when it lies in the open part.
+Restriction to the singular locus is surjective when {lean}`R` is locally compact and totally
+disconnected ({name}`LocallyConstant.compactlySupported.restrict_surjective`), so it identifies
+$`Y / Y^\circ` with $`S(\operatorname{singularLocus}(R))`. -/
 theorem exact_openKernelInclusion_restrict :
     Exact (openKernelInclusion R) (compactlySupported.restrict ℂ ℂ (isClosed_singularLocus R)) := by
   intro Ψ
@@ -258,8 +277,8 @@ theorem exact_openKernelInclusion_restrict :
   · intro h
     exact compactlySupported.ext fun x ↦ by simpa using h _ _ x.property
 
-/-- **Extension by zero from the open part intertwines the outer actions.** The outer actions
-preserve the coordinate `y det m`. -/
+/-- *Extension by zero from the open part intertwines the outer actions.* The outer actions
+preserve the coordinate $`y \det m`. -/
 theorem openKernelInclusion_openOuterRep_apply (g : GL (Fin 2) R × GL (Fin 2) R)
     (Φ : OpenKernelSpace R) :
     openKernelInclusion R (openOuterRep R g Φ) = outerRep R g (openKernelInclusion R Φ) := by
@@ -300,16 +319,16 @@ private theorem range_openKernelInclusion_le_comap_mirabolicRep (he : Continuous
   intro m y hm
   rw [mirabolicRep_apply_apply, hΨ m _ hm, mul_zero]
 
-/-- The **middle mirabolic action on the open part** of the triality kernel: the restriction of
-the middle mirabolic action of `Y` to the stable subspace `Y°`. The element `!![a, b; 0, 1]` acts
-by `Φ (g, t) ↦ |a| e (b t) Φ (g, a t)` (`openMirabolicRep_apply_apply`), on the second variable
-alone. -/
+/-- The *middle mirabolic action on the open part* of the triality kernel: the restriction of the
+middle mirabolic action of $`Y` to the stable subspace $`Y^\circ`. The element
+{forward_lean}`!![a, b; 0, 1]` acts by $`\Phi (g, t) \mapsto |a| e(b t) \Phi (g, a t)`
+({forward}`openMirabolicRep_apply_apply`), on the second variable alone. -/
 def openMirabolicRep (he : Continuous e) :
     Representation ℂ (GL2Mirabolic K) (OpenKernelSpace K) :=
   (LinearEquiv.ofInjective _ openKernelInclusion_injective).symm.conjRingEquiv.toMonoidHom.comp
     ((mirabolicRep e he).subrepresentation _ (range_openKernelInclusion_le_comap_mirabolicRep e he))
 
-/-- **Extension by zero from the open part intertwines the middle mirabolic actions.** -/
+/-- *Extension by zero from the open part intertwines the middle mirabolic actions.* -/
 theorem openKernelInclusion_openMirabolicRep_apply (he : Continuous e) (p : GL2Mirabolic K)
     (Φ : OpenKernelSpace K) :
     openKernelInclusion K (openMirabolicRep e he p Φ) =
@@ -317,8 +336,8 @@ theorem openKernelInclusion_openMirabolicRep_apply (he : Continuous e) (p : GL2M
   simp [openMirabolicRep]
 
 /-- The middle mirabolic action on the open part:
-`!![a, b; 0, 1] · Φ (g, t) = |a| e (b t) Φ (g, a t)`, where `a = det p` and `b` is the upper right
-entry of `p`. -/
+$`\begin{pmatrix} a & b \\ 0 & 1 \end{pmatrix} \cdot \Phi (g, t) = |a| e(b t) \Phi (g, a t)`, where
+$`a = \det p` and $`b` is the upper right entry of {lean}`p`. -/
 @[simp]
 theorem openMirabolicRep_apply_apply (he : Continuous e) (p : GL2Mirabolic K)
     (Φ : OpenKernelSpace K) (g : GL (Fin 2) K) (t : Kˣ) :
@@ -341,7 +360,7 @@ instance isSmooth_openMirabolicRep (he : Continuous e) : (openMirabolicRep e he)
       fun p ↦ LinearMap.ext (openKernelInclusion_openMirabolicRep_apply e he p)⟩
     openKernelInclusion_injective
 
-/-- **The outer and middle mirabolic actions on the open part commute.** -/
+/-- *The outer and middle mirabolic actions on the open part commute.* -/
 theorem commute_openOuterRep_openMirabolicRep (he : Continuous e)
     (g : GL (Fin 2) K × GL (Fin 2) K) (p : GL2Mirabolic K) :
     Commute (openOuterRep K g) (openMirabolicRep e he p) :=
@@ -349,8 +368,8 @@ theorem commute_openOuterRep_openMirabolicRep (he : Continuous e)
     simpa [openKernelInclusion_openOuterRep_apply, openKernelInclusion_openMirabolicRep_apply] using
       LinearMap.congr_fun (commute_outerRep_mirabolicRep e he g p).eq (openKernelInclusion K Φ)
 
-/-- **The open part is a proper subspace**: over a nonarchimedean local field, some function in the
-triality kernel, for instance one not vanishing at `(0, 1)`, is not supported on invertible
+/-- *The open part is a proper subspace*: over a nonarchimedean local field, some function in the
+triality kernel, for instance one not vanishing at $`(0, 1)`, is not supported on invertible
 matrices. -/
 theorem range_openKernelInclusion_ne_top : LinearMap.range (openKernelInclusion K) ≠ ⊤ := fun h ↦ by
   obtain ⟨Ψ, hΨ⟩ := compactlySupported.evalₗ_surjective (R := ℂ) (M := ℂ)

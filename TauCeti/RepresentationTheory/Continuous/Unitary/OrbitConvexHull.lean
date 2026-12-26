@@ -8,28 +8,32 @@ module
 public import Mathlib.Analysis.Convex.Topology
 public import TauCeti.RepresentationTheory.Continuous.Unitary.Basic
 import TauCeti.Analysis.InnerProductSpace.Projection.Minimal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant vectors in the closed convex hull of an orbit
 
-For a unitary representation `ρ` of a monoid on a Hilbert space over an `RCLike` field such as
-`ℝ` or `ℂ`, the closed convex hull `C` of the orbit `{ρ g ξ}` of a vector `ξ` contains a
-`ρ`-invariant vector: its element of minimal norm. Each `ρ g` maps `C` into itself and preserves
-norms, and a closed convex set in a Hilbert space has a unique element of minimal norm, so `ρ g`
-fixes it. The convex hull is taken over `ℝ`, so `H` also carries a real scalar action compatible
-with that of the field.
+For a unitary representation $`\rho` of a monoid on a Hilbert space over an {name}`RCLike` field
+such as $`\mathbb{R}` or $`\mathbb{C}`, the closed convex hull $`C` of the orbit $`\{\rho(g)\xi\}`
+of a vector $`\xi` contains a $`\rho`-invariant vector: its element of minimal norm. Each $`\rho g`
+maps $`C` into itself and preserves norms, and a closed convex set in a Hilbert space has a unique
+element of minimal norm, so $`\rho g` fixes it. The convex hull is taken over $`\mathbb{R}`, so $`H`
+also carries a real scalar action compatible with that of the field.
 
-Consequently, if the coefficients `g ↦ re ⟪ξ, ρ g ξ⟫` are bounded below by a positive constant,
-then `ρ` has a nonzero invariant vector: the real-part bound passes from the orbit to its closed
-convex hull, so the minimal element is not `0`. This is how a positive-definite function which is
-uniformly close to `1` on a subgroup produces vectors fixed by that subgroup.
+Consequently, if the coefficients $`g \mapsto \operatorname{re} \langle \xi, \rho(g)\xi \rangle` are
+bounded below by a positive constant, then $`\rho` has a nonzero invariant vector: the real-part
+bound passes from the orbit to its closed convex hull, so the minimal element is not $`0`. This is
+how a positive-definite function which is uniformly close to $`1` on a subgroup produces vectors
+fixed by that subgroup.
 
 ## Main statements
 
-* `ContRepresentation.IsUnitary.exists_mem_closedConvexHull_mem_invariants`: the closed convex
-  hull of an orbit contains an invariant vector.
-* `ContRepresentation.IsUnitary.exists_ne_zero_mem_invariants_of_le_re_inner`: a vector whose
-  coefficients have real part bounded below by a positive constant yields a nonzero invariant
+* {forward}`ContRepresentation.IsUnitary.exists_mem_closedConvexHull_mem_invariants`: the closed
+  convex hull of an orbit contains an invariant vector.
+* {forward}`ContRepresentation.IsUnitary.exists_ne_zero_mem_invariants_of_le_re_inner`: a vector
+  whose coefficients have real part bounded below by a positive constant yields a nonzero invariant
   vector.
 -/
 
@@ -72,9 +76,9 @@ theorem exists_mem_closedConvexHull_mem_invariants (hρ : ρ.IsUnitary) (ξ : H)
   exact sub_eq_zero.mp (norm_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp
     (le_antisymm hsub (sq_nonneg _))))
 
-/-- If the coefficients `g ↦ re ⟪ξ, ρ g ξ⟫` of a vector `ξ` are bounded below by a positive
-constant, then a unitary representation `ρ` has a nonzero invariant vector, found in the closed
-convex hull of the orbit of `ξ`. -/
+/-- If the coefficients $`g \mapsto \operatorname{re} \langle \xi, \rho(g)\xi \rangle` of a vector
+{lean}`ξ` are bounded below by a positive constant, then a unitary representation {lean}`ρ` has a
+nonzero invariant vector, found in the closed convex hull of the orbit of {lean}`ξ`. -/
 theorem exists_ne_zero_mem_invariants_of_le_re_inner (hρ : ρ.IsUnitary) {ξ : H} {c : ℝ}
     (hc : 0 < c) (hξ : ∀ g, c ≤ RCLike.re ⟪ξ, ρ g ξ⟫_𝕜) :
     ∃ η ≠ 0, η ∈ ρ.invariants := by

@@ -12,27 +12,31 @@ public import TauCeti.RepresentationTheory.Irreducible.PairwiseCommute
 public import TauCeti.RepresentationTheory.Simple.Basic
 public import Mathlib.GroupTheory.Commutator.Basic
 public import Mathlib.RepresentationTheory.FDRep
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Splitting fields for groups with a normal `p`-subgroup and abelian quotient
+# Splitting fields for groups with a normal $`p`-subgroup and abelian quotient
 
-Let `k` be a field of characteristic `p` and `Q` a finite normal `p`-subgroup of `G`. Then `Q`
-acts trivially on every irreducible representation of `G`
-(`Representation.IsIrreducible.comp_eq_trivial_of_isPGroup`). If moreover `G / Q` is
-abelian and `k` has a primitive `e`-th root of unity with `g ^ e ∈ Q` for every `g`, the operators
-`ρ g` commute and are diagonalizable, so the representation is a line
-(`Representation.IsIrreducible.finrank_eq_one_of_pairwise_commute`, giving
-`Representation.IsIrreducible.finrank_eq_one_of_isPGroup_of_normal`). In particular `k`
-splits `G` in the scalar-Schur form used for blocks over a splitting field
-(`TauCeti.finrank_end_eq_one_of_isPGroup_of_normal`): for instance `𝔽₃` splits `S₃`, with
-`Q = A₃` and `e = 2`.
+Let $`k` be a field of characteristic $`p` and $`Q` a finite normal $`p`-subgroup of $`G`. Then $`Q`
+acts trivially on every irreducible representation of $`G`
+({name}`Representation.IsIrreducible.comp_eq_trivial_of_isPGroup`). If moreover $`G / Q` is abelian
+and $`k` has a primitive $`e`-th root of unity with $`g^e \in Q` for every $`g`, the operators
+$`\rho g` commute and are diagonalizable, so the representation is a line
+({name}`Representation.IsIrreducible.finrank_eq_one_of_pairwise_commute`, giving
+{forward}`Representation.IsIrreducible.finrank_eq_one_of_isPGroup_of_normal`). In particular $`k`
+splits $`G` in the scalar-Schur form used for blocks over a splitting field
+({forward}`TauCeti.finrank_end_eq_one_of_isPGroup_of_normal`): for instance $`\mathbb{F}_3` splits
+$`S_3`, with $`Q = A_3` and $`e = 2`.
 
 ## Main results
 
-* `Representation.IsIrreducible.finrank_eq_one_of_isPGroup_of_normal`: if the quotient by a
-  finite normal `p`-subgroup is abelian of exponent dividing `e` and `k` has a primitive `e`-th
+* {forward}`Representation.IsIrreducible.finrank_eq_one_of_isPGroup_of_normal`: if the quotient by a
+  finite normal $`p`-subgroup is abelian of exponent dividing $`e` and $`k` has a primitive $`e`-th
   root of unity, every finite-dimensional irreducible representation is a line.
-* `TauCeti.finrank_end_eq_one_of_isPGroup_of_normal`: under the same hypotheses `k` splits `G`.
+* {forward}`TauCeti.finrank_end_eq_one_of_isPGroup_of_normal`: under the same hypotheses $`k` splits
+  $`G`.
 -/
 
 public section
@@ -44,10 +48,11 @@ namespace Representation
 variable {k G V : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V] [FiniteDimensional k V]
   {p : ℕ} [Fact p.Prime] [CharP k p] {ρ : Representation k G V} {Q : Subgroup G} [Finite Q]
 
-/-- **Irreducible representations are lines when the quotient by a normal `p`-subgroup is abelian
-and split.** Let `Q` be a finite normal `p`-subgroup of `G` containing the commutator subgroup
-and every `e`-th power, and let `k`, of characteristic `p`, contain a primitive `e`-th root of
-unity. Then every finite-dimensional irreducible representation of `G` over `k` is a line. -/
+/-- *Irreducible representations are lines when the quotient by a normal {lean}`p`-subgroup is
+abelian and split.* Let {lean}`Q` be a finite normal {lean}`p`-subgroup of {lean}`G` containing the
+commutator subgroup and every {lean}`e`-th power, and let {lean}`k`, of characteristic {lean}`p`,
+contain a primitive {lean}`e`-th root of unity. Then every finite-dimensional irreducible
+representation of {lean}`G` over {lean}`k` is a line. -/
 theorem IsIrreducible.finrank_eq_one_of_isPGroup_of_normal (h : ρ.IsIrreducible)
     (hQ : IsPGroup p Q) [Q.Normal] (hcomm : commutator G ≤ Q) {e : ℕ} [NeZero e] {ζ : k}
     (hζ : IsPrimitiveRoot ζ e) (he : ∀ g : G, g ^ e ∈ Q) : finrank k V = 1 := by
@@ -74,10 +79,11 @@ open CategoryTheory
 variable {k G : Type*} [Field k] [Group G] {p : ℕ} [Fact p.Prime] [CharP k p] {Q : Subgroup G}
   [Finite Q]
 
-/-- **A field splits a group whose quotient by a normal `p`-subgroup is abelian and split.**
-Under the hypotheses of `Representation.IsIrreducible.finrank_eq_one_of_isPGroup_of_normal`,
-every simple finite-dimensional representation of `G` over `k` has a one-dimensional endomorphism
-space: it is a line. This is the scalar-Schur hypothesis of blocks over a splitting field. -/
+/-- *A field splits a group whose quotient by a normal {lean}`p`-subgroup is abelian and split.*
+Under the hypotheses of {name}`Representation.IsIrreducible.finrank_eq_one_of_isPGroup_of_normal`,
+every simple finite-dimensional representation of {lean}`G` over {lean}`k` has a one-dimensional
+endomorphism space: it is a line. This is the scalar-Schur hypothesis of blocks over a splitting
+field. -/
 theorem finrank_end_eq_one_of_isPGroup_of_normal (hQ : IsPGroup p Q) [Q.Normal]
     (hcomm : commutator G ≤ Q) {e : ℕ} [NeZero e] {ζ : k} (hζ : IsPrimitiveRoot ζ e)
     (he : ∀ g : G, g ^ e ∈ Q) (V : FDRep k G) (hV : Simple V) :

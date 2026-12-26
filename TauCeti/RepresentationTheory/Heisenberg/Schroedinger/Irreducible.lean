@@ -13,54 +13,59 @@ import TauCeti.Algebra.Group.AddChar.Basic
 import TauCeti.LinearAlgebra.SesquilinearForm.Separating
 import TauCeti.RepresentationTheory.Subrepresentation
 import TauCeti.Topology.LocallyConstant.SeparatesPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Irreducibility of the Schwartz–Bruhat Schrödinger model
 
-Let `B : X × Y → C` be a pairing, `ψ` a locally constant character of `C` with values in a field
-`k`, and `ρ` the Schrödinger representation of the Heisenberg group `H(X × Y)` on the space `S(X)`
-of locally constant compactly supported functions `X → k`
-(`LinearMap.schroedingerCompactlySupported`). Suppose that the characters `u ↦ ψ (B u y)` separate
-the points of `X`: only `u = 0` has `ψ (B u y) = 1` for every `y`. Then every subrepresentation
-of `S(X)` is `0` or all of `S(X)`
-(`LinearMap.subrepresentation_schroedingerCompactlySupported_eq_bot_or_eq_top`). When every point
-of `X` has a compact neighbourhood, so that `S(X) ≠ 0`, the representation is irreducible
-(`LinearMap.isIrreducible_schroedingerCompactlySupported`).
+Let $`B : X \times Y \to C` be a pairing, $`\psi` a locally constant character of $`C` with values
+in a field $`k`, and $`\rho` the Schrödinger representation of the Heisenberg group $`H(X \times Y)`
+on the space $`S(X)` of locally constant compactly supported functions $`X \to k`
+({name}`LinearMap.schroedingerCompactlySupported`). Suppose that the characters
+$`u \mapsto \psi(B(u, y))` separate the points of $`X`: only $`u = 0` has $`\psi(B(u, y)) = 1` for
+every $`y`. Then every subrepresentation of $`S(X)` is $`0` or all of $`S(X)`
+({forward}`LinearMap.subrepresentation_schroedingerCompactlySupported_eq_bot_or_eq_top`). When every
+point of $`X` has a compact neighbourhood, so that $`S(X) \ne 0`, the representation is irreducible
+({forward}`LinearMap.isIrreducible_schroedingerCompactlySupported`).
 
-For a finite-dimensional symplectic space `X × Y` over a nonarchimedean local field, with `Y`
-identified with the dual of `X` by `B` and `ψ` a nontrivial continuous unitary character, the
-separation hypothesis holds (`LinearMap.SeparatingLeft.eq_zero_of_forall_addChar_apply_eq_one`),
-so this is the irreducibility of the smooth Schrödinger model. It is the input that turns a
-nonzero intertwiner from an irreducible representation with central character `ψ` into an
-isomorphism in the smooth Stone–von Neumann theorem, and, with Schur's lemma, gives the model
-scalar endomorphisms.
+For a finite-dimensional symplectic space $`X \times Y` over a nonarchimedean local field, with $`Y`
+identified with the dual of $`X` by $`B` and $`\psi` a nontrivial continuous unitary character, the
+separation hypothesis holds
+({name}`LinearMap.SeparatingLeft.eq_zero_of_forall_addChar_apply_eq_one`), so this is the
+irreducibility of the smooth Schrödinger model. It is the input that turns a nonzero intertwiner
+from an irreducible representation with central character $`\psi` into an isomorphism in the smooth
+Stone–von Neumann theorem, and, with Schur's lemma, gives the model scalar endomorphisms.
 
-No restriction on the residue characteristic, on the characteristic of `k`, or on Haar measures
-is needed. The operators `(0, (x, 0))` translate, `φ ↦ φ (· + x)`, and the operators
-`(0, (0, y))` multiply by the characters `u ↦ ψ (B u y)`. A subrepresentation `M` is therefore
-stable under multiplication by the algebra `A` these characters generate, an algebra of locally
-constant functions separating points. On a compact set, `A` agrees with the indicator of any
-clopen set (`LocallyConstant.exists_mem_subalgebra_eqOn_indicator_of_separatesPoints`).
+No restriction on the residue characteristic, on the characteristic of $`k`, or on Haar measures is
+needed. The operators $`(0, (x, 0))` translate, $`\varphi \mapsto \varphi (\cdot + x)`, and the
+operators $`(0, (0, y))` multiply by the characters $`u \mapsto \psi(B(u, y))`. A subrepresentation
+$`M` is therefore stable under multiplication by the algebra $`A` these characters generate, an
+algebra of locally constant functions separating points. On a compact set, $`A` agrees with the
+indicator of any clopen set
+({name}`LocallyConstant.exists_mem_subalgebra_eqOn_indicator_of_separatesPoints`).
 
-* Multiplying a nonzero `φ ∈ M` by an element of `A` equal on the support of `φ` to the indicator
-  of the fibre `V = φ⁻¹(φ u₀)` gives `φ u₀ • 1_V`, so `1_V ∈ M` for a nonempty compact open `V`.
-* Multiplying a translate `1_{V - x}` by an element of `A` gives `1_K` for every clopen
-  `K ⊆ V - x`.
-* A compact open `K` is covered by finitely many translates of `V`; cutting `K` along them shows
-  `1_K ∈ M`, and these indicators span `S(X)`.
+* Multiplying a nonzero $`\varphi \in M` by an element of $`A` equal on the support of $`\varphi` to
+  the indicator of the fibre $`V = \varphi^{-1}(\varphi u_0)` gives $`\varphi u_0 \cdot 1_V`, so
+  $`1_V \in M` for a nonempty compact open $`V`.
+* Multiplying a translate $`1_{V - x}` by an element of $`A` gives $`1_K` for every clopen
+  $`K \subseteq V - x`.
+* A compact open $`K` is covered by finitely many translates of $`V`; cutting $`K` along them shows
+  $`1_K \in M`, and these indicators span $`S(X)`.
 
 ## Main results
 
-* `LinearMap.subrepresentation_schroedingerCompactlySupported_eq_bot_or_eq_top`: the
-  subrepresentations of `S(X)` are `0` and `S(X)`.
-* `LinearMap.isIrreducible_schroedingerCompactlySupported`: for weakly locally compact `X`, the
-  Schrödinger representation on `S(X)` is irreducible.
-* `LinearMap.isIrreducible_schroedingerCompactlySupported_of_separatingLeft`: the irreducibility
-  for a left-separating pairing of vector spaces and a nontrivial character.
+* {forward}`LinearMap.subrepresentation_schroedingerCompactlySupported_eq_bot_or_eq_top`: the
+  subrepresentations of $`S(X)` are $`0` and $`S(X)`.
+* {forward}`LinearMap.isIrreducible_schroedingerCompactlySupported`: for weakly locally compact
+  $`X`, the Schrödinger representation on $`S(X)` is irreducible.
+* {forward}`LinearMap.isIrreducible_schroedingerCompactlySupported_of_separatingLeft`: the
+  irreducibility for a left-separating pairing of vector spaces and a nontrivial character.
 
 ## References
 
-* S. Kudla, *Notes on the local theta correspondence* (1996), I.2.
+* S. Kudla, _Notes on the local theta correspondence_ (1996), I.2.
 * C. Mœglin, M.-F. Vignéras and J.-L. Waldspurger, *Correspondances de Howe sur un corps
   p-adique*, Lecture Notes in Math. 1291, Springer, 1987, Chapitre 2, I.2.
 -/
@@ -81,7 +86,7 @@ variable {R X Y C k : Type*} [CommSemiring R] [AddCommGroup X] [Module R X]
   {B : X →ₗ[R] Y →ₗ[R] C} {ψ : AddChar C k}
   (hψ : IsLocallyConstant ψ) (hB : ∀ y, Continuous fun u ↦ B u y)
 
-/-- The modulation character `u ↦ ψ (B u y)`, as a locally constant function. -/
+/-- The modulation character $`u \mapsto \psi(B(u, y))`, as a locally constant function. -/
 private def modulationChar (y : Y) : LocallyConstant X k :=
   ⟨fun u ↦ ψ (B u y), hψ.comp_continuous (hB y)⟩
 
@@ -102,14 +107,15 @@ private theorem separatesPoints_modulationAlgebra (hsep : ∀ u, (∀ y, ψ (B u
 
 variable [Invertible (2 : R)] [ContinuousAdd X]
 
-/-- The Heisenberg element `(0, (0, y))` acts on `S(X)` by the modulation `u ↦ ψ (B u y)`. -/
+/-- The Heisenberg element $`(0, (0, y))` acts on $`S(X)` by the modulation
+$`u \mapsto \psi(B(u, y))`. -/
 private theorem schroedingerCompactlySupported_modulate_apply (y : Y)
     (φ : LocallyConstant.compactlySupported k X k) (u : X) :
     (B.schroedingerCompactlySupported ψ k hψ hB ⟨ofAdd 0, ofAdd (0, y)⟩ φ :
       LocallyConstant X k) u = ψ (B u y) * (φ : LocallyConstant X k) u := by
   simp
 
-/-- A subrepresentation of `S(X)` is stable under multiplication by the modulation algebra. -/
+/-- A subrepresentation of $`S(X)` is stable under multiplication by the modulation algebra. -/
 private theorem exists_mem_coe_eq_mul
     (M : Subrepresentation (B.schroedingerCompactlySupported ψ k hψ hB))
     {f : LocallyConstant X k} (hf : f ∈ modulationAlgebra hψ hB)
@@ -136,7 +142,7 @@ variable {hψ hB}
 variable (hsep : ∀ u, (∀ y, ψ (B u y) = 1) → u = 0)
 include hsep
 
-/-- A nonzero subrepresentation of `S(X)` contains the indicator of a nonempty compact open set. -/
+/-- A nonzero subrepresentation of $`S(X)` contains the indicator of a nonempty compact open set. -/
 private theorem exists_indicator_mem
     {M : Subrepresentation (B.schroedingerCompactlySupported ψ k hψ hB)} (hM : M ≠ ⊥) :
     ∃ V : Set X, IsCompact V ∧ IsClopen V ∧ V.Nonempty ∧
@@ -166,8 +172,8 @@ private theorem exists_indicator_mem
   · have huV : u ∉ V := fun huV ↦ hu (hVsupp huV)
     simp [hφ', notMem_support.1 hu, huV]
 
-/-- If a subrepresentation of `S(X)` contains `1_V`, it contains `1_K` for every clopen set `K`
-inside a translate `V - x`. -/
+/-- If a subrepresentation of $`S(X)` contains $`1_V`, it contains $`1_K` for every clopen set
+{lean}`K` inside a translate $`V - x`. -/
 private theorem exists_indicator_mem_of_subset
     {M : Subrepresentation (B.schroedingerCompactlySupported ψ k hψ hB)} {V : Set X}
     (hVc : IsCompact V) {φ : LocallyConstant.compactlySupported k X k} (hφM : φ ∈ M)
@@ -185,8 +191,8 @@ private theorem exists_indicator_mem_of_subset
   · have huK : u ∉ K := fun huK ↦ hu (hKV huK)
     simp [hφ', hφ, hu, huK]
 
-/-- If a subrepresentation of `S(X)` contains `1_V` for a compact open `V`, it contains `1_K` for
-every clopen set `K` covered by finitely many translates of `V`. -/
+/-- If a subrepresentation of $`S(X)` contains $`1_V` for a compact open {lean}`V`, it contains
+$`1_K` for every clopen set {lean}`K` covered by finitely many translates of {lean}`V`. -/
 private theorem exists_indicator_mem_of_subset_biUnion
     {M : Subrepresentation (B.schroedingerCompactlySupported ψ k hψ hB)} {V : Set X}
     (hVc : IsCompact V) (hV : IsClopen V) {φ : LocallyConstant.compactlySupported k X k}
@@ -217,10 +223,10 @@ private theorem exists_indicator_mem_of_subset_biUnion
     ext u
     by_cases hu : u ∈ K <;> by_cases hua : u + a ∈ V <;> simp [hu, hua]
 
-/-- **The Schrödinger model on `S(X)` has no proper nonzero subrepresentation.** For a locally
-constant character `ψ` whose characters `u ↦ ψ (B u y)` separate the points of `X`, every
-subrepresentation of the Schrödinger representation on the locally constant compactly supported
-functions `X → k` is `0` or everything. -/
+/-- *The Schrödinger model on $`S(X)` has no proper nonzero subrepresentation.* For a locally
+constant character {lean}`ψ` whose characters $`u \mapsto \psi(B(u, y))` separate the points of
+{lean}`X`, every subrepresentation of the Schrödinger representation on the locally constant
+compactly supported functions $`X \to k` is $`0` or everything. -/
 theorem subrepresentation_schroedingerCompactlySupported_eq_bot_or_eq_top
     (M : Subrepresentation (B.schroedingerCompactlySupported ψ k hψ hB)) : M = ⊥ ∨ M = ⊤ := by
   have := LocallyConstant.totallySeparatedSpace_of_separatesPoints
@@ -244,10 +250,10 @@ theorem subrepresentation_schroedingerCompactlySupported_eq_bot_or_eq_top
   obtain ⟨⟨φ'', hφ''⟩, rfl⟩ := hsurj φ'
   exact hφ''
 
-/-- **Irreducibility of the Schwartz–Bruhat Schrödinger model.** For a weakly locally compact `X`
-and a locally constant character `ψ` whose characters `u ↦ ψ (B u y)` separate the points of `X`,
-the Schrödinger representation of the Heisenberg group on the locally constant compactly supported
-functions `X → k` is irreducible. -/
+/-- *Irreducibility of the Schwartz–Bruhat Schrödinger model.* For a weakly locally compact
+{lean}`X` and a locally constant character {lean}`ψ` whose characters $`u \mapsto \psi(B(u, y))`
+separate the points of {lean}`X`, the Schrödinger representation of the Heisenberg group on the
+locally constant compactly supported functions $`X \to k` is irreducible. -/
 theorem isIrreducible_schroedingerCompactlySupported [WeaklyLocallyCompactSpace X] :
     (B.schroedingerCompactlySupported ψ k hψ hB).IsIrreducible := by
   have := LocallyConstant.totallySeparatedSpace_of_separatesPoints
@@ -274,12 +280,12 @@ variable {F X Y k : Type*} [Field F] [Invertible (2 : F)] [AddCommGroup X] [Modu
   [AddCommGroup Y] [Module F Y] [Field k] [TopologicalSpace X] [ContinuousAdd X]
   [WeaklyLocallyCompactSpace X] [TopologicalSpace F] {B : X →ₗ[F] Y →ₗ[F] F} {ψ : AddChar F k}
 
-/-- **Irreducibility of the smooth Schrödinger model of a polarization.** For a left-separating
-pairing `B : X × Y → F` of vector spaces over a field, with `X` weakly locally compact and each
-`B · y` continuous, and a nontrivial locally constant additive character `ψ`, the Schrödinger
-representation on the locally constant compactly supported functions `X → k` is irreducible. This
-applies to a finite-dimensional polarization over a nonarchimedean local field and a nontrivial
-continuous unitary character. -/
+/-- *Irreducibility of the smooth Schrödinger model of a polarization.* For a left-separating
+pairing $`B : X \times Y \to F` of vector spaces over a field, with {lean}`X` weakly locally compact
+and each $`B \cdot y` continuous, and a nontrivial locally constant additive character {lean}`ψ`,
+the Schrödinger representation on the locally constant compactly supported functions $`X \to k` is
+irreducible. This applies to a finite-dimensional polarization over a nonarchimedean local field and
+a nontrivial continuous unitary character. -/
 theorem isIrreducible_schroedingerCompactlySupported_of_separatingLeft
     (hψ : IsLocallyConstant ψ) (hB : ∀ y, Continuous fun u ↦ B u y) (hsep : B.SeparatingLeft)
     (hψ1 : ψ ≠ 1) : (B.schroedingerCompactlySupported ψ k hψ hB).IsIrreducible :=

@@ -21,63 +21,88 @@ public import TauCeti.RepresentationTheory.Compact.Haar
 import TauCeti.Analysis.Matrix.UnitaryGroup.Connected
 import TauCeti.Analysis.Matrix.UnitaryGroup.PrincipalMinor
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The maximal compact subgroup `K_ε` of `U(ε)`, its Haar measure and its `K`-type character
+# The maximal compact subgroup $`K_{\varepsilon}` of $`U(\varepsilon)`, its Haar measure and its
+$`K`-type character
 
-Let `ε : ι → ℤˣ` be a sign vector and `U(ε) = TauCeti.Fock.unitaryGroup ε` the unitary group
-of the hermitian form of `diag(ε)`. This file builds the maximal compact subgroup
-`K = K_ε = U(ε) ∩ U(n)`, its diagonal torus, its Haar probability measure, and the two
-functions on `K` built from the product of principal minors
-`m_w = Matrix.principalMinorProd · w` that the character theory of `K` is stated with:
+Let $`\varepsilon : \iota \to \mathbb{Z}^x` be a sign vector and $`U(\varepsilon)`, that is
+{forward_lean (ns := TauCeti.Fock)}`TauCeti.Fock.unitaryGroup ε`, the unitary group of the hermitian
+form of $`\operatorname{diag}(\varepsilon)`. This file builds the maximal compact subgroup
+$`K = K_{\varepsilon} = U(\varepsilon) \cap U(n)`, its diagonal torus, its Haar probability measure,
+and the two functions on $`K` built from the product of principal minors $`m_w`, given by
+{name}`Matrix.principalMinorProd` with weight $`w` that the character theory of $`K` is stated with:
 
-* `TauCeti.Fock.maxCompact ε`: the maximal compact subgroup `K_ε` of `U(ε)`, a compact
-  group (`TauCeti.Fock.isCompact_maxCompact`); every element of `K_ε` is `TauCeti.expU X` for
-  some `X ∈ 𝔲(ε)` (`TauCeti.Fock.exists_expU_eq_maxCompact`).
-* `TauCeti.Fock.mem_maxCompact_iff_mem_blockDiagonalSubalgebra`: an element of `U(ε)` lies in
-  `K_ε` if and only if it is block diagonal, that is, commutes with `diag ε`.
-* `TauCeti.Fock.mem_maxCompact_iff_mem_unitaryGroup_and_mem_blockDiagonalSubalgebra`: `K_ε`
-  consists of the block diagonal unitary matrices.
-* `TauCeti.Fock.indefiniteUnitaryGroupEquiv_mem_maxCompact_iff`: an element of `U(p, q)` goes
-  into `K_ε` under the sorting isomorphism `TauCeti.Fock.indefiniteUnitaryGroupEquiv` exactly when
-  it is a unitary matrix.
-* `TauCeti.Fock.diagTorusK ε`: the diagonal torus of `K_ε`, `diag(t)` for `t : ι → Circle`,
-  as a homomorphism `(ι → Circle) →* K_ε`.
-* `TauCeti.haarProb (TauCeti.Fock.maxCompact ε)`: the Haar probability measure on `K_ε`.
-* `TauCeti.Fock.kTypeNormSq ε w`: the squared `L²` norm `‖m_w‖²_K = ∫_K |m_w(k)|² dk`.
-* `TauCeti.Fock.kTypeNormSq_pos`, `TauCeti.Fock.kTypeNormSq_le_one`: the bounds
-  `0 < kTypeNormSq ε w ≤ 1`.
-* `TauCeti.Fock.kTypeChar ε w`: the continuous class function on `K_ε`
-  `χ_w(g) = (∫_K m_w(y⁻¹ g y) dy) / ‖m_w‖²_K`, the conjugation average of `m_w` normalised
-  by its squared norm (`TauCeti.Fock.kTypeChar_conj`).
+* {forward}`TauCeti.Fock.maxCompact` ε: the maximal compact subgroup $`K_{\varepsilon}` of
+  $`U(\varepsilon)`, a compact group ({forward}`TauCeti.Fock.isCompact_maxCompact`); every element
+  of $`K_{\varepsilon}` is {name}`TauCeti.expU` $`X` for some $`X \in \mathfrak{u}(\varepsilon)`
+  ({forward}`TauCeti.Fock.exists_expU_eq_maxCompact`).
+* {forward}`TauCeti.Fock.mem_maxCompact_iff_mem_blockDiagonalSubalgebra`: an element of
+  $`U(\varepsilon)` lies in $`K_{\varepsilon}` if and only if it is block diagonal, that is,
+  commutes with $`\operatorname{diag}(\varepsilon)`.
+* {forward}`TauCeti.Fock.mem_maxCompact_iff_mem_unitaryGroup_and_mem_blockDiagonalSubalgebra`:
+  $`K_{\varepsilon}` consists of the block diagonal unitary matrices.
+* {forward}`TauCeti.Fock.indefiniteUnitaryGroupEquiv_mem_maxCompact_iff`: an element of $`U(p, q)`
+  goes into $`K_{\varepsilon}` under the sorting isomorphism
+  {name}`TauCeti.Fock.indefiniteUnitaryGroupEquiv` exactly when it is a unitary matrix.
+* {forward}`TauCeti.Fock.diagTorusK` ε: the diagonal torus of $`K_{\varepsilon}`,
+  $`\operatorname{diag}(t)` for $`t : \iota \to \operatorname{Circle}`, as a homomorphism from
+  $`\iota \to \operatorname{Circle}` to $`K_{\varepsilon}`.
+* {name}`TauCeti.haarProb` of {forward_lean (ns := TauCeti.Fock)}`TauCeti.Fock.maxCompact ε`: the
+  Haar probability measure on $`K_{\varepsilon}`.
+* {forward}`TauCeti.Fock.kTypeNormSq` ε w: the squared $`L^2` norm
+  $`\|m_w\|^2_K = \int_K |m_w(k)|^2 \, dk`.
+* {forward}`TauCeti.Fock.kTypeNormSq_pos`, {forward}`TauCeti.Fock.kTypeNormSq_le_one`: the bounds
+  $`0 < \operatorname{kTypeNormSq}(\varepsilon, w) \le 1`.
+* {forward}`TauCeti.Fock.kTypeChar` ε w: the continuous class function on $`K_{\varepsilon}`
+  $`\chi_w(g) = \left(\int_K m_w(y^{-1} g y) \, dy\right) / \|m_w\|^2_K`, the conjugation average of
+  $`m_w` normalised by its squared norm ({forward}`TauCeti.Fock.kTypeChar_conj`).
 
 ## Provenance
 
-Adapted from `New.maxCompactU`, `New.haarK` and `New.HCParam.kTypeNormSq`
-(`src/Lib/DiscreteSeries/FlenstedJensen/Defs.lean`) and `New.HCParam.kTypeChar`
-(`src/Lib/DiscreteSeries/Character/WeylCharacterFormula.lean`) of `grh-lean`
+Adapted from the source's maximal compact subgroup, the source's Haar measure on it and the source's
+squared norm of a $`K`-type ([src/Lib/DiscreteSeries/FlenstedJensen/Defs.lean][Defs]) and the
+source's $`K`-type character
+([src/Lib/DiscreteSeries/Character/WeylCharacterFormula.lean][WeylCharacterFormula]) of grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), with two
-formulation changes. First, the source realises `K_ε` as a subgroup of `U(ε)` itself
-(`(U 1).subgroupOf (U (signMatrix ε))`); here it is realised as a subgroup of `GL ι ℂ`,
-the infimum of `U(ε)` and the unitary subgroup; `Subgroup.subgroupOfEquivOfLe` applied to
-`TauCeti.Fock.maxCompact_le_unitaryGroup` identifies the two realisations. Second, the
-source's Haar measure is Mathlib's `Measure.haarMeasure ⊤`; here it is the normalised
-Haar measure `TauCeti.haarProb` of the compact group `K_ε`, the unique Haar probability
-measure on it.
+formulation changes. First, the source realises $`K_{\varepsilon}` as a subgroup of
+$`U(\varepsilon)` itself (as $`U(1)` taken as a subgroup of
+$`U(\operatorname{signMatrix}(\varepsilon))` via {name}`Subgroup.subgroupOf`); here it is realised
+as a subgroup of $`\operatorname{GL} \iota \mathbb{C}`, the infimum of $`U(\varepsilon)` and the
+unitary subgroup; {name}`Subgroup.subgroupOfEquivOfLe` applied to
+{forward}`TauCeti.Fock.maxCompact_le_unitaryGroup` identifies the two realisations. Second, the
+source's Haar measure is Mathlib's {name}`MeasureTheory.Measure.haarMeasure` applied to ⊤; here it
+is the normalised Haar measure {name}`TauCeti.haarProb` of the compact group $`K_{\varepsilon}`, the
+unique Haar probability measure on it.
 
-`TauCeti.Fock.mem_maxCompact_iff_mem_blockDiagonalSubalgebra` is adapted from `New.mem_maxCompactU`
-and `New.conjTranspose_mul_self_eq_one_iff_commute`
-(`src/Lib/DiscreteSeries/Holomorphic/MaximalCompactMinors.lean`) of the same repository.
-
-The bounds `TauCeti.Fock.kTypeNormSq_pos` and `TauCeti.Fock.kTypeNormSq_le_one` are adapted
-from `New.HCParam.kTypeNormSq_pos` (`src/Lib/DiscreteSeries/FlenstedJensen/Defs.lean`) and
-`norm_weightMinors_sq_le_exp` (`src/New/Appendix/DiscreteSeries/GaussianShape.lean`) of the same
+{forward}`TauCeti.Fock.mem_maxCompact_iff_mem_blockDiagonalSubalgebra` is adapted from the source's
+membership criterion for its maximal compact subgroup and
+[New.conjTranspose\_mul\_self\_eq\_one\_iff\_commute][MaximalCompactMinors-91]
+([src/Lib/DiscreteSeries/Holomorphic/MaximalCompactMinors.lean][MaximalCompactMinors]) of the same
 repository.
 
-`TauCeti.Fock.exists_expU_eq_maxCompact` is adapted from `New.exists_expU_eq_maxCompactU`
-(`src/Lib/DiscreteSeries/Holomorphic/HighestVectorExtension.lean`, commit `72fead1`) of the same
-repository, generalized so that `X` lies in every centralizer
-`TauCeti.Fock.blockDiagonalSubalgebra ε'` containing `k`.
+The bounds {forward}`TauCeti.Fock.kTypeNormSq_pos` and {forward}`TauCeti.Fock.kTypeNormSq_le_one`
+are adapted from the source's positivity lemma for the squared norm
+([src/Lib/DiscreteSeries/FlenstedJensen/Defs.lean][Defs]) and the source's bound on the squared norm
+of the weight minors ([src/New/Appendix/DiscreteSeries/GaussianShape.lean][GaussianShape]) of the
+same repository.
+
+{forward}`TauCeti.Fock.exists_expU_eq_maxCompact` is adapted from the source's exponential
+surjectivity lemma for its maximal compact subgroup
+([src/Lib/DiscreteSeries/Holomorphic/HighestVectorExtension.lean][HighestVectorExtension], commit
+[72fead1][grhlean-72fead1]) of the same repository, generalized so that $`X` lies in every
+centralizer {name}`TauCeti.Fock.blockDiagonalSubalgebra` ε' containing $`k`.
+
+[Defs]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/FlenstedJensen/Defs.lean
+[WeylCharacterFormula]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Character/WeylCharacterFormula.lean
+[MaximalCompactMinors]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Holomorphic/MaximalCompactMinors.lean
+[MaximalCompactMinors-91]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Holomorphic/MaximalCompactMinors.lean#L91
+[GaussianShape]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Appendix/DiscreteSeries/GaussianShape.lean
+[HighestVectorExtension]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Holomorphic/HighestVectorExtension.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -91,9 +116,10 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] (ε : ι → ℤˣ)
 
 /-! ### The maximal compact subgroup -/
 
-/-- The **maximal compact subgroup** `K = K_ε = U(ε) ∩ U(n)` of the unitary group `U(ε)` of
-the hermitian form of `diag(ε)`: the elements of `U(ε)` that are unitary matrices. As a
-group it is `U(p) × U(q)`, the product of the unitary groups of the two sign blocks. -/
+/-- The *maximal compact subgroup* $`K = K_{\varepsilon} = U(\varepsilon) \cap U(n)` of the unitary
+group $`U(\varepsilon)` of the hermitian form of $`\operatorname{diag}(\varepsilon)`: the elements
+of $`U(\varepsilon)` that are unitary matrices. As a group it is $`U(p) \times U(q)`, the product of
+the unitary groups of the two sign blocks. -/
 def maxCompact : Subgroup (GL ι ℂ) :=
   unitaryGroup ε ⊓ unitarySubgroup (GL ι ℂ)
 
@@ -106,8 +132,8 @@ theorem maxCompact_le_unitaryGroup : maxCompact ε ≤ unitaryGroup ε :=
   inf_le_left
 
 variable {ε} in
-/-- An element of `U(p, q)` goes into `K_ε` under `TauCeti.Fock.indefiniteUnitaryGroupEquiv`
-exactly when it is a unitary matrix. -/
+/-- An element of $`U(p, q)` goes into $`K_{\varepsilon}` under
+{name}`TauCeti.Fock.indefiniteUnitaryGroupEquiv` exactly when it is a unitary matrix. -/
 theorem indefiniteUnitaryGroupEquiv_mem_maxCompact_iff
     {g : TauCeti.Matrix.indefiniteUnitaryGroup {i // ε i = 1} {i // ¬ε i = 1} ℂ} :
     (indefiniteUnitaryGroupEquiv ε g : GL ι ℂ) ∈ maxCompact ε ↔
@@ -118,9 +144,9 @@ theorem indefiniteUnitaryGroupEquiv_mem_maxCompact_iff
   exact (Subgroup.mem_map_iff_mem (EquivLike.injective _)).trans
     mem_unitarySubgroup_GL_iff_mem_unitaryGroup
 
-/-- **`K_ε` is the block-diagonal part of `U(ε)`.** An element `g` of `U(ε)` lies in `K_ε` if and
-only if it is block diagonal, that is, its matrix commutes with `diag ε`
-(`TauCeti.Fock.mem_blockDiagonalSubalgebra`). -/
+/-- *$`K_{\varepsilon}` is the block-diagonal part of $`U(\varepsilon)`.* An element {lean}`g` of
+$`U(\varepsilon)` lies in $`K_{\varepsilon}` if and only if it is block diagonal, that is, its
+matrix commutes with {forward_lean}`diag ε` ({name}`TauCeti.Fock.mem_blockDiagonalSubalgebra`). -/
 theorem mem_maxCompact_iff_mem_blockDiagonalSubalgebra {g : GL ι ℂ} (hg : g ∈ unitaryGroup ε) :
     g ∈ maxCompact ε ↔ (g : Matrix ι ι ℂ) ∈ blockDiagonalSubalgebra ε := by
   rw [mem_maxCompact_iff, and_iff_right hg, mem_unitarySubgroup_GL_iff_mem_unitaryGroup,
@@ -128,7 +154,7 @@ theorem mem_maxCompact_iff_mem_blockDiagonalSubalgebra {g : GL ι ℂ} (hg : g �
   exact Matrix.mem_unitary_iff_commute_of_mem_unitaryGroupOf isUnit_signMatrix hg
 
 variable {ε} in
-/-- `K_ε` consists of the unitary matrices that are block diagonal for `ε`. -/
+/-- $`K_{\varepsilon}` consists of the unitary matrices that are block diagonal for {lean}`ε`. -/
 theorem mem_maxCompact_iff_mem_unitaryGroup_and_mem_blockDiagonalSubalgebra {g : GL ι ℂ} :
     g ∈ maxCompact ε ↔ (g : Matrix ι ι ℂ) ∈ Matrix.unitaryGroup ι ℂ ∧
       (g : Matrix ι ι ℂ) ∈ blockDiagonalSubalgebra ε := by
@@ -138,7 +164,7 @@ theorem mem_maxCompact_iff_mem_unitaryGroup_and_mem_blockDiagonalSubalgebra {g :
   exact (commute_unitary_iff_star_left_conjugate
     (mem_unitarySubgroup_GL_iff_mem_unitaryGroup.1 hu)).1 (mem_blockDiagonalSubalgebra.1 hb)
 
-/-- **`K_ε` is compact**: it is a closed subset of the compact unitary group. -/
+/-- *$`K_{\varepsilon}` is compact*: it is a closed subset of the compact unitary group. -/
 theorem isCompact_maxCompact : IsCompact (maxCompact ε : Set (GL ι ℂ)) := by
   rw [maxCompact, Subgroup.coe_inf]
   exact GeneralLinearGroup.isCompact_unitarySubgroup.inter_left
@@ -151,9 +177,9 @@ noncomputable instance : MeasurableSpace (maxCompact ε) := borel _
 
 instance : BorelSpace (maxCompact ε) := ⟨rfl⟩
 
-/-- Every `k ∈ TauCeti.Fock.maxCompact ε` is `TauCeti.expU X` for some
-`X ∈ Matrix.unitaryLieAlgebraOf (TauCeti.Fock.signMatrix ε)` that lies in every block-diagonal
-centralizer `TauCeti.Fock.blockDiagonalSubalgebra ε'` containing `k`. -/
+/-- Every {lean}`k` in {lean}`TauCeti.Fock.maxCompact ε` is {name}`TauCeti.expU` $`X` for some $`X`
+in {lean}`Matrix.unitaryLieAlgebraOf (TauCeti.Fock.signMatrix ε)` that lies in every block-diagonal
+centralizer {name}`TauCeti.Fock.blockDiagonalSubalgebra` ε' containing {lean}`k`. -/
 theorem exists_expU_eq_maxCompact {ε : ι → ℤˣ} (k : maxCompact ε) :
     ∃ X : Matrix.unitaryLieAlgebraOf (signMatrix ε),
       TauCeti.expU X = ⟨k.val, ((mem_maxCompact_iff ε).1 k.property).1⟩ ∧
@@ -172,12 +198,12 @@ theorem exists_expU_eq_maxCompact {ε : ι → ℤˣ} (k : maxCompact ε) :
     fun ε' hε' ↦ mem_blockDiagonalSubalgebra.2
       (h_comm_all _ (mem_blockDiagonalSubalgebra.1 hε'))⟩
 
-/-! ### The diagonal torus of `K_ε` -/
+/-! ### The diagonal torus of $`K_{\varepsilon}` -/
 
-/-- The diagonal torus of the maximal compact subgroup `K_ε`: the homomorphism sending
-`t : ι → Circle` to the diagonal matrix `diag(t)`. A diagonal matrix with entries of modulus one
-is unitary (`TauCeti.unitaryTorusHom`), and it preserves the form of `diag(ε)` because diagonal
-matrices commute. -/
+/-- The diagonal torus of the maximal compact subgroup $`K_{\varepsilon}`: the homomorphism sending
+$`t : \iota \to \operatorname{Circle}` to the diagonal matrix $`\operatorname{diag}(t)`. A diagonal
+matrix with entries of modulus one is unitary ({name}`TauCeti.unitaryTorusHom`), and it preserves
+the form of $`\operatorname{diag}(\varepsilon)` because diagonal matrices commute. -/
 noncomputable def diagTorusK : (ι → Circle) →* maxCompact ε :=
   (Unitary.toUnits.comp (unitaryTorusHom ι)).codRestrict (maxCompact ε) fun t ↦
     (mem_maxCompact_iff ε).2
@@ -191,55 +217,57 @@ noncomputable def diagTorusK : (ι → Circle) →* maxCompact ε :=
           simpa only [MonoidHom.comp_apply, Unitary.val_toUnits_apply] using
             (unitaryTorusHom ι t).property⟩
 
-/-- The matrix underlying `TauCeti.Fock.diagTorusK ε t` is `diag(t)`. -/
+/-- The matrix underlying {lean}`TauCeti.Fock.diagTorusK ε t` is $`\operatorname{diag}(t)`. -/
 @[simp]
 theorem diagTorusK_val (t : ι → Circle) :
     ((diagTorusK ε t : GL ι ℂ) : Matrix ι ι ℂ) = Matrix.diagonal fun i ↦ (t i : ℂ) := by
   simp [diagTorusK]
 
-/-! ### The norm and the character of a `K`-type -/
+/-! ### The norm and the character of a $`K`-type -/
 
-/-- The product of principal minors `m_w` is continuous on `K_ε`: the general continuity
-of `m_w` on `GL ι ℂ` (`Matrix.continuous_principalMinorProd`), restricted to the subgroup. -/
+/-- The product of principal minors $`m_w` is continuous on $`K_{\varepsilon}`: the general
+continuity of $`m_w` on {lean}`GL ι ℂ` ({name}`Matrix.continuous_principalMinorProd`), restricted to
+the subgroup. -/
 theorem continuous_principalMinorProd_maxCompact (w : ι → ℤ) :
     Continuous fun k : maxCompact ε ↦ ((k : GL ι ℂ) : Matrix ι ι ℂ).principalMinorProd w :=
   (Matrix.continuous_principalMinorProd w).comp continuous_subtypeVal
 
-/-- The squared `L²` norm `‖m_w‖²_K = ∫_K |m_w(k)|² dk` of the product of principal minors
-of weight `w` over the maximal compact subgroup `K_ε`, for the Haar probability measure
-`TauCeti.haarProb (TauCeti.Fock.maxCompact ε)`. -/
+/-- The squared $`L^2` norm $`\|m_w\|^2_K = \int_K |m_w(k)|^2 \, dk` of the product of principal
+minors of weight {lean}`w` over the maximal compact subgroup $`K_{\varepsilon}`, for the Haar
+probability measure {lean}`TauCeti.haarProb (TauCeti.Fock.maxCompact ε)`. -/
 noncomputable def kTypeNormSq (w : ι → ℤ) : ℝ :=
   ∫ k : maxCompact ε, ‖((k : GL ι ℂ) : Matrix ι ι ℂ).principalMinorProd w‖ ^ 2
     ∂haarProb (maxCompact ε)
 
-/-- The defining formula of `TauCeti.Fock.kTypeNormSq`. -/
+/-- The defining formula of {name}`TauCeti.Fock.kTypeNormSq`. -/
 theorem kTypeNormSq_def (w : ι → ℤ) :
     kTypeNormSq ε w =
       ∫ k : maxCompact ε, ‖((k : GL ι ℂ) : Matrix ι ι ℂ).principalMinorProd w‖ ^ 2
         ∂haarProb (maxCompact ε) := by
   rw [kTypeNormSq]
 
-/-- The squared `L²` norm of a `K`-type is nonnegative. -/
+/-- The squared $`L^2` norm of a $`K`-type is nonnegative. -/
 theorem kTypeNormSq_nonneg (w : ι → ℤ) : 0 ≤ kTypeNormSq ε w := by
   rw [kTypeNormSq_def]
   exact integral_nonneg_of_ae (ae_of_all _ fun _ ↦ by positivity)
 
-/-- The function `k ↦ ‖m_w(k)‖ ^ 2` whose integral is `TauCeti.Fock.kTypeNormSq ε w` is
-continuous on `K_ε`. -/
+/-- The function $`k \mapsto \|m_w(k)\|^2` whose integral is {lean}`TauCeti.Fock.kTypeNormSq ε w` is
+continuous on $`K_{\varepsilon}`. -/
 theorem continuous_norm_principalMinorProd_sq_maxCompact (w : ι → ℤ) :
     Continuous fun k : maxCompact ε ↦
       ‖((k : GL ι ℂ) : Matrix ι ι ℂ).principalMinorProd w‖ ^ 2 :=
   ((continuous_principalMinorProd_maxCompact ε w).norm).pow 2
 
-/-- The function `k ↦ ‖m_w(k)‖ ^ 2` whose integral is `TauCeti.Fock.kTypeNormSq ε w` is
-integrable for the Haar probability measure on `K_ε`. -/
+/-- The function $`k \mapsto \|m_w(k)\|^2` whose integral is {lean}`TauCeti.Fock.kTypeNormSq ε w` is
+integrable for the Haar probability measure on $`K_{\varepsilon}`. -/
 theorem integrable_norm_principalMinorProd_sq_maxCompact (w : ι → ℤ) :
     Integrable (fun k : maxCompact ε ↦
       ‖((k : GL ι ℂ) : Matrix ι ι ℂ).principalMinorProd w‖ ^ 2) (haarProb (maxCompact ε)) :=
   (continuous_norm_principalMinorProd_sq_maxCompact ε w).integrable_of_hasCompactSupport
     (HasCompactSupport.of_compactSpace _)
 
-/-- The squared `L²` norm `‖m_w‖²_K` of a `K`-type on `K_ε` is strictly positive. -/
+/-- The squared $`L^2` norm $`\|m_w\|^2_K` of a $`K`-type on $`K_{\varepsilon}` is strictly
+positive. -/
 theorem kTypeNormSq_pos (w : ι → ℤ) : 0 < kTypeNormSq ε w := by
   rw [kTypeNormSq_def]
   -- `‖m_w‖ ^ 2` is continuous, nonnegative, and equal to `1` at the identity.
@@ -248,7 +276,7 @@ theorem kTypeNormSq_pos (w : ι → ℤ) : 0 < kTypeNormSq ε w := by
     (integrable_norm_principalMinorProd_sq_maxCompact ε w)
     (fun _ ↦ sq_nonneg _) (by simp [Matrix.principalMinorProd_one])
 
-/-- The squared `L²` norm `‖m_w‖²_K` of a `K`-type on `K_ε` is at most `1`. -/
+/-- The squared $`L^2` norm $`\|m_w\|^2_K` of a $`K`-type on $`K_{\varepsilon}` is at most $`1`. -/
 theorem kTypeNormSq_le_one (w : ι → ℤ) : kTypeNormSq ε w ≤ 1 := by
   rw [kTypeNormSq_def]
   calc ∫ k : maxCompact ε, ‖((k : GL ι ℂ) : Matrix ι ι ℂ).principalMinorProd w‖ ^ 2
@@ -261,9 +289,9 @@ theorem kTypeNormSq_le_one (w : ι → ℤ) : kTypeNormSq ε w ≤ 1 := by
                 ((mem_maxCompact_iff ε).mp k.property).2) w)
     _ = 1 := by simp
 
-/-- The character `χ_w` of a `K`-type of weight `w`: the conjugation average of the product
-of principal minors `m_w` over `K_ε`, divided by `‖m_w‖²_K`. It is a continuous class
-function on `K_ε` (`TauCeti.Fock.kTypeChar_conj`). -/
+/-- The character $`\chi_w` of a $`K`-type of weight {lean}`w`: the conjugation average of the
+product of principal minors $`m_w` over $`K_{\varepsilon}`, divided by $`\|m_w\|^2_K`. It is a
+continuous class function on $`K_{\varepsilon}` ({forward}`TauCeti.Fock.kTypeChar_conj`). -/
 noncomputable def kTypeChar (w : ι → ℤ) : C(maxCompact ε, ℂ) where
   toFun g := (∫ y : maxCompact ε,
     (((y⁻¹ * g * y : maxCompact ε) : GL ι ℂ) : Matrix ι ι ℂ).principalMinorProd w
@@ -277,7 +305,7 @@ noncomputable def kTypeChar (w : ι → ℤ) : C(maxCompact ε, ℂ) where
     rw [← (haarProb (maxCompact ε)).restrict_univ]
     exact (continuous_parametric_integral_of_continuous hjoint isCompact_univ).div_const _
 
-/-- The defining formula of `TauCeti.Fock.kTypeChar`. -/
+/-- The defining formula of {name}`TauCeti.Fock.kTypeChar`. -/
 theorem kTypeChar_apply (w : ι → ℤ) (g : maxCompact ε) :
     kTypeChar ε w g = (∫ y : maxCompact ε,
       (((y⁻¹ * g * y : maxCompact ε) : GL ι ℂ) : Matrix ι ι ℂ).principalMinorProd w
@@ -285,9 +313,9 @@ theorem kTypeChar_apply (w : ι → ℤ) (g : maxCompact ε) :
   rw [kTypeChar]
   rfl
 
-/-- The character `χ_w` is a class function on `K_ε`: it is invariant under conjugation,
-by the left invariance of the Haar probability measure under the substitution
-`y ↦ y * z`. -/
+/-- The character $`\chi_w` is a class function on $`K_{\varepsilon}`: it is invariant under
+conjugation, by the left invariance of the Haar probability measure under the substitution
+$`y \mapsto y \cdot z`. -/
 theorem kTypeChar_conj (w : ι → ℤ) (g y : maxCompact ε) :
     kTypeChar ε w (y⁻¹ * g * y) = kTypeChar ε w g := by
   have key : ∀ z : maxCompact ε,

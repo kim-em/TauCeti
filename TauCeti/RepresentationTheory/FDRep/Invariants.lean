@@ -8,36 +8,47 @@ module
 public import TauCeti.RepresentationTheory.FDRep.Basic
 public import TauCeti.RepresentationTheory.Invariants
 import Mathlib.LinearAlgebra.PID
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariants of finite-dimensional representations
 
-For a representation `W : FDRep R G` of a group `G` over a commutative ring `R`, equivariant
-morphisms out of the monoidal unit `𝟙_ (FDRep R G)` identify `R`-linearly with the submodule
-`Representation.invariants W.ρ` of `G`-invariant vectors by evaluation at `1 : R`
-(`FDRep.tensorUnitHomEquivInvariants`). Under this equivalence, postcomposition with an
-endomorphism `φ : W ⟶ W` corresponds to the restriction of `φ` to `Representation.invariants W.ρ`
-(`FDRep.conj_tensorUnitHomEquivInvariants_rightComp`).
+For a representation $`W : \operatorname{FDRep}(R, G)` of a group $`G` over a commutative ring $`R`,
+equivariant morphisms out of the monoidal unit $`\mathbb{1}_{\operatorname{FDRep}(R, G)}` identify
+$`R`-linearly with the submodule of $`G`-invariant vectors ({name}`Representation.invariants` of
+{name}`FDRep.ρ` for $`W`) by evaluation at $`1 : R`
+({forward}`FDRep.tensorUnitHomEquivInvariants`). Under this equivalence,
+postcomposition with an endomorphism $`\varphi : W \longrightarrow W` corresponds to the restriction
+of $`\varphi` to {name}`Representation.invariants` of {name}`FDRep.ρ` for $`W`
+({forward}`FDRep.conj_tensorUnitHomEquivInvariants_rightComp`).
 
-When `R = k` is a field, `G` is finite, and `|G|` is invertible in `k`, composing `φ` with the
-averaging projection `Representation.averageMap W.ρ` extends that restriction by zero on a
-complement, so the trace of postcomposition with `φ` on `𝟙_ (FDRep k G) ⟶ W` equals the group
-average `|G|⁻¹ ∑ g : G, tr_W(φ ∘ ρ(g))` (`FDRep.trace_rightComp_tensorUnit`).
+When $`R = k` is a field, $`G` is finite, and $`|G|` is invertible in $`k`, composing $`\varphi`
+with the averaging projection {name}`Representation.averageMap` of {name}`FDRep.ρ` for $`W` extends
+that restriction by zero on a complement, so the trace of postcomposition with $`\varphi` on
+$`\mathbb{1}_{\operatorname{FDRep}(k, G)} \longrightarrow W` equals the group average
+$`|G|^{-1} \sum_{g \in G} \operatorname{tr}_W(\varphi \circ \rho(g))`
+({forward}`FDRep.trace_rightComp_tensorUnit`).
 
 ## Main definitions
 
-* `FDRep.tensorUnitHomEquivInvariants`: the `R`-linear equivalence
-  `(𝟙_ (FDRep R G) ⟶ W) ≃ₗ[R] Representation.invariants W.ρ`, built from
-  `FDRep.forget₂HomLinearEquiv` and `Rep.trivialHomEquivInvariants`.
+* {forward}`FDRep.tensorUnitHomEquivInvariants`: the $`R`-linear equivalence between
+  $`\mathbb{1}_{\operatorname{FDRep}(R, G)} \longrightarrow W` and {name}`Representation.invariants`
+  of {name}`FDRep.ρ` for $`W`, built from {name}`FDRep.forget₂HomLinearEquiv` and
+  {name}`Rep.trivialHomEquivInvariants`.
 
 ## Main results
 
-* `FDRep.map_mem_invariants`: a morphism in `FDRep R G` carries `G`-invariant vectors to
-  `G`-invariant vectors.
-* `FDRep.conj_tensorUnitHomEquivInvariants_rightComp`: postcomposition on `𝟙_ (FDRep R G) ⟶ W`
-  conjugates across `FDRep.tensorUnitHomEquivInvariants` to the restriction to invariants.
-* `FDRep.trace_rightComp_tensorUnit`: when `|G|` is invertible in `k`, the trace of postcomposition
-  with `φ : W ⟶ W` on `𝟙_ (FDRep k G) ⟶ W` equals `|G|⁻¹ ∑ g : G, tr_W(φ ∘ ρ(g))`.
+* {forward}`FDRep.map_mem_invariants`: a morphism in $`\operatorname{FDRep}(R, G)` carries
+  $`G`-invariant vectors to $`G`-invariant vectors.
+* {forward}`FDRep.conj_tensorUnitHomEquivInvariants_rightComp`: postcomposition on
+  $`\mathbb{1}_{\operatorname{FDRep}(R, G)} \longrightarrow W` conjugates across
+  {forward}`FDRep.tensorUnitHomEquivInvariants` to the restriction to invariants.
+* {forward}`FDRep.trace_rightComp_tensorUnit`: when $`|G|` is invertible in $`k`, the trace of
+  postcomposition with $`\varphi : W \longrightarrow W` on
+  $`\mathbb{1}_{\operatorname{FDRep}(k, G)} \longrightarrow W` equals
+  $`|G|^{-1} \sum_{g \in G} \operatorname{tr}_W(\varphi \circ \rho(g))`.
 -/
 
 public section
@@ -52,21 +63,23 @@ section CommRing
 
 variable {R : Type u} {G : Type v} [CommRing R] [Group G]
 
-/-- An equivariant morphism in `FDRep R G` carries `G`-invariant vectors to `G`-invariant
-vectors. -/
+/-- An equivariant morphism in {lean}`FDRep R G` carries {lean}`G`-invariant vectors to
+{lean}`G`-invariant vectors. -/
 theorem map_mem_invariants {W W' : FDRep R G} (φ : W ⟶ W') {v : W}
     (hv : v ∈ Representation.invariants W.ρ) :
     φ.hom.hom.hom v ∈ Representation.invariants W'.ρ := fun g ↦ by
   rw [← LinearMap.comp_apply, ← hom_hom_hom_comm φ g, LinearMap.comp_apply, hv g]
 
-/-- Morphisms out of the trivial representation `𝟙_ (FDRep R G)` identify `R`-linearly with the
-submodule `Representation.invariants W.ρ` of `G`-invariant vectors by evaluation at `1 : R`. -/
+/-- Morphisms out of the trivial representation {lean}`𝟙_ (FDRep R G)` identify {lean}`R`-linearly
+with the submodule {lean}`Representation.invariants W.ρ` of {lean}`G`-invariant vectors by
+evaluation at $`1 : R`. -/
 noncomputable def tensorUnitHomEquivInvariants (W : FDRep R G) :
     (𝟙_ (FDRep R G) ⟶ W) ≃ₗ[R] Representation.invariants W.ρ :=
   (FDRep.forget₂HomLinearEquiv (𝟙_ (FDRep R G)) W).symm ≪≫ₗ
     Rep.trivialHomEquivInvariants ((forget₂ (FDRep R G) (Rep R G)).obj W)
 
-/-- `tensorUnitHomEquivInvariants` evaluates a morphism out of `𝟙_ (FDRep R G)` at `1 : R`. -/
+/-- {name}`tensorUnitHomEquivInvariants` evaluates a morphism out of {lean}`𝟙_ (FDRep R G)` at
+$`1 : R`. -/
 @[simp]
 theorem coe_tensorUnitHomEquivInvariants_apply (W : FDRep R G) (f : 𝟙_ (FDRep R G) ⟶ W) :
     (tensorUnitHomEquivInvariants W f : W) = f.hom.hom.hom 1 :=
@@ -75,8 +88,8 @@ theorem coe_tensorUnitHomEquivInvariants_apply (W : FDRep R G) (f : 𝟙_ (FDRep
   Rep.coe_trivialHomEquivInvariants_apply ((forget₂ (FDRep R G) (Rep R G)).obj W)
     ((forget₂ (FDRep R G) (Rep R G)).map f)
 
-/-- The inverse of `tensorUnitHomEquivInvariants` sends an invariant vector `x` to
-`LinearMap.toSpanSingleton R W x` on underlying modules. -/
+/-- The inverse of {name}`tensorUnitHomEquivInvariants` sends an invariant vector {lean}`x` to
+{lean}`LinearMap.toSpanSingleton R W x` on underlying modules. -/
 @[simp]
 theorem tensorUnitHomEquivInvariants_symm_apply_hom_hom_hom (W : FDRep R G)
     (x : Representation.invariants W.ρ) :
@@ -92,8 +105,9 @@ theorem tensorUnitHomEquivInvariants_symm_apply_hom_hom_hom (W : FDRep R G)
       ((Rep.trivialHomEquivInvariants_symm_apply_hom W' x r).trans
         (LinearMap.toSpanSingleton_apply R W x r).symm)
 
-/-- Postcomposition with `φ : W ⟶ W` on `𝟙_ (FDRep R G) ⟶ W` corresponds under
-`tensorUnitHomEquivInvariants` to the restriction of `φ` to `Representation.invariants W.ρ`. -/
+/-- Postcomposition with $`\varphi : W \longrightarrow W` on {lean}`𝟙_ (FDRep R G) ⟶ W` corresponds
+under {name}`tensorUnitHomEquivInvariants` to the restriction of {lean}`φ` to
+{lean}`Representation.invariants W.ρ`. -/
 theorem conj_tensorUnitHomEquivInvariants_rightComp {W : FDRep R G} (φ : W ⟶ W) :
     (tensorUnitHomEquivInvariants W).conj (Linear.rightComp R (𝟙_ (FDRep R G)) φ) =
       φ.hom.hom.hom.restrict (fun _ hv ↦ map_mem_invariants φ hv) := by
@@ -109,8 +123,9 @@ section Trace
 
 variable {k : Type u} {G : Type v} [Field k] [Group G] [Fintype G] [Invertible (Nat.card G : k)]
 
-/-- When `|G|` is invertible in `k`, the trace of postcomposition with `φ : W ⟶ W` on
-`𝟙_ (FDRep k G) ⟶ W` equals the group average `|G|⁻¹ ∑ g : G, tr_W(φ ∘ ρ(g))`. -/
+/-- When $`|G|` is invertible in {lean}`k`, the trace of postcomposition with
+$`\varphi : W \longrightarrow W` on {lean}`𝟙_ (FDRep k G) ⟶ W` equals the group average
+$`|G|^{-1} \sum_{g \in G} \operatorname{tr}_W(\varphi \circ \rho(g))`. -/
 theorem trace_rightComp_tensorUnit {W : FDRep k G} (φ : W ⟶ W) :
     LinearMap.trace k (𝟙_ (FDRep k G) ⟶ W) (Linear.rightComp k (𝟙_ (FDRep k G)) φ) =
       (Nat.card G : k)⁻¹ * ∑ g : G, LinearMap.trace k W (φ.hom.hom.hom ∘ₗ W.ρ g) := by

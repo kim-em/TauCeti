@@ -12,6 +12,8 @@ import TauCeti.GroupTheory.DoubleCoset.Norm
 import TauCeti.RepresentationTheory.BoundedCoefficient
 import TauCeti.RepresentationTheory.GroupAlgebra.IdempotentCoefficients
 
+set_option doc.verso true
+
 /-!
 # Class-sum bounds after a scaled central projection
 
@@ -19,12 +21,13 @@ A squared-norm bound on semilinear observations of the unprojected orbit at the 
 representatives bounds the class sum after the group-order-scaled central projection. There
 must be finitely many double cosets. The weights are reciprocal stabilizer orders, with weight
 zero for an infinite stabilizer. The projection is zero when the acting group is infinite,
-by the convention for `Nat.card`.
+by the convention for {name}`Nat.card`.
 
-This is the archimedean estimate of `New.Data.normSqAt_goodProjTranslate_le` in
-[lsernau/grh-lean, `New/UpperBound/Size/ArchimedeanSize.lean`][source].
+This is the archimedean estimate of [New.Data.normSqAt\_goodProjTranslate\_le][source-526] in
+[lsernau/grh-lean, New/UpperBound/Size/ArchimedeanSize.lean][source].
 
 [source]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ArchimedeanSize.lean
+[source-526]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ArchimedeanSize.lean#L526
 -/
 
 public section
@@ -33,9 +36,9 @@ open TauCeti Real
 
 namespace Representation
 
-/-- The order-scaled central projector costs at most `|H|⁴` in a squared norm bound.
+/-- The order-scaled central projector costs at most $`|H|^4` in a squared norm bound.
 The weighted class sum costs at most one copy of this bound per double coset. The
-observations can transport the scalar coefficients through any automorphism of `ℂ`;
+observations can transport the scalar coefficients through any automorphism of $`\mathbb{C}`;
 the orbit bound is only needed at the chosen double-coset representatives. -/
 theorem doubleCosetClassSum_norm_sq_asAlgebraHom_natCard_smul_le_mul
     {H G V E : Type*} [Group H] [Group G] [AddCommMonoid V] [Module ℂ V]
@@ -70,9 +73,9 @@ theorem doubleCosetClassSum_norm_sq_asAlgebraHom_natCard_smul_le_mul
   refine (le_norm_self _).trans ((norm_doubleCosetClassSum_le_natCard_mul hbound).trans_eq ?_)
   ring
 
-/-- If the conjugated squared values on the orbit are at most `exp B`, the weighted class sum
-of the order-scaled central projection is at most `exp (D + B)`, where `D` covers the logarithm
-of the class count and four times the logarithm of the group order. -/
+/-- If the conjugated squared values on the orbit are at most {lean}`exp B`, the weighted class sum
+of the order-scaled central projection is at most {lean}`exp (D + B)`, where {lean}`D` covers the
+logarithm of the class count and four times the logarithm of the group order. -/
 theorem doubleCosetClassSum_norm_sq_asAlgebraHom_natCard_smul_le
     {H G V E : Type*} [Group H] [Group G] [AddCommMonoid V] [Module ℂ V]
     [SeminormedAddCommGroup E] [Module ℂ E] [IsBoundedSMul ℂ E]

@@ -7,21 +7,27 @@ module
 
 public import TauCeti.RepresentationTheory.BaseChange
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.LatticeDefect.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Reduction classes of `ZMod n`-representations
+# Reduction classes of {forward_lean}`ZMod n`-representations
 
-A representation `ρ` of `G` over `ZMod n` is in particular a representation on an abelian group,
-`ρ.restrictScalars ℤ`. Its reduction `ZMod n ⊗_ℤ W` is `W` again: since every element of
-`ZMod n` is the image of an integer, Mathlib's `TensorProduct.lidOfCompatibleSMul` identifies
-`ZMod n ⊗_ℤ W` with `W` by `r ⊗ w ↦ r • w`, and this identification is `G`-equivariant
-(`Representation.baseChangeRestrictScalarsIntEquiv`, in
-`TauCeti.RepresentationTheory.BaseChange`). Hence the reduction class of
-`ρ.restrictScalars ℤ` in `G₀(ZMod n[G])` is the class of `ρ` itself
-(`TauCeti.reductionK0_restrictScalars`).
+A representation $`\rho` of $`G` over {forward_lean}`ZMod n` is in particular a representation on an
+abelian group, {name}`Representation.restrictScalars` ℤ of ρ (the restriction of scalars of $`\rho`
+to $`\mathbb{Z}`). Its reduction $`\operatorname{ZMod}(n) \otimes_{\mathbb{Z}} W` is $`W` again:
+since every element of {forward_lean}`ZMod n` is the image of an integer, Mathlib's
+{name}`TensorProduct.lidOfCompatibleSMul` identifies
+$`\operatorname{ZMod}(n) \otimes_{\mathbb{Z}} W` with $`W` by $`r \otimes w \mapsto r \cdot w`, and
+this identification is $`G`-equivariant ({name}`Representation.baseChangeRestrictScalarsIntEquiv`,
+in {module}`TauCeti.RepresentationTheory.BaseChange`). Hence the reduction class of $`\rho` with
+scalars restricted to $`\mathbb{Z}` in $`G_0(\operatorname{ZMod}(n)[G])` is the class of $`\rho`
+itself ({forward}`TauCeti.reductionK0_restrictScalars`).
 
-This is how the reduction classes computed for groups such as `Lˣ ⧸ (Lˣ)^ℓ`, which are naturally
-`ZMod ℓ`-modules, are compared with the classes of the corresponding `ZMod ℓ`-representations.
+This is how the reduction classes computed for groups such as $`L^x / (L^x)^{\mathcal{l}}`, which
+are naturally {forward_lean}`ZMod ℓ`-modules, are compared with the classes of the corresponding
+{forward_lean}`ZMod ℓ`-representations.
 -/
 
 public section
@@ -33,8 +39,9 @@ variable {n : ℕ} {G : Type} [Monoid G] {W : Type} [AddCommGroup W] [Module (ZM
 
 namespace TauCeti
 
-/-- **The reduction class of a `ZMod n`-representation is its class.** In `G₀(ZMod n[G])`,
-the class of `ZMod n ⊗_ℤ W` is the class of the `ZMod n[G]`-module of `ρ`. -/
+/-- *The reduction class of a {lean}`ZMod n`-representation is its class.* In
+$`G_0(\operatorname{ZMod}(n)[G])`, the class of $`\operatorname{ZMod}(n) \otimes_{\mathbb{Z}} W` is
+the class of the {lean}`(ZMod n)[G]`-module of {lean}`ρ`. -/
 theorem reductionK0_restrictScalars [Module.Finite (ZMod n) W]
     (ρ : Representation (ZMod n) G W) :
     haveI : Module.Finite (ZMod n) (ZMod n ⊗[ℤ] W) :=

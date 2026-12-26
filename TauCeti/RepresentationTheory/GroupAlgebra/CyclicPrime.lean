@@ -8,27 +8,34 @@ module
 public import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
 public import TauCeti.RepresentationTheory.GroupAlgebra.Average
 public import TauCeti.RingTheory.RootsOfUnity.PrimitiveRoots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rational group algebra of a group of prime order
 
-Let `p` be a prime, `G` a group of order `p`, `K` a `p`-th cyclotomic field and `χ : G →* K` a
-nontrivial character. The map `x ↦ (ε(x), χ(x))`, where `ε` is the augmentation, is an isomorphism
-of `ℚ`-algebras `ℚ[G] ≃ ℚ × K`: it is surjective since the averaging idempotent `e₁ = p⁻¹ ∑_g g`
-maps to `(1, 0)` and `χ(g)` generates `K`, and both sides have dimension `p`.
+Let $`p` be a prime, $`G` a group of order $`p`, $`K` a $`p`-th cyclotomic field and $`\chi`, a
+monoid homomorphism from $`G` to $`K`, a nontrivial character. The map
+$`x \mapsto (\varepsilon(x), \chi(x))`, where $`\varepsilon` is the augmentation, is an isomorphism
+of $`\mathbb{Q}`-algebras $`\mathbb{Q}[G] \simeq \mathbb{Q} \times K`: it is surjective since the
+averaging idempotent $`e_1 = p^{-1} \sum_g g` maps to $`(1, 0)` and $`\chi(g)` generates $`K`, and
+both sides have dimension $`p`.
 
 ## Main definitions
 
-* `TauCeti.groupAlgebraEquivProd`: the isomorphism `ℚ[G] ≃ₐ[ℚ] ℚ × K`, `x ↦ (ε(x), χ(x))`.
+* {forward}`TauCeti.groupAlgebraEquivProd`: the isomorphism
+  $`\mathbb{Q}[G] \simeq \mathbb{Q} \times K` of $`\mathbb{Q}`-algebras,
+  $`x \mapsto (\varepsilon(x), \chi(x))`.
 
 ## Main results
 
-* `TauCeti.groupAlgebraEquivProd_single`, `TauCeti.groupAlgebraEquivProd_average`: the
-  isomorphism sends `g` to `(1, χ g)` and `e₁` to `(1, 0)`.
+* {forward}`TauCeti.groupAlgebraEquivProd_single`, {forward}`TauCeti.groupAlgebraEquivProd_average`:
+  the isomorphism sends $`g` to $`(1, \chi g)` and $`e_1` to $`(1, 0)`.
 
 ## References
 
-* H. Johnston, *Notes on Galois modules*, Example 13.9.
+* H. Johnston, _Notes on Galois modules_, Example 13.9.
 -/
 
 public section
@@ -82,28 +89,31 @@ private theorem bijective_prod_lift (hG : Nat.card G = p) (hχ : χ ≠ 1) :
   omega
 
 variable (K) in
-/-- For a group `G` of prime order `p`, a `p`-th cyclotomic field `K` and a nontrivial character
-`χ : G →* K`, the `ℚ`-algebra isomorphism `ℚ[G] ≃ ℚ × K` sending `x` to its augmentation and its
-image under `χ`. -/
+/-- For a group {lean}`G` of prime order {lean}`p`, a {lean}`p`-th cyclotomic field {lean}`K` and a
+nontrivial character {lean}`χ : G →* K`, the $`\mathbb{Q}`-algebra isomorphism
+$`\mathbb{Q}[G] \simeq \mathbb{Q} \times K` sending $`x` to its augmentation and its image under
+{lean}`χ`. -/
 noncomputable def groupAlgebraEquivProd (hG : Nat.card G = p) (hχ : χ ≠ 1) :
     MonoidAlgebra ℚ G ≃ₐ[ℚ] ℚ × K :=
   AlgEquiv.ofBijective _ (bijective_prod_lift hG hχ)
 
 variable (hG : Nat.card G = p) (hχ : χ ≠ 1)
 
-/-- The isomorphism `ℚ[G] ≃ ℚ × K` is the augmentation in the first component and `χ` in the
-second. -/
+/-- The isomorphism $`\mathbb{Q}[G] \simeq \mathbb{Q} \times K` is the augmentation in the first
+component and {lean}`χ` in the second. -/
 theorem groupAlgebraEquivProd_apply (x : MonoidAlgebra ℚ G) :
     groupAlgebraEquivProd K hG hχ x = (lift ℚ ℚ G 1 x, lift ℚ K G χ x) :=
   (rfl)
 
-/-- The isomorphism `ℚ[G] ≃ ℚ × K` sends a group element `g` to `(1, χ g)`. -/
+/-- The isomorphism $`\mathbb{Q}[G] \simeq \mathbb{Q} \times K` sends a group element {lean}`g` to
+{lean}`(1, χ g)`. -/
 @[simp]
 theorem groupAlgebraEquivProd_single (g : G) :
     groupAlgebraEquivProd K hG hχ (single g 1) = (1, χ g) :=
   prod_lift_single g
 
-/-- The isomorphism `ℚ[G] ≃ ℚ × K` sends the averaging idempotent `e₁` to `(1, 0)`. -/
+/-- The isomorphism $`\mathbb{Q}[G] \simeq \mathbb{Q} \times K` sends the averaging idempotent
+$`e_1` to $`(1, 0)`. -/
 @[simp]
 theorem groupAlgebraEquivProd_average [Fintype G] :
     groupAlgebraEquivProd K hG hχ (GroupAlgebra.average ℚ G) = (1, 0) :=

@@ -12,23 +12,25 @@ import TauCeti.GroupTheory.Coset.Card
 import TauCeti.RepresentationTheory.HeckeAlgebra.Level
 import TauCeti.RepresentationTheory.Semisimple
 
+set_option doc.verso true
+
 /-!
 # The fixed-dimension criterion for finite Gelfand pairs
 
-Over an algebraically closed field in which the order of the finite group `G` is
-nonzero, the following are equivalent for a subgroup `K`:
+Over an algebraically closed field in which the order of the finite group $`G` is
+nonzero, the following are equivalent for a subgroup $`K`:
 
-* counting convolution commutes on the bi-`K`-invariant functions,
-* the coset permutation representation on `k[G ⧸ K]` is multiplicity-free,
-* the `K`-fixed space of each irreducible has dimension at most one.
+* counting convolution commutes on the bi-$`K`-invariant functions,
+* the coset permutation representation on $`k[G / K]` is multiplicity-free,
+* the $`K`-fixed space of each irreducible has dimension at most one.
 
 The Hecke algebra versions need only finite index and semisimplicity of the
 permutation representation. Right convolution identifies the Hecke algebra with
-the *opposite* commutant via `Subgroup.HeckeFunctionAlgebra.toRightConvolutionAlgEquiv`.
-Frobenius reciprocity (`Representation.ofMulActionQuotientMapEquiv`) reads the
+the _opposite_ commutant via {name}`Subgroup.HeckeFunctionAlgebra.toRightConvolutionAlgEquiv`.
+Frobenius reciprocity ({name}`Representation.ofMulActionQuotientMapEquiv`) reads the
 multiplicity as the dimension of the fixed space.
 
-See I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed., VII.1,
+See I. G. Macdonald, _Symmetric Functions and Hall Polynomials_, 2nd ed., VII.1,
 (1.1)–(1.3).
 -/
 
@@ -75,10 +77,10 @@ theorem isMulCommutative_heckeFunctionAlgebra_iff_finrank_invariants_le_one :
 
 end FiniteIndex
 
-/-- **Finite Gelfand criterion.** In nonmodular characteristic over an algebraically
+/-- *Finite Gelfand criterion.* In nonmodular characteristic over an algebraically
 closed field, counting convolution on bi-invariant functions commutes if and only
 if every irreducible has fixed-space dimension at most one. For finite groups the
-finite-support condition in `IsHeckeFunction` is automatic. -/
+finite-support condition in {name}`IsHeckeFunction` is automatic. -/
 theorem gelfand_iff_fixed_dimension [Fintype G] (hG : (Fintype.card G : k) ≠ 0) :
     (∀ f g : G → k, K.IsHeckeFunction f → K.IsHeckeFunction g →
       countingConvolution f g = countingConvolution g f) ↔

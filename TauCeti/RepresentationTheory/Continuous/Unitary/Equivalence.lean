@@ -7,15 +7,18 @@ module
 
 public import TauCeti.RepresentationTheory.Continuous.Schur
 public import TauCeti.RepresentationTheory.Continuous.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivalent irreducible unitary representations are unitarily equivalent
 
 An equivalence of continuous representations is a linear equivalence intertwining the actions; it
-need not respect the inner products. For finite-dimensional irreducible *unitary* representations
-over an algebraically closed `RCLike` field it can always be rescaled to one that does, so the two
-notions of equivalence coincide. Isometric transport preserves matrix coefficients when both
-defining vectors move along the same map (`LinearIsometryEquiv.matrixCoeff_congr`).
+need not respect the inner products. For finite-dimensional irreducible _unitary_ representations
+over an algebraically closed {name}`RCLike` field it can always be rescaled to one that does, so the
+two notions of equivalence coincide. Isometric transport preserves matrix coefficients when both
+defining vectors move along the same map ({name}`LinearIsometryEquiv.matrixCoeff_congr`).
 
 This identifies equivalence classes of finite-dimensional irreducible unitary representations
 with their unitary equivalence classes. It lets one choose representatives for the
@@ -24,11 +27,11 @@ preserving inner products.
 
 ## Main statements
 
-* `ContRepresentation.exists_linearIsometryEquiv_congr_eq`: an equivalence between
+* {forward}`ContRepresentation.exists_linearIsometryEquiv_congr_eq`: an equivalence between
   finite-dimensional irreducible unitary continuous representations can be replaced by a linear
   isometry equivalence transporting one onto the other.
 
-The mathematical argument follows Daniel Bump, *Lie Groups*, second edition, Chapter 2.
+The mathematical argument follows Daniel Bump, _Lie Groups_, second edition, Chapter 2.
 -/
 
 public section
@@ -46,7 +49,7 @@ private local instance instCompleteSpaceUnitaryEquivalence {E : Type*} [NormedAd
   FiniteDimensional.completeSpace 𝕜 E
 
 /-- An equivalence between unitary continuous representations, with finite-dimensional irreducible
-source, scales norms by a positive constant, by Schur's lemma applied to `T† ∘ T`. -/
+source, scales norms by a positive constant, by Schur's lemma applied to $`T^\dagger \circ T`. -/
 private theorem exists_norm_toContIntertwiningMap_eq {π : ContRepresentation 𝕜 G V}
     {ρ : ContRepresentation 𝕜 G W} (hπu : IsUnitary π) (hρu : IsUnitary ρ)
     (hirr : π.toRepresentation.IsIrreducible) (φ : Equiv π ρ) :

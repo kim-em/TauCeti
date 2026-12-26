@@ -9,41 +9,44 @@ public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Decomp
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.SimpleLift
 public import TauCeti.RepresentationTheory.GrothendieckGroup.SimpleBasis
 public import TauCeti.GroupTheory.Elementary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surjectivity of the decomposition map for groups with a normal Sylow subgroup
 
-Let `O` be a complete discrete valuation ring with fraction field `K` of characteristic zero
-and residue field `k` of characteristic `p`, and let `E` be a finite group with a normal
-Sylow `p`-subgroup `Q`, in the sense that `Q` is a `p`-group and the quotient `E ⧸ Q` has
-order prime to `p`. Then the decomposition map
-`TauCeti.decompositionMap : G₀(K[E]) →+ G₀(k[E])` is surjective: every class in `G₀(k[E])`
-is an integral combination of reduction classes of stable lattices in finite-dimensional
-representations of `E` over `K`, so every class has a virtual preimage under the
-decomposition map. Indeed, every finitely generated `k[E]`-module has finite length, so it suffices
-to hit the class of a simple module, and a simple module is the reduction of a free
-`O`-lattice with simple generic fibre by
-`IsPGroup.exists_reductionK0_eq_exactK0_of_isSimpleModule`.
+Let $`O` be a complete discrete valuation ring with fraction field $`K` of characteristic zero
+and residue field $`k` of characteristic $`p`, and let $`E` be a finite group with a normal
+Sylow $`p`-subgroup $`Q`, in the sense that $`Q` is a $`p`-group and the quotient $`E / Q` has
+order prime to $`p`. Then the decomposition map
+{name}`TauCeti.decompositionMap` $`G_0(K[E]) \to G_0(k[E])` is surjective: every class in
+$`G_0(k[E])` is an integral combination of reduction classes of stable lattices in
+finite-dimensional representations of $`E` over $`K`, so every class has a virtual preimage under
+the decomposition map. Indeed, every finitely generated $`k[E]`-module has finite length, so it
+suffices to hit the class of a simple module, and a simple module is the reduction of a free
+$`O`-lattice with simple generic fibre by
+{name}`IsPGroup.exists_reductionK0_eq_exactK0_of_isSimpleModule`.
 
-In particular the decomposition map of a `p`-elementary group is surjective, since such a
-group is the internal direct product of a cyclic group of order prime to `p` and a
-`p`-group centralising it, so its `p`-factor is a normal Sylow `p`-subgroup.
+In particular the decomposition map of a $`p`-elementary group is surjective, since such a
+group is the internal direct product of a cyclic group of order prime to $`p` and a
+$`p`-group centralising it, so its $`p`-factor is a normal Sylow $`p`-subgroup.
 
 ## Main results
 
-* `TauCeti.decompositionMap_of_baseChange`: the decomposition map sends the class of the
-  scalar extension of an `O`-representation on a free module of finite rank to its
+* {forward}`TauCeti.decompositionMap_of_baseChange`: the decomposition map sends the class of the
+  scalar extension of an $`O`-representation on a free module of finite rank to its
   reduction class.
-* `TauCeti.decompositionMap_surjective_of_isPGroup`: surjectivity of the decomposition map
-  for a group with a finite normal `p`-subgroup of index prime to `p`.
-* `TauCeti.decompositionMap_surjective_of_isPElementary`: surjectivity of the decomposition
-  map for a `p`-elementary group.
+* {forward}`TauCeti.decompositionMap_surjective_of_isPGroup`: surjectivity of the decomposition map
+  for a group with a finite normal $`p`-subgroup of index prime to $`p`.
+* {forward}`TauCeti.decompositionMap_surjective_of_isPElementary`: surjectivity of the decomposition
+  map for a $`p`-elementary group.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Graduate Texts in Mathematics 42,
+* J.-P. Serre, _Linear Representations of Finite Groups_, Graduate Texts in Mathematics 42,
   Springer (1977), Part III, §16.1.
-* P. Webb, *A Course in Finite Group Representation Theory*, Cambridge University Press
+* P. Webb, _A Course in Finite Group Representation Theory_, Cambridge University Press
   (2016), §10.2.
 -/
 
@@ -63,11 +66,12 @@ section BaseChange
 
 variable {E : Type u} [Group E] [Finite E] {W : Type u} [AddCommGroup W] [Module O W]
 
-/-- **The decomposition map on the class of a scalar extension.** For a representation
-`ρ` of a finite group `E` on a free `O`-module `W` of finite rank, the decomposition map
-sends the class of the scalar extension `K ⊗_O W` of `ρ` to the reduction class of `ρ`:
-any stable full lattice in the scalar extension has reduction class `reductionK0 k ρ`, by
-lattice-independence of the reduction class and the rationalization equivalence. -/
+/-- *The decomposition map on the class of a scalar extension.* For a representation {lean}`ρ` of a
+finite group {lean}`E` on a free {lean}`O`-module {lean}`W` of finite rank, the decomposition map
+sends the class of the scalar extension $`K \otimes_O W` of {lean}`ρ` to the reduction class of
+{lean}`ρ`: any stable full lattice in the scalar extension has reduction class
+$`\operatorname{reductionK0}(k, \rho)`, by lattice-independence of the reduction class and the
+rationalization equivalence. -/
 theorem decompositionMap_of_baseChange [Module.Free O W] [Module.Finite O W]
     (ρ : Representation O E W) :
     decompositionMap (O := O) (K := K) (G := E)
@@ -88,11 +92,11 @@ variable [IsAdicComplete (IsLocalRing.maximalIdeal O) O]
   {p : ℕ} [Fact p.Prime] [CharP (IsLocalRing.ResidueField O) p]
   {E : Type u} [Group E] [Finite E]
 
-/-- **The class of a simple module is a decomposition row.** For a simple
-`k[E]`-module `S`, where `k` is the residue field of `O`, there is a class in `G₀(K[E])`
-mapping to `[S]` under the decomposition map: the lattice supplied by
-`IsPGroup.exists_reductionK0_eq_exactK0_of_isSimpleModule` has scalar extension whose
-class maps to the reduction class of the lattice, which is `[S]`. -/
+/-- *The class of a simple module is a decomposition row.* For a simple $`k[E]`-module {lean}`S`,
+where $`k` is the residue field of {lean}`O`, there is a class in $`G_0(K[E])` mapping to $`[S]`
+under the decomposition map: the lattice supplied by
+{name}`IsPGroup.exists_reductionK0_eq_exactK0_of_isSimpleModule` has scalar extension whose class
+maps to the reduction class of the lattice, which is $`[S]`. -/
 private theorem exists_decompositionMap_eq_of_isSimpleModule
     {Q : Subgroup E} (hQ : IsPGroup p Q) [Q.Normal]
     (hquot : ¬ p ∣ Nat.card (E ⧸ Q))
@@ -110,11 +114,12 @@ private theorem exists_decompositionMap_eq_of_isSimpleModule
   exact ⟨ExactK0.of (FGModuleCat.of K[E] (Representation.baseChange K ρ).asModule),
     (decompositionMap_of_baseChange ρ).trans hred⟩
 
-/-- **Surjectivity of the decomposition map for a group with a normal Sylow
-`p`-subgroup.** Let `O` be a complete discrete valuation ring with fraction field `K` of
-characteristic zero and residue field `k` of characteristic `p`, and let `E` be a finite
-group with a finite normal `p`-subgroup `Q` whose quotient has order prime to `p`. Then
-the decomposition map `d_E : G₀(K[E]) →+ G₀(k[E])` is surjective. -/
+/-- *Surjectivity of the decomposition map for a group with a normal Sylow {lean}`p`-subgroup.* Let
+{lean}`O` be a complete discrete valuation ring with fraction field {lean}`K` of characteristic zero
+and residue field $`k` of characteristic {lean}`p`, and let {lean}`E` be a finite group with a
+finite normal {lean}`p`-subgroup {lean}`Q` whose quotient has order prime to {lean}`p`. Then the
+decomposition map $`d_E`, an additive group homomorphism from $`G_0(K[E])` to $`G_0(k[E])`, is
+surjective. -/
 theorem decompositionMap_surjective_of_isPGroup
     {Q : Subgroup E} (hQ : IsPGroup p Q) [Q.Normal]
     (hquot : ¬ p ∣ Nat.card (E ⧸ Q)) :
@@ -135,13 +140,13 @@ theorem decompositionMap_surjective_of_isPGroup
           (IsLocalRing.ResidueField O)[E] S))
   exact AddMonoidHom.range_eq_top.mp htop
 
-/-- **Surjectivity of the decomposition map for a `p`-elementary group.** Let `O` be a
-complete discrete valuation ring with fraction field `K` of characteristic zero and
-residue field `k` of characteristic `p`, and let `E` be a finite `p`-elementary group.
-Then the decomposition map `d_E : G₀(K[E]) →+ G₀(k[E])` is surjective: writing `E` as the
-internal direct product of a cyclic group `C` of order prime to `p` and a `p`-group `P`
-centralising `C`, the factor `P` is normal in `E`, and `E ⧸ P` has the order of `C`,
-prime to `p`. -/
+/-- *Surjectivity of the decomposition map for a {lean}`p`-elementary group.* Let {lean}`O` be a
+complete discrete valuation ring with fraction field {lean}`K` of characteristic zero and residue
+field $`k` of characteristic {lean}`p`, and let {lean}`E` be a finite {lean}`p`-elementary group.
+Then the decomposition map $`d_E`, an additive group homomorphism from $`G_0(K[E])` to $`G_0(k[E])`,
+is surjective: writing {lean}`E` as the internal direct product of a cyclic group $`C` of order
+prime to {lean}`p` and a {lean}`p`-group $`P` centralising $`C`, the factor $`P` is normal in
+{lean}`E`, and $`E / P` has the order of $`C`, prime to {lean}`p`. -/
 theorem decompositionMap_surjective_of_isPElementary (hE : IsPElementary p E) :
     Function.Surjective (decompositionMap (O := O) (K := K) (G := E)) := by
   obtain ⟨C, P, -, hCp, hP, hcomm, hcompl⟩ := isPElementary_def.mp hE

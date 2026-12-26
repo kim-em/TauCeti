@@ -18,92 +18,119 @@ import TauCeti.Analysis.Matrix.PrincipalMinorProd
 import TauCeti.MeasureTheory.Integral.Circle.Haar
 import TauCeti.MeasureTheory.Integral.Prod.Basic
 import TauCeti.RepresentationTheory.DiscreteSeries.Unitary.Exp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Circle means and reproducing formulas for holomorphic functions of a weight
 
-Let `n` and `Φ` be finite index types, `ε, ε' : n → ℤˣ` sign vectors, `o : n → ℤ` an injective
-ordering of `n`, and `u : Φ → n → ℤ` a family of weights. Write
-`χ_u(s) = ∏ τ, ∏ i, ((s : ℂ) ^ o i) ^ u τ i` for the torus character attached to `o` and `u` at
-`s : Circle`. This file develops circle-mean identities and reproducing formulas for functions `F`
-on `U(ε)^Φ` that are holomorphic of weight `u` (`TauCeti.DiscreteSeries.IsHolOfWeight`):
+Let $`n` and $`\Phi` be finite index types, $`\varepsilon, \varepsilon' : n \to \mathbb{Z}^x` sign
+vectors, $`o : n \to \mathbb{Z}` an injective ordering of $`n`, and $`u : \Phi \to n \to \mathbb{Z}`
+a family of weights. Write $`\chi_u(s) = \prod_{\tau} \prod_i (s^{o(i)})^{u(\tau, i)}` for the torus
+character attached to $`o` and $`u` at $`s` in {name}`Circle`. This file develops circle-mean
+identities and reproducing formulas for functions $`F` on $`U(\varepsilon)^{\Phi}` that are
+holomorphic of weight $`u` ({name}`TauCeti.DiscreteSeries.IsHolOfWeight`):
 
-* **Local circle mean**: for an `ε'`-block-diagonal tuple `g` admitting local circle factorizations
-  `IsCircleFactorization ε' o (u τ) (g τ) (A τ) (b τ)` (which exist near `1` when each `u τ` is
-  `K`-dominant for `ε'` and `o`, with `A τ` mapping `closedBall 0 1` into any prescribed
-  neighbourhood of `1`, by `TauCeti.DiscreteSeries.eventually_exists_isCircleFactorization`), if
-  `s ↦ F' (fun τ ↦ A τ s)` and `q` lie in `DiffContOnCl ℂ · (ball 0 1)`, then averaging
-  `F (diag (θ ^ o) * g) * (χ_u(θ)⁻¹ * q θ)` over `UnitAddCircle` with respect to Haar probability
-  measure equals `q 0 * (∏ τ, m_{u τ}(g τ)) * F 1`
-  (`integral_haarAddCircle_eq_mul_prod_principalMinorProd_mul_of_isCircleFactorization`).
-* **Global circle mean**: for arbitrary `ε'`, `K`-dominant weights `u τ`, an `ε'`-block-diagonal
-  tuple `g`, and `q` in `DiffContOnCl ℂ · (ball 0 1)`, averaging
-  `F (diag (θ ^ o) * g) * (χ_u(θ)⁻¹ * q θ)` over `UnitAddCircle` with respect to Haar probability
-  measure equals `q 0 * (∏ τ, m_{u τ}(g τ)) * F 1`
-  (`TauCeti.DiscreteSeries.IsHolOfWeight.integral_haarAddCircle_eq_mul_prod_principalMinorProd_mul`)
+* *Local circle mean*: for an $`\varepsilon'`-block-diagonal tuple $`g` admitting local circle
+  factorizations
+  $`\operatorname{IsCircleFactorization}(\varepsilon', o, u(\tau), g(\tau), A(\tau), b(\tau))`
+  (which exist near $`1` when each $`u \tau` is $`K`-dominant for $`\varepsilon'` and $`o`, with
+  $`A \tau` mapping $`\operatorname{closedBall}(0, 1)` into any prescribed neighbourhood of $`1`, by
+  {name}`TauCeti.DiscreteSeries.eventually_exists_isCircleFactorization`), if
+  $`s \mapsto F'(\tau \mapsto A(\tau)(s))` and $`q` lie in
+  {lean}`(DiffContOnCl ℂ · (Metric.ball (0 : ℂ) 1) : (ℂ → ℂ) → Prop)`, then averaging
+  $`F(\operatorname{diag}(\theta^o) \cdot g) \cdot (\chi_u(\theta)^{-1} \cdot q(\theta))` over
+  {name}`UnitAddCircle` with respect to Haar probability measure equals
+  $`q(0) \cdot \left(\prod_{\tau} m_{u \tau}(g(\tau))\right) \cdot F(1)`
+  ({forward (full := TauCeti.DiscreteSeries.integral_haarAddCircle_eq_mul_prod_principalMinorProd_mul_of_isCircleFactorization)}`integral_haarAddCircle_eq_mul_prod_principalMinorProd_mul_of_isCircleFactorization`).
+* *Global circle mean*: for arbitrary $`\varepsilon'`, $`K`-dominant weights $`u \tau`, an
+  $`\varepsilon'`-block-diagonal tuple $`g`, and $`q` in
+  {lean}`(DiffContOnCl ℂ · (Metric.ball (0 : ℂ) 1) : (ℂ → ℂ) → Prop)`, averaging
+  $`F(\operatorname{diag}(\theta^o) \cdot g) \cdot (\chi_u(\theta)^{-1} \cdot q(\theta))` over
+  {name}`UnitAddCircle` with respect to Haar probability measure equals
+  $`q(0) \cdot \left(\prod_{\tau} m_{u \tau}(g(\tau))\right) \cdot F(1)`
+  ({forward}`TauCeti.DiscreteSeries.IsHolOfWeight.integral_haarAddCircle_eq_mul_prod_principalMinorProd_mul`)
   in the global setting.
-* **Reproducing formula on `K_ε`**: for `F` on `Unit → U(ε)` holomorphic of `K`-dominant weight `w`
-  (with `ε' = ε`), averaging over the circle yields Schur orthogonality on the maximal compact
-  subgroup with respect to its Haar probability measure
-  `TauCeti.haarProb (TauCeti.Fock.maxCompact ε)`:
-  `∫ k : K_ε, F k * conj (m_w k) = kTypeNormSq ε w * F 1`
-  (`TauCeti.DiscreteSeries.IsHolOfWeight.integral_mul_conj_principalMinorProd`), without requiring
-  an external continuity hypothesis on `F`.
-* **Model function circle mean, reproducing formula, and uniqueness**: for positive-first `o` and
-  `K`-dominant `u τ`, averaging `F (diag (θ ^ o) * h) * χ_u(θ)⁻¹` over `UnitAddCircle` with respect
-  to Haar probability measure yields `holMinorsPi ε u h * F 1`
-  (`TauCeti.DiscreteSeries.IsHolOfWeight.integral_haarAddCircle_eq_holMinorsPi_mul`). For any
-  s-finite left-invariant measure `μ` on `U(ε)^Φ` such that `F * conj (holMinorsPi ε u)` is
-  `μ`-integrable, this gives the reproducing formula `∫ F * conj m = (∫ ‖m‖²) * F 1`
-  (`TauCeti.DiscreteSeries.IsHolOfWeight.integral_mul_conj_holMinorsPi`). Finally, left
-  diagonal-torus equivariance implies `F h = holMinorsPi ε u h * F 1`
-  (`TauCeti.DiscreteSeries.IsHolOfWeight.eq_holMinorsPi_mul_of_diagTorus_mul`), yielding uniqueness
-  under Hermitian symmetry `F g⁻¹ = conj (F g)`
-  (`TauCeti.DiscreteSeries.IsHolOfWeight.eq_holMinorsPi_mul`).
+* *Reproducing formula on $`K_{\varepsilon}`*: for $`F` on $`\operatorname{Unit} \to U(\varepsilon)`
+  holomorphic of $`K`-dominant weight $`w` (with $`\varepsilon' = \varepsilon`), averaging over the
+  circle yields Schur orthogonality on the maximal compact subgroup with respect to its Haar
+  probability measure $`\operatorname{haarProb}(\operatorname{maxCompact}(\varepsilon))`:
+  $`\int_{k \in K_\varepsilon} F(k) \cdot \operatorname{conj}(m_w(k)) = \operatorname{kTypeNormSq}(\varepsilon, w) \cdot F(1)`
+  ({forward}`TauCeti.DiscreteSeries.IsHolOfWeight.integral_mul_conj_principalMinorProd`), without
+  requiring an external continuity hypothesis on $`F`.
+* *Model function circle mean, reproducing formula, and uniqueness*: for positive-first $`o` and
+  $`K`-dominant $`u \tau`, averaging
+  $`F(\operatorname{diag}(\theta^o) \cdot h) \cdot \chi_u(\theta)^{-1}` over {name}`UnitAddCircle`
+  with respect to Haar probability measure yields
+  $`\operatorname{holMinorsPi}(\varepsilon, u, h) \cdot F(1)`
+  ({forward}`TauCeti.DiscreteSeries.IsHolOfWeight.integral_haarAddCircle_eq_holMinorsPi_mul`). For
+  any s-finite left-invariant measure $`\mu` on $`U(\varepsilon)^{\Phi}` such that
+  $`F \cdot \operatorname{conj}(\operatorname{holMinorsPi}(\varepsilon, u))` is $`\mu`-integrable,
+  this gives the reproducing formula
+  $`\int F \cdot \operatorname{conj}(m) = \left(\int \|m\|^2\right) \cdot F(1)`
+  ({forward}`TauCeti.DiscreteSeries.IsHolOfWeight.integral_mul_conj_holMinorsPi`). Finally, left
+  diagonal-torus equivariance implies
+  $`F(h) = \operatorname{holMinorsPi}(\varepsilon, u, h) \cdot F(1)`
+  ({forward}`TauCeti.DiscreteSeries.IsHolOfWeight.eq_holMinorsPi_mul_of_diagTorus_mul`), yielding
+  uniqueness under Hermitian symmetry $`F(g^{-1}) = \operatorname{conj}(F(g))`
+  ({forward}`TauCeti.DiscreteSeries.IsHolOfWeight.eq_holMinorsPi_mul`).
 
 ## Main results
 
-All declarations below live in the `TauCeti.DiscreteSeries` namespace.
+All declarations below live in the TauCeti.DiscreteSeries namespace.
 
-* `integral_haarAddCircle_eq_mul_prod_principalMinorProd_mul_of_isCircleFactorization`:
+* {forward (full := TauCeti.DiscreteSeries.integral_haarAddCircle_eq_mul_prod_principalMinorProd_mul_of_isCircleFactorization)}`integral_haarAddCircle_eq_mul_prod_principalMinorProd_mul_of_isCircleFactorization`:
   weighted circle mean along a local circle factorization.
-* `TauCeti.DiscreteSeries.IsHolOfWeight.integral_haarAddCircle_eq_mul_prod_principalMinorProd_mul`:
-  global weighted circle mean for arbitrary `ε' : n → ℤˣ`.
-* `TauCeti.DiscreteSeries.IsHolOfWeight.integral_mul_conj_principalMinorProd`: reproducing formula
-  on `TauCeti.Fock.maxCompact ε` for Haar probability measure.
-* `TauCeti.DiscreteSeries.IsHolOfWeight.integral_haarAddCircle_eq_holMinorsPi_mul`,
-  `TauCeti.DiscreteSeries.IsHolOfWeight.integral_mul_conj_holMinorsPi`,
-  `TauCeti.DiscreteSeries.IsHolOfWeight.eq_holMinorsPi_mul_of_diagTorus_mul`,
-  `TauCeti.DiscreteSeries.IsHolOfWeight.eq_holMinorsPi_mul`: model-function circle mean,
+* {forward}`TauCeti.DiscreteSeries.IsHolOfWeight.integral_haarAddCircle_eq_mul_prod_principalMinorProd_mul`:
+  global weighted circle mean for arbitrary $`\varepsilon' : n \to \mathbb{Z}^x`.
+* {forward}`TauCeti.DiscreteSeries.IsHolOfWeight.integral_mul_conj_principalMinorProd`: reproducing
+  formula on $`\operatorname{maxCompact}(\varepsilon)` for Haar probability measure.
+* {forward}`TauCeti.DiscreteSeries.IsHolOfWeight.integral_haarAddCircle_eq_holMinorsPi_mul`,
+  {forward}`TauCeti.DiscreteSeries.IsHolOfWeight.integral_mul_conj_holMinorsPi`,
+  {forward}`TauCeti.DiscreteSeries.IsHolOfWeight.eq_holMinorsPi_mul_of_diagTorus_mul`,
+  {forward}`TauCeti.DiscreteSeries.IsHolOfWeight.eq_holMinorsPi_mul`: model-function circle mean,
   reproducing formula, and uniqueness from left-torus equivariance or Hermitian symmetry.
 
 ## Provenance
 
-Adapted from `New.circle_mean_of_isCircleFactorization`,
-`New.IsHolOfWeight.circle_mean_weightMinors`, `New.integral_eq_of_circle_mean` (generalized to
-arbitrary probability measures in `MeasureTheory.integral_eq_of_probability_mean`), and
-`New.IsHolOfWeight.integral_mul_conj_weightMinors` in
-`src/Lib/DiscreteSeries/Holomorphic/HighestVectorExtension.lean`, together with
-`New.IsHolOfWeight.circle_mean_holMinorsPi`, `New.IsHolOfWeight.integral_mul_conj_holMinorsPi`,
-and `New.IsHolOfWeight.eq_holMinorsPi_mul` in
-`src/Lib/DiscreteSeries/Holomorphic/ModelFunction.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-with five generalizations: `integral_haarAddCircle_eq_mul_prod_principalMinorProd_mul` drops
-`ε' = 1 ∨ ε' = ε` via `TauCeti.DiscreteSeries.exists_analytic_path` and relaxes `q` to
-`DiffContOnCl ℂ q (ball 0 1)`;
-`integral_haarAddCircle_eq_mul_prod_principalMinorProd_mul_of_isCircleFactorization` takes
-`DiffContOnCl` along the curve; `integral_mul_conj_principalMinorProd` drops external `Continuous F`
-and `HCParam`;
-`integral_mul_conj_holMinorsPi` holds for any s-finite left-invariant measure `μ` with
-`F * conj (holMinorsPi ε u)` `μ`-integrable; and uniqueness is factored through left-torus
-equivariance (`eq_holMinorsPi_mul_of_diagTorus_mul`).
+Adapted from the source's circle-mean lemma for circle factorizations, the source's circle-mean
+lemma for weight minors, [New.integral\_eq\_of\_circle\_mean][MeanValueAndTaylor-42]
+(generalized to arbitrary probability measures in
+{name}`MeasureTheory.integral_eq_of_probability_mean`), and the source's reproducing formula for
+weight minors in
+[src/Lib/DiscreteSeries/Holomorphic/HighestVectorExtension.lean][HighestVectorExtension], together
+with the source's circle-mean lemma for holMinorsPi, the source's version of
+{forward}`TauCeti.DiscreteSeries.IsHolOfWeight.integral_mul_conj_holMinorsPi`, and the source's
+version of {forward}`TauCeti.DiscreteSeries.IsHolOfWeight.eq_holMinorsPi_mul` in
+[src/Lib/DiscreteSeries/Holomorphic/ModelFunction.lean][ModelFunction] of grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC), with five generalizations:
+{forward (full := TauCeti.DiscreteSeries.IsHolOfWeight.integral_haarAddCircle_eq_mul_prod_principalMinorProd_mul)}`integral_haarAddCircle_eq_mul_prod_principalMinorProd_mul`
+drops $`\varepsilon' = 1 \lor \varepsilon' = \varepsilon` via
+{name}`TauCeti.DiscreteSeries.exists_analytic_path` and relaxes $`q` to
+{forward_lean (ns := TauCeti.DiscreteSeries)}`DiffContOnCl ℂ (q : ℂ → ℂ) (Metric.ball 0 1)`;
+{forward (full := TauCeti.DiscreteSeries.integral_haarAddCircle_eq_mul_prod_principalMinorProd_mul_of_isCircleFactorization)}`integral_haarAddCircle_eq_mul_prod_principalMinorProd_mul_of_isCircleFactorization`
+takes {name}`DiffContOnCl` along the curve;
+{forward (full := TauCeti.DiscreteSeries.IsHolOfWeight.integral_mul_conj_principalMinorProd)}`integral_mul_conj_principalMinorProd`
+drops external {name}`Continuous` hypothesis on $`F` and the source's HCParam hypothesis;
+{forward (full := TauCeti.DiscreteSeries.IsHolOfWeight.integral_mul_conj_holMinorsPi)}`integral_mul_conj_holMinorsPi`
+holds for any s-finite left-invariant measure $`\mu` with
+$`F \cdot \operatorname{conj}(\operatorname{holMinorsPi}(\varepsilon, u))` $`\mu`-integrable; and
+uniqueness is factored through left-torus equivariance
+({forward (full := TauCeti.DiscreteSeries.IsHolOfWeight.eq_holMinorsPi_mul_of_diagTorus_mul)}`eq_holMinorsPi_mul_of_diagTorus_mul`).
 
 ## References
 
-* Harish-Chandra, *Representations of semisimple Lie groups IV–VI*, Amer. J. Math. 77 (1955),
+* Harish-Chandra, _Representations of semisimple Lie groups IV–VI_, Amer. J. Math. 77 (1955),
   78 (1956).
-* A. Knapp, *Representation theory of semisimple groups*, Princeton Univ. Press (1986), Ch. VI.
-* A. Korányi, *A simplified approach to the holomorphic discrete series*, §4, arXiv:2312.16350.
+* A. Knapp, _Representation theory of semisimple groups_, Princeton Univ. Press (1986), Ch. VI.
+* A. Korányi, _A simplified approach to the holomorphic discrete series_, §4, arXiv:2312.16350.
+
+[HighestVectorExtension]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Holomorphic/HighestVectorExtension.lean
+[ModelFunction]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Holomorphic/ModelFunction.lean
+[MeanValueAndTaylor-42]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Analysis/MeanValueAndTaylor.lean#L42
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -120,15 +147,17 @@ variable {n Φ : Type*} [Fintype n] [DecidableEq n] [Fintype Φ]
 section CircleChar
 
 omit [DecidableEq n] in
-/-- The torus character `∏ τ, ∏ i, ((s : ℂ) ^ o i) ^ u τ i` is nonzero for `s : Circle`. -/
+/-- The torus character {lean}`∏ τ, ∏ i, ((s : ℂ) ^ o i) ^ u τ i` is nonzero for {lean}`s : Circle`.
+-/
 private theorem torusChar_ne_zero (s : Circle) (o : n → ℤ) (u : Φ → n → ℤ) :
     (∏ τ : Φ, ∏ i : n, ((s : ℂ) ^ o i) ^ u τ i) ≠ 0 := by
   simpa only [Circle.coe_prod, Circle.coe_zpow] using
     Circle.coe_ne_zero (∏ τ : Φ, ∏ i : n, (s ^ o i) ^ u τ i)
 
 omit [Fintype Φ] in
-/-- Left multiplication of a matrix `M` by the circle diagonal matrix `diag (t i)` multiplies
-`M.principalMinorProd w` by `∏ i, (t i : ℂ) ^ w i`. -/
+/-- Left multiplication of a matrix {lean}`M` by the circle diagonal matrix
+$`\operatorname{diag}(t(i))` multiplies {lean}`M.principalMinorProd w` by
+{lean}`∏ i, (t i : ℂ) ^ w i`. -/
 private theorem principalMinorProd_diagonal_circle_mul (t : n → Circle) (w : n → ℤ)
     (M : Matrix n n ℂ) :
     (Matrix.diagonal (fun i : n ↦ (t i : ℂ)) * M).principalMinorProd w =
@@ -137,8 +166,9 @@ private theorem principalMinorProd_diagonal_circle_mul (t : n → Circle) (w : n
     Matrix.principalMinorProd_diagonal fun i ↦ Circle.coe_ne_zero (t i)]
 
 omit [Fintype Φ] in
-/-- The one-parameter circle subgroup `θ ↦ diagTorus ε (fun i ↦ θ.toCircle ^ o i)` is continuous
-into `U(ε)`. -/
+/-- The one-parameter circle subgroup
+{lean}`fun θ : UnitAddCircle ↦ TauCeti.Fock.diagTorus ε (fun i ↦ θ.toCircle ^ o i)` is continuous
+into $`U(\varepsilon)`. -/
 private theorem continuous_circle_diagTorus (ε : n → ℤˣ) (o : n → ℤ) :
     Continuous fun θ : UnitAddCircle ↦
       TauCeti.Fock.diagTorus ε fun i : n ↦ θ.toCircle ^ o i := by
@@ -148,8 +178,9 @@ end CircleChar
 
 /-! ### Local circle mean along a circle factorization -/
 
-/-- Evaluating a Borel-equivariant extension `F'` along a circle factorization `A` at `s : Circle`
-recovers `F (diag (s ^ o) * g)` up to the diagonal characters of `b` and `diag (s ^ o)`. -/
+/-- Evaluating a Borel-equivariant extension {lean}`F'` along a circle factorization {lean}`A` at
+{lean}`s : Circle` recovers $`F(\operatorname{diag}(s^o) \cdot g)` up to the diagonal characters of
+{lean}`b` and $`\operatorname{diag}(s^o)`. -/
 private theorem apply_isCircleFactorization_on_circle {ε ε' : n → ℤˣ} {o : n → ℤ}
     {u : Φ → n → ℤ} {F : (Φ → TauCeti.Fock.unitaryGroup ε) → ℂ} {F' : (Φ → Matrix n n ℂ) → ℂ}
     (ho : Function.Injective o)
@@ -211,12 +242,15 @@ private theorem apply_isCircleFactorization_on_circle {ε ε' : n → ℤˣ} {o 
   have heval := hF' dg (fun τ ↦ (db τ)⁻¹) fun τ ↦ ⟨hdg_mem τ, hdb_inv_mem τ⟩
   simpa only [hA_eq, hchar, Finset.prod_mul_distrib, Finset.prod_inv_distrib, dg, d] using heval
 
-/-- **Circle mean at a point admitting a circle factorization.** Let `o` be injective, `g τ` be
-`ε'`-block-diagonal with circle factorization `(A τ, b τ)`, and `F'` satisfy the weight-`u`
-transformation law on `ε'`-block-diagonal products `h * b`. If both `s ↦ F' (fun τ ↦ A τ s)` and
-`q` belong to `DiffContOnCl ℂ · (ball 0 1)`, then the Haar-probability average over `UnitAddCircle`
-of `F (diag (θ ^ o) * g) * (χ_u(θ)⁻¹ * q θ)` (with `χ_u(s) = ∏ τ, ∏ i, ((s : ℂ) ^ o i) ^ u τ i`)
-equals `q 0 * (∏ τ, m_{u τ}(g τ)) * F 1`. -/
+/-- *Circle mean at a point admitting a circle factorization.* Let {lean}`o` be injective, $`g \tau`
+be {lean}`ε'`-block-diagonal with circle factorization $`(A \tau, b \tau)`, and {lean}`F'` satisfy
+the weight-{lean}`u` transformation law on {lean}`ε'`-block-diagonal products $`h \cdot b`. If both
+$`s \mapsto F'(\tau \mapsto A(\tau)(s))` and {lean}`q` belong to
+{lean}`(DiffContOnCl ℂ · (Metric.ball (0 : ℂ) 1) : (ℂ → ℂ) → Prop)`, then the Haar-probability
+average over {name}`UnitAddCircle` of
+$`F(\operatorname{diag}(\theta^o) \cdot g) \cdot (\chi_u(\theta)^{-1} \cdot q(\theta))` (with
+$`\chi_u(s) = \prod_{\tau} \prod_i (s^{o(i)})^{u(\tau, i)}`) equals
+$`q(0) \cdot \left(\prod_{\tau} m_{u \tau}(g(\tau))\right) \cdot F(1)`. -/
 theorem integral_haarAddCircle_eq_mul_prod_principalMinorProd_mul_of_isCircleFactorization
     {ε ε' : n → ℤˣ} {o : n → ℤ} {u : Φ → n → ℤ}
     {F : (Φ → TauCeti.Fock.unitaryGroup ε) → ℂ} {F' : (Φ → Matrix n n ℂ) → ℂ}
@@ -285,8 +319,9 @@ theorem integral_haarAddCircle_eq_mul_prod_principalMinorProd_mul_of_isCircleFac
 /-! ### Global circle mean along analytic paths -/
 
 omit [DecidableEq n] in
-/-- The circle weight `θ ↦ χ_u(θ)⁻¹ * q θ` is continuous on `UnitAddCircle` whenever `q` is
-continuous on `closedBall 0 1` (in particular, `DiffContOnCl ℂ q (ball 0 1)`). -/
+/-- The circle weight $`\theta \mapsto \chi_u(\theta)^{-1} \cdot q(\theta)` is continuous on
+{name}`UnitAddCircle` whenever {lean}`q` is continuous on {lean}`closedBall 0 1` (in particular,
+{lean}`DiffContOnCl ℂ q (ball 0 1)`). -/
 private theorem continuous_circle_weight {o : n → ℤ} {u : Φ → n → ℤ} {q : ℂ → ℂ}
     (hq : DiffContOnCl ℂ q (ball 0 1)) :
     Continuous fun θ : UnitAddCircle ↦
@@ -304,8 +339,8 @@ private theorem continuous_circle_weight {o : n → ℤ} {u : Φ → n → ℤ} 
       fun θ ↦ by rw [closure_ball (0 : ℂ) one_ne_zero, mem_closedBall_zero_iff, Circle.norm_coe]
   exact hinv.mul hq_cont
 
-/-- Along real-analytic matrix paths `c τ`, the weighted circle mean of `F'` is real-analytic on
-`ℝ`. -/
+/-- Along real-analytic matrix paths $`c \tau`, the weighted circle mean of {lean}`F'` is
+real-analytic on $`\mathbb{R}`. -/
 private theorem analyticOnNhd_circle_mean_along_path {o : n → ℤ} {u : Φ → n → ℤ} {q : ℂ → ℂ}
     (hq : DiffContOnCl ℂ q (ball 0 1)) {F' : (Φ → Matrix n n ℂ) → ℂ}
     {c : Φ → ℝ → n → n → ℂ} (hc : ∀ τ i j t, AnalyticAt ℝ (fun s ↦ c τ s i j) t)
@@ -351,8 +386,8 @@ private theorem analyticOnNhd_circle_mean_along_path {o : n → ℤ} {u : Φ →
   exact integral_congr_ae (ae_of_all _ fun θ ↦ by
     simp only [smul_eq_mul, mul_comm (g θ), φ, g, Pi.mul_def])
 
-/-- Extract entrywise real-analyticity from a path in `U(ε)` constructed by
-`TauCeti.DiscreteSeries.exists_analytic_path`. -/
+/-- Extract entrywise real-analyticity from a path in $`U(\varepsilon)` constructed by
+{name}`TauCeti.DiscreteSeries.exists_analytic_path`. -/
 private theorem exists_entrywise_analytic_path {ε ε' : n → ℤˣ} (g : TauCeti.Fock.unitaryGroup ε)
     (hg : ((g : GL n ℂ) : Matrix n n ℂ) ∈ TauCeti.Fock.blockDiagonalSubalgebra ε') :
     ∃ c : ℝ → TauCeti.Fock.unitaryGroup ε,
@@ -366,7 +401,7 @@ private theorem exists_entrywise_analytic_path {ε ε' : n → ℤˣ} (g : TauCe
   exact ((Matrix.entryLinearMap (R := ℝ) (α := ℂ) i j).toContinuousLinearMap.analyticAt _).comp
     (hcan t)
 
-/-- Along an entrywise real-analytic path in `U(ε)`, the product of principal minors is
+/-- Along an entrywise real-analytic path in $`U(\varepsilon)`, the product of principal minors is
 real-analytic. -/
 private theorem analyticAt_principalMinorProd_along_path {ε : n → ℤˣ}
     {c : ℝ → TauCeti.Fock.unitaryGroup ε}
@@ -383,8 +418,8 @@ private theorem analyticAt_principalMinorProd_along_path {ε : n → ℤˣ}
   exact han.restrictScalars.comp (f := fun s i j ↦ ((c s : GL n ℂ) : Matrix n n ℂ) i j)
     (AnalyticAt.pi fun i ↦ AnalyticAt.pi fun j ↦ hc i j t)
 
-/-- Near `t = 0`, the circle mean identity holds along entrywise real-analytic paths starting at
-`1`, by local circle factorizations (`eventually_exists_isCircleFactorization`). -/
+/-- Near $`t = 0`, the circle mean identity holds along entrywise real-analytic paths starting at
+$`1`, by local circle factorizations ({name}`eventually_exists_isCircleFactorization`). -/
 private theorem eventually_circle_mean_along_path {ε ε' : n → ℤˣ} {o : n → ℤ} {u : Φ → n → ℤ}
     {F : (Φ → TauCeti.Fock.unitaryGroup ε) → ℂ} {F' : (Φ → Matrix n n ℂ) → ℂ}
     (ho : Function.Injective o)
@@ -437,11 +472,14 @@ private theorem eventually_circle_mean_along_path {ε ε' : n → ℤˣ} {o : n 
     (fun h b hmem ↦ (hF' h b hmem).2) (fun τ ↦ hcmem τ t) hfac
     (hA_an.differentiableOn.diffContOnCl_ball subset_rfl) hq
 
-/-- **Circle mean of a holomorphic function of weight `u`.** Let `o` be injective, `ε'` an
-arbitrary sign vector, `u τ` `K`-dominant for `ε'` and `o`, `F` holomorphic of weight `u` (variant
-with `ε'`), `g τ` `ε'`-block-diagonal, and `q` in `DiffContOnCl ℂ q (ball 0 1)`. Writing
-`χ_u(s) = ∏ τ, ∏ i, ((s : ℂ) ^ o i) ^ u τ i`, the Haar-probability average over `UnitAddCircle` of
-`F (diag (θ ^ o) * g) * (χ_u(θ)⁻¹ * q θ)` equals `q 0 * (∏ τ, m_{u τ}(g τ)) * F 1`. -/
+/-- *Circle mean of a holomorphic function of weight {lean}`u`.* Let {lean}`o` be injective,
+{lean}`ε'` an arbitrary sign vector, $`u \tau` $`K`-dominant for {lean}`ε'` and {lean}`o`, {lean}`F`
+holomorphic of weight {lean}`u` (variant with {lean}`ε'`), $`g \tau` {lean}`ε'`-block-diagonal, and
+{lean}`q` in {lean}`DiffContOnCl ℂ q (ball 0 1)`. Writing
+$`\chi_u(s) = \prod_{\tau} \prod_i (s^{o(i)})^{u(\tau, i)}`, the Haar-probability average over
+{name}`UnitAddCircle` of
+$`F(\operatorname{diag}(\theta^o) \cdot g) \cdot (\chi_u(\theta)^{-1} \cdot q(\theta))` equals
+$`q(0) \cdot \left(\prod_{\tau} m_{u \tau}(g(\tau))\right) \cdot F(1)`. -/
 theorem IsHolOfWeight.integral_haarAddCircle_eq_mul_prod_principalMinorProd_mul {ε ε' : n → ℤˣ}
     {o : n → ℤ} {u : Φ → n → ℤ} {F : (Φ → TauCeti.Fock.unitaryGroup ε) → ℂ}
     (ho : Function.Injective o) (hF : IsHolOfWeight ε o u F ε')
@@ -487,11 +525,12 @@ theorem IsHolOfWeight.integral_haarAddCircle_eq_mul_prod_principalMinorProd_mul 
   filter_upwards [eventually_circle_mean_along_path ho hF' hu hc0 hcan hcmem hq] with t ht
   simpa only [lhs, rhs, (hon _ _).2] using ht
 
-/-! ### Reproducing formula on `K_ε` -/
+/-! ### Reproducing formula on $`K_{\varepsilon}` -/
 
 omit [Fintype Φ] in
-/-- Left multiplication by `diagTorusK ε (θ ^ o)` averages `F k * conj (m_w k)` to
-`conj (m_w k) * m_w k * F 1`. -/
+/-- Left multiplication by $`\operatorname{diagTorusK}(\varepsilon, \theta^o)` averages
+$`F(k) \cdot \operatorname{conj}(m_w(k))` to $`\operatorname{conj}(m_w(k)) \cdot m_w(k) \cdot F(1)`.
+-/
 private theorem circle_mean_mul_conj_principalMinorProd {ε : n → ℤˣ} {o : n → ℤ} {w : n → ℤ}
     {F : (Unit → TauCeti.Fock.unitaryGroup ε) → ℂ} (ho : Function.Injective o)
     (hw : TauCeti.IsKDominant ε o w) (hF : IsHolOfWeight ε o (fun _ : Unit ↦ w) F ε)
@@ -543,11 +582,13 @@ private theorem circle_mean_mul_conj_principalMinorProd {ε : n → ℤˣ} {o : 
   refine (integral_congr_ae (ae_of_all _ fun θ ↦ ?_)).trans hmean
   exact congrArg₂ (· * ·) (congrArg F (hcoe θ)) (hconj θ)
 
-/-- **Reproducing formula on `K_ε` (Schur orthogonality).** Let `o` be injective, `w : n → ℤ` be
-`K`-dominant for `ε` and `o`, and `F` on `Unit → U(ε)` be holomorphic of weight `w` with block
-restriction `ε`. Then the integral of `F k * conj (m_w k)` over the maximal compact subgroup
-`K_ε = TauCeti.Fock.maxCompact ε` with respect to its Haar probability measure
-`TauCeti.haarProb (TauCeti.Fock.maxCompact ε)` equals `TauCeti.Fock.kTypeNormSq ε w * F 1`. -/
+/-- *Reproducing formula on $`K_{\varepsilon}` (Schur orthogonality).* Let {lean}`o` be injective,
+$`w : n \to \mathbb{Z}` be $`K`-dominant for {lean}`ε` and {lean}`o`, and {lean}`F` on
+$`\operatorname{Unit} \to U(\varepsilon)` be holomorphic of weight {lean}`w` with block restriction
+{lean}`ε`. Then the integral of $`F(k) \cdot \operatorname{conj}(m_w(k))` over the maximal compact
+subgroup $`K_\varepsilon` = {lean}`TauCeti.Fock.maxCompact ε` with respect to its Haar probability
+measure {lean}`TauCeti.haarProb (TauCeti.Fock.maxCompact ε)` equals
+{lean}`TauCeti.Fock.kTypeNormSq ε w * F 1`. -/
 theorem IsHolOfWeight.integral_mul_conj_principalMinorProd {ε : n → ℤˣ} {o : n → ℤ}
     {w : n → ℤ} {F : (Unit → TauCeti.Fock.unitaryGroup ε) → ℂ} (ho : Function.Injective o)
     (hw : TauCeti.IsKDominant ε o w) (hF : IsHolOfWeight ε o (fun _ : Unit ↦ w) F ε) :
@@ -587,8 +628,9 @@ theorem IsHolOfWeight.integral_mul_conj_principalMinorProd {ε : n → ℤˣ} {o
 
 /-! ### Model function circle mean, reproducing formula, and uniqueness -/
 
-/-- Left translation by `diag (θ ^ o)` multiplies `∏ τ, m_{v τ}(h τ)` by the character of `v`,
-cancelling against `(χ (u + v) θ)⁻¹`. -/
+/-- Left translation by $`\operatorname{diag}(\theta^o)` multiplies
+$`\prod_{\tau} m_{v \tau}(h(\tau))` by the character of {lean}`v`, cancelling against
+$`(\chi (u + v) \theta)^{-1}`. -/
 private theorem circle_shift_cancel {ε : n → ℤˣ} {o : n → ℤ} (u v : Φ → n → ℤ)
     (h : Φ → TauCeti.Fock.unitaryGroup ε) (θ : UnitAddCircle) :
     (∏ τ : Φ, ((((fun _ : Φ ↦ TauCeti.Fock.diagTorus ε fun i : n ↦ θ.toCircle ^ o i) * h) τ :
@@ -631,10 +673,12 @@ private theorem circle_shift_cancel {ε : n → ℤˣ} {o : n → ℤ} (u v : Φ
           ∏ τ : Φ, ((h τ : GL n ℂ) : Matrix n n ℂ).principalMinorProd (v τ) := by
         rw [mul_inv_cancel₀ hne, one_mul]
 
-/-- **Circle mean for the model function `holMinorsPi`.** Let `o` be positive-first for `ε`, let
-each `u τ` be `K`-dominant for `ε` and `o`, and let `F` be holomorphic of weight `u`. Writing
-`χ_u(s) = ∏ τ, ∏ i, ((s : ℂ) ^ o i) ^ u τ i`, the Haar-probability average over `UnitAddCircle` of
-`F (diag (θ ^ o) * h) * χ_u(θ)⁻¹` equals `holMinorsPi ε u h * F 1`. -/
+/-- *Circle mean for the model function {name}`holMinorsPi`.* Let {lean}`o` be positive-first for
+{lean}`ε`, let each $`u \tau` be $`K`-dominant for {lean}`ε` and {lean}`o`, and let {lean}`F` be
+holomorphic of weight {lean}`u`. Writing
+$`\chi_u(s) = \prod_{\tau} \prod_i (s^{o(i)})^{u(\tau, i)}`, the Haar-probability average over
+{name}`UnitAddCircle` of $`F(\operatorname{diag}(\theta^o) \cdot h) \cdot \chi_u(\theta)^{-1}`
+equals {lean}`holMinorsPi ε u h * F 1`. -/
 theorem IsHolOfWeight.integral_haarAddCircle_eq_holMinorsPi_mul {ε : n → ℤˣ} {o : n → ℤ}
     {u : Φ → n → ℤ} {F : (Φ → TauCeti.Fock.unitaryGroup ε) → ℂ} (ho : IsPosFirstOrder ε o)
     (hu : ∀ τ : Φ, TauCeti.IsKDominant ε o (u τ)) (hF : IsHolOfWeight ε o u F)
@@ -685,10 +729,11 @@ theorem IsHolOfWeight.integral_haarAddCircle_eq_holMinorsPi_mul {ε : n → ℤ�
   dsimp only [D, r]
   rw [mul_assoc (F _), mul_assoc (F _), ← circle_shift_cancel u c h θ]
 
-/-- **Reproducing formula for `holMinorsPi`.** Let `o` be positive-first for `ε`, `u τ` be
-`K`-dominant for `ε` and `o`, `F` be holomorphic of weight `u`, and `μ` be any s-finite
-left-invariant measure on `U(ε)^Φ`. If `F * conj (holMinorsPi ε u)` is `μ`-integrable, then its
-integral equals `(∫ h, ‖holMinorsPi ε u h‖ ^ 2 ∂μ) * F 1`. -/
+/-- *Reproducing formula for {name}`holMinorsPi`.* Let {lean}`o` be positive-first for {lean}`ε`,
+$`u \tau` be $`K`-dominant for {lean}`ε` and {lean}`o`, {lean}`F` be holomorphic of weight
+{lean}`u`, and {lean}`μ` be any s-finite left-invariant measure on $`U(\varepsilon)^{\Phi}`. If
+{lean}`F * conj (holMinorsPi ε u)` is {lean}`μ`-integrable, then its integral equals
+{lean}`(∫ h, ‖holMinorsPi ε u h‖ ^ 2 ∂μ) * F 1`. -/
 theorem IsHolOfWeight.integral_mul_conj_holMinorsPi {ε : n → ℤˣ} {o : n → ℤ} {u : Φ → n → ℤ}
     {F : (Φ → TauCeti.Fock.unitaryGroup ε) → ℂ}
     [MeasurableSpace (Φ → TauCeti.Fock.unitaryGroup ε)]
@@ -728,10 +773,11 @@ theorem IsHolOfWeight.integral_mul_conj_holMinorsPi {ε : n → ℤˣ} {o : n �
     _ = ((‖holMinorsPi ε u h‖ ^ 2 : ℝ) : ℂ) * F 1 := by
         rw [mul_right_comm, Complex.mul_conj', Complex.ofReal_pow]
 
-/-- **Uniqueness under left diagonal-torus equivariance.** If `o` is positive-first for `ε`, each
-`u τ` is `K`-dominant for `ε` and `o`, `F` is holomorphic of weight `u`, and left multiplication of
-`h` by `diagTorus ε (t τ)` multiplies `F h` by `∏ τ, ∏ i, (t τ i : ℂ) ^ u τ i`, then
-`F h = holMinorsPi ε u h * F 1`. -/
+/-- *Uniqueness under left diagonal-torus equivariance.* If {lean}`o` is positive-first for
+{lean}`ε`, each $`u \tau` is $`K`-dominant for {lean}`ε` and {lean}`o`, {lean}`F` is holomorphic of
+weight {lean}`u`, and left multiplication of {lean}`h` by
+$`\operatorname{diagTorus}(\varepsilon, t(\tau))` multiplies {lean}`F h` by
+$`\prod_{\tau} \prod_i t(\tau, i)^{u(\tau, i)}`, then {lean}`F h = holMinorsPi ε u h * F 1`. -/
 theorem IsHolOfWeight.eq_holMinorsPi_mul_of_diagTorus_mul {ε : n → ℤˣ} {o : n → ℤ} {u : Φ → n → ℤ}
     {F : (Φ → TauCeti.Fock.unitaryGroup ε) → ℂ} (ho : IsPosFirstOrder ε o)
     (hu : ∀ τ : Φ, TauCeti.IsKDominant ε o (u τ)) (hF : IsHolOfWeight ε o u F)
@@ -754,9 +800,10 @@ theorem IsHolOfWeight.eq_holMinorsPi_mul_of_diagTorus_mul {ε : n → ℤˣ} {o 
         simp only [hconst]
     _ = holMinorsPi ε u h * F 1 := hF.integral_haarAddCircle_eq_holMinorsPi_mul ho hu h
 
-/-- **Uniqueness under Hermitian symmetry.** If `o` is positive-first for `ε`, each `u τ` is
-`K`-dominant for `ε` and `o`, `F` is holomorphic of weight `u`, and `F g⁻¹ = conj (F g)` for all
-`g ∈ U(ε)^Φ`, then `F h = holMinorsPi ε u h * F 1`. -/
+/-- *Uniqueness under Hermitian symmetry.* If {lean}`o` is positive-first for {lean}`ε`, each
+$`u \tau` is $`K`-dominant for {lean}`ε` and {lean}`o`, {lean}`F` is holomorphic of weight
+{lean}`u`, and $`F(g^{-1}) = \operatorname{conj}(F(g))` for all $`g \in U(\varepsilon)^{\Phi}`, then
+{lean}`F h = holMinorsPi ε u h * F 1`. -/
 theorem IsHolOfWeight.eq_holMinorsPi_mul {ε : n → ℤˣ} {o : n → ℤ} {u : Φ → n → ℤ}
     {F : (Φ → TauCeti.Fock.unitaryGroup ε) → ℂ} (ho : IsPosFirstOrder ε o)
     (hu : ∀ τ : Φ, TauCeti.IsKDominant ε o (u τ)) (hF : IsHolOfWeight ε o u F)

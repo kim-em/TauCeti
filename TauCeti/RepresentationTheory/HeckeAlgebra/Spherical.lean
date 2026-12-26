@@ -13,19 +13,23 @@ import TauCeti.Algebra.Module.NatInt
 import TauCeti.GroupTheory.GroupAction.ConjAct
 import TauCeti.RepresentationTheory.RelativeNorm
 
+set_option doc.verso true
+
 /-!
 # Spherical group-algebra lifts of translates
 
-A translate by `g` need not preserve the vectors fixed by a subgroup `K`. If the index of
-`K ∩ gKg⁻¹` in `K` is invertible, averaging the translate over this quotient gives an element of
-the group algebra supported on `KgK`. The same element works for every representation: it sends
-`K`-fixed vectors into `K`-fixed vectors and agrees with the original translate when tested by a
-`K`-invariant linear map. In particular, in a unitary representation it gives the matrix
-coefficients of the translate between `K`-fixed vectors, by testing against the inner product with
-a fixed vector. Over `ℂ`, the index is invertible when `K` is compact open in a topological group.
+A translate by $`g` need not preserve the vectors fixed by a subgroup $`K`. If the index of
+$`K \cap g K g^{-1}` in $`K` is invertible, averaging the translate over this quotient gives an
+element of the group algebra supported on $`KgK`. The same element works for every representation:
+it sends $`K`-fixed vectors into $`K`-fixed vectors and agrees with the original translate when
+tested by a $`K`-invariant linear map. In particular, in a unitary representation it gives the
+matrix coefficients of the translate between $`K`-fixed vectors, by testing against the inner
+product with a fixed vector. Over $`\mathbb{C}`, the index is invertible when $`K` is compact open
+in a topological group.
 
-The averaging argument follows `New.Data.exists_heckeAlgebra_inner_eq_inner_translate` in
-`grh/src/New/Spanning/Multiplicities/EqualMultiplicities.lean` of lsernau/grh-lean (`72fead1`).
+The averaging argument follows the source's lemma on Hecke-algebra inner products of translates in
+[grh/src/New/Spanning/Multiplicities/EqualMultiplicities.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Spanning/Multiplicities/EqualMultiplicities.lean)
+of lsernau/grh-lean (commit 72fead1).
 -/
 
 public section
@@ -37,10 +41,10 @@ universe u v
 
 namespace Subgroup
 
-/-- A single group-algebra element supported on `K g K` realizes the compression of translation
-by `g` in every representation: it preserves `K`-fixed vectors and has the same evaluations as `g`
-on them against every `K`-invariant linear map. The coefficient ring need only invert the relative
-index of `K ∩ gKg⁻¹` in `K`. -/
+/-- A single group-algebra element supported on $`K g K` realizes the compression of translation by
+{lean}`g` in every representation: it preserves {lean}`K`-fixed vectors and has the same evaluations
+as {lean}`g` on them against every {lean}`K`-invariant linear map. The coefficient ring need only
+invert the relative index of $`K \cap g K g^{-1}` in {lean}`K`. -/
 theorem exists_spherical_lift_of_translate {R G : Type*} [CommSemiring R] [Group G]
     (K : Subgroup G) (g : G) (hindex : IsUnit ((ConjAct.toConjAct g • K).relIndex K : R)) :
     ∃ a : MonoidAlgebra R G, (↑a.coeff.support : Set G) ⊆ DoubleCoset.doubleCoset g K K ∧

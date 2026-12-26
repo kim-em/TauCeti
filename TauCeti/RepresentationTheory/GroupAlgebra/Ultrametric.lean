@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.MetricSpace.Ultra.Basic
 import Mathlib.Analysis.Normed.Group.Ultra
 
+set_option doc.verso true
+
 /-!
 # Ultrametric bounds for monoid algebra actions
 

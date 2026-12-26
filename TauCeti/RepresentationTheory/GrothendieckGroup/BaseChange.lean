@@ -10,53 +10,59 @@ public import TauCeti.RepresentationTheory.GrothendieckGroup.FDRep
 -- Non-public: the isomorphism constructor `LinearEquiv.toFDRepIso` is used only inside the
 -- proofs of `TauCeti.baseChangeK0_id`, `baseChangeK0_of_ofMulAction` and `baseChangeK0_comp`.
 import TauCeti.RepresentationTheory.FDRep.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change on the Grothendieck ring of finite-dimensional representations
 
-Let `k` and `k'` be fields with `k'` a `k`-algebra, and let `G` be a monoid. Extending the
-scalars of a finite-dimensional representation, `V ↦ k' ⊗[k] V` with `g` acting by `1 ⊗ V.ρ g`, is
-the functor `TauCeti.baseChangeFDRep : FDRep k G ⥤ FDRep k' G` of
-`TauCeti/RepresentationTheory/BaseChange.lean`. It is additive there, and it is **exact**, because
-`k'` is flat over `k`: a short exact sequence of representations stays short exact after
-tensoring, which is `Module.Flat.lTensor_exact` together with the preservation of injectivity
-and of surjectivity, read through the faithful exact forgetful functor to `k'`-modules.
+Let $`k` and $`k'` be fields with $`k'` a $`k`-algebra, and let $`G` be a monoid. Extending the
+scalars of a finite-dimensional representation, $`V \mapsto k' \otimes_{k} V` with $`g` acting by
+$`1 \otimes \rho_V(g)`, is the functor {name}`TauCeti.baseChangeFDRep`
+(from $`k`- to $`k'`-representations) of
+{module}`TauCeti.RepresentationTheory.BaseChange`. It is additive there, and it is *exact*, because
+$`k'` is flat over $`k`: a short exact sequence of representations stays short exact after
+tensoring, which is {name}`Module.Flat.lTensor_exact` together with the preservation of injectivity
+and of surjectivity, read through the faithful exact forgetful functor to $`k'`-modules.
 
-So base change descends to the exact Grothendieck group, and because it carries the tensor unit
-`k` to `k' ⊗[k] k ≅ k'` and a tensor product to a tensor product
-(`TauCeti.baseChangeFDRepUnitIso` and `TauCeti.baseChangeFDRepTensorIso`), the descended map is a
-homomorphism of rings
+So base change descends to the exact Grothendieck group, and because it carries the tensor unit $`k`
+to $`k' \otimes_{k} k \cong k'` and a tensor product to a tensor product
+({name}`TauCeti.baseChangeFDRepUnitIso` and {name}`TauCeti.baseChangeFDRepTensorIso`), the descended
+map is a homomorphism of rings
 
-```text
+```
 baseChangeK0 k' : G₀(k[G]) →+* G₀(k'[G]),   [V] ↦ [k' ⊗[k] V].
 ```
 
-This is the base-change homomorphism of the Grothendieck rings `R_k(G) → R_{k'}(G)` of Serre,
-Part III. It is the comparison along which an identity in `G₀` proved over one field is
+This is the base-change homomorphism of the Grothendieck rings $`R_k(G) \to R_{k'}(G)` of Serre,
+Part III. It is the comparison along which an identity in $`G_0` proved over one field is
 transported to an extension of that field -- in particular to a splitting field. It is the
-identity for `k' = k`, transitive along a tower, and it takes the class of a permutation
-representation `k[X]` to the class of `k'[X]`.
+identity for $`k' = k`, transitive along a tower, and it takes the class of a permutation
+representation $`k[X]` to the class of $`k'[X]`.
 
 ## Main definitions
 
-* `TauCeti.baseChangeK0`: base change on the exact Grothendieck ring, as a ring homomorphism.
+* {forward}`TauCeti.baseChangeK0`: base change on the exact Grothendieck ring, as a ring
+  homomorphism.
 
 ## Main results
 
-* `TauCeti.shortExact_map_baseChangeFDRep` and `TauCeti.isConflationExact_baseChangeFDRep`:
-  **base change is exact.** They sit here, beside `FDRep.shortExact_map_tensorLeft` in
-  `TauCeti/RepresentationTheory/GrothendieckGroup/FDRep.lean`, because preservation of short exact
-  sequences in `FDRep` is what the exact Grothendieck group asks of a functor.
-* `TauCeti.baseChangeK0_of`: the class of a representation goes to the class of its scalar
+* {forward}`TauCeti.shortExact_map_baseChangeFDRep` and
+  {forward}`TauCeti.isConflationExact_baseChangeFDRep`: *base change is exact.* They sit here,
+  beside {name}`FDRep.shortExact_map_tensorLeft` in
+  {module}`TauCeti.RepresentationTheory.GrothendieckGroup.FDRep`, because preservation of short
+  exact sequences in {name}`FDRep` is what the exact Grothendieck group asks of a functor.
+* {forward}`TauCeti.baseChangeK0_of`: the class of a representation goes to the class of its scalar
   extension.
-* `TauCeti.baseChangeK0_id` and `TauCeti.baseChangeK0_comp`: base change along the identity is
-  the identity, and base change along a tower is the composite.
-* `TauCeti.baseChangeK0_of_ofMulAction`: base change preserves permutation classes.
+* {forward}`TauCeti.baseChangeK0_id` and {forward}`TauCeti.baseChangeK0_comp`: base change along the
+  identity is the identity, and base change along a tower is the composite.
+* {forward}`TauCeti.baseChangeK0_of_ofMulAction`: base change preserves permutation classes.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Springer GTM 42 (1977), Part III,
-  §14.1 and §15.5, for `R_k(G)` and its behaviour under extension of the base field.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Springer GTM 42 (1977), Part III,
+  §14.1 and §15.5, for $`R_k(G)` and its behaviour under extension of the base field.
 -/
 
 public section
@@ -71,31 +77,32 @@ variable {k : Type u} (k' : Type u) [Field k] [Field k'] [Algebra k k'] {G : Typ
 
 section Exact
 
-/-- The forgetful functor from finite-dimensional representations to `K`-modules. -/
+/-- The forgetful functor from finite-dimensional representations to {lean}`K`-modules. -/
 private noncomputable abbrev fdRepForget (K : Type u) [Field K] :
     FDRep K G ⥤ ModuleCat.{u} K :=
   Action.forget (FGModuleCat K) G ⋙ forget₂ (FGModuleCat K) (ModuleCat K)
 
-/-- The two maps of a short complex of representations, base changed and forgotten to `k'`-modules,
-read as `LinearMap.lTensor k'` of the maps forgotten to `k`-modules: this is
-`TauCeti.coe_baseChangeFDRepHom_hom_hom_hom` with the functors applied, the form the flatness
-lemmas behind `TauCeti.shortExact_map_baseChangeFDRep` are stated in. -/
+/-- The two maps of a short complex of representations, base changed and forgotten to
+{lean}`k'`-modules, read as {name}`LinearMap.lTensor` $`k'` of the maps forgotten to
+{lean}`k`-modules: this is {name}`TauCeti.coe_baseChangeFDRepHom_hom_hom_hom` with the functors
+applied, the form the flatness lemmas behind {forward}`TauCeti.shortExact_map_baseChangeFDRep` are
+stated in. -/
 private theorem coe_map_baseChangeFDRep_f (S : ShortComplex (FDRep k G)) :
     ⇑(ConcreteCategory.hom (S.map (baseChangeFDRep k' ⋙ fdRepForget k')).f) =
       ⇑(LinearMap.lTensor k' (S.map (fdRepForget k)).f.hom) :=
   coe_baseChangeFDRepHom_hom_hom_hom k' S.f
 
-/-- The companion of `TauCeti.coe_map_baseChangeFDRep_f` for the second map of the complex. -/
+/-- The companion of {name}`TauCeti.coe_map_baseChangeFDRep_f` for the second map of the complex. -/
 private theorem coe_map_baseChangeFDRep_g (S : ShortComplex (FDRep k G)) :
     ⇑(ConcreteCategory.hom (S.map (baseChangeFDRep k' ⋙ fdRepForget k')).g) =
       ⇑(LinearMap.lTensor k' (S.map (fdRepForget k)).g.hom) :=
   coe_baseChangeFDRepHom_hom_hom_hom k' S.g
 
-/-- **Base change is exact.** A short exact sequence of finite-dimensional representations over
-`k` stays short exact after extending the scalars to `k'`: the forgetful functor to `k'`-modules
-is faithful and exact, so it is enough to see the extension as `k' ⊗[k] -` on the underlying
-`k`-modules, where flatness of `k'` over `k` preserves injectivity, exactness and
-surjectivity. -/
+/-- *Base change is exact.* A short exact sequence of finite-dimensional representations over
+{lean}`k` stays short exact after extending the scalars to {lean}`k'`: the forgetful functor to
+{lean}`k'`-modules is faithful and exact, so it is enough to see the extension as
+$`k' \otimes_{k} -` on the underlying {lean}`k`-modules, where flatness of {lean}`k'` over {lean}`k`
+preserves injectivity, exactness and surjectivity. -/
 theorem shortExact_map_baseChangeFDRep {S : ShortComplex (FDRep k G)} (hS : S.ShortExact) :
     (S.map (baseChangeFDRep k')).ShortExact := by
   refine ShortExact.reflects_shortExact_of_faithful (fdRepForget k') ?_
@@ -110,7 +117,8 @@ theorem shortExact_map_baseChangeFDRep {S : ShortComplex (FDRep k G)} (hS : S.Sh
   · rw [coe_map_baseChangeFDRep_g]
     exact LinearMap.lTensor_surjective k' hk.moduleCat_surjective_g
 
-/-- Base change is exact for the canonical exact structures on `FDRep k G` and `FDRep k' G`. -/
+/-- Base change is exact for the canonical exact structures on {lean}`FDRep k G` and
+{lean}`FDRep k' G`. -/
 theorem isConflationExact_baseChangeFDRep :
     (ExactStructure.abelian (FDRep k G)).IsConflationExact
       (ExactStructure.abelian (FDRep k' G)) (baseChangeFDRep k') where
@@ -121,11 +129,11 @@ end Exact
 
 section K0
 
-/-- **Base change on the Grothendieck ring.** Extending the scalars from `k` to `k'` is a ring
-homomorphism `G₀(k[G]) → G₀(k'[G])` between the exact Grothendieck rings of finite-dimensional
-representations, taking `[V]` to `[k' ⊗[k] V]`. It is additive because base change is exact
-(`TauCeti.isConflationExact_baseChangeFDRep`), and multiplicative because base change preserves
-the tensor unit and tensor products. -/
+/-- *Base change on the Grothendieck ring.* Extending the scalars from {lean}`k` to {lean}`k'` is a
+ring homomorphism $`G_0(k[G]) \to G_0(k'[G])` between the exact Grothendieck rings of
+finite-dimensional representations, taking $`[V]` to $`[k' \otimes_{k} V]`. It is additive because
+base change is exact ({name}`TauCeti.isConflationExact_baseChangeFDRep`), and multiplicative because
+base change preserves the tensor unit and tensor products. -/
 noncomputable def baseChangeK0 :
     ExactK0.{max u v} (ExactStructure.abelian (FDRep k G)) →+*
       ExactK0.{max u v} (ExactStructure.abelian (FDRep k' G)) :=
@@ -145,7 +153,7 @@ theorem baseChangeK0_of (V : FDRep k G) :
       ExactK0.of (FDRep.of (Representation.baseChange k' V.ρ)) :=
   ExactK0.liftRingHom_of _ _ _ V
 
-/-- **Base change along the identity is the identity**: `k ⊗[k] V` is `V`. -/
+/-- *Base change along the identity is the identity*: $`k \otimes_{k} V` is $`V`. -/
 @[simp]
 theorem baseChangeK0_id : baseChangeK0 (k := k) k (G := G) = RingHom.id _ :=
   ExactK0.ringHom_ext fun V => by
@@ -155,9 +163,8 @@ theorem baseChangeK0_id : baseChangeK0 (k := k) k (G := G) = RingHom.id _ :=
       rw [FDRep.of_ρ']
       exact Representation.IntertwiningMap.isIntertwining _ _ e.toIntertwiningMap g x)
 
-/-- **Base change of a permutation class.** The class of `k[X]` goes to the class of
-`k'[X]`: both sides are free on the basis `X`, and the two actions permute that basis in the same
-way. -/
+/-- *Base change of a permutation class.* The class of $`k[X]` goes to the class of $`k'[X]`: both
+sides are free on the basis {lean}`X`, and the two actions permute that basis in the same way. -/
 theorem baseChangeK0_of_ofMulAction (X : Type u) [MulAction G X] [Finite X] :
     baseChangeK0 k' (ExactK0.of (FDRep.of (Representation.ofMulAction k G X))) =
       ExactK0.of (FDRep.of (Representation.ofMulAction k' G X)) := by
@@ -171,9 +178,9 @@ theorem baseChangeK0_of_ofMulAction (X : Type u) [MulAction G X] [Finite X] :
 variable (k'' : Type u) [Field k''] [Algebra k' k''] [Algebra k k'']
   [IsScalarTower k k' k'']
 
-/-- **Base change is transitive along a tower of fields**: extending the scalars from `k` to `k'`
-and then to `k''` is extending them from `k` to `k''`, because
-`k'' ⊗[k'] (k' ⊗[k] V) ≅ k'' ⊗[k] V`. -/
+/-- *Base change is transitive along a tower of fields*: extending the scalars from {lean}`k` to
+{lean}`k'` and then to {lean}`k''` is extending them from {lean}`k` to {lean}`k''`, because
+$`k'' \otimes_{k'} (k' \otimes_{k} V) \cong k'' \otimes_{k} V`. -/
 theorem baseChangeK0_comp :
     (baseChangeK0 (k := k') k'' (G := G)).comp (baseChangeK0 (k := k) k' (G := G)) =
       baseChangeK0 (k := k) k'' :=

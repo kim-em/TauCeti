@@ -7,33 +7,42 @@ module
 
 public import TauCeti.RepresentationTheory.DiscreteSeries.MaximalCompact
 import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Frame.Stabilizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negative-line rotations in the compact stabilizer of a frame
 
-Let `X` be a frame whose Gram matrix `Xᴴ diag(ε) X` for the form `diag ε` is not negative
-semidefinite, and let `ε` have at least as many negative signs as the columns of `X` and of a test
-matrix together. Then `X` can be moved by an element `u` of `U(ε)` so that, for every test matrix
-`Y`, the maximal compact subgroup `K_ε` contains the rotations of a negative line killing `Y` that
-fix `u X` (`Matrix.exists_forall_exists_maxCompact_rotation`).
+Let $`X` be a frame whose Gram matrix $`X^{\mathsf{H}} \operatorname{diag}(\varepsilon) X` for the
+form {forward_lean (ns := Matrix)}`diag ε` is not negative semidefinite, and let $`\varepsilon` have
+at least as many negative signs as the columns of $`X` and of a test matrix together. Then $`X` can
+be moved by an element $`u` of $`U(\varepsilon)` so that, for every test matrix $`Y`, the maximal
+compact subgroup $`K_{\varepsilon}` contains the rotations of a negative line killing $`Y` that fix
+$`u X` ({forward}`Matrix.exists_forall_exists_maxCompact_rotation`).
 
-This is `Matrix.exists_indefiniteUnitaryGroup_forall_exists_negativeLineRotation_mul_eq_self`,
-stated for `U(p, q)`, transported to `U(ε)` for any signs `ε` along the sorting isomorphism
-`TauCeti.Fock.indefiniteUnitaryGroupEquiv`.
+This is {name}`Matrix.exists_indefiniteUnitaryGroup_forall_exists_negativeLineRotation_mul_eq_self`,
+stated for $`U(p, q)`, transported to $`U(\varepsilon)` for any signs $`\varepsilon` along the
+sorting isomorphism {name}`TauCeti.Fock.indefiniteUnitaryGroupEquiv`.
 
 ## Main results
 
-* `Matrix.exists_forall_exists_maxCompact_rotation`: the compact stabilizer of a moved frame
-  contains the negative-line rotations that fix any given test matrix of the right size.
+* {forward}`Matrix.exists_forall_exists_maxCompact_rotation`: the compact stabilizer of a moved
+  frame contains the negative-line rotations that fix any given test matrix of the right size.
 
 ## Attribution
 
-Adapted from the choice of the isometry in `New.Exchange.exists_isometry_fock_functional_eq_zero`
-in `src/New/Determinant/Exchange/NegativeIndices.lean` of the community Riemann Hypothesis
-repository (https://github.com/leanprover-community/riemann-hypothesis, commit `bc0e48a9c6`,
-Apache 2.0; it descends from https://github.com/lsernau/grh-lean). The source chooses the isometry
-by Witt's theorem and asks `ε` to have exactly as many negative signs as the columns of the frame
-and the test matrix together; here an inequality suffices.
+Adapted from the choice of the isometry in the source's lemma on the existence of an isometry
+annihilating the Fock functional in
+[src/New/Determinant/Exchange/NegativeIndices.lean][NegativeIndices] of the community Riemann
+Hypothesis repository (https://github.com/leanprover-community/riemann-hypothesis, commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0; it descends from
+https://github.com/lsernau/grh-lean). The source chooses the isometry by Witt's theorem and asks
+$`\varepsilon` to have exactly as many negative signs as the columns of the frame and the test
+matrix together; here an inequality suffices.
+
+[NegativeIndices]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/New/Determinant/Exchange/NegativeIndices.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -46,11 +55,13 @@ namespace TauCeti.Fock
 
 variable {R : Type*} [Fintype R] [DecidableEq R] {ε : R → ℤˣ}
 
-/-- Let `X` be a frame whose Gram matrix `Xᴴ diag(ε) X` is not negative semidefinite, and let the
-negative signs of `ε` be at least as many as the columns of `X` and of a test matrix together.
-Then there is `u ∈ U(ε)` such that for every test matrix `Y` some matrix `D`, supported on the
-negative block, kills `Y`, and for every `η` on the unit circle the maximal compact subgroup
-contains `1 + (η - 1) • D`, of determinant `η`, fixing `u X`. -/
+/-- Let {lean}`X` be a frame whose Gram matrix $`X^{\mathsf{H}} \operatorname{diag}(\varepsilon) X`
+is not negative semidefinite, and let the negative signs of {lean}`ε` be at least as many as the
+columns of {lean}`X` and of a test matrix together. Then there is $`u \in U(\varepsilon)` such that
+for every test matrix $`Y` some matrix $`D`, supported on the negative block, kills $`Y`, and for
+every $`\eta` on the unit circle the maximal compact subgroup contains $`1 + (\eta - 1) \cdot D`, of
+determinant $`\eta`, fixing $`u X`.
+-/
 theorem _root_.Matrix.exists_forall_exists_maxCompact_rotation {a b : Type*} [Fintype a]
     [Fintype b] (X : Matrix R b ℂ) (hX : ¬ (-(Xᴴ * signMatrix ε * X)).PosSemidef)
     (hcard : Fintype.card b + Fintype.card a ≤ Fintype.card {i // ε i = -1}) :

@@ -8,19 +8,22 @@ module
 public import Mathlib.GroupTheory.Coset.Defs
 public import Mathlib.RepresentationTheory.Basic
 
+set_option doc.verso true
+
 /-!
 # Invariant vectors and maps on cosets
 
-For a representation `ρ` of a group `G` and a vector `x` fixed by a subgroup `H`, the value
-`ρ a x` depends only on the left coset `aH`. This holds over any semiring.
+For a representation $`\rho` of a group $`G` and a vector $`x` fixed by a subgroup $`H`, the value
+$`\rho a x` depends only on the left coset $`aH`. This holds over any semiring.
 
-For a representation `ρ` of a submonoid `Δ` of a group and a subgroup `Γ` contained in `Δ`,
-let `q` be a semilinear map satisfying `q ∘ ρ(γ) = q` for `γ ∈ Γ`. Then `q ∘ ρ(x)` depends
-only on the right coset `Γ x`. In particular, sums of these maps can be compared using coset
-decompositions, as in `HeckeCoset.heckeSum_eq_sum_of_rightCosets`.
+For a representation $`\rho` of a submonoid $`\Delta` of a group and a subgroup $`\Gamma` contained
+in $`\Delta`, let $`q` be a semilinear map satisfying $`q \circ \rho(\gamma) = q` for
+$`\gamma \in \Gamma`. Then $`q \circ \rho(x)` depends only on the right coset $`\Gamma x`. In
+particular, sums of these maps can be compared using coset decompositions, as in
+{name (scope := "TauCeti.NumberTheory.HeckeRing.Representation")}`HeckeCoset.heckeSum_eq_sum_of_rightCosets`.
 
-The target of `q` may be a module over a different semiring: the coset argument uses only
-composition and the invariance of `q`.
+The target of $`q` may be a module over a different semiring: the coset argument uses only
+composition and the invariance of $`q`.
 -/
 
 public section
@@ -34,10 +37,10 @@ section FixedVectors
 variable {R G V : Type*} [Semiring R] [Group G] [AddCommMonoid V] [Module R V]
   (ρ : Representation R G V) {H : Subgroup G}
 
-/-- The image of an `H`-fixed vector under `ρ` depends only on the left coset `aH`.
+/-- The image of an {lean}`H`-fixed vector under {lean}`ρ` depends only on the left coset $`aH`.
 
-This adapts Mathlib's `Representation.apply_eq_of_coe_eq`, which assumes `ρ` is trivial on all
-of `H`, to a single `H`-fixed vector; the proof follows the same argument. -/
+This adapts Mathlib's {name}`Representation.apply_eq_of_coe_eq`, which assumes {lean}`ρ` is trivial
+on all of {lean}`H`, to a single {lean}`H`-fixed vector; the proof follows the same argument. -/
 theorem apply_eq_apply_of_quotientGroup_mk_eq {x : V}
     (hx : ∀ h : H, ρ h x = x) {a b : G}
     (hab : (a : G ⧸ H) = (b : G ⧸ H)) : ρ a x = ρ b x := by
@@ -49,8 +52,8 @@ variable {G : Type*} [Group G] {Δ : Submonoid G} {Γ : Subgroup G}
   {R S V W : Type*} [Semiring R] [Semiring S] [AddCommMonoid V] [Module R V]
   [AddCommMonoid W] [Module S W] {σ : R →+* S} (ρ : Representation R Δ V)
 
-/-- For a `Γ`-invariant semilinear map `q`, the map `q ∘ ρ(x)` depends only on the right
-coset `Γ x`. -/
+/-- For a {lean}`Γ`-invariant semilinear map {lean}`q`, the map $`q \circ \rho(x)` depends only on
+the right coset $`\Gamma x`. -/
 theorem comp_eq_of_rightCoset_eq (hΓ : Γ.toSubmonoid ≤ Δ) {q : V →ₛₗ[σ] W}
     (hq : ∀ γ (hγ : γ ∈ Γ), q ∘ₛₗ ρ ⟨γ, hΓ hγ⟩ = q) {x y : G}
     (hx : x ∈ Δ) (hy : y ∈ Δ)

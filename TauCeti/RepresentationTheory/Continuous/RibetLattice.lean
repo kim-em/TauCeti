@@ -19,17 +19,20 @@ import TauCeti.LinearAlgebra.Matrix.Diagonal
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.LineHyperplane
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Descend
 
+set_option doc.verso true
+
 /-!
 # Ribet's lemma: lattices with nonsplit reduction
 
-Let `A → K` be an injective map from a henselian local ring with residue field `k` to a normed
-field, whose image contains the closed unit ball of `K` (for instance the ring of integers of a
-finite extension `K` of `ℚ_p`), and let `ρ : G → GL₂(K)` be a continuous irreducible
-representation of a compact group whose characteristic polynomials are integral and reduce to
-`(X - χ g) (X - ψ g)` for two distinct characters `χ ψ : G → kˣ`. Ribet's lemma says that `ρ`
-stabilizes a lattice whose reduction is a nonsplit extension of `ψ` by `χ`: in a suitable basis
-the reduced matrices are `!![χ g, b g; 0, ψ g]` and `b` is not a coboundary, that is, not of the
-form `(ψ - χ) v` for a constant `v ∈ k`.
+Let $`A \to K` be an injective map from a henselian local ring with residue field $`k` to a
+normed field, whose image contains the closed unit ball of $`K` (for instance the ring of integers
+of a finite extension $`K` of $`\mathbb{Q}_p`), and let $`\rho : G \to \mathrm{GL}_2(K)` be a
+continuous irreducible representation of a compact group whose characteristic polynomials are
+integral and reduce to $`(X - \chi(g))(X - \psi(g))` for two distinct characters
+$`\chi, \psi : G \to k^\times`. Ribet's lemma says that $`\rho` stabilizes a lattice whose
+reduction is a nonsplit extension of $`\psi` by $`\chi`: in a suitable basis the reduced matrices
+are $`\begin{pmatrix} \chi(g) & b(g) \\ 0 & \psi(g) \end{pmatrix}` and $`b` is not a coboundary,
+that is, not of the form $`(\psi - \chi) v` for a constant $`v \in k`.
 
 This is the starting point of Ribet's method for constructing nontrivial extensions of
 characters from congruences between Galois representations, and of the lattice/trace comparisons
@@ -37,21 +40,22 @@ for residually reducible deformations.
 
 ## Implementation notes
 
-The proof follows Ribet. Since `χ ≠ ψ` some `ρ g₀` has residually distinct eigenvalues, which lift
-to `A` by Hensel's lemma. In an eigenbasis of `ρ g₀` the traces of `ρ g` and `ρ (g₀ g)` show that
-the diagonal entries of every `ρ g` are integral with residues `χ g` and `ψ g`, and the product of
-the upper right entry of `ρ g` with the lower left entry of `ρ h` is integral with residue `0`.
-By compactness the norm of the upper right entry `b g` is maximal at some `g₁`, and `b g₁ ≠ 0` by
-irreducibility. Dividing the second basis vector by `b g₁` makes every entry integral, the lower
-left entries residually zero and `b g₁ = 1`, while `b g₀ = 0` rules out a coboundary.
+The proof follows Ribet. Since $`\chi \ne \psi` some $`\rho(g_0)` has residually distinct
+eigenvalues, which lift to $`A` by Hensel's lemma. In an eigenbasis of $`\rho(g_0)` the traces of
+$`\rho(g)` and $`\rho(g_0 g)` show that the diagonal entries of every $`\rho(g)` are integral with
+residues $`\chi(g)` and $`\psi(g)`, and the product of the upper right entry of $`\rho(g)` with
+the lower left entry of $`\rho(h)` is integral with residue $`0`. By compactness the norm of the
+upper right entry $`b(g)` is maximal at some $`g_1`, and $`b(g_1) \ne 0` by irreducibility.
+Dividing the second basis vector by $`b(g_1)` makes every entry integral, the lower left entries
+residually zero and $`b(g_1) = 1`, while $`b(g_0) = 0` rules out a coboundary.
 
 ## Main results
 
-* `TauCeti.exists_stable_lattice_nonsplit_reduction`: Ribet's lemma.
+* {forward}`TauCeti.exists_stable_lattice_nonsplit_reduction`: Ribet's lemma.
 
 ## References
 
-* K. A. Ribet, *A modular construction of unramified p-extensions of ℚ(μ_p)*, Invent. Math. 34
+* K. A. Ribet, _A modular construction of unramified p-extensions of ℚ(μ\_p)_, Invent. Math. 34
   (1976), Proposition 2.1.
 -/
 
@@ -65,9 +69,9 @@ variable {A K : Type*} [CommRing A] [IsLocalRing A] [NormedField K] [Algebra A K
 
 variable {G : Type*} [Group G]
 
-/-- If `N g₀` is diagonal with integral, residually distinct entries, then the diagonal entries of
-every `N g` are integral, with residues `χ g` and `ψ g`, provided all traces are integral with
-residues `χ + ψ`. -/
+/-- If {lean}`N g₀` is diagonal with integral, residually distinct entries, then the diagonal
+entries of every {lean}`N g` are integral, with residues {lean}`χ g` and {lean}`ψ g`, provided all
+traces are integral with residues $`\chi + \psi`. -/
 private theorem exists_diagonal_entries (N : G →* (Matrix (Fin 2) (Fin 2) K)ˣ)
     (χ ψ : G →* (ResidueField A)ˣ)
     (htr : ∀ g, ∃ t : A, algebraMap A K t = (N g : Matrix (Fin 2) (Fin 2) K).trace ∧
@@ -105,10 +109,11 @@ private theorem exists_diagonal_entries (N : G →* (Matrix (Fin 2) (Fin 2) K)ˣ
 
 variable [FaithfulSMul A K]
 
-/-- The rescaling step of Ribet's lemma. Suppose the diagonal entries of the matrices `N g` are
-integral with residues `χ g` and `ψ g`, that `N g₀` is upper right zero with `χ g₀ ≠ ψ g₀`, and that
-the upper right entry of `N g₁` is nonzero of maximal norm. Rescaling the second basis vector by
-that entry conjugates `N` into `GL₂(A)` with nonsplit reduction. -/
+/-- The rescaling step of Ribet's lemma. Suppose the diagonal entries of the matrices $`N(g)` are
+integral with residues $`\chi g` and $`\psi g`, that {lean}`N g₀` is upper right zero with
+{lean}`χ g₀ ≠ ψ g₀`, and that the upper right entry of {lean}`N g₁` is nonzero of maximal norm.
+Rescaling the second basis vector by that entry conjugates {lean}`N` into $`\operatorname{GL}_2(A)`
+with nonsplit reduction. -/
 private theorem exists_conj_lift_nonsplit
     (hA : ∀ x : K, ‖x‖ ≤ 1 → ∃ a : A, algebraMap A K a = x)
     (N : G →* (Matrix (Fin 2) (Fin 2) K)ˣ) (χ ψ : G →* (ResidueField A)ˣ) {x y : G → A}
@@ -178,8 +183,9 @@ private theorem exists_conj_lift_nonsplit
       exact this.resolve_left hg₀.symm
     simpa [h1, hv0] using hv g₁
 
-/-- The matrix form of Ribet's lemma: `ρ` is conjugate in `GL₂(K)` to a homomorphism to
-`GL₂(A)` whose reduction is a nonsplit extension of `ψ` by `χ`. -/
+/-- The matrix form of Ribet's lemma: {lean}`ρ` is conjugate in $`\operatorname{GL}_2(K)` to a
+homomorphism to $`\operatorname{GL}_2(A)` whose reduction is a nonsplit extension of {lean}`ψ` by
+{lean}`χ`. -/
 private theorem exists_conj_nonsplit [HenselianRing A (maximalIdeal A)]
     (hA : ∀ x : K, ‖x‖ ≤ 1 → ∃ a : A, algebraMap A K a = x)
     [TopologicalSpace G] [CompactSpace G]
@@ -236,13 +242,14 @@ private theorem exists_conj_nonsplit [HenselianRing A (maximalIdeal A)]
   rw [hρA, hN₀, _root_.mul_inv_rev, Units.val_mul, Units.val_mul]
   simp only [Matrix.mul_assoc]
 
-/-- **Ribet's lemma.** Let `A → K` be an injective map from a henselian local ring to a normed
-field whose image contains the closed unit ball, and let `ρ : G → GL₂(K)` be a continuous
-irreducible representation of a compact group whose characteristic polynomials are integral, with
-reductions `(X - χ g) (X - ψ g)` for distinct characters `χ ψ : G → kˣ` of the residue field `k`.
-Then `ρ` preserves a lattice `L ⊆ K²` with a basis in which `ρ` is given by matrices `ρA g` over
-`A` whose reductions are upper triangular with diagonal `(χ, ψ)`, and the upper right entry is not
-a coboundary: the reduction of `L` is a nonsplit extension of `ψ` by `χ`. -/
+/-- *Ribet's lemma.* Let $`A \to K` be an injective map from a henselian local ring to a normed
+field whose image contains the closed unit ball, and let $`\rho : G \to \operatorname{GL}_2(K)` be a
+continuous irreducible representation of a compact group whose characteristic polynomials are
+integral, with reductions $`(X - \chi g) (X - \psi g)` for distinct characters
+$`\chi \psi : G \to k^x` of the residue field $`k`. Then {lean}`ρ` preserves a lattice
+$`L \subseteq K^2` with a basis in which {lean}`ρ` is given by matrices $`\rho_A(g)` over {lean}`A`
+whose reductions are upper triangular with diagonal $`(\chi, \psi)`, and the upper right entry is
+not a coboundary: the reduction of $`L` is a nonsplit extension of {lean}`ψ` by {lean}`χ`. -/
 theorem exists_stable_lattice_nonsplit_reduction [HenselianRing A (maximalIdeal A)]
     (hA : ∀ x : K, ‖x‖ ≤ 1 → ∃ a : A, algebraMap A K a = x)
     [TopologicalSpace G] [CompactSpace G]

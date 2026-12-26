@@ -10,28 +10,31 @@ public import TauCeti.RepresentationTheory.Irreducible
 public import TauCeti.RepresentationTheory.Unipotent.PowerOrder
 public import TauCeti.RepresentationTheory.OfModule
 public import TauCeti.RepresentationTheory.AsModule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Grothendieck classes of representations with `p`-power-order image
+# Grothendieck classes of representations with $`p`-power-order image
 
-Over a field of characteristic `p`, a representation of a finite group in which every element
-acts with `p`-power order has only trivial composition factors. Its class in the exact
+Over a field of characteristic $`p`, a representation of a finite group in which every element
+acts with $`p`-power order has only trivial composition factors. Its class in the exact
 Grothendieck group is therefore its dimension times the class of the trivial line. The group
-itself need not be a `p`-group, and the representation need not split into trivial lines.
+itself need not be a $`p`-group, and the representation need not split into trivial lines.
 
-The module statement expresses the power-order hypothesis using the group-algebra basis
-vectors, so it passes directly to submodules and quotients. The representation statement
-`TauCeti.exactK0_asModule_eq_finrank_nsmul_of_forall_pow_eq_one` uses powers of the representing
-endomorphisms instead. These results apply, for example, to permutation representations of
-quotients of `p`-power order and allow their induced classes to be computed additively.
+The module statement expresses the power-order hypothesis using the group-algebra basis vectors, so
+it passes directly to submodules and quotients. The representation statement
+{forward}`TauCeti.exactK0_asModule_eq_finrank_nsmul_of_forall_pow_eq_one` uses powers of the
+representing endomorphisms instead. These results apply, for example, to permutation representations
+of quotients of $`p`-power order and allow their induced classes to be computed additively.
 
 The simple-module argument uses the trivial-line theorem for irreducible representations in
-`TauCeti/RepresentationTheory/Unipotent/PowerOrder.lean`; finite-length induction supplies the
+{module}`TauCeti.RepresentationTheory.Unipotent.PowerOrder`; finite-length induction supplies the
 exact-sequence relations for arbitrary modules.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Part III, §14.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Part III, §14.
 -/
 
 public section
@@ -46,8 +49,8 @@ universe u v
 variable {k : Type u} {G : Type v} [Field k] [Group G] [Finite G]
   (p : ℕ) [Fact p.Prime] [CharP k p]
 
-/-- A simple group-algebra module on which every group element acts with `p`-power order
-in characteristic `p` is isomorphic to the trivial line. -/
+/-- A simple group-algebra module on which every group element acts with {lean}`p`-power order
+in characteristic {lean}`p` is isomorphic to the trivial line. -/
 theorem nonempty_linearEquiv_trivial_of_forall_pow_eq_one
     (M : Type*) [AddCommGroup M] [Module k[G] M] [IsSimpleModule k[G] M]
     (hM : ∀ g : G, ∃ n : ℕ, ∀ x : M, MonoidAlgebra.single (g ^ p ^ n) (1 : k) • x = x) :
@@ -99,7 +102,7 @@ private theorem forall_pow_eq_one_quotient {X : Type u} [AddCommGroup X] [Module
   obtain ⟨y, rfl⟩ := N.mkQ_surjective x
   exact (N.mkQ.map_smul _ y).symm.trans (congrArg N.mkQ (hn y))
 
-/-- A simple quotient of a finitely generated group-algebra module with `p`-power-order action
+/-- A simple quotient of a finitely generated group-algebra module with {lean}`p`-power-order action
 has the class of the trivial line. -/
 private theorem exactK0_quotient_eq_trivial_of_forall_pow_eq_one {X : Type u} [AddCommGroup X]
     [Module k[G] X] [Module.Finite k[G] X] (N : Submodule k[G] X) [IsSimpleModule k[G] (X ⧸ N)]
@@ -110,9 +113,9 @@ private theorem exactK0_quotient_eq_trivial_of_forall_pow_eq_one {X : Type u} [A
     (ModuleCat.of k[G] (X ⧸ N)) (forall_pow_eq_one_quotient p N hpow)
   exact ExactK0.of_congr e.toFGModuleCatIso
 
-/-- A finitely generated group-algebra module with `p`-power-order image in characteristic `p`
-has Grothendieck class equal to its dimension times the trivial class. The exponent may depend
-on the group element; no semisimplicity is assumed. -/
+/-- A finitely generated group-algebra module with {lean}`p`-power-order image in characteristic
+{lean}`p` has Grothendieck class equal to its dimension times the trivial class. The exponent may
+depend on the group element; no semisimplicity is assumed. -/
 theorem exactK0_of_eq_finrank_smul_of_forall_pow_eq_one (M : FGModuleCat.{u} k[G])
     (hM : ∀ g : G, ∃ n : ℕ, ∀ x : M, MonoidAlgebra.single (g ^ p ^ n) (1 : k) • x = x) :
     (ExactK0.of M : ExactK0 (finiteModulesExactStructure k[G])) =
@@ -164,8 +167,8 @@ theorem exactK0_of_eq_finrank_smul_of_forall_pow_eq_one (M : FGModuleCat.{u} k[G
         rw [hrel]
         simp [ht]
 
-/-- The class of a finite-dimensional representation with `p`-power-order image in
-characteristic `p` is its dimension times the class of the trivial line, including when its
+/-- The class of a finite-dimensional representation with {lean}`p`-power-order image in
+characteristic {lean}`p` is its dimension times the class of the trivial line, including when its
 trivial composition factors do not split. -/
 theorem exactK0_asModule_eq_finrank_nsmul_of_forall_pow_eq_one
     {V : Type u} [AddCommGroup V] [Module k V] [FiniteDimensional k V]

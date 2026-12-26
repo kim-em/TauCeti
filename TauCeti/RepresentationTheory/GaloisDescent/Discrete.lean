@@ -14,54 +14,62 @@ import TauCeti.RepresentationTheory.GaloisDescent.Injective
 import TauCeti.RepresentationTheory.GaloisDescent.Range
 import TauCeti.RepresentationTheory.GaloisDescent.Span
 import TauCeti.RepresentationTheory.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semilinear Galois descent for infinite Galois extensions
 
-Let `L / k` be a Galois extension, possibly of infinite degree, and equip `Gal(L/k)` with its Krull
-topology. A semilinear representation `ρ` of `Gal(L/k)` on an `L`-vector space `V` is *smooth*
-(or *discrete*, `Representation.IsSmooth ρ`) when every vector `v ∈ V` has an open stabilizer
-`ρ.stabilizer v` in `Gal(L/k)`.
+Let $`L / k` be a Galois extension, possibly of infinite degree, and equip
+$`\operatorname{Gal}(L/k)` with its Krull topology. A semilinear representation $`\rho` of
+$`\operatorname{Gal}(L/k)` on an $`L`-vector space $`V` is _smooth_ (or _discrete_,
+{name}`Representation.IsSmooth` for ρ) when every vector $`v \in V` has an open stabilizer
+{name}`Representation.stabilizer` of ρ at v in $`\operatorname{Gal}(L/k)`.
 
 This file extends the three steps of semilinear Galois descent from finite Galois groups
-(`TauCeti.RepresentationTheory.GaloisDescent.Injective`,
-`TauCeti.RepresentationTheory.GaloisDescent.Range`, and
-`TauCeti.RepresentationTheory.GaloisDescent.Span`) to arbitrary Galois extensions `L / k`.
-Injectivity and recognition of invariants require no topological hypothesis on `ρ`, because any
-tensor in `L ⊗[k] W` involves only finitely many scalars in `L` and therefore lives over a finite
-Galois subextension. Spanning (Speiser's theorem) holds if and only if `ρ` is smooth.
-No characteristic restriction and no finite-dimensionality of `V` over `L` is assumed.
+({module}`TauCeti.RepresentationTheory.GaloisDescent.Injective`,
+{module}`TauCeti.RepresentationTheory.GaloisDescent.Range`, and
+{module}`TauCeti.RepresentationTheory.GaloisDescent.Span`) to arbitrary Galois extensions $`L / k`.
+Injectivity and recognition of invariants require no topological hypothesis on $`\rho`, because any
+tensor in $`L \otimes_{k} W` involves only finitely many scalars in $`L` and therefore lives over a
+finite Galois subextension. Spanning (Speiser's theorem) holds if and only if $`\rho` is smooth. No
+characteristic restriction and no finite-dimensionality of $`V` over $`L` is assumed.
 
 ## Main definitions
 
-* `TauCeti.GaloisDescent.openStabilizerSubmodule`: the `L`-submodule of smooth vectors in `V`,
-  whose `k`-restriction is `ρ.smoothVectors.toSubmodule`
-  (`TauCeti.GaloisDescent.restrictScalars_openStabilizerSubmodule`).
+* {forward}`TauCeti.GaloisDescent.openStabilizerSubmodule`: the $`L`-submodule of smooth vectors in
+  $`V`, whose $`k`-restriction is {name}`Representation.smoothVectors` of ρ, viewed as a
+  {name}`Submodule` (toSubmodule)
+  ({forward}`TauCeti.GaloisDescent.restrictScalars_openStabilizerSubmodule`).
 
 ## Main results
 
-* `TauCeti.GaloisDescent.liftBaseChange_injective_of_invariant_of_isGalois`: an injective
-  `k`-linear map into `V` whose `L`-multiples transform semilinearly remains injective after
-  extending scalars to `L`.
-* `TauCeti.GaloisDescent.range_eq_invariants_of_liftBaseChange_surjective_of_isGalois`: an
-  invariant `k`-linear map whose scalar extension to `L` is surjective has range equal to
-  `ρ.invariants`.
-* `TauCeti.GaloisDescent.span_invariants_eq_top_of_isSmooth`,
-  `TauCeti.GaloisDescent.isSmooth_of_span_invariants_eq_top`, and
-  `TauCeti.GaloisDescent.span_invariants_eq_top_iff_isSmooth`: the invariant vectors span `V`
-  over `L` if and only if `ρ` is smooth.
-* `TauCeti.GaloisDescent.liftBaseChange_invariants_bijective`: when `ρ` is smooth, the scalar
-  extension `L ⊗[k] ρ.invariants →ₗ[L] V` is bijective.
-* `TauCeti.GaloisDescent.bijective_of_smooth_semilinear`: smooth semilinear Galois descent from a
-  `Gal(L/k)`-semilinear group action `act g : V →ₛₗ[g.toRingHom] V` to an invariant `k`-space `W`
-  without requiring a pre-existing `Module k V` instance.
+* {forward}`TauCeti.GaloisDescent.liftBaseChange_injective_of_invariant_of_isGalois`: an injective
+  $`k`-linear map into $`V` whose $`L`-multiples transform semilinearly remains injective after
+  extending scalars to $`L`.
+* {forward}`TauCeti.GaloisDescent.range_eq_invariants_of_liftBaseChange_surjective_of_isGalois`: an
+  invariant $`k`-linear map whose scalar extension to $`L` is surjective has range equal to
+  {name}`Representation.invariants` of ρ.
+* {forward}`TauCeti.GaloisDescent.span_invariants_eq_top_of_isSmooth`,
+  {forward}`TauCeti.GaloisDescent.isSmooth_of_span_invariants_eq_top`, and
+  {forward}`TauCeti.GaloisDescent.span_invariants_eq_top_iff_isSmooth`: the invariant vectors span
+  $`V` over $`L` if and only if $`\rho` is smooth.
+* {forward}`TauCeti.GaloisDescent.liftBaseChange_invariants_bijective`: when $`\rho` is smooth, the
+  scalar extension the $`L`-linear map from $`L \otimes_{k}` ({name}`Representation.invariants` of
+  $`\rho`) to $`V` is bijective.
+* {forward}`TauCeti.GaloisDescent.bijective_of_smooth_semilinear`: smooth semilinear Galois descent
+  from a $`\operatorname{Gal}(L/k)`-semilinear group action, each
+  $`\operatorname{act}(g) \colon V \to V` being semilinear along the ring homomorphism underlying
+  $`g`, to an invariant $`k`-space $`W` without requiring a pre-existing $`k`-module structure on
+  $`V` instance.
 
 ## References
 
-* A. Speiser, *Zahlentheoretische Sätze aus der Gruppentheorie*, Mathematische Zeitschrift 5
+* A. Speiser, _Zahlentheoretische Sätze aus der Gruppentheorie_, Mathematische Zeitschrift 5
   (1919), 1–6.
-* N. Bourbaki, *Algebra II*, Chapters 4–7, Springer, Chapter V, §10.4, Proposition 8.
-* J. S. Milne, *Algebraic Groups* (2017), Appendix A.64 (Galois descent).
+* N. Bourbaki, _Algebra II_, Chapters 4–7, Springer, Chapter V, §10.4, Proposition 8.
+* J. S. Milne, _Algebraic Groups_ (2017), Appendix A.64 (Galois descent).
 -/
 
 public section
@@ -79,9 +87,9 @@ section NormalSubextension
 variable {E : IntermediateField k L} [Normal k E]
 
 omit [IsScalarTower k L V] in
-/-- If a set `S` is mapped into `Submodule.span E S` by `Gal(L/k)`, fixed pointwise by
-`E.fixingSubgroup`, and `E`-multiples of its elements transform semilinearly, then
-`Submodule.span E S` has the same three properties. -/
+/-- If a set {lean}`S` is mapped into {lean}`Submodule.span E S` by $`\operatorname{Gal}(L/k)`,
+fixed pointwise by {lean}`E.fixingSubgroup`, and {lean}`E`-multiples of its elements transform
+semilinearly, then {lean}`Submodule.span E S` has the same three properties. -/
 private theorem span_mem_and_fix {ρ : Representation k Gal(L/k) V} {S : Set V}
     (hS_mem : ∀ (g : Gal(L/k)), ∀ x ∈ S, ρ g x ∈ Submodule.span E S)
     (hS_fix : ∀ ⦃g : Gal(L/k)⦄, g ∈ E.fixingSubgroup → ∀ x ∈ S, ρ g x = x)
@@ -118,8 +126,9 @@ private theorem span_mem_and_fix {ρ : Representation k Gal(L/k) V} {S : Set V}
 variable [IsScalarTower k E V]
 
 omit [IsScalarTower k L V] in
-/-- The `Gal(E/k)`-representation on `U.restrictScalars k` induced by a `Gal(L/k)`-stable
-`E`-submodule `U` of `V` fixed pointwise by `E.fixingSubgroup`. -/
+/-- The $`\operatorname{Gal}(E/k)`-representation on {lean}`U.restrictScalars k` induced by a
+$`\operatorname{Gal}(L/k)`-stable {lean}`E`-submodule {lean}`U` of {lean}`V` fixed pointwise by
+{lean}`E.fixingSubgroup`. -/
 private noncomputable def descentRep [IsGalois k L] {ρ : Representation k Gal(L/k) V}
     {U : Submodule E V}
     (hU_mem : ∀ (g : Gal(L/k)) ⦃u : V⦄, u ∈ U → ρ g u ∈ U)
@@ -178,8 +187,9 @@ private abbrev codRestrictRangeSpan (f : W →ₗ[k] V) (E : IntermediateField k
     ((rangeSpan f E).restrictScalars_mem k _).mpr (Submodule.subset_span ⟨w, rfl⟩)
 
 omit [IsScalarTower k L V] in
-/-- For `f : W →ₗ[k] V` whose `L`-multiples transform semilinearly, `rangeSpan f E` is preserved
-by `Gal(L/k)`, fixed pointwise by `E.fixingSubgroup`, and `E`-semilinear. -/
+/-- For {lean}`f : W →ₗ[k] V` whose {lean}`L`-multiples transform semilinearly,
+{lean}`rangeSpan f E` is preserved by $`\operatorname{Gal}(L/k)`, fixed pointwise by
+{lean}`E.fixingSubgroup`, and {lean}`E`-semilinear. -/
 private theorem span_range_mem_and_fix {ρ : Representation k Gal(L/k) V}
     {f : W →ₗ[k] V} (hsemi : ∀ (g : Gal(L/k)) (a : L) (w : W), ρ g (a • f w) = g a • f w)
     (E : IntermediateField k L) [Normal k E] :
@@ -195,9 +205,10 @@ private theorem span_range_mem_and_fix {ρ : Representation k Gal(L/k) V}
   rw [Subalgebra.smul_def, hsemi, ← AlgEquiv.restrictNormalHom_apply E g a, Subalgebra.smul_def,
     hfw]
 
-/-- Reduce a single tensor `z : L ⊗[k] W` to a finite Galois subextension `E / k`: choose `E` and
-`z₀ : E ⊗[k] W` mapping to `z`, build the descended `Gal(E/k)`-representation on `rangeSpan f E`,
-and record the base-change comparison at `z₀`. -/
+/-- Reduce a single tensor $`z : L \otimes_{k} W` to a finite Galois subextension $`E / k`: choose
+$`E` and $`z_0 : E \otimes_{k} W` mapping to {lean}`z`, build the descended
+$`\operatorname{Gal}(E/k)`-representation on the $`E`-span of the range of $`f`, and record the
+base-change comparison at $`z_0`. -/
 private theorem exists_finite_isGalois_descentRep [IsGalois k L]
     {ρ : Representation k Gal(L/k) V} {f : W →ₗ[k] V}
     (hsemi : ∀ (g : Gal(L/k)) (a : L) (w : W), ρ g (a • f w) = g a • f w) (z : L ⊗[k] W) :
@@ -238,11 +249,12 @@ private theorem exists_finite_isGalois_descentRep [IsGalois k L]
   rw [LinearMap.codRestrict_apply]
   simpa using hsemi g 1 w
 
-/-- **Injectivity in semilinear Galois descent for arbitrary Galois extensions.** Let `L / k` be a
-Galois extension, possibly infinite, and `ρ` a `k`-linear representation of `Gal(L/k)` on an
-`L`-vector space `V`. An injective `k`-linear map `f : W →ₗ[k] V` whose `L`-multiples transform
-semilinearly remains injective after extending scalars to `L`. No open-stabilizer hypothesis on `ρ`
-and no dimension bound on `V` or `W` is required. -/
+/-- *Injectivity in semilinear Galois descent for arbitrary Galois extensions.* Let $`L / k` be a
+Galois extension, possibly infinite, and {lean}`ρ` a {lean}`k`-linear representation of
+$`\operatorname{Gal}(L/k)` on an {lean}`L`-vector space {lean}`V`. An injective {lean}`k`-linear map
+{lean}`f : W →ₗ[k] V` whose {lean}`L`-multiples transform semilinearly remains injective after
+extending scalars to {lean}`L`. No open-stabilizer hypothesis on {lean}`ρ` and no dimension bound on
+{lean}`V` or {lean}`W` is required. -/
 theorem liftBaseChange_injective_of_invariant_of_isGalois [IsGalois k L]
     {ρ : Representation k Gal(L/k) V} {f : W →ₗ[k] V} (hf : Function.Injective f)
     (hsemi : ∀ (g : Gal(L/k)) (a : L) (w : W), ρ g (a • f w) = g a • f w) :
@@ -259,10 +271,10 @@ theorem liftBaseChange_injective_of_invariant_of_isGalois [IsGalois k L]
     exact Subtype.ext (by rw [hval, hz, ZeroMemClass.coe_zero])
   rw [hz₀, map_zero]
 
-/-- **Recognizing invariant vectors for arbitrary Galois extensions.** Let `L / k` be a Galois
-extension, possibly infinite, and `ρ` a semilinear representation of `Gal(L/k)` on `V`. An
-invariant `k`-linear map `f : W →ₗ[k] V` whose scalar extension to `L` is surjective has range
-equal to `ρ.invariants`. -/
+/-- *Recognizing invariant vectors for arbitrary Galois extensions.* Let $`L / k` be a Galois
+extension, possibly infinite, and {lean}`ρ` a semilinear representation of
+$`\operatorname{Gal}(L/k)` on {lean}`V`. An invariant {lean}`k`-linear map {lean}`f : W →ₗ[k] V`
+whose scalar extension to {lean}`L` is surjective has range equal to {lean}`ρ.invariants`. -/
 theorem range_eq_invariants_of_liftBaseChange_surjective_of_isGalois [IsGalois k L]
     {ρ : Representation k Gal(L/k) V} {f : W →ₗ[k] V}
     (hsemi : ∀ (g : Gal(L/k)) (a : L) (v : V), ρ g (a • v) = g a • ρ g v)
@@ -293,9 +305,10 @@ theorem range_eq_invariants_of_liftBaseChange_surjective_of_isGalois [IsGalois k
 
 end Map
 
-/-- **Speiser's theorem (smooth semilinear Galois descent).** Let `L / k` be a Galois extension,
-possibly infinite, and let `ρ` be a smooth semilinear representation of `Gal(L/k)` on an `L`-vector
-space `V` for the Krull topology on `Gal(L/k)`. Then `V` is spanned over `L` by `ρ.invariants`. -/
+/-- *Speiser's theorem (smooth semilinear Galois descent).* Let $`L / k` be a Galois extension,
+possibly infinite, and let {lean}`ρ` be a smooth semilinear representation of
+$`\operatorname{Gal}(L/k)` on an {lean}`L`-vector space {lean}`V` for the Krull topology on
+$`\operatorname{Gal}(L/k)`. Then {lean}`V` is spanned over {lean}`L` by {lean}`ρ.invariants`. -/
 theorem span_invariants_eq_top_of_isSmooth [IsGalois k L]
     {ρ : Representation k Gal(L/k) V} [ρ.IsSmooth]
     (hsemi : ∀ (g : Gal(L/k)) (a : L) (v : V), ρ g (a • v) = g a • ρ g v) :
@@ -342,8 +355,9 @@ theorem span_invariants_eq_top_of_isSmooth [IsGalois k L]
   | smul a _ _ hx => exact Submodule.smul_mem _ (a : L) hx
 
 omit [IsScalarTower k L V] in
-/-- The `L`-submodule of smooth vectors in `V` (vectors whose stabilizer in `Gal(L/k)` is open for
-the Krull topology) under a semilinear representation `ρ`. -/
+/-- The {lean}`L`-submodule of smooth vectors in {lean}`V` (vectors whose stabilizer in
+$`\operatorname{Gal}(L/k)` is open for the Krull topology) under a semilinear representation
+{lean}`ρ`. -/
 def openStabilizerSubmodule [Algebra.IsIntegral k L]
     {ρ : Representation k Gal(L/k) V}
     (hsemi : ∀ (g : Gal(L/k)) (a : L) (v : V), ρ g (a • v) = g a • ρ g v) :
@@ -361,7 +375,7 @@ def openStabilizerSubmodule [Algebra.IsIntegral k L]
       MulAction.mem_stabilizer_iff.mp hgc, ρ.mem_stabilizer.mp hgx]
 
 omit [IsScalarTower k L V] in
-/-- Membership in `openStabilizerSubmodule hsemi` is membership in `ρ.smoothVectors`. -/
+/-- Membership in {lean}`openStabilizerSubmodule hsemi` is membership in {lean}`ρ.smoothVectors`. -/
 @[simp]
 theorem mem_openStabilizerSubmodule [Algebra.IsIntegral k L]
     {ρ : Representation k Gal(L/k) V}
@@ -369,8 +383,8 @@ theorem mem_openStabilizerSubmodule [Algebra.IsIntegral k L]
     v ∈ openStabilizerSubmodule hsemi ↔ v ∈ ρ.smoothVectors :=
   Iff.rfl
 
-/-- Restricting scalars of `openStabilizerSubmodule hsemi` to `k` recovers the underlying
-`k`-submodule of `ρ.smoothVectors`. -/
+/-- Restricting scalars of {lean}`openStabilizerSubmodule hsemi` to {lean}`k` recovers the
+underlying {lean}`k`-submodule of {lean}`ρ.smoothVectors`. -/
 @[simp]
 theorem restrictScalars_openStabilizerSubmodule [Algebra.IsIntegral k L]
     {ρ : Representation k Gal(L/k) V}
@@ -381,9 +395,10 @@ theorem restrictScalars_openStabilizerSubmodule [Algebra.IsIntegral k L]
     Subrepresentation.mem_toSubmodule]
 
 omit [IsScalarTower k L V] in
-/-- **Representations spanned by invariants are smooth.** Over an algebraic extension `L / k`, if
-`V` is spanned over `L` by the invariants of a semilinear representation `ρ` of `Gal(L/k)` on `V`,
-then `ρ` is smooth for the Krull topology on `Gal(L/k)`. -/
+/-- *Representations spanned by invariants are smooth.* Over an algebraic extension $`L / k`, if
+{lean}`V` is spanned over {lean}`L` by the invariants of a semilinear representation {lean}`ρ` of
+$`\operatorname{Gal}(L/k)` on {lean}`V`, then {lean}`ρ` is smooth for the Krull topology on
+$`\operatorname{Gal}(L/k)`. -/
 theorem isSmooth_of_span_invariants_eq_top [Algebra.IsIntegral k L]
     {ρ : Representation k Gal(L/k) V}
     (hsemi : ∀ (g : Gal(L/k)) (a : L) (v : V), ρ g (a • v) = g a • ρ g v)
@@ -398,18 +413,19 @@ theorem isSmooth_of_span_invariants_eq_top [Algebra.IsIntegral k L]
     Representation.mem_smoothVectors_iff_exists_openSubgroup]
   exact ⟨⊤, fun g _ ↦ ρ.mem_stabilizer.mpr ((ρ.mem_invariants x).mp hx g)⟩
 
-/-- **Characterization of smooth semilinear Galois representations.** For a Galois extension
-`L / k` and a semilinear representation `ρ` of `Gal(L/k)` on an `L`-vector space `V`, the invariant
-vectors span `V` over `L` if and only if `ρ` is smooth. -/
+/-- *Characterization of smooth semilinear Galois representations.* For a Galois extension $`L / k`
+and a semilinear representation {lean}`ρ` of $`\operatorname{Gal}(L/k)` on an {lean}`L`-vector space
+{lean}`V`, the invariant vectors span {lean}`V` over {lean}`L` if and only if {lean}`ρ` is smooth.
+-/
 theorem span_invariants_eq_top_iff_isSmooth [IsGalois k L]
     {ρ : Representation k Gal(L/k) V}
     (hsemi : ∀ (g : Gal(L/k)) (a : L) (v : V), ρ g (a • v) = g a • ρ g v) :
     Submodule.span L (ρ.invariants : Set V) = ⊤ ↔ ρ.IsSmooth :=
   ⟨isSmooth_of_span_invariants_eq_top hsemi, fun _ ↦ span_invariants_eq_top_of_isSmooth hsemi⟩
 
-/-- **Effectiveness of smooth semilinear Galois descent.** For a Galois extension `L / k` and a
-smooth semilinear representation `ρ` of `Gal(L/k)` on `V`, the canonical scalar-extension map
-`L ⊗[k] ρ.invariants →ₗ[L] V` is bijective. -/
+/-- *Effectiveness of smooth semilinear Galois descent.* For a Galois extension $`L / k` and a
+smooth semilinear representation {lean}`ρ` of $`\operatorname{Gal}(L/k)` on {lean}`V`, the canonical
+scalar-extension map {lean}`L ⊗[k] ρ.invariants →ₗ[L] V` is bijective. -/
 theorem liftBaseChange_invariants_bijective [IsGalois k L]
     {ρ : Representation k Gal(L/k) V} [ρ.IsSmooth]
     (hsemi : ∀ (g : Gal(L/k)) (a : L) (v : V), ρ g (a • v) = g a • ρ g v) :
@@ -419,10 +435,12 @@ theorem liftBaseChange_invariants_bijective [IsGalois k L]
       Subtype.val_injective hs)
     (span_invariants_eq_top_of_isSmooth hsemi)
 
-/-- **Smooth semilinear Galois descent from a `Gal(E/k)`-semilinear group action.** For a Galois
-extension `E / k`, if `act g : V →ₛₗ[g.toRingHom] V` is a smooth left group action on an
-`E`-vector space `V` whose invariants are the image of an injective `k`-linear map `incl : W →+ V`,
-then any `E`-linear map `Φ : E ⊗[k] W →ₗ[E] V` with `Φ (a ⊗ₜ w) = a • incl w` is bijective. -/
+/-- *Smooth semilinear Galois descent from a $`\operatorname{Gal}(E/k)`-semilinear group action.*
+For a Galois extension $`E / k`, if $`\operatorname{act}(g)`, a $`g`-semilinear map from $`V` to
+$`V`, is a smooth left group action on an {lean}`E`-vector space {lean}`V` whose invariants are the
+image of an injective {lean}`k`-linear map {lean}`incl : W →+ V`, then any {lean}`E`-linear map
+{lean}`Φ : E ⊗[k] W →ₗ[E] V` with {lean}`∀ (a : E) (w : W), Φ (a ⊗ₜ w) = a • incl w` is bijective.
+-/
 theorem bijective_of_smooth_semilinear
     {k E V W : Type*} [Field k] [Field E] [Algebra k E] [IsGalois k E]
     [AddCommGroup V] [Module E V] [AddCommGroup W] [Module k W]

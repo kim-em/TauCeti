@@ -8,70 +8,92 @@ module
 public import TauCeti.RepresentationTheory.DiscreteSeries.HolomorphicWeight
 public import TauCeti.RepresentationTheory.DiscreteSeries.LowestKType.Basic
 import TauCeti.Algebra.Ring.Int.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Holomorphic chamber parameters and lowest `K`-types
+# Holomorphic chamber parameters and lowest $`K`-types
 
-For a sign vector `ε : n → ℤˣ` on a finite index type `n` and a positive-first ordering
-`o : n → ℤ` (`TauCeti.DiscreteSeries.IsPosFirstOrder`), the **holomorphic chamber** consists of
-doubled Harish-Chandra parameters `l : n → ℤ` that decrease strictly along `o` within each sign
-block and increase across the sign boundary (`ε a = 1`, `ε b = -1` implies `l a < l b`).
+For a sign vector $`\varepsilon : n \to \mathbb{Z}^x` on a finite index type $`n` and a
+positive-first ordering $`o : n \to \mathbb{Z}` ({name}`TauCeti.DiscreteSeries.IsPosFirstOrder`),
+the *holomorphic chamber* consists of doubled Harish-Chandra parameters $`l : n \to \mathbb{Z}` that
+decrease strictly along $`o` within each sign block and increase across the sign boundary
+($`\varepsilon a = 1`, $`\varepsilon b = -1` implies $`l(a) < l(b)`).
 
-Given a weight `w : n → ℤ`, its holomorphic-chamber doubled parameter is
-`TauCeti.DiscreteSeries.holParam o w = 2 * w + twoRhoOn (-o) (fun _ _ ↦ True)`, whose `a`-th entry
-is `2 * w a + (#{b | o a < o b} - #{b | o b < o a})`. This file establishes the bidirectional
-correspondence between `K`-dominant weights with a holomorphic gap
-(`TauCeti.DiscreteSeries.HasHolGap`) and holomorphic-chamber parameters with a cross-sign gap
-(`TauCeti.DiscreteSeries.HasGap`):
+Given a weight $`w : n \to \mathbb{Z}`, its holomorphic-chamber doubled parameter is
+$`\operatorname{holParam}(o, w) = 2 w + \operatorname{twoRhoOn}(-o, \operatorname{True})`, whose
+$`a`-th entry is $`2 w(a) + (\#\{b \mid o(a) < o(b)\} - \#\{b \mid o(b) < o(a)\})`. This file
+establishes the bidirectional correspondence between $`K`-dominant weights with a holomorphic gap
+({name}`TauCeti.DiscreteSeries.HasHolGap`) and holomorphic-chamber parameters with a cross-sign gap
+({name}`TauCeti.DiscreteSeries.HasGap`):
 
-* **Forward direction**: when `w` is `K`-dominant for an injective `o` and satisfies
-  `HasHolGap ε w γ` with `Fintype.card n ≤ γ` and `gap + Fintype.card n ≤ γ + 1`, the parameter
-  `l = holParam o w` satisfies `HasGap gap ε l`; when `o` is positive-first, it also satisfies
-  `lowestKType ε l = w`.
-* **Reverse direction**: for a positive-first ordering `o` (`IsPosFirstOrder ε o`) and any parameter
-  `l` in the holomorphic chamber whose entries have the parity of `Fintype.card n - 1`,
-  `holParam o (lowestKType ε l) = l`; if moreover `HasGap gap ε l` and `ε a = 1`, `ε b = -1` implies
-  `l a < l b`, then `lowestKType ε l` satisfies `HasHolGap ε (lowestKType ε l) (gap + 1)`.
+* *Forward direction*: when $`w` is $`K`-dominant for an injective $`o` and satisfies
+  {forward_lean (ns := TauCeti.DiscreteSeries)}`HasHolGap ε w γ` with
+  $`\operatorname{card}(n) \le \gamma` and $`\mathrm{gap} + \operatorname{card}(n) \le \gamma + 1`,
+  the parameter $`l = \operatorname{holParam}(o, w)` satisfies
+  $`\operatorname{HasGap}(\mathrm{gap}, \varepsilon, l)`; when $`o` is positive-first, it also
+  satisfies $`\operatorname{lowestKType}(\varepsilon, l) = w`.
+* *Reverse direction*: for a positive-first ordering $`o`
+  ({forward_lean (ns := TauCeti.DiscreteSeries)}`IsPosFirstOrder ε o`) and any parameter $`l` in the
+  holomorphic chamber whose entries have the parity of $`\operatorname{card}(n) - 1`,
+  $`\operatorname{holParam}(o, \operatorname{lowestKType}(\varepsilon, l)) = l`; if moreover
+  $`\operatorname{HasGap}(\mathrm{gap}, \varepsilon, l)` and $`\varepsilon a = 1`,
+  $`\varepsilon b = -1` implies $`l(a) < l(b)`, then $`\operatorname{lowestKType}(\varepsilon, l)`
+  satisfies
+  $`\operatorname{HasHolGap}(\varepsilon, \operatorname{lowestKType}(\varepsilon, l), \mathrm{gap} + 1)`.
 
 ## Main definitions
 
-* `TauCeti.DiscreteSeries.holParam`: the doubled parameter `2 * w + twoRhoOn (-o) (fun _ _ ↦ True)`.
+* {forward}`TauCeti.DiscreteSeries.holParam`: the doubled parameter
+  $`2 w + \operatorname{twoRhoOn}(-o, \operatorname{True})`.
 
 ## Main results
 
-* `TauCeti.DiscreteSeries.holParam_def`, `TauCeti.DiscreteSeries.holParam_apply`,
-  `TauCeti.DiscreteSeries.holParam_apply_eq_card_sub`,
-  `TauCeti.DiscreteSeries.even_holParam_add_card_sub_one`:
-  unfolding equations and parity of `holParam o w`.
-* `TauCeti.DiscreteSeries.injective_of_holChamber`: injectivity of any parameter strictly
-  decreasing within each sign block along an injective `o` and strictly increasing across the sign
+* {forward}`TauCeti.DiscreteSeries.holParam_def`, {forward}`TauCeti.DiscreteSeries.holParam_apply`,
+  {forward}`TauCeti.DiscreteSeries.holParam_apply_eq_card_sub`,
+  {forward}`TauCeti.DiscreteSeries.even_holParam_add_card_sub_one`:
+  unfolding equations and parity of $`\operatorname{holParam}(o, w)`.
+* {forward}`TauCeti.DiscreteSeries.injective_of_holChamber`: injectivity of any parameter strictly
+  decreasing within each sign block along an injective $`o` and strictly increasing across the sign
   boundary.
-* `TauCeti.DiscreteSeries.holParam_add_two_le_of_same_sign`,
-  `TauCeti.DiscreteSeries.holParam_lt_of_same_sign`,
-  `TauCeti.DiscreteSeries.le_holParam_sub_of_hasHolGap`,
-  `TauCeti.DiscreteSeries.holParam_lt_of_hasHolGap`: intra-block monotonicity and cross-block jump
-  bounds for `holParam o w`.
-* `TauCeti.DiscreteSeries.hasGap_holParam`: `HasGap gap ε (holParam o w)` under the sharp
-  thresholds `Fintype.card n ≤ γ` and `gap + Fintype.card n ≤ γ + 1`.
-* `TauCeti.DiscreteSeries.holParam_lowestKType_eq`: `holParam o (lowestKType ε l) = l` for a
-  positive-first ordering `o` (`IsPosFirstOrder ε o`) and any parameter `l` in the holomorphic
-  chamber whose entries have the parity of `Fintype.card n - 1`.
-* `TauCeti.DiscreteSeries.lowestKType_holParam`: `lowestKType ε (holParam o w) = w` for a
-  positive-first ordering `o` (`IsPosFirstOrder ε o`), `K`-dominant `w`, and `γ ≥ card n`.
-* `TauCeti.DiscreteSeries.hasHolGap_lowestKType_of_holChamber`: converse holomorphic-gap bound
-  `HasHolGap ε (lowestKType ε l) (gap + 1)` from `HasGap gap ε l` and the cross-sign inequality.
+* {forward}`TauCeti.DiscreteSeries.holParam_add_two_le_of_same_sign`,
+  {forward}`TauCeti.DiscreteSeries.holParam_lt_of_same_sign`,
+  {forward}`TauCeti.DiscreteSeries.le_holParam_sub_of_hasHolGap`,
+  {forward}`TauCeti.DiscreteSeries.holParam_lt_of_hasHolGap`: intra-block monotonicity and
+  cross-block jump bounds for $`\operatorname{holParam}(o, w)`.
+* {forward}`TauCeti.DiscreteSeries.hasGap_holParam`:
+  $`\operatorname{HasGap}(\mathrm{gap}, \varepsilon, \operatorname{holParam}(o, w))` under the sharp
+  thresholds $`\operatorname{card}(n) \le \gamma` and
+  $`\mathrm{gap} + \operatorname{card}(n) \le \gamma + 1`.
+* {forward}`TauCeti.DiscreteSeries.holParam_lowestKType_eq`:
+  $`\operatorname{holParam}(o, \operatorname{lowestKType}(\varepsilon, l)) = l` for a positive-first
+  ordering $`o` ({forward_lean (ns := TauCeti.DiscreteSeries)}`IsPosFirstOrder ε o`) and any
+  parameter $`l` in the holomorphic chamber whose entries have the parity of
+  $`\operatorname{card}(n) - 1`.
+* {forward}`TauCeti.DiscreteSeries.lowestKType_holParam`:
+  $`\operatorname{lowestKType}(\varepsilon, \operatorname{holParam}(o, w)) = w` for a positive-first
+  ordering $`o` ({forward_lean (ns := TauCeti.DiscreteSeries)}`IsPosFirstOrder ε o`), $`K`-dominant
+  $`w`, and $`\gamma \ge \operatorname{card} n`.
+* {forward}`TauCeti.DiscreteSeries.hasHolGap_lowestKType_of_holChamber`: converse holomorphic-gap
+  bound
+  $`\operatorname{HasHolGap}(\varepsilon, \operatorname{lowestKType}(\varepsilon, l), \mathrm{gap} + 1)`
+  from $`\operatorname{HasGap}(\mathrm{gap}, \varepsilon, l)` and the cross-sign inequality.
 
 ## References
 
-* Harish-Chandra, *Representations of semisimple Lie groups. IV–VI*, Amer. J. Math. 77–78
-  (1955–1956), and A. W. Knapp, *Representation Theory of Semisimple Groups*, Chapter VI, for
-  holomorphic discrete series and their lowest `K`-types.
-* Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-  `grh/src/Lib/DiscreteSeries/Holomorphic/ModelFunction.lean`, declarations
-  `New.hasLargeGap_and_order_of_hasHolGap` and `New.lowestKType_eq_of_order`, generalized to
-  arbitrary gap thresholds `gap` and augmented with the reverse holomorphic-chamber
-  characterization.
+* Harish-Chandra, _Representations of semisimple Lie groups. IV–VI_, Amer. J. Math. 77–78
+  (1955–1956), and A. W. Knapp, _Representation Theory of Semisimple Groups_, Chapter VI, for
+  holomorphic discrete series and their lowest $`K`-types.
+* Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), file [grh/src/Lib/DiscreteSeries/Holomorphic/ModelFunction.lean][ModelFunction],
+  the source's large-gap-and-order-of-holomorphic-gap lemma and its lowest-K-type-of-order
+  lemma, generalized to arbitrary gap thresholds $`\mathrm{gap}` and augmented with the reverse
+  holomorphic-chamber characterization.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[ModelFunction]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Holomorphic/ModelFunction.lean
 -/
 
 public section
@@ -82,22 +104,23 @@ namespace TauCeti.DiscreteSeries
 
 variable {n : Type*} [Fintype n]
 
-/-- The doubled Harish-Chandra parameter `l = 2 w + 2 ρ(-o)` attached to an ordering `o : n → ℤ`
-and a weight `w : n → ℤ`. Its `a`-th entry is `2 * w a + (#{b | o a < o b} - #{b | o b < o a})`. -/
+/-- The doubled Harish-Chandra parameter $`l = 2 w + 2 \rho(-o)` attached to an ordering
+$`o : n \to \mathbb{Z}` and a weight $`w : n \to \mathbb{Z}`. Its $`a`-th entry is
+$`2 w(a) + (\#\{b \mid o(a) < o(b)\} - \#\{b \mid o(b) < o(a)\})`. -/
 def holParam (o : n → ℤ) (w : n → ℤ) : n → ℤ :=
   2 * w + twoRhoOn (-o) (fun _ _ ↦ True)
 
-/-- Unfolding lemma for `holParam`. -/
+/-- Unfolding lemma for {name}`holParam`. -/
 theorem holParam_def (o w : n → ℤ) :
     holParam o w = 2 * w + twoRhoOn (-o) (fun _ _ ↦ True) :=
   (rfl)
 
-/-- Pointwise unfolding of `holParam` in terms of `twoRhoOn o`. -/
+/-- Pointwise unfolding of {name}`holParam` in terms of {lean}`twoRhoOn o`. -/
 theorem holParam_apply (o : n → ℤ) (w : n → ℤ) (a : n) :
     holParam o w a = 2 * w a - twoRhoOn o (fun _ _ ↦ True) a := by
   simp [holParam_def, sub_eq_add_neg]
 
-/-- Explicit count formula for `holParam o w a`. -/
+/-- Explicit count formula for {lean}`holParam o w a`. -/
 theorem holParam_apply_eq_card_sub (o : n → ℤ) (w : n → ℤ) (a : n) :
     holParam o w a =
       2 * w a + ((univ.filter fun b : n ↦ o a < o b).card : ℤ) -
@@ -106,7 +129,8 @@ theorem holParam_apply_eq_card_sub (o : n → ℤ) (w : n → ℤ) (a : n) :
   simp only [true_and]
   omega
 
-/-- For any injective ordering `o`, every entry of `holParam o w` has the parity of `card n - 1`. -/
+/-- For any injective ordering {lean}`o`, every entry of {lean}`holParam o w` has the parity of
+$`\operatorname{card} n - 1`. -/
 theorem even_holParam_add_card_sub_one {o : n → ℤ} (ho : Function.Injective o) (w : n → ℤ)
     (a : n) :
     Even (holParam o w a + Fintype.card n - 1) := by
@@ -120,8 +144,9 @@ theorem even_holParam_add_card_sub_one {o : n → ℤ} (ho : Function.Injective 
   exact (even_two_mul (w a)).add hrho
 
 omit [Fintype n] in
-/-- Any map `l : n → β` that decreases strictly along an injective ordering `o` within each sign
-block of `ε : n → ℤˣ` and increases strictly across the sign boundary is injective. -/
+/-- Any map $`l : n \to \beta` that decreases strictly along an injective ordering {lean}`o` within
+each sign block of $`\varepsilon : n \to \mathbb{Z}^x` and increases strictly across the sign
+boundary is injective. -/
 theorem injective_of_holChamber {α β : Type*} [LinearOrder α] [Preorder β]
     {ε : n → ℤˣ} {o : n → α} {l : n → β} (ho : Function.Injective o)
     (hsame : ∀ a b : n, ε a = ε b → o a < o b → l b < l a)
@@ -137,8 +162,8 @@ theorem injective_of_holChamber {α β : Type*} [LinearOrder α] [Preorder β]
     · exact absurd hab (hcross a b ha hb).ne
     · exact absurd hab (hcross b a hb ha).ne'
 
-/-- Within an `ε`-block, a `K`-dominant weight `w` produces a `holParam o w` that decreases
-strictly (by at least `2`) along `o`. -/
+/-- Within an {lean}`ε`-block, a $`K`-dominant weight {lean}`w` produces a {lean}`holParam o w` that
+decreases strictly (by at least $`2`) along {lean}`o`. -/
 theorem holParam_add_two_le_of_same_sign {α : Type*} {ε : n → α} {o w : n → ℤ}
     (hw : IsKDominant ε o w) {a b : n} (hε : ε a = ε b) (hab : o a < o b) :
     holParam o w b + 2 ≤ holParam o w a := by
@@ -147,14 +172,17 @@ theorem holParam_add_two_le_of_same_sign {α : Type*} {ε : n → α} {o w : n �
   rw [holParam_apply, holParam_apply]
   omega
 
-/-- Within an `ε`-block, `holParam o w` decreases strictly along `o` when `w` is `K`-dominant. -/
+/-- Within an {lean}`ε`-block, {lean}`holParam o w` decreases strictly along {lean}`o` when
+{lean}`w` is $`K`-dominant. -/
 theorem holParam_lt_of_same_sign {α : Type*} {ε : n → α} {o w : n → ℤ} (hw : IsKDominant ε o w)
     {a b : n} (hε : ε a = ε b) (hab : o a < o b) :
     holParam o w b < holParam o w a := by
   linarith [holParam_add_two_le_of_same_sign hw hε hab]
 
-/-- Across the sign boundary (`ε a = 1`, `ε b = -1`), a holomorphic gap `γ` yields a lower bound
-`2 * (γ - (card n - 1)) ≤ holParam o w b - holParam o w a`, for any ordering `o`. -/
+/-- Across the sign boundary ({lean}`ε a = 1`, {lean}`ε b = -1`), a holomorphic gap {lean}`γ` yields
+a lower bound
+$`2 \cdot (\gamma - (\operatorname{card} n - 1)) \le \operatorname{holParam}(o, w, b) - \operatorname{holParam}(o, w, a)`,
+for any ordering {lean}`o`. -/
 theorem le_holParam_sub_of_hasHolGap {ε : n → ℤˣ} {o w : n → ℤ}
     {γ : ℕ} (hgap : HasHolGap ε w γ) {a b : n} (ha : ε a = 1) (hb : ε b = -1) :
     2 * ((γ : ℤ) - ((Fintype.card n : ℤ) - 1)) ≤ holParam o w b - holParam o w a := by
@@ -163,8 +191,8 @@ theorem le_holParam_sub_of_hasHolGap {ε : n → ℤˣ} {o w : n → ℤ}
   rw [holParam_apply, holParam_apply]
   omega
 
-/-- When `Fintype.card n ≤ γ`, `holParam o w` increases strictly across the sign boundary from
-`+1` to `-1`, for any ordering `o`. -/
+/-- When {lean}`Fintype.card n ≤ γ`, {lean}`holParam o w` increases strictly across the sign
+boundary from $`+1` to $`-1`, for any ordering {lean}`o`. -/
 theorem holParam_lt_of_hasHolGap {ε : n → ℤˣ} {o w : n → ℤ}
     {γ : ℕ} (hgap : HasHolGap ε w γ) (hγ : Fintype.card n ≤ γ)
     {a b : n} (ha : ε a = 1) (hb : ε b = -1) :
@@ -172,9 +200,10 @@ theorem holParam_lt_of_hasHolGap {ε : n → ℤˣ} {o w : n → ℤ}
   have h := le_holParam_sub_of_hasHolGap (o := o) hgap ha hb
   omega
 
-/-- **Holomorphic chamber gap theorem (sharp thresholds).** For an injective ordering `o`,
-`IsKDominant ε o w`, and `HasHolGap ε w γ`, if `Fintype.card n ≤ γ` and
-`gap + Fintype.card n ≤ γ + 1`, then `holParam o w` satisfies `HasGap gap ε (holParam o w)`. -/
+/-- *Holomorphic chamber gap theorem (sharp thresholds).* For an injective ordering {lean}`o`,
+{lean}`IsKDominant ε o w`, and {lean}`HasHolGap ε w γ`, if {lean}`Fintype.card n ≤ γ` and
+{lean}`gap + Fintype.card n ≤ γ + 1`, then {lean}`holParam o w` satisfies
+{lean}`HasGap gap ε (holParam o w)`. -/
 theorem hasGap_holParam {ε : n → ℤˣ} {o w : n → ℤ} (ho : Function.Injective o)
     (hw : IsKDominant ε o w) {gap γ : ℕ} (hgap : HasHolGap ε w γ)
     (hγ_card : Fintype.card n ≤ γ) (hγ_gap : gap + Fintype.card n ≤ γ + 1) :
@@ -191,10 +220,10 @@ theorem hasGap_holParam {ε : n → ℤˣ} {o w : n → ℤ} (ho : Function.Inje
     · have h := le_holParam_sub_of_hasHolGap (o := o) hgap hb ha
       exact le_trans (by omega) (le_abs_self _)
 
-/-- **Lowest `K`-type identity in the holomorphic chamber.** For a positive-first ordering `o`
-(`IsPosFirstOrder ε o`), if `l : n → ℤ` has the parity of `card n - 1`, decreases strictly along `o`
-within each sign block, and increases from sign `+1` to sign `-1`, then
-`holParam o (lowestKType ε l) = l`. -/
+/-- *Lowest $`K`-type identity in the holomorphic chamber.* For a positive-first ordering {lean}`o`
+({lean}`IsPosFirstOrder ε o`), if $`l : n \to \mathbb{Z}` has the parity of
+$`\operatorname{card} n - 1`, decreases strictly along {lean}`o` within each sign block, and
+increases from sign $`+1` to sign $`-1`, then {lean}`holParam o (lowestKType ε l) = l`. -/
 theorem holParam_lowestKType_eq {ε : n → ℤˣ} {o l : n → ℤ} (ho : IsPosFirstOrder ε o)
     (hpar : ∀ a : n, Even (l a + Fintype.card n - 1))
     (hsame : ∀ a b : n, ε a = ε b → o a < o b → l b < l a)
@@ -225,9 +254,9 @@ theorem holParam_lowestKType_eq {ε : n → ℤˣ} {o l : n → ℤ} (ho : IsPos
   rw [holParam_apply]
   omega
 
-/-- **Inversion of `holParam` by `lowestKType`.** For a positive-first ordering `o`
-(`IsPosFirstOrder ε o`) and a `K`-dominant weight `w` with holomorphic gap `γ ≥ card n`, the
-lowest `K`-type of `holParam o w` is `w`. -/
+/-- *Inversion of {name}`holParam` by {name}`lowestKType`.* For a positive-first ordering {lean}`o`
+({lean}`IsPosFirstOrder ε o`) and a $`K`-dominant weight {lean}`w` with holomorphic gap
+$`\gamma \ge \operatorname{card} n`, the lowest $`K`-type of {lean}`holParam o w` is {lean}`w`. -/
 theorem lowestKType_holParam {ε : n → ℤˣ} {o w : n → ℤ} (ho : IsPosFirstOrder ε o)
     (hw : IsKDominant ε o w) {γ : ℕ} (hgap : HasHolGap ε w γ) (hγ : Fintype.card n ≤ γ) :
     lowestKType ε (holParam o w) = w := by
@@ -240,9 +269,10 @@ theorem lowestKType_holParam {ε : n → ℤˣ} {o w : n → ℤ} (ho : IsPosFir
   rw [holParam_apply, holParam_apply] at h
   omega
 
-/-- **Converse holomorphic gap in the holomorphic chamber.** For any `HasGap gap ε l` parameter
-that increases across the sign boundary (`ε a = 1`, `ε b = -1` implies `l a < l b`), the lowest
-`K`-type `lowestKType ε l` satisfies `HasHolGap ε (lowestKType ε l) (gap + 1)`. -/
+/-- *Converse holomorphic gap in the holomorphic chamber.* For any {lean}`HasGap gap ε l` parameter
+that increases across the sign boundary ($`\varepsilon a = 1`, $`\varepsilon b = -1` implies
+$`l(a) < l(b)`), the lowest $`K`-type {lean}`lowestKType ε l` satisfies
+{lean}`HasHolGap ε (lowestKType ε l) (gap + 1)`. -/
 theorem hasHolGap_lowestKType_of_holChamber {ε : n → ℤˣ} {l : n → ℤ} {gap : ℕ}
     (hg : HasGap gap ε l) (hcross : ∀ a b : n, ε a = 1 → ε b = -1 → l a < l b) :
     HasHolGap ε (lowestKType ε l) (gap + 1) := by

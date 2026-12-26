@@ -13,44 +13,51 @@ import Mathlib.LinearAlgebra.Matrix.Nondegenerate
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import TauCeti.Algebra.BigOperators.ZPow
 import TauCeti.Algebra.CharP.LinearMaps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `Irr_z`-block of the Cartan matrix and multiplicative functions
+# The $`\operatorname{Irr}_z`-block of the Cartan matrix and multiplicative functions
 
-Let `A` be a finite ring annihilated by `ℓ : ℕ` (so `(ℓ : A) = 0`) and let `a ∈ Set.center A` be a
-central element. Fix finite exhaustive families `(P i)` and `(S i)` of pairwise nonisomorphic
-indecomposable projectives and simple `A`-modules with surjective covering maps `π j : P j ↠ S j`.
+Let $`A` be a finite ring annihilated by $`\mathcal{l} : \mathbb{N}` (so $`(\mathcal{l} : A) = 0`)
+and let $`a \in Z(A)` be a central element. Fix finite exhaustive families $`(P\ i)` and $`(S_i)`
+of pairwise nonisomorphic indecomposable projectives and simple $`A`-modules with surjective
+covering maps $`\pi j : P j \twoheadrightarrow S j`.
 
-This file proves the equivalence between nonsingularity of the `Irr_z`-block `C_z` of the Cartan
-matrix (`TauCeti.cartanZBlock`) and the vanishing principle for `ℚ≥0`-valued functions
-multiplicative in short exact sequences on the class `𝒞` of finite `A`-modules (automatically
-killed by `ℓ`) on which `a` fixes no nonzero vector
-(`TauCeti.det_cartanZBlock_ne_zero_iff_forall_multiplicative_eq_one`): `det C_z ≠ 0` holds if and
-only if every such multiplicative function equal to `1` on projective modules in `𝒞` is
-identically `1` on `𝒞`.
+This file proves the equivalence between nonsingularity of the $`\operatorname{Irr}_z`-block $`C_z`
+of the Cartan matrix ({name}`TauCeti.cartanZBlock`) and the vanishing principle for
+$`\mathbb{Q}\ge0`-valued functions multiplicative in short exact sequences on the class
+$`\mathcal{C}` of finite $`A`-modules (automatically killed by $`\mathcal{l}`) on which $`a` fixes
+no nonzero vector ({forward}`TauCeti.det_cartanZBlock_ne_zero_iff_forall_multiplicative_eq_one`):
+$`\det C_z \ne 0` holds if and only if every such multiplicative function equal to $`1` on
+projective modules in $`\mathcal{C}` is identically $`1` on $`\mathcal{C}`.
 
 ## Proof
 
-1. **Forward direction (`det C_z ≠ 0 → φ = 1`)**: expanding `φ(P j) = 1` along composition
-   factors gives `φ(S j) ≠ 0` (since `[P j : S j] ≥ 1`) and `(C_z)ᵀ (log φ(S i)) = 0`, forcing
-   `φ(S i) = 1` for all `i ∈ Irr_z` and hence `φ(M) = 1` on `𝒞`.
-2. **Converse (`φ = 1 → det C_z ≠ 0`)**: if `det C_z = 0`, `Matrix.exists_vecMul_eq_zero_iff`
-   produces a nonzero integer vector `v` with `v ᵥ* C_z = 0`, and
-   `M ↦ ∏_{i ∈ Irr_z} (2 ^ v i) ^ [M : S i]` is multiplicative in short exact sequences, equals `1`
-   on every finitely generated projective `A`-module (as `Q` expands in `K₀(proj A)` as a
-   combination of the `P j`, and `[P j : S i] = 0` for `j ∉ Irr_z`), yet evaluates to
-   `2 ^ v i₀ ≠ 1` on a simple module `S i₀` with `v i₀ ≠ 0`.
+1. *Forward direction ($`\det C_z \ne 0 \to \varphi = 1`)*: expanding $`\varphi(P j) = 1` along
+   composition factors gives $`\varphi(S j) \ne 0` (since $`[P j : S j] \ge 1`) and
+   $`(C_z)^T (\log \varphi(S i)) = 0`, forcing $`\varphi(S i) = 1` for all
+   $`i \in \operatorname{Irr}_z` and hence $`\varphi(M) = 1` on $`\mathcal{C}`.
+2. *Converse ($`\varphi = 1 \to \det C_z \ne 0`)*: if $`\det C_z = 0`,
+   {name}`Matrix.exists_vecMul_eq_zero_iff` produces a nonzero integer vector $`v` with
+   $`v \cdot C_z = 0`, and $`M \mapsto \prod_{i \in \operatorname{Irr}_z} (2^{v i})^{[M : S i]}` is
+   multiplicative in short exact sequences, equals $`1` on every finitely generated projective
+   $`A`-module (as $`Q` expands in $`K_0(\operatorname{proj}(A))` as a combination of the $`P j`,
+   and $`[P j : S i] = 0` for $`j \notin \operatorname{Irr}_z`), yet evaluates to $`2^v i_0 \ne 1`
+   on a simple module $`S i_0` with $`v i_0 \ne 0`.
 
 ## Main results
 
-* `TauCeti.det_cartanZBlock_ne_zero_iff_forall_multiplicative_eq_one`: over a finite ring `A` with
-  `(ℓ : A) = 0` and central `a ∈ Set.center A`, `det C_z ≠ 0` holds if and only if every
-  `ℚ≥0`-valued function multiplicative in short exact sequences on `𝒞` and equal to `1` on
-  projective modules in `𝒞` is identically `1` on `𝒞`.
+* {forward}`TauCeti.det_cartanZBlock_ne_zero_iff_forall_multiplicative_eq_one`: over a finite ring
+  $`A` with $`(\mathcal{l} : A) = 0` and central $`a \in Z(A)`, $`\det C_z \ne 0` holds if and
+  only if every $`\mathbb{Q}\ge0`-valued function multiplicative in short exact sequences on
+  $`\mathcal{C}` and equal to $`1` on projective modules in $`\mathcal{C}` is identically $`1` on
+  $`\mathcal{C}`.
 
 ## References
 
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., Chapter I, Lemma 2.10.
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., Chapter I, Lemma 2.10.
 * Ibrahim Assem, Daniel Simson and Andrzej Skowroński, *Elements of the Representation Theory of
   Associative Algebras I*, Chapter III, Section 3.
 -/
@@ -64,13 +71,13 @@ namespace TauCeti
 
 universe u v
 
-/-! ### Equivalence with multiplicative functions on `𝒞` -/
+/-! ### Equivalence with multiplicative functions on $`\mathcal{C}` -/
 
 section MultiplicativeEquiv
 
 open Classical in
-/-- Log-kernel step: if `det C_z ≠ 0`, `c i ≠ 0`, and `∏ i, c i ^ C_z(i, j) = 1` for every
-`j ∈ Irr_z`, then `c i = 1` for all `i ∈ Irr_z`. -/
+/-- Log-kernel step: if $`\det C_z \ne 0`, {lean}`c i ≠ 0`, and $`\prod_i c i^{C_z(i, j)} = 1` for
+every $`j \in \operatorname{Irr}_z`, then {lean}`c i = 1` for all $`i \in \operatorname{Irr}_z`. -/
 private theorem eq_one_of_prod_pow_cartanZBlock_eq_one
     {A : Type u} [Ring A] [IsArtinianRing A] {a : A}
     {I : Type v} [Fintype I] [DecidableEq I]
@@ -116,8 +123,9 @@ private theorem eq_one_of_prod_pow_cartanZBlock_eq_one
   exact_mod_cast Real.eq_one_of_pos_of_log_eq_zero hpos hlog0
 
 open Classical in
-/-- Forward direction of `det_cartanZBlock_ne_zero_iff_forall_multiplicative_eq_one`: if
-`det C_z ≠ 0`, then every multiplicative function on `𝒞` equal to `1` on projectives is `1`. -/
+/-- Forward direction of {forward}`det_cartanZBlock_ne_zero_iff_forall_multiplicative_eq_one`: if
+$`\det C_z \ne 0`, then every multiplicative function on $`\mathcal{C}` equal to $`1` on projectives
+is $`1`. -/
 private theorem forall_multiplicative_eq_one_of_det_cartanZBlock_ne_zero
     {A : Type u} [Ring A] [Finite A]
     {ℓ : ℕ} (hℓ : (ℓ : A) = 0) {a : A} (ha : a ∈ Set.center A)
@@ -183,8 +191,8 @@ private theorem forall_multiplicative_eq_one_of_det_cartanZBlock_ne_zero
   exact Finset.prod_eq_one fun i _ ↦ by rw [hφS_eq_one i, one_pow]
 
 open Classical in
-/-- Test function `M ↦ ∏ i, (2 ^ v i) ^ [M : S i]` on finite-length `A`-modules (extended by `1`
-outside finite-length modules). -/
+/-- Test function $`M \mapsto \prod_i (2^{v i})^{[M : S i]}` on finite-length {lean}`A`-modules
+(extended by $`1` outside finite-length modules). -/
 private noncomputable def prodTwoZpow
     {A : Type u} [Ring A]
     {I : Type v} [Fintype I] (S : I → FGModuleCat.{u} A) (v : I → ℤ)
@@ -195,7 +203,7 @@ private noncomputable def prodTwoZpow
   else 1
 
 open Classical in
-/-- Value of `prodTwoZpow` on a finite-length module. -/
+/-- Value of {name}`prodTwoZpow` on a finite-length module. -/
 private theorem prodTwoZpow_of_finite
     {A : Type u} [Ring A]
     {I : Type v} [Fintype I] (S : I → FGModuleCat.{u} A) (v : I → ℤ)
@@ -205,7 +213,7 @@ private theorem prodTwoZpow_of_finite
   simp only [prodTwoZpow, hfl, and_self, ↓reduceDIte]
 
 open Classical in
-/-- `prodTwoZpow` is multiplicative in short exact sequences of finite modules. -/
+/-- {name}`prodTwoZpow` is multiplicative in short exact sequences of finite modules. -/
 private theorem multiplicativeInClass_prodTwoZpow
     {A : Type u} [Ring A] {a : A} {ℓ : ℕ}
     {I : Type v} [Fintype I] (S : I → FGModuleCat.{u} A) (v : I → ℤ) :
@@ -221,8 +229,8 @@ private theorem multiplicativeInClass_prodTwoZpow
     (fun i ↦ (2 : ℚ≥0) ^ v i) (fun i ↦ (S i : Type u)) hT
 
 open Classical in
-/-- If `v ᵥ* C_z = 0`, then `prodTwoZpow (fun i ↦ S i.val) v Q = 1` for every finitely generated
-projective `A`-module `Q`. -/
+/-- If $`v \cdot C_z = 0`, then {lean}`prodTwoZpow (fun i ↦ S i.val) v Q = 1` for every finitely
+generated projective {lean}`A`-module {lean}`Q`. -/
 private theorem prodTwoZpow_eq_one_of_projective
     {A : Type u} [Ring A] [IsArtinianRing A] {a : A} (ha : a ∈ Set.center A)
     {I : Type v} [Fintype I]
@@ -272,9 +280,9 @@ private theorem prodTwoZpow_eq_one_of_projective
     hsum_zero, zpow_zero]
 
 open Classical in
-/-- Converse direction of `det_cartanZBlock_ne_zero_iff_forall_multiplicative_eq_one`: if
-`det C_z = 0`, a nonzero integer vector in `ker C_zᵀ` yields a nontrivial multiplicative function
-on `𝒞` equal to `1` on projectives. -/
+/-- Converse direction of {forward}`det_cartanZBlock_ne_zero_iff_forall_multiplicative_eq_one`: if
+$`\det C_z = 0`, a nonzero integer vector in $`\ker C_z^T` yields a nontrivial multiplicative
+function on $`\mathcal{C}` equal to $`1` on projectives. -/
 private theorem det_cartanZBlock_ne_zero_of_forall_multiplicative_eq_one
     {A : Type u} [Ring A] [Finite A]
     {ℓ : ℕ} (hℓ : (ℓ : A) = 0) {a : A} (ha : a ∈ Set.center A)
@@ -321,13 +329,14 @@ private theorem det_cartanZBlock_ne_zero_of_forall_multiplicative_eq_one
   exact hi₀ ((zpow_eq_one_iff_right₀ (by norm_num) (by norm_num)).mp (hφ_val.symm.trans hφ_eq))
 
 open Classical in
-/-- **Equivalence between nonsingularity of `C_z` and the multiplicative-function principle.**
-Let `A` be a finite ring with `(ℓ : A) = 0`, `a ∈ Set.center A`, and `(P i)`, `(S i)` finite
-exhaustive families of pairwise nonisomorphic indecomposable projectives and simple `A`-modules
-with surjective covering maps `π j : P j ↠ S j`. Then `det C_z ≠ 0` holds if and only if every
-`ℚ≥0`-valued function `φ`, multiplicative in short exact sequences on finite `A`-modules (killed
-by `ℓ`) on which `a` fixes no nonzero vector and equal to `1` on projective such modules, is
-identically `1` on all such modules. -/
+/-- *Equivalence between nonsingularity of $`C_z` and the multiplicative-function principle.* Let
+{lean}`A` be a finite ring with $`(\mathcal{l} : A) = 0`, {lean}`a ∈ Set.center A`, and $`(P\ i)`,
+$`(S_i)` finite exhaustive families of pairwise nonisomorphic indecomposable projectives and simple
+{lean}`A`-modules with surjective covering maps $`\pi j : P j \twoheadrightarrow S j`. Then
+$`\det C_z \ne 0` holds if and only if every $`\mathbb{Q}\ge0`-valued function $`\varphi`,
+multiplicative in short exact sequences on finite {lean}`A`-modules (killed by {lean}`ℓ`) on which
+{lean}`a` fixes no nonzero vector and equal to $`1` on projective such modules, is identically $`1`
+on all such modules. -/
 theorem det_cartanZBlock_ne_zero_iff_forall_multiplicative_eq_one
     {A : Type u} [Ring A] [Finite A]
     {ℓ : ℕ} (hℓ : (ℓ : A) = 0) {a : A} (ha : a ∈ Set.center A)

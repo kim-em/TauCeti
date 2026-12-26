@@ -12,34 +12,41 @@ public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Univer
 public import TauCeti.Algebra.GroupWithZero.Divisibility
 import TauCeti.RepresentationTheory.Invariants
 import TauCeti.RepresentationTheory.Induction.FrobeniusReciprocity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant dimensions on the Grothendieck group of a group algebra
 
-Let `G` be a finite group and `k` a field whose characteristic does not divide `#G`. Maschke's
+Let $`G` be a finite group and $`k` a field whose characteristic does not divide $`\#G`. Maschke's
 theorem makes the invariants functor exact, so the dimension of the invariant subspace is additive
 in short exact sequences of finite-dimensional representations
-(`FDRep.finrank_invariants_add_of_shortExact`). This file descends that dimension to a
-homomorphism
+({name (full := TauCeti.FDRep.finrank_invariants_add_of_shortExact)}`FDRep.finrank_invariants_add_of_shortExact`).
+This file descends that dimension to a homomorphism
 
-`finrankInvariantsK0 k G : G₀(k[G]) →+ ℤ`.
+{forward (full := TauCeti.finrankInvariantsK0)}`finrankInvariantsK0`
+$`: G_0(k[G]) \to_{+} \mathbb{Z}`.
 
 The Grothendieck ring product is induced by the tensor product of representations. Hence, for a
-fixed finite-dimensional representation `A`, multiplication by `[A]` followed by invariant
+fixed finite-dimensional representation $`A`, multiplication by $`[A]` followed by invariant
 dimension gives another additive homomorphism,
 
-`finrankTensorInvariantsK0 A : G₀(k[G]) →+ ℤ`,
+{forward (full := TauCeti.finrankTensorInvariantsK0)}`finrankTensorInvariantsK0`
+$`A : G_0(k[G]) \to_{+} \mathbb{Z}`,
 
-whose value at `[M]` is `dimₖ (M ⊗ A)^G`. This packages the semisimple representation-theoretic
-functional used in Euler characteristic calculations.
+whose value at $`[M]` is $`\dim_k (M \otimes A)^G`. This packages the semisimple
+representation-theoretic functional used in Euler characteristic calculations.
 
-Induction from a subgroup `S` does not change invariant dimension
-(`FDRep.finrank_invariants_indFDRep`), so `finrankInvariantsK0` is unchanged by induction on
-Grothendieck groups (`finrankInvariantsK0_indK0`).
+Induction from a subgroup $`S` does not change invariant dimension
+({name}`FDRep.finrank_invariants_indFDRep`), so
+{forward (full := TauCeti.finrankInvariantsK0)}`finrankInvariantsK0` is unchanged by induction on
+Grothendieck groups
+({forward (full := TauCeti.finrankInvariantsK0_indK0)}`finrankInvariantsK0_indK0`).
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Springer GTM 42 (1977), §§1.4 and 14.1.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Springer GTM 42 (1977), §§1.4 and 14.1.
 -/
 
 public section
@@ -53,9 +60,9 @@ universe u
 
 variable {k G : Type u} [Field k] [Group G] [Finite G] [NeZero (Nat.card G : k)]
 
-/-- **Invariant dimension on the group-algebra Grothendieck group.** When `#G` is nonzero in
-`k`, this homomorphism sends the class of a finite-dimensional representation `V` to
-`dimₖ(Vᴳ)`. -/
+/-- *Invariant dimension on the group-algebra Grothendieck group.* When $`\#G` is nonzero in
+{lean}`k`, this homomorphism sends the class of a finite-dimensional representation $`V` to
+$`\dim_k(V^G)`. -/
 noncomputable def finrankInvariantsK0 :
     ExactK0 (finiteModulesExactStructure k[G]) →+ ℤ :=
   liftFDRepK0 (fun V ↦ (Module.finrank k (Representation.invariants V.ρ) : ℤ))
@@ -63,7 +70,7 @@ noncomputable def finrankInvariantsK0 :
     exact_mod_cast FDRep.finrank_invariants_add_of_shortExact hS
 
 /-- The invariant-dimension homomorphism evaluates on the class of the group-algebra module of a
-representation `V` as the dimension of the invariant subspace of `V`. -/
+representation {lean}`V` as the dimension of the invariant subspace of {lean}`V`. -/
 @[simp]
 theorem finrankInvariantsK0_of (V : FDRep k G) :
     letI : Module.Finite k[G] (Representation.asModule V.ρ) :=
@@ -72,23 +79,23 @@ theorem finrankInvariantsK0_of (V : FDRep k G) :
       Module.finrank k (Representation.invariants V.ρ) :=
   liftFDRepK0_of _ _ V
 
-/-- **Invariant dimension after tensoring with `A`.** This additive homomorphism sends a class
-`[M]` to `dimₖ (M ⊗ A)ᴳ`. -/
+/-- *Invariant dimension after tensoring with {lean}`A`.* This additive homomorphism sends a class
+$`[M]` to $`\dim_k (M \otimes A)^G`. -/
 noncomputable def finrankTensorInvariantsK0 (A : FDRep k G) :
     ExactK0 (finiteModulesExactStructure k[G]) →+ ℤ :=
   (finrankInvariantsK0 (k := k) (G := G)).comp
     (AddMonoidHom.mulRight (fdRepK0RingEquiv k G (ExactK0.of A)))
 
-/-- `finrankTensorInvariantsK0 A` is invariant dimension after multiplication by the class of
-`A`. -/
+/-- {lean}`finrankTensorInvariantsK0 A` is invariant dimension after multiplication by the class of
+{lean}`A`. -/
 theorem finrankTensorInvariantsK0_apply (A : FDRep k G)
     (x : ExactK0 (finiteModulesExactStructure k[G])) :
     finrankTensorInvariantsK0 A x =
       finrankInvariantsK0 (x * fdRepK0RingEquiv k G (ExactK0.of A)) := by
   rw [finrankTensorInvariantsK0, AddMonoidHom.comp_apply, AddMonoidHom.mulRight_apply]
 
-/-- Evaluating `finrankTensorInvariantsK0 A` on the class of the group-algebra module of `M`
-gives the dimension of the invariants of the tensor product `M ⊗ A`. -/
+/-- Evaluating {lean}`finrankTensorInvariantsK0 A` on the class of the group-algebra module of
+{lean}`M` gives the dimension of the invariants of the tensor product $`M \otimes A`. -/
 @[simp]
 theorem finrankTensorInvariantsK0_of (A M : FDRep k G) :
     letI : Module.Finite k[G] (Representation.asModule M.ρ) :=
@@ -98,7 +105,7 @@ theorem finrankTensorInvariantsK0_of (A M : FDRep k G) :
   rw [← fdRepK0RingEquiv_of, finrankTensorInvariantsK0_apply, ← map_mul, ExactK0.of_mul_of,
     fdRepK0RingEquiv_of, finrankInvariantsK0_of]
 
-/-- **Induction preserves invariant dimension on Grothendieck groups.** Evaluating invariant
+/-- *Induction preserves invariant dimension on Grothendieck groups.* Evaluating invariant
 dimension after induction from a subgroup gives invariant dimension over that subgroup. -/
 theorem finrankInvariantsK0_indK0 (S : Subgroup G)
     (x : ExactK0 (finiteModulesExactStructure k[S])) :

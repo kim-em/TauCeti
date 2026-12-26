@@ -9,31 +9,37 @@ public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Invari
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Permutation.Basic
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Projection
 import TauCeti.RepresentationTheory.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor-invariant dimensions of lines and of the regular representation
 
-Let `G` be a finite group and `k` a field in which `#G` is nonzero. This file evaluates the
-tensor-invariant dimension `TauCeti.finrankTensorInvariantsK0 A`, `[M] ↦ dimₖ (M ⊗ A)ᴳ`, on the
-two kinds of classes that occur in the Grothendieck-group computation of local Galois cohomology:
+Let $`G` be a finite group and $`k` a field in which $`\#G` is nonzero. This file evaluates the
+tensor-invariant dimension {forward}`TauCeti.finrankTensorInvariantsK0` of $`A`,
+$`[M] \mapsto \dim_k (M \otimes A)^G`, on the two kinds of classes that occur in the
+Grothendieck-group computation of local Galois cohomology:
 
-* for a one-dimensional representation `M`, the line `M^∨ ⊗ M` is trivial
-  (`Representation.dualTprodEquivTrivial`), so `[M^∨] * [M] = 1` in `G₀(k[G])`
-  (`TauCeti.fdRepK0RingEquiv_dual_mul_self_eq_one`);
-* the regular representation `k[G]` is induced from the trivial subgroup, so by the projection
-  formula and Frobenius reciprocity `dimₖ (k[G] ⊗ V)ᴳ = dimₖ V`
-  (`TauCeti.finrankInvariantsK0_permK0_self_mul`).
+* for a one-dimensional representation $`M`, the line $`M^\vee \otimes M` is trivial
+  ({name}`Representation.dualTprodEquivTrivial`), so $`[M^\vee] \cdot [M] = 1` in $`G_0(k[G])`
+  ({forward}`TauCeti.fdRepK0RingEquiv_dual_mul_self_eq_one`);
+* the regular representation $`k[G]` is induced from the trivial subgroup, so by the projection
+  formula and Frobenius reciprocity $`\dim_k (k[G] \otimes V)^G = \dim_k V`
+  ({forward}`TauCeti.finrankInvariantsK0_permK0_self_mul`).
 
-Together they give `TauCeti.finrankTensorInvariantsK0_dual_mul_one_add_add`: for a line `M` and
-`c : ℕ`, the class `[M^∨] * (1 + [M] + c [k[G]])` has tensor-invariant dimension
-`dim (M^∨ ⊗ A)ᴳ + dim Aᴳ + c dim A`. With `M = μ_ℓ`, this is the final count in the proof of
-Tate's local Euler characteristic formula, where `H¹(L, 𝔽_ℓ)` has the class
-`[μ_ℓ^∨] * [Lˣ/(Lˣ)^ℓ]` and `[Lˣ/(Lˣ)^ℓ] = 1 + [μ_ℓ] + [ℓ = p] [K : ℚ_p] [k[G]]`.
+Together they give {forward}`TauCeti.finrankTensorInvariantsK0_dual_mul_one_add_add`: for a line
+$`M` and $`c : \mathbb{N}`, the class $`[M^\vee] \cdot (1 + [M] + c\,[k[G]])` has tensor-invariant
+dimension $`\dim (M^\vee \otimes A)^G + \dim A^G + c \dim A`. With $`M = \mu_{\mathcal{l}}`, this is
+the final count in the proof of Tate's local Euler characteristic formula, where
+$`H^1(L, \mathbb{F}_{\mathcal{l}})` has the class
+$`[\mu_\ell^\vee] \cdot [L^\times/(L^\times)^\ell]` and
+$`[L^x/(L^x)^{\mathcal{l}}] = 1 + [\mu_{\mathcal{l}}] + [\mathcal{l} = p] [K : \mathbb{Q}_p] [k[G]]`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., proof of (7.3.1).
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., I, proof of Theorem 2.8.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., proof of (7.3.1).
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., I, proof of Theorem 2.8.
 -/
 
 public section
@@ -47,8 +53,8 @@ universe u
 
 variable {k G : Type u} [Field k] [Group G] [Finite G]
 
-/-- **`[M^∨] * [M] = 1` for a line.** In `G₀(k[G])`, the class of the dual of a one-dimensional
-representation is inverse to the class of the representation. -/
+/-- *$`[M^\vee] \cdot [M] = 1` for a line.* In $`G_0(k[G])`, the class of the dual of a
+one-dimensional representation is inverse to the class of the representation. -/
 theorem fdRepK0RingEquiv_dual_mul_self_eq_one (M : FDRep k G) (h : finrank k M = 1) :
     fdRepK0RingEquiv k G (ExactK0.of (FDRep.of (Representation.dual M.ρ))) *
       fdRepK0RingEquiv k G (ExactK0.of M) = 1 := by
@@ -66,10 +72,11 @@ theorem fdRepK0RingEquiv_dual_mul_self_eq_one (M : FDRep k G) (h : finrank k M =
 
 variable [NeZero (Nat.card G : k)]
 
-/-- **The regular representation absorbs invariants.** Tensoring with the regular representation
-`k[G]` and taking invariants gives back the dimension: `dimₖ (k[G] ⊗ V)ᴳ = dimₖ V`. Indeed `k[G]`
-is induced from the trivial subgroup, so by the projection formula `k[G] ⊗ V` is induced from the
-restriction of `V` to the trivial subgroup, whose invariants are all of `V`. -/
+/-- *The regular representation absorbs invariants.* Tensoring with the regular representation
+$`k[G]` and taking invariants gives back the dimension: $`\dim_k (k[G] \otimes V)^G = \dim_k V`.
+Indeed $`k[G]` is induced from the trivial subgroup, so by the projection formula $`k[G] \otimes V`
+is induced from the restriction of {lean}`V` to the trivial subgroup, whose invariants are all of
+{lean}`V`. -/
 theorem finrankInvariantsK0_permK0_self_mul (V : FDRep k G) :
     finrankInvariantsK0 (permK0 k G G * fdRepK0RingEquiv k G (ExactK0.of V)) = finrank k V := by
   have : NeZero (Nat.card (⊥ : Subgroup G) : k) := ⟨by simp⟩
@@ -90,10 +97,11 @@ theorem finrankInvariantsK0_permK0_self_mul (V : FDRep k G) :
   -- Projection formula and Frobenius reciprocity reduce to invariants over the trivial subgroup.
   rw [hperm, ← indK0_mul_resK0, one_mul, finrankInvariantsK0_indK0, hres]
 
-/-- **The tensor-invariant dimension of `[M^∨] * (1 + [M] + c [k[G]])`** for a line `M`: it is
-`dimₖ (M^∨ ⊗ A)ᴳ + dimₖ Aᴳ + c dimₖ A`. The three terms come from `[M^∨] * 1 = [M^∨]`, from
-`[M^∨] * [M] = 1` (`TauCeti.fdRepK0RingEquiv_dual_mul_self_eq_one`), and from the regular
-representation (`TauCeti.finrankInvariantsK0_permK0_self_mul`). -/
+/-- *The tensor-invariant dimension of $`[M^\vee] \cdot (1 + [M] + c\,[k[G]])`* for a line
+{lean}`M`: it is $`\dim_k (M^\vee \otimes A)^G + \dim_k A^G + c \dim_k A`. The three terms come from
+$`[M^\vee] \cdot 1 = [M^\vee]`, from $`[M^\vee] \cdot [M] = 1`
+({name}`TauCeti.fdRepK0RingEquiv_dual_mul_self_eq_one`), and from the regular representation
+({name}`TauCeti.finrankInvariantsK0_permK0_self_mul`). -/
 theorem finrankTensorInvariantsK0_dual_mul_one_add_add (M A : FDRep k G) (hM : finrank k M = 1)
     (c : ℕ) :
     finrankTensorInvariantsK0 A

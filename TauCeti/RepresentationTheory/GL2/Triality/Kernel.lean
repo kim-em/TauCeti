@@ -16,64 +16,76 @@ import TauCeti.NumberTheory.LocalField.Units.Decomposition
 import TauCeti.Topology.Algebra.AddChar
 import TauCeti.Topology.Algebra.Group.LocallyConstant
 import TauCeti.Topology.Instances.Matrix.Transpose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The triality kernel: its outer actions and its middle mirabolic action
 
-Let `F` be a nonarchimedean local field, `G = GL₂(F)` and `e` a continuous additive character of
-`F`. Dor's triality kernel is the space `Y = S(M₂(F) × Fˣ)` of locally constant compactly supported
-complex functions `Ψ(m, y)` of a matrix `m` and a unit `y`, with three commuting actions of `G`.
-This file constructs the space, its two outer actions, the action of the mirabolic subgroup of the
-middle copy of `G`, and the transpose symmetry, with the commutation relations between them.
+Let $`F` be a nonarchimedean local field, $`G = \operatorname{GL}_2(F)` and $`e` a continuous
+additive character of $`F`. Dor's triality kernel is the space $`Y = S(M_2(F) \times F^x)` of
+locally constant compactly supported complex functions $`\Psi(m, y)` of a matrix $`m` and a unit
+$`y`, with three commuting actions of $`G`. This file constructs the space, its two outer actions,
+the action of the mirabolic subgroup of the middle copy of $`G`, and the transpose symmetry, with
+the commutation relations between them.
 
-* The **outer actions** form one representation of `G × G`:
-  `(g₁, g₃) · Ψ (m, y) = Ψ (g₁⁻¹ m g₃⁻ᵀ, y det (g₁ g₃))`. It is the translation representation of
-  `TauCeti.compactlySupportedRep` for the action `(m, y) ↦ (g₁ m g₃ᵀ, y det (g₁ g₃)⁻¹)` of `G × G`
-  on `M₂(F) × Fˣ`, so it is smooth. It is defined over every commutative topological ring.
-* The **middle mirabolic action** of `P = {!![a, b; 0, 1]}` is
-  `!![a, b; 0, 1] · Ψ (m, y) = |a| e (b y det m) Ψ (m, a y)`, for the normalized absolute value
-  `|·|` of `F`. It is a smooth representation of `P`: on the compact support of `Ψ` the phase
-  `e (b y det m)` is trivial for `b` near `0`, and `|a| = 1` for `a` near `1`.
-* The **transpose** `Ψ ↦ Ψ (mᵀ, y)` is the operator of the transposition `(1 3)` of the three
-  copies of `G`. It is an involution, it exchanges the two outer actions, and it commutes with the
-  middle mirabolic action.
+* The *outer actions* form one representation of $`G \times G`:
+  $`(g_1, g_3) \cdot \Psi(m, y) = \Psi(g_1^{-1} m g_3^{-T}, y \det(g_1 g_3))`. It is the translation
+  representation of {name}`TauCeti.compactlySupportedRep` for the action
+  $`(m, y) \mapsto (g_1 m g_3^T, y \det(g_1 g_3)^{-1})` of $`G \times G` on $`M_2(F) \times F^x`, so
+  it is smooth. It is defined over every commutative topological ring.
+* The *middle mirabolic action* of
+  $`P = \left\{\begin{pmatrix} a & b \\ 0 & 1 \end{pmatrix}\right\}` is
+  $`\begin{pmatrix} a & b \\ 0 & 1 \end{pmatrix} \cdot \Psi(m, y) = |a| e(b y \det m) \Psi(m, a y)`,
+  for the normalized absolute value $`|\cdot|` of $`F`. It is a smooth representation of $`P`: on
+  the compact support of $`\Psi` the phase $`e(b y \det m)` is trivial for $`b` near $`0`, and
+  $`|a| = 1` for $`a` near $`1`.
+* The *transpose* $`\Psi \mapsto \Psi (m^T, y)` is the operator of the transposition $`(1\;3)` of
+  the three copies of $`G`. It is an involution, it exchanges the two outer actions, and it commutes
+  with the middle mirabolic action.
 
-The outer and middle mirabolic actions commute, since the phase `e (b y det m)` only sees
-`y det m`, which the outer actions preserve.
+The outer and middle mirabolic actions commute, since the phase $`e(b y \det m)` only sees
+$`y \det m`, which the outer actions preserve.
 
-The remaining structure of the kernel, the action of the middle Weyl element by the negative
-Fourier transform for the determinant pairing `Matrix.detFinTwoBilin` and the permutation action of
-the whole symmetric group, comes from the Weil representation and is not constructed here.
+The remaining structure of the kernel, the action of the middle Weyl element by the negative Fourier
+transform for the determinant pairing
+{name (scope := "TauCeti.LinearAlgebra.Matrix.Determinant.Polarization")}`Matrix.detFinTwoBilin` and
+the permutation action of the whole symmetric group, comes from the Weil representation and is not
+constructed here.
 
 ## Main definitions
 
-* `TauCeti.GL2Triality.KernelSpace R`: the space `S(M₂(R) × Rˣ)` of locally constant compactly
-  supported complex functions.
-* `TauCeti.GL2Triality.outerRep R`: the representation of `GL₂(R) × GL₂(R)` by the outer actions.
-* `TauCeti.GL2Triality.mirabolicRep e`: the representation of the mirabolic subgroup
-  `TauCeti.GL2Mirabolic F` by the middle action.
-* `TauCeti.GL2Triality.kernelTranspose R`: the transpose symmetry, as a linear equivalence.
+* {forward}`TauCeti.GL2Triality.KernelSpace` $`R`: the space $`S(M_2(R) \times R^x)` of locally
+  constant compactly supported complex functions.
+* {forward}`TauCeti.GL2Triality.outerRep` $`R`: the representation of
+  $`\operatorname{GL}_2(R) \times \operatorname{GL}_2(R)` by the outer actions.
+* {forward}`TauCeti.GL2Triality.mirabolicRep` $`e`: the representation of the mirabolic subgroup
+  {name}`TauCeti.GL2Mirabolic` $`F` by the middle action.
+* {forward}`TauCeti.GL2Triality.kernelTranspose` $`R`: the transpose symmetry, as a linear
+  equivalence.
 
 ## Main results
 
-* `TauCeti.GL2Triality.outerRep_apply_apply`: the formula for the outer actions.
-* `TauCeti.GL2Triality.mirabolicRep_apply_apply`: the formula for the middle mirabolic action.
-* `TauCeti.GL2Triality.isSmooth_outerRep`, `TauCeti.GL2Triality.isSmooth_mirabolicRep`: both
-  representations are smooth.
-* `TauCeti.GL2Triality.mirabolicRep_upperRightHom_apply_apply`,
-  `TauCeti.GL2Triality.mirabolicRep_mk_apply_apply`: the middle unipotent `!![1, b; 0, 1]` acts by
-  the phase `e (b y det m)`, and the middle diagonal element `!![a, 0; 0, 1]` by
-  `Ψ ↦ |a| Ψ (m, a y)`.
-* `TauCeti.GL2Triality.commute_outerRep_mirabolicRep`: the outer and middle mirabolic actions
-  commute.
-* `TauCeti.GL2Triality.kernelTranspose_outerRep_apply`: the transpose exchanges the two outer
-  actions.
-* `TauCeti.GL2Triality.kernelTranspose_mirabolicRep_apply`: the transpose commutes with the middle
-  mirabolic action.
+* {forward}`TauCeti.GL2Triality.outerRep_apply_apply`: the formula for the outer actions.
+* {forward}`TauCeti.GL2Triality.mirabolicRep_apply_apply`: the formula for the middle mirabolic
+  action.
+* {forward}`TauCeti.GL2Triality.isSmooth_outerRep`,
+  {forward}`TauCeti.GL2Triality.isSmooth_mirabolicRep`: both representations are smooth.
+* {forward}`TauCeti.GL2Triality.mirabolicRep_upperRightHom_apply_apply`,
+  {forward}`TauCeti.GL2Triality.mirabolicRep_mk_apply_apply`: the middle unipotent
+  {forward_lean}`!![1, b; 0, 1]` acts by the phase $`e(b y \det m)`, and the middle diagonal element
+  {forward_lean}`!![a, 0; 0, 1]` by $`\Psi \mapsto |a| \Psi(m, a y)`.
+* {forward}`TauCeti.GL2Triality.commute_outerRep_mirabolicRep`: the outer and middle mirabolic
+  actions commute.
+* {forward}`TauCeti.GL2Triality.kernelTranspose_outerRep_apply`: the transpose exchanges the two
+  outer actions.
+* {forward}`TauCeti.GL2Triality.kernelTranspose_mirabolicRep_apply`: the transpose commutes with the
+  middle mirabolic action.
 
 ## References
 
-* Gal Dor, *Exotic Monoidal Structures and Abstractly Automorphic Representations for GL(2)*,
+* Gal Dor, _Exotic Monoidal Structures and Abstractly Automorphic Representations for GL(2)_,
   Forum of Mathematics, Pi 11 (2023), e20, Construction 2.13 and Examples 2.14–2.15.
 -/
 
@@ -89,24 +101,24 @@ section Ring
 
 variable (R : Type*) [CommRing R] [TopologicalSpace R]
 
-/-- The space `S(M₂(R) × Rˣ)` of locally constant compactly supported complex functions `Ψ(m, y)`
-of a two-by-two matrix `m` and a unit `y`. For a nonarchimedean local field this is the underlying
-space of Dor's triality kernel. -/
+/-- The space $`S(M_2(R) \times R^x)` of locally constant compactly supported complex functions
+$`\Psi(m, y)` of a two-by-two matrix $`m` and a unit $`y`. For a nonarchimedean local field this is
+the underlying space of Dor's triality kernel. -/
 abbrev KernelSpace : Type _ :=
   LocallyConstant.compactlySupported ℂ (Matrix (Fin 2) (Fin 2) R × Rˣ) ℂ
 
 /-! ### The transpose symmetry -/
 
-/-- The **transpose symmetry** `Ψ (m, y) ↦ Ψ (mᵀ, y)` of the triality kernel, the operator of the
-transposition `(1 3)` of the three copies of `GL₂`. It is its own inverse
-(`kernelTranspose_symm`). -/
+/-- The *transpose symmetry* $`\Psi (m, y) \mapsto \Psi (m^T, y)` of the triality kernel, the
+operator of the transposition $`(1\;3)` of the three copies of $`\operatorname{GL}_2`. It is its own
+inverse ({forward}`kernelTranspose_symm`). -/
 def kernelTranspose : KernelSpace R ≃ₗ[ℂ] KernelSpace R :=
   LocallyConstant.compactlySupported.congrLeftₗ ℂ ℂ
     ((Matrix.transposeHomeomorph (Fin 2) (Fin 2) R).prodCongr (Homeomorph.refl _))
 
 variable {R}
 
-/-- The transpose symmetry: `Ψ (m, y) ↦ Ψ (mᵀ, y)`. -/
+/-- The transpose symmetry: $`\Psi (m, y) \mapsto \Psi (m^T, y)`. -/
 @[simp]
 theorem kernelTranspose_apply_apply (Ψ : KernelSpace R) (m : Matrix (Fin 2) (Fin 2) R) (y : Rˣ) :
     (kernelTranspose R Ψ : LocallyConstant _ ℂ) (m, y) = (Ψ : LocallyConstant _ ℂ) (mᵀ, y) := by
@@ -130,14 +142,15 @@ variable (R) [IsTopologicalRing R]
 
 /-! ### The outer actions -/
 
-/-- The map `(g₁, g₃), (m, y) ↦ (g₁ m g₃ᵀ, y det (g₁ g₃)⁻¹)`. -/
+/-- The map $`(g_1, g_3), (m, y) \mapsto (g_1 m g_3^T, y \det(g_1 g_3)^{-1})`. -/
 private def outerSMul (g : GL (Fin 2) R × GL (Fin 2) R) (x : Matrix (Fin 2) (Fin 2) R × Rˣ) :
     Matrix (Fin 2) (Fin 2) R × Rˣ :=
   ((g.1 : Matrix (Fin 2) (Fin 2) R) * x.1 * (g.2 : Matrix (Fin 2) (Fin 2) R)ᵀ,
     x.2 * (GeneralLinearGroup.det g.1 * GeneralLinearGroup.det g.2)⁻¹)
 
-/-- The action `(g₁, g₃) • (m, y) = (g₁ m g₃ᵀ, y det (g₁ g₃)⁻¹)` of `GL₂(R) × GL₂(R)` on
-`M₂(R) × Rˣ`, through which the outer actions of the triality kernel are translations. -/
+/-- The action $`(g_1, g_3) \cdot (m, y) = (g_1 m g_3^T, y \det (g_1 g_3)^{-1})` of
+$`\operatorname{GL}_2(R) \times \operatorname{GL}_2(R)` on $`M_2(R) \times R^x`, through which the
+outer actions of the triality kernel are translations. -/
 @[instance_reducible]
 private def outerMulAction :
     MulAction (GL (Fin 2) R × GL (Fin 2) R) (Matrix (Fin 2) (Fin 2) R × Rˣ) where
@@ -165,8 +178,10 @@ private theorem continuousSMul_outerMulAction :
       ((GeneralLinearGroup.continuous_det.comp (continuous_fst.comp continuous_fst)).mul
         (GeneralLinearGroup.continuous_det.comp (continuous_snd.comp continuous_fst))).inv
 
-/-- The **outer actions** of the triality kernel, as one representation of `GL₂(R) × GL₂(R)`:
-`(g₁, g₃) · Ψ (m, y) = Ψ (g₁⁻¹ m g₃⁻ᵀ, y det (g₁ g₃))` (`outerRep_apply_apply`). -/
+/-- The *outer actions* of the triality kernel, as one representation of
+$`\operatorname{GL}_2(R) \times \operatorname{GL}_2(R)`:
+$`(g_1, g_3) \cdot \Psi(m, y) = \Psi(g_1^{-1} m g_3^{-T}, y \det(g_1 g_3))`
+({forward}`outerRep_apply_apply`). -/
 def outerRep : Representation ℂ (GL (Fin 2) R × GL (Fin 2) R) (KernelSpace R) :=
   letI := outerMulAction R
   letI := continuousSMul_outerMulAction R
@@ -174,7 +189,8 @@ def outerRep : Representation ℂ (GL (Fin 2) R × GL (Fin 2) R) (KernelSpace R)
 
 variable {R}
 
-/-- The outer actions: `(g₁, g₃) · Ψ (m, y) = Ψ (g₁⁻¹ m g₃⁻ᵀ, y det (g₁ g₃))`. -/
+/-- The outer actions: $`(g_1, g_3) \cdot \Psi(m, y) = \Psi(g_1^{-1} m g_3^{-T}, y \det(g_1 g_3))`.
+-/
 @[simp]
 theorem outerRep_apply_apply (g : GL (Fin 2) R × GL (Fin 2) R) (Ψ : KernelSpace R)
     (m : Matrix (Fin 2) (Fin 2) R) (y : Rˣ) :
@@ -198,8 +214,8 @@ instance isSmooth_outerRep : (outerRep R).IsSmooth :=
 
 /-! ### The transpose and the outer actions -/
 
-/-- **The transpose exchanges the two outer actions**: conjugating the action of `(g₁, g₃)` by
-the transpose gives the action of `(g₃, g₁)`. -/
+/-- *The transpose exchanges the two outer actions*: conjugating the action of $`(g_1, g_3)` by
+the transpose gives the action of $`(g_3, g_1)`. -/
 theorem kernelTranspose_outerRep_apply (g : GL (Fin 2) R × GL (Fin 2) R) (Ψ : KernelSpace R) :
     kernelTranspose R (outerRep R g Ψ) = outerRep R g.swap (kernelTranspose R Ψ) :=
   LocallyConstant.compactlySupported.ext fun ⟨m, y⟩ ↦ by
@@ -216,8 +232,8 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchi
 private abbrev absUnit (a : Kˣ) : ℂ :=
   ((normalizedAbsoluteValue K (a : K) : ℚ≥0) : ℂ)
 
-/-- The phase function `(m, y) ↦ |a| e (b y det m)` of the middle mirabolic action of
-`!![a, b; 0, 1]`, as a locally constant function. -/
+/-- The phase function $`(m, y) \mapsto |a| e(b y \det m)` of the middle mirabolic action of
+{forward_lean}`!![a, b; 0, 1]`, as a locally constant function. -/
 private def mirabolicPhase (he : Continuous e) (a : Kˣ) (b : K) :
     LocallyConstant (Matrix (Fin 2) (Fin 2) K × Kˣ) ℂ where
   toFun x := absUnit a * (e (b * x.2 * x.1.det) : ℂ)
@@ -229,8 +245,8 @@ private def mirabolicPhase (he : Continuous e) (a : Kˣ) (b : K) :
       ((continuous_const.mul (Units.continuous_val.comp continuous_snd)).mul
         continuous_fst.matrix_det)
 
-/-- The operator `Ψ ↦ |a| e (b y det m) Ψ (m, a y)` of the middle mirabolic element
-`!![a, b; 0, 1]`, before the group structure is checked. -/
+/-- The operator $`\Psi \mapsto |a| e(b y \det m) \Psi(m, a y)` of the middle mirabolic element
+{forward_lean}`!![a, b; 0, 1]`, before the group structure is checked. -/
 private def mirabolicOp (he : Continuous e) (a : Kˣ) (b : K) :
     KernelSpace K →ₗ[ℂ] KernelSpace K where
   toFun Ψ := LocallyConstant.compactlySupported.smulLocallyConstant
@@ -247,9 +263,10 @@ private theorem mirabolicOp_apply_apply (he : Continuous e) (a : Kˣ) (b : K) (�
       absUnit a * (e (b * y * m.det) : ℂ) * (Ψ : LocallyConstant _ ℂ) (m, a * y) := by
   simp [mirabolicOp, mirabolicPhase, mul_comm]
 
-/-- The **middle mirabolic action** of the triality kernel: the element `!![a, b; 0, 1]` of the
-mirabolic subgroup of the middle copy of `GL₂(K)` acts by `Ψ ↦ |a| e (b y det m) Ψ (m, a y)`
-(`mirabolicRep_apply_apply`), for the normalized absolute value `|·|` of `K`. -/
+/-- The *middle mirabolic action* of the triality kernel: the element {forward_lean}`!![a, b; 0, 1]`
+of the mirabolic subgroup of the middle copy of $`\operatorname{GL}_2(K)` acts by
+$`\Psi \mapsto |a| e(b y \det m) \Psi(m, a y)` ({forward}`mirabolicRep_apply_apply`), for the
+normalized absolute value $`|\cdot|` of {lean}`K`. -/
 def mirabolicRep (he : Continuous e) : Representation ℂ (GL2Mirabolic K) (KernelSpace K) where
   toFun p := mirabolicOp e he (GeneralLinearGroup.det (p : GL (Fin 2) K))
     (((p : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) 0 1)
@@ -278,8 +295,9 @@ def mirabolicRep (he : Continuous e) : Representation ℂ (GL2Mirabolic K) (Kern
       mul_left_comm c a, ← mul_assoc]
     ring
 
-/-- The middle mirabolic action: `!![a, b; 0, 1] · Ψ (m, y) = |a| e (b y det m) Ψ (m, a y)`, where
-`a = det p` and `b` is the upper right entry of `p`. -/
+/-- The middle mirabolic action:
+$`\begin{pmatrix} a & b \\ 0 & 1 \end{pmatrix} \cdot \Psi(m, y) = |a| e(b y \det m) \Psi(m, a y)`,
+where $`a = \det p` and $`b` is the upper right entry of {lean}`p`. -/
 @[simp]
 theorem mirabolicRep_apply_apply (he : Continuous e) (p : GL2Mirabolic K) (Ψ : KernelSpace K)
     (m : Matrix (Fin 2) (Fin 2) K) (y : Kˣ) :
@@ -289,8 +307,8 @@ theorem mirabolicRep_apply_apply (he : Continuous e) (p : GL2Mirabolic K) (Ψ : 
         (Ψ : LocallyConstant _ ℂ) (m, GeneralLinearGroup.det (p : GL (Fin 2) K) * y) :=
   mirabolicOp_apply_apply e he _ _ Ψ m y
 
-/-- The middle upper unipotent `!![1, b; 0, 1]` acts by the phase `e (b y det m)`. At `m = 1` this
-is `y ↦ e (b y)`, while at `m = 0` it is `1`. -/
+/-- The middle upper unipotent {lean}`!![1, b; 0, 1]` acts by the phase $`e(b y \det m)`. At
+$`m = 1` this is $`y \mapsto e(b y)`, while at $`m = 0` it is $`1`. -/
 theorem mirabolicRep_upperRightHom_apply_apply (he : Continuous e) (b : K) (Ψ : KernelSpace K)
     (m : Matrix (Fin 2) (Fin 2) K) (y : Kˣ) :
     (mirabolicRep e he ⟨GeneralLinearGroup.upperRightHom b, GL2Mirabolic.upperRightHom_mem K b⟩ Ψ :
@@ -302,7 +320,8 @@ theorem mirabolicRep_upperRightHom_apply_apply (he : Continuous e) (b : K) (Ψ :
   rw [mirabolicRep_apply_apply, h, one_mul]
   simp [GeneralLinearGroup.upperRightHom]
 
-/-- The middle diagonal element `!![a, 0; 0, 1]` acts by `Ψ ↦ |a| Ψ (m, a y)`. -/
+/-- The middle diagonal element {forward_lean}`!![a, 0; 0, 1]` acts by
+$`\Psi \mapsto |a| \Psi(m, a y)`. -/
 theorem mirabolicRep_mk_apply_apply (he : Continuous e) (a : Kˣ) (Ψ : KernelSpace K)
     (m : Matrix (Fin 2) (Fin 2) K) (y : Kˣ) :
     (mirabolicRep e he ⟨GL2Borel.mk a 1 0, (GL2Mirabolic.mk_mem_iff a 1 0).2 rfl⟩ Ψ :
@@ -354,8 +373,8 @@ instance isSmooth_mirabolicRep (he : Continuous e) : (mirabolicRep e he).IsSmoot
     · simp [hp₃ _ hx]
     · simp [image_eq_zero_of_notMem_tsupport hx]
 
-/-- **The outer and middle mirabolic actions commute.** The phase `e (b y det m)` only sees
-`y det m`, which the outer actions preserve. -/
+/-- *The outer and middle mirabolic actions commute.* The phase $`e(b y \det m)` only sees
+$`y \det m`, which the outer actions preserve. -/
 theorem commute_outerRep_mirabolicRep (he : Continuous e) (g : GL (Fin 2) K × GL (Fin 2) K)
     (p : GL2Mirabolic K) : Commute (outerRep K g) (mirabolicRep e he p) := by
   refine LinearMap.ext fun Ψ ↦ LocallyConstant.compactlySupported.ext fun ⟨m, y⟩ ↦ ?_
@@ -372,7 +391,7 @@ theorem commute_outerRep_mirabolicRep (he : Continuous e) (g : GL (Fin 2) K × G
     field_simp
   rw [harg, mul_assoc (GeneralLinearGroup.det (p : GL (Fin 2) K)) y]
 
-/-- **The transpose commutes with the middle mirabolic action**, since `det mᵀ = det m`. -/
+/-- *The transpose commutes with the middle mirabolic action*, since $`\det m^T = \det m`. -/
 theorem kernelTranspose_mirabolicRep_apply (he : Continuous e) (p : GL2Mirabolic K)
     (Ψ : KernelSpace K) :
     kernelTranspose K (mirabolicRep e he p Ψ) = mirabolicRep e he p (kernelTranspose K Ψ) :=

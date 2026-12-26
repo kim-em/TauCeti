@@ -14,56 +14,65 @@ public import TauCeti.RepresentationTheory.GL2.Triality.Kernel
 import TauCeti.NumberTheory.LocalField.Haar.Matrix
 import TauCeti.NumberTheory.LocalField.Units.Decomposition
 import TauCeti.Topology.Algebra.Group.Shear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The middle Weyl operator on the triality kernel
 
-Let `K` be a nonarchimedean local field, `ψ` a nontrivial continuous additive character of `K`,
-`B = Matrix.detFinTwoBilin K` the determinant pairing `B(m, n) = tr m tr n - tr (m n)` on
-`M₂(K)` and `μ` an additive Haar measure on `M₂(K)`. The triality kernel of Dor is the space
-`Y = S(M₂(K) × Kˣ)` of locally constant compactly supported functions `Ψ(m, y)`. The middle copy of
-`GL₂(K)` acts on it, and the Weyl element `w = !![0, -1; 1, 0]` acts by the negative `B`-Fourier
-transform in `m` for the character `ψ(y ·)`, normalized by `|y|²`:
+Let $`K` be a nonarchimedean local field, $`\psi` a nontrivial continuous additive character of
+$`K`, $`B` = {name}`Matrix.detFinTwoBilin` $`K` the determinant pairing
+$`B(m, n) = \operatorname{tr}(m) \operatorname{tr}(n) - \operatorname{tr}(m n)` on $`M_2(K)` and
+$`\mu` an additive Haar measure on $`M_2(K)`. The triality kernel of Dor is the space
+$`Y = S(M_2(K) \times K^x)` of locally constant compactly supported functions $`\Psi(m, y)`. The
+middle copy of $`\operatorname{GL}_2(K)` acts on it, and the Weyl element
+{forward_lean}`w = !![0, -1; 1, 0]` acts by the negative $`B`-Fourier transform in $`m` for the
+character $`\psi(y \cdot)`, normalized by $`|y|^2`:
 
-`(w Ψ)(m, y) = |y|² ∫ ψ(-y B(m, n)) Ψ(n, y) dμ(n)`.
+$`(w \Psi)(m, y) = |y|^2 \int \psi(-y B(m, n)) \Psi(n, y) \, d\mu(n)`.
 
-This file constructs this operator, `TauCeti.GL2Triality.middleWeyl`, and proves that for the
-self-dual measure of `ψ` and `B` its square is the reflection `Ψ(m, y) ↦ Ψ(-m, y)`, the action of
-`w² = -1`. The operator is the partial Fourier transform in `m`
-(`LocallyConstant.compactlySupportedPartialFourier`) evaluated at `(y m, y)` and multiplied by
-`|y|²`. Dilating by `y` scales the transform by `|y|⁻⁴`, since `M₂(K)` has dimension four, and the
-two factors `|y|²` in the square cancel this exactly.
+This file constructs this operator, {forward}`TauCeti.GL2Triality.middleWeyl`, and proves that for
+the self-dual measure of $`\psi` and $`B` its square is the reflection
+$`\Psi(m, y) \mapsto \Psi(-m, y)`, the action of $`w^2 = -1`. The operator is the partial Fourier
+transform in $`m` ({name}`LocallyConstant.compactlySupportedPartialFourier`) evaluated at
+$`(y m, y)` and multiplied by $`|y|^2`. Dilating by $`y` scales the transform by $`|y|^{-4}`, since
+$`M_2(K)` has dimension four, and the two factors $`|y|^2` in the square cancel this exactly.
 
-For every additive Haar measure `μ`, the operator commutes with the outer actions
-`(g₁, g₃) · Ψ (m, y) = Ψ (g₁⁻¹ m g₃⁻ᵀ, y det (g₁ g₃))` of `GL₂(K) × GL₂(K)`
-(`TauCeti.GL2Triality.outerRep`) and with the transpose symmetry `Ψ (m, y) ↦ Ψ (mᵀ, y)`
-(`TauCeti.GL2Triality.kernelTranspose`). For the outer actions, the substitution `n = g₁ n' g₃ᵀ`
-has Jacobian `|det (g₁ g₃)|²` and turns `B(m, n)` into `det (g₁ g₃) B(g₁⁻¹ m g₃⁻ᵀ, n')`, since `B`
-is the polarization of the determinant (`Matrix.detFinTwoBilin_mul_mul`); the Jacobian is the
-factor by which `|y det (g₁ g₃)|²` exceeds `|y|²`. For the transpose, `B(mᵀ, nᵀ) = B(m, n)` and
-transposition preserves `μ`. The outer actions and the transpose also commute with the middle
-mirabolic action (`TauCeti.GL2Triality.commute_outerRep_mirabolicRep`,
-`TauCeti.GL2Triality.kernelTranspose_mirabolicRep_apply`), and the mirabolic subgroup together
-with `w` generates `GL₂(K)`. So both commute with the operators of a generating set of the middle
-copy of `GL₂(K)`; the middle action itself is not assembled here.
+For every additive Haar measure $`\mu`, the operator commutes with the outer actions
+$`(g_1, g_3) \cdot \Psi (m, y) = \Psi (g_1^{-1} m g_3^{-T}, y \det (g_1 g_3))` of
+$`\operatorname{GL}_2(K) \times \operatorname{GL}_2(K)` ({name}`TauCeti.GL2Triality.outerRep`) and
+with the transpose symmetry $`\Psi (m, y) \mapsto \Psi (m^T, y)`
+({name}`TauCeti.GL2Triality.kernelTranspose`). For the outer actions, the substitution
+$`n = g_1 n' g_3^T` has Jacobian $`|\det (g_1 g_3)|^2` and turns $`B(m, n)` into
+$`\det (g_1 g_3) B(g_1^{-1} m g_3^{-T}, n')`, since $`B` is the polarization of the determinant
+({name}`Matrix.detFinTwoBilin_mul_mul`); the Jacobian is the factor by which $`|y \det (g_1 g_3)|^2`
+exceeds $`|y|^2`. For the transpose, $`B(m^T, n^T) = B(m, n)` and transposition preserves $`\mu`.
+The outer actions and the transpose also commute with the middle mirabolic action
+({name}`TauCeti.GL2Triality.commute_outerRep_mirabolicRep`,
+{name}`TauCeti.GL2Triality.kernelTranspose_mirabolicRep_apply`), and the mirabolic subgroup together
+with $`w` generates $`\operatorname{GL}_2(K)`. So both commute with the operators of a generating
+set of the middle copy of $`\operatorname{GL}_2(K)`; the middle action itself is not assembled here.
 
 ## Main definitions
 
-* `TauCeti.GL2Triality.middleWeyl`: the operator `w` as a `ℂ`-linear endomorphism of
-  `S(M₂(K) × Kˣ)`.
+* {forward}`TauCeti.GL2Triality.middleWeyl`: the operator $`w` as a $`\mathbb{C}`-linear
+  endomorphism of $`S(M_2(K) \times K^x)`.
 
 ## Main results
 
-* `TauCeti.GL2Triality.middleWeyl_apply`: the explicit integral formula.
-* `TauCeti.GL2Triality.middleWeyl_middleWeyl`: for the self-dual measure, `w² Ψ(m, y) = Ψ(-m, y)`.
-* `TauCeti.GL2Triality.middleWeyl_bijective`: for the self-dual measure, `w` is a bijection.
-* `TauCeti.GL2Triality.middleWeyl_outerRep_apply`,
-  `TauCeti.GL2Triality.commute_outerRep_middleWeyl`: `w` commutes with the outer actions.
-* `TauCeti.GL2Triality.kernelTranspose_middleWeyl_apply`: `w` commutes with the transpose.
+* {forward}`TauCeti.GL2Triality.middleWeyl_apply`: the explicit integral formula.
+* {forward}`TauCeti.GL2Triality.middleWeyl_middleWeyl`: for the self-dual measure,
+  $`w^2 \Psi(m, y) = \Psi(-m, y)`.
+* {forward}`TauCeti.GL2Triality.middleWeyl_bijective`: for the self-dual measure, $`w` is a
+  bijection.
+* {forward}`TauCeti.GL2Triality.middleWeyl_outerRep_apply`,
+  {forward}`TauCeti.GL2Triality.commute_outerRep_middleWeyl`: $`w` commutes with the outer actions.
+* {forward}`TauCeti.GL2Triality.kernelTranspose_middleWeyl_apply`: $`w` commutes with the transpose.
 
 ## References
 
-* Gal Dor, *Exotic Monoidal Structures and Abstractly Automorphic Representations for GL(2)*,
+* Gal Dor, _Exotic Monoidal Structures and Abstractly Automorphic Representations for GL(2)_,
   Forum of Mathematics, Pi 11 (2023), e20, Construction 2.13 and Examples 2.14–2.15.
 -/
 
@@ -76,8 +85,8 @@ namespace TauCeti.GL2Triality
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K]
 
-/-- The dilation `(m, y) ↦ (y m, y)` of `M₂(K) × Kˣ`, the shear `TauCeti.prodSMulHomeomorph` with
-the factors exchanged. -/
+/-- The dilation $`(m, y) \mapsto (y m, y)` of $`M_2(K) \times K^x`, the shear
+{name}`TauCeti.prodSMulHomeomorph` with the factors exchanged. -/
 private noncomputable def dilation :
     Matrix (Fin 2) (Fin 2) K × Kˣ ≃ₜ Matrix (Fin 2) (Fin 2) K × Kˣ :=
   (Homeomorph.prodComm _ _).trans <|
@@ -88,8 +97,8 @@ private theorem dilation_apply (p : Matrix (Fin 2) (Fin 2) K × Kˣ) :
     dilation p = (p.2 • p.1, p.2) := by
   simp [dilation]
 
-/-- The function `(m, y) ↦ |y|²` on `M₂(K) × Kˣ`, locally constant because the normalized
-absolute value is locally constant on `Kˣ`. -/
+/-- The function $`(m, y) \mapsto |y|^2` on $`M_2(K) \times K^x`, locally constant because the
+normalized absolute value is locally constant on $`K^x`. -/
 private noncomputable def absSq : LocallyConstant (Matrix (Fin 2) (Fin 2) K × Kˣ) ℂ where
   toFun p := ((normalizedAbsoluteValue K (p.2 : K) : ℝ) : ℂ) ^ 2
   isLocallyConstant :=
@@ -100,7 +109,7 @@ private theorem absSq_apply (p : Matrix (Fin 2) (Fin 2) K × Kˣ) :
     absSq p = ((normalizedAbsoluteValue K (p.2 : K) : ℝ) : ℂ) ^ 2 :=
   (rfl)
 
-/-- The operator `Φ ↦ ((m, y) ↦ |y|² Φ(y m, y))` on `S(M₂(K) × Kˣ)`. -/
+/-- The operator $`\Phi \mapsto ((m, y) \mapsto |y|^2 \Phi(y m, y))` on $`S(M_2(K) \times K^x)`. -/
 private noncomputable def dilateMul :
     compactlySupported ℂ (Matrix (Fin 2) (Fin 2) K × Kˣ) ℂ →ₗ[ℂ]
       compactlySupported ℂ (Matrix (Fin 2) (Fin 2) K × Kˣ) ℂ where
@@ -123,17 +132,18 @@ private theorem dilateMul_apply (Φ : compactlySupported ℂ (Matrix (Fin 2) (Fi
 variable [MeasurableSpace K] [BorelSpace K] {ψ : AddChar K Circle} (hψ : Continuous ψ) (h1 : ψ ≠ 1)
   (μ : Measure (Matrix (Fin 2) (Fin 2) K))
 
-/-- **The middle Weyl operator on the triality kernel.** For a continuous nontrivial `ψ` and a
-translation invariant measure `μ` on `M₂(K)`, finite on compact sets, the operator
-`Ψ ↦ ((m, y) ↦ |y|² ∫ ψ(-y B(m, n)) Ψ(n, y) dμ(n))` on `S(M₂(K) × Kˣ)`, where `B` is the
-determinant pairing (`middleWeyl_apply`). -/
+/-- *The middle Weyl operator on the triality kernel.* For a continuous nontrivial {lean}`ψ` and a
+translation invariant measure {lean}`μ` on $`M_2(K)`, finite on compact sets, the operator
+$`\Psi \mapsto ((m, y) \mapsto |y|^2 \int \psi(-y B(m, n)) \Psi(n, y) \, d\mu(n))` on
+$`S(M_2(K) \times K^x)`, where $`B` is the determinant pairing ({forward}`middleWeyl_apply`). -/
 noncomputable def middleWeyl [μ.IsAddRightInvariant] [IsFiniteMeasureOnCompacts μ] :
     compactlySupported ℂ (Matrix (Fin 2) (Fin 2) K × Kˣ) ℂ →ₗ[ℂ]
       compactlySupported ℂ (Matrix (Fin 2) (Fin 2) K × Kˣ) ℂ :=
   dilateMul ∘ₗ
     compactlySupportedPartialFourier hψ h1 Matrix.instIsPerfPairDetFinTwoBilin.nondegenerate μ
 
-/-- The middle Weyl operator is `|y|²` times the partial Fourier transform in `m` at `(y m, y)`. -/
+/-- The middle Weyl operator is $`|y|^2` times the partial Fourier transform in {lean}`m` at
+$`(y m, y)`. -/
 private theorem middleWeyl_apply_eq [μ.IsAddRightInvariant] [IsFiniteMeasureOnCompacts μ]
     (Ψ : compactlySupported ℂ (Matrix (Fin 2) (Fin 2) K × Kˣ) ℂ) (m : Matrix (Fin 2) (Fin 2) K)
     (y : Kˣ) :
@@ -143,7 +153,7 @@ private theorem middleWeyl_apply_eq [μ.IsAddRightInvariant] [IsFiniteMeasureOnC
           (fun n ↦ (Ψ : LocallyConstant _ ℂ) (n, y)) (y • m) := by
   rw [middleWeyl, LinearMap.comp_apply, dilateMul_apply, compactlySupportedPartialFourier_apply]
 
-/-- **The integral formula** `(w Ψ)(m, y) = |y|² ∫ ψ(-y B(m, n)) Ψ(n, y) dμ(n)`. -/
+/-- *The integral formula* $`(w \Psi)(m, y) = |y|^2 \int \psi(-y B(m, n)) \Psi(n, y) \, d\mu(n)`. -/
 theorem middleWeyl_apply [μ.IsAddRightInvariant] [IsFiniteMeasureOnCompacts μ]
     (Ψ : compactlySupported ℂ (Matrix (Fin 2) (Fin 2) K × Kˣ) ℂ) (m : Matrix (Fin 2) (Fin 2) K)
     (y : Kˣ) :
@@ -156,9 +166,9 @@ theorem middleWeyl_apply [μ.IsAddRightInvariant] [IsFiniteMeasureOnCompacts μ]
   ext n
   rw [Units.smul_def, map_smul, smul_eq_mul, Matrix.isSymm_detFinTwoBilin.eq n m]
 
-/-- **The square of the middle Weyl operator** is the reflection `Ψ(m, y) ↦ Ψ(-m, y)`, the action
-of `w² = -1`, when `μ` is the self-dual Haar measure of `ψ` and the determinant pairing, that is,
-when `μ(L) μ(L^∨) = 1` for every lattice `L` of `M₂(K)`. -/
+/-- *The square of the middle Weyl operator* is the reflection $`\Psi(m, y) \mapsto \Psi(-m, y)`,
+the action of $`w^2 = -1`, when {lean}`μ` is the self-dual Haar measure of {lean}`ψ` and the
+determinant pairing, that is, when $`\mu(L) \mu(L^\vee) = 1` for every lattice $`L` of $`M_2(K)`. -/
 theorem middleWeyl_middleWeyl [μ.IsAddHaarMeasure]
     (hvol : ∀ L : Submodule 𝒪[K] (Matrix (Fin 2) (Fin 2) K), L.IsFullLattice K →
       μ.real L * μ.real (L.characterAnnihilator ψ (Matrix.detFinTwoBilin K)) = 1)
@@ -205,8 +215,8 @@ private theorem middleWeyl_four [μ.IsAddHaarMeasure]
   compactlySupported.ext fun ⟨m, y⟩ ↦ by
     rw [middleWeyl_middleWeyl hψ h1 μ hvol, middleWeyl_middleWeyl hψ h1 μ hvol, neg_neg]
 
-/-- **The middle Weyl operator is a bijection** of `S(M₂(K) × Kˣ)` for the self-dual measure of
-`ψ` and the determinant pairing: its fourth power is the identity. -/
+/-- *The middle Weyl operator is a bijection* of $`S(M_2(K) \times K^x)` for the self-dual measure
+of {lean}`ψ` and the determinant pairing: its fourth power is the identity. -/
 theorem middleWeyl_bijective [μ.IsAddHaarMeasure]
     (hvol : ∀ L : Submodule 𝒪[K] (Matrix (Fin 2) (Fin 2) K), L.IsFullLattice K →
       μ.real L * μ.real (L.characterAnnihilator ψ (Matrix.detFinTwoBilin K)) = 1) :
@@ -221,8 +231,9 @@ section Commute
 
 open Matrix
 
-/-- **The middle Weyl operator commutes with the outer actions**:
-`w ((g₁, g₃) · Ψ) = (g₁, g₃) · (w Ψ)`, for every additive Haar measure `μ`. -/
+/-- *The middle Weyl operator commutes with the outer actions*:
+$`w ((g_1, g_3) \cdot \Psi) = (g_1, g_3) \cdot (w \Psi)`, for every additive Haar measure {lean}`μ`.
+-/
 theorem middleWeyl_outerRep_apply [μ.IsAddHaarMeasure] (g : GL (Fin 2) K × GL (Fin 2) K)
     (Ψ : KernelSpace K) :
     middleWeyl hψ h1 μ (outerRep K g Ψ) = outerRep K g (middleWeyl hψ h1 μ Ψ) := by
@@ -267,14 +278,14 @@ theorem middleWeyl_outerRep_apply [μ.IsAddHaarMeasure] (g : GL (Fin 2) K × GL 
   push_cast
   field_simp [hd0]
 
-/-- **The outer actions commute with the middle Weyl operator**, for every additive Haar
-measure `μ`. -/
+/-- *The outer actions commute with the middle Weyl operator*, for every additive Haar
+measure {lean}`μ`. -/
 theorem commute_outerRep_middleWeyl [μ.IsAddHaarMeasure] (g : GL (Fin 2) K × GL (Fin 2) K) :
     Commute (outerRep K g) (middleWeyl hψ h1 μ) :=
   LinearMap.ext fun Ψ ↦ (middleWeyl_outerRep_apply hψ h1 μ g Ψ).symm
 
-/-- **The transpose commutes with the middle Weyl operator**, for every additive Haar measure `μ`:
-transposition preserves `μ` and the determinant pairing. -/
+/-- *The transpose commutes with the middle Weyl operator*, for every additive Haar measure
+{lean}`μ`: transposition preserves {lean}`μ` and the determinant pairing. -/
 theorem kernelTranspose_middleWeyl_apply [μ.IsAddHaarMeasure] (Ψ : KernelSpace K) :
     kernelTranspose K (middleWeyl hψ h1 μ Ψ) = middleWeyl hψ h1 μ (kernelTranspose K Ψ) := by
   refine compactlySupported.ext fun ⟨m, y⟩ ↦ ?_

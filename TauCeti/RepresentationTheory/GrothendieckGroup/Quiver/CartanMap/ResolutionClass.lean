@@ -6,31 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.GrothendieckGroup.Quiver.CartanMap.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Resolution classes of quiver vertex simples under the inverse Cartan map
 
-Let `Q` be a finite quiver whose path algebra `kQ` is finite-dimensional, so that `Q` is acyclic
-with finitely many arrows. Every `kQ`-module has projective dimension at most one
-(`TauCeti.hasProjectiveDimensionLT_two_pathAlgebra`), so every finitely generated `kQ`-module admits
-a finite resolution by finitely generated projectives
-(`TauCeti.PathAlgebra.finiteModules_le_admitsFiniteResolution`), making `TauCeti.cartanEquiv` an
-isomorphism whose inverse sends the class of a module to the alternating class
-`TauCeti.moduleEulerClassOf` of a finite projective resolution.
+Let $`Q` be a finite quiver whose path algebra $`kQ` is finite-dimensional, so that $`Q` is acyclic
+with finitely many arrows. Every $`kQ`-module has projective dimension at most one
+({name (scope := "TauCeti.RepresentationTheory.Quiver.PathAlgebra.StandardResolution")}`TauCeti.hasProjectiveDimensionLT_two_pathAlgebra`),
+so every finitely generated $`kQ`-module admits a finite resolution by finitely generated
+projectives ({name}`TauCeti.PathAlgebra.finiteModules_le_admitsFiniteResolution`), making
+{name}`TauCeti.cartanEquiv` an isomorphism whose inverse sends the class of a module to the
+alternating class {name}`TauCeti.moduleEulerClassOf` of a finite projective resolution.
 
-For each vertex `j`, the first-arrow projective resolution
-`0 ⟶ ⨁_{a : Σ i, (j ⟶ i)} kQ e_{a.1} ⟶ kQ eⱼ ⟶ Sⱼ ⟶ 0` expresses the inverse Cartan image of
-`[Sⱼ]` in `K₀(proj kQ)` as `[kQ eⱼ] - ∑ i, #(j ⟶ i) • [kQ eᵢ]`. This file proves that formula by
-identifying `TauCeti.inverseCartanMatrix` with `1 - Aᵀ` via
-`TauCeti.PathAlgebra.inverseCartanMatrix_vertexProjective_eq_one_sub_transpose`, which gives the
-coordinates of each simple class in the vertex-projective class basis.
+For each vertex $`j`, the first-arrow projective resolution
+$`0 \to \bigoplus_{a : \Sigma i, (j \to i)} kQ e_{a.1} \to kQ e_j \to S_j \to 0` expresses the
+inverse Cartan image of $`[S_j]` in $`K_0(\operatorname{proj} kQ)` as
+$`[kQ e_j] - \sum_i \#(j \to i) \cdot [kQ e_i]`. This file proves that formula by identifying
+{name}`TauCeti.inverseCartanMatrix` with $`1 - A^T` via
+{name}`TauCeti.PathAlgebra.inverseCartanMatrix_vertexProjective_eq_one_sub_transpose`, which gives
+the coordinates of each simple class in the vertex-projective class basis.
 
 ## Main results
 
-* `TauCeti.PathAlgebra.moduleEulerClassOf_vertexSimpleModule`: the Euler class of a finite
-  projective resolution of `Sⱼ` is `[kQ eⱼ] - ∑ i, #(j ⟶ i) • [kQ eᵢ]`.
-* `TauCeti.PathAlgebra.cartanEquiv_symm_vertexSimpleModuleFG`: the inverse of the Cartan
-  equivalence sends `[Sⱼ]` to `[kQ eⱼ] - ∑ i, #(j ⟶ i) • [kQ eᵢ]`.
+* {forward}`TauCeti.PathAlgebra.moduleEulerClassOf_vertexSimpleModule`: the Euler class of a finite
+  projective resolution of $`S_j` is $`[kQ e_j] - \sum_i \#(j \to i) \cdot [kQ e_i]`.
+* {forward}`TauCeti.PathAlgebra.cartanEquiv_symm_vertexSimpleModuleFG`: the inverse of the Cartan
+  equivalence sends $`[S_j]` to $`[kQ e_j] - \sum_i \#(j \to i) \cdot [kQ e_i]`.
 
 ## References
 
@@ -55,8 +59,8 @@ section General
 variable (k : Type (max u v)) (Q : Type u) [Field k] [Quiver.{v} Q] [Fintype Q]
   [FiniteDimensional k (pathAlgebra k Q)]
 
-/-- **The resolution class of a vertex simple** is `[kQ eⱼ] - ∑ i, #(j ⟶ i) • [kQ eᵢ]`, giving
-the coordinates of `[Sⱼ]` in the vertex-projective class basis. -/
+/-- *The resolution class of a vertex simple* is $`[kQ e_j] - \sum_i \#(j \to i) \cdot [kQ e_i]`,
+giving the coordinates of $`[S_j]` in the vertex-projective class basis. -/
 @[simp low] -- Prefer cancelling outer Cartan maps before expanding a vertex simple's class.
 theorem moduleEulerClassOf_vertexSimpleModule (j : Q)
     (hj : (ExactStructure.abelian (ModuleCat.{max u v} (pathAlgebra k Q))).admitsFiniteResolution
@@ -91,8 +95,8 @@ theorem moduleEulerClassOf_vertexSimpleModule (j : Q)
           ∑ i, (Nat.card (j ⟶ i) : ℤ) • ExactK0.of.{max u v} (vertexProjective k Q i) := by
       simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
 
-/-- **The inverse of the Cartan equivalence on a vertex simple** sends `[Sⱼ]` to the alternating
-class `[kQ eⱼ] - ∑ i, #(j ⟶ i) • [kQ eᵢ]` of its first-arrow projective resolution. -/
+/-- *The inverse of the Cartan equivalence on a vertex simple* sends $`[S_j]` to the alternating
+class $`[kQ e_j] - \sum_i \#(j \to i) \cdot [kQ e_i]` of its first-arrow projective resolution. -/
 theorem cartanEquiv_symm_vertexSimpleModuleFG (j : Q) :
     (cartanEquiv (pathAlgebra k Q) (finiteModules_le_admitsFiniteResolution k Q)).symm
         (ExactK0.of.{max u v} (vertexSimpleModuleFG k Q j)) =

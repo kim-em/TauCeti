@@ -7,31 +7,41 @@ module
 
 public import TauCeti.RepresentationTheory.FunLeft
 public import TauCeti.RepresentationTheory.HeckeOperator.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Left-translation Hecke operators: right invariance and pullback
 
 Unconditional compatibility lemmas for Hecke operators acting via the left-translation
-representation `Representation.funLeft (Representation.trivial A G' A) G'`:
+representation {name}`Representation.funLeft` applied to {name}`Representation.trivial` (for $`A`,
+$`G'`, $`A`) and $`G'`:
 
-* `Representation.heckeOperator_funLeft_eq_zero_of_infinite`: a left-translation Hecke operator
-  vanishes when `f` has infinite coset support on `H ⧸ L`.
-* `Representation.heckeOperator_funLeft_apply_mul_right_of_rightInvariant`: a left-translation
-  Hecke operator preserves invariance under right translation by a fixed element `m : G'`.
-* `Representation.heckeOperator_funLeft_comp_apply_comp`: pulling back a function along
-  `bc : G →* G'` unconditionally intertwines left-translation Hecke operators along `bc.comp ψ`
-  and `ψ`.
-* `Representation.heckeOperator_funLeft_apply_comp_eq_comp_heckeOperator`: for `F` fixed by
-  `a'(K')`, `f` right `K'`-invariant, `φ` meeting every left coset of `K'`, and
-  `(a' (φ h))⁻¹ * bc (a h)` fixing `F`, applying the local left-translation Hecke operator on `G`
-  to `F ∘ bc` equals pulling back the global Hecke operator on `G'` along `bc`.
+* {forward}`Representation.heckeOperator_funLeft_eq_zero_of_infinite`: a left-translation Hecke
+  operator vanishes when $`f` has infinite coset support on $`H / L`.
+* {forward}`Representation.heckeOperator_funLeft_apply_mul_right_of_rightInvariant`: a
+  left-translation Hecke operator preserves invariance under right translation by a fixed element
+  $`m : G'`.
+* {forward}`Representation.heckeOperator_funLeft_comp_apply_comp`: pulling back a function along a
+  monoid homomorphism $`bc : G \to G'` unconditionally intertwines left-translation Hecke operators
+  along $`bc \circ \psi` and $`\psi`.
+* {forward}`Representation.heckeOperator_funLeft_apply_comp_eq_comp_heckeOperator`: for $`F` fixed
+  by $`a'(K')`, $`f` right $`K'`-invariant, $`\varphi` meeting every left coset of $`K'`, and
+  $`(a'(\varphi(h)))^{-1} \cdot bc(a(h))` fixing $`F`, applying the local left-translation Hecke
+  operator on $`G` to $`F \circ bc` equals pulling back the global Hecke operator on $`G'` along
+  $`bc`.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/GaloisRep/BaseChange/StepMatchingPairs.lean` (`New.heckeSplit_comp_baseChangeGf` and
-`New.isHeckeStableAt_biInvariantPairs`).
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/GaloisRep/BaseChange/StepMatchingPairs.lean][StepMatchingPairs] (the source's
+lemma on Hecke splitting composed with the base change of functions and the source's lemma on Hecke
+stability of bi-invariant pairs).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[StepMatchingPairs]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/BaseChange/StepMatchingPairs.lean
 -/
 
 public section
@@ -42,8 +52,8 @@ namespace Representation
 
 variable {A G G' H H' : Type*} [CommSemiring A] [Group G] [Group G'] [Group H] [Group H']
 
-/-- A left-translation Hecke operator vanishes whenever `f` has infinite coset support on
-`H ⧸ L`. -/
+/-- A left-translation Hecke operator vanishes whenever {lean}`f` has infinite coset support on
+$`H / L`. -/
 theorem heckeOperator_funLeft_eq_zero_of_infinite (ψ : H →* G) (L : Subgroup H) {f : H → A}
     (hf : (support fun q : H ⧸ L ↦ f q.out).Infinite) :
     heckeOperator ((funLeft (trivial A G A) G).comp ψ) L f = 0 := by
@@ -52,8 +62,8 @@ theorem heckeOperator_funLeft_eq_zero_of_infinite (ψ : H →* G) (L : Subgroup 
   simpa [LinearMap.smul_apply, funLeft_apply] using
     congrFun (LinearMap.congr_fun h0 (fun _ ↦ 1)) (1 : G)
 
-/-- A left-translation Hecke operator along `a' : H' →* G'` preserves invariance under right
-translation by any fixed `m : G'`, unconditionally. -/
+/-- A left-translation Hecke operator along {lean}`a' : H' →* G'` preserves invariance under right
+translation by any fixed $`m : G'`, unconditionally. -/
 theorem heckeOperator_funLeft_apply_mul_right_of_rightInvariant (a' : H' →* G')
     {K' : Subgroup H'} {f : H' → A} {F : G' → A} {m : G'}
     (hF : ∀ g : G', F (g * m) = F g) (g : G') :
@@ -69,8 +79,8 @@ theorem heckeOperator_funLeft_apply_mul_right_of_rightInvariant (a' : H' →* G'
         trivial_apply, smul_eq_mul, _root_.Equiv.refl_apply, ← mul_assoc, hF]
   exact (congrFun hcomm g).symm
 
-/-- Pulling back functions along `bc : G →* G'` unconditionally intertwines left-translation Hecke
-operators along `bc.comp ψ` and `ψ`. -/
+/-- Pulling back functions along {lean}`bc : G →* G'` unconditionally intertwines left-translation
+Hecke operators along {lean}`bc.comp ψ` and {lean}`ψ`. -/
 theorem heckeOperator_funLeft_comp_apply_comp (bc : G →* G') (ψ : H →* G) (L : Subgroup H)
     (f : H → A) (F : G' → A) :
     heckeOperator ((funLeft (trivial A G A) G).comp ψ) L f (F ∘ bc) =
@@ -85,11 +95,12 @@ theorem heckeOperator_funLeft_comp_apply_comp (bc : G →* G') (ψ : H →* G) (
       heckeOperator_funLeft_eq_zero_of_infinite (bc.comp ψ) L hf_fin]
     rfl
 
-/-- For `F : G' → A` fixed by `a'(K')`, `f : H' → A` right `K'`-invariant, `φ : H →* H'` meeting
-every left coset of `K'`, and `(a' (φ h))⁻¹ * bc (a h)` fixing `F` for all `h : H`, applying the
-left-translation Hecke operator of `f ∘ φ` along `a : H →* G` to `F ∘ bc` equals pulling back the
-left-translation Hecke operator of `f` along `a' : H' →* G'` along `bc : G →* G'`,
-unconditionally. -/
+/-- For $`F : G' \to A` fixed by $`a'(K')`, $`f : H' \to A` right {lean}`K'`-invariant,
+{lean}`φ : H →* H'` meeting every left coset of {lean}`K'`, and
+$`(a'(\varphi(h)))^{-1} \cdot bc(a(h))` fixing {lean}`F` for all $`h : H`, applying the
+left-translation Hecke operator of $`f \circ \varphi` along {lean}`a : H →* G` to $`F \circ bc`
+equals pulling back the left-translation Hecke operator of {lean}`f` along {lean}`a' : H' →* G'`
+along {lean}`bc : G →* G'`, unconditionally. -/
 theorem heckeOperator_funLeft_apply_comp_eq_comp_heckeOperator (bc : G →* G') (a : H →* G)
     (a' : H' →* G') (φ : H →* H') {K' : Subgroup H'} {f : H' → A}
     (hφ : Surjective fun h : H ↦ (φ h : H' ⧸ K')) (hf : ∀ g, ∀ k ∈ K', f (g * k) = f g)

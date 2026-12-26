@@ -7,77 +7,89 @@ module
 
 public import TauCeti.RepresentationTheory.Continuous.Character
 import TauCeti.RepresentationTheory.LinHom.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hom representation of two continuous representations
 
-Given continuous representations `π` on `V` and `ρ` on `W` of a group `G`, the operators
-`V →L[𝕜] W` carry the conjugation action `T ↦ ρ g ∘ T ∘ π g⁻¹`. This file builds it as a
-`ContRepresentation` on the operator space, the continuous counterpart of Mathlib's
-`Representation.linHom` on `V →ₗ[𝕜] W`.
+Given continuous representations $`\pi` on $`V` and $`\rho` on $`W` of a group $`G`, the operators
+the continuous $`\Bbbk`-linear maps from $`V` to $`W` carry the conjugation action
+$`T \mapsto \rho g \circ T \circ \pi g^{-1}`. This file builds it as a {name}`ContRepresentation` on
+the operator space, the continuous counterpart of Mathlib's {name}`Representation.linHom` on the
+$`\Bbbk`-linear maps from $`V` to $`W`.
 
-Two facts make the construction worth naming. Its **invariants are exactly the continuous
-intertwiners**: `ρ g ∘ T ∘ π g⁻¹ = T` for every `g` says precisely that `T` intertwines, so
-`Mathlib`'s `ContIntertwiningMap π ρ` is the invariant subspace of this representation. And its
-**character is `χ_π(g⁻¹) · χ_ρ(g)`**, because the operator space is the finite-dimensional
-`V →ₗ[𝕜] W` with the conjugation action, whose character Mathlib computes
-(`Representation.char_linHom`).
+Two facts make the construction worth naming. Its *invariants are exactly the continuous
+intertwiners*: $`\rho g \circ T \circ \pi g^{-1} = T` for every $`g` says precisely that $`T`
+intertwines, so Mathlib's {name}`ContIntertwiningMap` from $`\pi` to $`\rho` is the invariant
+subspace of this representation. And its
+*character is $`\chi_{\pi}(g^{-1}) \cdot \chi_{\rho}(g)`*, because the operator space is the
+finite-dimensional the $`\Bbbk`-linear maps from $`V` to $`W` with the conjugation action, whose
+character Mathlib computes ({name}`Representation.char_linHom`).
 
 Together these turn a character integral into the dimension of a space of intertwiners: over a
 compact group, Haar-averaging this representation counts its invariants, which is what
-`TauCeti/RepresentationTheory/Compact/Intertwiner/Dimension.lean` does.
+{module -checked}`TauCeti.RepresentationTheory.Compact.Intertwiner.Dimension` does.
 
-Restricting the two sides along the two projections of a product of groups gives the **two-sided**
-Hom representation `ContRepresentation.biLinHom`: for `π` on `V` over `H` and `ρ` on `W` over `G`
-it is the representation of `G × H` on `V →L[𝕜] W` on which `(g, h)` acts by
-`T ↦ ρ g ∘ T ∘ π h⁻¹`. It is the same construction, restricted along the two projections, so it
-needs nothing beyond what `ContRepresentation.linHom` needs. Taking `H = G`, `W = V` and `ρ = π`
-specializes it to the two-sided action of `G × G` on the operators of a single representation,
-which is how the Peter-Weyl block of a compact group is read.
+Restricting the two sides along the two projections of a product of groups gives the *two-sided* Hom
+representation {forward}`ContRepresentation.biLinHom`: for $`\pi` on $`V` over $`H` and $`\rho` on
+$`W` over $`G` it is the representation of $`G \times H` on the continuous $`\Bbbk`-linear maps from
+$`V` to $`W` on which $`(g, h)` acts by $`T \mapsto \rho g \circ T \circ \pi h^{-1}`. It is the same
+construction, restricted along the two projections, so it needs nothing beyond what
+{forward}`ContRepresentation.linHom` needs. Taking $`H = G`, $`W = V` and $`\rho = \pi` specializes
+it to the two-sided action of $`G \times G` on the operators of a single representation, which is
+how the Peter-Weyl block of a compact group is read.
 
-The carrier is the operator space `V →L[𝕜] W`, not `V →ₗ[𝕜] W`: a `ContRepresentation` acts by
-continuous linear maps on a topological module, and the operator norm is what makes the operators
-one. In finite dimension the two carriers agree, and `ContRepresentation.conj_linHom` is
-that comparison, stated as the identity that transports Mathlib's algebraic conjugation action to
-this one along `LinearMap.toContinuousLinearMap`.
+The carrier is the operator space the continuous $`\Bbbk`-linear maps from $`V` to $`W`, not the
+$`\Bbbk`-linear maps from $`V` to $`W`: a {name}`ContRepresentation` acts by continuous linear maps
+on a topological module, and the operator norm is what makes the operators one. In finite dimension
+the two carriers agree, and {forward}`ContRepresentation.conj_linHom` is that comparison, stated as
+the identity that transports Mathlib's algebraic conjugation action to this one along
+{name}`LinearMap.toContinuousLinearMap`.
 
 ## Main definitions
 
-* `ContRepresentation.linHom`: the Hom representation `T ↦ ρ g ∘ T ∘ π g⁻¹` on
-  `V →L[𝕜] W`.
-* `ContRepresentation.biLinHom`: its two-sided form, the representation of `G × H` on
-  `V →L[𝕜] W` acting by `(g, h) • T = ρ g ∘ T ∘ π h⁻¹`.
-* `ContRepresentation.invariantsEquivContIntertwiningMap`: its invariant subspace is the
-  space of continuous intertwiners `π →ⁱL ρ`.
-* `ContIntertwiningMap.compLinHom`: composition with `T : π →ⁱL ρ`, as an intertwiner
-  `linHom σ π →ⁱL linHom σ ρ` of Hom representations.
+* {forward}`ContRepresentation.linHom`: the Hom representation
+  $`T \mapsto \rho g \circ T \circ \pi g^{-1}` on the continuous $`\Bbbk`-linear maps from $`V` to
+  $`W`.
+* {forward}`ContRepresentation.biLinHom`: its two-sided form, the representation of $`G \times H` on
+  the continuous $`\Bbbk`-linear maps from $`V` to $`W` acting by
+  $`(g, h) \cdot T = \rho g \circ T \circ \pi h^{-1}`.
+* {forward}`ContRepresentation.invariantsEquivContIntertwiningMap`: its invariant subspace is the
+  space of continuous intertwiners from $`\pi` to $`\rho` ({name}`ContIntertwiningMap`).
+* {forward}`ContIntertwiningMap.compLinHom`: composition with $`T`, a continuous intertwiner from
+  $`\pi` to $`\rho`, as an intertwiner from $`\operatorname{linHom}(\sigma, \pi)` to
+  $`\operatorname{linHom}(\sigma, \rho)` of Hom representations.
 
 ## Main statements
 
-* `ContRepresentation.continuous_linHom` and `ContRepresentation.continuous_biLinHom`: the Hom
-  representation of two representations with continuous operator-valued action again has one, and
-  likewise for the two-sided form.
-* `ContRepresentation.linHom_apply_eq_self_iff_isIntertwining`: an operator is fixed by the
+* {forward}`ContRepresentation.continuous_linHom` and
+  {forward}`ContRepresentation.continuous_biLinHom`: the Hom representation of two representations
+  with continuous operator-valued action again has one, and likewise for the two-sided form.
+* {forward}`ContRepresentation.linHom_apply_eq_self_iff_isIntertwining`: an operator is fixed by the
   conjugation action exactly when it intertwines, and
-  `ContRepresentation.mem_linHom_invariants_iff_isIntertwining`: the same read on the invariant
-  subspace.
-* `ContRepresentation.character_linHom`: its character is `χ_π(g⁻¹) · χ_ρ(g)`.
-* `ContRepresentation.isIrreducible_biLinHom`: irreducibility of the two-sided Hom action.
-* `ContinuousOn.mapInvariants_compLinHom`: composition with an intertwining map acts on the
+  {forward}`ContRepresentation.mem_linHom_invariants_iff_isIntertwining`: the same read on the
+  invariant subspace.
+* {forward}`ContRepresentation.character_linHom`: its character is
+  $`\chi_{\pi}(g^{-1}) \cdot \chi_{\rho}(g)`.
+* {forward}`ContRepresentation.isIrreducible_biLinHom`: irreducibility of the two-sided Hom action.
+* {forward}`ContinuousOn.mapInvariants_compLinHom`: composition with an intertwining map acts on the
   invariants of Hom representations continuously in the operator.
 
 ## References
 
-The algebraic originals are Mathlib's: `Representation.linHom` for the conjugation action,
-`Representation.mem_linHom_invariants_iff_isIntertwining` and
-`Representation.invariantsEquivIntertwiningMap` for the identification of its invariants with the
-intertwiners — of which `ContRepresentation.linHom_apply_eq_self_iff_isIntertwining` and
-`ContRepresentation.invariantsEquivContIntertwiningMap` are the continuous analogues, the first
-proved by transporting the algebraic one — and `Representation.char_linHom` for the character.
+The algebraic originals are Mathlib's: {name}`Representation.linHom` for the conjugation action,
+{name}`Representation.mem_linHom_invariants_iff_isIntertwining` and
+{name}`Representation.invariantsEquivIntertwiningMap` for the identification of its invariants with
+the intertwiners — of which {forward}`ContRepresentation.linHom_apply_eq_self_iff_isIntertwining`
+and {forward}`ContRepresentation.invariantsEquivContIntertwiningMap` are the continuous analogues,
+the first proved by transporting the algebraic one — and {name}`Representation.char_linHom` for the
+character.
 
 The Hom representation lets a character integral count intertwiners, the compact-group form of
-Mathlib's finite-group `Representation.card_inv_mul_sum_char_mul_char_eq_finrank`. The mathematical
-development follows Daniel Bump, *Lie Groups*, second edition, Chapter 2.
+Mathlib's finite-group {name}`Representation.card_inv_mul_sum_char_mul_char_eq_finrank`. The
+mathematical development follows Daniel Bump, _Lie Groups_, second edition, Chapter 2.
 -/
 
 public section
@@ -91,12 +103,12 @@ section Definition
 variable {𝕜 G V W : Type*} [NontriviallyNormedField 𝕜] [Group G]
   [NormedAddCommGroup V] [NormedSpace 𝕜 V] [NormedAddCommGroup W] [NormedSpace 𝕜 W]
 
-/-- **The Hom representation** of two continuous representations: `G` acts on the operators
-`V →L[𝕜] W` by conjugation, `T ↦ ρ g ∘ T ∘ π g⁻¹`.
+/-- *The Hom representation* of two continuous representations: {lean}`G` acts on the operators
+{lean}`V →L[𝕜] W` by conjugation, $`T \mapsto \rho g \circ T \circ \pi g^{-1}`.
 
-This is the continuous counterpart of Mathlib's `Representation.linHom`, with the operator space
-in place of the space of all linear maps; the two agree in finite dimension by
-`ContRepresentation.conj_linHom`. -/
+This is the continuous counterpart of Mathlib's {name}`Representation.linHom`, with the operator
+space in place of the space of all linear maps; the two agree in finite dimension by
+{forward}`ContRepresentation.conj_linHom`. -/
 noncomputable def linHom (π : ContRepresentation 𝕜 G V) (ρ : ContRepresentation 𝕜 G W) :
     ContRepresentation 𝕜 G (V →L[𝕜] W) :=
   .ofMonoidHom
@@ -126,9 +138,9 @@ theorem linHom_apply_apply (g : G) (T : V →L[𝕜] W) (v : V) :
 
 variable [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- **The Hom representation has a continuous operator-valued action.** Conjugation is the
-composition of the two contractions of `ContinuousLinearMap.compL` by the separate actions, and
-inversion is continuous on a topological group. -/
+/-- *The Hom representation has a continuous operator-valued action.* Conjugation is the composition
+of the two contractions of {name}`ContinuousLinearMap.compL` by the separate actions, and inversion
+is continuous on a topological group. -/
 theorem continuous_linHom (hπ : Continuous π) (hρ : Continuous ρ) : Continuous (linHom π ρ) :=
   ((ContinuousLinearMap.compL 𝕜 V W W).continuous.comp hρ).clm_comp
     ((ContinuousLinearMap.compL 𝕜 V V W).flip.continuous.comp (hπ.comp continuous_inv))
@@ -140,13 +152,15 @@ section BiLinHom
 variable {𝕜 G H V W : Type*} [NontriviallyNormedField 𝕜] [Group G] [Group H]
   [NormedAddCommGroup V] [NormedSpace 𝕜 V] [NormedAddCommGroup W] [NormedSpace 𝕜 W]
 
-/-- **The two-sided Hom representation** of `G × H` on the operators `V →L[𝕜] W`, for `π` a
-representation of `H` on `V` and `ρ` one of `G` on `W`: `(g, h)` acts by `T ↦ ρ g ∘ T ∘ π h⁻¹`.
+/-- *The two-sided Hom representation* of $`G \times H` on the operators {lean}`V →L[𝕜] W`, for
+{lean}`π` a representation of {lean}`H` on {lean}`V` and {lean}`ρ` one of {lean}`G` on {lean}`W`:
+$`(g, h)` acts by $`T \mapsto \rho g \circ T \circ \pi h^{-1}`.
 
-It is `ContRepresentation.linHom` of `π` against `ρ`, with the source copy restricted along the
-second projection of `G × H` and the target copy along the first; the two factors are ordered so
-that the first acts on the values of `T` and the second on its argument. Taking `π = ρ` is the
-two-sided action of `G × G` on the operators of a single representation. -/
+It is {name}`ContRepresentation.linHom` of {lean}`π` against {lean}`ρ`, with the source copy
+restricted along the second projection of $`G \times H` and the target copy along the first; the two
+factors are ordered so that the first acts on the values of $`T` and the second on its argument.
+Taking $`\pi = \rho` is the two-sided action of $`G \times G` on the operators of a single
+representation. -/
 noncomputable def biLinHom (π : ContRepresentation 𝕜 H V) (ρ : ContRepresentation 𝕜 G W) :
     ContRepresentation 𝕜 (G × H) (V →L[𝕜] W) :=
   linHom (π.restrict (MonoidHom.snd G H)) (ρ.restrict (MonoidHom.fst G H))
@@ -178,9 +192,9 @@ theorem biLinHom_apply_one_mk (h : H) (T : V →L[𝕜] W) :
 
 variable [TopologicalSpace G] [TopologicalSpace H]
 
-/-- **The two-sided Hom representation of two representations with continuous operator-valued
-action has one.** Only continuity of inversion on `H` is used, so `G` needs no topological group
-structure and `H` needs no continuous multiplication. -/
+/-- *The two-sided Hom representation of two representations with continuous operator-valued action
+has one.* Only continuity of inversion on {lean}`H` is used, so {lean}`G` needs no topological group
+structure and {lean}`H` needs no continuous multiplication. -/
 theorem continuous_biLinHom [ContinuousInv H] (hπ : Continuous π) (hρ : Continuous ρ) :
     Continuous (biLinHom π ρ) := by
   have h : (biLinHom π ρ : G × H → _) = fun p =>
@@ -202,17 +216,19 @@ variable {𝕜 G V W : Type*} [NontriviallyNormedField 𝕜] [Group G]
   [NormedAddCommGroup V] [NormedSpace 𝕜 V] [NormedAddCommGroup W] [NormedSpace 𝕜 W]
   (π : ContRepresentation 𝕜 G V) (ρ : ContRepresentation 𝕜 G W)
 
-/-- **An operator fixed by the conjugation action is exactly one that intertwines.** This is
-Mathlib's `Representation.mem_linHom_invariants_iff_isIntertwining` for the algebraic Hom
-representation, read on the operator space: the invariance equation `ρ g ∘ T ∘ π g⁻¹ = T` and the
-intertwining equation `T ∘ π g = ρ g ∘ T` are equations of continuous linear maps exactly when
-their underlying linear maps agree.
+/-- *An operator fixed by the conjugation action is exactly one that intertwines.* This is Mathlib's
+{name}`Representation.mem_linHom_invariants_iff_isIntertwining` for the algebraic Hom
+representation, read on the operator space: the invariance equation
+$`\rho g \circ T \circ \pi g^{-1} = T` and the intertwining equation
+$`T \circ \pi g = \rho g \circ T` are equations of continuous linear maps exactly when their
+underlying linear maps agree.
 
-The left-hand side is the simp-normal form of `T ∈ (linHom π ρ).invariants`, which
-`ContRepresentation.mem_invariants` and `ContRepresentation.linHom_apply` — both `simp` lemmas —
-reduce to it; stating the lemma this way, exactly as Mathlib states its algebraic original, is what
-makes it usable by `simp`. `ContRepresentation.mem_linHom_invariants_iff_isIntertwining` is the
-same fact phrased in terms of the invariant subspace. -/
+The left-hand side is the simp-normal form of {lean}`T ∈ (linHom π ρ).invariants`, which
+{name}`ContRepresentation.mem_invariants` and {name}`ContRepresentation.linHom_apply` — both
+{tactic}`simp` lemmas — reduce to it; stating the lemma this way, exactly as Mathlib states its
+algebraic original, is what makes it usable by {tactic}`simp`.
+{forward}`ContRepresentation.mem_linHom_invariants_iff_isIntertwining` is the same fact phrased in
+terms of the invariant subspace. -/
 @[simp]
 theorem linHom_apply_eq_self_iff_isIntertwining (T : V →L[𝕜] W) :
     (∀ g : G, (ρ g).comp (T.comp (π g⁻¹)) = T) ↔ ∀ g : G, T.comp (π g) = (ρ g).comp T := by
@@ -223,12 +239,13 @@ theorem linHom_apply_eq_self_iff_isIntertwining (T : V →L[𝕜] W) :
   simp only [ContinuousLinearMap.ext_iff, ContinuousLinearMap.comp_apply]
   exact key
 
-/-- **An operator is invariant in the Hom representation exactly when it intertwines.** This is
-`ContRepresentation.linHom_apply_eq_self_iff_isIntertwining` phrased in terms of the invariant
+/-- *An operator is invariant in the Hom representation exactly when it intertwines.* This is
+{name}`ContRepresentation.linHom_apply_eq_self_iff_isIntertwining` phrased in terms of the invariant
 subspace, the form in which the invariants of the Hom representation are consumed.
 
-This is not a `simp` lemma: `ContRepresentation.mem_invariants` is one, so the left-hand side is
-not in simp-normal form, and tagging it makes `simpNF` report "left-hand side simplifies". -/
+This is not a {tactic}`simp` lemma: {name}`ContRepresentation.mem_invariants` is one, so the
+left-hand side is not in simp-normal form, and tagging it makes
+{name (full := Batteries.Linter.simpNF)}`simpNF` report "left-hand side simplifies". -/
 theorem mem_linHom_invariants_iff_isIntertwining (T : V →L[𝕜] W) :
     T ∈ (linHom π ρ).invariants ↔ ∀ g : G, T.comp (π g) = (ρ g).comp T := by
   simp only [ContRepresentation.mem_invariants, linHom_apply,
@@ -239,7 +256,7 @@ theorem toContinuousLinearMap_mem_invariants_linHom (f : ContIntertwiningMap π 
     f.toContinuousLinearMap ∈ (linHom π ρ).invariants :=
   (mem_linHom_invariants_iff_isIntertwining π ρ _).2 f.isIntertwining'
 
-/-- **The invariants of the Hom representation are the continuous intertwiners.** -/
+/-- *The invariants of the Hom representation are the continuous intertwiners.* -/
 noncomputable def invariantsEquivContIntertwiningMap :
     (linHom π ρ).invariants ≃ₗ[𝕜] ContIntertwiningMap π ρ where
   toFun T := ⟨(T : V →L[𝕜] W), (mem_linHom_invariants_iff_isIntertwining π ρ _).1 T.property⟩
@@ -272,10 +289,10 @@ variable {𝕜 G V W : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜
   [NormedAddCommGroup W] [NormedSpace 𝕜 W]
   (π : ContRepresentation 𝕜 G V) (ρ : ContRepresentation 𝕜 G W)
 
-/-- **The Hom representation is Mathlib's `Representation.linHom`, transported along
-`LinearMap.toContinuousLinearMap`.** In finite dimension every linear map is continuous, and the
-resulting identification of `V →ₗ[𝕜] W` with `V →L[𝕜] W` conjugates the algebraic conjugation
-action into the one built here. -/
+/-- *The Hom representation is Mathlib's {name}`Representation.linHom`, transported along
+{name}`LinearMap.toContinuousLinearMap`.* In finite dimension every linear map is continuous, and
+the resulting identification of {lean}`V →ₗ[𝕜] W` with {lean}`V →L[𝕜] W` conjugates the algebraic
+conjugation action into the one built here. -/
 theorem conj_linHom (g : G) :
     (LinearMap.toContinuousLinearMap : (V →ₗ[𝕜] W) ≃ₗ[𝕜] V →L[𝕜] W).conj
         (Representation.linHom π.toRepresentation ρ.toRepresentation g)
@@ -292,9 +309,9 @@ variable {𝕜 G V W : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜
   [NormedAddCommGroup W] [NormedSpace 𝕜 W] [FiniteDimensional 𝕜 W]
   (π : ContRepresentation 𝕜 G V) (ρ : ContRepresentation 𝕜 G W)
 
-/-- **The character of the Hom representation is `χ_π(g⁻¹) · χ_ρ(g)`.** The trace is unchanged by
-transporting along `LinearMap.toContinuousLinearMap`, so this is Mathlib's
-`Representation.char_linHom` read on the operator space. -/
+/-- *The character of the Hom representation is $`\chi_{\pi}(g^{-1}) \cdot \chi_{\rho}(g)`.* The
+trace is unchanged by transporting along {name}`LinearMap.toContinuousLinearMap`, so this is
+Mathlib's {name}`Representation.char_linHom` read on the operator space. -/
 theorem character_linHom (hπ : Continuous π) (hρ : Continuous ρ) (g : G) :
     character (linHom π ρ) (continuous_linHom π ρ hπ hρ) g
       = character π hπ g⁻¹ * character ρ hρ g := by
@@ -344,23 +361,25 @@ variable {𝕜 G V E F : Type*} [NontriviallyNormedField 𝕜] [Group G]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   (σ : ContRepresentation 𝕜 G V) {π : ContRepresentation 𝕜 G E} {ρ : ContRepresentation 𝕜 G F}
 
-/-- **Composition with an intertwining map.** For `T : π →ⁱL ρ`, composition `S ↦ T ∘ S` on the
-operators out of `V` intertwines the Hom representations `linHom σ π` and `linHom σ ρ`. On their
-invariants, `(T.compLinHom σ).mapInvariants` sends an intertwiner `σ →ⁱL π` to its composite with
-`T`: this is the action of `T` on the multiplicity spaces of `σ`. -/
+/-- *Composition with an intertwining map.* For {lean}`T : π →ⁱL ρ`, composition
+$`S \mapsto T \circ S` on the operators out of {lean}`V` intertwines the Hom representations
+{lean}`linHom σ π` and {lean}`linHom σ ρ`. On their invariants,
+{lean}`(T.compLinHom σ).mapInvariants` sends an intertwiner {lean}`σ →ⁱL π` to its composite with
+{lean}`T`: this is the action of {lean}`T` on the multiplicity spaces of {lean}`σ`. -/
 noncomputable def compLinHom (T : π →ⁱL ρ) : linHom σ π →ⁱL linHom σ ρ where
   toContinuousLinearMap := ContinuousLinearMap.compL 𝕜 V E F T.toContinuousLinearMap
   isIntertwining' g := by
     ext S v
     simp [toContinuousLinearMap_apply, T.isIntertwining]
 
-/-- Composition with `T` sends an operator `S` to `T ∘ S`. -/
+/-- Composition with {lean}`T` sends an operator {lean}`S` to $`T \circ S`. -/
 @[simp]
 theorem compLinHom_apply (T : π →ⁱL ρ) (S : V →L[𝕜] E) :
     T.compLinHom σ S = T.toContinuousLinearMap ∘L S :=
   (rfl)
 
-/-- On multiplicity spaces, composition with `T` sends an intertwiner `S` to `T ∘ S`. -/
+/-- On multiplicity spaces, composition with {lean}`T` sends an intertwiner {lean}`S` to
+$`T \circ S`. -/
 @[simp]
 theorem coe_mapInvariants_compLinHom_apply (T : π →ⁱL ρ) (S : (linHom σ π).invariants) :
     ((T.compLinHom σ).mapInvariants S : V →L[𝕜] F) = T.toContinuousLinearMap ∘L S :=
@@ -368,9 +387,9 @@ theorem coe_mapInvariants_compLinHom_apply (T : π →ⁱL ρ) (S : (linHom σ �
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- The action on multiplicity spaces depends continuously on the operator: a family of
-intertwining maps continuous on `s` for the operator topology acts on the multiplicity spaces of
-`σ` by a family continuous on `s`. -/
+/-- The action on multiplicity spaces depends continuously on the operator: a family of intertwining
+maps continuous on {lean}`s` for the operator topology acts on the multiplicity spaces of {lean}`σ`
+by a family continuous on {lean}`s`. -/
 theorem _root_.ContinuousOn.mapInvariants_compLinHom {A : X → π →ⁱL ρ} {s : Set X}
     (hA : ContinuousOn (fun x ↦ (A x).toContinuousLinearMap) s) :
     ContinuousOn (fun x ↦ ((A x).compLinHom σ).mapInvariants) s := by

@@ -8,28 +8,47 @@ module
 public import TauCeti.Analysis.SpecialFunctions.Gaussian.Concentration
 public import TauCeti.RepresentationTheory.Continuous.Unitary.StronglyContinuous
 import TauCeti.RepresentationTheory.Continuous.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex-time Gaussian smearing for strongly continuous unitary representations
 
-For a strongly continuous unitary representation `U` of `Multiplicative ℝ` on a complex inner
-product space `H` and `R : H →L[ℂ] H`, `hU.gaussianSmear hcont R c z` is the bounded operator
-`v ↦ ∫ t : ℝ, Complex.gaussianKernel c t z • U (.ofAdd t) (R (U (.ofAdd (-t)) v))`. It defines
-a locally norm-bounded strongly entire family (`differentiable_gaussianSmear_apply`,
-`locallyBounded_gaussianSmear`) satisfying `(gaussianSmear R c z)⋆ = gaussianSmear R⋆ c (conj z)`
-(`star_gaussianSmear`), conjugating by `U` at real times (`gaussianSmear_ofReal`), and
-converging strongly to `R` at `z = 0` as `c → ∞` (`tendsto_gaussianSmear_apply`).
+For a strongly continuous unitary representation $`U` of {lean}`Multiplicative ℝ` on a complex inner
+product space $`H` and $`R` a continuous $`\mathbb{C}`-linear map from $`H` to $`H`,
+$`\operatorname{gaussianSmear}(hU, hcont, R, c, z)` is the bounded operator
+$`v \mapsto \int_{\mathbb{R}} \operatorname{gaussianKernel}(c, t, z) \cdot U(t)\,R\,U(-t)\,v \, dt`,
+where the kernel is {name}`Complex.gaussianKernel` and $`U(t)` means $`U` applied at
+{name}`Multiplicative.ofAdd` $`t`. It defines a
+locally norm-bounded strongly entire family
+({forward (full := ContRepresentation.IsUnitary.differentiable_gaussianSmear_apply)}`differentiable_gaussianSmear_apply`,
+{forward (full := ContRepresentation.IsUnitary.locallyBounded_gaussianSmear)}`locallyBounded_gaussianSmear`)
+satisfying
+$`\operatorname{gaussianSmear}(R, c, z)^\star = \operatorname{gaussianSmear}(R^\star, c, \overline{z})`
+({forward (full := ContRepresentation.IsUnitary.star_gaussianSmear)}`star_gaussianSmear`),
+conjugating by $`U` at real times
+({forward (full := ContRepresentation.IsUnitary.gaussianSmear_ofReal)}`gaussianSmear_ofReal`), and
+converging strongly to $`R` at $`z = 0` as $`c \to \infty`
+({forward (full := ContRepresentation.IsUnitary.tendsto_gaussianSmear_apply)}`tendsto_gaussianSmear_apply`).
 
 ## Main definitions
 
-* `ContRepresentation.IsUnitary.gaussianSmear`: complex-time Gaussian smearing of an operator.
+* {forward}`ContRepresentation.IsUnitary.gaussianSmear`: complex-time Gaussian smearing of an
+  operator.
 
 ## Main statements
 
-* `ContRepresentation.IsUnitary.differentiable_gaussianSmear_apply`, `locallyBounded_gaussianSmear`,
-  `opNorm_gaussianSmear_le`, `opNorm_gaussianSmear_ofReal_le`, `gaussianSmear_zero`,
-  `gaussianSmear_add`, `gaussianSmear_smul`, `star_gaussianSmear`, `gaussianSmear_ofReal`,
-  `tendsto_gaussianSmear_apply`.
+* {forward}`ContRepresentation.IsUnitary.differentiable_gaussianSmear_apply`,
+  {forward (full := ContRepresentation.IsUnitary.locallyBounded_gaussianSmear)}`locallyBounded_gaussianSmear`,
+  {forward (full := ContRepresentation.IsUnitary.opNorm_gaussianSmear_le)}`opNorm_gaussianSmear_le`,
+  {forward (full := ContRepresentation.IsUnitary.opNorm_gaussianSmear_ofReal_le)}`opNorm_gaussianSmear_ofReal_le`,
+  {forward (full := ContRepresentation.IsUnitary.gaussianSmear_zero)}`gaussianSmear_zero`,
+  {forward (full := ContRepresentation.IsUnitary.gaussianSmear_add)}`gaussianSmear_add`,
+  {forward (full := ContRepresentation.IsUnitary.gaussianSmear_smul)}`gaussianSmear_smul`,
+  {forward (full := ContRepresentation.IsUnitary.star_gaussianSmear)}`star_gaussianSmear`,
+  {forward (full := ContRepresentation.IsUnitary.gaussianSmear_ofReal)}`gaussianSmear_ofReal`,
+  {forward (full := ContRepresentation.IsUnitary.tendsto_gaussianSmear_apply)}`tendsto_gaussianSmear_apply`.
 -/
 
 public section
@@ -62,8 +81,8 @@ private theorem integrable_gaussianSmear (hU : U.IsUnitary)
         (hU.continuous_conj_apply hcont R v).comp continuous_ofAdd)).aestronglyMeasurable
     (ae_of_all _ (norm_gaussianKernel_smul_conj_le hU R c z v))
 
-/-- Complex-time Gaussian smearing of an operator `R` under a strongly continuous unitary
-representation `U` of `Multiplicative ℝ`. -/
+/-- Complex-time Gaussian smearing of an operator {lean}`R` under a strongly continuous unitary
+representation {lean}`U` of {lean}`Multiplicative ℝ`. -/
 def gaussianSmear (hU : U.IsUnitary) (hcont : ∀ v, Continuous fun g => U g v) (R : H →L[ℂ] H)
     (c : ℝ) (z : ℂ) : H →L[ℂ] H :=
   ({ toFun v := ∫ t : ℝ, Complex.gaussianKernel c t z • U (.ofAdd t) (R (U (.ofAdd (-t)) v))
@@ -94,7 +113,7 @@ theorem gaussianSmear_zero (hU : U.IsUnitary) (hcont : ∀ v, Continuous fun g =
     hU.gaussianSmear hcont 0 c z = 0 := by
   ext v; simp
 
-/-- Gaussian smearing with parameter `0` is zero. -/
+/-- Gaussian smearing with parameter $`0` is zero. -/
 @[simp]
 theorem gaussianSmear_zero_param (hU : U.IsUnitary) (hcont : ∀ v, Continuous fun g => U g v)
     (R : H →L[ℂ] H) (z : ℂ) :
@@ -144,8 +163,8 @@ theorem opNorm_gaussianSmear_le (hU : U.IsUnitary) (hcont : ∀ v, Continuous fu
   LinearMap.mkContinuous_norm_le _
     (mul_nonneg (integral_nonneg fun _ => norm_nonneg _) (norm_nonneg R)) _
 
-/-- At real time `s` and nonnegative width parameter `c`, Gaussian smearing is contractive:
-`‖hU.gaussianSmear hcont R c s‖ ≤ ‖R‖`. -/
+/-- At real time {lean}`s` and nonnegative width parameter {lean}`c`, Gaussian smearing is
+contractive: {lean}`‖hU.gaussianSmear hcont R c s‖ ≤ ‖R‖`. -/
 theorem opNorm_gaussianSmear_ofReal_le (hU : U.IsUnitary) (hcont : ∀ v, Continuous fun g => U g v)
     (R : H →L[ℂ] H) {c : ℝ} (hc : 0 ≤ c) (s : ℝ) :
     ‖hU.gaussianSmear hcont R c s‖ ≤ ‖R‖ := by
@@ -160,7 +179,7 @@ theorem opNorm_gaussianSmear_ofReal_le (hU : U.IsUnitary) (hcont : ∀ v, Contin
     rw [integral_sub_right_eq_self (Real.gaussianDensity c) s, Real.integral_gaussianDensity hc_pos]
   rw [hint, one_mul]
 
-/-- Complex-time Gaussian smearing is strongly entire in `z`. -/
+/-- Complex-time Gaussian smearing is strongly entire in $`z`. -/
 theorem differentiable_gaussianSmear_apply (hU : U.IsUnitary)
     (hcont : ∀ v, Continuous fun g => U g v) (R : H →L[ℂ] H) (c : ℝ) (v : H) :
     Differentiable ℂ fun z => hU.gaussianSmear hcont R c z v := by
@@ -169,7 +188,7 @@ theorem differentiable_gaussianSmear_apply (hU : U.IsUnitary)
       ((hU.continuous_conj_apply hcont R v).comp continuous_ofAdd)
       (fun t => hU.norm_conj_apply_le R (.ofAdd t) v) c
 
-/-- Complex-time Gaussian smearing is locally norm-bounded in `z`. -/
+/-- Complex-time Gaussian smearing is locally norm-bounded in $`z`. -/
 theorem locallyBounded_gaussianSmear (hU : U.IsUnitary) (hcont : ∀ v, Continuous fun g => U g v)
     (R : H →L[ℂ] H) (c : ℝ) (z₀ : ℂ) :
     ∃ r > 0, ∃ M, ∀ z ∈ Metric.ball z₀ r, ‖hU.gaussianSmear hcont R c z‖ ≤ M := by
@@ -185,8 +204,8 @@ theorem locallyBounded_gaussianSmear (hU : U.IsUnitary) (hcont : ∀ v, Continuo
 
 variable [CompleteSpace H]
 
-/-- An operator commuting with every real-time unitary conjugate `U_t R U_{-t}` commutes with the
-complex-time Gaussian smearing of `R`. -/
+/-- An operator commuting with every real-time unitary conjugate $`U_t R U_{-t}` commutes with the
+complex-time Gaussian smearing of {lean}`R`. -/
 theorem commute_gaussianSmear_of_commute (hU : U.IsUnitary)
     (hcont : ∀ v, Continuous fun g => U g v) {R X : H →L[ℂ] H}
     (hcomm : ∀ t : ℝ, X * (U (.ofAdd t) * R * U (.ofAdd (-t))) =
@@ -223,7 +242,7 @@ theorem star_gaussianSmear (hU : U.IsUnitary) (hcont : ∀ v, Continuous fun g =
     _ = ⟪u, U (.ofAdd t) ((star R) (U (.ofAdd (-t)) v))⟫_ℂ := by
         simp only [hstar_conj, mul_apply_eq_comp]
 
-/-- At real time `s`, Gaussian smearing conjugates the `z = 0` smearing by `U_s`. -/
+/-- At real time {lean}`s`, Gaussian smearing conjugates the $`z = 0` smearing by $`U_s`. -/
 theorem gaussianSmear_ofReal (hU : U.IsUnitary) (hcont : ∀ v, Continuous fun g => U g v)
     (R : H →L[ℂ] H) (c s : ℝ) :
     hU.gaussianSmear hcont R c s =
@@ -237,7 +256,7 @@ theorem gaussianSmear_ofReal (hU : U.IsUnitary) (hcont : ∀ v, Continuous fun g
   · rw [neg_add, add_comm u s, ← U.map_ofAdd_mul_map_ofAdd s u,
       ← U.map_ofAdd_mul_map_ofAdd (-u) (-s), mul_apply_eq_comp, mul_apply_eq_comp]
 
-/-- As `c → ∞`, the Gaussian smearing at `z = 0` converges strongly to `R`. -/
+/-- As $`c \to \infty`, the Gaussian smearing at $`z = 0` converges strongly to {lean}`R`. -/
 theorem tendsto_gaussianSmear_apply (hU : U.IsUnitary) (hcont : ∀ v, Continuous fun g => U g v)
     (R : H →L[ℂ] H) (v : H) :
     Tendsto (fun c : ℝ => hU.gaussianSmear hcont R c 0 v) atTop (𝓝 (R v)) := by

@@ -7,20 +7,24 @@ module
 
 public import TauCeti.Dynamics.Ergodic.Action.WithOne
 public import TauCeti.RepresentationTheory.Continuous.LpKoopman.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `Lᵖ` pullback representation of a semigroup action with an identity adjoined
+# The $`L^p` pullback representation of a semigroup action with an identity adjoined
 
-A measure-preserving action of a semigroup `S` on `(X, μ)` extends to a measure-preserving action
-of the monoid `WithOne S` (`TauCeti.measurePreserving_withOne_smul`), and so has a pullback
-representation `TauCeti.lpPullback` of `(WithOne S)ᵐᵒᵖ` on `Lᵖ(μ; E)`. Its invariant vectors are
-described by the semigroup parameters alone, since the adjoined identity fixes every vector.
+A measure-preserving action of a semigroup $`S` on $`(X, \mu)` extends to a measure-preserving
+action of the monoid {forward_lean}`WithOne S` ({name}`TauCeti.measurePreserving_withOne_smul`), and
+so has a pullback representation {name}`TauCeti.lpPullback` of {forward_lean}`(WithOne S)ᵐᵒᵖ` on
+$`L^p(\mu; E)`. Its invariant vectors are described by the semigroup parameters alone, since the
+adjoined identity fixes every vector.
 
 ## Main results
 
-* `TauCeti.mem_invariants_lpPullback_withOne_iff`: the invariant vectors of the pullback
-  representation of `(WithOne S)ᵐᵒᵖ` are the classes fixed by the pullbacks along the semigroup
-  parameters.
+* {forward}`TauCeti.mem_invariants_lpPullback_withOne_iff`: the invariant vectors of the pullback
+  representation of {forward_lean}`(WithOne S)ᵐᵒᵖ` are the classes fixed by the pullbacks along the
+  semigroup parameters.
 -/
 
 public section

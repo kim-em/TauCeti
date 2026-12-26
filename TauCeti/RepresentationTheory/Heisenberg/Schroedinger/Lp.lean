@@ -7,52 +7,55 @@ module
 
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import TauCeti.RepresentationTheory.Heisenberg.Schroedinger.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Schrödinger representation on `Lᵖ`
+# The Schrödinger representation on $`L^p`
 
-Let `B : X × Y → C` be a pairing, `ψ` a unitary character of `C` (`‖ψ c‖ = 1`) whose modulations
-`u ↦ ψ (B u y)` are almost everywhere strongly measurable, and `μ` a translation-invariant measure
-on `X`. The Schrödinger operators
+Let $`B : X \times Y \to C` be a pairing, $`\psi` a unitary character of $`C` ($`\|\psi c\| = 1`)
+whose modulations $`u \mapsto \psi(B(u, y))` are almost everywhere strongly measurable, and $`\mu` a
+translation-invariant measure on $`X`. The Schrödinger operators
 
-`ρψ(t, (x, y)) φ (u) = ψ (t + B u y + ½ B x y) φ (u + x)`
+$`\rho_\psi(t, (x, y)) \varphi(u) = \psi(t + B(u, y) + \tfrac{1}{2} B(x, y)) \varphi(u + x)`
 
-of `LinearMap.schroedinger` send `Lᵖ` functions to `Lᵖ` functions and almost everywhere equal
-functions to almost everywhere equal functions, so they descend to `Lᵖ(X, μ; V)`. This gives a
-representation of the Heisenberg group on `Lᵖ(X, μ; V)` by isometries
-(`LinearMap.schroedingerLp`, `LinearMap.norm_schroedingerLp_apply`). The representative of
-`ρψ(h) f` is almost everywhere the translated and modulated representative of `f`
-(`LinearMap.coeFn_schroedingerLp`), and on the class of an `Lᵖ` function the operator is the
-pointwise one (`LinearMap.schroedingerLp_toLp`): the inclusion of any space of `Lᵖ` functions
-stable under the pointwise operators, such as the Schwartz or Schwartz–Bruhat space, intertwines
-the two actions. For `p = 2` these are the operators of the Hilbert Schrödinger model `L²(X)` of
-Weil and Kudla, acting by isometries; strong continuity is
-`LinearMap.continuous_schroedingerLp_apply` in
-`TauCeti/RepresentationTheory/Heisenberg/Schroedinger/Continuous.lean`. The same holds in the
-polarized coordinates (`LinearMap.polarizedSchroedingerLp`).
+of {name}`LinearMap.schroedinger` send $`L^p` functions to $`L^p` functions and almost everywhere
+equal functions to almost everywhere equal functions, so they descend to $`L^p(X, \mu; V)`. This
+gives a representation of the Heisenberg group on $`L^p(X, \mu; V)` by isometries
+({forward}`LinearMap.schroedingerLp`, {forward}`LinearMap.norm_schroedingerLp_apply`). The
+representative of $`\rho_\psi(h) f` is almost everywhere the translated and modulated representative
+of $`f` ({forward}`LinearMap.coeFn_schroedingerLp`), and on the class of an $`L^p` function the
+operator is the pointwise one ({forward}`LinearMap.schroedingerLp_toLp`): the inclusion of any space
+of $`L^p` functions stable under the pointwise operators, such as the Schwartz or Schwartz–Bruhat
+space, intertwines the two actions. For $`p = 2` these are the operators of the Hilbert Schrödinger
+model $`L^2(X)` of Weil and Kudla, acting by isometries; strong continuity is
+{name (scope := "TauCeti.RepresentationTheory.Heisenberg.Schroedinger.Continuous")}`LinearMap.continuous_schroedingerLp_apply`
+in {module -checked}`TauCeti.RepresentationTheory.Heisenberg.Schroedinger.Continuous`. The same
+holds in the polarized coordinates ({forward}`LinearMap.polarizedSchroedingerLp`).
 
 ## Main definitions
 
-* `LinearMap.polarizedSchroedingerLp`: the polarized Schrödinger representation on `Lᵖ`.
-* `LinearMap.schroedingerLp`: the Schrödinger representation on `Lᵖ`.
+* {forward}`LinearMap.polarizedSchroedingerLp`: the polarized Schrödinger representation on $`L^p`.
+* {forward}`LinearMap.schroedingerLp`: the Schrödinger representation on $`L^p`.
 
 ## Main results
 
-* `LinearMap.memLp_schroedinger_apply`, `LinearMap.schroedinger_congr_ae`: the pointwise operators
-  preserve `Lᵖ` and almost everywhere equality.
-* `LinearMap.coeFn_schroedingerLp`, `LinearMap.schroedingerLp_toLp`: the operators on `Lᵖ` are
-  the pointwise ones.
-* `LinearMap.norm_schroedingerLp_apply`: they are isometries.
-* `LinearMap.schroedingerLp_inl`: the centre acts by `ψ`.
-* `LinearMap.polarizedSchroedingerLp_translation`,
-  `LinearMap.coeFn_polarizedSchroedingerLp_modulation`,
-  `LinearMap.polarizedSchroedingerLp_eq_smul`: each polarized operator is a scalar times a
+* {forward}`LinearMap.memLp_schroedinger_apply`, {forward}`LinearMap.schroedinger_congr_ae`: the
+  pointwise operators preserve $`L^p` and almost everywhere equality.
+* {forward}`LinearMap.coeFn_schroedingerLp`, {forward}`LinearMap.schroedingerLp_toLp`: the operators
+  on $`L^p` are the pointwise ones.
+* {forward}`LinearMap.norm_schroedingerLp_apply`: they are isometries.
+* {forward}`LinearMap.schroedingerLp_inl`: the centre acts by $`\psi`.
+* {forward}`LinearMap.polarizedSchroedingerLp_translation`,
+  {forward}`LinearMap.coeFn_polarizedSchroedingerLp_modulation`,
+  {forward}`LinearMap.polarizedSchroedingerLp_eq_smul`: each polarized operator is a scalar times a
   modulation of a translation.
 
 ## References
 
-* A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964), I.§4.
-* S. Kudla, *Notes on the local theta correspondence* (1996), I.2.
+* A. Weil, _Sur certains groupes d'opérateurs unitaires_, Acta Math. 111 (1964), I.§4.
+* S. Kudla, _Notes on the local theta correspondence_ (1996), I.2.
 -/
 
 public section
@@ -100,7 +103,9 @@ variable {k : Type*} [NormedField k] {ψ : AddChar C k} {V : Type*} [NormedAddCo
 section Polarized
 
 omit [MeasurableSpace X] [MeasurableAdd X] in
-/-- The polarized Schrödinger operator of `h` evaluated at `u` is `ψ t ψ (B u y) φ (u + x)`. -/
+/-- The polarized Schrödinger operator of {lean}`h` evaluated at $`u` is
+$`\psi(t) \psi(B(u, y)) \varphi(u + x)`.
+-/
 private theorem polarizedSchroedinger_apply_eq (h : B.polarizedForm.bilinearFactorSet.Extension)
     (φ : X → V) :
     B.polarizedSchroedinger ψ V h φ = fun u ↦
@@ -108,8 +113,8 @@ private theorem polarizedSchroedinger_apply_eq (h : B.polarizedForm.bilinearFact
   ext u
   rw [polarizedSchroedinger_apply, AddChar.map_add_eq_mul]
 
-/-- If the modulations `u ↦ ψ (B u y)` are almost everywhere strongly measurable, the polarized
-Schrödinger operators preserve almost everywhere strong measurability. -/
+/-- If the modulations $`u \mapsto \psi(B(u, y))` are almost everywhere strongly measurable, the
+polarized Schrödinger operators preserve almost everywhere strong measurability. -/
 theorem aestronglyMeasurable_polarizedSchroedinger_apply
     (hm : ∀ y, AEStronglyMeasurable (fun u ↦ ψ (B u y)) μ)
     (h : B.polarizedForm.bilinearFactorSet.Extension) {φ : X → V}
@@ -119,8 +124,8 @@ theorem aestronglyMeasurable_polarizedSchroedinger_apply
   exact ((hm _).const_mul _).smul
     (hφ.comp_measurePreserving (measurePreserving_add_right μ _))
 
-/-- For a unitary `ψ` with almost everywhere strongly measurable modulations, the polarized
-Schrödinger operators preserve `Lᵖ`. -/
+/-- For a unitary {lean}`ψ` with almost everywhere strongly measurable modulations, the polarized
+Schrödinger operators preserve $`L^p`. -/
 theorem memLp_polarizedSchroedinger_apply (hψ : ∀ c, ‖ψ c‖ = 1)
     (hm : ∀ y, AEStronglyMeasurable (fun u ↦ ψ (B u y)) μ)
     (h : B.polarizedForm.bilinearFactorSet.Extension) {φ : X → V} (hφ : MemLp φ p μ) :
@@ -130,7 +135,7 @@ theorem memLp_polarizedSchroedinger_apply (hψ : ∀ c, ‖ψ c‖ = 1)
     (Filter.Eventually.of_forall fun u ↦
       (norm_polarizedSchroedinger_apply hψ h φ u).le)
 
-/-- The polarized Schrödinger operator of `h` on `Lᵖ`, as a function. -/
+/-- The polarized Schrödinger operator of {lean}`h` on $`L^p`, as a function. -/
 private def polarizedSchroedingerLpAux (hψ : ∀ c, ‖ψ c‖ = 1)
     (hm : ∀ y, AEStronglyMeasurable (fun u ↦ ψ (B u y)) μ)
     (h : B.polarizedForm.bilinearFactorSet.Extension) (f : Lp V p μ) : Lp V p μ :=
@@ -163,10 +168,10 @@ private theorem polarizedSchroedingerLpAux_mul (hψ : ∀ c, ‖ψ c‖ = 1)
   exact (h2.trans h3).symm
 
 variable (B ψ V μ p) in
-/-- **The polarized Schrödinger representation on `Lᵖ`.** For a unitary character `ψ` with
-almost everywhere strongly measurable modulations `u ↦ ψ (B u y)` and a translation-invariant
-measure `μ` on `X`, the operators `(t, (x, y)) φ (u) = ψ (t + B u y) φ (u + x)` act on
-`Lᵖ(X, μ; V)`. -/
+/-- *The polarized Schrödinger representation on $`L^p`.* For a unitary character {lean}`ψ` with
+almost everywhere strongly measurable modulations $`u \mapsto \psi(B(u, y))` and a
+translation-invariant measure {lean}`μ` on {lean}`X`, the operators
+$`(t, (x, y)) \varphi(u) = \psi(t + B(u, y)) \varphi(u + x)` act on $`L^p(X, \mu; V)`. -/
 def polarizedSchroedingerLp (hψ : ∀ c, ‖ψ c‖ = 1)
     (hm : ∀ y, AEStronglyMeasurable (fun u ↦ ψ (B u y)) μ) :
     Representation k B.polarizedForm.bilinearFactorSet.Extension (Lp V p μ) where
@@ -190,15 +195,15 @@ def polarizedSchroedingerLp (hψ : ∀ c, ‖ψ c‖ = 1)
   map_one' := LinearMap.ext fun f ↦ polarizedSchroedingerLpAux_one hψ hm f
   map_mul' h h' := LinearMap.ext fun f ↦ polarizedSchroedingerLpAux_mul hψ hm h h' f
 
-/-- The representative of the polarized Schrödinger operator of `h` on `f ∈ Lᵖ` is almost
-everywhere the pointwise operator applied to the representative of `f`. -/
+/-- The representative of the polarized Schrödinger operator of {lean}`h` on $`f \in L^p` is almost
+everywhere the pointwise operator applied to the representative of {lean}`f`. -/
 theorem coeFn_polarizedSchroedingerLp (hψ : ∀ c, ‖ψ c‖ = 1)
     (hm : ∀ y, AEStronglyMeasurable (fun u ↦ ψ (B u y)) μ)
     (h : B.polarizedForm.bilinearFactorSet.Extension) (f : Lp V p μ) :
     B.polarizedSchroedingerLp ψ V μ p hψ hm h f =ᵐ[μ] B.polarizedSchroedinger ψ V h f :=
   coeFn_polarizedSchroedingerLpAux hψ hm h f
 
-/-- On the class of an `Lᵖ` function, the polarized Schrödinger operator on `Lᵖ` is the class of
+/-- On the class of an $`L^p` function, the polarized Schrödinger operator on $`L^p` is the class of
 the pointwise operator. -/
 theorem polarizedSchroedingerLp_toLp (hψ : ∀ c, ‖ψ c‖ = 1)
     (hm : ∀ y, AEStronglyMeasurable (fun u ↦ ψ (B u y)) μ)
@@ -211,7 +216,7 @@ theorem polarizedSchroedingerLp_toLp (hψ : ∀ c, ‖ψ c‖ = 1)
     (memLp_polarizedSchroedinger_apply hψ hm h hφ).coeFn_toLp] with u h1 h2 h3
   rw [h1, h2, h3]
 
-/-- **The polarized Schrödinger operators are isometries of `Lᵖ`.** -/
+/-- *The polarized Schrödinger operators are isometries of $`L^p`.* -/
 @[simp]
 theorem norm_polarizedSchroedingerLp_apply (hψ : ∀ c, ‖ψ c‖ = 1)
     (hm : ∀ y, AEStronglyMeasurable (fun u ↦ ψ (B u y)) μ)
@@ -225,7 +230,7 @@ theorem norm_polarizedSchroedingerLp_apply (hψ : ∀ c, ‖ψ c‖ = 1)
     eLpNorm_comp_measurePreserving (Lp.aestronglyMeasurable f)
       (measurePreserving_add_right μ _)]
 
-/-- The centre of the Heisenberg group acts on `Lᵖ` by the character `ψ`. -/
+/-- The centre of the Heisenberg group acts on $`L^p` by the character {lean}`ψ`. -/
 @[simp]
 theorem polarizedSchroedingerLp_inl (hψ : ∀ c, ‖ψ c‖ = 1)
     (hm : ∀ y, AEStronglyMeasurable (fun u ↦ ψ (B u y)) μ) (t : C) :
@@ -236,7 +241,7 @@ theorem polarizedSchroedingerLp_inl (hψ : ∀ c, ‖ψ c‖ = 1)
     Lp.coeFn_smul (ψ t) f] with u h1 h2
   simp [h1, h2]
 
-/-- The translation `(0, (x, 0))` acts on `Lᵖ` by translation by `x`. -/
+/-- The translation $`(0, (x, 0))` acts on $`L^p` by translation by {lean}`x`. -/
 @[simp]
 theorem polarizedSchroedingerLp_translation (hψ : ∀ c, ‖ψ c‖ = 1)
     (hm : ∀ y, AEStronglyMeasurable (fun u ↦ ψ (B u y)) μ) (x : X) (g : Lp V p μ) :
@@ -248,7 +253,7 @@ theorem polarizedSchroedingerLp_translation (hψ : ∀ c, ‖ψ c‖ = 1)
   rw [h1, h2]
   simp
 
-/-- The modulation `(0, (0, y))` acts on `Lᵖ` by multiplication by `u ↦ ψ (B u y)`. -/
+/-- The modulation $`(0, (0, y))` acts on $`L^p` by multiplication by $`u \mapsto \psi(B(u, y))`. -/
 theorem coeFn_polarizedSchroedingerLp_modulation (hψ : ∀ c, ‖ψ c‖ = 1)
     (hm : ∀ y, AEStronglyMeasurable (fun u ↦ ψ (B u y)) μ) (y : Y) (g : Lp V p μ) :
     B.polarizedSchroedingerLp ψ V μ p hψ hm ⟨1, ofAdd (0, y)⟩ g =ᵐ[μ]
@@ -256,7 +261,8 @@ theorem coeFn_polarizedSchroedingerLp_modulation (hψ : ∀ c, ‖ψ c‖ = 1)
   filter_upwards [coeFn_polarizedSchroedingerLp hψ hm ⟨1, ofAdd (0, y)⟩ g] with u hu
   simp [hu]
 
-/-- The operator of `(t, (x, y))` is `ψ t` times the modulation by `y` of the translate by `x`. -/
+/-- The operator of $`(t, (x, y))` is $`\psi t` times the modulation by $`y` of the translate by
+$`x`. -/
 theorem polarizedSchroedingerLp_eq_smul (hψ : ∀ c, ‖ψ c‖ = 1)
     (hm : ∀ y, AEStronglyMeasurable (fun u ↦ ψ (B u y)) μ)
     (h : B.polarizedForm.bilinearFactorSet.Extension) (f : Lp V p μ) :
@@ -282,8 +288,8 @@ section HalfForm
 
 variable [Invertible (2 : R)]
 
-/-- For a unitary `ψ` with almost everywhere strongly measurable modulations, the Schrödinger
-operators preserve `Lᵖ`. -/
+/-- For a unitary {lean}`ψ` with almost everywhere strongly measurable modulations, the Schrödinger
+operators preserve $`L^p`. -/
 theorem memLp_schroedinger_apply (hψ : ∀ c, ‖ψ c‖ = 1)
     (hm : ∀ y, AEStronglyMeasurable (fun u ↦ ψ (B u y)) μ)
     (h : (⅟(2 : R) • (B.polarizedForm - B.polarizedForm.flip)).bilinearFactorSet.Extension)
@@ -293,12 +299,15 @@ theorem memLp_schroedinger_apply (hψ : ∀ c, ‖ψ c‖ = 1)
   exact memLp_polarizedSchroedinger_apply hψ hm _ hφ
 
 variable (B ψ V μ p) in
-/-- **The Schrödinger representation on `Lᵖ`.** For a unitary character `ψ` with almost
-everywhere strongly measurable modulations `u ↦ ψ (B u y)` and a translation-invariant measure `μ`
-on `X`, the operators `ρψ(t, (x, y)) φ (u) = ψ (t + B u y + ½ B x y) φ (u + x)` act on
-`Lᵖ(X, μ; V)` (`LinearMap.coeFn_schroedingerLp`) by isometries
-(`LinearMap.norm_schroedingerLp_apply`). For `p = 2` these are the operators of the Hilbert
-Schrödinger model; strong continuity is `LinearMap.continuous_schroedingerLp_apply`. -/
+/-- *The Schrödinger representation on $`L^p`.* For a unitary character {lean}`ψ` with almost
+everywhere strongly measurable modulations $`u \mapsto \psi(B(u, y))` and a translation-invariant
+measure {lean}`μ` on {lean}`X`, the operators
+$`\rho_\psi(t, (x, y)) \varphi(u) = \psi(t + B(u, y) + \tfrac{1}{2} B(x, y)) \varphi(u + x)` act on
+$`L^p(X, \mu; V)` ({forward}`LinearMap.coeFn_schroedingerLp`) by isometries
+({forward}`LinearMap.norm_schroedingerLp_apply`). For $`p = 2` these are the operators of the
+Hilbert Schrödinger model; strong continuity is
+{name (scope := "TauCeti.RepresentationTheory.Heisenberg.Schroedinger.Continuous")}`LinearMap.continuous_schroedingerLp_apply`.
+-/
 def schroedingerLp (hψ : ∀ c, ‖ψ c‖ = 1) (hm : ∀ y, AEStronglyMeasurable (fun u ↦ ψ (B u y)) μ) :
     Representation k
       (⅟(2 : R) • (B.polarizedForm - B.polarizedForm.flip)).bilinearFactorSet.Extension
@@ -306,8 +315,8 @@ def schroedingerLp (hψ : ∀ c, ‖ψ c‖ = 1) (hm : ∀ y, AEStronglyMeasurab
   (B.polarizedSchroedingerLp ψ V μ p hψ hm).comp
     (B.polarizedForm.polarizationEquiv : _ ≃* _).toMonoidHom
 
-/-- The Schrödinger representation on `Lᵖ` is the polarized one transported along the
-isomorphism `(t, w) ↦ (t + ½B'(w, w), w)` of polarized coordinates. -/
+/-- The Schrödinger representation on $`L^p` is the polarized one transported along the
+isomorphism $`(t, w) \mapsto (t + \tfrac{1}{2} B'(w, w), w)` of polarized coordinates. -/
 theorem schroedingerLp_eq_polarizedSchroedingerLp (hψ : ∀ c, ‖ψ c‖ = 1)
     (hm : ∀ y, AEStronglyMeasurable (fun u ↦ ψ (B u y)) μ)
     (h : (⅟(2 : R) • (B.polarizedForm - B.polarizedForm.flip)).bilinearFactorSet.Extension) :
@@ -315,8 +324,8 @@ theorem schroedingerLp_eq_polarizedSchroedingerLp (hψ : ∀ c, ‖ψ c‖ = 1)
       B.polarizedSchroedingerLp ψ V μ p hψ hm (B.polarizedForm.polarizationEquiv h) :=
   (rfl)
 
-/-- The representative of the Schrödinger operator of `h` on `f ∈ Lᵖ` is almost everywhere
-`u ↦ ψ (t + B u y + ½ B x y) f (u + x)`. -/
+/-- The representative of the Schrödinger operator of {lean}`h` on $`f \in L^p` is almost everywhere
+$`u \mapsto \psi(t + B(u, y) + \tfrac{1}{2} B(x, y)) f(u + x)`. -/
 theorem coeFn_schroedingerLp (hψ : ∀ c, ‖ψ c‖ = 1)
     (hm : ∀ y, AEStronglyMeasurable (fun u ↦ ψ (B u y)) μ)
     (h : (⅟(2 : R) • (B.polarizedForm - B.polarizedForm.flip)).bilinearFactorSet.Extension)
@@ -325,8 +334,8 @@ theorem coeFn_schroedingerLp (hψ : ∀ c, ‖ψ c‖ = 1)
   rw [schroedingerLp_eq_polarizedSchroedingerLp, schroedinger_eq_polarizedSchroedinger]
   exact coeFn_polarizedSchroedingerLp hψ hm _ f
 
-/-- On the class of an `Lᵖ` function, the Schrödinger operator on `Lᵖ` is the class of the
-pointwise operator: the inclusion of `Lᵖ` functions intertwines the two actions. -/
+/-- On the class of an $`L^p` function, the Schrödinger operator on $`L^p` is the class of the
+pointwise operator: the inclusion of $`L^p` functions intertwines the two actions. -/
 theorem schroedingerLp_toLp (hψ : ∀ c, ‖ψ c‖ = 1)
     (hm : ∀ y, AEStronglyMeasurable (fun u ↦ ψ (B u y)) μ)
     (h : (⅟(2 : R) • (B.polarizedForm - B.polarizedForm.flip)).bilinearFactorSet.Extension)
@@ -336,7 +345,7 @@ theorem schroedingerLp_toLp (hψ : ∀ c, ‖ψ c‖ = 1)
   rw [schroedingerLp_eq_polarizedSchroedingerLp, polarizedSchroedingerLp_toLp hψ hm _ hφ]
   exact MemLp.toLp_congr _ _ (by rw [schroedinger_eq_polarizedSchroedinger])
 
-/-- **The Schrödinger operators are isometries of `Lᵖ`.** -/
+/-- *The Schrödinger operators are isometries of $`L^p`.* -/
 @[simp]
 theorem norm_schroedingerLp_apply (hψ : ∀ c, ‖ψ c‖ = 1)
     (hm : ∀ y, AEStronglyMeasurable (fun u ↦ ψ (B u y)) μ)
@@ -345,7 +354,7 @@ theorem norm_schroedingerLp_apply (hψ : ∀ c, ‖ψ c‖ = 1)
     ‖B.schroedingerLp ψ V μ p hψ hm h f‖ = ‖f‖ := by
   rw [schroedingerLp_eq_polarizedSchroedingerLp, norm_polarizedSchroedingerLp_apply]
 
-/-- The centre of the Heisenberg group acts on `Lᵖ` by the character `ψ`. -/
+/-- The centre of the Heisenberg group acts on $`L^p` by the character {lean}`ψ`. -/
 @[simp]
 theorem schroedingerLp_inl (hψ : ∀ c, ‖ψ c‖ = 1)
     (hm : ∀ y, AEStronglyMeasurable (fun u ↦ ψ (B u y)) μ) (t : C) :

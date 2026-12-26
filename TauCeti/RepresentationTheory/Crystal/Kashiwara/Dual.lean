@@ -6,58 +6,69 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Crystal.Kashiwara.Seminormal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dual of a Kashiwara crystal
 
-For a crystal `B` over a Cartan datum `D` (`TauCeti.KashiwaraCrystal`), the *dual* (or reversed)
-crystal `B^∨ = {b^∨ : b ∈ B}` has
+For a crystal $`B` over a Cartan datum $`D` ({name}`TauCeti.KashiwaraCrystal`), the _dual_ (or
+reversed) crystal $`B^\vee = \{b^\vee : b \in B\}` has
 
-* `wt (b^∨) = −wt b`,
-* `εᵢ (b^∨) = φᵢ b` and `φᵢ (b^∨) = εᵢ b`,
-* `eᵢ (b^∨) = (fᵢ b)^∨` and `fᵢ (b^∨) = (eᵢ b)^∨`.
+* $`\operatorname{wt}(b^\vee) = -\operatorname{wt}(b)`,
+* $`\varepsilon_i(b^\vee) = \varphi_i(b)` and $`\varphi_i(b^\vee) = \varepsilon_i(b)`,
+* $`e_i(b^\vee) = (f_i(b))^\vee` and $`f_i(b^\vee) = (e_i(b))^\vee`.
 
-Here `B^∨` is the crystal `TauCeti.KashiwaraCrystal.dual` on the same type `B`, so `b^∨` is `b`
-itself. Duality reverses tensor products: `(b₁ ⊗ b₂)^∨ ↦ b₂^∨ ⊗ b₁^∨` is a strict isomorphism
-`(B₁ ⊗ B₂)^∨ ≅ B₂^∨ ⊗ B₁^∨`. It exchanges the two halves of Kashiwara's tie convention: on a tie
-`φᵢ b₁ = εᵢ b₂` the lowering operator of `B₁ ⊗ B₂` acts on `b₂`, and dually the raising operator
-of `B₂^∨ ⊗ B₁^∨` acts on its left factor `b₂^∨`.
+Here $`B^\vee` is the crystal {forward}`TauCeti.KashiwaraCrystal.dual` on the same type $`B`, so
+$`b^\vee` is $`b` itself. Duality reverses tensor products:
+$`(b_1 \otimes b_2)^\vee \mapsto b_2^\vee \otimes b_1^\vee` is a strict isomorphism
+$`(B_1 \otimes B_2)^\vee \cong B_2^\vee \otimes B_1^\vee`. It exchanges the two halves of
+Kashiwara's tie convention: on a tie $`\varphi_i b_1 = \varepsilon_i b_2` the lowering operator of
+$`B_1 \otimes B_2` acts on $`b_2`, and dually the raising operator of $`B_2^\vee \otimes B_1^\vee`
+acts on its left factor $`b_2^\vee`.
 
-Duality is an involution, commutes with transport along bijections, and is functorial: a
-morphism, strict morphism, embedding or strict isomorphism `B₁ → B₂` is one `B₁^∨ → B₂^∨`
-through the same map. It preserves seminormality, sends `T_λ` to `T_(−λ)` and fixes the
-elementary crystal `Bᵢ` up to the strict isomorphism `bᵢ(n)^∨ ↦ bᵢ(−n)`.
+Duality is an involution, commutes with transport along bijections, and is functorial: a morphism,
+strict morphism, embedding or strict isomorphism $`B_1 \to B_2` is one $`B_1^\vee \to B_2^\vee`
+through the same map. It preserves seminormality, sends $`T_\lambda` to $`T_{-\lambda}` and fixes
+the elementary crystal $`B_i` up to the strict isomorphism $`b_i(n)^\vee \mapsto b_i(-n)`.
 
-When `B` is the crystal of a based module `M`, the crystal of `M` with its action twisted by an
-automorphism exchanging the raising and lowering generators is `B^∨`; this is how the
-lowest-weight modules obtained from `V(λ)` are handled, and tensor products of such crystals with
-ordinary ones are read through `TauCeti.KashiwaraCrystal.StrictIso.dualTensor`.
+When $`B` is the crystal of a based module $`M`, the crystal of $`M` with its action twisted by an
+automorphism exchanging the raising and lowering generators is $`B^\vee`; this is how the
+lowest-weight modules obtained from $`V(\lambda)` are handled, and tensor products of such crystals
+with ordinary ones are read through {forward}`TauCeti.KashiwaraCrystal.StrictIso.dualTensor`.
 
 ## Main definitions
 
-* `TauCeti.KashiwaraCrystal.dual`: the dual crystal `B^∨`.
-* `TauCeti.KashiwaraCrystal.StrictIso.dualTensor`: the strict isomorphism
-  `(B₁ ⊗ B₂)^∨ ≅ B₂^∨ ⊗ B₁^∨`, `(b₁ ⊗ b₂)^∨ ↦ b₂^∨ ⊗ b₁^∨`.
-* `TauCeti.KashiwaraCrystal.Hom.dual`, `TauCeti.KashiwaraCrystal.StrictIso.dual`: the duals of
-  morphisms and strict isomorphisms.
-* `TauCeti.KashiwaraCrystal.StrictIso.dualElementary`: `Bᵢ^∨ ≅ Bᵢ`.
+* {forward}`TauCeti.KashiwaraCrystal.dual`: the dual crystal $`B^\vee`.
+* {forward}`TauCeti.KashiwaraCrystal.StrictIso.dualTensor`: the strict isomorphism
+  $`(B_1 \otimes B_2)^\vee \cong B_2^\vee \otimes B_1^\vee`,
+  $`(b_1 \otimes b_2)^\vee \mapsto b_2^\vee \otimes b_1^\vee`.
+* {forward}`TauCeti.KashiwaraCrystal.Hom.dual`, {forward}`TauCeti.KashiwaraCrystal.StrictIso.dual`:
+  the duals of morphisms and strict isomorphisms.
+* {forward}`TauCeti.KashiwaraCrystal.StrictIso.dualElementary`: $`B_i^\vee \cong B_i`.
 
 ## Main results
 
-* `TauCeti.KashiwaraCrystal.dual_dual`: duality is an involution.
-* `TauCeti.KashiwaraCrystal.dual_tensor`: `(B₁ ⊗ B₂)^∨` is the transport of `B₂^∨ ⊗ B₁^∨` along
-  the exchange of factors.
-* `TauCeti.KashiwaraCrystal.dual_ofWeight`: `T_λ^∨ = T_(−λ)`.
-* `TauCeti.KashiwaraCrystal.isSeminormal_dual_iff`: `B^∨` is seminormal exactly when `B` is.
+* {forward}`TauCeti.KashiwaraCrystal.dual_dual`: duality is an involution.
+* {forward}`TauCeti.KashiwaraCrystal.dual_tensor`: $`(B_1 \otimes B_2)^\vee` is the transport of
+  $`B_2^\vee \otimes B_1^\vee` along the exchange of factors.
+* {forward}`TauCeti.KashiwaraCrystal.dual_ofWeight`: $`T_\lambda^\vee = T_{-\lambda}`.
+* {forward}`TauCeti.KashiwaraCrystal.isSeminormal_dual_iff`: $`B^\vee` is seminormal exactly when
+  $`B` is.
 
 ## References
 
-* M. Kashiwara, *On crystal bases*, CMS Conf. Proc. 16 (1995), §7.4.
+* M. Kashiwara, _On crystal bases_, CMS Conf. Proc. 16 (1995), §7.4.
 
-The dual crystal and the tensor-reversing isomorphism follow the existing formalization for
-normal crystals, `TauCeti.NormalCrystal.dual` and the strict morphisms
-`TauCeti.NormalCrystal.dualTensor` and `TauCeti.NormalCrystal.dualTensorInv`, adapted to string
-functions with values in `WithBot ℤ`.
+The dual crystal and the tensor-reversing isomorphism follow the existing formalization for normal
+crystals,
+{name (scope := "TauCeti.RepresentationTheory.Crystal.Tensor")}`TauCeti.NormalCrystal.dual` and the
+strict morphisms
+{name (scope := "TauCeti.RepresentationTheory.Crystal.Tensor")}`TauCeti.NormalCrystal.dualTensor`
+and
+{name (scope := "TauCeti.RepresentationTheory.Crystal.Tensor")}`TauCeti.NormalCrystal.dualTensorInv`,
+adapted to string functions with values in {lean}`WithBot ℤ`.
 -/
 
 public section
@@ -75,8 +86,9 @@ section Dual
 
 variable (c : KashiwaraCrystal D B)
 
-/-- The **dual crystal** `B^∨` (Kashiwara's §7.4), on the same type: the weight is negated, and
-the raising and lowering operators and the string functions `εᵢ` and `φᵢ` are exchanged. -/
+/-- The *dual crystal* $`B^\vee` (Kashiwara's §7.4), on the same type: the weight is negated, and
+the raising and lowering operators and the string functions $`\varepsilon_i` and $`\varphi_i` are
+exchanged. -/
 def dual : KashiwaraCrystal D B where
   wt x := -c.wt x
   e := c.f
@@ -106,7 +118,7 @@ theorem dual_ε : c.dual.ε = c.φ := (rfl)
 @[simp]
 theorem dual_φ : c.dual.φ = c.ε := (rfl)
 
-/-- **Duality is an involution**: `(B^∨)^∨ = B`. -/
+/-- *Duality is an involution*: $`(B^\vee)^\vee = B`. -/
 @[simp]
 theorem dual_dual : c.dual.dual = c := by
   ext <;> simp
@@ -132,8 +144,9 @@ variable (c : KashiwaraCrystal D B₁) (d : KashiwaraCrystal D B₂)
 
 namespace StrictIso
 
-/-- **Duality reverses tensor products** (Kashiwara's §7.4): the strict isomorphism
-`(B₁ ⊗ B₂)^∨ ≅ B₂^∨ ⊗ B₁^∨`, `(b₁ ⊗ b₂)^∨ ↦ b₂^∨ ⊗ b₁^∨`. -/
+/-- *Duality reverses tensor products* (Kashiwara's §7.4): the strict isomorphism
+$`(B_1 \otimes B_2)^\vee \cong B_2^\vee \otimes B_1^\vee`,
+$`(b_1 \otimes b_2)^\vee \mapsto b_2^\vee \otimes b_1^\vee`. -/
 def dualTensor : StrictIso (c.tensor d).dual (d.dual.tensor c.dual) where
   toEquiv := Equiv.prodComm B₁ B₂
   wt_toFun x := by simp [neg_add_rev]
@@ -160,21 +173,22 @@ theorem toEquiv_dualTensor : (dualTensor c d).toEquiv = Equiv.prodComm B₁ B₂
 
 end StrictIso
 
-/-- **Duality reverses tensor products**: `(B₁ ⊗ B₂)^∨` is the transport of `B₂^∨ ⊗ B₁^∨` along
-the exchange of factors `B₂ × B₁ ≃ B₁ × B₂`. -/
+/-- *Duality reverses tensor products*: $`(B_1 \otimes B_2)^\vee` is the transport of
+$`B_2^\vee \otimes B_1^\vee` along the exchange of factors $`B_2 \times B_1 \simeq B_1 \times B_2`.
+-/
 theorem dual_tensor :
     (c.tensor d).dual = (d.dual.tensor c.dual).transport (Equiv.prodComm B₂ B₁) :=
   (StrictIso.dualTensor c d).symm.eq_transport.trans (congrArg _ (Equiv.ext fun x => by simp))
 
 end Tensor
 
-/-! ### The crystals `T_λ` and `Bᵢ` -/
+/-! ### The crystals $`T_\lambda` and $`B_i` -/
 
 section Examples
 
 variable (D)
 
-/-- The dual of `T_λ` is `T_(−λ)`. -/
+/-- The dual of $`T_\lambda` is $`T_{-\lambda}`. -/
 @[simp]
 theorem dual_ofWeight (μ : X) : (ofWeight D μ).dual = ofWeight D (-μ) := by
   ext <;> simp
@@ -183,8 +197,8 @@ namespace StrictIso
 
 variable [DecidableEq ι] (i : ι)
 
-/-- The elementary crystal `Bᵢ` is self-dual: `bᵢ(n)^∨ ↦ bᵢ(−n)` is a strict isomorphism
-`Bᵢ^∨ ≅ Bᵢ`. -/
+/-- The elementary crystal $`B_i` is self-dual: $`b_i(n)^\vee \mapsto b_i(-n)` is a strict
+isomorphism $`B_i^\vee \cong B_i`. -/
 def dualElementary : StrictIso (elementary D i).dual (elementary D i) where
   toEquiv := Equiv.neg ℤ
   wt_toFun n := by simp [neg_smul]
@@ -218,7 +232,7 @@ namespace Hom
 
 variable {c₁ : KashiwaraCrystal D B₁} {c₂ : KashiwaraCrystal D B₂} {c₃ : KashiwaraCrystal D B₃}
 
-/-- A morphism `B₁ → B₂` is also a morphism `B₁^∨ → B₂^∨`, through the same map. -/
+/-- A morphism $`B_1 \to B_2` is also a morphism $`B_1^\vee \to B_2^\vee`, through the same map. -/
 def dual (ψ : Hom c₁ c₂) : Hom c₁.dual c₂.dual where
   toFun := ψ
   wt_of_toFun_eq_some h := by simp [ψ.wt_of_apply_eq_some h]
@@ -255,8 +269,8 @@ namespace StrictIso
 
 variable {c₁ : KashiwaraCrystal D B₁} {c₂ : KashiwaraCrystal D B₂} {c₃ : KashiwaraCrystal D B₃}
 
-/-- A strict isomorphism `B₁ ≅ B₂` is also a strict isomorphism `B₁^∨ ≅ B₂^∨`, through the same
-bijection. -/
+/-- A strict isomorphism $`B_1 \cong B_2` is also a strict isomorphism $`B_1^\vee \cong B_2^\vee`,
+through the same bijection. -/
 def dual (ψ : StrictIso c₁ c₂) : StrictIso c₁.dual c₂.dual where
   toEquiv := ψ.toEquiv
   wt_toFun x := by simp
@@ -292,8 +306,8 @@ end StrictIso
 
 /-! ### Seminormality -/
 
-/-- **The dual of a seminormal crystal is seminormal**: its `eᵢ`- and `fᵢ`-strings are the
-`fᵢ`- and `eᵢ`-strings of the original crystal. -/
+/-- *The dual of a seminormal crystal is seminormal*: its $`e_i`- and $`f_i`-strings are the
+$`f_i`- and $`e_i`-strings of the original crystal. -/
 theorem IsSeminormal.dual {c : KashiwaraCrystal D B} (hc : c.IsSeminormal) :
     c.dual.IsSeminormal :=
   ⟨hc.isSome_iterate_f_iff, hc.isSome_iterate_e_iff⟩

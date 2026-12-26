@@ -9,24 +9,28 @@ public import TauCeti.RepresentationTheory.Continuous.LieSmoothVector.Orbit.Smoo
 public import TauCeti.RepresentationTheory.Continuous.LieSmoothVector.Topology.Action
 public import TauCeti.RepresentationTheory.Continuous.LieSmoothVector.Topology.Dual
 
+set_option doc.verso true
+
 /-!
 # Scalarwise smoothness of lifted orbit maps
 
-Every derived-word coordinate is smooth into the ambient normed space, and
-composing a lifted orbit with any continuous real-linear functional gives a
-smooth real-valued map. The finite jet factorization uses
-`Seminorm.bound_of_continuous` and `exists_extension_norm_eq` through
-`exists_comp_wordJet_eq`. Ambient coordinates use
-`wordAction_mul_lieSmoothVectorsAction`.
+Every derived-word coordinate is smooth into the ambient normed space, and composing a lifted orbit
+with any continuous real-linear functional gives a smooth real-valued map. The finite jet
+factorization uses {name}`Seminorm.bound_of_continuous` and
+{name (scope := "Mathlib.Analysis.Normed.Module.HahnBanach")}`exists_extension_norm_eq` through
+{name (full := ContRepresentation.LieSmoothSpace.exists_comp_wordJet_eq)}`exists_comp_wordJet_eq`.
+Ambient coordinates use
+{name (full := ContRepresentation.wordAction_mul_lieSmoothVectorsAction)}`wordAction_mul_lieSmoothVectorsAction`.
 
-These are weak (scalarwise) smoothness statements only: this file does not prove that the
-orbit map itself is smooth into `LieSmoothSpace I π X`. Upgrading them to smoothness of the
-orbit would need further input not assumed here: the word-seminorm space is Fréchet by
-`ContRepresentation.LieSmoothSpace.completeSpace` when the model is boundaryless
-(`[I.Boundaryless]`), `V` is complete, `π` is strongly continuous and `X` spans the Lie algebra,
-and then the scalarwise criterion of Kriegl and Michor,
-*The Convenient Setting of Global Analysis*,
-[§§2.14 and 3.11](https://www.mat.univie.ac.at/~kriegl/Skripten/apbook.pdf), applies.
+These are weak (scalarwise) smoothness statements only: this file does not prove that the orbit map
+itself is smooth into {name (full := ContRepresentation.LieSmoothSpace)}`LieSmoothSpace` of $`I`,
+$`π` and $`X`. Upgrading them to smoothness of the orbit would need further input not assumed here:
+the word-seminorm space is Fréchet by
+{name (scope := "TauCeti.RepresentationTheory.Continuous.LieSmoothVector.Topology.Complete")}`ContRepresentation.LieSmoothSpace.completeSpace`
+when the model is boundaryless ({name}`ModelWithCorners.Boundaryless` for $`I`), $`V` is complete,
+$`\pi` is strongly continuous and $`X` spans the Lie algebra, and then the scalarwise criterion of
+Kriegl and Michor, _The Convenient Setting of Global Analysis_, [§§2.14 and
+3.11](https://www.mat.univie.ac.at/~kriegl/Skripten/apbook.pdf), applies.
 -/
 
 open scoped ContDiff Manifold

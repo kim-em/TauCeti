@@ -6,17 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Crystal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reversing a simple-root crystal string
 
-In a normal crystal, the involution reversing an `i`-string exchanges the raising and lowering
+In a normal crystal, the involution reversing an $`i`-string exchanges the raising and lowering
 lengths and reflects the weight by the simple reflection. It gives a bijection between the
-weight fibres at `μ` and `sᵢ μ`, without finiteness of the crystal or of the root system.
+weight fibres at $`\mu` and $`s_i \mu`, without finiteness of the crystal or of the root system.
 
-The *dot string reflection* (`TauCeti.NormalCrystal.dotStringReflection`) reverses the string and
-then lowers once. It is an involution, and on the elements with `εᵢ ≠ 0` it moves the weight
-`μ` to `sᵢ μ - αᵢ`.
+The _dot string reflection_ ({forward}`TauCeti.NormalCrystal.dotStringReflection`) reverses the
+string and then lowers once. It is an involution, and on the elements with $`\varepsilon_i \ne 0` it
+moves the weight $`\mu` to $`s_i \mu - \alpha_i`.
 
 Only rank-one normality is used here. In particular, this file does not assert that these
 involutions satisfy the braid relations on an arbitrary normal crystal. Their weight-fibre
@@ -24,7 +27,7 @@ bijections suffice to prove reflection invariance of finite crystal characters.
 
 ## References
 
-* D. Bump and A. Schilling, *Crystal bases: representations and combinatorics*,
+* D. Bump and A. Schilling, _Crystal bases: representations and combinatorics_,
   World Scientific (2017), Ch. 2 (strings and crystal reflections).
 -/
 
@@ -36,8 +39,8 @@ variable {ι X Y B : Type*} [AddCommGroup X] [AddCommGroup Y]
   {P : RootDatum ι X Y} {b : P.Base} (c : NormalCrystal P b B)
   (i : b.support)
 
-/-- Reverse the simple-root string through `x`: lower `φ - ε` times in its upper half,
-or raise `ε - φ` times in its lower half. -/
+/-- Reverse the simple-root string through {lean}`x`: lower $`\varphi - \varepsilon` times in its
+upper half, or raise $`\varepsilon - \varphi` times in its lower half. -/
 noncomputable def stringReflection (x : B) : B :=
   if c.ε i x ≤ c.φ i x then
     (c.fIter i (c.φ i x - c.ε i x) x).get (c.isSome_fIter_iff.mpr (Nat.sub_le _ _))
@@ -99,7 +102,7 @@ theorem stringReflection_stringReflection (x : B) :
     exact Option.some.inj (hback.symm.trans
       (c.fIter_eq_some_iff.mpr (c.eIter_eq_some_stringReflection i (le_of_not_ge h))))
 
-/-- The involutive permutation reversing every `i`-string. This is not a strict crystal
+/-- The involutive permutation reversing every {lean}`i`-string. This is not a strict crystal
 isomorphism: it reflects, rather than preserves, weights. -/
 noncomputable def stringReflectionEquiv : B ≃ B :=
   Function.Involutive.toPerm (c.stringReflection i) (c.stringReflection_stringReflection i)
@@ -112,7 +115,7 @@ theorem stringReflectionEquiv_apply (x : B) :
 theorem stringReflectionEquiv_symm :
     (c.stringReflectionEquiv i).symm = c.stringReflectionEquiv i := (rfl)
 
-/-- Reversing an `i`-string acts on weights by the actual simple-root reflection. -/
+/-- Reversing an {lean}`i`-string acts on weights by the actual simple-root reflection. -/
 @[simp]
 theorem wt_stringReflection (x : B) :
     c.wt (c.stringReflection i x) = P.reflection i (c.wt x) := by
@@ -141,7 +144,7 @@ theorem stringReflection_eq_self_iff (x : B) :
     have hf := c.fIter_eq_some_stringReflection i heq.le
     simpa [heq] using hf.symm
 
-/-- String reversal identifies the weight fibres at `μ` and `sᵢ μ`. -/
+/-- String reversal identifies the weight fibres at {lean}`μ` and $`s_i \mu`. -/
 noncomputable def weightFiberReflectionEquiv (μ : X) :
     {x : B // c.wt x = μ} ≃ {x : B // c.wt x = P.reflection i μ} :=
   (c.stringReflectionEquiv i).subtypeEquiv fun x => by
@@ -151,7 +154,7 @@ noncomputable def weightFiberReflectionEquiv (μ : X) :
 theorem weightFiberReflectionEquiv_apply (μ : X) (x : {x : B // c.wt x = μ}) :
     (c.weightFiberReflectionEquiv i μ x).val = c.stringReflection i x := (rfl)
 
-/-- Reflection preserves weight multiplicities. `Nat.card` also makes sense without a
+/-- Reflection preserves weight multiplicities. {name}`Nat.card` also makes sense without a
 finiteness assumption, although finite fibres are the usual application. -/
 @[simp]
 theorem card_weightFiber_reflection (μ : X) :
@@ -160,10 +163,11 @@ theorem card_weightFiber_reflection (μ : X) :
 
 /-! ### The dot string reflection -/
 
-/-- The **dot string reflection** of `x` along the simple root `αᵢ`: the element of the `i`-string
-of `x` whose raising length is `φᵢ(x) + 1`, obtained by reversing the string
-(`TauCeti.NormalCrystal.stringReflection`) and lowering once. It is defined when `εᵢ(x) ≠ 0`;
-otherwise it returns `x` (`TauCeti.NormalCrystal.dotStringReflection_of_ε_eq_zero`). -/
+/-- The *dot string reflection* of {lean}`x` along the simple root $`\alpha_i`: the element of the
+{lean}`i`-string of {lean}`x` whose raising length is $`\varphi_i(x) + 1`, obtained by reversing the
+string ({name}`TauCeti.NormalCrystal.stringReflection`) and lowering once. It is defined when
+$`\varepsilon_i(x) \ne 0`; otherwise it returns {lean}`x`
+({forward}`TauCeti.NormalCrystal.dotStringReflection_of_ε_eq_zero`). -/
 noncomputable def dotStringReflection (x : B) : B :=
   (c.f i (c.stringReflection i x)).getD x
 
@@ -176,7 +180,7 @@ theorem f_stringReflection_eq_some_dotStringReflection (hx : c.ε i x ≠ 0) :
     (c.f_ne_none_iff.mpr (by rwa [φ_stringReflection]))
   rw [dotStringReflection, hy, Option.getD_some]
 
-/-- The dot string reflection fixes the elements with `εᵢ = 0`. -/
+/-- The dot string reflection fixes the elements with $`\varepsilon_i = 0`. -/
 @[simp]
 theorem dotStringReflection_of_ε_eq_zero (hx : c.ε i x = 0) : c.dotStringReflection i x = x := by
   have hf : c.f i (c.stringReflection i x) = none := by
@@ -184,22 +188,24 @@ theorem dotStringReflection_of_ε_eq_zero (hx : c.ε i x = 0) : c.dotStringRefle
     exact c.f_ne_none_iff.mp h (by rw [φ_stringReflection, hx])
   rw [dotStringReflection, hf, Option.getD_none]
 
-/-- The dot string reflection has raising length `φᵢ(x) + 1`. -/
+/-- The dot string reflection has raising length $`\varphi_i(x) + 1`. -/
 theorem ε_dotStringReflection (hx : c.ε i x ≠ 0) :
     c.ε i (c.dotStringReflection i x) = c.φ i x + 1 := by
   rw [c.ε_of_f_eq_some (f_stringReflection_eq_some_dotStringReflection hx), ε_stringReflection]
 
-/-- The dot string reflection has lowering length `εᵢ(x) - 1`. -/
+/-- The dot string reflection has lowering length $`\varepsilon_i(x) - 1`. -/
 theorem φ_dotStringReflection_add_one (hx : c.ε i x ≠ 0) :
     c.φ i (c.dotStringReflection i x) + 1 = c.ε i x := by
   rw [c.φ_of_f_eq_some (f_stringReflection_eq_some_dotStringReflection hx), φ_stringReflection]
 
-/-- **The dot string reflection moves the weight by the dot action** `sᵢ ⬝ μ = sᵢ μ - αᵢ`. -/
+/-- *The dot string reflection moves the weight by the dot action*
+$`s_i \cdot \mu = s_i \mu - \alpha_i`. -/
 theorem wt_dotStringReflection (hx : c.ε i x ≠ 0) :
     c.wt (c.dotStringReflection i x) = P.reflection i (c.wt x) - P.root i := by
   rw [c.wt_of_f_eq_some (f_stringReflection_eq_some_dotStringReflection hx), wt_stringReflection]
 
-/-- The dot string reflection is defined as raising from `x` when `φᵢ(x) + 1 ≤ εᵢ(x)`. -/
+/-- The dot string reflection is defined as raising from {lean}`x` when
+$`\varphi_i(x) + 1 \le \varepsilon_i(x)`. -/
 theorem eIter_eq_some_dotStringReflection (hx : c.ε i x ≠ 0) (h : c.φ i x + 1 ≤ c.ε i x) :
     c.eIter i (c.ε i x - (c.φ i x + 1)) x = some (c.dotStringReflection i x) := by
   have hr := c.eIter_eq_some_stringReflection i (x := x) (by omega)
@@ -208,7 +214,8 @@ theorem eIter_eq_some_dotStringReflection (hx : c.ε i x ≠ 0) (h : c.φ i x + 
   rw [hy, ← Option.some_inj.mp ((c.e_eq_some_iff.mp he).symm.trans
     (f_stringReflection_eq_some_dotStringReflection hx))]
 
-/-- The dot string reflection is defined as lowering from `x` when `εᵢ(x) ≤ φᵢ(x) + 1`. -/
+/-- The dot string reflection is defined as lowering from {lean}`x` when
+$`\varepsilon_i(x) \le \varphi_i(x) + 1`. -/
 theorem fIter_eq_some_dotStringReflection (hx : c.ε i x ≠ 0) (h : c.ε i x ≤ c.φ i x + 1) :
     c.fIter i (c.φ i x + 1 - c.ε i x) x = some (c.dotStringReflection i x) := by
   rcases h.lt_or_eq with h | h
@@ -220,7 +227,7 @@ theorem fIter_eq_some_dotStringReflection (hx : c.ε i x ≠ 0) (h : c.ε i x �
       f_stringReflection_eq_some_dotStringReflection hx] at he
     rw [h, Nat.sub_self, c.fIter_zero, he]
 
-/-- **The dot string reflection is an involution.** -/
+/-- *The dot string reflection is an involution.* -/
 @[simp]
 theorem dotStringReflection_dotStringReflection (x : B) :
     c.dotStringReflection i (c.dotStringReflection i x) = x := by

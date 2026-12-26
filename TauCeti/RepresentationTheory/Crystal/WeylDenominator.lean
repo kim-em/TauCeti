@@ -8,34 +8,39 @@ module
 public import TauCeti.RepresentationTheory.Crystal.Character
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Denominator.Integral
 import TauCeti.Algebra.MonoidAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weyl denominator times the character of a finite normal crystal
 
-Let `B` be a finite normal crystal over a finite reduced root datum, `Δ = ∏_{α > 0} (1 - e^{-α})`
-the Weyl denominator and `J` the dot alternatization, `J(e^μ) = ∑_{w ∈ W} sgn(w) e^{w ⬝ μ}` with
-`w ⬝ μ = w(μ + ρ) - ρ`. Since the character of `B` is Weyl invariant and `J(1) = Δ`,
-`Δ · char B = ∑_{x ∈ B} J(e^{wt x})`.
+Let $`B` be a finite normal crystal over a finite reduced root datum,
+$`\Delta = \prod_{\alpha > 0} (1 - e^{-\alpha})` the Weyl denominator and $`J` the dot
+alternatization, $`J(e^{\mu}) = \sum_{w \in W} \operatorname{sgn}(w) e^{w \cdot \mu}` with
+$`w \cdot \mu = w(\mu + \rho) - \rho`. Since the character of $`B` is Weyl invariant and
+$`J(1) = \Delta`, $`\Delta \cdot \operatorname{char} B = \sum_{x \in B} J(e^{wt x})`.
 
-The *dot string reflection* along a simple root `αᵢ` sends an element `x` with `εᵢ(x) ≠ 0` to the
-element of its `i`-string whose raising length is `φᵢ(x) + 1`
-(`TauCeti.NormalCrystal.dotStringReflection`). It is an involution on the elements with
-`εᵢ ≠ 0`, and it moves the weight `μ` to `sᵢ ⬝ μ = sᵢ μ - αᵢ`, so it changes the sign of
-`J(e^{wt x})`. Suppose that each element `x` that is not highest (some `eᵢ x` is defined) comes
-with a simple root `κ(x)` such that `e_{κ(x)} x` is defined and `κ` is constant along the part of
-the `κ(x)`-string where raising is defined. Then the dot string reflections along `κ` cancel the
-terms of all such elements in pairs, and only the highest elements survive
-(`TauCeti.NormalCrystal.weylDenominator_mul_formalCharacter_of_isStringIndex`):
+The _dot string reflection_ along a simple root $`\alpha_i` sends an element $`x` with
+$`\varepsilon_i(x) \ne 0` to the element of its $`i`-string whose raising length is
+$`\varphi_i(x) + 1` ({name}`TauCeti.NormalCrystal.dotStringReflection`). It is an involution on the
+elements with $`\varepsilon_i \ne 0`, and it moves the weight $`\mu` to
+$`s_i \cdot \mu = s_i \mu - \alpha_i`, so it changes the sign of $`J(e^{wt x})`. Suppose that each
+element $`x` that is not highest (some $`e_i x` is defined) comes with a simple root $`\kappa(x)`
+such that $`e_{\kappa(x)} x` is defined and $`\kappa` is constant along the part of the
+$`\kappa(x)`-string where raising is defined. Then the dot string reflections along $`\kappa` cancel
+the terms of all such elements in pairs, and only the highest elements survive
+({forward}`TauCeti.NormalCrystal.weylDenominator_mul_formalCharacter_of_isStringIndex`):
 
-`Δ · char B = ∑_{x highest} J(e^{wt x})`.
+$`\Delta \cdot \operatorname{char} B = \sum_{x \text{ highest}} J(e^{\operatorname{wt} x})`.
 
 For crystals of piecewise-linear paths the choice is the first wall of the shifted dominant chamber
 that the path meets, which gives Littelmann's character formula
-(`TauCeti.RepresentationTheory.LSPath.Crystal.Character`).
+({module -checked}`TauCeti.RepresentationTheory.LSPath.Crystal.Character`).
 
 ## References
 
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   499--525, §9.
 -/
 
@@ -50,8 +55,8 @@ variable {ι X Y B : Type*} [AddCommGroup X] [AddCommGroup Y]
 
 /-! ### Cancellation along a string index -/
 
-/-- A choice `κ` of a simple root for the elements of a crystal is a **string index** if every
-non-highest element (some `eᵢ x` is defined) is assigned a root along which it can be raised,
+/-- A choice {lean}`κ` of a simple root for the elements of a crystal is a *string index* if every
+non-highest element (some $`e_i x` is defined) is assigned a root along which it can be raised,
 and the assignment is unchanged by lowering along that root, and by raising along it as long as
 raising is defined again. -/
 structure IsStringIndex (κ : B → Option b.support) : Prop where
@@ -102,8 +107,8 @@ theorem IsStringIndex.dotStringReflection (hκ : c.IsStringIndex κ) (hx : κ x 
 variable [Finite ι] [P.IsReduced] [Fintype P.weylGroup] [Fintype B]
 
 open Finset in
-/-- **The dot string reflections cancel the non-highest elements**: if `κ` is a string index, the
-terms `J(e^{wt x})` of the non-highest elements (some `eᵢ x` is defined) sum to zero. -/
+/-- *The dot string reflections cancel the non-highest elements*: if {lean}`κ` is a string index,
+the terms $`J(e^{wt x})` of the non-highest elements (some $`e_i x` is defined) sum to zero. -/
 theorem sum_dotAlternatization_single_eq_zero_of_isStringIndex (hκ : c.IsStringIndex κ) :
     ∑ x ∈ univ.filter (fun x ↦ ∃ i, c.e i x ≠ none),
       dotAlternatization P b (single (c.wt x) 1) = 0 := by
@@ -136,10 +141,10 @@ theorem sum_dotAlternatization_single_eq_zero_of_isStringIndex (hκ : c.IsString
     exact dotStringReflection_dotStringReflection _
 
 open Finset in
-/-- **The Weyl denominator times the character of a finite normal crystal with a string index** is
+/-- *The Weyl denominator times the character of a finite normal crystal with a string index* is
 the sum of the dot alternatizations of the weights of its highest elements:
 
-`Δ · char B = ∑_{x highest} J(e^{wt x})`. -/
+$`\Delta \cdot \operatorname{char} B = \sum_{x \text{ highest}} J(e^{\operatorname{wt} x})`. -/
 theorem weylDenominator_mul_formalCharacter_of_isStringIndex (hκ : c.IsStringIndex κ) :
     weylDenominator P b * c.formalCharacter =
       ∑ x ∈ univ.filter (fun x ↦ ∀ i, c.e i x = none),

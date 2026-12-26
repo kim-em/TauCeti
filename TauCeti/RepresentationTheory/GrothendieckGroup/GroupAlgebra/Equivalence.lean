@@ -9,29 +9,32 @@ public import Mathlib.RepresentationTheory.Rep.Iso
 public import TauCeti.Algebra.Category.ModuleCat.CartanMap.Basic
 public import TauCeti.RepresentationTheory.GrothendieckGroup.FDRep
 import TauCeti.RepresentationTheory.OfModule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-dimensional representations as group-algebra modules
 
-For a finite monoid `G` (typically a finite group) and a commutative ring `k` (typically a
-field), the usual equivalence between representations of `G` and modules over the monoid algebra
-`k[G]` restricts to an equivalence
+For a finite monoid $`G` (typically a finite group) and a commutative ring $`k` (typically a
+field), the usual equivalence between representations of $`G` and modules over the monoid algebra
+$`k[G]` restricts to an equivalence
 
-`FDRep k G ≌ FGModuleCat k[G]`.
+$`\operatorname{FDRep}(k, G) \simeq \operatorname{FGModuleCat}(k[G])`.
 
-The finiteness assertion in one direction uses that `k[G]` is a finite `k`-module; in the other,
-a finite representation is generated over `k[G]` by any finite set of `k`-module generators.
-When `k` is Noetherian, this restricted equivalence identifies the abelian exact structure on
+The finiteness assertion in one direction uses that $`k[G]` is a finite $`k`-module; in the other,
+a finite representation is generated over $`k[G]` by any finite set of $`k`-module generators.
+When $`k` is Noetherian, this restricted equivalence identifies the abelian exact structure on
 finite representations with the exact structure of finitely generated group-algebra modules,
-and is the bridge between categorical representation theory and `G₀(k[G])`.
+and is the bridge between categorical representation theory and $`G_0(k[G])`.
 
 ## Main definitions
 
-* `TauCeti.fdRepEquivalence`: the equivalence between finite-dimensional representations and
-  finitely generated group-algebra modules.
-* `TauCeti.isConflationExact_fdRepEquivalence_functor` and
-  `TauCeti.isConflationExact_fdRepEquivalence_inverse`: the equivalence preserves the chosen exact
-  structures in both directions.
+* {forward}`TauCeti.fdRepEquivalence`: the equivalence between finite-dimensional representations
+  and finitely generated group-algebra modules.
+* {forward}`TauCeti.isConflationExact_fdRepEquivalence_functor` and
+  {forward}`TauCeti.isConflationExact_fdRepEquivalence_inverse`: the equivalence preserves the
+  chosen exact structures in both directions.
 -/
 
 public section
@@ -88,8 +91,8 @@ private instance : (fdRepToFGModuleFunctor k G).EssSurj := by
     FGModuleCat.of k[G] M.obj
   exact (Representation.ofModule'AsModuleEquiv M.obj).toFGModuleCatIso
 
-/-- **Finite-dimensional representations are finitely generated group-algebra modules.** This is
-the restriction of `Rep.equivalenceModuleMonoidAlgebra` to finite objects. -/
+/-- *Finite-dimensional representations are finitely generated group-algebra modules.* This is
+the restriction of {name}`Rep.equivalenceModuleMonoidAlgebra` to finite objects. -/
 noncomputable def fdRepEquivalence : FDRep k G ≌ FGModuleCat.{u} k[G] :=
   letI : (fdRepToFGModuleFunctor k G).IsEquivalence :=
     ⟨inferInstance, inferInstance, inferInstance⟩
@@ -99,7 +102,7 @@ instance : (fdRepEquivalence k G).functor.Additive := by
   dsimp [fdRepEquivalence]
   infer_instance
 
-/-- The forward functor of `fdRepEquivalence` sends a representation to its underlying
+/-- The forward functor of {name}`fdRepEquivalence` sends a representation to its underlying
 group-algebra module. -/
 @[simp]
 theorem fdRepEquivalence_functor_obj_obj (V : FDRep k G) :
@@ -108,9 +111,9 @@ theorem fdRepEquivalence_functor_obj_obj (V : FDRep k G) :
   rw [fdRepEquivalence, Functor.asEquivalence_functor]
   rfl
 
-/-- Followed by the inclusion into all modules, the forward functor of `fdRepEquivalence` is
-`Rep.toModuleMonoidAlgebra`; in particular it sends an equivariant map to the same map, viewed as
-a linear map of group-algebra modules. -/
+/-- Followed by the inclusion into all modules, the forward functor of {name}`fdRepEquivalence` is
+{name}`Rep.toModuleMonoidAlgebra`; in particular it sends an equivariant map to the same map, viewed
+as a linear map of group-algebra modules. -/
 theorem fdRepEquivalence_functor_comp_ι :
     (fdRepEquivalence k G).functor ⋙ (ModuleCat.isFG.{u} k[G]).ι =
       forget₂ (FDRep k G) (Rep.{u} k G) ⋙ Rep.toModuleMonoidAlgebra.{u, u, u} := by
@@ -123,7 +126,7 @@ variable [IsNoetherianRing k]
 
 local instance : IsNoetherianRing k[G] := IsNoetherianRing.of_finite k k[G]
 
-/-- The forward direction of `fdRepEquivalence` carries short exact sequences of
+/-- The forward direction of {name}`fdRepEquivalence` carries short exact sequences of
 finite-dimensional representations to conflations of finitely generated group-algebra modules. -/
 theorem isConflationExact_fdRepEquivalence_functor :
     (ExactStructure.abelian (FDRep k G)).IsConflationExact
@@ -131,7 +134,7 @@ theorem isConflationExact_fdRepEquivalence_functor :
   rw [finiteModulesExactStructure_eq_abelian]
   exact ExactStructure.isConflationExact_abelian (fdRepEquivalence k G).functor
 
-/-- The inverse direction of `fdRepEquivalence` carries conflations of finitely generated
+/-- The inverse direction of {name}`fdRepEquivalence` carries conflations of finitely generated
 group-algebra modules to short exact sequences of finite-dimensional representations. -/
 theorem isConflationExact_fdRepEquivalence_inverse :
     (finiteModulesExactStructure k[G]).IsConflationExact

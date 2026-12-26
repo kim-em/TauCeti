@@ -18,11 +18,11 @@ set_option doc.verso true
 Let $`\pi` be a continuous representation of a real Lie group $`G` on a normed space $`V` over a
 normed field $`\mathbb{k}` containing $`\mathbb{R}`, and let $`X_1, \ldots, X_n` be a spanning
 family of its Lie algebra of left-invariant derivations.
-{name}`ContRepresentation.LieSmoothSpace` $`I\ \pi\ X` carries the topology of the word seminorms $`P_k(v) = \sum_{|w| \le k} \|d\pi(X_w) v\|`. For a
-family $`Z_1, \ldots, Z_m` spanning $`\mathbb{k} \otimes_{\mathbb{R}} \operatorname{Lie}(G)` over
-$`\mathbb{k}`, the Sobolev seminorms
-$`Q^Z_k(v) = \left(\sum_{|\alpha| \le k} \|d\pi(Z^\alpha) v\|^2\right)^{1/2}` over the ordered
-monomials define the same topology: $`Q^Z_k \le P^Z_k \le C_k Q^Z_k`
+{name}`ContRepresentation.LieSmoothSpace` $`I\ \pi\ X` carries the topology of the word seminorms
+$`P_k(v) = \sum_{|w| \le k} \|d\pi(X_w) v\|`. For a family $`Z_1, \ldots, Z_m`
+spanning $`\mathbb{k} \otimes_{\mathbb{R}} \operatorname{Lie}(G)` over $`\mathbb{k}`, the Sobolev
+seminorms $`Q^Z_k(v) = \left(\sum_{|\alpha| \le k} \|d\pi(Z^\alpha) v\|^2\right)^{1/2}` over the
+ordered monomials define the same topology: $`Q^Z_k \le P^Z_k \le C_k Q^Z_k`
 ({name}`ContRepresentation.baseChangeSobolevSeminorm_le_baseChangeWordSeminorm`,
 {name}`ContRepresentation.exists_baseChangeWordSeminorm_le_mul_baseChangeSobolevSeminorm`), and the
 word seminorms along $`Z` and along $`1 \otimes X`, which are those along $`X`, bound each other
@@ -35,17 +35,19 @@ $`Q_k(v) = \left(\sum_{|\alpha| \le k} \|d\pi(X^\alpha) v\|^2\right)^{1/2}`.
 * {forward}`ContRepresentation.LieSmoothSpace.sobolevSeminormFamily` $`I\ \pi\ X`: the Sobolev
   seminorms $`Q_k` on {name}`ContRepresentation.LieSmoothSpace` $`I\ \pi\ X`.
 * {forward}`ContRepresentation.LieSmoothSpace.baseChangeSobolevSeminormFamily` $`I\ \pi\ X\ Z`: the
-  Sobolev seminorms
-  $`Q^Z_k` along a family $`Z` of $`\mathbb{k} \otimes_{\mathbb{R}} \operatorname{Lie}(G)` on
+  Sobolev seminorms $`Q^Z_k` along a family $`Z` of
+  $`\mathbb{k} \otimes_{\mathbb{R}} \operatorname{Lie}(G)` on
   {name}`ContRepresentation.LieSmoothSpace` $`I\ \pi\ X`.
 
 ## Main results
 
 * {forward}`ContRepresentation.LieSmoothSpace.withSeminorms_baseChangeSobolevSeminormFamily`: for a
   $`\mathbb{k}`-spanning family $`Z` of $`\mathbb{k} \otimes_{\mathbb{R}} \operatorname{Lie}(G)`,
-  the topology of {name}`ContRepresentation.LieSmoothSpace` $`I\ \pi\ X` is that of the Sobolev seminorms $`Q^Z_k`.
+  the topology of {name}`ContRepresentation.LieSmoothSpace` $`I\ \pi\ X` is that of the Sobolev
+  seminorms $`Q^Z_k`.
 * {forward}`ContRepresentation.LieSmoothSpace.withSeminorms_sobolevSeminormFamily`: for a spanning
-  family, the topology of {name}`ContRepresentation.LieSmoothSpace` $`I\ \pi\ X` is that of the Sobolev seminorms.
+  family, the topology of {name}`ContRepresentation.LieSmoothSpace` $`I\ \pi\ X` is that of the
+  Sobolev seminorms.
 
 ## References
 

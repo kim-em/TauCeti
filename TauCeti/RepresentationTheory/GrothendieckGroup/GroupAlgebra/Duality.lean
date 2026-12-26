@@ -10,40 +10,46 @@ public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Finran
 import TauCeti.RepresentationTheory.Dual
 import TauCeti.RepresentationTheory.FDRep.Dual
 import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Universal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contragredient duality on the Grothendieck ring of a group algebra
 
-For a field `k` and a finite group `G`, taking the contragredient representation `V ↦ V^*` is
-exact on finite-dimensional representations: over a field, transposing a short exact sequence of
-vector spaces gives a short exact sequence. It therefore descends to the exact Grothendieck group
-`G₀(k[G])` of finitely generated `k[G]`-modules. Since `(V ⊗ W)^* ≅ V^* ⊗ W^*` and `V^{**} ≅ V`
-for finite-dimensional `V`, the descended map is an involutive ring automorphism
-`TauCeti.groupAlgebraDualK0` sending `[V]` to `[V^*]`.
+For a field $`k` and a finite group $`G`, taking the contragredient representation
+$`V \mapsto V^{*}` is exact on finite-dimensional representations: over a field, transposing a short
+exact sequence of vector spaces gives a short exact sequence. It therefore descends to the exact
+Grothendieck group $`G_0(k[G])` of finitely generated $`k[G]`-modules. Since
+$`(V \otimes W)^{*} \cong V^{*} \otimes W^{*}` and $`V^{\cdot\cdot} \cong V` for finite-dimensional
+$`V`, the descended map is an involutive ring automorphism {forward}`TauCeti.groupAlgebraDualK0`
+sending $`[V]` to $`[V^{*}]`.
 
-The duality preserves the virtual dimension `TauCeti.finrankK0` and commutes with restriction
-`TauCeti.resK0` along a homomorphism of finite groups.
+The duality preserves the virtual dimension {name}`TauCeti.finrankK0` and commutes with restriction
+{name}`TauCeti.resK0` along a homomorphism of finite groups.
 
-The duality is the `G₀`-level input to the tensor-dual pairing
-`Hom_{k[G]}(P, U) ≅ Hom_{k[G]}(P ⊗ U^*, k)` used for projective characters: dualising a
-representation and commuting duality with restriction are what let the pairing be computed
-on classes in `G₀(k[G])`.
+The duality is the $`G_0`-level input to the tensor-dual pairing
+$`\operatorname{Hom}_{k[G]}(P, U) \cong \operatorname{Hom}_{k[G]}(P \otimes U^{*}, k)` used for
+projective characters: dualising a representation and commuting duality with restriction are what
+let the pairing be computed on classes in $`G_0(k[G])`.
 
 This file is ported from PaperLib, file
-`PaperLib/RepresentationTheory/GrothendieckGroup/FrobeniusReciprocity.lean` of
-`google-deepmind/formal-papers` at commit `642cfe616ff9cac7357068d0bb3f4043ef4a7be6`,
-released under the Apache 2.0 license.
+[PaperLib/RepresentationTheory/GrothendieckGroup/FrobeniusReciprocity.lean](https://github.com/google-deepmind/formal-papers/blob/642cfe616ff9cac7357068d0bb3f4043ef4a7be6/PaperLib/RepresentationTheory/GrothendieckGroup/FrobeniusReciprocity.lean)
+of [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers) at commit
+{lit}`642cfe616ff9cac7357068d0bb3f4043ef4a7be6`, released under the Apache 2.0 license.
 
 ## Main declarations
 
-* `TauCeti.groupAlgebraDualK0`: contragredient duality on `G₀(k[G])`, as an involutive ring
-  automorphism.
-* `TauCeti.groupAlgebraDualK0_fdRepK0RingEquiv_of` and `TauCeti.groupAlgebraDualK0_of_asModule`:
-  the class of `V` goes to the class of `V^*`.
-* `TauCeti.groupAlgebraDualK0_involutive`, `TauCeti.groupAlgebraDualK0_apply_apply` and
-  `TauCeti.groupAlgebraDualK0_symm`: the duality is self-inverse.
-* `TauCeti.finrankK0_groupAlgebraDualK0`: the duality preserves virtual dimension.
-* `TauCeti.resK0_groupAlgebraDualK0`: restriction commutes with the duality.
+* {forward}`TauCeti.groupAlgebraDualK0`: contragredient duality on $`G_0(k[G])`, as an involutive
+  ring automorphism.
+* {forward}`TauCeti.groupAlgebraDualK0_fdRepK0RingEquiv_of` and
+  {forward}`TauCeti.groupAlgebraDualK0_of_asModule`: the class of $`V` goes to the class of
+  $`V^{*}`.
+* {forward}`TauCeti.groupAlgebraDualK0_involutive`,
+  {forward}`TauCeti.groupAlgebraDualK0_apply_apply` and {forward}`TauCeti.groupAlgebraDualK0_symm`:
+  the duality is self-inverse.
+* {forward}`TauCeti.finrankK0_groupAlgebraDualK0`: the duality preserves virtual dimension.
+* {forward}`TauCeti.resK0_groupAlgebraDualK0`: restriction commutes with the duality.
 -/
 
 public section
@@ -107,8 +113,8 @@ private theorem groupAlgebraDualAddHom_mul
   exact congrArg (fdRepK0RingEquiv k G) (ExactK0.of_congr.{u} e.toFDRepIso)
 
 variable (k G) in
-/-- **Contragredient duality on `G₀(k[G])`**, bundled as an involutive ring automorphism sending
-`[V]` to `[V^*]`. -/
+/-- *Contragredient duality on $`G_0(k[G])`*, bundled as an involutive ring automorphism sending
+$`[V]` to $`[V^{*}]`. -/
 noncomputable def groupAlgebraDualK0 :
     ExactK0.{u} (finiteModulesExactStructure k[G]) ≃+*
       ExactK0.{u} (finiteModulesExactStructure k[G]) where
@@ -116,13 +122,16 @@ noncomputable def groupAlgebraDualK0 :
     groupAlgebraDualAddHom_involutive.bijective
   map_mul' := groupAlgebraDualAddHom_mul
 
-/-- Contragredient duality on `G₀(k[G])` sends `fdRepK0RingEquiv k G [V]` to the class of `V^*`. -/
+/-- Contragredient duality on $`G_0(k[G])` sends $`\operatorname{fdRepK0RingEquiv}(k, G, [V])` to
+the class of $`V^{*}`.
+-/
 theorem groupAlgebraDualK0_fdRepK0RingEquiv_of (V : FDRep k G) :
     groupAlgebraDualK0 k G (fdRepK0RingEquiv k G (ExactK0.of.{u} V)) =
       fdRepK0RingEquiv k G (ExactK0.of.{u} (FDRep.of (_root_.Representation.dual V.ρ))) :=
   groupAlgebraDualAddHom_fdRepK0RingEquiv_of V
 
-/-- Evaluation of `groupAlgebraDualK0` on the group-algebra module class of a representation. -/
+/-- Evaluation of {name}`groupAlgebraDualK0` on the group-algebra module class of a representation.
+-/
 @[simp]
 theorem groupAlgebraDualK0_of_asModule (V : FDRep k G) :
     letI : Module.Finite k[G] (_root_.Representation.asModule V.ρ) :=
@@ -140,23 +149,23 @@ theorem groupAlgebraDualK0_of_asModule (V : FDRep k G) :
   -- statements, so default transparency is needed to close the goal.
   rfl
 
-/-- Contragredient duality on `G₀(k[G])` is an involution. -/
+/-- Contragredient duality on $`G_0(k[G])` is an involution. -/
 theorem groupAlgebraDualK0_involutive : Function.Involutive (groupAlgebraDualK0 k G) :=
   groupAlgebraDualAddHom_involutive
 
-/-- Double contragredient duality on `G₀(k[G])` is the identity. -/
+/-- Double contragredient duality on $`G_0(k[G])` is the identity. -/
 @[simp, grind =]
 theorem groupAlgebraDualK0_apply_apply (x : ExactK0.{u} (finiteModulesExactStructure k[G])) :
     groupAlgebraDualK0 k G (groupAlgebraDualK0 k G x) = x :=
   groupAlgebraDualK0_involutive x
 
-/-- `TauCeti.groupAlgebraDualK0` is self-inverse as a ring equivalence. -/
+/-- {name}`TauCeti.groupAlgebraDualK0` is self-inverse as a ring equivalence. -/
 @[simp, grind =]
 theorem groupAlgebraDualK0_symm : (groupAlgebraDualK0 k G).symm = groupAlgebraDualK0 k G :=
   RingEquiv.ext fun x ↦ (groupAlgebraDualK0 k G).injective
     (by rw [RingEquiv.apply_symm_apply, groupAlgebraDualK0_apply_apply])
 
-/-- **Contragredient duality preserves virtual dimension on `G₀(k[G])`.** -/
+/-- *Contragredient duality preserves virtual dimension on $`G_0(k[G])`.* -/
 @[simp, grind =]
 theorem finrankK0_groupAlgebraDualK0 (x : ExactK0.{u} (finiteModulesExactStructure k[G])) :
     finrankK0 k k[G] (groupAlgebraDualK0 k G x) = finrankK0 k k[G] x := by
@@ -173,7 +182,7 @@ theorem finrankK0_groupAlgebraDualK0 (x : ExactK0.{u} (finiteModulesExactStructu
     finrankK0_fdRepK0RingEquiv_of]
   exact congrArg Nat.cast (Subspace.dual_finrank_eq (K := k) (V := V))
 
-/-- **Restriction commutes with contragredient duality on `G₀`.** -/
+/-- *Restriction commutes with contragredient duality on $`G_0`.* -/
 @[simp, grind =]
 theorem resK0_groupAlgebraDualK0 {H : Type u} [Group H] [Finite H] (φ : H →* G)
     (x : ExactK0.{u} (finiteModulesExactStructure k[G])) :

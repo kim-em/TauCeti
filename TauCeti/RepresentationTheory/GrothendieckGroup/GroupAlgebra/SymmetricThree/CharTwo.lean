@@ -9,12 +9,14 @@ public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Permut
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Symmetric.Standard
 public import TauCeti.GroupTheory.Perm.FinThree.Basic
 
-/-!
-# Permutation classes of `S₃` in characteristic two
+set_option doc.verso true
 
-Write `S` for the standard two-dimensional representation. Over a field of characteristic two,
-the three-point permutation module has class `1 + [S]`, the regular module has class
-`2 • 1 + 2 • [S]`, and the permutation module on cosets of `A₃` has class `2 • 1`.
+/-!
+# Permutation classes of $`S_3` in characteristic two
+
+Write $`S` for the standard two-dimensional representation. Over a field of characteristic two,
+the three-point permutation module has class $`1 + [S]`, the regular module has class
+$`2 \cdot 1 + 2 \cdot [S]`, and the permutation module on cosets of $`A_3` has class $`2 \cdot 1`.
 The induction formulas hold for every point stabilizer, so the same class calculations apply
 to each of the three order-two subgroups.
 
@@ -24,8 +26,8 @@ induction. The three-point augmentation relation itself holds in every character
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Part III, §14.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, second edition,
+* J.-P. Serre, _Linear Representations of Finite Groups_, Part III, §14.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, second edition,
   §VII.3, (7.3.4).
 -/
 
@@ -40,7 +42,7 @@ variable (k : Type) [Field k] [CharP k 2]
 /-- In characteristic two, the regular class is twice the class induced from any point
 stabilizer. This removes the two-part of that cyclic subgroup in modular Artin induction.
 
-For rewriting, pass the point `a` explicitly; it cannot be inferred from the regular class. -/
+For rewriting, pass the point {lean}`a` explicitly; it cannot be inferred from the regular class. -/
 theorem indK0_one_bot_eq_two_nsmul_stabilizer_fin_three (a : Fin 3) :
     indK0 k (⊥ : Subgroup (Equiv.Perm (Fin 3))) 1 =
       2 • indK0 k (MulAction.stabilizer (Equiv.Perm (Fin 3)) a) 1 := by
@@ -56,7 +58,7 @@ theorem indK0_one_bot_eq_two_nsmul_stabilizer_fin_three (a : Fin 3) :
     card_stabilizer_perm_fin_three] using
     indK0_of_trivial_eq_relIndex_nsmul (k := k) 2 bot_le hpow
 
-/-- In characteristic two, the regular `S₃`-module has two trivial and two standard
+/-- In characteristic two, the regular $`S_3`-module has two trivial and two standard
 composition factors in the exact Grothendieck group. -/
 @[simp]
 theorem permK0_regular_fin_three_eq_two_nsmul_one_add_standard :
@@ -71,7 +73,7 @@ theorem permK0_regular_fin_three_eq_two_nsmul_one_add_standard :
     indK0_one_bot_eq_two_nsmul_stabilizer_fin_three k 0,
     indK0_one_stabilizer_eq_one_add_standard, nsmul_add]
 
-/-- The coset permutation module of `A₃` in characteristic two has two trivial
+/-- The coset permutation module of $`A_3` in characteristic two has two trivial
 composition factors, without claiming that the extension splits. -/
 @[simp]
 theorem permK0_quotient_alternating_fin_three_eq_two_nsmul_one :
@@ -86,8 +88,8 @@ theorem permK0_quotient_alternating_fin_three_eq_two_nsmul_one :
   simpa only [← permK0_def, ← exactK0_one_eq_of_trivial, alternatingGroup.index_eq_two] using
     exactK0_ofMulAction_quotient_eq_index_nsmul (k := k) 2 (alternatingGroup (Fin 3)) hpow
 
-/-- Inducing the trivial line from `A₃` in characteristic two gives twice the trivial
-class of `S₃`. -/
+/-- Inducing the trivial line from $`A_3` in characteristic two gives twice the trivial
+class of $`S_3`. -/
 -- Compute this induction before the general quotient permutation formula.
 @[simp 1100]
 theorem indK0_one_alternating_fin_three_eq_two_nsmul_one :

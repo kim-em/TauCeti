@@ -7,20 +7,25 @@ module
 
 public import Mathlib.RepresentationTheory.Invariants
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Transvection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Invariants of `GL_m(A)` representations under transvections and diagonal translates
+# Invariants of $`\operatorname{GL}_m(A)` representations under transvections and diagonal
+translates
 
-For any representation `ρ` of `GL m A` over a commutative ring `R`, if `z` is fixed by a subgroup
-`H ≤ GL m A` and conjugation by `GeneralLinearGroup.diagonal t` carries a transvection
-`transvectionUnit h c` into `H`,
-then `transvectionUnit h c` fixes `ρ (GeneralLinearGroup.diagonal t) z`
-(`Representation.apply_transvectionUnit_diagGL_of_mem_invariants`).
+For any representation $`\rho` of $`\operatorname{GL}(m, A)` over a commutative ring $`R`, if $`z`
+is fixed by a subgroup $`H \le \operatorname{GL} m A` and conjugation by
+{name}`Matrix.GeneralLinearGroup.diagonal` $`t` carries a transvection
+$`\operatorname{transvectionUnit}(h, c)` into $`H`, then $`\operatorname{transvectionUnit}(h, c)`
+fixes $`\rho(\operatorname{diagonal}(t))\,z`
+({forward}`Representation.apply_transvectionUnit_diagGL_of_mem_invariants`).
 
 ## Main results
 
-* `Representation.apply_transvectionUnit_diagGL_of_mem_invariants`: transvection invariance of a
-  diagonal translate of an `H`-invariant vector.
+* {forward}`Representation.apply_transvectionUnit_diagGL_of_mem_invariants`: transvection invariance
+  of a diagonal translate of an $`H`-invariant vector.
 -/
 
 public section
@@ -29,9 +34,10 @@ open Matrix
 
 namespace Representation
 
-/-- If `z` is fixed by a subgroup `H ≤ GL m A` and `GeneralLinearGroup.diagonal t` conjugates
-`transvectionUnit h c`
-into `H`, then `transvectionUnit h c` fixes `ρ (GeneralLinearGroup.diagonal t) z`. -/
+/-- If {lean}`z` is fixed by a subgroup $`H \le \operatorname{GL} m A` and
+{lean}`GeneralLinearGroup.diagonal t` conjugates $`\operatorname{transvectionUnit}(h, c)` into
+{lean}`H`, then $`\operatorname{transvectionUnit}(h, c)` fixes
+{lean}`ρ (GeneralLinearGroup.diagonal t) z`. -/
 theorem apply_transvectionUnit_diagGL_of_mem_invariants {R A V m : Type*} [CommRing R] [Ring A]
     [AddCommGroup V] [Module R V] [Fintype m] [DecidableEq m] {ρ : Representation R (GL m A) V}
     {H : Subgroup (GL m A)} {i j : m} (h : i ≠ j) {c : A} {t : m → Aˣ} {z : V}

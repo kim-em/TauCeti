@@ -10,6 +10,8 @@ public import TauCeti.RepresentationTheory.HeckeAlgebra.RightConvolution.Basic
 public import TauCeti.RepresentationTheory.OfMulAction.Coset.GroupAlgebraIdeal
 public import TauCeti.RingTheory.Idempotents.Hom
 
+set_option doc.verso true
+
 /-!
 # Right convolution on the subgroup-average left ideal
 

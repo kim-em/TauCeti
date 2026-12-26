@@ -9,32 +9,37 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.InfinitesimalCharacter.Bas
 public import TauCeti.RepresentationTheory.GKModule.Hom
 public import TauCeti.RepresentationTheory.GKModule.Irreducible
 import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Schur's lemma for admissible `(𝔤, K)`-modules and infinitesimal characters
+# Schur's lemma for admissible $`(\mathfrak{g}, K)`-modules and infinitesimal characters
 
-Let `M` be an irreducible admissible `(𝔤, K)`-module over an algebraically closed field `k`. Every
-endomorphism of `M` as a `(𝔤, K)`-module is a scalar. The proof uses admissibility in place of a
-countability hypothesis: every vector is `K`-finite, so `M` contains an irreducible
-`K`-subrepresentation `σ`, and `Hom_K(σ, M)` is a nonzero finite-dimensional space on which the
-endomorphism acts by composition. An eigenvector `φ` for an eigenvalue `c` gives a nonzero vector
-in the eigenspace of `f` for `c`, which is a `(𝔤, K)`-submodule, hence everything.
+Let $`M` be an irreducible admissible $`(\mathfrak{g}, K)`-module over an algebraically closed field
+$`k`. Every endomorphism of $`M` as a $`(\mathfrak{g}, K)`-module is a scalar. The proof uses
+admissibility in place of a countability hypothesis: every vector is $`K`-finite, so $`M` contains
+an irreducible $`K`-subrepresentation $`\sigma`, and $`\operatorname{Hom}_K(\sigma, M)` is a nonzero
+finite-dimensional space on which the endomorphism acts by composition. An eigenvector $`\varphi`
+for an eigenvalue $`c` gives a nonzero vector in the eigenspace of $`f` for $`c`, which is a
+$`(\mathfrak{g}, K)`-submodule, hence everything.
 
-The centre `Z(U(𝔤))` of the enveloping algebra acts on `M` by endomorphisms of the Lie module
-(`TauCeti.UniversalEnvelopingAlgebra.centralAction_lie`). When these also commute with `K`, which
-holds when `Ad(K)` fixes `Z(U(𝔤))`, the centre acts by scalars, so an irreducible admissible
-`(𝔤, K)`-module has an infinitesimal character.
+The centre $`Z(U(\mathfrak{g}))` of the enveloping algebra acts on $`M` by endomorphisms of the Lie
+module ({name}`TauCeti.UniversalEnvelopingAlgebra.centralAction_lie`). When these also commute with
+$`K`, which holds when $`\operatorname{Ad}(K)` fixes $`Z(U(\mathfrak{g}))`, the centre acts by
+scalars, so an irreducible admissible $`(\mathfrak{g}, K)`-module has an infinitesimal character.
 
 ## Main statements
 
-* `TauCeti.GKModule.IsIrreducible.exists_forall_apply_eq_smul`: **Schur's lemma** for irreducible
-  admissible `(𝔤, K)`-modules over an algebraically closed field.
-* `TauCeti.GKModule.IsIrreducible.exists_hasInfinitesimalCharacter`: an irreducible admissible
-  `(𝔤, K)`-module on which `K` commutes with the centre has an infinitesimal character.
+* {forward}`TauCeti.GKModule.IsIrreducible.exists_forall_apply_eq_smul`: *Schur's lemma* for
+  irreducible admissible $`(\mathfrak{g}, K)`-modules over an algebraically closed field.
+* {forward}`TauCeti.GKModule.IsIrreducible.exists_hasInfinitesimalCharacter`: an irreducible
+  admissible $`(\mathfrak{g}, K)`-module on which $`K` commutes with the centre has an infinitesimal
+  character.
 
 ## References
 
-* J. Bernstein and B. Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*, Israel J.
+* J. Bernstein and B. Krötz, _Smooth Fréchet globalizations of Harish-Chandra modules_, Israel J.
   Math. 199 (2014), 45–111, §4.1.
 -/
 
@@ -48,8 +53,8 @@ variable {k 𝔤 K : Type*} [Field k] [LieRing 𝔤] [LieAlgebra k 𝔤] [Monoid
   {Ad : Representation k K 𝔤} [IsLieAction Ad] {V : Type*} [AddCommGroup V] [Module k V]
   [LieRingModule 𝔤 V] [LieModule k 𝔤 V] {M : GKModule Ad V}
 
-/-- **Schur's lemma for admissible `(𝔤, K)`-modules.** Over an algebraically closed field, an
-endomorphism of an irreducible admissible `(𝔤, K)`-module is a scalar. -/
+/-- *Schur's lemma for admissible $`(\mathfrak{g}, K)`-modules.* Over an algebraically closed field,
+an endomorphism of an irreducible admissible $`(\mathfrak{g}, K)`-module is a scalar. -/
 theorem IsIrreducible.exists_forall_apply_eq_smul [IsAlgClosed k] (hM : M.IsIrreducible)
     (hadm : M.ρ.HasFiniteMultiplicities) (f : Hom M M) : ∃ c : k, ∀ v, f v = c • v := by
   have := hM.nontrivial
@@ -74,9 +79,10 @@ theorem IsIrreducible.exists_forall_apply_eq_smul [IsAlgClosed k] (hM : M.IsIrre
       hw (GKSubmodule.mem_bot.1 (h ▸ Hom.mem_eigenspace.2 hfφ))
   exact ⟨c, fun v ↦ Hom.mem_eigenspace.1 (hN ▸ GKSubmodule.mem_top v)⟩
 
-/-- **An irreducible admissible `(𝔤, K)`-module has an infinitesimal character** when `K` commutes
-with the action of the centre `Z(U(𝔤))`, as it does when `Ad(K)` fixes `Z(U(𝔤))`. Every central
-element acts by a scalar by Schur's lemma, and these scalars form an algebra character. -/
+/-- *An irreducible admissible $`(\mathfrak{g}, K)`-module has an infinitesimal character* when
+{lean}`K` commutes with the action of the centre $`Z(U(\mathfrak{g}))`, as it does when
+$`\operatorname{Ad}(K)` fixes $`Z(U(\mathfrak{g}))`. Every central element acts by a scalar by
+Schur's lemma, and these scalars form an algebra character. -/
 theorem IsIrreducible.exists_hasInfinitesimalCharacter [IsAlgClosed k] (hM : M.IsIrreducible)
     (hadm : M.ρ.HasFiniteMultiplicities)
     (hZ : ∀ (g : K) (z : Subalgebra.center k (UniversalEnvelopingAlgebra k 𝔤)) (v : V),

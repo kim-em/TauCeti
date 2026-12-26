@@ -8,11 +8,14 @@ module
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Projection
 public import TauCeti.RepresentationTheory.RepresentationRing.Induction
 import TauCeti.RepresentationTheory.RepresentationRing.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Green ring maps onto the group-algebra Grothendieck ring
 
-The Green ring imposes direct-sum relations, whereas `G₀(k[G])` imposes all short-exact-sequence
+The Green ring imposes direct-sum relations, whereas $`G_0(k[G])` imposes all short-exact-sequence
 relations. The canonical comparison is therefore surjective in every characteristic. It
 commutes with restriction and induction, so computations in the Green ring descend to the
 exact Grothendieck ring even when representations are not semisimple.
@@ -20,13 +23,15 @@ exact Grothendieck ring even when representations are not semisimple.
 When the group order is invertible in the coefficient field, Maschke's theorem makes the
 comparison bijective. No algebraic-closure or characteristic-zero assumption is required.
 
-The construction composes `ExactK0.fromSplitRingHom` with `fdRepK0RingEquiv`. Under the Maschke
-hypothesis, `repRingEquivExactK0` identifies split and exact representation classes, so Green-ring
-computations can be transported to `G₀(k[G])`.
+The construction composes
+{name (full := TauCeti.ExactK0.fromSplitRingHom)}`ExactK0.fromSplitRingHom` with
+{forward_lean (ns := TauCeti)}`fdRepK0RingEquiv`. Under the Maschke hypothesis,
+{forward}`TauCeti.repRingEquivExactK0` identifies split and exact representation classes, so
+Green-ring computations can be transported to $`G_0(k[G])`.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, §14.1.
+* J.-P. Serre, _Linear Representations of Finite Groups_, §14.1.
 -/
 
 public section
@@ -42,7 +47,7 @@ section Monoid
 
 variable (k G : Type u) [Field k] [Monoid G] [Finite G]
 
-/-- The canonical comparison from the Green ring to `G₀(k[G])`, sending a representation's
+/-- The canonical comparison from the Green ring to $`G_0(k[G])`, sending a representation's
 split class to the exact class of its group-algebra module. -/
 noncomputable def repRingToGroupAlgebraK0 :
     repRing k G →+* ExactK0 (finiteModulesExactStructure k[G]) :=
@@ -113,7 +118,7 @@ theorem repRingToGroupAlgebraK0_repRingInd (S : Subgroup G) (x : repRing k S) :
       exact (indK0_fdRepK0RingEquiv_of V).symm
   exact DFunLike.congr_fun h x
 
-/-- If the group order is invertible in `k`, the Green ring and `G₀(k[G])` agree. -/
+/-- If the group order is invertible in {lean}`k`, the Green ring and $`G_0(k[G])` agree. -/
 theorem repRingToGroupAlgebraK0_bijective [NeZero (Nat.card G : k)] :
     Function.Bijective (repRingToGroupAlgebraK0 k G) := by
   have h : ⇑(repRingToGroupAlgebraK0 k G) =

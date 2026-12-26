@@ -10,32 +10,39 @@ public import TauCeti.Algebra.Group.Subgroup.Prod
 public import TauCeti.Algebra.MonoidAlgebra.TensorProduct
 public import TauCeti.GroupTheory.PGroup.Basic
 public import TauCeti.RepresentationTheory.GroupAlgebra.DefectGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Defect groups of direct products
 
-For groups `G₁`, `G₂` and a commutative semiring `R`, Mathlib's
-`MonoidAlgebra.tensorEquiv R : R[G₁] ⊗[R] R[G₂] ≃ₗ[R] R[G₁ × G₂]` sends `x ⊗ y` to the element
-`x ⊗ y` of `R[G₁ × G₂]` with coefficient `x(g₁) y(g₂)` at `(g₁, g₂)`
-(`MonoidAlgebra.coeff_tensorEquiv_tmul`).
+For groups $`G_1`, $`G_2` and a commutative semiring $`R`, Mathlib's $`R`-linear equivalence
+{name}`MonoidAlgebra.tensorEquiv`, $`R[G_1] \otimes_R R[G_2] \simeq_{l[R]} R[G_1 \times G_2]`,
+sends $`x \otimes y` to the element $`x \otimes y` of $`R[G_1 \times G_2]` with coefficient
+$`x(g_1) y(g_2)` at $`(g_1, g_2)`
+({name}`MonoidAlgebra.coeff_tensorEquiv_tmul`).
 
-A subgroup `Q ≤ G₁ × G₂` with projections `Q₁ ≤ G₁` and `Q₂ ≤ G₂` has centralizer
-`C(Q) = C(Q₁) × C(Q₂)` (`Set.mem_centralizer_iff_fst_snd`). Hence, over a semiring without zero
-divisors, `Br_Q(x ⊗ y) ≠ 0` exactly when `Br_{Q₁}(x) ≠ 0` and `Br_{Q₂}(y) ≠ 0`, and the defect
-groups of `x ⊗ y` are exactly the products `D₁ × D₂` of a defect group `D₁` of `x` and a defect
-group `D₂` of `y`. Applied to block idempotents, this computes the defect groups of the products
-`e₁ ⊗ e₂` of block idempotents of `k[G₁]` and `k[G₂]` inside `k[G₁ × G₂]`.
+A subgroup $`Q \le G_1 \times G_2` with projections $`Q_1 \le G_1` and $`Q_2 \le G_2` has
+centralizer $`C(Q) = C(Q_1) \times C(Q_2)` ({name}`Set.mem_centralizer_iff_fst_snd`). Hence, over a
+semiring without zero divisors, $`\operatorname{Br}_Q(x \otimes y) \ne 0` exactly when
+$`\operatorname{Br}_{Q_1}(x) \ne 0` and $`\operatorname{Br}_{Q_2}(y) \ne 0`, and the defect groups
+of $`x \otimes y` are exactly the products $`D_1 \times D_2` of a defect group $`D_1` of $`x` and a
+defect group $`D_2` of $`y`. Applied to block idempotents, this computes the defect groups of the
+products $`e_1 \otimes e_2` of block idempotents of $`k[G_1]` and $`k[G_2]` inside
+$`k[G_1 \times G_2]`.
 
 ## Main results
 
-* `TauCeti.brauerProjection_tensorEquiv_tmul_ne_zero_iff`: `Br_Q(x ⊗ y) ≠ 0` exactly when
-  `Br_{Q₁}(x) ≠ 0` and `Br_{Q₂}(y) ≠ 0`.
-* `TauCeti.isDefectGroup_tensorEquiv_tmul_iff`: the defect groups of `x ⊗ y` are the
-  `D₁ × D₂`.
+* {forward}`TauCeti.brauerProjection_tensorEquiv_tmul_ne_zero_iff`:
+  $`\operatorname{Br}_Q(x \otimes y) \ne 0` exactly when $`\operatorname{Br}_{Q_1}(x) \ne 0` and
+  $`\operatorname{Br}_{Q_2}(y) \ne 0`.
+* {forward}`TauCeti.isDefectGroup_tensorEquiv_tmul_iff`: the defect groups of $`x \otimes y` are the
+  $`D_1 \times D_2`.
 
 ## References
 
-* P. Webb, *A Course in Finite Group Representation Theory*, §12.5, p. 243.
+* P. Webb, _A Course in Finite Group Representation Theory_, §12.5, p. 243.
 -/
 
 public section
@@ -46,9 +53,9 @@ namespace TauCeti
 
 variable {G₁ G₂ : Type*} [Group G₁] [Group G₂] {R : Type*} [CommSemiring R] [NoZeroDivisors R]
 
-/-- **The Brauer projection of `x ⊗ y`.** Over a semiring without zero divisors,
-`Br_Q(x ⊗ y) ≠ 0` exactly when `Br_{Q₁}(x) ≠ 0` and `Br_{Q₂}(y) ≠ 0`, for the projections
-`Q₁`, `Q₂` of `Q`. -/
+/-- *The Brauer projection of $`x \otimes y`.* Over a semiring without zero divisors,
+$`\operatorname{Br}_Q(x \otimes y) \ne 0` exactly when $`\operatorname{Br}_{Q_1}(x) \ne 0` and
+$`\operatorname{Br}_{Q_2}(y) \ne 0`, for the projections $`Q_1`, $`Q_2` of {lean}`Q`. -/
 theorem brauerProjection_tensorEquiv_tmul_ne_zero_iff {Q : Subgroup (G₁ × G₂)}
     {x : MonoidAlgebra R G₁} {y : MonoidAlgebra R G₂} :
     brauerProjection Q (tensorEquiv R (x ⊗ₜ y)) ≠ 0 ↔
@@ -60,16 +67,17 @@ theorem brauerProjection_tensorEquiv_tmul_ne_zero_iff {Q : Subgroup (G₁ × G�
   exact ⟨fun ⟨c, hc, hx, hy⟩ ↦ ⟨⟨c.1, (hC.1 hc).1, hx⟩, ⟨c.2, (hC.1 hc).2, hy⟩⟩,
     fun ⟨⟨a, ha, hx⟩, ⟨b, hb, hy⟩⟩ ↦ ⟨(a, b), hC.2 ⟨ha, hb⟩, hx, hy⟩⟩
 
-/-- `Br_{D₁ × D₂}(x ⊗ y) ≠ 0` exactly when `Br_{D₁}(x) ≠ 0` and `Br_{D₂}(y) ≠ 0`. -/
+/-- $`\operatorname{Br}_{D_1 \times D_2}(x \otimes y) \ne 0` exactly when
+$`\operatorname{Br}_{D_1}(x) \ne 0` and $`\operatorname{Br}_{D_2}(y) \ne 0`. -/
 theorem brauerProjection_prod_tensorEquiv_tmul_ne_zero_iff {D₁ : Subgroup G₁}
     {D₂ : Subgroup G₂} {x : MonoidAlgebra R G₁} {y : MonoidAlgebra R G₂} :
     brauerProjection (D₁.prod D₂) (tensorEquiv R (x ⊗ₜ y)) ≠ 0 ↔
       brauerProjection D₁ x ≠ 0 ∧ brauerProjection D₂ y ≠ 0 := by
   rw [brauerProjection_tensorEquiv_tmul_ne_zero_iff, Subgroup.prod_map_fst, Subgroup.prod_map_snd]
 
-/-- **Defect groups of a direct product.** Over a semiring without zero divisors, the defect
-groups of `x ⊗ y ∈ R[G₁ × G₂]` are exactly the products `D₁ × D₂` of a defect group `D₁` of `x`
-and a defect group `D₂` of `y`. -/
+/-- *Defect groups of a direct product.* Over a semiring without zero divisors, the defect groups of
+$`x \otimes y \in R[G_1 \times G_2]` are exactly the products $`D_1 \times D_2` of a defect group
+$`D_1` of {lean}`x` and a defect group $`D_2` of {lean}`y`. -/
 theorem isDefectGroup_tensorEquiv_tmul_iff {p : ℕ} {x : MonoidAlgebra R G₁}
     {y : MonoidAlgebra R G₂} {Q : Subgroup (G₁ × G₂)} :
     IsDefectGroup R p (tensorEquiv R (x ⊗ₜ y)) Q ↔

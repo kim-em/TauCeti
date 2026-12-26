@@ -9,56 +9,65 @@ public import TauCeti.RepresentationTheory.Heisenberg.Schroedinger.Induced
 public import TauCeti.RepresentationTheory.Heisenberg.Schroedinger.Smooth.Basic
 public import TauCeti.RepresentationTheory.Smooth.CompactInduction
 public import TauCeti.Topology.Algebra.GroupExtension.FactorSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schrödinger representation as a compactly induced representation
 
-Let `B : X × Y → C` be a pairing, `ψ` a character of `C`, and `H(W)` the Heisenberg group of the
-symplectic form `ω((x, y), (x', y')) = B x y' - B x' y` on `W = X × Y` in the half-form
-convention, with its product topology (`TauCeti.FactorSet.Extension.instTopologicalSpace`). The
-Lagrangian `Y` gives the subgroup `H(Y) = {(t, (0, y))}` (`LinearMap.heisenbergLagrangian`) with
-the character `ψ_Y(t, (0, y)) = ψ t` (`LinearMap.heisenbergLagrangianCharacter`).
+Let $`B : X \times Y \to C` be a pairing, $`\psi` a character of $`C`, and $`H(W)` the Heisenberg
+group of the symplectic form $`\omega((x, y), (x', y')) = B x y' - B x' y` on $`W = X \times Y` in
+the half-form convention, with its product topology
+({name}`TauCeti.FactorSet.Extension.instTopologicalSpace`). The Lagrangian $`Y` gives the subgroup
+$`H(Y) = \{(t, (0, y))\}` ({name}`LinearMap.heisenbergLagrangian`) with the character
+$`\psi_Y(t, (0, y)) = \psi t` ({name}`LinearMap.heisenbergLagrangianCharacter`).
 
-`LinearMap.inducedSchroedingerSubgroupEquiv` identifies the functions `f` on `H(W)` with
-`f (h_Y h) = ψ_Y(h_Y) f h` with functions `φ : X → V`, by `φ u = f (0, (u, 0))`, and right
-translation with the Schrödinger representation. The compact induction
-`Representation.compactInduction` from `(H(Y), ψ_Y)` consists of the covariant `f` that are smooth
-with compact support modulo `H(Y)`. `LinearMap.mem_compactInduction_heisenbergLagrangian_iff`
-shows: when `ψ` is locally constant (as is every continuous unitary character of a nonarchimedean
-local field) and `B` is jointly continuous, `f` lies in the compact induction exactly when `φ` is
-locally constant with compact support, that is, `φ ∈ S(X)`. So
-`LinearMap.compactInductionSchroedingerEquiv` identifies the compact induction with `S(X)`,
-intertwining right translation with `LinearMap.schroedingerCompactlySupported`.
+{name}`LinearMap.inducedSchroedingerSubgroupEquiv` identifies the functions $`f` on $`H(W)` with
+$`f(h_Y h) = \psi_Y(h_Y) f(h)` with functions $`\varphi : X \to V`, by $`\varphi u = f (0, (u, 0))`,
+and right translation with the Schrödinger representation. The compact induction
+{name}`Representation.compactInduction` from $`(H(Y), \psi_Y)` consists of the covariant $`f` that
+are smooth with compact support modulo $`H(Y)`.
+{forward}`LinearMap.mem_compactInduction_heisenbergLagrangian_iff` shows: when $`\psi` is locally
+constant (as is every continuous unitary character of a nonarchimedean local field) and $`B` is
+jointly continuous, $`f` lies in the compact induction exactly when $`\varphi` is locally constant
+with compact support, that is, $`\varphi \in S(X)`. So
+{forward}`LinearMap.compactInductionSchroedingerEquiv` identifies the compact induction with
+$`S(X)`, intertwining right translation with {name}`LinearMap.schroedingerCompactlySupported`.
 
 The two halves are separate statements.
-* Smoothness: `φ u = f ((0, (-u, 0))⁻¹)`, so an open stabilizer makes `φ` locally constant
-  (`Representation.isLocallyConstant_coindV_inv_of_mem_smoothVectors`). Conversely, for `φ`
-  locally constant with compact support, every `h` near `1` fixes `φ` under the Schrödinger
-  operators (`LinearMap.eventually_schroedinger_apply_eq_self`), so it fixes `f`.
-* Support: `f (t, (x, y)) = ψ (t + ½ B x y) φ x`, so the support of `f` modulo `H(Y)` is the image
-  of the support of `φ` under `u ↦ (0, (-u, 0)) H(Y)`, and the coset `g H(Y)` determines the
-  `X`-coordinate of `g`, continuously.
+* Smoothness: $`\varphi u = f ((0, (-u, 0))^{-1})`, so an open stabilizer makes $`\varphi` locally
+  constant ({name}`Representation.isLocallyConstant_coindV_inv_of_mem_smoothVectors`). Conversely,
+  for $`\varphi` locally constant with compact support, every $`h` near $`1` fixes $`\varphi` under
+  the Schrödinger operators ({name}`LinearMap.eventually_schroedinger_apply_eq_self`), so it fixes
+  $`f`.
+* Support: $`f(t, (x, y)) = \psi(t + \tfrac{1}{2} B(x, y)) \varphi(x)`, so the support of $`f`
+  modulo $`H(Y)` is the image of the support of $`\varphi` under $`u \mapsto (0, (-u, 0)) H(Y)`, and
+  the coset $`g H(Y)` determines the $`X`-coordinate of $`g`, continuously.
 
 ## Main definitions
 
-* `LinearMap.compactInductionSchroedingerEquiv`: when `ψ` is locally constant and `B` is jointly
-  continuous, the compact induction from `(H(Y), ψ_Y)` is linearly equivalent to `S(X)`.
+* {forward}`LinearMap.compactInductionSchroedingerEquiv`: when $`\psi` is locally constant and $`B`
+  is jointly continuous, the compact induction from $`(H(Y), \psi_Y)` is linearly equivalent to
+  $`S(X)`.
 
 ## Main results
 
-* `LinearMap.mem_smoothVectors_heisenbergLagrangian_iff`: when `ψ` is locally constant and `B` is
-  jointly continuous, `f` is smooth exactly when `φ` is locally constant, provided `φ` has compact
-  support.
-* `LinearMap.isCompact_coindSupport_heisenbergLagrangian_iff`: `f` has compact support modulo
-  `H(Y)` exactly when `φ` has compact support.
-* `LinearMap.mem_compactInduction_heisenbergLagrangian_iff`: when `ψ` is locally constant and `B`
-  is jointly continuous, `f` lies in the compact induction exactly when `φ ∈ S(X)`.
-* `LinearMap.compactInductionSchroedingerEquiv_toRepresentation`: the equivalence intertwines right
-  translation on the compact induction with `LinearMap.schroedingerCompactlySupported`.
+* {forward}`LinearMap.mem_smoothVectors_heisenbergLagrangian_iff`: when $`\psi` is locally constant
+  and $`B` is jointly continuous, $`f` is smooth exactly when $`\varphi` is locally constant,
+  provided $`\varphi` has compact support.
+* {forward}`LinearMap.isCompact_coindSupport_heisenbergLagrangian_iff`: $`f` has compact support
+  modulo $`H(Y)` exactly when $`\varphi` has compact support.
+* {forward}`LinearMap.mem_compactInduction_heisenbergLagrangian_iff`: when $`\psi` is locally
+  constant and $`B` is jointly continuous, $`f` lies in the compact induction exactly when
+  $`\varphi \in S(X)`.
+* {forward}`LinearMap.compactInductionSchroedingerEquiv_toRepresentation`: the equivalence
+  intertwines right translation on the compact induction with
+  {name}`LinearMap.schroedingerCompactlySupported`.
 
 ## References
 
-* S. Kudla, *Notes on the local theta correspondence* (1996), I.2, Lemma 2.2.
+* S. Kudla, _Notes on the local theta correspondence_ (1996), I.2, Lemma 2.2.
 -/
 
 public section
@@ -85,9 +94,9 @@ variable [SeparatelyContinuousMul
 
 variable {B ψ V}
 
-/-- A smooth covariant function is locally constant on the section `u ↦ (0, (u, 0))`: this
-section is `u ↦ (0, (-u, 0))⁻¹`, and inverting the argument of a smooth coinduced function gives
-a locally constant function. -/
+/-- A smooth covariant function is locally constant on the section $`u \mapsto (0, (u, 0))`: this
+section is $`u \mapsto (0, (-u, 0))^{-1}`, and inverting the argument of a smooth coinduced function
+gives a locally constant function. -/
 theorem isLocallyConstant_of_mem_smoothVectors_heisenbergLagrangian
     {f : Representation.coindV B.heisenbergLagrangian.subtype
       (B.heisenbergLagrangianCharacter ψ V)}
@@ -111,9 +120,9 @@ theorem isLocallyConstant_of_mem_smoothVectors_heisenbergLagrangian
 
 variable [ContinuousAdd C] [ContinuousConstSMul R C]
 
-/-- **Compactly supported locally constant functions give smooth vectors.** If `ψ` is locally
-constant and `B` is jointly continuous, a covariant function whose restriction `φ` to the section
-`u ↦ (0, (u, 0))` is locally constant with compact support is smooth. -/
+/-- *Compactly supported locally constant functions give smooth vectors.* If {lean}`ψ` is locally
+constant and {lean}`B` is jointly continuous, a covariant function whose restriction $`\varphi` to
+the section $`u \mapsto (0, (u, 0))` is locally constant with compact support is smooth. -/
 theorem mem_smoothVectors_heisenbergLagrangian_of_isLocallyConstant (hψ : IsLocallyConstant ψ)
     (hB : Continuous fun p : X × Y ↦ B p.1 p.2)
     {f : Representation.coindV B.heisenbergLagrangian.subtype
@@ -126,9 +135,10 @@ theorem mem_smoothVectors_heisenbergLagrangian_of_isLocallyConstant (hψ : IsLoc
   filter_upwards [eventually_schroedinger_apply_eq_self hψ hB hφ hK] with h hh
   rw [SetLike.mem_coe, mem_stabilizer_coind_heisenbergLagrangian_iff, hh]
 
-/-- **Smooth vectors of the induced model.** If `ψ` is locally constant and `B` is jointly
-continuous, a covariant function whose restriction `φ` to the section `u ↦ (0, (u, 0))` has
-compact support is smooth exactly when `φ` is locally constant. -/
+/-- *Smooth vectors of the induced model.* If {lean}`ψ` is locally constant and {lean}`B` is jointly
+continuous, a covariant function whose restriction $`\varphi` to the section
+$`u \mapsto (0, (u, 0))` has compact support is smooth exactly when $`\varphi` is locally constant.
+-/
 theorem mem_smoothVectors_heisenbergLagrangian_iff (hψ : IsLocallyConstant ψ)
     (hB : Continuous fun p : X × Y ↦ B p.1 p.2)
     {f : Representation.coindV B.heisenbergLagrangian.subtype
@@ -144,8 +154,8 @@ omit [TopologicalSpace X] [IsTopologicalAddGroup X] [TopologicalSpace Y] [Topolo
   [SeparatelyContinuousMul
     (⅟(2 : R) • (B.polarizedForm - B.polarizedForm.flip)).bilinearFactorSet.Extension]
   [ContinuousAdd C] [ContinuousConstSMul R C] in
-/-- The support of a covariant function modulo `H(Y)` is the image of the support of its
-restriction `φ` to the section under `u ↦ (0, (-u, 0)) H(Y)`. -/
+/-- The support of a covariant function modulo $`H(Y)` is the image of the support of its
+restriction $`\varphi` to the section under $`u \mapsto (0, (-u, 0)) H(Y)`. -/
 theorem coindSupport_heisenbergLagrangian
     (f : Representation.coindV B.heisenbergLagrangian.subtype
       (B.heisenbergLagrangianCharacter ψ V)) :
@@ -170,8 +180,8 @@ theorem coindSupport_heisenbergLagrangian
 omit [SeparatelyContinuousMul
   (⅟(2 : R) • (B.polarizedForm - B.polarizedForm.flip)).bilinearFactorSet.Extension]
   [ContinuousAdd C] [ContinuousConstSMul R C] in
-/-- **Compact support modulo `H(Y)`.** A covariant function has compact support modulo `H(Y)`
-exactly when its restriction to the section `u ↦ (0, (u, 0))` has compact support. -/
+/-- *Compact support modulo $`H(Y)`.* A covariant function has compact support modulo $`H(Y)`
+exactly when its restriction to the section $`u \mapsto (0, (u, 0))` has compact support. -/
 theorem isCompact_coindSupport_heisenbergLagrangian_iff
     (f : Representation.coindV B.heisenbergLagrangian.subtype
       (B.heisenbergLagrangianCharacter ψ V)) :
@@ -199,10 +209,10 @@ theorem isCompact_coindSupport_heisenbergLagrangian_iff
   rw [image_image]
   simp
 
-/-- **Compact induction is the Schwartz–Bruhat model.** If `ψ` is locally constant and `B` is
-jointly continuous, a covariant function lies in the compact induction from `(H(Y), ψ_Y)`, that is,
-it is smooth with compact support modulo `H(Y)`, exactly when its restriction `φ` to the section
-`u ↦ (0, (u, 0))` is locally constant with compact support. -/
+/-- *Compact induction is the Schwartz–Bruhat model.* If {lean}`ψ` is locally constant and {lean}`B`
+is jointly continuous, a covariant function lies in the compact induction from $`(H(Y), \psi_Y)`,
+that is, it is smooth with compact support modulo $`H(Y)`, exactly when its restriction $`\varphi`
+to the section $`u \mapsto (0, (u, 0))` is locally constant with compact support. -/
 theorem mem_compactInduction_heisenbergLagrangian_iff (hψ : IsLocallyConstant ψ)
     (hB : Continuous fun p : X × Y ↦ B p.1 p.2)
     {f : Representation.coindV B.heisenbergLagrangian.subtype
@@ -218,10 +228,10 @@ theorem mem_compactInduction_heisenbergLagrangian_iff (hψ : IsLocallyConstant �
       LocallyConstant.hasCompactSupport_iff_isCompact_support (f := ⟨_, hφ⟩) |>.mp hK⟩
 
 variable (B ψ V) in
-/-- **The compactly induced model of the Schrödinger representation.** If `ψ` is locally constant
-and `B` is jointly continuous, restriction to the section `u ↦ (0, (u, 0))` identifies the compact
-induction from `(H(Y), ψ_Y)` with the Schwartz–Bruhat space `S(X)` of locally constant compactly
-supported functions. -/
+/-- *The compactly induced model of the Schrödinger representation.* If {lean}`ψ` is locally
+constant and {lean}`B` is jointly continuous, restriction to the section $`u \mapsto (0, (u, 0))`
+identifies the compact induction from $`(H(Y), \psi_Y)` with the Schwartz–Bruhat space $`S(X)` of
+locally constant compactly supported functions. -/
 def compactInductionSchroedingerEquiv (hψ : IsLocallyConstant ψ)
     (hB : Continuous fun p : X × Y ↦ B p.1 p.2) :
     (B.heisenbergLagrangianCharacter ψ V).compactInduction.toSubmodule ≃ₗ[k]
@@ -241,8 +251,8 @@ def compactInductionSchroedingerEquiv (hψ : IsLocallyConstant ψ)
   left_inv f := by ext1; simp
   right_inv φ := by ext; simp
 
-/-- The compactly induced model is the induced model `LinearMap.inducedSchroedingerSubgroupEquiv`
-on the compact induction. -/
+/-- The compactly induced model is the induced model
+{name}`LinearMap.inducedSchroedingerSubgroupEquiv` on the compact induction. -/
 theorem coe_compactInductionSchroedingerEquiv (hψ : IsLocallyConstant ψ)
     (hB : Continuous fun p : X × Y ↦ B p.1 p.2)
     (f : (B.heisenbergLagrangianCharacter ψ V).compactInduction.toSubmodule) :
@@ -251,7 +261,7 @@ theorem coe_compactInductionSchroedingerEquiv (hψ : IsLocallyConstant ψ)
   (rfl)
 
 /-- The compactly induced model restricts a covariant function to the section
-`u ↦ (0, (u, 0))`. -/
+$`u \mapsto (0, (u, 0))`. -/
 @[simp]
 theorem compactInductionSchroedingerEquiv_apply (hψ : IsLocallyConstant ψ)
     (hB : Continuous fun p : X × Y ↦ B p.1 p.2)
@@ -260,8 +270,8 @@ theorem compactInductionSchroedingerEquiv_apply (hψ : IsLocallyConstant ψ)
       f.val.val ⟨1, ofAdd (u, 0)⟩ := by
   rw [coe_compactInductionSchroedingerEquiv, inducedSchroedingerSubgroupEquiv_apply]
 
-/-- The inverse of the compactly induced model sends `φ ∈ S(X)` to the covariant function
-`(t, (x, y)) ↦ ψ (t + ½ B x y) φ x`. -/
+/-- The inverse of the compactly induced model sends $`\varphi \in S(X)` to the covariant function
+$`(t, (x, y)) \mapsto \psi(t + \tfrac{1}{2} B(x, y)) \varphi(x)`. -/
 @[simp]
 theorem compactInductionSchroedingerEquiv_symm_apply (hψ : IsLocallyConstant ψ)
     (hB : Continuous fun p : X × Y ↦ B p.1 p.2) (φ : LocallyConstant.compactlySupported k X V)
@@ -271,8 +281,8 @@ theorem compactInductionSchroedingerEquiv_symm_apply (hψ : IsLocallyConstant ψ
         (φ : LocallyConstant X V) h.right.toAdd.1 :=
   B.inducedSchroedingerSubgroupEquiv_symm_apply ψ V _ h
 
-/-- **The compactly induced model intertwines.** Right translation on the compact induction from
-`(H(Y), ψ_Y)` becomes the Schrödinger representation on `S(X)`. -/
+/-- *The compactly induced model intertwines.* Right translation on the compact induction from
+$`(H(Y), \psi_Y)` becomes the Schrödinger representation on $`S(X)`. -/
 theorem compactInductionSchroedingerEquiv_toRepresentation (hψ : IsLocallyConstant ψ)
     (hB : Continuous fun p : X × Y ↦ B p.1 p.2)
     (h : (⅟(2 : R) • (B.polarizedForm - B.polarizedForm.flip)).bilinearFactorSet.Extension)

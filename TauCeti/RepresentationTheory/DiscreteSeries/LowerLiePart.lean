@@ -17,66 +17,85 @@ public import TauCeti.LinearAlgebra.Matrix.PrincipalMinorProd
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Inverse
 import TauCeti.Analysis.Matrix.L2OpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The lower Lie part for `U(ε)`
+# The lower Lie part for $`U(\varepsilon)`
 
-Let `n` be a finite index type, `ε, ε' : n → ℤˣ` sign vectors and `o : n → ℤ` an ordering
-of the indices. The lower Lie part `lowerLiePart ε ε' o c` is a real-linear map from complex
-matrices into the unitary Lie algebra `𝔲(J)` of `J = TauCeti.Fock.signMatrix ε`: it takes the
-part of a matrix strictly below the diagonal for `o` inside the blocks of `ε'`, adds `c` times
-its diagonal, and sends the result into `𝔲(J)` by `N ↦ N - J Nᴴ J`, which is twice the
-projection onto `𝔲(J)` along the `J`-Hermitian matrices. It is built from the entry masks
-`Matrix.entryMask` of `TauCeti/Topology/Algebra/Module/Matrix.lean`.
+Let $`n` be a finite index type, $`\varepsilon, \varepsilon' : n \to \mathbb{Z}^x` sign vectors and
+$`o : n \to \mathbb{Z}` an ordering of the indices. The lower Lie part
+$`\operatorname{lowerLiePart}(\varepsilon, \varepsilon', o, c)` is a real-linear map from complex
+matrices into the unitary Lie algebra $`\mathfrak{u}(J)` of
+$`J` = {name}`TauCeti.Fock.signMatrix` $`\varepsilon`: it takes the part of a matrix strictly
+below the diagonal for $`o` inside the blocks of $`\varepsilon'`, adds $`c` times its
+diagonal, and sends the result into $`\mathfrak{u}(J)` by $`N \mapsto N - J N^{\mathsf{H}} J`, which
+is twice the projection onto $`\mathfrak{u}(J)` along the $`J`-Hermitian matrices. It is
+built from the entry masks {name}`Matrix.entryMask` of
+{module}`TauCeti.Topology.Algebra.Module.Matrix`.
 
-These are the real Lie algebra directions of an exponential chart for the coefficient of a
-highest vector: the opposite root directions inside the blocks of `ε'` (the `E_ab` with
-`ε' a = ε' b` and `o a < o b`) annihilate the highest vector, so among the
-`ε'`-block-diagonal directions only the strictly lower part inside the blocks and the
+These are the real Lie algebra directions of an exponential chart for the coefficient of a highest
+vector: the opposite root directions inside the blocks of $`\varepsilon'` (the $`E_{ab}` with
+$`\varepsilon' a = \varepsilon' b` and $`o(a) < o(b)`) annihilate the highest vector, so among the
+$`\varepsilon'`-block-diagonal directions only the strictly lower part inside the blocks and the
 diagonal contribute to the derivative of that coefficient.
 
-* `TauCeti.DiscreteSeries.lowerMask ε' o`: the part of a matrix strictly below the
-  diagonal for the order `o`, inside the blocks of `ε'`.
-* `TauCeti.DiscreteSeries.lowerLiePart ε ε' o c`: the real linear map
-  `X ↦ N - J Nᴴ J`, where `J = TauCeti.Fock.signMatrix ε` and `N` is
-  `lowerMask ε' o X` plus `c` times the diagonal of `X`; its values lie in the unitary
-  Lie algebra `Matrix.unitaryLieAlgebraOf J`
-  (`TauCeti.DiscreteSeries.lowerLiePart_mem_unitaryLieAlgebraOf`) and in
-  `TauCeti.Fock.blockDiagonalSubalgebra ε'`
-  (`TauCeti.DiscreteSeries.lowerLiePart_mem_blockDiagonalSubalgebra`,
-  `TauCeti.DiscreteSeries.exp_lowerLiePart_mem_blockDiagonalSubalgebra`), its entry formula is
-  `TauCeti.DiscreteSeries.lowerLiePart_apply_apply` (with vanishing diagonal at `c = 0`,
-  `TauCeti.DiscreteSeries.lowerLiePart_zero_apply_self`), and it does not change
-  `lowerMask ε' o X` (`TauCeti.DiscreteSeries.lowerMask_lowerLiePart`).
-* `TauCeti.DiscreteSeries.exists_eventually_eq_mul_blockTriangularGroup`: local
-  inverse-function-theorem factorization `y = E (L (ψ y)) * b` near `1`
-  adapted to `TauCeti.blockTriangularGroup ℂ o` and `TauCeti.Fock.blockDiagonalSubalgebra ε`.
-* `TauCeti.DiscreteSeries.diagonal_mul_one_add_lowerMask`: left translation of the lower
-  unipotent matrix `1 + lowerMask ε' o Z` by `diag (s ^ o)` is right translation of a lower
-  unipotent matrix whose entries are polynomial in `s`.
-* `TauCeti.DiscreteSeries.principalMinorProd_one_add_lowerMask_mul`: for `w` `K`-dominant, the
-  lower unipotent factor `1 + lowerMask ε' o Z` does not change the product of minors `m_w`.
-* `TauCeti.DiscreteSeries.IsCircleFactorization`,
-  `TauCeti.DiscreteSeries.eventually_exists_isCircleFactorization`: local circle factorizations
-  `diag (s ^ o) * x = A s * (diag (s ^ o) * b)` near `1` for `ε'`-block-diagonal matrices and
-  `K`-dominant weights `w`, with `A` mapping the closed unit disc into any prescribed neighbourhood
-  of `1`.
+* {forward_lean}`TauCeti.DiscreteSeries.lowerMask ε' o`: the part of a matrix strictly below the
+  diagonal for the order $`o`, inside the blocks of $`\varepsilon'`.
+* {forward (full := TauCeti.DiscreteSeries.lowerLiePart)}`lowerLiePart`
+  $`\varepsilon\ \varepsilon'\ o\ c`: the real linear map $`X \mapsto N - J N^{\mathsf{H}} J`, where
+  $`J` = {name}`TauCeti.Fock.signMatrix` $`\varepsilon` and $`N` is
+  {forward_lean (ns := TauCeti.DiscreteSeries.IsCircleFactorization)}`lowerMask ε' o X` plus $`c`
+  times the diagonal of $`X`; its values lie in the unitary Lie algebra
+  {name}`Matrix.unitaryLieAlgebraOf` of $`J`
+  ({forward}`TauCeti.DiscreteSeries.lowerLiePart_mem_unitaryLieAlgebraOf`) and in
+  {name}`TauCeti.Fock.blockDiagonalSubalgebra` $`\varepsilon'`
+  ({forward}`TauCeti.DiscreteSeries.lowerLiePart_mem_blockDiagonalSubalgebra`,
+  {forward}`TauCeti.DiscreteSeries.exp_lowerLiePart_mem_blockDiagonalSubalgebra`), its entry formula
+  is {forward}`TauCeti.DiscreteSeries.lowerLiePart_apply_apply` (with vanishing diagonal at
+  $`c = 0`, {forward}`TauCeti.DiscreteSeries.lowerLiePart_zero_apply_self`), and it does not change
+  {forward_lean (ns := TauCeti.DiscreteSeries.IsCircleFactorization)}`lowerMask ε' o X`
+  ({forward}`TauCeti.DiscreteSeries.lowerMask_lowerLiePart`).
+* {forward}`TauCeti.DiscreteSeries.exists_eventually_eq_mul_blockTriangularGroup`: local
+  inverse-function-theorem factorization $`y = E(L(\psi(y))) \cdot b` near $`1`
+  adapted to {name}`TauCeti.blockTriangularGroup` $`\mathbb{C}\ o` and
+  {name}`TauCeti.Fock.blockDiagonalSubalgebra` $`\varepsilon`.
+* {forward}`TauCeti.DiscreteSeries.diagonal_mul_one_add_lowerMask`: left translation of the lower
+  unipotent matrix $`1 + \operatorname{lowerMask}(\varepsilon', o, Z)` by
+  $`\operatorname{diag}(s^o)` is right translation of a lower unipotent matrix whose entries are
+  polynomial in $`s`.
+* {forward}`TauCeti.DiscreteSeries.principalMinorProd_one_add_lowerMask_mul`: for $`w`
+  $`K`-dominant, the lower unipotent factor $`1 + \operatorname{lowerMask}(\varepsilon', o, Z)` does
+  not change the product of minors $`m_w`.
+* {forward}`TauCeti.DiscreteSeries.IsCircleFactorization`,
+  {forward}`TauCeti.DiscreteSeries.eventually_exists_isCircleFactorization`: local circle
+  factorizations $`\operatorname{diag}(s^o) \cdot x = A(s) \cdot (\operatorname{diag}(s^o) \cdot b)`
+  near $`1` for $`\varepsilon'`-block-diagonal matrices and $`K`-dominant weights $`w`, with $`A`
+  mapping the closed unit disc into any prescribed neighbourhood of $`1`.
 
 ## Provenance
 
-Adapted from `New.lowerMask`, `New.lowerLiePart`, `New.lowerLiePart_mem_unitaryLie`, and
-`New.exists_borel_chart` (`src/Lib/DiscreteSeries/Holomorphic/HighestVectorExtension.lean`) of
-`grh-lean` (https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026
-Anthropic, PBC), with one formulation change: the source's Lie algebra
-`New.unitaryLie (signMatrix ε)` is the landed
-`Matrix.unitaryLieAlgebraOf (TauCeti.Fock.signMatrix ε)`, whose membership is stated as
-`Xᴴ * J = -(J * X)`. The statements on `1 + lowerMask ε' o Z` are adapted from
-`New.diagonal_mul_one_add_lowerMask`, `New.isBorelMatrix_one_add_lowerMask`, and a step of
-`New.eventually_exists_isCircleFactorization` in the same file; the source states the rotation
-for `s` in the unit circle, here it holds for every nonzero `s`. The structure
-`IsCircleFactorization` and theorem `eventually_exists_isCircleFactorization` are adapted from
-`New.IsCircleFactorization` and `New.eventually_exists_isCircleFactorization` in
-`src/Lib/DiscreteSeries/Holomorphic/HighestVectorExtension.lean` of the same repository.
+Adapted from New.lowerMask, New.lowerLiePart, New.lowerLiePart\_mem\_unitaryLie, and
+New.exists\_borel\_chart
+([src/Lib/DiscreteSeries/Holomorphic/HighestVectorExtension.lean][HighestVectorExtension]) of
+grh-lean (https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0,
+Copyright 2026 Anthropic, PBC), with one formulation change: the source's Lie algebra New.unitaryLie
+applied to $`\operatorname{signMatrix}(\varepsilon)` is the landed
+{name}`Matrix.unitaryLieAlgebraOf` of {name}`TauCeti.Fock.signMatrix` $`\varepsilon`, whose
+membership is stated as $`X^{\mathsf{H}} J = -(J X)`. The statements on
+$`1 + \operatorname{lowerMask}(\varepsilon', o, Z)` are adapted from
+New.diagonal\_mul\_one\_add\_lowerMask, New.isBorelMatrix\_one\_add\_lowerMask, and a step of
+New.eventually\_exists\_isCircleFactorization in the same file; the source states the rotation for
+$`s` in the unit circle, here it holds for every nonzero $`s`. The structure
+{forward (full := TauCeti.DiscreteSeries.IsCircleFactorization)}`IsCircleFactorization` and theorem
+{forward (full := TauCeti.DiscreteSeries.eventually_exists_isCircleFactorization)}`eventually_exists_isCircleFactorization`
+are adapted from New.IsCircleFactorization and New.eventually\_exists\_isCircleFactorization in
+[src/Lib/DiscreteSeries/Holomorphic/HighestVectorExtension.lean][HighestVectorExtension] of the same
+repository.
+
+[HighestVectorExtension]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Holomorphic/HighestVectorExtension.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -88,8 +107,9 @@ namespace TauCeti.DiscreteSeries
 
 variable {n : Type*}
 
-/-- The part of a matrix strictly below the diagonal for the order `o`, inside the
-blocks of `ε'`: it keeps the entry `(i, j)` when `o j < o i` and `ε' i = ε' j`. -/
+/-- The part of a matrix strictly below the diagonal for the order {lean}`o`, inside the blocks of
+{lean}`ε'`: it keeps the entry $`(i, j)` when $`o(j) < o(i)` and $`\varepsilon' i = \varepsilon' j`.
+-/
 noncomputable def lowerMask (ε' : n → ℤˣ) (o : n → ℤ) : Matrix n n ℂ →L[ℂ] Matrix n n ℂ :=
   entryMask fun i j ↦ o j < o i ∧ ε' i = ε' j
 
@@ -98,21 +118,22 @@ theorem lowerMask_apply (ε' : n → ℤˣ) (o : n → ℤ) (Z : Matrix n n ℂ)
     lowerMask ε' o Z i j = if o j < o i ∧ ε' i = ε' j then Z i j else 0 := by
   simp [lowerMask]
 
-/-! ### The lower Lie part -/
+/-! # The lower Lie part -/
 
 variable [Fintype n] [DecidableEq n]
 
-/-- The real linear map `X ↦ N - J Nᴴ J` on complex matrices, where
-`J = TauCeti.Fock.signMatrix ε` and `N` is `lowerMask ε' o X` plus `c` times the
-diagonal of `X`. -/
+/-- The real linear map $`X \mapsto N - J N^{\mathsf{H}} J` on complex matrices, where
+$`J` = {lean}`TauCeti.Fock.signMatrix ε` and $`N` is {forward_lean}`lowerMask ε' o X` plus
+{lean}`c` times the diagonal of $`X`. -/
 noncomputable def lowerLiePart (ε ε' : n → ℤˣ) (o : n → ℤ) (c : ℂ) :
     Matrix n n ℂ →L[ℝ] Matrix n n ℂ :=
   (1 - mulLeftRight ℝ (Matrix n n ℂ) (TauCeti.Fock.signMatrix ε)
       (TauCeti.Fock.signMatrix ε) * starL' (A := Matrix n n ℂ) ℝ) *
     (lowerMask ε' o + c • Matrix.entryMask (R := ℂ) Eq).restrictScalars ℝ
 
-/-- The lower Lie part of `Z` is `N - J Nᴴ J`, where `J = TauCeti.Fock.signMatrix ε` and
-`N = lowerMask ε' o Z + c • Matrix.entryMask Eq Z`. -/
+/-- The lower Lie part of {lean}`Z` is $`N - J N^{\mathsf{H}} J`, where
+$`J` = {lean}`TauCeti.Fock.signMatrix ε` and
+$`N` = {lean}`lowerMask ε' o Z + c • Matrix.entryMask (R := ℂ) Eq Z`. -/
 theorem lowerLiePart_apply (ε ε' : n → ℤˣ) (o : n → ℤ) (c : ℂ) (Z : Matrix n n ℂ) :
     lowerLiePart ε ε' o c Z
       = (lowerMask ε' o Z + c • Matrix.entryMask (R := ℂ) Eq Z)
@@ -121,8 +142,8 @@ theorem lowerLiePart_apply (ε ε' : n → ℤˣ) (o : n → ℤ) (c : ℂ) (Z :
           * TauCeti.Fock.signMatrix ε := by
   simp [lowerLiePart, starL'_apply, Matrix.star_eq_conjTranspose]
 
-/-- The diagonal entries of `X - lowerLiePart ε ε' o 2⁻¹ X` are the real parts of those of `X`;
-`ε'` does not enter, since `lowerMask ε' o` vanishes on the diagonal. -/
+/-- The diagonal entries of {lean}`X - lowerLiePart ε ε' o 2⁻¹ X` are the real parts of those of
+{lean}`X`; {lean}`ε'` does not enter, since {lean}`lowerMask ε' o` vanishes on the diagonal. -/
 theorem sub_lowerLiePart_apply_self (ε ε' : n → ℤˣ) (o : n → ℤ) (X : Matrix n n ℂ) (i : n) :
     (X - lowerLiePart ε ε' o 2⁻¹ X) i i = (X i i).re := by
   have h_sign : ((ε i : ℤ) : ℂ) * ((ε i : ℤ) : ℂ) = 1 := TauCeti.Fock.sign_mul_sign i
@@ -130,8 +151,8 @@ theorem sub_lowerLiePart_apply_self (ε ε' : n → ℤˣ) (o : n → ℤ) (X : 
     mul_right_comm _ _ ((ε i : ℤ) : ℂ), h_sign, Complex.re_eq_add_conj]
   ring
 
-/-- `lowerLiePart ε ε' o c` does not change the part of a matrix strictly below the diagonal for
-`o` inside the blocks of `ε'`. -/
+/-- {lean}`lowerLiePart ε ε' o c` does not change the part of a matrix strictly below the diagonal
+for {lean}`o` inside the blocks of {lean}`ε'`. -/
 theorem lowerMask_lowerLiePart (ε ε' : n → ℤˣ) (o : n → ℤ) (c : ℂ) (Z : Matrix n n ℂ) :
     lowerMask ε' o (lowerLiePart ε ε' o c Z) = lowerMask ε' o Z := by
   ext i j
@@ -143,16 +164,19 @@ theorem lowerMask_lowerLiePart (ε ε' : n → ℤˣ) (o : n → ℤ) (c : ℂ) 
       mul_diagonal, diagonal_mul]
   · simp [h]
 
-/-- The values of `lowerLiePart` lie in the unitary Lie algebra of `U(diag ε)`. -/
+/-- The values of {name}`lowerLiePart` lie in the unitary Lie algebra of
+$`U(\operatorname{diag}(\varepsilon))`. -/
 theorem lowerLiePart_mem_unitaryLieAlgebraOf (ε ε' : n → ℤˣ) (o : n → ℤ) (c : ℂ)
     (Z : Matrix n n ℂ) :
     lowerLiePart ε ε' o c Z ∈ Matrix.unitaryLieAlgebraOf (TauCeti.Fock.signMatrix ε) :=
   lowerLiePart_apply ε ε' o c Z ▸ sub_mul_conjTranspose_mul_mem_unitaryLieAlgebraOf
     TauCeti.Fock.conjTranspose_signMatrix TauCeti.Fock.signMatrix_mul_signMatrix _
 
-/-- Entry formula for `lowerLiePart ε ε' o c Z`: entry `(i, j)` is
-`N i j - ((ε i : ℤ) : ℂ) * star (N j i) * ((ε j : ℤ) : ℂ)` where
-`N = lowerMask ε' o Z + c • entryMask Eq Z`. -/
+/-- Entry formula for {lean}`lowerLiePart ε ε' o c Z`: entry $`(i, j)` is
+$`N(i, j) - ((\varepsilon(i) : \mathbb{Z}) : \mathbb{C}) \cdot \operatorname{star}(N(j, i)) \cdot ((\varepsilon(j) : \mathbb{Z}) : \mathbb{C})`
+where
+$`N = \operatorname{lowerMask}(\varepsilon', o, Z) + c \cdot \operatorname{entryMask}(\operatorname{Eq}, Z)`.
+-/
 theorem lowerLiePart_apply_apply (ε ε' : n → ℤˣ) (o : n → ℤ) (c : ℂ)
     (Z : Matrix n n ℂ) (i j : n) :
     lowerLiePart ε ε' o c Z i j =
@@ -163,13 +187,13 @@ theorem lowerLiePart_apply_apply (ε ε' : n → ℤˣ) (o : n → ℤ) (c : ℂ
     simp [lowerLiePart_apply, TauCeti.Fock.signMatrix_eq_diagonal, Matrix.mul_diagonal,
       Matrix.diagonal_mul, h]
 
-/-- The diagonal entries of `lowerLiePart ε ε' o 0 Z` vanish. -/
+/-- The diagonal entries of {lean}`lowerLiePart ε ε' o 0 Z` vanish. -/
 @[simp]
 theorem lowerLiePart_zero_apply_self (ε ε' : n → ℤˣ) (o : n → ℤ) (Z : Matrix n n ℂ) (i : n) :
     lowerLiePart ε ε' o 0 Z i i = 0 := by
   simp [lowerLiePart_apply_apply]
 
-/-- `lowerLiePart ε ε' o c Z` lies in `TauCeti.Fock.blockDiagonalSubalgebra ε'`. -/
+/-- {lean}`lowerLiePart ε ε' o c Z` lies in {lean}`TauCeti.Fock.blockDiagonalSubalgebra ε'`. -/
 theorem lowerLiePart_mem_blockDiagonalSubalgebra (ε ε' : n → ℤˣ) (o : n → ℤ) (c : ℂ)
     (Z : Matrix n n ℂ) :
     lowerLiePart ε ε' o c Z ∈ TauCeti.Fock.blockDiagonalSubalgebra ε' := by
@@ -178,8 +202,8 @@ theorem lowerLiePart_mem_blockDiagonalSubalgebra (ε ε' : n → ℤˣ) (o : n �
   have hne : i ≠ j := fun h ↦ hsign (congrArg ε' h)
   simp [lowerLiePart_apply_apply, hsign, hsign.symm, hne, hne.symm]
 
-/-- The exponential of `lowerLiePart ε ε' o c Z` lies in
-`TauCeti.Fock.blockDiagonalSubalgebra ε'`. -/
+/-- The exponential of {lean}`lowerLiePart ε ε' o c Z` lies in
+{lean}`TauCeti.Fock.blockDiagonalSubalgebra ε'`. -/
 theorem exp_lowerLiePart_mem_blockDiagonalSubalgebra (ε ε' : n → ℤˣ) (o : n → ℤ) (c : ℂ)
     (Z : Matrix n n ℂ) :
     NormedSpace.exp (lowerLiePart ε ε' o c Z) ∈ TauCeti.Fock.blockDiagonalSubalgebra ε' :=
@@ -187,12 +211,14 @@ theorem exp_lowerLiePart_mem_blockDiagonalSubalgebra (ε ε' : n → ℤˣ) (o :
     (TauCeti.Fock.mem_blockDiagonalSubalgebra.1
       (lowerLiePart_mem_blockDiagonalSubalgebra ε ε' o c Z)).exp_left
 
-/-! ### Local block-triangular factorization at the identity -/
+/-! # Local block-triangular factorization at the identity -/
 
-/-- If `y = E (L x) * (1 + (1 - L) x)` is invertible and lies in `blockDiagonalSubalgebra ε`,
-with `E (L x) ∈ blockDiagonalSubalgebra ε` and `lowerMask ε o (L x) = lowerMask ε o x`, then the
-right factor `1 + (1 - L) x` is a unit in `blockTriangularGroup ℂ o` and in
-`blockDiagonalSubalgebra ε`. -/
+/-- If {lean}`y = E (L x) * (1 + (1 - L) x)` is invertible and lies in
+$`\operatorname{blockDiagonalSubalgebra}(\varepsilon)`, with
+$`E(L(x)) \in \operatorname{blockDiagonalSubalgebra}(\varepsilon)` and
+{lean}`lowerMask ε o (L x) = lowerMask ε o x`, then the right factor {lean}`1 + (1 - L) x` is a unit
+in {lean}`blockTriangularGroup ℂ o` and in $`\operatorname{blockDiagonalSubalgebra}(\varepsilon)`.
+-/
 private theorem mem_blockTriangularGroup_of_mul_eq (ε : n → ℤˣ) (o : n → ℤ)
     (L : Matrix n n ℂ →L[ℝ] Matrix n n ℂ)
     {E : Matrix n n ℂ → Matrix n n ℂ} {x y : Matrix n n ℂ}
@@ -227,13 +253,15 @@ private theorem mem_blockTriangularGroup_of_mul_eq (ε : n → ℤˣ) (o : n →
     simp [hb, h_ne, hEntry]
   · exact TauCeti.Fock.mem_blockDiagonalSubalgebra_iff_apply_eq_zero.1 hb_mem i j h_sign
 
-/-- A local factorization at `1` adapted to `TauCeti.blockTriangularGroup ℂ o` and
-`TauCeti.Fock.blockDiagonalSubalgebra ε`. Given `E` with `E 0 = 1` and strict derivative `id` at
-`0`, and a real-linear map `L` such that `E (L Z) ∈ blockDiagonalSubalgebra ε` and `L Z` agrees
-with `Z` strictly below the diagonal inside the blocks of `ε`, there is a local map `ψ` with
-`ψ 1 = 0` and strict derivative `id` at `1` such that every `y ∈ blockDiagonalSubalgebra ε` near
-`1` factors as `y = E (L (ψ y)) * b` with `b ∈ blockTriangularGroup ℂ o` and both factors in
-`blockDiagonalSubalgebra ε`. -/
+/-- A local factorization at $`1` adapted to {lean}`TauCeti.blockTriangularGroup ℂ o` and
+{lean}`TauCeti.Fock.blockDiagonalSubalgebra ε`. Given {lean}`E` with {lean}`E 0 = 1` and strict
+derivative {name}`id` at $`0`, and a real-linear map {lean}`L` such that
+$`E(L(Z)) \in \operatorname{blockDiagonalSubalgebra}(\varepsilon)` and $`L(Z)` agrees with $`Z`
+strictly below the diagonal inside the blocks of {lean}`ε`, there is a local map $`\psi` with
+$`\psi 1 = 0` and strict derivative {name}`id` at $`1` such that every
+$`y \in \operatorname{blockDiagonalSubalgebra}(\varepsilon)` near $`1` factors as
+$`y = E(L(\psi(y))) \cdot b` with $`b \in \operatorname{blockTriangularGroup}(\mathbb{C}, o)` and
+both factors in $`\operatorname{blockDiagonalSubalgebra}(\varepsilon)`. -/
 theorem exists_eventually_eq_mul_blockTriangularGroup (ε : n → ℤˣ) (o : n → ℤ)
     (L : Matrix n n ℂ →L[ℝ] Matrix n n ℂ)
     {E : Matrix n n ℂ → Matrix n n ℂ}
@@ -268,12 +296,13 @@ theorem exists_eventually_eq_mul_blockTriangularGroup (ε : n → ℤˣ) (o : n 
   filter_upwards [right_inverse, Units.nhds 1] with y hy h_unit h_mem
   exact mem_blockTriangularGroup_of_mul_eq ε o L hy h_unit h_mem (hL_mem (ψ y)) (hL_lower (ψ y))
 
-/-! ### The lower unipotent matrix `1 + lowerMask ε' o Z` -/
+/-! # The lower unipotent matrix $`1 + \operatorname{lowerMask}(\varepsilon', o, Z)` -/
 
-/-- Left translation by `diag (s ^ o)` of the lower unipotent matrix `1 + lowerMask ε' o Z` is
-right translation of the lower unipotent matrix `1 + N s` with
-`N s i j = s ^ (o i - o j) * lowerMask ε' o Z i j`, polynomial in `s`: the entries of
-`lowerMask ε' o Z` vanish unless `o j < o i`, so the exponent is a natural number. -/
+/-- Left translation by $`\operatorname{diag}(s^o)` of the lower unipotent matrix
+{lean}`1 + lowerMask ε' o Z` is right translation of the lower unipotent matrix $`1 + N(s)` with
+$`N(s, i, j) = s^{o(i) - o(j)} \cdot \operatorname{lowerMask}(\varepsilon', o, Z, i, j)`, polynomial
+in {lean}`s`: the entries of {lean}`lowerMask ε' o Z` vanish unless $`o(j) < o(i)`, so the exponent
+is a natural number. -/
 theorem diagonal_mul_one_add_lowerMask (ε' : n → ℤˣ) (o : n → ℤ) {s : ℂ} (hs : s ≠ 0)
     (Z : Matrix n n ℂ) :
     diagonal (fun i ↦ s ^ o i) * (1 + lowerMask ε' o Z) =
@@ -288,8 +317,8 @@ theorem diagonal_mul_one_add_lowerMask (ε' : n → ℤˣ) (o : n → ℤ) {s : 
     ring
   · obtain rfl | h_ne := eq_or_ne i j <;> simp [*]
 
-/-- For `w` `K`-dominant for `ε'` and `o`, the lower unipotent factor `1 + lowerMask ε' o Z` on
-the left does not change the product of minors `m_w`. -/
+/-- For {lean}`w` $`K`-dominant for {lean}`ε'` and {lean}`o`, the lower unipotent factor
+{lean}`1 + lowerMask ε' o Z` on the left does not change the product of minors $`m_w`. -/
 theorem principalMinorProd_one_add_lowerMask_mul {ε' : n → ℤˣ} {o : n → ℤ} {w : n → ℤ}
     (hw : IsKDominant ε' o w) (Z x : Matrix n n ℂ) :
     ((1 + lowerMask ε' o Z) * x).principalMinorProd w = x.principalMinorProd w := by
@@ -315,12 +344,14 @@ theorem principalMinorProd_one_add_lowerMask_mul {ε' : n → ℤˣ} {o : n → 
     Matrix.diagChar_def]
   simp
 
-/-! ### Local circle factorizations -/
+/-! # Local circle factorizations -/
 
-/-- A **circle factorization** of a matrix `x` for signs `ε'`, order `o`, and weight `w`: an entire
-matrix curve `A : ℂ → Matrix n n ℂ` with `A 0 = 1` and an `ε'`-block-diagonal `o`-triangular unit
-`b` such that `x.principalMinorProd w = Matrix.diagChar w b` and
-`diag (s ^ o) * x = A s * (diag (s ^ o) * b)` for every `s : Circle`. -/
+/-- A *circle factorization* of a matrix {lean}`x` for signs {lean}`ε'`, order {lean}`o`, and weight
+{lean}`w`: an entire matrix curve {lean}`A : ℂ → Matrix n n ℂ` with {lean}`A 0 = 1` and an
+{lean}`ε'`-block-diagonal {lean}`o`-triangular unit {lean}`b` such that
+{lean}`x.principalMinorProd w = Matrix.diagChar w b` and
+$`\operatorname{diag}(s^o) \cdot x = A(s) \cdot (\operatorname{diag}(s^o) \cdot b)` for every
+$`s` in {name}`Circle`. -/
 structure IsCircleFactorization (ε' : n → ℤˣ) (o : n → ℤ) (w : n → ℤ) (x : Matrix n n ℂ)
     (A : ℂ → Matrix n n ℂ) (b : GL n ℂ) : Prop where
   mem_blockDiagonalSubalgebra : (b : Matrix n n ℂ) ∈ TauCeti.Fock.blockDiagonalSubalgebra ε'
@@ -332,8 +363,9 @@ structure IsCircleFactorization (ε' : n → ℤˣ) (o : n → ℤ) (w : n → �
     Matrix.diagonal (fun i : n ↦ (s : ℂ) ^ o i) * x =
       A s * (Matrix.diagonal (fun i : n ↦ (s : ℂ) ^ o i) * (b : Matrix n n ℂ))
 
-/-- Every `ε'`-block-diagonal matrix `x` near `1` admits a lower-unipotent times block-triangular
-factorization `x = (1 + lowerMask ε' o Z) * b` with `Z` in any neighbourhood of `0`. -/
+/-- Every {lean}`ε'`-block-diagonal matrix $`x` near $`1` admits a lower-unipotent times
+block-triangular factorization $`x = (1 + \operatorname{lowerMask}(\varepsilon', o, Z)) \cdot b`
+with $`Z` in any neighbourhood of $`0`. -/
 private theorem eventually_exists_lowerMask_mul_blockTriangularGroup (ε' : n → ℤˣ) (o : n → ℤ)
     {P : Set (Matrix n n ℂ)} (hP : P ∈ 𝓝 0) :
     ∀ᶠ x : Matrix n n ℂ in 𝓝 1, x ∈ TauCeti.Fock.blockDiagonalSubalgebra ε' →
@@ -361,9 +393,10 @@ private theorem eventually_exists_lowerMask_mul_blockTriangularGroup (ε' : n �
   obtain ⟨b, -, hb_tri, -, hb_mem, hx_eq⟩ := hx hx_mem
   exact ⟨ψ x, hZx, b, hb_tri, hb_mem, hx_eq⟩
 
-/-- **Existence of local circle factorizations.** For an injective order `o`, a `K`-dominant weight
-`w` for `ε'` and `o`, and a neighbourhood `P` of `1`, every `ε'`-block-diagonal matrix `x` near `1`
-admits a circle factorization `(A, b)` whose curve `A` maps the closed unit disc into `P`. -/
+/-- *Existence of local circle factorizations.* For an injective order {lean}`o`, a $`K`-dominant
+weight {lean}`w` for {lean}`ε'` and {lean}`o`, and a neighbourhood {lean}`P` of $`1`, every
+{lean}`ε'`-block-diagonal matrix $`x` near $`1` admits a circle factorization $`(A, b)` whose curve
+$`A` maps the closed unit disc into {lean}`P`. -/
 theorem eventually_exists_isCircleFactorization {ε' : n → ℤˣ} {o : n → ℤ} {w : n → ℤ}
     (ho : Function.Injective o) (hw : TauCeti.IsKDominant ε' o w)
     {P : Set (Matrix n n ℂ)} (hP : P ∈ 𝓝 1) :

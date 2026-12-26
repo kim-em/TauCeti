@@ -13,6 +13,9 @@ public import TauCeti.LinearAlgebra.LinearEquiv.Basic
 public import TauCeti.RepresentationTheory.Invariants
 public import TauCeti.RingTheory.PicardGroup.Contraction
 import TauCeti.LinearAlgebra.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariants of the dual representation
@@ -20,68 +23,77 @@ import TauCeti.LinearAlgebra.Projection
 The inverse automorphism of the dual representation is the transpose of the original
 representation's automorphism.
 
-The dual `ρ.dual` of a representation acts on functionals by `ψ ↦ ψ ∘ ρ g⁻¹`, so a functional
-invariant for it is exactly one that the action of `G` on the space leaves unchanged:
-`ψ (ρ g u) = ψ u`.  That characterization of membership in `ρ.dual.invariants` is all a
+The dual {name}`Representation.dual` of a representation ρ acts on functionals by
+$`\psi \mapsto \psi \circ \rho g^{-1}`, so a functional invariant for it is exactly one that the
+action of $`G` on the space leaves unchanged: $`\psi(\rho(g)(u)) = \psi(u)`. That characterization
+of membership in {name}`Representation.invariants` of {name}`Representation.dual` of ρ is all a
 construction out of an invariant functional, or of one, ever needs.
 
 The invariant functionals are exactly the functionals killing the coinvariant kernel, so over a
-field and in finite dimensions they are the `k`-dual of the coinvariants `V ⧸ ⟨ρ g v - v⟩`;
-in particular there are as many of them as the dimension of the coinvariants, for every group.
+field and in finite dimensions they are the $`k`-dual of the coinvariants
+$`V / \langle\rho g v - v\rangle`; in particular there are as many of them as the dimension of the
+coinvariants, for every group.
 
-Counting those invariants against `ρ.invariants` needs only an invertible `|G|`. An invariant
-functional factors through the averaging projection onto `ρ.invariants`, and every functional on
-`ρ.invariants` extends through it, so the invariant functionals are the `k`-dual of
-`ρ.invariants`: the dual has as many invariants as the representation itself.
+Counting those invariants against {name}`Representation.invariants` of ρ needs only an invertible
+$`|G|`. An invariant functional factors through the averaging projection onto
+{name}`Representation.invariants` of ρ, and every functional on {name}`Representation.invariants` of
+ρ extends through it, so the invariant functionals are the $`k`-dual of
+{name}`Representation.invariants` of ρ: the dual has as many invariants as the representation
+itself.
 
-For a one-dimensional representation the dual is the inverse character: `Dual V ⊗ V` is the trivial
-line.
+For a one-dimensional representation the dual is the inverse character:
+$`\operatorname{Dual} V \otimes V` is the trivial line.
 
-If `g` fixes pointwise the hyperplane `ker ℓ` cut out by a linear form `ℓ`, then `ρ.dual g` moves
-every linear form by a multiple of `ℓ`, and conversely. This is the divisibility behind the
-divided-difference operator of a pseudoreflection.
+If $`g` fixes pointwise the hyperplane $`\ker \mathcal{l}` cut out by a linear form $`\mathcal{l}`,
+then {name}`Representation.dual` of ρ applied to g moves every linear form by a multiple of
+$`\mathcal{l}`, and conversely. This is the divisibility behind the divided-difference operator of a
+pseudoreflection.
 
-Applied to `Dual X ⊗ Y`, whose invariants are the intertwiners `X → Y` and whose dual is
-`Dual Y ⊗ X`, this counts intertwiners in both directions alike. The invariant bilinear forms of `ρ`
-are the intertwiners into `ρ.dual`, so counting them is counting invariants of a dual.
+Applied to $`\operatorname{Dual} X \otimes Y`, whose invariants are the intertwiners $`X \to Y` and
+whose dual is $`\operatorname{Dual} Y \otimes X`, this counts intertwiners in both directions alike.
+The invariant bilinear forms of $`\rho` are the intertwiners into {name}`Representation.dual` of ρ,
+so counting them is counting invariants of a dual.
 
 For finite projective modules, duality also distributes over the internal tensor product:
 the tensor product of the duals is the dual of the tensor product, through
-`TensorProduct.dualDistribEquiv`.
+{name}`TensorProduct.dualDistribEquiv`.
 
 ## Main results
 
-* `TauCeti.Representation.mem_invariants_dual_iff`: a functional is invariant for `ρ.dual` exactly
-  when the action of `G` leaves it unchanged, with
-  `TauCeti.Representation.apply_of_mem_invariants_dual` the elimination direction.
-* `Representation.dualAnnihilator_coinvariantsKer`,
-  `Representation.finrank_coinvariants_eq_finrank_invariants_dual`: the invariant
-  functionals are the annihilator of the coinvariant kernel, so **the coinvariants have as many
-  dimensions as the dual has invariants**, for any group.
-* `TauCeti.Representation.finrank_invariants_dual`: **the dual of a representation has as many
-  invariants as the representation** whenever `|G|` is invertible in `k`.
-* `Representation.dualInvariantsEquivOfProjection`: a projection onto the fixed space identifies
-  invariant functionals with its dual when precomposition by the action preserves the projection
-  and precomposition by the projection preserves every invariant functional.
-* `Representation.sub_dual_apply_mem_span_singleton`: if `g` fixes the hyperplane `ker ℓ`
-  pointwise, then `ρ.dual g` moves every linear form by a multiple of `ℓ`; by
-  `Representation.forall_sub_dual_apply_mem_span_singleton_iff`, this characterizes the elements
-  fixing `ker ℓ` pointwise.
-* `Representation.dual_comp`: restricting along a group homomorphism commutes with taking duals.
-* `Representation.dual_apply_eq_one_iff`: over a field, `g` acts trivially on the dual exactly
-  when it acts trivially on the space, so `Representation.dual_injective_iff`: the dual is
-  faithful exactly when the representation is.
-* `Representation.dualTprodEquivDualDualTprod`: `Dual W ⊗ V` is the dual of `Dual V ⊗ W` as
-  representations.
-* `Representation.tprodDual`: for finite projective modules, the internal tensor product of
+* {forward}`TauCeti.Representation.mem_invariants_dual_iff`: a functional is invariant for
+  {name}`Representation.dual` of ρ exactly when the action of $`G` leaves it unchanged, with
+  {forward}`TauCeti.Representation.apply_of_mem_invariants_dual` the elimination direction.
+* {forward}`Representation.dualAnnihilator_coinvariantsKer`,
+  {forward}`Representation.finrank_coinvariants_eq_finrank_invariants_dual`: the invariant
+  functionals are the annihilator of the coinvariant kernel, so *the coinvariants have as many
+  dimensions as the dual has invariants*, for any group.
+* {forward}`TauCeti.Representation.finrank_invariants_dual`: *the dual of a representation has as
+  many invariants as the representation* whenever $`|G|` is invertible in $`k`.
+* {forward}`Representation.dualInvariantsEquivOfProjection`: a projection onto the fixed space
+  identifies invariant functionals with its dual when precomposition by the action preserves the
+  projection and precomposition by the projection preserves every invariant functional.
+* {forward}`Representation.sub_dual_apply_mem_span_singleton`: if $`g` fixes the hyperplane
+  $`\ker \mathcal{l}` pointwise, then {name}`Representation.dual` of ρ applied to g moves every
+  linear form by a multiple of $`\mathcal{l}`; by
+  {forward}`Representation.forall_sub_dual_apply_mem_span_singleton_iff`, this characterizes the
+  elements fixing $`\ker \mathcal{l}` pointwise.
+* {forward}`Representation.dual_comp`: restricting along a group homomorphism commutes with taking
+  duals.
+* {forward}`Representation.dual_apply_eq_one_iff`: over a field, $`g` acts trivially on the dual
+  exactly when it acts trivially on the space, so {forward}`Representation.dual_injective_iff`: the
+  dual is faithful exactly when the representation is.
+* {forward}`Representation.dualTprodEquivDualDualTprod`: $`\operatorname{Dual} W \otimes V` is the
+  dual of $`\operatorname{Dual} V \otimes W` as representations.
+* {forward}`Representation.tprodDual`: for finite projective modules, the internal tensor product of
   the duals is the dual of the internal tensor product, with
-  `Representation.tprodDual_tmul_apply_tmul` its evaluation on pure tensors.
-* `Representation.dualTprodEquivTrivial`: for an invertible module `V`, such as a line, the
-  contraction `Dual V ⊗ V → k` is an equivalence onto the trivial representation.
-* `FDRep.finrank_invariants_dual_tprod`: the intertwiners `X → Y` are as many as the invariants
-  of `Dual X ⊗ Y`.
-* `FDRep.finrank_hom_comm`: when `|G|` is invertible in `k`, there are as many
-  intertwiners `X → Y` as `Y → X`.
+  {forward}`Representation.tprodDual_tmul_apply_tmul` its evaluation on pure tensors.
+* {forward}`Representation.dualTprodEquivTrivial`: for an invertible module $`V`, such as a line,
+  the contraction $`\operatorname{Dual} V \otimes V \to k` is an equivalence onto the trivial
+  representation.
+* {forward}`FDRep.finrank_invariants_dual_tprod`: the intertwiners $`X \to Y` are as many as the
+  invariants of $`\operatorname{Dual} X \otimes Y`.
+* {forward}`FDRep.finrank_hom_comm`: when $`|G|` is invertible in $`k`, there are as many
+  intertwiners $`X \to Y` as $`Y \to X`.
 -/
 
 public section
@@ -102,7 +114,8 @@ theorem generalLinearEquiv_dual_asGroupHom_symm
     asGroupHom_apply, dual_apply, inv_inv, Module.Dual.transpose_apply,
     LinearEquiv.dualMap_apply, LinearMap.comp_apply]
 
-/-- The dual of a representation restricted along `f` is the restriction of the dual along `f`. -/
+/-- The dual of a representation restricted along {lean}`f` is the restriction of the dual along
+{lean}`f`. -/
 @[simp]
 theorem dual_comp {R G H V : Type*} [CommSemiring R] [Group G] [Group H] [AddCommMonoid V]
     [Module R V] (ρ : Representation R G V) (f : H →* G) :
@@ -119,7 +132,7 @@ theorem ker_le_ker_dual {R G V : Type*} [CommSemiring R] [Group G] [AddCommMonoi
   ext ℓ x
   simp [dual_apply, hinv, Module.End.one_eq_id, Module.Dual.transpose_apply]
 
-/-- The dual action sends a linear form `f` to `f ∘ ρ g⁻¹`. -/
+/-- The dual action sends a linear form {lean}`f` to {lean}`f ∘ ρ g⁻¹`. -/
 theorem dual_apply_apply {R G V : Type*} [CommSemiring R] [Group G] [AddCommMonoid V]
     [Module R V] (ρ : Representation R G V) (g : G) (f : Module.Dual R V) (v : V) :
     ρ.dual g f v = f (ρ g⁻¹ v) :=
@@ -130,8 +143,9 @@ section Field
 variable {K G V : Type*} [Field K] [Group G] [AddCommGroup V] [Module K V]
 variable (ρ : Representation K G V) {g : G} {ℓ : Module.Dual K V}
 
-/-- If `g` fixes pointwise the hyperplane `ker ℓ`, then under the contragredient action `g` moves
-every linear form `φ` by a multiple of `ℓ`: the form `φ - g • φ` vanishes on `ker ℓ`. -/
+/-- If {lean}`g` fixes pointwise the hyperplane $`\ker \mathcal{l}`, then under the contragredient
+action {lean}`g` moves every linear form {lean}`φ` by a multiple of {lean}`ℓ`: the form
+$`\varphi - g \cdot \varphi` vanishes on $`\ker \mathcal{l}`. -/
 theorem sub_dual_apply_mem_span_singleton (hℓ : LinearMap.ker ℓ ≤ LinearMap.ker (ρ g - 1))
     (φ : Module.Dual K V) : φ - ρ.dual g φ ∈ K ∙ ℓ := by
   rw [← LinearMap.range_dualMap_dual_eq_span_singleton,
@@ -143,8 +157,8 @@ theorem sub_dual_apply_mem_span_singleton (hℓ : LinearMap.ker ℓ ≤ LinearMa
   simp [Module.Dual.transpose_apply, hginv]
 
 variable {ρ} in
-/-- Under the contragredient action, `g` moves every linear form by a multiple of `ℓ` exactly
-when `g` fixes pointwise the hyperplane `ker ℓ`. -/
+/-- Under the contragredient action, {lean}`g` moves every linear form by a multiple of {lean}`ℓ`
+exactly when {lean}`g` fixes pointwise the hyperplane $`\ker \mathcal{l}`. -/
 theorem forall_sub_dual_apply_mem_span_singleton_iff :
     (∀ φ : Module.Dual K V, φ - ρ.dual g φ ∈ K ∙ ℓ) ↔
       LinearMap.ker ℓ ≤ LinearMap.ker (ρ g - 1) := by
@@ -162,9 +176,9 @@ theorem forall_sub_dual_apply_mem_span_singleton_iff :
   exact (ρ.inv_apply_eq_iff.1 hginv).symm
 
 variable {ρ} in
-/-- Over a field, `g` acts trivially on the dual exactly when it acts trivially on `V`, since
-linear forms separate the points of `V`. This is the case `ℓ = 0` of
-`Representation.forall_sub_dual_apply_mem_span_singleton_iff`. -/
+/-- Over a field, {lean}`g` acts trivially on the dual exactly when it acts trivially on {lean}`V`,
+since linear forms separate the points of {lean}`V`. This is the case $`\mathcal{l} = 0` of
+{name}`Representation.forall_sub_dual_apply_mem_span_singleton_iff`. -/
 theorem dual_apply_eq_one_iff : ρ.dual g = 1 ↔ ρ g = 1 := by
   have h := forall_sub_dual_apply_mem_span_singleton_iff (ρ := ρ) (g := g) (ℓ := 0)
   rw [LinearMap.ker_zero, top_le_iff, LinearMap.ker_eq_top, sub_eq_zero] at h
@@ -198,8 +212,8 @@ section Group
 
 variable {k G V : Type*} [CommRing k] [Group G] [AddCommMonoid V] [Module k V]
 
-/-- **A functional is invariant for the dual of a representation exactly when the action of `G`
-leaves it unchanged.** -/
+/-- *A functional is invariant for the dual of a representation exactly when the action of {lean}`G`
+leaves it unchanged.* -/
 theorem mem_invariants_dual_iff {ρ : Representation k G V} {ψ : Module.Dual k V} :
     ψ ∈ ρ.dual.invariants ↔ ∀ (g : G) (u : V), ψ (ρ g u) = ψ u := by
   constructor
@@ -223,7 +237,7 @@ section Averaging
 
 variable {k G V : Type*} [CommRing k] [Group G] [AddCommGroup V] [Module k V]
 
-/-- **An invariant functional factors through the averaging projection**: averaging `u` over the
+/-- *An invariant functional factors through the averaging projection*: averaging {lean}`u` over the
 group does not change its value under a functional the action leaves unchanged. -/
 theorem apply_averageMap_of_mem_invariants_dual [Fintype G] [Invertible (Fintype.card G : k)]
     {ρ : Representation k G V} {ψ : Module.Dual k V} (hψ : ψ ∈ ρ.dual.invariants) (u : V) :
@@ -242,7 +256,7 @@ variable {k G V : Type*} [CommRing k] [Group G] [AddCommGroup V] [Module k V]
 
 include hact hdual in
 /-- The invariant functionals are those that precomposition with the projection fixes. Every
-invariant functional is fixed by `hdual`. A fixed functional is invariant by `hact`. -/
+invariant functional is fixed by {lean}`hdual`. A fixed functional is invariant by {lean}`hact`. -/
 private theorem _root_.Representation.invariants_dual_eq_fixedSubmodule :
     ρ.dual.invariants = (LinearMap.lcomp k k p).fixedSubmodule := by
   ext ψ
@@ -282,11 +296,12 @@ section Finite
 variable {k G V : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V]
 variable [Invertible (Nat.card G : k)]
 
-/-- **The dual of a representation has as many invariants as the representation**, whenever `|G|`
-is invertible in `k`. Restricting functionals to the invariants identifies the invariant functionals
-with the `k`-dual of `ρ.invariants`: an invariant functional factors through the averaging
-projection onto `ρ.invariants` (`apply_averageMap_of_mem_invariants_dual`), and every functional
-on `ρ.invariants` extends through that projection to an invariant one. -/
+/-- *The dual of a representation has as many invariants as the representation*, whenever $`|G|` is
+invertible in {lean}`k`. Restricting functionals to the invariants identifies the invariant
+functionals with the {lean}`k`-dual of {lean}`ρ.invariants`: an invariant functional factors through
+the averaging projection onto {lean}`ρ.invariants`
+({name}`apply_averageMap_of_mem_invariants_dual`), and every functional on {lean}`ρ.invariants`
+extends through that projection to an invariant one. -/
 theorem finrank_invariants_dual (ρ : Representation k G V) :
     finrank k ρ.dual.invariants = finrank k ρ.invariants := by
   have hne : (Nat.card G : k) ≠ 0 := (isUnit_of_invertible _).ne_zero
@@ -315,8 +330,8 @@ section CommRing
 
 variable {k G V : Type*} [CommRing k] [Group G] [AddCommGroup V] [Module k V]
 
-/-- **The invariant functionals are the annihilator of the coinvariant kernel**: a functional is
-invariant for `ρ.dual` exactly when it kills every `ρ g v - v`. -/
+/-- *The invariant functionals are the annihilator of the coinvariant kernel*: a functional is
+invariant for {lean}`ρ.dual` exactly when it kills every $`\rho g v - v`. -/
 theorem dualAnnihilator_coinvariantsKer (ρ : Representation k G V) :
     (Coinvariants.ker ρ).dualAnnihilator = ρ.dual.invariants := by
   ext ψ
@@ -339,9 +354,9 @@ end CommRing
 
 variable {k G V : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V]
 
-/-- **The coinvariants are dual to the invariant functionals.** In finite dimensions over a field,
-the coinvariants `V ⧸ ⟨ρ g v - v⟩` have the dimension of the space of invariants of the dual
-representation, for any group `G`. -/
+/-- *The coinvariants are dual to the invariant functionals.* In finite dimensions over a field, the
+coinvariants $`V / \langle\rho g v - v\rangle` have the dimension of the space of invariants of the
+dual representation, for any group {lean}`G`. -/
 theorem finrank_coinvariants_eq_finrank_invariants_dual [FiniteDimensional k V]
     (ρ : Representation k G V) :
     finrank k ρ.Coinvariants = finrank k ρ.dual.invariants := by
@@ -358,9 +373,10 @@ namespace Representation
 variable {k G V W : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V] [AddCommGroup W]
   [Module k W] [FiniteDimensional k V] [FiniteDimensional k W]
 
-/-- **`Dual W ⊗ V` is the dual of `Dual V ⊗ W`** as representations,
-`η ⊗ v ↦ (ξ ⊗ w ↦ ξ v · η w)`: the duality of tensor products `TensorProduct.dualDistribEquiv`
-after the double-dual identification `Module.evalEquiv`. -/
+/-- *$`\operatorname{Dual} W \otimes V` is the dual of $`\operatorname{Dual} V \otimes W`* as
+representations, $`\eta \otimes v \mapsto (\xi \otimes w \mapsto \xi v \cdot \eta w)`: the duality
+of tensor products {name}`TensorProduct.dualDistribEquiv` after the double-dual identification
+{name}`Module.evalEquiv`. -/
 noncomputable def dualTprodEquivDualDualTprod (ρ : Representation k G V)
     (σ : Representation k G W) :
     (tprod (dual σ) ρ).Equiv (dual (tprod (dual ρ) σ)) :=
@@ -370,8 +386,8 @@ noncomputable def dualTprodEquivDualDualTprod (ρ : Representation k G V)
     refine _root_.TensorProduct.ext' fun η v => _root_.TensorProduct.ext' fun ξ w => ?_
     simp [dual_apply, Module.Dual.transpose_apply, _root_.TensorProduct.dualDistribEquiv, mul_comm]
 
-/-- The equivalence `dualTprodEquivDualDualTprod` sends a pure tensor to the functional obtained
-by evaluating the two dual factors. -/
+/-- The equivalence {name}`dualTprodEquivDualDualTprod` sends a pure tensor to the functional
+obtained by evaluating the two dual factors. -/
 @[simp]
 theorem dualTprodEquivDualDualTprod_tmul_apply (ρ : Representation k G V)
     (σ : Representation k G W) (η : Module.Dual k W) (v : V) (ξ : Module.Dual k V) (w : W) :
@@ -390,13 +406,13 @@ variable {k G V W : Type*} [CommSemiring k] [Group G]
   [AddCommMonoid V] [Module k V] [AddCommMonoid W] [Module k W]
   [Module.Finite k V] [Module.Projective k V] [Module.Finite k W] [Module.Projective k W]
 
-/-- **Duals of internal tensor products.** For finite projective modules, the internal tensor
-product of the duals is the dual of the internal tensor product, through
-`TensorProduct.dualDistribEquiv`, which sends `f ⊗ g` to the linear form
-`v ⊗ w ↦ f v * g w`. This is the diagonal restriction of
-`Representation.externalTensorDual`: the internal tensor product is the external one
-restricted along the diagonal `G → G × G` (`Representation.externalTensor_comp_diag`), so the
-equivariance is the one `Representation.externalTensorDual` already carries. -/
+/-- *Duals of internal tensor products.* For finite projective modules, the internal tensor product
+of the duals is the dual of the internal tensor product, through
+{name}`TensorProduct.dualDistribEquiv`, which sends $`f \otimes g` to the linear form
+$`v \otimes w \mapsto f(v) \cdot g(w)`. This is the diagonal restriction of
+{name}`Representation.externalTensorDual`: the internal tensor product is the external one
+restricted along the diagonal $`G \to G \times G` ({name}`Representation.externalTensor_comp_diag`),
+so the equivariance is the one {name}`Representation.externalTensorDual` already carries. -/
 noncomputable def tprodDual (ρ : Representation k G V) (σ : Representation k G W) :
     Equiv (ρ.dual.tprod σ.dual) (ρ.tprod σ).dual :=
   .mk ((ρ.externalTensorDual σ).res ((MonoidHom.id G).prod (MonoidHom.id G))).toLinearEquiv
@@ -433,10 +449,10 @@ namespace Representation
 variable {k G V : Type*} [CommSemiring k] [Group G] [AddCommMonoid V] [Module k V]
   [Module.Invertible k V]
 
-/-- **The dual of a line tensored with the line is trivial.** For a representation on an
-invertible module, such as a line over a field (`Module.Invertible.of_finrank_eq_one`), the
-contraction `Dual V ⊗ V ≃ k`, `f ⊗ v ↦ f v` (`Module.Invertible.linearEquiv`), is an equivalence
-onto the trivial representation. -/
+/-- *The dual of a line tensored with the line is trivial.* For a representation on an invertible
+module, such as a line over a field ({name}`Module.Invertible.of_finrank_eq_one`), the contraction
+$`\operatorname{Dual} V \otimes V \simeq k`, $`f \otimes v \mapsto f v`
+({name}`Module.Invertible.linearEquiv`), is an equivalence onto the trivial representation. -/
 noncomputable def dualTprodEquivTrivial (ρ : Representation k G V) :
     (tprod (dual ρ) ρ).Equiv (trivial k G k) :=
   .mk (Module.Invertible.linearEquiv k V) fun g ↦
@@ -461,21 +477,23 @@ universe u
 
 variable {k G : Type u} [Field k] [Group G]
 
-/-- **The intertwiners `X → Y` are as many as the invariants of `Dual X ⊗ Y`**: Mathlib's
-contraction `Representation.Equiv.dualTensorHom` identifies `Dual X ⊗ Y` with `Hom_k(X, Y)` as
-representations, whose invariants are the intertwiners
-(`Representation.linHom.invariantsEquivFDRepHom`). -/
+/-- *The intertwiners $`X \to Y` are as many as the invariants of
+$`\operatorname{Dual} X \otimes Y`*: Mathlib's contraction
+{name}`Representation.Equiv.dualTensorHom` identifies $`\operatorname{Dual} X \otimes Y` with
+$`\operatorname{Hom}_k(X, Y)` as representations, whose invariants are the intertwiners
+({name}`Representation.linHom.invariantsEquivFDRepHom`). -/
 theorem finrank_invariants_dual_tprod (X Y : FDRep k G) :
     finrank k (Representation.invariants (V := TensorProduct k (Module.Dual k X) Y)
       (Representation.tprod (Representation.dual X.ρ) Y.ρ)) = finrank k (X ⟶ Y) :=
   ((Representation.Equiv.dualTensorHom X.ρ Y.ρ).invariantsLinearEquiv.trans
     (Representation.linHom.invariantsEquivFDRepHom X Y)).finrank_eq
 
-/-- **There are as many intertwiners `X → Y` as `Y → X`** when `|G|` is invertible in `k`. The
-intertwiners `X → Y` are the invariants of `Dual X ⊗ Y`, and those `Y → X` the invariants of its
-dual `Dual Y ⊗ X` (`Representation.dualTprodEquivDualDualTprod`), which are as many
-(`TauCeti.Representation.finrank_invariants_dual`). Over a semisimple group algebra this is the
-symmetry of the multiplicity pairing of `X` and `Y`. -/
+/-- *There are as many intertwiners $`X \to Y` as $`Y \to X`* when $`|G|` is invertible in
+{lean}`k`. The intertwiners $`X \to Y` are the invariants of $`\operatorname{Dual} X \otimes Y`, and
+those $`Y \to X` the invariants of its dual $`\operatorname{Dual} Y \otimes X`
+({name}`Representation.dualTprodEquivDualDualTprod`), which are as many
+({name}`TauCeti.Representation.finrank_invariants_dual`). Over a semisimple group algebra this is
+the symmetry of the multiplicity pairing of {lean}`X` and {lean}`Y`. -/
 theorem finrank_hom_comm [Invertible (Nat.card G : k)] (X Y : FDRep k G) :
     finrank k (X ⟶ Y) = finrank k (Y ⟶ X) := by
   rw [← finrank_invariants_dual_tprod X Y, ← finrank_invariants_dual_tprod Y X,

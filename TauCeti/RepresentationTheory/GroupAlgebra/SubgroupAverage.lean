@@ -9,13 +9,15 @@ public import TauCeti.Algebra.MonoidAlgebra.SubgroupCharSum.Projection
 public import TauCeti.RepresentationTheory.Stabilizer
 import TauCeti.GroupTheory.Index.Basic
 
+set_option doc.verso true
+
 /-!
 # Splitting the invariants of nested finite subgroups
 
-Let `H ≤ K` be finite subgroups and suppose the order of `K` is a unit in the coefficient
-ring. The difference of their averages projects onto the vectors fixed by `H` whose
-`K`-average vanishes. They form a complement to the `K`-invariants inside the
-`H`-invariants. This image is also the kernel of the integral operator obtained by
+Let $`H \le K` be finite subgroups and suppose the order of $`K` is a unit in the coefficient
+ring. The difference of their averages projects onto the vectors fixed by $`H` whose
+$`K`-average vanishes. They form a complement to the $`K`-invariants inside the
+$`H`-invariants. This image is also the kernel of the integral operator obtained by
 clearing the denominators of the complementary projection.
 
 For the affine group and its point stabilizer this identifies the two descriptions of
@@ -50,7 +52,7 @@ theorem isProj_groupAlgebraSubgroupAverage (hH : IsUnit (Nat.card H : R)) :
   rw [ρ.asAlgebraHom_groupAlgebraSubgroupAverage H]
   exact isProj_averageMap _
 
-/-- Subtracting the larger average from the smaller projects onto the `H`-invariants
+/-- Subtracting the larger average from the smaller projects onto the {lean}`H`-invariants
 annihilated by the larger average. Only the smaller order must be a unit here. -/
 theorem isProj_groupAlgebraSubgroupAverage_sub (h : H ≤ K) (hH : IsUnit (Nat.card H : R)) :
     LinearMap.IsProj (invariants (ρ.comp H.subtype) ⊓
@@ -71,7 +73,7 @@ theorem isProj_groupAlgebraSubgroupAverage_sub (h : H ≤ K) (hH : IsUnit (Nat.c
   · intro v hv
     rw [he, map_sub, LinearMap.sub_apply, p.map_id _ hv.1, LinearMap.mem_ker.mp hv.2, sub_zero]
 
-/-- The range of the difference meets the `K`-invariants trivially when the order of `K`
+/-- The range of the difference meets the {lean}`K`-invariants trivially when the order of {lean}`K`
 is a unit. -/
 theorem disjoint_invariants_range_groupAlgebraSubgroupAverage_sub
     (h : H ≤ K) (hK : IsUnit (Nat.card K : R)) :
@@ -81,8 +83,8 @@ theorem disjoint_invariants_range_groupAlgebraSubgroupAverage_sub
   rw [(ρ.isProj_groupAlgebraSubgroupAverage_sub h (isUnit_natCard_of_le h hK)).range]
   exact (ρ.isProj_groupAlgebraSubgroupAverage hK).isCompl.disjoint.mono_right inf_le_right
 
-/-- The `K`-invariants and the range of the difference span the `H`-invariants. Only the
-order of `H` must be a unit. If the order of `K` is a nonunit, its average vanishes. -/
+/-- The {lean}`K`-invariants and the range of the difference span the {lean}`H`-invariants. Only the
+order of {lean}`H` must be a unit. If the order of {lean}`K` is a nonunit, its average vanishes. -/
 theorem invariants_sup_range_groupAlgebraSubgroupAverage_sub
     (h : H ≤ K) (hH : IsUnit (Nat.card H : R)) :
     invariants (ρ.comp K.subtype) ⊔ LinearMap.range

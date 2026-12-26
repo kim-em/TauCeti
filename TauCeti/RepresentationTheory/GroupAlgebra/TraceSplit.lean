@@ -8,50 +8,56 @@ module
 public import Mathlib.RepresentationTheory.Maschke
 public import Mathlib.RingTheory.Unramified.Finite
 public import TauCeti.RepresentationTheory.GroupAlgebra.RelativeTrace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting through a trace from the trivial subgroup
 
-Let `G` be a finite group and `V` a `k[G]`-module. If `φ : V → V` is a `k`-linear map whose sum
-of conjugates `∑_g g⁻¹ φ(g ·)` is the identity of `V` (Higman's criterion for `H = 1`), then
-every `k`-linear one-sided inverse `ψ` of a `k[G]`-linear map out of or onto `V` can be averaged
-into a `k[G]`-linear one, by `ψ ↦ ∑_g g⁻¹ φ ψ(g ·)` or `ψ ↦ ∑_g g⁻¹ ψ φ(g ·)` as in Maschke's
-theorem, with `φ` in place of `1 / |G|`. So if `V` is projective over `k` then it is projective
-over `k[G]`. Conversely, the identity of a projective `k[G]`-module is such a sum of conjugates,
-as it is on a free module through the projection to the coefficients at `1 ∈ G`. If `k` is a
-formally unramified `F`-algebra of essentially finite type, an `F`-linear `φ` with this property
-gives a `k`-linear one, `Algebra.FormallyUnramified.extendScalars k φ`.
+Let $`G` be a finite group and $`V` a $`k[G]`-module. If $`\varphi : V \to V` is a $`k`-linear map
+whose sum of conjugates $`\sum_g g^{-1} \varphi(g \cdot)` is the identity of $`V` (Higman's
+criterion for $`H = 1`), then every $`k`-linear one-sided inverse $`\psi` of a $`k[G]`-linear map
+out of or onto $`V` can be averaged into a $`k[G]`-linear one, by
+$`\psi \mapsto \sum_g g^{-1} \varphi \psi(g \cdot)` or
+$`\psi \mapsto \sum_g g^{-1} \psi \varphi(g \cdot)` as in Maschke's theorem, with $`\varphi` in
+place of $`1 / |G|`. So if $`V` is projective over $`k` then it is projective over $`k[G]`.
+Conversely, the identity of a projective $`k[G]`-module is such a sum of conjugates, as it is on a
+free module through the projection to the coefficients at $`1 \in G`. If $`k` is a formally
+unramified $`F`-algebra of essentially finite type, an $`F`-linear $`\varphi` with this property
+gives a $`k`-linear one, {name}`Algebra.FormallyUnramified.extendScalars`
+applied to $`k` and $`\varphi`.
 
-The main source of such `φ` is multiplication by an element `a` of `k[G]` whose trace
-`∑_{g ∈ G} g a g⁻¹ = Tr_1^G(a)` from the trivial subgroup acts as the identity on `V`. That
-hypothesis passes to submodules, so over a field `k` every submodule of `V` has a complement and
-`V` is semisimple.
+The main source of such $`\varphi` is multiplication by an element $`a` of $`k[G]` whose trace
+$`\sum_{g \in G} g a g^{-1} = \operatorname{Tr}_1^G(a)` from the trivial subgroup acts as the
+identity on $`V`. That hypothesis passes to submodules, so over a field $`k` every submodule of $`V`
+has a complement and $`V` is semisimple.
 
 ## Main results
 
-* `LinearMap.sumOfConjugates_restrictScalars_comp`,
-  `LinearMap.sumOfConjugates_comp_restrictScalars`: the sum of conjugates commutes with
-  composition by `k[G]`-linear maps.
-* `TauCeti.exists_leftInverse_of_sumOfConjugates_eq_id`,
-  `TauCeti.exists_rightInverse_of_sumOfConjugates_eq_id`: averaging one-sided inverses through
-  a `k`-linear map whose sum of conjugates is the identity.
-* `TauCeti.moduleProjective_of_sumOfConjugates_eq_id`: such a module, projective over `k`, is
-  projective over `k[G]`.
-* `TauCeti.exists_sumOfConjugates_eq_id_of_moduleProjective`,
-  `TauCeti.moduleProjective_iff_exists_sumOfConjugates_eq_id`: the identity of a projective
-  `k[G]`-module is a sum of conjugates, so for a module projective over `k` this characterizes
-  projectivity over `k[G]` (Higman's criterion for `H = 1`).
-* `TauCeti.sumOfConjugates_mapRange_single_one_eq_id`: the case of a free module.
-* `TauCeti.sumOfConjugates_extendScalars_eq_id`: the sum-of-conjugates identity passes from
-  `F`-linear to `k`-linear maps along a formally unramified `F`-algebra `k`.
-* `TauCeti.sumOfConjugates_distribSMul_toLinearMap_apply`: the sum of conjugates of
-  multiplication by `a` is multiplication by `∑_g g a g⁻¹`.
-* `TauCeti.isSemisimpleModule_of_forall_sum_conjRepresentation_smul_eq_self`: over a field, a
-  module on which a trace `∑_g g a g⁻¹` from `1` acts as the identity is semisimple.
+* {forward}`LinearMap.sumOfConjugates_restrictScalars_comp`,
+  {forward}`LinearMap.sumOfConjugates_comp_restrictScalars`: the sum of conjugates commutes with
+  composition by $`k[G]`-linear maps.
+* {forward}`TauCeti.exists_leftInverse_of_sumOfConjugates_eq_id`,
+  {forward}`TauCeti.exists_rightInverse_of_sumOfConjugates_eq_id`: averaging one-sided inverses
+  through a $`k`-linear map whose sum of conjugates is the identity.
+* {forward}`TauCeti.moduleProjective_of_sumOfConjugates_eq_id`: such a module, projective over $`k`,
+  is projective over $`k[G]`.
+* {forward}`TauCeti.exists_sumOfConjugates_eq_id_of_moduleProjective`,
+  {forward}`TauCeti.moduleProjective_iff_exists_sumOfConjugates_eq_id`: the identity of a projective
+  $`k[G]`-module is a sum of conjugates, so for a module projective over $`k` this characterizes
+  projectivity over $`k[G]` (Higman's criterion for $`H = 1`).
+* {forward}`TauCeti.sumOfConjugates_mapRange_single_one_eq_id`: the case of a free module.
+* {forward}`TauCeti.sumOfConjugates_extendScalars_eq_id`: the sum-of-conjugates identity passes from
+  $`F`-linear to $`k`-linear maps along a formally unramified $`F`-algebra $`k`.
+* {forward}`TauCeti.sumOfConjugates_distribSMul_toLinearMap_apply`: the sum of conjugates of
+  multiplication by $`a` is multiplication by $`\sum_g g a g^{-1}`.
+* {forward}`TauCeti.isSemisimpleModule_of_forall_sum_conjRepresentation_smul_eq_self`: over a field,
+  a module on which a trace $`\sum_g g a g^{-1}` from $`1` acts as the identity is semisimple.
 
 ## References
 
-* P. Webb, *A Course in Finite Group Representation Theory*, Proposition 11.3.4, pp. 198–199.
+* P. Webb, _A Course in Finite Group Representation Theory_, Proposition 11.3.4, pp. 198–199.
 -/
 
 public section
@@ -64,13 +70,13 @@ variable {k G : Type*} [CommRing k] [Group G] [Fintype G]
   [Module (MonoidAlgebra k G) V] [IsScalarTower k (MonoidAlgebra k G) V] [AddCommGroup W]
   [Module k W] [Module (MonoidAlgebra k G) W] [IsScalarTower k (MonoidAlgebra k G) W]
 
-/-- Composing with a `k[G]`-linear map on the left commutes with taking the sum of conjugates. -/
+/-- Composing with a $`k[G]`-linear map on the left commutes with taking the sum of conjugates. -/
 @[simp]
 theorem sumOfConjugates_restrictScalars_comp (f : V →ₗ[MonoidAlgebra k G] U) (φ : W →ₗ[k] V) :
     (f.restrictScalars k ∘ₗ φ).sumOfConjugates G = f.restrictScalars k ∘ₗ φ.sumOfConjugates G :=
   LinearMap.ext fun w ↦ by simp [sumOfConjugates_apply, conjugate_apply, map_sum]
 
-/-- Composing with a `k[G]`-linear map on the right commutes with taking the sum of conjugates. -/
+/-- Composing with a $`k[G]`-linear map on the right commutes with taking the sum of conjugates. -/
 @[simp]
 theorem sumOfConjugates_comp_restrictScalars (φ : V →ₗ[k] U) (f : W →ₗ[MonoidAlgebra k G] V) :
     (φ ∘ₗ f.restrictScalars k).sumOfConjugates G = φ.sumOfConjugates G ∘ₗ f.restrictScalars k :=
@@ -90,9 +96,9 @@ variable {k G : Type*} [CommRing k] [Group G] [Fintype G]
   [Module (MonoidAlgebra k G) W] [IsScalarTower k (MonoidAlgebra k G) W]
   {φ : V →ₗ[k] V}
 
-/-- **Averaging a retraction.** If a `k`-linear `φ : V → V` has sum of conjugates
-`∑_g g⁻¹ φ(g ·)` equal to the identity, then a `k[G]`-linear map `i : V → W` with a `k`-linear
-left inverse has a `k[G]`-linear left inverse. -/
+/-- *Averaging a retraction.* If a {lean}`k`-linear $`\varphi : V \to V` has sum of conjugates
+$`\sum_g g^{-1} \varphi(g \cdot)` equal to the identity, then a $`k[G]`-linear map $`i : V \to W`
+with a {lean}`k`-linear left inverse has a $`k[G]`-linear left inverse. -/
 theorem exists_leftInverse_of_sumOfConjugates_eq_id (hφ : φ.sumOfConjugates G = LinearMap.id)
     (i : V →ₗ[MonoidAlgebra k G] W) (π : W →ₗ[k] V) (hπ : ∀ v, π (i v) = v) :
     ∃ r : W →ₗ[MonoidAlgebra k G] V, ∀ v, r (i v) = v := by
@@ -103,9 +109,9 @@ theorem exists_leftInverse_of_sumOfConjugates_eq_id (hφ : φ.sumOfConjugates G 
   rw [LinearMap.conjugate_apply, LinearMap.conjugate_apply, LinearMap.comp_apply, ← i.map_smul,
     hπ]
 
-/-- **Averaging a section.** If a `k`-linear `φ : V → V` has sum of conjugates
-`∑_g g⁻¹ φ(g ·)` equal to the identity, then a `k[G]`-linear map `p : W → V` with a `k`-linear
-right inverse has a `k[G]`-linear right inverse. -/
+/-- *Averaging a section.* If a {lean}`k`-linear $`\varphi : V \to V` has sum of conjugates
+$`\sum_g g^{-1} \varphi(g \cdot)` equal to the identity, then a $`k[G]`-linear map $`p : W \to V`
+with a {lean}`k`-linear right inverse has a $`k[G]`-linear right inverse. -/
 theorem exists_rightInverse_of_sumOfConjugates_eq_id (hφ : φ.sumOfConjugates G = LinearMap.id)
     (p : W →ₗ[MonoidAlgebra k G] V) (s : V →ₗ[k] W) (hs : ∀ v, p (s v) = v) :
     ∃ σ : V →ₗ[MonoidAlgebra k G] W, ∀ v, p (σ v) = v := by
@@ -115,9 +121,9 @@ theorem exists_rightInverse_of_sumOfConjugates_eq_id (hφ : φ.sumOfConjugates G
   refine Finset.sum_congr rfl fun g _ => ?_
   rw [LinearMap.conjugate_apply, LinearMap.conjugate_apply, LinearMap.comp_apply, p.map_smul, hs]
 
-/-- **Higman's criterion, easy direction, for `H = 1`.** A `k[G]`-module that is projective over
-`k`, with a `k`-linear endomorphism `φ` whose sum of conjugates `∑_g g⁻¹ φ(g ·)` is the identity,
-is projective over `k[G]`. -/
+/-- *Higman's criterion, easy direction, for $`H = 1`.* A $`k[G]`-module that is projective over
+{lean}`k`, with a {lean}`k`-linear endomorphism {lean}`φ` whose sum of conjugates
+$`\sum_g g^{-1} \varphi(g \cdot)` is the identity, is projective over $`k[G]`. -/
 theorem moduleProjective_of_sumOfConjugates_eq_id [Module.Projective k V]
     (hφ : φ.sumOfConjugates G = LinearMap.id) :
     Module.Projective (MonoidAlgebra k G) V := by
@@ -128,8 +134,9 @@ theorem moduleProjective_of_sumOfConjugates_eq_id [Module.Projective k V]
     fun v => LinearMap.congr_fun hs v
   exact Module.Projective.of_split σ p (LinearMap.ext hσ)
 
-/-- On the free `k[G]`-module `ι →₀ k[G]`, the identity is the sum of conjugates `∑_g g⁻¹ φ₀(g ·)`
-of the coordinatewise projection `φ₀` to the coefficient at `1 ∈ G`, `a ↦ single 1 (a 1)`. -/
+/-- On the free $`k[G]`-module {lean}`ι →₀ k[G]`, the identity is the sum of conjugates
+$`\sum_g g^{-1} \varphi_0(g \cdot)` of the coordinatewise projection $`\varphi_0` to the coefficient
+at $`1 \in G`, $`a \mapsto \operatorname{single}(1, a(1))`. -/
 theorem sumOfConjugates_mapRange_single_one_eq_id (ι : Type*) :
     (Finsupp.mapRange.linearMap (MonoidAlgebra.lsingle (R := k) (1 : G) ∘ₗ
       FunLike.evalLinearMap k (G →₀ k) 1 ∘ₗ (MonoidAlgebra.coeffLinearEquiv k).toLinearMap) :
@@ -141,8 +148,9 @@ theorem sumOfConjugates_mapRange_single_one_eq_id (ι : Type*) :
     MonoidAlgebra.coeff_single, Finsupp.single_apply, @eq_comm G 1, mul_eq_one_iff_eq_inv,
     Fintype.sum_eq_single h⁻¹]
 
-/-- **Higman's criterion for `H = 1`, projective modules.** The identity of a projective
-`k[G]`-module `V` is the sum of conjugates `∑_g g⁻¹ φ(g ·)` of a `k`-linear endomorphism `φ`. -/
+/-- *Higman's criterion for $`H = 1`, projective modules.* The identity of a projective
+$`k[G]`-module {lean}`V` is the sum of conjugates $`\sum_g g^{-1} \varphi(g \cdot)` of a
+{lean}`k`-linear endomorphism $`\varphi`. -/
 theorem exists_sumOfConjugates_eq_id_of_moduleProjective
     [Module.Projective (MonoidAlgebra k G) V] :
     ∃ φ : V →ₗ[k] V, φ.sumOfConjugates G = LinearMap.id := by
@@ -157,19 +165,20 @@ theorem exists_sumOfConjugates_eq_id_of_moduleProjective
   rw [LinearMap.sumOfConjugates_restrictScalars_comp,
     LinearMap.sumOfConjugates_comp_restrictScalars, hφ₀, LinearMap.id_comp, hps]
 
-/-- **Higman's criterion for `H = 1`.** A `k[G]`-module that is projective over `k` is projective
-over `k[G]` if and only if its identity is the sum of conjugates `∑_g g⁻¹ φ(g ·)` of some
-`k`-linear endomorphism `φ`. -/
+/-- *Higman's criterion for $`H = 1`.* A $`k[G]`-module that is projective over {lean}`k` is
+projective over $`k[G]` if and only if its identity is the sum of conjugates
+$`\sum_g g^{-1} \varphi(g \cdot)` of some {lean}`k`-linear endomorphism $`\varphi`. -/
 theorem moduleProjective_iff_exists_sumOfConjugates_eq_id [Module.Projective k V] :
     Module.Projective (MonoidAlgebra k G) V ↔
       ∃ φ : V →ₗ[k] V, φ.sumOfConjugates G = LinearMap.id :=
   ⟨fun _ ↦ exists_sumOfConjugates_eq_id_of_moduleProjective,
     fun ⟨_, hφ⟩ ↦ moduleProjective_of_sumOfConjugates_eq_id hφ⟩
 
-/-- **Higman's criterion descends along an unramified extension.** Let `k` be a formally
-unramified `F`-algebra of essentially finite type and `V` a `k[G]`-module. If an `F`-linear
-`φ : V → V` has `∑_g g⁻¹ φ(g v) = v` for every `v`, then the `k`-linear map
-`extendScalars k φ` has sum of conjugates the identity. -/
+/-- *Higman's criterion descends along an unramified extension.* Let {lean}`k` be a formally
+unramified {lean}`F`-algebra of essentially finite type and {lean}`V` a $`k[G]`-module. If an
+{lean}`F`-linear $`\varphi : V \to V` has $`\sum_g g^{-1} \varphi(g v) = v` for every $`v`, then the
+{lean}`k`-linear map $`\operatorname{extendScalars}(k, \varphi)` has sum of conjugates the identity.
+-/
 theorem sumOfConjugates_extendScalars_eq_id {F : Type*} [CommRing F] [Algebra F k]
     [Algebra.FormallyUnramified F k] [Algebra.EssFiniteType F k] [Module F V]
     [IsScalarTower F k V] {φ : V →ₗ[F] V}
@@ -185,8 +194,8 @@ theorem sumOfConjugates_extendScalars_eq_id {F : Type*} [CommRing F] [Algebra F 
   exact LinearMap.ext fun v ↦ by
     simp [LinearMap.sumOfConjugates_apply, LinearMap.conjugate_apply, LinearMap.sum_apply]
 
-/-- The sum of the conjugates `∑_g g⁻¹ a (g ·)` of multiplication by `a ∈ k[G]` is multiplication
-by the trace `∑_g g a g⁻¹` from the trivial subgroup. -/
+/-- The sum of the conjugates $`\sum_g g^{-1} a (g \cdot)` of multiplication by $`a \in k[G]` is
+multiplication by the trace $`\sum_g g a g^{-1}` from the trivial subgroup. -/
 theorem sumOfConjugates_distribSMul_toLinearMap_apply (a : MonoidAlgebra k G) (v : V) :
     (DistribSMul.toLinearMap k V a).sumOfConjugates G v =
       (∑ g : G, conjRepresentation k G g a) • v := by
@@ -203,14 +212,14 @@ variable {k G : Type*} [Field k] [Group G] [Fintype G]
   {V : Type*} [AddCommGroup V] [Module k V] [Module (MonoidAlgebra k G) V]
   [IsScalarTower k (MonoidAlgebra k G) V] {a : MonoidAlgebra k G}
 
-/-- Over a field `k`, a `k[G]`-module on which a trace `∑_g g a g⁻¹` from the trivial subgroup
-acts as the identity is semisimple: every submodule has a complement.
+/-- Over a field {lean}`k`, a $`k[G]`-module on which a trace $`\sum_g g a g^{-1}` from the trivial
+subgroup acts as the identity is semisimple: every submodule has a complement.
 
-Unlike `TauCeti.moduleProjective_of_sumOfConjugates_eq_id`, this is stated for multiplication by
-an element `a` of `k[G]` rather than for an arbitrary `k`-linear `φ`, so that the hypothesis
-passes to submodules. For a general `φ` it fails: `φ(x) = x(1) • 1` on `k[G]` has
-`∑_g g⁻¹ φ(g ·) = id`, but `k[G]` is not semisimple when the characteristic of `k` divides
-`|G|`. -/
+Unlike {name}`TauCeti.moduleProjective_of_sumOfConjugates_eq_id`, this is stated for multiplication
+by an element {lean}`a` of $`k[G]` rather than for an arbitrary {lean}`k`-linear $`\varphi`, so that
+the hypothesis passes to submodules. For a general $`\varphi` it fails: $`\varphi(x) = x(1) \cdot 1`
+on $`k[G]` has $`\sum_g g^{-1} \varphi(g \cdot) = id`, but $`k[G]` is not semisimple when the
+characteristic of {lean}`k` divides $`|G|`. -/
 theorem isSemisimpleModule_of_forall_sum_conjRepresentation_smul_eq_self
     (ha : ∀ v : V, (∑ g : G, conjRepresentation k G g a) • v = v) :
     IsSemisimpleModule (MonoidAlgebra k G) V where

@@ -8,28 +8,33 @@ module
 public import Mathlib.CategoryTheory.ConcreteCategory.Basic
 public import TauCeti.RepresentationTheory.Crystal.Basic
 import Mathlib.CategoryTheory.Elementwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of normal crystals
 
-`TauCeti.NormalCrystalCat P b` bundles normal crystals over a root datum `P` with base `b`, with
-strict morphisms (`TauCeti.NormalCrystal.StrictHom`) as morphisms. Its isomorphisms are the strict
-isomorphisms (`TauCeti.NormalCrystal.StrictIso`).
+{forward}`TauCeti.NormalCrystalCat` of $`P` and $`b` bundles normal crystals over a root datum $`P`
+with base $`b`, with strict morphisms ({name}`TauCeti.NormalCrystal.StrictHom`) as morphisms. Its
+isomorphisms are the strict isomorphisms ({name}`TauCeti.NormalCrystal.StrictIso`).
 
 ## Main definitions and results
 
-* `TauCeti.NormalCrystalCat`: the bundled category, with object constructor `of`.
-* `TauCeti.NormalCrystalCat.Hom.hom` and `TauCeti.NormalCrystalCat.ofHom`: conversions between
-  categorical morphisms and strict morphisms.
-* `TauCeti.NormalCrystalCat.hom_id`, `TauCeti.NormalCrystalCat.hom_comp`,
-  `TauCeti.NormalCrystalCat.hom_ofHom`, `TauCeti.NormalCrystalCat.ofHom_hom`: the conversion laws.
-* `TauCeti.NormalCrystalCat.hom_ext`: equality of morphisms from their strict morphisms.
-* `TauCeti.NormalCrystal.StrictIso.toIso` and `CategoryTheory.Iso.toStrictIso`: conversion
-  between strict isomorphisms and categorical isomorphisms.
+* {forward}`TauCeti.NormalCrystalCat`: the bundled category, with object constructor
+  {forward (full := TauCeti.NormalCrystalCat.of)}`of`.
+* {forward}`TauCeti.NormalCrystalCat.Hom.hom` and {forward}`TauCeti.NormalCrystalCat.ofHom`:
+  conversions between categorical morphisms and strict morphisms.
+* {forward}`TauCeti.NormalCrystalCat.hom_id`, {forward}`TauCeti.NormalCrystalCat.hom_comp`,
+  {forward}`TauCeti.NormalCrystalCat.hom_ofHom`, {forward}`TauCeti.NormalCrystalCat.ofHom_hom`: the
+  conversion laws.
+* {forward}`TauCeti.NormalCrystalCat.hom_ext`: equality of morphisms from their strict morphisms.
+* {forward}`TauCeti.NormalCrystal.StrictIso.toIso` and {forward}`CategoryTheory.Iso.toStrictIso`:
+  conversion between strict isomorphisms and categorical isomorphisms.
 
 ## References
 
-* M. Kashiwara, *On crystal bases*, CMS Conf. Proc. 16 (1995), §7.
+* M. Kashiwara, _On crystal bases_, CMS Conf. Proc. 16 (1995), §7.
 -/
 
 public section
@@ -42,8 +47,8 @@ namespace TauCeti
 
 variable {ι : Type u} {X : Type v} {Y : Type w} [AddCommGroup X] [AddCommGroup Y]
 
-/-- Normal crystals over the root datum `P` with base `b`, as objects of a category whose
-morphisms are the strict morphisms. -/
+/-- Normal crystals over the root datum {lean}`P` with base {lean}`b`, as objects of a category
+whose morphisms are the strict morphisms. -/
 structure NormalCrystalCat (P : RootDatum ι X Y) (b : P.Base) where
   /-- The underlying type. -/
   carrier : Type x
@@ -63,7 +68,7 @@ abbrev of {B : Type x} (c : NormalCrystal P b B) : NormalCrystalCat.{x} P b := �
 /-- A strict morphism between bundled normal crystals. -/
 @[ext]
 structure Hom (c d : NormalCrystalCat.{x} P b) where
-  /-- The underlying strict morphism. Use `Hom.hom` to access it. -/
+  /-- The underlying strict morphism. Use {forward}`Hom.hom` to access it. -/
   hom' : NormalCrystal.StrictHom c.crystal d.crystal
 
 instance : Category (NormalCrystalCat.{x} P b) where
@@ -119,7 +124,8 @@ namespace NormalCrystal.StrictIso
 variable {P : RootDatum ι X Y} {b : P.Base} {B B' : Type x}
   {c : NormalCrystal P b B} {d : NormalCrystal P b B'}
 
-/-- A strict isomorphism of normal crystals is an isomorphism in `TauCeti.NormalCrystalCat`. -/
+/-- A strict isomorphism of normal crystals is an isomorphism in {name}`TauCeti.NormalCrystalCat`.
+-/
 def toIso (ψ : StrictIso c d) : NormalCrystalCat.of c ≅ NormalCrystalCat.of d where
   hom := NormalCrystalCat.ofHom ψ.toStrictHom
   inv := NormalCrystalCat.ofHom ψ.symm.toStrictHom
@@ -144,7 +150,8 @@ open TauCeti
 variable {ι : Type u} {X : Type v} {Y : Type w} [AddCommGroup X] [AddCommGroup Y]
   {P : RootDatum ι X Y} {b : P.Base} {c d : NormalCrystalCat.{x} P b}
 
-/-- An isomorphism in `TauCeti.NormalCrystalCat` is a strict isomorphism of normal crystals. -/
+/-- An isomorphism in {name}`TauCeti.NormalCrystalCat` is a strict isomorphism of normal crystals.
+-/
 def toStrictIso (e : c ≅ d) : NormalCrystal.StrictIso c.crystal d.crystal where
   toFun := e.hom.hom
   invFun := e.inv.hom

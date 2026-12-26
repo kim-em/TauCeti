@@ -8,21 +8,25 @@ module
 public import Mathlib.RepresentationTheory.Continuous.TopRep
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 public import Mathlib.CategoryTheory.Action.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of topological representations
 
 The product of a family of topological representations carries the pointwise action and product
-topology. This construction exposes that representation as an object of `TopRep`, so it can be
+topology. This construction exposes that representation as an object of {name}`TopRep`, so it can be
 used with the full-subcategory constructions built on topological representations.
 
 ## Main declarations
 
-* `TopRep.pi`: the pointwise product representation, with projections `TopRep.piπ` and
-  universal maps `TopRep.piLift`.
-* `TopRep.piFanIsLimit`: the fan of projections from `TopRep.pi` is a limit fan.
-* `TopRep` has all limits, transported from `Action (TopModuleCat R) G`.
-* `TopRep.piIsoPi`: the categorical product is isomorphic to the pointwise product.
+* {forward}`TopRep.pi`: the pointwise product representation, with projections {forward}`TopRep.piπ`
+  and universal maps {forward}`TopRep.piLift`.
+* {forward}`TopRep.piFanIsLimit`: the fan of projections from {forward}`TopRep.pi` is a limit fan.
+* {name}`TopRep` has all limits, transported from {name}`Action` of {name}`TopModuleCat` $`R` and
+  $`G`.
+* {forward}`TopRep.piIsoPi`: the categorical product is isomorphic to the pointwise product.
 -/
 
 public section
@@ -108,7 +112,7 @@ def piLift {ι : Type w} {A : TopRep R G} (X : ι → TopRep R G)
     (X : ι → TopRep R G) (f : ∀ i, A ⟶ X i) (a : A.V) (i : ι) :
     (piLift X f).hom a i = (f i).hom a := by rfl
 
-/-- The component of `piLift` at any factor is the specified map. -/
+/-- The component of {name}`piLift` at any factor is the specified map. -/
 @[reassoc (attr := simp)]
 theorem piLift_piπ {ι : Type w} {A : TopRep R G} (X : ι → TopRep R G)
     (f : ∀ i, A ⟶ X i) (i : ι) : piLift X f ≫ piπ X i = f i := by

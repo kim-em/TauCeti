@@ -14,22 +14,24 @@ import TauCeti.Algebra.Group.Subgroup.ZPowers
 import TauCeti.GroupTheory.GroupAction.Hom
 import TauCeti.RepresentationTheory.GaloisDescent.Span
 
+set_option doc.verso true
+
 /-!
 # Descent along a single semilinear operator
 
-Let the scalar automorphism of a field have finite order `e`. If the `e`th iterate of a
+Let the scalar automorphism of a field have finite order $`e`. If the $`e`th iterate of a
 semilinear operator is the identity, its fixed vectors span over the field. The operator need
 only be given as a map, and the characteristic of the field can divide the order.
 This is cyclic descent for the power centralizer in
-Lawrence–Venkatesh, *Diophantine problems and p-adic period mappings*, Lemma 2.1.
+Lawrence–Venkatesh, _Diophantine problems and p-adic period mappings_, Lemma 2.1.
 -/
 
 public section
 
 namespace TauCeti.GaloisDescent
 
-/-- For a field automorphism of finite order `e`, the fixed vectors of a semilinear map
-span over the field if its `e`th iterate is the identity. -/
+/-- For a field automorphism of finite order $`e`, the fixed vectors of a semilinear map
+span over the field if its $`e`th iterate is the identity. -/
 theorem span_fixed_eq_top_of_iterate_eq_id {E W : Type*} [Field E] [AddCommMonoid W] [Module E W]
     (σ : E ≃+* E) (hσ : IsOfFinOrder σ)
     (T : W →ₛₗ[σ.toRingHom] W) (hT : ∀ w, T^[orderOf σ] w = w) :

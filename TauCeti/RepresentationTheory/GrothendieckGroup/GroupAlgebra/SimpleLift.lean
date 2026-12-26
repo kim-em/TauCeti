@@ -9,34 +9,37 @@ public import TauCeti.RepresentationTheory.GroupAlgebra.NormalPSubgroup.SimpleDe
 public import TauCeti.RepresentationTheory.GroupAlgebra.SimpleLift
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Reduction
 import TauCeti.RepresentationTheory.Subrepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Simple modules over a group with a finite normal `p`-subgroup of index prime to `p`
+# Simple modules over a group with a finite normal $`p`-subgroup of index prime to $`p`
 
-Let `O` be a complete discrete valuation ring, with residue field `k` of
-characteristic `p`, and let `K` be a fraction field of `O`. Let `E` be a group and let `Q` be
-a finite normal `p`-subgroup of `E` whose index is prime to `p`. The class in
-`G₀(k[E])` of every simple `k[E]`-module is the reduction class of a
-representation of `E` on a free `O`-module of finite rank whose generic
-fibre is simple over `K[E]`.
+Let $`O` be a complete discrete valuation ring, with residue field $`k` of
+characteristic $`p`, and let $`K` be a fraction field of $`O`. Let $`E` be a group and let $`Q` be
+a finite normal $`p`-subgroup of $`E` whose index is prime to $`p`. The class in
+$`G_0(k[E])` of every simple $`k[E]`-module is the reduction class of a
+representation of $`E` on a free $`O`-module of finite rank whose generic
+fibre is simple over $`K[E]`.
 
 This is the form of the lifting theorem for simple modules that the
-decomposition map consumes: for an elementary group the Sylow `p`-subgroup
+decomposition map consumes: for an elementary group the Sylow $`p`-subgroup
 is normal, so the statement applies to every simple module over its group
 algebra.
 
 ## Main results
 
-* `IsPGroup.exists_reductionK0_eq_exactK0_of_isSimpleModule`: the
-  `G₀(k[E])`-class of a simple `k[E]`-module is the reduction class of a
-  representation of `E` on a free `O`-module of finite rank with simple
+* {forward}`IsPGroup.exists_reductionK0_eq_exactK0_of_isSimpleModule`: the
+  $`G_0(k[E])`-class of a simple $`k[E]`-module is the reduction class of a
+  representation of $`E` on a free $`O`-module of finite rank with simple
   generic fibre.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Graduate Texts in Mathematics 42,
+* J.-P. Serre, _Linear Representations of Finite Groups_, Graduate Texts in Mathematics 42,
   Springer (1977), Part III, §16.1.
-* P. Webb, *A Course in Finite Group Representation Theory*, Cambridge University Press (2016),
+* P. Webb, _A Course in Finite Group Representation Theory_, Cambridge University Press (2016),
   §9.3.
 -/
 
@@ -46,13 +49,13 @@ open scoped MonoidAlgebra
 
 universe u
 
-/-- **A simple module over a group with a finite normal `p`-subgroup of index prime to `p`
-lifts.** Let
-`O` be a complete discrete valuation ring, with residue field `k` of
-characteristic `p` and fraction field `K`, and let `Q` be a finite normal `p`-subgroup of a group
-`E` with index prime to `p`. Then every simple `k[E]`-module `S` has the class in `G₀(k[E])` of
-the reduction of a representation `ρ` of `E` on a free `O`-module `W` of finite rank whose generic
-fibre `K ⊗_O W` is a simple `K[E]`-module. -/
+/-- *A simple module over a group with a finite normal {lean}`p`-subgroup of index prime to
+{lean}`p` lifts.* Let {lean}`O` be a complete discrete valuation ring, with residue field $`k` of
+characteristic {lean}`p` and fraction field {lean}`K`, and let {lean}`Q` be a finite normal
+{lean}`p`-subgroup of a group {lean}`E` with index prime to {lean}`p`. Then every simple
+$`k[E]`-module {lean}`S` has the class in $`G_0(k[E])` of the reduction of a representation $`\rho`
+of {lean}`E` on a free {lean}`O`-module $`W` of finite rank whose generic fibre $`K \otimes_O W` is
+a simple $`K[E]`-module. -/
 theorem IsPGroup.exists_reductionK0_eq_exactK0_of_isSimpleModule
     {O : Type u} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
     [IsAdicComplete (IsLocalRing.maximalIdeal O) O]

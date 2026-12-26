@@ -8,20 +8,24 @@ module
 public import TauCeti.Dynamics.Ergodic.Action.Factor
 public import TauCeti.RepresentationTheory.Continuous.LpKoopman.Pullback
 import TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Factor maps and the `Lᵖ` pullback representation
+# Factor maps and the $`L^p` pullback representation
 
-Let `π : X → Y` be a factor map from a measure-preserving `M`-action on `(X, μ)` to one on
-`(Y, ν)` (`TauCeti.IsFactorMapSMul`). Pulling back along `π` intertwines the pullback
-representations `TauCeti.lpPullback` on `Lᵖ(ν; E)` and `Lᵖ(μ; E)`, so it sends invariant vectors
-to invariant vectors.
+Let $`\pi : X \to Y` be a factor map from a measure-preserving $`M`-action on $`(X, \mu)` to one on
+$`(Y, \nu)` ({name}`TauCeti.IsFactorMapSMul`). Pulling back along $`\pi` intertwines the pullback
+representations {name}`TauCeti.lpPullback` on $`L^p(\nu; E)` and $`L^p(\mu; E)`, so it sends
+invariant vectors to invariant vectors.
 
 ## Main results
 
-* `TauCeti.IsFactorMapSMul.lpPullback_compMeasurePreserving`: `C_m (f ∘ π) = (C_m f) ∘ π`.
-* `TauCeti.IsFactorMapSMul.compMeasurePreserving_mem_invariants`: pulling back along a factor map
-  sends invariant vectors to invariant vectors.
+* {forward}`TauCeti.IsFactorMapSMul.lpPullback_compMeasurePreserving`:
+  $`C_m (f \circ \pi) = (C_m f) \circ \pi`.
+* {forward}`TauCeti.IsFactorMapSMul.compMeasurePreserving_mem_invariants`: pulling back along a
+  factor map sends invariant vectors to invariant vectors.
 -/
 
 public section
@@ -38,8 +42,8 @@ variable {M X Y 𝕜 E : Type*} [Monoid M] [MulAction M X] [MeasurableSpace X] [
 
 namespace IsFactorMapSMul
 
-/-- **Factor compatibility.** Pulling back along a factor map `π` of the actions intertwines the
-pullback representations: `C_m (f ∘ π) = (C_m f) ∘ π`. -/
+/-- *Factor compatibility.* Pulling back along a factor map {lean}`π` of the actions intertwines the
+pullback representations: $`C_m (f \circ \pi) = (C_m f) \circ \pi`. -/
 theorem lpPullback_compMeasurePreserving (h : IsFactorMapSMul M π μ ν)
     (hν : ∀ m : M, MeasurePreserving (m • ·) ν ν) (m : Mᵐᵒᵖ) (f : Lp E p ν) :
     lpPullback 𝕜 E p μ hμ m (Lp.compMeasurePreserving π h.measurePreserving f) =

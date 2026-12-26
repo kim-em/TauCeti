@@ -8,21 +8,25 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.RepresentationTheory.Continuous.Basic
 public import TauCeti.RepresentationTheory.Continuous.Subrepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitary continuous representations
 
 This file defines when a continuous representation preserves a real or complex inner product. It
-characterizes unitarity through norm preservation, isometries, and Mathlib's `unitary` submonoid of
-continuous linear operators, and records the basic inner-product identities, the coefficient bound,
-and that unitarity passes to restrictions. For a group, each action map of a unitary representation
-is bundled as a linear isometric equivalence, `IsUnitary.toLinearIsometryEquiv`, and the adjoint of
-an intertwining map between unitary representations intertwines them in the reverse direction,
-`ContIntertwiningMap.adjoint`.
+characterizes unitarity through norm preservation, isometries, and Mathlib's {name}`unitary`
+submonoid of continuous linear operators, and records the basic inner-product identities, the
+coefficient bound, and that unitarity passes to restrictions. For a group, each action map of a
+unitary representation is bundled as a linear isometric equivalence,
+{forward (full := ContRepresentation.IsUnitary.toLinearIsometryEquiv)}`IsUnitary.toLinearIsometryEquiv`,
+and the adjoint of an intertwining map between unitary representations intertwines them in the
+reverse direction, {forward}`ContIntertwiningMap.adjoint`.
 
 The operator characterizations reuse Mathlib's adjoint and unitary-operator theory.
 
-The mathematical development follows Daniel Bump, *Lie Groups*, second edition, Chapters 2–4.
+The mathematical development follows Daniel Bump, _Lie Groups_, second edition, Chapters 2–4.
 -/
 
 public section
@@ -36,8 +40,9 @@ variable {R G V : Type*} [Ring R] [Group G] [AddCommGroup V] [TopologicalSpace V
 
 /-- Applying a continuous group representation at an element and then at its inverse cancels.
 
-This restates `Representation.self_inv_apply` for the continuous action coercion, which `simp` does
-not otherwise reach; it is an implementation detail of the inverse-transfer proofs below. -/
+This restates {name}`Representation.self_inv_apply` for the continuous action coercion, which
+{tactic}`simp` does not otherwise reach; it is an implementation detail of the inverse-transfer
+proofs below. -/
 private theorem self_inv_apply (π : ContRepresentation R G V) (g : G) (v : V) :
     π g (π g⁻¹ v) = v :=
   Representation.self_inv_apply π.toRepresentation g v
@@ -82,7 +87,7 @@ theorem norm_map (hπ : IsUnitary π) (g : G) (v : V) :
     ‖π g v‖ = ‖v‖ :=
   (isUnitary_iff_norm_map π).mp hπ g v
 
-/-- Every action operator of a unitary representation has operator norm at most `1`. -/
+/-- Every action operator of a unitary representation has operator norm at most $`1`. -/
 theorem norm_le_one (hπ : IsUnitary π) (g : G) : ‖π g‖ ≤ 1 :=
   (π g).opNorm_le_bound zero_le_one fun v ↦ by simp [hπ.norm_map]
 
@@ -169,7 +174,7 @@ theorem isUnitary_iff_mem_unitary (π : ContRepresentation 𝕜 G V) :
 
 namespace IsUnitary
 
-/-- Every action operator of a unitary group representation belongs to Mathlib's `unitary`
+/-- Every action operator of a unitary group representation belongs to Mathlib's {name}`unitary`
 submonoid. -/
 theorem mem_unitary (hπ : IsUnitary π) (g : G) :
     π g ∈ unitary (V →L[𝕜] V) :=
@@ -198,7 +203,7 @@ theorem inner_map_right (hπ : IsUnitary π) (g : G) (v w : V) :
 
 omit [CompleteSpace V] in
 /-- The inner product of two translates of vectors by a unitary group representation depends only
-on the relative position `g⁻¹ * h` of the group elements. -/
+on the relative position $`g^{-1} \cdot h` of the group elements. -/
 theorem inner_map_inv_mul (hπ : IsUnitary π) (g h : G) (v w : V) :
     ⟪v, π (g⁻¹ * h) w⟫_𝕜 = ⟪π g v, π h w⟫_𝕜 := by
   rw [map_mul, ContinuousLinearMap.mul_def, ContinuousLinearMap.comp_apply, hπ.inner_map_right,
@@ -227,7 +232,8 @@ theorem adjoint_eq_inv (hπ : IsUnitary π) (g : G) :
   intro v w
   simpa using hπ.inner_map_left g⁻¹ v w
 
-/-- The operator `star` of a unitary action operator is the action of the inverse group element. -/
+/-- The operator {name}`star` of a unitary action operator is the action of the inverse group
+element. -/
 @[simp]
 theorem star_eq_inv (hπ : IsUnitary π) (g : G) : star (π g) = π g⁻¹ := by
   rw [ContinuousLinearMap.star_eq_adjoint, hπ.adjoint_eq_inv]
@@ -252,7 +258,7 @@ variable {𝕜 G V W : Type*} [RCLike 𝕜] [Group G] [NormedAddCommGroup V] [In
   [CompleteSpace V] [NormedAddCommGroup W] [InnerProductSpace 𝕜 W] [CompleteSpace W]
   {π : ContRepresentation 𝕜 G V} {ρ : ContRepresentation 𝕜 G W}
 
-/-- **The adjoint of an intertwining map between unitary representations** intertwines them in the
+/-- *The adjoint of an intertwining map between unitary representations* intertwines them in the
 reverse direction: the adjoint of each action operator is the action of the inverse element. -/
 noncomputable def adjoint (T : ContIntertwiningMap π ρ) (hπ : π.IsUnitary) (hρ : ρ.IsUnitary) :
     ContIntertwiningMap ρ π where

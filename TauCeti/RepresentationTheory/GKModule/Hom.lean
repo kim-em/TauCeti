@@ -6,29 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.GKModule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Morphisms of `(𝔤, K)`-modules
+# Morphisms of $`(\mathfrak{g}, K)`-modules
 
-A **morphism** of `(𝔤, K)`-modules `M → N` is a `𝔤`-module morphism commuting with the actions of
-`K`. As for `TauCeti.GKModule`, only the monoid structure of `K` is used.
+A *morphism* of $`(\mathfrak{g}, K)`-modules $`M \to N` is a $`\mathfrak{g}`-module morphism
+commuting with the actions of $`K`. As for {name}`TauCeti.GKModule`, only the monoid structure of
+$`K` is used.
 
 ## Main definitions
 
-* `TauCeti.GKModule.Hom M N`: the morphisms of `(𝔤, K)`-modules, with `id` and `comp`.
-* `TauCeti.GKModule.Hom.toIntertwiningMap φ`: the underlying intertwining map of the actions of
-  `K`.
-* `TauCeti.GKModule.Hom.eigenspace f c`: the eigenspace of an endomorphism for the eigenvalue
-  `c`, as a `(𝔤, K)`-submodule.
+* {forward}`TauCeti.GKModule.Hom` of $`M` and $`N`: the morphisms of $`(\mathfrak{g}, K)`-modules,
+  with {name}`id` and {forward (full := TauCeti.GKModule.Hom.comp)}`comp`.
+* {forward}`TauCeti.GKModule.Hom.toIntertwiningMap` of $`\varphi`: the underlying intertwining map
+  of the actions of $`K`.
+* {forward}`TauCeti.GKModule.Hom.eigenspace` of $`f` and $`c`: the eigenspace of an endomorphism for
+  the eigenvalue $`c`, as a $`(\mathfrak{g}, K)`-submodule.
 
 ## Main statements
 
-* `TauCeti.GKModule.Hom.id_comp`, `TauCeti.GKModule.Hom.comp_id`,
-  `TauCeti.GKModule.Hom.comp_assoc`: the category laws.
+* {forward}`TauCeti.GKModule.Hom.id_comp`, {forward}`TauCeti.GKModule.Hom.comp_id`,
+  {forward}`TauCeti.GKModule.Hom.comp_assoc`: the category laws.
 
 ## References
 
-* J. Bernstein and B. Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*, Israel J.
+* J. Bernstein and B. Krötz, _Smooth Fréchet globalizations of Harish-Chandra modules_, Israel J.
   Math. 199 (2014), 45–111, §4.1.
 -/
 
@@ -47,17 +52,18 @@ variable {k 𝔤 K : Type*} [Field k] [LieRing 𝔤] [LieAlgebra k 𝔤] [Monoid
 
 namespace GKModule
 
-/-- A **morphism of `(𝔤, K)`-modules**: a `𝔤`-module morphism commuting with the actions of
-`K`. -/
+/-- A *morphism of $`(\mathfrak{g}, K)`-modules*: a {lean}`𝔤`-module morphism commuting with the
+actions of {lean}`K`. -/
 structure Hom (M : GKModule Ad V) (N : GKModule Ad W) extends V →ₗ⁅k,𝔤⁆ W where
-  /-- The morphism commutes with the actions of `K`. -/
+  /-- The morphism commutes with the actions of {lean}`K`. -/
   map_ρ (g : K) (v : V) : toLieModuleHom (M.ρ g v) = N.ρ g (toLieModuleHom v)
 
 namespace Hom
 
 variable {M : GKModule Ad V} {N : GKModule Ad W} {P : GKModule Ad U} {Q : GKModule Ad X}
 
-/-- A morphism of `(𝔤, K)`-modules is a function through its underlying `𝔤`-module morphism. -/
+/-- A morphism of $`(\mathfrak{g}, K)`-modules is a function through its underlying {lean}`𝔤`-module
+morphism. -/
 instance instFunLike : FunLike (Hom M N) V W where
   coe φ := φ.toLieModuleHom
   coe_injective φ ψ h := by
@@ -66,7 +72,7 @@ instance instFunLike : FunLike (Hom M N) V W where
     congr
     exact LieModuleHom.coe_injective h
 
-/-- A morphism of `(𝔤, K)`-modules is linear. -/
+/-- A morphism of $`(\mathfrak{g}, K)`-modules is linear. -/
 instance instLinearMapClass : LinearMapClass (Hom M N) k V W where
   map_add φ := map_add φ.toLieModuleHom
   map_smulₛₗ φ := map_smul φ.toLieModuleHom
@@ -96,7 +102,7 @@ theorem map_lie (φ : Hom M N) (x : 𝔤) (v : V) : φ ⁅x, v⁆ = ⁅x, φ v�
 theorem map_ρ_apply (φ : Hom M N) (g : K) (v : V) : φ (M.ρ g v) = N.ρ g (φ v) :=
   φ.map_ρ g v
 
-/-- The underlying intertwining map `M.ρ → N.ρ` of the actions of `K`. -/
+/-- The underlying intertwining map from {lean}`M.ρ` to {lean}`N.ρ` of the actions of {lean}`K`. -/
 def toIntertwiningMap (φ : Hom M N) : IntertwiningMap M.ρ N.ρ :=
   φ.toLieModuleHom.toLinearMap.intertwiningMap_of_isIntertwiningMap M.ρ N.ρ φ.map_ρ
 
@@ -104,8 +110,9 @@ def toIntertwiningMap (φ : Hom M N) : IntertwiningMap M.ρ N.ρ :=
 theorem coe_toIntertwiningMap (φ : Hom M N) : ⇑φ.toIntertwiningMap = φ :=
   (rfl)
 
-/-- The **eigenspace** of an endomorphism `f` of a `(𝔤, K)`-module for the eigenvalue `c`: the
-kernel of `f - c`, a `(𝔤, K)`-submodule because `f` commutes with `𝔤` and `K`. -/
+/-- The *eigenspace* of an endomorphism {lean}`f` of a $`(\mathfrak{g}, K)`-module for the
+eigenvalue {lean}`c`: the kernel of $`f - c`, a $`(\mathfrak{g}, K)`-submodule because {lean}`f`
+commutes with {lean}`𝔤` and {lean}`K`. -/
 def eigenspace (f : Hom M M) (c : k) : GKSubmodule M where
   toLieSubmodule := (f.toLieModuleHom - c • LieModuleHom.id).ker
   apply_mem g v hv := by

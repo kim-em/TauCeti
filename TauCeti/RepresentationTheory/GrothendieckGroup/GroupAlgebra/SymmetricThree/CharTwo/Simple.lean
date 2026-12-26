@@ -8,18 +8,20 @@ module
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.SimpleBasis
 public import TauCeti.RepresentationTheory.Symmetric.Modular.Three.CharTwo
 
+set_option doc.verso true
+
 /-!
 # The simple-class basis for S₃ in characteristic two
 
-The exact Grothendieck group of the group algebra of S₃ over any field of characteristic two
-has the trivial and standard classes as an integral basis, indexed by `false` and `true`.
-These independent coordinates are the composition multiplicities used to compute images of
-induction. The basis specializes `TauCeti.simpleClassBasis` to the exhaustive classification
-of irreducible S₃ representations.
+The exact Grothendieck group of the group algebra of S₃ over any field of characteristic two has the
+trivial and standard classes as an integral basis, indexed by {name}`false` and {name}`true`. These
+independent coordinates are the composition multiplicities used to compute images of induction. The
+basis specializes {name}`TauCeti.simpleClassBasis` to the exhaustive classification of irreducible
+S₃ representations.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Part III, §14.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Part III, §14.
 -/
 
 public section
@@ -64,7 +66,7 @@ private instance simpleFamily_isSimpleModule (b : Bool) :
             (by decide : Nat.Prime 3) (by decide : 2 ≠ 3)))
 
 /-- The trivial and standard classes form an integral basis of the exact Grothendieck group
-of S₃ in characteristic two. The index `false` denotes the trivial class and `true` the
+of S₃ in characteristic two. The index {name}`false` denotes the trivial class and {name}`true` the
 standard class; the coordinates are their Jordan–Hölder multiplicities. -/
 noncomputable def symmetricThreeCharTwoSimpleClassBasis :
     Module.Basis Bool ℤ (ExactK0 (finiteModulesExactStructure k[Equiv.Perm (Fin 3)])) := by

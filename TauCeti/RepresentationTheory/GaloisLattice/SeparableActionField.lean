@@ -7,37 +7,41 @@ module
 
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
 public import TauCeti.RepresentationTheory.GaloisLattice.ActionField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separable action fields of Galois lattices
 
-The continuous absolute-Galois action on an integral Galois lattice factors through the
-automorphism group of the finite normal field `GaloisLatticeCat.actionField`. Over an imperfect
-base that field need not itself be separable. This file replaces it by its maximal separable
-subextension.
+The continuous absolute-Galois action on an integral Galois lattice factors through the automorphism
+group of the finite normal field
+{name (full := TauCeti.GaloisLatticeCat.actionField)}`GaloisLatticeCat.actionField`. Over an
+imperfect base that field need not itself be separable. This file replaces it by its maximal
+separable subextension.
 
 The original action field is purely inseparable over this subextension. Consequently restriction
 induces an isomorphism between their automorphism groups: an automorphism of the action field is
 uniquely determined on the separable subextension, and every automorphism of the latter extends by
-normality. Transporting the lattice action across this isomorphism gives a realization over a
-finite Galois extension of the base field. This is the finite Galois splitting field along which
-`TauCeti.TorusCommHopfAlgCat.characterLatticeFunctor_essSurj` descends a split torus to realize a
-Galois lattice as a character lattice.
+normality. Transporting the lattice action across this isomorphism gives a realization over a finite
+Galois extension of the base field. This is the finite Galois splitting field along which
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Torus.CharacterLattice.EssentialImage")}`TauCeti.TorusCommHopfAlgCat.characterLatticeFunctor_essSurj`
+descends a split torus to realize a Galois lattice as a character lattice.
 
 ## Main declarations
 
-* `TauCeti.GaloisLatticeCat.separableActionField`: the maximal separable subextension of the
-  finite normal action field.
-* `TauCeti.GaloisLatticeCat.actionFieldGalEquivSeparableActionField`: restriction identifies the
-  two automorphism groups.
-* `TauCeti.GaloisLatticeCat.separableActionFieldRepresentation`: the lattice action by the
+* {forward}`TauCeti.GaloisLatticeCat.separableActionField`: the maximal separable subextension of
+  the finite normal action field.
+* {forward}`TauCeti.GaloisLatticeCat.actionFieldGalEquivSeparableActionField`: restriction
+  identifies the two automorphism groups.
+* {forward}`TauCeti.GaloisLatticeCat.separableActionFieldRepresentation`: the lattice action by the
   automorphism group of the finite Galois action field.
-* `TauCeti.GaloisLatticeCat.separableActionFieldRepresentation_comp_restriction`: pulling this
-  action back to the absolute Galois group recovers the original representation.
+* {forward}`TauCeti.GaloisLatticeCat.separableActionFieldRepresentation_comp_restriction`: pulling
+  this action back to the absolute Galois group recovers the original representation.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.23 and Corollary 12.24.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.23 and Corollary 12.24.
 -/
 
 public section
@@ -72,9 +76,9 @@ noncomputable def actionFieldGalToSeparableActionField (M : GaloisLatticeCat k) 
     Gal(actionField M/k) →* Gal(separableActionField M/k) :=
   AlgEquiv.restrictNormalHom (separableActionField M)
 
-/-- Restriction identifies the automorphism group of the finite normal action field with that of
-its finite Galois separable subextension. This is `separableClosureRestrictEquiv` for the normal
-extension `actionField M / k`, forgetting its continuity. -/
+/-- Restriction identifies the automorphism group of the finite normal action field with that of its
+finite Galois separable subextension. This is {name}`separableClosureRestrictEquiv` for the normal
+extension $`\operatorname{actionField}(M) / k`, forgetting its continuity. -/
 noncomputable def actionFieldGalEquivSeparableActionField (M : GaloisLatticeCat k) :
     Gal(actionField M/k) ≃* Gal(separableActionField M/k) :=
   (separableClosureRestrictEquiv k (actionField M)).toMulEquiv

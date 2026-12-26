@@ -10,18 +10,21 @@ public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.FiniteLength
 public import TauCeti.RepresentationTheory.GrothendieckGroup.Quiver.DimensionVector
 public import TauCeti.RepresentationTheory.GrothendieckGroup.Quiver.SimpleBasis
 public import TauCeti.RepresentationTheory.Quiver.Representation.Projective.Simple.ExtEuler
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Ext-Euler pairing of a finite acyclic quiver is the Ringel form
 
-Let `Q` be a finite quiver whose path algebra `kQ` is finite-dimensional, that is, a finite
+Let $`Q` be a finite quiver whose path algebra $`kQ` is finite-dimensional, that is, a finite
 acyclic quiver. Its simple modules are the vertex simples, each of which has a projective
-resolution of length one, so every pair of finitely generated `kQ`-modules is Euler-admissible: no
+resolution of length one, so every pair of finitely generated $`kQ`-modules is Euler-admissible: no
 Ext group above degree one survives, and every Hom and Ext group is finite-dimensional. The
 categorical Ext-Euler pairing on the Grothendieck group of finitely generated modules therefore
 exists, and it is the Ringel form of the dimension vectors,
 
-`χ(M, N) = ∑ᵢ dim Mᵢ dim Nᵢ - ∑_{a : i ⟶ j} dim Mᵢ dim Nⱼ`.
+$`\chi(M, N) = \sum_i \dim M_i \dim N_i - \sum_{a : i \to j} \dim M_i \dim N_j`.
 
 Both sides are biadditive and the simple classes span, so the identity follows from the vertex
 simple computation. Its symmetrization is the polarized Tits form; the raw pairing need not be
@@ -29,13 +32,13 @@ symmetric.
 
 ## Main results
 
-* `TauCeti.isEulerAdmissibleOn_isFG_pathAlgebra`: every pair of finitely generated modules over
-  a finite-dimensional path algebra is Euler-admissible.
-* `TauCeti.extEulerPairing_eq_pathAlgebraEulerPairingK0`: the Ext-Euler pairing on `G₀(mod kQ)` is
-  the Ringel form pulled back along dimension vectors.
-* `TauCeti.extEuler_eq_eulerForm_dimVector`: the object-level Ext-Euler characteristic of two
-  finitely generated modules is the Ringel form of their dimension vectors.
-* `TauCeti.extEulerPairing_add_flip_eq_titsPolarForm`: the symmetrized Ext-Euler pairing is
+* {forward}`TauCeti.isEulerAdmissibleOn_isFG_pathAlgebra`: every pair of finitely generated modules
+  over a finite-dimensional path algebra is Euler-admissible.
+* {forward}`TauCeti.extEulerPairing_eq_pathAlgebraEulerPairingK0`: the Ext-Euler pairing on
+  $`G_0(\operatorname{mod} kQ)` is the Ringel form pulled back along dimension vectors.
+* {forward}`TauCeti.extEuler_eq_eulerForm_dimVector`: the object-level Ext-Euler characteristic of
+  two finitely generated modules is the Ringel form of their dimension vectors.
+* {forward}`TauCeti.extEulerPairing_add_flip_eq_titsPolarForm`: the symmetrized Ext-Euler pairing is
   the polarized Tits form of the dimension vectors.
 
 ## References
@@ -59,8 +62,8 @@ section Finite
 
 variable [Finite Q] [FiniteDimensional k (pathAlgebra k Q)]
 
-/-- **Every pair of finitely generated modules over a finite-dimensional path algebra is
-Euler-admissible.** The simple modules are the vertex simples, whose first-arrow resolutions
+/-- *Every pair of finitely generated modules over a finite-dimensional path algebra is
+Euler-admissible.* The simple modules are the vertex simples, whose first-arrow resolutions
 bound Ext above degree one, and admissibility propagates along composition series. -/
 theorem isEulerAdmissibleOn_isFG_pathAlgebra :
     IsEulerAdmissibleOn.{max v w} k (ModuleCat.isFG (pathAlgebra k Q))
@@ -79,7 +82,7 @@ end Finite
 
 variable [Fintype Q] [∀ a b : Q, Fintype (a ⟶ b)] [FiniteDimensional k (pathAlgebra k Q)]
 
-/-- **The Ext-Euler pairing of a finite acyclic quiver is the Ringel form.** On the Grothendieck
+/-- *The Ext-Euler pairing of a finite acyclic quiver is the Ringel form.* On the Grothendieck
 group of finitely generated modules over a finite-dimensional path algebra, the categorical
 Ext-Euler pairing is the quiver Euler form pulled back along the dimension-vector map. -/
 @[simp]
@@ -122,8 +125,8 @@ theorem extEulerPairing_eq_pathAlgebraEulerPairingK0
     simpa only [AddMonoidHom.comp_apply, AddEquiv.coe_toAddMonoidHom,
       LinearMap.toAddMonoidHom_coe, e, finiteModulesExactK0Equiv_of] using key Y x
 
-/-- **The Ext-Euler characteristic of two finitely generated modules over a finite-dimensional
-path algebra is the Ringel form of their dimension vectors.** -/
+/-- *The Ext-Euler characteristic of two finitely generated modules over a finite-dimensional
+path algebra is the Ringel form of their dimension vectors.* -/
 @[simp]
 theorem extEuler_eq_eulerForm_dimVector (X Y : ModuleCat (pathAlgebra k Q))
     [Module.Finite (pathAlgebra k Q) X] [Module.Finite (pathAlgebra k Q) Y]
@@ -136,7 +139,7 @@ theorem extEuler_eq_eulerForm_dimVector (X Y : ModuleCat (pathAlgebra k Q))
   simpa only [finiteModulesExactK0Equiv_of, extEulerPairing_of_of, pathAlgebraEulerPairingK0_of_of]
     using this
 
-/-- **The symmetrized Ext-Euler pairing is the polarized Tits form** of the dimension vectors. -/
+/-- *The symmetrized Ext-Euler pairing is the polarized Tits form* of the dimension vectors. -/
 theorem extEulerPairing_add_flip_eq_titsPolarForm
     (x y : ExactK0 (finiteModulesExactStructure (pathAlgebra k Q))) :
     extEulerPairing (isExtensionClosed_finiteModules (pathAlgebra k Q))

@@ -6,67 +6,81 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Crystal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of normal crystals
 
-For normal crystals `B₁` and `B₂` over a root datum with a base, the tensor product `B₁ ⊗ B₂` is
-the normal crystal on `B₁ × B₂` with weight `wt (x₁, x₂) = wt x₁ + wt x₂`, string lengths
+For normal crystals $`B_1` and $`B_2` over a root datum with a base, the tensor product
+$`B_1 \otimes B_2` is the normal crystal on $`B_1 \times B_2` with weight
+$`wt (x_1, x_2) = wt x_1 + wt x_2`, string lengths
 
-* `ε i (x₁, x₂) = ε i x₁ + (ε i x₂ - φ i x₁)`,
-* `φ i (x₁, x₂) = φ i x₂ + (φ i x₁ - ε i x₂)`
+* $`\varepsilon i (x_1, x_2) = \varepsilon i x_1 + (\varepsilon i x_2 - \varphi i x_1)`,
+* $`\varphi i (x_1, x_2) = \varphi i x_2 + (\varphi i x_1 - \varepsilon i x_2)`
 
-(truncated subtraction in `ℕ`), and root operators acting on one factor:
+(truncated subtraction in $`\mathbb{N}`), and root operators acting on one factor:
 
-* `e i (x₁, x₂) = (e i x₁, x₂)` if `ε i x₂ ≤ φ i x₁`, and `(x₁, e i x₂)` otherwise;
-* `f i (x₁, x₂) = (f i x₁, x₂)` if `ε i x₂ < φ i x₁`, and `(x₁, f i x₂)` otherwise.
+* $`e i (x_1, x_2) = (e i x_1, x_2)` if $`\varepsilon i x_2 \le \varphi i x_1`, and
+  $`(x_1, e i x_2)` otherwise;
+* $`f i (x_1, x_2) = (f i x_1, x_2)` if $`\varepsilon i x_2 < \varphi i x_1`, and $`(x_1, f i x_2)`
+  otherwise.
 
-If the operator on the factor it acts on returns `none` (standing for `0`), the operator on the
-tensor product returns `none` as well.
+If the operator on the factor it acts on returns {name}`none` (standing for $`0`), the operator on
+the tensor product returns {name}`none` as well.
 
-**Tie convention.** This is Kashiwara's convention: on a tie `φ i x₁ = ε i x₂` the raising
-operator acts on the left factor and the lowering operator on the right factor. It is the
-convention under which Littelmann's concatenation `π₁ * π₂` of paths corresponds to `π₁ ⊗ π₂`:
-on the concatenation, `e i` changes the path containing the first time at which the height
-`⟨π(t), α_i^∨⟩` attains its minimum, and `f i` the path containing the last such time. Bump and
-Schilling use the opposite convention, which is obtained from this one by exchanging the two
-factors.
+*Tie convention.* This is Kashiwara's convention: on a tie $`\varphi i x_1 = \varepsilon i x_2` the
+raising operator acts on the left factor and the lowering operator on the right factor. It is the
+convention under which Littelmann's concatenation $`\pi_1 \cdot \pi_2` of paths corresponds to
+$`\pi_1 \otimes \pi_2`: on the concatenation, $`e_i` changes the path containing the first time at
+which the height $`\langle \pi(t), \alpha_i^\vee \rangle` attains its minimum, and $`f_i` the path
+containing the last such time. Bump and Schilling use the opposite convention, which is obtained
+from this one by exchanging the two factors.
 
-In Kashiwara's form the string lengths are `ε i (x₁, x₂) = max (ε i x₁) (ε i x₂ - ⟨wt x₁, α_i^∨⟩)`
-and `φ i (x₁, x₂) = max (φ i x₂) (φ i x₁ + ⟨wt x₂, α_i^∨⟩)`; see
-`TauCeti.NormalCrystal.tensor_ε_eq_max` and `TauCeti.NormalCrystal.tensor_φ_eq_max`.
+In Kashiwara's form the string lengths are
+$`\varepsilon_i(x_1, x_2) = \max(\varepsilon_i(x_1), \varepsilon_i(x_2) - \langle \operatorname{wt}(x_1), \alpha_i^\vee \rangle)`
+and
+$`\varphi_i(x_1, x_2) = \max(\varphi_i(x_2), \varphi_i(x_1) + \langle \operatorname{wt}(x_2), \alpha_i^\vee \rangle)`;
+see {forward}`TauCeti.NormalCrystal.tensor_ε_eq_max` and
+{forward}`TauCeti.NormalCrystal.tensor_φ_eq_max`.
 
 ## Main definitions
 
-* `TauCeti.NormalCrystal.tensor`: the tensor product of two normal crystals.
-* `TauCeti.NormalCrystal.StrictHom.tensor`: the tensor product of two strict morphisms.
-* `TauCeti.NormalCrystal.tensorAssoc`, `TauCeti.NormalCrystal.tensorAssocInv`: the associator
-  `(B₁ ⊗ B₂) ⊗ B₃ → B₁ ⊗ (B₂ ⊗ B₃)` and its inverse, as strict morphisms.
-* `TauCeti.NormalCrystal.dualTensor`, `TauCeti.NormalCrystal.dualTensorInv`: the strict morphism
-  `(B₁ ⊗ B₂)^∨ → B₂^∨ ⊗ B₁^∨` exchanging the factors, and its inverse.
+* {forward}`TauCeti.NormalCrystal.tensor`: the tensor product of two normal crystals.
+* {forward}`TauCeti.NormalCrystal.StrictHom.tensor`: the tensor product of two strict morphisms.
+* {forward}`TauCeti.NormalCrystal.tensorAssoc`, {forward}`TauCeti.NormalCrystal.tensorAssocInv`: the
+  associator $`(B_1 \otimes B_2) \otimes B_3 \to B_1 \otimes (B_2 \otimes B_3)` and its inverse, as
+  strict morphisms.
+* {forward}`TauCeti.NormalCrystal.dualTensor`, {forward}`TauCeti.NormalCrystal.dualTensorInv`: the
+  strict morphism $`(B_1 \otimes B_2)^\vee \to B_2^\vee \otimes B_1^\vee` exchanging the factors,
+  and its inverse.
 
 ## Main results
 
-* `TauCeti.NormalCrystal.tensor_e_of_le`, `TauCeti.NormalCrystal.tensor_e_of_lt`,
-  `TauCeti.NormalCrystal.tensor_f_of_lt`, `TauCeti.NormalCrystal.tensor_f_of_le`: the tensor
-  product rule on each side of the tie.
-* `TauCeti.NormalCrystal.StrictHom.tensor_id`, `TauCeti.NormalCrystal.StrictHom.tensor_comp`:
-  functoriality of the tensor product in strict morphisms.
-* `TauCeti.NormalCrystal.tensorAssocInv_comp_tensorAssoc`,
-  `TauCeti.NormalCrystal.tensorAssoc_comp_tensorAssocInv`: associativity of the tensor product up
-  to strict isomorphism.
-* `TauCeti.NormalCrystal.dualTensorInv_comp_dualTensor`,
-  `TauCeti.NormalCrystal.dualTensor_comp_dualTensorInv`: `(B₁ ⊗ B₂)^∨ ≅ B₂^∨ ⊗ B₁^∨`.
+* {forward}`TauCeti.NormalCrystal.tensor_e_of_le`, {forward}`TauCeti.NormalCrystal.tensor_e_of_lt`,
+  {forward}`TauCeti.NormalCrystal.tensor_f_of_lt`, {forward}`TauCeti.NormalCrystal.tensor_f_of_le`:
+  the tensor product rule on each side of the tie.
+* {forward}`TauCeti.NormalCrystal.StrictHom.tensor_id`,
+  {forward}`TauCeti.NormalCrystal.StrictHom.tensor_comp`: functoriality of the tensor product in
+  strict morphisms.
+* {forward}`TauCeti.NormalCrystal.tensorAssocInv_comp_tensorAssoc`,
+  {forward}`TauCeti.NormalCrystal.tensorAssoc_comp_tensorAssocInv`: associativity of the tensor
+  product up to strict isomorphism.
+* {forward}`TauCeti.NormalCrystal.dualTensorInv_comp_dualTensor`,
+  {forward}`TauCeti.NormalCrystal.dualTensor_comp_dualTensorInv`:
+  $`(B_1 \otimes B_2)^\vee \cong B_2^\vee \otimes B_1^\vee`.
 
-These laws make `TauCeti.NormalCrystalCat` a monoidal category
-(`TauCeti.RepresentationTheory.Crystal.Category.Monoidal`).
+These laws make
+{name (scope := "TauCeti.RepresentationTheory.Crystal.Category.Basic")}`TauCeti.NormalCrystalCat` a
+monoidal category ({module -checked}`TauCeti.RepresentationTheory.Crystal.Category.Monoidal`).
 
 ## References
 
-* M. Kashiwara, *On crystal bases*, CMS Conf. Proc. 16 (1995), §7.
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* M. Kashiwara, _On crystal bases_, CMS Conf. Proc. 16 (1995), §7.
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   §2.
-* D. Bump and A. Schilling, *Crystal bases: representations and combinatorics*, World Scientific
+* D. Bump and A. Schilling, _Crystal bases: representations and combinatorics_, World Scientific
   (2017), Ch. 2.
 -/
 
@@ -86,9 +100,9 @@ section Tensor
 
 variable (c : NormalCrystal P b B₁) (d : NormalCrystal P b B₂)
 
-/-- The **tensor product** `B₁ ⊗ B₂` of two normal crystals, on the product type, with
-Kashiwara's tie convention: on a tie `φ i x₁ = ε i x₂` the raising operator acts on the left
-factor and the lowering operator on the right factor. -/
+/-- The *tensor product* $`B_1 \otimes B_2` of two normal crystals, on the product type, with
+Kashiwara's tie convention: on a tie $`\varphi i x_1 = \varepsilon i x_2` the raising operator acts
+on the left factor and the lowering operator on the right factor. -/
 def tensor : NormalCrystal P b (B₁ × B₂) where
   wt x := c.wt x.1 + d.wt x.2
   e i x := if d.ε i x.2 ≤ c.φ i x.1 then (c.e i x.1).map (·, x.2) else (d.e i x.2).map (x.1, ·)
@@ -211,16 +225,16 @@ theorem tensor_f_of_le (h : c.φ i x₁ ≤ d.ε i x₂) :
     (c.tensor d).f i (x₁, x₂) = (d.f i x₂).map (x₁, ·) :=
   ite_eq_right h.not_gt
 
-/-- Raising is undefined on `x₁ ⊗ x₂` exactly when it is undefined on `x₁` and the raising string
-length of `x₂` is at most the lowering string length of `x₁`. -/
+/-- Raising is undefined on $`x_1 \otimes x_2` exactly when it is undefined on {lean}`x₁` and the
+raising string length of {lean}`x₂` is at most the lowering string length of {lean}`x₁`. -/
 theorem tensor_e_eq_none_iff :
     (c.tensor d).e i (x₁, x₂) = none ↔ c.e i x₁ = none ∧ d.ε i x₂ ≤ c.φ i x₁ := by
   rw [← NormalCrystal.ε_eq_zero_iff, tensor_ε, ← c.ε_eq_zero_iff]
   dsimp only
   omega
 
-/-- Lowering is undefined on `x₁ ⊗ x₂` exactly when it is undefined on `x₂` and the lowering string
-length of `x₁` is at most the raising string length of `x₂`. -/
+/-- Lowering is undefined on $`x_1 \otimes x_2` exactly when it is undefined on {lean}`x₂` and the
+lowering string length of {lean}`x₁` is at most the raising string length of {lean}`x₂`. -/
 theorem tensor_f_eq_none_iff :
     (c.tensor d).f i (x₁, x₂) = none ↔ d.f i x₂ = none ∧ c.φ i x₁ ≤ d.ε i x₂ := by
   rw [← NormalCrystal.φ_eq_zero_iff, tensor_φ, ← d.φ_eq_zero_iff]
@@ -228,7 +242,8 @@ theorem tensor_f_eq_none_iff :
   omega
 
 /-- Kashiwara's form of the raising string length of a tensor product:
-`ε i (x₁ ⊗ x₂) = max (ε i x₁) (ε i x₂ - ⟨wt x₁, α_i^∨⟩)`. -/
+$`\varepsilon_i(x_1 \otimes x_2) = \max(\varepsilon_i(x_1), \varepsilon_i(x_2) - \langle \operatorname{wt}(x_1), \alpha_i^\vee \rangle)`.
+-/
 theorem tensor_ε_eq_max (i : b.support) (x : B₁ × B₂) :
     ((c.tensor d).ε i x : ℤ) =
       max (c.ε i x.1 : ℤ) (d.ε i x.2 - P.toLinearMap (c.wt x.1) (P.coroot i)) := by
@@ -237,7 +252,8 @@ theorem tensor_ε_eq_max (i : b.support) (x : B₁ × B₂) :
   omega
 
 /-- Kashiwara's form of the lowering string length of a tensor product:
-`φ i (x₁ ⊗ x₂) = max (φ i x₂) (φ i x₁ + ⟨wt x₂, α_i^∨⟩)`. -/
+$`\varphi_i(x_1 \otimes x_2) = \max(\varphi_i(x_2), \varphi_i(x_1) + \langle \operatorname{wt}(x_2), \alpha_i^\vee \rangle)`.
+-/
 theorem tensor_φ_eq_max (i : b.support) (x : B₁ × B₂) :
     ((c.tensor d).φ i x : ℤ) =
       max (d.φ i x.2 : ℤ) (c.φ i x.1 + P.toLinearMap (d.wt x.2) (P.coroot i)) := by
@@ -255,7 +271,7 @@ variable {B₄ : Type x₄} {B₅ : Type x₅} {B₆ : Type x₆}
   {c : NormalCrystal P b B₁} {c' : NormalCrystal P b B₂} {c'' : NormalCrystal P b B₃}
   {d : NormalCrystal P b B₄} {d' : NormalCrystal P b B₅} {d'' : NormalCrystal P b B₆}
 
-/-- The tensor product `ψ ⊗ χ` of two strict morphisms, acting factorwise. -/
+/-- The tensor product $`\psi \otimes \chi` of two strict morphisms, acting factorwise. -/
 def tensor (ψ : StrictHom c c') (χ : StrictHom d d') : StrictHom (c.tensor d) (c'.tensor d') where
   toFun := Prod.map ψ χ
   wt_toFun x := by simp
@@ -284,8 +300,8 @@ section Assoc
 
 variable (c : NormalCrystal P b B₁) (d : NormalCrystal P b B₂) (g : NormalCrystal P b B₃)
 
-/-- The **associator** `(B₁ ⊗ B₂) ⊗ B₃ → B₁ ⊗ (B₂ ⊗ B₃)` of the tensor product, a strict morphism
-with inverse `TauCeti.NormalCrystal.tensorAssocInv`. -/
+/-- The *associator* $`(B_1 \otimes B_2) \otimes B_3 \to B_1 \otimes (B_2 \otimes B_3)` of the
+tensor product, a strict morphism with inverse {forward}`TauCeti.NormalCrystal.tensorAssocInv`. -/
 def tensorAssoc : StrictHom ((c.tensor d).tensor g) (c.tensor (d.tensor g)) where
   toFun := Equiv.prodAssoc B₁ B₂ B₃
   wt_toFun x := by simp [add_assoc]
@@ -294,8 +310,8 @@ def tensorAssoc : StrictHom ((c.tensor d).tensor g) (c.tensor (d.tensor g)) wher
     simp only [Equiv.prodAssoc_apply, tensor_e, tensor_ε, tensor_φ]
     split_ifs <;> first | omega | simp [Option.map_map, Function.comp_def]
 
-/-- The inverse `B₁ ⊗ (B₂ ⊗ B₃) → (B₁ ⊗ B₂) ⊗ B₃` of the associator
-`TauCeti.NormalCrystal.tensorAssoc`. -/
+/-- The inverse $`B_1 \otimes (B_2 \otimes B_3) \to (B_1 \otimes B_2) \otimes B_3` of the associator
+{name}`TauCeti.NormalCrystal.tensorAssoc`. -/
 def tensorAssocInv : StrictHom (c.tensor (d.tensor g)) ((c.tensor d).tensor g) where
   toFun := (Equiv.prodAssoc B₁ B₂ B₃).symm
   wt_toFun x := by simp [add_assoc]
@@ -330,10 +346,10 @@ section Dual
 
 variable (c : NormalCrystal P b B₁) (d : NormalCrystal P b B₂)
 
-/-- The strict morphism `(B₁ ⊗ B₂)^∨ → B₂^∨ ⊗ B₁^∨` exchanging the two factors, with inverse
-`TauCeti.NormalCrystal.dualTensorInv`. Duality exchanges the two halves of the tie convention:
-on a tie the lowering operator of `B₁ ⊗ B₂` acts on its right factor, which is the left factor of
-`B₂^∨ ⊗ B₁^∨`, where raising acts on ties. -/
+/-- The strict morphism $`(B_1 \otimes B_2)^\vee \to B_2^\vee \otimes B_1^\vee` exchanging the two
+factors, with inverse {forward}`TauCeti.NormalCrystal.dualTensorInv`. Duality exchanges the two
+halves of the tie convention: on a tie the lowering operator of $`B_1 \otimes B_2` acts on its right
+factor, which is the left factor of $`B_2^\vee \otimes B_1^\vee`, where raising acts on ties. -/
 def dualTensor : StrictHom (c.tensor d).dual (d.dual.tensor c.dual) where
   toFun := Prod.swap
   wt_toFun x := by simp [add_comm]
@@ -342,7 +358,8 @@ def dualTensor : StrictHom (c.tensor d).dual (d.dual.tensor c.dual) where
     simp only [Prod.swap_prod_mk, tensor_e, dual_e, dual_ε, dual_φ, tensor_f]
     split_ifs <;> first | omega | simp [Option.map_map, Function.comp_def]
 
-/-- The inverse `B₂^∨ ⊗ B₁^∨ → (B₁ ⊗ B₂)^∨` of `TauCeti.NormalCrystal.dualTensor`. -/
+/-- The inverse $`B_2^\vee \otimes B_1^\vee \to (B_1 \otimes B_2)^\vee` of
+{name}`TauCeti.NormalCrystal.dualTensor`. -/
 def dualTensorInv : StrictHom (d.dual.tensor c.dual) (c.tensor d).dual where
   toFun := Prod.swap
   wt_toFun x := by simp [add_comm]

@@ -8,19 +8,22 @@ module
 public import TauCeti.Algebra.MonoidAlgebra.LocalRing
 public import TauCeti.RepresentationTheory.GroupAlgebra.Block.Basic
 import TauCeti.RingTheory.Idempotents.Primitive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The single block of a `p`-group
+# The single block of a $`p`-group
 
-Let `R` be a local ring in which the prime `p` is not a unit, for instance a field of
-characteristic `p`, and `G` a finite `p`-group. The group algebra `R[G]` is then a local ring
-(`TauCeti.MonoidAlgebra.isLocalRing_iff_isPGroup`), so its only idempotents are `0` and `1`, and
-`1` is its only block idempotent.
+Let $`R` be a local ring in which the prime $`p` is not a unit, for instance a field of
+characteristic $`p`, and $`G` a finite $`p`-group. The group algebra $`R[G]` is then a local ring
+({name}`TauCeti.MonoidAlgebra.isLocalRing_iff_isPGroup`), so its only idempotents are $`0` and $`1`,
+and $`1` is its only block idempotent.
 
 ## Main results
 
-* `TauCeti.isBlockIdempotent_one_of_isPGroup`: `1` is a block idempotent of `R[G]`.
-* `TauCeti.isBlockIdempotent_iff_eq_one_of_isPGroup`: it is the only one.
+* {forward}`TauCeti.isBlockIdempotent_one_of_isPGroup`: $`1` is a block idempotent of $`R[G]`.
+* {forward}`TauCeti.isBlockIdempotent_iff_eq_one_of_isPGroup`: it is the only one.
 -/
 
 public section
@@ -30,16 +33,17 @@ namespace TauCeti
 variable {R : Type*} [CommRing R] [IsLocalRing R] {p : ℕ} [Fact p.Prime] {G : Type*} [Group G]
   [Finite G]
 
-/-- **The group algebra of a `p`-group has the single block `1`**: for a local ring `R` in which
-`p` is not a unit and a finite `p`-group `G`, `1` is a block idempotent of `R[G]`. -/
+/-- *The group algebra of a {lean}`p`-group has the single block $`1`*: for a local ring {lean}`R`
+in which {lean}`p` is not a unit and a finite {lean}`p`-group {lean}`G`, $`1` is a block idempotent
+of $`R[G]`. -/
 theorem isBlockIdempotent_one_of_isPGroup (hp : ¬IsUnit (p : R)) (hG : IsPGroup p G) :
     IsBlockIdempotent (1 : Subalgebra.center R (MonoidAlgebra R G)) := by
   have := (MonoidAlgebra.isLocalRing_iff_isPGroup hp).2 hG
   exact .of_map (Subalgebra.center R (MonoidAlgebra R G)).val Subtype.val_injective
     (by simpa using (isPrimitiveIdempotent_one : IsPrimitiveIdempotent (1 : MonoidAlgebra R G)))
 
-/-- **`1` is the only block idempotent of the group algebra of a `p`-group**, for a local ring `R`
-in which `p` is not a unit and a finite `p`-group `G`. -/
+/-- *$`1` is the only block idempotent of the group algebra of a {lean}`p`-group*, for a local ring
+{lean}`R` in which {lean}`p` is not a unit and a finite {lean}`p`-group {lean}`G`. -/
 theorem isBlockIdempotent_iff_eq_one_of_isPGroup (hp : ¬IsUnit (p : R)) (hG : IsPGroup p G)
     {b : Subalgebra.center R (MonoidAlgebra R G)} : IsBlockIdempotent b ↔ b = 1 := by
   refine ⟨fun hb ↦ ?_, fun h ↦ h ▸ isBlockIdempotent_one_of_isPGroup hp hG⟩

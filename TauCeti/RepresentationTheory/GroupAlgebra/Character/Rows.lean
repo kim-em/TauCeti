@@ -15,75 +15,91 @@ import TauCeti.LinearAlgebra.Submodule.CommonUnitRow
 import TauCeti.RingTheory.FittingIdeal.Determinant
 import TauCeti.RingTheory.FittingIdeal.Span
 import TauCeti.RingTheory.MvPolynomial.RestrictSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tied rows for the characters
 
-This file proves the character step of Ribet's method to first order. Let `O` be a discrete
-valuation ring with valuation `v`, `J` a finite linear order, `R_J = O[X_j : j ∈ J]`, `G` a monoid
-and `u x : R_J[G] → A` (`x ∈ Y`) a family of representations. The generators are elements `δ v`
-(`v ∈ W`) and two finite families `g₀ i` (`i ∈ ι₀`) and `g k` (`k ∈ ι`) of `G`; the rows `z h` give
-coordinates of every `h - 1` in the `gen - 1` modulo the tie ideal
-`𝔞 = TauCeti.tieIdeal u p Prod.fst τ φ ε ρ₀` of the tied normalizer `ρ₀` of `(γ, a, c₁)`
-(`TauCeti.tiedNormalizer`); the *tied rows* are the rows tied modulo `𝔞`
-(`TauCeti.MonoidAlgebra.tiedRows`).
+This file proves the character step of Ribet's method to first order. Let $`O` be a discrete
+valuation ring with valuation $`v`, $`J` a finite linear order, $`R_J = O[X_j : j \in J]`, $`G` a
+monoid and $`u x : R_J[G] \to A` ($`x \in Y`) a family of representations. The generators are
+elements $`\delta v` ($`v \in W`) and two finite families $`g_0 i` ($`i \in \iota_0`) and $`g k`
+($`k \in \iota`) of $`G`; the rows $`z h` give coordinates of every $`h - 1` in the
+$`\operatorname{gen} - 1` modulo the tie ideal
+$`\mathfrak{a} = \operatorname{tieIdeal}(u, p, \operatorname{fst}, \tau, \varphi, \varepsilon, \rho_0)`
+({name}`TauCeti.tieIdeal`, with {name}`Prod.fst`) of the tied normalizer $`\rho_0` of
+$`(\gamma, a, c_1)` ({name}`TauCeti.tiedNormalizer`); the _tied rows_ are the rows tied modulo
+$`\mathfrak{a}` ({name}`TauCeti.MonoidAlgebra.tiedRows`).
 
-Let `η e : R_J[G] → R_J` (`e ∈ E`, a finite linear order) be the characters that send `h` to the
-constant `χ e h`, trivial at `γ` and at the `δ v`. Let `o v(X) (X - 1)` kill every `u x (δ v)`, let
-`p ≠ 0` with `ε j(χ e (φ k)) ≡ 1 mod p`, let `q e ∈ R_J[G]` act as `C` on `η e` and as `0` on the
-other characters, and let `ty : J → E` be monotone. Suppose that, for every `e`, every module of
-character cocycles for `χ e` (relative to the `u x`, vanishing at the `δ v`, at `γ` and `a`) has
-triangle cost `({j | ty j = e}, C, b e)` for `τ (j, true)`, `τ (j, false)`, `φ (j, true)`,
-`φ (j, false)` (`Submodule.HasTriangleCost`), and is detected by the `g k`
-(`Submodule.IsDetectedBy`). The main theorem `TauCeti.exists_tiedRows_det_map_eq` gives matrices
-`B e i` and weights `w e i` over `R_J` and, for each choice `i = (i e)_e`, a square matrix of tied
-rows whose determinant on `η e` is `c₀ det (B e (i e))`, `c₀ = (∏_v o v(1)) C^#ι`, such that
+Let $`\eta e : R_J[G] \to R_J` ($`e \in E`, a finite linear order) be the characters that send $`h`
+to the constant $`\chi e h`, trivial at $`\gamma` and at the $`\delta v`. Let $`o v(X) (X - 1)` kill
+every $`u x (\delta v)`, let $`p \ne 0` with $`\varepsilon j(\chi e (\varphi k)) \equiv 1 \bmod p`,
+let $`q e \in R_J[G]` act as $`C` on $`\eta e` and as $`0` on the other characters, and let
+$`ty : J \to E` be monotone. Suppose that, for every $`e`, every module of character cocycles for
+$`\chi e` (relative to the $`u x`, vanishing at the $`\delta v`, at $`\gamma` and $`a`) has triangle
+cost $`(\{j \mid ty j = e\}, C, b e)` for $`\tau (j, \mathrm{true})`, $`\tau (j, \mathrm{false})`,
+$`\varphi (j, \mathrm{true})`, $`\varphi (j, \mathrm{false})` ({name}`Submodule.HasTriangleCost`),
+and is detected by the $`g k` ({name}`Submodule.IsDetectedBy`). The main theorem
+{forward}`TauCeti.exists_tiedRows_det_map_eq` gives matrices $`B e i` and weights $`w e i` over
+$`R_J` and, for each choice $`i = (i e)_e`, a square matrix of tied rows whose determinant on
+$`\eta e` is $`c_0 \det (B e (i e))`, $`c_0 = (\prod_v o v(1)) C^{\#\iota}`, such that
 
-`∑_i w e i det (B e i) = Γ e ∏_{ty j = e} X_j + ζ e`,
+$`\sum_i w e i \det (B e i) = \Gamma e \prod_{ty j = e} X_j + \zeta e`,
 
-with `v(Γ e (0)) ≤ b e + (#{j | ty j = e} + #ι) v(C)` and `ζ e` in the colon ideal
-`(𝔫 : ∏_{ty j < e} X_j)` of the ideal `𝔫` spanned by the monomials that do not divide
-`∏_j X_j`; that is, no monomial of `ζ e ∏_{ty j < e} X_j` divides `∏_j X_j`.
+with $`v(\Gamma e (0)) \le b e + (\#\{j \mid ty j = e\} + \#\iota) v(C)` and $`\zeta e` in the colon
+ideal $`(\mathfrak{n} : \prod_{ty j < e} X_j)` of the ideal $`\mathfrak{n}` spanned by the monomials
+that do not divide $`\prod_j X_j`; that is, no monomial of $`\zeta e \prod_{ty j < e} X_j` divides
+$`\prod_j X_j`.
 
-For each character, the rows tied modulo `𝔞`, read on `η e` and with the coordinates of the `g₀ i`
-eliminated, form a module of relations whose module of functions consists of character cocycles
-(`TauCeti.isCharacterCocycle_of_mem_functionModule_tiedRows`); enlarged by the colon ideal, it has
-a triangle cost, and `Submodule.exists_mul_prod_X_mem_minorsIdeal_of_hasTriangleCost` puts a
-multiple of `∏_{ty j = e} X_j` in its Fitting ideal. Detection by the `g k` and duality with
-values in `O ⧸ (p)` give tied rows that are, on every character, the unit vectors on the
-coordinates of the `g₀ i`; they eliminate those coordinates, the elements `q e` glue the
-characters into one matrix, and the rows `o v(δ v) e_v` complete it to a square matrix of tied
-rows.
+For each character, the rows tied modulo $`\mathfrak{a}`, read on $`\eta e` and with the coordinates
+of the $`g_0 i` eliminated, form a module of relations whose module of functions consists of
+character cocycles ({name}`TauCeti.isCharacterCocycle_of_mem_functionModule_tiedRows`); enlarged by
+the colon ideal, it has a triangle cost, and
+{name}`Submodule.exists_mul_prod_X_mem_minorsIdeal_of_hasTriangleCost` puts a multiple of
+$`\prod_{ty j = e} X_j` in its Fitting ideal. Detection by the $`g k` and duality with values in
+$`O / (p)` give tied rows that are, on every character, the unit vectors on the coordinates of the
+$`g_0 i`; they eliminate those coordinates, the elements $`q e` glue the characters into one matrix,
+and the rows $`o v(\delta v) e_v` complete it to a square matrix of tied rows.
 
 ## Main results
 
-* `TauCeti.exists_tiedRows_det_map_eq`: the tied rows for the characters.
+* {forward}`TauCeti.exists_tiedRows_det_map_eq`: the tied rows for the characters.
 
 ## Provenance
 
-The statement and the structure of the proof follow grh-lean
-(https://github.com/lsernau/grh-lean, at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC): `New.Selmer.nonempty_characterRows`,
-`New.Selmer.exists_mem_fittingIdeal_character`, `New.Selmer.exists_unit_rows_mem_tiedRows`,
-`New.Selmer.det_map_polyChar_tame_rows` and
-`New.Selmer.exists_sum_mul_det_of_mem_fittingIdeal_evalRowAtChar` in
-`src/New/Congruences/FirstOrder/RibetMatrices.lean`, and `New.Selmer.exists_common_unit_row`,
-`New.Selmer.exists_rows_det_eq_pow_mul_det`, `New.Selmer.exists_unit_row`,
-`New.Selmer.exists_row_apply_eq_zero` and `New.Selmer.X_mem_colon_nonDivisorIdeal` in
-`src/New/Congruences/FirstOrder/FittingBlock.lean`. The general steps are credited in their API
-files: `New.Selmer.fittingIdeal.sup_smul_top_le` (`Submodule.minorsIdeal_sup_smul_top_le`),
-`New.Selmer.exists_common_unit_row` (`Submodule.exists_mem_forall_map_eq_ite`),
-`New.Selmer.exists_rows_det_eq_pow_mul_det` (`Matrix.det_eq_prod_mul_det_submatrix_inr_inr`),
-`New.Selmer.X_mem_colon_nonDivisorIdeal` (`MvPolynomial.X_mem_colon_restrictSupportIdeal`) and
-the duality step of `New.Selmer.exists_unit_row` and `New.Selmer.exists_row_apply_eq_zero`
-(`Submodule.mem_of_forall_mem_functionModule_apply_eq_zero`). Here the representations enter
-only through their extensions to `R_J[G]`, the coordinates are taken modulo the tie ideal, and
-the characters are any algebra maps sending each `h` to a constant.
+The statement and the structure of the proof follow grh-lean (https://github.com/lsernau/grh-lean,
+at commit [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC): the source's lemma that character rows exist, the source's lemma giving an element
+of the Fitting ideal for a character, the source's lemma putting unit rows in the tied rows, the
+source's lemma on the determinant of the tame rows under a polynomial character and the source's
+lemma giving a weighted sum of determinants from an element of the Fitting ideal of the rows
+evaluated at a character in [src/New/Congruences/FirstOrder/RibetMatrices.lean][RibetMatrices], and
+the source's common unit row lemma, the source's lemma writing a determinant of rows as a power
+times a determinant, the source's unit row lemma, the source's lemma giving a row that vanishes and
+[New.Selmer.X\_mem\_colon\_nonDivisorIdeal][FittingBlock-517] in
+[src/New/Congruences/FirstOrder/FittingBlock.lean][FittingBlock]. The general steps are credited in
+their API files: the source's lemma bounding the Fitting ideal enlarged by a multiple of the top
+module ({name}`Submodule.minorsIdeal_sup_smul_top_le`), the source's common unit row lemma
+({name}`Submodule.exists_mem_forall_map_eq_ite`), the source's lemma writing a determinant of rows
+as a power times a determinant ({name}`Matrix.det_eq_prod_mul_det_submatrix_inr_inr`), the source's
+lemma that a variable lies in the colon of the non-divisor ideal
+({name}`MvPolynomial.X_mem_colon_restrictSupportIdeal`) and the duality step of the source's unit
+row lemma and the source's lemma giving a row that vanishes
+({name}`Submodule.mem_of_forall_mem_functionModule_apply_eq_zero`). Here the representations enter
+only through their extensions to $`R_J[G]`, the coordinates are taken modulo the tie ideal, and the
+characters are any algebra maps sending each $`h` to a constant.
 
 ## References
 
-* J. Bellaïche and G. Chenevier, *Families of Galois representations and Selmer groups*,
+* J. Bellaïche and G. Chenevier, _Families of Galois representations and Selmer groups_,
   Astérisque 324 (2009), for Ribet's method.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[RibetMatrices]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/RibetMatrices.lean
+[FittingBlock]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/FittingBlock.lean
+[FittingBlock-517]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/FittingBlock.lean#L517
 -/
 
 public section
@@ -102,11 +118,12 @@ variable {O G J W ι₀ ι Y A : Type*} [CommRing O] [Monoid G] [Ring A]
   {z : G → W ⊕ ι₀ ⊕ ι → (MvPolynomial J O)[G]} {γ a : G} {c₁ : O}
   {η : (MvPolynomial J O)[G] →ₐ[MvPolynomial J O] MvPolynomial J O} {χ : G → O}
 
-/-- **Functions of tied rows read on a character are character cocycles.** Read the rows tied
-modulo the tie ideal on a character `η` sending each `h` to the constant `χ h`, with `χ γ = 1`,
-and then through a linear map `L` that kills the coordinates of the `δ v`. If `K` contains these
-images, every function of `K` along `z` is a character cocycle for `χ`, relative to the
-representations `u x`, vanishing at the `δ v`, at `γ` and `a`. -/
+/-- *Functions of tied rows read on a character are character cocycles.* Read the rows tied modulo
+the tie ideal on a character {lean}`η` sending each $`h` to the constant $`\chi h`, with
+{lean}`χ γ = 1`, and then through a linear map {lean}`L` that kills the coordinates of the
+$`\delta v`. If {lean}`K` contains these images, every function of {lean}`K` along {lean}`z` is a
+character cocycle for {lean}`χ`, relative to the representations $`u x`, vanishing at the
+$`\delta v`, at {lean}`γ` and {lean}`a`. -/
 private theorem isCharacterCocycle_of_mem_functionModule_map [DecidableEq W] [DecidableEq ι₀]
     [DecidableEq ι] {κ : Type*}
     (hz : ∀ h, ∑ i, z h i * (single (Sum.elim δ (Sum.elim g₀ g) i) 1 - 1) - (single h 1 - 1) ∈
@@ -133,7 +150,7 @@ private theorem isCharacterCocycle_of_mem_functionModule_map [DecidableEq W] [De
     exact ⟨Sum.inl v, rfl, by simp [hL]⟩
 
 omit [Fintype W] [Fintype ι₀] [Fintype ι] in
-/-- Reading a row on `η` and then through `L`. -/
+/-- Reading a row on {lean}`η` and then through {lean}`L`. -/
 private theorem comp_compLeft_apply {κ : Type*}
     (L : (W ⊕ ι₀ ⊕ ι → MvPolynomial J O) →ₗ[MvPolynomial J O] κ → MvPolynomial J O)
     (r : W ⊕ ι₀ ⊕ ι → (MvPolynomial J O)[G]) :
@@ -142,8 +159,8 @@ private theorem comp_compLeft_apply {κ : Type*}
   rfl
 
 omit [Module O A] [IsScalarTower O (MvPolynomial J O) A] in
-/-- If `K` contains the tied rows read on `η` and through `L`, it contains the row of `z (gen j)`
-minus `L` of the unit row `j`. -/
+/-- If {lean}`K` contains the tied rows read on {lean}`η` and through {lean}`L`, it contains the row
+of $`z(\operatorname{gen}(j))` minus {lean}`L` of the unit row {lean}`j`. -/
 private theorem sub_single_mem_of_forall_tiedRows [DecidableEq W] [DecidableEq ι₀]
     [DecidableEq ι] {κ : Type*}
     (hz : ∀ h, ∑ i, z h i * (single (Sum.elim δ (Sum.elim g₀ g) i) 1 - 1) - (single h 1 - 1) ∈
@@ -160,10 +177,10 @@ private theorem sub_single_mem_of_forall_tiedRows [DecidableEq W] [DecidableEq �
     (Pi.apply_single (fun _ ↦ η) (fun _ ↦ map_zero η) j 1 k).trans (by rw [map_one])
   rwa [← comp_compLeft_apply, map_sub, comp_compLeft_apply, comp_compLeft_apply, hsingle] at h
 
-/-- **Unit rows on one character.** If every module of character cocycles for `χ` is detected by
-the `g k`, then for each `i` some tied row is, on `η`, the unit vector `i` on the coordinates of
-the `g₀`: the image of `z (g₀ i)` is forced into the tied rows by duality with values in
-`O ⧸ (p)`. -/
+/-- *Unit rows on one character.* If every module of character cocycles for {lean}`χ` is detected by
+the $`g k`, then for each {lean}`i` some tied row is, on {lean}`η`, the unit vector {lean}`i` on the
+coordinates of the {lean}`g₀`: the image of {lean}`z (g₀ i)` is forced into the tied rows by duality
+with values in $`O / (p)`. -/
 private theorem exists_mem_tiedRows_map_eq_ite [IsDomain O] [IsPrincipalIdealRing O]
     [DecidableEq ι₀] (hp : p ≠ 0)
     (hz : ∀ h, ∑ i, z h i * (single (Sum.elim δ (Sum.elim g₀ g) i) 1 - 1) - (single h 1 - 1) ∈
@@ -223,12 +240,13 @@ private theorem exists_mem_tiedRows_map_eq_ite [IsDomain O] [IsPrincipalIdealRin
   rw [comp_compLeft_apply] at hrL
   simpa [L, Pi.single_apply] using congrFun hrL j
 
-/-- **The triangle step for one character.** Read the tied rows on `η` and through a linear map
-`L` that kills the coordinates of the `δ v` and sends the unit row of `g k` to the unit vector
-`k`, and let `𝔮` contain the variables `X i` of the types `ty i < e`. If every module of character
-cocycles for `χ` has triangle cost `({j | ty j = e}, C, b)`, then some `Γ` with
-`v(Γ(0)) ≤ b + (#{j | ty j = e} + #ι) v(C)` has `Γ ∏_{ty j = e} X_j` in the Fitting ideal of
-the image enlarged by `𝔮 • ⊤`. -/
+/-- *The triangle step for one character.* Read the tied rows on {lean}`η` and through a linear map
+{lean}`L` that kills the coordinates of the $`\delta v` and sends the unit row of $`g k` to the unit
+vector $`k`, and let {lean}`𝔮` contain the variables $`X i` of the types
+$`\operatorname{ty}(i) < e`. If every module of character cocycles for {lean}`χ` has triangle cost
+{lean}`({j | ty j = e}, C, b)`, then some $`\Gamma` with
+$`v(\Gamma(0)) \le b + (\#\{j \mid ty j = e\} + \#\iota) v(C)` has $`\Gamma \prod_{ty j = e} X_j` in
+the Fitting ideal of the image enlarged by $`\mathfrak{q} \cdot \top`. -/
 private theorem exists_mul_prod_X_mem_minorsIdeal_sup [IsDomain O] [IsDiscreteValuationRing O]
     [Fintype J] [LinearOrder J] {E : Type*} [LinearOrder E] [DecidableEq W] [DecidableEq ι₀]
     [DecidableEq ι] (hp : p ≠ 0)
@@ -298,12 +316,13 @@ private theorem exists_mul_prod_X_mem_minorsIdeal_sup [IsDomain O] [IsDiscreteVa
     (h_cost _ fun c hc ↦ isCharacterCocycle_of_mem_functionModule_map hz hη hγ L hL hK hc) hpN
     hgen (fun j ↦ htie (j, true)) (fun j ↦ htie (j, false)) hI
 
-/-- **The Fitting block of one character.** Read the tied rows on `η`, with the coordinates of the
-`g₀` eliminated by rows `ν i` that `η` reads as the unit vectors there. If every module of
-character cocycles for `χ` has triangle cost `({j | ty j = e}, C, b)`, then some combination
-`∑_m w m det (B m)` of determinants of matrices whose rows lift to tied rows vanishing on the
-coordinates of the `g₀` under `η` is `Γ ∏_{ty j = e} X_j + ζ`, with `ζ ∏_{ty j < e} X_j` free of
-monomials dividing `∏_j X_j` and `v(Γ(0)) ≤ b + (#{j | ty j = e} + #ι) v(C)`. -/
+/-- *The Fitting block of one character.* Read the tied rows on {lean}`η`, with the coordinates of
+the {lean}`g₀` eliminated by rows $`\nu i` that {lean}`η` reads as the unit vectors there. If every
+module of character cocycles for {lean}`χ` has triangle cost {lean}`({j | ty j = e}, C, b)`, then
+some combination $`\sum_m w m \det (B m)` of determinants of matrices whose rows lift to tied rows
+vanishing on the coordinates of the {lean}`g₀` under {lean}`η` is
+$`\Gamma \prod_{ty j = e} X_j + \zeta`, with $`\zeta \prod_{ty j < e} X_j` free of monomials
+dividing $`\prod_j X_j` and $`v(\Gamma(0)) \le b + (\#\{j \mid ty j = e\} + \#\iota) v(C)`. -/
 private theorem exists_sum_mul_det_eq_mul_prod_X_add [IsDomain O] [IsDiscreteValuationRing O]
     [Fintype J] [LinearOrder J] {E : Type*} [LinearOrder E] [DecidableEq ι₀] [DecidableEq ι]
     (hp : p ≠ 0)
@@ -366,25 +385,29 @@ private theorem exists_sum_mul_det_eq_mul_prod_X_add [IsDomain O] [IsDiscreteVal
     rw [smul_eq_mul] at h
     exact MvPolynomial.notMem_support_iff.1 fun hs ↦ h hs hd'
 
-/-- **Tied rows for the characters** (Ribet's method to first order). Let `O` be a discrete
-valuation ring, `R_J = O[X_j : j ∈ J]` for a finite linear order `J`, and `u x : R_J[G] → A`
-(`x ∈ Y`) representations of the monoid `G`. Let the rows `z h` give coordinates of the `h - 1` in
-the `gen - 1`, for the generators `gen = (δ v, g₀ i, g k)`, modulo the tie ideal of the tied
-normalizer of `(γ, a, c₁)`. Let `η e` (`e ∈ E`, a finite linear order) be characters sending each
-`h` to the constant `χ e h`, trivial at `γ` and at the `δ v`; let `o v(X) (X - 1)` kill every
-`u x (δ v)`; let `p ≠ 0`, with `ε j(χ e (φ k)) ≡ 1 mod p`; let `q e` act as `C` on `η e` and as `0`
-on the other characters, and `ty : J → E` be monotone. Suppose that, for every `e`, every module of
-character cocycles for `χ e` (relative to the `u x`, vanishing at the `δ v`, at `γ` and `a`) has
-triangle cost `({j | ty j = e}, C, b e)` for `τ (j, true)`, `τ (j, false)`, `φ (j, true)`,
-`φ (j, false)`, and is detected by the `g k`.
+/-- *Tied rows for the characters* (Ribet's method to first order). Let {lean}`O` be a discrete
+valuation ring, $`R_J = O[X_j : j \in J]` for a finite linear order {lean}`J`, and
+$`u x : R_J[G] \to A` ($`x \in Y`) representations of the monoid {lean}`G`. Let the rows $`z h` give
+coordinates of the $`h - 1` in the $`\operatorname{gen} - 1`, for the generators
+$`\operatorname{gen} = (\delta v, g_0 i, g k)`, modulo the tie ideal of the tied normalizer of
+$`(\gamma, a, c_1)`. Let $`\eta e` ($`e \in E`, a finite linear order) be characters sending each
+$`h` to the constant $`\chi e h`, trivial at {lean}`γ` and at the $`\delta v`; let $`o v(X) (X - 1)`
+kill every $`u x (\delta v)`; let $`p \ne 0`, with
+$`\varepsilon j(\chi e (\varphi k)) \equiv 1 \bmod p`; let $`q e` act as {lean}`C` on $`\eta e` and
+as $`0` on the other characters, and $`ty : J \to E` be monotone. Suppose that, for every $`e`,
+every module of character cocycles for $`\chi e` (relative to the $`u x`, vanishing at the
+$`\delta v`, at {lean}`γ` and {lean}`a`) has triangle cost $`(\{j \mid ty j = e\}, C, b e)` for
+$`\tau (j, \mathrm{true})`, $`\tau (j, \mathrm{false})`, $`\varphi (j, \mathrm{true})`,
+$`\varphi (j, \mathrm{false})`, and is detected by the $`g k`.
 
-Then there are matrices `B e m` and weights `w e m` over `R_J` and, for each choice
-`i = (i e)_e`, a square matrix `M i` of tied rows with
-`det (η e (M i)) = (∏_v o v(1)) C^#ι det (B e (i e))` for every `e`, such that
-`∑_m w e m det (B e m) = Γ e ∏_{ty j = e} X_j + ζ e`, where no monomial of
-`ζ e ∏_{ty j < e} X_j` divides `∏_j X_j` (so `ζ e` lies in the colon ideal `(𝔫 : ∏_{ty j < e} X_j)`
-of the ideal `𝔫` spanned by the monomials that do not divide `∏_j X_j`) and
-`v(Γ e (0)) ≤ b e + (#{j | ty j = e} + #ι) v(C)`. -/
+Then there are matrices $`B e m` and weights $`w e m` over $`R_J` and, for each choice
+$`i = (i e)_e`, a square matrix $`M i` of tied rows with
+$`\det (\eta e (M i)) = (\prod_v o v(1)) C^{\#\iota} \det (B e (i e))` for every $`e`, such that
+$`\sum_m w e m \det (B e m) = \Gamma e \prod_{ty j = e} X_j + \zeta e`, where no monomial of
+$`\zeta e \prod_{ty j < e} X_j` divides $`\prod_j X_j` (so $`\zeta e` lies in the colon ideal
+$`(\mathfrak{n} : \prod_{ty j < e} X_j)` of the ideal $`\mathfrak{n}` spanned by the monomials that
+do not divide $`\prod_j X_j`) and
+$`v(\Gamma e (0)) \le b e + (\#\{j \mid ty j = e\} + \#\iota) v(C)`. -/
 theorem exists_tiedRows_det_map_eq [IsDomain O] [IsDiscreteValuationRing O] [Fintype J]
     [LinearOrder J] {E : Type*} [Finite E] [LinearOrder E] [DecidableEq W] [DecidableEq ι₀]
     [DecidableEq ι]

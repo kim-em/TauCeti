@@ -10,71 +10,83 @@ public import TauCeti.RepresentationTheory.Intertwining.Span
 import TauCeti.LinearAlgebra.LinearMap.Ker
 import Mathlib.LinearAlgebra.DirectSum.Finite
 import Mathlib.RingTheory.TensorProduct.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenquotients of families of representations
 
-Let `K` and `L` be semirings with `L` a `K`-module (from the scalar extension on, `L` is an algebra
-over a commutative semiring `K`), `Γ` a monoid and `ρ i` representations of `Γ` on `K`-modules
-`V i`, indexed by `i : ι`, each with a family of `K`-linear operators `T i s` (`s : S`), and let
-`θ : S → L`. A family of `K`-linear maps `G i : V i → W` into an `L`-representation `σ` of `Γ`, on
-a module `W` whose `K`- and `L`-actions form a scalar tower, is an *eigenfamily*
-(`TauCeti.IsEigenFamily`) if every `G i` is `Γ`-equivariant and `G i ∘ T i s = θ s • G i`. An
-*eigenquotient* (`TauCeti.IsEigenQuotient`) is an eigenfamily `F i : V i → Q` into a
-representation `r` on an `L`-module `Q` whose images span `Q` over `L` and through which every
-eigenfamily into an `L`-representation (with a scalar tower, on a module in the universe of
-`L ⊗[K] ⨁ i, V i`) factors uniquely by an `L`-linear map. An `L`-linear map that is equivariant
-on a spanning family intertwines (`TauCeti.isIntertwiningMap_of_span_eq_top`); in particular the
-factor map does (`TauCeti.IsEigenQuotient.isIntertwiningMap`). The map `L ⊗[K] ⨁ i, V i → Q`
-induced by a family `F` is surjective exactly when the images of the `F i` span
-(`TauCeti.liftBaseChange_toModule_surjective_iff`); for an eigenquotient it is surjective and
-equivariant (`TauCeti.IsEigenQuotient.liftBaseChange_surjective`,
-`TauCeti.IsEigenQuotient.isIntertwiningMap_liftBaseChange`).
+Let $`K` and $`L` be semirings with $`L` a $`K`-module (from the scalar extension on, $`L` is an
+algebra over a commutative semiring $`K`), $`\Gamma` a monoid and $`\rho i` representations of
+$`\Gamma` on $`K`-modules $`V(i)`, indexed by $`i : \iota`, each with a family of $`K`-linear
+operators $`T(i, s)` ($`s : S`), and let $`\theta : S \to L`. A family of $`K`-linear maps
+$`G i : V i \to W` into an $`L`-representation $`\sigma` of $`\Gamma`, on a module $`W` whose $`K`-
+and $`L`-actions form a scalar tower, is an _eigenfamily_ ({forward}`TauCeti.IsEigenFamily`) if
+every $`G(i)` is $`\Gamma`-equivariant and $`G i \circ T i s = \theta s \cdot G i`. An
+_eigenquotient_ ({forward}`TauCeti.IsEigenQuotient`) is an eigenfamily $`F i : V i \to Q` into a
+representation $`r` on an $`L`-module $`Q` whose images span $`Q` over $`L` and through which every
+eigenfamily into an $`L`-representation (with a scalar tower, on a module in the universe of
+$`L \otimes_{K} \bigoplus i, V i`) factors uniquely by an $`L`-linear map. An $`L`-linear map that
+is equivariant on a spanning family intertwines ({name}`TauCeti.isIntertwiningMap_of_span_eq_top`);
+in particular the factor map does ({forward}`TauCeti.IsEigenQuotient.isIntertwiningMap`). The map
+$`L \otimes_{K} \bigoplus i, V i \to Q` induced by a family $`F` is surjective exactly when the
+images of the $`F(i)` span ({name}`TauCeti.liftBaseChange_toModule_surjective_iff`); for an
+eigenquotient it is surjective and equivariant
+({forward}`TauCeti.IsEigenQuotient.liftBaseChange_surjective`,
+{forward}`TauCeti.IsEigenQuotient.isIntertwiningMap_liftBaseChange`).
 
-For a commutative ring `L` such a quotient always exists
-(`TauCeti.isEigenQuotient_eigenQuotientMap`): it is the quotient `TauCeti.EigenQuotient` of
-`L ⊗[K] ⨁ i, V i`, with the scalar extension `Representation.baseChange` of
-`Representation.directSum ρ`, by the `L`-span
-`TauCeti.eigenRelations` of the `Γ`-translates of the elements `1 ⊗ T i s x - θ s • (1 ⊗ x)`,
-that is, the largest `Γ`-stable quotient in which `1 ⊗ T i s x` and `θ s • (1 ⊗ x)` have the same
-image. Every eigenfamily, into a module in any universe, kills the eigenrelations
-(`TauCeti.IsEigenFamily.eigenRelations_le_ker`) and factors uniquely through the construction
-(`TauCeti.existsUnique_comp_eigenQuotientMap`). No compatibility between the operators `T i s`
-and the action of `Γ` is needed; when the `T i s` commute with `Γ`, the span of the untranslated
-elements is already `Γ`-stable (`TauCeti.eigenRelations_eq_span_of_commute`). The kernel of the
-map `L ⊗[K] ⨁ i, V i → Q` induced by any eigenquotient is `TauCeti.eigenRelations`
-(`TauCeti.IsEigenQuotient.ker_liftBaseChange`). When `L` is a field, `ι` is finite and every `V i`
-is a finite `K`-module, reading the quotient in a basis gives an eigenquotient on `L^N`
-(`TauCeti.exists_isEigenQuotient`; `N` may be `0`).
+For a commutative ring $`L` such a quotient always exists
+({forward}`TauCeti.isEigenQuotient_eigenQuotientMap`): it is the quotient
+{forward}`TauCeti.EigenQuotient` of $`L \otimes_{K} \bigoplus i, V i`, with the scalar extension
+{name}`Representation.baseChange` of $`\bigoplus_i \rho(i)`, by the $`L`-span
+{forward}`TauCeti.eigenRelations` of the $`\Gamma`-translates of the elements
+$`1 \otimes T i s x - \theta s \cdot (1 \otimes x)`, that is, the largest $`\Gamma`-stable quotient
+in which $`1 \otimes T i s x` and $`\theta s \cdot (1 \otimes x)` have the same image. Every
+eigenfamily, into a module in any universe, kills the eigenrelations
+({forward}`TauCeti.IsEigenFamily.eigenRelations_le_ker`) and factors uniquely through the
+construction ({forward}`TauCeti.existsUnique_comp_eigenQuotientMap`). No compatibility between the
+operators $`T(i, s)` and the action of $`\Gamma` is needed; when the $`T(i, s)` commute with
+$`\Gamma`, the span of the untranslated elements is already $`\Gamma`-stable
+({forward}`TauCeti.eigenRelations_eq_span_of_commute`). The kernel of the map
+$`L \otimes_{K} \bigoplus i, V i \to Q` induced by any eigenquotient is
+{forward}`TauCeti.eigenRelations` ({forward}`TauCeti.IsEigenQuotient.ker_liftBaseChange`). When $`L`
+is a field, $`\iota` is finite and every $`V(i)` is a finite $`K`-module, reading the quotient in a
+basis gives an eigenquotient on $`L^N` ({forward}`TauCeti.exists_isEigenQuotient`; $`N` may be
+$`0`).
 
 ## Main definitions
 
-* `TauCeti.IsEigenFamily`: equivariant maps on which the operators act by the given eigenvalues.
-* `TauCeti.IsEigenQuotient`: the universal eigenfamily into a representation.
-* `TauCeti.eigenRelations`, `TauCeti.EigenQuotient`, `TauCeti.eigenQuotientRep`,
-  `TauCeti.eigenQuotientMap`: the construction of an eigenquotient.
+* {forward}`TauCeti.IsEigenFamily`: equivariant maps on which the operators act by the given
+  eigenvalues.
+* {forward}`TauCeti.IsEigenQuotient`: the universal eigenfamily into a representation.
+* {forward}`TauCeti.eigenRelations`, {forward}`TauCeti.EigenQuotient`,
+  {forward}`TauCeti.eigenQuotientRep`, {forward}`TauCeti.eigenQuotientMap`: the construction of an
+  eigenquotient.
 
 ## Main results
 
-* `TauCeti.IsEigenQuotient.linearMap_ext`: maps out of an eigenquotient agreeing after every `F i`
-  are equal.
-* `TauCeti.IsEigenQuotient.isIntertwiningMap`: the factor map of an eigenfamily is equivariant.
-* `TauCeti.IsEigenQuotient.span_range_smul_eq_top`: the images of the maps `x ↦ l • F i x` span
-  over `K`.
-* `TauCeti.IsEigenQuotient.liftBaseChange_surjective`,
-  `TauCeti.IsEigenQuotient.isIntertwiningMap_liftBaseChange`: the induced map out of the scalar
-  extension is surjective and equivariant.
-* `TauCeti.IsEigenQuotient.conj`: an eigenquotient transported along a linear equivalence.
-* `TauCeti.existsUnique_comp_eigenQuotientMap`, `TauCeti.isEigenQuotient_eigenQuotientMap`: the
-  construction is an eigenquotient, with factorization into targets in any universe.
-* `TauCeti.exists_isEigenQuotient`: existence of an eigenquotient on `L^N`.
-* `TauCeti.IsEigenQuotient.ker_liftBaseChange`: the kernel of the induced map from the scalar
-  extension is the span of the eigenrelations.
+* {forward}`TauCeti.IsEigenQuotient.linearMap_ext`: maps out of an eigenquotient agreeing after
+  every $`F(i)` are equal.
+* {forward}`TauCeti.IsEigenQuotient.isIntertwiningMap`: the factor map of an eigenfamily is
+  equivariant.
+* {forward}`TauCeti.IsEigenQuotient.span_range_smul_eq_top`: the images of the maps
+  $`x \mapsto l \cdot F i x` span over $`K`.
+* {forward}`TauCeti.IsEigenQuotient.liftBaseChange_surjective`,
+  {forward}`TauCeti.IsEigenQuotient.isIntertwiningMap_liftBaseChange`: the induced map out of the
+  scalar extension is surjective and equivariant.
+* {forward}`TauCeti.IsEigenQuotient.conj`: an eigenquotient transported along a linear equivalence.
+* {forward}`TauCeti.existsUnique_comp_eigenQuotientMap`,
+  {forward}`TauCeti.isEigenQuotient_eigenQuotientMap`: the construction is an eigenquotient, with
+  factorization into targets in any universe.
+* {forward}`TauCeti.exists_isEigenQuotient`: existence of an eigenquotient on $`L^N`.
+* {forward}`TauCeti.IsEigenQuotient.ker_liftBaseChange`: the kernel of the induced map from the
+  scalar extension is the span of the eigenrelations.
 
 ## References
 
-* Compare the definitions `New.Variety.IsEigenQuotient` and
-  `New.Variety.exists_isEigenQuotient` in the folder `grh` of
+* Compare the definitions New.Variety.IsEigenQuotient and
+  the source's existence theorem for eigenquotients in the folder grh of
   https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207.
 -/
 
@@ -93,35 +105,37 @@ section Definitions
 variable [Semiring K] [Semiring L] [Module K L] [Monoid Γ]
   [∀ i, AddCommMonoid (V i)] [∀ i, Module K (V i)]
 
-/-- A family of `K`-linear maps `G i : V i → W` into an `L`-linear representation `σ` of `Γ`, on a
-module `W` whose `K`- and `L`-actions form a scalar tower, is an *eigenfamily* for the
-representations `ρ i`, the operators `T i s` and the eigenvalues `θ s` if every `G i` is
-`Γ`-equivariant and `G i ∘ T i s = θ s • G i`. -/
+/-- A family of {lean}`K`-linear maps $`G i : V i \to W` into an {lean}`L`-linear representation
+{lean}`σ` of {lean}`Γ`, on a module {lean}`W` whose {lean}`K`- and {lean}`L`-actions form a scalar
+tower, is an _eigenfamily_ for the representations $`\rho i`, the operators $`T(i, s)` and the
+eigenvalues $`\theta s` if every $`G(i)` is {lean}`Γ`-equivariant and
+$`G i \circ T i s = \theta s \cdot G i`. -/
 @[mk_iff]
 structure IsEigenFamily (ρ : ∀ i, Representation K Γ (V i)) (T : ∀ i, S → Module.End K (V i))
     (θ : S → L) {W : Type*} [AddCommMonoid W] [Module L W] [Module K W] [IsScalarTower K L W]
     (σ : Representation L Γ W) (G : ∀ i, V i →ₗ[K] W) : Prop where
-  /-- Every map of the family is `Γ`-equivariant. -/
+  /-- Every map of the family is {lean}`Γ`-equivariant. -/
   map_apply (i : ι) (g : Γ) (x : V i) : G i (ρ i g x) = σ g (G i x)
-  /-- The operator `T i s` acts through `G i` by the scalar `θ s`. -/
+  /-- The operator {lean}`T i s` acts through {lean}`G i` by the scalar {lean}`θ s`. -/
   map_eigen (i : ι) (s : S) (x : V i) : G i (T i s x) = θ s • G i x
 
-/-- An *eigenquotient* of the representations `ρ i` for the operators `T i s` and the eigenvalues
-`θ s` is an eigenfamily `F i : V i → Q` into a representation `r` of `Γ` on an `L`-module `Q`
-whose images span `Q` over `L`, and through which every eigenfamily `G` factors uniquely: for
-every `L`-linear representation on a module `W` in the universe of `L ⊗[K] ⨁ i, V i` whose `K`-
-and `L`-actions form a scalar tower, there is exactly one `L`-linear `φ : Q → W` with
-`φ ∘ F i = G i` for every `i`. -/
+/-- An _eigenquotient_ of the representations $`\rho i` for the operators $`T(i, s)` and the
+eigenvalues $`\theta s` is an eigenfamily $`F i : V i \to Q` into a representation {lean}`r` of
+{lean}`Γ` on an {lean}`L`-module {lean}`Q` whose images span {lean}`Q` over {lean}`L`, and through
+which every eigenfamily $`G` factors uniquely: for every {lean}`L`-linear representation on a module
+$`W` in the universe of $`L \otimes_{K} \bigoplus i, V i` whose {lean}`K`- and {lean}`L`-actions
+form a scalar tower, there is exactly one {lean}`L`-linear $`\varphi : Q \to W` with
+$`\varphi \circ F i = G i` for every $`i`. -/
 @[mk_iff]
 structure IsEigenQuotient (ρ : ∀ i, Representation K Γ (V i))
     (T : ∀ i, S → Module.End K (V i)) (θ : S → L) {Q : Type*} [AddCommMonoid Q] [Module L Q]
     [Module K Q] [IsScalarTower K L Q] (r : Representation L Γ Q) (F : ∀ i, V i →ₗ[K] Q) : Prop
     extends IsEigenFamily ρ T θ r F where
-  /-- The images of the maps `F i` span `Q` over `L`. -/
+  /-- The images of the maps $`F(i)` span {lean}`Q` over {lean}`L`. -/
   span_eq_top : Submodule.span L (⋃ i, Set.range (F i)) = ⊤
-  /-- Every eigenfamily into an `L`-linear representation on a module in the universe of
-  `L ⊗[K] ⨁ i, V i`, whose `K`- and `L`-actions form a scalar tower, factors uniquely through the
-  `F i`. -/
+  /-- Every eigenfamily into an {lean}`L`-linear representation on a module in the universe of
+  $`L \otimes_{K} \bigoplus i, V i`, whose {lean}`K`- and {lean}`L`-actions form a scalar tower,
+  factors uniquely through the $`F(i)`. -/
   existsUnique_comp (W : Type max u v w) [AddCommMonoid W] [Module L W] [Module K W]
     [IsScalarTower K L W] (σ : Representation L Γ W) (G : ∀ i, V i →ₗ[K] W) :
     IsEigenFamily ρ T θ σ G → ∃! φ : Q →ₗ[L] W, ∀ i, φ.restrictScalars K ∘ₗ F i = G i
@@ -130,20 +144,21 @@ variable {ρ : ∀ i, Representation K Γ (V i)} {T : ∀ i, S → Module.End K 
   {Q : Type*} [AddCommMonoid Q] [Module L Q] [Module K Q] [IsScalarTower K L Q]
   {r : Representation L Γ Q} {F : ∀ i, V i →ₗ[K] Q}
 
-/-- The images of the `F i` of an eigenquotient, indexed by `Σ i, V i`, span. -/
+/-- The images of the $`F(i)` of an eigenquotient, indexed by {lean}`Σ i, V i`, span. -/
 theorem IsEigenQuotient.span_range_sigma_eq_top (h : IsEigenQuotient ρ T θ r F) :
     Submodule.span L (Set.range fun p : Σ i, V i => F p.1 p.2) = ⊤ := by
   rw [Set.range_sigma_eq_iUnion_range]
   exact h.span_eq_top
 
-/-- Two `L`-linear maps out of an eigenquotient are equal if they agree after every `F i`. -/
+/-- Two {lean}`L`-linear maps out of an eigenquotient are equal if they agree after every $`F(i)`.
+-/
 theorem IsEigenQuotient.linearMap_ext {W : Type*} [AddCommMonoid W] [Module L W]
     (h : IsEigenQuotient ρ T θ r F) {φ ψ : Q →ₗ[L] W}
     (hφψ : ∀ i x, φ (F i x) = ψ (F i x)) : φ = ψ :=
   LinearMap.ext_on_range h.span_range_sigma_eq_top fun p => hφψ p.1 p.2
 
-/-- An `L`-linear map `φ` with `φ ∘ F i = G i` for a `Γ`-equivariant family `G` intertwines the
-two representations. -/
+/-- An {lean}`L`-linear map {lean}`φ` with $`\varphi \circ F i = G i` for a {lean}`Γ`-equivariant
+family {lean}`G` intertwines the two representations. -/
 theorem IsEigenQuotient.isIntertwiningMap {W : Type*} [AddCommMonoid W] [Module L W] [Module K W]
     [IsScalarTower K L W] {σ : Representation L Γ W} {G : ∀ i, V i →ₗ[K] W}
     (h : IsEigenQuotient ρ T θ r F) (hG : ∀ i g x, G i (ρ i g x) = σ g (G i x))
@@ -152,7 +167,7 @@ theorem IsEigenQuotient.isIntertwiningMap {W : Type*} [AddCommMonoid W] [Module 
     have hx (z : V i) : φ (F i z) = G i z := LinearMap.congr_fun (hφ i) z
     rw [← h.map_apply, hx, hx, hG]
 
-/-- An eigenquotient transported along an `L`-linear equivalence `e : Q ≃ Q'` is an
+/-- An eigenquotient transported along an {lean}`L`-linear equivalence $`e : Q \simeq Q'` is an
 eigenquotient. -/
 theorem IsEigenQuotient.conj {Q' : Type*} [AddCommMonoid Q'] [Module L Q'] [Module K Q']
     [IsScalarTower K L Q'] (h : IsEigenQuotient ρ T θ r F) (e : Q ≃ₗ[L] Q') :
@@ -181,8 +196,8 @@ variable [CommSemiring K] [CommSemiring L] [Algebra K L] [Monoid Γ]
   {Q : Type*} [AddCommMonoid Q] [Module L Q] [Module K Q] [IsScalarTower K L Q]
   {r : Representation L Γ Q} {F : ∀ i, V i →ₗ[K] Q}
 
-/-- The images of the `K`-linear maps `x ↦ l • F i x`, for `l : L`, of an eigenquotient span its
-module over `K`. -/
+/-- The images of the {lean}`K`-linear maps $`x \mapsto l \cdot F i x`, for $`l : L`, of an
+eigenquotient span its module over {lean}`K`. -/
 theorem IsEigenQuotient.span_range_smul_eq_top (h : IsEigenQuotient ρ T θ r F) :
     Submodule.span K
       (⋃ p : L × ι, Set.range ((LinearMap.lsmul L Q p.1).restrictScalars K ∘ₗ F p.2)) = ⊤ := by
@@ -196,13 +211,14 @@ theorem IsEigenQuotient.span_range_smul_eq_top (h : IsEigenQuotient ρ T θ r F)
 
 variable [DecidableEq ι]
 
-/-- The `L`-linear map `L ⊗[K] ⨁ i, V i → Q` induced by an eigenquotient is surjective. -/
+/-- The {lean}`L`-linear map {lean}`L ⊗[K] ⨁ i, V i → Q` induced by an eigenquotient is surjective.
+-/
 theorem IsEigenQuotient.liftBaseChange_surjective (h : IsEigenQuotient ρ T θ r F) :
     Function.Surjective ((toModule K ι Q F).liftBaseChange L) :=
   (liftBaseChange_toModule_surjective_iff F).mpr h.span_eq_top
 
-/-- The `L`-linear map `L ⊗[K] ⨁ i, V i → Q` induced by an eigenquotient intertwines the scalar
-extension of the direct sum of the `ρ i` with `r`. -/
+/-- The {lean}`L`-linear map {lean}`L ⊗[K] ⨁ i, V i → Q` induced by an eigenquotient intertwines the
+scalar extension of the direct sum of the $`\rho i` with {lean}`r`. -/
 theorem IsEigenQuotient.isIntertwiningMap_liftBaseChange (h : IsEigenQuotient ρ T θ r F) :
     ((Representation.directSum ρ).baseChange L).IsIntertwiningMap r
       ((toModule K ι Q F).liftBaseChange L) :=
@@ -216,33 +232,35 @@ variable [CommSemiring K] [CommRing L] [Algebra K L] [Monoid Γ]
   [∀ i, AddCommMonoid (V i)] [∀ i, Module K (V i)] [DecidableEq ι]
   (ρ : ∀ i, Representation K Γ (V i)) (T : ∀ i, S → Module.End K (V i)) (θ : S → L)
 
-/-- The *eigenrelations*: the `L`-span of the `Γ`-translates of the elements
-`1 ⊗ T i s x - θ s • (1 ⊗ x)` of the scalar extension `L ⊗[K] ⨁ i, V i`. -/
+/-- The _eigenrelations_: the {lean}`L`-span of the {lean}`Γ`-translates of the elements
+$`1 \otimes T i s x - \theta s \cdot (1 \otimes x)` of the scalar extension {lean}`L ⊗[K] ⨁ i, V i`.
+-/
 noncomputable def eigenRelations : Submodule L (L ⊗[K] ⨁ i, V i) :=
   Submodule.span L {m | ∃ (g : Γ) (i : ι) (s : S) (x : V i),
     m = (Representation.directSum ρ).baseChange L g
       ((1 : L) ⊗ₜ lof K ι V i (T i s x) - θ s • (1 : L) ⊗ₜ lof K ι V i x)}
 
-/-- The definition of `eigenRelations`, as an equation. -/
+/-- The definition of {name}`eigenRelations`, as an equation. -/
 theorem eigenRelations_eq_span : eigenRelations ρ T θ = Submodule.span L {m | ∃ (g : Γ) (i : ι)
     (s : S) (x : V i), m = (Representation.directSum ρ).baseChange L g
       ((1 : L) ⊗ₜ lof K ι V i (T i s x) - θ s • (1 : L) ⊗ₜ lof K ι V i x)} :=
   (rfl)
 
-/-- The `Γ`-translates of the elements `1 ⊗ T i s x - θ s • (1 ⊗ x)` are eigenrelations. -/
+/-- The {lean}`Γ`-translates of the elements $`1 \otimes T i s x - \theta s \cdot (1 \otimes x)` are
+eigenrelations. -/
 theorem baseChange_tmul_sub_smul_tmul_mem_eigenRelations (g : Γ) (i : ι) (s : S) (x : V i) :
     (Representation.directSum ρ).baseChange L g
       ((1 : L) ⊗ₜ lof K ι V i (T i s x) - θ s • (1 : L) ⊗ₜ lof K ι V i x) ∈
         eigenRelations ρ T θ :=
   Submodule.subset_span ⟨g, i, s, x, rfl⟩
 
-/-- The elements `1 ⊗ T i s x - θ s • (1 ⊗ x)` are eigenrelations. -/
+/-- The elements $`1 \otimes T i s x - \theta s \cdot (1 \otimes x)` are eigenrelations. -/
 theorem tmul_sub_smul_tmul_mem_eigenRelations (i : ι) (s : S) (x : V i) :
     (1 : L) ⊗ₜ lof K ι V i (T i s x) - θ s • (1 : L) ⊗ₜ lof K ι V i x ∈ eigenRelations ρ T θ := by
   simpa only [map_one, one_apply_eq_self] using
     baseChange_tmul_sub_smul_tmul_mem_eigenRelations ρ T θ 1 i s x
 
-/-- The eigenrelations are stable under `Γ`. -/
+/-- The eigenrelations are stable under {lean}`Γ`. -/
 theorem eigenRelations_le_comap (g : Γ) :
     eigenRelations ρ T θ ≤
       (eigenRelations ρ T θ).comap ((Representation.directSum ρ).baseChange L g) := by
@@ -253,8 +271,8 @@ theorem eigenRelations_le_comap (g : Γ) :
   rw [map_mul]
   rfl
 
-/-- When the operators `T i s` commute with `Γ`, the eigenrelations are the `L`-span of the
-elements `1 ⊗ T i s x - θ s • (1 ⊗ x)` themselves. -/
+/-- When the operators $`T(i, s)` commute with {lean}`Γ`, the eigenrelations are the {lean}`L`-span
+of the elements $`1 \otimes T i s x - \theta s \cdot (1 \otimes x)` themselves. -/
 theorem eigenRelations_eq_span_of_commute
     (hT : ∀ i s (g : Γ) (x : V i), T i s (ρ i g x) = ρ i g (T i s x)) :
     eigenRelations ρ T θ = Submodule.span L {m | ∃ (i : ι) (s : S) (x : V i),
@@ -268,7 +286,7 @@ theorem eigenRelations_eq_span_of_commute
 
 variable {ρ T θ}
 
-/-- An eigenfamily `G` induces an `L`-linear map `L ⊗[K] ⨁ i, V i → W` killing the
+/-- An eigenfamily {lean}`G` induces an {lean}`L`-linear map {lean}`L ⊗[K] ⨁ i, V i → W` killing the
 eigenrelations. -/
 theorem IsEigenFamily.eigenRelations_le_ker {W : Type*} [AddCommMonoid W] [Module L W]
     [Module K W] [IsScalarTower K L W] {σ : Representation L Γ W} {G : ∀ i, V i →ₗ[K] W}
@@ -283,15 +301,15 @@ theorem IsEigenFamily.eigenRelations_le_ker {W : Type*} [AddCommMonoid W] [Modul
 
 variable (ρ T θ)
 
-/-- The eigenquotient: the quotient of `L ⊗[K] ⨁ i, V i` by the eigenrelations. -/
+/-- The eigenquotient: the quotient of {lean}`L ⊗[K] ⨁ i, V i` by the eigenrelations. -/
 abbrev EigenQuotient := (L ⊗[K] ⨁ i, V i) ⧸ eigenRelations ρ T θ
 
-/-- The representation of `Γ` on `EigenQuotient`, induced by the scalar extension of the direct
-sum of the `ρ i`. -/
+/-- The representation of {lean}`Γ` on {name}`EigenQuotient`, induced by the scalar extension of the
+direct sum of the $`\rho i`. -/
 noncomputable def eigenQuotientRep : Representation L Γ (EigenQuotient ρ T θ) :=
   ((Representation.directSum ρ).baseChange L).quotient _ (eigenRelations_le_comap ρ T θ)
 
-/-- The maps `x ↦ 1 ⊗ x` from the `V i` into `EigenQuotient`. -/
+/-- The maps $`x \mapsto 1 \otimes x` from the {lean}`V i` into {name}`EigenQuotient`. -/
 noncomputable def eigenQuotientMap (i : ι) : V i →ₗ[K] EigenQuotient ρ T θ :=
   (eigenRelations ρ T θ).mkQ.restrictScalars K ∘ₗ TensorProduct.mk K L (⨁ i, V i) 1 ∘ₗ
     lof K ι V i
@@ -307,7 +325,8 @@ theorem eigenQuotientMap_apply (i : ι) (x : V i) :
     eigenQuotientMap ρ T θ i x = Submodule.Quotient.mk ((1 : L) ⊗ₜ lof K ι V i x) :=
   (rfl)
 
-/-- In `EigenQuotient`, the class of `1 ⊗ T i s x` is `θ s` times the class of `1 ⊗ x`. -/
+/-- In {name}`EigenQuotient`, the class of $`1 \otimes T i s x` is {lean}`θ s` times the class of
+$`1 \otimes x`. -/
 @[simp]
 theorem mk_one_tmul_lof_eq_smul (i : ι) (s : S) (x : V i) :
     (Submodule.Quotient.mk ((1 : L) ⊗ₜ lof K ι V i (T i s x)) : EigenQuotient ρ T θ) =
@@ -315,9 +334,9 @@ theorem mk_one_tmul_lof_eq_smul (i : ι) (s : S) (x : V i) :
   rw [← Submodule.Quotient.mk_smul, Submodule.Quotient.eq]
   exact tmul_sub_smul_tmul_mem_eigenRelations ρ T θ i s x
 
-/-- **Factorization through the construction.** Every eigenfamily `G` into an `L`-linear
-representation, on a module `W` in any universe whose `K`- and `L`-actions form a scalar tower,
-factors uniquely through `eigenQuotientMap` by an `L`-linear map. -/
+/-- *Factorization through the construction.* Every eigenfamily {lean}`G` into an {lean}`L`-linear
+representation, on a module {lean}`W` in any universe whose {lean}`K`- and {lean}`L`-actions form a
+scalar tower, factors uniquely through {name}`eigenQuotientMap` by an {lean}`L`-linear map. -/
 theorem existsUnique_comp_eigenQuotientMap {W : Type*} [AddCommMonoid W] [Module L W]
     [Module K W] [IsScalarTower K L W] {σ : Representation L Γ W} {G : ∀ i, V i →ₗ[K] W}
     (hG : IsEigenFamily ρ T θ σ G) :
@@ -331,8 +350,9 @@ theorem existsUnique_comp_eigenQuotientMap {W : Type*} [AddCommMonoid W] [Module
   · ext i x
     simpa using LinearMap.congr_fun ((hψ i).trans (LinearMap.ext fun x => by simp)) x
 
-/-- **The construction is an eigenquotient.** Over a commutative ring `L`, `EigenQuotient` with
-`eigenQuotientRep` and `eigenQuotientMap` is an eigenquotient, with no finiteness assumption. -/
+/-- *The construction is an eigenquotient.* Over a commutative ring {lean}`L`, {name}`EigenQuotient`
+with {name}`eigenQuotientRep` and {name}`eigenQuotientMap` is an eigenquotient, with no finiteness
+assumption. -/
 theorem isEigenQuotient_eigenQuotientMap :
     IsEigenQuotient ρ T θ (eigenQuotientRep ρ T θ) (eigenQuotientMap ρ T θ) := by
   have hmk : (toModule K ι _ (eigenQuotientMap ρ T θ)).liftBaseChange L =
@@ -345,10 +365,10 @@ theorem isEigenQuotient_eigenQuotientMap :
 
 end Construction
 
-/-- **Existence of eigenquotients on `L^N`.** For a field `L` that is an algebra over the
-commutative semiring `K`, finitely many representations `ρ i` of a monoid `Γ` on finite
-`K`-modules `V i`, any operators `T i s` and any eigenvalues `θ s ∈ L`, an eigenquotient on
-`Fin N → L` exists. Its dimension `N` may be `0`. -/
+/-- *Existence of eigenquotients on $`L^N`.* For a field {lean}`L` that is an algebra over the
+commutative semiring {lean}`K`, finitely many representations $`\rho i` of a monoid {lean}`Γ` on
+finite {lean}`K`-modules $`V(i)`, any operators $`T(i, s)` and any eigenvalues $`\theta s \in L`, an
+eigenquotient on {forward_lean}`Fin N → L` exists. Its dimension $`N` may be $`0`. -/
 theorem exists_isEigenQuotient [CommSemiring K] [Field L] [Algebra K L] [Monoid Γ] [Finite ι]
     [∀ i, AddCommMonoid (V i)] [∀ i, Module K (V i)] [∀ i, Module.Finite K (V i)]
     (ρ : ∀ i, Representation K Γ (V i)) (T : ∀ i, S → Module.End K (V i)) (θ : S → L) :
@@ -358,8 +378,8 @@ theorem exists_isEigenQuotient [CommSemiring K] [Field L] [Algebra K L] [Monoid 
   exact ⟨_, _, _, (isEigenQuotient_eigenQuotientMap ρ T θ).conj
     (Module.finBasis L (EigenQuotient ρ T θ)).equivFun⟩
 
-/-- **The kernel of an eigenquotient.** The `L`-linear map `L ⊗[K] ⨁ i, V i → Q` induced by an
-eigenquotient `F` has kernel `eigenRelations ρ T θ`. -/
+/-- *The kernel of an eigenquotient.* The {lean}`L`-linear map {lean}`L ⊗[K] ⨁ i, V i → Q` induced
+by an eigenquotient {lean}`F` has kernel {lean}`eigenRelations ρ T θ`. -/
 theorem IsEigenQuotient.ker_liftBaseChange [CommSemiring K] [CommRing L] [Algebra K L] [Monoid Γ]
     [DecidableEq ι] [∀ i, AddCommMonoid (V i)] [∀ i, Module K (V i)]
     {ρ : ∀ i, Representation K Γ (V i)} {T : ∀ i, S → Module.End K (V i)} {θ : S → L}

@@ -10,25 +10,30 @@ public import Mathlib.Analysis.InnerProductSpace.l2Space
 public import TauCeti.Analysis.Normed.Lp.MapCLM
 public import TauCeti.RepresentationTheory.Continuous.Unitary.Basic
 public import TauCeti.RepresentationTheory.Continuous.WithLpProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hilbert direct sums of unitary representations
 
-A family of unitary continuous representations `π i` of a monoid `G` on inner product spaces
-`H i` can be summed over an arbitrary index type: `G` acts coordinatewise on the Hilbert direct sum
-`lp H 2`, each operator being the direct sum `lp.mapCLM` of the uniformly bounded family
-`fun i ↦ π i g`. The result is again unitary, it sends coordinate vectors to coordinate vectors,
-and a vector of the sum is invariant under an element exactly when each of its coordinates is.
+A family of unitary continuous representations $`\pi i` of a monoid $`G` on inner product spaces
+$`H(i)` can be summed over an arbitrary index type: $`G` acts coordinatewise on the Hilbert direct
+sum $`\operatorname{lp}(H, 2)`, each operator being the direct sum {name}`lp.mapCLM` of the
+uniformly bounded family $`i \mapsto \pi(i)(g)`. The result is again unitary, it sends coordinate
+vectors to coordinate vectors, and a vector of the sum is invariant under an element exactly when
+each of its coordinates is.
 
-The direct sum `ContRepresentation.withLpProd` of two unitary representations on the Hilbert
-direct sum `WithLp 2 (E × F)` is unitary as well (`ContRepresentation.IsUnitary.withLpProd`).
+The direct sum {name}`ContRepresentation.withLpProd` of two unitary representations on the Hilbert
+direct sum {forward_lean}`WithLp 2 (E × F)` is unitary as well
+({forward}`ContRepresentation.IsUnitary.withLpProd`).
 
-Direct sums of this kind assemble a single representation out of a family of witnesses, which is
-how properties of representations stated with a quantifier over families (almost invariant vectors,
+Direct sums of this kind assemble a single representation out of a family of witnesses, which is how
+properties of representations stated with a quantifier over families (almost invariant vectors,
 Kazhdan pairs, small kernels on compact groups) are reduced to a single representation. The kernel
 of the direct sum is the intersection of the kernels of the summands
-(`ContRepresentation.ker_toMonoidHom_hilbertSum`), and over a finite index type continuity of the
-summands passes to the direct sum (`ContRepresentation.continuous_hilbertSum`).
+({forward}`ContRepresentation.ker_toMonoidHom_hilbertSum`), and over a finite index type continuity
+of the summands passes to the direct sum ({forward}`ContRepresentation.continuous_hilbertSum`).
 -/
 
 public section
@@ -43,7 +48,7 @@ variable {𝕜 G ι : Type*} [RCLike 𝕜] [Monoid G] {H : ι → Type*}
   [∀ i, NormedAddCommGroup (H i)] [∀ i, InnerProductSpace 𝕜 (H i)]
 
 /-- The Hilbert direct sum of a family of unitary representations, acting coordinatewise on
-`lp H 2`. -/
+{lean}`lp H 2`. -/
 def hilbertSum (π : ∀ i, ContRepresentation 𝕜 G (H i)) (hπ : ∀ i, (π i).IsUnitary) :
     ContRepresentation 𝕜 G (lp H 2) :=
   .ofMonoidHom
@@ -64,14 +69,15 @@ theorem isUnitary_hilbertSum : (hilbertSum π hπ).IsUnitary :=
   (isUnitary_iff_norm_map _).mpr fun g x ↦
     lp.norm_eq_of_forall_norm_eq fun i ↦ by simp [(hπ i).norm_map]
 
-/-- The Hilbert direct sum of representations sends the coordinate vector `single i v` to the
-coordinate vector `single i (π i g v)`. -/
+/-- The Hilbert direct sum of representations sends the coordinate vector {lean}`lp.single 2 i v` to
+the coordinate vector {lean}`lp.single 2 i (π i g v)`. -/
 @[simp]
 theorem hilbertSum_apply_single [DecidableEq ι] (g : G) (i : ι) (v : H i) :
     hilbertSum π hπ g (lp.single 2 i v) = lp.single 2 i (π i g v) :=
   lp.mapCLM_single _ zero_le_one (fun i ↦ (hπ i).norm_le_one g) i v
 
-/-- A vector of the Hilbert direct sum is fixed by `g` exactly when each of its coordinates is. -/
+/-- A vector of the Hilbert direct sum is fixed by {lean}`g` exactly when each of its coordinates
+is. -/
 theorem hilbertSum_apply_eq_self_iff (g : G) (x : lp H 2) :
     hilbertSum π hπ g x = x ↔ ∀ i, π i g (x i) = x i := by
   simp [lp.ext_iff, funext_iff]
@@ -112,7 +118,7 @@ theorem hilbertSum_apply_eq_iff (g₁ g₂ : G) :
     simp [h i]
 
 /-- The Hilbert direct sum is injective if and only if the summands jointly separate elements of
-`G`. -/
+{lean}`G`. -/
 theorem injective_hilbertSum_iff :
     Function.Injective (hilbertSum π hπ) ↔ ∀ g₁ g₂, (∀ i, π i g₁ = π i g₂) → g₁ = g₂ :=
   ⟨fun hinj _ _ h ↦ hinj ((hilbertSum_apply_eq_iff π hπ _ _).mpr h),

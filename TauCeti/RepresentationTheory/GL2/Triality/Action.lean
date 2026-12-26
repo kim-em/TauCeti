@@ -12,45 +12,50 @@ import Mathlib.LinearAlgebra.PiTensorProduct.Basis
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 import TauCeti.Algebra.Group.Action.End
 import TauCeti.LinearAlgebra.Matrix.StdBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The triality action of `GL₂ ≀ S₃` on `M₂ ⊗ R²`
+# The triality action of $`\operatorname{GL}_2 \wr S_3` on $`M_2 \otimes R^2`
 
-Let `R` be a commutative semiring. The module `M₂(R) ⊗[R] R²` is a triple tensor product of
-copies of `R²`: the rank-one matrix `x yᵀ` tensored with `v` corresponds to the pure tensor
-`x ⊗ v ⊗ y`. Under this identification a triple `(g₀, g₁, g₂)` of invertible matrices acts by
-`m ⊗ v ↦ g₀ m g₂ᵀ ⊗ g₁ v`, and the symmetric group `S₃` permutes the three tensor factors. The
-transposition `(0 2)` exchanges the row and column factors of the matrix, so it sends `m ⊗ v` to
-`mᵀ ⊗ v`.
+Let $`R` be a commutative semiring. The module $`M_2(R) \otimes_{R} R^2` is a triple tensor product
+of copies of $`R^2`: the rank-one matrix $`x y^T` tensored with $`v` corresponds to the pure tensor
+$`x \otimes v \otimes y`. Under this identification a triple $`(g_0, g_1, g_2)` of invertible
+matrices acts by $`m \otimes v \mapsto g_0 m g_2^T \otimes g_1 v`, and the symmetric group $`S_3`
+permutes the three tensor factors. The transposition $`(0\;2)` exchanges the row and column factors
+of the matrix, so it sends $`m \otimes v` to $`m^T \otimes v`.
 
 This file constructs that action as a representation of the permutation wreath product
-`GL₂(R) ≀ S₃ = (Fin 3 → GL₂(R)) ⋊ S₃`, by transporting the tensor cube of the standard
-representation of `GL₂(R)` along the identification. The semidirect product relation
-`σ (g₀, g₁, g₂) σ⁻¹ = (g_{σ⁻¹ 0}, g_{σ⁻¹ 1}, g_{σ⁻¹ 2})` expresses that permuting the tensor
-factors permutes the three copies of `GL₂(R)`. This is the action on the symplectic space
-`M₂(F) ⊗ F²` underlying Dor's triality kernel.
+$`\operatorname{GL}_2(R) \wr S_3 = (\operatorname{Fin}(3) \to \operatorname{GL}_2(R)) \rtimes S_3`,
+by transporting the tensor cube of the standard representation of $`\operatorname{GL}_2(R)` along
+the identification. The semidirect product relation
+$`\sigma (g_0, g_1, g_2) \sigma^{-1} = (g_{\sigma^{-1} 0}, g_{\sigma^{-1} 1}, g_{\sigma^{-1} 2})`
+expresses that permuting the tensor factors permutes the three copies of $`\operatorname{GL}_2(R)`.
+This is the action on the symplectic space $`M_2(F) \otimes F^2` underlying Dor's triality kernel.
 
 ## Main definitions
 
-* `TauCeti.GL2Triality.tripleTensorEquiv`: the identification `M₂(R) ⊗[R] R² ≃ₗ[R] ⨂[R]³ R²`
-  sending `x₀ x₂ᵀ ⊗ x₁` to `x₀ ⊗ x₁ ⊗ x₂`.
-* `TauCeti.GL2Triality.representation`: the triality representation of `GL₂(R) ≀ S₃` on
-  `M₂(R) ⊗[R] R²`.
+* {forward}`TauCeti.GL2Triality.tripleTensorEquiv`: the identification
+  $`M_2(R) \otimes_{R} R^2 \simeq_{R} \bigotimes_{R}^3 R^2` (an $`R`-linear equivalence) sending
+  $`x_0 x_2^T \otimes x_1` to $`x_0 \otimes x_1 \otimes x_2`.
+* {forward}`TauCeti.GL2Triality.representation`: the triality representation of
+  $`\operatorname{GL}_2(R) \wr S_3` on $`M_2(R) \otimes_{R} R^2`.
 
 ## Main results
 
-* `TauCeti.GL2Triality.tripleTensorEquiv_representation`: the identification intertwines the
-  triality representation with the tensor cube of the standard representation.
-* `TauCeti.GL2Triality.representation_inl_tmul`: a triple of matrices acts by
-  `m ⊗ v ↦ g₀ m g₂ᵀ ⊗ g₁ v`.
-* `TauCeti.GL2Triality.representation_inr_swap_tmul`: the transposition `(0 2)` acts by
-  `m ⊗ v ↦ mᵀ ⊗ v`.
-* `TauCeti.GL2Triality.representation_inr_mul_inl_mul_inr_inv`: conjugation by a permutation
-  permutes the three copies of `GL₂(R)`.
+* {forward}`TauCeti.GL2Triality.tripleTensorEquiv_representation`: the identification intertwines
+  the triality representation with the tensor cube of the standard representation.
+* {forward}`TauCeti.GL2Triality.representation_inl_tmul`: a triple of matrices acts by
+  $`m \otimes v \mapsto g_0 m g_2^T \otimes g_1 v`.
+* {forward}`TauCeti.GL2Triality.representation_inr_swap_tmul`: the transposition $`(0\;2)` acts by
+  $`m \otimes v \mapsto m^T \otimes v`.
+* {forward}`TauCeti.GL2Triality.representation_inr_mul_inl_mul_inr_inv`: conjugation by a
+  permutation permutes the three copies of $`\operatorname{GL}_2(R)`.
 
 ## References
 
-* Gal Dor, *Exotic Monoidal Structures and Abstractly Automorphic Representations for GL(2)*,
+* Gal Dor, _Exotic Monoidal Structures and Abstractly Automorphic Representations for GL(2)_,
   Forum of Mathematics, Pi 11 (2023), e20, Constructions 2.7 and 2.9.
 -/
 
@@ -62,9 +67,9 @@ open Matrix TensorProduct
 
 variable (R : Type*) [CommSemiring R]
 
-/-- The bijection between index pairs `((a, b), c)` of the matrix units `E_{ab} ⊗ e_c` and the
-triple indices `![a, c, b]`: the row is the first factor, the vector the second and the column the
-third. -/
+/-- The bijection between index pairs $`((a, b), c)` of the matrix units $`E_{ab} \otimes e_c` and
+the triple indices {forward_lean}`![a, c, b]`: the row is the first factor, the vector the second
+and the column the third. -/
 private def tripleIndexEquiv : (Fin 2 × Fin 2) × Fin 2 ≃ (Fin 3 → Fin 2) where
   toFun p := ![p.1.1, p.2, p.1.2]
   invFun i := ((i 0, i 2), i 1)
@@ -77,14 +82,14 @@ private theorem tripleIndexEquiv_symm_apply (i : Fin 3 → Fin 2) :
     tripleIndexEquiv.symm i = ((i 0, i 2), i 1) :=
   rfl
 
-/-- The basis of `M₂(R) ⊗[R] R²` indexed by triples of indices: its vector at `i` is
-`E_{i 0, i 2} ⊗ e_{i 1}`. -/
+/-- The basis of $`M_2(R) \otimes_{R} R^2` indexed by triples of indices: its vector at $`i` is
+$`E_{i 0, i 2} \otimes e_{i 1}`. -/
 private noncomputable def tripleBasis :
     Module.Basis (Fin 3 → Fin 2) R (Matrix (Fin 2) (Fin 2) R ⊗[R] (Fin 2 → R)) :=
   ((Matrix.stdBasis R (Fin 2) (Fin 2)).tensorProduct (Pi.basisFun R (Fin 2))).reindex
     tripleIndexEquiv
 
-/-- The coordinates of `a cᵀ ⊗ b` in the triple basis are the products of the coordinates of
+/-- The coordinates of $`a c^T \otimes b` in the triple basis are the products of the coordinates of
 the three vectors. -/
 private theorem tripleBasis_repr_vecMulVec_tmul (a b c : Fin 2 → R) (i : Fin 3 → Fin 2) :
     (tripleBasis R).repr (vecMulVec a c ⊗ₜ b) i = ∏ k, ![a, b, c] k (i k) := by
@@ -93,9 +98,9 @@ private theorem tripleBasis_repr_vecMulVec_tmul (a b c : Fin 2 → R) (i : Fin 3
     vecMulVec_apply, smul_eq_mul, Fin.prod_univ_three, cons_val]
   ring
 
-/-- The identification of `M₂(R) ⊗[R] R²` with the triple tensor power of `R²`, sending
-`x₀ x₂ᵀ ⊗ x₁` to `x₀ ⊗ x₁ ⊗ x₂`: the rows of a matrix form the first tensor factor, the vector the
-second and the columns the third. -/
+/-- The identification of $`M_2(R) \otimes_{R} R^2` with the triple tensor power of $`R^2`, sending
+$`x_0 x_2^T \otimes x_1` to $`x_0 \otimes x_1 \otimes x_2`: the rows of a matrix form the first
+tensor factor, the vector the second and the columns the third. -/
 noncomputable def tripleTensorEquiv :
     (Matrix (Fin 2) (Fin 2) R ⊗[R] (Fin 2 → R)) ≃ₗ[R] ⨂[R] _ : Fin 3, (Fin 2 → R) :=
   (tripleBasis R).repr ≪≫ₗ
@@ -103,7 +108,7 @@ noncomputable def tripleTensorEquiv :
 
 variable {R}
 
-/-- The identification sends `a cᵀ ⊗ b` to the pure tensor `a ⊗ b ⊗ c`. -/
+/-- The identification sends $`a c^T \otimes b` to the pure tensor $`a \otimes b \otimes c`. -/
 @[simp]
 theorem tripleTensorEquiv_vecMulVec_tmul (a b c : Fin 2 → R) :
     tripleTensorEquiv R (vecMulVec a c ⊗ₜ b) = ⨂ₜ[R] k, ![a, b, c] k := by
@@ -111,7 +116,8 @@ theorem tripleTensorEquiv_vecMulVec_tmul (a b c : Fin 2 → R) :
     (Finsupp.ext fun i ↦ ?_)
   simp [tripleTensorEquiv, tripleBasis_repr_vecMulVec_tmul]
 
-/-- The identification sends the pure tensor `x₀ ⊗ x₁ ⊗ x₂` back to `x₀ x₂ᵀ ⊗ x₁`. -/
+/-- The identification sends the pure tensor $`x_0 \otimes x_1 \otimes x_2` back to
+$`x_0 x_2^T \otimes x_1`. -/
 @[simp]
 theorem tripleTensorEquiv_symm_tprod (x : Fin 3 → Fin 2 → R) :
     (tripleTensorEquiv R).symm (⨂ₜ[R] k, x k) = vecMulVec (x 0) (x 2) ⊗ₜ x 1 := by
@@ -120,7 +126,8 @@ theorem tripleTensorEquiv_symm_tprod (x : Fin 3 → Fin 2 → R) :
   ext k
   fin_cases k <;> rfl
 
-/-- Linear maps out of `M₂(R) ⊗[R] R²` agreeing on the tensors `a cᵀ ⊗ b` are equal. -/
+/-- Linear maps out of $`M_2(R) \otimes_{R} R^2` agreeing on the tensors $`a c^T \otimes b` are
+equal. -/
 theorem linearMap_ext_vecMulVec_tmul {N : Type*} [AddCommMonoid N] [Module R N]
     {f g : Matrix (Fin 2) (Fin 2) R ⊗[R] (Fin 2 → R) →ₗ[R] N}
     (h : ∀ a b c : Fin 2 → R, f (vecMulVec a c ⊗ₜ b) = g (vecMulVec a c ⊗ₜ b)) : f = g := by
@@ -132,10 +139,11 @@ section Action
 
 variable (R)
 
-/-- The triality representation of the permutation wreath product `GL₂(R) ≀ S₃` on
-`M₂(R) ⊗[R] R²`: a triple `(g₀, g₁, g₂)` acts by `m ⊗ v ↦ g₀ m g₂ᵀ ⊗ g₁ v`, and `S₃` permutes the
-three tensor factors. It is the tensor cube of the standard representation of `GL₂(R)`,
-transported along `tripleTensorEquiv`. -/
+/-- The triality representation of the permutation wreath product $`\operatorname{GL}_2(R) \wr S_3`
+on $`M_2(R) \otimes_{R} R^2`: a triple $`(g_0, g_1, g_2)` acts by
+$`m \otimes v \mapsto g_0 m g_2^T \otimes g_1 v`, and $`S_3` permutes the three tensor factors. It
+is the tensor cube of the standard representation of $`\operatorname{GL}_2(R)`, transported along
+{name}`tripleTensorEquiv`. -/
 noncomputable def representation :
     Representation R (WreathProduct (GL (Fin 2) R) (Fin 3))
       (Matrix (Fin 2) (Fin 2) R ⊗[R] (Fin 2 → R)) :=
@@ -153,9 +161,9 @@ theorem tripleTensorEquiv_representation (w : WreathProduct (GL (Fin 2) R) (Fin 
       (stdRep R 2).wreathTensor (Fin 3) w (tripleTensorEquiv R y) := by
   simp [representation, LinearEquiv.conjAlgEquiv_apply]
 
-/-- The triality representation on the tensors `a cᵀ ⊗ b`: the factor in position `k` of
-`![a, b, c]` moves to position `σ k`, for the permutation `σ` of `w`, and the matrix of `w` in each
-position is then applied. -/
+/-- The triality representation on the tensors $`a c^T \otimes b`: the factor in position $`k` of
+{lean}`![a, b, c]` moves to position $`\sigma k`, for the permutation $`\sigma` of {lean}`w`, and
+the matrix of {lean}`w` in each position is then applied. -/
 theorem representation_vecMulVec_tmul (w : WreathProduct (GL (Fin 2) R) (Fin 3))
     (a b c : Fin 2 → R) :
     representation R w (vecMulVec a c ⊗ₜ b) =
@@ -169,7 +177,8 @@ theorem representation_vecMulVec_tmul (w : WreathProduct (GL (Fin 2) R) (Fin 3))
   refine congrArg _ (funext fun k ↦ ?_)
   fin_cases k <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue, cons_val]
 
-/-- A triple of invertible matrices acts on `M₂(R) ⊗[R] R²` by `m ⊗ v ↦ g₀ m g₂ᵀ ⊗ g₁ v`. -/
+/-- A triple of invertible matrices acts on $`M_2(R) \otimes_{R} R^2` by
+$`m \otimes v \mapsto g_0 m g_2^T \otimes g_1 v`. -/
 @[simp]
 theorem representation_inl_tmul (g : Fin 3 → GL (Fin 2) R) (m : Matrix (Fin 2) (Fin 2) R)
     (v : Fin 2 → R) :
@@ -185,8 +194,8 @@ theorem representation_inl_tmul (g : Fin 3 → GL (Fin 2) R) (m : Matrix (Fin 2)
         vecMul_transpose]
   simp [h, Matrix.mul_assoc]
 
-/-- The transposition exchanging the row and column factors acts on `M₂(R) ⊗[R] R²` by
-`m ⊗ v ↦ mᵀ ⊗ v`. -/
+/-- The transposition exchanging the row and column factors acts on $`M_2(R) \otimes_{R} R^2` by
+$`m \otimes v \mapsto m^T \otimes v`. -/
 @[simp]
 theorem representation_inr_swap_tmul (m : Matrix (Fin 2) (Fin 2) R) (v : Fin 2 → R) :
     representation R (SemidirectProduct.inr (Equiv.swap 0 2)) (m ⊗ₜ v) = mᵀ ⊗ₜ v := by
@@ -197,9 +206,9 @@ theorem representation_inr_swap_tmul (m : Matrix (Fin 2) (Fin 2) R) (v : Fin 2 �
       simp [representation_vecMulVec_tmul, transpose_vecMulVec, Equiv.swap_apply_of_ne_of_ne]
   simp [h]
 
-/-- Conjugating the action of a triple of invertible matrices by a permutation `σ` of the tensor
-factors permutes the three copies of `GL₂(R)`: the matrix in position `k` moves to position
-`σ k`. -/
+/-- Conjugating the action of a triple of invertible matrices by a permutation {lean}`σ` of the
+tensor factors permutes the three copies of $`\operatorname{GL}_2(R)`: the matrix in position $`k`
+moves to position $`\sigma k`. -/
 theorem representation_inr_mul_inl_mul_inr_inv (σ : Equiv.Perm (Fin 3))
     (g : Fin 3 → GL (Fin 2) R) :
     representation R (SemidirectProduct.inr σ) * representation R (SemidirectProduct.inl g) *

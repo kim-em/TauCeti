@@ -23,7 +23,8 @@ $`X : \iota \to \operatorname{LeftInvariantDerivation}(I, G)`, for instance a ba
 algebra. The smooth vectors $`\operatorname{lieSmoothVectors}(I, \pi)` carry the countable family of
 word seminorms $`P_k = \operatorname{wordSeminorm}(I, \pi, X, k)`
 ({name}`ContRepresentation.wordSeminorm`), $`k : \mathbb{N}`. This file puts the topology of this
-family on `ContRepresentation.LieSmoothSpace I π X`, a copy (a one-field structure) of the smooth
+family on $`\operatorname{LieSmoothSpace}(I, \pi, X)`
+({forward}`ContRepresentation.LieSmoothSpace`), a copy (a one-field structure) of the smooth
 vectors, rather than on $`\operatorname{lieSmoothVectors}(I, \pi)` itself, which keeps the subspace
 topology of $`V`. The linear equivalence {forward}`ContRepresentation.LieSmoothSpace.linearEquiv`
 moves between the two. The elements are the smooth vectors for every $`X`, but in general the
@@ -39,9 +40,10 @@ $`P_k(d\pi(Y) v) \le C P_{k+1}(v)`.
 
 ## Main definitions
 
-* `ContRepresentation.LieSmoothSpace I π X`: the smooth vectors of $`\pi`, with the topology of
-  the word seminorms of $`X`.
-* `ContRepresentation.LieSmoothSpace.seminormFamily I π X`: the word seminorms $`P_k` on it.
+* {forward}`ContRepresentation.LieSmoothSpace`: for $`I`, $`\pi` and $`X`, the smooth vectors of
+  $`\pi`, with the topology of the word seminorms of $`X`.
+* {forward}`ContRepresentation.LieSmoothSpace.seminormFamily`: for $`I`, $`\pi` and $`X`, the word
+  seminorms $`P_k` on it.
 * {forward}`ContRepresentation.LieSmoothSpace.wordJet`: the vector of all derived words of length at
   most $`k` applied to a smooth vector.
 * {forward}`ContRepresentation.LieSmoothSpace.inclusion`: the inclusion into $`V`, as a continuous

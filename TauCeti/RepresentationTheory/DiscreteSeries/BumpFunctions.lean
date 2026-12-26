@@ -18,43 +18,50 @@ public import TauCeti.Topology.Algebra.Matrix.UnitaryGroup.Basic
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import TauCeti.Topology.Algebra.Matrix.UnitaryGroup.SecondCountable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bump functions and smearing on the unitary group of a Hermitian form
 
-Let `J` be a Hermitian involution, the Gram matrix of a Hermitian form, and let
-`U(J) = Matrix.unitaryGroupOf J`. This file builds the bump-function and smearing layer
-on `U(J)`:
+Let $`J` be a Hermitian involution, the Gram matrix of a Hermitian form, and let $`U(J)` denote
+{name}`Matrix.unitaryGroupOf` $`J`. This file builds the bump-function and smearing layer on
+$`U(J)`:
 
-* The continuity, chain rule and locality lemmas for smooth functions on `U(J)` used
-  below (`TauCeti.smoothUnitaryFunctions.continuous`,
-  `TauCeti.hasDerivAt_rightDeriv_of_hasDerivAt`,
-  `TauCeti.rightDeriv_eventuallyEq_clm_comp_of_eventuallyEq`) live in
-  `TauCeti.RepresentationTheory.DiscreteSeries.RightDeriv`.
-* `TauCeti.bumps`: the smooth functions on `U(J)` with compact support.
-* `TauCeti.bumpDeriv`: the action of `𝔤𝔩_n(ℂ)` on bump functions by right derivatives.
-* `TauCeti.smear`: for a continuous `F` and a measure `μ` on `U(J)`, the convolution
-  `α ↦ (g ↦ ∫ y, α y⁻¹ • F (g * y) ∂μ)` of `F` with a bump function `α`.
-* `TauCeti.hasDerivAt_smear` and `TauCeti.rightDeriv_smear`: a right derivative of a
-  smearing falls on the bump function.
+* The continuity, chain rule and locality lemmas for smooth functions on $`U(J)` used
+  below ({name}`TauCeti.smoothUnitaryFunctions.continuous`,
+  {name}`TauCeti.hasDerivAt_rightDeriv_of_hasDerivAt`,
+  {name}`TauCeti.rightDeriv_eventuallyEq_clm_comp_of_eventuallyEq`) live in
+  {module}`TauCeti.RepresentationTheory.DiscreteSeries.RightDeriv`.
+* {forward}`TauCeti.bumps`: the smooth functions on $`U(J)` with compact support.
+* {forward}`TauCeti.bumpDeriv`: the action of $`\mathfrak{gl}_n(\mathbb{C})` on bump functions by
+  right derivatives.
+* {forward}`TauCeti.smear`: for a continuous $`F` and a measure $`\mu` on $`U(J)`, the convolution
+  $`\alpha \mapsto (g \mapsto \int \alpha(y^{-1}) \cdot F(g y) \, d\mu(y))` of $`F` with a bump
+  function $`\alpha`.
+* {forward}`TauCeti.hasDerivAt_smear` and {forward}`TauCeti.rightDeriv_smear`: a right derivative of
+  a smearing falls on the bump function.
 
 ## Provenance
 
-Adapted from the bump-convolution part of
-`src/Lib/DiscreteSeries/FlenstedJensen/RightDerivatives.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC):
-`New.DiscreteSeries.Bumps`, `New.DiscreteSeries.bumpDeriv`,
-`New.DiscreteSeries.norm_bump_smul_sub_le_indicator`,
-`New.DiscreteSeries.integrable_bump_inv_smul`, `New.DiscreteSeries.smear`,
-`New.DiscreteSeries.smear_apply_eq_integral_inv_mul`, `New.DiscreteSeries.hasDerivAt_smear`
-and `New.DiscreteSeries.rightDeriv_smear`, with three formulation changes. First, the
-group is `Matrix.unitaryGroupOf J` for a general Hermitian involution `J`, not the
-sign-matrix group `U (signMatrix ε)` of the source. Second, the source's bundled
-`GlModule` actions are the bare Lie homomorphisms `TauCeti.rightDeriv` of the foundation
-layer, and `bumpDeriv` is its restriction to the bump submodule. Third, the source
-integrates against the `volume` of its own Haar measure space structure on the group;
-here the measure `μ` on `U(J)` is an explicit argument of `smear`, with the invariance
-and finiteness properties the proofs use carried as instance hypotheses on `μ`.
+Adapted from the bump-convolution part of the file
+src/Lib/DiscreteSeries/FlenstedJensen/RightDerivatives.lean of grh-lean
+(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC): the source's
+version of {forward}`TauCeti.bumps`, the source's version of {forward}`TauCeti.bumpDeriv`, the
+source's version of {forward}`TauCeti.norm_bump_smul_sub_le_indicator`, the source's version of
+{forward}`TauCeti.integrable_bump_inv_smul`, the source's version of {forward}`TauCeti.smear`, the
+source's version of {forward}`TauCeti.smear_apply_eq_integral_inv_mul`, the source's version of
+{forward}`TauCeti.hasDerivAt_smear` and the source's version of {forward}`TauCeti.rightDeriv_smear`,
+with three formulation changes. First, the group is {name}`Matrix.unitaryGroupOf` $`J` for a general
+Hermitian involution $`J`, not the sign-matrix group $`U(\operatorname{signMatrix}(\varepsilon))` of
+the source. Second, the source's bundled $`\mathfrak{gl}_n(\mathbb{C})`-module actions are the bare
+Lie homomorphisms {name}`TauCeti.rightDeriv` of the foundation layer, and
+{forward (full := TauCeti.bumpDeriv)}`bumpDeriv` is its restriction to the bump submodule. Third,
+the source integrates against the {name}`MeasureTheory.MeasureSpace.volume` of its own Haar measure
+space structure on the group; here the measure $`\mu` on $`U(J)` is an explicit argument of
+{forward (full := TauCeti.smear)}`smear`, with the invariance and finiteness properties the proofs
+use carried as instance hypotheses on $`\mu`.
 -/
 
 public section
@@ -73,14 +80,14 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
 
 /-! ### Bump functions and their right derivatives -/
 
-/-- The smooth complex functions with compact support on `U(J)`. -/
+/-- The smooth complex functions with compact support on $`U(J)`. -/
 def bumps (J : Matrix n n ℂ) : Submodule ℂ (smoothUnitaryFunctions J ℂ) where
   carrier := {β : smoothUnitaryFunctions J ℂ | HasCompactSupport β.val}
   add_mem' := HasCompactSupport.add
   zero_mem' := HasCompactSupport.zero
   smul_mem' _ _ := HasCompactSupport.smul_left
 
-/-- A smooth function on `U(J)` is a bump function if and only if it has
+/-- A smooth function on $`U(J)` is a bump function if and only if it has
 compact support. -/
 @[simp]
 theorem mem_bumps_iff {β : smoothUnitaryFunctions J ℂ} :
@@ -93,7 +100,7 @@ module does not have to unfold two layers of submodules. -/
 noncomputable instance : AddCommGroup (bumps J) := Submodule.addCommGroup (bumps J)
 
 /-- The module structure on bump functions, named explicitly: it is the submodule
-structure, recorded for the same reason as `AddCommGroup (bumps J)` above. -/
+structure, recorded for the same reason as {lean}`AddCommGroup (bumps J)` above. -/
 noncomputable instance : Module ℂ (bumps J) := Submodule.module (bumps J)
 
 /-- A right derivative of a bump function is again a bump function: it vanishes near
@@ -108,8 +115,8 @@ theorem rightDeriv_mem_bumps (hJ : Jᴴ = J) (hJJ : J * J = 1) (X : Matrix n n �
     (f := α) (f' := α) (g := y) 0 h_germ).eq_of_nhds
   simpa using h_eq
 
-/-- The action of `𝔤𝔩_n(ℂ)` on bump functions by right derivatives, as a bare Lie
-homomorphism: the restriction of `rightDeriv hJ hJJ` to the bump submodule. -/
+/-- The action of $`\mathfrak{gl}_n(\mathbb{C})` on bump functions by right derivatives, as a bare
+Lie homomorphism: the restriction of {lean}`rightDeriv (V := ℂ) hJ hJJ` to the bump submodule. -/
 noncomputable def bumpDeriv (hJ : Jᴴ = J) (hJJ : J * J = 1) :
     Matrix n n ℂ →ₗ⁅ℂ⁆ Module.End ℂ (bumps J) where
   toFun X :=
@@ -149,8 +156,8 @@ noncomputable def bumpDeriv (hJ : Jᴴ = J) (hJJ : J * J = 1) :
     -- bracket no longer occurs as a subterm of the goal.)
     exact hx.trans hexp
 
-/-- The bump derivative `bumpDeriv X β`, as a smooth function, is the right
-derivative `rightDeriv X β` of the underlying smooth function. -/
+/-- The bump derivative {name}`bumpDeriv` applied to $`X` and {lean}`β`, as a smooth function, is
+the right derivative $`\operatorname{rightDeriv}(X, \beta)` of the underlying smooth function. -/
 @[simp]
 theorem bumpDeriv_apply (hJ : Jᴴ = J) (hJJ : J * J = 1) (Z : Matrix n n ℂ)
     (β : bumps J) : (bumpDeriv hJ hJJ Z β).val = rightDeriv hJ hJJ Z β.val :=
@@ -164,11 +171,12 @@ open scoped NNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- Let `A` be a smooth extension of a bump function `α` to all matrices, let `N` be a
-set in `U(J)` and let `K = tsupport α * N⁻¹`. If `A` is `L`-Lipschitz on the matrices
-of `K * N`, then, for `g` and `g₀` in `N`, the function
-`y ↦ α (y⁻¹ * g) • F y - α (y⁻¹ * g₀) • F y` is bounded by
-`‖F y‖ * L * ‖y⁻¹‖ * ‖g - g₀‖` on `K⁻¹` and vanishes elsewhere. -/
+/-- Let {lean}`A` be a smooth extension of a bump function {lean}`α` to all matrices, let {lean}`N`
+be a set in $`U(J)` and let $`K = \operatorname{tsupport}(\alpha) \cdot N^{-1}`. If {lean}`A` is
+{lean}`L`-Lipschitz on the matrices of $`K \cdot N`, then, for {lean}`g` and {lean}`g₀` in
+{lean}`N`, the function $`y \mapsto \alpha(y^{-1} g) \cdot F(y) - \alpha(y^{-1} g_0) \cdot F(y)` is
+bounded by $`\|F(y)\| \cdot L \cdot \|y^{-1}\| \cdot \|g - g_0\|` on $`K^{-1}` and vanishes
+elsewhere. -/
 private theorem norm_bump_smul_sub_le_indicator (F : Matrix.unitaryGroupOf J → E) (α : bumps J)
     {A : smoothMatrixFunctions n ℂ}
     (hA : smoothMatrixFunctions.restrictUnitary (J := J) A = α.val.val)
@@ -207,12 +215,12 @@ private theorem norm_bump_smul_sub_le_indicator (F : Matrix.unitaryGroupOf J →
     rw [Set.indicator_of_notMem hy]
     simp [h_zero hg, h_zero hg₀]
 
-/-- The dominating bound for differentiating a smearing under the integral sign:
-for a compact neighbourhood `N` of the base point `γ t` and a constant `C`
-controlling the curve `γ`, there is a function `bound` with `bound · * C`
-integrable such that the difference of `y ↦ α (y⁻¹ * γ s) • F y` between `s` and
-`t` is at most `bound y * C * ‖s - t‖` whenever `s` is `C`-Lipschitz-close to `t`
-and `γ s ∈ N`. -/
+/-- The dominating bound for differentiating a smearing under the integral sign: for a compact
+neighbourhood {lean}`N` of the base point {lean}`γ t` and a constant {lean}`C` controlling the curve
+{lean}`γ`, there is a function {name}`bound` with $`\operatorname{bound}(\cdot) \cdot C` integrable
+such that the difference of $`y \mapsto \alpha(y^{-1} \gamma(s)) \cdot F(y)` between $`s` and
+{lean}`t` is at most $`\operatorname{bound}(y) \cdot C \cdot \|s - t\|` whenever $`s` is
+{lean}`C`-Lipschitz-close to {lean}`t` and $`\gamma s \in N`. -/
 private theorem exists_integrable_lip_bound
     [MeasurableSpace (Matrix.unitaryGroupOf J)]
     [BorelSpace (Matrix.unitaryGroupOf J)] (μ : Measure (Matrix.unitaryGroupOf J))
@@ -257,8 +265,9 @@ private theorem exists_integrable_lip_bound
 variable [MeasurableSpace (Matrix.unitaryGroupOf J)] [BorelSpace (Matrix.unitaryGroupOf J)]
 variable (μ : Measure (Matrix.unitaryGroupOf J)) [IsFiniteMeasureOnCompacts μ]
 
-/-- For continuous `F` and a bump function `α`, the function `y ↦ α y⁻¹ • F y` on
-`U(J)` is integrable for a measure that is finite on compact sets. -/
+/-- For continuous {lean}`F` and a bump function {lean}`α`, the function
+$`y \mapsto \alpha y^{-1} \cdot F y` on $`U(J)` is integrable for a measure that is finite on
+compact sets. -/
 theorem integrable_bump_inv_smul (F : Matrix.unitaryGroupOf J → E)
     (α : bumps J) (hF : Continuous F) :
     Integrable (fun y : Matrix.unitaryGroupOf J ↦ α.val.val y⁻¹ • F y) μ := by
@@ -268,8 +277,8 @@ theorem integrable_bump_inv_smul (F : Matrix.unitaryGroupOf J → E)
   exact (((smoothUnitaryFunctions.continuous α.val).comp continuous_inv).smul
     hF).integrable_of_hasCompactSupport hcs
 
-/-- Convolution with the continuous function `F`: the linear map that sends a bump
-function `α` to the function `g ↦ ∫ y, α y⁻¹ • F (g * y) ∂μ`. -/
+/-- Convolution with the continuous function {lean}`F`: the linear map that sends a bump
+function $`\alpha` to the function $`g \mapsto \int \alpha(y^{-1}) \cdot F(g y) \, d\mu(y)`. -/
 noncomputable def smear (F : Matrix.unitaryGroupOf J → E)
     (hF : Continuous F) :
     bumps J →ₗ[ℂ] Matrix.unitaryGroupOf J → E where
@@ -280,8 +289,8 @@ noncomputable def smear (F : Matrix.unitaryGroupOf J → E)
         (hF.comp (continuous_const.mul continuous_id))]
   map_smul' := by simp [mul_smul, integral_smul, funext_iff]
 
-/-- The value of the convolution `smear μ F` of a bump function `α` at `g` is
-`∫ y, α y⁻¹ • F (g * y) ∂μ`. -/
+/-- The value of the convolution {lean}`smear μ F` of a bump function {lean}`α` at {lean}`g` is
+$`\int \alpha(y^{-1}) \cdot F(g y) \, d\mu(y)`. -/
 @[simp]
 theorem smear_apply (F : Matrix.unitaryGroupOf J → E)
     (hF : Continuous F) (α : bumps J)
@@ -289,8 +298,9 @@ theorem smear_apply (F : Matrix.unitaryGroupOf J → E)
     smear μ F hF α g = ∫ y : Matrix.unitaryGroupOf J, α.val.val y⁻¹ • F (g * y) ∂μ :=
   (rfl)
 
-/-- By left invariance of the measure, the convolution `smear μ F` of a bump function
-`β` at `g` is `∫ y, β (y⁻¹ * g) • F y ∂μ`, in which the variable `g` sits in `β`. -/
+/-- By left invariance of the measure, the convolution {lean}`smear μ F` of a bump function
+{lean}`β` at {lean}`g` is $`\int \beta(y^{-1} g) \cdot F(y) \, d\mu(y)`, in which the variable
+{lean}`g` sits in {lean}`β`. -/
 theorem smear_apply_eq_integral_inv_mul [μ.IsMulLeftInvariant]
     (F : Matrix.unitaryGroupOf J → E) (hF : Continuous F) (β : bumps J)
     (g : Matrix.unitaryGroupOf J) :
@@ -299,9 +309,10 @@ theorem smear_apply_eq_integral_inv_mul [μ.IsMulLeftInvariant]
   rw [smear_apply, ← integral_mul_left_eq_self (fun y ↦ β.val.val (y⁻¹ * g) • F y) g]
   simp
 
-/-- If a curve `γ` in `U(J)` has `γ'(t) = γ(t) X`, then, for continuous `F` and a bump
-function `α`, the convolution `smear μ F α` along `γ` has at `t` the derivative
-`smear μ F (X α) (γ t)`, where `X α = bumpDeriv X α` is the right derivative. -/
+/-- If a curve {lean}`γ` in $`U(J)` has $`\gamma'(t) = \gamma(t) X`, then, for continuous {lean}`F`
+and a bump function {lean}`α`, the convolution {lean}`smear μ F hF α` along {lean}`γ` has at
+{lean}`t` the derivative $`\operatorname{smear}(\mu, F, X(\alpha))(\gamma(t))`, where
+$`X(\alpha) = \operatorname{bumpDeriv}(X, \alpha)` is the right derivative. -/
 theorem hasDerivAt_smear (hJ : Jᴴ = J) (hJJ : J * J = 1)
     [μ.IsMulLeftInvariant]
     (F : Matrix.unitaryGroupOf J → E) (α : bumps J) (hF : Continuous F)
@@ -354,9 +365,10 @@ theorem hasDerivAt_smear (hJ : Jᴴ = J) (hJJ : J * J = 1)
     toSpanSingleton_apply, Pi.one_apply, one_smul]
     using h_deriv.hasDerivAt
 
-/-- Suppose the convolution `smear μ F α` of a continuous function `F` with a bump
-function `α` is the smooth function `f`. Then for every matrix `X`, the convolution
-with the right derivative `bumpDeriv X α` is the right derivative of `f` along `X`. -/
+/-- Suppose the convolution {lean}`smear μ F hF α` of a continuous function {lean}`F` with a bump
+function {lean}`α` is the smooth function {lean}`f`. Then for every matrix {lean}`X`, the
+convolution with the right derivative {lean}`bumpDeriv hJ hJJ X α` is the right derivative of
+{lean}`f` along {lean}`X`. -/
 theorem rightDeriv_smear (hJ : Jᴴ = J) (hJJ : J * J = 1)
     [μ.IsMulLeftInvariant]
     (F : Matrix.unitaryGroupOf J → E) (hF : Continuous F) {α : bumps J}

@@ -10,54 +10,64 @@ public import TauCeti.RepresentationTheory.DiscreteSeries.LowestKType.Basic
 
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Quadratic Casimir lower bound for `K`-highest vectors in discrete series
+# Quadratic Casimir lower bound for $`K`-highest vectors in discrete series
 
-Let `ρ : gl n ℂ → End ℂ H` be a representation on a complex inner product space `H`, `ε : n → Bool`
-a signature, and `l : n → ℤ` an injective ordering map. The structure
-`TauCeti.IsSignatureAdjointWithCasimirLowerBoundAt ρ ε l x` packages two analytic hypotheses:
+Let $`\rho : gl n \mathbb{C} \to \operatorname{End} \mathbb{C} H` be a representation on a complex
+inner product space $`H`, $`\varepsilon : n \to \operatorname{Bool}` a signature, and
+$`l : n \to \mathbb{Z}` an injective ordering map. The structure
+$`\operatorname{IsSignatureAdjointWithCasimirLowerBoundAt}(\rho, \varepsilon, l, x)` packages two
+analytic hypotheses:
 
-1. the signed adjoint pairing `TauCeti.IsSignatureAdjointOn ρ ε (fun a b ↦ ε a ≠ ε b ∧ l b < l a)`
-   holding for all vectors `v w : H` (restricted to noncompact lowering pairs
-   `ε a ≠ ε b ∧ l b < l a`);
-2. the full-Casimir lower bound at the vector `x : H`:
-   `(∑ a, ((l a : ℝ) ^ 2 - (twoRhoOn l (fun _ _ ↦ True) a : ℝ) ^ 2) / 4) * ‖x‖ ^ 2 ≤
-     (⟪x, glRelationCasimir ρ (fun _ _ ↦ True) x⟫_ℂ).re`.
+1. the signed adjoint pairing
+   $`\operatorname{IsSignatureAdjointOn}(\rho, \varepsilon, (a, b) \mapsto \varepsilon(a) \ne \varepsilon(b) \land l(b) < l(a))`
+   holding for all vectors $`v, w \in H` (restricted to noncompact lowering pairs
+   $`\varepsilon a \ne \varepsilon b \land l b < l a`);
+2. the full-Casimir lower bound at the vector $`x : H`:
+   $`\left(\sum_a \frac{l(a)^2 - \operatorname{twoRhoOn}(l, (a, b) \mapsto \mathrm{True})(a)^2}{4}\right) \|x\|^2 \le \operatorname{Re} \langle x, \operatorname{glRelationCasimir}(\rho, (a, b) \mapsto \mathrm{True})(x) \rangle_{\mathbb{C}}`.
 
-If `Λ : n → ℤ` satisfies the root-count shift identity
-`2 * Λ a = l a + twoRhoOn l (fun _ _ ↦ True) a - 2 * twoRhoOn l (fun a b ↦ ε a = ε b) a`
-and `x ≠ 0` is a `K`-highest vector of shifted weight `Λ + ν` satisfying
-`IsSignatureAdjointWithCasimirLowerBoundAt ρ ε l x`, then
-`0 ≤ ∑ a, ((Fintype.card n : ℤ) ^ 2 + ν a * (ν a + l a))`
-(`TauCeti.IsKHighest.sum_card_sq_add_mul_nonneg`).
+If $`\Lambda : n \to \mathbb{Z}` satisfies the root-count shift identity
+$`2 \Lambda(a) = l(a) + \operatorname{twoRhoOn}(l, (a, b) \mapsto \mathrm{True})(a) - 2 \operatorname{twoRhoOn}(l, (a, b) \mapsto \varepsilon(a) = \varepsilon(b))(a)`
+and $`x \ne 0` is a $`K`-highest vector of shifted weight $`\Lambda + \nu` satisfying
+$`\operatorname{IsSignatureAdjointWithCasimirLowerBoundAt}(\rho, \varepsilon, l, x)`, then
+$`0 \le \sum_a \left(\operatorname{card}(n)^2 + \nu(a)(\nu(a) + l(a))\right)`
+({forward}`TauCeti.IsKHighest.sum_card_sq_add_mul_nonneg`).
 
-For any `TauCeti.DiscreteSeries.HasGap gap s l` parameter `(s, l)`, specializing `Λ` to
-`TauCeti.lowestKType s l` via `TauCeti.DiscreteSeries.HasGap.two_mul_lowestKType` yields
-`TauCeti.DiscreteSeries.HasGap.sum_card_sq_add_mul_nonneg`.
+For any {name}`TauCeti.DiscreteSeries.HasGap` (with gap $`\mathit{gap}` and $`s`, $`l`) parameter
+$`(s, l)`, specializing $`\Lambda` to $`\operatorname{lowestKType}(s, l)` via
+{name}`TauCeti.DiscreteSeries.HasGap.two_mul_lowestKType` yields
+{forward}`TauCeti.DiscreteSeries.HasGap.sum_card_sq_add_mul_nonneg`.
 
 ## Main definitions
 
-* `TauCeti.IsSignatureAdjointWithCasimirLowerBoundAt`: global signed adjointness on `H` for
-  noncompact lowering pairs `ε a ≠ ε b ∧ l b < l a` together with the full-Casimir lower bound at
-  `x : H`.
+* {forward}`TauCeti.IsSignatureAdjointWithCasimirLowerBoundAt`: global signed adjointness on $`H`
+  for noncompact lowering pairs $`\varepsilon a \ne \varepsilon b \land l b < l a` together with the
+  full-Casimir lower bound at $`x : H`.
 
 ## Main results
 
-* `TauCeti.IsKHighest.sum_card_sq_add_mul_nonneg`: quadratic Casimir lower bound for a nonzero
-  `K`-highest vector of shifted weight `Λ + ν` satisfying
-  `IsSignatureAdjointWithCasimirLowerBoundAt ρ ε l x`.
-* `TauCeti.DiscreteSeries.HasGap.sum_card_sq_add_mul_nonneg`: specialization of the quadratic
-  Casimir lower bound to `lowestKType s l + ν` for `HasGap` parameters.
+* {forward}`TauCeti.IsKHighest.sum_card_sq_add_mul_nonneg`: quadratic Casimir lower bound for a
+  nonzero $`K`-highest vector of shifted weight $`\Lambda + \nu` satisfying
+  $`\operatorname{IsSignatureAdjointWithCasimirLowerBoundAt}(\rho, \varepsilon, l, x)`.
+* {forward}`TauCeti.DiscreteSeries.HasGap.sum_card_sq_add_mul_nonneg`: specialization of the
+  quadratic Casimir lower bound to $`\operatorname{lowestKType}(s, l) + \nu` for
+  {name (full := TauCeti.DiscreteSeries.HasGap)}`HasGap` parameters.
 
 ## Provenance
 
-Adapted from `New.IsUnitaryCasimirGe` and `New.HCParam.IsKHighest.sum_card_sq_add_mul_nonneg`
-(`src/Lib/DiscreteSeries/Rigidity/RepresentationsAndCasimirs.lean`) of `grh-lean`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), expressed over
-TauCeti's `Matrix n n ℂ →ₗ⁅ℂ⁆ Module.End ℂ H`, `TauCeti.IsKHighest`, `TauCeti.lowestKType`, and
-`TauCeti.DiscreteSeries.HasGap`, with signed adjointness on all of `H` restricted to the noncompact
-lowering pairs `ε a ≠ ε b ∧ l b < l a` and the full-Casimir lower bound imposed at `x`.
+Adapted from the source's unitary Casimir lower-bound structure and the source's Casimir lower-bound
+theorem for $`K`-highest vectors
+([src/Lib/DiscreteSeries/Rigidity/RepresentationsAndCasimirs.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/DiscreteSeries/Rigidity/RepresentationsAndCasimirs.lean))
+of [grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic, PBC),
+expressed over TauCeti's Lie algebra homomorphisms from $`n \times n` complex matrices to
+$`\operatorname{End}_{\mathbb{C}}(H)`, {name}`TauCeti.IsKHighest`, {name}`TauCeti.lowestKType`, and
+{name}`TauCeti.DiscreteSeries.HasGap`, with signed adjointness on all of $`H` restricted to the
+noncompact lowering pairs $`\varepsilon a \ne \varepsilon b \land l b < l a` and the full-Casimir
+lower bound imposed at $`x`.
 -/
 
 public section
@@ -72,22 +82,25 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 variable {n : Type*} [Fintype n] [DecidableEq n]
   {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
 
-/-- Signed adjointness on all of `H` for noncompact lowering pairs `ε a ≠ ε b ∧ l b < l a`,
-together with the full-Casimir lower bound at the vector `x : H`, for a complex representation
-`ρ : gl n ℂ → End ℂ H`, signature `ε : n → Bool`, and ordering `l : n → ℤ`. -/
+/-- Signed adjointness on all of {lean}`H` for noncompact lowering pairs
+$`\varepsilon a \ne \varepsilon b \land l b < l a`, together with the full-Casimir lower bound at
+the vector $`x : H`, for a complex representation
+$`\rho : gl n \mathbb{C} \to \operatorname{End} \mathbb{C} H`, signature {lean}`ε : n → Bool`, and
+ordering $`l : n \to \mathbb{Z}`. -/
 structure IsSignatureAdjointWithCasimirLowerBoundAt (ρ : Matrix n n ℂ →ₗ⁅ℂ⁆ Module.End ℂ H)
     (ε : n → Bool) (l : n → ℤ) (x : H) : Prop where
-  /-- On noncompact lowering pairs (`ε a ≠ ε b ∧ l b < l a`), `ρ (E a b)` pairs with `ρ (E b a)`
-  with sign `-1` for all `v w : H`. -/
+  /-- On noncompact lowering pairs ({lean}`ε a ≠ ε b ∧ l b < l a`), $`\rho(E(a, b))` pairs with
+  $`\rho(E(b, a))` with sign $`-1` for all $`v, w \in H`. -/
   isSignatureAdjointOn : IsSignatureAdjointOn ρ ε (fun a b ↦ ε a ≠ ε b ∧ l b < l a)
-  /-- Full-Casimir lower bound at `x` in terms of `l` and the full signed root-count weight
-  `twoRhoOn l (fun _ _ ↦ True)`. -/
+  /-- Full-Casimir lower bound at {lean}`x` in terms of {lean}`l` and the full signed root-count
+  weight {lean}`twoRhoOn l (fun _ _ ↦ True)`. -/
   casimir_le :
     (∑ a : n, ((l a : ℝ) ^ 2 - (twoRhoOn l (fun _ _ ↦ True) a : ℝ) ^ 2) / 4) * ‖x‖ ^ 2 ≤
       (⟪x, glRelationCasimir ρ (fun _ _ ↦ True) x⟫_ℂ).re
 
-/-- Build `IsSignatureAdjointWithCasimirLowerBoundAt ρ ε l x` from global signature adjointness
-`IsSignatureAdjointOn ρ ε (fun _ _ ↦ True)` and the Casimir lower bound at `x`. -/
+/-- Build {lean}`IsSignatureAdjointWithCasimirLowerBoundAt ρ ε l x` from global signature
+adjointness {lean}`IsSignatureAdjointOn ρ ε (fun _ _ ↦ True)` and the Casimir lower bound at
+{lean}`x`. -/
 theorem IsSignatureAdjointWithCasimirLowerBoundAt.of_isSignatureAdjointOn_top
     {ρ : Matrix n n ℂ →ₗ⁅ℂ⁆ Module.End ℂ H} {ε : n → Bool} {l : n → ℤ} {x : H}
     (hinner : IsSignatureAdjointOn ρ ε (fun _ _ ↦ True))
@@ -96,8 +109,8 @@ theorem IsSignatureAdjointWithCasimirLowerBoundAt.of_isSignatureAdjointOn_top
     IsSignatureAdjointWithCasimirLowerBoundAt ρ ε l x :=
   ⟨hinner.mono fun _ _ _ ↦ trivial, hcas⟩
 
-/-- Decomposition of the full Casimir operator applied to a `K`-highest vector `x` of weight `μ`
-into its scalar part plus twice the noncompact lowering Casimir. -/
+/-- Decomposition of the full Casimir operator applied to a $`K`-highest vector {lean}`x` of weight
+{lean}`μ` into its scalar part plus twice the noncompact lowering Casimir. -/
 private theorem IsKHighest.glRelationCasimir_top_apply {ρ : Matrix n n ℂ →ₗ⁅ℂ⁆ Module.End ℂ H}
     {ε : n → Bool} {l μ : n → ℤ} (hl : Function.Injective l) {x : H}
     (hx : IsKHighest ρ ε l (fun a ↦ (μ a : ℂ)) x) :
@@ -124,12 +137,12 @@ private theorem IsKHighest.glRelationCasimir_top_apply {ρ : Matrix n n ℂ →�
   push_cast
   simp only [hrem]
 
-/-- **Casimir lower bound for `K`-highest vectors.** Let `l : n → ℤ` be injective and let
-`Λ : n → ℤ` satisfy
-`2 * Λ a = l a + twoRhoOn l (fun _ _ ↦ True) a - 2 * twoRhoOn l (fun a b ↦ ε a = ε b) a`.
-If `x ≠ 0` is a `K`-highest vector of shifted weight `Λ + ν` satisfying
-`IsSignatureAdjointWithCasimirLowerBoundAt ρ ε l x`, then
-`0 ≤ ∑ a, ((Fintype.card n : ℤ) ^ 2 + ν a * (ν a + l a))`. -/
+/-- *Casimir lower bound for $`K`-highest vectors.* Let $`l : n \to \mathbb{Z}` be injective and let
+$`\Lambda : n \to \mathbb{Z}` satisfy
+$`2 \Lambda(a) = l(a) + \operatorname{twoRhoOn}(l, (a, b) \mapsto \mathrm{True})(a) - 2 \operatorname{twoRhoOn}(l, (a, b) \mapsto \varepsilon(a) = \varepsilon(b))(a)`.
+If $`x \ne 0` is a $`K`-highest vector of shifted weight $`\Lambda + \nu` satisfying
+{lean}`IsSignatureAdjointWithCasimirLowerBoundAt ρ ε l x`, then
+{lean}`0 ≤ ∑ a, ((Fintype.card n : ℤ) ^ 2 + ν a * (ν a + l a))`. -/
 theorem IsKHighest.sum_card_sq_add_mul_nonneg {ρ : Matrix n n ℂ →ₗ⁅ℂ⁆ Module.End ℂ H}
     {ε : n → Bool} {l Λ ν : n → ℤ} (hl : Function.Injective l)
     (hΛ : ∀ a, 2 * Λ a = l a + twoRhoOn l (fun _ _ ↦ True) a -
@@ -176,10 +189,11 @@ theorem IsKHighest.sum_card_sq_add_mul_nonneg {ρ : Matrix n n ℂ →ₗ⁅ℂ�
     push_cast at h'; linarith
   exact_mod_cast hreal
 
-/-- **Casimir lower bound for `HasGap` parameters.** For a `HasGap` parameter `(s, l)` and a
-nonzero `K`-highest vector `x` of shifted weight `lowestKType s l + ν` satisfying
-`IsSignatureAdjointWithCasimirLowerBoundAt ρ (fun i ↦ decide (s i = 1)) l x`, we have
-`0 ≤ ∑ a, ((Fintype.card n : ℤ) ^ 2 + ν a * (ν a + l a))`. -/
+/-- *Casimir lower bound for {name (full := TauCeti.DiscreteSeries.HasGap)}`HasGap` parameters.* For
+a {name (full := TauCeti.DiscreteSeries.HasGap)}`HasGap` parameter $`(s, l)` and a nonzero
+$`K`-highest vector {lean}`x` of shifted weight {lean}`lowestKType s l + ν` satisfying
+{lean}`IsSignatureAdjointWithCasimirLowerBoundAt ρ (fun i ↦ decide (s i = 1)) l x`, we have
+{lean}`0 ≤ ∑ a, ((Fintype.card n : ℤ) ^ 2 + ν a * (ν a + l a))`. -/
 theorem DiscreteSeries.HasGap.sum_card_sq_add_mul_nonneg {gap : ℕ} {s : n → ℤˣ} {l ν : n → ℤ}
     (hg : DiscreteSeries.HasGap gap s l) {ρ : Matrix n n ℂ →ₗ⁅ℂ⁆ Module.End ℂ H} {x : H}
     (hbound : IsSignatureAdjointWithCasimirLowerBoundAt ρ (fun i ↦ decide (s i = 1)) l x)

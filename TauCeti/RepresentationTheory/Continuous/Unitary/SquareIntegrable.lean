@@ -21,75 +21,87 @@ import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
 import TauCeti.MeasureTheory.Function.Lp.RightTranslation
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import TauCeti.RepresentationTheory.Continuous.Unitary.Schur.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Square-integrable irreducible representations have a formal degree
 
-Let `π` be a strongly continuous, topologically irreducible unitary representation of a group `G`
-on a complex Hilbert space `V`, and let `μ` be a left-invariant and inversion-invariant measure on
-`G` (a Haar measure of a unimodular group), positive on open sets. Suppose that some nonzero vector
-`w₀` has square-integrable coefficients: `∫ |⟪π(g) v, w₀⟫|² dμ(g) < ∞` for every `v`. Then `π` has
-a formal degree for `μ` (`ContRepresentation.IsTopologicallyIrreducible.exists_hasFormalDegree`):
-there is `d > 0` with `∫ |⟪π(g) v, w⟫|² dμ(g) = ‖v‖² ‖w‖² / d` for **all** `v, w`. This is Schur
-orthogonality for square-integrable representations, from which
-`TauCeti/RepresentationTheory/Continuous/Unitary/Schur/Orthogonality.lean` derives the coefficient
-isometries and the polarized relations.
+Let $`\pi` be a strongly continuous, topologically irreducible unitary representation of a group
+$`G` on a complex Hilbert space $`V`, and let $`\mu` be a left-invariant and inversion-invariant
+measure on $`G` (a Haar measure of a unimodular group), positive on open sets. Suppose that some
+nonzero vector $`w_0` has square-integrable coefficients:
+$`\int |\langle \pi(g) v, w_0 \rangle|^2 \, d\mu(g) < \infty` for every $`v`. Then $`\pi` has a
+formal degree for $`\mu`
+({forward}`ContRepresentation.IsTopologicallyIrreducible.exists_hasFormalDegree`): there is $`d > 0`
+with $`\int |\langle \pi(g) v, w \rangle|^2 \, d\mu(g) = \|v\|^2 \|w\|^2 / d` for *all* $`v, w`.
+This is Schur orthogonality for square-integrable representations, from which
+{module -checked}`TauCeti.RepresentationTheory.Continuous.Unitary.Schur.Orthogonality` derives the
+coefficient isometries and the polarized relations.
 
 The proof:
 
-* The integral `∫ |⟪π(g) v, w⟫|² dμ` is symmetric in `v` and `w`, by unitarity and the inversion
-  invariance of `μ` (`ContRepresentation.IsUnitary.lintegral_enorm_inner_sq_comm`), and does not
-  change when `w` is replaced by `π(h) w`, by left invariance
-  (`ContRepresentation.IsUnitary.lintegral_enorm_inner_map_right_sq`), hence also when `v` is
-  replaced by `π(h) v`.
-* If all coefficients `w ↦ ⟪π(·) v, w⟫` of `v` are square integrable, then the coefficient map
-  `T : V → L²(μ)` (`ContRepresentation.coeffLp`) is bounded by the closed graph theorem (an
-  `L²`-convergent sequence converges almost everywhere along a subsequence). As `T(π(h) w)` is a
-  left translate of `T w`, the operator `T† T` commutes with `π`, so it is a scalar `c` by Schur's
-  lemma (`ContRepresentation.IsTopologicallyIrreducible.exists_eq_smul_one`), and
-  `∫ |⟪π(g) v, w⟫|² dμ = c ‖w‖²`
-  (`ContRepresentation.IsTopologicallyIrreducible.exists_lintegral_enorm_inner_sq_eq`).
-* The vectors `v` with all coefficients square integrable form an invariant subspace `D`
-  (`ContRepresentation.squareIntegrableVectors`,
-  `ContRepresentation.IsUnitary.map_mem_squareIntegrableVectors`) containing `w₀`. Comparing the
-  scalars of `v ∈ D` and `w₀` through the symmetry gives `∫ |⟪π(g) v, w⟫|² dμ = C ‖v‖² ‖w‖²` for
-  `v ∈ D` with one constant `C`, so by Fatou's lemma `D` is closed, and by irreducibility `D = V`
-  (`ContRepresentation.IsTopologicallyIrreducible.squareIntegrableVectors_eq_top`). The constant is
-  positive because the coefficient of `w₀` with itself is continuous and nonzero at `1`.
+* The integral $`\int |\langle \pi(g) v, w \rangle|^2 \, d\mu` is symmetric in $`v` and $`w`, by
+  unitarity and the inversion invariance of $`\mu`
+  ({forward}`ContRepresentation.IsUnitary.lintegral_enorm_inner_sq_comm`), and does not change when
+  $`w` is replaced by $`\pi(h) w`, by left invariance
+  ({forward}`ContRepresentation.IsUnitary.lintegral_enorm_inner_map_right_sq`), hence also when $`v`
+  is replaced by $`\pi(h) v`.
+* If all coefficients $`w \mapsto \langle \pi(\cdot) v, w \rangle` of $`v` are square integrable,
+  then the coefficient map $`T : V \to L^2(\mu)` ({forward}`ContRepresentation.coeffLp`) is bounded
+  by the closed graph theorem (an $`L^2`-convergent sequence converges almost everywhere along a
+  subsequence). As $`T(\pi(h) w)` is a left translate of $`T(w)`, the operator $`T^\dagger T`
+  commutes with $`\pi`, so it is a scalar $`c` by Schur's lemma
+  ({name}`ContRepresentation.IsTopologicallyIrreducible.exists_eq_smul_one`), and
+  $`\int |\langle \pi(g) v, w \rangle|^2 \, d\mu = c \|w\|^2`
+  ({forward}`ContRepresentation.IsTopologicallyIrreducible.exists_lintegral_enorm_inner_sq_eq`).
+* The vectors $`v` with all coefficients square integrable form an invariant subspace $`D`
+  ({forward}`ContRepresentation.squareIntegrableVectors`,
+  {forward}`ContRepresentation.IsUnitary.map_mem_squareIntegrableVectors`) containing $`w_0`.
+  Comparing the scalars of $`v \in D` and $`w_0` through the symmetry gives
+  $`\int |\langle \pi(g) v, w \rangle|^2 \, d\mu = C \|v\|^2 \|w\|^2` for $`v \in D` with one
+  constant $`C`, so by Fatou's lemma $`D` is closed, and by irreducibility $`D = V`
+  ({forward}`ContRepresentation.IsTopologicallyIrreducible.squareIntegrableVectors_eq_top`). The
+  constant is positive because the coefficient of $`w_0` with itself is continuous and nonzero at
+  $`1`.
 
-The subspace `D`, its invariance and the coefficient map make sense over any `RCLike` field; Schur's
-lemma, and so everything after it, needs complex scalars.
+The subspace $`D`, its invariance and the coefficient map make sense over any {name}`RCLike` field;
+Schur's lemma, and so everything after it, needs complex scalars.
 
 ## Main definitions
 
-* `ContRepresentation.squareIntegrableVectors π μ`: the vectors all of whose matrix coefficients lie
-  in `L²(μ)`.
-* `ContRepresentation.coeffPMap`: the maximal signal operator `a ↦ (g ↦ ⟪π g u, a⟫)` into `L²(μ)`.
-* `ContRepresentation.coeffLp`: the total coefficient map `w ↦ ⟪π(·) v, w⟫ : V → L²(μ)` of a
-  square-integrable vector `v`.
+* {forward}`ContRepresentation.squareIntegrableVectors`: the vectors of $`\pi` all of whose matrix
+  coefficients lie in $`L^2(\mu)`.
+* {forward}`ContRepresentation.coeffPMap`: the maximal signal operator
+  $`a \mapsto (g \mapsto \langle \pi(g) u, a \rangle)` into $`L^2(\mu)`.
+* {forward}`ContRepresentation.coeffLp`: the total coefficient map
+  $`w \mapsto \langle \pi(\cdot) v, w \rangle : V \to L^2(\mu)` of a square-integrable vector $`v`.
 
 ## Main statements
 
-* `ContRepresentation.isClosed_coeffPMap`: the graph of `π.coeffPMap μ u` is closed in
-  `V × Lp 𝕜 2 μ`.
-* `ContRepresentation.IsUnitary.isEquivariant_coeffPMap`: `π.coeffPMap μ u` is equivariant from
-  `π` to `μ.leftRegular`.
-* `ContRepresentation.map_mem_squareIntegrableVectors_of_isHaarMeasure` and
-  `ContRepresentation.IsTopologicallyIrreducible.dense_squareIntegrableVectors`: invariance and
-  density of `π.squareIntegrableVectors μ` for a regular left Haar measure.
-* `ContRepresentation.IsUnitary.map_mem_squareIntegrableVectors`: the square-integrable vectors are
-  invariant.
-* `ContRepresentation.IsTopologicallyIrreducible.squareIntegrableVectors_eq_top`: if an irreducible
-  unitary representation has one nonzero square-integrable vector, every vector is
+* {forward}`ContRepresentation.isClosed_coeffPMap`: the graph of the coefficient map of
+  $`u` is closed in $`V \times L^2_{\Bbbk}(\mu)`.
+* {forward}`ContRepresentation.IsUnitary.isEquivariant_coeffPMap`: the coefficient map of $`u` is
+  equivariant from $`\pi` to the left regular representation
+  ({name}`MeasureTheory.Measure.leftRegular`).
+* {forward}`ContRepresentation.map_mem_squareIntegrableVectors_of_isHaarMeasure` and
+  {forward}`ContRepresentation.IsTopologicallyIrreducible.dense_squareIntegrableVectors`: invariance
+  and density of the square-integrable vectors for a regular left Haar measure.
+* {forward}`ContRepresentation.IsUnitary.map_mem_squareIntegrableVectors`: the square-integrable
+  vectors are invariant.
+* {forward}`ContRepresentation.IsTopologicallyIrreducible.squareIntegrableVectors_eq_top`: if an
+  irreducible unitary representation has one nonzero square-integrable vector, every vector is
   square integrable.
-* `ContRepresentation.IsTopologicallyIrreducible.exists_lintegral_enorm_inner_sq_eq`: if every
-  coefficient `⟪π(·) v, w⟫` of a fixed `v` is square integrable, its square norm is `c ‖w‖²`.
-* `ContRepresentation.IsTopologicallyIrreducible.exists_hasFormalDegree`: **Schur orthogonality**,
-  a square-integrable irreducible unitary representation has a formal degree.
+* {forward}`ContRepresentation.IsTopologicallyIrreducible.exists_lintegral_enorm_inner_sq_eq`: if
+  every coefficient $`\langle \pi(\cdot) v, w \rangle` of a fixed $`v` is square integrable, its
+  square norm is $`c \|w\|^2`.
+* {forward}`ContRepresentation.IsTopologicallyIrreducible.exists_hasFormalDegree`: *Schur
+  orthogonality*, a square-integrable irreducible unitary representation has a formal degree.
 
 ## References
 
-* Goodman–de la Harpe–Jones, *Coxeter Graphs and Towers of Algebras*, §3.3, pp. 142–148
+* Goodman–de la Harpe–Jones, _Coxeter Graphs and Towers of Algebras_, §3.3, pp. 142–148
   (square-integrable representations and their formal degrees).
 -/
 
@@ -105,8 +117,8 @@ section Monoid
 variable {𝕜 G V : Type*} [RCLike 𝕜] [Monoid G] [MeasurableSpace G]
   [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
 
-/-- The **square-integrable vectors** of `π` for `μ`: the vectors `v` all of whose matrix
-coefficients `g ↦ ⟪π(g) v, w⟫` lie in `L²(μ)`. They form a subspace. -/
+/-- The *square-integrable vectors* of {lean}`π` for {lean}`μ`: the vectors $`v` all of whose matrix
+coefficients $`g \mapsto \langle \pi(g) v, w \rangle` lie in $`L^2(\mu)`. They form a subspace. -/
 def squareIntegrableVectors (π : ContRepresentation 𝕜 G V) (μ : Measure G) : Submodule 𝕜 V where
   carrier := {v | ∀ w, MemLp (fun g ↦ ⟪π g v, w⟫_𝕜) 2 μ}
   add_mem' {a b} ha hb w := by
@@ -121,8 +133,8 @@ def squareIntegrableVectors (π : ContRepresentation 𝕜 G V) (μ : Measure G) 
     simp only [map_smul, inner_smul_left]
     exact h
 
-/-- For a fixed window `u`, the maximal signal operator `a ↦ (g ↦ ⟪π g u, a⟫_𝕜)` from its maximal
-`L²` domain into `L²(μ)`. -/
+/-- For a fixed window {lean}`u`, the maximal signal operator {lean}`fun a => fun g => ⟪π g u, a⟫_𝕜`
+from its maximal $`L^2` domain into $`L^2(\mu)`. -/
 noncomputable def coeffPMap (π : ContRepresentation 𝕜 G V) (μ : Measure G) (u : V) :
     V →ₗ.[𝕜] Lp 𝕜 2 μ where
   domain :=
@@ -146,13 +158,13 @@ noncomputable def coeffPMap (π : ContRepresentation 𝕜 G V) (μ : Measure G) 
 
 variable {π : ContRepresentation 𝕜 G V} {μ : Measure G}
 
-/-- Membership in `ContRepresentation.squareIntegrableVectors`. -/
+/-- Membership in {name}`ContRepresentation.squareIntegrableVectors`. -/
 theorem mem_squareIntegrableVectors {v : V} :
     v ∈ π.squareIntegrableVectors μ ↔ ∀ w, MemLp (fun g ↦ ⟪π g v, w⟫_𝕜) 2 μ :=
   Iff.rfl
 
-/-- If right translation by `h` rescales `μ` by at most a finite scalar `c`, then
-`π.squareIntegrableVectors μ` is mapped into itself by `π h`. -/
+/-- If right translation by {lean}`h` rescales {lean}`μ` by at most a finite scalar {lean}`c`, then
+{lean}`π.squareIntegrableVectors μ` is mapped into itself by {lean}`π h`. -/
 theorem map_mem_squareIntegrableVectors_of_map_mul_right_le [MeasurableMul G] (h : G) {c : ℝ≥0}
     (hμ : Measure.map (· * h) μ ≤ (c : ℝ≥0∞) • μ) {u : V}
     (hu : u ∈ π.squareIntegrableVectors μ) :
@@ -162,7 +174,7 @@ theorem map_mem_squareIntegrableVectors_of_map_mul_right_le [MeasurableMul G] (h
     (.of_forall fun g ↦ ?_)
   simp only [map_mul, mul_apply_eq_comp]
 
-/-- If every right translation rescales `μ` by at most a finite scalar and a topologically
+/-- If every right translation rescales {lean}`μ` by at most a finite scalar and a topologically
 irreducible representation has a nonzero square-integrable vector, then the square-integrable
 vectors form a dense subspace. -/
 theorem IsTopologicallyIrreducible.dense_squareIntegrableVectors_of_forall_map_mul_right_le
@@ -178,24 +190,25 @@ theorem IsTopologicallyIrreducible.dense_squareIntegrableVectors_of_forall_map_m
       exact map_mem_squareIntegrableVectors_of_map_mul_right_le g hc huD
   exact hle
 
-/-- Membership in the domain of `ContRepresentation.coeffPMap`. -/
+/-- Membership in the domain of {name}`ContRepresentation.coeffPMap`. -/
 theorem mem_coeffPMap_domain_iff {u a : V} :
     a ∈ (π.coeffPMap μ u).domain ↔ MemLp (fun g ↦ ⟪π g u, a⟫_𝕜) 2 μ :=
   Iff.rfl
 
-/-- `π.coeffPMap μ u a` is `g ↦ ⟪π g u, a⟫` as an element of `L²(μ)`. -/
+/-- {lean}`π.coeffPMap μ u a` is {lean}`fun g ↦ ⟪π g u, (a : V)⟫_𝕜` as an element of $`L^2(\mu)`. -/
 theorem coeffPMap_apply {u : V} (a : (π.coeffPMap μ u).domain) :
     π.coeffPMap μ u a = (mem_coeffPMap_domain_iff.1 a.property).toLp _ :=
   (rfl)
 
-/-- `π.coeffPMap μ u a` is represented almost everywhere by `g ↦ ⟪π g u, a⟫`. -/
+/-- {lean}`π.coeffPMap μ u a` is represented almost everywhere by
+{lean}`fun g ↦ ⟪π g u, (a : V)⟫_𝕜`. -/
 theorem coeFn_coeffPMap {u : V} (a : (π.coeffPMap μ u).domain) :
     π.coeffPMap μ u a =ᵐ[μ] fun g ↦ ⟪π g u, a⟫_𝕜 := by
   rw [coeffPMap_apply]
   exact MemLp.coeFn_toLp _
 
-/-- A pair `(a, f)` lies in the graph of `π.coeffPMap μ u` if and only if `f` is represented
-almost everywhere by `g ↦ ⟪π g u, a⟫_𝕜`. -/
+/-- A pair $`(a, f)` lies in the graph of {lean}`π.coeffPMap μ u` if and only if $`f` is represented
+almost everywhere by $`g \mapsto \langle \pi(g) u, a \rangle_{\Bbbk}`. -/
 theorem mem_graph_coeffPMap_iff {u : V} {p : V × Lp 𝕜 2 μ} :
     p ∈ (π.coeffPMap μ u).graph ↔ (p.2 : G → 𝕜) =ᵐ[μ] fun g ↦ ⟪π g u, p.1⟫_𝕜 := by
   constructor
@@ -209,7 +222,8 @@ theorem mem_graph_coeffPMap_iff {u : V} {p : V × Lp 𝕜 2 μ} :
     refine (π.coeffPMap μ u).mem_graph_iff.2 ⟨⟨p.1, ha⟩, rfl, Lp.ext ?_⟩
     exact (coeFn_coeffPMap ⟨p.1, ha⟩).trans h.symm
 
-/-- The graph of the maximal signal operator `π.coeffPMap μ u` is closed in `V × Lp 𝕜 2 μ`. -/
+/-- The graph of the maximal signal operator {lean}`π.coeffPMap μ u` is closed in
+{lean}`V × Lp 𝕜 2 μ`. -/
 theorem isClosed_coeffPMap (u : V) : (π.coeffPMap μ u).IsClosed := by
   refine IsSeqClosed.isClosed fun s p hs hlim ↦ ?_
   have h1 : Tendsto (fun n ↦ (s n).1) atTop (𝓝 p.1) := (continuous_fst.tendsto p).comp hlim
@@ -223,35 +237,37 @@ theorem isClosed_coeffPMap (u : V) : (π.coeffPMap μ u).IsClosed := by
   simp only [hgn]
   exact tendsto_const_nhds.inner (h1.comp hns.tendsto_atTop)
 
-/-- A window `u` is square integrable (`u ∈ π.squareIntegrableVectors μ`) if and only if the
-maximal signal operator `π.coeffPMap μ u` has full domain. -/
+/-- A window {lean}`u` is square integrable ({lean}`u ∈ π.squareIntegrableVectors μ`) if and only if
+the maximal signal operator {lean}`π.coeffPMap μ u` has full domain. -/
 theorem mem_squareIntegrableVectors_iff_coeffPMap_domain_eq_top {u : V} :
     u ∈ π.squareIntegrableVectors μ ↔ (π.coeffPMap μ u).domain = ⊤ := by
   simp only [mem_squareIntegrableVectors, Submodule.eq_top_iff', mem_coeffPMap_domain_iff]
 
-/-- The **coefficient map** `w ↦ ⟪π(·) v, w⟫` of a square-integrable vector `v`, into `L²(μ)`. -/
+/-- The *coefficient map* $`w \mapsto \langle \pi(\cdot) v, w \rangle` of a square-integrable vector
+{lean}`v`, into $`L^2(\mu)`. -/
 noncomputable def coeffLp {v : V} (hv : v ∈ π.squareIntegrableVectors μ) :
     V →ₗ[𝕜] Lp 𝕜 2 μ :=
   (π.coeffPMap μ v).toLinearMap (mem_squareIntegrableVectors_iff_coeffPMap_domain_eq_top.1 hv)
 
-/-- `coeffLp hv` is the total linear map obtained from `π.coeffPMap μ v` on its full domain. -/
+/-- {lean}`coeffLp hv` is the total linear map obtained from {lean}`π.coeffPMap μ v` on its full
+domain. -/
 theorem coeffLp_eq_toLinearMap_coeffPMap {v : V} (hv : v ∈ π.squareIntegrableVectors μ) :
     coeffLp hv =
       (π.coeffPMap μ v).toLinearMap
         (mem_squareIntegrableVectors_iff_coeffPMap_domain_eq_top.1 hv) :=
   (rfl)
 
-/-- `coeffLp hv w` is `g ↦ ⟪π g v, w⟫` as an element of `L²(μ)`. -/
+/-- {lean}`coeffLp hv w` is {lean}`fun g ↦ ⟪π g v, w⟫_𝕜` as an element of $`L^2(\mu)`. -/
 theorem coeffLp_apply {v : V} (hv : v ∈ π.squareIntegrableVectors μ) (w : V) :
     coeffLp hv w = (mem_squareIntegrableVectors.1 hv w).toLp _ :=
   coeffPMap_apply ⟨w, mem_coeffPMap_domain_iff.2 (hv w)⟩
 
-/-- `coeffLp hv w` is the class of `g ↦ ⟪π g v, w⟫`. -/
+/-- {lean}`coeffLp hv w` is the class of {lean}`fun g ↦ ⟪π g v, w⟫_𝕜`. -/
 theorem coeFn_coeffLp {v : V} (hv : v ∈ π.squareIntegrableVectors μ) (w : V) :
     coeffLp hv w =ᵐ[μ] fun g ↦ ⟪π g v, w⟫_𝕜 :=
   coeFn_coeffPMap ⟨w, mem_coeffPMap_domain_iff.2 (hv w)⟩
 
-/-- The `L²` inner product of the coefficient classes of two square-integrable vectors is the
+/-- The $`L^2` inner product of the coefficient classes of two square-integrable vectors is the
 integral of the product of the conjugate of the first coefficient with the second. -/
 theorem inner_coeffLp_coeffLp_eq_integral {v₁ v₂ : V} (hv₁ : v₁ ∈ π.squareIntegrableVectors μ)
     (hv₂ : v₂ ∈ π.squareIntegrableVectors μ) (w₁ w₂ : V) :
@@ -262,7 +278,7 @@ theorem inner_coeffLp_coeffLp_eq_integral {v₁ v₂ : V} (hv₁ : v₁ ∈ π.s
   rw [h₁, h₂, RCLike.inner_apply']
 
 /-- The coefficient map of a square-integrable vector is continuous, by the closed graph theorem
-applied to the closed maximal operator `π.coeffPMap μ v`. -/
+applied to the closed maximal operator {lean}`π.coeffPMap μ v`. -/
 theorem continuous_coeffLp [CompleteSpace V] {v : V}
     (hv : v ∈ π.squareIntegrableVectors μ) :
     Continuous (coeffLp hv) := by
@@ -289,8 +305,9 @@ variable {𝕜 G V : Type*} [RCLike 𝕜] [Group G] [TopologicalSpace G] [Measur
 namespace IsUnitary
 
 omit [TopologicalSpace G] in
-/-- **Symmetry of the square-integrability integral**: for a unitary representation and an
-inversion-invariant measure, `∫ |⟪π(g) v, w⟫|² dμ = ∫ |⟪π(g) w, v⟫|² dμ`. -/
+/-- *Symmetry of the square-integrability integral*: for a unitary representation and an
+inversion-invariant measure,
+$`\int |\langle \pi(g) v, w \rangle|^2 \, d\mu = \int |\langle \pi(g) w, v \rangle|^2 \, d\mu`. -/
 theorem lintegral_enorm_inner_sq_comm [MeasurableInv G] [μ.IsInvInvariant] (hu : π.IsUnitary)
     (v w : V) :
     ∫⁻ g, ‖⟪π g v, w⟫_𝕜‖ₑ ^ 2 ∂μ = ∫⁻ g, ‖⟪π g w, v⟫_𝕜‖ₑ ^ 2 ∂μ := by
@@ -300,7 +317,8 @@ theorem lintegral_enorm_inner_sq_comm [MeasurableInv G] [μ.IsInvInvariant] (hu 
 
 omit [TopologicalSpace G] in
 /-- For a unitary representation and a left-invariant measure,
-`∫ |⟪π(g) v, π(h) w⟫|² dμ = ∫ |⟪π(g) v, w⟫|² dμ`. -/
+$`\int |\langle \pi(g) v, \pi(h) w \rangle|^2 \, d\mu = \int |\langle \pi(g) v, w \rangle|^2 \, d\mu`.
+-/
 theorem lintegral_enorm_inner_map_right_sq [MeasurableMul G] [μ.IsMulLeftInvariant]
     (hu : π.IsUnitary) (h : G) (v w : V) :
     ∫⁻ g, ‖⟪π g v, π h w⟫_𝕜‖ₑ ^ 2 ∂μ = ∫⁻ g, ‖⟪π g v, w⟫_𝕜‖ₑ ^ 2 ∂μ := by
@@ -310,7 +328,8 @@ theorem lintegral_enorm_inner_map_right_sq [MeasurableMul G] [μ.IsMulLeftInvari
 
 omit [TopologicalSpace G] in
 /-- For a unitary representation and a left-invariant, inversion-invariant measure,
-`∫ |⟪π(g) π(h) v, w⟫|² dμ = ∫ |⟪π(g) v, w⟫|² dμ`. -/
+$`\int |\langle \pi(g) \pi(h) v, w \rangle|^2 \, d\mu = \int |\langle \pi(g) v, w \rangle|^2 \, d\mu`.
+-/
 theorem lintegral_enorm_inner_map_left_sq [MeasurableMul G] [MeasurableInv G]
     [μ.IsMulLeftInvariant] [μ.IsInvInvariant] (hu : π.IsUnitary) (h : G) (v w : V) :
     ∫⁻ g, ‖⟪π g (π h v), w⟫_𝕜‖ₑ ^ 2 ∂μ = ∫⁻ g, ‖⟪π g v, w⟫_𝕜‖ₑ ^ 2 ∂μ := by
@@ -319,8 +338,8 @@ theorem lintegral_enorm_inner_map_left_sq [MeasurableMul G] [MeasurableInv G]
 
 end IsUnitary
 
-/-- For a strongly continuous representation, `v` is square integrable exactly when
-`∫ |⟪π(g) v, w⟫|² dμ < ∞` for every `w`. -/
+/-- For a strongly continuous representation, {lean}`v` is square integrable exactly when
+$`\int |\langle \pi(g) v, w \rangle|^2 \, d\mu < \infty` for every $`w`. -/
 theorem mem_squareIntegrableVectors_iff_lintegral_lt_top [OpensMeasurableSpace G]
     (hπ : ∀ v, Continuous fun g ↦ π g v) {v : V} :
     v ∈ π.squareIntegrableVectors μ ↔ ∀ w, ∫⁻ g, ‖⟪π g v, w⟫_𝕜‖ₑ ^ 2 ∂μ < ∞ :=
@@ -329,7 +348,7 @@ theorem mem_squareIntegrableVectors_iff_lintegral_lt_top [OpensMeasurableSpace G
 
 omit [TopologicalSpace G] in
 /-- For a unitary representation and a left-invariant measure on a group with measurable
-multiplication, the domain of `π.coeffPMap μ u` is invariant under `π`. -/
+multiplication, the domain of {lean}`π.coeffPMap μ u` is invariant under {lean}`π`. -/
 theorem IsUnitary.map_mem_coeffPMap_domain [MeasurableMul G] [μ.IsMulLeftInvariant]
     (hu : π.IsUnitary) (u : V) (h : G) {a : V} (ha : a ∈ (π.coeffPMap μ u).domain) :
     π h a ∈ (π.coeffPMap μ u).domain := by
@@ -340,8 +359,8 @@ theorem IsUnitary.map_mem_coeffPMap_domain [MeasurableMul G] [μ.IsMulLeftInvari
 
 omit [TopologicalSpace G] in
 /-- For a unitary representation and a left-invariant measure on a group with measurable
-multiplication, `π.coeffPMap μ u` intertwines `π` restricted to its invariant domain with the left
-regular representation `μ.leftRegular`. -/
+multiplication, {lean}`π.coeffPMap μ u` intertwines {lean}`π` restricted to its invariant domain
+with the left regular representation {lean}`μ.leftRegular 𝕜 𝕜 2`. -/
 theorem IsUnitary.coeffPMap_map [MeasurableMul G] [μ.IsMulLeftInvariant]
     (hu : π.IsUnitary) (u : V) (h : G) (a : (π.coeffPMap μ u).domain) :
     π.coeffPMap μ u ⟨π h a, hu.map_mem_coeffPMap_domain u h a.property⟩ =
@@ -354,7 +373,8 @@ theorem IsUnitary.coeffPMap_map [MeasurableMul G] [μ.IsMulLeftInvariant]
 
 omit [TopologicalSpace G] in
 /-- For a unitary representation and a left-invariant measure on a group with measurable
-multiplication, `π.coeffPMap μ u` is equivariant from `π` to `μ.leftRegular 𝕜 𝕜 2`. -/
+multiplication, {lean}`π.coeffPMap μ u` is equivariant from {lean}`π` to
+{lean}`μ.leftRegular 𝕜 𝕜 2`. -/
 theorem IsUnitary.isEquivariant_coeffPMap [MeasurableMul G] [μ.IsMulLeftInvariant]
     (hu : π.IsUnitary) (u : V) :
     (π.coeffPMap μ u).IsEquivariant π (μ.leftRegular 𝕜 𝕜 2) :=
@@ -362,11 +382,12 @@ theorem IsUnitary.isEquivariant_coeffPMap [MeasurableMul G] [μ.IsMulLeftInvaria
     (fun g a ↦ hu.coeffPMap_map u g a)
 
 /-- For a regular left Haar measure on a locally compact group (not necessarily unimodular),
-`π.squareIntegrableVectors μ` is invariant under `π`: right translation rescales `μ` by the
-modular character (`Measure.map_right_mul_eq_modularCharacter_smul_of_regular`).
-(In Mathlib `μ.Regular` and `μ.InnerRegular` are incomparable; for an inner-regular Haar measure,
-use `map_mem_squareIntegrableVectors_of_map_mul_right_le` with
-`Measure.map_right_mul_eq_modularCharacterFun_smul`.) -/
+{lean}`π.squareIntegrableVectors μ` is invariant under {lean}`π`: right translation rescales
+{lean}`μ` by the modular character
+({name}`Measure.map_right_mul_eq_modularCharacter_smul_of_regular`). (In Mathlib {lean}`μ.Regular`
+and {lean}`μ.InnerRegular` are incomparable; for an inner-regular Haar measure, use
+{name}`map_mem_squareIntegrableVectors_of_map_mul_right_le` with
+{name}`Measure.map_right_mul_eq_modularCharacterFun_smul`.) -/
 theorem map_mem_squareIntegrableVectors_of_isHaarMeasure [IsTopologicalGroup G]
     [LocallyCompactSpace G] [BorelSpace G] [μ.IsHaarMeasure] [μ.Regular]
     (h : G) {u : V} (hu : u ∈ π.squareIntegrableVectors μ) :
@@ -386,8 +407,8 @@ theorem IsTopologicallyIrreducible.dense_squareIntegrableVectors [IsTopologicalG
     (fun h ↦ ⟨_, (Measure.map_right_mul_eq_modularCharacter_smul_of_regular μ h).le⟩) hu₀ huD
 
 omit [TopologicalSpace G] in
-/-- For a left-invariant measure, the coefficient map intertwines `π` with left translations, so
-it preserves the inner products of translates. -/
+/-- For a left-invariant measure, the coefficient map intertwines {lean}`π` with left translations,
+so it preserves the inner products of translates. -/
 theorem inner_coeffLp_map [MeasurableMul G] [μ.IsMulLeftInvariant] (hu : π.IsUnitary)
     {v : V} (hv : v ∈ π.squareIntegrableVectors μ) (h : G) (a b : V) :
     ⟪coeffLp hv (π h a), coeffLp hv (π h b)⟫_𝕜 = ⟪coeffLp hv a, coeffLp hv b⟫_𝕜 := by
@@ -406,8 +427,9 @@ theorem IsUnitary.map_mem_squareIntegrableVectors [OpensMeasurableSpace G] [Meas
     rw [hu.lintegral_enorm_inner_map_left_sq h v w]
     exact (mem_squareIntegrableVectors_iff_lintegral_lt_top hπ).1 hv w
 
-/-- If the square-integrable vectors `v` satisfy `∫ |⟪π(g) v, w⟫|² dμ = C ‖v‖² ‖w‖²`, then they
-form a closed subspace, by Fatou's lemma. -/
+/-- If the square-integrable vectors $`v` satisfy
+$`\int |\langle \pi(g) v, w \rangle|^2 \, d\mu = C \|v\|^2 \|w\|^2`, then they form a closed
+subspace, by Fatou's lemma. -/
 private theorem isClosed_squareIntegrableVectors [OpensMeasurableSpace G]
     (hπ : ∀ v, Continuous fun g ↦ π g v) {C : ℝ}
     (hC : ∀ v ∈ π.squareIntegrableVectors μ, ∀ w,
@@ -447,10 +469,10 @@ namespace IsTopologicallyIrreducible
 variable [CompleteSpace V]
 
 omit [TopologicalSpace G] in
-/-- If `v` is a square-integrable vector of an irreducible unitary representation, for a
-left-invariant measure, then `∫ |⟪π(g) v, w⟫|² dμ = c ‖w‖²` for a constant `c ≥ 0`: the coefficient
-map `T : w ↦ ⟪π(·) v, w⟫` is bounded, and `T† T` commutes with `π`, so it is a scalar by Schur's
-lemma. -/
+/-- If {lean}`v` is a square-integrable vector of an irreducible unitary representation, for a
+left-invariant measure, then $`\int |\langle \pi(g) v, w \rangle|^2 \, d\mu = c \|w\|^2` for a
+constant $`c \ge 0`: the coefficient map $`T : w \mapsto \langle \pi(\cdot) v, w \rangle` is
+bounded, and $`T^\dagger T` commutes with {lean}`π`, so it is a scalar by Schur's lemma. -/
 theorem exists_lintegral_enorm_inner_sq_eq [MeasurableMul G] [μ.IsMulLeftInvariant]
     (hirr : π.IsTopologicallyIrreducible) (hu : π.IsUnitary) {v : V}
     (hv : v ∈ π.squareIntegrableVectors μ) :
@@ -489,9 +511,10 @@ theorem exists_lintegral_enorm_inner_sq_eq [MeasurableMul G] [μ.IsMulLeftInvari
       ENNReal.ofReal_pow ENNReal.toReal_nonneg, ENNReal.ofReal_toReal (hv w).eLpNorm_ne_top]
 
 omit [TopologicalSpace G] in
-/-- On the square-integrable vectors, `∫ |⟪π(g) v, w⟫|² dμ = C ‖v‖² ‖w‖²` with the constant
-`C = c₀ / ‖w₀‖²` of one nonzero square-integrable vector `w₀`: compare the scalars of
-`exists_lintegral_enorm_inner_sq_eq` for `v` and `w₀` through the symmetry. -/
+/-- On the square-integrable vectors,
+$`\int |\langle \pi(g) v, w \rangle|^2 \, d\mu = C \|v\|^2 \|w\|^2` with the constant
+$`C = c_0 / \|w_0\|^2` of one nonzero square-integrable vector {lean}`w₀`: compare the scalars of
+{name}`exists_lintegral_enorm_inner_sq_eq` for {lean}`v` and {lean}`w₀` through the symmetry. -/
 private theorem lintegral_enorm_inner_sq_eq_of_mem [MeasurableMul G] [MeasurableInv G]
     [μ.IsMulLeftInvariant] [μ.IsInvInvariant] (hirr : π.IsTopologicallyIrreducible)
     (hu : π.IsUnitary) {w₀ : V} (hw₀ : w₀ ≠ 0) {c₀ : ℝ} (hc₀ : 0 ≤ c₀)
@@ -524,11 +547,13 @@ theorem squareIntegrableVectors_eq_top [OpensMeasurableSpace G] [MeasurableMul G
   · exact absurd (h ▸ hw₀D) (by simpa only [Submodule.mem_bot] using hw₀)
   · exact h
 
-/-- **Schur orthogonality for square-integrable representations.** Let `π` be a strongly
-continuous, topologically irreducible unitary representation of `G` on a complex Hilbert space,
-and `μ` a left-invariant, inversion-invariant measure on `G`, positive on open sets. If some
-nonzero vector `w₀` has square-integrable coefficients, `∫ |⟪π(g) v, w₀⟫|² dμ < ∞` for all `v`,
-then `π` has a formal degree: `∫ |⟪π(g) v, w⟫|² dμ = ‖v‖² ‖w‖² / d` for all `v, w`, with `d > 0`. -/
+/-- *Schur orthogonality for square-integrable representations.* Let {lean}`π` be a strongly
+continuous, topologically irreducible unitary representation of {lean}`G` on a complex Hilbert
+space, and {lean}`μ` a left-invariant, inversion-invariant measure on {lean}`G`, positive on open
+sets. If some nonzero vector {lean}`w₀` has square-integrable coefficients,
+$`\int |\langle \pi(g) v, w_0 \rangle|^2 \, d\mu < \infty` for all $`v`, then {lean}`π` has a formal
+degree: $`\int |\langle \pi(g) v, w \rangle|^2 \, d\mu = \|v\|^2 \|w\|^2 / d` for all $`v, w`, with
+$`d > 0`. -/
 theorem exists_hasFormalDegree [OpensMeasurableSpace G] [MeasurableMul G] [MeasurableInv G]
     [μ.IsMulLeftInvariant] [μ.IsInvInvariant] [μ.IsOpenPosMeasure]
     (hirr : π.IsTopologicallyIrreducible) (hu : π.IsUnitary) (hπ : ∀ v, Continuous fun g ↦ π g v)

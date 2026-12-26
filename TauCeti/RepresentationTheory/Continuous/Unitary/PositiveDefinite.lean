@@ -10,57 +10,64 @@ public import TauCeti.RepresentationTheory.Continuous.Unitary.Basic
 import Mathlib.Analysis.InnerProductSpace.GramMatrix
 import TauCeti.Analysis.RCLike.Basic
 import TauCeti.Analysis.Normed.Operator.Dense
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive-definite functions on groups and unitary representations
 
-A function `φ : G → 𝕜` on a group, valued in an `RCLike` field `𝕜` such as `ℝ` or `ℂ`, is
-positive definite when `∑ᵢ ∑ⱼ conj (cᵢ) cⱼ φ (gᵢ⁻¹ gⱼ) ≥ 0` for all finite families, that is,
-when the kernel `(g, h) ↦ φ (g⁻¹ * h)` is positive semidefinite in the sense of Mathlib's
-`Matrix.PosSemidef` for matrices indexed by `G`. The construction involves no topology on `G`.
+A function $`\varphi : G \to \mathbb{k}` on a group, valued in an {name}`RCLike` field $`\mathbb{k}`
+such as $`\mathbb{R}` or $`\mathbb{C}`, is positive definite when
+$`\sum_i \sum_j \overline{c_i} c_j \varphi(g_i^{-1} g_j) \ge 0` for all finite families, that is,
+when the kernel $`(g, h) \mapsto \varphi(g^{-1} h)` is positive semidefinite in the sense of
+Mathlib's {name}`Matrix.PosSemidef` for matrices indexed by $`G`. The construction involves no
+topology on $`G`.
 
-The coefficients `g ↦ ⟪ξ, π g ξ⟫` of unitary representations are positive definite, and the
-GNS construction shows that every positive-definite function arises this way. The GNS space of
-`φ` is the Kolmogorov space of the kernel `(g, h) ↦ φ (g⁻¹ * h)`, with feature vectors
-`gnsVector g` satisfying `⟪gnsVector g, gnsVector h⟫ = φ (g⁻¹ * h)`. Left translation of the
-feature vectors preserves the kernel, so it extends to a unitary representation in which
-`gnsVector 1` is a cyclic vector with coefficient `φ`. Any other unitary representation with a
-vector whose coefficient is `φ` receives an intertwining linear isometry from the GNS space, which
-is onto when that vector is cyclic. When `φ` vanishes at infinity, so does every coefficient of
-its GNS representation, since the GNS vectors span a dense subspace.
+The coefficients $`g \mapsto \langle \xi, \pi(g) \xi \rangle` of unitary representations are
+positive definite, and the GNS construction shows that every positive-definite function arises this
+way. The GNS space of $`\varphi` is the Kolmogorov space of the kernel
+$`(g, h) \mapsto \varphi(g^{-1} h)`, with feature vectors $`\operatorname{gnsVector}(g)` satisfying
+$`\langle \operatorname{gnsVector}(g), \operatorname{gnsVector}(h) \rangle = \varphi(g^{-1} h)`.
+Left translation of the feature vectors preserves the kernel, so it extends to a unitary
+representation in which $`\operatorname{gnsVector}(1)` is a cyclic vector with coefficient
+$`\varphi`. Any other unitary representation with a vector whose coefficient is $`\varphi` receives
+an intertwining linear isometry from the GNS space, which is onto when that vector is cyclic. When
+$`\varphi` vanishes at infinity, so does every coefficient of its GNS representation, since the GNS
+vectors span a dense subspace.
 
-When `G` carries a topology in which multiplication is separately continuous, the identity
-`‖gnsVector g - gnsVector h‖ ^ 2 = 2 * (re (φ 1) - re (φ (g⁻¹ * h)))` shows that continuity of `φ`
-at the identity makes the GNS vectors depend continuously on `g`. Every orbit of the GNS
-representation is then continuous, because the operators are uniformly bounded and the orbits of
-the GNS vectors, which span a dense subspace, are continuous. Thus the continuous
-positive-definite functions are exactly the coefficients of strongly continuous unitary
+When $`G` carries a topology in which multiplication is separately continuous, the identity
+$`\|\operatorname{gnsVector}(g) - \operatorname{gnsVector}(h)\|^2 = 2(\operatorname{re}(\varphi(1)) - \operatorname{re}(\varphi(g^{-1} h)))`
+shows that continuity of $`\varphi` at the identity makes the GNS vectors depend continuously on
+$`g`. Every orbit of the GNS representation is then continuous, because the operators are uniformly
+bounded and the orbits of the GNS vectors, which span a dense subspace, are continuous. Thus the
+continuous positive-definite functions are exactly the coefficients of strongly continuous unitary
 representations on Hilbert spaces.
 
 ## Main declarations
 
-* `ContRepresentation.IsUnitary.posSemidef_inner_map_inv_mul`: coefficients of unitary
+* {forward}`ContRepresentation.IsUnitary.posSemidef_inner_map_inv_mul`: coefficients of unitary
   representations are positive definite.
-* `Matrix.PosSemidef.gnsRepresentation`: the GNS unitary representation of a positive-definite
-  function, with `Matrix.PosSemidef.isUnitary_gnsRepresentation` and
-  `Matrix.PosSemidef.inner_gnsVector_one_gnsRepresentation`.
-* `Matrix.PosSemidef.tendsto_inner_gnsRepresentation_cofinite`: the GNS representation of a
+* {forward}`Matrix.PosSemidef.gnsRepresentation`: the GNS unitary representation of a
+  positive-definite function, with {forward}`Matrix.PosSemidef.isUnitary_gnsRepresentation` and
+  {forward}`Matrix.PosSemidef.inner_gnsVector_one_gnsRepresentation`.
+* {forward}`Matrix.PosSemidef.tendsto_inner_gnsRepresentation_cofinite`: the GNS representation of a
   positive-definite function vanishing at infinity has coefficients vanishing at infinity.
-* `Matrix.PosSemidef.continuous_gnsRepresentation_apply` and
-  `Matrix.PosSemidef.continuous_gnsRepresentation_apply_iff`: the GNS representation is strongly
-  continuous exactly when the positive-definite function is continuous, and continuity at the
-  identity suffices (`Matrix.PosSemidef.continuous_of_continuousAt_one`).
-* `Matrix.PosSemidef.gnsIsometry` and `Matrix.PosSemidef.gnsEquiv`: the universal property of
-  the GNS representation.
-* `TauCeti.posSemidef_inv_mul_iff_exists_isUnitary`: a function on a group is positive definite
-  exactly when it is a coefficient of a unitary representation on a Hilbert space, and
-  `TauCeti.continuous_and_posSemidef_inv_mul_iff_exists_isUnitary`: it is moreover continuous
-  exactly when the representation can be taken strongly continuous.
+* {forward}`Matrix.PosSemidef.continuous_gnsRepresentation_apply` and
+  {forward}`Matrix.PosSemidef.continuous_gnsRepresentation_apply_iff`: the GNS representation is
+  strongly continuous exactly when the positive-definite function is continuous, and continuity at
+  the identity suffices ({forward}`Matrix.PosSemidef.continuous_of_continuousAt_one`).
+* {forward}`Matrix.PosSemidef.gnsIsometry` and {forward}`Matrix.PosSemidef.gnsEquiv`: the universal
+  property of the GNS representation.
+* {forward}`TauCeti.posSemidef_inv_mul_iff_exists_isUnitary`: a function on a group is positive
+  definite exactly when it is a coefficient of a unitary representation on a Hilbert space, and
+  {forward}`TauCeti.continuous_and_posSemidef_inv_mul_iff_exists_isUnitary`: it is moreover
+  continuous exactly when the representation can be taken strongly continuous.
 
 ## References
 
-* C. Anantharaman and S. Popa, *An Introduction to II₁ Factors*, §§1.6 and 16.1.
-* B. Bekka, P. de la Harpe and A. Valette, *Kazhdan's Property (T)*, Appendix C.4, in particular
+* C. Anantharaman and S. Popa, _An Introduction to II₁ Factors_, §§1.6 and 16.1.
+* B. Bekka, P. de la Harpe and A. Valette, _Kazhdan's Property (T)_, Appendix C.4, in particular
   Proposition C.4.2 and Theorem C.4.10.
 -/
 
@@ -76,8 +83,9 @@ namespace ContRepresentation.IsUnitary
 variable {𝕜 G V : Type*} [RCLike 𝕜] [Group G] [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
   {π : ContRepresentation 𝕜 G V}
 
-/-- The coefficient `g ↦ ⟪ξ, π g ξ⟫` of a unitary representation is positive definite: the kernel
-`(g, h) ↦ ⟪ξ, π (g⁻¹ * h) ξ⟫` is positive semidefinite. -/
+/-- The coefficient $`g \mapsto \langle \xi, \pi(g) \xi \rangle` of a unitary representation is
+positive definite: the kernel {lean}`fun g h : G ↦ ⟪ξ, π (g⁻¹ * h) ξ⟫_𝕜` is positive semidefinite.
+-/
 theorem posSemidef_inner_map_inv_mul (hπ : π.IsUnitary) (ξ : V) :
     (Matrix.of fun g h : G ↦ ⟪ξ, π (g⁻¹ * h) ξ⟫_𝕜).PosSemidef := by
   convert Matrix.posSemidef_gram 𝕜 fun g : G ↦ π g ξ using 1
@@ -94,8 +102,8 @@ variable {𝕜 : Type u} [RCLike 𝕜] {G : Type v} [Group G] {φ : G → 𝕜}
 
 variable (hφ : (Matrix.of fun g h : G ↦ φ (g⁻¹ * h)).PosSemidef)
 
-/-- The GNS Hilbert space of a positive-definite function `φ` on a group: the Kolmogorov space of
-the kernel `(g, h) ↦ φ (g⁻¹ * h)`. -/
+/-- The GNS Hilbert space of a positive-definite function {lean}`φ` on a group: the Kolmogorov space
+of the kernel $`(g, h) \mapsto \varphi(g^{-1} h)`. -/
 abbrev gnsSpace := KolmogorovSpace hφ
 
 /-- The vector of the GNS space corresponding to a group element. -/
@@ -122,8 +130,9 @@ private theorem gnsVector_mul_dense (g : G) :
   rw [hrange]
   exact hφ.gnsVector_dense
 
-/-- Left translation by `g` as a unitary operator on the GNS space, sending `gnsVector h` to
-`gnsVector (g * h)`. It is the action of `g` in `gnsRepresentation`. -/
+/-- Left translation by {lean}`g` as a unitary operator on the GNS space, sending
+{name (full := Matrix.PosSemidef.gnsVector)}`gnsVector` $`h` to $`\operatorname{gnsVector}(g h)`. It
+is the action of {lean}`g` in {forward}`gnsRepresentation`. -/
 private def gnsTranslation (g : G) : hφ.gnsSpace ≃ₗᵢ[𝕜] hφ.gnsSpace :=
   hφ.kolmogorovEquiv (fun h ↦ hφ.gnsVector (g * h))
     (fun a b ↦ by simp [mul_assoc]) (hφ.gnsVector_mul_dense g)
@@ -139,14 +148,15 @@ private theorem continuousLinearMap_ext {S T : hφ.gnsSpace →L[𝕜] hφ.gnsSp
   ContinuousLinearMap.ext_on hφ.dense_span_range_gnsVector (by rintro _ ⟨g, rfl⟩; exact h g)
 
 /-- The GNS representation of a positive-definite function on a group: left translation of the
-GNS vectors, `gnsVector h ↦ gnsVector (g * h)`. -/
+GNS vectors, $`\operatorname{gnsVector}(h) \mapsto \operatorname{gnsVector}(g h)`. -/
 def gnsRepresentation : ContRepresentation 𝕜 G hφ.gnsSpace :=
   .ofMonoidHom
     { toFun g := (hφ.gnsTranslation g).toContinuousLinearEquiv
       map_one' := hφ.continuousLinearMap_ext fun h ↦ by simp
       map_mul' g k := hφ.continuousLinearMap_ext fun h ↦ by simp [mul_assoc] }
 
-/-- The action of `g` in the GNS representation is the unitary operator `gnsTranslation g`. -/
+/-- The action of {lean}`g` in the GNS representation is the unitary operator
+{lean}`hφ.gnsTranslation g`. -/
 private theorem gnsRepresentation_apply (g : G) (x : hφ.gnsSpace) :
     hφ.gnsRepresentation g x = hφ.gnsTranslation g x :=
   rfl
@@ -187,15 +197,15 @@ theorem norm_gnsVector_sub_sq (g h : G) :
   simp only [inner_gnsVector, inv_mul_cancel]
   ring
 
-/-- For a positive-definite function normalized by `φ 1 = 1`, the GNS vector at the identity is a
-unit vector. -/
+/-- For a positive-definite function normalized by {lean}`φ 1 = 1`, the GNS vector at the identity
+is a unit vector. -/
 theorem norm_gnsVector_one (hφ1 : φ 1 = 1) : ‖hφ.gnsVector 1‖ = 1 := by
   have h : ‖hφ.gnsVector 1‖ ^ 2 = 1 := by
     rw [@norm_sq_eq_re_inner 𝕜, hφ.inner_gnsVector, inv_mul_cancel, hφ1, RCLike.one_re]
   exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).mp h
 
-/-- For a positive-definite function normalized by `φ 1 = 1`, the GNS representation moves the GNS
-vector at the identity by `g` a distance whose square is at most `2 * ‖φ g - 1‖`. -/
+/-- For a positive-definite function normalized by {lean}`φ 1 = 1`, the GNS representation moves the
+GNS vector at the identity by {lean}`g` a distance whose square is at most {lean}`2 * ‖φ g - 1‖`. -/
 theorem norm_gnsRepresentation_gnsVector_one_sub_sq_le (hφ1 : φ 1 = 1) (g : G) :
     ‖hφ.gnsRepresentation g (hφ.gnsVector 1) - hφ.gnsVector 1‖ ^ 2 ≤ 2 * ‖φ g - 1‖ := by
   rw [hφ.gnsRepresentation_gnsVector_one, norm_sub_rev, hφ.norm_gnsVector_sub_sq, inv_one,
@@ -203,7 +213,7 @@ theorem norm_gnsRepresentation_gnsVector_one_sub_sq_le (hφ1 : φ 1 = 1) (g : G)
   linarith [RCLike.one_sub_re_le_norm_sub_one (φ g)]
 
 /-- If a positive-definite function vanishes at infinity, then so does every coefficient
-`g ↦ ⟪x, π g y⟫` of its GNS representation `π`. -/
+$`g \mapsto \langle x, \pi(g) y \rangle` of its GNS representation $`\pi`. -/
 theorem tendsto_inner_gnsRepresentation_cofinite (hφ0 : Tendsto φ cofinite (𝓝 0))
     (x y : hφ.gnsSpace) :
     Tendsto (fun g ↦ ⟪x, hφ.gnsRepresentation g y⟫_𝕜) cofinite (𝓝 0) := by
@@ -267,7 +277,8 @@ variable [TopologicalSpace G] [SeparatelyContinuousMul G]
 
 /-- If a positive-definite function is continuous at the identity, then the GNS vectors depend
 continuously on the group element, since
-`‖gnsVector g - gnsVector h‖ ^ 2 = 2 * (re (φ 1) - re (φ (g⁻¹ * h)))`. -/
+$`\|\operatorname{gnsVector}(g) - \operatorname{gnsVector}(h)\|^2 = 2(\operatorname{re}(\varphi(1)) - \operatorname{re}(\varphi(g^{-1} h)))`.
+-/
 theorem continuous_gnsVector (hcont : ContinuousAt φ 1) : Continuous hφ.gnsVector := by
   refine continuous_iff_continuousAt.mpr fun g ↦ tendsto_iff_norm_sub_tendsto_zero.mpr ?_
   have hφg : Tendsto (fun h ↦ φ (g⁻¹ * h)) (𝓝 g) (𝓝 (φ 1)) := by
@@ -283,13 +294,13 @@ theorem continuous_gnsVector (hcont : ContinuousAt φ 1) : Continuous hφ.gnsVec
 include hφ in
 /-- A positive-definite function on a group with separately continuous multiplication that is
 continuous at the identity is continuous: it is the coefficient
-`g ↦ ⟪gnsVector 1, gnsVector g⟫` of the continuous GNS vectors. -/
+{lean}`fun g ↦ ⟪hφ.gnsVector 1, hφ.gnsVector g⟫_𝕜` of the continuous GNS vectors. -/
 theorem continuous_of_continuousAt_one (hcont : ContinuousAt φ 1) : Continuous φ := by
   simpa using
     (continuous_const (y := hφ.gnsVector 1)).inner (𝕜 := 𝕜) (hφ.continuous_gnsVector hcont)
 
 /-- The GNS representation of a positive-definite function that is continuous at the identity is
-strongly continuous: every orbit `g ↦ gnsRepresentation g x` is continuous. -/
+strongly continuous: every orbit {lean}`fun g ↦ hφ.gnsRepresentation g x` is continuous. -/
 theorem continuous_gnsRepresentation_apply (hcont : ContinuousAt φ 1) (x : hφ.gnsSpace) :
     Continuous fun g ↦ hφ.gnsRepresentation g x := by
   refine ContinuousLinearMap.continuous_apply_of_dense_span hφ.dense_span_range_gnsVector
@@ -318,25 +329,26 @@ private theorem inner_apply_apply_of_coeff {π : ContRepresentation 𝕜 G V} (h
     ⟪π g ξ, π h ξ⟫_𝕜 = φ (g⁻¹ * h) := by
   rw [← hπ.inner_map_inv_mul, hξ]
 
-/-- The universal property of the GNS representation: if `ξ` is a vector of a unitary
-representation `π` whose coefficient is `φ`, then `gnsVector g ↦ π g ξ` extends to a linear
-isometry of the GNS space into the space of `π`. It intertwines the two representations
-(`Matrix.PosSemidef.gnsIsometry_gnsRepresentation`). -/
+/-- The universal property of the GNS representation: if {lean}`ξ` is a vector of a unitary
+representation {lean}`π` whose coefficient is {lean}`φ`, then
+$`\operatorname{gnsVector}(g) \mapsto \pi(g) \xi` extends to a linear isometry of the GNS space into
+the space of {lean}`π`. It intertwines the two representations
+({forward}`Matrix.PosSemidef.gnsIsometry_gnsRepresentation`). -/
 def gnsIsometry : hφ.gnsSpace →ₗᵢ[𝕜] V :=
   hφ.kolmogorovIsometry (fun g ↦ π g ξ) (inner_apply_apply_of_coeff hπ hξ)
 
-/-- The GNS isometry sends `gnsVector g` to `π g ξ`. -/
+/-- The GNS isometry sends $`\operatorname{gnsVector}(g)` to {lean}`π g ξ`. -/
 @[simp]
 theorem gnsIsometry_gnsVector (g : G) : hφ.gnsIsometry hπ hξ (hφ.gnsVector g) = π g ξ :=
   hφ.kolmogorovIsometry_apply _ _ g
 
-/-- The GNS isometry is the unique linear isometry sending `gnsVector g` to `π g ξ` for every
-`g`. -/
+/-- The GNS isometry is the unique linear isometry sending $`\operatorname{gnsVector}(g)` to
+$`\pi g \xi` for every $`g`. -/
 theorem eq_gnsIsometry (T : hφ.gnsSpace →ₗᵢ[𝕜] V) (hT : ∀ g, T (hφ.gnsVector g) = π g ξ) :
     T = hφ.gnsIsometry hπ hξ :=
   hφ.kolmogorovIsometry_unique _ _ T hT
 
-/-- The GNS isometry intertwines the GNS representation with `π`. -/
+/-- The GNS isometry intertwines the GNS representation with {lean}`π`. -/
 theorem gnsIsometry_gnsRepresentation (g : G) (x : hφ.gnsSpace) :
     hφ.gnsIsometry hπ hξ (hφ.gnsRepresentation g x) = π g (hφ.gnsIsometry hπ hξ x) := by
   let T := (hφ.gnsIsometry hπ hξ).toContinuousLinearMap
@@ -346,14 +358,14 @@ theorem gnsIsometry_gnsRepresentation (g : G) (x : hφ.gnsSpace) :
       simp [T, map_mul])
   exact congr($h x)
 
-/-- When `ξ` is cyclic for `π`, the GNS isometry is a linear isometric equivalence: the GNS
-representation is unitarily equivalent to every unitary representation with a cyclic vector
-whose coefficient is `φ`. -/
+/-- When {lean}`ξ` is cyclic for {lean}`π`, the GNS isometry is a linear isometric equivalence: the
+GNS representation is unitarily equivalent to every unitary representation with a cyclic vector
+whose coefficient is {lean}`φ`. -/
 def gnsEquiv (hcyc : (Submodule.span 𝕜 (Set.range fun g ↦ π g ξ)).topologicalClosure = ⊤) :
     hφ.gnsSpace ≃ₗᵢ[𝕜] V :=
   hφ.kolmogorovEquiv (fun g ↦ π g ξ) (inner_apply_apply_of_coeff hπ hξ) hcyc
 
-/-- The GNS equivalence sends `gnsVector g` to `π g ξ`. -/
+/-- The GNS equivalence sends $`\operatorname{gnsVector}(g)` to {lean}`π g ξ`. -/
 @[simp]
 theorem gnsEquiv_gnsVector
     (hcyc : (Submodule.span 𝕜 (Set.range fun g ↦ π g ξ)).topologicalClosure = ⊤) (g : G) :
@@ -368,7 +380,7 @@ theorem coe_gnsEquiv
     (hφ.gnsEquiv_gnsVector hπ hξ hcyc)
   exact congr(⇑$this)
 
-/-- The GNS equivalence intertwines the GNS representation with `π`. -/
+/-- The GNS equivalence intertwines the GNS representation with {lean}`π`. -/
 theorem gnsEquiv_gnsRepresentation
     (hcyc : (Submodule.span 𝕜 (Set.range fun g ↦ π g ξ)).topologicalClosure = ⊤) (g : G)
     (x : hφ.gnsSpace) :
@@ -385,11 +397,12 @@ universe u v
 
 variable {𝕜 : Type u} [RCLike 𝕜] {G : Type v} [Group G] {φ : G → 𝕜}
 
-/-- **GNS characterization of positive-definite functions.** A function `φ` on a group is positive
-definite, in the sense that the kernel `(g, h) ↦ φ (g⁻¹ * h)` is positive semidefinite, exactly
-when it is a coefficient `g ↦ ⟪ξ, π g ξ⟫` of a unitary representation `π` on a Hilbert space over
-`𝕜`. The Hilbert space may be taken in the universe `max u v` of the scalar field and the group,
-which is the universe of the group when `𝕜` is `ℝ` or `ℂ`. -/
+/-- *GNS characterization of positive-definite functions.* A function {lean}`φ` on a group is
+positive definite, in the sense that the kernel $`(g, h) \mapsto \varphi(g^{-1} h)` is positive
+semidefinite, exactly when it is a coefficient $`g \mapsto \langle \xi, \pi(g) \xi \rangle` of a
+unitary representation $`\pi` on a Hilbert space over {lean}`𝕜`. The Hilbert space may be taken in
+the universe $`\max(u, v)` of the scalar field and the group, which is the universe of the group
+when {lean}`𝕜` is $`\mathbb{R}` or $`\mathbb{C}`. -/
 theorem posSemidef_inv_mul_iff_exists_isUnitary :
     (Matrix.of fun g h : G ↦ φ (g⁻¹ * h)).PosSemidef ↔
       ∃ (V : Type (max u v)) (_ : NormedAddCommGroup V) (_ : InnerProductSpace 𝕜 V)
@@ -401,10 +414,11 @@ theorem posSemidef_inv_mul_iff_exists_isUnitary :
   rintro ⟨V, _, _, _, π, ξ, hπ, hξ⟩
   simpa only [hξ] using hπ.posSemidef_inner_map_inv_mul ξ
 
-/-- **GNS characterization of continuous positive-definite functions.** On a group with separately
-continuous multiplication, a function `φ` is continuous and positive definite exactly when it is a
-coefficient `g ↦ ⟪ξ, π g ξ⟫` of a strongly continuous unitary representation `π` on a Hilbert
-space over `𝕜`, which may be taken in the universe `max u v`. -/
+/-- *GNS characterization of continuous positive-definite functions.* On a group with separately
+continuous multiplication, a function {lean}`φ` is continuous and positive definite exactly when it
+is a coefficient $`g \mapsto \langle \xi, \pi(g) \xi \rangle` of a strongly continuous unitary
+representation $`\pi` on a Hilbert space over {lean}`𝕜`, which may be taken in the universe
+$`\max(u, v)`. -/
 theorem continuous_and_posSemidef_inv_mul_iff_exists_isUnitary [TopologicalSpace G]
     [SeparatelyContinuousMul G] :
     Continuous φ ∧ (Matrix.of fun g h : G ↦ φ (g⁻¹ * h)).PosSemidef ↔

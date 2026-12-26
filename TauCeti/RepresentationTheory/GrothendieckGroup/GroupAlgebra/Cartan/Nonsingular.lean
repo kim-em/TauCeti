@@ -12,65 +12,78 @@ public import TauCeti.RepresentationTheory.GrothendieckGroup.Cartan.Multiplicati
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Cartan.Induction
 public import TauCeti.RepresentationTheory.Induction.Artin.Spanning
 import TauCeti.Algebra.CharP.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonsingularity of the Cartan matrix of a finite group algebra
 
-Let `k` be a field and `G` a finite group. This file proves Serre's theorem on the finiteness of
-the cokernel of the Cartan map `K₀(proj k[G]) → G₀(mod k[G])` (Serre, *Linear Representations of
-Finite Groups*, Theorem 35): multiplication by `|G|` carries `G₀(mod k[G])` into the image of the
-Cartan map (`TauCeti.natCard_nsmul_mem_range_cartanMap`). Consequently, for any finite exhaustive
-families of pairwise nonisomorphic indecomposable projectives `(P i)` and simple modules `(S i)`
-over `k[G]`, the determinant of the Cartan matrix `C` divides `|G| ^ |I|`
-(`TauCeti.det_cartanMatrix_dvd_natCard_pow`) and is therefore nonzero
-(`TauCeti.det_cartanMatrix_ne_zero`).
+Let $`k` be a field and $`G` a finite group. This file proves Serre's theorem on the finiteness of
+the cokernel of the Cartan map $`K_0(\operatorname{proj} k[G]) \to G_0(\operatorname{mod} k[G])`
+(Serre, *Linear Representations of Finite Groups*, Theorem 35): multiplication by $`|G|` carries
+$`G_0(\operatorname{mod} k[G])` into the image of the Cartan map
+({forward}`TauCeti.natCard_nsmul_mem_range_cartanMap`). Consequently, for any finite exhaustive
+families of pairwise nonisomorphic indecomposable projectives $`(P(i))` and simple modules $`(S(i))`
+over $`k[G]`, the determinant of the Cartan matrix $`C` divides $`|G|^{|I|}`
+({forward}`TauCeti.det_cartanMatrix_dvd_natCard_pow`) and is therefore nonzero
+({forward}`TauCeti.det_cartanMatrix_ne_zero`).
 
-Combined with the block factorisation of the Cartan determinant for a central element `a` of
-`k[G]` (`TauCeti.cartanMatrix_det_eq` in `Cartan/ZBlock.lean`), this yields the nonsingularity of
-both diagonal blocks: `det C_z ≠ 0` (`TauCeti.det_cartanZBlock_ne_zero`) and `det C₁ ≠ 0`
-(`TauCeti.det_cartanOneBlock_ne_zero`).
+Combined with the block factorisation of the Cartan determinant for a central element $`a` of
+$`k[G]` ({name}`TauCeti.cartanMatrix_det_eq` in
+{module}`TauCeti.RepresentationTheory.GrothendieckGroup.Cartan.ZBlock`), this yields the
+nonsingularity of both diagonal blocks: $`\det C_z \ne 0`
+({forward}`TauCeti.det_cartanZBlock_ne_zero`) and $`\det C_1 \ne 0`
+({forward}`TauCeti.det_cartanOneBlock_ne_zero`).
 
-Combining `TauCeti.det_cartanZBlock_ne_zero` with the ring-general equivalence between
-nonsingularity of `C_z` and the multiplicative-function principle
-(`TauCeti.det_cartanZBlock_ne_zero_iff_forall_multiplicative_eq_one` in
-`Cartan/Multiplicative.lean`) yields the unconditional multiplicative-function theorem over a
-finite field (`TauCeti.eq_one_of_multiplicative_of_eq_one_of_projective`).
+Combining {forward}`TauCeti.det_cartanZBlock_ne_zero` with the ring-general equivalence between
+nonsingularity of $`C_z` and the multiplicative-function principle
+({name}`TauCeti.det_cartanZBlock_ne_zero_iff_forall_multiplicative_eq_one` in
+{module}`TauCeti.RepresentationTheory.GrothendieckGroup.Cartan.Multiplicative`) yields the
+unconditional multiplicative-function theorem over a finite field
+({forward}`TauCeti.eq_one_of_multiplicative_of_eq_one_of_projective`).
 
 ## Proof
 
-1. **Modular Artin induction into the Cartan image**: over a semisimple ring `R`,
-   `TauCeti.cartanMap R` is bijective (`TauCeti.cartanMap_bijective_of_isSemisimpleRing`). In
-   prime characteristic `p`, every subgroup `D ≤ G` with `¬ p ∣ |D|` has `k[D]` semisimple by
-   Maschke's theorem, so `cartanMap k[D]` is surjective. Since `cartanMap` commutes with induction
-   (`Subgroup.cartanMap_comp_projIndK0`),
-   `TauCeti.indCyclicCoprimeK0 k G p ≤ (cartanMap k[G]).range`, and
-   `TauCeti.modularArtin_natCard_nsmul_mem_indCyclicCoprimeK0` places `|G| • x` in the range of
-   `cartanMap k[G]`. In characteristic zero, `k[G]` is already semisimple.
-2. **Nonsingularity of `C` and `C_z`**: lifting `|G| • [S j]` along `cartanMap k[G]` gives an
-   integer matrix `W` with `C * W = |G| • 1`, so `det C * det W = |G| ^ |I| ≠ 0`. Factoring
-   `det C = det C_z * det C₁` gives `det C_z ≠ 0` and `det C₁ ≠ 0`.
-3. **Multiplicative-function principle over a finite field**: `k[Δ]` is finite with `(ℓ : k[Δ]) = 0`
-   when `k` is a finite field of characteristic `ℓ`, so
-   `TauCeti.det_cartanZBlock_ne_zero_iff_forall_multiplicative_eq_one` converts `det C_z ≠ 0` into
-   `φ M = 1`.
+1. *Modular Artin induction into the Cartan image*: over a semisimple ring $`R`,
+   {name}`TauCeti.cartanMap` of $`R` is bijective
+   ({name}`TauCeti.cartanMap_bijective_of_isSemisimpleRing`). In prime characteristic $`p`, every
+   subgroup $`D \le G` with $`\neg p \mid |D|` has $`k[D]` semisimple by Maschke's theorem, so
+   {name (full := TauCeti.cartanMap)}`cartanMap` of $`k[D]` is surjective. Since
+   {forward_lean (ns := TauCeti)}`cartanMap` commutes with induction
+   ({name}`Subgroup.cartanMap_comp_projIndK0`), {name}`TauCeti.indCyclicCoprimeK0` of $`k`, $`G`,
+   $`p` is contained in the range of {name (full := TauCeti.cartanMap)}`cartanMap` of $`k[G]`, and
+   {name}`TauCeti.modularArtin_natCard_nsmul_mem_indCyclicCoprimeK0` places $`|G| \cdot x` in the
+   range of {name (full := TauCeti.cartanMap)}`cartanMap` of $`k[G]`. In characteristic zero,
+   $`k[G]` is already semisimple.
+2. *Nonsingularity of $`C` and $`C_z`*: lifting $`|G| \cdot [S j]` along
+   {name (full := TauCeti.cartanMap)}`cartanMap` of $`k[G]` gives an integer matrix $`W` with
+   $`C \cdot W = |G| \cdot 1`, so $`\det C \cdot \det W = |G|^{|I|} \ne 0`. Factoring
+   $`\det C = \det C_z \cdot \det C_1` gives $`\det C_z \ne 0` and $`\det C_1 \ne 0`.
+3. *Multiplicative-function principle over a finite field*: $`k[\Delta]` is finite with
+   $`(\mathcal{l} : k[\Delta]) = 0` when $`k` is a finite field of characteristic $`\mathcal{l}`, so
+   {name}`TauCeti.det_cartanZBlock_ne_zero_iff_forall_multiplicative_eq_one` converts
+   $`\det C_z \ne 0` into $`\varphi M = 1`.
 
 ## Main results
 
-* `TauCeti.indCyclicCoprimeK0_le_range_cartanMap`: classes induced from cyclic subgroups of order
-  prime to `p` lie in the image of `cartanMap k[G]`.
-* `TauCeti.natCard_nsmul_mem_range_cartanMap`: `|G| • x` lies in the image of `cartanMap k[G]`
-  for every `x ∈ G₀(mod k[G])` and every field `k`.
-* `TauCeti.det_cartanMatrix_dvd_natCard_pow`, `TauCeti.det_cartanMatrix_ne_zero`: the Cartan
-  determinant of `k[G]` divides `|G| ^ |I|` and is nonzero (Serre, Theorem 35).
-* `TauCeti.det_cartanZBlock_ne_zero`, `TauCeti.det_cartanOneBlock_ne_zero`: both diagonal blocks
-  of the Cartan matrix relative to a central element have nonzero determinant.
-* `TauCeti.eq_one_of_multiplicative_of_eq_one_of_projective`: unconditional multiplicative-function
-  vanishing principle for finite group algebras over a finite field.
+* {forward}`TauCeti.indCyclicCoprimeK0_le_range_cartanMap`: classes induced from cyclic subgroups of
+  order prime to $`p` lie in the image of {name (full := TauCeti.cartanMap)}`cartanMap` of
+  $`k[G]`.
+* {forward}`TauCeti.natCard_nsmul_mem_range_cartanMap`: $`|G| \cdot x` lies in the image of
+  {name (full := TauCeti.cartanMap)}`cartanMap` of $`k[G]` for every
+  $`x \in G_0(\operatorname{mod} k[G])` and every field $`k`.
+* {forward}`TauCeti.det_cartanMatrix_dvd_natCard_pow`, {forward}`TauCeti.det_cartanMatrix_ne_zero`:
+  the Cartan determinant of $`k[G]` divides $`|G|^{|I|}` and is nonzero (Serre, Theorem 35).
+* {forward}`TauCeti.det_cartanZBlock_ne_zero`, {forward}`TauCeti.det_cartanOneBlock_ne_zero`: both
+  diagonal blocks of the Cartan matrix relative to a central element have nonzero determinant.
+* {forward}`TauCeti.eq_one_of_multiplicative_of_eq_one_of_projective`: unconditional
+  multiplicative-function vanishing principle for finite group algebras over a finite field.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Springer GTM 42 (1977), Theorem 35.
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., Chapter I, Lemma 2.10.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Springer GTM 42 (1977), Theorem 35.
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., Chapter I, Lemma 2.10.
 * Ibrahim Assem, Daniel Simson and Andrzej Skowroński, *Elements of the Representation Theory of
   Associative Algebras I*, Chapter III, Section 3.
 -/
@@ -90,9 +103,9 @@ section CartanImage
 
 variable {k G : Type u} [Field k] [Group G] [Finite G]
 
-/-- **Classes induced from prime-to-`p` cyclic subgroups lie in the Cartan image.** In
-characteristic `p`, every class induced from a cyclic subgroup of order coprime to `p` lies in the
-range of `TauCeti.cartanMap k[G]`. -/
+/-- *Classes induced from prime-to-{lean}`p` cyclic subgroups lie in the Cartan image.* In
+characteristic {lean}`p`, every class induced from a cyclic subgroup of order coprime to {lean}`p`
+lies in the range of {lean}`TauCeti.cartanMap k[G]`. -/
 theorem indCyclicCoprimeK0_le_range_cartanMap (p : ℕ) [CharP k p] :
     indCyclicCoprimeK0 k G p ≤ (cartanMap k[G]).range := by
   refine (indClassesK0_le_iff k).mpr fun D hD y ↦ ?_
@@ -103,9 +116,9 @@ theorem indCyclicCoprimeK0_le_range_cartanMap (p : ℕ) [CharP k p] :
   have hcomp := DFunLike.congr_fun (Subgroup.cartanMap_comp_projIndK0 (k := k) D) z
   simpa only [AddMonoidHom.comp_apply] using hcomp
 
-/-- **Serre's theorem on the cokernel of the Cartan map.** For any field `k` and finite group `G`,
-`|G|` kills the cokernel of `TauCeti.cartanMap k[G]`: `|G| • x` lies in the image of the Cartan map
-for every `x ∈ G₀(mod k[G])`. -/
+/-- *Serre's theorem on the cokernel of the Cartan map.* For any field {lean}`k` and finite group
+{lean}`G`, $`|G|` kills the cokernel of {lean}`TauCeti.cartanMap k[G]`: $`|G| \cdot x` lies in the
+image of the Cartan map for every $`x \in G_0(\operatorname{mod} k[G])`. -/
 theorem natCard_nsmul_mem_range_cartanMap
     (x : ExactK0.{u} (finiteModulesExactStructure k[G])) :
     Nat.card G • x ∈ (cartanMap k[G]).range := by
@@ -120,7 +133,7 @@ theorem natCard_nsmul_mem_range_cartanMap
 
 end CartanImage
 
-/-! ### Nonsingularity of the Cartan matrix and its `Irr_z` block -/
+/-! ### Nonsingularity of the Cartan matrix and its $`\operatorname{Irr}_z` block -/
 
 section Nonsingular
 
@@ -134,8 +147,8 @@ variable (hPexhaustive : IsExhaustiveIndecomposableProjectiveFamily P)
 variable (hSnoniso : Pairwise fun i j ↦ IsEmpty ((S i : Type u) ≃ₗ[k[G]] S j))
 variable (hSexhaustive : IsExhaustiveSimpleFamily S)
 
-/-- **The Cartan determinant divides `|G| ^ |I|`.** For any field `k` and finite group `G`, the
-determinant of the Cartan matrix of `k[G]` divides `|G| ^ |I|`. -/
+/-- *The Cartan determinant divides $`|G|^{|I|}`.* For any field {lean}`k` and finite group
+{lean}`G`, the determinant of the Cartan matrix of $`k[G]` divides $`|G|^{|I|}`. -/
 theorem det_cartanMatrix_dvd_natCard_pow :
     (cartanMatrix P S hind hPnoniso hPexhaustive hSnoniso hSexhaustive).det ∣
       (Nat.card G : ℤ) ^ Fintype.card I := by
@@ -163,8 +176,8 @@ theorem det_cartanMatrix_dvd_natCard_pow :
   rw [Matrix.det_mul, Matrix.det_smul, Matrix.det_one, mul_one] at hdet
   exact hdet.symm
 
-/-- **Serre's Theorem 35: the Cartan matrix of a finite group algebra is nonsingular.** For any
-field `k` and finite group `G`, the Cartan matrix of `k[G]` has nonzero determinant. -/
+/-- *Serre's Theorem 35: the Cartan matrix of a finite group algebra is nonsingular.* For any
+field {lean}`k` and finite group {lean}`G`, the Cartan matrix of $`k[G]` has nonzero determinant. -/
 theorem det_cartanMatrix_ne_zero :
     (cartanMatrix P S hind hPnoniso hPexhaustive hSnoniso hSexhaustive).det ≠ 0 :=
   ne_zero_of_dvd_ne_zero (pow_ne_zero _ (Nat.cast_ne_zero.mpr Nat.card_pos.ne'))
@@ -177,9 +190,9 @@ variable (π : ∀ j : I, (P j).obj →ₗ[k[G]] (S j).obj) (hπ : ∀ j, Functi
 
 include π hπ ha in
 open Classical in
-/-- **Nonsingularity of the `Irr_z`-block of the Cartan matrix.** For any central element `a` of
-`k[G]` and surjective covering maps `π j : P j ↠ S j`, the diagonal block `C_z` at the simple
-modules moved by `a` has nonzero determinant. -/
+/-- *Nonsingularity of the $`\operatorname{Irr}_z`-block of the Cartan matrix.* For any central
+element {lean}`a` of $`k[G]` and surjective covering maps $`\pi j : P j \twoheadrightarrow S j`, the
+diagonal block $`C_z` at the simple modules moved by {lean}`a` has nonzero determinant. -/
 theorem det_cartanZBlock_ne_zero :
     (cartanZBlock a P S hind hPnoniso hPexhaustive hSnoniso hSexhaustive).det ≠ 0 := by
   have hdet := det_cartanMatrix_ne_zero P S hind hPnoniso hPexhaustive hSnoniso hSexhaustive
@@ -188,9 +201,9 @@ theorem det_cartanZBlock_ne_zero :
 
 include π hπ ha in
 open Classical in
-/-- **Nonsingularity of the complementary block of the Cartan matrix.** For any central element `a`
-of `k[G]` and surjective covering maps `π j : P j ↠ S j`, the diagonal block `C₁` at the simple
-modules fixed by `a` has nonzero determinant. -/
+/-- *Nonsingularity of the complementary block of the Cartan matrix.* For any central element
+{lean}`a` of $`k[G]` and surjective covering maps $`\pi j : P j \twoheadrightarrow S j`, the
+diagonal block $`C_1` at the simple modules fixed by {lean}`a` has nonzero determinant. -/
 theorem det_cartanOneBlock_ne_zero :
     (cartanOneBlock a P S hind hPnoniso hPexhaustive hSnoniso hSexhaustive).det ≠ 0 := by
   have hdet := det_cartanMatrix_ne_zero P S hind hPnoniso hPexhaustive hSnoniso hSexhaustive
@@ -206,12 +219,13 @@ end Nonsingular
 section Multiplicative
 
 open Classical in
-/-- **Multiplicative-function vanishing principle over a finite field.** Let `k` be a finite field
-of characteristic `ℓ`, `Δ` a finite group, and `a ∈ Set.center k[Δ]`. Given finite exhaustive
-families of pairwise nonisomorphic indecomposable projectives `(P i)` and simple `k[Δ]`-modules
-`(S i)` with surjective covering maps `π j : P j ↠ S j`, every `ℚ≥0`-valued function `φ`,
-multiplicative in short exact sequences on finite `k[Δ]`-modules on which `a` fixes no nonzero
-vector and equal to `1` on projective such modules, is identically `1` on all such modules. -/
+/-- *Multiplicative-function vanishing principle over a finite field.* Let {lean}`k` be a finite
+field of characteristic {lean}`ℓ`, {lean}`Δ` a finite group, and {lean}`a ∈ Set.center k[Δ]`. Given
+finite exhaustive families of pairwise nonisomorphic indecomposable projectives $`(P(i))` and simple
+$`k[\Delta]`-modules $`(S(i))` with surjective covering maps $`\pi j : P j \twoheadrightarrow S j`,
+every $`\mathbb{Q}\ge0`-valued function {lean}`φ`, multiplicative in short exact sequences on finite
+$`k[\Delta]`-modules on which {lean}`a` fixes no nonzero vector and equal to $`1` on projective such
+modules, is identically $`1` on all such modules. -/
 theorem eq_one_of_multiplicative_of_eq_one_of_projective
     {k Δ : Type u} [Field k] [Finite k] [Group Δ] [Finite Δ]
     {ℓ : ℕ} [CharP k ℓ] {a : k[Δ]} (ha : a ∈ Set.center k[Δ])

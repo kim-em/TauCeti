@@ -10,14 +10,17 @@ public import TauCeti.Topology.Algebra.Module.Submodule
 public import TauCeti.Topology.Algebra.Module.Quotient
 public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Precomp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of continuous representations and intertwining maps
 
-`ContRepresentation.prod` gives the componentwise action on the native topological product.
+{forward}`ContRepresentation.prod` gives the componentwise action on the native topological product.
 Continuous intertwiners carry the corresponding projections, inclusions and pairing operation,
 with the product universal property and biproduct identities.
-`ContIntertwiningMap.prodMap` is the corresponding product intertwining map. Its kernel and
+{forward}`ContIntertwiningMap.prodMap` is the corresponding product intertwining map. Its kernel and
 quotient cokernel are continuously equivariantly equivalent to the products of the original defects.
 These comparisons retain the actual actions and impose no finite-dimensionality condition.
 Product continuity is provided both for strong continuity and for the topology of bounded

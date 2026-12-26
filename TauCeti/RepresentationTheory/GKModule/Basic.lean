@@ -10,57 +10,71 @@ public import Mathlib.Algebra.Lie.Quotient
 public import TauCeti.RepresentationTheory.GFinite
 public import TauCeti.RepresentationTheory.Isotypic
 public import TauCeti.RepresentationTheory.LieHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `(𝔤, K)`-modules
+# $`(\mathfrak{g}, K)`-modules
 
-Let `𝔤` be a Lie algebra over a field `k` and let a group `K` act on `𝔤` by Lie algebra
-endomorphisms through a representation `Ad` (`Representation.IsLieAction Ad`, from
-`TauCeti/RepresentationTheory/LieHom.lean`); the definitions only use that `K` is a monoid. A
-`(𝔤, K)`-module is a `𝔤`-module `V` (a Lie module over `k`) with a representation `ρ` of `K` on `V`
-which is covariant, `ρ g ⁅x, v⁆ = ⁅Ad g x, ρ g v⁆`, and locally finite: every vector is `K`-finite
-(`Representation.IsGFinite`), that is, its orbit spans a finite-dimensional subspace.
+Let $`\mathfrak{g}` be a Lie algebra over a field $`k` and let a group $`K` act on $`\mathfrak{g}`
+by Lie algebra endomorphisms through a representation $`\operatorname{Ad}`
+({name}`Representation.IsLieAction` for $`\operatorname{Ad}`, from
+{module}`TauCeti.RepresentationTheory.LieHom`); the definitions only use that $`K` is a monoid. A
+$`(\mathfrak{g}, K)`-module is a $`\mathfrak{g}`-module $`V` (a Lie module over $`k`) with a
+representation {forward (full := TauCeti.GKModule.ρ)}`ρ` of $`K` on $`V` which is covariant,
+$`\rho(g)([x, v]) = [\operatorname{Ad}(g)(x), \rho(g)(v)]`, and locally finite: every vector is
+$`K`-finite ({name}`Representation.IsGFinite`), that is, its orbit spans a finite-dimensional
+subspace.
 
 This file records the algebraic part of the theory, which needs neither a topology nor a Lie group
-structure on `K`. For a real reductive group with maximal compact subgroup `K` and complexified Lie
-algebra `𝔤`, a `(𝔤, K)`-module in the sense of harmonic analysis also asks that `K` act smoothly
-on each finite-dimensional `K`-stable subspace with differential the action of `Lie K ⊆ 𝔤`. That
-condition is the further predicate `TauCeti.GKModule.IsCompatible` on a `TauCeti.GKModule`
-(`TauCeti/RepresentationTheory/GKModule/Compatible.lean`); nothing below uses it.
+structure on $`K`. For a real reductive group with maximal compact subgroup $`K` and complexified
+Lie algebra $`\mathfrak{g}`, a $`(\mathfrak{g}, K)`-module in the sense of harmonic analysis also
+asks that $`K` act smoothly on each finite-dimensional $`K`-stable subspace with differential the
+action of $`\operatorname{Lie} K \subseteq \mathfrak{g}`. That condition is the further predicate
+{name (scope := "TauCeti.RepresentationTheory.GKModule.Compatible")}`TauCeti.GKModule.IsCompatible`
+on a {forward}`TauCeti.GKModule`
+({module -checked}`TauCeti.RepresentationTheory.GKModule.Compatible`); nothing below uses it.
 
 ## Main definitions
 
-* `TauCeti.GKModule Ad V`: a `(𝔤, K)`-module structure on the `𝔤`-module `V`.
-* `TauCeti.GKSubmodule M`: a `(𝔤, K)`-submodule, a Lie submodule stable under `K`.
-* `TauCeti.GKModule.submodule`, `TauCeti.GKModule.quotient`: the `(𝔤, K)`-module structures on a
-  `(𝔤, K)`-submodule and on the quotient by it.
-* `TauCeti.GKModule.directSum`: the direct sum of a family of `(𝔤, K)`-modules.
-* `TauCeti.GKModule.IsHarishChandraModule`: admissible and finitely generated over `𝔤`, that is,
-  over the enveloping algebra `U(𝔤)`.
+* {forward}`TauCeti.GKModule` for $`\operatorname{Ad}` and $`V`: a $`(\mathfrak{g}, K)`-module
+  structure on the $`\mathfrak{g}`-module $`V`.
+* {forward}`TauCeti.GKSubmodule` of $`M`: a $`(\mathfrak{g}, K)`-submodule, a Lie submodule stable
+  under $`K`.
+* {forward}`TauCeti.GKModule.submodule`, {forward}`TauCeti.GKModule.quotient`: the
+  $`(\mathfrak{g}, K)`-module structures on a $`(\mathfrak{g}, K)`-submodule and on the quotient by
+  it.
+* {forward}`TauCeti.GKModule.directSum`: the direct sum of a family of $`(\mathfrak{g}, K)`-modules.
+* {forward}`TauCeti.GKModule.IsHarishChandraModule`: admissible and finitely generated over
+  $`\mathfrak{g}`, that is, over the enveloping algebra $`U(\mathfrak{g})`.
 
-Isotypic components, multiplicities and admissibility only involve the action of `K`, so they are
-stated for representations: the `σ`-isotypic component of `M` is
-`Representation.isotypicComponent M.ρ σ` (`TauCeti/RepresentationTheory/Isotypic.lean`), which is
-`K`-stable but not `𝔤`-stable in general since `𝔤` moves `K`-types; the multiplicity of `σ` is
-`Representation.multiplicity M.ρ σ`, the dimension of `Hom_K(σ, V)`; and `M` is admissible when
-its `K`-action has finite multiplicities, `Representation.HasFiniteMultiplicities M.ρ`
-(`TauCeti/RepresentationTheory/Admissible.lean`).
+Isotypic components, multiplicities and admissibility only involve the action of $`K`, so they are
+stated for representations: the $`\sigma`-isotypic component of $`M` is
+{name}`Representation.isotypicComponent` of {forward}`TauCeti.GKModule.ρ` and $`\sigma`
+({module}`TauCeti.RepresentationTheory.Isotypic`), which is
+$`K`-stable but not $`\mathfrak{g}`-stable in general since $`\mathfrak{g}` moves $`K`-types; the
+multiplicity of $`\sigma` is {name}`Representation.multiplicity` of {forward}`TauCeti.GKModule.ρ`
+and $`\sigma`, the dimension of
+$`\operatorname{Hom}_K(\sigma, V)`; and $`M` is admissible when its $`K`-action has finite
+multiplicities, {name}`Representation.HasFiniteMultiplicities` for the action
+{forward}`TauCeti.GKModule.ρ` of $`M` ({module}`TauCeti.RepresentationTheory.Admissible`).
 
 ## Main statements
 
-* `Representation.IsGFinite.lie`: for a finite-dimensional `𝔤` and a covariant representation of
-  `K`, the `K`-finite vectors are stable under `𝔤`.
-* `TauCeti.GKModule.hasFiniteMultiplicities_submodule`,
-  `TauCeti.GKModule.hasFiniteMultiplicities_directSum`: admissibility passes to `(𝔤, K)`-submodules
-  and to finite direct sums.
-* `TauCeti.GKModule.isHarishChandraModule_of_finiteDimensional`: a finite-dimensional
-  `(𝔤, K)`-module is a Harish-Chandra module.
+* {forward}`Representation.IsGFinite.lie`: for a finite-dimensional $`\mathfrak{g}` and a covariant
+  representation of $`K`, the $`K`-finite vectors are stable under $`\mathfrak{g}`.
+* {forward}`TauCeti.GKModule.hasFiniteMultiplicities_submodule`,
+  {forward}`TauCeti.GKModule.hasFiniteMultiplicities_directSum`: admissibility passes to
+  $`(\mathfrak{g}, K)`-submodules and to finite direct sums.
+* {forward}`TauCeti.GKModule.isHarishChandraModule_of_finiteDimensional`: a finite-dimensional
+  $`(\mathfrak{g}, K)`-module is a Harish-Chandra module.
 
 ## References
 
-* J. Bernstein and B. Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*, Israel J.
+* J. Bernstein and B. Krötz, _Smooth Fréchet globalizations of Harish-Chandra modules_, Israel J.
   Math. 199 (2014), 45–111, §4.1.
-* N. R. Wallach, *Real Reductive Groups I*, Academic Press (1988), Chapter 3.
+* N. R. Wallach, _Real Reductive Groups I_, Academic Press (1988), Chapter 3.
 -/
 
 public section
@@ -73,21 +87,25 @@ universe v
 
 variable {k 𝔤 K : Type*} [Field k] [LieRing 𝔤] [LieAlgebra k 𝔤] [Monoid K]
 
-/-- A **`(𝔤, K)`-module** structure on a `𝔤`-module `V`, for a monoid `K` acting on the Lie algebra
-`𝔤` by Lie algebra endomorphisms through `Ad`: a representation `ρ` of `K` on `V` with
-`ρ g ⁅x, v⁆ = ⁅Ad g x, ρ g v⁆`, under which every vector is `K`-finite. -/
+/-- A *$`(\mathfrak{g}, K)`-module* structure on a {lean}`𝔤`-module {lean}`V`, for a monoid
+{lean}`K` acting on the Lie algebra {lean}`𝔤` by Lie algebra endomorphisms through {lean}`Ad`: a
+representation {forward (full := TauCeti.GKModule.ρ)}`ρ` of {lean}`K` on {lean}`V` with
+$`\rho(g)([x, v]) = [\operatorname{Ad}(g)(x), \rho(g)(v)]`, under which every vector is
+{lean}`K`-finite. -/
 structure GKModule (Ad : Representation k K 𝔤) [IsLieAction Ad] (V : Type v) [AddCommGroup V]
     [Module k V] [LieRingModule 𝔤 V] [LieModule k 𝔤 V] where
-  /-- The action of `K`. -/
+  /-- The action of {lean}`K`. -/
   ρ : Representation k K V
-  /-- The action of `K` is covariant for the actions of `K` on `𝔤` and of `𝔤` on `V`. -/
+  /-- The action of {lean}`K` is covariant for the actions of {lean}`K` on {lean}`𝔤` and of
+  {lean}`𝔤` on {lean}`V`. -/
   map_lie (g : K) (x : 𝔤) (v : V) : ρ g ⁅x, v⁆ = ⁅Ad g x, ρ g v⁆
-  /-- Every vector is `K`-finite. -/
+  /-- Every vector is {lean}`K`-finite. -/
   isGFinite (v : V) : ρ.IsGFinite v
 
-/-- **`K`-finite vectors are stable under `𝔤`.** Let `𝔤` be finite-dimensional and `ρ` a
-representation of `K` on a `𝔤`-module `V`, covariant for `Ad`. If `v` is `K`-finite then so is
-`⁅x, v⁆`: its orbit lies in the span of the brackets of a basis of `𝔤` with the orbit of `v`. -/
+/-- *{lean}`K`-finite vectors are stable under {lean}`𝔤`.* Let {lean}`𝔤` be finite-dimensional and
+{lean}`ρ` a representation of {lean}`K` on a {lean}`𝔤`-module {lean}`V`, covariant for {lean}`Ad`.
+If {lean}`v` is {lean}`K`-finite then so is {lean}`⁅x, v⁆`: its orbit lies in the span of the
+brackets of a basis of {lean}`𝔤` with the orbit of {lean}`v`. -/
 theorem _root_.Representation.IsGFinite.lie [FiniteDimensional k 𝔤] {Ad : Representation k K 𝔤}
     {V : Type*} [AddCommGroup V] [Module k V] [LieRingModule 𝔤 V] [LieModule k 𝔤 V]
     {ρ : Representation k K V} (h : ∀ g x v, ρ g ⁅x, v⁆ = ⁅Ad g x, ρ g v⁆) {v : V}
@@ -106,7 +124,7 @@ theorem _root_.Representation.IsGFinite.lie [FiniteDimensional k 𝔤] {Ad : Rep
 variable {Ad : Representation k K 𝔤} [IsLieAction Ad] {V : Type v} [AddCommGroup V]
   [Module k V] [LieRingModule 𝔤 V] [LieModule k 𝔤 V]
 
-/-- A `(𝔤, K)`-module structure is determined by its action of `K`. -/
+/-- A $`(\mathfrak{g}, K)`-module structure is determined by its action of {lean}`K`. -/
 @[ext]
 theorem GKModule.ext {M M' : GKModule Ad V} (h : M.ρ = M'.ρ) : M = M' := by
   cases M
@@ -114,11 +132,12 @@ theorem GKModule.ext {M M' : GKModule Ad V} (h : M.ρ = M'.ρ) : M = M' := by
   cases h
   rfl
 
-/-- A **`(𝔤, K)`-submodule** of a `(𝔤, K)`-module: a Lie submodule stable under `K`. -/
+/-- A *$`(\mathfrak{g}, K)`-submodule* of a $`(\mathfrak{g}, K)`-module: a Lie submodule stable
+under {lean}`K`. -/
 structure GKSubmodule (M : GKModule Ad V) where
   /-- The underlying Lie submodule. -/
   toLieSubmodule : LieSubmodule k 𝔤 V
-  /-- The submodule is stable under `K`. -/
+  /-- The submodule is stable under {lean}`K`. -/
   apply_mem (g : K) {v : V} : v ∈ toLieSubmodule → M.ρ g v ∈ toLieSubmodule
 
 namespace GKSubmodule
@@ -130,7 +149,7 @@ theorem toLieSubmodule_injective :
   rintro ⟨_, _⟩ ⟨_, _⟩ rfl
   rfl
 
-/-- A `(𝔤, K)`-submodule is determined by its underlying Lie submodule. -/
+/-- A $`(\mathfrak{g}, K)`-submodule is determined by its underlying Lie submodule. -/
 @[simp]
 theorem toLieSubmodule_inj {N N' : GKSubmodule M} :
     N.toLieSubmodule = N'.toLieSubmodule ↔ N = N' :=
@@ -148,21 +167,21 @@ theorem mem_toLieSubmodule {N : GKSubmodule M} {v : V} : v ∈ N.toLieSubmodule 
 theorem ext {N N' : GKSubmodule M} (h : ∀ v, v ∈ N ↔ v ∈ N') : N = N' :=
   SetLike.ext h
 
-/-- `(𝔤, K)`-submodules are ordered by inclusion. -/
+/-- $`(\mathfrak{g}, K)`-submodules are ordered by inclusion. -/
 instance instPartialOrder : PartialOrder (GKSubmodule M) :=
   PartialOrder.ofSetLike (GKSubmodule M)
 
-/-- The inclusion order on `(𝔤, K)`-submodules is that of their Lie submodules. -/
+/-- The inclusion order on $`(\mathfrak{g}, K)`-submodules is that of their Lie submodules. -/
 @[simp]
 theorem toLieSubmodule_le_toLieSubmodule {N N' : GKSubmodule M} :
     N.toLieSubmodule ≤ N'.toLieSubmodule ↔ N ≤ N' :=
   Iff.rfl
 
-/-- The zero `(𝔤, K)`-submodule. -/
+/-- The zero $`(\mathfrak{g}, K)`-submodule. -/
 instance instBot : Bot (GKSubmodule M) :=
   ⟨⟨⊥, fun g v hv ↦ by rw [(LieSubmodule.mem_bot v).1 hv, map_zero]; exact zero_mem _⟩⟩
 
-/-- The whole module as a `(𝔤, K)`-submodule. -/
+/-- The whole module as a $`(\mathfrak{g}, K)`-submodule. -/
 instance instTop : Top (GKSubmodule M) :=
   ⟨⟨⊤, fun _ _ _ ↦ LieSubmodule.mem_top _⟩⟩
 
@@ -182,20 +201,21 @@ theorem mem_bot {v : V} : v ∈ (⊥ : GKSubmodule M) ↔ v = 0 :=
 theorem mem_top (v : V) : v ∈ (⊤ : GKSubmodule M) :=
   LieSubmodule.mem_top v
 
-/-- `⊥` and `⊤` are the least and greatest `(𝔤, K)`-submodules. -/
+/-- {lean}`(⊥ : GKSubmodule M)` and {lean}`(⊤ : GKSubmodule M)` are the least and greatest
+$`(\mathfrak{g}, K)`-submodules. -/
 instance instBoundedOrder : BoundedOrder (GKSubmodule M) where
   bot_le N v hv := by
     rw [mem_bot.1 hv]
     exact mem_toLieSubmodule.1 (zero_mem _)
   le_top _ v _ := mem_top v
 
-/-- A nonzero `(𝔤, K)`-module has `⊥ ≠ ⊤`. -/
+/-- A nonzero $`(\mathfrak{g}, K)`-module has {lean}`(⊥ : GKSubmodule M) ≠ ⊤`. -/
 instance instNontrivial [Nontrivial V] : Nontrivial (GKSubmodule M) :=
   ⟨⟨⊥, ⊤, fun h ↦ by
     obtain ⟨v, hv⟩ := exists_ne (0 : V)
     exact hv (mem_bot.1 (h ▸ mem_top v))⟩⟩
 
-/-- The subrepresentation of `K` underlying a `(𝔤, K)`-submodule. -/
+/-- The subrepresentation of {lean}`K` underlying a $`(\mathfrak{g}, K)`-submodule. -/
 def toSubrepresentation (N : GKSubmodule M) : Subrepresentation M.ρ where
   toSubmodule := N.toLieSubmodule.toSubmodule
   apply_mem_toSubmodule g _ hv := N.apply_mem g hv
@@ -217,7 +237,7 @@ section SubQuotient
 
 variable (N : GKSubmodule M)
 
-/-- The `(𝔤, K)`-module structure on a `(𝔤, K)`-submodule. -/
+/-- The $`(\mathfrak{g}, K)`-module structure on a $`(\mathfrak{g}, K)`-submodule. -/
 def submodule : GKModule Ad N.toLieSubmodule where
   ρ := N.toSubrepresentation.toRepresentation
   map_lie g x v := Subtype.ext (M.map_lie g x v)
@@ -228,7 +248,8 @@ theorem submodule_ρ_apply_coe (g : K) (v : N.toLieSubmodule) :
     (((M.submodule N).ρ g v : N.toLieSubmodule) : V) = M.ρ g v :=
   (rfl)
 
-/-- The `(𝔤, K)`-module structure on the quotient by a `(𝔤, K)`-submodule. -/
+/-- The $`(\mathfrak{g}, K)`-module structure on the quotient by a $`(\mathfrak{g}, K)`-submodule.
+-/
 def quotient : GKModule Ad (V ⧸ N.toLieSubmodule) where
   ρ := M.ρ.quotient N.toLieSubmodule.toSubmodule fun g _ hv ↦ N.apply_mem g hv
   map_lie g x v := by
@@ -261,8 +282,8 @@ open DirectSum
 variable {ι : Type*} {V : ι → Type*} [∀ i, AddCommGroup (V i)] [∀ i, Module k (V i)]
   [∀ i, LieRingModule 𝔤 (V i)] [∀ i, LieModule k 𝔤 (V i)]
 
-/-- The `(𝔤, K)`-module structure on a direct sum of `(𝔤, K)`-modules. Every vector of the direct
-sum has finitely many nonzero components, so the family may be infinite. -/
+/-- The $`(\mathfrak{g}, K)`-module structure on a direct sum of $`(\mathfrak{g}, K)`-modules. Every
+vector of the direct sum has finitely many nonzero components, so the family may be infinite. -/
 noncomputable def directSum (M : ∀ i, GKModule Ad (V i)) : GKModule Ad (⨁ i, V i) where
   ρ := Representation.directSum fun i ↦ (M i).ρ
   map_lie g x v := by
@@ -288,12 +309,12 @@ end DirectSum
 /-! ### Admissible and Harish-Chandra modules -/
 
 variable {M} in
-/-- A `(𝔤, K)`-submodule of an admissible module is admissible. -/
+/-- A $`(\mathfrak{g}, K)`-submodule of an admissible module is admissible. -/
 theorem hasFiniteMultiplicities_submodule (hM : M.ρ.HasFiniteMultiplicities)
     (N : GKSubmodule M) : (M.submodule N).ρ.HasFiniteMultiplicities :=
   hM.subrepresentation N.toSubrepresentation
 
-/-- A finite direct sum of admissible `(𝔤, K)`-modules is admissible. -/
+/-- A finite direct sum of admissible $`(\mathfrak{g}, K)`-modules is admissible. -/
 theorem hasFiniteMultiplicities_directSum {ι : Type*} [Finite ι] {V : ι → Type*}
     [∀ i, AddCommGroup (V i)] [∀ i, Module k (V i)] [∀ i, LieRingModule 𝔤 (V i)]
     [∀ i, LieModule k 𝔤 (V i)]
@@ -301,14 +322,17 @@ theorem hasFiniteMultiplicities_directSum {ι : Type*} [Finite ι] {V : ι → T
     (directSum M).ρ.HasFiniteMultiplicities :=
   HasFiniteMultiplicities.directSum hM
 
-/-- A **Harish-Chandra module** is an admissible `(𝔤, K)`-module that is finitely generated
-over `𝔤`, that is, generated by a finite set as a module over the enveloping algebra `U(𝔤)`. The
-Harish-Chandra modules of harmonic analysis on a real reductive group are those that are moreover
-compatible with the Lie group structure of `K`, `TauCeti.GKModule.IsCompatible`. -/
+/-- A *Harish-Chandra module* is an admissible $`(\mathfrak{g}, K)`-module that is finitely
+generated over {lean}`𝔤`, that is, generated by a finite set as a module over the enveloping algebra
+$`U(\mathfrak{g})`. The Harish-Chandra modules of harmonic analysis on a real reductive group are
+those that are moreover compatible with the Lie group structure of {lean}`K`,
+{name (scope := "TauCeti.RepresentationTheory.GKModule.Compatible")}`TauCeti.GKModule.IsCompatible`.
+-/
 def IsHarishChandraModule : Prop :=
   M.ρ.HasFiniteMultiplicities ∧ ∃ s : Finset V, LieSubmodule.lieSpan k 𝔤 (s : Set V) = ⊤
 
-/-- A Harish-Chandra module is an admissible `(𝔤, K)`-module generated over `𝔤` by a finite set. -/
+/-- A Harish-Chandra module is an admissible $`(\mathfrak{g}, K)`-module generated over {lean}`𝔤` by
+a finite set. -/
 theorem isHarishChandraModule_iff :
     M.IsHarishChandraModule ↔
       M.ρ.HasFiniteMultiplicities ∧ ∃ s : Finset V, LieSubmodule.lieSpan k 𝔤 (s : Set V) = ⊤ :=
@@ -321,12 +345,12 @@ theorem IsHarishChandraModule.hasFiniteMultiplicities (hM : M.IsHarishChandraMod
   hM.1
 
 variable {M} in
-/-- A Harish-Chandra module is generated over `𝔤` by a finite set. -/
+/-- A Harish-Chandra module is generated over {lean}`𝔤` by a finite set. -/
 theorem IsHarishChandraModule.exists_lieSpan_eq_top (hM : M.IsHarishChandraModule) :
     ∃ s : Finset V, LieSubmodule.lieSpan k 𝔤 (s : Set V) = ⊤ :=
   hM.2
 
-/-- A finite-dimensional `(𝔤, K)`-module is a Harish-Chandra module. -/
+/-- A finite-dimensional $`(\mathfrak{g}, K)`-module is a Harish-Chandra module. -/
 theorem isHarishChandraModule_of_finiteDimensional [FiniteDimensional k V] :
     M.IsHarishChandraModule := by
   classical

@@ -6,39 +6,46 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.GKModule.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Contragredients of `(𝔤, K)`-modules
+# Contragredients of $`(\mathfrak{g}, K)`-modules
 
-Let `K` be a group acting on a finite-dimensional Lie algebra `𝔤` by Lie algebra automorphisms
-through `Ad`, and `M` a `(𝔤, K)`-module on `V`. The algebraic dual `Dual k V` is a `𝔤`-module
-(`⁅x, f⁆ = -f ∘ ⁅x, ·⁆`) and a representation of `K` (`Representation.dual`), and the two actions
-are covariant, but a linear form need not be `K`-finite. The **contragredient** `M^∨` is the
-`K`-finite part of `Dual k V`: it is stable under `𝔤` because `𝔤` is finite-dimensional, since
-`g • ⁅x, f⁆ = ⁅Ad g x, g • f⁆` lies in the span of the brackets of a basis of `𝔤` with the orbit
-of `f`.
+Let $`K` be a group acting on a finite-dimensional Lie algebra $`\mathfrak{g}` by Lie algebra
+automorphisms through $`\operatorname{Ad}`, and $`M` a $`(\mathfrak{g}, K)`-module on $`V`. The
+algebraic dual $`\operatorname{Dual}(k, V)` is a $`\mathfrak{g}`-module
+($`[x, f] = -f \circ [x, \cdot]`) and a representation of $`K` ({name}`Representation.dual`), and
+the two actions are covariant, but a linear form need not be $`K`-finite. The *contragredient*
+$`M^\vee` is the $`K`-finite part of $`\operatorname{Dual}(k, V)`: it is stable under
+$`\mathfrak{g}` because $`\mathfrak{g}` is finite-dimensional, since
+$`g \cdot [x, f] = [\operatorname{Ad}(g)(x), g \cdot f]` lies in the span of the brackets of a basis
+of $`\mathfrak{g}` with the orbit of $`f`.
 
-A morphism `φ : M → N` of `(𝔤, K)`-modules (`TauCeti.GKModule.Hom`) has a transpose
-`φ^∨ : N^∨ → M^∨`, and transposition is contravariantly functorial.
+A morphism $`\varphi : M \to N` of $`(\mathfrak{g}, K)`-modules ({name}`TauCeti.GKModule.Hom`) has a
+transpose $`\varphi^\vee : N^\vee \to M^\vee`, and transposition is contravariantly functorial.
 
 ## Main definitions
 
-* `TauCeti.GKModule.contragredientSubmodule M`: the `K`-finite linear forms, a Lie submodule of
-  `Dual k V`.
-* `TauCeti.GKModule.contragredient M`: the contragredient `(𝔤, K)`-module `M^∨`.
-* `TauCeti.GKModule.Hom.dualMap φ`: the transpose `N^∨ → M^∨` of a morphism `φ : M → N`.
+* {forward}`TauCeti.GKModule.contragredientSubmodule` of $`M`: the $`K`-finite linear forms, a Lie
+  submodule of $`\operatorname{Dual}(k, V)`.
+* {forward}`TauCeti.GKModule.contragredient` of $`M`: the contragredient $`(\mathfrak{g}, K)`-module
+  $`M^\vee`.
+* {forward}`TauCeti.GKModule.Hom.dualMap` of φ: the transpose $`N^\vee \to M^\vee` of a morphism
+  $`\varphi : M \to N`.
 
 ## Main statements
 
-* `TauCeti.GKModule.dual_lie`: the dual actions of `K` and `𝔤` are covariant.
-* `TauCeti.GKModule.contragredientSubmodule_eq_top`: for finite-dimensional `V` the contragredient
-  is the whole dual.
-* `TauCeti.GKModule.Hom.dualMap_id`, `TauCeti.GKModule.Hom.dualMap_comp`: transposition is a
-  contravariant functor.
+* {forward}`TauCeti.GKModule.dual_lie`: the dual actions of $`K` and $`\mathfrak{g}` are covariant.
+* {forward}`TauCeti.GKModule.contragredientSubmodule_eq_top`: for finite-dimensional $`V` the
+  contragredient is the whole dual.
+* {forward}`TauCeti.GKModule.Hom.dualMap_id`, {forward}`TauCeti.GKModule.Hom.dualMap_comp`:
+  transposition is a contravariant functor.
 
 ## References
 
-* J. Bernstein and B. Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*, Israel J.
+* J. Bernstein and B. Krötz, _Smooth Fréchet globalizations of Harish-Chandra modules_, Israel J.
   Math. 199 (2014), 45–111, §4.1.
 -/
 
@@ -60,17 +67,17 @@ namespace GKModule
 
 variable (M : GKModule Ad V)
 
-/-- **Covariance of the dual actions.** For the dual actions of `K` and `𝔤` on `Dual k V`,
-`g • ⁅x, f⁆ = ⁅Ad g x, g • f⁆`. -/
+/-- *Covariance of the dual actions.* For the dual actions of {lean}`K` and {lean}`𝔤` on
+{lean}`Module.Dual k V`, $`g \cdot [x, f] = [\operatorname{Ad}(g)(x), g \cdot f]`. -/
 theorem dual_lie (g : K) (x : 𝔤) (f : Dual k V) :
     M.ρ.dual g ⁅x, f⁆ = ⁅Ad g x, M.ρ.dual g f⁆ := by
   ext v
   simp only [dual_apply, Dual.transpose_apply, LinearMap.coe_comp, Function.comp_apply,
     Module.Dual.lie_apply, M.map_lie, inv_self_apply]
 
-/-- The `K`-finite linear forms on `V`, a Lie submodule of `Dual k V` when `𝔤` is
-finite-dimensional: by covariance (`dual_lie`) they are stable under `𝔤`
-(`Representation.IsGFinite.lie`). -/
+/-- The {lean}`K`-finite linear forms on {lean}`V`, a Lie submodule of {lean}`Module.Dual k V` when
+{lean}`𝔤` is finite-dimensional: by covariance ({name}`dual_lie`) they are stable under {lean}`𝔤`
+({name}`Representation.IsGFinite.lie`). -/
 def contragredientSubmodule [FiniteDimensional k 𝔤] : LieSubmodule k 𝔤 (Dual k V) where
   toSubmodule := M.ρ.dual.gFiniteSubrepresentation.toSubmodule
   lie_mem {x _} hf := M.ρ.dual.mem_gFiniteSubrepresentation.2
@@ -81,15 +88,15 @@ theorem mem_contragredientSubmodule [FiniteDimensional k 𝔤] {f : Dual k V} :
     f ∈ M.contragredientSubmodule ↔ M.ρ.dual.IsGFinite f :=
   M.ρ.dual.mem_gFiniteSubrepresentation
 
-/-- For a finite-dimensional `V`, every linear form is `K`-finite, so the contragredient is the
-whole dual. -/
+/-- For a finite-dimensional {lean}`V`, every linear form is {lean}`K`-finite, so the contragredient
+is the whole dual. -/
 theorem contragredientSubmodule_eq_top [FiniteDimensional k 𝔤] [FiniteDimensional k V] :
     M.contragredientSubmodule = ⊤ :=
   LieSubmodule.toSubmodule_injective
     (M.ρ.dual.toSubmodule_gFiniteSubrepresentation.trans M.ρ.dual.gFiniteSubmodule_eq_top)
 
-/-- **The contragredient `(𝔤, K)`-module** `M^∨`: the `K`-finite linear forms on `V`, with the
-dual actions of `𝔤` and `K`. -/
+/-- *The contragredient $`(\mathfrak{g}, K)`-module* $`M^\vee`: the {lean}`K`-finite linear forms on
+{lean}`V`, with the dual actions of {lean}`𝔤` and {lean}`K`. -/
 def contragredient [FiniteDimensional k 𝔤] : GKModule Ad M.contragredientSubmodule where
   ρ := M.ρ.dual.gFiniteSubrepresentation.toRepresentation
   map_lie g x f := Subtype.ext (M.dual_lie g x f)
@@ -105,7 +112,8 @@ namespace Hom
 
 variable [FiniteDimensional k 𝔤] {M} {N : GKModule Ad W} {P : GKModule Ad U}
 
-/-- The transpose `N^∨ → M^∨` of a morphism `φ : M → N`, `f ↦ f ∘ φ`. -/
+/-- The transpose $`N^\vee \to M^\vee` of a morphism $`\varphi : M \to N`,
+$`f \mapsto f \circ \varphi`. -/
 def dualMap (φ : Hom M N) : Hom N.contragredient M.contragredient where
   toFun f := ⟨φ.toIntertwiningMap.dualMap (f : Dual k W),
     M.mem_contragredientSubmodule.2

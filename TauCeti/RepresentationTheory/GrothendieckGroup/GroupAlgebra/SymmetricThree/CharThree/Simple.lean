@@ -9,18 +9,20 @@ public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Simple
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Ring
 public import TauCeti.RepresentationTheory.Symmetric.Modular.Three.Irreducible
 
+set_option doc.verso true
+
 /-!
 # The simple-class basis for S₃ in characteristic three
 
 The exact Grothendieck group of the group algebra of S₃ over a field of characteristic three
-has a basis consisting of the trivial and sign classes, indexed by `false` and `true`.
+has a basis consisting of the trivial and sign classes, indexed by {name}`false` and {name}`true`.
 Thus these classes are independent over ℤ, and every finite-dimensional representation is
 determined in the Grothendieck group by its two composition multiplicities. The basis is the
-specialization of `TauCeti.simpleClassBasis` to the classification of simple S₃ modules.
+specialization of {name}`TauCeti.simpleClassBasis` to the classification of simple S₃ modules.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Part III, §14.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Part III, §14.
 -/
 
 public section
@@ -46,9 +48,9 @@ private theorem trivial_sign_not_equiv :
   rw [← Representation.ofLinearCharacter_one]
   exact ⟨Representation.equivOfAsModuleLinearEquiv e⟩
 
-/-- The trivial and sign classes form a basis of the exact Grothendieck group of S₃ over
-any field of characteristic three. The index `false` denotes the trivial class and `true`
-the sign class. Coordinates are the corresponding Jordan–Hölder multiplicities. -/
+/-- The trivial and sign classes form a basis of the exact Grothendieck group of S₃ over any field
+of characteristic three. The index {name}`false` denotes the trivial class and {name}`true` the sign
+class. Coordinates are the corresponding Jordan–Hölder multiplicities. -/
 noncomputable def symmetricThreeCharThreeSimpleClassBasis :
     Module.Basis Bool ℤ (ExactK0 (finiteModulesExactStructure k[Equiv.Perm (Fin 3)])) := by
   let S (b : Bool) := FGModuleCat.of k[Equiv.Perm (Fin 3)]
@@ -100,7 +102,7 @@ section Ring
 
 variable (k : Type) [Field k] [CharP k 3]
 
-/-- The basis vector indexed by `false` is the trivial class. -/
+/-- The basis vector indexed by {name}`false` is the trivial class. -/
 -- Simplify before the general basis-vector class formula expands the expression.
 @[simp↓]
 theorem symmetricThreeCharThreeSimpleClassBasis_false :
@@ -113,7 +115,7 @@ theorem symmetricThreeCharThreeSimpleClassBasis_false :
   rw [hb, FDRep.ofLinearCharacter_def, Representation.ofLinearCharacter_one,
     fdRepK0RingEquiv_of, FDRep.of_ρ', ← exactK0_one_eq_of_trivial]
 
-/-- The basis vector indexed by `true` is the sign class. -/
+/-- The basis vector indexed by {name}`true` is the sign class. -/
 theorem symmetricThreeCharThreeSimpleClassBasis_true :
     symmetricThreeCharThreeSimpleClassBasis k true =
       fdRepK0RingEquiv k (Equiv.Perm (Fin 3))

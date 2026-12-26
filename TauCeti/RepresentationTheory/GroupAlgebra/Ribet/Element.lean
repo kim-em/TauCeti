@@ -18,96 +18,114 @@ import TauCeti.LinearAlgebra.Matrix.Determinant.FromBlocks
 import TauCeti.LinearAlgebra.Matrix.Trace.Basic
 import TauCeti.LinearAlgebra.Matrix.Trace.Ideal
 import TauCeti.RepresentationTheory.GroupAlgebra.MatrixCoordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ribet's element for a matrix of tied rows
 
-Let `O` be a commutative ring, `L` a commutative `O`-algebra, `G` a monoid and
-`u x : O[G] →ₐ[O] Matrix σ σ O` (`x ∈ Y`) a family of representations. Let `S` be an `O`-subalgebra
-of the functions `Y → L` containing, as functions of `x`, the coefficients of the characteristic
-polynomials of the `u x g` for `g ∈ G`, and let `𝒥` be an `S`-submodule of the functions `Y → L`.
-A row of elements of `O[G]` is *tied* to `y ∈ O[G]^N` modulo `ρ₀ ∈ O[G]` when its product with `y`
-lies in `𝔞 + I ρ₀`, where `I` is the left ideal spanned by the entries of `y` and `𝔞` is the left
-ideal spanned by the `w` such that `x ↦ tr u x (w g)` lies in `𝒥` for every `g ∈ G`.
+Let $`O` be a commutative ring, $`L` a commutative $`O`-algebra, $`G` a monoid and $`u(x)`, an
+$`O`-algebra map from $`O[G]` to $`\operatorname{Matrix}(\sigma, \sigma, O)`, ($`x \in Y`) a family
+of representations. Let $`S` be an $`O`-subalgebra of the functions $`Y \to L` containing, as
+functions of $`x`, the coefficients of the characteristic polynomials of the $`u(x, g)` for
+$`g \in G`, and let $`\mathcal{J}` be an $`S`-submodule of the functions $`Y \to L`. A row of
+elements of $`O[G]` is _tied_ to $`y \in O[G]^N` modulo $`\rho_0 \in O[G]` when its product with
+$`y` lies in $`\mathfrak{a} + I \rho_0`, where $`I` is the left ideal spanned by the entries of $`y`
+and $`\mathfrak{a}` is the left ideal spanned by the $`w` such that
+$`x \mapsto \operatorname{tr}(u(x, w g))` lies in $`\mathcal{J}` for every $`g \in G`.
 
-`TauCeti.exists_ribet_element_of_tied_rows` shows that for a square matrix `B` of tied rows and
-every `ρ₁ ∈ O[G]`, a single `f ∈ S` multiplies the functions `x ↦ det u x w` (`w ∈ I`) into `𝒥`,
-and takes the value `det (u x B) * tr u x ρ₁` at every `x` with `u x (ρ₁ ρ₀) = 0`; here
-`det (u x B)` is the determinant of the block matrix `(u x (B i j))_{i,j}`.
+{forward}`TauCeti.exists_ribet_element_of_tied_rows` shows that for a square matrix $`B` of tied
+rows and every $`\rho_1 \in O[G]`, a single $`f \in S` multiplies the functions
+$`x \mapsto \det u x w` ($`w \in I`) into $`\mathcal{J}`, and takes the value
+$`\det(u(x, B)) \cdot tr(u, x, \rho_1)` at every $`x` with $`u(x, \rho_1 \rho_0) = 0`; here
+$`\det(u(x, B))` is the determinant of the block matrix $`(u x (B i j))_{i,j}`.
 
-`TauCeti.exists_ribet_element_of_tied_rows_of_blocks` is the form used in Ribet's method: on a set
-`𝓧 ⊆ Y` where every `u x` is the block sum of a representation `ψ x` and of characters `η t`, with
-`ρ₁` killed by `ψ x` and by every `η t` but `η t₀`, on which it is `μ₀`, and `η t₀ ρ₀ = 0`, the
-element `f` takes at `x ∈ 𝓧` the value `μ₀ * det (ψ x B) * ∏ t, det (η t B)`.
-`TauCeti.exists_ribet_element_sum_of_tied_rows_of_blocks` glues these elements: given `k ∈ O[G]`
-acting as `0` on the blocks and as `1` on the characters, square matrices `B₀` and `M m` of tied
-rows and weights `c m`, one `f` takes at `x ∈ 𝓧` the value
-`∑ m, c m * (μ₀ * det (ψ x B₀) * ∏ t, det (η t (M m)))`, reading the block on `B₀` and the
-characters on the `M m`.
+{forward}`TauCeti.exists_ribet_element_of_tied_rows_of_blocks` is the form used in Ribet's method:
+on a set $`\mathcal{X} \subseteq Y` where every $`u(x)` is the block sum of a representation
+$`\psi x` and of characters $`\eta t`, with $`\rho_1` killed by $`\psi x` and by every $`\eta t` but
+$`\eta t_0`, on which it is $`\mu_0`, and $`\eta t_0 \rho_0 = 0`, the element $`f` takes at
+$`x \in \mathcal{X}` the value $`\mu_0 \cdot \det(\psi(x, B)) \cdot \prod_t \det(\eta(t, B))`.
+{forward}`TauCeti.exists_ribet_element_sum_of_tied_rows_of_blocks` glues these elements: given
+$`k \in O[G]` acting as $`0` on the blocks and as $`1` on the characters, square matrices $`B_0` and
+$`M(m)` of tied rows and weights $`c(m)`, one $`f` takes at $`x \in \mathcal{X}` the value
+$`\sum_m c(m) \cdot (\mu_0 \cdot \det(\psi(x, B_0)) \cdot \prod_t \det(\eta(t, M(m))))`, reading the
+block on $`B_0` and the characters on the $`M(m)`.
 
 ## Ribet's lemma to first order: the gluing
 
-Over `R_J = O[X_j : j ∈ J]`, let `u x g` (`x ∈ Y`, `g ∈ G`) be matrices over `O` with coordinates
-`z g` in the `u x (gen i) - 1`, extended to algebra maps `U x : R_J[G] → M_σ(R_J)`, and let `S`,
-`𝒥` be an algebra and a module of families `Y → L[X_j]` such that `𝒥` is a trace ideal
-(`TauCeti.IsTraceIdeal`) for the `u x g` read over `L`.
+Over $`R_J = O[X_j : j \in J]`, let $`u(x, g)` ($`x \in Y`, $`g \in G`) be matrices over $`O` with
+coordinates $`z(g)` in the $`u(x, \operatorname{gen}(i)) - 1`, extended to algebra maps
+$`U x : R_J[G] \to M_{\sigma}(R_J)`, and let $`S`, $`\mathcal{J}` be an algebra and a module of
+families $`Y \to L[X_j]` such that $`\mathcal{J}` is a trace ideal ({name}`TauCeti.IsTraceIdeal`)
+for the $`u(x, g)` read over $`L`.
 
-* `TauCeti.exists_sum_mul_eq_add_mul_of_mem_tiedRows`: the tied rows
-  (`TauCeti.MonoidAlgebra.tiedRows`) satisfy the row hypothesis of Ribet's element. This combines
-  `TauCeti.IsTraceIdeal.tieIdeal_le` (in `TauCeti.RepresentationTheory.GroupAlgebra.TraceIdeal`):
-  every element of the tie ideal (`TauCeti.tieIdeal`) of the `U x` for `ρ₀` is an element of the
-  left ideal spanned by the `w` whose trace families `x ↦ tr U x (w g)` lie in `𝒥`, plus `r ρ₀`
-  for some `r` in the augmentation ideal, with
-  `TauCeti.exists_mem_span_forall_map_eq_sub_augmentation` (in
-  `TauCeti.RepresentationTheory.GroupAlgebra.MatrixCoordinates`): every `v ∈ R_J[G]` acts under
-  the `U x` as an element of the left ideal spanned by the `gen i - 1`, plus its augmentation.
-* `TauCeti.exists_ribet_element_sum_of_isTraceIdeal`: suppose that on a finite `𝓧 ⊆ Y` every
-  `U x` is the block sum of `ψ x` and of characters `η t` with `η t₀` trivial, and that some
-  `γ x` acts on `ψ x` by a scalar `y x ∈ O` with `y x - 1` a unit and trivially on the characters.
-  Let `q₀ ∈ R_J[G]` act as `μ₀` on `η t₀` and as `0` on the other characters, let `B₀` and `M m`
-  be square matrices of rows tied for the tie ideal of the tied normalizer
-  (`TauCeti.tiedNormalizer`) of `(γ', a', c₁)`, and let `c m ∈ R_J`. Then some `f ∈ S` multiplies
-  every family `x ↦ det (∑_g θ_g (u x g - 1))`, `θ : G →₀ O`, read over `L`, into `𝒥`, and takes
-  at `x ∈ 𝓧` the value `∑ m, c m * (μ₀ * det (ψ x B₀) * ∏ t, det (η t (M m)))`, read over `L`.
+* {forward}`TauCeti.exists_sum_mul_eq_add_mul_of_mem_tiedRows`: the tied rows
+  ({name}`TauCeti.MonoidAlgebra.tiedRows`) satisfy the row hypothesis of Ribet's element. This
+  combines {name}`TauCeti.IsTraceIdeal.tieIdeal_le` (in
+  {module}`TauCeti.RepresentationTheory.GroupAlgebra.TraceIdeal`): every element of the tie ideal
+  ({name}`TauCeti.tieIdeal`) of the $`U(x)` for $`\rho_0` is an element of the left ideal spanned by
+  the $`w` whose trace families $`x \mapsto \operatorname{tr}(U(x, w g))` lie in $`\mathcal{J}`,
+  plus $`r \rho_0` for some $`r` in the augmentation ideal, with
+  {name}`TauCeti.exists_mem_span_forall_map_eq_sub_augmentation` (in
+  {module}`TauCeti.RepresentationTheory.GroupAlgebra.MatrixCoordinates`): every $`v \in R_J[G]` acts
+  under the $`U(x)` as an element of the left ideal spanned by the $`\operatorname{gen}(i) - 1`,
+  plus its augmentation.
+* {forward}`TauCeti.exists_ribet_element_sum_of_isTraceIdeal`: suppose that on a finite
+  $`\mathcal{X} \subseteq Y` every $`U(x)` is the block sum of $`\psi x` and of characters $`\eta t`
+  with $`\eta t_0` trivial, and that some $`\gamma x` acts on $`\psi x` by a scalar $`y x \in O`
+  with $`y(x) - 1` a unit and trivially on the characters. Let $`q_0 \in R_J[G]` act as $`\mu_0` on
+  $`\eta t_0` and as $`0` on the other characters, let $`B_0` and $`M(m)` be square matrices of rows
+  tied for the tie ideal of the tied normalizer ({name}`TauCeti.tiedNormalizer`) of
+  $`(\gamma', a', c_1)`, and let $`c m \in R_J`. Then some $`f \in S` multiplies every family
+  $`x \mapsto \det(\sum_g \theta_g (u(x, g) - 1))`, $`\theta` a finitely supported function from
+  $`G` to $`O`, read over $`L`, into $`\mathcal{J}`, and takes at $`x \in \mathcal{X}` the value
+  $`\sum_m c(m) \cdot (\mu_0 \cdot \det(\psi(x, B_0)) \cdot \prod_t \det(\eta(t, M(m))))`, read over
+  $`L`.
 
 ## Implementation notes
 
-The family `u` is one representation `ρ` of `S[G]` over the ring of functions `Y → L`, built
-from `TauCeti.familyMatrixRep`, whose characteristic polynomials have coefficients in `S` by
-Amitsur's theorem (`TauCeti.charpoly_coeff_lift_mem`), since they do on the elements of `G`.
-Ribet's polynomial (`AlgHom.exists_ribet_polynomial`) for `ρ`, with the two-sided ideal
-`TauCeti.traceIdeal ρ 𝒥` of the elements whose traces against `S[G]` lie in `𝒥`, gives
-`P ∈ S[X]`, and `f` is the trace of `ρ (ρ₁ P(ρ₀))`.
+The family $`u` is one representation $`\rho` of $`S[G]` over the ring of functions $`Y \to L`,
+built from {name}`TauCeti.familyMatrixRep`, whose characteristic polynomials have coefficients in
+$`S` by Amitsur's theorem ({name}`TauCeti.charpoly_coeff_lift_mem`), since they do on the elements
+of $`G`. Ribet's polynomial ({name}`AlgHom.exists_ribet_polynomial`) for $`\rho`, with the two-sided
+ideal {name}`TauCeti.traceIdeal` of $`\rho` and $`\mathcal{J}`, of the elements whose traces
+against $`S[G]` lie in $`\mathcal{J}`, gives $`P \in S[X]`, and $`f` is the trace
+of $`\rho (\rho_1 P(\rho_0))`.
 
-The element of `R_J[G]` acting as `0` on the blocks and as `1` on the characters is the product,
-over `x ∈ 𝓧`, of the `(y x - 1)⁻¹ (y x - γ x)`
-(`TauCeti.exists_forall_map_eq_zero_and_forall_map_eq_one`). To apply Ribet's element over the
-base `R_J`, the algebra `S` and the module `𝒥` are viewed over `R_J`, which acts on `L[X_j]`
-through `MvPolynomial.map` (`MvPolynomial.algebraMvPolynomial`), with
-`TauCeti.IsTraceIdeal.exists_mvPolynomial_subalgebra_submodule`.
+The element of $`R_J[G]` acting as $`0` on the blocks and as $`1` on the characters is the product,
+over $`x \in \mathcal{X}`, of the $`(y x - 1)^{-1} (y x - \gamma x)`
+({name}`TauCeti.exists_forall_map_eq_zero_and_forall_map_eq_one`). To apply Ribet's element over the
+base $`R_J`, the algebra $`S` and the module $`\mathcal{J}` are viewed over $`R_J`, which acts on
+$`L[X_j]` through {name}`MvPolynomial.map` ({name}`MvPolynomial.algebraMvPolynomial`), with
+{name}`TauCeti.IsTraceIdeal.exists_mvPolynomial_subalgebra_submodule`.
 
 ## References
 
-* K. A. Ribet, *A modular construction of unramified p-extensions of `ℚ(μ_p)`*, Invent. Math.
-  **34** (1976), 151–162.
-* J. Bellaïche and G. Chenevier, *Families of Galois representations and Selmer groups*,
-  Astérisque **324** (2009), Chapter 1.
+* K. A. Ribet, _A modular construction of unramified p-extensions of $`\mathbb{Q}(\mu_p)`_, Invent.
+  Math. *34* (1976), 151–162.
+* J. Bellaïche and G. Chenevier, _Families of Galois representations and Selmer groups_,
+  Astérisque *324* (2009), Chapter 1.
 
 ## Provenance
 
-The statement and the route through a representation of `S[G]` follow
-`New.Selmer.exists_ribet_element_of_tied_rows` (file
-`src/New/Congruences/FirstOrder/RibetMethod.lean`) in grh-lean
-(https://github.com/lsernau/grh-lean, at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC). The gluing follows
-`New.Selmer.exists_traceIdeal_multiplier_eq_sum_det` and
-`New.Selmer.exists_mulVec_eq_add_mul_of_mem_tiedRows` (file
-`src/New/Congruences/FirstOrder/RibetLemma.lean`); its steps on the generators, the characters and
-the tie ideal are in `TauCeti.RepresentationTheory.GroupAlgebra.MatrixCoordinates` and
-`TauCeti.RepresentationTheory.GroupAlgebra.TraceIdeal`. Here the representations enter through
-algebra maps `U x` on `R_J[G]` characterized on `G`, the gluing over a general base
-(`TauCeti.exists_ribet_element_sum_of_tied_rows_of_blocks`) is separated from the reading over
-`R_J`, and the coordinates of `u x g - 1` are used directly instead of rows over `R_J[G]`.
+The statement and the route through a representation of $`S[G]` follow the source's Ribet element
+theorem for tied rows (file [src/New/Congruences/FirstOrder/RibetMethod.lean][RibetMethod]) in
+grh-lean (https://github.com/lsernau/grh-lean, at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC). The gluing follows the source's lemma writing a trace-ideal multiplier as a sum of
+determinants and the source's lemma on the products of tied rows (file
+[src/New/Congruences/FirstOrder/RibetLemma.lean][RibetLemma]); its steps on the generators, the
+characters and the tie ideal are in
+{module}`TauCeti.RepresentationTheory.GroupAlgebra.MatrixCoordinates` and
+{module}`TauCeti.RepresentationTheory.GroupAlgebra.TraceIdeal`. Here the representations enter
+through algebra maps $`U(x)` on $`R_J[G]` characterized on $`G`, the gluing over a general base
+({forward}`TauCeti.exists_ribet_element_sum_of_tied_rows_of_blocks`) is separated from the reading
+over $`R_J`, and the coordinates of $`u(x, g) - 1` are used directly instead of rows over $`R_J[G]`.
+
+[RibetMethod]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/RibetMethod.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[RibetLemma]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/RibetLemma.lean
 -/
 
 public section
@@ -119,7 +137,7 @@ namespace TauCeti
 variable {O L Y G σ N : Type*} [CommRing O] [CommRing L] [Algebra O L] [Monoid G]
   [Fintype σ] [DecidableEq σ] [Fintype N] [DecidableEq N]
 
-/-- The family `u` as one representation of `O[G]` over the ring of functions `Y → L`. -/
+/-- The family {lean}`u` as one representation of $`O[G]` over the ring of functions $`Y \to L`. -/
 private noncomputable def familyAlgHom (u : Y → MonoidAlgebra O G →ₐ[O] Matrix σ σ O) :
     MonoidAlgebra O G →ₐ[O] Matrix σ σ (Y → L) :=
   lift O _ G (familyMatrixRep fun x ↦ (u x : MonoidAlgebra O G →* Matrix σ σ O).comp (of O G))
@@ -146,7 +164,7 @@ private theorem charpoly_familyAlgHom_coeff (u : Y → MonoidAlgebra O G →ₐ[
       fun x ↦ algebraMap O L ((u x r).charpoly.coeff k) := by
   simp only [familyAlgHom, charpoly_coeff_lift_familyMatrixRep, ← lift_unique']
 
-/-- The family `u` as one representation of `S[G]` over the ring of functions `Y → L`. -/
+/-- The family {lean}`u` as one representation of $`S[G]` over the ring of functions $`Y \to L`. -/
 private noncomputable def familyLift (u : Y → MonoidAlgebra O G →ₐ[O] Matrix σ σ O)
     (S : Subalgebra O (Y → L)) : MonoidAlgebra S G →ₐ[S] Matrix σ σ (Y → L) :=
   MonoidAlgebra.lift S (Matrix σ σ (Y → L)) G
@@ -160,8 +178,8 @@ private theorem familyLift_mapRingHom (u : Y → MonoidAlgebra O G →ₐ[O] Mat
     algHom_ext (fun g ↦ by simp [familyLift]) (Subsingleton.elim _ _)
   exact congr($this r)
 
-/-- The characteristic polynomials of `familyLift u S` have coefficients in `S`, by Amitsur's
-theorem, since those of the elements of `G` do. -/
+/-- The characteristic polynomials of {lean}`familyLift u S` have coefficients in {lean}`S`, by
+Amitsur's theorem, since those of the elements of {lean}`G` do. -/
 private theorem familyLift_charpoly_coeff_mem (u : Y → MonoidAlgebra O G →ₐ[O] Matrix σ σ O)
     (S : Subalgebra O (Y → L))
     (hS : ∀ (g : G) (k : ℕ), (fun x ↦ algebraMap O L ((u x (single g 1)).charpoly.coeff k)) ∈ S)
@@ -171,8 +189,8 @@ private theorem familyLift_charpoly_coeff_mem (u : Y → MonoidAlgebra O G →�
   refine charpoly_coeff_lift_mem (fun g k ↦ Algebra.mem_bot.2 (Set.mem_range.2 ?_)) a k
   exact ⟨⟨_, hS g k⟩, by simp [charpoly_familyAlgHom_coeff]⟩
 
-/-- The left ideal spanned by the `w` whose traces `x ↦ tr u x (w g)` lie in `𝒥` maps into the
-trace ideal of `𝒥` along `familyLift u S`. -/
+/-- The left ideal spanned by the $`w` whose traces $`x \mapsto \operatorname{tr}(u(x, w g))` lie in
+{lean}`𝒥` maps into the trace ideal of {lean}`𝒥` along {lean}`familyLift u S`. -/
 private theorem mapRingHom_mem_traceIdeal (u : Y → MonoidAlgebra O G →ₐ[O] Matrix σ σ O)
     (S : Subalgebra O (Y → L)) (𝒥 : Submodule S (Y → L)) {a : MonoidAlgebra O G}
     (ha : a ∈ Submodule.span (MonoidAlgebra O G)
@@ -192,7 +210,8 @@ private theorem mapRingHom_mem_traceIdeal (u : Y → MonoidAlgebra O G →ₐ[O]
     | add s s' hs hs' => simpa [mul_add] using add_mem hs hs'
     | smul c s hs => simpa using 𝒥.smul_mem c hs
 
-/-- Where `ρ₁ ρ₀` acts as `0`, `ρ₁ P(ρ₀)` acts with the trace of `P(0) ρ₁`. -/
+/-- Where $`\rho_1 \rho_0` acts as $`0`, $`\rho_1 P(\rho_0)` acts with the trace of $`P(0) \rho_1`.
+-/
 private theorem trace_familyLift_mul_aeval_apply (u : Y → MonoidAlgebra O G →ₐ[O] Matrix σ σ O)
     (S : Subalgebra O (Y → L)) (ρ₀ ρ₁ : MonoidAlgebra O G) (P : (↥S)[X]) {x : Y}
     (hx : u x (ρ₁ * ρ₀) = 0) :
@@ -210,8 +229,8 @@ private theorem trace_familyLift_mul_aeval_apply (u : Y → MonoidAlgebra O G �
   rw [hsplit, map_add, map_mul, map_smul, familyLift_mapRingHom, familyLift_mapRingHom]
   simp [-map_mul, h0, trace_familyAlgHom, Subalgebra.smul_def]
 
-/-- At a point `x`, the determinant of the block matrix of `B` along `familyLift u S` is that of
-the block matrix of `B` along `u x`. -/
+/-- At a point {lean}`x`, the determinant of the block matrix of {lean}`B` along
+{lean}`familyLift u S` is that of the block matrix of {lean}`B` along {lean}`u x`. -/
 private theorem det_comp_map_familyLift_apply (u : Y → MonoidAlgebra O G →ₐ[O] Matrix σ σ O)
     (S : Subalgebra O (Y → L)) (B : Matrix N N (MonoidAlgebra O G)) (x : Y) :
     (comp N N σ σ (Y → L) ((B.map (mapRingHom G (algebraMap O S))).map (familyLift u S))).det x =
@@ -224,14 +243,17 @@ private theorem det_comp_map_familyLift_apply (u : Y → MonoidAlgebra O G →�
   ext ⟨i, a⟩ ⟨j, b⟩
   simp [familyLift_mapRingHom]
 
-/-- **Ribet's element for a matrix of tied rows.** Let `u x : O[G] →ₐ[O] Matrix σ σ O` (`x ∈ Y`) be
-representations and `S` an `O`-subalgebra of the functions `Y → L` containing the functions
-`x ↦` coefficients of the characteristic polynomial of `u x g`, for `g ∈ G`. Let `𝒥` be an
-`S`-submodule of the functions `Y → L`, `I` the left ideal spanned by `y : N → O[G]`, `𝔞` the left
-ideal spanned by the `w` such that `x ↦ tr u x (w g)` lies in `𝒥` for every `g ∈ G`, and `B` a
-square matrix with `(B *ᵥ y) i ∈ 𝔞 + I ρ₀` for every `i`. Then for every `ρ₁` some `f ∈ S` has
-`f * (x ↦ det u x w) ∈ 𝒥` for every `w ∈ I`, and at every `x` with `u x (ρ₁ * ρ₀) = 0`, `f x` is
-the determinant of the block matrix `(u x (B i j))_{i,j}` times the trace of `u x ρ₁`. -/
+/-- *Ribet's element for a matrix of tied rows.* Let $`u(x)`, an $`O`-algebra map from $`O[G]` to
+$`\operatorname{Matrix}(\sigma, \sigma, O)`, ($`x \in Y`) be representations and {lean}`S` an
+{lean}`O`-subalgebra of the functions $`Y \to L` containing the functions $`x \mapsto` coefficients
+of the characteristic polynomial of $`u(x, g)`, for $`g \in G`. Let {lean}`𝒥` be an
+{lean}`S`-submodule of the functions $`Y \to L`, $`I` the left ideal spanned by $`y : N \to O[G]`,
+$`\mathfrak{a}` the left ideal spanned by the $`w` such that
+$`x \mapsto \operatorname{tr}(u(x, w g))` lies in {lean}`𝒥` for every $`g \in G`, and {lean}`B` a
+square matrix with $`(B y)_i \in \mathfrak{a} + I \rho_0` for every $`i`. Then for every {lean}`ρ₁`
+some $`f \in S` has $`f \cdot (x \mapsto \det(u(x, w))) \in \mathcal{J}` for every $`w \in I`, and
+at every $`x` with $`u(x, \rho_1 \cdot \rho_0) = 0`, $`f(x)` is the determinant of the block matrix
+$`(u x (B i j))_{i,j}` times the trace of $`u x \rho_1`. -/
 theorem exists_ribet_element_of_tied_rows (u : Y → MonoidAlgebra O G →ₐ[O] Matrix σ σ O)
     (S : Subalgebra O (Y → L))
     (hS : ∀ (g : G) (k : ℕ), (fun x ↦ algebraMap O L ((u x (single g 1)).charpoly.coeff k)) ∈ S)
@@ -282,13 +304,16 @@ theorem exists_ribet_element_of_tied_rows (u : Y → MonoidAlgebra O G →ₐ[O]
   · rw [hc, trace_familyLift_mul_aeval_apply u S ρ₀ ρ₁ P hx, coeff_zero_eq_eval_zero, hP0,
       det_comp_map_familyLift_apply, map_mul]
 
-/-- **Ribet's element for a matrix of tied rows, on block points.** In the setting of
-`TauCeti.exists_ribet_element_of_tied_rows`, suppose that on a set `𝓧 ⊆ Y` every `u x` is, after
-reindexing along `e : r ⊕ T ≃ σ`, the block sum of a representation `ψ x` and of characters `η t`,
-that `ψ x ρ₁ = 0`, that `η t ρ₁` is `μ₀` for `t = t₀` and `0` otherwise, and that `η t₀ ρ₀ = 0`.
-Then some `f ∈ S` has `f * (x ↦ det u x w) ∈ 𝒥` for every `w` in the left ideal spanned by `y`,
-and `f x = μ₀ * det (ψ x B) * ∏ t, det (η t B)` for every `x ∈ 𝓧`, where `det (ψ x B)` is the
-determinant of the block matrix `(ψ x (B i j))_{i,j}`. -/
+/-- *Ribet's element for a matrix of tied rows, on block points.* In the setting of
+{name}`TauCeti.exists_ribet_element_of_tied_rows`, suppose that on a set $`\mathcal{X} \subseteq Y`
+every $`u(x)` is, after reindexing along $`e : r \oplus T \simeq \sigma`, the block sum of a
+representation $`\psi x` and of characters $`\eta t`, that $`\psi x \rho_1 = 0`, that
+$`\eta t \rho_1` is {lean}`μ₀` for $`t = t_0` and $`0` otherwise, and that {lean}`η t₀ ρ₀ = 0`. Then
+some $`f \in S` has $`f \cdot (x \mapsto \det(u(x, w))) \in \mathcal{J}` for every $`w` in the left
+ideal spanned by {lean}`y`, and
+$`f(x) = \mu_0 \cdot \det(\psi(x, B)) \cdot \prod_t \det(\eta(t, B))` for every
+$`x \in \mathcal{X}`, where $`\det(\psi(x, B))` is the determinant of the block matrix
+$`(\psi x (B i j))_{i,j}`. -/
 theorem exists_ribet_element_of_tied_rows_of_blocks {r T : Type*} [Fintype r] [DecidableEq r]
     [Fintype T] [DecidableEq T] {e : r ⊕ T ≃ σ} (u : Y → MonoidAlgebra O G →ₐ[O] Matrix σ σ O)
     (S : Subalgebra O (Y → L))
@@ -323,14 +348,15 @@ theorem exists_ribet_element_of_tied_rows_of_blocks {r T : Type*} [Fintype r] [D
   rw [hval x hzero, htrace, det_comp_map_of_eq_reindex_fromBlocks_diagonal B (hu x), mul_comm,
     mul_assoc]
 
-/-- **Gluing Ribet's elements.** In the setting of
-`TauCeti.exists_ribet_element_of_tied_rows_of_blocks`, let `k ∈ O[G]` act as `0` on every block
-`ψ x` and as `1` on every character `η t`, and let `q₀ ∈ O[G]` act as `μ₀` on `η t₀` and as `0` on
-the other characters. Let `B₀` and the `M m` (`m ∈ I`) be square matrices whose rows are tied as
-in that theorem, and `c m ∈ O` weights. Then some `f ∈ S` has `f * (x ↦ det u x w) ∈ 𝒥` for every
-`w` in the left ideal spanned by `y`, and at every `x ∈ 𝓧` takes the value
-`∑ m, c m * (μ₀ * det (ψ x B₀) * ∏ t, det (η t (M m)))`: the block is read on `B₀` and the
-characters on the `M m`. -/
+/-- *Gluing Ribet's elements.* In the setting of
+{name}`TauCeti.exists_ribet_element_of_tied_rows_of_blocks`, let $`k \in O[G]` act as $`0` on every
+block $`\psi x` and as $`1` on every character $`\eta t`, and let $`q_0 \in O[G]` act as {lean}`μ₀`
+on {lean}`η t₀` and as $`0` on the other characters. Let {lean}`B₀` and the $`M(m)` ($`m \in I`) be
+square matrices whose rows are tied as in that theorem, and $`c m \in O` weights. Then some
+$`f \in S` has $`f \cdot (x \mapsto \det(u(x, w))) \in \mathcal{J}` for every $`w` in the left ideal
+spanned by {lean}`y`, and at every $`x \in \mathcal{X}` takes the value
+$`\sum_m c(m) \cdot (\mu_0 \cdot \det(\psi(x, B_0)) \cdot \prod_t \det(\eta(t, M(m))))`: the block
+is read on {lean}`B₀` and the characters on the $`M(m)`. -/
 theorem exists_ribet_element_sum_of_tied_rows_of_blocks {r T I : Type*} [Fintype r]
     [DecidableEq r] [Fintype T] [DecidableEq T] [Fintype I] {e : r ⊕ T ≃ σ}
     (u : Y → MonoidAlgebra O G →ₐ[O] Matrix σ σ O) (S : Subalgebra O (Y → L))
@@ -390,7 +416,7 @@ theorem exists_ribet_element_sum_of_tied_rows_of_blocks {r T I : Type*} [Fintype
     rw [Pi.smul_apply, hf m x, hblock]
     simp only [hchar, Algebra.smul_def, map_mul]
 
-/-! ### Ribet's element for tied rows over `R_J = O[X_j]` -/
+/-! ### Ribet's element for tied rows over $`R_J = O[X_j]` -/
 
 section FirstOrder
 
@@ -400,12 +426,13 @@ variable {O L Y G J K σ ι : Type*} [CommRing O] [CommRing L] [Algebra O L] [Mo
   {τ φ : K → G} {ε : J → Polynomial O}
   {U : Y → (MvPolynomial J O)[G] →ₐ[MvPolynomial J O] Matrix σ σ (MvPolynomial J O)}
 
-/-- **Tied rows against a trace ideal.** In the setting of `TauCeti.IsTraceIdeal.tieIdeal_le`, let
-`z g` give coordinates of every `u x g - 1` in the `u x (gen i) - 1`. If the row `r` is tied for the
-`gen i` and the tie ideal for `ρ₀`, then `∑ i, r i (gen i - 1)` is the sum of an element of the
-left ideal spanned by the `w` whose trace families, read over `L`, lie in `𝒥`, and of `c ρ₀` for
-some `c` in the left ideal spanned by the `gen i - 1`: the row hypothesis of
-`TauCeti.exists_ribet_element_of_tied_rows`. -/
+/-- *Tied rows against a trace ideal.* In the setting of {name}`TauCeti.IsTraceIdeal.tieIdeal_le`,
+let $`z(g)` give coordinates of every $`u(x, g) - 1` in the $`u(x, \operatorname{gen}(i)) - 1`. If
+the row {lean}`r` is tied for the $`\operatorname{gen}(i)` and the tie ideal for {lean}`ρ₀`, then
+$`\sum_i r(i) (\operatorname{gen}(i) - 1)` is the sum of an element of the left ideal spanned by the
+$`w` whose trace families, read over {lean}`L`, lie in {lean}`𝒥`, and of $`c \rho_0` for some $`c`
+in the left ideal spanned by the $`\operatorname{gen}(i) - 1`: the row hypothesis of
+{name}`TauCeti.exists_ribet_element_of_tied_rows`. -/
 theorem exists_sum_mul_eq_add_mul_of_mem_tiedRows [Fintype ι]
     (h𝒥 : IsTraceIdeal 𝒥 (fun x g ↦ (u x g).map (algebraMap O L)) p τ φ κ ε)
     (hU : ∀ x g, U x (single g 1) = (u x g).map (algebraMap O (MvPolynomial J O))) {gen : ι → G}
@@ -433,18 +460,23 @@ theorem exists_sum_mul_eq_add_mul_of_mem_tiedRows [Fintype ι]
   refine ⟨a + (m - m') * ρ₀, add_mem ha hker, m', hm', ?_⟩
   rw [← hsum, LinearMap.mulRight_apply, sub_mul, add_assoc, sub_add_cancel]
 
-/-- **Ribet's element for the tied rows of the block and of the characters.** Let `u x g`
-(`x ∈ Y`, `g ∈ G`) be matrices over `O` with coordinates `z g` in the `u x (gen i) - 1`, extended to
-`U x : R_J[G] → M_σ(R_J)`, `R_J = O[X_j]`, and let `𝒥` be a trace ideal for the `u x g` read over
-`L`, for `p`, the `τ k`, `φ k`, the indices `κ k` and the `ε j`. Suppose that on a finite `𝓧 ⊆ Y`
-every `U x` is, after reindexing along `e`, the block sum of `ψ x` and of characters `η t`, with
-`η t₀` trivial, and that `γ x` acts on `ψ x` by a scalar `y x ∈ O` with `y x - 1` a unit and
-trivially on every character. Let `q₀ ∈ R_J[G]` act as `μ₀` on `η t₀` and as `0` on the other
-characters, and let `B₀` and the `M m` (`m ∈ I`) be square matrices whose rows are tied
-(`TauCeti.MonoidAlgebra.tiedRows`) for the `gen i` and the tie ideal of the tied normalizer of
-`(γ', a', c₁)`, and `c m ∈ R_J` weights. Then some `f ∈ S` multiplies every family
-`x ↦ det (∑_g θ_g (u x g - 1))`, `θ : G →₀ O`, read over `L`, into `𝒥`, and at every `x ∈ 𝓧`
-takes the value `∑ m, c m * (μ₀ * det (ψ x B₀) * ∏ t, det (η t (M m)))`, read over `L`. -/
+/-- *Ribet's element for the tied rows of the block and of the characters.* Let $`u(x, g)`
+($`x \in Y`, $`g \in G`) be matrices over {lean}`O` with coordinates $`z(g)` in the
+$`u(x, \operatorname{gen}(i)) - 1`, extended to $`U x : R_J[G] \to M_{\sigma}(R_J)`,
+$`R_J = O[X_j]`, and let {lean}`𝒥` be a trace ideal for the $`u(x, g)` read over {lean}`L`, for
+{lean}`p`, the $`\tau k`, $`\varphi k`, the indices $`\kappa k` and the $`\varepsilon j`. Suppose
+that on a finite $`\mathcal{X} \subseteq Y` every $`U(x)` is, after reindexing along {lean}`e`, the
+block sum of $`\psi x` and of characters $`\eta t`, with {lean}`η t₀` trivial, and that $`\gamma x`
+acts on $`\psi x` by a scalar $`y x \in O` with $`y(x) - 1` a unit and trivially on every character.
+Let $`q_0 \in R_J[G]` act as {lean}`μ₀` on {lean}`η t₀` and as $`0` on the other characters, and let
+{lean}`B₀` and the $`M(m)` ($`m \in I`) be square matrices whose rows are tied
+({name}`TauCeti.MonoidAlgebra.tiedRows`) for the $`\operatorname{gen}(i)` and the tie ideal of the
+tied normalizer of $`(\gamma', a', c_1)`, and $`c m \in R_J` weights. Then some $`f \in S`
+multiplies every family $`x \mapsto \det(\sum_g \theta_g (u(x, g) - 1))`, $`\theta` a finitely
+supported function from $`G` to $`O`, read over {lean}`L`, into {lean}`𝒥`, and at every
+$`x \in \mathcal{X}` takes the value
+$`\sum_m c(m) \cdot (\mu_0 \cdot \det(\psi(x, B_0)) \cdot \prod_t \det(\eta(t, M(m))))`, read over
+{lean}`L`. -/
 theorem exists_ribet_element_sum_of_isTraceIdeal {r T I : Type*} [Fintype r] [DecidableEq r]
     [Fintype T] [DecidableEq T] [Fintype I] [Fintype ι] [DecidableEq ι] {e : r ⊕ T ≃ σ}
     (h𝒥 : IsTraceIdeal 𝒥 (fun x g ↦ (u x g).map (algebraMap O L)) p τ φ κ ε)

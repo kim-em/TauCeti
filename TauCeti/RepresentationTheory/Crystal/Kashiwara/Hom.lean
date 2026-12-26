@@ -8,61 +8,70 @@ module
 public import Mathlib.Data.Option.NAry
 public import Mathlib.Logic.Equiv.Option
 public import TauCeti.RepresentationTheory.Crystal.Kashiwara.Tensor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of Kashiwara crystals
 
-For crystals `B₁`, `B₂` over a Cartan datum `D` (`TauCeti.KashiwaraCrystal`), a *morphism*
-`ψ : B₁ → B₂` in Kashiwara's sense is a map `B₁ ⊔ {0} → B₂ ⊔ {0}` sending `0` to `0` (here a map
-`B₁ → Option B₂`, extended to `none` by `Option.bind`) such that
+For crystals $`B_1`, $`B_2` over a Cartan datum $`D` ({name}`TauCeti.KashiwaraCrystal`), a
+_morphism_ $`\psi : B_1 \to B_2` in Kashiwara's sense is a map
+$`B_1 \sqcup \{0\} \to B_2 \sqcup \{0\}` sending $`0` to $`0` (here a map
+{forward_lean}`B₁ → Option B₂`, extended to {name}`none` by {name}`Option.bind`) such that
 
-* if `ψ b ≠ 0` then `wt (ψ b) = wt b`, `εᵢ (ψ b) = εᵢ b` and `φᵢ (ψ b) = φᵢ b`;
-* if `fᵢ b = b'` and neither `ψ b` nor `ψ b'` is `0`, then `fᵢ (ψ b) = ψ b'` and
-  `eᵢ (ψ b') = ψ b`.
+* if $`\psi b \ne 0` then $`\operatorname{wt}(\psi b) = \operatorname{wt} b`,
+  $`\varepsilon_i(\psi b) = \varepsilon_i b` and $`\varphi_i(\psi b) = \varphi_i b`;
+* if $`f_i b = b'` and neither $`\psi b` nor $`\psi b'` is $`0`, then $`f_i(\psi b) = \psi b'` and
+  $`e_i(\psi b') = \psi b`.
 
-A morphism is *strict* if it commutes with all `eᵢ` and `fᵢ` on `B₁ ⊔ {0}`, and an *embedding* if
-the induced map `B₁ ⊔ {0} → B₂ ⊔ {0}` is injective. A *strict isomorphism* is a bijection
-`B₁ ≃ B₂` preserving weights and the string functions `εᵢ` and commuting with the raising
-operators; it then preserves `φᵢ` and commutes with the lowering operators as well, and a strict
-morphism whose induced map on `B ⊔ {0}` is bijective is one
-(`TauCeti.KashiwaraCrystal.StrictIso.ofBijective`).
+A morphism is _strict_ if it commutes with all $`e_i` and $`f_i` on $`B_1 \sqcup \{0\}`, and an
+_embedding_ if the induced map $`B_1 \sqcup \{0\} \to B_2 \sqcup \{0\}` is injective. A _strict
+isomorphism_ is a bijection $`B_1 \simeq B_2` preserving weights and the string functions
+$`\varepsilon_i` and commuting with the raising operators; it then preserves $`\varphi_i` and
+commutes with the lowering operators as well, and a strict morphism whose induced map on
+$`B \sqcup \{0\}` is bijective is one ({forward}`TauCeti.KashiwaraCrystal.StrictIso.ofBijective`).
 
-Morphisms may send elements, even whole components, to `0`, as the projection `B(∞) → B(λ) ⊔ {0}`
-of the theory of crystal bases does. The tensor product is functorial: the tensor product of two
-morphisms is a morphism, which is strict, or an embedding, when both factors are. The tensor
-product is associative up to a strict isomorphism, and the crystals `T_λ` satisfy
-`T_λ ⊗ T_μ ≅ T_(λ+μ)` with `T₀` a unit on both sides.
+Morphisms may send elements, even whole components, to $`0`, as the projection
+$`B(\infty) \to B(\lambda) \sqcup \{0\}` of the theory of crystal bases does. The tensor product is
+functorial: the tensor product of two morphisms is a morphism, which is strict, or an embedding,
+when both factors are. The tensor product is associative up to a strict isomorphism, and the
+crystals $`T_\lambda` satisfy $`T_\lambda \otimes T_\mu \cong T_{\lambda+\mu}` with $`T_0` a unit on
+both sides.
 
 ## Main definitions
 
-* `TauCeti.KashiwaraCrystal.Hom`: morphisms of crystals, with identities and composition.
-* `TauCeti.KashiwaraCrystal.Hom.IsStrict`: strict morphisms.
-* `TauCeti.KashiwaraCrystal.Hom.IsEmbedding`: embeddings.
-* `TauCeti.KashiwaraCrystal.StrictIso`: strict isomorphisms, with inverses and composition.
-* `TauCeti.KashiwaraCrystal.transportIso`: the strict isomorphism from a crystal to its transport.
-* `TauCeti.KashiwaraCrystal.Hom.tensor`: the tensor product of two morphisms.
-* `TauCeti.KashiwaraCrystal.StrictIso.tensorCongr`,
-  `TauCeti.KashiwaraCrystal.StrictIso.tensorAssoc`,
-  `TauCeti.KashiwaraCrystal.StrictIso.tensorOfWeightZero`,
-  `TauCeti.KashiwaraCrystal.StrictIso.ofWeightZeroTensor`,
-  `TauCeti.KashiwaraCrystal.StrictIso.ofWeightTensorOfWeight`: the tensor product of strict
-  isomorphisms, the associator, the unitors of `T₀` and `T_λ ⊗ T_μ ≅ T_(λ+μ)`.
+* {forward}`TauCeti.KashiwaraCrystal.Hom`: morphisms of crystals, with identities and composition.
+* {forward}`TauCeti.KashiwaraCrystal.Hom.IsStrict`: strict morphisms.
+* {forward}`TauCeti.KashiwaraCrystal.Hom.IsEmbedding`: embeddings.
+* {forward}`TauCeti.KashiwaraCrystal.StrictIso`: strict isomorphisms, with inverses and composition.
+* {forward}`TauCeti.KashiwaraCrystal.transportIso`: the strict isomorphism from a crystal to its
+  transport.
+* {forward}`TauCeti.KashiwaraCrystal.Hom.tensor`: the tensor product of two morphisms.
+* {forward}`TauCeti.KashiwaraCrystal.StrictIso.tensorCongr`,
+  {forward}`TauCeti.KashiwaraCrystal.StrictIso.tensorAssoc`,
+  {forward}`TauCeti.KashiwaraCrystal.StrictIso.tensorOfWeightZero`,
+  {forward}`TauCeti.KashiwaraCrystal.StrictIso.ofWeightZeroTensor`,
+  {forward}`TauCeti.KashiwaraCrystal.StrictIso.ofWeightTensorOfWeight`: the tensor product of strict
+  isomorphisms, the associator, the unitors of $`T_0` and
+  $`T_\lambda \otimes T_\mu \cong T_{\lambda+\mu}`.
 
 ## Main results
 
-* `TauCeti.KashiwaraCrystal.Hom.isEmbedding_iff`: a morphism is an embedding exactly when it sends
-  no element to `0` and is injective.
-* `TauCeti.KashiwaraCrystal.StrictIso.eq_transport`: the target of a strict isomorphism is the
-  transport of its source.
-* `TauCeti.KashiwaraCrystal.StrictIso.ofBijective`: a strict morphism inducing a bijection
-  `B₁ ⊔ {0} → B₂ ⊔ {0}` is a strict isomorphism.
-* `TauCeti.KashiwaraCrystal.Hom.IsStrict.tensor`, `TauCeti.KashiwaraCrystal.Hom.IsEmbedding.tensor`,
-  `TauCeti.KashiwaraCrystal.Hom.tensor_id`, `TauCeti.KashiwaraCrystal.Hom.tensor_comp`:
-  functoriality of the tensor product.
+* {forward}`TauCeti.KashiwaraCrystal.Hom.isEmbedding_iff`: a morphism is an embedding exactly when
+  it sends no element to $`0` and is injective.
+* {forward}`TauCeti.KashiwaraCrystal.StrictIso.eq_transport`: the target of a strict isomorphism is
+  the transport of its source.
+* {forward}`TauCeti.KashiwaraCrystal.StrictIso.ofBijective`: a strict morphism inducing a bijection
+  $`B_1 \sqcup \{0\} \to B_2 \sqcup \{0\}` is a strict isomorphism.
+* {forward}`TauCeti.KashiwaraCrystal.Hom.IsStrict.tensor`,
+  {forward}`TauCeti.KashiwaraCrystal.Hom.IsEmbedding.tensor`,
+  {forward}`TauCeti.KashiwaraCrystal.Hom.tensor_id`,
+  {forward}`TauCeti.KashiwaraCrystal.Hom.tensor_comp`: functoriality of the tensor product.
 
 ## References
 
-* M. Kashiwara, *On crystal bases*, CMS Conf. Proc. 16 (1995), §7.2, (7.6)–(7.9), §7.3 and
+* M. Kashiwara, _On crystal bases_, CMS Conf. Proc. 16 (1995), §7.2, (7.6)–(7.9), §7.3 and
   Example 7.3.
 -/
 
@@ -75,20 +84,20 @@ namespace KashiwaraCrystal
 variable {ι X Y : Type*} [AddCommGroup X] [AddCommGroup Y] {D : CartanDatum ι X Y}
   {B₁ B₂ B₃ B₄ : Type*}
 
-/-- A **morphism** of crystals `B₁ → B₂` in Kashiwara's sense: a map `B₁ → B₂ ⊔ {0}` (with `none`
-standing for `0`) that preserves the weight and the string functions `εᵢ` of every element it
-does not send to `0`, and carries `fᵢ b = b'` to `fᵢ (ψ b) = ψ b'` whenever neither `ψ b` nor
-`ψ b'` is `0`. It then also preserves `φᵢ` (`TauCeti.KashiwaraCrystal.Hom.φ_of_apply_eq_some`)
-and carries `eᵢ b = b'` to `eᵢ (ψ b) = ψ b'`
-(`TauCeti.KashiwaraCrystal.Hom.e_of_apply_eq_some`). -/
+/-- A *morphism* of crystals $`B_1 \to B_2` in Kashiwara's sense: a map $`B_1 \to B_2 \sqcup \{0\}`
+(with {name}`none` standing for $`0`) that preserves the weight and the string functions
+$`\varepsilon_i` of every element it does not send to $`0`, and carries $`f_i b = b'` to
+$`f_i(\psi b) = \psi b'` whenever neither $`\psi b` nor $`\psi b'` is $`0`. It then also preserves
+$`\varphi_i` ({forward}`TauCeti.KashiwaraCrystal.Hom.φ_of_apply_eq_some`) and carries $`e_i b = b'`
+to $`e_i(\psi b) = \psi b'` ({forward}`TauCeti.KashiwaraCrystal.Hom.e_of_apply_eq_some`). -/
 structure Hom (c₁ : KashiwaraCrystal D B₁) (c₂ : KashiwaraCrystal D B₂) where
-  /-- The underlying map, with `none` standing for `0`. -/
+  /-- The underlying map, with {name}`none` standing for $`0`. -/
   toFun : B₁ → Option B₂
-  /-- A morphism preserves the weight of every element it does not send to `0`. -/
+  /-- A morphism preserves the weight of every element it does not send to $`0`. -/
   wt_of_toFun_eq_some {x : B₁} {y : B₂} : toFun x = some y → c₂.wt y = c₁.wt x
-  /-- A morphism preserves `εᵢ` of every element it does not send to `0`. -/
+  /-- A morphism preserves $`\varepsilon_i` of every element it does not send to $`0`. -/
   ε_of_toFun_eq_some {i : ι} {x : B₁} {y : B₂} : toFun x = some y → c₂.ε i y = c₁.ε i x
-  /-- A morphism commutes with `fᵢ` where neither side is sent to `0`. -/
+  /-- A morphism commutes with $`f_i` where neither side is sent to $`0`. -/
   f_of_toFun_eq_some {i : ι} {x x' : B₁} {y y' : B₂} :
     c₁.f i x = some x' → toFun x = some y → toFun x' = some y' → c₂.f i y = some y'
 
@@ -121,7 +130,7 @@ theorem wt_of_apply_eq_some (h : ψ x = some y) : c₂.wt y = c₁.wt x :=
 theorem ε_of_apply_eq_some (h : ψ x = some y) : c₂.ε i y = c₁.ε i x :=
   ψ.ε_of_toFun_eq_some h
 
-/-- A morphism preserves `φᵢ` of every element it does not send to `0`. -/
+/-- A morphism preserves $`\varphi_i` of every element it does not send to $`0`. -/
 theorem φ_of_apply_eq_some (h : ψ x = some y) : c₂.φ i y = c₁.φ i x := by
   rw [c₂.φ_eq_ε_add, c₁.φ_eq_ε_add, ψ.wt_of_apply_eq_some h, ψ.ε_of_apply_eq_some h]
 
@@ -129,7 +138,7 @@ theorem f_of_apply_eq_some (hf : c₁.f i x = some x') (h : ψ x = some y) (h' :
     c₂.f i y = some y' :=
   ψ.f_of_toFun_eq_some hf h h'
 
-/-- A morphism commutes with `eᵢ` where neither side is sent to `0`. -/
+/-- A morphism commutes with $`e_i` where neither side is sent to $`0`. -/
 theorem e_of_apply_eq_some (he : c₁.e i x = some x') (h : ψ x = some y) (h' : ψ x' = some y') :
     c₂.e i y = some y' :=
   c₂.f_eq_some_iff.1 (ψ.f_of_apply_eq_some (c₁.f_eq_some_iff.2 he) h' h)
@@ -149,7 +158,7 @@ def id : Hom c₁ c₁ where
 @[simp]
 theorem id_apply (x : B₁) : Hom.id c₁ x = some x := (rfl)
 
-/-- The composition of morphisms: `χ ∘ ψ` sends `b` to `0` when `ψ b = 0`. -/
+/-- The composition of morphisms: $`\chi \circ \psi` sends $`b` to $`0` when $`\psi b = 0`. -/
 def comp (χ : Hom c₂ c₃) (ψ : Hom c₁ c₂) : Hom c₁ c₃ where
   toFun x := (ψ x).bind χ
   wt_of_toFun_eq_some h := by
@@ -180,8 +189,9 @@ theorem comp_assoc (θ : Hom c₃ c₄) (χ : Hom c₂ c₃) (ψ : Hom c₁ c₂
 
 /-! ### Strict morphisms -/
 
-/-- A morphism is **strict** if it commutes with every `eᵢ` and every `fᵢ` on `B₁ ⊔ {0}`:
-`ψ (eᵢ b) = eᵢ (ψ b)` and `ψ (fᵢ b) = fᵢ (ψ b)`, with `ψ 0 = 0` and `eᵢ 0 = fᵢ 0 = 0`. -/
+/-- A morphism is *strict* if it commutes with every $`e_i` and every $`f_i` on $`B_1 \sqcup \{0\}`:
+$`\psi(e_i b) = e_i(\psi b)` and $`\psi(f_i b) = f_i(\psi b)`, with $`\psi 0 = 0` and
+$`e_i 0 = f_i 0 = 0`. -/
 structure IsStrict (ψ : Hom c₁ c₂) : Prop where
   /-- A strict morphism commutes with the raising operators. -/
   map_e (i : ι) (x : B₁) : (c₁.e i x).bind ψ = (ψ x).bind (c₂.e i)
@@ -203,16 +213,17 @@ theorem IsStrict.comp {χ : Hom c₂ c₃} {ψ : Hom c₁ c₂} (hχ : χ.IsStri
 
 /-! ### Embeddings -/
 
-/-- A morphism is an **embedding** if the induced map `B₁ ⊔ {0} → B₂ ⊔ {0}` is injective. -/
+/-- A morphism is an *embedding* if the induced map $`B_1 \sqcup \{0\} \to B_2 \sqcup \{0\}` is
+injective. -/
 def IsEmbedding (ψ : Hom c₁ c₂) : Prop :=
   Function.Injective fun o : Option B₁ => o.bind ψ
 
-/-- Unfolds `TauCeti.KashiwaraCrystal.Hom.IsEmbedding`. -/
+/-- Unfolds {name}`TauCeti.KashiwaraCrystal.Hom.IsEmbedding`. -/
 theorem isEmbedding_def {ψ : Hom c₁ c₂} :
     ψ.IsEmbedding ↔ Function.Injective fun o : Option B₁ => o.bind ψ :=
   Iff.rfl
 
-/-- A morphism is an embedding exactly when it sends no element to `0` and is injective. -/
+/-- A morphism is an embedding exactly when it sends no element to $`0` and is injective. -/
 theorem isEmbedding_iff {ψ : Hom c₁ c₂} :
     ψ.IsEmbedding ↔ (∀ x, ψ x ≠ none) ∧ Function.Injective ψ := by
   refine ⟨fun h => ⟨fun x hx => ?_, fun x y hxy => Option.some_injective _ (h hxy)⟩, ?_⟩
@@ -238,21 +249,22 @@ end Hom
 
 /-! ### Strict isomorphisms -/
 
-/-- A **strict isomorphism** of crystals: a bijection of the underlying types preserving weights
-and the string functions `εᵢ` and commuting with the raising operators. It then also preserves
-`φᵢ` and commutes with the lowering operators (`TauCeti.KashiwaraCrystal.StrictIso.φ_apply`,
-`TauCeti.KashiwaraCrystal.StrictIso.f_apply`), and its inverse is again a strict isomorphism
-(`TauCeti.KashiwaraCrystal.StrictIso.symm`). -/
+/-- A *strict isomorphism* of crystals: a bijection of the underlying types preserving weights and
+the string functions $`\varepsilon_i` and commuting with the raising operators. It then also
+preserves $`\varphi_i` and commutes with the lowering operators
+({forward}`TauCeti.KashiwaraCrystal.StrictIso.φ_apply`,
+{forward}`TauCeti.KashiwaraCrystal.StrictIso.f_apply`), and its inverse is again a strict
+isomorphism ({forward}`TauCeti.KashiwaraCrystal.StrictIso.symm`). -/
 structure StrictIso (c₁ : KashiwaraCrystal D B₁) (c₂ : KashiwaraCrystal D B₂) extends B₁ ≃ B₂ where
   /-- A strict isomorphism preserves weights. -/
   wt_toFun (x : B₁) : c₂.wt (toFun x) = c₁.wt x
-  /-- A strict isomorphism preserves the string functions `εᵢ`. -/
+  /-- A strict isomorphism preserves the string functions $`\varepsilon_i`. -/
   ε_toFun (i : ι) (x : B₁) : c₂.ε i (toFun x) = c₁.ε i x
   /-- A strict isomorphism commutes with the raising operators. -/
   e_toFun (i : ι) (x : B₁) : c₂.e i (toFun x) = (c₁.e i x).map toFun
 
-/-- The **transport** of a crystal along a bijection `σ` is strictly isomorphic to it, through
-`σ`. -/
+/-- The *transport* of a crystal along a bijection {lean}`σ` is strictly isomorphic to it, through
+{lean}`σ`. -/
 def transportIso (c : KashiwaraCrystal D B₁) (σ : B₁ ≃ B₂) : StrictIso c (c.transport σ) where
   toEquiv := σ
   wt_toFun x := by simp
@@ -329,7 +341,7 @@ theorem symm_apply_apply : ψ.symm (ψ x) = x := ψ.toEquiv.symm_apply_apply x
 @[simp]
 theorem apply_symm_apply (y : B₂) : ψ (ψ.symm y) = y := ψ.toEquiv.apply_symm_apply y
 
-/-- **The target of a strict isomorphism is the transport of its source** along the underlying
+/-- *The target of a strict isomorphism is the transport of its source* along the underlying
 bijection. -/
 theorem eq_transport : c₂ = c₁.transport ψ.toEquiv := by
   refine KashiwaraCrystal.ext (funext fun y => ?_) (funext₂ fun i y => ?_)
@@ -337,7 +349,7 @@ theorem eq_transport : c₂ = c₁.transport ψ.toEquiv := by
   · obtain ⟨x, rfl⟩ := ψ.toEquiv.surjective y
     simp
 
-/-- A strict isomorphism preserves the string functions `φᵢ`. -/
+/-- A strict isomorphism preserves the string functions $`\varphi_i`. -/
 @[simp]
 theorem φ_apply : c₂.φ i (ψ x) = c₁.φ i x := by
   rw [c₂.φ_eq_ε_add, c₁.φ_eq_ε_add, wt_apply, ε_apply]
@@ -384,8 +396,8 @@ def ofEq {c c' : KashiwaraCrystal D B₁} (h : c = c') : StrictIso c c' where
 @[simp]
 theorem ofEq_apply {c c' : KashiwaraCrystal D B₁} (h : c = c') : StrictIso.ofEq h x = x := (rfl)
 
-/-- The morphism (in the sense of `TauCeti.KashiwaraCrystal.Hom`) underlying a strict
-isomorphism; it sends no element to `0`. -/
+/-- The morphism (in the sense of {name}`TauCeti.KashiwaraCrystal.Hom`) underlying a strict
+isomorphism; it sends no element to $`0`. -/
 def toHom : Hom c₁ c₂ where
   toFun x := some (ψ x)
   wt_of_toFun_eq_some h := by rw [← Option.some_injective _ h, wt_apply]
@@ -409,14 +421,15 @@ theorem isStrict_toHom : ψ.toHom.IsStrict where
 theorem isEmbedding_toHom : ψ.toHom.IsEmbedding :=
   Hom.isEmbedding_iff.2 ⟨fun x => by simp, fun x y h => ψ.injective (by simpa using h)⟩
 
-/-- If a morphism induces a bijection `B₁ ⊔ {0} → B₂ ⊔ {0}`, the bijection `B₁ ≃ B₂` obtained by
-removing `0` agrees with it. -/
+/-- If a morphism induces a bijection $`B_1 \sqcup \{0\} \to B_2 \sqcup \{0\}`, the bijection
+$`B_1 \simeq B_2` obtained by removing $`0` agrees with it. -/
 private theorem some_removeNone_ofBijective_apply (ψ : Hom c₁ c₂)
     (h : Function.Bijective fun o : Option B₁ => o.bind ψ) (x : B₁) :
     some ((Equiv.ofBijective _ h).removeNone x) = ψ x :=
   Equiv.removeNone_some _ (Option.ne_none_iff_exists'.1 ((Hom.isEmbedding_iff.1 h.1).1 x))
 
-/-- **A strict morphism inducing a bijection `B₁ ⊔ {0} → B₂ ⊔ {0}` is a strict isomorphism.** -/
+/-- *A strict morphism inducing a bijection $`B_1 \sqcup \{0\} \to B_2 \sqcup \{0\}` is a strict
+isomorphism.* -/
 noncomputable def ofBijective (ψ : Hom c₁ c₂) (hψ : ψ.IsStrict)
     (h : Function.Bijective fun o : Option B₁ => o.bind ψ) : StrictIso c₁ c₂ where
   toEquiv := (Equiv.ofBijective _ h).removeNone
@@ -452,21 +465,21 @@ section Condition
 
 variable (ψ₁ : Hom c₁ d₁) (ψ₂ : Hom c₂ d₂) {i : ι} {x₁ : B₁} {x₂ : B₂} {y₁ : B₃} {y₂ : B₄}
 
-/-- Morphisms preserve the condition `εᵢ b₂ ≤ φᵢ b₁` selecting the factor on which `eᵢ` acts in a
-tensor product, wherever neither factor is sent to `0`. -/
+/-- Morphisms preserve the condition $`\varepsilon_i b_2 \le \varphi_i b_1` selecting the factor on
+which $`e_i` acts in a tensor product, wherever neither factor is sent to $`0`. -/
 theorem ε_le_φ_iff_of_apply_eq_some (hy₁ : ψ₁ x₁ = some y₁) (hy₂ : ψ₂ x₂ = some y₂) :
     d₂.ε i y₂ ≤ d₁.φ i y₁ ↔ c₂.ε i x₂ ≤ c₁.φ i x₁ := by
   rw [ψ₁.φ_of_apply_eq_some hy₁, ψ₂.ε_of_apply_eq_some hy₂]
 
-/-- Morphisms preserve the condition `εᵢ b₂ < φᵢ b₁` selecting the factor on which `fᵢ` acts in a
-tensor product, wherever neither factor is sent to `0`. -/
+/-- Morphisms preserve the condition $`\varepsilon_i b_2 < \varphi_i b_1` selecting the factor on
+which $`f_i` acts in a tensor product, wherever neither factor is sent to $`0`. -/
 theorem ε_lt_φ_iff_of_apply_eq_some (hy₁ : ψ₁ x₁ = some y₁) (hy₂ : ψ₂ x₂ = some y₂) :
     d₂.ε i y₂ < d₁.φ i y₁ ↔ c₂.ε i x₂ < c₁.φ i x₁ := by
   rw [ψ₁.φ_of_apply_eq_some hy₁, ψ₂.ε_of_apply_eq_some hy₂]
 
 end Condition
 
-/-- The tensor product of two morphisms commutes with `fᵢ` where neither side is sent to `0`. -/
+/-- The tensor product of two morphisms commutes with $`f_i` where neither side is sent to $`0`. -/
 private lemma tensor_f_of_map₂_eq_some (ψ₁ : Hom c₁ d₁) (ψ₂ : Hom c₂ d₂) {i : ι}
     {x x' : B₁ × B₂} {y y' : B₃ × B₄} (hf : (c₁.tensor c₂).f i x = some x')
     (h : Option.map₂ Prod.mk (ψ₁ x.1) (ψ₂ x.2) = some y)
@@ -488,8 +501,9 @@ private lemma tensor_f_of_map₂_eq_some (ψ₁ : Hom c₁ d₁) (ψ₂ : Hom c�
     rw [tensor_f_of_le (not_lt.1 (mt hcond.1 hx)), ψ₂.f_of_apply_eq_some hz h₂ h₂',
       Option.map_some]
 
-/-- The **tensor product** `ψ₁ ⊗ ψ₂` of two morphisms: it sends `b₁ ⊗ b₂` to `ψ₁ b₁ ⊗ ψ₂ b₂`,
-which is `0` as soon as one of `ψ₁ b₁`, `ψ₂ b₂` is. -/
+/-- The *tensor product* $`\psi_1 \otimes \psi_2` of two morphisms: it sends $`b_1 \otimes b_2` to
+$`\psi_1 b_1 \otimes \psi_2 b_2`, which is $`0` as soon as one of $`\psi_1 b_1`, $`\psi_2 b_2` is.
+-/
 def tensor (ψ₁ : Hom c₁ d₁) (ψ₂ : Hom c₂ d₂) : Hom (c₁.tensor c₂) (d₁.tensor d₂) where
   toFun x := Option.map₂ Prod.mk (ψ₁ x.1) (ψ₂ x.2)
   wt_of_toFun_eq_some {x y} h := by
@@ -537,8 +551,8 @@ private lemma tensor_bind_map_right (x₁ : B₁) (o : Option B₂) :
     (o.map (x₁, ·)).bind (ψ₁.tensor ψ₂) = Option.map₂ Prod.mk (ψ₁ x₁) (o.bind ψ₂) := by
   cases o <;> simp [tensor_apply]
 
-/-- An operator on `B₃ × B₄` acting on the left factor at every `(ψ₁ x₁, ψ₂ x₂)` with both
-entries nonzero commutes with the tensor product of morphisms at `(x₁, x₂)`. -/
+/-- An operator on $`B_3 \times B_4` acting on the left factor at every {lean}`(ψ₁ x₁, ψ₂ x₂)` with
+both entries nonzero commutes with the tensor product of morphisms at $`(x_1, x_2)`. -/
 private lemma map₂_bind_left {g : B₃ → Option B₃} {G : B₃ × B₄ → Option (B₃ × B₄)} {x₁ : B₁}
     {x₂ : B₂}
     (hG : ∀ {y₁ y₂}, ψ₁ x₁ = some y₁ → ψ₂ x₂ = some y₂ → G (y₁, y₂) = (g y₁).map (·, y₂)) :
@@ -550,8 +564,8 @@ private lemma map₂_bind_left {g : B₃ → Option B₃} {G : B₃ × B₄ → 
   · simp
   simp [hG h₁ h₂]
 
-/-- An operator on `B₃ × B₄` acting on the right factor at every `(ψ₁ x₁, ψ₂ x₂)` with both
-entries nonzero commutes with the tensor product of morphisms at `(x₁, x₂)`. -/
+/-- An operator on $`B_3 \times B_4` acting on the right factor at every {lean}`(ψ₁ x₁, ψ₂ x₂)` with
+both entries nonzero commutes with the tensor product of morphisms at $`(x_1, x_2)`. -/
 private lemma map₂_bind_right {g : B₄ → Option B₄} {G : B₃ × B₄ → Option (B₃ × B₄)} {x₁ : B₁}
     {x₂ : B₂}
     (hG : ∀ {y₁ y₂}, ψ₁ x₁ = some y₁ → ψ₂ x₂ = some y₂ → G (y₁, y₂) = (g y₂).map (y₁, ·)) :
@@ -563,7 +577,7 @@ private lemma map₂_bind_right {g : B₄ → Option B₄} {G : B₃ × B₄ →
   · simp
   simp [hG h₁ h₂]
 
-/-- **The tensor product of strict morphisms is strict.** -/
+/-- *The tensor product of strict morphisms is strict.* -/
 theorem IsStrict.tensor (h₁ : ψ₁.IsStrict) (h₂ : ψ₂.IsStrict) : (ψ₁.tensor ψ₂).IsStrict where
   map_e i x := by
     obtain ⟨x₁, x₂⟩ := x
@@ -584,7 +598,7 @@ theorem IsStrict.tensor (h₁ : ψ₁.IsStrict) (h₂ : ψ₂.IsStrict) : (ψ₁
       exact map₂_bind_right fun hy₁ hy₂ =>
         tensor_f_of_le (not_lt.1 (mt (ε_lt_φ_iff_of_apply_eq_some ψ₁ ψ₂ hy₁ hy₂).1 hx))
 
-/-- **The tensor product of embeddings is an embedding.** -/
+/-- *The tensor product of embeddings is an embedding.* -/
 theorem IsEmbedding.tensor (h₁ : ψ₁.IsEmbedding) (h₂ : ψ₂.IsEmbedding) :
     (ψ₁.tensor ψ₂).IsEmbedding := by
   rw [isEmbedding_iff] at h₁ h₂ ⊢
@@ -604,7 +618,7 @@ namespace StrictIso
 variable {c₁ : KashiwaraCrystal D B₁} {c₂ : KashiwaraCrystal D B₂} {d₁ : KashiwaraCrystal D B₃}
   {d₂ : KashiwaraCrystal D B₄}
 
-/-- The **tensor product of two strict isomorphisms** is a strict isomorphism. -/
+/-- The *tensor product of two strict isomorphisms* is a strict isomorphism. -/
 def tensorCongr (ψ₁ : StrictIso c₁ d₁) (ψ₂ : StrictIso c₂ d₂) :
     StrictIso (c₁.tensor c₂) (d₁.tensor d₂) where
   toEquiv := ψ₁.toEquiv.prodCongr ψ₂.toEquiv
@@ -626,7 +640,8 @@ theorem toHom_tensorCongr (ψ₁ : StrictIso c₁ d₁) (ψ₂ : StrictIso c₂ 
 
 variable (c₁ c₂) (c₃ : KashiwaraCrystal D B₃)
 
-/-- The **associator** `(B₁ ⊗ B₂) ⊗ B₃ ≅ B₁ ⊗ (B₂ ⊗ B₃)`, `(b₁ ⊗ b₂) ⊗ b₃ ↦ b₁ ⊗ (b₂ ⊗ b₃)`. -/
+/-- The *associator* $`(B_1 \otimes B_2) \otimes B_3 \cong B_1 \otimes (B_2 \otimes B_3)`,
+$`(b_1 \otimes b_2) \otimes b_3 \mapsto b_1 \otimes (b_2 \otimes b_3)`. -/
 def tensorAssoc : StrictIso ((c₁.tensor c₂).tensor c₃) (c₁.tensor (c₂.tensor c₃)) :=
   (ofEq (tensor_assoc c₁ c₂ c₃)).trans
     (transportIso (c₁.tensor (c₂.tensor c₃)) (Equiv.prodAssoc B₁ B₂ B₃).symm).symm
@@ -635,7 +650,7 @@ def tensorAssoc : StrictIso ((c₁.tensor c₂).tensor c₃) (c₁.tensor (c₂.
 theorem tensorAssoc_apply (x : (B₁ × B₂) × B₃) :
     tensorAssoc c₁ c₂ c₃ x = Equiv.prodAssoc B₁ B₂ B₃ x := (rfl)
 
-/-- The **right unitor** `B ⊗ T₀ ≅ B`, `b ⊗ t₀ ↦ b`. -/
+/-- The *right unitor* $`B \otimes T_0 \cong B`, $`b \otimes t_0 \mapsto b`. -/
 def tensorOfWeightZero : StrictIso (c₁.tensor (ofWeight D 0)) c₁ where
   toEquiv := Equiv.prodPUnit B₁
   wt_toFun x := by simp
@@ -647,7 +662,7 @@ def tensorOfWeightZero : StrictIso (c₁.tensor (ofWeight D 0)) c₁ where
 @[simp]
 theorem tensorOfWeightZero_apply (x : B₁ × Unit) : tensorOfWeightZero c₁ x = x.1 := (rfl)
 
-/-- The **left unitor** `T₀ ⊗ B ≅ B`, `t₀ ⊗ b ↦ b`. -/
+/-- The *left unitor* $`T_0 \otimes B \cong B`, $`t_0 \otimes b \mapsto b`. -/
 def ofWeightZeroTensor : StrictIso ((ofWeight D 0).tensor c₁) c₁ where
   toEquiv := Equiv.punitProd B₁
   wt_toFun x := by simp
@@ -665,7 +680,7 @@ def ofWeightZeroTensor : StrictIso ((ofWeight D 0).tensor c₁) c₁ where
 theorem ofWeightZeroTensor_apply (x : Unit × B₁) : ofWeightZeroTensor c₁ x = x.2 := (rfl)
 
 variable (D) in
-/-- **`T_λ ⊗ T_μ ≅ T_(λ+μ)`**. -/
+/-- *$`T_\lambda \otimes T_\mu \cong T_{\lambda+\mu}`*. -/
 def ofWeightTensorOfWeight (μ ν : X) :
     StrictIso ((ofWeight D μ).tensor (ofWeight D ν)) (ofWeight D (μ + ν)) where
   toEquiv := Equiv.prodPUnit Unit

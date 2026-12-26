@@ -9,33 +9,36 @@ public import Mathlib.RepresentationTheory.Irreducible
 public import TauCeti.RepresentationTheory.GroupAlgebra.PRegularClasses.SimpleModule
 import TauCeti.RepresentationTheory.AsModule
 import TauCeti.RepresentationTheory.OfModule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The irreducible representations of a finite group and the `p`-regular classes
+# The irreducible representations of a finite group and the $`p`-regular classes
 
-Let `k` be a field of characteristic `p` that splits the finite group `G`: every simple
-finite-dimensional representation of `G` over `k` has a one-dimensional endomorphism space, as
+Let $`k` be a field of characteristic $`p` that splits the finite group $`G`: every simple
+finite-dimensional representation of $`G` over $`k` has a one-dimensional endomorphism space, as
 over an algebraically closed field. A family of pairwise inequivalent irreducible representations
-of `G` over `k` which contains every irreducible representation up to equivalence has as many
-members as `G` has `p`-regular conjugacy classes (Webb, Theorem 9.3.6). This is the
-representation form of the count of simple `k[G]`-modules in
-`TauCeti.RepresentationTheory.GroupAlgebra.PRegularClasses.SimpleModule`.
+of $`G` over $`k` which contains every irreducible representation up to equivalence has as many
+members as $`G` has $`p`-regular conjugacy classes (Webb, Theorem 9.3.6). This is the
+representation form of the count of simple $`k[G]`-modules in
+{module}`TauCeti.RepresentationTheory.GroupAlgebra.PRegularClasses.SimpleModule`.
 
 ## Main results
 
-* `TauCeti.finite_and_card_le_card_pRegularConjClasses_of_isIrreducible_of_scalarSchur`: over a
-  splitting field, a family of pairwise inequivalent irreducible representations is finite, with
-  at most as many members as there are `p`-regular classes;
-  `TauCeti.finite_and_card_le_card_pRegularConjClasses_of_isIrreducible` is the algebraically
-  closed case.
-* `TauCeti.card_eq_card_pRegularConjClasses_of_isIrreducible_of_scalarSchur`: **the count** over
-  a splitting field; a complete such family has exactly as many members as there are `p`-regular
-  classes. `TauCeti.card_eq_card_pRegularConjClasses_of_isIrreducible` is the algebraically closed
-  case.
+* {forward}`TauCeti.finite_and_card_le_card_pRegularConjClasses_of_isIrreducible_of_scalarSchur`:
+  over a splitting field, a family of pairwise inequivalent irreducible representations is finite,
+  with at most as many members as there are $`p`-regular classes;
+  {forward}`TauCeti.finite_and_card_le_card_pRegularConjClasses_of_isIrreducible` is the
+  algebraically closed case.
+* {forward}`TauCeti.card_eq_card_pRegularConjClasses_of_isIrreducible_of_scalarSchur`: *the count*
+  over a splitting field; a complete such family has exactly as many members as there are
+  $`p`-regular classes. {forward}`TauCeti.card_eq_card_pRegularConjClasses_of_isIrreducible` is the
+  algebraically closed case.
 
 ## References
 
-* P. Webb, *A Course in Finite Group Representation Theory*, Cambridge Studies in Advanced
+* P. Webb, _A Course in Finite Group Representation Theory_, Cambridge Studies in Advanced
   Mathematics 161, Cambridge University Press, 2016, Theorem 9.3.6, p. 147.
 -/
 
@@ -51,11 +54,11 @@ variable {k : Type u} {G : Type v} [Field k] [Group G] [Finite G]
 
 variable (p : ℕ) [Fact p.Prime] [CharP k p]
 
-/-- **At most as many irreducible representations as `p`-regular classes over a splitting
-field.** If every simple finite-dimensional representation of the finite group `G` over the field
-`k` of characteristic `p` has a one-dimensional endomorphism space, a family of pairwise
-inequivalent irreducible representations of `G` is finite and has at most as many members as `G`
-has `p`-regular conjugacy classes. -/
+/-- *At most as many irreducible representations as {lean}`p`-regular classes over a splitting
+field.* If every simple finite-dimensional representation of the finite group {lean}`G` over the
+field {lean}`k` of characteristic {lean}`p` has a one-dimensional endomorphism space, a family of
+pairwise inequivalent irreducible representations of {lean}`G` is finite and has at most as many
+members as {lean}`G` has {lean}`p`-regular conjugacy classes. -/
 theorem finite_and_card_le_card_pRegularConjClasses_of_isIrreducible_of_scalarSchur
     (hk : ∀ V : FDRep k G, Simple V → Module.finrank k (V ⟶ V) = 1) {ι : Type*}
     {V : ι → Type*} [∀ i, AddCommGroup (V i)] [∀ i, Module k (V i)]
@@ -67,10 +70,10 @@ theorem finite_and_card_le_card_pRegularConjClasses_of_isIrreducible_of_scalarSc
   by_contra hij
   exact (h hij).false (Representation.equivOfAsModuleLinearEquiv e)
 
-/-- **At most as many irreducible representations as `p`-regular classes.** Over an
-algebraically closed field `k` of characteristic `p`, a family of pairwise inequivalent
-irreducible representations of a finite group `G` is finite and has at most as many members as
-`G` has `p`-regular conjugacy classes. -/
+/-- *At most as many irreducible representations as {lean}`p`-regular classes.* Over an
+algebraically closed field {lean}`k` of characteristic {lean}`p`, a family of pairwise inequivalent
+irreducible representations of a finite group {lean}`G` is finite and has at most as many members as
+{lean}`G` has {lean}`p`-regular conjugacy classes. -/
 theorem finite_and_card_le_card_pRegularConjClasses_of_isIrreducible [IsAlgClosed k] {ι : Type*}
     {V : ι → Type*} [∀ i, AddCommGroup (V i)] [∀ i, Module k (V i)]
     (ρ : ∀ i, Representation k G (V i)) [∀ i, (ρ i).IsIrreducible]
@@ -80,8 +83,8 @@ theorem finite_and_card_le_card_pRegularConjClasses_of_isIrreducible [IsAlgClose
     (fun V _ ↦ finrank_endomorphism_simple_eq_one k V) ρ h
 
 omit [Fact p.Prime] [CharP k p] in
-/-- If every irreducible representation on a type in the universe of `k[G]` is equivalent to one
-of the `ρ i`, then so is the representation of every simple `k[G]`-module in that universe. -/
+/-- If every irreducible representation on a type in the universe of $`k[G]` is equivalent to one
+of the $`\rho i`, then so is the representation of every simple $`k[G]`-module in that universe. -/
 private theorem exists_nonempty_linearEquiv_asModule {ι : Type*} {V : ι → Type*}
     [∀ i, AddCommGroup (V i)] [∀ i, Module k (V i)] (ρ : ∀ i, Representation k G (V i))
     (hcomp : ∀ (W : Type (max u v)) [AddCommGroup W] [Module k W] [FiniteDimensional k W]
@@ -97,12 +100,12 @@ private theorem exists_nonempty_linearEquiv_asModule {ι : Type*} {V : ι → Ty
   exact ⟨i, ⟨(Representation.ofModule'AsModuleEquiv M).symm.trans
     (Representation.asModuleLinearEquivOfEquiv φ)⟩⟩
 
-/-- **The count over a splitting field** (Webb, Theorem 9.3.6): if every simple
-finite-dimensional representation of the finite group `G` over the field `k` of characteristic `p`
+/-- *The count over a splitting field* (Webb, Theorem 9.3.6): if every simple finite-dimensional
+representation of the finite group {lean}`G` over the field {lean}`k` of characteristic {lean}`p`
 has a one-dimensional endomorphism space, a family of pairwise inequivalent irreducible
-representations of `G` which contains every irreducible representation up to equivalence has
-exactly as many members as `G` has `p`-regular conjugacy classes. Completeness is asked of
-representations on types in the universe of `k[G]`, where every irreducible representation has a
+representations of {lean}`G` which contains every irreducible representation up to equivalence has
+exactly as many members as {lean}`G` has {lean}`p`-regular conjugacy classes. Completeness is asked
+of representations on types in the universe of $`k[G]`, where every irreducible representation has a
 model. -/
 theorem card_eq_card_pRegularConjClasses_of_isIrreducible_of_scalarSchur
     (hk : ∀ V : FDRep k G, Simple V → Module.finrank k (V ⟶ V) = 1) {ι : Type*}
@@ -129,11 +132,12 @@ theorem card_eq_card_pRegularConjClasses_of_isIrreducible_of_scalarSchur
     exact hSinj j j' ⟨φ.trans ψ.symm⟩
   simpa using Nat.card_le_card_of_injective f hinj
 
-/-- **The count** (Webb, Theorem 9.3.6): over an algebraically closed field `k` of
-characteristic `p`, a family of pairwise inequivalent irreducible representations of a finite
-group `G` which contains every irreducible representation up to equivalence has exactly as many
-members as `G` has `p`-regular conjugacy classes. Completeness is asked of representations on
-types in the universe of `k[G]`, where every irreducible representation has a model. -/
+/-- *The count* (Webb, Theorem 9.3.6): over an algebraically closed field {lean}`k` of
+characteristic {lean}`p`, a family of pairwise inequivalent irreducible representations of a finite
+group {lean}`G` which contains every irreducible representation up to equivalence has exactly as
+many members as {lean}`G` has {lean}`p`-regular conjugacy classes. Completeness is asked of
+representations on types in the universe of $`k[G]`, where every irreducible representation has a
+model. -/
 theorem card_eq_card_pRegularConjClasses_of_isIrreducible [IsAlgClosed k] {ι : Type*}
     {V : ι → Type*} [∀ i, AddCommGroup (V i)] [∀ i, Module k (V i)]
     (ρ : ∀ i, Representation k G (V i))

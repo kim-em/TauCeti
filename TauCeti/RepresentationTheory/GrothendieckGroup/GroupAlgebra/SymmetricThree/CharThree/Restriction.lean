@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Symmet
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.SymmetricThree.Stabilizer
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Restriction
 
+set_option doc.verso true
+
 /-!
 # Restriction detects virtual S₃ modules in characteristic three
 
@@ -22,7 +24,7 @@ without losing composition-factor information.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Part III, §14.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Part III, §14.
 -/
 
 public section

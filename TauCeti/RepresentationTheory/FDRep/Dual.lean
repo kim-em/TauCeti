@@ -11,32 +11,37 @@ public import TauCeti.RepresentationTheory.Rep.Dual
 import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 import Mathlib.CategoryTheory.Abelian.ShortExact
 import TauCeti.LinearAlgebra.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duals of finite-dimensional representations
 
-For a commutative ring `k` and a group `G`, the contragredient (dual) representation
-`V ↦ V^*` on finite-dimensional representations has a transpose morphism `FDRep.dualMap`
-whenever the duals of the objects involved are module-finite over `k`. Over a field,
-dualisation is moreover exact: transposing a short exact sequence of vector spaces gives a
-short exact sequence. This file records that representation-level duality API for objects of
-`FDRep k G`: the transpose morphism `FDRep.dualMap` and exactness of dualisation on short
-complexes. (The tensor-distribution equivalence `(V ⊗ W)^* ≅ V^* ⊗ W^*` lives at the
-representation level, as `Representation.tprodDual`.)
+For a commutative ring $`k` and a group $`G`, the contragredient (dual) representation
+$`V \mapsto V^*` on finite-dimensional representations has a transpose morphism
+{forward}`FDRep.dualMap` whenever the duals of the objects involved are module-finite over $`k`.
+Over a field, dualisation is moreover exact: transposing a short exact sequence of vector spaces
+gives a short exact sequence. This file records that representation-level duality API for objects of
+$`\operatorname{FDRep}(k, G)`: the transpose morphism {forward}`FDRep.dualMap` and exactness of
+dualisation on short complexes. (The tensor-distribution equivalence
+$`(V \otimes W)^* \cong V^* \otimes W^*` lives at the representation level, as
+{name (scope := "TauCeti.RepresentationTheory.Dual")}`Representation.tprodDual`.)
 
 The declarations in this file are ported from PaperLib, file
-`PaperLib/RepresentationTheory/GrothendieckGroup/FrobeniusReciprocity.lean` of
-`google-deepmind/formal-papers` at commit `642cfe616ff9cac7357068d0bb3f4043ef4a7be6`,
-released under the Apache 2.0 license.
+[PaperLib/RepresentationTheory/GrothendieckGroup/FrobeniusReciprocity.lean](https://github.com/google-deepmind/formal-papers/blob/642cfe616ff9cac7357068d0bb3f4043ef4a7be6/PaperLib/RepresentationTheory/GrothendieckGroup/FrobeniusReciprocity.lean)
+of [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers) at commit
+642cfe616ff9cac7357068d0bb3f4043ef4a7be6, released under the Apache 2.0 license.
 
 ## Main declarations
 
-* `FDRep.dualMap`: the transpose of a morphism of finite-dimensional representations,
+* {forward}`FDRep.dualMap`: the transpose of a morphism of finite-dimensional representations,
   as a morphism of the dual representations in the reverse direction.
-* `FDRep.shortExact_dualMap`: dualising a short exact sequence of finite-dimensional
-  representations gives a short exact sequence, in reverse order: the explicit complex
-  `ShortComplex.mk (dualMap S.g) (dualMap S.f) _` is short exact.
-* `FDRep.dualMap_id`, `FDRep.dualMap_comp` and `FDRep.dualMap_zero`:
+* {forward}`FDRep.shortExact_dualMap`: dualising a short exact sequence of finite-dimensional
+  representations gives a short exact sequence, in reverse order: the explicit complex built by
+  {name}`CategoryTheory.ShortComplex.mk` from the duals $`S.g^*` and $`S.f^*` of the two maps of
+  $`S` is short exact.
+* {forward}`FDRep.dualMap_id`, {forward}`FDRep.dualMap_comp` and {forward}`FDRep.dualMap_zero`:
   dualisation is functorial on morphisms of finite-dimensional representations.
 -/
 
@@ -75,9 +80,9 @@ section Dual
 variable {k : Type u} {G : Type v} [CommRing k] [Group G]
 
 /-- The transpose of a morphism of finite-dimensional representations, as a morphism of the
-dual representations in the reverse direction. This is `Rep.dualMap` transported along the
+dual representations in the reverse direction. This is {name}`Rep.dualMap` transported along the
 forgetful Hom equivalence. The duals of the two objects are required to be module-finite, so
-that they are again objects of `FDRep k G`; over a field this is automatic. -/
+that they are again objects of {lean}`FDRep k G`; over a field this is automatic. -/
 noncomputable def dualMap {A B : FDRep k G}
     [Module.Finite k (Module.Dual k A)] [Module.Finite k (Module.Dual k B)] (h : A ⟶ B) :
     FDRep.of (_root_.Representation.dual B.ρ) ⟶
@@ -85,8 +90,8 @@ noncomputable def dualMap {A B : FDRep k G}
   FDRep.forget₂HomLinearEquiv _ _
     (Rep.dualMap ((FDRep.forget₂HomLinearEquiv _ _).symm h))
 
-/-- The transpose morphism `FDRep.dualMap` evaluates as the algebraic transpose:
-`dualMap h φ v = φ (h v)`. -/
+/-- The transpose morphism {name}`FDRep.dualMap` evaluates as the algebraic transpose:
+{lean}`dualMap h φ v = φ (h v)`. -/
 @[simp]
 theorem dualMap_apply {A B : FDRep k G}
     [Module.Finite k (Module.Dual k A)] [Module.Finite k (Module.Dual k B)] (h : A ⟶ B)
@@ -100,7 +105,7 @@ theorem dualMap_apply {A B : FDRep k G}
     FDRep.forget₂HomLinearEquiv_symm_apply, FDRep.forget₂_map_hom_apply]
   rfl
 
-/-- Dualising the identity morphism gives the identity: `FDRep.dualMap` preserves
+/-- Dualising the identity morphism gives the identity: {name}`FDRep.dualMap` preserves
 identities. -/
 @[simp]
 theorem dualMap_id {A : FDRep k G} [Module.Finite k (Module.Dual k A)] :
@@ -109,7 +114,7 @@ theorem dualMap_id {A : FDRep k G} [Module.Finite k (Module.Dual k A)] :
   erw [dualMap_apply]
   simp
 
-/-- Dualising a composite reverses its order: `FDRep.dualMap` is contravariantly
+/-- Dualising a composite reverses its order: {name}`FDRep.dualMap` is contravariantly
 functorial. -/
 @[simp]
 theorem dualMap_comp {A B C : FDRep k G}
@@ -130,9 +135,9 @@ theorem dualMap_zero {A B : FDRep k G}
   simp
 
 /-- The composite of two transposed morphisms is zero whenever the composite of the
-original morphisms is: transposing a composite `f ≫ g = 0` gives
-`dualMap g ≫ dualMap f = 0`. This is the zero-composition witness of the
-explicit dual complex in `FDRep.shortExact_dualMap`. -/
+original morphisms is: transposing a composite $`f \gg g = 0` gives
+{lean}`dualMap g ≫ dualMap f = 0`. This is the zero-composition witness of the
+explicit dual complex in {forward}`FDRep.shortExact_dualMap`. -/
 theorem dualMap_comp_dualMap {A B C : FDRep k G}
     [Module.Finite k (Module.Dual k A)] [Module.Finite k (Module.Dual k B)]
     [Module.Finite k (Module.Dual k C)] {f : A ⟶ B} {g : B ⟶ C}
@@ -148,9 +153,9 @@ variable {k : Type u} {G : Type v} [Field k] [Group G] [Finite G]
 
 omit [Finite G] in
 /-- Dualising a short exact sequence of finite-dimensional representations gives a short
-exact sequence, in reverse order: if `0 → X₁ → X₂ → X₃ → 0` is short exact, so is the
-explicit complex `ShortComplex.mk (dualMap S.g) (dualMap S.f) _`, that is
-`0 → X₃^* → X₂^* → X₁^* → 0`, whose maps are the transposes `FDRep.dualMap`. -/
+exact sequence, in reverse order: if $`0 \to X_1 \to X_2 \to X_3 \to 0` is short exact, so is the
+explicit complex {lean}`ShortComplex.mk (dualMap S.g) (dualMap S.f) _`, that is
+$`0 \to X_3^* \to X_2^* \to X_1^* \to 0`, whose maps are the transposes {name}`FDRep.dualMap`. -/
 theorem shortExact_dualMap {S : ShortComplex (FDRep k G)} (hS : S.ShortExact) :
     (ShortComplex.mk (dualMap S.g) (dualMap S.f)
       (dualMap_comp_dualMap S.zero)).ShortExact := by

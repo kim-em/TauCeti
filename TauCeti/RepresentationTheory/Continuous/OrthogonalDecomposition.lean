@@ -12,56 +12,61 @@ public import TauCeti.RepresentationTheory.Continuous.Transport
 public import TauCeti.RepresentationTheory.Irreducible
 
 import TauCeti.Order.CompleteLattice.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orthogonal decomposition of a unitary representation into irreducibles
 
-A finite-dimensional unitary continuous representation of a group is an **orthogonal internal
-direct sum of irreducible subrepresentations**. This is the geometric — as opposed to
+A finite-dimensional unitary continuous representation of a group is an *orthogonal internal
+direct sum of irreducible subrepresentations*. This is the geometric — as opposed to
 lattice-theoretic — form of complete reducibility: not merely that every subrepresentation has a
 complement, but that the whole space is cut into finitely many mutually orthogonal irreducible
 blocks.
 
 The proof is the classical descent. A nonzero subrepresentation of a finite-dimensional
 representation contains an atom of the lattice of subrepresentations
-(`Representation.exists_isAtom_le`), and an atom carries an irreducible representation
-(`Representation.isIrreducible_toRepresentation_of_isAtom`). Unitarity enters exactly
+({name}`Representation.exists_isAtom_le`), and an atom carries an irreducible representation
+({name}`Representation.isIrreducible_toRepresentation_of_isAtom`). Unitarity enters exactly
 once, to split off that atom orthogonally: the orthogonal complement of an invariant subspace is
-again invariant (`ContRepresentation.IsUnitary.orthogonal_mem_invtSubmodule`), so the
+again invariant ({name}`ContRepresentation.IsUnitary.orthogonal_mem_invtSubmodule`), so the
 remainder is a strictly smaller subrepresentation and the descent recurses on it.
 
-No measure, no compactness, and no continuity of the representation are used: the argument runs on
-a `ContRepresentation` only because that is where `ContRepresentation.IsUnitary` lives, and
-the acting group may be arbitrary. For a compact group the unitarity hypothesis is what Weyl's
-unitarian trick in `TauCeti.RepresentationTheory.Compact.Unitarizable` is there to supply. That
-trick does not make `π` itself unitary — it conjugates it into a unitary representation — so the
-decomposition is also recorded in the form that consumes such a conjugation, with the blocks
-carried back to `π` along it.
+No measure, no compactness, and no continuity of the representation are used: the argument runs on a
+{name}`ContRepresentation` only because that is where {name}`ContRepresentation.IsUnitary` lives,
+and the acting group may be arbitrary. For a compact group the unitarity hypothesis is what Weyl's
+unitarian trick in {module -checked}`TauCeti.RepresentationTheory.Compact.Unitarizable` is there to
+supply. That trick does not make $`\pi` itself unitary — it conjugates it into a unitary
+representation — so the decomposition is also recorded in the form that consumes such a conjugation,
+with the blocks carried back to $`\pi` along it.
 
 ## Main results
 
-* `ContRepresentation.IsUnitary.exists_orthogonal_irreducible_decomposition`: complete
+* {forward}`ContRepresentation.IsUnitary.exists_orthogonal_irreducible_decomposition`: complete
   reducibility in orthogonal internal form, with the dimension count that goes with it.
-* `ContRepresentation.IsUnitary.exists_orthogonal_irreducible_decomposition_of_congr`: the
-  same decomposition for a representation that is merely *conjugate* to a unitary one, its blocks
+* {forward}`ContRepresentation.IsUnitary.exists_orthogonal_irreducible_decomposition_of_congr`: the
+  same decomposition for a representation that is merely _conjugate_ to a unitary one, its blocks
   carried back along the conjugating equivalence and orthogonal for the inner product that
   equivalence pulls back.
 
 ## Implementation notes
 
-Invariant subspaces are carried as `Subrepresentation π.toRepresentation` rather than as bare
-submodules with an invariance side condition: the lattice operations, the atoms, and the
-`toRepresentation` needed to say "irreducible" are then all Mathlib's, and the translation to
-submodules is `Subrepresentation.toSubmodule_le_toSubmodule` and its relatives.
+Invariant subspaces are carried as {name}`Subrepresentation`s of the underlying representation
+({name}`ContRepresentation.toRepresentation`) of $`\pi`, rather than as bare submodules with an
+invariance side condition: the lattice operations, the atoms, and the
+{forward_lean (ns := ContRepresentation.IsUnitary)}`toRepresentation` needed to say "irreducible"
+are then all Mathlib's, and the translation to submodules is
+{name}`Subrepresentation.toSubmodule_le_toSubmodule` and its relatives.
 
-Orthogonality of the resulting family is stated as Mathlib's `OrthogonalFamily`, which unfolds to
-the pairwise vanishing of inner products between distinct blocks and is the form the orthogonal
-projection API consumes; `DirectSum.IsInternal` is then read off it through
-`OrthogonalFamily.isInternal_iff`.
+Orthogonality of the resulting family is stated as Mathlib's {name}`OrthogonalFamily`, which unfolds
+to the pairwise vanishing of inner products between distinct blocks and is the form the orthogonal
+projection API consumes; {name}`DirectSum.IsInternal` is then read off it through
+{name}`OrthogonalFamily.isInternal_iff`.
 
 ## References
 
-The mathematical development follows Daniel Bump, *Lie Groups*, second edition, Chapter 2.
+The mathematical development follows Daniel Bump, _Lie Groups_, second edition, Chapter 2.
 -/
 
 public section
@@ -84,9 +89,10 @@ section FiniteDimensional
 variable [FiniteDimensional 𝕜 V]
 
 omit [FiniteDimensional 𝕜 V] in
-/-- Inside a nonzero subrepresentation `σ` there is an atom `τ` whose orthogonal complement in
-`σ` is a subrepresentation `ω` with `τ ⊔ ω = σ` and strictly smaller dimension. Only `σ` itself
-need be finite-dimensional; the ambient space may not be. -/
+/-- Inside a nonzero subrepresentation {lean}`σ` there is an atom $`\tau` whose orthogonal
+complement in {lean}`σ` is a subrepresentation $`\omega` with $`\tau \sqcup \omega = \sigma` and
+strictly smaller dimension. Only {lean}`σ` itself need be finite-dimensional; the ambient space may
+not be. -/
 private theorem exists_isAtom_sup_eq_and_lt (hπ : IsUnitary π)
     {σ : Subrepresentation π.toRepresentation} [FiniteDimensional 𝕜 σ.toSubmodule] (hσ : σ ≠ ⊥) :
     ∃ τ ω : Subrepresentation π.toRepresentation, IsAtom τ ∧ τ ⊔ ω = σ ∧
@@ -110,8 +116,8 @@ private theorem exists_isAtom_sup_eq_and_lt (hπ : IsUnitary π)
       _ ≤ τ.toSubmoduleᗮ := hωsub ▸ inf_le_left
 
 omit [FiniteDimensional 𝕜 V] in
-/-- An orthogonal family of atoms spanning `ω` extends by an atom `τ` orthogonal to all of it to
-an orthogonal family of atoms spanning `τ ⊔ ω`. -/
+/-- An orthogonal family of atoms spanning {lean}`ω` extends by an atom {lean}`τ` orthogonal to all
+of it to an orthogonal family of atoms spanning $`\tau \sqcup \omega`. -/
 private theorem exists_atom_family_of_sup_eq {τ : Subrepresentation π.toRepresentation}
     (hτ : IsAtom τ) {n : ℕ} {U : Fin n → Subrepresentation π.toRepresentation}
     (hatom : ∀ i, IsAtom (U i)) {σ ω : Subrepresentation π.toRepresentation}
@@ -139,10 +145,10 @@ private theorem exists_atom_family_of_sup_eq {τ : Subrepresentation π.toRepres
     · simpa using hmix j
     · simpa using horth
 
-/-- The descent behind `exists_orthogonal_irreducible_decomposition`: every subrepresentation of a
-finite-dimensional unitary representation is the supremum of a finite, pairwise orthogonal family
-of atoms. The extra numeral `m` is a bound on the dimension, giving the induction something to
-decrease. -/
+/-- The descent behind {forward}`exists_orthogonal_irreducible_decomposition`: every
+subrepresentation of a finite-dimensional unitary representation is the supremum of a finite,
+pairwise orthogonal family of atoms. The extra numeral {lean}`m` is a bound on the dimension, giving
+the induction something to decrease. -/
 private theorem exists_atom_family_aux (hπ : IsUnitary π) :
     ∀ (m : ℕ) (σ : Subrepresentation π.toRepresentation),
       Module.finrank 𝕜 σ.toSubmodule ≤ m →
@@ -172,7 +178,7 @@ private theorem exists_atom_family_aux (hπ : IsUnitary π) :
     exact exists_atom_family_of_sup_eq hτ hatom hiSup horth
       (fun j v hv w hw ↦ (Submodule.mem_orthogonal _ w).mp (hUorth j hw) v hv) hsup
 
-/-- **Complete reducibility, orthogonal internal form.** A finite-dimensional unitary continuous
+/-- *Complete reducibility, orthogonal internal form.* A finite-dimensional unitary continuous
 representation of a group decomposes as an orthogonal internal direct sum of finitely many
 irreducible subrepresentations, and its dimension is the sum of theirs.
 
@@ -213,26 +219,28 @@ variable {𝕜 G V W : Type*} [RCLike 𝕜] [Group G]
   [NormedAddCommGroup V] [NormedSpace 𝕜 V] [FiniteDimensional 𝕜 V]
   [NormedAddCommGroup W] [InnerProductSpace 𝕜 W] {π : ContRepresentation 𝕜 G V}
 
-/-- **Complete reducibility for a unitarizable representation, orthogonal internal form.** If a
-continuous linear equivalence `e : V ≃L[𝕜] W` conjugates `π` into a *unitary* representation
-`congr e π`, then `π` itself — not merely its unitary model — is an internal direct sum of finitely
-many irreducible subrepresentations, of dimensions adding up to `dim V`, whose images under `e` are
-pairwise orthogonal.
+/-- *Complete reducibility for a unitarizable representation, orthogonal internal form.* If a
+continuous linear equivalence {lean}`e : V ≃L[𝕜] W` conjugates {lean}`π` into a _unitary_
+representation {lean}`ContinuousLinearEquiv.congr e π`, then {lean}`π` itself — not merely its
+unitary model — is an internal direct sum of finitely many irreducible subrepresentations, of
+dimensions adding up to $`\dim V`, whose images under {lean}`e` are pairwise orthogonal.
 
-This is `ContRepresentation.IsUnitary.exists_orthogonal_irreducible_decomposition` carried
-back along the equivalence of continuous representations
-`ContRepresentation.congrEquiv : π.Equiv (congr e π)`: each block `U i` of the unitary model pulls
-back to `(U i).toSubmodule.map e.symm`, which is `π`-invariant because `e` intertwines `π` with
-`congr e π`, and irreducibility, internality and the dimension count travel along the linear
-equivalence `e.symm` restricted to it.
+This is {name}`ContRepresentation.IsUnitary.exists_orthogonal_irreducible_decomposition` carried
+back along the equivalence of continuous representations {name}`ContRepresentation.congrEquiv`, an
+equivalence {lean}`π.Equiv (ContinuousLinearEquiv.congr e π)`: each block $`U_i` of the unitary
+model pulls back to $`e^{-1}(U_i)`, which is {lean}`π`-invariant because {lean}`e` intertwines
+{lean}`π` with {lean}`ContinuousLinearEquiv.congr e π`, and irreducibility, internality and the
+dimension count travel along the linear equivalence {lean}`e.symm` restricted to it.
 
-Orthogonality is not stated inside `V`, which carries no inner product here: `e` is there
-precisely because `π` need not preserve one, and the form the blocks are orthogonal for is the
-invariant `⟪e ·, e ·⟫` pulled back from `W`. Only the unitary model needs an inner product, so
-`V` is asked for no more than a finite-dimensional normed space, as
-`ContinuousLinearEquiv.congr` itself is. Nothing here uses finiteness or compactness of the
-acting group; a construction of an `e` is what such a hypothesis is for, Weyl's unitarian trick
-`ContRepresentation.exists_isUnitary_congr` being one. -/
+Orthogonality is not stated inside {lean}`V`, which carries no inner product here: {lean}`e` is
+there precisely because {lean}`π` need not preserve one, and the form the blocks are orthogonal for
+is the invariant {lean}`fun v w : V ↦ ⟪e v, e w⟫_𝕜` pulled back from {lean}`W`. Only the unitary
+model needs an inner product, so {lean}`V` is asked for no more than a finite-dimensional normed
+space, as {name}`ContinuousLinearEquiv.congr` itself is. Nothing here uses finiteness or compactness
+of the acting group; a construction of an {lean}`e` is what such a hypothesis is for, Weyl's
+unitarian trick
+{name (scope := "TauCeti.RepresentationTheory.Compact.UnitaryModel")}`ContRepresentation.exists_isUnitary_congr`
+being one. -/
 theorem exists_orthogonal_irreducible_decomposition_of_congr {e : V ≃L[𝕜] W}
     (he : IsUnitary (ContinuousLinearEquiv.congr e π)) :
     ∃ (n : ℕ) (U : Fin n → Subrepresentation π.toRepresentation),

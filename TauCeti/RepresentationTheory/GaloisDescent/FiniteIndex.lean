@@ -9,41 +9,47 @@ public import Mathlib.GroupTheory.GroupAction.FixingSubgroup
 public import Mathlib.GroupTheory.Index
 public import Mathlib.RepresentationTheory.Invariants
 import Mathlib.LinearAlgebra.Basis.VectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois descent from a subgroup of finite index
 
-Let a group `G` act on a field `F` by multiplicative maps (for instance by field automorphisms),
-let `j : Γ →* G` be a homomorphism and let `U ≤ G` be a subgroup that is the fixer of its own
-fixed points `F^U`. Let `τ` be a representation of `Γ` on an `F`-vector space `V` that is
-semilinear along `j`, that is `τ g (a • v) = (j g • a) • τ g v`. If `j⁻¹(U)` has finite index in
-`Γ` (for instance if `U` has finite index in `G`), every vector of `V` fixed by `j⁻¹(U)` lies in
-the `F`-span of the vectors fixed by all of `Γ`.
+Let a group $`G` act on a field $`F` by multiplicative maps (for instance by field automorphisms),
+let $`j : \Gamma \to G` be a homomorphism and let $`U \le G` be a subgroup that is the fixer of its
+own fixed points $`F^U`. Let $`\tau` be a representation of $`\Gamma` on an $`F`-vector space $`V`
+that is semilinear along $`j`, that is $`\tau g (a \cdot v) = (j g \cdot a) \cdot \tau g v`. If
+$`j^{-1}(U)` has finite index in $`\Gamma` (for instance if $`U` has finite index in $`G`), every
+vector of $`V` fixed by $`j^{-1}(U)` lies in the $`F`-span of the vectors fixed by all of $`\Gamma`.
 
-The group `G` need not be finite, a Galois group or a topological group, the action of `G` on
-`F` need not be faithful, and `j` need not be injective or surjective. The case `U = ⊥`, `j = id`,
-with `G` finite and acting faithfully, is `TauCeti.GaloisDescent.span_invariants_eq_top`.
+The group $`G` need not be finite, a Galois group or a topological group, the action of $`G` on $`F`
+need not be faithful, and $`j` need not be injective or surjective. The case $`U = \bot`,
+$`j = \operatorname{id}`, with $`G` finite and acting faithfully, is
+{name (scope := "TauCeti.RepresentationTheory.GaloisDescent.Span")}`TauCeti.GaloisDescent.span_invariants_eq_top`.
 
 ## Main results
 
-* `TauCeti.GaloisDescent.mem_span_invariants_of_finiteIndex`: a vector fixed by `j⁻¹(U)` lies in
-  the `F`-span of the `Γ`-invariant vectors.
+* {forward}`TauCeti.GaloisDescent.mem_span_invariants_of_finiteIndex`: a vector fixed by
+  $`j^{-1}(U)` lies in the $`F`-span of the $`\Gamma`-invariant vectors.
 
 ## Proof
 
-For `a ∈ F^U`, the sum of `τ g (a • y)` over representatives `g` of the cosets `Γ ⧸ j⁻¹(U)` is
-`Γ`-invariant. The cosets act on `F^U` by pairwise distinct monoid homomorphisms
-`a ↦ j g • a`, which are linearly independent over `F` (Dedekind); a linear form vanishing on the
-invariant vectors therefore vanishes on `y`.
+For $`a \in F^U`, the sum of $`\tau g (a \cdot y)` over representatives $`g` of the cosets
+$`\Gamma / j^{-1}(U)` is $`\Gamma`-invariant. The cosets act on $`F^U` by pairwise distinct monoid
+homomorphisms $`a \mapsto j g \cdot a`, which are linearly independent over $`F` (Dedekind); a
+linear form vanishing on the invariant vectors therefore vanishes on $`y`.
 
 ## References
 
-* A. Speiser, *Zahlentheoretische Sätze aus der Gruppentheorie*, Mathematische Zeitschrift 5
+* A. Speiser, _Zahlentheoretische Sätze aus der Gruppentheorie_, Mathematische Zeitschrift 5
   (1919), 1–6.
-* J.-P. Serre, *Galois Cohomology*, Springer (1997).
-* A related statement is `New.Period.mem_span_fixed` in the folder `grh` of
+* J.-P. Serre, _Galois Cohomology_, Springer (1997).
+* A related statement is [New.Period.mem\_span\_fixed][grh-lean-274] in the folder grh of
   https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207
-  (`Lib/ClassField/GaloisCohomology/KummerCyclicClasses`).
+  (Lib/ClassField/GaloisCohomology/KummerCyclicClasses).
+
+[grh-lean-274]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/ClassField/GaloisCohomology/KummerCyclicClasses.lean#L274
 -/
 
 public section
@@ -53,8 +59,8 @@ namespace TauCeti.GaloisDescent
 variable {k Γ G F V : Type*} [CommRing k] [Group Γ] [Group G] [Field F]
 variable [MulDistribMulAction G F] [AddCommGroup V] [Module k V] [Module F V]
 
-/-- Two representatives of the same coset of `j⁻¹(U)` act alike on `a • y`, for `a` fixed by `U`
-and `y` fixed by `j⁻¹(U)`. -/
+/-- Two representatives of the same coset of $`j^{-1}(U)` act alike on $`a \cdot y`, for {lean}`a`
+fixed by {lean}`U` and {lean}`y` fixed by $`j^{-1}(U)`. -/
 private theorem apply_smul_eq_of_mk_eq {j : Γ →* G} {U : Subgroup G} {τ : Representation k Γ V}
     (hτ : ∀ (g : Γ) (a : F) (v : V), τ g (a • v) = (j g • a) • τ g v) {y : V}
     (hy : ∀ g, j g ∈ U → τ g y = y) {a : F} (ha : a ∈ MulAction.fixedPoints U F) {g₁ g₂ : Γ}
@@ -66,12 +72,13 @@ private theorem apply_smul_eq_of_mk_eq {j : Γ →* G} {U : Subgroup G} {τ : Re
       _ = τ g₁ (τ (g₁⁻¹ * g₂) (a • y)) := by rw [hτ (g₁⁻¹ * g₂), hfix, hy _ hmem]
       _ = τ g₂ (a • y) := by rw [← mul_apply_eq_comp, ← map_mul, mul_inv_cancel_left]
 
-/-- **Galois descent from a subgroup of finite index.** Let a group `G` act on the field `F` by
-multiplicative maps, let `j : Γ →* G` be a homomorphism and `U ≤ G` a subgroup containing every
-element that fixes `F^U` pointwise, with `j⁻¹(U)` of finite index in `Γ` (which holds when `U` has
-finite index in `G`). If the representation `τ` of `Γ` on the `F`-vector space `V` is semilinear
-along `j`, then every vector fixed by all `g` with `j g ∈ U` lies in the `F`-span of the
-`Γ`-invariant vectors. -/
+/-- *Galois descent from a subgroup of finite index.* Let a group {lean}`G` act on the field
+{lean}`F` by multiplicative maps, let {lean}`j : Γ →* G` be a homomorphism and $`U \le G` a subgroup
+containing every element that fixes $`F^U` pointwise, with $`j^{-1}(U)` of finite index in {lean}`Γ`
+(which holds when {lean}`U` has finite index in {lean}`G`). If the representation {lean}`τ` of
+{lean}`Γ` on the {lean}`F`-vector space {lean}`V` is semilinear along {lean}`j`, then every vector
+fixed by all $`g` with $`j g \in U` lies in the {lean}`F`-span of the {lean}`Γ`-invariant vectors.
+-/
 theorem mem_span_invariants_of_finiteIndex (j : Γ →* G) (U : Subgroup G)
     [(U.comap j).FiniteIndex] (hU : fixingSubgroup G (MulAction.fixedPoints U F) ≤ U)
     {τ : Representation k Γ V} (hτ : ∀ (g : Γ) (a : F) (v : V), τ g (a • v) = (j g • a) • τ g v)

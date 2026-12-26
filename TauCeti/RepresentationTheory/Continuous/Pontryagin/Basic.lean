@@ -9,25 +9,27 @@ public import TauCeti.Analysis.CStarAlgebra.UnitaryCharacter
 public import TauCeti.RepresentationTheory.Continuous.Integrated.Basic
 public import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
 
+set_option doc.verso true
+
 /-!
 # Group characters detected by integrated operators
 
-Let `π` be a strongly continuous unitary representation of an abelian group and let `A` be a
-complete star subalgebra containing its integrated operators. Each character of `A` that is
-nonzero on some integrated operator determines a unique continuous group character `χ`, with
+Let $`\pi` be a strongly continuous unitary representation of an abelian group and let $`A` be a
+complete star subalgebra containing its integrated operators. Each character of $`A` that is
+nonzero on some integrated operator determines a unique continuous group character $`\chi`, with
 
-`ω (π(g) π(f)) = χ(g) ω (π(f))`.
+$`\omega (\pi(g) \pi(f)) = \chi(g) \omega (\pi(f))`.
 
 The nonvanishing assumption is necessary: adjoining an identity to a nonunital algebra can
 introduce a character that annihilates all the integrated operators. On the other characters,
 the displayed equation identifies the spectral parameter as an element of the Pontryagin dual.
 It applies to all integrable weights, independently of the weight witnessing nonvanishing.
-The hypothesis on `A` is simply containment of the integrated form's range; translation
+The hypothesis on $`A` is simply containment of the integrated form's range; translation
 invariance and norm continuity follow from the integrated form's existing translation API.
 
 ## References
 
-* G. B. Folland, *A Course in Abstract Harmonic Analysis*, second edition, §§3.2 and 4.4.
+* G. B. Folland, _A Course in Abstract Harmonic Analysis_, second edition, §§3.2 and 4.4.
 -/
 
 public section

@@ -9,46 +9,50 @@ public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Decomp
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Induction
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Projection
 import TauCeti.RepresentationTheory.Induction.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The decomposition map commutes with induction
 
-Let `O` be a discrete valuation ring with fraction field `K` of characteristic zero and
-residue field `k`, let `G` be a finite group and `S ≤ G` a subgroup. The decomposition map
-`TauCeti.decompositionMap : G₀(K[G]) →+ G₀(k[G])` of
-`TauCeti/RepresentationTheory/GrothendieckGroup/GroupAlgebra/DecompositionMap/Basic.lean` commutes
-with induction from `S`:
+Let $`O` be a discrete valuation ring with fraction field $`K` of characteristic zero and residue
+field $`k`, let $`G` be a finite group and $`S \le G` a subgroup. The decomposition map
+$`\operatorname{decompositionMap}`, an additive group homomorphism from $`G_0(K[G])` to
+$`G_0(k[G])`, of
+{module}`TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.DecompositionMap.Basic`
+commutes with induction from $`S`:
 
-```text
+```
 d_G (Ind_S^G x) = Ind_S^G (d_S x),   x ∈ G₀(K[S]).
 ```
 
-Indeed, if `L` is an `S`-stable full `O`-lattice in a representation `V` of `S` over `K`,
-then the induced `O`-representation `Ind_S^G L` is finitely generated and torsion-free over
-`O`, and its scalar extension to `K` is the induced representation `Ind_S^G V`
-(`Rep.indBaseChangeEquiv` applied to the rationalization of `L`). By the well-definedness
-of reduction of stable lattices
-(`TauCeti.reductionK0_residueField_eq_of_nonempty_equiv_baseChange`), the reduction class
-of `Ind_S^G V` is therefore the reduction class of `Ind_S^G L`, and scalar extension to `k`
-commutes with induction (`Rep.indBaseChangeEquiv` again), so this class is the induction
-of the reduction class of `L`, that is, of `V`.
+Indeed, if $`L` is an $`S`-stable full $`O`-lattice in a representation $`V` of $`S` over $`K`, then
+the induced $`O`-representation $`\operatorname{Ind}_S^G L` is finitely generated and torsion-free
+over $`O`, and its scalar extension to $`K` is the induced representation
+$`\operatorname{Ind}_S^G V` ({name}`Rep.indBaseChangeEquiv` applied to the rationalization of $`L`).
+By the well-definedness of reduction of stable lattices
+({name}`TauCeti.reductionK0_residueField_eq_of_nonempty_equiv_baseChange`), the reduction class of
+$`\operatorname{Ind}_S^G V` is therefore the reduction class of $`\operatorname{Ind}_S^G L`, and
+scalar extension to $`k` commutes with induction ({name}`Rep.indBaseChangeEquiv` again), so this
+class is the induction of the reduction class of $`L`, that is, of $`V`.
 
 ## Main results
 
-* `TauCeti.reductionK0_ind_subtype`: over a general commutative ring `O` and a
-  commutative `O`-algebra `k`, the reduction class of an induced representation of a
-  finitely generated `S`-representation is the induction of its reduction class.
-* `FDRep.reductionK0_indFDRep`: the reduction class of an induced finite-dimensional
+* {forward}`TauCeti.reductionK0_ind_subtype`: over a general commutative ring $`O` and a
+  commutative $`O`-algebra $`k`, the reduction class of an induced representation of a
+  finitely generated $`S`-representation is the induction of its reduction class.
+* {forward}`FDRep.reductionK0_indFDRep`: the reduction class of an induced finite-dimensional
   representation is the induction of the reduction class.
-* `TauCeti.decompositionMap_comp_indK0` and `TauCeti.decompositionMap_indK0`: the
+* {forward}`TauCeti.decompositionMap_comp_indK0` and {forward}`TauCeti.decompositionMap_indK0`: the
   decomposition map commutes with induction from a subgroup, as a composite of
   homomorphisms and on classes.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Graduate Texts in Mathematics 42,
+* J.-P. Serre, _Linear Representations of Finite Groups_, Graduate Texts in Mathematics 42,
   Springer (1977), Part III, §15.2 and §16.1.
-* P. Webb, *A Course in Finite Group Representation Theory*, Cambridge University Press
+* P. Webb, _A Course in Finite Group Representation Theory_, Cambridge University Press
   (2016), §9.4.
 -/
 
@@ -66,11 +70,11 @@ section InductionOverGeneralRing
 variable {O : Type u} [CommRing O] {G : Type u} [Group G] [Finite G] (S : Subgroup G)
   {W : Type u} [AddCommGroup W] [Module O W]
 
-/-- **The reduction class of an induced representation.** For a finitely
-generated representation `ρ` of `S` over a commutative ring `O` and a commutative
-`O`-algebra `k`, the reduction class of the induced representation `Ind_S^G ρ` is
-the induction of the reduction class of `ρ`: scalar extension to `k` commutes
-with induction (`Rep.indBaseChangeEquiv`). -/
+/-- *The reduction class of an induced representation.* For a finitely generated representation
+{lean}`ρ` of {lean}`S` over a commutative ring {lean}`O` and a commutative {lean}`O`-algebra
+{lean}`k`, the reduction class of the induced representation $`\operatorname{Ind}_S^G \rho` is the
+induction of the reduction class of {lean}`ρ`: scalar extension to {lean}`k` commutes with induction
+({name}`Rep.indBaseChangeEquiv`). -/
 theorem reductionK0_ind_subtype (k : Type u) [CommRing k] [Algebra O k]
     [Module.Finite O W] (ρ : Representation O S W) :
     reductionK0 k (Representation.ind S.subtype ρ) =
@@ -91,10 +95,10 @@ variable {O : Type u} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
   {G : Type u} [Group G] [Finite G] (S : Subgroup G)
 
 omit [CharZero K] in
-/-- **The reduction class of an induced representation.** For a finite-dimensional
-representation `V` of a subgroup `S` of `G` over `K`, the reduction class of the induced
-representation `Ind_S^G V` is the induction, from `S` to `G`, of the reduction class of
-`V`. -/
+/-- *The reduction class of an induced representation.* For a finite-dimensional representation
+{lean}`V` of a subgroup {lean}`S` of {lean}`G` over {lean}`K`, the reduction class of the induced
+representation $`\operatorname{Ind}_S^G V` is the induction, from {lean}`S` to {lean}`G`, of the
+reduction class of {lean}`V`. -/
 theorem _root_.FDRep.reductionK0_indFDRep (V : FDRep K S) :
     FDRep.reductionK0 (O := O) (K := K) (G := G) (indFDRep V) =
       indK0 (IsLocalRing.ResidueField O) S
@@ -149,9 +153,10 @@ theorem _root_.FDRep.reductionK0_indFDRep (V : FDRep K S) :
           (FDRep.reductionK0 (O := O) (K := K) (G := S) V) := by
         rw [FDRep.reductionK0_eq_of_isFullLattice V L]
 
-/-- **The decomposition map commutes with induction**, as a composite of homomorphisms:
-inducing a class from `S` to `G` over `K` and then applying the decomposition map for `G`
-is applying the decomposition map for `S` and then inducing over the residue field. -/
+/-- *The decomposition map commutes with induction*, as a composite of homomorphisms: inducing a
+class from {lean}`S` to {lean}`G` over {lean}`K` and then applying the decomposition map for
+{lean}`G` is applying the decomposition map for {lean}`S` and then inducing over the residue field.
+-/
 theorem decompositionMap_comp_indK0 :
     (decompositionMap (O := O) (K := K) (G := G)).comp (indK0 K S) =
       (indK0 (IsLocalRing.ResidueField O) S).comp
@@ -163,8 +168,8 @@ theorem decompositionMap_comp_indK0 :
     decompositionMap_of_fdRep, fdRepK0RingEquiv_of, decompositionMap_of_fdRep,
     FDRep.reductionK0_indFDRep]
 
-/-- **The decomposition map commutes with induction**, on classes:
-`TauCeti.decompositionMap_comp_indK0` evaluated at a class `x`. -/
+/-- *The decomposition map commutes with induction*, on classes:
+{name}`TauCeti.decompositionMap_comp_indK0` evaluated at a class {lean}`x`. -/
 @[simp]
 theorem decompositionMap_indK0 (x : ExactK0 (finiteModulesExactStructure K[S])) :
     decompositionMap (O := O) (K := K) (G := G) (indK0 K S x) =

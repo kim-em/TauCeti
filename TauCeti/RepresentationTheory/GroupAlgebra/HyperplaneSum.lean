@@ -10,42 +10,56 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.HyperplaneSubgroup
 public import TauCeti.RepresentationTheory.GroupAlgebra.CharIdempotent
 
 import TauCeti.RepresentationTheory.SubgroupCharSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinant-weighted hyperplane sums
 
-For a finite commutative ring `K`, a row `l : r → K` and `ψ : Kˣ →* Oˣ`, the matrices `s = 1 + v l`
-of `GL_r(K)` fix `{x | l ⬝ᵥ x = 0}` and form `hyperplaneFixingSubgroup l`. Every element acts on the
-averaging idempotent `e_1` by its augmentation (`TauCeti.mul_charIdempotent_one`), so a product of
-hyperplane sums kills `e_1` as soon as the augmentation of one factor vanishes.
+For a finite commutative ring $`K`, a row $`l : r \to K` and a monoid hom $`\psi` from $`K^\times`
+to $`O^\times`, the matrices $`s = 1 + v\,l` of $`\operatorname{GL}_r(K)` fix
+$`\{x \mid l \cdot x = 0\}` and form $`\operatorname{hyperplaneFixingSubgroup}(l)`. Every element
+acts on the averaging idempotent $`e_1` by its augmentation
+({name}`TauCeti.mul_charIdempotent_one`), so a product of hyperplane sums kills $`e_1` as soon as
+the augmentation of one factor vanishes.
 
 ## Main definitions
 
-* `TauCeti.hyperplaneSum ψ l`: the sum `∑_s ψ(det s)⁻¹ s` of `O[GL_r(K)]` over that subgroup.
-* `TauCeti.piHyperplaneSum ψ l`: the external tensor product `MonoidAlgebra.piTensor` of those
-  of `(ψ i, l i)` in `O[∏_i GL_r(K i)]`; its coefficients are given by
-  `MonoidAlgebra.coeff_piTensor`.
+* {forward}`TauCeti.hyperplaneSum` ψ l: the sum $`\sum_s \psi(\det s)^{-1} s` of
+  $`O[\operatorname{GL}_r(K)]` over that subgroup.
+* {forward}`TauCeti.piHyperplaneSum` ψ l: the external tensor product {name}`MonoidAlgebra.piTensor`
+  of those of $`(\psi i, l i)` in $`O[\prod_i \operatorname{GL}_r(K i)]`; its coefficients are given
+  by {name}`MonoidAlgebra.coeff_piTensor`.
 
 ## Main results
 
-* `TauCeti.augmentation_hyperplaneSum_eq_zero`: over a domain `O`, the augmentation vanishes for a
-  unimodular row and a nontrivial character; by `MonoidAlgebra.augmentation_piTensor` the
-  augmentation of `piHyperplaneSum ψ l` is the product of the factors' augmentations.
-* `TauCeti.piHyperplaneSum_mul_charIdempotent_one_eq_zero` (`..._of_ne_zero` over fields): the
-  product kills `e_1` once one row is unimodular (nonzero) with a nontrivial character.
-* `Representation.forall_asAlgebraHom_piHyperplaneSum_apply_eq_zero_iff`: on a vector in a
+* {forward}`TauCeti.augmentation_hyperplaneSum_eq_zero`: over a domain $`O`, the augmentation
+  vanishes for a unimodular row and a nontrivial character; by
+  {name}`MonoidAlgebra.augmentation_piTensor` the augmentation of {forward}`TauCeti.piHyperplaneSum`
+  ψ l is the product of the factors' augmentations.
+* {forward}`TauCeti.piHyperplaneSum_mul_charIdempotent_one_eq_zero` (and
+  {forward}`TauCeti.piHyperplaneSum_mul_charIdempotent_one_eq_zero_of_ne_zero` over fields):
+  the product kills $`e_1` once one row is unimodular (nonzero) with a nontrivial character.
+* {forward}`Representation.forall_asAlgebraHom_piHyperplaneSum_apply_eq_zero_iff`: on a vector in a
   representation, annihilation by every product with a nonzero row is equivalent to annihilation
   by every one-place sum at a nonzero row.
 
 ## Provenance
 
-* Adapted from `New.DescentPair.HyperplaneSumsAnnihilate` (`New/OneLift/FalseLifts/BottomOfTower`)
-  and `New.Rows.hyperplaneSum_apply_eq_zero_of_rank_one` (`.../PeriodsOfFalseLifts`) of `grh-lean`
-  (https://github.com/lsernau/grh-lean, `72fead1`), from `GL_1` over fields to `GL_r` over rings.
+* Adapted from the source's lemma that hyperplane sums annihilate (the source file
+  New/OneLift/FalseLifts/BottomOfTower) and the source's rank-one vanishing lemma for hyperplane
+  sums ({name}`Representation`) of grh-lean (https://github.com/lsernau/grh-lean,
+  [72fead1][grhlean-72fead1]), from $`\operatorname{GL}_1` over fields to $`\operatorname{GL}_r`
+  over rings.
 * Ports the approach of @sqrt-of-2,
   [Tau Ceti PR #50619](https://github.com/TauCetiProject/TauCeti/pull/50619).
 * The one-place action criterion uses the isolation of a factor in
-  `New.DescentPair.sum_formAction_mulSingle_eq_zero` (`.../BottomOfTower`) of the same source.
+  [New.DescentPair.sum\_formAction\_mulSingle\_eq\_zero][grhlean-BottomOfTower-1296] (the same
+  BottomOfTower file) of the same source.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[grhlean-BottomOfTower-1296]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/FalseLifts/BottomOfTower.lean#L1296
 -/
 
 public section
@@ -59,8 +73,8 @@ section OnePlace
 variable {O K r : Type*} [CommRing O] [CommRing K] [Fintype K] [DecidableEq K] [Fintype r]
   [DecidableEq r]
 
-/-- The **hyperplane sum** `∑_s ψ(det s)⁻¹ s` in `O[GL_r(K)]`, over the invertible matrices
-`s = 1 + v l` that fix the hyperplane `{x | l ⬝ᵥ x = 0}` pointwise. -/
+/-- The *hyperplane sum* $`\sum_s \psi(\det s)^{-1} s` in $`O[\operatorname{GL}_r(K)]`, over the
+invertible matrices $`s = 1 + v\,l` that fix the hyperplane {lean}`{x | l ⬝ᵥ x = 0}` pointwise. -/
 noncomputable def hyperplaneSum (ψ : Kˣ →* Oˣ) (l : r → K) : MonoidAlgebra O (GL r K) :=
   subgroupCharSum ((Units.coeHom O).comp (ψ⁻¹.comp _root_.Matrix.GeneralLinearGroup.det))
     (hyperplaneFixingSubgroup l)
@@ -72,21 +86,22 @@ theorem hyperplaneSum_def (ψ : Kˣ →* Oˣ) (l : r → K) :
       (hyperplaneFixingSubgroup l) :=
   (rfl)
 
-/-- The coefficient of `g` in a hyperplane sum is `ψ(det g)⁻¹` on the subgroup, `0` off it. -/
+/-- The coefficient of {lean}`g` in a hyperplane sum is $`\psi(\det g)^{-1}` on the subgroup, $`0`
+off it. -/
 @[simp]
 theorem hyperplaneSum_coeff (ψ : Kˣ →* Oˣ) (l : r → K) (g : GL r K) :
     (hyperplaneSum ψ l).coeff g = if g ∈ hyperplaneFixingSubgroup l then
       (((ψ (_root_.Matrix.GeneralLinearGroup.det g))⁻¹ : Oˣ) : O) else 0 := by
   simp [hyperplaneSum_def]
 
-/-- At the zero row every matrix of the subgroup is `1`, so the hyperplane sum is `1`. -/
+/-- At the zero row every matrix of the subgroup is $`1`, so the hyperplane sum is $`1`. -/
 @[simp]
 theorem hyperplaneSum_zero (ψ : Kˣ →* Oˣ) : hyperplaneSum ψ (0 : r → K) = 1 :=
   subgroupCharSum_eq_one _ _ <| (Subgroup.eq_bot_iff_forall _).2 fun s hs ↦ by
     obtain ⟨v, hv⟩ := mem_hyperplaneFixingSubgroup_iff.1 hs
     exact Units.ext (by simpa using hv)
 
-/-- The augmentation of a hyperplane sum is the scalar sum `∑_s ψ(det s)⁻¹`. -/
+/-- The augmentation of a hyperplane sum is the scalar sum $`\sum_s \psi(\det s)^{-1}`. -/
 @[simp]
 theorem augmentation_hyperplaneSum (ψ : Kˣ →* Oˣ) (l : r → K) :
     augmentation O (GL r K) (hyperplaneSum ψ l) =
@@ -115,19 +130,20 @@ end OnePlace
 variable {ι O r : Type*} [Fintype ι] [CommRing O] [Fintype r] [DecidableEq r]
   {K : ι → Type*} [∀ i, Fintype (K i)] [∀ i, DecidableEq (K i)]
 
-/-- The external tensor product over `i` of the hyperplane sums of `(ψ i, l i)`, an element of
-`O[∏_i GL_r(K i)]`. -/
+/-- The external tensor product over $`i` of the hyperplane sums of $`(\psi i, l i)`, an element of
+$`O[\prod_i \operatorname{GL}_r(K i)]`. -/
 noncomputable def piHyperplaneSum [∀ i, CommRing (K i)] (ψ : ∀ i, (K i)ˣ →* Oˣ)
     (l : ∀ i, r → K i) : MonoidAlgebra O (∀ i, GL r (K i)) :=
   piTensor fun i ↦ hyperplaneSum (ψ i) (l i)
 
-/-- `piHyperplaneSum ψ l` is the external tensor product of the hyperplane sums. -/
+/-- {lean}`piHyperplaneSum ψ l` is the external tensor product of the hyperplane sums. -/
 theorem piHyperplaneSum_def [∀ i, CommRing (K i)] (ψ : ∀ i, (K i)ˣ →* Oˣ) (l : ∀ i, r → K i) :
     piHyperplaneSum ψ l = piTensor fun i ↦ hyperplaneSum (ψ i) (l i) :=
   (rfl)
 
-/-- **Hyperplane sums kill the averaging idempotent.** If `l i` is unimodular and `ψ i` is
-nontrivial, then `piHyperplaneSum ψ l` kills the averaging idempotent `e_1` of `∏_j GL_r(K j)`. -/
+/-- *Hyperplane sums kill the averaging idempotent.* If {lean}`l i` is unimodular and {lean}`ψ i` is
+nontrivial, then {lean}`piHyperplaneSum ψ l` kills the averaging idempotent $`e_1` of
+$`\prod_j \operatorname{GL}_r(K j)`. -/
 theorem piHyperplaneSum_mul_charIdempotent_one_eq_zero [DecidableEq ι] [IsDomain O]
     [∀ i, CommRing (K i)] (ψ : ∀ i, (K i)ˣ →* Oˣ) (l : ∀ i, r → K i) {i : ι}
     (hl : ∃ w : r → K i, l i ⬝ᵥ w = 1) (hψ : ψ i ≠ 1) :
@@ -135,7 +151,7 @@ theorem piHyperplaneSum_mul_charIdempotent_one_eq_zero [DecidableEq ι] [IsDomai
   rw [piHyperplaneSum, mul_charIdempotent_one, augmentation_piTensor,
     Finset.prod_eq_zero (Finset.mem_univ i) (augmentation_hyperplaneSum_eq_zero hl hψ), zero_smul]
 
-/-- **Hyperplane sums kill `e_1`, over fields**, once some `l i ≠ 0` has `ψ i ≠ 1`. -/
+/-- *Hyperplane sums kill $`e_1`, over fields*, once some {lean}`l i ≠ 0` has {lean}`ψ i ≠ 1`. -/
 theorem piHyperplaneSum_mul_charIdempotent_one_eq_zero_of_ne_zero [DecidableEq ι] [IsDomain O]
     [∀ i, Field (K i)] (ψ : ∀ i, (K i)ˣ →* Oˣ) (l : ∀ i, r → K i) {i : ι} (hl : l i ≠ 0)
     (hψ : ψ i ≠ 1) :
@@ -149,9 +165,9 @@ namespace Representation
 
 open TauCeti
 
-/-- The products of hyperplane sums with at least one nonzero row annihilate `v` exactly when
-at each place the weighted sum of the actions of the fixing subgroup at any nonzero row
-annihilates `v`. In the one-place sum, a matrix acts through its inclusion in that coordinate. -/
+/-- The products of hyperplane sums with at least one nonzero row annihilate {lean}`v` exactly when
+at each place the weighted sum of the actions of the fixing subgroup at any nonzero row annihilates
+{lean}`v`. In the one-place sum, a matrix acts through its inclusion in that coordinate. -/
 theorem forall_asAlgebraHom_piHyperplaneSum_apply_eq_zero_iff
     {ι O r V : Type*} [Fintype ι] [DecidableEq ι] [CommRing O] [Fintype r] [DecidableEq r]
     {K : ι → Type*} [∀ i, CommRing (K i)] [∀ i, Fintype (K i)] [∀ i, DecidableEq (K i)]

@@ -11,42 +11,52 @@ public import TauCeti.RepresentationTheory.DiscreteSeries.MaximalCompact
 import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.Polar
 import TauCeti.Analysis.Matrix.L2OpNorm
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Exponential factorization and real-analytic paths in `U(ε)`
+# Exponential factorization and real-analytic paths in $`U(\varepsilon)`
 
-Let `n` be a finite index type and `ε, ε' : n → ℤˣ` sign vectors. Combining the polar
-decomposition `Matrix.unitaryGroupOf.cartanHomeomorph` with exponential surjectivity
-onto the maximal compact subgroup (`TauCeti.Fock.exists_expU_eq_maxCompact`), every element of
-`TauCeti.Fock.unitaryGroup ε` factors as a product `TauCeti.expU X * TauCeti.expU Y` of two
-exponentials (`TauCeti.DiscreteSeries.exists_eq_expU_mul_expU`).
+Let $`n` be a finite index type and $`\varepsilon, \varepsilon' : n \to \mathbb{Z}^x` sign vectors.
+Combining the polar decomposition {name}`Matrix.unitaryGroupOf.cartanHomeomorph` with exponential
+surjectivity onto the maximal compact subgroup ({name}`TauCeti.Fock.exists_expU_eq_maxCompact`),
+every element of {name}`TauCeti.Fock.unitaryGroup` ε factors as a product
+{name}`TauCeti.expU` X times {name}`TauCeti.expU` Y of two exponentials
+({forward}`TauCeti.DiscreteSeries.exists_eq_expU_mul_expU`).
 
-Furthermore, the two Cartan factors of `g` are its polar unitary factor and `log √(g⋆ g)`, so
-both commute with whatever self-adjoint matrix `g` commutes with
-(`Matrix.unitaryGroupOf.commute_cartanHomeomorph_symm_apply_fst`,
-`Matrix.unitaryGroupOf.commute_cartanHomeomorph_symm_apply_snd`). Hence both factors
-preserve any block-diagonal centralizer
-`TauCeti.Fock.blockDiagonalSubalgebra ε'`, yielding a real-analytic path from `1` to `g` inside
-`TauCeti.Fock.unitaryGroup ε` staying in `TauCeti.Fock.blockDiagonalSubalgebra ε'`
-(`TauCeti.DiscreteSeries.exists_analytic_path`).
+Furthermore, the two Cartan factors of $`g` are its polar unitary factor and
+$`\log \sqrt{g^\star g}`, so both commute with whatever self-adjoint matrix $`g` commutes with
+({name}`Matrix.unitaryGroupOf.commute_cartanHomeomorph_symm_apply_fst`,
+{name}`Matrix.unitaryGroupOf.commute_cartanHomeomorph_symm_apply_snd`). Hence both factors preserve
+any block-diagonal centralizer {name}`TauCeti.Fock.blockDiagonalSubalgebra` ε', yielding a
+real-analytic path from $`1` to $`g` inside {name}`TauCeti.Fock.unitaryGroup` ε staying in
+{name}`TauCeti.Fock.blockDiagonalSubalgebra` ε'
+({forward}`TauCeti.DiscreteSeries.exists_analytic_path`).
 
 ## Main results
 
-* `TauCeti.DiscreteSeries.exists_eq_expU_mul_expU`: every `g ∈ TauCeti.Fock.unitaryGroup ε` is a
-  product `TauCeti.expU X * TauCeti.expU Y` of two exponentials from
-  `Matrix.unitaryLieAlgebraOf (TauCeti.Fock.signMatrix ε)`.
-* `TauCeti.DiscreteSeries.exists_analytic_path`: for arbitrary sign vectors `ε, ε' : n → ℤˣ`,
-  every `g ∈ TauCeti.Fock.unitaryGroup ε` in `TauCeti.Fock.blockDiagonalSubalgebra ε'` is joined
-  to `1` by a real-analytic path in `TauCeti.Fock.unitaryGroup ε` staying inside
-  `TauCeti.Fock.blockDiagonalSubalgebra ε'`.
+* {forward}`TauCeti.DiscreteSeries.exists_eq_expU_mul_expU`: every g in
+  {name}`TauCeti.Fock.unitaryGroup` ε is a product {name}`TauCeti.expU` X times {name}`TauCeti.expU`
+  Y of two exponentials from {name}`Matrix.unitaryLieAlgebraOf` of {name}`TauCeti.Fock.signMatrix`
+  ε.
+* {forward}`TauCeti.DiscreteSeries.exists_analytic_path`: for arbitrary sign vectors
+  $`\varepsilon, \varepsilon' : n \to \mathbb{Z}^x`, every $`g` ∈ {name}`TauCeti.Fock.unitaryGroup`
+  ε in {name}`TauCeti.Fock.blockDiagonalSubalgebra` ε' is joined to $`1` by a real-analytic path
+  in {name}`TauCeti.Fock.unitaryGroup` ε staying inside
+  {name}`TauCeti.Fock.blockDiagonalSubalgebra` ε'.
 
 ## Provenance
 
-Adapted from `New.exists_eq_expU_mul_expU` and `New.exists_analytic_path`
-(`src/Lib/DiscreteSeries/Holomorphic/HighestVectorExtension.lean`) of `grh-lean`
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC), generalized to arbitrary sign partitions `ε'` via the explicit
-Cartan factors of `Matrix.unitaryGroupOf.cartanHomeomorph`.
+Adapted from the source's lemma New.exists_eq_expU_mul_expU and the source's lemma
+New.exists_analytic_path
+([src/Lib/DiscreteSeries/Holomorphic/HighestVectorExtension.lean][HighestVectorExtension]) of
+[grh-lean](https://github.com/lsernau/grh-lean) (commit [72fead1][grhlean-72fead1], Apache 2.0,
+Copyright 2026 Anthropic, PBC), generalized to arbitrary sign partitions $`\varepsilon'` via the
+explicit Cartan factors of {name}`Matrix.unitaryGroupOf.cartanHomeomorph`.
+
+[HighestVectorExtension]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Holomorphic/HighestVectorExtension.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -106,17 +116,19 @@ private theorem exists_eq_expU_mul_expU_of_mem {ε ε' : n → ℤˣ} (g : TauCe
   rw [Subgroup.coe_mul, Units.val_mul, hX_val, TauCeti.coe_expU]
   exact hmul
 
-/-- Every element of `TauCeti.Fock.unitaryGroup ε` is a product `expU X * expU Y` of two
-exponentials from `Matrix.unitaryLieAlgebraOf (TauCeti.Fock.signMatrix ε)`. -/
+/-- Every element of {lean}`TauCeti.Fock.unitaryGroup ε` is a product
+$`\operatorname{expU}(X) \cdot \operatorname{expU}(Y)` of two exponentials from
+{lean}`Matrix.unitaryLieAlgebraOf (TauCeti.Fock.signMatrix ε)`. -/
 theorem exists_eq_expU_mul_expU {ε : n → ℤˣ} (g : TauCeti.Fock.unitaryGroup ε) :
     ∃ X Y : Matrix.unitaryLieAlgebraOf (TauCeti.Fock.signMatrix ε),
       g = TauCeti.expU X * TauCeti.expU Y := by
   obtain ⟨X, Y, hmul, -, -⟩ := exists_eq_expU_mul_expU_of_mem (ε' := 1) g (by simp)
   exact ⟨X, Y, hmul⟩
 
-/-- For arbitrary sign vectors `ε, ε' : n → ℤˣ`, every element of `TauCeti.Fock.unitaryGroup ε`
-lying in `TauCeti.Fock.blockDiagonalSubalgebra ε'` is joined to `1` by a real-analytic path in
-`TauCeti.Fock.unitaryGroup ε` staying inside `TauCeti.Fock.blockDiagonalSubalgebra ε'`. -/
+/-- For arbitrary sign vectors $`\varepsilon, \varepsilon' : n \to \mathbb{Z}^x`, every element of
+{lean}`TauCeti.Fock.unitaryGroup ε` lying in {lean}`TauCeti.Fock.blockDiagonalSubalgebra ε'` is
+joined to $`1` by a real-analytic path in {lean}`TauCeti.Fock.unitaryGroup ε` staying inside
+{lean}`TauCeti.Fock.blockDiagonalSubalgebra ε'`. -/
 theorem exists_analytic_path {ε ε' : n → ℤˣ} (g : TauCeti.Fock.unitaryGroup ε)
     (hg : ((g : GL n ℂ) : Matrix n n ℂ) ∈ TauCeti.Fock.blockDiagonalSubalgebra ε') :
     ∃ c : ℝ → TauCeti.Fock.unitaryGroup ε,

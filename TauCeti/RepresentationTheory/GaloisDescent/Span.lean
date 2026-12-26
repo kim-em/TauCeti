@@ -9,24 +9,27 @@ public import Mathlib.Algebra.Ring.Action.Basic
 public import Mathlib.RepresentationTheory.Invariants
 import TauCeti.RepresentationTheory.GaloisDescent.FiniteIndex
 
+set_option doc.verso true
+
 /-!
 # Invariant vectors span a semilinear representation
 
-Let a finite group `G` act faithfully on a field `L` by ring automorphisms, for instance the
-automorphism group of `L` over a commutative ring `k` when that group is finite. Every
-semilinear representation of `G` on an `L`-vector space is spanned over `L` by its invariant
+Let a finite group $`G` act faithfully on a field $`L` by ring automorphisms, for instance the
+automorphism group of $`L` over a commutative ring $`k` when that group is finite. Every
+semilinear representation of $`G` on an $`L`-vector space is spanned over $`L` by its invariant
 vectors. No finite-dimensionality of the vector space is required. This is the surjectivity
 step in Galois descent, applied in particular to the coordinate algebra of a split torus with a
 Galois action on its character lattice.
 
-The result has no characteristic restriction and does not require the order of `G` to be
-invertible in `L`.
+The result has no characteristic restriction and does not require the order of $`G` to be
+invertible in $`L`.
 
-It is the case `U = ⊥`, `j = id` of `TauCeti.GaloisDescent.mem_span_invariants_of_finiteIndex`.
+It is the case $`U = \bot`, $`j = \operatorname{id}` of
+{name}`TauCeti.GaloisDescent.mem_span_invariants_of_finiteIndex`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Appendix A.64 (Galois descent).
+* J. S. Milne, _Algebraic Groups_ (2017), Appendix A.64 (Galois descent).
 -/
 
 public section
@@ -37,9 +40,9 @@ variable {k G L V : Type*} [CommRing k] [Group G] [Field L]
 variable [MulSemiringAction G L] [FaithfulSMul G L] [Finite G]
 variable [AddCommGroup V] [Module k V] [Module L V]
 
-/-- Invariant vectors of a semilinear representation of a finite group `G` acting faithfully on
-the field `L` span the representation over `L`. This applies to the automorphism group of any
-extension `L / k` for which that group is finite; the extension need not be Galois. -/
+/-- Invariant vectors of a semilinear representation of a finite group {lean}`G` acting faithfully
+on the field {lean}`L` span the representation over {lean}`L`. This applies to the automorphism
+group of any extension $`L / k` for which that group is finite; the extension need not be Galois. -/
 theorem span_invariants_eq_top
     {ρ : Representation k G V}
     (hsemi : ∀ (g : G) (a : L) (v : V), ρ g (a • v) = (g • a) • ρ g v) :

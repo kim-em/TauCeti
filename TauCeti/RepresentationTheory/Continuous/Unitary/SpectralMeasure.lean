@@ -14,73 +14,83 @@ public import Mathlib.Analysis.CStarAlgebra.GelfandDuality
 public import Mathlib.GroupTheory.SemidirectProduct
 import TauCeti.Analysis.CStarAlgebra.Generated
 import TauCeti.Analysis.InnerProductSpace.ProjValMeasure.Null
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral measure of a unitary representation of a discrete abelian group
 
-Let `π` be a unitary representation of a discrete abelian group `G` on a complex Hilbert space
-`H`, written additively as `π : ContRepresentation ℂ (Multiplicative G) H`, and let
-`PontryaginDual G` be the Pontryagin dual of `G`, a compact abelian group. This file constructs
-the projection-valued measure `P` on `PontryaginDual G` with
+Let $`\pi` be a unitary representation of a discrete abelian group $`G` on a complex Hilbert space
+$`H`, written additively as
+$`\pi : \operatorname{ContRepresentation}(\mathbb{C}, \operatorname{Multiplicative}(G), H)`, and let
+{name}`PontryaginDual` of $`G` be the Pontryagin dual of $`G`, a compact abelian group. This file
+constructs the projection-valued measure $`P` on {name}`PontryaginDual` of $`G` with
 
-`π g = ∫ χ(g) dP(χ)`,
+$`\pi(g) = \int \chi(g) \, dP(\chi)`,
 
 the spectral theorem of Stone, Naimark, Ambrose and Godement for discrete abelian groups. For
-`G = ℤⁿ` the dual is the torus `𝕋ⁿ`, and `P` decomposes a representation of `ℤⁿ` over the
-characters of `ℤⁿ`.
+$`G = \mathbb{Z}^n` the dual is the torus $`\mathbb{T}^n`, and $`P` decomposes a representation of
+$`\mathbb{Z}^n` over the characters of $`\mathbb{Z}^n`.
 
-The operators `π g` are commuting unitaries, so they generate a commutative unital C⋆-algebra
-`A`. Restricting a character of `A` to the operators `π g` gives a continuous character of `G`;
-composing with the inverse Gelfand transform of `A`, this yields a unital star homomorphism
-`C(PontryaginDual G, ℂ) → (H →L[ℂ] H)`, the spectral calculus of `π`, sending the evaluation
-character `χ ↦ χ g` to `π g`. Its projection-valued measure
-`TauCeti.ProjValMeasure.ofRepresentation` is the spectral measure. The evaluation characters span
-a dense subspace of `C(PontryaginDual G, ℂ)` (`PontryaginDual.dense_span_evalBoundedContinuous`),
-so both objects are determined by the values `π g`.
+The operators $`\pi g` are commuting unitaries, so they generate a commutative unital C⋆-algebra
+$`A`. Restricting a character of $`A` to the operators $`\pi g` gives a continuous character of
+$`G`; composing with the inverse Gelfand transform of $`A`, this yields a unital star homomorphism
+$`C(\operatorname{PontryaginDual}(G), \mathbb{C}) \to (H \to_{L[\mathbb{C}]} H)`,
+the spectral calculus of $`\pi`, sending the evaluation character $`\chi \mapsto \chi g` to
+$`\pi g`. Its projection-valued measure {name}`TauCeti.ProjValMeasure.ofRepresentation` is the
+spectral measure. The evaluation characters
+span a dense subspace of $`C(\operatorname{PontryaginDual}(G), \mathbb{C})`
+({name}`PontryaginDual.dense_span_evalBoundedContinuous`), so both objects are determined by the
+values $`\pi g`.
 
-The trivial character carries the invariant vectors: the spectral projection of `{1}` is the
-projection onto the `π`-invariant vectors. Hence `π` has no nonzero invariant vector exactly
-when `P({1}) = 0`.
+The trivial character carries the invariant vectors: the spectral projection of $`\{1\}` is the
+projection onto the $`\pi`-invariant vectors. Hence $`\pi` has no nonzero invariant vector exactly
+when $`P(\{1\}) = 0`.
 
-The spectral measure is natural in the group and in the Hilbert space. Restricting `π` along a
-homomorphism `f` pushes `P` forward along the dual homomorphism `χ ↦ χ ∘ f`, and a unitary
-intertwining two representations intertwines their spectral projections. Combining the two, a
-unitary `U` with `U π(g) = π'(f g) U` satisfies `U P(B) = P'({χ | χ ∘ f ∈ B}) U`. For a unitary
-representation `ρ` of a semidirect product `G ⋊[φ] K` this says that `ρ k` moves the spectral
-measure of `ρ` restricted to `G` by the map `χ ↦ χ ∘ φ k` on the characters of `G`, and likewise
-for the diagonal measures `B ↦ ‖P(B) ξ‖²`. For `ℤ² ⋊ SL₂(ℤ)` this is the equivariance of the
-spectral measure on the torus `𝕋²` under the dual action of `SL₂(ℤ)`, the starting point of the
-spectral proof of relative property (T) of `(ℤ² ⋊ SL₂(ℤ), ℤ²)`.
+The spectral measure is natural in the group and in the Hilbert space. Restricting $`\pi` along a
+homomorphism $`f` pushes $`P` forward along the dual homomorphism $`\chi \mapsto \chi \circ f`, and
+a unitary intertwining two representations intertwines their spectral projections. Combining the
+two, a unitary $`U` with $`U \pi(g) = \pi'(f g) U` satisfies
+$`U P(B) = P'(\{\chi \mid \chi \circ f \in B\}) U`. For a unitary representation $`\rho` of a
+semidirect product $`G \rtimes[\varphi] K` this says that $`\rho k` moves the spectral measure of
+$`\rho` restricted to $`G` by the map $`\chi \mapsto \chi \circ \varphi k` on the characters of
+$`G`, and likewise for the diagonal measures $`B \mapsto \|P(B) \xi\|^2`. For
+$`\mathbb{Z}^2 \rtimes \operatorname{SL}_2(\mathbb{Z})` this is the equivariance of the spectral
+measure on the torus $`\mathbb{T}^2` under the dual action of $`\operatorname{SL}_2(\mathbb{Z})`,
+the starting point of the spectral proof of relative property (T) of
+$`(\mathbb{Z}^2 \rtimes \operatorname{SL}_2(\mathbb{Z}), \mathbb{Z}^2)`.
 
 ## Main declarations
 
-* `ContRepresentation.spectralStarAlgHom`: the spectral calculus of `π`, and its
-  characterization `ContRepresentation.eq_spectralStarAlgHom_iff`.
-* `ContRepresentation.spectralPVM`: the spectral measure of `π`.
-* `ContRepresentation.integral_spectralPVM_evalBoundedContinuous`: `∫ χ(g) dP(χ) = π g`.
-* `ContRepresentation.integral_diag_spectralPVM`: the diagonal measure of `ξ` has
-  Fourier–Stieltjes transform `g ↦ ⟪ξ, π g ξ⟫`.
-* `ContRepresentation.eq_spectralPVM_iff`: uniqueness among projection-valued measures with
+* {forward}`ContRepresentation.spectralStarAlgHom`: the spectral calculus of $`\pi`, and its
+  characterization {forward}`ContRepresentation.eq_spectralStarAlgHom_iff`.
+* {forward}`ContRepresentation.spectralPVM`: the spectral measure of $`\pi`.
+* {forward}`ContRepresentation.integral_spectralPVM_evalBoundedContinuous`:
+  $`\int \chi(g) \, dP(\chi) = \pi(g)`.
+* {forward}`ContRepresentation.integral_diag_spectralPVM`: the diagonal measure of $`\xi` has
+  Fourier–Stieltjes transform $`g \mapsto \langle \xi, \pi(g) \xi \rangle`.
+* {forward}`ContRepresentation.eq_spectralPVM_iff`: uniqueness among projection-valued measures with
   regular diagonal measures.
-* `ContRepresentation.forall_commute_spectralPVM_proj_iff`: the operators commuting with the
-  spectral measure are those commuting with `π`.
-* `ContRepresentation.range_spectralPVM_proj_singleton_one`: `P({1})` projects onto the
-  `π`-invariant vectors.
-* `ContRepresentation.spectralPVM_restrict`: restriction along a homomorphism pushes the spectral
-  measure forward along the dual homomorphism.
-* `ContRepresentation.apply_spectralPVM_proj_of_intertwines_restrict`,
-  `ContRepresentation.map_diag_spectralPVM_of_intertwines_restrict`: equivariance of the spectral
-  projections and diagonal measures under a unitary intertwiner.
-* `ContRepresentation.apply_inr_spectralPVM_restrict_inl_proj`,
-  `ContRepresentation.map_diag_spectralPVM_restrict_inl_apply_inr`: equivariance of the spectral
-  measure of the normal abelian factor of a semidirect product.
+* {forward}`ContRepresentation.forall_commute_spectralPVM_proj_iff`: the operators commuting with
+  the spectral measure are those commuting with $`\pi`.
+* {forward}`ContRepresentation.range_spectralPVM_proj_singleton_one`: $`P(\{1\})` projects onto the
+  $`\pi`-invariant vectors.
+* {forward}`ContRepresentation.spectralPVM_restrict`: restriction along a homomorphism pushes the
+  spectral measure forward along the dual homomorphism.
+* {forward}`ContRepresentation.apply_spectralPVM_proj_of_intertwines_restrict`,
+  {forward}`ContRepresentation.map_diag_spectralPVM_of_intertwines_restrict`: equivariance of the
+  spectral projections and diagonal measures under a unitary intertwiner.
+* {forward}`ContRepresentation.apply_inr_spectralPVM_restrict_inl_proj`,
+  {forward}`ContRepresentation.map_diag_spectralPVM_restrict_inl_apply_inr`: equivariance of the
+  spectral measure of the normal abelian factor of a semidirect product.
 
 ## References
 
-* G. B. Folland, *A Course in Abstract Harmonic Analysis*, 2nd ed., CRC Press (2016), §4.4.
-* B. Bekka, P. de la Harpe and A. Valette, *Kazhdan's Property (T)*, Cambridge University Press
+* G. B. Folland, _A Course in Abstract Harmonic Analysis_, 2nd ed., CRC Press (2016), §4.4.
+* B. Bekka, P. de la Harpe and A. Valette, _Kazhdan's Property (T)_, Cambridge University Press
   (2008), Appendix D.
-* C. Anantharaman and S. Popa, *An Introduction to II₁ Factors*, Example 14.2.8.
+* C. Anantharaman and S. Popa, _An Introduction to II₁ Factors_, Example 14.2.8.
 -/
 
 public section
@@ -98,7 +108,7 @@ variable {G : Type*} [AddCommGroup G]
 
 namespace SpectralPVM
 
-/-- The operator `π g`, as a unitary. -/
+/-- The operator {lean}`π g`, as a unitary. -/
 private def unitaryOp (hπ : π.IsUnitary) (g : Multiplicative G) : unitary (H →L[ℂ] H) :=
   ⟨π g, hπ.mem_unitary g⟩
 
@@ -106,7 +116,7 @@ private theorem coe_unitaryOp (hπ : π.IsUnitary) (g : Multiplicative G) :
     (unitaryOp hπ g : H →L[ℂ] H) = π g :=
   rfl
 
-/-- The closed star algebra generated by the unitaries `π g`. -/
+/-- The closed star algebra generated by the unitaries $`\pi g`. -/
 private def algebra (hπ : π.IsUnitary) : StarSubalgebra ℂ (H →L[ℂ] H) :=
   generatedCStarAlgebra fun g => (unitaryOp hπ g : H →L[ℂ] H)
 
@@ -142,7 +152,7 @@ private theorem apply_mem_algebra (hπ : π.IsUnitary) (g : Multiplicative G) :
     π g ∈ algebra hπ :=
   mem_generatedCStarAlgebra _ g
 
-/-- An operator of `π`, as an element of the generated algebra. -/
+/-- An operator of {lean}`π`, as an element of the generated algebra. -/
 private def op (hπ : π.IsUnitary) (g : Multiplicative G) : algebra hπ :=
   ⟨π g, apply_mem_algebra hπ g⟩
 
@@ -157,7 +167,8 @@ private theorem op_mul (hπ : π.IsUnitary) (g h : Multiplicative G) :
 private theorem op_one (hπ : π.IsUnitary) : op hπ 1 = 1 :=
   Subtype.ext (map_one π)
 
-/-- A character of the generated algebra takes values of modulus one on the operators of `π`. -/
+/-- A character of the generated algebra takes values of modulus one on the operators of {lean}`π`.
+-/
 private theorem apply_op_mem_sphere (hπ : π.IsUnitary) (ω : characterSpace ℂ (algebra hπ))
     (g : Multiplicative G) : ω (op hπ g) ∈ Submonoid.unitSphere ℂ := by
   have h : star (ω (op hπ g)) * ω (op hπ g) = 1 := by
@@ -166,7 +177,7 @@ private theorem apply_op_mem_sphere (hπ : π.IsUnitary) (ω : characterSpace �
   refine mem_sphere_zero_iff_norm.2 ((pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 ?_)
   exact_mod_cast h
 
-/-- The value of a character of the generated algebra on an operator of `π`, as a point of the
+/-- The value of a character of the generated algebra on an operator of {lean}`π`, as a point of the
 circle. -/
 private def circleValue (hπ : π.IsUnitary) (ω : characterSpace ℂ (algebra hπ))
     (g : Multiplicative G) : Circle :=
@@ -179,7 +190,7 @@ private theorem coe_circleValue (hπ : π.IsUnitary) (ω : characterSpace ℂ (a
 variable [TopologicalSpace G] [DiscreteTopology G]
 
 /-- The group character obtained by restricting a character of the generated algebra to the
-operators of `π`. -/
+operators of {lean}`π`. -/
 private def toDual (hπ : π.IsUnitary) (ω : characterSpace ℂ (algebra hπ)) :
     PontryaginDual (Multiplicative G) where
   toFun := circleValue hπ ω
@@ -206,17 +217,17 @@ open PontryaginDual (evalBoundedContinuous starAlgHom_ext
 
 variable [TopologicalSpace G] [DiscreteTopology G]
 
-/-- The **spectral calculus** of a unitary representation `π` of a discrete abelian group `G`: the
-unital star homomorphism from the continuous functions on the compact Pontryagin dual of `G` to the
-bounded operators, sending the evaluation character `χ ↦ χ g` to `π g`
-(`spectralStarAlgHom_evalBoundedContinuous`). It is the only such star homomorphism
-(`eq_spectralStarAlgHom_iff`). -/
+/-- The *spectral calculus* of a unitary representation {lean}`π` of a discrete abelian group
+{lean}`G`: the unital star homomorphism from the continuous functions on the compact Pontryagin dual
+of {lean}`G` to the bounded operators, sending the evaluation character $`\chi \mapsto \chi g` to
+$`\pi g` ({forward}`spectralStarAlgHom_evalBoundedContinuous`). It is the only such star
+homomorphism ({forward}`eq_spectralStarAlgHom_iff`). -/
 def spectralStarAlgHom (hπ : π.IsUnitary) :
     C(PontryaginDual (Multiplicative G), ℂ) →⋆ₐ[ℂ] (H →L[ℂ] H) :=
   ((algebra hπ).subtype.comp (gelfandStarTransform (algebra hπ)).symm.toStarAlgHom).comp
     (ContinuousMap.compStarAlgHom' ℂ ℂ ⟨toDual hπ, continuous_toDual hπ⟩)
 
-/-- The spectral calculus sends the evaluation character at `g` to `π g`. -/
+/-- The spectral calculus sends the evaluation character at {lean}`g` to {lean}`π g`. -/
 @[simp]
 theorem spectralStarAlgHom_evalBoundedContinuous (hπ : π.IsUnitary) (g : G) :
     π.spectralStarAlgHom hπ (evalBoundedContinuous g).toContinuousMap = π (.ofAdd g) := by
@@ -225,9 +236,9 @@ theorem spectralStarAlgHom_evalBoundedContinuous (hπ : π.IsUnitary) (g : G) :
     ContinuousMap.ext fun ω => by simp [coe_toDual_apply]
   simp [spectralStarAlgHom, ← h, op]
 
-/-- **Uniqueness of the spectral calculus.** A unital star homomorphism from the continuous
-functions on the Pontryagin dual is the spectral calculus of `π` iff it sends each evaluation
-character at `g` to `π g`. -/
+/-- *Uniqueness of the spectral calculus.* A unital star homomorphism from the continuous
+functions on the Pontryagin dual is the spectral calculus of {lean}`π` iff it sends each evaluation
+character at $`g` to $`\pi g`. -/
 theorem eq_spectralStarAlgHom_iff (hπ : π.IsUnitary)
     (φ : C(PontryaginDual (Multiplicative G), ℂ) →⋆ₐ[ℂ] (H →L[ℂ] H)) :
     φ = π.spectralStarAlgHom hπ ↔
@@ -235,7 +246,8 @@ theorem eq_spectralStarAlgHom_iff (hπ : π.IsUnitary)
   refine ⟨fun h g => by rw [h, spectralStarAlgHom_evalBoundedContinuous], fun h => ?_⟩
   exact starAlgHom_ext fun g => by rw [h, spectralStarAlgHom_evalBoundedContinuous]
 
-/-- An operator commuting with every `π g` commutes with the whole spectral calculus of `π`. -/
+/-- An operator commuting with every $`\pi g` commutes with the whole spectral calculus of
+{lean}`π`. -/
 theorem commute_spectralStarAlgHom (hπ : π.IsUnitary) {A : H →L[ℂ] H}
     (hA : ∀ g, Commute A (π g)) (f : C(PontryaginDual (Multiplicative G), ℂ)) :
     Commute A (π.spectralStarAlgHom hπ f) := by
@@ -254,11 +266,12 @@ section Measure
 variable [MeasurableSpace (PontryaginDual (Multiplicative G))]
   [BorelSpace (PontryaginDual (Multiplicative G))]
 
-/-- The **spectral measure** of a unitary representation `π` of a discrete abelian group `G`: the
-projection-valued measure on the compact Pontryagin dual of `G` of the spectral calculus of `π`.
-Integrating the evaluation character `χ ↦ χ g` against it gives `π g`
-(`integral_spectralPVM_evalBoundedContinuous`), and it is the only projection-valued measure
-with regular diagonal measures doing so (`eq_spectralPVM_iff`). -/
+/-- The *spectral measure* of a unitary representation {lean}`π` of a discrete abelian group
+{lean}`G`: the projection-valued measure on the compact Pontryagin dual of {lean}`G` of the spectral
+calculus of {lean}`π`. Integrating the evaluation character $`\chi \mapsto \chi g` against it gives
+$`\pi g` ({forward}`integral_spectralPVM_evalBoundedContinuous`), and it is the only
+projection-valued measure with regular diagonal measures doing so ({forward}`eq_spectralPVM_iff`).
+-/
 def spectralPVM (hπ : π.IsUnitary) :
     ProjValMeasure (PontryaginDual (Multiplicative G)) H :=
   ProjValMeasure.ofRepresentation (π.spectralStarAlgHom hπ)
@@ -277,24 +290,24 @@ theorem integral_spectralPVM_ofContinuousMap (hπ : π.IsUnitary)
       π.spectralStarAlgHom hπ f :=
   ProjValMeasure.integral_ofRepresentation_ofContinuousMap _ f
 
-/-- **Recovery of the representation.** Integrating the evaluation character at `g` against the
-spectral measure gives `π g`. -/
+/-- *Recovery of the representation.* Integrating the evaluation character at {lean}`g` against the
+spectral measure gives {lean}`π g`. -/
 theorem integral_spectralPVM_evalBoundedContinuous (hπ : π.IsUnitary) (g : G) :
     (π.spectralPVM hπ).integral
         (BoundedBorelFunction.ofContinuousMap (evalBoundedContinuous g).toContinuousMap) =
       π (.ofAdd g) := by
   simp
 
-/-- The diagonal measure of `ξ` has Fourier–Stieltjes transform the matrix coefficient
-`g ↦ ⟪ξ, π g ξ⟫`. -/
+/-- The diagonal measure of {lean}`ξ` has Fourier–Stieltjes transform the matrix coefficient
+$`g \mapsto \langle \xi, \pi(g) \xi \rangle`. -/
 theorem integral_diag_spectralPVM (hπ : π.IsUnitary) (ξ : H) (g : G) :
     ∫ χ, (χ (.ofAdd g) : ℂ) ∂(π.spectralPVM hπ).diag ξ = ⟪ξ, π (.ofAdd g) ξ⟫_ℂ := by
   simpa using (π.spectralPVM hπ).integral_diag_eq_inner_integral
     (BoundedBorelFunction.ofContinuousMap (evalBoundedContinuous g).toContinuousMap) ξ
 
-/-- **Uniqueness of the spectral measure.** A projection-valued measure on the Pontryagin dual
-with regular diagonal measures is the spectral measure of `π` iff integrating each evaluation
-character at `g` against it gives `π g`. -/
+/-- *Uniqueness of the spectral measure.* A projection-valued measure on the Pontryagin dual
+with regular diagonal measures is the spectral measure of {lean}`π` iff integrating each evaluation
+character at $`g` against it gives $`\pi g`. -/
 theorem eq_spectralPVM_iff (hπ : π.IsUnitary)
     (P : ProjValMeasure (PontryaginDual (Multiplicative G)) H)
     (hP : ∀ ξ, (P.diag ξ).Regular) :
@@ -307,15 +320,15 @@ theorem eq_spectralPVM_iff (hπ : π.IsUnitary)
     P.integral.comp BoundedBorelFunction.ofContinuousMap
   exact congr($((π.eq_spectralStarAlgHom_iff hπ Ψ).2 h) f)
 
-/-- **Commutant of the spectral measure.** An operator commutes with every spectral projection of
-`π` iff it commutes with every `π g`. -/
+/-- *Commutant of the spectral measure.* An operator commutes with every spectral projection of
+{lean}`π` iff it commutes with every $`\pi g`. -/
 theorem forall_commute_spectralPVM_proj_iff (hπ : π.IsUnitary) (A : H →L[ℂ] H) :
     (∀ B hB, Commute A ((π.spectralPVM hπ).proj B hB)) ↔ ∀ g, Commute A (π g) := by
   rw [spectralPVM, ProjValMeasure.forall_commute_proj_ofRepresentation_iff]
   refine ⟨fun h g => ?_, fun h => π.commute_spectralStarAlgHom hπ h⟩
   simpa using h (evalBoundedContinuous g.toAdd).toContinuousMap
 
-/-- Each `π g` fixes the range of the spectral projection of the trivial character. -/
+/-- Each {lean}`π g` fixes the range of the spectral projection of the trivial character. -/
 theorem apply_spectralPVM_proj_singleton_one (hπ : π.IsUnitary) (g : Multiplicative G)
     (ξ : H) :
     π g ((π.spectralPVM hπ).proj {1} (measurableSet_singleton 1) ξ) =
@@ -338,7 +351,7 @@ theorem apply_spectralPVM_proj_singleton_one (hπ : π.IsUnitary) (g : Multiplic
     _ = P.proj {1} (measurableSet_singleton 1) ξ := by
         rw [← map_mul, hmul, P.integral_indicator]
 
-/-- The diagonal measure of a `π`-invariant vector is carried by the trivial character. -/
+/-- The diagonal measure of a {lean}`π`-invariant vector is carried by the trivial character. -/
 private theorem diag_spectralPVM_compl_singleton_one (hπ : π.IsUnitary) {ξ : H}
     (hξ : ξ ∈ π.invariants) : (π.spectralPVM hπ).diag ξ {1}ᶜ = 0 := by
   set μ := (π.spectralPVM hπ).diag ξ
@@ -367,16 +380,16 @@ private theorem diag_spectralPVM_compl_singleton_one (hπ : π.IsUnitary) {ξ : 
   exact hμK.ne' (measure_mono_null ht ((measure_biUnion_null_iff t.countable_toSet).2
     fun g _ => hae g))
 
-/-- **Invariant vectors.** A vector is fixed by the spectral projection of the trivial character
-iff it is `π`-invariant. -/
+/-- *Invariant vectors.* A vector is fixed by the spectral projection of the trivial character
+iff it is {lean}`π`-invariant. -/
 theorem spectralPVM_proj_singleton_one_apply_eq_self_iff (hπ : π.IsUnitary) (ξ : H) :
     (π.spectralPVM hπ).proj {1} (measurableSet_singleton 1) ξ = ξ ↔ ξ ∈ π.invariants := by
   refine ⟨fun h g => by rw [← h]; exact apply_spectralPVM_proj_singleton_one hπ g ξ,
     fun hξ => ((π.spectralPVM hπ).proj_apply_eq_self_iff _ ξ).2
       (diag_spectralPVM_compl_singleton_one hπ hξ)⟩
 
-/-- **Invariant vectors.** The spectral projection of the trivial character is the projection onto
-the `π`-invariant vectors. -/
+/-- *Invariant vectors.* The spectral projection of the trivial character is the projection onto
+the {lean}`π`-invariant vectors. -/
 theorem range_spectralPVM_proj_singleton_one (hπ : π.IsUnitary) :
     LinearMap.range ((π.spectralPVM hπ).proj {1} (measurableSet_singleton 1) : H →ₗ[ℂ] H) =
       π.invariants := by
@@ -385,7 +398,7 @@ theorem range_spectralPVM_proj_singleton_one (hπ : π.IsUnitary) :
   rintro ⟨η, rfl⟩ g
   exact apply_spectralPVM_proj_singleton_one hπ g η
 
-/-- The trivial character carries no spectral mass iff `π` has no nonzero invariant vector. -/
+/-- The trivial character carries no spectral mass iff {lean}`π` has no nonzero invariant vector. -/
 theorem spectralPVM_proj_singleton_one_eq_zero_iff (hπ : π.IsUnitary) :
     (π.spectralPVM hπ).proj {1} (measurableSet_singleton 1) = 0 ↔ π.invariants = ⊥ := by
   rw [← range_spectralPVM_proj_singleton_one hπ, ProjValMeasure.proj_eq_zero_iff_range_eq_bot]
@@ -403,8 +416,8 @@ variable [MeasurableSpace (PontryaginDual (Multiplicative G))]
   [BorelSpace (PontryaginDual (Multiplicative G'))]
   {H' : Type*} [NormedAddCommGroup H'] [InnerProductSpace ℂ H'] [CompleteSpace H']
 
-/-- **Naturality of the spectral measure.** Restricting `π` along a homomorphism `f` pushes its
-spectral measure forward along the dual homomorphism `χ ↦ χ ∘ f`. -/
+/-- *Naturality of the spectral measure.* Restricting {lean}`π` along a homomorphism {lean}`f`
+pushes its spectral measure forward along the dual homomorphism $`\chi \mapsto \chi \circ f`. -/
 @[simp]
 theorem spectralPVM_restrict (hπ : π.IsUnitary) (f : Multiplicative G' →ₜ* Multiplicative G) :
     (π.restrict (f : Multiplicative G' →* Multiplicative G)).spectralPVM (hπ.restrict _) =
@@ -427,8 +440,8 @@ theorem spectralPVM_restrict (hπ : π.IsUnitary) (f : Multiplicative G' →ₜ*
     rw [ProjValMeasure.integral_map, h, integral_spectralPVM_evalBoundedContinuous,
       restrict_apply, ofAdd_toAdd, MonoidHom.coe_ofClass]
 
-/-- **Unitary transport of the spectral measure.** A unitary `U` intertwining `π` with `π'`
-intertwines their spectral projections: `U ∘ P_π(B) = P_π'(B) ∘ U`. -/
+/-- *Unitary transport of the spectral measure.* A unitary {lean}`U` intertwining {lean}`π` with
+{lean}`π'` intertwines their spectral projections: $`U \circ P_{\pi}(B) = P_{\pi}'(B) \circ U`. -/
 theorem apply_spectralPVM_proj_of_intertwines {π' : ContRepresentation ℂ (Multiplicative G) H'}
     (hπ : π.IsUnitary) (hπ' : π'.IsUnitary) (U : H ≃ₗᵢ[ℂ] H')
     (hU : ∀ g ξ, U (π g ξ) = π' g (U ξ)) {B : Set (PontryaginDual (Multiplicative G))}
@@ -443,9 +456,10 @@ theorem apply_spectralPVM_proj_of_intertwines {π' : ContRepresentation ℂ (Mul
   rw [h, StarAlgHom.ofRepresentation_proj_conj, LinearIsometryEquiv.conjStarAlgEquiv_apply_apply,
     U.symm_apply_apply]
 
-/-- **Equivariance of the spectral measure.** If a unitary `U` intertwines `π` with the
-restriction of `π'` along a homomorphism `f`, then `U ∘ P_π(B) = P_π'(f̂⁻¹(B)) ∘ U`, where
-`f̂ : χ ↦ χ ∘ f` is the dual homomorphism. -/
+/-- *Equivariance of the spectral measure.* If a unitary {lean}`U` intertwines {lean}`π` with the
+restriction of {lean}`π'` along a homomorphism {lean}`f`, then
+$`U \circ P_{\pi}(B) = P_{\pi}'(\hat{f}^{-1}(B)) \circ U`, where
+$`\hat{f} : \chi \mapsto \chi \circ f` is the dual homomorphism. -/
 theorem apply_spectralPVM_proj_of_intertwines_restrict
     {π' : ContRepresentation ℂ (Multiplicative G') H'} (hπ : π.IsUnitary) (hπ' : π'.IsUnitary)
     (U : H ≃ₗᵢ[ℂ] H') (f : Multiplicative G →ₜ* Multiplicative G')
@@ -457,9 +471,10 @@ theorem apply_spectralPVM_proj_of_intertwines_restrict
   rw [apply_spectralPVM_proj_of_intertwines hπ (hπ'.restrict _) U hU hB,
     spectralPVM_restrict, ProjValMeasure.map_proj]
 
-/-- **Equivariance of the diagonal spectral measures.** If a unitary `U` intertwines `π` with the
-restriction of `π'` along a homomorphism `f`, then pushing the diagonal measure of `U ξ` forward
-along the dual homomorphism `f̂ : χ ↦ χ ∘ f` gives the diagonal measure of `ξ`. -/
+/-- *Equivariance of the diagonal spectral measures.* If a unitary {lean}`U` intertwines {lean}`π`
+with the restriction of {lean}`π'` along a homomorphism {lean}`f`, then pushing the diagonal measure
+of {lean}`U ξ` forward along the dual homomorphism $`\hat{f} : \chi \mapsto \chi \circ f` gives the
+diagonal measure of {lean}`ξ`. -/
 theorem map_diag_spectralPVM_of_intertwines_restrict
     {π' : ContRepresentation ℂ (Multiplicative G') H'} (hπ : π.IsUnitary) (hπ' : π'.IsUnitary)
     (U : H ≃ₗᵢ[ℂ] H') (f : Multiplicative G →ₜ* Multiplicative G')
@@ -480,10 +495,11 @@ open SemidirectProduct (inl inr)
 variable {K : Type*} [Group K] {φ : K →* MulAut (Multiplicative G)}
   {ρ : ContRepresentation ℂ (Multiplicative G ⋊[φ] K) H}
 
-/-- **Equivariance of the spectral measure in a semidirect product.** For a unitary
-representation `ρ` of `G ⋊[φ] K` with `G` discrete abelian, the operator `ρ k` carries the spectral
-projection of a set `B` of characters of `G`, for the restriction of `ρ` to `G`, to the spectral
-projection of `{χ | χ ∘ φ k ∈ B}`. -/
+/-- *Equivariance of the spectral measure in a semidirect product.* For a unitary representation
+{lean}`ρ` of $`G \rtimes[\varphi] K` with {lean}`G` discrete abelian, the operator $`\rho k` carries
+the spectral projection of a set {lean}`B` of characters of {lean}`G`, for the restriction of
+{lean}`ρ` to {lean}`G`, to the spectral projection of $`\{\chi \mid \chi \circ \varphi(k) \in B\}`.
+-/
 theorem apply_inr_spectralPVM_restrict_inl_proj (hρ : ρ.IsUnitary) (k : K)
     {B : Set (PontryaginDual (Multiplicative G))} (hB : MeasurableSet B) (ξ : H) :
     ρ (inr k) (((ρ.restrict inl).spectralPVM (hρ.restrict _)).proj B hB ξ) =
@@ -495,10 +511,10 @@ theorem apply_inr_spectralPVM_restrict_inl_proj (hρ : ρ.IsUnitary) (k : K)
     (hρ.toLinearIsometryEquiv (inr k)) _
     (fun g η => by rw [IsUnitary.coe_toLinearIsometryEquiv]; exact ρ.apply_inr_apply_inl k g η) hB ξ
 
-/-- **Equivariance of the diagonal spectral measures in a semidirect product.** For a unitary
-representation `ρ` of `G ⋊[φ] K` with `G` discrete abelian, pushing the diagonal spectral measure
-of `ρ k ξ`, for the restriction of `ρ` to `G`, forward along `χ ↦ χ ∘ φ k` gives the diagonal
-spectral measure of `ξ`. -/
+/-- *Equivariance of the diagonal spectral measures in a semidirect product.* For a unitary
+representation {lean}`ρ` of $`G \rtimes[\varphi] K` with {lean}`G` discrete abelian, pushing the
+diagonal spectral measure of $`\rho k \xi`, for the restriction of {lean}`ρ` to {lean}`G`, forward
+along $`\chi \mapsto \chi \circ \varphi k` gives the diagonal spectral measure of {lean}`ξ`. -/
 theorem map_diag_spectralPVM_restrict_inl_apply_inr (hρ : ρ.IsUnitary) (k : K) (ξ : H) :
     Measure.map (PontryaginDual.map ⟨(φ k).toMonoidHom, continuous_of_discreteTopology⟩)
         (((ρ.restrict inl).spectralPVM (hρ.restrict _)).diag (ρ (inr k) ξ)) =

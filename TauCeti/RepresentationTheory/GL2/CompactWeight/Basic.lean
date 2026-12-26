@@ -14,44 +14,57 @@ public import TauCeti.RepresentationTheory.GL2.CompactCayley
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import TauCeti.Analysis.Fourier.AddCircle
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.MatrixFinTwo.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Compact weights of representations of `GL₂(ℂ)`
+# Compact weights of representations of $`\operatorname{GL}_2(\mathbb{C})`
 
-The rotations `r_θ = exp(θJ) = [[cos θ, sin θ], [-sin θ, cos θ]]`, with
-`J = TauCeti.gl2RotationGenerator`, form the compact torus `SO(2)` of `GL₂(ℂ)`. A vector `w` of a
-representation `ρ` has *compact weight* `ℓ ∈ ℤ` when `ρ(r_θ) w = e^{iℓθ} w` for every real `θ`.
+The rotations
+$`r_{\theta} = \exp(\theta J) = [[\cos \theta, \sin \theta], [-\sin \theta, \cos \theta]]`, with
+{forward_lean}`J = TauCeti.gl2RotationGenerator`, form the compact torus $`\operatorname{SO}(2)` of
+$`\operatorname{GL}_2(\mathbb{C})`. A vector $`w` of a representation $`\rho` has _compact weight_
+$`\mathcal{l} \in \mathbb{Z}` when $`\rho(r_{\theta}) w = e^{i \ell \theta} w` for every real
+$`\theta`.
 
-The Cayley matrix `C = [[1, 1], [i, -i]]` (`TauCeti.compactCayley`) has columns the eigenvectors
-`(1, i)` and `(1, -i)` of every `r_θ`, so `r_θ C = C diag(e^{iθ}, e^{-iθ})`
-(`TauCeti.gl2Rotation_mul_gl2Cayley`). Hence `ρ(C)` carries the weight space of weight `l` for the
-diagonal torus into the compact weight space of compact weight `l 0 - l 1`
-(`TauCeti.map_weightSpace_le_compactWeightSpace`). For a rational representation, whose weight
-spaces span it, the compact weight space of `ℓ` is exactly the image under `ρ(C)` of the sum of the
-weight spaces with `l 0 - l 1 = ℓ` (`TauCeti.IsRationalRep.compactWeightSpace_eq_iSup`).
+The Cayley matrix $`C = [[1, 1], [i, -i]]` ({name}`TauCeti.compactCayley`) has columns the
+eigenvectors $`(1, i)` and $`(1, -i)` of every $`r_{\theta}`, so
+$`r_{\theta} C = C \operatorname{diag}(e^{i\theta}, e^{-i\theta})`
+({forward}`TauCeti.gl2Rotation_mul_gl2Cayley`). Hence $`\rho(C)` carries the weight space of weight
+$`l` for the diagonal torus into the compact weight space of compact weight $`l(0) - l(1)`
+({forward}`TauCeti.map_weightSpace_le_compactWeightSpace`). For a rational representation, whose
+weight spaces span it, the compact weight space of $`\mathcal{l}` is exactly the image under
+$`\rho(C)` of the sum of the weight spaces with $`l 0 - l 1 = \mathcal{l}`
+({forward}`TauCeti.IsRationalRep.compactWeightSpace_eq_iSup`).
 
-For the algebraic coefficient `V_(a,b) = Sym^{a-b}(Std) ⊗ det^b` with `a ≥ b`, whose weights are
-the `(a - i, b + i)`, `0 ≤ i ≤ a - b`, the compact weights are therefore the `a - b - 2i`, each with
-multiplicity one.
+For the algebraic coefficient
+$`V_{a,b} = \operatorname{Sym}^{a-b}(\operatorname{Std}) \otimes \det^b` with $`a \ge b`, whose
+weights are the $`(a - i, b + i)`, $`0 \le i \le a - b`, the compact weights are therefore the
+$`a - b - 2i`, each with multiplicity one.
 
 ## Main definitions
 
-* `TauCeti.gl2Rotation θ`: the rotation `r_θ` (`Matrix.SpecialLinearGroup.rotation θ`) as an
-  element of `GL₂(ℂ)`.
-* `TauCeti.compactWeightSpace ρ ℓ`: the vectors on which every `ρ(r_θ)` acts by `e^{iℓθ}`.
+* {forward_lean}`TauCeti.gl2Rotation θ`: the rotation $`r_{\theta}`
+  ({forward_lean}`Matrix.SpecialLinearGroup.rotation θ`) as an element of
+  $`\operatorname{GL}_2(\mathbb{C})`.
+* {forward}`TauCeti.compactWeightSpace` of $`\rho` and $`\ell`: the vectors on which every
+  $`\rho(r_{\theta})` acts by $`e^{i \ell \theta}`.
 
 ## Main results
 
-* `TauCeti.gl2Rotation_add`: `r_{θ + φ} = r_θ r_φ`.
-* `TauCeti.gl2Rotation_mul_gl2Cayley`: `r_θ C = C diag(e^{iθ}, e^{-iθ})`, with
-  `C = TauCeti.gl2Cayley`.
-* `TauCeti.coe_gl2Rotation_eq_exp`: `r_θ = exp(θJ)`.
-* `TauCeti.iSupIndep_compactWeightSpace`: the compact weight spaces are independent.
-* `TauCeti.IsRationalRep.compactWeightSpace_eq_iSup`: for a rational representation, the compact
-  weight space of `ℓ` is the image under `ρ(C)` of the weight spaces with `l 0 - l 1 = ℓ`.
-* `TauCeti.compactWeightSpace_gl2CoefficientRep_ne_bot_iff`: the compact weights of `V_(a,b)` are
-  the `a - b - 2i` with `0 ≤ i ≤ a - b`.
-* `TauCeti.finrank_compactWeightSpace_gl2CoefficientRep`: each has multiplicity one.
+* {forward}`TauCeti.gl2Rotation_add`: $`r_{\theta + \varphi} = r_{\theta} r_{\varphi}`.
+* {forward}`TauCeti.gl2Rotation_mul_gl2Cayley`:
+  $`r_{\theta} C = C \operatorname{diag}(e^{i\theta}, e^{-i\theta})`, with
+  {forward_lean}`C = TauCeti.gl2Cayley`.
+* {forward}`TauCeti.coe_gl2Rotation_eq_exp`: $`r_{\theta} = \exp(\theta J)`.
+* {forward}`TauCeti.iSupIndep_compactWeightSpace`: the compact weight spaces are independent.
+* {forward}`TauCeti.IsRationalRep.compactWeightSpace_eq_iSup`: for a rational representation, the
+  compact weight space of $`\mathcal{l}` is the image under $`\rho(C)` of the weight spaces with
+  $`l 0 - l 1 = \mathcal{l}`.
+* {forward}`TauCeti.compactWeightSpace_gl2CoefficientRep_ne_bot_iff`: the compact weights of
+  $`V_{a,b}` are the $`a - b - 2i` with $`0 \le i \le a - b`.
+* {forward}`TauCeti.finrank_compactWeightSpace_gl2CoefficientRep`: each has multiplicity one.
 -/
 
 public section
@@ -62,29 +75,33 @@ open Complex Matrix Module
 
 namespace TauCeti
 
-/-- The rotation `r_θ = exp(θJ) = [[cos θ, sin θ], [-sin θ, cos θ]]`, with
-`J = TauCeti.gl2RotationGenerator`, as an element of `GL₂(ℂ)`: the image of
-`Matrix.SpecialLinearGroup.rotation θ ∈ SL(2, ℝ)`. -/
+/-- The rotation
+$`r_{\theta} = \exp(\theta J) = [[\cos \theta, \sin \theta], [-\sin \theta, \cos \theta]]`, with
+$`J` = {name}`TauCeti.gl2RotationGenerator`, as an element of $`\operatorname{GL}_2(\mathbb{C})`:
+the image of {lean}`Matrix.SpecialLinearGroup.rotation θ` $`\in \operatorname{SL}(2, \mathbb{R})`.
+-/
 def gl2Rotation (θ : ℝ) : GL (Fin 2) ℂ :=
   SpecialLinearGroup.mapGL ℂ (SpecialLinearGroup.rotation θ)
 
-/-- The matrix of `gl2Rotation θ`. -/
+/-- The matrix of {lean}`gl2Rotation θ`. -/
 @[simp]
 theorem coe_gl2Rotation (θ : ℝ) :
     (gl2Rotation θ : Matrix (Fin 2) (Fin 2) ℂ) = !![cos θ, sin θ; -sin θ, cos θ] := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [gl2Rotation]
 
-/-- The rotation by `0` is the identity. -/
+/-- The rotation by $`0` is the identity. -/
 @[simp]
 theorem gl2Rotation_zero : gl2Rotation 0 = 1 := by
   simp [gl2Rotation]
 
-/-- The rotations form a one-parameter subgroup: `r_{θ + φ} = r_θ r_φ`. -/
+/-- The rotations form a one-parameter subgroup: $`r_{\theta + \varphi} = r_{\theta} r_{\varphi}`.
+-/
 theorem gl2Rotation_add (θ φ : ℝ) : gl2Rotation (θ + φ) = gl2Rotation θ * gl2Rotation φ := by
   rw [gl2Rotation, SpecialLinearGroup.rotation_add, map_mul, gl2Rotation, gl2Rotation]
 
-/-- **The Cayley matrix diagonalizes the rotations**: `r_θ C = C diag(e^{iθ}, e^{-iθ})`. -/
+/-- *The Cayley matrix diagonalizes the rotations*:
+$`r_{\theta} C = C \operatorname{diag}(e^{i\theta}, e^{-i\theta})`. -/
 theorem gl2Rotation_mul_gl2Cayley (θ : ℝ) :
     gl2Rotation θ * gl2Cayley =
       gl2Cayley * GeneralLinearGroup.diagonal ![Circle.toUnits (Circle.exp θ),
@@ -94,8 +111,9 @@ theorem gl2Rotation_mul_gl2Cayley (θ : ℝ) :
     simp [compactCayley_def, mul_diagonal, ← neg_mul, -Circle.exp_neg, exp_mul_I] <;>
     grind [I_sq]
 
-/-- **The rotations are the exponentials of the generator `J`**: `r_θ = exp(θJ)`. Since
-`θJ = C diag(iθ, -iθ) C⁻¹`, this is `TauCeti.gl2Rotation_mul_gl2Cayley`. -/
+/-- *The rotations are the exponentials of the generator {name}`J`*: $`r_{\theta} = \exp(\theta J)`.
+Since $`\theta J = C \operatorname{diag}(i\theta, -i\theta) C^{-1}`, this is
+{name}`TauCeti.gl2Rotation_mul_gl2Cayley`. -/
 theorem coe_gl2Rotation_eq_exp (θ : ℝ) :
     (gl2Rotation θ : Matrix (Fin 2) (Fin 2) ℂ) =
       NormedSpace.exp ((θ : ℂ) • gl2RotationGenerator) := by
@@ -120,8 +138,8 @@ theorem coe_gl2Rotation_eq_exp (θ : ℝ) :
 
 variable {W : Type*} [AddCommGroup W] [Module ℂ W]
 
-/-- The **compact weight space** of compact weight `ℓ ∈ ℤ`: the vectors on which every rotation
-`r_θ` acts by `e^{iℓθ}`. -/
+/-- The *compact weight space* of compact weight $`\mathcal{l} \in \mathbb{Z}`: the vectors on which
+every rotation $`r_{\theta}` acts by $`e^{i \ell \theta}`. -/
 def compactWeightSpace (ρ : Representation ℂ (GL (Fin 2) ℂ) W) (ℓ : ℤ) : Submodule ℂ W :=
   ⨅ θ : ℝ, Module.End.eigenspace (ρ (gl2Rotation θ)) (exp (ℓ * θ * I))
 
@@ -131,13 +149,13 @@ theorem mem_compactWeightSpace_iff (ρ : Representation ℂ (GL (Fin 2) ℂ) W) 
     w ∈ compactWeightSpace ρ ℓ ↔ ∀ θ : ℝ, ρ (gl2Rotation θ) w = exp (ℓ * θ * I) • w := by
   simp [compactWeightSpace]
 
-/-- **The compact weight spaces are independent.** -/
+/-- *The compact weight spaces are independent.* -/
 theorem iSupIndep_compactWeightSpace (ρ : Representation ℂ (GL (Fin 2) ℂ) W) :
     iSupIndep (compactWeightSpace ρ) :=
   (iSupIndep_iInf_eigenspace fun θ : ℝ ↦ ρ (gl2Rotation θ)).comp injective_exp_intCast_mul_mul_I
 
-/-- **The Cayley matrix carries weights to compact weights.** The image under `ρ(C)` of the weight
-space of weight `l` lies in the compact weight space of compact weight `l 0 - l 1`. -/
+/-- *The Cayley matrix carries weights to compact weights.* The image under $`\rho(C)` of the weight
+space of weight {lean}`l` lies in the compact weight space of compact weight {lean}`l 0 - l 1`. -/
 theorem map_weightSpace_le_compactWeightSpace (ρ : Representation ℂ (GL (Fin 2) ℂ) W)
     (l : Fin 2 → ℤ) :
     (weightSpace ρ l).map (ρ gl2Cayley) ≤ compactWeightSpace ρ (l 0 - l 1) := by
@@ -154,9 +172,10 @@ theorem map_weightSpace_le_compactWeightSpace (ρ : Representation ℂ (GL (Fin 
   rw [← mul_apply_eq_comp, ← map_mul, gl2Rotation_mul_gl2Cayley, map_mul, mul_apply_eq_comp,
     apply_of_mem_weightSpace hv, map_smul, hchar]
 
-/-- **The compact weight spaces of a rational representation.** For a rational representation of
-`GL₂(ℂ)`, the compact weight space of `ℓ` is the image under the Cayley matrix of the sum of the
-weight spaces of the weights `l` with `l 0 - l 1 = ℓ`. -/
+/-- *The compact weight spaces of a rational representation.* For a rational representation of
+$`\operatorname{GL}_2(\mathbb{C})`, the compact weight space of {lean}`ℓ` is the image under the
+Cayley matrix of the sum of the weight spaces of the weights $`l` with $`l 0 - l 1 = \mathcal{l}`.
+-/
 theorem IsRationalRep.compactWeightSpace_eq_iSup {ρ : Representation ℂ (GL (Fin 2) ℂ) W}
     (h : IsRationalRep ρ) (ℓ : ℤ) :
     compactWeightSpace ρ ℓ = ⨆ (l : Fin 2 → ℤ) (_ : l 0 - l 1 = ℓ),
@@ -174,7 +193,7 @@ section GL2Coefficient
 
 variable {a b : ℤ}
 
-/-- **The compact weights of `V_(a,b)`** are the `a - b - 2i` with `0 ≤ i ≤ a - b`. -/
+/-- *The compact weights of $`V_{a,b}`* are the $`a - b - 2i` with $`0 \le i \le a - b`. -/
 theorem compactWeightSpace_gl2CoefficientRep_ne_bot_iff (hab : b ≤ a) (ℓ : ℤ) :
     compactWeightSpace (W := GL2CoefficientSpace ℂ a b) (gl2CoefficientRep ℂ a b) ℓ ≠ ⊥ ↔
       ∃ i : ℤ, 0 ≤ i ∧ i ≤ a - b ∧ ℓ = a - b - 2 * i := by
@@ -189,8 +208,8 @@ theorem compactWeightSpace_gl2CoefficientRep_ne_bot_iff (hab : b ≤ a) (ℓ : �
     refine ⟨![a - i, b + i], by simp; omega, ?_⟩
     exact (weightSpace_gl2CoefficientRep_ne_bot_iff weightChar_injective hab _).mpr (by simp; omega)
 
-/-- The compact weight space of `V_(a,b)` of compact weight `a - b - 2i` is the image under the
-Cayley matrix of the weight space of weight `(a - i, b + i)`. -/
+/-- The compact weight space of $`V_{a,b}` of compact weight $`a - b - 2i` is the image under the
+Cayley matrix of the weight space of weight $`(a - i, b + i)`. -/
 theorem compactWeightSpace_gl2CoefficientRep_eq_map (hab : b ≤ a) (i : ℤ) :
     compactWeightSpace (W := GL2CoefficientSpace ℂ a b) (gl2CoefficientRep ℂ a b) (a - b - 2 * i) =
       (weightSpace (W := GL2CoefficientSpace ℂ a b) (gl2CoefficientRep ℂ a b)
@@ -206,7 +225,7 @@ theorem compactWeightSpace_gl2CoefficientRep_eq_map (hab : b ≤ a) (i : ℤ) :
       fin_cases j <;> simp <;> omega
     rw [hl']
 
-/-- **The compact weights of `V_(a,b)` have multiplicity one.** -/
+/-- *The compact weights of $`V_{a,b}` have multiplicity one.* -/
 theorem finrank_compactWeightSpace_gl2CoefficientRep (hab : b ≤ a) {i : ℤ} (hi₀ : 0 ≤ i)
     (hi : i ≤ a - b) :
     finrank ℂ (compactWeightSpace (W := GL2CoefficientSpace ℂ a b) (gl2CoefficientRep ℂ a b)

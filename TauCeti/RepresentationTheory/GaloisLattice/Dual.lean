@@ -10,6 +10,9 @@ public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.Topology.Algebra.OpenSubgroup
 public import TauCeti.RepresentationTheory.GaloisLattice.Basic
 public import TauCeti.RepresentationTheory.GaloisLattice.FiniteQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duals of integral Galois lattices
@@ -17,19 +20,19 @@ public import TauCeti.RepresentationTheory.GaloisLattice.FiniteQuotient
 The contragredient representation on the integral dual of a Galois lattice is again a Galois
 lattice. Continuity is proved using the open kernel of the representation on a finitely generated
 module: it is an open subgroup, and it fixes every linear functional under the contragredient
-action. The integral dual of a finitely generated module is finite free, so no freeness of `V` is
+action. The integral dual of a finitely generated module is finite free, so no freeness of $`V` is
 assumed.
 
 ## Main declaration
 
-* `TauCeti.galoisLatticeProperty_dual`: the integral dual of a Galois lattice,
+* {forward}`TauCeti.galoisLatticeProperty_dual`: the integral dual of a Galois lattice,
   with its contragredient action, is a Galois lattice.
-* `TauCeti.galoisLatticeProperty_contragredient`: transport the contragredient action across a
-  linear equivalence with an integral dual.
+* {forward}`TauCeti.galoisLatticeProperty_contragredient`: transport the contragredient action
+  across a linear equivalence with an integral dual.
 
 ## References
 
-See J. S. Milne, *Algebraic Groups* (2017), Definitions 12.14 and 12.17.
+See J. S. Milne, _Algebraic Groups_ (2017), Definitions 12.14 and 12.17.
 -/
 
 public section

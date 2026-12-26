@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Algebra.OpenSubgroup
 import TauCeti.FieldTheory.Galois.FixedField
 public import TauCeti.RepresentationTheory.GaloisLattice.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite quotients acting on Galois lattices
@@ -24,19 +27,19 @@ which the corresponding split torus can be descended from a finite extension.
 
 ## Main declarations
 
-* `Representation.isOpen_ker_of_finite`: open point stabilizers imply an open kernel on a finite
-  module.
-* `Field.absoluteGaloisGroup.exists_finiteDimensional_normal_fixingSubgroup_le`: every open
+* {forward}`Representation.isOpen_ker_of_finite`: open point stabilizers imply an open kernel on a
+  finite module.
+* {forward}`Field.absoluteGaloisGroup.exists_finiteDimensional_normal_fixingSubgroup_le`: every open
   subgroup of a Galois group contains the fixing subgroup of a finite-dimensional normal
   subextension.
-* `TauCeti.GaloisLatticeCat.actionQuotient`: the finite quotient of the absolute Galois group
-  acting faithfully on a Galois lattice.
-* `TauCeti.GaloisLatticeCat.actionQuotientRepresentation`: the induced representation of that
-  finite quotient.
+* {forward}`TauCeti.GaloisLatticeCat.actionQuotient`: the finite quotient of the absolute Galois
+  group acting faithfully on a Galois lattice.
+* {forward}`TauCeti.GaloisLatticeCat.actionQuotientRepresentation`: the induced representation of
+  that finite quotient.
 
 ## References
 
-See J. S. Milne, *Algebraic Groups* (2017), Theorem 12.23 and Corollary 12.24.
+See J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.23 and Corollary 12.24.
 -/
 
 public section

@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Projection.RieszRestriction
 public import TauCeti.RepresentationTheory.Continuous.Unitary.Basic
 
+set_option doc.verso true
+
 /-!
 # Representing an invariant pairing on the fixed subspace
 

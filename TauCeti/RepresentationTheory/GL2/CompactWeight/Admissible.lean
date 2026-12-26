@@ -10,33 +10,40 @@ public import TauCeti.RepresentationTheory.GL2.CompactWeight.Orthogonal
 import TauCeti.Analysis.SpecialFunctions.Complex.Exp.ZpowInjective
 import TauCeti.LinearAlgebra.End.Aeval
 import TauCeti.RepresentationTheory.Isotypic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Admissibility of the module of compact weights
 
-The action `TauCeti.CompactWeightModule.orthogonalRep k μ` of `O(2)` on the compact weights has
-finite multiplicities: for every irreducible subrepresentation `U`, `Hom_{O(2)}(U, V)` is
-finite-dimensional. Hence the `(𝔤𝔩₂(ℂ), O(2))`-module of all compact weights, and every
-`(𝔤𝔩₂(ℂ), O(2))`-submodule of it such as the discrete series `D_k(μ)`, is admissible.
+The action {forward_lean}`TauCeti.CompactWeightModule.orthogonalRep k μ` of $`O(2)` on the compact
+weights has finite multiplicities: for every irreducible subrepresentation $`U`,
+$`\operatorname{Hom}_{O(2)}(U, V)` is finite-dimensional. Hence the
+$`(\mathfrak{gl}_2(\mathbb{C}), O(2))`-module of all compact weights, and every
+$`(\mathfrak{gl}_2(\mathbb{C}), O(2))`-submodule of it such as the discrete series $`D_k(\mu)`, is
+admissible.
 
-The proof uses one rotation `r` by the angle `1`, of phase `z = e^{i}`. Since `π` is irrational, `z`
-is not a root of unity, so the powers `z ^ ℓ`, `ℓ ∈ ℤ`, are pairwise distinct
-(`Complex.exp_I_zpow_injective`). The rotation acts on `v_ℓ` by `z ^ ℓ`, so for a finite set `S` of
-weights the polynomial `q = ∏_{ℓ ∈ S} (X - z ^ ℓ)` in `r` kills exactly the vectors supported on
-`S`. Fix a nonzero `u ∈ U` and let `S` be its support. An intertwining map `f : U → V` commutes with
-`q(r)`, so `f u` is again supported on `S`. Since `U` is irreducible, `f` is determined by `f u`, so
-`f ↦ f u` embeds `Hom_{O(2)}(U, V)` in the finite-dimensional space of vectors supported on `S`.
+The proof uses one rotation $`r` by the angle $`1`, of phase $`z = e^i`. Since $`\pi` is irrational,
+$`z` is not a root of unity, so the powers $`z^{\mathcal{l}}`, $`\mathcal{l} \in \mathbb{Z}`, are
+pairwise distinct ({name}`Complex.exp_I_zpow_injective`). The rotation acts on $`v_{\mathcal{l}}` by
+$`z^{\mathcal{l}}`, so for a finite set $`S` of weights the polynomial
+$`q = \prod_{\mathcal{l} \in S} (X - z^{\mathcal{l}})` in $`r` kills exactly the vectors supported
+on $`S`. Fix a nonzero $`u \in U` and let $`S` be its support. An intertwining map $`f : U \to V`
+commutes with $`q(r)`, so $`f(u)` is again supported on $`S`. Since $`U` is irreducible, $`f` is
+determined by $`f(u)`, so $`f \mapsto f u` embeds $`\operatorname{Hom}_{O(2)}(U, V)` in the
+finite-dimensional space of vectors supported on $`S`.
 
 ## Main results
 
-* `TauCeti.CompactWeightModule.equivFinsupp_intertwiningMap_apply_mem_supported`: an
+* {forward}`TauCeti.CompactWeightModule.equivFinsupp_intertwiningMap_apply_mem_supported`: an
   intertwining map from a subrepresentation preserves the support of a vector in the weight basis.
-* `TauCeti.CompactWeightModule.hasFiniteMultiplicities_orthogonalRep`: the action of `O(2)` on the
-  compact weights has finite multiplicities.
+* {forward}`TauCeti.CompactWeightModule.hasFiniteMultiplicities_orthogonalRep`: the action of
+  $`O(2)` on the compact weights has finite multiplicities.
 
 ## References
 
-* A. W. Knapp, *Local Langlands correspondence: the Archimedean case*, in *Motives*, Proc. Sympos.
+* A. W. Knapp, _Local Langlands correspondence: the Archimedean case_, in _Motives_, Proc. Sympos.
   Pure Math. 55, part 2, Amer. Math. Soc., 1994, pp. 393–410, §2, pp. 398–400.
 -/
 
@@ -52,9 +59,9 @@ namespace CompactWeightModule
 
 variable {k μ : ℂ}
 
-/-- **Intertwining maps preserve supports of weights**: if `u` lies in a subrepresentation `U` and
-is supported on a finite set `S` of weights, then so is `f u` for every intertwining map
-`f : U → V`. -/
+/-- *Intertwining maps preserve supports of weights*: if {lean}`u` lies in a subrepresentation
+{lean}`U` and is supported on a finite set {lean}`S` of weights, then so is {lean}`f u` for every
+intertwining map $`f : U \to V`. -/
 theorem equivFinsupp_intertwiningMap_apply_mem_supported
     {U : Subrepresentation (orthogonalRep k μ)}
     (f : IntertwiningMap U.toRepresentation (orthogonalRep k μ)) {S : Finset ℤ} {u : U.toSubmodule}
@@ -78,8 +85,9 @@ theorem equivFinsupp_intertwiningMap_apply_mem_supported
   simp only [LinearMap.comp_apply, hzero, map_zero] at hf
   exact (hker _).1 hf
 
-/-- **The compact weights have finite multiplicities** under `O(2)`: for every irreducible
-subrepresentation `U` of the compact weights, `Hom_{O(2)}(U, V)` is finite-dimensional. -/
+/-- *The compact weights have finite multiplicities* under $`O(2)`: for every irreducible
+subrepresentation {lean}`U` of the compact weights, $`\operatorname{Hom}_{O(2)}(U, V)` is
+finite-dimensional. -/
 theorem hasFiniteMultiplicities_orthogonalRep :
     (orthogonalRep k μ).HasFiniteMultiplicities := by
   rw [Representation.hasFiniteMultiplicities_iff]

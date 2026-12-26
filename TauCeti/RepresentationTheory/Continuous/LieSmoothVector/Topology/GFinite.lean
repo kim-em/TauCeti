@@ -19,15 +19,17 @@ set_option doc.verso true
 Let $`\pi` be a strongly continuous representation (every orbit $`g \mapsto \pi g v` is continuous)
 of a real Lie group $`G` on a Banach space $`V` over $`\mathbb{R}` or $`\mathbb{C}`. A $`G`-finite
 vector $`v`, one whose orbit spans a finite-dimensional subspace, is smooth
-(`Representation.IsGFinite.isLieSmoothVector`,
-`ContRepresentation.gFiniteSubmodule_le_lieSmoothVectors`).
+({name (scope := "TauCeti.RepresentationTheory.Continuous.GFinite.LieSmooth")}`Representation.IsGFinite.isLieSmoothVector`,
+{name (scope := "TauCeti.RepresentationTheory.Continuous.GFinite.LieSmooth")}`ContRepresentation.gFiniteSubmodule_le_lieSmoothVectors`).
 
-For a family $`X` spanning the Lie algebra, the inclusion of `LieSmoothSpace I π X` into $`V` is an
-injective intertwining map, so a smooth vector is $`G`-finite for the action on the smooth vectors
-exactly when it is $`G`-finite in $`V`. When $`G` is compact, `LieSmoothSpace I π X` is a complete
-Hausdorff locally convex space on which $`G` acts with continuous orbits, so its $`G`-finite vectors
-are dense by {name}`ContRepresentation.dense_gFiniteSubmodule_of_locallyConvexSpace`. Hence the
-$`G`-finite vectors of $`V`, which all lie in the smooth vectors, are dense in the smooth topology.
+For a family $`X` spanning the Lie algebra, the inclusion of
+{name}`ContRepresentation.LieSmoothSpace` for I, π and X into $`V` is an injective intertwining map,
+so a smooth vector is $`G`-finite for the action on the smooth vectors exactly when it is
+$`G`-finite in $`V`. When $`G` is compact, {name}`ContRepresentation.LieSmoothSpace` for I, π and X
+is a complete Hausdorff locally convex space on which $`G` acts with continuous orbits, so its
+$`G`-finite vectors are dense by
+{name}`ContRepresentation.dense_gFiniteSubmodule_of_locallyConvexSpace`. Hence the $`G`-finite
+vectors of $`V`, which all lie in the smooth vectors, are dense in the smooth topology.
 
 ## Main results
 
@@ -96,7 +98,9 @@ theorem dense_gFiniteSubmodule (hπ : ∀ v, Continuous fun g ↦ π g v)
 /-- *The {lean}`G`-finite vectors of {lean}`V` are dense in the smooth topology.* For a strongly
 continuous representation of a compact real Lie group on a Banach space, the smooth vectors that are
 {lean}`G`-finite in {lean}`V` are dense in {lean}`LieSmoothSpace I π X`; every {lean}`G`-finite
-vector of {lean}`V` is smooth (`ContRepresentation.gFiniteSubmodule_le_lieSmoothVectors`). -/
+vector of {lean}`V` is smooth
+({name (scope := "TauCeti.RepresentationTheory.Continuous.GFinite.LieSmooth")}`ContRepresentation.gFiniteSubmodule_le_lieSmoothVectors`).
+-/
 theorem dense_inclusion_preimage_gFiniteSubmodule (hπ : ∀ v, Continuous fun g ↦ π g v)
     (hX : Submodule.span ℝ (Set.range X) = ⊤) :
     Dense (inclusion I π X ⁻¹' π.toRepresentation.gFiniteSubmodule) := by

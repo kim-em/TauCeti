@@ -12,42 +12,51 @@ public import TauCeti.Topology.Algebra.ApproximatingMonoid
 import Mathlib.Topology.Algebra.Module.ModuleTopology
 import TauCeti.RepresentationTheory.Character.TraceIdentities
 import TauCeti.RepresentationTheory.Continuous.FromCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of traces along an approximating monoid
 
-Let `K` be an algebraically closed topological field of characteristic zero with a compatible
-uniform structure, `G` a group with continuous right translations, and `N` an approximating
-submonoid of `K × ((Σ η, ι η) → K)` along a nontrivial filter `l` with coefficients `c η i`.
-Given a family of `n`-dimensional representations `r x` of `G` with continuous characters and, for
-each `g : G`, a nontrivial filter `F g` eventually supported in `N` whose first component
-eventually lies in a complete subset `L ⊆ K` and whose `x`-th coordinate tends to the character of
-`r x` at `g`, the first components converge to a continuous function `T : G → K` satisfying every
-polynomial trace identity of `GL_n(K)`. Realization from trace identities and continuity from
-characters then produce a continuous semisimple representation `R` whose character pairs with the
-characters of `r x` inside `N` at every `g : G`.
+Let $`K` be an algebraically closed topological field of characteristic zero with a compatible
+uniform structure, $`G` a group with continuous right translations, and $`N` an approximating
+submonoid of $`K \times ((\Sigma \eta, \iota \eta) \to K)` along a nontrivial filter $`l` with
+coefficients $`c \eta i`. Given a family of $`n`-dimensional representations $`r(x)` of $`G` with
+continuous characters and, for each $`g : G`, a nontrivial filter $`F(g)` eventually supported in
+$`N` whose first component eventually lies in a complete subset $`L \subseteq K` and whose $`x`-th
+coordinate tends to the character of $`r(x)` at $`g`, the first components converge to a continuous
+function $`T : G \to K` satisfying every polynomial trace identity of $`\operatorname{GL}_n(K)`.
+Realization from trace identities and continuity from characters then produce a continuous
+semisimple representation $`R` whose character pairs with the characters of $`r(x)` inside $`N` at
+every $`g : G`.
 
 ## Main results
 
-* `TauCeti.exists_continuous_isSemisimpleRepresentation_of_tendsto_character`: native
+* {forward}`TauCeti.exists_continuous_isSemisimpleRepresentation_of_tendsto_character`: native
   representation form of the limit-of-traces theorem.
-* `TauCeti.exists_continuous_gl_of_tendsto_trace`: matrix (`GL n K`) form of the limit-of-traces
-  theorem.
+* {forward}`TauCeti.exists_continuous_gl_of_tendsto_trace`: matrix ($`\operatorname{GL}(n, K)`) form
+  of the limit-of-traces theorem.
 
 ## Provenance
 
-Adapted and generalized (from normed fields, `Set.Ioi (0 : ℝ)` with `atBot`, `IsTopologicalGroup`,
-and full continuity of `r x` to arbitrary uniform topological rings/fields, general filters `l`,
-`ContinuousConstSMul Gᵐᵒᵖ G`, and continuity of characters) from
-`New.GaloisRep.exists_continuous_isTraceNondeg_of_tendsto_trace` in
-`src/Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized (from normed fields, {lean}`Set.Ioi (0 : ℝ)` with {name}`Filter.atBot`,
+{name}`IsTopologicalGroup`, and full continuity of $`r(x)` to arbitrary uniform topological
+rings/fields, general filters $`l`,
+{lean}`∀ (G : Type) [Group G] [TopologicalSpace G], ContinuousConstSMul Gᵐᵒᵖ G`, and continuity of
+characters) from the source's theorem on continuous trace-nondegenerate limits of traces in
+[src/Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean][Pseudorepresentations] of grh-lean
+(https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
 
 ## References
 
-* R. Taylor, *Galois representations associated to Siegel modular forms of low weight*,
+* R. Taylor, _Galois representations associated to Siegel modular forms of low weight_,
   Duke Math. J. 63 (1991), 281–332.
+
+[Pseudorepresentations]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -61,13 +70,15 @@ variable {K G n Λ : Type*} {ι : Λ → Type*} [∀ η, Fintype (ι η)]
   [IsAlgClosed K] [CharZero K]
   [Group G] [TopologicalSpace G]
 
-/-- **Limits of traces (representation form).** Let `N` be an approximating monoid along a
-nontrivial filter `l`, and let `r x` be representations of `G` on `n → K` with continuous
-characters. Suppose that for each `g : G` there is a nontrivial filter `F g` eventually in `N`
-whose first component eventually lies in a complete set `L ⊆ K` and whose `x`-th coordinate tends
-to `(r x).character g`. Then there exists a semisimple representation `ρ` of `G` on `n → K` acting
-jointly continuously on `G × (n → K)` such that `(ρ.character g, fun x ↦ (r x).character g) ∈ N`
-for every `g : G`. -/
+/-- *Limits of traces (representation form).* Let {lean}`N` be an approximating monoid along a
+nontrivial filter {lean}`l`, and let $`r(x)` be representations of {lean}`G` on $`n \to K` with
+continuous characters. Suppose that for each $`g : G` there is a nontrivial filter $`F(g)`
+eventually in {lean}`N` whose first component eventually lies in a complete set $`L \subseteq K` and
+whose $`x`-th coordinate tends to {name}`Representation.character` of $`r(x)` at $`g`. Then there
+exists a semisimple representation $`\rho` of {lean}`G` on $`n \to K` acting jointly continuously on
+$`G \times (n \to K)` such that
+$`(\operatorname{character}(\rho)(g), x \mapsto \operatorname{character}(r(x))(g)) \in N` for every
+$`g : G`. -/
 theorem exists_continuous_isSemisimpleRepresentation_of_tendsto_character
     [Finite n] [ContinuousConstSMul Gᵐᵒᵖ G]
     {N : Submonoid (K × ((Σ η, ι η) → K))} {l : Filter Λ} [l.NeBot] {c : ∀ η, ι η → K}
@@ -98,11 +109,14 @@ theorem exists_continuous_isSemisimpleRepresentation_of_tendsto_character
   refine ⟨ρ, hρ_ss, ?_, fun g ↦ by simpa only [hρ_char] using hmem g⟩
   exact ρ.continuous_action_of_continuous_character (hρ_char.symm ▸ hT_cont)
 
-/-- **Limits of traces (matrix form).** Under the hypotheses of
-`exists_continuous_isSemisimpleRepresentation_of_tendsto_character` for a family of matrix
-representations `r x : G →* GL n K` whose traces are continuous (with continuous inversion on `G`),
-there exists a continuous homomorphism `R : G →* GL n K` whose associated representation on `n → K`
-is semisimple and satisfies `((R g).val.trace, fun x ↦ (r x g).val.trace) ∈ N` for every `g : G`. -/
+/-- *Limits of traces (matrix form).* Under the hypotheses of
+{name}`exists_continuous_isSemisimpleRepresentation_of_tendsto_character` for a family of matrix
+representations $`r(x)`, monoid homomorphisms from $`G` to $`\operatorname{GL}_n(K)`, whose traces
+are continuous (with continuous inversion on {lean}`G`), there exists a continuous homomorphism
+$`R : G \to \operatorname{GL}_n(K)` whose associated representation on $`n \to K` is semisimple
+and satisfies $`(\operatorname{trace}(R(g)), x \mapsto \operatorname{trace}(r(x)(g))) \in N`
+for every $`g : G`.
+-/
 theorem exists_continuous_gl_of_tendsto_trace
     [Fintype n] [DecidableEq n] [ContinuousConstSMul Gᵐᵒᵖ G] [ContinuousInv G]
     {N : Submonoid (K × ((Σ η, ι η) → K))} {l : Filter Λ} [l.NeBot] {c : ∀ η, ι η → K}

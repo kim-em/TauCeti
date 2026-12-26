@@ -8,21 +8,24 @@ module
 public import TauCeti.RepresentationTheory.GrothendieckGroup.SimpleBasis
 public import TauCeti.RepresentationTheory.Quiver.Acyclic.PathAlgebra
 public import TauCeti.RepresentationTheory.Quiver.Representation.VertexSimpleModule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vertex simples as a simple family of a path algebra
 
-Let `Q` be a finite quiver whose path algebra `kQ` is finite-dimensional, that is, a finite
-acyclic quiver. Its simple modules are the vertex simples `Sᵢ`, so the family of vertex simples,
-viewed as finitely generated `kQ`-modules, is an exhaustive family of simple modules in the sense of
-`TauCeti.IsExhaustiveSimpleFamily`. Their classes therefore span `G₀(mod kQ)`, and any additive
-identity on that group can be checked on them.
+Let $`Q` be a finite quiver whose path algebra $`kQ` is finite-dimensional, that is, a finite
+acyclic quiver. Its simple modules are the vertex simples $`S_i`, so the family of vertex simples,
+viewed as finitely generated $`kQ`-modules, is an exhaustive family of simple modules in the sense
+of {name}`TauCeti.IsExhaustiveSimpleFamily`. Their classes therefore span
+$`G_0(\operatorname{mod} kQ)`, and any additive identity on that group can be checked on them.
 
 ## Main results
 
-* `TauCeti.vertexSimpleModuleFG`: the vertex simple `Sᵢ` as a finitely generated module.
-* `TauCeti.isExhaustiveSimpleFamily_vertexSimpleModuleFG`: the vertex simples exhaust the simple
-  modules of a finite-dimensional path algebra.
+* {forward}`TauCeti.vertexSimpleModuleFG`: the vertex simple $`S_i` as a finitely generated module.
+* {forward}`TauCeti.isExhaustiveSimpleFamily_vertexSimpleModuleFG`: the vertex simples exhaust the
+  simple modules of a finite-dimensional path algebra.
 
 ## References
 
@@ -41,7 +44,7 @@ universe v w
 
 variable (k : Type (max v w)) (Q : Type v) [Field k] [Quiver.{w} Q] [Finite Q]
 
-/-- The vertex simple `Sᵢ` as an object of the category of finitely generated modules. -/
+/-- The vertex simple $`S_i` as an object of the category of finitely generated modules. -/
 -- Exposed so that the underlying module is `vertexSimpleModule k Q i` by `rfl` in importing
 -- modules, where the implicit module arguments of `extEuler` have to match definitionally.
 @[expose]
@@ -73,7 +76,7 @@ theorem pairwise_isEmpty_linearEquiv_vertexSimpleModuleFG :
 
 variable [FiniteDimensional k (pathAlgebra k Q)]
 
-/-- **The vertex simples exhaust the simple modules of a finite-dimensional path algebra.** -/
+/-- *The vertex simples exhaust the simple modules of a finite-dimensional path algebra.* -/
 theorem isExhaustiveSimpleFamily_vertexSimpleModuleFG :
     IsExhaustiveSimpleFamily (vertexSimpleModuleFG k Q) := by
   rw [isExhaustiveSimpleFamily_iff]

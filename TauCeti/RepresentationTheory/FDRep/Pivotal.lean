@@ -8,35 +8,39 @@ module
 public import Mathlib.RepresentationTheory.FDRep
 public import TauCeti.Algebra.Category.FGModuleCat.Pivotal
 public import TauCeti.CategoryTheory.Action.Pivotal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard spherical structure on finite-dimensional representations
 
-For a field `k` and a group `G`, the category `FDRep k G` of finite-dimensional representations is
-symmetric and rigid, so it carries the canonical spherical structure of a symmetric rigid
-category (`TauCeti.symmetricSphericalCategory`). This is the standard spherical structure on
-`FDRep k G`, and this file identifies it with the classical data of linear algebra:
+For a field $`k` and a group $`G`, the category $`\operatorname{FDRep}(k, G)` of finite-dimensional
+representations is symmetric and rigid, so it carries the canonical spherical structure of a
+symmetric rigid category ({name}`TauCeti.symmetricSphericalCategory`). This is the standard
+spherical structure on $`\operatorname{FDRep}(k, G)`, and this file identifies it with the classical
+data of linear algebra:
 
-* its pivotal isomorphism `V ≅ Vᘁᘁ` is, on underlying vector spaces, the evaluation map
-  `Module.Dual.eval k V` into the double dual;
-* the categorical trace of an equivariant endomorphism `f` is the linear trace of `f`, read as the
-  scalar endomorphism of the trivial representation `k`;
+* its pivotal isomorphism $`V \cong V^{\vee\vee}` is, on underlying vector spaces, the evaluation
+  map {name}`Module.Dual.eval` for $`k` and $`V` into the double dual;
+* the categorical trace of an equivariant endomorphism $`f` is the linear trace of $`f`, read as the
+  scalar endomorphism of the trivial representation $`k`;
 * the quantum dimension of a representation is the dimension of its underlying vector space.
 
-All three are transported from `FGModuleCat k` along the forgetful functor, using that traces in
-categories of actions are computed on underlying objects (`Action.drinfeldIso_hom_hom` and
-`Action.trace_hom`).
+All three are transported from $`\operatorname{FGModuleCat}(k)` along the forgetful functor, using
+that traces in categories of actions are computed on underlying objects
+({name}`Action.drinfeldIso_hom_hom` and {name}`Action.trace_hom`).
 
 ## Main results
 
-* `FDRep.drinfeldIso_hom_hom_hom_hom`: the pivotal isomorphism, which is the Drinfeld
+* {forward}`FDRep.drinfeldIso_hom_hom_hom_hom`: the pivotal isomorphism, which is the Drinfeld
   isomorphism, is the double-dual evaluation map;
-* `FDRep.trace_eq_smul`: the categorical trace is the linear trace;
-* `FDRep.quantumDim_eq_smul`: the quantum dimension is the dimension.
+* {forward}`FDRep.trace_eq_smul`: the categorical trace is the linear trace;
+* {forward}`FDRep.quantumDim_eq_smul`: the quantum dimension is the dimension.
 
 ## References
 
-* [P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor categories*][egno15], §4.7
+* {cite "egno15"}[P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor categories_], §4.7
 -/
 
 public section
@@ -49,9 +53,10 @@ universe u v
 
 variable {k : Type u} {G : Type v} [Field k] [Group G]
 
-/-- The Drinfeld isomorphism `V ≅ Vᘁᘁ` of a finite-dimensional representation, which is the
-canonical pivotal isomorphism `pivotalIsoApp V` by `TauCeti.pivotalIsoApp_eq_drinfeldIso`, is on
-underlying vector spaces the evaluation map into the double dual. -/
+/-- The Drinfeld isomorphism $`V \cong V^{\vee\vee}` of a finite-dimensional representation, which
+is the canonical pivotal isomorphism {lean}`pivotalIsoApp V` by
+{name}`TauCeti.pivotalIsoApp_eq_drinfeldIso`, is on underlying vector spaces the evaluation map into
+the double dual. -/
 theorem drinfeldIso_hom_hom_hom_hom (V : FDRep k G) :
     (drinfeldIso V).hom.hom.hom.hom = Dual.eval k V := by
   rw [Action.drinfeldIso_hom_hom]

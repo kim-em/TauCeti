@@ -11,54 +11,63 @@ public import TauCeti.RepresentationTheory.GroupAlgebra.Block.Basic
 public import Mathlib.RepresentationTheory.Invariants
 import TauCeti.RepresentationTheory.AsAlgebraHom
 import TauCeti.RepresentationTheory.GroupAlgebra.Average
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The principal block of a group algebra
 
-The augmentation `ε : R[G] → R` restricts to an `R`-algebra homomorphism on the centre `Z(R[G])`
-(`TauCeti.centerAugmentation`). Over a domain it sends every central idempotent to `0` or `1`.
-Every `R`-algebra homomorphism `ψ : Z(R[G]) → R`, such as `ε`, sends at most one block idempotent
-to `1`: two block idempotents `e ≠ f` are orthogonal, so `ψ(e) ψ(f) = ψ(e f) = 0`. Over a field
-`k` and for a finite group `G`, the block idempotents sum to `1`, so exactly one of them has value
-`1` under `ψ`. For `ψ = ε` this is the idempotent of the **principal block** `B₀(G)`
-(`TauCeti.principalBlockIdempotent`); every other block idempotent has augmentation `0`.
+The augmentation $`\varepsilon : R[G] \to R` restricts to an $`R`-algebra homomorphism on the centre
+$`Z(R[G])` ({forward}`TauCeti.centerAugmentation`). Over a domain it sends every central idempotent
+to $`0` or $`1`. Every $`R`-algebra homomorphism $`\psi : Z(R[G]) \to R`, such as $`\varepsilon`,
+sends at most one block idempotent to $`1`: two block idempotents $`e \ne f` are orthogonal, so
+$`\psi(e) \psi(f) = \psi(e f) = 0`. Over a field $`k` and for a finite group $`G`, the block
+idempotents sum to $`1`, so exactly one of them has value $`1` under $`\psi`. For
+$`\psi = \varepsilon` this is the idempotent of the *principal block* $`B_0(G)`
+({forward}`TauCeti.principalBlockIdempotent`); every other block idempotent has augmentation $`0`.
 
-The trivial module lies in the principal block: an element `x ∈ k[G]` acts on the trivial
-representation as multiplication by `ε(x)` (`Representation.asAlgebraHom_trivial`), so the
-principal block idempotent acts as the identity and every other block idempotent acts as `0`.
+The trivial module lies in the principal block: an element $`x \in k[G]` acts on the trivial
+representation as multiplication by $`\varepsilon(x)` ({name}`Representation.asAlgebraHom_trivial`),
+so the principal block idempotent acts as the identity and every other block idempotent acts as
+$`0`.
 
-For the trivial group the augmentation is injective, and the principal block idempotent is `1`.
-When `|G|` is invertible in `k`, the principal block idempotent is the averaging idempotent
-`|G|⁻¹ ∑ g` (`GroupAlgebra.average`): it is central, and `x e = ε(x) e` for every `x`, so every
-central idempotent below it is `0` or `e`. Over `𝔽₂` and for `G = C₃` this is `1 + r + r²`.
+For the trivial group the augmentation is injective, and the principal block idempotent is $`1`.
+When $`|G|` is invertible in $`k`, the principal block idempotent is the averaging idempotent
+$`|G|^{-1} \sum g` ({name}`GroupAlgebra.average`): it is central, and $`x e = \varepsilon(x) e` for
+every $`x`, so every central idempotent below it is $`0` or $`e`. Over $`\mathbb{F}_2` and for
+$`G = C_3` this is $`1 + r + r^2`.
 
 ## Main definitions
 
-* `TauCeti.centerAugmentation R G`: the augmentation on the centre `Z(R[G])`.
-* `TauCeti.principalBlockIdempotent k G`: the block idempotent of augmentation `1`.
+* {forward}`TauCeti.centerAugmentation` for $`R` and $`G`: the augmentation on the centre
+  $`Z(R[G])`.
+* {forward}`TauCeti.principalBlockIdempotent` for $`k` and $`G`: the block idempotent of
+  augmentation $`1`.
 
 ## Main results
 
-* `TauCeti.centerAugmentation_eq_zero_or_one`: over a domain, central idempotents have
-  augmentation `0` or `1`.
-* `TauCeti.IsBlockIdempotent.eq_of_apply_eq_one`: an `R`-algebra homomorphism `Z(R[G]) → R`
-  takes the value `1` at most at one block idempotent.
-* `TauCeti.existsUnique_isBlockIdempotent_apply_eq_one`: over a field and for a finite group, a
-  `k`-algebra homomorphism `Z(k[G]) → k` takes the value `1` at exactly one block idempotent.
-* `TauCeti.IsBlockIdempotent.eq_principalBlockIdempotent_iff`: a block idempotent is the principal
-  one exactly when its augmentation is nonzero.
-* `TauCeti.asAlgebraHom_trivial_principalBlockIdempotent`: the principal block idempotent acts as
-  the identity on the trivial module, and
-  `TauCeti.IsBlockIdempotent.asAlgebraHom_trivial_eq_zero`: every other block idempotent acts as
-  `0`.
-* `TauCeti.principalBlockIdempotent_eq_one_of_subsingleton`: for the trivial group the principal
-  block idempotent is `1`.
-* `TauCeti.coe_principalBlockIdempotent_eq_average`: when `|G|` is invertible in `k`, the principal
-  block idempotent is `|G|⁻¹ ∑ g`.
+* {forward}`TauCeti.centerAugmentation_eq_zero_or_one`: over a domain, central idempotents have
+  augmentation $`0` or $`1`.
+* {forward}`TauCeti.IsBlockIdempotent.eq_of_apply_eq_one`: an $`R`-algebra homomorphism
+  $`Z(R[G]) \to R` takes the value $`1` at most at one block idempotent.
+* {forward}`TauCeti.existsUnique_isBlockIdempotent_apply_eq_one`: over a field and for a finite
+  group, a $`k`-algebra homomorphism $`Z(k[G]) \to k` takes the value $`1` at exactly one block
+  idempotent.
+* {forward}`TauCeti.IsBlockIdempotent.eq_principalBlockIdempotent_iff`: a block idempotent is the
+  principal one exactly when its augmentation is nonzero.
+* {forward}`TauCeti.asAlgebraHom_trivial_principalBlockIdempotent`: the principal block idempotent
+  acts as the identity on the trivial module, and
+  {forward}`TauCeti.IsBlockIdempotent.asAlgebraHom_trivial_eq_zero`: every other block idempotent
+  acts as $`0`.
+* {forward}`TauCeti.principalBlockIdempotent_eq_one_of_subsingleton`: for the trivial group the
+  principal block idempotent is $`1`.
+* {forward}`TauCeti.coe_principalBlockIdempotent_eq_average`: when $`|G|` is invertible in $`k`, the
+  principal block idempotent is $`|G|^{-1} \sum g`.
 
 ## References
 
-* B. Sambale, *Blocks of Finite Groups and Their Invariants*, Lecture Notes in Mathematics 2127,
+* B. Sambale, _Blocks of Finite Groups and Their Invariants_, Lecture Notes in Mathematics 2127,
   Definition 1.2, p. 14.
 -/
 
@@ -72,8 +81,8 @@ open MonoidAlgebra
 
 variable (R G : Type*) [CommRing R] [Monoid G]
 
-/-- The augmentation `ε : R[G] → R`, restricted to the centre `Z(R[G])`, as an `R`-algebra
-homomorphism. -/
+/-- The augmentation $`\varepsilon : R[G] \to R`, restricted to the centre $`Z(R[G])`, as an
+{lean}`R`-algebra homomorphism. -/
 def centerAugmentation : Subalgebra.center R (MonoidAlgebra R G) →ₐ[R] R :=
   (lift R R G 1).comp (Subalgebra.center R (MonoidAlgebra R G)).val
 
@@ -84,15 +93,15 @@ theorem centerAugmentation_apply (b : Subalgebra.center R (MonoidAlgebra R G)) :
     centerAugmentation R G b = augmentation R G b := by
   simp [centerAugmentation, lift_one_apply]
 
-/-- Over a domain, the augmentation of a central idempotent is `0` or `1`. -/
+/-- Over a domain, the augmentation of a central idempotent is $`0` or $`1`. -/
 theorem centerAugmentation_eq_zero_or_one [IsDomain R]
     {b : Subalgebra.center R (MonoidAlgebra R G)} (hb : IsIdempotentElem b) :
     centerAugmentation R G b = 0 ∨ centerAugmentation R G b = 1 :=
   IsIdempotentElem.iff_eq_zero_or_one.mp (hb.map (centerAugmentation R G))
 
-/-- **At most one block idempotent has value `1` under a character of the centre**: for an
-`R`-algebra homomorphism `ψ : Z(R[G]) → R`, two block idempotents with nonzero product are equal,
-and the product of two block idempotents of value `1` has value `1`. -/
+/-- *At most one block idempotent has value $`1` under a character of the centre*: for an
+{lean}`R`-algebra homomorphism $`\psi : Z(R[G]) \to R`, two block idempotents with nonzero product
+are equal, and the product of two block idempotents of value $`1` has value $`1`. -/
 theorem IsBlockIdempotent.eq_of_apply_eq_one (ψ : Subalgebra.center R (MonoidAlgebra R G) →ₐ[R] R)
     {b b' : Subalgebra.center R (MonoidAlgebra R G)} (hb : IsBlockIdempotent b)
     (hb' : IsBlockIdempotent b') (h : ψ b = 1) (h' : ψ b' = 1) : b = b' :=
@@ -101,10 +110,10 @@ theorem IsBlockIdempotent.eq_of_apply_eq_one (ψ : Subalgebra.center R (MonoidAl
     rw [map_mul, h, h', mul_one, map_zero] at this
     exact hb.ne_zero (by rw [← one_smul R b, this, zero_smul])
 
-/-- **Every character of the centre belongs to exactly one block.** Over a field `k` and for a
-finite group `G`, a `k`-algebra homomorphism `ψ : Z(k[G]) → k` takes the value `1` at exactly one
-block idempotent: the values of `ψ` at a complete family of block idempotents are `0` or `1` and
-sum to `1`. -/
+/-- *Every character of the centre belongs to exactly one block.* Over a field {lean}`k` and for a
+finite group {lean}`G`, a {lean}`k`-algebra homomorphism $`\psi : Z(k[G]) \to k` takes the value
+$`1` at exactly one block idempotent: the values of {lean}`ψ` at a complete family of block
+idempotents are $`0` or $`1` and sum to $`1`. -/
 theorem existsUnique_isBlockIdempotent_apply_eq_one {k G : Type*} [Field k] [Monoid G] [Finite G]
     (ψ : Subalgebra.center k (MonoidAlgebra k G) →ₐ[k] k) :
     ∃! b : Subalgebra.center k (MonoidAlgebra k G), IsBlockIdempotent b ∧ ψ b = 1 := by
@@ -118,8 +127,8 @@ theorem existsUnique_isBlockIdempotent_apply_eq_one {k G : Type*} [Field k] [Mon
 
 variable (k G : Type*) [Field k] [Monoid G] [Finite G]
 
-/-- The idempotent of the **principal block** `B₀(G)` of `k[G]`: the unique block idempotent
-whose augmentation is `1`. -/
+/-- The idempotent of the *principal block* $`B_0(G)` of $`k[G]`: the unique block idempotent
+whose augmentation is $`1`. -/
 def principalBlockIdempotent : Subalgebra.center k (MonoidAlgebra k G) :=
   (existsUnique_isBlockIdempotent_apply_eq_one (centerAugmentation k G)).exists.choose
 
@@ -128,12 +137,12 @@ theorem isBlockIdempotent_principalBlockIdempotent :
     IsBlockIdempotent (principalBlockIdempotent k G) :=
   (existsUnique_isBlockIdempotent_apply_eq_one (centerAugmentation k G)).exists.choose_spec.1
 
-/-- The principal block idempotent has augmentation `1`. -/
+/-- The principal block idempotent has augmentation $`1`. -/
 theorem centerAugmentation_principalBlockIdempotent :
     centerAugmentation k G (principalBlockIdempotent k G) = 1 :=
   (existsUnique_isBlockIdempotent_apply_eq_one (centerAugmentation k G)).exists.choose_spec.2
 
-/-- The principal block idempotent has augmentation `1`, as an element of `k[G]`. -/
+/-- The principal block idempotent has augmentation $`1`, as an element of $`k[G]`. -/
 @[simp]
 theorem augmentation_principalBlockIdempotent :
     augmentation k G (principalBlockIdempotent k G : MonoidAlgebra k G) = 1 := by
@@ -152,21 +161,21 @@ theorem IsBlockIdempotent.eq_principalBlockIdempotent_iff
     ((centerAugmentation_eq_zero_or_one hb.isIdempotentElem).resolve_left h)
     (centerAugmentation_principalBlockIdempotent k G)
 
-/-- Every block idempotent other than the principal one has augmentation `0`. -/
+/-- Every block idempotent other than the principal one has augmentation $`0`. -/
 theorem IsBlockIdempotent.centerAugmentation_eq_zero
     {b : Subalgebra.center k (MonoidAlgebra k G)} (hb : IsBlockIdempotent b)
     (hne : b ≠ principalBlockIdempotent k G) : centerAugmentation k G b = 0 := by
   by_contra h
   exact hne (hb.eq_principalBlockIdempotent_iff.mpr h)
 
-/-- **The trivial module lies in the principal block**: the principal block idempotent acts on
+/-- *The trivial module lies in the principal block*: the principal block idempotent acts on
 the trivial representation as the identity. -/
 theorem asAlgebraHom_trivial_principalBlockIdempotent :
     (Representation.trivial k G k).asAlgebraHom (principalBlockIdempotent k G) = 1 := by
   rw [Representation.asAlgebraHom_trivial, augmentation_principalBlockIdempotent, one_smul]
 
 /-- Every block idempotent other than the principal one acts on the trivial representation as
-`0`. -/
+$`0`. -/
 theorem IsBlockIdempotent.asAlgebraHom_trivial_eq_zero
     {b : Subalgebra.center k (MonoidAlgebra k G)} (hb : IsBlockIdempotent b)
     (hne : b ≠ principalBlockIdempotent k G) :
@@ -174,7 +183,7 @@ theorem IsBlockIdempotent.asAlgebraHom_trivial_eq_zero
   rw [Representation.asAlgebraHom_trivial, ← centerAugmentation_apply,
     hb.centerAugmentation_eq_zero hne, zero_smul]
 
-/-- **The principal block of the trivial group** is `1`: for a group with one element the
+/-- *The principal block of the trivial group* is $`1`: for a group with one element the
 augmentation is injective. -/
 theorem principalBlockIdempotent_eq_one_of_subsingleton [Subsingleton G] :
     principalBlockIdempotent k G = 1 := by
@@ -188,8 +197,8 @@ section Average
 variable {k G : Type*} [Field k] [Group G] [Fintype G] [Invertible (Fintype.card G : k)]
 
 variable (k G) in
-/-- **The principal block when `|G|` is invertible**: the principal block idempotent of `k[G]` is
-the averaging idempotent `|G|⁻¹ ∑ g`. -/
+/-- *The principal block when $`|G|` is invertible*: the principal block idempotent of $`k[G]` is
+the averaging idempotent $`|G|^{-1} \sum g`. -/
 theorem coe_principalBlockIdempotent_eq_average :
     (principalBlockIdempotent k G : MonoidAlgebra k G) = GroupAlgebra.average k G := by
   let a : Subalgebra.center k (MonoidAlgebra k G) := ⟨_, GroupAlgebra.average_mem_center⟩

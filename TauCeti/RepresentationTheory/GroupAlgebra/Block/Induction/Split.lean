@@ -6,34 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.GroupAlgebra.Block.Induction.ScalarExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block induction over a splitting field
 
-Over a field `k` that splits `H` (every simple finite-dimensional representation has a
-one-dimensional endomorphism space) every block of `k[H]` has a central character
-(`TauCeti.IsBlockIdempotent.exists_algHom_apply_eq_one_of_scalarSchur`), so the results of
-`TauCeti.IsInducedBlock` stated for blocks with central characters, as over an algebraically closed
-field, hold over `k`. In particular block induction is unchanged by scalar extension along a
-field homomorphism `f : k →+* k'`, and the induced pairs of blocks of `k'[H]` and `k'[G]` are the
-images of those over `k`.
+Over a field $`k` that splits $`H` (every simple finite-dimensional representation has a
+one-dimensional endomorphism space) every block of $`k[H]` has a central character
+({name}`TauCeti.IsBlockIdempotent.exists_algHom_apply_eq_one_of_scalarSchur`), so the results of
+{name}`TauCeti.IsInducedBlock` stated for blocks with central characters, as over an algebraically
+closed field, hold over $`k`. In particular block induction is unchanged by scalar extension along a
+field homomorphism $`f : k \to k'` (a {name}`RingHom`), and the induced pairs of blocks of
+$`k'[H]` and $`k'[G]` are the images of those over $`k`.
 
 ## Main results
 
-* `TauCeti.IsBlockIdempotent.exists_isInducedBlock_of_scalarSchur`,
-  `TauCeti.IsBlockIdempotent.centerBrauerCorrespondent_eq_sum_of_scalarSchur`: over a field
-  splitting `H`, `b^G` is defined when `C_G(D_b) ≤ H`, and Brauer's formula
-  `Br_P(e_B) = ∑_{b^G = B} e_b` holds for `P C_G(P) ≤ H ≤ N_G(P)`.
-* `TauCeti.isInducedBlock_centerMapRingHom_iff_of_scalarSchur`: over a field splitting `H`, block
-  induction is unchanged by scalar extension.
-* `TauCeti.isInducedBlock_iff_exists_centerMapRingHom_of_scalarSchur`: over a field splitting `H`,
-  block induction over `k'` is the image of block induction over `k`.
+* {forward}`TauCeti.IsBlockIdempotent.exists_isInducedBlock_of_scalarSchur`,
+  {forward}`TauCeti.IsBlockIdempotent.centerBrauerCorrespondent_eq_sum_of_scalarSchur`: over a field
+  splitting $`H`, $`b^G` is defined when $`C_G(D_b) \le H`, and Brauer's formula
+  $`\operatorname{Br}_P(e_B) = \sum_{b^G = B} e_b` holds for $`P C_G(P) \le H \le N_G(P)`.
+* {forward}`TauCeti.isInducedBlock_centerMapRingHom_iff_of_scalarSchur`: over a field splitting
+  $`H`, block induction is unchanged by scalar extension.
+* {forward}`TauCeti.isInducedBlock_iff_exists_centerMapRingHom_of_scalarSchur`: over a field
+  splitting $`H`, block induction over $`k'` is the image of block induction over $`k`.
 
 ## References
 
-* B. Sambale, *Blocks of Finite Groups and Their Invariants*, Lecture Notes in Mathematics 2127,
+* B. Sambale, _Blocks of Finite Groups and Their Invariants_, Lecture Notes in Mathematics 2127,
   Proposition 1.11, p. 16.
-* A. Martínez, *Modular representation theory of finite groups*, Theorem 4.5 and Corollary 4.6,
+* A. Martínez, _Modular representation theory of finite groups_, Theorem 4.5 and Corollary 4.6,
   p. 26.
 -/
 
@@ -48,10 +51,10 @@ section DefectGroup
 variable {k G H : Type*} [Field k] [Group G] [Group H] [Finite G] {p : ℕ} [Fact p.Prime]
   [CharP k p]
 
-/-- **Existence of the induced block over a splitting field** (Sambale, Proposition 1.11, p. 16,
-over an algebraically closed field). Let `k` be a field of characteristic `p` splitting `H`, and
-`ι : H →* G` injective. A block `b` of `k[H]` with a defect group `D` such that
-`C_G(ι(D)) ≤ ι(H)` induces a block `b^G` of `k[G]`. -/
+/-- *Existence of the induced block over a splitting field* (Sambale, Proposition 1.11, p. 16, over
+an algebraically closed field). Let {lean}`k` be a field of characteristic {lean}`p` splitting
+{lean}`H`, and {lean}`ι : H →* G` injective. A block {lean}`b` of $`k[H]` with a defect group
+{lean}`D` such that $`C_G(\iota(D)) \le \iota(H)` induces a block $`b^G` of $`k[G]`. -/
 theorem IsBlockIdempotent.exists_isInducedBlock_of_scalarSchur {ι : H →* G}
     {hι : Function.Injective ι}
     (hkH : ∀ V : FDRep k H, Simple V → Module.finrank k (V ⟶ V) = 1)
@@ -63,11 +66,12 @@ theorem IsBlockIdempotent.exists_isInducedBlock_of_scalarSchur {ι : H →* G}
   obtain ⟨φ, hφ⟩ := hb.exists_algHom_apply_eq_one_of_scalarSchur hkH
   exact hb.exists_isInducedBlock hφ hD hC
 
-/-- **Brauer's formula for `Br_P(e_B)` over a splitting field** (Martínez, Theorem 4.5 and
-Corollary 4.6, p. 26, over the algebraic closure of `𝔽_p`). Let `P` be a `p`-subgroup of `G`,
-`P C_G(P) ≤ H ≤ N_G(P)`, and `k` a field of characteristic `p` splitting `H`. For a block
-idempotent `e_B` of `k[G]` and a complete family `(e_i)` of block idempotents of `k[H]`,
-`Br_P(e_B) = ∑_{e_i^G = B} e_i`. -/
+/-- *Brauer's formula for $`\operatorname{Br}_P(e_B)` over a splitting field* (Martínez, Theorem 4.5
+and Corollary 4.6, p. 26, over the algebraic closure of $`\mathbb{F}_p`). Let {lean}`P` be a
+{lean}`p`-subgroup of {lean}`G`, $`P C_G(P) \le H \le N_G(P)`, and {lean}`k` a field of
+characteristic {lean}`p` splitting {lean}`H`. For a block idempotent $`e_B` of $`k[G]` and a
+complete family $`(e_i)` of block idempotents of $`k[H]`,
+$`\operatorname{Br}_P(e_B) = \sum_{e_i^G = B} e_i`. -/
 theorem IsBlockIdempotent.centerBrauerCorrespondent_eq_sum_of_scalarSchur {P H : Subgroup G}
     (hkH : ∀ V : FDRep k H, Simple V → Module.finrank k (V ⟶ V) = 1) (hP : IsPGroup p P)
     (hPH : P ≤ H) (hCH : Subgroup.centralizer (P : Set G) ≤ H)
@@ -89,10 +93,10 @@ variable {k k' G H : Type*} [Field k] [Field k'] [Group G] [Group H] [Finite G]
 
 variable {ι : H →* G} {hι : Function.Injective ι}
 
-/-- **Block induction over a splitting field is unchanged by scalar extension.** Let `k` split `H`
-(every simple finite-dimensional representation has a one-dimensional endomorphism space) and
-`f : k →+* k'` a homomorphism of fields. For a block `e_b` of `k[H]` and `B` in `Z(k[G])`,
-`b^G = B` over `k` exactly when `(f_* b)^G = f_* B` over `k'`. -/
+/-- *Block induction over a splitting field is unchanged by scalar extension.* Let {lean}`k` split
+{lean}`H` (every simple finite-dimensional representation has a one-dimensional endomorphism space)
+and {lean}`f : k →+* k'` a homomorphism of fields. For a block $`e_b` of $`k[H]` and {lean}`B` in
+$`Z(k[G])`, $`b^G = B` over {lean}`k` exactly when $`(f_* b)^G = f_* B` over {lean}`k'`. -/
 theorem isInducedBlock_centerMapRingHom_iff_of_scalarSchur
     (hkH : ∀ V : FDRep k H, Simple V → Module.finrank k (V ⟶ V) = 1) (f : k →+* k')
     {b : Subalgebra.center k (MonoidAlgebra k H)} {B : Subalgebra.center k (MonoidAlgebra k G)}
@@ -104,10 +108,10 @@ theorem isInducedBlock_centerMapRingHom_iff_of_scalarSchur
   obtain ⟨φ, hφ⟩ := hb.exists_algHom_apply_eq_one_of_scalarSchur hkH
   exact isInducedBlock_centerMapRingHom_iff f hb hφ
 
-/-- **Block induction over an extension of a splitting field comes from `k`.** Let `k` split `H`
-and `f : k →+* k'` a homomorphism of fields. Blocks `e_{b'}` of `k'[H]` and `e_{B'}` of `k'[G]`
-satisfy `b'^G = B'` exactly when they are the images of blocks `e_b` of `k[H]` and `e_B` of `k[G]`
-with `b^G = B`. -/
+/-- *Block induction over an extension of a splitting field comes from {lean}`k`.* Let {lean}`k`
+split {lean}`H` and {lean}`f : k →+* k'` a homomorphism of fields. Blocks $`e_{b'}` of $`k'[H]` and
+$`e_{B'}` of $`k'[G]` satisfy $`b'^G = B'` exactly when they are the images of blocks $`e_b` of
+$`k[H]` and $`e_B` of $`k[G]` with $`b^G = B`. -/
 theorem isInducedBlock_iff_exists_centerMapRingHom_of_scalarSchur
     (hkH : ∀ V : FDRep k H, Simple V → Module.finrank k (V ⟶ V) = 1) (f : k →+* k')
     {b' : Subalgebra.center k' (MonoidAlgebra k' H)}

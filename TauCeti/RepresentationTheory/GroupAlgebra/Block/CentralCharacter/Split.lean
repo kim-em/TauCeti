@@ -9,44 +9,47 @@ public import TauCeti.RepresentationTheory.GroupAlgebra.Block.CentralCharacter.S
 public import TauCeti.RepresentationTheory.GroupAlgebra.Split
 public import TauCeti.RingTheory.Idempotents.Jacobson
 import TauCeti.RingTheory.Semisimple.CentralCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central characters of blocks over a splitting field
 
-A field `k` **splits** a group `G` when every simple `k[G]`-module has endomorphism ring `k`.
-Tau Ceti states this, for a finite group, as scalar Schur for finite-dimensional
-representations: `∀ V : FDRep k G, Simple V → Module.finrank k (V ⟶ V) = 1` (as in
-`TauCeti.nonempty_splitWedderburnAlgebraPresentation_iff_scalarSchur`). Algebraically closed
-fields split every finite group (`FDRep.finrank_hom_simple_simple`), and `𝔽₂` splits `S₃` but
-not `C₃`.
+A field $`k` *splits* a group $`G` when every simple $`k[G]`-module has endomorphism ring $`k`. Tau
+Ceti states this, for a finite group, as scalar Schur for finite-dimensional representations:
+{lean}`∀ (k : Type) [Field k] (G : Type) [Group G] (V : FDRep k G), CategoryTheory.Simple V → Module.finrank k (V ⟶ V) = 1`
+(as in {name}`TauCeti.nonempty_splitWedderburnAlgebraPresentation_iff_scalarSchur`). Algebraically
+closed fields split every finite group ({name}`FDRep.finrank_hom_simple_simple`), and
+$`\mathbb{F}_2` splits $`S_3` but not $`C_3`.
 
-Over a splitting field every block `B` of `k[G]` has a central character `λ_B : Z(k[G]) → k`.
-The block idempotent `e_B` is a nonzero idempotent, so it is not in the Jacobson radical and
-some maximal left ideal `I` misses it. The simple module `k[G]/I` has endomorphism ring `k`
-because `k` splits `G` (`TauCeti.finrank_end_eq_one_of_scalarSchur`), so its central character
-(`TauCeti.centralCharacterOfBijectiveAlgebraMap`) is defined; this gives `λ_B`, and
-`λ_B(e_B) = 1` since `e_B` acts by a nonzero idempotent scalar.
+Over a splitting field every block $`B` of $`k[G]` has a central character
+$`\lambda_B : Z(k[G]) \to k`. The block idempotent $`e_B` is a nonzero idempotent, so it is not in
+the Jacobson radical and some maximal left ideal $`I` misses it. The simple module $`k[G]/I` has
+endomorphism ring $`k` because $`k` splits $`G` ({name}`TauCeti.finrank_end_eq_one_of_scalarSchur`),
+so its central character ({name}`TauCeti.centralCharacterOfBijectiveAlgebraMap`) is defined; this
+gives $`\lambda_B`, and $`\lambda_B(e_B) = 1` since $`e_B` acts by a nonzero idempotent scalar.
 
-With central characters, scalar extension along a field homomorphism `k → k'` keeps blocks
-(`TauCeti.IsBlockIdempotent.centerMapRingHom`), and so the blocks of `k'[G]` are exactly the
-images of the blocks of `k[G]`; the central character over `k'` of the image of `B` extends
-`λ_B`.
+With central characters, scalar extension along a field homomorphism $`k \to k'` keeps blocks
+({name}`TauCeti.IsBlockIdempotent.centerMapRingHom`), and so the blocks of $`k'[G]` are exactly the
+images of the blocks of $`k[G]`; the central character over $`k'` of the image of $`B` extends
+$`\lambda_B`.
 
 ## Main results
 
-* `IsIdempotentElem.exists_algHom_apply_eq_one_of_scalarSchur`,
-  `TauCeti.IsBlockIdempotent.exists_algHom_apply_eq_one_of_scalarSchur`: over a splitting field
-  every nonzero central idempotent, in particular every block idempotent, has a character of
-  `Z(k[G])` with value `1` at it.
-* `TauCeti.IsBlockIdempotent.apply_centerMapRingHom`: the central character over `k'` of the
-  image of a block extends its central character over `k`.
-* `TauCeti.IsBlockIdempotent.centerMapRingHom_of_scalarSchur`,
-  `TauCeti.exists_isBlockIdempotent_centerMapRingHom_eq_of_scalarSchur`: over a splitting field
-  `k`, the blocks of `k'[G]` are exactly the images of the blocks of `k[G]`.
+* {forward}`IsIdempotentElem.exists_algHom_apply_eq_one_of_scalarSchur`,
+  {forward}`TauCeti.IsBlockIdempotent.exists_algHom_apply_eq_one_of_scalarSchur`: over a splitting
+  field every nonzero central idempotent, in particular every block idempotent, has a character of
+  $`Z(k[G])` with value $`1` at it.
+* {forward}`TauCeti.IsBlockIdempotent.apply_centerMapRingHom`: the central character over $`k'` of
+  the image of a block extends its central character over $`k`.
+* {forward}`TauCeti.IsBlockIdempotent.centerMapRingHom_of_scalarSchur`,
+  {forward}`TauCeti.exists_isBlockIdempotent_centerMapRingHom_eq_of_scalarSchur`: over a splitting
+  field $`k`, the blocks of $`k'[G]` are exactly the images of the blocks of $`k[G]`.
 
 ## References
 
-* P. Webb, *A Course in Finite Group Representation Theory*, §9.2 and Proposition 9.2.5,
+* P. Webb, _A Course in Finite Group Representation Theory_, §9.2 and Proposition 9.2.5,
   pp. 142–143, for splitting fields.
 -/
 
@@ -61,10 +64,10 @@ universe u v
 
 variable {k : Type u} {G : Type v} [Field k] [Group G] [Finite G]
 
-/-- **Central idempotents have characters over a splitting field.** Let `k` split `G`: every
-simple finite-dimensional representation has a one-dimensional endomorphism space. Then every
-nonzero central idempotent `e` of `k[G]` has a `k`-algebra homomorphism `φ : Z(k[G]) → k` with
-`φ(e) = 1`. -/
+/-- *Central idempotents have characters over a splitting field.* Let {lean}`k` split {lean}`G`:
+every simple finite-dimensional representation has a one-dimensional endomorphism space. Then every
+nonzero central idempotent {lean}`e` of $`k[G]` has a {lean}`k`-algebra homomorphism
+$`\varphi : Z(k[G]) \to k` with $`\varphi(e) = 1`. -/
 theorem _root_.IsIdempotentElem.exists_algHom_apply_eq_one_of_scalarSchur
     (hk : ∀ V : FDRep k G, Simple V → Module.finrank k (V ⟶ V) = 1)
     {e : Subalgebra.center k k[G]} (he : IsIdempotentElem e) (h0 : e ≠ 0) :
@@ -90,9 +93,10 @@ theorem _root_.IsIdempotentElem.exists_algHom_apply_eq_one_of_scalarSchur
     exact (Submodule.Quotient.mk_eq_zero I).1 this
   · exact h
 
-/-- **Blocks have central characters over a splitting field.** If every simple
-finite-dimensional representation of `G` over `k` has a one-dimensional endomorphism space, every
-block idempotent `e_B` of `k[G]` has a central character `λ_B : Z(k[G]) → k`, `λ_B(e_B) = 1`. -/
+/-- *Blocks have central characters over a splitting field.* If every simple finite-dimensional
+representation of {lean}`G` over {lean}`k` has a one-dimensional endomorphism space, every block
+idempotent $`e_B` of $`k[G]` has a central character $`\lambda_B : Z(k[G]) \to k`,
+$`\lambda_B(e_B) = 1`. -/
 theorem IsBlockIdempotent.exists_algHom_apply_eq_one_of_scalarSchur
     (hk : ∀ V : FDRep k G, Simple V → Module.finrank k (V ⟶ V) = 1)
     {b : Subalgebra.center k k[G]} (hb : IsBlockIdempotent b) :
@@ -103,10 +107,11 @@ section ScalarExtension
 
 variable {k' : Type*} [Field k']
 
-/-- **The central character over a larger field extends the central character over `k`.** Let
-`f : k →+* k'` be a homomorphism of fields and `e_B` a block idempotent of `k[G]` with a central
-character `φ`, `φ(e_B) = 1`. Every `k'`-algebra homomorphism `φ' : Z(k'[G]) → k'` with value `1`
-at the image of `e_B` satisfies `φ'(f(z)) = f(φ(z))`. -/
+/-- *The central character over a larger field extends the central character over {lean}`k`.* Let
+{lean}`f : k →+* k'` be a homomorphism of fields and $`e_B` a block idempotent of $`k[G]` with a
+central character {lean}`φ`, $`\varphi(e_B) = 1`. Every {lean}`k'`-algebra homomorphism
+$`\varphi' : Z(k'[G]) \to k'` with value $`1` at the image of $`e_B` satisfies
+$`\varphi'(f(z)) = f(\varphi(z))`. -/
 theorem IsBlockIdempotent.apply_centerMapRingHom (f : k →+* k') {b : Subalgebra.center k k[G]}
     (hb : IsBlockIdempotent b) {φ : Subalgebra.center k k[G] →ₐ[k] k} (hφ : φ b = 1)
     {φ' : Subalgebra.center k' k'[G] →ₐ[k'] k'}
@@ -120,20 +125,20 @@ theorem IsBlockIdempotent.apply_centerMapRingHom (f : k →+* k') {b : Subalgebr
   simpa [hφ', hx, sub_eq_zero, MonoidAlgebra.centerMapRingHom_algebraMap] using
     (hnil.map φ').eq_zero
 
-/-- **Blocks stay blocks over an extension of a splitting field.** If every simple
-finite-dimensional representation of `G` over `k` has a one-dimensional endomorphism space, the
-image of a block idempotent of `k[G]` along a field homomorphism `k → k'` is a block idempotent
-of `k'[G]`. -/
+/-- *Blocks stay blocks over an extension of a splitting field.* If every simple finite-dimensional
+representation of {lean}`G` over {lean}`k` has a one-dimensional endomorphism space, the image of a
+block idempotent of $`k[G]` along a field homomorphism $`k \to k'` is a block idempotent of
+$`k'[G]`. -/
 theorem IsBlockIdempotent.centerMapRingHom_of_scalarSchur
     (hk : ∀ V : FDRep k G, Simple V → Module.finrank k (V ⟶ V) = 1) (f : k →+* k')
     {b : Subalgebra.center k k[G]} (hb : IsBlockIdempotent b) :
     IsBlockIdempotent (MonoidAlgebra.centerMapRingHom G f b) :=
   hb.centerMapRingHom f (hb.exists_algHom_apply_eq_one_of_scalarSchur hk).choose_spec
 
-/-- **Every block over an extension of a splitting field comes from `k`.** If every simple
-finite-dimensional representation of `G` over `k` has a one-dimensional endomorphism space and
-`f : k →+* k'` is a homomorphism of fields, every block idempotent of `k'[G]` is the image of a
-block idempotent of `k[G]`. -/
+/-- *Every block over an extension of a splitting field comes from {lean}`k`.* If every simple
+finite-dimensional representation of {lean}`G` over {lean}`k` has a one-dimensional endomorphism
+space and {lean}`f : k →+* k'` is a homomorphism of fields, every block idempotent of $`k'[G]` is
+the image of a block idempotent of $`k[G]`. -/
 theorem exists_isBlockIdempotent_centerMapRingHom_eq_of_scalarSchur
     (hk : ∀ V : FDRep k G, Simple V → Module.finrank k (V ⟶ V) = 1) (f : k →+* k')
     {b' : Subalgebra.center k' k'[G]} (hb' : IsBlockIdempotent b') :

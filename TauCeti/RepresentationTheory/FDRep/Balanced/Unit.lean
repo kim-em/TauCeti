@@ -10,25 +10,27 @@ public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Basis
 public import TauCeti.RepresentationTheory.Irreducible
 public import TauCeti.RepresentationTheory.Simple.Basic
 
+set_option doc.verso true
+
 /-!
 # The balanced tensor–Hom unit
 
-For a simple finite-dimensional representation `A`, tensoring with a multiplicity
-vector identifies any right `End A`-module `M` with the intertwiners from `A` into
-`M ⊗_{End A} A`. The target action is specified by its pure-tensor formula:
-it acts only on `A`. This formulation applies directly to restrictions of other
+For a simple finite-dimensional representation $`A`, tensoring with a multiplicity
+vector identifies any right $`\operatorname{End} A`-module $`M` with the intertwiners from $`A` into
+$`M \otimes_{\operatorname{End} A} A`. The target action is specified by its pure-tensor formula:
+it acts only on $`A`. This formulation applies directly to restrictions of other
 representations, without transporting intertwiners along an equality of actions.
 No ambient group, normal subgroup, section or semilinear action is required.
 
 The tensor is balanced over the full endomorphism division algebra, not just the
-ground field, and `M` may be infinite-dimensional. The unit is canonical; its
-bijectivity proof uses a right-commutant basis. A nonzero vector of `A` detects
+ground field, and $`M` may be infinite-dimensional. The unit is canonical; its
+bijectivity proof uses a right-commutant basis. A nonzero vector of $`A` detects
 which coordinate endomorphisms vanish, giving finite support for each intertwiner.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985).
-* `Module.Basis.balancedTensorProductEquiv` supplies tensor coordinates.
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985).
+* {name}`Module.Basis.balancedTensorProductEquiv` supplies tensor coordinates.
 -/
 
 public noncomputable section

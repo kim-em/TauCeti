@@ -21,46 +21,51 @@ import TauCeti.Algebra.MonoidAlgebra.Jacobson
 import TauCeti.RepresentationTheory.OfModule
 import TauCeti.RepresentationTheory.Subrepresentation
 import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Projective modules over `O[G]` and their reductions
+# Projective modules over $`O[G]` and their reductions
 
-Let `O` be a complete discrete valuation ring with residue field `k` and let `G` be a finite group.
-Reduction of coefficients `O[G] → k[G]` is a surjection with kernel `ϖ O[G]` for a uniformizer
-`ϖ`, and `O[G]` is a finite `O`-module, so the general theory of lifting projective modules along
-a reduction (`TauCeti/Algebra/Module/Projective/Reduction/Lift.lean`) applies:
+Let $`O` be a complete discrete valuation ring with residue field $`k` and let $`G` be a finite
+group. Reduction of coefficients $`O[G] \to k[G]` is a surjection with kernel $`\varpi O[G]` for a
+uniformizer $`\varpi`, and $`O[G]` is a finite $`O`-module, so the general theory of lifting
+projective modules along a reduction ({module}`TauCeti.Algebra.Module.Projective.Reduction.Lift`)
+applies:
 
-* a finitely generated projective `O[G]`-module is indecomposable exactly when its reduction is
-  (`TauCeti.isIndecomposableModule_iff_of_reduction_residue`);
-* every finitely generated projective `k[G]`-module is the reduction of a finitely generated
-  projective `O[G]`-module (`TauCeti.exists_projective_reduction_residue_of_projective`);
-* two finitely generated projective `O[G]`-modules with the same reduction are isomorphic
-  (`TauCeti.nonempty_linearEquiv_of_reduction_residue`). This only needs `O` to be a local ring:
-  the kernel of reduction lies in the Jacobson radical of `O[G]`
-  (`TauCeti.MonoidAlgebra.ker_mapRingHom_le_jacobson`).
+* a finitely generated projective $`O[G]`-module is indecomposable exactly when its reduction is
+  ({forward}`TauCeti.isIndecomposableModule_iff_of_reduction_residue`);
+* every finitely generated projective $`k[G]`-module is the reduction of a finitely generated
+  projective $`O[G]`-module ({forward}`TauCeti.exists_projective_reduction_residue_of_projective`);
+* two finitely generated projective $`O[G]`-modules with the same reduction are isomorphic
+  ({forward}`TauCeti.nonempty_linearEquiv_of_reduction_residue`). This only needs $`O` to be a local
+  ring: the kernel of reduction lies in the Jacobson radical of $`O[G]`
+  ({name}`TauCeti.MonoidAlgebra.ker_mapRingHom_le_jacobson`).
 
-So the projective indecomposable `O[G]`-modules correspond to the projective indecomposable
-`k[G]`-modules, and hence, as `k[G]` is a finite-dimensional algebra, to the simple
-`k[G]`-modules.
+So the projective indecomposable $`O[G]`-modules correspond to the projective indecomposable
+$`k[G]`-modules, and hence, as $`k[G]` is a finite-dimensional algebra, to the simple
+$`k[G]`-modules.
 
-For `O = ℤ₂` and `G = C₂`, the regular module `ℤ₂[C₂]` is projective indecomposable, with
-reduction `𝔽₂[C₂]`, the projective cover of the trivial module.
+For $`O = \mathbb{Z}_2` and $`G = C_2`, the regular module $`\mathbb{Z}_2[C_2]` is projective
+indecomposable, with reduction $`\mathbb{F}_2[C_2]`, the projective cover of the trivial module.
 
 ## Main results
 
-* `TauCeti.isIndecomposableModule_iff_of_reduction_residue`,
-  `TauCeti.exists_projective_reduction_residue_of_projective` and
-  `TauCeti.nonempty_linearEquiv_of_reduction_residue`: the reduction correspondence for
-  `A = O[G]` and `B = k[G]`.
-* `TauCeti.baseChangeEquivOfReduction`: a lattice whose reduction map onto `T` is surjective
-  with kernel `ϖ X` has base change `k ⊗_O X` equivalent to `T` as a representation, and
-  `TauCeti.baseChangeEquivOfReduction_tmul`: the equivalence sends `a ⊗ x` to `a • f x`.
-  The underlying bijectivity is `TauCeti.liftBaseChange_reductionLinearMap_bijective`.
+* {forward}`TauCeti.isIndecomposableModule_iff_of_reduction_residue`,
+  {forward}`TauCeti.exists_projective_reduction_residue_of_projective` and
+  {forward}`TauCeti.nonempty_linearEquiv_of_reduction_residue`: the reduction correspondence for
+  $`A = O[G]` and $`B = k[G]`.
+* {forward}`TauCeti.baseChangeEquivOfReduction`: a lattice whose reduction map onto $`T` is
+  surjective with kernel $`\varpi X` has base change $`k \otimes_O X` equivalent to $`T` as a
+  representation, and {forward}`TauCeti.baseChangeEquivOfReduction_tmul`: the equivalence sends
+  $`a \otimes x` to $`a \cdot f x`. The underlying bijectivity is
+  {forward}`TauCeti.liftBaseChange_reductionLinearMap_bijective`.
 
 ## References
 
-* P. Webb, *A Course in Finite Group Representation Theory*, Propositions 9.4.3 and 9.4.5.
-* C. W. Curtis, I. Reiner, *Methods of Representation Theory, Vol. I*, §6.
+* P. Webb, _A Course in Finite Group Representation Theory_, Propositions 9.4.3 and 9.4.5.
+* C. W. Curtis, I. Reiner, _Methods of Representation Theory, Vol. I_, §6.
 -/
 
 public section
@@ -75,9 +80,9 @@ variable {P : Type*} [AddCommGroup P] [Module (MonoidAlgebra O G) P]
   [IsCoatomic (Submodule (MonoidAlgebra O G) P)] [Module.Projective (MonoidAlgebra O G) P]
   {Y : Type*} [AddCommGroup Y] [Module (MonoidAlgebra (IsLocalRing.ResidueField O) G) Y]
 
-/-- **Lifts to `O[G]` are unique.** For a local ring `O` with residue field `k` and a finite group
-`G`, two projective `O[G]`-modules with coatomic submodule lattices (for instance finitely
-generated ones) and the same reduction `Y` are isomorphic. -/
+/-- *Lifts to $`O[G]` are unique.* For a local ring {lean}`O` with residue field $`k` and a finite
+group {lean}`G`, two projective $`O[G]`-modules with coatomic submodule lattices (for instance
+finitely generated ones) and the same reduction {lean}`Y` are isomorphic. -/
 theorem nonempty_linearEquiv_of_reduction_residue {Q : Type*} [AddCommGroup Q]
     [Module (MonoidAlgebra O G) Q] [IsCoatomic (Submodule (MonoidAlgebra O G) Q)]
     [Module.Projective (MonoidAlgebra O G) Q]
@@ -99,8 +104,8 @@ variable {O G : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
   [IsAdicComplete (IsLocalRing.maximalIdeal O) O] [Monoid G] [Finite G]
 
 omit [Finite G] in
-/-- A uniformizer `ϖ` of `O`: `O` is `ϖ`-adically complete and the kernel of reduction
-`O[G] → k[G]` is generated by `ϖ`. -/
+/-- A uniformizer $`\varpi` of {lean}`O`: {lean}`O` is $`\varpi`-adically complete and the kernel of
+reduction $`O[G] \to k[G]` is generated by $`\varpi`. -/
 private theorem exists_uniformizer : ∃ ϖ : O, IsAdicComplete (Ideal.span {ϖ}) O ∧
     RingHom.ker (MonoidAlgebra.mapRingHom G (IsLocalRing.residue O)) =
       Ideal.span {algebraMap O (MonoidAlgebra O G) ϖ} := by
@@ -112,10 +117,10 @@ variable {P : Type*} [AddCommGroup P] [Module (MonoidAlgebra O G) P]
   [Module.Finite (MonoidAlgebra O G) P] [Module.Projective (MonoidAlgebra O G) P]
   {Y : Type*} [AddCommGroup Y] [Module (MonoidAlgebra (IsLocalRing.ResidueField O) G) Y]
 
-/-- **Projective indecomposable `O[G]`-modules reduce to projective indecomposable
-`k[G]`-modules.** For a complete discrete valuation ring `O` with residue field `k` and a finite
-group `G`, a finitely generated projective `O[G]`-module `P` is indecomposable exactly when its
-reduction `Y ≅ P ⧸ m P`, a projective `k[G]`-module, is indecomposable. -/
+/-- *Projective indecomposable $`O[G]`-modules reduce to projective indecomposable $`k[G]`-modules.*
+For a complete discrete valuation ring {lean}`O` with residue field $`k` and a finite group
+{lean}`G`, a finitely generated projective $`O[G]`-module {lean}`P` is indecomposable exactly when
+its reduction $`Y \cong P / m P`, a projective $`k[G]`-module, is indecomposable. -/
 theorem isIndecomposableModule_iff_of_reduction_residue
     {f : P →ₛₗ[MonoidAlgebra.mapRingHom G (IsLocalRing.residue O)] Y} (hf : Function.Surjective f)
     (hfker : ∀ x, f x = 0 ↔ x ∈ RingHom.ker (MonoidAlgebra.mapRingHom G (IsLocalRing.residue O)) •
@@ -127,10 +132,10 @@ theorem isIndecomposableModule_iff_of_reduction_residue
     (MonoidAlgebra.map_surjective _ IsLocalRing.residue_surjective) hf hfker ϖ hker
 
 omit [Module.Finite (MonoidAlgebra O G) P] [Module.Projective (MonoidAlgebra O G) P] in
-/-- **Projective `k[G]`-modules lift to `O[G]`.** For a complete discrete valuation ring `O` with
-residue field `k` and a finite group `G`, every finitely generated projective `k[G]`-module is the
-reduction of a finitely generated projective `O[G]`-module, indecomposable when the `k[G]`-module
-is (`TauCeti.isIndecomposableModule_iff_of_reduction_residue`). -/
+/-- *Projective $`k[G]`-modules lift to $`O[G]`.* For a complete discrete valuation ring {lean}`O`
+with residue field $`k` and a finite group {lean}`G`, every finitely generated projective
+$`k[G]`-module is the reduction of a finitely generated projective $`O[G]`-module, indecomposable
+when the $`k[G]`-module is ({name}`TauCeti.isIndecomposableModule_iff_of_reduction_residue`). -/
 theorem exists_projective_reduction_residue_of_projective
     [Module.Finite (MonoidAlgebra (IsLocalRing.ResidueField O) G) Y]
     [Module.Projective (MonoidAlgebra (IsLocalRing.ResidueField O) G) Y] :
@@ -157,9 +162,10 @@ variable {O : Type*} [CommRing O] [IsLocalRing O] {H : Type*} [Monoid H]
   [IsScalarTower (IsLocalRing.ResidueField O) (IsLocalRing.ResidueField O)[H] T]
   (f : X →ₛₗ[MonoidAlgebra.mapRingHom H (IsLocalRing.residue O)] T)
 
-/-- The `O`-linear map underlying a reduction map `f`: the same function as `f`, read as an
-`O`-linear map for the `O`-module structure on `T` obtained by restricting scalars along
-`O →+* ResidueField O`. Its evaluation is recorded by `TauCeti.reductionLinearMap_apply`. -/
+/-- The {lean}`O`-linear map underlying a reduction map {lean}`f`: the same function as {lean}`f`,
+read as an {lean}`O`-linear map for the {lean}`O`-module structure on {lean}`T` obtained by
+restricting scalars along {lean}`(IsLocalRing.residue O : O →+* IsLocalRing.ResidueField O)`. Its
+evaluation is recorded by {forward}`TauCeti.reductionLinearMap_apply`. -/
 def reductionLinearMap [instM : Module O T]
     [instT : IsScalarTower O (IsLocalRing.ResidueField O) T] :
     X →ₗ[O] T where
@@ -171,8 +177,8 @@ def reductionLinearMap [instM : Module O T]
       IsLocalRing.ResidueField.algebraMap_eq]
     exact f.map_smul_of_mapRingHom r x
 
-/-- The `O`-linear map `TauCeti.reductionLinearMap f` underlying a reduction map agrees
-with `f` on every element. -/
+/-- The {lean}`O`-linear map {lean}`TauCeti.reductionLinearMap f` underlying a reduction map agrees
+with {lean}`f` on every element. -/
 @[simp]
 theorem reductionLinearMap_apply [instM : Module O T]
     [instT : IsScalarTower O (IsLocalRing.ResidueField O) T] (x : X) :
@@ -183,8 +189,8 @@ variable {f} {ϖ : O} (hf : Function.Surjective f)
   (hfker : ∀ x, f x = 0 ↔ x ∈ Ideal.span {ϖ} • (⊤ : Submodule O X))
 
 include hf hfker in
-/-- The base-change map of the reduction map `f` is bijective: it is surjective because
-`f` is, and its kernel is zero because an element mapping to zero lies in `ϖ X`, whose
+/-- The base-change map of the reduction map {lean}`f` is bijective: it is surjective because
+{lean}`f` is, and its kernel is zero because an element mapping to zero lies in $`\varpi X`, whose
 image in the residue field vanishes. -/
 theorem liftBaseChange_reductionLinearMap_bijective [instM : Module O T]
     [instT : IsScalarTower O (IsLocalRing.ResidueField O) T]
@@ -204,9 +210,9 @@ theorem liftBaseChange_reductionLinearMap_bijective [instM : Module O T]
         exact reductionLinearMap_apply f x⟩⟩
 
 include hf hfker in
-/-- **The reduction of the lattice is `T`.** The base change `k ⊗_O X` of the representation read
-off `X` is equivalent to the representation read off `T`, through the map
-`a ⊗ x ↦ a • f x`. -/
+/-- *The reduction of the lattice is {lean}`T`.* The base change $`k \otimes_O X` of the
+representation read off {lean}`X` is equivalent to the representation read off {lean}`T`, through
+the map $`a \otimes x \mapsto a \cdot f x`. -/
 noncomputable def baseChangeEquivOfReduction [instM : Module O T]
     [instT : IsScalarTower O (IsLocalRing.ResidueField O) T]
     (hϖ : ϖ ∈ IsLocalRing.maximalIdeal O) :
@@ -223,8 +229,8 @@ noncomputable def baseChangeEquivOfReduction [instM : Module O T]
       (liftBaseChange_reductionLinearMap_bijective hf hfker hϖ))
     fun g ↦ LinearMap.ext (hfO.isIntertwining g)
 
-/-- The reduction equivalence `TauCeti.baseChangeEquivOfReduction` sends a pure tensor
-`a ⊗ x` to `a • f x`. -/
+/-- The reduction equivalence {name}`TauCeti.baseChangeEquivOfReduction` sends a pure tensor
+$`a \otimes x` to {lean}`a • f x`. -/
 @[simp]
 theorem baseChangeEquivOfReduction_tmul [instM : Module O T]
     [instT : IsScalarTower O (IsLocalRing.ResidueField O) T]
@@ -234,8 +240,9 @@ theorem baseChangeEquivOfReduction_tmul [instM : Module O T]
   simp [baseChangeEquivOfReduction, LinearEquiv.ofBijective_apply]
 
 include hfker in
-/-- An `H`-stable submodule of a lattice `X` whose reduction `X ⧸ ϖ X ≃ T` is simple reduces to
-`0` or to all of `T`: it is contained in `ϖ X`, or together with `ϖ X` it spans `X`. -/
+/-- An {lean}`H`-stable submodule of a lattice {lean}`X` whose reduction $`X / \varpi X \simeq T` is
+simple reduces to $`0` or to all of {lean}`T`: it is contained in $`\varpi X`, or together with
+$`\varpi X` it spans {lean}`X`. -/
 theorem le_or_sup_eq_top_of_reduction [IsSimpleModule (IsLocalRing.ResidueField O)[H] T]
     (L : Submodule O X)
     (hL : ∀ g, ∀ x ∈ L, Representation.ofModule' (k := O) (G := H) X g x ∈ L) :

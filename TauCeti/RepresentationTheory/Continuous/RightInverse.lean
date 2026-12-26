@@ -10,13 +10,15 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import TauCeti.RepresentationTheory.Invariants
 import TauCeti.Algebra.BigOperators.Finset.Average
 
+set_option doc.verso true
+
 /-!
 # Fixed right inverses of invariant linear maps
 
 A surjective invariant continuous linear map to a finite-dimensional trivial representation
 has a continuous linear right inverse with image in the fixed subspace. This gives normal
 coordinates fixed individually by a finite group, without requiring the action to be faithful.
-The construction uses Mathlib's `Representation.averageMap` on an ordinary right inverse.
+The construction uses Mathlib's {name}`Representation.averageMap` on an ordinary right inverse.
 -/
 
 public noncomputable section

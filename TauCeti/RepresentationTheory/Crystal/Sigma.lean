@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Crystal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Direct sums of normal crystals
@@ -15,23 +18,23 @@ which the root operators act within each summand. It is the coproduct for strict
 
 ## Main definitions
 
-* `TauCeti.NormalCrystal.sigma`: the direct sum of a family of normal crystals.
-* `TauCeti.NormalCrystal.StrictHom.sigmaMk`: the inclusions of the summands.
-* `TauCeti.NormalCrystal.StrictHom.sigmaElim`: the strict morphism out of the sum induced by
-  strict morphisms out of the summands.
+* {forward}`TauCeti.NormalCrystal.sigma`: the direct sum of a family of normal crystals.
+* {forward}`TauCeti.NormalCrystal.StrictHom.sigmaMk`: the inclusions of the summands.
+* {forward}`TauCeti.NormalCrystal.StrictHom.sigmaElim`: the strict morphism out of the sum induced
+  by strict morphisms out of the summands.
 
 ## Main results
 
-* `TauCeti.NormalCrystal.StrictHom.sigmaElim_comp_sigmaMk`,
-  `TauCeti.NormalCrystal.StrictHom.sigma_ext`: the universal property of the direct sum.
+* {forward}`TauCeti.NormalCrystal.StrictHom.sigmaElim_comp_sigmaMk`,
+  {forward}`TauCeti.NormalCrystal.StrictHom.sigma_ext`: the universal property of the direct sum.
 
 In the category of normal crystals this is the coproduct
-`TauCeti.NormalCrystalCat.isColimitSigmaCofan`.
+{name (scope := "TauCeti.RepresentationTheory.Crystal.Category.Coproducts")}`TauCeti.NormalCrystalCat.isColimitSigmaCofan`.
 
 ## References
 
-* M. Kashiwara, *On crystal bases*, CMS Conf. Proc. 16 (1995), §7.
-* D. Bump and A. Schilling, *Crystal bases: representations and combinatorics*, World Scientific
+* M. Kashiwara, _On crystal bases_, CMS Conf. Proc. 16 (1995), §7.
+* D. Bump and A. Schilling, _Crystal bases: representations and combinatorics_, World Scientific
   (2017), Ch. 2.
 -/
 
@@ -50,7 +53,7 @@ section Sigma
 
 variable {κ : Type*} {β : κ → Type*} (c : ∀ k, NormalCrystal P b (β k))
 
-/-- The **direct sum** of a family of normal crystals: the disjoint union of the underlying types,
+/-- The *direct sum* of a family of normal crystals: the disjoint union of the underlying types,
 on which the root operators act within each summand. -/
 def sigma : NormalCrystal P b (Σ k, β k) where
   wt x := (c x.1).wt x.2

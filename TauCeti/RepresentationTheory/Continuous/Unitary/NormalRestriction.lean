@@ -10,43 +10,51 @@ public import Mathlib.Analysis.InnerProductSpace.Positive
 public import TauCeti.RepresentationTheory.Continuous.Basic
 public import TauCeti.RepresentationTheory.Continuous.Unitary.Basic
 public import TauCeti.RepresentationTheory.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitarity from a unitary irreducible restriction to a normal subgroup
 
-On a finite-dimensional inner product space over `ℝ` or `ℂ`, an irreducible unitary
-representation determines its invariant inner product up to a scalar: if the form
-`(x, y) ↦ ⟪B x, B y⟫` is invariant as well, then it is `c * ⟪x, y⟫` for some real `c ≥ 0`. The
-operator `B† B` is symmetric and commutes with the representation, so it is the scalar given by any
-of its eigenvalues (`Representation.IsIrreducible.forall_apply_eq_smul_of_hasEigenvalue`), and that
-eigenvalue is nonnegative because `B† B` is positive.
+On a finite-dimensional inner product space over $`\mathbb{R}` or $`\mathbb{C}`, an irreducible
+unitary representation determines its invariant inner product up to a scalar: if the form
+$`(x, y) \mapsto \langle B(x), B(y) \rangle` is invariant as well, then it is
+$`c \cdot \langle x, y \rangle` for some real $`c \ge 0`. The operator $`B^\dagger B` is symmetric
+and commutes with the representation, so it is the scalar given by any of its eigenvalues
+({name}`Representation.IsIrreducible.forall_apply_eq_smul_of_hasEigenvalue`), and that eigenvalue is
+nonnegative because $`B^\dagger B` is positive.
 
-Consequently, let `π` restrict to a normal subgroup `N` irreducibly and unitarily. For `g ∈ G` the
-form `⟪π g⁻¹ x, π g⁻¹ y⟫` is `N`-invariant, since `N` is normal, so it is `c * ⟪x, y⟫`; comparing
-determinants gives `c ^ dim V = ‖det (π g⁻¹)‖ ^ 2`. Hence `π` is unitary exactly when every
-`det (π g)` has norm one, for instance when the determinant has finite image
-(`IsOfFinOrder.norm_eq_one`). Neither `G` nor `G ⧸ N` need be finite or compact.
+Consequently, let $`\pi` restrict to a normal subgroup $`N` irreducibly and unitarily. For
+$`g \in G` the form $`\langle \pi(g^{-1})(x), \pi(g^{-1})(y) \rangle` is $`N`-invariant, since $`N`
+is normal, so it is $`c \cdot \langle x, y \rangle`; comparing determinants gives
+$`c^{\dim V} = \|\det(\pi(g^{-1}))\|^2`. Hence $`\pi` is unitary exactly when every $`\det(\pi(g))`
+has norm one, for instance when the determinant has finite image ({name}`IsOfFinOrder.norm_eq_one`).
+Neither $`G` nor $`G / N` need be finite or compact.
 
-The determinant condition is needed: for `G = N × ℤ` and `π (n, m) = 2 ^ m • σ n` with `σ`
-irreducible and unitary, `π` is not unitary. So is normality: the quaternion group in `SU(2)` acts
-irreducibly and unitarily on `ℂ²`, but `SL₂(ℂ)` does not act unitarily.
+The determinant condition is needed: for $`G = N \times \mathbb{Z}` and
+$`\pi (n, m) = 2^m \cdot \sigma n` with $`\sigma` irreducible and unitary, $`\pi` is not unitary. So
+is normality: the quaternion group in $`\operatorname{SU}(2)` acts irreducibly and unitarily on
+$`\mathbb{C}^2`, but $`\operatorname{SL}_2(\mathbb{C})` does not act unitarily.
 
 This is the unitarity half of the normal restriction lemma of Landesman and Litt, which passes
 unitarity of the monodromy of a family of curves restricted to a fibre to the whole family.
 
 ## Main results
 
-* `ContRepresentation.IsUnitary.exists_adjoint_comp_eq_smul`: for an invariant form `⟪B x, B y⟫`
-  on an irreducible unitary representation, `B† B` is a nonnegative scalar.
-* `ContRepresentation.IsUnitary.exists_inner_map_map_eq_mul_inner`: an invariant form
-  `⟪B x, B y⟫` on an irreducible unitary representation is a nonnegative multiple of the inner
-  product.
-* `ContRepresentation.isUnitary_iff_forall_norm_det_eq_one`: if `π` restricts irreducibly and
-  unitarily to a normal subgroup, then `π` is unitary exactly when every `det (π g)` has norm one.
+* {forward}`ContRepresentation.IsUnitary.exists_adjoint_comp_eq_smul`: for an invariant form
+  $`\langle B(x), B(y) \rangle` on an irreducible unitary representation, $`B^\dagger B` is a
+  nonnegative scalar.
+* {forward}`ContRepresentation.IsUnitary.exists_inner_map_map_eq_mul_inner`: an invariant form
+  $`\langle B(x), B(y) \rangle` on an irreducible unitary representation is a nonnegative multiple
+  of the inner product.
+* {forward}`ContRepresentation.isUnitary_iff_forall_norm_det_eq_one`: if $`\pi` restricts
+  irreducibly and unitarily to a normal subgroup, then $`\pi` is unitary exactly when every
+  $`\det(\pi(g))` has norm one.
 
 ## References
 
-* A. Landesman and D. Litt, *Canonical representations of surface groups*, Annals of Mathematics
+* A. Landesman and D. Litt, _Canonical representations of surface groups_, Annals of Mathematics
   199 (2024), Lemma 2.4.1.
 -/
 
@@ -60,9 +68,10 @@ namespace ContRepresentation
 variable {𝕜 G V : Type*} [RCLike 𝕜] [Group G] [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
   [FiniteDimensional 𝕜 V]
 
-/-- **An invariant form on an irreducible unitary representation has scalar Gram operator.** If `π`
-is unitary and irreducible on a finite-dimensional inner product space and the form
-`(x, y) ↦ ⟪B x, B y⟫` is `π`-invariant, then `B† B = c • id` for some real `c ≥ 0`. -/
+/-- *An invariant form on an irreducible unitary representation has scalar Gram operator.* If
+{lean}`π` is unitary and irreducible on a finite-dimensional inner product space and the form
+$`(x, y) \mapsto \langle B(x), B(y) \rangle` is {lean}`π`-invariant, then
+$`B^\dagger B = c \cdot \operatorname{id}` for some real $`c \ge 0`. -/
 theorem IsUnitary.exists_adjoint_comp_eq_smul {π : ContRepresentation 𝕜 G V}
     (hπ : IsUnitary π) (hirr : π.toRepresentation.IsIrreducible) (B : V →ₗ[𝕜] V)
     (hB : ∀ g x y, ⟪B (π g x), B (π g y)⟫_𝕜 = ⟪B x, B y⟫_𝕜) :
@@ -81,10 +90,10 @@ theorem IsUnitary.exists_adjoint_comp_eq_smul {π : ContRepresentation 𝕜 G V}
     (hirr.forall_apply_eq_smul_of_hasEigenvalue T hcomm
       (hTpos.isSymmetric.hasEigenvalue_eigenvalues rfl i))⟩
 
-/-- **The invariant inner product of an irreducible unitary representation is unique up to a
-scalar.** If `π` is unitary and irreducible on a finite-dimensional inner product space and the form
-`(x, y) ↦ ⟪B x, B y⟫` is `π`-invariant, then it is `c` times the inner product for some real
-`c ≥ 0`. -/
+/-- *The invariant inner product of an irreducible unitary representation is unique up to a scalar.*
+If {lean}`π` is unitary and irreducible on a finite-dimensional inner product space and the form
+$`(x, y) \mapsto \langle B(x), B(y) \rangle` is {lean}`π`-invariant, then it is $`c` times the inner
+product for some real $`c \ge 0`. -/
 theorem IsUnitary.exists_inner_map_map_eq_mul_inner {π : ContRepresentation 𝕜 G V}
     (hπ : IsUnitary π) (hirr : π.toRepresentation.IsIrreducible) (B : V →ₗ[𝕜] V)
     (hB : ∀ g x y, ⟪B (π g x), B (π g y)⟫_𝕜 = ⟪B x, B y⟫_𝕜) :
@@ -94,10 +103,11 @@ theorem IsUnitary.exists_inner_map_map_eq_mul_inner {π : ContRepresentation �
   rw [← LinearMap.adjoint_inner_left, ← LinearMap.comp_apply, hc]
   simp [inner_smul_left]
 
-/-- **Unitarity from a unitary irreducible restriction to a normal subgroup.** On a
-finite-dimensional inner product space, let `π` restrict irreducibly and unitarily to a normal
-subgroup `N`. Then `π` is unitary exactly when every `det (π g)` has norm one, for instance when the
-determinant has finite image. No finiteness or compactness of `G` or of `G ⧸ N` is assumed. -/
+/-- *Unitarity from a unitary irreducible restriction to a normal subgroup.* On a finite-dimensional
+inner product space, let {lean}`π` restrict irreducibly and unitarily to a normal subgroup
+{lean}`N`. Then {lean}`π` is unitary exactly when every $`\det(\pi(g))` has norm one, for instance
+when the determinant has finite image. No finiteness or compactness of {lean}`G` or of $`G / N` is
+assumed. -/
 theorem isUnitary_iff_forall_norm_det_eq_one {π : ContRepresentation 𝕜 G V} {N : Subgroup G}
     [N.Normal] (hirr : (π.restrict N.subtype).toRepresentation.IsIrreducible)
     (hN : IsUnitary (π.restrict N.subtype)) :

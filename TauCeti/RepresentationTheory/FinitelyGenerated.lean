@@ -13,35 +13,40 @@ public import TauCeti.RepresentationTheory.Intertwining.DirectSum
 import TauCeti.LinearAlgebra.LinearMap.Range
 import TauCeti.RepresentationTheory.OfMulAction.Coset.Lift
 import TauCeti.RepresentationTheory.Rep.DirectSum.AsModule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely generated representations
 
-A representation `ρ` of a monoid `G` on an `A`-module `V` is *finitely generated* when `V` is a
-finitely generated module over the group algebra `A[G]`, that is
-`Module.Finite A[G] ρ.asModule`. This file proves that finite generation passes to quotients and
-to finite direct sums, and that a permutation representation `A[X]` with finitely many orbits,
-such as `A[G ⧸ U]` on the cosets of a subgroup, is finitely generated. Conversely, generators
-`v_i` of a finitely generated representation give a surjection from `⊕_{i < n} A[G ⧸ U_i]`
-through the coset lifts `g U_i ↦ ρ g v_i` (`Representation.cosetLift`), for any subgroups `U_i`
-fixing `v_i`.
+A representation $`\rho` of a monoid $`G` on an $`A`-module $`V` is _finitely generated_ when $`V`
+is a finitely generated module over the group algebra $`A[G]`, that is $`V` finite as a module over
+$`A[G]`. This file proves that finite generation passes to quotients and to finite direct sums, and
+that a permutation representation $`A[X]` with finitely many orbits, such as $`A[G / U]` on the
+cosets of a subgroup, is finitely generated. Conversely, generators $`v_i` of a finitely generated
+representation give a surjection from $`\bigoplus_{i < n} A[G / U_i]` through the coset lifts
+$`g U_i \mapsto \rho g v_i` ({name}`Representation.cosetLift`), for any subgroups $`U_i` fixing
+$`v_i`.
 
 ## Main results
 
-* `Representation.finite_asModule_of_surjective`: finite generation passes to quotients.
-* `Representation.finite_asModule_comp_of_finite_image`: finite generation passes to the restriction
-  along `f : H →* G` if `G = f(H) C` and each vector has finitely many translates by `C`.
-* `Representation.finite_asModule_directSum`: a finite direct sum of finitely generated
+* {forward}`Representation.finite_asModule_of_surjective`: finite generation passes to quotients.
+* {forward}`Representation.finite_asModule_comp_of_finite_image`: finite generation passes to the
+  restriction along a monoid homomorphism $`f \colon H \to G` if $`G = f(H) C` and each vector has
+  finitely many translates by $`C`.
+* {forward}`Representation.finite_asModule_directSum`: a finite direct sum of finitely generated
   representations is finitely generated.
-* `Representation.finite_asModule_ofMulAction`: a permutation representation `A[X]` with finitely
-  many `G`-orbits on `X` is finitely generated; in particular so is `A[G ⧸ U]`.
-* `Representation.IntertwiningMap.surjective_of_span_eq_top`: an intertwiner is surjective
+* {forward}`Representation.finite_asModule_ofMulAction`: a permutation representation $`A[X]` with
+  finitely many $`G`-orbits on $`X` is finitely generated; in particular so is $`A[G / U]`.
+* {forward}`Representation.IntertwiningMap.surjective_of_span_eq_top`: an intertwiner is surjective
   if its range contains a generating family of the target.
-* `Representation.IntertwiningMap.directSumToModule_surjective_of_span_eq_top`: intertwining
-  maps whose ranges contain a generating family of `V` give a surjection from their direct sum.
-* `Representation.exists_surjective_of_finite_asModule`: a finitely generated representation
-  whose vectors are fixed by subgroups satisfying `P` is a quotient of `⊕_{i < n} A[G ⧸ U_i]`
-  with each `U_i` satisfying `P`.
+* {forward}`Representation.IntertwiningMap.directSumToModule_surjective_of_span_eq_top`:
+  intertwining maps whose ranges contain a generating family of $`V` give a surjection from their
+  direct sum.
+* {forward}`Representation.exists_surjective_of_finite_asModule`: a finitely generated
+  representation whose vectors are fixed by subgroups satisfying $`P` is a quotient of
+  $`\bigoplus_{i < n} A[G / U_i]` with each $`U_i` satisfying $`P`.
 -/
 
 public section
@@ -54,17 +59,18 @@ variable {A G V W : Type*} [CommSemiring A] [Monoid G]
   [AddCommMonoid V] [Module A V] [AddCommMonoid W] [Module A W]
   {ρ : Representation A G V} {σ : Representation A G W}
 
-/-- **Finite generation passes to quotients.** -/
+/-- *Finite generation passes to quotients.* -/
 theorem finite_asModule_of_surjective [Module.Finite A[G] ρ.asModule] (f : IntertwiningMap ρ σ)
     (hf : Function.Surjective f) : Module.Finite A[G] σ.asModule :=
   Module.Finite.of_surjective (IntertwiningMap.equivLinearMapAsModule ρ σ f)
     ((IntertwiningMap.equivLinearMapAsModule_surjective_iff f).2 hf)
 
 variable (ρ) in
-/-- **Finite generation along a homomorphism.** Let `f : H →* G` and let `C` be a subset of `G` such
-that each `g` is a product `f h * c` with `c ∈ C`. Suppose that each vector has finitely many
-translates by `C`. If `ρ` is finitely generated over `A[G]`, then its restriction along `f` is
-finitely generated over `A[H]`, by the `C`-translates of the generators. -/
+/-- *Finite generation along a homomorphism.* Let {lean}`f : H →* G` and let {lean}`C` be a subset
+of {lean}`G` such that each $`g` is a product $`f(h) \cdot c` with $`c \in C`. Suppose that each
+vector has finitely many translates by {lean}`C`. If {lean}`ρ` is finitely generated over $`A[G]`,
+then its restriction along {lean}`f` is finitely generated over $`A[H]`, by the {lean}`C`-translates
+of the generators. -/
 theorem finite_asModule_comp_of_finite_image {H : Type*} [Monoid H] (f : H →* G) {C : Set G}
     (hC : ∀ g, ∃ h, ∃ c ∈ C, f h * c = g) (hfin : ∀ v, ((fun c ↦ ρ c v) '' C).Finite)
     [Module.Finite A[G] ρ.asModule] : Module.Finite A[H] (asModule (ρ.comp f)) := by
@@ -111,8 +117,8 @@ instance finite_asModule_directSum {ι : Type*} [Finite ι] {V' : ι → Type*}
     [∀ i, Module.Finite A[G] (ρ' i).asModule] : Module.Finite A[G] (directSum ρ').asModule :=
   Module.Finite.equiv (directSumAsModuleEquiv ρ').symm
 
-/-- **A permutation representation with finitely many orbits is finitely generated**: `A[X]` is
-generated over `A[G]` by the basis vectors of one point in each `G`-orbit of `X`. -/
+/-- *A permutation representation with finitely many orbits is finitely generated*: $`A[X]` is
+generated over $`A[G]` by the basis vectors of one point in each {lean}`G`-orbit of {lean}`X`. -/
 instance finite_asModule_ofMulAction {G X : Type*} [Group G] [MulAction G X]
     [Finite (MulAction.orbitRel.Quotient G X)] :
     Module.Finite A[G] (ofMulAction A G X).asModule := by
@@ -138,8 +144,8 @@ instance finite_asModule_ofMulAction {G X : Type*} [Group G] [MulAction G X]
     rw [hx, asModuleEquiv_symm_map_smul, asModuleEquiv_symm_map_rho]
     exact Submodule.smul_mem _ _ (Submodule.smul_mem _ _ (Submodule.subset_span ⟨_, rfl⟩))
 
-/-- A permutation representation `A[G ⧸ U]` on cosets is finitely generated, `G` acting
-transitively on `G ⧸ U`. -/
+/-- A permutation representation $`A[G / U]` on cosets is finitely generated, {lean}`G` acting
+transitively on $`G / U`. -/
 instance finite_asModule_ofMulAction_quotient {G : Type*} [Group G] (U : Subgroup G) :
     Module.Finite A[G] (ofMulAction A G (G ⧸ U)).asModule :=
   have := (MulAction.pretransitive_iff_subsingleton_quotient G (G ⧸ U)).1 inferInstance
@@ -157,9 +163,9 @@ theorem IntertwiningMap.surjective_of_span_eq_top {ι : Type*} (f : Intertwining
   rw [asModuleEquiv_apply, equivLinearMapAsModule_apply, asModuleEquiv_symm_apply]
   exact hv
 
-/-- **Maps hitting generators give a surjection from a direct sum.** If the vectors `s i` generate
-`V` over `A[G]` and each `s i` lies in the range of an intertwining map `f i : V_i → V`, then the
-sum map `⊕_i V_i → V` is surjective. -/
+/-- *Maps hitting generators give a surjection from a direct sum.* If the vectors $`s(i)` generate
+{lean}`V` over $`A[G]` and each $`s(i)` lies in the range of an intertwining map $`f i : V_i \to V`,
+then the sum map $`\bigoplus_i V_i \to V` is surjective. -/
 theorem IntertwiningMap.directSumToModule_surjective_of_span_eq_top {ι : Type*} [DecidableEq ι]
     {V' : ι → Type*} [∀ i, AddCommMonoid (V' i)] [∀ i, Module A (V' i)]
     {ρ' : ∀ i, Representation A G (V' i)} (f : ∀ i, IntertwiningMap (ρ' i) ρ)
@@ -171,9 +177,9 @@ theorem IntertwiningMap.directSumToModule_surjective_of_span_eq_top {ι : Type*}
   obtain ⟨v, hv⟩ := hf i
   exact ⟨DirectSum.lof A ι V' i v, (directSumToModule_lof ..).trans hv⟩
 
-/-- **Generators give a surjection from permutation representations.** If `V` is finitely
-generated and every vector is fixed by a subgroup satisfying `P`, then `V` is a quotient of
-`⊕_{i < n} A[G ⧸ U_i]` for subgroups `U_i` satisfying `P`. -/
+/-- *Generators give a surjection from permutation representations.* If {lean}`V` is finitely
+generated and every vector is fixed by a subgroup satisfying {lean}`P`, then {lean}`V` is a quotient
+of $`\bigoplus_{i < n} A[G / U_i]` for subgroups $`U_i` satisfying {lean}`P`. -/
 theorem exists_surjective_of_finite_asModule {G : Type*} [Group G] {ρ : Representation A G V}
     [Module.Finite A[G] ρ.asModule] {P : Subgroup G → Prop}
     (hP : ∀ v : V, ∃ U : Subgroup G, P U ∧ U ≤ ρ.stabilizer v) :

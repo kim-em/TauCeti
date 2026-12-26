@@ -8,26 +8,29 @@ module
 public import TauCeti.RepresentationTheory.Heisenberg.Schroedinger.Lp
 public import TauCeti.RepresentationTheory.Heisenberg.Schroedinger.Schwartz
 import TauCeti.Analysis.Distribution.TemperateGrowth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing the Schwartz and Hilbert Schrödinger models
 
-The inclusion of Schwartz functions into `Lᵖ` intertwines the Schrödinger actions constructed on
-these spaces. For `p = 2` and additive Haar measure, this identifies the Schwartz model with a
+The inclusion of Schwartz functions into $`L^p` intertwines the Schrödinger actions constructed on
+these spaces. For $`p = 2` and additive Haar measure, this identifies the Schwartz model with a
 dense invariant subspace of the Hilbert model. More generally, the inclusion is injective whenever
 the measure is positive on nonempty open sets.
 
-The comparison uses Mathlib's `SchwartzMap.toLpCLM`, `SchwartzMap.injective_toLp` and
-`SchwartzMap.denseRange_toLpCLM`; no second inclusion or completion is constructed.
-`LinearMap.schroedingerSchwartzToLp` bundles the inclusion as an intertwining map, with
-`LinearMap.schroedingerSchwartzToLp_toLinearMap` identifying its underlying map with the existing
-continuous linear inclusion. The comparison works for every exponent, while density requires a
-finite exponent at least one.
+The comparison uses Mathlib's {name}`SchwartzMap.toLpCLM`, {name}`SchwartzMap.injective_toLp` and
+{name}`SchwartzMap.denseRange_toLpCLM`; no second inclusion or completion is constructed.
+{forward}`LinearMap.schroedingerSchwartzToLp` bundles the inclusion as an intertwining map, with
+{forward}`LinearMap.schroedingerSchwartzToLp_toLinearMap` identifying its underlying map with the
+existing continuous linear inclusion. The comparison works for every exponent, while density
+requires a finite exponent at least one.
 
 ## References
 
-* A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964), I.§4.
-* S. Kudla, *Notes on the local theta correspondence* (1996), I.2, Lemma 2.2.
+* A. Weil, _Sur certains groupes d'opérateurs unitaires_, Acta Math. 111 (1964), I.§4.
+* S. Kudla, _Notes on the local theta correspondence_ (1996), I.2, Lemma 2.2.
 -/
 
 public noncomputable section
@@ -49,8 +52,8 @@ variable {R X Y C V : Type*} [CommSemiring R] [Invertible (2 : R)]
   {B : X →ₗ[R] Y →ₗ[R] C} {ψ : AddChar C ℂ} {μ : Measure X}
   [μ.IsAddRightInvariant] [μ.HasTemperateGrowth] {p : ℝ≥0∞}
 
-/-- Taking the `Lᵖ` class commutes with every Schwartz-space Schrödinger operator. In particular,
-the Schwartz-to-`L²` inclusion intertwines the Schwartz and Hilbert models. -/
+/-- Taking the $`L^p` class commutes with every Schwartz-space Schrödinger operator. In particular,
+the Schwartz-to-$`L^2` inclusion intertwines the Schwartz and Hilbert models. -/
 @[simp]
 theorem toLp_schroedingerSchwartz (hψ : Continuous ψ) (hψ1 : ∀ c, ‖ψ c‖ = 1)
     (hB : ∀ y, Continuous fun u ↦ B u y)
@@ -70,8 +73,8 @@ theorem toLp_schroedingerSchwartz (hψ : Continuous ψ) (hψ1 : ∀ c, ‖ψ c�
 
 variable [Fact (1 ≤ p)]
 
-/-- The canonical inclusion of the Schwartz Schrödinger model into its `Lᵖ` model, as an
-intertwining map. For `p = 2` and additive Haar measure, this is the inclusion of the dense
+/-- The canonical inclusion of the Schwartz Schrödinger model into its $`L^p` model, as an
+intertwining map. For $`p = 2` and additive Haar measure, this is the inclusion of the dense
 Schwartz subspace in the Hilbert model. -/
 def schroedingerSchwartzToLp (hψ : Continuous ψ) (hψ1 : ∀ c, ‖ψ c‖ = 1)
     (hB : ∀ y, Continuous fun u ↦ B u y) :
@@ -81,7 +84,7 @@ def schroedingerSchwartzToLp (hψ : Continuous ψ) (hψ1 : ∀ c, ‖ψ c‖ = 1
   toLinearMap := (SchwartzMap.toLpCLM ℂ V p μ).toLinearMap
   isIntertwining' h := LinearMap.ext fun φ ↦ toLp_schroedingerSchwartz hψ hψ1 hB h φ
 
-/-- The intertwining inclusion sends a Schwartz function to its existing `Lᵖ` class. -/
+/-- The intertwining inclusion sends a Schwartz function to its existing $`L^p` class. -/
 @[simp]
 theorem schroedingerSchwartzToLp_apply (hψ : Continuous ψ) (hψ1 : ∀ c, ‖ψ c‖ = 1)
     (hB : ∀ y, Continuous fun u ↦ B u y) (φ : 𝓢(X, V)) :

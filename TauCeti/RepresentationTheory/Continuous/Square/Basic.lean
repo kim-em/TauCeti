@@ -8,54 +8,66 @@ module
 public import TauCeti.LinearAlgebra.TensorProduct.Symmetric
 public import TauCeti.RepresentationTheory.Continuous.Subrepresentation
 public import TauCeti.RepresentationTheory.Continuous.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetric and exterior squares of a continuous representation
 
-The tensor square `ContRepresentation.tprod π π` of a continuous representation acts on
-`V ⊗[𝕜] V` by `π g ⊗ π g`, which commutes with the flip `x ⊗ y ↦ y ⊗ x`. The two eigenspaces of
-that flip, `TauCeti.symmetricTensors` and `TauCeti.antisymmetricTensors`, are therefore invariant
-submodules, and restricting the tensor square to them gives the **symmetric square** and the
-**exterior square** of `π`, again as continuous representations.
+The tensor square of a continuous representation $`\pi` ({name}`ContRepresentation.tprod` applied
+to $`\pi` twice) acts on $`V \otimes_{\mathbb{k}} V` by $`\pi g \otimes \pi g`, which commutes with
+the flip $`x \otimes y \mapsto y \otimes x`. The two eigenspaces of that flip,
+{name}`TauCeti.symmetricTensors` and {name}`TauCeti.antisymmetricTensors`, are therefore invariant
+submodules, and restricting the tensor square to them gives the *symmetric square* and the *exterior
+square* of $`\pi`, again as continuous representations.
 
-Realizing the two squares inside `V ⊗[𝕜] V` rather than as `Sym[𝕜]^2 V` and `⋀[𝕜]^2 V` is what
-makes them continuous representations at all: the carrier of a continuous representation has to
-carry a topology, and a submodule of the tensor square of an inner product space does, whereas a
-quotient or a subobject of a `PiTensorProduct` carries none. Over `RCLike 𝕜`, which has
-characteristic zero, the two eigenspaces *are* the symmetric and exterior squares, which is what
-the names record: the identifications are
-`TauCeti.symmetricTensorsEquivSymmetricPower` and
-`TauCeti.antisymmetricTensorsEquivExteriorPower` of
-`TauCeti/LinearAlgebra/TensorSquare.lean`, and they turn the restriction of `π g ⊗ π g` into
-`SymmetricPower.map (π g)` and `exteriorPower.map 2 (π g)`.
+Realizing the two squares inside $`V \otimes_{\mathbb{k}} V` rather than as
+$`\operatorname{Sym}[\mathbb{k}]^2 V` and $`\bigwedge_{\mathbb{k}}^2 V` is what makes them
+continuous representations at all: the carrier of a continuous representation has to carry a
+topology, and a submodule of the tensor square of an inner product space does, whereas a quotient or
+a subobject of a
+{name (scope := "Mathlib.LinearAlgebra.PiTensorProduct.Basic")}`PiTensorProduct` carries none.
+Over {forward_lean}`RCLike 𝕜`, which has characteristic zero,
+the two eigenspaces _are_ the symmetric and exterior squares, which is what the
+names record: the identifications are
+{name (scope := "TauCeti.LinearAlgebra.TensorSquare")}`TauCeti.symmetricTensorsEquivSymmetricPower`
+and
+{name (scope := "TauCeti.LinearAlgebra.TensorSquare")}`TauCeti.antisymmetricTensorsEquivExteriorPower`
+of {module -checked}`TauCeti.LinearAlgebra.TensorSquare`, and they turn the restriction of
+$`\pi g \otimes \pi g` into $`\operatorname{Sym}^2(\pi g)` and $`\bigwedge^2(\pi g)`, that is,
+{name (scope := "TauCeti.LinearAlgebra.SymmetricPower.Basic")}`SymmetricPower.map` and
+{name (scope := "Mathlib.LinearAlgebra.ExteriorPower.Basic")}`exteriorPower.map` (in degree
+$`2`) applied to $`\pi g`.
 
 ## Main definitions
 
-* `ContRepresentation.symmetricSquare`: the tensor square of a continuous representation restricted
-  to the symmetric tensors of `V ⊗[𝕜] V`.
-* `ContRepresentation.exteriorSquare`: its restriction to the antisymmetric tensors.
+* {forward}`ContRepresentation.symmetricSquare`: the tensor square of a continuous representation
+  restricted to the symmetric tensors of $`V \otimes_{\mathbb{k}} V`.
+* {forward}`ContRepresentation.exteriorSquare`: its restriction to the antisymmetric tensors.
 
 ## Main statements
 
-* `ContRepresentation.continuous_symmetricSquare` and
-  `ContRepresentation.continuous_exteriorSquare`: both squares of a continuous representation are
-  continuous.
-* `ContRepresentation.symmetricSquare_apply` and `ContRepresentation.exteriorSquare_apply`: each
-  square acts by the restriction of `π g ⊗ π g`, which is how their characters are computed.
-* `ContRepresentation.mem_invariants_symmetricSquare_iff` and
-  `ContRepresentation.mem_invariants_exteriorSquare_iff`: a tensor of either eigenspace is invariant
-  for that square exactly when it is invariant for the tensor square.
+* {forward}`ContRepresentation.continuous_symmetricSquare` and
+  {forward}`ContRepresentation.continuous_exteriorSquare`: both squares of a continuous
+  representation are continuous.
+* {forward}`ContRepresentation.symmetricSquare_apply` and
+  {forward}`ContRepresentation.exteriorSquare_apply`: each square acts by the restriction of
+  $`\pi g \otimes \pi g`, which is how their characters are computed.
+* {forward}`ContRepresentation.mem_invariants_symmetricSquare_iff` and
+  {forward}`ContRepresentation.mem_invariants_exteriorSquare_iff`: a tensor of either eigenspace is
+  invariant for that square exactly when it is invariant for the tensor square.
 
 ## Implementation notes
 
-Nothing here needs a group, a measure, or compactness, so the statements are made over a
-topological monoid with `RCLike` scalars; the consumer is
-`TauCeti/RepresentationTheory/Compact/FrobeniusSchur/InvariantTensors.lean`, where the invariants
-of the two squares are what the Frobenius-Schur indicator counts.
+Nothing here needs a group, a measure, or compactness, so the statements are made over a topological
+monoid with {name}`RCLike` scalars; the consumer is
+{module -checked}`TauCeti.RepresentationTheory.Compact.FrobeniusSchur.InvariantTensors`, where the
+invariants of the two squares are what the Frobenius-Schur indicator counts.
 
-All declarations sit in the root `ContRepresentation` namespace, so that
-`π.symmetricSquare` elaborates. The ambient `TauCeti` constructions this file consumes are
-brought in by `open`.
+All declarations sit in the root {name}`ContRepresentation` namespace, so that the dot notation for
+{forward}`ContRepresentation.symmetricSquare` on $`\pi` elaborates. The ambient TauCeti
+constructions this file consumes are brought in by {tactic}`open`.
 -/
 
 public section
@@ -74,8 +86,8 @@ variable {𝕜 G V : Type*} [RCLike 𝕜] [Monoid G] [TopologicalSpace G]
 variable (π : ContRepresentation 𝕜 G V)
 
 omit [TopologicalSpace G] in
-/-- The tensor square of a continuous representation acts on the tensor square by `f ⊗ f`, so the
-symmetric tensors are one of its invariant submodules. -/
+/-- The tensor square of a continuous representation acts on the tensor square by $`f \otimes f`, so
+the symmetric tensors are one of its invariant submodules. -/
 theorem tprod_self_mem_symmetricTensors (g : G) {x : V ⊗[𝕜] V}
     (hx : x ∈ symmetricTensors 𝕜 V) : tprod π π g x ∈ symmetricTensors 𝕜 V := by
   rw [ContRepresentation.tprod_apply, TensorProduct.mapL_apply]
@@ -88,16 +100,18 @@ theorem tprod_self_mem_antisymmetricTensors (g : G) {x : V ⊗[𝕜] V}
   rw [ContRepresentation.tprod_apply, TensorProduct.mapL_apply]
   exact (π g : V →ₗ[𝕜] V).map_self_mem_antisymmetricTensors hx
 
-/-- **The symmetric square** of a continuous representation: its tensor square restricted to the
+/-- *The symmetric square* of a continuous representation: its tensor square restricted to the
 symmetric tensors. -/
 noncomputable def symmetricSquare : ContRepresentation 𝕜 G (symmetricTensors 𝕜 V) :=
   subrepresentation (tprod π π) (symmetricTensors 𝕜 V)
     fun g _ hx ↦ tprod_self_mem_symmetricTensors π g hx
 
-/-- **The exterior square** of a continuous representation: its tensor square restricted to the
-antisymmetric tensors. Over `RCLike 𝕜`, which has characteristic zero, those are the exterior
-square `⋀[𝕜]^2 V` realized inside `V ⊗[𝕜] V`, which is what the name records; the identification
-is `TauCeti.antisymmetricTensorsEquivExteriorPower` (see the module docstring). -/
+/-- *The exterior square* of a continuous representation: its tensor square restricted to the
+antisymmetric tensors. Over {lean}`RCLike 𝕜`, which has characteristic zero, those are the exterior
+square $`\bigwedge_{\mathbb{k}}^2 V` realized inside $`V \otimes_{\mathbb{k}} V`, which is what the
+name records; the identification is
+{name (scope := "TauCeti.LinearAlgebra.TensorSquare")}`TauCeti.antisymmetricTensorsEquivExteriorPower`
+(see the module docstring). -/
 noncomputable def exteriorSquare : ContRepresentation 𝕜 G (antisymmetricTensors 𝕜 V) :=
   subrepresentation (tprod π π) (antisymmetricTensors 𝕜 V)
     fun g _ hx ↦ tprod_self_mem_antisymmetricTensors π g hx
@@ -111,7 +125,7 @@ theorem continuous_exteriorSquare (hπ : Continuous π) : Continuous (exteriorSq
   continuous_subrepresentation (continuous_tprod π π hπ hπ)
 
 omit [TopologicalSpace G] in
-/-- The symmetric square acts by the restriction of `π g ⊗ π g`. -/
+/-- The symmetric square acts by the restriction of $`\pi g \otimes \pi g`. -/
 @[simp]
 theorem symmetricSquare_apply (g : G) :
     ((symmetricSquare π g : symmetricTensors 𝕜 V →L[𝕜] symmetricTensors 𝕜 V) :
@@ -121,7 +135,7 @@ theorem symmetricSquare_apply (g : G) :
   simp [symmetricSquare, ContRepresentation.tprod_apply]
 
 omit [TopologicalSpace G] in
-/-- The exterior square acts by the restriction of `π g ⊗ π g`. -/
+/-- The exterior square acts by the restriction of $`\pi g \otimes \pi g`. -/
 @[simp]
 theorem exteriorSquare_apply (g : G) :
     ((exteriorSquare π g : antisymmetricTensors 𝕜 V →L[𝕜] antisymmetricTensors 𝕜 V) :

@@ -13,50 +13,57 @@ public import TauCeti.RepresentationTheory.OfMulAction.Biset.Tensor
 import TauCeti.GroupTheory.GroupAction.Quotient.Basic
 import TauCeti.RepresentationTheory.Induction.Transitivity
 import TauCeti.RepresentationTheory.OfMulAction.Coset.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Harish-Chandra induction as tensoring with a permutation bimodule
 
-Let `P` be a subgroup of a group `G` and `π : P →* L` a surjective homomorphism with kernel `U`,
-for instance a parabolic subgroup `P = L ⋉ U` of a finite reductive group with its projection onto
-a Levi factor. The group `L` acts on the right of the coset space `G ⧸ U` through lifts along `π`,
-`[g] · π p = [g * p]`, so that `G ⧸ U` is a `(G, L)`-biset and `k[G ⧸ U]` a
-`(k[G], k[L])`-bimodule. Dudas and Michel define Harish-Chandra induction as tensoring with this
-bimodule,
+Let $`P` be a subgroup of a group $`G` and $`\pi \colon P \to L` a surjective homomorphism with
+kernel $`U`, for instance a parabolic subgroup $`P = L \ltimes U` of a finite reductive group with
+its projection onto a Levi factor. The group $`L` acts on the right of the coset space $`G / U`
+through lifts along $`\pi`, $`[g] \cdot \pi(p) = [g \cdot p]`, so that $`G / U` is a $`(G, L)`-biset
+and $`k[G / U]` a $`(k[G], k[L])`-bimodule. Dudas and Michel define Harish-Chandra induction as
+tensoring with this bimodule,
 
-`R^G_{L⊂P}(M) = k[G ⧸ U] ⊗_{k[L]} M`,
+$`R^G_{L\subset P}(M) = k[G / U] \otimes_{k[L]} M`,
 
-while `Rep.harishChandraInd` is defined as `Ind_P^G (Inf_L^P M)`. This file identifies the two,
-naturally in the representation `M` of `L` and for every commutative coefficient ring `k`, by
+while {name}`Rep.harishChandraInd` is defined as
+$`\operatorname{Ind}_P^G(\operatorname{Inf}_L^P(M))`. This file identifies the two, naturally in the
+representation $`M` of $`L` and for every commutative coefficient ring $`k`, by
 
-`[g] ⊗ m ↦ ⟦g⁻¹ ⊗ m⟧`,
+$`[g] \otimes m \mapsto [\![g^{-1} \otimes m]\!]`,
 
-where the inverse appears because Mathlib's induced representation `Representation.IndV` is the
-quotient of `k[G] ⊗ M` by the diagonal action of `P`, `p • (g ⊗ m) = pg ⊗ ρ (π p) m`, on which `G`
-acts by right translation by the inverse, `h • ⟦g ⊗ m⟧ = ⟦gh⁻¹ ⊗ m⟧`.
+where the inverse appears because Mathlib's induced representation {name}`Representation.IndV` is
+the quotient of $`k[G] \otimes M` by the diagonal action of $`P`,
+$`p \cdot (g \otimes m) = pg \otimes \rho(\pi(p))(m)`, on which $`G` acts by right translation by
+the inverse, $`h \cdot [\![g \otimes m]\!] = [\![g h^{-1} \otimes m]\!]`.
 
-The right action of `L` on `G ⧸ U` is an instance argument, so that the statement applies to
-whichever realisation of the action is at hand; it is pinned down by the hypothesis that `π p` moves
-the base coset `[1]` to `[p]`. The canonical realisation is the right action of `P ⧸ N` on `G ⧸ N`
-for a normal subgroup `N` of `P` (`Subgroup.instMulActionOpQuotientQuotientMapSubtype`), for which
-the hypotheses hold by construction.
+The right action of $`L` on $`G / U` is an instance argument, so that the statement applies to
+whichever realisation of the action is at hand; it is pinned down by the hypothesis that $`\pi p`
+moves the base coset $`[1]` to $`[p]`. The canonical realisation is the right action of $`P / N` on
+$`G / N` for a normal subgroup $`N` of $`P`
+({name}`Subgroup.instMulActionOpQuotientQuotientMapSubtype`), for which the hypotheses hold by
+construction.
 
 ## Main definitions
 
-* `Representation.bisetTensorEquivInd`: the equivalence of representations of `G` between
-  `k[G ⧸ U] ⊗_{k[L]} V` and the induction from `P` of the inflation of `V`.
-* `TauCeti.bisetTensorFunctorIsoHarishChandraInd`: the natural isomorphism between the functor
-  `k[G ⧸ U] ⊗_{k[L]} -` and `Rep.harishChandraInd k P π`.
-* `TauCeti.bisetTensorFunctorIsoHarishChandraIndMk`: the same for the quotient map `P → P ⧸ N` by
-  a normal subgroup `N` of `P`, with no hypotheses.
+* {forward}`Representation.bisetTensorEquivInd`: the equivalence of representations of $`G` between
+  $`k[G / U] \otimes_{k[L]} V` and the induction from $`P` of the inflation of $`V`.
+* {forward}`TauCeti.bisetTensorFunctorIsoHarishChandraInd`: the natural isomorphism between the
+  functor $`k[G / U] \otimes_{k[L]} -` and Harish-Chandra induction
+  {name}`Rep.harishChandraInd` along $`\pi` from $`P`.
+* {forward}`TauCeti.bisetTensorFunctorIsoHarishChandraIndMk`: the same for the quotient map
+  $`P \to P / N` by a normal subgroup $`N` of $`P`, with no hypotheses.
 
 ## References
 
-* O. Dudas and J. Michel, *Lectures on finite reductive groups and their representations* (2015),
+* O. Dudas and J. Michel, _Lectures on finite reductive groups and their representations_ (2015),
   Definition 9.2 and Remark 9.3.
-* S. Bouc, *Biset functors for finite groups*, Lecture Notes in Math. **1990**, Springer, 2010,
-  Chapter 1 (induction and inflation as tensoring with the bisets `G` and `L`, and their
-  composite `G ⧸ U`).
+* S. Bouc, _Biset functors for finite groups_, Lecture Notes in Math. *1990*, Springer, 2010,
+  Chapter 1 (induction and inflation as tensoring with the bisets $`G` and $`L`, and their
+  composite $`G / U`).
 -/
 
 public noncomputable section
@@ -73,8 +80,9 @@ variable {k G L V : Type*} [CommRing k] [Group G] [Group L] [AddCommGroup V] [Mo
 
 variable [MulAction Lᵐᵒᵖ (G ⧸ U)] [SMulCommClass G Lᵐᵒᵖ (G ⧸ U)]
 
-/-- The map `k[G ⧸ U] ⊗_{k[L]} V → Ind_P^G (Inf V)`, `[g] ⊗ v ↦ ⟦g⁻¹ ⊗ v⟧`: on `k[G ⧸ U]` it is
-the equivariant extension `Representation.cosetLift` of `v ↦ ⟦1 ⊗ v⟧`. -/
+/-- The map $`k[G / U] \otimes_{k[L]} V \to \operatorname{Ind}_P^G(\operatorname{Inf}(V))`,
+$`[g] \otimes v \mapsto [\![g^{-1} \otimes v]\!]`: on $`k[G / U]` it is the equivariant extension
+{name}`Representation.cosetLift` of $`v \mapsto [\![1 \otimes v]\!]`. -/
 private def bisetTensorToInd (hπ : Function.Surjective π) (hU : U ≤ π.ker.map P.subtype)
     (h : ∀ p : P, op (π p) • ((1 : G) : G ⧸ U) = ((p : G) : G ⧸ U)) :
     (ρ.bisetTprod (G ⧸ U)).Coinvariants →ₗ[k] IndV P.subtype (ρ.comp π) :=
@@ -100,8 +108,8 @@ private theorem bisetTensorToInd_mk_single_tmul (hπ : Function.Surjective π)
       IndV.mk P.subtype (ρ.comp π) g⁻¹ (r • v) := by
   simp [bisetTensorToInd]
 
-/-- The map `Ind_P^G (Inf V) → k[G ⧸ U] ⊗_{k[L]} V`, `⟦g ⊗ v⟧ ↦ [g⁻¹] ⊗ v`, given by the universal
-property of induction. -/
+/-- The map $`\operatorname{Ind}_P^G(\operatorname{Inf}(V)) \to k[G / U] \otimes_{k[L]} V`,
+$`[\![g \otimes v]\!] \mapsto [g^{-1}] \otimes v`, given by the universal property of induction. -/
 private def indToBisetTensor (h : ∀ p : P, op (π p) • ((1 : G) : G ⧸ U) = ((p : G) : G ⧸ U)) :
     IndV P.subtype (ρ.comp π) →ₗ[k] (ρ.bisetTprod (G ⧸ U)).Coinvariants :=
   IndV.lift P.subtype (τ := ρ.bisetTensor G (G ⧸ U))
@@ -118,12 +126,13 @@ private theorem indToBisetTensor_mk
   refine (IndV.lift_mk P.subtype _ _ g v).trans ?_
   simp [ofMulAction_single, MulAction.Quotient.smul_mk]
 
-/-- **Tensoring with the permutation bimodule of `G ⧸ U` is induction of the inflation.** Let
-`π : P →* L` be a surjective homomorphism from a subgroup `P` of `G`, and let `L` act on the right
-of `G ⧸ U`, commuting with `G`, in such a way that `π p` moves the base coset `[1]` to `[p]`,
-where `U` lies in the kernel of `π` (it is then equal to it). For a representation `ρ` of `L` on
-`V`, the representation of `G` on `k[G ⧸ U] ⊗_{k[L]} V` is equivalent to the induction from `P` to
-`G` of the inflation of `ρ` along `π`, by `[g] ⊗ v ↦ ⟦g⁻¹ ⊗ v⟧`. -/
+/-- *Tensoring with the permutation bimodule of $`G / U` is induction of the inflation.* Let
+{lean}`π : P →* L` be a surjective homomorphism from a subgroup {lean}`P` of {lean}`G`, and let
+{lean}`L` act on the right of $`G / U`, commuting with {lean}`G`, in such a way that $`\pi p` moves
+the base coset $`[1]` to $`[p]`, where {lean}`U` lies in the kernel of {lean}`π` (it is then equal
+to it). For a representation {lean}`ρ` of {lean}`L` on {lean}`V`, the representation of {lean}`G` on
+$`k[G / U] \otimes_{k[L]} V` is equivalent to the induction from {lean}`P` to {lean}`G` of the
+inflation of {lean}`ρ` along {lean}`π`, by $`[g] \otimes v \mapsto [\![g^{-1} \otimes v]\!]`. -/
 def bisetTensorEquivInd (hπ : Function.Surjective π) (hU : U ≤ π.ker.map P.subtype)
     (h : ∀ p : P, op (π p) • ((1 : G) : G ⧸ U) = ((p : G) : G ⧸ U)) :
     (ρ.bisetTensor G (G ⧸ U)).Equiv (ind P.subtype (ρ.comp π)) :=
@@ -154,9 +163,9 @@ theorem bisetTensorEquivInd_symm_mk (g : G) (v : V) :
       Coinvariants.mk _ (single ((g⁻¹ : G) : G ⧸ U) (1 : k) ⊗ₜ v) :=
   indToBisetTensor_mk ρ h g v
 
-/-- The equivalence `Representation.bisetTensorEquivInd` is natural in the representation of `L`:
-it carries the map `a ⊗ v ↦ a ⊗ f v` induced by an intertwining map `f` to the induction of the
-inflation of `f`. -/
+/-- The equivalence {name}`Representation.bisetTensorEquivInd` is natural in the representation of
+{lean}`L`: it carries the map $`a \otimes v \mapsto a \otimes f v` induced by an intertwining map
+{lean}`f` to the induction of the inflation of {lean}`f`. -/
 theorem bisetTensorEquivInd_bisetTensor_apply {W : Type*} [AddCommGroup W] [Module k W]
     {σ : Representation k L W} (f : IntertwiningMap ρ σ) (z : (ρ.bisetTprod (G ⧸ U)).Coinvariants) :
     σ.bisetTensorEquivInd hπ hU h (f.bisetTensor G (G ⧸ U) z) =
@@ -179,11 +188,13 @@ section
 
 variable {U : Subgroup G} [MulAction Lᵐᵒᵖ (G ⧸ U)] [SMulCommClass G Lᵐᵒᵖ (G ⧸ U)]
 
-/-- **Harish-Chandra induction is tensoring with the permutation bimodule `k[G ⧸ U]`.** Let
-`π : P →* L` be a surjective homomorphism from a subgroup `P` of `G`, and let `L` act on the right
-of `G ⧸ U`, commuting with `G`, in such a way that `π p` moves the base coset `[1]` to `[p]`,
-where `U` lies in the kernel of `π`. Then the functor `k[G ⧸ U] ⊗_{k[L]} -` is naturally isomorphic
-to Harish-Chandra induction `M ↦ Ind_P^G (Inf_L^P M)`. -/
+/-- *Harish-Chandra induction is tensoring with the permutation bimodule $`k[G / U]`.* Let
+{lean}`π : P →* L` be a surjective homomorphism from a subgroup {lean}`P` of {lean}`G`, and let
+{lean}`L` act on the right of $`G / U`, commuting with {lean}`G`, in such a way that $`\pi p` moves
+the base coset $`[1]` to $`[p]`, where {lean}`U` lies in the kernel of {lean}`π`. Then the functor
+$`k[G / U] \otimes_{k[L]} -` is naturally isomorphic to Harish-Chandra induction
+$`M \mapsto \operatorname{Ind}_P^G(\operatorname{Inf}_L^P(M))`.
+-/
 def bisetTensorFunctorIsoHarishChandraInd (hπ : Function.Surjective π)
     (hU : U ≤ π.ker.map P.subtype)
     (h : ∀ p : P, op (π p) • ((1 : G) : G ⧸ U) = ((p : G) : G ⧸ U)) :
@@ -216,9 +227,9 @@ theorem bisetTensorFunctorIsoHarishChandraInd_inv_app (M : Rep.{max w u v} k L) 
 
 end
 
-/-- For a normal subgroup `N` of a subgroup `P` of `G`, Harish-Chandra induction along the
-quotient map `P → P ⧸ N` is tensoring with the permutation bimodule of `G ⧸ N`, on which
-`P ⧸ N` acts on the right by `[g] · [p] = [g * p]`. -/
+/-- For a normal subgroup {lean}`N` of a subgroup {lean}`P` of {lean}`G`, Harish-Chandra induction
+along the quotient map $`P \to P / N` is tensoring with the permutation bimodule of $`G / N`, on
+which $`P / N` acts on the right by $`[g] \cdot [p] = [g \cdot p]`. -/
 abbrev bisetTensorFunctorIsoHarishChandraIndMk (N : Subgroup P) [N.Normal] :
     bisetTensorFunctor.{max w u v} k G (G ⧸ N.map P.subtype) ≅
       Rep.harishChandraInd.{w} k P (QuotientGroup.mk' N) :=

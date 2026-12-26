@@ -11,19 +11,22 @@ public import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.RingTheory.Flat.Basic
 import TauCeti.FieldTheory.Galois.Trace
 
+set_option doc.verso true
+
 /-!
 # Injectivity in semilinear Galois descent
 
-Let `G` be a finite Galois group for a field extension `L/k` (`IsGaloisGroup G k L`), for
-instance `Gal(L/k)` itself when `L/k` is finite Galois. An injective `k`-linear map into the
-invariant vectors of a semilinear representation of `G` stays injective after extending scalars
-to `L`. Together with the spanning theorem for invariant vectors, this identifies a semilinear
-representation with the scalar extension of its invariants. The result applies to
-infinite-dimensional vector spaces and does not require the order of `G` to be invertible.
+Let $`G` be a finite Galois group for a field extension $`L/k` ({name}`IsGaloisGroup` applied to
+$`G`, $`k` and $`L`), for instance $`\operatorname{Gal}(L/k)` itself when $`L/k` is finite Galois.
+An injective $`k`-linear map into the invariant vectors of a semilinear representation of $`G` stays
+injective after extending scalars to $`L`. Together with the spanning theorem for invariant vectors,
+this identifies a semilinear representation with the scalar extension of its invariants. The result
+applies to infinite-dimensional vector spaces and does not require the order of $`G` to be
+invertible.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Appendix A.64 (Galois descent).
+* J. S. Milne, _Algebraic Groups_ (2017), Appendix A.64 (Galois descent).
 -/
 
 public section
@@ -39,10 +42,9 @@ variable [MulSemiringAction G L] [IsGaloisGroup G k L] [Finite G]
 variable [AddCommGroup V] [Module k V] [Module L V] [IsScalarTower k L V]
 variable [AddCommGroup W] [Module k W]
 
-/-- An injective map into invariant vectors of a semilinear representation of a finite Galois
-group `G` of `L/k` remains injective after scalar extension. Semilinearity is only required on
-scalar multiples of the image of the map. No dimension restriction is imposed on either
-module. -/
+/-- An injective map into invariant vectors of a semilinear representation of a finite Galois group
+{lean}`G` of $`L/k` remains injective after scalar extension. Semilinearity is only required on
+scalar multiples of the image of the map. No dimension restriction is imposed on either module. -/
 theorem liftBaseChange_injective_of_invariant
     {ρ : Representation k G V}
     {f : W →ₗ[k] V} (hf : Function.Injective f)

@@ -7,43 +7,46 @@ module
 
 public import TauCeti.RepresentationTheory.Continuous.Pontryagin.Basic
 
+set_option doc.verso true
+
 /-!
 # Continuity of the integrated-character parameter
 
-Let `π` be a strongly continuous unitary representation of an abelian topological group equipped
-with a regular invariant measure, and let `A` be a complete star subalgebra containing all
+Let $`\pi` be a strongly continuous unitary representation of an abelian topological group equipped
+with a regular invariant measure, and let $`A` be a complete star subalgebra containing all
 integrated operators.
-A character of `A` that is nonzero on some integrated operator determines a continuous group
-character by `ContRepresentation.existsUnique_pontryaginDual_of_integratedOperatorL1`.
+A character of $`A` that is nonzero on some integrated operator determines a continuous group
+character by {name}`ContRepresentation.existsUnique_pontryaginDual_of_integratedOperatorL1`.
 
 This file packages the characters on which that construction is defined and proves that the
-resulting map to the Pontryagin dual is continuous.  Near a character `ω`, choose an integrated
-operator `π(f)` on which `ω` is nonzero.  The detected group character then has the local formula
+resulting map to the Pontryagin dual is continuous.  Near a character $`\omega`, choose an
+integrated operator $`\pi(f)` on which $`\omega` is nonzero.  The detected group character then
+has the local formula
 
-`χ(g) = ω(π(g)π(f)) / ω(π(f))`.
+$$`\chi(g) = \frac{\omega(\pi(g)\pi(f))}{\omega(\pi(f))}`.
 
-The numerator is jointly continuous in `ω` and `g`: norm continuity of translated integrated
-operators combines with weak-* continuity of evaluation and the uniform norm bound on characters
-of a Banach algebra.  The denominator remains nonzero in a neighbourhood of `ω`, so the displayed
-quotient proves the required local continuity.  This continuity is the input needed to push a
-character-space spectral measure to the Pontryagin dual.
+The numerator is jointly continuous in $`\omega` and $`g`: norm continuity of translated integrated
+operators combines with weak-\* continuity of evaluation and the uniform norm bound on characters
+of a Banach algebra.  The denominator remains nonzero in a neighbourhood of $`\omega`, so the
+displayed quotient proves the required local continuity.  This continuity is the input needed to
+push a character-space spectral measure to the Pontryagin dual.
 
 ## Main declarations
 
-* `ContRepresentation.integratedCharacterSet`: algebra characters that do not annihilate every
-  integrated operator.
-* `ContRepresentation.integratedCharacterToPontryaginDual`: the group character detected by an
-  integrated-algebra character.
-* `ContRepresentation.continuous_integratedCharacterToPontryaginDual`: continuity of this
+* {forward}`ContRepresentation.integratedCharacterSet`: algebra characters that do not annihilate
+  every integrated operator.
+* {forward}`ContRepresentation.integratedCharacterToPontryaginDual`: the group character detected
+  by an integrated-algebra character.
+* {forward}`ContRepresentation.continuous_integratedCharacterToPontryaginDual`: continuity of this
   assignment.
 
 ## References
 
-* G. B. Folland, *A Course in Abstract Harmonic Analysis*, second edition, §§3.2 and 4.4.
+* G. B. Folland, _A Course in Abstract Harmonic Analysis_, second edition, §§3.2 and 4.4.
 * The local-quotient continuity proof generalizes Tau Ceti's earlier formalization in
-  `TauCeti.StronglyContinuousSpectral.continuousOn_dual`
-  (`TauCeti.Analysis.Fourier.Pontryagin.StronglyContinuous`), which was stated for the
-  integrated algebra of a unitary representation with respect to a Haar measure.
+  {module -checked}`TauCeti.Analysis.Fourier.Pontryagin.StronglyContinuous` (its private lemma on
+  the continuity of the dual map on the support), which was stated for the integrated algebra
+  of a unitary representation with respect to a Haar measure.
 -/
 
 public section
@@ -68,7 +71,7 @@ variable (π : ContRepresentation ℂ (Multiplicative G) H)
   (hA : ∀ f : G →₁[μ] ℂ, π.integratedOperatorL1 hcont hbdd μ f ∈ A)
 
 /-- The characters of an algebra containing the integrated form which do not annihilate every
-integrated operator.  When `π` is unitary, these are exactly the algebra characters from which
+integrated operator.  When {lean}`π` is unitary, these are exactly the algebra characters from which
 the representation detects a point of the Pontryagin dual. -/
 def integratedCharacterSet : Set (characterSpace ℂ A) :=
   {ω | ∃ f : G →₁[μ] ℂ, ω ⟨π.integratedOperatorL1 hcont hbdd μ f, hA f⟩ ≠ 0}

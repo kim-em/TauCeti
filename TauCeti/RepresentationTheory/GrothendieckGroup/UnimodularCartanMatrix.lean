@@ -7,15 +7,18 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import TauCeti.RepresentationTheory.GrothendieckGroup.Cartan.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unimodularity of the Cartan matrix
 
-Let `R` be an Artinian ring with finite exhaustive families of indecomposable projectives and
+Let $`R` be an Artinian ring with finite exhaustive families of indecomposable projectives and
 simple modules, indexed so that their classes give the projective and simple bases. If every
-finitely generated `R`-module admits a finite resolution by finitely generated projectives, the
-Cartan map is an isomorphism. Consequently its matrix in these bases is invertible over `ℤ`, and
-its determinant is `1` or `-1`.
+finitely generated $`R`-module admits a finite resolution by finitely generated projectives, the
+Cartan map is an isomorphism. Consequently its matrix in these bases is invertible over
+$`\mathbb{Z}`, and its determinant is $`1` or $`-1`.
 
 The inverse matrix records the projective-basis coordinates of the alternating projective
 resolution class of each simple-basis vector. Thus the finite-resolution hypothesis appears
@@ -24,15 +27,15 @@ Artinian rings.
 
 ## Main definitions
 
-* `TauCeti.inverseCartanMatrix`: the matrix of the inverse Cartan map in the simple and projective
-  bases.
+* {forward}`TauCeti.inverseCartanMatrix`: the matrix of the inverse Cartan map in the simple and
+  projective bases.
 
 ## Main results
 
-* `TauCeti.cartanMatrix_mul_inverseCartanMatrix` and
-  `TauCeti.inverseCartanMatrix_mul_cartanMatrix`: the two inverse identities.
-* `TauCeti.isUnit_cartanMatrix`: the Cartan matrix is invertible over `ℤ`.
-* `TauCeti.cartanMatrix_det_eq_one_or_neg_one`: its determinant is `1` or `-1`.
+* {forward}`TauCeti.cartanMatrix_mul_inverseCartanMatrix` and
+  {forward}`TauCeti.inverseCartanMatrix_mul_cartanMatrix`: the two inverse identities.
+* {forward}`TauCeti.isUnit_cartanMatrix`: the Cartan matrix is invertible over $`\mathbb{Z}`.
+* {forward}`TauCeti.cartanMatrix_det_eq_one_or_neg_one`: its determinant is $`1` or $`-1`.
 
 ## References
 
@@ -83,8 +86,8 @@ noncomputable def inverseCartanMatrix
     (indecomposableProjectiveClassBasis P hind hPnoniso hPexhaustive)
     (cartanInverse R h).toIntLinearMap
 
-/-- The `(i, j)` entry of the inverse Cartan matrix is the `i`th projective-basis coordinate of the
-inverse Cartan map applied to the `j`th simple-basis vector. -/
+/-- The $`(i, j)` entry of the inverse Cartan matrix is the {lean}`i`th projective-basis coordinate
+of the inverse Cartan map applied to the {lean}`j`th simple-basis vector. -/
 @[simp]
 theorem inverseCartanMatrix_apply
     (h : ModuleCat.isFG R ≤
@@ -125,7 +128,7 @@ theorem inverseCartanMatrix_mul_cartanMatrix
     (cartanMatrix_mul_inverseCartanMatrix P S hind hPnoniso hPexhaustive hSnoniso hSexhaustive h)
 
 /-- Under the finite-projective-resolution hypothesis, the Cartan matrix is invertible over
-`ℤ`. -/
+$`\mathbb{Z}`. -/
 theorem isUnit_cartanMatrix
     (h : ModuleCat.isFG R ≤
       (ExactStructure.abelian (ModuleCat.{u} R)).admitsFiniteResolution
@@ -137,7 +140,7 @@ theorem isUnit_cartanMatrix
       hSexhaustive h)
 
 /-- Under the finite-projective-resolution hypothesis, the determinant of the Cartan matrix is a
-unit in `ℤ`. -/
+unit in $`\mathbb{Z}`. -/
 theorem isUnit_det_cartanMatrix
     (h : ModuleCat.isFG R ≤
       (ExactStructure.abelian (ModuleCat.{u} R)).admitsFiniteResolution
@@ -146,8 +149,8 @@ theorem isUnit_det_cartanMatrix
   Matrix.isUnit_iff_isUnit_det _ |>.mp
     (isUnit_cartanMatrix P S hind hPnoniso hPexhaustive hSnoniso hSexhaustive h)
 
-/-- **Cartan-matrix unimodularity.** If every finitely generated module admits a finite resolution
-by finitely generated projectives, the Cartan determinant is `1` or `-1`. No positivity of its
+/-- *Cartan-matrix unimodularity.* If every finitely generated module admits a finite resolution
+by finitely generated projectives, the Cartan determinant is $`1` or $`-1`. No positivity of its
 sign is asserted. -/
 theorem cartanMatrix_det_eq_one_or_neg_one
     (h : ModuleCat.isFG R ≤

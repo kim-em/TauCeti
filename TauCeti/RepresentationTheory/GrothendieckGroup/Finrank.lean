@@ -9,48 +9,58 @@ public import Mathlib.Algebra.Category.ModuleCat.Algebra
 public import Mathlib.Algebra.Category.ModuleCat.Free
 public import TauCeti.Algebra.Category.ModuleCat.CartanMap.RestrictScalars
 public import TauCeti.RepresentationTheory.GrothendieckGroup.SimpleBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dimension homomorphism on the Grothendieck group of finite-length modules
 
-Let `A` be a finite-dimensional algebra over a field `k`.  Every finitely generated `A`-module is
-then finite-dimensional over `k`, and the `k`-dimension is additive in short exact sequences, so it
-descends to a homomorphism `TauCeti.finrankK0 : G₀(mod A) →+ ℤ` out of the exact Grothendieck group
-of `TauCeti.finiteModulesExactStructure`.  It is the invariant that turns a relation in `G₀(mod A)`
-into an identity between dimensions, and in particular it detects the zero module.
+Let $`A` be a finite-dimensional algebra over a field $`k`. Every finitely generated $`A`-module is
+then finite-dimensional over $`k`, and the $`k`-dimension is additive in short exact sequences, so
+it descends to a homomorphism
+{forward}`TauCeti.finrankK0` $`\colon G_0(\operatorname{mod}(A)) \to_{+} \mathbb{Z}` out of the
+exact Grothendieck group of {name}`TauCeti.finiteModulesExactStructure`. It is the invariant that
+turns a relation in
+$`G_0(\operatorname{mod}(A))` into an identity between dimensions, and in particular it detects the
+zero module.
 
 Read in the simple-class basis of
-`TauCeti/RepresentationTheory/GrothendieckGroup/SimpleBasis.lean`, the dimension of a class is the
-sum of its Jordan--Hölder multiplicities weighted by the dimensions of the simple modules.  When
+{module}`TauCeti.RepresentationTheory.GrothendieckGroup.SimpleBasis`, the dimension of a class is
+the sum of its Jordan--Hölder multiplicities weighted by the dimensions of the simple modules. When
 every simple module is isomorphic to one fixed line the dimension is an isomorphism
-`G₀(mod A) ≃+ ℤ`.
+$`G_0(\operatorname{mod}(A)) \simeq_{+} \mathbb{Z}`.
 
-The finite-dimensionality of `A` over `k` is essential and not cosmetic: `Module.finrank` has a junk
-value on an infinite-dimensional space, so without it the function below is not additive.  The same
-restriction appears, for the same reason, in `TauCeti.pathAlgebraDimensionVectorK0`.
+The finite-dimensionality of $`A` over $`k` is essential and not cosmetic: {name}`Module.finrank`
+has a junk value on an infinite-dimensional space, so without it the function below is not additive.
+The same restriction appears, for the same reason, in
+{name (scope := "TauCeti.RepresentationTheory.GrothendieckGroup.Quiver.DimensionVector")}`TauCeti.pathAlgebraDimensionVectorK0`.
 
 ## Main definitions
 
-* `TauCeti.finrankK0`: the `k`-dimension as a homomorphism `G₀(mod A) →+ ℤ`.
-* `TauCeti.finrankK0Equiv`: the isomorphism `G₀(mod A) ≃+ ℤ` when every simple `A`-module is
-  isomorphic to one fixed line.
+* {forward}`TauCeti.finrankK0`: the $`k`-dimension as a homomorphism from
+  $`G_0(\operatorname{mod}(A))` to $`\mathbb{Z}`.
+* {forward}`TauCeti.finrankK0Equiv`: the isomorphism
+  $`G_0(\operatorname{mod}(A)) \simeq_{+} \mathbb{Z}` when every simple $`A`-module is isomorphic to
+  one fixed line.
 
 ## Main results
 
-* `TauCeti.finrankK0_of`: the dimension of an object class is the dimension of the module.
-* `TauCeti.finrankK0_unique`: the dimension homomorphism is the only one with that property.
-* `TauCeti.finrankK0_of_eq_zero_iff` and `TauCeti.finrankK0_of_pos`: the dimension of an object
-  class vanishes exactly for the zero module, and is positive otherwise.
-* `TauCeti.finrankK0_finiteModulesK0Restrict`: restriction of scalars along a homomorphism of
-  finite-dimensional algebras preserves the dimension of a class.
-* `TauCeti.finrankK0_eq_sum_jordanHolderCoordinate_mul`: the dimension of a class is the sum of its
-  Jordan--Hölder multiplicities weighted by the dimensions of the simple modules.
-* `TauCeti.eq_finrankK0_smul_of_finrank_eq_one`: when every simple module is isomorphic to one
-  fixed line, every class is an integer multiple of that line's class.
+* {forward}`TauCeti.finrankK0_of`: the dimension of an object class is the dimension of the module.
+* {forward}`TauCeti.finrankK0_unique`: the dimension homomorphism is the only one with that
+  property.
+* {forward}`TauCeti.finrankK0_of_eq_zero_iff` and {forward}`TauCeti.finrankK0_of_pos`: the dimension
+  of an object class vanishes exactly for the zero module, and is positive otherwise.
+* {forward}`TauCeti.finrankK0_finiteModulesK0Restrict`: restriction of scalars along a homomorphism
+  of finite-dimensional algebras preserves the dimension of a class.
+* {forward}`TauCeti.finrankK0_eq_sum_jordanHolderCoordinate_mul`: the dimension of a class is the
+  sum of its Jordan--Hölder multiplicities weighted by the dimensions of the simple modules.
+* {forward}`TauCeti.eq_finrankK0_smul_of_finrank_eq_one`: when every simple module is isomorphic to
+  one fixed line, every class is an integer multiple of that line's class.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II, Section 6.
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II, Section 6.
 -/
 
 public section
@@ -68,9 +78,9 @@ section Finrank
 
 variable (k : Type u) [Field k] (A : Type u) [Ring A] [Algebra k A] [FiniteDimensional k A]
 
-/-- **A finitely generated module over a finite-dimensional algebra is finite-dimensional over the
-base field.** This is what makes `Module.finrank` over the base field an honest invariant of such a
-module rather than a junk value. -/
+/-- *A finitely generated module over a finite-dimensional algebra is finite-dimensional over the
+base field.* This is what makes {name}`Module.finrank` over the base field an honest invariant of
+such a module rather than a junk value. -/
 theorem finiteDimensional_fgModuleCat_obj (M : FGModuleCat.{u} A) : FiniteDimensional k M.obj :=
   Module.Finite.trans A (M.obj : Type u)
 
@@ -89,8 +99,8 @@ private noncomputable def moduleFinrankInvariant :
         (ModuleCat.shortComplexOfCompEqZero _ _ hexact.linearMap_comp_eq_zero) hexact
         hshort.moduleCat_injective_f hshort.moduleCat_surjective_g) rfl rfl
 
-/-- **The dimension homomorphism** on the Grothendieck group of the finitely generated modules over
-a finite-dimensional algebra: on the class of `M` it is `dim_k M`. -/
+/-- *The dimension homomorphism* on the Grothendieck group of the finitely generated modules over
+a finite-dimensional algebra: on the class of $`M` it is $`\dim_k M`. -/
 noncomputable def finrankK0 : ExactK0 (finiteModulesExactStructure A) →+ ℤ :=
   ExactK0.lift (moduleFinrankInvariant k A)
 
@@ -100,8 +110,8 @@ theorem finrankK0_of (M : FGModuleCat.{u} A) :
     finrankK0 k A (ExactK0.of M) = Module.finrank k M.obj :=
   ExactK0.lift_of (moduleFinrankInvariant k A) M
 
-/-- The dimension homomorphism is the only homomorphism to `ℤ` returning the dimension on object
-classes. -/
+/-- The dimension homomorphism is the only homomorphism to $`\mathbb{Z}` returning the dimension on
+object classes. -/
 theorem finrankK0_unique (f : ExactK0 (finiteModulesExactStructure A) →+ ℤ)
     (hf : ∀ M : FGModuleCat.{u} A, f (ExactK0.of M) = Module.finrank k M.obj) :
     f = finrankK0 k A :=
@@ -112,8 +122,8 @@ theorem finrankK0_of_nonneg (M : FGModuleCat.{u} A) : 0 ≤ finrankK0 k A (Exact
   simp only [finrankK0_of]
   positivity
 
-/-- **The dimension homomorphism detects the zero module**: the class of `M` has dimension zero
-exactly when `M` is the zero module. -/
+/-- *The dimension homomorphism detects the zero module*: the class of {lean}`M` has dimension zero
+exactly when {lean}`M` is the zero module. -/
 theorem finrankK0_of_eq_zero_iff (M : FGModuleCat.{u} A) :
     finrankK0 k A (ExactK0.of M) = 0 ↔ Subsingleton M.obj := by
   have := finiteDimensional_fgModuleCat_obj k A M
@@ -125,9 +135,9 @@ theorem finrankK0_of_pos (M : FGModuleCat.{u} A) (hM : Nontrivial M.obj) :
   lt_of_le_of_ne (finrankK0_of_nonneg k A M) fun h ↦
     (not_subsingleton_iff_nontrivial.2 hM) ((finrankK0_of_eq_zero_iff k A M).1 h.symm)
 
-/-- **Restriction of scalars preserves dimension.** Restricting scalars along a ring
-homomorphism `f : A →+* B` of finite-dimensional `k`-algebras compatible with the structure maps
-does not change the `k`-dimension of a class. -/
+/-- *Restriction of scalars preserves dimension.* Restricting scalars along a ring homomorphism
+{lean}`f : A →+* B` of finite-dimensional {lean}`k`-algebras compatible with the structure maps does
+not change the {lean}`k`-dimension of a class. -/
 @[simp]
 theorem finrankK0_finiteModulesK0Restrict {B : Type u} [Ring B] [Algebra k B]
     [FiniteDimensional k B] (f : A →+* B) (hfk : f.comp (algebraMap k A) = algebraMap k B)
@@ -167,8 +177,8 @@ variable (k : Type u) [Field k] (A : Type u) [Ring A] [Algebra k A] [FiniteDimen
   (hexhaustive : IsExhaustiveSimpleFamily S)
 
 include hnoniso hexhaustive in
-/-- **The dimension of a class is its Jordan--Hölder expansion weighted by the dimensions of the
-simple modules.** For the class of a module this is the statement that the dimension of a module is
+/-- *The dimension of a class is its Jordan--Hölder expansion weighted by the dimensions of the
+simple modules.* For the class of a module this is the statement that the dimension of a module is
 the sum of the dimensions of its composition factors. The members of the family need not be
 simple, nor pairwise nonisomorphic when they are not simple: a member that is not simple has
 Jordan--Hölder coordinate zero, so it contributes nothing. -/
@@ -213,11 +223,11 @@ variable (k : Type u) [Field k] (A : Type u) [Ring A] [Algebra k A] [FiniteDimen
   (hexhaustive : IsExhaustiveSimpleFamily fun _ : Unit ↦ S)
 
 include hexhaustive in
-/-- **Every class is an integer multiple of the class of `S`** when every simple module is
-isomorphic to `S` and `S` is a line. The multiple is then the dimension itself. Simplicity of `S` is
-not needed: exhaustiveness of the one-member family already says that `S` is the only simple module
-up to isomorphism, which is what the composition-series induction behind
-`TauCeti.span_range_exactK0OfFamily_eq_top` consumes. -/
+/-- *Every class is an integer multiple of the class of {lean}`S`* when every simple module is
+isomorphic to {lean}`S` and {lean}`S` is a line. The multiple is then the dimension itself.
+Simplicity of {lean}`S` is not needed: exhaustiveness of the one-member family already says that
+{lean}`S` is the only simple module up to isomorphism, which is what the composition-series
+induction behind {name}`TauCeti.span_range_exactK0OfFamily_eq_top` consumes. -/
 theorem eq_finrankK0_smul_of_finrank_eq_one (hdim : Module.finrank k S.obj = 1)
     (x : ExactK0 (finiteModulesExactStructure A)) : x = finrankK0 k A x • ExactK0.of S := by
   have : IsArtinianRing A := .of_finite k A
@@ -239,7 +249,7 @@ theorem eq_finrankK0_smul_of_finrank_eq_one (hdim : Module.finrank k S.obj = 1)
 
 include hexhaustive in
 /-- The dimension homomorphism is bijective when every simple module is isomorphic to the line
-`S`. -/
+{lean}`S`. -/
 theorem finrankK0_bijective_of_finrank_eq_one (hdim : Module.finrank k S.obj = 1) :
     Function.Bijective (finrankK0 k A) := by
   constructor
@@ -250,9 +260,10 @@ theorem finrankK0_bijective_of_finrank_eq_one (hdim : Module.finrank k S.obj = 1
     refine ⟨n • ExactK0.of S, ?_⟩
     rw [map_zsmul, finrankK0_of, hdim, Nat.cast_one, smul_eq_mul, mul_one]
 
-/-- **`G₀(mod A) ≃+ ℤ` when every simple module is isomorphic to the line `S`**, the isomorphism
-being the dimension.  The group algebra of a finite `ℓ`-group over a field of characteristic `ℓ`,
-whose only simple module is the trivial one, is an instance. -/
+/-- *$`G_0(\operatorname{mod}(A)) \simeq_{+} \mathbb{Z}` when every simple module is isomorphic to
+the line {lean}`S`*, the isomorphism being the dimension. The group algebra of a finite
+$`\mathcal{l}`-group over a field of characteristic $`\mathcal{l}`, whose only simple module is the
+trivial one, is an instance. -/
 noncomputable def finrankK0Equiv (hdim : Module.finrank k S.obj = 1) :
     ExactK0 (finiteModulesExactStructure A) ≃+ ℤ :=
   AddEquiv.ofBijective (finrankK0 k A)

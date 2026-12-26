@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.GrothendieckGroup.SimpleBasis
 public import TauCeti.RepresentationTheory.AsModule
 import TauCeti.RepresentationTheory.OfModule
 
+set_option doc.verso true
+
 /-!
 # Exhaustive simple families from irreducible representations
 

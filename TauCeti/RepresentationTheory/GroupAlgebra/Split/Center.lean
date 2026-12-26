@@ -8,31 +8,38 @@ module
 public import Mathlib.RingTheory.RootsOfUnity.EnoughRootsOfUnity
 public import TauCeti.RepresentationTheory.GroupAlgebra.Split
 import TauCeti.RingTheory.RootsOfUnity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting fields contain the roots of unity of central elements
 
-Let `k` be a field in which the order of the finite group `G` is invertible, and suppose that `k`
-splits `G`: every simple finite-dimensional representation of `G` over `k` has a one-dimensional
-endomorphism space. Then `k[G]` is a product of full matrix algebras over `k`
-(`TauCeti.nonempty_splitWedderburnAlgebraPresentation_of_scalarSchur`), and a central element of
-`k[G]` acts by a scalar on every matrix factor
-(`TauCeti.SplitWedderburnAlgebraPresentation.exists_equiv_apply_eq_scalar`). For a central
-element `g` of `G` these scalars are roots of unity of order dividing `orderOf g`, and together they
-detect `g`; since the roots of unity of `k` form a cyclic group, one of them is a primitive
-`orderOf g`-th root of unity (`TauCeti.exists_isPrimitiveRoot_of_forall_pow_eq_one_dvd`).
+Let $`k` be a field in which the order of the finite group $`G` is invertible, and suppose that $`k`
+splits $`G`: every simple finite-dimensional representation of $`G` over $`k` has a one-dimensional
+endomorphism space. Then $`k[G]` is a product of full matrix algebras over $`k`
+({name}`TauCeti.nonempty_splitWedderburnAlgebraPresentation_of_scalarSchur`), and a central element
+of $`k[G]` acts by a scalar on every matrix factor
+({name}`TauCeti.SplitWedderburnAlgebraPresentation.exists_equiv_apply_eq_scalar`). For a central
+element $`g` of $`G` these scalars are roots of unity of order dividing
+$`\operatorname{orderOf}(g)`, and together they detect $`g`; since the roots of unity of $`k` form a
+cyclic group, one of them is a primitive $`\operatorname{orderOf}(g)`-th root of unity
+({name}`TauCeti.exists_isPrimitiveRoot_of_forall_pow_eq_one_dvd`).
 
-So a field that splits `G` contains a primitive `n`-th root of unity for the order `n` of every
-central element of `G`, and for a commutative group `G` a primitive root of unity of order the
-exponent of `G`. Splitting therefore does not descend to subfields: `𝔽₄(T)` splits `C₃` in
-characteristic `2`, while `𝔽₂(T)` does not, since `𝔽₂` is algebraically closed in `𝔽₂(T)`.
+So a field that splits $`G` contains a primitive $`n`-th root of unity for the order $`n` of every
+central element of $`G`, and for a commutative group $`G` a primitive root of unity of order the
+exponent of $`G`. Splitting therefore does not descend to subfields: $`\mathbb{F}_4(T)` splits
+$`C_3` in characteristic $`2`, while $`\mathbb{F}_2(T)` does not, since $`\mathbb{F}_2` is
+algebraically closed in $`\mathbb{F}_2(T)`.
 
 ## Main results
 
-* `TauCeti.exists_isPrimitiveRoot_orderOf_of_scalarSchur`: a field that splits `G`, with `|G|`
-  invertible, contains a primitive `orderOf g`-th root of unity for each central `g`.
-* `TauCeti.exists_isPrimitiveRoot_exponent_of_scalarSchur` and
-  `TauCeti.hasEnoughRootsOfUnity_exponent_of_scalarSchur`: the commutative case, for the exponent.
+* {forward}`TauCeti.exists_isPrimitiveRoot_orderOf_of_scalarSchur`: a field that splits $`G`, with
+  $`|G|` invertible, contains a primitive $`\operatorname{orderOf}(g)`-th root of unity for each
+  central $`g`.
+* {forward}`TauCeti.exists_isPrimitiveRoot_exponent_of_scalarSchur` and
+  {forward}`TauCeti.hasEnoughRootsOfUnity_exponent_of_scalarSchur`: the commutative case, for the
+  exponent.
 -/
 
 public section
@@ -47,10 +54,10 @@ variable {k : Type u} {G : Type v} [Field k] [Group G]
 
 open scoped MonoidAlgebra
 
-/-- **Splitting fields contain roots of unity of central elements.** If `|G|` is invertible in
-`k` and every simple finite-dimensional representation of `G` over `k` has a one-dimensional
-endomorphism space, then for every central element `g` of `G` the field `k` contains a primitive
-`orderOf g`-th root of unity. -/
+/-- *Splitting fields contain roots of unity of central elements.* If $`|G|` is invertible in
+{lean}`k` and every simple finite-dimensional representation of {lean}`G` over {lean}`k` has a
+one-dimensional endomorphism space, then for every central element {lean}`g` of {lean}`G` the field
+{lean}`k` contains a primitive {lean}`orderOf g`-th root of unity. -/
 theorem exists_isPrimitiveRoot_orderOf_of_scalarSchur (hG : IsUnit (Nat.card G : k))
     (hk : ∀ V : FDRep k G, Simple V → Module.finrank k (V ⟶ V) = 1) {g : G}
     (hg : g ∈ Subgroup.center G) : ∃ ζ : k, IsPrimitiveRoot ζ (orderOf g) := by
@@ -77,9 +84,9 @@ section Commutative
 
 variable {G : Type v} [CommGroup G]
 
-/-- **Splitting fields of commutative groups contain the roots of unity of the exponent.** If
-`|G|` is invertible in `k` and `k` splits the commutative group `G`, then `k` contains a primitive
-root of unity of order the exponent of `G`. -/
+/-- *Splitting fields of commutative groups contain the roots of unity of the exponent.* If $`|G|`
+is invertible in {lean}`k` and {lean}`k` splits the commutative group {lean}`G`, then {lean}`k`
+contains a primitive root of unity of order the exponent of {lean}`G`. -/
 theorem exists_isPrimitiveRoot_exponent_of_scalarSchur (hG : IsUnit (Nat.card G : k))
     (hk : ∀ V : FDRep k G, Simple V → Module.finrank k (V ⟶ V) = 1) :
     ∃ ζ : k, IsPrimitiveRoot ζ (Monoid.exponent G) := by
@@ -90,8 +97,8 @@ theorem exists_isPrimitiveRoot_exponent_of_scalarSchur (hG : IsUnit (Nat.card G 
   exact exists_isPrimitiveRoot_orderOf_of_scalarSchur hG hk
     (Subgroup.mem_center_iff.mpr fun h ↦ mul_comm h g)
 
-/-- The commutative case of `TauCeti.exists_isPrimitiveRoot_exponent_of_scalarSchur`, as
-`HasEnoughRootsOfUnity`. -/
+/-- The commutative case of {name}`TauCeti.exists_isPrimitiveRoot_exponent_of_scalarSchur`, as
+{name}`HasEnoughRootsOfUnity`. -/
 theorem hasEnoughRootsOfUnity_exponent_of_scalarSchur (hG : IsUnit (Nat.card G : k))
     (hk : ∀ V : FDRep k G, Simple V → Module.finrank k (V ⟶ V) = 1) :
     HasEnoughRootsOfUnity k (Monoid.exponent G) := by

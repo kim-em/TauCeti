@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RepresentationTheory.FDRep
 public import TauCeti.RepresentationTheory.Intertwining
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing intertwiners when endomorphisms are scalar
@@ -16,18 +19,19 @@ if the source has only scalar equivariant endomorphisms. The scalar-endomorphism
 is explicit, so the result applies over nonsplitting fields as well as algebraically closed
 ones. It is used to construct scalar factor sets for projective extensions.
 
-This file states the result for `FDRep` (`FDRep.exists_unit_smul_of_intertwines`), after
-restating the hypothesis for linear endomorphisms commuting with the action
-(`FDRep.exists_eq_algebraMap_of_commute`). It follows
-from the version for a plain `Representation`, with no finiteness assumption,
-`Representation.exists_unit_smul_of_intertwines` in `TauCeti.RepresentationTheory.Intertwining`.
+This file states the result for {name}`FDRep` ({forward}`FDRep.exists_unit_smul_of_intertwines`),
+after restating the hypothesis for linear endomorphisms commuting with the action
+({forward}`FDRep.exists_eq_algebraMap_of_commute`). It follows from the version for a plain
+{name}`Representation`, with no finiteness assumption,
+{name}`Representation.exists_unit_smul_of_intertwines` in
+{module}`TauCeti.RepresentationTheory.Intertwining`.
 
 For a simple object over an algebraically closed field, Mathlib's
-`CategoryTheory.endomorphism_simple_eq_smul_id` supplies the hypothesis.
+{name}`CategoryTheory.endomorphism_simple_eq_smul_id` supplies the hypothesis.
 
 ## References
 
-* I. M. Isaacs, *Character Theory of Finite Groups*, Chapter 11.
+* I. M. Isaacs, _Character Theory of Finite Groups_, Chapter 11.
 -/
 
 public section
@@ -40,9 +44,9 @@ universe u v w
 
 variable {k : Type u} {G : Type v} [Field k] [Monoid G]
 
-/-- If the equivariant endomorphisms of `A` are scalar, so is every linear endomorphism commuting
-with the action of `G`. This restates the hypothesis in the form used by
-`Representation.exists_unit_smul_of_intertwines`. -/
+/-- If the equivariant endomorphisms of {lean}`A` are scalar, so is every linear endomorphism
+commuting with the action of {lean}`G`. This restates the hypothesis in the form used by
+{name}`Representation.exists_unit_smul_of_intertwines`. -/
 theorem exists_eq_algebraMap_of_commute (A : FDRep k G)
     (hScalar : ∀ f : A ⟶ A, ∃ c : k, c • 𝟙 A = f) (f : Module.End k A)
     (hf : ∀ g, Commute f (A.ρ g)) : ∃ c : k, f = algebraMap k (Module.End k A) c := by
@@ -60,7 +64,7 @@ theorem exists_eq_algebraMap_of_commute (A : FDRep k G)
 
 /-- If the equivariant endomorphisms of a nonzero representation are scalar, two invertible
 intertwiners to the same target differ by a unit scalar. No algebraic closure is needed. This is
-`Representation.exists_unit_smul_of_intertwines` for `FDRep`. -/
+{name}`Representation.exists_unit_smul_of_intertwines` for {name}`FDRep`. -/
 theorem exists_unit_smul_of_intertwines (A : FDRep k G) [Nontrivial A]
     (hScalar : ∀ f : A ⟶ A, ∃ c : k, c • 𝟙 A = f)
     {W : Type w} [AddCommGroup W] [Module k W] {σ : Representation k G W}

@@ -8,58 +8,64 @@ module
 public import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Hom
 public import TauCeti.RepresentationTheory.Semisimplification
 public import TauCeti.Topology.Algebra.Module.ModuleTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The semisimplification of a continuous representation
 
-Let `ρ` be a continuous representation of a topological monoid `Γ` on a finite-dimensional
-topological vector space `V` over a field `k`. The semisimplification `V^ss` of the underlying
-representation (`Representation.semisimplification`) is the product `∏ᵢ Vᵢ₊₁/Vᵢ` of the factors
-of a composition series of `V` by `Γ`-stable subspaces. Giving each `Vᵢ₊₁` the subspace topology,
-each factor the quotient topology and the product the product topology makes `V^ss` a continuous
-representation (`TauCeti.ContinuousRep.semisimplification`): each factor is a subquotient of `V`,
-on which the action stays jointly continuous.
+Let $`\rho` be a continuous representation of a topological monoid $`\Gamma` on a finite-dimensional
+topological vector space $`V` over a field $`k`. The semisimplification $`V^{ss}` of the underlying
+representation ({name}`Representation.semisimplification`) is the product $`\prod_i V_{i+1}/V_i` of
+the factors of a composition series of $`V` by $`\Gamma`-stable subspaces. Giving each $`V_{i+1}`
+the subspace topology, each factor the quotient topology and the product the product topology makes
+$`V^{ss}` a continuous representation ({forward}`TauCeti.ContinuousRep.semisimplification`): each
+factor is a subquotient of $`V`, on which the action stays jointly continuous.
 
-When `V` carries its module topology, so does `V^ss`
-(`TauCeti.instIsModuleTopologySemisimplification`): over a field every subspace is a retract,
-hence carries the module topology (`IsModuleTopology.instSubmodule`), and quotients and
-finite products preserve it. Then equivalences of the underlying representations are
-automatically continuous, and the statements about `V^ss` transfer to continuous representations:
-`V^ss ≅ V` exactly when `V` is semisimple, `(V^ss)^ss ≅ V^ss`, `V^ss ≅ W^ss ⊕ (V/W)^ss` for an
-invariant subspace `W`, and `V^ss` has the determinants of `V`. Brauer–Nesbitt for
-semisimplifications of continuous representations is in
-`TauCeti.RepresentationTheory.Continuous.BrauerNesbitt`.
+When $`V` carries its module topology, so does $`V^{ss}`
+({forward}`TauCeti.instIsModuleTopologySemisimplification`): over a field every subspace is a
+retract, hence carries the module topology ({name}`IsModuleTopology.instSubmodule`), and quotients
+and finite products preserve it. Then equivalences of the underlying representations are
+automatically continuous, and the statements about $`V^{ss}` transfer to continuous representations:
+$`V^{ss} \cong V` exactly when $`V` is semisimple, $`(V^{ss})^{ss} \cong V^{ss}`,
+$`V^{ss} \cong W^{ss} \oplus (V/W)^{ss}` for an invariant subspace $`W`, and $`V^{ss}` has the
+determinants of $`V`. Brauer–Nesbitt for semisimplifications of continuous representations is in
+{module -checked}`TauCeti.RepresentationTheory.Continuous.BrauerNesbitt`.
 
 ## Main definitions
 
-* `TauCeti.instTopologicalSpaceSemisimplification`: the topology on `V^ss` (subspace topologies,
-  quotient topologies, product topology).
-* `TauCeti.ContinuousRep.semisimplification ρ`: the continuous representation on `V^ss`.
+* {forward}`TauCeti.instTopologicalSpaceSemisimplification`: the topology on $`V^{ss}` (subspace
+  topologies, quotient topologies, product topology).
+* {forward}`TauCeti.ContinuousRep.semisimplification`: the continuous representation on $`V^{ss}`.
 
 ## Main results
 
-* `TauCeti.instIsModuleTopologySemisimplification`: `V^ss` carries the module topology when `V`
-  does.
-* `TauCeti.instIsTopologicalAddGroupSemisimplification`: `V^ss` is a topological additive group
-  when `V` is.
-* `TauCeti.ContinuousRep.charpoly_semisimplification_apply`: `V^ss` and `V` have the same
-  characteristic polynomials.
-* `TauCeti.ContinuousRep.trace_semisimplification_apply`: `V^ss` and `V` have the same traces,
-  using `Representation.trace_semisimplification_apply`. Equality of their underlying characters
-  follows by simp using `TauCeti.ContinuousRep.toRepresentation_semisimplification` and
-  `Representation.char_semisimplification`.
-* `TauCeti.ContinuousRep.nonempty_iso_semisimplification_iff`: `V^ss ≅ V` exactly when the
-  underlying representation is semisimple.
-* `TauCeti.ContinuousRep.nonempty_iso_semisimplification_semisimplification`: `(V^ss)^ss ≅ V^ss`.
-* `TauCeti.ContinuousRep.det_semisimplification_apply`: `V^ss` and `V` have the same
+* {forward}`TauCeti.instIsModuleTopologySemisimplification`: $`V^{ss}` carries the module topology
+  when $`V` does.
+* {forward}`TauCeti.instIsTopologicalAddGroupSemisimplification`: $`V^{ss}` is a topological
+  additive group when $`V` is.
+* {forward}`TauCeti.ContinuousRep.charpoly_semisimplification_apply`: $`V^{ss}` and $`V` have the
+  same characteristic polynomials.
+* {forward}`TauCeti.ContinuousRep.trace_semisimplification_apply`: $`V^{ss}` and $`V` have the same
+  traces, using {name}`Representation.trace_semisimplification_apply`. Equality of their underlying
+  characters follows by simp using
+  {forward}`TauCeti.ContinuousRep.toRepresentation_semisimplification` and
+  {name}`Representation.char_semisimplification`.
+* {forward}`TauCeti.ContinuousRep.nonempty_iso_semisimplification_iff`: $`V^{ss} \cong V` exactly
+  when the underlying representation is semisimple.
+* {forward}`TauCeti.ContinuousRep.nonempty_iso_semisimplification_semisimplification`:
+  $`(V^{ss})^{ss} \cong V^{ss}`.
+* {forward}`TauCeti.ContinuousRep.det_semisimplification_apply`: $`V^{ss}` and $`V` have the same
   determinants.
-* `TauCeti.ContinuousRep.nonempty_iso_semisimplification_of_isIrreducible`: an irreducible `V`
-  has `V^ss ≅ V`.
-* `TauCeti.ContinuousRep.nonempty_iso_semisimplification_of_iso`: isomorphic representations have
-  isomorphic semisimplifications.
-* `TauCeti.ContinuousRep.nonempty_iso_semisimplification_prod_of_exact`,
-  `TauCeti.ContinuousRep.nonempty_iso_semisimplification_prod_quotient`: `V^ss ≅ U^ss ⊕ X^ss` for
-  a short exact sequence `0 → U → V → X → 0`, in particular `V^ss ≅ W^ss ⊕ (V/W)^ss`.
+* {forward}`TauCeti.ContinuousRep.nonempty_iso_semisimplification_of_isIrreducible`: an irreducible
+  $`V` has $`V^{ss} \cong V`.
+* {forward}`TauCeti.ContinuousRep.nonempty_iso_semisimplification_of_iso`: isomorphic
+  representations have isomorphic semisimplifications.
+* {forward}`TauCeti.ContinuousRep.nonempty_iso_semisimplification_prod_of_exact`,
+  {forward}`TauCeti.ContinuousRep.nonempty_iso_semisimplification_prod_quotient`:
+  $`V^{ss} \cong U^{ss} \oplus X^{ss}` for a short exact sequence $`0 \to U \to V \to X \to 0`, in
+  particular $`V^{ss} \cong W^{ss} \oplus (V/W)^{ss}`.
 -/
 
 public section
@@ -73,8 +79,8 @@ variable {Γ k V : Type*} [Monoid Γ] [TopologicalSpace Γ] [Field k]
 
 namespace ContinuousRep
 
-/-- The action of `Γ` on a subquotient `W / N` of `ρ.asModule`, with the subspace and quotient
-topologies, is jointly continuous. -/
+/-- The action of {lean}`Γ` on a subquotient $`W / N` of {lean}`ρ.toRepresentation.asModule`, with
+the subspace and quotient topologies, is jointly continuous. -/
 theorem continuous_single_smul_subquotient [ContinuousAdd V] (ρ : ContinuousRep Γ k V)
     (W : Submodule k[Γ] ρ.toRepresentation.asModule) (N : Submodule k[Γ] W) :
     letI : TopologicalSpace ρ.toRepresentation.asModule := ‹TopologicalSpace V›
@@ -99,15 +105,15 @@ end ContinuousRep
 
 variable [FiniteDimensional k V]
 
-/-- The topology on the semisimplification `V^ss = ∏ᵢ Vᵢ₊₁/Vᵢ` of a representation on a
-topological space `V`: each `Vᵢ₊₁` has the subspace topology, each factor the quotient topology,
-and the product the product topology. -/
+/-- The topology on the semisimplification $`V^{ss} = \prod_i V_{i+1}/V_i` of a representation on a
+topological space {lean}`V`: each $`V_{i+1}` has the subspace topology, each factor the quotient
+topology, and the product the product topology. -/
 noncomputable instance instTopologicalSpaceSemisimplification (ρ : Representation k Γ V) :
     TopologicalSpace (semisimplification k[Γ] ρ.asModule) :=
   letI : TopologicalSpace ρ.asModule := ‹TopologicalSpace V›
   inferInstanceAs (TopologicalSpace (seriesSemisimplification _))
 
-/-- **The semisimplification carries the module topology** when `V` does: each subspace is a
+/-- *The semisimplification carries the module topology* when {lean}`V` does: each subspace is a
 retract, and quotients and finite products of modules with the module topology have the module
 topology. -/
 instance instIsModuleTopologySemisimplification [TopologicalSpace k] [IsModuleTopology k V]
@@ -137,10 +143,10 @@ section ContinuousAdd
 
 variable [ContinuousAdd V]
 
-/-- **The semisimplification of a continuous representation**: the representation
-`Representation.semisimplification` on `V^ss = ∏ᵢ Vᵢ₊₁/Vᵢ` with the topology of
-`TauCeti.instTopologicalSpaceSemisimplification`, which is jointly continuous because each factor
-is a subquotient of `V`. -/
+/-- *The semisimplification of a continuous representation*: the representation
+{name}`Representation.semisimplification` on $`V^{ss} = \prod_i V_{i+1}/V_i` with the topology of
+{name}`TauCeti.instTopologicalSpaceSemisimplification`, which is jointly continuous because each
+factor is a subquotient of {lean}`V`. -/
 noncomputable def semisimplification (ρ : ContinuousRep Γ k V) :
     ContinuousRep Γ k (TauCeti.semisimplification k[Γ] ρ.toRepresentation.asModule) where
   toRepresentation := ρ.toRepresentation.semisimplification
@@ -159,27 +165,27 @@ theorem toRepresentation_semisimplification (ρ : ContinuousRep Γ k V) :
     ρ.semisimplification.toRepresentation = ρ.toRepresentation.semisimplification :=
   (rfl)
 
-/-- A group element acts on `V^ss` through the corresponding basis element of `k[Γ]`. -/
+/-- A group element acts on $`V^{ss}` through the corresponding basis element of $`k[\Gamma]`. -/
 @[simp]
 theorem semisimplification_apply (ρ : ContinuousRep Γ k V) (g : Γ)
     (x : TauCeti.semisimplification k[Γ] ρ.toRepresentation.asModule) :
     ρ.semisimplification g x = MonoidAlgebra.single g (1 : k) • x :=
   ρ.toRepresentation.semisimplification_apply g x
 
-/-- The semisimplification has the characteristic polynomials of `ρ`. -/
+/-- The semisimplification has the characteristic polynomials of {lean}`ρ`. -/
 @[simp]
 theorem charpoly_semisimplification_apply (ρ : ContinuousRep Γ k V) (g : Γ) :
     (ρ.semisimplification g).charpoly = (ρ g).charpoly :=
   ρ.toRepresentation.charpoly_semisimplification_apply g
 
-/-- For every `g`, the trace of the action of `g` on `ρ.semisimplification` equals its trace on
-`ρ`. -/
+/-- For every {lean}`g`, the trace of the action of {lean}`g` on {lean}`ρ.semisimplification` equals
+its trace on {lean}`ρ`. -/
 @[simp]
 theorem trace_semisimplification_apply (ρ : ContinuousRep Γ k V) (g : Γ) :
     LinearMap.trace k _ (ρ.semisimplification g) = LinearMap.trace k _ (ρ g) :=
   ρ.toRepresentation.trace_semisimplification_apply g
 
-/-- The semisimplification has the determinants of `ρ`. -/
+/-- The semisimplification has the determinants of {lean}`ρ`. -/
 @[simp]
 theorem det_semisimplification_apply (ρ : ContinuousRep Γ k V) (g : Γ) :
     LinearMap.det (ρ.semisimplification g) = LinearMap.det (ρ g) :=
@@ -192,8 +198,8 @@ instance isSemisimpleRepresentation_semisimplification (ρ : ContinuousRep Γ k 
 
 variable [TopologicalSpace k] [IsModuleTopology k V]
 
-/-- **`V^ss ≅ V` exactly when `V` is semisimple**, as continuous representations of modules with
-their module topologies. -/
+/-- *$`V^{ss} \cong V` exactly when {lean}`V` is semisimple*, as continuous representations of
+modules with their module topologies. -/
 theorem nonempty_iso_semisimplification_iff (ρ : ContinuousRep Γ k V) :
     Nonempty (Iso ρ.semisimplification ρ) ↔ ρ.toRepresentation.IsSemisimpleRepresentation :=
   ⟨fun ⟨e⟩ ↦ ρ.toRepresentation.nonempty_equiv_semisimplification_iff.1
@@ -209,16 +215,16 @@ variable {U X : Type*} [AddCommGroup U] [Module k U] [FiniteDimensional k U] [To
   [ContinuousAdd U] [IsModuleTopology k U] [AddCommGroup X] [Module k X]
   [FiniteDimensional k X] [TopologicalSpace X] [ContinuousAdd X] [IsModuleTopology k X]
 
-/-- **Isomorphic continuous representations have isomorphic semisimplifications.** -/
+/-- *Isomorphic continuous representations have isomorphic semisimplifications.* -/
 theorem nonempty_iso_semisimplification_of_iso {ρ : ContinuousRep Γ k V}
     {σ : ContinuousRep Γ k U} (e : Iso ρ σ) :
     Nonempty (Iso ρ.semisimplification σ.semisimplification) :=
   (Representation.nonempty_equiv_semisimplification_of_equiv e.toRepresentationEquiv).map
     Iso.ofEquiv
 
-/-- **Semisimplification is additive in short exact sequences of continuous representations**:
-for morphisms `f : U → V` injective and `g : V → X` surjective with `range f = ker g`,
-`V^ss ≅ U^ss ⊕ X^ss`. -/
+/-- *Semisimplification is additive in short exact sequences of continuous representations*: for
+morphisms $`f : U \to V` injective and $`g : V \to X` surjective with
+$`\operatorname{range} f = \ker g`, $`V^{ss} \cong U^{ss} \oplus X^{ss}`. -/
 theorem nonempty_iso_semisimplification_prod_of_exact {ρ : ContinuousRep Γ k V}
     {σ : ContinuousRep Γ k U} {τ : ContinuousRep Γ k X} (f : Hom σ ρ) (g : Hom ρ τ)
     (hf : Function.Injective f) (hg : Function.Surjective g) (hfg : Function.Exact f g) :
@@ -232,14 +238,14 @@ end ContinuousAdd
 
 variable [IsTopologicalAddGroup V] [TopologicalSpace k] [IsModuleTopology k V]
 
-/-- `(V^ss)^ss ≅ V^ss` as continuous representations. -/
+/-- $`(V^{ss})^{ss} \cong V^{ss}` as continuous representations. -/
 theorem nonempty_iso_semisimplification_semisimplification
     (ρ : ContinuousRep Γ k V) :
     Nonempty (Iso ρ.semisimplification.semisimplification ρ.semisimplification) :=
   (nonempty_iso_semisimplification_iff _).2 inferInstance
 
-/-- **`V^ss ≅ W^ss ⊕ (V/W)^ss`** for an invariant subspace `W` of a continuous representation `V`,
-with the subspace and quotient topologies. -/
+/-- *$`V^{ss} \cong W^{ss} \oplus (V/W)^{ss}`* for an invariant subspace {lean}`W` of a continuous
+representation {lean}`V`, with the subspace and quotient topologies. -/
 theorem nonempty_iso_semisimplification_prod_quotient (ρ : ContinuousRep Γ k V)
     (W : Submodule k V) (hW : ∀ g, ∀ x ∈ W, ρ g x ∈ W) :
     Nonempty (Iso ρ.semisimplification

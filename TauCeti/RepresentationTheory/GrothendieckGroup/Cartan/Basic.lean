@@ -9,43 +9,47 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 public import TauCeti.RepresentationTheory.GrothendieckGroup.ProjectiveBasis
 public import TauCeti.RepresentationTheory.GrothendieckGroup.SimpleBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective-simple coordinates and the Cartan matrix
 
-Let `R` be an Artinian ring, and choose exhaustive families `(P i)` and `(S i)` of pairwise
-nonisomorphic indecomposable projective and simple modules, indexed so that `P i` is a projective
-cover of `S i`. The corresponding bases of `K₀(proj R)` and `G₀(mod R)` are in perfect integral
-pairing: pairing `[P i]` with `[M]` reads the Jordan--Hölder multiplicity `[M : S i]`.
+Let $`R` be an Artinian ring, and choose exhaustive families $`(P_i)` and $`(S_i)` of pairwise
+nonisomorphic indecomposable projective and simple modules, indexed so that $`P_i` is a projective
+cover of $`S_i`. The corresponding bases of $`K_0(\operatorname{proj}(R))` and
+$`G_0(\operatorname{mod}(R))` are in perfect integral pairing: pairing $`[P_i]` with $`[M]` reads
+the Jordan--Hölder multiplicity $`[M : S_i]`.
 
 The matrix of the Cartan map in these bases therefore has entry
 
-`C i j = [P j : S i]`.
+$`C_{ij} = [P_j : S_i]`.
 
 Thus columns record projectives in the simple basis. This convention is important for left
 modules: the row index is the simple module and the column index is the projective module.
 
 ## Main definitions
 
-* `TauCeti.projectiveSimplePairing`: the integral multiplicity pairing between the projective and
-  simple Grothendieck groups.
-* `TauCeti.cartanMatrix`: the matrix of `TauCeti.cartanMap` in the indecomposable-projective and
-  simple-class bases.
+* {forward}`TauCeti.projectiveSimplePairing`: the integral multiplicity pairing between the
+  projective and simple Grothendieck groups.
+* {forward}`TauCeti.cartanMatrix`: the matrix of {name}`TauCeti.cartanMap` in the
+  indecomposable-projective and simple-class bases.
 
 ## Main results
 
-* `TauCeti.projectiveSimplePairing_of_left`: pairing with `[P i]` is the `S i` Jordan--Hölder
-  coordinate.
-* `TauCeti.projectiveSimplePairing_isPerfPair`: for a finite indexing set, the multiplicity
+* {forward}`TauCeti.projectiveSimplePairing_of_left`: pairing with $`[P_i]` is the $`S_i`
+  Jordan--Hölder coordinate.
+* {forward}`TauCeti.projectiveSimplePairing_isPerfPair`: for a finite indexing set, the multiplicity
   pairing is perfect.
-* `TauCeti.cartanMatrix_apply`: the `(i,j)` entry is `[P j : S i]`.
-* `TauCeti.cartanMatrix_transpose_eq_jordanHolderMultiplicity`: transposing gives the row
-  convention `[P i : S j]`.
-* `TauCeti.cartanMap_of_eq_sum`: the `j`th Cartan-map column is the composition-factor vector of
-  `P j`.
-* `TauCeti.jordanHolderMultiplicity_projective_eq_sum_cartanMatrix`: the Jordan--Hölder
-  multiplicity `[Q : S i]` of a finitely generated projective module `Q` is the `K₀`-coordinate
-  combination of the `i`th row of the Cartan matrix.
+* {forward}`TauCeti.cartanMatrix_apply`: the $`(i,j)` entry is $`[P_j : S_i]`.
+* {forward}`TauCeti.cartanMatrix_transpose_eq_jordanHolderMultiplicity`: transposing gives the row
+  convention $`[P_i : S_j]`.
+* {forward}`TauCeti.cartanMap_of_eq_sum`: the $`j`th Cartan-map column is the composition-factor
+  vector of $`P_j`.
+* {forward}`TauCeti.jordanHolderMultiplicity_projective_eq_sum_cartanMatrix`: the Jordan--Hölder
+  multiplicity $`[Q : S_i]` of a finitely generated projective module $`Q` is the $`K_0`-coordinate
+  combination of the $`i`th row of the Cartan matrix.
 
 ## References
 
@@ -74,11 +78,11 @@ variable (hSexhaustive : IsExhaustiveSimpleFamily S)
 
 /-! ### The projective-simple multiplicity pairing -/
 
-/-- **The projective-simple multiplicity pairing.** This is the coordinate-dual pairing between the
-chosen projective and simple bases, indexed by the common type `I`, so pairing `[P i]` with a
-module class reads its `S i` Jordan--Hölder coordinate.
+/-- *The projective-simple multiplicity pairing.* This is the coordinate-dual pairing between the
+chosen projective and simple bases, indexed by the common type {lean}`I`, so pairing $`[P_i]` with a
+module class reads its $`S_i` Jordan--Hölder coordinate.
 
-It has its representation-theoretic meaning when `P i` is a projective cover of `S i`; the
+It has its representation-theoretic meaning when $`P_i` is a projective cover of $`S_i`; the
 construction itself only uses the common indexing, so no cover maps are required. -/
 noncomputable def projectiveSimplePairing :
     ExactK0.{u} (finiteProjectiveModulesExactStructure R) →ₗ[ℤ]
@@ -88,7 +92,8 @@ noncomputable def projectiveSimplePairing :
   let bS := simpleClassBasis S hSnoniso hSexhaustive
   exact bS.toDual.comp (bP.equiv bS (Equiv.refl I)).toLinearMap
 
-/-- Pairing with the class of `P i` is the Jordan--Hölder coordinate attached to `S i`. -/
+/-- Pairing with the class of {lean}`P i` is the Jordan--Hölder coordinate attached to {lean}`S i`.
+-/
 @[simp]
 theorem projectiveSimplePairing_of_left (i : I)
     (x : ExactK0.{u} (finiteModulesExactStructure R)) :
@@ -150,9 +155,10 @@ theorem projectiveSimplePairing_isPerfPair [Finite I] :
 
 variable [Fintype I]
 
-/-- **The Cartan matrix** of the selected projective and simple families: the matrix of the Cartan
-map `K₀(proj R) → G₀(mod R)` in the indecomposable-projective basis on the source and the
-simple-class basis on the target. Rows are indexed by simples and columns by projectives. -/
+/-- *The Cartan matrix* of the selected projective and simple families: the matrix of the Cartan map
+$`K_0(\operatorname{proj}(R)) \to G_0(\operatorname{mod}(R))` in the indecomposable-projective basis
+on the source and the simple-class basis on the target. Rows are indexed by simples and columns by
+projectives. -/
 noncomputable def cartanMatrix : Matrix I I ℤ := by
   classical
   exact LinearMap.toMatrix
@@ -160,8 +166,8 @@ noncomputable def cartanMatrix : Matrix I I ℤ := by
     (simpleClassBasis S hSnoniso hSexhaustive)
     (cartanMap R).toIntLinearMap
 
-/-- **Cartan-matrix entries are composition multiplicities**: the `(i,j)` entry is the
-Jordan--Hölder multiplicity `[P j : S i]`. -/
+/-- *Cartan-matrix entries are composition multiplicities*: the $`(i,j)` entry is the
+Jordan--Hölder multiplicity $`[P_j : S_i]`. -/
 @[simp]
 theorem cartanMatrix_apply (i j : I) :
     cartanMatrix P S hind hPnoniso hPexhaustive hSnoniso hSexhaustive i j =
@@ -174,8 +180,8 @@ theorem cartanMatrix_apply (i j : I) :
     indecomposableProjectiveClassBasis_apply, AddMonoidHom.coe_toIntLinearMap, cartanMap_of,
     simpleClassBasis_repr_apply, jordanHolderCoordinate_of]
 
-/-- Transposing the column Cartan matrix gives the row convention: its `(i,j)` entry
-is the multiplicity of `S j` in `P i`. This identity needs only an Artinian ring. -/
+/-- Transposing the column Cartan matrix gives the row convention: its $`(i,j)` entry
+is the multiplicity of $`S_j` in $`P_i`. This identity needs only an Artinian ring. -/
 theorem cartanMatrix_transpose_eq_jordanHolderMultiplicity :
     (cartanMatrix P S hind hPnoniso hPexhaustive hSnoniso hSexhaustive)ᵀ =
       Matrix.of fun i j ↦ (jordanHolderMultiplicity R
@@ -185,7 +191,7 @@ theorem cartanMatrix_transpose_eq_jordanHolderMultiplicity :
   ext i j
   exact cartanMatrix_apply P S hind hPnoniso hPexhaustive hSnoniso hSexhaustive j i
 
-/-- **The Cartan matrix is the matrix of the Cartan map** in the indecomposable-projective basis
+/-- *The Cartan matrix is the matrix of the Cartan map* in the indecomposable-projective basis
 on the source and the simple-class basis on the target. -/
 theorem cartanMatrix_eq_toMatrix [DecidableEq I] :
     cartanMatrix P S hind hPnoniso hPexhaustive hSnoniso hSexhaustive =
@@ -205,9 +211,9 @@ theorem cartanMatrix_apply_eq_projectiveSimplePairing (i j : I) :
     jordanHolderCoordinate_of]
 
 include hSnoniso hSexhaustive in
-/-- **Columns of the Cartan matrix are projective composition-factor vectors.** The image of
-`[P j]` under the Cartan map is the sum of the simple basis vectors with coefficients
-`[P j : S i]`. -/
+/-- *Columns of the Cartan matrix are projective composition-factor vectors.* The image of
+{lean}`[P j]` under the Cartan map is the sum of the simple basis vectors with coefficients
+$`[P_j : S_i]`. -/
 theorem cartanMap_of_eq_sum (j : I) :
     cartanMap R (ExactK0.of (P j)) =
       ∑ i, (jordanHolderMultiplicity R
@@ -238,10 +244,10 @@ theorem cartanMap_of_eq_sum (j : I) :
       congr 1
       exact simpleClassBasis_apply S hSnoniso hSexhaustive i
 
-/-- **Jordan--Hölder multiplicity of a projective module via the Cartan matrix.** For any finitely
-generated projective `R`-module `Q` and simple module `S i`, the multiplicity `[Q : S i]` is the
-combination of the `i`-th row of the Cartan matrix weighted by the `K₀`-coordinates of `[Q]` in the
-indecomposable projective basis. -/
+/-- *Jordan--Hölder multiplicity of a projective module via the Cartan matrix.* For any finitely
+generated projective {lean}`R`-module {lean}`Q` and simple module {lean}`S i`, the multiplicity
+$`[Q : S_i]` is the combination of the {lean}`i`-th row of the Cartan matrix weighted by the
+$`K_0`-coordinates of $`[Q]` in the indecomposable projective basis. -/
 theorem jordanHolderMultiplicity_projective_eq_sum_cartanMatrix
     (Q : (finiteProjectiveModules R).FullSubcategory) (i : I) :
     (jordanHolderMultiplicity R

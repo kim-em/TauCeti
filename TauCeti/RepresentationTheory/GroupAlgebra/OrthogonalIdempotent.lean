@@ -11,6 +11,8 @@ import TauCeti.Algebra.MonoidAlgebra.Center
 import TauCeti.Algebra.MonoidAlgebra.PositiveInvolution
 import TauCeti.RepresentationTheory.Intertwining.Semilinear
 
+set_option doc.verso true
+
 /-!
 # Central idempotents and transported inner products
 
@@ -19,10 +21,13 @@ unitary representations. The same symmetry holds for a pairing transported throu
 semilinear intertwiner: the coefficient map preserves central idempotents even when it
 does not preserve complex conjugation.
 
-The transported pairing is the group-algebra part of `New.DescentPair.innerAt_groupAlgAction`
-in `grh/src/New/OneLift/TestedForms.lean` of [lsernau/grh-lean][short-proof].
+The transported pairing is the group-algebra part of the source's descent-pair lemma on the inner
+product under the group-algebra action in [grh/src/New/OneLift/TestedForms.lean][TestedForms] of
+[lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/TestedForms.lean
+
+[TestedForms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/TestedForms.lean
 -/
 
 public section

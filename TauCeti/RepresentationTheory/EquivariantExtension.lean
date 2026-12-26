@@ -11,27 +11,34 @@ import Mathlib.GroupTheory.Coset.Basic
 import Mathlib.LinearAlgebra.Pi
 import TauCeti.GroupTheory.Coset.Transport
 
+set_option doc.verso true
+
 /-!
 # Equivariant extension of functions along a group homomorphism modulo a subgroup
 
-Given `i : Γ →* G`, an arbitrary map `j : ι → G`, a subgroup `K ≤ G`, a representation
-`ξ : Representation R Γ W`, and `f : ι → W`, we define `ξ.cosetExtension i j K f : G → W` as the
-extension by zero of `(γ, h) ↦ ξ γ (f h)` along `(γ, h) ↦ (i γ * j h : G ⧸ K)`.
+Given a monoid homomorphism $`i` from $`\Gamma` to $`G`, an arbitrary map $`j : \iota \to G`, a
+subgroup $`K \le G`, a representation $`\xi`, a {name}`Representation` of $`\Gamma` on $`W` over
+$`R`, and $`f : \iota \to W`, we define $`\operatorname{cosetExtension}_\xi(i, j, K, f) : G \to W`
+as the extension by zero of $`(\gamma, h) \mapsto \xi(\gamma)(f(h))` along
+$`(\gamma, h) \mapsto [i(\gamma) \cdot j(h)] \in G / K`.
 
-Under the overlap compatibility condition `ξ.CosetCompatible i j K f`
-(`∀ γ h₁ h₂, (j h₁)⁻¹ * i γ * j h₂ ∈ K → ξ γ (f h₂) = f h₁`), this is the unique function `G → W`
-restricting along `j` to `f` that is left `(Γ, ξ)`-equivariant along `i`, right `K`-invariant, and
-supported on `i(Γ) · j(ι) · K`. When `j : H →* G` is a monoid homomorphism and `K` splits along
-`β = j ∘ α : A →* G` into a `β`-component and a centralizer of `β(A)`, right translates by `β a`
-intertwine with right translates of `f` by `α a` through a single `R`-linear map
-`(H → W) →ₗ[R] W`.
+Under the overlap compatibility condition $`\operatorname{CosetCompatible}_\xi(i, j, K, f)`
+($`\forall \gamma\, h_1\, h_2,\ j(h_1)^{-1} \cdot i(\gamma) \cdot j(h_2) \in K \to \xi(\gamma)(f(h_2)) = f(h_1)`),
+this is the unique function $`G \to W` restricting along $`j` to $`f` that is left
+$`(\Gamma, \xi)`-equivariant along $`i`, right $`K`-invariant, and supported on
+$`i(\Gamma) \cdot j(\iota) \cdot K`. When $`j` from $`H` to $`G` is a monoid homomorphism and $`K`
+splits along $`\beta = j \circ \alpha`, a monoid homomorphism from $`A` to $`G` into a
+$`\beta`-component and a centralizer of $`\beta(A)`, right translates by $`\beta a` intertwine with
+right translates of $`f` by $`\alpha a` through a single $`R`-linear map from $`H \to W` to $`W`.
 
 ## Provenance
 
-Adapted and generalized from `New.GaloisRep.apply_eq_apply_of_mk_eq_mk` and
-`New.GaloisRep.exists_frame_extension` in `src/Lib/GaloisRep/Main/SeedRepresentation.lean` of
-[grh-lean](https://github.com/lsernau/grh-lean) (commit
-`647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`, Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized from the source's lemma on equal values at equal cosets and the source's
+frame-extension lemma in
+[src/Lib/GaloisRep/Main/SeedRepresentation.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/GaloisRep/Main/SeedRepresentation.lean)
+of [grh-lean](https://github.com/lsernau/grh-lean) (commit
+[647eeedb4f0aad9f7b0068b7d46818b5e505f4fe](https://github.com/lsernau/grh-lean/commit/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe),
+Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -46,19 +53,20 @@ section
 
 variable {ι : Type*} (j : ι → G) (K : Subgroup G)
 
-/-- Overlap compatibility for extending `f : ι → W` along `i : Γ →* G` and `j : ι → G` modulo
-`K ≤ G` equivariantly for `ξ : Representation R Γ W`. -/
+/-- Overlap compatibility for extending $`f : \iota \to W` along {lean}`i : Γ →* G` and
+$`j : \iota \to G` modulo $`K \le G` equivariantly for {lean}`ξ : Representation R Γ W`. -/
 def CosetCompatible (f : ι → W) : Prop :=
   ∀ (γ : Γ) (h₁ h₂ : ι), (j h₁)⁻¹ * i γ * j h₂ ∈ K → ξ γ (f h₂) = f h₁
 
-/-- Unfolding characterization of `CosetCompatible`. -/
+/-- Unfolding characterization of {name}`CosetCompatible`. -/
 theorem cosetCompatible_iff (f : ι → W) :
     ξ.CosetCompatible i j K f ↔
       ∀ (γ : Γ) (h₁ h₂ : ι), (j h₁)⁻¹ * i γ * j h₂ ∈ K → ξ γ (f h₂) = f h₁ :=
   Iff.rfl
 
-/-- Any function `φ : G → W` restricting along `j` to `f` that is left `(Γ, ξ)`-equivariant along
-`i` and right `K`-invariant satisfies `CosetCompatible`. -/
+/-- Any function $`\varphi : G \to W` restricting along {lean}`j` to {lean}`f` that is left
+$`(\Gamma, \xi)`-equivariant along {lean}`i` and right {lean}`K`-invariant satisfies
+{name}`CosetCompatible`. -/
 theorem cosetCompatible_of_forall (f : ι → W) {φ : G → W}
     (hmap : ∀ h : ι, φ (j h) = f h) (hright : ∀ (x : G), ∀ k ∈ K, φ (x * k) = φ x)
     (hleft : ∀ (γ : Γ) (x : G), φ (i γ * x) = ξ γ (φ x)) :
@@ -69,8 +77,8 @@ theorem cosetCompatible_of_forall (f : ι → W) {φ : G → W}
     _ = φ (j h₁ * ((j h₁)⁻¹ * i γ * j h₂)) := by simp [mul_assoc]
     _ = f h₁ := by rw [hright _ _ hk, hmap]
 
-/-- Overlap compatibility ensures `(γ, h) ↦ ξ γ (f h)` factors through
-`(γ, h) ↦ (i γ * j h : G ⧸ K)`. -/
+/-- Overlap compatibility ensures $`(\gamma, h) \mapsto \xi(\gamma)(f(h))` factors through
+$`(\gamma, h) \mapsto [i(\gamma) \cdot j(h)] \in G / K`. -/
 theorem CosetCompatible.factorsThrough {ξ : Representation R Γ W} {i : Γ →* G} {j : ι → G}
     {K : Subgroup G} {f : ι → W} (hcompat : ξ.CosetCompatible i j K f) :
     (fun p : Γ × ι ↦ ξ p.fst (f p.snd)).FactorsThrough
@@ -81,21 +89,22 @@ theorem CosetCompatible.factorsThrough {ξ : Representation R Γ W} {i : Γ →*
   have hval := congrArg (ξ γ₁) (hcompat (γ₁⁻¹ * γ₂) h₁ h₂ hmem)
   simpa [← mul_apply_eq_comp, ← map_mul] using hval.symm
 
-/-- Extension by zero of `(γ, h) ↦ ξ γ (f h)` along `(γ, h) ↦ (i γ * j h : G ⧸ K)` using chosen
-coset preimages. Under `ξ.CosetCompatible i j K f`, this restricts along `j` to `f` and is left
-`(Γ, ξ)`-equivariant along `i`. -/
+/-- Extension by zero of $`(\gamma, h) \mapsto \xi(\gamma)(f(h))` along
+$`(\gamma, h) \mapsto [i(\gamma) \cdot j(h)] \in G / K` using chosen coset preimages. Under
+{lean}`ξ.CosetCompatible i j K f`, this restricts along {lean}`j` to {lean}`f` and is left
+$`(\Gamma, \xi)`-equivariant along {lean}`i`. -/
 noncomputable def cosetExtension (f : ι → W) (x : G) : W :=
   Function.extend (fun p : Γ × ι ↦ (i p.fst * j p.snd : G ⧸ K))
     (fun p ↦ ξ p.fst (f p.snd)) 0 (x : G ⧸ K)
 
-/-- `cosetExtension` of the zero function is zero. -/
+/-- {name}`cosetExtension` of the zero function is zero. -/
 @[simp]
 theorem cosetExtension_zero (x : G) :
     ξ.cosetExtension i j K 0 x = 0 := by
   simp only [cosetExtension, Pi.zero_apply, map_zero]
   exact congrFun (Function.extend_zero _) _
 
-/-- `cosetExtension` is additive in `f`. -/
+/-- {name}`cosetExtension` is additive in {lean}`f`. -/
 @[simp]
 theorem cosetExtension_add (f g : ι → W) (x : G) :
     ξ.cosetExtension i j K (f + g) x =
@@ -104,7 +113,7 @@ theorem cosetExtension_add (f g : ι → W) (x : G) :
     congrFun (Function.extend_add (fun p : Γ × ι ↦ (i p.fst * j p.snd : G ⧸ K))
       (fun p ↦ ξ p.fst (f p.snd)) (fun p ↦ ξ p.fst (g p.snd)) 0 0) (x : G ⧸ K)
 
-/-- `cosetExtension` is `R`-homogeneous in `f`. -/
+/-- {name}`cosetExtension` is {lean}`R`-homogeneous in {lean}`f`. -/
 @[simp]
 theorem cosetExtension_smul (r : R) (f : ι → W) (x : G) :
     ξ.cosetExtension i j K (r • f) x = r • ξ.cosetExtension i j K f x := by
@@ -112,39 +121,41 @@ theorem cosetExtension_smul (r : R) (f : ι → W) (x : G) :
     congrFun (Function.extend_smul r (fun p : Γ × ι ↦ (i p.fst * j p.snd : G ⧸ K))
       (fun p ↦ ξ p.fst (f p.snd)) 0) (x : G ⧸ K)
 
-/-- `cosetExtension` is right `K`-invariant. -/
+/-- {name}`cosetExtension` is right {lean}`K`-invariant. -/
 @[simp]
 theorem cosetExtension_mul_right (f : ι → W) (x : G) {k : G} (hk : k ∈ K) :
     ξ.cosetExtension i j K f (x * k) = ξ.cosetExtension i j K f x := by
   simp [cosetExtension, QuotientGroup.mk_mul_of_mem x hk]
 
-/-- `cosetExtension` vanishes off the union of cosets `i(Γ) · j(ι) · K`. -/
+/-- {name}`cosetExtension` vanishes off the union of cosets $`i(\Gamma) \cdot j(\iota) \cdot K`. -/
 theorem cosetExtension_eq_zero_of_not_exists (f : ι → W) {x : G}
     (hx : ¬∃ (γ : Γ) (h : ι), ((i γ * j h : G) : G ⧸ K) = x) :
     ξ.cosetExtension i j K f x = 0 :=
   Function.extend_apply' _ _ _ fun ⟨⟨γ, h⟩, hp⟩ ↦ hx ⟨γ, h, hp⟩
 
-/-- Under overlap compatibility, `cosetExtension` evaluates on `(i γ * j h : G ⧸ K)` to
-`ξ γ (f h)`. -/
+/-- Under overlap compatibility, {name}`cosetExtension` evaluates on {lean}`(i γ * j h : G ⧸ K)` to
+{lean}`ξ γ (f h)`. -/
 theorem cosetExtension_eq_of_mk_eq (f : ι → W) (hcompat : ξ.CosetCompatible i j K f)
     {γ : Γ} {h : ι} {x : G} (hx : ((i γ * j h : G) : G ⧸ K) = x) :
     ξ.cosetExtension i j K f x = ξ γ (f h) := by
   rw [cosetExtension, ← hx]
   exact hcompat.factorsThrough.extend_apply 0 (γ, h)
 
-/-- Under overlap compatibility, `cosetExtension` evaluates on `i γ * j h` to `ξ γ (f h)`. -/
+/-- Under overlap compatibility, {name}`cosetExtension` evaluates on {lean}`i γ * j h` to
+{lean}`ξ γ (f h)`. -/
 @[simp]
 theorem cosetExtension_mul_map (f : ι → W) (hcompat : ξ.CosetCompatible i j K f) (γ : Γ) (h : ι) :
     ξ.cosetExtension i j K f (i γ * j h) = ξ γ (f h) :=
   ξ.cosetExtension_eq_of_mk_eq i j K f hcompat rfl
 
-/-- Under overlap compatibility, `cosetExtension` restricts along `j` to `f`. -/
+/-- Under overlap compatibility, {name}`cosetExtension` restricts along {lean}`j` to {lean}`f`. -/
 @[simp]
 theorem cosetExtension_apply_map (f : ι → W) (hcompat : ξ.CosetCompatible i j K f) (h : ι) :
     ξ.cosetExtension i j K f (j h) = f h := by
   simpa using ξ.cosetExtension_mul_map i j K f hcompat 1 h
 
-/-- Under overlap compatibility, `cosetExtension` is left `(Γ, ξ)`-equivariant along `i`. -/
+/-- Under overlap compatibility, {name}`cosetExtension` is left $`(\Gamma, \xi)`-equivariant along
+{lean}`i`. -/
 @[simp]
 theorem cosetExtension_mul_left (f : ι → W) (hcompat : ξ.CosetCompatible i j K f) (γ : Γ) (x : G) :
     ξ.cosetExtension i j K f (i γ * x) = ξ γ (ξ.cosetExtension i j K f x) := by
@@ -160,14 +171,15 @@ theorem cosetExtension_mul_left (f : ι → W) (hcompat : ξ.CosetCompatible i j
     rw [ξ.cosetExtension_eq_zero_of_not_exists i j K f hmul,
       ξ.cosetExtension_eq_zero_of_not_exists i j K f hx, map_zero]
 
-/-- Under overlap compatibility, `cosetExtension` is nonzero whenever `f ≠ 0`. -/
+/-- Under overlap compatibility, {name}`cosetExtension` is nonzero whenever $`f \ne 0`. -/
 theorem cosetExtension_ne_zero (f : ι → W) (hcompat : ξ.CosetCompatible i j K f) (hf : f ≠ 0) :
     ξ.cosetExtension i j K f ≠ 0 := by
   intro h0
   exact hf <| funext fun h ↦ by
     simpa [h0] using (ξ.cosetExtension_apply_map i j K f hcompat h).symm
 
-/-- Uniqueness of the equivariant right-`K`-invariant extension supported on `i(Γ) · j(ι) · K`. -/
+/-- Uniqueness of the equivariant right-{lean}`K`-invariant extension supported on
+$`i(\Gamma) \cdot j(\iota) \cdot K`. -/
 theorem eq_cosetExtension (f : ι → W) {φ : G → W}
     (hmap : ∀ h : ι, φ (j h) = f h) (hright : ∀ (x : G), ∀ k ∈ K, φ (x * k) = φ x)
     (hleft : ∀ (γ : Γ) (x : G), φ (i γ * x) = ξ γ (φ x))
@@ -186,9 +198,10 @@ theorem eq_cosetExtension (f : ι → W) {φ : G → W}
 
 end
 
-/-- Local-translation intertwining for `cosetExtension`: under overlap compatibility and a
-splitting of `K` along `β = j ∘ α`, right translates by `β a` at `x : G` factor through a single
-`R`-linear map `L : (H → W) →ₗ[R] W` applied to the right translates `h ↦ f (h * α a)`. -/
+/-- Local-translation intertwining for {name}`cosetExtension`: under overlap compatibility and a
+splitting of {lean}`K` along $`\beta = j \circ \alpha`, right translates by $`\beta a` at $`x : G`
+factor through a single {lean}`R`-linear map $`L` in {lean}`(H → W) →ₗ[R] W` applied to the right
+translates $`h \mapsto f(h \cdot \alpha(a))`. -/
 theorem exists_linearMap_cosetExtension_mul_right {H A : Type*} [Monoid H] [Group A]
     (j : H →* G) (K : Subgroup G) (f : H → W) (α : A →* H) (β : A →* G)
     (hcompat : ξ.CosetCompatible i j K f) (hαβ : ∀ a : A, j (α a) = β a)

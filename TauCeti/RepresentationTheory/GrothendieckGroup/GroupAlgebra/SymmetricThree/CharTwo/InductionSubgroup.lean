@@ -13,13 +13,15 @@ import TauCeti.RepresentationTheory.Symmetric.Modular.Three.Alternating
 import TauCeti.RingTheory.CompositionSeries.Regular
 import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.PGroup
 
+set_option doc.verso true
+
 /-!
 # The prime-to-two induction subgroup of S₃ over 𝔽₂
 
-The classes induced from cyclic subgroups of odd order form exactly twice the exact
-Grothendieck group of `𝔽₂[S₃]`. Induction from `A₃` alone has this image: its two simple
-modules are the trivial line and the restriction of the standard plane, and their induced
-classes are twice the corresponding simple S₃ classes.
+The classes induced from cyclic subgroups of odd order form exactly twice the exact Grothendieck
+group of $`\mathbb{F}_2[S_3]`. Induction from $`A_3` alone has this image: its two simple modules
+are the trivial line and the restriction of the standard plane, and their induced classes are twice
+the corresponding simple S₃ classes.
 
 The coefficient field matters. Over 𝔽₂ the standard plane stays simple on restriction to
 A₃; over a field containing a primitive cube root of unity it splits into lines.
@@ -29,10 +31,10 @@ two but its class is not induced.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Part III, §14.
-* The simple-class basis `TauCeti.symmetricThreeCharTwoSimpleClassBasis`, the induction
-  calculation `TauCeti.indK0_standardRepresentation_comp_alternatingGroup`, and
-  `TauCeti.jordanHolderMultiplicity_regular_pos`.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Part III, §14.
+* The simple-class basis {name}`TauCeti.symmetricThreeCharTwoSimpleClassBasis`, the induction
+  calculation {name}`TauCeti.indK0_standardRepresentation_comp_alternatingGroup`, and
+  {name}`TauCeti.jordanHolderMultiplicity_regular_pos`.
 -/
 
 public noncomputable section
@@ -197,7 +199,7 @@ theorem indCyclicCoprimeK0_perm_fin_three_zmod_two_eq_range_alternating :
     exact indK0_mem_indCyclicCoprimeK0 k hcyclic (by
       rw [card_alternatingGroup_fin_three]; decide) y
 
-/-- The prime-to-two cyclic induction subgroup of S₃ over 𝔽₂ is precisely `2 · G₀`.
+/-- The prime-to-two cyclic induction subgroup of S₃ over 𝔽₂ is precisely $`2 \cdot G_0`.
 Here multiplication by two is in the integral Grothendieck group, not in the coefficient field. -/
 -- Apply before membership unfolds into the family of inducing subgroups.
 @[simp↓]

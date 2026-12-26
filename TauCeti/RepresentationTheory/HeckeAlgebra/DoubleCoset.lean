@@ -8,51 +8,63 @@ module
 public import TauCeti.NumberTheory.HeckeRing.CosetSystem.Basic
 public import TauCeti.RepresentationTheory.HeckeAlgebra.FunctionAlgebra
 import TauCeti.Data.List.ProdOfFn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Double coset indicators and powers in the Hecke function algebra
 
-Let `G` be a group, `K : Subgroup G`, `A` a commutative semiring, and `g : G` an element whose
-double coset `K g K` is a finite union of left cosets of `K`, i.e. `[K : K ∩ g K g⁻¹]` is finite
-(`(ConjAct.toConjAct g • K).IsFiniteRelIndex K`). This file bundles the indicator function of
-`K g K` as an element `Subgroup.HeckeFunctionAlgebra.indicatorDoubleCoset` of
-`K.HeckeFunctionAlgebra A` (without assuming `[FiniteStabilizerOrbits G (G ⧸ K)]`), and computes
-the exact values and support of powers of `indicatorDoubleCoset` in terms of any coset system
-`b : κ → G` of `K g K / K`.
+Let $`G` be a group, $`K` a subgroup of $`G`, $`A` a commutative semiring, and $`g : G` an element
+whose double coset $`K g K` is a finite union of left cosets of $`K`, i.e.
+$`[K : K \cap g K g^{-1}]` is finite
+($`\operatorname{IsFiniteRelIndex}(\operatorname{toConjAct}(g) \cdot K, K)`). This file bundles the
+indicator function of $`K g K` as an element
+{forward}`Subgroup.HeckeFunctionAlgebra.indicatorDoubleCoset` of the Hecke function algebra
+{name}`Subgroup.HeckeFunctionAlgebra` of $`K` over $`A` (without assuming
+{name (scope := "TauCeti.Algebra.GroupAction.DiagonalOrbits")}`TauCeti.FiniteStabilizerOrbits`
+for $`G` acting on $`G / K`), and computes the exact values and support of powers of
+{forward (full := Subgroup.HeckeFunctionAlgebra.indicatorDoubleCoset)}`indicatorDoubleCoset` in
+terms of any coset system $`b : \kappa \to G` of $`K g K / K`.
 
-In `K.HeckeFunctionAlgebra A`, the `m`-th power of `1_{K g K}` evaluates at `x : G` to the
-natural-number cast of the number of tuples `c : Fin m → κ` with
-`x ∈ (b (c 0) * ⋯ * b (c (m - 1))) K`
-(`Subgroup.HeckeFunctionAlgebra.pow_indicatorDoubleCoset_apply_of_isCosetSystem`). Over a
-characteristic-zero semiring `A`, its support is therefore the union of the left cosets
-`(b (c 0) * ⋯ * b (c (m - 1))) K`
-(`Subgroup.HeckeFunctionAlgebra.support_pow_indicatorDoubleCoset_of_isCosetSystem`), which for
-`m ≠ 0` equals the `m`-fold pointwise product `(K g K) ^ m`
-(`Subgroup.HeckeFunctionAlgebra.support_pow_indicatorDoubleCoset_eq_doubleCoset_pow`).
+In {name}`Subgroup.HeckeFunctionAlgebra` of $`K` over $`A`, the $`m`-th power of $`1_{K g K}`
+evaluates at $`x : G` to the natural-number cast of the number of tuples
+$`c : \operatorname{Fin}(m) \to \kappa` with
+$`x \in (b(c(0)) \cdot \cdots \cdot b(c(m - 1)))(K)`
+({forward}`Subgroup.HeckeFunctionAlgebra.pow_indicatorDoubleCoset_apply_of_isCosetSystem`). Over a
+characteristic-zero semiring $`A`, its support is therefore the union of the left cosets
+$`(b(c(0)) \cdot \cdots \cdot b(c(m - 1)))(K)`
+({forward}`Subgroup.HeckeFunctionAlgebra.support_pow_indicatorDoubleCoset_of_isCosetSystem`), which
+for $`m \ne 0` equals the $`m`-fold pointwise product $`(K g K)^m`
+({forward}`Subgroup.HeckeFunctionAlgebra.support_pow_indicatorDoubleCoset_eq_doubleCoset_pow`).
 
 ## Main definitions
 
-* `Subgroup.HeckeFunctionAlgebra.indicatorDoubleCoset`: the indicator function of a double coset
-  `K g K` as an element of `K.HeckeFunctionAlgebra A`, when `K ∩ g K g⁻¹` has finite index in `K`.
+* {forward}`Subgroup.HeckeFunctionAlgebra.indicatorDoubleCoset`: the indicator function of a double
+  coset $`K g K` as an element of {name}`Subgroup.HeckeFunctionAlgebra` of $`K` over $`A`, when
+  $`K \cap g K g^{-1}` has finite index in $`K`.
 
 ## Main results
 
-* `Subgroup.isHeckeFunction_indicator_doubleCoset`: the indicator of `K g K` is a Hecke function
-  whenever `K ∩ g K g⁻¹` has finite index in `K`.
-* `Subgroup.HeckeFunctionAlgebra.support_indicatorDoubleCoset_subset`,
-  `Subgroup.HeckeFunctionAlgebra.support_indicatorDoubleCoset`: the support of `1_{K g K}` is
-  contained in `K g K`, and equals `K g K` when `A` is nontrivial.
-* `Subgroup.HeckeFunctionAlgebra.pow_indicatorDoubleCoset_apply_of_isCosetSystem`: exact formula
-  for `(1_{K g K}) ^ m` at `x : G` via a coset system of `K g K / K`.
-* `Subgroup.HeckeFunctionAlgebra.support_pow_indicatorDoubleCoset_of_isCosetSystem`,
-  `Subgroup.HeckeFunctionAlgebra.support_pow_indicatorDoubleCoset_eq_doubleCoset_pow`: exact support
-  of `(1_{K g K}) ^ m` over a characteristic-zero commutative semiring.
+* {forward}`Subgroup.isHeckeFunction_indicator_doubleCoset`: the indicator of $`K g K` is a Hecke
+  function whenever $`K \cap g K g^{-1}` has finite index in $`K`.
+* {forward}`Subgroup.HeckeFunctionAlgebra.support_indicatorDoubleCoset_subset`,
+  {forward}`Subgroup.HeckeFunctionAlgebra.support_indicatorDoubleCoset`: the support of $`1_{K g K}`
+  is contained in $`K g K`, and equals $`K g K` when $`A` is nontrivial.
+* {forward}`Subgroup.HeckeFunctionAlgebra.pow_indicatorDoubleCoset_apply_of_isCosetSystem`: exact
+  formula for $`(1_{K g K})^m` at $`x : G` via a coset system of $`K g K / K`.
+* {forward}`Subgroup.HeckeFunctionAlgebra.support_pow_indicatorDoubleCoset_of_isCosetSystem`,
+  {forward}`Subgroup.HeckeFunctionAlgebra.support_pow_indicatorDoubleCoset_eq_doubleCoset_pow`:
+  exact support of $`(1_{K g K})^m` over a characteristic-zero commutative semiring.
 
 ## References
 
 The statements on the support of powers of double coset indicators follow grh-lean
-(<https://github.com/lsernau/grh-lean>, Apache 2.0, Copyright 2026 Anthropic PBC),
-`Lib/Adelic/TraceFormula/LineStabiliser.lean` (`New.lineHecke_pow_mem_spanOn`).
+({url}`https://github.com/lsernau/grh-lean`, Apache 2.0, Copyright 2026 Anthropic PBC),
+[Lib/Adelic/TraceFormula/LineStabiliser.lean](https://github.com/lsernau/grh-lean/blob/main/Lib/Adelic/TraceFormula/LineStabiliser.lean)
+([New.lineHecke\_pow\_mem\_spanOn][grh-lean-827]).
+
+[grh-lean-827]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/TraceFormula/LineStabiliser.lean#L827
 -/
 
 public section
@@ -66,8 +78,9 @@ namespace Subgroup
 
 variable {G A : Type*} [Group G] [CommSemiring A] {K : Subgroup G}
 
-/-- The indicator function of a double coset `K g K` is a Hecke function whenever `K ∩ g K g⁻¹`
-has finite index in `K` (equivalently, `K g K` is a finite union of left cosets of `K`). -/
+/-- The indicator function of a double coset $`K g K` is a Hecke function whenever
+$`K \cap g K g^{-1}` has finite index in {lean}`K` (equivalently, $`K g K` is a finite union of left
+cosets of {lean}`K`). -/
 theorem isHeckeFunction_indicator_doubleCoset (K : Subgroup G) {A : Type*} [CommSemiring A]
     (g : G) [(ConjAct.toConjAct g • K).IsFiniteRelIndex K] :
     K.IsHeckeFunction ((doubleCoset g (K : Set G) K).indicator (1 : G → A)) := by
@@ -78,8 +91,8 @@ theorem isHeckeFunction_indicator_doubleCoset (K : Subgroup G) {A : Type*} [Comm
 
 namespace HeckeFunctionAlgebra
 
-/-- The indicator function of a double coset `K g K` in `K.HeckeFunctionAlgebra A`, assuming
-`K ∩ g K g⁻¹` has finite index in `K`. -/
+/-- The indicator function of a double coset $`K g K` in {lean}`K.HeckeFunctionAlgebra A`, assuming
+$`K \cap g K g^{-1}` has finite index in {lean}`K`. -/
 def indicatorDoubleCoset (K : Subgroup G) (A : Type*) [CommSemiring A] (g : G)
     [(ConjAct.toConjAct g • K).IsFiniteRelIndex K] : K.HeckeFunctionAlgebra A :=
   ⟨(doubleCoset g (K : Set G) K).indicator 1, K.isHeckeFunction_indicator_doubleCoset g⟩
@@ -90,21 +103,22 @@ theorem coe_indicatorDoubleCoset (K : Subgroup G) (A : Type*) [CommSemiring A] (
     ⇑(indicatorDoubleCoset K A g) = (doubleCoset g (K : Set G) K).indicator 1 :=
   (rfl)
 
-/-- The support of `indicatorDoubleCoset K A g` is contained in the double coset `K g K`. -/
+/-- The support of {lean}`indicatorDoubleCoset K A g` is contained in the double coset $`K g K`. -/
 theorem support_indicatorDoubleCoset_subset (K : Subgroup G) (A : Type*) [CommSemiring A] (g : G)
     [(ConjAct.toConjAct g • K).IsFiniteRelIndex K] :
     Function.support (⇑(indicatorDoubleCoset K A g) : G → A) ⊆ doubleCoset g (K : Set G) K :=
   fun _ hx ↦ Set.mem_of_indicator_ne_zero (by rwa [coe_indicatorDoubleCoset] at hx)
 
-/-- Over a nontrivial semiring `A`, the support of `indicatorDoubleCoset K A g` is `K g K`. -/
+/-- Over a nontrivial semiring {lean}`A`, the support of {lean}`indicatorDoubleCoset K A g` is
+$`K g K`. -/
 theorem support_indicatorDoubleCoset (K : Subgroup G) (A : Type*) [CommSemiring A] [Nontrivial A]
     (g : G) [(ConjAct.toConjAct g • K).IsFiniteRelIndex K] :
     Function.support (⇑(indicatorDoubleCoset K A g) : G → A) = doubleCoset g (K : Set G) K := by
   ext x
   simp [coe_indicatorDoubleCoset]
 
-/-- Left multiplication by `indicatorDoubleCoset K A g` sums `f ((b c)⁻¹ * x)` over any coset
-system `b : κ → G` of `K g K / K`. -/
+/-- Left multiplication by {lean}`indicatorDoubleCoset K A g` sums {lean}`fun c => f ((b c)⁻¹ * x)`
+over any coset system $`b : \kappa \to G` of $`K g K / K`. -/
 theorem indicatorDoubleCoset_mul_apply_of_isCosetSystem {g : G}
     [(ConjAct.toConjAct g • K).IsFiniteRelIndex K] {κ : Type*} {b : κ → G}
     (hb : IsCosetSystem K K g b) (f : K.HeckeFunctionAlgebra A) (x : G) :
@@ -129,9 +143,10 @@ theorem indicatorDoubleCoset_mul_apply_of_isCosetSystem {g : G}
     (mul_mem_doubleCoset_iff_right hk).mpr (hb.mem_doubleCoset c)
   simp [coe_indicatorDoubleCoset, hbk, hmem, mul_assoc, f.isHeckeFunction.mul_left _ (K.inv_mem hk)]
 
-/-- **Exact value of powers of a double coset indicator**: for a coset system `b : κ → G` of
-`K g K / K`, `(1_{K g K}) ^ m` at `x : G` is the natural-number cast of the number of tuples
-`c : Fin m → κ` with `x ∈ (b (c 0) * ⋯ * b (c (m - 1))) K`. -/
+/-- *Exact value of powers of a double coset indicator*: for a coset system $`b : \kappa \to G` of
+$`K g K / K`, $`(1_{K g K})^m` at $`x : G` is the natural-number cast of the number of tuples
+$`c : \operatorname{Fin}(m) \to \kappa` with $`x \in (b(c(0)) \cdot \cdots \cdot b(c(m - 1)))(K)`.
+-/
 theorem pow_indicatorDoubleCoset_apply_of_isCosetSystem {g : G}
     [(ConjAct.toConjAct g • K).IsFiniteRelIndex K] {κ : Type*} {b : κ → G}
     (hb : IsCosetSystem K K g b) (m : ℕ) (x : G) :
@@ -167,9 +182,9 @@ theorem pow_indicatorDoubleCoset_apply_of_isCosetSystem {g : G}
     rw [← Nat.card_congr e, Nat.card_eq_fintype_card, Fintype.card_sigma]
     exact Finset.sum_congr rfl fun i _ ↦ Nat.card_eq_fintype_card
 
-/-- **Support of powers via coset representatives**: over a characteristic-zero commutative semiring
-`A`, for any coset system `b : κ → G` of `K g K / K`, the support of `(1_{K g K}) ^ m` is the union
-of the left cosets `(b (c 0) * ⋯ * b (c (m - 1))) K`. -/
+/-- *Support of powers via coset representatives*: over a characteristic-zero commutative semiring
+{lean}`A`, for any coset system $`b : \kappa \to G` of $`K g K / K`, the support of $`(1_{K g K})^m`
+is the union of the left cosets $`(b(c(0)) \cdot \cdots \cdot b(c(m - 1)))(K)`. -/
 theorem support_pow_indicatorDoubleCoset_of_isCosetSystem [CharZero A] {g : G}
     [(ConjAct.toConjAct g • K).IsFiniteRelIndex K] {κ : Type*} {b : κ → G}
     (hb : IsCosetSystem K K g b) (m : ℕ) :
@@ -181,9 +196,9 @@ theorem support_pow_indicatorDoubleCoset_of_isCosetSystem [CharZero A] {g : G}
     Nat.cast_ne_zero, Nat.card_ne_zero, Set.mem_iUnion]
   exact ⟨fun ⟨⟨c, hc⟩, _⟩ ↦ ⟨c, hc⟩, fun ⟨c, hc⟩ ↦ ⟨⟨⟨c, hc⟩⟩, inferInstance⟩⟩
 
-/-- **Support of positive powers as a set power**: over a characteristic-zero commutative semiring
-`A`, for `m ≠ 0`, the support of `(1_{K g K}) ^ m` is the `m`-fold pointwise product
-`(K g K) ^ m`. -/
+/-- *Support of positive powers as a set power*: over a characteristic-zero commutative semiring
+{lean}`A`, for $`m \ne 0`, the support of $`(1_{K g K})^m` is the {lean}`m`-fold pointwise product
+$`(K g K)^m`. -/
 theorem support_pow_indicatorDoubleCoset_eq_doubleCoset_pow [CharZero A] {g : G}
     [(ConjAct.toConjAct g • K).IsFiniteRelIndex K] {m : ℕ} (hm : m ≠ 0) :
     Function.support (⇑(indicatorDoubleCoset K A g ^ m) : G → A) =

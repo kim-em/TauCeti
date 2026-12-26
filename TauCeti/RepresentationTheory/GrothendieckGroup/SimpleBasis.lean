@@ -10,51 +10,56 @@ public import Mathlib.RingTheory.HopkinsLevitzki
 public import TauCeti.Algebra.Category.ModuleCat.CartanMap.Basic
 public import TauCeti.Algebra.Category.FGModuleCat.CompositionFactors
 public import TauCeti.RingTheory.CompositionSeries.Additivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple classes in the Grothendieck group of finite-length modules
 
-Let `R` be an Artinian ring. Every finitely generated left `R`-module has finite length, and its
+Let $`R` be an Artinian ring. Every finitely generated left $`R`-module has finite length, and its
 Jordan--Hölder multiplicities are additive in short exact sequences. Consequently, multiplicity
 of a fixed simple module descends to an integer-valued coordinate on the exact Grothendieck group
-`G₀(mod R)`.
+$`G_0(\operatorname{mod}(R))`.
 
-These coordinates show that the classes of any pairwise nonisomorphic family of simple modules
-are linearly independent. If the family contains a representative of every simple finitely
-generated module, finite-length induction also shows that the classes span, giving a canonical
-`\mathbb Z`-basis of `G₀(mod R)` indexed by that family. The basis is the simple-module side of
-the projective/simple coordinates used to express the Cartan map as a matrix.
+These coordinates show that the classes of any pairwise nonisomorphic family of simple modules are
+linearly independent. If the family contains a representative of every simple finitely generated
+module, finite-length induction also shows that the classes span, giving a canonical
+$`\mathbb{Z}`-basis of $`G_0(\operatorname{mod}(R))` indexed by that family. The basis is the
+simple-module side of the projective/simple coordinates used to express the Cartan map as a matrix.
 
 ## Main definitions
 
-* `TauCeti.jordanHolderCoordinate`: the homomorphism from `G₀(mod R)` which reads the
-  Jordan--Hölder multiplicity of a fixed simple module.
-* `TauCeti.simpleClassBasis`: the basis of `G₀(mod R)` given by an exhaustive family of
-  pairwise nonisomorphic simple modules.
+* {forward}`TauCeti.jordanHolderCoordinate`: the homomorphism from $`G_0(\operatorname{mod}(R))`
+  which reads the Jordan--Hölder multiplicity of a fixed simple module.
+* {forward}`TauCeti.simpleClassBasis`: the basis of $`G_0(\operatorname{mod}(R))` given by an
+  exhaustive family of pairwise nonisomorphic simple modules.
 
 ## Main results
 
-* `TauCeti.jordanHolderCoordinate_of`: the coordinate of an object class is its
+* {forward}`TauCeti.jordanHolderCoordinate_of`: the coordinate of an object class is its
   Jordan--Hölder multiplicity.
-* `TauCeti.jordanHolderCoordinate_eq_zero_of_not_isSimpleModule`: the coordinate of a module
-  that is not simple vanishes.
-* `TauCeti.linearIndependent_exactK0OfFamily`: pairwise nonisomorphic simple classes are
+* {forward}`TauCeti.jordanHolderCoordinate_eq_zero_of_not_isSimpleModule`: the coordinate of a
+  module that is not simple vanishes.
+* {forward}`TauCeti.linearIndependent_exactK0OfFamily`: pairwise nonisomorphic simple classes are
   linearly independent.
-* `TauCeti.span_range_exactK0OfFamily_eq_top`: an exhaustive family of simple classes spans.
-* `TauCeti.addSubgroup_eq_top_of_forall_isSimpleModule_mem`: an additive subgroup
-  of `G₀(mod R)` containing every simple class is the whole group.
-* `TauCeti.free_exactK0_of_isExhaustiveSimpleFamily`,
-  `TauCeti.finite_exactK0_of_isExhaustiveSimpleFamily` and
-  `TauCeti.finrank_exactK0_eq_card_of_isExhaustiveSimpleFamily`: `G₀(mod R)` is a free
-  `ℤ`-module, finite of rank the number of simple classes.
-* `TauCeti.IsSimpleModule.nonempty_linearEquiv_quot_maximalIdeal`: a simple module over a
+* {forward}`TauCeti.span_range_exactK0OfFamily_eq_top`: an exhaustive family of simple classes
+  spans.
+* {forward}`TauCeti.addSubgroup_eq_top_of_forall_isSimpleModule_mem`: an additive subgroup
+  of $`G_0(\operatorname{mod}(R))` containing every simple class is the whole group.
+* {forward}`TauCeti.free_exactK0_of_isExhaustiveSimpleFamily`,
+  {forward}`TauCeti.finite_exactK0_of_isExhaustiveSimpleFamily` and
+  {forward}`TauCeti.finrank_exactK0_eq_card_of_isExhaustiveSimpleFamily`:
+  $`G_0(\operatorname{mod}(R))` is a free $`\mathbb{Z}`-module, finite of rank the number of simple
+  classes.
+* {forward}`TauCeti.IsSimpleModule.nonempty_linearEquiv_quot_maximalIdeal`: a simple module over a
   commutative local ring is isomorphic to its residue field.
-* `TauCeti.isExhaustiveSimpleFamily_of_isLocalRing`: over a commutative local ring a single simple
-  module is an exhaustive family.
+* {forward}`TauCeti.isExhaustiveSimpleFamily_of_isLocalRing`: over a commutative local ring a single
+  simple module is an exhaustive family.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II, Section 6.
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II, Section 6.
 * Ibrahim Assem, Daniel Simson, and Andrzej Skowroński, *Elements of the Representation Theory
   of Associative Algebras I*, Chapter III, Section 3.
 -/
@@ -83,9 +88,10 @@ private noncomputable def jordanHolderInvariant :
       ((shortExact_map_isFG_ι_iff R).mp
         ((finiteModulesExactStructure_conflation_iff R T).mp hT)) S
 
-/-- The **Jordan--Hölder coordinate** of a fixed module `S` on `G₀(mod R)`. On the class of
-`M` it is the multiplicity `[M : S]`. It is useful as a simple coordinate when `S` is simple, but
-the construction is valid for arbitrary `S` (and is then identically zero if `S` is not simple). -/
+/-- The *Jordan--Hölder coordinate* of a fixed module {lean}`S` on $`G_0(\operatorname{mod}(R))`. On
+the class of $`M` it is the multiplicity $`[M : S]`. It is useful as a simple coordinate when
+{lean}`S` is simple, but the construction is valid for arbitrary {lean}`S` (and is then identically
+zero if {lean}`S` is not simple). -/
 noncomputable def jordanHolderCoordinate :
     ExactK0 (finiteModulesExactStructure R) →+ ℤ :=
   ExactK0.lift (jordanHolderInvariant R S)
@@ -144,10 +150,10 @@ end CoordinateClasses
 
 section SimpleClasses
 
-/-- **An additive subgroup of `G₀(mod R)` containing every simple class is the whole
-group.** Every finitely generated module over an Artinian ring has finite length, so
-induction on a simple-quotient filtration shows that the subgroup contains every module
-class, and every class in `G₀(mod R)` is an integral combination of module classes. -/
+/-- *An additive subgroup of $`G_0(\operatorname{mod}(R))` containing every simple class is the
+whole group.* Every finitely generated module over an Artinian ring has finite length, so induction
+on a simple-quotient filtration shows that the subgroup contains every module class, and every class
+in $`G_0(\operatorname{mod}(R))` is an integral combination of module classes. -/
 theorem addSubgroup_eq_top_of_forall_isSimpleModule_mem
     {H : AddSubgroup (ExactK0 (finiteModulesExactStructure R))}
     (hH : ∀ (M : Type u) [AddCommGroup M] [Module R M] [Module.Finite R M]
@@ -200,14 +206,15 @@ section SimpleFamily
 variable {I : Type v} (S : I → FGModuleCat.{u} R)
 variable [hS : ∀ i, IsSimpleModule R (S i)]
 
-/-- The classes in `G₀(mod R)` of an indexed family of finitely generated modules. -/
+/-- The classes in $`G_0(\operatorname{mod}(R))` of an indexed family of finitely generated modules.
+-/
 noncomputable def exactK0OfFamily (i : I) : ExactK0 (finiteModulesExactStructure R) :=
   ExactK0.of (S i)
 
 omit [IsArtinianRing R] hS in
-/-- The characteristic equation of `exactK0OfFamily`: the member at `i` is the class `[S i]` in
-the exact Grothendieck group. Intended for explicit rewriting; the specialized Jordan--Hölder
-coordinate lemmas below are the `simp` normal forms. -/
+/-- The characteristic equation of {name}`exactK0OfFamily`: the member at {lean}`i` is the class
+{lean}`[S i]` in the exact Grothendieck group. Intended for explicit rewriting; the specialized
+Jordan--Hölder coordinate lemmas below are the {tactic}`simp` normal forms. -/
 theorem exactK0OfFamily_apply (i : I) :
     exactK0OfFamily S i = ExactK0.of (S i) :=
   (Eq.refl _)
@@ -239,7 +246,8 @@ theorem jordanHolderCoordinate_exactK0OfFamily
   · simp only [hji, ↓reduceIte]
     exact jordanHolderCoordinate_exactK0OfFamily_eq_zero S (hnoniso hji)
 
-/-- **Pairwise nonisomorphic simple classes are linearly independent in `G₀(mod R)`.** -/
+/-- *Pairwise nonisomorphic simple classes are linearly independent in
+$`G_0(\operatorname{mod}(R))`.* -/
 theorem linearIndependent_exactK0OfFamily
     (hnoniso : Pairwise fun i j ↦ IsEmpty ((S i : Type u) ≃ₗ[R] S j)) :
     LinearIndependent ℤ (exactK0OfFamily S) := by
@@ -258,9 +266,9 @@ def IsExhaustiveSimpleFamily : Prop :=
     ∃ i, Nonempty ((M : Type u) ≃ₗ[R] S i)
 
 omit [IsArtinianRing R] hS in
-/-- Characterization of `IsExhaustiveSimpleFamily`: the family is exhaustive exactly when every
-simple finitely generated module is isomorphic to one of its members. Importing modules build and
-use the predicate through this lemma, since the body of the definition above is not exposed to
+/-- Characterization of {name}`IsExhaustiveSimpleFamily`: the family is exhaustive exactly when
+every simple finitely generated module is isomorphic to one of its members. Importing modules build
+and use the predicate through this lemma, since the body of the definition above is not exposed to
 them. -/
 theorem isExhaustiveSimpleFamily_iff : IsExhaustiveSimpleFamily S ↔
     ∀ (M : FGModuleCat.{u} R), IsSimpleModule R M →
@@ -268,9 +276,9 @@ theorem isExhaustiveSimpleFamily_iff : IsExhaustiveSimpleFamily S ↔
   (Iff.rfl)
 
 omit hS in
-/-- **An exhaustive family of simple classes spans `G₀(mod R)`.** Every finitely generated
-module over an Artinian ring has finite length, and induction on a simple-quotient filtration
-expresses its class as a sum of simple classes. -/
+/-- *An exhaustive family of simple classes spans $`G_0(\operatorname{mod}(R))`.* Every finitely
+generated module over an Artinian ring has finite length, and induction on a simple-quotient
+filtration expresses its class as a sum of simple classes. -/
 theorem span_range_exactK0OfFamily_eq_top
     (hexhaustive : IsExhaustiveSimpleFamily S) :
     Submodule.span ℤ (Set.range (exactK0OfFamily S)) = ⊤ := by
@@ -283,22 +291,22 @@ theorem span_range_exactK0OfFamily_eq_top
       exact Submodule.subset_span (Set.mem_range_self i))
   exact Submodule.toAddSubgroup_eq_top.mp htop
 
-/-- **The simple-class basis of `G₀(mod R)`.** Its basis vector at `i` is the class `[S i]`.
-The hypotheses say precisely that the chosen modules are simple, pairwise nonisomorphic, and
-exhaust all simple finitely generated modules. -/
+/-- *The simple-class basis of $`G_0(\operatorname{mod}(R))`.* Its basis vector at $`i` is the class
+$`[S(i)]`. The hypotheses say precisely that the chosen modules are simple, pairwise nonisomorphic,
+and exhaust all simple finitely generated modules. -/
 noncomputable def simpleClassBasis (hexhaustive : IsExhaustiveSimpleFamily S) :
     Module.Basis I ℤ (ExactK0 (finiteModulesExactStructure R)) :=
   Module.Basis.mk (linearIndependent_exactK0OfFamily S hnoniso)
     (span_range_exactK0OfFamily_eq_top S hexhaustive).ge
 
-/-- The basis vector indexed by `i` is the Grothendieck class `[S i]`. -/
+/-- The basis vector indexed by {lean}`i` is the Grothendieck class {lean}`[S i]`. -/
 @[simp]
 theorem simpleClassBasis_apply (hexhaustive : IsExhaustiveSimpleFamily S) (i : I) :
     simpleClassBasis S hnoniso hexhaustive i = ExactK0.of (S i) :=
   Module.Basis.mk_apply _ _ i
 
-/-- The `i`th coefficient in the simple-class basis is the Jordan--Hölder multiplicity
-coordinate attached to `S i`. -/
+/-- The {lean}`i`th coefficient in the simple-class basis is the Jordan--Hölder multiplicity
+coordinate attached to {lean}`S i`. -/
 @[simp]
 theorem simpleClassBasis_repr_apply (hexhaustive : IsExhaustiveSimpleFamily S)
     (x : ExactK0 (finiteModulesExactStructure R)) (i : I) :
@@ -311,22 +319,23 @@ theorem simpleClassBasis_repr_apply (hexhaustive : IsExhaustiveSimpleFamily S)
   exact (jordanHolderCoordinate_exactK0OfFamily S hnoniso k j).trans (if_congr eq_comm rfl rfl)
 
 include hnoniso in
-/-- **`G₀(mod R)` is a free `ℤ`-module**, on the classes of an exhaustive family of pairwise
-nonisomorphic simple modules. -/
+/-- *$`G_0(\operatorname{mod}(R))` is a free $`\mathbb{Z}`-module*, on the classes of an exhaustive
+family of pairwise nonisomorphic simple modules. -/
 theorem free_exactK0_of_isExhaustiveSimpleFamily (hexhaustive : IsExhaustiveSimpleFamily S) :
     Module.Free ℤ (ExactK0 (finiteModulesExactStructure R)) :=
   Module.Free.of_basis (simpleClassBasis S hnoniso hexhaustive)
 
 include hnoniso in
-/-- **`G₀(mod R)` is a finitely generated `ℤ`-module** when there are finitely many simple
-classes. -/
+/-- *$`G_0(\operatorname{mod}(R))` is a finitely generated $`\mathbb{Z}`-module* when there are
+finitely many simple classes. -/
 theorem finite_exactK0_of_isExhaustiveSimpleFamily [Finite I]
     (hexhaustive : IsExhaustiveSimpleFamily S) :
     Module.Finite ℤ (ExactK0 (finiteModulesExactStructure R)) :=
   Module.Finite.of_basis (simpleClassBasis S hnoniso hexhaustive)
 
 include hnoniso in
-/-- **The rank of `G₀(mod R)` is the number of isomorphism classes of simple modules.** -/
+/-- *The rank of $`G_0(\operatorname{mod}(R))` is the number of isomorphism classes of simple
+modules.* -/
 theorem finrank_exactK0_eq_card_of_isExhaustiveSimpleFamily [Fintype I]
     (hexhaustive : IsExhaustiveSimpleFamily S) :
     Module.finrank ℤ (ExactK0 (finiteModulesExactStructure R)) = Fintype.card I :=
@@ -340,14 +349,14 @@ section IsLocalRing
 
 variable {A : Type u} [CommRing A] [IsLocalRing A]
 
-/-- **Every simple module over a commutative local ring is isomorphic to its residue field.** -/
+/-- *Every simple module over a commutative local ring is isomorphic to its residue field.* -/
 theorem IsSimpleModule.nonempty_linearEquiv_quot_maximalIdeal
     (M : Type u) [AddCommGroup M] [Module A M] [IsSimpleModule A M] :
     Nonempty (M ≃ₗ[A] A ⧸ IsLocalRing.maximalIdeal A) := by
   obtain ⟨I, hI, e⟩ := isSimpleModule_iff_quot_maximal.mp ‹IsSimpleModule A M›
   rwa [← IsLocalRing.eq_maximalIdeal hI]
 
-/-- **Over a commutative local ring any one simple module is an exhaustive family**: every simple
+/-- *Over a commutative local ring any one simple module is an exhaustive family*: every simple
 module is isomorphic to the quotient by the maximal ideal. -/
 theorem isExhaustiveSimpleFamily_of_isLocalRing (T : FGModuleCat.{u} A) [IsSimpleModule A T] :
     IsExhaustiveSimpleFamily fun _ : Unit ↦ T := by

@@ -9,18 +9,20 @@ public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Linear
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.SymmetricThree.CharThree
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.SymmetricThree.CharThree.Restriction
 
+set_option doc.verso true
+
 /-!
 # Inducing the sign line from a point stabilizer of S₃ in characteristic three
 
-The two simple classes of a point stabilizer induce to `2[k] + [sgn]` and
-`[k] + 2[sgn]`, respectively. The latter calculation uses the projection formula:
+The two simple classes of a point stabilizer induce to $`2[k] + [\operatorname{sgn}]` and
+$`[k] + 2[\operatorname{sgn}]`, respectively. The latter calculation uses the projection formula:
 the sign line of the stabilizer is the restriction of the sign line of S₃, and its
 square is the trivial line. These two vectors have determinant three in the
 trivial–sign basis, the input for the index-three induced-subgroup calculation.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Part III, §14.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Part III, §14.
 -/
 
 public section

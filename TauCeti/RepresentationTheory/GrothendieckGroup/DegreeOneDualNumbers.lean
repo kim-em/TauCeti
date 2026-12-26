@@ -11,60 +11,72 @@ public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Idempotent.Matr
 public import TauCeti.Algebra.Category.GradedModuleCat.DualNumberResolution
 public import TauCeti.Algebra.Polynomial.Laurent.Coeff
 public import TauCeti.RingTheory.TrivSqZeroExt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The dual numbers with `ε` in degree one
+# The dual numbers with $`\varepsilon` in degree one
 
-Grade the dual numbers `A = k[ε]` with `ε` in degree one, the grading
-`TauCeti.trivSqZeroExtGrading k k k` of the trivial square-zero extension `k ⊕ k`. The residue
-module `S = A/(ε)` (`TauCeti.degreeOneDualNumberResidue`) is concentrated in degree zero, and
-multiplication by `ε` gives the periodic graded projective resolution
-(`TauCeti.degreeOneDualNumberResolution`)
+Grade the dual numbers $`A = k[\varepsilon]` with $`\varepsilon` in degree one, the grading
+{name}`TauCeti.trivSqZeroExtGrading` applied to $`k`, $`k`, $`k` of the trivial square-zero
+extension $`k \oplus k`. The residue module $`S = A/(\varepsilon)`
+({name}`TauCeti.degreeOneDualNumberResidue`) is concentrated in degree zero, and multiplication by
+$`\varepsilon` gives the periodic graded projective resolution
+({name}`TauCeti.degreeOneDualNumberResolution`)
 
-```text
+```
 ⋯ ⟶ A{2} --ε--> A{1} --ε--> A ⟶ S ⟶ 0
 ```
 
-whose `n`th term `A{n}` is generated in internal degree `n`. So the resolution is linear
-(`TauCeti.isLinear_degreeOneDualNumberResolution`), and in particular minimal. In the basis
-`[A]` of `K₀^gr(proj A)` its Betti Poincaré series is `∑ₙ qⁿ tⁿ`: it is supported on the
-diagonal and has infinitely many terms, and each coefficient is the class of a single term, so no
-finite resolution is needed to define it. A definition read off a finite resolution would have no
-value here: already the ungraded residue field has no finite projective resolution
-(`TauCeti.not_admitsFiniteResolution_dualNumberResidue`).
+whose $`n`th term $`A\{n\}` is generated in internal degree $`n`. So the resolution is linear
+({name}`TauCeti.isLinear_degreeOneDualNumberResolution`), and in particular minimal. In the basis
+$`[A]` of $`K_0^{\mathrm{gr}}(\operatorname{proj} A)` its Betti Poincaré series is
+$`\sum_n q^n t^n`: it is supported on the diagonal and has infinitely many terms, and each
+coefficient is the class of a single term, so no finite resolution is needed to define it. A
+definition read off a finite resolution would have no value here: already the ungraded residue field
+has no finite projective resolution
+({name (scope := "TauCeti.RepresentationTheory.GrothendieckGroup.DualNumbers")}`TauCeti.not_admitsFiniteResolution_dualNumberResidue`).
 
-In the bases `[A]` and `[S]` the graded Cartan matrix is the one-by-one matrix `1 + q`, because the
-regular module has the graded composition factors `S` and `S{1}`; at `q = 1` it is the ungraded
-Cartan matrix `2` of `TauCeti.cartanMatrix_dualNumber`. The alternating Euler identity
-`C(q) · B(q, -1) = 1` of the graded Cartan map holds coefficientwise in `q`:
-`(1 + q) · ∑ₙ (-q)ⁿ = 1` in `ℤ⟦q⟧`. Here `B(q, -1)` is a power series and not a polynomial, and at
-`q = 1` the matrix `2` has no inverse over `ℤ` while `∑ₙ (-1)ⁿ` does not converge.
+In the bases $`[A]` and $`[S]` the graded Cartan matrix is the one-by-one matrix $`1 + q`, because
+the regular module has the graded composition factors $`S` and $`S\{1\}`; at $`q = 1` it is the
+ungraded Cartan matrix $`2` of
+{name (scope := "TauCeti.RepresentationTheory.GrothendieckGroup.DualNumbers")}`TauCeti.cartanMatrix_dualNumber`.
+The alternating Euler identity $`C(q) \cdot B(q, -1) = 1` of the graded Cartan map holds
+coefficientwise in $`q`: $`(1 + q) \cdot \sum_n (-q)^n = 1` in $`\mathbb{Z}[[q]]`. Here $`B(q, -1)`
+is a power series and not a polynomial, and at $`q = 1` the matrix $`2` has no inverse over
+$`\mathbb{Z}` while $`\sum_n (-1)^n` does not converge.
 
-These are the dual-number checks of the Betti Poincaré series and of the Betti form of the
-graded Cartan identity. With `ε` in degree two instead (`TauCeti.dualNumberIntegerGrade`), the
-same periodic resolution has terms `A{2n}` (`TauCeti.dualNumberGradedResolution_termObj`),
-generated in degree `2n` rather than `n`. Both are cases of
-`TauCeti.dualNumberPeriodicResolution`.
+These are the dual-number checks of the Betti Poincaré series and of the Betti form of the graded
+Cartan identity. With $`\varepsilon` in degree two instead
+({name (scope := "TauCeti.Algebra.DualNumber.Grading")}`TauCeti.dualNumberIntegerGrade`), the same
+periodic resolution has terms $`A\{2n\}`
+({name (scope := "TauCeti.Algebra.Homology.Ext.GradedDualNumbers")}`TauCeti.dualNumberGradedResolution_termObj`),
+generated in degree $`2n` rather than $`n`. Both are cases of
+{name}`TauCeti.dualNumberPeriodicResolution`.
 
 ## Main definitions
 
-* `TauCeti.degreeOneDualNumberProjectiveBasis` and `TauCeti.degreeOneDualNumberResidueBasis`: the
-  bases `[A]` of `K₀^gr(proj A)` and `[S]` of `G₀^gr(mod A)` over `ℤ[q,q⁻¹]`.
+* {forward}`TauCeti.degreeOneDualNumberProjectiveBasis` and
+  {forward}`TauCeti.degreeOneDualNumberResidueBasis`: the bases $`[A]` of
+  $`K_0^{\mathrm{gr}}(\operatorname{proj} A)` and $`[S]` of
+  $`G_0^{\mathrm{gr}}(\operatorname{mod} A)` over $`\mathbb{Z}[q,q^{-1}]`.
 
 ## Main results
 
-* `TauCeti.bettiPoincarePowerSeries_degreeOneDualNumberResolution`: its Betti Poincaré series is
-  `∑ₙ qⁿ tⁿ`.
-* `TauCeti.gradedCartanMatrix_degreeOneDualNumber`: the graded Cartan matrix is `1 + q`.
-* `gradedCartanMatrix_trunc_mul_diagonalBettiPoincarePowerSeries_eq_one_degreeOneDualNumber`, in
-  the namespace `TauCeti`: the identity `C(q) · B(q, -1) = 1` in `ℤ⟦q⟧`, with `B(q, -1) = ∑ₙ (-q)ⁿ`.
+* {forward}`TauCeti.bettiPoincarePowerSeries_degreeOneDualNumberResolution`: its Betti Poincaré
+  series is $`\sum_n q^n t^n`.
+* {forward}`TauCeti.gradedCartanMatrix_degreeOneDualNumber`: the graded Cartan matrix is $`1 + q`.
+* {forward (full := TauCeti.gradedCartanMatrix_trunc_mul_diagonalBettiPoincarePowerSeries_eq_one_degreeOneDualNumber)}`gradedCartanMatrix_trunc_mul_diagonalBettiPoincarePowerSeries_eq_one_degreeOneDualNumber`,
+  in the namespace TauCeti: the identity $`C(q) \cdot B(q, -1) = 1` in $`\mathbb{Z}[[q]]`, with
+  $`B(q, -1) = \sum_n (-q)^n`.
 
 ## References
 
 * A. Beilinson, V. Ginzburg and W. Soergel, "Koszul duality patterns in representation theory",
-  *Journal of the AMS* 9 (1996), Sections 1.2 and 2.11, for linear resolutions and the
+  _Journal of the AMS_ 9 (1996), Sections 1.2 and 2.11, for linear resolutions and the
   identity between the Cartan matrix and the Poincaré series of the simple modules.
-* Charles A. Weibel, *An Introduction to Homological Algebra*, Cambridge Studies in Advanced
+* Charles A. Weibel, _An Introduction to Homological Algebra_, Cambridge Studies in Advanced
   Mathematics 38, Cambridge University Press (1994), Section 2.5, for the periodic resolution of
   the residue field of the dual numbers.
 -/
@@ -83,14 +95,14 @@ section Field
 
 variable (k : Type u) [Field k]
 
-/-- The degree-zero piece is spanned by the idempotent `1`. -/
+/-- The degree-zero piece is spanned by the idempotent $`1`. -/
 private theorem trivSqZeroExtGrading_zero_le_span :
     trivSqZeroExtGrading k k k 0 ≤
       Submodule.span k (Set.range fun _ : Unit => (1 : DualNumber k)) := by
   rw [Set.range_const, trivSqZeroExtGrading_zero_eq_span_one]
 
-/-- The basis `[A]` of `K₀^gr(proj A)` over `ℤ[q,q⁻¹]`, for the dual numbers `A = k[ε]` with `ε`
-in degree one. -/
+/-- The basis $`[A]` of $`K_0^{\mathrm{gr}}(\operatorname{proj} A)` over $`\mathbb{Z}[q,q^{-1}]`,
+for the dual numbers $`A = k[\varepsilon]` with $`\varepsilon` in degree one. -/
 def degreeOneDualNumberProjectiveBasis :
     Module.Basis Unit (LaurentPolynomial ℤ)
       (LaurentK0.{u} (gradedFiniteProjectiveModulesExactStructure (trivSqZeroExtGrading k k k))) :=
@@ -99,8 +111,9 @@ def degreeOneDualNumberProjectiveBasis :
     (fun _ => trivSqZeroExtGrading_eq_bot_of_neg)
     (trivSqZeroExtGrading_zero_le_span k) (fun _ => one_ne_zero)
 
-/-- The basis `[S]` of `G₀^gr(mod A)` over `ℤ[q,q⁻¹]` given by the graded residue field, for the
-dual numbers `A = k[ε]` with `ε` in degree one. -/
+/-- The basis $`[S]` of $`G_0^{\mathrm{gr}}(\operatorname{mod} A)` over $`\mathbb{Z}[q,q^{-1}]`
+given by the graded residue field, for the dual numbers $`A = k[\varepsilon]` with $`\varepsilon` in
+degree one. -/
 def degreeOneDualNumberResidueBasis :
     Module.Basis Unit (LaurentPolynomial ℤ)
       (LaurentK0.{u} (gradedFiniteModulesExactStructure (trivSqZeroExtGrading k k k))) :=
@@ -108,8 +121,8 @@ def degreeOneDualNumberResidueBasis :
     (CompleteOrthogonalIdempotents.unique_iff.2 rfl) (fun _ => SetLike.one_mem_graded _)
     (trivSqZeroExtGrading_zero_le_span k) (fun _ => one_ne_zero)
 
-/-- The vector of `TauCeti.degreeOneDualNumberProjectiveBasis` is the class `[A]` of the regular
-module, as the graded ideal generated by `1`. -/
+/-- The vector of {name}`TauCeti.degreeOneDualNumberProjectiveBasis` is the class $`[A]` of the
+regular module, as the graded ideal generated by $`1`. -/
 @[simp]
 theorem degreeOneDualNumberProjectiveBasis_apply (i : Unit) :
     degreeOneDualNumberProjectiveBasis k i =
@@ -119,7 +132,7 @@ theorem degreeOneDualNumberProjectiveBasis_apply (i : Unit) :
   rw [degreeOneDualNumberProjectiveBasis, gradedIdempotentProjectiveBasis_apply,
     gradedIdempotentProjective_eq]
 
-/-- The vector of `TauCeti.degreeOneDualNumberResidueBasis` is the class `[S]` of the graded
+/-- The vector of {name}`TauCeti.degreeOneDualNumberResidueBasis` is the class $`[S]` of the graded
 residue field. -/
 @[simp]
 theorem degreeOneDualNumberResidueBasis_apply (i : Unit) :
@@ -130,9 +143,9 @@ theorem degreeOneDualNumberResidueBasis_apply (i : Unit) :
 
 /-! ### The Betti Poincaré series -/
 
-/-- **The Betti Poincaré series of the residue field is `∑ₙ qⁿ tⁿ`**, for the dual numbers with
-`ε` in degree one, in the basis `[A]`. Its support is the diagonal, and it has infinitely many
-terms. -/
+/-- *The Betti Poincaré series of the residue field is $`\sum_n q^n t^n`*, for the dual numbers with
+$`\varepsilon` in degree one, in the basis $`[A]`. Its support is the diagonal, and it has
+infinitely many terms. -/
 theorem bettiPoincarePowerSeries_degreeOneDualNumberResolution (i : Unit) :
     (degreeOneDualNumberResolution k).bettiPoincarePowerSeries
         (degreeOneDualNumberProjectiveBasis k) i =
@@ -149,8 +162,8 @@ theorem bettiPoincarePowerSeries_degreeOneDualNumberResolution (i : Unit) :
 
 /-! ### The graded Cartan matrix -/
 
-/-- The degree-`p` piece of the dual numbers is one-dimensional in degrees `0` and `1`, and zero
-otherwise. -/
+/-- The degree-{lean}`p` piece of the dual numbers is one-dimensional in degrees $`0` and $`1`, and
+zero otherwise. -/
 private theorem finrank_trivSqZeroExtGrading_dualNumber (p : ℤ) :
     (Module.finrank k (trivSqZeroExtGrading k k k p) : ℤ) =
       (1 + T 1 : LaurentPolynomial ℤ).coeff p := by
@@ -162,9 +175,11 @@ private theorem finrank_trivSqZeroExtGrading_dualNumber (p : ℤ) :
   rw [trivSqZeroExtGrading_eq_bot h0 h1, finrank_bot]
   simp [h0, h1]
 
-/-- **The graded Cartan matrix of the dual numbers with `ε` in degree one is `1 + q`**, in the
-bases `[A]` and `[S]`: the regular module has the graded composition factors `S` and `S{1}`. At
-`q = 1` this is the ungraded Cartan matrix `2` of `TauCeti.cartanMatrix_dualNumber`. -/
+/-- *The graded Cartan matrix of the dual numbers with $`\varepsilon` in degree one is $`1 + q`*, in
+the bases $`[A]` and $`[S]`: the regular module has the graded composition factors $`S` and
+$`S\{1\}`. At $`q = 1` this is the ungraded Cartan matrix $`2` of
+{name (scope := "TauCeti.RepresentationTheory.GrothendieckGroup.DualNumbers")}`TauCeti.cartanMatrix_dualNumber`.
+-/
 @[simp]
 theorem gradedCartanMatrix_degreeOneDualNumber :
     gradedCartanMatrix (trivSqZeroExtGrading k k k) (degreeOneDualNumberProjectiveBasis k)
@@ -179,14 +194,15 @@ theorem gradedCartanMatrix_degreeOneDualNumber :
 
 /-! ### The Cartan–Betti identity -/
 
-/-- **The Betti form of the graded Cartan identity for the dual numbers.** With `ε` in degree
-one, the graded Cartan matrix `1 + q`, truncated into `ℤ⟦q⟧`, times the Betti Poincaré series
-of the residue field evaluated at `t = -1`, the series `∑ₙ (-q)ⁿ` read off its diagonal, is `1`.
-This is `TauCeti.gradedCartanMatrix_trunc_mul_diagonalBettiPoincarePowerSeries_eq_one` for the
-linear periodic resolution (`TauCeti.isLinear_degreeOneDualNumberResolution`); by
-`TauCeti.gradedCartanMatrix_degreeOneDualNumber` and
-`TauCeti.bettiPoincarePowerSeries_degreeOneDualNumberResolution` it reads
-`(1 + q) · ∑ₙ (-q)ⁿ = 1` in `ℤ⟦q⟧`. -/
+/-- *The Betti form of the graded Cartan identity for the dual numbers.* With $`\varepsilon` in
+degree one, the graded Cartan matrix $`1 + q`, truncated into $`\mathbb{Z}[[q]]`, times the Betti
+Poincaré series of the residue field evaluated at $`t = -1`, the series $`\sum_n (-q)^n` read off
+its diagonal, is $`1`. This is
+{name}`TauCeti.gradedCartanMatrix_trunc_mul_diagonalBettiPoincarePowerSeries_eq_one` for the linear
+periodic resolution ({name}`TauCeti.isLinear_degreeOneDualNumberResolution`); by
+{name}`TauCeti.gradedCartanMatrix_degreeOneDualNumber` and
+{name}`TauCeti.bettiPoincarePowerSeries_degreeOneDualNumberResolution` it reads
+$`(1 + q) \cdot \sum_n (-q)^n = 1` in $`\mathbb{Z}[[q]]`. -/
 theorem gradedCartanMatrix_trunc_mul_diagonalBettiPoincarePowerSeries_eq_one_degreeOneDualNumber :
     (gradedCartanMatrix (trivSqZeroExtGrading k k k) (degreeOneDualNumberProjectiveBasis k)
           (degreeOneDualNumberResidueBasis k)).map (fun p ↦ (p.trunc : PowerSeries ℤ)) *

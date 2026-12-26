@@ -10,21 +10,23 @@ public import Mathlib.GroupTheory.SpecificGroups.Alternating
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Projection
 import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Permutation.PrimePower
 
+set_option doc.verso true
+
 /-!
 # Inducing the two-dimensional simple A₃-module over 𝔽₂
 
-The restriction of the standard S₃-module `S` to A₃ is simple over 𝔽₂. Its induced
-class is `2[S]` in the exact Grothendieck group. Thus both `2[k]` and `2[S]` are
+The restriction of the standard S₃-module $`S` to A₃ is simple over 𝔽₂. Its induced
+class is $`2[S]` in the exact Grothendieck group. Thus both $`2[k]` and $`2[S]` are
 induced from A₃, providing the two generators needed to compute the prime-to-two
 induction subgroup once the simple S₃ classes have been classified.
 
 The calculation uses the projection formula and the fact that the two-point quotient
-permutation module has class `2[k]`. It concerns composition factors, without asserting
+permutation module has class $`2[k]`. It concerns composition factors, without asserting
 a direct-sum decomposition of the induced representation.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Part III, §14.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Part III, §14.
 -/
 
 public section
@@ -33,9 +35,10 @@ open scoped MonoidAlgebra
 
 namespace TauCeti
 
-/-- In characteristic two, inducing the restriction of the standard S₃-module to A₃
-gives twice its class. Over 𝔽₂ the source is simple, by
-`isIrreducible_standardRepresentation_comp_alternatingGroup_zmod_two`. -/
+/-- In characteristic two, inducing the restriction of the standard S₃-module to A₃ gives twice its
+class. Over 𝔽₂ the source is simple, by
+{name (scope := "TauCeti.RepresentationTheory.Symmetric.Modular.Three.Alternating")}`TauCeti.isIrreducible_standardRepresentation_comp_alternatingGroup_zmod_two`.
+-/
 -- Simplify this concrete class before `indK0_of` expands induction to coextension of scalars.
 @[simp high]
 theorem indK0_standardRepresentation_comp_alternatingGroup (k : Type) [Field k] [CharP k 2] :

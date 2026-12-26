@@ -8,27 +8,30 @@ module
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.BaseChange
 public import TauCeti.Algebra.Category.ModuleCat.CartanMap.RestrictScalars
 public import TauCeti.Algebra.MonoidAlgebra.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Restriction of scalars on `G₀` along a field extension
+# Restriction of scalars on $`G_0` along a field extension
 
-The restriction map itself is defined for a finite extension of commutative rings and an
-arbitrary monoid; the field and finite-monoid hypotheses below are used only for the
-comparison identity. Let `K / k` be a finite field extension and `G` a finite monoid.
-Extension of scalars
-(`TauCeti.groupAlgebraBaseChangeK0`) is a ring homomorphism `G₀(k[G]) → G₀(K[G])`, and
-restriction of scalars along the coefficient-extension map `k[G] →+* K[G]` is an additive map
-`G₀(K[G]) →+ G₀(k[G])` (`TauCeti.groupAlgebraRestrictScalarsK0`). The composite is
-multiplication by the degree `[K : k]`: as a `k[G]`-module, `K ⊗[k] V` is a direct sum of
-`[K : k]` copies of `V`, one for each element of a `k`-basis of `K`, with `G` acting through
-`V` on every summand.
+The restriction map itself is defined for a finite extension of commutative rings and an arbitrary
+monoid; the field and finite-monoid hypotheses below are used only for the comparison identity. Let
+$`K / k` be a finite field extension and $`G` a finite monoid. Extension of scalars
+({name}`TauCeti.groupAlgebraBaseChangeK0`) is a ring homomorphism $`G_0(k[G]) \to G_0(K[G])`, and
+restriction of scalars along the coefficient-extension map the ring homomorphism from $`k[G]` to
+$`K[G]` is an additive map $`G_0(K[G]) \to G_0(k[G])`
+({forward}`TauCeti.groupAlgebraRestrictScalarsK0`). The composite is multiplication by the degree
+$`[K : k]`: as a $`k[G]`-module, $`K \otimes_{k} V` is a direct sum of $`[K : k]` copies of $`V`,
+one for each element of a $`k`-basis of $`K`, with $`G` acting through $`V` on every summand.
 
 ## Main results
 
-* `TauCeti.groupAlgebraRestrictScalarsK0`: restriction of scalars on `G₀` along a finite
+* {forward}`TauCeti.groupAlgebraRestrictScalarsK0`: restriction of scalars on $`G_0` along a finite
   extension of commutative rings.
-* `TauCeti.groupAlgebraRestrictScalarsK0_groupAlgebraBaseChangeK0`: restriction of scalars
-  after extension of scalars is multiplication by `Module.finrank k K` on `G₀(k[G])`.
+* {forward}`TauCeti.groupAlgebraRestrictScalarsK0_groupAlgebraBaseChangeK0`: restriction of scalars
+  after extension of scalars is multiplication by {name}`Module.finrank` of $`K` over $`k` on
+  $`G_0(k[G])`.
 -/
 
 public section
@@ -45,22 +48,22 @@ section RestrictScalars
 variable {k : Type u} (K : Type u) [CommRing k] [CommRing K] [Algebra k K] [Module.Finite k K]
 variable {G : Type u} [Monoid G]
 
-/-- The coefficient-extension map `k[G] →+* K[G]` makes `K[G]` a finitely generated
-`k[G]`-module, the finiteness input for restriction of scalars on `G₀`. The finiteness of
-`K` over `k` is transported to the monoid algebras by
-`RingHom.moduleFinite_mapRingHom_monoidAlgebra`; the bridge from the instance
-`[Module.Finite k K]` to the `letI`-form that lemma consumes is
-`RingHom.finite_algebraMap`, which applies since both rings are commutative. -/
+/-- The coefficient-extension map {lean}`k[G] →+* K[G]` makes $`K[G]` a finitely generated
+$`k[G]`-module, the finiteness input for restriction of scalars on $`G_0`. The finiteness of
+{lean}`K` over {lean}`k` is transported to the monoid algebras by
+{name}`RingHom.moduleFinite_mapRingHom_monoidAlgebra`; the bridge from the instance
+{lean}`[Module.Finite k K]` to the {tactic}`letI`-form that lemma consumes is
+{name}`RingHom.finite_algebraMap`, which applies since both rings are commutative. -/
 private theorem moduleFinite_mapRingHom_groupAlgebra :
     letI := (MonoidAlgebra.mapRingHom G (algebraMap k K)).toModule
     Module.Finite k[G] K[G] :=
   RingHom.moduleFinite_mapRingHom_monoidAlgebra (algebraMap k K)
     (RingHom.finite_algebraMap.mpr inferInstance)
 
-/-- **Restriction of scalars on `G₀` along a finite extension of commutative rings.**
-Restricting scalars along the coefficient-extension map `k[G] →+* K[G]` sends a finitely
-generated `K[G]`-module to the same module viewed over `k[G]`, and so induces
-`G₀(K[G]) →+ G₀(k[G])`. -/
+/-- *Restriction of scalars on $`G_0` along a finite extension of commutative rings.*
+Restricting scalars along the coefficient-extension map {lean}`k[G] →+* K[G]` sends a finitely
+generated $`K[G]`-module to the same module viewed over $`k[G]`, and so induces
+$`G_0(K[G]) \to G_0(k[G])`. -/
 noncomputable def groupAlgebraRestrictScalarsK0 :
     ExactK0 (finiteModulesExactStructure K[G]) →+
       ExactK0 (finiteModulesExactStructure k[G]) :=
@@ -93,11 +96,11 @@ variable {ι : Type*} [DecidableEq ι] {V : Type u} [AddCommGroup V] [Module k V
 variable [Module k[G] V]
 
 omit [FiniteDimensional k K] [Finite G] in
-/-- The basis isomorphism `K ⊗[k] V ≃ₗ[k] (ι →₀ V)` attached to a basis of `K` over `k` —
-Mathlib's `TensorProduct.equivFinsuppOfBasisLeft` — intertwines the two group-algebra
-actions: the action of `k[G]` on `K ⊗[k] V` through the scalar extension of a
-representation, and the pointwise action on `ι →₀ V`. This is an implementation lemma for
-the class computation below; its only use is in this file. -/
+/-- The basis isomorphism {lean}`K ⊗[k] V ≃ₗ[k] (ι →₀ V)` attached to a basis of {lean}`K` over
+{lean}`k` — Mathlib's {name}`TensorProduct.equivFinsuppOfBasisLeft` — intertwines the two
+group-algebra actions: the action of $`k[G]` on $`K \otimes_{k} V` through the scalar extension of a
+representation, and the pointwise action on {lean}`ι →₀ V`. This is an implementation lemma for the
+class computation below; its only use is in this file. -/
 private theorem equivFinsuppOfBasisLeft_asAlgebraHom_baseChange_mapRingHom
     (b : Module.Basis ι k K) (ρ : Representation k G V)
     (hact : ∀ (a : k[G]) (w : V), a • w = ρ.asAlgebraHom a w)
@@ -115,8 +118,8 @@ private theorem equivFinsuppOfBasisLeft_asAlgebraHom_baseChange_mapRingHom
 
 end Equiv
 
-/-- The class of the scalar extension of a representation, restricted back to `k[G]`, is
-`[K : k]` times the original class. -/
+/-- The class of the scalar extension of a representation, restricted back to $`k[G]`, is
+$`[K : k]` times the original class. -/
 private theorem groupAlgebraRestrictScalarsK0_groupAlgebraBaseChangeK0_fdRepK0RingEquiv_of
     (V : FDRep k G) :
     groupAlgebraRestrictScalarsK0 K (groupAlgebraBaseChangeK0 K
@@ -172,10 +175,10 @@ private theorem groupAlgebraRestrictScalarsK0_groupAlgebraBaseChangeK0_fdRepK0Ri
           (fun _ : Fin n ↦ FGModuleCat.of k[G] (Representation.asModule V.ρ))).symm)
   exact ExactK0.of_congr (h1 ≪≫ h2)
 
-/-- **Restriction after extension of scalars on `G₀` is multiplication by the degree.** For a
-finite monoid `G` and a finite field extension `K / k`, restricting scalars along
-`k[G] →+* K[G]` after extending scalars from `k` to `K` is multiplication by
-`Module.finrank k K` on `G₀(k[G])`. -/
+/-- *Restriction after extension of scalars on $`G_0` is multiplication by the degree.* For a
+finite monoid {lean}`G` and a finite field extension $`K / k`, restricting scalars along
+{lean}`k[G] →+* K[G]` after extending scalars from {lean}`k` to {lean}`K` is multiplication by
+{lean}`Module.finrank k K` on $`G_0(k[G])`. -/
 theorem groupAlgebraRestrictScalarsK0_comp_groupAlgebraBaseChangeK0 :
     (groupAlgebraRestrictScalarsK0 K).comp
         (groupAlgebraBaseChangeK0 (k := k) K (G := G)).toAddMonoidHom =
@@ -193,8 +196,8 @@ theorem groupAlgebraRestrictScalarsK0_comp_groupAlgebraBaseChangeK0 :
     AddMonoidHom.nsmul_apply, AddMonoidHom.id_apply]
   exact groupAlgebraRestrictScalarsK0_groupAlgebraBaseChangeK0_fdRepK0RingEquiv_of K V
 
-/-- **Restriction after extension of scalars on `G₀` is multiplication by the degree**:
-pointwise form of `TauCeti.groupAlgebraRestrictScalarsK0_comp_groupAlgebraBaseChangeK0`. -/
+/-- *Restriction after extension of scalars on $`G_0` is multiplication by the degree*:
+pointwise form of {name}`TauCeti.groupAlgebraRestrictScalarsK0_comp_groupAlgebraBaseChangeK0`. -/
 @[simp]
 theorem groupAlgebraRestrictScalarsK0_groupAlgebraBaseChangeK0
     (x : ExactK0 (finiteModulesExactStructure k[G])) :

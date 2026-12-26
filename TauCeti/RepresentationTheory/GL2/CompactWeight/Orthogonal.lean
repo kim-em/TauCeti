@@ -10,52 +10,64 @@ public import TauCeti.RepresentationTheory.GKModule.Irreducible
 public import TauCeti.RepresentationTheory.GL2.CompactCartan.Orthogonal
 public import TauCeti.RepresentationTheory.GL2.CompactWeight.Module
 import TauCeti.LinearAlgebra.Eigenspace.DiagonalBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The action of `O(2)` on the module of compact weights
+# The action of $`O(2)` on the module of compact weights
 
-The orthogonal group `O(2)` acts on `𝔤𝔩₂(ℂ)` by conjugation, `TauCeti.orthogonalAd`. A rotation
-`g = !![a, -b; b, a]` has phase `z(g) = a - i b` (`TauCeti.orthogonalPhase`), of absolute value one,
-and every reflection is a rotation followed by `A = diag(1, -1)`. This file makes
-`TauCeti.CompactWeightModule k μ` a `(𝔤𝔩₂(ℂ), O(2))`-module: a rotation acts on the weight vector
-`v_ℓ` by `z(g) ^ ℓ` and a reflection `g` by `v_ℓ ↦ z(g) ^ (-ℓ) v_{-ℓ}`, that is
-`g • v_ℓ = z(g) ^ (ε ℓ) v_{ε ℓ}` with `ε = det g = ±1`. For the rotation `r_θ = exp(θJ)`,
-`z(r_θ) = e^{iθ}`, so `r_θ` acts on `v_ℓ` by `e^{iℓθ}`, matching the derivative
-`TauCeti.lie_gl2RotationGenerator_weightVector`; `A` acts by
-`TauCeti.CompactWeightModule.reflection`. The action is covariant: conjugation by a rotation
-multiplies the `X_c`- and `Y_c`-coordinates of a matrix by `z(g) ^ 2` and `z(g) ^ (-2)`
-(`TauCeti.compactCoordX_orthogonalAd_of_det_eq_one`), and the reflection case follows from that of
-`A` (`TauCeti.CompactWeightModule.reflection_lie`).
+The orthogonal group $`O(2)` acts on $`\mathfrak{gl}_2(\mathbb{C})` by conjugation,
+{name}`TauCeti.orthogonalAd`. A rotation {forward_lean}`g = !![a, -b; b, a]` has phase
+$`z(g) = a - i b` ({name}`TauCeti.orthogonalPhase`), of absolute value one, and every reflection is
+a rotation followed by $`A = \operatorname{diag}(1, -1)`. This file makes
+{forward_lean}`TauCeti.CompactWeightModule k μ` a $`(\mathfrak{gl}_2(\mathbb{C}), O(2))`-module: a
+rotation acts on the weight vector $`v_{\mathcal{l}}` by $`z(g)^{\mathcal{l}}` and a reflection $`g`
+by $`v_{\mathcal{l}} \mapsto z(g)^{-\mathcal{l}} v_{-\mathcal{l}}`, that is
+$`g \cdot v_{\mathcal{l}} = z(g)^{\varepsilon \mathcal{l}} v_{\varepsilon \mathcal{l}}` with
+$`\varepsilon = \det g = \pm1`. For the rotation $`r_{\theta} = \exp(\theta J)`,
+$`z(r_{\theta}) = e^{i\theta}`, so $`r_{\theta}` acts on $`v_{\mathcal{l}}` by
+$`e^{i\mathcal{l}\theta}`, matching the derivative
+{name}`TauCeti.lie_gl2RotationGenerator_weightVector`; $`A` acts by
+{name}`TauCeti.CompactWeightModule.reflection`. The action is covariant: conjugation by a rotation
+multiplies the $`X_c`- and $`Y_c`-coordinates of a matrix by $`z(g)^2` and $`z(g)^{-2}`
+({name}`TauCeti.compactCoordX_orthogonalAd_of_det_eq_one`), and the reflection case follows from
+that of $`A` ({name}`TauCeti.CompactWeightModule.reflection_lie`).
 
-The Lie submodules `TauCeti.CompactWeightModule.weightLieSubmodule k μ S` with `-S = S` are
-`O(2)`-stable, so they are `(𝔤𝔩₂(ℂ), O(2))`-modules; this applies to the discrete series
-`D_k(μ)`, whose weights `|ℓ| ≥ k`, `ℓ ≡ k mod 2` form a symmetric set.
+The Lie submodules {forward_lean}`TauCeti.CompactWeightModule.weightLieSubmodule k μ S` with
+$`-S = S` are $`O(2)`-stable, so they are $`(\mathfrak{gl}_2(\mathbb{C}), O(2))`-modules; this
+applies to the discrete series $`D_k(\mu)`, whose weights $`|\mathcal{l}| \ge k`,
+$`\mathcal{l} \equiv k \bmod 2` form a symmetric set.
 
 ## Main definitions
 
-* `TauCeti.CompactWeightModule.orthogonalRep k μ`: the action of `O(2)` on the compact weights.
-* `TauCeti.CompactWeightModule.gkModule k μ`: the `(𝔤𝔩₂(ℂ), O(2))`-module of all compact weights.
-* `TauCeti.CompactWeightModule.weightGKSubmodule k μ S`: the `(𝔤𝔩₂(ℂ), O(2))`-submodule of the
-  vectors supported on a symmetric set `S`.
+* {forward_lean}`TauCeti.CompactWeightModule.orthogonalRep k μ`: the action of $`O(2)` on the
+  compact weights.
+* {forward_lean}`TauCeti.CompactWeightModule.gkModule k μ`: the
+  $`(\mathfrak{gl}_2(\mathbb{C}), O(2))`-module of all compact weights.
+* {forward_lean}`TauCeti.CompactWeightModule.weightGKSubmodule k μ S`: the
+  $`(\mathfrak{gl}_2(\mathbb{C}), O(2))`-submodule of the vectors supported on a symmetric set $`S`.
 
 ## Main results
 
-* `TauCeti.CompactWeightModule.orthogonalRep_weightVector`: `g • v_ℓ = z(g) ^ (ε ℓ) v_{ε ℓ}`.
-* `TauCeti.CompactWeightModule.aeval_orthogonalRep_eq_zero_iff`: if the roots of `q` among the
-  `z(g) ^ ℓ` are those with `ℓ ∈ S`, then `q(g)` kills exactly the vectors supported on `S`.
-* `TauCeti.CompactWeightModule.orthogonalRep_orthogonalDiagonalReflection`: `A` acts by the
-  reflection `v_ℓ ↦ v_{-ℓ}`.
-* `TauCeti.CompactWeightModule.orthogonalRep_lie`: covariance,
-  `g • ⁅M, v⁆ = ⁅g M g⁻¹, g • v⁆`.
-* `TauCeti.CompactWeightModule.isIrreducible_submodule_of_reflection`: a nonzero
-  `(𝔤𝔩₂(ℂ), O(2))`-submodule `P` is irreducible if every Lie submodule of `P` stable under `A` is
-  `⊥` or `P`.
+* {forward}`TauCeti.CompactWeightModule.orthogonalRep_weightVector`:
+  $`g \cdot v_{\mathcal{l}} = z(g)^{\varepsilon \mathcal{l}} v_{\varepsilon \mathcal{l}}`.
+* {forward}`TauCeti.CompactWeightModule.aeval_orthogonalRep_eq_zero_iff`: if the roots of $`q` among
+  the $`z(g)^{\mathcal{l}}` are those with $`\mathcal{l} \in S`, then $`q(g)` kills exactly the
+  vectors supported on $`S`.
+* {forward}`TauCeti.CompactWeightModule.orthogonalRep_orthogonalDiagonalReflection`: $`A` acts by
+  the reflection $`v_{\mathcal{l}} \mapsto v_{-\mathcal{l}}`.
+* {forward}`TauCeti.CompactWeightModule.orthogonalRep_lie`: covariance,
+  $`g \cdot [M, v] = [g M g^{-1}, g \cdot v]`.
+* {forward}`TauCeti.CompactWeightModule.isIrreducible_submodule_of_reflection`: a nonzero
+  $`(\mathfrak{gl}_2(\mathbb{C}), O(2))`-submodule $`P` is irreducible if every Lie submodule of
+  $`P` stable under $`A` is $`\bot` or $`P`.
 
 ## References
 
-* A. W. Knapp, *Local Langlands correspondence: the Archimedean case*, in *Motives*, Proc. Sympos.
+* A. W. Knapp, _Local Langlands correspondence: the Archimedean case_, in _Motives_, Proc. Sympos.
   Pure Math. 55, part 2, Amer. Math. Soc., 1994, pp. 393–410, §2, pp. 398–400.
-* W. Casselman, *Representations of SL₂(ℝ)*, lecture notes, §§2, 5–6, pp. 9–11, 17–20.
+* W. Casselman, _Representations of SL₂(ℝ)_, lecture notes, §§2, 5–6, pp. 9–11, 17–20.
 -/
 
 public section
@@ -68,22 +80,24 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 namespace TauCeti
 
-/-! ### The action of `O(2)` on the compact weights -/
+/-! ### The action of $`O(2)` on the compact weights -/
 
 namespace CompactWeightModule
 
 variable {k μ : ℂ}
 
-/-- A linear map built on the weight basis sends `v_ℓ` to the prescribed vector. -/
+/-- A linear map built on the weight basis sends $`v_{\mathcal{l}}` to the prescribed vector. -/
 private theorem constr_weightVector (f : ℤ → CompactWeightModule k μ) (ℓ : ℤ) :
     (weightBasis k μ).constr ℂ f (weightVector k μ ℓ) = f ℓ := by
   rw [← weightBasis_apply]
   exact Module.Basis.constr_basis _ _ _ _
 
 variable (k μ) in
-/-- **The action of `O(2)` on the compact weights**: `g ∈ O(2)` sends `v_ℓ` to
-`z(g) ^ (ε ℓ) v_{ε ℓ}`, where `z(g)` is the phase and `ε = det g = ±1`. A rotation `r_θ` acts on
-`v_ℓ` by `e^{iℓθ}`, and `A = diag(1, -1)` acts by the reflection `v_ℓ ↦ v_{-ℓ}`. -/
+/-- *The action of $`O(2)` on the compact weights*: $`g \in O(2)` sends $`v_{\mathcal{l}}` to
+$`z(g)^{\varepsilon \mathcal{l}} v_{\varepsilon \mathcal{l}}`, where $`z(g)` is the phase and
+$`\varepsilon = \det g = \pm1`. A rotation $`r_{\theta}` acts on $`v_{\mathcal{l}}` by
+$`e^{i\mathcal{l}\theta}`, and $`A = \operatorname{diag}(1, -1)` acts by the reflection
+$`v_{\mathcal{l}} \mapsto v_{-\mathcal{l}}`. -/
 def orthogonalRep : Representation ℂ (orthogonalGroup (Fin 2) ℝ) (CompactWeightModule k μ) where
   toFun g := (weightBasis k μ).constr ℂ fun ℓ ↦
     (orthogonalPhase g ^ (orthogonalSign g * ℓ)) • weightVector k μ (orthogonalSign g * ℓ)
@@ -94,23 +108,25 @@ def orthogonalRep : Representation ℂ (orthogonalGroup (Fin 2) ℝ) (CompactWei
       ← _root_.zpow_mul, mul_assoc]
     module
 
-/-- `g ∈ O(2)` sends `v_ℓ` to `z(g) ^ (ε ℓ) v_{ε ℓ}`, `ε = det g`. -/
+/-- $`g \in O(2)` sends $`v_{\mathcal{l}}` to
+$`z(g)^{\varepsilon \mathcal{l}} v_{\varepsilon \mathcal{l}}`, $`\varepsilon = \det g`. -/
 @[simp]
 theorem orthogonalRep_weightVector (g : orthogonalGroup (Fin 2) ℝ) (ℓ : ℤ) :
     orthogonalRep k μ g (weightVector k μ ℓ) =
       (orthogonalPhase g ^ (orthogonalSign g * ℓ)) • weightVector k μ (orthogonalSign g * ℓ) :=
   constr_weightVector _ ℓ
 
-/-- A rotation `g` is diagonal in the weight basis, with eigenvalue `z(g) ^ ℓ` at `v_ℓ`. -/
+/-- A rotation {lean}`g` is diagonal in the weight basis, with eigenvalue $`z(g)^{\mathcal{l}}` at
+$`v_{\mathcal{l}}`. -/
 private theorem orthogonalRep_weightBasis_of_det_eq_one {g : orthogonalGroup (Fin 2) ℝ}
     (hg : (g : Matrix (Fin 2) (Fin 2) ℝ).det = 1) (ℓ : ℤ) :
     orthogonalRep k μ g (weightBasis k μ ℓ) = orthogonalPhase g ^ ℓ • weightBasis k μ ℓ := by
   simp [orthogonalRep_weightVector, orthogonalSign_of_det_eq_one hg]
 
 open Polynomial in
-/-- **The kernel of a polynomial in a rotation**: if the roots of `q` among the powers
-`z(g) ^ ℓ` are exactly those with `ℓ ∈ S`, then `q(g)` kills exactly the vectors supported on
-`S`. -/
+/-- *The kernel of a polynomial in a rotation*: if the roots of {lean}`q` among the powers
+$`z(g)^{\mathcal{l}}` are exactly those with $`\mathcal{l} \in S`, then $`q(g)` kills exactly the
+vectors supported on {lean}`S`. -/
 theorem aeval_orthogonalRep_eq_zero_iff {g : orthogonalGroup (Fin 2) ℝ}
     (hg : (g : Matrix (Fin 2) (Fin 2) ℝ).det = 1) {q : ℂ[X]} {S : Set ℤ}
     (hq : ∀ ℓ : ℤ, q.eval (orthogonalPhase g ^ ℓ) = 0 ↔ ℓ ∈ S) (v : CompactWeightModule k μ) :
@@ -119,8 +135,8 @@ theorem aeval_orthogonalRep_eq_zero_iff {g : orthogonalGroup (Fin 2) ℝ}
   exact (weightBasis k μ).aeval_apply_eq_zero_iff_repr_mem_supported
     (orthogonalRep_weightBasis_of_det_eq_one hg) hq v
 
-/-- **The reflection `A = diag(1, -1)` acts by `TauCeti.CompactWeightModule.reflection`**,
-`v_ℓ ↦ v_{-ℓ}`. -/
+/-- *The reflection $`A = \operatorname{diag}(1, -1)` acts by
+{name}`TauCeti.CompactWeightModule.reflection`*, $`v_{\mathcal{l}} \mapsto v_{-\mathcal{l}}`. -/
 theorem orthogonalRep_orthogonalDiagonalReflection :
     orthogonalRep k μ (orthogonalDiagonalReflection ℝ 1) = (reflection k μ).toLinearMap :=
   (weightBasis k μ).ext fun ℓ ↦ by simp
@@ -143,8 +159,9 @@ private theorem orthogonalRep_lie_of_det_eq_one {g : orthogonalGroup (Fin 2) ℝ
     module
   simpa using congr($h v)
 
-/-- **Covariance of the action of `O(2)`**: `g • ⁅M, v⁆ = ⁅g M g⁻¹, g • v⁆`. A reflection `g` is
-the rotation `g A` followed by `A`, which acts by `TauCeti.CompactWeightModule.reflection`. -/
+/-- *Covariance of the action of $`O(2)`*: $`g \cdot [M, v] = [g M g^{-1}, g \cdot v]`. A reflection
+{lean}`g` is the rotation $`g A` followed by $`A`, which acts by
+{name}`TauCeti.CompactWeightModule.reflection`. -/
 theorem orthogonalRep_lie (g : orthogonalGroup (Fin 2) ℝ) (M : Matrix (Fin 2) (Fin 2) ℂ)
     (v : CompactWeightModule k μ) :
     orthogonalRep k μ g ⁅M, v⁆ = ⁅orthogonalAd (Fin 2) g M, orthogonalRep k μ g v⁆ := by
@@ -160,10 +177,11 @@ theorem orthogonalRep_lie (g : orthogonalGroup (Fin 2) ℝ) (M : Matrix (Fin 2) 
     orthogonalAd_orthogonalDiagonalReflection]
 
 variable (k μ) in
-/-- **The `(𝔤𝔩₂(ℂ), O(2))`-module of all compact weights**: `TauCeti.CompactWeightModule k μ` with
-the action `TauCeti.CompactWeightModule.orthogonalRep k μ` of `O(2)`, covariant for the
-conjugation action `TauCeti.orthogonalAd`. Every vector is `O(2)`-finite: the orbit of `v_ℓ` lies
-in the span of `v_ℓ` and `v_{-ℓ}`. -/
+/-- *The $`(\mathfrak{gl}_2(\mathbb{C}), O(2))`-module of all compact weights*:
+{lean}`TauCeti.CompactWeightModule k μ` with the action
+{lean}`TauCeti.CompactWeightModule.orthogonalRep k μ` of $`O(2)`, covariant for the conjugation
+action {name}`TauCeti.orthogonalAd`. Every vector is $`O(2)`-finite: the orbit of $`v_{\mathcal{l}}`
+lies in the span of $`v_{\mathcal{l}}` and $`v_{-\mathcal{l}}`. -/
 def gkModule : GKModule (orthogonalAd (Fin 2)) (CompactWeightModule k μ) where
   ρ := orthogonalRep k μ
   map_lie := orthogonalRep_lie
@@ -182,12 +200,12 @@ def gkModule : GKModule (orthogonalAd (Fin 2)) (CompactWeightModule k μ) where
       exact (Representation.mem_gFiniteSubmodule _).2 (by simpa using hfin ℓ)
     exact (Representation.mem_gFiniteSubmodule _).1 (htop Submodule.mem_top)
 
-/-- The action of `O(2)` in `TauCeti.CompactWeightModule.gkModule`. -/
+/-- The action of $`O(2)` in {name}`TauCeti.CompactWeightModule.gkModule`. -/
 @[simp]
 theorem gkModule_ρ : (gkModule k μ).ρ = orthogonalRep k μ :=
   (rfl)
 
-/-- `O(2)` preserves the vectors supported on a symmetric set of weights `S`, `-S = S`. -/
+/-- $`O(2)` preserves the vectors supported on a symmetric set of weights {lean}`S`, $`-S = S`. -/
 theorem equivFinsupp_orthogonalRep_mem_supported {S : Set ℤ} (hS : ∀ ℓ, -ℓ ∈ S ↔ ℓ ∈ S)
     (g : orthogonalGroup (Fin 2) ℝ) {v : CompactWeightModule k μ}
     (hv : equivFinsupp k μ v ∈ Finsupp.supported ℂ ℂ S) :
@@ -209,9 +227,9 @@ theorem equivFinsupp_orthogonalRep_mem_supported {S : Set ℤ} (hS : ∀ ℓ, -�
   simpa using key
 
 variable (k μ) in
-/-- The `(𝔤𝔩₂(ℂ), O(2))`-submodule of the vectors supported on a set of weights `S` with
-`-S = S` that `X_c` and `Y_c` leave only with coefficient zero: the Lie submodule
-`TauCeti.CompactWeightModule.weightLieSubmodule k μ S` is `O(2)`-stable. -/
+/-- The $`(\mathfrak{gl}_2(\mathbb{C}), O(2))`-submodule of the vectors supported on a set of
+weights {lean}`S` with $`-S = S` that $`X_c` and $`Y_c` leave only with coefficient zero: the Lie
+submodule {lean}`TauCeti.CompactWeightModule.weightLieSubmodule k μ S` is $`O(2)`-stable. -/
 def weightGKSubmodule (S : Set ℤ) (hX : ∀ ℓ ∈ S, ℓ + 2 ∉ S → k + ℓ = 0)
     (hY : ∀ ℓ ∈ S, ℓ - 2 ∉ S → k - ℓ = 0) (hS : ∀ ℓ, -ℓ ∈ S ↔ ℓ ∈ S) :
     GKSubmodule (gkModule k μ) where
@@ -219,17 +237,18 @@ def weightGKSubmodule (S : Set ℤ) (hX : ∀ ℓ ∈ S, ℓ + 2 ∉ S → k + �
   apply_mem g _ hv := mem_weightLieSubmodule.2
     (equivFinsupp_orthogonalRep_mem_supported hS g (mem_weightLieSubmodule.1 hv))
 
-/-- The underlying Lie submodule of `TauCeti.CompactWeightModule.weightGKSubmodule`. -/
+/-- The underlying Lie submodule of {name}`TauCeti.CompactWeightModule.weightGKSubmodule`. -/
 @[simp]
 theorem toLieSubmodule_weightGKSubmodule (S : Set ℤ) (hX : ∀ ℓ ∈ S, ℓ + 2 ∉ S → k + ℓ = 0)
     (hY : ∀ ℓ ∈ S, ℓ - 2 ∉ S → k - ℓ = 0) (hS : ∀ ℓ, -ℓ ∈ S ↔ ℓ ∈ S) :
     (weightGKSubmodule k μ S hX hY hS).toLieSubmodule = weightLieSubmodule k μ S hX hY :=
   (rfl)
 
-/-- **Irreducibility from the reflection.** A nonzero `(𝔤𝔩₂(ℂ), O(2))`-submodule `P` of the compact
-weights is an irreducible `(𝔤𝔩₂(ℂ), O(2))`-module when every Lie submodule `N ≤ P` stable under the
-reflection `A = diag(1, -1)` is `⊥` or `P`: the image of a `(𝔤𝔩₂(ℂ), O(2))`-submodule of `P` is
-such an `N`. -/
+/-- *Irreducibility from the reflection.* A nonzero $`(\mathfrak{gl}_2(\mathbb{C}), O(2))`-submodule
+{lean}`P` of the compact weights is an irreducible $`(\mathfrak{gl}_2(\mathbb{C}), O(2))`-module
+when every Lie submodule $`N \le P` stable under the reflection $`A = \operatorname{diag}(1, -1)` is
+$`\bot` or {lean}`P`: the image of a $`(\mathfrak{gl}_2(\mathbb{C}), O(2))`-submodule of {lean}`P`
+is such an $`N`. -/
 theorem isIrreducible_submodule_of_reflection {P : GKSubmodule (gkModule k μ)}
     [Nontrivial P.toLieSubmodule]
     (h : ∀ N : LieSubmodule ℂ (Matrix (Fin 2) (Fin 2) ℂ) (CompactWeightModule k μ),

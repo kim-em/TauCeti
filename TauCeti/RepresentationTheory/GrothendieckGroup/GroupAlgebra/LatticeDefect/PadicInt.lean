@@ -9,33 +9,37 @@ public import Mathlib.NumberTheory.Padics.RingHoms
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.LatticeDefect.Finite
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.LatticeDefect.Lattice
 import TauCeti.NumberTheory.Padics.FreeModuleReduction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The lattice defect of a `p`-adic permutation lattice
+# The lattice defect of a $`p`-adic permutation lattice
 
-Let `G` be a group acting on a finite set `X`, and `k` a commutative ring of characteristic `p`.
-The `p`-adic permutation lattice `ℤ_p[X] = X →₀ ℤ_[p]`, on which `G` acts by pushing the support
-forward, has the lattice defect of the integral permutation lattice `ℤ[X]`, that is the
-permutation class `[k[X]]` (`TauCeti.latticeDefect_finsupp_padicInt`).
+Let $`G` be a group acting on a finite set $`X`, and $`k` a commutative ring of characteristic $`p`.
+The $`p`-adic permutation lattice $`\mathbb{Z}_p[X] = X \to_0 \mathbb{Z}_p`, on which $`G` acts by
+pushing the support forward, has the lattice defect of the integral permutation lattice
+$`\mathbb{Z}[X]`, that is the permutation class $`[k[X]]`
+({forward}`TauCeti.latticeDefect_finsupp_padicInt`).
 
-The inclusion `ℤ[X] ⊆ ℤ_p[X]` is not of finite index, but its cokernel `(ℤ_p / ℤ)[X]` is uniquely
-`p`-divisible: every `p`-adic integer is congruent to an integer modulo `p`, and a `p`-adic integer
-whose `p`-fold is an integer is itself an integer
-(`TauCeti.PadicInt.exists_finsupp_eq_mapRange_intCast_add`,
-`TauCeti.PadicInt.mem_range_finsupp_mapRange_intCast_of_smul_mem`). So the defect does not change
-(`TauCeti.latticeDefect_eq_of_bijective_zsmul_quotient`), and the defect of `ℤ[X]` is computed by
-`TauCeti.latticeDefect_finsupp_int`.
+The inclusion $`\mathbb{Z}[X] \subseteq \mathbb{Z}_p[X]` is not of finite index, but its cokernel
+$`(\mathbb{Z}_p / \mathbb{Z})[X]` is uniquely $`p`-divisible: every $`p`-adic integer is congruent
+to an integer modulo $`p`, and a $`p`-adic integer whose $`p`-fold is an integer is itself an
+integer ({name}`TauCeti.PadicInt.exists_finsupp_eq_mapRange_intCast_add`,
+{name}`TauCeti.PadicInt.mem_range_finsupp_mapRange_intCast_of_smul_mem`). So the defect does not
+change ({name}`TauCeti.latticeDefect_eq_of_bijective_zsmul_quotient`), and the defect of
+$`\mathbb{Z}[X]` is computed by {name}`TauCeti.latticeDefect_finsupp_int`.
 
-Finite free `ℤ_p[G]`-modules arise as Galois-stable lattices in `p`-adic fields, through normal
-bases; this is how their defects are computed.
+Finite free $`\mathbb{Z}_p[G]`-modules arise as Galois-stable lattices in $`p`-adic fields, through
+normal bases; this is how their defects are computed.
 
 ## Main results
 
-* `TauCeti.latticeDefect_finsupp_padicInt`: the defect of `ℤ_p[X]` is `[k[X]]`.
+* {forward}`TauCeti.latticeDefect_finsupp_padicInt`: the defect of $`\mathbb{Z}_p[X]` is $`[k[X]]`.
 
 ## References
 
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., Chapter I, Lemma 2.12.
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., Chapter I, Lemma 2.12.
 -/
 
 public section
@@ -51,14 +55,14 @@ variable (p : ℕ) [Fact p.Prime]
 
 variable {X : Type}
 
-/-- The inclusion `ℤ[X] → ℤ_p[X]` of finitely supported functions. -/
+/-- The inclusion $`\mathbb{Z}[X] \to \mathbb{Z}_p[X]` of finitely supported functions. -/
 private noncomputable abbrev finsuppIntCast : (X →₀ ℤ) →+ (X →₀ ℤ_[p]) :=
   Finsupp.mapRange.addMonoidHom (Int.castAddHom ℤ_[p])
 
 variable [Finite X]
 
-/-- The reduction `ℤ_p[X] ⧸ p` of the `p`-adic permutation lattice is finite: it is the image of
-`ℤ[X] ⧸ p`. -/
+/-- The reduction $`\mathbb{Z}_p[X] / p` of the {lean}`p`-adic permutation lattice is finite: it is
+the image of $`\mathbb{Z}[X] / p`. -/
 instance finite_quotSMulTop_finsupp_padicInt : Finite (QuotSMulTop (p : ℤ) (X →₀ ℤ_[p])) :=
   Finite.of_surjective (QuotSMulTop.map (p : ℤ) (finsuppIntCast p (X := X)).toIntLinearMap)
     fun v ↦ Submodule.Quotient.induction_on _ v fun v ↦ by
@@ -71,10 +75,11 @@ instance finite_quotSMulTop_finsupp_padicInt : Finite (QuotSMulTop (p : ℤ) (X 
 
 variable (k G : Type) [CommRing k] [CharP k p] [Group G] [MulAction G X]
 
-/-- **The lattice defect of a `p`-adic permutation lattice** `ℤ_p[X] = X →₀ ℤ_[p]`, on which `G`
-acts by pushing the support forward, is the permutation class `[k[X]]` in characteristic `p`: the
-inclusion `ℤ[X] ⊆ ℤ_p[X]` has a uniquely `p`-divisible cokernel, so `ℤ_p[X]` has the defect of
-`ℤ[X]`. -/
+/-- *The lattice defect of a {lean}`p`-adic permutation lattice*
+$`\mathbb{Z}_p[X] = X \to_0 \mathbb{Z}_p`, on which {lean}`G` acts by pushing the support forward,
+is the permutation class $`[k[X]]` in characteristic {lean}`p`: the inclusion
+$`\mathbb{Z}[X] \subseteq \mathbb{Z}_p[X]` has a uniquely {lean}`p`-divisible cokernel, so
+$`\mathbb{Z}_p[X]` has the defect of $`\mathbb{Z}[X]`. -/
 theorem latticeDefect_finsupp_padicInt : latticeDefect k G p (X →₀ ℤ_[p]) = permK0 k G X := by
   rw [← latticeDefect_finsupp_int k G p X]
   let f : (X →₀ ℤ) →+[G] (X →₀ ℤ_[p]) :=

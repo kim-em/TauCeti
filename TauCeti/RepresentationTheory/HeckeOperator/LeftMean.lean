@@ -13,63 +13,82 @@ import TauCeti.Algebra.Module.NatInt
 import TauCeti.Algebra.Ring.Invertible
 import TauCeti.GroupTheory.Coset.Basic
 import TauCeti.GroupTheory.Index.IsUnit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The left mean of a right invariant function over a subgroup
 
-Let `G` be a group, `K` a subgroup, `A` a semiring and `φ : G → A` a function. For a
-subgroup `K'`, used only through `K' ∩ K` and in practice an open subgroup of `K` under which `φ`
-is left invariant, the **left mean** of `φ` over `K` is
-`φ^♭(g) = [K : K']⁻¹ ∑_{k ∈ K/K'} φ(k⁻¹ g)` (`Subgroup.leftMean K K' φ`), with the inverse taken
-by `Ring.inverse`, so that `φ^♭ = 0` when `[K : K']` is infinite. It is the relative norm of `φ`
-for the representation of `K` by left translation, divided by the index
-(`Subgroup.leftMean_eq_inverse_smul_relNorm`).
+Let $`G` be a group, $`K` a subgroup, $`A` a semiring and $`\varphi : G \to A` a function. For a
+subgroup $`K'`, used only through $`K' \cap K` and in practice an open subgroup of $`K` under which
+$`\varphi` is left invariant, the *left mean* of $`\varphi` over $`K` is
+$`\varphi^\flat(g) = [K : K']^{-1} \sum_{k \in K/K'} \varphi(k^{-1} g)`
+({forward}`Subgroup.leftMean` applied to $`K`, $`K'` and $`\varphi`),
+with the inverse taken by {name}`Ring.inverse`, so that
+$`\varphi^\flat = 0` when $`[K : K']` is infinite. It is the relative norm of $`\varphi` for the
+representation of $`K` by left translation, divided by the index
+({forward}`Subgroup.leftMean_eq_inverse_smul_relNorm`).
 
-For `φ` right `K`-invariant, supported on finitely many cosets `g K` and left `K'`-invariant:
+For $`\varphi` right $`K`-invariant, supported on finitely many cosets $`g K` and left
+$`K'`-invariant:
 
-* `φ^♭` is `K`-bi-invariant with finite coset support (`Subgroup.isHeckeFunction_leftMean`);
-* when `[K : K']` is invertible, `φ^♭` does not depend on `K'` (`Subgroup.leftMean_eq_leftMean`),
-  and `φ^♭ = φ` when `φ` is already left `K`-invariant (`Subgroup.leftMean_eq_self`);
-* on `K`-invariant vectors of a representation `ρ`, the Hecke operator of `φ^♭` is the mean over
-  `K/K'` of the translates of the Hecke operator of `φ`
-  (`Representation.heckeOperator_leftMean_apply`); for a smooth representation of a compact `K`
-  of invertible pro-order and `K' ∩ K` open in `K` this reads `e_K ∘ ρ(φ) = ρ(φ^♭)` on `W^K`,
-  with `e_K` the averaging projector (`Representation.smoothAverage_heckeOperator_apply`); and
-  `ρ(φ^♭) v = ρ(φ) v` when `[K : K']` is invertible and `ρ(φ) v` is `K`-invariant
-  (`Representation.heckeOperator_leftMean_apply_of_mem`).
+* $`\varphi^\flat` is $`K`-bi-invariant with finite coset support
+  ({forward}`Subgroup.isHeckeFunction_leftMean`);
+* when $`[K : K']` is invertible, $`\varphi^\flat` does not depend on $`K'`
+  ({forward}`Subgroup.leftMean_eq_leftMean`), and $`\varphi^\flat = \varphi` when $`\varphi` is
+  already left $`K`-invariant ({forward}`Subgroup.leftMean_eq_self`);
+* on $`K`-invariant vectors of a representation $`\rho`, the Hecke operator of $`\varphi^\flat` is
+  the mean over $`K/K'` of the translates of the Hecke operator of $`\varphi`
+  ({forward}`Representation.heckeOperator_leftMean_apply`); for a smooth representation of a compact
+  $`K` of invertible pro-order and $`K' \cap K` open in $`K` this reads
+  $`e_K \circ \rho(\varphi) = \rho(\varphi^\flat)` on $`W^K`, with $`e_K` the averaging projector
+  ({forward}`Representation.smoothAverage_heckeOperator_apply`); and
+  $`\rho(\varphi^\flat) v = \rho(\varphi) v` when $`[K : K']` is invertible and $`\rho(\varphi) v`
+  is $`K`-invariant ({forward}`Representation.heckeOperator_leftMean_apply_of_mem`).
 
-For a compact open `U` of invertible pro-order and the Hecke algebra written as `End_G(A[G ⧸ U])`,
-`TauCeti.HeckeAlgebraLevel.coe_rightAction_averageCoeff` writes the same average `e_U (ρ(x) v)` as
-the action of the Hecke algebra element `TauCeti.HeckeAlgebraLevel.averageCoeff x`; here `φ^♭` is
-an explicit function, and the identity holds without topology. Through these identities, facts
-about the Hecke operators of the coset functions `a ⋆ 1_K` of elements `a` of the group algebra
-can be passed to every right `K`-invariant `φ` via `φ^♭`; no such transfer is proved here.
+For a compact open $`U` of invertible pro-order and the Hecke algebra written as
+$`\operatorname{End}_G(A[G / U])`,
+{name (scope := "TauCeti.RepresentationTheory.Smooth.Hecke.Corner")}`TauCeti.HeckeAlgebraLevel.coe_rightAction_averageCoeff`
+writes the same average $`e_U (\rho(x) v)` as the action of the Hecke algebra element
+{name (scope := "TauCeti.RepresentationTheory.Smooth.Hecke.Corner")}`TauCeti.HeckeAlgebraLevel.averageCoeff`
+of $`x`; here $`\varphi^\flat` is an explicit function, and the identity holds without topology.
+Through these identities, facts about the Hecke operators of the coset functions $`a \star 1_K` of
+elements $`a` of the group algebra can be passed to every right $`K`-invariant $`\varphi` via
+$`\varphi^\flat`; no such transfer is proved here.
 
 ## Main definitions
 
-* `Subgroup.leftMean K K' φ`: the left mean `φ^♭`.
+* {forward}`Subgroup.leftMean`: the left mean $`\varphi^\flat` of $`\varphi` over $`K`
+  relative to $`K'`.
 
 ## Main results
 
-* `Subgroup.isHeckeFunction_leftMean`: for `φ` right `K`-invariant, left `K'`-invariant and
-  supported on finitely many cosets `g K`, `φ^♭` is a Hecke function for `K`.
-* `Subgroup.leftMean_eq_leftMean`: two subgroups of invertible index in `K` under which `φ` is
-  left invariant give the same `φ^♭`.
-* `Subgroup.leftMean_eq_self`: `φ^♭ = φ` for `φ` left `K`-invariant and `[K : K']` invertible.
-* `Representation.heckeOperator_leftMean_apply`: for `φ` right `K`-invariant with finite coset
-  support and `v ∈ W^K`, `ρ(φ^♭) v = [K : K']⁻¹ ∑_{k ∈ K/K'} ρ(k) (ρ(φ) v)`.
-* `Representation.smoothAverage_heckeOperator_apply`: for `K` compact of invertible pro-order,
-  `ρ` smooth on `K`, `K' ∩ K` open in `K` and `φ` moreover left `K'`-invariant,
-  `e_K ∘ ρ(φ) = ρ(φ^♭)` on `W^K`.
-* `Representation.heckeOperator_leftMean_apply_of_mem`: `ρ(φ^♭) v = ρ(φ) v` when `[K : K']` is
-  invertible and `ρ(φ) v ∈ W^K`.
+* {forward}`Subgroup.isHeckeFunction_leftMean`: for $`\varphi` right $`K`-invariant, left
+  $`K'`-invariant and supported on finitely many cosets $`g K`, $`\varphi^\flat` is a Hecke function
+  for $`K`.
+* {forward}`Subgroup.leftMean_eq_leftMean`: two subgroups of invertible index in $`K` under which
+  $`\varphi` is left invariant give the same $`\varphi^\flat`.
+* {forward}`Subgroup.leftMean_eq_self`: $`\varphi^\flat = \varphi` for $`\varphi` left
+  $`K`-invariant and $`[K : K']` invertible.
+* {forward}`Representation.heckeOperator_leftMean_apply`: for $`\varphi` right $`K`-invariant with
+  finite coset support and $`v \in W^K`,
+  $`\rho(\varphi^\flat) v = [K : K']^{-1} \sum_{k \in K/K'} \rho(k) (\rho(\varphi) v)`.
+* {forward}`Representation.smoothAverage_heckeOperator_apply`: for $`K` compact of invertible
+  pro-order, $`\rho` smooth on $`K`, $`K' \cap K` open in $`K` and $`\varphi` moreover left
+  $`K'`-invariant, $`e_K \circ \rho(\varphi) = \rho(\varphi^\flat)` on $`W^K`.
+* {forward}`Representation.heckeOperator_leftMean_apply_of_mem`:
+  $`\rho(\varphi^\flat) v = \rho(\varphi) v` when $`[K : K']` is invertible and
+  $`\rho(\varphi) v \in W^K`.
 
 ## References
 
-* G. Shimura, *Introduction to the arithmetic theory of automorphic functions*, Princeton
+* G. Shimura, _Introduction to the arithmetic theory of automorphic functions_, Princeton
   University Press, 1971, ch. 3.
-* The folder `grh` of https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207, as background work.
+* The folder
+  [grh](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh) of
+  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207, as
+  background work.
 -/
 
 public section
@@ -85,16 +104,18 @@ section Semiring
 variable [Semiring A]
 
 variable (K K') in
-/-- **The left mean** `φ^♭(g) = [K : K']⁻¹ ∑_{k ∈ K/K'} φ(k⁻¹ g)` of `φ : G → A` over `K`, summed
-over the chosen representatives of `K ⧸ K'` (with `K'` read in `K` as `K' ∩ K`), and divided by
-the index with `Ring.inverse`. The subgroup `K'` is one under which `φ` is left invariant; for `φ`
-right `K`-invariant with finite coset support, `φ^♭` is then a Hecke function for `K`, and it does
-not depend on `K'` when the index is invertible (`Subgroup.leftMean_eq_leftMean`). -/
+/-- *The left mean* $`\varphi^\flat(g) = [K : K']^{-1} \sum_{k \in K/K'} \varphi(k^{-1} g)` of
+$`\varphi : G \to A` over {lean}`K`, summed over the chosen representatives of $`K / K'` (with
+{lean}`K'` read in {lean}`K` as $`K' \cap K`), and divided by the index with {name}`Ring.inverse`.
+The subgroup {lean}`K'` is one under which {lean}`φ` is left invariant; for {lean}`φ` right
+{lean}`K`-invariant with finite coset support, $`\varphi^\flat` is then a Hecke function for
+{lean}`K`, and it does not depend on {lean}`K'` when the index is invertible
+({forward}`Subgroup.leftMean_eq_leftMean`). -/
 noncomputable def leftMean (φ : G → A) (g : G) : A :=
   Ring.inverse (K'.relIndex K : A) * ∑ᶠ q : K ⧸ K'.subgroupOf K, φ ((q.out : G)⁻¹ * g)
 
 variable (K K') in
-/-- Unfolding lemma for `Subgroup.leftMean`. -/
+/-- Unfolding lemma for {name}`Subgroup.leftMean`. -/
 theorem leftMean_apply (φ : G → A) (g : G) :
     K.leftMean K' φ g =
       Ring.inverse (K'.relIndex K : A) * ∑ᶠ q : K ⧸ K'.subgroupOf K, φ ((q.out : G)⁻¹ * g) :=
@@ -107,13 +128,13 @@ theorem leftMean_zero : K.leftMean K' (0 : G → A) = 0 := by
   ext
   simp [leftMean_apply]
 
-/-- When `K' ∩ K` has infinite index in `K`, the left mean is zero. -/
+/-- When $`K' \cap K` has infinite index in {lean}`K`, the left mean is zero. -/
 theorem leftMean_eq_zero_of_relIndex_eq_zero (h : K'.relIndex K = 0) : K.leftMean K' φ = 0 := by
   ext
   simp [leftMean_apply, h]
 
-/-- The left mean is the relative norm of `φ` for the representation of `K` by left translation,
-`(k • φ)(g) = φ(k⁻¹ g)`, divided by the index. -/
+/-- The left mean is the relative norm of {lean}`φ` for the representation of {lean}`K` by left
+translation, $`(k \cdot \varphi)(g) = \varphi(k^{-1} g)`, divided by the index. -/
 theorem leftMean_eq_inverse_smul_relNorm [Fintype (K ⧸ K'.subgroupOf K)] :
     K.leftMean K' φ = Ring.inverse (K'.relIndex K : A) •
       Representation.relNorm ((Representation.funLeft (Representation.trivial A G A) G).comp
@@ -131,8 +152,9 @@ theorem leftMean_add (φ ψ : G → A) :
     let := Fintype.ofFinite (K ⧸ K'.subgroupOf K)
     simp only [leftMean_eq_inverse_smul_relNorm, map_add, smul_add]
 
-/-- **Independence of the subgroup, along an inclusion.** If `K' ≤ K''`, `[K : K']` is invertible
-and `φ` is left `K''`-invariant, the left means over `K'` and over `K''` agree. -/
+/-- *Independence of the subgroup, along an inclusion.* If $`K' \le K''`, $`[K : K']` is invertible
+and {lean}`φ` is left {lean}`K''`-invariant, the left means over {lean}`K'` and over {lean}`K''`
+agree. -/
 theorem leftMean_eq_of_le {K'' : Subgroup G} (hle : K' ≤ K'') (hu : IsUnit (K'.relIndex K : A))
     (hφ : ∀ k ∈ K'', ∀ g, φ (k * g) = φ g) : K.leftMean K' φ = K.leftMean K'' φ := by
   nontriviality A
@@ -146,9 +168,9 @@ theorem leftMean_eq_of_le {K'' : Subgroup G} (hle : K' ≤ K'') (hu : IsUnit (K'
     fun k ↦ Representation.funLeft_trivial_comp_apply_eq_self A K.subtype fun g ↦ by
       simpa using hφ _ (mem_subgroupOf.1 k.property) g
 
-/-- **Independence of the subgroup.** Two subgroups `K₁`, `K₂` with `[K : K₁]` and `[K : K₂]`
-invertible, under both of which `φ` is left invariant, give the same left mean: both agree with
-the left mean over `K₁ ⊔ K₂`. -/
+/-- *Independence of the subgroup.* Two subgroups {lean}`K₁`, {lean}`K₂` with $`[K : K_1]` and
+$`[K : K_2]` invertible, under both of which {lean}`φ` is left invariant, give the same left mean:
+both agree with the left mean over $`K_1 \sqcup K_2`. -/
 theorem leftMean_eq_leftMean {K₁ K₂ : Subgroup G} (h₁ : IsUnit (K₁.relIndex K : A))
     (h₂ : IsUnit (K₂.relIndex K : A)) (hφ₁ : ∀ k ∈ K₁, ∀ g, φ (k * g) = φ g)
     (hφ₂ : ∀ k ∈ K₂, ∀ g, φ (k * g) = φ g) : K.leftMean K₁ φ = K.leftMean K₂ φ := by
@@ -159,8 +181,8 @@ theorem leftMean_eq_leftMean {K₁ K₂ : Subgroup G} (h₁ : IsUnit (K₁.relIn
       ((Representation.le_stabilizer_funLeft_trivial_iff A).2 hφ₂)
   rw [leftMean_eq_of_le le_sup_left h₁ hsup, leftMean_eq_of_le le_sup_right h₂ hsup]
 
-/-- **The left mean of a left `K`-invariant function** is the function itself, when `[K : K']` is
-invertible. -/
+/-- *The left mean of a left {lean}`K`-invariant function* is the function itself, when $`[K : K']`
+is invertible. -/
 theorem leftMean_eq_self (hu : IsUnit (K'.relIndex K : A)) (hφ : ∀ k ∈ K, ∀ g, φ (k * g) = φ g) :
     K.leftMean K' φ = φ := by
   nontriviality A
@@ -194,9 +216,10 @@ end Semiring
 
 variable [CommSemiring A]
 
-/-- **The left mean is a Hecke function.** For `φ` right `K`-invariant, supported on finitely many
-cosets `g K` and left `K'`-invariant, `φ^♭` is left and right `K`-invariant with finite coset
-support. No condition on the index is needed: for infinite index `φ^♭ = 0`. -/
+/-- *The left mean is a Hecke function.* For {lean}`φ` right {lean}`K`-invariant, supported on
+finitely many cosets $`g K` and left {lean}`K'`-invariant, $`\varphi^\flat` is left and right
+{lean}`K`-invariant with finite coset support. No condition on the index is needed: for infinite
+index $`\varphi^\flat = 0`. -/
 theorem isHeckeFunction_leftMean (hl : ∀ k ∈ K', ∀ g, φ (k * g) = φ g)
     (hr : ∀ g, ∀ k ∈ K, φ (g * k) = φ g) (hfin : {q : G ⧸ K | φ q.out ≠ 0}.Finite) :
     K.IsHeckeFunction (K.leftMean K' φ) := by
@@ -233,9 +256,10 @@ section CommSemiring
 
 variable [CommSemiring A] [AddCommMonoid W] [Module A W] {ρ : Representation A G W} {v : W}
 
-/-- **The Hecke operator of the left mean.** For `φ` right `K`-invariant and supported on finitely
-many cosets, and `v` a `K`-invariant vector, `ρ(φ^♭) v = [K : K']⁻¹ ∑_{k ∈ K/K'} ρ(k) (ρ(φ) v)`:
-the mean over `K/K'` of the translates of `ρ(φ) v`. -/
+/-- *The Hecke operator of the left mean.* For {lean}`φ` right {lean}`K`-invariant and supported on
+finitely many cosets, and {lean}`v` a {lean}`K`-invariant vector,
+$`\rho(\varphi^\flat) v = [K : K']^{-1} \sum_{k \in K/K'} \rho(k) (\rho(\varphi) v)`: the mean over
+$`K/K'` of the translates of $`\rho(\varphi) v`. -/
 theorem heckeOperator_leftMean_apply (hr : ∀ g, ∀ k ∈ K, φ (g * k) = φ g)
     (hfin : (support fun q : G ⧸ K ↦ φ q.out).Finite)
     (hv : v ∈ weightSpace (ρ.comp K.subtype) 1) :
@@ -258,9 +282,9 @@ theorem heckeOperator_leftMean_apply (hr : ∀ g, ∀ k ∈ K, φ (g * k) = φ g
       finsum_eq_sum_of_fintype, Finset.smul_sum]
     simp only [LinearMap.smul_apply, heckeOperator_apply_comp_inv_mul hr hv]
 
-/-- **The left mean acts as the function on invariant images.** If `[K : K']` is invertible and
-`ρ(φ) v` is `K`-invariant, for `φ` right `K`-invariant with finite coset support and `v`
-`K`-invariant, then `ρ(φ^♭) v = ρ(φ) v`. -/
+/-- *The left mean acts as the function on invariant images.* If $`[K : K']` is invertible and
+$`\rho(\varphi) v` is {lean}`K`-invariant, for {lean}`φ` right {lean}`K`-invariant with finite coset
+support and {lean}`v` {lean}`K`-invariant, then $`\rho(\varphi^\flat) v = \rho(\varphi) v`. -/
 theorem heckeOperator_leftMean_apply_of_mem (hu : IsUnit (K'.relIndex K : A))
     (hr : ∀ g, ∀ k ∈ K, φ (g * k) = φ g) (hfin : (support fun q : G ⧸ K ↦ φ q.out).Finite)
     (hv : v ∈ weightSpace (ρ.comp K.subtype) 1)
@@ -284,11 +308,12 @@ section Smooth
 variable [CommRing A] [AddCommGroup W] [Module A W] {ρ : Representation A G W} {v : W}
   [TopologicalSpace G] [SeparatelyContinuousMul G] [CompactSpace K] [IsSmooth (ρ.comp K.subtype)]
 
-/-- **`e_K ∘ ρ(φ) = ρ(φ^♭)` on `W^K`.** Let `K` be a compact subgroup of invertible pro-order in
-`A`, `ρ` smooth on `K`, `K'` a subgroup under which `φ` is left invariant with `K' ∩ K` open in
-`K` (for instance `K'` open in `G`), and `φ` right `K`-invariant with finite coset support. For
-`v` a `K`-invariant vector, the averaging projector `e_K` of `ρ` on `K` sends `ρ(φ) v` to
-`ρ(φ^♭) v`. -/
+/-- *$`e_K \circ \rho(\varphi) = \rho(\varphi^\flat)` on $`W^K`.* Let {lean}`K` be a compact
+subgroup of invertible pro-order in {lean}`A`, {lean}`ρ` smooth on {lean}`K`, {lean}`K'` a subgroup
+under which {lean}`φ` is left invariant with $`K' \cap K` open in {lean}`K` (for instance {lean}`K'`
+open in {lean}`G`), and {lean}`φ` right {lean}`K`-invariant with finite coset support. For {lean}`v`
+a {lean}`K`-invariant vector, the averaging projector $`e_K` of {lean}`ρ` on {lean}`K` sends
+$`\rho(\varphi) v` to $`\rho(\varphi^\flat) v`. -/
 theorem smoothAverage_heckeOperator_apply (hK : TauCeti.HasUnitProOrder A K)
     (hH : IsOpen ((K'.subgroupOf K : Subgroup K) : Set K)) (hl : ∀ k ∈ K', ∀ g, φ (k * g) = φ g)
     (hr : ∀ g, ∀ k ∈ K, φ (g * k) = φ g) (hfin : (support fun q : G ⧸ K ↦ φ q.out).Finite)

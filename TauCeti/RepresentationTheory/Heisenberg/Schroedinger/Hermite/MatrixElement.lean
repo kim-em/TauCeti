@@ -17,53 +17,59 @@ import TauCeti.Analysis.SpecialFunctions.Exponential.MulPow
 import TauCeti.Analysis.SpecialFunctions.Hermite.Function.GeneratingFunction
 import TauCeti.Analysis.SpecialFunctions.Hermite.Function.Orthonormal
 import TauCeti.MeasureTheory.Function.Lp.Modulation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix elements of the Schrödinger representation in the Hermite basis
 
-The real Heisenberg group, with law `(x, y, z)(x', y', z') = (x + x', y + y', z + z' + x y')`
-(`TauCeti.HeisenbergGroup ℝ`), acts on functions on the line by the Schrödinger operators
+The real Heisenberg group, with law $`(x, y, z)(x', y', z') = (x + x', y + y', z + z' + x y')`
+({name}`TauCeti.HeisenbergGroup` over $`\mathbb{R}`), acts on functions on the line by the Schrödinger operators
 
-  `(U(x, y, z) f)(u) = e^{i(z + yu)} f(u + x)`,
+  $`(U(x, y, z) f)(u) = e^{i(z + yu)} f(u + x)`,
 
-whose central character is `e^{iz}`. This file computes their matrix elements
-`⟪ψₘ, U(x, y, z) ψₙ⟫ = ∫ ψₘ(u) e^{i(z + yu)} ψₙ(u + x) du` in the basis of Hermite functions
-`ψₙ` (`TauCeti.hermiteFunction`). With `α = (-x + iy)/√2` and `A = |α|² = (x² + y²)/2` they are
-Laguerre functions,
+whose central character is $`e^{iz}`. This file computes their matrix elements
+$`\langle \psi_m, U(x, y, z) \psi_n \rangle = \int \psi_m(u) e^{i(z + yu)} \psi_n(u + x) \, du` in
+the basis of Hermite functions $`\psi_n` ({name}`TauCeti.hermiteFunction`). With
+$`\alpha = (-x + iy)/\sqrt{2}` and $`A = |\alpha|^2 = (x^2 + y^2)/2` they are Laguerre functions,
 
-  `E_{mn}(x, y, z) = e^{i(z - xy/2)} e^{-A/2} (n!/m!)^{1/2} α^{m-n} L_n^{(m-n)}(A)` if `n ≤ m`,
-  `E_{mn}(x, y, z) = e^{i(z - xy/2)} e^{-A/2} (m!/n!)^{1/2} β^{n-m} L_m^{(n-m)}(A)` if `m < n`,
+  $`E_{mn}(x, y, z) = e^{i(z - xy/2)} e^{-A/2} (n!/m!)^{1/2} \alpha^{m-n} L_n^{(m-n)}(A)` if
+  $`n \le m`, $`E_{mn}(x, y, z) = e^{i(z - xy/2)} e^{-A/2} (m!/n!)^{1/2} \beta^{n-m} L_m^{(n-m)}(A)`
+  if $`m < n`,
 
-where `β = -conj α = (x + iy)/√2` (`TauCeti.hermiteMatrixElement`,
-`TauCeti.hermiteMatrixElement_eq_integral`). Here `z - xy/2` is
-the central coordinate of the symmetric group law, and `e^{-i(z - xy/2)} U(x, y, z)` is the
-displacement operator `exp (α a† - conj α a)` of the harmonic oscillator, `a = (u + d/du)/√2`.
+where $`\beta = -\operatorname{conj}(\alpha) = (x + iy)/\sqrt{2}`
+({forward}`TauCeti.hermiteMatrixElement`, {forward}`TauCeti.hermiteMatrixElement_eq_integral`). Here
+$`z - xy/2` is the central coordinate of the symmetric group law, and $`e^{-i(z - xy/2)} U(x, y, z)`
+is the displacement operator $`\exp(\alpha a^\dagger - \operatorname{conj}(\alpha) a)` of the
+harmonic oscillator, $`a = (u + d/du)/\sqrt{2}`.
 
 The proof integrates the generating function
-`G_t(u) = ∑ₙ ψₙ(u) tⁿ / √n! = π^{-1/4} exp (-u²/2 + √2 t u - t²/2)`
-(`TauCeti.coherentState`, `TauCeti.hasSum_hermiteFunction_mul_pow`) in both slots. The Gaussian
-integral `∫ e^{i(z + yu)} G_s(u) G_t(u + x) du` equals
-`e^{i(z - xy/2)} e^{-A/2} exp (st + αs - (conj α) t)`.
-Termwise integration (`TauCeti.hasSum_integral_mul_hermiteFunction_mul_pow`) and uniqueness of
-power-series coefficients (`TauCeti.eq_of_forall_hasSum_mul_pow`), first in `t` and then in `s`,
-identify `E_{mn}` with `(m! n!)^{1/2}` times the coefficient of `sᵐ tⁿ`, a finite sum
-(`TauCeti.hermiteMatrixElement_eq_sum`). The binomial form of `L_l^{(k-l)}`
-(`Polynomial.eval_laguerre_natCast_sub`) turns this sum into the Laguerre form.
+$`G_t(u) = \sum_n \psi_n(u) t^n / \sqrt{n!} = \pi^{-1/4} \exp(-u^2/2 + \sqrt{2} t u - t^2/2)`
+({name}`TauCeti.coherentState`, {name}`TauCeti.hasSum_hermiteFunction_mul_pow`) in both slots. The
+Gaussian integral $`\int e^{i(z + yu)} G_s(u) G_t(u + x) \, du` equals
+$`e^{i(z - xy/2)} e^{-A/2} \exp(st + \alpha s - \operatorname{conj}(\alpha) t)`. Termwise
+integration ({name}`TauCeti.hasSum_integral_mul_hermiteFunction_mul_pow`) and uniqueness of
+power-series coefficients ({name}`TauCeti.eq_of_forall_hasSum_mul_pow`), first in $`t` and then in
+$`s`, identify $`E_{mn}` with $`(m! n!)^{1/2}` times the coefficient of $`s^m t^n`, a finite sum
+({forward}`TauCeti.hermiteMatrixElement_eq_sum`). The binomial form of $`L_l^{(k-l)}`
+({name}`Polynomial.eval_laguerre_natCast_sub`) turns this sum into the Laguerre form.
 
-Since `U` is unitary and the `ψₙ` are orthonormal, `‖E_{mn}‖ ≤ 1`
-(`TauCeti.norm_hermiteMatrixElement_le_one`); at `y = z = 0` this is the inequality
-`(n!/m!)^{1/2} A^{(m-n)/2} e^{-A/2} |L_n^{(m-n)}(A)| ≤ 1` for `A ≥ 0` (`TauCeti.norm_laguerre_le`).
+Since $`U` is unitary and the $`\psi_n` are orthonormal, $`\|E_{mn}\| \le 1`
+({forward}`TauCeti.norm_hermiteMatrixElement_le_one`); at $`y = z = 0` this is the inequality
+$`(n!/m!)^{1/2} A^{(m-n)/2} e^{-A/2} |L_n^{(m-n)}(A)| \le 1` for $`A \ge 0`
+({forward}`TauCeti.norm_laguerre_le`).
 
-The translated integral formula is `TauCeti.hermiteMatrixElement_eq_integral_sub`, and
-`TauCeti.continuous_hermiteMatrixElement` gives continuity in continuous coordinates.
+The translated integral formula is {forward}`TauCeti.hermiteMatrixElement_eq_integral_sub`, and
+{forward}`TauCeti.continuous_hermiteMatrixElement` gives continuity in continuous coordinates.
 
 ## References
 
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 2,
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 2,
   Kluwer, 1993, §12.1.6, (2)–(9).
-* W. Miller, Jr., *Lie Theory and Special Functions*, Academic Press, 1968, §4-15, (4.122)–(4.123)
+* W. Miller, Jr., _Lie Theory and Special Functions_, Academic Press, 1968, §4-15, (4.122)–(4.123)
   and p. 125.
-* A. Wawrzyńczyk, *Group Representations and Special Functions*, Reidel / PWN, 1984, §12.1,
+* A. Wawrzyńczyk, _Group Representations and Special Functions_, Reidel / PWN, 1984, §12.1,
   (12.1.10)–(12.1.13).
 -/
 
@@ -74,12 +80,13 @@ open scoped Nat
 
 namespace TauCeti
 
-/-- The matrix element `E_{mn}(x, y, z)` of the Schrödinger representation of the Heisenberg group
-in the Hermite basis. With `α = (-x + iy)/√2` and `A = |α|² = (x² + y²)/2` it is
-`e^{i(z - xy/2)} e^{-A/2} (n!/m!)^{1/2} α^{m-n} L_n^{(m-n)}(A)` for `n ≤ m` and
-`e^{i(z - xy/2)} e^{-A/2} (m!/n!)^{1/2} (-conj α)^{n-m} L_m^{(n-m)}(A)` for `m < n`, where
-`-conj α = (x + iy)/√2`. It equals `∫ ψₘ(u) e^{i(z + yu)} ψₙ(u + x) du`
-(`TauCeti.hermiteMatrixElement_eq_integral`). -/
+/-- The matrix element $`E_{mn}(x, y, z)` of the Schrödinger representation of the Heisenberg group
+in the Hermite basis. With $`\alpha = (-x + iy)/\sqrt{2}` and $`A = |\alpha|^2 = (x^2 + y^2)/2` it
+is $`e^{i(z - xy/2)} e^{-A/2} (n!/m!)^{1/2} \alpha^{m-n} L_n^{(m-n)}(A)` for $`n \le m` and
+$`e^{i(z - xy/2)} e^{-A/2} (m!/n!)^{1/2} (-\operatorname{conj}(\alpha))^{n-m} L_m^{(n-m)}(A)` for
+$`m < n`, where $`-\operatorname{conj}(\alpha) = (x + iy)/\sqrt{2}`. It equals
+$`\int \psi_m(u) e^{i(z + yu)} \psi_n(u + x) \, du`
+({forward}`TauCeti.hermiteMatrixElement_eq_integral`). -/
 noncomputable def hermiteMatrixElement (m n : ℕ) (x y z : ℝ) : ℂ :=
   cexp (↑(z - x * y / 2) * I) * ↑(Real.exp (-((x ^ 2 + y ^ 2) / 2) / 2)) *
     if n ≤ m then
@@ -89,7 +96,7 @@ noncomputable def hermiteMatrixElement (m n : ℕ) (x y z : ℝ) : ℂ :=
       ↑(Real.sqrt ((m ! : ℝ) / n !)) * ((x + y * I) / Real.sqrt 2) ^ (n - m) *
         (laguerre ((n : ℂ) - m) m).eval (((x ^ 2 + y ^ 2) / 2 : ℝ) : ℂ)
 
-/-- The matrix element `E_{mn}` on and below the diagonal, `n ≤ m`. -/
+/-- The matrix element $`E_{mn}` on and below the diagonal, $`n \le m`. -/
 theorem hermiteMatrixElement_of_le {m n : ℕ} (h : n ≤ m) (x y z : ℝ) :
     hermiteMatrixElement m n x y z =
       cexp (↑(z - x * y / 2) * I) * ↑(Real.exp (-((x ^ 2 + y ^ 2) / 2) / 2)) *
@@ -97,7 +104,7 @@ theorem hermiteMatrixElement_of_le {m n : ℕ} (h : n ≤ m) (x y z : ℝ) :
           (laguerre ((m : ℂ) - n) n).eval (((x ^ 2 + y ^ 2) / 2 : ℝ) : ℂ)) := by
   rw [hermiteMatrixElement, ite_eq_left h]
 
-/-- The matrix element `E_{mn}` above the diagonal, `m < n`. -/
+/-- The matrix element $`E_{mn}` above the diagonal, $`m < n`. -/
 theorem hermiteMatrixElement_of_lt {m n : ℕ} (h : m < n) (x y z : ℝ) :
     hermiteMatrixElement m n x y z =
       cexp (↑(z - x * y / 2) * I) * ↑(Real.exp (-((x ^ 2 + y ^ 2) / 2) / 2)) *
@@ -105,10 +112,11 @@ theorem hermiteMatrixElement_of_lt {m n : ℕ} (h : m < n) (x y z : ℝ) :
           (laguerre ((n : ℂ) - m) m).eval (((x ^ 2 + y ^ 2) / 2 : ℝ) : ℂ)) := by
   rw [hermiteMatrixElement, ite_eq_right h.not_ge]
 
-/-- The matrix element as a finite sum, uniformly in `m` and `n`: with `α = (-x + iy)/√2` and
-`β = -conj α = (x + iy)/√2`, `E_{mn}(x, y, z)` is
-`e^{i(z - xy/2)} e^{-A/2} (m!/n!)^{1/2} ∑_{j ≤ m} C(n, j) β^{n-j} α^{m-j} / (m - j)!`.
-The binomial form of the Laguerre polynomials `L_l^{(k-l)}` turns either branch of the definition
+/-- The matrix element as a finite sum, uniformly in {lean}`m` and {lean}`n`: with
+$`\alpha = (-x + iy)/\sqrt{2}` and $`\beta = -\operatorname{conj}(\alpha) = (x + iy)/\sqrt{2}`,
+$`E_{mn}(x, y, z)` is
+$`e^{i(z - xy/2)} e^{-A/2} (m!/n!)^{1/2} \sum_{j \le m} C(n, j) \beta^{n-j} \alpha^{m-j} / (m - j)!`.
+The binomial form of the Laguerre polynomials $`L_l^{(k-l)}` turns either branch of the definition
 into this sum. -/
 theorem hermiteMatrixElement_eq_sum (m n : ℕ) (x y z : ℝ) :
     hermiteMatrixElement m n x y z =
@@ -164,8 +172,8 @@ theorem continuous_hermiteMatrixElement {X : Type*} [TopologicalSpace X] (m n : 
   simp only [hermiteMatrixElement_eq_sum]
   fun_prop
 
-/-- The Gaussian integral `∫ e^{i(z + yu)} G_s(u) G_t(u + x) du`, which generates the Hermite matrix
-elements in both indices. -/
+/-- The Gaussian integral $`\int e^{i(z + yu)} G_s(u) G_t(u + x) \, du`, which generates the Hermite
+matrix elements in both indices. -/
 private theorem integral_cexp_mul_coherentState_mul_coherentState (s t : ℂ) (x y z : ℝ) :
     ∫ u : ℝ, cexp (↑(z + y * u) * I) * coherentState s u * coherentState t (u + x) =
       cexp (↑(z - x * y / 2) * I) * ↑(Real.exp (-((x ^ 2 + y ^ 2) / 2) / 2)) *
@@ -203,8 +211,8 @@ private theorem integral_cexp_mul_coherentState_mul_coherentState (s t : ℂ) (x
       Complex.sq_ofReal_sqrt_two
     + 2 * (Real.sqrt 2 : ℂ) * y ^ 2 * I_sq
 
-/-- The integral of `G_s` against `U(x, y, z) ψₙ`, obtained by comparing the coefficients of `tⁿ` in
-the Gaussian integral. -/
+/-- The integral of $`G_s` against $`U(x, y, z) \psi_n`, obtained by comparing the coefficients of
+$`t^n` in the Gaussian integral. -/
 private theorem integral_cexp_mul_hermiteFunction_mul_coherentState (n : ℕ) (x y z : ℝ) (s : ℂ) :
     ∫ u : ℝ, cexp (↑(z + y * u) * I) * hermiteFunction n (u + x) * coherentState s u =
       cexp (↑(z - x * y / 2) * I) * ↑(Real.exp (-((x ^ 2 + y ^ 2) / 2) / 2)) *
@@ -254,8 +262,8 @@ private theorem integral_cexp_mul_hermiteFunction_mul_coherentState (n : ℕ) (x
     · rw [mul_assoc K, ← Complex.exp_add,
         show α * s + (β + s) * t = s * t + α * s + β * t by ring]
 
-/-- The integral `∫ e^{i(z + yu)} ψₙ(u + x) ψₘ(u) du` as an explicit finite sum, obtained by
-comparing the coefficients of `sᵐ`. -/
+/-- The integral $`\int e^{i(z + yu)} \psi_n(u + x) \psi_m(u) \, du` as an explicit finite sum,
+obtained by comparing the coefficients of $`s^m`. -/
 private theorem integral_cexp_mul_hermiteFunction_mul_hermiteFunction (m n : ℕ) (x y z : ℝ) :
     ∫ u : ℝ, cexp (↑(z + y * u) * I) * hermiteFunction n (u + x) * hermiteFunction m u =
       cexp (↑(z - x * y / 2) * I) * ↑(Real.exp (-((x ^ 2 + y ^ 2) / 2) / 2)) *
@@ -298,9 +306,9 @@ private theorem integral_cexp_mul_hermiteFunction_mul_hermiteFunction (m n : ℕ
     · rw [integral_cexp_mul_hermiteFunction_mul_coherentState]
       ring
 
-/-- **Hermite matrix elements of the Schrödinger representation.** For the Schrödinger operator
-`(U(x, y, z) f)(u) = e^{i(z + yu)} f(u + x)`, the matrix element `⟪ψₘ, U(x, y, z) ψₙ⟫` is
-`hermiteMatrixElement m n x y z`. -/
+/-- *Hermite matrix elements of the Schrödinger representation.* For the Schrödinger operator
+$`(U(x, y, z) f)(u) = e^{i(z + yu)} f(u + x)`, the matrix element
+$`\langle \psi_m, U(x, y, z) \psi_n \rangle` is {lean}`hermiteMatrixElement m n x y z`. -/
 theorem hermiteMatrixElement_eq_integral (m n : ℕ) (x y z : ℝ) :
     hermiteMatrixElement m n x y z =
       ∫ u : ℝ, (hermiteFunction m u : ℂ) *
@@ -309,7 +317,7 @@ theorem hermiteMatrixElement_eq_integral (m n : ℕ) (x y z : ℝ) :
   exact integral_congr_ae (Filter.Eventually.of_forall fun u ↦ by ring)
 
 /-- The Hermite matrix element with the Schrödinger operator moved to the first slot:
-`E_{mn}(x, y, z) = ∫ ψₙ(v) e^{i(z - yx + yv)} ψₘ(v - x) dv`. -/
+$`E_{mn}(x, y, z) = \int \psi_n(v) e^{i(z - yx + yv)} \psi_m(v - x) \, dv`. -/
 theorem hermiteMatrixElement_eq_integral_sub (m n : ℕ) (x y z : ℝ) :
     hermiteMatrixElement m n x y z =
       ∫ v : ℝ, (hermiteFunction n v : ℂ) *
@@ -321,7 +329,7 @@ theorem hermiteMatrixElement_eq_integral_sub (m n : ℕ) (x y z : ℝ) :
   rw [hphase]
   ring
 
-/-- The Hermite matrix elements are bounded by `1`, as the matrix elements of a unitary operator
+/-- The Hermite matrix elements are bounded by $`1`, as the matrix elements of a unitary operator
 between unit vectors. -/
 theorem norm_hermiteMatrixElement_le_one (m n : ℕ) (x y z : ℝ) :
     ‖hermiteMatrixElement m n x y z‖ ≤ 1 := by
@@ -342,9 +350,9 @@ theorem norm_hermiteMatrixElement_le_one (m n : ℕ) (x y z : ℝ) :
         integral_norm_mul_hermiteFunction_le hf m
     _ = 1 := by rw [hone]; norm_num
 
-/-- **The unitarity bound for Laguerre polynomials.** For `n ≤ m` and `A ≥ 0`,
-`(n!/m!)^{1/2} A^{(m-n)/2} e^{-A/2} |L_n^{(m-n)}(A)| ≤ 1`. It is the bound
-`‖E_{mn}(x, 0, 0)‖ ≤ 1` at `x = √(2A)`. -/
+/-- *The unitarity bound for Laguerre polynomials.* For $`n \le m` and $`A \ge 0`,
+$`(n!/m!)^{1/2} A^{(m-n)/2} e^{-A/2} |L_n^{(m-n)}(A)| \le 1`. It is the bound
+$`\|E_{mn}(x, 0, 0)\| \le 1` at $`x = \sqrt{2A}`. -/
 theorem norm_laguerre_le (m n : ℕ) (hnm : n ≤ m) (A : ℝ) (hA : 0 ≤ A) :
     Real.sqrt ((n ! : ℝ) / m !) * A ^ (((m : ℝ) - n) / 2) * Real.exp (-A / 2) *
       |(laguerre ((m : ℝ) - n) n).eval A| ≤ 1 := by

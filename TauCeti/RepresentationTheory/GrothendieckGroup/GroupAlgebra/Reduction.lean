@@ -8,30 +8,36 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.CartanMap.Basic
 public import TauCeti.RepresentationTheory.AsModule
 public import TauCeti.RepresentationTheory.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reduction class of a representation
 
-Let `G` be a monoid, `O` a commutative ring and `k` a commutative `O`-algebra, typically a field.
-A representation `ρ` of `G` on an `O`-module `W` has a **reduction** `k ⊗_O W`, with `G` acting on
-the second factor (`Representation.baseChange`). When it is finitely generated over `k`, for
-instance because `W` is finitely generated over `O`, it has a class
+Let $`G` be a monoid, $`O` a commutative ring and $`k` a commutative $`O`-algebra, typically a
+field. A representation $`\rho` of $`G` on an $`O`-module $`W` has a *reduction* $`k \otimes_O W`,
+with $`G` acting on the second factor ({name}`Representation.baseChange`). When it is finitely
+generated over $`k`, for instance because $`W` is finitely generated over $`O`, it has a class
+({forward}`TauCeti.reductionK0`)
 
-`TauCeti.reductionK0 k ρ = [k ⊗_O W] ∈ G₀(k[G])`
+$$`[k \otimes_O W] \in G_0(k[G])`
 
-in the exact Grothendieck group of finitely generated `k[G]`-modules. Typical cases are `O = ℤ`,
-where `W` is an abelian group, and the residue field `k` of a discrete valuation ring `O`.
+in the exact Grothendieck group of finitely generated $`k[G]`-modules. Typical cases are
+$`O = \mathbb{Z}`, where $`W` is an abelian group, and the residue field $`k` of a discrete
+valuation ring $`O`.
 
 ## Main definitions
 
-* `TauCeti.reductionK0`: the class in `G₀(k[G])` of the reduction `k ⊗_O W`.
+* {forward}`TauCeti.reductionK0`: the class in $`G_0(k[G])` of the reduction $`k \otimes_O W`.
 
 ## Main results
 
-* `TauCeti.reductionK0_congr`: equivalent representations have equal reduction classes.
-* `TauCeti.reductionK0_eq_zero_of_subsingleton`: the reduction class of a zero module is zero.
-* `TauCeti.exactK0_of_asModuleFG_baseChange`: the reduction class is the class of the
-  bundled module `Representation.asModuleFG` of the base-changed representation.
+* {forward}`TauCeti.reductionK0_congr`: equivalent representations have equal reduction classes.
+* {forward}`TauCeti.reductionK0_eq_zero_of_subsingleton`: the reduction class of a zero module is
+  zero.
+* {forward}`TauCeti.exactK0_of_asModuleFG_baseChange`: the reduction class is the class of the
+  bundled module {name}`Representation.asModuleFG` of the base-changed representation.
 -/
 
 public section
@@ -47,15 +53,16 @@ variable (k : Type u) [CommRing k] {G : Type u} [Monoid G] {O : Type*} [CommRing
 
 variable {W : Type u} [AddCommGroup W] [Module O W] [Module.Finite k (k ⊗[O] W)]
 
-/-- **The reduction class** of a representation `ρ` of `G` on an `O`-module `W` whose reduction
-`k ⊗_O W` is finitely generated over `k`, for instance because `W` is finitely generated over `O`:
-the class in `G₀(k[G])` of its scalar extension `k ⊗_O W`, with `G` acting on the second factor.
-For `O = ℤ`, `W` is an abelian group. -/
+/-- *The reduction class* of a representation {lean}`ρ` of {lean}`G` on an {lean}`O`-module
+{lean}`W` whose reduction $`k \otimes_O W` is finitely generated over {lean}`k`, for instance
+because {lean}`W` is finitely generated over {lean}`O`: the class in $`G_0(k[G])` of its scalar
+extension $`k \otimes_O W`, with {lean}`G` acting on the second factor. For $`O = \mathbb{Z}`,
+{lean}`W` is an abelian group. -/
 noncomputable def reductionK0 (ρ : Representation O G W) :
     ExactK0 (finiteModulesExactStructure k[G]) :=
   ExactK0.of (Representation.asModuleFG (Representation.baseChange k ρ))
 
-/-- The reduction class is the class of the `k[G]`-module of the base-changed representation. -/
+/-- The reduction class is the class of the $`k[G]`-module of the base-changed representation. -/
 theorem reductionK0_def (ρ : Representation O G W) :
     reductionK0 k ρ = ExactK0.of (FGModuleCat.of k[G] (Representation.baseChange k ρ).asModule) :=
   (rfl)
@@ -98,7 +105,7 @@ section Prod
 
 variable {W X : Type u} [AddCommGroup W] [Module O W] [AddCommGroup X] [Module O X]
 
-/-- **The reduction class of a product.** The reduction of a direct sum (product) of two
+/-- *The reduction class of a product.* The reduction of a direct sum (product) of two
 representations has class the sum of the classes of the reductions. -/
 theorem reductionK0_prod [Module.Finite k (k ⊗[O] W)] [Module.Finite k (k ⊗[O] X)]
     (ρ : Representation O G W) (σ : Representation O G X) :

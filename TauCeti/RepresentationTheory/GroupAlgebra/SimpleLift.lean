@@ -20,35 +20,37 @@ import TauCeti.RepresentationTheory.AsModule
 import TauCeti.RepresentationTheory.GroupAlgebra.ProjectiveLift
 import TauCeti.RepresentationTheory.OfModule
 import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Simple modules over groups of order prime to `p` lift to simple lattices
+# Simple modules over groups of order prime to $`p` lift to simple lattices
 
-Let `O` be a complete discrete valuation ring, with residue field `k` of
-characteristic `p`, and let `K` be a fraction field of `O`. Let `H` be a group of order
-prime to `p`. Every simple `k[H]`-module is the reduction of a
-representation of `H` on a free `O`-module of finite rank whose generic
-fibre is a simple `K[H]`-module.
+Let $`O` be a complete discrete valuation ring, with residue field $`k` of
+characteristic $`p`, and let $`K` be a fraction field of $`O`. Let $`H` be a group of order
+prime to $`p`. Every simple $`k[H]`-module is the reduction of a
+representation of $`H` on a free $`O`-module of finite rank whose generic
+fibre is a simple $`K[H]`-module.
 
-This is the lifting step to the fraction field of `O` for simple modules over
-groups of order prime to `p`. Together with the descent of simple modules to a
-`p'`-quotient, it produces the lattices whose reduction classes compute the
+This is the lifting step to the fraction field of $`O` for simple modules over
+groups of order prime to $`p`. Together with the descent of simple modules to a
+$`p'`-quotient, it produces the lattices whose reduction classes compute the
 decomposition map on Grothendieck groups. The generic-fibre criterion used
 here is recorded separately in
-`TauCeti.RepresentationTheory.BaseChange.FractionRing`.
+{module}`TauCeti.RepresentationTheory.BaseChange.FractionRing`.
 
 ## Main results
 
-* `TauCeti.exists_representation_and_baseChange_isSimpleModule_and_nonempty_linearEquiv_baseChange`:
-  a simple `k[H]`-module, for `H` of order prime to `p`, is the reduction of
-  a representation of `H` on a free `O`-module of finite rank with simple
-  generic fibre.
+* {forward}`TauCeti.exists_representation_and_baseChange_isSimpleModule_and_nonempty_linearEquiv_baseChange`:
+  a simple $`k[H]`-module, for $`H` of order prime to $`p`, is the reduction of a representation of
+  $`H` on a free $`O`-module of finite rank with simple generic fibre.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Graduate Texts in Mathematics 42,
+* J.-P. Serre, _Linear Representations of Finite Groups_, Graduate Texts in Mathematics 42,
   Springer (1977), Part III, §15.5 and §16.1.
-* P. Webb, *A Course in Finite Group Representation Theory*, Cambridge University Press (2016),
+* P. Webb, _A Course in Finite Group Representation Theory_, Cambridge University Press (2016),
   §9.4.
 -/
 
@@ -61,12 +63,12 @@ universe u
 
 namespace TauCeti
 
-/-- **A simple module over a group of order prime to `p` lifts to a simple lattice.** Let `O`
-be a complete discrete valuation ring, with residue field `k` of characteristic `p` and
-fraction field `K`, and let `H` be a group of order prime to `p`. Every simple
-`k[H]`-module `T` is the reduction of a representation `ρ` of `H` on a free
-`O`-module `W` of finite rank, whose generic fibre `K ⊗_O W` is a simple `K[H]`-module: the
-reduction `k ⊗_O W` is linearly equivalent to `T` over `k[H]`. -/
+/-- *A simple module over a group of order prime to {lean}`p` lifts to a simple lattice.* Let
+{lean}`O` be a complete discrete valuation ring, with residue field $`k` of characteristic {lean}`p`
+and fraction field {lean}`K`, and let {lean}`H` be a group of order prime to {lean}`p`. Every simple
+$`k[H]`-module {lean}`T` is the reduction of a representation $`\rho` of {lean}`H` on a free
+{lean}`O`-module $`W` of finite rank, whose generic fibre $`K \otimes_O W` is a simple
+$`K[H]`-module: the reduction $`k \otimes_O W` is linearly equivalent to {lean}`T` over $`k[H]`. -/
 theorem exists_representation_and_baseChange_isSimpleModule_and_nonempty_linearEquiv_baseChange
     {O : Type u} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
     [IsAdicComplete (IsLocalRing.maximalIdeal O) O]

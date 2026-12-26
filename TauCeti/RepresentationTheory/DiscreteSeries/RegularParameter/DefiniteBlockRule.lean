@@ -9,37 +9,50 @@ public import TauCeti.RepresentationTheory.DiscreteSeries.BlockRule
 public import TauCeti.RepresentationTheory.DiscreteSeries.RegularParameter.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The block rule for definite signs and Harish-Chandra parameters
 
-Let `card ι < card ι'` and let `κ` have no columns of height strictly between `card ι` and
-`card ι'`. The weight `(κ, e_b + κ (card ι))` of `U(card ι)` goes up to the weights `(κ, e_a)` of
-`U(card ι')`: if `l` is the doubled Harish-Chandra parameter of `(κ, e_b + κ (card ι))`, then for
-all signs `1` and every gap, the block rule `TauCeti.DiscreteSeries.IsBlockRule` with the character
-shifts `e_a`, `e_b` relates `l` to `l'` exactly when `l'` is the doubled Harish-Chandra parameter of
-`(κ, e_a)`. After the shifts, the first `card ι` entries of the standard decreasing sequence of
-`(κ, e_a)` in rank `card ι'` are those of `l`, all positive, and the others form the block
-`[card ι' - card ι]`. With constant signs the gap condition is automatic
-(`TauCeti.IsDoubledHCParameter.hasGap`), and the sign conditions hold because the common shifted
-entries are positive.
+Let $`\operatorname{card} \iota < \operatorname{card} \iota'` and let $`\kappa` have no columns of
+height strictly between $`\operatorname{card} \iota` and $`\operatorname{card} \iota'`. The weight
+$`(\kappa, e_b + \kappa(\operatorname{card} \iota))` of $`U(\operatorname{card} \iota)` goes up to
+the weights $`(\kappa, e_a)` of $`U(\operatorname{card} \iota')`: if $`l` is the doubled
+Harish-Chandra parameter of $`(\kappa, e_b + \kappa(\operatorname{card} \iota))`, then for all signs
+$`1` and every gap, the block rule {name}`TauCeti.DiscreteSeries.IsBlockRule` with the character
+shifts $`e_a`, $`e_b` relates $`l` to $`l'` exactly when $`l'` is the doubled Harish-Chandra
+parameter of $`(\kappa, e_a)`. After the shifts, the first $`\operatorname{card} \iota` entries of
+the standard decreasing sequence of $`(\kappa, e_a)` in rank $`\operatorname{card} \iota'` are those
+of $`l`, all positive, and the others form the block
+$`[\operatorname{card} \iota' - \operatorname{card} \iota]`. With constant signs the gap condition
+is automatic ({forward}`TauCeti.IsDoubledHCParameter.hasGap`), and the sign conditions hold because
+the common shifted entries are positive.
 
 ## Main results
 
-* `TauCeti.IsDoubledHCParameter.hasGap`: a doubled parameter with constant signs has every gap.
-* `TauCeti.IsDoubledHCParameter.isBlockRule_one_one_iff`: the block rule for the signs `1` relates
-  the doubled parameter of `(κ, e_b + κ (card ι))` to exactly the doubled parameters of
-  `(κ, e_a)`.
+* {forward}`TauCeti.IsDoubledHCParameter.hasGap`: a doubled parameter with constant signs has every
+  gap.
+* {forward}`TauCeti.IsDoubledHCParameter.isBlockRule_one_one_iff`: the block rule for the signs $`1`
+  relates the doubled parameter of $`(\kappa, e_b + \kappa(\operatorname{card} \iota))` to exactly
+  the doubled parameters of $`(\kappa, e_a)`.
 
 ## References
 
 * Adapted from grh-lean (https://github.com/lsernau/grh-lean, commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-  `grh/src/Lib/Weil/CompactLift/DefiniteThetaLift.lean`: `New.IsHCParam.image_comp_eq` (here
-  `TauCeti.IsDoubledHCParameter.image_univ_eq`) and
-  `New.IsHCParam.paramsCorrespond_iff`, at a single place and for every gap, with the definitions
-  `New.ParamsCorrespond` of `grh/src/Lib/Weil/Lift.lean` and `New.IsLiftWeight` of
-  `grh/src/Lib/Weil/CompactLift/ThetaKernelDefs.lean`.
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), [grh/src/Lib/Weil/CompactLift/DefiniteThetaLift.lean][DefiniteThetaLift]: the source's lemma
+  on the image of a composition for Harish-Chandra parameters (here
+  {name}`TauCeti.IsDoubledHCParameter.image_univ_eq`) and the source's characterization of
+  corresponding parameters for Harish-Chandra parameters, at a single place and for every gap, with
+  the definitions New.ParamsCorrespond of [grh/src/Lib/Weil/Lift.lean][Lift] and New.IsLiftWeight of
+  [grh/src/Lib/Weil/CompactLift/ThetaKernelDefs.lean][ThetaKernelDefs].
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[DefiniteThetaLift]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/CompactLift/DefiniteThetaLift.lean
+[Lift]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/Lift.lean
+[ThetaKernelDefs]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/CompactLift/ThetaKernelDefs.lean
 -/
 
 public section
@@ -50,16 +63,16 @@ namespace TauCeti.IsDoubledHCParameter
 
 variable {ι : Type*} [Fintype ι] {κ : ℕ → ℕ} {e : ℤ} {l : ι → ℤ}
 
-/-- A doubled parameter, with the same sign `u` at every index, has every gap. -/
+/-- A doubled parameter, with the same sign {lean}`u` at every index, has every gap. -/
 theorem hasGap (h : IsDoubledHCParameter κ e l) (gap : ℕ) (u : ℤˣ) :
     HasGap gap (fun _ ↦ u) l :=
   ⟨h.injective, h.even_add_card_sub_one, fun _ _ hne ↦ (hne rfl).elim⟩
 
-/-- **The block rule for definite signs.** Let `card ι < card ι'`, let `κ` have no columns of
-height strictly between `card ι` and `card ι'`, and let `l` be the doubled Harish-Chandra parameter
-of `(κ, e_b + κ (card ι))`. For the signs `1` and every gap, the block rule with the character
-shifts `e_a`, `e_b` holds for `l` and `l'` if and only if `l'` is the doubled Harish-Chandra
-parameter of `(κ, e_a)`. -/
+/-- *The block rule for definite signs.* Let {lean}`card ι < card ι'`, let {lean}`κ` have no columns
+of height strictly between {lean}`card ι` and {lean}`card ι'`, and let {lean}`l` be the doubled
+Harish-Chandra parameter of $`(\kappa, e_b + \kappa(\operatorname{card} \iota))`. For the signs $`1`
+and every gap, the block rule with the character shifts $`e_a`, $`e_b` holds for {lean}`l` and
+{lean}`l'` if and only if {lean}`l'` is the doubled Harish-Chandra parameter of $`(\kappa, e_a)`. -/
 theorem isBlockRule_one_one_iff {ι' : Type*} [Fintype ι'] {ea eb : ℤ} {l' : ι' → ℤ}
     (hl : IsDoubledHCParameter κ (eb + κ (card ι)) l) (hlt : card ι < card ι')
     (hκ : ∀ h, card ι < h → h < card ι' → κ h = 0) (gap : ℕ) :

@@ -10,44 +10,47 @@ public import TauCeti.RepresentationTheory.GroupAlgebra.Split
 public import TauCeti.RingTheory.Semisimple.Wedderburn.Jacobson
 import Mathlib.RingTheory.Artinian.Ring
 import Mathlib.RingTheory.SimpleRing.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The simple modules of a group algebra and the `p`-regular classes
+# The simple modules of a group algebra and the $`p`-regular classes
 
-Over a field `k` of characteristic `p` that splits the finite group `G`, in the form
-`k[G] / rad k[G] ≅ ∏_{i ∈ ι} M_{n_i}(k)`, the simple `k[G]`-modules are, up to isomorphism, one
-simple left ideal of `k[G] / rad k[G]` for each `i`, and `ι` has as many elements as `G` has
-`p`-regular conjugacy classes (Webb, Theorem 9.3.6): the first statement is
-`RingEquiv.exists_simpleSubmodule_quotient_jacobson_of_pi`, the second
-`TauCeti.card_eq_card_pRegularConjClasses_of_algEquiv_pi_matrix`. Such a presentation exists over
-every field that splits `G`, in the sense that every simple finite-dimensional representation of
-`G` has a one-dimensional endomorphism space
-(`TauCeti.nonempty_splitWedderburnAlgebraPresentation_quotient_jacobson_of_scalarSchur`), in
+Over a field $`k` of characteristic $`p` that splits the finite group $`G`, in the form
+$`k[G] / \operatorname{rad} k[G] \cong \prod_{i \in \iota} M_{n_i}(k)`, the simple $`k[G]`-modules
+are, up to isomorphism, one simple left ideal of $`k[G] / \operatorname{rad} k[G]` for each $`i`,
+and $`\iota` has as many elements as $`G` has $`p`-regular conjugacy classes (Webb, Theorem 9.3.6):
+the first statement is {name}`RingEquiv.exists_simpleSubmodule_quotient_jacobson_of_pi`, the second
+{name}`TauCeti.card_eq_card_pRegularConjClasses_of_algEquiv_pi_matrix`. Such a presentation exists
+over every field that splits $`G`, in the sense that every simple finite-dimensional representation
+of $`G` has a one-dimensional endomorphism space
+({name}`TauCeti.nonempty_splitWedderburnAlgebraPresentation_quotient_jacobson_of_scalarSchur`), in
 particular over an algebraically closed field. So a family of pairwise non-isomorphic simple
-`k[G]`-modules has at most as many members as `G` has `p`-regular classes, and some such family
+$`k[G]`-modules has at most as many members as $`G` has $`p`-regular classes, and some such family
 has exactly that many and contains every simple module up to isomorphism.
 
 ## Main results
 
-* `TauCeti.exists_algEquiv_pi_matrix_card_eq_card_pRegularConjClasses_of_scalarSchur`: over a
-  splitting field of characteristic `p`, `k[G] / rad k[G]` is a product of as many matrix
-  algebras over `k` as `G` has `p`-regular classes;
-  `TauCeti.exists_algEquiv_pi_matrix_card_eq_card_pRegularConjClasses` is the algebraically
+* {forward}`TauCeti.exists_algEquiv_pi_matrix_card_eq_card_pRegularConjClasses_of_scalarSchur`: over
+  a splitting field of characteristic $`p`, $`k[G] / \operatorname{rad} k[G]` is a product of as
+  many matrix algebras over $`k` as $`G` has $`p`-regular classes;
+  {forward}`TauCeti.exists_algEquiv_pi_matrix_card_eq_card_pRegularConjClasses` is the algebraically
   closed case.
-* `TauCeti.exists_simpleSubmodule_fin_card_pRegularConjClasses_of_scalarSchur`: over a splitting
-  field of characteristic `p`, simple `k[G]`-modules indexed by `Fin` of the number of
-  `p`-regular classes, pairwise non-isomorphic, such that every simple `k[G]`-module is
-  isomorphic to one of them; `TauCeti.exists_simpleSubmodule_fin_card_pRegularConjClasses` is the
+* {forward}`TauCeti.exists_simpleSubmodule_fin_card_pRegularConjClasses_of_scalarSchur`: over a
+  splitting field of characteristic $`p`, simple $`k[G]`-modules indexed by {name}`Fin` of the
+  number of $`p`-regular classes, pairwise non-isomorphic, such that every simple $`k[G]`-module is
+  isomorphic to one of them; {forward}`TauCeti.exists_simpleSubmodule_fin_card_pRegularConjClasses`
+  is the algebraically closed case.
+* {forward}`TauCeti.finite_and_card_le_card_pRegularConjClasses_of_isSimpleModule_of_scalarSchur`:
+  over a splitting field of characteristic $`p`, a family of pairwise non-isomorphic simple
+  $`k[G]`-modules is finite and has at most as many members as $`G` has $`p`-regular classes;
+  {forward}`TauCeti.finite_and_card_le_card_pRegularConjClasses_of_isSimpleModule` is the
   algebraically closed case.
-* `TauCeti.finite_and_card_le_card_pRegularConjClasses_of_isSimpleModule_of_scalarSchur`: over a
-  splitting field of characteristic `p`, a family of pairwise non-isomorphic simple
-  `k[G]`-modules is finite and has at most as many members as `G` has `p`-regular classes;
-  `TauCeti.finite_and_card_le_card_pRegularConjClasses_of_isSimpleModule` is the algebraically
-  closed case.
 
 ## References
 
-* P. Webb, *A Course in Finite Group Representation Theory*, Cambridge Studies in Advanced
+* P. Webb, _A Course in Finite Group Representation Theory_, Cambridge Studies in Advanced
   Mathematics 161, Cambridge University Press, 2016, Theorem 9.3.6.
 -/
 
@@ -61,10 +64,11 @@ variable (p : ℕ) [hp : Fact p.Prime] (k : Type*) [Field k] [CharP k p] {G : Ty
   [Finite G]
 
 include hp in
-/-- **The count over a splitting field** (Webb, Theorem 9.3.6): if every simple finite-dimensional
-representation of `G` over the field `k` of characteristic `p` has a one-dimensional endomorphism
-space, then `k[G] / rad k[G]` is a product of as many matrix algebras over `k` as the finite group
-`G` has `p`-regular conjugacy classes. -/
+/-- *The count over a splitting field* (Webb, Theorem 9.3.6): if every simple finite-dimensional
+representation of {lean}`G` over the field {lean}`k` of characteristic {lean}`p` has a
+one-dimensional endomorphism space, then $`k[G] / \operatorname{rad} k[G]` is a product of as many
+matrix algebras over {lean}`k` as the finite group {lean}`G` has {lean}`p`-regular conjugacy
+classes. -/
 theorem exists_algEquiv_pi_matrix_card_eq_card_pRegularConjClasses_of_scalarSchur
     (hk : ∀ V : FDRep k G, Simple V → Module.finrank k (V ⟶ V) = 1) :
     ∃ d : Fin (Nat.card (pRegularConjClasses p G)) → ℕ, (∀ i, NeZero (d i)) ∧
@@ -78,8 +82,9 @@ theorem exists_algEquiv_pi_matrix_card_eq_card_pRegularConjClasses_of_scalarSchu
   exact ⟨d, fun _ ↦ inferInstance, ⟨e⟩⟩
 
 include hp in
-/-- Over an algebraically closed field `k` of characteristic `p`, `k[G] / rad k[G]` is a product
-of as many matrix algebras over `k` as the finite group `G` has `p`-regular conjugacy classes. -/
+/-- Over an algebraically closed field {lean}`k` of characteristic {lean}`p`,
+$`k[G] / \operatorname{rad} k[G]` is a product of as many matrix algebras over {lean}`k` as the
+finite group {lean}`G` has {lean}`p`-regular conjugacy classes. -/
 theorem exists_algEquiv_pi_matrix_card_eq_card_pRegularConjClasses [IsAlgClosed k] :
     ∃ d : Fin (Nat.card (pRegularConjClasses p G)) → ℕ, (∀ i, NeZero (d i)) ∧
       Nonempty ((MonoidAlgebra k G ⧸ Ring.jacobson (MonoidAlgebra k G)) ≃ₐ[k]
@@ -88,11 +93,12 @@ theorem exists_algEquiv_pi_matrix_card_eq_card_pRegularConjClasses [IsAlgClosed 
     fun V _ ↦ finrank_endomorphism_simple_eq_one k V
 
 include hp in
-/-- **The simple modules of a group algebra over a splitting field** (Webb, Theorem 9.3.6): if
-every simple finite-dimensional representation of `G` over the field `k` of characteristic `p` has
-a one-dimensional endomorphism space, there are as many pairwise non-isomorphic simple
-`k[G]`-modules `S i`, left ideals of `k[G] / rad k[G]`, as `G` has `p`-regular conjugacy classes,
-and every simple `k[G]`-module is isomorphic to one of them. -/
+/-- *The simple modules of a group algebra over a splitting field* (Webb, Theorem 9.3.6): if every
+simple finite-dimensional representation of {lean}`G` over the field {lean}`k` of characteristic
+{lean}`p` has a one-dimensional endomorphism space, there are as many pairwise non-isomorphic simple
+$`k[G]`-modules $`S(i)`, left ideals of $`k[G] / \operatorname{rad} k[G]`, as {lean}`G` has
+{lean}`p`-regular conjugacy classes, and every simple $`k[G]`-module is isomorphic to one of them.
+-/
 theorem exists_simpleSubmodule_fin_card_pRegularConjClasses_of_scalarSchur
     (hk : ∀ V : FDRep k G, Simple V → Module.finrank k (V ⟶ V) = 1) :
     ∃ S : Fin (Nat.card (pRegularConjClasses p G)) →
@@ -110,10 +116,11 @@ theorem exists_simpleSubmodule_fin_card_pRegularConjClasses_of_scalarSchur
   exact e.toRingEquiv.exists_simpleSubmodule_quotient_jacobson_of_pi
 
 include hp in
-/-- **The simple modules of a group algebra over an algebraically closed field** (Webb,
-Theorem 9.3.6): over an algebraically closed field `k` of characteristic `p` there are as many
-pairwise non-isomorphic simple `k[G]`-modules `S i`, left ideals of `k[G] / rad k[G]`, as `G` has
-`p`-regular conjugacy classes, and every simple `k[G]`-module is isomorphic to one of them. -/
+/-- *The simple modules of a group algebra over an algebraically closed field* (Webb, Theorem
+9.3.6): over an algebraically closed field {lean}`k` of characteristic {lean}`p` there are as many
+pairwise non-isomorphic simple $`k[G]`-modules $`S(i)`, left ideals of
+$`k[G] / \operatorname{rad} k[G]`, as {lean}`G` has {lean}`p`-regular conjugacy classes, and every
+simple $`k[G]`-module is isomorphic to one of them. -/
 theorem exists_simpleSubmodule_fin_card_pRegularConjClasses [IsAlgClosed k] :
     ∃ S : Fin (Nat.card (pRegularConjClasses p G)) →
         Submodule (MonoidAlgebra k G ⧸ Ring.jacobson (MonoidAlgebra k G))
@@ -126,12 +133,13 @@ theorem exists_simpleSubmodule_fin_card_pRegularConjClasses [IsAlgClosed k] :
     fun V _ ↦ finrank_endomorphism_simple_eq_one k V
 
 include hp in
-/-- **At most as many simple modules as `p`-regular classes over a splitting field**: if every
-simple finite-dimensional representation of `G` over the field `k` of characteristic `p` has a
-one-dimensional endomorphism space, a family of pairwise non-isomorphic simple `k[G]`-modules is
-finite and has at most as many members as `G` has `p`-regular conjugacy classes. With
-`TauCeti.exists_simpleSubmodule_fin_card_pRegularConjClasses_of_scalarSchur` the bound is attained
-by a family containing every simple module up to isomorphism. -/
+/-- *At most as many simple modules as {lean}`p`-regular classes over a splitting field*: if every
+simple finite-dimensional representation of {lean}`G` over the field {lean}`k` of characteristic
+{lean}`p` has a one-dimensional endomorphism space, a family of pairwise non-isomorphic simple
+$`k[G]`-modules is finite and has at most as many members as {lean}`G` has {lean}`p`-regular
+conjugacy classes. With
+{name}`TauCeti.exists_simpleSubmodule_fin_card_pRegularConjClasses_of_scalarSchur` the bound is
+attained by a family containing every simple module up to isomorphism. -/
 theorem finite_and_card_le_card_pRegularConjClasses_of_isSimpleModule_of_scalarSchur
     (hk : ∀ V : FDRep k G, Simple V → Module.finrank k (V ⟶ V) = 1) {ι : Type*}
     (T : ι → Type*) [∀ i, AddCommGroup (T i)] [∀ i, Module (MonoidAlgebra k G) (T i)]
@@ -150,11 +158,11 @@ theorem finite_and_card_le_card_pRegularConjClasses_of_isSimpleModule_of_scalarS
   simpa using Nat.card_le_card_of_injective f hinj
 
 include hp in
-/-- **At most as many simple modules as `p`-regular classes**: over an algebraically closed field
-`k` of characteristic `p`, a family of pairwise non-isomorphic simple `k[G]`-modules is finite and
-has at most as many members as `G` has `p`-regular conjugacy classes. With
-`TauCeti.exists_simpleSubmodule_fin_card_pRegularConjClasses` the bound is attained by a family
-containing every simple module up to isomorphism. -/
+/-- *At most as many simple modules as {lean}`p`-regular classes*: over an algebraically closed
+field {lean}`k` of characteristic {lean}`p`, a family of pairwise non-isomorphic simple
+$`k[G]`-modules is finite and has at most as many members as {lean}`G` has {lean}`p`-regular
+conjugacy classes. With {name}`TauCeti.exists_simpleSubmodule_fin_card_pRegularConjClasses` the
+bound is attained by a family containing every simple module up to isomorphism. -/
 theorem finite_and_card_le_card_pRegularConjClasses_of_isSimpleModule [IsAlgClosed k] {ι : Type*}
     (T : ι → Type*) [∀ i, AddCommGroup (T i)] [∀ i, Module (MonoidAlgebra k G) (T i)]
     [∀ i, IsSimpleModule (MonoidAlgebra k G) (T i)]

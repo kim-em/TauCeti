@@ -9,17 +9,19 @@ public import TauCeti.RepresentationTheory.Symmetric.Modular.Three
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Projection
 import TauCeti.RepresentationTheory.Induction.PointStabilizer
 
+set_option doc.verso true
+
 /-!
 # Composition factors of the S₃ permutation module in characteristic three
 
-The standard module has a trivial submodule with sign quotient. The augmentation sequence
-then gives `[k³] = 2[k] + [sgn]` in the exact Grothendieck group. The permutation module is
-induced from a point stabilizer, so this also evaluates induction of its trivial line.
-All equalities below are in the integral Grothendieck group, rather than in field-valued traces.
+The standard module has a trivial submodule with sign quotient. The augmentation sequence then gives
+$`[k^3] = 2[k] + [\operatorname{sgn}]` in the exact Grothendieck group. The permutation module is
+induced from a point stabilizer, so this also evaluates induction of its trivial line. All
+equalities below are in the integral Grothendieck group, rather than in field-valued traces.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Part III, §14.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Part III, §14.
 -/
 
 public section

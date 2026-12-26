@@ -8,34 +8,41 @@ module
 public import TauCeti.RepresentationTheory.CharacterTable.VirtualCharacter
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import TauCeti.GroupTheory.SpecificGroups.Cyclic.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Virtual characters of a cyclic group that are signs off a subgroup
 
-Let `G` be a finite cyclic group, `H` a subgroup and `φ` a virtual character of `G` over an
-algebraically closed field of characteristic zero, with `φ(g⁻¹) = φ(g)` for all `g` and
-`φ(g) = ±1` for every `g ∉ H`. Then there are a sign `ε` and a linear character `θ` of `G` with
-`θ² = 1` such that `φ(g) = ε θ(g)` for all `g ∉ H`. This is the arithmetic step in Glauberman's
-restriction formula for a cyclic acting group.
+Let $`G` be a finite cyclic group, $`H` a subgroup and $`\varphi` a virtual character of $`G` over
+an algebraically closed field of characteristic zero, with $`\varphi(g^{-1}) = \varphi(g)` for all
+$`g` and $`\varphi(g) = \pm1` for every $`g \notin H`. Then there are a sign $`\varepsilon` and a
+linear character $`\theta` of $`G` with $`\theta^2 = 1` such that
+$`\varphi(g) = \varepsilon \theta(g)` for all $`g \notin H`. This is the arithmetic step in
+Glauberman's restriction formula for a cyclic acting group.
 
-The proof takes a character `ξ` of `G` with kernel `H`
-(`IsCyclic.exists_monoidHom_eq_one_iff`). The virtual character `D = φ (1 - ξ)` vanishes on `H`, and
-at `g ∉ H` its norm contributions are those of `1 - ξ`, so `D` has norm `2`
-(`TauCeti.inv_natCard_mul_sum_one_sub_mul_one_sub_inv_eq_two`) and degree `0`. Hence `D = α₁ - α₂`
-for distinct linear characters `α₁, α₂`
-(`TauCeti.exists_ne_and_eq_irreducibleCharacter_sub_irreducibleCharacter`). Comparing the values
-at `g` and `g⁻¹` gives `α₁ α₂ = ξ` off `H`, and at a generator `a` either `α₁(a) = φ(a)` or
-`α₂(a) = -φ(a)`; in the first case `θ = α₁` and `ε = 1`, in the second `θ = α₂` and `ε = -1`.
+The proof takes a character $`\xi` of $`G` with kernel $`H`
+({name}`IsCyclic.exists_monoidHom_eq_one_iff`). The virtual character $`D = \varphi (1 - \xi)`
+vanishes on $`H`, and at $`g \notin H` its norm contributions are those of $`1 - \xi`, so $`D` has
+norm $`2` ({name}`TauCeti.inv_natCard_mul_sum_one_sub_mul_one_sub_inv_eq_two`) and degree $`0`.
+Hence $`D = \alpha_1 - \alpha_2` for distinct linear characters $`\alpha_1, \alpha_2`
+({name}`TauCeti.exists_ne_and_eq_irreducibleCharacter_sub_irreducibleCharacter`). Comparing the
+values at $`g` and $`g^{-1}` gives $`\alpha_1 \alpha_2 = \xi` off $`H`, and at a generator $`a`
+either $`\alpha_1(a) = \varphi(a)` or $`\alpha_2(a) = -\varphi(a)`; in the first case
+$`\theta = \alpha_1` and $`\varepsilon = 1`, in the second $`\theta = \alpha_2` and
+$`\varepsilon = -1`.
 
 ## Main results
 
-* `TauCeti.exists_sign_mul_monoidHom_of_forall_notMem`: a virtual character of a cyclic group that
-  is a sign off a subgroup `H`, with `φ(g⁻¹) = φ(g)`, is `ε θ` off `H` for a sign `ε` and a linear
-  character `θ` with `θ² = 1`.
+* {forward}`TauCeti.exists_sign_mul_monoidHom_of_forall_notMem`: a virtual character of a cyclic
+  group that is a sign off a subgroup $`H`, with $`\varphi(g^{-1}) = \varphi(g)`, is
+  $`\varepsilon \theta` off $`H` for a sign $`\varepsilon` and a linear character $`\theta` with
+  $`\theta^2 = 1`.
 
 ## References
 
-* G. Glauberman, *Correspondences of characters for relatively prime operator groups*,
+* G. Glauberman, _Correspondences of characters for relatively prime operator groups_,
   Canad. J. Math. 20 (1968), 1465–1488, proof of Corollary 5, p. 1474.
 -/
 
@@ -45,8 +52,9 @@ namespace TauCeti
 
 variable {k G : Type*} [Field k] [Group G]
 
-/-- At a point where `ε = ±1`, `x ≠ 1` and the linear-character values `u, v` satisfy
-`ε (1 - x) = u - v` and `ε (1 - x⁻¹) = u⁻¹ - v⁻¹`, we have `u v = x`. -/
+/-- At a point where $`\varepsilon = \pm1`, $`x \ne 1` and the linear-character values $`u, v`
+satisfy $`\varepsilon (1 - x) = u - v` and $`\varepsilon (1 - x^{-1}) = u^{-1} - v^{-1}`, we have
+{lean}`u * v = x`. -/
 private theorem mul_eq_of_sub_eq {e x u v : k} (he : e * e = 1) (hx : x ≠ 1) (hx0 : x ≠ 0)
     (hu : u ≠ 0) (hv : v ≠ 0) (h₁ : e * (1 - x) = u - v) (h₂ : e * (1 - x⁻¹) = u⁻¹ - v⁻¹) :
     u * v = x := by
@@ -77,9 +85,10 @@ private theorem sign_mul_eq_of_generator {H : Subgroup G} {φ : G → k}
 
 variable [IsAlgClosed k] [CharZero k]
 
-/-- **The norm-`2` step.** If `ξ` is a nontrivial linear character with kernel `H` and `φ` is a
-virtual character with `φ(g⁻¹) = φ(g)` and `φ(g)² = 1` off `H`, then `φ (1 - ξ)` vanishes on `H`
-and has the norm `2` of `1 - ξ`, so it is a difference `α - β` of linear characters. -/
+/-- *The norm-$`2` step.* If {lean}`ξ` is a nontrivial linear character with kernel {lean}`H` and
+{lean}`φ` is a virtual character with $`\varphi(g^{-1}) = \varphi(g)` and $`\varphi(g)^2 = 1` off
+{lean}`H`, then $`\varphi (1 - \xi)` vanishes on {lean}`H` and has the norm $`2` of $`1 - \xi`, so
+it is a difference $`\alpha - \beta` of linear characters. -/
 private theorem exists_monoidHom_sub_eq_mul_one_sub [Finite G] [IsMulCommutative G]
     {H : Subgroup G} {φ : G → k} (hφ : φ ∈ virtualCharacters k G)
     (hinv : ∀ g, φ g⁻¹ = φ g) {ξ : G →* kˣ} (hξ1 : ∀ g, (ξ g : k) = 1 ↔ g ∈ H) (hξne : ξ ≠ 1)
@@ -109,10 +118,11 @@ private theorem exists_monoidHom_sub_eq_mul_one_sub [Finite G] [IsMulCommutative
     (irreducibleCharacter_mem k q)
   exact ⟨α, β, fun g => by simpa [D, hα, hβ] using congrFun hpq g⟩
 
-/-- **A virtual character of a cyclic group that is a sign off a subgroup** (Glauberman 1968,
-proof of Corollary 5, p. 1474). Let `G` be finite cyclic, `H` a subgroup and `φ` a virtual
-character with `φ(g⁻¹) = φ(g)` for all `g` and `φ(g) = ±1` for `g ∉ H`. Then there are a sign `ε`
-and a linear character `θ` with `θ² = 1` such that `φ(g) = ε θ(g)` for every `g ∉ H`. -/
+/-- *A virtual character of a cyclic group that is a sign off a subgroup* (Glauberman 1968, proof of
+Corollary 5, p. 1474). Let {lean}`G` be finite cyclic, {lean}`H` a subgroup and {lean}`φ` a virtual
+character with $`\varphi(g^{-1}) = \varphi(g)` for all $`g` and $`\varphi(g) = \pm1` for
+$`g \notin H`. Then there are a sign $`\varepsilon` and a linear character $`\theta` with
+$`\theta^2 = 1` such that $`\varphi(g) = \varepsilon \theta(g)` for every $`g \notin H`. -/
 theorem exists_sign_mul_monoidHom_of_forall_notMem [Finite G] [IsCyclic G] (H : Subgroup G)
     {φ : G → k}
     (hφ : φ ∈ virtualCharacters k G) (hinv : ∀ g, φ g⁻¹ = φ g)

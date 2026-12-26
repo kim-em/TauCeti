@@ -13,84 +13,96 @@ public import TauCeti.Algebra.MonoidAlgebra.SubgroupCharSum
 public import TauCeti.GroupTheory.FiniteAbelian.CharacterOrthogonality
 public import TauCeti.RepresentationTheory.LinearCharacter.Eigenspace
 public import TauCeti.RingTheory.Idempotents.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Character idempotents of a finite group algebra
 
-Let `H` be a finite group, `O` a commutative ring and `χ : H →* Oˣ` a character of `H` with values
-in `O`. The **character idempotent** of `χ` is the element
+Let $`H` be a finite group, $`O` a commutative ring and $`\chi \colon H \to O^{\times}` (a monoid
+homomorphism) a character of $`H` with values in $`O`. The *character idempotent* of $`\chi` is the
+element
 
-`e_χ = (#H)⁻¹ ∑_{a ∈ H} χ(a)⁻¹ a`
+$`e_{\chi} = (\#H)^{-1} \sum_{a \in H} \chi(a)^{-1} a`
 
-of the group algebra `O[H]`, here `TauCeti.charIdempotent χ`, where `(#H)⁻¹` is
-`Ring.inverse (#H)`. It is meaningful when the order of `H` is a unit of `O`, which is the
-hypothesis `hH` of every statement below that needs it. A typical instance is `O = ℤ_p` and
-`H = μ_{p-1}`, the torsion subgroup of `ℤ_pˣ` for odd `p`: its order `p - 1` is a unit of `ℤ_p`
-and its characters take values in `μ_{p-1} ⊂ ℤ_p`.
+of the group algebra $`O[H]`, here {forward}`TauCeti.charIdempotent` $`\chi`, where $`(\#H)^{-1}` is
+{name}`Ring.inverse` of $`\#H`. It is meaningful when the order of $`H` is a unit of $`O`, which is
+the hypothesis hH of every statement below that needs it. A typical instance is $`O = \mathbb{Z}_p`
+and $`H = \mu_{p-1}`, the torsion subgroup of $`\mathbb{Z}_p^x` for odd $`p`: its order $`p - 1` is
+a unit of $`\mathbb{Z}_p` and its characters take values in $`\mu_{p-1} \subset \mathbb{Z}_p`.
 
-The element `e_χ` is `(#H)⁻¹` times the character sum `TauCeti.subgroupCharSum` of `χ⁻¹` over the
-whole group, so left or right multiplication by a group element `h` scales it by `χ(h)`, and it
-squares to itself: when `#H` is a unit by the character sum identity, and otherwise because
-`e_χ = 0`. Over a domain the character idempotents of distinct
-characters are orthogonal, by row orthogonality of characters (`sum_hom_units_eq_zero`); this part
-does not need `#H` to be a unit. For a finite commutative group with enough roots of unity in the
-domain `O`, column orthogonality (`CommGroup.sum_monoidHom_apply_eq_ite`) shows that the character
-idempotents sum to `1`, so they form a complete orthogonal family of idempotents of `O[H]`.
+The element $`e_{\chi}` is $`(\#H)^{-1}` times the character sum {name}`TauCeti.subgroupCharSum` of
+$`\chi^{-1}` over the whole group, so left or right multiplication by a group element $`h` scales it
+by $`\chi(h)`, and it squares to itself: when $`\#H` is a unit by the character sum identity, and
+otherwise because $`e_{\chi} = 0`. Over a domain the character idempotents of distinct characters
+are orthogonal, by row orthogonality of characters ({name}`sum_hom_units_eq_zero`); this part does
+not need $`\#H` to be a unit. For a finite commutative group with enough roots of unity in the
+domain $`O`, column orthogonality ({name}`CommGroup.sum_monoidHom_apply_eq_ite`) shows that the
+character idempotents sum to $`1`, so they form a complete orthogonal family of idempotents of
+$`O[H]`.
 
-For a module `M` over `O[H]`, the piece `e_χ M` is the **`χ`-isotypic component**: once `#H` is a
-unit, it consists exactly of the vectors on which every `h ∈ H` acts by the scalar `χ(h)`. The
-complete orthogonal family then decomposes every `O[H]`-module as the internal direct sum of its
-isotypic components, by the Peirce decomposition `TauCeti.isInternal_smul_top`. The components
-are submodules over any ring `S` whose action on `M` commutes with that of `O[H]`. For a module over
-the Iwasawa algebra of `ℤ_p × H`, taking `S` to be the Iwasawa algebra of `ℤ_p` splits it into
-modules over that algebra, one for each character of `H`.
+For a module $`M` over $`O[H]`, the piece $`e_{\chi} M` is the *$`\chi`-isotypic component*: once
+$`\#H` is a unit, it consists exactly of the vectors on which every $`h \in H` acts by the scalar
+$`\chi(h)`. The complete orthogonal family then decomposes every $`O[H]`-module as the internal
+direct sum of its isotypic components, by the Peirce decomposition
+{name}`TauCeti.isInternal_smul_top`. The components are submodules over any ring $`S` whose action
+on $`M` commutes with that of $`O[H]`. For a module over the Iwasawa algebra of
+$`\mathbb{Z}_p \times H`, taking $`S` to be the Iwasawa algebra of $`\mathbb{Z}_p` splits it into
+modules over that algebra, one for each character of $`H`.
 
-The trivial character gives Mathlib's averaging idempotent `GroupAlgebra.average`. Over an
+The trivial character gives Mathlib's averaging idempotent {name}`GroupAlgebra.average`. Over an
 algebraically closed field, the central idempotents of arbitrary irreducible characters are
-`TauCeti.Representation.primitiveCentralIdempotent`; the present file needs no field and no
-algebraic closure, only a domain, because the characters here are one-dimensional.
+{name (scope := "TauCeti.RepresentationTheory.CharacterTable.CentralIdempotent")}`TauCeti.Representation.primitiveCentralIdempotent`;
+the present file needs no field and no algebraic closure, only a domain, because the characters here
+are one-dimensional.
 
 ## Main definitions
 
-* `TauCeti.charIdempotent χ`: the character idempotent `(#H)⁻¹ ∑ χ(a)⁻¹ a` in `O[H]`.
+* {forward}`TauCeti.charIdempotent` $`\chi`: the character idempotent
+  $`(\#H)^{-1} \sum \chi(a)^{-1} a` in $`O[H]`.
 
 ## Main results
 
-* `TauCeti.single_mul_charIdempotent`, `TauCeti.charIdempotent_mul_single`: a group element `h`
-  acts on `e_χ` by the scalar `χ(h)` from either side.
-* `TauCeti.mul_charIdempotent`, `TauCeti.charIdempotent_mul_eq_smul`: every `x` acts on `e_χ`
-  from either side by the scalar `χ(x)`, the value of the algebra homomorphism `O[H] → O`
-  extending `χ`; for `χ = 1` this is the augmentation (`TauCeti.mul_charIdempotent_one`,
-  `TauCeti.charIdempotent_one_mul_eq_smul`).
-* `TauCeti.isIdempotentElem_charIdempotent` and
-  `TauCeti.isIdempotentElem_mapDomainAlgHom_charIdempotent`: `e_χ` is idempotent, and so is its
-  pushforward into `O[G]` along a subgroup inclusion `H ≤ G`.
-* `TauCeti.charIdempotent_mul_charIdempotent_of_ne`: over a domain, `e_χ e_ψ = 0` for `χ ≠ ψ`.
-* `TauCeti.charIdempotent_mul`: `e_χ e_ψ = δ_{χψ} e_χ`.
-* `TauCeti.sum_charIdempotent`: for a finite commutative group with enough roots of unity, the
-  character idempotents sum to `1`.
-* `TauCeti.completeOrthogonalIdempotents_charIdempotent`: they form a complete orthogonal family.
-* `TauCeti.mem_charIdempotent_smul_top_iff`: the eigencharacter criterion for the isotypic
-  component `e_χ M`.
-* `TauCeti.isInternal_charIdempotent_smul_top`: the isotypic decomposition `M = ⨁_χ e_χ M`.
-* `Representation.asAlgebraHom_charIdempotent`: the character projector
-  `ρ(e_χ) = (#H)⁻¹ ∑ χ(a)⁻¹ ρ(a)`, which is `(#H)⁻¹` times the character sum
-  `Representation.charSum ρ χ` (`Representation.asAlgebraHom_charIdempotent_eq_smul_charSum`).
-* `Representation.range_asAlgebraHom_charIdempotent`: when `#H` is a unit, the character
-  projector has image the joint eigenspace `Representation.charEigenspace ρ χ`, the intersection
-  `⨅ a, Eig(ρ(a), χ(a))`, which it fixes
-  (`Representation.asAlgebraHom_charIdempotent_apply_of_mem`).
-* `Representation.asAlgebraHom_charIdempotent_apply_of_mem_of_ne`: over a domain it kills the
-  joint eigenspace of every other character.
-* `Representation.isInternal_charEigenspace`: for a finite commutative group and a domain with
-  enough roots of unity in which `#H` is a unit, a representation is the internal direct sum of
-  its character eigensubmodules.
+* {forward}`TauCeti.single_mul_charIdempotent`, {forward}`TauCeti.charIdempotent_mul_single`: a
+  group element $`h` acts on $`e_{\chi}` by the scalar $`\chi(h)` from either side.
+* {forward}`TauCeti.mul_charIdempotent`, {forward}`TauCeti.charIdempotent_mul_eq_smul`: every $`x`
+  acts on $`e_{\chi}` from either side by the scalar $`\chi(x)`, the value of the algebra
+  homomorphism $`O[H] \to O` extending $`\chi`; for $`\chi = 1` this is the augmentation
+  ({forward}`TauCeti.mul_charIdempotent_one`, {forward}`TauCeti.charIdempotent_one_mul_eq_smul`).
+* {forward}`TauCeti.isIdempotentElem_charIdempotent` and
+  {forward}`TauCeti.isIdempotentElem_mapDomainAlgHom_charIdempotent`: $`e_{\chi}` is idempotent, and
+  so is its pushforward into $`O[G]` along a subgroup inclusion $`H \le G`.
+* {forward}`TauCeti.charIdempotent_mul_charIdempotent_of_ne`: over a domain,
+  $`e_{\chi} e_{\psi} = 0` for $`\chi \ne \psi`.
+* {forward}`TauCeti.charIdempotent_mul`: $`e_{\chi} e_{\psi} = \delta_{\chi\psi} e_{\chi}`.
+* {forward}`TauCeti.sum_charIdempotent`: for a finite commutative group with enough roots of unity,
+  the character idempotents sum to $`1`.
+* {forward}`TauCeti.completeOrthogonalIdempotents_charIdempotent`: they form a complete orthogonal
+  family.
+* {forward}`TauCeti.mem_charIdempotent_smul_top_iff`: the eigencharacter criterion for the isotypic
+  component $`e_{\chi} M`.
+* {forward}`TauCeti.isInternal_charIdempotent_smul_top`: the isotypic decomposition
+  $`M = \bigoplus_{\chi} e_{\chi} M`.
+* {forward}`Representation.asAlgebraHom_charIdempotent`: the character projector
+  $`\rho(e_{\chi}) = (\#H)^{-1} \sum \chi(a)^{-1} \rho(a)`, which is $`(\#H)^{-1}` times the
+  character sum {name}`Representation.charSum` $`\rho\ \chi`
+  ({forward}`Representation.asAlgebraHom_charIdempotent_eq_smul_charSum`).
+* {forward}`Representation.range_asAlgebraHom_charIdempotent`: when $`\#H` is a unit, the character
+  projector has image the joint eigenspace {name}`Representation.charEigenspace` $`\rho\ \chi`, the
+  intersection $`\bigcap_{a} \operatorname{Eig}(\rho(a), \chi(a))`, which it fixes
+  ({forward}`Representation.asAlgebraHom_charIdempotent_apply_of_mem`).
+* {forward}`Representation.asAlgebraHom_charIdempotent_apply_of_mem_of_ne`: over a domain it kills
+  the joint eigenspace of every other character.
+* {forward}`Representation.isInternal_charEigenspace`: for a finite commutative group and a domain
+  with enough roots of unity in which $`\#H` is a unit, a representation is the internal direct sum
+  of its character eigensubmodules.
 
 ## References
 
-* J. Rodrigues Jacinto, C. Williams, *An introduction to p-adic L-functions*, Lemma 13.4 and
+* J. Rodrigues Jacinto, C. Williams, _An introduction to p-adic L-functions_, Lemma 13.4 and
   Definition 13.5.
-* J.-P. Serre, *Linear Representations of Finite Groups*, §2.6, Theorem 8.
+* J.-P. Serre, _Linear Representations of Finite Groups_, §2.6, Theorem 8.
 -/
 
 public section
@@ -107,17 +119,19 @@ section Group
 variable [Group H] [Fintype H]
 
 open scoped Classical in
-/-- The **character idempotent** `e_χ = (#H)⁻¹ ∑_{a ∈ H} χ(a)⁻¹ a` of a character `χ : H →* Oˣ` of a
-finite group, an element of the group algebra `O[H]`. The factor `(#H)⁻¹` is `Ring.inverse (#H)`,
-so `e_χ` is `0` unless `#H` is a unit of `O`. It is always idempotent
-(`TauCeti.isIdempotentElem_charIdempotent`).
+/-- The *character idempotent* $`e_{\chi} = (\#H)^{-1} \sum_{a \in H} \chi(a)^{-1} a` of a character
+{lean}`χ : H →* Oˣ` of a finite group, an element of the group algebra $`O[H]`. The factor
+$`(\#H)^{-1}` is {name}`Ring.inverse` of $`\#H`, so $`e_{\chi}` is $`0` unless $`\#H` is a unit of
+{lean}`O`. It is always idempotent ({forward}`TauCeti.isIdempotentElem_charIdempotent`).
 
-It is `(#H)⁻¹` times the character sum `TauCeti.subgroupCharSum` of `χ⁻¹` over the whole group;
-`TauCeti.charIdempotent_eq_sum` expands it as a sum over `H`. -/
+It is $`(\#H)^{-1}` times the character sum {name}`TauCeti.subgroupCharSum` of $`\chi^{-1}` over the
+whole group; {forward}`TauCeti.charIdempotent_eq_sum` expands it as a sum over {lean}`H`. -/
 noncomputable def charIdempotent (χ : H →* Oˣ) : MonoidAlgebra O H :=
   Ring.inverse (Nat.card H : O) • subgroupCharSum ((Units.coeHom O).comp χ⁻¹) ⊤
 
-/-- The character idempotent is `(#H)⁻¹` times the `χ⁻¹`-weighted sum of the group elements. -/
+/-- The character idempotent is $`(\#H)^{-1}` times the $`\chi^{-1}`-weighted sum of the group
+elements.
+-/
 theorem charIdempotent_eq_sum (χ : H →* Oˣ) :
     charIdempotent χ =
       Ring.inverse (Nat.card H : O) • ∑ a : H, (((χ a)⁻¹ : Oˣ) : O) • of O H a := by
@@ -125,8 +139,8 @@ theorem charIdempotent_eq_sum (χ : H →* Oˣ) :
   rw [charIdempotent, subgroupCharSum_eq_sum_of_eq_top _ _ rfl]
   simp
 
-/-- The character idempotent `e_χ` is `(#H)⁻¹` times the character sum `TauCeti.subgroupCharSum`
-of `χ⁻¹` over the whole group `⊤ : Subgroup H`. -/
+/-- The character idempotent $`e_{\chi}` is $`(\#H)^{-1}` times the character sum
+{name}`TauCeti.subgroupCharSum` of $`\chi^{-1}` over the whole group {lean}`⊤ : Subgroup H`. -/
 theorem charIdempotent_eq_smul_subgroupCharSum [Fintype (⊤ : Subgroup H)] (χ : H →* Oˣ) :
     charIdempotent χ =
       Ring.inverse (Nat.card H : O) •
@@ -134,14 +148,16 @@ theorem charIdempotent_eq_smul_subgroupCharSum [Fintype (⊤ : Subgroup H)] (χ 
   rw [charIdempotent_eq_sum, subgroupCharSum_eq_sum_of_eq_top _ _ rfl]
   simp
 
-/-- The coefficient of `a` in the character idempotent `e_χ` is `(#H)⁻¹ χ(a)⁻¹`. -/
+/-- The coefficient of {lean}`a` in the character idempotent $`e_{\chi}` is
+$`(\#H)^{-1} \chi(a)^{-1}`. -/
 @[simp]
 theorem coeff_charIdempotent (χ : H →* Oˣ) (a : H) :
     (charIdempotent χ).coeff a = Ring.inverse (Nat.card H : O) * (((χ a)⁻¹ : Oˣ) : O) := by
   classical
   simp [charIdempotent]
 
-/-- **Left translation scales a character idempotent by the character**: `h e_χ = χ(h) e_χ`. -/
+/-- *Left translation scales a character idempotent by the character*:
+$`h e_{\chi} = \chi(h) e_{\chi}`. -/
 @[simp]
 theorem single_mul_charIdempotent (χ : H →* Oˣ) (h : H) :
     single h (1 : O) * charIdempotent χ = (χ h : O) • charIdempotent χ := by
@@ -150,7 +166,8 @@ theorem single_mul_charIdempotent (χ : H →* Oˣ) (h : H) :
     single_mul_subgroupCharSum _ ⊤ ⟨h, Subgroup.mem_top h⟩, smul_comm]
   simp
 
-/-- **Right translation scales a character idempotent by the character**: `e_χ h = χ(h) e_χ`. -/
+/-- *Right translation scales a character idempotent by the character*:
+$`e_{\chi} h = \chi(h) e_{\chi}`. -/
 @[simp]
 theorem charIdempotent_mul_single (χ : H →* Oˣ) (h : H) :
     charIdempotent χ * single h (1 : O) = (χ h : O) • charIdempotent χ := by
@@ -159,10 +176,11 @@ theorem charIdempotent_mul_single (χ : H →* Oˣ) (h : H) :
     subgroupCharSum_mul_single _ ⊤ ⟨h, Subgroup.mem_top h⟩, smul_comm]
   simp
 
-/-- **Every element acts on a character idempotent by its value under the character**:
-`x e_χ = χ(x) e_χ`, where `χ(x)` is the image of `x` under the algebra homomorphism
-`O[H] → O` extending `χ`. The base-changed analogue for a commutative group is
-`MonoidHom.mul_mapAlgHom_charIdempotent`. -/
+/-- *Every element acts on a character idempotent by its value under the character*:
+$`x e_{\chi} = \chi(x) e_{\chi}`, where $`\chi(x)` is the image of {lean}`x` under the algebra
+homomorphism $`O[H] \to O` extending {lean}`χ`. The base-changed analogue for a commutative group is
+{name (scope := "TauCeti.RepresentationTheory.GroupAlgebra.IdempotentEval")}`MonoidHom.mul_mapAlgHom_charIdempotent`.
+-/
 theorem mul_charIdempotent (χ : H →* Oˣ) (x : MonoidAlgebra O H) :
     x * charIdempotent χ = lift O O H ((Units.coeHom O).comp χ) x • charIdempotent χ := by
   induction x using MonoidAlgebra.induction_on with
@@ -170,14 +188,14 @@ theorem mul_charIdempotent (χ : H →* Oˣ) (x : MonoidAlgebra O H) :
   | add x y hx hy => rw [add_mul, hx, hy, map_add, add_smul]
   | smul c x hx => rw [smul_mul_assoc, hx, map_smul, smul_smul, smul_eq_mul]
 
-/-- **Every element acts on the averaging idempotent by its augmentation**:
-`x e_1 = ε(x) e_1`. -/
+/-- *Every element acts on the averaging idempotent by its augmentation*:
+$`x e_1 = \varepsilon(x) e_1`. -/
 theorem mul_charIdempotent_one (x : MonoidAlgebra O H) :
     x * charIdempotent (1 : H →* Oˣ) = augmentation O H x • charIdempotent 1 := by
   rw [mul_charIdempotent, MonoidHom.comp_one, lift_one_apply, Algebra.algebraMap_self_apply]
 
-/-- **Every element acts on a character idempotent from the right by its value under the
-character**: `e_χ x = χ(x) e_χ`. -/
+/-- *Every element acts on a character idempotent from the right by its value under the
+character*: $`e_{\chi} x = \chi(x) e_{\chi}`. -/
 theorem charIdempotent_mul_eq_smul (χ : H →* Oˣ) (x : MonoidAlgebra O H) :
     charIdempotent χ * x = lift O O H ((Units.coeHom O).comp χ) x • charIdempotent χ := by
   induction x using MonoidAlgebra.induction_on with
@@ -185,14 +203,14 @@ theorem charIdempotent_mul_eq_smul (χ : H →* Oˣ) (x : MonoidAlgebra O H) :
   | add x y hx hy => rw [mul_add, hx, hy, map_add, add_smul]
   | smul c x hx => rw [mul_smul_comm, hx, map_smul, smul_smul, smul_eq_mul]
 
-/-- **The averaging idempotent absorbs every element from the right by its augmentation**:
-`e_1 x = ε(x) e_1`. -/
+/-- *The averaging idempotent absorbs every element from the right by its augmentation*:
+$`e_1 x = \varepsilon(x) e_1`. -/
 theorem charIdempotent_one_mul_eq_smul (x : MonoidAlgebra O H) :
     charIdempotent (1 : H →* Oˣ) * x = augmentation O H x • charIdempotent 1 := by
   rw [charIdempotent_mul_eq_smul, MonoidHom.comp_one, lift_one_apply, Algebra.algebraMap_self_apply]
 
-/-- **A character idempotent is idempotent.** When the order of the group is not a unit, the
-character idempotent is `0`. -/
+/-- *A character idempotent is idempotent.* When the order of the group is not a unit, the
+character idempotent is $`0`. -/
 theorem isIdempotentElem_charIdempotent (χ : H →* Oˣ) :
     IsIdempotentElem (charIdempotent χ) := by
   classical
@@ -200,15 +218,16 @@ theorem isIdempotentElem_charIdempotent (χ : H →* Oˣ) :
   exact isIdempotentElem_ringInverse_natCard_smul_subgroupCharSum _ _
 
 omit [Group H] [Fintype H] in
-/-- The embedded character idempotent `e_χ ∈ O[G]` of `χ : H →* Oˣ` is idempotent. -/
+/-- The embedded character idempotent $`e_{\chi} \in O[G]` of {lean}`χ : H →* Oˣ` is idempotent. -/
 theorem isIdempotentElem_mapDomainAlgHom_charIdempotent {G : Type*} [Group G]
     (H : Subgroup G) [Fintype H] (χ : H →* Oˣ) :
     IsIdempotentElem
       (MonoidAlgebra.mapDomainAlgHom O O H.subtype (charIdempotent χ)) :=
   (isIdempotentElem_charIdempotent χ).map _
 
-/-- **Character idempotents of distinct characters are orthogonal** over a domain:
-`e_χ e_ψ = 0` for `χ ≠ ψ`. Unlike idempotence, this needs no assumption on the order of `H`. -/
+/-- *Character idempotents of distinct characters are orthogonal* over a domain:
+$`e_{\chi} e_{\psi} = 0` for $`\chi \ne \psi`. Unlike idempotence, this needs no assumption on the
+order of {lean}`H`. -/
 theorem charIdempotent_mul_charIdempotent_of_ne [IsDomain O] {χ ψ : H →* Oˣ} (hχψ : χ ≠ ψ) :
     charIdempotent χ * charIdempotent ψ = 0 := by
   have hsum : ∑ a : H, ((χ a : Oˣ) : O) * (((ψ a)⁻¹ : Oˣ) : O) = 0 := by
@@ -219,8 +238,8 @@ theorem charIdempotent_mul_charIdempotent_of_ne [IsDomain O] {χ ψ : H →* Oˣ
   simp only [of_apply, mul_smul_comm, charIdempotent_mul_single, smul_smul, ← Finset.sum_smul]
   simp [mul_comm (((ψ _)⁻¹ : Oˣ) : O), hsum]
 
-/-- **Multiplication table of the character idempotents** over a domain:
-`e_χ e_ψ = δ_{χψ} e_χ`. -/
+/-- *Multiplication table of the character idempotents* over a domain:
+$`e_{\chi} e_{\psi} = \delta_{\chi\psi} e_{\chi}`. -/
 theorem charIdempotent_mul [IsDomain O] [DecidableEq (H →* Oˣ)] (χ ψ : H →* Oˣ) :
     charIdempotent χ * charIdempotent ψ = if χ = ψ then charIdempotent χ else 0 := by
   split_ifs with hχψ
@@ -228,14 +247,14 @@ theorem charIdempotent_mul [IsDomain O] [DecidableEq (H →* Oˣ)] (χ ψ : H �
     exact isIdempotentElem_charIdempotent χ
   · exact charIdempotent_mul_charIdempotent_of_ne hχψ
 
-/-- Over a domain, the character idempotents form an orthogonal family of idempotents of `O[H]`,
+/-- Over a domain, the character idempotents form an orthogonal family of idempotents of $`O[H]`,
 indexed by the characters. -/
 theorem orthogonalIdempotents_charIdempotent [IsDomain O] :
     OrthogonalIdempotents (charIdempotent : (H →* Oˣ) → MonoidAlgebra O H) :=
   ⟨isIdempotentElem_charIdempotent, fun _ _ h ↦ charIdempotent_mul_charIdempotent_of_ne h⟩
 
 /-- The character idempotent of the trivial character is Mathlib's averaging idempotent
-`GroupAlgebra.average`. -/
+{name}`GroupAlgebra.average`. -/
 theorem charIdempotent_one [Invertible (Fintype.card H : O)] :
     charIdempotent (1 : H →* Oˣ) = GroupAlgebra.average O H := by
   rw [charIdempotent_eq_sum, GroupAlgebra.average, Nat.card_eq_fintype_card,
@@ -248,9 +267,9 @@ variable {S M : Type*} [Semiring S] [AddCommMonoid M] [Module S M] [Module O M]
   [Module (MonoidAlgebra O H) M] [IsScalarTower O (MonoidAlgebra O H) M]
   [SMulCommClass (MonoidAlgebra O H) S M]
 
-/-- **The eigencharacter criterion for an isotypic component.** When `#H` is a unit of `O`, a
-vector `m` of an `O[H]`-module lies in the `χ`-isotypic component `e_χ M` exactly when every
-`h ∈ H` acts on `m` by the scalar `χ(h)`. -/
+/-- *The eigencharacter criterion for an isotypic component.* When $`\#H` is a unit of {lean}`O`, a
+vector {lean}`m` of an $`O[H]`-module lies in the {lean}`χ`-isotypic component $`e_{\chi} M` exactly
+when every $`h \in H` acts on {lean}`m` by the scalar $`\chi(h)`. -/
 theorem mem_charIdempotent_smul_top_iff (hH : IsUnit (Nat.card H : O)) (χ : H →* Oˣ) {m : M} :
     m ∈ charIdempotent χ • (⊤ : Submodule S M) ↔ ∀ h : H, single h (1 : O) • m = (χ h : O) • m := by
   constructor
@@ -273,8 +292,8 @@ section CommGroup
 variable [IsDomain O] [CommGroup H] [Fintype H]
   [HasEnoughRootsOfUnity O (Monoid.exponent H)]
 
-/-- **The character idempotents sum to `1`**: for a finite commutative group `H` and a domain `O`
-with enough roots of unity in which `#H` is a unit, `∑_χ e_χ = 1`. -/
+/-- *The character idempotents sum to $`1`*: for a finite commutative group {lean}`H` and a domain
+{lean}`O` with enough roots of unity in which $`\#H` is a unit, $`\sum_{\chi} e_{\chi} = 1`. -/
 theorem sum_charIdempotent (hH : IsUnit (Nat.card H : O)) :
     ∑ χ : H →* Oˣ, charIdempotent χ = 1 := by
   classical
@@ -287,17 +306,17 @@ theorem sum_charIdempotent (hH : IsUnit (Nat.card H : O)) :
   simp only [← Finset.sum_smul, hcol, ite_smul, zero_smul, Finset.sum_ite_eq', Finset.mem_univ,
     ite_true, smul_smul, Ring.inverse_mul_cancel _ hH, one_smul, of_apply, one_def]
 
-/-- **The character idempotents form a complete orthogonal family of idempotents** of `O[H]`,
-for a finite commutative group `H` and a domain `O` with enough roots of unity in which `#H` is a
-unit. -/
+/-- *The character idempotents form a complete orthogonal family of idempotents* of $`O[H]`, for a
+finite commutative group {lean}`H` and a domain {lean}`O` with enough roots of unity in which $`\#H`
+is a unit. -/
 theorem completeOrthogonalIdempotents_charIdempotent (hH : IsUnit (Nat.card H : O)) :
     CompleteOrthogonalIdempotents (charIdempotent : (H →* Oˣ) → MonoidAlgebra O H) :=
   ⟨orthogonalIdempotents_charIdempotent, sum_charIdempotent hH⟩
 
-/-- **The isotypic decomposition**: for a finite commutative group `H` and a domain `O` with enough
-roots of unity in which `#H` is a unit, every `O[H]`-module is the internal direct sum of its
-isotypic components `e_χ M`, the component of `m` at `χ` being `e_χ m`
-(`TauCeti.coe_ofBijective_coeLinearMap_symm_apply_smul_top`). -/
+/-- *The isotypic decomposition*: for a finite commutative group {lean}`H` and a domain {lean}`O`
+with enough roots of unity in which $`\#H` is a unit, every $`O[H]`-module is the internal direct
+sum of its isotypic components $`e_{\chi} M`, the component of $`m` at $`\chi` being $`e_{\chi} m`
+({name}`TauCeti.coe_ofBijective_coeLinearMap_symm_apply_smul_top`). -/
 theorem isInternal_charIdempotent_smul_top {S M : Type*} [Semiring S] [AddCommMonoid M]
     [Module S M] [Module (MonoidAlgebra O H) M] [SMulCommClass (MonoidAlgebra O H) S M]
     [DecidableEq (H →* Oˣ)] (hH : IsUnit (Nat.card H : O)) :
@@ -319,27 +338,29 @@ section Group
 variable {k H V : Type*} [CommRing k] [Group H] [Fintype H] [AddCommGroup V] [Module k V]
   (ρ : Representation k H V)
 
-/-- **The character projector.** Acting through a representation `ρ`, the character idempotent
-`e_χ` is the operator `(#H)⁻¹ ∑_a χ(a)⁻¹ ρ(a)`. -/
+/-- *The character projector.* Acting through a representation {lean}`ρ`, the character idempotent
+$`e_{\chi}` is the operator $`(\#H)^{-1} \sum_a \chi(a)^{-1} \rho(a)`. -/
 theorem asAlgebraHom_charIdempotent (χ : H →* kˣ) :
     ρ.asAlgebraHom (charIdempotent χ) =
       Ring.inverse (Nat.card H : k) • ∑ a : H, (((χ a)⁻¹ : kˣ) : k) • ρ a := by
   simp [charIdempotent_eq_sum, map_sum]
 
-/-- The character projector is `(#H)⁻¹` times the character sum `∑_a χ(a)⁻¹ ρ(a)`. -/
+/-- The character projector is $`(\#H)^{-1}` times the character sum $`\sum_a \chi(a)^{-1} \rho(a)`.
+-/
 theorem asAlgebraHom_charIdempotent_eq_smul_charSum (χ : H →* kˣ) :
     ρ.asAlgebraHom (charIdempotent χ) = Ring.inverse (Nat.card H : k) • ρ.charSum χ := by
   rw [asAlgebraHom_charIdempotent, charSum_eq_sum]
 
-/-- The character projector of `χ` takes values in the joint eigenspace of `χ`: every `ρ(a)` acts
-on its image by the scalar `χ(a)`. -/
+/-- The character projector of {lean}`χ` takes values in the joint eigenspace of {lean}`χ`: every
+$`\rho(a)` acts on its image by the scalar $`\chi(a)`. -/
 theorem asAlgebraHom_charIdempotent_apply_mem (χ : H →* kˣ) (v : V) :
     ρ.asAlgebraHom (charIdempotent χ) v ∈ ρ.charEigenspace χ := by
   refine (ρ.mem_charEigenspace_iff χ).2 fun a ↦ ?_
   simpa only [map_mul, mul_apply_eq_comp, asAlgebraHom_single_one, map_smul, LinearMap.smul_apply]
     using congr(ρ.asAlgebraHom $(single_mul_charIdempotent χ a) v)
 
-/-- When `#H` is a unit, the character projector of `χ` fixes the joint eigenspace of `χ`. -/
+/-- When $`\#H` is a unit, the character projector of {lean}`χ` fixes the joint eigenspace of
+{lean}`χ`. -/
 theorem asAlgebraHom_charIdempotent_apply_of_mem (hH : IsUnit (Nat.card H : k))
     {χ : H →* kˣ} {v : V} (hv : v ∈ ρ.charEigenspace χ) :
     ρ.asAlgebraHom (charIdempotent χ) v = v := by
@@ -349,9 +370,9 @@ theorem asAlgebraHom_charIdempotent_apply_of_mem (hH : IsUnit (Nat.card H : k))
     Finset.sum_const, Finset.card_univ, ← Nat.card_eq_fintype_card, ← Nat.cast_smul_eq_nsmul k,
     Ring.inverse_mul_cancel _ hH]
 
-/-- **Character projectors of distinct characters are orthogonal on joint eigenspaces**: over a
-domain, the character projector of `χ` kills the joint eigenspace of every character `ψ ≠ χ`.
-This needs no assumption on the order of `H`. -/
+/-- *Character projectors of distinct characters are orthogonal on joint eigenspaces*: over a
+domain, the character projector of {lean}`χ` kills the joint eigenspace of every character
+$`\psi \ne \chi`. This needs no assumption on the order of {lean}`H`. -/
 theorem asAlgebraHom_charIdempotent_apply_of_mem_of_ne [IsDomain k] {χ ψ : H →* kˣ}
     (hχψ : χ ≠ ψ) {v : V} (hv : v ∈ ρ.charEigenspace ψ) :
     ρ.asAlgebraHom (charIdempotent χ) v = 0 := by
@@ -363,8 +384,8 @@ theorem asAlgebraHom_charIdempotent_apply_of_mem_of_ne [IsDomain k] {χ ψ : H �
   simp only [asAlgebraHom_charIdempotent, LinearMap.smul_apply, LinearMap.coe_sum,
     Finset.sum_apply, hv', smul_smul, ← Finset.sum_smul, hsum, zero_smul, smul_zero]
 
-/-- When `#H` is a unit, the image of the character projector of `χ` is the joint eigenspace of
-`χ`, the `χ`-isotypic component of `ρ`. -/
+/-- When $`\#H` is a unit, the image of the character projector of {lean}`χ` is the joint eigenspace
+of {lean}`χ`, the {lean}`χ`-isotypic component of {lean}`ρ`. -/
 theorem range_asAlgebraHom_charIdempotent (hH : IsUnit (Nat.card H : k)) (χ : H →* kˣ) :
     LinearMap.range (ρ.asAlgebraHom (charIdempotent χ)) = ρ.charEigenspace χ :=
   le_antisymm (LinearMap.range_le_iff_comap.2 <| Submodule.eq_top_iff'.2 fun v ↦
@@ -379,10 +400,11 @@ variable {k H V : Type*} [CommRing k] [IsDomain k] [CommGroup H] [Finite H]
   [HasEnoughRootsOfUnity k (Monoid.exponent H)] [AddCommGroup V] [Module k V]
   (ρ : Representation k H V)
 
-/-- **The character decomposition of a representation**: for a finite commutative group `H` and a
-domain `k` with enough roots of unity in which `#H` is a unit, `V` is the internal direct sum of
-the eigensubmodules `V^χ` over the characters `χ : H →* kˣ`. The character projectors form a
-complete orthogonal family of idempotents of `End V`, whose images are the `V^χ`. -/
+/-- *The character decomposition of a representation*: for a finite commutative group {lean}`H` and
+a domain {lean}`k` with enough roots of unity in which $`\#H` is a unit, {lean}`V` is the internal
+direct sum of the eigensubmodules $`V^{\chi}` over the characters $`\chi` in {lean}`H →* kˣ`. The
+character projectors form a complete orthogonal family of idempotents of {lean}`End V`, whose images
+are the $`V^{\chi}`. -/
 theorem isInternal_charEigenspace [DecidableEq (H →* kˣ)] (hH : IsUnit (Nat.card H : k)) :
     DirectSum.IsInternal ρ.charEigenspace := by
   have : Fintype H := Fintype.ofFinite H

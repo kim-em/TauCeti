@@ -9,50 +9,56 @@ public import Mathlib.RingTheory.Nakayama
 public import TauCeti.RepresentationTheory.GroupAlgebra.Block.Lift
 public import TauCeti.RepresentationTheory.GroupAlgebra.DefectGroup.Basic
 public import TauCeti.RepresentationTheory.GroupAlgebra.OrbitSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Defect groups and reduction of coefficients
 
-Let `π : R → S` be a surjective homomorphism of commutative rings whose kernel lies in the Jacobson
-radical `Ring.jacobson R`, for instance the reduction `O → k` of a complete discrete valuation
-ring onto its residue field. For a finite group `G`, an idempotent `b` of the centre `R[G]^G`
-and a subgroup `P`, `b ∈ Tr_P^G(R[G]^P)` exactly when its reduction `π(b)` lies in `Tr_P^G(S[G]^P)`
-(`TauCeti.mem_relTraceIdeal_iff_conjInvariantsMap_mem`).
+Let $`\pi : R \to S` be a surjective homomorphism of commutative rings whose kernel lies in the
+Jacobson radical {name}`Ring.jacobson` of $`R`, for instance the reduction $`O \to k` of a complete
+discrete valuation ring onto its residue field. For a finite group $`G`, an idempotent $`b` of the
+centre $`R[G]^G` and a subgroup $`P`, $`b \in \operatorname{Tr}_P^G(R[G]^P)` exactly when its
+reduction $`\pi(b)` lies in $`\operatorname{Tr}_P^G(S[G]^P)`
+({forward}`TauCeti.mem_relTraceIdeal_iff_conjInvariantsMap_mem`).
 
 The forward implication is that reduction commutes with relative traces. Conversely, if
-`π(b) = Tr_P^G(a')`, lift `a'` to `a ∈ R[G]^P`; then `t = b Tr_P^G(a)` lies in the ideal
-`T = Tr_P^G(R[G]^P)` and reduces to `π(b)`, so `b − t` has all coordinates in `ker π` in the
-basis of class sums. Hence `Z b = T b + (ker π) Z b` for `Z = R[G]^G`, and Nakayama's lemma for
-the finitely generated `R`-module `Z b` gives `Z b = T b`, so `b ∈ T`.
+$`\pi(b) = \operatorname{Tr}_P^G(a')`, lift $`a'` to $`a \in R[G]^P`; then
+$`t = b \operatorname{Tr}_P^G(a)` lies in the ideal $`T = \operatorname{Tr}_P^G(R[G]^P)` and reduces
+to $`\pi(b)`, so $`b - t` has all coordinates in $`\ker \pi` in the basis of class sums. Hence
+$`Z b = T b + (\ker \pi) Z b` for $`Z = R[G]^G`, and Nakayama's lemma for the finitely generated
+$`R`-module $`Z b` gives $`Z b = T b`, so $`b \in T`.
 
-So the defect groups of the reduction of a block idempotent `b`, read through the minimal trace
-subgroups of `π(b)` (`TauCeti.isDefectGroup_iff_minimal`), are exactly the subgroups `D` minimal
-with `b ∈ Tr_D^G(R[G]^D)` (`TauCeti.isDefectGroup_conjInvariantsMap_iff_minimal`; Webb, §12.3,
-p. 235, and Theorem 12.4.5, p. 241).
+So the defect groups of the reduction of a block idempotent $`b`, read through the minimal trace
+subgroups of $`\pi(b)` ({name}`TauCeti.isDefectGroup_iff_minimal`), are exactly the subgroups $`D`
+minimal with $`b \in \operatorname{Tr}_D^G(R[G]^D)`
+({forward}`TauCeti.isDefectGroup_conjInvariantsMap_iff_minimal`; Webb, §12.3, p. 235, and Theorem
+12.4.5, p. 241).
 
-When `R` is Henselian along `ker π`, reduction is a bijection from the blocks of `R[G]` onto those
-of `S[G]` (`TauCeti.bijOn_centerMapRingHom_isBlockIdempotent`). Reading the defect groups of a
-block of `R[G]` through its reduction, it restricts to a bijection between the blocks with
-defect group `D` (`TauCeti.blockReductionEquiv`).
+When $`R` is Henselian along $`\ker \pi`, reduction is a bijection from the blocks of $`R[G]` onto
+those of $`S[G]` ({name}`TauCeti.bijOn_centerMapRingHom_isBlockIdempotent`). Reading the defect
+groups of a block of $`R[G]` through its reduction, it restricts to a bijection between the blocks
+with defect group $`D` ({forward}`TauCeti.blockReductionEquiv`).
 
 ## Main definitions
 
-* `TauCeti.blockReductionEquiv`: reduction, a bijection from the blocks of `R[G]` with defect group
-  `D` onto those of `S[G]`.
+* {forward}`TauCeti.blockReductionEquiv`: reduction, a bijection from the blocks of $`R[G]` with
+  defect group $`D` onto those of $`S[G]`.
 
 ## Main results
 
-* `TauCeti.mem_relTraceIdeal_iff_conjInvariantsMap_mem`: a central idempotent is a trace from `P`
-  exactly when its reduction is.
-* `TauCeti.isDefectGroup_conjInvariantsMap_iff_minimal`: the defect groups of the reduction of a
-  central idempotent with primitive reduction are the minimal subgroups `D` with
-  `b ∈ Tr_D^G(R[G]^D)`.
-* `TauCeti.bijOn_centerMapRingHom_isBlockIdempotent_isDefectGroup`: reduction is a bijection
-  between the blocks with defect group `D`, for `R` Henselian along `ker π`.
+* {forward}`TauCeti.mem_relTraceIdeal_iff_conjInvariantsMap_mem`: a central idempotent is a trace
+  from $`P` exactly when its reduction is.
+* {forward}`TauCeti.isDefectGroup_conjInvariantsMap_iff_minimal`: the defect groups of the reduction
+  of a central idempotent with primitive reduction are the minimal subgroups $`D` with
+  $`b \in \operatorname{Tr}_D^G(R[G]^D)`.
+* {forward}`TauCeti.bijOn_centerMapRingHom_isBlockIdempotent_isDefectGroup`: reduction is a
+  bijection between the blocks with defect group $`D`, for $`R` Henselian along $`\ker \pi`.
 
 ## References
 
-* P. Webb, *A Course in Finite Group Representation Theory*, §12.3, p. 235, and Theorem 12.4.5,
+* P. Webb, _A Course in Finite Group Representation Theory_, §12.3, p. 235, and Theorem 12.4.5,
   p. 241.
 -/
 
@@ -64,10 +70,11 @@ open MonoidAlgebra
 
 variable {R S G : Type*} [CommRing R] [CommRing S] [Group G] [Finite G] {π : R →+* S}
 
-/-- **A central idempotent is a trace from `P` exactly when its reduction is.** Let
-`π : R → S` be a surjective homomorphism of commutative rings whose kernel lies in the Jacobson
-radical of `R`, and `b` an idempotent of `R[G]^G`, `G` finite. Then `b ∈ Tr_P^G(R[G]^P)` exactly
-when its reduction lies in `Tr_P^G(S[G]^P)`. -/
+/-- *A central idempotent is a trace from {lean}`P` exactly when its reduction is.* Let
+$`\pi : R \to S` be a surjective homomorphism of commutative rings whose kernel lies in the Jacobson
+radical of {lean}`R`, and {lean}`b` an idempotent of $`R[G]^G`, {lean}`G` finite. Then
+$`b \in \operatorname{Tr}_P^G(R[G]^P)` exactly when its reduction lies in
+$`\operatorname{Tr}_P^G(S[G]^P)`. -/
 theorem mem_relTraceIdeal_iff_conjInvariantsMap_mem (hπ : Function.Surjective π)
     (hker : RingHom.ker π ≤ Ring.jacobson R) {b : conjInvariants R (⊤ : Subgroup G)}
     (hb : IsIdempotentElem b) {P : Subgroup G} :
@@ -111,11 +118,12 @@ theorem mem_relTraceIdeal_iff_conjInvariantsMap_mem (hπ : Function.Surjective �
   rw [← hyb]
   exact T.mul_mem_right b ((Submodule.restrictScalars_mem R T y).1 hy)
 
-/-- **Defect groups through a lift.** Let `π : R → S` be a surjective homomorphism of commutative
-rings whose kernel lies in the Jacobson radical of `R`, with `S` Artinian of characteristic `p`,
-and `b` an idempotent of `R[G]^G` whose reduction `π(b)` is primitive in `S[G]^G`, for instance a
-block idempotent of `O[G]` for a complete discrete valuation ring `O` with residue field `k`. Then
-the defect groups of `π(b)` are exactly the subgroups `D` minimal with `b ∈ Tr_D^G(R[G]^D)`. -/
+/-- *Defect groups through a lift.* Let $`\pi : R \to S` be a surjective homomorphism of commutative
+rings whose kernel lies in the Jacobson radical of {lean}`R`, with {lean}`S` Artinian of
+characteristic {lean}`p`, and {lean}`b` an idempotent of $`R[G]^G` whose reduction $`\pi(b)` is
+primitive in $`S[G]^G`, for instance a block idempotent of $`O[G]` for a complete discrete valuation
+ring $`O` with residue field $`k`. Then the defect groups of $`\pi(b)` are exactly the subgroups
+{lean}`D` minimal with $`b \in \operatorname{Tr}_D^G(R[G]^D)`. -/
 theorem isDefectGroup_conjInvariantsMap_iff_minimal [IsArtinianRing S] {p : ℕ} [Fact p.Prime]
     [CharP S p] (hπ : Function.Surjective π) (hker : RingHom.ker π ≤ Ring.jacobson R)
     {b : conjInvariants R (⊤ : Subgroup G)} (hb : IsIdempotentElem b)
@@ -129,9 +137,10 @@ section BlockReduction
 
 variable (I : Ideal R) [HenselianRing R I] (p : ℕ) (D : Subgroup G)
 
-/-- **Reduction is a bijection between the blocks with defect group `D`.** If `R` is Henselian
-along the kernel `I` of a surjection `π : R → S`, reduction maps the blocks of `R[G]` whose
-reductions have defect group `D` bijectively onto the blocks of `S[G]` with defect group `D`. -/
+/-- *Reduction is a bijection between the blocks with defect group {lean}`D`.* If {lean}`R` is
+Henselian along the kernel {lean}`I` of a surjection $`\pi : R \to S`, reduction maps the blocks of
+$`R[G]` whose reductions have defect group {lean}`D` bijectively onto the blocks of $`S[G]` with
+defect group {lean}`D`. -/
 theorem bijOn_centerMapRingHom_isBlockIdempotent_isDefectGroup (hπ : Function.Surjective π)
     (hker : RingHom.ker π = I) :
     Set.BijOn (centerMapRingHom G π)
@@ -143,8 +152,8 @@ theorem bijOn_centerMapRingHom_isBlockIdempotent_isDefectGroup (hπ : Function.S
       {c : Subalgebra.center S (MonoidAlgebra S G) | IsDefectGroup S p (c : MonoidAlgebra S G) D})
     Set.inter_subset_right
 
-/-- Reduction, as a bijection from the blocks of `R[G]` with defect group `D` (the defect groups of
-their reductions) onto the blocks of `S[G]` with defect group `D`. -/
+/-- Reduction, as a bijection from the blocks of $`R[G]` with defect group {lean}`D` (the defect
+groups of their reductions) onto the blocks of $`S[G]` with defect group {lean}`D`. -/
 noncomputable def blockReductionEquiv (hπ : Function.Surjective π) (hker : RingHom.ker π = I) :
     {b : Subalgebra.center R (MonoidAlgebra R G) // IsBlockIdempotent b ∧
         IsDefectGroup S p (centerMapRingHom G π b : MonoidAlgebra S G) D} ≃
@@ -160,7 +169,7 @@ theorem coe_blockReductionEquiv_apply (hπ : Function.Surjective π) (hker : Rin
       centerMapRingHom G π b :=
   (rfl)
 
-/-- The inverse of `blockReductionEquiv` lifts: its value reduces to the given block. -/
+/-- The inverse of {name}`blockReductionEquiv` lifts: its value reduces to the given block. -/
 @[simp]
 theorem centerMapRingHom_blockReductionEquiv_symm_apply (hπ : Function.Surjective π)
     (hker : RingHom.ker π = I)

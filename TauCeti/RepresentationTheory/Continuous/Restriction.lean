@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RepresentationTheory.Continuous.TopRep
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of continuous representations
@@ -15,10 +18,10 @@ along monoid homomorphisms.
 
 ## Main results
 
-* `ContRepresentation.restrict_trivial`: restriction of a trivial representation is trivial on
-  the nose.
-* `TopRep.full_res`: restriction along a surjective monoid homomorphism is full; it is always
-  faithful and additive.
+* {forward}`ContRepresentation.restrict_trivial`: restriction of a trivial representation is trivial
+  on the nose.
+* {forward}`TopRep.full_res`: restriction along a surjective monoid homomorphism is full; it is
+  always faithful and additive.
 -/
 
 public section
@@ -33,8 +36,10 @@ variable (R : Type u) [Ring R] (G : Type v) [Monoid G] (V : Type w) [AddCommGrou
 /-- Restriction of a trivial continuous representation along a monoid homomorphism is the trivial
 continuous representation of the source monoid, on the nose.
 
-Since `TopRep.res φ (TopRep.of ρ)` is reducibly `TopRep.of (ρ.restrict φ)`, applying `TopRep.of`
-to this equality gives the corresponding equality of objects of `TopRep`. -/
+Since {name}`TopRep.res` along φ applied to {name}`TopRep.of` of ρ is reducibly
+{name}`TopRep.of` of {name}`ContRepresentation.restrict` ρ φ, applying
+{name}`TopRep.of` to this equality gives the corresponding
+equality of objects of {name}`TopRep`. -/
 @[simp]
 lemma restrict_trivial {H : Type*} [Monoid H] (f : H →* G) :
     (trivial R G V).restrict f = trivial R H V := (rfl)
@@ -61,7 +66,7 @@ instance (φ : H →* G) : (resFunctor.{u, v, t, w} (k := k) φ).Additive where
 
 /-- Restriction along a surjective monoid homomorphism is full: a continuous linear map
 intertwining the restricted actions intertwines the original ones. This is the continuous form of
-`Rep.full_res`. -/
+{name (scope := "Mathlib.RepresentationTheory.Rep.Res")}`Rep.full_res`. -/
 lemma full_res {φ : H →* G} (hφ : Function.Surjective φ) :
     (resFunctor.{u, v, t, w} (k := k) φ).Full where
   map_surjective {A B} f := by

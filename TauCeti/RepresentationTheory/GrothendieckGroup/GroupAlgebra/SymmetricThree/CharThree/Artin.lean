@@ -10,24 +10,26 @@ import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.SymmetricThre
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.SymmetricThree.Artin
 import TauCeti.RepresentationTheory.Induction.Artin.Modular
 
+set_option doc.verso true
+
 /-!
 # The characteristic-three Artin identity for S₃
 
 In characteristic three, the order-three alternating subgroup contributes
-`3 [Ind_{A₃} Res_{A₃} x] = [Ind₁ Res₁ x]`. Removing this term from the integral
-Artin identity gives
+$`3 [\operatorname{Ind}_{A_3} \operatorname{Res}_{A_3} x] = [\operatorname{Ind}_1 \operatorname{Res}_1 x]`.
+Removing this term from the integral Artin identity gives
 
-`6 x = -2 [Ind₁ Res₁ x] + 2 ∑ₐ [Ind_{Stab(a)} Res_{Stab(a)} x]`.
+$`6 x = -2 [\operatorname{Ind}_1 \operatorname{Res}_1 x] + 2 \sum_a [\operatorname{Ind}_{\operatorname{Stab}(a)} \operatorname{Res}_{\operatorname{Stab}(a)} x]`.
 
 At the trivial class, the known point-stabilizer induction classes then determine the
-regular class: `[k[S₃]] = 3[k] + 3[sgn]`. Cancellation takes place in the integral
+regular class: $`[k[S_3]] = 3[k] + 3[\operatorname{sgn}]`. Cancellation takes place in the integral
 simple-class coordinates, not in characteristic-three character values. These are
 composition-factor identities; no splitting or isomorphism of representations is asserted.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Part III, §14.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, §VII.3, (7.3.4).
+* J.-P. Serre, _Linear Representations of Finite Groups_, Part III, §14.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, §VII.3, (7.3.4).
 -/
 
 public section

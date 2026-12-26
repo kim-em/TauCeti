@@ -9,62 +9,69 @@ public import TauCeti.LinearAlgebra.Eigenspace.RootProjection
 public import TauCeti.RepresentationTheory.HeckeOperator.Basic
 import TauCeti.RepresentationTheory.Intertwining.Subgroup
 import TauCeti.RepresentationTheory.Stabilizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Double coset operators and maps equivariant under a subgroup
 
-Let `ρ` be a representation of a group `G`, let `H` be a subgroup of `G`, and let `l` be an `H`-map
-from `ρ` to a representation `σ` of `H`, such as evaluation at `1` on an induced representation
-`Ind_H^G σ` or, for a parabolic subgroup `H`, the projection to a Jacquet module.
+Let $`\rho` be a representation of a group $`G`, let $`H` be a subgroup of $`G`, and let $`l` be an
+$`H`-map from $`\rho` to a representation $`\sigma` of $`H`, such as evaluation at $`1` on an
+induced representation $`\operatorname{Ind}_H^G \sigma` or, for a parabolic subgroup $`H`, the
+projection to a Jacquet module.
 
-Let `K` be a subgroup of `G` and let `t ∈ H` with `K ⊆ (H ∩ K) · t K t⁻¹`. If `v` is `K`-invariant
-and `H ∩ K` fixes `σ(t) (l v)`, then
+Let $`K` be a subgroup of $`G` and let $`t \in H` with $`K \subseteq (H \cap K) \cdot t K t^{-1}`.
+If $`v` is $`K`-invariant and $`H \cap K` fixes $`\sigma(t) (l v)`, then
 ```
 l ([K t K] v) = [K : K ∩ t K t⁻¹] • σ(t) (l v).
 ```
-So if `σ(t)` is multiplication by `c`, then `l` is an eigenmap of `[K t K]` on the `K`-invariants,
-with eigenvalue `[K : K ∩ t K t⁻¹] c`. The condition on `K` holds if
-`K = (K ∩ N) (K ∩ M) (K ∩ N⁻)` for a parabolic subgroup `M N` with opposite unipotent radical `N⁻`,
-if `H` contains `K ∩ N`, and if `t` commutes with `K ∩ M` and `t⁻¹ (K ∩ N⁻) t ⊆ K`. For the pro-`p`
-Iwahori subgroup of `GL_m` and the projection to the Jacquet module, the formula is
-`Representation.coinvariantsMk_doubleCosetOperator_diagGL`.
+So if $`\sigma(t)` is multiplication by $`c`, then $`l` is an eigenmap of $`[K t K]` on the
+$`K`-invariants, with eigenvalue $`[K : K \cap t K t^{-1}] c`. The condition on $`K` holds if
+$`K = (K \cap N) (K \cap M) (K \cap N^-)` for a parabolic subgroup $`M N` with opposite unipotent
+radical $`N^-`, if $`H` contains $`K \cap N`, and if $`t` commutes with $`K \cap M` and
+$`t^{-1} (K \cap N^-) t \subseteq K`. For the pro-$`p` Iwahori subgroup of $`\operatorname{GL}_m`
+and the projection to the Jacquet module, the formula is
+{name (scope := "TauCeti.RepresentationTheory.Smooth.Iwahori.Jacquet")}`Representation.coinvariantsMk_doubleCosetOperator_diagGL`.
 
-Now let `K₀ ⊇ K` be a subgroup with `G = H K₀`, and suppose that the kernel of `l` contains no
-nonzero subrepresentation of `ρ`. Then `l` is injective on the `K₀`-invariants
-(`Representation.IntertwiningMap.injOn_invariants`). Suppose also that the coefficients are a field,
-that the `K`-invariants are finite-dimensional, that `σ(t)` is multiplication by `c`, and that
-`a = [K : K ∩ t K t⁻¹] c` is a simple root of the characteristic polynomial of `[K t K]` on the
-`K`-invariants, so that this polynomial is `(X - a) * q` with `q(a) ≠ 0`. Then the projection of the
-isolated root `a` (`Module.End.isolatedRootProjection`) maps the `K₀`-invariants, if they are
-nonzero, bijectively onto the `a`-eigenspace of `[K t K]`. The other roots may coincide, and
-`[K t K]` need not be diagonalizable.
+Now let $`K_0 \supseteq K` be a subgroup with $`G = H K_0`, and suppose that the kernel of $`l`
+contains no nonzero subrepresentation of $`\rho`. Then $`l` is injective on the $`K_0`-invariants
+({name}`Representation.IntertwiningMap.injOn_invariants`). Suppose also that the coefficients are a
+field, that the $`K`-invariants are finite-dimensional, that $`\sigma(t)` is multiplication by $`c`,
+and that $`a = [K : K \cap t K t^{-1}] c` is a simple root of the characteristic polynomial of
+$`[K t K]` on the $`K`-invariants, so that this polynomial is $`(X - a) \cdot q` with $`q(a) \ne 0`.
+Then the projection of the isolated root $`a` ({name}`Module.End.isolatedRootProjection`) maps the
+$`K_0`-invariants, if they are nonzero, bijectively onto the $`a`-eigenspace of $`[K t K]`. The
+other roots may coincide, and $`[K t K]` need not be diagonalizable.
 
-For an unramified principal series of a `p`-adic reductive group, `H` is a Borel subgroup, `σ` is a
-character, `l` is evaluation at `1`, `K₀` is hyperspecial, `K ⊆ K₀` is a parahoric subgroup, and
-`t ∈ H` satisfies `K ⊆ (H ∩ K) · t K t⁻¹`. The condition `G = H K₀` is the Iwasawa decomposition.
-The result then says that the spherical line projects isomorphically onto the eigenspace of
-`[K t K]` for the eigenvalue `a`, if `a` is a simple root.
+For an unramified principal series of a $`p`-adic reductive group, $`H` is a Borel subgroup,
+$`\sigma` is a character, $`l` is evaluation at $`1`, $`K_0` is hyperspecial, $`K \subseteq K_0` is
+a parahoric subgroup, and $`t \in H` satisfies $`K \subseteq (H \cap K) \cdot t K t^{-1}`. The
+condition $`G = H K_0` is the Iwasawa decomposition. The result then says that the spherical line
+projects isomorphically onto the eigenspace of $`[K t K]` for the eigenvalue $`a`, if $`a` is a
+simple root.
 
-The maps in `TauCeti.RepresentationTheory.Smooth.Exponent.UOperator`, which satisfy
-`l (ρ(t) (e_C v)) = ξ(t) • l v` for the average `e_C` over a compact subgroup `C`, are invariant
-under `C`. An `H`-map is in general not invariant under `K`, and no topology is used here.
+The maps in {module -checked}`TauCeti.RepresentationTheory.Smooth.Exponent.UOperator`, which satisfy
+$`l (\rho(t) (e_C v)) = \xi(t) \cdot l v` for the average $`e_C` over a compact subgroup $`C`, are
+invariant under $`C`. An $`H`-map is in general not invariant under $`K`, and no topology is used
+here.
 
 ## Main results
 
-* `Representation.IntertwiningMap.apply_doubleCosetOperator_apply`: the formula for
-  `l ([K t K] v)`.
-* `Representation.IntertwiningMap.apply_doubleCosetOperator_apply_eq_smul`: the case in which
-  `σ(t)` multiplies `l v` by a scalar.
-* `Representation.IntertwiningMap.bijOn_isolatedRootProjection`: the projection of the
-  `K₀`-invariants to the eigenspace of an isolated eigenvalue of `[K t K]`.
+* {forward}`Representation.IntertwiningMap.apply_doubleCosetOperator_apply`: the formula for
+  $`l([K t K] v)`.
+* {forward}`Representation.IntertwiningMap.apply_doubleCosetOperator_apply_eq_smul`: the case in
+  which $`\sigma(t)` multiplies $`l v` by a scalar.
+* {forward}`Representation.IntertwiningMap.bijOn_isolatedRootProjection`: the projection of the
+  $`K_0`-invariants to the eigenspace of an isolated eigenvalue of $`[K t K]`.
 
 ## References
 
-* W. Casselman, *The unramified principal series of `p`-adic groups I. The spherical function*,
-  Compositio Math. **40** (1980), 387–406.
-* V. Pilloni, *Higher coherent cohomology and `p`-adic modular forms of singular weights*, Duke
-  Math. J. 169 (2020), no. 9, 1647–1807, Lemma 5.1.5.2, for `GSp₄(ℚ_p)` and its Klingen parahoric
-  subgroup, where the eigenvalues are distinct.
+* W. Casselman, _The unramified principal series of $`p`-adic groups I. The spherical function_,
+  Compositio Math. *40* (1980), 387–406.
+* V. Pilloni, _Higher coherent cohomology and $`p`-adic modular forms of singular weights_, Duke
+  Math. J. 169 (2020), no. 9, 1647–1807, Lemma 5.1.5.2, for $`\operatorname{GSp}_4(\mathbb{Q}_p)`
+  and its Klingen parahoric subgroup, where the eigenvalues are distinct.
 -/
 
 public section
@@ -81,9 +88,10 @@ variable {A G V W : Type*} [CommSemiring A] [Group G] [AddCommMonoid V] [Module 
   [AddCommMonoid W] [Module A W] {H K : Subgroup G} {ρ : Representation A G V}
   {σ : Representation A H W}
 
-/-- **The image of a double coset operator under an `H`-map.** Let `l` be an `H`-map from `ρ` to `σ`
-and let `t ∈ H` with `K ⊆ (H ∩ K) · t K t⁻¹`. If `v` is `K`-invariant and `H ∩ K` fixes
-`σ(t) (l v)`, then `l ([K t K] v) = [K : K ∩ t K t⁻¹] • σ(t) (l v)`. -/
+/-- *The image of a double coset operator under an {lean}`H`-map.* Let {lean}`l` be an {lean}`H`-map
+from {lean}`ρ` to {lean}`σ` and let $`t \in H` with $`K \subseteq (H \cap K) \cdot t K t^{-1}`. If
+{lean}`v` is {lean}`K`-invariant and $`H \cap K` fixes $`\sigma(t) (l v)`, then
+$`l([K t K] v) = [K : K \cap t K t^{-1}] \cdot \sigma(t) (l v)`. -/
 theorem IntertwiningMap.apply_doubleCosetOperator_apply (l : IntertwiningMap (ρ.comp H.subtype) σ)
     {t : H} (hK : (K : Set G) ⊆
       ((H ⊓ K : Subgroup G) : Set G) * (ConjAct.toConjAct (t : G) • K : Subgroup G))
@@ -107,9 +115,10 @@ theorem IntertwiningMap.apply_doubleCosetOperator_apply (l : IntertwiningMap (ρ
         rw [hkv, l.isIntertwining_comp_subtype ⟨h, hhH⟩, l.isIntertwining_comp_subtype]
     _ = l (ρ t v) := by rw [hσ ⟨h, hhH⟩ hhK, l.isIntertwining_comp_subtype]
 
-/-- **An `H`-map is an eigenmap of a double coset operator.** Let `l` be an `H`-map from `ρ` to `σ`
-and let `t ∈ H` with `K ⊆ (H ∩ K) · t K t⁻¹`. If `v` is `K`-invariant and `σ(t) (l v) = c • l v`,
-then `l ([K t K] v) = ([K : K ∩ t K t⁻¹] c) • l v`. -/
+/-- *An {lean}`H`-map is an eigenmap of a double coset operator.* Let {lean}`l` be an {lean}`H`-map
+from {lean}`ρ` to {lean}`σ` and let $`t \in H` with $`K \subseteq (H \cap K) \cdot t K t^{-1}`. If
+{lean}`v` is {lean}`K`-invariant and $`\sigma(t) (l v) = c \cdot l v`, then
+$`l([K t K] v) = ([K : K \cap t K t^{-1}] c) \cdot l v`. -/
 theorem IntertwiningMap.apply_doubleCosetOperator_apply_eq_smul
     (l : IntertwiningMap (ρ.comp H.subtype) σ) {t : H} (hK : (K : Set G) ⊆
       ((H ⊓ K : Subgroup G) : Set G) * (ConjAct.toConjAct (t : G) • K : Subgroup G))
@@ -132,14 +141,16 @@ open Polynomial
 variable {k G V W : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V] [AddCommGroup W]
   [Module k W] {H K K₀ : Subgroup G} {ρ : Representation k G V} {σ : Representation k H W}
 
-/-- **The projection of the `K₀`-invariants to the eigenspace of an isolated eigenvalue.** Let
-`K ≤ K₀` be subgroups of `G` with `G = H K₀`, and let `ρ` be a representation of `G` with nonzero
-`K₀`-invariants and finite-dimensional `K`-invariants. Let `l` be an `H`-map from `ρ` to `σ` whose
-kernel contains no nonzero subrepresentation of `ρ`. Let `t ∈ H` with `K ⊆ (H ∩ K) · t K t⁻¹`, and
-suppose that `σ(t) (l v) = c • l v` for every `K`-invariant `v`. Let `U` be the action of `[K t K]`
-on the `K`-invariants, and suppose that `a = [K : K ∩ t K t⁻¹] c` is a simple root of its
-characteristic polynomial, which is then `(X - a) * q` with `q(a) ≠ 0`. The projection
-`q(a)⁻¹ q(U)` maps the `K₀`-invariants bijectively onto the `a`-eigenspace of `U`. -/
+/-- *The projection of the {lean}`K₀`-invariants to the eigenspace of an isolated eigenvalue.* Let
+$`K \le K_0` be subgroups of {lean}`G` with $`G = H K_0`, and let {lean}`ρ` be a representation of
+{lean}`G` with nonzero {lean}`K₀`-invariants and finite-dimensional {lean}`K`-invariants. Let
+{lean}`l` be an {lean}`H`-map from {lean}`ρ` to {lean}`σ` whose kernel contains no nonzero
+subrepresentation of {lean}`ρ`. Let $`t \in H` with $`K \subseteq (H \cap K) \cdot t K t^{-1}`, and
+suppose that $`\sigma(t) (l v) = c \cdot l v` for every {lean}`K`-invariant $`v`. Let {lean}`U` be
+the action of $`[K t K]` on the {lean}`K`-invariants, and suppose that
+$`a = [K : K \cap t K t^{-1}] c` is a simple root of its characteristic polynomial, which is then
+$`(X - a) \cdot q` with $`q(a) \ne 0`. The projection $`q(a)^{-1} q(U)` maps the
+{lean}`K₀`-invariants bijectively onto the {lean}`a`-eigenspace of {lean}`U`. -/
 theorem IntertwiningMap.bijOn_isolatedRootProjection (l : IntertwiningMap (ρ.comp H.subtype) σ)
     (hl : ∀ P : Subrepresentation ρ, (∀ v ∈ P, l v = 0) → P = ⊥)
     (hHK₀ : ∀ g : G, ∃ h ∈ H, ∃ k ∈ K₀, g = h * k) (hKK₀ : K ≤ K₀)

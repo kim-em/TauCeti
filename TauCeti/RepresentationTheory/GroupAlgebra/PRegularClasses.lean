@@ -16,46 +16,51 @@ import Mathlib.LinearAlgebra.Dimension.Free
 import TauCeti.Algebra.Group.Conj
 import TauCeti.Algebra.MonoidAlgebra.NotReduced
 import TauCeti.GroupTheory.OrderOfElement.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `p`-power commutator subspace of a group algebra and the `p`-regular classes
+# The $`p`-power commutator subspace of a group algebra and the $`p`-regular classes
 
-Let `k` be a field of characteristic `p` and `G` a finite group. An element of `G` is
-`p`-regular if its order is prime to `p`, and a conjugacy class is `p`-regular if its elements
-are (`TauCeti.pRegularConjClasses p G`). The quotient of the group algebra `k[G]` by its
-`p`-power commutator subspace `T(k[G]) = TauCeti.pPowerCommutatorSubmodule p k k[G]` has a basis
-given by representatives of the `p`-regular conjugacy classes (Webb, proof of Theorem 9.3.6):
+Let $`k` be a field of characteristic $`p` and $`G` a finite group. An element of $`G` is
+$`p`-regular if its order is prime to $`p`, and a conjugacy class is $`p`-regular if its elements
+are ({forward}`TauCeti.pRegularConjClasses` of $`p` and $`G`). The quotient of the group algebra
+$`k[G]` by its $`p`-power commutator subspace $`T(k[G])`, i.e.
+{name}`TauCeti.pPowerCommutatorSubmodule` of $`p`, $`k` and $`k[G]` has a basis given by
+representatives of the $`p`-regular conjugacy classes (Webb, proof of Theorem 9.3.6):
 
-* the differences `x g x⁻¹ - g` of conjugate elements are commutators (Webb, Lemma 9.3.5), so
-  conjugate elements are congruent modulo `T(k[G])`;
-* every `g` is congruent to its `p`-regular part `s = pFreePart p g` modulo `T(k[G])`, since
-  `g - s = (q - 1) s` with `q = pPart p g` of `p`-power order, and `(q - 1) ^ (p ^ a) = 0` once
-  `q ^ (p ^ a) = 1`;
-* representatives of the `p`-regular classes are linearly independent modulo `T(k[G])`: a
-  suitable power `p ^ N` fixes every `p`-regular element, so the `p ^ N`-th power of a
-  combination `∑ λ_c c` is congruent to `∑ λ_c ^ (p ^ N) c` modulo commutators, and the sum of the
-  coefficients over a conjugacy class kills every commutator.
+* the differences $`x g x^{-1} - g` of conjugate elements are commutators (Webb, Lemma 9.3.5), so
+  conjugate elements are congruent modulo $`T(k[G])`;
+* every $`g` is congruent to its $`p`-regular part $`s = \operatorname{pFreePart}(p, g)` modulo
+  $`T(k[G])`, since $`g - s = (q - 1) s` with $`q = \operatorname{pPart}(p, g)` of $`p`-power order,
+  and $`(q - 1)^{p^a} = 0` once $`q^{p^a} = 1`;
+* representatives of the $`p`-regular classes are linearly independent modulo $`T(k[G])`: a suitable
+  power $`p^N` fixes every $`p`-regular element, so the $`p^N`-th power of a combination
+  $`\sum \lambda_c c` is congruent to $`\sum \lambda_c^{p^N} c` modulo commutators, and the sum of
+  the coefficients over a conjugacy class kills every commutator.
 
-So `dim_k k[G] / T(k[G])` is the number of `p`-regular conjugacy classes, over every field of
-characteristic `p`. With `TauCeti.finrank_quotient_pPowerCommutatorSubmodule_of_algEquiv_pi_matrix`
-this counts the matrix factors of `k[G] / rad k[G]` when `k` is a splitting field, in particular
-when `k` is algebraically closed.
+So $`\dim_k k[G] / T(k[G])` is the number of $`p`-regular conjugacy classes, over every field of
+characteristic $`p`. With
+{name}`TauCeti.finrank_quotient_pPowerCommutatorSubmodule_of_algEquiv_pi_matrix` this counts the
+matrix factors of $`k[G] / \operatorname{rad} k[G]` when $`k` is a splitting field, in particular
+when $`k` is algebraically closed.
 
 ## Main results
 
-* `TauCeti.isNilpotent_single_sub_single_pFreePart`: in characteristic `p`, an element of `G` and
-  its `p`-regular part differ by a nilpotent element of `k[G]`.
-* `TauCeti.commutatorSubmodule_le_ker_classCoeff`: every coefficient sum over a conjugacy class
-  (`TauCeti.classCoeff k c`) kills the commutators of `k[G]`.
-* `TauCeti.finrank_quotient_pPowerCommutatorSubmodule_monoidAlgebra`: `dim_k k[G] / T(k[G])` is
-  the number of `p`-regular conjugacy classes of `G`.
-* `TauCeti.card_eq_card_pRegularConjClasses_of_algEquiv_pi_matrix`: if
-  `k[G] / rad k[G] ≅ ∏_{i ∈ ι} M_{n_i}(k)` with every `n_i ≥ 1`, then `|ι|` is the number of
-  `p`-regular conjugacy classes.
+* {forward}`TauCeti.isNilpotent_single_sub_single_pFreePart`: in characteristic $`p`, an element of
+  $`G` and its $`p`-regular part differ by a nilpotent element of $`k[G]`.
+* {forward}`TauCeti.commutatorSubmodule_le_ker_classCoeff`: every coefficient sum over a conjugacy
+  class ({forward}`TauCeti.classCoeff` of $`k` and $`c`) kills the commutators of $`k[G]`.
+* {forward}`TauCeti.finrank_quotient_pPowerCommutatorSubmodule_monoidAlgebra`:
+  $`\dim_k k[G] / T(k[G])` is the number of $`p`-regular conjugacy classes of $`G`.
+* {forward}`TauCeti.card_eq_card_pRegularConjClasses_of_algEquiv_pi_matrix`: if
+  $`k[G] / \operatorname{rad} k[G] \cong \prod_{i \in \iota} M_{n_i}(k)` with every $`n_i \ge 1`,
+  then $`|\iota|` is the number of $`p`-regular conjugacy classes.
 
 ## References
 
-* P. Webb, *A Course in Finite Group Representation Theory*, Cambridge Studies in Advanced
+* P. Webb, _A Course in Finite Group Representation Theory_, Cambridge Studies in Advanced
   Mathematics 161, Cambridge University Press, 2016, Lemma 9.3.5, Theorem 9.3.6.
 -/
 
@@ -69,7 +74,7 @@ section CommRing
 
 variable (p : ℕ) (k : Type*) [CommRing k] {G : Type*} [Group G]
 
-/-- The coefficient sum over a conjugacy class kills the commutators of `k[G]`. -/
+/-- The coefficient sum over a conjugacy class kills the commutators of $`k[G]`. -/
 theorem commutatorSubmodule_le_ker_classCoeff [Fintype G] (c : ConjClasses G) :
     commutatorSubmodule k (MonoidAlgebra k G) ≤ LinearMap.ker (classCoeff k c) := by
   refine (commutatorSubmodule_le_ker_iff _).2 fun x y ↦ ?_
@@ -92,7 +97,7 @@ theorem single_conj_sub_single_mem_commutatorSubmodule (g x : G) (r : k) :
   simpa [single_mul_single, mul_assoc] using
     mul_sub_mul_mem_commutatorSubmodule k _ (single (x * g) r) (single x⁻¹ (1 : k))
 
-/-- Conjugate elements of `G` are congruent modulo the commutators of `k[G]`. -/
+/-- Conjugate elements of {lean}`G` are congruent modulo the commutators of $`k[G]`. -/
 theorem single_sub_single_mem_commutatorSubmodule_of_isConj {g h : G} (hgh : IsConj g h)
     (r : k) : single h r - single g r ∈ commutatorSubmodule k (MonoidAlgebra k G) := by
   obtain ⟨x, rfl⟩ := isConj_iff.1 hgh
@@ -101,9 +106,9 @@ theorem single_sub_single_mem_commutatorSubmodule_of_isConj {g h : G} (hgh : IsC
 variable [hp : Fact p.Prime] [CharP k p]
 
 include hp in
-/-- **An element and its `p`-regular part differ by a nilpotent.** In characteristic `p`, with
-`s = pFreePart p g` and `q = pPart p g`, the difference `g - s = (q - 1) s` in `k[G]` is nilpotent,
-since `q - 1` is nilpotent and commutes with `s`. -/
+/-- *An element and its {lean}`p`-regular part differ by a nilpotent.* In characteristic {lean}`p`,
+with $`s = \operatorname{pFreePart}(p, g)` and $`q = \operatorname{pPart}(p, g)`, the difference
+$`g - s = (q - 1) s` in $`k[G]` is nilpotent, since $`q - 1` is nilpotent and commutes with $`s`. -/
 theorem isNilpotent_single_sub_single_pFreePart (g : G) (r : k) :
     IsNilpotent (single g r - single (pFreePart p g) r) := by
   set s := pFreePart p g
@@ -120,8 +125,8 @@ theorem isNilpotent_single_sub_single_pFreePart (g : G) (r : k) :
   exact hcomm.isNilpotent_mul_right hnil
 
 include hp in
-/-- Every element of `G` is congruent to its `p`-regular part modulo the `p`-power commutator
-subspace of `k[G]`: their difference is nilpotent. -/
+/-- Every element of {lean}`G` is congruent to its {lean}`p`-regular part modulo the {lean}`p`-power
+commutator subspace of $`k[G]`: their difference is nilpotent. -/
 theorem single_sub_single_pFreePart_mem_pPowerCommutatorSubmodule (g : G) (r : k) :
     single g r - single (pFreePart p g) r ∈
       pPowerCommutatorSubmodule p k (MonoidAlgebra k G) :=
@@ -129,8 +134,8 @@ theorem single_sub_single_pFreePart_mem_pPowerCommutatorSubmodule (g : G) (r : k
     (isNilpotent_single_sub_single_pFreePart p k g r)
 
 include hp in
-/-- Every element of `G` is congruent modulo `T(k[G])` to the chosen representative of the class of
-its `p`-regular part. -/
+/-- Every element of {lean}`G` is congruent modulo $`T(k[G])` to the chosen representative of the
+class of its {lean}`p`-regular part. -/
 theorem single_sub_single_out_mem_pPowerCommutatorSubmodule (g : G) (r : k) :
     single g r - single (ConjClasses.mk (pFreePart p g)).out r ∈
       pPowerCommutatorSubmodule p k (MonoidAlgebra k G) := by
@@ -145,7 +150,7 @@ end CommRing
 variable (p : ℕ) [hp : Fact p.Prime] (k : Type*) [Field k] [CharP k p] {G : Type*} [Group G]
 
 include hp in
-/-- The representatives of the `p`-regular classes span `k[G] / T(k[G])`. -/
+/-- The representatives of the {lean}`p`-regular classes span $`k[G] / T(k[G])`. -/
 private theorem span_range_mkQ_single_out [Finite G] :
     ⊤ ≤ Submodule.span k (Set.range fun c : pRegularConjClasses p G ↦
       (pPowerCommutatorSubmodule p k (MonoidAlgebra k G)).mkQ (single c.val.out 1)) := by
@@ -166,7 +171,8 @@ private theorem span_range_mkQ_single_out [Finite G] :
     exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨⟨_, hs⟩, rfl⟩)
 
 include hp in
-/-- The representatives of the `p`-regular classes are linearly independent modulo `T(k[G])`. -/
+/-- The representatives of the {lean}`p`-regular classes are linearly independent modulo $`T(k[G])`.
+-/
 private theorem linearIndependent_mkQ_single_out [Finite G] :
     LinearIndependent k fun c : pRegularConjClasses p G ↦
       (pPowerCommutatorSubmodule p k (MonoidAlgebra k G)).mkQ (single c.val.out 1) := by
@@ -199,10 +205,10 @@ private theorem linearIndependent_mkQ_single_out [Finite G] :
   exact pow_eq_zero_iff (pow_ne_zero N hp.out.ne_zero) |>.1 h0
 
 include hp in
-/-- **The `p`-power commutator subspace of a group algebra counts the `p`-regular classes**
-(Webb, proof of Theorem 9.3.6): over a field `k` of characteristic `p`, the quotient of `k[G]` by
-its `p`-power commutator subspace has dimension the number of `p`-regular conjugacy classes of the
-finite group `G`. -/
+/-- *The {lean}`p`-power commutator subspace of a group algebra counts the {lean}`p`-regular
+classes* (Webb, proof of Theorem 9.3.6): over a field {lean}`k` of characteristic {lean}`p`, the
+quotient of $`k[G]` by its {lean}`p`-power commutator subspace has dimension the number of
+{lean}`p`-regular conjugacy classes of the finite group {lean}`G`. -/
 theorem finrank_quotient_pPowerCommutatorSubmodule_monoidAlgebra [Finite G] :
     finrank k (MonoidAlgebra k G ⧸ pPowerCommutatorSubmodule p k (MonoidAlgebra k G)) =
       Nat.card (pRegularConjClasses p G) := by
@@ -211,10 +217,10 @@ theorem finrank_quotient_pPowerCommutatorSubmodule_monoidAlgebra [Finite G] :
     (span_range_mkQ_single_out p k)), Nat.card_eq_fintype_card]
 
 include hp in
-/-- **The number of matrix factors of a split group algebra** (Webb, Theorem 9.3.6 and
-Proposition 9.3.3): if `k` is a field of characteristic `p` and
-`k[G] / rad k[G] ≅ ∏_{i ∈ ι} M_{n_i}(k)` with every `n_i` nonempty, then `|ι|` is the number of
-`p`-regular conjugacy classes of `G`. -/
+/-- *The number of matrix factors of a split group algebra* (Webb, Theorem 9.3.6 and Proposition
+9.3.3): if {lean}`k` is a field of characteristic {lean}`p` and
+$`k[G] / \operatorname{rad} k[G] \cong \prod_{i \in \iota} M_{n_i}(k)` with every $`n_i` nonempty,
+then $`|\iota|` is the number of {lean}`p`-regular conjugacy classes of {lean}`G`. -/
 theorem card_eq_card_pRegularConjClasses_of_algEquiv_pi_matrix [Finite G] {ι : Type*} [Fintype ι]
     {n : ι → Type*} [∀ i, Fintype (n i)] [∀ i, Nonempty (n i)]
     (e : (MonoidAlgebra k G ⧸ Ring.jacobson (MonoidAlgebra k G)) ≃ₐ[k]

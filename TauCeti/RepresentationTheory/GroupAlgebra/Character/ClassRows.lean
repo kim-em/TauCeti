@@ -7,38 +7,46 @@ module
 
 public import TauCeti.RepresentationTheory.GroupAlgebra.Character.Rows
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle.ClassTriangleCost
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tied rows for the characters, with hypotheses on character classes
 
-The character step of Ribet's method to first order, `TauCeti.exists_tiedRows_det_map_eq`, takes
-its hypotheses on every module of character cocycles (`TauCeti.IsCharacterCocycle`): a triangle
-cost (`Submodule.HasTriangleCost`) and detection by the generators `g k`
-(`Submodule.IsDetectedBy`). This file states the same step with the hypotheses on the character
-classes: for each character `χ e`, acting on `O ⧸ (p)` through a
-representation `ρ e`, the Ribet classes whose evaluations at the `δ v` vanish
-(`TauCeti.ribetClassesKerEval`) have class triangle cost `({j | ty j = e}, C, C' e, b e)`
-(`Submodule.HasClassTriangleCost`) and are detected by `(a; range g ∖ {a})`
-(`Submodule.IsClassDetectedBy`), where `a` is one of the `g k`.
+The character step of Ribet's method to first order, {name}`TauCeti.exists_tiedRows_det_map_eq`,
+takes its hypotheses on every module of character cocycles ({name}`TauCeti.IsCharacterCocycle`): a
+triangle cost ({name}`Submodule.HasTriangleCost`) and detection by the generators $`g(k)`
+({name}`Submodule.IsDetectedBy`). This file states the same step with the hypotheses on the
+character classes: for each character $`\chi e`, acting on $`O / (p)` through a representation
+$`\rho e`, the Ribet classes whose evaluations at the $`\delta v` vanish
+({name}`TauCeti.ribetClassesKerEval`) have class triangle cost
+$`(\{j \mid \operatorname{ty}(j) = e\}, C, C'(e), b(e))` ({name}`Submodule.HasClassTriangleCost`)
+and are detected by $`(a; \operatorname{range}(g) \setminus \{a\})`
+({name}`Submodule.IsClassDetectedBy`), where $`a` is one of the $`g(k)`.
 
 The hypotheses on the modules of character cocycles follow from those on the classes by
-`TauCeti.hasTriangleCost_of_hasClassTriangleCost_of_dvd` and
-`TauCeti.isDetectedBy_of_isClassDetectedBy_of_dvd`. Their side conditions are stated modulo `p`: the
-`φ (j, β)` act trivially on `O ⧸ (p)` through `χ (ty j)`, `χ e a - 1` divides every `χ e h - 1`
-modulo `p`, and `C' e ∣ C`, with `(χ e a - 1) C' e ∣ C` unless `χ e` is trivial modulo `p`.
+{name}`TauCeti.hasTriangleCost_of_hasClassTriangleCost_of_dvd` and
+{name}`TauCeti.isDetectedBy_of_isClassDetectedBy_of_dvd`. Their side conditions are stated modulo
+$`p`: the $`\varphi (j, \beta)` act trivially on $`O / (p)` through $`\chi(\operatorname{ty}(j))`,
+$`\chi e a - 1` divides every $`\chi e h - 1` modulo $`p`, and $`C' e \mid C`, with
+$`(\chi e a - 1) C' e \mid C` unless $`\chi e` is trivial modulo $`p`.
 
 ## Main results
 
-* `TauCeti.exists_tiedRows_det_map_eq_of_hasClassTriangleCost`: the tied rows for the characters,
-  with the hypotheses on the character classes.
+* {forward}`TauCeti.exists_tiedRows_det_map_eq_of_hasClassTriangleCost`: the tied rows for the
+  characters, with the hypotheses on the character classes.
 
 ## Provenance
 
 grh-lean (https://github.com/lsernau/grh-lean, at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC) states
-the character step `New.Selmer.nonempty_characterRows` (in
-`src/New/Congruences/FirstOrder/RibetMatrices.lean`) with hypotheses on the modules of character
-cocycles. The statement here takes the hypotheses on the character classes instead.
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC) states the character step the source's lemma on nonempty character rows (in
+[src/New/Congruences/FirstOrder/RibetMatrices.lean][RibetMatrices]) with hypotheses on the modules
+of character cocycles. The statement here takes the hypotheses on the character classes instead.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[RibetMatrices]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/RibetMatrices.lean
 -/
 
 public section
@@ -58,21 +66,25 @@ variable {J W ι₀ ι Y A : Type*} [Ring A]
   {ε : J → Polynomial O} {δ : W → G} {g₀ : ι₀ → G} {g : ι → G}
   {z : G → W ⊕ ι₀ ⊕ ι → (MvPolynomial J O)[G]} {γ a : G} {c₁ : O}
 
-/-- **Tied rows for the characters, with hypotheses on character classes.** The setting is that
-of `TauCeti.exists_tiedRows_det_map_eq`; in addition `G` is a group and `ρ e` is the
-representation of `G` on `O ⧸ (p)` by the character `χ e`. Suppose that the `φ (j, β)` act
-trivially through `χ (ty j)` modulo `p`; that `χ e a - 1` divides every `χ e h - 1` modulo `p`;
-that `C' e ∣ C`, with `(χ e a - 1) C' e ∣ C` unless `χ e` is trivial modulo `p`; that `a` is one
-of the `g k`; and that, for every `e`, the character classes of `χ e` (the Ribet classes relative
-to the `u x` whose evaluations at the `δ v` vanish) have class triangle cost
-`({j | ty j = e}, C, C' e, b e)` for `τ (j, true)`, `τ (j, false)`, `φ (j, true)`,
-`φ (j, false)` and are detected by `(a; range g ∖ {a})`.
+/-- *Tied rows for the characters, with hypotheses on character classes.* The setting is that of
+{name}`TauCeti.exists_tiedRows_det_map_eq`; in addition {lean}`G` is a group and $`\rho e` is the
+representation of {lean}`G` on $`O / (p)` by the character $`\chi e`. Suppose that the
+$`\varphi (j, \beta)` act trivially through $`\chi(\operatorname{ty}(j))` modulo {lean}`p`; that
+$`\chi e a - 1` divides every $`\chi e h - 1` modulo {lean}`p`; that $`C' e \mid C`, with
+$`(\chi e a - 1) C' e \mid C` unless $`\chi e` is trivial modulo {lean}`p`; that {lean}`a` is one of
+the $`g(k)`; and that, for every $`e`, the character classes of $`\chi e` (the Ribet classes
+relative to the $`u(x)` whose evaluations at the $`\delta v` vanish) have class triangle cost
+$`(\{j \mid \operatorname{ty}(j) = e\}, C, C'(e), b(e))` for $`\tau(j, \mathrm{true})`,
+$`\tau(j, \mathrm{false})`, $`\varphi(j, \mathrm{true})`, $`\varphi(j, \mathrm{false})` and are
+detected by $`(a; \operatorname{range}(g) \setminus \{a\})`.
 
-Then there are matrices `B e m` and weights `w e m` over `R_J` and, for each choice
-`i = (i e)_e`, a square matrix `M i` of tied rows with
-`det (η e (M i)) = (∏_v o v(1)) C^#ι det (B e (i e))` for every `e`, such that
-`∑_m w e m det (B e m) = Γ e ∏_{ty j = e} X_j + ζ e`, where no monomial of
-`ζ e ∏_{ty j < e} X_j` divides `∏_j X_j` and `v(Γ e (0)) ≤ b e + (#{j | ty j = e} + #ι) v(C)`. -/
+Then there are matrices $`B(e, m)` and weights $`w(e, m)` over $`R_J` and, for each choice
+$`i = (i e)_e`, a square matrix $`M(i)` of tied rows with
+$`\det(\eta(e)(M(i))) = \left(\prod_v o(v)(1)\right) C^{\#\iota} \det(B(e, i(e)))` for every $`e`,
+such that
+$`\sum_m w(e, m) \det(B(e, m)) = \Gamma(e) \prod_{\operatorname{ty}(j) = e} X_j + \zeta(e)`, where
+no monomial of $`\zeta e \prod_{ty j < e} X_j` divides $`\prod_j X_j` and
+$`v(\Gamma(e)(0)) \le b(e) + (\#\{j \mid \operatorname{ty}(j) = e\} + \#\iota)\, v(C)`. -/
 theorem exists_tiedRows_det_map_eq_of_hasClassTriangleCost [IsDomain O]
     [IsDiscreteValuationRing O] [Fintype J] [LinearOrder J] {E : Type*} [Finite E]
     [LinearOrder E] [DecidableEq W] [DecidableEq ι₀] [DecidableEq ι]

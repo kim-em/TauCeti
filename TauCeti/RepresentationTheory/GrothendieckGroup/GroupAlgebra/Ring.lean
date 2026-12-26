@@ -9,59 +9,70 @@ public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Equiva
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Restriction
 -- Non-public: `Action.resMonoidal`, restriction commutes with the tensor product.
 import TauCeti.CategoryTheory.Action.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ring structure on the Grothendieck group of a group algebra
 
-Let `k` be a field and `G` a finite monoid. The exact Grothendieck group
-`G₀(k[G]) = ExactK0 (finiteModulesExactStructure k[G])` of finitely generated `k[G]`-modules is
-the Grothendieck group in which restriction (`TauCeti.resK0`), induction (`TauCeti.indK0`) and
-permutation classes (`TauCeti.permK0`) live. This file makes it a commutative ring, with
+Let $`k` be a field and $`G` a finite monoid. The exact Grothendieck group
+$`G_0(k[G]) = \operatorname{ExactK0}(\operatorname{finiteModulesExactStructure}(k[G]))` of finitely
+generated $`k[G]`-modules is the Grothendieck group in which restriction ({name}`TauCeti.resK0`),
+induction
+({name (scope := "TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Induction")}`TauCeti.indK0`)
+and permutation classes
+({name (scope := "TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Permutation.Basic")}`TauCeti.permK0`)
+live. This file makes it a commutative ring, with
 
-`[V] * [W] = [V ⊗ W]`  and  `1 = [k]`,
+$`[V] \cdot [W] = [V \otimes W]`  and  $`1 = [k]`,
 
-the tensor product of representations over `k` with the diagonal action, and the trivial line.
+the tensor product of representations over $`k` with the diagonal action, and the trivial line.
 
-The tensor product is a structure on representations rather than on `k[G]`-modules, so the ring
-structure is the one of the exact Grothendieck ring of `FDRep k G` (`TauCeti.ExactK0.instCommRing`
-with `TauCeti.isMonoidal_abelian_fdRep`), carried along the exact equivalence
-`TauCeti.fdRepEquivalence : FDRep k G ≌ FGModuleCat k[G]`. The resulting identification of the two
-Grothendieck rings is `TauCeti.fdRepK0RingEquiv`, sending the class of a representation `V` to the
-class of its group-algebra module `Representation.asModule V.ρ`. The additive structure of
-`G₀(k[G])` is left untouched: only the multiplication and the unit are new.
+The tensor product is a structure on representations rather than on $`k[G]`-modules, so the ring
+structure is the one of the exact Grothendieck ring of {name}`FDRep` $`k` $`G`
+({name}`TauCeti.ExactK0.instCommRing` with {name}`TauCeti.isMonoidal_abelian_fdRep`), carried along
+the exact equivalence {name}`TauCeti.fdRepEquivalence` between {name}`FDRep` $`k` $`G` and
+{name}`FGModuleCat` $`k[G]`. The resulting
+identification of the two Grothendieck rings is {forward}`TauCeti.fdRepK0RingEquiv`, sending the
+class of a representation $`V` to the class of its group-algebra module
+{name}`Representation.asModule` of {name}`FDRep.ρ` of $`V`. The additive structure of $`G_0(k[G])`
+is left untouched: only the multiplication and the unit are new.
 
-Restriction along a monoid homomorphism is then multiplicative and unital (`TauCeti.resK0_mul`,
-`TauCeti.resK0_one`), because restricting a tensor product of representations is tensoring the
-restrictions; bundled, it is the ring homomorphism `TauCeti.resK0RingHom`.
+Restriction along a monoid homomorphism is then multiplicative and unital
+({forward}`TauCeti.resK0_mul`, {forward}`TauCeti.resK0_one`), because restricting a tensor product
+of representations is tensoring the restrictions; bundled, it is the ring homomorphism
+{forward}`TauCeti.resK0RingHom`.
 
 ## Implementation notes
 
-When `G` is commutative, `k[G]` is a commutative ring and `k[G]`-modules also have a tensor
-product over `k[G]`. That is not the product used here: the product of `G₀(k[G])` is the tensor
-product over `k` with the diagonal action of `G`, the one of representations.
+When $`G` is commutative, $`k[G]` is a commutative ring and $`k[G]`-modules also have a tensor
+product over $`k[G]`. That is not the product used here: the product of $`G_0(k[G])` is the tensor
+product over $`k` with the diagonal action of $`G`, the one of representations.
 
 ## Main definitions
 
-* `TauCeti.fdRepK0RingEquiv`: the exact Grothendieck ring of `FDRep k G` is isomorphic to
-  `G₀(k[G])`.
-* `TauCeti.instCommRingExactK0MonoidAlgebra`: the commutative ring structure on `G₀(k[G])`.
-* `TauCeti.resK0RingHom`: restriction as a ring homomorphism.
+* {forward}`TauCeti.fdRepK0RingEquiv`: the exact Grothendieck ring of {name}`FDRep` $`k` $`G` is
+  isomorphic to $`G_0(k[G])`.
+* {forward}`TauCeti.instCommRingExactK0MonoidAlgebra`: the commutative ring structure on
+  $`G_0(k[G])`.
+* {forward}`TauCeti.resK0RingHom`: restriction as a ring homomorphism.
 
 ## Main results
 
-* `TauCeti.fdRepK0RingEquiv_of`: the class of a representation goes to the class of its
+* {forward}`TauCeti.fdRepK0RingEquiv_of`: the class of a representation goes to the class of its
   group-algebra module.
-* `TauCeti.of_asModule_mul_of_asModule`: the product of the classes of two representations is the
-  class of their tensor product.
-* `TauCeti.exactK0_one_eq_of_trivial`: the unit is the class of the trivial line.
-* `TauCeti.fdRepK0RingEquiv_hom_ext₂`: biadditive maps out of `G₀(k[G])` and `G₀(k[H])` are
-  determined by their values on pairs of classes of representations.
-* `TauCeti.resK0_mul` and `TauCeti.resK0_one`: restriction is a ring homomorphism.
+* {forward}`TauCeti.of_asModule_mul_of_asModule`: the product of the classes of two representations
+  is the class of their tensor product.
+* {forward}`TauCeti.exactK0_one_eq_of_trivial`: the unit is the class of the trivial line.
+* {forward}`TauCeti.fdRepK0RingEquiv_hom_ext₂`: biadditive maps out of $`G_0(k[G])` and $`G_0(k[H])`
+  are determined by their values on pairs of classes of representations.
+* {forward}`TauCeti.resK0_mul` and {forward}`TauCeti.resK0_one`: restriction is a ring homomorphism.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Springer GTM 42 (1977), §14.1, for the
-  ring `R_k(G)` of a finite group over a field of arbitrary characteristic.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Springer GTM 42 (1977), §14.1, for the
+  ring $`R_k(G)` of a finite group over a field of arbitrary characteristic.
 -/
 
 public section
@@ -77,9 +88,9 @@ section Ring
 
 variable (k G : Type u) [Field k] [Monoid G] [Finite G]
 
-/-- The multiplication of `G₀(k[G])`: the tensor product of representations, carried along the
-equivalence `TauCeti.fdRepEquivalence`. It is characterised by
-`TauCeti.of_asModule_mul_of_asModule`. -/
+/-- The multiplication of $`G_0(k[G])`: the tensor product of representations, carried along the
+equivalence {name}`TauCeti.fdRepEquivalence`. It is characterised by
+{forward}`TauCeti.of_asModule_mul_of_asModule`. -/
 noncomputable instance : Mul (ExactK0 (finiteModulesExactStructure k[G])) where
   mul x y :=
     let e := ExactK0.mapEquiv (fdRepEquivalence k G)
@@ -87,16 +98,16 @@ noncomputable instance : Mul (ExactK0 (finiteModulesExactStructure k[G])) where
       (isConflationExact_fdRepEquivalence_inverse k G)
     e (e.symm x * e.symm y)
 
-/-- The unit of `G₀(k[G])`: the class of the trivial line
-(`TauCeti.exactK0_one_eq_of_trivial`). -/
+/-- The unit of $`G_0(k[G])`: the class of the trivial line
+({forward}`TauCeti.exactK0_one_eq_of_trivial`). -/
 noncomputable instance : One (ExactK0 (finiteModulesExactStructure k[G])) where
   one := ExactK0.mapEquiv (fdRepEquivalence k G) (isConflationExact_fdRepEquivalence_functor k G)
     (isConflationExact_fdRepEquivalence_inverse k G) 1
 
-/-- **The Grothendieck ring of `FDRep k G` is `G₀(k[G])`.** The exact Grothendieck group of the
-abelian category of finite-dimensional representations is identified with the exact Grothendieck
-group of finitely generated `k[G]`-modules by the equivalence `TauCeti.fdRepEquivalence`, and this
-identification is multiplicative for the tensor product of representations. -/
+/-- *The Grothendieck ring of {lean}`FDRep k G` is $`G_0(k[G])`.* The exact Grothendieck group of
+the abelian category of finite-dimensional representations is identified with the exact Grothendieck
+group of finitely generated $`k[G]`-modules by the equivalence {name}`TauCeti.fdRepEquivalence`, and
+this identification is multiplicative for the tensor product of representations. -/
 noncomputable def fdRepK0RingEquiv :
     ExactK0.{u} (ExactStructure.abelian (FDRep k G)) ≃+*
       ExactK0 (finiteModulesExactStructure k[G]) where
@@ -109,7 +120,7 @@ noncomputable def fdRepK0RingEquiv :
 
 variable {k G}
 
-/-- `TauCeti.fdRepK0RingEquiv` sends the class of a representation to the class of its
+/-- {name}`TauCeti.fdRepK0RingEquiv` sends the class of a representation to the class of its
 group-algebra module. -/
 @[simp]
 theorem fdRepK0RingEquiv_of (V : FDRep k G) :
@@ -120,22 +131,23 @@ theorem fdRepK0RingEquiv_of (V : FDRep k G) :
   (ExactK0.mapEquiv_of (fdRepEquivalence k G) _ _ V).trans
     (ExactK0.of_congr (ObjectProperty.isoMk _ (eqToIso (fdRepEquivalence_functor_obj_obj k G V))))
 
-/-- The multiplication of `G₀(k[G])` is the transported multiplication of the Grothendieck ring of
-`FDRep k G`. -/
+/-- The multiplication of $`G_0(k[G])` is the transported multiplication of the Grothendieck ring of
+{lean}`FDRep k G`. -/
 private theorem mul_def (x y : ExactK0 (finiteModulesExactStructure k[G])) :
     x * y = fdRepK0RingEquiv k G ((fdRepK0RingEquiv k G).symm x * (fdRepK0RingEquiv k G).symm y) :=
   (rfl)
 
-/-- The unit of `G₀(k[G])` is the transported unit of the Grothendieck ring of `FDRep k G`. -/
+/-- The unit of $`G_0(k[G])` is the transported unit of the Grothendieck ring of {lean}`FDRep k G`.
+-/
 private theorem one_def :
     (1 : ExactK0 (finiteModulesExactStructure k[G])) = fdRepK0RingEquiv k G 1 :=
   (rfl)
 
 variable (k G) in
-/-- **`G₀(k[G])` is a commutative ring** under the tensor product of representations, with unit
-the class of the trivial line. Its additive group is the exact Grothendieck group of finitely
-generated `k[G]`-modules; the ring axioms are those of the Grothendieck ring of `FDRep k G`, read
-through `TauCeti.fdRepK0RingEquiv`. -/
+/-- *$`G_0(k[G])` is a commutative ring* under the tensor product of representations, with unit the
+class of the trivial line. Its additive group is the exact Grothendieck group of finitely generated
+$`k[G]`-modules; the ring axioms are those of the Grothendieck ring of {lean}`FDRep k G`, read
+through {name}`TauCeti.fdRepK0RingEquiv`. -/
 noncomputable instance instCommRingExactK0MonoidAlgebra :
     CommRing (ExactK0 (finiteModulesExactStructure k[G])) where
   __ := (inferInstance : AddCommGroup (ExactK0 (finiteModulesExactStructure k[G])))
@@ -150,8 +162,8 @@ noncomputable instance instCommRingExactK0MonoidAlgebra :
     RingEquiv.apply_symm_apply]
   mul_comm x y := by rw [mul_def, mul_def, mul_comm]
 
-/-- **The product of two classes is the class of the tensor product**: in `G₀(k[G])`,
-`[V] * [W] = [V ⊗ W]` for finite-dimensional representations `V` and `W`. -/
+/-- *The product of two classes is the class of the tensor product*: in $`G_0(k[G])`,
+$`[V] \cdot [W] = [V \otimes W]` for finite-dimensional representations {lean}`V` and {lean}`W`. -/
 @[simp]
 theorem of_asModule_mul_of_asModule (V W : FDRep k G) :
     letI : Module.Finite k[G] (Representation.asModule V.ρ) :=
@@ -167,7 +179,7 @@ theorem of_asModule_mul_of_asModule (V W : FDRep k G) :
   rw [← fdRepK0RingEquiv_of, ← fdRepK0RingEquiv_of, ← fdRepK0RingEquiv_of, ← map_mul,
     ExactK0.of_mul_of]
 
-/-- **The unit is the class of the trivial line**: in `G₀(k[G])`, `1 = [k]`. -/
+/-- *The unit is the class of the trivial line*: in $`G_0(k[G])`, $`1 = [k]`. -/
 theorem exactK0_one_eq_of_trivial :
     letI : Module.Finite k[G] (Representation.trivial k G k).asModule :=
       Module.Finite.of_restrictScalars_finite k k[G] _
@@ -183,9 +195,9 @@ section Restriction
 
 variable {k G H : Type u} [Field k] [Monoid G] [Monoid H] [Finite G] [Finite H]
 
-/-- **Biadditive maps are determined on representations.** Two biadditive maps out of
-`G₀(k[G])` and `G₀(k[H])` agree once they agree on pairs of classes of representations, read
-through `TauCeti.fdRepK0RingEquiv`. -/
+/-- *Biadditive maps are determined on representations.* Two biadditive maps out of
+$`G_0(k[G])` and $`G_0(k[H])` agree once they agree on pairs of classes of representations, read
+through {name}`TauCeti.fdRepK0RingEquiv`. -/
 theorem fdRepK0RingEquiv_hom_ext₂ {M : Type*} [AddCommGroup M]
     {f g : ExactK0 (finiteModulesExactStructure k[G]) →+
       ExactK0 (finiteModulesExactStructure k[H]) →+ M}
@@ -203,8 +215,8 @@ theorem fdRepK0RingEquiv_hom_ext₂ {M : Type*} [AddCommGroup M]
   obtain ⟨b, rfl⟩ := (fdRepK0RingEquiv k H).surjective y
   exact AddMonoidHom.ext_iff₂.1 hfg a b
 
-/-- **Restriction of the class of a representation**, read through `TauCeti.fdRepK0RingEquiv`: it
-is the class of the restricted representation `Action.res φ V`. -/
+/-- *Restriction of the class of a representation*, read through {name}`TauCeti.fdRepK0RingEquiv`:
+it is the class of the restricted representation {lean}`(Action.res (FGModuleCat k) φ).obj V`. -/
 theorem resK0_fdRepK0RingEquiv_of (φ : H →* G) (V : FDRep k G) :
     resK0 k φ (fdRepK0RingEquiv k G (ExactK0.of V)) =
       fdRepK0RingEquiv k H (ExactK0.of ((Action.res (FGModuleCat k) φ).obj V)) := by
@@ -212,7 +224,7 @@ theorem resK0_fdRepK0RingEquiv_of (φ : H →* G) (V : FDRep k G) :
   -- The restricted representation is the composite `V.ρ ∘ φ` by definition.
   rfl
 
-/-- **Restriction is multiplicative**: restricting the class of a tensor product is the product of
+/-- *Restriction is multiplicative*: restricting the class of a tensor product is the product of
 the restricted classes. -/
 @[simp]
 theorem resK0_mul (φ : H →* G) (x y : ExactK0 (finiteModulesExactStructure k[G])) :
@@ -224,28 +236,28 @@ theorem resK0_mul (φ : H →* G) (x y : ExactK0 (finiteModulesExactStructure k[
     resK0_fdRepK0RingEquiv_of, ← map_mul, ExactK0.of_mul_of]
   exact congrArg _ (ExactK0.of_congr (Functor.Monoidal.μIso (Action.res _ φ) V W).symm)
 
-/-- **Restriction is unital**: it sends the class of the trivial line to the class of the trivial
+/-- *Restriction is unital*: it sends the class of the trivial line to the class of the trivial
 line. -/
 @[simp]
 theorem resK0_one (φ : H →* G) : resK0 k φ 1 = 1 := by
   rw [exactK0_one_eq_of_trivial, exactK0_one_eq_of_trivial, resK0_of_trivial]
 
 variable (k) in
-/-- **Restriction as a ring homomorphism** `G₀(k[G]) →+* G₀(k[H])`: the additive map
-`TauCeti.resK0` together with its multiplicativity `TauCeti.resK0_mul` and unitality
-`TauCeti.resK0_one`. -/
+/-- *Restriction as a ring homomorphism* from $`G_0(k[G])` to $`G_0(k[H])`: the additive map
+{name}`TauCeti.resK0` together with its multiplicativity {name}`TauCeti.resK0_mul` and unitality
+{name}`TauCeti.resK0_one`. -/
 noncomputable def resK0RingHom (φ : H →* G) :
     ExactK0 (finiteModulesExactStructure k[G]) →+* ExactK0 (finiteModulesExactStructure k[H]) where
   __ := resK0 k φ
   map_mul' := resK0_mul φ
   map_one' := resK0_one φ
 
-/-- The underlying function of `TauCeti.resK0RingHom` is `TauCeti.resK0`. -/
+/-- The underlying function of {name}`TauCeti.resK0RingHom` is {name}`TauCeti.resK0`. -/
 @[simp]
 theorem coe_resK0RingHom (φ : H →* G) : ⇑(resK0RingHom k φ) = resK0 k φ :=
   (rfl)
 
-/-- The underlying additive map of `TauCeti.resK0RingHom` is `TauCeti.resK0`. -/
+/-- The underlying additive map of {name}`TauCeti.resK0RingHom` is {name}`TauCeti.resK0`. -/
 @[simp]
 theorem coe_addMonoidHom_resK0RingHom (φ : H →* G) :
     (resK0RingHom k φ :

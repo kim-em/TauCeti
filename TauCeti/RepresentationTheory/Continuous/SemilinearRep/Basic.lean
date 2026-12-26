@@ -8,76 +8,85 @@ module
 public import Mathlib.Algebra.Ring.Action.Group
 public import TauCeti.Algebra.Group.Action.MulDistribMulAction
 public import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous semilinear representations
 
-Let a monoid `G` with a topology act on a semiring `B` by ring endomorphisms
-(`MulSemiringAction G B`). A *continuous semilinear representation* of `G` on a `B`-module `W`
-with a topology is an action of `G` on `W` by additive maps which is semilinear,
-`g • (b • w) = (g • b) • (g • w)`, and jointly continuous on `G × W`.
+Let a monoid $`G` with a topology act on a semiring $`B` by ring endomorphisms
+({name}`MulSemiringAction` of $`G` on $`B`). A _continuous semilinear representation_ of $`G` on a
+$`B`-module $`W` with a topology is an action of $`G` on $`W` by additive maps which is semilinear,
+$`g \cdot (b \cdot w) = (g \cdot b) \cdot (g \cdot w)`, and jointly continuous on $`G \times W`.
 
-These are Fontaine's `B`-representations of a Galois group `G_K` acting on a period ring `B`. For
-`B = ℂ_p`, on which each element of the absolute Galois group `G_K` of `K` acts by its extension
-by continuity, they are the semilinear `ℂ_p`-representations whose equivariant maps Fontaine's
-full faithfulness theorem controls; for `B = B_dR⁺` they are the semilinear
-`B_dR⁺`-representations. Forgetting the `B`-module structure down to the scalars `R` fixed by `G`
-(`ℚ_p` for `ℂ_p`) leaves a jointly continuous `R`-linear representation,
-`TauCeti.SemilinearRep.toContinuousRep`.
+These are Fontaine's $`B`-representations of a Galois group $`G_K` acting on a period ring $`B`. For
+$`B = \mathbb{C}_p`, on which each element of the absolute Galois group $`G_K` of $`K` acts by its
+extension by continuity, they are the semilinear $`\mathbb{C}_p`-representations whose equivariant
+maps Fontaine's full faithfulness theorem controls; for $`B = B_{\mathrm{dR}}^+` they are the
+semilinear $`B_{\mathrm{dR}}^+`-representations. Forgetting the $`B`-module structure down to the
+scalars $`R` fixed by $`G` ($`\mathbb{Q}_p` for $`\mathbb{C}_p`) leaves a jointly continuous
+$`R`-linear representation, {forward}`TauCeti.SemilinearRep.toContinuousRep`.
 
-The action is bundled data, not an instance, because one module routinely carries several
-semilinear actions: `ℂ_p` with its Galois action and with that action twisted by the cyclotomic
+The action is bundled data, not an instance, because one module routinely carries several semilinear
+actions: $`\mathbb{C}_p` with its Galois action and with that action twisted by the cyclotomic
 character are different representations on the same line, with no nonzero equivariant
-`ℂ_p`-linear map between them for `K` finite over `ℚ_p`, by Tate's theorem `H⁰(G_K, ℂ_p(1)) = 0`.
+$`\mathbb{C}_p`-linear map between them for $`K` finite over $`\mathbb{Q}_p`, by Tate's theorem
+$`H^0(G_K, \mathbb{C}_p(1)) = 0`.
 
 ## Main definitions
 
-* `TauCeti.SemilinearRep G B W`: a jointly continuous semilinear action of `G` on `W`.
-* `TauCeti.SemilinearRep.ofSMulDistribClass`, `TauCeti.SemilinearRep.self`: the representation
-  given by a continuous semilinear `G`-action on `W`, in particular the action of `G` on `B`.
-* `TauCeti.SemilinearRep.toContinuousRep`: the underlying linear representation over a ring `R`
-  of scalars fixed by `G`.
-* `TauCeti.SemilinearRep.twist`: the twist by a continuous character `G →ₜ* R`, as in the Tate
-  twists `ℂ_p(j)`.
-* `TauCeti.SemilinearRep.subrepresentation`, `TauCeti.SemilinearRep.prod`,
-  `TauCeti.SemilinearRep.pi`: invariant submodules, binary products and arbitrary products.
-* `TauCeti.SemilinearRep.Hom`: equivariant continuous `B`-linear maps, with identities,
-  composition, `TauCeti.SemilinearRep.Hom.ofLinearMap` for sources with the module topology, the
-  kernel and image representations `TauCeti.SemilinearRep.Hom.kerRep` and
-  `TauCeti.SemilinearRep.Hom.rangeRep`, the lift `TauCeti.SemilinearRep.Hom.liftKerRep` into a
-  kernel, the maps `TauCeti.SemilinearRep.Hom.prod` and `TauCeti.SemilinearRep.Hom.pi` into
-  products, and the copairing `TauCeti.SemilinearRep.Hom.coprod` out of a direct sum.
+* {forward}`TauCeti.SemilinearRep` of $`G`, $`B` and $`W`: a jointly continuous semilinear action of
+  $`G` on $`W`.
+* {forward}`TauCeti.SemilinearRep.ofSMulDistribClass`, {forward}`TauCeti.SemilinearRep.self`: the
+  representation given by a continuous semilinear $`G`-action on $`W`, in particular the action of
+  $`G` on $`B`.
+* {forward}`TauCeti.SemilinearRep.toContinuousRep`: the underlying linear representation over a ring
+  $`R` of scalars fixed by $`G`.
+* {forward}`TauCeti.SemilinearRep.twist`: the twist by a continuous character continuous monoid
+  homomorphism from $`G` to $`R`, as in the Tate twists $`\mathbb{C}_p(j)`.
+* {forward}`TauCeti.SemilinearRep.subrepresentation`, {forward}`TauCeti.SemilinearRep.prod`,
+  {forward}`TauCeti.SemilinearRep.pi`: invariant submodules, binary products and arbitrary products.
+* {forward}`TauCeti.SemilinearRep.Hom`: equivariant continuous $`B`-linear maps, with identities,
+  composition, {forward}`TauCeti.SemilinearRep.Hom.ofLinearMap` for sources with the module
+  topology, the kernel and image representations {forward}`TauCeti.SemilinearRep.Hom.kerRep` and
+  {forward}`TauCeti.SemilinearRep.Hom.rangeRep`, the lift
+  {forward}`TauCeti.SemilinearRep.Hom.liftKerRep` into a kernel, the maps
+  {forward}`TauCeti.SemilinearRep.Hom.prod` and {forward}`TauCeti.SemilinearRep.Hom.pi` into
+  products, and the copairing {forward}`TauCeti.SemilinearRep.Hom.coprod` out of a direct sum.
 
 ## Main results
 
-* `TauCeti.SemilinearRep.act_smul_of_tower`: the action is linear over the scalars fixed by `G`.
-* `TauCeti.SemilinearRep.twist_one`, `TauCeti.SemilinearRep.twist_twist`: twisting by the trivial
-  character does nothing, and successive twists multiply the characters.
-* `TauCeti.SemilinearRep.Hom.kerRep_ext`, `TauCeti.SemilinearRep.Hom.ext_fst_snd`,
-  `TauCeti.SemilinearRep.Hom.ext_proj`, `TauCeti.SemilinearRep.Hom.prod_ext`: morphisms into a
-  kernel, into a direct sum or product, or out of a direct sum are determined by their composites
-  with the structure maps, so the lifts and (co)pairings above are unique.
+* {forward}`TauCeti.SemilinearRep.act_smul_of_tower`: the action is linear over the scalars fixed by
+  $`G`.
+* {forward}`TauCeti.SemilinearRep.twist_one`, {forward}`TauCeti.SemilinearRep.twist_twist`: twisting
+  by the trivial character does nothing, and successive twists multiply the characters.
+* {forward}`TauCeti.SemilinearRep.Hom.kerRep_ext`, {forward}`TauCeti.SemilinearRep.Hom.ext_fst_snd`,
+  {forward}`TauCeti.SemilinearRep.Hom.ext_proj`, {forward}`TauCeti.SemilinearRep.Hom.prod_ext`:
+  morphisms into a kernel, into a direct sum or product, or out of a direct sum are determined by
+  their composites with the structure maps, so the lifts and (co)pairings above are unique.
 
 ## References
 
-* J.-M. Fontaine, *Presque `C_p`-représentations*, Doc. Math. Extra Vol. Kato (2003), §1.3.
+* J.-M. Fontaine, _Presque $`C_p`-représentations_, Doc. Math. Extra Vol. Kato (2003), §1.3.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- **A continuous semilinear representation** of the monoid `G` with a topology on the
-`B`-module `W` with a topology, where `G` acts on the semiring `B` by ring endomorphisms: an action
-of `G` on `W` by additive maps that is semilinear, `g (b w) = (g • b) (g w)`, and whose action map
-`G × W → W` is continuous. No topology on `B` is involved in the definition. -/
+/-- *A continuous semilinear representation* of the monoid {lean}`G` with a topology on the
+{lean}`B`-module {lean}`W` with a topology, where {lean}`G` acts on the semiring {lean}`B` by ring
+endomorphisms: an action of {lean}`G` on {lean}`W` by additive maps that is semilinear,
+$`g(b w) = (g \cdot b)(g w)`, and whose action map $`G \times W \to W` is continuous. No topology on
+{lean}`B` is involved in the definition. -/
 structure SemilinearRep (G B W : Type*) [Monoid G] [TopologicalSpace G] [Semiring B]
     [MulSemiringAction G B] [AddCommMonoid W] [Module B W] [TopologicalSpace W] where
-  /-- The action of `G` on `W` by additive endomorphisms. -/
+  /-- The action of {lean}`G` on {lean}`W` by additive endomorphisms. -/
   act : G →* AddMonoid.End W
-  /-- Semilinearity: `g (b w) = (g • b) (g w)`. -/
+  /-- Semilinearity: $`g(b w) = (g \cdot b)(g w)`. -/
   act_smul (g : G) (b : B) (w : W) : act g (b • w) = (g • b) • act g w
-  /-- Joint continuity of the action map `G × W → W`. -/
+  /-- Joint continuity of the action map $`G \times W \to W`. -/
   continuous_act : Continuous fun x : G × W => act x.1 x.2
 
 namespace SemilinearRep
@@ -108,20 +117,20 @@ theorem act_one_apply (w : W) : ρ.act 1 w = w := by
 theorem act_mul_apply (g h : G) (w : W) : ρ.act (g * h) w = ρ.act g (ρ.act h w) := by
   rw [map_mul, AddMonoid.End.coe_mul, Function.comp_apply]
 
-/-- **Joint continuity in the form `fun_prop` uses.** If `f : X → G` and `v : X → W` are
-continuous, then so is `x ↦ ρ.act (f x) (v x)`. -/
+/-- *Joint continuity in the form {tactic}`fun_prop` uses.* If $`f : X \to G` and $`v : X \to W` are
+continuous, then so is {lean}`fun x ↦ ρ.act (f x) (v x)`. -/
 @[fun_prop]
 theorem _root_.Continuous.semilinearRep_act {X : Type*} [TopologicalSpace X]
     (ρ : SemilinearRep G B W) {f : X → G} {v : X → W} (hf : Continuous f) (hv : Continuous v) :
     Continuous fun x => ρ.act (f x) (v x) :=
   ρ.continuous_act.comp (hf.prodMk hv)
 
-/-- Each element of `G` acts by a continuous map. -/
+/-- Each element of {lean}`G` acts by a continuous map. -/
 @[fun_prop]
 theorem continuous_act_apply (g : G) : Continuous (ρ.act g) := by
   fun_prop
 
-/-- The orbit map `g ↦ ρ.act g w` is continuous. -/
+/-- The orbit map {lean}`fun g ↦ ρ.act g w` is continuous. -/
 @[fun_prop]
 theorem continuous_orbit (w : W) : Continuous fun g => ρ.act g w := by
   fun_prop
@@ -140,7 +149,7 @@ theorem act_act_inv (g : G) (w : W) : ρ.act g (ρ.act g⁻¹ w) = w := by
   rw [← act_mul_apply, mul_inv_cancel, act_one_apply]
 
 attribute [local instance] RingHomInvPair.of_ringEquiv in
-/-- An element of the group acts by a semilinear equivalence over its automorphism of `B`. -/
+/-- An element of the group acts by a semilinear equivalence over its automorphism of {lean}`B`. -/
 def toSemilinearEquiv (g : G) :
     W ≃ₛₗ[(MulSemiringAction.toRingEquiv G B g : B →+* B)] W where
   toFun := ρ.act g
@@ -168,8 +177,8 @@ end Basic
 
 section Construction
 
-/-- Build a semilinear representation from its action map `G → W → W` and the laws it satisfies.
-This lets each construction state its action by a formula. -/
+/-- Build a semilinear representation from its action map $`G \to W \to W` and the laws it
+satisfies. This lets each construction state its action by a formula. -/
 def mk' (a : G → W → W) (map_zero : ∀ g, a g 0 = 0)
     (map_add : ∀ g v w, a g (v + w) = a g v + a g w) (one : ∀ w, a 1 w = w)
     (mul : ∀ g h w, a (g * h) w = a g (a h w)) (smul : ∀ g (b : B) w, a g (b • w) = (g • b) • a g w)
@@ -195,8 +204,8 @@ end Construction
 section OfSMulDistribClass
 
 variable (G B W) in
-/-- The semilinear representation given by a jointly continuous semilinear action of `G` on `W`,
-in Mathlib's unbundled form. -/
+/-- The semilinear representation given by a jointly continuous semilinear action of {lean}`G` on
+{lean}`W`, in Mathlib's unbundled form. -/
 def ofSMulDistribClass [DistribMulAction G W] [SMulDistribClass G B W] [ContinuousSMul G W] :
     SemilinearRep G B W where
   act := DistribMulAction.toAddMonoidEnd G W
@@ -209,8 +218,9 @@ theorem ofSMulDistribClass_act [DistribMulAction G W] [SMulDistribClass G B W]
   (rfl)
 
 variable (G B) in
-/-- The action of `G` on the semiring `B` itself, as a semilinear representation on the free
-`B`-module of rank one. For the Galois action on `ℂ_p` this is the basic representation `ℂ_p`. -/
+/-- The action of {lean}`G` on the semiring {lean}`B` itself, as a semilinear representation on the
+free {lean}`B`-module of rank one. For the Galois action on $`\mathbb{C}_p` this is the basic
+representation $`\mathbb{C}_p`. -/
 abbrev self [TopologicalSpace B] [ContinuousSMul G B] : SemilinearRep G B B :=
   ofSMulDistribClass G B B
 
@@ -221,17 +231,17 @@ section FixedScalars
 variable {R : Type*} [CommSemiring R] [Algebra R B] [SMulCommClass G R B]
   [Module R W] [IsScalarTower R B W]
 
-/-- **A semilinear action is linear over the fixed scalars.** If `G` fixes the image of `R` in `B`,
-then `G` acts `R`-linearly on every semilinear representation; for `B = ℂ_p` this is
-`ℚ_p`-linearity. -/
+/-- *A semilinear action is linear over the fixed scalars.* If {lean}`G` fixes the image of
+{lean}`R` in {lean}`B`, then {lean}`G` acts {lean}`R`-linearly on every semilinear representation;
+for $`B = \mathbb{C}_p` this is $`\mathbb{Q}_p`-linearity. -/
 theorem act_smul_of_tower (ρ : SemilinearRep G B W) (g : G) (r : R) (w : W) :
     ρ.act g (r • w) = r • ρ.act g w := by
   rw [← algebraMap_smul B r w, ρ.act_smul, smul_algebraMap, algebraMap_smul]
 
 variable (R) in
-/-- The jointly continuous `R`-linear representation underlying a semilinear representation, for
-scalars `R` fixed by `G`. For `B = ℂ_p` and `R = ℚ_p` this is the underlying `ℚ_p`-representation
-of a semilinear `ℂ_p`-representation. -/
+/-- The jointly continuous {lean}`R`-linear representation underlying a semilinear representation,
+for scalars {lean}`R` fixed by {lean}`G`. For $`B = \mathbb{C}_p` and $`R = \mathbb{Q}_p` this is
+the underlying $`\mathbb{Q}_p`-representation of a semilinear $`\mathbb{C}_p`-representation. -/
 def toContinuousRep (ρ : SemilinearRep G B W) : ContinuousRep G R W where
   toRepresentation :=
     { toFun g :=
@@ -254,9 +264,10 @@ section Twist
 variable {R : Type*} [CommSemiring R] [TopologicalSpace R] [Algebra R B] [SMulCommClass G R B]
   [Module R W] [IsScalarTower R B W] [ContinuousSMul R W]
 
-/-- **The twist of a semilinear representation by a continuous character** `χ : G →ₜ* R` with
-values in scalars fixed by `G`: `g` acts by `w ↦ χ g • ρ.act g w`. Twisting the Galois action on
-`ℂ_p` by the `j`-th power of the cyclotomic character gives the Tate twist `ℂ_p(j)`. -/
+/-- *The twist of a semilinear representation by a continuous character* {lean}`χ : G →ₜ* R` with
+values in scalars fixed by {lean}`G`: $`g` acts by $`w \mapsto \chi(g) \cdot \rho(g)(w)`. Twisting
+the Galois action on $`\mathbb{C}_p` by the $`j`-th power of the cyclotomic character gives the Tate
+twist $`\mathbb{C}_p(j)`. -/
 def twist (ρ : SemilinearRep G B W) (χ : G →ₜ* R) : SemilinearRep G B W :=
   mk' (fun g w => χ g • ρ.act g w) (fun g => by simp) (fun g v w => by simp [smul_add])
     (fun w => by simp) (fun g h w => by simp [ρ.act_smul_of_tower, mul_smul])
@@ -274,7 +285,7 @@ theorem twist_one (ρ : SemilinearRep G B W) : ρ.twist (1 : G →ₜ* R) = ρ :
   ext g w
   simp
 
-/-- Twisting by `χ` and then by `ψ` is twisting by `ψ * χ`. -/
+/-- Twisting by {lean}`χ` and then by {lean}`ψ` is twisting by $`\psi \cdot \chi`. -/
 @[simp]
 theorem twist_twist [ContinuousMul R] (ρ : SemilinearRep G B W) (χ ψ : G →ₜ* R) :
     (ρ.twist χ).twist ψ = ρ.twist (ψ * χ) := by
@@ -285,8 +296,8 @@ end Twist
 
 section Subrepresentation
 
-/-- The restriction of a semilinear representation to a `G`-stable `B`-submodule, with the
-subspace topology. -/
+/-- The restriction of a semilinear representation to a {lean}`G`-stable {lean}`B`-submodule, with
+the subspace topology. -/
 def subrepresentation (ρ : SemilinearRep G B W) (N : Submodule B W)
     (hN : ∀ g, ∀ w ∈ N, ρ.act g w ∈ N) : SemilinearRep G B N :=
   mk' (fun g w => ⟨ρ.act g (w : W), hN g _ w.property⟩)
@@ -308,8 +319,8 @@ end Subrepresentation
 
 section Prod
 
-/-- **The direct sum of two semilinear representations**: `G` acts componentwise on `W₁ × W₂`,
-with the product topology. -/
+/-- *The direct sum of two semilinear representations*: {lean}`G` acts componentwise on
+$`W_1 \times W_2`, with the product topology. -/
 def prod (ρ₁ : SemilinearRep G B W₁) (ρ₂ : SemilinearRep G B W₂) :
     SemilinearRep G B (W₁ × W₂) :=
   mk' (fun g w => (ρ₁.act g w.1, ρ₂.act g w.2)) (fun g => by simp) (fun g v w => by simp)
@@ -328,8 +339,9 @@ section Pi
 variable {ι : Type*} {V : ι → Type*} [∀ i, AddCommMonoid (V i)] [∀ i, Module B (V i)]
   [∀ i, TopologicalSpace (V i)]
 
-/-- **The product of a family of semilinear representations**: `G` acts componentwise on
-`∀ i, V i`, with the product topology. For a finite index type this is the finite direct sum. -/
+/-- *The product of a family of semilinear representations*: {lean}`G` acts componentwise on
+{lean}`∀ i, V i`, with the product topology. For a finite index type this is the finite direct sum.
+-/
 def pi (ρ : ∀ i, SemilinearRep G B (V i)) : SemilinearRep G B (∀ i, V i) :=
   mk' (fun g w i => (ρ i).act g (w i)) (fun g => by ext; simp) (fun g v w => by ext; simp)
     (fun w => by ext; simp) (fun g h w => by ext; simp)
@@ -342,10 +354,10 @@ theorem pi_act (ρ : ∀ i, SemilinearRep G B (V i)) (g : G) (w : ∀ i, V i) (i
 
 end Pi
 
-/-- **A morphism of semilinear representations**: a continuous `B`-linear map commuting with the
-actions of `G`. -/
+/-- *A morphism of semilinear representations*: a continuous {lean}`B`-linear map commuting with the
+actions of {lean}`G`. -/
 structure Hom (ρ₁ : SemilinearRep G B W₁) (ρ₂ : SemilinearRep G B W₂) extends W₁ →L[B] W₂ where
-  /-- Equivariance: `f (g w) = g (f w)`. -/
+  /-- Equivariance: $`f(g w) = g(f w)`. -/
   map_act' (g : G) (w : W₁) : toFun (ρ₁.act g w) = ρ₂.act g (toFun w)
 
 /-- The continuous linear map underlying a morphism of semilinear representations. -/
@@ -381,12 +393,12 @@ theorem coe_mk (f : W₁ →L[B] W₂) (h : ∀ g w, f (ρ₁.act g w) = ρ₂.a
 theorem ext {f f' : Hom ρ₁ ρ₂} (h : ∀ w, f w = f' w) : f = f' :=
   DFunLike.ext _ _ h
 
-/-- **Equivariance** of a morphism of semilinear representations. -/
+/-- *Equivariance* of a morphism of semilinear representations. -/
 @[simp]
 theorem map_act (f : Hom ρ₁ ρ₂) (g : G) (w : W₁) : f (ρ₁.act g w) = ρ₂.act g (f w) :=
   f.map_act' g w
 
-/-- An equivariant `B`-linear map out of a module with the module topology is a morphism of
+/-- An equivariant {lean}`B`-linear map out of a module with the module topology is a morphism of
 semilinear representations: it is automatically continuous. -/
 def ofLinearMap [TopologicalSpace B] [IsModuleTopology B W₁] [ContinuousAdd W₂]
     [ContinuousSMul B W₂] (f : W₁ →ₗ[B] W₂) (h : ∀ g w, f (ρ₁.act g w) = ρ₂.act g (f w)) :
@@ -445,25 +457,25 @@ theorem comp_zero (f : Hom ρ₂ ρ₃) : f.comp (0 : Hom ρ₁ ρ₂) = 0 :=
 theorem zero_comp (f : Hom ρ₁ ρ₂) : (0 : Hom ρ₂ ρ₃).comp f = 0 :=
   ext fun _ => rfl
 
-/-- The kernel of a morphism is stable under `G`. -/
+/-- The kernel of a morphism is stable under {lean}`G`. -/
 theorem act_mem_ker (f : Hom ρ₁ ρ₂) (g : G) {w : W₁}
     (hw : w ∈ LinearMap.ker (f : W₁ →ₗ[B] W₂)) :
     ρ₁.act g w ∈ LinearMap.ker (f : W₁ →ₗ[B] W₂) := by
   simp_all [LinearMap.mem_ker]
 
-/-- The image of a morphism is stable under `G`. -/
+/-- The image of a morphism is stable under {lean}`G`. -/
 theorem act_mem_range (f : Hom ρ₁ ρ₂) (g : G) {w : W₂}
     (hw : w ∈ LinearMap.range (f : W₁ →ₗ[B] W₂)) :
     ρ₂.act g w ∈ LinearMap.range (f : W₁ →ₗ[B] W₂) := by
   obtain ⟨v, rfl⟩ := hw
   exact ⟨ρ₁.act g v, map_act f g v⟩
 
-/-- **The kernel representation** of a morphism: the action of `G` on its kernel, with the
+/-- *The kernel representation* of a morphism: the action of {lean}`G` on its kernel, with the
 subspace topology. -/
 def kerRep (f : Hom ρ₁ ρ₂) : SemilinearRep G B (LinearMap.ker (f : W₁ →ₗ[B] W₂)) :=
   ρ₁.subrepresentation (LinearMap.ker (f : W₁ →ₗ[B] W₂)) fun g _ hw => f.act_mem_ker g hw
 
-/-- **The image representation** of a morphism: the action of `G` on its image, with the
+/-- *The image representation* of a morphism: the action of {lean}`G` on its image, with the
 subspace topology. -/
 def rangeRep (f : Hom ρ₁ ρ₂) : SemilinearRep G B (LinearMap.range (f : W₁ →ₗ[B] W₂)) :=
   ρ₂.subrepresentation (LinearMap.range (f : W₁ →ₗ[B] W₂)) fun g _ hw => f.act_mem_range g hw
@@ -541,8 +553,8 @@ theorem Hom.comp_kerι {ρ₁ : SemilinearRep G B W₁} {ρ₂ : SemilinearRep G
     f.comp f.kerι = 0 :=
   Hom.ext fun w => by simp
 
-/-- **The universal property of the kernel**: a morphism `h` into the source of `f` with `f ∘ h = 0`
-factors through the kernel representation of `f`. -/
+/-- *The universal property of the kernel*: a morphism {lean}`h` into the source of {lean}`f` with
+$`f \circ h = 0` factors through the kernel representation of {lean}`f`. -/
 def Hom.liftKerRep {ρ : SemilinearRep G B W} {ρ₁ : SemilinearRep G B W₁}
     {ρ₂ : SemilinearRep G B W₂} (f : Hom ρ₁ ρ₂) (h : Hom ρ ρ₁) (hh : f.comp h = 0) :
     Hom ρ f.kerRep :=
@@ -562,14 +574,14 @@ theorem Hom.kerι_comp_liftKerRep {ρ : SemilinearRep G B W} {ρ₁ : Semilinear
     f.kerι.comp (f.liftKerRep h hh) = h :=
   Hom.ext fun _ => rfl
 
-/-- **Uniqueness in the universal property of the kernel**: morphisms into the kernel
-representation of `f` are determined by their composite with the inclusion `f.kerι`. -/
+/-- *Uniqueness in the universal property of the kernel*: morphisms into the kernel
+representation of {lean}`f` are determined by their composite with the inclusion {lean}`f.kerι`. -/
 theorem Hom.kerRep_ext {ρ : SemilinearRep G B W} {ρ₁ : SemilinearRep G B W₁}
     {ρ₂ : SemilinearRep G B W₂} {f : Hom ρ₁ ρ₂} {k k' : Hom ρ f.kerRep}
     (h : f.kerι.comp k = f.kerι.comp k') : k = k' :=
   Hom.ext fun w => Subtype.ext (by simpa using DFunLike.congr_fun h w)
 
-/-- `Hom.liftKerRep` is the only factorization through the kernel representation. -/
+/-- {name}`Hom.liftKerRep` is the only factorization through the kernel representation. -/
 theorem Hom.liftKerRep_unique {ρ : SemilinearRep G B W} {ρ₁ : SemilinearRep G B W₁}
     {ρ₂ : SemilinearRep G B W₂} (f : Hom ρ₁ ρ₂) (h : Hom ρ ρ₁) (hh : f.comp h = 0)
     (k : Hom ρ f.kerRep) (hk : f.kerι.comp k = h) : k = f.liftKerRep h hh :=
@@ -613,8 +625,8 @@ section HomProd
 
 variable {ρ₁ ρ₂} {σ : SemilinearRep G B W}
 
-/-- **The universal property of the direct sum**: two morphisms out of `σ` pair to a morphism into
-the direct sum. -/
+/-- *The universal property of the direct sum*: two morphisms out of {lean}`σ` pair to a morphism
+into the direct sum. -/
 def Hom.prod (f : Hom σ ρ₁) (f' : Hom σ ρ₂) : Hom σ (ρ₁.prod ρ₂) :=
   ⟨f.toContinuousLinearMap.prod f'.toContinuousLinearMap, fun g w => by simp⟩
 
@@ -630,7 +642,7 @@ theorem fst_comp_prod (f : Hom σ ρ₁) (f' : Hom σ ρ₂) : (fst ρ₁ ρ₂)
 theorem snd_comp_prod (f : Hom σ ρ₁) (f' : Hom σ ρ₂) : (snd ρ₁ ρ₂).comp (f.prod f') = f' :=
   Hom.ext fun _ => rfl
 
-/-- **Uniqueness in the universal property of the direct sum**: morphisms into the direct sum are
+/-- *Uniqueness in the universal property of the direct sum*: morphisms into the direct sum are
 determined by their composites with the two projections. -/
 theorem Hom.ext_fst_snd {f f' : Hom σ (ρ₁.prod ρ₂)}
     (h₁ : (fst ρ₁ ρ₂).comp f = (fst ρ₁ ρ₂).comp f')
@@ -638,8 +650,8 @@ theorem Hom.ext_fst_snd {f f' : Hom σ (ρ₁.prod ρ₂)}
   Hom.ext fun w =>
     Prod.ext (by simpa using DFunLike.congr_fun h₁ w) (by simpa using DFunLike.congr_fun h₂ w)
 
-/-- **The universal property of the direct sum as a coproduct**: two morphisms into `σ` copair to
-the morphism `(w₁, w₂) ↦ f w₁ + f' w₂` out of the direct sum. -/
+/-- *The universal property of the direct sum as a coproduct*: two morphisms into {lean}`σ` copair
+to the morphism $`(w_1, w_2) \mapsto f w_1 + f' w_2` out of the direct sum. -/
 def Hom.coprod [ContinuousAdd W] (f : Hom ρ₁ σ) (f' : Hom ρ₂ σ) : Hom (ρ₁.prod ρ₂) σ :=
   ⟨f.toContinuousLinearMap.coprod f'.toContinuousLinearMap, fun g w => by simp⟩
 
@@ -658,7 +670,7 @@ theorem coprod_comp_inr [ContinuousAdd W] (f : Hom ρ₁ σ) (f' : Hom ρ₂ σ)
     (f.coprod f').comp (inr ρ₁ ρ₂) = f' :=
   Hom.ext fun _ => by simp
 
-/-- **Uniqueness in the universal property of the direct sum as a coproduct**: morphisms out of the
+/-- *Uniqueness in the universal property of the direct sum as a coproduct*: morphisms out of the
 direct sum are determined by their composites with the two inclusions. -/
 theorem Hom.prod_ext {f f' : Hom (ρ₁.prod ρ₂) σ} (h₁ : f.comp (inl ρ₁ ρ₂) = f'.comp (inl ρ₁ ρ₂))
     (h₂ : f.comp (inr ρ₁ ρ₂) = f'.comp (inr ρ₁ ρ₂)) : f = f' :=
@@ -716,7 +728,7 @@ section HomPi
 
 variable {ρ} {σ : SemilinearRep G B W}
 
-/-- **The universal property of the product**: a family of morphisms out of `σ` gives a morphism
+/-- *The universal property of the product*: a family of morphisms out of {lean}`σ` gives a morphism
 into the product. -/
 def Hom.pi (f : ∀ i, Hom σ (ρ i)) : Hom σ (SemilinearRep.pi ρ) :=
   ⟨ContinuousLinearMap.pi fun i => (f i).toContinuousLinearMap, fun g w => by ext i; simp⟩
@@ -729,7 +741,7 @@ theorem Hom.pi_apply (f : ∀ i, Hom σ (ρ i)) (w : W) (i : ι) : Hom.pi f w i 
 theorem proj_pi (f : ∀ i, Hom σ (ρ i)) (i : ι) : (proj ρ i).comp (Hom.pi f) = f i :=
   Hom.ext fun _ => rfl
 
-/-- **Uniqueness in the universal property of the product**: morphisms into the product are
+/-- *Uniqueness in the universal property of the product*: morphisms into the product are
 determined by their composites with the projections. -/
 theorem Hom.ext_proj {f f' : Hom σ (SemilinearRep.pi ρ)}
     (h : ∀ i, (proj ρ i).comp f = (proj ρ i).comp f') : f = f' :=

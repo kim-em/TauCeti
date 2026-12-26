@@ -6,24 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Continuous.SemilinearRep.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duals of continuous semilinear representations
 
-For continuous semilinear actions `ρ` and `σ`, the action on linear maps is
-`(g • f) x = σ g (f (ρ g⁻¹ x))`. In particular the dual action is
-`(g • ψ) x = g • ψ (ρ g⁻¹ x)`: the action on the coefficient ring is essential.
+For continuous semilinear actions $`\rho` and $`\sigma`, the action on linear maps is
+$`(g \cdot f)(x) = \sigma(g)(f(\rho(g^{-1})(x)))`. In particular the dual action is
+$`(g \cdot \psi)(x) = g \cdot \psi(\rho(g^{-1})(x))`: the action on the coefficient ring is
+essential.
 
-For a finite projective source carrying its module topology, this action is jointly
-continuous for the module topology on the space of linear maps. Its fixed vectors are
-exactly the equivariant linear maps, which are the morphisms of representations
-(`TauCeti.SemilinearRep.invariantsLinHomEquiv`). Specializing the target to the coefficient ring
-gives the contragredient representation, its action on morphisms, and the equivariant map to
+For a finite projective source carrying its module topology, this action is jointly continuous for
+the module topology on the space of linear maps. Its fixed vectors are exactly the equivariant
+linear maps, which are the morphisms of representations
+({forward}`TauCeti.SemilinearRep.invariantsLinHomEquiv`). Specializing the target to the coefficient
+ring gives the contragredient representation, its action on morphisms, and the equivariant map to
 the double dual.
 
-The algebraic construction uses Mathlib's `LinearEquiv.arrowCongr`. The continuity argument
-uses finite dual coordinates, as for `TauCeti.ContinuousRep.linHom` and
-`TauCeti.ContinuousRep.dual`.
+The algebraic construction uses Mathlib's {name}`LinearEquiv.arrowCongr`. The continuity argument
+uses finite dual coordinates, as for
+{name (scope := "TauCeti.RepresentationTheory.Continuous.ContinuousRep.Operations")}`TauCeti.ContinuousRep.linHom`
+and {name}`TauCeti.ContinuousRep.dual`.
 -/
 
 public section
@@ -92,8 +97,8 @@ theorem linHom_act_apply (ρ : SemilinearRep G B M) (σ : SemilinearRep G B N)
     (ρ.linHom σ).act g f x = σ.act g (f (ρ.act g⁻¹ x)) := by
   rw [linHom, mk'_act, linHomAction_apply]
 
-/-- A linear map is fixed by conjugation by `g` exactly when it intertwines the action of `g`.
-Quantifying over `g` characterizes the equivariant linear maps. -/
+/-- A linear map is fixed by conjugation by {lean}`g` exactly when it intertwines the action of
+{lean}`g`. Quantifying over {lean}`g` characterizes the equivariant linear maps. -/
 @[simp]
 theorem linHom_act_eq_self_iff (ρ : SemilinearRep G B M) (σ : SemilinearRep G B N)
     (g : G) (f : M →ₗ[B] N) :
@@ -112,7 +117,7 @@ theorem Hom.linHom_act_coe {ρ : SemilinearRep G B M} {σ : SemilinearRep G B N}
   ext x
   simp
 
-/-- **The fixed vectors of the Hom representation are the morphisms**: a linear map fixed by
+/-- *The fixed vectors of the Hom representation are the morphisms*: a linear map fixed by
 every conjugation is equivariant, hence a morphism, as it is automatically continuous. -/
 def invariantsLinHomEquiv (ρ : SemilinearRep G B M) (σ : SemilinearRep G B N) :
     {f : M →ₗ[B] N // ∀ g, (ρ.linHom σ).act g f = f} ≃ Hom ρ σ :=

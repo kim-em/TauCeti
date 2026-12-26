@@ -10,22 +10,26 @@ public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Permut
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Ring
 public import TauCeti.RepresentationTheory.Symmetric.Standard
 import TauCeti.GroupTheory.GroupAction.Transitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The natural permutation class of a symmetric group
 
-For a nonempty finite set `α`, the natural permutation module of `Equiv.Perm α` has class
-`1 + [standard]` over every field. The same formula computes induction of the trivial line
-from any point stabilizer. These exact Grothendieck group identities allow permutation-class
-calculations in every characteristic, including when the augmentation sequence does not split.
+For a nonempty finite set $`\alpha`, the natural permutation module of {forward_lean}`Equiv.Perm α`
+has class $`1 + [\mathrm{standard}]` over every field. The same formula computes induction of the
+trivial line from any point stabilizer. These exact Grothendieck group identities allow
+permutation-class calculations in every characteristic, including when the augmentation sequence
+does not split.
 
 The underlying augmentation relation over arbitrary commutative rings is
-`TauCeti.permK0_eq_augmentation_add_trivial`. Here the field hypothesis supplies the
-Grothendieck ring structure and identifies the trivial class with its unit `1`.
+{name}`TauCeti.permK0_eq_augmentation_add_trivial`. Here the field hypothesis supplies the
+Grothendieck ring structure and identifies the trivial class with its unit $`1`.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Part III, §14.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Part III, §14.
 -/
 
 public section

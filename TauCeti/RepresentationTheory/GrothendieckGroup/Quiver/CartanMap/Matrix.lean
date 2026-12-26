@@ -15,48 +15,53 @@ public import TauCeti.RepresentationTheory.GrothendieckGroup.UnimodularCartanMat
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.GradedCartanMatrix
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.Projective
 import TauCeti.RepresentationTheory.Quiver.LastArrow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cartan matrix of a path algebra
 
-Let `Q` be a finite quiver whose path algebra `kQ` is finite-dimensional, so that `Q` is acyclic
-with finitely many arrows. The vertex projectives `kQ eᵢ` (`TauCeti.PathAlgebra.vertexProjective`)
-exhaust the indecomposable finitely generated projective `kQ`-modules, and the vertex simples `Sᵢ`
-exhaust the simple modules. In these two families the Cartan matrix `TauCeti.cartanMatrix`,
-whose `(i, j)` entry is the composition multiplicity `[kQ eⱼ : Sᵢ]`, is the path-counting matrix
-of the quiver: its `(i, j)` entry is the number of paths from `j` to `i`. Rows are indexed by
-simples and columns by projectives, following the left-module convention.
+Let $`Q` be a finite quiver whose path algebra $`kQ` is finite-dimensional, so that $`Q` is acyclic
+with finitely many arrows. The vertex projectives $`\operatorname{kQ}(e_i)`
+({name}`TauCeti.PathAlgebra.vertexProjective`) exhaust the indecomposable finitely generated
+projective $`kQ`-modules, and the vertex simples $`S_i` exhaust the simple modules. In these two
+families the Cartan matrix {name}`TauCeti.cartanMatrix`, whose $`(i, j)` entry is the composition
+multiplicity $`[\operatorname{kQ}(e_j) : S_i]`, is the path-counting matrix of the quiver: its
+$`(i, j)` entry is the number of paths from $`j` to $`i`. Rows are indexed by simples and columns by
+projectives, following the left-module convention.
 
-The ungraded matrix is the graded Cartan matrix of the path-length grading evaluated at `q = 1`,
-an instance of `TauCeti.toMatrix_cartanMap_eq_map_gradedCartanMatrix`. Evaluating the graded
-identity `(1 - q Aᵀ) C_q = 1` at `q = 1` gives `(1 - Aᵀ) C = 1`, where the `(i, j)` entry of `A`
-counts arrows `i ⟶ j`. The path-counting matrix satisfies the same identity by the last-arrow
-recursion for paths, so the two agree.
+The ungraded matrix is the graded Cartan matrix of the path-length grading evaluated at $`q = 1`, an
+instance of {name}`TauCeti.toMatrix_cartanMap_eq_map_gradedCartanMatrix`. Evaluating the graded
+identity $`(1 - q A^T) C_q = 1` at $`q = 1` gives $`(1 - A^T) C = 1`, where the $`(i, j)` entry of
+$`A` counts arrows $`i \longrightarrow j`. The path-counting matrix satisfies the same identity by
+the last-arrow recursion for paths, so the two agree.
 
-Transposing, `Cᵀ (1 - A) = 1`. The matrix `1 - A` is the Ext-Euler matrix of the vertex simples,
+Transposing, $`C^T (1 - A) = 1`. The matrix $`1 - A` is the Ext-Euler matrix of the vertex simples,
 read off from their first-arrow resolutions, so the Ext-Euler matrix of a path algebra is the
 transposed inverse of its Cartan matrix. For a general finite-dimensional algebra this is
-`TauCeti.cartanMatrix_transpose_mul_extEulerMatrix_eq_one`, which takes projective covers as
-input; here both matrices are computed explicitly instead.
+{name (scope := "TauCeti.RepresentationTheory.GrothendieckGroup.ExtEulerMatrix")}`TauCeti.cartanMatrix_transpose_mul_extEulerMatrix_eq_one`,
+which takes projective covers as input; here both matrices are computed explicitly instead.
 
 ## Main results
 
-* `TauCeti.PathAlgebra.gradedFiniteProjectiveModulesForgetK0_mk_gradedVertexProjectiveClass`:
+* {forward}`TauCeti.PathAlgebra.gradedFiniteProjectiveModulesForgetK0_mk_gradedVertexProjectiveClass`:
   forgetting the grading sends the graded vertex projective to the vertex projective.
-* `TauCeti.PathAlgebra.cartanMatrix_vertexProjective_eq_map_gradedCartanMatrix`: the Cartan
-  matrix is the graded Cartan matrix at `q = 1`.
-* `TauCeti.PathAlgebra.cartanMatrix_vertexProjective_apply`: the `(i, j)` entry of the Cartan
-  matrix is the number of paths from `j` to `i`.
-* `TauCeti.PathAlgebra.one_sub_transpose_mul_cartanMatrix_vertexProjective_eq_one` and
-  `TauCeti.PathAlgebra.cartanMatrix_vertexProjective_eq_inv`: the Cartan matrix is `(1 - Aᵀ)⁻¹`.
-* `TauCeti.PathAlgebra.inverseCartanMatrix_vertexProjective_eq_one_sub_transpose`: the inverse
-  Cartan matrix is `1 - Aᵀ`.
-* `TauCeti.PathAlgebra.cartanMap_vertexProjective`: the Cartan map sends `[kQ eⱼ]` to the sum of
-  the vertex simple classes weighted by path counts.
-* `TauCeti.PathAlgebra.extEulerMatrix_vertexSimple`: the Ext-Euler matrix of the vertex simples
-  is `1 - A`.
-* `TauCeti.PathAlgebra.cartanMatrix_vertexProjective_transpose_mul_extEulerMatrix_eq_one`:
-  `Cᵀ E = 1`.
+* {forward}`TauCeti.PathAlgebra.cartanMatrix_vertexProjective_eq_map_gradedCartanMatrix`: the Cartan
+  matrix is the graded Cartan matrix at $`q = 1`.
+* {forward}`TauCeti.PathAlgebra.cartanMatrix_vertexProjective_apply`: the $`(i, j)` entry of the
+  Cartan matrix is the number of paths from $`j` to $`i`.
+* {forward}`TauCeti.PathAlgebra.one_sub_transpose_mul_cartanMatrix_vertexProjective_eq_one` and
+  {forward}`TauCeti.PathAlgebra.cartanMatrix_vertexProjective_eq_inv`: the Cartan matrix is
+  $`(1 - A^T)^{-1}`.
+* {forward}`TauCeti.PathAlgebra.inverseCartanMatrix_vertexProjective_eq_one_sub_transpose`: the
+  inverse Cartan matrix is $`1 - A^T`.
+* {forward}`TauCeti.PathAlgebra.cartanMap_vertexProjective`: the Cartan map sends
+  $`[\operatorname{kQ}(e_j)]` to the sum of the vertex simple classes weighted by path counts.
+* {forward}`TauCeti.PathAlgebra.extEulerMatrix_vertexSimple`: the Ext-Euler matrix of the vertex
+  simples is $`1 - A`.
+* {forward}`TauCeti.PathAlgebra.cartanMatrix_vertexProjective_transpose_mul_extEulerMatrix_eq_one`:
+  $`C^T E = 1`.
 
 ## References
 
@@ -78,8 +83,8 @@ universe u v
 
 variable (k : Type (max u v)) (Q : Type u) [Field k] [Quiver.{v} Q] [Finite Q]
 
-/-- **Forgetting the grading of the graded vertex projective `kQ eᵢ`** at `q = 1` gives the class
-of the vertex projective. -/
+/-- *Forgetting the grading of the graded vertex projective $`\operatorname{kQ}(e_i)`* at $`q = 1`
+gives the class of the vertex projective. -/
 theorem gradedFiniteProjectiveModulesForgetK0_mk_gradedVertexProjectiveClass (i : Q) :
     gradedFiniteProjectiveModulesForgetK0 (integerGrade k Q)
         (LaurentSpecialization.mk 1 (gradedVertexProjectiveClass k Q i)) =
@@ -94,7 +99,7 @@ variable [FiniteDimensional k (pathAlgebra k Q)]
 
 variable [Fintype Q]
 
-/-- **The Cartan matrix of a path algebra is its graded Cartan matrix at `q = 1`**, in the bases of
+/-- *The Cartan matrix of a path algebra is its graded Cartan matrix at $`q = 1`*, in the bases of
 vertex projectives and vertex simples, with the path-length grading on the graded side. -/
 theorem cartanMatrix_vertexProjective_eq_map_gradedCartanMatrix :
     cartanMatrix (vertexProjective k Q) (vertexSimpleModuleFG k Q)
@@ -121,9 +126,9 @@ theorem cartanMatrix_vertexProjective_eq_map_gradedCartanMatrix :
 
 variable [DecidableEq Q]
 
-/-- **The Cartan matrix of a path algebra inverts `1 - Aᵀ`**, where the `(i, j)` entry of `A`
-counts arrows `i ⟶ j`. This is the graded identity
-`TauCeti.PathAlgebra.one_sub_T_smul_transpose_mul_gradedCartanMatrix_eq_one` at `q = 1`. -/
+/-- *The Cartan matrix of a path algebra inverts $`1 - A^T`*, where the $`(i, j)` entry of $`A`
+counts arrows $`i \longrightarrow j`. This is the graded identity
+{name}`TauCeti.PathAlgebra.one_sub_T_smul_transpose_mul_gradedCartanMatrix_eq_one` at $`q = 1`. -/
 theorem one_sub_transpose_mul_cartanMatrix_vertexProjective_eq_one :
     (1 - (Matrix.of fun i j : Q ↦ (Nat.card (i ⟶ j) : ℤ))ᵀ) *
       cartanMatrix (vertexProjective k Q) (vertexSimpleModuleFG k Q)
@@ -144,8 +149,8 @@ theorem one_sub_transpose_mul_cartanMatrix_vertexProjective_eq_one :
   rw [cartanMatrix_vertexProjective_eq_map_gradedCartanMatrix]
   exact h
 
-/-- **The Cartan matrix of a path algebra is `(1 - Aᵀ)⁻¹`**, where the `(i, j)` entry of `A`
-counts arrows `i ⟶ j`. -/
+/-- *The Cartan matrix of a path algebra is $`(1 - A^T)^{-1}`*, where the $`(i, j)` entry of $`A`
+counts arrows $`i \longrightarrow j`. -/
 theorem cartanMatrix_vertexProjective_eq_inv :
     cartanMatrix (vertexProjective k Q) (vertexSimpleModuleFG k Q)
         (isIndecomposableModule_vertexProjective k Q)
@@ -156,8 +161,8 @@ theorem cartanMatrix_vertexProjective_eq_inv :
       (1 - (Matrix.of fun i j : Q ↦ (Nat.card (i ⟶ j) : ℤ))ᵀ)⁻¹ :=
   (Matrix.inv_eq_right_inv (one_sub_transpose_mul_cartanMatrix_vertexProjective_eq_one k Q)).symm
 
-/-- **The inverse Cartan matrix of a path algebra is `1 - Aᵀ`**, where the `(i, j)` entry of `A`
-counts arrows `i ⟶ j`. -/
+/-- *The inverse Cartan matrix of a path algebra is $`1 - A^T`*, where the $`(i, j)` entry of $`A`
+counts arrows $`i \longrightarrow j`. -/
 theorem inverseCartanMatrix_vertexProjective_eq_one_sub_transpose :
     inverseCartanMatrix (vertexProjective k Q) (vertexSimpleModuleFG k Q)
         (isIndecomposableModule_vertexProjective k Q)
@@ -178,8 +183,9 @@ theorem inverseCartanMatrix_vertexProjective_eq_one_sub_transpose :
     (one_sub_transpose_mul_cartanMatrix_vertexProjective_eq_one k Q)
 
 omit [DecidableEq Q] in
-/-- **The Cartan matrix of a path algebra counts paths**: in the bases of vertex projectives and
-vertex simples, its `(i, j)` entry `[kQ eⱼ : Sᵢ]` is the number of paths from `j` to `i`. -/
+/-- *The Cartan matrix of a path algebra counts paths*: in the bases of vertex projectives and
+vertex simples, its $`(i, j)` entry $`[\operatorname{kQ}(e_j) : S_i]` is the number of paths from
+{lean}`j` to {lean}`i`. -/
 theorem cartanMatrix_vertexProjective_apply (i j : Q) :
     cartanMatrix (vertexProjective k Q) (vertexSimpleModuleFG k Q)
         (isIndecomposableModule_vertexProjective k Q)
@@ -209,9 +215,9 @@ theorem cartanMatrix_vertexProjective_apply (i j : Q) :
     (Matrix.inv_eq_right_inv hN)) i j
 
 omit [DecidableEq Q] in
-/-- **The Cartan map of a path algebra counts paths**: it sends the class of the vertex
-projective `kQ eⱼ` to the sum of the vertex simple classes `[Sᵢ]`, each weighted by the number of
-paths from `j` to `i`. -/
+/-- *The Cartan map of a path algebra counts paths*: it sends the class of the vertex projective
+$`\operatorname{kQ}(e_j)` to the sum of the vertex simple classes $`[S_i]`, each weighted by the
+number of paths from {lean}`j` to $`i`. -/
 theorem cartanMap_vertexProjective (j : Q) :
     cartanMap (pathAlgebra k Q) (ExactK0.of (vertexProjective k Q j)) =
       ∑ i, (Nat.card (Quiver.Path j i) : ℤ) • ExactK0.of (vertexSimpleModuleFG k Q i) := by
@@ -229,8 +235,8 @@ theorem cartanMap_vertexProjective (j : Q) :
 /-! ### The Ext-Euler matrix -/
 
 omit [Fintype Q] in
-/-- **The Ext-Euler matrix of the vertex simples is `1 - A`**, where the `(i, j)` entry of `A`
-counts arrows `i ⟶ j`: `χ(Sᵢ, Sⱼ) = δᵢⱼ - #(i ⟶ j)`. -/
+/-- *The Ext-Euler matrix of the vertex simples is $`1 - A`*, where the $`(i, j)` entry of $`A`
+counts arrows $`i \longrightarrow j`: $`\chi(S_i, S_j) = \delta_{ij} - \#(i \longrightarrow j)`. -/
 theorem extEulerMatrix_vertexSimple :
     extEulerMatrix (ModuleCat.isFG (pathAlgebra k Q)) (ModuleCat.isFG (pathAlgebra k Q))
         (isExtensionClosed_finiteModules (pathAlgebra k Q))
@@ -253,9 +259,9 @@ theorem extEulerMatrix_vertexSimple :
   -- The entry is computed by the simp lemma `extEuler_vertexSimpleModule_vertexSimpleModule`.
   simp [Matrix.one_apply]
 
-/-- **The transposed Cartan matrix of a path algebra inverts its Ext-Euler matrix**: `Cᵀ E = 1`,
-where `C` is the Cartan matrix in the bases of vertex projectives and vertex simples and `E` is
-the Ext-Euler matrix of the vertex simples. Thus `E = (C⁻¹)ᵀ`. -/
+/-- *The transposed Cartan matrix of a path algebra inverts its Ext-Euler matrix*: $`C^T E = 1`,
+where {name}`C` is the Cartan matrix in the bases of vertex projectives and vertex simples and $`E`
+is the Ext-Euler matrix of the vertex simples. Thus $`E = (C^{-1})^T`. -/
 theorem cartanMatrix_vertexProjective_transpose_mul_extEulerMatrix_eq_one :
     (cartanMatrix (vertexProjective k Q) (vertexSimpleModuleFG k Q)
         (isIndecomposableModule_vertexProjective k Q)

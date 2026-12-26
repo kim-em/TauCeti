@@ -13,39 +13,50 @@ import Mathlib.Topology.Baire.LocallyCompactRegular
 import TauCeti.Algebra.Group.Hom.Conj
 import TauCeti.Analysis.Normed.Module.Bases.Auerbach
 import TauCeti.LinearAlgebra.Matrix.SubalgebraEntries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Stable lattices over large `ℓ`-adic coefficient rings
+# Stable lattices over large $`\mathcal{l}`-adic coefficient rings
 
-A continuous representation `r : G →* Matrix n n (PadicAlgCl ℓ)` of a compact group has a lattice
-(`MonoidHom.IsLatticeIn`) with entries in every large enough `ℓ`-adic coefficient ring
-(`TauCeti.PadicAlgCl.CoeffRing`). Auerbach's lemma (`MonoidHom.exists_norm_conj_apply_le_one`)
-conjugates `r` to a representation whose entries have norm at most `1`. Countably many coefficient
-rings cover the closed unit ball (`TauCeti.PadicAlgCl.CoeffRing.exists_countable_forall_mem`), so
-by Baire's theorem all the entries lie in fixed coefficient rings on a nonempty open set, and
-finitely many translates of it cover `G`.
+A continuous representation $`r`, a monoid homomorphism
+{forward_lean}`G →* Matrix n n (PadicAlgCl ℓ)` of a compact group has a lattice
+({name}`MonoidHom.IsLatticeIn`) with entries in every large enough $`\mathcal{l}`-adic coefficient
+ring ({name}`TauCeti.PadicAlgCl.CoeffRing`). Auerbach's lemma
+({name}`MonoidHom.exists_norm_conj_apply_le_one`) conjugates $`r` to a representation whose entries
+have norm at most $`1`. Countably many coefficient rings cover the closed unit ball
+({name}`TauCeti.PadicAlgCl.CoeffRing.exists_countable_forall_mem`), so by Baire's theorem all the
+entries lie in fixed coefficient rings on a nonempty open set, and finitely many translates of it
+cover $`G`.
 
 ## Main results
 
-* `TauCeti.PadicAlgCl.CoeffRing.eventually_forall_apply_mem`: the entries of a continuous
-  representation of a compact group with entries of norm at most `1` lie in every large enough
+* {forward}`TauCeti.PadicAlgCl.CoeffRing.eventually_forall_apply_mem`: the entries of a continuous
+  representation of a compact group with entries of norm at most $`1` lie in every large enough
   coefficient ring.
-* `TauCeti.PadicAlgCl.CoeffRing.eventually_exists_isLatticeIn`: a continuous representation of a
-  compact group by matrices over `PadicAlgCl ℓ` has a lattice over every large enough
-  coefficient ring.
+* {forward}`TauCeti.PadicAlgCl.CoeffRing.eventually_exists_isLatticeIn`: a continuous representation
+  of a compact group by matrices over {name}`PadicAlgCl` of $`\mathcal{l}` has a lattice over
+  every large enough coefficient ring.
 
 ## References
-* K. Conrad, *Compact subgroups of `GL_n(\overline{ℚ}_p)`*, expository note: the classical Baire
-  argument of `eventually_forall_apply_mem` and `eventually_exists_isLatticeIn` (countably many
-  closed coefficient rings cover the unit ball, Baire's theorem gives one of them on an open set,
-  and finitely many translates of it cover `G`).
+* K. Conrad, _Compact subgroups of $`\operatorname{GL}_n(\overline{\mathbb{Q}}_p)`_, expository
+  note: the classical Baire argument of
+  {forward (full := TauCeti.PadicAlgCl.CoeffRing.eventually_forall_apply_mem)}`eventually_forall_apply_mem`
+  and
+  {forward (full := TauCeti.PadicAlgCl.CoeffRing.eventually_exists_isLatticeIn)}`eventually_exists_isLatticeIn`
+  (countably many closed coefficient rings cover the unit ball, Baire's theorem gives one of them on
+  an open set, and finitely many translates of it cover $`G`).
 
 ## Attribution
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean`, declaration
-`New.eventually_exists_isLatticeIn`.
+[grh/src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean][SemisimpleRepresentations],
+declaration the source's counterpart of
+{forward}`TauCeti.PadicAlgCl.CoeffRing.eventually_exists_isLatticeIn`, in its namespace New.
+
+[SemisimpleRepresentations]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean
 -/
 
 public section
@@ -57,8 +68,9 @@ namespace TauCeti.PadicAlgCl.CoeffRing
 variable {G n : Type*} [Fintype n] [DecidableEq n] {ℓ : ℕ} [Fact ℓ.Prime]
   [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
 
-/-- If the entries of a continuous representation `s` of a compact group by matrices over
-`PadicAlgCl ℓ` have norm at most `1`, then they lie in every large enough coefficient ring. -/
+/-- If the entries of a continuous representation {lean}`s` of a compact group by matrices over
+{lean}`PadicAlgCl ℓ` have norm at most $`1`, then they lie in every large enough coefficient ring.
+-/
 theorem eventually_forall_apply_mem {s : G →* Matrix n n (PadicAlgCl ℓ)} (hs : Continuous s)
     (hle : ∀ g i j, ‖s g i j‖ ≤ 1) :
     ∀ᶠ O : CoeffRing ℓ in atTop, ∀ g i j, s g i j ∈ O.val := by
@@ -85,9 +97,9 @@ theorem eventually_forall_apply_mem {s : G →* Matrix n n (PadicAlgCl ℓ)} (hs
   exact mul_apply_mem (fun i k ↦ hOt g hg (i, k))
     (fun k j ↦ hOm (k, j) (hmemZ.mp (mem_preimage.mp hgx) (k, j))) i j
 
-/-- **Stable lattices over large coefficient rings.** A continuous representation `r` of a
-compact group by matrices over `PadicAlgCl ℓ` has a lattice with entries in every large enough
-coefficient ring `O`. -/
+/-- *Stable lattices over large coefficient rings.* A continuous representation {lean}`r` of a
+compact group by matrices over {lean}`PadicAlgCl ℓ` has a lattice with entries in every large enough
+coefficient ring $`O`. -/
 theorem eventually_exists_isLatticeIn {r : G →* Matrix n n (PadicAlgCl ℓ)} (hr : Continuous r) :
     ∀ᶠ O : CoeffRing ℓ in atTop, ∃ u : G →* Matrix n n O.val, u.IsLatticeIn r := by
   obtain ⟨P, hP⟩ := r.exists_norm_conj_apply_le_one hr

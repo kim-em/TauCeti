@@ -14,20 +14,24 @@ import TauCeti.MeasureTheory.Function.L1Space.Integrable
 import TauCeti.MeasureTheory.Group.Integral
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 
+set_option doc.verso true
+
 /-!
 # Matrix coefficients of vectors fixed by a reproducing kernel
 
-Suppose `e` is a Hermitian kernel whose translated convolutions are scalar multiples of `e`.
-For two vectors `u`, `v` fixed by the integrated kernel, with the orbit `g ↦ ρ g v` a.e. strongly
-measurable, their matrix coefficient is their inner product times the normalized inverted kernel
-`g ↦ e g⁻¹ / e 1`. The squared integral for a single fixed vector `v` is `‖v‖ ^ 4 / ‖e 1‖`, the
-inverse formal degree for a unit vector and a discrete-series kernel; the normalization
-`∫ e x * e x⁻¹ = e 1` it needs follows from the fixedness of a nonzero `v`.
+Suppose $`e` is a Hermitian kernel whose translated convolutions are scalar multiples of $`e`. For
+two vectors $`u`, $`v` fixed by the integrated kernel, with the orbit $`g \mapsto \rho g v` a.e.
+strongly measurable, their matrix coefficient is their inner product times the normalized inverted
+kernel $`g \mapsto e g^{-1} / e 1`. The squared integral for a single fixed vector $`v` is
+$`\|v\|^4 / \|e 1\|`, the inverse formal degree for a unit vector and a discrete-series kernel; the
+normalization $`\int e(x) \, e(x^{-1}) = e(1)` it needs follows from the fixedness of a nonzero
+$`v`.
 
-The averaging argument adapts `New.IsBoundedMeasurable.integral_inner_translate` and the squared
-integral adapts `New.IsBesselFunction.lintegral_enorm_sq_integral_inner_translate`, both from the
-`SchurBound.lean` files of lsernau/grh-lean (commit `72fead1`). The Lean code is adapted from the
-open Tau Ceti pull request #48760 by sqrt-of-2.
+The averaging argument adapts the source's averaging lemma
+New.IsBoundedMeasurable.integral\_inner\_translate and the squared integral adapts the source's
+squared-integral lemma New.IsBesselFunction.lintegral\_enorm\_sq\_integral\_inner\_translate, both
+from the SchurBound.lean files of lsernau/grh-lean (commit 72fead1). The Lean code is adapted from
+the open Tau Ceti pull request #48760 by sqrt-of-2.
 -/
 
 public section
@@ -106,8 +110,10 @@ theorem apply_one_ne_zero_of_reproducing_kernel
     (hv₀ : v ≠ 0) : e 1 ≠ 0 := fun h ↦ (inner_self_ne_zero (𝕜 := 𝕜)).mpr hv₀ (by
   simpa [h] using ρ.inner_apply_eq_of_reproducing_kernel hstar hconv hρ hv hv 1)
 
-/-- A reproducing kernel with a nonzero fixed vector is normalized: `∫ e x * e x⁻¹ = e 1`. This
-follows by pairing the fixedness of `v` with `v` and inserting the coefficient formula. -/
+/-- A reproducing kernel with a nonzero fixed vector is normalized:
+$`\int e(x) \, e(x^{-1}) = e(1)`. This follows by pairing the fixedness of {lean}`v` with {lean}`v`
+and inserting the coefficient formula.
+-/
 theorem integral_mul_inv_eq_of_reproducing_kernel
     (hstar : ∀ᵐ x ∂μ, e x⁻¹ = conj (e x))
     (hconv : ∀ g, ∀ᵐ z ∂μ, ∫ x, e x * e ((x * g)⁻¹ * z) ∂μ = (e g⁻¹ / e 1) * e z)
@@ -150,7 +156,7 @@ theorem lintegral_enorm_sq_inner_of_reproducing_kernel
   · simpa only [RCLike.norm_conj] using hn
 
 /-- The Bochner integral of the squared norm of a matrix coefficient between kernel-fixed vectors.
-For `u = v`, the numerator is the fourth power of the vector norm. -/
+For $`u = v`, the numerator is the fourth power of the vector norm. -/
 theorem integral_norm_sq_inner_of_reproducing_kernel
     (hstar : ∀ᵐ x ∂μ, e x⁻¹ = conj (e x))
     (hconv : ∀ g, ∀ᵐ z ∂μ, ∫ x, e x * e ((x * g)⁻¹ * z) ∂μ = (e g⁻¹ / e 1) * e z)

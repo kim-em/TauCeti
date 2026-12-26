@@ -8,45 +8,52 @@ module
 public import TauCeti.RepresentationTheory.HeckeOperator.Basic
 import TauCeti.Algebra.Group.Subgroup.Map
 import TauCeti.GroupTheory.Coset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of Hecke operators along group homomorphisms
 
-Functoriality of `Representation.heckeOperator` and `Representation.doubleCosetOperator` under
-group homomorphisms `φ : G' →* G` meeting every left coset of `K` (or satisfying `K ≤ φ.range`),
-with subgroup `K.comap φ`.
+Functoriality of {name}`Representation.heckeOperator` and {name}`Representation.doubleCosetOperator`
+under group homomorphisms $`\varphi : G' \to G` meeting every left coset of $`K` (or satisfying
+$`K \le \operatorname{range}(\varphi)`), with subgroup $`\varphi^{-1}(K)`.
 
-On `K`-invariant vectors, pulling back a right `K`-invariant function `f` along `φ : G' →* G`
-meeting every left coset of `K` leaves the Hecke operator unchanged unconditionally
-(`Representation.heckeOperator_comp_apply`), and combining this with a left translate
-`g ↦ f (c⁻¹ * φ g)` multiplies the operator by `ρ c`
-(`Representation.heckeOperator_comp_apply_inv_mul`), supplying the operator transport for
-inverse-transpose duality on `GL_n`. For double coset operators `[(K.comap φ) g' (K.comap φ)]`,
-pullback along any homomorphism `φ` with `K ≤ φ.range`
-(`Representation.doubleCosetOperator_comp_apply`) holds unconditionally with no finiteness
-assumption on cosets.
+On $`K`-invariant vectors, pulling back a right $`K`-invariant function $`f` along
+$`\varphi : G' \to G` meeting every left coset of $`K` leaves the Hecke operator unchanged
+unconditionally ({forward}`Representation.heckeOperator_comp_apply`), and combining this with a left
+translate $`g \mapsto f(c^{-1} \varphi(g))` multiplies the operator by $`\rho c`
+({forward}`Representation.heckeOperator_comp_apply_inv_mul`), supplying the operator transport for
+inverse-transpose duality on $`\operatorname{GL}_n`. For double coset operators
+$`[\varphi^{-1}(K)\, g'\, \varphi^{-1}(K)]`, pullback along any homomorphism $`\varphi` with
+$`K \le \operatorname{range}(\varphi)` ({forward}`Representation.doubleCosetOperator_comp_apply`)
+holds unconditionally with no finiteness assumption on cosets.
 
 ## Main results
 
-* `Representation.heckeOperator_comp_apply`: `heckeOperator (ρ.comp φ) (K.comap φ) (f ∘ φ) v =
-  ρ.heckeOperator K f v` on `K`-invariant vectors `v`, unconditionally.
-* `Representation.heckeOperator_comp_apply_of_apply_eq`: identifies `heckeOperator ρ (K'.comap φ)
-  (f ∘ φ) v` with `heckeOperator ρ' K' f v` for `v` fixed by `K'` and `f` right `K'`-invariant when
-  `ρ h v = ρ' (φ h) v` for all `h` and `φ` meets every left coset of `K'`.
-* `Representation.heckeOperator_comp_apply_inv_mul`:
-  `heckeOperator (ρ.comp φ) (K.comap φ) (fun g ↦ f (c⁻¹ * φ g)) v = ρ c (ρ.heckeOperator K f v)`,
+* {forward}`Representation.heckeOperator_comp_apply`:
+  $`\operatorname{heckeOperator}(\rho \circ \varphi, \varphi^{-1}(K), f \circ \varphi, v) = \operatorname{heckeOperator}(\rho, K, f, v)`
+  on $`K`-invariant vectors $`v`, unconditionally.
+* {forward}`Representation.heckeOperator_comp_apply_of_apply_eq`: identifies
+  $`\operatorname{heckeOperator}(\rho, \varphi^{-1}(K'), f \circ \varphi, v)` with
+  $`\operatorname{heckeOperator}(\rho', K', f, v)` for $`v` fixed by $`K'` and $`f` right
+  $`K'`-invariant when $`\rho(h)(v) = \rho'(\varphi(h))(v)` for all $`h` and $`\varphi` meets every
+  left coset of $`K'`.
+* {forward}`Representation.heckeOperator_comp_apply_inv_mul`:
+  $`\operatorname{heckeOperator}(\rho \circ \varphi, \varphi^{-1}(K), g \mapsto f(c^{-1} \varphi(g)), v) = \rho(c)(\operatorname{heckeOperator}(\rho, K, f, v))`,
   unconditionally.
-* `Representation.doubleCosetOperator_comp_apply`:
-  `doubleCosetOperator (ρ.comp φ) (K.comap φ) g' v = ρ.doubleCosetOperator K (φ g') v`
-  unconditionally for `K ≤ φ.range`.
+* {forward}`Representation.doubleCosetOperator_comp_apply`:
+  $`\operatorname{doubleCosetOperator}(\rho \circ \varphi, \varphi^{-1}(K), g', v) = \operatorname{doubleCosetOperator}(\rho, K, \varphi(g'), v)`
+  unconditionally for $`K \le \operatorname{range}(\varphi)`.
 
 ## Attribution
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
-Anthropic PBC), `src/Lib/Adelic/Hecke/Basic.lean` (`New.heckeFun_comp`) and
-`src/Lib/LocalGL/Iwahori/HeckeDegrees.lean` (`New.partialHecke_dual`), generalized to arbitrary
-commutative semirings `A`, group homomorphisms `φ : G' →* G` meeting every left coset of `K` (or
-satisfying `K ≤ φ.range`), and unconditional pullback without finite-support hypotheses.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic
+PBC), the file src/Lib/Adelic/Hecke/Basic.lean (the source's lemma New.heckeFun_comp) and the file
+src/Lib/LocalGL/Iwahori/HeckeDegrees.lean (the source's lemma New.partialHecke_dual), generalized to
+arbitrary commutative semirings $`A`, group homomorphisms $`\varphi : G' \to G` meeting every left
+coset of $`K` (or satisfying $`K \le \operatorname{range}(\varphi)`), and unconditional pullback
+without finite-support hypotheses.
 -/
 
 public section
@@ -58,9 +65,9 @@ namespace Representation
 variable {A G G' W : Type*} [CommSemiring A] [Group G] [Group G'] [AddCommMonoid W] [Module A W]
   {ρ : Representation A G W} {K : Subgroup G}
 
-/-- Pulling back a right `K`-invariant function `f` along `φ : G' →* G` meeting every left coset
-of `K` leaves `heckeOperator` unchanged on `K`-invariant vectors, with no finiteness assumption on
-the support of `f`. -/
+/-- Pulling back a right {lean}`K`-invariant function {lean}`f` along {lean}`φ : G' →* G` meeting
+every left coset of {lean}`K` leaves {name}`heckeOperator` unchanged on {lean}`K`-invariant vectors,
+with no finiteness assumption on the support of {lean}`f`. -/
 theorem heckeOperator_comp_apply {f : G → A} {v : W} (φ : G' →* G)
     (hφ : Surjective fun g : G' ↦ (φ g : G ⧸ K)) (hf : ∀ g, ∀ k ∈ K, f (g * k) = f g)
     (hv : v ∈ weightSpace (ρ.comp K.subtype) 1) :
@@ -77,10 +84,11 @@ theorem heckeOperator_comp_apply {f : G → A} {v : W} (φ : G' →* G)
   conv_rhs => rw [LinearMap.id_apply, ← hvK, ← mul_apply_eq_comp, ← map_mul, mul_inv_cancel_left]
   rfl
 
-/-- For `v` fixed by `K'` under `ρ'` and `f` right `K'`-invariant, if `ρ h v = ρ' (φ h) v` for
-every `h : H` and `φ : H →* H'` meets every left coset of `K'`, then the Hecke operator of
-`f ∘ φ` at `K'.comap φ` under `ρ` agrees on `v` with the Hecke operator of `f` at `K'` under
-`ρ'`. -/
+/-- For {lean}`v` fixed by {lean}`K'` under {lean}`ρ'` and {lean}`f` right {lean}`K'`-invariant, if
+$`\rho(h)(v) = \rho'(\varphi(h))(v)` for every $`h : H` and {lean}`φ : H →* H'` meets every left
+coset of {lean}`K'`, then the Hecke operator of $`f \circ \varphi` at {lean}`K'.comap φ` under
+{lean}`ρ` agrees on {lean}`v` with the Hecke operator of {lean}`f` at {lean}`K'` under {lean}`ρ'`.
+-/
 theorem heckeOperator_comp_apply_of_apply_eq {H H' : Type*} [Group H] [Group H']
     (ρ : Representation A H W) (ρ' : Representation A H' W) (φ : H →* H')
     {K' : Subgroup H'} {f : H' → A} {v : W}
@@ -96,9 +104,10 @@ theorem heckeOperator_comp_apply_of_apply_eq {H H' : Type*} [Group H] [Group H']
     · intro q; exact hact q.out
   exact heq.trans (heckeOperator_comp_apply φ hφ hf hvK)
 
-/-- Pulling back a left-translated right `K`-invariant function `g ↦ f (c⁻¹ * φ g)` along
-`φ : G' →* G` meeting every left coset of `K` gives `ρ c` applied to the Hecke operator of `f`,
-with no finiteness assumption on the support of `f`. -/
+/-- Pulling back a left-translated right {lean}`K`-invariant function
+$`g \mapsto f(c^{-1} \varphi(g))` along {lean}`φ : G' →* G` meeting every left coset of {lean}`K`
+gives {lean}`ρ c` applied to the Hecke operator of {lean}`f`, with no finiteness assumption on the
+support of {lean}`f`. -/
 theorem heckeOperator_comp_apply_inv_mul {f : G → A} {v : W} (φ : G' →* G)
     (hφ : Surjective fun g : G' ↦ (φ g : G ⧸ K)) (hf : ∀ g, ∀ k ∈ K, f (g * k) = f g)
     (hv : v ∈ weightSpace (ρ.comp K.subtype) 1) (c : G) :
@@ -109,8 +118,9 @@ theorem heckeOperator_comp_apply_inv_mul {f : G → A} {v : W} (φ : G' →* G)
     (heckeOperator_apply_comp_inv_mul hf hv c)
 
 open Pointwise in
-/-- Pulling back `[(K.comap φ) g' (K.comap φ)]` along `φ : G' →* G` with `K ≤ φ.range` gives
-`[K (φ g') K]` on `K`-invariant vectors, unconditionally. -/
+/-- Pulling back $`[\varphi^{-1}(K)\, g'\, \varphi^{-1}(K)]` along {lean}`φ : G' →* G` with
+{lean}`K ≤ φ.range` gives $`[K\, \varphi(g')\, K]` on {lean}`K`-invariant vectors, unconditionally.
+-/
 theorem doubleCosetOperator_comp_apply {v : W} (φ : G' →* G) (hφ : K ≤ φ.range) (g' : G')
     (hv : v ∈ weightSpace (ρ.comp K.subtype) 1) :
     doubleCosetOperator (ρ.comp φ) (K.comap φ) g' v = ρ.doubleCosetOperator K (φ g') v := by

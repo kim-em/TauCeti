@@ -8,38 +8,45 @@ module
 public import TauCeti.RepresentationTheory.Heisenberg.Schroedinger.Hermite.MatrixElement
 public import TauCeti.RingTheory.Polynomial.Charlier
 import TauCeti.Analysis.Complex.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hermite matrix elements of a translation as Charlier polynomials
 
-At `y = z = 0` the Schrödinger operator `U(x, 0, 0)` is the translation `f ↦ f(· + x)`, and its
-matrix elements in the Hermite basis are Charlier polynomials: for `x > 0` and `a = x²/2`,
+At $`y = z = 0` the Schrödinger operator $`U(x, 0, 0)` is the translation $`f \mapsto f(\cdot + x)`,
+and its matrix elements in the Hermite basis are Charlier polynomials: for $`x > 0` and
+$`a = x^2/2`,
 
-  `E_{kn}(x, 0, 0) = (-1)^k (k! n!)^{-1/2} a^{(k+n)/2} e^{-a/2} c_k(n; a)`
+  $`E_{kn}(x, 0, 0) = (-1)^k (k!\, n!)^{-1/2} a^{(k+n)/2} e^{-a/2} c_k(n; a)`
 
-(`TauCeti.hermiteMatrixElement_charlier`). This follows from the Laguerre form of `E_{kn}`
-(`TauCeti.hermiteMatrixElement`), the Laguerre form of the Charlier polynomials
-(`Polynomial.charlier_eq_laguerre`) and their duality `c_k(n; a) = c_n(k; a)`
-(`Polynomial.charlier_symm`). For `x < 0` the factor `a^{(k+n)/2} = |x/√2|^{k+n}` loses the sign
-`(-1)^{k+n}`, and at `x = 0` the Charlier polynomial is a junk value, so `x > 0` is needed.
+({forward}`TauCeti.hermiteMatrixElement_charlier`). This follows from the Laguerre form of $`E_{kn}`
+({name}`TauCeti.hermiteMatrixElement`), the Laguerre form of the Charlier polynomials
+({name}`Polynomial.charlier_eq_laguerre`) and their duality $`c_k(n; a) = c_n(k; a)`
+({name}`Polynomial.charlier_symm`). For $`x < 0` the factor $`a^{(k+n)/2} = |x/\sqrt{2}|^{k+n}`
+loses the sign $`(-1)^{k+n}`, and at $`x = 0` the Charlier polynomial is a junk value, so $`x > 0`
+is needed.
 
 ## Main results
 
-* `TauCeti.hermiteMatrixElement_charlier`: the Charlier form of the Hermite matrix elements of a
-  positive translation.
+* {forward}`TauCeti.hermiteMatrixElement_charlier`: the Charlier form of the Hermite matrix elements
+  of a positive translation.
 
 ## References
 
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 2,
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 2,
   Kluwer, 1993, §12.1.8, (4)–(5), p. 421.
-* A. U. Klimyk and N. Ya. Vilenkin, *Representations of Lie Groups and Special Functions*, in
-  *Representation Theory and Noncommutative Harmonic Analysis II*, Encyclopaedia of Mathematical
+* A. U. Klimyk and N. Ya. Vilenkin, _Representations of Lie Groups and Special Functions_, in
+  _Representation Theory and Noncommutative Harmonic Analysis II_, Encyclopaedia of Mathematical
   Sciences 59, Springer, 1995, Part II, Chapter 6, §1.4, (5), p. 239 (where the exponent
-  `(n + k)/2` is misprinted as `(m + k)/2`).
+  $`(n + k)/2` is misprinted as $`(m + k)/2`).
 
-The statement is adapted from B. Braams, `lean-SFVK` (<https://github.com/bjbraams/lean-SFVK>),
-`SFVK/AffineHeisenberg/Charlier.lean` (`hermiteMatrixElement_charlier`); the proof is rewritten
-using `TauCeti.hermiteMatrixElement` and `Polynomial.charlier_eq_laguerre`.
+The statement is adapted from B. Braams, lean-SFVK ({url}`https://github.com/bjbraams/lean-SFVK`),
+[SFVK/AffineHeisenberg/Charlier.lean](https://github.com/bjbraams/lean-SFVK/blob/2a512fe0a4ca428354d567c630a2df45d4d2f742/SFVK/AffineHeisenberg/Charlier.lean)
+({forward (full := TauCeti.hermiteMatrixElement_charlier)}`hermiteMatrixElement_charlier`); the
+proof is rewritten using {name}`TauCeti.hermiteMatrixElement` and
+{name}`Polynomial.charlier_eq_laguerre`.
 -/
 
 public section
@@ -73,9 +80,9 @@ private theorem charlier_normalized_eval (s : ℂ) (hs : s ≠ 0) (m d : ℕ) :
       field_simp
       ring
 
-/-- **The Hermite matrix elements of a translation as Charlier polynomials**: for `x > 0` and
-`a = x²/2`, `E_{kn}(x, 0, 0) = (-1)^k (k! n!)^{-1/2} a^{(k+n)/2} e^{-a/2} c_k(n; a)`, where
-`c_k(·; a)` is the Charlier polynomial. -/
+/-- *The Hermite matrix elements of a translation as Charlier polynomials*: for $`x > 0` and
+$`a = x^2/2`, $`E_{kn}(x, 0, 0) = (-1)^k (k!\, n!)^{-1/2} a^{(k+n)/2} e^{-a/2} c_k(n; a)`, where
+$`c_k(\cdot; a)` is the Charlier polynomial. -/
 theorem hermiteMatrixElement_charlier (x : ℝ) (hx : 0 < x) (k n : ℕ) :
     hermiteMatrixElement k n x 0 0 =
       (((-1) ^ k / Real.sqrt (k ! * n !) * (x ^ 2 / 2) ^ (((k : ℝ) + n) / 2) *

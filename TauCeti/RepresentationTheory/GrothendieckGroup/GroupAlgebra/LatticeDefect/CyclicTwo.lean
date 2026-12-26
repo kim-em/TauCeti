@@ -9,22 +9,24 @@ public import TauCeti.RepresentationTheory.Cyclic.Two
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.PGroup
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.LatticeDefect.Basic
 
+set_option doc.verso true
+
 /-!
 # Two rationally isomorphic lattices with nonisomorphic reductions
 
-The integral regular representation of `C₂` and the sum of the integral trivial and sign
-lines become isomorphic over `ℚ`. Over every field of characteristic two their reductions
+The integral regular representation of $`C_2` and the sum of the integral trivial and sign
+lines become isomorphic over $`\mathbb{Q}`. Over every field of characteristic two their reductions
 are nonisomorphic: the latter is trivial, whereas the former is a non-split extension of
-two trivial lines. Both nevertheless have exact Grothendieck class `2[k]`.
+two trivial lines. Both nevertheless have exact Grothendieck class $`2[k]`.
 
 This example distinguishes the exact-sequence relations in the Grothendieck group from
 isomorphism after reduction. It uses the existing scalar-extension dictionary and the
-dimension characterization of classes for a finite `p`-group in characteristic `p`.
+dimension characterization of classes for a finite $`p`-group in characteristic $`p`.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Part III, §16.1.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, §VII.3, (7.3.3).
+* J.-P. Serre, _Linear Representations of Finite Groups_, Part III, §16.1.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, §VII.3, (7.3.3).
 -/
 
 public noncomputable section
@@ -33,7 +35,7 @@ open scoped MonoidAlgebra
 
 namespace TauCeti
 
-/-- The integral regular lattice of `C₂` and the trivial-plus-sign lattice have
+/-- The integral regular lattice of $`C_2` and the trivial-plus-sign lattice have
 isomorphic rationalizations. -/
 theorem cyclicTwoLattices_nonempty_equiv_rat :
     Nonempty ((Representation.baseChange ℚ
@@ -79,7 +81,7 @@ end Nonisomorphism
 
 variable (k : Type) [Field k] [CharP k 2]
 
-/-- The reduction of the integral regular lattice of `C₂` has class twice the
+/-- The reduction of the integral regular lattice of $`C_2` has class twice the
 trivial line in characteristic two. -/
 @[simp]
 theorem reductionK0_cyclicTwo_regular :
@@ -98,7 +100,7 @@ theorem reductionK0_cyclicTwo_regular :
   simpa [exactK0_one_eq_of_trivial] using h
 
 /-- The reduction of the integral trivial-plus-sign lattice has the same class
-`2[k]`, although it is not isomorphic to the reduced regular lattice. -/
+$`2[k]`, although it is not isomorphic to the reduced regular lattice. -/
 @[simp]
 theorem reductionK0_cyclicTwo_trivial_sign :
     reductionK0 k ((Representation.trivial ℤ (Multiplicative (ZMod 2)) ℤ).prod

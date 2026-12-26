@@ -12,17 +12,19 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Tactic.Linarith
 import TauCeti.Algebra.Order.BigOperators.ProductLoss
 
+set_option doc.verso true
+
 /-!
 # Multiplicities of principal cyclic quotients
 
-For an element `δ` acting on a finite-dimensional space `V`, the dimension of
-`Hom(A / Aδ, V)` is controlled by how many independent left multiples of the
-action of `δ` occur in the endomorphism algebra. These multiples form the range
-of precomposition, `LinearMap.lcomp`.
+For an element $`\delta` acting on a finite-dimensional space $`V`, the dimension of
+$`\operatorname{Hom}(A / A\delta, V)` is controlled by how many independent left multiples of the
+action of $`\delta` occur in the endomorphism algebra. These multiples form the range
+of precomposition, {name}`LinearMap.lcomp`.
 
-When the dimension of `V` is a product of shifted weights, a lower bound for
-this range on the orthant `α ≤ k` gives a proper-face bound for multiplicities
-on *all* weights. On the infinite strips outside that orthant the product of
+When the dimension of $`V` is a product of shifted weights, a lower bound for
+this range on the orthant $`\alpha \le k` gives a proper-face bound for multiplicities
+on _all_ weights. On the infinite strips outside that orthant the product of
 the truncated differences vanishes, so no rank hypothesis is needed there.
 
 This is the dimension argument of Weibo Fu, *Sharp bounds for multiplicities
@@ -39,7 +41,7 @@ open Finset LinearMap Module
 variable {ι A : Type*} [Fintype ι] [DecidableEq ι] [Ring A] (K : Type*) [Field K]
 
 /-- A lower bound on the dimension of the space of left multiples of the action of
-`δ` gives a multiplicity bound with one term for each omitted coordinate. -/
+{lean}`δ` gives a multiplicity bound with one term for each omitted coordinate. -/
 theorem finrank_linearMap_quotSpanSingleton_le (V : Type*) [AddCommGroup V] [Module K V]
     [Module A V] [SMulCommClass A K V] (δ : A) (k α : ι → ℕ)
     (hdim : finrank K V = ∏ i, (k i + 1))
@@ -63,9 +65,9 @@ theorem finrank_linearMap_quotSpanSingleton_le (V : Type*) [AddCommGroup V] [Mod
   rw [(Submodule.quotSpanSingletonLinearMapEquivKer K V δ).finrank_eq]
   nlinarith
 
-/-- Rank estimates for every weight `k ≥ α` control the entire family of
-cyclic multiplicities by the proper-face coefficients `2 α i` at the facets
-omitting `i`. The bound can be taken over any linearly ordered commutative ring. -/
+/-- Rank estimates for every weight $`k \ge \alpha` control the entire family of
+cyclic multiplicities by the proper-face coefficients $`2 \alpha i` at the facets
+omitting $`i`. The bound can be taken over any linearly ordered commutative ring. -/
 theorem isProperFaceBound_finrank_linearMap_quotSpanSingleton
     (R : Type*) [CommRing R] [LinearOrder R] [IsOrderedRing R]
     (V : (ι → ℕ) → Type*) [∀ k, AddCommGroup (V k)] [∀ k, Module K (V k)]

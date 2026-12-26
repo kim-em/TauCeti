@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Continuous.LieSmoothVector.Topology.Action
 import Mathlib.Analysis.Normed.Operator.Basic
 
+set_option doc.verso true
+
 /-!
 # Continuous intertwiners on spaces of smooth vectors
 

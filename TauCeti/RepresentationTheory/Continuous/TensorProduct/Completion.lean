@@ -9,68 +9,81 @@ public import TauCeti.Analysis.InnerProductSpace.ExternalProductBlock.Completion
 public import TauCeti.RepresentationTheory.Continuous.Unitary.Basic
 public import TauCeti.RepresentationTheory.Continuous.WithLpProd
 import TauCeti.Analysis.Normed.Operator.Dense
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # External tensor products of representations on completed tensor products
 
-Let `π` be a continuous representation of a monoid `G` on an inner product space `V`, and `ρ` one
-of a monoid `H` on an inner product space `W`. The product `G × H` acts on the completed Hilbert
-tensor product `V ⊗̂ W = UniformSpace.Completion (V ⊗[𝕜] W)` by
+Let $`\pi` be a continuous representation of a monoid $`G` on an inner product space $`V`, and
+$`\rho` one of a monoid $`H` on an inner product space $`W`. The product $`G \times H` acts on the
+completed Hilbert tensor product $`V \hat{\otimes} W`, the {name}`UniformSpace.Completion` of
+$`V \otimes_{\Bbbk} W` by
 
-`(g, h) ↦ π g ⊗ ρ h`,
+$`(g, h) \mapsto \pi g \otimes \rho h`,
 
-the extension `TensorProduct.mapLCompletion (π g) (ρ h)` of `v ⊗ w ↦ π g v ⊗ ρ h w` to the
-completion. This is the *external tensor product* `π ⊠̂ ρ`
-(`ContRepresentation.externalTensorCompletion`). When `π` and `ρ` are unitary so is `π ⊠̂ ρ`
-(`ContRepresentation.IsUnitary.externalTensorCompletion`), and when they are strongly continuous
-with uniformly bounded operators, so is `π ⊠̂ ρ`
-(`ContRepresentation.continuous_externalTensorCompletion_apply`). Strong continuity is not
+the extension $`\operatorname{mapLCompletion}(\pi g, \rho h)` of
+$`v \otimes w \mapsto \pi g v \otimes \rho h w` to the completion. This is the _external tensor
+product_ $`\pi \mathbin{\hat{\boxtimes}} \rho`
+({forward}`ContRepresentation.externalTensorCompletion`). When $`\pi` and $`\rho` are unitary so is
+$`\pi \mathbin{\hat{\boxtimes}} \rho`
+({forward}`ContRepresentation.IsUnitary.externalTensorCompletion`), and when they are strongly
+continuous with uniformly bounded operators, so is $`\pi \mathbin{\hat{\boxtimes}} \rho`
+({forward}`ContRepresentation.continuous_externalTensorCompletion_apply`). Strong continuity is not
 inherited for free: the orbits of the pure tensors are continuous, the pure tensors span a dense
-subspace, and the operators `π g ⊗ ρ h` are uniformly bounded
-(`ContinuousLinearMap.continuous_apply_of_dense_span`).
+subspace, and the operators $`\pi g \otimes \rho h` are uniformly bounded
+({name}`ContinuousLinearMap.continuous_apply_of_dense_span`).
 
-For compact groups `G` and `H` acting on Hermitian bundles over closed manifolds `X` and `Y`, the
-`L²` sections of the external product bundle over `X × Y` are identified, by a unitary, with the
-completed tensor product of the two `L²` section spaces, and `G × H` acts on it in this way.
+For compact groups $`G` and $`H` acting on Hermitian bundles over closed manifolds $`X` and $`Y`,
+the $`L^2` sections of the external product bundle over $`X \times Y` are identified, by a unitary,
+with the completed tensor product of the two $`L^2` section spaces, and $`G \times H` acts on it in
+this way.
 
 Intertwining maps of the factors give intertwining maps of the completed tensor products
-(`ContIntertwiningMap.externalTensorCompletion`). In particular, for intertwining maps
-`A : π₀ →ⁱL π₁` and `B : ρ₀ →ⁱL ρ₁` between unitary representations of groups `G` and `H` on
-Hilbert spaces, the external product block
+({forward}`ContIntertwiningMap.externalTensorCompletion`). In particular, for intertwining maps
+$`A`, an intertwining map from $`\pi_0` to $`\pi_1`, and $`B`, an intertwining map from $`\rho_0` to
+$`\rho_1`, between unitary representations of groups $`G` and $`H` on Hilbert spaces, the external
+product block
 
-`D = [[A ⊗ 1, -(1 ⊗ B†)], [1 ⊗ B, A† ⊗ 1]] : (V₀ ⊗̂ W₀) ⊕ (V₁ ⊗̂ W₁) → (V₁ ⊗̂ W₀) ⊕ (V₀ ⊗̂ W₁)`
+$`D = \begin{pmatrix} A \otimes 1 & -(1 \otimes B^\dagger) \\ 1 \otimes B & A^\dagger \otimes 1 \end{pmatrix} : (V_0 \hat{\otimes} W_0) \oplus (V_1 \hat{\otimes} W_1) \to (V_1 \hat{\otimes} W_0) \oplus (V_0 \hat{\otimes} W_1)`
 
-of `ContinuousLinearMap.externalProductBlockCompletion` intertwines the Hilbert direct sums
-`(π₀ ⊠̂ ρ₀) ⊕ (π₁ ⊠̂ ρ₁)` and `(π₁ ⊠̂ ρ₀) ⊕ (π₀ ⊠̂ ρ₁)` of representations of `G × H`
-(`ContIntertwiningMap.externalProductBlockCompletion`). This is the operator whose index is the
-product of the indices of `A` and `B` (`ContinuousLinearMap.index_externalProductBlockCompletion`).
-When `A` and `B` are Fredholm and the representations are strongly continuous, its equivariant
-index (`ContIntertwiningMap.equivariantIndex`) in the representation ring of `G × H` is defined.
+of {name}`ContinuousLinearMap.externalProductBlockCompletion` intertwines the Hilbert direct sums
+$`(\pi_0 \mathbin{\hat{\boxtimes}} \rho_0) \oplus (\pi_1 \mathbin{\hat{\boxtimes}} \rho_1)` and
+$`(\pi_1 \mathbin{\hat{\boxtimes}} \rho_0) \oplus (\pi_0 \mathbin{\hat{\boxtimes}} \rho_1)` of
+representations of $`G \times H` ({forward}`ContIntertwiningMap.externalProductBlockCompletion`).
+This is the operator whose index is the product of the indices of $`A` and $`B`
+({name}`ContinuousLinearMap.index_externalProductBlockCompletion`). When $`A` and $`B` are Fredholm
+and the representations are strongly continuous, its equivariant index
+({name (scope := "TauCeti.RepresentationTheory.Continuous.EquivariantIndex")}`ContIntertwiningMap.equivariantIndex`)
+in the representation ring of $`G \times H` is defined.
 
 ## Main definitions
 
-* `ContRepresentation.externalTensorCompletion`: the external tensor product `π ⊠̂ ρ` on the
-  completed tensor product.
-* `ContIntertwiningMap.externalTensorCompletion`: the tensor product `A ⊗ B` of two intertwining
-  maps, an intertwining map of the external tensor products.
-* `ContIntertwiningMap.externalProductBlockCompletion`: the external product block of two
+* {forward}`ContRepresentation.externalTensorCompletion`: the external tensor product
+  $`\pi \mathbin{\hat{\boxtimes}} \rho` on the completed tensor product.
+* {forward}`ContIntertwiningMap.externalTensorCompletion`: the tensor product $`A \otimes B` of two
+  intertwining maps, an intertwining map of the external tensor products.
+* {forward}`ContIntertwiningMap.externalProductBlockCompletion`: the external product block of two
   intertwining maps between unitary representations, as an intertwining map of representations of
-  `G × H`.
+  $`G \times H`.
 
 ## Main statements
 
-* `ContRepresentation.IsUnitary.externalTensorCompletion`: the external tensor product of unitary
-  representations is unitary.
-* `ContRepresentation.commute_mapLCompletion_externalTensorCompletion`: `Γ ⊗ Γ'` commutes with
-  `π ⊠̂ ρ` when `Γ` and `Γ'` commute with `π` and `ρ`.
-* `ContRepresentation.continuous_externalTensorCompletion_apply`: the external tensor product of
-  strongly continuous representations with uniformly bounded operators is strongly continuous.
+* {forward}`ContRepresentation.IsUnitary.externalTensorCompletion`: the external tensor product of
+  unitary representations is unitary.
+* {forward}`ContRepresentation.commute_mapLCompletion_externalTensorCompletion`:
+  $`\Gamma \otimes \Gamma'` commutes with $`\pi \mathbin{\hat{\boxtimes}} \rho` when $`\Gamma` and
+  $`\Gamma'` commute with $`\pi` and $`\rho`.
+* {forward}`ContRepresentation.continuous_externalTensorCompletion_apply`: the external tensor
+  product of strongly continuous representations with uniformly bounded operators is strongly
+  continuous.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
-  484–530, §9, for the product of a `G`-equivariant and an `H`-equivariant elliptic operator,
-  equivariant for `G × H`.
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
+  484–530, §9, for the product of a $`G`-equivariant and an $`H`-equivariant elliptic operator,
+  equivariant for $`G \times H`.
 -/
 
 public section
@@ -85,9 +98,10 @@ namespace ContRepresentation
 variable {𝕜 G H V W : Type*} [RCLike 𝕜] [Monoid G] [Monoid H]
   [NormedAddCommGroup V] [InnerProductSpace 𝕜 V] [NormedAddCommGroup W] [InnerProductSpace 𝕜 W]
 
-/-- **The external tensor product `π ⊠̂ ρ` on the completed tensor product.** The pair `(g, h)` acts
-on `V ⊗̂ W = UniformSpace.Completion (V ⊗[𝕜] W)` by the extension `π g ⊗ ρ h` of
-`v ⊗ w ↦ π g v ⊗ ρ h w` (`TensorProduct.mapLCompletion`). -/
+/-- *The external tensor product $`\pi \mathbin{\hat{\boxtimes}} \rho` on the completed tensor
+product.* The pair $`(g, h)` acts on $`V \hat{\otimes} W`, the {name}`UniformSpace.Completion` of
+$`V \otimes_{\Bbbk} W` by the extension $`\pi g \otimes \rho h` of
+$`v \otimes w \mapsto \pi g v \otimes \rho h w` ({name}`TensorProduct.mapLCompletion`). -/
 def externalTensorCompletion (π : ContRepresentation 𝕜 G V) (ρ : ContRepresentation 𝕜 H W) :
     ContRepresentation 𝕜 (G × H) (Completion (V ⊗[𝕜] W)) :=
   .ofMonoidHom
@@ -101,27 +115,28 @@ def externalTensorCompletion (π : ContRepresentation 𝕜 G V) (ρ : ContRepres
 
 variable {π : ContRepresentation 𝕜 G V} {ρ : ContRepresentation 𝕜 H W}
 
-/-- The pair `(g, h)` acts on the completed tensor product by `π g ⊗ ρ h`. -/
+/-- The pair $`(g, h)` acts on the completed tensor product by $`\pi g \otimes \rho h`. -/
 @[simp]
 theorem externalTensorCompletion_apply (g : G × H) :
     π.externalTensorCompletion ρ g = mapLCompletion (π g.1) (ρ g.2) :=
   (rfl)
 
-/-- On a pure tensor the pair `(g, h)` acts by `v ⊗ w ↦ π g v ⊗ ρ h w`. -/
+/-- On a pure tensor the pair $`(g, h)` acts by $`v \otimes w \mapsto \pi g v \otimes \rho h w`. -/
 theorem externalTensorCompletion_apply_coe_tmul (g : G × H) (v : V) (w : W) :
     π.externalTensorCompletion ρ g (v ⊗ₜ[𝕜] w : V ⊗[𝕜] W) =
       (π g.1 v ⊗ₜ[𝕜] ρ g.2 w : V ⊗[𝕜] W) := by
   simp
 
-/-- **The total grading commutes with the external tensor product.** If `Γ` commutes with every
-`π g` and `Γ'` with every `ρ h`, then `Γ ⊗ Γ'` commutes with every `π g ⊗ ρ h`. -/
+/-- *The total grading commutes with the external tensor product.* If {lean}`Γ` commutes with every
+$`\pi g` and {lean}`Γ'` with every $`\rho h`, then $`\Gamma \otimes \Gamma'` commutes with every
+$`\pi g \otimes \rho h`. -/
 theorem commute_mapLCompletion_externalTensorCompletion {Γ : V →L[𝕜] V} {Γ' : W →L[𝕜] W}
     (hΓ : ∀ g, Commute Γ (π g)) (hΓ' : ∀ h, Commute Γ' (ρ h)) (g : G × H) :
     Commute (mapLCompletion Γ Γ') (π.externalTensorCompletion ρ g) := by
   rw [externalTensorCompletion_apply, Commute, SemiconjBy, ← mapLCompletion_mul,
     ← mapLCompletion_mul, (hΓ g.1).eq, (hΓ' g.2).eq]
 
-/-- **The external tensor product of unitary representations is unitary**: the extension to the
+/-- *The external tensor product of unitary representations is unitary*: the extension to the
 completion of the tensor product of two isometries is an isometry. -/
 theorem IsUnitary.externalTensorCompletion (hπ : π.IsUnitary) (hρ : ρ.IsUnitary) :
     (π.externalTensorCompletion ρ).IsUnitary := by
@@ -135,9 +150,9 @@ theorem IsUnitary.externalTensorCompletion (hπ : π.IsUnitary) (hρ : ρ.IsUnit
       (((π g.1) : V →ₗ[𝕜] V).isometryOfInner (hπ.inner_map_map g.1))
       (((ρ g.2) : W →ₗ[𝕜] W).isometryOfInner (hρ.inner_map_map g.2)) a
 
-/-- **The external tensor product of strongly continuous representations is strongly continuous**,
+/-- *The external tensor product of strongly continuous representations is strongly continuous*,
 when the operators of both factors are uniformly bounded, for instance for unitary
-representations (`ContRepresentation.IsUnitary.exists_norm_le`). -/
+representations ({name}`ContRepresentation.IsUnitary.exists_norm_le`). -/
 theorem continuous_externalTensorCompletion_apply [TopologicalSpace G] [TopologicalSpace H]
     (hπ : ∀ v, Continuous fun g ↦ π g v) (hρ : ∀ w, Continuous fun h ↦ ρ h w)
     (hπb : ∃ C, ∀ g, ‖π g‖ ≤ C) (hρb : ∃ C, ∀ h, ‖ρ h‖ ≤ C) (u : Completion (V ⊗[𝕜] W)) :
@@ -168,9 +183,10 @@ variable {𝕜 G H V₀ V₁ W₀ W₁ : Type*} [RCLike 𝕜] [Monoid G] [Monoid
   {π₀ : ContRepresentation 𝕜 G V₀} {π₁ : ContRepresentation 𝕜 G V₁}
   {ρ₀ : ContRepresentation 𝕜 H W₀} {ρ₁ : ContRepresentation 𝕜 H W₁}
 
-/-- **The tensor product of two intertwining maps** `A : π₀ →ⁱL π₁` and `B : ρ₀ →ⁱL ρ₁`, the
-operator `A ⊗ B` of `TensorProduct.mapLCompletion` on the completed tensor products, intertwines
-the external tensor products `π₀ ⊠̂ ρ₀` and `π₁ ⊠̂ ρ₁`. -/
+/-- *The tensor product of two intertwining maps* {lean}`A : π₀ →ⁱL π₁` and {lean}`B : ρ₀ →ⁱL ρ₁`,
+the operator $`A \otimes B` of {name}`TensorProduct.mapLCompletion` on the completed tensor
+products, intertwines the external tensor products {lean}`π₀.externalTensorCompletion ρ₀` and
+{lean}`π₁.externalTensorCompletion ρ₁`. -/
 def externalTensorCompletion (A : π₀ →ⁱL π₁) (B : ρ₀ →ⁱL ρ₁) :
     π₀.externalTensorCompletion ρ₀ →ⁱL π₁.externalTensorCompletion ρ₁ where
   toContinuousLinearMap :=
@@ -179,14 +195,15 @@ def externalTensorCompletion (A : π₀ →ⁱL π₁) (B : ρ₀ →ⁱL ρ₁)
     simp only [ContRepresentation.externalTensorCompletion_apply, ← mapLCompletion_comp,
       A.isIntertwining', B.isIntertwining']
 
-/-- The underlying operator of `A ⊗ B` is the tensor product of the underlying operators. -/
+/-- The underlying operator of $`A \otimes B` is the tensor product of the underlying operators. -/
 @[simp]
 theorem toContinuousLinearMap_externalTensorCompletion (A : π₀ →ⁱL π₁) (B : ρ₀ →ⁱL ρ₁) :
     (A.externalTensorCompletion B).toContinuousLinearMap =
       TensorProduct.mapLCompletion A.toContinuousLinearMap B.toContinuousLinearMap :=
   (rfl)
 
-/-- The intertwining map `A ⊗ B` applies as the tensor product of the underlying operators. -/
+/-- The intertwining map $`A \otimes B` applies as the tensor product of the underlying operators.
+-/
 @[simp]
 theorem externalTensorCompletion_apply (A : π₀ →ⁱL π₁) (B : ρ₀ →ⁱL ρ₁)
     (u : Completion (V₀ ⊗[𝕜] W₀)) :
@@ -194,8 +211,8 @@ theorem externalTensorCompletion_apply (A : π₀ →ⁱL π₁) (B : ρ₀ →�
       TensorProduct.mapLCompletion A.toContinuousLinearMap B.toContinuousLinearMap u :=
   (rfl)
 
-/-- The amplification `A ⊗ 1` of an intertwining map `A : π₀ →ⁱL π₁` intertwines `π₀ ⊠̂ ρ` and
-`π₁ ⊠̂ ρ`. -/
+/-- The amplification $`A \otimes 1` of an intertwining map {lean}`A : π₀ →ⁱL π₁` intertwines
+$`\pi_0 \mathbin{\hat{\boxtimes}} \rho` and $`\pi_1 \mathbin{\hat{\boxtimes}} \rho`. -/
 theorem rTensorCompletion_comp_externalTensorCompletion (A : π₀ →ⁱL π₁)
     (ρ : ContRepresentation 𝕜 H W₀) (g : G × H) :
     A.toContinuousLinearMap.rTensorCompletion W₀ ∘L π₀.externalTensorCompletion ρ g =
@@ -204,8 +221,8 @@ theorem rTensorCompletion_comp_externalTensorCompletion (A : π₀ →ⁱL π₁
     ← ContinuousLinearMap.rTensorCompletion_eq_mapLCompletion] using
     (A.externalTensorCompletion (ContIntertwiningMap.id : ρ →ⁱL ρ)).isIntertwining' g
 
-/-- The amplification `1 ⊗ B` of an intertwining map `B : ρ₀ →ⁱL ρ₁` intertwines `π ⊠̂ ρ₀` and
-`π ⊠̂ ρ₁`. -/
+/-- The amplification $`1 \otimes B` of an intertwining map {lean}`B : ρ₀ →ⁱL ρ₁` intertwines
+$`\pi \mathbin{\hat{\boxtimes}} \rho_0` and $`\pi \mathbin{\hat{\boxtimes}} \rho_1`. -/
 theorem lTensorCompletion_comp_externalTensorCompletion (B : ρ₀ →ⁱL ρ₁)
     (π : ContRepresentation 𝕜 G V₀) (g : G × H) :
     B.toContinuousLinearMap.lTensorCompletion V₀ ∘L π.externalTensorCompletion ρ₀ g =
@@ -226,15 +243,18 @@ variable {𝕜 G H V₀ V₁ W₀ W₁ : Type*} [RCLike 𝕜] [Group G] [Group H
   {π₀ : ContRepresentation 𝕜 G V₀} {π₁ : ContRepresentation 𝕜 G V₁}
   {ρ₀ : ContRepresentation 𝕜 H W₀} {ρ₁ : ContRepresentation 𝕜 H W₁}
 
-/-- **The external product block is equivariant.** For intertwining maps `A : π₀ →ⁱL π₁` and
-`B : ρ₀ →ⁱL ρ₁` between unitary representations of the groups `G` and `H`, the external product
-block
+/-- *The external product block is equivariant.* For intertwining maps {lean}`A : π₀ →ⁱL π₁` and
+{lean}`B : ρ₀ →ⁱL ρ₁` between unitary representations of the groups {lean}`G` and {lean}`H`, the
+external product block
 
-`D = [[A ⊗ 1, -(1 ⊗ B†)], [1 ⊗ B, A† ⊗ 1]] : (V₀ ⊗̂ W₀) ⊕ (V₁ ⊗̂ W₁) → (V₁ ⊗̂ W₀) ⊕ (V₀ ⊗̂ W₁)`
+$`D = \begin{pmatrix} A \otimes 1 & -(1 \otimes B^\dagger) \\ 1 \otimes B & A^\dagger \otimes 1 \end{pmatrix} : (V_0 \hat{\otimes} W_0) \oplus (V_1 \hat{\otimes} W_1) \to (V_1 \hat{\otimes} W_0) \oplus (V_0 \hat{\otimes} W_1)`
 
-of `ContinuousLinearMap.externalProductBlockCompletion` intertwines the Hilbert direct sums
-`(π₀ ⊠̂ ρ₀) ⊕ (π₁ ⊠̂ ρ₁)` and `(π₁ ⊠̂ ρ₀) ⊕ (π₀ ⊠̂ ρ₁)` of representations of `G × H`. Unitarity
-makes the adjoints `A†` and `B†` intertwining maps (`ContIntertwiningMap.adjoint`). -/
+of {name}`ContinuousLinearMap.externalProductBlockCompletion` intertwines the Hilbert direct sums
+$`(\pi_0 \mathbin{\hat{\boxtimes}} \rho_0) \oplus (\pi_1 \mathbin{\hat{\boxtimes}} \rho_1)` and
+$`(\pi_1 \mathbin{\hat{\boxtimes}} \rho_0) \oplus (\pi_0 \mathbin{\hat{\boxtimes}} \rho_1)` of
+representations of $`G \times H`. Unitarity makes the adjoints $`A^\dagger` and $`B^\dagger`
+intertwining maps ({name}`ContIntertwiningMap.adjoint`).
+-/
 def externalProductBlockCompletion (A : π₀ →ⁱL π₁) (B : ρ₀ →ⁱL ρ₁) (hπ₀ : π₀.IsUnitary)
     (hπ₁ : π₁.IsUnitary) (hρ₀ : ρ₀.IsUnitary) (hρ₁ : ρ₁.IsUnitary) :
     (π₀.externalTensorCompletion ρ₀).withLpProd 2 (π₁.externalTensorCompletion ρ₁) →ⁱL
@@ -255,7 +275,7 @@ def externalProductBlockCompletion (A : π₀ →ⁱL π₁) (B : ρ₀ →ⁱL 
       -ContRepresentation.externalTensorCompletion_apply]
 
 /-- The underlying operator of the equivariant external product block is
-`ContinuousLinearMap.externalProductBlockCompletion`. -/
+{name}`ContinuousLinearMap.externalProductBlockCompletion`. -/
 @[simp]
 theorem toContinuousLinearMap_externalProductBlockCompletion (A : π₀ →ⁱL π₁) (B : ρ₀ →ⁱL ρ₁)
     (hπ₀ : π₀.IsUnitary) (hπ₁ : π₁.IsUnitary) (hρ₀ : ρ₀.IsUnitary) (hρ₁ : ρ₁.IsUnitary) :
@@ -265,7 +285,7 @@ theorem toContinuousLinearMap_externalProductBlockCompletion (A : π₀ →ⁱL 
   (rfl)
 
 /-- The equivariant external product block applies as
-`ContinuousLinearMap.externalProductBlockCompletion`. -/
+{name}`ContinuousLinearMap.externalProductBlockCompletion`. -/
 @[simp]
 theorem externalProductBlockCompletion_apply (A : π₀ →ⁱL π₁) (B : ρ₀ →ⁱL ρ₁)
     (hπ₀ : π₀.IsUnitary) (hπ₁ : π₁.IsUnitary) (hρ₀ : ρ₀.IsUnitary) (hρ₁ : ρ₁.IsUnitary)

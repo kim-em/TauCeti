@@ -7,33 +7,36 @@ module
 
 public import TauCeti.RepresentationTheory.GroupAlgebra.DefectGroup.Basic
 public import TauCeti.RepresentationTheory.GroupAlgebra.TraceSplit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Blocks of defect zero
 
-For a block idempotent `e` of `k[G]`, `k` of characteristic `p`, the trivial subgroup is a defect
-group exactly when `e = Tr_1^G(a) = ∑_g g a g⁻¹` for some `a`
-(`TauCeti.IsBlockIdempotent.isDefectGroup_bot_iff`, from the characterization of defect groups as
-minimal trace subgroups). Since `e` then acts as the identity on every module of the block, the
-averaging results of `TauCeti.RepresentationTheory.GroupAlgebra.TraceSplit` apply: for a block
-of defect group `1`, every module on which `e` acts as the identity is projective over `k[G]` if it
-is projective over `k`; over a field it is also semisimple, and the block algebra `e k[G]` is
-semisimple as a left `k[G]`-module (Webb,
-Corollary 12.4.8, p. 242, with Proposition 11.3.4, pp. 198–199, for `H = 1`).
+For a block idempotent $`e` of $`k[G]`, $`k` of characteristic $`p`, the trivial subgroup is a
+defect group exactly when $`e = \operatorname{Tr}_1^G(a) = \sum_g g a g^{-1}` for some $`a`
+({forward}`TauCeti.IsBlockIdempotent.isDefectGroup_bot_iff`, from the characterization of defect
+groups as minimal trace subgroups). Since $`e` then acts as the identity on every module of the
+block, the averaging results of {module}`TauCeti.RepresentationTheory.GroupAlgebra.TraceSplit`
+apply: for a block of defect group $`1`, every module on which $`e` acts as the identity is
+projective over $`k[G]` if it is projective over $`k`; over a field it is also semisimple, and the
+block algebra $`e\,k[G]` is semisimple as a left $`k[G]`-module (Webb, Corollary 12.4.8, p. 242,
+with Proposition 11.3.4, pp. 198–199, for $`H = 1`).
 
 ## Main results
 
-* `TauCeti.IsBlockIdempotent.isDefectGroup_bot_iff`: `1` is a defect group of a block idempotent
-  `e` exactly when `e = Tr_1^G(a)` for some `a`.
-* `TauCeti.IsBlockIdempotent.moduleProjective_of_isDefectGroup_bot`,
-  `TauCeti.IsBlockIdempotent.isSemisimpleModule_of_isDefectGroup_bot`,
-  `TauCeti.IsBlockIdempotent.isSemisimpleModule_span_of_isDefectGroup_bot`: for a block of defect
-  group `1`, modules on which `e` acts as the identity are projective (given projectivity over
-  `k`) and, over a field, semisimple; so is the left ideal `k[G] e`.
+* {forward}`TauCeti.IsBlockIdempotent.isDefectGroup_bot_iff`: $`1` is a defect group of a block
+  idempotent $`e` exactly when $`e = \operatorname{Tr}_1^G(a)` for some $`a`.
+* {forward}`TauCeti.IsBlockIdempotent.moduleProjective_of_isDefectGroup_bot`,
+  {forward}`TauCeti.IsBlockIdempotent.isSemisimpleModule_of_isDefectGroup_bot`,
+  {forward}`TauCeti.IsBlockIdempotent.isSemisimpleModule_span_of_isDefectGroup_bot`: for a block of
+  defect group $`1`, modules on which $`e` acts as the identity are projective (given projectivity
+  over $`k`) and, over a field, semisimple; so is the left ideal $`k[G]\,e`.
 
 ## References
 
-* P. Webb, *A Course in Finite Group Representation Theory*, Proposition 11.3.4, pp. 198–199, and
+* P. Webb, _A Course in Finite Group Representation Theory_, Proposition 11.3.4, pp. 198–199, and
   Corollary 12.4.8, p. 242.
 -/
 
@@ -50,9 +53,9 @@ section DefectGroup
 variable {R G : Type*} [CommRing R] [IsArtinianRing R] [Group G] [Fintype G] {p : ℕ}
   [Fact p.Prime] [CharP R p] {b : Subalgebra.center R (MonoidAlgebra R G)}
 
-/-- **Blocks with defect group `1`.** For a block idempotent `e` of `R[G]`, with `R` an Artinian
-ring of characteristic `p`, the trivial subgroup is a defect group of `e` exactly when
-`e = Tr_1^G(a) = ∑_g g a g⁻¹` for some `a ∈ R[G]`. -/
+/-- *Blocks with defect group $`1`.* For a block idempotent $`e` of $`R[G]`, with {lean}`R` an
+Artinian ring of characteristic {lean}`p`, the trivial subgroup is a defect group of $`e` exactly
+when $`e = \operatorname{Tr}_1^G(a) = \sum_g g a g^{-1}` for some $`a \in R[G]`. -/
 theorem isDefectGroup_bot_iff (hb : IsBlockIdempotent b) :
     IsDefectGroup R p (b : MonoidAlgebra R G) ⊥ ↔
       ∃ a : MonoidAlgebra R G, ∑ g : G, conjRepresentation R G g a = b := by
@@ -74,9 +77,10 @@ variable {R G : Type*} [CommRing R] [IsArtinianRing R] [Group G] [Finite G] {p :
   {V : Type*} [AddCommGroup V] [Module R V] [Module (MonoidAlgebra R G) V]
   [IsScalarTower R (MonoidAlgebra R G) V] [Module.Projective R V]
 
-/-- **Modules in a block of defect zero are projective.** If `1` is a defect group of a block
-idempotent `e` of `R[G]`, `R` an Artinian ring of characteristic `p`, then every `R[G]`-module
-that is projective over `R` and on which `e` acts as the identity is projective over `R[G]`. -/
+/-- *Modules in a block of defect zero are projective.* If $`1` is a defect group of a block
+idempotent $`e` of $`R[G]`, {lean}`R` an Artinian ring of characteristic {lean}`p`, then every
+$`R[G]`-module that is projective over {lean}`R` and on which $`e` acts as the identity is
+projective over $`R[G]`. -/
 theorem moduleProjective_of_isDefectGroup_bot (hb : IsBlockIdempotent b)
     (hD : IsDefectGroup R p (b : MonoidAlgebra R G) ⊥)
     (hV : ∀ v : V, (b : MonoidAlgebra R G) • v = v) :
@@ -94,9 +98,9 @@ variable {k G : Type*} [Field k] [Group G] [Finite G] {p : ℕ} [Fact p.Prime] [
   {V : Type*} [AddCommGroup V] [Module k V] [Module (MonoidAlgebra k G) V]
   [IsScalarTower k (MonoidAlgebra k G) V]
 
-/-- **Modules in a block of defect zero are semisimple.** If `1` is a defect group of a block
-idempotent `e` of `k[G]`, `k` a field of characteristic `p`, then every `k[G]`-module on which `e`
-acts as the identity is semisimple. -/
+/-- *Modules in a block of defect zero are semisimple.* If $`1` is a defect group of a block
+idempotent $`e` of $`k[G]`, {lean}`k` a field of characteristic {lean}`p`, then every $`k[G]`-module
+on which $`e` acts as the identity is semisimple. -/
 theorem isSemisimpleModule_of_isDefectGroup_bot (hb : IsBlockIdempotent b)
     (hD : IsDefectGroup k p (b : MonoidAlgebra k G) ⊥)
     (hV : ∀ v : V, (b : MonoidAlgebra k G) • v = v) :
@@ -105,9 +109,9 @@ theorem isSemisimpleModule_of_isDefectGroup_bot (hb : IsBlockIdempotent b)
   obtain ⟨a, ha⟩ := hb.isDefectGroup_bot_iff.1 hD
   exact isSemisimpleModule_of_forall_sum_conjRepresentation_smul_eq_self (a := a) (by rwa [ha])
 
-/-- **A block of defect zero is semisimple.** If `1` is a defect group of a block idempotent `e`
-of `k[G]`, `k` a field of characteristic `p`, then the block `k[G] e = e k[G]` is a semisimple
-left `k[G]`-module. -/
+/-- *A block of defect zero is semisimple.* If $`1` is a defect group of a block idempotent $`e` of
+$`k[G]`, {lean}`k` a field of characteristic {lean}`p`, then the block $`k[G]\,e = e\,k[G]` is a
+semisimple left $`k[G]`-module. -/
 theorem isSemisimpleModule_span_of_isDefectGroup_bot (hb : IsBlockIdempotent b)
     (hD : IsDefectGroup k p (b : MonoidAlgebra k G) ⊥) :
     IsSemisimpleModule (MonoidAlgebra k G)

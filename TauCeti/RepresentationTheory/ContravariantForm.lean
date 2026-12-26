@@ -9,30 +9,35 @@ public import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 public import Mathlib.RepresentationTheory.Irreducible
 import TauCeti.LinearAlgebra.SesquilinearForm.Separating
 import TauCeti.RepresentationTheory.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contravariant forms and Schur's lemma
 
-Let `G` be a group with an involution `g ↦ star g`, such as `GL n ℂ` with the conjugate transpose.
-A sesquilinear pairing `S` of two representations `ρ` and `σ` of `G` is **contravariant** if
-`S (ρ g x) y = S x (σ (star g) y)` for all `g`, `x`, `y`. Such pairings are the analogue, for the
-involution `star`, of invariant pairings, and they are governed by Schur's lemma: a separating
-contravariant form `B` on `ρ`, for instance a nondegenerate one, turns a pairing `S` into an
-intertwining map `T` from `σ` to `ρ` with `S x y = B x (T y)`
-(`Representation.exists_intertwiningMap_forall_apply_eq_apply`). Hence:
+Let $`G` be a group with an involution $`g \mapsto \operatorname{star}(g)`, such as
+$`\operatorname{GL} n \mathbb{C}` with the conjugate transpose. A sesquilinear pairing $`S` of two
+representations $`\rho` and $`\sigma` of $`G` is *contravariant* if
+$`S(\rho(g, x), y) = S(x, \sigma(\operatorname{star}(g), y))` for all $`g`, $`x`, $`y`. Such
+pairings are the analogue, for the involution {name}`star`, of invariant pairings, and they are
+governed by Schur's lemma: a separating contravariant form $`B` on $`\rho`, for instance a
+nondegenerate one, turns a pairing $`S` into an intertwining map $`T` from $`\sigma` to $`\rho` with
+$`S(x, y) = B(x, T(y))` ({forward}`Representation.exists_intertwiningMap_forall_apply_eq_apply`).
+Hence:
 
 * a contravariant pairing of two nonisomorphic irreducible representations vanishes
-  (`Representation.eq_zero_of_isEmpty_equiv`);
+  ({forward}`Representation.eq_zero_of_isEmpty_equiv`);
 * over an algebraically closed field a contravariant form on an irreducible representation is a
-  scalar multiple of `B` (`Representation.exists_forall_apply_eq_mul_apply`), so a separating
-  contravariant form is unique up to a scalar, if it exists.
+  scalar multiple of $`B` ({forward}`Representation.exists_forall_apply_eq_mul_apply`), so a
+  separating contravariant form is unique up to a scalar, if it exists.
 
 ## Main results
 
-* `Representation.exists_intertwiningMap_forall_apply_eq_apply`: a contravariant pairing is
+* {forward}`Representation.exists_intertwiningMap_forall_apply_eq_apply`: a contravariant pairing is
   represented through a separating contravariant form by an intertwining map.
-* `Representation.eq_zero_of_isEmpty_equiv` and `Representation.exists_forall_apply_eq_mul_apply`:
-  the two cases of Schur's lemma.
+* {forward}`Representation.eq_zero_of_isEmpty_equiv` and
+  {forward}`Representation.exists_forall_apply_eq_mul_apply`: the two cases of Schur's lemma.
 -/
 
 public section
@@ -44,9 +49,10 @@ namespace Representation
 
 variable {G : Type*} [Monoid G] [StarMul G] (ρ : Representation 𝕜 G V) (σ : Representation 𝕜 G W)
 
-/-- **A contravariant pairing is an intertwining map.** If `B` is a separating contravariant form on
-the finite-dimensional representation `ρ`, every contravariant pairing `S` of `ρ` with `σ` has the
-form `S x y = B x (T y)` for an intertwining map `T` from `σ` to `ρ`. -/
+/-- *A contravariant pairing is an intertwining map.* If {lean}`B` is a separating contravariant
+form on the finite-dimensional representation {lean}`ρ`, every contravariant pairing {lean}`S` of
+{lean}`ρ` with {lean}`σ` has the form $`S(x, y) = B(x, T(y))` for an intertwining map $`T` from
+{lean}`σ` to {lean}`ρ`. -/
 theorem exists_intertwiningMap_forall_apply_eq_apply [FiniteDimensional 𝕜 V]
     {B : V →ₗ⋆[𝕜] V →ₗ[𝕜] 𝕜} (hB : B.SeparatingRight)
     (hρ : ∀ g x y, B (ρ g x) y = B x (ρ (star g) y)) {S : V →ₗ⋆[𝕜] W →ₗ[𝕜] 𝕜}
@@ -63,7 +69,7 @@ theorem exists_intertwiningMap_forall_apply_eq_apply [FiniteDimensional 𝕜 V]
   rw [LinearMap.comp_apply, LinearMap.comp_apply]
   exact sub_eq_zero.mp (hB _ fun z ↦ by rw [map_sub, h, sub_self])
 
-/-- **Schur's lemma for pairings of nonisomorphic representations.** A contravariant pairing of two
+/-- *Schur's lemma for pairings of nonisomorphic representations.* A contravariant pairing of two
 irreducible representations that are not isomorphic vanishes, provided the source carries a
 separating contravariant form. -/
 theorem eq_zero_of_isEmpty_equiv [FiniteDimensional 𝕜 V] [ρ.IsIrreducible] [σ.IsIrreducible]
@@ -75,7 +81,7 @@ theorem eq_zero_of_isEmpty_equiv [FiniteDimensional 𝕜 V] [ρ.IsIrreducible] [
   ext x y
   simp [hT, hT0]
 
-/-- **Schur's lemma for contravariant forms.** Over an algebraically closed field, a contravariant
+/-- *Schur's lemma for contravariant forms.* Over an algebraically closed field, a contravariant
 form on a finite-dimensional irreducible representation is a scalar multiple of any separating
 contravariant form. -/
 theorem exists_forall_apply_eq_mul_apply [IsAlgClosed 𝕜] [FiniteDimensional 𝕜 V] [ρ.IsIrreducible]

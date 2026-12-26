@@ -6,29 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.DiscreteSeries.GL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Irreducibility of the discrete series of `GL₂(ℝ)`
+# Irreducibility of the discrete series of $`\operatorname{GL}_2(\mathbb{R})`
 
-The `𝔤𝔩₂(ℂ)`-module `D_k(μ)` (`TauCeti.discreteSeries k μ`), `k ≥ 1`, is irreducible for the full
-group `GL₂(ℝ)`: its only Lie submodules stable under the reflection `A = diag(1, -1)` of `O(2)`
-are `⊥` and `D_k(μ)` (`TauCeti.eq_bot_or_eq_discreteSeries`). As a `𝔤𝔩₂(ℂ)`-module alone it is the
-sum of the two rays `D_k^±(μ)`, which the reflection interchanges.
+The $`\mathfrak{gl}_2(\mathbb{C})`-module $`D_k(\mu)` ({forward_lean}`TauCeti.discreteSeries k μ`),
+$`k \ge 1`, is irreducible for the full group $`\operatorname{GL}_2(\mathbb{R})`: its only Lie
+submodules stable under the reflection $`A = \operatorname{diag}(1, -1)` of $`O(2)` are $`\bot` and
+$`D_k(\mu)` ({forward}`TauCeti.eq_bot_or_eq_discreteSeries`). As a
+$`\mathfrak{gl}_2(\mathbb{C})`-module alone it is the sum of the two rays $`D_k^{\pm}(\mu)`, which
+the reflection interchanges.
 
-The proof has two steps. First, every Lie submodule `N` of the module of all compact weights is
-spanned by weight vectors (`TauCeti.CompactWeightModule.smul_weightVector_mem`). Second, the
-coefficients `(k + ℓ) / 2` of `X_c` and `(k - ℓ) / 2` of `Y_c` vanish on a ray only at its end, so
-one weight vector of a ray generates every weight vector of that ray, and the reflection passes
-from one ray to the other.
+The proof has two steps. First, every Lie submodule $`N` of the module of all compact weights is
+spanned by weight vectors ({name}`TauCeti.CompactWeightModule.smul_weightVector_mem`). Second, the
+coefficients $`(k + \mathcal{l}) / 2` of $`X_c` and $`(k - \mathcal{l}) / 2` of $`Y_c` vanish on a
+ray only at its end, so one weight vector of a ray generates every weight vector of that ray, and
+the reflection passes from one ray to the other.
 
 ## Main results
 
-* `TauCeti.eq_bot_or_eq_discreteSeries`: for `k ≥ 1`, a reflection-stable Lie submodule of
-  `D_k(μ)` is `⊥` or `D_k(μ)`.
+* {forward}`TauCeti.eq_bot_or_eq_discreteSeries`: for $`k \ge 1`, a reflection-stable Lie submodule
+  of $`D_k(\mu)` is $`\bot` or $`D_k(\mu)`.
 
 ## References
 
-* A. W. Knapp, *Local Langlands correspondence: the Archimedean case*, in *Motives*, Proc. Sympos.
+* A. W. Knapp, _Local Langlands correspondence: the Archimedean case_, in _Motives_, Proc. Sympos.
   Pure Math. 55, part 2, Amer. Math. Soc., 1994, pp. 393–410, §2, pp. 398–400.
 -/
 
@@ -43,7 +48,7 @@ open CompactWeightModule
 variable {μ : ℂ}
 
 /-- One weight vector of the positive ray generates every weight vector of the positive ray, for
-`k ≥ 1`: lowering reaches `v_k` and raising then reaches every `v_{k + 2t}`. -/
+$`k \ge 1`: lowering reaches $`v_k` and raising then reaches every $`v_{k + 2t}`. -/
 private theorem weightVector_mem_of_positive {k : ℕ} (hk : 1 ≤ k)
     {N : LieSubmodule ℂ (Matrix (Fin 2) (Fin 2) ℂ) (CompactWeightModule (k : ℂ) μ)} {ℓ : ℤ}
     (hℓ : ℓ ∈ positiveDiscreteSeriesWeights k) (hN : weightVector (k : ℂ) μ ℓ ∈ N)
@@ -61,8 +66,9 @@ private theorem weightVector_mem_of_positive {k : ℕ} (hk : 1 ≤ k)
     omega) hk'
   rwa [show (k : ℤ) + 2 * (((j - k) / 2).toNat : ℤ) = j by omega] at this
 
-/-- **Irreducibility of `D_k(μ)` for the full group.** For `k ≥ 1`, a Lie submodule of `D_k(μ)`
-stable under the reflection `A = diag(1, -1)` is `⊥` or `D_k(μ)`. -/
+/-- *Irreducibility of $`D_k(\mu)` for the full group.* For $`k \ge 1`, a Lie submodule of
+$`D_k(\mu)` stable under the reflection $`A = \operatorname{diag}(1, -1)` is $`\bot` or $`D_k(\mu)`.
+-/
 theorem eq_bot_or_eq_discreteSeries {k : ℕ} (hk : 1 ≤ k)
     {N : LieSubmodule ℂ (Matrix (Fin 2) (Fin 2) ℂ) (CompactWeightModule (k : ℂ) μ)}
     (hN : N ≤ discreteSeries k μ) (hrefl : ∀ v ∈ N, reflection (k : ℂ) μ v ∈ N) :

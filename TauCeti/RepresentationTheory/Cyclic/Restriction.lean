@@ -7,23 +7,26 @@ module
 
 public import Mathlib.RepresentationTheory.Rep.Res
 public import TauCeti.RepresentationTheory.Cyclic.Automorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting cyclic representations of additive automorphisms
 
-A homomorphism `χ : C_n → C_m` sending the selected generator to its `d`-th power
-restricts the cyclic representation of `A` to one whose generator acts by `A^d`.
-An additive map intertwining `A^d` with `B` therefore gives a morphism from the
-restricted representation of `A` to the cyclic representation of `B`.
+A homomorphism $`\chi : C_n \to C_m` sending the selected generator to its $`d`-th power
+restricts the cyclic representation of $`A` to one whose generator acts by $`A^d`.
+An additive map intertwining $`A^d` with $`B` therefore gives a morphism from the
+restricted representation of $`A` to the cyclic representation of $`B`.
 
-`AddMonoidHom.cyclicRepResHom` constructs this morphism from the generator equation,
+{forward}`AddMonoidHom.cyclicRepResHom` constructs this morphism from the generator equation,
 without requiring equivariance to be supplied separately for every group element.
 It permits the degree-one partial norms, degree-two classes, and connecting classes
 of cyclic representations to be compared under arbitrary homomorphisms of cyclic groups.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Chapter I, §§6–7.
+* K. S. Brown, _Cohomology of Groups_, Chapter I, §§6–7.
 -/
 
 public section
@@ -40,9 +43,10 @@ variable {T M : Type u} [AddCommGroup T] [AddCommGroup M] {m n : ℕ} [NeZero m]
   (χ : Multiplicative (ZMod n) →* Multiplicative (ZMod m)) (d : ℕ)
   (hχ : χ (.ofAdd 1) = (.ofAdd 1) ^ d) (hf : ∀ x, f ((⇑A)^[d] x) = B (f x))
 
-/-- An additive map intertwining `A^d` with `B` is equivariant from the restriction of the
-cyclic representation of `A` along `χ` to that of `B`, when `χ` sends the generator to
-its `d`-th power. Neither injectivity nor surjectivity of `χ` is required. -/
+/-- An additive map intertwining $`A^d` with {lean}`B` is equivariant from the restriction of the
+cyclic representation of {lean}`A` along {lean}`χ` to that of {lean}`B`, when {lean}`χ` sends the
+generator to its {lean}`d`-th power. Neither injectivity nor surjectivity of {lean}`χ` is required.
+-/
 noncomputable def cyclicRepResHom : res χ (A.cyclicRep hA) ⟶ B.cyclicRep hB :=
   Rep.ofHom <| f.toIntLinearMap.intertwiningMap_of_isIntertwiningMap _ _ fun g x ↦ by
     have hg : (Multiplicative.ofAdd (1 : ZMod n)) ^ g.toAdd.val = g := by
@@ -52,7 +56,7 @@ noncomputable def cyclicRepResHom : res χ (A.cyclicRep hA) ⟶ B.cyclicRep hB :
       AddEquiv.cyclicRepresentation_ofAdd_one_pow_apply, Function.iterate_mul]
     exact Function.Semiconj.iterate_right hf g.toAdd.val x
 
-/-- On underlying groups the morphism induced by `f` is `f`. The coercion is stated on
+/-- On underlying groups the morphism induced by {lean}`f` is {lean}`f`. The coercion is stated on
 intertwining maps, so simplification also recognizes evaluations with restricted instances. -/
 @[simp]
 theorem coe_cyclicRepResHom_hom :

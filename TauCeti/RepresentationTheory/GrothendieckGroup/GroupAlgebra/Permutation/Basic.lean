@@ -11,52 +11,56 @@ public import TauCeti.Algebra.Category.FGModuleCat.Zero
 public import TauCeti.Algebra.Category.ModuleCat.CartanMap.Basic
 public import TauCeti.RepresentationTheory.AsModule
 public import TauCeti.RepresentationTheory.Rep.OfMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Permutation classes in the Grothendieck group of a group algebra
 
-Let `G` be a monoid and `k` a commutative ring. A finite `G`-set `X` gives the permutation
-representation `k[X]`, and its `k[G]`-module is finitely generated, so it has a class
+Let $`G` be a monoid and $`k` a commutative ring. A finite $`G`-set $`X` gives the permutation
+representation $`k[X]`, and its $`k[G]`-module is finitely generated, so it has a class
 
-```text
+```
 permK0 k G X = [k[X]] ∈ G₀(k[G])
 ```
 
-in the exact Grothendieck group of finitely generated `k[G]`-modules. This file records how that
-class depends on `X`: only through the isomorphism class of the `G`-set
-(`TauCeti.permK0_congr`), additively in disjoint unions (`TauCeti.permK0_sum`,
-`TauCeti.permK0_sigma`, `TauCeti.permK0_sigma_fin`), with the empty set giving `0` and a point
-giving the class of the trivial line (`TauCeti.permK0_of_subsingleton`). So an equivariant
-bijection between two finite `G`-sets assembled as disjoint unions of coset spaces `G ⧸ S` becomes
-a linear relation between the classes `[k[G ⧸ S]]`. For a finite group these are the classes
-induced from the trivial lines of the subgroups (`TauCeti.indK0_of_trivial`).
+in the exact Grothendieck group of finitely generated $`k[G]`-modules. This file records how that
+class depends on $`X`: only through the isomorphism class of the $`G`-set
+({forward}`TauCeti.permK0_congr`), additively in disjoint unions ({forward}`TauCeti.permK0_sum`,
+{forward}`TauCeti.permK0_sigma`, {forward}`TauCeti.permK0_sigma_fin`), with the empty set giving
+$`0` and a point giving the class of the trivial line ({forward}`TauCeti.permK0_of_subsingleton`).
+So an equivariant bijection between two finite $`G`-sets assembled as disjoint unions of coset
+spaces $`G / S` becomes a linear relation between the classes $`[k[G / S]]`. For a finite group
+these are the classes induced from the trivial lines of the subgroups
+({name (scope := "TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Induction")}`TauCeti.indK0_of_trivial`).
 
 Additivity in disjoint unions comes from the additivity of classes on products of modules
-(`TauCeti.exactK0_fgModuleCat_prod`), since the permutation representation on `X ⊕ Y` is the
-product of those on `X` and `Y` (`TauCeti.ofMulActionSumEquiv`), and the module of a product
-representation is the product of the modules (`Representation.prodAsModuleEquiv`). No
-hypothesis on the characteristic of `k` is needed: the relations of `G₀(k[G])` come from all short
-exact sequences, including non-split ones, but the relations used here come from split
+({name}`TauCeti.exactK0_fgModuleCat_prod`), since the permutation representation on $`X \oplus Y` is
+the product of those on $`X` and $`Y` ({name}`TauCeti.ofMulActionSumEquiv`), and the module of a
+product representation is the product of the modules ({name}`Representation.prodAsModuleEquiv`). No
+hypothesis on the characteristic of $`k` is needed: the relations of $`G_0(k[G])` come from all
+short exact sequences, including non-split ones, but the relations used here come from split
 sequences.
 
 ## Main definitions
 
-* `TauCeti.permK0`: the class of the permutation module of a finite `G`-set.
+* {forward}`TauCeti.permK0`: the class of the permutation module of a finite $`G`-set.
 
 ## Main results
 
-* `TauCeti.permK0_eq_of_equiv`: the permutation class is the class of any equivalent
+* {forward}`TauCeti.permK0_eq_of_equiv`: the permutation class is the class of any equivalent
   representation.
-* `TauCeti.permK0_congr`: equivariantly equivalent `G`-sets have the same class.
-* `TauCeti.permK0_sum`, `TauCeti.permK0_sigma`, `TauCeti.permK0_sigma_fin`: the class is additive
-  in disjoint unions.
-* `TauCeti.permK0_of_isEmpty`, `TauCeti.permK0_of_subsingleton`: the empty set has class `0`, and a
-  point has the class of the trivial line.
+* {forward}`TauCeti.permK0_congr`: equivariantly equivalent $`G`-sets have the same class.
+* {forward}`TauCeti.permK0_sum`, {forward}`TauCeti.permK0_sigma`,
+  {forward}`TauCeti.permK0_sigma_fin`: the class is additive in disjoint unions.
+* {forward}`TauCeti.permK0_of_isEmpty`, {forward}`TauCeti.permK0_of_subsingleton`: the empty set has
+  class $`0`, and a point has the class of the trivial line.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Springer GTM 42 (1977), §14.1 and
-  §16.1, for the Grothendieck group `R_k(G)` and its permutation classes.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Springer GTM 42 (1977), §14.1 and
+  §16.1, for the Grothendieck group $`R_k(G)` and its permutation classes.
 -/
 
 public section
@@ -73,8 +77,9 @@ section Monoid
 variable (k : Type u) [CommRing k] {G : Type u} [Monoid G]
 
 variable (G) in
-/-- **The permutation class of a finite `G`-set.** The class in `G₀(k[G])` of the `k[G]`-module
-of the permutation representation `k[X]`. It is characterized by `TauCeti.permK0_def`. -/
+/-- *The permutation class of a finite {lean}`G`-set.* The class in $`G_0(k[G])` of the
+$`k[G]`-module of the permutation representation $`k[X]`. It is characterized by
+{forward}`TauCeti.permK0_def`. -/
 noncomputable def permK0 (X : Type u) [MulAction G X] [Finite X] :
     ExactK0 (finiteModulesExactStructure k[G]) :=
   letI : Module.Finite k[G] (Representation.ofMulAction k G X).asModule :=
@@ -83,16 +88,17 @@ noncomputable def permK0 (X : Type u) [MulAction G X] [Finite X] :
 
 variable (X Y : Type u) [MulAction G X] [MulAction G Y] [Finite X] [Finite Y]
 
-/-- The permutation class is the class of the `k[G]`-module of `Representation.ofMulAction`. -/
+/-- The permutation class is the class of the $`k[G]`-module of {name}`Representation.ofMulAction`.
+-/
 theorem permK0_def :
     letI : Module.Finite k[G] (Representation.ofMulAction k G X).asModule :=
       Module.Finite.of_restrictScalars_finite k k[G] _
     permK0 k G X = ExactK0.of (FGModuleCat.of k[G] (Representation.ofMulAction k G X).asModule) :=
   (rfl)
 
-/-- **The permutation class of an equivalent representation.** If `σ` is a representation
-equivalent to the permutation representation on `X`, the permutation class of `X` is the class
-of the `k[G]`-module of `σ`. -/
+/-- *The permutation class of an equivalent representation.* If {lean}`σ` is a representation
+equivalent to the permutation representation on {lean}`X`, the permutation class of {lean}`X` is the
+class of the $`k[G]`-module of {lean}`σ`. -/
 theorem permK0_eq_of_equiv {W : Type u} [AddCommGroup W] [Module k W]
     (σ : Representation k G W) (e : (Representation.ofMulAction k G X).Equiv σ) :
     letI : Module.Finite k W := Module.Finite.equiv e.toLinearEquiv
@@ -105,12 +111,12 @@ theorem permK0_eq_of_equiv {W : Type u} [AddCommGroup W] [Module k W]
   exact ExactK0.of_congr (Representation.asModuleLinearEquivOfEquiv e).toFGModuleCatIso
 
 variable {X Y} in
-/-- **Isomorphic `G`-sets have the same permutation class.** -/
+/-- *Isomorphic {lean}`G`-sets have the same permutation class.* -/
 theorem permK0_congr (e : X ≃ Y) (he : ∀ (g : G) (x : X), e (g • x) = g • e x) :
     permK0 k G X = permK0 k G Y :=
   permK0_eq_of_equiv k X _ (ofMulActionEquivCongr k e he)
 
-/-- **The permutation class is additive in disjoint unions.** -/
+/-- *The permutation class is additive in disjoint unions.* -/
 @[simp]
 theorem permK0_sum : permK0 k G (X ⊕ Y) = permK0 k G X + permK0 k G Y := by
   let : Module.Finite k[G]
@@ -124,14 +130,15 @@ theorem permK0_sum : permK0 k G (X ⊕ Y) = permK0 k G X + permK0 k G Y := by
     ← exactK0_fgModuleCat_prod]
   exact ExactK0.of_congr (Representation.prodAsModuleEquiv _ _).toFGModuleCatIso
 
-/-- The permutation class of the empty `G`-set is `0`. -/
+/-- The permutation class of the empty {lean}`G`-set is $`0`. -/
 @[simp]
 theorem permK0_of_isEmpty (X : Type u) [MulAction G X] [IsEmpty X] : permK0 k G X = 0 :=
   ExactK0.of_eq_zero_of_isZero <| FGModuleCat.isZero_iff_subsingleton.mpr <|
     ((Representation.ofMulAction k G X).asModuleEquiv.trans
       (MonoidAlgebra.coeffLinearEquiv k)).toEquiv.subsingleton
 
-/-- **The permutation class of a point.** A one-point `G`-set has the class of the trivial line. -/
+/-- *The permutation class of a point.* A one-point {lean}`G`-set has the class of the trivial line.
+-/
 @[simp]
 theorem permK0_of_subsingleton (X : Type u) [MulAction G X] [Subsingleton X] [Nonempty X] :
     letI : Module.Finite k[G] (Representation.trivial k G k).asModule :=
@@ -142,7 +149,7 @@ theorem permK0_of_subsingleton (X : Type u) [MulAction G X] [Subsingleton X] [No
       (Finsupp.uniqueLinearEquiv k k (Classical.arbitrary X)))
     fun g ↦ by ext x; simp [Representation.ofMulAction_single, Subsingleton.elim (g • x) x]
 
-/-- **The permutation class of a finite disjoint union** is the sum of the classes of the pieces. -/
+/-- *The permutation class of a finite disjoint union* is the sum of the classes of the pieces. -/
 @[simp]
 theorem permK0_sigma {ι : Type u} [Fintype ι] (X : ι → Type u) [∀ i, MulAction G (X i)]
     [∀ i, Finite (X i)] : permK0 k G (Σ i, X i) = ∑ i, permK0 k G (X i) := by
@@ -165,7 +172,8 @@ theorem permK0_sigma {ι : Type u} [Fintype ι] (X : ι → Type u) [∀ i, MulA
     rw [Fintype.sum_option, ← ih, ← permK0_sum, permK0_congr k e ?_]
     rintro g ⟨_ | i, x⟩ <;> rfl
 
-/-- The permutation class of `n` disjoint copies of a `G`-set is `n` times its class. -/
+/-- The permutation class of {lean}`n` disjoint copies of a {lean}`G`-set is {lean}`n` times its
+class. -/
 @[simp]
 theorem permK0_sigma_fin (n : ℕ) : permK0 k G (Σ _ : Fin n, X) = n • permK0 k G X := by
   rw [permK0_congr k (Equiv.sigmaCongrLeft (Equiv.ulift.{u} (α := Fin n))).symm fun _ _ ↦ rfl,

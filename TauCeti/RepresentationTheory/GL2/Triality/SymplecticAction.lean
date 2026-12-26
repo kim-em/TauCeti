@@ -9,42 +9,48 @@ public import TauCeti.RepresentationTheory.GL2.Triality.Action
 public import TauCeti.RepresentationTheory.GL2.Triality.SymplecticForm
 import Mathlib.Tactic.Ring
 import TauCeti.LinearAlgebra.Matrix.Determinant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The triality action is symplectic on the determinant-one locus
 
-The triality representation of `GL₂(R) ≀ S₃` on `M₂(R) ⊗[R] R²` scales the triality symplectic
-form `B ⊗ ∧` by a character: a triple `(g₀, g₁, g₂)` scales the determinant pairing by
-`det g₀ * det g₂` and the area form by `det g₁`, while permutations of the three tensor factors
-preserve the form. On the rank-one tensors `x₀ x₂ᵀ ⊗ x₁` the form is the product of the area forms
-of the three factors (`TauCeti.GL2Triality.symplecticForm_vecMulVec_tmul`), and a matrix scales
-the area form by its determinant (`Matrix.mulVec_area_fin_two`), so this is visible factor by
-factor.
+The triality representation of $`\operatorname{GL}_2(R) \wr S_3` on $`M_2(R) \otimes_{R} R^2` scales
+the triality symplectic form $`B \otimes \land` by a character: a triple $`(g_0, g_1, g_2)` scales
+the determinant pairing by $`\det g_0 \cdot \det g_2` and the area form by $`\det g_1`, while
+permutations of the three tensor factors preserve the form. On the rank-one tensors
+$`x_0 x_2^T \otimes x_1` the form is the product of the area forms of the three factors
+({name}`TauCeti.GL2Triality.symplecticForm_vecMulVec_tmul`), and a matrix scales the area form by
+its determinant ({name}`Matrix.mulVec_area_fin_two`), so this is visible factor by factor.
 
-The character is the product of the determinants of the three matrices. Its kernel is the
-semidirect product `S₃ ⋉ H`, where `H` is the group of triples whose determinants multiply to one,
-and it is exactly the set of elements of the wreath product preserving the form. For scalar
-triples `(a, b, c)` this kernel condition reads `(a * b * c) ^ 2 = 1`, not `a * b * c = 1`.
+The character is the product of the determinants of the three matrices. Its kernel is the semidirect
+product $`S_3 \ltimes H`, where $`H` is the group of triples whose determinants multiply to one, and
+it is exactly the set of elements of the wreath product preserving the form. For scalar triples
+$`(a, b, c)` this kernel condition reads $`(a \cdot b \cdot c)^2 = 1`, not $`a \cdot b \cdot c = 1`.
 
 ## Main definitions
 
-* `TauCeti.GL2Triality.multiplier`: the character `GL₂(R) ≀ S₃ →* Rˣ` sending an element to the
-  product of the determinants of its three matrices.
-* `TauCeti.GL2Triality.prodDet`: the product-determinant homomorphism `GL₂(R)³ →* Rˣ`.
-* `TauCeti.GL2Triality.prodDetOneSubgroup`: its kernel `H`, the triples whose determinants
+* {forward}`TauCeti.GL2Triality.multiplier`: the character from $`\operatorname{GL}_2(R) \wr S_3` to
+  $`R^\times`, a monoid homomorphism sending an element to the product of the determinants of its
+  three matrices.
+* {forward}`TauCeti.GL2Triality.prodDet`: the product-determinant homomorphism
+  $`\operatorname{GL}_2(R)^3 \to_{*} R^\times`.
+* {forward}`TauCeti.GL2Triality.prodDetOneSubgroup`: its kernel $`H`, the triples whose determinants
   multiply to one.
 
 ## Main results
 
-* `TauCeti.GL2Triality.mem_ker_multiplier_iff`: the kernel of the multiplier is `S₃ ⋉ H`.
-* `TauCeti.GL2Triality.compl₁₂_symplecticForm_representation`: the triality representation scales
-  the triality form by the multiplier.
-* `TauCeti.GL2Triality.compl₁₂_symplecticForm_representation_eq_iff`: an element preserves the
-  triality form exactly when it lies in the kernel of the multiplier.
+* {forward}`TauCeti.GL2Triality.mem_ker_multiplier_iff`: the kernel of the multiplier is
+  $`S_3 \ltimes H`.
+* {forward}`TauCeti.GL2Triality.compl₁₂_symplecticForm_representation`: the triality representation
+  scales the triality form by the multiplier.
+* {forward}`TauCeti.GL2Triality.compl₁₂_symplecticForm_representation_eq_iff`: an element preserves
+  the triality form exactly when it lies in the kernel of the multiplier.
 
 ## References
 
-* Gal Dor, *Exotic Monoidal Structures and Abstractly Automorphic Representations for GL(2)*,
+* Gal Dor, _Exotic Monoidal Structures and Abstractly Automorphic Representations for GL(2)_,
   Forum of Mathematics, Pi 11 (2023), e20, Constructions 2.7 and 2.9.
 -/
 
@@ -60,9 +66,9 @@ section Multiplier
 
 variable (R)
 
-/-- The similitude character of the triality action: an element of `GL₂(R) ≀ S₃` is sent to the
-product of the determinants of its three matrices. Its kernel is `S₃ ⋉ H`, where `H` is the group
-of triples of invertible matrices whose determinants multiply to one. -/
+/-- The similitude character of the triality action: an element of $`\operatorname{GL}_2(R) \wr S_3`
+is sent to the product of the determinants of its three matrices. Its kernel is $`S_3 \ltimes H`,
+where $`H` is the group of triples of invertible matrices whose determinants multiply to one. -/
 noncomputable def multiplier : WreathProduct (GL (Fin 2) R) (Fin 3) →* Rˣ :=
   (WreathProduct.baseProd Rˣ (Fin 3)).comp (WreathProduct.map Matrix.GeneralLinearGroup.det)
 
@@ -85,8 +91,8 @@ theorem multiplier_inr (σ : Equiv.Perm (Fin 3)) :
   simp
 
 variable (R) in
-/-- The product-determinant homomorphism `GL₂(R)³ →* Rˣ`: the restriction of the multiplier to the
-triples of invertible matrices. -/
+/-- The product-determinant homomorphism $`\operatorname{GL}_2(R)^3 \to_{*} R^\times`: the
+restriction of the multiplier to the triples of invertible matrices. -/
 noncomputable def prodDet : (Fin 3 → GL (Fin 2) R) →* Rˣ :=
   (multiplier R).comp SemidirectProduct.inl
 
@@ -98,25 +104,26 @@ theorem prodDet_apply (g : Fin 3 → GL (Fin 2) R) :
   multiplier_inl g
 
 variable (R) in
-/-- The group `H` of triples of invertible matrices whose determinants multiply to one: the kernel
+/-- The group $`H` of triples of invertible matrices whose determinants multiply to one: the kernel
 of the product-determinant homomorphism. -/
 noncomputable def prodDetOneSubgroup : Subgroup (Fin 3 → GL (Fin 2) R) :=
   (prodDet R).ker
 
-/-- A triple lies in `H` exactly when the determinants of its three matrices multiply to one. -/
+/-- A triple lies in $`H` exactly when the determinants of its three matrices multiply to one. -/
 @[simp]
 theorem mem_prodDetOneSubgroup_iff {g : Fin 3 → GL (Fin 2) R} :
     g ∈ prodDetOneSubgroup R ↔ ∏ k, Matrix.GeneralLinearGroup.det (g k) = 1 := by
   rw [prodDetOneSubgroup, MonoidHom.mem_ker, prodDet_apply]
 
-/-- An element of `GL₂(R) ≀ S₃` lies in the kernel of the multiplier exactly when its triple of
-matrices lies in `H`, whatever its permutation: the kernel is `S₃ ⋉ H`. -/
+/-- An element of $`\operatorname{GL}_2(R) \wr S_3` lies in the kernel of the multiplier exactly
+when its triple of matrices lies in $`H`, whatever its permutation: the kernel is $`S_3 \ltimes H`.
+-/
 theorem mem_ker_multiplier_iff {w : WreathProduct (GL (Fin 2) R) (Fin 3)} :
     w ∈ (multiplier R).ker ↔ w.left ∈ prodDetOneSubgroup R := by
   rw [MonoidHom.mem_ker, multiplier_apply, mem_prodDetOneSubgroup_iff]
 
 /-- A triple of invertible matrices lies in the kernel of the multiplier exactly when it lies
-in `H`. -/
+in $`H`. -/
 theorem inl_mem_ker_multiplier_iff {g : Fin 3 → GL (Fin 2) R} :
     SemidirectProduct.inl g ∈ (multiplier R).ker ↔ g ∈ prodDetOneSubgroup R := by
   rw [mem_ker_multiplier_iff, SemidirectProduct.left_inl]
@@ -124,8 +131,8 @@ theorem inl_mem_ker_multiplier_iff {g : Fin 3 → GL (Fin 2) R} :
 end Multiplier
 
 /-- The triality representation scales the triality form by the multiplier: a triple
-`(g₀, g₁, g₂)` scales it by `det g₀ * det g₁ * det g₂`, and permutations of the tensor factors
-preserve it. -/
+$`(g_0, g_1, g_2)` scales it by $`\det g_0 \cdot \det g_1 \cdot \det g_2`, and permutations of the
+tensor factors preserve it. -/
 theorem compl₁₂_symplecticForm_representation (w : WreathProduct (GL (Fin 2) R) (Fin 3)) :
     (symplecticForm R).compl₁₂ (representation R w) (representation R w) =
       (multiplier R w : R) • symplecticForm R := by
@@ -154,8 +161,8 @@ theorem symplecticForm_representation_apply (w : WreathProduct (GL (Fin 2) R) (F
       multiplier R w * symplecticForm R x y := by
   simpa using LinearMap.congr_fun₂ (compl₁₂_symplecticForm_representation w) x y
 
-/-- An element of `GL₂(R) ≀ S₃` preserves the triality form exactly when it lies in the kernel
-of the multiplier, that is, in `S₃ ⋉ H`. -/
+/-- An element of $`\operatorname{GL}_2(R) \wr S_3` preserves the triality form exactly when it lies
+in the kernel of the multiplier, that is, in $`S_3 \ltimes H`. -/
 theorem compl₁₂_symplecticForm_representation_eq_iff
     (w : WreathProduct (GL (Fin 2) R) (Fin 3)) :
     (symplecticForm R).compl₁₂ (representation R w) (representation R w) = symplecticForm R ↔

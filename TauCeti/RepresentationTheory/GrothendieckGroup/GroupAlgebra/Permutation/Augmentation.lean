@@ -9,17 +9,19 @@ public import TauCeti.RepresentationTheory.Augmentation.Basic
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Permutation.Basic
 import Mathlib.RepresentationTheory.Rep.Iso
 
+set_option doc.verso true
+
 /-!
 # The augmentation relation for permutation classes
 
-For a nonempty finite `G`-set `X`, the permutation class is the sum of the augmentation
+For a nonempty finite $`G`-set $`X`, the permutation class is the sum of the augmentation
 subrepresentation's class and the trivial line's class. This holds over any commutative ring,
 including when the augmentation sequence does not split. It allows composition-factor
 calculations for permutation representations without using characters in positive characteristic.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Part III, §14.1.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Part III, §14.1.
 -/
 
 public section

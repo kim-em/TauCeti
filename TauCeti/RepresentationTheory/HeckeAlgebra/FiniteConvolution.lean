@@ -10,13 +10,15 @@ public import TauCeti.RepresentationTheory.HeckeAlgebra.FunctionAlgebra
 import TauCeti.GroupTheory.Coset.Basic
 import TauCeti.GroupTheory.QuotientGroup.Basic
 
+set_option doc.verso true
+
 /-!
 # Counting and normalized convolution at a finite level
 
-For a finite group `G` and subgroup `K`, counting convolution of bi-invariant functions
-is `|K|` times the product in `Subgroup.HeckeFunctionAlgebra`. In particular it closes on
-the same space of functions in every characteristic. If the order of `G` is nonzero
-in the coefficient semifield, scaling the coset-sum coordinates by `|G| / |K|` gives
+For a finite group $`G` and subgroup $`K`, counting convolution of bi-invariant functions
+is $`|K|` times the product in {name}`Subgroup.HeckeFunctionAlgebra`. In particular it closes on
+the same space of functions in every characteristic. If the order of $`G` is nonzero
+in the coefficient semifield, scaling the coset-sum coordinates by $`|G| / |K|` gives
 coordinates for normalized convolution, in which the subgroup indicator scaled by that
 ratio is the identity. If the cast group order vanishes, the normalized functions and
 the normalized convolution are zero.
@@ -31,7 +33,7 @@ namespace Subgroup
 
 variable {A G : Type*} [Group G] {K : Subgroup G} [Fintype G]
 
-/-- Summing over the group counts each left coset `|K|` times in Hecke convolution. The
+/-- Summing over the group counts each left coset $`|K|` times in Hecke convolution. The
 first function needs right invariance and the second needs left invariance. -/
 theorem countingConvolution_apply_eq_natCast_card_mul_heckeConv [CommSemiring A] (K : Subgroup G)
     {f g : G → A}
@@ -116,7 +118,7 @@ end Subgroup
 namespace Subgroup.HeckeFunctionAlgebra
 
 /-- Hecke convolution with a function lifted from the left coset space equals counting
-convolution scaled by `Ring.inverse` of the subgroup order when that order is a unit. -/
+convolution scaled by {name}`Ring.inverse` of the subgroup order when that order is a unit. -/
 theorem heckeConv_cosetCoeff_eq_ringInverse_card_mul_countingConvolution {A G : Type*} [Group G]
     {K : Subgroup G} [Fintype G] [CommSemiring A] (hK : IsUnit (Nat.card K : A))
     (f : K.HeckeFunctionAlgebra A) (v : MonoidAlgebra A (G ⧸ K)) (x : G) :
@@ -129,7 +131,7 @@ theorem heckeConv_cosetCoeff_eq_ringInverse_card_mul_countingConvolution {A G : 
 
 variable {A G : Type*} [Group G] {K : Subgroup G} [Fintype G] [Semifield A]
 
-/-- Scale a Hecke function by `|G| / |K|`. This gives its coordinates for normalized
+/-- Scale a Hecke function by $`|G| / |K|`. This gives its coordinates for normalized
 convolution when the group order is nonzero in the coefficient semifield. -/
 noncomputable def toNormalizedFunction (f : K.HeckeFunctionAlgebra A) : G → A :=
   ((Fintype.card G : A) / (Nat.card K : A)) • ⇑f
@@ -176,12 +178,12 @@ theorem isHeckeFunction_toNormalizedFunction (f : K.HeckeFunctionAlgebra A) :
   exact f.isHeckeFunction.smul _
 
 /-- Recover coset-sum coordinates from a normalized bi-invariant function by scaling
-by `|K| / |G|`. The inverse laws require the group order to be nonzero in `A`. -/
+by $`|K| / |G|`. The inverse laws require the group order to be nonzero in {lean}`A`. -/
 noncomputable def ofNormalizedFunction {f : G → A} (hf : K.IsHeckeFunction f) :
     K.HeckeFunctionAlgebra A :=
   ⟨((Nat.card K : A) / (Fintype.card G : A)) • f, hf.smul _⟩
 
-/-- In coset-sum coordinates each normalized value is scaled by `|K| / |G|`. -/
+/-- In coset-sum coordinates each normalized value is scaled by $`|K| / |G|`. -/
 @[simp] theorem ofNormalizedFunction_apply {f : G → A} (hf : K.IsHeckeFunction f) (x : G) :
     ofNormalizedFunction hf x = ((Nat.card K : A) / (Fintype.card G : A)) * f x :=
   (rfl)
@@ -248,13 +250,13 @@ theorem toNormalizedFunction_injective (hG : (Fintype.card G : A) ≠ 0) :
         p.isHeckeFunction_toNormalizedFunction⟩) := ofNormalizedFunction_toNormalizedFunction hG
   exact hl.injective (Subtype.ext h)
 
-/-- The Hecke algebra unit maps to the subgroup indicator scaled by `|G| / |K|`. -/
+/-- The Hecke algebra unit maps to the subgroup indicator scaled by $`|G| / |K|`. -/
 @[simp] theorem toNormalizedFunction_one :
     (1 : K.HeckeFunctionAlgebra A).toNormalizedFunction =
       ((Fintype.card G : A) / (Nat.card K : A)) • Set.indicator (K : Set G) 1 := by
   rw [toNormalizedFunction_eq_card_div_smul, coe_one]
 
-/-- Scaling by `|G| / |K|` carries the Hecke algebra product to normalized convolution.
+/-- Scaling by $`|G| / |K|` carries the Hecke algebra product to normalized convolution.
 When the group order vanishes in the coefficient semifield, both sides are zero. -/
 @[simp] theorem toNormalizedFunction_mul (f g : K.HeckeFunctionAlgebra A) :
     (f * g).toNormalizedFunction =
@@ -302,7 +304,7 @@ open HeckeFunctionAlgebra
 variable {A G : Type*} [Semifield A] [Group G] [Fintype G] {K : Subgroup G}
 
 -- Match the scaled indicator whether simp keeps Nat.card or rewrites it to Fintype.card.
-/-- The subgroup indicator scaled by `|G| / |K|` is a left normalized convolution
+/-- The subgroup indicator scaled by $`|G| / |K|` is a left normalized convolution
 identity on bi-invariant functions when the group order is nonzero in the coefficient semifield. -/
 @[simp] theorem normalizedConvolution_smul_indicator_one_left
     {f : G → A} (hf : K.IsHeckeFunction f) (hG : (Fintype.card G : A) ≠ 0)
@@ -313,7 +315,7 @@ identity on bi-invariant functions when the group order is nonzero in the coeffi
     rwa [range_toNormalizedFunction hG]
   rw [hc, ← toNormalizedFunction_one, ← toNormalizedFunction_mul, one_mul]
 
-/-- The subgroup indicator scaled by `|G| / |K|` is a right normalized convolution
+/-- The subgroup indicator scaled by $`|G| / |K|` is a right normalized convolution
 identity on bi-invariant functions when the group order is nonzero in the coefficient semifield. -/
 @[simp] theorem normalizedConvolution_smul_indicator_one_right
     {f : G → A} (hf : K.IsHeckeFunction f) (hG : (Fintype.card G : A) ≠ 0)

@@ -10,25 +10,29 @@ public import Mathlib.Algebra.Ring.Action.Basic
 
 import TauCeti.LinearAlgebra.Basis.FixedBySemilinear
 import TauCeti.RepresentationTheory.GaloisDescent.Span
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A semilinear representation has a basis of invariant vectors
 
-Let a finite group `G` act faithfully on a field `L`, and semilinearly on an `L`-vector space `V`.
-The invariant vectors span `V` by Galois descent, so they contain a basis of `V`. In the coordinates
-of such a basis, `G` acts on the coefficients only. So every semilinear representation of `G` is
-isomorphic to a direct sum of copies of `L` with the given action of `G`. This is the form of
-Hilbert's Theorem 90 for general linear groups. The space `V` can have infinite dimension.
+Let a finite group $`G` act faithfully on a field $`L`, and semilinearly on an $`L`-vector space
+$`V`. The invariant vectors span $`V` by Galois descent, so they contain a basis of $`V`. In the
+coordinates of such a basis, $`G` acts on the coefficients only. So every semilinear representation
+of $`G` is isomorphic to a direct sum of copies of $`L` with the given action of $`G`. This is the
+form of Hilbert's Theorem 90 for general linear groups. The space $`V` can have infinite dimension.
 
 ## Main results
 
-* `TauCeti.GaloisDescent.exists_basis_forall_smul_eq`: there is a basis of invariant vectors.
-* `TauCeti.GaloisDescent.exists_linearEquiv_finsupp_forall_smul`: every semilinear representation is
-  a direct sum of copies of `L`.
+* {forward}`TauCeti.GaloisDescent.exists_basis_forall_smul_eq`: there is a basis of invariant
+  vectors.
+* {forward}`TauCeti.GaloisDescent.exists_linearEquiv_finsupp_forall_smul`: every semilinear
+  representation is a direct sum of copies of $`L`.
 
 ## References
 
-* K. S. Kedlaya, *Local monodromy of p-adic differential equations: an overview* (2005),
+* K. S. Kedlaya, _Local monodromy of p-adic differential equations: an overview_ (2005),
   Remark 4.2.5.
 -/
 
@@ -39,8 +43,8 @@ namespace TauCeti.GaloisDescent
 variable (G L V : Type*) [Group G] [Finite G] [Field L] [MulSemiringAction G L] [FaithfulSMul G L]
   [AddCommGroup V] [Module L V] [DistribMulAction G V] [SMulDistribClass G L V]
 
-/-- A semilinear representation of a finite group that acts faithfully on the field `L` has an
-`L`-basis of invariant vectors. The index set is a set of vectors. -/
+/-- A semilinear representation of a finite group that acts faithfully on the field {lean}`L` has an
+{lean}`L`-basis of invariant vectors. The index set is a set of vectors. -/
 theorem exists_basis_forall_smul_eq :
     ∃ (s : Set V) (b : Module.Basis s L V), ∀ (g : G) (i : s), g • b i = b i := by
   let ρ := Representation.ofDistribMulAction ℤ G V
@@ -50,8 +54,8 @@ theorem exists_basis_forall_smul_eq :
   refine ⟨_, .ofSpan hspan, fun g i ↦ ?_⟩
   simpa [ρ] using (ρ.mem_invariants _).1 (Module.Basis.ofSpan_subset hspan ⟨i, rfl⟩) g
 
-/-- A semilinear representation of a finite group that acts faithfully on the field `L` is
-isomorphic to a direct sum of copies of `L`, on which the group acts by its action on the
+/-- A semilinear representation of a finite group that acts faithfully on the field {lean}`L` is
+isomorphic to a direct sum of copies of {lean}`L`, on which the group acts by its action on the
 coefficients. -/
 theorem exists_linearEquiv_finsupp_forall_smul :
     ∃ (s : Set V) (e : V ≃ₗ[L] s →₀ L), ∀ (g : G) (v : V) (i : s), e (g • v) i = g • e v i := by

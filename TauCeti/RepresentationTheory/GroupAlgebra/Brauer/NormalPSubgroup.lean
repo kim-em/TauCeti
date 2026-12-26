@@ -12,35 +12,39 @@ import TauCeti.RepresentationTheory.AsAlgebraHom
 import TauCeti.RepresentationTheory.OfModule
 import TauCeti.RepresentationTheory.PGroupInvariants
 import TauCeti.RingTheory.Idempotents.Jacobson
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Brauer projection at a normal `p`-subgroup
+# The Brauer projection at a normal $`p`-subgroup
 
-Let `k` be a field of characteristic `p`, `G` a finite group and `Q` a normal `p`-subgroup of
-`G`. A nonzero idempotent of `k[G]` fixed by conjugation by `Q` has nonzero Brauer projection at
-`Q`. This is the step of Webb, Corollary 12.3.4, pp. 236–237, that does not involve blocks.
+Let $`k` be a field of characteristic $`p`, $`G` a finite group and $`Q` a normal $`p`-subgroup of
+$`G`. A nonzero idempotent of $`k[G]` fixed by conjugation by $`Q` has nonzero Brauer projection at
+$`Q`. This is the step of Webb, Corollary 12.3.4, pp. 236–237, that does not involve blocks.
 
-* `Q` acts trivially on every irreducible representation `ρ` of `G`
-  (`Representation.IsIrreducible.comp_eq_trivial_of_isPGroup`). So for `z ∈ k[G]` fixed by
-  conjugation by `Q`, `ρ(z) = ∑_g z_g ρ(g)` is a sum of a function constant on the orbits of `Q`
-  acting on `G` by conjugation; the orbits have `p`-power size, and the sum is the sum over the
-  fixed points `C_G(Q)`. If `Br_Q(z) = 0`, the coefficients of `z` vanish there and `ρ(z) = 0`
-  (`TauCeti.asAlgebraHom_eq_zero_of_brauerProjection_eq_zero`).
-* An idempotent `e` of `k[G]` acting as `0` on every simple module lies in every maximal left
-  ideal, hence in the Jacobson radical, and so is `0` (`IsIdempotentElem.eq_zero_of_mem_jacobson`).
-  Thus a nonzero `Q`-invariant idempotent `e` has `Br_Q(e) ≠ 0`
-  (`TauCeti.brauerProjection_ne_zero_of_isPGroup_of_normal`).
+* $`Q` acts trivially on every irreducible representation $`\rho` of $`G`
+  ({name}`Representation.IsIrreducible.comp_eq_trivial_of_isPGroup`). So for $`z \in k[G]` fixed by
+  conjugation by $`Q`, $`\rho(z) = \sum_g z_g \rho(g)` is a sum of a function constant on the orbits
+  of $`Q` acting on $`G` by conjugation; the orbits have $`p`-power size, and the sum is the sum
+  over the fixed points $`C_G(Q)`. If $`\operatorname{Br}_Q(z) = 0`, the coefficients of $`z` vanish
+  there and $`\rho(z) = 0` ({forward}`TauCeti.asAlgebraHom_eq_zero_of_brauerProjection_eq_zero`).
+* An idempotent $`e` of $`k[G]` acting as $`0` on every simple module lies in every maximal left
+  ideal, hence in the Jacobson radical, and so is $`0`
+  ({name}`IsIdempotentElem.eq_zero_of_mem_jacobson`). Thus a nonzero $`Q`-invariant idempotent $`e`
+  has $`\operatorname{Br}_Q(e) \ne 0`
+  ({forward}`TauCeti.brauerProjection_ne_zero_of_isPGroup_of_normal`).
 
 ## Main results
 
-* `TauCeti.asAlgebraHom_eq_zero_of_brauerProjection_eq_zero`: an element of `k[G]^Q` with
-  `Br_Q(z) = 0` acts as `0` on every irreducible representation.
-* `TauCeti.brauerProjection_ne_zero_of_isPGroup_of_normal`: a nonzero idempotent of `k[G]^Q` has
-  nonzero Brauer projection at `Q`.
+* {forward}`TauCeti.asAlgebraHom_eq_zero_of_brauerProjection_eq_zero`: an element of $`k[G]^Q` with
+  $`\operatorname{Br}_Q(z) = 0` acts as $`0` on every irreducible representation.
+* {forward}`TauCeti.brauerProjection_ne_zero_of_isPGroup_of_normal`: a nonzero idempotent of
+  $`k[G]^Q` has nonzero Brauer projection at $`Q`.
 
 ## References
 
-* P. Webb, *A Course in Finite Group Representation Theory*, Corollary 12.3.4, pp. 236–237.
+* P. Webb, _A Course in Finite Group Representation Theory_, Corollary 12.3.4, pp. 236–237.
 -/
 
 public section
@@ -52,10 +56,11 @@ open MonoidAlgebra
 variable {k G : Type*} [Field k] [Group G] [Finite G] {p : ℕ} [Fact p.Prime] [CharP k p]
   {Q : Subgroup G} [Q.Normal]
 
-/-- **An element with vanishing Brauer projection at a normal `p`-subgroup acts as zero on every
-irreducible representation.** Let `Q` be a normal `p`-subgroup of a finite group `G` and `k` a
-field of characteristic `p`. If `z ∈ k[G]` is fixed by conjugation by `Q` and `Br_Q(z) = 0`, then
-`z` acts as `0` on every irreducible representation of `G`. -/
+/-- *An element with vanishing Brauer projection at a normal {lean}`p`-subgroup acts as zero on
+every irreducible representation.* Let {lean}`Q` be a normal {lean}`p`-subgroup of a finite group
+{lean}`G` and {lean}`k` a field of characteristic {lean}`p`. If $`z \in k[G]` is fixed by
+conjugation by {lean}`Q` and $`\operatorname{Br}_Q(z) = 0`, then {lean}`z` acts as $`0` on every
+irreducible representation of {lean}`G`. -/
 theorem asAlgebraHom_eq_zero_of_brauerProjection_eq_zero (hQ : IsPGroup p Q)
     {V : Type*} [AddCommGroup V] [Module k V] {ρ : Representation k G V}
     (hρ : Representation.IsIrreducible ρ)
@@ -74,9 +79,10 @@ theorem asAlgebraHom_eq_zero_of_brauerProjection_eq_zero (hQ : IsPGroup p Q)
   · rw [← Nat.cast_smul_eq_nsmul k, CharP.cast_eq_zero, zero_smul]
   · simp [(mem_conjInvariants_iff_coeff.1 hz) q hqQ a, hq q hqQ, hq q⁻¹ (Q.inv_mem hqQ)]
 
-/-- **A nonzero idempotent fixed by a normal `p`-subgroup has nonzero Brauer projection there.**
-Let `Q` be a normal `p`-subgroup of a finite group `G` and `k` a field of characteristic `p`.
-If `e ∈ k[G]^Q` is a nonzero idempotent, then `Br_Q(e) ≠ 0`. -/
+/-- *A nonzero idempotent fixed by a normal {lean}`p`-subgroup has nonzero Brauer projection there.*
+Let {lean}`Q` be a normal {lean}`p`-subgroup of a finite group {lean}`G` and {lean}`k` a field of
+characteristic {lean}`p`. If $`e \in k[G]^Q` is a nonzero idempotent, then
+$`\operatorname{Br}_Q(e) \ne 0`. -/
 theorem brauerProjection_ne_zero_of_isPGroup_of_normal (hQ : IsPGroup p Q)
     {e : MonoidAlgebra k G} (he : e ∈ conjInvariants k Q) (hidem : IsIdempotentElem e)
     (hne : e ≠ 0) : brauerProjection Q e ≠ 0 := by

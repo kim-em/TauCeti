@@ -10,29 +10,33 @@ public import Mathlib.RepresentationTheory.Invariants
 public import TauCeti.Algebra.Module.LinearMap.Semilinear.Conj
 
 import TauCeti.RepresentationTheory.GaloisDescent.Span
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois descent for linear maps between semilinear representations
 
-Let a finite group `G` act faithfully on a field `L`, and semilinearly on two `L`-vector spaces `M`
-and `N`. Then `G` acts semilinearly on the space of `L`-linear maps from `M` to `N` by conjugation,
-and the fixed vectors are the equivariant maps. So Galois descent applies to this space: the
-equivariant maps span it over `L`. The spaces `M` and `N` can have infinite dimension.
+Let a finite group $`G` act faithfully on a field $`L`, and semilinearly on two $`L`-vector spaces
+$`M` and $`N`. Then $`G` acts semilinearly on the space of $`L`-linear maps from $`M` to $`N` by
+conjugation, and the fixed vectors are the equivariant maps. So Galois descent applies to this
+space: the equivariant maps span it over $`L`. The spaces $`M` and $`N` can have infinite dimension.
 
 ## Main definitions
 
-* `TauCeti.GaloisDescent.semilinearHomRep`: the conjugation action on linear maps, as a
-  representation over `ℤ`.
+* {forward}`TauCeti.GaloisDescent.semilinearHomRep`: the conjugation action on linear maps, as a
+  representation over $`\mathbb{Z}`.
 
 ## Main results
 
-* `TauCeti.GaloisDescent.mem_invariants_semilinearHomRep`: the invariants are the equivariant maps.
-* `TauCeti.GaloisDescent.span_equivariant_eq_top`: the equivariant maps span the space of linear
-  maps.
+* {forward}`TauCeti.GaloisDescent.mem_invariants_semilinearHomRep`: the invariants are the
+  equivariant maps.
+* {forward}`TauCeti.GaloisDescent.span_equivariant_eq_top`: the equivariant maps span the space of
+  linear maps.
 
 ## References
 
-* K. S. Kedlaya, *Local monodromy of p-adic differential equations: an overview* (2005),
+* K. S. Kedlaya, _Local monodromy of p-adic differential equations: an overview_ (2005),
   Remark 4.2.5 and Lemma 4.3.2.
 -/
 
@@ -46,8 +50,8 @@ variable (G L M N : Type*) [Group G] [Semiring L] [MulAction G L]
   [AddCommMonoid M] [Module L M] [DistribMulAction G M] [SMulDistribClass G L M]
   [AddCommGroup N] [Module L N] [DistribMulAction G N] [SMulDistribClass G L N]
 
-/-- The action of `G` by semilinear conjugation on the `L`-linear maps from `M` to `N`, as a
-representation over `ℤ`. -/
+/-- The action of {lean}`G` by semilinear conjugation on the {lean}`L`-linear maps from {lean}`M` to
+{lean}`N`, as a representation over $`\mathbb{Z}`. -/
 def semilinearHomRep : Representation ℤ G (M →ₗ[L] N) where
   toFun g := AddMonoidHom.toIntLinearMap
     { toFun := fun f ↦ f.semilinearConj g
@@ -71,9 +75,9 @@ theorem mem_invariants_semilinearHomRep {f : M →ₗ[L] N} :
 
 end Rep
 
-/-- **Galois descent for linear maps.** Let a finite group `G` act faithfully on a field `L`, and
-semilinearly on `M` and `N`. The equivariant `L`-linear maps from `M` to `N` span the space of all
-`L`-linear maps over `L`. -/
+/-- *Galois descent for linear maps.* Let a finite group {lean}`G` act faithfully on a field
+{lean}`L`, and semilinearly on {lean}`M` and {lean}`N`. The equivariant {lean}`L`-linear maps from
+{lean}`M` to {lean}`N` span the space of all {lean}`L`-linear maps over {lean}`L`. -/
 theorem span_equivariant_eq_top {G L M N : Type*} [Group G] [Finite G] [Field L]
     [MulSemiringAction G L] [FaithfulSMul G L]
     [AddCommMonoid M] [Module L M] [DistribMulAction G M] [SMulDistribClass G L M]

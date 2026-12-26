@@ -6,38 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.GroupAlgebra.DefectGroup.DefectZero.Simple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix blocks have defect zero
 
-Let `e` be a central idempotent of `k[G]`, `G` a finite group, whose corner `e k[G]` is a matrix
-algebra `M_n(k)`. Then `e = Tr_1^G(a) = ∑_g g a g⁻¹` for some `a ∈ k[G]`. So a block whose block
-algebra is a matrix algebra over `k` has defect group `1`, and over an algebraically closed field
-of characteristic `p` a block has defect group `1` exactly when its block algebra is a matrix
-algebra over `k` (Webb, Corollary 12.4.8, p. 242, with Theorem 9.6.1, p. 161).
+Let $`e` be a central idempotent of $`k[G]`, $`G` a finite group, whose corner $`e k[G]` is a matrix
+algebra $`M_n(k)`. Then $`e = \operatorname{Tr}_1^G(a) = \sum_g g a g^{-1}` for some $`a \in k[G]`.
+So a block whose block algebra is a matrix algebra over $`k` has defect group $`1`, and over an
+algebraically closed field of characteristic $`p` a block has defect group $`1` exactly when its
+block algebra is a matrix algebra over $`k` (Webb, Corollary 12.4.8, p. 242, with Theorem 9.6.1, p.
+161).
 
 The proof unpacks Higman's criterion for the trivial subgroup so that no projectivity is needed.
-Write `E_{ij}` for the matrix units of `e k[G]`, transported from `M_n(k)`, and `f = E_{i₀ i₀}`. On
-the left ideal `k[G] f`, the simple module of the block, the identity is `∑_g g α g⁻¹` for the
-`k`-linear map `α w = w(1) f`, `w(1)` the coefficient of `w` at `1`: indeed `∑_g g (g⁻¹ w)(1) f =
-∑_g w(g) g f = w f = w`. Every `k`-linear endomorphism of `k[G] f` is left multiplication by an
-element of the block algebra, and here `α` is left multiplication by `c = ∑_i λ_i E_{i₀ i}`, with
-`λ_i = E_{i i₀}(1)`. Hence `z = ∑_g g c g⁻¹`, an element of the block algebra, acts as the identity
-on each `E_{i i₀}`, so it is the identity `e` of `M_n(k)`.
+Write $`E_{ij}` for the matrix units of $`e k[G]`, transported from $`M_n(k)`, and
+$`f = E_{i_0 i_0}`. On the left ideal $`k[G] f`, the simple module of the block, the identity is
+$`\sum_g g \alpha g^{-1}` for the $`k`-linear map $`\alpha w = w(1) f`, $`w(1)` the coefficient of
+$`w` at $`1`: indeed $`\sum_g g (g^{-1} w)(1) f = \sum_g w(g) g f = w f = w`. Every $`k`-linear
+endomorphism of $`k[G] f` is left multiplication by an element of the block algebra, and here
+$`\alpha` is left multiplication by $`c = \sum_i \lambda_i E_{i_0 i}`, with
+$`\lambda_i = E_{i i_0}(1)`. Hence $`z = \sum_g g c g^{-1}`, an element of the block algebra, acts
+as the identity on each $`E_{i i_0}`, so it is the identity $`e` of $`M_n(k)`.
 
 ## Main results
 
-* `IsIdempotentElem.exists_sum_conjRepresentation_eq_of_algEquiv_matrix`: a central
-  idempotent `e` of `k[G]` with `e k[G] ≅ M_n(k)` is a relative trace `Tr_1^G(a)`.
-* `TauCeti.IsBlockIdempotent.isDefectGroup_bot_of_algEquiv_matrix`: a block whose block algebra
-  is `M_n(k)` has defect group `1`.
-* `TauCeti.IsBlockIdempotent.isDefectGroup_bot_iff_exists_algEquiv_matrix`: over an
-  algebraically closed field, a block has defect group `1` exactly when its block algebra is a
-  matrix algebra over `k`.
+* {forward}`IsIdempotentElem.exists_sum_conjRepresentation_eq_of_algEquiv_matrix`: a central
+  idempotent $`e` of $`k[G]` with $`e k[G] \cong M_n(k)` is a relative trace
+  $`\operatorname{Tr}_1^G(a)`.
+* {forward}`TauCeti.IsBlockIdempotent.isDefectGroup_bot_of_algEquiv_matrix`: a block whose block
+  algebra is $`M_n(k)` has defect group $`1`.
+* {forward}`TauCeti.IsBlockIdempotent.isDefectGroup_bot_iff_exists_algEquiv_matrix`: over an
+  algebraically closed field, a block has defect group $`1` exactly when its block algebra is a
+  matrix algebra over $`k`.
 
 ## References
 
-* P. Webb, *A Course in Finite Group Representation Theory*, Theorem 9.6.1, p. 161, and
+* P. Webb, _A Course in Finite Group Representation Theory_, Theorem 9.6.1, p. 161, and
   Corollary 12.4.8, p. 242.
 -/
 
@@ -53,8 +59,8 @@ section Trace
 
 variable {k : Type u} {G : Type v} [CommRing k] [Group G] [Fintype G]
 
-/-- If left multiplication by `c` sends every `w` of the left ideal `k[G] f` to `w(1) f`, then
-`∑_g g c g⁻¹` fixes every element of `k[G] f`. -/
+/-- If left multiplication by {lean}`c` sends every {lean}`w` of the left ideal $`k[G] f` to
+$`w(1) f`, then $`\sum_g g c g^{-1}` fixes every element of $`k[G] f`. -/
 private theorem sum_conj_mul_of_forall {c f w : MonoidAlgebra k G}
     (hc : ∀ x : MonoidAlgebra k G, x * f = x → c * x = x.coeff 1 • f) (hw : w * f = w) :
     (∑ g : G, conjRepresentation k G g c) * w = w := by
@@ -79,8 +85,8 @@ private theorem sum_conj_mul_of_forall {c f w : MonoidAlgebra k G}
 variable {e : MonoidAlgebra k G} (he : IsIdempotentElem e)
 
 omit [Fintype G] in
-/-- On the left ideal `k[G] f`, `f = E_{i₀ i₀}` a matrix unit of a matrix corner `e k[G]`, the
-`k`-linear map `w ↦ w(1) f` is left multiplication by an element of the corner. -/
+/-- On the left ideal $`k[G] f`, $`f = E_{i_0 i_0}` a matrix unit of a matrix corner $`e k[G]`, the
+{lean}`k`-linear map $`w \mapsto w(1) f` is left multiplication by an element of the corner. -/
 private theorem exists_mul_eq_coeff_one_smul (hcen : e ∈ Set.center _) {n : Type w} [Fintype n]
     [DecidableEq n] (ψ : he.Corner ≃ₐ[k] Matrix n n k) (i₀ : n) :
     ∃ c : he.Corner, ∀ x : MonoidAlgebra k G, x * (ψ.symm (Matrix.single i₀ i₀ 1)).val = x →
@@ -129,9 +135,9 @@ private theorem exists_mul_eq_coeff_one_smul (hcen : e ∈ Set.center _) {n : Ty
   simpa only [_root_.IsIdempotentElem.Corner.val_mul,
     _root_.IsIdempotentElem.Corner.val_smul] using congrArg Subtype.val this
 
-/-- **A matrix corner is a relative trace from `1`.** If `e` is a central idempotent of `k[G]`,
-`G` a finite group, whose corner `e k[G]` is isomorphic to a matrix algebra `M_n(k)`, then
-`e = Tr_1^G(a) = ∑_g g a g⁻¹` for some `a ∈ k[G]`. -/
+/-- *A matrix corner is a relative trace from $`1`.* If {lean}`e` is a central idempotent of
+$`k[G]`, {lean}`G` a finite group, whose corner $`e k[G]` is isomorphic to a matrix algebra
+$`M_n(k)`, then $`e = \operatorname{Tr}_1^G(a) = \sum_g g a g^{-1}` for some $`a \in k[G]`. -/
 theorem _root_.IsIdempotentElem.exists_sum_conjRepresentation_eq_of_algEquiv_matrix
     (hcen : e ∈ Set.center _) {n : Type w} [Fintype n]
     (ψ : he.Corner ≃ₐ[k] Matrix n n k) :
@@ -181,9 +187,9 @@ namespace IsBlockIdempotent
 variable {k : Type u} {G : Type v} [CommRing k] [IsArtinianRing k] [Group G] [Finite G] {p : ℕ}
   [Fact p.Prime] [CharP k p] {b : Subalgebra.center k (MonoidAlgebra k G)}
 
-/-- **A matrix block has defect zero.** If the block algebra `e k[G]` of a block idempotent `e`
-of `k[G]`, `k` an Artinian ring of characteristic `p`, is isomorphic to a matrix algebra `M_n(k)`,
-then `1` is a defect group of `e` (Webb, Corollary 12.4.8, p. 242). -/
+/-- *A matrix block has defect zero.* If the block algebra $`e k[G]` of a block idempotent $`e` of
+$`k[G]`, {lean}`k` an Artinian ring of characteristic {lean}`p`, is isomorphic to a matrix algebra
+$`M_n(k)`, then $`1` is a defect group of $`e` (Webb, Corollary 12.4.8, p. 242). -/
 theorem isDefectGroup_bot_of_algEquiv_matrix (hb : IsBlockIdempotent b) {n : Type w}
     [Fintype n] (ψ : hb.BlockAlgebra ≃ₐ[k] Matrix n n k) :
     IsDefectGroup k p (b : MonoidAlgebra k G) ⊥ := by
@@ -191,10 +197,10 @@ theorem isDefectGroup_bot_of_algEquiv_matrix (hb : IsBlockIdempotent b) {n : Typ
   exact hb.isDefectGroup_bot_iff.2 <|
     hb.isIdempotentElem_val.exists_sum_conjRepresentation_eq_of_algEquiv_matrix b.property ψ
 
-/-- **Defect zero over an algebraically closed field.** A block idempotent `e` of `k[G]`, `k` an
-algebraically closed field of characteristic `p`, has defect group `1` exactly when its block
-algebra `e k[G]` is a matrix algebra `M_n(k)` (Webb, Corollary 12.4.8, p. 242, with
-Theorem 9.6.1, p. 161). -/
+/-- *Defect zero over an algebraically closed field.* A block idempotent $`e` of $`k[G]`, {lean}`k`
+an algebraically closed field of characteristic {lean}`p`, has defect group $`1` exactly when its
+block algebra $`e k[G]` is a matrix algebra $`M_n(k)` (Webb, Corollary 12.4.8, p. 242, with Theorem
+9.6.1, p. 161). -/
 theorem isDefectGroup_bot_iff_exists_algEquiv_matrix {k : Type u} [Field k] [IsAlgClosed k]
     [CharP k p] {b : Subalgebra.center k (MonoidAlgebra k G)} (hb : IsBlockIdempotent b) :
     IsDefectGroup k p (b : MonoidAlgebra k G) ⊥ ↔

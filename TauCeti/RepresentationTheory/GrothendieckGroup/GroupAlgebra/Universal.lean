@@ -6,25 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descending invariants of finite representations to the group-algebra Grothendieck group
 
-For a finite monoid `G` and a commutative Noetherian coefficient ring `k`, a function on
-`FDRep k G` which is additive on short exact sequences induces a unique homomorphism from
-`G₀(k[G])` to its target abelian group. The input is stated entirely in representation language;
-the output lives in the same group-algebra Grothendieck group as restriction, induction and
-permutation classes. This lets additive invariants of representations, such as dimension or
-Euler characteristics, be evaluated on virtual module classes without choosing a module model.
+For a finite monoid $`G` and a commutative Noetherian coefficient ring $`k`, a function on
+{name}`FDRep` $`k` $`G` (finite-dimensional representations of $`G` over $`k`) which is additive on
+short exact sequences induces a unique homomorphism from $`G_0(k[G])` to its target abelian group.
+The input is stated entirely in representation language; the output lives in the same group-algebra
+Grothendieck group as restriction, induction and permutation classes. This lets additive invariants
+of representations, such as dimension or Euler characteristics, be evaluated on virtual module
+classes without choosing a module model.
 
-`TauCeti.liftFDRepK0` is the induced homomorphism, `TauCeti.liftFDRepK0_of` computes its value on
-an actual representation, and `TauCeti.liftFDRepK0_unique` is its uniqueness property, an instance
-of `TauCeti.hom_ext_fdRep`: homomorphisms out of `G₀(k[G])` are determined by their values on
-finite representations. No separate isomorphism-invariance hypothesis is necessary: short-exact
-additivity already implies it, as proved by `TauCeti.ExactK0.AdditiveInvariant.map_iso`.
+{forward}`TauCeti.liftFDRepK0` is the induced homomorphism, {forward}`TauCeti.liftFDRepK0_of`
+computes its value on an actual representation, and {forward}`TauCeti.liftFDRepK0_unique` is its
+uniqueness property, an instance of {forward}`TauCeti.hom_ext_fdRep`: homomorphisms out of
+$`G_0(k[G])` are determined by their values on finite representations. No separate
+isomorphism-invariance hypothesis is necessary: short-exact additivity already implies it, as proved
+by {name}`TauCeti.ExactK0.AdditiveInvariant.map_iso`.
 
-The construction uses the exact equivalence `TauCeti.fdRepEquivalence` and the universal property
-`TauCeti.ExactK0.lift` of exact Grothendieck groups.
+The construction uses the exact equivalence {name}`TauCeti.fdRepEquivalence` and the universal
+property {name}`TauCeti.ExactK0.lift` of exact Grothendieck groups.
 -/
 
 public section
@@ -74,7 +79,7 @@ theorem liftFDRepK0_of (f : FDRep k G → A)
   rw [hV, liftFDRepK0, AddMonoidHom.comp_apply, AddEquiv.coe_toAddMonoidHom,
     AddEquiv.symm_apply_apply, ExactK0.lift_of]
 
-/-- **Extensionality on finite representations.** Two additive homomorphisms out of the
+/-- *Extensionality on finite representations.* Two additive homomorphisms out of the
 group-algebra Grothendieck group agree if they agree on the class of every finite
 representation's group-algebra module. -/
 theorem hom_ext_fdRep {F F' : ExactK0 (finiteModulesExactStructure k[G]) →+ A}

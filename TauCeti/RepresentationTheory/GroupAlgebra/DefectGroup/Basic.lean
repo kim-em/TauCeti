@@ -12,66 +12,80 @@ public import TauCeti.RepresentationTheory.GroupAlgebra.Block.Basic
 public import TauCeti.RepresentationTheory.GroupAlgebra.Brauer.Kernel
 public import TauCeti.RingTheory.Idempotents.Corner.Local
 import TauCeti.GroupTheory.PGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Defect groups
 
-For an element `e` of the group algebra `R[G]` and a prime `p`, a **defect group** of `e` is a
-`p`-subgroup `P` of `G` with `Br_P(e) ≠ 0`, maximal among the `p`-subgroups with this property
-(`TauCeti.IsDefectGroup`). The case of interest is a block idempotent `e` of `k[G]`, `k` a field
-of characteristic `p`. A group isomorphism `σ : G ≃* G'` carries the defect groups of `x` to
-those of `σ x` (`TauCeti.isDefectGroup_domCongr_map_iff`), because `Br_{σ(P)}(σ x) = 0` exactly
-when `Br_P(x) = 0`. In particular, an element fixed by conjugation by `g` has the conjugate defect
-groups `gPg⁻¹` (`TauCeti.IsDefectGroup.conj`), and every nonzero element of `R[G]` has a
-defect group (`TauCeti.exists_isDefectGroup`).
+For an element $`e` of the group algebra $`R[G]` and a prime $`p`, a *defect group* of $`e` is a
+$`p`-subgroup $`P` of $`G` with $`\operatorname{Br}_P(e) \ne 0`, maximal among the $`p`-subgroups
+with this property ({forward}`TauCeti.IsDefectGroup`). The case of interest is a block idempotent
+$`e` of $`k[G]`, $`k` a field of characteristic $`p`. A group isomorphism
+$`\sigma : G \simeq_{*} G'` carries the defect groups of $`x` to those of $`\sigma x`
+({forward}`TauCeti.isDefectGroup_domCongr_map_iff`), because
+$`\operatorname{Br}_{\sigma(P)}(\sigma x) = 0` exactly when $`\operatorname{Br}_P(x) = 0`. In
+particular, an element fixed by conjugation by $`g` has the conjugate defect groups $`gPg^{-1}`
+({forward}`TauCeti.IsDefectGroup.conj`), and every nonzero element of $`R[G]` has a defect group
+({forward}`TauCeti.exists_isDefectGroup`).
 
-For `G` finite, every `x ∈ R[G]^G` has subgroups `P` minimal with `x ∈ Tr_P^G(R[G]^P)`
-(`TauCeti.exists_minimal_mem_relTraceIdeal`), since `Tr_G^G(R[G]^G) = R[G]^G`. In characteristic
-`p` each of them is a `p`-group (`TauCeti.isPGroup_of_minimal_mem_relTraceIdeal`), because
-a Sylow `p`-subgroup `S` of `P` has `|P : S|` prime to `p`, so
-`Tr_S^G(R[G]^S) = Tr_P^G(R[G]^P)` (`TauCeti.relTraceIdeal_eq_of_subgroupOf_eq_sylow`).
+For $`G` finite, every $`x \in R[G]^G` has subgroups $`P` minimal with
+$`x \in \operatorname{Tr}_P^G(R[G]^P)` ({forward}`TauCeti.exists_minimal_mem_relTraceIdeal`), since
+$`\operatorname{Tr}_G^G(R[G]^G) = R[G]^G`. In characteristic $`p` each of them is a $`p`-group
+({forward}`TauCeti.isPGroup_of_minimal_mem_relTraceIdeal`), because a Sylow $`p`-subgroup $`S` of
+$`P` has $`|P : S|` prime to $`p`, so
+$`\operatorname{Tr}_S^G(R[G]^S) = \operatorname{Tr}_P^G(R[G]^P)`
+({name}`TauCeti.relTraceIdeal_eq_of_subgroupOf_eq_sylow`).
 
-For a primitive idempotent `e` of `R[G]^G = Z(R[G])`, for instance a block idempotent, with `R` an
-Artinian ring of characteristic `p`, these minimal subgroups are the defect groups of `e`, and they
-form one conjugacy class (Webb, Theorem 12.5.2, pp. 244–245). For `P` minimal with
-`e = Tr_P^G(a)`, `Br_P(e) ≠ 0`: otherwise `e = Tr_P^G(a) e` lies in `∑_{Q < P} Tr_Q^G(R[G]^Q)`,
-and Rosenberg's lemma puts it in one summand. A `p`-subgroup `Q` with `Br_Q(e) ≠ 0` lies in a
-conjugate of `P`, since by the Mackey formula the other summands of `Tr_P^G(a)` lie in the kernel of
-`Br_Q`. So the defect groups are exactly the conjugates of `P`.
+For a primitive idempotent $`e` of $`R[G]^G = Z(R[G])`, for instance a block idempotent, with $`R`
+an Artinian ring of characteristic $`p`, these minimal subgroups are the defect groups of $`e`, and
+they form one conjugacy class (Webb, Theorem 12.5.2, pp. 244–245). For $`P` minimal with
+$`e = \operatorname{Tr}_P^G(a)`, $`\operatorname{Br}_P(e) \ne 0`: otherwise
+$`e = \operatorname{Tr}_P^G(a) e` lies in $`\sum_{Q < P} \operatorname{Tr}_Q^G(R[G]^Q)`, and
+Rosenberg's lemma puts it in one summand. A $`p`-subgroup $`Q` with $`\operatorname{Br}_Q(e) \ne 0`
+lies in a conjugate of $`P`, since by the Mackey formula the other summands of
+$`\operatorname{Tr}_P^G(a)` lie in the kernel of $`\operatorname{Br}_Q`. So the defect groups are
+exactly the conjugates of $`P`.
 
 ## Main definitions
 
-* `TauCeti.IsDefectGroup R p e P`: `P` is a maximal `p`-subgroup of `G` with `Br_P(e) ≠ 0`.
+* {forward}`TauCeti.IsDefectGroup` applied to $`R`, $`p`, $`e`, $`P`: $`P` is a maximal
+  $`p`-subgroup of $`G` with $`\operatorname{Br}_P(e) \ne 0`.
 
 ## Main results
 
-* `TauCeti.IsDefectGroup.domCongr_map`, `TauCeti.isDefectGroup_domCongr_map_iff`: a group
-  isomorphism `σ : G ≃* G'` carries the defect groups of `x` to those of `σ x`.
-* `TauCeti.IsDefectGroup.conj`: defect groups of a `g`-fixed element are permuted by `g`.
-* `TauCeti.exists_isDefectGroup`: every nonzero element of `R[G]` has a defect group.
-* `TauCeti.IsPrimitiveIdempotent.exists_isDefectGroup`: so does every primitive idempotent of
-  `R[G]^G`.
-* `TauCeti.IsBlockIdempotent.exists_isDefectGroup`: so does every block idempotent of `R[G]`.
-* `TauCeti.exists_minimal_mem_relTraceIdeal`: every `x ∈ R[G]^G` has a subgroup `P` minimal
-  with `x ∈ Tr_P^G(R[G]^P)`.
-* `TauCeti.isPGroup_of_minimal_mem_relTraceIdeal`: in characteristic `p`, a subgroup `P` minimal
-  with `x ∈ Tr_P^G(R[G]^P)` is a `p`-group.
-* `TauCeti.exists_le_conj_of_mem_relTraceIdeal`: a `p`-subgroup `Q` with `Br_Q(x) ≠ 0` for
-  `x ∈ Tr_P^G(R[G]^P)` lies in a conjugate of `P`.
-* `TauCeti.eq_of_le_of_mem_relTraceIdeal`: such a `Q` containing `P` equals `P`.
-* `TauCeti.brauerProjection_ne_zero_of_minimal_mem_relTraceIdeal`: for a primitive idempotent `e`
-  of `R[G]^G` and `P` minimal with `e ∈ Tr_P^G(R[G]^P)`, `Br_P(e) ≠ 0`.
-* `TauCeti.isDefectGroup_iff_exists_eq_conj`, `TauCeti.isDefectGroup_iff_minimal`,
-  `TauCeti.isDefectGroup_conj`: the defect groups of a primitive idempotent of `R[G]^G` are the
-  conjugates of a minimal trace subgroup, are exactly the minimal trace subgroups, and are
-  conjugate; `TauCeti.IsBlockIdempotent.isDefectGroup_iff_minimal` and
-  `TauCeti.IsBlockIdempotent.isDefectGroup_conj` state the last two for block idempotents.
+* {forward}`TauCeti.IsDefectGroup.domCongr_map`, {forward}`TauCeti.isDefectGroup_domCongr_map_iff`:
+  a group isomorphism $`\sigma : G \simeq_{*} G'` carries the defect groups of $`x` to those of
+  $`\sigma x`.
+* {forward}`TauCeti.IsDefectGroup.conj`: defect groups of a $`g`-fixed element are permuted by $`g`.
+* {forward}`TauCeti.exists_isDefectGroup`: every nonzero element of $`R[G]` has a defect group.
+* {forward}`TauCeti.IsPrimitiveIdempotent.exists_isDefectGroup`: so does every primitive idempotent
+  of $`R[G]^G`.
+* {forward}`TauCeti.IsBlockIdempotent.exists_isDefectGroup`: so does every block idempotent of
+  $`R[G]`.
+* {forward}`TauCeti.exists_minimal_mem_relTraceIdeal`: every $`x \in R[G]^G` has a subgroup $`P`
+  minimal with $`x \in \operatorname{Tr}_P^G(R[G]^P)`.
+* {forward}`TauCeti.isPGroup_of_minimal_mem_relTraceIdeal`: in characteristic $`p`, a subgroup $`P`
+  minimal with $`x \in \operatorname{Tr}_P^G(R[G]^P)` is a $`p`-group.
+* {forward}`TauCeti.exists_le_conj_of_mem_relTraceIdeal`: a $`p`-subgroup $`Q` with
+  $`\operatorname{Br}_Q(x) \ne 0` for $`x \in \operatorname{Tr}_P^G(R[G]^P)` lies in a conjugate of
+  $`P`.
+* {forward}`TauCeti.eq_of_le_of_mem_relTraceIdeal`: such a $`Q` containing $`P` equals $`P`.
+* {forward}`TauCeti.brauerProjection_ne_zero_of_minimal_mem_relTraceIdeal`: for a primitive
+  idempotent $`e` of $`R[G]^G` and $`P` minimal with $`e \in \operatorname{Tr}_P^G(R[G]^P)`,
+  $`\operatorname{Br}_P(e) \ne 0`.
+* {forward}`TauCeti.isDefectGroup_iff_exists_eq_conj`, {forward}`TauCeti.isDefectGroup_iff_minimal`,
+  {forward}`TauCeti.isDefectGroup_conj`: the defect groups of a primitive idempotent of $`R[G]^G`
+  are the conjugates of a minimal trace subgroup, are exactly the minimal trace subgroups, and are
+  conjugate; {forward}`TauCeti.IsBlockIdempotent.isDefectGroup_iff_minimal` and
+  {forward}`TauCeti.IsBlockIdempotent.isDefectGroup_conj` state the last two for block idempotents.
 
 ## References
 
-* P. Webb, *A Course in Finite Group Representation Theory*, Theorems 12.4.5 and 12.5.2,
+* P. Webb, _A Course in Finite Group Representation Theory_, Theorems 12.4.5 and 12.5.2,
   pp. 241–245, Lemma 12.5.1, p. 244, and Corollary 12.5.5, p. 246.
-* B. Sambale, *Blocks of finite groups and their invariants*, Definition 1.4, p. 14.
+* B. Sambale, _Blocks of finite groups and their invariants_, Definition 1.4, p. 14.
 -/
 
 public section
@@ -86,15 +100,17 @@ section DefectGroup
 variable {R G : Type*} [CommSemiring R] [Group G]
 
 variable (R) in
-/-- A **defect group** of `e ∈ R[G]` at the prime `p`: a `p`-subgroup `P` of `G` with
-`Br_P(e) ≠ 0` that is maximal among the `p`-subgroups with this property (Webb, Theorem 12.5.2
-and Corollary 12.5.5, pp. 244–246; Sambale, Definition 1.4, p. 14). The case of interest is a
-block idempotent `e` of `k[G]`, `k` a field of characteristic `p`. -/
+/-- A *defect group* of $`e \in R[G]` at the prime {lean}`p`: a {lean}`p`-subgroup {lean}`P` of
+{lean}`G` with $`\operatorname{Br}_P(e) \ne 0` that is maximal among the {lean}`p`-subgroups with
+this property (Webb, Theorem 12.5.2 and Corollary 12.5.5, pp. 244–246; Sambale, Definition 1.4, p.
+14). The case of interest is a block idempotent {lean}`e` of $`k[G]`, $`k` a field of characteristic
+{lean}`p`. -/
 def IsDefectGroup (p : ℕ) (e : MonoidAlgebra R G) (P : Subgroup G) : Prop :=
   Maximal (fun Q : Subgroup G => IsPGroup p Q ∧ brauerProjection Q e ≠ 0) P
 
-/-- `P` is a defect group of `e` when it is a `p`-group with `Br_P(e) ≠ 0` and every larger
-`p`-subgroup `Q` with `Br_Q(e) ≠ 0` is `P`. -/
+/-- {lean}`P` is a defect group of {lean}`e` when it is a {lean}`p`-group with
+$`\operatorname{Br}_P(e) \ne 0` and every larger {lean}`p`-subgroup $`Q` with
+$`\operatorname{Br}_Q(e) \ne 0` is {lean}`P`. -/
 theorem isDefectGroup_iff {p : ℕ} {e : MonoidAlgebra R G} {P : Subgroup G} :
     IsDefectGroup R p e P ↔ IsPGroup p P ∧ brauerProjection P e ≠ 0 ∧
       ∀ Q : Subgroup G, IsPGroup p Q → brauerProjection Q e ≠ 0 → P ≤ Q → Q = P := by
@@ -105,15 +121,16 @@ namespace IsDefectGroup
 
 variable {p : ℕ} {e : MonoidAlgebra R G} {P : Subgroup G}
 
-/-- A defect group is a `p`-group. -/
+/-- A defect group is a {lean}`p`-group. -/
 theorem isPGroup (h : IsDefectGroup R p e P) : IsPGroup p P :=
   h.prop.1
 
-/-- The Brauer projection of `e` at a defect group is nonzero. -/
+/-- The Brauer projection of {lean}`e` at a defect group is nonzero. -/
 theorem brauerProjection_ne_zero (h : IsDefectGroup R p e P) : brauerProjection P e ≠ 0 :=
   h.prop.2
 
-/-- A defect group of `x` is carried by a group isomorphism `σ` to a defect group of `σ x`. -/
+/-- A defect group of {lean}`x` is carried by a group isomorphism {lean}`σ` to a defect group of
+$`\sigma x`. -/
 theorem domCongr_map {G' : Type*} [Group G'] (σ : G ≃* G') {x : MonoidAlgebra R G}
     (h : IsDefectGroup R p x P) :
     IsDefectGroup R p (domCongr R R σ x) (P.map σ.toMonoidHom) := by
@@ -128,8 +145,9 @@ theorem domCongr_map {G' : Type*} [Group G'] (σ : G ≃* G') {x : MonoidAlgebra
     ((brauerProjection_map_domCongr_eq_zero_iff σ).not.1 hQx)
     ((Subgroup.map_le_map_iff_of_injective σ.injective).1 hPQ)]
 
-/-- **Conjugate defect groups.** If `e` is fixed by conjugation by `g`, then `gPg⁻¹` is a defect
-group of `e` whenever `P` is. This applies to every `g` when `e` is central. -/
+/-- *Conjugate defect groups.* If {lean}`e` is fixed by conjugation by {lean}`g`, then $`gPg^{-1}`
+is a defect group of {lean}`e` whenever {lean}`P` is. This applies to every {lean}`g` when {lean}`e`
+is central. -/
 theorem conj (h : IsDefectGroup R p e P) {g : G} (hg : conjRepresentation R G g e = e) :
     IsDefectGroup R p e (MulAut.conj g • P) := by
   rw [Subgroup.pointwise_smul_def, ← hg]
@@ -138,8 +156,8 @@ theorem conj (h : IsDefectGroup R p e P) {g : G} (hg : conjRepresentation R G g 
 
 end IsDefectGroup
 
-/-- **Transport of defect groups.** `σ(P)` is a defect group of `σ x` exactly when `P` is a
-defect group of `x`. -/
+/-- *Transport of defect groups.* $`\sigma(P)` is a defect group of $`\sigma x` exactly when
+{lean}`P` is a defect group of {lean}`x`. -/
 theorem isDefectGroup_domCongr_map_iff {G' : Type*} [Group G'] (σ : G ≃* G') {p : ℕ}
     {x : MonoidAlgebra R G} {P : Subgroup G} :
     IsDefectGroup R p (domCongr R R σ x) (P.map σ.toMonoidHom) ↔ IsDefectGroup R p x P := by
@@ -148,8 +166,8 @@ theorem isDefectGroup_domCongr_map_iff {G' : Type*} [Group G'] (σ : G ≃* G') 
   rwa [← domCongr_symm, AlgEquiv.symm_apply_apply, Subgroup.map_equiv_eq_comap_symm',
     MulEquiv.symm_symm, Subgroup.comap_map_eq_self_of_injective σ.injective] at h'
 
-/-- **Defect groups exist.** A nonzero element `e` of `R[G]` has a defect group for every `p`;
-no finiteness of `G` is needed. -/
+/-- *Defect groups exist.* A nonzero element {lean}`e` of $`R[G]` has a defect group for every
+{lean}`p`; no finiteness of {lean}`G` is needed. -/
 theorem exists_isDefectGroup (p : ℕ) {e : MonoidAlgebra R G} (he : e ≠ 0) :
     ∃ P, IsDefectGroup R p e P := by
   -- Zorn's lemma, starting from `Br_1(e) = e ≠ 0`: the supremum of a chain of `p`-subgroups `Q`
@@ -162,13 +180,13 @@ theorem exists_isDefectGroup (p : ℕ) {e : MonoidAlgebra R G} (he : e ≠ 0) :
     ⊥ ⟨IsPGroup.of_bot, mt brauerProjection_bot_eq_zero_iff.1 he⟩
   exact ⟨P, hP⟩
 
-/-- A primitive idempotent of `R[G]^G` has a defect group: it is nonzero. -/
+/-- A primitive idempotent of $`R[G]^G` has a defect group: it is nonzero. -/
 theorem IsPrimitiveIdempotent.exists_isDefectGroup (p : ℕ)
     {e : conjInvariants R (⊤ : Subgroup G)} (he : IsPrimitiveIdempotent e) :
     ∃ D, IsDefectGroup R p (e : MonoidAlgebra R G) D :=
   TauCeti.exists_isDefectGroup p fun h => he.ne_zero (Subtype.ext h)
 
-/-- A block idempotent of `R[G]` has a defect group: it is nonzero. -/
+/-- A block idempotent of $`R[G]` has a defect group: it is nonzero. -/
 theorem IsBlockIdempotent.exists_isDefectGroup (p : ℕ)
     {b : Subalgebra.center R (MonoidAlgebra R G)} (hb : IsBlockIdempotent b) :
     ∃ D, IsDefectGroup R p (b : MonoidAlgebra R G) D :=
@@ -182,14 +200,16 @@ variable {R G : Type*} [CommSemiring R] [Group G] {p : ℕ} [Fact p.Prime] [Char
 
 attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
-/-- Every `x ∈ R[G]^G` has a subgroup `P` minimal with `x ∈ Tr_P^G(R[G]^P)`: since
-`x ∈ Tr_G^G(R[G]^G)` and `G` is finite, some subgroup `P` is minimal with this property. -/
+/-- Every $`x \in R[G]^G` has a subgroup $`P` minimal with $`x \in \operatorname{Tr}_P^G(R[G]^P)`:
+since $`x \in \operatorname{Tr}_G^G(R[G]^G)` and {lean}`G` is finite, some subgroup $`P` is minimal
+with this property. -/
 theorem exists_minimal_mem_relTraceIdeal (x : conjInvariants R (⊤ : Subgroup G)) :
     ∃ P : Subgroup G, Minimal (fun Q : Subgroup G => x ∈ relTraceIdeal R (le_top : Q ≤ ⊤)) P := by
   exact exists_minimal_of_wellFoundedLT _ ⟨⊤, by rw [relTraceIdeal_self]; trivial⟩
 
-/-- **Minimal trace subgroups are `p`-groups.** In characteristic `p`, with `G` finite, a subgroup
-`P` minimal with `x ∈ Tr_P^G(R[G]^P)` is a `p`-group. -/
+/-- *Minimal trace subgroups are {lean}`p`-groups.* In characteristic {lean}`p`, with {lean}`G`
+finite, a subgroup {lean}`P` minimal with $`x \in \operatorname{Tr}_P^G(R[G]^P)` is a
+{lean}`p`-group. -/
 theorem isPGroup_of_minimal_mem_relTraceIdeal {x : conjInvariants R (⊤ : Subgroup G)}
     {P : Subgroup G}
     (hP : Minimal (fun Q : Subgroup G => x ∈ relTraceIdeal R (le_top : Q ≤ ⊤)) P) :
@@ -214,17 +234,18 @@ section Conjugacy
 
 /-! ### Defect groups of a primitive central idempotent
 
-For a primitive idempotent `e` of `R[G]^G = Z(R[G])`, `R` Artinian of characteristic `p`, the
-defect groups of `e` are the conjugates of any subgroup `P` minimal with `e ∈ Tr_P^G(R[G]^P)`
-(Webb, proof of Theorem 12.5.2, pp. 244–245). `Br_P(e) ≠ 0`, since otherwise `e = Tr_P^G(a) e`
-lies in `∑_{Q < P} Tr_Q^G(R[G]^Q)` and Rosenberg's lemma puts it in one summand
-(`TauCeti.brauerProjection_ne_zero_of_minimal_mem_relTraceIdeal`); and a `p`-subgroup `Q` with
-`Br_Q(e) ≠ 0` lies in a conjugate of `P` by the Mackey formula
-(`TauCeti.exists_le_conj_of_mem_relTraceIdeal`). -/
+For a primitive idempotent $`e` of $`R[G]^G = Z(R[G])`, $`R` Artinian of characteristic $`p`, the
+defect groups of $`e` are the conjugates of any subgroup $`P` minimal with
+$`e \in \operatorname{Tr}_P^G(R[G]^P)` (Webb, proof of Theorem 12.5.2, pp. 244–245).
+$`\operatorname{Br}_P(e) \ne 0`, since otherwise $`e = \operatorname{Tr}_P^G(a) e` lies in
+$`\sum_{Q < P} \operatorname{Tr}_Q^G(R[G]^Q)` and Rosenberg's lemma puts it in one summand
+({forward}`TauCeti.brauerProjection_ne_zero_of_minimal_mem_relTraceIdeal`); and a $`p`-subgroup $`Q`
+with $`\operatorname{Br}_Q(e) \ne 0` lies in a conjugate of $`P` by the Mackey formula
+({forward}`TauCeti.exists_le_conj_of_mem_relTraceIdeal`). -/
 
 variable {R G : Type*} [CommSemiring R] [Group G]
 
-/-- A block idempotent `b ∈ Z(R[G])`, viewed in `R[G]^G = Z(R[G])`, is a primitive idempotent
+/-- A block idempotent $`b \in Z(R[G])`, viewed in $`R[G]^G = Z(R[G])`, is a primitive idempotent
 there. -/
 theorem IsBlockIdempotent.isPrimitiveIdempotent_conjInvariants
     {b : Subalgebra.center R (MonoidAlgebra R G)} (hb : IsBlockIdempotent b) :
@@ -239,10 +260,12 @@ variable [Finite G]
 
 variable {p : ℕ} [Fact p.Prime] [CharP R p]
 
-/-- **A `p`-subgroup detecting a trace lies in a conjugate of the source.** If
-`x ∈ Tr_P^G(R[G]^P)` and `Q` is a `p`-subgroup with `Br_Q(x) ≠ 0`, then `Q ≤ gPg⁻¹` for some `g`:
-by the Mackey formula `x` is a sum of traces `Tr_{Q ∩ gPg⁻¹}^Q`, and those with `Q ≰ gPg⁻¹` lie in
-the kernel of `Br_Q` (Webb, Lemma 12.5.1(2), p. 244). -/
+/-- *A {lean}`p`-subgroup detecting a trace lies in a conjugate of the source.* If
+$`x \in \operatorname{Tr}_P^G(R[G]^P)` and {lean}`Q` is a {lean}`p`-subgroup with
+$`\operatorname{Br}_Q(x) \ne 0`, then $`Q \le gPg^{-1}` for some $`g`: by the Mackey formula
+{lean}`x` is a sum of traces $`\operatorname{Tr}_{Q \cap gPg^{-1}}^Q`, and those with
+$`Q \not\le gPg^{-1}` lie in the kernel of $`\operatorname{Br}_Q` (Webb, Lemma 12.5.1(2), p. 244).
+-/
 theorem exists_le_conj_of_mem_relTraceIdeal {P Q : Subgroup G}
     {x : conjInvariants R (⊤ : Subgroup G)} (hx : x ∈ relTraceIdeal R (le_top : P ≤ ⊤))
     (hQ : IsPGroup p Q) (hQx : brauerProjection Q (x : MonoidAlgebra R G) ≠ 0) :
@@ -256,10 +279,10 @@ theorem exists_le_conj_of_mem_relTraceIdeal {P Q : Subgroup G}
   exact Finset.sum_eq_zero fun q _ =>
     brauerProjection_relTrace_eq_zero_of_not_le hQ (h (q.out : G)) _
 
-/-- **A `p`-subgroup detecting a trace is no larger than the source.** If
-`x ∈ Tr_P^G(R[G]^P)` and `Q ≥ P` is a `p`-subgroup with `Br_Q(x) ≠ 0`, then `Q = P`: `Q` lies in
-a conjugate of `P` (`TauCeti.exists_le_conj_of_mem_relTraceIdeal`), which has the same order as
-`P`. -/
+/-- *A {lean}`p`-subgroup detecting a trace is no larger than the source.* If
+$`x \in \operatorname{Tr}_P^G(R[G]^P)` and $`Q \ge P` is a {lean}`p`-subgroup with
+$`\operatorname{Br}_Q(x) \ne 0`, then $`Q = P`: {lean}`Q` lies in a conjugate of {lean}`P`
+({name}`TauCeti.exists_le_conj_of_mem_relTraceIdeal`), which has the same order as {lean}`P`. -/
 theorem eq_of_le_of_mem_relTraceIdeal {P Q : Subgroup G}
     {x : conjInvariants R (⊤ : Subgroup G)} (hx : x ∈ relTraceIdeal R (le_top : P ≤ ⊤))
     (hQ : IsPGroup p Q) (hQx : brauerProjection Q (x : MonoidAlgebra R G) ≠ 0) (hPQ : P ≤ Q) :
@@ -276,12 +299,14 @@ attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
 variable {G : Type*} [Group G] [Finite G]
 
-/-- **The Brauer projection at a minimal trace subgroup.** Let `e` be a primitive idempotent of
-`R[G]^G`, with `R` an Artinian ring. If `P` is minimal with
-`e ∈ Tr_P^G(R[G]^P)`, then `Br_P(e) ≠ 0` (Webb, proof of Theorem 12.5.2, pp. 244–245): otherwise
-`e` lies in the kernel `∑_{Q < P} Tr_Q^P(R[G]^Q)` of `Br_P`, so `e = Tr_P^G(a) e = Tr_P^G(a e)`
-lies in `∑_{Q < P} Tr_Q^G(R[G]^Q)`, and Rosenberg's lemma puts `e` in one `Tr_Q^G(R[G]^Q)` with
-`Q < P`. -/
+/-- *The Brauer projection at a minimal trace subgroup.* Let {lean}`e` be a primitive idempotent of
+$`R[G]^G`, with {lean}`R` an Artinian ring. If {lean}`P` is minimal with
+$`e \in \operatorname{Tr}_P^G(R[G]^P)`, then $`\operatorname{Br}_P(e) \ne 0` (Webb, proof of Theorem
+12.5.2, pp. 244–245): otherwise {lean}`e` lies in the kernel
+$`\sum_{Q < P} \operatorname{Tr}_Q^P(R[G]^Q)` of $`\operatorname{Br}_P`, so
+$`e = \operatorname{Tr}_P^G(a) e = \operatorname{Tr}_P^G(a e)` lies in
+$`\sum_{Q < P} \operatorname{Tr}_Q^G(R[G]^Q)`, and Rosenberg's lemma puts {lean}`e` in one
+$`\operatorname{Tr}_Q^G(R[G]^Q)` with $`Q < P`. -/
 theorem brauerProjection_ne_zero_of_minimal_mem_relTraceIdeal {R : Type*} [CommRing R]
     [IsArtinianRing R] {e : conjInvariants R (⊤ : Subgroup G)}
     (he : IsPrimitiveIdempotent e) {P : Subgroup G}
@@ -314,11 +339,11 @@ theorem brauerProjection_ne_zero_of_minimal_mem_relTraceIdeal {R : Type*} [CommR
 variable {R : Type*} [CommRing R] [IsArtinianRing R] {p : ℕ} [Fact p.Prime] [CharP R p]
   {e : conjInvariants R (⊤ : Subgroup G)}
 
-/-- **Defect groups are the conjugates of a minimal trace subgroup.** Let `e` be a primitive
-idempotent of `R[G]^G = Z(R[G])`, with `R` an Artinian ring of characteristic `p`, for instance a
-block idempotent of `k[G]` for a field `k` of characteristic `p`. If `P` is minimal with
-`e ∈ Tr_P^G(R[G]^P)`, then the defect groups of `e` are exactly the conjugates `gPg⁻¹` (Webb,
-Theorem 12.5.2, pp. 244–245). -/
+/-- *Defect groups are the conjugates of a minimal trace subgroup.* Let {lean}`e` be a primitive
+idempotent of $`R[G]^G = Z(R[G])`, with {lean}`R` an Artinian ring of characteristic {lean}`p`, for
+instance a block idempotent of $`k[G]` for a field $`k` of characteristic {lean}`p`. If {lean}`P` is
+minimal with $`e \in \operatorname{Tr}_P^G(R[G]^P)`, then the defect groups of {lean}`e` are exactly
+the conjugates $`gPg^{-1}` (Webb, Theorem 12.5.2, pp. 244–245). -/
 theorem isDefectGroup_iff_exists_eq_conj (he : IsPrimitiveIdempotent e) {P : Subgroup G}
     (hP : Minimal (fun Q : Subgroup G => e ∈ relTraceIdeal R (le_top : Q ≤ ⊤)) P)
     {D : Subgroup G} :
@@ -338,10 +363,10 @@ theorem isDefectGroup_iff_exists_eq_conj (he : IsPrimitiveIdempotent e) {P : Sub
     exact isDefectGroup_iff.2 ⟨hconj g, hconjPe g, fun Q hQ hQe hgQ =>
       eq_of_le_of_mem_relTraceIdeal (mem_relTraceIdeal_conj hP.prop g) hQ hQe hgQ⟩
 
-/-- **Defect groups are the minimal trace subgroups.** For a primitive idempotent `e` of
-`R[G]^G = Z(R[G])`, with `R` an Artinian ring of characteristic `p`, the defect groups of `e` are
-exactly the subgroups `D` minimal with `e ∈ Tr_D^G(R[G]^D)` (Webb, Theorem 12.4.5, p. 241, and
-Theorem 12.5.2, pp. 244–245). -/
+/-- *Defect groups are the minimal trace subgroups.* For a primitive idempotent {lean}`e` of
+$`R[G]^G = Z(R[G])`, with {lean}`R` an Artinian ring of characteristic {lean}`p`, the defect groups
+of {lean}`e` are exactly the subgroups {lean}`D` minimal with $`e \in \operatorname{Tr}_D^G(R[G]^D)`
+(Webb, Theorem 12.4.5, p. 241, and Theorem 12.5.2, pp. 244–245). -/
 theorem isDefectGroup_iff_minimal (he : IsPrimitiveIdempotent e) {D : Subgroup G} :
     IsDefectGroup R p (e : MonoidAlgebra R G) D ↔
       Minimal (fun Q : Subgroup G => e ∈ relTraceIdeal R (le_top : Q ≤ ⊤)) D := by
@@ -351,9 +376,9 @@ theorem isDefectGroup_iff_minimal (he : IsPrimitiveIdempotent e) {D : Subgroup G
   exact ⟨mem_relTraceIdeal_conj hP.prop g, fun Q hQ hQg =>
     (eq_of_le_of_mem_relTraceIdeal hQ hD.isPGroup hD.brauerProjection_ne_zero hQg).le⟩
 
-/-- **Defect groups are conjugate.** Any two defect groups of a primitive idempotent `e` of
-`R[G]^G = Z(R[G])`, with `R` an Artinian ring of characteristic `p`, are conjugate in `G` (Webb,
-Theorem 12.5.2, pp. 244–245). -/
+/-- *Defect groups are conjugate.* Any two defect groups of a primitive idempotent {lean}`e` of
+$`R[G]^G = Z(R[G])`, with {lean}`R` an Artinian ring of characteristic {lean}`p`, are conjugate in
+{lean}`G` (Webb, Theorem 12.5.2, pp. 244–245). -/
 theorem isDefectGroup_conj (he : IsPrimitiveIdempotent e) {D D' : Subgroup G}
     (hD : IsDefectGroup R p (e : MonoidAlgebra R G) D)
     (hD' : IsDefectGroup R p (e : MonoidAlgebra R G) D') :
@@ -364,10 +389,10 @@ namespace IsBlockIdempotent
 
 variable {b : Subalgebra.center R (MonoidAlgebra R G)}
 
-/-- **Defect groups of a block are the minimal trace subgroups.** For a block idempotent `e_B` of
-`R[G]`, with `R` an Artinian ring of characteristic `p`, the defect groups of `e_B` are exactly
-the subgroups `D` minimal with `e_B = Tr_D^G(a)` for some `a ∈ R[G]^D` (Webb, Theorem 12.4.5,
-p. 241, and Theorem 12.5.2, pp. 244–245). -/
+/-- *Defect groups of a block are the minimal trace subgroups.* For a block idempotent $`e_B` of
+$`R[G]`, with {lean}`R` an Artinian ring of characteristic {lean}`p`, the defect groups of $`e_B`
+are exactly the subgroups {lean}`D` minimal with $`e_B = \operatorname{Tr}_D^G(a)` for some
+$`a \in R[G]^D` (Webb, Theorem 12.4.5, p. 241, and Theorem 12.5.2, pp. 244–245). -/
 theorem isDefectGroup_iff_minimal (hb : IsBlockIdempotent b) {D : Subgroup G} :
     IsDefectGroup R p (b : MonoidAlgebra R G) D ↔
       Minimal (fun Q : Subgroup G => ∃ a : conjInvariants R Q,
@@ -375,9 +400,9 @@ theorem isDefectGroup_iff_minimal (hb : IsBlockIdempotent b) {D : Subgroup G} :
   simpa only [mem_relTraceIdeal_iff, Subtype.ext_iff] using
     TauCeti.isDefectGroup_iff_minimal (p := p) (D := D) hb.isPrimitiveIdempotent_conjInvariants
 
-/-- **Defect groups of a block are conjugate.** Any two defect groups of a block idempotent of
-`R[G]`, with `R` an Artinian ring of characteristic `p`, for instance a field of characteristic
-`p`, are conjugate in `G` (Webb, Theorem 12.5.2, pp. 244–245). -/
+/-- *Defect groups of a block are conjugate.* Any two defect groups of a block idempotent of
+$`R[G]`, with {lean}`R` an Artinian ring of characteristic {lean}`p`, for instance a field of
+characteristic {lean}`p`, are conjugate in {lean}`G` (Webb, Theorem 12.5.2, pp. 244–245). -/
 theorem isDefectGroup_conj (hb : IsBlockIdempotent b) {D D' : Subgroup G}
     (hD : IsDefectGroup R p (b : MonoidAlgebra R G) D)
     (hD' : IsDefectGroup R p (b : MonoidAlgebra R G) D') :

@@ -12,6 +12,8 @@ public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Symmet
 import TauCeti.GroupTheory.Perm.FinThree.Basic
 import Mathlib.Data.ZMod.Basic
 
+set_option doc.verso true
+
 /-!
 # The prime-to-three induction subgroup of S₃
 
@@ -21,14 +23,14 @@ by three. In fact induction from any single point stabilizer already has this im
 The subgroup has index three, and a multiple of the trivial class belongs to it exactly when
 its multiplier is divisible by three.
 
-The calculation uses `TauCeti.symmetricThreeCharThreeSimpleClassBasis`, the permutation-class
-formula `TauCeti.indK0_one_stabilizer_perm_fin_three_char_three`, and the projection formula
-`TauCeti.indK0_mul_resK0`. All dimensions and multiplicities are integral; no assertion about
+The calculation uses {name}`TauCeti.symmetricThreeCharThreeSimpleClassBasis`, the permutation-class
+formula {name}`TauCeti.indK0_one_stabilizer_perm_fin_three_char_three`, and the projection formula
+{name}`TauCeti.indK0_mul_resK0`. All dimensions and multiplicities are integral; no assertion about
 splitting representations or detecting them by modular traces is needed.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Part III, §14.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Part III, §14.
 -/
 
 public section

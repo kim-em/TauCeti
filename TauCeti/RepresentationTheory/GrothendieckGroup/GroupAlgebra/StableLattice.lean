@@ -12,74 +12,81 @@ public import TauCeti.RepresentationTheory.Lattice
 -- Non-public: `IsSMulRegular.submodule` is used only in proofs.
 import Mathlib.RingTheory.Regular.IsSMulRegular
 public import TauCeti.RepresentationTheory.Subrepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reductions of stable lattices
 
-Let `O` be a discrete valuation ring with fraction field `K` and residue field `k`, and `G` a
-monoid. The **reduction** of a `G`-stable `O`-lattice `L` is the representation `k ⊗_O L` of `G`
-over `k`, with class `TauCeti.reductionK0 k` in the Grothendieck group `G₀(k[G])` of finitely
-generated `k[G]`-modules.
+Let $`O` be a discrete valuation ring with fraction field $`K` and residue field $`k`, and $`G` a
+monoid. The *reduction* of a $`G`-stable $`O`-lattice $`L` is the representation $`k \otimes_O L` of
+$`G` over $`k`, with class {name}`TauCeti.reductionK0` $`k` in the Grothendieck group $`G_0(k[G])`
+of finitely generated $`k[G]`-modules.
 
 Different lattices can have non-isomorphic reductions, but the class of the reduction does not
-depend on the lattice
-(`TauCeti.reductionK0_residueField_eq_of_nonempty_equiv_baseChange`): two `G`-stable lattices,
-finitely generated and torsion-free over `O`, whose scalar extensions to `K` are equivalent have
-reductions with the same class. For two full lattices in the same representation `ρ` over `K`
-this is `TauCeti.reductionK0_residueField_eq_of_isFullLattice`; such lattices exist when `G` is
-finite (`TauCeti.exists_isFullLattice_subrepresentation`). So the reduction class depends only on
-the representation over `K`; together with additivity for products of lattices
-(`TauCeti.reductionK0_prod_subrepresentation`, proved below) and along short exact sequences
-(proved in the decomposition-map file), this yields the decomposition map
-`G₀(K[G]) → G₀(k[G])` of modular representation theory.
+depend on the lattice ({forward}`TauCeti.reductionK0_residueField_eq_of_nonempty_equiv_baseChange`):
+two $`G`-stable lattices, finitely generated and torsion-free over $`O`, whose scalar extensions to
+$`K` are equivalent have reductions with the same class. For two full lattices in the same
+representation $`\rho` over $`K` this is
+{forward}`TauCeti.reductionK0_residueField_eq_of_isFullLattice`; such lattices exist when $`G` is
+finite ({name}`TauCeti.exists_isFullLattice_subrepresentation`). So the reduction class depends only
+on the representation over $`K`; together with additivity for products of lattices
+({forward}`TauCeti.reductionK0_prod_subrepresentation`, proved below) and along short exact
+sequences (proved in the decomposition-map file), this yields the decomposition map
+$`G_0(K[G]) \to G_0(k[G])` of modular representation theory.
 
-The argument is Serre's. Clearing denominators in an equivalence `K ⊗_O L₁ ≃ K ⊗_O L₂`
-(`Representation.Equiv.exists_intertwiningMap_comp_eq_smul`) embeds `L₁` in `L₂` with image
-containing `ϖⁿ L₂`, for a uniformizer `ϖ`. Between `L₁` and `L₂` lies the chain of `G`-stable
-lattices `L₁ + ϖⁱ L₂`, each containing `ϖ` times the next one
-(`TauCeti.reductionK0_eq_of_pow_smul_le`). For a single step `ϖ T ≤ P ≤ T`, the inclusion
-`a : P → T` and multiplication by `ϖ`, `b : T → P`, compose in both orders to `ϖ`. Their
-reductions modulo `ϖ` therefore form a periodic exact sequence
-`k ⊗ P → k ⊗ T → k ⊗ P → k ⊗ T` (`LinearMap.exact_lTensor_of_ker_eq_span_singleton`), so each of
-`[k ⊗ P]` and `[k ⊗ T]` is the sum of the classes of the images of the two reduced maps
-(`TauCeti.reductionK0_eq_of_comp_eq_smul`).
+The argument is Serre's. Clearing denominators in an equivalence
+$`K \otimes_O L_1 \simeq K \otimes_O L_2`
+({name}`Representation.Equiv.exists_intertwiningMap_comp_eq_smul`) embeds $`L_1` in $`L_2` with
+image containing $`\varpi^n L_2`, for a uniformizer $`\varpi`. Between $`L_1` and $`L_2` lies the
+chain of $`G`-stable lattices $`L_1 + \varpi^i L_2`, each containing $`\varpi` times the next one
+({forward}`TauCeti.reductionK0_eq_of_pow_smul_le`). For a single step $`\varpi T \le P \le T`, the
+inclusion $`a : P \to T` and multiplication by $`\varpi`, $`b : T \to P`, compose in both orders to
+$`\varpi`. Their reductions modulo $`\varpi` therefore form a periodic exact sequence
+$`k \otimes P \to k \otimes T \to k \otimes P \to k \otimes T`
+({name}`LinearMap.exact_lTensor_of_ker_eq_span_singleton`), so each of $`[k \otimes P]` and
+$`[k \otimes T]` is the sum of the classes of the images of the two reduced maps
+({forward}`TauCeti.reductionK0_eq_of_comp_eq_smul`).
 
-For `O = ℤ` (not a discrete valuation ring) the same independence is
-`TauCeti.reductionK0_eq_of_nonempty_equiv_baseChange_rat`, proved through the lattice defect. For
-continuous representations over a field with a valuative topology, stable lattices are the
-integral models `TauCeti.GaloisLattice.IntegralModel`; the lattices here carry no topology, and
-`K` is the fraction field of an arbitrary discrete valuation ring, with no completeness needed.
+For $`O = \mathbb{Z}` (not a discrete valuation ring) the same independence is
+{name (scope := "TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.LatticeDefect.Lattice")}`TauCeti.reductionK0_eq_of_nonempty_equiv_baseChange_rat`,
+proved through the lattice defect. For continuous representations over a field with a valuative
+topology, stable lattices are the integral models
+{name (scope := "TauCeti.RepresentationTheory.Continuous.IntegralModel.Basic")}`TauCeti.GaloisLattice.IntegralModel`;
+the lattices here carry no topology, and $`K` is the fraction field of an arbitrary discrete
+valuation ring, with no completeness needed.
 
 ## Main results
 
-* `TauCeti.reductionK0_eq_of_comp_eq_smul`: intertwining maps composing in both orders to a
-  regular scalar `r` give reductions modulo `r` with the same class.
-* `TauCeti.reductionK0_eq_of_pow_smul_le`: two `G`-stable submodules `P ≤ Q` with `rⁿ Q ≤ P` have
-  reductions with the same class.
-* `TauCeti.reductionK0_eq_of_nonempty_equiv_baseChange_of_ker_eq_maximalIdeal`: over a
+* {forward}`TauCeti.reductionK0_eq_of_comp_eq_smul`: intertwining maps composing in both orders to a
+  regular scalar $`r` give reductions modulo $`r` with the same class.
+* {forward}`TauCeti.reductionK0_eq_of_pow_smul_le`: two $`G`-stable submodules $`P \le Q` with
+  $`r^n Q \le P` have reductions with the same class.
+* {forward}`TauCeti.reductionK0_eq_of_nonempty_equiv_baseChange_of_ker_eq_maximalIdeal`: over a
   discrete valuation ring, lattices with equivalent scalar extensions to the fraction field
-  have reductions to any commutative `O`-algebra `k` whose structure map is surjective
+  have reductions to any commutative $`O`-algebra $`k` whose structure map is surjective
   with kernel the maximal ideal with the same class.
-* `TauCeti.reductionK0_residueField_eq_of_nonempty_equiv_baseChange`: over a discrete valuation
-  ring, lattices with equivalent scalar extensions to the fraction field have reductions to the
-  residue field with the same class.
-* `TauCeti.reductionK0_residueField_eq_of_isFullLattice`: two `G`-stable full lattices in the
-  same representation have reductions with the same class.
+* {forward}`TauCeti.reductionK0_residueField_eq_of_nonempty_equiv_baseChange`: over a discrete
+  valuation ring, lattices with equivalent scalar extensions to the fraction field have reductions
+  to the residue field with the same class.
+* {forward}`TauCeti.reductionK0_residueField_eq_of_isFullLattice`: two $`G`-stable full lattices in
+  the same representation have reductions with the same class.
 
 ## Attribution
 
 The general-residue-ring invariance theorem
-`TauCeti.reductionK0_eq_of_nonempty_equiv_baseChange_of_ker_eq_maximalIdeal`
+{forward}`TauCeti.reductionK0_eq_of_nonempty_equiv_baseChange_of_ker_eq_maximalIdeal`
 is ported from PaperLib:
-`PaperLib/RepresentationTheory/GrothendieckGroup/ModularDecomposition/Lattice.lean` in
-google-deepmind/formal-papers (commit `642cfe616ff9cac7357068d0bb3f4043ef4a7be6`),
+[PaperLib/RepresentationTheory/GrothendieckGroup/ModularDecomposition/Lattice.lean](https://github.com/google-deepmind/formal-papers/blob/642cfe616ff9cac7357068d0bb3f4043ef4a7be6/PaperLib/RepresentationTheory/GrothendieckGroup/ModularDecomposition/Lattice.lean)
+in google-deepmind/formal-papers (commit 642cfe616ff9cac7357068d0bb3f4043ef4a7be6),
 licensed under the Apache License 2.0.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Graduate Texts in Mathematics 42,
+* J.-P. Serre, _Linear Representations of Finite Groups_, Graduate Texts in Mathematics 42,
   Springer (1977), Part III, §15.2.
-* P. Webb, *A Course in Finite Group Representation Theory*, Cambridge University Press (2016),
+* P. Webb, _A Course in Finite Group Representation Theory_, Cambridge University Press (2016),
   Theorem 9.4.8.
 -/
 
@@ -104,11 +111,11 @@ section Reduction
 
 variable {k : Type u} [CommRing k] [Algebra O k]
 
-/-- **Reductions along a factorization of a scalar.** Let `a : ρ → σ` and `b : σ → ρ` be
-intertwining maps composing in both orders to multiplication by `r`, with `r` regular on `M` and
-on `N`, and let `k` be an `O`-algebra whose structure map is surjective with kernel `(r)`. Then
-the reductions `k ⊗_O M` and `k ⊗_O N` have the same class in `G₀(k[G])`, although they need not
-be isomorphic. -/
+/-- *Reductions along a factorization of a scalar.* Let $`a : \rho \to \sigma` and
+$`b : \sigma \to \rho` be intertwining maps composing in both orders to multiplication by {lean}`r`,
+with {lean}`r` regular on {lean}`M` and on {lean}`N`, and let {lean}`k` be an {lean}`O`-algebra
+whose structure map is surjective with kernel $`(r)`. Then the reductions $`k \otimes_O M` and
+$`k \otimes_O N` have the same class in $`G_0(k[G])`, although they need not be isomorphic. -/
 theorem reductionK0_eq_of_comp_eq_smul {r : O} (hk : Function.Surjective (algebraMap O k))
     (hker : RingHom.ker (algebraMap O k) = Ideal.span {r}) [Module.Finite k (k ⊗[O] M)]
     [Module.Finite k (k ⊗[O] N)] (a : IntertwiningMap ρ σ) (b : IntertwiningMap σ ρ)
@@ -138,9 +145,10 @@ theorem reductionK0_eq_of_comp_eq_smul {r : O} (hk : Function.Surjective (algebr
 
 variable (k)
 
-/-- **Reductions of nested stable submodules.** Let `r` be regular on `N` and `k` an `O`-algebra
-whose structure map is surjective with kernel `(r)`. For `G`-stable submodules `P ≤ Q` of `N`
-with `rⁿ Q ≤ P`, the reductions `k ⊗_O P` and `k ⊗_O Q` have the same class in `G₀(k[G])`. -/
+/-- *Reductions of nested stable submodules.* Let {lean}`r` be regular on {lean}`N` and {lean}`k` an
+{lean}`O`-algebra whose structure map is surjective with kernel $`(r)`. For {lean}`G`-stable
+submodules $`P \le Q` of {lean}`N` with $`r^n Q \le P`, the reductions $`k \otimes_O P` and
+$`k \otimes_O Q` have the same class in $`G_0(k[G])`. -/
 theorem reductionK0_eq_of_pow_smul_le [IsNoetherianRing O] [Module.Finite O N] {r : O}
     (hk : Function.Surjective (algebraMap O k))
     (hker : RingHom.ker (algebraMap O k) = Ideal.span {r}) (hN : IsSMulRegular N r) (n : ℕ) :
@@ -184,10 +192,10 @@ theorem reductionK0_eq_of_pow_smul_le [IsNoetherianRing O] [Module.Finite O N] {
       (IsSMulRegular.submodule P.toSubmodule r hN)
       (IsSMulRegular.submodule T.toSubmodule r hN)).trans (ih hTQ le_sup_right)
 
-/-- **The reduction class of a product of subrepresentations.** For subrepresentations
-`Lρ` and `Lσ` whose reductions `k ⊗[O] Lρ` and `k ⊗[O] Lσ` are finitely generated over
-`k`, the reduction class of the product subrepresentation is the sum of the reduction
-classes of the factors. -/
+/-- *The reduction class of a product of subrepresentations.* For subrepresentations {lean}`Lρ` and
+{lean}`Lσ` whose reductions {lean}`k ⊗[O] Lρ.toSubmodule` and {lean}`k ⊗[O] Lσ.toSubmodule` are
+finitely generated over {lean}`k`, the reduction class of the product subrepresentation is the sum
+of the reduction classes of the factors. -/
 theorem reductionK0_prod_subrepresentation (Lρ : Subrepresentation ρ)
     (Lσ : Subrepresentation σ) [Module.Finite k (k ⊗[O] ↥Lρ.toSubmodule)]
     [Module.Finite k (k ⊗[O] ↥Lσ.toSubmodule)] :
@@ -207,19 +215,19 @@ end Reduction
 
 /-! ### Lattices over a discrete valuation ring -/
 
-/-- **The reduction of a stable lattice is well defined in `G₀(k[G])`, for a general
-residue ring.** Let `O` be a discrete valuation ring with fraction field `K`, let `k` be a
-commutative ring, and let `O → k` be a surjective ring homomorphism whose kernel is the
-maximal ideal of `O`. Let `ρ` and `σ` be representations of `G` on finitely generated torsion-free
-`O`-modules, for instance `G`-stable lattices, whose scalar extensions to `K` are
-equivalent. Then the reductions `k ⊗_O M` and `k ⊗_O N` have the same class in
-`G₀(k[G])`. They need not be isomorphic.
+/-- *The reduction of a stable lattice is well defined in $`G_0(k[G])`, for a general residue ring.*
+Let {lean}`O` be a discrete valuation ring with fraction field {lean}`K`, let {lean}`k` be a
+commutative ring, and let $`O \to k` be a surjective ring homomorphism whose kernel is the maximal
+ideal of {lean}`O`. Let {lean}`ρ` and {lean}`σ` be representations of {lean}`G` on finitely
+generated torsion-free {lean}`O`-modules, for instance {lean}`G`-stable lattices, whose scalar
+extensions to {lean}`K` are equivalent. Then the reductions $`k \otimes_O M` and $`k \otimes_O N`
+have the same class in $`G_0(k[G])`. They need not be isomorphic.
 
 This is the general form ported from PaperLib:
-`PaperLib/RepresentationTheory/GrothendieckGroup/ModularDecomposition/Lattice.lean` in
-google-deepmind/formal-papers (commit `642cfe616ff9cac7357068d0bb3f4043ef4a7be6`),
+[PaperLib/RepresentationTheory/GrothendieckGroup/ModularDecomposition/Lattice.lean](https://github.com/google-deepmind/formal-papers/blob/642cfe616ff9cac7357068d0bb3f4043ef4a7be6/PaperLib/RepresentationTheory/GrothendieckGroup/ModularDecomposition/Lattice.lean)
+in google-deepmind/formal-papers (commit 642cfe616ff9cac7357068d0bb3f4043ef4a7be6),
 licensed under the Apache License 2.0. The residue-field case
-`TauCeti.reductionK0_residueField_eq_of_nonempty_equiv_baseChange` is a corollary. -/
+{forward}`TauCeti.reductionK0_residueField_eq_of_nonempty_equiv_baseChange` is a corollary. -/
 theorem reductionK0_eq_of_nonempty_equiv_baseChange_of_ker_eq_maximalIdeal
     [IsDomain O] [IsDiscreteValuationRing O] (K : Type*) [Field K] [Algebra O K]
     [IsFractionRing O K] {k : Type u} [CommRing k] [Algebra O k]
@@ -263,11 +271,12 @@ theorem reductionK0_eq_of_nonempty_equiv_baseChange_of_ker_eq_maximalIdeal
     (reductionK0_eq_of_pow_smul_le k hk hker
       (.of_ne_zero hϖ.ne_zero) n le_top hle).trans (reductionK0_congr k eσ)
 
-/-- **The reduction of a stable lattice is well defined in `G₀(k[G])`.** Let `O` be a discrete
-valuation ring with fraction field `K` and residue field `k`, and let `ρ` and `σ` be
-representations of `G` on finitely generated torsion-free `O`-modules, for instance `G`-stable
-lattices, whose scalar extensions to `K` are equivalent. Then the reductions `k ⊗_O M` and
-`k ⊗_O N` have the same class in `G₀(k[G])`. They need not be isomorphic. -/
+/-- *The reduction of a stable lattice is well defined in $`G_0(k[G])`.* Let {lean}`O` be a discrete
+valuation ring with fraction field {lean}`K` and residue field $`k`, and let {lean}`ρ` and {lean}`σ`
+be representations of {lean}`G` on finitely generated torsion-free {lean}`O`-modules, for instance
+{lean}`G`-stable lattices, whose scalar extensions to {lean}`K` are equivalent. Then the reductions
+$`k \otimes_O M` and $`k \otimes_O N` have the same class in $`G_0(k[G])`. They need not be
+isomorphic. -/
 theorem reductionK0_residueField_eq_of_nonempty_equiv_baseChange [IsDomain O]
     [IsDiscreteValuationRing O] (K : Type*) [Field K] [Algebra O K] [IsFractionRing O K]
     [Module.Finite O M] [Module.IsTorsionFree O M] [Module.Finite O N] [Module.IsTorsionFree O N]
@@ -279,9 +288,9 @@ theorem reductionK0_residueField_eq_of_nonempty_equiv_baseChange [IsDomain O]
 variable {K : Type*} [Field K] [Algebra O K] [IsFractionRing O K] [IsDomain O]
   [IsDiscreteValuationRing O]
 
-/-- **Lattices in equivalent representations have the same reduction class.** If `ρ` and `σ`
-are equivalent representations of `G` over `K`, then the reductions of `G`-stable full
-lattices in `ρ` and in `σ` have the same class in `G₀(k[G])`. -/
+/-- *Lattices in equivalent representations have the same reduction class.* If {lean}`ρ` and
+{lean}`σ` are equivalent representations of {lean}`G` over {lean}`K`, then the reductions of
+{lean}`G`-stable full lattices in {lean}`ρ` and in {lean}`σ` have the same class in $`G_0(k[G])`. -/
 theorem reductionK0_eq_of_equiv_of_isFullLattice {V W : Type u} [AddCommGroup V] [Module K V]
     [Module O V] [IsScalarTower O K V] [AddCommGroup W] [Module K W] [Module O W]
     [IsScalarTower O K W] {ρ : Representation K G V} {σ : Representation K G W}
@@ -302,10 +311,10 @@ theorem reductionK0_eq_of_equiv_of_isFullLattice {V W : Type u} [AddCommGroup V]
 
 variable {K : Type*} [Field K] [Algebra O K] [IsFractionRing O K]
 
-/-- **Stable full lattices in one representation have reductions with the same class.** Let
-`O` be a discrete valuation ring with fraction field `K` and residue field `k`, and `L₁`, `L₂`
-two `G`-stable full `O`-lattices in a representation `ρ` over `K`. Then `[k ⊗_O L₁]` and
-`[k ⊗_O L₂]` agree in `G₀(k[G])`. -/
+/-- *Stable full lattices in one representation have reductions with the same class.* Let {lean}`O`
+be a discrete valuation ring with fraction field {lean}`K` and residue field $`k`, and {lean}`L₁`,
+{lean}`L₂` two {lean}`G`-stable full {lean}`O`-lattices in a representation {lean}`ρ` over
+{lean}`K`. Then $`[k \otimes_O L_1]` and $`[k \otimes_O L_2]` agree in $`G_0(k[G])`. -/
 theorem reductionK0_residueField_eq_of_isFullLattice
     {V : Type u} [AddCommGroup V] [Module K V] [Module O V] [IsScalarTower O K V]
     {ρ : Representation K G V} (L₁ L₂ : Subrepresentation (ρ.restrictScalars O))

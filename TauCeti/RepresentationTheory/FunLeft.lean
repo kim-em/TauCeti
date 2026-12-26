@@ -12,65 +12,72 @@ public import Mathlib.RepresentationTheory.Stabilizer
 import Mathlib.Algebra.FiniteSupport.Basic
 import Mathlib.Algebra.Module.BigOperators
 import TauCeti.RepresentationTheory.Stabilizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representations on functions and averaging with a cutoff function
 
-Let a group `G` act on a type `X` and linearly on a module `A` through `ρ`. Then `G` acts on the
-functions `X → A` by translating the argument and acting on the values,
-$$(g \cdot \varphi)(x) = \rho(g)\bigl(\varphi(g^{-1} \cdot x)\bigr),$$
-the representation `Representation.funLeft ρ X`. For the trivial action on `A` this is the
-translation of functions on a `G`-space. Through `Finsupp.lift` it is isomorphic to
-`Representation.linHom (Representation.ofMulAction k G X) ρ`; the function model is the one on
-which a weight `c : X → k` acts pointwise. A function is invariant exactly when
-`φ (g • x) = ρ g (φ x)` for all `g` and `x` (`Representation.mem_invariants_funLeft_iff`): the
-invariant functions are the equivariant maps from `X` into `A`, or the sections of the bundle
-`X × A → X` that commute with the diagonal action. The value of an invariant function at `x` is
-fixed by the stabilizer of `x` (`Representation.stabilizer_le_stabilizer_apply`), and every vector
-fixed by the stabilizer is such a value (`Representation.map_proj_invariants_funLeft`). For
-`X = G ⧸ H` this is the set-level form of the identification of `Hom_G(k[G ⧸ H], A)` with the
-`H`-invariants of `A` (`TauCeti.quotientHomEquivInvariants`).
+Let a group $`G` act on a type $`X` and linearly on a module $`A` through $`\rho`. Then $`G` acts on
+the functions $`X \to A` by translating the argument and acting on the values,
+$$`(g \cdot \varphi)(x) = \rho(g)\bigl(\varphi(g^{-1} \cdot x)\bigr),`
+the representation {forward}`Representation.funLeft` of ρ and X. For the trivial action on $`A` this
+is the translation of functions on a $`G`-space. Through {name}`Finsupp.lift` it is isomorphic to
+{name}`Representation.linHom` of the permutation representation
+{name}`Representation.ofMulAction` of $`G` on $`k[X]` and $`\rho`; the function model is the one on
+which a weight $`c : X \to k` acts pointwise. A function is invariant exactly when
+$`\varphi(g \cdot x) = \rho(g)(\varphi(x))` for all $`g` and $`x`
+({forward}`Representation.mem_invariants_funLeft_iff`): the invariant functions are the equivariant
+maps from $`X` into $`A`, or the sections of the bundle $`X \times A \to X` that commute with the
+diagonal action. The value of an invariant function at $`x` is fixed by the stabilizer of $`x`
+({forward}`Representation.stabilizer_le_stabilizer_apply`), and every vector fixed by the stabilizer
+is such a value ({forward}`Representation.map_proj_invariants_funLeft`). For $`X = G / H` this is
+the set-level form of the identification of $`\operatorname{Hom}_G(k[G / H], A)` with the
+$`H`-invariants of $`A`
+({name (scope := "TauCeti.RepresentationTheory.Induction.Permutation")}`TauCeti.quotientHomEquivInvariants`).
 
-A function `c : X → k` whose translates sum to one, `∑ᶠ g, c (g • x) = 1` for every `x`, such as
-a cutoff function of a proper action of a discrete group, replaces the normalized group sum of a
-finite group. The *cutoff average*
-$$(Q\varphi)(x) = \sum_{g \in G} c(g \cdot x)\, \rho(g)^{-1}\bigl(\varphi(g \cdot x)\bigr)$$
-is a projection onto the invariants (`Representation.isProj_cutoffAverage`). The group `G` need
-not be finite and the action need not be faithful; every element of `G` is counted. For a finite
-group and the constant function `|G|⁻¹` it is the average over the group, the analogue of
-`Representation.averageMap`. The hypothesis on `c` forces each sum to have finitely many nonzero
-terms (`hasFiniteSupport_of_finsum_eq_one`).
+A function $`c : X \to k` whose translates sum to one, $`\sum_{g} c(g \cdot x) = 1` for every $`x`,
+such as a cutoff function of a proper action of a discrete group, replaces the normalized group sum
+of a finite group. The _cutoff average_
+$$`(Q\varphi)(x) = \sum_{g \in G} c(g \cdot x)\, \rho(g)^{-1}\bigl(\varphi(g \cdot x)\bigr)`
+is a projection onto the invariants ({forward}`Representation.isProj_cutoffAverage`). The group $`G`
+need not be finite and the action need not be faithful; every element of $`G` is counted. For a
+finite group and the constant function $`|G|^{-1}` it is the average over the group, the analogue of
+{name}`Representation.averageMap`. The hypothesis on $`c` forces each sum to have finitely many
+nonzero terms ({name}`hasFiniteSupport_of_finsum_eq_one`).
 
-For a finite group and a weight `u : X → ℤ` whose translates add up to `c`,
-`∑_{g ∈ G} u (g • x) = c` for every `x`, the operator `Ψ` multiplying a function pointwise by `u`
-has conjugates adding up to `c`: `∑_g g⁻¹ Ψ g = c`
-(`Representation.sum_funLeft_inv_comp_piMap_comp_funLeft`). This is the hypothesis of the
-version of Higman's criterion up to `c`. Such weights are characterised in
-`TauCeti.MulAction.exists_sum_smul_eq_iff`.
+For a finite group and a weight $`u : X \to \mathbb{Z}` whose translates add up to $`c`,
+$`\sum_{g \in G} u (g \cdot x) = c` for every $`x`, the operator $`\Psi` multiplying a function
+pointwise by $`u` has conjugates adding up to $`c`: $`\sum_g g^{-1} \Psi g = c`
+({forward}`Representation.sum_funLeft_inv_comp_piMap_comp_funLeft`). This is the hypothesis of the
+version of Higman's criterion up to $`c`. Such weights are characterised in
+{name (scope := "TauCeti.GroupTheory.GroupAction.Orbit.StabilizerWeight")}`TauCeti.MulAction.exists_sum_smul_eq_iff`.
 
 ## Main declarations
 
-* `Representation.funLeft ρ X`: the representation of `G` on `X → A`.
-* `Representation.funLeft_trivial_apply`: for the trivial representation on `A`, the translation
-  of functions.
-* `Representation.mem_invariants_funLeft_iff`: the invariant functions.
-* `Representation.le_stabilizer_funLeft_trivial_iff`: for the trivial action on the values, the
-  subgroups fixing a function are those under which it is invariant.
-* `Representation.funLeft_trivial_comp_apply_eq_self`: the same for one element, after
+* {forward}`Representation.funLeft` of ρ and X: the representation of $`G` on $`X \to A`.
+* {forward}`Representation.funLeft_trivial_apply`: for the trivial representation on $`A`, the
+  translation of functions.
+* {forward}`Representation.mem_invariants_funLeft_iff`: the invariant functions.
+* {forward}`Representation.le_stabilizer_funLeft_trivial_iff`: for the trivial action on the values,
+  the subgroups fixing a function are those under which it is invariant.
+* {forward}`Representation.funLeft_trivial_comp_apply_eq_self`: the same for one element, after
   restriction along a group homomorphism.
-* `Representation.map_proj_invariants_funLeft`: the values at `x` of the invariant functions are
-  the invariants of the stabilizer of `x`.
-* `Representation.cutoffAverage`: the average of a function against a function `c` whose
+* {forward}`Representation.map_proj_invariants_funLeft`: the values at $`x` of the invariant
+  functions are the invariants of the stabilizer of $`x`.
+* {forward}`Representation.cutoffAverage`: the average of a function against a function $`c` whose
   translates sum to one.
-* `Representation.isProj_cutoffAverage`: the cutoff average is a projection onto the invariants.
-* `Representation.cutoffAverage_comp`: naturality for pullback along equivariant maps.
-* `Representation.sum_funLeft_inv_comp_piMap_comp_funLeft`: the conjugates of multiplication by a
-  weight whose translates add up to `c` add up to `c`.
+* {forward}`Representation.isProj_cutoffAverage`: the cutoff average is a projection onto the
+  invariants.
+* {forward}`Representation.cutoffAverage_comp`: naturality for pullback along equivariant maps.
+* {forward}`Representation.sum_funLeft_inv_comp_piMap_comp_funLeft`: the conjugates of
+  multiplication by a weight whose translates add up to $`c` add up to $`c`.
 
 ## References
 
 * M. Crainic, *Differentiable and algebroid cohomology, van Est isomorphisms, and characteristic
-  classes*, Comment. Math. Helv. **78** (2003), Section 2, for averaging with cutoff functions of
+  classes*, Comment. Math. Helv. *78* (2003), Section 2, for averaging with cutoff functions of
   proper groupoids.
 -/
 
@@ -87,8 +94,8 @@ section FunLeft
 variable {k G A : Type*} [Semiring k] [Group G] [AddCommMonoid A] [Module k A]
 variable (ρ : Representation k G A) (X : Type*) [MulAction G X]
 
-/-- The representation of `G` on functions `X → A` that translates the argument and acts on the
-values: `(g • φ) x = ρ g (φ (g⁻¹ • x))`. -/
+/-- The representation of {lean}`G` on functions $`X \to A` that translates the argument and acts on
+the values: $`(g \cdot \varphi) x = \rho g (\varphi (g^{-1} \cdot x))`. -/
 def funLeft : Representation k G (X → A) where
   toFun g :=
     { toFun φ x := ρ g (φ (g⁻¹ • x))
@@ -111,15 +118,16 @@ variable {X}
 theorem funLeft_apply (g : G) (φ : X → A) (x : X) : ρ.funLeft X g φ x = ρ g (φ (g⁻¹ • x)) :=
   (rfl)
 
-/-- For the trivial representation on `A`, `Representation.funLeft` only translates the argument:
-`g • φ = φ ∘ (g⁻¹ • ·)`. -/
+/-- For the trivial representation on {lean}`A`, {name}`Representation.funLeft` only translates the
+argument: $`g \cdot \varphi = \varphi \circ (g^{-1} \cdot \cdot)`. -/
 theorem funLeft_trivial_apply (g : G) (φ : X → A) :
     (trivial k G A).funLeft X g φ = fun x ↦ φ (g⁻¹ • x) :=
   (rfl)
 
 variable (k) in
-/-- For the trivial action on the values, a subgroup `H` fixes `φ : X → A` under translation exactly
-when `φ` is `H`-invariant: `φ (h • x) = φ x` for all `h ∈ H` and `x`. -/
+/-- For the trivial action on the values, a subgroup {lean}`H` fixes $`\varphi : X \to A` under
+translation exactly when {lean}`φ` is {lean}`H`-invariant: $`\varphi (h \cdot x) = \varphi x` for
+all $`h \in H` and $`x`. -/
 theorem le_stabilizer_funLeft_trivial_iff {H : Subgroup G} {φ : X → A} :
     H ≤ ((trivial k G A).funLeft X).stabilizer φ ↔ ∀ h ∈ H, ∀ x, φ (h • x) = φ x := by
   refine ⟨fun hH h hh x ↦ ?_, fun hφ h hh ↦ mem_stabilizer.2 (funext fun x ↦ ?_)⟩
@@ -127,9 +135,9 @@ theorem le_stabilizer_funLeft_trivial_iff {H : Subgroup G} {φ : X → A} :
   · simpa using hφ _ (inv_mem hh) x
 
 variable (k) in
-/-- For the trivial action on the values and a group homomorphism `f : H →* G`, the restriction of
-the translation representation along `f` fixes `φ : X → A` at every `h` with
-`φ (f h • x) = φ x` for all `x`. -/
+/-- For the trivial action on the values and a group homomorphism {lean}`f : H →* G`, the
+restriction of the translation representation along {lean}`f` fixes $`\varphi : X \to A` at every
+{lean}`h` with {lean}`∀ x, φ (f h • x) = φ x` for all $`x`. -/
 theorem funLeft_trivial_comp_apply_eq_self {H : Type*} [Group H] (f : H →* G) {h : H}
     {φ : X → A} (hφ : ∀ x, φ (f h • x) = φ x) : ((trivial k G A).funLeft X).comp f h φ = φ :=
   funext fun x ↦ by simpa using (hφ ((f h)⁻¹ • x)).symm
@@ -141,9 +149,10 @@ section CutoffAverage
 variable {k G A : Type*} [CommSemiring k] [Group G] [AddCommMonoid A] [Module k A]
 variable (ρ : Representation k G A) {X : Type*} [MulAction G X] {c : X → k}
 
-/-- The average `x ↦ ∑ᶠ g, c (g • x) • ρ g⁻¹ (φ (g • x))` of a function `φ : X → A` against a
-function `c` whose translates sum to one. It is a projection onto the invariants of
-`Representation.funLeft ρ X` (`Representation.isProj_cutoffAverage`). -/
+/-- The average {lean}`fun (φ : X → A) (x : X) ↦ ∑ᶠ g, c (g • x) • ρ g⁻¹ (φ (g • x))` of a function
+$`\varphi : X \to A` against a function {lean}`c` whose translates sum to one. It is a projection
+onto the invariants of {lean}`Representation.funLeft ρ X`
+({forward}`Representation.isProj_cutoffAverage`). -/
 def cutoffAverage (hc : ∀ x, ∑ᶠ g : G, c (g • x) = 1) : (X → A) →ₗ[k] X → A where
   toFun φ x := ∑ᶠ g : G, c (g • x) • ρ g⁻¹ (φ (g • x))
   map_add' φ ψ := by
@@ -162,9 +171,9 @@ theorem cutoffAverage_apply (hc : ∀ x, ∑ᶠ g : G, c (g • x) = 1) (φ : X 
     ρ.cutoffAverage hc φ x = ∑ᶠ g : G, c (g • x) • ρ g⁻¹ (φ (g • x)) :=
   (rfl)
 
-/-- **Naturality of the cutoff average for pullback.** Pulling a function back along an
-equivariant map `π : Y → X` commutes with the cutoff average, for the pulled-back weight
-`c ∘ π`. -/
+/-- *Naturality of the cutoff average for pullback.* Pulling a function back along an
+equivariant map $`\pi : Y \to X` commutes with the cutoff average, for the pulled-back weight
+$`c \circ \pi`. -/
 theorem cutoffAverage_comp {Y : Type*} [MulAction G Y] (hc : ∀ x, ∑ᶠ g : G, c (g • x) = 1)
     (π : Y →[G] X) (hc' : ∀ y, ∑ᶠ g : G, (c ∘ π) (g • y) = 1) (φ : X → A) :
     ρ.cutoffAverage hc' (φ ∘ π) = ρ.cutoffAverage hc φ ∘ π := by
@@ -178,8 +187,8 @@ section Ring
 variable {k G A : Type*} [CommRing k] [Group G] [AddCommGroup A] [Module k A]
 variable (ρ : Representation k G A) {X : Type*} [MulAction G X]
 
-/-- A function `φ : X → A` is invariant under `Representation.funLeft ρ X` exactly when it is
-equivariant, `φ (g • x) = ρ g (φ x)`. -/
+/-- A function $`\varphi : X \to A` is invariant under {lean}`Representation.funLeft ρ X` exactly
+when it is equivariant, $`\varphi(g \cdot x) = \rho(g)(\varphi(x))`. -/
 theorem mem_invariants_funLeft_iff {φ : X → A} :
     φ ∈ (ρ.funLeft X).invariants ↔ ∀ (g : G) (x : X), φ (g • x) = ρ g (φ x) := by
   simp only [mem_invariants, funext_iff, funLeft_apply]
@@ -187,14 +196,14 @@ theorem mem_invariants_funLeft_iff {φ : X → A} :
   · simpa using (h g (g • x)).symm
   · rw [← h, smul_inv_smul]
 
-/-- The value at `x` of an invariant function is fixed by the stabilizer of `x`. -/
+/-- The value at {lean}`x` of an invariant function is fixed by the stabilizer of {lean}`x`. -/
 theorem stabilizer_le_stabilizer_apply {φ : X → A} (hφ : φ ∈ (ρ.funLeft X).invariants) (x : X) :
     MulAction.stabilizer G x ≤ ρ.stabilizer (φ x) := fun g hg ↦ by
   rw [mem_stabilizer, ← (mem_invariants_funLeft_iff ρ).1 hφ, MulAction.mem_stabilizer_iff.1 hg]
 
-/-- The values at `x` of the invariant functions `X → A` are exactly the vectors fixed by the
-stabilizer of `x`. An invariant vector `w` is the value of the function sending `g • x` to
-`ρ g w` and vanishing off the orbit of `x`. -/
+/-- The values at {lean}`x` of the invariant functions $`X \to A` are exactly the vectors fixed by
+the stabilizer of {lean}`x`. An invariant vector $`w` is the value of the function sending
+$`g \cdot x` to $`\rho g w` and vanishing off the orbit of {lean}`x`. -/
 theorem map_proj_invariants_funLeft (x : X) :
     (ρ.funLeft X).invariants.map (LinearMap.proj x) =
       invariants (ρ.comp (MulAction.stabilizer G x).subtype) := by
@@ -220,7 +229,7 @@ theorem map_proj_invariants_funLeft (x : X) :
       hy ⟨h⁻¹ * g, by rw [mul_smul, hg, inv_smul_smul]⟩
     simp only [φ, extend_apply' _ _ _ hy, extend_apply' _ _ _ hy', Pi.zero_apply, map_zero]
 
-/-- **The cutoff average is a projection onto the invariants.** Its values are invariant
+/-- *The cutoff average is a projection onto the invariants.* Its values are invariant
 functions, and it fixes every invariant function. -/
 theorem isProj_cutoffAverage {c : X → k} (hc : ∀ x, ∑ᶠ g : G, c (g • x) = 1) :
     LinearMap.IsProj (ρ.funLeft X).invariants (ρ.cutoffAverage hc) where
@@ -245,9 +254,10 @@ section Weight
 variable {k G A : Type*} [Semiring k] [Group G] [Fintype G] [AddCommGroup A] [Module k A]
 variable (ρ : Representation k G A) {X : Type*} [MulAction G X]
 
-/-- **Conjugates of multiplication by a weight.** If `u : X → ℤ` satisfies
-`∑_g u (g • x) = c` for every `x`, the operator `Ψ` multiplying a function `X → A` pointwise by
-`u` satisfies `∑_g g⁻¹ Ψ g = c` for the representation `Representation.funLeft ρ X`. -/
+/-- *Conjugates of multiplication by a weight.* If $`u : X \to \mathbb{Z}` satisfies
+$`\sum_g u (g \cdot x) = c` for every $`x`, the operator $`\Psi` multiplying a function $`X \to A`
+pointwise by {lean}`u` satisfies $`\sum_g g^{-1} \Psi g = c` for the representation
+{lean}`Representation.funLeft ρ X`. -/
 theorem sum_funLeft_inv_comp_piMap_comp_funLeft {u : X → ℤ} {c : ℤ}
     (hu : ∀ x, ∑ g : G, u (g • x) = c) :
     ∑ g : G, ρ.funLeft X g⁻¹ ∘ₗ LinearMap.piMap (fun x ↦ u x • (LinearMap.id : A →ₗ[k] A)) ∘ₗ

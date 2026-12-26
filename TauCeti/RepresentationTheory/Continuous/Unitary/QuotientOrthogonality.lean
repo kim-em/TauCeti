@@ -17,6 +17,8 @@ import TauCeti.MeasureTheory.Function.RankOne
 import TauCeti.RepresentationTheory.Continuous.Schur
 import TauCeti.Topology.Algebra.Module.Trace
 
+set_option doc.verso true
+
 /-!
 # Coordinate orthogonality for equivariant functions on an orbit space
 
@@ -25,14 +27,16 @@ has scalar second moment. This still holds for a quotient integral when the func
 by a phase along the orbits: its rank-one operator descends to the orbit space even though the
 function itself need not. The trace of the second moment fixes the scalar. In particular, if the
 integrated squared norm is the dimension, the coordinates in an orthonormal basis have identity
-Gram matrix. If it is at most the dimension, the second moment is a scalar in `[0, 1]` times the
+Gram matrix. If it is at most the dimension, the second moment is a scalar in $`[0, 1]` times the
 identity, and testing against a fixed vector is a contraction. This covers a cutoff equivariant
 for the same representation with no greater squared norm.
 
 This is the Schur lemma argument used for cut and uncut Bessel functions in
-`New/Spanning/Bessel/Orthonormality.lean` of [lsernau/grh-lean][short-proof].
+[New/Spanning/Bessel/Orthonormality.lean][Orthonormality] of [lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/Orthonormality.lean
+
+[Orthonormality]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/Orthonormality.lean
 -/
 
 public section
@@ -57,8 +61,8 @@ variable {H K X V : Type*} [Group H] [Group K] [MeasurableSpace H] [MeasurableSp
   (hW : StronglyMeasurable W) (hL2 : Integrable (fun x ↦ ‖W x‖ ^ 2) (ν.cutoffMeasure μ))
 
 include hπ hirr hσ hT hcompat hphase hcov hW in
-/-- The quotient second-moment operator is scalar for an equivariant function of irreducible
-unitary type. The transformations `T k` may act nontrivially on the orbit group via `σ k`. -/
+/-- The quotient second-moment operator is scalar for an equivariant function of irreducible unitary
+type. The transformations $`T(k)` may act nontrivially on the orbit group via $`\sigma k`. -/
 theorem integral_rankOne_cutoffMeasure_eq_smul_id :
     (∫ x, rankOne ℂ (W x) (W x) ∂ν.cutoffMeasure μ) =
       ((↑(∫ x, ‖W x‖ ^ 2 ∂ν.cutoffMeasure μ) : ℂ) / Module.finrank ℂ V) •
@@ -104,10 +108,10 @@ theorem integral_rankOne_cutoffMeasure_eq_smul_id :
   simpa only [A, ← traceCLM_apply, htrace, div_eq_mul_inv, mul_comm] using hA
 
 include hπ hirr hσ hT hcompat hphase hcov hW in
-/-- If the total squared norm is at most the dimension, the quotient second-moment operator is `c`
-times the identity for some `c ∈ [0, 1]`. No integrability is assumed: if `‖W‖²` is not
-integrable, both integrals are `0`, `hle` holds trivially and the conclusion holds with
-`c = 0`. -/
+/-- If the total squared norm is at most the dimension, the quotient second-moment operator is $`c`
+times the identity for some $`c \in [0, 1]`. No integrability is assumed: if $`\|W\|^2` is not
+integrable, both integrals are $`0`, {lean}`hle` holds trivially and the conclusion holds with
+$`c = 0`. -/
 theorem exists_integral_rankOne_cutoffMeasure_eq_smul_id
     (hle : (∫ x, ‖W x‖ ^ 2 ∂ν.cutoffMeasure μ) ≤ Module.finrank ℂ V) :
     ∃ c ∈ Set.Icc (0 : ℝ) 1,
@@ -136,7 +140,7 @@ theorem integral_inner_mul_inner_cutoffMeasure (v w : V) :
 
 include hπ hirr hσ hT hcompat hphase hcov hW hL2 in
 /-- If the total squared norm is at most the dimension, testing the vector-valued function
-against a fixed vector is an `L²` contraction. This applies to cut Bessel functions. -/
+against a fixed vector is an $`L^2` contraction. This applies to cut Bessel functions. -/
 theorem integral_norm_inner_sq_cutoffMeasure_le (v : V)
     (hle : (∫ x, ‖W x‖ ^ 2 ∂ν.cutoffMeasure μ) ≤ Module.finrank ℂ V) :
     (∫ x, ‖⟪v, W x⟫_ℂ‖ ^ 2 ∂ν.cutoffMeasure μ) ≤ ‖v‖ ^ 2 := by

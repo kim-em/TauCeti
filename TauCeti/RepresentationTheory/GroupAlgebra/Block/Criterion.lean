@@ -9,35 +9,42 @@ public import TauCeti.Algebra.MonoidAlgebra.Basic
 public import TauCeti.Algebra.MonoidAlgebra.Eigenvector
 public import TauCeti.RepresentationTheory.CharacterTable.ClassSum.Basis
 public import TauCeti.RepresentationTheory.GroupAlgebra.Block.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Criteria for block idempotents
 
-Criteria for an element of the centre of a group algebra `k[G]` of a finite group to be a block
-idempotent (`TauCeti.IsBlockIdempotent`), suited to explicit computations.
+Criteria for an element of the centre of a group algebra $`k[G]` of a finite group to be a block
+idempotent ({name}`TauCeti.IsBlockIdempotent`), suited to explicit computations.
 
 The coefficients of a central element are constant on conjugacy classes
-(`TauCeti.center_coeff_eq_of_isConj`), so for any map `cls : G → ι` identifying only conjugate
-elements they factor through `cls` (`TauCeti.exists_center_coeff_eq_comp`). Multiplication in
-`k[G]` is convolution of coefficient functions (`MonoidAlgebra.coeff_mul_eq_sum`), so the
-idempotents of the centre absorbed by a central element `b` are the idempotent functions `ψ ∘ cls`
-absorbed by the coefficient function of `b`. When `G`, `ι` and `k` are finite these conditions are
-decidable, which gives a criterion for `b` to be a block idempotent
-(`TauCeti.isBlockIdempotent_of_coeff`) and one for `b` to be the only block idempotent
-(`TauCeti.eq_of_isBlockIdempotent_of_coeff`).
+({name}`TauCeti.center_coeff_eq_of_isConj`), so for any map $`\operatorname{cls} : G \to \iota`
+identifying only conjugate elements they factor through $`\operatorname{cls}`
+({name}`TauCeti.exists_center_coeff_eq_comp`). Multiplication in $`k[G]` is convolution of
+coefficient functions ({name}`MonoidAlgebra.coeff_mul_eq_sum`), so the idempotents of the centre
+absorbed by a central element $`b` are the idempotent functions $`\psi \circ \operatorname{cls}`
+absorbed by the coefficient function of $`b`. When $`G`, $`\iota` and $`k` are finite these
+conditions are decidable, which gives a criterion for $`b` to be a block idempotent
+({forward}`TauCeti.isBlockIdempotent_of_coeff`) and one for $`b` to be the only block idempotent
+({forward}`TauCeti.eq_of_isBlockIdempotent_of_coeff`).
 
-A central element `b` on which every `g ∈ G` acts by a scalar `c(g)` spans its block algebra
-`b k[G] = k b` (`TauCeti.mul_eq_smul_of_mul_of_eq_smul`). Over a domain it is a block idempotent
-when its coefficient at `1` is `1` and `∑ g, b(g) c(g) = 1`
-(`TauCeti.isBlockIdempotent_of_mul_of_eq_smul`). Every class sum then acts on `b` by a scalar
-(`TauCeti.exists_mul_classSumCenter_of_mul_of_eq_smul`).
+A central element $`b` on which every $`g \in G` acts by a scalar $`c(g)` spans its block algebra
+$`b\, k[G] = k\, b` ({name}`TauCeti.mul_eq_smul_of_mul_of_eq_smul`). Over a domain it is a block
+idempotent when its coefficient at $`1` is $`1` and $`\sum_g b(g) c(g) = 1`
+({forward}`TauCeti.isBlockIdempotent_of_mul_of_eq_smul`). Every class sum then acts on $`b` by a
+scalar ({forward}`TauCeti.exists_mul_classSumCenter_of_mul_of_eq_smul`).
 
 ## Main results
 
-* `TauCeti.isBlockIdempotent_of_coeff`: a block criterion on coefficient functions.
-* `TauCeti.eq_of_isBlockIdempotent_of_coeff`: a uniqueness criterion on coefficient functions.
-* `TauCeti.isBlockIdempotent_of_mul_of_eq_smul`: blocks whose block algebra is the line `k b`.
-* `TauCeti.exists_mul_classSumCenter_of_mul_of_eq_smul`: class sums act on such `b` by scalars.
+* {forward}`TauCeti.isBlockIdempotent_of_coeff`: a block criterion on coefficient functions.
+* {forward}`TauCeti.eq_of_isBlockIdempotent_of_coeff`: a uniqueness criterion on coefficient
+  functions.
+* {forward}`TauCeti.isBlockIdempotent_of_mul_of_eq_smul`: blocks whose block algebra is the line
+  $`k\, b`.
+* {forward}`TauCeti.exists_mul_classSumCenter_of_mul_of_eq_smul`: class sums act on such $`b` by
+  scalars.
 -/
 
 public section
@@ -48,11 +55,11 @@ namespace TauCeti
 
 variable {k G : Type*} [CommSemiring k] [Group G] [Fintype G]
 
-/-- **A block criterion on coefficients.** Let `cls : G → ι` identify only conjugate elements, so
-that central elements are functions of `cls`. A central element `b` with coefficient function `χ`
-is a block idempotent if `χ` is idempotent and nonzero for the convolution product and every
-idempotent function `ψ ∘ cls` absorbed by `χ` is `0` or `χ`. For finite `G`, `ι` and `k` these
-conditions are decidable. -/
+/-- *A block criterion on coefficients.* Let {lean}`cls : G → ι` identify only conjugate elements,
+so that central elements are functions of {lean}`cls`. A central element {lean}`b` with coefficient
+function {lean}`χ` is a block idempotent if {lean}`χ` is idempotent and nonzero for the convolution
+product and every idempotent function $`\psi \circ \operatorname{cls}` absorbed by {lean}`χ` is $`0`
+or {lean}`χ`. For finite {lean}`G`, {lean}`ι` and {lean}`k` these conditions are decidable. -/
 theorem isBlockIdempotent_of_coeff {ι : Type*} (cls : G → ι)
     (hcls : ∀ g h, cls g = cls h → IsConj g h)
     {b : Subalgebra.center k (MonoidAlgebra k G)} {χ : G → k}
@@ -80,10 +87,10 @@ theorem isBlockIdempotent_of_coeff {ι : Type*} (cls : G → ι)
     · exact Subtype.ext (ext (DFunLike.coe_injective (hψ.trans h0)))
     · exact Subtype.ext (ext (DFunLike.coe_injective (hψ.trans (h1.trans hb.symm))))
 
-/-- **A uniqueness criterion on coefficients.** Let `cls : G → ι` identify only conjugate
-elements. If every nonzero idempotent function `ψ ∘ cls` for the convolution product is the
-coefficient function `χ` of a central element `c`, then every block idempotent of `k[G]` is
-`c`. -/
+/-- *A uniqueness criterion on coefficients.* Let {lean}`cls : G → ι` identify only conjugate
+elements. If every nonzero idempotent function $`\psi \circ \operatorname{cls}` for the convolution
+product is the coefficient function {lean}`χ` of a central element {lean}`c`, then every block
+idempotent of $`k[G]` is {lean}`c`. -/
 theorem eq_of_isBlockIdempotent_of_coeff {ι : Type*} (cls : G → ι)
     (hcls : ∀ g h, cls g = cls h → IsConj g h)
     {c : Subalgebra.center k (MonoidAlgebra k G)} {χ : G → k}
@@ -101,9 +108,10 @@ theorem eq_of_isBlockIdempotent_of_coeff {ι : Type*} (cls : G → ι)
     DFunLike.coe_injective (hψ.trans h0)
   exact Subtype.ext (ext (DFunLike.coe_injective (hψ.trans ((h ψ hidem hne).trans hc.symm))))
 
-/-- **Blocks with one-dimensional block algebra.** Over a domain `k`, a central element `b` with
-`b g = c(g) b` for every `g`, coefficient `1` at the identity and `∑ g, b(g) c(g) = 1` is a block
-idempotent: the block algebra `b k[G]` is the line `k b`. -/
+/-- *Blocks with one-dimensional block algebra.* Over a domain {lean}`k`, a central element
+{lean}`b` with $`b g = c(g) b` for every $`g`, coefficient $`1` at the identity and
+$`\sum_g b(g) c(g) = 1` is a block idempotent: the block algebra $`b\, k[G]` is the line $`k\, b`.
+-/
 theorem isBlockIdempotent_of_mul_of_eq_smul [IsDomain k]
     {b : Subalgebra.center k (MonoidAlgebra k G)} (c : G → k)
     (hc : ∀ g, (b : MonoidAlgebra k G) * of k G g = c g • (b : MonoidAlgebra k G))
@@ -128,8 +136,8 @@ theorem isBlockIdempotent_of_mul_of_eq_smul [IsDomain k]
     · exact .inr (Subtype.ext (by rw [hfs, h1, one_smul]))
 
 
-/-- **Class sums act on a common eigenvector by scalars.** If every `g` acts on a central element
-`b` by a scalar, `b g = c(g) b`, then so does every class sum. -/
+/-- *Class sums act on a common eigenvector by scalars.* If every $`g` acts on a central element
+{lean}`b` by a scalar, $`b g = c(g) b`, then so does every class sum. -/
 theorem exists_mul_classSumCenter_of_mul_of_eq_smul [DecidableEq G]
     {b : Subalgebra.center k (MonoidAlgebra k G)} (c : G → k)
     (hc : ∀ g, (b : MonoidAlgebra k G) * of k G g = c g • (b : MonoidAlgebra k G))

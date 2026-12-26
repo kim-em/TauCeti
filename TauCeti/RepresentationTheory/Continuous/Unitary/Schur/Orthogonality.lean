@@ -10,44 +10,51 @@ public import TauCeti.RepresentationTheory.Continuous.Unitary.FormalDegree
 public import TauCeti.RepresentationTheory.Continuous.Unitary.SquareIntegrable
 public import Mathlib.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient maps and Schur orthogonality for a representation with a formal degree
 
-Let `π` be a representation of a group `G` on a Hilbert space `V`, strongly continuous
-(`g ↦ π g v` is continuous for every `v`), with a formal degree `d` for a measure `μ` on `G`
-(`ContRepresentation.HasFormalDegree π μ d`): `∫ |⟪π(g) v, w⟫|² dμ(g) = ‖v‖² ‖w‖² / d`. Then every
-matrix coefficient lies in `L²(μ)`, and:
+Let $`\pi` be a representation of a group $`G` on a Hilbert space $`V`, strongly continuous
+($`g \mapsto \pi g v` is continuous for every $`v`), with a formal degree $`d` for a measure $`\mu`
+on $`G` ({name}`ContRepresentation.HasFormalDegree`):
+$`\int |\langle \pi(g) v, w \rangle|^2 \, d\mu(g) = \|v\|^2 \|w\|^2 / d`. Then every matrix
+coefficient lies in $`L^2(\mu)`, and:
 
-* for fixed `v`, the **coefficient map** `w ↦ ⟪π(·) v, w⟫ : V → L²(μ)`
-  (`ContRepresentation.HasFormalDegree.matrixCoeffLp`) is linear with
-  `‖⟪π(·) v, w⟫‖₂ = ‖v‖ ‖w‖ / √d`; for a unit vector `v`, the **normalized coefficient map**
-  `w ↦ √d ⟪π(·) v, w⟫` is a linear isometry
-  (`ContRepresentation.HasFormalDegree.normalizedMatrixCoeffLp`);
-* the **Schur orthogonality relations** hold in each pair of vectors separately:
-  `∫ conj ⟪π(g) v, w₁⟫ ⟪π(g) v, w₂⟫ dμ = ‖v‖² ⟪w₁, w₂⟫ / d`
-  (`ContRepresentation.HasFormalDegree.integral_conj_inner_mul_inner_right`) and
-  `∫ conj ⟪π(g) v₁, w⟫ ⟪π(g) v₂, w⟫ dμ = ⟪v₂, v₁⟫ ‖w‖² / d`
-  (`ContRepresentation.HasFormalDegree.integral_conj_inner_mul_inner_left`), by polarization of
-  the defining identity;
-* over `ℂ`, the full relations
-  `∫ conj ⟪π(g) v₁, w₁⟫ ⟪π(g) v₂, w₂⟫ dμ = ⟪v₂, v₁⟫ ⟪w₁, w₂⟫ / d`
-  (`ContRepresentation.HasFormalDegree.integral_conj_inner_mul_inner`), by a second polarization:
-  for fixed `v₁, v₂` both sides are sesquilinear in `(w₁, w₂)` and agree on the diagonal.
+* for fixed $`v`, the *coefficient map*
+  $`w \mapsto \langle \pi(\cdot) v, w \rangle : V \to L^2(\mu)`
+  ({forward}`ContRepresentation.HasFormalDegree.matrixCoeffLp`) is linear with
+  $`\|\langle \pi(\cdot) v, w \rangle\|_2 = \|v\| \|w\| / \sqrt{d}`; for a unit vector $`v`, the
+  *normalized coefficient map* $`w \mapsto \sqrt{d} \langle \pi(\cdot) v, w \rangle` is a linear
+  isometry ({forward}`ContRepresentation.HasFormalDegree.normalizedMatrixCoeffLp`);
+* the *Schur orthogonality relations* hold in each pair of vectors separately:
+  $`\int \overline{\langle \pi(g) v, w_1 \rangle} \langle \pi(g) v, w_2 \rangle \, d\mu = \|v\|^2 \langle w_1, w_2 \rangle / d`
+  ({forward}`ContRepresentation.HasFormalDegree.integral_conj_inner_mul_inner_right`) and
+  $`\int \overline{\langle \pi(g) v_1, w \rangle} \langle \pi(g) v_2, w \rangle \, d\mu = \langle v_2, v_1 \rangle \|w\|^2 / d`
+  ({forward}`ContRepresentation.HasFormalDegree.integral_conj_inner_mul_inner_left`), by
+  polarization of the defining identity;
+* over $`\mathbb{C}`, the full relations
+  $`\int \overline{\langle \pi(g) v_1, w_1 \rangle} \langle \pi(g) v_2, w_2 \rangle \, d\mu = \langle v_2, v_1 \rangle \langle w_1, w_2 \rangle / d`
+  ({forward}`ContRepresentation.HasFormalDegree.integral_conj_inner_mul_inner`), by a second
+  polarization: for fixed $`v_1, v_2` both sides are sesquilinear in $`(w_1, w_2)` and agree on the
+  diagonal.
 
-The full relations need complex scalars: the rotation representation of `SO(2)` on `ℝ²` satisfies
-the defining identity with `d = 2` for normalized Haar measure, while
-`∫ ⟪R_θ e₁, e₁⟫ ⟪R_θ e₂, e₂⟫ dθ = ∫ cos² θ dθ = 1/2` although `⟪e₁, e₂⟫ = 0`.
+The full relations need complex scalars: the rotation representation of $`\operatorname{SO}(2)` on
+$`\mathbb{R}^2` satisfies the defining identity with $`d = 2` for normalized Haar measure, while
+$`\int \langle R_\theta e_1, e_1 \rangle \langle R_\theta e_2, e_2 \rangle \, d\theta = \int \cos^2 \theta \, d\theta = 1/2`
+although $`\langle e_1, e_2 \rangle = 0`.
 
 For a square-integrable irreducible unitary representation of a unimodular locally compact group
 the existence of a formal degree is Schur orthogonality itself
-(`ContRepresentation.IsTopologicallyIrreducible.exists_hasFormalDegree` in
-`TauCeti/RepresentationTheory/Continuous/Unitary/SquareIntegrable.lean`); this file derives the
+({name}`ContRepresentation.IsTopologicallyIrreducible.exists_hasFormalDegree` in
+{module}`TauCeti.RepresentationTheory.Continuous.Unitary.SquareIntegrable`); this file derives the
 coefficient maps and the polarized relations from it.
 
 ## References
 
-* Goodman–de la Harpe–Jones, *Coxeter Graphs and Towers of Algebras*, §3.3, pp. 142–148
+* Goodman–de la Harpe–Jones, _Coxeter Graphs and Towers of Algebras_, §3.3, pp. 142–148
   (square-integrable representations and their formal degrees).
 -/
 
@@ -69,8 +76,8 @@ namespace HasFormalDegree
 variable (h : HasFormalDegree π μ d) (hπ : ∀ v, Continuous fun g ↦ π g v)
 include h hπ
 
-/-- The `L²` norm of a matrix coefficient of a representation with formal degree `d` is
-`‖v‖ ‖w‖ / √d`. -/
+/-- The $`L^2` norm of a matrix coefficient of a representation with formal degree {lean}`d` is
+$`\|v\| \|w\| / \sqrt{d}`. -/
 theorem eLpNorm_inner (v w : V) :
     eLpNorm (fun g ↦ ⟪π g v, w⟫_𝕜) 2 μ = ENNReal.ofReal (‖v‖ * ‖w‖ / √d) := by
   rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal two_ne_zero ENNReal.ofNat_ne_top
@@ -94,34 +101,35 @@ integrable. -/
 theorem mem_squareIntegrableVectors (v : V) : v ∈ π.squareIntegrableVectors μ :=
   ContRepresentation.mem_squareIntegrableVectors.2 (h.memLp_inner hπ v)
 
-/-- The **coefficient map** of `v`: `w ↦ ⟪π(·) v, w⟫` as a linear map into `L²(μ)`, the
-coefficient map `ContRepresentation.coeffLp` of the square-integrable vector `v`. -/
+/-- The *coefficient map* of {lean}`v`: $`w \mapsto \langle \pi(\cdot) v, w \rangle` as a linear map
+into $`L^2(\mu)`, the coefficient map {name}`ContRepresentation.coeffLp` of the square-integrable
+vector {lean}`v`. -/
 noncomputable def matrixCoeffLp (v : V) : V →ₗ[𝕜] Lp 𝕜 2 μ :=
   coeffLp (h.mem_squareIntegrableVectors hπ v)
 
-/-- The coefficient map of `v` is the coefficient map `ContRepresentation.coeffLp` of `v` as a
-square-integrable vector, so the `coeffLp` API applies to it. -/
+/-- The coefficient map of {lean}`v` is the coefficient map {name}`ContRepresentation.coeffLp` of
+{lean}`v` as a square-integrable vector, so the {name}`coeffLp` API applies to it. -/
 theorem matrixCoeffLp_eq_coeffLp (v : V) :
     h.matrixCoeffLp hπ v = coeffLp (h.mem_squareIntegrableVectors hπ v) :=
   (rfl)
 
-/-- `h.matrixCoeffLp hπ v w` is `g ↦ ⟪π g v, w⟫` as an element of `L²(μ)`. -/
+/-- {lean}`h.matrixCoeffLp hπ v w` is {lean}`fun g ↦ ⟪π g v, w⟫_𝕜` as an element of $`L^2(\mu)`. -/
 theorem matrixCoeffLp_apply (v w : V) :
     h.matrixCoeffLp hπ v w = (h.memLp_inner hπ v w).toLp _ := by
   rw [matrixCoeffLp_eq_coeffLp, coeffLp_apply]
 
-/-- `h.matrixCoeffLp hπ v w` is the class of `g ↦ ⟪π g v, w⟫`. -/
+/-- {lean}`h.matrixCoeffLp hπ v w` is the class of {lean}`fun g ↦ ⟪π g v, w⟫_𝕜`. -/
 theorem coeFn_matrixCoeffLp (v w : V) : h.matrixCoeffLp hπ v w =ᵐ[μ] fun g ↦ ⟪π g v, w⟫_𝕜 := by
   rw [matrixCoeffLp_eq_coeffLp]
   exact coeFn_coeffLp _ w
 
-/-- The coefficient map multiplies norms by `‖v‖ / √d`. -/
+/-- The coefficient map multiplies norms by $`\|v\| / \sqrt{d}`. -/
 @[simp]
 theorem norm_matrixCoeffLp (v w : V) : ‖h.matrixCoeffLp hπ v w‖ = ‖v‖ * ‖w‖ / √d := by
   rw [matrixCoeffLp_apply, Lp.norm_toLp, h.eLpNorm_inner hπ,
     ENNReal.toReal_ofReal (by have := h.pos; positivity)]
 
-/-- The `L²` inner product of two coefficient classes is the integral of the product of the
+/-- The $`L^2` inner product of two coefficient classes is the integral of the product of the
 conjugate of the first coefficient with the second. -/
 theorem inner_matrixCoeffLp_matrixCoeffLp_eq_integral (v₁ v₂ w₁ w₂ : V) :
     ⟪h.matrixCoeffLp hπ v₁ w₁, h.matrixCoeffLp hπ v₂ w₂⟫_𝕜 =
@@ -129,23 +137,25 @@ theorem inner_matrixCoeffLp_matrixCoeffLp_eq_integral (v₁ v₂ w₁ w₂ : V) 
   rw [matrixCoeffLp_eq_coeffLp, matrixCoeffLp_eq_coeffLp]
   exact inner_coeffLp_coeffLp_eq_integral _ _ w₁ w₂
 
-/-- **Schur orthogonality in the second vectors**, `L²` form:
-`⟪⟪π(·) v, w₁⟫, ⟪π(·) v, w₂⟫⟫ = (‖v‖² / d) ⟪w₁, w₂⟫`. -/
+/-- *Schur orthogonality in the second vectors*, $`L^2` form:
+$`\langle \langle \pi(\cdot) v, w_1 \rangle, \langle \pi(\cdot) v, w_2 \rangle \rangle = (\|v\|^2 / d) \langle w_1, w_2 \rangle`.
+-/
 theorem inner_matrixCoeffLp_matrixCoeffLp_right (v w₁ w₂ : V) :
     ⟪h.matrixCoeffLp hπ v w₁, h.matrixCoeffLp hπ v w₂⟫_𝕜 =
       ((‖v‖ ^ 2 / d : ℝ) : 𝕜) * ⟪w₁, w₂⟫_𝕜 := by
   rw [LinearMap.inner_map_map_of_norm_map_eq_mul (h.matrixCoeffLp hπ v) (c := ‖v‖ / √d)
     (fun w ↦ by rw [h.norm_matrixCoeffLp hπ]; ring), div_pow, Real.sq_sqrt h.pos.le]
 
-/-- **Schur orthogonality in the second vectors**:
-`∫ conj ⟪π(g) v, w₁⟫ ⟪π(g) v, w₂⟫ dμ = ‖v‖² ⟪w₁, w₂⟫ / d`. -/
+/-- *Schur orthogonality in the second vectors*:
+$`\int \overline{\langle \pi(g) v, w_1 \rangle} \langle \pi(g) v, w_2 \rangle \, d\mu = \|v\|^2 \langle w_1, w_2 \rangle / d`.
+-/
 theorem integral_conj_inner_mul_inner_right (v w₁ w₂ : V) :
     ∫ g, conj ⟪π g v, w₁⟫_𝕜 * ⟪π g v, w₂⟫_𝕜 ∂μ = ((‖v‖ ^ 2 / d : ℝ) : 𝕜) * ⟪w₁, w₂⟫_𝕜 := by
   rw [← h.inner_matrixCoeffLp_matrixCoeffLp_eq_integral hπ,
     h.inner_matrixCoeffLp_matrixCoeffLp_right hπ]
 
-/-- The **normalized coefficient map** of a unit vector `v`, `w ↦ √d ⟪π(·) v, w⟫`, is a linear
-isometry into `L²(μ)`. -/
+/-- The *normalized coefficient map* of a unit vector {lean}`v`,
+$`w \mapsto \sqrt{d} \langle \pi(\cdot) v, w \rangle`, is a linear isometry into $`L^2(\mu)`. -/
 noncomputable def normalizedMatrixCoeffLp (v : V) (hv : ‖v‖ = 1) : V →ₗᵢ[𝕜] Lp 𝕜 2 μ where
   toLinearMap := ((√d : ℝ) : 𝕜) • h.matrixCoeffLp hπ v
   norm_map' w := by
@@ -153,13 +163,14 @@ noncomputable def normalizedMatrixCoeffLp (v : V) (hv : ‖v‖ = 1) : V →ₗ�
       abs_of_nonneg (Real.sqrt_nonneg d)]
     field_simp [(Real.sqrt_pos.2 h.pos).ne']
 
-/-- The normalized coefficient map is `√d` times the coefficient map. -/
+/-- The normalized coefficient map is $`\sqrt{d}` times the coefficient map. -/
 @[simp]
 theorem normalizedMatrixCoeffLp_apply (v : V) (hv : ‖v‖ = 1) (w : V) :
     h.normalizedMatrixCoeffLp hπ v hv w = ((√d : ℝ) : 𝕜) • h.matrixCoeffLp hπ v w :=
   (rfl)
 
-/-- `h.normalizedMatrixCoeffLp hπ v hv w` is the class of `g ↦ √d ⟪π g v, w⟫`. -/
+/-- {lean}`h.normalizedMatrixCoeffLp hπ v hv w` is the class of
+{lean}`fun g ↦ ((√d : ℝ) : 𝕜) * ⟪π g v, w⟫_𝕜`. -/
 theorem coeFn_normalizedMatrixCoeffLp (v : V) (hv : ‖v‖ = 1) (w : V) :
     h.normalizedMatrixCoeffLp hπ v hv w =ᵐ[μ] fun g ↦ ((√d : ℝ) : 𝕜) * ⟪π g v, w⟫_𝕜 := by
   rw [normalizedMatrixCoeffLp_apply]
@@ -167,22 +178,23 @@ theorem coeFn_normalizedMatrixCoeffLp (v : V) (hv : ‖v‖ = 1) (w : V) :
     h.coeFn_matrixCoeffLp hπ v w] with g h₁ h₂
   rw [h₁, Pi.smul_apply, h₂, smul_eq_mul]
 
-/-- The `L²` norm of the conjugate `g ↦ ⟪w, π g v⟫` of a matrix coefficient is
-`‖v‖ ‖w‖ / √d`. -/
+/-- The $`L^2` norm of the conjugate {lean}`fun g ↦ ⟪w, π g v⟫_𝕜` of a matrix coefficient is
+$`\|v\| \|w\| / \sqrt{d}`. -/
 theorem eLpNorm_inner_left (v w : V) :
     eLpNorm (fun g ↦ ⟪w, π g v⟫_𝕜) 2 μ = ENNReal.ofReal (‖v‖ * ‖w‖ / √d) := by
   have hstar : (fun g ↦ ⟪w, π g v⟫_𝕜) = star fun g ↦ ⟪π g v, w⟫_𝕜 :=
     funext fun g ↦ (inner_conj_symm w (π g v)).symm
   rw [hstar, eLpNorm_star, h.eLpNorm_inner hπ]
 
-/-- The square integrable function `g ↦ ⟪w, π g v⟫`, the conjugate of a matrix coefficient. -/
+/-- The square integrable function {lean}`fun g ↦ ⟪w, π g v⟫_𝕜`, the conjugate of a matrix
+coefficient. -/
 theorem memLp_inner_left (v w : V) : MemLp (fun g ↦ ⟪w, π g v⟫_𝕜) 2 μ :=
   (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (by
     rw [h.eLpNorm_inner_left hπ]
     exact ENNReal.ofReal_lt_top)
 
-/-- The coefficient map in the first vector, `v ↦ ⟪w, π(·) v⟫`, the conjugate of the matrix
-coefficient, as a linear map into `L²(μ)`. -/
+/-- The coefficient map in the first vector, $`v \mapsto \langle w, \pi(\cdot) v \rangle`, the
+conjugate of the matrix coefficient, as a linear map into $`L^2(\mu)`. -/
 noncomputable def matrixCoeffLpLeft (w : V) : V →ₗ[𝕜] Lp 𝕜 2 μ where
   toFun v := (h.memLp_inner_left hπ v w).toLp _
   map_add' v₁ v₂ := by
@@ -192,40 +204,44 @@ noncomputable def matrixCoeffLpLeft (w : V) : V →ₗ[𝕜] Lp 𝕜 2 μ where
     simp only [map_smul, inner_smul_right, RingHom.id_apply]
     exact MemLp.toLp_const_smul c (h.memLp_inner_left hπ v w)
 
-/-- `h.matrixCoeffLpLeft hπ w v` is `g ↦ ⟪w, π g v⟫` as an element of `L²(μ)`. -/
+/-- {lean}`h.matrixCoeffLpLeft hπ w v` is {lean}`fun g ↦ ⟪w, π g v⟫_𝕜` as an element of $`L^2(\mu)`.
+-/
 theorem matrixCoeffLpLeft_apply (w v : V) :
     h.matrixCoeffLpLeft hπ w v = (h.memLp_inner_left hπ v w).toLp _ :=
   (rfl)
 
-/-- `h.matrixCoeffLpLeft hπ w v` is the class of `g ↦ ⟪w, π g v⟫`. -/
+/-- {lean}`h.matrixCoeffLpLeft hπ w v` is the class of {lean}`fun g ↦ ⟪w, π g v⟫_𝕜`. -/
 theorem coeFn_matrixCoeffLpLeft (w v : V) :
     h.matrixCoeffLpLeft hπ w v =ᵐ[μ] fun g ↦ ⟪w, π g v⟫_𝕜 :=
   MemLp.coeFn_toLp (h.memLp_inner_left hπ v w)
 
-/-- The coefficient map in the first vector multiplies norms by `‖w‖ / √d`. -/
+/-- The coefficient map in the first vector multiplies norms by $`\|w\| / \sqrt{d}`. -/
 @[simp]
 theorem norm_matrixCoeffLpLeft (w v : V) : ‖h.matrixCoeffLpLeft hπ w v‖ = ‖v‖ * ‖w‖ / √d := by
   rw [matrixCoeffLpLeft_apply, Lp.norm_toLp, h.eLpNorm_inner_left hπ,
     ENNReal.toReal_ofReal (by have := h.pos; positivity)]
 
-/-- The `L²` inner product of two classes `⟪w₁, π(·) v₁⟫`, `⟪w₂, π(·) v₂⟫` is the integral of the
-product of the conjugate of the first with the second. -/
+/-- The $`L^2` inner product of two classes $`\langle w_1, \pi(\cdot) v_1 \rangle`,
+$`\langle w_2, \pi(\cdot) v_2 \rangle` is the integral of the product of the conjugate of the first
+with the second. -/
 theorem inner_matrixCoeffLpLeft_matrixCoeffLpLeft_eq_integral (w₁ w₂ v₁ v₂ : V) :
     ⟪h.matrixCoeffLpLeft hπ w₁ v₁, h.matrixCoeffLpLeft hπ w₂ v₂⟫_𝕜 =
       ∫ g, conj ⟪w₁, π g v₁⟫_𝕜 * ⟪w₂, π g v₂⟫_𝕜 ∂μ := by
   rw [matrixCoeffLpLeft_apply, L2.toLp_inner_of_ae_eq _ (h.coeFn_matrixCoeffLpLeft hπ w₂ v₂)]
   simp only [RCLike.inner_apply']
 
-/-- **Schur orthogonality in the first vectors**, `L²` form:
-`⟪⟪w, π(·) v₁⟫, ⟪w, π(·) v₂⟫⟫ = (‖w‖² / d) ⟪v₁, v₂⟫`. -/
+/-- *Schur orthogonality in the first vectors*, $`L^2` form:
+$`\langle \langle w, \pi(\cdot) v_1 \rangle, \langle w, \pi(\cdot) v_2 \rangle \rangle = (\|w\|^2 / d) \langle v_1, v_2 \rangle`.
+-/
 theorem inner_matrixCoeffLpLeft_matrixCoeffLpLeft (w v₁ v₂ : V) :
     ⟪h.matrixCoeffLpLeft hπ w v₁, h.matrixCoeffLpLeft hπ w v₂⟫_𝕜 =
       ((‖w‖ ^ 2 / d : ℝ) : 𝕜) * ⟪v₁, v₂⟫_𝕜 := by
   rw [LinearMap.inner_map_map_of_norm_map_eq_mul (h.matrixCoeffLpLeft hπ w) (c := ‖w‖ / √d)
     (fun v ↦ by rw [h.norm_matrixCoeffLpLeft hπ]; ring), div_pow, Real.sq_sqrt h.pos.le]
 
-/-- **Schur orthogonality in the first vectors**:
-`∫ conj ⟪π(g) v₁, w⟫ ⟪π(g) v₂, w⟫ dμ = ⟪v₂, v₁⟫ ‖w‖² / d`. -/
+/-- *Schur orthogonality in the first vectors*:
+$`\int \overline{\langle \pi(g) v_1, w \rangle} \langle \pi(g) v_2, w \rangle \, d\mu = \langle v_2, v_1 \rangle \|w\|^2 / d`.
+-/
 theorem integral_conj_inner_mul_inner_left (v₁ v₂ w : V) :
     ∫ g, conj ⟪π g v₁, w⟫_𝕜 * ⟪π g v₂, w⟫_𝕜 ∂μ = ((‖w‖ ^ 2 / d : ℝ) : 𝕜) * ⟪v₂, v₁⟫_𝕜 := by
   rw [← h.inner_matrixCoeffLpLeft_matrixCoeffLpLeft hπ,
@@ -249,8 +265,9 @@ namespace HasFormalDegree
 variable (h : HasFormalDegree π μ d) (hπ : ∀ v, Continuous fun g ↦ π g v)
 include h hπ
 
-/-- **Schur orthogonality**, `L²` form, over `ℂ`:
-`⟪⟪π(·) v₁, w₁⟫, ⟪π(·) v₂, w₂⟫⟫ = ⟪v₂, v₁⟫ ⟪w₁, w₂⟫ / d`. -/
+/-- *Schur orthogonality*, $`L^2` form, over $`\mathbb{C}`:
+$`\langle \langle \pi(\cdot) v_1, w_1 \rangle, \langle \pi(\cdot) v_2, w_2 \rangle \rangle = \langle v_2, v_1 \rangle \langle w_1, w_2 \rangle / d`.
+-/
 theorem inner_matrixCoeffLp_matrixCoeffLp (v₁ v₂ w₁ w₂ : V) :
     ⟪h.matrixCoeffLp hπ v₁ w₁, h.matrixCoeffLp hπ v₂ w₂⟫_ℂ = ⟪v₂, v₁⟫_ℂ * ⟪w₁, w₂⟫_ℂ / d := by
   have hdiag (w : V) :
@@ -273,8 +290,9 @@ theorem inner_matrixCoeffLp_matrixCoeffLp (v₁ v₂ w₁ w₂ : V) :
         ⟪h.matrixCoeffLp hπ v₁ w₂, h.matrixCoeffLp hπ v₂ w₁⟫_ℂ) -
       (⟪v₂, v₁⟫_ℂ * ⟪w₁, w₂⟫_ℂ / d - ⟪v₂, v₁⟫_ℂ * ⟪w₂, w₁⟫_ℂ / d)) / 2 * Complex.I_sq
 
-/-- **Schur orthogonality** over `ℂ`:
-`∫ conj ⟪π(g) v₁, w₁⟫ ⟪π(g) v₂, w₂⟫ dμ = ⟪v₂, v₁⟫ ⟪w₁, w₂⟫ / d`. -/
+/-- *Schur orthogonality* over $`\mathbb{C}`:
+$`\int \overline{\langle \pi(g) v_1, w_1 \rangle} \langle \pi(g) v_2, w_2 \rangle \, d\mu = \langle v_2, v_1 \rangle \langle w_1, w_2 \rangle / d`.
+-/
 theorem integral_conj_inner_mul_inner (v₁ v₂ w₁ w₂ : V) :
     ∫ g, conj ⟪π g v₁, w₁⟫_ℂ * ⟪π g v₂, w₂⟫_ℂ ∂μ = ⟪v₂, v₁⟫_ℂ * ⟪w₁, w₂⟫_ℂ / d := by
   rw [← h.inner_matrixCoeffLp_matrixCoeffLp_eq_integral hπ, h.inner_matrixCoeffLp_matrixCoeffLp hπ]

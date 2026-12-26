@@ -7,43 +7,50 @@ module
 
 public import TauCeti.RepresentationTheory.Continuous.Character
 public import TauCeti.RepresentationTheory.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting a continuous representation along a continuous linear equivalence
 
-A continuous linear equivalence `e : V ≃L[𝕜] W` carries a continuous representation on `V` to one
-on `W` by conjugating every action operator, `π g ↦ e ∘ π g ∘ e⁻¹`, that is, by applying Mathlib's
-continuous algebra equivalence `ContinuousLinearEquiv.conjContinuousAlgEquiv`. This file builds
-that transport and records what it preserves: continuity of the operator-valued action, the
-character, and — for an equivalence that is moreover isometric, so that inner products are
-available — unitarity and, the point of the construction, the matrix coefficients, which are
-unchanged once the defining vectors are moved along `e`.
+A continuous linear equivalence $`e` from $`V` to $`W` carries a continuous representation on $`V`
+to one on $`W` by conjugating every action operator, $`\pi g \mapsto e \circ \pi g \circ e^{-1}`,
+that is, by applying Mathlib's continuous algebra equivalence
+{name}`ContinuousLinearEquiv.conjContinuousAlgEquiv`. This file builds that transport and records
+what it preserves: continuity of the operator-valued action, the character, and — for an equivalence
+that is moreover isometric, so that inner products are available — unitarity and, the point of the
+construction, the matrix coefficients, which are unchanged once the defining vectors are moved along
+$`e`.
 
 The transport is what lets a statement about representations on the standard models
-`EuclideanSpace 𝕜 (Fin n)` be applied to a representation on an arbitrary finite-dimensional
-inner product space: `stdOrthonormalBasis` supplies the isometry `(stdOrthonormalBasis 𝕜 V).repr`,
-so nothing is lost by pinning a model.
+{forward_lean}`EuclideanSpace 𝕜 (Fin n)` be applied to a representation on an arbitrary
+finite-dimensional inner product space: {name}`stdOrthonormalBasis` supplies the isometry
+{name}`OrthonormalBasis.repr` of {name}`stdOrthonormalBasis` 𝕜 V, so nothing is lost by pinning a
+model.
 
 ## Main definitions
 
-* `ContinuousLinearEquiv.congr`: the transported representation `e ∘ π · ∘ e⁻¹`.
-* `ContRepresentation.congrEquiv`: the equivalence of continuous representations `π ≃ congr e π`
-  witnessed by `e` itself, which is what carries a statement about the transport back to `π`.
+* {forward}`ContinuousLinearEquiv.congr`: the transported representation
+  $`e \circ \pi \cdot \circ e^{-1}`.
+* {forward}`ContRepresentation.congrEquiv`: the equivalence of continuous representations
+  $`\pi \simeq \operatorname{congr}(e, \pi)` witnessed by $`e` itself, which is what carries a
+  statement about the transport back to $`\pi`.
 
 ## Main statements
 
-* `ContinuousLinearEquiv.continuous_congr`,
-  `ContinuousLinearEquiv.isIrreducible_congr` and
-  `ContRepresentation.IsUnitary.congr`: the transport preserves continuity,
+* {forward}`ContinuousLinearEquiv.continuous_congr`,
+  {forward}`ContinuousLinearEquiv.isIrreducible_congr` and
+  {forward}`ContRepresentation.IsUnitary.congr`: the transport preserves continuity,
   irreducibility, and unitarity.
-* `ContRepresentation.congr_refl` and `ContinuousLinearEquiv.congr_congr`: the
+* {forward}`ContRepresentation.congr_refl` and {forward}`ContinuousLinearEquiv.congr_congr`: the
   transport is functorial, so "transportable onto" is an equivalence relation on representations
-  (symmetry is `simp` from these two).
-* `ContinuousLinearEquiv.character_congr`: the transport has the same character.
-* `LinearIsometryEquiv.matrixCoeff_congr`: the matrix coefficients of the transport at the
+  (symmetry is {tactic}`simp` from these two).
+* {forward}`ContinuousLinearEquiv.character_congr`: the transport has the same character.
+* {forward}`LinearIsometryEquiv.matrixCoeff_congr`: the matrix coefficients of the transport at the
   transported vectors are those of the original representation.
-* `ContinuousLinearEquiv.matrixCoeff_congr_adjoint`: the same for an equivalence that is not
-  isometric, where the second vector moves along the adjoint of `e⁻¹` instead of along `e`.
+* {forward}`ContinuousLinearEquiv.matrixCoeff_congr_adjoint`: the same for an equivalence that is
+  not isometric, where the second vector moves along the adjoint of $`e^{-1}` instead of along $`e`.
 -/
 
 public section
@@ -59,8 +66,8 @@ section Congr
 variable {𝕜 G V W : Type*} [NormedField 𝕜] [Monoid G] [TopologicalSpace G]
   [NormedAddCommGroup V] [NormedSpace 𝕜 V] [NormedAddCommGroup W] [NormedSpace 𝕜 W]
 
-/-- **Transport along a continuous linear equivalence.** The representation on `W` obtained from a
-representation on `V` by conjugating each action operator with `e : V ≃L[𝕜] W`. -/
+/-- *Transport along a continuous linear equivalence.* The representation on {lean}`W` obtained from
+a representation on {lean}`V` by conjugating each action operator with {lean}`e : V ≃L[𝕜] W`. -/
 noncomputable def congr (e : V ≃L[𝕜] W) (π : ContRepresentation 𝕜 G V) :
     ContRepresentation 𝕜 G W :=
   .ofMonoidHom
@@ -84,15 +91,15 @@ theorem coe_congr (e : V ≃L[𝕜] W) (π : ContRepresentation 𝕜 G V) :
   intro x
   exact congr_apply e π g x
 
-/-- Transport preserves continuity of the operator-valued action: conjugation by `e` is the
-continuous algebra equivalence `ContinuousLinearEquiv.conjContinuousAlgEquiv`. -/
+/-- Transport preserves continuity of the operator-valued action: conjugation by {lean}`e` is the
+continuous algebra equivalence {name}`ContinuousLinearEquiv.conjContinuousAlgEquiv`. -/
 theorem continuous_congr (e : V ≃L[𝕜] W) {π : ContRepresentation 𝕜 G V} (hπ : Continuous π) :
     Continuous (congr e π) :=
   (map_continuous e.conjContinuousAlgEquiv).comp hπ
 
 omit [TopologicalSpace G] in
-/-- Transport preserves irreducibility: `e` is an equivariant linear equivalence from `π` to its
-transport, and irreducibility is invariant under such an equivalence. -/
+/-- Transport preserves irreducibility: {lean}`e` is an equivariant linear equivalence from
+{lean}`π` to its transport, and irreducibility is invariant under such an equivalence. -/
 theorem isIrreducible_congr (e : V ≃L[𝕜] W) {π : ContRepresentation 𝕜 G V}
     (hπ : π.toRepresentation.IsIrreducible) : (congr e π).toRepresentation.IsIrreducible :=
   Representation.isIrreducible_of_linearEquiv (e : V ≃ₗ[𝕜] W)
@@ -124,8 +131,8 @@ variable {𝕜 G V W : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜
 -- As for the matrix coefficient lemmas below, the continuity of the transported representation is
 -- taken as it occurs on the left-hand side and that of `π` is derived on the right, so that `simp`
 -- does not have to prove a continuity hypothesis for a symbolic `π`.
-/-- **Transport along a continuous linear equivalence does not change the character**: the action
-operators are conjugated by `e`, and the trace is invariant under conjugation. -/
+/-- *Transport along a continuous linear equivalence does not change the character*: the action
+operators are conjugated by {lean}`e`, and the trace is invariant under conjugation. -/
 @[simp]
 theorem character_congr (e : V ≃L[𝕜] W) {π : ContRepresentation 𝕜 G V}
     (hπ : Continuous (congr e π)) :
@@ -146,8 +153,8 @@ variable {𝕜 G V W : Type*} [RCLike 𝕜] [Monoid G] [TopologicalSpace G]
   [NormedAddCommGroup W] [InnerProductSpace 𝕜 W]
 
 omit [TopologicalSpace G] in
-/-- Transport along a linear isometry equivalence preserves unitarity: `e` and `e⁻¹` preserve the
-inner product, so the conjugated operators do exactly when the original ones do. -/
+/-- Transport along a linear isometry equivalence preserves unitarity: {lean}`e` and $`e^{-1}`
+preserve the inner product, so the conjugated operators do exactly when the original ones do. -/
 theorem _root_.ContRepresentation.IsUnitary.congr {π : ContRepresentation 𝕜 G V}
     (hπ : IsUnitary π) (e : V ≃ₗᵢ[𝕜] W) :
     IsUnitary (ContinuousLinearEquiv.congr e.toContinuousLinearEquiv π) :=
@@ -156,7 +163,7 @@ theorem _root_.ContRepresentation.IsUnitary.congr {π : ContRepresentation 𝕜 
 -- The `simp` lemmas below take the continuity of the transported representation, as it occurs on
 -- the left-hand side, and derive that of `π` on the right: a hypothesis occurring on the left only
 -- inside a proof is not assigned by unification, and `simp` cannot prove it for a symbolic `π`.
-/-- **Transport along a linear isometry equivalence does not change matrix coefficients.** The
+/-- *Transport along a linear isometry equivalence does not change matrix coefficients.* The
 matrix coefficient of the transported representation at the transported vectors is the matrix
 coefficient of the original. -/
 @[simp]
@@ -175,14 +182,14 @@ variable {𝕜 G V W : Type*} [RCLike 𝕜] [Monoid G] [TopologicalSpace G]
   [NormedAddCommGroup V] [InnerProductSpace 𝕜 V] [CompleteSpace V]
   [NormedAddCommGroup W] [InnerProductSpace 𝕜 W] [CompleteSpace W]
 
-/-- **Transport along an arbitrary continuous linear equivalence moves matrix coefficients along
-`e` and along the adjoint of `e⁻¹`.** For an `e` that is not isometric the second vector has to be
-moved by `(e⁻¹)†` rather than by `e`, since it is paired with the transported vector rather than
-transported itself.
+/-- *Transport along an arbitrary continuous linear equivalence moves matrix coefficients along
+{lean}`e` and along the adjoint of $`e^{-1}`.* For an {lean}`e` that is not isometric the second
+vector has to be moved by $`(e^{-1})^\dagger` rather than by {lean}`e`, since it is paired with the
+transported vector rather than transported itself.
 
-This is `LinearIsometryEquiv.matrixCoeff_congr` with the isometry hypothesis dropped: for a
-linear isometry equivalence `(e⁻¹)† = e`, and the two statements agree. It is what says that being
-a matrix coefficient depends only on the *equivalence class* of a representation, so a
+This is {name}`LinearIsometryEquiv.matrixCoeff_congr` with the isometry hypothesis dropped: for a
+linear isometry equivalence $`(e^{-1})^\dagger = e`, and the two statements agree. It is what says
+that being a matrix coefficient depends only on the _equivalence class_ of a representation, so a
 representation may be replaced by any conjugate of it — for instance by a unitary one. -/
 @[simp]
 theorem matrixCoeff_congr_adjoint (e : V ≃L[𝕜] W) {π : ContRepresentation 𝕜 G V}
@@ -202,14 +209,15 @@ namespace ContRepresentation
 variable {𝕜 G V W : Type*} [NormedField 𝕜] [Monoid G]
   [NormedAddCommGroup V] [NormedSpace 𝕜 V] [NormedAddCommGroup W] [NormedSpace 𝕜 W]
 
-/-- **The transport of a representation is equivalent to it**, along `e` itself: `e` intertwines
-`π` with `ContinuousLinearEquiv.congr e π` by the very definition of the transported action.
+/-- *The transport of a representation is equivalent to it*, along {lean}`e` itself: {lean}`e`
+intertwines {lean}`π` with {lean}`ContinuousLinearEquiv.congr e π` by the very definition of the
+transported action.
 
-This is the bundled form of that observation, and it is what carries a statement about the
-transport back to `π`: an `Equiv` is an isomorphism in the category of continuous representations,
-so `π` and `congr e π` have the same subrepresentation lattice, the same irreducible constituents
-and the same character. `congrEquiv_apply` and `congrEquiv_symm_apply` evaluate it and its inverse
-as `e` and `e.symm`. -/
+This is the bundled form of that observation, and it is what carries a statement about the transport
+back to {lean}`π`: an {name}`Equiv` is an isomorphism in the category of continuous representations,
+so {lean}`π` and {forward_lean}`congr e π` have the same subrepresentation lattice, the same
+irreducible constituents and the same character. {forward}`congrEquiv_apply` and
+{forward}`congrEquiv_symm_apply` evaluate it and its inverse as {lean}`e` and {lean}`e.symm`. -/
 noncomputable def congrEquiv (π : ContRepresentation 𝕜 G V) (e : V ≃L[𝕜] W) :
     π.Equiv (ContinuousLinearEquiv.congr e π) :=
   .mk e fun g ↦ ContinuousLinearMap.ext fun v ↦ by simp

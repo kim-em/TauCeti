@@ -15,60 +15,68 @@ public import TauCeti.RepresentationTheory.FDRep.Basic
 import TauCeti.RepresentationTheory.Continuous.Intertwining
 import TauCeti.RepresentationTheory.Intertwining
 import TauCeti.Topology.Algebra.Module.ModuleTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous finite-dimensional representations
 
-Let `G` be a topological monoid, for instance a compact Lie group, and `k` a topological field,
-for instance `ℂ`. A finite-dimensional representation `V` of `G` over `k` is *continuous* when all
-of its matrix coefficients `g ↦ f (ρ g v)`, for `v ∈ V` and `f ∈ V*`, are continuous
-(`FDRep.isContinuous`). Over a complete nontrivially normed field this is continuity of
-`G → (V →L[k] V)` for the canonical topology of `V`
-(`ContRepresentation.isContinuous_ofShrink_iff_continuous`), so these are the genuine continuous
-representations, continuous in the operator norm and not only strongly continuous. Phrasing the
-condition through matrix coefficients needs no topology on the carriers of `FDRep k G`.
+Let $`G` be a topological monoid, for instance a compact Lie group, and $`k` a topological field,
+for instance $`\mathbb{C}`. A finite-dimensional representation $`V` of $`G` over $`k` is
+_continuous_ when all of its matrix coefficients $`g \mapsto f(\rho(g)(v))`, for $`v \in V` and
+$`f \in V^*`, are continuous ({forward}`FDRep.isContinuous`). Over a complete nontrivially normed
+field this is continuity of the map from $`G` to the continuous $`k`-linear maps from $`V` to $`V`
+for the canonical topology of $`V`
+({forward}`ContRepresentation.isContinuous_ofShrink_iff_continuous`), so these are the genuine
+continuous representations, continuous in the operator norm and not only strongly continuous.
+Phrasing the condition through matrix coefficients needs no topology on the carriers of
+{name}`FDRep` $`k` $`G`.
 
-The continuous representations are closed under isomorphisms, direct sums and tensor products
-and contain the trivial representation, so they form a full monoidal additive subcategory
-`TauCeti.ContFDRep k G` of `FDRep k G`. Its split Grothendieck ring, the representation ring of
-continuous representations, is built in
-`TauCeti.RepresentationTheory.RepresentationRing.Continuous`.
+The continuous representations are closed under isomorphisms, direct sums and tensor products and
+contain the trivial representation, so they form a full monoidal additive subcategory
+{forward}`TauCeti.ContFDRep` $`k` $`G` of {name}`FDRep` $`k` $`G`. Its split Grothendieck ring, the
+representation ring of continuous representations, is built in
+{module -checked}`TauCeti.RepresentationTheory.RepresentationRing.Continuous`.
 
 ## Main definitions
 
-* `FDRep.isContinuous k G`: the property of a finite-dimensional representation that its matrix
-  coefficients are continuous.
-* `TauCeti.ContFDRep k G`: the full monoidal subcategory of continuous finite-dimensional
-  representations.
-* `TauCeti.ContFDRep.ofContRepresentation`: a representation on a finite-dimensional normed space,
-  in any universe, continuous for the operator norm, as an object of `ContFDRep k G`.
-* `TauCeti.ContFDRep.ofContRepresentationIso`: an equivariant linear equivalence of carriers as an
-  isomorphism of the corresponding objects of `ContFDRep k G`.
-* `TauCeti.ContFDRep.ofContRepresentationEquiv`: the representation underlying
-  `TauCeti.ContFDRep.ofContRepresentation π hπ` is equivalent to `π`.
-* `TauCeti.ContFDRep.homOfContRepresentationLinearEquiv`: the morphisms between the objects of two
-  continuous representations are their continuous intertwiners.
+* {forward}`FDRep.isContinuous` $`k` $`G`: the property of a finite-dimensional representation that
+  its matrix coefficients are continuous.
+* {forward}`TauCeti.ContFDRep` $`k` $`G`: the full monoidal subcategory of continuous
+  finite-dimensional representations.
+* {forward}`TauCeti.ContFDRep.ofContRepresentation`: a representation on a finite-dimensional normed
+  space, in any universe, continuous for the operator norm, as an object of
+  {forward}`TauCeti.ContFDRep` $`k` $`G`.
+* {forward}`TauCeti.ContFDRep.ofContRepresentationIso`: an equivariant linear equivalence of
+  carriers as an isomorphism of the corresponding objects of {forward}`TauCeti.ContFDRep` $`k` $`G`.
+* {forward}`TauCeti.ContFDRep.ofContRepresentationEquiv`: the representation underlying
+  {forward}`TauCeti.ContFDRep.ofContRepresentation` applied to $`\pi` is equivalent to $`\pi`.
+* {forward}`TauCeti.ContFDRep.homOfContRepresentationLinearEquiv`: the morphisms between the objects
+  of two continuous representations are their continuous intertwiners.
 
 ## Main statements
 
-* `FDRep.isContinuous_biprod`, `FDRep.isContinuous_tensor` and `FDRep.isContinuous_tensorUnit`:
-  continuous representations are closed under direct sums and tensor products, and the trivial
-  representation is continuous. The zero representation is continuous as well, so
-  `TauCeti.ContFDRep k G` has a zero object.
-* `FDRep.continuous_character`: the character of a continuous representation is continuous.
-* `FDRep.isContinuous_ofShrink_iff`: continuity of a representation given on any carrier.
-* `Subrepresentation.continuous_dual_apply_toRepresentation`: the matrix coefficients of a
+* {forward}`FDRep.isContinuous_biprod`, {forward}`FDRep.isContinuous_tensor` and
+  {forward}`FDRep.isContinuous_tensorUnit`: continuous representations are closed under direct sums
+  and tensor products, and the trivial representation is continuous. The zero representation is
+  continuous as well, so {forward}`TauCeti.ContFDRep` $`k` $`G` has a zero object.
+* {forward}`FDRep.continuous_character`: the character of a continuous representation is continuous.
+* {forward}`FDRep.isContinuous_ofShrink_iff`: continuity of a representation given on any carrier.
+* {forward}`Subrepresentation.continuous_dual_apply_toRepresentation`: the matrix coefficients of a
   subrepresentation are matrix coefficients of the ambient representation, so they are continuous
   when those are.
-* `ContRepresentation.isContinuous_ofShrink_iff_continuous`: over a complete nontrivially normed
-  field, a continuous representation on a finite-dimensional normed space has continuous matrix
-  coefficients exactly when `G → (V →L[k] V)` is continuous.
-* `TauCeti.ContFDRep.isZero_ofContRepresentation`: a representation on a zero space is a zero
-  object of `ContFDRep k G`.
-* `TauCeti.ContFDRep.finrank_hom_ofContRepresentation`: the morphisms between the objects of two
-  continuous representations have the same dimension as their continuous intertwiners.
-* `TauCeti.ContFDRep.exists_iso_ofContRepresentation`: every object of `ContFDRep 𝕜 G` comes from
-  a continuous representation on a coordinate space `Fin n → 𝕜`.
+* {forward}`ContRepresentation.isContinuous_ofShrink_iff_continuous`: over a complete nontrivially
+  normed field, a continuous representation on a finite-dimensional normed space has continuous
+  matrix coefficients exactly when the map from $`G` to the continuous $`k`-linear maps from $`V` to
+  $`V` is continuous.
+* {forward}`TauCeti.ContFDRep.isZero_ofContRepresentation`: a representation on a zero space is a
+  zero object of {forward}`TauCeti.ContFDRep` $`k` $`G`.
+* {forward}`TauCeti.ContFDRep.finrank_hom_ofContRepresentation`: the morphisms between the objects
+  of two continuous representations have the same dimension as their continuous intertwiners.
+* {forward}`TauCeti.ContFDRep.exists_iso_ofContRepresentation`: every object of
+  {forward}`TauCeti.ContFDRep` $`𝕜` $`G` comes from a continuous representation on a coordinate
+  space {forward_lean}`Fin n → 𝕜`.
 -/
 
 public section
@@ -83,15 +91,15 @@ section Property
 
 variable (k : Type u) (G : Type v) [Field k] [TopologicalSpace k] [Monoid G] [TopologicalSpace G]
 
-/-- A finite-dimensional representation `V` of a topological monoid `G` over a topological field
-`k` is **continuous** when every matrix coefficient `g ↦ f (ρ g v)`, for `v ∈ V` and a linear form
-`f` on `V`, is continuous. -/
+/-- A finite-dimensional representation $`V` of a topological monoid {lean}`G` over a topological
+field {lean}`k` is *continuous* when every matrix coefficient $`g \mapsto f(\rho(g)(v))`, for
+$`v \in V` and a linear form $`f` on $`V`, is continuous. -/
 def isContinuous : ObjectProperty (FDRep k G) :=
   fun V => ∀ (f : Module.Dual k V) (v : V), Continuous fun g => f (V.ρ g v)
 
 variable {k G}
 
-/-- Unfolds `FDRep.isContinuous`: all matrix coefficients are continuous. -/
+/-- Unfolds {name}`FDRep.isContinuous`: all matrix coefficients are continuous. -/
 theorem isContinuous_iff {V : FDRep k G} :
     isContinuous k G V ↔ ∀ (f : Module.Dual k V) (v : V), Continuous fun g => f (V.ρ g v) :=
   Iff.rfl
@@ -111,7 +119,7 @@ theorem isContinuous_iff_continuous_action [IsTopologicalRing k] (X : FDRep k G)
       (h.comp (continuous_id.prodMk continuous_const))
 
 /-- The matrix coefficients of the image of a continuous representation under a morphism are
-continuous: `f (ρ g (φ x)) = (f ∘ φ) (ρ g x)`. -/
+continuous: $`f(\rho(g)(\varphi(x))) = (f \circ \varphi)(\rho(g)(x))`. -/
 theorem continuous_apply_ρ_hom_apply {X Y : FDRep k G} (hX : isContinuous k G X)
     (φ : X ⟶ Y) (f : Module.Dual k Y) (x : X) :
     Continuous fun g => f (Y.ρ g (φ.hom.hom.hom x)) :=
@@ -128,8 +136,8 @@ theorem isContinuous_of_discreteTopology [DiscreteTopology G] (V : FDRep k G) :
     isContinuous k G V :=
   fun _ _ => continuous_of_discreteTopology
 
-/-- **Direct sums of continuous representations are continuous**: a vector of `X ⊞ Y` is the sum
-of its components, so its matrix coefficients are sums of those of `X` and `Y`. -/
+/-- *Direct sums of continuous representations are continuous*: a vector of {lean}`X ⊞ Y` is the sum
+of its components, so its matrix coefficients are sums of those of {lean}`X` and {lean}`Y`. -/
 theorem isContinuous_biprod [ContinuousAdd k] {X Y : FDRep k G} (hX : isContinuous k G X)
     (hY : isContinuous k G Y) : isContinuous k G (X ⊞ Y) := by
   intro f v
@@ -142,7 +150,7 @@ instance [ContinuousAdd k] : (isContinuous k G).IsClosedUnderBinaryProducts :=
     isContinuous_biprod hX hY
 
 /-- The zero representation is continuous, so the continuous representations contain a zero
-object and `TauCeti.ContFDRep k G` has a zero object. -/
+object and {lean}`TauCeti.ContFDRep k G` has a zero object. -/
 instance : (isContinuous k G).ContainsZero where
   exists_zero := ⟨0, isZero_zero _, fun f v => by
     have : Subsingleton (0 : FDRep k G).V := FGModuleCat.isZero_iff_subsingleton.mp
@@ -155,9 +163,10 @@ theorem isContinuous_tensorUnit : isContinuous k G (𝟙_ (FDRep k G)) := fun f 
   simp only [tensorUnit_ρ, LinearMap.id_apply]
   exact continuous_const
 
-/-- **Tensor products of continuous representations are continuous.** Expanding `ρ g y` in a
-basis `(bᵢ)` of `Y` writes a matrix coefficient of `ρ g x ⊗ ρ g y` as
-`∑ᵢ bᵢ* (ρ g y) · f (ρ g x ⊗ bᵢ)`, a sum of products of matrix coefficients of `X` and `Y`. -/
+/-- *Tensor products of continuous representations are continuous.* Expanding $`\rho g y` in a basis
+$`(b_i)` of {lean}`Y` writes a matrix coefficient of $`\rho g x \otimes \rho g y` as
+$`\sum_i b_i^*(\rho(g)(y)) \cdot f(\rho(g)(x) \otimes b_i)`, a sum of products of matrix
+coefficients of {lean}`X` and {lean}`Y`. -/
 theorem isContinuous_tensor [ContinuousAdd k] [ContinuousMul k] {X Y : FDRep k G}
     (hX : isContinuous k G X) (hY : isContinuous k G Y) : isContinuous k G (X ⊗ Y) := by
   intro f t
@@ -176,8 +185,8 @@ theorem isContinuous_tensor [ContinuousAdd k] [ContinuousMul k] {X Y : FDRep k G
     simp only [h]
     exact continuous_finsetSum _ fun i _ => (hY _ y).mul (hX _ x)
 
-/-- **The character of a continuous representation is continuous**: in a basis `(bᵢ)` of `V`, the
-trace of `ρ g` is the sum `∑ᵢ bᵢ* (ρ g bᵢ)` of diagonal matrix coefficients. -/
+/-- *The character of a continuous representation is continuous*: in a basis $`(b_i)` of {lean}`V`,
+the trace of $`\rho g` is the sum $`\sum_i b_i^*(\rho(g)(b_i))` of diagonal matrix coefficients. -/
 theorem continuous_character [ContinuousAdd k] {V : FDRep k G} (hV : isContinuous k G V) :
     Continuous V.character := by
   let b := Module.finBasis k V
@@ -198,7 +207,7 @@ variable {k : Type u} {G : Type v} [Field k] [TopologicalSpace k] [Monoid G] [To
   {V : Type w} [AddCommGroup V] [Module k V] [FiniteDimensional k V]
 
 /-- A representation given on a carrier in any universe is continuous, after shrinking the carrier
-into `FDRep k G`, exactly when its own matrix coefficients are continuous. -/
+into {lean}`FDRep k G`, exactly when its own matrix coefficients are continuous. -/
 theorem isContinuous_ofShrink_iff (ρ : Representation k G V) :
     isContinuous k G (ofShrink ρ) ↔
       ∀ (f : Module.Dual k V) (v : V), Continuous fun g => f (ρ g v) := by
@@ -219,8 +228,9 @@ namespace Subrepresentation
 variable {k G V : Type*} [Field k] [TopologicalSpace k] [Monoid G] [TopologicalSpace G]
   [AddCommGroup V] [Module k V] {ρ : Representation k G V}
 
-/-- **Matrix coefficients of a subrepresentation are continuous** when those of the ambient
-representation are: if every `g ↦ f (ρ g v)` is continuous, so is every `g ↦ f (σ g v)`. -/
+/-- *Matrix coefficients of a subrepresentation are continuous* when those of the ambient
+representation are: if every $`g \mapsto f(\rho(g)(v))` is continuous, so is every
+$`g \mapsto f(\sigma(g)(v))`. -/
 theorem continuous_dual_apply_toRepresentation (σ : Subrepresentation ρ)
     (hρ : ∀ (f : Module.Dual k V) (v : V), Continuous fun g => f (ρ g v))
     (f : Module.Dual k σ.toSubmodule) (v : σ.toSubmodule) :
@@ -239,9 +249,10 @@ variable {𝕜 : Type u} {G : Type v} [NontriviallyNormedField 𝕜] [CompleteSp
   [TopologicalSpace G] {V : Type w} [NormedAddCommGroup V] [NormedSpace 𝕜 V]
   [FiniteDimensional 𝕜 V]
 
-/-- **Genuine continuity through matrix coefficients.** A continuous representation `π` of `G` on
-a finite-dimensional normed space over a complete nontrivially normed field has continuous matrix
-coefficients exactly when `G → (V →L[𝕜] V)` is continuous for the operator norm. -/
+/-- *Genuine continuity through matrix coefficients.* A continuous representation {lean}`π` of
+{lean}`G` on a finite-dimensional normed space over a complete nontrivially normed field has
+continuous matrix coefficients exactly when {lean}`G → (V →L[𝕜] V)` is continuous for the operator
+norm. -/
 theorem isContinuous_ofShrink_iff_continuous (π : ContRepresentation 𝕜 G V) :
     FDRep.isContinuous 𝕜 G (FDRep.ofShrink π.toRepresentation) ↔ Continuous π := by
   rw [FDRep.isContinuous_ofShrink_iff, continuous_clm_apply]
@@ -260,10 +271,10 @@ namespace TauCeti
 
 variable (k : Type u) (G : Type v) [Field k] [TopologicalSpace k] [Monoid G] [TopologicalSpace G]
 
-/-- The category of **continuous finite-dimensional representations** of a topological monoid
-`G` over a topological field `k`: the full subcategory of `FDRep k G` on the representations with
-continuous matrix coefficients. It inherits the additive and the (braided) monoidal structure of
-`FDRep k G`. -/
+/-- The category of *continuous finite-dimensional representations* of a topological monoid
+{lean}`G` over a topological field {lean}`k`: the full subcategory of {lean}`FDRep k G` on the
+representations with continuous matrix coefficients. It inherits the additive and the (braided)
+monoidal structure of {lean}`FDRep k G`. -/
 abbrev ContFDRep : Type (max (u + 1) v) :=
   (FDRep.isContinuous k G).FullSubcategory
 
@@ -291,17 +302,17 @@ instance ContFDRep.preservesBinaryBiproducts_ι :
 
 variable {G}
 
-/-- A continuous representation `π` of `G` on a finite-dimensional normed space `V` over a complete
-nontrivially normed field, in any universe, as an object of `ContFDRep 𝕜 G`. Its underlying object
-is `FDRep.ofShrink π.toRepresentation`, whose representation is equivalent to `π`
-(`FDRep.ofShrinkEquiv`). -/
+/-- A continuous representation {lean}`π` of {lean}`G` on a finite-dimensional normed space
+{lean}`V` over a complete nontrivially normed field, in any universe, as an object of
+{lean}`ContFDRep 𝕜 G`. Its underlying object is {lean}`FDRep.ofShrink π.toRepresentation`, whose
+representation is equivalent to {lean}`π` ({name}`FDRep.ofShrinkEquiv`). -/
 noncomputable def ContFDRep.ofContRepresentation {𝕜 : Type u} [NontriviallyNormedField 𝕜]
     [CompleteSpace 𝕜] {V : Type w} [NormedAddCommGroup V] [NormedSpace 𝕜 V]
     [FiniteDimensional 𝕜 V] (π : ContRepresentation 𝕜 G V) (hπ : Continuous π) :
     ContFDRep 𝕜 G :=
   ⟨FDRep.ofShrink π.toRepresentation, π.isContinuous_ofShrink_iff_continuous.2 hπ⟩
 
-/-- The underlying object of `TauCeti.ContFDRep.ofContRepresentation π hπ`. -/
+/-- The underlying object of {lean}`TauCeti.ContFDRep.ofContRepresentation π hπ`. -/
 @[simp]
 theorem ContFDRep.ofContRepresentation_obj {𝕜 : Type u} [NontriviallyNormedField 𝕜]
     [CompleteSpace 𝕜] {V : Type w} [NormedAddCommGroup V] [NormedSpace 𝕜 V]
@@ -315,10 +326,10 @@ variable {𝕜 : Type u} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   {V : Type w} [NormedAddCommGroup V] [NormedSpace 𝕜 V] [FiniteDimensional 𝕜 V]
   {V' : Type w'} [NormedAddCommGroup V'] [NormedSpace 𝕜 V'] [FiniteDimensional 𝕜 V']
 
-/-- **Equivalent representations give isomorphic objects.** An equivariant linear equivalence
-`e : V ≃ₗ[𝕜] V'` between the carriers of two continuous representations, in any universes, is an
-isomorphism between the corresponding objects of `ContFDRep 𝕜 G`. No continuity of `e` is
-assumed: it is automatic between finite-dimensional spaces. -/
+/-- *Equivalent representations give isomorphic objects.* An equivariant linear equivalence
+{lean}`e : V ≃ₗ[𝕜] V'` between the carriers of two continuous representations, in any universes, is
+an isomorphism between the corresponding objects of {lean}`ContFDRep 𝕜 G`. No continuity of
+{lean}`e` is assumed: it is automatic between finite-dimensional spaces. -/
 noncomputable def ContFDRep.ofContRepresentationIso {π : ContRepresentation 𝕜 G V}
     {π' : ContRepresentation 𝕜 G V'} (e : V ≃ₗ[𝕜] V') (he : ∀ g v, e (π g v) = π' g (e v))
     (hπ : Continuous π) (hπ' : Continuous π') :
@@ -329,7 +340,7 @@ noncomputable def ContFDRep.ofContRepresentationIso {π : ContRepresentation �
   ObjectProperty.isoMk _ <| E.toLinearEquiv.toFDRepIso fun g x ↦
     Representation.IntertwiningMap.isIntertwining _ _ E.toIntertwiningMap g x
 
-/-- A continuous representation on a zero space is a zero object of `ContFDRep 𝕜 G`. -/
+/-- A continuous representation on a zero space is a zero object of {lean}`ContFDRep 𝕜 G`. -/
 theorem ContFDRep.isZero_ofContRepresentation [Subsingleton V] (π : ContRepresentation 𝕜 G V)
     (hπ : Continuous π) : IsZero (ContFDRep.ofContRepresentation π hπ) := by
   refine IsZero.of_full_of_faithful_of_isZero (FDRep.isContinuous 𝕜 G).ι _ ?_
@@ -343,7 +354,7 @@ theorem ContFDRep.isZero_ofContRepresentation [Subsingleton V] (π : ContReprese
 end Iso
 
 variable {k : Type u} [Field k] [TopologicalSpace k] in
-/-- The morphisms of `ContFDRep k G` form a finite-dimensional space. -/
+/-- The morphisms of {lean}`ContFDRep k G` form a finite-dimensional space. -/
 instance (X Y : ContFDRep k G) : FiniteDimensional k (X ⟶ Y) :=
   (InducedCategory.homLinearEquiv (R := k)).symm.finiteDimensional
 
@@ -356,14 +367,14 @@ variable {𝕜 : Type u} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   {W : Type w'} [NormedAddCommGroup W] [NormedSpace 𝕜 W] [FiniteDimensional 𝕜 W]
   {π : ContRepresentation 𝕜 G V} {ρ : ContRepresentation 𝕜 G W}
 
-/-- The representation underlying `ofContRepresentation π hπ` is equivalent to `π`, by
-`FDRep.ofShrinkEquiv`. -/
+/-- The representation underlying {lean}`ofContRepresentation π hπ` is equivalent to {lean}`π`, by
+{name}`FDRep.ofShrinkEquiv`. -/
 noncomputable def ofContRepresentationEquiv (hπ : Continuous π) :
     Representation.Equiv (ofContRepresentation π hπ).obj.ρ π.toRepresentation :=
   FDRep.ofShrinkEquiv π.toRepresentation
 
-/-- **Morphisms between continuous representations are their continuous intertwiners.** The
-morphisms between the objects of `ContFDRep 𝕜 G` given by two continuous representations on
+/-- *Morphisms between continuous representations are their continuous intertwiners.* The
+morphisms between the objects of {lean}`ContFDRep 𝕜 G` given by two continuous representations on
 finite-dimensional normed spaces are the continuous intertwining maps between them. -/
 noncomputable def homOfContRepresentationLinearEquiv (hπ : Continuous π) (hρ : Continuous ρ) :
     (ofContRepresentation π hπ ⟶ ofContRepresentation ρ hρ) ≃ₗ[𝕜] (π →ⁱL ρ) :=
@@ -395,17 +406,18 @@ theorem homOfContRepresentationLinearEquiv_symm_apply_hom (hπ : Continuous π)
   exact Representation.Equiv.intertwiningMapCongr_symm_apply (ofContRepresentationEquiv hπ)
     (ofContRepresentationEquiv hρ) f.toIntertwiningMap v
 
-/-- The morphisms between the objects of `ContFDRep 𝕜 G` given by two continuous representations
-on finite-dimensional normed spaces form a space of the same dimension as the continuous
-intertwiners between them. -/
+/-- The morphisms between the objects of {lean}`ContFDRep 𝕜 G` given by two continuous
+representations on finite-dimensional normed spaces form a space of the same dimension as the
+continuous intertwiners between them. -/
 theorem finrank_hom_ofContRepresentation (hπ : Continuous π) (hρ : Continuous ρ) :
     Module.finrank 𝕜 (ofContRepresentation π hπ ⟶ ofContRepresentation ρ hρ) =
       Module.finrank 𝕜 (π →ⁱL ρ) :=
   (homOfContRepresentationLinearEquiv hπ hρ).finrank_eq
 
-/-- **Every continuous finite-dimensional representation comes from a continuous representation
-on a normed space.** Transporting along a basis, an object `X` of `ContFDRep 𝕜 G` is isomorphic to
-the object of a continuous representation on the coordinate space `Fin (finrank 𝕜 X) → 𝕜`. -/
+/-- *Every continuous finite-dimensional representation comes from a continuous representation on a
+normed space.* Transporting along a basis, an object {lean}`X` of {lean}`ContFDRep 𝕜 G` is
+isomorphic to the object of a continuous representation on the coordinate space
+{lean}`Fin (Module.finrank 𝕜 X.obj) → 𝕜`. -/
 theorem exists_iso_ofContRepresentation (X : ContFDRep 𝕜 G) :
     ∃ (σ : ContRepresentation 𝕜 G (Fin (Module.finrank 𝕜 X.obj) → 𝕜)) (hσ : Continuous σ),
       Nonempty (X ≅ ofContRepresentation σ hσ) := by

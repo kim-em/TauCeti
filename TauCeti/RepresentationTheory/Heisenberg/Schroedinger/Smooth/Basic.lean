@@ -11,69 +11,77 @@ public import TauCeti.Topology.Algebra.Group.CharacterAnnihilator
 public import TauCeti.Topology.Algebra.GroupExtension.FactorSet
 import TauCeti.MeasureTheory.Group.OpenSubgroup.AEInvariant
 import TauCeti.Topology.Algebra.Group.LocallyConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth vectors of the Schrödinger model are Schwartz–Bruhat functions
 
-Let `B : X × Y → C` be a jointly continuous pairing of topological additive groups, `ψ` a locally
-constant character of `C` (as is every continuous unitary character of a nonarchimedean local
-field), and `H(W)` the Heisenberg group of `W = X × Y` in the half-form convention, with its
-product topology (`TauCeti.FactorSet.Extension.instTopologicalSpace`). The Schrödinger operators
-are `ρψ(t, (x, y)) φ (u) = ψ (t + B u y + ½ B x y) φ (u + x)` (`LinearMap.schroedinger_apply`).
+Let $`B : X \times Y \to C` be a jointly continuous pairing of topological additive groups, $`\psi`
+a locally constant character of $`C` (as is every continuous unitary character of a nonarchimedean
+local field), and $`H(W)` the Heisenberg group of $`W = X \times Y` in the half-form convention,
+with its product topology ({name}`TauCeti.FactorSet.Extension.instTopologicalSpace`). The
+Schrödinger operators are
+$`\rho_\psi(t, (x, y)) \varphi(u) = \psi(t + B(u, y) + \tfrac{1}{2} B(x, y)) \varphi(u + x)`
+({name}`LinearMap.schroedinger_apply`).
 
-If `φ : X → V` is locally constant with compact support `K`, every `h = (t, (x, y))` near `1`
-fixes `φ` (`LinearMap.eventually_schroedinger_apply_eq_self`): `φ (u + x) = φ u` for all `u` once
-`x` is small, by uniform local constancy of a compactly supported locally constant function, and
-`ψ (t + B u y + ½ B x y) = 1` for all `u ∈ K` once `(t, x, y)` is small, by the tube lemma, since
-`ψ` is trivial near `0`. So the stabilizer of `φ` is a neighbourhood of `1`, hence open.
+If $`\varphi : X \to V` is locally constant with compact support $`K`, every $`h = (t, (x, y))` near
+$`1` fixes $`\varphi` ({forward}`LinearMap.eventually_schroedinger_apply_eq_self`):
+$`\varphi (u + x) = \varphi u` for all $`u` once $`x` is small, by uniform local constancy of a
+compactly supported locally constant function, and $`\psi(t + B(u, y) + \tfrac{1}{2} B(x, y)) = 1`
+for all $`u \in K` once $`(t, x, y)` is small, by the tube lemma, since $`\psi` is trivial near
+$`0`. So the stabilizer of $`\varphi` is a neighbourhood of $`1`, hence open.
 
-Applied to the class of `φ` in `Lᵖ(X, μ; V)`, on which the Schrödinger operators act through the
-pointwise ones (`LinearMap.schroedingerLp_toLp`), this shows that the Schwartz–Bruhat space
-`S(X)` of locally constant compactly supported functions consists of smooth vectors of the `Lᵖ`
-Schrödinger model (`LinearMap.toLp_mem_smoothVectors_schroedingerLp`); for `p = 2` this is the
-inclusion `S(X) ⊆ L²(X)^∞` of the description of the smooth vectors of the Hilbert oscillator
-model at nonarchimedean places. The same neighbourhood argument shows that the covariant
-function on `H(W)` attached to `φ` is smooth in the induced model
-(`LinearMap.mem_smoothVectors_heisenbergLagrangian_of_isLocallyConstant`).
+Applied to the class of $`\varphi` in $`L^p(X, \mu; V)`, on which the Schrödinger operators act
+through the pointwise ones ({name}`LinearMap.schroedingerLp_toLp`), this shows that the
+Schwartz–Bruhat space $`S(X)` of locally constant compactly supported functions consists of smooth
+vectors of the $`L^p` Schrödinger model
+({forward}`LinearMap.toLp_mem_smoothVectors_schroedingerLp`); for $`p = 2` this is the inclusion
+$`S(X) \subseteq L^2(X)^{\infty}` of the description of the smooth vectors of the Hilbert oscillator
+model at nonarchimedean places. The same neighbourhood argument shows that the covariant function on
+$`H(W)` attached to $`\varphi` is smooth in the induced model
+({name (scope := "TauCeti.RepresentationTheory.Heisenberg.Schroedinger.CompactInduction")}`LinearMap.mem_smoothVectors_heisenbergLagrangian_of_isLocallyConstant`).
 
-Conversely, let `B` take values in the scalars and suppose that `(x, y) ↦ ψ (B x y)` has enough
-character-reflexive subgroups (`LinearMap.HasCharacterReflexiveSubgroups`), as for a nondegenerate
-form over a nonarchimedean local field, and that `X` is second countable. Then every smooth vector
-`f` of the `Lᵖ` model is the class of a locally constant function with compact support
-(`LinearMap.exists_isLocallyConstant_hasCompactSupport_ae_eq_of_mem_smoothVectors_schroedingerLp`).
-Its open stabilizer contains the translations by a compact open subgroup `U'` and the modulations
-by the annihilator `U^⊥` of a compact open subgroup `U` with `U^⊥^⊥ = U`. Invariance under `U'`
-gives a locally constant representative
-(`MeasureTheory.exists_isLocallyConstant_ae_eq_of_forall_ae_add_eq`), and invariance under the
-modulations by `U^⊥` makes `f` vanish almost everywhere outside `U`
-(`LinearMap.ae_mem_characterAnnihilator_flip_of_forall_ae_smul_eq`). Together with the inclusion
-above, the smooth vectors of the `Lᵖ` model are exactly the classes of Schwartz–Bruhat functions
-(`LinearMap.mem_smoothVectors_schroedingerLp_iff`); for `p = 2` this is the description
-`L²(X)^∞ = S(X)` of the smooth vectors of the Hilbert oscillator model at nonarchimedean places.
-The local-field case is in
-`TauCeti/RepresentationTheory/Heisenberg/Schroedinger/Smooth/LocalField.lean`.
+Conversely, let $`B` take values in the scalars and suppose that $`(x, y) \mapsto \psi(B(x, y))` has
+enough character-reflexive subgroups ({name}`LinearMap.HasCharacterReflexiveSubgroups`), as for a
+nondegenerate form over a nonarchimedean local field, and that $`X` is second countable. Then every
+smooth vector $`f` of the $`L^p` model is the class of a locally constant function with compact
+support
+({forward}`LinearMap.exists_isLocallyConstant_hasCompactSupport_ae_eq_of_mem_smoothVectors_schroedingerLp`).
+Its open stabilizer contains the translations by a compact open subgroup $`U'` and the modulations
+by the annihilator $`U^{\perp}` of a compact open subgroup $`U` with $`U^{\perp\perp} = U`.
+Invariance under $`U'` gives a locally constant representative
+({name}`MeasureTheory.exists_isLocallyConstant_ae_eq_of_forall_ae_add_eq`), and invariance under the
+modulations by $`U^{\perp}` makes $`f` vanish almost everywhere outside $`U`
+({forward}`LinearMap.ae_mem_characterAnnihilator_flip_of_forall_ae_smul_eq`). Together with the
+inclusion above, the smooth vectors of the $`L^p` model are exactly the classes of Schwartz–Bruhat
+functions ({forward}`LinearMap.mem_smoothVectors_schroedingerLp_iff`); for $`p = 2` this is the
+description $`L^2(X)^{\infty} = S(X)` of the smooth vectors of the Hilbert oscillator model at
+nonarchimedean places. The local-field case is in
+{module -checked}`TauCeti.RepresentationTheory.Heisenberg.Schroedinger.Smooth.LocalField`.
 
 ## Main results
 
-* `LinearMap.eventually_schroedinger_apply_eq_self`: a locally constant compactly supported
-  function is fixed by every Heisenberg element near `1`.
-* `LinearMap.mem_smoothVectors_schroedinger`: its stabilizer is open, so it is a smooth vector
-  of the Schrödinger representation on all functions.
-* `LinearMap.toLp_mem_smoothVectors_schroedingerLp`: its class is a smooth vector of the
-  Schrödinger representation on `Lᵖ`.
-* `LinearMap.eventually_ae_add_eq_of_mem_smoothVectors_schroedingerLp`,
-  `LinearMap.eventually_ae_smul_eq_of_mem_smoothVectors_schroedingerLp`: a smooth vector of the
-  `Lᵖ` model is fixed by small translations and small modulations.
-* `LinearMap.ae_mem_characterAnnihilator_flip_of_forall_ae_smul_eq`: a function fixed by the
-  modulations by a subgroup vanishes almost everywhere outside its annihilator.
-* `LinearMap.exists_isLocallyConstant_hasCompactSupport_ae_eq_of_mem_smoothVectors_schroedingerLp`:
-  a smooth vector of the `Lᵖ` model is the class of a Schwartz–Bruhat function.
-* `LinearMap.mem_smoothVectors_schroedingerLp_iff`: the smooth vectors of the `Lᵖ` model are
-  exactly the classes of Schwartz–Bruhat functions.
+* {forward}`LinearMap.eventually_schroedinger_apply_eq_self`: a locally constant compactly supported
+  function is fixed by every Heisenberg element near $`1`.
+* {forward}`LinearMap.mem_smoothVectors_schroedinger`: its stabilizer is open, so it is a smooth
+  vector of the Schrödinger representation on all functions.
+* {forward}`LinearMap.toLp_mem_smoothVectors_schroedingerLp`: its class is a smooth vector of the
+  Schrödinger representation on $`L^p`.
+* {forward}`LinearMap.eventually_ae_add_eq_of_mem_smoothVectors_schroedingerLp`,
+  {forward}`LinearMap.eventually_ae_smul_eq_of_mem_smoothVectors_schroedingerLp`: a smooth vector of
+  the $`L^p` model is fixed by small translations and small modulations.
+* {forward}`LinearMap.ae_mem_characterAnnihilator_flip_of_forall_ae_smul_eq`: a function fixed by
+  the modulations by a subgroup vanishes almost everywhere outside its annihilator.
+* {forward}`LinearMap.exists_isLocallyConstant_hasCompactSupport_ae_eq_of_mem_smoothVectors_schroedingerLp`:
+  a smooth vector of the $`L^p` model is the class of a Schwartz–Bruhat function.
+* {forward}`LinearMap.mem_smoothVectors_schroedingerLp_iff`: the smooth vectors of the $`L^p` model
+  are exactly the classes of Schwartz–Bruhat functions.
 
 ## References
 
-* S. Kudla, *Notes on the local theta correspondence* (1996), I.2.
+* S. Kudla, _Notes on the local theta correspondence_ (1996), I.2.
 -/
 
 public section
@@ -98,9 +106,9 @@ section Pointwise
 variable {k : Type*} [CommSemiring k] {ψ : AddChar C k} {V : Type*} [AddCommMonoid V]
   [Module k V]
 
-/-- **Heisenberg elements near `1` fix a Schwartz–Bruhat function.** If `ψ` is locally constant
-and `B` is jointly continuous, a locally constant function `φ` with compact support is fixed by
-the Schrödinger operator of every `h` near `1`. -/
+/-- *Heisenberg elements near $`1` fix a Schwartz–Bruhat function.* If {lean}`ψ` is locally constant
+and {lean}`B` is jointly continuous, a locally constant function {lean}`φ` with compact support is
+fixed by the Schrödinger operator of every $`h` near $`1`. -/
 theorem eventually_schroedinger_apply_eq_self (hψ : IsLocallyConstant ψ)
     (hB : Continuous fun p : X × Y ↦ B p.1 p.2) {φ : X → V} (hφ : IsLocallyConstant φ)
     (hK : HasCompactSupport φ) :
@@ -144,9 +152,9 @@ theorem eventually_schroedinger_apply_eq_self (hψ : IsLocallyConstant ψ)
 variable [SeparatelyContinuousMul
   (⅟(2 : R) • (B.polarizedForm - B.polarizedForm.flip)).bilinearFactorSet.Extension]
 
-/-- If `ψ` is locally constant and `B` is jointly continuous, a locally constant compactly
-supported function has open stabilizer, so it is a smooth vector of the Schrödinger
-representation on all functions `X → V`. -/
+/-- If {lean}`ψ` is locally constant and {lean}`B` is jointly continuous, a locally constant
+compactly supported function has open stabilizer, so it is a smooth vector of the Schrödinger
+representation on all functions $`X \to V`. -/
 theorem mem_smoothVectors_schroedinger (hψ : IsLocallyConstant ψ)
     (hB : Continuous fun p : X × Y ↦ B p.1 p.2) {φ : X → V} (hφ : IsLocallyConstant φ)
     (hK : HasCompactSupport φ) :
@@ -165,11 +173,11 @@ variable [MeasurableSpace X] [MeasurableAdd X] {k : Type*} [NormedField k] {ψ :
   [SeparatelyContinuousMul
     (⅟(2 : R) • (B.polarizedForm - B.polarizedForm.flip)).bilinearFactorSet.Extension]
 
-/-- **Schwartz–Bruhat functions are smooth vectors of the `Lᵖ` Schrödinger model.** If the unitary
-character `ψ` is locally constant and `B` is jointly continuous, the `Lᵖ` class of a locally
-constant compactly supported `φ ∈ Lᵖ(X, μ; V)` is fixed by an open subgroup of the Heisenberg
-group. For `p = 2` this is the inclusion of `S(X)` in the smooth vectors of the Hilbert
-Schrödinger model. -/
+/-- *Schwartz–Bruhat functions are smooth vectors of the $`L^p` Schrödinger model.* If the unitary
+character {lean}`ψ` is locally constant and {lean}`B` is jointly continuous, the $`L^p` class of a
+locally constant compactly supported $`\varphi \in L^p(X, \mu; V)` is fixed by an open subgroup of
+the Heisenberg group. For $`p = 2` this is the inclusion of $`S(X)` in the smooth vectors of the
+Hilbert Schrödinger model. -/
 theorem toLp_mem_smoothVectors_schroedingerLp (hψ : ∀ c, ‖ψ c‖ = 1)
     (hm : ∀ y, AEStronglyMeasurable (fun u ↦ ψ (B u y)) μ) (hψc : IsLocallyConstant ψ)
     (hB : Continuous fun p : X × Y ↦ B p.1 p.2) {φ : X → V} (hφ : IsLocallyConstant φ)
@@ -183,9 +191,9 @@ theorem toLp_mem_smoothVectors_schroedingerLp (hψ : ∀ c, ‖ψ c‖ = 1)
   rw [schroedingerLp_toLp hψ hm h hφp]
   exact MemLp.toLp_congr _ _ (Eventually.of_forall fun u ↦ congrFun hh u)
 
-/-- **Schwartz–Bruhat functions are smooth vectors of the `Lᵖ` Schrödinger model**, for a measure
-finite on compact sets: a locally constant compactly supported `φ` lies in every `Lᵖ`, and its
-class is smooth. -/
+/-- *Schwartz–Bruhat functions are smooth vectors of the $`L^p` Schrödinger model*, for a measure
+finite on compact sets: a locally constant compactly supported {lean}`φ` lies in every $`L^p`, and
+its class is smooth. -/
 theorem toLp_mem_smoothVectors_schroedingerLp_of_isFiniteMeasureOnCompacts
     [OpensMeasurableSpace X] [IsFiniteMeasureOnCompacts μ] (hψ : ∀ c, ‖ψ c‖ = 1)
     (hm : ∀ y, AEStronglyMeasurable (fun u ↦ ψ (B u y)) μ) (hψc : IsLocallyConstant ψ)
@@ -199,7 +207,7 @@ end Lp
 
 end LinearMap
 
-/-! ### Smooth vectors of the `Lᵖ` model are Schwartz–Bruhat functions -/
+/-! ### Smooth vectors of the $`L^p` model are Schwartz–Bruhat functions -/
 
 namespace LinearMap
 
@@ -213,8 +221,8 @@ variable {R X Y C k V : Type*} [CommSemiring R] [AddCommGroup X] [Module R X] [A
   [SeparatelyContinuousMul
     (⅟(2 : R) • (B.polarizedForm - B.polarizedForm.flip)).bilinearFactorSet.Extension]
 
-/-- The elements `(0, w)` of the Heisenberg group with `w` near `0` fix a smooth vector of the
-`Lᵖ` Schrödinger model. -/
+/-- The elements $`(0, w)` of the Heisenberg group with $`w` near $`0` fix a smooth vector of the
+$`L^p` Schrödinger model. -/
 private theorem eventually_schroedingerLp_ofAdd_eq_of_mem_smoothVectors (hψ : ∀ c, ‖ψ c‖ = 1)
     (hm : ∀ y, AEStronglyMeasurable (fun u ↦ ψ (B u y)) μ) {f : Lp V p μ}
     (hf : f ∈ (B.schroedingerLp ψ V μ p hψ hm).smoothVectors) :
@@ -228,8 +236,8 @@ private theorem eventually_schroedingerLp_ofAdd_eq_of_mem_smoothVectors (hψ : �
     (Representation.mem_smoothVectors_iff.mp hf).mem_nhds
       ((B.schroedingerLp ψ V μ p hψ hm).stabilizer f).one_mem
 
-/-- A smooth vector `f` of the `Lᵖ` Schrödinger model is fixed by every small translation:
-`f (u + x) = f u` for almost every `u`, for all `x` near `0`. -/
+/-- A smooth vector {lean}`f` of the $`L^p` Schrödinger model is fixed by every small translation:
+$`f(u + x) = f(u)` for almost every $`u`, for all $`x` near $`0`. -/
 theorem eventually_ae_add_eq_of_mem_smoothVectors_schroedingerLp (hψ : ∀ c, ‖ψ c‖ = 1)
     (hm : ∀ y, AEStronglyMeasurable (fun u ↦ ψ (B u y)) μ) {f : Lp V p μ}
     (hf : f ∈ (B.schroedingerLp ψ V μ p hψ hm).smoothVectors) :
@@ -240,8 +248,8 @@ theorem eventually_ae_add_eq_of_mem_smoothVectors_schroedingerLp (hψ : ∀ c, �
   rw [hx] at hu
   simpa using hu.symm
 
-/-- A smooth vector `f` of the `Lᵖ` Schrödinger model is fixed by every small modulation:
-`ψ (B u y) • f u = f u` for almost every `u`, for all `y` near `0`. -/
+/-- A smooth vector {lean}`f` of the $`L^p` Schrödinger model is fixed by every small modulation:
+$`\psi(B(u, y)) \cdot f(u) = f(u)` for almost every $`u`, for all $`y` near $`0`. -/
 theorem eventually_ae_smul_eq_of_mem_smoothVectors_schroedingerLp (hψ : ∀ c, ‖ψ c‖ = 1)
     (hm : ∀ y, AEStronglyMeasurable (fun u ↦ ψ (B u y)) μ) {f : Lp V p μ}
     (hf : f ∈ (B.schroedingerLp ψ V μ p hψ hm).smoothVectors) :
@@ -261,9 +269,10 @@ variable {R X Y k V : Type*} [CommSemiring R] [AddCommGroup X] [Module R X] [Add
   [MeasurableSpace X] {μ : Measure X} [Field k] [TopologicalSpace k] [T1Space k]
   {ψ : AddChar R k} [AddCommGroup V] [Module k V]
 
-/-- **A function fixed by modulations is supported on an annihilator.** If, for every `y` in a
-subgroup `U` of `Y`, the modulation `u ↦ ψ (B u y)` is continuous and fixes `f` almost everywhere,
-then `f` vanishes almost everywhere outside the annihilator of `U` in `X`. -/
+/-- *A function fixed by modulations is supported on an annihilator.* If, for every $`y` in a
+subgroup {lean}`U` of {lean}`Y`, the modulation $`u \mapsto \psi(B(u, y))` is continuous and fixes
+{lean}`f` almost everywhere, then {lean}`f` vanishes almost everywhere outside the annihilator of
+{lean}`U` in {lean}`X`. -/
 theorem ae_mem_characterAnnihilator_flip_of_forall_ae_smul_eq {U : AddSubgroup Y}
     (hc : ∀ y ∈ U, Continuous fun u ↦ ψ (B u y)) {f : X → V}
     (hf : ∀ y ∈ U, ∀ᵐ u ∂μ, ψ (B u y) • f u = f u) :
@@ -292,10 +301,12 @@ variable {R X Y k V : Type*} [CommRing R] [AddCommGroup X] [Module R X] [AddComm
   [SeparatelyContinuousMul
     (⅟(2 : R) • (B.polarizedForm - B.polarizedForm.flip)).bilinearFactorSet.Extension]
 
-/-- **Smooth vectors of the `Lᵖ` Schrödinger model are Schwartz–Bruhat functions.** Suppose that
-the pairing `(x, y) ↦ ψ (B x y)` has enough character-reflexive subgroups and that each modulation
-`u ↦ ψ (B u y)` is continuous. If the stabilizer of `f ∈ Lᵖ(X, μ; V)` in the Heisenberg group is
-open, then `f` is almost everywhere equal to a locally constant function with compact support. -/
+/-- *Smooth vectors of the $`L^p` Schrödinger model are Schwartz–Bruhat functions.* Suppose that the
+pairing $`(x, y) \mapsto \psi(B(x, y))` has enough character-reflexive subgroups and that each
+modulation $`u \mapsto \psi(B(u, y))` is continuous. If the stabilizer of $`f \in L^p(X, \mu; V)` in
+the Heisenberg group is open, then {lean}`f` is almost everywhere equal to a locally constant
+function with compact support.
+-/
 theorem exists_isLocallyConstant_hasCompactSupport_ae_eq_of_mem_smoothVectors_schroedingerLp
     (hψ : ∀ c, ‖ψ c‖ = 1) (hm : ∀ y, AEStronglyMeasurable (fun u ↦ ψ (B u y)) μ)
     (hc : ∀ y, Continuous fun u ↦ ψ (B u y)) (hrefl : B.HasCharacterReflexiveSubgroups ψ)
@@ -328,12 +339,12 @@ theorem exists_isLocallyConstant_hasCompactSupport_ae_eq_of_mem_smoothVectors_sc
     · rw [indicator_of_notMem hmem]
       exact not_not.mp (mt hu' hmem)
 
-/-- **The smooth vectors of the `Lᵖ` Schrödinger model are the Schwartz–Bruhat functions.** For a
-locally constant unitary character `ψ`, a jointly continuous pairing `B` such that
-`(x, y) ↦ ψ (B x y)` has enough character-reflexive subgroups, and a translation-invariant measure,
-an element of `Lᵖ(X, μ; V)` has open stabilizer in the Heisenberg group exactly when it is the class
-of a locally constant function with compact support. For `p = 2` this identifies the smooth
-vectors of the Hilbert Schrödinger model with `S(X)`. -/
+/-- *The smooth vectors of the $`L^p` Schrödinger model are the Schwartz–Bruhat functions.* For a
+locally constant unitary character {lean}`ψ`, a jointly continuous pairing {lean}`B` such that
+$`(x, y) \mapsto \psi(B(x, y))` has enough character-reflexive subgroups, and a
+translation-invariant measure, an element of $`L^p(X, \mu; V)` has open stabilizer in the Heisenberg
+group exactly when it is the class of a locally constant function with compact support. For $`p = 2`
+this identifies the smooth vectors of the Hilbert Schrödinger model with $`S(X)`. -/
 theorem mem_smoothVectors_schroedingerLp_iff [ContinuousAdd R] [ContinuousConstSMul R R]
     (hψ : ∀ c, ‖ψ c‖ = 1) (hm : ∀ y, AEStronglyMeasurable (fun u ↦ ψ (B u y)) μ)
     (hψc : IsLocallyConstant ψ) (hB : Continuous fun p : X × Y ↦ B p.1 p.2)

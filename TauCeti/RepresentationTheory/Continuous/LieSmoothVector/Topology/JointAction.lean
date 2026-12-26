@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Continuous.LieSmoothVector.Topology.Action
 import TauCeti.Geometry.Lie.Adjoint.Representation.Basic
 
+set_option doc.verso true
+
 /-!
 # Joint continuity of the action on smooth vectors
 
@@ -18,7 +20,7 @@ with continuously varying Lie algebra entries.
 
 ## References
 
-* J. Bernstein, B. Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*,
+* J. Bernstein, B. Krötz, _Smooth Fréchet globalizations of Harish-Chandra modules_,
   Israel J. Math. 199 (2014), §2.1.
 -/
 

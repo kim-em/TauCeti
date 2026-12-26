@@ -7,28 +7,35 @@ module
 
 public import Mathlib.RepresentationTheory.Continuous.TopRep
 public import TauCeti.RepresentationTheory.Continuous.Subrepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Kernels and cokernels in `TopRep k G`
+# Kernels and cokernels in {name}`TopRep` $`k` $`G`
 
-For a morphism `f : A ⟶ B` of continuous representations, the kernel of the underlying linear
-map is an invariant submodule of `A` and the range is an invariant submodule of `B`. With the
-subspace and quotient topologies they carry continuous representations
-(`ContRepresentation.subrepresentation`, `ContRepresentation.quotient`), and they are the kernel
-and the cokernel of `f` in `TopRep k G`, as for `TopModuleCat.ker` and `TopModuleCat.coker` in
-the category of topological modules.
+For a morphism $`f : A \longrightarrow B` of continuous representations, the kernel of the
+underlying linear map is an invariant submodule of $`A` and the range is an invariant submodule of
+$`B`. With the subspace and quotient topologies they carry continuous representations
+({name}`ContRepresentation.subrepresentation`, {name}`ContRepresentation.quotient`), and they are
+the kernel and the cokernel of $`f` in {name}`TopRep` $`k` $`G`, as for
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.Topology.Homology")}`TopModuleCat.ker` and
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.Topology.Homology")}`TopModuleCat.coker` in the
+category of topological modules.
 
 ## Main definitions
 
-* `TopRep.ker`, `TopRep.kerι`: the kernel of a morphism, with its inclusion.
-* `TopRep.coker`, `TopRep.cokerπ`: the cokernel of a morphism, with its projection.
+* {forward}`TopRep.ker`, {forward}`TopRep.kerι`: the kernel of a morphism, with its inclusion.
+* {forward}`TopRep.coker`, {forward}`TopRep.cokerπ`: the cokernel of a morphism, with its
+  projection.
 
 ## Main results
 
-* `TopRep.isLimitKer`: `TopRep.kerι f` is a kernel of `f`.
-* `TopRep.isColimitCoker`: `TopRep.cokerπ f` is a cokernel of `f`.
-* `TopRep.exact_kerι`, `TopRep.exact_cokerπ`: the underlying maps of `kerι f, f` and of
-  `f, cokerπ f` are exact.
+* {forward}`TopRep.isLimitKer`: {forward}`TopRep.kerι` of $`f` is a kernel of $`f`.
+* {forward}`TopRep.isColimitCoker`: {forward_lean (ns := TopRep)}`cokerπ f` is a cokernel of $`f`.
+* {forward}`TopRep.exact_kerι`, {forward}`TopRep.exact_cokerπ`: the underlying maps of
+  {forward_lean (ns := TopRep)}`kerι f`, $`f` and of $`f`,
+  {forward_lean (ns := TopRep)}`cokerπ f` are exact.
 -/
 
 public section
@@ -53,7 +60,7 @@ def kerι : ker f ⟶ A :=
 -- `simp` reduces the `abbrev` carriers `(ker f).V` and `(coker f).V` in implicit type arguments
 -- before it looks a term up, so the evaluation lemmas below state their left-hand sides through
 -- `dsimp% only`, as in #8315.
-/-- The inclusion of the kernel sends a vector to the same vector of `A`. -/
+/-- The inclusion of the kernel sends a vector to the same vector of {lean}`A`. -/
 @[simp]
 theorem kerι_apply (a : ker f) : dsimp% only ((kerι f).hom a) = a.val :=
   (rfl)
@@ -68,17 +75,17 @@ theorem isEmbedding_kerι : Topology.IsEmbedding (kerι f).hom := by
   rw [hker]
   exact Topology.IsEmbedding.subtypeVal
 
-/-- The inclusion of the kernel of `f` is exact at `A` with `f`. -/
+/-- The inclusion of the kernel of {lean}`f` is exact at {lean}`A` with {lean}`f`. -/
 theorem exact_kerι : Function.Exact (kerι f).hom f.hom :=
   LinearMap.exact_subtype_ker_map (f.hom : A →ₗ[k] B)
 
-/-- The inclusion of the kernel of `f` composed with `f` is zero. -/
+/-- The inclusion of the kernel of {lean}`f` composed with {lean}`f` is zero. -/
 @[reassoc (attr := simp)]
 theorem kerι_comp : kerι f ≫ f = 0 := by
   ext a
   exact LinearMap.mem_ker.1 a.property
 
-/-- `TopRep.kerι f` is a kernel of `f` in `TopRep k G`. -/
+/-- {lean}`TopRep.kerι f` is a kernel of {lean}`f` in {lean}`TopRep k G`. -/
 def isLimitKer : IsLimit (KernelFork.ofι (kerι f) (kerι_comp f)) :=
   KernelFork.IsLimit.ofι _ _
     (fun {X} e he ↦ ofHom
@@ -112,17 +119,17 @@ theorem cokerπ_apply (b : B) : dsimp% only ((cokerπ f).hom b) = Submodule.Quot
 theorem cokerπ_surjective : Function.Surjective (cokerπ f).hom :=
   Submodule.mkQ_surjective _
 
-/-- `f` is exact at `B` with the projection onto its cokernel. -/
+/-- {lean}`f` is exact at {lean}`B` with the projection onto its cokernel. -/
 theorem exact_cokerπ : Function.Exact f.hom (cokerπ f).hom :=
   LinearMap.exact_map_mkQ_range (f.hom : A →ₗ[k] B)
 
-/-- `f` composed with the projection onto its cokernel is zero. -/
+/-- {lean}`f` composed with the projection onto its cokernel is zero. -/
 @[reassoc (attr := simp)]
 theorem comp_cokerπ : f ≫ cokerπ f = 0 := by
   ext a
   exact (Submodule.Quotient.mk_eq_zero _).2 ⟨a, rfl⟩
 
-/-- `TopRep.cokerπ f` is a cokernel of `f` in `TopRep k G`. -/
+/-- {lean}`TopRep.cokerπ f` is a cokernel of {lean}`f` in {lean}`TopRep k G`. -/
 def isColimitCoker : IsColimit (CokernelCofork.ofπ (cokerπ f) (comp_cokerπ f)) :=
   CokernelCofork.IsColimit.ofπ _ _
     (fun {X} e he ↦ ofHom
@@ -143,16 +150,16 @@ section NatCastSMul
 
 variable {k G : Type*} [CommRing k] [TopologicalSpace k] [Monoid G] (A : TopRep k G) (ℓ : ℕ)
 
-/-- Multiplication by the natural number `ℓ` on a continuous representation acts on the carrier as
-`a ↦ ℓ • a`. -/
+/-- Multiplication by the natural number {lean}`ℓ` on a continuous representation acts on the
+carrier as $`a \mapsto \mathcal{l} \cdot a`. -/
 @[simp]
 theorem natCast_smul_id_apply (a : A.V) : ((ℓ : k) • 𝟙 A : A ⟶ A).hom a = ℓ • a := by
   rw [hom_smul, _root_.smul_apply, Nat.cast_smul_eq_nsmul]
   -- the underlying map of `𝟙 A` is the identity of the carrier
   rfl
 
-/-- The `ℓ`-torsion of a finite representation is strictly smaller than the representation when `ℓ`
-does not kill it. -/
+/-- The {lean}`ℓ`-torsion of a finite representation is strictly smaller than the representation
+when {lean}`ℓ` does not kill it. -/
 theorem card_ker_natCast_smul_id_lt [Finite A.V] (x : A.V) (hx : ℓ • x ≠ 0) :
     Nat.card (ker ((ℓ : k) • 𝟙 A)).V < Nat.card A.V := by
   set f : A ⟶ A := (ℓ : k) • 𝟙 A
@@ -160,8 +167,8 @@ theorem card_ker_natCast_smul_id_lt [Finite A.V] (x : A.V) (hx : ℓ • x ≠ 0
     rw [LinearMap.mem_ker] at hmem
     exact (natCast_smul_id_apply A ℓ x).symm.trans hmem
 
-/-- The quotient of a finite representation by its `ℓ`-torsion is strictly smaller than the
-representation when a nonzero vector is killed by `ℓ`. -/
+/-- The quotient of a finite representation by its {lean}`ℓ`-torsion is strictly smaller than the
+representation when a nonzero vector is killed by {lean}`ℓ`. -/
 theorem card_coker_kerι_natCast_smul_id_lt [Finite A.V] (y : A.V) (hy0 : y ≠ 0) (hy : ℓ • y = 0) :
     Nat.card (coker (kerι ((ℓ : k) • 𝟙 A))).V < Nat.card A.V := by
   have : Fintype A.V := Fintype.ofFinite _

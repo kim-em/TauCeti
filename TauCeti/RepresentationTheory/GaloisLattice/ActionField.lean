@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.GaloisLattice.FiniteQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite action fields of Galois lattices
@@ -17,22 +20,23 @@ action descends to the automorphism group of the subextension.
 
 Over an imperfect base the chosen normal extension need not be separable, and no Galois claim is
 made. Passing to a finite separable splitting field is done by
-`TauCeti.GaloisLatticeCat.separableActionField`. Through that refinement, the finite normal field
-constructed here is the field-theoretic input for descending a split torus from the algebraic
-closure (`TauCeti.TorusCommHopfAlgCat.characterLatticeFunctor_essSurj`).
+{name (scope := "TauCeti.RepresentationTheory.GaloisLattice.SeparableActionField")}`TauCeti.GaloisLatticeCat.separableActionField`.
+Through that refinement, the finite normal field constructed here is the field-theoretic input for
+descending a split torus from the algebraic closure
+({name (scope := "TauCeti.Algebra.AlgebraicGroup.Torus.CharacterLattice.EssentialImage")}`TauCeti.TorusCommHopfAlgCat.characterLatticeFunctor_essSurj`).
 
 ## Main declarations
 
-* `TauCeti.GaloisLatticeCat.actionField`: a finite normal subextension whose fixing subgroup acts
-  trivially on the lattice.
-* `TauCeti.GaloisLatticeCat.actionFieldToActionQuotient`: the surjective map from the field's
-  automorphism group to the finite quotient acting faithfully on the lattice.
-* `TauCeti.GaloisLatticeCat.actionFieldRepresentation`: the resulting action of the finite
+* {forward}`TauCeti.GaloisLatticeCat.actionField`: a finite normal subextension whose fixing
+  subgroup acts trivially on the lattice.
+* {forward}`TauCeti.GaloisLatticeCat.actionFieldToActionQuotient`: the surjective map from the
+  field's automorphism group to the finite quotient acting faithfully on the lattice.
+* {forward}`TauCeti.GaloisLatticeCat.actionFieldRepresentation`: the resulting action of the finite
   automorphism group.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Theorem 12.23 and Corollary 12.24.
+* J. S. Milne, _Algebraic Groups_ (2017), Theorem 12.23 and Corollary 12.24.
 -/
 
 public section

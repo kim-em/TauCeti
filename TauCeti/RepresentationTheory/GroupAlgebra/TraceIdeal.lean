@@ -16,76 +16,98 @@ import TauCeti.LinearAlgebra.Finsupp.LinearCombination
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Family
 import TauCeti.RepresentationTheory.GroupAlgebra.MatrixCoordinates
 
+set_option doc.verso true
+
 /-!
 # Trace ideals and common Ribet elements
 
-Let `O` be a commutative ring, `L` a commutative `O`-algebra, `J` and `Y` types, and
-`u_x : G → M_σ(L)` (`x ∈ Y`) a family of maps, typically matrix representations of a group `G`
-read over `L`. Ribet's method to first order works with families, indexed by `x ∈ Y`, of
-polynomials over `L` in variables `X_j` (`j ∈ J`): an `O`-subalgebra `S` of `Y → L[X_j]` and an
-`S`-submodule `𝒥`.
+Let $`O` be a commutative ring, $`L` a commutative $`O`-algebra, $`J` and $`Y` types, and
+$`u_x : G \to M_\sigma(L)` ($`x \in Y`) a family of maps, typically matrix representations of a
+group $`G` read over $`L`. Ribet's method to first order works with families, indexed by
+$`x \in Y`, of polynomials over $`L` in variables $`X_j` ($`j \in J`): an $`O`-subalgebra $`S` of
+$`Y \to L[X_j]` and an $`S`-submodule $`\mathcal{J}`.
 
-* `𝒥` is a **trace ideal** (`TauCeti.IsTraceIdeal`) for `p ∈ O`, elements `τ_i, φ_i ∈ G`, indices
-  `k(i) ∈ J` and polynomials `ε_j ∈ O[X]` if `S` contains the constant families `X_j` and the
-  coefficients of the characteristic polynomials of the `u_x(g)`, and `𝒥` contains the families
-  `p · tr u_x(g)` and
-  `tr((u_x(τ_i) - 1) u_x(g)) - X_{k(i)} · tr(((X - 1) ε_{k(i)})(u_x(φ_i)) u_x(g))`: the traces
-  of `p` and of the ties `τ_i - 1 - X_{k(i)} ε_{k(i)}(φ_i) (φ_i - 1)` against every group
+* $`\mathcal{J}` is a *trace ideal* ({forward}`TauCeti.IsTraceIdeal`) for $`p \in O`, elements
+  $`\tau_i, \varphi_i \in G`, indices $`k(i) \in J` and polynomials $`\varepsilon_j \in O[X]` if
+  $`S` contains the constant families $`X_j` and the coefficients of the characteristic
+  polynomials of the $`u_x(g)`, and $`\mathcal{J}` contains the families
+  $`p \cdot \operatorname{tr} u_x(g)` and
+  $`\operatorname{tr}((u_x(\tau_i) - 1) u_x(g)) - X_{k(i)} \cdot \operatorname{tr}(((X - 1) \varepsilon_{k(i)})(u_x(\varphi_i)) u_x(g))`:
+  the traces of $`p` and of the ties
+  $`\tau_i - 1 - X_{k(i)} \varepsilon_{k(i)}(\varphi_i) (\varphi_i - 1)` against every group
   element.
-* For functions `β_i : Y → L`, a set `𝓧 ⊆ Y`, a point `π ∈ 𝓧` and `c ∈ L`, an element `f ∈ S` is a
-  **common Ribet element** (`TauCeti.IsCommonRibetElement`) if the families `x ↦ C (β_i x)` of
-  constant polynomials lie in `S`, the `β_i` vanish on `𝓧`, every `f · β_i` lies in `𝒥`, `f` has
-  at every `x ∈ 𝓧` coefficient `0` at every monomial properly dividing `∏_j X_j`, and `f(π)` has
-  coefficient `c` at `∏_j X_j`.
+* For functions $`\beta_i : Y \to L`, a set $`\mathcal{X} \subseteq Y`, a point
+  $`\pi \in \mathcal{X}` and $`c \in L`, an element $`f \in S` is a *common Ribet element*
+  ({forward}`TauCeti.IsCommonRibetElement`) if the families $`x \mapsto C(\beta_i(x))` of constant
+  polynomials lie in $`S`, the $`\beta_i` vanish on $`\mathcal{X}`, every $`f \cdot \beta_i` lies
+  in $`\mathcal{J}`, $`f` has at every $`x \in \mathcal{X}` coefficient $`0` at every monomial
+  properly dividing $`\prod_j X_j`, and $`f(\pi)` has coefficient $`c` at $`\prod_j X_j`.
 
-The families `β` of interest are the determinants `x ↦ det (∑_g ω_g (u_x(g) - 1))`. When the
-`u_x` are monoid homomorphisms, the families `x ↦ C (det (∑_g ω_g (u_x(g) - 1)))` lie in `S` as
-soon as `S` contains the families of the characteristic coefficients of the `u_x(g)`
-(`TauCeti.algebraMap_det_linearCombination_sub_one_mem`, in
-`TauCeti.LinearAlgebra.Matrix.Charpoly.Family`).
+The families $`\beta` of interest are the determinants
+$`x \mapsto \det(\sum_g \omega_g (u_x(g) - 1))`. When the $`u_x` are monoid homomorphisms, the
+families $`x \mapsto C(\det(\sum_g \omega_g (u_x(g) - 1)))` lie in $`S` as soon as $`S` contains
+the families of the characteristic coefficients of the $`u_x(g)`
+({name}`TauCeti.algebraMap_det_linearCombination_sub_one_mem`, in
+{module}`TauCeti.LinearAlgebra.Matrix.Charpoly.Family`).
 
 ## Main definitions
 
-* `TauCeti.IsTraceIdeal 𝒥 u p τ φ k ε`: `𝒥` is a trace ideal.
-* `TauCeti.IsCommonRibetElement 𝒥 β π c f`: `f` is a common Ribet element for `β` at `π` with
-  coefficient `c`.
+* {forward}`TauCeti.IsTraceIdeal` (of $`\mathcal{J}`, $`u`, $`p`, $`\tau`, $`\varphi`, $`k`,
+  $`\varepsilon`): $`\mathcal{J}` is a trace ideal.
+* {forward}`TauCeti.IsCommonRibetElement` (of $`\mathcal{J}`, $`\beta`, $`\pi`, $`c`, $`f`):
+  $`f` is a common Ribet element for $`\beta` at $`\pi` with coefficient $`c`.
 
 ## Main results
 
-* `TauCeti.IsTraceIdeal.C_smul_trace_linearCombination_mem`,
-  `TauCeti.IsTraceIdeal.tie_linearCombination_mem`: a trace ideal contains the traces of `p` and
-  of the ties against every `O`-linear combination of the `u_x(g)`.
-* `TauCeti.IsTraceIdeal.map_mem`: the algebra of a trace ideal contains the constant families of
-  the polynomials over `O`, read over `L`.
-* `TauCeti.IsTraceIdeal.exists_mvPolynomial_subalgebra_submodule`: hence the algebra and the
-  module of a trace ideal can be read over `R_J = O[X_j]`.
-* `TauCeti.IsTraceIdeal.map_charpoly_coeff_mem`: for algebra maps `U x : R_J[G] → M_σ(R_J)`
-  extending matrices `u x g` over `O`, the algebra of a trace ideal for the `u x g` read over `L`
-  contains the characteristic coefficients of the `U x g`, read over `L`.
-* `TauCeti.IsTraceIdeal.tieIdeal_le`: for algebra maps `U x : R_J[G] → M_σ(R_J)`,
-  `R_J = O[X_j]`, extending matrices `u x g` over `O`, and a trace ideal for the `u x g` read over
-  `L`, every element of the tie ideal (`TauCeti.tieIdeal`) of the `U x` for `ρ₀` is the sum of an
-  element of the left ideal spanned by the `w` whose trace families, read over `L`, lie in the
-  trace ideal, and of `r ρ₀` for some `r` in the augmentation ideal.
-* `TauCeti.isCommonRibetElement_det`: for the determinant families, the conditions in `S` and on
-  `𝓧` hold as soon as `S` contains the characteristic coefficients and every `u_x`, `x ∈ 𝓧`, fixes
-  one basis vector; only the conditions on `f` remain.
-* `TauCeti.IsCommonRibetElement.add`, `TauCeti.IsCommonRibetElement.smul`: common Ribet elements
-  for `β` at `π` add, and scale, with their coefficients.
+* {forward}`TauCeti.IsTraceIdeal.C_smul_trace_linearCombination_mem`,
+  {forward}`TauCeti.IsTraceIdeal.tie_linearCombination_mem`: a trace ideal contains the traces of
+  $`p` and of the ties against every $`O`-linear combination of the $`u_x(g)`.
+* {forward}`TauCeti.IsTraceIdeal.map_mem`: the algebra of a trace ideal contains the constant
+  families of the polynomials over $`O`, read over $`L`.
+* {forward}`TauCeti.IsTraceIdeal.exists_mvPolynomial_subalgebra_submodule`: hence the algebra and
+  the module of a trace ideal can be read over $`R_J = O[X_j]`.
+* {forward}`TauCeti.IsTraceIdeal.map_charpoly_coeff_mem`: for algebra maps
+  $`U(x) : R_J[G] \to M_\sigma(R_J)` extending matrices $`u(x, g)` over $`O`, the algebra of a
+  trace ideal for the $`u(x, g)` read over $`L` contains the characteristic coefficients of the
+  $`U(x, g)`, read over $`L`.
+* {forward}`TauCeti.IsTraceIdeal.tieIdeal_le`: for algebra maps
+  $`U(x) : R_J[G] \to M_\sigma(R_J)`, $`R_J = O[X_j]`, extending matrices $`u(x, g)` over $`O`,
+  and a trace ideal for the $`u(x, g)` read over $`L`, every element of the tie ideal
+  ({name}`TauCeti.tieIdeal`) of the $`U(x)` for $`\rho_0` is the sum of an element of the left
+  ideal spanned by the $`w` whose trace families, read over $`L`, lie in the trace ideal, and of
+  $`r \rho_0` for some $`r` in the augmentation ideal.
+* {forward}`TauCeti.isCommonRibetElement_det`: for the determinant families, the conditions in
+  $`S` and on $`\mathcal{X}` hold as soon as $`S` contains the characteristic coefficients and
+  every $`u_x`, $`x \in \mathcal{X}`, fixes one basis vector; only the conditions on $`f` remain.
+* {forward}`TauCeti.IsCommonRibetElement.add`, {forward}`TauCeti.IsCommonRibetElement.smul`:
+  common Ribet elements for $`\beta` at $`\pi` add, and scale, with their coefficients.
 
 ## References
 
-* K. A. Ribet, *A modular construction of unramified p-extensions of Q(μ_p)*, Invent. Math. 34
+* K. A. Ribet, _A modular construction of unramified p-extensions of Q(μ\_p)_, Invent. Math. 34
   (1976), 151–162.
-* J. Bellaïche and G. Chenevier, *Families of Galois representations and Selmer groups*,
+* J. Bellaïche and G. Chenevier, _Families of Galois representations and Selmer groups_,
   Astérisque 324 (2009), Chapter 1.
-* The definitions follow `New.Selmer.IsTraceIdeal` and `New.Selmer.IsCommonRibetElement` in the
-  file `src/New/Congruences/FirstOrder/FittingBlock.lean` of grh-lean
+* The definitions follow [New.Selmer.IsTraceIdeal][grh-FittingBlock-232] and
+  [New.Selmer.IsCommonRibetElement][grh-FittingBlock-299] in the file
+  [src/New/Congruences/FirstOrder/FittingBlock.lean][grh-FittingBlock] of grh-lean
   (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC);
-  `TauCeti.IsTraceIdeal.map_mem` follows `New.Selmer.exists_ringHom_comp_eq_algebraMap` in
-  `src/New/Congruences/FirstOrder/RibetLemma.lean`, and `TauCeti.IsTraceIdeal.tieIdeal_le` follows
-  `New.Selmer.tieIdeal_le` in `src/New/Congruences/FirstOrder/RibetMatrices.lean`, at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`.
+  {forward}`TauCeti.IsTraceIdeal.map_mem` follows
+  [New.Selmer.exists\_ringHom\_comp\_eq\_algebraMap][grh-RibetLemma-144] in
+  [src/New/Congruences/FirstOrder/RibetLemma.lean][grh-RibetLemma], and
+  {forward}`TauCeti.IsTraceIdeal.tieIdeal_le` follows
+  [New.Selmer.tieIdeal\_le][grh-RibetMatrices-475] in
+  [src/New/Congruences/FirstOrder/RibetMatrices.lean][grh-RibetMatrices], at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grh-commit].
+
+[grh-commit]: https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207
+[grh-FittingBlock]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/FittingBlock.lean
+[grh-FittingBlock-232]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/FittingBlock.lean#L232
+[grh-FittingBlock-299]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/FittingBlock.lean#L299
+[grh-RibetLemma]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/RibetLemma.lean
+[grh-RibetLemma-144]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/RibetLemma.lean#L144
+[grh-RibetMatrices]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/RibetMatrices.lean
+[grh-RibetMatrices-475]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/RibetMatrices.lean#L475
 -/
 
 public section
@@ -99,23 +121,24 @@ section Families
 variable {O L Y J G σ : Type*} [CommRing O] [CommRing L] [Algebra O L] [Fintype σ] [DecidableEq σ]
   {S : Subalgebra O (Y → MvPolynomial J L)}
 
-/-- The `S`-submodule `𝒥` of the families `Y → L[X_j]` is a **trace ideal** for the matrices
-`u x g`, `p ∈ O`, the elements `τ i`, `φ i` of `G`, the indices `k i` and the polynomials
-`ε j ∈ O[X]`: the algebra `S` contains the constant families `X j` and the families of the
-coefficients of the characteristic polynomials of the `u x g`, and `𝒥` contains the families
-`x ↦ p • tr (u x g)` and
-`x ↦ tr ((u x (τ i) - 1) * u x g) - X (k i) * tr (((X - 1) * ε (k i)) (u x (φ i)) * u x g)`. -/
+/-- The {lean}`S`-submodule {lean}`𝒥` of the families $`Y \to L[X_j]` is a *trace ideal* for the
+matrices $`u(x, g)`, $`p \in O`, the elements $`\tau i`, $`\varphi i` of {lean}`G`, the indices
+$`k(i)` and the polynomials $`\varepsilon j \in O[X]`: the algebra {lean}`S` contains the constant
+families $`X_j` and the families of the coefficients of the characteristic polynomials of the
+$`u(x, g)`, and {lean}`𝒥` contains the families $`x \mapsto p \cdot \operatorname{tr}(u(x, g))` and
+$`x \mapsto \operatorname{tr}((u(x, \tau(i)) - 1) \cdot u(x, g)) - X_{k(i)} \cdot \operatorname{tr}(((X - 1) \cdot \varepsilon(k(i)))(u(x, \varphi(i))) \cdot u(x, g))`.
+-/
 structure IsTraceIdeal (𝒥 : Submodule S (Y → MvPolynomial J L)) {K : Type*}
     (u : Y → G → Matrix σ σ L) (p : O) (τ φ : K → G) (k : K → J) (ε : J → Polynomial O) :
     Prop where
-  /-- The algebra `S` contains the constant families `X j`. -/
+  /-- The algebra {lean}`S` contains the constant families $`X_j`. -/
   X_mem (j : J) : (fun _ : Y ↦ MvPolynomial.X j) ∈ S
-  /-- The algebra `S` contains the families of the coefficients of the characteristic
-  polynomials of the `u x g`. -/
+  /-- The algebra {lean}`S` contains the families of the coefficients of the characteristic
+  polynomials of the $`u(x, g)`. -/
   C_charpoly_coeff_mem (g : G) (n : ℕ) : (fun x ↦ MvPolynomial.C ((u x g).charpoly.coeff n)) ∈ S
-  /-- The module `𝒥` contains the families of the traces of `p • u x g`. -/
+  /-- The module {lean}`𝒥` contains the families of the traces of $`p \cdot u x g`. -/
   C_smul_trace_mem (g : G) : (fun x ↦ MvPolynomial.C (p • (u x g).trace)) ∈ 𝒥
-  /-- The module `𝒥` contains the families of the traces of the ties against `u x g`. -/
+  /-- The module {lean}`𝒥` contains the families of the traces of the ties against $`u(x, g)`. -/
   tie_mem (g : G) (i : K) :
     (fun x ↦ MvPolynomial.C ((u x (τ i) - 1) * u x g).trace - MvPolynomial.X (k i) *
       MvPolynomial.C ((Polynomial.aeval (u x (φ i)) ((Polynomial.X - 1) * ε (k i)) *
@@ -133,8 +156,8 @@ theorem mono (h : IsTraceIdeal 𝒥 u p τ φ k ε) (h𝒥 : 𝒥 ≤ 𝒥') : I
   C_smul_trace_mem g := h𝒥 (h.C_smul_trace_mem g)
   tie_mem g i := h𝒥 (h.tie_mem g i)
 
-/-- The algebra of a trace ideal contains the constant families of the polynomials over `O`, read
-over `L`. -/
+/-- The algebra of a trace ideal contains the constant families of the polynomials over {lean}`O`,
+read over {lean}`L`. -/
 theorem map_mem (h : IsTraceIdeal 𝒥 u p τ φ k ε) (c : MvPolynomial J O) :
     (fun _ : Y ↦ MvPolynomial.map (algebraMap O L) c) ∈ S := by
   induction c using MvPolynomial.induction_on with
@@ -144,10 +167,10 @@ theorem map_mem (h : IsTraceIdeal 𝒥 u p τ φ k ε) (c : MvPolynomial J O) :
     simpa only [map_mul, MvPolynomial.map_X, Pi.mul_def] using mul_mem hc (h.X_mem j)
 
 attribute [local instance] MvPolynomial.algebraMvPolynomial in
-/-- The algebra `S` and the module `𝒥` of a trace ideal can be read over `R_J = O[X_j]`, which
-acts on `L[X_j]` through `MvPolynomial.map` (`MvPolynomial.algebraMvPolynomial`): some
-`R_J`-subalgebra `S'` has the members of `S`, and some `S'`-submodule `𝒥'` has the members of
-`𝒥`. -/
+/-- The algebra {lean}`S` and the module {lean}`𝒥` of a trace ideal can be read over
+$`R_J = O[X_j]`, which acts on $`L[X_j]` through {name}`MvPolynomial.map`
+({name}`MvPolynomial.algebraMvPolynomial`): some $`R_J`-subalgebra $`S'` has the members of
+{lean}`S`, and some $`S'`-submodule $`\mathcal{J}'` has the members of {lean}`𝒥`. -/
 theorem exists_mvPolynomial_subalgebra_submodule (h : IsTraceIdeal 𝒥 u p τ φ k ε) :
     ∃ (S' : Subalgebra (MvPolynomial J O) (Y → MvPolynomial J L))
       (𝒥' : Submodule S' (Y → MvPolynomial J L)),
@@ -165,8 +188,8 @@ theorem exists_mvPolynomial_subalgebra_submodule (h : IsTraceIdeal 𝒥 u p τ �
         exact 𝒥.smul_mem _ hv }
   exact ⟨S', 𝒥', fun _ ↦ Iff.rfl, fun _ ↦ Iff.rfl⟩
 
-/-- A trace ideal contains the families of the traces of `p • ∑_g θ_g • u x g`, for every
-finitely supported `θ`. -/
+/-- A trace ideal contains the families of the traces of $`p \cdot \sum_g \theta_g \cdot u x g`, for
+every finitely supported {lean}`θ`. -/
 theorem C_smul_trace_linearCombination_mem (h : IsTraceIdeal 𝒥 u p τ φ k ε) (θ : G →₀ O) :
     (fun x ↦ MvPolynomial.C (p • (Finsupp.linearCombination O (u x) θ).trace)) ∈ 𝒥 := by
   let F (_ : Y) : Matrix σ σ L →ₗ[O] MvPolynomial J L :=
@@ -178,7 +201,7 @@ theorem C_smul_trace_linearCombination_mem (h : IsTraceIdeal 𝒥 u p τ φ k ε
     𝒥.pi_linearCombination_mem F (fun g ↦ by simpa [hF] using h.C_smul_trace_mem g) θ
 
 /-- A trace ideal contains the families of the traces of the ties against every
-`∑_g θ_g • u x g`, for finitely supported `θ`. -/
+$`\sum_g \theta_g \cdot u x g`, for finitely supported {lean}`θ`. -/
 theorem tie_linearCombination_mem (h : IsTraceIdeal 𝒥 u p τ φ k ε) (θ : G →₀ O) (i : K) :
     (fun x ↦ MvPolynomial.C ((u x (τ i) - 1) * Finsupp.linearCombination O (u x) θ).trace -
       MvPolynomial.X (k i) * MvPolynomial.C ((Polynomial.aeval (u x (φ i))
@@ -199,23 +222,24 @@ theorem tie_linearCombination_mem (h : IsTraceIdeal 𝒥 u p τ φ k ε) (θ : G
 
 end IsTraceIdeal
 
-/-- `f ∈ S` is a **common Ribet element** for the functions `β i : Y → L` at the point `π` of
-`𝓧 ⊆ Y`, with coefficient `c`: the families `x ↦ C (β i x)` of constant polynomials lie in `S`,
-the `β i` vanish on `𝓧`, every `f * β i` lies in `𝒥`, at every `x ∈ 𝓧` the polynomial `f x` has
-coefficient `0` at every monomial properly dividing `∏ j, X j`, and `f π` has coefficient `c` at
-`∏ j, X j`. -/
+/-- $`f \in S` is a *common Ribet element* for the functions $`\beta i : Y \to L` at the point
+{lean}`π` of $`\mathcal{X} \subseteq Y`, with coefficient {lean}`c`: the families
+$`x \mapsto C(\beta(i, x))` of constant polynomials lie in {lean}`S`, the $`\beta i` vanish on
+{lean}`𝓧`, every $`f \cdot \beta(i)` lies in {lean}`𝒥`, at every $`x \in \mathcal{X}` the polynomial
+$`f(x)` has coefficient $`0` at every monomial properly dividing $`\prod_j X_j`, and $`f \pi` has
+coefficient {lean}`c` at $`\prod_j X_j`. -/
 structure IsCommonRibetElement [Fintype J] (𝒥 : Submodule S (Y → MvPolynomial J L)) {I : Type*}
     (β : I → Y → L) {𝓧 : Set Y} (π : 𝓧) (c : L) (f : S) : Prop where
-  /-- The families `x ↦ C (β i x)` of constant polynomials lie in `S`. -/
+  /-- The families $`x \mapsto C(\beta(i, x))` of constant polynomials lie in {lean}`S`. -/
   C_mem (i : I) : (fun x ↦ MvPolynomial.C (β i x)) ∈ S
-  /-- The functions `β i` vanish on `𝓧`. -/
+  /-- The functions {lean}`β i` vanish on {lean}`𝓧`. -/
   eq_zero (i : I) (x : 𝓧) : β i x = 0
-  /-- The element `f` multiplies every `β i` into `𝒥`. -/
+  /-- The element {lean}`f` multiplies every {lean}`β i` into {lean}`𝒥`. -/
   mul_mem (i : I) : (f : Y → MvPolynomial J L) * (fun x ↦ MvPolynomial.C (β i x)) ∈ 𝒥
-  /-- On `𝓧`, `f` has no monomial properly dividing `∏ j, X j`. -/
+  /-- On {lean}`𝓧`, {lean}`f` has no monomial properly dividing $`\prod_j X_j`. -/
   coeff_eq_zero (x : 𝓧) (d : J →₀ ℕ) (hd : d < ∑ j, Finsupp.single j 1) :
     ((f : Y → MvPolynomial J L) x).coeff d = 0
-  /-- The coefficient of `∏ j, X j` in `f π` is `c`. -/
+  /-- The coefficient of $`\prod_j X_j` in $`f \pi` is {lean}`c`. -/
   coeff_eq : ((f : Y → MvPolynomial J L) π).coeff (∑ j, Finsupp.single j 1) = c
 
 namespace IsCommonRibetElement
@@ -223,7 +247,7 @@ namespace IsCommonRibetElement
 variable [Fintype J] {𝒥 𝒥' : Submodule S (Y → MvPolynomial J L)} {I : Type*} {β : I → Y → L}
   {𝓧 : Set Y} {π : 𝓧} {c c' : L} {f f' : S}
 
-/-- A common Ribet element for `𝒥` is one for every larger submodule. -/
+/-- A common Ribet element for {lean}`𝒥` is one for every larger submodule. -/
 theorem mono (h : IsCommonRibetElement 𝒥 β π c f) (h𝒥 : 𝒥 ≤ 𝒥') :
     IsCommonRibetElement 𝒥' β π c f where
   C_mem := h.C_mem
@@ -232,7 +256,7 @@ theorem mono (h : IsCommonRibetElement 𝒥 β π c f) (h𝒥 : 𝒥 ≤ 𝒥') 
   coeff_eq_zero := h.coeff_eq_zero
   coeff_eq := h.coeff_eq
 
-/-- A common Ribet element for `β` is one for every reindexed family `β ∘ e`. -/
+/-- A common Ribet element for {lean}`β` is one for every reindexed family $`\beta \circ e`. -/
 theorem comp (h : IsCommonRibetElement 𝒥 β π c f) {I' : Type*} (e : I' → I) :
     IsCommonRibetElement 𝒥 (β ∘ e) π c f where
   C_mem i := h.C_mem (e i)
@@ -241,7 +265,7 @@ theorem comp (h : IsCommonRibetElement 𝒥 β π c f) {I' : Type*} (e : I' → 
   coeff_eq_zero := h.coeff_eq_zero
   coeff_eq := h.coeff_eq
 
-/-- The sum of two common Ribet elements for `β` at `π` is one, with the sum of the
+/-- The sum of two common Ribet elements for {lean}`β` at {lean}`π` is one, with the sum of the
 coefficients. -/
 theorem add (h : IsCommonRibetElement 𝒥 β π c f) (h' : IsCommonRibetElement 𝒥 β π c' f') :
     IsCommonRibetElement 𝒥 β π (c + c') (f + f') where
@@ -251,8 +275,8 @@ theorem add (h : IsCommonRibetElement 𝒥 β π c f) (h' : IsCommonRibetElement
   coeff_eq_zero x d hd := by simp [h.coeff_eq_zero x d hd, h'.coeff_eq_zero x d hd]
   coeff_eq := by simp [h.coeff_eq, h'.coeff_eq]
 
-/-- A multiple `r • f`, `r ∈ O`, of a common Ribet element `f` is one, with coefficient
-`r • c`. -/
+/-- A multiple $`r \cdot f`, $`r \in O`, of a common Ribet element {lean}`f` is one, with
+coefficient $`r \cdot c`. -/
 theorem smul (h : IsCommonRibetElement 𝒥 β π c f) (r : O) :
     IsCommonRibetElement 𝒥 β π (r • c) (r • f) where
   C_mem := h.C_mem
@@ -263,12 +287,14 @@ theorem smul (h : IsCommonRibetElement 𝒥 β π c f) (r : O) :
 
 end IsCommonRibetElement
 
-/-- **Common Ribet elements for determinants.** Let `S` contain the families of the
-coefficients of the characteristic polynomials of the `u x g`, and let every `u x`, `x ∈ 𝓧`, fix
-some basis vector `e_{j₀}` (depending on `x`), so that the column `j₀` of every `u x g - 1`
-vanishes. Then an `f ∈ S` that multiplies every family `x ↦ det (∑_g θ_g (u x g - 1))` into `𝒥`,
-has at every `x ∈ 𝓧` no monomial properly dividing `∏ j, X j`, and has coefficient `c` at
-`∏ j, X j` in `f π`, is a common Ribet element for these determinants. -/
+/-- *Common Ribet elements for determinants.* Let {lean}`S` contain the families of the coefficients
+of the characteristic polynomials of the $`u(x, g)`, and let every $`u(x)`, $`x \in \mathcal{X}`,
+fix some basis vector $`e_{j_0}` (depending on $`x`), so that the column $`j_0` of every
+$`u(x, g) - 1` vanishes. Then an $`f \in S` that multiplies every family
+$`x \mapsto \det(\sum_g \theta_g (u(x, g) - 1))` into {lean}`𝒥`, has at every $`x \in \mathcal{X}`
+no monomial properly dividing $`\prod_j X_j`, and has coefficient {lean}`c` at $`\prod_j X_j` in
+$`f \pi`, is a common Ribet element for these determinants.
+-/
 theorem isCommonRibetElement_det [Fintype J] [Monoid G] {𝒥 : Submodule S (Y → MvPolynomial J L)}
     (u : Y → G →* Matrix σ σ L)
     (hS : ∀ g n, (fun x ↦ MvPolynomial.C ((u x g).charpoly.coeff n)) ∈ S) {𝓧 : Set Y}
@@ -295,7 +321,7 @@ theorem isCommonRibetElement_det [Fintype J] [Monoid G] {𝒥 : Submodule S (Y �
 
 end Families
 
-/-! ### The tie ideal against a trace ideal -/
+/-! # The tie ideal against a trace ideal -/
 
 section TieIdeal
 
@@ -311,8 +337,8 @@ namespace IsTraceIdeal
 
 variable {u' : Y → G → Matrix σ σ L}
 
-/-- The trace families `x ↦ tr U x v`, read over `L`, that lie in a trace ideal are stable under
-multiplication by `R_J`. -/
+/-- The trace families $`x \mapsto tr U x v`, read over {lean}`L`, that lie in a trace ideal are
+stable under multiplication by $`R_J`. -/
 private theorem map_trace_smul_mem (h : IsTraceIdeal 𝒥 u' p τ φ κ ε) (c : MvPolynomial J O)
     {v : (MvPolynomial J O)[G]}
     (hv : (fun x ↦ MvPolynomial.map (algebraMap O L) (U x v).trace) ∈ 𝒥) :
@@ -324,7 +350,7 @@ private theorem map_trace_smul_mem (h : IsTraceIdeal 𝒥 u' p τ φ κ ε) (c :
   rw [hcv]
   exact 𝒥.smul_mem _ hv
 
-/-- A trace ideal contains the trace families of the `p v`, `v ∈ R_J[G]`. -/
+/-- A trace ideal contains the trace families of the $`p v`, $`v \in R_J[G]`. -/
 private theorem map_trace_p_smul_mem
     (h : IsTraceIdeal 𝒥 (fun x g ↦ (u x g).map (algebraMap O L)) p τ φ κ ε)
     (hU : ∀ x g, U x (single g 1) = (u x g).map (algebraMap O (MvPolynomial J O)))
@@ -345,7 +371,7 @@ private theorem map_trace_p_smul_mem
     rw [hg]
     exact h.C_smul_trace_mem g
 
-/-- A trace ideal contains the trace families of the ties times the `g ∈ G`. -/
+/-- A trace ideal contains the trace families of the ties times the $`g \in G`. -/
 private theorem map_trace_tie_mul_mem
     (h : IsTraceIdeal 𝒥 (fun x g ↦ (u x g).map (algebraMap O L)) p τ φ κ ε)
     (hU : ∀ x g, U x (single g 1) = (u x g).map (algebraMap O (MvPolynomial J O))) (k : K)
@@ -392,8 +418,8 @@ private theorem map_trace_tie_mul_mem
   rw [htie]
   exact h.tie_mem g k
 
-/-- The algebra of a trace ideal for the `u x g` read over `L` contains the families of the
-coefficients of the characteristic polynomials of the `U x g`, read over `L`. -/
+/-- The algebra of a trace ideal for the $`u(x, g)` read over {lean}`L` contains the families of the
+coefficients of the characteristic polynomials of the $`U(x, g)`, read over {lean}`L`. -/
 theorem map_charpoly_coeff_mem
     (h : IsTraceIdeal 𝒥 (fun x g ↦ (u x g).map (algebraMap O L)) p τ φ κ ε)
     (hU : ∀ x g, U x (single g 1) = (u x g).map (algebraMap O (MvPolynomial J O))) (g : G)
@@ -401,12 +427,13 @@ theorem map_charpoly_coeff_mem
     (fun x ↦ MvPolynomial.map (algebraMap O L) ((U x (single g 1)).charpoly.coeff n)) ∈ S := by
   simpa [hU, Matrix.charpoly_map, MvPolynomial.algebraMap_eq] using h.C_charpoly_coeff_mem g n
 
-/-- **The tie ideal against a trace ideal.** Let `U x : R_J[G] → M_σ(R_J)` extend the matrices
-`u x g` over `O`, and let `𝒥` be a trace ideal for the `u x g` read over `L`, for `p`, the `τ k`,
-`φ k`, the indices `κ k` and the `ε j`. Then every element of the tie ideal of the `U x` for `ρ₀`
-is the sum of an element of the left ideal spanned by the `w` whose trace families
-`x ↦ tr U x (w g)`, read over `L`, lie in `𝒥` for every `g ∈ G`, and of `r ρ₀` for some `r` in the
-augmentation ideal. -/
+/-- *The tie ideal against a trace ideal.* Let $`U x : R_J[G] \to M_{\sigma}(R_J)` extend the
+matrices $`u(x, g)` over {lean}`O`, and let {lean}`𝒥` be a trace ideal for the $`u(x, g)` read over
+{lean}`L`, for {lean}`p`, the $`\tau k`, $`\varphi k`, the indices $`\kappa k` and the
+$`\varepsilon j`. Then every element of the tie ideal of the $`U(x)` for {lean}`ρ₀` is the sum of an
+element of the left ideal spanned by the $`w` whose trace families
+$`x \mapsto \operatorname{tr}(U(x)(w g))`, read over {lean}`L`, lie in {lean}`𝒥` for every
+$`g \in G`, and of $`r \rho_0` for some $`r` in the augmentation ideal. -/
 theorem tieIdeal_le (h : IsTraceIdeal 𝒥 (fun x g ↦ (u x g).map (algebraMap O L)) p τ φ κ ε)
     (hU : ∀ x g, U x (single g 1) = (u x g).map (algebraMap O (MvPolynomial J O)))
     (ρ₀ : (MvPolynomial J O)[G]) :

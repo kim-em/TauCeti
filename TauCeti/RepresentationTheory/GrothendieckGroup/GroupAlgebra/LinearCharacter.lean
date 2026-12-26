@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Ring
 public import TauCeti.RepresentationTheory.LinearCharacter.Tensor
 
+set_option doc.verso true
+
 /-!
 # Linear characters in the exact Grothendieck ring
 
@@ -17,7 +19,7 @@ Grothendieck ring, in arbitrary characteristic.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Part III, §14.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Part III, §14.
 -/
 
 public section

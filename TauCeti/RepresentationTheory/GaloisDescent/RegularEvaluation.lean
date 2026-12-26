@@ -8,37 +8,43 @@ module
 public import Mathlib.Algebra.Group.Action.Pi
 public import Mathlib.Algebra.Ring.Action.Basic
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation maps from the regular semilinear representation
 
-Let a finite group `G` act on a semiring `K` by ring automorphisms, and semilinearly on `K`-modules.
-The regular semilinear representation is the space `G → K`, where `g` sends `f` to the function
-`h ↦ g • f (g⁻¹ * h)`. A vector `v` of a semilinear representation `V` gives the `K`-linear
-evaluation map `f ↦ ∑ h, f h • h • v` from `G → K` to `V`. This map is equivariant, and its image is
-the smallest invariant subspace that contains `v`. Thus an irreducible semilinear representation is
-a quotient of the regular one. When the order of `G` is invertible in `K`, an averaging argument
-makes it a direct summand. That last step is not in this file.
+Let a finite group $`G` act on a semiring $`K` by ring automorphisms, and semilinearly on
+$`K`-modules. The regular semilinear representation is the space $`G \to K`, where $`g` sends $`f`
+to the function $`h \mapsto g \cdot f(g^{-1} h)`. A vector $`v` of a semilinear representation $`V`
+gives the $`K`-linear evaluation map $`f \mapsto \sum_h f(h) \cdot h \cdot v` from $`G \to K` to
+$`V`. This map is equivariant, and its image is the smallest invariant subspace that contains $`v`.
+Thus an irreducible semilinear representation is a quotient of the regular one. When the order of
+$`G` is invertible in $`K`, an averaging argument makes it a direct summand. That last step is not
+in this file.
 
 ## Main definitions
 
-* `TauCeti.GaloisDescent.leftRegularAct`: the semilinear action of `g` on the functions `G → K`.
+* {forward}`TauCeti.GaloisDescent.leftRegularAct`: the semilinear action of $`g` on the functions
+  $`G \to K`.
 
 ## Main results
 
-* `TauCeti.GaloisDescent.leftRegularAct_one`, `TauCeti.GaloisDescent.leftRegularAct_mul_apply`: the
-  laws of a group action.
-* `TauCeti.GaloisDescent.fintypeLinearCombination_leftRegularAct`: the evaluation map is
+* {forward}`TauCeti.GaloisDescent.leftRegularAct_one`,
+  {forward}`TauCeti.GaloisDescent.leftRegularAct_mul_apply`: the laws of a group action.
+* {forward}`TauCeti.GaloisDescent.fintypeLinearCombination_leftRegularAct`: the evaluation map is
   equivariant.
-* `TauCeti.GaloisDescent.smul_mem_range_fintypeLinearCombination`: the image of the evaluation map
-  at `v` is invariant. By Mathlib's `Fintype.range_linearCombination`, it is the span of the orbit
-  of `v`.
-* `TauCeti.GaloisDescent.fintypeLinearCombination_smul_surjective_of_ne_zero`: if `⊥` and `⊤`
-  are the only invariant subspaces of `V`, then the evaluation map at `v ≠ 0` is surjective.
+* {forward}`TauCeti.GaloisDescent.smul_mem_range_fintypeLinearCombination`: the image of the
+  evaluation map at $`v` is invariant. By Mathlib's {name}`Fintype.range_linearCombination`, it is
+  the span of the orbit of $`v`.
+* {forward}`TauCeti.GaloisDescent.fintypeLinearCombination_smul_surjective_of_ne_zero`: if $`\bot`
+  and $`\top` are the only invariant subspaces of $`V`, then the evaluation map at $`v \ne 0` is
+  surjective.
 
 ## References
 
-* K. S. Kedlaya, *Local monodromy of p-adic differential equations: an overview* (2005),
+* K. S. Kedlaya, _Local monodromy of p-adic differential equations: an overview_ (2005),
   Section 4.2 and Lemma 4.3.2.
 -/
 
@@ -48,8 +54,8 @@ namespace TauCeti.GaloisDescent
 
 variable {G K V : Type*} [Group G] [Semiring K] [MulSemiringAction G K]
 
-/-- The action of `g` on the regular semilinear representation `G → K`. It sends `f` to
-`h ↦ g • f (g⁻¹ * h)` and is semilinear along the action of `g` on `K`. -/
+/-- The action of {lean}`g` on the regular semilinear representation $`G \to K`. It sends $`f` to
+$`h \mapsto g \cdot f(g^{-1} h)` and is semilinear along the action of {lean}`g` on {lean}`K`. -/
 def leftRegularAct (K : Type*) [Semiring K] [MulSemiringAction G K] (g : G) :
     (G → K) →ₛₗ[MulSemiringAction.toRingHom G K g] (G → K) where
   toFun f h := g • f (g⁻¹ * h)
@@ -62,17 +68,18 @@ theorem leftRegularAct_apply (g h : G) (f : G → K) :
     leftRegularAct K g f h = g • f (g⁻¹ * h) :=
   (rfl)
 
-/-- The identity of `G` acts as the identity on the regular semilinear representation. -/
+/-- The identity of {lean}`G` acts as the identity on the regular semilinear representation. -/
 @[simp]
 theorem leftRegularAct_one (f : G → K) : leftRegularAct K (1 : G) f = f :=
   funext fun h ↦ by simp
 
-/-- A product in `G` acts as the composite on the regular semilinear representation. -/
+/-- A product in {lean}`G` acts as the composite on the regular semilinear representation. -/
 theorem leftRegularAct_mul_apply (g h : G) (f : G → K) :
     leftRegularAct K (g * h) f = leftRegularAct K g (leftRegularAct K h f) :=
   funext fun x ↦ by simp [mul_smul, mul_assoc]
 
-/-- The action of `g` moves the coordinate function at `h` to the one at `g * h`. -/
+/-- The action of {lean}`g` moves the coordinate function at {lean}`h` to the one at $`g \cdot h`.
+-/
 @[simp]
 theorem leftRegularAct_single [DecidableEq G] (g h : G) (c : K) :
     leftRegularAct K g (Pi.single h c) = Pi.single (g * h) (g • c) := by
@@ -81,23 +88,24 @@ theorem leftRegularAct_single [DecidableEq G] (g h : G) (c : K) :
 
 variable [Fintype G] [AddCommMonoid V] [Module K V] [DistribMulAction G V] [SMulDistribClass G K V]
 
-/-- The evaluation map `f ↦ ∑ h, f h • h • v` is equivariant from the regular semilinear
-representation to `V`. -/
+/-- The evaluation map $`f \mapsto \sum_h f(h) \cdot h \cdot v` is equivariant from the regular
+semilinear representation to {lean}`V`. -/
 theorem fintypeLinearCombination_leftRegularAct (v : V) (g : G) (f : G → K) :
     Fintype.linearCombination K (fun h : G ↦ h • v) (leftRegularAct K g f) =
       g • Fintype.linearCombination K (fun h : G ↦ h • v) f := by
   simp only [Fintype.linearCombination_apply, Finset.smul_sum, leftRegularAct_apply]
   exact Fintype.sum_equiv (Equiv.mulLeft g⁻¹) _ _ fun x ↦ by simp [smul_distrib_smul, mul_smul]
 
-/-- The image of the evaluation map at `v` is invariant. -/
+/-- The image of the evaluation map at {lean}`v` is invariant. -/
 theorem smul_mem_range_fintypeLinearCombination (v : V) (g : G) {w : V}
     (hw : w ∈ LinearMap.range (Fintype.linearCombination K (fun h : G ↦ h • v))) :
     g • w ∈ LinearMap.range (Fintype.linearCombination K (fun h : G ↦ h • v)) := by
   obtain ⟨f, rfl⟩ := hw
   exact ⟨leftRegularAct K g f, fintypeLinearCombination_leftRegularAct v g f⟩
 
-/-- If `⊥` and `⊤` are the only invariant subspaces of `V`, and `v ≠ 0`, then the evaluation map
-`f ↦ ∑ h, f h • h • v` from the regular semilinear representation to `V` is surjective. -/
+/-- If $`\bot` and $`\top` are the only invariant subspaces of {lean}`V`, and $`v \ne 0`, then the
+evaluation map $`f \mapsto \sum_h f(h) \cdot h \cdot v` from the regular semilinear representation
+to {lean}`V` is surjective. -/
 theorem fintypeLinearCombination_smul_surjective_of_ne_zero
     (hirr : ∀ W : Submodule K V, (∀ (g : G), ∀ w ∈ W, g • w ∈ W) → W = ⊥ ∨ W = ⊤)
     {v : V} (hv : v ≠ 0) :

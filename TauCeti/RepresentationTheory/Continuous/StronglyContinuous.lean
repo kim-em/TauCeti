@@ -12,49 +12,57 @@ import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Topology.Instances.RealVectorSpace
 import Mathlib.Topology.Baire.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong continuity of continuous representations
 
-A continuous representation `π` of a topological monoid is *strongly continuous* when every orbit
-`g ↦ π g v` is continuous. This is weaker than continuity of `g ↦ π g` into the continuous linear
-endomorphisms, which carry the topology of uniform convergence on bounded sets (the operator norm
-topology on a normed space): translation by `ℝ` on `L²(ℝ)` is strongly continuous but not
-continuous. In finite dimensions the two notions agree by Mathlib's `continuous_clm_apply`,
-which is how finite-dimensional pieces of a strongly continuous representation become genuine
-continuous representations.
+A continuous representation $`\pi` of a topological monoid is _strongly continuous_ when every orbit
+$`g \mapsto \pi g v` is continuous. This is weaker than continuity of $`g \mapsto \pi g` into the
+continuous linear endomorphisms, which carry the topology of uniform convergence on bounded sets
+(the operator norm topology on a normed space): translation by $`\mathbb{R}` on $`L^2(\mathbb{R})`
+is strongly continuous but not continuous. In finite dimensions the two notions agree by Mathlib's
+{name}`continuous_clm_apply`, which is how finite-dimensional pieces of a strongly continuous
+representation become genuine continuous representations.
 
 ## Main results
 
-* `ContRepresentation.continuous_subrepresentation_apply` and
-  `ContRepresentation.continuous_quotient_apply`: restriction to an invariant submodule and descent
-  to the quotient by it preserve strong continuity.
-* `ContRepresentation.continuous_apply_of_continuous_apply_prod`: a jointly continuous action is
-  strongly continuous.
-* `ContRepresentation.continuous_apply_prod_trivial` and `ContRepresentation.continuous_trivial`:
-  the trivial representation acts jointly continuously, and is continuous into the operators.
-* `ContRepresentation.continuous_apply_prod_of_continuous`: a representation that is continuous in
-  the operator norm acts jointly continuously.
-* `ContRepresentation.exists_norm_le_of_isCompact_of_continuous_apply_prod`: the operators of a
-  representation with jointly continuous action are uniformly bounded on compact sets.
-* `ContRepresentation.exists_norm_le_of_isCompact`: the operators of a strongly continuous
+* {forward}`ContRepresentation.continuous_subrepresentation_apply` and
+  {forward}`ContRepresentation.continuous_quotient_apply`: restriction to an invariant submodule and
+  descent to the quotient by it preserve strong continuity.
+* {forward}`ContRepresentation.continuous_apply_of_continuous_apply_prod`: a jointly continuous
+  action is strongly continuous.
+* {forward}`ContRepresentation.continuous_apply_prod_trivial` and
+  {forward}`ContRepresentation.continuous_trivial`: the trivial representation acts jointly
+  continuously, and is continuous into the operators.
+* {forward}`ContRepresentation.continuous_apply_prod_of_continuous`: a representation that is
+  continuous in the operator norm acts jointly continuously.
+* {forward}`ContRepresentation.exists_norm_le_of_isCompact_of_continuous_apply_prod`: the operators
+  of a representation with jointly continuous action are uniformly bounded on compact sets.
+* {forward}`ContRepresentation.exists_norm_le_of_isCompact`: the operators of a strongly continuous
   representation on a Banach space are uniformly bounded on compact sets.
-* `ContRepresentation.exists_norm_apply_le_of_isCompact`: the same bound in the form
-  `‖π g v‖ ≤ C * ‖v‖`, for a real Banach space and any normed scalar field.
-* `ContRepresentation.continuous_apply_prod`: a strongly continuous representation of a weakly
-  locally compact monoid on a real Banach space is jointly continuous.
-* `ContRepresentation.continuous_subrepresentation_of_finiteDimensional`: the restriction of a
-  strongly continuous representation to a finite-dimensional invariant subspace is continuous.
-* `ContRepresentation.exists_norm_apply_le_of_isCompact_of_baire`: the application bound
+* {forward}`ContRepresentation.exists_norm_apply_le_of_isCompact`: the same bound in the form
+  $`\|\pi(g)(v)\| \le C \cdot \|v\|`, for a real Banach space and any normed scalar field.
+* {forward}`ContRepresentation.continuous_apply_prod`: a strongly continuous representation of a
+  weakly locally compact monoid on a real Banach space is jointly continuous.
+* {forward}`ContRepresentation.continuous_subrepresentation_of_finiteDimensional`: the restriction
+  of a strongly continuous representation to a finite-dimensional invariant subspace is continuous.
+* {forward}`ContRepresentation.exists_norm_apply_le_of_isCompact_of_baire`: the application bound
   over a Baire topological group with a possibly incomplete normed target.
 
 ## Attribution
 
-`ContRepresentation.exists_norm_le_of_isCompact_of_continuous_apply_prod` generalises
-`New.ThetaKernel.exists_norm_le_of_isCompact` in `src/Lib/Weil/DualPair/ThetaLiftConvergence.lean`
-of leanprover-community/riemann-hypothesis at `bc0e48a9c6`
+{forward}`ContRepresentation.exists_norm_le_of_isCompact_of_continuous_apply_prod` generalises
+the source's theta-kernel lemma bounding operator norms on compact sets in
+[src/Lib/Weil/DualPair/ThetaLiftConvergence.lean][ThetaLiftConvergence] of
+leanprover-community/riemann-hypothesis at [bc0e48a9c6][riemannhypothesis-bc0e48a]
 (https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, descended from
 https://github.com/lsernau/grh-lean).
+
+[ThetaLiftConvergence]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/DualPair/ThetaLiftConvergence.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -67,14 +75,15 @@ variable {R G V : Type*} [Ring R] [Monoid G] [TopologicalSpace G] [AddCommGroup 
   [TopologicalSpace V] [IsTopologicalAddGroup V] [Module R V]
   {π : ContRepresentation R G V} {W : Submodule R V} {hW : ∀ g, ∀ v ∈ W, π g v ∈ W}
 
-/-- A representation whose action `(g, v) ↦ π g v` is jointly continuous is strongly continuous. -/
+/-- A representation whose action $`(g, v) \mapsto \pi g v` is jointly continuous is strongly
+continuous. -/
 theorem continuous_apply_of_continuous_apply_prod (hπ : Continuous fun p : G × V ↦ π p.1 p.2)
     (v : V) :
     Continuous fun g ↦ π g v :=
   hπ.comp (continuous_id.prodMk continuous_const)
 
 variable (R G V) in
-/-- The trivial representation acts jointly continuously: `(g, v) ↦ v`. -/
+/-- The trivial representation acts jointly continuously: $`(g, v) \mapsto v`. -/
 theorem continuous_apply_prod_trivial : Continuous fun p : G × V ↦ trivial R G V p.1 p.2 := by
   simpa only [trivial_apply] using continuous_snd
 
@@ -113,15 +122,16 @@ variable {𝕜 G V : Type*} [NontriviallyNormedField 𝕜] [Monoid G] [Topologic
   [NormedAddCommGroup V] [NormedSpace 𝕜 V] {π : ContRepresentation 𝕜 G V}
 
 /-- A representation that is continuous in the operator norm has a jointly continuous action
-`(g, v) ↦ π g v`. -/
+$`(g, v) \mapsto \pi g v`. -/
 theorem continuous_apply_prod_of_continuous (hπ : Continuous π) :
     Continuous fun p : G × V ↦ π p.1 p.2 :=
   hπ.fst'.clm_apply continuous_snd
 
 open Filter Topology in
-/-- **Local uniform boundedness from joint continuity.** If the action `(g, v) ↦ π g v` is jointly
-continuous, the operators `π g` are uniformly bounded on every compact set. Unlike
-`ContRepresentation.exists_norm_le_of_isCompact`, this needs no completeness of `V`. -/
+/-- *Local uniform boundedness from joint continuity.* If the action $`(g, v) \mapsto \pi g v` is
+jointly continuous, the operators $`\pi g` are uniformly bounded on every compact set. Unlike
+{forward}`ContRepresentation.exists_norm_le_of_isCompact`, this needs no completeness of {lean}`V`.
+-/
 theorem exists_norm_le_of_isCompact_of_continuous_apply_prod
     (hπ : Continuous fun p : G × V ↦ π p.1 p.2) {K : Set G} (hK : IsCompact K) :
     ∃ C, ∀ g ∈ K, ‖(π g : V →L[𝕜] V)‖ ≤ C := by
@@ -150,7 +160,7 @@ section LocalBound
 variable {𝕜 G V : Type*} [NontriviallyNormedField 𝕜] [Monoid G] [TopologicalSpace G]
   [NormedAddCommGroup V] [NormedSpace 𝕜 V] [CompleteSpace V] {π : ContRepresentation 𝕜 G V}
 
-/-- **Local uniform boundedness.** The operators of a strongly continuous representation on a
+/-- *Local uniform boundedness.* The operators of a strongly continuous representation on a
 Banach space are uniformly bounded on every compact set, by the Banach–Steinhaus theorem. -/
 theorem exists_norm_le_of_isCompact (hπ : ∀ v, Continuous fun g ↦ π g v) {K : Set G}
     (hK : IsCompact K) : ∃ C, ∀ y ∈ K, ‖(π y : V →L[𝕜] V)‖ ≤ C := by
@@ -167,10 +177,10 @@ variable {𝕜 G V : Type*} [NormedField 𝕜] [Monoid G] [TopologicalSpace G]
   [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedSpace 𝕜 V] [CompleteSpace V]
   {π : ContRepresentation 𝕜 G V}
 
-/-- **Local uniform boundedness, over `ℝ`.** The operators of a strongly continuous
+/-- *Local uniform boundedness, over $`\mathbb{R}`.* The operators of a strongly continuous
 representation on a real Banach space are uniformly bounded on every compact set. Unlike
-`ContRepresentation.exists_norm_le_of_isCompact`, the scalar field `𝕜` may be any normed field
-(for instance a trivially normed one): the operators are bounded as real-linear maps. -/
+{name}`ContRepresentation.exists_norm_le_of_isCompact`, the scalar field {lean}`𝕜` may be any normed
+field (for instance a trivially normed one): the operators are bounded as real-linear maps. -/
 theorem exists_norm_apply_le_of_isCompact (hπ : ∀ v, Continuous fun g ↦ π g v) {K : Set G}
     (hK : IsCompact K) : ∃ C, 0 ≤ C ∧ ∀ g ∈ K, ∀ v, ‖π g v‖ ≤ C * ‖v‖ := by
   -- The continuity proof is stated for the additive map itself, so that the coercion lemma
@@ -187,10 +197,11 @@ theorem exists_norm_apply_le_of_isCompact (hπ : ∀ v, Continuous fun g ↦ π 
       mul_le_mul_of_nonneg_right ((hC ⟨g, hg⟩).trans (le_max_left _ _)) (norm_nonneg v)
 
 open Filter Topology in
-/-- **Joint continuity.** A strongly continuous representation of a weakly locally compact monoid
-on a real Banach space is jointly continuous: near `(g₀, v₀)`,
-`π g v = π g (v - v₀) + π g v₀`, where the first term is small by the local uniform bound
-`ContRepresentation.exists_norm_apply_le_of_isCompact` and the second is continuous in `g`. -/
+/-- *Joint continuity.* A strongly continuous representation of a weakly locally compact monoid on a
+real Banach space is jointly continuous: near $`(g_0, v_0)`,
+$`\pi g v = \pi g (v - v_0) + \pi g v_0`, where the first term is small by the local uniform bound
+{name}`ContRepresentation.exists_norm_apply_le_of_isCompact` and the second is continuous in $`g`.
+-/
 theorem continuous_apply_prod [WeaklyLocallyCompactSpace G] (hπ : ∀ v, Continuous fun g ↦ π g v) :
     Continuous fun p : G × V ↦ π p.1 p.2 := by
   refine continuous_iff_continuousAt.2 fun ⟨g₀, v₀⟩ ↦ ?_

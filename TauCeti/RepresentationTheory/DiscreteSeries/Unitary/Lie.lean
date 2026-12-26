@@ -10,33 +10,37 @@ public import TauCeti.Algebra.Lie.OnRange
 public import TauCeti.Analysis.Matrix.Exponential.UnitaryGroupOf
 
 import TauCeti.LinearAlgebra.Complex.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right derivatives along the unitary Lie algebra of a Hermitian form
 
-Let `J` be a complex matrix, the Gram matrix of a Hermitian form, and let `𝔲(J)` be its unitary
-Lie algebra `Matrix.unitaryLieAlgebraOf J`. This file builds the analytic foundation layer
-for the holomorphic discrete series of the unitary group `U(J)`:
+Let $`J` be a complex matrix, the Gram matrix of a Hermitian form, and let $`\mathfrak{u}(J)` be its
+unitary Lie algebra {name}`Matrix.unitaryLieAlgebraOf` of $`J`. This file builds the analytic
+foundation layer for the holomorphic discrete series of the unitary group $`U(J)`:
 
-* `TauCeti.smoothMatrixFunctions` and `Matrix.smoothUnitaryFunctions`: the smooth
-  `V`-valued functions on the matrix space, and their restrictions to `U(J)`.
-* `TauCeti.rightDerivMatrix` and `TauCeti.rightDeriv`: for a Hermitian involution `J`, the
-  action of `𝔤𝔩_n(ℂ)` on these function spaces by right derivatives along `𝔲(J)`, extended
-  complex-linearly along the splitting `𝔤𝔩_n(ℂ) = 𝔲(J) ⊕ i • 𝔲(J)`
-  (`TauCeti.eq_unitaryLiePart_add_I_smul`), as a Lie homomorphism
-  `Matrix n n ℂ →ₗ⁅ℂ⁆ Module.End ℂ _`. The action on `U(J)` descends from the action on
-  matrices through `LieHom.onRange`.
+* {forward}`TauCeti.smoothMatrixFunctions` and {forward}`Matrix.smoothUnitaryFunctions`: the smooth
+  $`V`-valued functions on the matrix space, and their restrictions to $`U(J)`.
+* {forward}`TauCeti.rightDerivMatrix` and {forward}`TauCeti.rightDeriv`: for a Hermitian involution
+  $`J`, the action of $`\mathfrak{gl}_n(\mathbb{C})` on these function spaces by right derivatives
+  along $`\mathfrak{u}(J)`, extended complex-linearly along the splitting
+  $`\mathfrak{gl}_n(\mathbb{C}) = \mathfrak{u}(J) \oplus i \cdot \mathfrak{u}(J)`
+  ({name}`TauCeti.eq_unitaryLiePart_add_I_smul`), as a complex Lie algebra homomorphism
+  ({name}`LieHom`) from $`\mathfrak{gl}_n(\mathbb{C})` to the complex-linear endomorphisms
+  ({name}`Module.End`) of the function space. The action on $`U(J)` descends from the action on
+  matrices through {name}`LieHom.onRange`.
 
 ## Provenance
 
-Adapted from `New.smoothMatrixFunctions`, `New.rightDerivMatrix`, `New.rightDeriv`
-(`src/Lib/DiscreteSeries/FlenstedJensen/RightDerivatives.lean`)
-of `grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC),
-with two formulation changes. First, the group is `Matrix.unitaryGroupOf J` for a
-general Gram matrix `J`, not the sign-matrix group `U (signMatrix ε)` of the source,
-and the Hermitian-involution hypotheses on `J` are passed as hypotheses. Second, in
-place of the source's bundled `GlModule` structure, the action is a bare Lie
-homomorphism.
+Adapted from the source's New.smoothMatrixFunctions, New.rightDerivMatrix, New.rightDeriv (the
+source file src/Lib/DiscreteSeries/FlenstedJensen/RightDerivatives.lean) of grh-lean
+(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), with two
+formulation changes. First, the group is {name}`Matrix.unitaryGroupOf` of $`J` for a general Gram
+matrix $`J`, not the sign-matrix group $`U(\operatorname{signMatrix}(\varepsilon))` of the source,
+and the Hermitian-involution hypotheses on $`J` are passed as hypotheses. Second, in place of the
+source's bundled GlModule structure, the action is a bare Lie homomorphism.
 -/
 
 public section
@@ -54,7 +58,7 @@ variable {n : Type*} [Fintype n] [DecidableEq n] {J : Matrix n n ℂ}
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
 
-/-- The space of real-smooth functions from complex `n × n` matrices to `V`. -/
+/-- The space of real-smooth functions from complex $`n \times n` matrices to {lean}`V`. -/
 def smoothMatrixFunctions (n : Type*) [Fintype n] (V : Type*)
     [NormedAddCommGroup V] [NormedSpace ℂ V] : Submodule ℂ (Matrix n n ℂ → V) where
   carrier := {f : Matrix n n ℂ → V | ContDiff ℝ ∞ f}
@@ -63,7 +67,7 @@ def smoothMatrixFunctions (n : Type*) [Fintype n] (V : Type*)
   smul_mem' c _ hf := ContDiff.const_smul (𝕜 := ℝ) (n := ∞) c hf
 
 omit [DecidableEq n] in
-/-- A function on matrices lies in `smoothMatrixFunctions n V` if and only if it is
+/-- A function on matrices lies in {lean}`smoothMatrixFunctions n V` if and only if it is
 smooth. -/
 @[simp]
 theorem smoothMatrixFunctions.mem_iff {f : Matrix n n ℂ → V} :
@@ -82,8 +86,8 @@ theorem smoothMatrixFunctions.contDiffAt_coe (f : smoothMatrixFunctions n V)
     (x : Matrix n n ℂ) : ContDiffAt ℝ ∞ f.val x :=
   ContDiff.contDiffAt (𝕜 := ℝ) (n := ∞) (f := f.val) (x := x) f.property
 
-/-- The derivative along the vector field `x ↦ x * Y` on matrices: it sends a smooth
-function `f` to `x ↦ df_x (x * Y)`. -/
+/-- The derivative along the vector field $`x \mapsto x \cdot Y` on matrices: it sends a smooth
+function $`f` to $`x \mapsto df_x(x \cdot Y)`. -/
 noncomputable def smoothMatrixFunctions.mulRightDeriv (Y : Matrix n n ℂ) :
     Module.End ℂ (smoothMatrixFunctions n V) where
   toFun f :=
@@ -100,8 +104,8 @@ noncomputable def smoothMatrixFunctions.mulRightDeriv (Y : Matrix n n ℂ) :
     exact DFunLike.congr_fun
       (fderiv_const_smul (smoothMatrixFunctions.differentiable_coe f x) c) (x * Y)
 
-/-- The right derivative of a smooth function `f` along `Y`, evaluated at the matrix
-`x`, is the derivative of `f` at `x` in the direction `x * Y`. -/
+/-- The right derivative of a smooth function {lean}`f` along {lean}`Y`, evaluated at the matrix
+{lean}`x`, is the derivative of {lean}`f` at {lean}`x` in the direction $`x \cdot Y`. -/
 @[simp]
 theorem smoothMatrixFunctions.mulRightDeriv_apply (Y : Matrix n n ℂ)
     (f : smoothMatrixFunctions n V) (x : Matrix n n ℂ) :
@@ -110,7 +114,7 @@ theorem smoothMatrixFunctions.mulRightDeriv_apply (Y : Matrix n n ℂ)
 
 /-- The commutator of two right derivatives along matrix directions is the right
 derivative along the commutator direction: at the level of values on a smooth function
-`f`, `D_P (D_Q f) = D_Q (D_P f) + df (x * (P * Q - Q * P))`. -/
+{lean}`f`, $`D_P(D_Q(f)) = D_Q(D_P(f)) + df(x \cdot (P \cdot Q - Q \cdot P))`. -/
 theorem smoothMatrixFunctions.mulRightDeriv_apply_commutator (P Q : Matrix n n ℂ)
     (f : smoothMatrixFunctions n V) (x : Matrix n n ℂ) :
     ((smoothMatrixFunctions.mulRightDeriv P)
@@ -146,9 +150,10 @@ theorem smoothMatrixFunctions.mulRightDeriv_apply_commutator (P Q : Matrix n n �
   exact (eq_add_of_sub_eq key.symm).trans (add_comm _ _)
 
 /-- Right derivatives on smooth functions of a matrix, as a bare Lie homomorphism. For
-`X = Y₁ + i • Y₂` with `Y₁ = unitaryLiePart hJ hJJ X` and
-`Y₂ = unitaryLiePart hJ hJJ (-i • X)` in the real Lie algebra `𝔲(J)`, `X` sends `f` to
-`x ↦ df_x (x * Y₁) + i • df_x (x * Y₂)`. -/
+$`X = Y_1 + i \cdot Y_2` with $`Y_1 = \operatorname{unitaryLiePart}(hJ, hJJ, X)` and
+$`Y_2 = \operatorname{unitaryLiePart}(hJ, hJJ, -i \cdot X)` in the real Lie algebra
+$`\mathfrak{u}(J)`, $`X` sends $`f` to $`x \mapsto df_x(x \cdot Y_1) + i \cdot df_x(x \cdot Y_2)`.
+-/
 noncomputable def rightDerivMatrix (hJ : Jᴴ = J) (hJJ : J * J = 1) :
     Matrix n n ℂ →ₗ⁅ℂ⁆ Module.End ℂ (smoothMatrixFunctions n V) where
   toFun X :=
@@ -198,9 +203,10 @@ noncomputable def rightDerivMatrix (hJ : Jᴴ = J) (hJJ : J * J = 1) :
       Matrix.mul_add, map_add, smul_add, smul_sub, Complex.I_smul_I_smul]
     module
 
-/-- The right derivative on matrices of a smooth function `f` along `X = Y₁ + i • Y₂`,
-with `Y₁ = unitaryLiePart hJ hJJ X` and `Y₂ = unitaryLiePart hJ hJJ (-i • X)`, is
-`df_x (x * Y₁) + i • df_x (x * Y₂)` at `x`. -/
+/-- The right derivative on matrices of a smooth function {lean}`f` along $`X = Y_1 + i \cdot Y_2`,
+with $`Y_1 = \operatorname{unitaryLiePart}(hJ, hJJ, X)` and
+$`Y_2 = \operatorname{unitaryLiePart}(hJ, hJJ, -i \cdot X)`, is
+$`df_x(x \cdot Y_1) + i \cdot df_x(x \cdot Y_2)` at {lean}`x`. -/
 @[simp]
 theorem rightDerivMatrix_apply_apply (hJ : Jᴴ = J) (hJJ : J * J = 1) (X : Matrix n n ℂ)
     (f : smoothMatrixFunctions n V) (x : Matrix n n ℂ) :
@@ -209,8 +215,9 @@ theorem rightDerivMatrix_apply_apply (hJ : Jᴴ = J) (hJJ : J * J = 1) (X : Matr
         Complex.I • fderiv ℝ f.val x (x * unitaryLiePart hJ hJJ (-Complex.I • X)) := by
   simp [rightDerivMatrix]
 
-/-- On an element `X` of `𝔲(J)`, the right derivative `rightDerivMatrix hJ hJJ X` is the plain
-right derivative along `X`, sending `f` to `x ↦ df_x (x * X)`. -/
+/-- On an element {lean}`X` of $`\mathfrak{u}(J)`, the right derivative
+{lean}`rightDerivMatrix (V := V) hJ hJJ X` is the plain right derivative along {lean}`X`, sending
+$`f` to $`x \mapsto df_x(x \cdot X)`. -/
 theorem rightDerivMatrix_of_mem (hJ : Jᴴ = J) (hJJ : J * J = 1) {X : Matrix n n ℂ}
     (hX : X ∈ unitaryLieAlgebraOf J) :
     rightDerivMatrix (V := V) hJ hJJ X = smoothMatrixFunctions.mulRightDeriv X := by
@@ -219,14 +226,14 @@ theorem rightDerivMatrix_of_mem (hJ : Jᴴ = J) (hJJ : J * J = 1) {X : Matrix n 
     coe_unitaryLiePart_of_mem hJ hJJ hX]
   simp
 
-/-- The restriction to the group `U(J)` of a smooth function on all matrices. -/
+/-- The restriction to the group $`U(J)` of a smooth function on all matrices. -/
 noncomputable def smoothMatrixFunctions.restrictUnitary :
     smoothMatrixFunctions n V →ₗ[ℂ] (Matrix.unitaryGroupOf J → V) :=
   LinearMap.funLeft ℂ V (fun g : Matrix.unitaryGroupOf J ↦ g.val.val) ∘ₗ
     (smoothMatrixFunctions n V).subtype
 
-/-- The restriction of a smooth function `f` on matrices, evaluated at `g ∈ U(J)`, is the
-value of `f` at the matrix `g`. -/
+/-- The restriction of a smooth function {lean}`f` on matrices, evaluated at $`g \in U(J)`, is the
+value of {lean}`f` at the matrix {lean}`g`. -/
 @[simp]
 theorem smoothMatrixFunctions.restrictUnitary_apply (f : smoothMatrixFunctions n V)
     (g : Matrix.unitaryGroupOf J) :
@@ -235,7 +242,7 @@ theorem smoothMatrixFunctions.restrictUnitary_apply (f : smoothMatrixFunctions n
 
 end TauCeti
 
-/-- Smooth functions on `U(J)`: the restrictions to the group of the smooth functions on
+/-- Smooth functions on $`U(J)`: the restrictions to the group of the smooth functions on
 all matrices. -/
 noncomputable abbrev Matrix.smoothUnitaryFunctions {n : Type*} [Fintype n] [DecidableEq n]
     (J : Matrix n n ℂ) (V : Type*) [NormedAddCommGroup V] [NormedSpace ℂ V] :
@@ -247,8 +254,8 @@ namespace TauCeti
 variable {n : Type*} [Fintype n] [DecidableEq n] {J : Matrix n n ℂ}
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
 
-/-- If a smooth function `f` on matrices vanishes on the group `U(J)`, then its derivative at
-`g ∈ U(J)` vanishes in every tangent direction `g * Y` with `Y ∈ 𝔲(J)`. -/
+/-- If a smooth function {lean}`f` on matrices vanishes on the group $`U(J)`, then its derivative at
+$`g \in U(J)` vanishes in every tangent direction $`g \cdot Y` with $`Y \in \mathfrak{u}(J)`. -/
 theorem smoothMatrixFunctions.fderiv_mul_eq_zero_of_restrictUnitary_eq_zero
     (f : smoothMatrixFunctions n V)
     (hf : smoothMatrixFunctions.restrictUnitary (J := J) f = 0) (g : Matrix.unitaryGroupOf J)
@@ -265,8 +272,8 @@ theorem smoothMatrixFunctions.fderiv_mul_eq_zero_of_restrictUnitary_eq_zero
     (.of_forall fun t ↦ (smoothMatrixFunctions.restrictUnitary_apply f _).symm.trans
       (congrFun hf (g * expU (t • Y)))))
 
-/-- If a smooth function on matrices vanishes on the group `U(J)`, then so does its right
-derivative along every complex matrix `X`. -/
+/-- If a smooth function on matrices vanishes on the group $`U(J)`, then so does its right
+derivative along every complex matrix {lean}`X`. -/
 theorem smoothMatrixFunctions.restrictUnitary_rightDerivMatrix_eq_zero (hJ : Jᴴ = J)
     (hJJ : J * J = 1) (X : Matrix n n ℂ) (f : smoothMatrixFunctions n V)
     (hf : smoothMatrixFunctions.restrictUnitary (J := J) f = 0) :
@@ -276,19 +283,19 @@ theorem smoothMatrixFunctions.restrictUnitary_rightDerivMatrix_eq_zero (hJ : J�
     fderiv_mul_eq_zero_of_restrictUnitary_eq_zero f hf g,
     fderiv_mul_eq_zero_of_restrictUnitary_eq_zero f hf g, smul_zero, add_zero]
 
-/-- The action of `𝔤𝔩_n(ℂ)` on smooth functions on `U(J)` by right derivatives, as a bare
-Lie homomorphism: the action that `rightDerivMatrix hJ hJJ` induces on restrictions to the
-group, well defined by
-`smoothMatrixFunctions.restrictUnitary_rightDerivMatrix_eq_zero`. -/
+/-- The action of $`\mathfrak{gl}_n(\mathbb{C})` on smooth functions on $`U(J)` by right
+derivatives, as a bare Lie homomorphism: the action that {lean}`rightDerivMatrix (V := V) hJ hJJ`
+induces on restrictions to the group, well defined by
+{name}`smoothMatrixFunctions.restrictUnitary_rightDerivMatrix_eq_zero`. -/
 noncomputable def rightDeriv (hJ : Jᴴ = J) (hJJ : J * J = 1) :
     Matrix n n ℂ →ₗ⁅ℂ⁆ Module.End ℂ (smoothUnitaryFunctions J V) :=
   (rightDerivMatrix hJ hJJ).onRange
     (smoothMatrixFunctions.restrictUnitary (n := n) (J := J) (V := V))
     (fun X ↦ smoothMatrixFunctions.restrictUnitary_rightDerivMatrix_eq_zero hJ hJJ X)
 
-/-- The right derivative along `X` of the restriction to the group of a smooth function
-`F` on matrices is the restriction of `rightDerivMatrix hJ hJJ X F`, its right derivative
-on matrices. -/
+/-- The right derivative along {lean}`X` of the restriction to the group of a smooth function
+{lean}`F` on matrices is the restriction of {lean}`rightDerivMatrix hJ hJJ X F`, its right
+derivative on matrices. -/
 @[simp]
 theorem rightDeriv_restrictUnitary (hJ : Jᴴ = J) (hJJ : J * J = 1)
     (X : Matrix n n ℂ) (F : smoothMatrixFunctions n V) :

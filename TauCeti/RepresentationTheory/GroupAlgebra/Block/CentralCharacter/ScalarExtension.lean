@@ -9,40 +9,43 @@ public import TauCeti.RepresentationTheory.CharacterTable.ClassSum.CenterMap
 public import TauCeti.RepresentationTheory.GroupAlgebra.Block.CentralCharacter
 public import TauCeti.RingTheory.Idempotents.Corner.Line
 public import TauCeti.RingTheory.Idempotents.Primitive.AlgHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Blocks with a central character stay blocks under scalar extension
 
-Let `k ⊆ k'` be fields, `G` a finite group and `e_B` a block idempotent of `k[G]` with a central
-character, a `k`-algebra homomorphism `λ_B : Z(k[G]) → k` with `λ_B(e_B) = 1`. Then the image of
-`e_B` in `k'[G]` is again a block idempotent.
+Let $`k \subseteq k'` be fields, $`G` a finite group and $`e_B` a block idempotent of $`k[G]` with a
+central character, a $`k`-algebra homomorphism $`\lambda_B : Z(k[G]) \to k` with
+$`\lambda_B(e_B) = 1`. Then the image of $`e_B` in $`k'[G]` is again a block idempotent.
 
-The local ring `Z(k[G]) e_B` is Artinian with residue field `k` through `λ_B`, so its maximal
-ideal consists of nilpotent elements, and the class sums span both centres; primitivity then
-survives the map (`TauCeti.IsPrimitiveIdempotent.map_of_span_eq_top`).
+The local ring $`Z(k[G]) e_B` is Artinian with residue field $`k` through $`\lambda_B`, so its
+maximal ideal consists of nilpotent elements, and the class sums span both centres; primitivity then
+survives the map ({name}`TauCeti.IsPrimitiveIdempotent.map_of_span_eq_top`).
 
-Every block has a central character when `k` is algebraically closed, so then the blocks of `k[G]`
-stay blocks of `k'[G]`. The same holds when `k` only splits `G`, once central characters are known
-to exist over a splitting field; neither splitting fields nor that existence are formalized here.
-A block has a central character whenever every class sum acts on it by a scalar,
-`e_B K_C ∈ k e_B`, that is when `Z(k[G]) e_B` is the line `k e_B`; this condition survives every
-field homomorphism `k → k'`, so such a block stays a block along every tower of extensions.
+Every block has a central character when $`k` is algebraically closed, so then the blocks of $`k[G]`
+stay blocks of $`k'[G]`. The same holds when $`k` only splits $`G`, once central characters are
+known to exist over a splitting field; neither splitting fields nor that existence are formalized
+here. A block has a central character whenever every class sum acts on it by a scalar,
+$`e_B K_C \in k e_B`, that is when $`Z(k[G]) e_B` is the line $`k e_B`; this condition survives
+every field homomorphism $`k \to k'`, so such a block stays a block along every tower of extensions.
 
-Without the central character this fails: along `𝔽₂ ⊆ 𝔽₄` the block `r + r²` of `𝔽₂[C₃]`, which
-has none, splits into two blocks of `𝔽₄[C₃]`
-(`TauCeti.GroupAlgebraBlockExamples.not_isBlockIdempotent_centerMapRingHom_r_add_r_sq`).
+Without the central character this fails: along $`\mathbb{F}_2 \subseteq \mathbb{F}_4` the block
+$`r + r^2` of $`\mathbb{F}_2[C_3]`, which has none, splits into two blocks of $`\mathbb{F}_4[C_3]`
+({name (scope := "TauCeti.Examples.RepresentationTheory.GroupAlgebra.Block.Basic")}`TauCeti.GroupAlgebraBlockExamples.not_isBlockIdempotent_centerMapRingHom_r_add_r_sq`).
 
 ## Main results
 
-* `TauCeti.IsBlockIdempotent.centerMapRingHom`: a block idempotent of `k[G]`
-  with a central character maps to a block idempotent of `k'[G]` along every field homomorphism
-  `k → k'`; `TauCeti.IsBlockIdempotent.centerMapRingHom_of_isAlgClosed` for
-  `k` algebraically closed, where every block has a central character.
-* `TauCeti.IsBlockIdempotent.exists_algHom_of_forall_exists_mul_classSumCenter`: a block on which
-  every class sum acts by a scalar has a central character.
-* `TauCeti.IsBlockIdempotent.centerMapRingHom_of_forall_exists_mul_classSumCenter`: such a block
-  stays a block along every `k → k'`, and its image again has class sums acting by scalars
-  (`TauCeti.exists_centerMapRingHom_mul_classSumCenter`).
+* {forward}`TauCeti.IsBlockIdempotent.centerMapRingHom`: a block idempotent of $`k[G]`
+  with a central character maps to a block idempotent of $`k'[G]` along every field homomorphism
+  $`k \to k'`; {forward}`TauCeti.IsBlockIdempotent.centerMapRingHom_of_isAlgClosed` for
+  $`k` algebraically closed, where every block has a central character.
+* {forward}`TauCeti.IsBlockIdempotent.exists_algHom_of_forall_exists_mul_classSumCenter`: a block on
+  which every class sum acts by a scalar has a central character.
+* {forward}`TauCeti.IsBlockIdempotent.centerMapRingHom_of_forall_exists_mul_classSumCenter`: such a
+  block stays a block along every $`k \to k'`, and its image again has class sums acting by scalars
+  ({name}`TauCeti.exists_centerMapRingHom_mul_classSumCenter`).
 -/
 
 public section
@@ -53,9 +56,10 @@ open _root_.MonoidAlgebra
 
 variable {k k' G : Type*} [Field k] [Field k'] [Group G] [Finite G]
 
-/-- **Blocks with a central character stay blocks.** Let `f : k →+* k'` be a homomorphism of
-fields, `G` a finite group, and `e_B` a block idempotent of `k[G]` with a central character
-`φ : Z(k[G]) → k`, `φ(e_B) = 1`. Then the image of `e_B` in `k'[G]` is a block idempotent. -/
+/-- *Blocks with a central character stay blocks.* Let {lean}`f : k →+* k'` be a homomorphism of
+fields, {lean}`G` a finite group, and $`e_B` a block idempotent of $`k[G]` with a central character
+$`\varphi : Z(k[G]) \to k`, $`\varphi(e_B) = 1`. Then the image of $`e_B` in $`k'[G]` is a block
+idempotent. -/
 theorem IsBlockIdempotent.centerMapRingHom (f : k →+* k')
     {b : Subalgebra.center k (MonoidAlgebra k G)} (hb : IsBlockIdempotent b)
     {φ : Subalgebra.center k (MonoidAlgebra k G) →ₐ[k] k} (hφ : φ b = 1) :
@@ -67,9 +71,9 @@ theorem IsBlockIdempotent.centerMapRingHom (f : k →+* k')
   · exact span_range_centerMapRingHom f
   · exact (map_eq_zero_iff _ (centerMapRingHom_injective G f.injective)).mp h
 
-/-- **Blocks over an algebraically closed field stay blocks.** For `k` algebraically closed and
-`f : k →+* k'` a homomorphism of fields, the image of a block idempotent of `k[G]` in `k'[G]` is a
-block idempotent: its central character exists. -/
+/-- *Blocks over an algebraically closed field stay blocks.* For {lean}`k` algebraically closed and
+{lean}`f : k →+* k'` a homomorphism of fields, the image of a block idempotent of $`k[G]` in
+$`k'[G]` is a block idempotent: its central character exists. -/
 theorem IsBlockIdempotent.centerMapRingHom_of_isAlgClosed [IsAlgClosed k]
     (f : k →+* k') {b : Subalgebra.center k (MonoidAlgebra k G)} (hb : IsBlockIdempotent b) :
     IsBlockIdempotent (MonoidAlgebra.centerMapRingHom G f b) :=
@@ -80,9 +84,9 @@ section ClassSum
 variable [Fintype G] [DecidableEq G]
 
 omit [Finite G] in
-/-- **A block on which the class sums act by scalars has a central character.** If
-`e_B K_C ∈ k e_B` for every conjugacy class `C`, then `Z(k[G]) e_B = k e_B`, and `z ↦ φ(z)` with
-`e_B z = φ(z) e_B` is a central character of `B`. -/
+/-- *A block on which the class sums act by scalars has a central character.* If
+$`e_B K_C \in k e_B` for every conjugacy class $`C`, then $`Z(k[G]) e_B = k e_B`, and
+$`z \mapsto \varphi(z)` with $`e_B z = \varphi(z) e_B` is a central character of $`B`. -/
 theorem IsBlockIdempotent.exists_algHom_of_forall_exists_mul_classSumCenter
     {b : Subalgebra.center k (MonoidAlgebra k G)} (hb : IsBlockIdempotent b)
     (h : ∀ C : ConjClasses G, ∃ c : k, b * classSumCenter C = c • b) :
@@ -96,11 +100,11 @@ theorem IsBlockIdempotent.exists_algHom_of_forall_exists_mul_classSumCenter
     exact h C
 
 omit [Finite G] in
-/-- **Blocks on which the class sums act by scalars stay blocks.** If `e_B` is a block idempotent
-of `k[G]` and `e_B K_C ∈ k e_B` for every class `C`, then the image of `e_B` in `k'[G]` is a block
-idempotent for every field homomorphism `f : k →+* k'`, and it again satisfies the hypothesis
-(`TauCeti.exists_centerMapRingHom_mul_classSumCenter`), so it stays a block along any further
-extension. -/
+/-- *Blocks on which the class sums act by scalars stay blocks.* If $`e_B` is a block idempotent of
+$`k[G]` and $`e_B K_C \in k e_B` for every class $`C`, then the image of $`e_B` in $`k'[G]` is a
+block idempotent for every field homomorphism {lean}`f : k →+* k'`, and it again satisfies the
+hypothesis ({name}`TauCeti.exists_centerMapRingHom_mul_classSumCenter`), so it stays a block along
+any further extension. -/
 theorem IsBlockIdempotent.centerMapRingHom_of_forall_exists_mul_classSumCenter (f : k →+* k')
     {b : Subalgebra.center k (MonoidAlgebra k G)} (hb : IsBlockIdempotent b)
     (h : ∀ C : ConjClasses G, ∃ c : k, b * classSumCenter C = c • b) :

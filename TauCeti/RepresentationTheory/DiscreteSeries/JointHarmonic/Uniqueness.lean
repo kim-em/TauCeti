@@ -11,46 +11,51 @@ import TauCeti.Algebra.Lie.GeneralLinear.Oscillator.Polarization
 import TauCeti.Algebra.Ring.Int.Units
 import TauCeti.RepresentationTheory.DiscreteSeries.LowestKType.RelativeWeight
 import TauCeti.RingTheory.MvPolynomial.VectorFieldEigenvector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of joint harmonics
 
-Let the parameters `l` of the rows and `m` of the columns match
-(`TauCeti.DiscreteSeries.IsMatching`). Over `ℝ` or `ℂ`, a joint harmonic for `l` and `m` is unique
-up to a scalar, already among the pre-joint harmonics (`TauCeti.IsPreJointHarmonic`). The proof
-uses that the gap of the matching is at least `n - n'`, where `n` is the number of rows and `n'`
-the number of columns; with the rows and the columns exchanged, at least `n' - n`. The gap
-`500 (n + n') ^ 3` of the block rule of unitary dual pairs satisfies both.
+Let the parameters $`l` of the rows and $`m` of the columns match
+({name}`TauCeti.DiscreteSeries.IsMatching`). Over $`\mathbb{R}` or $`\mathbb{C}`, a joint harmonic
+for $`l` and $`m` is unique up to a scalar, already among the pre-joint harmonics
+({name}`TauCeti.IsPreJointHarmonic`). The proof uses that the gap of the matching is at least
+$`n - n'`, where $`n` is the number of rows and $`n'` the number of columns; with the rows and the
+columns exchanged, at least $`n' - n`. The gap $`500 (n + n')^3` of the block rule of unitary dual
+pairs satisfies both.
 
 The proof is a weight count. The weights of a pre-joint harmonic relative to the vacuum have the
 signs that the matching prescribes, so the variables of one row that occur in it have one parity
-(`TauCeti/Algebra/Lie/GeneralLinear/Oscillator/Polarization.lean`), and the polarisations of the
-compact raising operators kill it. At the `0`-`1` matrix of the matching, the **matching point**,
+({module}`TauCeti.Algebra.Lie.GeneralLinear.Oscillator.Polarization`), and the polarisations of the
+compact raising operators kill it. At the $`0`-$`1` matrix of the matching, the *matching point*,
 this leaves no variable that a nonzero polynomial vanishing there must depend on
-(`MvPolynomial.exists_pderiv_ne_zero_and_sum_X_mul_pderiv_ne_smul`). Hence a pre-joint harmonic
-does not vanish at the matching point and is determined by its value there.
+({name}`MvPolynomial.exists_pderiv_ne_zero_and_sum_X_mul_pderiv_ne_smul`). Hence a pre-joint
+harmonic does not vanish at the matching point and is determined by its value there.
 
-The signs `s`, `t` are units of `ℤ`, as in `TauCeti.DiscreteSeries.IsMatching`; the Fock module
-records them as the Booleans `decide (s a = 1)` and `decide (t c = 1)`.
+The signs $`s`, $`t` are units of $`\mathbb{Z}`, as in {name}`TauCeti.DiscreteSeries.IsMatching`;
+the Fock module records them as the Booleans $`\operatorname{decide}(s(a) = 1)` and
+$`\operatorname{decide}(t(c) = 1)`.
 
 ## Main definitions
 
-* `TauCeti.DiscreteSeries.matchingPoint`: the `0`-`1` matrix of the matched pairs.
+* {forward}`TauCeti.DiscreteSeries.matchingPoint`: the $`0`-$`1` matrix of the matched pairs.
 
 ## Main results
 
-* `TauCeti.DiscreteSeries.IsMatching.eval_matchingPoint_ne_zero`: a pre-joint harmonic does not
-  vanish at the matching point.
-* `TauCeti.DiscreteSeries.IsMatching.exists_eq_smul_of_isPreJointHarmonic`: two pre-joint
+* {forward}`TauCeti.DiscreteSeries.IsMatching.eval_matchingPoint_ne_zero`: a pre-joint harmonic does
+  not vanish at the matching point.
+* {forward}`TauCeti.DiscreteSeries.IsMatching.exists_eq_smul_of_isPreJointHarmonic`: two pre-joint
   harmonics are proportional.
-* `TauCeti.DiscreteSeries.IsMatching.exists_eq_smul_of_row_weight`,
-  `TauCeti.DiscreteSeries.IsMatching.exists_eq_smul_of_column_weight`: a termwise harmonic
+* {forward}`TauCeti.DiscreteSeries.IsMatching.exists_eq_smul_of_row_weight`,
+  {forward}`TauCeti.DiscreteSeries.IsMatching.exists_eq_smul_of_column_weight`: a termwise harmonic
   polynomial killed by the compact raising operators of both sides is a multiple of the joint
   harmonic if it has the weight of the joint harmonic on one side.
 
 ## References
 
-* R. Howe, *Transcending classical invariant theory*, J. Amer. Math. Soc. 2 (1989), 535--552.
+* R. Howe, _Transcending classical invariant theory_, J. Amer. Math. Soc. 2 (1989), 535--552.
 * M. Kashiwara and M. Vergne, *On the Segal–Shale–Weil representations and harmonic
   polynomials*, Invent. Math. 44 (1978), 1--47.
 
@@ -58,17 +63,18 @@ records them as the Booleans `decide (s a = 1)` and `decide (t c = 1)`.
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/Lib/DiscreteSeries/Theta/FockJointHarmonics.lean`, declarations
-`New.FockDualPair.matchingPoint`,
-`New.FockDualPair.matchingPoint_ne_zero_iff`,
-`New.IsMatch.eval_matchingPoint_ne_zero`, `New.IsMatch.unique`,
-`New.IsJointHarmonic.exists_eq_smul_of_row_weight` and
-`New.IsJointHarmonic.exists_eq_smul_of_column_weight`; the steps of the proof are from
-`New.IsMatch.isEigenDirection_of_polarisation`,
-`New.IsMatch.isEigenDirection_of_swap_polarisation`,
-`New.DiscreteSeries.polarisation_eq_zero_of_isCompactPrimitive` and
-`New.DiscreteSeries.polarisation_self_eq_smul_of_isCompactPrimitive`. There the Fock space is over
-`ℂ`.
+[grh/src/Lib/DiscreteSeries/Theta/FockJointHarmonics.lean][FockJointHarmonics], declarations the
+source's definition of the matching point of a Fock dual pair, the source's lemma characterising
+when the matching point is nonzero, the source's lemma that a match evaluates to a nonzero value at
+the matching point, the source's uniqueness lemma for matches, the source's lemma that a joint
+harmonic of a given row weight is a scalar multiple and the source's analogous lemma for a given
+column weight; the steps of the proof are from the source's
+lemma that a match is an eigendirection of polarisation, the source's lemma that a match is an
+eigendirection of the swapped polarisation, the source's lemma that polarisation vanishes on compact
+primitives and the source's lemma that self-polarisation acts by a scalar on compact primitives.
+There the Fock space is over $`\mathbb{C}`.
+
+[FockJointHarmonics]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Theta/FockJointHarmonics.lean
 -/
 
 public section
@@ -81,8 +87,9 @@ variable {I I' : Type*} [Fintype I] [Fintype I'] [DecidableEq I] [DecidableEq I'
   {gap : ℕ} {s : I → ℤˣ} {t : I' → ℤˣ} {γ γ' : ℤ} {l : I → ℤ} {m : I' → ℤ}
   {K : Type*} [RCLike K] {P Q Φ : MvPolynomial (I × I') K}
 
-/-- For rows `a`, `b` of one sign with `a` further out than `b` in the direction `u`, the
-polarisation from `b` to `a` over the variables of sign `u` kills `P`. -/
+/-- For rows {lean}`a`, {lean}`b` of one sign with {lean}`a` further out than {lean}`b` in the
+direction {lean}`u`, the polarisation from {lean}`b` to {lean}`a` over the variables of sign
+{lean}`u` kills {lean}`P`. -/
 private theorem sum_row_eq_zero (hl : l.Injective)
     (hP : ∀ a b, decide (s a = 1) = decide (s b = 1) → l b < l a →
       fockRowHom K (fun a ↦ decide (s a = 1)) (fun c ↦ decide (t c = 1)) (single a b 1) P = 0)
@@ -98,7 +105,7 @@ private theorem sum_row_eq_zero (hl : l.Injective)
       (sum_X_mul_pderiv_eq_zero_of_lt hl hP h_lap (a := b) (b := a) (by simp [hab])
         (by simpa using hlt)).2
 
-/-- The same for columns `d`, `c`, by exchanging the rows and the columns. -/
+/-- The same for columns {lean}`d`, {lean}`c`, by exchanging the rows and the columns. -/
 private theorem sum_col_eq_zero (hm : m.Injective)
     (hP : ∀ c d, decide (t c = 1) = decide (t d = 1) → m d < m c →
       fockColHom K (fun a ↦ decide (s a = 1)) (fun c ↦ decide (t c = 1)) (single c d 1) P = 0)
@@ -119,9 +126,9 @@ private theorem sum_col_eq_zero (hm : m.Injective)
       exact sum_congr (filter_congr fun _ _ ↦ ne_comm) fun _ _ ↦ by rw [hpd, hpd]) u hcd hlt
   simpa [map_sum, hpd, mul_comm] using h
 
-/-- If the relative weight of the row `a` has the sign `u` or vanishes, then a pre-joint harmonic
-does not depend on the variables of sign `-u` of that row, and it is an eigenvector of the Euler
-operator of those of sign `u`. -/
+/-- If the relative weight of the row {lean}`a` has the sign {lean}`u` or vanishes, then a pre-joint
+harmonic does not depend on the variables of sign $`-u` of that row, and it is an eigenvector of the
+Euler operator of those of sign {lean}`u`. -/
 private theorem euler_row (h : IsPreJointHarmonic K (fun a ↦ decide (s a = 1))
       (fun c ↦ decide (t c = 1)) γ l m P) (hl : l.Injective) (u : ℤˣ) (a : I)
     (hu : 0 ≤ u * fockRelWeight s t γ l a) :
@@ -161,31 +168,33 @@ private theorem euler_row (h : IsPreJointHarmonic K (fun a ↦ decide (s a = 1))
 namespace DiscreteSeries
 
 open Classical in
-/-- The **matching point** of the parameters `l` of the rows and `m` of the columns: the `0`-`1`
-matrix whose entry `(a, c)` is `1` when the row `a` is matched with the column `c`. As in
-`TauCeti.IsJointHarmonic`, `γ` is the shift of the rows and `γ'` that of the columns. -/
+/-- The *matching point* of the parameters {lean}`l` of the rows and {lean}`m` of the columns: the
+$`0`-$`1` matrix whose entry $`(a, c)` is $`1` when the row $`a` is matched with the column $`c`. As
+in {name}`TauCeti.IsJointHarmonic`, {lean}`γ` is the shift of the rows and {lean}`γ'` that of the
+columns. -/
 noncomputable def matchingPoint {I I' : Type*} [Fintype I] [Fintype I'] (K : Type*) [Zero K] [One K]
     (s : I → ℤˣ) (t : I' → ℤˣ) (γ γ' : ℤ) (l : I → ℤ) (m : I' → ℤ) (p : I × I') : K :=
   if IsMatchedPair s t γ' γ l m p.1 p.2 then 1 else 0
 
 omit [DecidableEq I] [DecidableEq I'] in
 open Classical in
-/-- The entry `(a, c)` of the matching point is `1` when `a` is matched with `c`, and `0`
-otherwise. -/
+/-- The entry $`(a, c)` of the matching point is $`1` when {lean}`a` is matched with {lean}`c`, and
+$`0` otherwise. -/
 theorem matchingPoint_apply {F : Type*} [Zero F] [One F] (a : I) (c : I') :
     matchingPoint F s t γ γ' l m (a, c) = if IsMatchedPair s t γ' γ l m a c then 1 else 0 :=
   (rfl)
 
 omit [DecidableEq I] [DecidableEq I'] in
-/-- The entry `(a, c)` of the matching point is nonzero exactly when `a` is matched with `c`. -/
+/-- The entry $`(a, c)` of the matching point is nonzero exactly when {lean}`a` is matched with
+{lean}`c`. -/
 @[simp]
 theorem matchingPoint_ne_zero_iff {F : Type*} [Zero F] [One F] [NeZero (1 : F)] {a : I} {c : I'} :
     matchingPoint F s t γ γ' l m (a, c) ≠ 0 ↔ IsMatchedPair s t γ' γ l m a c := by
   simp [matchingPoint_apply]
 
-/-- **A pre-joint harmonic does not vanish at the matching point**, the `0`-`1` matrix of the
-matched pairs, when the parameters `l` of the rows and `m` of the columns match and the gap is at
-least the number of rows minus the number of columns. -/
+/-- *A pre-joint harmonic does not vanish at the matching point*, the $`0`-$`1` matrix of the
+matched pairs, when the parameters {lean}`l` of the rows and {lean}`m` of the columns match and the
+gap is at least the number of rows minus the number of columns. -/
 theorem IsMatching.eval_matchingPoint_ne_zero (hm : IsMatching gap s t γ' γ l m)
     (hgap : card I - card I' ≤ gap)
     (hP : IsPreJointHarmonic K (fun a ↦ decide (s a = 1)) (fun c ↦ decide (t c = 1)) γ l m P) :
@@ -231,9 +240,9 @@ theorem IsMatching.eval_matchingPoint_ne_zero (hm : IsMatching gap s t γ' γ l 
       (fun _ _ ↦ hP.isKHighest_fockRowHom.map_single_apply_eq_zero) hP.fockColLower_eq_zero _
       hba hlt
 
-/-- **Uniqueness of pre-joint harmonics.** When the parameters `l` of the rows and `m` of the
-columns match and the gap is at least the number of rows minus the number of columns, two pre-joint
-harmonics are proportional. -/
+/-- *Uniqueness of pre-joint harmonics.* When the parameters {lean}`l` of the rows and {lean}`m` of
+the columns match and the gap is at least the number of rows minus the number of columns, two
+pre-joint harmonics are proportional. -/
 theorem IsMatching.exists_eq_smul_of_isPreJointHarmonic (hm : IsMatching gap s t γ' γ l m)
     (hgap : card I - card I' ≤ gap)
     (hP : IsPreJointHarmonic K (fun a ↦ decide (s a = 1)) (fun c ↦ decide (t c = 1)) γ l m P)
@@ -244,11 +253,11 @@ theorem IsMatching.exists_eq_smul_of_isPreJointHarmonic (hm : IsMatching gap s t
   refine hm.eval_matchingPoint_ne_zero hgap (hP.sub_smul hQ h) ?_
   rw [map_sub, smul_eval, div_mul_cancel₀ _ (hm.eval_matchingPoint_ne_zero hgap hQ), sub_self]
 
-/-- **Uniqueness of joint harmonics, from the weight of the rows.** Let `Φ` be a joint harmonic for
-matching parameters `l` of the rows and `m` of the columns. A polynomial that is termwise harmonic
-for the rows and for the columns, `K`-highest for the rows of the weight of `Φ`, and killed by the
-compact raising operators of the columns, is a multiple of `Φ`. The gap is assumed to be at least
-the number of rows minus the number of columns. -/
+/-- *Uniqueness of joint harmonics, from the weight of the rows.* Let {lean}`Φ` be a joint harmonic
+for matching parameters {lean}`l` of the rows and {lean}`m` of the columns. A polynomial that is
+termwise harmonic for the rows and for the columns, {lean}`K`-highest for the rows of the weight of
+{lean}`Φ`, and killed by the compact raising operators of the columns, is a multiple of {lean}`Φ`.
+The gap is assumed to be at least the number of rows minus the number of columns. -/
 theorem IsMatching.exists_eq_smul_of_row_weight (hm : IsMatching gap s t γ' γ l m)
     (hgap : card I - card I' ≤ gap)
     (hΦ : IsJointHarmonic K (fun a ↦ decide (s a = 1)) (fun c ↦ decide (t c = 1)) γ γ' l m Φ)
@@ -266,11 +275,11 @@ theorem IsMatching.exists_eq_smul_of_row_weight (hm : IsMatching gap s t γ' γ 
       ⟨h0, fun _ _ ↦ hrow.fockRowLower_eq_zero _, fun _ _ ↦ hcol.fockColLower_eq_zero _, hl,
         hraise⟩ hΦ.isPreJointHarmonic
 
-/-- **Uniqueness of joint harmonics, from the weight of the columns.** Let `Φ` be a joint harmonic
-for matching parameters `l` of the rows and `m` of the columns. A polynomial that is termwise
-harmonic for the rows and for the columns, `K`-highest for the columns of the weight of `Φ`, and
-killed by the compact raising operators of the rows, is a multiple of `Φ`. The gap is assumed to be
-at least the number of columns minus the number of rows. -/
+/-- *Uniqueness of joint harmonics, from the weight of the columns.* Let {lean}`Φ` be a joint
+harmonic for matching parameters {lean}`l` of the rows and {lean}`m` of the columns. A polynomial
+that is termwise harmonic for the rows and for the columns, {lean}`K`-highest for the columns of the
+weight of {lean}`Φ`, and killed by the compact raising operators of the rows, is a multiple of
+{lean}`Φ`. The gap is assumed to be at least the number of columns minus the number of rows. -/
 theorem IsMatching.exists_eq_smul_of_column_weight (hm : IsMatching gap s t γ' γ l m)
     (hgap : card I' - card I ≤ gap)
     (hΦ : IsJointHarmonic K (fun a ↦ decide (s a = 1)) (fun c ↦ decide (t c = 1)) γ γ' l m Φ)

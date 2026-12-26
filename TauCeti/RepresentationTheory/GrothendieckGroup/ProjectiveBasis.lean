@@ -12,59 +12,66 @@ public import Mathlib.RingTheory.LocalRing.Module
 public import TauCeti.Algebra.Category.ModuleCat.CartanMap.Basic
 public import TauCeti.RingTheory.KrullSchmidt.Multiplicity
 public import TauCeti.RingTheory.Idempotents.Simple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Indecomposable classes in the Grothendieck group of finitely generated projectives
 
-Let `R` be an Artinian ring.  Every finitely generated `R`-module has finite length, so the
+Let $`R` be an Artinian ring.  Every finitely generated $`R`-module has finite length, so the
 Krull-Schmidt theorem applies to it: it decomposes into indecomposable summands, uniquely up to a
 matching.  The multiplicity of a fixed module among those summands is additive on direct sums, and
 the exact structure of the finitely generated projectives is the split one, so that multiplicity
-descends to an integer-valued coordinate on `K₀(proj R)`.
+descends to an integer-valued coordinate on $`K_0(\operatorname{proj}(R))`.
 
 These coordinates show that the classes of any pairwise nonisomorphic family of indecomposable
-finitely generated projective modules are linearly independent.  If the family contains a
+finitely generated projective modules are linearly independent. If the family contains a
 representative of every indecomposable finitely generated projective, an induction on the length of
-a module also shows that the classes span, giving a canonical `ℤ`-basis of `K₀(proj R)` indexed by
-that family.  For a complete family of primitive orthogonal idempotents `eᵢ`, the left ideals `Reᵢ`
-form such an exhaustive family, so they give a basis as soon as they are pairwise nonisomorphic.
-The basis is the projective side of the projective/simple coordinates that express
-the Cartan map `TauCeti.cartanMap` as a matrix; the simple side is
-`TauCeti.simpleClassBasis`, in `TauCeti/RepresentationTheory/GrothendieckGroup/SimpleBasis.lean`.
+a module also shows that the classes span, giving a canonical $`\mathbb{Z}`-basis of
+$`K_0(\operatorname{proj}(R))` indexed by that family. For a complete family of primitive orthogonal
+idempotents $`e_i`, the left ideals $`\operatorname{Re}_i` form such an exhaustive family, so they
+give a basis as soon as they are pairwise nonisomorphic. The basis is the projective side of the
+projective/simple coordinates that express the Cartan map {name}`TauCeti.cartanMap` as a matrix; the
+simple side is
+{name (scope := "TauCeti.RepresentationTheory.GrothendieckGroup.SimpleBasis")}`TauCeti.simpleClassBasis`,
+in {module -checked}`TauCeti.RepresentationTheory.GrothendieckGroup.SimpleBasis`.
 
 ## Main definitions
 
-* `TauCeti.indecomposableCoordinate`: the homomorphism from `K₀(proj R)` which reads the
-  Krull-Schmidt multiplicity of a fixed module.
-* `TauCeti.IsExhaustiveIndecomposableProjectiveFamily`: a family of finitely generated projective
-  modules meeting every indecomposable one.
-* `TauCeti.indecomposableProjectiveClassBasis`: the basis of `K₀(proj R)` given by an exhaustive
-  family of pairwise nonisomorphic indecomposable finitely generated projective modules.
-* `TauCeti.idempotentProjectiveBasis`: the basis `[Reᵢ]` of `K₀(proj R)` given by a complete family
-  of primitive orthogonal idempotents with pairwise nonisomorphic left ideals.
+* {forward}`TauCeti.indecomposableCoordinate`: the homomorphism from $`K_0(\operatorname{proj}(R))`
+  which reads the Krull-Schmidt multiplicity of a fixed module.
+* {forward}`TauCeti.IsExhaustiveIndecomposableProjectiveFamily`: a family of finitely generated
+  projective modules meeting every indecomposable one.
+* {forward}`TauCeti.indecomposableProjectiveClassBasis`: the basis of $`K_0(\operatorname{proj}(R))`
+  given by an exhaustive family of pairwise nonisomorphic indecomposable finitely generated
+  projective modules.
+* {forward}`TauCeti.idempotentProjectiveBasis`: the basis $`[\operatorname{Re}_i]` of
+  $`K_0(\operatorname{proj}(R))` given by a complete family of primitive orthogonal idempotents with
+  pairwise nonisomorphic left ideals.
 
 ## Main results
 
-* `TauCeti.indecomposableCoordinate_of`: the coordinate of an object class is its Krull-Schmidt
-  multiplicity.
-* `TauCeti.linearIndependent_exactK0_of`: pairwise nonisomorphic indecomposable projective classes
-  are linearly independent.
-* `TauCeti.span_range_exactK0_of_eq_top`: an exhaustive family of indecomposable projective classes
-  spans.
-* `TauCeti.isExhaustiveIndecomposableProjectiveFamily_span_singleton`: the left ideals of a
+* {forward}`TauCeti.indecomposableCoordinate_of`: the coordinate of an object class is its
+  Krull-Schmidt multiplicity.
+* {forward}`TauCeti.linearIndependent_exactK0_of`: pairwise nonisomorphic indecomposable projective
+  classes are linearly independent.
+* {forward}`TauCeti.span_range_exactK0_of_eq_top`: an exhaustive family of indecomposable projective
+  classes spans.
+* {forward}`TauCeti.isExhaustiveIndecomposableProjectiveFamily_span_singleton`: the left ideals of a
   complete family of primitive orthogonal idempotents are an exhaustive family.
-* `TauCeti.isExhaustiveIndecomposableProjectiveFamily_of_isLocalRing`: over a commutative local
-  ring the ring itself is, up to isomorphism, the only indecomposable finitely generated
+* {forward}`TauCeti.isExhaustiveIndecomposableProjectiveFamily_of_isLocalRing`: over a commutative
+  local ring the ring itself is, up to isomorphism, the only indecomposable finitely generated
   projective module.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II, Sections 5
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II, Sections 5
   and 7.
 * Ibrahim Assem, Daniel Simson, and Andrzej Skowroński, *Elements of the Representation Theory
   of Associative Algebras I*, Chapter I, Section 4, and Chapter III, Section 3.
 * The construction and proof architecture are adapted from
-  `TauCeti/RepresentationTheory/GrothendieckGroup/SimpleBasis.lean`.
+  {module -checked}`TauCeti.RepresentationTheory.GrothendieckGroup.SimpleBasis`.
 -/
 
 public section
@@ -83,7 +90,7 @@ section Coordinate
 
 variable (R) (N : Type w) [AddCommGroup N] [Module R N]
 
-/-- The Krull-Schmidt multiplicity of `N`, as an invariant of finitely generated projective
+/-- The Krull-Schmidt multiplicity of {lean}`N`, as an invariant of finitely generated projective
 modules.  It is additive on conflations because a conflation of finitely generated projectives is a
 split short exact sequence of modules. -/
 private noncomputable def indecomposableInvariant :
@@ -111,11 +118,12 @@ private noncomputable def indecomposableInvariant :
       ((ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).mp hT.exact)
       fun x ↦ DFunLike.congr_fun hσ x)
 
-/-- **The Krull-Schmidt coordinate** of a fixed module `N` on `K₀(proj R)`.  On the class of a
-finitely generated projective module `M` it is the number of summands of `M` isomorphic to `N` in a
-decomposition of `M` into indecomposables.  It is useful as a coordinate when `N` is indecomposable,
-but the construction is valid for arbitrary `N` (and is identically zero when `N` is not
-indecomposable, by `TauCeti.isIndecomposableModule_of_indecomposableMultiplicity_ne_zero`). -/
+/-- *The Krull-Schmidt coordinate* of a fixed module {lean}`N` on $`K_0(\operatorname{proj}(R))`. On
+the class of a finitely generated projective module $`M` it is the number of summands of $`M`
+isomorphic to {lean}`N` in a decomposition of $`M` into indecomposables. It is useful as a
+coordinate when {lean}`N` is indecomposable, but the construction is valid for arbitrary {lean}`N`
+(and is identically zero when {lean}`N` is not indecomposable, by
+{name}`TauCeti.isIndecomposableModule_of_indecomposableMultiplicity_ne_zero`). -/
 noncomputable def indecomposableCoordinate :
     ExactK0.{u} (finiteProjectiveModulesExactStructure R) →+ ℤ :=
   ExactK0.lift (indecomposableInvariant R N)
@@ -159,8 +167,8 @@ section Family
 
 variable {I : Type*} (P : I → (finiteProjectiveModules R).FullSubcategory)
 
-/-- **Pairwise nonisomorphic indecomposable projective classes are linearly independent in
-`K₀(proj R)`.** -/
+/-- *Pairwise nonisomorphic indecomposable projective classes are linearly independent in
+$`K_0(\operatorname{proj}(R))`.* -/
 theorem linearIndependent_exactK0_of
     (hind : ∀ i, IsIndecomposableModule R (P i).obj)
     (hnoniso : Pairwise fun i j ↦ IsEmpty (↥(P i).obj ≃ₗ[R] ↥(P j).obj)) :
@@ -181,7 +189,7 @@ def IsExhaustiveIndecomposableProjectiveFamily : Prop :=
     ∃ i, Nonempty (↥X.obj ≃ₗ[R] ↥(P i).obj)
 
 omit [IsArtinianRing R] in
-/-- Characterization of `TauCeti.IsExhaustiveIndecomposableProjectiveFamily`: the family is
+/-- Characterization of {name}`TauCeti.IsExhaustiveIndecomposableProjectiveFamily`: the family is
 exhaustive exactly when every indecomposable finitely generated projective module is isomorphic to
 one of its members.  Importing modules build and use the predicate through this lemma, since the
 body of the definition above is not exposed to them. -/
@@ -204,8 +212,8 @@ private theorem mem_span_of_subsingleton (X : (finiteProjectiveModules R).FullSu
     (finiteProjectiveModules R).ι X (ModuleCat.isZero_of_subsingleton X.obj))
 
 /-- Splitting off one indecomposable summand at a time expresses the class of a finitely generated
-projective module of length at most `n` in terms of the exhaustive family.  Each step replaces the
-module by a complement of an indecomposable summand, whose length is strictly smaller. -/
+projective module of length at most {lean}`n` in terms of the exhaustive family. Each step replaces
+the module by a complement of an indecomposable summand, whose length is strictly smaller. -/
 private theorem mem_span_of_length_le
     (hexh : IsExhaustiveIndecomposableProjectiveFamily P) (n : ℕ) :
     ∀ X : (finiteProjectiveModules R).FullSubcategory, Module.length R X.obj ≤ n →
@@ -251,10 +259,10 @@ private theorem mem_span_of_length_le
     rw [← hsum] at hmem
     exact hmem
 
-/-- **An exhaustive family of indecomposable projective classes spans `K₀(proj R)`.**  Every
-finitely generated module over an Artinian ring has finite length, and splitting off one
-indecomposable summand at a time expresses the class of a finitely generated projective module as a
-sum of indecomposable projective classes. -/
+/-- *An exhaustive family of indecomposable projective classes spans
+$`K_0(\operatorname{proj}(R))`.* Every finitely generated module over an Artinian ring has finite
+length, and splitting off one indecomposable summand at a time expresses the class of a finitely
+generated projective module as a sum of indecomposable projective classes. -/
 theorem span_range_exactK0_of_eq_top (hexh : IsExhaustiveIndecomposableProjectiveFamily P) :
     Submodule.span ℤ (Set.range fun i ↦
         (ExactK0.of (P i) : ExactK0.{u} (finiteProjectiveModulesExactStructure R))) = ⊤ := by
@@ -269,9 +277,10 @@ theorem span_range_exactK0_of_eq_top (hexh : IsExhaustiveIndecomposableProjectiv
   | add x y hx hy => exact Submodule.add_mem _ hx hy
   | neg x hx => exact Submodule.neg_mem _ hx
 
-/-- **The indecomposable-projective basis of `K₀(proj R)`.**  Its basis vector at `i` is the class
-`[P i]`.  The hypotheses say precisely that the chosen modules are indecomposable, pairwise
-nonisomorphic, and exhaust all indecomposable finitely generated projective modules. -/
+/-- *The indecomposable-projective basis of $`K_0(\operatorname{proj}(R))`.* Its basis vector at
+$`i` is the class $`[P(i)]`. The hypotheses say precisely that the chosen modules are
+indecomposable, pairwise nonisomorphic, and exhaust all indecomposable finitely generated projective
+modules. -/
 noncomputable def indecomposableProjectiveClassBasis
     (hind : ∀ i, IsIndecomposableModule R (P i).obj)
     (hnoniso : Pairwise fun i j ↦ IsEmpty (↥(P i).obj ≃ₗ[R] ↥(P j).obj))
@@ -280,7 +289,7 @@ noncomputable def indecomposableProjectiveClassBasis
   Module.Basis.mk (linearIndependent_exactK0_of P hind hnoniso)
     (span_range_exactK0_of_eq_top P hexh).ge
 
-/-- The basis vector indexed by `i` is the Grothendieck class `[P i]`. -/
+/-- The basis vector indexed by {lean}`i` is the Grothendieck class {lean}`[P i]`. -/
 @[simp]
 theorem indecomposableProjectiveClassBasis_apply
     (hind : ∀ i, IsIndecomposableModule R (P i).obj)
@@ -290,8 +299,8 @@ theorem indecomposableProjectiveClassBasis_apply
       (ExactK0.of (P i) : ExactK0.{u} (finiteProjectiveModulesExactStructure R)) :=
   Module.Basis.mk_apply _ _ i
 
-/-- The `i`th coefficient in the indecomposable-projective basis is the Krull-Schmidt multiplicity
-coordinate attached to `P i`. -/
+/-- The {lean}`i`th coefficient in the indecomposable-projective basis is the Krull-Schmidt
+multiplicity coordinate attached to {lean}`P i`. -/
 @[simp]
 theorem indecomposableProjectiveClassBasis_repr_apply
     (hind : ∀ i, IsIndecomposableModule R (P i).obj)
@@ -316,9 +325,9 @@ section Idempotent
 
 variable {ι : Type*} [Fintype ι] {e : ι → R}
 
-/-- **The ideals `Reᵢ` of a complete family of primitive orthogonal idempotents form an exhaustive
-family**: every indecomposable finitely generated projective module is isomorphic to one of
-them. -/
+/-- *The ideals $`\operatorname{Re}_i` of a complete family of primitive orthogonal idempotents form
+an exhaustive family*: every indecomposable finitely generated projective module is isomorphic to
+one of them. -/
 theorem isExhaustiveIndecomposableProjectiveFamily_span_singleton
     (he : CompleteOrthogonalIdempotents e) (hprim : ∀ i, IsPrimitiveIdempotent (e i)) :
     IsExhaustiveIndecomposableProjectiveFamily fun i ↦
@@ -328,9 +337,10 @@ theorem isExhaustiveIndecomposableProjectiveFamily_span_singleton
   (isExhaustiveIndecomposableProjectiveFamily_iff _).2 fun X hX ↦
     he.exists_nonempty_linearEquiv_span_singleton hprim X.obj hX
 
-/-- **The idempotent-projective basis of `K₀(proj R)`.** For a complete family of primitive
-orthogonal idempotents `eᵢ` whose ideals `Reᵢ` are pairwise nonisomorphic, as for a basic ring,
-the classes `[Reᵢ]` form a `ℤ`-basis. -/
+/-- *The idempotent-projective basis of $`K_0(\operatorname{proj}(R))`.* For a complete family of
+primitive orthogonal idempotents $`e_i` whose ideals $`\operatorname{Re}_i` are pairwise
+nonisomorphic, as for a basic ring, the classes $`[\operatorname{Re}_i]` form a $`\mathbb{Z}`-basis.
+-/
 noncomputable def idempotentProjectiveBasis (he : CompleteOrthogonalIdempotents e)
     (hprim : ∀ i, IsPrimitiveIdempotent (e i))
     (hnoniso : Pairwise fun i j ↦
@@ -339,7 +349,8 @@ noncomputable def idempotentProjectiveBasis (he : CompleteOrthogonalIdempotents 
   indecomposableProjectiveClassBasis _ (fun i ↦ (hprim i).isIndecomposableModule) hnoniso
     (isExhaustiveIndecomposableProjectiveFamily_span_singleton he hprim)
 
-/-- The basis vector of `TauCeti.idempotentProjectiveBasis` at `i` is the class `[Reᵢ]`. -/
+/-- The basis vector of {name}`TauCeti.idempotentProjectiveBasis` at {lean}`i` is the class
+$`[\operatorname{Re}_i]`. -/
 @[simp]
 theorem idempotentProjectiveBasis_apply (he : CompleteOrthogonalIdempotents e)
     (hprim : ∀ i, IsPrimitiveIdempotent (e i))
@@ -359,8 +370,8 @@ section IsLocalRing
 
 variable {A : Type u} [CommRing A] [IsLocalRing A]
 
-/-- **Over a commutative local ring, one projective module isomorphic to the ring is an exhaustive
-family**: a finitely generated projective module over such a ring is free, and an indecomposable
+/-- *Over a commutative local ring, one projective module isomorphic to the ring is an exhaustive
+family*: a finitely generated projective module over such a ring is free, and an indecomposable
 free module is isomorphic to the ring. -/
 theorem isExhaustiveIndecomposableProjectiveFamily_of_isLocalRing
     (X : (finiteProjectiveModules A).FullSubcategory) (e : X.obj ≃ₗ[A] A) :

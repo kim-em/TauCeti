@@ -7,67 +7,83 @@ module
 
 public import Mathlib.LinearAlgebra.RootSystem.Base
 public import TauCeti.Data.Option.Iterate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal crystals over a root datum
 
-Fix a root datum `P : RootDatum ι X Y` with a base `b`, so that the simple roots are the
-`P.root i` and the simple coroots the `P.coroot i` for `i : b.support`. A *normal crystal* over
-`(P, b)` is a type `B` with a weight map `wt : B → X`, raising and lowering operators
-`e i, f i : B → Option B` (with `none` playing the role of Kashiwara's `0`) and natural numbers
-`ε i x`, `φ i x` such that
+Fix a root datum $`P : \operatorname{RootDatum}(\iota, X, Y)` with a base $`b`, so that the simple
+roots are the {name}`RootPairing.root` of $`P` at $`i` and the simple coroots the
+{name}`RootPairing.coroot` of $`P` at $`i` for $`i` in the {name}`RootPairing.Base.support` of $`b`.
+A _normal crystal_ over $`(P, b)` is a type $`B` with a weight map $`wt : B \to X`, raising and
+lowering operators $`e(i), f(i) : B \to \operatorname{Option}(B)` (with {name}`none` playing the
+role of Kashiwara's $`0`) and natural numbers $`\varepsilon i x`, $`\varphi i x` such that
 
-* `f i` and `e i` are partial inverses: `f i x = some y ↔ e i y = some x`;
-* raising adds the simple root to the weight and lowers `ε i` by one;
-* `ε i x` is the length of the `e i`-string above `x` and `φ i x` that of the `f i`-string below
-  it, which is encoded by `ε i x = 0 ↔ e i x = none`, `φ i x = 0 ↔ f i x = none` and the shift of
-  `ε i` along `e i`;
-* `φ i x - ε i x = ⟨wt x, α_i^∨⟩`.
+* $`f(i)` and $`e(i)` are partial inverses:
+  $`f(i, x) = \operatorname{some}(y) \iff e(i, y) = \operatorname{some}(x)`;
+* raising adds the simple root to the weight and lowers $`\varepsilon i` by one;
+* $`\varepsilon i x` is the length of the $`e(i)`-string above $`x` and $`\varphi i x` that of the
+  $`f(i)`-string below it, which is encoded by
+  $`\varepsilon i x = 0 \iff e(i, x) = \operatorname{none}`,
+  $`\varphi i x = 0 \iff f(i, x) = \operatorname{none}` and the shift of $`\varepsilon i` along
+  $`e(i)`;
+* $`\varphi i x - \varepsilon i x = \langle \operatorname{wt}(x), \alpha_i^\vee \rangle`.
 
-These are Kashiwara's crystal axioms together with his *seminormality* condition, which Joseph
-and the path-model literature call *normality*; since `ε i` and `φ i` are natural numbers every
-string is finite. Crystals of Littelmann paths and of integrable highest weight modules are of
-this kind.
+These are Kashiwara's crystal axioms together with his _seminormality_ condition, which Joseph and
+the path-model literature call _normality_; since $`\varepsilon i` and $`\varphi i` are natural
+numbers every string is finite. Crystals of Littelmann paths and of integrable highest weight
+modules are of this kind.
 
-The structure records `ε` and `φ` as data, but `TauCeti.NormalCrystal.ext` shows that a normal
-crystal is determined by its weight map and its raising operators: the lowering operators and the
-string lengths carry no further freedom.
+The structure records {forward (full := TauCeti.NormalCrystal.ε)}`ε` and
+{forward (full := TauCeti.NormalCrystal.φ)}`φ` as data, but {forward}`TauCeti.NormalCrystal.ext`
+shows that a normal crystal is determined by its weight map and its raising operators: the lowering
+operators and the string lengths carry no further freedom.
 
 ## Main definitions
 
-* `TauCeti.NormalCrystal`: a normal crystal over a root datum with a base.
-* `TauCeti.NormalCrystal.dual`: the dual crystal, exchanging `e` with `f`, `ε` with `φ` and
-  negating the weight.
-* `TauCeti.NormalCrystal.eIter`, `TauCeti.NormalCrystal.fIter`: iterated root operators.
-* `TauCeti.NormalCrystal.StrictHom`: strict morphisms of normal crystals that are defined
-  everywhere (no element is sent to `0`), with identities, composition and duals.
-* `TauCeti.NormalCrystal.StrictIso`: strict isomorphisms of normal crystals, with inverses,
+* {forward}`TauCeti.NormalCrystal`: a normal crystal over a root datum with a base.
+* {forward}`TauCeti.NormalCrystal.dual`: the dual crystal, exchanging
+  {forward (full := TauCeti.NormalCrystal.e)}`e` with
+  {forward (full := TauCeti.NormalCrystal.f)}`f`, {forward (full := TauCeti.NormalCrystal.ε)}`ε`
+  with {forward (full := TauCeti.NormalCrystal.φ)}`φ` and negating the weight.
+* {forward}`TauCeti.NormalCrystal.eIter`, {forward}`TauCeti.NormalCrystal.fIter`: iterated root
+  operators.
+* {forward}`TauCeti.NormalCrystal.StrictHom`: strict morphisms of normal crystals that are defined
+  everywhere (no element is sent to $`0`), with identities, composition and duals.
+* {forward}`TauCeti.NormalCrystal.StrictIso`: strict isomorphisms of normal crystals, with inverses,
   composition and duals.
-* `TauCeti.NormalCrystal.transport`: the transport of a normal crystal along a bijection of the
-  underlying types, with the strict isomorphism `TauCeti.NormalCrystal.transportIso`.
+* {forward}`TauCeti.NormalCrystal.transport`: the transport of a normal crystal along a bijection of
+  the underlying types, with the strict isomorphism {forward}`TauCeti.NormalCrystal.transportIso`.
 
 ## Main results
 
-* `TauCeti.NormalCrystal.ext`: a normal crystal is determined by `wt` and `e`.
-* `TauCeti.NormalCrystal.e_ne_some_self`, `TauCeti.NormalCrystal.f_ne_some_self`: no root operator
-  fixes an element.
-* `TauCeti.NormalCrystal.isSome_eIter_iff`, `TauCeti.NormalCrystal.isSome_fIter_iff`: the string
-  identities `e i ^ n x ≠ 0 ↔ n ≤ ε i x` and `f i ^ n x ≠ 0 ↔ n ≤ φ i x`, with the weight and
-  string-length changes `TauCeti.NormalCrystal.wt_of_eIter_eq_some`,
-  `TauCeti.NormalCrystal.ε_of_eIter_eq_some` and their lowering counterparts.
-* `TauCeti.NormalCrystal.StrictHom.ε_apply`, `TauCeti.NormalCrystal.StrictHom.φ_apply`,
-  `TauCeti.NormalCrystal.StrictHom.f_apply`: a map preserving weights and commuting with the
-  raising operators preserves the string lengths and commutes with the lowering operators.
-* `TauCeti.NormalCrystal.StrictIso.eq_transport`: the target of a strict isomorphism is the
+* {forward}`TauCeti.NormalCrystal.ext`: a normal crystal is determined by
+  {forward (full := TauCeti.NormalCrystal.wt)}`wt` and
+  {forward (full := TauCeti.NormalCrystal.e)}`e`.
+* {forward}`TauCeti.NormalCrystal.e_ne_some_self`, {forward}`TauCeti.NormalCrystal.f_ne_some_self`:
+  no root operator fixes an element.
+* {forward}`TauCeti.NormalCrystal.isSome_eIter_iff`,
+  {forward}`TauCeti.NormalCrystal.isSome_fIter_iff`: the string identities
+  $`e i^n x \ne 0 \leftrightarrow n \le \varepsilon i x` and
+  $`f i^n x \ne 0 \leftrightarrow n \le \varphi i x`, with the weight and string-length changes
+  {forward}`TauCeti.NormalCrystal.wt_of_eIter_eq_some`,
+  {forward}`TauCeti.NormalCrystal.ε_of_eIter_eq_some` and their lowering counterparts.
+* {forward}`TauCeti.NormalCrystal.StrictHom.ε_apply`,
+  {forward}`TauCeti.NormalCrystal.StrictHom.φ_apply`,
+  {forward}`TauCeti.NormalCrystal.StrictHom.f_apply`: a map preserving weights and commuting with
+  the raising operators preserves the string lengths and commutes with the lowering operators.
+* {forward}`TauCeti.NormalCrystal.StrictIso.eq_transport`: the target of a strict isomorphism is the
   transport of its source along the underlying bijection.
 
 ## References
 
-* M. Kashiwara, *On crystal bases*, CMS Conf. Proc. 16 (1995), §7.
-* A. Joseph, *Quantum groups and their primitive ideals*, Springer (1995), §5.2.
-* D. Bump and A. Schilling, *Crystal bases: representations and combinatorics*, World Scientific
+* M. Kashiwara, _On crystal bases_, CMS Conf. Proc. 16 (1995), §7.
+* A. Joseph, _Quantum groups and their primitive ideals_, Springer (1995), §5.2.
+* D. Bump and A. Schilling, _Crystal bases: representations and combinatorics_, World Scientific
   (2017), Ch. 2.
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995).
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995).
 -/
 
 public section
@@ -79,11 +95,11 @@ universe u v w x₁ x₂ x₃
 variable {ι : Type u} {X : Type v} {Y : Type w} [AddCommGroup X] [AddCommGroup Y]
   (P : RootDatum ι X Y) (b : P.Base)
 
-/-- A **normal crystal** over the root datum `P` with base `b`: a weight map, partial raising and
-lowering operators `e i`, `f i` indexed by the simple roots, and natural string lengths `ε i`,
-`φ i`, satisfying Kashiwara's crystal axioms together with normality (`ε i x` and `φ i x` are the
-lengths of the `e i`- and `f i`-strings through `x`). The value `none` of `e i` or `f i` stands
-for Kashiwara's `0`. -/
+/-- A *normal crystal* over the root datum {lean}`P` with base {lean}`b`: a weight map, partial
+raising and lowering operators $`e(i)`, $`f(i)` indexed by the simple roots, and natural string
+lengths $`\varepsilon i`, $`\varphi i`, satisfying Kashiwara's crystal axioms together with
+normality ($`\varepsilon i x` and $`\varphi i x` are the lengths of the $`e(i)`- and $`f(i)`-strings
+through $`x`). The value {name}`none` of $`e(i)` or $`f(i)` stands for Kashiwara's $`0`. -/
 structure NormalCrystal (B : Type x₁) where
   /-- The weight map. -/
   wt : B → X
@@ -99,11 +115,11 @@ structure NormalCrystal (B : Type x₁) where
   f_eq_some_iff {i : b.support} {x y : B} : f i x = some y ↔ e i y = some x
   /-- Raising adds the simple root to the weight. -/
   wt_of_e_eq_some {i : b.support} {x y : B} : e i x = some y → wt y = wt x + P.root i
-  /-- The raising string above `x` is empty exactly when `e i x` is undefined. -/
+  /-- The raising string above {lean}`x` is empty exactly when $`e(i, x)` is undefined. -/
   ε_eq_zero_iff {i : b.support} {x : B} : ε i x = 0 ↔ e i x = none
   /-- Raising shortens the raising string by one. -/
   ε_of_e_eq_some {i : b.support} {x y : B} : e i x = some y → ε i y + 1 = ε i x
-  /-- The lowering string below `x` is empty exactly when `f i x` is undefined. -/
+  /-- The lowering string below {lean}`x` is empty exactly when $`f(i, x)` is undefined. -/
   φ_eq_zero_iff {i : b.support} {x : B} : φ i x = 0 ↔ f i x = none
   /-- The difference of the string lengths is the pairing of the weight with the coroot. -/
   φ_sub_ε (i : b.support) (x : B) :
@@ -187,7 +203,7 @@ theorem f_apply_eq_of_e_map (d : NormalCrystal P b B') {g : B → B'} (x : B)
   | some y =>
     rw [Option.map_some, d.f_eq_some_iff, hg, c.f_eq_some_iff.1 h, Option.map_some]
 
-/-- **A normal crystal is determined by its weight map and its raising operators.** -/
+/-- *A normal crystal is determined by its weight map and its raising operators.* -/
 @[ext]
 theorem ext {c d : NormalCrystal P b B} (hwt : c.wt = d.wt) (he : c.e = d.e) : c = d := by
   have he' (i : b.support) (x : B) : d.e i (id x) = (c.e i x).map id := by simp [he]
@@ -207,7 +223,7 @@ section Dual
 
 variable (c : NormalCrystal P b B)
 
-/-- The **dual crystal**: the same underlying type with the raising and lowering operators and the
+/-- The *dual crystal*: the same underlying type with the raising and lowering operators and the
 two string lengths exchanged and the weight negated. -/
 def dual : NormalCrystal P b B where
   wt x := -c.wt x
@@ -250,10 +266,10 @@ section Strings
 
 variable (c : NormalCrystal P b B)
 
-/-- The `n`-fold raising operator `e i ^ n`, as a partial map. -/
+/-- The $`n`-fold raising operator $`e i^n`, as a partial map. -/
 def eIter (i : b.support) : ℕ → B → Option B := Option.iterate (c.e i)
 
-/-- The `n`-fold lowering operator `f i ^ n`, as a partial map. -/
+/-- The $`n`-fold lowering operator $`f i^n`, as a partial map. -/
 def fIter (i : b.support) : ℕ → B → Option B := Option.iterate (c.f i)
 
 variable {i : b.support} {n : ℕ} {x y : B}
@@ -280,12 +296,12 @@ theorem eIter_one (x : B) : c.eIter i 1 x = c.e i x :=
 theorem fIter_one (x : B) : c.fIter i 1 x = c.f i x :=
   Option.iterate_one (c.f i) x
 
-/-- Concatenating two runs of the raising operator `e i`. -/
+/-- Concatenating two runs of the raising operator $`e(i)`. -/
 theorem eIter_add (m n : ℕ) (x : B) :
     c.eIter i (m + n) x = (c.eIter i m x).bind (c.eIter i n) :=
   Option.iterate_add (c.e i) m n x
 
-/-- Concatenating two runs of the lowering operator `f i`. -/
+/-- Concatenating two runs of the lowering operator $`f(i)`. -/
 theorem fIter_add (m n : ℕ) (x : B) :
     c.fIter i (m + n) x = (c.fIter i m x).bind (c.fIter i n) :=
   Option.iterate_add (c.f i) m n x
@@ -304,7 +320,7 @@ theorem dual_eIter : c.dual.eIter = c.fIter :=
 theorem dual_fIter : c.dual.fIter = c.eIter :=
   funext fun i => by simp only [eIter, fIter, dual_f]
 
-/-- Raising `n` times adds `n` copies of the simple root to the weight. -/
+/-- Raising {lean}`n` times adds {lean}`n` copies of the simple root to the weight. -/
 theorem wt_of_eIter_eq_some (h : c.eIter i n x = some y) : c.wt y = c.wt x + n • P.root i := by
   induction n generalizing x with
   | zero => simp_all
@@ -313,7 +329,7 @@ theorem wt_of_eIter_eq_some (h : c.eIter i n x = some y) : c.wt y = c.wt x + n �
     obtain ⟨z, hz, h⟩ := h
     rw [ih h, c.wt_of_e_eq_some hz, succ_nsmul', add_assoc]
 
-/-- Raising `n` times shortens the raising string by `n`. -/
+/-- Raising {lean}`n` times shortens the raising string by {lean}`n`. -/
 theorem ε_of_eIter_eq_some (h : c.eIter i n x = some y) : c.ε i y + n = c.ε i x := by
   induction n generalizing x with
   | zero => simp_all
@@ -322,7 +338,7 @@ theorem ε_of_eIter_eq_some (h : c.eIter i n x = some y) : c.ε i y + n = c.ε i
     obtain ⟨z, hz, h⟩ := h
     rw [← c.ε_of_e_eq_some hz, ← ih h, add_assoc]
 
-/-- **String identity for raising**: `e i ^ n x` is defined exactly when `n ≤ ε i x`. -/
+/-- *String identity for raising*: $`e i^n x` is defined exactly when $`n \le \varepsilon i x`. -/
 @[simp]
 theorem isSome_eIter_iff : (c.eIter i n x).isSome ↔ n ≤ c.ε i x := by
   induction n generalizing x with
@@ -337,12 +353,12 @@ theorem isSome_eIter_iff : (c.eIter i n x).isSome ↔ n ≤ c.ε i x := by
 theorem eIter_eq_none_iff : c.eIter i n x = none ↔ c.ε i x < n := by
   rw [← Option.not_isSome_iff_eq_none, c.isSome_eIter_iff, not_le]
 
-/-- Lowering `n` times shortens the lowering string by `n`. -/
+/-- Lowering {lean}`n` times shortens the lowering string by {lean}`n`. -/
 theorem φ_of_fIter_eq_some (h : c.fIter i n x = some y) : c.φ i y + n = c.φ i x := by
   rw [← dual_eIter] at h
   simpa using c.dual.ε_of_eIter_eq_some h
 
-/-- **String identity for lowering**: `f i ^ n x` is defined exactly when `n ≤ φ i x`. -/
+/-- *String identity for lowering*: $`f i^n x` is defined exactly when $`n \le \varphi i x`. -/
 @[simp]
 theorem isSome_fIter_iff : (c.fIter i n x).isSome ↔ n ≤ c.φ i x := by
   simpa using c.dual.isSome_eIter_iff (i := i) (n := n) (x := x)
@@ -359,15 +375,15 @@ theorem fIter_eq_some_iff : c.fIter i n x = some y ↔ c.eIter i n y = some x :=
     simp only [fIter_succ, eIter_succ', Option.bind_eq_some_iff, ih, c.f_eq_some_iff]
     exact ⟨fun ⟨z, hz, hy⟩ => ⟨z, hy, hz⟩, fun ⟨z, hy, hz⟩ => ⟨z, hz, hy⟩⟩
 
-/-- Lowering `n` times subtracts `n` copies of the simple root from the weight. -/
+/-- Lowering {lean}`n` times subtracts {lean}`n` copies of the simple root from the weight. -/
 theorem wt_of_fIter_eq_some (h : c.fIter i n x = some y) : c.wt y = c.wt x - n • P.root i :=
   eq_sub_of_add_eq (c.wt_of_eIter_eq_some (c.fIter_eq_some_iff.mp h)).symm
 
-/-- Lowering `n` times lengthens the raising string by `n`. -/
+/-- Lowering {lean}`n` times lengthens the raising string by {lean}`n`. -/
 theorem ε_of_fIter_eq_some (h : c.fIter i n x = some y) : c.ε i y = c.ε i x + n :=
   (c.ε_of_eIter_eq_some (c.fIter_eq_some_iff.mp h)).symm
 
-/-- Raising `n` times lengthens the lowering string by `n`. -/
+/-- Raising {lean}`n` times lengthens the lowering string by {lean}`n`. -/
 theorem φ_of_eIter_eq_some (h : c.eIter i n x = some y) : c.φ i y = c.φ i x + n :=
   (c.φ_of_fIter_eq_some (c.fIter_eq_some_iff.mpr h)).symm
 
@@ -375,15 +391,16 @@ end Strings
 
 /-! ### Strict morphisms -/
 
-/-- A **strict morphism** of normal crystals: a map of the underlying types preserving weights and
+/-- A *strict morphism* of normal crystals: a map of the underlying types preserving weights and
 commuting with the raising operators. It then also preserves the string lengths and commutes with
-the lowering operators (`TauCeti.NormalCrystal.StrictHom.ε_apply`,
-`TauCeti.NormalCrystal.StrictHom.φ_apply`, `TauCeti.NormalCrystal.StrictHom.f_apply`).
+the lowering operators ({forward}`TauCeti.NormalCrystal.StrictHom.ε_apply`,
+{forward}`TauCeti.NormalCrystal.StrictHom.φ_apply`,
+{forward}`TauCeti.NormalCrystal.StrictHom.f_apply`).
 
-This is a total map `B → B'`. Kashiwara's strict morphisms are maps `B ⊔ {0} → B' ⊔ {0}` fixing `0`,
-which may also send elements, even whole connected components, to `0`; `StrictHom` is the case in
-which no element is sent to `0`. For isomorphisms (`TauCeti.NormalCrystal.StrictIso`) the two
-conventions agree. -/
+This is a total map $`B \to B'`. Kashiwara's strict morphisms are maps
+$`B \sqcup \{0\} \to B' \sqcup \{0\}` fixing $`0`, which may also send elements, even whole
+connected components, to $`0`; {name}`StrictHom` is the case in which no element is sent to $`0`.
+For isomorphisms ({forward}`TauCeti.NormalCrystal.StrictIso`) the two conventions agree. -/
 structure StrictHom (c : NormalCrystal P b B) (d : NormalCrystal P b B') where
   /-- The underlying map. -/
   toFun : B → B'
@@ -418,12 +435,12 @@ theorem wt_apply : d.wt (ψ x) = c.wt x := ψ.wt_toFun x
 @[simp]
 theorem e_apply : d.e i (ψ x) = (c.e i x).map ψ := ψ.e_toFun i x
 
-/-- A strict morphism preserves the string lengths `ε i`. -/
+/-- A strict morphism preserves the string lengths $`\varepsilon i`. -/
 @[simp]
 theorem ε_apply : d.ε i (ψ x) = c.ε i x :=
   c.ε_apply_eq_of_e_map d (ψ.e_apply i) x
 
-/-- A strict morphism preserves the string lengths `φ i`. -/
+/-- A strict morphism preserves the string lengths $`\varphi i`. -/
 @[simp]
 theorem φ_apply : d.φ i (ψ x) = c.φ i x :=
   c.φ_apply_eq_of_e_map d x (ψ.wt_apply x) (ψ.e_apply i)
@@ -490,9 +507,9 @@ end StrictHom
 
 /-! ### Strict isomorphisms and transport -/
 
-/-- A **strict isomorphism** of normal crystals: a bijection of the underlying types preserving
+/-- A *strict isomorphism* of normal crystals: a bijection of the underlying types preserving
 weights and commuting with the raising operators. Its inverse is again a strict isomorphism
-(`TauCeti.NormalCrystal.StrictIso.symm`). -/
+({forward}`TauCeti.NormalCrystal.StrictIso.symm`). -/
 structure StrictIso (c : NormalCrystal P b B) (d : NormalCrystal P b B') extends B ≃ B' where
   /-- A strict isomorphism preserves weights. -/
   wt_toFun (x : B) : d.wt (toFun x) = c.wt x
@@ -672,8 +689,9 @@ section Transport
 
 variable (c : NormalCrystal P b B) (σ : B ≃ B')
 
-/-- The **transport** of a normal crystal along a bijection `σ : B ≃ B'`: the normal crystal on
-`B'` for which `σ` is a strict isomorphism (`TauCeti.NormalCrystal.transportIso`). -/
+/-- The *transport* of a normal crystal along a bijection $`\sigma : B \simeq B'`: the normal
+crystal on {lean}`B'` for which {lean}`σ` is a strict isomorphism
+({forward}`TauCeti.NormalCrystal.transportIso`). -/
 def transport : NormalCrystal P b B' where
   wt y := c.wt (σ.symm y)
   e i y := (c.e i (σ.symm y)).map σ
@@ -709,7 +727,7 @@ theorem transport_ε (i : b.support) (y : B') : (c.transport σ).ε i y = c.ε i
 @[simp]
 theorem transport_φ (i : b.support) (y : B') : (c.transport σ).φ i y = c.φ i (σ.symm y) := (rfl)
 
-/-- The bijection `σ` as a strict isomorphism onto the transported crystal. -/
+/-- The bijection {lean}`σ` as a strict isomorphism onto the transported crystal. -/
 def transportIso : StrictIso c (c.transport σ) where
   toEquiv := σ
   wt_toFun x := by simp
@@ -718,7 +736,7 @@ def transportIso : StrictIso c (c.transport σ) where
 @[simp]
 theorem coe_transportIso : ⇑(c.transportIso σ) = σ := (rfl)
 
-/-- **Uniqueness of transport**: the target of a strict isomorphism is the transport of its
+/-- *Uniqueness of transport*: the target of a strict isomorphism is the transport of its
 source along the underlying bijection. -/
 theorem StrictIso.eq_transport {d : NormalCrystal P b B'} (ψ : StrictIso c d) :
     d = c.transport ψ.toEquiv :=

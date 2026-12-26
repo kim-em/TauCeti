@@ -9,12 +9,14 @@ public import TauCeti.RepresentationTheory.GrothendieckGroup.SimpleBasis
 public import TauCeti.RingTheory.CompositionSeries.Regular
 public import Mathlib.CategoryTheory.IsomorphismClasses
 
+set_option doc.verso true
+
 /-!
 # The Grothendieck group of an Artinian ring is finite and free
 
-A composition series of the left regular module contains every simple module up to
-isomorphism. Removing repeated isomorphism classes gives a finite exhaustive family of
-pairwise nonisomorphic simples. Their classes form a basis of `G₀(mod R)` over `ℤ`.
+A composition series of the left regular module contains every simple module up to isomorphism.
+Removing repeated isomorphism classes gives a finite exhaustive family of pairwise nonisomorphic
+simples. Their classes form a basis of $`G_0(\operatorname{mod}(R))` over $`\mathbb{Z}`.
 
 This supplies the finite simple-class basis without requiring the caller to choose or
 classify the simple modules first. In particular it applies to finite group algebras in
@@ -22,7 +24,7 @@ arbitrary characteristic, including the nonsemisimple case.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Chapter II,
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Chapter II,
   Section 6.
 -/
 
@@ -89,13 +91,13 @@ private theorem free_and_finite_exactK0 :
     finite_exactK0_of_isExhaustiveSimpleFamily S hnoniso hexhaustive⟩
 
 /-- The exact Grothendieck group of finitely generated modules over an Artinian ring is
-free over `ℤ`, with a basis of simple-module classes. -/
+free over $`\mathbb{Z}`, with a basis of simple-module classes. -/
 noncomputable instance instFreeExactK0OfIsArtinianRing :
     Module.Free ℤ (ExactK0 (finiteModulesExactStructure R)) :=
   (free_and_finite_exactK0 R).1
 
 /-- The exact Grothendieck group of finitely generated modules over an Artinian ring is
-finitely generated over `ℤ`. -/
+finitely generated over $`\mathbb{Z}`. -/
 instance instFiniteExactK0OfIsArtinianRing :
     Module.Finite ℤ (ExactK0 (finiteModulesExactStructure R)) :=
   (free_and_finite_exactK0 R).2

@@ -9,50 +9,60 @@ public import Mathlib.Algebra.Order.Monoid.Unbundled.MinMax
 public import TauCeti.RepresentationTheory.Crystal.Kashiwara.Basic
 import Mathlib.Order.SuccPred.Int
 import TauCeti.Algebra.Order.SuccPred.WithBot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of Kashiwara crystals
 
-For crystals `B₁` and `B₂` over a Cartan datum `D` (`TauCeti.KashiwaraCrystal`), the tensor
-product `B₁ ⊗ B₂` is the crystal on `B₁ × B₂` with weight `wt (b₁ ⊗ b₂) = wt b₁ + wt b₂`, string
-functions
+For crystals $`B_1` and $`B_2` over a Cartan datum $`D` ({name}`TauCeti.KashiwaraCrystal`), the
+tensor product $`B_1 \otimes B_2` is the crystal on $`B_1 \times B_2` with weight
+$`wt (b_1 \otimes b_2) = wt b_1 + wt b_2`, string functions
 
-* `εᵢ (b₁ ⊗ b₂) = max (εᵢ b₁) (εᵢ b₂ − ⟨wt b₁, hᵢ⟩)`,
-* `φᵢ (b₁ ⊗ b₂) = max (φᵢ b₁ + ⟨wt b₂, hᵢ⟩) (φᵢ b₂)`
+* $`\varepsilon_i(b_1 \otimes b_2) = \max(\varepsilon_i(b_1), \varepsilon_i(b_2) - \langle wt(b_1), h_i\rangle)`,
+* $`\varphi_i(b_1 \otimes b_2) = \max(\varphi_i(b_1) + \langle wt(b_2), h_i\rangle, \varphi_i(b_2))`
 
-in `ℤ ∪ {−∞}`, and root operators acting on one factor by Kashiwara's rule:
+in $`\mathbb{Z} \cup \{-\infty\}`, and root operators acting on one factor by Kashiwara's rule:
 
-* `eᵢ (b₁ ⊗ b₂) = eᵢ b₁ ⊗ b₂` if `φᵢ b₁ ≥ εᵢ b₂`, and `b₁ ⊗ eᵢ b₂` otherwise;
-* `fᵢ (b₁ ⊗ b₂) = fᵢ b₁ ⊗ b₂` if `φᵢ b₁ > εᵢ b₂`, and `b₁ ⊗ fᵢ b₂` otherwise.
+* $`e_i (b_1 \otimes b_2) = e_i b_1 \otimes b_2` if $`\varphi_i b_1 \ge \varepsilon_i b_2`, and
+  $`b_1 \otimes e_i b_2` otherwise;
+* $`f_i (b_1 \otimes b_2) = f_i b_1 \otimes b_2` if $`\varphi_i b_1 > \varepsilon_i b_2`, and
+  $`b_1 \otimes f_i b_2` otherwise.
 
-If the operator on the factor it acts on returns `0` (`none`), so does the operator on the tensor
-product. On a tie `φᵢ b₁ = εᵢ b₂` the raising operator acts on the left factor and the lowering
-operator on the right one; this is the convention of `TauCeti.NormalCrystal.tensor`, under which
-the concatenation of Littelmann paths corresponds to the tensor product.
+If the operator on the factor it acts on returns $`0` ({name}`none`), so does the operator on the
+tensor product. On a tie $`\varphi_i b_1 = \varepsilon_i b_2` the raising operator acts on the left
+factor and the lowering operator on the right one; this is the convention of
+{name (scope := "TauCeti.RepresentationTheory.Crystal.Tensor")}`TauCeti.NormalCrystal.tensor`, under
+which the concatenation of Littelmann paths corresponds to the tensor product.
 
-The tensor product is associative: `TauCeti.KashiwaraCrystal.tensor_assoc` identifies
-`(B₁ ⊗ B₂) ⊗ B₃` with the transport of `B₁ ⊗ (B₂ ⊗ B₃)` along the associator of the product
-types. Tensoring with the one-element crystal `T_λ` (`TauCeti.KashiwaraCrystal.ofWeight`) on the
-right shifts weights by `λ`, keeps `εᵢ`, adds `⟨λ, hᵢ⟩` to `φᵢ` and lets the root operators act
-on the left factor.
+The tensor product is associative: {forward}`TauCeti.KashiwaraCrystal.tensor_assoc` identifies
+$`(B_1 \otimes B_2) \otimes B_3` with the transport of $`B_1 \otimes (B_2 \otimes B_3)` along the
+associator of the product types. Tensoring with the one-element crystal $`T_\lambda`
+({name}`TauCeti.KashiwaraCrystal.ofWeight`) on the right shifts weights by $`\lambda`, keeps
+$`\varepsilon_i`, adds $`\langle \lambda, h_i \rangle` to $`\varphi_i` and lets the root operators
+act on the left factor.
 
 ## Main definitions
 
-* `TauCeti.KashiwaraCrystal.tensor`: the tensor product of two crystals.
+* {forward}`TauCeti.KashiwaraCrystal.tensor`: the tensor product of two crystals.
 
 ## Main results
 
-* `TauCeti.KashiwaraCrystal.tensor_e_of_le`, `TauCeti.KashiwaraCrystal.tensor_e_of_lt`,
-  `TauCeti.KashiwaraCrystal.tensor_f_of_lt`, `TauCeti.KashiwaraCrystal.tensor_f_of_le`: the
-  tensor product rule on each side of the tie.
-* `TauCeti.KashiwaraCrystal.tensor_assoc`: associativity of the tensor product.
-* `TauCeti.KashiwaraCrystal.tensor_ofWeight_ε`, `TauCeti.KashiwaraCrystal.tensor_ofWeight_φ`,
-  `TauCeti.KashiwaraCrystal.tensor_ofWeight_e`, `TauCeti.KashiwaraCrystal.tensor_ofWeight_f`:
-  the crystal `B ⊗ T_λ`.
+* {forward}`TauCeti.KashiwaraCrystal.tensor_e_of_le`,
+  {forward}`TauCeti.KashiwaraCrystal.tensor_e_of_lt`,
+  {forward}`TauCeti.KashiwaraCrystal.tensor_f_of_lt`,
+  {forward}`TauCeti.KashiwaraCrystal.tensor_f_of_le`: the tensor product rule on each side of the
+  tie.
+* {forward}`TauCeti.KashiwaraCrystal.tensor_assoc`: associativity of the tensor product.
+* {forward}`TauCeti.KashiwaraCrystal.tensor_ofWeight_ε`,
+  {forward}`TauCeti.KashiwaraCrystal.tensor_ofWeight_φ`,
+  {forward}`TauCeti.KashiwaraCrystal.tensor_ofWeight_e`,
+  {forward}`TauCeti.KashiwaraCrystal.tensor_ofWeight_f`: the crystal $`B \otimes T_\lambda`.
 
 ## References
 
-* M. Kashiwara, *On crystal bases*, CMS Conf. Proc. 16 (1995), §7.3 and Lemma 7.1.
+* M. Kashiwara, _On crystal bases_, CMS Conf. Proc. 16 (1995), §7.3 and Lemma 7.1.
 -/
 
 public section
@@ -64,25 +74,28 @@ namespace KashiwaraCrystal
 variable {ι X Y : Type*} [AddCommGroup X] [AddCommGroup Y] {D : CartanDatum ι X Y}
   {B B₁ B₂ B₃ : Type*}
 
-/-! ### Arithmetic in `ℤ ∪ {−∞}`
+/-! ### Arithmetic in $`\mathbb{Z} \cup \{-\infty\}`
 
-Each identity below is checked by splitting every variable into `−∞` and an integer. -/
+Each identity below is checked by splitting every variable into $`-\infty` and an integer. -/
 
-/-- The identity behind `φᵢ = εᵢ + ⟨wt, hᵢ⟩` on a tensor product. -/
+/-- The identity behind $`\varphi_i = \varepsilon_i + \langle wt, h_i\rangle` on a tensor product.
+-/
 private lemma max_add_add_coe_eq (a b : WithBot ℤ) (m n : ℤ) :
     max (a + (m : WithBot ℤ) + n) (b + n) =
       max a (b + ((-m : ℤ) : WithBot ℤ)) + ((m + n : ℤ) : WithBot ℤ) := by
   induction a using WithBot.recBotCoe <;> induction b using WithBot.recBotCoe <;>
     simp [← WithBot.coe_add, ← WithBot.coe_sup] <;> omega
 
-/-- The shift of `εᵢ` on a tensor product when the raising operator acts on the left factor. -/
+/-- The shift of $`\varepsilon_i` on a tensor product when the raising operator acts on the left
+factor. -/
 private lemma max_add_one_of_le {a b : WithBot ℤ} {m : ℤ} (hb : b ≤ a + 1 + (m : WithBot ℤ)) :
     max a (b + ((-(m + 2) : ℤ) : WithBot ℤ)) + 1 = max (a + 1) (b + ((-m : ℤ) : WithBot ℤ)) := by
   induction a using WithBot.recBotCoe <;> induction b using WithBot.recBotCoe <;>
     simp_all [← WithBot.coe_add, ← WithBot.coe_sup, ← WithBot.coe_one]
   omega
 
-/-- The shift of `εᵢ` on a tensor product when the raising operator acts on the right factor. -/
+/-- The shift of $`\varepsilon_i` on a tensor product when the raising operator acts on the right
+factor. -/
 private lemma max_add_one_of_not_le {a b : WithBot ℤ} {m : ℤ}
     (hb : ¬b + 1 ≤ a + (m : WithBot ℤ)) :
     max a (b + ((-m : ℤ) : WithBot ℤ)) + 1 = max a (b + 1 + ((-m : ℤ) : WithBot ℤ)) := by
@@ -93,9 +106,9 @@ section Tensor
 
 variable (c : KashiwaraCrystal D B₁) (d : KashiwaraCrystal D B₂)
 
-/-- The **tensor product** `B₁ ⊗ B₂` of two crystals, on the product type, with Kashiwara's
-rule: `eᵢ` acts on the left factor when `εᵢ b₂ ≤ φᵢ b₁` and `fᵢ` when `εᵢ b₂ < φᵢ b₁`, and both
-act on the right factor otherwise. -/
+/-- The *tensor product* $`B_1 \otimes B_2` of two crystals, on the product type, with Kashiwara's
+rule: $`e_i` acts on the left factor when $`\varepsilon_i b_2 \le \varphi_i b_1` and $`f_i` when
+$`\varepsilon_i b_2 < \varphi_i b_1`, and both act on the right factor otherwise. -/
 def tensor : KashiwaraCrystal D (B₁ × B₂) where
   wt x := c.wt x.1 + d.wt x.2
   e i x := if d.ε i x.2 ≤ c.φ i x.1 then (c.e i x.1).map (·, x.2) else (d.e i x.2).map (x.1, ·)
@@ -222,7 +235,7 @@ end Tensor
 
 section Assoc
 
-/-- The three-term identity behind associativity of the string functions `εᵢ`. -/
+/-- The three-term identity behind associativity of the string functions $`\varepsilon_i`. -/
 private lemma max_max_add_coe (a₁ a₂ a₃ : WithBot ℤ) (m n : ℤ) :
     max (max a₁ (a₂ + ((-m : ℤ) : WithBot ℤ))) (a₃ + ((-(m + n) : ℤ) : WithBot ℤ)) =
       max a₁ (max a₂ (a₃ + ((-n : ℤ) : WithBot ℤ)) + ((-m : ℤ) : WithBot ℤ)) := by
@@ -230,8 +243,9 @@ private lemma max_max_add_coe (a₁ a₂ a₃ : WithBot ℤ) (m n : ℤ) :
     induction a₃ using WithBot.recBotCoe <;> simp [← WithBot.coe_add, ← WithBot.coe_sup]
   all_goals omega
 
-/-- The raising operator of `(b₁ ⊗ b₂) ⊗ b₃` acts on `b₁` exactly when that of
-`b₁ ⊗ (b₂ ⊗ b₃)` does; here `p₁ = φᵢ b₁`, `a₂ = εᵢ b₂`, `a₃ = εᵢ b₃` and `n = ⟨wt b₂, hᵢ⟩`. -/
+/-- The raising operator of $`(b_1 \otimes b_2) \otimes b_3` acts on $`b_1` exactly when that of
+$`b_1 \otimes (b_2 \otimes b_3)` does; here $`p_1 = \varphi_i b_1`, $`a_2 = \varepsilon_i b_2`,
+$`a_3 = \varepsilon_i b_3` and $`n = \langle wt b_2, h_i\rangle`. -/
 private lemma assoc_left_iff (p₁ a₂ a₃ : WithBot ℤ) (n : ℤ) :
     (a₃ ≤ max (p₁ + (n : WithBot ℤ)) (a₂ + n) ∧ a₂ ≤ p₁) ↔
       max a₂ (a₃ + ((-n : ℤ) : WithBot ℤ)) ≤ p₁ := by
@@ -239,8 +253,8 @@ private lemma assoc_left_iff (p₁ a₂ a₃ : WithBot ℤ) (n : ℤ) :
     induction a₃ using WithBot.recBotCoe <;> simp [← WithBot.coe_add, ← WithBot.coe_sup]
   omega
 
-/-- The raising operator of `(b₁ ⊗ b₂) ⊗ b₃` acts on `b₂` exactly when that of
-`b₁ ⊗ (b₂ ⊗ b₃)` does. -/
+/-- The raising operator of $`(b_1 \otimes b_2) \otimes b_3` acts on $`b_2` exactly when that of
+$`b_1 \otimes (b_2 \otimes b_3)` does. -/
 private lemma assoc_mid_iff (p₁ a₂ a₃ : WithBot ℤ) (n : ℤ) :
     (a₃ ≤ max (p₁ + (n : WithBot ℤ)) (a₂ + n) ∧ ¬a₂ ≤ p₁) ↔
       (¬max a₂ (a₃ + ((-n : ℤ) : WithBot ℤ)) ≤ p₁ ∧ a₃ ≤ a₂ + n) := by
@@ -250,8 +264,8 @@ private lemma assoc_mid_iff (p₁ a₂ a₃ : WithBot ℤ) (n : ℤ) :
 
 variable (c₁ : KashiwaraCrystal D B₁) (c₂ : KashiwaraCrystal D B₂) (c₃ : KashiwaraCrystal D B₃)
 
-/-- The raising operators of `(B₁ ⊗ B₂) ⊗ B₃` and `B₁ ⊗ (B₂ ⊗ B₃)` correspond under the
-associator of the product types. -/
+/-- The raising operators of $`(B_1 \otimes B_2) \otimes B_3` and $`B_1 \otimes (B_2 \otimes B_3)`
+correspond under the associator of the product types. -/
 theorem tensor_tensor_e (i : ι) (x : (B₁ × B₂) × B₃) :
     ((c₁.tensor c₂).tensor c₃).e i x =
       ((c₁.tensor (c₂.tensor c₃)).e i (Equiv.prodAssoc B₁ B₂ B₃ x)).map
@@ -278,8 +292,9 @@ theorem tensor_tensor_e (i : ι) (x : (B₁ × B₂) × B₃) :
       rw [tensor_e_of_lt (not_le.1 hO), tensor_e_of_lt (not_le.1 hR), tensor_e_of_lt (not_le.1 hR')]
       simp [Option.map_map, Function.comp_def]
 
-/-- **Associativity of the tensor product** (Kashiwara's Lemma 7.1): `(B₁ ⊗ B₂) ⊗ B₃` is the
-transport of `B₁ ⊗ (B₂ ⊗ B₃)` along the associator `B₁ × (B₂ × B₃) ≃ (B₁ × B₂) × B₃`. -/
+/-- *Associativity of the tensor product* (Kashiwara's Lemma 7.1): $`(B_1 \otimes B_2) \otimes B_3`
+is the transport of $`B_1 \otimes (B_2 \otimes B_3)` along the associator
+$`B_1 \times (B_2 \times B_3) \simeq (B_1 \times B_2) \times B_3`. -/
 theorem tensor_assoc :
     (c₁.tensor c₂).tensor c₃ =
       (c₁.tensor (c₂.tensor c₃)).transport (Equiv.prodAssoc B₁ B₂ B₃).symm := by
@@ -295,26 +310,27 @@ theorem tensor_assoc :
 
 end Assoc
 
-/-! ### Tensoring with `T_λ` -/
+/-! ### Tensoring with $`T_\lambda` -/
 
 section OfWeight
 
 variable (c : KashiwaraCrystal D B) (μ : X) (i : ι) (x : B) (u : Unit)
 
-/-- Tensoring with `T_λ` on the right keeps `εᵢ`. -/
+/-- Tensoring with $`T_\lambda` on the right keeps $`\varepsilon_i`. -/
 theorem tensor_ofWeight_ε : (c.tensor (ofWeight D μ)).ε i (x, u) = c.ε i x := by
   simp
 
-/-- Tensoring with `T_λ` on the right adds `⟨λ, hᵢ⟩` to `φᵢ`. -/
+/-- Tensoring with $`T_\lambda` on the right adds $`\langle \lambda, h_i \rangle` to $`\varphi_i`.
+-/
 theorem tensor_ofWeight_φ :
     (c.tensor (ofWeight D μ)).φ i (x, u) = c.φ i x + (D.pairing μ (D.coroot i) : WithBot ℤ) := by
   simp
 
-/-- On `B ⊗ T_λ` the raising operators act on the left factor. -/
+/-- On $`B \otimes T_\lambda` the raising operators act on the left factor. -/
 theorem tensor_ofWeight_e : (c.tensor (ofWeight D μ)).e i (x, u) = (c.e i x).map (·, u) :=
   tensor_e_of_le (by simp)
 
-/-- On `B ⊗ T_λ` the lowering operators act on the left factor. -/
+/-- On $`B \otimes T_\lambda` the lowering operators act on the left factor. -/
 @[simp]
 theorem tensor_ofWeight_f : (c.tensor (ofWeight D μ)).f i (x, u) = (c.f i x).map (·, u) := by
   rcases eq_or_ne (c.φ i x) ⊥ with h | h

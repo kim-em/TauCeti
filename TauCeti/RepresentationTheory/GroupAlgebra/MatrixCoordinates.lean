@@ -11,48 +11,58 @@ public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Data.Matrix.Block
 public import TauCeti.Algebra.MonoidAlgebra.Augmentation.Basic
 import TauCeti.Algebra.Algebra.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Matrix representations of a monoid algebra over an `O`-algebra
+# Matrix representations of a monoid algebra over an $`O`-algebra
 
-Let `O` be a commutative ring, `R` a commutative `O`-algebra, and `U x : R[G] → M_σ(R)` (`x ∈ Y`)
-algebra maps extending matrices `u x g` over `O`, read over `R`. This file transfers coordinates of
-the `u x g - 1` in finitely many `u x (gen i) - 1` to elements of `R[G]`, and builds elements of
-`R[G]` that separate blocks from characters.
+Let $`O` be a commutative ring, $`R` a commutative $`O`-algebra, and $`U x : R[G] \to M_{\sigma}(R)`
+($`x \in Y`) algebra maps extending matrices $`u(x, g)` over $`O`, read over $`R`. This file
+transfers coordinates of the $`u(x, g) - 1` in finitely many $`u(x, \operatorname{gen}(i)) - 1` to
+elements of $`R[G]`, and builds elements of $`R[G]` that separate blocks from characters.
 
 ## Main results
 
-* `TauCeti.map_single_one_eq_mapMatrix`: such a `U x` sends `g` to the image of `u x g` under
-  `(Algebra.ofId O R).mapMatrix`.
-* `TauCeti.map_aeval_single_one_eq_mapMatrix`: such a `U x` sends a polynomial over `O` in `g` to
-  the image of that polynomial in `u x g`.
-* `TauCeti.map_eq_reindex_fromBlocks`: if every `u x g` is the block sum of a representation and of
-  characters, `U x` is the block sum of their extensions.
-* `TauCeti.linearCombination_map_sub_one`: combinations of the `u x g - 1` commute with reading the
-  matrices over `R`.
-* `TauCeti.exists_mem_span_forall_map_eq_sub_augmentation`: given coordinates `z g` of every
-  `u x g - 1` in the `u x (gen i) - 1`, every `v ∈ R[G]` acts under every `U x` as an element of
-  the left ideal spanned by the `gen i - 1`, plus its augmentation.
-* `TauCeti.exists_mem_span_forall_map_eq_linearCombination`: the combinations
-  `∑_g θ_g (u x g - 1)`, read over `R`, are the images of one element of that left ideal.
-* `TauCeti.exists_forall_map_eq_zero_and_forall_map_eq_one`: if `γ x` acts on the block `ψ x`
-  (`x` in a finite type) by a scalar `y x` with `y x - 1` a unit and trivially on every character
-  `η t`, some element of `R[G]` is `0` on every `ψ x` and `1` on every `η t`.
+* {forward}`TauCeti.map_single_one_eq_mapMatrix`: such a $`U(x)` sends $`g` to the image of
+  $`u(x, g)` under {name}`AlgHom.mapMatrix` applied to {name}`Algebra.ofId` from $`O` to $`R`.
+* {forward}`TauCeti.map_aeval_single_one_eq_mapMatrix`: such a $`U(x)` sends a polynomial over $`O`
+  in $`g` to the image of that polynomial in $`u(x, g)`.
+* {forward}`TauCeti.map_eq_reindex_fromBlocks`: if every $`u(x, g)` is the block sum of a
+  representation and of characters, $`U(x)` is the block sum of their extensions.
+* {forward}`TauCeti.linearCombination_map_sub_one`: combinations of the $`u(x, g) - 1` commute with
+  reading the matrices over $`R`.
+* {forward}`TauCeti.exists_mem_span_forall_map_eq_sub_augmentation`: given coordinates $`z(g)` of
+  every $`u(x, g) - 1` in the $`u(x, \operatorname{gen}(i)) - 1`, every $`v \in R[G]` acts under
+  every $`U(x)` as an element of the left ideal spanned by the $`\operatorname{gen}(i) - 1`, plus
+  its augmentation.
+* {forward}`TauCeti.exists_mem_span_forall_map_eq_linearCombination`: the combinations
+  $`\sum_g \theta_g (u(x, g) - 1)`, read over $`R`, are the images of one element of that left
+  ideal.
+* {forward}`TauCeti.exists_forall_map_eq_zero_and_forall_map_eq_one`: if $`\gamma x` acts on the
+  block $`\psi x` ($`x` in a finite type) by a scalar $`y(x)` with $`y(x) - 1` a unit and trivially
+  on every character $`\eta t`, some element of $`R[G]` is $`0` on every $`\psi x` and $`1` on every
+  $`\eta t`.
 
 ## Implementation notes
 
-The element separating the blocks from the characters is the product, over `x`, of the
-`(y x - 1)⁻¹ (y x - γ x)`.
+The element separating the blocks from the characters is the product, over $`x`, of the
+$`(y x - 1)^{-1} (y x - \gamma x)`.
 
 ## Provenance
 
 The element separating the blocks from the characters follows
-`New.Selmer.exists_character_projector`, and the combinations follow
-`New.Selmer.det_polyAction_rowValue`, in the file `src/New/Congruences/FirstOrder/RibetLemma.lean`
-of grh-lean (https://github.com/lsernau/grh-lean, at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC).
-Here the representations enter through algebra maps `U x` on `R[G]` characterized on `G`, and the
-coordinates of the `u x g - 1` are used directly instead of rows over `R[G]`.
+the source's character projector lemma, and the combinations follow
+the source's lemma on determinants of polynomial actions on row values, in the file
+[src/New/Congruences/FirstOrder/RibetLemma.lean][RibetLemma] of grh-lean
+(https://github.com/lsernau/grh-lean, at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC). Here the representations enter through algebra maps $`U(x)` on $`R[G]` characterized on $`G`,
+and the coordinates of the $`u(x, g) - 1` are used directly instead of rows over $`R[G]`.
+
+[RibetLemma]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/RibetLemma.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -64,15 +74,18 @@ namespace TauCeti
 variable {O R Y G σ ι : Type*} [CommRing O] [CommRing R] [Algebra O R] [Monoid G] [Fintype σ]
   [DecidableEq σ] {u : Y → G → Matrix σ σ O} {U : Y → R[G] →ₐ[R] Matrix σ σ R}
 
-/-- If `U x : R[G] → M_σR` extends the matrices `u x g` over `O`, read over `R`, then `U x` sends
-`g` to the image of `u x g` under the `O`-algebra homomorphism `(Algebra.ofId O R).mapMatrix`. -/
+/-- If $`U x : R[G] \to M_{\sigma}R` extends the matrices {lean}`u x g` over {lean}`O`, read over
+{lean}`R`, then {lean}`U x` sends {lean}`g` to the image of {lean}`u x g` under the
+{lean}`O`-algebra homomorphism {name}`AlgHom.mapMatrix` applied to {name}`Algebra.ofId` from $`O` to
+$`R`. -/
 theorem map_single_one_eq_mapMatrix
     (hU : ∀ x g, U x (single g 1) = (u x g).map (algebraMap O R)) (x : Y) (g : G) :
     U x (single g 1) = (Algebra.ofId O R).mapMatrix (u x g) := by
   rw [hU, AlgHom.mapMatrix_apply, Algebra.coe_ofId]
 
-/-- If `U x : R[G] → M_σR` extends the matrices `u x g` over `O`, read over `R`, then `U x` sends
-a polynomial over `O` in `g` to the image of that polynomial in `u x g`. -/
+/-- If $`U x : R[G] \to M_{\sigma}R` extends the matrices {lean}`u x g` over {lean}`O`, read over
+{lean}`R`, then {lean}`U x` sends a polynomial over {lean}`O` in {lean}`g` to the image of that
+polynomial in {lean}`u x g`. -/
 theorem map_aeval_single_one_eq_mapMatrix
     (hU : ∀ x g, U x (single g 1) = (u x g).map (algebraMap O R)) (x : Y) (g : G)
     (P : Polynomial O) :
@@ -81,10 +94,11 @@ theorem map_aeval_single_one_eq_mapMatrix
   rw [← AlgHom.restrictScalars_apply O (U x), ← Polynomial.aeval_algHom_apply,
     AlgHom.restrictScalars_apply, map_single_one_eq_mapMatrix hU, Polynomial.aeval_algHom_apply]
 
-/-- **Block sums extend to block sums.** Let `U : R[G] → M_σR` extend the matrices `u g` over `O`,
-read over `R`, and let every `u g` be, after reindexing along `e`, the block sum of `ρ g` and of
-the scalars `ξ t g`. If `ψ` extends the `ρ g` and `η t` extends the `ξ t`, then every `U v` is the
-block sum of `ψ v` and of the `η t v`. -/
+/-- *Block sums extend to block sums.* Let $`U : R[G] \to M_{\sigma}R` extend the matrices $`u(g)`
+over {lean}`O`, read over {lean}`R`, and let every $`u(g)` be, after reindexing along {lean}`e`, the
+block sum of $`\rho g` and of the scalars $`\xi t g`. If {lean}`ψ` extends the $`\rho g` and
+$`\eta t` extends the $`\xi t`, then every {lean}`U v` is the block sum of {lean}`ψ v` and of the
+$`\eta t v`. -/
 theorem map_eq_reindex_fromBlocks {r T : Type*} [Fintype r] [DecidableEq r] [DecidableEq T]
     {e : r ⊕ T ≃ σ} {u : G → Matrix σ σ O} {ρ : G → Matrix r r O} {ξ : T → G → O}
     (hu : ∀ g, u g = reindex e e (fromBlocks (ρ g) 0 0 (diagonal fun t ↦ ξ t g)))
@@ -115,7 +129,7 @@ theorem map_eq_reindex_fromBlocks {r T : Type*} [Fintype r] [DecidableEq r] [Dec
     · by_cases hij : i = j <;> simp [hu, hij]
 
 omit [Monoid G] [Fintype σ] in
-/-- Combinations of the `u g - 1` commute with reading the matrices over `R`. -/
+/-- Combinations of the $`u(g) - 1` commute with reading the matrices over {lean}`R`. -/
 theorem linearCombination_map_sub_one (u : G → Matrix σ σ O) (θ : G →₀ O) :
     Finsupp.linearCombination O (fun g ↦ (u g).map (algebraMap O R) - 1) θ =
       (Finsupp.linearCombination O (fun g ↦ u g - 1) θ).map (algebraMap O R) := by
@@ -125,10 +139,11 @@ theorem linearCombination_map_sub_one (u : G → Matrix σ σ O) (θ : G →₀ 
   rw [Function.comp_apply, LinearMap.mapMatrix_apply, Matrix.map_sub _ (map_sub _),
     Matrix.map_one _ (map_zero _) (by simp)]
 
-/-- **Coordinates in the generators.** Let `U x : R[G] → M_σR` extend the matrices `u x g` over
-`O`, and let `z g` give coordinates of every `u x g - 1` in the `u x (gen i) - 1`, for all
-`x`. Then every `v ∈ R[G]` acts under every `U x` as an element of the left ideal spanned by the
-`gen i - 1`, plus its augmentation. -/
+/-- *Coordinates in the generators.* Let $`U x : R[G] \to M_{\sigma}R` extend the matrices
+$`u(x, g)` over {lean}`O`, and let $`z(g)` give coordinates of every $`u(x, g) - 1` in the
+$`u(x, \operatorname{gen}(i)) - 1`, for all $`x`. Then every $`v \in R[G]` acts under every $`U(x)`
+as an element of the left ideal spanned by the $`\operatorname{gen}(i) - 1`, plus its augmentation.
+-/
 theorem exists_mem_span_forall_map_eq_sub_augmentation [Fintype ι]
     (hU : ∀ x g, U x (single g 1) = (u x g).map (algebraMap O R)) {gen : ι → G}
     {z : G → ι → O} (hz : ∀ g x, u x g - 1 = ∑ i, z g i • (u x (gen i) - 1)) (v : R[G]) :
@@ -155,8 +170,8 @@ theorem exists_mem_span_forall_map_eq_sub_augmentation [Fintype ι]
           rw [← hz, map_sub, map_one, augmentation_single]
           rw [← MonoidAlgebra.smul_of, map_smul, MonoidAlgebra.of_apply, hΦ, smul_sub]
 
-/-- The combinations `∑_g θ_g (u x g - 1)`, extended to `R`, are the images of one element of the
-left ideal spanned by the `gen i - 1`. -/
+/-- The combinations $`\sum_g \theta_g (u(x, g) - 1)`, extended to {lean}`R`, are the images of one
+element of the left ideal spanned by the $`\operatorname{gen}(i) - 1`. -/
 theorem exists_mem_span_forall_map_eq_linearCombination [Fintype ι]
     (hU : ∀ x g, U x (single g 1) = (u x g).map (algebraMap O R)) {gen : ι → G}
     {z : G → ι → O} (hz : ∀ g x, u x g - 1 = ∑ i, z g i • (u x (gen i) - 1)) (θ : G →₀ O) :
@@ -177,9 +192,10 @@ theorem exists_mem_span_forall_map_eq_linearCombination [Fintype ι]
   simp only [hU]
   exact linearCombination_map_sub_one (u x) θ
 
-/-- An element of `R[G]` that is `0` on every block `ψ x`, `x ∈ 𝓧` finite, and `1` on every
-character `η t`, when `γ x` acts on `ψ x` by a scalar `y x` with `y x - 1` a unit and trivially on
-every character: the product of the `(y x - 1)⁻¹ (y x - γ x)`. -/
+/-- An element of $`R[G]` that is $`0` on every block $`\psi x`, $`x \in \mathcal{X}` finite, and
+$`1` on every character $`\eta t`, when $`\gamma x` acts on $`\psi x` by a scalar $`y(x)` with
+$`y(x) - 1` a unit and trivially on every character: the product of the
+$`(y x - 1)^{-1} (y x - \gamma x)`. -/
 theorem exists_forall_map_eq_zero_and_forall_map_eq_one {r T : Type*} [Fintype r]
     [DecidableEq r] {𝓧 : Type*} [Finite 𝓧]
     (ψ : 𝓧 → R[G] →ₐ[R] Matrix r r R) (η : T → R[G] →ₐ[R] R) (γ : 𝓧 → G) (y : 𝓧 → R)

@@ -9,51 +9,61 @@ public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.LinearAlgebra.Trace
 public import TauCeti.GroupTheory.Coset.Basic
 public import TauCeti.RepresentationTheory.Coinduced.FiniteLevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weighted trace formula for twisted Hecke operators on equivariant functions
 
-Let `A` be a field, `e : Γ →* G` a group homomorphism, `ρ` a representation of `Γ` on a
-finite-dimensional `A`-vector space `W`, `K` a subgroup of `G` and `D` a subset of `G`. Let `M` be
-an `A`-vector space identified, by an injective linear map `ι : M → (G → W)`, with the functions
-`F : G → W` that are equivariant along `e` (`F (e γ * g) = ρ γ (F g)`, that is
-`F ∈ Representation.coindV e ρ`), vanish on `D` and are right `K`-invariant.
+Let $`A` be a field, $`e` from $`\Gamma` to $`G` a group homomorphism, $`\rho` a representation of
+$`\Gamma` on a finite-dimensional $`A`-vector space $`W`, $`K` a subgroup of $`G` and $`D` a subset
+of $`G`. Let $`M` be an $`A`-vector space identified, by an injective linear map
+$`\iota : M \to (G \to W)`, with the functions $`F : G \to W` that are equivariant along $`e`
+($`F(e(\gamma) \cdot g) = \rho(\gamma, F(g))`, that is $`F` lies in {name}`Representation.coindV`
+applied to $`e` and $`\rho`), vanish on $`D` and are right $`K`-invariant.
 
-Choose points `r i` of `G` and weights `w i` in `A`, finitely many, such that the finite sets
-`S i g = {γ | g⁻¹ * e γ * r i ∈ K}` are empty for `g ∈ D` and satisfy `∑ i, w i * #(S i g) = 1`
-for `g ∉ D`. Let `σ` be an automorphism of `G` preserving `K`, `s` an endomorphism of `W`, and
-`f : G → A` right `K`-invariant and supported on finitely many cosets `g K`. For an endomorphism
-`T` of `M` acting on functions by
-`(T ψ) x = ∑_{q ∈ G ⧸ K} f q · s (ψ (σ⁻¹ (x q)))`,
-the right translation by the Hecke function `f` (as in `Representation.heckeOperator`) after
-`ψ ↦ s ∘ ψ ∘ σ⁻¹`, the space `M` is finite-dimensional and
-`tr T = ∑ i, w i · ∑ᶠ γ, f ((r i)⁻¹ σ (e γ) σ (r i)) · tr (s ρ(γ))`.
+Choose points $`r(i)` of $`G` and weights $`w(i)` in $`A`, finitely many, such that the finite sets
+$`S(i, g) = \{\gamma \mid g^{-1} \cdot e(\gamma) \cdot r(i) \in K\}` are empty for $`g \in D` and
+satisfy $`\sum_i w(i) \cdot \#S(i, g) = 1` for $`g \notin D`. Let $`\sigma` be an automorphism of
+$`G` preserving $`K`, $`s` an endomorphism of $`W`, and $`f : G \to A` right $`K`-invariant and
+supported on finitely many cosets $`gK`. For an endomorphism $`T` of $`M` acting on functions by
+$`(T\psi)(x) = \sum_{q \in G / K} f(q) \cdot s(\psi(\sigma^{-1}(x q)))`, the right translation by
+the Hecke function $`f` (as in
+{name (scope := "TauCeti.RepresentationTheory.HeckeOperator.Basic")}`Representation.heckeOperator`)
+after $`\psi \mapsto s \circ \psi \circ \sigma^{-1}`, the space $`M` is finite-dimensional and
+$`\operatorname{tr} T = \sum_i w(i) \cdot \sum_{\gamma} f(r(i)^{-1} \sigma(e(\gamma)) \sigma(r(i))) \cdot \operatorname{tr}(s \rho(\gamma))`.
 
-For `v ∈ W` the function `g ↦ ∑ γ ∈ S i g, ρ γ v` lies in `M`
-(`Representation.sum_apply_mem_coindV`), and the resulting linear maps `J i : W → M` satisfy
-`∑ i, w i • J i (ψ (r i)) = ψ` for every `ψ ∈ M`. These two steps need only a commutative
-semiring `A`, and the finiteness of `M` only a commutative ring `A` and a noetherian `W`.
+For $`v \in W` the function $`g \mapsto \sum_{\gamma \in S(i, g)} \rho(\gamma)(v)` lies in $`M`
+({name}`Representation.sum_apply_mem_coindV`), and the resulting linear maps $`J i : W \to M`
+satisfy $`\sum_i w(i) \cdot J(i)(\psi(r(i))) = \psi` for every $`\psi \in M`. These two steps need
+only a commutative semiring $`A`, and the finiteness of $`M` only a commutative ring $`A` and a
+noetherian $`W`.
 
 ## Main results
 
-* `Representation.exists_sum_smul_eq_self_of_sum_mul_card_eq_one`: the weighted maps through `W`
-  add up to the identity of `M`.
-* `Representation.isNoetherian_of_sum_mul_card_eq_one`: `M` is noetherian (finite-dimensional
-  over a field) under the weight condition.
-* `Representation.trace_eq_sum_mul_finsum_mul_trace`: the weighted trace formula.
+* {forward}`Representation.exists_sum_smul_eq_self_of_sum_mul_card_eq_one`: the weighted maps
+  through $`W` add up to the identity of $`M`.
+* {forward}`Representation.isNoetherian_of_sum_mul_card_eq_one`: $`M` is noetherian
+  (finite-dimensional over a field) under the weight condition.
+* {forward}`Representation.trace_eq_sum_mul_finsum_mul_trace`: the weighted trace formula.
 
 ## References
 
 * J. Arthur, L. Clozel, *Simple algebras, base change and the advanced theory of the trace
   formula*, Annals of Math. Studies 120 (1989), ch. 1 §2.
-* N. Dummigan, *A simple trace formula for algebraic modular forms*, Exp. Math. 22 (2013).
+* N. Dummigan, _A simple trace formula for algebraic modular forms_, Exp. Math. 22 (2013).
 
-Ported from `New.trace_eq_weighted_sum` and its helpers in
-`src/Lib/Shimura/TraceFormula/DefiniteTrace.lean` of the community Riemann hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis, revision `bc0e48a9c6`, Apache 2.0,
-descending from https://github.com/lsernau/grh-lean). Here the Hecke operator is given by a right
-`K`-invariant function on `G` rather than by a group-ring element and its coset function, and the
-target space is described by `Representation.coindV`.
+Ported from the source's weighted trace theorem and its helpers in
+[src/Lib/Shimura/TraceFormula/DefiniteTrace.lean][DefiniteTrace] of the community Riemann hypothesis
+repository (https://github.com/leanprover-community/riemann-hypothesis, revision
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0, descending from
+https://github.com/lsernau/grh-lean). Here the Hecke operator is given by a right $`K`-invariant
+function on $`G` rather than by a group-ring element and its coset function, and the target space is
+described by {name}`Representation.coindV`.
+
+[DefiniteTrace]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/TraceFormula/DefiniteTrace.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 @[expose] public section
@@ -70,11 +80,12 @@ section CommSemiring
 variable [CommSemiring A] [AddCommMonoid W] [Module A W] {ρ : Representation A Γ W}
   [AddCommMonoid M] [Module A M]
 
-/-- Let `ι` identify `M` with the `F : G → W` that are equivariant along `e`, zero on `D` and right
-`K`-invariant, let `γ ∈ S i g` exactly when `g⁻¹ * (e γ * r i) ∈ K`, let `S i g` be empty for `g`
-in `D`, and let `∑ i, w i * #(S i g) = 1` for `g` off `D`. Then there are linear maps
-`J i : W → M` with `ι (J i v) g = ∑ γ ∈ S i g, ρ γ v`, and `∑ i, w i • J i (ι ψ (r i)) = ψ` for
-every `ψ ∈ M`. -/
+/-- Let {lean}`ι` identify {lean}`M` with the $`F : G \to W` that are equivariant along {lean}`e`,
+zero on {lean}`D` and right {lean}`K`-invariant, let $`\gamma \in S i g` exactly when
+$`g^{-1} \cdot (e(\gamma) \cdot r(i)) \in K`, let $`S(i, g)` be empty for $`g` in {lean}`D`, and let
+$`\sum_i w(i) \cdot \#S(i, g) = 1` for $`g` off {lean}`D`. Then there are linear maps
+$`J i : W \to M` with $`\iota(J(i)(v))(g) = \sum_{\gamma \in S(i, g)} \rho(\gamma)(v)`, and
+$`\sum_i w(i) \cdot J(i)(\iota(\psi)(r(i))) = \psi` for every $`\psi \in M`. -/
 theorem exists_sum_smul_eq_self_of_sum_mul_card_eq_one [Fintype I] (ι : M →ₗ[A] G → W)
     (hι_injective : Injective ι)
     (hι_range : ∀ F : G → W, F ∈ range ι ↔
@@ -123,11 +134,13 @@ section CommRing
 variable [CommRing A] [AddCommGroup W] [Module A W] {ρ : Representation A Γ W}
   [AddCommMonoid M] [Module A M]
 
-/-- Let `ι : M → (G → W)` be injective, with every `ι ψ` equivariant along `e`, zero on `D` and
-right `K`-invariant, and let `W` be noetherian (for instance finite-dimensional over a field). Let
-`r i` be finitely many points of `G` and `w i` weights such that, for `g ∉ D`, the sets
-`S i g = {γ | g⁻¹ * (e γ * r i) ∈ K}` satisfy `∑ i, w i * #(S i g) = 1`. Then `M` is noetherian,
-hence finite-dimensional over a field. -/
+/-- Let $`\iota : M \to (G \to W)` be injective, with every $`\iota \psi` equivariant along
+{lean}`e`, zero on {lean}`D` and right {lean}`K`-invariant, and let {lean}`W` be noetherian (for
+instance finite-dimensional over a field). Let $`r(i)` be finitely many points of {lean}`G` and
+$`w(i)` weights such that, for $`g \notin D`, the sets
+$`S(i, g) = \{\gamma \mid g^{-1} \cdot (e(\gamma) \cdot r(i)) \in K\}` satisfy
+$`\sum_i w(i) \cdot \#S(i, g) = 1`. Then {lean}`M` is noetherian, hence finite-dimensional over a
+field. -/
 theorem isNoetherian_of_sum_mul_card_eq_one [Fintype I] [IsNoetherian A W]
     (ι : M →ₗ[A] G → W) (hι_injective : Injective ι)
     (hι : ∀ ψ : M,
@@ -154,9 +167,12 @@ section Field
 variable [Field A] [AddCommGroup W] [Module A W] {ρ : Representation A Γ W}
   [AddCommGroup M] [Module A M]
 
-/-- One term of the weighted trace formula: if `J : W → M` satisfies
-`ι (J v) g = ∑ γ ∈ S g, ρ γ v` with `γ ∈ S g ↔ g⁻¹ * (e γ * r) ∈ K`, then the trace of
-`T ∘ J ∘ (ψ ↦ ι ψ r)` is `∑ᶠ γ, f (r⁻¹ * σ (e γ) * σ r) * tr (s * ρ γ)`. -/
+/-- One term of the weighted trace formula: if $`J : W \to M` satisfies
+{lean}`∀ (v : W) (g : G), ι (J v) g = ∑ γ ∈ S g, ρ γ v` with
+$`\gamma \in S(g) \leftrightarrow g^{-1} \cdot (e(\gamma) \cdot r) \in K`, then the trace of
+$`T \circ J \circ (\psi \mapsto \iota \psi r)` is
+$`\sum_{\gamma} f(r^{-1} \cdot \sigma(e(\gamma)) \cdot \sigma(r)) \cdot \operatorname{tr}(s \cdot \rho(\gamma))`.
+-/
 private theorem trace_comp_comp_proj_comp_eq_finsum [Module.Finite A W] [Module.Finite A M]
     (ι : M →ₗ[A] G → W) (r : G) (S : G → Finset Γ)
     (h_mem_S : ∀ (g : G) (γ : Γ), γ ∈ S g ↔ g⁻¹ * (e γ * r) ∈ K)
@@ -200,13 +216,16 @@ private theorem trace_comp_comp_proj_comp_eq_finsum [Module.Finite A W] [Module.
       rw [show f (r⁻¹ * σ (e γ) * σ r) = 0 by simpa [QuotientGroup.apply_out_mk hf] using h,
         zero_mul]
 
-/-- **Weighted trace formula.** Let `ι` identify `M` with the `F : G → W` that are equivariant
-along `e`, zero on `D` and right `K`-invariant, with `W` finite-dimensional. Let `r i` be points of
-`G` and `w i` weights such that the sets `S i g = {γ | g⁻¹ * (e γ * r i) ∈ K}` are empty for
-`g ∈ D` and `∑ i, w i * #(S i g) = 1` for `g ∉ D`. Let `σ` be an automorphism of `G` preserving
-`K`, let `f : G → A` be right `K`-invariant and supported on finitely many cosets, and let `T`
-send `ψ` to `x ↦ ∑_{q ∈ G ⧸ K} f q · s (ψ (σ⁻¹ (x q)))`. Then
-`tr T = ∑ i, w i * ∑ᶠ γ, f ((r i)⁻¹ * σ (e γ) * σ (r i)) * tr (s * ρ γ)`. -/
+/-- *Weighted trace formula.* Let {lean}`ι` identify {lean}`M` with the $`F : G \to W` that are
+equivariant along {lean}`e`, zero on {lean}`D` and right {lean}`K`-invariant, with {lean}`W`
+finite-dimensional. Let $`r(i)` be points of {lean}`G` and $`w(i)` weights such that the sets
+$`S(i, g) = \{\gamma \mid g^{-1} \cdot (e(\gamma) \cdot r(i)) \in K\}` are empty for $`g \in D` and
+$`\sum_i w(i) \cdot \#S(i, g) = 1` for $`g \notin D`. Let {lean}`σ` be an automorphism of {lean}`G`
+preserving {lean}`K`, let $`f : G \to A` be right {lean}`K`-invariant and supported on finitely many
+cosets, and let {lean}`T` send $`\psi` to
+$`x \mapsto \sum_{q \in G / K} f(q) \cdot s(\psi(\sigma^{-1}(x q)))`. Then
+$`\operatorname{tr} T = \sum_i w(i) \cdot \sum_{\gamma} f(r(i)^{-1} \cdot \sigma(e(\gamma)) \cdot \sigma(r(i))) \cdot \operatorname{tr}(s \cdot \rho(\gamma))`.
+-/
 theorem trace_eq_sum_mul_finsum_mul_trace [Fintype I] [Module.Finite A W] (ι : M →ₗ[A] G → W)
     (hι_injective : Injective ι)
     (hι_range : ∀ F : G → W, F ∈ range ι ↔

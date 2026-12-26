@@ -9,41 +9,47 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.GroupTheory.Coset.Basic
 public import TauCeti.RepresentationTheory.Continuous.AlmostInvariant
 public import TauCeti.RepresentationTheory.Continuous.Unitary.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representations induced from subgroups of finite index
 
-Let `K` be a subgroup of finite index in a group `G` and `π` a representation of `K` on a normed
-space `V`. The induced representation `ContRepresentation.induced π` of `G` acts on the space
-`PiLp 2 (fun _ : G ⧸ K ↦ V)` of `V`-valued functions on the cosets, with the `L²` norm, by
+Let $`K` be a subgroup of finite index in a group $`G` and $`\pi` a representation of $`K` on a
+normed space $`V`. The induced representation {forward}`ContRepresentation.induced` π of $`G` acts
+on the space $`\operatorname{PiLp}(2, G / K \to V)` of $`V`-valued functions on the cosets, with the
+$`L^2` norm, by
 
-`(induced π g f) (g • x) = π (outCocycle g x) (f x)`,
+$`(\operatorname{induced}(\pi, g, f))(g \cdot x) = \pi(\operatorname{outCocycle}(g, x), f(x))`,
 
-where `QuotientGroup.outCocycle g x = (g • x).out⁻¹ * g * x.out ∈ K` is the cocycle of the
-translation action relative to the chosen coset representatives. This is the usual model of
-`Ind_K^G π` as functions `φ : G → V` with `φ (g * k) = π k⁻¹ (φ g)`, read off on the chosen
-representatives.
+where
+$`\operatorname{outCocycle}(g, x) = \operatorname{out}(g \cdot x)^{-1} g \operatorname{out}(x) \in K`
+is the cocycle of the translation action relative to the chosen coset representatives. This is the
+usual model of $`\operatorname{Ind}_K^G \pi` as functions $`\varphi : G \to V` with
+$`\varphi(g \cdot k) = \pi(k^{-1}, \varphi(g))`, read off on the chosen representatives.
 
 Induction from a subgroup of finite index preserves unitarity and almost invariant vectors: an
-almost invariant unit vector `ξ` of `π` spread evenly over the cosets is almost invariant for
-`induced π`, since the finitely many cocycle values of a finite set of elements move `ξ` only a
-little. In the other direction, a vector `f` fixed by a normal subgroup `Λ` of `G` has each of its
-values `f x` fixed by `Λ ∩ K`. These two facts transfer relative property (T) from a group to its
-subgroups of finite index.
+almost invariant unit vector $`\xi` of $`\pi` spread evenly over the cosets is almost invariant for
+{forward}`ContRepresentation.induced` π, since the finitely many cocycle values of a finite set of
+elements move $`\xi` only a little. In the other direction, a vector $`f` fixed by a normal subgroup
+$`\Lambda` of $`G` has each of its values $`f(x)` fixed by $`\Lambda \cap K`. These two facts
+transfer relative property (T) from a group to its subgroups of finite index.
 
 ## Main declarations
 
-* `ContRepresentation.induced`: the representation induced from a subgroup of finite index.
-* `ContRepresentation.induced_apply_smul`: its defining formula.
-* `ContRepresentation.isUnitary_induced`: induction preserves unitarity.
-* `ContRepresentation.hasAlmostInvariantVectors_induced`: induction preserves almost invariant
-  vectors.
-* `ContRepresentation.apply_mem_invariants_of_mem_invariants_induced`: the values of a vector of
-  `induced π` fixed by a normal subgroup `Λ` are fixed by `Λ ∩ K`.
+* {forward}`ContRepresentation.induced`: the representation induced from a subgroup of finite index.
+* {forward}`ContRepresentation.induced_apply_smul`: its defining formula.
+* {forward}`ContRepresentation.isUnitary_induced`: induction preserves unitarity.
+* {forward}`ContRepresentation.hasAlmostInvariantVectors_induced`: induction preserves almost
+  invariant vectors.
+* {forward}`ContRepresentation.apply_mem_invariants_of_mem_invariants_induced`: the values of a
+  vector of {forward}`ContRepresentation.induced` π fixed by a normal subgroup $`\Lambda` are fixed
+  by $`\Lambda \cap K`.
 
 ## References
 
-* B. Bekka, P. de la Harpe and A. Valette, *Kazhdan's Property (T)*, Cambridge University Press
+* B. Bekka, P. de la Harpe and A. Valette, _Kazhdan's Property (T)_, Cambridge University Press
   (2008), §E.1 and Theorem 1.7.1.
 -/
 
@@ -58,7 +64,7 @@ namespace ContRepresentation
 variable {𝕜 G V : Type*} [RCLike 𝕜] [Group G] [NormedAddCommGroup V] [NormedSpace 𝕜 V]
   {K : Subgroup G} [Fintype (G ⧸ K)]
 
-/-- The operator by which `g` acts on the induced representation. -/
+/-- The operator by which {lean}`g` acts on the induced representation. -/
 private def inducedOp (π : ContRepresentation 𝕜 K V) (g : G) :
     (PiLp 2 fun _ : G ⧸ K ↦ V) →L[𝕜] PiLp 2 fun _ : G ⧸ K ↦ V :=
   (PiLp.continuousLinearEquiv 2 𝕜 fun _ : G ⧸ K ↦ V).symm.toContinuousLinearMap ∘L
@@ -71,9 +77,9 @@ private theorem inducedOp_apply (π : ContRepresentation 𝕜 K V) (g : G)
     inducedOp π g f y = π (outCocycle g (g⁻¹ • y)) (f (g⁻¹ • y)) :=
   (rfl)
 
-/-- The representation of `G` induced from a representation `π` of a subgroup `K` of finite
-index: `G` acts on `V`-valued functions on `G ⧸ K` by
-`(induced π g f) (g • x) = π (outCocycle g x) (f x)`. -/
+/-- The representation of {lean}`G` induced from a representation {lean}`π` of a subgroup {lean}`K`
+of finite index: {lean}`G` acts on {lean}`V`-valued functions on $`G / K` by
+$`(\operatorname{induced}(\pi, g, f))(g \cdot x) = \pi(\operatorname{outCocycle}(g, x), f(x))`. -/
 def induced (π : ContRepresentation 𝕜 K V) : ContRepresentation 𝕜 G (PiLp 2 fun _ : G ⧸ K ↦ V) :=
   .ofMonoidHom
     { toFun := inducedOp π
@@ -86,28 +92,28 @@ def induced (π : ContRepresentation 𝕜 K V) : ContRepresentation 𝕜 G (PiLp
 
 variable (π : ContRepresentation 𝕜 K V)
 
-/-- The value of `induced π g f` at a coset `y`. -/
+/-- The value of {lean}`induced π g f` at a coset {lean}`y`. -/
 theorem induced_apply_apply (g : G) (f : PiLp 2 fun _ : G ⧸ K ↦ V) (y : G ⧸ K) :
     induced π g f y = π (outCocycle g (g⁻¹ • y)) (f (g⁻¹ • y)) :=
   (rfl)
 
-/-- The defining formula of the induced representation: `g` carries the value of `f` at `x`, twisted
-by the cocycle, to the coset `g • x`. -/
+/-- The defining formula of the induced representation: {lean}`g` carries the value of {lean}`f` at
+{lean}`x`, twisted by the cocycle, to the coset $`g \cdot x`. -/
 @[simp]
 theorem induced_apply_smul (g : G) (f : PiLp 2 fun _ : G ⧸ K ↦ V) (x : G ⧸ K) :
     induced π g f (g • x) = π (outCocycle g x) (f x) := by
   rw [induced_apply_apply, inv_smul_smul]
 
-/-- A vector of the induced representation is fixed by `g` exactly when `g` carries its value at
-each coset `x`, twisted by the cocycle, to its value at `g • x`. -/
+/-- A vector of the induced representation is fixed by {lean}`g` exactly when {lean}`g` carries its
+value at each coset $`x`, twisted by the cocycle, to its value at $`g \cdot x`. -/
 theorem induced_apply_eq_self_iff (g : G) (f : PiLp 2 fun _ : G ⧸ K ↦ V) :
     induced π g f = f ↔ ∀ x, f (g • x) = π (outCocycle g x) (f x) := by
   refine ⟨fun h x ↦ by rw [← induced_apply_smul, h], fun h ↦ ?_⟩
   ext y
   rw [induced_apply_apply, ← h, smul_inv_smul]
 
-/-- If a vector of the induced representation is fixed by every element of a normal subgroup `Λ`
-of `G`, then each of its values is fixed by `Λ ∩ K`. -/
+/-- If a vector of the induced representation is fixed by every element of a normal subgroup
+{lean}`Λ` of {lean}`G`, then each of its values is fixed by $`\Lambda \cap K`. -/
 theorem apply_mem_invariants_of_mem_invariants_induced {Λ : Subgroup G} [Λ.Normal]
     {f : PiLp 2 fun _ : G ⧸ K ↦ V} (hf : f ∈ ((induced π).restrict Λ.subtype).invariants)
     (x : G ⧸ K) : f x ∈ (π.restrict (Λ.subgroupOf K).subtype).invariants := by

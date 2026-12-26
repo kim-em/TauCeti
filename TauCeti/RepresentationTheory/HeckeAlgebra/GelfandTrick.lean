@@ -13,40 +13,51 @@ import Mathlib.Algebra.FiniteSupport.Basic
 import Mathlib.Tactic.Group
 import TauCeti.Algebra.Group.Subgroup.Map
 import TauCeti.GroupTheory.Coset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gelfand's trick for spherical Hecke operators
 
-Let `G` be a group, `K : Subgroup G`, `A` a commutative semiring, and `π : Representation A G W`
-a representation of `G` on an `A`-module `W`. A function `f : G → A` is a **Hecke function**
-(`Subgroup.IsHeckeFunction K f`) if it is left and right `K`-invariant and supported on finitely
-many left cosets `g K`. On `K`-fixed vectors `v` (`∀ k ∈ K, π k v = v`), `f` acts by the finite
-sum `Representation.heckeOp π K f v = ∑ᶠ q : G ⧸ K, f q.out • π q.out v`. For `f` supported on
-finitely many left cosets this is the bundled Hecke operator `Representation.heckeOperator π K f`
-applied to `v` (`Representation.heckeOperator_apply_eq_heckeOp`).
+Let $`G` be a group, $`K` a subgroup of $`G`, $`A` a commutative semiring, and $`\pi` a
+representation of $`G` on an $`A`-module $`W`. A function $`f : G \to A` is a *Hecke function*
+({forward}`Subgroup.IsHeckeFunction` applied to $`K` and $`f`) if it is left and right
+$`K`-invariant and supported on finitely many left cosets $`gK`. On $`K`-fixed vectors $`v`
+($`\forall k \in K, \pi(k)(v) = v`), $`f` acts by the finite sum
+$`\operatorname{heckeOp}(\pi, K, f, v) = \sum_{q \in G / K} f(\bar q) \, \pi(\bar q)(v)`, where
+$`\bar q` is the chosen representative of $`q` ({forward}`Representation.heckeOp`). For $`f`
+supported on finitely many left cosets this is the bundled Hecke operator
+$`\operatorname{heckeOperator}(\pi, K, f)` applied to $`v`
+({forward}`Representation.heckeOperator_apply_eq_heckeOp`).
 
-The convolution of two Hecke functions `f'` and `f` is defined by
-`Subgroup.heckeConv K f' f x = ∑ᶠ q : G ⧸ K, f' q.out * f (q.out⁻¹ * x)`, is again a Hecke
-function (`Subgroup.IsHeckeFunction.heckeConv`), and corresponds to composition of Hecke operators
-on `K`-fixed vectors (`Subgroup.IsHeckeFunction.heckeOp_comp`).
+The convolution of two Hecke functions $`f'` and $`f` ({forward}`Subgroup.heckeConv`) is defined by
+$`\operatorname{heckeConv}(K, f', f)(x) = \sum_{q \in G / K} f'(\bar q) \, f(\bar q^{-1} x)`, is
+again a Hecke function
+({forward}`Subgroup.IsHeckeFunction.heckeConv`), and corresponds to composition of Hecke operators
+on $`K`-fixed vectors ({forward}`Subgroup.IsHeckeFunction.heckeOp_comp`).
 
-If `τ : G ≃* G` is a group automorphism such that `τ g⁻¹ ∈ K * g * K` (that is,
-`∃ a ∈ K, ∃ b ∈ K, τ g⁻¹ = a * g * b`) for every `g : G`, then `τ` automatically preserves `K`
-(`Subgroup.map_mem_iff_of_inv_mem_doubleCoset`, `Subgroup.map_eq_self_of_inv_mem_doubleCoset`) and:
-1. For any ring endomorphism `σ : A →+* A`, the dual function `f^∨(g) = σ (f g⁻¹)` is again a
-   Hecke function (`Subgroup.IsHeckeFunction.dual`), and for any `G`-invariant pairing
-   `B : W →ₛₗ[σ] W' →ₗ[A] Z`, `B (π.heckeOp K f v) v' = B v (π'.heckeOp K f^∨ v')`
-   (`Subgroup.IsHeckeFunction.heckeOp_adjoint`).
-2. Convolution of Hecke functions is commutative (`Subgroup.IsHeckeFunction.heckeConv_comm`), so
-   any two Hecke operators commute on `K`-fixed vectors (`Subgroup.IsHeckeFunction.heckeOp_comm`).
+If $`\tau : G \simeq_{*} G` is a group automorphism such that $`\tau(g^{-1}) \in K \cdot g \cdot K`
+(that is, $`\exists a \in K, \exists b \in K, \tau(g^{-1}) = a g b`) for every $`g : G`, then
+$`\tau` automatically preserves $`K` ({name}`Subgroup.map_mem_iff_of_inv_mem_doubleCoset`,
+{name}`Subgroup.map_eq_self_of_inv_mem_doubleCoset`) and:
+1. For any ring endomorphism $`\sigma` of $`A`, the dual function $`f^\vee(g) = \sigma(f(g^{-1}))`
+   is again a Hecke function ({forward}`Subgroup.IsHeckeFunction.dual`), and for any $`G`-invariant
+   pairing $`B`, $`\sigma`-semilinear in $`W` and $`A`-linear in $`W'` with values in $`Z`,,
+   $`B(\operatorname{heckeOp}_{\pi}(K, f, v), v') = B(v, \operatorname{heckeOp}_{\pi'}(K, f^\vee, v'))`
+   ({forward}`Subgroup.IsHeckeFunction.heckeOp_adjoint`).
+2. Convolution of Hecke functions is commutative
+   ({forward}`Subgroup.IsHeckeFunction.heckeConv_comm`), so any two Hecke operators commute on
+   $`K`-fixed vectors ({forward}`Subgroup.IsHeckeFunction.heckeOp_comm`).
 
 ## References
 
-* J. Tits, *Reductive groups over local fields*, Automorphic Forms, Representations and
+* J. Tits, _Reductive groups over local fields_, Automorphic Forms, Representations and
   L-Functions, Proc. Sympos. Pure Math. 33 (1979), §3.3.3.
-* T. Tamagawa, *On the ζ-functions of a division algebra*, Ann. of Math. **77** (1963), 387–405.
-* Adapted from `src/Lib/General/LinearAlgebra/IntegralLattices.lean` in `grh-lean`
-  (<https://github.com/lsernau/grh-lean>, Apache 2.0, Copyright 2026 Anthropic, PBC).
+* T. Tamagawa, _On the ζ-functions of a division algebra_, Ann. of Math. *77* (1963), 387–405.
+* Adapted from src/Lib/General/LinearAlgebra/IntegralLattices.lean in
+  [grh-lean](https://github.com/lsernau/grh-lean) ({url}`https://github.com/lsernau/grh-lean`,
+  Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -62,41 +73,41 @@ section AbstractHecke
 variable {G A W W' Z : Type*} [Group G] [CommSemiring A]
   [AddCommMonoid W] [Module A W] [AddCommMonoid W'] [Module A W'] [AddCommMonoid Z] [Module A Z]
 
-/-- A function `f : G → A` is a **Hecke function** for a subgroup `K : Subgroup G` if it is
-supported on finitely many left cosets `g K` and is left and right `K`-invariant. -/
+/-- A function $`f : G \to A` is a *Hecke function* for a subgroup {lean}`K : Subgroup G` if it is
+supported on finitely many left cosets $`gK` and is left and right {lean}`K`-invariant. -/
 def Subgroup.IsHeckeFunction (K : Subgroup G) (f : G → A) : Prop :=
   {q : G ⧸ K | f q.out ≠ 0}.Finite ∧ ∀ g : G, ∀ k ∈ K, f (k * g) = f g ∧ f (g * k) = f g
 
-/-- Characterization of `Subgroup.IsHeckeFunction`. -/
+/-- Characterization of {name}`Subgroup.IsHeckeFunction`. -/
 theorem Subgroup.isHeckeFunction_iff {K : Subgroup G} {f : G → A} :
     K.IsHeckeFunction f ↔
       {q : G ⧸ K | f q.out ≠ 0}.Finite ∧ ∀ g : G, ∀ k ∈ K, f (k * g) = f g ∧ f (g * k) = f g :=
   Iff.rfl
 
-/-- A Hecke function is supported on finitely many left cosets of `K`. -/
+/-- A Hecke function is supported on finitely many left cosets of {lean}`K`. -/
 theorem Subgroup.IsHeckeFunction.finite_support {K : Subgroup G} {f : G → A}
     (hf : K.IsHeckeFunction f) : {q : G ⧸ K | f q.out ≠ 0}.Finite :=
   hf.1
 
-/-- A Hecke function is left `K`-invariant. -/
+/-- A Hecke function is left {lean}`K`-invariant. -/
 theorem Subgroup.IsHeckeFunction.mul_left {K : Subgroup G} {f : G → A}
     (hf : K.IsHeckeFunction f) (g : G) {k : G} (hk : k ∈ K) : f (k * g) = f g :=
   (hf.2 g k hk).1
 
-/-- A Hecke function is right `K`-invariant. -/
+/-- A Hecke function is right {lean}`K`-invariant. -/
 theorem Subgroup.IsHeckeFunction.mul_right {K : Subgroup G} {f : G → A}
     (hf : K.IsHeckeFunction f) (g : G) {k : G} (hk : k ∈ K) : f (g * k) = f g :=
   (hf.2 g k hk).2
 
-/-- The value of a Hecke function at `x * (y K).out` does not depend on the chosen representative
-of `y K`. -/
+/-- The value of a Hecke function at {lean}`x * (y : G ⧸ K).out` does not depend on the chosen
+representative of $`yK`. -/
 theorem Subgroup.IsHeckeFunction.apply_mul_out {K : Subgroup G} {f : G → A}
     (hf : K.IsHeckeFunction f) (x y : G) : f (x * (y : G ⧸ K).out) = f (x * y) :=
   QuotientGroup.apply_out_mk (f := fun y ↦ f (x * y))
     (fun g _ hk ↦ by simp only [← mul_assoc, hf.mul_right _ hk]) y
 
-/-- The value of a Hecke function at `(x K).out⁻¹ * y` does not depend on the chosen
-representative of `x K`. -/
+/-- The value of a Hecke function at {lean}`(x : G ⧸ K).out⁻¹ * y` does not depend on the chosen
+representative of $`xK`. -/
 theorem Subgroup.IsHeckeFunction.apply_out_inv_mul {K : Subgroup G} {f : G → A}
     (hf : K.IsHeckeFunction f) (x y : G) : f ((x : G ⧸ K).out⁻¹ * y) = f (x⁻¹ * y) := by
   obtain ⟨⟨k, hk⟩, hout⟩ := QuotientGroup.mk_out_eq_mul K x
@@ -123,7 +134,7 @@ theorem Subgroup.IsHeckeFunction.smul {K : Subgroup G} {f : G → A}
   ⟨hf.finite_support.subset fun _ hq h0 ↦ hq (by simp [h0]),
     fun g k hk ↦ ⟨by simp [hf.mul_left g hk], by simp [hf.mul_right g hk]⟩⟩
 
-/-- The indicator function of `K` is a Hecke function. -/
+/-- The indicator function of {lean}`K` is a Hecke function. -/
 theorem Subgroup.isHeckeFunction_indicator_one (K : Subgroup G) :
     K.IsHeckeFunction (Set.indicator (K : Set G) (1 : G → A)) := by
   refine ⟨(Set.finite_singleton (QuotientGroup.mk (1 : G))).subset fun q hq ↦ ?_,
@@ -141,18 +152,19 @@ theorem Subgroup.isHeckeFunction_indicator_one (K : Subgroup G) :
     · have hgk : g * k ∉ (K : Set G) := fun h ↦ hg (by simpa using K.mul_mem h (K.inv_mem hk))
       simp [Set.indicator_of_notMem hgk, Set.indicator_of_notMem hg]
 
-/-- The Hecke operator attached to `f : G → A` on a representation `π : Representation A G W`,
-defined by summing `f q.out • π q.out v` over left cosets `q : G ⧸ K`. -/
+/-- The Hecke operator attached to $`f : G \to A` on a representation
+{lean}`π : Representation A G W`, defined by summing {lean}`fun q : G ⧸ K => f q.out • π q.out v`
+over left cosets $`q : G / K`. -/
 def Representation.heckeOp (π : Representation A G W) (K : Subgroup G) (f : G → A) (v : W) : W :=
   ∑ᶠ q : G ⧸ K, f q.out • π q.out v
 
-/-- Definitional unfolding of `Representation.heckeOp`. -/
+/-- Definitional unfolding of {name}`Representation.heckeOp`. -/
 theorem Representation.heckeOp_def (π : Representation A G W) (K : Subgroup G) (f : G → A) (v : W) :
     π.heckeOp K f v = ∑ᶠ q : G ⧸ K, f q.out • π q.out v :=
   (rfl)
 
-/-- On a `K`-fixed vector, the Hecke operator of a right `K`-invariant function can be computed
-using any section `s : G ⧸ K → G` of `QuotientGroup.mk`. -/
+/-- On a {lean}`K`-fixed vector, the Hecke operator of a right {lean}`K`-invariant function can be
+computed using any section $`s : G / K \to G` of {name}`QuotientGroup.mk`. -/
 theorem Representation.heckeOp_eq_finsum_of_mk {K : Subgroup G} (π : Representation A G W)
     {f : G → A} {v : W} (hf : ∀ g : G, ∀ k ∈ K, f (g * k) = f g) (hv : ∀ k ∈ K, π k v = v)
     (s : G ⧸ K → G) (hs : ∀ q : G ⧸ K, QuotientGroup.mk (s q) = q) :
@@ -163,8 +175,9 @@ theorem Representation.heckeOp_eq_finsum_of_mk {K : Subgroup G} (π : Representa
   rw [hs q] at hsq
   rw [hsq, hf _ _ hk, map_mul, mul_apply_eq_comp, hv k hk]
 
-/-- For `f` supported on finitely many left cosets of `K`, the bundled Hecke operator
-`Representation.heckeOperator π K f` applied to `v` is `Representation.heckeOp π K f v`. -/
+/-- For {lean}`f` supported on finitely many left cosets of {lean}`K`, the bundled Hecke operator
+{lean}`Representation.heckeOperator π K f` applied to {lean}`v` is
+{lean}`Representation.heckeOp π K f v`. -/
 theorem Representation.heckeOperator_apply_eq_heckeOp {K : Subgroup G} (π : Representation A G W)
     {f : G → A} (hf : {q : G ⧸ K | f q.out ≠ 0}.Finite) (v : W) :
     π.heckeOperator K f v = π.heckeOp K f v := by
@@ -205,7 +218,7 @@ theorem Representation.heckeOp_smul_left {K : Subgroup G} (π : Representation A
   simp only [heckeOp_def, Pi.smul_apply, smul_eq_mul, mul_smul]
   exact (map_finsum (LinearMap.lsmul A W c) (Function.HasFiniteSupport.smul_left hf _)).symm
 
-/-- The indicator function of `K` acts as the identity on `K`-fixed vectors. -/
+/-- The indicator function of {lean}`K` acts as the identity on {lean}`K`-fixed vectors. -/
 theorem Representation.heckeOp_indicator_one {K : Subgroup G} (π : Representation A G W) {v : W}
     (hv : ∀ k ∈ K, π k v = v) :
     π.heckeOp K (Set.indicator (K : Set G) 1) v = v := by
@@ -218,8 +231,8 @@ theorem Representation.heckeOp_indicator_one {K : Subgroup G} (π : Representati
       hq (QuotientGroup.out_mem_iff.1 hmem)
     simp [Set.indicator_of_notMem hout]
 
-/-- The Hecke operator of a bi-`K`-invariant function sends `K`-fixed vectors to `K`-fixed
-vectors. -/
+/-- The Hecke operator of a bi-{lean}`K`-invariant function sends {lean}`K`-fixed vectors to
+{lean}`K`-fixed vectors. -/
 theorem Representation.heckeOp_mem_fixed {K : Subgroup G} (π : Representation A G W) {f : G → A}
     {v : W} (hf : K.IsHeckeFunction f) (hv : ∀ k ∈ K, π k v = v) {k : G} (hk : k ∈ K) :
     π k (π.heckeOp K f v) = π.heckeOp K f v := by
@@ -240,8 +253,9 @@ private theorem apply_map_inv_of_doubleCoset {K : Subgroup G} {f : G → A}
   obtain ⟨a, ha, b, hb, hg⟩ := hτg g
   rw [hg, hf.mul_right _ hb, hf.mul_left _ ha]
 
-/-- If `τ : G ≃* G` sends every `g⁻¹` into `K * g * K`, then for any Hecke function `f` and ring
-endomorphism `σ : A →+* A`, the dual function `g ↦ σ (f g⁻¹)` is again a Hecke function. -/
+/-- If {lean}`τ : G ≃* G` sends every $`g^{-1}` into $`K \cdot g \cdot K`, then for any Hecke
+function {lean}`f` and ring endomorphism {lean}`σ : A →+* A`, the dual function
+{lean}`fun g ↦ σ (f g⁻¹)` is again a Hecke function. -/
 theorem Subgroup.IsHeckeFunction.dual {K : Subgroup G} {f : G → A} (hf : K.IsHeckeFunction f)
     (σ : A →+* A) (τ : G ≃* G) (hτg : ∀ g : G, ∃ a ∈ K, ∃ b ∈ K, τ g⁻¹ = a * g * b) :
     K.IsHeckeFunction (fun g ↦ σ (f g⁻¹)) := by
@@ -261,9 +275,10 @@ theorem Subgroup.IsHeckeFunction.dual {K : Subgroup G} {f : G → A} (hf : K.IsH
   rw [e.apply_symm_apply] at h1
   exact fun h0 ↦ hq (by dsimp only; rw [h1, h0, map_zero])
 
-/-- **Gelfand's trick (adjointness).** If `τ : G ≃* G` sends every `g⁻¹` into `K * g * K`, then
-for any Hecke function `f`, ring endomorphism `σ`, and `G`-invariant `σ`-sesquilinear pairing `B`,
-`B (π.heckeOp K f v) v' = B v (π'.heckeOp K (fun g ↦ σ (f g⁻¹)) v')`. -/
+/-- *Gelfand's trick (adjointness).* If {lean}`τ : G ≃* G` sends every $`g^{-1}` into
+$`K \cdot g \cdot K`, then for any Hecke function {lean}`f`, ring endomorphism {lean}`σ`, and
+{lean}`G`-invariant {lean}`σ`-sesquilinear pairing {lean}`B`,
+{lean}`B (π.heckeOp K f v) v' = B v (π'.heckeOp K (fun g ↦ σ (f g⁻¹)) v')`. -/
 theorem Subgroup.IsHeckeFunction.heckeOp_adjoint {K : Subgroup G} {f : G → A}
     (hf : K.IsHeckeFunction f) (τ : G ≃* G)
     (hτg : ∀ g : G, ∃ a ∈ K, ∃ b ∈ K, τ g⁻¹ = a * g * b)
@@ -301,12 +316,12 @@ theorem Subgroup.IsHeckeFunction.heckeOp_adjoint {K : Subgroup G} {f : G → A}
   refine (finsum_congr fun q ↦ ?_).trans (finsum_comp_equiv e)
   simp only [LinearMap.flip_apply, map_smulₛₗ, RingHom.id_apply, (hq_term q).1, (hq_term q).2]
 
-/-- The Hecke convolution of `f'` and `f` with respect to `K`:
-`(K.heckeConv f' f) x = ∑ᶠ q : G ⧸ K, f' q.out * f (q.out⁻¹ * x)`. -/
+/-- The Hecke convolution of {lean}`f'` and {lean}`f` with respect to {lean}`K`:
+{lean}`(K.heckeConv f' f) x = ∑ᶠ q : G ⧸ K, f' q.out * f (q.out⁻¹ * x)`. -/
 def Subgroup.heckeConv (K : Subgroup G) (f' f : G → A) (x : G) : A :=
   ∑ᶠ q : G ⧸ K, f' q.out * f (q.out⁻¹ * x)
 
-/-- Definitional unfolding of `Subgroup.heckeConv`. -/
+/-- Definitional unfolding of {name}`Subgroup.heckeConv`. -/
 theorem Subgroup.heckeConv_def (K : Subgroup G) (f' f : G → A) (x : G) :
     K.heckeConv f' f x = ∑ᶠ q : G ⧸ K, f' q.out * f (q.out⁻¹ * x) :=
   (rfl)
@@ -352,8 +367,8 @@ theorem Subgroup.heckeConv_smul_right (K : Subgroup G) {f' : G → A}
   simp only [heckeConv_def, Pi.smul_apply, smul_eq_mul, mul_left_comm _ c]
   exact (map_finsum (LinearMap.lsmul A A c) (Function.HasFiniteSupport.mul_left hf' _)).symm
 
-/-- The indicator function of `K` is a left unit for Hecke convolution on left `K`-invariant
-functions. -/
+/-- The indicator function of {lean}`K` is a left unit for Hecke convolution on left
+{lean}`K`-invariant functions. -/
 @[simp] theorem Subgroup.heckeConv_indicator_one_left {K : Subgroup G} {f : G → A}
     (hf : ∀ g : G, ∀ k ∈ K, f (k * g) = f g) :
     K.heckeConv (Set.indicator (K : Set G) 1) f = f := by
@@ -367,8 +382,8 @@ functions. -/
       hq (QuotientGroup.out_mem_iff.1 hmem)
     simp [Set.indicator_of_notMem hout]
 
-/-- The indicator function of `K` is a right unit for Hecke convolution on right `K`-invariant
-functions. -/
+/-- The indicator function of {lean}`K` is a right unit for Hecke convolution on right
+{lean}`K`-invariant functions. -/
 @[simp] theorem Subgroup.heckeConv_indicator_one_right {K : Subgroup G} {f' : G → A}
     (hf' : ∀ g : G, ∀ k ∈ K, f' (g * k) = f' g) :
     K.heckeConv f' (Set.indicator (K : Set G) 1) = f' := by
@@ -426,8 +441,8 @@ theorem Subgroup.IsHeckeFunction.heckeConv {K : Subgroup G} {f' f : G → A}
   · simp only [Subgroup.heckeConv_def]
     exact finsum_congr fun q ↦ by rw [← mul_assoc, hf.mul_right _ hk]
 
-/-- Composition of two Hecke operators on a `K`-fixed vector is the Hecke operator of their
-convolution, assuming finite coset support and right `K`-invariance of `f`. -/
+/-- Composition of two Hecke operators on a {lean}`K`-fixed vector is the Hecke operator of their
+convolution, assuming finite coset support and right {lean}`K`-invariance of {lean}`f`. -/
 theorem Representation.heckeOp_comp {K : Subgroup G} (π : Representation A G W)
     {f f' : G → A} {v : W}
     (hf_supp : {q : G ⧸ K | f q.out ≠ 0}.Finite)
@@ -478,7 +493,7 @@ theorem Representation.heckeOp_comp {K : Subgroup G} (π : Representation A G W)
     finsum_eq_sum_of_support_subset _ (s := hf'_supp.toFinset)
       (fun q hq ↦ hf'_supp.mem_toFinset.2 (left_ne_zero_of_mul hq))]
 
-/-- Composition of two Hecke operators on a `K`-fixed vector is the Hecke operator of their
+/-- Composition of two Hecke operators on a {lean}`K`-fixed vector is the Hecke operator of their
 convolution. -/
 theorem Subgroup.IsHeckeFunction.heckeOp_comp {K : Subgroup G} {π : Representation A G W}
     {f f' : G → A} {v : W} (hf : K.IsHeckeFunction f) (hf' : K.IsHeckeFunction f')
@@ -486,8 +501,8 @@ theorem Subgroup.IsHeckeFunction.heckeOp_comp {K : Subgroup G} {π : Representat
     π.heckeOp K f' (π.heckeOp K f v) = π.heckeOp K (K.heckeConv f' f) v :=
   π.heckeOp_comp hf.finite_support (fun g _ hk ↦ hf.mul_right g hk) hf'.finite_support hv
 
-/-- **Gelfand's trick (commutativity of convolution).** If `τ : G ≃* G` sends every `g⁻¹` into
-`K * g * K`, then Hecke convolution is commutative on Hecke functions. -/
+/-- *Gelfand's trick (commutativity of convolution).* If {lean}`τ : G ≃* G` sends every $`g^{-1}`
+into $`K \cdot g \cdot K`, then Hecke convolution is commutative on Hecke functions. -/
 theorem Subgroup.IsHeckeFunction.heckeConv_comm {K : Subgroup G} {f f' : G → A}
     (hf : K.IsHeckeFunction f) (hf' : K.IsHeckeFunction f') (τ : G ≃* G)
     (hτg : ∀ g : G, ∃ a ∈ K, ∃ b ∈ K, τ g⁻¹ = a * g * b) :
@@ -519,8 +534,8 @@ theorem Subgroup.IsHeckeFunction.heckeConv_comm {K : Subgroup G} {f f' : G → A
     rw [hmul, hf.mul_right _ (K.inv_mem hb)]
   rw [hf'_eq, hf_eq, mul_comm]
 
-/-- **Gelfand's trick (commutativity of operators).** If `τ : G ≃* G` sends every `g⁻¹` into
-`K * g * K`, then any two Hecke operators commute on `K`-fixed vectors. -/
+/-- *Gelfand's trick (commutativity of operators).* If {lean}`τ : G ≃* G` sends every $`g^{-1}` into
+$`K \cdot g \cdot K`, then any two Hecke operators commute on {lean}`K`-fixed vectors. -/
 theorem Subgroup.IsHeckeFunction.heckeOp_comm {K : Subgroup G} {π : Representation A G W}
     {f f' : G → A} {v : W} (hf : K.IsHeckeFunction f) (hf' : K.IsHeckeFunction f')
     (hv : ∀ k ∈ K, π k v = v) (τ : G ≃* G)

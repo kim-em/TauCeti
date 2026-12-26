@@ -10,41 +10,46 @@ public import TauCeti.Algebra.Category.ModuleCat.CartanMap.ProjectiveDimension
 public import TauCeti.RepresentationTheory.GrothendieckGroup.Quiver.ForgetGrading
 import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Idempotent.Specialization
 import TauCeti.RepresentationTheory.Quiver.PathAlgebra.StandardResolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Cartan maps of a path algebra and forgetting grading on projective `K₀`
+# The Cartan maps of a path algebra and forgetting grading on projective $`K_0`
 
-Let `Q` be a finite quiver whose path algebra `kQ` is finite-dimensional, so that `Q` is acyclic
-with finitely many arrows. Every finitely generated `kQ`-module has projective dimension at most
-one, so the resolution theorem applies to `kQ` with and without its path-length grading: both
-the Cartan map `K₀(proj kQ) → G₀(mod kQ)` and the graded Cartan map
-`K₀^gr(proj kQ) → G₀^gr(mod kQ)` are isomorphisms. The finite-resolution hypotheses proved here
-are the inputs of `TauCeti.cartanEquiv` and `TauCeti.gradedCartanEquiv`, whose inverses send a
-module to the alternating class of a finite projective resolution.
+Let $`Q` be a finite quiver whose path algebra $`kQ` is finite-dimensional, so that $`Q` is acyclic
+with finitely many arrows. Every finitely generated $`kQ`-module has projective dimension at most
+one, so the resolution theorem applies to $`kQ` with and without its path-length grading: both the
+Cartan map $`K_0(\operatorname{proj} kQ) \to G_0(\operatorname{mod} kQ)` and the graded Cartan map
+$`K_0^{\mathrm{gr}}(\operatorname{proj} kQ) \to G_0^{\mathrm{gr}}(\operatorname{mod} kQ)` are
+isomorphisms. The finite-resolution hypotheses proved here are the inputs of
+{name}`TauCeti.cartanEquiv` and {name}`TauCeti.gradedCartanEquiv`, whose inverses send a module to
+the alternating class of a finite projective resolution.
 
-Forgetting the grading identifies graded `G₀` specialized at `q = 1` with ordinary `G₀`
-(`TauCeti.PathAlgebra.gradedFiniteModulesForgetK0Equiv`). The same holds for the Grothendieck
-groups of finitely generated projectives: forgetting the grading identifies `K₀^gr(proj kQ)`
-specialized at `q = 1` with `K₀(proj kQ)`. This is the instance of
-`TauCeti.gradedIdempotentProjectiveForgetK0Equiv` for the vertex idempotents, which span the
+Forgetting the grading identifies graded $`G_0` specialized at $`q = 1` with ordinary $`G_0`
+({name}`TauCeti.PathAlgebra.gradedFiniteModulesForgetK0Equiv`). The same holds for the Grothendieck
+groups of finitely generated projectives: forgetting the grading identifies
+$`K_0^{\mathrm{gr}}(\operatorname{proj} kQ)` specialized at $`q = 1` with
+$`K_0(\operatorname{proj} kQ)`. This is the instance of
+{name}`TauCeti.gradedIdempotentProjectiveForgetK0Equiv` for the vertex idempotents, which span the
 degree-zero part of the path-length grading.
 
 ## Main results
 
-* `TauCeti.PathAlgebra.finiteModules_le_admitsFiniteResolution` and
-  `TauCeti.PathAlgebra.gradedFiniteModules_le_admitsFiniteResolution`: every finite module, graded
-  or not, has a finite resolution by finitely generated projectives.
-* `TauCeti.PathAlgebra.cartanMap_bijective` and `TauCeti.PathAlgebra.gradedCartanMap_bijective`:
-  both Cartan maps are bijective.
-* `TauCeti.PathAlgebra.gradedFiniteProjectiveModulesForgetK0Equiv`: specialization at `q = 1`
-  identifies graded and ordinary projective `K₀` through forgetting grading.
+* {forward}`TauCeti.PathAlgebra.finiteModules_le_admitsFiniteResolution` and
+  {forward}`TauCeti.PathAlgebra.gradedFiniteModules_le_admitsFiniteResolution`: every finite module,
+  graded or not, has a finite resolution by finitely generated projectives.
+* {forward}`TauCeti.PathAlgebra.cartanMap_bijective` and
+  {forward}`TauCeti.PathAlgebra.gradedCartanMap_bijective`: both Cartan maps are bijective.
+* {forward}`TauCeti.PathAlgebra.gradedFiniteProjectiveModulesForgetK0Equiv`: specialization at
+  $`q = 1` identifies graded and ordinary projective $`K_0` through forgetting grading.
 
 ## References
 
 * I. Assem, D. Simson and A. Skowroński, *Elements of the Representation Theory of Associative
   Algebras I*, Chapter III, Sections 2--3, for hereditary path algebras and the Cartan matrix.
-* Z. Dancso and A. Licata, *Koszul algebras and flow lattices*, Section 2.2, for graded
-  Grothendieck groups and specialization at `q = 1`.
+* Z. Dancso and A. Licata, _Koszul algebras and flow lattices_, Section 2.2, for graded
+  Grothendieck groups and specialization at $`q = 1`.
 -/
 
 public section
@@ -61,8 +66,8 @@ universe u v
 variable (k : Type (max u v)) (Q : Type u) [Field k] [Quiver.{v} Q]
   [Finite Q] [FiniteDimensional k (pathAlgebra k Q)]
 
-/-- **Every finitely generated module over a finite-dimensional path algebra has a finite
-resolution by finitely generated projectives**, the hypothesis of `TauCeti.cartanEquiv`. -/
+/-- *Every finitely generated module over a finite-dimensional path algebra has a finite
+resolution by finitely generated projectives*, the hypothesis of {name}`TauCeti.cartanEquiv`. -/
 theorem finiteModules_le_admitsFiniteResolution :
     ModuleCat.isFG (pathAlgebra k Q) ≤
       (ExactStructure.abelian (ModuleCat.{max u v} (pathAlgebra k Q))).admitsFiniteResolution
@@ -71,9 +76,9 @@ theorem finiteModules_le_admitsFiniteResolution :
   finiteModules_le_admitsFiniteResolution_of_finite_projectiveDimension fun M _ ↦
     ⟨1, hasProjectiveDimensionLT_two_pathAlgebra M⟩
 
-/-- **Every finite graded module over a finite-dimensional path algebra has a finite resolution
-by finite graded projectives**, for the path-length grading. This is the hypothesis of
-`TauCeti.gradedCartanEquiv`. -/
+/-- *Every finite graded module over a finite-dimensional path algebra has a finite resolution
+by finite graded projectives*, for the path-length grading. This is the hypothesis of
+{name}`TauCeti.gradedCartanEquiv`. -/
 theorem gradedFiniteModules_le_admitsFiniteResolution :
     gradedFiniteModules (integerGrade k Q) ≤
       (gradedModuleCanonicalExactStructure (integerGrade k Q)).admitsFiniteResolution
@@ -83,18 +88,19 @@ theorem gradedFiniteModules_le_admitsFiniteResolution :
   gradedFiniteModules_le_admitsFiniteResolution_of_finite_projectiveDimension fun M _ ↦
     ⟨1, hasProjectiveDimensionLT_two_pathAlgebra (GradedModuleCat.toModuleCat.obj M)⟩
 
-/-- **The Cartan map of a finite-dimensional path algebra is bijective**: `K₀(proj kQ)` and
-`G₀(mod kQ)` are identified by the inclusion of projectives. -/
+/-- *The Cartan map of a finite-dimensional path algebra is bijective*:
+$`K_0(\operatorname{proj} kQ)` and $`G_0(\operatorname{mod} kQ)` are identified by the inclusion of
+projectives. -/
 theorem cartanMap_bijective : Function.Bijective (cartanMap (pathAlgebra k Q)) :=
   TauCeti.cartanMap_bijective _ (finiteModules_le_admitsFiniteResolution k Q)
 
-/-- **The graded Cartan map of a finite-dimensional path algebra is bijective**, for the
+/-- *The graded Cartan map of a finite-dimensional path algebra is bijective*, for the
 path-length grading. -/
 theorem gradedCartanMap_bijective : Function.Bijective (gradedCartanMap (integerGrade k Q)) :=
   let _ := integerGradedAlgebra k Q
   TauCeti.gradedCartanMap_bijective _ (gradedFiniteModules_le_admitsFiniteResolution k Q)
 
-/-- **Forgetting grading is an isomorphism on projective `K₀` after specialization at `q = 1`**,
+/-- *Forgetting grading is an isomorphism on projective $`K_0` after specialization at $`q = 1`*,
 for a finite quiver whose path algebra is finite-dimensional. The forward map sends the
 specialized class of a finite graded projective to the class of its underlying module. -/
 def gradedFiniteProjectiveModulesForgetK0Equiv :
@@ -123,8 +129,8 @@ theorem gradedFiniteProjectiveModulesForgetK0Equiv_toLinearMap :
   let _ := Fintype.ofFinite Q
   gradedIdempotentProjectiveForgetK0Equiv_toLinearMap _ _ _ _
 
-/-- Forgetting the path-length grading is bijective on projective `K₀` after specialization at
-`q = 1`. -/
+/-- Forgetting the path-length grading is bijective on projective $`K_0` after specialization at
+$`q = 1`. -/
 theorem gradedFiniteProjectiveModulesForgetK0_bijective :
     Function.Bijective (gradedFiniteProjectiveModulesForgetK0 (integerGrade k Q)) := by
   rw [← gradedFiniteProjectiveModulesForgetK0Equiv_toLinearMap, LinearEquiv.coe_toLinearMap]

@@ -8,17 +8,21 @@ module
 public import TauCeti.RepresentationTheory.FDRep.Basic
 public import TauCeti.RepresentationTheory.Intertwining
 public import TauCeti.RepresentationTheory.Rep.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of finite representations through universe shrinking
 
-`FDRep.ofShrinkProdIso` identifies the componentwise product on module-finite carriers with
+{forward}`FDRep.ofShrinkProdIso` identifies the componentwise product on module-finite carriers with
 the categorical biproduct of their shrunk objects. This permits direct-sum arguments for
 carriers in different universes, retaining their actual actions. The comparison uses Mathlib's
-concrete product in `Rep` and the fully faithful forgetful functor, with its object endpoints
-identified explicitly by `FDRep.forget₂_obj`.
-For commutative coefficients, the target endpoints are fixed as the native `FDRep.ρ` objects
-when specializing the general-ring formula, so the comparisons do not need to unfold `ofShrink`.
+concrete product in {name}`Rep` and the fully faithful forgetful functor, with its object endpoints
+identified explicitly by {name}`FDRep.forget₂_obj`.
+For commutative coefficients, the target endpoints are fixed as the native {name}`FDRep.ρ` objects
+when specializing the general-ring formula, so the comparisons do not need to unfold
+{name}`FDRep.ofShrink`.
 -/
 
 public section
@@ -115,7 +119,7 @@ theorem ofShrinkProdIso_hom_snd_apply (v : ofShrink (π.prod ρ)) :
   rw [← heval, h]
   simp [e]
 
-/-- The first biproduct inclusion, followed by the inverse comparison, restores `(v, 0)`
+/-- The first biproduct inclusion, followed by the inverse comparison, restores $`(v, 0)`
 on the original carriers. -/
 @[simp]
 theorem ofShrinkProdIso_inl_inv_apply (v : ofShrink π) :
@@ -134,7 +138,7 @@ theorem ofShrinkProdIso_inl_inv_apply (v : ofShrink π) :
       ← comp_hom_hom_hom_apply, Iso.inv_hom_id_assoc, biprod.inl_snd]
     simp
 
-/-- The second biproduct inclusion, followed by the inverse comparison, restores `(0, v)`
+/-- The second biproduct inclusion, followed by the inverse comparison, restores $`(0, v)`
 on the original carriers. -/
 @[simp]
 theorem ofShrinkProdIso_inr_inv_apply (v : ofShrink ρ) :
@@ -153,10 +157,10 @@ theorem ofShrinkProdIso_inr_inv_apply (v : ofShrink ρ) :
       ← comp_hom_hom_hom_apply, Iso.inv_hom_id_assoc, biprod.inr_snd]
     simp
 
-/-- The representation carried by a biproduct in `FDRep` is the product of the
-representations carried by the factors. The biproduct hypotheses are explicit: at this
-generality (`R` a commutative ring, `G` a monoid) `HasBinaryBiproduct` for `FDRep` objects
-and for their shrinkings is not found by typeclass synthesis. -/
+/-- The representation carried by a biproduct in {name}`FDRep` is the product of the representations
+carried by the factors. The biproduct hypotheses are explicit: at this generality ({lean}`R` a
+commutative ring, {lean}`G` a monoid) {name}`HasBinaryBiproduct` for {name}`FDRep` objects and for
+their shrinkings is not found by typeclass synthesis. -/
 noncomputable def biprodEquivProd (X Y : FDRep R G) [HasBinaryBiproduct X Y]
     [HasBinaryBiproduct (ofShrink X.ρ) (ofShrink Y.ρ)] :
     Representation.Equiv (X ⊞ Y).ρ (Representation.prod X.ρ Y.ρ) :=

@@ -16,7 +16,7 @@ set_option doc.verso true
 
 Let $`\pi` be a continuous representation of a real Lie group $`G` on a normed space $`V`, and let
 $`X` and $`Y` be finite families of left-invariant derivations. The spaces
-`ContRepresentation.LieSmoothSpace I π X` and `ContRepresentation.LieSmoothSpace I π Y` have the
+{name}`ContRepresentation.LieSmoothSpace` of $`\pi` along $`X` and along $`Y` have the
 same elements, the smooth vectors of $`\pi`, with the topologies of the word seminorms along $`X`
 and along $`Y`.
 
@@ -30,7 +30,7 @@ equivalence: the topology of the smooth vectors does not depend on the basis.
 ## Main definitions
 
 * {forward}`ContRepresentation.LieSmoothSpace.changeFamily`: the identity of the smooth vectors, as
-  a linear equivalence `LieSmoothSpace I π X ≃ₗ[𝕜] LieSmoothSpace I π Y`.
+  a $`\Bbbk`-linear equivalence from the space along $`X` to the space along $`Y`.
 * {forward}`ContRepresentation.LieSmoothSpace.changeFamilyCLE`: the same map as a continuous linear
   equivalence, when $`X` and $`Y` span the same real subspace.
 * {forward}`ContRepresentation.LieSmoothSpace.basisCLE`: the continuous linear equivalence between

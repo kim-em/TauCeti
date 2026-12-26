@@ -7,44 +7,54 @@ module
 
 public import Mathlib.RepresentationTheory.FiniteIndex
 public import TauCeti.RepresentationTheory.RelativeNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting to a finite-index subgroup and coming back
 
-Let `S` be a subgroup of finite index in a group `G`. Coinduction from `S` to `G` is right adjoint
-to restriction (`Rep.resCoindAdjunction`), and, because the index is finite, also left adjoint to
-it (`Rep.coindResAdjunction`). For a `G`-representation `A` this gives two maps
+Let $`S` be a subgroup of finite index in a group $`G`. Coinduction from $`S` to $`G` is right
+adjoint to restriction ({name}`Rep.resCoindAdjunction`), and, because the index is finite, also left
+adjoint to it ({name}`Rep.coindResAdjunction`). For a $`G`-representation $`A` this gives two maps
 
-`A ⟶ Coind_S^G(Res_S A) ⟶ A`,
+$`A \longrightarrow \operatorname{Coind}_S^G(\operatorname{Res}_S A) \longrightarrow A`,
 
-the unit of the first adjunction, `a ↦ (g ↦ g • a)`, and the counit of the second, the *trace*
-`f ↦ ∑ g⁻¹ • f g` over representatives `g` of the right cosets of `S`. Their composite is
-multiplication by the index `[G : S]`. This is the identity behind the normalization
-`cor ∘ res = [G : S]` of group-cohomological corestriction.
+the unit of the first adjunction, $`a \mapsto (g \mapsto g \cdot a)`, and the counit of the second,
+the _trace_ $`f \mapsto \sum g^{-1} \cdot f(g)` over representatives $`g` of the right cosets of
+$`S`. Their composite is multiplication by the index $`[G : S]`. This is the identity behind the
+normalization $`\operatorname{cor} \circ \operatorname{res} = [G : S]` of group-cohomological
+corestriction.
 
-Because the index is finite, induction `Ind_S^G` is identified with coinduction
-(`Rep.indCoindIso`), and the same identity holds for the unit `A ⟶ Ind_S^G(Res_S A)` of
-restriction–induction followed by the counit `Ind_S^G(Res_S A) ⟶ A` of induction–restriction. That
-form is behind the normalization of the transfer in group homology.
+Because the index is finite, induction $`\operatorname{Ind}_S^G` is identified with coinduction
+({name}`Rep.indCoindIso`), and the same identity holds for the unit
+$`A \longrightarrow \operatorname{Ind}_S^G(\operatorname{Res}_S A)` of restriction–induction
+followed by the counit $`\operatorname{Ind}_S^G(\operatorname{Res}_S A) \longrightarrow A` of
+induction–restriction. That form is behind the normalization of the transfer in group homology.
 
 ## Main results
 
-* `Subgroup.coindResAdjunction_counit_app_hom_apply`: the trace sums `g⁻¹ • f g` over the
-  chosen representatives `g` of the right cosets of `S`; each summand depends only on the right
-  coset of `g` (`Subgroup.ρ_inv_coind_val_eq_of_rightRel`).
-* `TauCeti.Rep.resCoindAdjunction_unit_app_comp_coindResAdjunction_counit_app`: the composite of
-  the unit and the trace is `[G : S] • 𝟙 A`.
-* `TauCeti.Rep.resIndAdjunction_unit_app_comp_indResAdjunction_counit_app`: the same identity
-  with coinduction replaced by induction, through Mathlib's identification `Rep.indCoindIso`.
-* `Rep.coinvariantsMk_coindToInd_unit`: in the `G`-coinvariants of `Ind_S^G(Res_S A)`, the
-  unit `A ⟶ Ind_S^G(Res_S A)` sends `a` to the class of `1 ⊗ ∑_{q ∈ G ⧸ S} q⁻¹ • a`, the relative
-  transfer `Representation.relTransfer`.
-* `Representation.indCoindEquiv`: for a finite-index subgroup, `Rep.indToCoind` as an equivalence
-  of representations `ind S.subtype ρ ≃ coind S.subtype ρ`, with no universe constraint.
+* {forward}`Subgroup.coindResAdjunction_counit_app_hom_apply`: the trace sums $`g^{-1} \cdot f g`
+  over the chosen representatives $`g` of the right cosets of $`S`; each summand depends only on the
+  right coset of $`g` ({forward}`Subgroup.ρ_inv_coind_val_eq_of_rightRel`).
+* {forward}`TauCeti.Rep.resCoindAdjunction_unit_app_comp_coindResAdjunction_counit_app`: the
+  composite of the unit and the trace is $`[G : S] \cdot 𝟙 A`.
+* {forward}`TauCeti.Rep.resIndAdjunction_unit_app_comp_indResAdjunction_counit_app`: the same
+  identity with coinduction replaced by induction, through Mathlib's identification
+  {name}`Rep.indCoindIso`.
+* {forward}`Rep.coinvariantsMk_coindToInd_unit`: in the $`G`-coinvariants of
+  $`\operatorname{Ind}_S^G(\operatorname{Res}_S A)`, the unit
+  $`A \longrightarrow \operatorname{Ind}_S^G(\operatorname{Res}_S A)` sends $`a` to the class of
+  $`1 \otimes \sum_{q \in G / S} q^{-1} \cdot a`, the relative transfer
+  {name}`Representation.relTransfer`.
+* {forward}`Representation.indCoindEquiv`: for a finite-index subgroup, {name}`Rep.indToCoind` as an
+  equivalence of representations
+  $`\operatorname{ind}_{S}(\rho) \simeq \operatorname{coind}_{S}(\rho)` (induced along the inclusion
+  of $`S`), with no universe constraint.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Graduate Texts in Mathematics 87, Springer (1982),
+* K. S. Brown, _Cohomology of Groups_, Graduate Texts in Mathematics 87, Springer (1982),
   Chapter III, §9.
 -/
 
@@ -63,8 +73,9 @@ variable {k : Type u} {G : Type v} [CommRing k] [Group G] (S : Subgroup G) [S.Fi
 attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
 omit [S.FiniteIndex] in
-/-- The summand `y ↦ y⁻¹ • F y` of the trace depends only on the right coset `S y`: for `F` in
-`Coind_S^G(Res_S A)` and `y, y'` in the same right coset of `S`, `y⁻¹ • F y = y'⁻¹ • F y'`. -/
+/-- The summand $`y \mapsto y^{-1} \cdot F y` of the trace depends only on the right coset $`S y`:
+for {lean}`F` in $`\operatorname{Coind}_S^G(\operatorname{Res}_S A)` and $`y, y'` in the same right
+coset of {lean}`S`, $`y^{-1} \cdot F y = y'^{-1} \cdot F y'`. -/
 theorem ρ_inv_coind_val_eq_of_rightRel {A : Rep.{w} k G} (F : coind S.subtype (res S.subtype A))
     {y y' : G} (h : QuotientGroup.rightRel S y y') :
     A.ρ y⁻¹ (F.val y) = A.ρ y'⁻¹ (F.val y') := by
@@ -76,9 +87,10 @@ theorem ρ_inv_coind_val_eq_of_rightRel {A : Rep.{w} k G} (F : coind S.subtype (
   group
 
 open Classical in
-/-- **The trace as a sum over right cosets.** For a finite-index subgroup `S ≤ G`, the counit
-`Coind_S^G(Res_S A) ⟶ A` of coinduction–restriction sends `f` to `∑ g⁻¹ • f g`, the sum over the
-representatives `g = q.out` of the right cosets `q = S g`. -/
+/-- *The trace as a sum over right cosets.* For a finite-index subgroup $`S \le G`, the counit
+$`\operatorname{Coind}_S^G(\operatorname{Res}_S A) \longrightarrow A` of coinduction–restriction
+sends {lean}`f` to $`\sum g^{-1} \cdot f(g)`, the sum over the representatives
+$`g = \operatorname{out}(q)` of the right cosets $`q = S g`. -/
 theorem coindResAdjunction_counit_app_hom_apply (A : Rep.{max w u v} k G)
     (f : coind S.subtype (res S.subtype A)) :
     ((coindResAdjunction.{w, u, v} k S).counit.app A).hom f =
@@ -122,7 +134,7 @@ section Generators
 universe v w
 
 /-- Mathlib's induction-to-coinduction map sends a tensor generator to the function supported
-on its right coset, with value `a` at `g`. -/
+on its right coset, with value {lean}`a` at {lean}`g`. -/
 -- Keep the auxiliary-function equation for explicit rewriting: it exposes a decidability instance.
 theorem indToCoind_mk {k : Type u} {G : Type v} [CommRing k] [Group G] {S : Subgroup G}
     [DecidableRel (QuotientGroup.rightRel S)] {A : _root_.Rep.{w} k S} (g : G) (a : A) :
@@ -140,10 +152,10 @@ namespace Representation
 variable {k G V : Type*} [CommRing k] [Group G] [AddCommGroup V] [Module k V] {S : Subgroup G}
   [DecidableRel (QuotientGroup.rightRel S)] [S.FiniteIndex]
 
-/-- **Induction is coinduction for a finite-index subgroup**, as representations: Mathlib's map
-`Rep.indToCoind` from the tensor model `ind S.subtype ρ` to the function model
-`coind S.subtype ρ`, with inverse `Rep.coindToInd`. Unlike `Rep.indCoindIso`, this places no
-universe constraint on `V`. -/
+/-- *Induction is coinduction for a finite-index subgroup*, as representations: Mathlib's map
+{name}`Rep.indToCoind` from the tensor model {lean}`ind S.subtype ρ` to the function model
+{lean}`coind S.subtype ρ`, with inverse {name}`Rep.coindToInd`. Unlike {name}`Rep.indCoindIso`, this
+places no universe constraint on {lean}`V`. -/
 noncomputable def indCoindEquiv (ρ : Representation k S V) :
     Equiv (ind S.subtype ρ) (coind S.subtype ρ) :=
   .mk (LinearEquiv.ofLinearMap (_root_.Rep.of ρ).indToCoind (_root_.Rep.of ρ).coindToInd
@@ -158,13 +170,13 @@ noncomputable def indCoindEquiv (ρ : Representation k S V) :
       exact (_root_.Rep.indToCoindAux_fst_mul_inv (A := _root_.Rep.of ρ) w g x v).trans
         (congrFun (TauCeti.indToCoind_mk (A := _root_.Rep.of ρ) w v) (x * g)).symm
 
-/-- `indCoindEquiv` is Mathlib's comparison map `Rep.indToCoind`. -/
+/-- {name}`indCoindEquiv` is Mathlib's comparison map {name}`Rep.indToCoind`. -/
 @[simp]
 theorem indCoindEquiv_apply (ρ : Representation k S V) (x : IndV S.subtype ρ) :
     indCoindEquiv ρ x = (_root_.Rep.of ρ).indToCoind x :=
   (rfl)
 
-/-- The inverse of `indCoindEquiv` is Mathlib's map `Rep.coindToInd`. -/
+/-- The inverse of {name}`indCoindEquiv` is Mathlib's map {name}`Rep.coindToInd`. -/
 @[simp]
 theorem indCoindEquiv_symm_apply (ρ : Representation k S V) (F : coindV S.subtype ρ) :
     (indCoindEquiv ρ).symm F = (_root_.Rep.of ρ).coindToInd F :=
@@ -181,9 +193,10 @@ variable {k G : Type u} [CommRing k] [Group G] (S : Subgroup G) [S.FiniteIndex]
 attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
 open Classical in
-/-- **Unit followed by trace is the index.** For a finite-index subgroup `S ≤ G`, the unit
-`A ⟶ Coind_S^G(Res_S A)` of restriction–coinduction followed by the counit
-`Coind_S^G(Res_S A) ⟶ A` of coinduction–restriction is multiplication by `[G : S]`. -/
+/-- *Unit followed by trace is the index.* For a finite-index subgroup $`S \le G`, the unit
+$`A \longrightarrow \operatorname{Coind}_S^G(\operatorname{Res}_S A)` of restriction–coinduction
+followed by the counit $`\operatorname{Coind}_S^G(\operatorname{Res}_S A) \longrightarrow A` of
+coinduction–restriction is multiplication by $`[G : S]`. -/
 theorem resCoindAdjunction_unit_app_comp_coindResAdjunction_counit_app
     (A : Rep.{u} k G) :
     (resCoindAdjunction k S.subtype).unit.app A ≫ (coindResAdjunction.{u, u, u} k S).counit.app A =
@@ -215,9 +228,11 @@ theorem resCoindAdjunction_unit_app_comp_coindResAdjunction_counit_app
     rfl
 
 open Classical in
-/-- **Unit followed by counit is the index, for induction.** For a finite-index subgroup `S ≤ G`,
-the unit `A ⟶ Ind_S^G(Res_S A)` of restriction–induction followed by the counit
-`Ind_S^G(Res_S A) ⟶ A` of induction–restriction is multiplication by `[G : S]`. -/
+/-- *Unit followed by counit is the index, for induction.* For a finite-index subgroup $`S \le G`,
+the unit $`A \longrightarrow \operatorname{Ind}_S^G(\operatorname{Res}_S A)` of
+restriction–induction followed by the counit
+$`\operatorname{Ind}_S^G(\operatorname{Res}_S A) \longrightarrow A` of induction–restriction is
+multiplication by $`[G : S]`. -/
 @[reassoc]
 theorem resIndAdjunction_unit_app_comp_indResAdjunction_counit_app (A : Rep.{u} k G) :
     (resIndAdjunction.{u, u, u} k S).unit.app A ≫ (indResAdjunction k S.subtype).counit.app A =
@@ -267,11 +282,13 @@ private theorem coinvariantsMk_indVMk_one_apply (S : Subgroup G) (A : Rep k S) (
   rw [hbal, coinvariantsMk_indVMk]
 
 open scoped Classical in
-/-- **The unit of `Res ⊣ Ind`, read in coinvariants, is the relative transfer.** For a
-finite-index subgroup `S ≤ G`, the unit `M ⟶ Ind_S^G Res_S M` sends `m` to `∑ᵢ ⟦gᵢ ⊗ gᵢ • m⟧` over
-right coset representatives `gᵢ`; in the `G`-coinvariants of `Ind_S^G Res_S M` this is the class
-of `⟦1 ⊗ ∑_{q ∈ G ⧸ S} q⁻¹ • m⟧`. The right coset `S g` is matched with the left coset `g⁻¹ S`,
-and each summand depends only on its coset. -/
+/-- *The unit of $`\operatorname{Res} \dashv \operatorname{Ind}`, read in coinvariants, is the
+relative transfer.* For a finite-index subgroup $`S \le G`, the unit
+$`M \longrightarrow \operatorname{Ind}_S^G \operatorname{Res}_S M` sends {lean}`m` to
+$`\sum_i [g_i \otimes g_i \cdot m]` over right coset representatives $`g_i`; in the
+{lean}`G`-coinvariants of $`\operatorname{Ind}_S^G \operatorname{Res}_S M` this is the class of
+$`[1 \otimes \sum_{q \in G / S} q^{-1} \cdot m]`. The right coset $`S g` is matched with the left
+coset $`g^{-1} S`, and each summand depends only on its coset. -/
 theorem coinvariantsMk_coindToInd_unit (M : Rep k G) (S : Subgroup G) [S.FiniteIndex]
     (m : M.V) :
     Representation.Coinvariants.mk (Representation.ind S.subtype (res S.subtype M).ρ)

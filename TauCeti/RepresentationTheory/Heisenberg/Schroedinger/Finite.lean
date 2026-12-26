@@ -15,17 +15,19 @@ import Mathlib.RepresentationTheory.Maschke
 import TauCeti.LinearAlgebra.PerfectPairing.Finite
 import TauCeti.RepresentationTheory.Irreducible
 
+set_option doc.verso true
+
 /-!
 # The finite Schrödinger model
 
-For a perfect pairing `B : X × Y → k` over a finite field and a nontrivial additive character
-`ψ : k → K`, the Schrödinger representation on `X → K` has character `|X| ψ(t)` at `(t, 0)`
-and zero elsewhere. It is irreducible when the coefficient field `K` has characteristic zero.
-The character need not be injective: a nonzero linear functional onto `k` detects a nontrivial
-value of `ψ`, including over nonprime finite fields.
+For a perfect pairing $`B : X \times Y \to k` over a finite field and a nontrivial additive
+character $`\psi : k \to K`, the Schrödinger representation on $`X \to K` has character
+$`|X| \psi(t)` at $`(t, 0)` and zero elsewhere. It is irreducible when the coefficient field $`K`
+has characteristic zero. The character need not be injective: a nonzero linear functional onto $`k`
+detects a nontrivial value of $`\psi`, including over nonprime finite fields.
 
 We use the existing polarized and half-form representations. The polarized model needs no
-restriction on the characteristic of `k`; the half-form model requires `2` invertible. The
+restriction on the characteristic of $`k`; the half-form model requires $`2` invertible. The
 irreducibility of the explicit model supplies the representation whose symplectic transports
 are compared by the finite Stone–von Neumann theorem in constructing Weil operators.
 
@@ -94,8 +96,9 @@ variable {k X Y K : Type*} [Field k] [AddCommGroup X] [Module k X]
   (B : X →ₗ[k] Y →ₗ[k] k) (ψ : AddChar k K)
 
 open scoped Classical in
-/-- For a right-separating pairing and a nontrivial additive character `ψ`, the finite polarized
-Schrödinger character is supported on the coefficient subgroup, where it equals `|X| ψ(t)`. -/
+/-- For a right-separating pairing and a nontrivial additive character {lean}`ψ`, the finite
+polarized Schrödinger character is supported on the coefficient subgroup, where it equals
+$`|X| \psi(t)`. -/
 @[simp]
 theorem character_polarizedSchroedinger_eq_ite (hB : B.SeparatingRight) (hψ : ψ ≠ 1)
     (p : B.polarizedForm.bilinearFactorSet.Extension) :
@@ -132,8 +135,8 @@ theorem character_polarizedSchroedinger_eq_ite (hB : B.SeparatingRight) (hψ : �
     simp [hx, hp]
 
 open scoped Classical in
-/-- For a right-separating pairing and a nontrivial additive character `ψ`, the half-form
-Schrödinger character is `|X| ψ(t)` on `(t, 0)` and zero elsewhere. -/
+/-- For a right-separating pairing and a nontrivial additive character {lean}`ψ`, the half-form
+Schrödinger character is $`|X| \psi(t)` on $`(t, 0)` and zero elsewhere. -/
 @[simp]
 theorem character_schroedinger_eq_ite [Invertible (2 : k)] (hB : B.SeparatingRight)
     (hψ : ψ ≠ 1)
@@ -197,7 +200,7 @@ theorem isIrreducible_polarizedSchroedinger (hψ : ψ ≠ 1) :
   exact_mod_cast h.symm
 
 /-- The half-form Schrödinger representation is irreducible over a coefficient field of
-characteristic zero for a perfect pairing over a finite field with `2` invertible. -/
+characteristic zero for a perfect pairing over a finite field with $`2` invertible. -/
 theorem isIrreducible_schroedinger [Invertible (2 : k)] (hψ : ψ ≠ 1) :
     (B.schroedinger ψ K).IsIrreducible := by
   have h := (B.polarizedForm.polarizationEquiv.isIrreducible_comp_equiv_iff

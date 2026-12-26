@@ -17,10 +17,10 @@ set_option doc.verso true
 
 A continuous real functional on the word-seminorm space factors through one finite derived-word jet
 ({forward}`ContRepresentation.LieSmoothSpace.exists_comp_wordJet_eq`). The factor is a continuous
-real functional on the whole finite product `BoundedWord ι k → V` of copies of the ambient normed
-space, not only on the range of the jet. So a property of maps into $`V` that is preserved by finite
-products and continuous linear maps, such as smoothness of an orbit, passes from the coordinates of
-the jet to the original functional.
+real functional on the whole finite product $`\operatorname{BoundedWord}(\iota, k) \to V` of copies
+of the ambient normed space, not only on the range of the jet. So a property of maps into $`V` that
+is preserved by finite products and continuous linear maps, such as smoothness of an orbit, passes
+from the coordinates of the jet to the original functional.
 
 First {name}`Seminorm.bound_of_continuous` controls the functional by finitely many
 word seminorms. Hahn–Banach then extends its factor on the range of the jet

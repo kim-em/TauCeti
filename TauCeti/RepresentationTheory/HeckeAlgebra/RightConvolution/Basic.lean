@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.HeckeAlgebra.FiniteConvolution
 public import TauCeti.RepresentationTheory.HeckeAlgebra.Level
 
+set_option doc.verso true
+
 /-!
 # Right convolution on the finite coset permutation representation
 
@@ -24,9 +26,9 @@ namespace Subgroup.HeckeFunctionAlgebra
 
 variable {G : Type*} [Group G] {K : Subgroup G}
 
-/-- When the group order is nonzero in `k`, the operator `toRightConvolutionAlgEquiv f`
+/-- When the group order is nonzero in {lean}`k`, the operator {lean}`toRightConvolutionAlgEquiv f`
 acts by normalized convolution of the coset-constant lift of the input with
-`f.toNormalizedFunction`. -/
+{lean}`f.toNormalizedFunction`. -/
 theorem coeff_unop_toRightConvolutionAlgEquiv_apply_eq_normalizedConvolution {k : Type*}
     [Field k] [Fintype G]
     (hG : (Fintype.card G : k) ≠ 0) (f : K.HeckeFunctionAlgebra k) (v : k[G ⧸ K]) (x : G) :

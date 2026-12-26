@@ -8,69 +8,76 @@ module
 public import TauCeti.Analysis.InnerProductSpace.BilinearForm.Basic
 public import TauCeti.RepresentationTheory.Continuous.Square.Basic
 public import TauCeti.RepresentationTheory.InvariantForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant tensors and invariant bilinear forms
 
-On an inner product space the inner product turns a tensor `t` of the tensor square `V ⊗[𝕜] V` into
-the bilinear form `B_t (v, w) = ⟪t, v ⊗ₜ w⟫`, `TauCeti.BilinForm.ofTensor`, built in
-`TauCeti/Analysis/InnerProductSpace/BilinearForm/Basic.lean` together with its injectivity, its
-surjectivity **in finite dimensions** -- only there is it an identification of the tensor square
-with all of `BilinForm 𝕜 V` -- and the fact that it carries the symmetric tensors to the symmetric
-forms and the antisymmetric tensors to the alternating ones.
+On an inner product space the inner product turns a tensor $`t` of the tensor square
+$`V \otimes_{\mathbb{k}} V` into the bilinear form $`B_t(v, w) = \langle t, v \otimes w \rangle`,
+{name}`TauCeti.BilinForm.ofTensor`, built in
+{module}`TauCeti.Analysis.InnerProductSpace.BilinearForm.Basic` together with its injectivity, its
+surjectivity *in finite dimensions* -- only there is it an identification of the tensor square with
+all of $`\operatorname{BilinForm}(\mathbb{k}, V)` -- and the fact that it carries the symmetric
+tensors to the symmetric forms and the antisymmetric tensors to the alternating ones.
 
-This file makes that construction **equivariant**: for a **unitary** representation `π`, the
-invariants of the tensor square `π ⊗ π` become the invariant forms of `π`, in the sense of
-`TauCeti.Representation.IsInvariantForm`. Together with the symmetry dictionary this says that the
-two eigenspaces of the flip that
-`TauCeti/RepresentationTheory/Continuous/Square/Invariants.lean` counts are, invariant vector by
-invariant vector, the invariant symmetric and the invariant alternating forms. That is the
+This file makes that construction *equivariant*: for a *unitary* representation $`\pi`, the
+invariants of the tensor square $`\pi \otimes \pi` become the invariant forms of $`\pi`, in the
+sense of {name}`TauCeti.Representation.IsInvariantForm`. Together with the symmetry dictionary this
+says that the two eigenspaces of the flip that
+{module -checked}`TauCeti.RepresentationTheory.Continuous.Square.Invariants` counts are, invariant
+vector by invariant vector, the invariant symmetric and the invariant alternating forms. That is the
 dictionary the compact-group Frobenius-Schur trichotomy is read off from in
-`TauCeti/RepresentationTheory/Compact/FrobeniusSchur/InvariantForm.lean`; it is the analytic
-counterpart of `TauCeti/LinearAlgebra/BilinearForm/Squares.lean`, which does the same job for
-finite groups through the dual of the symmetric and exterior powers rather than through an inner
-product.
+{module -checked}`TauCeti.RepresentationTheory.Compact.FrobeniusSchur.InvariantForm`; it is the
+analytic counterpart of {module -checked}`TauCeti.LinearAlgebra.BilinearForm.Squares`, which does
+the same job for finite groups through the dual of the symmetric and exterior powers rather than
+through an inner product.
 
-Nothing here needs a topology on `G`, a measure, compactness, or even inverses: the acting object
-is a monoid, and unitarity is the only hypothesis on `π`. It is what makes the dictionary
-equivariant: `π g ⊗ π g` preserves the inner product of the tensor square, so moving it across
-`⟪t, v ⊗ₜ w⟫` costs nothing. It is also all the converse needs -- invariance of the form of `t`
-says that `⟪t, (π ⊗ π) g s⟫ = ⟪t, s⟫` on the pure tensors, hence on all of the tensor square, and
-an operator preserving the inner product and fixing `⟪t, -⟫` fixes `t` itself. Only the statements
-identifying **every** form as the form of a tensor ask for finite dimensions, and they ask for it
-through `TauCeti.BilinForm.ofTensor_surjective`.
+Nothing here needs a topology on $`G`, a measure, compactness, or even inverses: the acting object
+is a monoid, and unitarity is the only hypothesis on $`\pi`. It is what makes the dictionary
+equivariant: $`\pi g \otimes \pi g` preserves the inner product of the tensor square, so moving it
+across $`\langle t, v \otimes w \rangle` costs nothing. It is also all the converse needs --
+invariance of the form of $`t` says that
+$`\langle t, (\pi \otimes \pi)(g)(s) \rangle = \langle t, s \rangle` on the pure tensors, hence on
+all of the tensor square, and an operator preserving the inner product and fixing
+$`\langle t, - \rangle` fixes $`t` itself. Only the statements identifying *every* form as the form
+of a tensor ask for finite dimensions, and they ask for it through
+{name}`TauCeti.BilinForm.ofTensor_surjective`.
 
 ## Main definitions
 
-* `ContRepresentation.invariantsEquivInvariantForms`: in finite dimensions, the invariants of the
-  tensor square **are** the invariant forms, conjugate-linearly.
-* `ContRepresentation.symmetricSquareInvariantsEquivSymmetricInvariantForms` and
-  `ContRepresentation.exteriorSquareInvariantsEquivAlternatingInvariantForms`: the same for the two
-  squares, whose invariants are the invariant **symmetric**, respectively **alternating**, forms.
+* {forward}`ContRepresentation.invariantsEquivInvariantForms`: in finite dimensions, the invariants
+  of the tensor square *are* the invariant forms, conjugate-linearly.
+* {forward}`ContRepresentation.symmetricSquareInvariantsEquivSymmetricInvariantForms` and
+  {forward}`ContRepresentation.exteriorSquareInvariantsEquivAlternatingInvariantForms`: the same for
+  the two squares, whose invariants are the invariant *symmetric*, respectively *alternating*,
+  forms.
 
 ## Main statements
 
-* `ContRepresentation.isInvariantForm_ofTensor_iff`: the form of a tensor is invariant for a unitary
-  representation exactly when the tensor is invariant for the tensor square.
-* `ContRepresentation.map_ofTensor_invariants`: the same statement for the two spaces, rather than
-  vector by vector.
-* `ContRepresentation.exists_isInvariantForm_isSymm_ne_zero_iff` and
-  `ContRepresentation.exists_isInvariantForm_isAlt_ne_zero_iff`: **a nonzero invariant symmetric,
-  respectively alternating, form exists exactly when the symmetric, respectively exterior, square
-  has a nonzero invariant tensor.**
+* {forward}`ContRepresentation.isInvariantForm_ofTensor_iff`: the form of a tensor is invariant for
+  a unitary representation exactly when the tensor is invariant for the tensor square.
+* {forward}`ContRepresentation.map_ofTensor_invariants`: the same statement for the two spaces,
+  rather than vector by vector.
+* {forward}`ContRepresentation.exists_isInvariantForm_isSymm_ne_zero_iff` and
+  {forward}`ContRepresentation.exists_isInvariantForm_isAlt_ne_zero_iff`: *a nonzero invariant
+  symmetric, respectively alternating, form exists exactly when the symmetric, respectively
+  exterior, square has a nonzero invariant tensor.*
 
 ## Implementation notes
 
 The two equivalences for the squares are two readings of one argument, which is why they are both
-read off the private `ContRepresentation.invariantsEquivOfMemIff`, stated for an arbitrary
+read off the private {forward}`ContRepresentation.invariantsEquivOfMemIff`, stated for an arbitrary
 subrepresentation of the tensor square cut out by a property of the corresponding forms. The last
 two statements carry no argument of their own: an equivalence identifies the two nontriviality
-statements, and a submodule is nontrivial exactly when it is not `⊥`.
+statements, and a submodule is nontrivial exactly when it is not $`\bot`.
 
 ## References
 
-The mathematical development follows Daniel Bump, *Lie Groups*, second edition, Chapter 2,
-and T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+The mathematical development follows Daniel Bump, _Lie Groups_, second edition, Chapter 2,
+and T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
 Chapter II.
 -/
 
@@ -89,8 +96,8 @@ namespace ContRepresentation
 variable {𝕜 G V : Type*} [RCLike 𝕜] [Monoid G]
   [NormedAddCommGroup V] [InnerProductSpace 𝕜 V] (π : ContRepresentation 𝕜 G V)
 
-/-- **The form of an invariant tensor is invariant.** Moving `π g ⊗ π g` across the inner product
-costs nothing because the representation is unitary. -/
+/-- *The form of an invariant tensor is invariant.* Moving $`\pi g \otimes \pi g` across the inner
+product costs nothing because the representation is unitary. -/
 private theorem isInvariantForm_ofTensor (hπ : IsUnitary π) {t : V ⊗[𝕜] V}
     (ht : t ∈ (tprod π π).invariants) :
     Representation.IsInvariantForm π.toRepresentation (BilinForm.ofTensor t) := by
@@ -102,10 +109,11 @@ private theorem isInvariantForm_ofTensor (hπ : IsUnitary π) {t : V ⊗[𝕜] V
     _ = ⟪t, v ⊗ₜ[𝕜] w⟫_𝕜 := (hπ.tprod hπ).inner_map_map g t (v ⊗ₜ[𝕜] w)
     _ = BilinForm.ofTensor t v w := (BilinForm.ofTensor_apply t v w).symm
 
-/-- **A tensor whose form is invariant is invariant.** Invariance of the form says exactly that
-`⟪t, (π ⊗ π) g s⟫ = ⟪t, s⟫` for a pure tensor `s`, hence -- both sides being linear in `s` -- for
-every `s`. Taking `s = t` and expanding the inner square of `(π ⊗ π) g t - t` then makes that
-difference vanish, because `(π ⊗ π) g` also preserves the inner product. -/
+/-- *A tensor whose form is invariant is invariant.* Invariance of the form says exactly that
+$`\langle t, (\pi \otimes \pi)(g)(s) \rangle = \langle t, s \rangle` for a pure tensor $`s`, hence
+-- both sides being linear in $`s` -- for every $`s`. Taking $`s = t` and expanding the inner square
+of $`(\pi \otimes \pi) g t - t` then makes that difference vanish, because $`(\pi \otimes \pi) g`
+also preserves the inner product. -/
 private theorem mem_invariants_of_isInvariantForm_ofTensor (hπ : IsUnitary π) {t : V ⊗[𝕜] V}
     (hB : Representation.IsInvariantForm π.toRepresentation (BilinForm.ofTensor t)) :
     t ∈ (tprod π π).invariants := by
@@ -124,18 +132,18 @@ private theorem mem_invariants_of_isInvariantForm_ofTensor (hπ : IsUnitary π) 
     (hπ.tprod hπ).inner_map_map g t t, hleft, key t]
   ring
 
-/-- **The form of a tensor is invariant exactly when the tensor is invariant.** This is a statement
-about one tensor at a time; that *every* invariant form is the form of an invariant tensor is
-`ContRepresentation.map_ofTensor_invariants`, which needs finite dimensions. -/
+/-- *The form of a tensor is invariant exactly when the tensor is invariant.* This is a statement
+about one tensor at a time; that _every_ invariant form is the form of an invariant tensor is
+{forward}`ContRepresentation.map_ofTensor_invariants`, which needs finite dimensions. -/
 @[simp, grind =]
 theorem isInvariantForm_ofTensor_iff (hπ : IsUnitary π) {t : V ⊗[𝕜] V} :
     Representation.IsInvariantForm π.toRepresentation (BilinForm.ofTensor t) ↔
       t ∈ (tprod π π).invariants :=
   ⟨mem_invariants_of_isInvariantForm_ofTensor π hπ, isInvariantForm_ofTensor π hπ⟩
 
-/-- **The invariant tensors of the tensor square are exactly the invariant forms**, as submodules:
-the image of the invariants under `TauCeti.BilinForm.ofTensor` is
-`TauCeti.Representation.invariantForms`. -/
+/-- *The invariant tensors of the tensor square are exactly the invariant forms*, as submodules:
+the image of the invariants under {name}`TauCeti.BilinForm.ofTensor` is
+{name}`TauCeti.Representation.invariantForms`. -/
 theorem map_ofTensor_invariants [FiniteDimensional 𝕜 V] (hπ : IsUnitary π) :
     Submodule.map (BilinForm.ofTensor : V ⊗[𝕜] V →ₛₗ[starRingEnd 𝕜] BilinForm 𝕜 V)
         (tprod π π).invariants = Representation.invariantForms π.toRepresentation := by
@@ -146,8 +154,8 @@ theorem map_ofTensor_invariants [FiniteDimensional 𝕜 V] (hπ : IsUnitary π) 
     exact ⟨t, (isInvariantForm_ofTensor_iff π hπ).mp
       (Representation.mem_invariantForms.mp hB), rfl⟩
 
-/-- **The invariants of the tensor square are the invariant forms**, conjugate-linearly: the
-equivalence `TauCeti.BilinForm.ofTensorEquiv` restricted to the invariants. -/
+/-- *The invariants of the tensor square are the invariant forms*, conjugate-linearly: the
+equivalence {name}`TauCeti.BilinForm.ofTensorEquiv` restricted to the invariants. -/
 noncomputable def invariantsEquivInvariantForms [FiniteDimensional 𝕜 V] (hπ : IsUnitary π) :
     (tprod π π).invariants ≃ₛₗ[starRingEnd 𝕜]
       Representation.invariantForms π.toRepresentation :=
@@ -161,9 +169,9 @@ theorem coe_invariantsEquivInvariantForms_apply [FiniteDimensional 𝕜 V] (hπ 
       BilinForm.ofTensor (t : V ⊗[𝕜] V) := by
   simp [invariantsEquivInvariantForms]
 
-/-- The invariant forms with a property `P` are the image of the invariants of the subrepresentation
-of the tensor square that `P` cuts out. Both squares are such a subrepresentation, for `P = IsSymm`
-and for `P = IsAlt`. -/
+/-- The invariant forms with a property {lean}`P` are the image of the invariants of the
+subrepresentation of the tensor square that {lean}`P` cuts out. Both squares are such a
+subrepresentation, for {lean}`P = BilinForm.IsSymm` and for {lean}`P = BilinForm.IsAlt`. -/
 private theorem map_ofTensor_map_subtype_invariants [FiniteDimensional 𝕜 V] (hπ : IsUnitary π)
     {W : Submodule 𝕜 (V ⊗[𝕜] V)} {σ : ContRepresentation 𝕜 G W}
     (hσ : ∀ x : W, x ∈ σ.invariants ↔ (x : V ⊗[𝕜] V) ∈ (tprod π π).invariants)
@@ -182,7 +190,7 @@ private theorem map_ofTensor_map_subtype_invariants [FiniteDimensional 𝕜 V] (
       (hσ _).mpr ((isInvariantForm_ofTensor_iff π hπ).mp hBinv), rfl⟩, rfl⟩
 
 /-- The invariants of such a subrepresentation, conjugate-linearly, as the invariant forms with the
-property `P` that cuts it out. -/
+property {lean}`P` that cuts it out. -/
 private noncomputable def invariantsEquivOfMemIff [FiniteDimensional 𝕜 V] (hπ : IsUnitary π)
     {W : Submodule 𝕜 (V ⊗[𝕜] V)} {σ : ContRepresentation 𝕜 G W}
     (hσ : ∀ x : W, x ∈ σ.invariants ↔ (x : V ⊗[𝕜] V) ∈ (tprod π π).invariants)
@@ -198,7 +206,7 @@ private noncomputable def invariantsEquivOfMemIff [FiniteDimensional 𝕜 V] (h�
         exact map_ofTensor_map_subtype_invariants π hπ hσ hP hS))
 
 /-- The form underlying an invariant tensor of such a subrepresentation, which is what the two
-`@[simp]` lemmas below record for the two squares. -/
+{attr}`@[simp]` lemmas below record for the two squares. -/
 private theorem coe_invariantsEquivOfMemIff_apply [FiniteDimensional 𝕜 V] (hπ : IsUnitary π)
     {W : Submodule 𝕜 (V ⊗[𝕜] V)} {σ : ContRepresentation 𝕜 G W}
     (hσ : ∀ x : W, x ∈ σ.invariants ↔ (x : V ⊗[𝕜] V) ∈ (tprod π π).invariants)
@@ -211,8 +219,8 @@ private theorem coe_invariantsEquivOfMemIff_apply [FiniteDimensional 𝕜 V] (h�
       BilinForm.ofTensor ((x : W) : V ⊗[𝕜] V) := by
   simp [invariantsEquivOfMemIff]
 
-/-- **The invariants of the symmetric square are the invariant symmetric forms**,
-conjugate-linearly: the equivalence `TauCeti.BilinForm.ofTensorEquiv` restricted to them. -/
+/-- *The invariants of the symmetric square are the invariant symmetric forms*,
+conjugate-linearly: the equivalence {name}`TauCeti.BilinForm.ofTensorEquiv` restricted to them. -/
 noncomputable def symmetricSquareInvariantsEquivSymmetricInvariantForms [FiniteDimensional 𝕜 V]
     (hπ : IsUnitary π) :
     (symmetricSquare π).invariants ≃ₛₗ[starRingEnd 𝕜]
@@ -227,8 +235,8 @@ theorem coe_symmetricSquareInvariantsEquivSymmetricInvariantForms_apply [FiniteD
       BilinForm.ofTensor ((x : symmetricTensors 𝕜 V) : V ⊗[𝕜] V) :=
   coe_invariantsEquivOfMemIff_apply π hπ _ _ _ x
 
-/-- **The invariants of the exterior square are the invariant alternating forms**,
-conjugate-linearly: the equivalence `TauCeti.BilinForm.ofTensorEquiv` restricted to them. -/
+/-- *The invariants of the exterior square are the invariant alternating forms*,
+conjugate-linearly: the equivalence {name}`TauCeti.BilinForm.ofTensorEquiv` restricted to them. -/
 noncomputable def exteriorSquareInvariantsEquivAlternatingInvariantForms [FiniteDimensional 𝕜 V]
     (hπ : IsUnitary π) :
     (exteriorSquare π).invariants ≃ₛₗ[starRingEnd 𝕜]
@@ -243,9 +251,9 @@ theorem coe_exteriorSquareInvariantsEquivAlternatingInvariantForms_apply [Finite
       BilinForm.ofTensor ((x : antisymmetricTensors 𝕜 V) : V ⊗[𝕜] V) :=
   coe_invariantsEquivOfMemIff_apply π hπ _ _ _ x
 
-/-- **A nonzero invariant symmetric form is the same thing as a nonzero invariant tensor of the
-symmetric square**: both sides say that the two sides of
-`ContRepresentation.symmetricSquareInvariantsEquivSymmetricInvariantForms` are
+/-- *A nonzero invariant symmetric form is the same thing as a nonzero invariant tensor of the
+symmetric square*: both sides say that the two sides of
+{name}`ContRepresentation.symmetricSquareInvariantsEquivSymmetricInvariantForms` are
 nontrivial. -/
 theorem exists_isInvariantForm_isSymm_ne_zero_iff [FiniteDimensional 𝕜 V] (hπ : IsUnitary π) :
     (∃ B : BilinForm 𝕜 V,
@@ -256,9 +264,9 @@ theorem exists_isInvariantForm_isSymm_ne_zero_iff [FiniteDimensional 𝕜 V] (h�
     Submodule.nontrivial_iff_ne_bot, Submodule.ne_bot_iff]
   simp_rw [Representation.mem_symmetricInvariantForms, and_assoc]
 
-/-- **A nonzero invariant alternating form is the same thing as a nonzero invariant tensor of the
-exterior square**: both sides say that the two sides of
-`ContRepresentation.exteriorSquareInvariantsEquivAlternatingInvariantForms` are
+/-- *A nonzero invariant alternating form is the same thing as a nonzero invariant tensor of the
+exterior square*: both sides say that the two sides of
+{name}`ContRepresentation.exteriorSquareInvariantsEquivAlternatingInvariantForms` are
 nontrivial. -/
 theorem exists_isInvariantForm_isAlt_ne_zero_iff [FiniteDimensional 𝕜 V] (hπ : IsUnitary π) :
     (∃ B : BilinForm 𝕜 V,

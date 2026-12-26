@@ -10,6 +10,8 @@ public import TauCeti.RepresentationTheory.Quiver.EulerForm
 public import TauCeti.Algebra.Category.ModuleCat.CartanMap.Basic
 public import Mathlib.LinearAlgebra.BilinearForm.Hom
 
+set_option doc.verso true
+
 /-!
 # Dimension vectors on Grothendieck groups of quiver representations and path algebra modules
 
@@ -19,15 +21,15 @@ generated modules, and defines a homomorphism from their exact Grothendieck grou
 dimension lattice. This is the map through which the quiver Euler form can be compared with an
 Ext-Euler pairing on object classes.
 
-The restriction to finite-dimensional path algebras is essential: `Module.finrank` has a junk value
-on infinite-dimensional spaces, and a finitely generated module over a cyclic quiver's path algebra
-need not be finite-dimensional over the base field.
+The restriction to finite-dimensional path algebras is essential: {name}`Module.finrank` has a junk
+value on infinite-dimensional spaces, and a finitely generated module over a cyclic quiver's path
+algebra need not be finite-dimensional over the base field.
 
 For a finite quiver, pointwise finite-dimensional representations form an essentially small
 category, and their exact Grothendieck group has a dimension-vector map. For finite vertex sets
 with finite arrow types, this map pulls back the Euler form to a pairing on that group.
 
-See Assem--Simson--Skowroński, *Elements of the Representation Theory of Associative Algebras I*,
+See Assem--Simson--Skowroński, _Elements of the Representation Theory of Associative Algebras I_,
 Chapter III, Section 3, for dimension vectors and the Grothendieck group of finite-dimensional
 representations.
 -/
@@ -67,7 +69,7 @@ private noncomputable def pathAlgebraDimensionVectorInvariant :
       CategoryTheory.ObjectProperty.ι_obj, Nat.cast_add, Pi.add_apply] using
       congrArg (fun n : ℕ ↦ (n : ℤ)) (congrFun hdim i)
 
-/-- The integral dimension vector as an additive map on exact `K₀` of finitely generated
+/-- The integral dimension vector as an additive map on exact $`K_0` of finitely generated
 modules over a finite-dimensional path algebra. -/
 noncomputable def pathAlgebraDimensionVectorK0 :
     ExactK0 (finiteModulesExactStructure (pathAlgebra k Q)) →+ (Q → ℤ) :=
@@ -81,7 +83,7 @@ theorem pathAlgebraDimensionVectorK0_of (M : FGModuleCat (pathAlgebra k Q)) :
       fun i ↦ (dimVector ((quiverRepFunctor k Q).obj M.obj) i : ℤ) :=
   ExactK0.lift_of (pathAlgebraDimensionVectorInvariant k Q) M
 
-/-- The map on `K₀` is characterized by its values on module classes. -/
+/-- The map on $`K_0` is characterized by its values on module classes. -/
 theorem pathAlgebraDimensionVectorK0_unique
     (f : ExactK0 (finiteModulesExactStructure (pathAlgebra k Q)) →+ (Q → ℤ))
     (hf : ∀ M : FGModuleCat (pathAlgebra k Q),

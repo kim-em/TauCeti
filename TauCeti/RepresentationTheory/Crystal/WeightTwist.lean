@@ -6,28 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Crystal.Tensor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central weight twists of normal crystals
 
-A weight annihilating the simple coroots can be added to every weight of a normal crystal
-without changing its root operators or string lengths. `NormalCrystal.weightTwist` constructs
-this twist on the same carrier. The zero, addition and duality laws make the offsets explicit;
-strict morphisms and strict isomorphisms can be twisted by the same offset on source and target.
+A weight annihilating the simple coroots can be added to every weight of a normal crystal without
+changing its root operators or string lengths.
+{forward (full := TauCeti.NormalCrystal.weightTwist)}`NormalCrystal.weightTwist` constructs this
+twist on the same carrier. The zero, addition and duality laws make the offsets explicit; strict
+morphisms and strict isomorphisms can be twisted by the same offset on source and target.
 
 These twists retain the central characters of reductive root data. In particular, translating
 a highest weight by a central character changes its weighted crystal even though the root
 operators and their strings stay the same. The construction needs no finiteness or
 semisimplicity assumption on the root datum.
 
-`NormalCrystal.central` is the one-element crystal of a central weight. Tensoring with it
-realizes the weight twist: projection and insertion are mutually inverse strict morphisms,
-with the same result for either tensor-factor order, including the tie case where both relevant
-string lengths vanish.
+{forward (full := TauCeti.NormalCrystal.central)}`NormalCrystal.central` is the one-element crystal
+of a central weight. Tensoring with it realizes the weight twist: projection and insertion are
+mutually inverse strict morphisms, with the same result for either tensor-factor order, including
+the tie case where both relevant string lengths vanish.
 
 ## References
 
-* M. Kashiwara, *On crystal bases*, CMS Conf. Proc. 16 (1995), §7 (crystals and tensor products).
+* M. Kashiwara, _On crystal bases_, CMS Conf. Proc. 16 (1995), §7 (crystals and tensor products).
 -/
 
 public section

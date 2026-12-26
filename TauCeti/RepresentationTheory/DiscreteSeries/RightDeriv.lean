@@ -10,40 +10,44 @@ public import TauCeti.Topology.Algebra.Matrix.UnitaryGroup.Basic
 
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.Deriv.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chain rule for right derivatives on the unitary group of a Hermitian form
 
-Let `J` be a Hermitian involution, the Gram matrix of a Hermitian form, and let
-`U(J) = Matrix.unitaryGroupOf J`. This file records the calculus of the foundation
-layer's `TauCeti.rightDeriv` on smooth functions on `U(J)`:
+Let $`J` be a Hermitian involution, the Gram matrix of a Hermitian form, and let
+$`U(J) =` {forward_lean}`Matrix.unitaryGroupOf J`. This file records the calculus of the foundation
+layer's {name}`TauCeti.rightDeriv` on smooth functions on $`U(J)`:
 
-* `TauCeti.smoothUnitaryFunctions.continuous`: a smooth function on `U(J)` is
+* {forward}`TauCeti.smoothUnitaryFunctions.continuous`: a smooth function on $`U(J)` is
   continuous.
-* `TauCeti.mem_unitaryLieAlgebraOf_of_hasDerivAt`: the logarithmic derivative of a
-  curve in `U(J)` lies in the unitary Lie algebra `𝔲(J)`.
-* `TauCeti.hasDerivAt_rightDeriv_of_hasDerivAt` and
-  `TauCeti.hasDerivAt_rightDeriv_expU`: the chain rule along a curve whose
-  logarithmic derivative is a matrix `X`, and along the one-parameter subgroups
-  `t ↦ g * expU (t • Y)`.
-* `TauCeti.rightDeriv_apply_eq_of_hasFDerivAt` and
-  `TauCeti.rightDeriv_eventuallyEq_clm_comp_of_eventuallyEq`:
+* {forward}`TauCeti.mem_unitaryLieAlgebraOf_of_hasDerivAt`: the logarithmic derivative of a
+  curve in $`U(J)` lies in the unitary Lie algebra $`\mathfrak{u}(J)`.
+* {forward}`TauCeti.hasDerivAt_rightDeriv_of_hasDerivAt` and
+  {forward}`TauCeti.hasDerivAt_rightDeriv_expU`: the chain rule along a curve whose
+  logarithmic derivative is a matrix $`X`, and along the one-parameter subgroups
+  $`t \mapsto g \cdot \operatorname{expU}(t \cdot Y)`.
+* {forward}`TauCeti.rightDeriv_apply_eq_of_hasFDerivAt` and
+  {forward}`TauCeti.rightDeriv_eventuallyEq_clm_comp_of_eventuallyEq`:
   right derivatives are computed by any smooth extension to matrices, and are local.
 
 ## Provenance
 
 Adapted from the chain-rule part of
-`src/Lib/DiscreteSeries/FlenstedJensen/RightDerivatives.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC):
-`New.SmoothU.continuous`, `New.hasDerivAt_curve`, `New.hasDerivAt_rightDeriv_expU`,
-`New.rightDeriv_apply_eq_of_hasFDerivAt` and `New.rightDeriv_comp_clm`, with the
-formulation changes described in the provenance of
-`TauCeti.RepresentationTheory.DiscreteSeries.BumpFunctions`: the group is
-`Matrix.unitaryGroupOf J` for a general Hermitian involution `J`, not the
-sign-matrix group `U (signMatrix ε)` of the source, and the source's bundled
-`GlModule` actions are the bare Lie homomorphisms `TauCeti.rightDeriv` of the
-foundation layer. The supporting lemma `mem_unitaryLieAlgebraOf_of_hasDerivAt` is
-new.
+[src/Lib/DiscreteSeries/FlenstedJensen/RightDerivatives.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/DiscreteSeries/FlenstedJensen/RightDerivatives.lean)
+of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC):
+New.SmoothU.continuous, New.hasDerivAt\_curve, New.hasDerivAt\_rightDeriv\_expU,
+New.rightDeriv\_apply\_eq\_of\_hasFDerivAt and New.rightDeriv\_comp\_clm, with the formulation
+changes described in the provenance of
+{module -checked}`TauCeti.RepresentationTheory.DiscreteSeries.BumpFunctions`: the group is
+{name}`Matrix.unitaryGroupOf` $`J` for a general Hermitian involution $`J`, not the sign-matrix
+group $`U(\operatorname{signMatrix}(\varepsilon))` of the source, and the source's bundled GlModule
+actions are the bare Lie homomorphisms {name}`TauCeti.rightDeriv` of the foundation layer. The
+supporting lemma
+{forward (full := TauCeti.mem_unitaryLieAlgebraOf_of_hasDerivAt)}`mem_unitaryLieAlgebraOf_of_hasDerivAt`
+is new.
 -/
 
 public section
@@ -61,7 +65,7 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
 
 /-! ### Smooth functions on the group are continuous -/
 
-/-- A smooth function on `U(J)` is continuous. -/
+/-- A smooth function on $`U(J)` is continuous. -/
 @[fun_prop]
 theorem smoothUnitaryFunctions.continuous (f : smoothUnitaryFunctions J V) :
     Continuous f.val := by
@@ -74,9 +78,10 @@ theorem smoothUnitaryFunctions.continuous (f : smoothUnitaryFunctions J V) :
     Matrix.unitaryGroupOf.continuous_val
 
 
-/-- If a curve `γ` in `U(J)` has matrix derivative `(γ t) * X` at `t`, then `X` lies in
-the unitary Lie algebra `𝔲(J)`: differentiating `γ(s)ᴴ * J * γ(s) = J` at `t` gives
-`Xᴴ * J + J * X = 0`. -/
+/-- If a curve {lean}`γ` in $`U(J)` has matrix derivative $`(\gamma(t)) \cdot X` at {lean}`t`, then
+{lean}`X` lies in the unitary Lie algebra $`\mathfrak{u}(J)`: differentiating
+$`\gamma(s)^{\mathsf{H}} \cdot J \cdot \gamma(s) = J` at {lean}`t` gives {lean}`Xᴴ * J + J * X = 0`.
+-/
 theorem mem_unitaryLieAlgebraOf_of_hasDerivAt {γ : ℝ → Matrix.unitaryGroupOf J} {t : ℝ}
     {X : Matrix n n ℂ}
     (hγ : HasDerivAt (fun s : ℝ ↦ (γ s).val.val) ((γ t).val.val * X) t) :
@@ -110,9 +115,10 @@ theorem mem_unitaryLieAlgebraOf_of_hasDerivAt {γ : ℝ → Matrix.unitaryGroupO
   rw [e2, e3] at hzero
   exact eq_neg_of_add_eq_zero_left hzero
 
-/-- Chain rule along a curve `γ` in `U(J)`: if the matrix of `γ` satisfies
-`γ'(t) = γ(t) X`, then, for a smooth function `f` on the group, the derivative of
-`f ∘ γ` at `t` is the right derivative of `f` along `X` at `γ t`. -/
+/-- Chain rule along a curve {lean}`γ` in $`U(J)`: if the matrix of {lean}`γ` satisfies
+$`\gamma'(t) = \gamma(t) X`, then, for a smooth function {lean}`f` on the group, the derivative of
+$`f \circ \gamma` at {lean}`t` is the right derivative of {lean}`f` along {lean}`X` at {lean}`γ t`.
+-/
 theorem hasDerivAt_rightDeriv_of_hasDerivAt (hJ : Jᴴ = J) (hJJ : J * J = 1)
     (f : smoothUnitaryFunctions J V)
     {γ : ℝ → Matrix.unitaryGroupOf J} {t : ℝ} {X : Matrix n n ℂ}
@@ -143,9 +149,9 @@ theorem hasDerivAt_rightDeriv_of_hasDerivAt (hJ : Jᴴ = J) (hJJ : J * J = 1)
   rw [hfun]
   exact key
 
-/-- For a smooth function `f` on `U(J)`, a point `g` of the group and `Y` in its Lie
-algebra, the derivative of `s ↦ f (g * expU (s • Y))` at `t` is the right derivative
-of `f` along `Y` at `g * expU (t • Y)`. -/
+/-- For a smooth function {lean}`f` on $`U(J)`, a point {lean}`g` of the group and {lean}`Y` in its
+Lie algebra, the derivative of {lean}`fun s : ℝ ↦ f.val (g * expU (s • Y))` at {lean}`t` is the
+right derivative of {lean}`f` along {lean}`Y` at {lean}`g * expU (t • Y)`. -/
 theorem hasDerivAt_rightDeriv_expU (hJ : Jᴴ = J) (hJJ : J * J = 1)
     (f : smoothUnitaryFunctions J V) (g : Matrix.unitaryGroupOf J)
     (Y : unitaryLieAlgebraOf J) (t : ℝ) :
@@ -154,9 +160,9 @@ theorem hasDerivAt_rightDeriv_expU (hJ : Jᴴ = J) (hJJ : J * J = 1)
         (g * expU (t • Y))) t :=
   hasDerivAt_rightDeriv_of_hasDerivAt hJ hJJ f (hasDerivAt_const_mul_expU_smul_const Y g t)
 
-/-- If a smooth function `f` on `U(J)` is the restriction of a function `F` on matrices
-with complex derivative `D` at `g`, then the right derivative of `f` along a complex
-matrix `X` has the value `D (g X)` at `g`. -/
+/-- If a smooth function {lean}`f` on $`U(J)` is the restriction of a function {lean}`F` on matrices
+with complex derivative {lean}`D` at {lean}`g`, then the right derivative of {lean}`f` along a
+complex matrix {lean}`X` has the value $`D(g X)` at {lean}`g`. -/
 theorem rightDeriv_apply_eq_of_hasFDerivAt (hJ : Jᴴ = J) (hJJ : J * J = 1)
     {f : smoothUnitaryFunctions J V} {F : Matrix n n ℂ → V}
     {g : Matrix.unitaryGroupOf J} {D : Matrix n n ℂ →L[ℂ] V}
@@ -186,8 +192,8 @@ theorem rightDeriv_apply_eq_of_hasFDerivAt (hJ : Jᴴ = J) (hJJ : J * J = 1)
     Submodule.coe_add, Submodule.coe_smul, Pi.add_apply, Pi.smul_apply, Matrix.mul_add,
     Matrix.mul_smul, h_real]
 
-/-- Right derivatives of smooth functions on `U(J)` are local and commute with
-continuous linear maps `L`: if `f' = L ∘ f` near `g`, then `X f' = L ∘ X f` near `g`. -/
+/-- Right derivatives of smooth functions on $`U(J)` are local and commute with continuous linear
+maps {lean}`L`: if $`f' = L \circ f` near {lean}`g`, then $`X f' = L \circ X f` near {lean}`g`. -/
 theorem rightDeriv_eventuallyEq_clm_comp_of_eventuallyEq (hJ : Jᴴ = J) (hJJ : J * J = 1)
     {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ W]
     {X : Matrix n n ℂ} {f : smoothUnitaryFunctions J V}

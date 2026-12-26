@@ -8,14 +8,16 @@ module
 public import TauCeti.RepresentationTheory.FDRep.Basic
 import TauCeti.CategoryTheory.Linear.Endomorphism
 
+set_option doc.verso true
+
 /-!
 # Categorical endomorphisms and intertwining algebras
 
 The endomorphism algebra of a finite-dimensional representation is the algebra of
 intertwining operators on its underlying module. This comparison lets computations
 of a commutant on a concrete carrier supply the native categorical endomorphism algebra.
-It combines `FDRep.forget₂HomLinearEquiv` and `Rep.homLinearEquiv` with
-`CategoryTheory.End.linearEquiv`, retaining the multiplication of the operator algebra.
+It combines {name}`FDRep.forget₂HomLinearEquiv` and {name}`Rep.homLinearEquiv` with
+{name}`CategoryTheory.End.linearEquiv`, retaining the multiplication of the operator algebra.
 -/
 
 public section

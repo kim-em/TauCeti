@@ -10,58 +10,63 @@ public import TauCeti.Data.Set.OptionRestrict
 public import TauCeti.RepresentationTheory.Crystal.Sigma
 public import TauCeti.RepresentationTheory.Crystal.Word
 import TauCeti.Data.Option.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected components of normal crystals
 
-The *crystal graph* of a normal crystal `c` on `B` has an edge between `x` and `y` whenever some
+The _crystal graph_ of a normal crystal $`c` on $`B` has an edge between $`x` and $`y` whenever some
 raising operator sends one of them to the other. Its connected components are the *connected
 components* of the crystal: each of them is closed under all root operators, hence is again a
 normal crystal, and the crystal is the direct sum of its components. For crystals of integrable
 modules, or of Littelmann paths, the components are the crystals of the irreducible summands, and
-the component of a dominant straight path is the path crystal `B(λ)`.
+the component of a dominant straight path is the path crystal $`B(\lambda)`.
 
-This file sets up this decomposition, using Mathlib's connected components of simple graphs and
-the direct sums `TauCeti.NormalCrystal.sigma` of `TauCeti.RepresentationTheory.Crystal.Sigma`.
+This file sets up this decomposition, using Mathlib's connected components of simple graphs and the
+direct sums {name}`TauCeti.NormalCrystal.sigma` of
+{module}`TauCeti.RepresentationTheory.Crystal.Sigma`.
 
 Strict morphisms and strict isomorphisms of crystals are homomorphisms and isomorphisms of crystal
-graphs (`TauCeti.NormalCrystal.StrictHom.toGraphHom`,
-`TauCeti.NormalCrystal.StrictIso.toGraphIso`), so a strict isomorphism `ψ` acts on connected
-components, through `SimpleGraph.Iso.connectedComponentEquiv`, carrying the component of a vertex
-`x` to the component of `ψ x`. Restricting `ψ` to these two components is again a strict
-isomorphism (`TauCeti.NormalCrystal.StrictIso.componentIso`): components transport, as crystals.
+graphs ({forward}`TauCeti.NormalCrystal.StrictHom.toGraphHom`,
+{forward}`TauCeti.NormalCrystal.StrictIso.toGraphIso`), so a strict isomorphism $`\psi` acts on
+connected components, through {name}`SimpleGraph.Iso.connectedComponentEquiv`, carrying the
+component of a vertex $`x` to the component of $`\psi x`. Restricting $`\psi` to these two
+components is again a strict isomorphism ({forward}`TauCeti.NormalCrystal.StrictIso.componentIso`):
+components transport, as crystals.
 
 ## Main definitions
 
-* `TauCeti.NormalCrystal.graph`: the undirected, uncoloured crystal graph.
-* `TauCeti.NormalCrystal.restrict`: the normal crystal on a set of elements closed under the
-  root operators, with its inclusion `TauCeti.NormalCrystal.restrictHom`.
-* `TauCeti.NormalCrystal.component`: a connected component of the crystal graph as a normal
+* {forward}`TauCeti.NormalCrystal.graph`: the undirected, uncoloured crystal graph.
+* {forward}`TauCeti.NormalCrystal.restrict`: the normal crystal on a set of elements closed under
+  the root operators, with its inclusion {forward}`TauCeti.NormalCrystal.restrictHom`.
+* {forward}`TauCeti.NormalCrystal.component`: a connected component of the crystal graph as a normal
   crystal.
-* `TauCeti.NormalCrystal.StrictHom.toGraphHom`, `TauCeti.NormalCrystal.StrictIso.toGraphIso`:
-  strict morphisms and strict isomorphisms of crystals as maps of crystal graphs, so that they act
-  on connected components.
-* `TauCeti.NormalCrystal.StrictIso.componentIso`: the strict isomorphism of two components
+* {forward}`TauCeti.NormalCrystal.StrictHom.toGraphHom`,
+  {forward}`TauCeti.NormalCrystal.StrictIso.toGraphIso`: strict morphisms and strict isomorphisms of
+  crystals as maps of crystal graphs, so that they act on connected components.
+* {forward}`TauCeti.NormalCrystal.StrictIso.componentIso`: the strict isomorphism of two components
   induced by a strict isomorphism of the ambient crystals.
 
 ## Main results
 
-* `TauCeti.NormalCrystal.reachable_of_eWord_eq_some` and
-  `TauCeti.NormalCrystal.reachable_of_fWord_eq_some`: elements related by a raising or lowering
-  word are reachable in the crystal graph.
-* `TauCeti.NormalCrystal.connected_component_graph`: each component is a connected crystal.
-* `TauCeti.NormalCrystal.sigmaComponentsIso`: a normal crystal is strictly isomorphic to the
-  direct sum of its connected components.
+* {forward}`TauCeti.NormalCrystal.reachable_of_eWord_eq_some` and
+  {forward}`TauCeti.NormalCrystal.reachable_of_fWord_eq_some`: elements related by a raising or
+  lowering word are reachable in the crystal graph.
+* {forward}`TauCeti.NormalCrystal.connected_component_graph`: each component is a connected crystal.
+* {forward}`TauCeti.NormalCrystal.sigmaComponentsIso`: a normal crystal is strictly isomorphic to
+  the direct sum of its connected components.
 
 In the category of normal crystals this says that a crystal is the coproduct of its components
-(`TauCeti.NormalCrystalCat.isColimitComponentCofan`).
+({name (scope := "TauCeti.RepresentationTheory.Crystal.Category.Components")}`TauCeti.NormalCrystalCat.isColimitComponentCofan`).
 
 ## References
 
-* M. Kashiwara, *On crystal bases*, CMS Conf. Proc. 16 (1995), §7.
-* D. Bump and A. Schilling, *Crystal bases: representations and combinatorics*, World Scientific
+* M. Kashiwara, _On crystal bases_, CMS Conf. Proc. 16 (1995), §7.
+* D. Bump and A. Schilling, _Crystal bases: representations and combinatorics_, World Scientific
   (2017), Ch. 2.
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995).
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995).
 -/
 
 public section
@@ -81,7 +86,7 @@ section Graph
 
 variable (c : NormalCrystal P b B) {i : b.support} {x y : B}
 
-/-- The **crystal graph**: `x` and `y` are adjacent when a raising operator sends one of them to the
+/-- The *crystal graph*: $`x` and $`y` are adjacent when a raising operator sends one of them to the
 other. It forgets the colours and the orientation of the edges of the crystal. -/
 def graph : SimpleGraph B :=
   SimpleGraph.fromRel fun x y => ∃ i, c.e i x = some y
@@ -151,8 +156,8 @@ section Restrict
 variable (c : NormalCrystal P b B) (S : Set B)
   (hS : ∀ ⦃x y⦄, c.graph.Adj x y → x ∈ S → y ∈ S)
 
-/-- The **restriction** of a normal crystal to a set `S` of elements closed under adjacency in the
-crystal graph, i.e. a union of connected components: the root operators preserve `S`. -/
+/-- The *restriction* of a normal crystal to a set {lean}`S` of elements closed under adjacency in
+the crystal graph, i.e. a union of connected components: the root operators preserve {lean}`S`. -/
 def restrict : NormalCrystal P b S where
   wt x := c.wt x
   e i := S.optionRestrict S (c.e i) fun _ _ h => hS (c.graph_adj_of_e_eq_some h)
@@ -232,7 +237,7 @@ section Component
 
 variable (c : NormalCrystal P b B)
 
-/-- A **connected component** of a normal crystal, as a normal crystal: the restriction to the
+/-- A *connected component* of a normal crystal, as a normal crystal: the restriction to the
 vertices of a connected component of the crystal graph. -/
 def component (C : c.graph.ConnectedComponent) : NormalCrystal P b C :=
   c.restrict C.supp fun _ _ h hx => C.mem_supp_of_adj_mem_supp hx h
@@ -288,7 +293,7 @@ theorem component_graph (C : c.graph.ConnectedComponent) :
     (c.component C).graph = C.toSimpleGraph :=
   restrict_graph
 
-/-- **Each component is a connected crystal.** -/
+/-- *Each component is a connected crystal.* -/
 theorem connected_component_graph (C : c.graph.ConnectedComponent) :
     (c.component C).graph.Connected := by
   rw [component_graph]
@@ -322,7 +327,7 @@ def StrictHom.toGraphHom (ψ : StrictHom c d) : c.graph →g d.graph where
 theorem StrictHom.coe_toGraphHom (ψ : StrictHom c d) : ⇑ψ.toGraphHom = ψ := (rfl)
 
 /-- A strict isomorphism of normal crystals is an isomorphism of crystal graphs; in particular it
-induces a bijection of connected components (`SimpleGraph.Iso.connectedComponentEquiv`). -/
+induces a bijection of connected components ({name}`SimpleGraph.Iso.connectedComponentEquiv`). -/
 def StrictIso.toGraphIso (ψ : StrictIso c d) : c.graph ≃g d.graph where
   toEquiv := ψ.toEquiv
   map_rel_iff' {x y} := by
@@ -341,10 +346,10 @@ section Iso
 
 variable {c : NormalCrystal P b B} {d : NormalCrystal P b B'} (ψ : StrictIso c d)
 
-/-- **A strict isomorphism restricts to its components**: for every connected component `C` of
-`c.graph`, the component crystals `c.component C` and
-`d.component (ψ.toGraphIso.connectedComponentEquiv C)` are strictly isomorphic, through Mathlib's
-equivalence `SimpleGraph.ConnectedComponent.isoEquivSupp` of their vertex sets. -/
+/-- *A strict isomorphism restricts to its components*: for every connected component {lean}`C` of
+{lean}`c.graph`, the component crystals {lean}`c.component C` and
+{lean}`d.component (ψ.toGraphIso.connectedComponentEquiv C)` are strictly isomorphic, through
+Mathlib's equivalence {name}`SimpleGraph.ConnectedComponent.isoEquivSupp` of their vertex sets. -/
 def StrictIso.componentIso (C : c.graph.ConnectedComponent) :
     StrictIso (c.component C) (d.component (ψ.toGraphIso.connectedComponentEquiv C)) where
   toEquiv := SimpleGraph.ConnectedComponent.isoEquivSupp ψ.toGraphIso C
@@ -363,13 +368,14 @@ def StrictIso.componentIso (C : c.graph.ConnectedComponent) :
     rw [component_eq_restrict, component_eq_restrict, unattach_restrict_e, unattach_restrict_e, hΦ,
       ψ.e_apply]
 
-/-- The underlying map of `StrictIso.componentIso` sends a vertex `x` of `C` to `ψ x.1`. -/
+/-- The underlying map of {name}`StrictIso.componentIso` sends a vertex {lean}`x` of {lean}`C` to
+{lean}`ψ x.1`. -/
 @[simp]
 theorem StrictIso.componentIso_apply (C : c.graph.ConnectedComponent) (x : C) :
     (ψ.componentIso C x).val = ψ x.val := (rfl)
 
-/-- The underlying map of the inverse of `StrictIso.componentIso` sends a vertex `y` of the target
-component to `ψ.symm y.1`. -/
+/-- The underlying map of the inverse of {name}`StrictIso.componentIso` sends a vertex {lean}`y` of
+the target component to {lean}`ψ.symm y.1`. -/
 @[simp]
 theorem StrictIso.componentIso_symm_apply (C : c.graph.ConnectedComponent)
     (y : (ψ.toGraphIso.connectedComponentEquiv C)) :
@@ -385,8 +391,8 @@ section Decomposition
 
 variable (c : NormalCrystal P b B)
 
-/-- **A normal crystal is the direct sum of its connected components.** Its underlying bijection is
-Mathlib's partition `SimpleGraph.verticesEquivSigmaConnectedComponent` of the vertices. -/
+/-- *A normal crystal is the direct sum of its connected components.* Its underlying bijection is
+Mathlib's partition {name}`SimpleGraph.verticesEquivSigmaConnectedComponent` of the vertices. -/
 def sigmaComponentsIso : StrictIso (sigma c.component) c where
   toEquiv := c.graph.verticesEquivSigmaConnectedComponent.symm
   wt_toFun := fun ⟨C, x⟩ => by rw [sigma_wt]; exact (c.componentHom C).wt_apply x

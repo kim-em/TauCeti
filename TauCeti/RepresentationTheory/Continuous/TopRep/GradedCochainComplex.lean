@@ -10,55 +10,64 @@ public import Mathlib.Algebra.Homology.Additive
 public import TauCeti.LinearAlgebra.Graded.LinearMap
 public import TauCeti.RepresentationTheory.Continuous.Restriction
 public import TauCeti.RepresentationTheory.Continuous.TopRep.Subquotients
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cochain complex of a graded topological representation
 
-Let `M` be a topological representation of `G` whose underlying module carries a `ℤ`-indexed
-family `ℳ` of submodules, each stable under the action, and let `d : M ⟶ M` be an equivariant
-endomorphism of degree one with `d ≫ d = 0`. Then the subrepresentations on the pieces `ℳ n` for
-`n : ℕ`, with the restrictions of `d`, form a cochain complex of topological representations. This
-file performs that assembly.
+Let $`M` be a topological representation of $`G` whose underlying module carries a
+$`\mathbb{Z}`-indexed family $`\mathcal{M}` of submodules, each stable under the action, and let
+$`d : M \longrightarrow M` be an equivariant endomorphism of degree one with $`d \gg d = 0`. Then
+the subrepresentations on the pieces $`\mathcal{M} n` for $`n : \mathbb{N}`, with the restrictions
+of $`d`, form a cochain complex of topological representations. This file performs that assembly.
 
 Constructions such as tensor products and tensor induction are easier to write on a single carrier
 than on a family of summands: the total module of a resolution carries one action and one
 differential, and a tensor product of such modules again does. Continuous cohomology, on the other
-hand, is computed from complexes in `TopRep k G` indexed by `ℕ` (`TopRep.resolution'`), and the
-comparison of `TopRep.ResolutionContraction` takes such a complex as input. This construction
-passes from the first description to the second. No decomposition hypothesis on `ℳ` is needed, and
-the pieces in negative degrees are ignored.
+hand, is computed from complexes in $`\operatorname{TopRep}(k, G)` indexed by $`\mathbb{N}`
+({name (scope := "Mathlib.RepresentationTheory.Homological.ContCohomology.Basic")}`TopRep.resolution'`),
+and the comparison of
+{name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.Comparison")}`TopRep.ResolutionContraction`
+takes such a complex as input. This construction passes from the first description to the second. No
+decomposition hypothesis on $`\mathcal{M}` is needed, and the pieces in negative degrees are
+ignored.
 
-This is the counterpart for topological representations of `TauCeti.gradedCochainComplex`, which
-assembles a `ℤ`-indexed complex of modules from the same kind of data.
+This is the counterpart for topological representations of
+{name (scope := "TauCeti.Algebra.Homology.GradedCochainComplex")}`TauCeti.gradedCochainComplex`,
+which assembles a $`\mathbb{Z}`-indexed complex of modules from the same kind of data.
 
 ## Main definitions
 
-* `TopRep.gradedCochainComplex`: the cochain complex whose degree-`n` term is the subrepresentation
-  on `ℳ n` and whose differential is the restriction of `d`.
-* `TopRep.gradedCochainComplexι`: the inclusion of each term into `M`.
-* `TopRep.gradedCochainComplexRestrict`: the linear maps between terms induced by a homogeneous
-  linear endomorphism of `M`.
-* `TopRep.gradedCochainComplexInvariant`: a fixed homogeneous vector of `M` as an invariant
-  element of a term.
-* `TopRep.gradedCochainComplexLift`: the factorization through a term of a morphism into `M`
-  with values in one piece of the grading.
-* `TopRep.gradedCochainComplexMap`: the chain map induced by a morphism of degree zero commuting
-  with the differentials.
-* `TopRep.resGradedCochainComplexIso`: forming a graded complex commutes with group restriction.
-* `TopRep.gradedCochainComplexIso`: an isomorphism preserving and detecting degrees induces
+* {forward}`TopRep.gradedCochainComplex`: the cochain complex whose degree-$`n` term is the
+  subrepresentation on $`\mathcal{M} n` and whose differential is the restriction of $`d`.
+* {forward}`TopRep.gradedCochainComplexι`: the inclusion of each term into $`M`.
+* {forward}`TopRep.gradedCochainComplexRestrict`: the linear maps between terms induced by a
+  homogeneous linear endomorphism of $`M`.
+* {forward}`TopRep.gradedCochainComplexInvariant`: a fixed homogeneous vector of $`M` as an
+  invariant element of a term.
+* {forward}`TopRep.gradedCochainComplexLift`: the factorization through a term of a morphism into
+  $`M` with values in one piece of the grading.
+* {forward}`TopRep.gradedCochainComplexMap`: the chain map induced by a morphism of degree zero
+  commuting with the differentials.
+* {forward}`TopRep.resGradedCochainComplexIso`: forming a graded complex commutes with group
+  restriction.
+* {forward}`TopRep.gradedCochainComplexIso`: an isomorphism preserving and detecting degrees induces
   an isomorphism of complexes when it commutes with the differentials.
-* `TopRep.gradedCochainComplexResMap`: the chain map from the restricted complex of a graded
-  representation induced by a morphism of degree zero.
+* {forward}`TopRep.gradedCochainComplexResMap`: the chain map from the restricted complex of a
+  graded representation induced by a morphism of degree zero.
 
 ## Main results
 
-* `TopRep.gradedCochainComplex_d_comp_ι`: the inclusions intertwine the differential of the
-  complex with `d`.
-* `TopRep.gradedCochainComplex_d_apply`: the same statement on an element.
-* `TopRep.gradedCochainComplexLift_comp_ι`, `TopRep.gradedCochainComplexLift_unique`: the
-  factorization through a term is characterized by its composite with the inclusion.
-* `TopRep.gradedCochainComplex_d_invariant`: a fixed homogeneous vector killed by `d` is an
-  invariant cocycle of the complex.
+* {forward}`TopRep.gradedCochainComplex_d_comp_ι`: the inclusions intertwine the differential of the
+  complex with $`d`.
+* {forward}`TopRep.gradedCochainComplex_d_apply`: the same statement on an element.
+* {forward}`TopRep.gradedCochainComplexLift_comp_ι`,
+  {forward}`TopRep.gradedCochainComplexLift_unique`: the factorization through a term is
+  characterized by its composite with the inclusion.
+* {forward}`TopRep.gradedCochainComplex_d_invariant`: a fixed homogeneous vector killed by $`d` is
+  an invariant cocycle of the complex.
 -/
 
 public section
@@ -75,16 +84,16 @@ variable {k : Type u} [Ring k] [TopologicalSpace k] {G : Type v} [Monoid G]
   (d : M ⟶ M) (hd : LinearMap.IsHomogeneous d.hom.toLinearMap ℳ ℳ 1) (hdd : d ≫ d = 0)
 
 include hd in
-/-- An endomorphism of degree one carries the degree-`n` piece into the degree-`n + 1` piece, with
-the degree written as the cast of a natural number. -/
+/-- An endomorphism of degree one carries the degree-{lean}`n` piece into the degree-$`n + 1` piece,
+with the degree written as the cast of a natural number. -/
 private theorem mem_succ_of_isHomogeneous (n : ℕ) (x : M.V) (hx : x ∈ ℳ n) :
     d.hom x ∈ ℳ ((n + 1 : ℕ) : ℤ) := by
   rw [Nat.cast_succ]
   exact hd.map_mem hx
 
-/-- The **cochain complex of a graded topological representation**: its degree-`n` term is the
-subrepresentation on the piece `ℳ n`, with the induced topology, and its differential is the
-restriction of the degree-one endomorphism `d`, which squares to zero. -/
+/-- The *cochain complex of a graded topological representation*: its degree-$`n` term is the
+subrepresentation on the piece $`\mathcal{M} n`, with the induced topology, and its differential is
+the restriction of the degree-one endomorphism {lean}`d`, which squares to zero. -/
 -- The body is exposed so that an element of `ℳ n` is an element of the degree-`n` term: this is
 -- how a homogeneous vector of `M`, such as a cocycle written on the total module, is fed to the
 -- complex.
@@ -105,33 +114,34 @@ restriction of the degree-one endomorphism `d`, which squares to zero. -/
       rw [Category.assoc, subrepresentationLift_comp_ι, subrepresentationLift_comp_ι_assoc,
         Category.assoc, hdd, Limits.comp_zero])
 
-/-- The degree-`n` term of `gradedCochainComplex` is the subrepresentation on `ℳ n`. -/
+/-- The degree-{lean}`n` term of {name}`gradedCochainComplex` is the subrepresentation on
+{lean}`ℳ n`. -/
 theorem gradedCochainComplex_X (n : ℕ) :
     (M.gradedCochainComplex ℳ hρ d hd hdd).X n =
       M.subrepresentation (ℳ n) (hρ n) :=
   (rfl)
 
-/-- The action on a term of `gradedCochainComplex` is the action of `M`. -/
+/-- The action on a term of {name}`gradedCochainComplex` is the action of {lean}`M`. -/
 @[simp]
 theorem gradedCochainComplex_ρ_apply (n : ℕ) (g : G)
     (v : ((M.gradedCochainComplex ℳ hρ d hd hdd).X n).V) :
     (((M.gradedCochainComplex ℳ hρ d hd hdd).X n).ρ g v).val = M.ρ g v.val :=
   congrArg Subtype.val (subrepresentation_ρ_apply M (ℳ n) (hρ n) g v)
 
-/-- A map into a term of `gradedCochainComplex` is continuous exactly when it is continuous as a
-map into `M`, since the term carries the topology induced from `M`. -/
+/-- A map into a term of {name}`gradedCochainComplex` is continuous exactly when it is continuous as
+a map into {lean}`M`, since the term carries the topology induced from {lean}`M`. -/
 theorem continuous_gradedCochainComplex_X_iff {Z : Type*} [TopologicalSpace Z] (n : ℕ)
     (f : Z → ((M.gradedCochainComplex ℳ hρ d hd hdd).X n).V) :
     Continuous f ↔ Continuous fun z ↦ (f z).val :=
   Topology.IsInducing.subtypeVal.continuous_iff
 
-/-- A morphism into `M` with values in `ℳ n` factors through the degree-`n` term of
-`gradedCochainComplex`. -/
+/-- A morphism into {lean}`M` with values in {lean}`ℳ n` factors through the degree-{lean}`n` term
+of {name}`gradedCochainComplex`. -/
 noncomputable def gradedCochainComplexLift {Y : TopRep.{w} k G} (n : ℕ) (f : Y ⟶ M)
     (hf : ∀ y, f.hom y ∈ ℳ n) : Y ⟶ (M.gradedCochainComplex ℳ hρ d hd hdd).X n :=
   subrepresentationLift M (ℳ n) (hρ n) f hf
 
-/-- The factorization through a term of `gradedCochainComplex` evaluates by the original
+/-- The factorization through a term of {name}`gradedCochainComplex` evaluates by the original
 morphism. -/
 @[simp]
 theorem gradedCochainComplexLift_apply {Y : TopRep.{w} k G} (n : ℕ) (f : Y ⟶ M)
@@ -139,17 +149,19 @@ theorem gradedCochainComplexLift_apply {Y : TopRep.{w} k G} (n : ℕ) (f : Y ⟶
     ((M.gradedCochainComplexLift ℳ hρ d hd hdd n f hf).hom y).val = f.hom y :=
   congrArg Subtype.val (subrepresentationLift_apply M (ℳ n) (hρ n) f hf y)
 
-/-- A linear endomorphism `f` of `M` of degree `q` restricts to a linear map from the degree-`m`
-term of `gradedCochainComplex` to the degree-`n` term whenever `m + q = n`. Such maps need not be
-equivariant: the contracting homotopies of `TopRep.ResolutionContraction` are of this form. -/
+/-- A linear endomorphism {lean}`f` of {lean}`M` of degree {lean}`q` restricts to a linear map from
+the degree-{lean}`m` term of {name}`gradedCochainComplex` to the degree-{lean}`n` term whenever
+$`m + q = n`. Such maps need not be equivariant: the contracting homotopies of
+{name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Resolution.Comparison")}`TopRep.ResolutionContraction`
+are of this form. -/
 noncomputable def gradedCochainComplexRestrict (f : M.V →ₗ[k] M.V) {q : ℤ}
     (hf : LinearMap.IsHomogeneous f ℳ ℳ q) {m n : ℕ} (hmn : (m : ℤ) + q = n) :
     ((M.gradedCochainComplex ℳ hρ d hd hdd).X m).V →ₗ[k]
       ((M.gradedCochainComplex ℳ hρ d hd hdd).X n).V :=
   f.restrict (p := ℳ m) (q := ℳ n) fun _ hv ↦ hmn ▸ hf.map_mem hv
 
-/-- The restriction of a homogeneous linear endomorphism to the terms of `gradedCochainComplex`
-evaluates by the endomorphism. -/
+/-- The restriction of a homogeneous linear endomorphism to the terms of
+{name}`gradedCochainComplex` evaluates by the endomorphism. -/
 @[simp]
 theorem gradedCochainComplexRestrict_apply (f : M.V →ₗ[k] M.V) {q : ℤ}
     (hf : LinearMap.IsHomogeneous f ℳ ℳ q) {m n : ℕ} (hmn : (m : ℤ) + q = n)
@@ -157,25 +169,25 @@ theorem gradedCochainComplexRestrict_apply (f : M.V →ₗ[k] M.V) {q : ℤ}
     (M.gradedCochainComplexRestrict ℳ hρ d hd hdd f hf hmn v).val = f v.val :=
   (rfl)
 
-/-- The inclusion of the degree-`n` term of `gradedCochainComplex` into the graded
+/-- The inclusion of the degree-{lean}`n` term of {name}`gradedCochainComplex` into the graded
 representation. -/
 noncomputable def gradedCochainComplexι (n : ℕ) :
     (M.gradedCochainComplex ℳ hρ d hd hdd).X n ⟶ M :=
   subrepresentationι M (ℳ n) (hρ n)
 
-/-- The inclusion of a term of `gradedCochainComplex` is the inclusion of the submodule. -/
+/-- The inclusion of a term of {name}`gradedCochainComplex` is the inclusion of the submodule. -/
 @[simp]
 theorem gradedCochainComplexι_apply (n : ℕ) (v : ((M.gradedCochainComplex ℳ hρ d hd hdd).X n).V) :
     (M.gradedCochainComplexι ℳ hρ d hd hdd n).hom v = v.val :=
   subrepresentationι_apply M (ℳ n) _ v
 
-/-- The inclusions of the terms of `gradedCochainComplex` are injective. -/
+/-- The inclusions of the terms of {name}`gradedCochainComplex` are injective. -/
 theorem gradedCochainComplexι_injective (n : ℕ) :
     Function.Injective (M.gradedCochainComplexι ℳ hρ d hd hdd n).hom :=
   subrepresentationι_injective M (ℳ n) _
 
-/-- The factorization through a term of `gradedCochainComplex`, followed by the inclusion, is the
-original morphism. -/
+/-- The factorization through a term of {name}`gradedCochainComplex`, followed by the inclusion, is
+the original morphism. -/
 @[reassoc (attr := simp)]
 theorem gradedCochainComplexLift_comp_ι {Y : TopRep.{w} k G} (n : ℕ) (f : Y ⟶ M)
     (hf : ∀ y, f.hom y ∈ ℳ n) :
@@ -183,16 +195,16 @@ theorem gradedCochainComplexLift_comp_ι {Y : TopRep.{w} k G} (n : ℕ) (f : Y �
       f :=
   subrepresentationLift_comp_ι M (ℳ n) (hρ n) f hf
 
-/-- A morphism into a term of `gradedCochainComplex` is the factorization of its composite with
-the inclusion. -/
+/-- A morphism into a term of {name}`gradedCochainComplex` is the factorization of its composite
+with the inclusion. -/
 theorem gradedCochainComplexLift_unique {Y : TopRep.{w} k G} (n : ℕ) (f : Y ⟶ M)
     (hf : ∀ y, f.hom y ∈ ℳ n) (g : Y ⟶ (M.gradedCochainComplex ℳ hρ d hd hdd).X n)
     (hg : g ≫ M.gradedCochainComplexι ℳ hρ d hd hdd n = f) :
     g = M.gradedCochainComplexLift ℳ hρ d hd hdd n f hf :=
   subrepresentationLift_unique M (ℳ n) (hρ n) f hf g hg
 
-/-- **The inclusions intertwine the differentials**: the differential of `gradedCochainComplex`
-followed by the inclusion is the inclusion followed by `d`. -/
+/-- *The inclusions intertwine the differentials*: the differential of {name}`gradedCochainComplex`
+followed by the inclusion is the inclusion followed by {lean}`d`. -/
 @[reassoc]
 theorem gradedCochainComplex_d_comp_ι (n : ℕ) :
     (M.gradedCochainComplex ℳ hρ d hd hdd).d n (n + 1) ≫
@@ -202,7 +214,8 @@ theorem gradedCochainComplex_d_comp_ι (n : ℕ) :
   rw [CochainComplex.of_d]
   exact subrepresentationLift_comp_ι _ _ _ _ _
 
-/-- The differential of `gradedCochainComplex` on an element is `d` applied to it in `M`. -/
+/-- The differential of {name}`gradedCochainComplex` on an element is {lean}`d` applied to it in
+{lean}`M`. -/
 @[simp]
 theorem gradedCochainComplex_d_apply (n : ℕ)
     (v : ((M.gradedCochainComplex ℳ hρ d hd hdd).X n).V) :
@@ -210,15 +223,15 @@ theorem gradedCochainComplex_d_apply (n : ℕ)
   rw [← gradedCochainComplexι_apply, ← gradedCochainComplexι_apply, ← comp_apply,
     gradedCochainComplex_d_comp_ι, comp_apply]
 
-/-- A vector of `ℳ n` fixed by `G` is an invariant element of the degree-`n` term of
-`gradedCochainComplex`. -/
+/-- A vector of {lean}`ℳ n` fixed by {lean}`G` is an invariant element of the degree-{lean}`n` term
+of {name}`gradedCochainComplex`. -/
 def gradedCochainComplexInvariant (n : ℕ) (z : M.V) (hz : z ∈ ℳ n) (hinv : ∀ g, M.ρ g z = z) :
     ((M.gradedCochainComplex ℳ hρ d hd hdd).X n).ρ.invariants :=
   ⟨⟨z, hz⟩, fun g ↦ Subtype.ext ((gradedCochainComplex_ρ_apply M ℳ hρ d hd hdd n g _).trans
     (hinv g))⟩
 
-/-- The invariant element of a term of `gradedCochainComplex` given by a fixed vector of `ℳ n` is
-that vector. -/
+/-- The invariant element of a term of {name}`gradedCochainComplex` given by a fixed vector of
+{lean}`ℳ n` is that vector. -/
 @[simp]
 theorem gradedCochainComplexInvariant_val (n : ℕ) (z : M.V) (hz : z ∈ ℳ n)
     (hinv : ∀ g, M.ρ g z = z) :
@@ -226,7 +239,8 @@ theorem gradedCochainComplexInvariant_val (n : ℕ) (z : M.V) (hz : z ∈ ℳ n)
       ((M.gradedCochainComplex ℳ hρ d hd hdd).X n).V)).val = z :=
   (rfl)
 
-/-- A fixed vector of `ℳ n` killed by `d` is a cocycle of `gradedCochainComplex`. -/
+/-- A fixed vector of {lean}`ℳ n` killed by {lean}`d` is a cocycle of {name}`gradedCochainComplex`.
+-/
 theorem gradedCochainComplex_d_invariant {n : ℕ} {z : M.V} (hz : z ∈ ℳ n)
     (hinv : ∀ g, M.ρ g z = z) (hdz : d.hom z = 0) :
     ((M.gradedCochainComplex ℳ hρ d hd hdd).d n (n + 1)).hom
@@ -240,10 +254,11 @@ variable {M ℳ hρ d hd hdd} {M' : TopRep.{w} k G} {ℳ' : ℤ → Submodule k 
   {hρ' : ∀ n g x, x ∈ ℳ' n → M'.ρ g x ∈ ℳ' n} {d' : M' ⟶ M'}
   {hd' : LinearMap.IsHomogeneous d'.hom.toLinearMap ℳ' ℳ' 1} {hdd' : d' ≫ d' = 0}
 
-/-- A morphism `F : M ⟶ M'` of graded topological representations, of degree zero and commuting
-with the differentials, restricts degree by degree to a chain map between their cochain
-complexes. This is the counterpart of `TauCeti.gradedCochainComplexMap` for topological
-representations. -/
+/-- A morphism $`F : M \longrightarrow M'` of graded topological representations, of degree zero and
+commuting with the differentials, restricts degree by degree to a chain map between their cochain
+complexes. This is the counterpart of
+{name (scope := "TauCeti.Algebra.Homology.GradedCochainComplex")}`TauCeti.gradedCochainComplexMap`
+for topological representations. -/
 noncomputable def gradedCochainComplexMap (F : M ⟶ M')
     (hF : LinearMap.IsHomogeneous F.hom.toLinearMap ℳ ℳ' 0) (hFd : d ≫ F = F ≫ d') :
     M.gradedCochainComplex ℳ hρ d hd hdd ⟶ M'.gradedCochainComplex ℳ' hρ' d' hd' hdd' where
@@ -261,7 +276,7 @@ noncomputable def gradedCochainComplexMap (F : M ⟶ M')
       gradedCochainComplexLift_apply]
     rw [← comp_apply, ← comp_apply, hFd]
 
-/-- The chain map `gradedCochainComplexMap F` evaluates by `F`. -/
+/-- The chain map {lean}`gradedCochainComplexMap F` evaluates by {lean}`F`. -/
 @[simp]
 theorem gradedCochainComplexMap_f_apply (F : M ⟶ M')
     (hF : LinearMap.IsHomogeneous F.hom.toLinearMap ℳ ℳ' 0) (hFd : d ≫ F = F ≫ d')
@@ -346,8 +361,8 @@ variable {k : Type*} [Ring k] [TopologicalSpace k] {G H : Type*} [Group G] [Mono
   {hρ' : ∀ n g x, x ∈ ℳ' n → M'.ρ g x ∈ ℳ' n} {d' : M' ⟶ M'}
   {hd' : LinearMap.IsHomogeneous d'.hom.toLinearMap ℳ' ℳ' 1} {hdd' : d' ≫ d' = 0}
 
-/-- The restriction along `φ` of the complex of `M` maps to the complex of the restriction of
-`M`, by the identity of `ℳ n` in each degree. -/
+/-- The restriction along {lean}`φ` of the complex of {lean}`M` maps to the complex of the
+restriction of {lean}`M`, by the identity of $`\mathcal{M} n` in each degree. -/
 private noncomputable def resGradedCochainComplexHom (φ : H →* G) :
     ((resFunctor φ).mapHomologicalComplex _).obj (M.gradedCochainComplex ℳ hρ d hd hdd) ⟶
       (TopRep.res φ M).gradedCochainComplex ℳ (fun n h ↦ hρ n (φ h)) ((resFunctor φ).map d)
@@ -365,11 +380,11 @@ private noncomputable def resGradedCochainComplexHom (φ : H →* G) :
     -- Both sides are the restriction of the inclusion of the degree `i` term followed by `d`.
     exact congr(((resFunctor φ).map $(gradedCochainComplex_d_comp_ι M ℳ hρ d hd hdd i)).hom v).symm
 
-/-- A morphism `F : res φ M ⟶ M'` of degree zero commuting with the differentials, from the
-restriction of a graded `G`-representation along `φ : H →* G` to a graded `H`-representation,
-restricts degree by degree to a chain map from the restriction of the complex of `M` to the
-complex of `M'`. It is `TopRep.gradedCochainComplexMap F` on the complex of `res φ M`, whose terms
-are those of the restricted complex. -/
+/-- A morphism {lean}`F : res φ M ⟶ M'` of degree zero commuting with the differentials, from the
+restriction of a graded {lean}`G`-representation along {lean}`φ : H →* G` to a graded
+{lean}`H`-representation, restricts degree by degree to a chain map from the restriction of the
+complex of {lean}`M` to the complex of {lean}`M'`. It is {lean}`TopRep.gradedCochainComplexMap F` on
+the complex of {lean}`res φ M`, whose terms are those of the restricted complex. -/
 noncomputable def gradedCochainComplexResMap (φ : H →* G) (F : TopRep.res φ M ⟶ M')
     (hF : LinearMap.IsHomogeneous F.hom.toLinearMap ℳ ℳ' 0)
     (hFd : (resFunctor φ).map d ≫ F = F ≫ d') :
@@ -380,7 +395,7 @@ noncomputable def gradedCochainComplexResMap (φ : H →* G) (F : TopRep.res φ 
 -- Not a `simp` lemma: `simp` rewrites the source object of the component, a term of the restricted
 -- complex, through `CategoryTheory.Functor.mapHomologicalComplex_obj_X`, so the left-hand side is
 -- not in `simp`-normal form; use it with `rw` or `simp only`.
-/-- The chain map `gradedCochainComplexResMap φ F` evaluates by `F`. -/
+/-- The chain map {lean}`gradedCochainComplexResMap φ F` evaluates by {lean}`F`. -/
 theorem gradedCochainComplexResMap_f_apply (φ : H →* G) (F : TopRep.res φ M ⟶ M')
     (hF : LinearMap.IsHomogeneous F.hom.toLinearMap ℳ ℳ' 0)
     (hFd : (resFunctor φ).map d ≫ F = F ≫ d') (n : ℕ)

@@ -12,22 +12,24 @@ public import TauCeti.GroupTheory.Index.PrimePart
 import TauCeti.RepresentationTheory.AsModule
 import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Universal
 
+set_option doc.verso true
+
 /-!
 # Dimension and induction in the Grothendieck group of a group algebra
 
-For a finite monoid `G` over a field `k`, dimension sends the unit of `G₀(k[G])` to one
+For a finite monoid $`G` over a field $`k`, dimension sends the unit of $`G_0(k[G])` to one
 and preserves its tensor product multiplication. For a finite group, induction from a
-subgroup `S` multiplies dimension by the index `[G : S]`. In particular,
-every class induced from `S` has dimension divisible by this index, even for virtual classes
+subgroup $`S` multiplies dimension by the index $`[G : S]`. In particular,
+every class induced from $`S` has dimension divisible by this index, even for virtual classes
 of negative dimension and in characteristic dividing the group order.
 
-The induction formula transports `TauCeti.finrank_indFDRep` through the existing dictionary
+The induction formula transports {name}`TauCeti.finrank_indFDRep` through the existing dictionary
 between finite-dimensional representations and finitely generated group-algebra modules.
 These dimension constraints detect necessary multipliers in induction theorems.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, §7.1 and §14.1.
+* J.-P. Serre, _Linear Representations of Finite Groups_, §7.1 and §14.1.
 -/
 
 public section
@@ -109,8 +111,8 @@ namespace Subgroup
 open TauCeti
 open scoped MonoidAlgebra
 
-/-- A class induced from a subgroup of order prime to `p` has dimension divisible by
-the `p`-part of the group order, in every characteristic. -/
+/-- A class induced from a subgroup of order prime to {lean}`p` has dimension divisible by
+the {lean}`p`-part of the group order, in every characteristic. -/
 theorem ordProj_dvd_finrankK0_indK0 {k G : Type u} [Field k] [Group G] [Finite G]
     (S : Subgroup G) {p : ℕ} (hS : ¬ p ∣ Nat.card S)
     (y : ExactK0 (finiteModulesExactStructure k[S])) :

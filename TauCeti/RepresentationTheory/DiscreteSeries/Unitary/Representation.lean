@@ -15,65 +15,85 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import TauCeti.Topology.Algebra.Group.Units
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Unitary representations of `U(J)`, derived actions and coefficient maps
+# Unitary representations of $`U(J)`, derived actions and coefficient maps
 
-Let `J` be a complex matrix, `U(J) = Matrix.unitaryGroupOf J` its unitary group and
-`𝔲(J) = Matrix.unitaryLieAlgebraOf J` its Lie algebra, with exponential `TauCeti.expU`. A
-representation of `U(J)` is a monoid homomorphism `π : U(J) →* X →L[ℂ] X` to the bounded operators
-on a complex normed space `X`, which need not be complete; a `𝔤𝔩_n`-module is a Lie homomorphism
-`ρ : Matrix n n ℂ →ₗ⁅ℂ⁆ Module.End ℂ M`, with the commutator bracket on both sides.
+Let $`J` be a complex matrix, $`U(J)` = {name}`Matrix.unitaryGroupOf` $`J` its unitary group and
+$`\mathfrak{u}(J)` = {name}`Matrix.unitaryLieAlgebraOf` $`J` its Lie algebra, with exponential
+{name}`TauCeti.expU`. A representation of $`U(J)` is a monoid homomorphism $`\pi` from $`U(J)` to
+the bounded operators on a complex normed space $`X`, which need not be complete; a
+$`\mathfrak{gl}_n`-module is a Lie homomorphism $`\rho` from the $`n \times n` complex matrices to
+$`\operatorname{End}_{\mathbb{C}}(M)`, with the commutator bracket on both sides.
 
-* `TauCeti.DiscreteSeries.IsUnitaryRep A π B`: `π` is strongly continuous, the bounded
-  sesquilinear form `B` is hermitian, positive definite and `π`-invariant, and
-  `‖π g‖ ≤ C‖g‖ ^ A` for the operator norm `‖g‖` of the matrix `g`.
-* `TauCeti.DiscreteSeries.IsDerivedAction π ι ρ`: `ρ` is the derivative of `π` along a linear map
-  `ι : M → X`, that is `d/dt π(exp tY) (ι v) = ι (ρ Y v)` at `t = 0` for `Y ∈ 𝔲(J)`.
-* `TauCeti.DiscreteSeries.IsCoeffMap ρ c`: maps `c g : M → X` form a coefficient map for `ρ`,
-  that is `d/dt c(g exp tY) v = c(g exp tY) (ρ Y v)` for all `g`, `Y`, `v` and `t`.
+* {forward}`TauCeti.DiscreteSeries.IsUnitaryRep` A π B: $`\pi` is strongly continuous, the bounded
+  sesquilinear form $`B` is hermitian, positive definite and $`\pi`-invariant, and
+  $`\|\pi g\| \le C\|g\|^A` for the operator norm $`\|g\|` of the matrix $`g`.
+* {forward}`TauCeti.DiscreteSeries.IsDerivedAction` π ι ρ: $`\rho` is the derivative of $`\pi` along
+  a linear map $`\iota : M \to X`, that is
+  $`\frac{d}{dt} \pi(\exp(tY))(\iota(v)) = \iota(\rho(Y)(v))` at $`t = 0` for
+  $`Y \in \mathfrak{u}(J)`.
+* {forward}`TauCeti.DiscreteSeries.IsCoeffMap` ρ c: maps $`c g : M \to X` form a coefficient map for
+  $`\rho`, that is $`\frac{d}{dt} c(g \exp(tY))(v) = c(g \exp(tY))(\rho(Y)(v))` for all $`g`, $`Y`,
+  $`v` and $`t`.
 
-The operator `π(f) = ∫ f(g) π(g) dμ(g)` is the pointwise integral
-`ContinuousLinearMap.pointwiseIntegral μ (fun g ↦ f g • π g)`.
+The operator $`\pi(f) = \int f(g)\, \pi(g)\, d\mu(g)` is the pointwise integral
+{name}`ContinuousLinearMap.pointwiseIntegral` of μ and fun g ↦ f g • π g.
 
-These notions relate unitary representations of `U(J)` to functions on `U(J)`. The coefficient
-maps `g ↦ φ ∘ π g ∘ ι` of a vector that is of highest weight for the maximal compact subgroup are
-holomorphic of a fixed weight, and the operators `π(f)` for test functions `f` on `U(J)` are used
-to show that a representation vanishes when its coefficients are orthogonal to these functions.
+These notions relate unitary representations of $`U(J)` to functions on $`U(J)`. The coefficient
+maps $`g \mapsto \varphi \circ \pi g \circ \iota` of a vector that is of highest weight for the
+maximal compact subgroup are holomorphic of a fixed weight, and the operators $`\pi(f)` for test
+functions $`f` on $`U(J)` are used to show that a representation vanishes when its coefficients are
+orthogonal to these functions.
 
 ## Main results
 
-* `TauCeti.DiscreteSeries.isDerivedAction_iff`, `TauCeti.DiscreteSeries.isCoeffMap_iff`: the
-  defining differential equations of derived actions and coefficient maps.
-* `TauCeti.DiscreteSeries.IsUnitaryRep.apply_apply_eq_inv`: the adjoint of `π g` for `B` is
-  `π g⁻¹`.
-* `TauCeti.DiscreteSeries.IsDerivedAction.isCoeffMap`: if `ρ` is the derivative of `π` along `ι`,
-  then `g ↦ φ ∘ π g ∘ ι` is a coefficient map for every bounded linear map `φ`.
-* `TauCeti.DiscreteSeries.isCoeffMap_mulVecLin`: the defining representation `g ↦ (v ↦ g *ᵥ v)` is a
-  coefficient map for the `𝔤𝔩_n`-module `n → ℂ` with `Y` acting by `v ↦ Y *ᵥ v`.
-* `TauCeti.DiscreteSeries.integrable_smul_apply_of_norm_le`: for a strongly continuous
-  representation with `‖π g‖ ≤ C ‖g‖ ^ A`, the integrands `g ↦ f(g) • π g x` of `π(f) x` are
-  integrable as soon as `f(g) ‖g‖ ^ A` is.
-  `TauCeti.DiscreteSeries.IsUnitaryRep.integrable_smul_apply` is the case of a unitary
-  representation of exponent `A`.
-* `TauCeti.DiscreteSeries.map_pointwiseIntegral_of_norm_le`: under the same hypotheses, a bounded
-  linear map `T` takes `π(f) x` to `∫ f(g) • T (π g x) dμ`;
-  `TauCeti.DiscreteSeries.IsUnitaryRep.map_pointwiseIntegral` is the unitary case.
+* {forward}`TauCeti.DiscreteSeries.isDerivedAction_iff`,
+  {forward}`TauCeti.DiscreteSeries.isCoeffMap_iff`: the defining differential equations of derived
+  actions and coefficient maps.
+* {forward}`TauCeti.DiscreteSeries.IsUnitaryRep.apply_apply_eq_inv`: the adjoint of $`\pi g` for
+  $`B` is $`\pi g^{-1}`.
+* {forward}`TauCeti.DiscreteSeries.IsDerivedAction.isCoeffMap`: if $`\rho` is the derivative of
+  $`\pi` along $`\iota`, then $`g \mapsto \varphi \circ \pi g \circ \iota` is a coefficient map for
+  every bounded linear map $`\varphi`.
+* {forward}`TauCeti.DiscreteSeries.isCoeffMap_mulVecLin`: the defining representation
+  $`g \mapsto (v \mapsto g v)` is a coefficient map for the $`\mathfrak{gl}_n`-module
+  $`n \to \mathbb{C}` with $`Y` acting by $`v \mapsto Y v`.
+* {forward}`TauCeti.DiscreteSeries.integrable_smul_apply_of_norm_le`: for a strongly continuous
+  representation with $`\|\pi g\| \le C \|g\|^A`, the integrands $`g \mapsto f(g) \cdot \pi g x` of
+  $`\pi(f) x` are integrable as soon as $`f(g) \|g\|^A` is.
+  {forward}`TauCeti.DiscreteSeries.IsUnitaryRep.integrable_smul_apply` is the case of a unitary
+  representation of exponent $`A`.
+* {forward}`TauCeti.DiscreteSeries.map_pointwiseIntegral_of_norm_le`: under the same hypotheses, a
+  bounded linear map $`T` takes $`\pi(f) x` to $`\int f(g) \cdot T(\pi g x)\, d\mu`;
+  {forward}`TauCeti.DiscreteSeries.IsUnitaryRep.map_pointwiseIntegral` is the unitary case.
 
 ## Provenance
 
-Adapted from `New.IsUnitaryRep`, `New.IsDerivedAction` and `New.GlModule.IsCoeffMap` in
-`src/Lib/DiscreteSeries/Rigidity/RepresentationsAndCasimirs.lean`,
-`New.IsDerivedAction.isCoeffMap` and `New.IsUnitaryRep.form_apply_eq_form_inv_apply` in
-`src/Lib/DiscreteSeries/Rigidity/HighestVectorsAndFiltration.lean`, and `New.integrable_smul_rep`
-and `New.map_integratedRep` in `src/Lib/DiscreteSeries/Rigidity/KernelFixes.lean`, of the
-community Riemann hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6`, Apache 2.0,
-descended from https://github.com/lsernau/grh-lean). The group is `Matrix.unitaryGroupOf J` for an
-arbitrary matrix `J` rather than the sign-matrix group of the source, the `𝔤𝔩_n`-module is a bare
-Lie homomorphism rather than the source's bundled `GlModule`, and `π(f)` is the general
-`ContinuousLinearMap.pointwiseIntegral` for an arbitrary measure on an arbitrary measurable space,
-rather than the source's `New.integratedRep` for the Haar measure.
+Adapted from the source's predicate New.IsUnitaryRep, the source's predicate New.IsDerivedAction and
+the source's predicate New.GlModule.IsCoeffMap in
+[src/Lib/DiscreteSeries/Rigidity/RepresentationsAndCasimirs.lean][RepresentationsAndCasimirs], the
+source's lemma New.IsDerivedAction.isCoeffMap and the source's lemma
+New.IsUnitaryRep.form_apply_eq_form_inv_apply in
+[src/Lib/DiscreteSeries/Rigidity/HighestVectorsAndFiltration.lean][HighestVectorsAndFiltration], and
+the source's lemma New.integrable_smul_rep and the source's lemma New.map_integratedRep in
+[src/Lib/DiscreteSeries/Rigidity/KernelFixes.lean][KernelFixes], of the community Riemann hypothesis
+repository (https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0, descended from
+https://github.com/lsernau/grh-lean). The group is {name}`Matrix.unitaryGroupOf` $`J` for an
+arbitrary matrix $`J` rather than the sign-matrix group of the source, the $`\mathfrak{gl}_n`-module
+is a bare Lie homomorphism rather than the source's bundled GlModule structure, and $`\pi(f)` is the
+general {name}`ContinuousLinearMap.pointwiseIntegral` for an arbitrary measure on an arbitrary
+measurable space, rather than the source's integrated representation New.integratedRep for the Haar
+measure.
+
+[RepresentationsAndCasimirs]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/DiscreteSeries/Rigidity/RepresentationsAndCasimirs.lean
+[HighestVectorsAndFiltration]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/DiscreteSeries/Rigidity/HighestVectorsAndFiltration.lean
+[KernelFixes]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/DiscreteSeries/Rigidity/KernelFixes.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -92,36 +112,38 @@ variable {n : Type*} [Fintype n] [DecidableEq n] {J : Matrix n n ℂ}
   {X M : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] [AddCommGroup M] [Module ℂ M]
 
 variable (A : ℕ) (π : Matrix.unitaryGroupOf J →* X →L[ℂ] X) (B : X →L⋆[ℂ] X →L[ℂ] ℂ) in
-/-- A **unitary representation of exponent `A`** of `U(J)` on a normed space `X`: `π` is strongly
-continuous, the bounded sesquilinear form `B` is hermitian, positive definite and `π`-invariant,
-and `‖π g‖ ≤ C ‖g‖ ^ A` for some constant `C`, with `‖g‖` the operator norm of the matrix `g`. The
-space `X` need not be complete for `B`, and `π g` need not be an isometry of the norm of `X`. -/
+/-- A *unitary representation of exponent {lean}`A`* of $`U(J)` on a normed space {lean}`X`:
+{lean}`π` is strongly continuous, the bounded sesquilinear form {lean}`B` is hermitian, positive
+definite and {lean}`π`-invariant, and $`\|\pi g\| \le C \|g\|^A` for some constant $`C`, with
+$`\|g\|` the operator norm of the matrix $`g`. The space {lean}`X` need not be complete for
+{lean}`B`, and $`\pi g` need not be an isometry of the norm of {lean}`X`. -/
 structure IsUnitaryRep : Prop where
-  /-- `π` is strongly continuous: each orbit map `g ↦ π g x` is continuous. -/
+  /-- {lean}`π` is strongly continuous: each orbit map $`g \mapsto \pi g x` is continuous. -/
   continuous (x : X) : Continuous fun g ↦ π g x
-  /-- The form `B` is invariant under `π`. -/
+  /-- The form {lean}`B` is invariant under {lean}`π`. -/
   invariant (g : Matrix.unitaryGroupOf J) (x y : X) : B (π g x) (π g y) = B x y
-  /-- The form `B` is hermitian. -/
+  /-- The form {lean}`B` is hermitian. -/
   conj_symm (x y : X) : starRingEnd ℂ (B x y) = B y x
-  /-- The form `B` is positive definite. -/
+  /-- The form {lean}`B` is positive definite. -/
   pos (x : X) (hx : x ≠ 0) : 0 < (B x x).re
-  /-- Polynomial growth: `‖π g‖ ≤ C ‖g‖ ^ A` for a constant `C`. -/
+  /-- Polynomial growth: $`\|\pi g\| \le C \|g\|^A` for a constant $`C`. -/
   growth : ∃ C : ℝ, ∀ g : Matrix.unitaryGroupOf J,
     ‖π g‖ ≤ C * ‖((g : GL n ℂ) : Matrix n n ℂ)‖ ^ A
 
 variable (π : Matrix.unitaryGroupOf J →* X →L[ℂ] X) (ι : M →ₗ[ℂ] X)
   (ρ : Matrix n n ℂ →ₗ⁅ℂ⁆ Module.End ℂ M) in
-/-- The `𝔤𝔩_n`-module `ρ` on `M` is the **derivative of `π` along `ι : M → X`**: for every `Y` in
-the Lie algebra `𝔲(J)` and `v ∈ M`, the curve `t ↦ π (exp tY) (ι v)` has derivative `ι (ρ Y v)` at
-`t = 0`. -/
+/-- The $`\mathfrak{gl}_n`-module {lean}`ρ` on {lean}`M` is the *derivative of {lean}`π` along
+$`\iota : M \to X`*: for every $`Y` in the Lie algebra $`\mathfrak{u}(J)` and $`v \in M`, the curve
+$`t \mapsto \pi(\exp(tY))(\iota(v))` has derivative $`\iota(\rho(Y)(v))` at $`t = 0`. -/
 def IsDerivedAction : Prop :=
   ∀ (Y : Matrix.unitaryLieAlgebraOf J) (v : M),
     HasDerivAt (fun t : ℝ ↦ π (expU (t • Y)) (ι v)) (ι (ρ Y v)) 0
 
 variable (ρ : Matrix n n ℂ →ₗ⁅ℂ⁆ Module.End ℂ M) (c : Matrix.unitaryGroupOf J → M →ₗ[ℂ] X) in
-/-- Linear maps `c g : M → X`, for `g ∈ U(J)`, form a **coefficient map** for the `𝔤𝔩_n`-module
-`ρ`: for all `g ∈ U(J)`, `Y ∈ 𝔲(J)`, `v ∈ M` and `t : ℝ`, the curve `s ↦ c (g exp sY) v` has
-derivative `c (g exp tY) (ρ Y v)` at `t`. -/
+/-- Linear maps $`c g : M \to X`, for $`g \in U(J)`, form a *coefficient map* for the
+$`\mathfrak{gl}_n`-module {lean}`ρ`: for all $`g \in U(J)`, $`Y \in \mathfrak{u}(J)`, $`v \in M` and
+$`t : \mathbb{R}`, the curve $`s \mapsto c(g \exp(sY))(v)` has derivative
+$`c(g \exp(tY))(\rho(Y)(v))` at $`t`. -/
 def IsCoeffMap : Prop :=
   ∀ (g : Matrix.unitaryGroupOf J) (Y : Matrix.unitaryLieAlgebraOf J) (v : M) (t : ℝ),
     HasDerivAt (fun s : ℝ ↦ c (g * expU (s • Y)) v) (c (g * expU (t • Y)) (ρ Y v)) t
@@ -131,15 +153,16 @@ section Unfold
 variable {π : Matrix.unitaryGroupOf J →* X →L[ℂ] X} {ι : M →ₗ[ℂ] X}
   {ρ : Matrix n n ℂ →ₗ⁅ℂ⁆ Module.End ℂ M} {c : Matrix.unitaryGroupOf J → M →ₗ[ℂ] X}
 
-/-- Unfolding `IsDerivedAction`: `t ↦ π (exp tY) (ι v)` has derivative `ι (ρ Y v)` at `0` for
-all `Y ∈ 𝔲(J)` and `v ∈ M`. -/
+/-- Unfolding {name}`IsDerivedAction`: $`t \mapsto \pi(\exp(tY))(\iota(v))` has derivative
+$`\iota(\rho(Y)(v))` at $`0` for all $`Y \in \mathfrak{u}(J)` and $`v \in M`. -/
 theorem isDerivedAction_iff : IsDerivedAction π ι ρ ↔
     ∀ (Y : Matrix.unitaryLieAlgebraOf J) (v : M),
       HasDerivAt (fun t : ℝ ↦ π (expU (t • Y)) (ι v)) (ι (ρ Y v)) 0 :=
   Iff.rfl
 
-/-- Unfolding `IsCoeffMap`: `s ↦ c (g exp sY) v` has derivative `c (g exp tY) (ρ Y v)` at `t`
-for all `g ∈ U(J)`, `Y ∈ 𝔲(J)`, `v ∈ M` and `t : ℝ`. -/
+/-- Unfolding {name}`IsCoeffMap`: $`s \mapsto c(g \exp(sY))(v)` has derivative
+$`c(g \exp(tY))(\rho(Y)(v))` at $`t` for all $`g \in U(J)`, $`Y \in \mathfrak{u}(J)`, $`v \in M` and
+$`t : \mathbb{R}`. -/
 theorem isCoeffMap_iff : IsCoeffMap ρ c ↔
     ∀ (g : Matrix.unitaryGroupOf J) (Y : Matrix.unitaryLieAlgebraOf J) (v : M) (t : ℝ),
       HasDerivAt (fun s : ℝ ↦ c (g * expU (s • Y)) v) (c (g * expU (t • Y)) (ρ Y v)) t :=
@@ -159,14 +182,15 @@ variable {n : Type*} [Fintype n] [DecidableEq n] {J : Matrix n n ℂ}
   {A : ℕ} {π : Matrix.unitaryGroupOf J →* X →L[ℂ] X} {B : X →L⋆[ℂ] X →L[ℂ] ℂ}
   {ι : M →ₗ[ℂ] X} {ρ : Matrix n n ℂ →ₗ⁅ℂ⁆ Module.End ℂ M}
 
-/-- The adjoint of `π g` for the invariant form `B` is `π g⁻¹`. -/
+/-- The adjoint of {lean}`π g` for the invariant form {lean}`B` is {lean}`π g⁻¹`. -/
 theorem IsUnitaryRep.apply_apply_eq_inv (hπ : IsUnitaryRep A π B)
     (g : Matrix.unitaryGroupOf J) (x y : X) : B x (π g y) = B (π g⁻¹ x) y := by
   rw [← hπ.invariant g (π g⁻¹ x) y, ← mul_apply_eq_comp, ← map_mul, mul_inv_cancel,
     map_one, one_apply_eq_self]
 
-/-- If `ρ` is the derivative of `π` along `ι`, then `g ↦ φ ∘ π g ∘ ι` is a coefficient map for
-`ρ`, for every bounded linear map `φ : X → H`. -/
+/-- If {lean}`ρ` is the derivative of {lean}`π` along {lean}`ι`, then
+$`g \mapsto \varphi \circ \pi g \circ \iota` is a coefficient map for {lean}`ρ`, for every bounded
+linear map $`\varphi : X \to H`. -/
 theorem IsDerivedAction.isCoeffMap (hd : IsDerivedAction π ι ρ) (φ : X →L[ℂ] H) :
     IsCoeffMap ρ fun g ↦ (φ ∘L π g).toLinearMap ∘ₗ ι := by
   refine isCoeffMap_iff.2 fun g Y v t ↦ ?_
@@ -192,8 +216,9 @@ open scoped Matrix.Norms.Operator
 
 variable {n : Type*} [Fintype n] [DecidableEq n] {J : Matrix n n ℂ}
 
-/-- The defining representation gives a coefficient map: `g ↦ (v ↦ g *ᵥ v)` is a coefficient map
-for the `𝔤𝔩_n`-module `n → ℂ` on which `Y` acts by `v ↦ Y *ᵥ v`. -/
+/-- The defining representation gives a coefficient map: $`g \mapsto (v \mapsto g v)` is a
+coefficient map for the $`\mathfrak{gl}_n`-module $`n \to \mathbb{C}` on which {lean}`Y` acts by
+$`v \mapsto Y v`. -/
 theorem isCoeffMap_mulVecLin :
     IsCoeffMap (Matrix.toLinAlgEquiv' : Matrix n n ℂ ≃ₐ[ℂ] Module.End ℂ (n → ℂ)).toAlgHom.toLieHom
       fun g : Matrix.unitaryGroupOf J ↦ ((g : GL n ℂ) : Matrix n n ℂ).mulVecLin := by
@@ -225,8 +250,8 @@ variable {n : Type*} [Fintype n] [DecidableEq n] {J : Matrix n n ℂ}
   {A : ℕ} {C : ℝ} {π : Matrix.unitaryGroupOf J →* X →L[ℂ] X} {B : X →L⋆[ℂ] X →L[ℂ] ℂ}
   {μ : Measure (Matrix.unitaryGroupOf J)} {f : Matrix.unitaryGroupOf J → ℂ}
 
-/-- For a strongly continuous representation of `U(J)` with `‖π g‖ ≤ C ‖g‖ ^ A` for all `g`, if
-`g ↦ f g * ‖g‖ ^ A` is integrable then so is each `g ↦ f g • π g x`. -/
+/-- For a strongly continuous representation of $`U(J)` with $`\|\pi g\| \le C \|g\|^A` for all
+$`g`, if $`g \mapsto f(g) \|g\|^A` is integrable then so is each $`g \mapsto f g \cdot \pi g x`. -/
 theorem integrable_smul_apply_of_norm_le (hcont : ∀ x, Continuous fun g ↦ π g x)
     (hC : ∀ g, ‖π g‖ ≤ C * ‖((g : GL n ℂ) : Matrix n n ℂ)‖ ^ A)
     (hf : Integrable (fun g ↦ f g * ‖((g : GL n ℂ) : Matrix n n ℂ)‖ ^ A) μ) (x : X) :
@@ -263,17 +288,18 @@ theorem integrable_smul_apply_of_norm_le (hcont : ∀ x, Continuous fun g ↦ π
   rw [mul_assoc, ← Complex.ofReal_pow, mul_inv_cancel₀ (Complex.ofReal_ne_zero.2 (hpos g).ne'),
     mul_one]
 
-/-- For a unitary representation of exponent `A` of `U(J)`, if `g ↦ f g * ‖g‖ ^ A` is integrable
-then so is each `g ↦ f g • π g x`. -/
+/-- For a unitary representation of exponent {lean}`A` of $`U(J)`, if $`g \mapsto f(g) \|g\|^A` is
+integrable then so is each $`g \mapsto f g \cdot \pi g x`. -/
 theorem IsUnitaryRep.integrable_smul_apply (hπ : IsUnitaryRep A π B)
     (hf : Integrable (fun g ↦ f g * ‖((g : GL n ℂ) : Matrix n n ℂ)‖ ^ A) μ) (x : X) :
     Integrable (fun g ↦ f g • π g x) μ := by
   obtain ⟨C, hC⟩ := hπ.growth
   exact integrable_smul_apply_of_norm_le hπ.continuous hC hf x
 
-/-- A bounded linear map `T` takes `π(f) x = ∫ f(g) • π g x dμ(g)` to `∫ f(g) • T (π g x) dμ(g)`,
-for a strongly continuous representation of `U(J)` on a Banach space with `‖π g‖ ≤ C ‖g‖ ^ A`
-for all `g`, and `g ↦ f g * ‖g‖ ^ A` integrable. -/
+/-- A bounded linear map {lean}`T` takes $`\pi(f) x = \int f(g) \cdot \pi g x \, d\mu(g)` to
+$`\int f(g) \cdot T(\pi g x)\, d\mu(g)`, for a strongly continuous representation of $`U(J)` on a
+Banach space with $`\|\pi g\| \le C \|g\|^A` for all $`g`, and $`g \mapsto f(g) \|g\|^A` integrable.
+-/
 theorem map_pointwiseIntegral_of_norm_le [CompleteSpace X] [CompleteSpace Y]
     (hcont : ∀ x, Continuous fun g ↦ π g x)
     (hC : ∀ g, ‖π g‖ ≤ C * ‖((g : GL n ℂ) : Matrix n n ℂ)‖ ^ A)
@@ -285,9 +311,9 @@ theorem map_pointwiseIntegral_of_norm_le [CompleteSpace X] [CompleteSpace Y]
     ContinuousLinearMap.map_pointwiseIntegral (F := fun g ↦ f g • π g)
       (integrable_smul_apply_of_norm_le hcont hC hf) T x
 
-/-- A bounded linear map `T` takes `π(f) x = ∫ f(g) • π g x dμ(g)` to `∫ f(g) • T (π g x) dμ(g)`,
-for a unitary representation of exponent `A` on a Banach space and `g ↦ f g * ‖g‖ ^ A`
-integrable. -/
+/-- A bounded linear map {lean}`T` takes $`\pi(f) x = \int f(g) \cdot \pi g x \, d\mu(g)` to
+$`\int f(g) \cdot T(\pi g x)\, d\mu(g)`, for a unitary representation of exponent {lean}`A` on a
+Banach space and $`g \mapsto f(g) \|g\|^A` integrable. -/
 theorem IsUnitaryRep.map_pointwiseIntegral [CompleteSpace X] [CompleteSpace Y]
     (hπ : IsUnitaryRep A π B)
     (hf : Integrable (fun g ↦ f g * ‖((g : GL n ℂ) : Matrix n n ℂ)‖ ^ A) μ)

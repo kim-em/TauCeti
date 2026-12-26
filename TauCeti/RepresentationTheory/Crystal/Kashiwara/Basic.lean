@@ -7,58 +7,72 @@ module
 
 public import Mathlib.Algebra.Order.Monoid.Unbundled.WithTop
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Datum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kashiwara crystals over a Cartan datum
 
-Fix a symmetrizable Cartan datum `D : CartanDatum ι X Y`, with simple roots `αᵢ = D.root i ∈ X`,
-simple coroots `hᵢ = D.coroot i ∈ Y` and pairing `⟨λ, hᵢ⟩ = D.pairing λ hᵢ`. A *crystal* over `D`
-in Kashiwara's sense is a type `B` with a weight map `wt : B → X`, string functions
-`εᵢ, φᵢ : B → ℤ ∪ {−∞}` (here `WithBot ℤ`) and raising and lowering operators
-`eᵢ, fᵢ : B → B ∪ {0}` (Kashiwara's operators, usually written with a tilde; here
-`B → Option B`, with `none` playing the role of `0`), such that
+Fix a symmetrizable Cartan datum $`D : \operatorname{CartanDatum}(\iota, X, Y)`, with simple roots
+$`\alpha_i \in X` ({name}`TauCeti.CartanDatum.root` of $`D` at $`i`), simple coroots $`h_i \in Y`
+({name}`TauCeti.CartanDatum.coroot` of $`D` at $`i`) and pairing $`\langle \lambda, h_i\rangle`
+({name}`TauCeti.CartanDatum.pairing` of $`D` applied to $`\lambda` and $`h_i`). A _crystal_ over
+$`D` in Kashiwara's sense is a type $`B` with a weight map $`wt : B \to X`, string functions
+$`\varepsilon_i, \varphi_i : B \to \mathbb{Z} \cup \{-\infty\}` (here {lean}`WithBot ℤ`) and raising
+and lowering operators $`e_i, f_i : B \to B \cup \{0\}` (Kashiwara's operators, usually written with
+a tilde; here {forward_lean}`B → Option B`, with {name}`none` playing the role of $`0`), such that
 
-* `φᵢ b = εᵢ b + ⟨wt b, hᵢ⟩`;
-* if `eᵢ b = b'` then `wt b' = wt b + αᵢ` and `εᵢ b' = εᵢ b − 1`;
-* `fᵢ b = b'` if and only if `eᵢ b' = b`;
-* if `εᵢ b = −∞` then `eᵢ b = 0`.
+* $`\varphi_i b = \varepsilon_i b + \langle wt b, h_i\rangle`;
+* if $`e_i b = b'` then $`wt b' = wt b + \alpha_i` and $`\varepsilon_i b' = \varepsilon_i b - 1`;
+* $`f_i b = b'` if and only if $`e_i b' = b`;
+* if $`\varepsilon_i b = -\infty` then $`e_i b = 0`.
 
-The remaining axioms of Kashiwara's list (the shifts of `φᵢ` along `eᵢ`, the shifts of `wt`,
-`εᵢ` and `φᵢ` along `fᵢ`, and `eᵢ b = fᵢ b = 0` when `φᵢ b = −∞`) follow from these and are
-proved below.
+The remaining axioms of Kashiwara's list (the shifts of $`\varphi_i` along $`e_i`, the shifts of
+{forward (full := TauCeti.KashiwaraCrystal.wt)}`wt`, $`\varepsilon_i` and $`\varphi_i` along $`f_i`,
+and $`e_i b = f_i b = 0` when $`\varphi_i b = -\infty`) follow from these and are proved below.
 
-Unlike `TauCeti.NormalCrystal`, the string functions are not required to measure the lengths of
-the `eᵢ`- and `fᵢ`-strings, and they may take the value `−∞`. This generality is needed for the
-crystals `T_λ` (`TauCeti.KashiwaraCrystal.ofWeight`) and `Bᵢ`
-(`TauCeti.KashiwaraCrystal.elementary`), which are not seminormal, and for the crystal `B(∞)`.
+Unlike {name (scope := "TauCeti.RepresentationTheory.Crystal.Basic")}`TauCeti.NormalCrystal`, the
+string functions are not required to measure the lengths of the $`e_i`- and $`f_i`-strings, and they
+may take the value $`-\infty`. This generality is needed for the crystals $`T_\lambda`
+({forward}`TauCeti.KashiwaraCrystal.ofWeight`) and $`B_i`
+({forward}`TauCeti.KashiwaraCrystal.elementary`), which are not seminormal, and for the crystal
+$`B(\infty)`.
 
-A crystal records `φᵢ` and `fᵢ` as data, but `TauCeti.KashiwaraCrystal.ext` shows that it is
-determined by `wt`, `eᵢ` and `εᵢ`.
+A crystal records $`\varphi_i` and $`f_i` as data, but {forward}`TauCeti.KashiwaraCrystal.ext` shows
+that it is determined by {forward (full := TauCeti.KashiwaraCrystal.wt)}`wt`, $`e_i` and
+$`\varepsilon_i`.
 
 ## Main definitions
 
-* `TauCeti.KashiwaraCrystal D B`: a crystal structure over `D` on the type `B`.
-* `TauCeti.KashiwaraCrystal.transport`: the transport of a crystal along a bijection.
-* `TauCeti.KashiwaraCrystal.ofWeight`: the one-element crystal `T_λ = {t_λ}` of weight `λ`, with
-  `εᵢ = φᵢ = −∞` and `eᵢ = fᵢ = 0`.
-* `TauCeti.KashiwaraCrystal.elementary`: the elementary crystal `Bᵢ = {bᵢ(n) : n ∈ ℤ}`, with
-  `wt bᵢ(n) = n αᵢ`, `εᵢ bᵢ(n) = −n`, `φᵢ bᵢ(n) = n`, `eᵢ bᵢ(n) = bᵢ(n + 1)` and
-  `fᵢ bᵢ(n) = bᵢ(n − 1)`, and `εⱼ = φⱼ = −∞`, `eⱼ = fⱼ = 0` for `j ≠ i`.
+* {forward}`TauCeti.KashiwaraCrystal` $`D` $`B`: a crystal structure over $`D` on the type $`B`.
+* {forward}`TauCeti.KashiwaraCrystal.transport`: the transport of a crystal along a bijection.
+* {forward}`TauCeti.KashiwaraCrystal.ofWeight`: the one-element crystal $`T_\lambda = \{t_\lambda\}`
+  of weight $`\lambda`, with $`\varepsilon_i = \varphi_i = -\infty` and $`e_i = f_i = 0`.
+* {forward}`TauCeti.KashiwaraCrystal.elementary`: the elementary crystal
+  $`B_i = \{b_i(n) : n \in \mathbb{Z}\}`, with $`wt b_i(n) = n \alpha_i`,
+  $`\varepsilon_i b_i(n) = -n`, $`\varphi_i b_i(n) = n`, $`e_i b_i(n) = b_i(n + 1)` and
+  $`f_i b_i(n) = b_i(n - 1)`, and $`\varepsilon_j = \varphi_j = -\infty`, $`e_j = f_j = 0` for
+  $`j \ne i`.
 
 ## Main results
 
-* `TauCeti.KashiwaraCrystal.ext`: a crystal is determined by `wt`, `eᵢ` and `εᵢ`.
-* `TauCeti.KashiwaraCrystal.wt_of_f_eq_some`, `TauCeti.KashiwaraCrystal.ε_of_f_eq_some`,
-  `TauCeti.KashiwaraCrystal.φ_of_e_eq_some`, `TauCeti.KashiwaraCrystal.φ_of_f_eq_some`: the
-  shifts of weights and string functions along the root operators.
-* `TauCeti.KashiwaraCrystal.e_eq_none_of_φ_eq_bot`,
-  `TauCeti.KashiwaraCrystal.f_eq_none_of_φ_eq_bot`: the root operators vanish where `φᵢ = −∞`.
-* `TauCeti.KashiwaraCrystal.e_ne_some_self`, `TauCeti.KashiwaraCrystal.f_ne_some_self`: no root
-  operator fixes an element.
+* {forward}`TauCeti.KashiwaraCrystal.ext`: a crystal is determined by
+  {forward (full := TauCeti.KashiwaraCrystal.wt)}`wt`, $`e_i` and $`\varepsilon_i`.
+* {forward}`TauCeti.KashiwaraCrystal.wt_of_f_eq_some`,
+  {forward}`TauCeti.KashiwaraCrystal.ε_of_f_eq_some`,
+  {forward}`TauCeti.KashiwaraCrystal.φ_of_e_eq_some`,
+  {forward}`TauCeti.KashiwaraCrystal.φ_of_f_eq_some`: the shifts of weights and string functions
+  along the root operators.
+* {forward}`TauCeti.KashiwaraCrystal.e_eq_none_of_φ_eq_bot`,
+  {forward}`TauCeti.KashiwaraCrystal.f_eq_none_of_φ_eq_bot`: the root operators vanish where
+  $`\varphi_i = -\infty`.
+* {forward}`TauCeti.KashiwaraCrystal.e_ne_some_self`,
+  {forward}`TauCeti.KashiwaraCrystal.f_ne_some_self`: no root operator fixes an element.
 
 ## References
 
-* M. Kashiwara, *On crystal bases*, CMS Conf. Proc. 16 (1995), §7.2, (7.1)–(7.5), and
+* M. Kashiwara, _On crystal bases_, CMS Conf. Proc. 16 (1995), §7.2, (7.1)–(7.5), and
   Examples 7.3–7.4.
 -/
 
@@ -68,31 +82,36 @@ namespace TauCeti
 
 variable {ι X Y : Type*} [AddCommGroup X] [AddCommGroup Y] (D : CartanDatum ι X Y)
 
-/-- A **crystal** over the Cartan datum `D` in Kashiwara's sense, on the type `B`: a weight map
-`wt`, raising and lowering operators `e i`, `f i` (the value `none` standing for Kashiwara's `0`)
-and string functions `ε i`, `φ i` with values in `ℤ ∪ {−∞}`, such that `φᵢ = εᵢ + ⟨wt, hᵢ⟩`,
-raising adds `αᵢ` to the weight and lowers `εᵢ` by one, `f i` is the partial inverse of `e i`,
-and `e i` vanishes where `εᵢ = −∞`. -/
+/-- A *crystal* over the Cartan datum {lean}`D` in Kashiwara's sense, on the type {lean}`B`: a
+weight map {forward (full := TauCeti.KashiwaraCrystal.wt)}`wt`, raising and lowering operators
+{forward (full := TauCeti.KashiwaraCrystal.e)}`e` $`i`,
+{forward (full := TauCeti.KashiwaraCrystal.f)}`f` $`i` (the value {name}`none` standing for
+Kashiwara's $`0`) and string functions $`\varepsilon i`, $`\varphi i` with values in
+$`\mathbb{Z} \cup \{-\infty\}`, such that $`\varphi_i = \varepsilon_i + \langle wt, h_i\rangle`,
+raising adds $`\alpha_i` to the weight and lowers $`\varepsilon_i` by one,
+{forward (full := TauCeti.KashiwaraCrystal.f)}`f` $`i` is the partial inverse of
+{forward (full := TauCeti.KashiwaraCrystal.e)}`e` $`i`, and
+{forward (full := TauCeti.KashiwaraCrystal.e)}`e` $`i` vanishes where $`\varepsilon_i = -\infty`. -/
 structure KashiwaraCrystal (B : Type*) where
   /-- The weight map. -/
   wt : B → X
-  /-- The raising operator `eᵢ`. -/
+  /-- The raising operator $`e_i`. -/
   e : ι → B → Option B
-  /-- The lowering operator `fᵢ`. -/
+  /-- The lowering operator $`f_i`. -/
   f : ι → B → Option B
-  /-- The string function `εᵢ`. -/
+  /-- The string function $`\varepsilon_i`. -/
   ε : ι → B → WithBot ℤ
-  /-- The string function `φᵢ`. -/
+  /-- The string function $`\varphi_i`. -/
   φ : ι → B → WithBot ℤ
-  /-- `φᵢ b = εᵢ b + ⟨wt b, hᵢ⟩`. -/
+  /-- $`\varphi_i b = \varepsilon_i b + \langle wt b, h_i\rangle`. -/
   φ_eq_ε_add (i : ι) (x : B) : φ i x = ε i x + (D.pairing (wt x) (D.coroot i) : WithBot ℤ)
   /-- Lowering and raising are partial inverses. -/
   f_eq_some_iff {i : ι} {x y : B} : f i x = some y ↔ e i y = some x
   /-- Raising adds the simple root to the weight. -/
   wt_of_e_eq_some {i : ι} {x y : B} : e i x = some y → wt y = wt x + D.root i
-  /-- Raising lowers `εᵢ` by one. -/
+  /-- Raising lowers $`\varepsilon_i` by one. -/
   ε_of_e_eq_some {i : ι} {x y : B} : e i x = some y → ε i y + 1 = ε i x
-  /-- Raising vanishes where `εᵢ = −∞`. -/
+  /-- Raising vanishes where $`\varepsilon_i = -\infty`. -/
   e_eq_none_of_ε_eq_bot {i : ι} {x : B} : ε i x = ⊥ → e i x = none
 
 namespace KashiwaraCrystal
@@ -110,37 +129,37 @@ theorem e_eq_some_iff : c.e i x = some y ↔ c.f i y = some x :=
 theorem wt_of_f_eq_some (h : c.f i x = some y) : c.wt y = c.wt x - D.root i := by
   rw [c.wt_of_e_eq_some (c.f_eq_some_iff.1 h), add_sub_cancel_right]
 
-/-- Lowering raises `εᵢ` by one. -/
+/-- Lowering raises $`\varepsilon_i` by one. -/
 theorem ε_of_f_eq_some (h : c.f i x = some y) : c.ε i y = c.ε i x + 1 :=
   (c.ε_of_e_eq_some (c.f_eq_some_iff.1 h)).symm
 
-/-- Raising is defined only where `εᵢ` is finite. -/
+/-- Raising is defined only where $`\varepsilon_i` is finite. -/
 theorem ε_ne_bot_of_e_eq_some (h : c.e i x = some y) : c.ε i x ≠ ⊥ :=
   fun hx => by simp [c.e_eq_none_of_ε_eq_bot hx] at h
 
-/-- Lowering is defined only where `εᵢ` is finite. -/
+/-- Lowering is defined only where $`\varepsilon_i` is finite. -/
 theorem ε_ne_bot_of_f_eq_some (h : c.f i x = some y) : c.ε i x ≠ ⊥ := by
   intro hx
   have := c.ε_ne_bot_of_e_eq_some (c.f_eq_some_iff.1 h)
   rw [← c.ε_of_e_eq_some (c.f_eq_some_iff.1 h), hx] at this
   exact this rfl
 
-/-- Lowering vanishes where `εᵢ = −∞`. -/
+/-- Lowering vanishes where $`\varepsilon_i = -\infty`. -/
 theorem f_eq_none_of_ε_eq_bot (hx : c.ε i x = ⊥) : c.f i x = none :=
   Option.eq_none_iff_forall_ne_some.2 fun _ h => c.ε_ne_bot_of_f_eq_some h hx
 
 theorem φ_eq_bot_iff : c.φ i x = ⊥ ↔ c.ε i x = ⊥ := by
   simp [c.φ_eq_ε_add]
 
-/-- Raising vanishes where `φᵢ = −∞`. -/
+/-- Raising vanishes where $`\varphi_i = -\infty`. -/
 theorem e_eq_none_of_φ_eq_bot (hx : c.φ i x = ⊥) : c.e i x = none :=
   c.e_eq_none_of_ε_eq_bot (c.φ_eq_bot_iff.1 hx)
 
-/-- Lowering vanishes where `φᵢ = −∞`. -/
+/-- Lowering vanishes where $`\varphi_i = -\infty`. -/
 theorem f_eq_none_of_φ_eq_bot (hx : c.φ i x = ⊥) : c.f i x = none :=
   c.f_eq_none_of_ε_eq_bot (c.φ_eq_bot_iff.1 hx)
 
-/-- Raising raises `φᵢ` by one. -/
+/-- Raising raises $`\varphi_i` by one. -/
 theorem φ_of_e_eq_some (h : c.e i x = some y) : c.φ i y = c.φ i x + 1 := by
   rw [c.φ_eq_ε_add, c.φ_eq_ε_add, c.wt_of_e_eq_some h, ← c.ε_of_e_eq_some h,
     D.pairing_add_root_coroot_self]
@@ -148,7 +167,7 @@ theorem φ_of_e_eq_some (h : c.e i x = some y) : c.φ i y = c.φ i x + 1 := by
   | bot => simp
   | coe n => norm_cast; omega
 
-/-- Lowering lowers `φᵢ` by one. -/
+/-- Lowering lowers $`\varphi_i` by one. -/
 theorem φ_of_f_eq_some (h : c.f i x = some y) : c.φ i y + 1 = c.φ i x :=
   (c.φ_of_e_eq_some (c.f_eq_some_iff.1 h)).symm
 
@@ -160,8 +179,8 @@ theorem e_ne_some_self : c.e i x ≠ some x := fun h =>
 theorem f_ne_some_self : c.f i x ≠ some x :=
   fun h => c.e_ne_some_self (c.f_eq_some_iff.1 h)
 
-/-- **A crystal is determined by its weight map, its raising operators and its string functions
-`εᵢ`.** -/
+/-- *A crystal is determined by its weight map, its raising operators and its string functions
+$`\varepsilon_i`.* -/
 @[ext]
 theorem ext {c d : KashiwaraCrystal D B} (hwt : c.wt = d.wt) (he : c.e = d.e) (hε : c.ε = d.ε) :
     c = d := by
@@ -179,8 +198,9 @@ section Transport
 
 variable (c : KashiwaraCrystal D B) (σ : B ≃ B')
 
-/-- The **transport** of a crystal along a bijection `σ : B ≃ B'`: the crystal on `B'` for which
-`σ` preserves weights and string functions and commutes with the root operators. -/
+/-- The *transport* of a crystal along a bijection $`\sigma : B \simeq B'`: the crystal on
+{lean}`B'` for which {lean}`σ` preserves weights and string functions and commutes with the root
+operators. -/
 def transport : KashiwaraCrystal D B' where
   wt y := c.wt (σ.symm y)
   e i y := (c.e i (σ.symm y)).map σ
@@ -224,14 +244,15 @@ theorem transport_trans {B'' : Type*} (τ : B' ≃ B'') :
 
 end Transport
 
-/-! ### The crystals `T_λ` -/
+/-! ### The crystals $`T_\lambda` -/
 
 section OfWeight
 
 variable (D) (μ : X)
 
-/-- The crystal `T_λ = {t_λ}` of a weight `λ` (Kashiwara's Example 7.3): one element of weight `λ`,
-with `εᵢ = φᵢ = −∞` and `eᵢ = fᵢ = 0`. It is not seminormal. -/
+/-- The crystal $`T_\lambda = \{t_\lambda\}` of a weight $`\lambda` (Kashiwara's Example 7.3): one
+element of weight $`\lambda`, with $`\varepsilon_i = \varphi_i = -\infty` and $`e_i = f_i = 0`. It
+is not seminormal. -/
 def ofWeight : KashiwaraCrystal D Unit where
   wt _ := μ
   e _ _ := none
@@ -261,16 +282,17 @@ theorem ofWeight_φ (i : ι) (x : Unit) : (ofWeight D μ).φ i x = ⊥ := (rfl)
 
 end OfWeight
 
-/-! ### The elementary crystals `Bᵢ` -/
+/-! ### The elementary crystals $`B_i` -/
 
 section Elementary
 
 variable (D) [DecidableEq ι] (i : ι)
 
-/-- The **elementary crystal** `Bᵢ = {bᵢ(n) : n ∈ ℤ}` (Kashiwara's Example 7.4), with `bᵢ(n)`
-represented by `n : ℤ`: `wt bᵢ(n) = n αᵢ`, `εᵢ bᵢ(n) = −n`, `φᵢ bᵢ(n) = n`,
-`eᵢ bᵢ(n) = bᵢ(n + 1)` and `fᵢ bᵢ(n) = bᵢ(n − 1)`, while for `j ≠ i`, `εⱼ = φⱼ = −∞` and
-`eⱼ = fⱼ = 0`. It is not seminormal: its `eᵢ`-strings are infinite. -/
+/-- The *elementary crystal* $`B_i = \{b_i(n) : n \in \mathbb{Z}\}` (Kashiwara's Example 7.4), with
+$`b_i(n)` represented by $`n : \mathbb{Z}`: $`wt b_i(n) = n \alpha_i`, $`\varepsilon_i b_i(n) = -n`,
+$`\varphi_i b_i(n) = n`, $`e_i b_i(n) = b_i(n + 1)` and $`f_i b_i(n) = b_i(n - 1)`, while for
+$`j \ne i`, $`\varepsilon_j = \varphi_j = -\infty` and $`e_j = f_j = 0`. It is not seminormal: its
+$`e_i`-strings are infinite. -/
 def elementary : KashiwaraCrystal D ℤ where
   wt n := n • D.root i
   e j n := if j = i then some (n + 1) else none

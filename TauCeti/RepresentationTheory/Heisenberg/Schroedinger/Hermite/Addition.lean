@@ -15,44 +15,52 @@ import TauCeti.Analysis.SpecialFunctions.Hermite.Function.Orthonormal
 import TauCeti.Analysis.SpecialFunctions.Hermite.Function.Parseval
 import TauCeti.Analysis.SpecialFunctions.Hermite.Function.Schwartz.Basic
 import TauCeti.MeasureTheory.Function.Lp.Modulation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Addition theorem and orthogonality of the Hermite matrix elements
 
-The matrix elements `E_{mn}(x, y, z) = ⟪ψₘ, U(x, y, z) ψₙ⟫` of the Schrödinger operators
-`(U(x, y, z) f)(u) = e^{i(z + yu)} f(u + x)` in the basis of Hermite functions
-(`TauCeti.hermiteMatrixElement`) satisfy two families of identities.
+The matrix elements $`E_{mn}(x, y, z) = \langle \psi_m, U(x, y, z) \psi_n \rangle` of the
+Schrödinger operators $`(U(x, y, z) f)(u) = e^{i(z + yu)} f(u + x)` in the basis of Hermite
+functions ({name}`TauCeti.hermiteMatrixElement`) satisfy two families of identities.
 
-* **Addition theorem.** Since `U` is a representation of the Heisenberg group and the Hermite
-  functions are a Hilbert basis of `L²(ℝ)`, `∑ₖ E_{mk}(g) E_{kn}(h) = E_{mn}(g h)`. Here it is
-  proved from the integral formula: `E_{mk}(g) = ∫ ψₖ A` and `E_{kn}(h) = ∫ ψₖ B` for the
-  functions `A(v) = e^{i(z_g - y_g x_g + y_g v)} ψₘ(v - x_g)` and `B = U(h) ψₙ` of `L²(ℝ)`, so the
-  sum is `∫ A B` by Parseval's identity, and a translation turns `∫ A B` into the integral
-  formula for `E_{mn}(g h)`.
-* **Orthogonality.** On the plane `z = 0`, which parametrises the group modulo its centre,
-  `∫∫ E_{mn}(x, y, 0) conj E_{m'n'}(x, y, 0) dx dy = 2π δ_{mm'} δ_{nn'}`. For fixed `x` the
-  function `y ↦ E_{mn}(x, y, 0)` is a Fourier transform of the Schwartz function
-  `u ↦ ψₘ(u) ψₙ(u + x)`; Plancherel's theorem evaluates the integral over `y`, and Fubini's theorem
-  and the orthonormality of the Hermite functions evaluate the integral over `x`.
+* *Addition theorem.* Since $`U` is a representation of the Heisenberg group and the Hermite
+  functions are a Hilbert basis of $`L^2(\mathbb{R})`, $`\sum_k E_{mk}(g) E_{kn}(h) = E_{mn}(g h)`.
+  Here it is proved from the integral formula: $`E_{mk}(g) = \int \psi_k A` and
+  $`E_{kn}(h) = \int \psi_k B` for the functions
+  $`A(v) = e^{i(z_g - y_g x_g + y_g v)} \psi_m(v - x_g)` and $`B = U(h) \psi_n` of
+  $`L^2(\mathbb{R})`, so the sum is $`\int A B` by Parseval's identity, and a translation turns
+  $`\int A B` into the integral formula for $`E_{mn}(g h)`.
+* *Orthogonality.* On the plane $`z = 0`, which parametrises the group modulo its centre,
+  $`\iint E_{mn}(x, y, 0) \overline{E_{m'n'}(x, y, 0)} \, dx \, dy = 2\pi \delta_{mm'} \delta_{nn'}`.
+  For fixed $`x` the function $`y \mapsto E_{mn}(x, y, 0)` is a Fourier transform of the Schwartz
+  function $`u \mapsto \psi_m(u) \psi_n(u + x)`; Plancherel's theorem evaluates the integral over
+  $`y`, and Fubini's theorem and the orthonormality of the Hermite functions evaluate the integral
+  over $`x`.
 
 ## Main results
 
-* `TauCeti.hasSum_hermiteMatrixElement_mul`: the addition theorem.
-* `TauCeti.memLp_two_hermiteMatrixElement`: `(x, y) ↦ E_{mn}(x, y, 0)` is square integrable.
-* `TauCeti.integral_hermiteMatrixElement`: the orthogonality relations.
+* {forward}`TauCeti.hasSum_hermiteMatrixElement_mul`: the addition theorem.
+* {forward}`TauCeti.memLp_two_hermiteMatrixElement`: $`(x, y) \mapsto E_{mn}(x, y, 0)` is square
+  integrable.
+* {forward}`TauCeti.integral_hermiteMatrixElement`: the orthogonality relations.
 
 ## References
 
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 2,
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 2,
   Kluwer, 1993, §12.1.6, (11)–(13), pp. 417–418.
-* A. Wawrzyńczyk, *Group Representations and Special Functions*, Reidel / PWN, 1984, §12.2,
+* A. Wawrzyńczyk, _Group Representations and Special Functions_, Reidel / PWN, 1984, §12.2,
   (12.2.2)–(12.2.4), p. 430.
-* W. Miller, Jr., *Lie Theory and Special Functions*, Academic Press, 1968, §4-15, Theorem 4.3
+* W. Miller, Jr., _Lie Theory and Special Functions_, Academic Press, 1968, §4-15, Theorem 4.3
   and (4.127), pp. 124–125.
 
-The proof of the orthogonality relations is adapted from `SFVK/AffineHeisenberg/Schrodinger.lean`
-(`memLp_hermiteMatrixElement`, `integral_hermiteMatrixElement`) of B. Braams, `lean-SFVK`,
-<https://github.com/bjbraams/lean-SFVK>.
+The proof of the orthogonality relations is adapted from the file
+SFVK/AffineHeisenberg/Schrodinger.lean (`memLp_hermiteMatrixElement`,
+{forward (full := TauCeti.integral_hermiteMatrixElement)}`integral_hermiteMatrixElement`) of B.
+Braams, [bjbraams/lean-SFVK](https://github.com/bjbraams/lean-SFVK),
+{url}`https://github.com/bjbraams/lean-SFVK`.
 -/
 
 public section
@@ -64,8 +72,8 @@ namespace TauCeti
 
 /-! ### The addition theorem -/
 
-/-- **Addition theorem for the Hermite matrix elements.** For elements `g`, `h` of the real
-Heisenberg group, `∑ₖ E_{mk}(g) E_{kn}(h) = E_{mn}(g h)`. -/
+/-- *Addition theorem for the Hermite matrix elements.* For elements {lean}`g`, {lean}`h` of the
+real Heisenberg group, $`\sum_k E_{mk}(g) E_{kn}(h) = E_{mn}(g h)`. -/
 theorem hasSum_hermiteMatrixElement_mul (m n : ℕ) (g h : HeisenbergGroup ℝ) :
     HasSum (fun k ↦ hermiteMatrixElement m k g.x g.y g.z * hermiteMatrixElement k n h.x h.y h.z)
       (hermiteMatrixElement m n (g * h).x (g * h).y (g * h).z) := by
@@ -101,14 +109,14 @@ theorem hasSum_hermiteMatrixElement_mul (m n : ℕ) (g h : HeisenbergGroup ℝ) 
 
 /-! ### Orthogonality -/
 
-/-- The pointwise product `u ↦ ψₘ(u) ψₙ(u + x)` of a Hermite function and a translated Hermite
-function, as a complex Schwartz function. -/
+/-- The pointwise product $`u \mapsto \psi_m(u) \psi_n(u + x)` of a Hermite function and a
+translated Hermite function, as a complex Schwartz function. -/
 private noncomputable def hermiteProductSchwartz (m n : ℕ) (x : ℝ) : 𝓢(ℝ, ℂ) :=
   SchwartzMap.postcompCLM Complex.ofRealCLM
     (SchwartzMap.smulLeftCLM ℝ (hermiteFunction m)
       ((hermiteSchwartzMap n).compSubConstCLM ℝ (-x)))
 
-/-- The values of `hermiteProductSchwartz m n x` are `ψₘ(t) ψₙ(t + x)`. -/
+/-- The values of {lean}`hermiteProductSchwartz m n x` are $`\psi_m(t) \psi_n(t + x)`. -/
 private theorem hermiteProductSchwartz_apply (m n : ℕ) (x t : ℝ) :
     hermiteProductSchwartz m n x t =
       ((hermiteFunction m t * hermiteFunction n (t + x) : ℝ) : ℂ) := by
@@ -118,8 +126,8 @@ private theorem hermiteProductSchwartz_apply (m n : ℕ) (x t : ℝ) :
     SchwartzMap.smulLeftCLM_apply hm, SchwartzMap.compSubConstCLM_apply,
     sub_neg_eq_add, smul_eq_mul, hermiteSchwartzMap_apply]
 
-/-- At central coordinate `0`, the Hermite matrix element is the Fourier transform of
-`u ↦ ψₘ(u) ψₙ(u + x)` at the frequency `-y / (2π)`. -/
+/-- At central coordinate $`0`, the Hermite matrix element is the Fourier transform of
+$`u \mapsto \psi_m(u) \psi_n(u + x)` at the frequency $`-y / (2\pi)`. -/
 private theorem hermiteMatrixElement_eq_fourier (m n : ℕ) (x y : ℝ) :
     hermiteMatrixElement m n x y 0 = 𝓕 (hermiteProductSchwartz m n x) (-(2 * π)⁻¹ * y) := by
   rw [hermiteMatrixElement_eq_integral, SchwartzMap.fourier_coe, Real.fourier_eq]
@@ -134,7 +142,8 @@ private theorem hermiteMatrixElement_eq_fourier (m n : ℕ) (x y : ℝ) :
   push_cast
   ring
 
-/-- The function `(x, t) ↦ ψᵢ(t) ψᵢ'(t) ψⱼ(t + x) ψⱼ'(t + x)` is integrable on the plane. -/
+/-- The function $`(x, t) \mapsto \psi_i(t) \psi_i'(t) \psi_j(t + x) \psi_j'(t + x)` is integrable
+on the plane. -/
 private theorem integrable_hermiteFunction_mul_comp_add (i i' j j' : ℕ) :
     Integrable (Function.uncurry fun x t : ℝ ↦ (hermiteFunction i t : ℂ) * hermiteFunction i' t *
       ((hermiteFunction j (t + x) : ℂ) * hermiteFunction j' (t + x)))
@@ -145,8 +154,10 @@ private theorem integrable_hermiteFunction_mul_comp_add (i i' j j' : ℕ) :
         (memLp_two_hermiteFunction i').ofReal).mul_prod
       ((memLp_two_hermiteFunction j).ofReal.integrable_mul (memLp_two_hermiteFunction j').ofReal)
 
-/-- For fixed `x`, Plancherel's theorem in `y`: the integral of
-`E_{mn}(x, y, 0) conj E_{m'n'}(x, y, 0)` over `y` is `2π ∫ ψₘ(t) ψₙ(t + x) ψₘ'(t) ψₙ'(t + x) dt`. -/
+/-- For fixed {lean}`x`, Plancherel's theorem in $`y`: the integral of
+$`E_{mn}(x, y, 0) \overline{E_{m'n'}(x, y, 0)}` over $`y` is
+$`2\pi \int \psi_m(t) \psi_n(t + x) \psi_{m'}(t) \psi_{n'}(t + x) \, dt`.
+-/
 private theorem integral_hermiteMatrixElement_mul_conj (m n m' n' : ℕ) (x : ℝ) :
     ∫ y : ℝ, hermiteMatrixElement m n x y 0 * conj (hermiteMatrixElement m' n' x y 0) =
       (2 * π : ℂ) * ∫ t : ℝ, (hermiteFunction m t : ℂ) * hermiteFunction m' t *
@@ -166,8 +177,8 @@ private theorem integral_hermiteMatrixElement_mul_conj (m n m' n' : ℕ) (x : �
   simp only [hermiteProductSchwartz_apply, ofReal_mul, map_mul, conj_ofReal]
   ring
 
-/-- **Square integrability modulo the centre.** The Hermite matrix element at central coordinate
-`0` is a square integrable function on the plane. -/
+/-- *Square integrability modulo the centre.* The Hermite matrix element at central coordinate
+$`0` is a square integrable function on the plane. -/
 theorem memLp_two_hermiteMatrixElement (m n : ℕ) :
     MemLp (fun p : ℝ × ℝ ↦ hermiteMatrixElement m n p.1 p.2 0) 2 volume := by
   have hcont : Continuous fun p : ℝ × ℝ ↦ hermiteMatrixElement m n p.1 p.2 0 := by
@@ -191,8 +202,9 @@ theorem memLp_two_hermiteMatrixElement (m n : ℕ) :
     simpa only [Function.uncurry_apply_pair, Pi.pow_apply, Real.norm_eq_abs, abs_pow, abs_norm]
       using h.symm
 
-/-- **Orthogonality of the Hermite matrix elements.** On the plane of central coordinate `0`,
-`∫∫ E_{mn}(x, y, 0) conj E_{m'n'}(x, y, 0) dx dy = 2π δ_{mm'} δ_{nn'}`. -/
+/-- *Orthogonality of the Hermite matrix elements.* On the plane of central coordinate $`0`,
+$`\iint E_{mn}(x, y, 0) \overline{E_{m'n'}(x, y, 0)} \, dx \, dy = 2\pi \delta_{mm'} \delta_{nn'}`.
+-/
 theorem integral_hermiteMatrixElement (m n m' n' : ℕ) :
     ∫ p : ℝ × ℝ, hermiteMatrixElement m n p.1 p.2 0 *
         conj (hermiteMatrixElement m' n' p.1 p.2 0) =

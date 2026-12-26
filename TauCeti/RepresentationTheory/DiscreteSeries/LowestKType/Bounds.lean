@@ -7,32 +7,42 @@ module
 
 public import TauCeti.Analysis.Matrix.Frobenius
 public import TauCeti.RepresentationTheory.DiscreteSeries.LowestKType.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Trace and Frobenius-weight comparison between `paramAddRho` and `lowestKType`
+# Trace and Frobenius-weight comparison between {name}`TauCeti.paramAddRho` and
+{name}`TauCeti.lowestKType`
 
-For a signature `s : n → α` and an integer parameter `l : n → ℤ`, the difference between
-`TauCeti.paramAddRho l` and `TauCeti.lowestKType s l` is `TauCeti.twoRhoOn l (fun i j ↦ s i = s j)`,
-whose entries have absolute value at most `Fintype.card n` (`TauCeti.abs_twoRhoOn_le`). This yields
-Frobenius-norm bounds comparing their diagonal traces and gap-weighted quadratic forms.
+For a signature $`s : n \to \alpha` and an integer parameter $`l : n \to \mathbb{Z}`, the difference
+between {name}`TauCeti.paramAddRho` applied to $`l` and {name}`TauCeti.lowestKType` applied to $`s`
+and $`l` is
+{name}`TauCeti.twoRhoOn` applied to $`l` and the relation $`(i, j) \mapsto (s(i) = s(j))`, whose
+entries have absolute value at most {name}`Fintype.card` of $`n` ({name}`TauCeti.abs_twoRhoOn_le`).
+This yields Frobenius-norm bounds comparing their diagonal traces and gap-weighted quadratic forms.
 
 ## Main results
 
-* `TauCeti.norm_trace_diagonal_paramAddRho_sub_lowestKType_le`: trace comparison bound
-  `‖(diagonal (paramAddRho l) * Z).trace - (diagonal (lowestKType s l) * Z).trace‖ ≤ n ^ 2 * ‖Z‖`.
-* `TauCeti.sum_abs_sub_paramAddRho_mul_norm_sq_le`: quadratic-weight comparison bound
-  `∑ i, ∑ j, |paramAddRho l i - paramAddRho l j| * ‖X i j‖ ^ 2 ≤
-   ∑ i, ∑ j, |lowestKType s l i - lowestKType s l j| * ‖X i j‖ ^ 2 + 2 * n * ‖X‖ ^ 2`.
+* {forward}`TauCeti.norm_trace_diagonal_paramAddRho_sub_lowestKType_le`: trace comparison bound
+  $`\|\operatorname{tr}(\operatorname{diagonal}(\operatorname{paramAddRho}(l)) \cdot Z) - \operatorname{tr}(\operatorname{diagonal}(\operatorname{lowestKType}(s, l)) \cdot Z)\| \le n^2 \cdot \|Z\|`.
+* {forward}`TauCeti.sum_abs_sub_paramAddRho_mul_norm_sq_le`: quadratic-weight comparison bound
+  $`\sum_i \sum_j |\operatorname{paramAddRho}(l)(i) - \operatorname{paramAddRho}(l)(j)| \cdot \|X_{ij}\|^2 \le \sum_i \sum_j |\operatorname{lowestKType}(s, l)(i) - \operatorname{lowestKType}(s, l)(j)| \cdot \|X_{ij}\|^2 + 2 n \|X\|^2`.
 
 ## References
 
-* The shorter formal proof of the Riemann hypothesis for Dirichlet `L`-functions,
-  <https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh>
+* The shorter formal proof of the Riemann hypothesis for Dirichlet $`L`-functions,
+  {url}`https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh`
   (Apache 2.0, Copyright 2026 Anthropic, PBC): adapted from
-  `New.DiscreteSeries.norm_trace_paramAddRho_sub_trace_lowestKType_le` and
-  `New.DiscreteSeries.gapWeightedNormSq_neg_paramAddRho_le` in
-  `src/New/Appendix/DiscreteSeries/GaussianShape.lean`, generalized from `ℂ` / `HCParam` /
-  `maxCompactU` to arbitrary `[SeminormedRing R]` and `[SeminormedAddCommGroup E]`.
+  [`New.DiscreteSeries.norm_trace_paramAddRho_sub_trace_lowestKType_le`][GaussianShape-190] and the
+  source's gap-weighted norm bound for paramAddRho in
+  [src/New/Appendix/DiscreteSeries/GaussianShape.lean][GaussianShape],
+  generalized from $`\mathbb{C}` / the source's Harish-Chandra parameters / the source's maximal
+  compact subgroup to arbitrary {forward_lean}`[SeminormedRing R]` and
+  {forward_lean}`[SeminormedAddCommGroup E]`.
+
+[GaussianShape]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Appendix/DiscreteSeries/GaussianShape.lean
+[GaussianShape-190]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Appendix/DiscreteSeries/GaussianShape.lean#L190
 -/
 
 public section
@@ -42,8 +52,8 @@ open scoped Matrix.Norms.Frobenius
 
 namespace TauCeti
 
-/-- The diagonal traces of `Z` against `paramAddRho l` and `lowestKType s l` differ in norm by at
-most `(Fintype.card n) ^ 2 * ‖Z‖` (Frobenius norm). -/
+/-- The diagonal traces of {lean}`Z` against {lean}`paramAddRho l` and {lean}`lowestKType s l`
+differ in norm by at most {lean}`(Fintype.card n) ^ 2 * ‖Z‖` (Frobenius norm). -/
 theorem norm_trace_diagonal_paramAddRho_sub_lowestKType_le {n α R : Type*} [Fintype n]
     [DecidableEq n] [DecidableEq α] [SeminormedRing R] (s : n → α) (l : n → ℤ)
     (Z : Matrix n n R) :
@@ -71,9 +81,9 @@ theorem norm_trace_diagonal_paramAddRho_sub_lowestKType_le {n α R : Type*} [Fin
                 (Matrix.norm_apply_le_frobenius_norm Z i i) (norm_nonneg _) (Nat.cast_nonneg _)
     _ = (Fintype.card n : ℝ) ^ 2 * ‖Z‖ := by simp [sq, mul_assoc]
 
-/-- Replacing `paramAddRho l` by `lowestKType s l` in the gap-weighted quadratic form
-`∑ i, ∑ j, |w i - w j| * ‖X i j‖ ^ 2` decreases the sum by at most
-`2 * Fintype.card n * ‖X‖ ^ 2`. -/
+/-- Replacing {lean}`paramAddRho l` by {lean}`lowestKType s l` in the gap-weighted quadratic form
+$`\sum_i \sum_j |w(i) - w(j)| \cdot \|X_{ij}\|^2` decreases the sum by at most
+{lean}`2 * Fintype.card n * ‖X‖ ^ 2`. -/
 theorem sum_abs_sub_paramAddRho_mul_norm_sq_le {n α E : Type*} [Fintype n] [DecidableEq α]
     [SeminormedAddCommGroup E] (s : n → α) (l : n → ℤ) (X : Matrix n n E) :
     ∑ i : n, ∑ j : n, (|paramAddRho l i - paramAddRho l j| : ℝ) * ‖X i j‖ ^ 2 ≤

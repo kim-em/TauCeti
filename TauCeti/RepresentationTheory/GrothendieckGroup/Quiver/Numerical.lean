@@ -8,39 +8,44 @@ module
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Numerical
 public import TauCeti.RepresentationTheory.GrothendieckGroup.Quiver.ExtEuler
 public import TauCeti.RepresentationTheory.GrothendieckGroup.Quiver.Multiplicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The numerical Grothendieck groups of a finite acyclic quiver
 
-Let `Q` be a finite quiver whose path algebra `kQ` is finite-dimensional. On the Grothendieck group
-`G₀(mod kQ)` of finitely generated modules, the Ext-Euler pairing is the Ringel form of the
-dimension vectors (`TauCeti.extEulerPairing_eq_pathAlgebraEulerPairingK0`), and the dimension
-vector identifies `G₀(mod kQ)` with `Q → ℤ` (`TauCeti.pathAlgebraDimensionVectorK0Equiv`). The
-Ringel form of a quiver with finitely many paths is a perfect pairing over `ℤ`
-(`TauCeti.isPerfPair_eulerForm`): its Gram matrix `δᵢⱼ - #(i ⟶ j)` is unimodular. Hence the
-Ext-Euler pairing on `G₀(mod kQ)` is perfect, both of its radicals vanish, and both numerical
-Grothendieck groups are `G₀(mod kQ)` itself. For the quiver `1 ⟶ 2`, whose Euler matrix is
-`[1, -1; 0, 1]`, this is the expected outcome of the left and right numerical constructions on a
-unimodular form.
+Let $`Q` be a finite quiver whose path algebra $`kQ` is finite-dimensional. On the Grothendieck
+group $`G_0(\operatorname{mod} kQ)` of finitely generated modules, the Ext-Euler pairing is the
+Ringel form of the dimension vectors ({name}`TauCeti.extEulerPairing_eq_pathAlgebraEulerPairingK0`),
+and the dimension vector identifies $`G_0(\operatorname{mod} kQ)` with $`Q \to \mathbb{Z}`
+({name}`TauCeti.pathAlgebraDimensionVectorK0Equiv`). The Ringel form of a quiver with finitely many
+paths is a perfect pairing over $`\mathbb{Z}` ({name}`TauCeti.isPerfPair_eulerForm`): its Gram
+matrix $`\delta_{ij} - \#(i \longrightarrow j)` is unimodular. Hence the Ext-Euler pairing on
+$`G_0(\operatorname{mod} kQ)` is perfect, both of its radicals vanish, and both numerical
+Grothendieck groups are $`G_0(\operatorname{mod} kQ)` itself. For the quiver $`1 \longrightarrow 2`,
+whose Euler matrix is $`\begin{pmatrix} 1 & -1 \\ 0 & 1 \end{pmatrix}`, this is the expected outcome
+of the left and right numerical constructions on a unimodular form.
 
-A perfect pairing over `ℤ` is more than a pairing with zero radicals: `(x, y) ↦ 2xy` on `ℤ` has
-zero radicals and is not perfect. The quiver statement is the perfect one.
+A perfect pairing over $`\mathbb{Z}` is more than a pairing with zero radicals:
+$`(x, y) \mapsto 2xy` on $`\mathbb{Z}` has zero radicals and is not perfect. The quiver statement is
+the perfect one.
 
 ## Main results
 
-* `TauCeti.isPerfPair_extEulerBilinear_pathAlgebra`: the Ext-Euler pairing on `G₀(mod kQ)` is a
-  perfect pairing.
-* `TauCeti.leftRadical_extEulerBilinear_pathAlgebra` and
-  `TauCeti.rightRadical_extEulerBilinear_pathAlgebra`: both of its radicals vanish.
-* `TauCeti.extEulerLeftNumericalQuotientMk_bijective_pathAlgebra` and
-  `TauCeti.extEulerRightNumericalQuotientMk_bijective_pathAlgebra`: both numerical quotient maps
-  are bijective.
+* {forward}`TauCeti.isPerfPair_extEulerBilinear_pathAlgebra`: the Ext-Euler pairing on
+  $`G_0(\operatorname{mod} kQ)` is a perfect pairing.
+* {forward}`TauCeti.leftRadical_extEulerBilinear_pathAlgebra` and
+  {forward}`TauCeti.rightRadical_extEulerBilinear_pathAlgebra`: both of its radicals vanish.
+* {forward}`TauCeti.extEulerLeftNumericalQuotientMk_bijective_pathAlgebra` and
+  {forward}`TauCeti.extEulerRightNumericalQuotientMk_bijective_pathAlgebra`: both numerical quotient
+  maps are bijective.
 
 ## References
 
 * Ibrahim Assem, Daniel Simson, and Andrzej Skowroński, *Elements of the Representation Theory
   of Associative Algebras I*, Chapter III, Section 3.
-* Zsuzsanna Dancso and Anthony Licata, *Koszul algebras and flow lattices*, Section 3.1, for the
+* Zsuzsanna Dancso and Anthony Licata, _Koszul algebras and flow lattices_, Section 3.1, for the
   left and right numerical quotients.
 -/
 
@@ -55,10 +60,10 @@ universe v w
 variable (k : Type (max v w)) (Q : Type v) [Field k] [Quiver.{w} Q] [Finite Q]
   [FiniteDimensional k (pathAlgebra k Q)]
 
-/-- **The Ext-Euler pairing of a finite acyclic quiver is perfect.** On the Grothendieck group of
+/-- *The Ext-Euler pairing of a finite acyclic quiver is perfect.* On the Grothendieck group of
 finitely generated modules over a finite-dimensional path algebra, the Ext-Euler pairing is a
-perfect pairing over `ℤ`: it is the Ringel form of the dimension vectors, whose Gram matrix is
-unimodular. -/
+perfect pairing over $`\mathbb{Z}`: it is the Ringel form of the dimension vectors, whose Gram
+matrix is unimodular. -/
 instance isPerfPair_extEulerBilinear_pathAlgebra :
     (extEulerBilinear.{max v w} (isExtensionClosed_finiteModules (pathAlgebra k Q))
       (isExtensionClosed_finiteModules (pathAlgebra k Q))
@@ -82,25 +87,28 @@ instance isPerfPair_extEulerBilinear_pathAlgebra :
     pathAlgebraEulerPairingK0_apply]
   simp only [D, pathAlgebraDimensionVectorK0Equiv_apply]
 
-/-- The left radical of the Ext-Euler pairing on `G₀(mod kQ)` of a finite acyclic quiver is
-trivial, as for every perfect pairing (`TauCeti.leftRadical_eq_bot_of_isPerfPair`). -/
+/-- The left radical of the Ext-Euler pairing on $`G_0(\operatorname{mod} kQ)` of a finite acyclic
+quiver is trivial, as for every perfect pairing ({name}`TauCeti.leftRadical_eq_bot_of_isPerfPair`).
+-/
 theorem leftRadical_extEulerBilinear_pathAlgebra :
     leftRadical (extEulerBilinear.{max v w} (isExtensionClosed_finiteModules (pathAlgebra k Q))
       (isExtensionClosed_finiteModules (pathAlgebra k Q))
       (isEulerAdmissibleOn_isFG_pathAlgebra k Q)) = ⊥ :=
   leftRadical_eq_bot_of_isPerfPair _
 
-/-- The right radical of the Ext-Euler pairing on `G₀(mod kQ)` of a finite acyclic quiver is
-trivial, as for every perfect pairing (`TauCeti.rightRadical_eq_bot_of_isPerfPair`). -/
+/-- The right radical of the Ext-Euler pairing on $`G_0(\operatorname{mod} kQ)` of a finite acyclic
+quiver is trivial, as for every perfect pairing ({name}`TauCeti.rightRadical_eq_bot_of_isPerfPair`).
+-/
 theorem rightRadical_extEulerBilinear_pathAlgebra :
     rightRadical (extEulerBilinear.{max v w} (isExtensionClosed_finiteModules (pathAlgebra k Q))
       (isExtensionClosed_finiteModules (pathAlgebra k Q))
       (isEulerAdmissibleOn_isFG_pathAlgebra k Q)) = ⊥ :=
   rightRadical_eq_bot_of_isPerfPair _
 
-/-- **The left numerical Grothendieck group of a finite acyclic quiver is `G₀(mod kQ)`**: the
-quotient map by the left radical of the Ext-Euler pairing is bijective, as for every perfect
-pairing (`TauCeti.extEulerLeftNumericalQuotientMk_bijective_of_isPerfPair`). -/
+/-- *The left numerical Grothendieck group of a finite acyclic quiver is
+$`G_0(\operatorname{mod} kQ)`*: the quotient map by the left radical of the Ext-Euler pairing is
+bijective, as for every perfect pairing
+({name}`TauCeti.extEulerLeftNumericalQuotientMk_bijective_of_isPerfPair`). -/
 theorem extEulerLeftNumericalQuotientMk_bijective_pathAlgebra :
     Function.Bijective (extEulerLeftNumericalQuotientMk.{max v w}
       (isExtensionClosed_finiteModules (pathAlgebra k Q))
@@ -108,9 +116,10 @@ theorem extEulerLeftNumericalQuotientMk_bijective_pathAlgebra :
       (isEulerAdmissibleOn_isFG_pathAlgebra k Q)) :=
   extEulerLeftNumericalQuotientMk_bijective_of_isPerfPair _ _ _
 
-/-- **The right numerical Grothendieck group of a finite acyclic quiver is `G₀(mod kQ)`**: the
-quotient map by the right radical of the Ext-Euler pairing is bijective, as for every perfect
-pairing (`TauCeti.extEulerRightNumericalQuotientMk_bijective_of_isPerfPair`). -/
+/-- *The right numerical Grothendieck group of a finite acyclic quiver is
+$`G_0(\operatorname{mod} kQ)`*: the quotient map by the right radical of the Ext-Euler pairing is
+bijective, as for every perfect pairing
+({name}`TauCeti.extEulerRightNumericalQuotientMk_bijective_of_isPerfPair`). -/
 theorem extEulerRightNumericalQuotientMk_bijective_pathAlgebra :
     Function.Bijective (extEulerRightNumericalQuotientMk.{max v w}
       (isExtensionClosed_finiteModules (pathAlgebra k Q))

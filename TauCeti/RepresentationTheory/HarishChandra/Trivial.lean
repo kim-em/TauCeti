@@ -7,73 +7,77 @@ module
 
 public import TauCeti.RepresentationTheory.CharacterTable.FixedPointCount
 public import TauCeti.RepresentationTheory.HarishChandra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Harish-Chandra induction of the trivial representation
 
-Let `P` be a subgroup of a group `G` and `π : P →* L` a homomorphism. The motivating case is a
-finite reductive group: there `G`, `P` and `L` are the groups of `F`-fixed points of a connected
-reductive group with a Frobenius endomorphism `F`, of an `F`-stable parabolic subgroup of it, and
-of an `F`-stable Levi complement of that parabolic subgroup, so that `P = L ⋉ U`, and `π` is the
-projection of `P` onto its Levi factor `L`. The inflation along `π` of the trivial representation
-of `L` is the trivial representation of `P`, so Harish-Chandra induction `R^G_{L⊂P}` sends the
-trivial representation of `L` to the permutation representation of `G` on the left cosets `G ⧸ P`,
-whatever `L` and `π` are. This file proves that identification and uses it to compare two
-subgroups `P` and `Q` of `G`.
+Let $`P` be a subgroup of a group $`G` and $`\pi : P \to L` a homomorphism. The motivating case is a
+finite reductive group: there $`G`, $`P` and $`L` are the groups of $`F`-fixed points of a connected
+reductive group with a Frobenius endomorphism $`F`, of an $`F`-stable parabolic subgroup of it, and
+of an $`F`-stable Levi complement of that parabolic subgroup, so that $`P = L \ltimes U`, and $`\pi`
+is the projection of $`P` onto its Levi factor $`L`. The inflation along $`\pi` of the trivial
+representation of $`L` is the trivial representation of $`P`, so Harish-Chandra induction
+$`R^G_{L\subset P}` sends the trivial representation of $`L` to the permutation representation of
+$`G` on the left cosets $`G / P`, whatever $`L` and $`\pi` are. This file proves that identification
+and uses it to compare two subgroups $`P` and $`Q` of $`G`.
 
-The trivial representation is taken on any `k`-module `V` with a chosen linear equivalence
-`e : V ≃ₗ[k] k`. The functor `Rep.harishChandraInd` is defined on representations in a universe
-containing those of `k` and `G`, in which `k` itself need not lie, so the statements must
-allow a copy of `k` such as `ULift k`; when `k` and `G` lie in one universe, `V = k` and
-`e = LinearEquiv.refl k k` are available. For the same reason the identification is an
-equivalence of representations and not an isomorphism in `Rep k G`: in general the induced
-representation and the permutation representation lie in different universes.
+The trivial representation is taken on any $`k`-module $`V` with a chosen linear equivalence
+$`e : V \simeq_{k} k`. The functor {name}`Rep.harishChandraInd` is defined on representations in a
+universe containing those of $`k` and $`G`, in which $`k` itself need not lie, so the statements
+must allow a copy of $`k` such as {forward_lean}`ULift k`; when $`k` and $`G` lie in one universe,
+$`V = k` and $`e` equal to {name}`LinearEquiv.refl` of $`k` over $`k` are available. For the same
+reason the identification is an equivalence of representations and not an isomorphism in {name}`Rep`
+of $`k` and $`G`: in general the induced representation and the permutation representation lie in
+different universes.
 
 An isomorphism between the Harish-Chandra inductions of the trivial representation from two
-subgroups `P` and `Q` is an equivalence between the permutation representations on `G ⧸ P` and on
-`G ⧸ Q`. A natural isomorphism between the two Harish-Chandra induction functors, for
-homomorphisms from `P` and from `Q` to a common target group `L`, gives one by evaluation at the
-trivial representation of `L`. Such a natural isomorphism is what the theorem of Howlett–Lehrer
-and Dipper–Du provides in the motivating case, when `P` and `Q` are the groups of `F`-fixed points
-of two `F`-stable parabolic subgroups with a common `F`-stable Levi complement, `L` is the group
-of `F`-fixed points of that complement, and the defining characteristic is invertible in `k`; that
-theorem is not proved here. Over a field of characteristic zero and for finite `G`, the
-permutation representations on `G ⧸ P` and on `G ⧸ Q` are equivalent exactly when `P` and `Q` are
-almost conjugate: they meet every conjugacy class of `G` in the same number of elements
-(Gassmann's condition). So almost-conjugacy, which does not force conjugacy, is exactly the
-condition for the Harish-Chandra inductions of the trivial representation from `P` and from `Q` to
-be isomorphic, and it follows from a natural isomorphism between the two functors.
+subgroups $`P` and $`Q` is an equivalence between the permutation representations on $`G / P` and on
+$`G / Q`. A natural isomorphism between the two Harish-Chandra induction functors, for homomorphisms
+from $`P` and from $`Q` to a common target group $`L`, gives one by evaluation at the trivial
+representation of $`L`. Such a natural isomorphism is what the theorem of Howlett–Lehrer and
+Dipper–Du provides in the motivating case, when $`P` and $`Q` are the groups of $`F`-fixed points of
+two $`F`-stable parabolic subgroups with a common $`F`-stable Levi complement, $`L` is the group of
+$`F`-fixed points of that complement, and the defining characteristic is invertible in $`k`; that
+theorem is not proved here. Over a field of characteristic zero and for finite $`G`, the permutation
+representations on $`G / P` and on $`G / Q` are equivalent exactly when $`P` and $`Q` are almost
+conjugate: they meet every conjugacy class of $`G` in the same number of elements (Gassmann's
+condition). So almost-conjugacy, which does not force conjugacy, is exactly the condition for the
+Harish-Chandra inductions of the trivial representation from $`P` and from $`Q` to be isomorphic,
+and it follows from a natural isomorphism between the two functors.
 
 ## Main definitions
 
-* `TauCeti.harishChandraIndTrivialEquiv k P π e`: the equivalence of representations between
-  `R^G_{L⊂P}` of the trivial representation and the permutation representation on `G ⧸ P`.
-* `TauCeti.ofMulActionQuotientEquivOfHarishChandraIndTrivialIso k P π e Q π' e' i`: the
-  equivalence between the permutation representations on `G ⧸ P` and `G ⧸ Q` given by an
-  isomorphism `i` between the Harish-Chandra inductions of the trivial representation from `P`
-  and from `Q`, over any commutative ring `k`. It sends identity, composite and inverse
+* {forward}`TauCeti.harishChandraIndTrivialEquiv`: the equivalence of representations between
+  $`R^G_{L\subset P}` of the trivial representation and the permutation representation on $`G / P`.
+* {forward}`TauCeti.ofMulActionQuotientEquivOfHarishChandraIndTrivialIso`: the equivalence
+  between the permutation representations on $`G / P` and $`G / Q` given by an isomorphism $`i`
+  between the Harish-Chandra inductions of the trivial representation from $`P` and from $`Q`,
+  over any commutative ring $`k`. It sends identity, composite and inverse
   isomorphisms to identity, composite and inverse equivalences.
-* `TauCeti.ofMulActionQuotientEquivOfHarishChandraIndIso k P π Q π' i`: the same equivalence for
-  a natural isomorphism `i` between the two Harish-Chandra induction functors, evaluated at the
+* {forward}`TauCeti.ofMulActionQuotientEquivOfHarishChandraIndIso`: the same equivalence for
+  a natural isomorphism $`i` between the two Harish-Chandra induction functors, evaluated at the
   trivial representation.
 
 ## Main statements
 
-* `Subgroup.almostConjugate_iff_nonempty_iso_harishChandraInd_trivial`: over a field of
+* {forward}`Subgroup.almostConjugate_iff_nonempty_iso_harishChandraInd_trivial`: over a field of
   characteristic zero, two subgroups of a finite group are almost conjugate exactly when the
   Harish-Chandra inductions of the trivial representation from them are isomorphic.
-* `Subgroup.almostConjugate_of_harishChandraInd_iso`: two subgroups of a finite group whose
+* {forward}`Subgroup.almostConjugate_of_harishChandraInd_iso`: two subgroups of a finite group whose
   Harish-Chandra induction functors are naturally isomorphic over a field of characteristic zero
   are almost conjugate.
 
 ## References
 
-* O. Dudas and J. Michel, *Lectures on finite reductive groups and their representations*
+* O. Dudas and J. Michel, _Lectures on finite reductive groups and their representations_
   (2015), §9 and Theorem 10.1.
 * R. B. Howlett and G. I. Lehrer, *On Harish-Chandra induction and restriction for modules of
-  Levi subgroups*, J. Algebra **165** (1994), 172–183.
-* R. Dipper and J. Du, *Harish-Chandra vertices*, J. reine angew. Math. **437** (1993), 101–130.
-* F. Gassmann, *Bemerkungen zur vorstehenden Arbeit von Hurwitz*, Math. Z. **25** (1926), 665–675.
+  Levi subgroups*, J. Algebra *165* (1994), 172–183.
+* R. Dipper and J. Du, _Harish-Chandra vertices_, J. reine angew. Math. *437* (1993), 101–130.
+* F. Gassmann, _Bemerkungen zur vorstehenden Arbeit von Hurwitz_, Math. Z. *25* (1926), 665–675.
 -/
 
 public section
@@ -93,20 +97,20 @@ section Equiv
 
 variable {V : Type (max w u v)} [AddCommGroup V] [Module k V] (e : V ≃ₗ[k] k)
 
-/-- **Harish-Chandra induction of the trivial representation is a permutation representation.**
-For a subgroup `P` of `G` and a homomorphism `π : P →* L`, the Harish-Chandra induction of the
-trivial representation of `L` on a module `V` with `e : V ≃ₗ[k] k` is equivalent to the
-permutation representation of `G` on the left cosets `G ⧸ P`: the inflation of the trivial
-representation along `π` is the trivial representation of `P`, whose induction to `G` is the
-permutation representation by `TauCeti.indTrivialEquiv`. -/
+/-- *Harish-Chandra induction of the trivial representation is a permutation representation.* For a
+subgroup {lean}`P` of {lean}`G` and a homomorphism {lean}`π : P →* L`, the Harish-Chandra induction
+of the trivial representation of {lean}`L` on a module {lean}`V` with {lean}`e : V ≃ₗ[k] k` is
+equivalent to the permutation representation of {lean}`G` on the left cosets $`G / P`: the inflation
+of the trivial representation along {lean}`π` is the trivial representation of {lean}`P`, whose
+induction to {lean}`G` is the permutation representation by {name}`TauCeti.indTrivialEquiv`. -/
 noncomputable def harishChandraIndTrivialEquiv :
     ((Rep.harishChandraInd.{w} k P π).obj (Rep.trivial k L V)).ρ.Equiv
       (Representation.ofMulAction k G (G ⧸ P)) :=
   ((Representation.Equiv.trivialCongr P e).ind P.subtype).trans (indTrivialEquiv k P)
 
 -- Pre-order simplification evaluates the map before `simp` unfolds `Representation.IndV.mk`.
-/-- The generator computation rule for `TauCeti.harishChandraIndTrivialEquiv`: it sends
-`⟦single g 1 ⊗ₜ x⟧` to `single ⟦g⁻¹⟧ (e x)`. -/
+/-- The generator computation rule for {name}`TauCeti.harishChandraIndTrivialEquiv`: it sends
+$`[\operatorname{single}(g, 1) \otimes x]` to $`\operatorname{single}([g^{-1}], e(x))`. -/
 @[simp↓]
 theorem harishChandraIndTrivialEquiv_apply_mk (g : G) (x : V) :
     harishChandraIndTrivialEquiv.{w} k P π e
@@ -125,9 +129,9 @@ theorem harishChandraIndTrivialEquiv_apply_mk (g : G) (x : V) :
       rw [Representation.Equiv.ind_mk, Representation.Equiv.trivialCongr_apply,
         indTrivialEquiv_apply_mk]
 
-/-- The computation rule for the inverse of `TauCeti.harishChandraIndTrivialEquiv` on scalar
-multiples of the standard basis vectors of `k[G ⧸ P]`: it sends `single ⟦g⟧ r` to
-`⟦single g⁻¹ 1 ⊗ₜ e⁻¹ r⟧`. -/
+/-- The computation rule for the inverse of {name}`TauCeti.harishChandraIndTrivialEquiv` on scalar
+multiples of the standard basis vectors of $`k[G / P]`: it sends $`\operatorname{single}([g], r)` to
+$`[\operatorname{single}(g^{-1}, 1) \otimes e^{-1}(r)]`. -/
 @[simp]
 theorem harishChandraIndTrivialEquiv_symm_apply_single (g : G) (r : k) :
     (harishChandraIndTrivialEquiv.{w} k P π e).symm
@@ -146,11 +150,12 @@ variable {V : Type (max w u v)} [AddCommGroup V] [Module k V] (e : V ≃ₗ[k] k
   (Q : Subgroup G) {L' : Type v''} [Group L'] (π' : Q →* L')
   {V' : Type (max w u v)} [AddCommGroup V'] [Module k V'] (e' : V' ≃ₗ[k] k)
 
-/-- **The comparison of permutation representations given by an isomorphism of induced trivial
-representations.** For subgroups `P` and `Q` of `G` with homomorphisms `π : P →* L` and
-`π' : Q →* L'`, an isomorphism between the Harish-Chandra inductions of the trivial
-representations of `L` on `V` and of `L'` on `V'`, with `e : V ≃ₗ[k] k` and `e' : V' ≃ₗ[k] k`, is
-an equivalence between the permutation representations of `G` on `G ⧸ P` and on `G ⧸ Q`. -/
+/-- *The comparison of permutation representations given by an isomorphism of induced trivial
+representations.* For subgroups {lean}`P` and {lean}`Q` of {lean}`G` with homomorphisms
+{lean}`π : P →* L` and {lean}`π' : Q →* L'`, an isomorphism between the Harish-Chandra inductions of
+the trivial representations of {lean}`L` on {lean}`V` and of {lean}`L'` on {lean}`V'`, with
+{lean}`e : V ≃ₗ[k] k` and {lean}`e' : V' ≃ₗ[k] k`, is an equivalence between the permutation
+representations of {lean}`G` on $`G / P` and on $`G / Q`. -/
 noncomputable def ofMulActionQuotientEquivOfHarishChandraIndTrivialIso
     (i : (Rep.harishChandraInd.{w} k P π).obj (Rep.trivial k L V) ≅
       (Rep.harishChandraInd.{w} k Q π').obj (Rep.trivial k L' V')) :
@@ -158,10 +163,10 @@ noncomputable def ofMulActionQuotientEquivOfHarishChandraIndTrivialIso
   ((harishChandraIndTrivialEquiv.{w} k P π e).symm.trans (Representation.equivOfIso i)).trans
     (harishChandraIndTrivialEquiv.{w} k Q π' e')
 
-/-- The comparison `TauCeti.ofMulActionQuotientEquivOfHarishChandraIndTrivialIso` on scalar
-multiples of the standard basis vectors of `k[G ⧸ P]`: `single ⟦g⟧ r` goes to the image of
-`⟦single g⁻¹ 1 ⊗ₜ e⁻¹ r⟧` under the given isomorphism, read in `k[G ⧸ Q]` by
-`TauCeti.harishChandraIndTrivialEquiv`. -/
+/-- The comparison {name}`TauCeti.ofMulActionQuotientEquivOfHarishChandraIndTrivialIso` on scalar
+multiples of the standard basis vectors of $`k[G / P]`: $`\operatorname{single}([g], r)` goes to the
+image of $`[\operatorname{single}(g^{-1}, 1) \otimes e^{-1}(r)]` under the given isomorphism, read
+in $`k[G / Q]` by {name}`TauCeti.harishChandraIndTrivialEquiv`. -/
 @[simp]
 theorem ofMulActionQuotientEquivOfHarishChandraIndTrivialIso_apply_single
     (i : (Rep.harishChandraInd.{w} k P π).obj (Rep.trivial k L V) ≅
@@ -184,8 +189,8 @@ theorem ofMulActionQuotientEquivOfHarishChandraIndTrivialIso_refl :
   simp [ofMulActionQuotientEquivOfHarishChandraIndTrivialIso]
 
 /-- The comparison given by a composite isomorphism is the composite of the comparisons,
-whatever identification `e'` is used for the intermediate trivial representation. It is not a
-`simp` lemma, since its left-hand side does not determine `e'`. -/
+whatever identification {lean}`e'` is used for the intermediate trivial representation. It is not a
+{tactic}`simp` lemma, since its left-hand side does not determine {lean}`e'`. -/
 theorem ofMulActionQuotientEquivOfHarishChandraIndTrivialIso_trans
     (R : Subgroup G) {L'' : Type v'''} [Group L''] (π'' : R →* L'')
     {V'' : Type (max w u v)} [AddCommGroup V''] [Module k V''] (e'' : V'' ≃ₗ[k] k)
@@ -219,21 +224,21 @@ section NatIso
 
 variable (Q : Subgroup G) (π' : Q →* L)
 
-/-- **The comparison of permutation representations given by Harish-Chandra induction.** For
-subgroups `P` and `Q` of `G` with homomorphisms `π : P →* L` and `π' : Q →* L` to a common
-target group `L`, a natural isomorphism between the two Harish-Chandra induction functors,
-evaluated at the trivial representation of `L`, is an equivalence between the permutation
-representations of `G` on `G ⧸ P` and on `G ⧸ Q`. -/
+/-- *The comparison of permutation representations given by Harish-Chandra induction.* For subgroups
+{lean}`P` and {lean}`Q` of {lean}`G` with homomorphisms {lean}`π : P →* L` and {lean}`π' : Q →* L`
+to a common target group {lean}`L`, a natural isomorphism between the two Harish-Chandra induction
+functors, evaluated at the trivial representation of {lean}`L`, is an equivalence between the
+permutation representations of {lean}`G` on $`G / P` and on $`G / Q`. -/
 noncomputable def ofMulActionQuotientEquivOfHarishChandraIndIso
     (i : Rep.harishChandraInd.{w} k P π ≅ Rep.harishChandraInd.{w} k Q π') :
     (Representation.ofMulAction k G (G ⧸ P)).Equiv (Representation.ofMulAction k G (G ⧸ Q)) :=
   ofMulActionQuotientEquivOfHarishChandraIndTrivialIso.{w} k P π ULift.moduleEquiv Q π'
     ULift.moduleEquiv (i.app (Rep.trivial k L (ULift.{max w v} k)))
 
-/-- The comparison `TauCeti.ofMulActionQuotientEquivOfHarishChandraIndIso` on scalar multiples of
-the standard basis vectors of `k[G ⧸ P]`: `single ⟦g⟧ r` goes to the image of
-`⟦single g⁻¹ 1 ⊗ₜ ULift.up r⟧` under the given natural isomorphism, read in `k[G ⧸ Q]` by
-`TauCeti.harishChandraIndTrivialEquiv`. -/
+/-- The comparison {name}`TauCeti.ofMulActionQuotientEquivOfHarishChandraIndIso` on scalar multiples
+of the standard basis vectors of $`k[G / P]`: $`\operatorname{single}([g], r)` goes to the image of
+$`[\operatorname{single}(g^{-1}, 1) \otimes \operatorname{up}(r)]` (with {name}`ULift.up`) under the
+given natural isomorphism, read in $`k[G / Q]` by {name}`TauCeti.harishChandraIndTrivialEquiv`. -/
 @[simp]
 theorem ofMulActionQuotientEquivOfHarishChandraIndIso_apply_single
     (i : Rep.harishChandraInd.{w} k P π ≅ Rep.harishChandraInd.{w} k Q π') (g : G) (r : k) :
@@ -288,11 +293,12 @@ namespace Subgroup
 variable {k : Type u} [Field k] [CharZero k] {G : Type v} [Group G] [Finite G]
   (P : Subgroup G) {L : Type v'} [Group L] (π : P →* L) (Q : Subgroup G)
 
-/-- **Harish-Chandra induction of the trivial representation detects almost-conjugacy.** Two
-subgroups `P` and `Q` of a finite group `G` are almost conjugate, meeting every conjugacy class
-of `G` in the same number of elements, exactly when the Harish-Chandra inductions of the trivial
-representation from `P` and from `Q` are isomorphic representations of `G` over a field of
-characteristic zero. The homomorphisms `π : P →* L` and `π' : Q →* L'` play no role. -/
+/-- *Harish-Chandra induction of the trivial representation detects almost-conjugacy.* Two subgroups
+{lean}`P` and {lean}`Q` of a finite group {lean}`G` are almost conjugate, meeting every conjugacy
+class of {lean}`G` in the same number of elements, exactly when the Harish-Chandra inductions of the
+trivial representation from {lean}`P` and from {lean}`Q` are isomorphic representations of {lean}`G`
+over a field of characteristic zero. The homomorphisms {lean}`π : P →* L` and {lean}`π' : Q →* L'`
+play no role. -/
 theorem almostConjugate_iff_nonempty_iso_harishChandraInd_trivial {L' : Type v''} [Group L']
     (π' : Q →* L') {V V' : Type (max w u v)} [AddCommGroup V] [Module k V] [AddCommGroup V']
     [Module k V'] (e : V ≃ₗ[k] k) (e' : V' ≃ₗ[k] k) :
@@ -307,11 +313,11 @@ theorem almostConjugate_iff_nonempty_iso_harishChandraInd_trivial {L' : Type v''
       (TauCeti.harishChandraIndTrivialEquiv k Q π' e').symm)⟩,
     fun ⟨i⟩ ↦ ⟨TauCeti.ofMulActionQuotientEquivOfHarishChandraIndTrivialIso k P π e Q π' e' i⟩⟩
 
-/-- **Subgroups with isomorphic Harish-Chandra induction are almost conjugate.** Let `P` and `Q`
-be subgroups of a finite group `G` with homomorphisms `π : P →* L` and `π' : Q →* L` to a common
-target group `L`. If the two Harish-Chandra induction functors are naturally isomorphic over a
-field of characteristic zero, then `P` and `Q` meet every conjugacy class of `G` in the same
-number of elements. -/
+/-- *Subgroups with isomorphic Harish-Chandra induction are almost conjugate.* Let {lean}`P` and
+{lean}`Q` be subgroups of a finite group {lean}`G` with homomorphisms {lean}`π : P →* L` and
+{lean}`π' : Q →* L` to a common target group {lean}`L`. If the two Harish-Chandra induction functors
+are naturally isomorphic over a field of characteristic zero, then {lean}`P` and {lean}`Q` meet
+every conjugacy class of {lean}`G` in the same number of elements. -/
 theorem almostConjugate_of_harishChandraInd_iso (π' : Q →* L)
     (i : Rep.harishChandraInd.{w} k P π ≅ Rep.harishChandraInd.{w} k Q π') :
     P.AlmostConjugate Q :=

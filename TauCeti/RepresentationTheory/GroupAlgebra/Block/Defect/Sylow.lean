@@ -7,52 +7,59 @@ module
 
 public import TauCeti.RepresentationTheory.GroupAlgebra.Block.Defect.Class
 public import TauCeti.RepresentationTheory.GroupAlgebra.DefectGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Defect groups from a defect class
 
-Let `k` be a field of characteristic `p`, `G` a finite group, `e_B` a block idempotent of `k[G]`
-and `λ_B : Z(k[G]) → k` a `k`-algebra homomorphism with `λ_B(e_B) = 1`, the central character of
-the block. For a defect class `C` of `B` (`TauCeti.IsDefectClass`) and `x ∈ C`, the defect groups
-of `B` are exactly the Sylow `p`-subgroups of the centralizers `C_G(x)`, `x ∈ C` (Martínez,
-Definition 3.2 and Theorem 4.3, pp. 17 and 24, over an algebraically closed field).
+Let $`k` be a field of characteristic $`p`, $`G` a finite group, $`e_B` a block idempotent of
+$`k[G]` and $`\lambda_B : Z(k[G]) \to k` a $`k`-algebra homomorphism with $`\lambda_B(e_B) = 1`, the
+central character of the block. For a defect class $`C` of $`B` ({name}`TauCeti.IsDefectClass`) and
+$`x \in C`, the defect groups of $`B` are exactly the Sylow $`p`-subgroups of the centralizers
+$`C_G(x)`, $`x \in C` (Martínez, Definition 3.2 and Theorem 4.3, pp. 17 and 24, over an
+algebraically closed field).
 
-The proof uses relative traces only. Let `S` be a Sylow `p`-subgroup of `C_G(x)`.
+The proof uses relative traces only. Let $`S` be a Sylow $`p`-subgroup of $`C_G(x)`.
 
-* `Br_S(e_B) ≠ 0`: since `x` centralizes `S`, the coefficient of `Br_S(e_B)` at `x` is the
-  coefficient `a_B(C)` of `e_B` at `x`, which is nonzero.
-* `e_B ∈ Tr_S^G(k[G]^S)`: the class sum is `K_C = Tr_{C_G(x)}^G(x)`, and
-  `Tr_S^G(k[G]^S) = Tr_{C_G(x)}^G(k[G]^{C_G(x)})` since `|C_G(x) : S|` is prime to `p`. As
-  `Z(k[G]) e_B` is local and `λ_B(K_C) ≠ 0`, `K_C e_B` is invertible in it, so `e_B` is a multiple
-  of `K_C`.
+* $`\operatorname{Br}_S(e_B) \ne 0`: since $`x` centralizes $`S`, the coefficient of
+  $`\operatorname{Br}_S(e_B)` at $`x` is the coefficient $`a_B(C)` of $`e_B` at $`x`, which is
+  nonzero.
+* $`e_B \in \operatorname{Tr}_S^G(k[G]^S)`: the class sum is
+  $`K_C = \operatorname{Tr}_{C_G(x)}^G(x)`, and
+  $`\operatorname{Tr}_S^G(k[G]^S) = \operatorname{Tr}_{C_G(x)}^G(k[G]^{C_G(x)})` since
+  $`|C_G(x) : S|` is prime to $`p`. As $`Z(k[G]) e_B` is local and $`\lambda_B(K_C) \ne 0`,
+  $`K_C e_B` is invertible in it, so $`e_B` is a multiple of $`K_C`.
 
-So `S` is a `p`-subgroup with `Br_S(e_B) ≠ 0`, and every `p`-subgroup `Q ≥ S` with
-`Br_Q(e_B) ≠ 0` lies in a conjugate of `S` (`TauCeti.eq_of_le_of_mem_relTraceIdeal`), hence equals
-`S`: `S` is a defect group. Conversely, a defect group `D` is conjugate to such an `S`
-(`TauCeti.IsBlockIdempotent.isDefectGroup_conj`), so it centralizes a conjugate `y` of `x`, and it
-lies in, hence equals, a Sylow `p`-subgroup of `C_G(y)`.
+So $`S` is a $`p`-subgroup with $`\operatorname{Br}_S(e_B) \ne 0`, and every $`p`-subgroup
+$`Q \ge S` with $`\operatorname{Br}_Q(e_B) \ne 0` lies in a conjugate of $`S`
+({name}`TauCeti.eq_of_le_of_mem_relTraceIdeal`), hence equals $`S`: $`S` is a defect group.
+Conversely, a defect group $`D` is conjugate to such an $`S`
+({name}`TauCeti.IsBlockIdempotent.isDefectGroup_conj`), so it centralizes a conjugate $`y` of $`x`,
+and it lies in, hence equals, a Sylow $`p`-subgroup of $`C_G(y)`.
 
-The statements hold over every field of characteristic `p`, given the homomorphism `λ_B`; over an
-algebraically closed field it is `TauCeti.IsBlockIdempotent.centralCharacter`, and every block has
-a defect class (`TauCeti.IsBlockIdempotent.exists_isDefectClass`).
+The statements hold over every field of characteristic $`p`, given the homomorphism $`\lambda_B`;
+over an algebraically closed field it is {name}`TauCeti.IsBlockIdempotent.centralCharacter`, and
+every block has a defect class ({name}`TauCeti.IsBlockIdempotent.exists_isDefectClass`).
 
 ## Main results
 
-* `TauCeti.classSumCenter_mem_relTraceIdeal_centralizer`: the class sum of `x` is a trace from
-  `C_G(x)`.
-* `TauCeti.IsBlockIdempotent.mem_relTraceIdeal_of_apply_classSumCenter_ne_zero`: if
-  `λ_B(K_C) ≠ 0` for the class `C` of `x`, then `e_B ∈ Tr_S^G(k[G]^S)` for every Sylow
-  `p`-subgroup `S` of `C_G(x)`.
-* `TauCeti.IsBlockIdempotent.apply_eq_zero_of_brauerProjection_eq_zero`: `φ` vanishes at every
-  central element with no coefficient on the centralizer of a defect group.
-* `TauCeti.IsDefectClass.isDefectGroup_map_sylow`: for `x` in a defect class, every Sylow
-  `p`-subgroup of `C_G(x)` is a defect group.
-* `TauCeti.IsDefectClass.isDefectGroup_iff`: for a defect class `C`, the defect groups are exactly
-  the Sylow `p`-subgroups of the centralizers `C_G(x)`, `x ∈ C`.
+* {forward}`TauCeti.classSumCenter_mem_relTraceIdeal_centralizer`: the class sum of $`x` is a trace
+  from $`C_G(x)`.
+* {forward}`TauCeti.IsBlockIdempotent.mem_relTraceIdeal_of_apply_classSumCenter_ne_zero`: if
+  $`\lambda_B(K_C) \ne 0` for the class $`C` of $`x`, then $`e_B \in \operatorname{Tr}_S^G(k[G]^S)`
+  for every Sylow $`p`-subgroup $`S` of $`C_G(x)`.
+* {forward}`TauCeti.IsBlockIdempotent.apply_eq_zero_of_brauerProjection_eq_zero`: $`\varphi`
+  vanishes at every central element with no coefficient on the centralizer of a defect group.
+* {forward}`TauCeti.IsDefectClass.isDefectGroup_map_sylow`: for $`x` in a defect class, every Sylow
+  $`p`-subgroup of $`C_G(x)` is a defect group.
+* {forward}`TauCeti.IsDefectClass.isDefectGroup_iff`: for a defect class $`C`, the defect groups are
+  exactly the Sylow $`p`-subgroups of the centralizers $`C_G(x)`, $`x \in C`.
 
 ## References
 
-* A. Martínez, *Modular representation theory of finite groups*, Definition 3.2, p. 17, and
+* A. Martínez, _Modular representation theory of finite groups_, Definition 3.2, p. 17, and
   Theorem 4.3, p. 24.
 -/
 
@@ -65,8 +72,9 @@ open scoped Pointwise
 
 variable {k G : Type*} [Group G] [Fintype G]
 
-/-- **Class sums are traces from centralizers.** The class sum of `x`, an element of
-`k[G]^G = Z(k[G])`, lies in `Tr_{C_G(x)}^G(k[G]^{C_G(x)})`: it is `Tr_{C_G(x)}^G(x)`. -/
+/-- *Class sums are traces from centralizers.* The class sum of {lean}`x`, an element of
+$`k[G]^G = Z(k[G])`, lies in $`\operatorname{Tr}_{C_G(x)}^G(k[G]^{C_G(x)})`: it is
+$`\operatorname{Tr}_{C_G(x)}^G(x)`. -/
 theorem classSumCenter_mem_relTraceIdeal_centralizer [CommSemiring k] [DecidableEq G] (x : G) :
     (⟨classSumCenter (k := k) (ConjClasses.mk x),
         center_le_conjInvariants ⊤ (classSumCenter (ConjClasses.mk x)).property⟩ :
@@ -90,12 +98,12 @@ theorem classSumCenter_mem_relTraceIdeal_centralizer [CommSemiring k] [Decidable
 
 variable [Field k] {p : ℕ} [Fact p.Prime] [CharP k p]
 
-/-- **A block is a trace from a Sylow subgroup of a centralizer.** Let `e_B` be a block idempotent
-of `k[G]`, `k` a field of characteristic `p`, and `φ : Z(k[G]) → k` a `k`-algebra homomorphism
-with `φ(e_B) = 1`. If `φ(K_C) ≠ 0` for the class `C` of `x`, then
-`e_B ∈ Tr_S^G(k[G]^S)` for every Sylow `p`-subgroup `S` of `C_G(x)`: `K_C` is a trace from
-`C_G(x)`, hence from `S`, and `e_B` is a multiple of `K_C`, since `Z(k[G]) e_B` is local and
-`φ(K_C e_B) ≠ 0`. -/
+/-- *A block is a trace from a Sylow subgroup of a centralizer.* Let $`e_B` be a block idempotent of
+$`k[G]`, {lean}`k` a field of characteristic {lean}`p`, and $`\varphi : Z(k[G]) \to k` a
+{lean}`k`-algebra homomorphism with $`\varphi(e_B) = 1`. If $`\varphi(K_C) \ne 0` for the class $`C`
+of {lean}`x`, then $`e_B \in \operatorname{Tr}_S^G(k[G]^S)` for every Sylow {lean}`p`-subgroup
+{lean}`S` of $`C_G(x)`: $`K_C` is a trace from $`C_G(x)`, hence from {lean}`S`, and $`e_B` is a
+multiple of $`K_C`, since $`Z(k[G]) e_B` is local and $`\varphi(K_C e_B) \ne 0`. -/
 theorem IsBlockIdempotent.mem_relTraceIdeal_of_apply_classSumCenter_ne_zero [DecidableEq G]
     {φ : Subalgebra.center k (MonoidAlgebra k G) →ₐ[k] k}
     {b : Subalgebra.center k (MonoidAlgebra k G)} (hb : IsBlockIdempotent b) (hφ : φ b = 1)
@@ -131,10 +139,11 @@ theorem IsBlockIdempotent.mem_relTraceIdeal_of_apply_classSumCenter_ne_zero [Dec
   exact Ideal.mul_mem_right _ _ hK
 
 omit [Fintype G] in
-/-- **Central characters only see the centralizer of a defect group.** Let `e_B` be a block
-idempotent of `k[G]`, `k` a field of characteristic `p`, `φ : Z(k[G]) → k` a `k`-algebra
-homomorphism with `φ(e_B) = 1` and `D` a defect group of `e_B`. If `w ∈ Z(k[G])` has
-`Br_D(w) = 0`, that is no coefficient on `C_G(D)`, then `φ(w) = 0`. -/
+/-- *Central characters only see the centralizer of a defect group.* Let $`e_B` be a block
+idempotent of $`k[G]`, {lean}`k` a field of characteristic {lean}`p`, $`\varphi : Z(k[G]) \to k` a
+{lean}`k`-algebra homomorphism with $`\varphi(e_B) = 1` and {lean}`D` a defect group of $`e_B`. If
+$`w \in Z(k[G])` has $`\operatorname{Br}_D(w) = 0`, that is no coefficient on $`C_G(D)`, then
+$`\varphi(w) = 0`. -/
 theorem IsBlockIdempotent.apply_eq_zero_of_brauerProjection_eq_zero [Finite G]
     {φ : Subalgebra.center k (MonoidAlgebra k G) →ₐ[k] k}
     {b : Subalgebra.center k (MonoidAlgebra k G)} (hb : IsBlockIdempotent b) (hφ : φ b = 1)
@@ -173,10 +182,11 @@ theorem IsBlockIdempotent.apply_eq_zero_of_brauerProjection_eq_zero [Finite G]
   rw [center_coeff_eq_of_isConj w (isConj_iff.2 ⟨g, rfl⟩).symm] at h0
   rw [classSumBasis_repr_apply, centerToConjClasses_mk, h0, zero_mul]
 
-/-- **Sylow subgroups of centralizers of a defect class are defect groups.** Let `e_B` be a block
-idempotent of `k[G]`, `k` a field of characteristic `p`, and `φ : Z(k[G]) → k` a `k`-algebra
-homomorphism with `φ(e_B) = 1`. If the class of `x` is a defect class of `e_B` for `φ`, then every
-Sylow `p`-subgroup of `C_G(x)` is a defect group of `e_B` (Martínez, Theorem 4.3, p. 24). -/
+/-- *Sylow subgroups of centralizers of a defect class are defect groups.* Let $`e_B` be a block
+idempotent of $`k[G]`, {lean}`k` a field of characteristic {lean}`p`, and $`\varphi : Z(k[G]) \to k`
+a {lean}`k`-algebra homomorphism with $`\varphi(e_B) = 1`. If the class of {lean}`x` is a defect
+class of $`e_B` for {lean}`φ`, then every Sylow {lean}`p`-subgroup of $`C_G(x)` is a defect group of
+$`e_B` (Martínez, Theorem 4.3, p. 24). -/
 theorem IsDefectClass.isDefectGroup_map_sylow [DecidableEq G]
     {φ : Subalgebra.center k (MonoidAlgebra k G) →ₐ[k] k}
     {b : Subalgebra.center k (MonoidAlgebra k G)} (hb : IsBlockIdempotent b) (hφ : φ b = 1)
@@ -199,10 +209,11 @@ theorem IsDefectClass.isDefectGroup_map_sylow [DecidableEq G]
   exact TauCeti.isDefectGroup_iff.2 ⟨hPp, hBr, fun Q hQ hQb hPQ =>
     eq_of_le_of_mem_relTraceIdeal hmem hQ hQb hPQ⟩
 
-/-- **Martínez's theorem.** Let `e_B` be a block idempotent of `k[G]`, `k` a field of
-characteristic `p`, `φ : Z(k[G]) → k` a `k`-algebra homomorphism with `φ(e_B) = 1`, and `C` a
-defect class of `e_B` for `φ`. The defect groups of `e_B` are exactly the Sylow `p`-subgroups of
-the centralizers `C_G(x)`, `x ∈ C` (Martínez, Theorem 4.3, p. 24). -/
+/-- *Martínez's theorem.* Let $`e_B` be a block idempotent of $`k[G]`, {lean}`k` a field of
+characteristic {lean}`p`, $`\varphi : Z(k[G]) \to k` a {lean}`k`-algebra homomorphism with
+$`\varphi(e_B) = 1`, and {lean}`C` a defect class of $`e_B` for {lean}`φ`. The defect groups of
+$`e_B` are exactly the Sylow {lean}`p`-subgroups of the centralizers $`C_G(x)`, $`x \in C`
+(Martínez, Theorem 4.3, p. 24). -/
 theorem IsDefectClass.isDefectGroup_iff [DecidableEq G]
     {φ : Subalgebra.center k (MonoidAlgebra k G) →ₐ[k] k}
     {b : Subalgebra.center k (MonoidAlgebra k G)} (hb : IsBlockIdempotent b) (hφ : φ b = 1)

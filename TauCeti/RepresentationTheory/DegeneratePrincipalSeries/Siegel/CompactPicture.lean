@@ -7,57 +7,66 @@ module
 
 public import TauCeti.RepresentationTheory.Coinduced.Supplement
 public import TauCeti.RepresentationTheory.DegeneratePrincipalSeries.Siegel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The compact picture of the Siegel degenerate principal series
 
-Let `E / F` be a quadratic étale algebra, `V` a signed hermitian space over `E` of rank `n`, and
-`I(χ, s)` the degenerate principal series of the unitary similitude group `GU(W)` of
-`W = V ⊕ (-V)`, induced from the Siegel parabolic `P`
-(`TauCeti.SignedHermitianSpace.siegelDegeneratePrincipalSeries`). Its vectors are the smooth
-functions `f` on `GU(W)` with `f (p g) = δ(p) ^ (1 / 2) χ(det Δ(p))⁻¹ |det Δ(p)|_E ^ s
-|ν(p)| ^ (-s n / 2) f(g)` for `p ∈ P`.
+Let $`E / F` be a quadratic étale algebra, $`V` a signed hermitian space over $`E` of rank $`n`, and
+$`I(\chi, s)` the degenerate principal series of the unitary similitude group
+$`\operatorname{GU}(W)` of $`W = V \oplus (-V)`, induced from the Siegel parabolic $`P`
+({name}`TauCeti.SignedHermitianSpace.siegelDegeneratePrincipalSeries`). Its vectors are the smooth
+functions $`f` on $`\operatorname{GU}(W)` with
+$`f(p g) = \delta(p)^{1/2} \chi(\det \Delta(p))^{-1} |\det \Delta(p)|_E^{s} |\nu(p)|^{-s n / 2} f(g)`
+for $`p \in P`.
 
-Let `K` be an open subgroup of `GU(W)` with `GU(W) = P K` such that `|ν|` and `|det Δ|_E` are
-trivial on `P ∩ K`. Over a non-archimedean local field, a special maximal compact subgroup is such
-a `K` by the Iwasawa decomposition, since a continuous homomorphism from a compact group to the
-positive reals is trivial; this file takes `K` as given and does not construct it. On `P ∩ K`
-the covariance character of `I(χ, s)` is then `χ(det Δ)⁻¹` for every `s`
-(`TauCeti.SignedHermitianSpace.coe_siegelNormalizedCharacter_eq_of_abs_eq_one`). So restricting
-functions to `K` identifies every fiber `I(χ, s)`, as a representation of `K`, with one space
-`TauCeti.SignedHermitianSpace.siegelCompactPicture`: the smooth functions `φ` on `K` with
-`φ (p k) = χ(det Δ(p))⁻¹ φ(k)` for `p ∈ P ∩ K`, which depends neither on `s` nor on `v`. This is
-the *compact picture* of `I(χ, s)`. The inverse extends `φ` to the function
-`p k ↦ δ(p) ^ (1 / 2) χ(det Δ(p))⁻¹ |det Δ(p)|_E ^ s |ν(p)| ^ (-s n / 2) φ(k)` of `I(χ, s)`.
+Let $`K` be an open subgroup of $`\operatorname{GU}(W)` with $`\operatorname{GU}(W) = P K` such that
+$`|\nu|` and $`|\det \Delta|_E` are trivial on $`P \cap K`. Over a non-archimedean local field, a
+special maximal compact subgroup is such a $`K` by the Iwasawa decomposition, since a continuous
+homomorphism from a compact group to the positive reals is trivial; this file takes $`K` as given
+and does not construct it. On $`P \cap K` the covariance character of $`I(\chi, s)` is then
+$`\chi(\det \Delta)^{-1}` for every $`s`
+({name}`TauCeti.SignedHermitianSpace.coe_siegelNormalizedCharacter_eq_of_abs_eq_one`). So
+restricting functions to $`K` identifies every fiber $`I(\chi, s)`, as a representation of $`K`,
+with one space {forward}`TauCeti.SignedHermitianSpace.siegelCompactPicture`: the smooth functions
+$`\varphi` on $`K` with $`\varphi (p k) = \chi(\det \Delta(p))^{-1} \varphi(k)` for
+$`p \in P \cap K`, which depends neither on $`s` nor on $`v`. This is the _compact picture_ of
+$`I(\chi, s)`. The inverse extends $`\varphi` to the function
+$`p k \mapsto \delta(p)^{1/2} \chi(\det \Delta(p))^{-1} |\det \Delta(p)|_E^{s} |\nu(p)|^{-s n / 2} \varphi(k)`
+of $`I(\chi, s)`.
 
 The identification is the restriction of coinduction to a supplement,
-`Representation.coindResEquivOfMulEqUniv`, together with the comparison of smooth vectors
-`Representation.coindRes_mem_smoothVectors_iff`. Since the compact picture does not depend on
-`s`, it is a common space in which the fibers `I(χ, s)` and families of sections `s ↦ f s` can be
-compared; holomorphic and polynomial sections are not treated here.
+{name}`Representation.coindResEquivOfMulEqUniv`, together with the comparison of smooth vectors
+{name}`Representation.coindRes_mem_smoothVectors_iff`. Since the compact picture does not depend on
+$`s`, it is a common space in which the fibers $`I(\chi, s)` and families of sections
+$`s \mapsto f s` can be compared; holomorphic and polynomial sections are not treated here.
 
 ## Main definitions
 
-* `TauCeti.SignedHermitianSpace.siegelCompactPicture`: the smooth functions on `K` covariant under
-  `P ∩ K` by `χ(det Δ)⁻¹`, with `K` acting by right translation.
-* `TauCeti.SignedHermitianSpace.siegelCompactPictureEquiv`: for `GU(W) = P K` with `K` open and
-  `|ν|`, `|det Δ|_E` trivial on `P ∩ K`, the isomorphism of representations of `K` from `I(χ, s)` to
-  the compact picture given by restriction to `K`.
+* {forward}`TauCeti.SignedHermitianSpace.siegelCompactPicture`: the smooth functions on $`K`
+  covariant under $`P \cap K` by $`\chi(\det \Delta)^{-1}`, with $`K` acting by right translation.
+* {forward}`TauCeti.SignedHermitianSpace.siegelCompactPictureEquiv`: for
+  $`\operatorname{GU}(W) = P K` with $`K` open and $`|\nu|`, $`|\det \Delta|_E` trivial on
+  $`P \cap K`, the isomorphism of representations of $`K` from $`I(\chi, s)` to the compact picture
+  given by restriction to $`K`.
 
 ## Main results
 
-* `TauCeti.SignedHermitianSpace.siegelDegeneratePrincipalSeries_ext_on`: under `GU(W) = P K`, two
-  vectors of `I(χ, s)` that agree on `K` are equal.
-* `TauCeti.SignedHermitianSpace.siegelDegeneratePrincipalSeries_pi_ext_on`: two families of
-  sections `s ↦ f s` whose restrictions to `K` agree for every `s` are equal.
-* `TauCeti.SignedHermitianSpace.siegelCompactPictureEquiv_symm_apply_mul`: the extension of a
-  compact-picture function `φ` takes the value `δ(p) ^ (1 / 2) χ(det Δ(p))⁻¹ |det Δ(p)|_E ^ s
-  |ν(p)| ^ (-s n / 2) φ(k)` at `p k`, and the value `φ(k)` at `k`
-  (`TauCeti.SignedHermitianSpace.siegelCompactPictureEquiv_symm_apply`).
+* {forward}`TauCeti.SignedHermitianSpace.siegelDegeneratePrincipalSeries_ext_on`: under
+  $`\operatorname{GU}(W) = P K`, two vectors of $`I(\chi, s)` that agree on $`K` are equal.
+* {forward}`TauCeti.SignedHermitianSpace.siegelDegeneratePrincipalSeries_pi_ext_on`: two families of
+  sections $`s \mapsto f s` whose restrictions to $`K` agree for every $`s` are equal.
+* {forward}`TauCeti.SignedHermitianSpace.siegelCompactPictureEquiv_symm_apply_mul`: the extension of
+  a compact-picture function $`\varphi` takes the value
+  $`\delta(p)^{1/2} \chi(\det \Delta(p))^{-1} |\det \Delta(p)|_E^{s} |\nu(p)|^{-s n / 2} \varphi(k)`
+  at $`p k`, and the value $`\varphi(k)` at $`k`
+  ({forward}`TauCeti.SignedHermitianSpace.siegelCompactPictureEquiv_symm_apply`).
 
 ## References
 
-* E. Eischen, M. Harris, J.-S. Li and C. Skinner, *p-adic L-functions for unitary groups*,
+* E. Eischen, M. Harris, J.-S. Li and C. Skinner, _p-adic L-functions for unitary groups_,
   Forum Math. Pi 8 (2020), §4.1.2.
 * W. Casselman, *Introduction to the theory of admissible representations of p-adic reductive
   groups*, §3.1.
@@ -79,12 +88,14 @@ variable {F E V : Type*} [CommRing F] [CommRing E] [StarRing E] [Algebra F E] [A
 
 variable (F)
 
-/-- **The compact picture of the Siegel degenerate principal series.** For a subgroup `K` of the
-unitary similitude group `GU(W)` of `W = V ⊕ (-V)` and a character `χ` of `Eˣ`, the smooth
-functions `φ` on `K` with `φ (p k) = χ(det Δ(p))⁻¹ φ(k)` for `p` in `P ∩ K`, where `P` is the
-Siegel parabolic, with `K` acting by right translation. It does not depend on `s`: when `K` is
-open, `GU(W) = P K` and `|ν|`, `|det Δ|_E` are trivial on `P ∩ K`, restriction to `K` identifies
-every fiber `I(χ, s)` with it (`siegelCompactPictureEquiv`). -/
+/-- *The compact picture of the Siegel degenerate principal series.* For a subgroup {lean}`K` of the
+unitary similitude group $`\operatorname{GU}(W)` of $`W = V \oplus (-V)` and a character {lean}`χ`
+of $`E^x`, the smooth functions $`\varphi` on {lean}`K` with
+$`\varphi (p k) = \chi(\det \Delta(p))^{-1} \varphi(k)` for $`p` in $`P \cap K`, where $`P` is the
+Siegel parabolic, with {lean}`K` acting by right translation. It does not depend on $`s`: when
+{lean}`K` is open, $`\operatorname{GU}(W) = P K` and $`|\nu|`, $`|\det \Delta|_E` are trivial on
+$`P \cap K`, restriction to {lean}`K` identifies every fiber $`I(\chi, s)` with it
+({forward}`siegelCompactPictureEquiv`). -/
 noncomputable def siegelCompactPicture (K : Subgroup (H.form.doubled.similitudeGroup F))
     (χ : Eˣ →* ℂˣ) :
     Subrepresentation (Representation.coind
@@ -98,8 +109,8 @@ noncomputable def siegelCompactPicture (K : Subgroup (H.form.doubled.similitudeG
 
 variable {F}
 
-/-- A function on `K` covariant under `P ∩ K` by `χ(det Δ)⁻¹` lies in the compact picture exactly
-when its stabilizer under right translation by `K` is open. -/
+/-- A function on {lean}`K` covariant under $`P \cap K` by $`\chi(\det \Delta)^{-1}` lies in the
+compact picture exactly when its stabilizer under right translation by {lean}`K` is open. -/
 theorem mem_siegelCompactPicture_iff {K : Subgroup (H.form.doubled.similitudeGroup F)}
     {χ : Eˣ →* ℂˣ}
     {φ : Representation.coindV
@@ -113,15 +124,16 @@ theorem mem_siegelCompactPicture_iff {K : Subgroup (H.form.doubled.similitudeGro
       IsOpen ((Representation.coind _ _).stabilizer φ : Set K) :=
   Representation.mem_smoothVectors_iff
 
-/-- Two vectors of the compact picture are equal if they are equal as functions on `K`. -/
+/-- Two vectors of the compact picture are equal if they are equal as functions on {lean}`K`. -/
 @[ext]
 theorem siegelCompactPicture_ext {K : Subgroup (H.form.doubled.similitudeGroup F)}
     {χ : Eˣ →* ℂˣ} {φ φ' : H.siegelCompactPicture F K χ} (h : ∀ k, φ.val.val k = φ'.val.val k) :
     φ = φ' :=
   Subtype.ext (Subtype.ext (funext h))
 
-/-- **The covariance of the compact picture.** A vector `φ` of the compact picture satisfies
-`φ (p k) = χ(det Δ(p))⁻¹ φ(k)` for every `p` in the Siegel parabolic with `p ∈ K`. -/
+/-- *The covariance of the compact picture.* A vector {lean}`φ` of the compact picture satisfies
+$`\varphi (p k) = \chi(\det \Delta(p))^{-1} \varphi(k)` for every {lean}`p` in the Siegel parabolic
+with $`p \in K`. -/
 theorem siegelCompactPicture_apply_mul {K : Subgroup (H.form.doubled.similitudeGroup F)}
     {χ : Eˣ →* ℂˣ} (φ : H.siegelCompactPicture F K χ) (p : H.form.siegelParabolic F)
     (hp : Subgroup.inclusion (H.form.siegelParabolic_le F) p ∈ K) (k : K) :
@@ -140,7 +152,7 @@ theorem siegelCompactPicture_apply_mul {K : Subgroup (H.form.doubled.similitudeG
     Subtype.ext (by simp)
   simpa [← hx, hp', Units.val_inv_eq_inv_val] using φ.val.property ⟨_, hmem⟩ k
 
-/-- The subgroup `K` acts on the compact picture by right translation. -/
+/-- The subgroup {lean}`K` acts on the compact picture by right translation. -/
 @[simp]
 theorem siegelCompactPicture_toRepresentation_apply
     {K : Subgroup (H.form.doubled.similitudeGroup F)} {χ : Eˣ →* ℂˣ} (k x : K)
@@ -158,8 +170,8 @@ variable {F E V : Type*} [CommRing F] [StarMul F] [TrivialStar F] [CommRing E] [
   (H : SignedHermitianSpace E V (starRingEnd E) ε)
   [TopologicalSpace E] [IsTopologicalRing E] [TopologicalSpace F] [ContinuousMul F]
 
-/-- **A vector of the degenerate principal series is determined by its restriction to a
-supplement.** If `GU(W) = P K`, two vectors of `I(χ, s)` that agree on `K` are equal. -/
+/-- *A vector of the degenerate principal series is determined by its restriction to a supplement.*
+If $`\operatorname{GU}(W) = P K`, two vectors of $`I(\chi, s)` that agree on {lean}`K` are equal. -/
 theorem siegelDegeneratePrincipalSeries_ext_on {K : Subgroup (H.form.doubled.similitudeGroup F)}
     (hPK : ((H.form.siegelParabolic F).subgroupOf (H.form.doubled.similitudeGroup F) : Set _) *
       (K : Set (H.form.doubled.similitudeGroup F)) = Set.univ)
@@ -169,9 +181,9 @@ theorem siegelDegeneratePrincipalSeries_ext_on {K : Subgroup (H.form.doubled.sim
     (Subgroup.inclusion inf_le_left)) (fun _ ↦ rfl) hPK <| Subtype.ext <| funext fun k ↦ by
     simpa using h k k.property
 
-/-- **Families of sections are determined on a supplement.** If `GU(W) = P K`, two families
-`s ↦ f s` and `s ↦ f' s` of vectors of `I(χ, s)` whose restrictions to `K` agree for every `s`
-are equal. -/
+/-- *Families of sections are determined on a supplement.* If $`\operatorname{GU}(W) = P K`, two
+families $`s \mapsto f s` and $`s \mapsto f' s` of vectors of $`I(\chi, s)` whose restrictions to
+{lean}`K` agree for every $`s` are equal. -/
 theorem siegelDegeneratePrincipalSeries_pi_ext_on
     {K : Subgroup (H.form.doubled.similitudeGroup F)}
     (hPK : ((H.form.siegelParabolic F).subgroupOf (H.form.doubled.similitudeGroup F) : Set _) *
@@ -190,8 +202,9 @@ variable {F E V : Type*} [Field F] [StarMul F] [TrivialStar F] [CommRing E] [Sta
   (H : SignedHermitianSpace E V (starRingEnd E) ε)
   {K : Subgroup (H.form.doubled.similitudeGroup F)}
 
-/-- On `P ∩ K` the covariance character of `I(χ, s)` is the character `χ(det Δ)⁻¹` of the
-compact picture, when `|ν|` and `|det Δ|_E` are trivial on `P ∩ K`. -/
+/-- On $`P \cap K` the covariance character of $`I(\chi, s)` is the character
+$`\chi(\det \Delta)^{-1}` of the compact picture, when $`|\nu|` and $`|\det \Delta|_E` are trivial
+on $`P \cap K`. -/
 private theorem ofLinearCharacter_siegelCompactPicture_eq
     (hfix : ∀ z : E, IsSelfAdjoint z → z ∈ Set.range (algebraMap F E)) {t : Eˣ}
     (ht : (t : E) ∈ skewAdjoint E) {v : F →*₀ ℝ≥0} (χ : Eˣ →* ℂˣ) (s : ℂ)
@@ -224,13 +237,15 @@ private theorem ofLinearCharacter_siegelCompactPicture_eq
 
 variable [TopologicalSpace E] [IsTopologicalRing E] [TopologicalSpace F] [ContinuousMul F]
 
-/-- **The compact picture of `I(χ, s)`.** Let `K` be an open subgroup of `GU(W)` with
-`GU(W) = P K` such that `|ν|` and `|det Δ|_E` are trivial on `P ∩ K`. Restricting functions to
-`K` is an isomorphism of representations of `K` from the degenerate principal series `I(χ, s)` to
-the compact picture `siegelCompactPicture F K χ`, for every `s ∈ ℂ`; so all the fibers `I(χ, s)`
-have the same compact picture. Its inverse extends a compact-picture function `φ` to the function
-`p k ↦ δ(p) ^ (1 / 2) χ(det Δ(p))⁻¹ |det Δ(p)|_E ^ s |ν(p)| ^ (-s n / 2) φ(k)`
-(`siegelCompactPictureEquiv_symm_apply_mul`). -/
+/-- *The compact picture of $`I(\chi, s)`.* Let {lean}`K` be an open subgroup of
+$`\operatorname{GU}(W)` with $`\operatorname{GU}(W) = P K` such that $`|\nu|` and $`|\det \Delta|_E`
+are trivial on $`P \cap K`. Restricting functions to {lean}`K` is an isomorphism of representations
+of {lean}`K` from the degenerate principal series $`I(\chi, s)` to the compact picture
+$`\operatorname{siegelCompactPicture}(F, K, \chi)`, for every $`s \in \mathbb{C}`; so all the fibers
+$`I(\chi, s)` have the same compact picture. Its inverse extends a compact-picture function
+$`\varphi` to the function
+$`p k \mapsto \delta(p)^{1/2} \chi(\det \Delta(p))^{-1} |\det \Delta(p)|_E^{s} |\nu(p)|^{-s n / 2} \varphi(k)`
+({forward}`siegelCompactPictureEquiv_symm_apply_mul`). -/
 noncomputable def siegelCompactPictureEquiv
     (hfix : ∀ z : E, IsSelfAdjoint z → z ∈ Set.range (algebraMap F E)) {t : Eˣ}
     (ht : (t : E) ∈ skewAdjoint E) (hKo : IsOpen (K : Set (H.form.doubled.similitudeGroup F)))
@@ -268,7 +283,7 @@ noncomputable def siegelCompactPictureEquiv
         siegelDegeneratePrincipalSeries_toRepresentation_apply, MonoidHom.comp_apply,
         Subgroup.coe_subtype, Subgroup.coe_mul] }
 
-/-- The compact picture of a vector of `I(χ, s)` is its restriction to `K`. -/
+/-- The compact picture of a vector of $`I(\chi, s)` is its restriction to {lean}`K`. -/
 @[simp]
 theorem siegelCompactPictureEquiv_apply
     (hfix : ∀ z : E, IsSelfAdjoint z → z ∈ Set.range (algebraMap F E)) {t : Eˣ}
@@ -285,7 +300,8 @@ theorem siegelCompactPictureEquiv_apply
     (H.siegelCompactPictureEquiv hfix ht hKo hPK hKν hKdet χ s f).val.val k = f.val.val k :=
   Representation.coindResEquivOfMulEqUniv_apply _ hPK f.val k
 
-/-- The vector of `I(χ, s)` with compact picture `φ` agrees with `φ` on `K`. -/
+/-- The vector of $`I(\chi, s)` with compact picture {lean}`φ` agrees with {lean}`φ` on {lean}`K`.
+-/
 @[simp]
 theorem siegelCompactPictureEquiv_symm_apply
     (hfix : ∀ z : E, IsSelfAdjoint z → z ∈ Set.range (algebraMap F E)) {t : Eˣ}
@@ -303,9 +319,10 @@ theorem siegelCompactPictureEquiv_symm_apply
       φ.val.val k :=
   Representation.coindResEquivOfMulEqUniv_symm_apply _ hPK φ.val k
 
-/-- **Extension from the compact picture.** The vector of `I(χ, s)` with compact picture `φ` takes
-the value `δ(p) ^ (1 / 2) χ(det Δ(p))⁻¹ |det Δ(p)|_E ^ s |ν(p)| ^ (-s n / 2) φ(k)` at `p k`, for
-`p` in the Siegel parabolic and `k ∈ K`. -/
+/-- *Extension from the compact picture.* The vector of $`I(\chi, s)` with compact picture {lean}`φ`
+takes the value
+$`\delta(p)^{1/2} \chi(\det \Delta(p))^{-1} |\det \Delta(p)|_E^{s} |\nu(p)|^{-s n / 2} \varphi(k)`
+at $`p k`, for {lean}`p` in the Siegel parabolic and $`k \in K`. -/
 @[simp]
 theorem siegelCompactPictureEquiv_symm_apply_mul
     (hfix : ∀ z : E, IsSelfAdjoint z → z ∈ Set.range (algebraMap F E)) {t : Eˣ}

@@ -10,27 +10,31 @@ public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Projec
 import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Universal
 import TauCeti.RepresentationTheory.Induction.BaseChange
 import TauCeti.RepresentationTheory.FDRep.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of group-algebra Grothendieck rings
 
-For a field extension `k → K` and a finite monoid `G`, scalar extension gives a ring
-homomorphism `G₀(k[G]) → G₀(K[G])`. The product here is tensor product over the coefficient
+For a field extension $`k \to K` and a finite monoid $`G`, scalar extension gives a ring
+homomorphism $`G_0(k[G]) \to G_0(K[G])`. The product here is tensor product over the coefficient
 field with diagonal action, rather than tensor product over the group algebra.
 
-`groupAlgebraBaseChangeK0` transports `baseChangeK0` along `fdRepK0RingEquiv`. Its formula on
-representation classes characterizes it without unfolding the equivalences. Scalar extension
-is the identity over the original field and is transitive along field towers. It commutes
+{forward (full := TauCeti.groupAlgebraBaseChangeK0)}`groupAlgebraBaseChangeK0` transports
+{forward_lean (ns := TauCeti)}`baseChangeK0` along {forward_lean (ns := TauCeti)}`fdRepK0RingEquiv`.
+Its formula on representation classes characterizes it without unfolding the equivalences. Scalar
+extension is the identity over the original field and is transitive along field towers. It commutes
 with restriction along monoid homomorphisms, induction from subgroups of finite groups, and
-permutation classes. Thus relations between induced or permutation classes can be transported
-to an extension field, including a splitting field, in any characteristic.
+permutation classes. Thus relations between induced or permutation classes can be transported to an
+extension field, including a splitting field, in any characteristic.
 
-The induction compatibility uses `Rep.indBaseChangeEquiv`, the scalar-extension comparison
+The induction compatibility uses {name}`Rep.indBaseChangeEquiv`, the scalar-extension comparison
 on the finite coset model of induction.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Springer GTM 42 (1977),
+* J.-P. Serre, _Linear Representations of Finite Groups_, Springer GTM 42 (1977),
   Part III, §14.1 and §15.5.
 -/
 
@@ -50,7 +54,7 @@ section Monoid
 variable {G : Type u} [Monoid G] [Finite G]
 
 /-- Extension of the coefficient field on the exact Grothendieck ring of a finite
-monoid algebra. On representation classes it sends `[V]` to `[K ⊗[k] V]`. -/
+monoid algebra. On representation classes it sends $`[V]` to $`[K \otimes_{k} V]`. -/
 noncomputable def groupAlgebraBaseChangeK0 :
     ExactK0 (finiteModulesExactStructure k[G]) →+*
       ExactK0 (finiteModulesExactStructure K[G]) :=
@@ -66,7 +70,7 @@ theorem groupAlgebraBaseChangeK0_fdRepK0RingEquiv
       fdRepK0RingEquiv K G (baseChangeK0 K x) := by
   simp [groupAlgebraBaseChangeK0]
 
-/-- Scalar extension takes the class of the module of `ρ` to the class of the module
+/-- Scalar extension takes the class of the module of {lean}`ρ` to the class of the module
 of its scalar extension. -/
 @[simp]
 theorem groupAlgebraBaseChangeK0_of_asModule {V : Type u} [AddCommGroup V] [Module k V]

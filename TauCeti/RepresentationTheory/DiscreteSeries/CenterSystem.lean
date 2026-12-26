@@ -9,6 +9,9 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import TauCeti.RepresentationTheory.DiscreteSeries.BlockRule
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inserting a block into a discrete-series parameter
@@ -16,53 +19,70 @@ import Mathlib.Tactic.Linarith
 Along a chain of theta lifts between unitary groups, the doubled Harish-Chandra parameters are
 built from a fixed stem by inserting blocks of consecutive entries of one parity, one block for
 each lift. This file gives a combinatorial criterion under which a parameter and the same
-parameter with one more block satisfy the block rule `TauCeti.DiscreteSeries.IsBlockRule`, the
+parameter with one more block satisfy the block rule {name}`TauCeti.DiscreteSeries.IsBlockRule`, the
 correspondence of discrete-series parameters under the theta lift (Li).
 
-A center system `TauCeti.DiscreteSeries.CenterSystem` at one infinite place consists of centers
-`c` with integer values `e_c`, lengths `l_c` and kinds (up or down), and a finite set `S` of doubled
-stem entries. For a finite set `B` of centers:
+A center system {forward}`TauCeti.DiscreteSeries.CenterSystem` at one infinite place consists of
+centers $`c` with integer values $`e_c`, lengths $`l_c` and kinds (up or down), and a finite set
+$`S` of doubled stem entries. For a finite set $`B` of centers:
 
-* the doubled entries `λ⁺_B` (`CenterSystem.entries`) are the stem together with the doubled
-  blocks `2e_c + 2[l_c]` of the centers `c ∈ B`, and the rank (`CenterSystem.rank`) is
-  `|S| + ∑_{c ∈ B} l_c`;
-* the sign of an entry `y` (`CenterSystem.sign`) is `(-1)` to the number of centers outside `B`
-  that are down with `y < 2e_c` or up with `2e_c < y` (`CenterSystem.Flips`);
-* the parameter `λ_B` is `λ⁺_B` lowered by `½`, that is, by `1` in doubled coordinates
-  (`CenterSystem.lowering`), when `|S|` and `|B|` are both odd;
-* a doubled parameter `l` with signs `s` is `λ_B` with sign `σ` (`CenterSystem.IsParam`) if it
-  lists the entries of `λ_B`, each with `σ` times the sign of its entry of `λ⁺_B`.
+* the doubled entries $`\lambda^+_B`
+  ({forward (full := TauCeti.DiscreteSeries.CenterSystem.entries)}`CenterSystem.entries`) are the
+  stem together with the doubled blocks $`2e_c + 2[l_c]` of the centers $`c \in B`, and the rank
+  ({forward (full := TauCeti.DiscreteSeries.CenterSystem.rank)}`CenterSystem.rank`) is
+  $`|S| + \sum_{c \in B} l_c`;
+* the sign of an entry $`y`
+  ({forward (full := TauCeti.DiscreteSeries.CenterSystem.sign)}`CenterSystem.sign`) is $`(-1)` to
+  the number of centers outside $`B` that are down with $`y < 2e_c` or up with $`2e_c < y`
+  ({forward (full := TauCeti.DiscreteSeries.CenterSystem.Flips)}`CenterSystem.Flips`);
+* the parameter $`\lambda_B` is $`\lambda^+_B` lowered by $`\tfrac{1}{2}`, that is, by $`1` in
+  doubled coordinates
+  ({forward (full := TauCeti.DiscreteSeries.CenterSystem.lowering)}`CenterSystem.lowering`), when
+  $`|S|` and $`|B|` are both odd;
+* a doubled parameter $`l` with signs $`s` is $`\lambda_B` with sign $`\sigma`
+  ({forward (full := TauCeti.DiscreteSeries.CenterSystem.IsParam)}`CenterSystem.IsParam`) if it
+  lists the entries of $`\lambda_B`, each with $`\sigma` times the sign of its entry of
+  $`\lambda^+_B`.
 
-The system is separated with bound `h` (`CenterSystem.IsSeparated`) if the lengths have the parity
-of `|S|`, the stem entries the parity of `|S| + 1`, and every doubled center `2e_c` is at distance
-at least `h + l_c` from the stem and from the blocks of the other centers. Then every `λ_B` has the
-gap `h`, and inserting one more center `c ∉ B` satisfies the block rule: between `λ_B` and
-`λ_{B ∪ {c}}` if `c` is down, between their negatives if `c` is up. After the shift by the center,
-the entries after the insertion are those before it together with the block of `c`, and since
-this block is far from the others, the only sign that changes is the one of the inserted center.
+The system is separated with bound $`h`
+({forward (full := TauCeti.DiscreteSeries.CenterSystem.IsSeparated)}`CenterSystem.IsSeparated`) if
+the lengths have the parity of $`|S|`, the stem entries the parity of $`|S| + 1`, and every doubled
+center $`2e_c` is at distance at least $`h + l_c` from the stem and from the blocks of the other
+centers. Then every $`\lambda_B` has the gap $`h`, and inserting one more center $`c \notin B`
+satisfies the block rule: between $`\lambda_B` and $`\lambda_{B \cup \{c\}}` if $`c` is down,
+between their negatives if $`c` is up. After the shift by the center, the entries after the
+insertion are those before it together with the block of $`c`, and since this block is far from the
+others, the only sign that changes is the one of the inserted center.
 
 ## Main definitions and results
 
-* `TauCeti.DiscreteSeries.CenterSystem`, with `CenterSystem.entries`, `CenterSystem.rank`,
-  `CenterSystem.lowering`, `CenterSystem.sign`: center systems and the parameters `λ_B`.
-* `TauCeti.DiscreteSeries.CenterSystem.IsSeparated`, `TauCeti.DiscreteSeries.CenterSystem.IsParam`:
-  separated systems and the doubled parameters that are `λ_B` with a given sign.
-* `TauCeti.DiscreteSeries.CenterSystem.IsParam.hasGap`: in a separated system with bound `h`,
-  `λ_B` has the gap `h`.
-* `TauCeti.DiscreteSeries.CenterSystem.IsParam.isBlockRule_insert`: inserting a down center `c`
-  into `λ_B` satisfies the block rule for the shifts `e_c + ⌊n/2⌋`, `e_c + ⌊n'/2⌋`.
-* `TauCeti.DiscreteSeries.CenterSystem.IsParam.isBlockRule_neg_insert`: inserting an up center `c`
-  into `λ_B` satisfies the block rule between the negated parameters for the shifts
-  `-e_c + ⌈n/2⌉`, `-e_c + ⌈n'/2⌉`.
+* {forward}`TauCeti.DiscreteSeries.CenterSystem`, with
+  {forward (full := TauCeti.DiscreteSeries.CenterSystem.entries)}`CenterSystem.entries`,
+  {forward (full := TauCeti.DiscreteSeries.CenterSystem.rank)}`CenterSystem.rank`,
+  {forward (full := TauCeti.DiscreteSeries.CenterSystem.lowering)}`CenterSystem.lowering`,
+  {forward (full := TauCeti.DiscreteSeries.CenterSystem.sign)}`CenterSystem.sign`: center systems
+  and the parameters $`\lambda_B`.
+* {forward}`TauCeti.DiscreteSeries.CenterSystem.IsSeparated`,
+  {forward}`TauCeti.DiscreteSeries.CenterSystem.IsParam`: separated systems and the doubled
+  parameters that are $`\lambda_B` with a given sign.
+* {forward}`TauCeti.DiscreteSeries.CenterSystem.IsParam.hasGap`: in a separated system with bound
+  $`h`, $`\lambda_B` has the gap $`h`.
+* {forward}`TauCeti.DiscreteSeries.CenterSystem.IsParam.isBlockRule_insert`: inserting a down center
+  $`c` into $`\lambda_B` satisfies the block rule for the shifts $`e_c + \lfloor n/2\rfloor`,
+  $`e_c + \lfloor n'/2\rfloor`.
+* {forward}`TauCeti.DiscreteSeries.CenterSystem.IsParam.isBlockRule_neg_insert`: inserting an up
+  center $`c` into $`\lambda_B` satisfies the block rule between the negated parameters for the
+  shifts $`-e_c + \lceil n/2\rceil`, $`-e_c + \lceil n'/2\rceil`.
 
 ## References
 
-* J.-S. Li, *Theta lifting for unitary representations with nonzero cohomology*,
+* J.-S. Li, _Theta lifting for unitary representations with nonzero cohomology_,
   Duke Math. J. 61 (1990).
 * The statements and the method of proof follow grh-lean (https://github.com/lsernau/grh-lean,
-  Apache 2.0, Copyright 2026 Anthropic, PBC), `New/UpperBound/Objects/InsertBlock.lean`:
-  `New.CentreSystem.IsParam.isBlockRule_insert_of_down`,
-  `New.CentreSystem.IsParam.isBlockRule_neg_insert_of_up` and `New.CentreSystem.IsParam.hasGap`.
+  Apache 2.0, Copyright 2026 Anthropic, PBC), the source file InsertBlock.lean in its directory
+  New/UpperBound/Objects: the source's lemma on inserting a down centre into a centre-system
+  parameter, the source's lemma on inserting an up centre into a centre-system parameter and the
+  source's gap lemma for centre-system parameters.
 -/
 
 public section
@@ -71,7 +91,7 @@ open Finset Fintype
 
 namespace TauCeti.DiscreteSeries
 
-/-- The two kinds of centers of a `TauCeti.DiscreteSeries.CenterSystem`. -/
+/-- The two kinds of centers of a {forward}`TauCeti.DiscreteSeries.CenterSystem`. -/
 inductive CenterKind
   /-- An up center outside the inserted blocks reverses the signs of the entries above it. -/
   | up
@@ -79,15 +99,17 @@ inductive CenterKind
   | down
   deriving DecidableEq
 
-/-- A center system at one infinite place: centers `c : C`, each with an integer value
-`center c`, a block length `length c` and a kind `kind c`, together with a finite set `stem` of
-doubled stem entries. -/
+/-- A center system at one infinite place: centers $`c : C`, each with an integer value
+{forward_lean (ns := TauCeti.DiscreteSeries.CenterSystem.IsParam)}`center c`, a block length
+{forward_lean (ns := TauCeti.DiscreteSeries.CenterSystem.IsParam)}`length c` and a kind
+{forward_lean (ns := TauCeti.DiscreteSeries.CenterSystem.IsParam)}`kind c`, together with a finite
+set {forward (full := TauCeti.DiscreteSeries.CenterSystem.stem)}`stem` of doubled stem entries. -/
 structure CenterSystem (C : Type*) where
-  /-- The integer value `e_c` of the center `c`, the center of its block. -/
+  /-- The integer value $`e_c` of the center $`c`, the center of its block. -/
   center : C → ℤ
-  /-- The length `l_c` of the block of the center `c`. -/
+  /-- The length $`l_c` of the block of the center $`c`. -/
   length : C → ℕ
-  /-- The kind of the center `c`. -/
+  /-- The kind of the center $`c`. -/
   kind : C → CenterKind
   /-- The doubled stem entries. -/
   stem : Finset ℤ
@@ -96,20 +118,21 @@ namespace CenterSystem
 
 variable {C : Type*} (K : CenterSystem C)
 
-/-- The doubled entries `λ⁺_B` of the parameter with the blocks of the centers of `B`: the stem
-together with the doubled blocks `2e_c + 2[l_c]` of the centers `c ∈ B`. -/
+/-- The doubled entries $`\lambda^+_B` of the parameter with the blocks of the centers of {lean}`B`:
+the stem together with the doubled blocks $`2e_c + 2[l_c]` of the centers $`c \in B`. -/
 def entries (B : Finset C) : Finset ℤ :=
   K.stem ∪ B.biUnion fun c ↦ centeredBlock (K.center c) (K.length c)
 
-/-- The rank `|S| + ∑_{c ∈ B} l_c` of the parameter with the blocks of the centers of `B`. -/
+/-- The rank $`|S| + \sum_{c \in B} l_c` of the parameter with the blocks of the centers of
+{lean}`B`. -/
 def rank (B : Finset C) : ℕ := #K.stem + ∑ c ∈ B, K.length c
 
-/-- The lowering, in doubled coordinates, of the parameter with the blocks of the centers of `B`:
-`1` if the stem and `B` both have odd cardinality, `0` otherwise. -/
+/-- The lowering, in doubled coordinates, of the parameter with the blocks of the centers of
+{lean}`B`: $`1` if the stem and {lean}`B` both have odd cardinality, $`0` otherwise. -/
 def lowering (B : Finset C) : ℕ := if Odd #K.stem ∧ Odd #B then 1 else 0
 
-/-- The center `c` reverses the sign of the doubled entry `y`: `y` lies above `2e_c` if `c` is up,
-below `2e_c` if `c` is down. -/
+/-- The center {lean}`c` reverses the sign of the doubled entry {lean}`y`: {lean}`y` lies above
+$`2e_c` if {lean}`c` is up, below $`2e_c` if {lean}`c` is down. -/
 def Flips (c : C) (y : ℤ) : Prop :=
   K.kind c = .up ∧ 2 * K.center c < y ∨ K.kind c = .down ∧ y < 2 * K.center c
 
@@ -117,8 +140,8 @@ instance (c : C) (y : ℤ) : Decidable (K.Flips c y) :=
   inferInstanceAs <| Decidable <|
     K.kind c = .up ∧ 2 * K.center c < y ∨ K.kind c = .down ∧ y < 2 * K.center c
 
-/-- An integer lies in `K.entries B` iff it is a stem entry or lies in the block of a center
-of `B`. -/
+/-- An integer lies in {lean}`K.entries B` iff it is a stem entry or lies in the block of a center
+of {lean}`B`. -/
 @[simp] theorem mem_entries {B : Finset C} {y : ℤ} :
     y ∈ K.entries B ↔ y ∈ K.stem ∨ ∃ c ∈ B, y ∈ centeredBlock (K.center c) (K.length c) := by
   simp only [entries, mem_union, mem_biUnion]
@@ -133,20 +156,20 @@ of `B`. -/
   simp only [entries, biUnion_insert, mem_union]
   tauto
 
-/-- Definitional unfolding of `TauCeti.DiscreteSeries.CenterSystem.rank`. -/
+/-- Definitional unfolding of {name}`TauCeti.DiscreteSeries.CenterSystem.rank`. -/
 theorem rank_def (B : Finset C) : K.rank B = #K.stem + ∑ c ∈ B, K.length c := by rfl
 
 /-- Without blocks, the rank is the number of stem entries. -/
 @[simp] theorem rank_empty : K.rank ∅ = #K.stem := by simp [rank_def]
 
-/-- Inserting a center `c ∉ B` raises the rank by its length. -/
+/-- Inserting a center $`c \notin B` raises the rank by its length. -/
 theorem rank_insert [DecidableEq C] {c : C} {B : Finset C} (hc : c ∉ B) :
     K.rank (insert c B) = K.rank B + K.length c := by
   rw [rank_def, rank_def, sum_insert hc]
   omega
 
-/-- When every length of a center of `B` has the parity of `|S|`, the rank has the parity of
-`|S| (|B| + 1)`. -/
+/-- When every length of a center of {lean}`B` has the parity of $`|S|`, the rank has the parity of
+$`|S| (|B| + 1)`. -/
 theorem rank_mod_two {B : Finset C} (hlen : ∀ c ∈ B, Even (K.length c + #K.stem)) :
     K.rank B % 2 = (#K.stem * #B + #K.stem) % 2 := by
   classical
@@ -161,14 +184,14 @@ theorem rank_mod_two {B : Finset C} (hlen : ∀ c ∈ B, Even (K.length c + #K.s
 /-- Without blocks, there is no lowering. -/
 @[simp] theorem lowering_empty : K.lowering ∅ = 0 := by simp [lowering]
 
-/-- The lowering is the parity of `|S| |B|`. -/
+/-- The lowering is the parity of $`|S| |B|`. -/
 theorem lowering_eq_mod_two (B : Finset C) : K.lowering B = #K.stem * #B % 2 := by
   rw [lowering]
   split_ifs with h
   · exact (Nat.odd_iff.1 (Nat.odd_mul.2 h)).symm
   · exact (Nat.even_iff.1 (Nat.not_odd_iff_even.1 (h ∘ Nat.odd_mul.1))).symm
 
-/-- Unfolding of `TauCeti.DiscreteSeries.CenterSystem.Flips`. -/
+/-- Unfolding of {name}`TauCeti.DiscreteSeries.CenterSystem.Flips`. -/
 theorem flips_iff {c : C} {y : ℤ} :
     K.Flips c y ↔ K.kind c = .up ∧ 2 * K.center c < y ∨ K.kind c = .down ∧ y < 2 * K.center c :=
   Iff.rfl
@@ -183,32 +206,32 @@ theorem flips_iff_of_kind_eq_down {c : C} (hc : K.kind c = .down) {y : ℤ} :
     K.Flips c y ↔ y < 2 * K.center c := by
   simp [flips_iff, hc]
 
-/-- The center system is separated with bound `h`: the lengths have the parity of the number
-`|S|` of stem entries, the stem entries the parity of `|S| + 1`, and every doubled center `2e_c` is
-at distance at least `h + l_c` from the stem and from the blocks of the other centers. -/
+/-- The center system is separated with bound {lean}`h`: the lengths have the parity of the number
+$`|S|` of stem entries, the stem entries the parity of $`|S| + 1`, and every doubled center $`2e_c`
+is at distance at least $`h + l_c` from the stem and from the blocks of the other centers. -/
 structure IsSeparated (h : ℕ) : Prop where
   /-- Every length has the parity of the number of stem entries. -/
   even_length_add_card : ∀ c, Even (K.length c + #K.stem)
   /-- Every stem entry has the parity of the number of stem entries plus one. -/
   odd_add_card : ∀ y ∈ K.stem, Odd (y + #K.stem)
-  /-- Every doubled center `2e_c` is at distance at least `h + l_c` from the stem. -/
+  /-- Every doubled center $`2e_c` is at distance at least $`h + l_c` from the stem. -/
   le_abs_sub_of_mem_stem : ∀ c, ∀ y ∈ K.stem, (h + K.length c : ℤ) ≤ |y - 2 * K.center c|
-  /-- Every doubled center `2e_c` is at distance at least `h + l_c` from the blocks of the other
+  /-- Every doubled center $`2e_c` is at distance at least $`h + l_c` from the blocks of the other
   centers. -/
   le_abs_sub_of_mem_centeredBlock : ∀ c c', c ≠ c' →
     ∀ y ∈ centeredBlock (K.center c') (K.length c'), (h + K.length c : ℤ) ≤ |y - 2 * K.center c|
 
 variable {K} {h : ℕ}
 
-/-- In a separated system, every doubled center `2e_c` of a center outside `B` is at distance at
-least `h + l_c` from the entries of `λ⁺_B`. -/
+/-- In a separated system, every doubled center $`2e_c` of a center outside {lean}`B` is at distance
+at least $`h + l_c` from the entries of $`\lambda^+_B`. -/
 theorem IsSeparated.le_abs_sub_of_mem_entries (hK : K.IsSeparated h) {B : Finset C} {c : C}
     (hc : c ∉ B) {y : ℤ} (hy : y ∈ K.entries B) : (h + K.length c : ℤ) ≤ |y - 2 * K.center c| := by
   rcases K.mem_entries.1 hy with hy | ⟨c', hc', hy⟩
   · exact hK.le_abs_sub_of_mem_stem c y hy
   · exact hK.le_abs_sub_of_mem_centeredBlock c c' (ne_of_mem_of_not_mem hc' hc).symm y hy
 
-/-- In a separated system, the entries of `λ⁺_B` have the parity of `|S| + 1`. -/
+/-- In a separated system, the entries of $`\lambda^+_B` have the parity of $`|S| + 1`. -/
 theorem IsSeparated.odd_add_card_of_mem_entries (hK : K.IsSeparated h) {B : Finset C} {y : ℤ}
     (hy : y ∈ K.entries B) : Odd (y + #K.stem) := by
   rcases K.mem_entries.1 hy with hy | ⟨c, -, hy⟩
@@ -218,8 +241,8 @@ theorem IsSeparated.odd_add_card_of_mem_entries (hK : K.IsSeparated h) {B : Fins
     rw [Int.odd_iff]
     omega
 
-/-- In a separated system, the stem and the blocks of the centers of `B` are pairwise disjoint,
-so `λ⁺_B` has as many entries as its rank. -/
+/-- In a separated system, the stem and the blocks of the centers of {lean}`B` are pairwise
+disjoint, so $`\lambda^+_B` has as many entries as its rank. -/
 theorem IsSeparated.card_entries (hK : K.IsSeparated h) (B : Finset C) :
     #(K.entries B) = K.rank B := by
   -- An integer at distance at least `h + l_c` from `2e_c` is not in the block of `c`.
@@ -240,15 +263,16 @@ section Sign
 variable [Fintype C] [DecidableEq C]
 
 variable (K) in
-/-- The sign of the doubled entry `y` for the parameter with the blocks of the centers of `B`:
-`(-1)` to the number of centers outside `B` that reverse the sign of `y`. -/
+/-- The sign of the doubled entry {lean}`y` for the parameter with the blocks of the centers of
+{lean}`B`: $`(-1)` to the number of centers outside {lean}`B` that reverse the sign of {lean}`y`. -/
 def sign (B : Finset C) (y : ℤ) : ℤˣ := (-1) ^ #{c ∈ Bᶜ | K.Flips c y}
 
 variable (K) in
-/-- Definitional unfolding of `TauCeti.DiscreteSeries.CenterSystem.sign`. -/
+/-- Definitional unfolding of {name}`TauCeti.DiscreteSeries.CenterSystem.sign`. -/
 theorem sign_def (B : Finset C) (y : ℤ) : K.sign B y = (-1) ^ #{c ∈ Bᶜ | K.Flips c y} := by rfl
 
-/-- The sign of `y` is `(-1) ^ #S` for the set `S` of the centers outside `B` that flip `y`. -/
+/-- The sign of {lean}`y` is {lean}`(-1) ^ #S` for the set {lean}`S` of the centers outside
+{lean}`B` that flip {lean}`y`. -/
 theorem sign_eq_neg_one_pow_card {B : Finset C} {y : ℤ} (S : Finset C)
     (hS : ∀ c, c ∈ S ↔ c ∉ B ∧ K.Flips c y) : K.sign B y = (-1) ^ #S := by
   rw [sign_def]
@@ -257,10 +281,10 @@ theorem sign_eq_neg_one_pow_card {B : Finset C} {y : ℤ} (S : Finset C)
   rw [hS, mem_filter, mem_compl]
 
 variable (K) in
-/-- With the blocks of all centers, every entry has sign `1`. -/
+/-- With the blocks of all centers, every entry has sign $`1`. -/
 @[simp] theorem sign_univ (y : ℤ) : K.sign univ y = 1 := by simp [sign_def]
 
-/-- Inserting a center `c ∉ B` reverses the signs of the entries that `c` flips. -/
+/-- Inserting a center $`c \notin B` reverses the signs of the entries that {lean}`c` flips. -/
 theorem sign_insert {c : C} {B : Finset C} (hc : c ∉ B) (y : ℤ) :
     K.sign (insert c B) y = if K.Flips c y then -K.sign B y else K.sign B y := by
   have hcompl : Bᶜ = insert c (insert c B)ᶜ := by
@@ -271,7 +295,7 @@ theorem sign_insert {c : C} {B : Finset C} (hc : c ∉ B) (y : ℤ) :
   · rw [card_insert_of_notMem hnot, pow_succ, mul_neg_one, neg_neg]
   · rfl
 
-/-- Inserting a center `c ∉ B` changes the sign of `y` iff `c` flips `y`. -/
+/-- Inserting a center $`c \notin B` changes the sign of {lean}`y` iff {lean}`c` flips {lean}`y`. -/
 theorem sign_insert_ne_iff {c : C} {B : Finset C} (hc : c ∉ B) {y : ℤ} :
     K.sign (insert c B) y ≠ K.sign B y ↔ K.Flips c y := by
   rw [sign_insert hc]
@@ -286,8 +310,8 @@ theorem exists_flips_ne_of_sign_ne {B : Finset C} {y y' : ℤ} (hne : K.sign B y
   apply hne
   rw [sign_def, sign_def, filter_congr fun c hc ↦ h c (mem_compl.1 hc)]
 
-/-- In a separated system with bound `h`, entries of `λ⁺_B` with different signs are at least
-`2h` apart. -/
+/-- In a separated system with bound {lean}`h`, entries of $`\lambda^+_B` with different signs are
+at least $`2h` apart. -/
 theorem IsSeparated.two_mul_le_abs_sub_of_sign_ne (hK : K.IsSeparated h) {B : Finset C}
     {y y' : ℤ} (hy : y ∈ K.entries B) (hy' : y' ∈ K.entries B) (hne : K.sign B y ≠ K.sign B y') :
     2 * (h : ℤ) ≤ |y - y'| := by
@@ -303,16 +327,16 @@ theorem IsSeparated.two_mul_le_abs_sub_of_sign_ne (hK : K.IsSeparated h) {B : Fi
 
 end Sign
 
-/-- A doubled parameter `l` with signs `s` is `λ_B` with sign `σ`: its rank is that of `λ_B`, its
-entries raised by the lowering are the entries of `λ⁺_B`, and each sign is `σ` times the sign of
-the raised entry. -/
+/-- A doubled parameter {lean}`l` with signs {lean}`s` is $`\lambda_B` with sign {lean}`σ`: its rank
+is that of $`\lambda_B`, its entries raised by the lowering are the entries of $`\lambda^+_B`, and
+each sign is {lean}`σ` times the sign of the raised entry. -/
 structure IsParam [Fintype C] [DecidableEq C] {ι : Type*} [Fintype ι] (K : CenterSystem C)
     (B : Finset C) (σ : ℤˣ) (s : ι → ℤˣ) (l : ι → ℤ) : Prop where
-  /-- The rank of the parameter is that of `λ_B`. -/
+  /-- The rank of the parameter is that of $`\lambda_B`. -/
   card_eq : card ι = K.rank B
-  /-- The entries raised by the lowering are the entries of `λ⁺_B`. -/
+  /-- The entries raised by the lowering are the entries of $`\lambda^+_B`. -/
   image_eq : univ.image (fun i ↦ l i + K.lowering B) = K.entries B
-  /-- Each sign is `σ` times the sign of the raised entry. -/
+  /-- Each sign is {lean}`σ` times the sign of the raised entry. -/
   sign_eq : ∀ i, s i = σ * K.sign B (l i + K.lowering B)
 
 section IsParam
@@ -320,7 +344,8 @@ section IsParam
 variable [Fintype C] [DecidableEq C] {ι ι' : Type*} [Fintype ι] [Fintype ι'] {B : Finset C}
   {c : C} {σ : ℤˣ} {s : ι → ℤˣ} {l : ι → ℤ} {s' : ι' → ℤˣ} {l' : ι' → ℤ}
 
-/-- In a separated system with bound `h`, every parameter `λ_B` has the gap `h`. -/
+/-- In a separated system with bound {lean}`h`, every parameter $`\lambda_B` has the gap {lean}`h`.
+-/
 theorem IsParam.hasGap (hK : K.IsSeparated h) (hl : K.IsParam B σ s l) : HasGap h s l where
   injective i j hij := by
     have hinj : Set.InjOn (fun i ↦ l i + K.lowering B) (univ : Finset ι) := by
@@ -341,15 +366,15 @@ theorem IsParam.hasGap (hK : K.IsSeparated h) (hl : K.IsParam B σ s l) : HasGap
     simpa using hK.two_mul_le_abs_sub_of_sign_ne (hmem i) (hmem j)
       fun heq ↦ hne (by rw [hl.sign_eq, hl.sign_eq, heq])
 
-/-- Inserting a center `c` adds its block to the raised entries of the parameter. -/
+/-- Inserting a center {lean}`c` adds its block to the raised entries of the parameter. -/
 theorem IsParam.image_eq_union_centeredBlock {σ' : ℤˣ} (hl : K.IsParam B σ s l)
     (hl' : K.IsParam (insert c B) σ' s' l') :
     univ.image (fun r ↦ l' r + K.lowering (insert c B)) =
       univ.image (fun i ↦ l i + K.lowering B) ∪ centeredBlock (K.center c) (K.length c) := by
   rw [hl.image_eq, hl'.image_eq, entries_insert]
 
-/-- Inserting a center `c ∉ B` with the same sign `σ` changes the sign of a common raised entry
-iff `c` flips it. -/
+/-- Inserting a center $`c \notin B` with the same sign {lean}`σ` changes the sign of a common
+raised entry iff {lean}`c` flips it. -/
 theorem IsParam.ne_iff_flips (hl : K.IsParam B σ s l) (hl' : K.IsParam (insert c B) σ s' l')
     (hc : c ∉ B) {i : ι} {r : ι'}
     (heq : l i + K.lowering B = l' r + K.lowering (insert c B)) :
@@ -357,7 +382,7 @@ theorem IsParam.ne_iff_flips (hl : K.IsParam B σ s l) (hl' : K.IsParam (insert 
   rw [hl.sign_eq, hl'.sign_eq, ← heq, ne_eq, mul_right_inj, ← ne_eq, ne_comm,
     sign_insert_ne_iff hc]
 
-/-- The ranks of the parameters before and after inserting a center `c ∉ B` into a separated
+/-- The ranks of the parameters before and after inserting a center $`c \notin B` into a separated
 system, and their parities: the parity of each rank is the lowering of the other parameter. -/
 private theorem IsParam.card_insert (hK : K.IsSeparated h) (hc : c ∉ B)
     (hl : K.IsParam B σ s l) (hl' : K.IsParam (insert c B) σ s' l') :
@@ -373,10 +398,11 @@ private theorem IsParam.card_insert (hK : K.IsSeparated h) (hc : c ∉ B)
   generalize #K.stem * #B = P at hr hr' hδ hδ'
   omega
 
-/-- Inserting a down center: in a separated system with bound `h`, if `l` is `λ_B` and `l'` is
-`λ_{B ∪ {c}}` with the same sign, for a down center `c ∉ B`, then `l` and `l'` satisfy the block
-rule with every gap `gap ≤ h` (in particular `500 (n + n')³` when `h ≥ 500 (n + n')³`) for the
-character shifts `e_c + ⌊n/2⌋` and `e_c + ⌊n'/2⌋`, where `n`, `n'` are the ranks. -/
+/-- Inserting a down center: in a separated system with bound {lean}`h`, if {lean}`l` is
+$`\lambda_B` and {lean}`l'` is $`\lambda_{B \cup \{c\}}` with the same sign, for a down center
+$`c \notin B`, then {lean}`l` and {lean}`l'` satisfy the block rule with every gap {lean}`gap ≤ h`
+(in particular $`500 (n + n')^3` when $`h \ge 500 (n + n')^3`) for the character shifts
+$`e_c + \lfloor n/2\rfloor` and $`e_c + \lfloor n'/2\rfloor`, where $`n`, $`n'` are the ranks. -/
 theorem IsParam.isBlockRule_insert {gap : ℕ} (hK : K.IsSeparated h) (hc : c ∉ B)
     (hdown : K.kind c = .down) (hgap : gap ≤ h) (hl : K.IsParam B σ s l)
     (hl' : K.IsParam (insert c B) σ s' l') :
@@ -388,10 +414,11 @@ theorem IsParam.isBlockRule_insert {gap : ℕ} (hK : K.IsSeparated h) (hc : c �
     hl.image_eq_union_centeredBlock hl', fun i r heq ↦ ?_⟩
   rw [hl.ne_iff_flips hl' hc heq, K.flips_iff_of_kind_eq_down hdown]
 
-/-- Inserting an up center: in a separated system with bound `h`, if `l` is `λ_B` and `l'` is
-`λ_{B ∪ {c}}` with the same sign, for an up center `c ∉ B`, then `-l` and `-l'` satisfy the block
-rule with every gap `gap ≤ h` (in particular `500 (n + n')³` when `h ≥ 500 (n + n')³`) for the
-character shifts `-e_c + ⌈n/2⌉` and `-e_c + ⌈n'/2⌉`, where `n`, `n'` are the ranks. -/
+/-- Inserting an up center: in a separated system with bound {lean}`h`, if {lean}`l` is $`\lambda_B`
+and {lean}`l'` is $`\lambda_{B \cup \{c\}}` with the same sign, for an up center $`c \notin B`, then
+$`-l` and $`-l'` satisfy the block rule with every gap {lean}`gap ≤ h` (in particular
+$`500 (n + n')^3` when $`h \ge 500 (n + n')^3`) for the character shifts $`-e_c + \lceil n/2\rceil`
+and $`-e_c + \lceil n'/2\rceil`, where $`n`, $`n'` are the ranks. -/
 theorem IsParam.isBlockRule_neg_insert {gap : ℕ} (hK : K.IsSeparated h) (hc : c ∉ B)
     (hup : K.kind c = .up) (hgap : gap ≤ h) (hl : K.IsParam B σ s l)
     (hl' : K.IsParam (insert c B) σ s' l') :

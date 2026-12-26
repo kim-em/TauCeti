@@ -11,35 +11,48 @@ import TauCeti.RepresentationTheory.DiscreteSeries.Flag.Integral
 import TauCeti.RepresentationTheory.DiscreteSeries.MaximalCompact.Blocks
 import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.Basic
 import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integrals of densities over the maximal compact subgroup `K_ε`
+# Integrals of densities over the maximal compact subgroup $`K_{\varepsilon}`
 
-Let `ε : ι → ℤˣ` be a sign vector, `K_ε` the maximal compact subgroup of `U(ε)` and `K_ℂ` the group
-of invertible matrices that are block diagonal for `ε`. For an injective `l : ι → ℤ`, let `F` be a
-continuous function on `K_ℂ` with `F (y b) = |∏ i, b i i ^ (-2ρ_c) i| ^ 2 • F y` for `y, b ∈ K_ℂ`
-with `b` triangular for `-l`, where `2ρ_c = twoRhoOn l (ε · = ε ·)` is the sum of the compact roots
-positive for `l`. Then `∫_{K_ε} F (x k) dk = ∫_{K_ε} F k dk` for every `x ∈ K_ℂ`.
+Let $`\varepsilon : \iota \to \mathbb{Z}^x` be a sign vector, $`K_{\varepsilon}` the maximal compact
+subgroup of $`U(\varepsilon)` and $`K_{\mathbb{C}}` the group of invertible matrices that are block
+diagonal for $`\varepsilon`. For an injective $`l : \iota \to \mathbb{Z}`, let $`F` be a continuous
+function on $`K_{\mathbb{C}}` with
+$`F(yb) = \left|\prod_i b_{ii}^{(-2\rho_c)_i}\right|^2 \cdot F(y)` for $`y, b \in K_{\mathbb{C}}`
+with $`b` triangular for $`-l`, where
+$`2\rho_c = \operatorname{twoRhoOn}(l, \varepsilon \cdot = \varepsilon \cdot)` is the sum of the
+compact roots positive for $`l`. Then
+$`\int_{K_{\varepsilon}} F(xk)\,dk = \int_{K_{\varepsilon}} F(k)\,dk` for every
+$`x \in K_{\mathbb{C}}`.
 
-Let `p` and `q` be the numbers of indices of sign `1` and `-1`. Since `K_ε ≃ U(p) × U(q)` and
-`-2ρ_c` is, on each block, the weight `2ρ` of the restriction of `-l`, the function `F` is a density
-on flags in each block when the other block is fixed, and the statement follows from the one for a
-single unitary group and Fubini's theorem.
+Let $`p` and $`q` be the numbers of indices of sign $`1` and $`-1`. Since
+$`K_{\varepsilon} \simeq U(p) \times U(q)` and $`-2\rho_c` is, on each block, the weight $`2\rho` of
+the restriction of $`-l`, the function $`F` is a density on flags in each block when the other block
+is fixed, and the statement follows from the one for a single unitary group and Fubini's theorem.
 
 ## Main results
 
-* `TauCeti.DiscreteSeries.integral_haarProb_maxCompact_mul_left_eq_self`: for such an `F` and
-  `x ∈ K_ℂ`, `∫_{K_ε} F (x k) dk = ∫_{K_ε} F k dk`.
+* {forward}`TauCeti.DiscreteSeries.integral_haarProb_maxCompact_mul_left_eq_self`: for such an $`F`
+  and $`x \in K_{\mathbb{C}}`,
+  $`\int_{K_{\varepsilon}} F(xk)\,dk = \int_{K_{\varepsilon}} F(k)\,dk`.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/Lib/DiscreteSeries/FlenstedJensen/FlagDensities.lean`: the theorem from
-`New.integral_haarK_mul_left_of_density`, and the private lemmas from
-`New.signBlocks_mem_blockDiagAlg`, `New.exists_eq_signBlocks`, `New.isBorelMatrix_signBlocks`,
-`New.diagChar_signBlocks` and `New.continuous_signBlocks`. Here the functions have values in a real
-normed space.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [grh/src/Lib/DiscreteSeries/FlenstedJensen/FlagDensities.lean][FlagDensities]: the
+theorem from the source's theorem New.integral\_haarK\_mul\_left\_of\_density, and the private
+lemmas from the source's lemma that sign blocks lie in the block diagonal algebra, the source's
+lemma that every block diagonal matrix is of sign block form, the source's Borel measurability lemma
+for sign blocks, the source's lemma on the diagonal character of sign blocks and the source's
+continuity lemma for sign blocks. Here the functions have values in a real normed space.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[FlagDensities]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/FlenstedJensen/FlagDensities.lean
 -/
 
 public section
@@ -52,7 +65,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {ι : Type*} [Fintype ι] [DecidableEq ι] {ε : ι → ℤˣ}
 
 variable (ε) in
-/-- The invertible block diagonal matrix `diag(a, b)` for `ε`. -/
+/-- The invertible block diagonal matrix $`\operatorname{diag}(a, b)` for {lean}`ε`. -/
 private def blockGL : GL {i // ε i = 1} ℂ × GL {i // ¬ε i = 1} ℂ →* GL ι ℂ :=
   ((Equiv.sumCompl (ε · = 1)).reindexGL ℂ).toMonoidHom.comp fromBlocksGL
 
@@ -83,8 +96,9 @@ private theorem blockGL_mem_blockTriangularGroup {o : ι → ℤ}
   rintro (i | i) (j | j) h
   exacts [mem_blockTriangularGroup_iff.1 h1 h, rfl, rfl, mem_blockTriangularGroup_iff.1 h2 h]
 
-/-- For the order `o`, the character `∏ i, b i i ^ (2ρ_c) i` of `diag(b₁, b₂)` is the product of
-the characters `∏ i, b i i ^ (2ρ) i` of the two blocks. -/
+/-- For the order {lean}`o`, the character $`\prod_i b_{ii}^{(2\rho_c)_i}` of
+$`\operatorname{diag}(b_1, b_2)` is the product of the characters $`\prod_i b_{ii}^{(2\rho)_i}` of
+the two blocks. -/
 private theorem diagChar_blockGL (o : ι → ℤ) (b : GL {i // ε i = 1} ℂ × GL {i // ¬ε i = 1} ℂ) :
     diagChar (twoRhoOn o fun i j ↦ ε i = ε j) (blockGL ε b : Matrix ι ι ℂ) =
       diagChar (twoRhoOn (fun i : {i // ε i = 1} ↦ o i) fun _ _ ↦ True) (b.1 : Matrix _ _ ℂ) *
@@ -125,7 +139,7 @@ private theorem continuous_comp_blockGL
   hFc.comp_continuous (Units.continuous_val.comp continuous_blockGL) fun a ↦
     ⟨blockGL_mem a, (blockGL ε a).isUnit⟩
 
-/-- Fubini's theorem for `k ↦ F (diag(y, z) k)` on `K_ε`. -/
+/-- Fubini's theorem for $`k \mapsto F(\operatorname{diag}(y, z) k)` on $`K_{\varepsilon}`. -/
 private theorem integral_blockGL_mul
     (hFc : ContinuousOn F {y | y ∈ blockDiagonalSubalgebra ε ∧ IsUnit y})
     (a : GL {i // ε i = 1} ℂ × GL {i // ¬ε i = 1} ℂ) :
@@ -143,11 +157,14 @@ private theorem integral_blockGL_mul
         (mem_maxCompact_iff_mem_unitaryGroup_and_mem_blockDiagonalSubalgebra.1 k.property).2,
         Units.isUnit _⟩
 
-/-- **Invariance of integrals of densities over `K_ε`.** Let `l` be injective and `F` a function
-with values in a real normed space, continuous on the invertible matrices that are block diagonal
-for `ε`, with `F (y b) = |∏ i, b i i ^ (-2ρ_c) i| ^ 2 • F y` for such `y` and `b` with `b`
-triangular for `-l`, where `2ρ_c = twoRhoOn l (ε · = ε ·)`. Then
-`∫_{K_ε} F (x k) dk = ∫_{K_ε} F k dk` for every invertible block diagonal `x`. -/
+/-- *Invariance of integrals of densities over $`K_{\varepsilon}`.* Let {lean}`l` be injective and
+{lean}`F` a function with values in a real normed space, continuous on the invertible matrices that
+are block diagonal for {lean}`ε`, with
+$`F(yb) = \left|\prod_i b_{ii}^{(-2\rho_c)_i}\right|^2 \cdot F(y)` for such $`y` and $`b` with $`b`
+triangular for $`-l`, where
+$`2\rho_c = \operatorname{twoRhoOn}(l, \varepsilon \cdot = \varepsilon \cdot)`. Then
+$`\int_{K_{\varepsilon}} F(xk)\,dk = \int_{K_{\varepsilon}} F(k)\,dk` for every invertible block
+diagonal {lean}`x`. -/
 theorem integral_haarProb_maxCompact_mul_left_eq_self {l : ι → ℤ} (hl : l.Injective)
     (hFc : ContinuousOn F {y | y ∈ blockDiagonalSubalgebra ε ∧ IsUnit y})
     (hF : ∀ y b : GL ι ℂ, (y : Matrix ι ι ℂ) ∈ blockDiagonalSubalgebra ε →

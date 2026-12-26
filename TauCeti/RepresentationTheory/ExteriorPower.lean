@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.ExteriorPower.Basic
 public import TauCeti.LinearAlgebra.ExteriorPower.Basic
 public import Mathlib.RepresentationTheory.Intertwining
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior powers of representations
@@ -18,15 +21,17 @@ exterior powers recover the trivial and original representations.
 
 ## Main definitions
 
-* `Representation.exteriorPower` is the induced action on `⋀[R]^d M`.
-* `IntertwiningMap.exteriorPower` is the induced map between exterior-power representations.
-* `Representation.Equiv.exteriorPower` is the induced equivalence.
+* {forward}`Representation.exteriorPower` is the induced action on $`\bigwedge_{R}^{d} M`.
+* {forward (full := Representation.IntertwiningMap.exteriorPower)}`IntertwiningMap.exteriorPower` is
+  the induced map between exterior-power representations.
+* {forward}`Representation.Equiv.exteriorPower` is the induced equivalence.
 
 ## References
 
-The functorial exterior-power API transported here — `exteriorPower.map`, its identity and
-composition laws, and the equivalences `exteriorPower.zeroEquiv` and `exteriorPower.oneEquiv` —
-is Mathlib's `Mathlib.LinearAlgebra.ExteriorPower.Basic`, by Sophie Morel and Joël Riou.
+The functorial exterior-power API transported here — {name}`exteriorPower.map`, its identity and
+composition laws, and the equivalences {name}`exteriorPower.zeroEquiv` and
+{name}`exteriorPower.oneEquiv` — is Mathlib's {module}`Mathlib.LinearAlgebra.ExteriorPower.Basic`,
+by Sophie Morel and Joël Riou.
 -/
 
 public section
@@ -44,7 +49,7 @@ section CommRing
 variable [CommRing R] [Monoid G]
 variable [AddCommGroup M] [Module R M]
 
-/-- The action induced by a representation on its `d`th exterior power. -/
+/-- The action induced by a representation on its {lean}`d`th exterior power. -/
 noncomputable def exteriorPower (ρ : Representation R G M) (d : ℕ) :
     Representation R G (⋀[R]^d M) where
   toFun g := _root_.exteriorPower.map d (ρ g)
@@ -59,8 +64,8 @@ theorem exteriorPower_apply (ρ : Representation R G M) (d : ℕ) (g : G) :
 
 /-- The exterior-power action applies the original action to every factor of a pure wedge.
 
-This is intentionally not a simp lemma: `exteriorPower_apply` followed by Mathlib's
-`exteriorPower.map_apply_ιMulti` already performs this simplification. -/
+This is intentionally not a simp lemma: {name}`exteriorPower_apply` followed by Mathlib's
+{name}`exteriorPower.map_apply_ιMulti` already performs this simplification. -/
 theorem exteriorPower_apply_ιMulti (ρ : Representation R G M) (d : ℕ) (g : G) (m : Fin d → M) :
     ρ.exteriorPower d g (_root_.exteriorPower.ιMulti R d m) =
       _root_.exteriorPower.ιMulti R d (ρ g ∘ m) := by
@@ -150,9 +155,9 @@ variable [CommRing R] [Monoid G]
 variable [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 variable {ρ : Representation R G M} {σ : Representation R G N}
 
-/-- An equivalence of representations induces an equivalence of every exterior power. Its
-underlying linear map is the map induced by `e` on `d`th exterior powers, and its inverse is the
-map induced by `e.symm`. -/
+/-- An equivalence of representations induces an equivalence of every exterior power. Its underlying
+linear map is the map induced by {lean}`e` on {lean}`d`th exterior powers, and its inverse is the
+map induced by {lean}`e.symm`. -/
 noncomputable def exteriorPower (e : ρ.Equiv σ) (d : ℕ) :
     (ρ.exteriorPower d).Equiv (σ.exteriorPower d) :=
   -- `LinearEquiv.exteriorPower` takes the inverse to be the map induced by `e.symm`, so that

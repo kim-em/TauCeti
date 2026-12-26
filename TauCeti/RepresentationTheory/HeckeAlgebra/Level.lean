@@ -12,56 +12,65 @@ public import TauCeti.RepresentationTheory.OfMulAction.Hecke.Transpose
 import TauCeti.GroupTheory.Coset.Basic
 import TauCeti.GroupTheory.DoubleCoset.Basic
 import TauCeti.GroupTheory.DoubleCoset.Orbits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hecke functions and the Hecke algebra of a level
 
-Let `K` be a subgroup of a group `G` such that every double coset `K g K` is a finite union of
-left cosets `x K`, that is, every orbit of a point stabilizer on `G ⧸ K` is finite
-(`TauCeti.FiniteStabilizerOrbits G (G ⧸ K)`). This holds for a compact open subgroup of a
-topological group (`TauCeti.FiniteStabilizerOrbits.of_isCompact_of_isOpen`) and, more generally,
-for a subgroup commensurated by `G` (`TauCeti.FiniteStabilizerOrbits.of_isHeckeTriple`), for
-instance for `GL_n(O)` in `GL_n(F)` over a nonarchimedean local field `F` with ring of integers
-`O`. This file compares two algebras attached to `(G, K)` over a commutative ring `A`:
+Let $`K` be a subgroup of a group $`G` such that every double coset $`K g K` is a finite union of
+left cosets $`x K`, that is, every orbit of a point stabilizer on $`G / K` is finite
+({name}`TauCeti.FiniteStabilizerOrbits` for $`G` acting on $`G / K`). This holds for a compact open
+subgroup of a topological group
+({name (scope := "TauCeti.Topology.Algebra.GroupAction.Discrete")}`TauCeti.FiniteStabilizerOrbits.of_isCompact_of_isOpen`)
+and, more generally, for a subgroup commensurated by $`G`
+({name (scope := "TauCeti.NumberTheory.HeckeRing.Commensurated")}`TauCeti.FiniteStabilizerOrbits.of_isHeckeTriple`),
+for instance for $`\operatorname{GL}_n(O)` in $`\operatorname{GL}_n(F)` over a nonarchimedean local
+field $`F` with ring of integers $`O`. This file compares two algebras attached to $`(G, K)` over a
+commutative ring $`A`:
 
-* the algebra of Hecke functions `𝓗(G, K; A)` (`Subgroup.HeckeFunctionAlgebra K A`): the
-  `K`-bi-invariant functions `f : G → A` supported on finitely many left cosets, multiplied by
-  `(f * f') x = ∑_{gK ∈ G/K} f g * f' (g⁻¹ x)`;
-* the Hecke algebra of level `K`, `H(G, K; A) = Fun_G(G/K × G/K, A)`
-  (`TauCeti.HeckeAlgebraLevel G K A`), multiplied as matrices.
+* the algebra of Hecke functions $`\mathcal{H}(G, K; A)` ({name}`Subgroup.HeckeFunctionAlgebra` of
+  $`K` over $`A`): the $`K`-bi-invariant functions $`f : G \to A` supported on finitely many left
+  cosets, multiplied by $`(f * f')(x) = \sum_{gK \in G/K} f(g) \cdot f'(g^{-1} x)`;
+* the Hecke algebra of level $`K`, $`H(G, K; A) = \operatorname{Fun}_G(G/K \times G/K, A)`
+  ({name}`TauCeti.HeckeAlgebraLevel` of $`G`, $`K` and $`A`), multiplied as matrices.
 
-Under this finiteness, the Hecke functions are exactly
-the `K`-bi-invariant functions supported on finitely many double cosets
-(`Subgroup.isHeckeFunction_iff_finite_doubleCoset`), and `x ↦ f x⁻¹` is a Hecke function for every
-Hecke function `f` (`Subgroup.IsHeckeFunction.comp_inv`), which gives an `A`-linear involution
-`f ↦ f^ι` of `𝓗(G, K; A)` (`Subgroup.HeckeFunctionAlgebra.compInv`).
+Under this finiteness, the Hecke functions are exactly the $`K`-bi-invariant functions supported on
+finitely many double cosets ({forward}`Subgroup.isHeckeFunction_iff_finite_doubleCoset`), and
+$`x \mapsto f x^{-1}` is a Hecke function for every Hecke function $`f`
+({forward}`Subgroup.IsHeckeFunction.comp_inv`), which gives an $`A`-linear involution
+$`f \mapsto f^{\iota}` of $`\mathcal{H}(G, K; A)`
+({forward}`Subgroup.HeckeFunctionAlgebra.compInv`).
 
-The map `f ↦ h_f`, `h_f (x K, y K) = f (x⁻¹ y)`, is an isomorphism of `A`-algebras
-`𝓗(G, K; A) ≃ₐ[A] H(G, K; A)` (`Subgroup.HeckeFunctionAlgebra.toLevelAlgEquiv`), with inverse
-`h ↦ (x ↦ h (K, x K))`. It sends the indicator of `K g K` to the basis element `[K g K]` of
-`H(G, K; A)`, the indicator of the diagonal orbit of `(K, g K)`
-(`Subgroup.HeckeFunctionAlgebra.toLevelAlgEquiv_indicator_doubleCoset`), and the function
-`f^ι` to the transpose of `h_f` (`Subgroup.HeckeFunctionAlgebra.toLevelAlgEquiv_compInv`).
+The map $`f \mapsto h_f`, $`h_f(x K, y K) = f(x^{-1} y)`, is an isomorphism of $`A`-algebras
+$`\mathcal{H}(G, K; A) \simeq_{A\text{-alg}} H(G, K; A)`
+({forward}`Subgroup.HeckeFunctionAlgebra.toLevelAlgEquiv`), with inverse
+$`h \mapsto (x \mapsto h(K, x K))`. It sends the indicator of $`K g K` to the basis element
+$`[K g K]` of $`H(G, K; A)`, the indicator of the diagonal orbit of $`(K, g K)`
+({forward}`Subgroup.HeckeFunctionAlgebra.toLevelAlgEquiv_indicator_doubleCoset`), and the function
+$`f^{\iota}` to the transpose of $`h_f`
+({forward}`Subgroup.HeckeFunctionAlgebra.toLevelAlgEquiv_compInv`).
 
-On the coset permutation representation, right convolution sends `v` to
-`xK ↦ ∑_{yK} v(yK) f(y⁻¹x)`. This gives an `A`-algebra isomorphism
-`𝓗(G, K; A) ≃ₐ[A] (End_G A[G ⧸ K])ᵐᵒᵖ`
-(`Subgroup.HeckeFunctionAlgebra.toRightConvolutionAlgEquiv`). The inverse recovers `f` by
+On the coset permutation representation, right convolution sends $`v` to
+$`xK \mapsto \sum_{yK} v(yK) f(y^{-1}x)`. This gives an $`A`-algebra isomorphism
+$`\mathcal{H}(G, K; A) \simeq_{A\text{-alg}} (\operatorname{End}_G A[G / K])^{\mathrm{mop}}`
+({forward}`Subgroup.HeckeFunctionAlgebra.toRightConvolutionAlgEquiv`). The inverse recovers $`f` by
 applying the operator to the basis vector of the identity coset
-(`Subgroup.HeckeFunctionAlgebra.toRightConvolutionAlgEquiv_symm_apply`).
+({forward}`Subgroup.HeckeFunctionAlgebra.toRightConvolutionAlgEquiv_symm_apply`).
 
-On the `K`-invariants of a representation `ρ` of `G`, the Hecke operator
-`T_f v = ∑_{gK ∈ G/K} f g • ρ g v` is the right action `v * h_{f^ι}` of `H(G, K; A)`
-(`TauCeti.HeckeAlgebraLevel.rightAction`), where `f^ι x = f x⁻¹`
-(`Subgroup.HeckeFunctionAlgebra.coe_rightAction_toLevelAlgEquiv_compInv`). So `f ↦ T_f` is the
-action of `H(G, K; A)` on invariants, read as a left action through the transpose
-`TauCeti.PermutationHecke.transpose`, an involution reversing products
-(`TauCeti.PermutationHecke.transpose_mul`) that sends `[K g K]` to `[K g⁻¹ K]`.
+On the $`K`-invariants of a representation $`\rho` of $`G`, the Hecke operator
+$`T_f v = \sum_{gK \in G/K} f(g) \cdot \rho(g) v` is the right action $`v \cdot h_{f^{\iota}}` of
+$`H(G, K; A)` ({name}`TauCeti.HeckeAlgebraLevel.rightAction`), where $`f^{\iota} x = f x^{-1}`
+({forward}`Subgroup.HeckeFunctionAlgebra.coe_rightAction_toLevelAlgEquiv_compInv`). So
+$`f \mapsto T_f` is the action of $`H(G, K; A)` on invariants, read as a left action through the
+transpose {name}`TauCeti.PermutationHecke.transpose`, an involution reversing products
+({name}`TauCeti.PermutationHecke.transpose_mul`) that sends $`[K g K]` to $`[K g^{-1} K]`.
 
 ## References
 
-* G. Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, Chapter 3, §3.1.
-* D. Treumann and A. Venkatesh, *Functoriality, Smith theory, and the Brauer homomorphism*,
+* G. Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_, Chapter 3, §3.1.
+* D. Treumann and A. Venkatesh, _Functoriality, Smith theory, and the Brauer homomorphism_,
   Ann. of Math. 183 (2016), §2.10, (2.10.1)–(2.10.3), pp. 187–188 (arXiv:1407.2346v1 §2.10).
 -/
 
@@ -75,8 +84,8 @@ variable {G : Type*} [Group G] {K : Subgroup G}
 
 /-! ### Hecke functions supported on finitely many double cosets -/
 
-/-- A left and right `K`-invariant function takes the same value at `g` and at the chosen
-representative of the double coset `K g K`. -/
+/-- A left and right {lean}`K`-invariant function takes the same value at {lean}`g` and at the
+chosen representative of the double coset $`K g K`. -/
 private theorem apply_doubleCoset_out {X : Type*} {f : G → X}
     (hinv : ∀ g : G, ∀ k ∈ K, f (k * g) = f g ∧ f (g * k) = f g) (g : G) :
     f (DoubleCoset.mk K K g).out = f g :=
@@ -86,9 +95,9 @@ section Semiring
 
 variable {A : Type*} [CommSemiring A] [FiniteStabilizerOrbits G (G ⧸ K)]
 
-/-- **Hecke functions are supported on finitely many double cosets.** When every double coset
-`K g K` is a finite union of left cosets, a function `f : G → A` is a Hecke function exactly when
-it is left and right `K`-invariant and supported on finitely many double cosets. -/
+/-- *Hecke functions are supported on finitely many double cosets.* When every double coset $`K g K`
+is a finite union of left cosets, a function $`f : G \to A` is a Hecke function exactly when it is
+left and right {lean}`K`-invariant and supported on finitely many double cosets. -/
 theorem Subgroup.isHeckeFunction_iff_finite_doubleCoset {f : G → A} :
     K.IsHeckeFunction f ↔ (∀ g : G, ∀ k ∈ K, f (k * g) = f g ∧ f (g * k) = f g) ∧
       {d : DoubleCoset.Quotient (K : Set G) K | f d.out ≠ 0}.Finite := by
@@ -111,8 +120,8 @@ theorem Subgroup.isHeckeFunction_iff_finite_doubleCoset {f : G → A} :
       exact QuotientGroup.mk_eq_one_iff.2 (K.inv_mem ha)
     · simp [hd, MulAction.Quotient.smul_mk, mul_assoc, QuotientGroup.mk_mul_of_mem _ hb]
 
-/-- **`x ↦ f x⁻¹` is a Hecke function** when `f` is one and every double coset is a finite union of
-left cosets: inversion carries the double coset `K g K` to `K g⁻¹ K`. -/
+/-- *$`x \mapsto f x^{-1}` is a Hecke function* when {lean}`f` is one and every double coset is a
+finite union of left cosets: inversion carries the double coset $`K g K` to $`K g^{-1} K`. -/
 theorem Subgroup.IsHeckeFunction.comp_inv {f : G → A} (hf : K.IsHeckeFunction f) :
     K.IsHeckeFunction fun x ↦ f x⁻¹ := by
   obtain ⟨hinv, hfin⟩ := isHeckeFunction_iff_finite_doubleCoset.1 hf
@@ -130,8 +139,8 @@ theorem Subgroup.IsHeckeFunction.comp_inv {f : G → A} (hf : K.IsHeckeFunction 
       rw [inv_inv, DoubleCoset.out_eq']
 
 variable (K A) in
-/-- The involution `f ↦ f^ι`, `f^ι x = f x⁻¹`, of the algebra of Hecke functions, when every
-double coset is a finite union of left cosets. It is `A`-linear. -/
+/-- The involution $`f \mapsto f^{\iota}`, $`f^{\iota} x = f x^{-1}`, of the algebra of Hecke
+functions, when every double coset is a finite union of left cosets. It is {lean}`A`-linear. -/
 def Subgroup.HeckeFunctionAlgebra.compInv : K.HeckeFunctionAlgebra A ≃ₗ[A] K.HeckeFunctionAlgebra A
     where
   toFun f := ⟨_, f.isHeckeFunction.comp_inv⟩
@@ -141,32 +150,32 @@ def Subgroup.HeckeFunctionAlgebra.compInv : K.HeckeFunctionAlgebra A ≃ₗ[A] K
   left_inv f := ext fun x ↦ by simp
   right_inv f := ext fun x ↦ by simp
 
-/-- `f^ι x = f x⁻¹`. -/
+/-- $`f^{\iota} x = f x^{-1}`. -/
 @[simp]
 theorem Subgroup.HeckeFunctionAlgebra.compInv_apply (f : K.HeckeFunctionAlgebra A) (x : G) :
     compInv K A f x = f x⁻¹ :=
   (rfl)
 
-/-- `f ↦ f^ι` is an involution: `(f^ι)^ι = f`. -/
+/-- $`f \mapsto f^{\iota}` is an involution: $`(f^{\iota})^{\iota} = f`. -/
 @[simp]
 theorem Subgroup.HeckeFunctionAlgebra.compInv_compInv (f : K.HeckeFunctionAlgebra A) :
     compInv K A (compInv K A f) = f :=
   (compInv K A).left_inv f
 
-/-- `f ↦ f^ι` is its own inverse. -/
+/-- $`f \mapsto f^{\iota}` is its own inverse. -/
 @[simp]
 theorem Subgroup.HeckeFunctionAlgebra.compInv_symm : (compInv K A).symm = compInv K A :=
   (rfl)
 
 end Semiring
 
-/-! ### The isomorphism with the Hecke algebra of level `K` -/
+/-! ### The isomorphism with the Hecke algebra of level $`K` -/
 
 namespace Subgroup.HeckeFunctionAlgebra
 
 variable {A : Type*} [CommRing A]
 
-/-- The kernel `h_f (x K, y K) = f (x⁻¹ y)` of a Hecke function, computed at representatives. -/
+/-- The kernel $`h_f(x K, y K) = f(x^{-1} y)` of a Hecke function, computed at representatives. -/
 private def levelFun (f : K.HeckeFunctionAlgebra A) (p : (G ⧸ K) × (G ⧸ K)) : A :=
   f (p.1.out⁻¹ * p.2.out)
 
@@ -174,8 +183,8 @@ private theorem levelFun_mk (f : K.HeckeFunctionAlgebra A) (x y : G) :
     levelFun f ((x : G ⧸ K), (y : G ⧸ K)) = f (x⁻¹ * y) := by
   rw [levelFun, f.isHeckeFunction.apply_out_inv_mul, f.isHeckeFunction.apply_mul_out]
 
-/-- The kernel of a Hecke function is invariant under the diagonal action of `G`, and its support
-lies in the orbits of the pairs `(K, q)` with `q` in the support of `f`. -/
+/-- The kernel of a Hecke function is invariant under the diagonal action of {lean}`G`, and its
+support lies in the orbits of the pairs $`(K, q)` with $`q` in the support of {lean}`f`. -/
 private theorem levelFun_mem (f : K.HeckeFunctionAlgebra A) :
     levelFun f ∈ permutationHeckeModule G (G ⧸ K) A := by
   refine PermutationHecke.mem_iff.2 ⟨fun g ⟨x, y⟩ ↦ ?_, ?_⟩
@@ -201,7 +210,7 @@ private theorem levelFun_mul (f f' : K.HeckeFunctionAlgebra A) (x z : G) :
   induction q using QuotientGroup.induction_on with | H w => ?_
   simp [MulAction.Quotient.smul_mk, f'.isHeckeFunction.apply_out_inv_mul, levelFun_mk, mul_assoc]
 
-/-- A kernel `h` in `H(G, K; A)` restricted to `x ↦ h (K, x K)` is a Hecke function. -/
+/-- A kernel {lean}`h` in $`H(G, K; A)` restricted to $`x \mapsto h(K, x K)` is a Hecke function. -/
 private theorem isHeckeFunction_apply_one_mk [FiniteStabilizerOrbits G (G ⧸ K)]
     (h : HeckeAlgebraLevel G K A) :
     K.IsHeckeFunction fun x : G ↦ (h : (G ⧸ K) × (G ⧸ K) → A) (((1 : G) : G ⧸ K), (x : G ⧸ K)) := by
@@ -215,11 +224,11 @@ private theorem isHeckeFunction_apply_one_mk [FiniteStabilizerOrbits G (G ⧸ K)
 variable [FiniteStabilizerOrbits G (G ⧸ K)]
 
 variable (K A) in
-/-- **Hecke functions are the Hecke algebra of level `K`.** When every double coset `K g K` is a
-finite union of left cosets, `f ↦ h_f`, `h_f (x K, y K) = f (x⁻¹ y)`, is an isomorphism of
-`A`-algebras from the algebra of Hecke functions `𝓗(G, K; A)` to the Hecke algebra of level `K`,
-`H(G, K; A) = Fun_G(G/K × G/K, A)`, taking Hecke convolution to the matrix product. Its inverse
-sends `h` to `x ↦ h (K, x K)`. -/
+/-- *Hecke functions are the Hecke algebra of level {lean}`K`.* When every double coset $`K g K` is
+a finite union of left cosets, $`f \mapsto h_f`, $`h_f(x K, y K) = f(x^{-1} y)`, is an isomorphism
+of {lean}`A`-algebras from the algebra of Hecke functions $`\mathcal{H}(G, K; A)` to the Hecke
+algebra of level {lean}`K`, $`H(G, K; A) = \operatorname{Fun}_G(G/K \times G/K, A)`, taking Hecke
+convolution to the matrix product. Its inverse sends $`h` to $`x \mapsto h(K, x K)`. -/
 def toLevelAlgEquiv : K.HeckeFunctionAlgebra A ≃ₐ[A] HeckeAlgebraLevel G K A :=
   AlgEquiv.ofLinearEquiv
     { toFun f := ⟨levelFun f, levelFun_mem f⟩
@@ -231,21 +240,21 @@ def toLevelAlgEquiv : K.HeckeFunctionAlgebra A ≃ₐ[A] HeckeAlgebraLevel G K A
         (levelFun_mk _ x y).trans (h.apply_one_mk_inv_mul x y) }
     fun f f' ↦ HeckeAlgebraLevel.ext_mk (levelFun_mul f f')
 
-/-- The kernel of a Hecke function `f` at `(x K, y K)` is `f` at the quotient of the chosen
-representatives. -/
+/-- The kernel of a Hecke function {lean}`f` at $`(x K, y K)` is {lean}`f` at the quotient of the
+chosen representatives. -/
 -- Not `@[simp]`: its right-hand side introduces the arbitrary `out`. The `@[simp]` form is
 -- `toLevelAlgEquiv_apply_mk`, at explicit representatives.
 theorem toLevelAlgEquiv_apply (f : K.HeckeFunctionAlgebra A) (p : (G ⧸ K) × (G ⧸ K)) :
     (toLevelAlgEquiv K A f : (G ⧸ K) × (G ⧸ K) → A) p = f (p.1.out⁻¹ * p.2.out) :=
   (rfl)
 
-/-- **The kernel of a Hecke function**: `h_f (x K, y K) = f (x⁻¹ y)`. -/
+/-- *The kernel of a Hecke function*: $`h_f(x K, y K) = f(x^{-1} y)`. -/
 @[simp]
 theorem toLevelAlgEquiv_apply_mk (f : K.HeckeFunctionAlgebra A) (x y : G) :
     (toLevelAlgEquiv K A f : (G ⧸ K) × (G ⧸ K) → A) ((x : G ⧸ K), (y : G ⧸ K)) = f (x⁻¹ * y) :=
   levelFun_mk f x y
 
-/-- The Hecke function of a kernel `h` is `x ↦ h (K, x K)`. -/
+/-- The Hecke function of a kernel {lean}`h` is $`x \mapsto h(K, x K)`. -/
 @[simp]
 theorem toLevelAlgEquiv_symm_apply (h : HeckeAlgebraLevel G K A) (x : G) :
     (toLevelAlgEquiv K A).symm h x =
@@ -270,7 +279,7 @@ private theorem unop_toRightConvolutionAlgEquiv (f : K.HeckeFunctionAlgebra A) :
   simp [toRightConvolutionAlgEquiv]
 
 open PermutationHecke in
-/-- Right convolution in coset-sum coordinates has kernel `(xK, yK) ↦ f (y⁻¹ * x)`. -/
+/-- Right convolution in coset-sum coordinates has kernel $`(xK, yK) \mapsto f(y^{-1} x)`. -/
 theorem coeff_unop_toRightConvolutionAlgEquiv_apply (f : K.HeckeFunctionAlgebra A)
     (v : MonoidAlgebra A (G ⧸ K)) (x : G) :
     ((toRightConvolutionAlgEquiv f).unop v).coeff (x : G ⧸ K) =
@@ -283,8 +292,8 @@ theorem coeff_unop_toRightConvolutionAlgEquiv_apply (f : K.HeckeFunctionAlgebra 
   simp [hkernel, mul_comm]
 
 open PermutationHecke in
-/-- On the coset basis vector `c • yK`, right convolution by `f` has coefficient
-`c * f (y⁻¹ * x)` at `xK`. -/
+/-- On the coset basis vector $`c \cdot yK`, right convolution by {lean}`f` has coefficient
+{lean}`c * f (y⁻¹ * x)` at $`xK`. -/
 @[simp] theorem coeff_unop_toRightConvolutionAlgEquiv_apply_single
     (f : K.HeckeFunctionAlgebra A) (y x : G) (c : A) :
     ((toRightConvolutionAlgEquiv f).unop (MonoidAlgebra.single (y : G ⧸ K) c)).coeff
@@ -303,9 +312,9 @@ open PermutationHecke in
   rw [AlgEquiv.symm_apply_apply, coeff_unop_toRightConvolutionAlgEquiv_apply_single]
   simp
 
-/-- **`[K g K]` corresponds to the indicator of `K g K`.** The isomorphism sends the indicator of
-the double coset `K g K` to the basis element `[K g K]` of `H(G, K; A)`, the indicator of the
-diagonal orbit of `(K, g K)`. -/
+/-- *$`[K g K]` corresponds to the indicator of $`K g K`.* The isomorphism sends the indicator of
+the double coset $`K g K` to the basis element $`[K g K]` of $`H(G, K; A)`, the indicator of the
+diagonal orbit of $`(K, g K)`. -/
 @[simp]
 theorem toLevelAlgEquiv_indicator_doubleCoset (g : G) :
     toLevelAlgEquiv K A (indicatorDoubleCoset K A g) =
@@ -315,8 +324,8 @@ theorem toLevelAlgEquiv_indicator_doubleCoset (g : G) :
     simp only [toLevelAlgEquiv_apply_mk, coe_indicatorDoubleCoset, Set.indicator_apply,
       mk_mem_orbit_iff_inv_mul_mem_doubleCoset, Pi.one_apply]
 
-/-- **Inversion is the transpose.** The isomorphism sends `f^ι`, `f^ι x = f x⁻¹`, to the transpose
-of the kernel of `f`. -/
+/-- *Inversion is the transpose.* The isomorphism sends $`f^{\iota}`, $`f^{\iota} x = f x^{-1}`, to
+the transpose of the kernel of {lean}`f`. -/
 @[simp]
 theorem toLevelAlgEquiv_compInv (f : K.HeckeFunctionAlgebra A) :
     toLevelAlgEquiv K A (compInv K A f) =
@@ -327,9 +336,10 @@ section RightAction
 
 variable {V : Type*} [AddCommGroup V] [Module A V] (ρ : Representation A G V)
 
-/-- **Hecke operators are the right action of the Hecke algebra of level `K`.** On a
-`K`-invariant vector `v`, the Hecke operator `T_f v = ∑_{gK ∈ G/K} f g • ρ g v` is
-`v * h_{f^ι}`, the right action of the kernel of `f^ι x = f x⁻¹`. -/
+/-- *Hecke operators are the right action of the Hecke algebra of level {lean}`K`.* On a
+{lean}`K`-invariant vector {lean}`v`, the Hecke operator
+$`T_f v = \sum_{gK \in G/K} f(g) \cdot \rho(g) v` is $`v \cdot h_{f^{\iota}}`, the right action of
+the kernel of $`f^{\iota} x = f x^{-1}`. -/
 theorem coe_rightAction_toLevelAlgEquiv_compInv (f : K.HeckeFunctionAlgebra A)
     (v : Representation.invariants (ρ.comp K.subtype)) :
     (HeckeAlgebraLevel.rightAction ρ

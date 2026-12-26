@@ -12,6 +12,8 @@ import Mathlib.LinearAlgebra.Dimension.Constructions
 import TauCeti.RepresentationTheory.GaloisDescent.Injective
 import TauCeti.RepresentationTheory.GaloisDescent.Span
 
+set_option doc.verso true
+
 /-!
 # Finite semilinear Galois descent
 
@@ -21,7 +23,7 @@ base field as the original space has over the extension field.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Appendix A.64 (Galois descent).
+* J. S. Milne, _Algebraic Groups_ (2017), Appendix A.64 (Galois descent).
 -/
 
 public section
@@ -57,7 +59,7 @@ theorem rank_invariants_eq : Module.rank k ρ.invariants = Module.rank L V := by
   have hrank := e.lift_rank_eq
   rwa [Cardinal.lift_id'.{uV, uL}, Cardinal.lift_umax.{uV, uL}] at hrank
 
-/-- The invariant space and the semilinear representation have equal `Module.finrank` over
+/-- The invariant space and the semilinear representation have equal {name}`Module.finrank` over
 their respective fields. -/
 theorem finrank_invariants_eq : Module.finrank k ρ.invariants = Module.finrank L V :=
   congrArg Cardinal.toNat (rank_invariants_eq hsemi)

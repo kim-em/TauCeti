@@ -7,25 +7,30 @@ module
 
 public import Mathlib.RepresentationTheory.Basic
 public import TauCeti.Topology.Algebra.Module.DualContinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of representations spanned by an equivariant family
 
-Let `K` and `L` be semirings with `L` a `K`-module, `Γ` a monoid with a topology and `ρ i`
-representations of `Γ` on finite projective `K`-modules `V i`, with continuous matrix
-coefficients `g ↦ f (ρ i g x)` for every `K`-linear form `f`. Suppose that addition on `L` is
-continuous and that every map `a ↦ a • b` from `K` to `L` is continuous. Let `Q` be an `L`-module
-with a `K`-module structure commuting with the `L`-action, and `r` a representation of `Γ` on `Q`.
-If the images of a `Γ`-equivariant family of `K`-linear maps `F i : V i → Q` span `Q` over `L`,
-then every `g ↦ l (r g y)`, with `l : Q →ₗ[K] L` any `K`-linear map, is continuous; in
-particular every matrix coefficient of `r` is. No topology on the `V i` or on `Q` is used. The
-step from `K`-valued to `L`-valued coefficients is `LinearMap.continuous_comp_of_forall_dual`.
+Let $`K` and $`L` be semirings with $`L` a $`K`-module, $`\Gamma` a monoid with a topology and
+$`\rho i` representations of $`\Gamma` on finite projective $`K`-modules $`V i`, with continuous
+matrix coefficients $`g \mapsto f(\rho(i, g, x))` for every $`K`-linear form $`f`. Suppose that
+addition on $`L` is continuous and that every map $`a \mapsto a \cdot b` from $`K` to $`L` is
+continuous. Let $`Q` be an $`L`-module with a $`K`-module structure commuting with the $`L`-action,
+and $`r` a representation of $`\Gamma` on $`Q`. If the images of a $`\Gamma`-equivariant family of
+$`K`-linear maps $`F i : V i \to Q` span $`Q` over $`L`, then every $`g \mapsto l(r(g, y))`, with
+$`l : Q \to L` any $`K`-linear map, is continuous; in particular every matrix coefficient of $`r`
+is. No topology on the $`V i` or on $`Q` is used. The step from $`K`-valued to $`L`-valued
+coefficients is {name}`LinearMap.continuous_comp_of_forall_dual`.
 
 ## Main results
 
-* `TauCeti.continuous_matrixCoeff_of_span_eq_top`: if addition on `L` and the maps `a ↦ a • b`
-  are continuous, the matrix coefficients of a representation spanned by an equivariant family
-  out of finite projective representations with continuous matrix coefficients are continuous.
+* {forward}`TauCeti.continuous_matrixCoeff_of_span_eq_top`: if addition on $`L` and the maps
+  $`a \mapsto a \cdot b` are continuous, the matrix coefficients of a representation spanned by an
+  equivariant family out of finite projective representations with continuous matrix coefficients
+  are continuous.
 -/
 
 public section
@@ -39,11 +44,12 @@ variable {K L Γ ι : Type*} {V : ι → Type*} [Semiring K] [Semiring L] [Modul
   {ρ : ∀ i, Representation K Γ (V i)} {Q : Type*} [AddCommMonoid Q] [Module L Q] [Module K Q]
   [SMulCommClass K L Q] {r : Representation L Γ Q} {F : ∀ i, V i →ₗ[K] Q}
 
-/-- **Continuity of spanned representations.** Suppose that addition on `L` is continuous and that
-every map `a ↦ a • b` from `K` to `L` is continuous, and that the `K`- and `L`-actions on `Q`
-commute. If every `V i` is finite projective over `K` with continuous matrix coefficients
-`g ↦ f (ρ i g x)`, and the images of a `Γ`-equivariant family of `K`-linear maps `F i : V i → Q`
-span `Q` over `L`, then `g ↦ l (r g y)` is continuous for every `K`-linear `l : Q → L`. -/
+/-- *Continuity of spanned representations.* Suppose that addition on {lean}`L` is continuous and
+that every map $`a \mapsto a \cdot b` from {lean}`K` to {lean}`L` is continuous, and that the
+{lean}`K`- and {lean}`L`-actions on {lean}`Q` commute. If every $`V i` is finite projective over
+{lean}`K` with continuous matrix coefficients $`g \mapsto f(\rho(i, g, x))`, and the images of a
+{lean}`Γ`-equivariant family of {lean}`K`-linear maps $`F i : V i \to Q` span {lean}`Q` over
+{lean}`L`, then $`g \mapsto l(r(g, y))` is continuous for every {lean}`K`-linear $`l : Q \to L`. -/
 theorem continuous_matrixCoeff_of_span_eq_top (hsmul : ∀ b : L, Continuous fun a : K => a • b)
     (hF : ∀ i g x, F i (ρ i g x) = r g (F i x))
     (hspan : Submodule.span L (⋃ i, Set.range (F i)) = ⊤)

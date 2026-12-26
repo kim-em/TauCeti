@@ -9,18 +9,21 @@ public import TauCeti.Algebra.Category.ModuleCat.CartanMap.ExtendScalars
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.BaseChange
 public import TauCeti.RepresentationTheory.BaseChange.BalancedExtension
 public import TauCeti.RepresentationTheory.OfModule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cartan map of a group algebra commutes with extension of scalars
 
-Let `k → K` be a homomorphism of commutative rings and `G` a finite monoid. Extension of
-scalars along the induced ring homomorphism `k[G] →+* K[G]` sends finitely generated
-projective `k[G]`-modules to finitely generated projective `K[G]`-modules
-(`RingHom.finiteProjectiveModulesK0Extend`), and, for fields `k → K`,
-`TauCeti.groupAlgebraBaseChangeK0` is extension of scalars on the Grothendieck groups of
-finite modules. The Cartan maps of `k[G]` and `K[G]` intertwine the two extensions:
+Let $`k \to K` be a homomorphism of commutative rings and $`G` a finite monoid. Extension of
+scalars along the induced ring homomorphism from $`k[G]` to $`K[G]` sends finitely generated
+projective $`k[G]`-modules to finitely generated projective $`K[G]`-modules
+({name}`RingHom.finiteProjectiveModulesK0Extend`), and, for fields $`k \to K`,
+{name}`TauCeti.groupAlgebraBaseChangeK0` is extension of scalars on the Grothendieck groups of
+finite modules. The Cartan maps of $`k[G]` and $`K[G]` intertwine the two extensions:
 
-```text
+```
 K₀(proj k[G]) --extend--> K₀(proj K[G])
     |                          |
  cartan                     cartan
@@ -28,20 +31,20 @@ K₀(proj k[G]) --extend--> K₀(proj K[G])
 G₀(k[G])      --extend--> G₀(K[G])
 ```
 
-The point is the module identification `TauCeti.balancedExtensionMonoidAlgebraEquiv`,
-imported from `TauCeti/RepresentationTheory/BaseChange/BalancedExtension.lean`:
-extending a `k[G]`-module `M` along `k[G] → K[G]` gives the scalar extension `K ⊗[k] M` of
-the corresponding representation, with `G` acting on the second factor.
+The point is the module identification {name}`TauCeti.balancedExtensionMonoidAlgebraEquiv`, imported
+from {module}`TauCeti.RepresentationTheory.BaseChange.BalancedExtension`: extending a $`k[G]`-module
+$`M` along $`k[G] \to K[G]` gives the scalar extension $`K \otimes_{k} M` of the corresponding
+representation, with $`G` acting on the second factor.
 
 ## Main results
 
-* `TauCeti.cartanMap_finiteProjectiveModulesK0Extend`: the commutation, pointwise.
-* `TauCeti.groupAlgebraBaseChangeK0_comp_cartanMap`: the commutation as an equality of
+* {forward}`TauCeti.cartanMap_finiteProjectiveModulesK0Extend`: the commutation, pointwise.
+* {forward}`TauCeti.groupAlgebraBaseChangeK0_comp_cartanMap`: the commutation as an equality of
   homomorphisms.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Springer GTM 42 (1977), Part III,
+* J.-P. Serre, _Linear Representations of Finite Groups_, Springer GTM 42 (1977), Part III,
   §14.1, for extension of scalars of representations and its effect on Grothendieck groups.
 -/
 
@@ -60,9 +63,9 @@ section CartanCommute
 
 variable {k : Type u} (K : Type u) [Field k] [Field K] [Algebra k K]
 
-/-- **The Cartan map of a group algebra commutes with extension of scalars**, as an equality
-of homomorphisms: extension of scalars on `G₀` after the Cartan map of `k[G]` is the Cartan
-map of `K[G]` after extension of scalars on `K₀`. -/
+/-- *The Cartan map of a group algebra commutes with extension of scalars*, as an equality
+of homomorphisms: extension of scalars on $`G_0` after the Cartan map of $`k[G]` is the Cartan
+map of $`K[G]` after extension of scalars on $`K_0`. -/
 theorem groupAlgebraBaseChangeK0_comp_cartanMap :
     (groupAlgebraBaseChangeK0 K (G := G)).toAddMonoidHom.comp (cartanMap k[G]) =
       (cartanMap K[G]).comp
@@ -97,9 +100,9 @@ theorem groupAlgebraBaseChangeK0_comp_cartanMap :
   rw [RingHom.finiteProjectiveModulesExtendScalars_obj_obj]
   exact (balancedExtensionMonoidAlgebraEquiv K).symm.toModuleIso
 
-/-- **The Cartan map of a group algebra commutes with extension of scalars.** For a class
-`x` of `K₀(proj k[G])`, applying the Cartan map of `K[G]` after extending scalars to `K`
-agrees with extending scalars on `G₀` after applying the Cartan map of `k[G]`. -/
+/-- *The Cartan map of a group algebra commutes with extension of scalars.* For a class {lean}`x` of
+$`K_0(\operatorname{proj} k[G])`, applying the Cartan map of $`K[G]` after extending scalars to
+{lean}`K` agrees with extending scalars on $`G_0` after applying the Cartan map of $`k[G]`. -/
 @[simp]
 theorem cartanMap_finiteProjectiveModulesK0Extend
     (x : ExactK0.{u} (finiteProjectiveModulesExactStructure k[G])) :

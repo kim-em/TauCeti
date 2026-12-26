@@ -8,54 +8,62 @@ module
 public import Mathlib.CategoryTheory.Adjunction.Unique
 public import TauCeti.RepresentationTheory.HarishChandra.Basic
 public import TauCeti.RepresentationTheory.Induction.InnerConjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Harish-Chandra induction and restriction for conjugate parabolic subgroups
 
-Let `P` be a subgroup of a group `G` and `π : P →* L` a surjective homomorphism, as in
-`TauCeti/RepresentationTheory/HarishChandra/Basic.lean`; the motivating case is a parabolic
-subgroup `P = L ⋉ U` of a finite reductive group with its projection onto a Levi factor. For
-`s : G`, the conjugate subgroup `sPs⁻¹` carries the conjugate projection
+Let $`P` be a subgroup of a group $`G` and $`\pi`, a homomorphism from $`P` to $`L`, a surjective
+homomorphism, as in {module}`TauCeti.RepresentationTheory.HarishChandra.Basic`; the motivating case
+is a parabolic subgroup $`P = L \ltimes U` of a finite reductive group with its projection onto a
+Levi factor. For $`s : G`, the conjugate subgroup $`sPs^{-1}` carries the conjugate projection
 
-`sPs⁻¹ →* L`, `x ↦ π (s⁻¹xs)`,
+the homomorphism from $`sPs^{-1}` to $`L`, $`x \mapsto \pi (s^{-1}xs)`,
 
-whose kernel is `sUs⁻¹`. This file shows that Harish-Chandra induction and restriction do not
-change when `(P, π)` is replaced by this conjugate datum:
+whose kernel is $`sUs^{-1}`. This file shows that Harish-Chandra induction and restriction do not
+change when $`(P, \pi)` is replaced by this conjugate datum:
 
-* `R^G_{L⊂sPs⁻¹} ≅ R^G_{L⊂P}`, by `⟦g ⊗ₜ m⟧ ↦ ⟦s⁻¹ * g ⊗ₜ m⟧` in Mathlib's convention for induced
-  representations;
-* `*R^G_{L⊂sPs⁻¹} ≅ *R^G_{L⊂P}`, sending a vector `v` fixed by `sUs⁻¹` to the vector `s⁻¹ • v`
-  fixed by `U`.
+* $`R^G_{L\subset sPs^{-1}} \cong R^G_{L\subset P}`, by
+  $`[g \otimes m] \mapsto [s^{-1} g \otimes m]` in Mathlib's convention for induced representations;
+* $`{}^*R^G_{L\subset sPs^{-1}} \cong {}^*R^G_{L\subset P}`, sending a vector $`v` fixed by
+  $`sUs^{-1}` to the vector $`s^{-1} \cdot v` fixed by $`U`.
 
-The second isomorphism is the one determined by the first through uniqueness of right adjoints,
-so the two are compatible with the adjunctions `R^G_{L⊂P} ⊣ *R^G_{L⊂P}` for `P` and for `sPs⁻¹`.
+The second isomorphism is the one determined by the first through uniqueness of right adjoints, so
+the two are compatible with the adjunctions $`R^G_{L\subset P} \dashv {}^*R^G_{L\subset P}` for $`P`
+and for $`sPs^{-1}`.
 
-Here the Levi quotient `L` is an abstract group, so conjugation by `s` is absorbed into the
-projection and no transport of representations of `L` appears. For a Levi factor realized as a
-subgroup `L` of `G`, the usual form `R^G_{L⊂P} ≅ R^G_{sLs⁻¹⊂sPs⁻¹} ∘ ad_s` differs from the first
-isomorphism by transport of structure along `sLs⁻¹ ≃* L`; that form is not stated in this file.
+Here the Levi quotient $`L` is an abstract group, so conjugation by $`s` is absorbed into the
+projection and no transport of representations of $`L` appears. For a Levi factor realized as a
+subgroup $`L` of $`G`, the usual form
+$`R^G_{L\subset P} \cong R^G_{sLs^{-1}\subset sPs^{-1}} \circ \operatorname{ad}_s` differs from the
+first isomorphism by transport of structure along $`sLs^{-1} \simeq_{*} L`; that form is not stated
+in this file.
 
 ## Main definitions
 
-* `Rep.harishChandraIndConjIso k P π s`: the natural isomorphism `R^G_{L⊂sPs⁻¹} ≅ R^G_{L⊂P}`.
-* `Rep.harishChandraResConjIso k P π hπ s`: the natural isomorphism
-  `*R^G_{L⊂sPs⁻¹} ≅ *R^G_{L⊂P}`.
+* {forward}`Rep.harishChandraIndConjIso`: the natural isomorphism
+  $`R^G_{L\subset sPs^{-1}} \cong R^G_{L\subset P}`.
+* {forward}`Rep.harishChandraResConjIso`: the natural isomorphism
+  $`{}^*R^G_{L\subset sPs^{-1}} \cong {}^*R^G_{L\subset P}`.
 
 ## Main statements
 
-* `Rep.harishChandraIndConjIso_hom_app_hom_apply_mk`,
-  `Rep.harishChandraIndConjIso_inv_app_hom_apply_mk`: the induction isomorphism on generators.
-* `Rep.coe_harishChandraResConjIso_hom_app_hom_apply`,
-  `Rep.coe_harishChandraResConjIso_inv_app_hom_apply`: the restriction isomorphism on invariant
-  vectors.
-* `Rep.harishChandraIndResAdjunction_homEquiv_comp_harishChandraResConjIso_hom_app`: the hom-set
-  bijections of the two adjunctions correspond under the two isomorphisms.
+* {forward}`Rep.harishChandraIndConjIso_hom_app_hom_apply_mk`,
+  {forward}`Rep.harishChandraIndConjIso_inv_app_hom_apply_mk`: the induction isomorphism on
+  generators.
+* {forward}`Rep.coe_harishChandraResConjIso_hom_app_hom_apply`,
+  {forward}`Rep.coe_harishChandraResConjIso_inv_app_hom_apply`: the restriction isomorphism on
+  invariant vectors.
+* {forward}`Rep.harishChandraIndResAdjunction_homEquiv_comp_harishChandraResConjIso_hom_app`: the
+  hom-set bijections of the two adjunctions correspond under the two isomorphisms.
 
 ## References
 
-* O. Dudas and J. Michel, *Lectures on finite reductive groups and their representations*
+* O. Dudas and J. Michel, _Lectures on finite reductive groups and their representations_
   (2015), §9.
-* F. Digne and J. Michel, *Representations of Finite Groups of Lie Type*, 2nd ed. (2020), §5.1.
+* F. Digne and J. Michel, _Representations of Finite Groups of Lie Type_, 2nd ed. (2020), §5.1.
 -/
 
 public section
@@ -70,15 +78,16 @@ namespace Rep
 variable (k : Type u) [CommRing k] {G : Type v} [Group G] (P : Subgroup G)
   {L : Type v'} [Group L] (π : P →* L) (hπ : Function.Surjective π) (s : G)
 
-/-- **Harish-Chandra induction for a conjugate parabolic subgroup.** For `s : G`, Harish-Chandra
-induction through `sPs⁻¹` with the conjugate projection `x ↦ π (s⁻¹xs)` is naturally isomorphic to
-Harish-Chandra induction through `P` with the projection `π`. -/
+/-- *Harish-Chandra induction for a conjugate parabolic subgroup.* For $`s : G`, Harish-Chandra
+induction through $`sPs^{-1}` with the conjugate projection $`x \mapsto \pi (s^{-1}xs)` is naturally
+isomorphic to Harish-Chandra induction through {lean}`P` with the projection {lean}`π`. -/
 noncomputable def harishChandraIndConjIso :
     harishChandraInd.{w} k (MulAut.conj s • P) (π.comp (conjSubgroupEquiv s P).toMonoidHom) ≅
       harishChandraInd.{w} k P π :=
   Functor.isoWhiskerLeft (resFunctor π) (indConjRepIso s P)
 
-/-- The isomorphism `Rep.harishChandraIndConjIso` sends `⟦g ⊗ₜ m⟧` to `⟦s⁻¹ * g ⊗ₜ m⟧`. -/
+/-- The isomorphism {name}`Rep.harishChandraIndConjIso` sends $`[g \otimes m]` to
+$`[s^{-1} g \otimes m]`. -/
 @[simp↓]
 theorem harishChandraIndConjIso_hom_app_hom_apply_mk (M : Rep.{max w u v} k L) (g : G) (m : M) :
     ((harishChandraIndConjIso.{w} k P π s).hom.app M).hom
@@ -87,7 +96,8 @@ theorem harishChandraIndConjIso_hom_app_hom_apply_mk (M : Rep.{max w u v} k L) (
       Representation.IndV.mk P.subtype (res π M).ρ (s⁻¹ * g) m :=
   indConjRepIso_hom_app_hom_apply_mk s (res π M) g m
 
-/-- The inverse of `Rep.harishChandraIndConjIso` sends `⟦g ⊗ₜ m⟧` to `⟦s * g ⊗ₜ m⟧`. -/
+/-- The inverse of {name}`Rep.harishChandraIndConjIso` sends $`[g \otimes m]` to $`[s g \otimes m]`.
+-/
 @[simp↓]
 theorem harishChandraIndConjIso_inv_app_hom_apply_mk (M : Rep.{max w u v} k L) (g : G) (m : M) :
     ((harishChandraIndConjIso.{w} k P π s).inv.app M).hom
@@ -96,10 +106,10 @@ theorem harishChandraIndConjIso_inv_app_hom_apply_mk (M : Rep.{max w u v} k L) (
         (res (π.comp (conjSubgroupEquiv s P).toMonoidHom) M).ρ (s * g) m :=
   indConjRepIso_inv_app_hom_apply_mk s (res π M) g m
 
-/-- **Harish-Chandra restriction for a conjugate parabolic subgroup.** For `s : G`, Harish-Chandra
-restriction through `sPs⁻¹` with the conjugate projection `x ↦ π (s⁻¹xs)` is naturally isomorphic
-to Harish-Chandra restriction through `P` with the projection `π`. It is the isomorphism of right
-adjoints determined by `Rep.harishChandraIndConjIso`. -/
+/-- *Harish-Chandra restriction for a conjugate parabolic subgroup.* For $`s : G`, Harish-Chandra
+restriction through $`sPs^{-1}` with the conjugate projection $`x \mapsto \pi (s^{-1}xs)` is
+naturally isomorphic to Harish-Chandra restriction through {lean}`P` with the projection {lean}`π`.
+It is the isomorphism of right adjoints determined by {name}`Rep.harishChandraIndConjIso`. -/
 noncomputable def harishChandraResConjIso :
     harishChandraRes.{w} k (MulAut.conj s • P) (π.comp (conjSubgroupEquiv s P).toMonoidHom)
         (surjective_comp_conjSubgroupEquiv hπ s) ≅
@@ -110,10 +120,11 @@ noncomputable def harishChandraResConjIso :
     (harishChandraIndConjIso.{w} k P π s)).rightAdjointUniq
       (harishChandraIndResAdjunction.{w} k P π hπ)
 
-/-- **The adjunctions for `P` and for `sPs⁻¹` correspond.** A morphism `f : R^G_{L⊂P}(M) ⟶ N`
-corresponds under `Rep.harishChandraIndResAdjunction` for `P` to the composite of
-`Rep.harishChandraResConjIso` with the morphism corresponding, under the adjunction for `sPs⁻¹`,
-to the composite of `Rep.harishChandraIndConjIso` with `f`. -/
+/-- *The adjunctions for {lean}`P` and for $`sPs^{-1}` correspond.* A morphism
+$`f : R^G_{L\subset P}(M) \longrightarrow N` corresponds under
+{name}`Rep.harishChandraIndResAdjunction` for {lean}`P` to the composite of
+{name}`Rep.harishChandraResConjIso` with the morphism corresponding, under the adjunction for
+$`sPs^{-1}`, to the composite of {name}`Rep.harishChandraIndConjIso` with {lean}`f`. -/
 theorem harishChandraIndResAdjunction_homEquiv_comp_harishChandraResConjIso_hom_app
     {M : Rep.{max w u v} k L} {N : Rep.{max w u v} k G}
     (f : (harishChandraInd.{w} k P π).obj M ⟶ N) :
@@ -127,8 +138,8 @@ theorem harishChandraIndResAdjunction_homEquiv_comp_harishChandraResConjIso_hom_
     Category.assoc, (harishChandraResConjIso.{w} k P π hπ s).hom.naturality, ← Category.assoc]
   exact congrArg (· ≫ _) (Adjunction.unit_rightAdjointUniq_hom_app _ _ M)
 
-/-- The isomorphism `Rep.harishChandraResConjIso` sends a vector `v` fixed by the kernel of the
-conjugate projection to `s⁻¹ • v`. -/
+/-- The isomorphism {name}`Rep.harishChandraResConjIso` sends a vector {lean}`v` fixed by the kernel
+of the conjugate projection to $`s^{-1} \cdot v`. -/
 @[simp↓]
 theorem coe_harishChandraResConjIso_hom_app_hom_apply (N : Rep.{max w u v} k G)
     (v : Representation.invariants ((res (MulAut.conj s • P : Subgroup G).subtype N).ρ.comp
@@ -150,8 +161,8 @@ theorem coe_harishChandraResConjIso_hom_app_hom_apply (N : Rep.{max w u v} k G)
   refine (harishChandraIndResAdjunction_counit_app_hom_apply_mk k _ _ _ N (s * 1) v).trans ?_
   rw [mul_one]
 
-/-- The inverse of `Rep.harishChandraResConjIso` sends a vector `v` fixed by the kernel of `π` to
-`s • v`. -/
+/-- The inverse of {name}`Rep.harishChandraResConjIso` sends a vector {lean}`v` fixed by the kernel
+of {lean}`π` to $`s \cdot v`. -/
 @[simp↓]
 theorem coe_harishChandraResConjIso_inv_app_hom_apply (N : Rep.{max w u v} k G)
     (v : Representation.invariants ((res P.subtype N).ρ.comp π.ker.subtype)) :

@@ -14,53 +14,65 @@ public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Graded.Modul
 public import TauCeti.Algebra.Homology.Ext.GradedDualNumbers
 public import TauCeti.Algebra.Polynomial.Laurent.Basic
 public import TauCeti.Algebra.Polynomial.Laurent.Coeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded Cartan matrix of the dual numbers
 
-Let `k` be a field and grade the dual numbers `A = k[ε]` with `ε` in degree two
-(`TauCeti.dualNumberIntegerGrade`). The degree-zero piece of `A` is `k`, spanned by the idempotent
-`1`, so up to internal shift `A` has one indecomposable finite graded projective, `A` itself, and
-one graded simple, the residue field `S = A/(ε)` concentrated in degree zero
-(`TauCeti.dualNumberGradedResidue`). The regular module has the graded composition factors `S` and
-`S{2}`, so the graded Cartan matrix of `A` is the one-by-one matrix `1 + q²`. These dual numbers
-are the factor of the zigzag algebra at an isolated vertex, where
-`TauCeti.gradedCartanMatrix_zigzagAlgebra` has the same diagonal entry `1 + q²`.
+Let $`k` be a field and grade the dual numbers $`A = k[\varepsilon]` with $`\varepsilon` in degree
+two ({name}`TauCeti.dualNumberIntegerGrade`). The degree-zero piece of $`A` is $`k`, spanned by the
+idempotent $`1`, so up to internal shift $`A` has one indecomposable finite graded projective, $`A`
+itself, and one graded simple, the residue field $`S = A/(\varepsilon)` concentrated in degree zero
+({name}`TauCeti.dualNumberGradedResidue`). The regular module has the graded composition factors
+$`S` and $`S\{2\}`, so the graded Cartan matrix of $`A` is the one-by-one matrix $`1 + q^2`. These
+dual numbers are the factor of the zigzag algebra at an isolated vertex, where
+{name (scope := "TauCeti.RepresentationTheory.Quiver.Zigzag.Componentwise.K0")}`TauCeti.gradedCartanMatrix_zigzagAlgebra`
+has the same diagonal entry $`1 + q^2`.
 
-Its determinant `1 + q²` is not a unit of `ℤ[q,q⁻¹]`: at `q = 1` it becomes `2`, the ungraded
-Cartan matrix of `k[ε]` (`TauCeti.cartanMatrix_dualNumber`). Graded Cartan unimodularity
-(`TauCeti.isUnit_det_gradedCartanMatrix_gradedIdempotentProjectiveBasis`) therefore fails for the
-only pair of graded simples: `(S, S)` is not graded Euler-admissible, so the q-Euler characteristic
-`χ_q(S, S)` is not defined and no totalised fallback value is exposed for it. This is the graded
-counterpart of the dual-numbers rejection `TauCeti.not_isEulerAdmissible_dualNumberResidue`. It
-also shows that `S` has no finite resolution by finite graded projectives, the graded counterpart
-of `TauCeti.not_admitsFiniteResolution_dualNumberResidue`.
+Its determinant $`1 + q^2` is not a unit of $`\mathbb{Z}[q,q^{-1}]`: at $`q = 1` it becomes $`2`,
+the ungraded Cartan matrix of $`k[\varepsilon]`
+({name (scope := "TauCeti.RepresentationTheory.GrothendieckGroup.DualNumbers")}`TauCeti.cartanMatrix_dualNumber`).
+Graded Cartan unimodularity
+({name}`TauCeti.isUnit_det_gradedCartanMatrix_gradedIdempotentProjectiveBasis`) therefore fails for
+the only pair of graded simples: $`(S, S)` is not graded Euler-admissible, so the q-Euler
+characteristic $`\chi_q(S, S)` is not defined and no totalised fallback value is exposed for it.
+This is the graded counterpart of the dual-numbers rejection
+{name (scope := "TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.DualNumbers")}`TauCeti.not_isEulerAdmissible_dualNumberResidue`.
+It also shows that $`S` has no finite resolution by finite graded projectives, the graded
+counterpart of
+{name (scope := "TauCeti.RepresentationTheory.GrothendieckGroup.DualNumbers")}`TauCeti.not_admitsFiniteResolution_dualNumberResidue`.
 
 ## Main definitions
 
-* `TauCeti.dualNumberGradedProjectiveBasis` and `TauCeti.dualNumberGradedResidueBasis`: the bases
-  `[A]` of `K₀^gr(proj A)` and `[S]` of `G₀^gr(mod A)` over `ℤ[q,q⁻¹]`.
+* {forward}`TauCeti.dualNumberGradedProjectiveBasis` and
+  {forward}`TauCeti.dualNumberGradedResidueBasis`: the bases $`[A]` of
+  $`K_0^{\mathrm{gr}}(\operatorname{proj} A)` and $`[S]` of
+  $`G_0^{\mathrm{gr}}(\operatorname{mod} A)` over $`\mathbb{Z}[q,q^{-1}]`.
 
 ## Main results
 
-* `TauCeti.gradedCartanMatrix_dualNumber`: the graded Cartan matrix of `k[ε]` is `1 + q²`.
-* `TauCeti.not_isUnit_det_gradedCartanMatrix_dualNumber`: its determinant is not a unit.
-* `TauCeti.not_isGradedEulerAdmissible_dualNumberGradedResidue`: the pair `(S, S)` is not graded
-  Euler-admissible.
-* `TauCeti.not_admitsFiniteResolution_dualNumberGradedResidue`: `S` has no finite resolution by
-  finite graded projectives.
+* {forward}`TauCeti.gradedCartanMatrix_dualNumber`: the graded Cartan matrix of $`k[\varepsilon]` is
+  $`1 + q^2`.
+* {forward}`TauCeti.not_isUnit_det_gradedCartanMatrix_dualNumber`: its determinant is not a unit.
+* {forward}`TauCeti.not_isGradedEulerAdmissible_dualNumberGradedResidue`: the pair $`(S, S)` is not
+  graded Euler-admissible.
+* {forward}`TauCeti.not_admitsFiniteResolution_dualNumberGradedResidue`: $`S` has no finite
+  resolution by finite graded projectives.
 
 ## Implementation notes
 
-The integer grading is installed with `attribute [local instance] dualNumberIntegerGradedAlgebra`,
-since `TauCeti.dualNumberIntegerGradedAlgebra` is a definition rather than a global instance.
+The integer grading is installed with
+{lit}`attribute [local instance] dualNumberIntegerGradedAlgebra`,
+since {name}`TauCeti.dualNumberIntegerGradedAlgebra` is a definition rather than a global instance.
 Importing modules activate it in the same way to restate these results.
 
 ## References
 
 * Zsuzsanna Dancso and Anthony Licata, "Koszul algebras and flow lattices", *Journal of
   Combinatorial Theory, Series A* 185 (2022), Section 2.2, for the graded Cartan matrix and the
-  q-Euler form over `ℤ[q,q⁻¹]`.
+  q-Euler form over $`\mathbb{Z}[q,q^{-1}]`.
 * Ibrahim Assem, Daniel Simson and Andrzej Skowroński, *Elements of the Representation Theory of
   Associative Algebras I*, Chapter III, Section 3, for the ungraded Cartan matrix and the role of
   finite global dimension in unimodularity.
@@ -82,12 +94,12 @@ attribute [local instance] dualNumberIntegerGradedAlgebra
 
 /-! ### The idempotent data of the graded dual numbers -/
 
-/-- The single idempotent `1` is a complete family of orthogonal idempotents. -/
+/-- The single idempotent $`1` is a complete family of orthogonal idempotents. -/
 private theorem completeOrthogonalIdempotents_one :
     CompleteOrthogonalIdempotents fun _ : Unit => (1 : DualNumber k) :=
   CompleteOrthogonalIdempotents.unique_iff.2 rfl
 
-/-- The degree-zero piece of the dual numbers is spanned by the idempotent `1`. -/
+/-- The degree-zero piece of the dual numbers is spanned by the idempotent $`1`. -/
 private theorem dualNumberIntegerGrade_zero_le_span :
     dualNumberIntegerGrade k 0 ≤
       Submodule.span k (Set.range fun _ : Unit => (1 : DualNumber k)) := by
@@ -95,8 +107,8 @@ private theorem dualNumberIntegerGrade_zero_le_span :
 
 /-! ### The canonical bases -/
 
-/-- The basis `[A]` of `K₀^gr(proj A)` over `ℤ[q,q⁻¹]`, for the dual numbers `A = k[ε]` with
-`ε` in degree two. -/
+/-- The basis $`[A]` of $`K_0^{\mathrm{gr}}(\operatorname{proj} A)` over $`\mathbb{Z}[q,q^{-1}]`,
+for the dual numbers $`A = k[\varepsilon]` with $`\varepsilon` in degree two. -/
 def dualNumberGradedProjectiveBasis :
     Module.Basis Unit (LaurentPolynomial ℤ)
       (LaurentK0.{u} (gradedFiniteProjectiveModulesExactStructure (dualNumberIntegerGrade k))) :=
@@ -106,8 +118,9 @@ def dualNumberGradedProjectiveBasis :
     (fun _ => dualNumberIntegerGrade_eq_bot_of_neg k) (dualNumberIntegerGrade_zero_le_span k)
     (fun _ => one_ne_zero)
 
-/-- The basis `[S]` of `G₀^gr(mod A)` over `ℤ[q,q⁻¹]` given by the graded residue field, for the
-dual numbers `A = k[ε]` with `ε` in degree two. -/
+/-- The basis $`[S]` of $`G_0^{\mathrm{gr}}(\operatorname{mod} A)` over $`\mathbb{Z}[q,q^{-1}]`
+given by the graded residue field, for the dual numbers $`A = k[\varepsilon]` with $`\varepsilon` in
+degree two. -/
 def dualNumberGradedResidueBasis :
     Module.Basis Unit (LaurentPolynomial ℤ)
       (LaurentK0.{u} (gradedFiniteModulesExactStructure (dualNumberIntegerGrade k))) :=
@@ -115,8 +128,8 @@ def dualNumberGradedResidueBasis :
     (completeOrthogonalIdempotents_one k) (fun _ => one_mem_dualNumberIntegerGrade_zero k)
     (dualNumberIntegerGrade_zero_le_span k) (fun _ => one_ne_zero)
 
-/-- The vector of `TauCeti.dualNumberGradedProjectiveBasis` is the class `[A]` of the regular
-module, as the graded ideal generated by `1`. -/
+/-- The vector of {name}`TauCeti.dualNumberGradedProjectiveBasis` is the class $`[A]` of the regular
+module, as the graded ideal generated by $`1`. -/
 @[simp]
 theorem dualNumberGradedProjectiveBasis_apply (i : Unit) :
     dualNumberGradedProjectiveBasis k i =
@@ -129,8 +142,8 @@ theorem dualNumberGradedProjectiveBasis_apply (i : Unit) :
               ⟨0, one_mem_dualNumberIntegerGrade_zero k⟩)⟩ := by
   rw [dualNumberGradedProjectiveBasis, gradedIdempotentProjectiveBasis_apply]
 
-/-- The vector of `TauCeti.dualNumberGradedResidueBasis` is the class `[S]` of the graded residue
-field. -/
+/-- The vector of {name}`TauCeti.dualNumberGradedResidueBasis` is the class $`[S]` of the graded
+residue field. -/
 @[simp]
 theorem dualNumberGradedResidueBasis_apply (i : Unit) :
     dualNumberGradedResidueBasis k i =
@@ -140,8 +153,8 @@ theorem dualNumberGradedResidueBasis_apply (i : Unit) :
 
 /-! ### The graded Cartan matrix -/
 
-/-- The degree-`p` piece of the dual numbers is one-dimensional in degrees `0` and `2`, and zero
-otherwise. -/
+/-- The degree-{lean}`p` piece of the dual numbers is one-dimensional in degrees $`0` and $`2`, and
+zero otherwise. -/
 private theorem finrank_dualNumberIntegerGrade (p : ℤ) :
     (Module.finrank k (dualNumberIntegerGrade k p) : ℤ) =
       (1 + T 2 : LaurentPolynomial ℤ).coeff p := by
@@ -158,9 +171,11 @@ private theorem finrank_dualNumberIntegerGrade (p : ℤ) :
   rw [dualNumberGrade_eq_bot k h0 h2, finrank_bot]
   simpa [h0] using (Nat.cast_injective (R := ℤ)).ne h2
 
-/-- **The graded Cartan matrix of the dual numbers is `1 + q²`**, with `ε` in degree two, in the
-bases `[A]` and `[S]`: the regular module has the graded composition factors `S` and `S{2}`. At
-`q = 1` this is the ungraded Cartan matrix `2` of `TauCeti.cartanMatrix_dualNumber`. -/
+/-- *The graded Cartan matrix of the dual numbers is $`1 + q^2`*, with $`\varepsilon` in degree two,
+in the bases $`[A]` and $`[S]`: the regular module has the graded composition factors $`S` and
+$`S\{2\}`. At $`q = 1` this is the ungraded Cartan matrix $`2` of
+{name (scope := "TauCeti.RepresentationTheory.GrothendieckGroup.DualNumbers")}`TauCeti.cartanMatrix_dualNumber`.
+-/
 @[simp]
 theorem gradedCartanMatrix_dualNumber :
     gradedCartanMatrix (dualNumberIntegerGrade k) (dualNumberGradedProjectiveBasis k)
@@ -173,14 +188,14 @@ theorem gradedCartanMatrix_dualNumber :
     eq_top_iff.2 fun x _ => by simpa using mul_mul_mem_cornerSubmodule k 1 1 x
   rw [htop, top_inf_eq, finrank_dualNumberIntegerGrade]
 
-/-- The graded Cartan matrix of the dual numbers has determinant `1 + q²`. -/
+/-- The graded Cartan matrix of the dual numbers has determinant $`1 + q^2`. -/
 theorem det_gradedCartanMatrix_dualNumber :
     (gradedCartanMatrix (dualNumberIntegerGrade k) (dualNumberGradedProjectiveBasis k)
         (dualNumberGradedResidueBasis k)).det = 1 + T 2 := by
   rw [gradedCartanMatrix_dualNumber, Matrix.det_unique, Matrix.of_apply]
 
-/-- **The graded Cartan matrix of the dual numbers is not unimodular**: its determinant `1 + q²`
-is not a unit of `ℤ[q,q⁻¹]`, because it evaluates to `2` at `q = 1`. -/
+/-- *The graded Cartan matrix of the dual numbers is not unimodular*: its determinant $`1 + q^2`
+is not a unit of $`\mathbb{Z}[q,q^{-1}]`, because it evaluates to $`2` at $`q = 1`. -/
 theorem not_isUnit_det_gradedCartanMatrix_dualNumber :
     ¬ IsUnit (gradedCartanMatrix (dualNumberIntegerGrade k) (dualNumberGradedProjectiveBasis k)
         (dualNumberGradedResidueBasis k)).det := by
@@ -192,9 +207,10 @@ theorem not_isUnit_det_gradedCartanMatrix_dualNumber :
 
 /-! ### The graded dual-numbers rejection -/
 
-/-- **The graded dual-numbers rejection.** The graded residue field `S` of `k[ε]`, with `ε` in
-degree two, is not graded Euler-admissible against itself. Because `TauCeti.gradedExtEuler`
-consumes a proof of `TauCeti.IsGradedEulerAdmissible`, it cannot be instantiated for this pair. -/
+/-- *The graded dual-numbers rejection.* The graded residue field $`S` of $`k[\varepsilon]`, with
+$`\varepsilon` in degree two, is not graded Euler-admissible against itself. Because
+{name}`TauCeti.gradedExtEuler` consumes a proof of {name}`TauCeti.IsGradedEulerAdmissible`, it
+cannot be instantiated for this pair. -/
 theorem not_isGradedEulerAdmissible_dualNumberGradedResidue
     [HasExt.{u} (GradedModuleCat.{u} (dualNumberIntegerGrade k))] :
     ¬ IsGradedEulerAdmissible.{u} k (GradedModuleCat.shift (dualNumberIntegerGrade k))
@@ -204,8 +220,8 @@ theorem not_isGradedEulerAdmissible_dualNumberGradedResidue
   not_isUnit_det_gradedCartanMatrix_dualNumber k
     (isUnit_det_gradedCartanMatrix_gradedIdempotentProjectiveBasis _ _ _ _ _ _ fun _ _ => h)
 
-/-- **The graded residue field of `k[ε]` has no finite graded projective resolution**: such a
-resolution would make `(S, S)` graded Euler-admissible. -/
+/-- *The graded residue field of $`k[\varepsilon]` has no finite graded projective resolution*: such
+a resolution would make $`(S, S)` graded Euler-admissible. -/
 theorem not_admitsFiniteResolution_dualNumberGradedResidue :
     ¬ (gradedModuleCanonicalExactStructure (dualNumberIntegerGrade k)).admitsFiniteResolution
       (gradedFiniteProjectiveModules (dualNumberIntegerGrade k)) (dualNumberGradedResidue k) :=

@@ -13,56 +13,69 @@ import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Int.Interval
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weights of lowest `K`-types relative to the vacuum
+# Weights of lowest $`K`-types relative to the vacuum
 
-Let `n` rows `I` carry signs `ε` and `n'` columns `I'` carry signs `ε'`. On the Fock module of
-the dual pair (`TauCeti/Algebra/Lie/GeneralLinear/Oscillator/DualPair.lean`) the vacuum has the
-weight `(#{c | ε r = ε' c} - #{c | ε r ≠ ε' c}) / 2` at the row `r`. The weight
-`Λ(l) r - γ + n' / 2` of the lowest `K`-type `Λ` (`TauCeti.lowestKType`) of a doubled parameter
-`l`, minus this vacuum weight, is the integer
-`TauCeti.fockRelWeight ε ε' γ l r = Λ(l) r - γ + #{c | ε r ≠ ε' c}`.
+Let $`n` rows $`I` carry signs $`\varepsilon` and $`n'` columns $`I'` carry signs $`\varepsilon'`.
+On the Fock module of the dual pair
+({module -checked}`TauCeti.Algebra.Lie.GeneralLinear.Oscillator.DualPair`) the vacuum has the weight
+$`(\#\{c \mid \varepsilon(r) = \varepsilon'(c)\} - \#\{c \mid \varepsilon(r) \ne \varepsilon'(c)\}) / 2`
+at the row $`r`. The weight $`\Lambda(l) r - \gamma + n' / 2` of the lowest $`K`-type $`\Lambda`
+({name}`TauCeti.lowestKType`) of a doubled parameter $`l`, minus this vacuum weight, is the integer
+$`\operatorname{fockRelWeight}(\varepsilon, \varepsilon', \gamma, l, r) = \Lambda(l)(r) - \gamma + \#\{c \mid \varepsilon(r) \ne \varepsilon'(c)\}`.
 
-For a parameter `m` of the columns matching `l` (`TauCeti.DiscreteSeries.IsMatching` with the
-columns as first space), matched rows and columns have equal relative weights. When the gap is at
-least `n - n'`, a row whose shifted entry `L` satisfies `n' - n < s L` for a sign `s` has relative
-weight of sign `s` or zero.
-These weight counts are used for the uniqueness of joint harmonics
-(`TauCeti/RepresentationTheory/DiscreteSeries/JointHarmonic/Uniqueness.lean`).
+For a parameter $`m` of the columns matching $`l` ({name}`TauCeti.DiscreteSeries.IsMatching` with
+the columns as first space), matched rows and columns have equal relative weights. When the gap is
+at least $`n - n'`, a row whose shifted entry $`L` satisfies $`n' - n < s L` for a sign $`s` has
+relative weight of sign $`s` or zero. These weight counts are used for the uniqueness of joint
+harmonics ({module -checked}`TauCeti.RepresentationTheory.DiscreteSeries.JointHarmonic.Uniqueness`).
 
-The signs are units of `ℤ`, as in `TauCeti.DiscreteSeries.IsMatching`, while the Fock module
-records them as Booleans. The vacuum weight above is meant for the signs `true ↦ 1`,
-`false ↦ -1`; it and `fockRelWeight` involve the signs only through the conditions `ε i = ε j`
-and `ε r = ε' c` (see `TauCeti.lowestKType_def`), which this relabelling preserves.
+The signs are units of $`\mathbb{Z}`, as in {name}`TauCeti.DiscreteSeries.IsMatching`, while the
+Fock module records them as Booleans. The vacuum weight above is meant for the signs
+$`\mathtt{true} \mapsto 1`, $`\mathtt{false} \mapsto -1`; it and
+{forward (full := TauCeti.fockRelWeight)}`fockRelWeight` involve the signs only through the
+conditions $`\varepsilon i = \varepsilon j` and $`\varepsilon r = \varepsilon' c` (see
+{name}`TauCeti.lowestKType_def`), which this relabelling preserves.
 
 ## Main definitions
 
-* `TauCeti.fockRelWeight`: the weight of the lowest `K`-type at a row relative to the vacuum.
+* {forward}`TauCeti.fockRelWeight`: the weight of the lowest $`K`-type at a row relative to the
+  vacuum.
 
 ## Main results
 
-* `TauCeti.two_mul_fockRelWeight`, `TauCeti.DiscreteSeries.HasGap.two_mul_fockRelWeight`: twice
-  the relative weight as the shifted entry plus sums of signs.
-* `TauCeti.DiscreteSeries.IsMatching.fockRelWeight_eq`: matched rows and columns have equal
+* {forward}`TauCeti.two_mul_fockRelWeight`,
+  {forward}`TauCeti.DiscreteSeries.HasGap.two_mul_fockRelWeight`: twice the relative weight as the
+  shifted entry plus sums of signs.
+* {forward}`TauCeti.DiscreteSeries.IsMatching.fockRelWeight_eq`: matched rows and columns have equal
   relative weights.
-* `TauCeti.DiscreteSeries.IsMatching.units_mul_fockRelWeight_nonneg`: when the gap is at least
-  `n - n'`, a row whose shifted entry `L` satisfies `n' - n < s L` for a sign `s` has relative
-  weight of sign `s` or zero.
+* {forward}`TauCeti.DiscreteSeries.IsMatching.units_mul_fockRelWeight_nonneg`: when the gap is at
+  least $`n - n'`, a row whose shifted entry $`L` satisfies $`n' - n < s L` for a sign $`s` has
+  relative weight of sign $`s` or zero.
 
 ## Attribution
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/Lib/DiscreteSeries/Theta/FockJointHarmonics.lean`, declarations
-`New.HCParam.HasGap.two_mul_relWeight`, `New.IsMatch.sum_cols_le_sum_rows`,
-`New.IsMatch.relWeight_eq_neg` and `New.IsMatch.sign_mul_relWeight_nonneg`. There the column
-action is the contragredient of the one here, so matched relative weights are opposite.
+[grh/src/Lib/DiscreteSeries/Theta/FockJointHarmonics.lean][FockJointHarmonics], declarations the
+source's lemma for twice the relative weight under a gap, the source's lemma bounding the column sum
+by the row sum for a matching, the source's lemma that matched relative weights are opposite and the
+source's lemma on the sign of a relative weight for a matching. There the column action is the
+contragredient of the one here, so matched relative weights are opposite.
 
 Also adapted from the second half of the closed Tau Ceti pull request
 [#56122](https://github.com/TauCetiProject/TauCeti/pull/56122) by tauceti-ai-for-science:
-`fockRelWeight`, `two_mul_fockRelWeight`, `IsMatching.fockRelWeight_eq` and its summand lemmas,
-here `Int.units_mul_sign_add_eq_of_pos` and `Int.units_mul_sign_add_eq_zero_of_abs_lt`.
+{forward (full := TauCeti.fockRelWeight)}`fockRelWeight`,
+{forward (full := TauCeti.two_mul_fockRelWeight)}`two_mul_fockRelWeight`,
+{forward (full := TauCeti.DiscreteSeries.IsMatching.fockRelWeight_eq)}`IsMatching.fockRelWeight_eq`
+and its summand lemmas, here {name}`Int.units_mul_sign_add_eq_of_pos` and
+{name}`Int.units_mul_sign_add_eq_zero_of_abs_lt`.
+
+[FockJointHarmonics]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Theta/FockJointHarmonics.lean
 -/
 
 public section
@@ -73,22 +86,23 @@ open Finset Fintype DiscreteSeries
 
 variable {I I' : Type*} [Fintype I] [Fintype I']
 
-/-- The weight `Λ(l) r - γ + n' / 2` at the row `r` of the lowest `K`-type of `l`, minus the
-weight `(#{c | ε r = ε' c} - #{c | ε r ≠ ε' c}) / 2` of the vacuum there, where `n'` is the
-number of columns: the integer `Λ(l) r - γ + #{c | ε r ≠ ε' c}`. -/
+/-- The weight $`\Lambda(l) r - \gamma + n' / 2` at the row {lean}`r` of the lowest $`K`-type of
+{lean}`l`, minus the weight {lean}`(#{c | ε r = ε' c} - #{c | ε r ≠ ε' c}) / 2` of the vacuum there,
+where $`n'` is the number of columns: the integer
+$`\Lambda(l)(r) - \gamma + \#\{c \mid \varepsilon(r) \ne \varepsilon'(c)\}`. -/
 def fockRelWeight (ε : I → ℤˣ) (ε' : I' → ℤˣ) (γ : ℤ) (l : I → ℤ) (r : I) : ℤ :=
   lowestKType ε l r - γ + #{c | ε r ≠ ε' c}
 
-/-- Definitional unfolding of `TauCeti.fockRelWeight`. -/
+/-- Definitional unfolding of {name}`TauCeti.fockRelWeight`. -/
 theorem fockRelWeight_def (ε : I → ℤˣ) (ε' : I' → ℤˣ) (γ : ℤ) (l : I → ℤ) (r : I) :
     fockRelWeight ε ε' γ l r = lowestKType ε l r - γ + #{c | ε r ≠ ε' c} :=
   (rfl)
 
 variable {gap : ℕ} {ε : I → ℤˣ} {ε' : I' → ℤˣ} {γ γ' : ℤ} {l : I → ℤ} {m : I' → ℤ}
 
-/-- **Twice the relative weight** is the shifted entry `l r - 2γ + n'` plus
-`∑ j, ε r ε j sign (l j - l r) - ∑ c, ε r ε' c`, when `l` is injective and
-`l r + card I - 1` is even. -/
+/-- *Twice the relative weight* is the shifted entry $`l r - 2\gamma + n'` plus
+{lean}`∑ j, (ε r : ℤ) * ε j * (l j - l r).sign - ∑ c, (ε r : ℤ) * ε' c`, when {lean}`l` is injective
+and {lean}`l r + card I - 1` is even. -/
 theorem two_mul_fockRelWeight (hl : Function.Injective l) (r : I)
     (hpar : Even (l r + card I - 1)) :
     2 * fockRelWeight ε ε' γ l r = shiftedEntry γ (card I') l r +
@@ -109,8 +123,8 @@ theorem two_mul_fockRelWeight (hl : Function.Injective l) (r : I)
     ← h_rows, twoRhoOn_top_eq_add l ε r]
   linarith
 
-/-- **Twice the relative weight** of a `HasGap` parameter, as in
-`TauCeti.two_mul_fockRelWeight`. -/
+/-- *Twice the relative weight* of a {name}`HasGap` parameter, as in
+{name}`TauCeti.two_mul_fockRelWeight`. -/
 theorem DiscreteSeries.HasGap.two_mul_fockRelWeight (hg : HasGap gap ε l) (r : I) :
     2 * fockRelWeight ε ε' γ l r = shiftedEntry γ (card I') l r +
       ∑ j, (ε r : ℤ) * ε j * (l j - l r).sign - ∑ c, (ε r : ℤ) * ε' c :=
@@ -121,8 +135,8 @@ namespace DiscreteSeries.IsMatching
 variable (hm : IsMatching gap ε' ε γ γ' m l)
 include hm
 
-/-- **Matched relative weights agree.** For a parameter `m` of the columns matching `l`, the
-relative weights of a matched row `r` and column `c` are equal. -/
+/-- *Matched relative weights agree.* For a parameter {lean}`m` of the columns matching {lean}`l`,
+the relative weights of a matched row {lean}`r` and column {lean}`c` are equal. -/
 theorem fockRelWeight_eq {c : I'} {r : I} (hrc : IsMatchedPair ε' ε γ γ' m l c r) :
     fockRelWeight ε ε' γ l r = fockRelWeight ε' ε γ' m c := by
   -- By `two_mul_fockRelWeight` this is an equality of a sum over the rows and a sum over the
@@ -155,10 +169,10 @@ theorem fockRelWeight_eq {c : I'} {r : I} (hrc : IsMatchedPair ε' ε γ γ' m l
   simp only [F, G, sum_add_distrib] at h_sum
   linarith
 
-/-- **The sign of a relative weight.** Let the gap of the matching be at least `n - n'`, where
-`n`, `n'` are the numbers of rows and columns, let `s = ±1`, and let the shifted entry
-`l r - 2γ + n'` of the row `r` satisfy `n' - n < s (l r - 2γ + n')`. Then the relative weight at
-`r` has the sign `s` or vanishes. -/
+/-- *The sign of a relative weight.* Let the gap of the matching be at least $`n - n'`, where $`n`,
+$`n'` are the numbers of rows and columns, let $`s = \pm1`, and let the shifted entry
+$`l r - 2\gamma + n'` of the row {lean}`r` satisfy $`n' - n < s(l(r) - 2\gamma + n')`. Then the
+relative weight at {lean}`r` has the sign {lean}`s` or vanishes. -/
 theorem units_mul_fockRelWeight_nonneg (r : I) (s : ℤˣ) (hgap : card I - card I' ≤ gap)
     (hr : (card I' : ℤ) - card I < s * shiftedEntry γ (card I') l r) :
     0 ≤ s * fockRelWeight ε ε' γ l r := by

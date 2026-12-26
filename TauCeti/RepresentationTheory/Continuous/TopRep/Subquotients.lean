@@ -8,14 +8,17 @@ module
 public import Mathlib.Algebra.Homology.ShortComplex.Basic
 public import Mathlib.RepresentationTheory.Continuous.TopRep
 public import TauCeti.RepresentationTheory.Continuous.Subrepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Subrepresentations and quotients in `TopRep k G`
+# Subrepresentations and quotients in {name}`TopRep` $`k` $`G`
 
 An invariant submodule of a continuous representation inherits its topology and action, and the
 quotient by an invariant submodule carries the quotient topology and descended action. The
 inclusion and projection have the expected universal factorization properties, and together
-they form the short complex `0 → W → X → X/W → 0` (`TopRep.quotientShortComplex`).
+they form the short complex $`0 \to W \to X \to X/W \to 0` ({forward}`TopRep.quotientShortComplex`).
 -/
 
 public section
@@ -158,8 +161,8 @@ theorem discreteTopology_quotient (X : TopRep R G) (W : Submodule R X.V)
     DiscreteTopology (quotient X W hW) :=
   QuotientAddGroup.discreteTopology (N := W.toAddSubgroup) hWo
 
-/-- The short complex `0 → W → X → X/W → 0` of an invariant submodule `W` of a topological
-representation `X`, with the subspace and quotient topologies. -/
+/-- The short complex $`0 \to W \to X \to X/W \to 0` of an invariant submodule {lean}`W` of a
+topological representation {lean}`X`, with the subspace and quotient topologies. -/
 @[expose] noncomputable def quotientShortComplex (X : TopRep R G) (W : Submodule R X.V)
     (hW : ∀ g x, x ∈ W → X.ρ g x ∈ W) : ShortComplex (TopRep R G) :=
   ShortComplex.mk (subrepresentationι X W hW) (quotientπ X W hW) (by
@@ -169,34 +172,34 @@ representation `X`, with the subspace and quotient topologies. -/
     rw [quotientπ_apply, subrepresentationι_apply, Submodule.Quotient.mk_eq_zero]
     exact x.property)
 
-/-- The first term of `0 → W → X → X/W → 0` is the subrepresentation `W`. -/
+/-- The first term of $`0 \to W \to X \to X/W \to 0` is the subrepresentation {lean}`W`. -/
 @[simp]
 theorem quotientShortComplex_X₁ (X : TopRep R G) (W : Submodule R X.V)
     (hW : ∀ g x, x ∈ W → X.ρ g x ∈ W) :
     (quotientShortComplex X W hW).X₁ = subrepresentation X W hW :=
   (rfl)
 
-/-- The middle term of `0 → W → X → X/W → 0` is `X`. -/
+/-- The middle term of $`0 \to W \to X \to X/W \to 0` is {lean}`X`. -/
 @[simp]
 theorem quotientShortComplex_X₂ (X : TopRep R G) (W : Submodule R X.V)
     (hW : ∀ g x, x ∈ W → X.ρ g x ∈ W) : (quotientShortComplex X W hW).X₂ = X :=
   (rfl)
 
-/-- The last term of `0 → W → X → X/W → 0` is the quotient `X/W`. -/
+/-- The last term of $`0 \to W \to X \to X/W \to 0` is the quotient $`X/W`. -/
 @[simp]
 theorem quotientShortComplex_X₃ (X : TopRep R G) (W : Submodule R X.V)
     (hW : ∀ g x, x ∈ W → X.ρ g x ∈ W) :
     (quotientShortComplex X W hW).X₃ = quotient X W hW :=
   (rfl)
 
-/-- The first map of `0 → W → X → X/W → 0` is the inclusion. -/
+/-- The first map of $`0 \to W \to X \to X/W \to 0` is the inclusion. -/
 @[simp]
 theorem quotientShortComplex_f (X : TopRep R G) (W : Submodule R X.V)
     (hW : ∀ g x, x ∈ W → X.ρ g x ∈ W) :
     (quotientShortComplex X W hW).f = subrepresentationι X W hW :=
   (rfl)
 
-/-- The second map of `0 → W → X → X/W → 0` is the projection. -/
+/-- The second map of $`0 \to W \to X \to X/W \to 0` is the projection. -/
 @[simp]
 theorem quotientShortComplex_g (X : TopRep R G) (W : Submodule R X.V)
     (hW : ∀ g x, x ∈ W → X.ρ g x ∈ W) :

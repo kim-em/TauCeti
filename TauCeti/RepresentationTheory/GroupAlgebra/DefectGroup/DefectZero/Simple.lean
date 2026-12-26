@@ -10,36 +10,40 @@ public import TauCeti.RepresentationTheory.GroupAlgebra.Block.Algebra
 public import TauCeti.RepresentationTheory.GroupAlgebra.DefectGroup.DefectZero.Basic
 public import TauCeti.RingTheory.Idempotents.Corner.Central
 public import TauCeti.RingTheory.Semisimple.CentralIdempotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block algebras of defect zero are simple
 
-Let `e` be a block idempotent of `k[G]`, `k` a field of characteristic `p`, with defect group `1`.
-Then the block algebra `e k[G]` is a simple ring, so by the Wedderburn–Artin theorem it is a
-matrix algebra `M_n(D)` over a finite-dimensional division algebra `D` over `k`, and `M_n(k)` when
-`k` is algebraically closed (Webb, Corollary 12.4.8, p. 242, with Theorem 9.6.1, p. 161).
+Let $`e` be a block idempotent of $`k[G]`, $`k` a field of characteristic $`p`, with defect group
+$`1`. Then the block algebra $`e k[G]` is a simple ring, so by the Wedderburn–Artin theorem it is a
+matrix algebra $`M_n(D)` over a finite-dimensional division algebra $`D` over $`k`, and $`M_n(k)`
+when $`k` is algebraically closed (Webb, Corollary 12.4.8, p. 242, with Theorem 9.6.1, p. 161).
 
-The route: projecting `k[G]` onto the block algebra, `x ↦ e x`
-(`IsIdempotentElem.compressAlgHom`), is a surjective algebra map, along which every module over
-the block algebra is a `k[G]`-module on which `e` acts as the identity. Such modules are
-semisimple (`TauCeti.IsBlockIdempotent.isSemisimpleModule_of_isDefectGroup_bot`), so the block
-algebra is a semisimple ring. Since `e` is primitive in the centre of `k[G]`, the block algebra
-has no central idempotents besides `0` and `1`
-(`TauCeti.IsPrimitiveIdempotent.centralIdempotents_corner_subset`); a semisimple ring with no
-other central idempotents is simple (`IsSemisimpleRing.isSimpleRing_of_centralIdempotents_subset`).
+The route: projecting $`k[G]` onto the block algebra, $`x \mapsto e x`
+({name}`IsIdempotentElem.compressAlgHom`), is a surjective algebra map, along which every module
+over the block algebra is a $`k[G]`-module on which $`e` acts as the identity. Such modules are
+semisimple ({name}`TauCeti.IsBlockIdempotent.isSemisimpleModule_of_isDefectGroup_bot`), so the block
+algebra is a semisimple ring. Since $`e` is primitive in the centre of $`k[G]`, the block algebra
+has no central idempotents besides $`0` and $`1`
+({name}`TauCeti.IsPrimitiveIdempotent.centralIdempotents_corner_subset`); a semisimple ring with no
+other central idempotents is simple
+({name}`IsSemisimpleRing.isSimpleRing_of_centralIdempotents_subset`).
 
 ## Main results
 
-* `TauCeti.IsBlockIdempotent.isSemisimpleRing_blockAlgebra_of_isDefectGroup_bot`,
-  `TauCeti.IsBlockIdempotent.isSimpleRing_blockAlgebra_of_isDefectGroup_bot`: a block of defect
-  group `1` is a simple semisimple ring.
-* `TauCeti.IsBlockIdempotent.exists_algEquiv_matrix_divisionRing_of_isDefectGroup_bot`,
-  `TauCeti.IsBlockIdempotent.exists_algEquiv_matrix_of_isDefectGroup_bot`: it is `M_n(D)` for a
-  division algebra `D`, and `M_n(k)` over an algebraically closed field.
+* {forward}`TauCeti.IsBlockIdempotent.isSemisimpleRing_blockAlgebra_of_isDefectGroup_bot`,
+  {forward}`TauCeti.IsBlockIdempotent.isSimpleRing_blockAlgebra_of_isDefectGroup_bot`: a block of
+  defect group $`1` is a simple semisimple ring.
+* {forward}`TauCeti.IsBlockIdempotent.exists_algEquiv_matrix_divisionRing_of_isDefectGroup_bot`,
+  {forward}`TauCeti.IsBlockIdempotent.exists_algEquiv_matrix_of_isDefectGroup_bot`: it is $`M_n(D)`
+  for a division algebra $`D`, and $`M_n(k)` over an algebraically closed field.
 
 ## References
 
-* P. Webb, *A Course in Finite Group Representation Theory*, Theorem 9.6.1, p. 161, and
+* P. Webb, _A Course in Finite Group Representation Theory_, Theorem 9.6.1, p. 161, and
   Corollary 12.4.8, p. 242.
 -/
 
@@ -56,9 +60,10 @@ namespace IsBlockIdempotent
 variable {k : Type u} {G : Type v} [Field k] [Group G] [Finite G] {p : ℕ} [CharP k p]
   {b : Subalgebra.center k (MonoidAlgebra k G)}
 
-/-- **A block of defect zero is a semisimple ring.** If `1` is a defect group of a block idempotent
-`e` of `k[G]`, `k` a field of characteristic `p`, then the block algebra `e k[G]` is semisimple:
-its modules are `k[G]`-modules on which `e` acts as the identity, which are semisimple. -/
+/-- *A block of defect zero is a semisimple ring.* If $`1` is a defect group of a block idempotent
+$`e` of $`k[G]`, {lean}`k` a field of characteristic {lean}`p`, then the block algebra $`e k[G]` is
+semisimple: its modules are $`k[G]`-modules on which $`e` acts as the identity, which are
+semisimple. -/
 theorem isSemisimpleRing_blockAlgebra_of_isDefectGroup_bot (hb : IsBlockIdempotent b)
     (hD : IsDefectGroup k p (b : MonoidAlgebra k G) ⊥) : IsSemisimpleRing hb.BlockAlgebra := by
   -- The projection `x ↦ e x` of `k[G]` onto the block algebra.
@@ -89,18 +94,19 @@ theorem isSemisimpleRing_blockAlgebra_of_isDefectGroup_bot (hb : IsBlockIdempote
   rw [IsSemisimpleRing, ← l.isSemisimpleModule_iff_of_bijective Function.bijective_id]
   infer_instance
 
-/-- **A block of defect zero is a simple ring.** If `1` is a defect group of a block idempotent
-`e` of `k[G]`, `k` a field of characteristic `p`, then the block algebra `e k[G]` is simple. -/
+/-- *A block of defect zero is a simple ring.* If $`1` is a defect group of a block idempotent $`e`
+of $`k[G]`, {lean}`k` a field of characteristic {lean}`p`, then the block algebra $`e k[G]` is
+simple. -/
 theorem isSimpleRing_blockAlgebra_of_isDefectGroup_bot (hb : IsBlockIdempotent b)
     (hD : IsDefectGroup k p (b : MonoidAlgebra k G) ⊥) : IsSimpleRing hb.BlockAlgebra :=
   have := hb.isSemisimpleRing_blockAlgebra_of_isDefectGroup_bot hD
   IsSemisimpleRing.isSimpleRing_of_centralIdempotents_subset
     (IsPrimitiveIdempotent.centralIdempotents_corner_subset hb hb.isIdempotentElem_val)
 
-/-- **A block of defect zero is a matrix algebra over a division algebra.** If `1` is a defect
-group of a block idempotent `e` of `k[G]`, `k` a field of characteristic `p`, then the block
-algebra `e k[G]` is isomorphic to `M_n(D)` for some `n > 0` and some finite-dimensional division
-algebra `D` over `k`. -/
+/-- *A block of defect zero is a matrix algebra over a division algebra.* If $`1` is a defect group
+of a block idempotent $`e` of $`k[G]`, {lean}`k` a field of characteristic {lean}`p`, then the block
+algebra $`e k[G]` is isomorphic to $`M_n(D)` for some $`n > 0` and some finite-dimensional division
+algebra $`D` over {lean}`k`. -/
 theorem exists_algEquiv_matrix_divisionRing_of_isDefectGroup_bot (hb : IsBlockIdempotent b)
     (hD : IsDefectGroup k p (b : MonoidAlgebra k G) ⊥) :
     ∃ (n : ℕ) (_ : NeZero n) (D : Type (max u v)) (_ : DivisionRing D) (_ : Algebra k D)
@@ -110,9 +116,10 @@ theorem exists_algEquiv_matrix_divisionRing_of_isDefectGroup_bot (hb : IsBlockId
   have := Fintype.ofFinite G
   IsSimpleRing.exists_algEquiv_matrix_divisionRing_finite k hb.BlockAlgebra
 
-/-- **A block of defect zero over an algebraically closed field is a matrix algebra.** If `1` is
-a defect group of a block idempotent `e` of `k[G]`, `k` an algebraically closed field of
-characteristic `p`, then the block algebra `e k[G]` is isomorphic to `M_n(k)` for some `n > 0`. -/
+/-- *A block of defect zero over an algebraically closed field is a matrix algebra.* If $`1` is a
+defect group of a block idempotent $`e` of $`k[G]`, {lean}`k` an algebraically closed field of
+characteristic {lean}`p`, then the block algebra $`e k[G]` is isomorphic to $`M_n(k)` for some
+$`n > 0`. -/
 theorem exists_algEquiv_matrix_of_isDefectGroup_bot [IsAlgClosed k] (hb : IsBlockIdempotent b)
     (hD : IsDefectGroup k p (b : MonoidAlgebra k G) ⊥) :
     ∃ (n : ℕ) (_ : NeZero n), Nonempty (hb.BlockAlgebra ≃ₐ[k] Matrix (Fin n) (Fin n) k) :=

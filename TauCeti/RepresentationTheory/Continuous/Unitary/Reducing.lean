@@ -9,47 +9,52 @@ public import TauCeti.Analysis.InnerProductSpace.LinearPMap.Reducing
 public import TauCeti.RepresentationTheory.Continuous.Basic
 public import TauCeti.RepresentationTheory.Continuous.Unitary.Basic
 public import TauCeti.RepresentationTheory.Invariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant vectors of a finite unitary group action reduce equivariant operators
 
-Let `π` be a unitary representation of a finite group `G` on an inner product space `E`. The
+Let $`\pi` be a unitary representation of a finite group $`G` on an inner product space $`E`. The
 average of the action operators,
 
-`P v = |G|⁻¹ ∑_g π g v`,
+$`P(v) = |G|^{-1} \sum_{g} \pi(g)(v)`,
 
-is the orthogonal projection onto the subspace `π.invariants` of fixed vectors: it fixes
-invariant vectors, its values are invariant because left translation permutes `G`, and it is
-symmetric because unitarity moves `π g` across the inner product as `π g⁻¹` and inversion
-permutes `G` too. In particular the fixed subspace has an orthogonal projection, with no
-completeness assumption on `E`.
+is the orthogonal projection onto the subspace {name}`ContRepresentation.invariants` of π of
+fixed vectors: it fixes invariant vectors, its values are invariant because left translation
+permutes $`G`, and it is
+symmetric because unitarity moves $`\pi g` across the inner product as $`\pi g^{-1}` and inversion
+permutes $`G` too. In particular the fixed subspace has an orthogonal projection, with no
+completeness assumption on $`E`.
 
-Now let `A` be a partial linear map on `E`, typically an unbounded self-adjoint operator such as a
-Laplacian, that commutes with the action: each `π g` maps `dom A` into itself and
-`A (π g x) = π g (A x)`, which is to say that `π g × π g` maps the graph of `A` into itself. Then
-so does the average `P × P`, since the graph is a subspace, and therefore `π.invariants`
-**reduces** `A` (`LinearPMap.IsReducing`): `P` preserves `dom A` and both `π.invariants` and its
-orthogonal complement are `A`-invariant. The reduced part of a self-adjoint `A` on the invariant
-vectors is then self-adjoint (`LinearPMap.IsReducing.isSelfAdjoint_restrict`), so the spectral
-theory of `A` restricts to `G`-invariant vectors.
+Now let $`A` be a partial linear map on $`E`, typically an unbounded self-adjoint operator such as a
+Laplacian, that commutes with the action: each $`\pi g` maps $`\operatorname{dom}(A)` into itself
+and $`A(\pi(g)(x)) = \pi(g)(A(x))`, which is to say that $`\pi g \times \pi g` maps the graph of
+$`A` into itself. Then so does the average $`P \times P`, since the graph is a subspace, and
+therefore {name}`ContRepresentation.invariants` of π *reduces* $`A` ({name}`LinearPMap.IsReducing`):
+$`P` preserves $`\operatorname{dom}(A)` and both {name}`ContRepresentation.invariants` of π and its
+orthogonal complement are $`A`-invariant. The reduced part of a self-adjoint $`A` on the invariant
+vectors is then self-adjoint ({name}`LinearPMap.IsReducing.isSelfAdjoint_restrict`), so the spectral
+theory of $`A` restricts to $`G`-invariant vectors.
 
-This is the step used for a finite group acting freely by isometries on a closed Riemannian
-manifold `X`, where the invariants of a subgroup `H` in `L²(X)` are the functions pulled back from
-`X / H`: the Laplacian of `X` commutes with the action, so `L²(X)^H` reduces it.
+This is the step used for a finite group acting freely by isometries on a closed Riemannian manifold
+$`X`, where the invariants of a subgroup $`H` in $`L^2(X)` are the functions pulled back from
+$`X / H`: the Laplacian of $`X` commutes with the action, so $`L^2(X)^H` reduces it.
 
 ## Main results
 
-* `ContRepresentation.IsUnitary.hasOrthogonalProjection_invariants`: the fixed vectors of a unitary
-  representation of a finite group admit an orthogonal projection.
-* `ContRepresentation.IsUnitary.starProjection_invariants_apply`: that projection is the average
-  `v ↦ |G|⁻¹ ∑_g π g v`.
-* `ContRepresentation.IsUnitary.isReducing_invariants`: the fixed vectors reduce every partial
-  linear map commuting with the action.
+* {forward}`ContRepresentation.IsUnitary.hasOrthogonalProjection_invariants`: the fixed vectors of a
+  unitary representation of a finite group admit an orthogonal projection.
+* {forward}`ContRepresentation.IsUnitary.starProjection_invariants_apply`: that projection is the
+  average $`v \mapsto |G|^{-1} \sum_{g} \pi(g)(v)`.
+* {forward}`ContRepresentation.IsUnitary.isReducing_invariants`: the fixed vectors reduce every
+  partial linear map commuting with the action.
 
 ## References
 
-* P. Bérard, *Transplantation et isospectralité I*, Math. Ann. 292 (1992), §II.
-* K. Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Section 1.4.
+* P. Bérard, _Transplantation et isospectralité I_, Math. Ann. 292 (1992), §II.
+* K. Schmüdgen, _Unbounded Self-adjoint Operators on Hilbert Space_, Section 1.4.
 -/
 
 public section
@@ -82,9 +87,10 @@ private theorem sub_averageMap_mem_orthogonal (hπ : IsUnitary π) (v : E) :
   rw [inner_sub_right, ← inner_averageMap_left hπ, π.toRepresentation.averageMap_id w hw,
     sub_self]
 
-/-- **The average is the orthogonal projection onto the invariants.** For a unitary representation
-of a finite group, the orthogonal projection onto the fixed vectors is the average
-`v ↦ |G|⁻¹ ∑_g π g v` of the action operators (`Representation.averageMap_apply`). -/
+/-- *The average is the orthogonal projection onto the invariants.* For a unitary representation of
+a finite group, the orthogonal projection onto the fixed vectors is the average
+$`v \mapsto |G|^{-1} \sum_{g} \pi(g)(v)` of the action operators
+({name}`Representation.averageMap_apply`). -/
 theorem starProjection_invariants_apply (hπ : IsUnitary π) [π.invariants.HasOrthogonalProjection]
     (v : E) : π.invariants.starProjection v = π.toRepresentation.averageMap v :=
   Submodule.eq_starProjection_of_mem_orthogonal (π.toRepresentation.averageMap_invariant v)
@@ -94,9 +100,10 @@ end Fintype
 
 variable [Finite G]
 
-/-- The fixed vectors of a unitary representation of a finite group admit an orthogonal
-projection, namely the average of the action operators
-(`ContRepresentation.IsUnitary.starProjection_invariants_apply`). No completeness is needed. -/
+/-- The fixed vectors of a unitary representation of a finite group admit an orthogonal projection,
+namely the average of the action operators
+({name}`ContRepresentation.IsUnitary.starProjection_invariants_apply`). No completeness is needed.
+-/
 theorem hasOrthogonalProjection_invariants (hπ : IsUnitary π) :
     π.invariants.HasOrthogonalProjection := by
   have := Fintype.ofFinite G
@@ -105,10 +112,11 @@ theorem hasOrthogonalProjection_invariants (hπ : IsUnitary π) :
   exact ⟨fun v ↦ ⟨_, π.toRepresentation.averageMap_invariant v,
     sub_averageMap_mem_orthogonal hπ v⟩⟩
 
-/-- **Invariant vectors reduce equivariant operators.** Let `π` be a unitary representation of a
-finite group and `A` a partial linear map commuting with it, in the sense that `π g × π g` maps the
-graph of `A` into itself: every `π g` preserves `dom A` and `A (π g x) = π g (A x)`. Then the
-subspace of fixed vectors reduces `A`. -/
+/-- *Invariant vectors reduce equivariant operators.* Let {lean}`π` be a unitary representation of a
+finite group and {lean}`A` a partial linear map commuting with it, in the sense that
+$`\pi g \times \pi g` maps the graph of {lean}`A` into itself: every $`\pi g` preserves
+$`\operatorname{dom}(A)` and $`A(\pi(g)(x)) = \pi(g)(A(x))`. Then the subspace of fixed vectors
+reduces {lean}`A`. -/
 theorem isReducing_invariants (hπ : IsUnitary π) [π.invariants.HasOrthogonalProjection]
     {A : E →ₗ.[𝕜] E} (hA : ∀ g x y, (x, y) ∈ A.graph → (π g x, π g y) ∈ A.graph) :
     A.IsReducing π.invariants := by

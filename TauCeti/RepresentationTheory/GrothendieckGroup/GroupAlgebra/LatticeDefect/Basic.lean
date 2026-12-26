@@ -13,58 +13,65 @@ public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Reduct
 public import TauCeti.RepresentationTheory.TorsionBy
 -- Non-public: `DistribMulActionHom.toIntertwiningMap` is used only in proofs.
 import TauCeti.RepresentationTheory.Intertwining
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Reduction classes and the lattice defect of a `G`-module
+# Reduction classes and the lattice defect of a $`G`-module
 
-Let `G` be a monoid and `k` a commutative ring, typically a field. A representation `ρ` of `G` on an
-abelian group `W` has a **reduction** `k ⊗_ℤ W`, with `G` acting on the second factor
-(`Representation.baseChange`). When it is finitely generated over `k`, for instance because `W` is
-a finitely generated abelian group, it has a class
+Let $`G` be a monoid and $`k` a commutative ring, typically a field. A representation $`\rho` of
+$`G` on an abelian group $`W` has a *reduction* $`k \otimes_{\mathbb{Z}} W`, with $`G` acting on the
+second factor ({name}`Representation.baseChange`). When it is finitely generated over $`k`, for
+instance because $`W` is a finitely generated abelian group, it has a class
 
-`TauCeti.reductionK0 k ρ = [k ⊗_ℤ W] ∈ G₀(k[G])`
+$`\operatorname{reductionK0}(k, \rho) = [k \otimes_{\mathbb{Z}} W] \in G_0(k[G])`
 
-in the exact Grothendieck group of finitely generated `k[G]`-modules. The class and its basic
+in the exact Grothendieck group of finitely generated $`k[G]`-modules. The class and its basic
 API are defined, for a representation over any commutative ring, in a separate file.
 
-For a `G`-module `V` (an abelian group with a distributive `G`-action) and a natural number `ℓ`
-such that `V ⧸ ℓV` and the `ℓ`-torsion `V[ℓ]` are finite, the **lattice defect** is
+For a $`G`-module $`V` (an abelian group with a distributive $`G`-action) and a natural number
+$`\mathcal{l}` such that $`V / \ell V` and the $`\mathcal{l}`-torsion $`V[\mathcal{l}]` are finite,
+the *lattice defect* is
 
-`TauCeti.latticeDefect k G ℓ V = [k ⊗_ℤ (V ⧸ ℓV)] - [k ⊗_ℤ V[ℓ]] ∈ G₀(k[G])`.
+$`\operatorname{latticeDefect}(k, G, \ell, V) = [k \otimes_{\mathbb{Z}} (V / \ell V)] - [k \otimes_{\mathbb{Z}} V[\ell]] \in G_0(k[G])`.
 
-Here `V ⧸ ℓV` is `QuotSMulTop ℓ V` and `V[ℓ]` is `Submodule.torsionBy ℤ V ℓ`, with the
-`G`-actions `Representation.quotSMulTop` and `Representation.torsionBy`. At `k = 𝔽_ℓ` the defect is
-`[V ⧸ ℓV] - [V[ℓ]]`, the invariant of Neukirch–Schmidt–Wingberg (7.3.3).
+Here $`V / \ell V` is $`\operatorname{QuotSMulTop}(\ell, V)` and $`V[\mathcal{l}]` is
+{name}`Submodule.torsionBy` over ℤ of V and ℓ, with the $`G`-actions
+{name}`Representation.quotSMulTop` and {name}`Representation.torsionBy`. At
+$`k = \mathbb{F}_{\mathcal{l}}` the defect is $`[V / \ell V] - [V[\ell]]`, the invariant of
+Neukirch–Schmidt–Wingberg (7.3.3).
 
-Its main property is **additivity** (`TauCeti.latticeDefect_add_of_exact`): for a prime `ℓ` and a
-short exact sequence `0 → A → B → C → 0` of `G`-modules, the defect of `B` is the sum of the
-defects of `A` and `C`. The snake lemma for multiplication by `ℓ` gives the six-term exact
-sequence of representations
+Its main property is *additivity* ({forward}`TauCeti.latticeDefect_add_of_exact`): for a prime
+$`\mathcal{l}` and a short exact sequence $`0 \to A \to B \to C \to 0` of $`G`-modules, the defect
+of $`B` is the sum of the defects of $`A` and $`C`. The snake lemma for multiplication by
+$`\mathcal{l}` gives the six-term exact sequence of representations
 
-`0 → A[ℓ] → B[ℓ] → C[ℓ] → A ⧸ ℓA → B ⧸ ℓB → C ⧸ ℓC → 0`
+$`0 \to A[\ell] \to B[\ell] \to C[\ell] \to A / \ell A \to B / \ell B \to C / \ell C \to 0`
 
-(`Representation.IntertwiningMap.torsionByδ`). Every term is killed by `ℓ`, so tensoring over `ℤ`
-with `k` keeps it exact, although `k` need not be flat over `ℤ`
-(`TauCeti.lTensor_exact_of_isTorsionBy`). Along a six-term exact sequence of finitely generated
-`k[G]`-modules the odd-indexed and even-indexed classes have the same sum
-(`TauCeti.exactK0_add_add_eq_add_add_of_exact`), and the six classes regroup into the three
-defects. Neither the characteristic of `k` nor finiteness of `G` is used.
+({name}`Representation.IntertwiningMap.torsionByδ`). Every term is killed by $`\mathcal{l}`, so
+tensoring over $`\mathbb{Z}` with $`k` keeps it exact, although $`k` need not be flat over
+$`\mathbb{Z}` ({name}`TauCeti.lTensor_exact_of_isTorsionBy`). Along a six-term exact sequence of
+finitely generated $`k[G]`-modules the odd-indexed and even-indexed classes have the same sum
+({name}`TauCeti.exactK0_add_add_eq_add_add_of_exact`), and the six classes regroup into the three
+defects. Neither the characteristic of $`k` nor finiteness of $`G` is used.
 
 ## Main definitions
 
-* `TauCeti.latticeDefect`: the class `[k ⊗_ℤ (V ⧸ ℓV)] - [k ⊗_ℤ V[ℓ]]`.
+* {forward}`TauCeti.latticeDefect`: the class
+  $`[k \otimes_{\mathbb{Z}} (V / \ell V)] - [k \otimes_{\mathbb{Z}} V[\ell]]`.
 
 ## Main results
 
-* `TauCeti.reductionK0_quotSMulTop`: in characteristic `ℓ`, the reduction class of `W ⧸ ℓW` is
-  that of `W`.
-* `TauCeti.latticeDefect_eq_reductionK0_sub`: in characteristic `ℓ`, the lattice defect is
-  `[k ⊗_ℤ V] - [k ⊗_ℤ V[ℓ]]`.
-* `TauCeti.latticeDefect_add_of_exact`: additivity of the lattice defect.
+* {forward}`TauCeti.reductionK0_quotSMulTop`: in characteristic $`\mathcal{l}`, the reduction class
+  of $`W / \ell W` is that of $`W`.
+* {forward}`TauCeti.latticeDefect_eq_reductionK0_sub`: in characteristic $`\mathcal{l}`, the lattice
+  defect is $`[k \otimes_{\mathbb{Z}} V] - [k \otimes_{\mathbb{Z}} V[\ell]]`.
+* {forward}`TauCeti.latticeDefect_add_of_exact`: additivity of the lattice defect.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Springer (2008),
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Springer (2008),
   §VII.3, (7.3.3).
 -/
 
@@ -85,9 +92,10 @@ universe u
 
 variable (k : Type u) [CommRing k] {G : Type u} [Monoid G]
 
-/-- **The reduction of `W ⧸ ℓW` is that of `W`** in characteristic `ℓ`: the reduction classes of
-`ρ.quotSMulTop ℓ` and of `ρ` agree. Here `k ⊗_ℤ W` is finitely generated over `k` as soon as
-`k ⊗_ℤ (W ⧸ ℓW)` is, even when `W` is not. -/
+/-- *The reduction of $`W / \ell W` is that of {lean}`W`* in characteristic {lean}`ℓ`: the reduction
+classes of {lean}`ρ.quotSMulTop ℓ` and of {lean}`ρ` agree. Here $`k \otimes_{\mathbb{Z}} W` is
+finitely generated over {lean}`k` as soon as $`k \otimes_{\mathbb{Z}} (W / \ell W)` is, even when
+{lean}`W` is not. -/
 theorem reductionK0_quotSMulTop (ℓ : ℕ) [CharP k ℓ] {W : Type u} [AddCommGroup W] [Module ℤ W]
     [Module.Finite k (k ⊗[ℤ] QuotSMulTop (ℓ : ℤ) W)] (ρ : Representation ℤ G W) :
     haveI : Module.Finite k (k ⊗[ℤ] W) :=
@@ -105,11 +113,12 @@ section SixTerm
 
 variable {W W' : Type u} [AddCommGroup W] [Module ℤ W] [AddCommGroup W'] [Module ℤ W']
 
-/-- The module `k ⊗_ℤ W` of the reduction of a representation `ρ` on `W`. -/
+/-- The module $`k \otimes_{\mathbb{Z}} W` of the reduction of a representation {lean}`ρ` on
+{lean}`W`. -/
 private abbrev reductionModule (ρ : Representation ℤ G W) : Type u :=
   (Representation.baseChange k ρ).asModule
 
-/-- The `k[G]`-linear map between the reductions induced by an intertwining map. -/
+/-- The $`k[G]`-linear map between the reductions induced by an intertwining map. -/
 private noncomputable abbrev reductionLinearMap {ρ : Representation ℤ G W}
     {σ : Representation ℤ G W'} (f : IntertwiningMap ρ σ) :
     reductionModule k ρ →ₗ[k[G]] reductionModule k σ :=
@@ -120,11 +129,12 @@ variable (ℓ : ℕ) [Fact ℓ.Prime] {V₁ V₂ V₃ : Type u} [AddCommGroup V�
   {ρ₂ : Representation ℤ G V₂} {ρ₃ : Representation ℤ G V₃} {f : IntertwiningMap ρ₁ ρ₂}
   {g : IntertwiningMap ρ₂ ρ₃}
 
-/-- **The Euler relation of the reduced torsion–reduction sequence.** For a short exact sequence
-`0 → V₁ → V₂ → V₃ → 0` of representations on abelian groups, tensoring the six-term sequence
-`0 → V₁[ℓ] → V₂[ℓ] → V₃[ℓ] → V₁ ⧸ ℓV₁ → V₂ ⧸ ℓV₂ → V₃ ⧸ ℓV₃ → 0` with `k` keeps it exact, since
-all its terms are killed by `ℓ`; so its odd-indexed and even-indexed reduction classes have the
-same sum. -/
+/-- *The Euler relation of the reduced torsion–reduction sequence.* For a short exact sequence
+$`0 \to V_1 \to V_2 \to V_3 \to 0` of representations on abelian groups, tensoring the six-term
+sequence
+$`0 \to V_1[\ell] \to V_2[\ell] \to V_3[\ell] \to V_1 / \ell V_1 \to V_2 / \ell V_2 \to V_3 / \ell V_3 \to 0`
+with {lean}`k` keeps it exact, since all its terms are killed by {lean}`ℓ`; so its odd-indexed and
+even-indexed reduction classes have the same sum. -/
 private theorem reductionK0_six_term (hfg : Exact f g) (hf : Injective f) (hg : Surjective g)
     [Module.Finite ℤ (Submodule.torsionBy ℤ V₁ ℓ)] [Module.Finite ℤ (Submodule.torsionBy ℤ V₂ ℓ)]
     [Module.Finite ℤ (Submodule.torsionBy ℤ V₃ ℓ)] [Module.Finite ℤ (QuotSMulTop (ℓ : ℤ) V₁)]
@@ -186,9 +196,10 @@ section Defect
 
 variable (G) (ℓ : ℕ)
 
-/-- **The lattice defect** `[k ⊗_ℤ (V ⧸ ℓV)] - [k ⊗_ℤ V[ℓ]]` of a `G`-module `V` with `V ⧸ ℓV`
-and `V[ℓ]` finite, in `G₀(k[G])`. At `k = 𝔽_ℓ` it is `[V ⧸ ℓV] - [V[ℓ]]`; it is additive in short
-exact sequences (`TauCeti.latticeDefect_add_of_exact`). -/
+/-- *The lattice defect* $`[k \otimes_{\mathbb{Z}} (V / \ell V)] - [k \otimes_{\mathbb{Z}} V[\ell]]`
+of a {lean}`G`-module {lean}`V` with $`V / \ell V` and $`V[\mathcal{l}]` finite, in $`G_0(k[G])`. At
+$`k = \mathbb{F}_{\mathcal{l}}` it is $`[V / \ell V] - [V[\ell]]`; it is additive in short exact
+sequences ({forward}`TauCeti.latticeDefect_add_of_exact`). -/
 noncomputable def latticeDefect (V : Type u) [AddCommGroup V] [DistribMulAction G V]
     [Finite (QuotSMulTop (ℓ : ℤ) V)] [Finite (Submodule.torsionBy ℤ V ℓ)] :
     ExactK0 (finiteModulesExactStructure k[G]) :=
@@ -197,7 +208,8 @@ noncomputable def latticeDefect (V : Type u) [AddCommGroup V] [DistribMulAction 
   reductionK0 k ((Representation.ofDistribMulAction ℤ G V).quotSMulTop ℓ) -
     reductionK0 k ((Representation.ofDistribMulAction ℤ G V).torsionBy ℓ)
 
-/-- The lattice defect is the difference of the reduction classes of `V ⧸ ℓV` and of `V[ℓ]`. -/
+/-- The lattice defect is the difference of the reduction classes of $`V / \ell V` and of
+$`V[\mathcal{l}]`. -/
 theorem latticeDefect_def (V : Type u) [AddCommGroup V] [DistribMulAction G V]
     [Finite (QuotSMulTop (ℓ : ℤ) V)] [Finite (Submodule.torsionBy ℤ V ℓ)] :
     haveI := AddMonoid.FG.to_moduleFinite_int (G := QuotSMulTop (ℓ : ℤ) V)
@@ -207,10 +219,10 @@ theorem latticeDefect_def (V : Type u) [AddCommGroup V] [DistribMulAction G V]
         reductionK0 k ((Representation.ofDistribMulAction ℤ G V).torsionBy ℓ) :=
   (rfl)
 
-/-- **The lattice defect is `[k ⊗_ℤ V] - [k ⊗_ℤ V[ℓ]]`** in characteristic `ℓ`: the reduction of
-`V ⧸ ℓV` in the definition of `TauCeti.latticeDefect` may be replaced by the reduction of `V`
-itself, which is then finitely generated over `k`
-(`TauCeti.finite_baseChange_of_finite_quotSMulTop`). -/
+/-- *The lattice defect is $`[k \otimes_{\mathbb{Z}} V] - [k \otimes_{\mathbb{Z}} V[\ell]]`* in
+characteristic {lean}`ℓ`: the reduction of $`V / \ell V` in the definition of
+{name}`TauCeti.latticeDefect` may be replaced by the reduction of {lean}`V` itself, which is then
+finitely generated over {lean}`k` ({name}`TauCeti.finite_baseChange_of_finite_quotSMulTop`). -/
 theorem latticeDefect_eq_reductionK0_sub [CharP k ℓ] (V : Type u) [AddCommGroup V]
     [DistribMulAction G V] [Finite (QuotSMulTop (ℓ : ℤ) V)]
     [Finite (Submodule.torsionBy ℤ V ℓ)] :
@@ -221,9 +233,10 @@ theorem latticeDefect_eq_reductionK0_sub [CharP k ℓ] (V : Type u) [AddCommGrou
   have := AddMonoid.FG.to_moduleFinite_int (G := QuotSMulTop (ℓ : ℤ) V)
   rw [latticeDefect_def, reductionK0_quotSMulTop k ℓ]
 
-/-- **Additivity of the lattice defect** (Neukirch–Schmidt–Wingberg (7.3.3)): for a short exact
-sequence `0 → A → B → C → 0` of `G`-modules whose reductions modulo `ℓ` and `ℓ`-torsion are finite,
-the defect of `B` is the sum of the defects of `A` and `C`. -/
+/-- *Additivity of the lattice defect* (Neukirch–Schmidt–Wingberg (7.3.3)): for a short exact
+sequence $`0 \to A \to B \to C \to 0` of {lean}`G`-modules whose reductions modulo {lean}`ℓ` and
+{lean}`ℓ`-torsion are finite, the defect of {lean}`B` is the sum of the defects of {lean}`A` and
+{lean}`C`. -/
 theorem latticeDefect_add_of_exact [Fact ℓ.Prime] {A B C : Type u} [AddCommGroup A]
     [DistribMulAction G A] [AddCommGroup B] [DistribMulAction G B] [AddCommGroup C]
     [DistribMulAction G C] (f : A →+[G] B) (g : B →+[G] C) (hf : Injective f)

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RepresentationTheory.GrothendieckGroup.Artinian
 
+set_option doc.verso true
+
 /-!
 # Composition factors detect Grothendieck classes
 
@@ -18,11 +20,12 @@ assert that the modules themselves are isomorphic.
 
 In particular, the criterion applies to finite group algebras over arbitrary fields, including
 characteristic dividing the group order. It uses the finite simple-class basis constructed in
-`TauCeti.RepresentationTheory.GrothendieckGroup.Artinian` and its Jordan–Hölder coordinate formula.
+{module}`TauCeti.RepresentationTheory.GrothendieckGroup.Artinian` and its Jordan–Hölder coordinate
+formula.
 
 ## References
 
-* Charles A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, II, §6.
+* Charles A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, II, §6.
 -/
 
 public section

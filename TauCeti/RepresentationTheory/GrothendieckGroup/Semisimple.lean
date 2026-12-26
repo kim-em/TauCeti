@@ -6,38 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.GrothendieckGroup.ExtEulerMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cartan and Ext-Euler matrices of a semisimple ring
 
-Let `A` be a semisimple ring, with finite exhaustive families of pairwise nonisomorphic
-indecomposable finitely generated projective modules `P i` and simple modules `S i`. Every
-`A`-module is semisimple, so each `P i` is itself simple, and every simple module is projective.
+Let $`A` be a semisimple ring, with finite exhaustive families of pairwise nonisomorphic
+indecomposable finitely generated projective modules $`P i` and simple modules $`S i`. Every
+$`A`-module is semisimple, so each $`P i` is itself simple, and every simple module is projective.
 
-* If each `P i` surjects onto `S i`, then `P i ≅ S i`, so the composition multiplicity
-  `[P j : S i]` is the Kronecker delta: the Cartan matrix `C` is the identity.
-* If `A` is an algebra over a field `k`, each `S i` is its own projective cover. Hence the
-  Ext-Euler characteristic `χ(S i, S j)` is the Hom dimension `dim_k Hom_A(S i, S j)`, which is
-  `dim_k End_A(S i)` on the diagonal and `0` off it by Schur's lemma: the Ext-Euler matrix `E` is
-  `diagonal (fun i ↦ dim_k End_A(S i))`.
+* If each $`P i` surjects onto $`S i`, then $`P i \cong S i`, so the composition multiplicity
+  $`[P j : S i]` is the Kronecker delta: the Cartan matrix $`C` is the identity.
+* If $`A` is an algebra over a field $`k`, each $`S i` is its own projective cover. Hence the
+  Ext-Euler characteristic $`\chi(S i, S j)` is the Hom dimension
+  $`\dim_k \operatorname{Hom}_A(S i, S j)`, which is $`\dim_k \operatorname{End}_A(S i)` on the
+  diagonal and $`0` off it by Schur's lemma: the Ext-Euler matrix $`E` is
+  $`\operatorname{diagonal}(i \mapsto \dim_k \operatorname{End}_A(S i))`.
 
-Both general identities of `TauCeti.RepresentationTheory.GrothendieckGroup.ExtEulerMatrix` thus
-become visible on the nose over a semisimple ring: `Cᵀ * E = diagonal (fun i ↦ dim_k End_A(S i))`
-with `C = 1`, and this is `1` only when every simple module is absolutely simple. Over a field
-that does not split the simple modules, the Ext-Euler matrix records the dimensions of the
-division algebras `End_A(S i)` rather than the integral multiplicity pairing.
+Both general identities of {module}`TauCeti.RepresentationTheory.GrothendieckGroup.ExtEulerMatrix`
+thus become visible on the nose over a semisimple ring:
+$`C^\top E = \operatorname{diagonal}(i \mapsto \dim_k \operatorname{End}_A(S i))` with $`C = 1`, and
+this is $`1` only when every simple module is absolutely simple. Over a field that does not split
+the simple modules, the Ext-Euler matrix records the dimensions of the division algebras
+$`\operatorname{End}_A(S i)` rather than the integral multiplicity pairing.
 
 ## Main results
 
-* `TauCeti.cartanMatrix_eq_one_of_isSemisimpleRing`: the Cartan matrix of a semisimple ring is
-  the identity when the families are indexed compatibly, i.e. each `P i` surjects onto `S i`.
-* `TauCeti.extEulerMatrix_eq_diagonal_of_isSemisimpleRing`: the Ext-Euler matrix of the simple
-  modules of a semisimple algebra is `diagonal (fun i ↦ dim_k End_A(S i))`.
+* {forward}`TauCeti.cartanMatrix_eq_one_of_isSemisimpleRing`: the Cartan matrix of a semisimple ring
+  is the identity when the families are indexed compatibly, i.e. each $`P i` surjects onto $`S i`.
+* {forward}`TauCeti.extEulerMatrix_eq_diagonal_of_isSemisimpleRing`: the Ext-Euler matrix of the
+  simple modules of a semisimple algebra is
+  $`\operatorname{diagonal}(i \mapsto \dim_k \operatorname{End}_A(S i))`.
 
 ## References
 
-* Peter Webb, *A Course in Finite Group Representation Theory*, Chapter 7, Section 7.4, for the
-  factor `dim_k End_A(S)` over a general field.
+* Peter Webb, _A Course in Finite Group Representation Theory_, Chapter 7, Section 7.4, for the
+  factor $`\dim_k \operatorname{End}_A(S)` over a general field.
 * Ibrahim Assem, Daniel Simson and Andrzej Skowroński, *Elements of the Representation Theory of
   Associative Algebras I*, Chapter III, Section 3, for the Cartan matrix and the Euler form.
 -/
@@ -60,11 +66,11 @@ variable (hPexhaustive : IsExhaustiveIndecomposableProjectiveFamily P)
 variable (hSnoniso : Pairwise fun i j ↦ IsEmpty ((S i : Type u) ≃ₗ[A] S j))
 variable (hSexhaustive : IsExhaustiveSimpleFamily S)
 
-/-- **The Cartan matrix of a semisimple ring is the identity when `P i ↠ S i` for each `i`.** If
-each indecomposable projective `P i` surjects onto the simple module `S i`, then `P i`, being
-simple, is isomorphic to `S i`, so the composition multiplicity `[P j : S i]` is `1` when `i = j`
-and `0` otherwise. Without this compatible indexing the Cartan matrix is only a permutation
-matrix. -/
+/-- *The Cartan matrix of a semisimple ring is the identity when $`P i \twoheadrightarrow S i` for
+each $`i`.* If each indecomposable projective $`P i` surjects onto the simple module $`S i`, then
+$`P i`, being simple, is isomorphic to $`S i`, so the composition multiplicity $`[P j : S i]` is
+$`1` when $`i = j` and $`0` otherwise. Without this compatible indexing the Cartan matrix is only a
+permutation matrix. -/
 theorem cartanMatrix_eq_one_of_isSemisimpleRing {f : ∀ i, (P i).obj →ₗ[A] (S i).obj}
     (hf : ∀ i, Function.Surjective (f i)) :
     cartanMatrix P S hind hPnoniso hPexhaustive hSnoniso hSexhaustive = 1 := by
@@ -84,11 +90,11 @@ theorem cartanMatrix_eq_one_of_isSemisimpleRing {f : ∀ i, (P i).obj →ₗ[A] 
     exact_mod_cast jordanHolderMultiplicity_eq_zero_of_isEmpty_linearEquiv_of_isSimpleModule _ this
 
 omit [Fintype I] in
-/-- **The Ext-Euler matrix of a semisimple algebra is diagonal.** Over a semisimple algebra `A`
-over a field `k`, every simple module is projective, so `χ(S i, S j)` is the Hom dimension
-`dim_k Hom_A(S i, S j)`; by Schur's lemma this is `dim_k End_A(S i)` when `i = j` and `0`
-otherwise. Over a field that does not split `S i`, the diagonal entry exceeds the multiplicity
-`[S i : S i] = 1`. -/
+/-- *The Ext-Euler matrix of a semisimple algebra is diagonal.* Over a semisimple algebra {lean}`A`
+over a field {lean}`k`, every simple module is projective, so $`\chi(S i, S j)` is the Hom dimension
+$`\dim_k \operatorname{Hom}_A(S i, S j)`; by Schur's lemma this is
+$`\dim_k \operatorname{End}_A(S i)` when $`i = j` and $`0` otherwise. Over a field that does not
+split $`S i`, the diagonal entry exceeds the multiplicity $`[S i : S i] = 1`. -/
 theorem extEulerMatrix_eq_diagonal_of_isSemisimpleRing {k : Type*} [Field k] [Algebra k A]
     (hadm : IsEulerAdmissibleOn.{u} k (ModuleCat.isFG A) (ModuleCat.isFG A)) :
     extEulerMatrix (ModuleCat.isFG A) (ModuleCat.isFG A)

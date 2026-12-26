@@ -14,68 +14,87 @@ import TauCeti.RepresentationTheory.GroupAlgebra.MatrixCoordinates
 import TauCeti.RingTheory.MvPolynomial.RestrictSupport
 import TauCeti.RingTheory.Noetherian.LinearMap
 import TauCeti.RingTheory.Valuation.AddValuation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ribet's lemma to first order over a discrete valuation ring
 
-Let `O` be a discrete valuation ring with valuation `v` and fraction field `K`, `L` an
-`O`-algebra, `J` a finite linear order, `u x : G →* M_σ(O)` (`x ∈ Y`, `Y` finite) representations
-of a monoid `G`, `S` an `O`-subalgebra of the families `Y → L[X_j : j ∈ J]` and `𝒥` an
-`S`-submodule that is a trace ideal (`TauCeti.IsTraceIdeal`) for the `u x g` read over `L`, for
-`p ≠ 0`, the tied elements `τ k`, `φ k` (`k ∈ J × Bool`) and the polynomials `ε j`. Suppose that:
+Let $`O` be a discrete valuation ring with valuation $`v` and fraction field $`K`, $`L` an
+$`O`-algebra, $`J` a finite linear order, $`u x`, monoid homomorphisms from $`G` to $`M_\sigma(O)`,
+($`x \in Y`, $`Y` finite) representations of a monoid $`G`, $`S` an $`O`-subalgebra of the families
+$`Y \to L[X_j : j \in J]` and $`\mathcal{J}` an $`S`-submodule that is a trace ideal
+({name}`TauCeti.IsTraceIdeal`) for the $`u(x, g)` read over $`L`, for $`p \ne 0`, the tied elements
+$`\tau k`, $`\varphi k` ($`k \in J \times \operatorname{Bool}`) and the polynomials
+$`\varepsilon j`. Suppose that:
 
-1. on `𝓧 ⊆ Y`, every `u x` is, after reindexing along `e`, the block sum of a representation
-   `ρ x` and of characters `ξ t` (`t` in a finite linear order `T`), with `ξ t₀ = 1`, and the image
-   of `ρ π` spans all matrices, for one `π ∈ 𝓧`;
-2. `γ x` acts on `ρ x` by a scalar `y x` with `y x - 1` a unit, and trivially on the characters;
-3. `ε j (ξ t (φ k)) ≡ 1` modulo `p`;
-4. `∏_{t' ≠ t} (ξ t a - ξ t' a)` divides `C` for every `t`, and `ty : J → T` is monotone;
-5. the Ribet cocycles of `ρ π` with values in `(K / O)^r` that vanish at the `τ k` and at `γ π`
-   have length at most `b₀`;
-6. the `δ v` are trivial on the characters and `o v (X) (X - 1)` kills every `u x (δ v)`;
-7. for each `t`, every module of character cocycles for `ξ t`, vanishing at the `δ v`, at `γ π`
-   and `a`, has triangle cost `({ty j = t}, C, b t)` and is detected by the `s i`.
+1. on $`\mathcal{X} \subseteq Y`, every $`u(x)` is, after reindexing along $`e`, the block sum of a
+   representation $`\rho x` and of characters $`\xi t` ($`t` in a finite linear order $`T`), with
+   $`\xi t_0 = 1`, and the image of $`\rho \pi` spans all matrices, for one $`\pi \in \mathcal{X}`;
+2. $`\gamma x` acts on $`\rho x` by a scalar $`y(x)` with $`y(x) - 1` a unit, and trivially on the
+   characters;
+3. $`\varepsilon(j)(\xi(t)(\varphi(k))) \equiv 1` modulo $`p`;
+4. $`\prod_{t' \ne t} (\xi t a - \xi t' a)` divides $`C` for every $`t`, and $`ty : J \to T` is
+   monotone;
+5. the Ribet cocycles of $`\rho \pi` with values in $`(K / O)^r` that vanish at the $`\tau k` and at
+   $`\gamma \pi` have length at most $`b_0`;
+6. the $`\delta v` are trivial on the characters and $`o(v)(X) \cdot (X - 1)` kills every
+   $`u(x)(\delta(v))`;
+7. for each $`t`, every module of character cocycles for $`\xi t`, vanishing at the $`\delta v`, at
+   $`\gamma \pi` and $`a`, has triangle cost $`(\{ty(j) = t\}, C, b(t))` and is detected by the
+   $`s(i)`.
 
-The main theorem `TauCeti.exists_isCommonRibetElement_addVal_le` gives a common Ribet element
-(`TauCeti.IsCommonRibetElement`) at `π` for the determinants `det (∑_g θ_g (u x g - 1))`
-(`θ : G →₀ O`), read over `L`, whose coefficient comes from some `c ∈ O` with
+The main theorem {forward}`TauCeti.exists_isCommonRibetElement_addVal_le` gives a common Ribet
+element ({name}`TauCeti.IsCommonRibetElement`) at $`\pi` for the determinants
+$`\det\left(\sum_g \theta_g (u(x, g) - 1)\right)` ($`\theta` a finitely supported function from $`G`
+to $`O`), read over $`L`, whose coefficient comes from some $`c \in O` with
 
-`v(c) ≤ b₀ + ∑_t b t + #T (∑_v v(o v (1)) + 2 #ι v(C)) + (#J + 1) v(C)`.
+$`v(c) \le b_0 + \sum_t b(t) + \#T \left(\sum_v v(o(v)(1)) + 2 \#\iota \, v(C)\right) + (\#J + 1) \, v(C)`.
 
 ## Proof
 
-The representations, the block and the characters extend to algebra maps on `R_J[G]`,
-`R_J = O[X_j]`, and finitely many `u · g - 1` give coordinates for all of them
-(`TauCeti.exists_finset_span_image_eq`); with the `δ v` and the `s i`, these are the generators.
-The block step (`TauCeti.exists_tiedRows_addVal_det_le_length_ribetCocycles`), applied to the
-block at `π` read at `X_j = 0`, gives a square matrix `B₀` of tied rows with
-`v(det ρ π(B₀)(0)) ≤ b₀`. The character step (`TauCeti.exists_tiedRows_det_map_eq`), with the
-elements of `R_J[G]` acting as `C` on one character and as `0` on the others
-(`TauCeti.exists_forall_algHom_apply_eq_ite_of_prod_sub_dvd`), gives for every character `t`
-weights `w t m` and square matrices whose weighted determinants are
-`Γ t * ∏_{ty j = t} X j + ζ t`. The gluing (`TauCeti.exists_ribet_element_sum_of_isTraceIdeal`)
-over all choices `i`, with weights `∏_t w t (i t)`, gives `f ∈ S` with value
-`C D(x) k^{#T} ∏_t (Γ t * ∏_{ty j = t} X j + ζ t)` at `x ∈ 𝓧`, read over `L`, where
-`D(x) = det ρ x(B₀)` and `k = (∏_v o v (1)) C^{#ι}`. Its coefficients at the monomials dividing
-`∏_j X j` vanish except at `∏_j X j` itself (`MvPolynomial.coeff_mul_prod_add_eq_ite`), where it is
-the constant term `c` of `C D(π) k^{#T} ∏_t Γ t`, and `f` is a common Ribet element by
-`TauCeti.isCommonRibetElement_det`, the trivial character fixing a basis vector of every `u x`.
+The representations, the block and the characters extend to algebra maps on $`R_J[G]`,
+$`R_J = O[X_j]`, and finitely many $`u \cdot g - 1` give coordinates for all of them
+({name}`TauCeti.exists_finset_span_image_eq`); with the $`\delta v` and the $`s(i)`, these are the
+generators. The block step ({name}`TauCeti.exists_tiedRows_addVal_det_le_length_ribetCocycles`),
+applied to the block at $`\pi` read at $`X_j = 0`, gives a square matrix $`B_0` of tied rows with
+$`v(\det \rho \pi(B_0)(0)) \le b_0`. The character step
+({name}`TauCeti.exists_tiedRows_det_map_eq`), with the elements of $`R_J[G]` acting as $`C` on one
+character and as $`0` on the others
+({name}`TauCeti.exists_forall_algHom_apply_eq_ite_of_prod_sub_dvd`), gives for every character $`t`
+weights $`w(t, m)` and square matrices whose weighted determinants are
+$`\Gamma(t) \cdot \prod_{ty(j) = t} X_j + \zeta(t)`. The gluing
+({name}`TauCeti.exists_ribet_element_sum_of_isTraceIdeal`) over all choices $`i`, with weights
+$`\prod_t w(t, i(t))`, gives $`f \in S` with value
+$`C \, D(x) \, k^{\#T} \prod_t \left(\Gamma(t) \cdot \prod_{ty(j) = t} X_j + \zeta(t)\right)` at
+$`x \in \mathcal{X}`, read over $`L`, where $`D(x) = \det \rho x(B_0)` and
+$`k = \left(\prod_v o(v)(1)\right) C^{\#\iota}`. Its coefficients at the monomials dividing
+$`\prod_j X j` vanish except at $`\prod_j X j` itself
+({name}`MvPolynomial.coeff_mul_prod_add_eq_ite`), where it is the constant term $`c` of
+$`C \, D(\pi) \, k^{\#T} \prod_t \Gamma(t)`, and $`f` is a common Ribet element by
+{name}`TauCeti.isCommonRibetElement_det`, the trivial character fixing a basis vector of every
+$`u(x)`.
 
 ## References
 
-* K. A. Ribet, *A modular construction of unramified p-extensions of `ℚ(μ_p)`*, Invent. Math.
-  **34** (1976), 151–162.
-* J. Bellaïche and G. Chenevier, *Families of Galois representations and Selmer groups*,
-  Astérisque **324** (2009), Chapter 1.
+* K. A. Ribet, _A modular construction of unramified p-extensions of $`\mathbb{Q}(\mu_p)`_, Invent.
+  Math. *34* (1976), 151–162.
+* J. Bellaïche and G. Chenevier, _Families of Galois representations and Selmer groups_,
+  Astérisque *324* (2009), Chapter 1.
 
 ## Provenance
 
-The statement and the gluing follow `New.Selmer.exists_isCommonRibetElement_addVal_le` (file
-`src/New/Congruences/FirstOrder/RibetLemma.lean`) in grh-lean
-(https://github.com/lsernau/grh-lean, at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC). Here the representations are monoid homomorphisms
-over `O`, the coordinates come from the noetherianity of `O`, and the leading coefficient is read
-off by `MvPolynomial.coeff_mul_prod_add_eq_ite`.
+The statement and the gluing follow the theorem of the same name in the namespace New.Selmer (file
+[src/New/Congruences/FirstOrder/RibetLemma.lean][RibetLemma]) in grh-lean
+(https://github.com/lsernau/grh-lean, at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC). Here the representations are monoid homomorphisms over $`O`, the coordinates come from the
+noetherianity of $`O`, and the leading coefficient is read off by
+{name}`MvPolynomial.coeff_mul_prod_add_eq_ite`.
+
+[RibetLemma]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/RibetLemma.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -91,8 +110,9 @@ variable {O G J Y σ : Type*} [CommRing O] [Monoid G] [Fintype σ] [DecidableEq 
   {u : Y → G → Matrix σ σ O}
   {U : Y → (MvPolynomial J O)[G] →ₐ[MvPolynomial J O] Matrix σ σ (MvPolynomial J O)}
 
-/-- The Ribet cocycles relative to the family `(U x g - 1)_x` of the extensions `U x` are those
-relative to the family `(u x g - 1)_x` over `O`: reading matrices over `R_J` is injective. -/
+/-- The Ribet cocycles relative to the family $`(U x g - 1)_x` of the extensions $`U(x)` are those
+relative to the family $`(u x g - 1)_x` over {lean}`O`: reading matrices over $`R_J` is injective.
+-/
 private theorem ribetCocycles_map_sub_one {A V : Type*} [Semiring A] [Algebra O A]
     [AddCommMonoid V] [Module A V] [Module O V] [IsScalarTower O A V]
     (hU : ∀ x g, U x (single g 1) = (u x g).map (algebraMap O (MvPolynomial J O))) (ρ : G → A)
@@ -111,10 +131,11 @@ private theorem ribetCocycles_map_sub_one {A V : Type*} [Semiring A] [Algebra O 
       map_sub, map_one, AlgHom.mapMatrix_apply, Algebra.coe_ofId, hU]
   rw [hw, ribetCocycles_comp_of_injective hF]
 
-/-- **Coordinates for the generators.** Over a noetherian ring and for finitely many `x`, there
-are finitely many `g ∈ s₀` such that, with any further generators `δ v` and `s i`, some `z h`
-gives coordinates of every `u x h - 1` in the `u x (gen i) - 1`; read in `R_J[G]`, `z h` gives
-coordinates of `h - 1` in the `gen i - 1` up to an element that every `U x` kills. -/
+/-- *Coordinates for the generators.* Over a noetherian ring and for finitely many $`x`, there are
+finitely many $`g \in s_0` such that, with any further generators $`\delta v` and $`s(i)`, some
+$`z(h)` gives coordinates of every $`u(x, h) - 1` in the $`u(x, \operatorname{gen}(i)) - 1`; read in
+$`R_J[G]`, $`z(h)` gives coordinates of $`h - 1` in the $`\operatorname{gen}(i) - 1` up to an
+element that every $`U(x)` kills. -/
 private theorem exists_sub_one_eq_sum [IsNoetherianRing O] [Finite Y] {W ι : Type*} [Fintype W]
     [Fintype ι] (hU : ∀ x g, U x (single g 1) = (u x g).map (algebraMap O (MvPolynomial J O)))
     (δ : W → G) (s : ι → G) :
@@ -145,11 +166,12 @@ private theorem exists_sub_one_eq_sum [IsNoetherianRing O] [Finite Y] {W ι : Ty
           map_one, hΦ]
     _ = 0 := by rw [← hz, sub_self, map_zero]
 
-/-- **The block step over `O`.** Let `z h` give coordinates of every `h - 1` in the `gen i - 1`
-modulo the tie ideal of the tied normalizer of `(γ, a, c₁)`, and let `ψ` extend a representation
-`ρ` over `O` whose image spans all matrices, under which `γ` acts by a scalar `y` with
-`c₁ (y - 1) = 1`. If the Ribet cocycles of `ρ` vanishing at the `τ k` and at `γ` have length at
-most `b₀`, then some square matrix `B` of tied rows has `v(det ψ(B)(0)) ≤ b₀`. -/
+/-- *The block step over {lean}`O`.* Let $`z(h)` give coordinates of every $`h - 1` in the
+$`\operatorname{gen}(i) - 1` modulo the tie ideal of the tied normalizer of $`(\gamma, a, c_1)`, and
+let {lean}`ψ` extend a representation {lean}`ρ` over {lean}`O` whose image spans all matrices, under
+which {lean}`γ` acts by a scalar {lean}`y` with $`c_1 (y - 1) = 1`. If the Ribet cocycles of
+{lean}`ρ` vanishing at the $`\tau k` and at {lean}`γ` have length at most {lean}`b₀`, then some
+square matrix $`B` of tied rows has $`v(\det \psi(B)(0)) \le b_0`. -/
 private theorem exists_tiedRows_addVal_constantCoeff_det_le [IsDomain O]
     [IsDiscreteValuationRing O] {K : Type*} [Field K] [Algebra O K] [IsFractionRing O K]
     {I ι r : Type*} [Fintype ι] [DecidableEq ι] [Fintype r] [DecidableEq r] {p : O} {κ : I → J}
@@ -200,12 +222,14 @@ private theorem exists_tiedRows_addVal_constantCoeff_det_le [IsDomain O]
 
 end Stages
 
-/-- **Common Ribet elements from triangular products.** Let `𝒥` contain, with `f ∈ S`, the
-products of `f` with the determinants `det (∑_g θ_g (u x g - 1))`, read over `L`, and let every
-`u x`, `x ∈ 𝓧`, be the block sum of `ρ x` and of characters `ξ t`, with `ξ t₀ = 1`. If, at every
-`x ∈ 𝓧`, `f x` is the image of `F x * ∏_t (Γ t * ∏_{ty j = t} X j + ζ t)`, where every
-`ζ t * ∏_{ty j < t} X j` has no monomial dividing `∏_j X j`, then `f` is a common Ribet element
-for these determinants at `π`, with coefficient the constant term of `F π * ∏_t Γ t`. -/
+/-- *Common Ribet elements from triangular products.* Let {lean}`𝒥` contain, with $`f \in S`, the
+products of {lean}`f` with the determinants $`\det\left(\sum_g \theta_g (u(x, g) - 1)\right)`, read
+over {lean}`L`, and let every $`u(x)`, $`x \in \mathcal{X}`, be the block sum of $`\rho x` and of
+characters $`\xi t`, with {lean}`ξ t₀ = 1`. If, at every $`x \in \mathcal{X}`, $`f(x)` is the image
+of $`F(x) \cdot \prod_t \left(\Gamma(t) \cdot \prod_{ty(j) = t} X_j + \zeta(t)\right)`, where every
+$`\zeta(t) \cdot \prod_{ty(j) < t} X_j` has no monomial dividing $`\prod_j X j`, then {lean}`f` is a
+common Ribet element for these determinants at {lean}`π`, with coefficient the constant term of
+$`F(\pi) \cdot \prod_t \Gamma(t)`. -/
 private theorem isCommonRibetElement_of_forall_eq_map {O L Y G J T σ r : Type*} [CommRing O]
     [CommRing L] [Algebra O L] [Monoid G] [Fintype J] [Fintype T] [LinearOrder T]
     [Fintype σ] [DecidableEq σ] {S : Subalgebra O (Y → MvPolynomial J L)}
@@ -250,10 +274,11 @@ private theorem isCommonRibetElement_of_forall_eq_map {O L Y G J T σ r : Type*}
       MvPolynomial.coeff_mul_prod_add_eq_ite ty _ hζ le_rfl]
     simp
 
-/-- **The valuation of the leading coefficient.** If `v(D(0)) ≤ b₀` and every
-`v(Γ t (0)) ≤ b t + (#{j | ty j = t} + #ι) v(C)`, then the constant term of
-`C D ((∏_v o v) C^{#ι})^{#T} ∏_t Γ t` has valuation at most
-`b₀ + ∑_t b t + #T (∑_v v(o v) + 2 #ι v(C)) + (#J + 1) v(C)`. -/
+/-- *The valuation of the leading coefficient.* If $`v(D(0)) \le b_0` and every
+$`v(\Gamma(t)(0)) \le b(t) + (\#\{j \mid ty(j) = t\} + \#\iota) \, v(C)`, then the constant term of
+$`C \, D \left(\left(\prod_v o(v)\right) C^{\#\iota}\right)^{\#T} \prod_t \Gamma(t)` has valuation
+at most
+$`b_0 + \sum_t b(t) + \#T \left(\sum_v v(o(v)) + 2 \#\iota \, v(C)\right) + (\#J + 1) \, v(C)`. -/
 private theorem addVal_constantCoeff_le {O J T W : Type*} [CommRing O] [IsDomain O]
     [IsDiscreteValuationRing O] [Fintype J] [Fintype T] [DecidableEq T] [Fintype W] (n : ℕ)
     (ty : J → T) (C : O) (o : W → O) {D : MvPolynomial J O} {Γ : T → MvPolynomial J O}
@@ -282,18 +307,22 @@ private theorem addVal_constantCoeff_le {O J T W : Type*} [CommRing O] [IsDomain
         push_cast
         ring
 
-/-- **Ribet's lemma to first order.** Let `O` be a discrete valuation ring with fraction field `K`
-and `𝒥` a trace ideal for the representations `u x : G →* M_σ(O)` (`x ∈ Y` finite), read over
-`L`. Suppose that on `𝓧 ⊆ Y` every `u x` is the block sum, along `e`, of `ρ x` and of characters
-`ξ t` with `ξ t₀ = 1`, that the image of `ρ π` spans all matrices, that `γ x` acts on `ρ x` by a
-scalar `y x` with `y x - 1` a unit and trivially on the characters, that `ε j (ξ t (φ k)) ≡ 1`
-modulo `p ≠ 0`, that `∏_{t' ≠ t} (ξ t a - ξ t' a)` divides `C`, that the Ribet cocycles of `ρ π`
-vanishing at the `τ k` and at `γ π` have length at most `b₀`, that the `δ v` are trivial on the
-characters with `o v (X) (X - 1)` killing every `u x (δ v)`, and that every module of character
-cocycles for `ξ t` has triangle cost `({ty j = t}, C, b t)` and is detected by the `s i`. Then the
-determinants `det (∑_g θ_g (u x g - 1))`, read over `L`, have a common Ribet element at `π` with
-coefficient the image of some `c ∈ O` with
-`v(c) ≤ b₀ + ∑_t b t + #T (∑_v v(o v (1)) + 2 #ι v(C)) + (#J + 1) v(C)`. -/
+/-- *Ribet's lemma to first order.* Let {lean}`O` be a discrete valuation ring with fraction field
+{lean}`K` and {lean}`𝒥` a trace ideal for the representations $`u x`, monoid homomorphisms from $`G`
+to $`M_\sigma(O)`, ($`x \in Y` finite), read over {lean}`L`. Suppose that on
+$`\mathcal{X} \subseteq Y` every $`u(x)` is the block sum, along {lean}`e`, of $`\rho x` and of
+characters $`\xi t` with {lean}`ξ t₀ = 1`, that the image of {lean}`ρ π` spans all matrices, that
+$`\gamma x` acts on $`\rho x` by a scalar $`y(x)` with $`y(x) - 1` a unit and trivially on the
+characters, that $`\varepsilon(j)(\xi(t)(\varphi(k))) \equiv 1` modulo $`p \ne 0`, that
+$`\prod_{t' \ne t} (\xi t a - \xi t' a)` divides {lean}`C`, that the Ribet cocycles of {lean}`ρ π`
+vanishing at the $`\tau k` and at {lean}`γ π` have length at most {lean}`b₀`, that the $`\delta v`
+are trivial on the characters with $`o(v)(X) \cdot (X - 1)` killing every $`u(x)(\delta(v))`, and
+that every module of character cocycles for $`\xi t` has triangle cost $`(\{ty(j) = t\}, C, b(t))`
+and is detected by the $`s(i)`. Then the determinants
+$`\det\left(\sum_g \theta_g (u(x, g) - 1)\right)`, read over {lean}`L`, have a common Ribet element
+at {lean}`π` with coefficient the image of some $`c \in O` with
+$`v(c) \le b_0 + \sum_t b(t) + \#T \left(\sum_v v(o(v)(1)) + 2 \#\iota \, v(C)\right) + (\#J + 1) \, v(C)`.
+-/
 theorem exists_isCommonRibetElement_addVal_le {O L Y G J W T σ r ι : Type*} [CommRing O]
     [IsDomain O] [IsDiscreteValuationRing O] [CommRing L] [Algebra O L] [Monoid G] [Finite Y]
     [Fintype J] [LinearOrder J] [Fintype W] [Fintype T] [LinearOrder T]

@@ -16,62 +16,72 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.Group.Abs
 import Mathlib.Data.Finset.Max
 import Mathlib.Data.Fintype.EquivFin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weights of regular parameters
 
-A highest weight of the compact unitary group `U(n)` is given by column multiplicities and a
-power of the determinant: `κ h` columns of height `h` for `0 < h < n`, and the `e`-th power of the
-determinant. Its entry at the position `p` (counted from `0`) is
-`μ p = e + ∑_{p < h < n} κ h` (`TauCeti.columnHighestWeight`), a weakly decreasing sequence of
-integers (`TauCeti.columnHighestWeight_antitone`), and twice its Harish-Chandra parameter `μ + ρ`
-has the entries `2 μ p + n - 1 - 2 p` (`TauCeti.doubledHCParameter`), a strictly decreasing
-sequence of integers (`TauCeti.doubledHCParameter_strictAnti`) of the parity of `n - 1`. A vector
-`l : ι → ℤ`, with `card ι = n`, is the doubled parameter of `(κ, e)`
-(`TauCeti.IsDoubledHCParameter`) if it lists these entries in some order; the entries at the
-positions `p < n` themselves form one (`TauCeti.isDoubledHCParameter_doubledHCParameter`).
-The permutation of the entries can be supplied as an explicit bijection
-(`TauCeti.IsDoubledHCParameter.exists_equiv`).
+A highest weight of the compact unitary group $`U(n)` is given by column multiplicities and a power
+of the determinant: $`\kappa h` columns of height $`h` for $`0 < h < n`, and the $`e`-th power of
+the determinant. Its entry at the position $`p` (counted from $`0`) is
+$`\mu p = e + \sum_{p < h < n} \kappa h` ({forward}`TauCeti.columnHighestWeight`), a weakly
+decreasing sequence of integers ({forward}`TauCeti.columnHighestWeight_antitone`), and twice its
+Harish-Chandra parameter $`\mu + \rho` has the entries $`2 \mu p + n - 1 - 2 p`
+({forward}`TauCeti.doubledHCParameter`), a strictly decreasing sequence of integers
+({forward}`TauCeti.doubledHCParameter_strictAnti`) of the parity of $`n - 1`. A vector
+$`l : \iota \to \mathbb{Z}`, with $`\operatorname{card} \iota = n`, is the doubled parameter of
+$`(\kappa, e)` ({forward}`TauCeti.IsDoubledHCParameter`) if it lists these entries in some order;
+the entries at the positions $`p < n` themselves form one
+({forward}`TauCeti.isDoubledHCParameter_doubledHCParameter`). The permutation of the entries can be
+supplied as an explicit bijection ({forward}`TauCeti.IsDoubledHCParameter.exists_equiv`).
 
-The doubled Harish-Chandra parameters of the discrete series of a unitary group `U(p, q)` with a
-gap, the regular parameters, have distinct entries of the parity of `n - 1`. This file shows that
+The doubled Harish-Chandra parameters of the discrete series of a unitary group $`U(p, q)` with a
+gap, the regular parameters, have distinct entries of the parity of $`n - 1`. This file shows that
 every such vector is the doubled parameter of an explicit weight, with prescribed columns of the
-heights above `n` and control of the determinant power from below
-(`TauCeti.exists_isDoubledHCParameter_of_le`): each multiplicity `κ h`, `0 < h < n`, is half the
-gap between consecutive entries of the sorted vector, less one, and `κ n` is half the gap between
-the least entry and `2 e₀ + 1 - n`. Conversely a bound `β` on the entries of the
-parameter bounds the weight: it has at most `n · β` boxes in the columns of height below `n`
-(`TauCeti.IsDoubledHCParameter.boxesBelow_le`), and its determinant power has absolute value at
-most `β` (`TauCeti.IsDoubledHCParameter.abs_le`).
+heights above $`n` and control of the determinant power from below
+({forward}`TauCeti.exists_isDoubledHCParameter_of_le`): each multiplicity $`\kappa h`, $`0 < h < n`,
+is half the gap between consecutive entries of the sorted vector, less one, and $`\kappa n` is half
+the gap between the least entry and $`2 e_0 + 1 - n`. Conversely a bound $`\beta` on the entries of
+the parameter bounds the weight: it has at most $`n \cdot \beta` boxes in the columns of height
+below $`n` ({forward}`TauCeti.IsDoubledHCParameter.boxesBelow_le`), and its determinant power has
+absolute value at most $`\beta` ({forward}`TauCeti.IsDoubledHCParameter.abs_le`).
 
 In the application the weights form a family indexed by the infinite places of a CM field, and
-the box bound is summed over the places (`TauCeti.sum_boxesBelow_le`).
+the box bound is summed over the places ({forward}`TauCeti.sum_boxesBelow_le`).
 
 ## Main declarations
 
-* `TauCeti.columnHighestWeight`, `TauCeti.doubledHCParameter`: the highest weight and its doubled
-  Harish-Chandra parameter.
-* `TauCeti.IsDoubledHCParameter`: `l` lists the doubled parameter of `(κ, e)`, and
-  `TauCeti.isDoubledHCParameter_doubledHCParameter`: the doubled parameter listed by position.
-* `TauCeti.IsDoubledHCParameter.image_univ_eq`: the entries of a doubled parameter are those of
-  the standard sequence, and `TauCeti.IsDoubledHCParameter.even_add_card_sub_one`: they have the
-  parity of `n - 1`.
-* `TauCeti.boxesBelow`: the number of boxes in the columns of height below `n`.
-* `TauCeti.exists_isDoubledHCParameter_of_le`, `TauCeti.exists_isDoubledHCParameter`: every vector
-  with distinct entries of the parity of `n - 1` is a doubled parameter.
-* `TauCeti.IsDoubledHCParameter.boxesBelow_le`, `TauCeti.IsDoubledHCParameter.abs_le`: bounds on the
-  weight by the entries of its parameter.
+* {forward}`TauCeti.columnHighestWeight`, {forward}`TauCeti.doubledHCParameter`: the highest weight
+  and its doubled Harish-Chandra parameter.
+* {forward}`TauCeti.IsDoubledHCParameter`: $`l` lists the doubled parameter of $`(\kappa, e)`, and
+  {forward}`TauCeti.isDoubledHCParameter_doubledHCParameter`: the doubled parameter listed by
+  position.
+* {forward}`TauCeti.IsDoubledHCParameter.image_univ_eq`: the entries of a doubled parameter are
+  those of the standard sequence, and {forward}`TauCeti.IsDoubledHCParameter.even_add_card_sub_one`:
+  they have the parity of $`n - 1`.
+* {forward}`TauCeti.boxesBelow`: the number of boxes in the columns of height below $`n`.
+* {forward}`TauCeti.exists_isDoubledHCParameter_of_le`,
+  {forward}`TauCeti.exists_isDoubledHCParameter`: every vector with distinct entries of the parity
+  of $`n - 1` is a doubled parameter.
+* {forward}`TauCeti.IsDoubledHCParameter.boxesBelow_le`,
+  {forward}`TauCeti.IsDoubledHCParameter.abs_le`: bounds on the weight by the entries of its
+  parameter.
 
 ## References
 
-* Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
-  Anthropic, PBC), `src/New/Determinant/AuxiliaryForms/RegularParameters.lean`:
-  `New.Exchange.exists_isHCParam_of_hasGap`, `New.Exchange.exists_isHCParam_of_le`,
-  `New.Exchange.boxes_le_card_mul_of_isHCParam` and `New.Exchange.natAbs_le_of_isHCParam`, with
-  the definitions `New.hcParameter` and `New.IsHCParam` of
-  `src/Lib/GLn/SchurModule/SchurOrthogonality.lean`.
-* A. W. Knapp, *Representation Theory of Semisimple Groups*, Princeton University Press (1986),
-  §IX.7 (Harish-Chandra parameters of discrete series and their lowest `K`-types).
+* Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
+  PBC),
+  [src/New/Determinant/AuxiliaryForms/RegularParameters.lean](https://github.com/lsernau/grh-lean/blob/main/src/New/Determinant/AuxiliaryForms/RegularParameters.lean):
+  the source's lemma that a gap yields a Harish-Chandra parameter, the source's lemma producing a
+  Harish-Chandra parameter from an inequality, the source's bound on the number of boxes by a
+  cardinality product for Harish-Chandra parameters and the source's bound on the absolute values of
+  the entries of a Harish-Chandra parameter, with the definitions the source's definition of the
+  Harish-Chandra parameter and the source's predicate for Harish-Chandra parameters of
+  [src/Lib/GLn/SchurModule/SchurOrthogonality.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/GLn/SchurModule/SchurOrthogonality.lean).
+* A. W. Knapp, _Representation Theory of Semisimple Groups_, Princeton University Press (1986),
+  §IX.7 (Harish-Chandra parameters of discrete series and their lowest $`K`-types).
 -/
 
 public section
@@ -80,46 +90,46 @@ open Finset
 
 namespace TauCeti
 
-/-- The entry at the position `p` (counted from `0`) of the highest weight of `U(n)` with `κ h`
-columns of height `h` (`0 < h < n`) and the `e`-th power of the determinant:
-`e + ∑_{p < h < n} κ h`. -/
+/-- The entry at the position {lean}`p` (counted from $`0`) of the highest weight of $`U(n)` with
+$`\kappa h` columns of height $`h` ($`0 < h < n`) and the {lean}`e`-th power of the determinant:
+$`e + \sum_{p < h < n} \kappa h`. -/
 def columnHighestWeight (n : ℕ) (κ : ℕ → ℕ) (e : ℤ) (p : ℕ) : ℤ :=
   e + ∑ h ∈ Ioo p n, (κ h : ℤ)
 
-/-- The entry at the position `p` (counted from `0`) of twice the Harish-Chandra parameter
-`μ + ρ` of the highest weight `μ` of `U(n)` with column multiplicities `κ` and determinant power
-`e`: `2 μ p + n - 1 - 2 p`. -/
+/-- The entry at the position {lean}`p` (counted from $`0`) of twice the Harish-Chandra parameter
+$`\mu + \rho` of the highest weight $`\mu` of $`U(n)` with column multiplicities {lean}`κ` and
+determinant power {lean}`e`: $`2 \mu p + n - 1 - 2 p`. -/
 def doubledHCParameter (n : ℕ) (κ : ℕ → ℕ) (e : ℤ) (p : ℕ) : ℤ :=
   2 * columnHighestWeight n κ e p + n - 1 - 2 * p
 
-/-- `l : ι → ℤ` lists twice the Harish-Chandra parameter of the weight `(κ, e)` of `U(card ι)` in
-some order: its entries are distinct, and each is the entry of `doubledHCParameter` at some
-position `p < card ι`. -/
+/-- $`l : \iota \to \mathbb{Z}` lists twice the Harish-Chandra parameter of the weight
+$`(\kappa, e)` of $`U(\operatorname{card} \iota)` in some order: its entries are distinct, and each
+is the entry of {name}`doubledHCParameter` at some position $`p < \operatorname{card} \iota`. -/
 def IsDoubledHCParameter {ι : Type*} [Fintype ι] (κ : ℕ → ℕ) (e : ℤ) (l : ι → ℤ) : Prop :=
   l.Injective ∧ ∀ i, ∃ p < Fintype.card ι, l i = doubledHCParameter (Fintype.card ι) κ e p
 
-/-- The number of boxes in the columns of height below `n` of a diagram with `κ h` columns of
-height `h`. -/
+/-- The number of boxes in the columns of height below {lean}`n` of a diagram with $`\kappa h`
+columns of height $`h`. -/
 def boxesBelow (n : ℕ) (κ : ℕ → ℕ) : ℕ :=
   ∑ h ∈ range n, h * κ h
 
-/-- Unfolds `IsDoubledHCParameter`. -/
+/-- Unfolds {name}`IsDoubledHCParameter`. -/
 theorem isDoubledHCParameter_iff {ι : Type*} [Fintype ι] {κ : ℕ → ℕ} {e : ℤ} {l : ι → ℤ} :
     IsDoubledHCParameter κ e l ↔
       l.Injective ∧ ∀ i, ∃ p < Fintype.card ι, l i = doubledHCParameter (Fintype.card ι) κ e p := by
   rw [IsDoubledHCParameter]
 
-/-- Unfolds `columnHighestWeight`. -/
+/-- Unfolds {name}`columnHighestWeight`. -/
 theorem columnHighestWeight_def (n : ℕ) (κ : ℕ → ℕ) (e : ℤ) (p : ℕ) :
     columnHighestWeight n κ e p = e + ∑ h ∈ Ioo p n, (κ h : ℤ) := by
   rw [columnHighestWeight]
 
-/-- Unfolds `doubledHCParameter`. -/
+/-- Unfolds {name}`doubledHCParameter`. -/
 theorem doubledHCParameter_def (n : ℕ) (κ : ℕ → ℕ) (e : ℤ) (p : ℕ) :
     doubledHCParameter n κ e p = 2 * columnHighestWeight n κ e p + n - 1 - 2 * p := by
   rw [doubledHCParameter]
 
-/-- Unfolds `boxesBelow`. -/
+/-- Unfolds {name}`boxesBelow`. -/
 theorem boxesBelow_def (n : ℕ) (κ : ℕ → ℕ) : boxesBelow n κ = ∑ h ∈ range n, h * κ h := by
   rw [boxesBelow]
 
@@ -128,29 +138,30 @@ theorem doubledHCParameter_eq (n : ℕ) (κ : ℕ → ℕ) (e : ℤ) (p : ℕ) :
     doubledHCParameter n κ e p = 2 * (e + ∑ h ∈ Ioo p n, (κ h : ℤ)) + n - 1 - 2 * p := by
   rw [doubledHCParameter_def, columnHighestWeight_def]
 
-/-- The last entry of the doubled parameter, at the position `n - 1`, is `2 e + 1 - n`. -/
+/-- The last entry of the doubled parameter, at the position $`n - 1`, is {lean}`2 * e + 1 - n`. -/
 theorem doubledHCParameter_sub_one {n : ℕ} (hn : 0 < n) (κ : ℕ → ℕ) (e : ℤ) :
     doubledHCParameter n κ e (n - 1) = 2 * e + 1 - n := by
   have h_empty : Ioo (n - 1) n = ∅ := by grind
   rw [doubledHCParameter_eq, h_empty, sum_empty]
   omega
 
-/-- The entry at the position `p < n` of the doubled parameter exceeds the last one by twice the
-row `∑_{p < h < n} κ h` plus `2 (n - 1 - p)`. -/
+/-- The entry at the position $`p < n` of the doubled parameter exceeds the last one by twice the
+row $`\sum_{p < h < n} \kappa h` plus {lean}`2 * ((n : ℤ) - 1 - p)`. -/
 theorem doubledHCParameter_sub_doubledHCParameter_sub_one {n p : ℕ} (hp : p < n) (κ : ℕ → ℕ)
     (e : ℤ) : doubledHCParameter n κ e p - doubledHCParameter n κ e (n - 1) =
       2 * ∑ h ∈ Ioo p n, (κ h : ℤ) + 2 * ((n : ℤ) - 1 - p) := by
   rw [doubledHCParameter_sub_one (by omega), doubledHCParameter_eq]
   omega
 
-/-- The highest weight `columnHighestWeight n κ e` is weakly decreasing in the position. -/
+/-- The highest weight {lean}`columnHighestWeight n κ e` is weakly decreasing in the position. -/
 theorem columnHighestWeight_antitone (n : ℕ) (κ : ℕ → ℕ) (e : ℤ) :
     Antitone (columnHighestWeight n κ e) := fun p q hpq ↦ by
   rw [columnHighestWeight_def, columnHighestWeight_def]
   exact add_le_add_right (sum_le_sum_of_subset_of_nonneg (Ioo_subset_Ioo_left hpq)
     fun _ _ _ ↦ Int.natCast_nonneg _) e
 
-/-- Row `q` of `columnHighestWeight n κ e` exceeds row `q + 1` by `κ (q + 1)` for `q + 1 < n`. -/
+/-- Row {lean}`q` of {lean}`columnHighestWeight n κ e` exceeds row $`q + 1` by {lean}`κ (q + 1)` for
+$`q + 1 < n`. -/
 theorem columnHighestWeight_eq_columnHighestWeight_succ_add {n q : ℕ} (hq : q + 1 < n)
     (κ : ℕ → ℕ) (e : ℤ) :
     columnHighestWeight n κ e q = columnHighestWeight n κ e (q + 1) + κ (q + 1) := by
@@ -159,27 +170,29 @@ theorem columnHighestWeight_eq_columnHighestWeight_succ_add {n q : ℕ} (hq : q 
   rw [columnHighestWeight_def, columnHighestWeight_def, hIoo, sum_insert (by simp)]
   omega
 
-/-- Whenever `n ≤ q + 1`, `Ioo q n` is empty and `columnHighestWeight n κ e q = e`. -/
+/-- Whenever $`n \le q + 1`, {lean}`Ioo q n` is empty and {lean}`columnHighestWeight n κ e q = e`.
+-/
 theorem columnHighestWeight_eq_of_le_succ {n q : ℕ} (hq : n ≤ q + 1) (κ : ℕ → ℕ) (e : ℤ) :
     columnHighestWeight n κ e q = e := by
   have hIoo : Ioo q n = ∅ := eq_empty_of_forall_notMem (by simp; omega)
   rw [columnHighestWeight_def, hIoo, sum_empty, add_zero]
 
-/-- The doubled parameter `doubledHCParameter n κ e` is strictly decreasing in the position. -/
+/-- The doubled parameter {lean}`doubledHCParameter n κ e` is strictly decreasing in the position.
+-/
 theorem doubledHCParameter_strictAnti (n : ℕ) (κ : ℕ → ℕ) (e : ℤ) :
     StrictAnti (doubledHCParameter n κ e) := fun p q hpq ↦ by
   have h_weight := columnHighestWeight_antitone n κ e hpq.le
   rw [doubledHCParameter_def, doubledHCParameter_def]
   omega
 
-/-- The doubled parameter sees only the columns of height below `n`. -/
+/-- The doubled parameter sees only the columns of height below {lean}`n`. -/
 theorem doubledHCParameter_congr {n : ℕ} {κ κ' : ℕ → ℕ} (h : ∀ k < n, κ k = κ' k) (e : ℤ)
     (p : ℕ) : doubledHCParameter n κ e p = doubledHCParameter n κ' e p := by
   rw [doubledHCParameter_eq, doubledHCParameter_eq,
     sum_congr rfl fun k hk => by rw [h k (mem_Ioo.mp hk).2]]
 
-/-- The boxes of the columns of height below `n`, counted by rows: the row `p` has
-`∑_{p < h < n} κ h` boxes. -/
+/-- The boxes of the columns of height below {lean}`n`, counted by rows: the row $`p` has
+$`\sum_{p < h < n} \kappa h` boxes. -/
 theorem boxesBelow_eq_sum_sum_Ioo (n : ℕ) (κ : ℕ → ℕ) :
     boxesBelow n κ = ∑ p ∈ range n, ∑ h ∈ Ioo p n, κ h := by
   induction n with
@@ -191,8 +204,8 @@ theorem boxesBelow_eq_sum_sum_Ioo (n : ℕ) (κ : ℕ → ℕ) :
     rw [boxesBelow_def, sum_range_succ, ← boxesBelow_def, ih, sum_range_succ]
     simp [sum_congr rfl h_row, sum_add_distrib]
 
-/-- The entries of the doubled parameter of `(κ, e)` at the positions `p < n`, listed by position,
-form a doubled parameter of `(κ, e)`. -/
+/-- The entries of the doubled parameter of $`(\kappa, e)` at the positions $`p < n`, listed by
+position, form a doubled parameter of $`(\kappa, e)`. -/
 theorem isDoubledHCParameter_doubledHCParameter (n : ℕ) (κ : ℕ → ℕ) (e : ℤ) :
     IsDoubledHCParameter κ e fun p : Fin n ↦ doubledHCParameter n κ e p :=
   isDoubledHCParameter_iff.mpr ⟨(doubledHCParameter_strictAnti n κ e).injective.comp
@@ -206,13 +219,14 @@ variable {ι : Type*} [Fintype ι] {κ κ' : ℕ → ℕ} {e : ℤ} {l : ι → 
 theorem injective (h : IsDoubledHCParameter κ e l) : l.Injective :=
   h.1
 
-/-- Each entry of `l` is the entry of the doubled parameter at some position `p < card ι`. -/
+/-- Each entry of {lean}`l` is the entry of the doubled parameter at some position
+$`p < \operatorname{card} \iota`. -/
 theorem exists_lt_eq (h : IsDoubledHCParameter κ e l) (i : ι) :
     ∃ p < Fintype.card ι, l i = doubledHCParameter (Fintype.card ι) κ e p :=
   h.2 i
 
-/-- Being the doubled parameter of `(κ, e)` depends only on the columns of height below
-`card ι`. -/
+/-- Being the doubled parameter of $`(\kappa, e)` depends only on the columns of height below
+$`\operatorname{card} \iota`. -/
 theorem congr (h : IsDoubledHCParameter κ e l) (hκ : ∀ k < Fintype.card ι, κ k = κ' k) :
     IsDoubledHCParameter κ' e l :=
   isDoubledHCParameter_iff.mpr ⟨h.injective, fun i => by
@@ -237,14 +251,14 @@ theorem exists_equiv (h : IsDoubledHCParameter κ e l) :
   -- The bijection evaluates as `f`; the subtype records the chosen natural-number position.
   simpa only [Equiv.coe_ofBijective] using hl i
 
-/-- Every entry of the doubled parameter occurs in `l`. -/
+/-- Every entry of the doubled parameter occurs in {lean}`l`. -/
 theorem exists_eq (h : IsDoubledHCParameter κ e l) {p : ℕ} (hp : p < Fintype.card ι) :
     ∃ i, l i = doubledHCParameter (Fintype.card ι) κ e p := by
   obtain ⟨σ, hσ⟩ := h.exists_equiv
   exact ⟨σ.symm ⟨p, hp⟩, by simpa only [Equiv.apply_symm_apply] using hσ (σ.symm ⟨p, hp⟩)⟩
 
 /-- A doubled parameter has the same entries as the standard decreasing sequence at the positions
-`p < card ι`. -/
+$`p < \operatorname{card} \iota`. -/
 theorem image_univ_eq (h : IsDoubledHCParameter κ e l) :
     univ.image l = (range (Fintype.card ι)).image (doubledHCParameter (Fintype.card ι) κ e) := by
   ext y
@@ -252,22 +266,24 @@ theorem image_univ_eq (h : IsDoubledHCParameter κ e l) :
   exact ⟨fun ⟨i, hi⟩ ↦ (h.exists_lt_eq i).imp fun _ ⟨hp, he⟩ ↦ ⟨hp, he ▸ hi⟩,
     fun ⟨_, hp, hy⟩ ↦ (h.exists_eq hp).imp fun _ hi ↦ hi.trans hy⟩
 
-/-- The entries of a doubled parameter have the parity of `card ι - 1`. -/
+/-- The entries of a doubled parameter have the parity of $`\operatorname{card} \iota - 1`. -/
 theorem even_add_card_sub_one (h : IsDoubledHCParameter κ e l) (i : ι) :
     Even (l i + Fintype.card ι - 1) := by
   obtain ⟨p, -, hi⟩ := h.exists_lt_eq i
   rw [hi, doubledHCParameter_def]
   exact ⟨columnHighestWeight (Fintype.card ι) κ e p + Fintype.card ι - 1 - p, by omega⟩
 
-/-- A bound `β` on the entries of `l` bounds every entry of the doubled parameter of `(κ, e)`. -/
+/-- A bound {lean}`β` on the entries of {lean}`l` bounds every entry of the doubled parameter of
+$`(\kappa, e)`. -/
 theorem abs_doubledHCParameter_le (h : IsDoubledHCParameter κ e l) {β : ℤ}
     (hβ : ∀ i, |l i| ≤ β) {p : ℕ} (hp : p < Fintype.card ι) :
     |doubledHCParameter (Fintype.card ι) κ e p| ≤ β := by
   obtain ⟨i, hi⟩ := h.exists_eq hp
   exact hi ▸ hβ i
 
-/-- If the entries of the doubled parameter of `(κ, e)` are bounded by `β`, each row of the
-diagram of the columns of height below `card ι` has at most `β` boxes. -/
+/-- If the entries of the doubled parameter of $`(\kappa, e)` are bounded by {lean}`β`, each row of
+the diagram of the columns of height below $`\operatorname{card} \iota` has at most {lean}`β` boxes.
+-/
 theorem sum_Ioo_le (h : IsDoubledHCParameter κ e l) {β : ℕ} (hβ : ∀ i, |l i| ≤ β) {p : ℕ}
     (hp : p < Fintype.card ι) : ∑ k ∈ Ioo p (Fintype.card ι), κ k ≤ β := by
   -- The row length is at most half the difference between the entry at `p` and the last entry.
@@ -277,9 +293,9 @@ theorem sum_Ioo_le (h : IsDoubledHCParameter κ e l) {β : ℕ} (hβ : ∀ i, |l
   have h_cast := Nat.cast_sum (R := ℤ) (Ioo p (Fintype.card ι)) κ
   omega
 
-/-- **Boxes of a weight bounded by its parameter.** If `l` is the doubled parameter of `(κ, e)` and
-`|l i| ≤ β` for all `i`, then the columns of height below `card ι` have at most `card ι * β`
-boxes. -/
+/-- *Boxes of a weight bounded by its parameter.* If {lean}`l` is the doubled parameter of
+$`(\kappa, e)` and $`|l i| \le \beta` for all $`i`, then the columns of height below
+$`\operatorname{card} \iota` have at most $`\operatorname{card} \iota \cdot \beta` boxes. -/
 theorem boxesBelow_le (h : IsDoubledHCParameter κ e l) {β : ℕ} (hβ : ∀ i, |l i| ≤ β) :
     boxesBelow (Fintype.card ι) κ ≤ Fintype.card ι * β := by
   rw [boxesBelow_eq_sum_sum_Ioo]
@@ -288,8 +304,8 @@ theorem boxesBelow_le (h : IsDoubledHCParameter κ e l) {β : ℕ} (hβ : ∀ i,
         sum_le_sum fun p hp => h.sum_Ioo_le hβ (mem_range.mp hp)
     _ = Fintype.card ι * β := by simp
 
-/-- **The determinant power bounded by the parameter.** If `l` is the doubled parameter of
-`(κ, e)`, `ι` is nonempty and `|l i| ≤ β` for all `i`, then `|e| ≤ β`. -/
+/-- *The determinant power bounded by the parameter.* If {lean}`l` is the doubled parameter of
+$`(\kappa, e)`, {lean}`ι` is nonempty and $`|l i| \le \beta` for all $`i`, then $`|e| \le \beta`. -/
 theorem abs_le [Nonempty ι] (h : IsDoubledHCParameter κ e l) {β : ℕ} (hβ : ∀ i, |l i| ≤ β) :
     |e| ≤ β := by
   -- The first entry of `l` is at least `2 e + card ι - 1` and the last is `2 e + 1 - card ι`.
@@ -304,9 +320,9 @@ theorem abs_le [Nonempty ι] (h : IsDoubledHCParameter κ e l) {β : ℕ} (hβ :
 
 end IsDoubledHCParameter
 
-/-- For a finite family of weights `(κ w, e w)` whose doubled parameters `l w` have entries
-bounded by `β`, the columns of height below `card ι` have at most `card Φ * card ι * β` boxes in
-total. -/
+/-- For a finite family of weights $`(\kappa w, e w)` whose doubled parameters $`l w` have entries
+bounded by {lean}`β`, the columns of height below $`\operatorname{card} \iota` have at most
+$`\operatorname{card} \Phi \cdot \operatorname{card} \iota \cdot \beta` boxes in total. -/
 theorem sum_boxesBelow_le {Φ ι : Type*} [Fintype Φ] [Fintype ι] {κ : Φ → ℕ → ℕ} {e : Φ → ℤ}
     {l : Φ → ι → ℤ} (hl : ∀ w, IsDoubledHCParameter (κ w) (e w) (l w)) {β : ℕ}
     (hβ : ∀ w i, |l w i| ≤ β) :
@@ -315,11 +331,12 @@ theorem sum_boxesBelow_le {Φ ι : Type*} [Fintype Φ] [Fintype ι] {κ : Φ →
         sum_le_sum fun w _ => (hl w).boxesBelow_le (hβ w)
     _ = Fintype.card Φ * Fintype.card ι * β := by simp [mul_assoc]
 
-/-- Let `v` be injective and `g ≤ v i` on a finite set `S`. There are column multiplicities `κ`,
-equal to a given `f` above the height `#S`, such that each `v i` with `i ∈ S` is
-`g + #S - 1 - p + ∑_{p < k ≤ #S} κ k` for a position `p < #S`. The numbers `κ k`, `k < #S`, are the
-gaps between consecutive values of `v` less one, and `κ #S` is the gap between the least value and
-`g`. -/
+/-- Let {lean}`v` be injective and $`g \le v i` on a finite set {lean}`S`. There are column
+multiplicities $`\kappa`, equal to a given {lean}`f` above the height {lean}`#S`, such that each
+$`v i` with $`i \in S` is $`g + \#S - 1 - p + \sum_{p < k \le \#S} \kappa k` for a position
+{forward_lean}`p < #S`. The numbers $`\kappa k`, {forward_lean}`k < #S`, are the gaps between
+consecutive values of {lean}`v` less one, and $`\kappa \#S` is the gap between the least value and
+{lean}`g`. -/
 private theorem exists_eq_add_card_add_sum_Ioc {ι : Type*} {v : ι → ℤ} (hv : v.Injective)
     (S : Finset ι) (g : ℤ) (f : ℕ → ℕ) (hg : ∀ i ∈ S, g ≤ v i) :
     ∃ κ : ℕ → ℕ, (∀ k > #S, κ k = f k) ∧
@@ -343,12 +360,14 @@ private theorem exists_eq_add_card_add_sum_Ioc {ι : Type*} {v : ι → ℤ} (hv
     · obtain ⟨p, hp_lt, hp_eq⟩ := h_position i hi
       exact ⟨p, by omega, by grind [sum_Ioc_succ_top]⟩
 
-/-- **Weights of regular parameters, with control of the determinant power.** Let `l : ι → ℤ` have
-distinct entries of the parity of `n - 1`, `n = card ι`, and let `2 e₀ + 1 - n ≤ l i` for all `i`
-(by parity, `e₀ ≤ ⌊l i / 2⌋ + ⌊n / 2⌋`). For any prescribed numbers `κ₀ h` of columns of the
-heights `h > n`, `l` is the doubled Harish-Chandra parameter of a weight `(κ, e₀ + κ n)` with
-`κ h = κ₀ h` for `h > n`. The parameter sees neither the columns of height at least `n` nor the
-split of the determinant power between `e₀` and the `κ n` full columns. -/
+/-- *Weights of regular parameters, with control of the determinant power.* Let
+$`l : \iota \to \mathbb{Z}` have distinct entries of the parity of $`n - 1`,
+$`n = \operatorname{card} \iota`, and let $`2 e_0 + 1 - n \le l i` for all $`i` (by parity,
+$`e_0 \le \lfloor l i / 2\rfloor + \lfloor n / 2\rfloor`). For any prescribed numbers $`\kappa_0 h`
+of columns of the heights $`h > n`, {lean}`l` is the doubled Harish-Chandra parameter of a weight
+$`(\kappa, e_0 + \kappa n)` with $`\kappa h = \kappa_0 h` for $`h > n`. The parameter sees neither
+the columns of height at least $`n` nor the split of the determinant power between {lean}`e₀` and
+the $`\kappa n` full columns. -/
 theorem exists_isDoubledHCParameter_of_le {ι : Type*} [Fintype ι] {l : ι → ℤ}
     (hl : l.Injective) (hpar : ∀ i, Even (l i + Fintype.card ι - 1)) {e₀ : ℤ}
     (he : ∀ i, 2 * e₀ + 1 - Fintype.card ι ≤ l i) (κ₀ : ℕ → ℕ) :
@@ -377,9 +396,9 @@ theorem exists_isDoubledHCParameter_of_le {ι : Type*} [Fintype ι] {l : ι → 
   push_cast at hp_eq ⊢
   omega
 
-/-- **Every regular parameter is the parameter of a weight.** A vector `l : ι → ℤ` with distinct
-entries of the parity of `card ι - 1` is the doubled Harish-Chandra parameter of some weight
-`(κ, e)`. -/
+/-- *Every regular parameter is the parameter of a weight.* A vector $`l : \iota \to \mathbb{Z}`
+with distinct entries of the parity of $`\operatorname{card} \iota - 1` is the doubled
+Harish-Chandra parameter of some weight $`(\kappa, e)`. -/
 theorem exists_isDoubledHCParameter {ι : Type*} [Fintype ι] {l : ι → ℤ} (hl : l.Injective)
     (hpar : ∀ i, Even (l i + Fintype.card ι - 1)) :
     ∃ (κ : ℕ → ℕ) (e : ℤ), IsDoubledHCParameter κ e l := by

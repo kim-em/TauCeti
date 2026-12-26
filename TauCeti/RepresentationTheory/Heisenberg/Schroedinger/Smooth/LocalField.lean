@@ -9,26 +9,31 @@ public import TauCeti.NumberTheory.LocalField.AddChar.CharacterReflexive
 public import TauCeti.RepresentationTheory.Heisenberg.Schroedinger.Smooth.Basic
 import TauCeti.NumberTheory.LocalField.Topology
 import TauCeti.Topology.Algebra.Module.ModuleTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth vectors of the Schrödinger model over a nonarchimedean local field
 
-Let `B` be a nondegenerate bilinear form on a finite-dimensional vector space `V` over a
-nonarchimedean local field `K` with `2` invertible, `ψ` a nontrivial locally constant unitary
-character of `K`, and `μ` a translation-invariant s-finite Borel measure on `V`, such as a Haar
-measure. In the Schrödinger representation of the Heisenberg group of the polarization `V × V` on
-`Lᵖ(V, μ; E)`, an element has open stabilizer exactly when it is the class of a locally constant
-function with compact support
-(`LinearMap.BilinForm.Nondegenerate.mem_smoothVectors_schroedingerLp_iff`). For `p = 2` the smooth
-vectors of the Hilbert Schrödinger model `L²(V)` are thus the Schwartz–Bruhat space `S(V)`.
+Let $`B` be a nondegenerate bilinear form on a finite-dimensional vector space $`V` over a
+nonarchimedean local field $`K` with $`2` invertible, $`\psi` a nontrivial locally constant unitary
+character of $`K`, and $`\mu` a translation-invariant s-finite Borel measure on $`V`, such as a Haar
+measure. In the Schrödinger representation of the Heisenberg group of the polarization $`V \times V`
+on $`L^p(V, \mu; E)`, an element has open stabilizer exactly when it is the class of a locally
+constant function with compact support
+({forward}`LinearMap.BilinForm.Nondegenerate.mem_smoothVectors_schroedingerLp_iff`). For $`p = 2`
+the smooth vectors of the Hilbert Schrödinger model $`L^2(V)` are thus the Schwartz–Bruhat space
+$`S(V)`.
 
-This instantiates the abstract statement `LinearMap.mem_smoothVectors_schroedingerLp_iff`: lattices
-of `V` and their dual lattices give `B` enough character-reflexive subgroups
-(`LinearMap.BilinForm.Nondegenerate.hasCharacterReflexiveSubgroups`), and `V` is second countable.
+This instantiates the abstract statement {name}`LinearMap.mem_smoothVectors_schroedingerLp_iff`:
+lattices of $`V` and their dual lattices give $`B` enough character-reflexive subgroups
+({name}`LinearMap.BilinForm.Nondegenerate.hasCharacterReflexiveSubgroups`), and $`V` is second
+countable.
 
 ## References
 
-* S. Kudla, *Notes on the local theta correspondence* (1996), I.2.
+* S. Kudla, _Notes on the local theta correspondence_ (1996), I.2.
 -/
 
 public section
@@ -53,12 +58,12 @@ variable {K V k E : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [SeparatelyContinuousMul
     (⅟(2 : K) • (B.polarizedForm - B.polarizedForm.flip)).bilinearFactorSet.Extension]
 
-/-- **The smooth vectors of the `Lᵖ` Schrödinger model over a nonarchimedean local field are the
-Schwartz–Bruhat functions.** Let `B` be a nondegenerate bilinear form on a finite-dimensional
-vector space `V` over a nonarchimedean local field with `2` invertible, `ψ` a nontrivial locally
-constant unitary character and `μ` a translation-invariant s-finite Borel measure on `V`. An
-element of `Lᵖ(V, μ; E)` has open stabilizer in the Heisenberg group of `V × V` exactly when it is
-the class of a locally constant function with compact support. -/
+/-- *The smooth vectors of the $`L^p` Schrödinger model over a nonarchimedean local field are the
+Schwartz–Bruhat functions.* Let {lean}`B` be a nondegenerate bilinear form on a finite-dimensional
+vector space {lean}`V` over a nonarchimedean local field with $`2` invertible, {lean}`ψ` a
+nontrivial locally constant unitary character and {lean}`μ` a translation-invariant s-finite Borel
+measure on {lean}`V`. An element of $`L^p(V, \mu; E)` has open stabilizer in the Heisenberg group of
+$`V \times V` exactly when it is the class of a locally constant function with compact support. -/
 theorem BilinForm.Nondegenerate.mem_smoothVectors_schroedingerLp_iff (hB : B.Nondegenerate)
     (hψ : ∀ c, ‖ψ c‖ = 1) (hm : ∀ y, AEStronglyMeasurable (fun u ↦ ψ (B u y)) μ)
     (hψc : IsLocallyConstant ψ) (h1 : ψ ≠ 1) {f : Lp E p μ} :

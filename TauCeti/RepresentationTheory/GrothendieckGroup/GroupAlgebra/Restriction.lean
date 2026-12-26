@@ -11,56 +11,64 @@ public import TauCeti.Algebra.Category.ModuleCat.FiniteProjective.ScalarChange
 public import TauCeti.Algebra.MonoidAlgebra.CosetBasis
 public import TauCeti.Algebra.MonoidAlgebra.Finite
 public import TauCeti.RepresentationTheory.GrothendieckGroup.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction between Grothendieck groups of group algebras
 
-Let `k` be a ring and `φ : H →* G` a homomorphism of monoids with `G` finite. A
-`k[G]`-module becomes a `k[H]`-module through the ring homomorphism
-`MonoidAlgebra.mapDomainRingHom k φ : k[H] →+* k[G]`. Since `k[G]` is a finitely generated
-`k`-module, it is also a finitely generated `k[H]`-module
-(`TauCeti.MonoidAlgebra.mapDomainRingHom_moduleFinite_of_finite`), so this restriction of scalars
-sends finitely generated modules to finitely generated modules
-(`RingHom.finiteModulesK0Restrict`). It does not change the underlying
-groups, so it is exact, and it descends to the exact Grothendieck groups:
+Let $`k` be a ring and $`\varphi` from $`H` to $`G` a homomorphism of monoids with $`G` finite. A
+$`k[G]`-module becomes a $`k[H]`-module through the ring homomorphism
+{name}`MonoidAlgebra.mapDomainRingHom` $`k\ \varphi : k[H] \to k[G]`. Since $`k[G]` is a
+finitely generated $`k`-module, it is also a finitely generated $`k[H]`-module
+({name}`TauCeti.MonoidAlgebra.mapDomainRingHom_moduleFinite_of_finite`), so this restriction of
+scalars sends finitely generated modules to finitely generated modules
+({name}`RingHom.finiteModulesK0Restrict`). It does not change the underlying groups, so it is exact,
+and it descends to the exact Grothendieck groups:
 
-```text
+```
 res φ : G₀(k[G]) →+ G₀(k[H]),   [M] ↦ [M viewed as a k[H]-module through φ].
 ```
 
-When `k` is commutative, for a representation `ρ` of `G` this is the class of the composite
-representation `ρ ∘ φ`, so it is restriction of representations to a subgroup, and inflation from
-a quotient. It is contravariantly functorial in `φ` and, over a field with `H` finite too,
-preserves the dimension of a class. Neither `H` nor `k` need be finite for the map itself, and
-`H` need not be a subgroup: `φ` is an arbitrary monoid homomorphism into a finite monoid.
+When $`k` is commutative, for a representation $`\rho` of $`G` this is the class of the composite
+representation $`\rho \circ \varphi`, so it is restriction of representations to a subgroup, and
+inflation from a quotient. It is contravariantly functorial in $`\varphi` and, over a field with
+$`H` finite too, preserves the dimension of a class. Neither $`H` nor $`k` need be finite for the
+map itself, and $`H` need not be a subgroup: $`\varphi` is an arbitrary monoid homomorphism into a
+finite monoid.
 
-For projective modules there is also restriction along a finite-index subgroup: if `S` is a
-subgroup of a group `G` with `[S.FiniteIndex]`, restriction of scalars along the inclusion of
-`S` in `G` sends finitely generated projective `k[G]`-modules to finitely generated projective
-`k[S]`-modules, and so induces a homomorphism on the projective Grothendieck groups. Here `G`
-itself need not be finite; only the index of `S` in `G` is required to be finite.
+For projective modules there is also restriction along a finite-index subgroup: if $`S` is a
+subgroup of a group $`G` with {name}`Subgroup.FiniteIndex` for $`S`, restriction of scalars along
+the inclusion of $`S` in $`G` sends finitely generated projective $`k[G]`-modules to finitely
+generated projective $`k[S]`-modules, and so induces a homomorphism on the projective Grothendieck
+groups. Here $`G` itself need not be finite; only the index of $`S` in $`G` is required to be
+finite.
 
 ## Main definitions
 
-* `TauCeti.resK0`: restriction along `φ : H →* G` as a homomorphism of exact Grothendieck
-  groups of finitely generated group-algebra modules.
-* `TauCeti.projResK0`: restriction along a finite-index subgroup inclusion as a homomorphism of
-  exact Grothendieck groups of finitely generated projective modules.
+* {forward}`TauCeti.resK0`: restriction along $`\varphi` from $`H` to $`G` as a homomorphism of
+  exact Grothendieck groups of finitely generated group-algebra modules.
+* {forward}`TauCeti.projResK0`: restriction along a finite-index subgroup inclusion as a
+  homomorphism of exact Grothendieck groups of finitely generated projective modules.
 
 ## Main results
 
-* `TauCeti.resK0_of`: the class of a module goes to the class of its restriction of scalars.
-* `TauCeti.resK0_of_asModule`: the class of a representation goes to the class of its composite
-  with `φ`; in particular `TauCeti.resK0_of_trivial`, the trivial line goes to the trivial line.
-* `TauCeti.resK0_id` and `TauCeti.resK0_comp`: restriction is contravariantly functorial.
-* `TauCeti.finrankK0_resK0`: restriction preserves the dimension of a class.
-* `TauCeti.projResK0_of`: the class of a projective module goes to the class of its restriction
-  of scalars along a finite-index subgroup inclusion.
+* {forward}`TauCeti.resK0_of`: the class of a module goes to the class of its restriction of
+  scalars.
+* {forward}`TauCeti.resK0_of_asModule`: the class of a representation goes to the class of its
+  composite with $`\varphi`; in particular {forward}`TauCeti.resK0_of_trivial`, the trivial line
+  goes to the trivial line.
+* {forward}`TauCeti.resK0_id` and {forward}`TauCeti.resK0_comp`: restriction is contravariantly
+  functorial.
+* {forward}`TauCeti.finrankK0_resK0`: restriction preserves the dimension of a class.
+* {forward}`TauCeti.projResK0_of`: the class of a projective module goes to the class of its
+  restriction of scalars along a finite-index subgroup inclusion.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Part III, §14.1, for the restriction
-  homomorphism `R_k(G) → R_k(H)`.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Part III, §14.1, for the restriction
+  homomorphism $`R_k(G) \to R_k(H)`.
 -/
 
 public section
@@ -76,17 +84,18 @@ section Ring
 
 variable (k : Type u) [Ring k] {G H K : Type u} [Monoid G] [Monoid H] [Monoid K] [Finite G]
 
-/-- **Restriction on the Grothendieck group of a group algebra.** For a monoid homomorphism
-`φ : H →* G` with `G` finite, viewing a finitely generated `k[G]`-module as a `k[H]`-module
-through `φ` induces `G₀(k[G]) →+ G₀(k[H])`. When `k` is commutative, on the class of a
-representation `ρ` of `G` it is the class of `ρ ∘ φ` (`TauCeti.resK0_of_asModule`). -/
+/-- *Restriction on the Grothendieck group of a group algebra.* For a monoid homomorphism
+{lean}`φ : H →* G` with {lean}`G` finite, viewing a finitely generated $`k[G]`-module as a
+$`k[H]`-module through {lean}`φ` induces an additive group homomorphism from $`G_0(k[G])` to
+$`G_0(k[H])`. When {lean}`k` is commutative, on the class of a representation $`\rho` of {lean}`G`
+it is the class of $`\rho \circ \varphi` ({forward}`TauCeti.resK0_of_asModule`). -/
 noncomputable def resK0 (φ : H →* G) :
     ExactK0 (finiteModulesExactStructure k[G]) →+ ExactK0 (finiteModulesExactStructure k[H]) :=
   (MonoidAlgebra.mapDomainRingHom k φ).finiteModulesK0Restrict
     (MonoidAlgebra.mapDomainRingHom_moduleFinite_of_finite φ)
 
 /-- Restriction sends the class of a module to the class of the same module with scalars
-restricted along `φ`. -/
+restricted along {lean}`φ`. -/
 @[simp]
 theorem resK0_of (φ : H →* G) (M : FGModuleCat.{u} k[G]) :
     resK0 k φ (ExactK0.of M) =
@@ -99,8 +108,8 @@ theorem resK0_of (φ : H →* G) (M : FGModuleCat.{u} k[G]) :
 theorem resK0_id : resK0 k (MonoidHom.id G) = AddMonoidHom.id _ :=
   RingHom.finiteModulesK0Restrict_id' _ MonoidAlgebra.mapDomainRingHom_id _
 
-/-- **Restriction is contravariantly functorial**: restricting along `ψ ∘ φ` is restricting
-along `ψ` and then along `φ`. -/
+/-- *Restriction is contravariantly functorial*: restricting along $`\psi \circ \varphi` is
+restricting along {lean}`ψ` and then along {lean}`φ`. -/
 @[simp]
 theorem resK0_comp [Finite K] (φ : H →* G) (ψ : G →* K) :
     resK0 k (ψ.comp φ) = (resK0 k φ).comp (resK0 k ψ) :=
@@ -112,9 +121,9 @@ section CommRing
 
 variable (k : Type u) [CommRing k] {G H : Type u} [Monoid G] [Monoid H] [Finite G]
 
-/-- **Restriction of the class of a representation.** Restricting the class of the
-`k[G]`-module of a representation `ρ` along `φ` gives the class of the `k[H]`-module of the
-composite representation `ρ ∘ φ`. -/
+/-- *Restriction of the class of a representation.* Restricting the class of the $`k[G]`-module of a
+representation {lean}`ρ` along {lean}`φ` gives the class of the $`k[H]`-module of the composite
+representation $`\rho \circ \varphi`. -/
 -- Priority above `resK0_of`, whose left-hand side this one specializes.
 @[simp high]
 theorem resK0_of_asModule (φ : H →* G) {V : Type u} [AddCommGroup V] [Module k V]
@@ -159,11 +168,11 @@ section Projective
 
 variable (k : Type u) [Ring k] {G : Type u} [Group G] (S : Subgroup G) [S.FiniteIndex]
 
-/-- **Restriction on `K₀` of finitely generated projective modules.** For a subgroup `S`
-of finite index in `G`, restriction of finitely generated projective `k[G]`-modules to
-`k[S]`-modules, on Grothendieck groups: defined through the split Grothendieck group, using
+/-- *Restriction on $`K_0` of finitely generated projective modules.* For a subgroup {lean}`S`
+of finite index in {lean}`G`, restriction of finitely generated projective $`k[G]`-modules to
+$`k[S]`-modules, on Grothendieck groups: defined through the split Grothendieck group, using
 that the exact structure on finitely generated projective modules is the split one. The
-middle map is the named transfer `RingHom.finiteProjectiveModulesK0Restrict` along the
+middle map is the named transfer {name}`RingHom.finiteProjectiveModulesK0Restrict` along the
 inclusion. -/
 noncomputable def projResK0 :
     ExactK0.{u} (finiteProjectiveModulesExactStructure k[G]) →+
@@ -184,7 +193,7 @@ noncomputable def projResK0 :
         (finiteProjectiveModulesExactStructure_nonempty_splitting_of_conflation
           k[G])).symm.toAddMonoidHom)
 
-/-- Restriction of projective modules on `K₀`, evaluated on a generator: it is the class
+/-- Restriction of projective modules on $`K_0`, evaluated on a generator: it is the class
 of the restriction of scalars of the generator. -/
 @[simp]
 theorem projResK0_of (P : (finiteProjectiveModules k[G]).FullSubcategory) :
@@ -203,8 +212,8 @@ theorem projResK0_of (P : (finiteProjectiveModules k[G]).FullSubcategory) :
   all_goals
     exact finiteProjectiveModulesExactStructure_nonempty_splitting_of_conflation _
 
-/-- Restriction of projective modules on `K₀`, evaluated on a generator: it is the class
-of any finitely generated projective `k[S]`-module isomorphic to the restricted module. -/
+/-- Restriction of projective modules on $`K_0`, evaluated on a generator: it is the class
+of any finitely generated projective $`k[S]`-module isomorphic to the restricted module. -/
 theorem projResK0_of_linearEquiv (Ph : (finiteProjectiveModules k[G]).FullSubcategory)
     (Q : (finiteProjectiveModules k[↥S]).FullSubcategory)
     (e : (ModuleCat.restrictScalars (MonoidAlgebra.mapDomainRingHom k S.subtype)).obj
@@ -220,8 +229,9 @@ theorem projResK0_of_linearEquiv (Ph : (finiteProjectiveModules k[G]).FullSubcat
 
 end Projective
 
-/-- **Restriction preserves dimension.** Over a field, for finite monoids `H` and `G`, the
-`k`-dimension of the restriction of a class along `φ : H →* G` is the dimension of the class. -/
+/-- *Restriction preserves dimension.* Over a field, for finite monoids {lean}`H` and {lean}`G`, the
+{lean}`k`-dimension of the restriction of a class along {lean}`φ : H →* G` is the dimension of the
+class. -/
 @[simp]
 theorem finrankK0_resK0 (k : Type u) [Field k] {G H : Type u} [Monoid G] [Monoid H] [Finite G]
     [Finite H] (φ : H →* G) (x : ExactK0 (finiteModulesExactStructure k[G])) :

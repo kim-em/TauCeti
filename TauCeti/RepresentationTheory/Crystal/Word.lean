@@ -6,20 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Crystal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Words of crystal operators
 
-A word of simple roots acts by successive partial raising or lowering operators, read from
-left to right. Reversing the word and exchanging raising with lowering gives its partial
-inverse, and strict crystal morphisms intertwine word actions
-(`TauCeti.NormalCrystal.StrictHom.eWord_apply`, `TauCeti.NormalCrystal.StrictHom.fWord_apply`).
-These operations describe generation from a highest element without choosing a reduced Weyl-group
-expression.
+A word of simple roots acts by successive partial raising or lowering operators, read from left to
+right. Reversing the word and exchanging raising with lowering gives its partial inverse, and strict
+crystal morphisms intertwine word actions ({forward}`TauCeti.NormalCrystal.StrictHom.eWord_apply`,
+{forward}`TauCeti.NormalCrystal.StrictHom.fWord_apply`). These operations describe generation from a
+highest element without choosing a reduced Weyl-group expression.
 
 ## References
 
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   §§1–2.
 -/
 
@@ -74,7 +76,8 @@ theorem eWord_singleton (i : b.support) (x : B) : c.eWord [i] x = c.e i x := by
 theorem fWord_singleton (i : b.support) (x : B) : c.fWord [i] x = c.f i x := by
   simp [fWord_cons]
 
-/-- Raising along the constant word `List.replicate n i` is the `n`-fold iterate `eIter i n`. -/
+/-- Raising along the constant word {lean}`List.replicate n i` is the {lean}`n`-fold iterate
+$`\operatorname{eIter}(i, n)`. -/
 @[simp]
 theorem eWord_replicate (n : ℕ) (i : b.support) (x : B) :
     c.eWord (List.replicate n i) x = c.eIter i n x := by
@@ -82,7 +85,8 @@ theorem eWord_replicate (n : ℕ) (i : b.support) (x : B) :
   | zero => simp
   | succ n ih => simp only [List.replicate_succ, eWord_cons, eIter_succ, ih]
 
-/-- Lowering along the constant word `List.replicate n i` is the `n`-fold iterate `fIter i n`. -/
+/-- Lowering along the constant word {lean}`List.replicate n i` is the {lean}`n`-fold iterate
+$`\operatorname{fIter}(i, n)`. -/
 @[simp]
 theorem fWord_replicate (n : ℕ) (i : b.support) (x : B) :
     c.fWord (List.replicate n i) x = c.fIter i n x := by

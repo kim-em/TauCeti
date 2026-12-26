@@ -8,52 +8,67 @@ module
 public import TauCeti.RepresentationTheory.HeckeAlgebra.GelfandTrick
 public import TauCeti.RepresentationTheory.OfMulAction.Coset.Lift
 import TauCeti.GroupTheory.Coset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The algebra of Hecke functions
 
-Let `G` be a group, `K : Subgroup G` and `A` a commutative semiring. The Hecke functions
-`f : G → A` (`Subgroup.IsHeckeFunction`: left and right `K`-invariant, supported on finitely many
-left cosets `g K`) form an associative `A`-algebra `Subgroup.HeckeFunctionAlgebra K A` under the
-Hecke convolution `(f * f') x = ∑ᶠ q : G ⧸ K, f q.out * f' (q.out⁻¹ * x)`, with unit the indicator
-function of `K`. No finiteness of the double cosets `K g K` is assumed: for `GL_n` over a valuation
-ring that is not the ring of integers of a local field, a double coset need not be a finite union
-of left cosets.
+Let $`G` be a group, $`K` a subgroup of $`G` and $`A` a commutative semiring. The Hecke functions
+$`f : G \to A` ({name}`Subgroup.IsHeckeFunction`: left and right $`K`-invariant, supported on
+finitely many left cosets $`g K`) form an associative $`A`-algebra
+{forward}`Subgroup.HeckeFunctionAlgebra` of $`K` and $`A` under the Hecke convolution
+$`(f * f')(x) = \sum^{\mathrm{f}}_{q \in G / K} f(\operatorname{out}(q)) \, f'(\operatorname{out}(q)^{-1} x)`,
+with unit the indicator function of $`K`. No finiteness of the double cosets $`K g K` is assumed:
+for $`\operatorname{GL}_n` over a valuation ring that is not the ring of integers of a local field,
+a double coset need not be a finite union of left cosets.
 
-* `Subgroup.IsHeckeFunction.heckeConv_assoc`: Hecke convolution is associative on Hecke functions.
-* `Subgroup.HeckeFunctionAlgebra`: the `A`-algebra of Hecke functions, with support bounds
-  `Subgroup.HeckeFunctionAlgebra.support_mul_subset` and
-  `Subgroup.HeckeFunctionAlgebra.support_pow_subset`.
-* `Representation.heckeAction`: for a representation `π` of `G` on an `A`-module `W`, the
-  `A`-algebra homomorphism from `Subgroup.HeckeFunctionAlgebra K A` to the endomorphisms of the
-  `K`-fixed vectors `weightSpace (π.comp K.subtype) 1` of `π`, sending `f` to the Hecke operator
-  `v ↦ ∑ᶠ q : G ⧸ K, f q.out • π q.out v`. So `T_{f * f'} = T_f ∘ T_{f'}`
-  (`Subgroup.HeckeFunctionAlgebra.heckeOp_mul`) and `T_1 = id`.
-* `Representation.coeff_heckeOp_ofMulAction_single_mk_one`: on the representation of `G` by left
-  translations on `A[G ⧸ K]`, the Hecke operator of `f` sends the basis vector of the coset `K` to
-  the element with coefficients `q ↦ f q.out`; so a Hecke function is recovered from its operator.
-* `Representation.forall_heckeOperator_mapsTo_weightSpace_iff`: for `f` right `K`-invariant and
-  supported on finitely many left cosets, a subgroup `K'` and a character `χ' : K' →* A`, the Hecke
-  operator of `f` maps `K`-fixed vectors to vectors on which `K'` acts by `χ'`, in every
-  representation, if and only if `χ'(k) f(k g) = f(g)` for `k ∈ K'`; already in `A[G ⧸ K]` alone
-  (`Representation.heckeOperator_ofMulAction_mapsTo_weightSpace_iff`).
-* `Subgroup.HeckeFunctionAlgebra.commute_iff_heckeOp_ofMulAction_comm`,
-  `Subgroup.HeckeFunctionAlgebra.commute_iff_forall_heckeOp_comm`: two Hecke functions commute if
-  and only if their Hecke operators commute on the `K`-fixed vectors of every representation, and if
-  and only if they commute on the basis vector of the coset `K` in `A[G ⧸ K]`.
-* `Subgroup.HeckeFunctionAlgebra.commute_of_inv_mem_doubleCoset`: Gelfand's trick, in the form that
-  any two Hecke functions commute when an automorphism `τ` of `G` sends every `g⁻¹` into `K g K`.
+* {forward}`Subgroup.IsHeckeFunction.heckeConv_assoc`: Hecke convolution is associative on Hecke
+  functions.
+* {forward}`Subgroup.HeckeFunctionAlgebra`: the $`A`-algebra of Hecke functions, with support bounds
+  {forward}`Subgroup.HeckeFunctionAlgebra.support_mul_subset` and
+  {forward}`Subgroup.HeckeFunctionAlgebra.support_pow_subset`.
+* {forward}`Representation.heckeAction`: for a representation $`\pi` of $`G` on an $`A`-module $`W`,
+  the $`A`-algebra homomorphism from {forward}`Subgroup.HeckeFunctionAlgebra` of $`K` and $`A` to
+  the endomorphisms of the $`K`-fixed vectors
+  $`\operatorname{weightSpace}(\pi \circ \operatorname{subtype}_K, 1)` of $`\pi`, sending $`f` to
+  the Hecke operator
+  $`v \mapsto \sum^{\mathrm{f}}_{q \in G / K} f(\operatorname{out}(q)) \cdot \pi(\operatorname{out}(q))(v)`.
+  So $`T_{f \cdot f'} = T_f \circ T_{f'}` ({forward}`Subgroup.HeckeFunctionAlgebra.heckeOp_mul`) and
+  $`T_1 = id`.
+* {forward}`Representation.coeff_heckeOp_ofMulAction_single_mk_one`: on the representation of $`G`
+  by left translations on $`A[G / K]`, the Hecke operator of $`f` sends the basis vector of the
+  coset $`K` to the element with coefficients $`q \mapsto f(\operatorname{out}(q))`; so a Hecke
+  function is recovered from its operator.
+* {forward}`Representation.forall_heckeOperator_mapsTo_weightSpace_iff`: for $`f` right
+  $`K`-invariant and supported on finitely many left cosets, a subgroup $`K'` and a character
+  $`\chi'`, a monoid homomorphism from $`K'` to $`A`, the Hecke operator of $`f` maps $`K`-fixed
+  vectors to vectors on which $`K'` acts by $`\chi'`, in every representation, if and only if
+  $`\chi'(k) f(k g) = f(g)` for $`k \in K'`; already in $`A[G / K]` alone
+  ({forward}`Representation.heckeOperator_ofMulAction_mapsTo_weightSpace_iff`).
+* {forward}`Subgroup.HeckeFunctionAlgebra.commute_iff_heckeOp_ofMulAction_comm`,
+  {forward}`Subgroup.HeckeFunctionAlgebra.commute_iff_forall_heckeOp_comm`: two Hecke functions
+  commute if and only if their Hecke operators commute on the $`K`-fixed vectors of every
+  representation, and if and only if they commute on the basis vector of the coset $`K` in
+  $`A[G / K]`.
+* {forward}`Subgroup.HeckeFunctionAlgebra.commute_of_inv_mem_doubleCoset`: Gelfand's trick, in the
+  form that any two Hecke functions commute when an automorphism $`\tau` of $`G` sends every
+  $`g^{-1}` into $`K g K`.
 
 ## References
 
-* J. Tits, *Reductive groups over local fields*, Automorphic Forms, Representations and
+* J. Tits, _Reductive groups over local fields_, Automorphic Forms, Representations and
   L-Functions, Proc. Sympos. Pure Math. 33 (1979), §3.3.3.
-* G. Shimura, *Introduction to the Arithmetic Theory of Automorphic Functions*, Ch. 3, §3.1.
-* The "only if" direction of `Representation.heckeOperator_ofMulAction_mapsTo_weightSpace_iff` is
-  adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-  `grh/src/Lib/Shimura/TraceFormula/MarkedDefiniteSums.lean`
-  (`New.Variety.heckeCosetFn_conjAtSplit_mul`).
+* G. Shimura, _Introduction to the Arithmetic Theory of Automorphic Functions_, Ch. 3, §3.1.
+* The "only if" direction of
+  {forward}`Representation.heckeOperator_ofMulAction_mapsTo_weightSpace_iff` is adapted from
+  grh-lean (https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207,
+  Apache 2.0, Copyright 2026 Anthropic, PBC), file
+  [grh/src/Lib/Shimura/TraceFormula/MarkedDefiniteSums.lean][MarkedDefiniteSums]
+  (the source's auxiliary lemma).
+
+[MarkedDefiniteSums]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/TraceFormula/MarkedDefiniteSums.lean
 -/
 
 public section
@@ -67,15 +82,15 @@ universe u v
 variable {G : Type u} {A : Type v} {W : Type*} [Group G] [CommSemiring A] [AddCommMonoid W]
   [Module A W]
 
-/-! ### Hecke operators on the left translations of `A[G ⧸ K]` -/
+/-! ### Hecke operators on the left translations of $`A[G / K]` -/
 
 section Translation
 
 variable {K : Subgroup G}
 
-/-- On the representation of `G` by left translations on `A[G ⧸ K]`, the Hecke operator of a
-function `f` supported on finitely many left cosets sends the basis vector of the coset `K` to the
-element whose coefficient at `q : G ⧸ K` is `f q.out`. -/
+/-- On the representation of {lean}`G` by left translations on $`A[G / K]`, the Hecke operator of a
+function {lean}`f` supported on finitely many left cosets sends the basis vector of the coset
+{lean}`K` to the element whose coefficient at $`q : G / K` is {lean}`f q.out`. -/
 theorem Representation.coeff_heckeOp_ofMulAction_single_mk_one {f : G → A}
     (hf : {q : G ⧸ K | f q.out ≠ 0}.Finite) (q : G ⧸ K) :
     ((Representation.ofMulAction A G (G ⧸ K)).heckeOp K f (single ((1 : G) : G ⧸ K) 1)).coeff
@@ -95,8 +110,9 @@ theorem Representation.coeff_heckeOp_ofMulAction_single_mk_one {f : G → A}
     finsum_eq_single (fun r ↦ (single r (f r.out)).coeff q) q fun r hr ↦ by
       rw [coeff_single, Finsupp.single_eq_of_ne' hr], coeff_single, Finsupp.single_eq_same]
 
-/-- A right `K`-invariant function supported on finitely many left cosets of `K` is determined
-by the image under its Hecke operator of the basis vector of the coset `K` in `A[G ⧸ K]`. -/
+/-- A right {lean}`K`-invariant function supported on finitely many left cosets of {lean}`K` is
+determined by the image under its Hecke operator of the basis vector of the coset {lean}`K` in
+$`A[G / K]`. -/
 theorem Representation.eq_of_heckeOp_ofMulAction_single_mk_one_eq {f f' : G → A}
     (hf : {q : G ⧸ K | f q.out ≠ 0}.Finite) (hf_right : ∀ g : G, ∀ k ∈ K, f (g * k) = f g)
     (hf' : {q : G ⧸ K | f' q.out ≠ 0}.Finite) (hf'_right : ∀ g : G, ∀ k ∈ K, f' (g * k) = f' g)
@@ -108,10 +124,11 @@ theorem Representation.eq_of_heckeOp_ofMulAction_single_mk_one_eq {f f' : G → 
   rw [← hf_right x k hk, ← hf'_right x k hk, ← hx,
     ← coeff_heckeOp_ofMulAction_single_mk_one hf, ← coeff_heckeOp_ofMulAction_single_mk_one hf', h]
 
-/-- On the representation of `G` by left translations on `A[G ⧸ K]`, the Hecke operator of a right
-`K`-invariant `f`, nonzero at the representatives of only finitely many left cosets of `K`, maps
-`K`-fixed vectors to vectors on which a subgroup `K'` acts by a character `χ' : K' →* A` if and
-only if `χ'(k) f(k g) = f(g)` for all `k ∈ K'` and `g ∈ G`. -/
+/-- On the representation of {lean}`G` by left translations on $`A[G / K]`, the Hecke operator of a
+right {lean}`K`-invariant {lean}`f`, nonzero at the representatives of only finitely many left
+cosets of {lean}`K`, maps {lean}`K`-fixed vectors to vectors on which a subgroup {lean}`K'` acts by
+a character {lean}`χ' : K' →* A` if and only if $`\chi'(k) f(k g) = f(g)` for all $`k \in K'` and
+$`g \in G`. -/
 theorem Representation.heckeOperator_ofMulAction_mapsTo_weightSpace_iff {f : G → A}
     (hf : ∀ g : G, ∀ k ∈ K, f (g * k) = f g)
     (hf_fin : (Function.support fun q : G ⧸ K ↦ f q.out).Finite) {K' : Subgroup G}
@@ -135,11 +152,12 @@ theorem Representation.heckeOperator_ofMulAction_mapsTo_weightSpace_iff {f : G �
     (fun x l hl ↦ by rw [Pi.smul_apply, Pi.smul_apply, hf x l hl]) h_eq
   simpa using (congrFun h_fun (k * g)).symm
 
-/-- **Hecke operators with values in a level space.** The Hecke operator of a right `K`-invariant
-`f`, nonzero at the representatives of only finitely many left cosets of `K`, maps `K`-fixed
-vectors to vectors on which a subgroup `K'` acts by a character `χ' : K' →* A`, in every
-representation of `G` on an `A`-module in the universe of `A[G ⧸ K]`, if and only if
-`χ'(k) f(k g) = f(g)` for all `k ∈ K'` and `g ∈ G`. -/
+/-- *Hecke operators with values in a level space.* The Hecke operator of a right
+{lean}`K`-invariant {lean}`f`, nonzero at the representatives of only finitely many left cosets of
+{lean}`K`, maps {lean}`K`-fixed vectors to vectors on which a subgroup {lean}`K'` acts by a
+character {lean}`χ' : K' →* A`, in every representation of {lean}`G` on an {lean}`A`-module in the
+universe of $`A[G / K]`, if and only if $`\chi'(k) f(k g) = f(g)` for all $`k \in K'` and
+$`g \in G`. -/
 theorem Representation.forall_heckeOperator_mapsTo_weightSpace_iff {f : G → A}
     (hf : ∀ g : G, ∀ k ∈ K, f (g * k) = f g)
     (hf_fin : (Function.support fun q : G ⧸ K ↦ f q.out).Finite) {K' : Subgroup G}
@@ -174,10 +192,10 @@ theorem Subgroup.IsHeckeFunction.heckeConv_assoc {K : Subgroup G} {f₁ f₂ f�
 
 /-! ### The algebra of Hecke functions -/
 
-/-- The **algebra of Hecke functions** `𝓗(G, K; A)` of a subgroup `K` of a group `G` over a
-commutative semiring `A`: the functions `G → A` that are left and right `K`-invariant and
-supported on finitely many left cosets of `K`, with multiplication the Hecke convolution
-`Subgroup.heckeConv` and unit the indicator function of `K`. -/
+/-- The *algebra of Hecke functions* $`\mathcal{H}(G, K; A)` of a subgroup {lean}`K` of a group
+{lean}`G` over a commutative semiring {lean}`A`: the functions $`G \to A` that are left and right
+{lean}`K`-invariant and supported on finitely many left cosets of {lean}`K`, with multiplication the
+Hecke convolution {name}`Subgroup.heckeConv` and unit the indicator function of {lean}`K`. -/
 structure Subgroup.HeckeFunctionAlgebra (K : Subgroup G) (A : Type*) [CommSemiring A] where
   /-- The underlying function of a Hecke function. -/
   toFun : G → A
@@ -200,12 +218,13 @@ instance : FunLike (K.HeckeFunctionAlgebra A) G A where
 @[ext] theorem ext {f f' : K.HeckeFunctionAlgebra A} (h : ∀ x, f x = f' x) : f = f' :=
   DFunLike.ext _ _ h
 
-/-- The underlying function of an element of `Subgroup.HeckeFunctionAlgebra K A` is a Hecke
+/-- The underlying function of an element of {lean}`Subgroup.HeckeFunctionAlgebra K A` is a Hecke
 function. -/
 theorem isHeckeFunction (f : K.HeckeFunctionAlgebra A) : K.IsHeckeFunction f :=
   f.isHeckeFunction'
 
-/-- The value of a Hecke function at the chosen representative of `x K` is its value at `x`. -/
+/-- The value of a Hecke function at the chosen representative of $`x K` is its value at {lean}`x`.
+-/
 @[simp] theorem apply_out (f : K.HeckeFunctionAlgebra A) (x : G) : f (x : G ⧸ K).out = f x := by
   simpa only [one_mul] using f.isHeckeFunction.apply_mul_out 1 x
 
@@ -269,8 +288,8 @@ instance : Semiring (K.HeckeFunctionAlgebra A) where
       f₂.isHeckeFunction.finite_support]
 
 open scoped Pointwise in
-/-- The support of a Hecke product `f * f'` is contained in the pointwise product of the supports
-of `f` and `f'`. -/
+/-- The support of a Hecke product $`f \cdot f'` is contained in the pointwise product of the
+supports of {lean}`f` and {lean}`f'`. -/
 theorem support_mul_subset (f f' : K.HeckeFunctionAlgebra A) :
     Function.support (⇑(f * f') : G → A) ⊆
       Function.support (f : G → A) * Function.support (f' : G → A) := by
@@ -285,8 +304,8 @@ theorem support_mul_subset (f f' : K.HeckeFunctionAlgebra A) :
   simp [hzero]
 
 open scoped Pointwise in
-/-- For `m ≠ 0`, the support of `f ^ m` in `K.HeckeFunctionAlgebra A` is contained in the `m`-fold
-pointwise product of the support of `f`. -/
+/-- For $`m \ne 0`, the support of $`f^m` in {lean}`K.HeckeFunctionAlgebra A` is contained in the
+{lean}`m`-fold pointwise product of the support of {lean}`f`. -/
 theorem support_pow_subset (f : K.HeckeFunctionAlgebra A) {m : ℕ} (hm : m ≠ 0) :
     Function.support (⇑(f ^ m) : G → A) ⊆ (Function.support (f : G → A)) ^ m := by
   cases m with
@@ -310,8 +329,8 @@ instance : Algebra A (K.HeckeFunctionAlgebra A) :=
     ⇑(algebraMap A (K.HeckeFunctionAlgebra A) c) = c • Set.indicator (K : Set G) 1 := by
   rw [Algebra.algebraMap_eq_smul_one, coe_smul, coe_one]
 
-/-- On a `K`-fixed vector, the Hecke operator of a product of Hecke functions is the composite of
-their Hecke operators. -/
+/-- On a {lean}`K`-fixed vector, the Hecke operator of a product of Hecke functions is the composite
+of their Hecke operators. -/
 theorem heckeOp_mul (f f' : K.HeckeFunctionAlgebra A) (π : Representation A G W) {v : W}
     (hv : ∀ k ∈ K, π k v = v) :
     π.heckeOp K ⇑(f * f') v = π.heckeOp K f (π.heckeOp K f' v) := by
@@ -319,15 +338,17 @@ theorem heckeOp_mul (f f' : K.HeckeFunctionAlgebra A) (π : Representation A G W
 
 end Subgroup.HeckeFunctionAlgebra
 
-/-! ### The action on `K`-fixed vectors -/
+/-! ### The action on $`K`-fixed vectors -/
 
 namespace Representation
 
 variable (π : Representation A G W) (K : Subgroup G)
 
-/-- The action of the algebra of Hecke functions on the `K`-fixed vectors of a representation `π`
-of `G`: the `A`-algebra homomorphism sending a Hecke function `f` to the Hecke operator
-`v ↦ ∑ᶠ q : G ⧸ K, f q.out • π q.out v`. -/
+/-- The action of the algebra of Hecke functions on the {lean}`K`-fixed vectors of a representation
+{lean}`π` of {lean}`G`: the {lean}`A`-algebra homomorphism sending a Hecke function $`f` to the
+Hecke operator
+$`v \mapsto \sum^{\mathrm{f}}_{q \in G / K} f(\operatorname{out}(q)) \cdot \pi(\operatorname{out}(q))(v)`.
+-/
 def heckeAction : K.HeckeFunctionAlgebra A →ₐ[A] Module.End A ↥(weightSpace (π.comp K.subtype) 1) :=
   AlgHom.ofLinearMap
     { toFun f :=
@@ -359,8 +380,8 @@ namespace Subgroup.HeckeFunctionAlgebra
 
 variable {K : Subgroup G}
 
-/-- If two Hecke functions commute in `Subgroup.HeckeFunctionAlgebra K A`, their Hecke operators
-commute on the `K`-fixed vectors of every representation of `G`. -/
+/-- If two Hecke functions commute in {lean}`Subgroup.HeckeFunctionAlgebra K A`, their Hecke
+operators commute on the {lean}`K`-fixed vectors of every representation of {lean}`G`. -/
 theorem heckeOp_comm_of_commute {f f' : K.HeckeFunctionAlgebra A} (h : Commute f f')
     (π : Representation A G W) {v : W} (hv : ∀ k ∈ K, π k v = v) :
     π.heckeOp K f (π.heckeOp K f' v) = π.heckeOp K f' (π.heckeOp K f v) := by
@@ -368,7 +389,7 @@ theorem heckeOp_comm_of_commute {f f' : K.HeckeFunctionAlgebra A} (h : Commute f
 
 open Representation in
 /-- Two Hecke functions commute if and only if their Hecke operators commute on the basis vector of
-the coset `K` in `A[G ⧸ K]`, under the representation of `G` by left translations. -/
+the coset {lean}`K` in $`A[G / K]`, under the representation of {lean}`G` by left translations. -/
 theorem commute_iff_heckeOp_ofMulAction_comm {f f' : K.HeckeFunctionAlgebra A} :
     Commute f f' ↔
       (ofMulAction A G (G ⧸ K)).heckeOp K f
@@ -382,9 +403,9 @@ theorem commute_iff_heckeOp_ofMulAction_comm {f f' : K.HeckeFunctionAlgebra A} :
     (f * f').isHeckeFunction.finite_support (fun g _ hk ↦ (f * f').isHeckeFunction.mul_right g hk)
     (f' * f).isHeckeFunction.finite_support (fun g _ hk ↦ (f' * f).isHeckeFunction.mul_right g hk) h
 
-/-- Two Hecke functions commute if and only if their Hecke operators commute on the `K`-fixed
-vectors of every representation of `G` on an `A`-module in the universe `max u v`, where
-`G : Type u` and `A : Type v`. -/
+/-- Two Hecke functions commute if and only if their Hecke operators commute on the {lean}`K`-fixed
+vectors of every representation of {lean}`G` on an {lean}`A`-module in the universe $`\max(u, v)`,
+where {lean}`G : Type u` and {lean}`A : Type v`. -/
 theorem commute_iff_forall_heckeOp_comm {f f' : K.HeckeFunctionAlgebra A} :
     Commute f f' ↔ ∀ (W : Type max u v) [AddCommMonoid W] [Module A W]
       (π : Representation A G W) (v : W), (∀ k ∈ K, π k v = v) →
@@ -393,8 +414,8 @@ theorem commute_iff_forall_heckeOp_comm {f f' : K.HeckeFunctionAlgebra A} :
     commute_iff_heckeOp_ofMulAction_comm.2 (h _ _ _ fun _ hk ↦
       Representation.mem_stabilizer.1 (Representation.le_stabilizer_ofMulAction_single_one A K hk))⟩
 
-/-- **Gelfand's trick.** If an automorphism `τ` of `G` sends every `g⁻¹` into `K * g * K`, any two
-Hecke functions commute. -/
+/-- *Gelfand's trick.* If an automorphism {lean}`τ` of {lean}`G` sends every $`g^{-1}` into
+$`K \cdot g \cdot K`, any two Hecke functions commute. -/
 theorem commute_of_inv_mem_doubleCoset (τ : G ≃* G)
     (hτg : ∀ g : G, ∃ a ∈ K, ∃ b ∈ K, τ g⁻¹ = a * g * b) (f f' : K.HeckeFunctionAlgebra A) :
     Commute f f' :=

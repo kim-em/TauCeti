@@ -9,31 +9,35 @@ public import TauCeti.Algebra.GroupAction.QuotientAddGroup
 public import TauCeti.Algebra.Module.Torsion.Int
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.LatticeDefect.Basic
 public import TauCeti.RingTheory.QuotSMulTop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vanishing of the lattice defect for finite modules
 
-The difference between the reduction and torsion classes of a finite module is zero in the
-exact Grothendieck group, even though the two representations need not be isomorphic.
-Together with additivity, this is the finite-module input to invariance of lattice defects
-under inclusions with finite cokernel. The same argument shows invariance under inclusions whose
-cokernel is uniquely `ℓ`-divisible, such as `ℤ[X] ⊆ ℤ_ℓ[X]`.
+The difference between the reduction and torsion classes of a finite module is zero in the exact
+Grothendieck group, even though the two representations need not be isomorphic. Together with
+additivity, this is the finite-module input to invariance of lattice defects under inclusions with
+finite cokernel. The same argument shows invariance under inclusions whose cokernel is uniquely
+$`\mathcal{l}`-divisible, such as $`\mathbb{Z}[X] \subseteq \mathbb{Z}_{\mathcal{l}}[X]`.
 
 The coefficient ring and the acting monoid are arbitrary.
 
 ## Main results
 
-* `TauCeti.latticeDefect_eq_zero_of_bijective_zsmul`: a module on which multiplication by `ℓ` is
-  bijective, such as a uniquely `ℓ`-divisible one, has zero defect.
-* `TauCeti.latticeDefect_eq_zero_of_finite`: a finite module has zero defect.
-* `TauCeti.latticeDefect_eq_of_exact_of_finite` and `TauCeti.latticeDefect_eq_of_finiteIndex`:
-  an injective equivariant map with finite cokernel preserves the defect.
-* `TauCeti.latticeDefect_eq_of_bijective_zsmul_quotient`: so does an injective equivariant map
-  whose cokernel is uniquely `ℓ`-divisible.
+* {forward}`TauCeti.latticeDefect_eq_zero_of_bijective_zsmul`: a module on which multiplication by
+  $`\mathcal{l}` is bijective, such as a uniquely $`\mathcal{l}`-divisible one, has zero defect.
+* {forward}`TauCeti.latticeDefect_eq_zero_of_finite`: a finite module has zero defect.
+* {forward}`TauCeti.latticeDefect_eq_of_exact_of_finite` and
+  {forward}`TauCeti.latticeDefect_eq_of_finiteIndex`: an injective equivariant map with finite
+  cokernel preserves the defect.
+* {forward}`TauCeti.latticeDefect_eq_of_bijective_zsmul_quotient`: so does an injective equivariant
+  map whose cokernel is uniquely $`\mathcal{l}`-divisible.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, second edition,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, second edition,
   Section VII.3, (7.3.3).
 -/
 
@@ -50,8 +54,8 @@ universe u
 
 variable (k G : Type u) [CommRing k] [Monoid G] (ℓ : ℕ)
 
-/-- A module killed by `ℓ` has zero lattice defect: both its `ℓ`-torsion and its reduction
-modulo `ℓ` are equivariantly isomorphic to the original module. -/
+/-- A module killed by {lean}`ℓ` has zero lattice defect: both its {lean}`ℓ`-torsion and its
+reduction modulo {lean}`ℓ` are equivariantly isomorphic to the original module. -/
 theorem latticeDefect_eq_zero_of_isTorsionBy (V : Type u) [AddCommGroup V]
     [DistribMulAction G V] [Finite V] (hV : Module.IsTorsionBy ℤ V (ℓ : ℤ)) :
     letI := Fintype.ofFinite V
@@ -78,9 +82,9 @@ theorem latticeDefect_eq_zero_of_isTorsionBy (V : Type u) [AddCommGroup V]
         exact Representation.coe_torsionBy_apply ρ (ℓ : ℤ) g x }
   rw [latticeDefect_def, reductionK0_congr k eQ, reductionK0_congr k eT, sub_self]
 
-/-- A module on which multiplication by `ℓ` is bijective has zero lattice defect: both its
-reduction modulo `ℓ` and its `ℓ`-torsion vanish. Bijectivity alone makes both of them trivial,
-hence finite, so no finiteness hypothesis is needed. -/
+/-- A module on which multiplication by {lean}`ℓ` is bijective has zero lattice defect: both its
+reduction modulo {lean}`ℓ` and its {lean}`ℓ`-torsion vanish. Bijectivity alone makes both of them
+trivial, hence finite, so no finiteness hypothesis is needed. -/
 theorem latticeDefect_eq_zero_of_bijective_zsmul (V : Type u) [AddCommGroup V]
     [DistribMulAction G V] (hV : Bijective fun x : V => (ℓ : ℤ) • x) :
     haveI := QuotSMulTop.subsingleton_iff_smul_right_surjective.mpr hV.2
@@ -91,9 +95,9 @@ theorem latticeDefect_eq_zero_of_bijective_zsmul (V : Type u) [AddCommGroup V]
   rw [latticeDefect_def]
   simp
 
-/-- The non-injective step of `latticeDefect_eq_zero_of_finite`: if multiplication by `ℓ` is not
-injective, the torsion kernel has zero defect and the image is strictly smaller, so the induction
-hypothesis applies. -/
+/-- The non-injective step of {forward}`latticeDefect_eq_zero_of_finite`: if multiplication by
+{lean}`ℓ` is not injective, the torsion kernel has zero defect and the image is strictly smaller, so
+the induction hypothesis applies. -/
 private theorem latticeDefect_eq_zero_of_not_injective_zsmul [Fact ℓ.Prime] {n : ℕ}
     (ih : ∀ m < n, ∀ (W : Type u) [AddCommGroup W] [DistribMulAction G W] [Finite W],
       Nat.card W = m → latticeDefect k G ℓ W = 0)
@@ -185,7 +189,7 @@ theorem latticeDefect_eq_of_exact_of_finite [Fact ℓ.Prime] {A B C : Type u}
   rw [latticeDefect_add_of_exact k G ℓ f g hf hfg hg,
     latticeDefect_eq_zero_of_finite k G ℓ C, add_zero]
 
-/-- **Finite index preserves the lattice defect**: an injective equivariant map whose image has
+/-- *Finite index preserves the lattice defect*: an injective equivariant map whose image has
 finite index does not change the defect. The cokernel is the quotient by the image, with the
 induced action. -/
 theorem latticeDefect_eq_of_finiteIndex [Fact ℓ.Prime] {W V : Type u} [AddCommGroup W]
@@ -206,9 +210,9 @@ theorem latticeDefect_eq_of_finiteIndex [Fact ℓ.Prime] {W V : Type u} [AddComm
   exact latticeDefect_eq_of_exact_of_finite k G ℓ f q hf (fun x ↦ QuotientAddGroup.eq_zero_iff x)
     (QuotientAddGroup.mk'_surjective N)
 
-/-- **A uniquely `ℓ`-divisible cokernel preserves the lattice defect**: an injective equivariant
-map whose cokernel is uniquely `ℓ`-divisible does not change the defect. The cokernel, which need
-not be finite, has zero defect (`TauCeti.latticeDefect_eq_zero_of_bijective_zsmul`). -/
+/-- *A uniquely {lean}`ℓ`-divisible cokernel preserves the lattice defect*: an injective equivariant
+map whose cokernel is uniquely {lean}`ℓ`-divisible does not change the defect. The cokernel, which
+need not be finite, has zero defect ({name}`TauCeti.latticeDefect_eq_zero_of_bijective_zsmul`). -/
 theorem latticeDefect_eq_of_bijective_zsmul_quotient [Fact ℓ.Prime] {W V : Type u}
     [AddCommGroup W] [DistribMulAction G W] [AddCommGroup V] [DistribMulAction G V]
     (f : W →+[G] V) (hf : Injective f)

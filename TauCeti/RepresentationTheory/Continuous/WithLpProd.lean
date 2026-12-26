@@ -8,24 +8,30 @@ module
 public import Mathlib.RepresentationTheory.Continuous.Basic
 public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import TauCeti.Analysis.Normed.Lp.ProdLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Direct sums of two continuous representations
 
-Two continuous representations `π` and `ρ` of a monoid `G` on seminormed modules `E` and `F` act
-componentwise on the `L^p` product `WithLp p (E × F)`, each operator being the block sum
-`ContinuousLinearMap.withLpProdMap` of `π g` and `ρ g`. This is the direct sum
-`ContRepresentation.withLpProd`, strongly continuous when `π` and `ρ` are. For `p = 2` and inner
-product spaces it is the Hilbert direct sum, unitary when `π` and `ρ` are
-(`ContRepresentation.IsUnitary.withLpProd`).
+Two continuous representations $`\pi` and $`\rho` of a monoid $`G` on seminormed modules $`E` and
+$`F` act componentwise on the $`L^p` product {forward_lean}`WithLp p (E × F)`, each operator being
+the block sum {name}`ContinuousLinearMap.withLpProdMap` of $`\pi g` and $`\rho g`. This is the
+direct sum {forward}`ContRepresentation.withLpProd`, strongly continuous when $`\pi` and $`\rho`
+are. For $`p = 2` and inner product spaces it is the Hilbert direct sum, unitary when $`\pi` and
+$`\rho` are
+({name (scope := "TauCeti.RepresentationTheory.Continuous.Unitary.HilbertSum")}`ContRepresentation.IsUnitary.withLpProd`).
 
 ## Main declarations
 
-* `ContRepresentation.withLpProd`: the direct sum `π ⊕ ρ` on `WithLp p (E × F)`, acting by the
-  block sums of the two actions (`ContRepresentation.withLpProd_apply_eq_withLpProdMap`).
-* `ContRepresentation.continuous_withLpProd_apply`: the direct sum of strongly continuous
+* {forward}`ContRepresentation.withLpProd`: the direct sum $`\pi \oplus \rho` on
+  {forward_lean}`WithLp p (E × F)`, acting by the block sums of the two actions
+  ({forward}`ContRepresentation.withLpProd_apply_eq_withLpProdMap`).
+* {forward}`ContRepresentation.continuous_withLpProd_apply`: the direct sum of strongly continuous
   representations is strongly continuous.
-* `ContRepresentation.Equiv.withLpProd`: the direct sum of two equivalences of representations.
+* {forward}`ContRepresentation.Equiv.withLpProd`: the direct sum of two equivalences of
+  representations.
 -/
 
 public section
@@ -37,9 +43,11 @@ namespace ContRepresentation
 variable (p : ℝ≥0∞) [Fact (1 ≤ p)] {R G E F : Type*} [Ring R] [Monoid G]
   [SeminormedAddCommGroup E] [Module R E] [SeminormedAddCommGroup F] [Module R F]
 
-/-- The **direct sum** `π ⊕ ρ` of two continuous representations, acting componentwise on the
-`L^p` product `WithLp p (E × F)`. For `p = 2` it is the Hilbert direct sum, unitary when `π` and
-`ρ` are (`ContRepresentation.IsUnitary.withLpProd`). -/
+/-- The *direct sum* $`\pi \oplus \rho` of two continuous representations, acting componentwise on
+the $`L^p` product {lean}`WithLp p (E × F)`. For $`p = 2` it is the Hilbert direct sum, unitary when
+{lean}`π` and {lean}`ρ` are
+({name (scope := "TauCeti.RepresentationTheory.Continuous.Unitary.HilbertSum")}`ContRepresentation.IsUnitary.withLpProd`).
+-/
 def withLpProd (π : ContRepresentation R G E) (ρ : ContRepresentation R G F) :
     ContRepresentation R G (WithLp p (E × F)) :=
   .ofMonoidHom
@@ -58,7 +66,8 @@ theorem withLpProd_apply (g : G) (x : WithLp p (E × F)) :
     π.withLpProd p ρ g x = WithLp.toLp p (π g x.fst, ρ g x.snd) :=
   ContinuousLinearMap.withLpProdMap_apply (π g) (ρ g) x
 
-/-- The action of `g` on the direct sum is the block sum of the actions of `g` on the summands. -/
+/-- The action of {lean}`g` on the direct sum is the block sum of the actions of {lean}`g` on the
+summands. -/
 theorem withLpProd_apply_eq_withLpProdMap (g : G) :
     π.withLpProd p ρ g = (π g).withLpProdMap p (ρ g) :=
   (rfl)
@@ -71,8 +80,9 @@ theorem continuous_withLpProd_apply [TopologicalSpace G] (hπ : ∀ v, Continuou
   exact (WithLp.prod_continuous_toLp p E F).comp ((hπ _).prodMk (hρ _))
 
 variable (p) in
-/-- **The direct sum of two equivalences.** Equivalences `π ≃ π'` and `ρ ≃ ρ'` of continuous
-representations give the equivalence `π ⊕ ρ ≃ π' ⊕ ρ'`, acting componentwise. -/
+/-- *The direct sum of two equivalences.* Equivalences $`\pi \simeq \pi'` and $`\rho \simeq \rho'`
+of continuous representations give the equivalence $`\pi \oplus \rho \simeq \pi' \oplus \rho'`,
+acting componentwise. -/
 def Equiv.withLpProd {E' F' : Type*} [SeminormedAddCommGroup E'] [Module R E']
     [SeminormedAddCommGroup F'] [Module R F'] {π' : ContRepresentation R G E'}
     {ρ' : ContRepresentation R G F'} (e₁ : π.Equiv π') (e₂ : ρ.Equiv ρ') :
@@ -103,7 +113,7 @@ theorem Equiv.withLpProd_symm_apply {E' F' : Type*} [SeminormedAddCommGroup E'] 
   (rfl)
 
 variable (π ρ) in
-/-- The grading `1 ⊕ -1` of `E ⊕ F` commutes with the direct sum `π ⊕ ρ`. -/
+/-- The grading $`1 \oplus -1` of $`E \oplus F` commutes with the direct sum $`\pi \oplus \rho`. -/
 theorem commute_withLpProdMap_id_neg_withLpProd (g : G) :
     Commute ((ContinuousLinearMap.id R E).withLpProdMap p (-ContinuousLinearMap.id R F))
       (π.withLpProd p ρ g) :=

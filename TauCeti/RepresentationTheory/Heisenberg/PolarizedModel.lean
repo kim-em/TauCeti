@@ -9,59 +9,68 @@ public import Mathlib.RepresentationTheory.Coinduced
 public import TauCeti.GroupTheory.SpecificGroups.Heisenberg.HalfForm
 public import TauCeti.RepresentationTheory.LinearCharacter.Basic
 import TauCeti.LinearAlgebra.BilinearForm.AddChar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Induced models of the Heisenberg group and the intertwiners between them
 
-Let `ω` be a bilinear form on a vector space `V` over a field `k`, `H(V)` its Heisenberg group
-(`LinearMap.BilinForm.Heisenberg`), with law `(t, v) * (s, w) = (t + s + ω(v, w) / 2, v + w)`, and
-`ψ` an additive character of `k` with values in a commutative semiring `K`. For a subspace `A` on
-which `ω` vanishes, the elements `(t, a)` with `a ∈ A` form a subgroup `H(A)`
-(`LinearMap.BilinForm.heisenbergSubgroup`) with the character `(t, a) ↦ ψ(t)`
-(`LinearMap.BilinForm.heisenbergIsotropicChar`). The **induced model** `S_A` is the space of
-functions `F : H(V) → K` with `F((t, a) h) = ψ(t) F(h)` for `a ∈ A`, on which `H(V)` acts by right
-translation: Mathlib's coinduced representation `Representation.coind` of this character along the
-inclusion of `H(A)`. Every central element `(t, 0)` acts on `S_A` by `ψ(t)`, and `S_A` is nonzero.
-For a Lagrangian `A` in a finite symplectic space these are the polarized models of the Heisenberg
-representation with central character `ψ` (Fintzen–Schwein, Lemma 3.3.4).
+Let $`\omega` be a bilinear form on a vector space $`V` over a field $`k`, $`H(V)` its Heisenberg
+group ({name}`LinearMap.BilinForm.Heisenberg`), with law
+$`(t, v) \cdot (s, w) = (t + s + \omega(v, w) / 2, v + w)`, and $`\psi` an additive character of
+$`k` with values in a commutative semiring $`K`. For a subspace $`A` on which $`\omega` vanishes,
+the elements $`(t, a)` with $`a \in A` form a subgroup $`H(A)`
+({name}`LinearMap.BilinForm.heisenbergSubgroup`) with the character $`(t, a) \mapsto \psi(t)`
+({name}`LinearMap.BilinForm.heisenbergIsotropicChar`). The *induced model* $`S_A` is the space of
+functions $`F : H(V) \to K` with $`F((t, a) h) = \psi(t) F(h)` for $`a \in A`, on which $`H(V)` acts
+by right translation: Mathlib's coinduced representation {name}`Representation.coind` of this
+character along the inclusion of $`H(A)`. Every central element $`(t, 0)` acts on $`S_A` by
+$`\psi(t)`, and $`S_A` is nonzero. For a Lagrangian $`A` in a finite symplectic space these are the
+polarized models of the Heisenberg representation with central character $`\psi` (Fintzen–Schwein,
+Lemma 3.3.4).
 
-For two isotropic subspaces `A` and `B` with `B` finite, averaging over `B` on the left,
-`(T_{BA} F)(h) = ∑_{b ∈ B} F((0, b) h)`, maps `S_A` to `S_B` and commutes with right translation
-(`LinearMap.BilinForm.heisenbergIntertwiner`). This file proves the normalizations of these
-intertwiners:
+For two isotropic subspaces $`A` and $`B` with $`B` finite, averaging over $`B` on the left,
+$`(T_{BA} F)(h) = \sum_{b \in B} F((0, b) h)`, maps $`S_A` to $`S_B` and commutes with right
+translation ({forward}`LinearMap.BilinForm.heisenbergIntertwiner`). This file proves the
+normalizations of these intertwiners:
 
-* `T_{AA}` is multiplication by `|A|`;
-* for alternating `ω` with `2 ≠ 0` in `k`, a nontrivial `ψ` and a Lagrangian `A`, the composite
-  `T_{AB} T_{BA}` is multiplication by `|A| · |A ∩ B|`.
+* $`T_{AA}` is multiplication by $`|A|`;
+* for alternating $`\omega` with $`2 \ne 0` in $`k`, a nontrivial $`\psi` and a Lagrangian $`A`, the
+  composite $`T_{AB} T_{BA}` is multiplication by $`|A| \cdot |A \cap B|`.
 
-In characteristic zero `T_{BA}` is nonzero, as it sends the function `(t, v) ↦ ψ(t)` for `v ∈ A`
-and `0` otherwise to a function with value `|A ∩ B|` at the identity. By the composition law it is
-injective when `A` is Lagrangian, and for two Lagrangians `A` and `B` and coefficients in a field it
-is a bijective intertwiner, hence an isomorphism of representations
-(`Representation.IntertwiningMap.ofBijective`).
+In characteristic zero $`T_{BA}` is nonzero, as it sends the function $`(t, v) \mapsto \psi(t)` for
+$`v \in A` and $`0` otherwise to a function with value $`|A \cap B|` at the identity. By the
+composition law it is injective when $`A` is Lagrangian, and for two Lagrangians $`A` and $`B` and
+coefficients in a field it is a bijective intertwiner, hence an isomorphism of representations
+({name}`Representation.IntertwiningMap.ofBijective`).
 
 ## Main definitions
 
-* `LinearMap.BilinForm.heisenbergInducedSpace ω ψ hA`: the space `S_A` of functions on `H(V)`
-  that are `ψ`-covariant on the left under `H(A)`.
-* `LinearMap.BilinForm.heisenbergInducedModel ω ψ hA`: right translation on `S_A`.
-* `LinearMap.BilinForm.heisenbergIntertwiner ψ hA hB`: the averaging intertwiner
-  `T_{BA} : S_A → S_B`.
+* {forward}`LinearMap.BilinForm.heisenbergInducedSpace` ω ψ hA: the space $`S_A` of functions on
+  $`H(V)` that are $`\psi`-covariant on the left under $`H(A)`.
+* {forward}`LinearMap.BilinForm.heisenbergInducedModel` ω ψ hA: right translation on $`S_A`.
+* {forward}`LinearMap.BilinForm.heisenbergIntertwiner` ψ hA hB: the averaging intertwiner
+  $`T_{BA} : S_A \to S_B`.
 
 ## Main results
 
-* `LinearMap.BilinForm.mem_heisenbergInducedSpace_iff`: the covariance condition.
-* `LinearMap.BilinForm.heisenbergInducedModel_inl_apply`: the centre acts on `S_A` by `ψ`.
-* `LinearMap.BilinForm.nontrivial_heisenbergInducedSpace`: `S_A` is nonzero.
-* `LinearMap.BilinForm.heisenbergIntertwiner_apply`: `T_{BA}` is the left average over `B`.
-* `LinearMap.BilinForm.heisenbergIntertwiner_self`: `T_{AA} = |A| · id`.
-* `LinearMap.BilinForm.IsAlt.heisenbergIntertwiner_comp_heisenbergIntertwiner`:
-  `T_{AB} T_{BA} = |A| · |A ∩ B| · id` for a Lagrangian `A`.
-* `LinearMap.BilinForm.heisenbergIntertwiner_ne_zero`: in characteristic zero, `T_{BA}` is nonzero.
-* `LinearMap.BilinForm.IsAlt.heisenbergIntertwiner_injective`: out of a Lagrangian model, `T_{BA}`
-  is injective.
-* `LinearMap.BilinForm.IsAlt.heisenbergIntertwiner_bijective`: between Lagrangian models, `T_{BA}`
-  is bijective.
+* {forward}`LinearMap.BilinForm.mem_heisenbergInducedSpace_iff`: the covariance condition.
+* {forward}`LinearMap.BilinForm.heisenbergInducedModel_inl_apply`: the centre acts on $`S_A` by
+  $`\psi`.
+* {forward}`LinearMap.BilinForm.nontrivial_heisenbergInducedSpace`: $`S_A` is nonzero.
+* {forward}`LinearMap.BilinForm.heisenbergIntertwiner_apply`: $`T_{BA}` is the left average over
+  $`B`.
+* {forward}`LinearMap.BilinForm.heisenbergIntertwiner_self`:
+  $`T_{AA} = |A| \cdot \operatorname{id}`.
+* {forward}`LinearMap.BilinForm.IsAlt.heisenbergIntertwiner_comp_heisenbergIntertwiner`:
+  $`T_{AB} T_{BA} = |A| \cdot |A \cap B| \cdot \operatorname{id}` for a Lagrangian $`A`.
+* {forward}`LinearMap.BilinForm.heisenbergIntertwiner_ne_zero`: in characteristic zero, $`T_{BA}` is
+  nonzero.
+* {forward}`LinearMap.BilinForm.IsAlt.heisenbergIntertwiner_injective`: out of a Lagrangian model,
+  $`T_{BA}` is injective.
+* {forward}`LinearMap.BilinForm.IsAlt.heisenbergIntertwiner_bijective`: between Lagrangian models,
+  $`T_{BA}` is bijective.
 
 ## References
 
@@ -69,7 +78,7 @@ is a bijective intertwiner, hence an isomorphism of representations
   field*, J. Lie Theory 12 (2002), 15–30, Theorem 4.1, for the transverse case as a finite Fourier
   transform.
 * J. Fintzen and D. Schwein, *Construction of tame supercuspidal representations in arbitrary
-  residue characteristic* (2025), arXiv:2501.18553, Lemma 3.3.4, for the induced models `S_A`.
+  residue characteristic* (2025), arXiv:2501.18553, Lemma 3.3.4, for the induced models $`S_A`.
 -/
 
 public section
@@ -92,25 +101,25 @@ section CommSemiring
 variable [CommSemiring K] {ψ : AddChar k K}
 
 variable (ω) in
-/-- **The induced model space** `S_A`: for a subspace `A` on which `ω` vanishes, the functions
-`F : H(V) → K` with `F((t, a) h) = ψ(t) F(h)` for all `t`, all `a ∈ A` and all `h`. It is the space
-of Mathlib's coinduced representation of the character `(t, a) ↦ ψ(t)` of `H(A)`
-(`LinearMap.BilinForm.heisenbergIsotropicChar`). -/
+/-- *The induced model space* $`S_A`: for a subspace {lean}`A` on which {lean}`ω` vanishes, the
+functions $`F : H(V) \to K` with $`F((t, a) h) = \psi(t) F(h)` for all $`t`, all $`a \in A` and all
+$`h`. It is the space of Mathlib's coinduced representation of the character
+$`(t, a) \mapsto \psi(t)` of $`H(A)` ({name}`LinearMap.BilinForm.heisenbergIsotropicChar`). -/
 abbrev heisenbergInducedSpace (ψ : AddChar k K) (hA : A ≤ ω.orthogonal A) :
     Submodule K (ω.Heisenberg → K) :=
   coindV (ω.heisenbergSubgroup A).subtype (ofLinearCharacter (ω.heisenbergIsotropicChar ψ hA))
 
 variable (ω) in
-/-- **The induced model** of `H(V)` attached to a subspace `A` on which `ω` vanishes: `H(V)` acts on
-the space `S_A` of `LinearMap.BilinForm.heisenbergInducedSpace` by right translation,
-`(g · F)(h) = F(h g)`. It is the representation coinduced from the character `(t, a) ↦ ψ(t)` of
-`H(A)`. -/
+/-- *The induced model* of $`H(V)` attached to a subspace {lean}`A` on which {lean}`ω` vanishes:
+$`H(V)` acts on the space $`S_A` of {name}`LinearMap.BilinForm.heisenbergInducedSpace` by right
+translation, $`(g \cdot F)(h) = F(h g)`. It is the representation coinduced from the character
+$`(t, a) \mapsto \psi(t)` of $`H(A)`. -/
 abbrev heisenbergInducedModel (ψ : AddChar k K) (hA : A ≤ ω.orthogonal A) :
     Representation K ω.Heisenberg (ω.heisenbergInducedSpace ψ hA) :=
   coind (ω.heisenbergSubgroup A).subtype (ofLinearCharacter (ω.heisenbergIsotropicChar ψ hA))
 
-/-- **The covariance condition** defining the induced model space: `F` lies in `S_A` exactly when
-`F((t, a) h) = ψ(t) F(h)` for every `(t, a)` with `a ∈ A` and every `h`. -/
+/-- *The covariance condition* defining the induced model space: {lean}`F` lies in $`S_A` exactly
+when $`F((t, a) h) = \psi(t) F(h)` for every $`(t, a)` with $`a \in A` and every $`h`. -/
 theorem mem_heisenbergInducedSpace_iff (hA : A ≤ ω.orthogonal A) {F : ω.Heisenberg → K} :
     F ∈ ω.heisenbergInducedSpace ψ hA ↔
       ∀ p : ω.Heisenberg, p.right.toAdd ∈ A → ∀ h, F (p * h) = ψ p.left.toAdd * F h := by
@@ -124,8 +133,8 @@ theorem heisenbergInducedModel_apply (hA : A ≤ ω.orthogonal A) (g : ω.Heisen
     ω.heisenbergInducedModel ψ hA g F h = F (h * g) :=
   (rfl)
 
-/-- **The central character of the induced model**: each central element `(t, 0)` acts on `S_A`
-by the scalar `ψ(t)`. -/
+/-- *The central character of the induced model*: each central element $`(t, 0)` acts on $`S_A`
+by the scalar $`\psi(t)`. -/
 @[simp]
 theorem heisenbergInducedModel_inl_apply (hA : A ≤ ω.orthogonal A) (t : k)
     (F : ω.heisenbergInducedSpace ψ hA) :
@@ -136,7 +145,8 @@ theorem heisenbergInducedModel_inl_apply (hA : A ≤ ω.orthogonal A) (t : k)
   · simp
   · simp
 
-/-- The left average over `B` of a function in `S_A` lies in `S_B`, for isotropic `B`. -/
+/-- The left average over {lean}`B` of a function in $`S_A` lies in $`S_B`, for isotropic {lean}`B`.
+-/
 private theorem sum_mem_heisenbergInducedSpace [Fintype B] (hA : A ≤ ω.orthogonal A)
     (hB : B ≤ ω.orthogonal B) {F : ω.Heisenberg → K} (hF : F ∈ ω.heisenbergInducedSpace ψ hA) :
     (fun h ↦ ∑ b : B, F (⟨1, ofAdd (b : V)⟩ * h)) ∈ ω.heisenbergInducedSpace ψ hB := by
@@ -158,10 +168,10 @@ private theorem sum_mem_heisenbergInducedSpace [Fintype B] (hA : A ≤ ω.orthog
   exact Fintype.sum_equiv (Equiv.addRight ⟨p.right.toAdd, hp⟩) _ _ fun b ↦ rfl
 
 variable (ψ) in
-/-- **The intertwiner between induced models** `T_{BA} : S_A → S_B` for isotropic `A` and finite
-isotropic `B`: the left average `(T_{BA} F)(h) = ∑_{b ∈ B} F((0, b) h)`
-(`LinearMap.BilinForm.heisenbergIntertwiner_apply`). It commutes with right translation, so it is
-an intertwining map of the induced models. -/
+/-- *The intertwiner between induced models* $`T_{BA} : S_A \to S_B` for isotropic {lean}`A` and
+finite isotropic {lean}`B`: the left average $`(T_{BA} F)(h) = \sum_{b \in B} F((0, b) h)`
+({forward}`LinearMap.BilinForm.heisenbergIntertwiner_apply`). It commutes with right translation, so
+it is an intertwining map of the induced models. -/
 def heisenbergIntertwiner [Finite B] (hA : A ≤ ω.orthogonal A) (hB : B ≤ ω.orthogonal B) :
     (ω.heisenbergInducedModel ψ hA).IntertwiningMap (ω.heisenbergInducedModel ψ hB) :=
   letI := Fintype.ofFinite B
@@ -173,8 +183,8 @@ def heisenbergIntertwiner [Finite B] (hA : A ≤ ω.orthogonal A) (hB : B ≤ ω
       ext F h
       simp [LinearMap.sum_apply, mul_assoc] }
 
-/-- **The intertwiner is the left average over `B`**:
-`(T_{BA} F)(h) = ∑_{b ∈ B} F((0, b) h)`. -/
+/-- *The intertwiner is the left average over {lean}`B`*:
+$`(T_{BA} F)(h) = \sum_{b \in B} F((0, b) h)`. -/
 @[simp]
 theorem heisenbergIntertwiner_apply [Fintype B] (hA : A ≤ ω.orthogonal A)
     (hB : B ≤ ω.orthogonal B) (F : ω.heisenbergInducedSpace ψ hA) (h : ω.Heisenberg) :
@@ -185,7 +195,7 @@ theorem heisenbergIntertwiner_apply [Fintype B] (hA : A ≤ ω.orthogonal A)
   congr!
 
 open scoped Classical in
-/-- The function `(t, v) ↦ ψ(t)` for `v ∈ A` and `0` otherwise lies in `S_A`. -/
+/-- The function $`(t, v) \mapsto \psi(t)` for $`v \in A` and $`0` otherwise lies in $`S_A`. -/
 private theorem ite_mem_heisenbergInducedSpace (hA : A ≤ ω.orthogonal A) :
     (fun h : ω.Heisenberg ↦ if h.right.toAdd ∈ A then ψ h.left.toAdd else 0) ∈
       ω.heisenbergInducedSpace ψ hA := by
@@ -197,8 +207,9 @@ private theorem ite_mem_heisenbergInducedSpace (hA : A ≤ ω.orthogonal A) :
   · have hph : p.right.toAdd + h.right.toAdd ∉ A := fun h' ↦ hh (by simpa using A.sub_mem h' hp)
     simp [hh, hph]
 
-/-- **The induced models are nonzero**: for a subspace `A` on which `ω` vanishes, `S_A` contains the
-function `(t, v) ↦ ψ(t)` for `v ∈ A` and `0` otherwise, whose value at the identity is `1`. -/
+/-- *The induced models are nonzero*: for a subspace {lean}`A` on which {lean}`ω` vanishes, $`S_A`
+contains the function $`(t, v) \mapsto \psi(t)` for $`v \in A` and $`0` otherwise, whose value at
+the identity is $`1`. -/
 theorem nontrivial_heisenbergInducedSpace [Nontrivial K] (hA : A ≤ ω.orthogonal A) :
     Nontrivial (ω.heisenbergInducedSpace ψ hA) := by
   classical
@@ -206,7 +217,8 @@ theorem nontrivial_heisenbergInducedSpace [Nontrivial K] (hA : A ≤ ω.orthogon
   have h1 := congr_arg (fun F : ω.heisenbergInducedSpace ψ hA ↦ F 1) h
   simp at h1
 
-/-- **The intertwiner from a model to itself** is multiplication by `|A|`: `T_{AA} = |A| · id`. -/
+/-- *The intertwiner from a model to itself* is multiplication by $`|A|`:
+$`T_{AA} = |A| \cdot \operatorname{id}`. -/
 theorem heisenbergIntertwiner_self [Finite A] (hA : A ≤ ω.orthogonal A) :
     heisenbergIntertwiner ψ hA hA = (Nat.card A : K) • IntertwiningMap.id _ := by
   have := Fintype.ofFinite A
@@ -218,9 +230,9 @@ theorem heisenbergIntertwiner_self [Finite A] (hA : A ≤ ω.orthogonal A) :
     simp
   simp [h1, Nat.card_eq_fintype_card]
 
-/-- **The intertwiners between induced models are nonzero** in characteristic zero: `T_{BA}` maps
-the function `(t, v) ↦ ψ(t)` for `v ∈ A` and `0` otherwise to a function whose value at the
-identity is `|A ∩ B|`. -/
+/-- *The intertwiners between induced models are nonzero* in characteristic zero: $`T_{BA}` maps the
+function $`(t, v) \mapsto \psi(t)` for $`v \in A` and $`0` otherwise to a function whose value at
+the identity is $`|A \cap B|`. -/
 theorem heisenbergIntertwiner_ne_zero [CharZero K] [Finite B] (hA : A ≤ ω.orthogonal A)
     (hB : B ≤ ω.orthogonal B) : heisenbergIntertwiner ψ hA hB ≠ 0 := by
   classical
@@ -232,7 +244,8 @@ theorem heisenbergIntertwiner_ne_zero [CharZero K] [Finite B] (hA : A ≤ ω.ort
   revert h1
   simpa [heisenbergIntertwiner_apply] using (⟨0, B.zero_mem, A.zero_mem⟩ : ∃ v ∈ B, v ∈ A)
 
-/-- For a finite subspace `A`, the cardinality `|A| · |A ∩ B|` is nonzero in characteristic zero. -/
+/-- For a finite subspace {lean}`A`, the cardinality $`|A| \cdot |A \cap B|` is nonzero in
+characteristic zero. -/
 private theorem natCast_card_mul_card_inf_ne_zero [CharZero K] [Finite A] :
     ((Nat.card A * Nat.card ↥(A ⊓ B) : ℕ) : K) ≠ 0 := by
   have : Finite ↥(A ⊓ B) := Finite.of_injective _ (Submodule.inclusion_injective inf_le_left)
@@ -246,9 +259,10 @@ variable [CommSemiring K] [IsDomain K] {ψ : AddChar k K}
 
 namespace IsAlt
 
-/-- **The composite of two intertwiners**: for alternating `ω` with `2 ≠ 0` in `k`, a nontrivial
-`ψ`, a finite Lagrangian `A` (`A ≤ A^⊥` and `A^⊥ ≤ A`) and a finite isotropic `B`, the composite
-`T_{AB} T_{BA}` is multiplication by `|A| · |A ∩ B|`. -/
+/-- *The composite of two intertwiners*: for alternating {lean}`ω` with $`2 \ne 0` in {lean}`k`, a
+nontrivial {lean}`ψ`, a finite Lagrangian {lean}`A` ($`A \le A^\perp` and $`A^\perp \le A`) and a
+finite isotropic {lean}`B`, the composite $`T_{AB} T_{BA}` is multiplication by
+$`|A| \cdot |A \cap B|`. -/
 theorem heisenbergIntertwiner_comp_heisenbergIntertwiner [Finite A] [Finite B] (hω : ω.IsAlt)
     (h2 : (2 : k) ≠ 0) (hψ : ψ ≠ 1) (hA : A ≤ ω.orthogonal A) (hA' : ω.orthogonal A ≤ A)
     (hB : B ≤ ω.orthogonal B) :
@@ -297,9 +311,10 @@ theorem heisenbergIntertwiner_comp_heisenbergIntertwiner [Finite A] [Finite B] (
     smul_eq_mul, Nat.cast_mul, Nat.card_eq_fintype_card (α := A)]
   ring
 
-/-- **The intertwiners out of a Lagrangian model are injective**: for alternating `ω` with
-`2 ≠ 0` in `k`, a nontrivial `ψ`, a finite Lagrangian `A`, a finite isotropic `B` and coefficients
-of characteristic zero, `T_{BA}` is injective, since `T_{AB} T_{BA} = |A| · |A ∩ B| · id`. -/
+/-- *The intertwiners out of a Lagrangian model are injective*: for alternating {lean}`ω` with
+$`2 \ne 0` in {lean}`k`, a nontrivial {lean}`ψ`, a finite Lagrangian {lean}`A`, a finite isotropic
+{lean}`B` and coefficients of characteristic zero, $`T_{BA}` is injective, since
+$`T_{AB} T_{BA} = |A| \cdot |A \cap B| \cdot \operatorname{id}`. -/
 theorem heisenbergIntertwiner_injective [CharZero K] [Finite A] [Finite B] (hω : ω.IsAlt)
     (h2 : (2 : k) ≠ 0) (hψ : ψ ≠ 1) (hA : A ≤ ω.orthogonal A) (hA' : ω.orthogonal A ≤ A)
     (hB : B ≤ ω.orthogonal B) : Function.Injective (heisenbergIntertwiner ψ hA hB) := by
@@ -319,10 +334,10 @@ variable [Field K] [CharZero K] {ψ : AddChar k K}
 
 namespace IsAlt
 
-/-- **The intertwiners between Lagrangian models are bijective**: for alternating `ω` with `2 ≠ 0`
-in `k`, a nontrivial `ψ`, two finite Lagrangians `A` and `B` and coefficients in a field of
-characteristic zero, the intertwiner `T_{BA}` is a bijection `S_A → S_B`, with inverse
-`(|B| · |B ∩ A|)⁻¹ T_{AB}`. -/
+/-- *The intertwiners between Lagrangian models are bijective*: for alternating {lean}`ω` with
+$`2 \ne 0` in {lean}`k`, a nontrivial {lean}`ψ`, two finite Lagrangians {lean}`A` and {lean}`B` and
+coefficients in a field of characteristic zero, the intertwiner $`T_{BA}` is a bijection
+$`S_A \to S_B`, with inverse $`(|B| \cdot |B \cap A|)^{-1} T_{AB}`. -/
 theorem heisenbergIntertwiner_bijective [Finite A] [Finite B] (hω : ω.IsAlt) (h2 : (2 : k) ≠ 0)
     (hψ : ψ ≠ 1) (hA : A ≤ ω.orthogonal A) (hA' : ω.orthogonal A ≤ A) (hB : B ≤ ω.orthogonal B)
     (hB' : ω.orthogonal B ≤ B) : Function.Bijective (heisenbergIntertwiner ψ hA hB) := by

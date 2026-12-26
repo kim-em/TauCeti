@@ -9,38 +9,45 @@ public import Mathlib.Algebra.MonoidAlgebra.Defs
 public import TauCeti.RepresentationTheory.HeckeOperator.Basic
 import TauCeti.Algebra.Group.Subgroup.Ker
 import TauCeti.RepresentationTheory.AsAlgebraHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hecke operators of functions inflated from a quotient of a subgroup
 
-Let `ρ` be a representation of a group `G` on an `A`-module `W`, let `H ≤ G` be a subgroup, and
-let `red : H →* Q` be a group homomorphism with kernel `N = red.ker.map H.subtype ≤ G`.
+Let $`\rho` be a representation of a group $`G` on an $`A`-module $`W`, let $`H \le G` be a
+subgroup, and let $`\operatorname{red} : H \to Q` be a group homomorphism with kernel
+$`N \le G`, the image of $`\ker(\operatorname{red})` under the inclusion of $`H` in $`G`.
 
-When `red` is surjective, `ρ|_H` descends to the quotient representation
-`ρ.quotientToKerInvariants red hred` of `Q` on
-`W^N = Representation.weightSpace (ρ.comp N.subtype) 1`.
-Extending `f : Q → A` along `red` by zero outside `H` gives `Function.extend H.subtype (f ∘ red) 0`,
-which is right-invariant under `N` (`MonoidHom.extend_subtype_comp_mul_of_mem_map_ker`).
-Its Hecke operator at level `N` acts on `W^N` as a sum over lifts of the support of `f`
-(`Representation.heckeOperator_extend_apply_eq_sum`), agrees on `a : MonoidAlgebra A Q` with
-`(ρ.quotientToKerInvariants red hred).asAlgebraHom a`
-(`Representation.heckeOperator_extend_apply`),
-and preserves `W^N` without assuming `red` is surjective
-(`Representation.heckeOperator_extend_apply_mem_weightSpace`).
+When $`\operatorname{red}` is surjective, $`\rho|_H` descends to the quotient representation
+$`\operatorname{quotientToKerInvariants}(\rho, \operatorname{red}, \mathrm{hred})` of $`Q` on
+$`W^N = \operatorname{weightSpace}(\rho \circ \operatorname{subtype}_N, 1)`. Extending
+$`f : Q \to A` along $`\operatorname{red}` by zero outside $`H` gives
+$`\operatorname{extend}(\operatorname{subtype}_H, f \circ \operatorname{red}, 0)`, which is
+right-invariant under $`N` ({name}`MonoidHom.extend_subtype_comp_mul_of_mem_map_ker`). Its Hecke
+operator at level $`N` acts on $`W^N` as a sum over lifts of the support of $`f`
+({forward}`Representation.heckeOperator_extend_apply_eq_sum`), agrees on
+$`a \in \operatorname{MonoidAlgebra}(A, Q)` with
+$`\operatorname{asAlgebraHom}(\operatorname{quotientToKerInvariants}(\rho, \operatorname{red}, \mathrm{hred}))(a)`
+({forward}`Representation.heckeOperator_extend_apply`), and preserves $`W^N` without assuming
+$`\operatorname{red}` is surjective
+({forward}`Representation.heckeOperator_extend_apply_mem_weightSpace`).
 
 ## References
 
-* G. Shimura, *Introduction to the arithmetic theory of automorphic functions*, Princeton
+* G. Shimura, _Introduction to the arithmetic theory of automorphic functions_, Princeton
   University Press, 1971, ch. 3.
 
 ## Provenance
 
-Adapted and generalized from `New.inflateConj` and `New.exists_representation_heckeFun_inflateConj`
-in `src/Lib/GaloisRep/BaseChange/ShintaniLift.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, commit `647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), generalized from `GL n` of a local field over `ℂ` with
-finite residue quotient to arbitrary groups `H ≤ G`, `red : H →* Q`, commutative semiring scalars
-`A`, and finitely supported elements `a : MonoidAlgebra A Q`.
+Adapted and generalized from the source's inflation construction and its existence lemma for Hecke
+functions of the inflation in the file src/Lib/GaloisRep/BaseChange/ShintaniLift.lean of grh-lean
+(https://github.com/lsernau/grh-lean, commit 647eeedb4f0aad9f7b0068b7d46818b5e505f4fe, Apache 2.0,
+Copyright 2026 Anthropic, PBC), generalized from $`\operatorname{GL} n` of a local field over
+$`\mathbb{C}` with finite residue quotient to arbitrary groups $`H \le G`,
+$`\operatorname{red} : H \to Q`, commutative semiring scalars $`A`, and finitely supported elements
+$`a \in \operatorname{MonoidAlgebra}(A, Q)`.
 -/
 
 public section
@@ -49,9 +56,10 @@ namespace Representation
 
 variable {A G Q W : Type*} [CommSemiring A] [Group G] [Group Q] [AddCommMonoid W] [Module A W]
 
-/-- On invariants of `N = red.ker.map H.subtype`, the Hecke operator of the inflated function
-`Function.extend H.subtype (f ∘ red) 0` is the finite sum `∑ q ∈ s, f q • ρ (r q) v` over lifts
-of any finite set `s` covering the support of `f` in the image of `red`. -/
+/-- On invariants of $`N` = {lean}`red.ker.map H.subtype`, the Hecke operator of the inflated
+function {lean}`Function.extend H.subtype (f ∘ red) 0` is the finite sum
+{lean}`∑ q ∈ s, f q • ρ (r q) v` over lifts of any finite set {lean}`s` covering the support of
+{lean}`f` in the image of {lean}`red`. -/
 theorem heckeOperator_extend_apply_eq_sum (ρ : Representation A G W) {H : Subgroup G}
     (red : H →* Q) (f : Q → A) {v : W}
     (hv : v ∈ weightSpace (ρ.comp (red.ker.map H.subtype).subtype) 1)
@@ -85,9 +93,9 @@ theorem heckeOperator_extend_apply_eq_sum (ρ : Representation A G W) {H : Subgr
   refine Finset.sum_congr rfl fun q hq ↦ ?_
   simp [hr q hq]
 
-/-- On invariants of `N = red.ker.map H.subtype`, the Hecke operator of the inflation of
-`a : MonoidAlgebra A Q` agrees with the monoid-algebra action of `a` through
-`ρ.quotientToKerInvariants red hred`. -/
+/-- On invariants of $`N` = {lean}`red.ker.map H.subtype`, the Hecke operator of the inflation of
+{lean}`a : MonoidAlgebra A Q` agrees with the monoid-algebra action of {lean}`a` through
+{lean}`ρ.quotientToKerInvariants red hred`. -/
 theorem heckeOperator_extend_apply (ρ : Representation A G W) {H : Subgroup G}
     (red : H →* Q) (hred : Function.Surjective red) (a : MonoidAlgebra A Q)
     (v : weightSpace (ρ.comp (red.ker.map H.subtype).subtype) 1) :
@@ -101,8 +109,8 @@ theorem heckeOperator_extend_apply (ρ : Representation A G W) {H : Subgroup G}
   rw [Submodule.coe_smul_of_tower,
     ρ.quotientToKerInvariants_apply red hred q v (Function.surjInv_eq hred q)]
 
-/-- The Hecke operator of the inflation of `a : MonoidAlgebra A Q` preserves the invariants of
-`red.ker.map H.subtype`, without assuming `red` is surjective. -/
+/-- The Hecke operator of the inflation of {lean}`a : MonoidAlgebra A Q` preserves the invariants of
+{lean}`red.ker.map H.subtype`, without assuming {lean}`red` is surjective. -/
 theorem heckeOperator_extend_apply_mem_weightSpace (ρ : Representation A G W) {H : Subgroup G}
     (red : H →* Q) (a : MonoidAlgebra A Q) {v : W}
     (hv : v ∈ weightSpace (ρ.comp (red.ker.map H.subtype).subtype) 1) :

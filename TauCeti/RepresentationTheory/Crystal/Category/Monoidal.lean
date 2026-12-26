@@ -8,34 +8,40 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Category
 public import TauCeti.RepresentationTheory.Crystal.Category.Basic
 public import TauCeti.RepresentationTheory.Crystal.WeightTwist
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monoidal category of normal crystals
 
-The tensor product of normal crystals (`TauCeti.NormalCrystal.tensor`, with Kashiwara's tie
-convention) makes `TauCeti.NormalCrystalCat P b` a monoidal category. The tensor product of
-morphisms is `TauCeti.NormalCrystal.StrictHom.tensor`, the associator is
-`TauCeti.NormalCrystal.tensorAssoc`, and the unit is the one-element crystal of weight `0`,
-`TauCeti.NormalCrystal.central 0`, whose unitors are the projections.
-`TauCeti.NormalCrystalCat.hom_tensorHom`, `TauCeti.NormalCrystalCat.hom_hom_associator` and their
-companions identify this structure with the tensor API of `TauCeti.NormalCrystal`.
+The tensor product of normal crystals ({name}`TauCeti.NormalCrystal.tensor`, with Kashiwara's tie
+convention) makes {name}`TauCeti.NormalCrystalCat` $`P` $`b` a monoidal category. The tensor product
+of morphisms is {name}`TauCeti.NormalCrystal.StrictHom.tensor`, the associator is
+{name}`TauCeti.NormalCrystal.tensorAssoc`, and the unit is the one-element crystal of weight $`0`,
+{name}`TauCeti.NormalCrystal.central` applied to $`0`, whose unitors are the projections.
+{forward}`TauCeti.NormalCrystalCat.hom_tensorHom`,
+{forward}`TauCeti.NormalCrystalCat.hom_hom_associator` and their companions identify this structure
+with the tensor API of {name}`TauCeti.NormalCrystal`.
 
 ## Main definitions
 
-* `TauCeti.NormalCrystalCat.instMonoidalCategory`: the monoidal structure.
-* `TauCeti.NormalCrystalCat.tensorUnitCrystal`: the unit crystal, of weight `0`.
-* `TauCeti.NormalCrystalCat.leftUnitorHom`, `TauCeti.NormalCrystalCat.rightUnitorHom`: the
-  unitors, as strict morphisms, with inverses `leftUnitorInv` and `rightUnitorInv`.
+* {forward}`TauCeti.NormalCrystalCat.instMonoidalCategory`: the monoidal structure.
+* {forward}`TauCeti.NormalCrystalCat.tensorUnitCrystal`: the unit crystal, of weight $`0`.
+* {forward}`TauCeti.NormalCrystalCat.leftUnitorHom`,
+  {forward}`TauCeti.NormalCrystalCat.rightUnitorHom`: the unitors, as strict morphisms, with
+  inverses {forward (full := TauCeti.NormalCrystalCat.leftUnitorInv)}`leftUnitorInv` and
+  {forward (full := TauCeti.NormalCrystalCat.rightUnitorInv)}`rightUnitorInv`.
 
 ## Main results
 
-* `TauCeti.NormalCrystalCat.hom_tensorHom`, `TauCeti.NormalCrystalCat.hom_hom_associator` and
-  their companions: the tensor product of morphisms and the associator are those of
-  `TauCeti.NormalCrystal`.
+* {forward}`TauCeti.NormalCrystalCat.hom_tensorHom`,
+  {forward}`TauCeti.NormalCrystalCat.hom_hom_associator` and their companions: the tensor product of
+  morphisms and the associator are those of {name}`TauCeti.NormalCrystal`.
 
 ## References
 
-* M. Kashiwara, *On crystal bases*, CMS Conf. Proc. 16 (1995), §7.
+* M. Kashiwara, _On crystal bases_, CMS Conf. Proc. 16 (1995), §7.
 -/
 
 public section
@@ -51,10 +57,10 @@ variable {ι : Type u} {X : Type v} {Y : Type w} [AddCommGroup X] [AddCommGroup 
 
 open NormalCrystal
 
-/-- The unit crystal: the one-element crystal of weight `0`. -/
+/-- The unit crystal: the one-element crystal of weight $`0`. -/
 abbrev tensorUnitCrystal : NormalCrystal P b PUnit.{x + 1} := central 0 (by simp)
 
-/-- The projection `𝟙 ⊗ B → B`. -/
+/-- The projection $`𝟙 \otimes B \to B`. -/
 def leftUnitorHom (c : NormalCrystalCat.{x} P b) :
     StrictHom ((tensorUnitCrystal (P := P) (b := b)).tensor c.crystal) c.crystal where
   toFun := Prod.snd
@@ -62,7 +68,7 @@ def leftUnitorHom (c : NormalCrystalCat.{x} P b) :
   e_toFun i y := by
     simpa using (c.crystal.centralTensor 0 (by simp)).e_apply i y
 
-/-- The insertion `B → 𝟙 ⊗ B`. -/
+/-- The insertion $`B \to 𝟙 \otimes B`. -/
 def leftUnitorInv (c : NormalCrystalCat.{x} P b) :
     StrictHom c.crystal ((tensorUnitCrystal (P := P) (b := b)).tensor c.crystal) where
   toFun y := (PUnit.unit, y)
@@ -70,7 +76,7 @@ def leftUnitorInv (c : NormalCrystalCat.{x} P b) :
   e_toFun i y := by
     simpa using (c.crystal.centralTensorInv 0 (by simp)).e_apply i y
 
-/-- The projection `B ⊗ 𝟙 → B`. -/
+/-- The projection $`B \otimes 𝟙 \to B`. -/
 def rightUnitorHom (c : NormalCrystalCat.{x} P b) :
     StrictHom (c.crystal.tensor (tensorUnitCrystal (P := P) (b := b))) c.crystal where
   toFun := Prod.fst
@@ -78,7 +84,7 @@ def rightUnitorHom (c : NormalCrystalCat.{x} P b) :
   e_toFun i y := by
     simpa using (c.crystal.tensorCentral 0 (by simp)).e_apply i y
 
-/-- The insertion `B → B ⊗ 𝟙`. -/
+/-- The insertion $`B \to B \otimes 𝟙`. -/
 def rightUnitorInv (c : NormalCrystalCat.{x} P b) :
     StrictHom c.crystal (c.crystal.tensor (tensorUnitCrystal (P := P) (b := b))) where
   toFun y := (y, PUnit.unit)

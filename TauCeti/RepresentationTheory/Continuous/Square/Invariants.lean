@@ -10,67 +10,73 @@ public import TauCeti.LinearAlgebra.Dimension.Submodule
 public import TauCeti.RepresentationTheory.Continuous.Conjugate
 public import TauCeti.RepresentationTheory.Continuous.Schur
 public import TauCeti.RepresentationTheory.Continuous.Square.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The invariant tensors of an irreducible unitary representation are at most a line
 
-For an irreducible unitary representation `π` of a monoid on a finite-dimensional inner product
-space over an algebraically closed field, the invariants of the **tensor square** are at most
+For an irreducible unitary representation $`\pi` of a monoid on a finite-dimensional inner product
+space over an algebraically closed field, the invariants of the *tensor square* are at most
 one-dimensional, and consequently so are the invariants of the symmetric and of the exterior
-square **together**:
+square *together*:
 
-`dim (Sym²V)ᴳ + dim (Λ²V)ᴳ ≤ 1`.
+$`\dim (\operatorname{Sym}^2 V)^G + \dim (\Lambda^2 V)^G \le 1`.
 
 That inequality is the whole content of the Frobenius-Schur trichotomy: the indicator is the
 difference of those two dimensions
-(`ContRepresentation.frobeniusSchurIndicator_eq_sub_finrank_invariants`), so an inequality on their
-sum pins the difference to `1`, `0` or `-1`.
+({name (scope := "TauCeti.RepresentationTheory.Compact.FrobeniusSchur.InvariantTensors")}`ContRepresentation.frobeniusSchurIndicator_eq_sub_finrank_invariants`),
+so an inequality on their sum pins the difference to $`1`, $`0` or $`-1`.
 
-The argument is Schur's lemma applied through a contraction. An orthonormal basis `e` carries the
-bilinear form `B(v, w) = ⟪J v, w⟫` and the contraction
-`e.tensorSquareEquivEnd : V ⊗[𝕜] V ≃ₗ[𝕜] (V →ₗ[𝕜] V)`; unitarity of `π` makes `B` invariant
-for the pair `(π, {}^J π)`, where `{}^J π = OrthonormalBasis.conjugate e π` is the
-conjugate representation, so an **invariant** tensor contracts to an intertwiner `{}^J π ⟶ π`.
-Schur's lemma makes a nonzero such intertwiner surjective, hence bijective, and then every other
-one is a scalar multiple of it, because the two composed through the inverse commute with `π`.
-Pulling that back along the contraction, which is injective, says the invariant tensors are a line.
+The argument is Schur's lemma applied through a contraction. An orthonormal basis $`e` carries the
+bilinear form $`B(v, w) = \langle J v, w \rangle` and the contraction
+{name}`OrthonormalBasis.tensorSquareEquivEnd`, the $`\Bbbk`-linear equivalence
+$`V \otimes_{\Bbbk} V \simeq_{\Bbbk} (V \to_{\Bbbk} V)` it defines; unitarity of $`\pi` makes $`B`
+invariant for the pair $`(\pi, {}^J \pi)`, where $`{}^J \pi`, which is
+{name}`OrthonormalBasis.conjugate` applied to $`e` and $`\pi`, is the conjugate
+representation, so an *invariant* tensor contracts to an intertwiner
+$`{}^J \pi \longrightarrow \pi`. Schur's lemma makes a nonzero such intertwiner surjective, hence
+bijective, and then every other one is a scalar multiple of it, because the two composed through the
+inverse commute with $`\pi`. Pulling that back along the contraction, which is injective, says the
+invariant tensors are a line.
 
-Only the **target** `π` of those intertwiners has to be irreducible, which is why the conjugate
+Only the *target* $`\pi` of those intertwiners has to be irreducible, which is why the conjugate
 representation is never itself shown irreducible: surjectivity of a nonzero intertwiner needs
 irreducibility of the target only, and injectivity then comes from finite-dimensionality.
 
-The symmetric and the antisymmetric tensors are invariant submodules that meet in `0`
-(`TauCeti.isCompl_symmetricTensors_antisymmetricTensors`), so their invariants sit inside the
+The symmetric and the antisymmetric tensors are invariant submodules that meet in $`0`
+({name}`TauCeti.isCompl_symmetricTensors_antisymmetricTensors`), so their invariants sit inside the
 invariants of the tensor square as two submodules in direct sum, and the bound on the sum follows
 from the bound on the tensor square.
 
 ## Main statements
 
-* `ContRepresentation.finrank_invariants_tprod_self_le_one`: **the invariant tensors of an
-  irreducible unitary representation are at most a line.**
-* `ContRepresentation.finrank_invariants_squares_le_one`: the two invariant counts that the
-  Frobenius-Schur indicator subtracts add up to at most `1`.
-* `ContRepresentation.tensorSquareEquivEnd_conjCLM_of_mem_invariants`: the contraction of an
-  invariant tensor intertwines the conjugate representation with `π`.
+* {forward}`ContRepresentation.finrank_invariants_tprod_self_le_one`: *the invariant tensors of an
+  irreducible unitary representation are at most a line.*
+* {forward}`ContRepresentation.finrank_invariants_squares_le_one`: the two invariant counts that the
+  Frobenius-Schur indicator subtracts add up to at most $`1`.
+* {forward}`ContRepresentation.tensorSquareEquivEnd_conjCLM_of_mem_invariants`: the contraction of
+  an invariant tensor intertwines the conjugate representation with $`\pi`.
 
 ## Implementation notes
 
-All declarations sit in the **root** `ContRepresentation` namespace, so that dot notation on
-Mathlib's `ContRepresentation` elaborates and `scripts/lint-dot-notation.py` is satisfied; the
-ambient `TauCeti` names are brought in by `open`, following
-`TauCeti/RepresentationTheory/Continuous/Square/Basic.lean`.
+All declarations sit in the *root* {name}`ContRepresentation` namespace, so that dot notation on
+Mathlib's {name}`ContRepresentation` elaborates and the repository's dot-notation lint script is
+satisfied; the ambient TauCeti names are brought in by {tactic}`open`, following
+{module}`TauCeti.RepresentationTheory.Continuous.Square.Basic`.
 
-The statements that do not name a contraction take no orthonormal basis: a finite-dimensional
-inner product space has `stdOrthonormalBasis`, and the bounds do not depend on which basis is
-used. The conjugate representation appears only through `OrthonormalBasis.conjCLM`, never through a
+The statements that do not name a contraction take no orthonormal basis: a finite-dimensional inner
+product space has {name}`stdOrthonormalBasis`, and the bounds do not depend on which basis is used.
+The conjugate representation appears only through {name}`OrthonormalBasis.conjCLM`, never through a
 statement about its irreducibility or its character.
 
 ## References
 
 The Frobenius-Schur reality trichotomy itself is in
-`TauCeti/RepresentationTheory/Compact/FrobeniusSchur/Trichotomy.lean`. The mathematical development
-follows Daniel Bump, *Lie Groups*, second edition, Chapter 2, and T. Bröcker and T. tom Dieck,
-*Representations of Compact Lie Groups*, Springer GTM 98 (1985), Chapter II.
+{module -checked}`TauCeti.RepresentationTheory.Compact.FrobeniusSchur.Trichotomy`. The mathematical
+development follows Daniel Bump, _Lie Groups_, second edition, Chapter 2, and T. Bröcker and T. tom
+Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985), Chapter II.
 -/
 
 public section
@@ -90,8 +96,8 @@ variable {𝕜 ι G V : Type*} [RCLike 𝕜] [Fintype ι] [DecidableEq ι] [Mono
   (e : OrthonormalBasis ι 𝕜 V) (π : ContRepresentation 𝕜 G V)
 
 omit [DecidableEq ι] in
-/-- **The bilinear form of an orthonormal basis is invariant for `π` against its conjugate.** The
-two conjugations cancel against the unitarity of `π`, which is the identity that makes the
+/-- *The bilinear form of an orthonormal basis is invariant for {lean}`π` against its conjugate.*
+The two conjugations cancel against the unitarity of {lean}`π`, which is the identity that makes the
 contraction of an invariant tensor an intertwiner. -/
 theorem inner_conjugation_apply_conjCLM (hπ : IsUnitary π) (g : G) (v u : V) :
     ⟪e.conjugation (π g v), e.conjCLM (π g) u⟫_𝕜 = ⟪e.conjugation v, u⟫_𝕜 := by
@@ -101,7 +107,8 @@ theorem inner_conjugation_apply_conjCLM (hπ : IsUnitary π) (g : G) (v u : V) :
   rw [OrthonormalBasis.inner_conjugation_conjugation]
 
 /-- Contracting the tensor square commutes with the action, up to conjugating the argument: the
-contraction of `(π g ⊗ π g) t` at `{}^J(π g) u` is `π g` of the contraction of `t` at `u`. -/
+contraction of $`(\pi g \otimes \pi g) t` at $`{}^J(\pi g) u` is {lean}`π g` of the contraction of
+{lean}`t` at {lean}`u`. -/
 theorem tensorSquareEquivEnd_tprod_apply (hπ : IsUnitary π) (g : G) (t : V ⊗[𝕜] V) (u : V) :
     e.tensorSquareEquivEnd (tprod π π g t) (e.conjCLM (π g) u)
       = π g (e.tensorSquareEquivEnd t u) := by
@@ -112,14 +119,15 @@ theorem tensorSquareEquivEnd_tprod_apply (hπ : IsUnitary π) (g : G) (t : V ⊗
       rw [inner_conjugation_apply_conjCLM e π hπ, map_smul]
   | add x y hx hy => simp only [map_add, LinearMap.add_apply, hx, hy]
 
-/-- **The contraction of an invariant tensor intertwines** the conjugate representation with `π`. -/
+/-- *The contraction of an invariant tensor intertwines* the conjugate representation with
+{lean}`π`. -/
 theorem tensorSquareEquivEnd_conjCLM_of_mem_invariants (hπ : IsUnitary π) {t : V ⊗[𝕜] V}
     (ht : t ∈ (tprod π π).invariants) (g : G) (u : V) :
     e.tensorSquareEquivEnd t (e.conjCLM (π g) u) = π g (e.tensorSquareEquivEnd t u) := by
   conv_lhs => rw [← (mem_invariants t).mp ht g]
   exact tensorSquareEquivEnd_tprod_apply e π hπ g t u
 
-/-- The intertwiner `{}^J π ⟶ π` that an invariant tensor contracts to. -/
+/-- The intertwiner $`{}^J \pi \longrightarrow \pi` that an invariant tensor contracts to. -/
 noncomputable def invariantTensorIntertwiner (hπ : IsUnitary π) {t : V ⊗[𝕜] V}
     (ht : t ∈ (tprod π π).invariants) :
     Representation.IntertwiningMap (OrthonormalBasis.conjugate e π).toRepresentation
@@ -144,8 +152,8 @@ variable {𝕜 ι G V : Type*} [RCLike 𝕜] [IsAlgClosed 𝕜] [Fintype ι] [De
   (e : OrthonormalBasis ι 𝕜 V) (π : ContRepresentation 𝕜 G V)
 
 omit [IsAlgClosed 𝕜] in
-/-- A nonzero invariant tensor contracts to a **bijection**: its contraction is a nonzero
-intertwiner into the irreducible `π`, hence surjective, and in finite dimensions surjective is
+/-- A nonzero invariant tensor contracts to a *bijection*: its contraction is a nonzero
+intertwiner into the irreducible {lean}`π`, hence surjective, and in finite dimensions surjective is
 bijective. -/
 theorem tensorSquareEquivEnd_bijective_of_mem_invariants (hπ : IsUnitary π)
     (hirr : Representation.IsIrreducible π.toRepresentation) {t : V ⊗[𝕜] V}
@@ -166,9 +174,9 @@ theorem tensorSquareEquivEnd_bijective_of_mem_invariants (hπ : IsUnitary π)
 
 variable {π}
 
-/-- **Any two invariant tensors of an irreducible unitary representation are proportional**, once
+/-- *Any two invariant tensors of an irreducible unitary representation are proportional*, once
 one of them is nonzero: composing the contraction of the second with the inverse of the contraction
-of the first gives a self-intertwiner of `π`, which Schur's lemma makes a scalar. -/
+of the first gives a self-intertwiner of {lean}`π`, which Schur's lemma makes a scalar. -/
 theorem exists_smul_eq_of_mem_invariants_tprod (hπ : IsUnitary π)
     (hirr : Representation.IsIrreducible π.toRepresentation) {t t' : V ⊗[𝕜] V}
     (ht : t ∈ (tprod π π).invariants) (ht0 : t ≠ 0)
@@ -210,7 +218,7 @@ theorem exists_smul_eq_of_mem_invariants_tprod (hπ : IsUnitary π)
   rw [E.symm_apply_apply, hEapply] at hx
   rw [hx, map_smul, LinearMap.smul_apply]
 
-/-- **The invariant tensors of an irreducible unitary representation are at most a line.** They are
+/-- *The invariant tensors of an irreducible unitary representation are at most a line.* They are
 all proportional to any nonzero one of them. -/
 theorem finrank_invariants_tprod_self_le_one (hπ : IsUnitary π)
     (hirr : Representation.IsIrreducible π.toRepresentation) :
@@ -236,8 +244,8 @@ variable {𝕜 G V : Type*} [RCLike 𝕜] [IsAlgClosed 𝕜] [Monoid G]
   [NormedAddCommGroup V] [InnerProductSpace 𝕜 V] [FiniteDimensional 𝕜 V]
   {π : ContRepresentation 𝕜 G V}
 
-/-- **The two invariant counts the Frobenius-Schur indicator subtracts add up to at most `1`.** The
-symmetric and the antisymmetric tensors meet in `0`, so their invariants sit in direct sum inside
+/-- *The two invariant counts the Frobenius-Schur indicator subtracts add up to at most $`1`.* The
+symmetric and the antisymmetric tensors meet in $`0`, so their invariants sit in direct sum inside
 the invariants of the tensor square, which are at most a line. -/
 theorem finrank_invariants_squares_le_one (hπ : IsUnitary π)
     (hirr : Representation.IsIrreducible π.toRepresentation) :

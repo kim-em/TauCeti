@@ -12,52 +12,61 @@ import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Algebra.Star.Pi
 import TauCeti.Analysis.Complex.UpperHalfPlane.Schwarz
 import TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.TransvectionFactorization.UpperHalfPlane
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transvection-invariance decay bound for bounded holomorphic functions of a weight
 
-Let `ε : n → ℤˣ` be a sign vector with indefinite unitary group
-`U(ε) = TauCeti.Fock.unitaryGroup ε`, `o : n → ℤ` a positive-first ordering
-(`TauCeti.DiscreteSeries.IsPosFirstOrder`), and `u : Φ → n → ℤ` a finite family of weights with
-(`TauCeti.DiscreteSeries.HasHolGap ε (u τ) 1`) and entries bounded in modulus by `A`.
-Let `F : (Φ → U(ε)) → ℂ` be holomorphic of weight `u` (`TauCeti.DiscreteSeries.IsHolOfWeight`),
-bounded by `C`, and left invariant under a tuple `t` of unitary transvections along isotropic
-vectors `y τ` with parameters `-a τ` (unitarity of `t τ` forces `a τ` to be purely imaginary
-whenever `y τ ≠ 0`). Setting `η τ = (a τ).im * ∑ i, ‖y τ i‖ ^ 2`,
-if `0 ≤ η τ ≤ 1 / 2` for every `τ` and `0 < η τ₀` for at least one `τ₀`, then
+Let $`\varepsilon : n \to \mathbb{Z}^x` be a sign vector with indefinite unitary group
+$`U(\varepsilon)` (given by {name}`TauCeti.Fock.unitaryGroup`), $`o : n \to \mathbb{Z}` a
+positive-first ordering ({name}`TauCeti.DiscreteSeries.IsPosFirstOrder`), and
+$`u : \Phi \to n \to \mathbb{Z}` a finite family of weights, each $`u(\tau)` satisfying the
+holomorphic gap condition with gap $`1` for $`\varepsilon`
+({name}`TauCeti.DiscreteSeries.HasHolGap`), with entries bounded in modulus by $`A`. Let
+$`F : (\Phi \to U(\varepsilon)) \to \mathbb{C}` be holomorphic of weight $`u`
+({name}`TauCeti.DiscreteSeries.IsHolOfWeight`), bounded by $`C`, and left invariant under a tuple
+$`t` of unitary transvections along isotropic vectors $`y \tau` with parameters $`-a \tau`
+(unitarity of $`t \tau` forces $`a \tau` to be purely imaginary whenever $`y \tau \ne 0`). Setting
+$`\eta(\tau) = \operatorname{Im}(a(\tau)) \cdot \sum_i \|y(\tau, i)\|^2`, if
+$`0 \le \eta \tau \le 1 / 2` for every $`\tau` and $`0 < \eta \tau_0` for at least one $`\tau_0`,
+then
 
-`‖F 1‖ ≤ C * Real.exp (2 * A * (∑ τ, η τ) - 2 * Real.pi)`.
+$`\|F(1)\| \le C \cdot \exp\left(2 A \sum_\tau \eta(\tau) - 2\pi\right)`.
 
-The proof continues `F` along the complexified one-parameter transvection subgroup
-`ζ ↦ 1 - a (ζ - i) y y* diag(ε)` on the upper half plane `ℍ` via the block-LDU transvection
-factorization (see
-`TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.TransvectionFactorization.UpperHalfPlane`),
-producing a `1`-periodic holomorphic function on `ℍ` bounded by `C * exp (2 * A * ∑ τ, η τ)` that
-vanishes at `i∞`, and applies the Schwarz lemma at the cusp
-(`TauCeti.UpperHalfPlane.norm_sub_le_mul_exp_of_periodic`) at `τ = i`.
+The proof continues $`F` along the complexified one-parameter transvection subgroup
+$`\zeta \mapsto 1 - a(\zeta - i)\, y y^* \operatorname{diag}(\varepsilon)` on the upper half plane
+$`\mathbb{H}` via the block-LDU transvection factorization (see
+{module}`TauCeti.Analysis.Matrix.IndefiniteUnitaryGroup.TransvectionFactorization.UpperHalfPlane`),
+producing a $`1`-periodic holomorphic function on $`\mathbb{H}` bounded by
+$`C \cdot \exp\left(2 A \sum_\tau \eta(\tau)\right)` that vanishes at $`i\infty`, and applies the
+Schwarz lemma at the cusp ({name}`TauCeti.UpperHalfPlane.norm_sub_le_mul_exp_of_periodic`) at
+$`\tau = i`.
 
 ## Main results
 
-* `TauCeti.DiscreteSeries.norm_one_le_of_transvection_invariant`: exponential decay bound at the
-  identity for a bounded holomorphic function of weight `u` invariant under an isotropic unitary
-  transvection.
+* {forward}`TauCeti.DiscreteSeries.norm_one_le_of_transvection_invariant`: exponential decay bound
+  at the identity for a bounded holomorphic function of weight $`u` invariant under an isotropic
+  unitary transvection.
 
 ## References
 
-* C. Poor and D. Yuen, *Linear dependence among Siegel modular forms*, Math. Ann. 318 (2000),
+* C. Poor and D. Yuen, _Linear dependence among Siegel modular forms_, Math. Ann. 318 (2000),
   205–234, Theorem 1.3.
 * M. Eichler, *Über die Anzahl der linear unabhängigen Siegelschen Modulformen von gegebenem
   Gewicht*, Math. Ann. 213 (1975), 281–291.
 
 ## Provenance
 
-Adapted from `New.Rows.norm_le_of_transvection_invariant` in
-`src/Lib/DiscreteSeries/Holomorphic/PeaksAwayFromCusp.lean` of `grh-lean`
+Adapted from the source's transvection-invariance norm bound in the source file
+src/Lib/DiscreteSeries/Holomorphic/PeaksAwayFromCusp.lean of grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), generalized from
-`InfinitePlace E` to an arbitrary finite index type `Φ`, removing the hypotheses `0 < C`, `2 ≤ A`,
-`A * ∑ η ≤ 1`, and `(a τ).re = 0` (the last derived from `t τ ∈ U(ε)` and isotropy of `y τ`) in
-favor of the sharp exponent `2 * A * (∑ τ, η τ) - 2 * Real.pi`, and relaxing positivity of `η` to
-`∀ τ, 0 ≤ η τ` together with `∃ τ, 0 < η τ`.
+the infinite places of a number field $`E` to an arbitrary finite index type $`\Phi`, removing the
+hypotheses $`0 < C`, $`2 \le A`, $`A \cdot \sum \eta \le 1`, and $`\operatorname{Re}(a(\tau)) = 0`
+(the last derived from $`t \tau \in U(\varepsilon)` and isotropy of $`y \tau`) in favor of the sharp
+exponent $`2 A \sum_\tau \eta(\tau) - 2\pi`, and relaxing positivity of $`\eta` to
+$`\forall \tau, 0 \le \eta(\tau)` together with $`\exists \tau, 0 < \eta(\tau)`.
 -/
 
 public section
@@ -70,8 +79,9 @@ section TransvectionBound
 
 variable {Φ : Type*} [Fintype Φ]
 
-/-- For nonnegative `c τ` and `η τ` with at least one `η τ₀ > 0`, the product
-`∏ τ, c τ / √(1 + z.im * η τ)` tends to `0` as `z.im → ∞`. -/
+/-- For nonnegative $`c \tau` and $`\eta \tau` with at least one $`\eta \tau_0 > 0`, the product
+{lean}`fun z : ℍ ↦ ∏ τ, c τ / √(1 + z.im * η τ)` tends to $`0` as
+$`\operatorname{Im}(z) \to \infty`. -/
 private theorem tendsto_prod_div_sqrt_atImInfty {η c : Φ → ℝ} (hc : ∀ τ, 0 ≤ c τ)
     (hη : ∀ τ, 0 ≤ η τ) (hη_pos : ∃ τ, 0 < η τ) :
     Filter.Tendsto (fun z : ℍ ↦ ∏ τ : Φ, c τ / √(1 + z.im * η τ)) atImInfty (nhds 0) := by
@@ -93,9 +103,11 @@ private theorem tendsto_prod_div_sqrt_atImInfty {η c : Φ → ℝ} (hc : ∀ τ
   exact squeeze_zero (fun z ↦ prod_nonneg fun τ _ ↦ div_nonneg (hc τ) (sqrt_nonneg _)) h_le
     h_tendsto
 
-/-- If `f : ℍ → ℂ` satisfies `‖f z‖ ≤ C * ∏ τ, exp (2 * A * η τ) / √(1 + z.im * η τ)` with
-`0 ≤ C`, `0 ≤ η τ` for every `τ`, and `0 < η τ₀` for some `τ₀`, then
-`‖f z‖ ≤ C * exp (2 * A * ∑ τ, η τ)` for all `z : ℍ` and `f` tends to `0` along `atImInfty`. -/
+/-- If $`f : \mathbb{H} \to \mathbb{C}` satisfies
+{lean}`∀ z : ℍ, ‖f z‖ ≤ C * ∏ τ, exp (2 * A * η τ) / √(1 + z.im * η τ)` with $`0 \le C`,
+$`0 \le \eta \tau` for every $`\tau`, and $`0 < \eta \tau_0` for some $`\tau_0`, then
+{lean}`∀ z : ℍ, ‖f z‖ ≤ C * exp (2 * A * ∑ τ, η τ)` for all $`z : \mathbb{H}` and {lean}`f` tends to
+$`0` along {name}`atImInfty`. -/
 private theorem bounded_and_tendsto_zero_of_prod_div_sqrt_le {f : ℍ → ℂ} {A C : ℝ} {η : Φ → ℝ}
     (hC : 0 ≤ C) (hη : ∀ τ, 0 ≤ η τ) (hη_pos : ∃ τ, 0 < η τ)
     (hf_le : ∀ z : ℍ, ‖f z‖ ≤ C * ∏ τ : Φ, Real.exp (2 * A * η τ) / √(1 + z.im * η τ)) :
@@ -116,7 +128,7 @@ private theorem bounded_and_tendsto_zero_of_prod_div_sqrt_le {f : ℍ → ℂ} {
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- Wrapper around the upper-half-plane transvection factorization returning elements of
-`TauCeti.Fock.unitaryGroup ε` and `TauCeti.blockTriangularGroup ℂ o`. -/
+{lean}`TauCeti.Fock.unitaryGroup ε` and {lean}`TauCeti.blockTriangularGroup ℂ o`. -/
 private theorem exists_upperHalfPlane_factor {ε : n → ℤˣ} {o : n → ℤ} {u : n → ℤ} {A : ℝ}
     {a : ℂ} {y : n → ℂ} (ho : IsPosFirstOrder ε o) (hu : HasHolGap ε u 1)
     (h_wt : ∀ i : n, |(u i : ℝ)| ≤ A) (ha_re : a.re = 0)
@@ -143,19 +155,21 @@ private theorem exists_upperHalfPlane_factor {ε : n → ℤˣ} {o : n → ℤ} 
 
 omit [Fintype Φ] in
 /-- The complexified one-parameter transvection path
-`ζ ↦ (signMatrix ε).unitaryTransvection (starRingEnd ℂ) (y τ) (-(a τ * (ζ - I)))`. -/
+{lean}`fun (ζ : ℂ) (τ : Φ) ↦ (Fock.signMatrix ε).unitaryTransvection (starRingEnd ℂ) (y τ) (-(a τ * (ζ - Complex.I)))`.
+-/
 private noncomputable def transvectionPath (ε : n → ℤˣ) (y : Φ → n → ℂ) (a : Φ → ℂ)
     (ζ : ℂ) (τ : Φ) : Matrix n n ℂ :=
   (Fock.signMatrix ε).unitaryTransvection (starRingEnd ℂ) (y τ) (-(a τ * (ζ - Complex.I)))
 
 omit [Fintype Φ] in
-/-- At `ζ = I`, the transvection path evaluates to the identity matrix tuple `1`. -/
+/-- At $`\zeta = I`, the transvection path evaluates to the identity matrix tuple $`1`. -/
 private theorem transvectionPath_I (ε : n → ℤˣ) (y : Φ → n → ℂ) (a : Φ → ℂ) :
     transvectionPath ε y a Complex.I = fun _ ↦ (1 : Matrix n n ℂ) :=
   funext fun _ ↦ by simp [transvectionPath]
 
-/-- Along `transvectionPath ε y a`, a weight-`u` holomorphic function `F` invariant under
-`t = transvectionPath ε y a (1 + I)` continues to a `1`-periodic holomorphic function on `ℍ`. -/
+/-- Along {lean}`transvectionPath ε y a`, a weight-{lean}`u` holomorphic function {lean}`F`
+invariant under $`t = \operatorname{transvectionPath}(\varepsilon, y, a, 1 + I)` continues to a
+$`1`-periodic holomorphic function on $`\mathbb{H}`. -/
 private theorem periodic_and_mdifferentiable_transvection {ε : n → ℤˣ} {o : n → ℤ}
     {u : Φ → n → ℤ} {F : (Φ → Fock.unitaryGroup ε) → ℂ} {F' : (Φ → Matrix n n ℂ) → ℂ}
     {a : Φ → ℂ} {y : Φ → n → ℂ} {t : Φ → Fock.unitaryGroup ε}
@@ -216,14 +230,15 @@ private theorem periodic_and_mdifferentiable_transvection {ε : n → ℤˣ} {o 
       hF'_an'.differentiableAt.comp (z : ℂ) hx_diff
     exact hcomp.comp_mdifferentiableAt z.mdifferentiable_coe
 
-/-- **Transvection-invariance decay bound for holomorphic functions of a weight.**
-Let `o` be a positive-first ordering for `ε`, and let `F : (Φ → U(ε)) → ℂ` be holomorphic of
-weight `u` (where each `u τ` has holomorphic gap `1` and entries bounded in modulus by `A`) and
-globally bounded by `C`. Suppose `F` is left invariant under a tuple `t` of unitary transvections
-along isotropic vectors `y τ` with parameters `-a τ` (unitarity of `t τ` forces `a τ` to be purely
-imaginary whenever `y τ ≠ 0`). Setting `η τ = (a τ).im * ∑ i, ‖y τ i‖ ^ 2`, if `0 ≤ η τ ≤ 1 / 2`
-for every `τ` and `0 < η τ₀` for at least one `τ₀`, then
-`‖F 1‖ ≤ C * Real.exp (2 * A * (∑ τ, η τ) - 2 * Real.pi)`. -/
+/-- *Transvection-invariance decay bound for holomorphic functions of a weight.* Let {lean}`o` be a
+positive-first ordering for {lean}`ε`, and let $`F : (\Phi \to U(\varepsilon)) \to \mathbb{C}` be
+holomorphic of weight {lean}`u` (where each $`u \tau` has holomorphic gap $`1` and entries bounded
+in modulus by {lean}`A`) and globally bounded by {lean}`C`. Suppose {lean}`F` is left invariant
+under a tuple {lean}`t` of unitary transvections along isotropic vectors $`y \tau` with parameters
+$`-a \tau` (unitarity of $`t \tau` forces $`a \tau` to be purely imaginary whenever
+$`y \tau \ne 0`). Setting $`\eta(\tau) = \operatorname{Im}(a(\tau)) \cdot \sum_i \|y(\tau, i)\|^2`,
+if $`0 \le \eta \tau \le 1 / 2` for every $`\tau` and $`0 < \eta \tau_0` for at least one $`\tau_0`,
+then $`\|F(1)\| \le C \cdot \exp\left(2 A \sum_\tau \eta(\tau) - 2\pi\right)`. -/
 theorem norm_one_le_of_transvection_invariant {ε : n → ℤˣ} {o : n → ℤ} {u : Φ → n → ℤ}
     {F : (Φ → Fock.unitaryGroup ε) → ℂ} {A C : ℝ} {a : Φ → ℂ} {y : Φ → n → ℂ}
     {t : Φ → Fock.unitaryGroup ε}

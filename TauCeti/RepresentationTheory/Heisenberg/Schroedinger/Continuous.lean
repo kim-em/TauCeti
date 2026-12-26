@@ -11,42 +11,46 @@ import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
 import TauCeti.MeasureTheory.Function.Lp.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Strong continuity of the Schrödinger representation on `Lᵖ`
+# Strong continuity of the Schrödinger representation on $`L^p`
 
-Let `B : X × Y → C` be a pairing and `ψ` a continuous unitary character of `C` such that each
-`y ↦ B u y` is continuous. Give the Heisenberg group of the polarized form its product topology
-(`TauCeti.FactorSet.Extension.instTopologicalSpace`). For a finite exponent `p`, a
-translation-invariant measure `μ` on `X` that is locally finite and inner regular for sets of
-finite measure (for instance a Haar measure), and a first-countable `Y`, the polarized Schrödinger
-representation on `Lᵖ(X, μ; V)` is strongly continuous: for each `f`, the orbit
-`h ↦ ρψ(h) f` is continuous (`LinearMap.continuous_polarizedSchroedingerLp_apply`).
+Let $`B : X \times Y \to C` be a pairing and $`\psi` a continuous unitary character of $`C` such
+that each $`y \mapsto B u y` is continuous. Give the Heisenberg group of the polarized form its
+product topology ({name}`TauCeti.FactorSet.Extension.instTopologicalSpace`). For a finite exponent
+$`p`, a translation-invariant measure $`\mu` on $`X` that is locally finite and inner regular for
+sets of finite measure (for instance a Haar measure), and a first-countable $`Y`, the polarized
+Schrödinger representation on $`L^p(X, \mu; V)` is strongly continuous: for each $`f`, the orbit
+$`h \mapsto \rho_\psi(h) f` is continuous
+({forward}`LinearMap.continuous_polarizedSchroedingerLp_apply`).
 
-The operator of `h = (t, (x, y))` is `ψ t` times the modulation by `u ↦ ψ (B u y)` of the
-translate of `f` by `x`. Translation of a fixed `Lᵖ` class is continuous in the translation
-(`MeasureTheory.Lp.continuous_compMeasurePreserving_add_right`), modulation of a fixed class is
-continuous in `y` by dominated convergence
-(`LinearMap.continuous_polarizedSchroedingerLp_modulation`), and the modulations are isometries,
-so the composite is jointly continuous.
+The operator of $`h = (t, (x, y))` is $`\psi t` times the modulation by $`u \mapsto \psi(B(u, y))`
+of the translate of $`f` by $`x`. Translation of a fixed $`L^p` class is continuous in the
+translation ({name}`MeasureTheory.Lp.continuous_compMeasurePreserving_add_right`), modulation of a
+fixed class is continuous in $`y` by dominated convergence
+({forward}`LinearMap.continuous_polarizedSchroedingerLp_modulation`), and the modulations are
+isometries, so the composite is jointly continuous.
 
-The same holds for the half-form Schrödinger representation when `B` is jointly continuous
-(`LinearMap.continuous_schroedingerLp_apply`), since its coordinate change to the polarized form
-`(t, w) ↦ (t + ½ B' (w, w), w)` is then continuous. For `p = 2` this is the strong continuity of
-the Hilbert Schrödinger model of Weil and Kudla.
+The same holds for the half-form Schrödinger representation when $`B` is jointly continuous
+({forward}`LinearMap.continuous_schroedingerLp_apply`), since its coordinate change to the polarized
+form $`(t, w) \mapsto (t + \tfrac{1}{2} B'(w, w), w)` is then continuous. For $`p = 2` this is the
+strong continuity of the Hilbert Schrödinger model of Weil and Kudla.
 
 ## Main results
 
-* `LinearMap.continuous_polarizedSchroedingerLp_modulation`: modulation of a fixed `Lᵖ` class is
-  continuous in `y`.
-* `LinearMap.continuous_polarizedSchroedingerLp_apply`: strong continuity of the polarized
-  Schrödinger representation on `Lᵖ`.
-* `LinearMap.continuous_schroedingerLp_apply`: strong continuity of the Schrödinger
-  representation on `Lᵖ`.
+* {forward}`LinearMap.continuous_polarizedSchroedingerLp_modulation`: modulation of a fixed $`L^p`
+  class is continuous in $`y`.
+* {forward}`LinearMap.continuous_polarizedSchroedingerLp_apply`: strong continuity of the polarized
+  Schrödinger representation on $`L^p`.
+* {forward}`LinearMap.continuous_schroedingerLp_apply`: strong continuity of the Schrödinger
+  representation on $`L^p`.
 
 ## References
 
-* A. Weil, *Sur certains groupes d'opérateurs unitaires*, Acta Math. 111 (1964), I.§4.
+* A. Weil, _Sur certains groupes d'opérateurs unitaires_, Acta Math. 111 (1964), I.§4.
 -/
 
 public section
@@ -70,8 +74,9 @@ section Polarized
 
 variable [Fact (1 ≤ p)] [TopologicalSpace Y] [FirstCountableTopology Y] [TopologicalSpace C]
 
-/-- **Continuity of modulation.** For a continuous unitary `ψ` and continuous `y ↦ B u y`, the
-modulation `(0, (0, y))` of a fixed `Lᵖ` class depends continuously on `y`, for `p < ∞`. -/
+/-- *Continuity of modulation.* For a continuous unitary {lean}`ψ` and continuous
+$`y \mapsto B u y`, the modulation $`(0, (0, y))` of a fixed $`L^p` class depends continuously on
+$`y`, for $`p < \infty`. -/
 theorem continuous_polarizedSchroedingerLp_modulation (hp : p ≠ ∞) (hψ : ∀ c, ‖ψ c‖ = 1)
     (hm : ∀ y, AEStronglyMeasurable (fun u ↦ ψ (B u y)) μ) (hψc : Continuous ψ)
     (hB : ∀ u, Continuous (B u)) (g : Lp V p μ) :
@@ -98,9 +103,9 @@ theorem continuous_polarizedSchroedingerLp_modulation (hp : p ≠ ∞) (hψ : �
 variable [TopologicalSpace X] [ContinuousAdd X] [BorelSpace X] [R1Space X]
   [μ.InnerRegularCompactLTTop] [IsLocallyFiniteMeasure μ]
 
-/-- **Strong continuity of the polarized Schrödinger representation on `Lᵖ`.** For `p < ∞`, a
-continuous unitary `ψ`, continuous `y ↦ B u y` and a locally finite, inner regular
-translation-invariant measure, `h ↦ ρψ(h) f` is continuous for every `f ∈ Lᵖ`. -/
+/-- *Strong continuity of the polarized Schrödinger representation on $`L^p`.* For $`p < \infty`, a
+continuous unitary {lean}`ψ`, continuous $`y \mapsto B u y` and a locally finite, inner regular
+translation-invariant measure, $`h \mapsto \rho_\psi(h) f` is continuous for every $`f \in L^p`. -/
 theorem continuous_polarizedSchroedingerLp_apply (hp : p ≠ ∞) (hψ : ∀ c, ‖ψ c‖ = 1)
     (hm : ∀ y, AEStronglyMeasurable (fun u ↦ ψ (B u y)) μ) (hψc : Continuous ψ)
     (hB : ∀ u, Continuous (B u)) (f : Lp V p μ) :
@@ -126,9 +131,9 @@ variable [Fact (1 ≤ p)] [TopologicalSpace Y] [FirstCountableTopology Y] [Topol
   [TopologicalSpace X] [ContinuousAdd X] [BorelSpace X] [R1Space X]
   [μ.InnerRegularCompactLTTop] [IsLocallyFiniteMeasure μ]
 
-/-- **Strong continuity of the Schrödinger representation on `Lᵖ`.** For `p < ∞`, a continuous
-unitary `ψ`, a jointly continuous pairing `B` and a locally finite, inner regular
-translation-invariant measure, `h ↦ ρψ(h) f` is continuous for every `f ∈ Lᵖ`. -/
+/-- *Strong continuity of the Schrödinger representation on $`L^p`.* For $`p < \infty`, a continuous
+unitary {lean}`ψ`, a jointly continuous pairing {lean}`B` and a locally finite, inner regular
+translation-invariant measure, $`h \mapsto \rho_\psi(h) f` is continuous for every $`f \in L^p`. -/
 theorem continuous_schroedingerLp_apply (hp : p ≠ ∞) (hψ : ∀ c, ‖ψ c‖ = 1)
     (hm : ∀ y, AEStronglyMeasurable (fun u ↦ ψ (B u y)) μ) (hψc : Continuous ψ)
     (hB : Continuous fun w : X × Y ↦ B w.1 w.2) (f : Lp V p μ) :

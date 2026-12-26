@@ -13,64 +13,69 @@ import Mathlib.LinearAlgebra.Basis.VectorSpace
 import TauCeti.RepresentationTheory.Heisenberg.Schroedinger.Induced
 import TauCeti.RepresentationTheory.Irreducible
 import TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of the smooth Schrödinger model
 
-Let `B : X × Y → R` be a pairing, `ψ` a locally constant character of `R` with values in a field
-`k` of characteristic zero, and `H(W)` the Heisenberg group of the polarization `W = X × Y`, in
-the half-form convention, with its product topology. This file proves the **smooth Stone–von
-Neumann theorem** in a form that only uses Pontryagin duality for compact open subgroups: every
-irreducible smooth representation `ρ` of `H(W)` on which each central element `(t, 0)` acts by
-`ψ t` is isomorphic to the Schrödinger representation on the space `S(X)` of locally constant
-compactly supported functions (`LinearMap.schroedingerCompactlySupported`), and its intertwining
-endomorphisms are scalars.
+Let $`B : X \times Y \to R` be a pairing, $`\psi` a locally constant character of $`R` with values
+in a field $`k` of characteristic zero, and $`H(W)` the Heisenberg group of the polarization
+$`W = X \times Y`, in the half-form convention, with its product topology. This file proves the
+*smooth Stone–von Neumann theorem* in a form that only uses Pontryagin duality for compact open
+subgroups: every irreducible smooth representation $`\rho` of $`H(W)` on which each central element
+$`(t, 0)` acts by $`\psi t` is isomorphic to the Schrödinger representation on the space $`S(X)` of
+locally constant compactly supported functions ({name}`LinearMap.schroedingerCompactlySupported`),
+and its intertwining endomorphisms are scalars.
 
-The duality input is a supply of compact open subgroups `L ≤ X` that are *character-reflexive*
-(`AddSubgroup.IsCharacterReflexive`): the annihilator `L^⊥ ≤ Y` of `L` under `ψ ∘ B` is compact
-open and `L` is the annihilator of `L^⊥`. The hypothesis
-`LinearMap.HasCharacterReflexiveSubgroups` asks for such `L` inside every neighbourhood of `0`
-in `X`, with `L^⊥` inside every neighbourhood of `0` in `Y`, and with `L^⊥` containing any
-compact subset of `Y`. For a nondegenerate bilinear form on a finite-dimensional space `V` over a
+The duality input is a supply of compact open subgroups $`L \le X` that are _character-reflexive_
+({name}`AddSubgroup.IsCharacterReflexive`): the annihilator `L^⊥ ≤ Y` of $`L` under $`\psi \circ B`
+is compact open and $`L` is the annihilator of `L^⊥`. The hypothesis
+{name}`LinearMap.HasCharacterReflexiveSubgroups` asks for such $`L` inside every neighbourhood of
+$`0` in $`X`, with `L^⊥` inside every neighbourhood of $`0` in $`Y`, and with `L^⊥` containing any
+compact subset of $`Y`. For a nondegenerate bilinear form on a finite-dimensional space $`V` over a
 nonarchimedean local field, lattices and their dual lattices provide them
 (`LinearMap.BilinForm.Nondegenerate.hasCharacterReflexiveSubgroups`), which gives the theorem for
-the Heisenberg group of `V × V` in
-`TauCeti.RepresentationTheory.Heisenberg.Schroedinger.Uniqueness.LocalField`.
+the Heisenberg group of $`V \times V` in
+{module -checked}`TauCeti.RepresentationTheory.Heisenberg.Schroedinger.Uniqueness.LocalField`.
 
-Write `σ(x) = ρ(0, (x, 0))` and `τ(y) = ρ(0, (0, y))` (`LinearMap.heisenbergPositionHom`,
-`LinearMap.heisenbergModulationHom`), so that `σ(x) τ(y) = ψ(B x y) τ(y) σ(x)`
-(`LinearMap.apply_heisenbergPositionHom_heisenbergModulationHom`).
-The proof realizes `ρ` in the induced model, in the spirit of Mœglin–Vignéras–Waldspurger:
+Write $`\sigma(x) = \rho(0, (x, 0))` and $`\tau(y) = \rho(0, (0, y))`
+({name}`LinearMap.heisenbergPositionHom`, {name}`LinearMap.heisenbergModulationHom`), so that
+$`\sigma(x) \tau(y) = \psi(B x y) \tau(y) \sigma(x)`
+({name}`LinearMap.apply_heisenbergPositionHom_heisenbergModulationHom`). The proof realizes $`\rho`
+in the induced model, in the spirit of Mœglin–Vignéras–Waldspurger:
 
-* A nonzero vector fixed by `σ(L)` and `τ(L^⊥)` exists. Any `v ≠ 0` is fixed by `σ(L₁)` and
-  `τ(L^⊥)` for character-reflexive `L` and `L₁`, and the finite Fourier inversion
-  `∑_{b ∈ L₁^⊥ / L^⊥} τ(b)⁻¹ ∑_{a ∈ L / L₁} σ(a) τ(b) v = [L₁^⊥ : L^⊥] v` shows that one of the
-  inner sums is nonzero; each inner sum is fixed by `σ(L)` and `τ(L^⊥)`.
-* Such a vector `w` does not lie in the span of the vectors `τ(y) ξ - ξ`: otherwise averaging
-  over a large compact open subgroup of `Y` would kill it, contradicting the same inversion with
-  the roles of `X` and `Y` exchanged. So some linear form `f` with `f ∘ τ(y) = f` has `f w ≠ 0`.
-* `ξ ↦ (u ↦ f (σ(u) ξ))` is a nonzero intertwining map to the Schrödinger representation on
-  functions `X → k`; smoothness makes its values locally constant, and invariance under
-  `τ(L^⊥)` makes them supported in `L`. Irreducibility on both sides
-  (`LinearMap.subrepresentation_schroedingerCompactlySupported_eq_bot_or_eq_top`) makes it an
+* A nonzero vector fixed by $`\sigma(L)` and `τ(L^⊥)` exists. Any $`v \ne 0` is fixed by
+  $`\sigma(L_1)` and `τ(L^⊥)` for character-reflexive $`L` and $`L_1`, and the finite Fourier
+  inversion `∑_{b ∈ L₁^⊥ / L^⊥} τ(b)⁻¹ ∑_{a ∈ L / L₁} σ(a) τ(b) v = [L₁^⊥ : L^⊥] v` shows that one
+  of the inner sums is nonzero; each inner sum is fixed by $`\sigma(L)` and `τ(L^⊥)`.
+* Such a vector $`w` does not lie in the span of the vectors $`\tau(y) \xi - \xi`: otherwise
+  averaging over a large compact open subgroup of $`Y` would kill it, contradicting the same
+  inversion with the roles of $`X` and $`Y` exchanged. So some linear form $`f` with
+  $`f \circ \tau(y) = f` has $`f w \ne 0`.
+* $`\xi \mapsto (u \mapsto f (\sigma(u) \xi))` is a nonzero intertwining map to the Schrödinger
+  representation on functions $`X \to k`; smoothness makes its values locally constant, and
+  invariance under `τ(L^⊥)` makes them supported in $`L`. Irreducibility on both sides
+  ({name}`LinearMap.subrepresentation_schroedingerCompactlySupported_eq_bot_or_eq_top`) makes it an
   isomorphism.
-* The same map sends every vector fixed by `σ(L)` and `τ(L^⊥)` to a multiple of the indicator
-  of `L`, so such vectors form a line, and an intertwining endomorphism is a scalar on it, hence
+* The same map sends every vector fixed by $`\sigma(L)` and `τ(L^⊥)` to a multiple of the indicator
+  of $`L`, so such vectors form a line, and an intertwining endomorphism is a scalar on it, hence
   everywhere. No algebraic closedness or countability is needed for this Schur lemma.
 
 ## Main results
 
-* `LinearMap.nonempty_equiv_schroedingerCompactlySupported`: with enough character-reflexive
-  subgroups, an irreducible smooth representation with central character `ψ` is isomorphic to the
-  Schrödinger model on `S(X)`.
-* `LinearMap.HasCharacterReflexiveSubgroups.exists_toLinearMap_eq_smul_id_of_isIrreducible`: its
-  intertwining endomorphisms are scalars.
+* {forward}`LinearMap.nonempty_equiv_schroedingerCompactlySupported`: with enough
+  character-reflexive subgroups, an irreducible smooth representation with central character $`\psi`
+  is isomorphic to the Schrödinger model on $`S(X)`.
+* {forward}`LinearMap.HasCharacterReflexiveSubgroups.exists_toLinearMap_eq_smul_id_of_isIrreducible`:
+  its intertwining endomorphisms are scalars.
 
 ## References
 
 * C. Mœglin, M.-F. Vignéras and J.-L. Waldspurger, *Correspondances de Howe sur un corps
   p-adique*, Lecture Notes in Math. 1291, Springer, 1987, Chapitre 2, I.2.
-* S. Kudla, *Notes on the local theta correspondence* (1996), I.1, Theorem 1.1, and I.2.
+* S. Kudla, _Notes on the local theta correspondence_ (1996), I.1, Theorem 1.1, and I.2.
 -/
 
 public section
@@ -92,12 +97,12 @@ variable {R X Y k E : Type*} [CommRing R] [AddCommGroup X] [Module R X]
   {B : X →ₗ[R] Y →ₗ[R] R} {ψ : AddChar R k}
 
 variable (B ψ) in
-/-- The character `y ↦ ψ (B x y)` of `Y`, written multiplicatively. -/
+/-- The character `y ↦ ψ (B x y)` of {lean}`Y`, written multiplicatively. -/
 private def pairingChar (x : Multiplicative X) : Multiplicative Y →* k :=
   (ψ.compAddMonoidHom (B x.toAdd).toAddMonoidHom).toMonoidHom
 
 variable (B ψ) in
-/-- The character `x ↦ ψ (B (-x) y)` of `X`, written multiplicatively. -/
+/-- The character $`x \mapsto \psi (B (-x) y)` of {lean}`X`, written multiplicatively. -/
 private def pairingCharNeg (y : Multiplicative Y) : Multiplicative X →* k :=
   (ψ.compAddMonoidHom ((B.flip y.toAdd).toAddMonoidHom.comp (negAddMonoidHom))).toMonoidHom
 
@@ -109,8 +114,8 @@ variable [Invertible (2 : R)]
   {ρ : Representation k
     (⅟(2 : R) • (B.polarizedForm - B.polarizedForm.flip)).bilinearFactorSet.Extension E}
 
-/-- Summing `σ(a) u` over `a ∈ L / L₁`, for `u` fixed by `σ(L₁)` and `τ(L^⊥)`, gives a vector fixed
-by `σ(L)` and `τ(L^⊥)`. -/
+/-- Summing $`\sigma(a) u` over $`a \in L / L_1`, for {lean}`u` fixed by $`\sigma(L_1)` and
+`τ(L^⊥)`, gives a vector fixed by $`\sigma(L)` and `τ(L^⊥)`. -/
 private theorem relNorm_apply_mem_fixed
     (hρ : ∀ (t : R) (ξ : E), ρ (FactorSet.inl _ (ofAdd t)) ξ = ψ t • ξ) {L L₁ : AddSubgroup X}
     [Fintype (AddSubgroup.toSubgroup L ⧸
@@ -142,8 +147,9 @@ private theorem relNorm_apply_mem_fixed
   rw [hc, AddSubgroup.mem_characterAnnihilator.1 hy _
     (L.neg_mem ((Multiplicative.mem_toSubgroup _ _).1 a.out.property)), one_smul, huM y hy]
 
-/-- The finite Fourier inversion for `σ` over `L / L₁` and `τ` over `L₁^⊥ / L^⊥`: for `v ≠ 0`
-fixed by `σ(L₁)`, some sum `∑_{a ∈ L / L₁} σ(a) τ(b) v` with `b ∈ L₁^⊥` is nonzero. -/
+/-- The finite Fourier inversion for $`\sigma` over $`L / L_1` and $`\tau` over `L₁^⊥ / L^⊥`: for
+$`v \ne 0` fixed by $`\sigma(L_1)`, some sum $`\sum_{a \in L / L_1} \sigma(a) \tau(b) v` with
+`b ∈ L₁^⊥` is nonzero. -/
 private theorem exists_relNorm_apply_ne_zero [CharZero k]
     (hρ : ∀ (t : R) (ξ : E), ρ (FactorSet.inl _ (ofAdd t)) ξ = ψ t • ξ) {L L₁ : AddSubgroup X}
     (hL₁ : (L₁.characterAnnihilator ψ B).characterAnnihilator ψ B.flip = L₁)
@@ -187,7 +193,7 @@ private theorem exists_relNorm_apply_ne_zero [CharZero k]
 
 variable [TopologicalSpace R] [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- A smooth vector is fixed by the position elements of a neighbourhood of `0`. -/
+/-- A smooth vector is fixed by the position elements of a neighbourhood of $`0`. -/
 private theorem setOf_apply_positionHom_eq_mem_nhds [ρ.IsSmooth] (ξ : E) :
     {x : X | ρ (B.heisenbergPositionHom (ofAdd x)) ξ = ξ} ∈ 𝓝 0 :=
   ((IsSmooth.isOpen_stabilizer (ρ := ρ) ξ).preimage
@@ -195,7 +201,7 @@ private theorem setOf_apply_positionHom_eq_mem_nhds [ρ.IsSmooth] (ξ : E) :
       (by simp only [Set.mem_preimage, Function.comp_apply, ofAdd_zero, map_one, SetLike.mem_coe,
         one_mem])
 
-/-- A smooth vector is fixed by the modulation elements of a neighbourhood of `0`. -/
+/-- A smooth vector is fixed by the modulation elements of a neighbourhood of $`0`. -/
 private theorem setOf_apply_modulationHom_eq_mem_nhds [ρ.IsSmooth] (ξ : E) :
     {y : Y | ρ (B.heisenbergModulationHom (ofAdd y)) ξ = ξ} ∈ 𝓝 0 :=
   ((IsSmooth.isOpen_stabilizer (ρ := ρ) ξ).preimage
@@ -204,8 +210,8 @@ private theorem setOf_apply_modulationHom_eq_mem_nhds [ρ.IsSmooth] (ξ : E) :
         one_mem])
 
 omit [Invertible (2 : R)] [TopologicalSpace R] in
-/-- A vector in the span of the `τ(y) ξ - ξ` lies in the span of those with `y` in the
-annihilator of some character-reflexive `L₂`: only finitely many `y` are involved. -/
+/-- A vector in the span of the $`\tau(y) \xi - \xi` lies in the span of those with $`y` in the
+annihilator of some character-reflexive $`L_2`: only finitely many $`y` are involved. -/
 private theorem exists_mem_coinvariantsKer_comp {τ : Representation k (Multiplicative Y) E}
     (hrefl : B.HasCharacterReflexiveSubgroups ψ) {w : E} (hw : w ∈ Coinvariants.ker τ) :
     ∃ L₂ : AddSubgroup X, L₂.IsCharacterReflexive ψ B ∧
@@ -228,7 +234,8 @@ private theorem exists_mem_coinvariantsKer_comp {τ : Representation k (Multipli
 variable [IsTopologicalAddGroup X] [IsTopologicalAddGroup Y]
 
 omit [Invertible (2 : R)] [TopologicalSpace R] in
-/-- For character-reflexive `L` and `L'`, the subquotients `L / L'` and `L'^⊥ / L^⊥` are finite. -/
+/-- For character-reflexive {lean}`L` and {lean}`L'`, the subquotients $`L / L'` and `L'^⊥ / L^⊥`
+are finite. -/
 private theorem finite_quotient_of_isCharacterReflexive {L L' : AddSubgroup X}
     (hL : L.IsCharacterReflexive ψ B) (hL' : L'.IsCharacterReflexive ψ B) :
     Finite (AddSubgroup.toSubgroup L ⧸
@@ -244,8 +251,8 @@ private theorem finite_quotient_of_isCharacterReflexive {L L' : AddSubgroup X}
     hL.isOpen_characterAnnihilator hL'.isCompact_characterAnnihilator
   exact ⟨inferInstance, inferInstance⟩
 
-/-- **Step one.** A nonzero smooth representation with central character `ψ` has a nonzero vector
-fixed by `σ(L)` and `τ(L^⊥)` for some character-reflexive `L`. -/
+/-- *Step one.* A nonzero smooth representation with central character {lean}`ψ` has a nonzero
+vector fixed by $`\sigma(L)` and `τ(L^⊥)` for some character-reflexive $`L`. -/
 private theorem exists_ne_zero_forall_apply_eq [CharZero k] [ρ.IsSmooth] [Nontrivial E]
     (hρ : ∀ (t : R) (ξ : E), ρ (FactorSet.inl _ (ofAdd t)) ξ = ψ t • ξ)
     (hrefl : B.HasCharacterReflexiveSubgroups ψ) :
@@ -269,10 +276,10 @@ private theorem exists_ne_zero_forall_apply_eq [CharZero k] [ρ.IsSmooth] [Nontr
       AddSubgroup.mem_characterAnnihilator.1 hb x hx, one_smul, Set.mem_ofPred.1 (hL₁v hx)]
   · rw [apply_heisenbergModulationHom_comm, Set.mem_ofPred.1 (hLv hy)]
 
-/-- **Step two.** A nonzero vector fixed by `σ(L)` and `τ(L^⊥)`, for a character-reflexive `L`,
-is not in the span of the vectors `τ(y) ξ - ξ`: averaging over a compact open subgroup `L₂^⊥` of
-`Y` containing the finitely many `y` involved would kill it, contradicting the finite Fourier
-inversion for `τ` over `L₂^⊥ / L^⊥` and `σ` over `L / L₂`. -/
+/-- *Step two.* A nonzero vector fixed by $`\sigma(L)` and `τ(L^⊥)`, for a character-reflexive
+{lean}`L`, is not in the span of the vectors $`\tau(y) \xi - \xi`: averaging over a compact open
+subgroup `L₂^⊥` of {lean}`Y` containing the finitely many $`y` involved would kill it, contradicting
+the finite Fourier inversion for $`\tau` over `L₂^⊥ / L^⊥` and $`\sigma` over $`L / L_2`. -/
 private theorem notMem_coinvariantsKer [CharZero k] [ρ.IsSmooth]
     (hρ : ∀ (t : R) (ξ : E), ρ (FactorSet.inl _ (ofAdd t)) ξ = ψ t • ξ)
     (hrefl : B.HasCharacterReflexiveSubgroups ψ) {L : AddSubgroup X}
@@ -329,9 +336,9 @@ private theorem notMem_coinvariantsKer [CharZero k] [ρ.IsSmooth]
     ← Nat.cast_smul_eq_nsmul k] at key
   exact hw ((smul_eq_zero.1 key.symm).resolve_left (Nat.cast_ne_zero.2 Fintype.card_ne_zero))
 
-/-- **Steps one and two.** A nonzero smooth representation with central character `ψ` has a
-vector `w ≠ 0` fixed by `σ(L)` and `τ(L^⊥)`, for a character-reflexive `L`, and a linear form `f`
-invariant under every `τ(y)` with `f w ≠ 0`. -/
+/-- *Steps one and two.* A nonzero smooth representation with central character {lean}`ψ` has a
+vector $`w \ne 0` fixed by $`\sigma(L)` and `τ(L^⊥)`, for a character-reflexive $`L`, and a linear
+form $`f` invariant under every $`\tau(y)` with $`f w \ne 0`. -/
 private theorem exists_linearForm [CharZero k] [ρ.IsSmooth] [Nontrivial E]
     (hρ : ∀ (t : R) (ξ : E), ρ (FactorSet.inl _ (ofAdd t)) ξ = ψ t • ξ)
     (hrefl : B.HasCharacterReflexiveSubgroups ψ) :
@@ -359,8 +366,9 @@ variable {R X Y k E : Type*} [CommRing R] [Invertible (2 : R)] [AddCommGroup X] 
   {ρ : Representation k
     (⅟(2 : R) • (B.polarizedForm - B.polarizedForm.flip)).bilinearFactorSet.Extension E}
 
-/-- For a linear form `f` invariant under the modulations `τ(y)`, the map
-`ξ ↦ (u ↦ f (σ(u) ξ))` intertwines `ρ` with the Schrödinger representation on `X → k`. -/
+/-- For a linear form {lean}`f` invariant under the modulations $`\tau(y)`, the map
+$`\xi \mapsto (u \mapsto f (\sigma(u) \xi))` intertwines {lean}`ρ` with the Schrödinger
+representation on $`X \to k`. -/
 private def coeffMap (hρ : ∀ (t : R) (ξ : E), ρ (FactorSet.inl _ (ofAdd t)) ξ = ψ t • ξ)
     (f : E →ₗ[k] k) (hf : ∀ (y : Y) (ξ : E), f (ρ (B.heisenbergModulationHom (ofAdd y)) ξ) = f ξ) :
     IntertwiningMap ρ (B.schroedinger ψ k) where
@@ -385,7 +393,7 @@ private theorem coeffMap_apply_zero
     coeffMap hρ f hf ξ 0 = f ξ := by
   rw [coeffMap_apply, ofAdd_zero, map_one, map_one, one_apply_eq_self]
 
-/-- For an irreducible `ρ`, the coefficient map of a linear form that is nonzero somewhere is
+/-- For an irreducible {lean}`ρ`, the coefficient map of a linear form that is nonzero somewhere is
 injective. -/
 private theorem coeffMap_injective [ρ.IsIrreducible]
     {hρ : ∀ (t : R) (ξ : E), ρ (FactorSet.inl _ (ofAdd t)) ξ = ψ t • ξ} {f : E →ₗ[k] k}
@@ -398,7 +406,8 @@ private theorem coeffMap_injective [ρ.IsIrreducible]
 
 variable [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- If `ξ` is fixed by `τ(L^⊥)` for a character-reflexive `L`, its coefficients vanish off `L`. -/
+/-- If {lean}`ξ` is fixed by `τ(L^⊥)` for a character-reflexive {lean}`L`, its coefficients vanish
+off {lean}`L`. -/
 private theorem coeffMap_apply_eq_zero_of_notMem
     {hρ : ∀ (t : R) (ξ : E), ρ (FactorSet.inl _ (ofAdd t)) ξ = ψ t • ξ} {f : E →ₗ[k] k}
     {hf : ∀ (y : Y) (ξ : E), f (ρ (B.heisenbergModulationHom (ofAdd y)) ξ) = f ξ}
@@ -418,7 +427,7 @@ private theorem coeffMap_apply_eq_zero_of_notMem
 
 variable [TopologicalSpace R] [IsTopologicalAddGroup X]
 
-/-- For a smooth `ρ`, the coefficients `u ↦ f (σ(u) ξ)` are locally constant. -/
+/-- For a smooth {lean}`ρ`, the coefficients $`u \mapsto f (\sigma(u) \xi)` are locally constant. -/
 private theorem isLocallyConstant_coeffMap_apply [ρ.IsSmooth]
     {hρ : ∀ (t : R) (ξ : E), ρ (FactorSet.inl _ (ofAdd t)) ξ = ψ t • ξ} {f : E →ₗ[k] k}
     {hf : ∀ (y : Y) (ξ : E), f (ρ (B.heisenbergModulationHom (ofAdd y)) ξ) = f ξ}
@@ -431,7 +440,7 @@ private theorem isLocallyConstant_coeffMap_apply [ρ.IsSmooth]
   rw [coeffMap_apply, coeffMap_apply, ← add_sub_cancel u z, ofAdd_add, map_mul, map_mul,
     mul_apply_eq_comp, Set.mem_ofPred.1 (Set.mem_preimage.1 hz)]
 
-/-- For a smooth `ρ`, the coefficients `u ↦ f (σ(u) ξ)` have compact support. -/
+/-- For a smooth {lean}`ρ`, the coefficients $`u \mapsto f (\sigma(u) \xi)` have compact support. -/
 private theorem hasCompactSupport_coeffMap_apply [ρ.IsSmooth]
     {hρ : ∀ (t : R) (ξ : E), ρ (FactorSet.inl _ (ofAdd t)) ξ = ψ t • ξ} {f : E →ₗ[k] k}
     {hf : ∀ (y : Y) (ξ : E), f (ρ (B.heisenbergModulationHom (ofAdd y)) ξ) = f ξ}
@@ -443,7 +452,7 @@ private theorem hasCompactSupport_coeffMap_apply [ρ.IsSmooth]
     fun u hu ↦ coeffMap_apply_eq_zero_of_notMem hL (fun y hy ↦ hLξ hy) hu
 
 
-/-- For a smooth `ρ`, the coefficient map takes values in `S(X)`. -/
+/-- For a smooth {lean}`ρ`, the coefficient map takes values in $`S(X)`. -/
 private def coeffMapCompactlySupported [ρ.IsSmooth] (hψ : IsLocallyConstant ψ)
     (hB : ∀ y, Continuous fun u ↦ B u y) (hrefl : B.HasCharacterReflexiveSubgroups ψ)
     (hρ : ∀ (t : R) (ξ : E), ρ (FactorSet.inl _ (ofAdd t)) ξ = ψ t • ξ)
@@ -488,14 +497,14 @@ variable {R X Y k E : Type*} [CommRing R] [Invertible (2 : R)] [AddCommGroup X] 
   [TopologicalSpace R] [TopologicalSpace X] [TopologicalSpace Y] [IsTopologicalAddGroup X]
   [IsTopologicalAddGroup Y] {B : X →ₗ[R] Y →ₗ[R] R} {ψ : AddChar R k}
 
-/-- **Smooth Stone–von Neumann theorem.** Let `B : X × Y → R` be a pairing with enough
-character-reflexive subgroups for a locally constant character `ψ` with values in a field of
-characteristic zero (`LinearMap.HasCharacterReflexiveSubgroups`), for instance a nondegenerate
+/-- *Smooth Stone–von Neumann theorem.* Let $`B : X \times Y \to R` be a pairing with enough
+character-reflexive subgroups for a locally constant character {lean}`ψ` with values in a field of
+characteristic zero ({name}`LinearMap.HasCharacterReflexiveSubgroups`), for instance a nondegenerate
 bilinear form over a nonarchimedean local field and a nontrivial locally constant character
 (`LinearMap.BilinForm.Nondegenerate.hasCharacterReflexiveSubgroups`). Every irreducible smooth
-representation of the Heisenberg group of `X × Y` on which each central element `(t, 0)` acts by
-`ψ t` is isomorphic to the Schrödinger representation on the locally constant compactly supported
-functions `X → k`. -/
+representation of the Heisenberg group of $`X \times Y` on which each central element $`(t, 0)` acts
+by $`\psi t` is isomorphic to the Schrödinger representation on the locally constant compactly
+supported functions $`X \to k`. -/
 theorem nonempty_equiv_schroedingerCompactlySupported [T1Space X] (hψ : IsLocallyConstant ψ)
     (hB : ∀ y, Continuous fun u ↦ B u y) (hrefl : B.HasCharacterReflexiveSubgroups ψ)
     (ρ : Representation k
@@ -519,11 +528,11 @@ theorem nonempty_equiv_schroedingerCompactlySupported [T1Space X] (hψ : IsLocal
     simp
   exact ⟨Φ.ofBijective ⟨hinj, (Φ.surjective_iff_range_eq_top).2 hrange⟩⟩
 
-/-- **Schur's lemma for the Heisenberg group.** Under the hypotheses of the smooth Stone–von
-Neumann theorem (`LinearMap.nonempty_equiv_schroedingerCompactlySupported`), every intertwining
-endomorphism of an irreducible smooth representation with central character `ψ` is a scalar. No
-algebraic closedness of `k` and no countability of the group is needed: the vectors fixed by
-`σ(L)` and `τ(L^⊥)` form a line. -/
+/-- *Schur's lemma for the Heisenberg group.* Under the hypotheses of the smooth Stone–von Neumann
+theorem ({name}`LinearMap.nonempty_equiv_schroedingerCompactlySupported`), every intertwining
+endomorphism of an irreducible smooth representation with central character {lean}`ψ` is a scalar.
+No algebraic closedness of {lean}`k` and no countability of the group is needed: the vectors fixed
+by $`\sigma(L)` and `τ(L^⊥)` form a line. -/
 theorem HasCharacterReflexiveSubgroups.exists_toLinearMap_eq_smul_id_of_isIrreducible
     (hrefl : B.HasCharacterReflexiveSubgroups ψ)
     (ρ : Representation k

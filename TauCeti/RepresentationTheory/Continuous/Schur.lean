@@ -8,6 +8,9 @@ module
 public import Mathlib.LinearAlgebra.Trace
 public import Mathlib.RepresentationTheory.Irreducible
 public import TauCeti.RepresentationTheory.Continuous.Intertwining
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schur's lemma for continuous intertwiners
@@ -17,30 +20,31 @@ vanishes; and, over an algebraically closed field, every self-intertwiner of a f
 irreducible representation is scalar. This file records both halves for Mathlib's bundled
 continuous intertwining maps, which is the form the analytic theory uses.
 
-No topology on the acting monoid and no invariant measure are involved: both halves are deduced
-from Mathlib's algebraic Schur lemma (`Representation.IsIrreducible.bijective_or_eq_zero` and
-`Representation.IsIrreducible.algebraMap_intertwiningMap_bijective_of_isAlgClosed`) applied to the
-underlying algebraic intertwiner.
+No topology on the acting monoid and no invariant measure are involved: both halves are deduced from
+Mathlib's algebraic Schur lemma ({name}`Representation.IsIrreducible.bijective_or_eq_zero` and
+{name}`Representation.IsIrreducible.algebraMap_intertwiningMap_bijective_of_isAlgClosed`) applied to
+the underlying algebraic intertwiner.
 
-The hypothesis of the vanishing half is inequivalence as *continuous* representations, which is
-the weaker of the two hypotheses to discharge. `ContRepresentation.nonempty_equiv_iff` shows it is
+The hypothesis of the vanishing half is inequivalence as _continuous_ representations, which is the
+weaker of the two hypotheses to discharge. {name}`ContRepresentation.nonempty_equiv_iff` shows it is
 no weaker in substance: for finite-dimensional Hausdorff representations over a complete
 nontrivially normed field the two notions of equivalence agree, because every linear map out of a
 finite-dimensional Hausdorff topological vector space is continuous.
 
 ## Main statements
 
-* `ContRepresentation.eq_zero_of_isEmpty_equiv`: every continuous intertwiner between
+* {forward}`ContRepresentation.eq_zero_of_isEmpty_equiv`: every continuous intertwiner between
   inequivalent irreducible finite-dimensional representations is zero.
-* `ContRepresentation.exists_eq_smul_one_of_isIrreducible`: every continuous self-intertwiner of
-  an irreducible finite-dimensional representation over an algebraically closed field is scalar.
-* `ContRepresentation.eq_finrank_inv_mul_trace_smul_id_of_isIrreducible`: when the dimension is
-  invertible in `𝕜` that scalar is the normalized trace `(finrank 𝕜 V)⁻¹ * trace f` of the
-  intertwiner.
+* {forward}`ContRepresentation.exists_eq_smul_one_of_isIrreducible`: every continuous
+  self-intertwiner of an irreducible finite-dimensional representation over an algebraically closed
+  field is scalar.
+* {forward}`ContRepresentation.eq_finrank_inv_mul_trace_smul_id_of_isIrreducible`: when the
+  dimension is invertible in $`\mathbb{k}` that scalar is the normalized trace
+  $`\operatorname{finrank}(\mathbb{k}, V)^{-1} \cdot \operatorname{trace}(f)` of the intertwiner.
 
 ## References
 
-* Daniel Bump, *Lie Groups*, second edition, Chapter 2.
+* Daniel Bump, _Lie Groups_, second edition, Chapter 2.
 -/
 
 public section
@@ -56,12 +60,12 @@ variable {𝕜 G V W : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜
   [ContinuousSMul 𝕜 W] [T2Space W]
   {π : ContRepresentation 𝕜 G V} {ρ : ContRepresentation 𝕜 G W}
 
-/-- **Schur's lemma, vanishing half.** A continuous intertwiner between inequivalent irreducible
+/-- *Schur's lemma, vanishing half.* A continuous intertwiner between inequivalent irreducible
 finite-dimensional Hausdorff continuous representations is zero.
 
 Inequivalence is asked of the continuous representations, which by
-`ContRepresentation.nonempty_equiv_iff` is the same condition as inequivalence of the underlying
-algebraic representations. The field need not be algebraically closed. -/
+{name}`ContRepresentation.nonempty_equiv_iff` is the same condition as inequivalence of the
+underlying algebraic representations. The field need not be algebraically closed. -/
 theorem eq_zero_of_isEmpty_equiv (hπ : Representation.IsIrreducible π.toRepresentation)
     (hρ : Representation.IsIrreducible ρ.toRepresentation) (hne : IsEmpty (Equiv π ρ))
     (f : ContIntertwiningMap π ρ) :
@@ -80,7 +84,7 @@ variable {𝕜 G V : Type*} [Field 𝕜] [IsAlgClosed 𝕜] [Monoid G]
 
 variable (π : ContRepresentation 𝕜 G V)
 
-/-- **Schur's lemma, scalar half.** Every continuous self-intertwiner of an irreducible
+/-- *Schur's lemma, scalar half.* Every continuous self-intertwiner of an irreducible
 finite-dimensional representation over an algebraically closed field is a scalar multiple of the
 identity. -/
 theorem exists_eq_smul_one_of_isIrreducible
@@ -94,14 +98,17 @@ theorem exists_eq_smul_one_of_isIrreducible
     smul_apply, one_apply_eq_self] using congr($hc.symm v)
 
 omit [FiniteDimensional 𝕜 V] in
-/-- **The Schur scalar is the normalized trace.** Taking traces pins down the scalar of
-`exists_eq_smul_one_of_isIrreducible`: the underlying continuous linear map of a continuous
-self-intertwiner `f` of an irreducible finite-dimensional representation over an algebraically
-closed field is `(finrank 𝕜 V)⁻¹ * trace f` times the identity.
+/-- *The Schur scalar is the normalized trace.* Taking traces pins down the scalar of
+{name}`exists_eq_smul_one_of_isIrreducible`: the underlying continuous linear map of a continuous
+self-intertwiner {lean}`f` of an irreducible finite-dimensional representation over an algebraically
+closed field is $`\operatorname{finrank}(\mathbb{k}, V)^{-1} \cdot \operatorname{trace}(f)` times
+the identity.
 
-The dimension must be invertible in `𝕜`: when the characteristic of `𝕜` divides `finrank 𝕜 V`,
-the scalar `(finrank 𝕜 V)⁻¹ * trace f` is zero and the statement fails. The same hypothesis forces
-the carrier to be finite-dimensional, so that is not assumed. -/
+The dimension must be invertible in {lean}`𝕜`: when the characteristic of {lean}`𝕜` divides
+$`\operatorname{finrank}(\mathbb{k}, V)`, the scalar
+$`\operatorname{finrank}(\mathbb{k}, V)^{-1} \cdot \operatorname{trace}(f)` is zero and the
+statement fails. The same hypothesis forces the carrier to be finite-dimensional, so that is not
+assumed. -/
 theorem eq_finrank_inv_mul_trace_smul_id_of_isIrreducible
     (hdim : (Module.finrank 𝕜 V : 𝕜) ≠ 0)
     (hirr : Representation.IsIrreducible π.toRepresentation) (f : ContIntertwiningMap π π) :

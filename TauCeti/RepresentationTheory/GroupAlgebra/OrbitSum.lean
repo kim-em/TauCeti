@@ -9,42 +9,52 @@ public import Mathlib.Algebra.MonoidAlgebra.MapDomain
 public import Mathlib.LinearAlgebra.Basis.Defs
 public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 public import TauCeti.RepresentationTheory.GroupAlgebra.RelativeTrace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbit sums and reduction of fixed points in group algebras
 
-For a subgroup `H` of a group `G`, conjugation by `H` partitions `G` into orbits
-(`TauCeti.conjOrbitRel H`). When `H` is finite, the **orbit sum** of an orbit `O` is the element
-`∑_{g ∈ O} g` of `R[G]` (`TauCeti.conjOrbitSum`), and the orbit sums form a basis of the fixed
-points `R[G]^H` of conjugation by `H` (`TauCeti.conjInvariantsBasis`): an element of `R[G]^H` has
-coefficients constant on the orbits. So `R[G]^H` is a free `R`-module, finite when `G` is.
+For a subgroup $`H` of a group $`G`, conjugation by $`H` partitions $`G` into orbits
+({forward}`TauCeti.conjOrbitRel` of $`H`). When $`H` is finite, the *orbit sum* of an orbit $`O` is
+the element $`\sum_{g \in O} g` of $`R[G]` ({forward}`TauCeti.conjOrbitSum`), and the orbit sums
+form a basis of the fixed points $`R[G]^H` of conjugation by $`H`
+({forward}`TauCeti.conjInvariantsBasis`): an element of $`R[G]^H` has coefficients constant on the
+orbits. So $`R[G]^H` is a free $`R`-module, finite when $`G` is.
 
-A ring homomorphism `π : R →+* S` (for instance the reduction `O → k` of a `p`-modular system)
-induces `R[G]^H → S[G]^H` (`TauCeti.conjInvariantsMap`), which commutes with the relative traces
-`Tr_Q^P` (`TauCeti.conjInvariantsMap_relTrace`), sends orbit sums to orbit sums
-(`TauCeti.conjInvariantsMap_conjInvariantsBasis`), and is onto when `π` is onto
-(`TauCeti.conjInvariantsMap_surjective`). Its kernel lies in `(ker π) • R[G]^H`
-(`TauCeti.mem_smul_top_of_conjInvariantsMap_eq_zero`).
+A ring homomorphism
+{forward_lean}`fun (R S : Type) [CommSemiring R] [CommSemiring S] (π : R →+* S) => π` (for instance
+the reduction $`O \to k` of a $`p`-modular system) induces $`R[G]^H \to S[G]^H`
+({forward}`TauCeti.conjInvariantsMap`), which commutes with the relative traces
+$`\operatorname{Tr}_Q^P` ({forward}`TauCeti.conjInvariantsMap_relTrace`), sends orbit sums to orbit
+sums ({forward}`TauCeti.conjInvariantsMap_conjInvariantsBasis`), and is onto when $`\pi` is onto
+({forward}`TauCeti.conjInvariantsMap_surjective`). Its kernel lies in $`(\ker \pi) \cdot R[G]^H`
+({forward}`TauCeti.mem_smul_top_of_conjInvariantsMap_eq_zero`).
 
 ## Main definitions
 
-* `TauCeti.conjOrbitRel H`: the orbit relation of conjugation by `H` on `G`.
-* `TauCeti.conjOrbitSum R O`: the sum in `R[G]` of the elements of an orbit `O`, for finite `H`.
-* `TauCeti.conjInvariantsBasis R H`: the orbit sums, as a basis of `R[G]^H`.
-* `TauCeti.conjInvariantsMap π H`: the map `R[G]^H →+* S[G]^H` induced by `π : R →+* S`.
+* {forward}`TauCeti.conjOrbitRel` of $`H`: the orbit relation of conjugation by $`H` on $`G`.
+* {forward}`TauCeti.conjOrbitSum` applied to $`R` and $`O`: the sum in $`R[G]` of the elements of an
+  orbit $`O`, for finite $`H`.
+* {forward}`TauCeti.conjInvariantsBasis` applied to $`R` and $`H`: the orbit sums, as a basis of
+  $`R[G]^H`.
+* {forward}`TauCeti.conjInvariantsMap` applied to $`\pi` and $`H`: the map from $`R[G]^H` to
+  $`S[G]^H`, a ring homomorphism, induced by
+  {forward_lean}`fun (R S : Type) [CommSemiring R] [CommSemiring S] (π : R →+* S) => π`.
 
 ## Main results
 
-* `TauCeti.coe_conjInvariantsBasis`: the basis vectors are the orbit sums.
-* `TauCeti.conjInvariantsMap_relTrace`: reduction commutes with `Tr_Q^P`.
-* `TauCeti.conjInvariantsMap_surjective`: for surjective `π`, reduction maps `R[G]^H` onto
-  `S[G]^H`.
-* `TauCeti.mem_smul_top_of_conjInvariantsMap_eq_zero`: an element of `R[G]^H` with zero reduction
-  is a combination of elements of `R[G]^H` with coefficients in `ker π`.
+* {forward}`TauCeti.coe_conjInvariantsBasis`: the basis vectors are the orbit sums.
+* {forward}`TauCeti.conjInvariantsMap_relTrace`: reduction commutes with $`\operatorname{Tr}_Q^P`.
+* {forward}`TauCeti.conjInvariantsMap_surjective`: for surjective $`\pi`, reduction maps $`R[G]^H`
+  onto $`S[G]^H`.
+* {forward}`TauCeti.mem_smul_top_of_conjInvariantsMap_eq_zero`: an element of $`R[G]^H` with zero
+  reduction is a combination of elements of $`R[G]^H` with coefficients in $`\ker \pi`.
 
 ## References
 
-* P. Webb, *A Course in Finite Group Representation Theory*, Lemma 11.3.1, pp. 194–195.
+* P. Webb, _A Course in Finite Group Representation Theory_, Lemma 11.3.1, pp. 194–195.
 -/
 
 public section
@@ -57,8 +67,8 @@ variable {G : Type*} [Group G]
 
 section Orbit
 
-/-- The orbit relation of conjugation by a subgroup `H` on `G`: `a` is related to `b` when
-`h a h⁻¹ = b` for some `h ∈ H`. -/
+/-- The orbit relation of conjugation by a subgroup {lean}`H` on {lean}`G`: $`a` is related to $`b`
+when $`h a h^{-1} = b` for some $`h \in H`. -/
 def conjOrbitRel (H : Subgroup G) : Setoid G where
   r a b := ∃ h ∈ H, h * a * h⁻¹ = b
   iseqv :=
@@ -70,11 +80,11 @@ theorem conjOrbitRel_iff {H : Subgroup G} {a b : G} :
     conjOrbitRel H a b ↔ ∃ h ∈ H, h * a * h⁻¹ = b :=
   Iff.rfl
 
-/-- The orbits of conjugation by all of `G` are the conjugacy classes. -/
+/-- The orbits of conjugation by all of {lean}`G` are the conjugacy classes. -/
 theorem conjOrbitRel_top_iff {a b : G} : conjOrbitRel ⊤ a b ↔ IsConj a b := by
   simp [conjOrbitRel_iff, isConj_iff]
 
-/-- `h g h⁻¹` lies in the orbit of `g`, for `h ∈ H`. -/
+/-- $`h g h^{-1}` lies in the orbit of {lean}`g`, for $`h \in H`. -/
 @[simp]
 theorem conjOrbitRel_mk_conj {H : Subgroup G} {h : G} (hh : h ∈ H) (g : G) :
     (Quotient.mk (conjOrbitRel H) (h * g * h⁻¹)) = Quotient.mk (conjOrbitRel H) g :=
@@ -88,7 +98,8 @@ theorem finite_setOf_mk_conjOrbitRel_eq (H : Subgroup G) [Finite H]
   obtain ⟨h, hh, e⟩ := Quotient.exact (hg.trans O.out_eq.symm)
   exact ⟨⟨h, hh⟩, by rw [← e]; group⟩
 
-/-- The coefficients of an element of `R[G]^H` are constant on the orbits of conjugation by `H`. -/
+/-- The coefficients of an element of $`R[G]^H` are constant on the orbits of conjugation by
+{lean}`H`. -/
 theorem coeff_eq_of_conjOrbitRel {R : Type*} [CommSemiring R] {H : Subgroup G}
     {x : MonoidAlgebra R G} (hx : x ∈ conjInvariants R H) {a b : G} (hab : conjOrbitRel H a b) :
     x.coeff a = x.coeff b := by
@@ -102,8 +113,8 @@ section OrbitSum
 variable (R : Type*) [CommSemiring R] {H : Subgroup G} [Finite H]
 
 open Classical in
-/-- The **orbit sum** `∑_{g ∈ O} g ∈ R[G]` of an orbit `O` of conjugation by a finite subgroup
-`H`: its coefficient at `g` is `1` if `g ∈ O` and `0` otherwise. -/
+/-- The *orbit sum* $`\sum_{g \in O} g \in R[G]` of an orbit {lean}`O` of conjugation by a finite
+subgroup {lean}`H`: its coefficient at $`g` is $`1` if $`g \in O` and $`0` otherwise. -/
 noncomputable def conjOrbitSum (O : Quotient (conjOrbitRel H)) : MonoidAlgebra R G :=
   ofCoeff <| Finsupp.ofSupportFinite (fun g ↦ if Quotient.mk _ g = O then 1 else 0)
     ((finite_setOf_mk_conjOrbitRel_eq H O).subset fun g hg ↦ by
@@ -112,7 +123,8 @@ noncomputable def conjOrbitSum (O : Quotient (conjOrbitRel H)) : MonoidAlgebra R
 
 variable {R}
 
-/-- The coefficient of the orbit sum of `O` at `g` is `1` if `g ∈ O` and `0` otherwise. -/
+/-- The coefficient of the orbit sum of {lean}`O` at {lean}`g` is $`1` if $`g \in O` and $`0`
+otherwise. -/
 @[simp]
 theorem coeff_conjOrbitSum (O : Quotient (conjOrbitRel H)) (g : G)
     [Decidable (Quotient.mk _ g = O)] :
@@ -120,21 +132,22 @@ theorem coeff_conjOrbitSum (O : Quotient (conjOrbitRel H)) (g : G)
   rw [conjOrbitSum, coeff_ofCoeff, Finsupp.ofSupportFinite_coe]
   congr
 
-/-- The orbit sum of `O` is the sum of the elements of `O`. -/
+/-- The orbit sum of {lean}`O` is the sum of the elements of {lean}`O`. -/
 theorem conjOrbitSum_eq_sum (O : Quotient (conjOrbitRel H)) :
     conjOrbitSum R O = ∑ g ∈ (finite_setOf_mk_conjOrbitRel_eq H O).toFinset, single g 1 := by
   classical
   ext g
   simp [coeff_sum, sum_apply, coeff_single, Finsupp.single_apply, eq_comm]
 
-/-- Orbit sums are fixed by conjugation by `H`. -/
+/-- Orbit sums are fixed by conjugation by {lean}`H`. -/
 theorem conjOrbitSum_mem_conjInvariants (O : Quotient (conjOrbitRel H)) :
     conjOrbitSum R O ∈ conjInvariants R H :=
   mem_conjInvariants_iff_coeff.2 fun h hh g ↦ by
     classical
     rw [coeff_conjOrbitSum, coeff_conjOrbitSum, conjOrbitRel_mk_conj hh]
 
-/-- The coefficient at `g` of `∑_O c_O • conjOrbitSum O` is `c_{[g]}`. -/
+/-- The coefficient at {lean}`g` of $`\sum_O c_O \cdot \operatorname{conjOrbitSum}(O)` is
+$`c_{[g]}`. -/
 theorem coeff_sum_smul_conjOrbitSum (c : Quotient (conjOrbitRel H) →₀ R) (g : G) :
     (c.sum fun O r ↦ r • conjOrbitSum R O).coeff g = c (Quotient.mk _ g) := by
   classical
@@ -146,8 +159,9 @@ theorem coeff_sum_smul_conjOrbitSum (c : Quotient (conjOrbitRel H) →₀ R) (g 
   · exact (Finsupp.notMem_support_iff.1 h).symm
 
 variable (R H) in
-/-- **The orbit sums form a basis of `R[G]^H`**, for a finite subgroup `H`: an element of
-`R[G]^H` is `∑_O c_O • conjOrbitSum O`, where `c_O` is its coefficient at any element of `O`. -/
+/-- *The orbit sums form a basis of $`R[G]^H`*, for a finite subgroup {lean}`H`: an element of
+$`R[G]^H` is $`\sum_O c_O \cdot \operatorname{conjOrbitSum}(O)`, where $`c_O` is its coefficient at
+any element of $`O`. -/
 noncomputable def conjInvariantsBasis : Module.Basis (Quotient (conjOrbitRel H)) R
     (conjInvariants R H) :=
   .ofRepr
@@ -167,13 +181,15 @@ noncomputable def conjInvariantsBasis : Module.Basis (Quotient (conjOrbitRel H))
         ext O
         rw [Finsupp.ofSupportFinite_coe, coeff_sum_smul_conjOrbitSum, O.out_eq] }
 
-/-- The basis vector of `conjInvariantsBasis R H` at an orbit `O` is the orbit sum of `O`. -/
+/-- The basis vector of {lean}`conjInvariantsBasis R H` at an orbit {lean}`O` is the orbit sum of
+{lean}`O`. -/
 @[simp]
 theorem coe_conjInvariantsBasis (O : Quotient (conjOrbitRel H)) :
     (conjInvariantsBasis R H O : MonoidAlgebra R G) = conjOrbitSum R O := by
   simp [conjInvariantsBasis]
 
-/-- The coordinate of `x ∈ R[G]^H` at an orbit `O` is the coefficient of `x` at any `g ∈ O`. -/
+/-- The coordinate of $`x \in R[G]^H` at an orbit $`O` is the coefficient of {lean}`x` at any
+$`g \in O`. -/
 @[simp]
 theorem conjInvariantsBasis_repr_mk (x : conjInvariants R H) (g : G) :
     (conjInvariantsBasis R H).repr x (Quotient.mk _ g) = (x : MonoidAlgebra R G).coeff g := by
@@ -181,11 +197,11 @@ theorem conjInvariantsBasis_repr_mk (x : conjInvariants R H) (g : G) :
     Finsupp.ofSupportFinite_coe]
   exact coeff_eq_of_conjOrbitRel x.property (Quotient.mk_out g)
 
-/-- `R[G]^H` is a free `R`-module, with the orbit sums as basis. -/
+/-- $`R[G]^H` is a free {lean}`R`-module, with the orbit sums as basis. -/
 instance : Module.Free R (conjInvariants R H) :=
   .of_basis (conjInvariantsBasis R H)
 
-/-- `R[G]^H` is a finite `R`-module when `G` is finite. -/
+/-- $`R[G]^H` is a finite {lean}`R`-module when {lean}`G` is finite. -/
 instance [Finite G] : Module.Finite R (conjInvariants R H) :=
   .of_basis (conjInvariantsBasis R H)
 
@@ -195,38 +211,39 @@ section Reduction
 
 variable {R S : Type*} [CommSemiring R] [CommSemiring S] (π : R →+* S)
 
-/-- Mapping coefficients along `π` commutes with conjugation. -/
+/-- Mapping coefficients along {lean}`π` commutes with conjugation. -/
 theorem mapRingHom_conjRepresentation (g : G) (x : MonoidAlgebra R G) :
     mapRingHom G π (conjRepresentation R G g x) =
       conjRepresentation S G g (mapRingHom G π x) := by
   ext h
   simp [coeff_mapRingHom]
 
-/-- Mapping coefficients along `π` preserves fixed points of conjugation. -/
+/-- Mapping coefficients along {lean}`π` preserves fixed points of conjugation. -/
 theorem mapRingHom_mem_conjInvariants {H : Subgroup G} {x : MonoidAlgebra R G}
     (hx : x ∈ conjInvariants R H) : mapRingHom G π x ∈ conjInvariants S H :=
   mem_conjInvariants_iff.2 fun h hh ↦ by
     rw [← mapRingHom_conjRepresentation, mem_conjInvariants_iff.1 hx h hh]
 
-/-- The map `R[G]^H → S[G]^H` induced by a ring homomorphism `π : R →+* S` on coefficients, for
-instance the reduction `O[G]^H → k[G]^H` of a `p`-modular system. -/
+/-- The map $`R[G]^H \to S[G]^H` induced by a ring homomorphism {lean}`π : R →+* S` on coefficients,
+for instance the reduction $`O[G]^H \to k[G]^H` of a $`p`-modular system. -/
 noncomputable def conjInvariantsMap (H : Subgroup G) : conjInvariants R H →+* conjInvariants S H :=
   (mapRingHom G π).restrict (conjInvariants R H).toSubsemiring (conjInvariants S H).toSubsemiring
     fun _ hx ↦ mapRingHom_mem_conjInvariants π hx
 
-/-- `conjInvariantsMap π H` maps coefficients along `π`. -/
+/-- {lean}`conjInvariantsMap π H` maps coefficients along {lean}`π`. -/
 @[simp]
 theorem coe_conjInvariantsMap (H : Subgroup G) (x : conjInvariants R H) :
     (conjInvariantsMap π H x : MonoidAlgebra S G) = mapRingHom G π x :=
   (rfl)
 
-/-- `conjInvariantsMap π H` is `π`-semilinear. -/
+/-- {lean}`conjInvariantsMap π H` is {lean}`π`-semilinear. -/
 theorem conjInvariantsMap_smul (H : Subgroup G) (r : R) (x : conjInvariants R H) :
     conjInvariantsMap π H (r • x) = π r • conjInvariantsMap π H x := by
   ext g
   simp [coeff_mapRingHom]
 
-/-- **Reduction commutes with relative traces**: `π(Tr_Q^P(a)) = Tr_Q^P(π(a))`. -/
+/-- *Reduction commutes with relative traces*:
+$`\pi(\operatorname{Tr}_Q^P(a)) = \operatorname{Tr}_Q^P(\pi(a))`. -/
 theorem conjInvariantsMap_relTrace {Q P : Subgroup G} [(Q.subgroupOf P).FiniteIndex]
     (a : conjInvariants R Q) :
     conjInvariantsMap π P (relTrace R Q P a) = relTrace S Q P (conjInvariantsMap π Q a) := by
@@ -243,7 +260,8 @@ theorem mapRingHom_conjOrbitSum {H : Subgroup G} [Finite H] (O : Quotient (conjO
   simp only [coeff_mapRingHom, coeff_conjOrbitSum]
   split_ifs <;> simp
 
-/-- Reduction sends the basis vector of `R[G]^H` at an orbit `O` to that of `S[G]^H` at `O`. -/
+/-- Reduction sends the basis vector of $`R[G]^H` at an orbit {lean}`O` to that of $`S[G]^H` at
+{lean}`O`. -/
 @[simp]
 theorem conjInvariantsMap_conjInvariantsBasis {H : Subgroup G} [Finite H]
     (O : Quotient (conjOrbitRel H)) :
@@ -251,7 +269,7 @@ theorem conjInvariantsMap_conjInvariantsBasis {H : Subgroup G} [Finite H]
   ext1
   simp
 
-/-- In the orbit-sum bases, reduction applies `π` to each coordinate. -/
+/-- In the orbit-sum bases, reduction applies {lean}`π` to each coordinate. -/
 @[simp]
 theorem conjInvariantsBasis_repr_conjInvariantsMap {H : Subgroup G} [Finite H]
     (x : conjInvariants R H) (O : Quotient (conjOrbitRel H)) :
@@ -260,8 +278,8 @@ theorem conjInvariantsBasis_repr_conjInvariantsMap {H : Subgroup G} [Finite H]
   induction O using Quotient.inductionOn with
   | h g => simp [coeff_mapRingHom]
 
-/-- An element of `R[G]^H` whose reduction along `π` vanishes lies in `(ker π) • R[G]^H`: its
-coordinates in the basis of orbit sums lie in `ker π`. -/
+/-- An element of $`R[G]^H` whose reduction along {lean}`π` vanishes lies in
+$`(\ker \pi) \cdot R[G]^H`: its coordinates in the basis of orbit sums lie in $`\ker \pi`. -/
 theorem mem_smul_top_of_conjInvariantsMap_eq_zero {H : Subgroup G} [Finite H]
     {x : conjInvariants R H} (hx : conjInvariantsMap π H x = 0) :
     x ∈ RingHom.ker π • (⊤ : Submodule R (conjInvariants R H)) := by
@@ -270,7 +288,7 @@ theorem mem_smul_top_of_conjInvariantsMap_eq_zero {H : Subgroup G} [Finite H]
   rw [RingHom.mem_ker, ← conjInvariantsBasis_repr_conjInvariantsMap, hx, map_zero,
     zero_apply]
 
-/-- **Reduction maps `R[G]^H` onto `S[G]^H`** when `π` is surjective. -/
+/-- *Reduction maps $`R[G]^H` onto $`S[G]^H`* when {lean}`π` is surjective. -/
 theorem conjInvariantsMap_surjective (hπ : Function.Surjective π) (H : Subgroup G) :
     Function.Surjective (conjInvariantsMap π H) := by
   classical

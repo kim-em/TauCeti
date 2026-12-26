@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Homology.HomologicalComplex
 public import Mathlib.RepresentationTheory.Continuous.TopRep
 
+set_option doc.verso true
+
 /-!
 # Complexes of topological representations
 

@@ -7,17 +7,20 @@ module
 
 public import Mathlib.RepresentationTheory.Rep.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.SmoothDiscrete.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic representations with the discrete topology
 
-`discreteTopRepFunctor` equips an algebraic representation with the discrete topology, without
-changing its module, action, or morphisms, so it is fully faithful. Over a discrete group its
-values are smooth. Restricting these objects along continuous maps to discrete quotients supplies
-smooth coefficient objects for continuous cohomology.
+{forward (full := TauCeti.discreteTopRepFunctor)}`discreteTopRepFunctor` equips an algebraic
+representation with the discrete topology, without changing its module, action, or morphisms, so it
+is fully faithful. Over a discrete group its values are smooth. Restricting these objects along
+continuous maps to discrete quotients supplies smooth coefficient objects for continuous cohomology.
 
-The construction retains Mathlib's `Rep` and `TopRep` carriers; it only supplies the topology
-and continuity proofs. Ring coefficients are required by Mathlib's `TopRep`.
+The construction retains Mathlib's {name}`Rep` and {name}`TopRep` carriers; it only supplies the
+topology and continuity proofs. Ring coefficients are required by Mathlib's {name}`TopRep`.
 -/
 
 public section
@@ -32,8 +35,9 @@ variable (R : Type u) [Ring R] [TopologicalSpace R] [DiscreteTopology R]
   (G : Type v) [Monoid G]
 
 /-- An algebraic representation with the discrete topology on its underlying module: the discrete
-module `TauCeti.ofDiscreteModule` for the action of `G` on `A.V` through `A.ρ`.
-The body is exposed so the pointwise action equation can use elements of `A.V` directly. -/
+module {name}`TauCeti.ofDiscreteModule` for the action of {lean}`G` on {lean}`A.V` through
+{lean}`A.ρ`. The body is exposed so the pointwise action equation can use elements of {lean}`A.V`
+directly. -/
 @[expose] def discreteTopRep (A : Rep.{w} R G) : TopRep.{w} R G :=
   letI : TopologicalSpace A.V := ⊥
   letI : DiscreteTopology A.V := ⟨rfl⟩
@@ -47,7 +51,7 @@ The body is exposed so the pointwise action equation can use elements of `A.V` d
 theorem discreteTopRep_V (A : Rep.{w} R G) : (discreteTopRep R G A).V = A.V :=
   (rfl)
 
-/-- The action of `discreteTopRep` is the original algebraic action. -/
+/-- The action of {name}`discreteTopRep` is the original algebraic action. -/
 @[simp]
 theorem discreteTopRep_ρ_apply (A : Rep.{w} R G) (g : G) (a : A.V) :
     (discreteTopRep R G A).ρ g a = A.ρ g a :=
@@ -56,7 +60,7 @@ theorem discreteTopRep_ρ_apply (A : Rep.{w} R G) (g : G) (a : A.V) :
   -- the operator of `g` is `a ↦ g • a` by definition (`ofDiscreteModule_ρ_apply_apply`).
   (rfl)
 
-/-- Discrete topology is part of the output of `discreteTopRep`. -/
+/-- Discrete topology is part of the output of {name}`discreteTopRep`. -/
 instance (A : Rep.{w} R G) : DiscreteTopology (discreteTopRep R G A).V :=
   ⟨rfl⟩
 

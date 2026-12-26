@@ -7,27 +7,33 @@ module
 
 public import Mathlib.RepresentationTheory.FDRep
 public import TauCeti.Algebra.Category.FGModuleCat.Rigid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duals of finite-dimensional group representations
 
-For a field `k` and a group `G`, the monoidal category `FDRep k G` of finite-dimensional
-representations inherits right and left duals as `Action (FGModuleCat k) G` from the rigid
-structure on `FGModuleCat k`. On underlying vector spaces, both `Vᘁ` and `ᘁV` have carrier
-`Module.Dual k V`, and a group element `g` acts through the adjoint mate of `V.ρ g⁻¹`
-(`Action.rightDual_ρ` and `Action.leftDual_ρ`). Since both right and left adjoint mates in
-`FGModuleCat k` are linear transposes (`FGModuleCat.rightAdjointMate_hom` and
-`FGModuleCat.leftAdjointMate_hom`), both categorical duals carry the contragredient representation
-`Representation.dual V.ρ`.
+For a field $`k` and a group $`G`, the monoidal category {name}`FDRep` $`k` $`G` of
+finite-dimensional representations inherits right and left duals as {name}`Action` over
+{name}`FGModuleCat` of $`k` and $`G` from the rigid structure on {name}`FGModuleCat` of $`k`. On
+underlying vector spaces, both the right dual Vᘁ
+({name}`CategoryTheory.HasRightDual.rightDual`) and the left dual ᘁV
+({name}`CategoryTheory.HasLeftDual.leftDual`) of $`V` have carrier {name}`Module.Dual` $`k\ V`,
+and a group element $`g` acts through the adjoint mate of $`\rho_V(g^{-1})`
+({name}`Action.rightDual_ρ` and {name}`Action.leftDual_ρ`). Since both right and left adjoint mates
+in {name}`FGModuleCat` of $`k` are linear transposes ({name}`FGModuleCat.rightAdjointMate_hom` and
+{name}`FGModuleCat.leftAdjointMate_hom`), both categorical duals carry the contragredient
+representation {name}`Representation.dual` of $`\rho_V`.
 
 ## Main results
 
-* `FDRep.rightDual_ρ`: the right dual `Vᘁ` carries `Representation.dual V.ρ`;
-* `FDRep.leftDual_ρ`: the left dual `ᘁV` carries `Representation.dual V.ρ`.
+* {forward}`FDRep.rightDual_ρ`: the right dual Vᘁ carries {name}`Representation.dual` of $`\rho_V`;
+* {forward}`FDRep.leftDual_ρ`: the left dual ᘁV carries {name}`Representation.dual` of $`\rho_V`.
 
 ## References
 
-* P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, *Tensor Categories*, Mathematical Surveys and
+* P. Etingof, S. Gelaki, D. Nikshych, V. Ostrik, _Tensor Categories_, Mathematical Surveys and
   Monographs 205, Section 2.10, for duals of group representations.
 -/
 
@@ -42,7 +48,7 @@ universe u v
 variable {k : Type u} {G : Type v} [Field k] [Group G]
 
 /-- The right dual of a finite-dimensional representation carries the contragredient
-representation `Representation.dual V.ρ`. -/
+representation {lean}`Representation.dual V.ρ`. -/
 @[simp]
 theorem rightDual_ρ (V : FDRep k G) : (Vᘁ : FDRep k G).ρ = Representation.dual V.ρ := by
   ext g φ
@@ -55,7 +61,7 @@ theorem rightDual_ρ (V : FDRep k G) : (Vᘁ : FDRep k G).ρ = Representation.du
       (LinearMap.congr_fun (Representation.dual_apply (ρV := V.ρ) g).symm φ))
 
 /-- The left dual of a finite-dimensional representation carries the contragredient
-representation `Representation.dual V.ρ`. -/
+representation {lean}`Representation.dual V.ρ`. -/
 @[simp]
 theorem leftDual_ρ (V : FDRep k G) : (ᘁV : FDRep k G).ρ = Representation.dual V.ρ := by
   ext g φ

@@ -19,41 +19,47 @@ set_option doc.verso true
 
 Let $`\pi` be a strongly continuous representation of a real Lie group $`G` on a Banach space $`V`:
 every orbit map $`g \mapsto \pi g v` is continuous. For a basis $`b` of the Lie algebra, the smooth
-vectors with the topology of the word seminorms `P_k(v) = ∑_{|w| ≤ k} ‖dπ(b_w) v‖`
-(`ContRepresentation.LieSmoothSpace I π b`) form a complete space
-({forward}`ContRepresentation.LieSmoothSpace.completeSpace_basis`). When `[NormedAlgebra ℝ 𝕜]` and
-`[IsScalarTower ℝ 𝕜 V]`, the same holds for any finite family $`X` of left-invariant derivations
-spanning the Lie algebra ({forward}`ContRepresentation.LieSmoothSpace.completeSpace`). That space is
-already Hausdorff and metrizable ({name}`ContRepresentation.LieSmoothSpace.instMetrizableSpace`),
-and locally convex over $`\mathbb{R}` when `[NormedSpace ℝ 𝕜] [IsScalarTower ℝ 𝕜 V]`
+vectors with the topology of the word seminorms $`P_k(v) = \sum_{|w| \le k} \|d\pi(b_w) v\|`
+($`\operatorname{LieSmoothSpace}(I, \pi, b)`, that is {name}`ContRepresentation.LieSmoothSpace`)
+form a complete space ({forward}`ContRepresentation.LieSmoothSpace.completeSpace_basis`). When
+$`\Bbbk` is a normed $`\mathbb{R}`-algebra ({name}`NormedAlgebra`) and $`\mathbb{R}`, $`\Bbbk`, $`V`
+form a scalar tower ({name}`IsScalarTower`), the same holds for any finite family $`X` of
+left-invariant derivations spanning the Lie algebra
+({forward}`ContRepresentation.LieSmoothSpace.completeSpace`). That space is already Hausdorff and
+metrizable ({name}`ContRepresentation.LieSmoothSpace.instMetrizableSpace`), and locally convex over
+$`\mathbb{R}` when $`\Bbbk` is a normed $`\mathbb{R}`-space ({name}`NormedSpace`) and $`\mathbb{R}`,
+$`\Bbbk`, $`V` form a scalar tower ({name}`IsScalarTower`)
 ({name}`ContRepresentation.LieSmoothSpace.instLocallyConvexSpace`); with those hypotheses it is a
 Fréchet space.
 
-Let $`(u_n)` be Cauchy for every $`P_k`. Then for every word $`w` the vectors `dπ(X_w) uₙ` converge
-in $`V`, say to $`z_w`, and we put `v = z_[]`.
+Let $`(u_n)` be Cauchy for every $`P_k`. Then for every word $`w` the vectors $`d\pi(X_w) u_n`
+converge in $`V`, say to $`z_w`, and we put $`v = z_{[]}`.
 
 * _The limit $`v` is smooth._ The orbit maps $`\varphi_n = (g \mapsto \pi g u_n)` are smooth, and
   their iterated derivatives along the left-invariant vector fields of $`X` are the orbit maps of
-  the `dπ(X_w) uₙ`. Baire category on the group gives a compact bound for the action. The distance
-  estimate
+  the $`d\pi(X_w) u_n`. Baire category on the group gives a compact bound for the action. The
+  distance estimate
   {name (full := ContRepresentation.LieSmoothSpace.exists_dist_iteratedFDerivWithin_orbit_le)}`exists_dist_iteratedFDerivWithin_orbit_le`
   then gives uniform Cauchy convergence of the coordinate derivatives on compact chart targets. By
   the completeness of the weak Whitney topology
   ({name}`ContMDiffMap.exists_chartIteratedFDeriv_eq_of_tendstoLocallyUniformlyOn`) their limit is a
   smooth map, which is the orbit map of $`v`.
-* _The derived actions pass to the limit._ If smooth vectors $`v_n \to v` and `dπ(Y) vₙ → z` in
-  $`V`, then $`\operatorname{lieDerivative}(\pi, Y, v) = z`: along the one-parameter subgroup
-  `t ↦ exp(tY)` the derivatives `π(exp tY) dπ(Y) vₙ` converge locally uniformly to `π(exp tY) z`, so
-  the limit `t ↦ π(exp tY) v` has derivative $`z` at $`0`. By induction on words, `dπ(X_w) v = z_w`,
-  hence $`u_n \to v` for every $`P_k` ({name}`ContRepresentation.lieDerivative_eq_of_tendsto`).
+* _The derived actions pass to the limit._ If smooth vectors $`v_n \to v` and $`d\pi(Y) v_n \to z`
+  in $`V`, then $`\operatorname{lieDerivative}(\pi, Y, v) = z`: along the one-parameter subgroup
+  $`t \mapsto \exp(tY)` the derivatives $`\pi(\exp tY)\, d\pi(Y) v_n` converge locally uniformly to
+  $`\pi(\exp tY) z`, so the limit $`t \mapsto \pi(\exp tY) v` has derivative $`z` at $`0`. By
+  induction on words, $`d\pi(X_w) v = z_w`, hence $`u_n \to v` for every $`P_k`
+  ({name}`ContRepresentation.lieDerivative_eq_of_tendsto`).
 
 ## Main results
 
 * {forward}`ContRepresentation.LieSmoothSpace.completeSpace_basis`: for a strongly continuous
-  representation on a Banach space and a basis $`b` of the Lie algebra, `LieSmoothSpace I π b` is
+  representation on a Banach space and a basis $`b` of the Lie algebra,
+  $`\operatorname{LieSmoothSpace}(I, \pi, b)` ({name}`ContRepresentation.LieSmoothSpace`) is
   complete.
 * {forward}`ContRepresentation.LieSmoothSpace.completeSpace`: the same for any finite family $`X`
-  spanning the Lie algebra, when `[NormedAlgebra ℝ 𝕜] [IsScalarTower ℝ 𝕜 V]`.
+  spanning the Lie algebra, when $`\Bbbk` is a normed $`\mathbb{R}`-algebra ({name}`NormedAlgebra`)
+  and $`\mathbb{R}`, $`\Bbbk`, $`V` form a scalar tower ({name}`IsScalarTower`).
 
 ## References
 

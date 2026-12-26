@@ -10,6 +10,8 @@ import TauCeti.LinearAlgebra.RootSystem.Positive
 import TauCeti.LinearAlgebra.RootSystem.Weyl.Vector
 import Mathlib.Order.WellFoundedSet
 
+set_option doc.verso true
+
 /-!
 # Generation of finite crystals by highest elements
 
@@ -24,14 +26,14 @@ criterion separates termination from the additional highest-element uniqueness t
 in path models. No uniqueness or classification of connected normal crystals follows from the
 rank-one axioms alone.
 
-The integral height uses `TauCeti.coroot'_twoWeylVector` on the dual root datum; it needs no
+The integral height uses {name}`TauCeti.coroot'_twoWeylVector` on the dual root datum; it needs no
 choice of fundamental weights or assumption that the roots span the character lattice.
 
 ## References
 
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
   §§2, 4.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9, §13.3
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, GTM 9, §13.3
   (the Weyl vector).
 -/
 
@@ -93,7 +95,7 @@ theorem connected_graph_of_unique_highest {h : B}
 
 end Finite
 
-/-- A highest element reachable by lowering from `h` equals `h`.
+/-- A highest element reachable by lowering from {lean}`h` equals {lean}`h`.
 This direction requires no finiteness assumption. -/
 theorem eq_of_highest_of_exists_fWord_eq_some {h x : B} (hx : ∀ i, c.e i x = none)
     (hgen : ∃ w : List b.support, c.fWord w h = some x) : x = h := by
@@ -102,7 +104,8 @@ theorem eq_of_highest_of_exists_fWord_eq_some {h x : B} (hx : ∀ i, c.e i x = n
     (c.fWord_eq_some_iff.mp hw)).2
 
 /-- An element that generates the whole crystal by lowering words is automatically a highest
-element, since simple roots are `ℤ`-linearly independent. No finiteness assumption is needed. -/
+element, since simple roots are $`\mathbb{Z}`-linearly independent. No finiteness assumption is
+needed. -/
 theorem e_eq_none_of_forall_exists_fWord_eq_some {h : B}
     (hgen : ∀ x, ∃ w : List b.support, c.fWord w h = some x) (i : b.support) :
     c.e i h = none := by

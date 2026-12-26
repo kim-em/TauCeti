@@ -7,15 +7,17 @@ module
 
 public import TauCeti.RepresentationTheory.AsModule
 
+set_option doc.verso true
+
 /-!
 # Direct sums of copies of a representation
 
-The native `Representation.finsupp` acts coefficientwise. Passing to the associated
+The native {name}`Representation.finsupp` acts coefficientwise. Passing to the associated
 module over the monoid algebra commutes with this direct sum, without a finiteness
 assumption on the index set. These comparisons let module decomposition results
 apply to direct sums of representations.
 
-The group-algebra comparison follows Mathlib's `Representation.finsuppLEquivFreeAsModule`,
+The group-algebra comparison follows Mathlib's {name}`Representation.finsuppLEquivFreeAsModule`,
 with an arbitrary representation in place of the regular representation.
 -/
 

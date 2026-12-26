@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import TauCeti.RepresentationTheory.Continuous.OneParameter.Smooth
 import Mathlib.Analysis.Calculus.Deriv.Shift
 
+set_option doc.verso true
+
 /-!
 # Smooth orbit derivatives along one-parameter subgroups
 
@@ -47,7 +49,7 @@ theorem IsLieSmoothVector.restrict_oneParameterSubgroup {v : V}
   exact (contMDiff_iff_contDiff.1
     (((isLieSmoothVector_iff I π).1 hv).comp (contMDiff_oneParameterSubgroup X)))
 
-/-- The derivative along the exponential orbit at time `t` is the orbit of the
+/-- The derivative along the exponential orbit at time {lean}`t` is the orbit of the
 derived action at the same time. -/
 theorem IsLieSmoothVector.hasDerivAt_lieExp_smul_orbit {v : V}
     (hv : IsLieSmoothVector I π v) (X : LeftInvariantDerivation I G) (t : ℝ) :

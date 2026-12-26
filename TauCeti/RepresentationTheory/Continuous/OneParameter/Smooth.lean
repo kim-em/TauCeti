@@ -9,40 +9,46 @@ public import TauCeti.Analysis.Semigroups.Group.SmoothVectors
 public import TauCeti.Geometry.Manifold.Algebra.TypeTags
 public import TauCeti.RepresentationTheory.Continuous.LieSmoothVector
 public import TauCeti.RepresentationTheory.Continuous.OneParameter.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth vectors of a representation of the real line
 
-Let `π` be a continuous representation of the real Lie group `(ℝ, +)`, written `Multiplicative ℝ`,
-on a real or complex Banach space `V`, with continuous orbits. Then `π` has two notions of smooth
-vector:
+Let $`\pi` be a continuous representation of the real Lie group $`(\mathbb{R}, +)`, written
+{lean}`Multiplicative ℝ`, on a real or complex Banach space $`V`, with continuous orbits. Then
+$`\pi` has two notions of smooth vector:
 
-* the Lie-group notion `ContRepresentation.lieSmoothVectors 𝓘(ℝ) π`, the vectors whose orbit map
-  `Multiplicative ℝ → V` is smooth;
-* the semigroup notion `StronglyContinuousSemigroup.smoothVectors` of the forward semigroup
-  `t ≥ 0 ↦ π t` of the C₀-group `ContRepresentation.toStronglyContinuousGroup π`, the vectors in
-  every iterated domain of its generator.
+* the Lie-group notion {name}`ContRepresentation.lieSmoothVectors` for the model
+  $`\mathcal{I}(\mathbb{R})` and $`\pi`, the vectors whose orbit map
+  {forward_lean}`Multiplicative ℝ → V` is smooth;
+* the semigroup notion
+  {name (full := TauCeti.Semigroups.StronglyContinuousSemigroup.smoothVectors)}`StronglyContinuousSemigroup.smoothVectors`
+  of the forward semigroup $`t \ge 0 \mapsto \pi t` of the C₀-group
+  {name}`ContRepresentation.toStronglyContinuousGroup` of $`\pi`, the vectors in every iterated
+  domain of its generator.
 
-They coincide, after restricting the scalars of the first to `ℝ`. The charts of
-`Multiplicative ℝ` are those of `ℝ`, so a Lie-smooth vector is one whose orbit `t ↦ π t v` is
-smooth on `ℝ`, and
-`TauCeti.Semigroups.StronglyContinuousGroup.isSmoothVector_toSemigroup_iff_contDiff` identifies
-these with the smooth vectors of the forward semigroup.
+They coincide, after restricting the scalars of the first to $`\mathbb{R}`. The charts of
+{lean}`Multiplicative ℝ` are those of $`\mathbb{R}`, so a Lie-smooth vector is one whose orbit
+$`t \mapsto \pi t v` is smooth on $`\mathbb{R}`, and
+{name}`TauCeti.Semigroups.StronglyContinuousGroup.isSmoothVector_toSemigroup_iff_contDiff`
+identifies these with the smooth vectors of the forward semigroup.
 
 ## Main results
 
-* `ContRepresentation.isLieSmoothVector_iff_contDiff`: a vector is Lie-smooth exactly when its
-  orbit `t ↦ π (ofAdd t) v` is smooth on `ℝ`.
-* `ContRepresentation.isLieSmoothVector_iff_isSmoothVector_toSemigroup`: Lie-smooth vectors are
-  the smooth vectors of the forward semigroup.
-* `ContRepresentation.restrictScalars_lieSmoothVectors_eq_smoothVectors`: the same equality of
-  real submodules.
+* {forward}`ContRepresentation.isLieSmoothVector_iff_contDiff`: a vector is Lie-smooth exactly when
+  its orbit $`t \mapsto \pi(\operatorname{ofAdd}(t))(v)` is smooth on $`\mathbb{R}`.
+* {forward}`ContRepresentation.isLieSmoothVector_iff_isSmoothVector_toSemigroup`: Lie-smooth vectors
+  are the smooth vectors of the forward semigroup.
+* {forward}`ContRepresentation.restrictScalars_lieSmoothVectors_eq_smoothVectors`: the same equality
+  of real submodules.
 
 ## References
 
-* J. Bernstein and B. Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*, Israel J.
+* J. Bernstein and B. Krötz, _Smooth Fréchet globalizations of Harish-Chandra modules_, Israel J.
   Math. 199 (2014), §2.
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*, Springer
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_, Springer
   GTM 194 (2000), Lemma II.1.3.
 -/
 
@@ -53,8 +59,9 @@ open scoped ContDiff Manifold
 
 namespace ContRepresentation
 
-/-- A vector of a continuous representation of `Multiplicative ℝ` is Lie-smooth exactly when its
-orbit `t ↦ π (ofAdd t) v` is smooth on `ℝ`: the type tag keeps the charts of `ℝ`. -/
+/-- A vector of a continuous representation of {lean}`Multiplicative ℝ` is Lie-smooth exactly when
+its orbit $`t \mapsto \pi(\operatorname{ofAdd}(t))(v)` is smooth on $`\mathbb{R}`: the type tag
+keeps the charts of $`\mathbb{R}`. -/
 theorem isLieSmoothVector_iff_contDiff {R V : Type*} [Ring R] [NormedAddCommGroup V]
     [NormedSpace ℝ V] [Module R V] (π : ContRepresentation R (Multiplicative ℝ) V) (v : V) :
     IsLieSmoothVector 𝓘(ℝ) π v ↔ ContDiff ℝ ∞ fun t : ℝ => π (Multiplicative.ofAdd t) v :=
@@ -63,8 +70,8 @@ theorem isLieSmoothVector_iff_contDiff {R V : Type*} [Ring R] [NormedAddCommGrou
 variable {𝕜 V : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [NormedSpace 𝕜 V] [NormedSpace ℝ V]
   [IsScalarTower ℝ 𝕜 V] [CompleteSpace V]
 
-/-- **Lie-smooth vectors of a representation of `ℝ` are the smooth vectors of its forward
-semigroup.** -/
+/-- *Lie-smooth vectors of a representation of $`\mathbb{R}` are the smooth vectors of its forward
+semigroup.* -/
 theorem isLieSmoothVector_iff_isSmoothVector_toSemigroup
     (π : ContRepresentation 𝕜 (Multiplicative ℝ) V) (hπ : ∀ v, Continuous fun g => π g v)
     (v : V) :
@@ -73,9 +80,9 @@ theorem isLieSmoothVector_iff_isSmoothVector_toSemigroup
     StronglyContinuousGroup.isSmoothVector_toSemigroup_iff_contDiff]
   simp only [toStronglyContinuousGroup_apply]
 
-/-- **The smooth vectors of a representation of `ℝ`, as real submodules.** After restricting
-scalars to `ℝ`, the Lie-smooth vectors are the smooth vectors of the forward semigroup
-`t ≥ 0 ↦ π t`. -/
+/-- *The smooth vectors of a representation of $`\mathbb{R}`, as real submodules.* After restricting
+scalars to $`\mathbb{R}`, the Lie-smooth vectors are the smooth vectors of the forward semigroup
+$`t \ge 0 \mapsto \pi t`. -/
 theorem restrictScalars_lieSmoothVectors_eq_smoothVectors
     (π : ContRepresentation 𝕜 (Multiplicative ℝ) V) (hπ : ∀ v, Continuous fun g => π g v) :
     (lieSmoothVectors 𝓘(ℝ) π).restrictScalars ℝ =

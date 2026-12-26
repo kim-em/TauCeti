@@ -8,12 +8,15 @@ module
 public import TauCeti.Algebra.Category.GradedModuleCat.CartanMap.ForgetGrading
 public import TauCeti.RepresentationTheory.GrothendieckGroup.Quiver.Multiplicity
 public import TauCeti.RepresentationTheory.Quiver.PathAlgebra.GradedSimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forgetting the grading on the Grothendieck group of a path algebra
 
 For a finite quiver with finite-dimensional path algebra, forgetting the path-length grading
-induces an isomorphism from graded `G₀` specialized at `q = 1` to ordinary `G₀`. No grading of
+induces an isomorphism from graded $`G_0` specialized at $`q = 1` to ordinary $`G_0`. No grading of
 every ungraded module is required: the graded vertex-simple classes form a Laurent basis, and
 both groups have the same integral vertex coordinates after specialization.
 
@@ -24,15 +27,15 @@ also supplies the dimension comparison used when specializing the quiver q-Euler
 
 ## Main results
 
-* `TauCeti.PathAlgebra.pathAlgebraDimensionVectorK0_forgetGrading`: the coordinates of a
+* {forward}`TauCeti.PathAlgebra.pathAlgebraDimensionVectorK0_forgetGrading`: the coordinates of a
   specialized graded class are the dimension vector after forgetting grading.
-* `TauCeti.PathAlgebra.gradedFiniteModulesForgetK0Equiv`: specialization at `q = 1` identifies
-  graded and ordinary `G₀` through forgetting grading.
+* {forward}`TauCeti.PathAlgebra.gradedFiniteModulesForgetK0Equiv`: specialization at $`q = 1`
+  identifies graded and ordinary $`G_0` through forgetting grading.
 
 ## References
 
-* Z. Dancso and A. Licata, *Koszul algebras and flow lattices*, Section 2.2, for graded
-  Grothendieck groups and specialization at `q = 1`.
+* Z. Dancso and A. Licata, _Koszul algebras and flow lattices_, Section 2.2, for graded
+  Grothendieck groups and specialization at $`q = 1`.
 * I. Assem, D. Simson and A. Skowroński, *Elements of the Representation Theory of
   Associative Algebras I*, Chapter III, Section 3, for the simple-class basis.
 -/
@@ -52,10 +55,10 @@ section VertexDimension
 
 variable (k : Type w) (Q : Type u) [Field k] [Quiver.{v} Q]
 
-/-- Two `k`-module structures on a `kQ`-module, each compatible with the `kQ`-action, coincide.
-Hence the vertex components have the same dimension for both. This reconciles the `k`-structure
-of a graded module with the one `ModuleCat.moduleOfAlgebraModule` puts on its underlying
-module. -/
+/-- Two {lean}`k`-module structures on a $`kQ`-module, each compatible with the $`kQ`-action,
+coincide. Hence the vertex components have the same dimension for both. This reconciles the
+{lean}`k`-structure of a graded module with the one {name}`ModuleCat.moduleOfAlgebraModule` puts on
+its underlying module. -/
 private theorem finrank_vertexComponent_congr [Finite Q] {M : Type*} [AddCommGroup M]
     [Module (pathAlgebra k Q) M] (m₁ m₂ : Module k M)
     (t₁ : letI := m₁; IsScalarTower k (pathAlgebra k Q) M)
@@ -68,8 +71,8 @@ private theorem finrank_vertexComponent_congr [Finite Q] {M : Type*} [AddCommGro
     exact e₁.symm.trans e₂
   rfl
 
-/-- **At `q = 1` the graded dimension at a vertex is the dimension vector** of the underlying
-`kQ`-module: `gdim(eᵢ • X)` evaluated at `q = 1` is `dim_k(eᵢ X)`. -/
+/-- *At $`q = 1` the graded dimension at a vertex is the dimension vector* of the underlying
+$`kQ`-module: $`\operatorname{gdim}(e_i \cdot X)` evaluated at $`q = 1` is $`\dim_k(e_i X)`. -/
 @[simp]
 theorem laurentEval_one_smulGradedDimension_vertexIdempotent [Finite Q]
     (X : GradedModuleCat.{max u v w} (integerGrade k Q)) [Module.Finite k X] (i : Q) :
@@ -88,7 +91,7 @@ section Comparison
 variable (k : Type (max u v)) (Q : Type u) [Field k] [Quiver.{v} Q]
   [Finite Q] [FiniteDimensional k (pathAlgebra k Q)]
 
-/-- **Specialized graded simple coordinates are the ungraded vertex dimensions.** This compares
+/-- *Specialized graded simple coordinates are the ungraded vertex dimensions.* This compares
 arbitrary classes, including differences of module classes, through the actual forgetful map. -/
 theorem pathAlgebraDimensionVectorK0_forgetGrading
     (x : LaurentSpecialization (1 : ℤˣ)
@@ -111,7 +114,7 @@ theorem pathAlgebraDimensionVectorK0_forgetGrading
     erw [gradedIdempotentCoordinate_of]
     exact (laurentEval_one_smulGradedDimension_vertexIdempotent k Q M.obj i).symm
 
-/-- **Forgetting grading is an isomorphism on `G₀` after specialization at `q = 1`**, for a
+/-- *Forgetting grading is an isomorphism on $`G_0` after specialization at $`q = 1`*, for a
 finite quiver whose path algebra is finite-dimensional. The inverse reconstructs a class from
 its vertex dimensions using the specialized graded vertex simples. -/
 def gradedFiniteModulesForgetK0Equiv :
@@ -187,7 +190,7 @@ section VertexSimple
 variable (k : Type (max u v)) (Q : Type u) [Field k] [Quiver.{v} Q]
   [Finite Q] [FiniteDimensional k (pathAlgebra k Q)]
 
-/-- The inverse sends an ordinary vertex-simple class to its graded class at `q = 1`. -/
+/-- The inverse sends an ordinary vertex-simple class to its graded class at $`q = 1`. -/
 -- Keep this named: child normalization would prevent generic equivalence inverse laws matching.
 theorem gradedFiniteModulesForgetK0Equiv_symm_vertexSimple (i : Q) :
     (gradedFiniteModulesForgetK0Equiv k Q).symm

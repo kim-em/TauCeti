@@ -8,21 +8,33 @@ module
 public import TauCeti.RepresentationTheory.Continuous.LeftRegular.Basic
 import Mathlib.MeasureTheory.Function.LpSpace.ContinuousCompMeasurePreserving
 import TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The right regular representation on vector-valued `Lᵖ`
+# The right regular representation on vector-valued $`L^p`
 
-Parallel to `MeasureTheory.Measure.leftRegular`, this file defines the right regular representation
-`MeasureTheory.Measure.rightRegular` (`(ρ g f) x = f (x * g)`) on `Lᵖ(G, E)` for any right-invariant
-measure `μ`. This single construction unifies compact-group Peter–Weyl theory (via
-`(haarProb G).rightRegular`) with discrete group von Neumann algebras (where
-`(Measure.count : Measure Γ).rightRegular` generates the commutant `R(Γ) = L(Γ)'`).
+Parallel to {name}`MeasureTheory.Measure.leftRegular`, this file defines the right regular
+representation {forward}`MeasureTheory.Measure.rightRegular` ($`(\rho(g, f))(x) = f(x \cdot g)`) on
+$`L^p(G, E)` for any right-invariant measure $`\mu`. This single construction unifies compact-group
+Peter–Weyl theory (via {forward}`MeasureTheory.Measure.rightRegular` of the Haar probability measure
+$`\operatorname{haarProb}(G)`) with discrete group von Neumann algebras (where
+{forward}`MeasureTheory.Measure.rightRegular` of the counting measure
+{name}`MeasureTheory.Measure.count` on a discrete group Γ generates the commutant
+$`R(\Gamma) = L(\Gamma)'`).
 
-We prove unitarity and `star` on `L²(G, E)` (`isUnitary_rightRegular`, `star_rightRegular`), strong
-continuity (`continuous_rightRegular_apply`), commutativity with `leftRegular` for bi-invariant
-measures (`commute_leftRegular_rightRegular`), and the action on continuous functions, singleton
-indicators, and the point-mass Hilbert basis (`rightRegular_toLp`,
-`rightRegular_indicatorConstLp_singleton`, `rightRegular_countHilbertBasis`).
+We prove unitarity and {name}`star` on $`L^2(G, E)`
+({forward (full := MeasureTheory.Measure.isUnitary_rightRegular)}`isUnitary_rightRegular`,
+{forward (full := MeasureTheory.Measure.star_rightRegular)}`star_rightRegular`), strong continuity
+({forward (full := MeasureTheory.Measure.continuous_rightRegular_apply)}`continuous_rightRegular_apply`),
+commutativity with {forward_lean (ns := MeasureTheory.Measure)}`leftRegular` for bi-invariant
+measures
+({forward (full := MeasureTheory.Measure.commute_leftRegular_rightRegular)}`commute_leftRegular_rightRegular`),
+and the action on continuous functions, singleton indicators, and the point-mass Hilbert basis
+({forward (full := MeasureTheory.Measure.rightRegular_toLp)}`rightRegular_toLp`,
+{forward (full := MeasureTheory.Measure.rightRegular_indicatorConstLp_singleton)}`rightRegular_indicatorConstLp_singleton`,
+{forward (full := MeasureTheory.Measure.rightRegular_countHilbertBasis)}`rightRegular_countHilbertBasis`).
 -/
 
 public section
@@ -39,8 +51,8 @@ variable {G 𝕜 E : Type*} [Group G] [MeasurableSpace G] [MeasurableMul G] [Nor
   (μ : Measure G) [μ.IsMulRightInvariant] (p : ℝ≥0∞) [Fact (1 ≤ p)]
 
 variable (𝕜 E) in
-/-- **The right regular representation** of `G` on `Lᵖ(G, E)` for a right-invariant measure `μ`:
-the element `g` acts by `f ↦ (x ↦ f (x * g))`. -/
+/-- *The right regular representation* of {lean}`G` on $`L^p(G, E)` for a right-invariant measure
+{lean}`μ`: the element $`g` acts by $`f \mapsto (x \mapsto f(x \cdot g))`. -/
 noncomputable def rightRegular : ContRepresentation 𝕜 G (Lp E p μ) :=
   .ofMonoidHom
     { toFun g := (Lp.compMeasurePreservingₗᵢ 𝕜 (· * g)
@@ -57,20 +69,20 @@ noncomputable def rightRegular : ContRepresentation 𝕜 G (Lp E p μ) :=
         exact Lp.compMeasurePreserving_comp_apply f
           (measurePreserving_mul_right μ h) (measurePreserving_mul_right μ g) }
 
-/-- Right translation on `Lᵖ(G, E)`, unfolded to `Lp.compMeasurePreserving`. -/
+/-- Right translation on $`L^p(G, E)`, unfolded to {name}`Lp.compMeasurePreserving`. -/
 theorem rightRegular_apply (g : G) (f : Lp E p μ) :
     μ.rightRegular 𝕜 E p g f =
       Lp.compMeasurePreserving (· * g) (measurePreserving_mul_right μ g) f :=
   (rfl)
 
-/-- Right translation on `Lᵖ(G, E)` is represented by right translation of functions. -/
+/-- Right translation on $`L^p(G, E)` is represented by right translation of functions. -/
 theorem coeFn_rightRegular (g : G) (f : Lp E p μ) :
     μ.rightRegular 𝕜 E p g f =ᵐ[μ] fun x => f (x * g) := by
   rw [rightRegular_apply]
   exact Lp.coeFn_compMeasurePreserving f (measurePreserving_mul_right μ g)
 
 /-- On a compact group with a finite right-invariant Borel measure, right translation sends the
-`Lp` class of a continuous function `F` to the class of `x ↦ F (x * g)`. -/
+{name}`Lp` class of a continuous function {lean}`F` to the class of {lean}`fun x => F (x * g)`. -/
 @[simp]
 theorem rightRegular_toLp [TopologicalSpace G] [ContinuousMul G] [CompactSpace G] [BorelSpace G]
     [SecondCountableTopologyEither G E] [IsFiniteMeasure μ] (F : C(G, E)) (g : G) :
@@ -79,28 +91,28 @@ theorem rightRegular_toLp [TopologicalSpace G] [ContinuousMul G] [CompactSpace G
   rw [rightRegular_apply]
   exact Lp.compMeasurePreserving_toLp 𝕜 F (.mulRight g) (measurePreserving_mul_right μ g)
 
-/-- Right translation preserves the `Lᵖ` norm. -/
+/-- Right translation preserves the $`L^p` norm. -/
 @[simp]
 theorem norm_rightRegular_apply (g : G) (f : Lp E p μ) : ‖μ.rightRegular 𝕜 E p g f‖ = ‖f‖ := by
   rw [rightRegular_apply]
   exact Lp.norm_compMeasurePreserving f (measurePreserving_mul_right μ g)
 
-/-- **The right regular representation on `L²(G, E)` is unitary.** -/
+/-- *The right regular representation on $`L^2(G, E)` is unitary.* -/
 theorem isUnitary_rightRegular {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] : (μ.rightRegular 𝕜 E 2).IsUnitary :=
   (ContRepresentation.isUnitary_iff_norm_map _).2 (norm_rightRegular_apply μ 2)
 
-/-- On a Hilbert space `E`, the operator `star` of right translation by `g` is right translation by
-`g⁻¹`. -/
+/-- On a Hilbert space {lean}`E`, the operator {name}`star` of right translation by {lean}`g` is
+right translation by $`g^{-1}`. -/
 @[simp]
 theorem star_rightRegular {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
     [CompleteSpace E] (g : G) :
     star (μ.rightRegular 𝕜 E 2 g) = μ.rightRegular 𝕜 E 2 g⁻¹ :=
   (isUnitary_rightRegular μ).star_eq_inv g
 
-/-- **The right regular representation is strongly continuous** for `p < ∞` and a locally finite
+/-- *The right regular representation is strongly continuous* for $`p < \infty` and a locally finite
 measure that is inner regular with respect to compact sets on sets of finite measure: every orbit
-map `g ↦ ρ g f` is continuous. -/
+map $`g \mapsto \rho g f` is continuous. -/
 theorem continuous_rightRegular_apply [TopologicalSpace G] [IsTopologicalGroup G] [BorelSpace G]
     [μ.InnerRegularCompactLTTop] [IsLocallyFiniteMeasure μ] (hp : p ≠ ∞) (f : Lp E p μ) :
     Continuous fun g : G => μ.rightRegular 𝕜 E p g f := by
@@ -121,8 +133,8 @@ theorem commute_leftRegular_rightRegular [μ.IsMulLeftInvariant] (g h : G) :
   rw [← Lp.compMeasurePreserving_comp_apply, ← Lp.compMeasurePreserving_comp_apply]
   simp only [hfun]
 
-/-- Right translation by `g` on `Lᵖ(G, E)` sends the singleton indicator at `h` to that at
-`h * g⁻¹`. -/
+/-- Right translation by {lean}`g` on $`L^p(G, E)` sends the singleton indicator at {lean}`h` to
+that at $`h \cdot g^{-1}`. -/
 @[simp]
 theorem rightRegular_indicatorConstLp_singleton (g h : G)
     (hs : MeasurableSet ({h} : Set G)) (hμ : μ {h} ≠ ∞) (c : E) :
@@ -136,8 +148,8 @@ theorem rightRegular_indicatorConstLp_singleton (g h : G)
 
 end RightInvariant
 
-/-- Right translation by `g` on counting-measure `L²(G)` sends the `h`-th point-mass basis vector
-to the `(h * g⁻¹)`-th. -/
+/-- Right translation by {lean}`g` on counting-measure $`L^2(G)` sends the {lean}`h`-th point-mass
+basis vector to the $`(h \cdot g^{-1})`-th. -/
 @[simp]
 theorem rightRegular_countHilbertBasis {G 𝕜 : Type*} [Group G] [MeasurableSpace G]
     [MeasurableMul G] [MeasurableSingletonClass G] [RCLike 𝕜] (g h : G) :

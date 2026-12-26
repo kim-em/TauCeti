@@ -7,24 +7,28 @@ module
 
 public import Mathlib.FieldTheory.AbsoluteGaloisGroup
 public import Mathlib.RepresentationTheory.Rep.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral Galois lattices
 
-An integral Galois lattice over a field is a finite free `ℤ`-module equipped with an action of
-the absolute Galois group for which every vector has an open stabilizer. This is the continuity
-criterion when the module carries the discrete topology.
-These lattices encode the character and cocharacter groups of tori over arbitrary fields.
+An integral Galois lattice over a field is a finite free $`\mathbb{Z}`-module equipped with an
+action of the absolute Galois group for which every vector has an open stabilizer. This is the
+continuity criterion when the module carries the discrete topology. These lattices encode the
+character and cocharacter groups of tori over arbitrary fields.
 
 ## Main declarations
 
-* `TauCeti.galoisLatticeProperty`: integral representations that are finite free and have open
-  stabilizers.
-* `TauCeti.GaloisLatticeCat`: the corresponding full subcategory of integral representations.
+* {forward}`TauCeti.galoisLatticeProperty`: integral representations that are finite free and have
+  open stabilizers.
+* {forward}`TauCeti.GaloisLatticeCat`: the corresponding full subcategory of integral
+  representations.
 
 ## References
 
-See J. S. Milne, *Algebraic Groups* (2017), Definitions 12.14 and 12.17.
+See J. S. Milne, _Algebraic Groups_ (2017), Definitions 12.14 and 12.17.
 -/
 
 public section

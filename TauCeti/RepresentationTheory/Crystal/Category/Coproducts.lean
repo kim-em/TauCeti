@@ -8,27 +8,31 @@ module
 public import Mathlib.CategoryTheory.Limits.Shapes.Products
 public import TauCeti.RepresentationTheory.Crystal.Category.Basic
 public import TauCeti.RepresentationTheory.Crystal.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coproducts of normal crystals
 
-The direct sum of a family of normal crystals (`TauCeti.NormalCrystal.sigma`), with the inclusions
-of the summands, is a coproduct in `TauCeti.NormalCrystalCat P b`. The morphism out of it induced
-by a family of morphisms out of the summands is `TauCeti.NormalCrystal.StrictHom.sigmaElim`.
+The direct sum of a family of normal crystals ({name}`TauCeti.NormalCrystal.sigma`), with the
+inclusions of the summands, is a coproduct in {name}`TauCeti.NormalCrystalCat` (with parameters $`P`
+and $`b`). The morphism out of it induced by a family of morphisms out of the summands is
+{name}`TauCeti.NormalCrystal.StrictHom.sigmaElim`.
 
 ## Main definitions
 
-* `TauCeti.NormalCrystalCat.sigmaCofan`: the direct sum as a cofan.
+* {forward}`TauCeti.NormalCrystalCat.sigmaCofan`: the direct sum as a cofan.
 
 ## Main results
 
-* `TauCeti.NormalCrystalCat.isColimitSigmaCofan`: the direct sum is a coproduct.
-* `TauCeti.NormalCrystalCat.hasCoproducts`: `TauCeti.NormalCrystalCat` has all small
+* {forward}`TauCeti.NormalCrystalCat.isColimitSigmaCofan`: the direct sum is a coproduct.
+* {forward}`TauCeti.NormalCrystalCat.hasCoproducts`: {name}`TauCeti.NormalCrystalCat` has all small
   coproducts.
 
 ## References
 
-* M. Kashiwara, *On crystal bases*, CMS Conf. Proc. 16 (1995), §7.
+* M. Kashiwara, _On crystal bases_, CMS Conf. Proc. 16 (1995), §7.
 -/
 
 public section
@@ -50,11 +54,11 @@ abbrev sigmaCofan : Cofan F :=
     ofHom (StrictHom.sigmaMk (fun k ↦ (F k).crystal) k)
 
 /-- The morphism out of the direct sum induced by a cofan; its underlying strict morphism is
-`TauCeti.NormalCrystal.StrictHom.sigmaElim`. -/
+{name}`TauCeti.NormalCrystal.StrictHom.sigmaElim`. -/
 abbrev sigmaDesc (s : Cofan F) : (sigmaCofan F).pt ⟶ s.pt :=
   ofHom (d := s.pt) (StrictHom.sigmaElim (c := fun k ↦ (F k).crystal) fun k ↦ (s.inj k).hom)
 
-/-- **The direct sum is the coproduct**: strict morphisms out of the direct sum correspond to
+/-- *The direct sum is the coproduct*: strict morphisms out of the direct sum correspond to
 families of strict morphisms out of the summands. -/
 def isColimitSigmaCofan : IsColimit (sigmaCofan F) :=
   Cofan.IsColimit.mk _ (sigmaDesc F)

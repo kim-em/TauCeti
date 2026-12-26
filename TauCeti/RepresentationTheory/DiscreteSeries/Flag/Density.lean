@@ -9,31 +9,45 @@ public import TauCeti.Algebra.Lie.GeneralLinear.TwoRho
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Basic
 public import TauCeti.LinearAlgebra.Matrix.PrincipalMinorProd
 import TauCeti.LinearAlgebra.Matrix.Triangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Densities on flags
 
-Let `o : n → ℤ` be an injective order and `B = TauCeti.blockTriangularGroup ℂ o` the group of
-invertible matrices upper triangular for `o`. A function `F` on matrices is a *density on flags*
-(`TauCeti.DiscreteSeries.IsFlagDensity o F`) if `F (y b) = |∏ i, b i i ^ (2ρ) i| ^ 2 • F y` for
-`y` invertible and `b ∈ B`, where `2ρ = twoRhoOn o ⊤`. These are the functions on `GL_n(ℂ)`
-integrated over unitary groups through the unitary factor of `G B`
-(`TauCeti.DiscreteSeries.openFlagOrbit`), whose Jacobian is
-`TauCeti.DiscreteSeries.abs_det_comp_flagTangentMap_comp`.
+Let $`o : n \to \mathbb{Z}` be an injective order and $`B` =
+{forward_lean}`TauCeti.blockTriangularGroup ℂ o` the group of invertible matrices upper triangular
+for $`o`. A function $`F` on matrices is a _density on flags_
+({forward}`TauCeti.DiscreteSeries.IsFlagDensity` $`o` $`F`) if
+$`F(yb) = \left|\prod_i b_{ii}^{(2\rho)_i}\right|^2 \cdot F(y)` for $`y` invertible and $`b \in B`,
+where $`2\rho = \operatorname{twoRhoOn}(o) \top`. These are the functions on
+$`\operatorname{GL}_n(\mathbb{C})` integrated over unitary groups through the unitary factor of
+$`G B`
+({name (scope := "TauCeti.RepresentationTheory.DiscreteSeries.Flag.Orbit")}`TauCeti.DiscreteSeries.openFlagOrbit`),
+whose Jacobian is
+{name (scope := "TauCeti.RepresentationTheory.DiscreteSeries.Flag.Jacobian")}`TauCeti.DiscreteSeries.abs_det_comp_flagTangentMap_comp`.
 
 ## Main definitions and results
 
-* `TauCeti.DiscreteSeries.IsFlagDensity`: the transformation rule under `B`, with
-  `isFlagDensity_def` and `isFlagDensity_zero_iff`.
-* Closure under sums, scalar multiples, left translation (`IsFlagDensity.comp_mul_left`) and
-  real linear maps (`IsFlagDensity.linearMap_comp`).
+* {forward}`TauCeti.DiscreteSeries.IsFlagDensity`: the transformation rule under $`B`, with
+  {forward (full := TauCeti.DiscreteSeries.isFlagDensity_def)}`isFlagDensity_def` and
+  {forward (full := TauCeti.DiscreteSeries.isFlagDensity_zero_iff)}`isFlagDensity_zero_iff`.
+* Closure under sums, scalar multiples, left translation
+  ({forward (full := TauCeti.DiscreteSeries.IsFlagDensity.comp_mul_left)}`IsFlagDensity.comp_mul_left`)
+  and real linear maps
+  ({forward (full := TauCeti.DiscreteSeries.IsFlagDensity.linearMap_comp)}`IsFlagDensity.linearMap_comp`).
 
 ## Attribution
 
-Adapted from `New.IsFlagDensity` in `src/Lib/DiscreteSeries/FlenstedJensen/FlagDensities.lean` of
-[lsernau/grh-lean][grh] at `72fead1` (Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted from the source's definition of flag densities (New.IsFlagDensity) in
+[src/Lib/DiscreteSeries/FlenstedJensen/FlagDensities.lean][FlagDensities] of [lsernau/grh-lean][grh]
+at [72fead1][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic, PBC).
 
 [grh]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/FlenstedJensen/FlagDensities.lean
+
+[FlagDensities]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/FlenstedJensen/FlagDensities.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -45,10 +59,11 @@ namespace TauCeti.DiscreteSeries
 variable {n : Type*} [Fintype n] [DecidableEq n] {o : n → ℤ} {E : Type*}
 
 variable (o) in
-/-- A function `F` on matrices is a **density on the flags** of the injective order `o` if
-`F (y b) = |∏ i, b i i ^ (2ρ) i| ^ 2 • F y` for `y` invertible and `b` invertible and upper
-triangular for `o`, where `2ρ = twoRhoOn o ⊤`. The matrices `b` are upper triangular in the order
-of increasing `o`, so this `2ρ` is minus the sum of the roots of the triangular group. -/
+/-- A function {lean}`F` on matrices is a *density on the flags* of the injective order {lean}`o` if
+$`F(yb) = \left|\prod_i b_{ii}^{(2\rho)_i}\right|^2 \cdot F(y)` for $`y` invertible and $`b`
+invertible and upper triangular for {lean}`o`, where $`2\rho = \operatorname{twoRhoOn}(o) \top`. The
+matrices $`b` are upper triangular in the order of increasing {lean}`o`, so this $`2\rho` is minus
+the sum of the roots of the triangular group. -/
 def IsFlagDensity [SMul ℝ E] (F : Matrix n n ℂ → E) : Prop :=
   o.Injective ∧ ∀ (y : GL n ℂ), ∀ b ∈ blockTriangularGroup ℂ o,
     F ((y * b : GL n ℂ) : Matrix n n ℂ) =
@@ -77,7 +92,7 @@ theorem isFlagDensity_zero [Zero E] [SMulZeroClass ℝ E] (ho : o.Injective) :
     IsFlagDensity o (0 : Matrix n n ℂ → E) :=
   ⟨ho, fun _ _ _ ↦ by simp⟩
 
-/-- The zero function is a density on the flags of `o` exactly when `o` is injective. -/
+/-- The zero function is a density on the flags of {lean}`o` exactly when {lean}`o` is injective. -/
 @[simp]
 theorem isFlagDensity_zero_iff [Zero E] [SMulZeroClass ℝ E] :
     IsFlagDensity o (0 : Matrix n n ℂ → E) ↔ o.Injective :=
@@ -99,7 +114,7 @@ theorem IsFlagDensity.linearMap_comp {E' : Type*} [AddCommMonoid E] [Module ℝ 
     (f : E →ₗ[ℝ] E') : IsFlagDensity o (f ∘ F) :=
   ⟨hF.1, fun y b hb ↦ by rw [Function.comp_apply, Function.comp_apply, hF.2 y b hb, map_smul]⟩
 
-/-- A left translate `y ↦ F (x y)` of a density on flags is a density on flags. -/
+/-- A left translate $`y \mapsto F(x y)` of a density on flags is a density on flags. -/
 theorem IsFlagDensity.comp_mul_left [SMul ℝ E] {F : Matrix n n ℂ → E} (hF : IsFlagDensity o F)
     (x : GL n ℂ) : IsFlagDensity o fun y ↦ F ((x : Matrix n n ℂ) * y) :=
   ⟨hF.1, fun y b hb ↦ by simpa [Matrix.mul_assoc] using hF.2 (x * y) b hb⟩

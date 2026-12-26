@@ -11,32 +11,39 @@ public import Mathlib.RingTheory.Noetherian.Defs
 public import TauCeti.RepresentationTheory.HeckeOperator.Basic
 public import TauCeti.RepresentationTheory.Subrepresentation
 public import TauCeti.RepresentationTheory.Subrepresentation.NonzeroTrace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generalized eigenspaces and nonzero-trace transfer for Hecke operators
 
-For a representation `ρ` of a group `G` on an `R`-module `V` and a subgroup `K`, we define the
-joint maximal generalized Hecke eigenspace `Representation.heckeMaxGenEigenspace` and nonzero joint
-Hecke eigenvectors `Representation.HasHeckeEigenvector`, and apply
-`Representation.HasNonzeroTraceAround` to combined families of Hecke and `ρ`-commuting operators.
+For a representation $`\rho` of a group $`G` on an $`R`-module $`V` and a subgroup $`K`, we define
+the joint maximal generalized Hecke eigenspace {forward}`Representation.heckeMaxGenEigenspace` and
+nonzero joint Hecke eigenvectors {forward}`Representation.HasHeckeEigenvector`, and apply
+{name}`Representation.HasNonzeroTraceAround` to combined families of Hecke and $`\rho`-commuting
+operators.
 
 ## Main definitions & results
 
-* `Representation.heckeMaxGenEigenspace`, `Representation.heckeMaxGenEigenspace_def`,
-  `Representation.mem_heckeMaxGenEigenspace`, `Representation.HasHeckeEigenvector`,
-  `Representation.HasHeckeEigenvector.mem_heckeMaxGenEigenspace`: joint maximal generalized Hecke
-  eigenspaces and nonzero joint Hecke eigenvectors.
-* `Representation.HasNonzeroTraceAround.trace_restrict_inf_iInf_maxGenEigenspace_sum_ne_zero`:
-  deduces nonzero trace of `T` on the combined joint maximal generalized eigenspace of Hecke and
-  `ρ`-commuting operators inside `weightSpace (ρ.comp K.subtype) 1 ⊓ V₀`.
+* {forward}`Representation.heckeMaxGenEigenspace`,
+  {forward}`Representation.heckeMaxGenEigenspace_def`,
+  {forward}`Representation.mem_heckeMaxGenEigenspace`,
+  {forward}`Representation.HasHeckeEigenvector`,
+  {forward}`Representation.HasHeckeEigenvector.mem_heckeMaxGenEigenspace`: joint maximal generalized
+  Hecke eigenspaces and nonzero joint Hecke eigenvectors.
+* {forward}`Representation.HasNonzeroTraceAround.trace_restrict_inf_iInf_maxGenEigenspace_sum_ne_zero`:
+  deduces nonzero trace of $`T` on the combined joint maximal generalized eigenspace of Hecke and
+  $`\rho`-commuting operators inside the weight space of weight $`1` of $`\rho` restricted to $`K`,
+  intersected with $`V_0`.
 
 ## Provenance
 
-Adapted and generalized from `New.heckeGenEigenspace`, `New.mem_heckeGenEigenspace`,
-`New.IsHeckeEigenvector`, and `New.trace_restrict_heckeFamily_ne_zero_of_hasNonzeroTraceAround` in
-`src/Lib/GaloisRep/BaseChange/PrimeDegreeTransfer.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized from New.heckeGenEigenspace, New.mem\_heckeGenEigenspace,
+New.IsHeckeEigenvector, and New.trace\_restrict\_heckeFamily\_ne\_zero\_of\_hasNonzeroTraceAround in
+[src/Lib/GaloisRep/BaseChange/PrimeDegreeTransfer.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/GaloisRep/BaseChange/PrimeDegreeTransfer.lean)
+of grh-lean (https://github.com/lsernau/grh-lean at commit
+647eeedb4f0aad9f7b0068b7d46818b5e505f4fe, Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -45,33 +52,34 @@ open Module
 
 namespace Representation
 
-/-- A nonzero `K`-invariant joint eigenvector of the Hecke operators of `F` with eigenvalues `θ`. -/
+/-- A nonzero {lean}`K`-invariant joint eigenvector of the Hecke operators of {lean}`F` with
+eigenvalues {lean}`θ`. -/
 structure HasHeckeEigenvector {R G V : Type*} [CommSemiring R] [Group G] [AddCommMonoid V]
     [Module R V] (ρ : Representation R G V) (K : Subgroup G) {ι : Type*} (F : ι → G → R)
     (θ : ι → R) (v : V) : Prop where
-  /-- `v` is nonzero. -/
+  /-- {lean}`v` is nonzero. -/
   ne_zero : v ≠ 0
-  /-- `v` is fixed by `K`. -/
+  /-- {lean}`v` is fixed by {lean}`K`. -/
   mem_weightSpace : v ∈ weightSpace (ρ.comp K.subtype) 1
-  /-- The Hecke operator of `F i` scales `v` by `θ i`. -/
+  /-- The Hecke operator of {lean}`F i` scales {lean}`v` by {lean}`θ i`. -/
   heckeOperator_apply (i : ι) : ρ.heckeOperator K (F i) v = θ i • v
 
 variable {R G V : Type*} [CommRing R] [Group G] [AddCommGroup V] [Module R V]
 
-/-- The joint maximal generalized eigenspace of Hecke operators `F` with eigenvalues `θ` inside
-the `K`-invariants of `ρ`. -/
+/-- The joint maximal generalized eigenspace of Hecke operators {lean}`F` with eigenvalues {lean}`θ`
+inside the {lean}`K`-invariants of {lean}`ρ`. -/
 noncomputable def heckeMaxGenEigenspace (ρ : Representation R G V) (K : Subgroup G)
     {ι : Type*} (F : ι → G → R) (θ : ι → R) : Submodule R V :=
   weightSpace (ρ.comp K.subtype) 1 ⊓ ⨅ i, (ρ.heckeOperator K (F i)).maxGenEigenspace (θ i)
 
-/-- Defining intersection of `Representation.heckeMaxGenEigenspace`. -/
+/-- Defining intersection of {name}`Representation.heckeMaxGenEigenspace`. -/
 theorem heckeMaxGenEigenspace_def (ρ : Representation R G V) (K : Subgroup G)
     {ι : Type*} (F : ι → G → R) (θ : ι → R) :
     ρ.heckeMaxGenEigenspace K F θ =
       weightSpace (ρ.comp K.subtype) 1 ⊓ ⨅ i, (ρ.heckeOperator K (F i)).maxGenEigenspace (θ i) :=
   (rfl)
 
-/-- Membership in `Representation.heckeMaxGenEigenspace`. -/
+/-- Membership in {name}`Representation.heckeMaxGenEigenspace`. -/
 @[simp] theorem mem_heckeMaxGenEigenspace {ρ : Representation R G V} {K : Subgroup G}
     {ι : Type*} {F : ι → G → R} {θ : ι → R} {v : V} :
     v ∈ ρ.heckeMaxGenEigenspace K F θ ↔ v ∈ weightSpace (ρ.comp K.subtype) 1 ∧
@@ -87,12 +95,14 @@ theorem HasHeckeEigenvector.mem_heckeMaxGenEigenspace {ρ : Representation R G V
     ⟨hv.mem_weightSpace, fun i ↦ Module.End.eigenspace_le_maxGenEigenspace
       (Module.End.mem_eigenspace_iff.mpr (hv.heckeOperator_apply i))⟩
 
-/-- If `T` has nonzero trace around `f` on `ρ.heckeMaxGenEigenspace K F θ`, `V₀ ∋ f` is a
-subrepresentation with `ρ.heckeMaxGenEigenspace K F θ ⊓ V₀` Noetherian, and `S` is a family of
-`ρ`-commuting endomorphisms with `f ∈ (S y).maxGenEigenspace (ev y)`, then `T` has nonzero trace on
-`weightSpace (ρ.comp K.subtype) 1 ⊓ V₀ ⊓ ⨅ i : ι ⊕ κ, ...` (the combined joint maximal generalized
-eigenspace of the Hecke operators of `F` and the operators `S`), whenever this submodule is
-`T`-invariant. -/
+/-- If {lean}`T` has nonzero trace around {lean}`f` on {lean}`ρ.heckeMaxGenEigenspace K F θ`,
+$`V_0 \ni f` is a subrepresentation with {lean}`ρ.heckeMaxGenEigenspace K F θ ⊓ V₀.toSubmodule`
+Noetherian, and {lean}`S` is a family of {lean}`ρ`-commuting endomorphisms with
+{lean}`∀ y, f ∈ (S y).maxGenEigenspace (ev y)`, then {lean}`T` has nonzero trace on
+{lean}`weightSpace (ρ.comp K.subtype) 1 ⊓ V₀.toSubmodule` intersected with the maximal generalized
+eigenspaces indexed by {lean}`ι ⊕ κ` (the combined joint maximal generalized eigenspace of the
+Hecke operators of {lean}`F` and the operators {lean}`S`), whenever this submodule is
+{lean}`T`-invariant. -/
 theorem HasNonzeroTraceAround.trace_restrict_inf_iInf_maxGenEigenspace_sum_ne_zero
     {ρ : Representation R G V} {K : Subgroup G} {ι κ : Type*} {F : ι → G → R} {θ : ι → R}
     {T : Module.End R V} {f : V}

@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.Crystal.StringReflection
 public import TauCeti.RepresentationTheory.Crystal.Tensor
 public import TauCeti.LinearAlgebra.RootSystem.Weyl.Invariant
 
+set_option doc.verso true
+
 /-!
 # Formal characters of finite normal crystals
 
@@ -23,7 +25,7 @@ product of the characters.
 
 ## References
 
-* D. Bump and A. Schilling, *Crystal bases: representations and combinatorics*,
+* D. Bump and A. Schilling, _Crystal bases: representations and combinatorics_,
   World Scientific (2017), Ch. 2.
 -/
 

@@ -9,49 +9,55 @@ public import TauCeti.RepresentationTheory.Continuous.Unitary.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Analysis.InnerProductSpace.Continuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix coefficients of continuous representations
 
-This file defines the matrix coefficient
-`g ↦ ⟪π g v, w⟫` of a representation whose operator-valued action is continuous, and develops its
-algebra: sesquilinearity in the defining vectors, the matrix-multiplication identity at a product
-of group elements, the behaviour under left and right translation of the group argument, the
-involution coming from inversion, and the uniform bound for unitary representations.
+This file defines the matrix coefficient $`g \mapsto \langle \pi(g)(v), w \rangle` of a
+representation whose operator-valued action is continuous, and develops its algebra: sesquilinearity
+in the defining vectors, the matrix-multiplication identity at a product of group elements, the
+behaviour under left and right translation of the group argument, the involution coming from
+inversion, and the uniform bound for unitary representations.
 
-Mathlib's `ContRepresentation` bundles continuous linear action operators but does not require
+Mathlib's {name}`ContRepresentation` bundles continuous linear action operators but does not require
 continuity of the map from the acting topological monoid to those operators. The continuity
-hypothesis is therefore explicit in `matrixCoeff` and its API; since it is a `Prop` argument, two
-matrix coefficients built from different continuity proofs are equal by proof irrelevance.
+hypothesis is therefore explicit in {forward (full := ContRepresentation.matrixCoeff)}`matrixCoeff`
+and its API; since it is a {lean}`Prop` argument, two matrix coefficients built from different
+continuity proofs are equal by proof irrelevance.
 
 ## Main definitions
 
-* `ContRepresentation.matrixCoeff`: the matrix coefficient `g ↦ ⟪π g v, w⟫` as an element
-  of `C(G, 𝕜)`.
-* `ContRepresentation.matrixCoeffₛₗ`: the matrix coefficients of a fixed representation
-  bundled as a sesquilinear map `V →ₗ⋆[𝕜] V →ₗ[𝕜] C(G, 𝕜)`, in Mathlib's `innerₛₗ` convention.
+* {forward}`ContRepresentation.matrixCoeff`: the matrix coefficient
+  $`g \mapsto \langle \pi(g)(v), w \rangle` as an element of $`C(G, \mathbb{k})`.
+* {forward}`ContRepresentation.matrixCoeffₛₗ`: the matrix coefficients of a fixed representation
+  bundled as a sesquilinear map
+  $`V \to_{\ell\star}[\mathbb{k}] V \to_{\ell}[\mathbb{k}] C(G, \mathbb{k})` (conjugate-linear
+  in the first vector), in Mathlib's {name}`innerₛₗ` convention.
 
 ## Main statements
 
-* `ContRepresentation.matrixCoeff_apply_mul_eq_sum`: in an orthonormal basis, matrix
-  coefficients multiply like matrices, `π_{ik}(g * h) = ∑ j, π_{ij}(g) · π_{jk}(h)`.
-* `ContRepresentation.matrixCoeff_comp_mulRight` and
-  `ContRepresentation.matrixCoeff_comp_mulLeft`: right and left translates of a matrix
-  coefficient of `π` are again matrix coefficients of `π`. This is the `G × G`-action that
-  structures the span of the matrix coefficients.
-* `ContRepresentation.star_matrixCoeff`: the conjugate of a matrix coefficient of a
+* {forward}`ContRepresentation.matrixCoeff_apply_mul_eq_sum`: in an orthonormal basis, matrix
+  coefficients multiply like matrices, $`\pi_{ik}(g h) = \sum_j \pi_{ij}(g) \cdot \pi_{jk}(h)`.
+* {forward}`ContRepresentation.matrixCoeff_comp_mulRight` and
+  {forward}`ContRepresentation.matrixCoeff_comp_mulLeft`: right and left translates of a matrix
+  coefficient of $`\pi` are again matrix coefficients of $`\pi`. This is the $`G \times G`-action
+  that structures the span of the matrix coefficients.
+* {forward}`ContRepresentation.star_matrixCoeff`: the conjugate of a matrix coefficient of a
   unitary representation is a matrix coefficient composed with inversion.
-* `ContRepresentation.matrixCoeff_trivial`: the matrix coefficients of the trivial
+* {forward}`ContRepresentation.matrixCoeff_trivial`: the matrix coefficients of the trivial
   representation are constant.
-* `ContRepresentation.norm_matrixCoeff_le`: the uniform bound `‖v‖ * ‖w‖` for a unitary
-  representation.
+* {forward}`ContRepresentation.norm_matrixCoeff_le`: the uniform bound $`\|v\| \cdot \|w\|` for a
+  unitary representation.
 
 This algebra makes the
-span of the matrix coefficients of a fixed representation a translation-stable subspace of `C(G)`,
+span of the matrix coefficients of a fixed representation a translation-stable subspace of $`C(G)`,
 stable under conjugation followed by inversion of the argument, and it feeds the Schur
 orthogonality relations. Conjugation alone leaves that span in general: it produces a
 matrix coefficient of the contragredient representation. The mathematical
-development follows Daniel Bump, *Lie Groups*, second edition, Chapters 2–4.
+development follows Daniel Bump, _Lie Groups_, second edition, Chapters 2–4.
 -/
 
 public section
@@ -65,8 +71,8 @@ section Coefficients
 variable {𝕜 G V : Type*} [RCLike 𝕜] [Monoid G] [TopologicalSpace G]
   [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
 
-/-- The matrix coefficient `g ↦ ⟪π g v, w⟫` of a representation with continuous
-operator-valued action. -/
+/-- The matrix coefficient $`g \mapsto \langle \pi(g)(v), w \rangle` of a representation with
+continuous operator-valued action. -/
 noncomputable def matrixCoeff (π : ContRepresentation 𝕜 G V) (hπ : Continuous π)
     (v w : V) : C(G, 𝕜) where
   toFun g := ⟪π g v, w⟫_𝕜
@@ -125,11 +131,11 @@ theorem matrixCoeff_smul_right (v : V) (c : 𝕜) (w : V) :
   simp [inner_smul_right]
 
 /-- The matrix coefficients of a fixed representation, bundled as a sesquilinear map: conjugate
-linear in the first vector, linear in the second, exactly as Mathlib's `innerₛₗ`.
+linear in the first vector, linear in the second, exactly as Mathlib's {name}`innerₛₗ`.
 
 Bundling records the sesquilinearity in the form the span of the matrix coefficients is built from,
-and supplies the remaining additive identities (`map_neg`, `map_sub`, `map_sum`) through the
-`LinearMap` API. -/
+and supplies the remaining additive identities ({name}`map_neg`, {name}`map_sub`, {name}`map_sum`)
+through the {name}`LinearMap` API. -/
 noncomputable def matrixCoeffₛₗ : V →ₗ⋆[𝕜] V →ₗ[𝕜] C(G, 𝕜) where
   toFun v :=
     { toFun := matrixCoeff π hπ v
@@ -146,14 +152,16 @@ theorem matrixCoeffₛₗ_apply_apply (v w : V) :
 /-! ### Translating the group argument -/
 
 /-- Translating the argument of a matrix coefficient on the right moves the action onto the first
-vector. The pointwise statement needs no continuity of the multiplication of `G`. -/
+vector. The pointwise statement needs no continuity of the multiplication of {lean}`G`. -/
 theorem matrixCoeff_apply_mul_right (v w : V) (g g₀ : G) :
     matrixCoeff π hπ v w (g * g₀) = matrixCoeff π hπ (π g₀ v) w g := by
   simp [map_mul]
 
-/-- Matrix coefficients multiply like matrices: expanding the intermediate vector `π h v` in an
-orthonormal basis writes the coefficient at a product as a sum of products of coefficients. In the
-basis notation `π_{ij}(g) = ⟪π g eⱼ, eᵢ⟫` this is `π_{ik}(g * h) = ∑ j, π_{ij}(g) · π_{jk}(h)`. -/
+/-- Matrix coefficients multiply like matrices: expanding the intermediate vector {lean}`π h v` in
+an orthonormal basis writes the coefficient at a product as a sum of products of coefficients. In
+the basis notation $`\pi_{ij}(g) = \langle \pi(g) e_j, e_i \rangle` this is
+$`\pi_{ik}(g h) = \sum_j \pi_{ij}(g) \cdot \pi_{jk}(h)`.
+-/
 theorem matrixCoeff_apply_mul_eq_sum {ι : Type*} [Fintype ι] (e : OrthonormalBasis ι 𝕜 V)
     (v w : V) (g h : G) :
     matrixCoeff π hπ v w (g * h) =
@@ -169,10 +177,11 @@ theorem matrixCoeff_apply_mul_eq_sum {ι : Type*} [Fintype ι] (e : OrthonormalB
 
 /-! ### The trivial representation, and restriction along a homomorphism -/
 
-/-- A matrix coefficient of the trivial representation is the constant function at the inner
-product of its defining vectors; the trivial action is constant, so `continuous_const` is its
-continuity witness. Which constants arise depends on `V`: they are the values of the inner product,
-so all of `𝕜` when some `⟪v, w⟫ ≠ 0`, and only `0` when `V` is trivial. -/
+/-- A matrix coefficient of the trivial representation is the constant function at the inner product
+of its defining vectors; the trivial action is constant, so {name}`continuous_const` is its
+continuity witness. Which constants arise depends on {lean}`V`: they are the values of the inner
+product, so all of {lean}`𝕜` when some {lean}`⟪v, w⟫_𝕜 ≠ 0`, and only $`0` when {lean}`V` is
+trivial. -/
 @[simp]
 theorem matrixCoeff_trivial (v w : V) :
     matrixCoeff (ContRepresentation.trivial 𝕜 G V) continuous_const v w =
@@ -182,8 +191,8 @@ theorem matrixCoeff_trivial (v w : V) :
   rfl
 
 /-- A matrix coefficient of an invariant submodule is the matrix coefficient of the ambient
-representation at the underlying vectors, so passing to a subrepresentation creates no new
-matrix coefficients; `continuous_subrepresentation hπ` is the continuity witness of the restricted
+representation at the underlying vectors, so passing to a subrepresentation creates no new matrix
+coefficients; {lean}`continuous_subrepresentation hπ` is the continuity witness of the restricted
 action. -/
 @[simp]
 theorem matrixCoeff_subrepresentation {W : Submodule 𝕜 V} (hW : ∀ g, ∀ v ∈ W, π g v ∈ W) (v w : W) :
@@ -193,7 +202,8 @@ theorem matrixCoeff_subrepresentation {W : Submodule 𝕜 V} (hW : ∀ g, ∀ v 
   simp [Submodule.coe_inner]
 
 /-- Restricting a representation along a continuous homomorphism precomposes its matrix
-coefficients; the restricted action is `π ∘ φ`, so `hπ.comp hφ` is its continuity witness. -/
+coefficients; the restricted action is $`\pi \circ \varphi`, so {lean}`hπ.comp hφ` is its continuity
+witness. -/
 @[simp]
 theorem matrixCoeff_restrict {H : Type*} [Monoid H] [TopologicalSpace H] (φ : H →* G)
     (hφ : Continuous φ) (v w : V) :
@@ -209,8 +219,8 @@ variable {𝕜 G V : Type*} [RCLike 𝕜] [Monoid G] [TopologicalSpace G] [Separ
   [NormedAddCommGroup V] [InnerProductSpace 𝕜 V]
 variable (π : ContRepresentation 𝕜 G V) (hπ : Continuous π)
 
-/-- The right translate of a matrix coefficient of `π` is again a matrix coefficient of `π`: the
-translation is absorbed into the first vector. -/
+/-- The right translate of a matrix coefficient of {lean}`π` is again a matrix coefficient of
+{lean}`π`: the translation is absorbed into the first vector. -/
 @[simp]
 theorem matrixCoeff_comp_mulRight (v w : V) (g₀ : G) :
     (matrixCoeff π hπ v w).comp (ContinuousMap.mulRight g₀) = matrixCoeff π hπ (π g₀ v) w :=
@@ -234,7 +244,7 @@ theorem matrixCoeff_apply_mul_left (hπ : Continuous π) (hunitary : IsUnitary �
 
 /-- Evaluating a matrix coefficient of a unitary representation at an inverse conjugates it and
 swaps its defining vectors. This is the involution that the span of the matrix coefficients carries;
-see `star_matrixCoeff` for the packaged form. -/
+see {forward}`star_matrixCoeff` for the packaged form. -/
 theorem matrixCoeff_apply_inv (hπ : Continuous π) (hunitary : IsUnitary π) (v w : V) (g : G) :
     matrixCoeff π hπ v w g⁻¹ = (starRingEnd 𝕜) (matrixCoeff π hπ w v g) := by
   rw [matrixCoeff_apply, matrixCoeff_apply, hunitary.inner_map_left, inv_inv, inner_conj_symm]
@@ -247,10 +257,10 @@ theorem matrixCoeff_comp_mulLeft [SeparatelyContinuousMul G] (hπ : Continuous �
     (matrixCoeff π hπ v w).comp (ContinuousMap.mulLeft g₀) = matrixCoeff π hπ v (π g₀⁻¹ w) :=
   ContinuousMap.ext fun g ↦ matrixCoeff_apply_mul_left hπ hunitary v w g₀ g
 
-/-- The conjugate of a matrix coefficient of a unitary representation is the matrix coefficient
-with its vectors swapped, precomposed with inversion. So the span of the matrix coefficients of a
-unitary representation is stable under the star operation of `C(G, 𝕜)` followed by inversion of the
-argument. -/
+/-- The conjugate of a matrix coefficient of a unitary representation is the matrix coefficient with
+its vectors swapped, precomposed with inversion. So the span of the matrix coefficients of a unitary
+representation is stable under the star operation of $`C(G, \mathbb{k})` followed by inversion of
+the argument. -/
 @[simp]
 theorem star_matrixCoeff [ContinuousInv G] (hπ : Continuous π) (hunitary : IsUnitary π) (v w : V) :
     star (matrixCoeff π hπ v w) =

@@ -19,9 +19,10 @@ set_option doc.verso true
 
 Let $`\pi` be a strongly continuous representation of a compact real Lie group $`G` on a Banach
 space $`V` over $`\mathbb{R}` or $`\mathbb{C}`, and $`X` a family spanning the Lie algebra. The
-smooth vectors `LieSmoothSpace I π X`, with the topology of the word seminorms, are a complete
-Hausdorff locally convex space on which $`G` acts jointly continuously, so the locally convex
-isotypic projectors `e_σ = ∫ g, dim(σ) conj(χ_σ g) • π g` of
+smooth vectors {name}`ContRepresentation.LieSmoothSpace` of I, π and X, with the topology of the
+word seminorms, are a complete Hausdorff locally convex space on which $`G` acts jointly
+continuously, so the locally convex isotypic projectors
+$`e_\sigma = \int_G \dim(\sigma) \operatorname{conj}(\chi_\sigma(g)) \cdot \pi(g) \, dg` of
 {name}`ContRepresentation.locallyConvexIsotypicProjector` are defined on them, with idempotence,
 orthogonality and the decomposition of the $`G`-finite vectors proved there. The inclusion into $`V`
 is a continuous intertwiner and so commutes with integrated operators: every integrated operator
@@ -30,13 +31,15 @@ the integrated operator of the smooth vectors. In particular the isotypic projec
 restricts to a continuous self-intertwiner for the smooth topology, idempotent (a projector) when
 $`\sigma` is irreducible over an algebraically closed field.
 
-The compact Lie group is assumed to carry `[IsTopologicalGroup G]`, which every Lie group satisfies
-({name}`topologicalGroup_of_lieGroup`), and a Borel measurable structure, for Haar measure.
+The compact Lie group is assumed to carry an instance {name}`IsTopologicalGroup` G, which every Lie
+group satisfies ({name}`topologicalGroup_of_lieGroup`), and a Borel measurable structure, for Haar
+measure.
 
 ## Main definitions
 
-* `ContRepresentation.LieSmoothSpace.isotypicProjector π X hπ hX σ hσ`: the isotypic projector
-  $`e_{\sigma}` on `LieSmoothSpace I π X`, a continuous self-intertwiner.
+* {forward}`ContRepresentation.LieSmoothSpace.isotypicProjector` applied to π, X, hπ, hX, σ and hσ:
+  the isotypic projector $`e_{\sigma}` on {name}`ContRepresentation.LieSmoothSpace` of I, π and X, a
+  continuous self-intertwiner.
 
 ## Main results
 
@@ -45,7 +48,8 @@ The compact Lie group is assumed to carry `[IsTopologicalGroup G]`, which every 
 * {forward}`ContRepresentation.LieSmoothSpace.isLieSmoothVector_locallyConvexIntegratedOperator_apply`:
   every integrated operator $`\pi(f)` of $`V` maps smooth vectors to smooth vectors.
 * {forward}`ContRepresentation.LieSmoothSpace.isotypicProjector_def`: the isotypic projector on the
-  smooth vectors is the locally convex isotypic projector of `contRepresentation I π X hX`.
+  smooth vectors is the locally convex isotypic projector of
+  {name}`ContRepresentation.LieSmoothSpace.contRepresentation` of I, π, X and hX.
 * {forward}`ContRepresentation.LieSmoothSpace.toSmooth_isotypicProjector_apply`: the underlying
   vector of $`e_{\sigma} v` on the smooth vectors is the isotypic projection of $`V` applied to
   $`v`.
@@ -117,10 +121,11 @@ variable (π X) in
 /-- The *isotypic projector on the smooth vectors*: for a strongly continuous representation
 {lean}`π` of a compact Lie group on a Banach space, a family {lean}`X` spanning the Lie algebra and
 a finite-dimensional continuous representation {lean}`σ`, the isotypic projector
-`e_σ = ∫ g, dim(σ) conj(χ_σ g) • π g` of the Fréchet representation {lean}`LieSmoothSpace I π X`, a
-continuous self-intertwiner. It is the restriction of the isotypic projector of {lean}`V`
-({forward}`toSmooth_isotypicProjector_apply`), and is idempotent for irreducible {lean}`σ` over an
-algebraically closed field ({forward}`isotypicProjector_idempotent`). -/
+$`e_\sigma = \int_G \dim(\sigma) \operatorname{conj}(\chi_\sigma(g)) \cdot \pi(g) \, dg` of the
+Fréchet representation {lean}`LieSmoothSpace I π X`, a continuous self-intertwiner. It is the
+restriction of the isotypic projector of {lean}`V` ({forward}`toSmooth_isotypicProjector_apply`),
+and is idempotent for irreducible {lean}`σ` over an algebraically closed field
+({forward}`isotypicProjector_idempotent`). -/
 def isotypicProjector (hπ : ∀ v, Continuous fun g ↦ π g v)
     (hX : Submodule.span ℝ (Set.range X) = ⊤) (σ : ContRepresentation 𝕜 G W) (hσ : Continuous σ) :
     ContIntertwiningMap (contRepresentation I π X hX) (contRepresentation I π X hX) :=
@@ -170,8 +175,9 @@ theorem isotypicProjector_idempotent [IsAlgClosed 𝕜] (hπ : ∀ v, Continuous
   have := completeSpace hπ hX
   exact locallyConvexIsotypicProjector_idempotent _ _ σ hσ hirr
 
-/-- Pointwise idempotence of the isotypic projector on the smooth vectors: `e_σ (e_σ v) = e_σ v`
-for an irreducible {lean}`σ` over an algebraically closed field. -/
+/-- Pointwise idempotence of the isotypic projector on the smooth vectors:
+$`e_\sigma(e_\sigma(v)) = e_\sigma(v)` for an irreducible {lean}`σ` over an algebraically closed
+field. -/
 @[simp]
 theorem isotypicProjector_apply_apply [IsAlgClosed 𝕜] (hπ : ∀ v, Continuous fun g ↦ π g v)
     (hX : Submodule.span ℝ (Set.range X) = ⊤) (σ : ContRepresentation 𝕜 G W) (hσ : Continuous σ)

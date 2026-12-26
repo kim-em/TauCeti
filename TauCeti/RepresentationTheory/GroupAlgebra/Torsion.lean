@@ -8,23 +8,29 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.RepresentationTheory.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torsion of a representation by an ideal of the group algebra
 
-For a representation `ρ` of a monoid `G` on `V` over a commutative ring `k` and an ideal `J` of the
-group algebra `k[G]`, the `J`-torsion `V[J]` is the submodule of the vectors killed by every
-element of `J`, acting through `ρ`. When `J` is two-sided, `V[J]` is stable under `k[G]` and is a
-module over the quotient ring `k[G] ⧸ J`, on which the class of `s` acts as `s` acts on `V`.
+For a representation $`\rho` of a monoid $`G` on $`V` over a commutative ring $`k` and an ideal $`J`
+of the group algebra $`k[G]`, the $`J`-torsion $`V[J]` is the submodule of the vectors killed by
+every element of $`J`, acting through $`\rho`. When $`J` is two-sided, $`V[J]` is stable under
+$`k[G]` and is a module over the quotient ring $`k[G] / J`, on which the class of $`s` acts as $`s`
+acts on $`V`.
 
-This is the counterpart for ideals of `k[G]` of `Representation.torsionByIdeal`, which concerns
-ideals of the coefficient ring `k`.
+This is the counterpart for ideals of $`k[G]` of
+{name (scope := "TauCeti.RepresentationTheory.TorsionBy")}`Representation.torsionByIdeal`, which
+concerns ideals of the coefficient ring $`k`.
 
 ## Main definitions
 
-* `Representation.groupAlgebraTorsion`: the `J`-torsion `V[J]`, a `k`-submodule of `V`.
-* `Representation.groupAlgebraTorsionAction`: the action of `k[G] ⧸ J` on `V[J]`.
-* `Representation.groupAlgebraTorsionModule`: `V[J]` as an object of `ModuleCat (k[G] ⧸ J)`.
+* {forward}`Representation.groupAlgebraTorsion`: the $`J`-torsion $`V[J]`, a $`k`-submodule of $`V`.
+* {forward}`Representation.groupAlgebraTorsionAction`: the action of $`k[G] / J` on $`V[J]`.
+* {forward}`Representation.groupAlgebraTorsionModule`: $`V[J]` as an object of
+  $`\operatorname{ModuleCat}(k[G] / J)`.
 -/
 
 public section
@@ -34,19 +40,19 @@ namespace Representation
 variable {k G V : Type*} [CommRing k] [Monoid G] [AddCommGroup V] [Module k V]
   (ρ : Representation k G V) (J : Ideal (MonoidAlgebra k G))
 
-/-- The `J`-torsion `V[J]` of a representation `ρ`, for an ideal `J` of `k[G]`: the vectors killed
-by every element of `J`, acting through `ρ`. -/
+/-- The {lean}`J`-torsion $`V[J]` of a representation {lean}`ρ`, for an ideal {lean}`J` of $`k[G]`:
+the vectors killed by every element of {lean}`J`, acting through {lean}`ρ`. -/
 noncomputable def groupAlgebraTorsion : Submodule k V :=
   ⨅ a ∈ J, LinearMap.ker (ρ.asAlgebraHom a)
 
-/-- A vector lies in `V[J]` exactly when every element of `J` kills it. -/
+/-- A vector lies in $`V[J]` exactly when every element of {lean}`J` kills it. -/
 theorem mem_groupAlgebraTorsion_iff {v : V} :
     v ∈ ρ.groupAlgebraTorsion J ↔ ∀ a ∈ J, ρ.asAlgebraHom a v = 0 := by
   simp [groupAlgebraTorsion]
 
 variable [J.IsTwoSided]
 
-/-- `V[J]` is stable under the action of `k[G]`, since `J` is a right ideal. -/
+/-- $`V[J]` is stable under the action of $`k[G]`, since {lean}`J` is a right ideal. -/
 theorem asAlgebraHom_mem_groupAlgebraTorsion (s : MonoidAlgebra k G) {v : V}
     (hv : v ∈ ρ.groupAlgebraTorsion J) : ρ.asAlgebraHom s v ∈ ρ.groupAlgebraTorsion J := by
   rw [mem_groupAlgebraTorsion_iff] at hv ⊢
@@ -54,7 +60,8 @@ theorem asAlgebraHom_mem_groupAlgebraTorsion (s : MonoidAlgebra k G) {v : V}
   rw [← mul_apply_eq_comp, ← map_mul]
   exact hv _ (Ideal.mul_mem_right s _ ha)
 
-/-- The action of `k[G] ⧸ J` on `V[J]`, induced by that of `k[G]`, for a two-sided ideal `J`. -/
+/-- The action of $`k[G] / J` on $`V[J]`, induced by that of $`k[G]`, for a two-sided ideal
+{lean}`J`. -/
 noncomputable def groupAlgebraTorsionAction :
     MonoidAlgebra k G ⧸ J →+* Module.End k (ρ.groupAlgebraTorsion J) :=
   Ideal.Quotient.lift J
@@ -67,7 +74,7 @@ noncomputable def groupAlgebraTorsionAction :
       ext v
       simpa using (ρ.mem_groupAlgebraTorsion_iff J).1 v.prop a ha
 
-/-- The class of `s ∈ k[G]` acts on `V[J]` as `s` acts on `V`. -/
+/-- The class of $`s \in k[G]` acts on $`V[J]` as {lean}`s` acts on {lean}`V`. -/
 @[simp]
 theorem coe_groupAlgebraTorsionAction_mk_apply (s : MonoidAlgebra k G)
     (v : ρ.groupAlgebraTorsion J) :
@@ -77,7 +84,7 @@ theorem coe_groupAlgebraTorsionAction_mk_apply (s : MonoidAlgebra k G)
 noncomputable instance : Module (MonoidAlgebra k G ⧸ J) (ρ.groupAlgebraTorsion J) :=
   Module.compHom _ (ρ.groupAlgebraTorsionAction J)
 
-/-- The class of `s ∈ k[G]` acts on `V[J]` as `s` acts on `V`. -/
+/-- The class of $`s \in k[G]` acts on $`V[J]` as {lean}`s` acts on {lean}`V`. -/
 @[simp]
 theorem coe_mk_smul_groupAlgebraTorsion (s : MonoidAlgebra k G) (v : ρ.groupAlgebraTorsion J) :
     ((Ideal.Quotient.mk J s • v : ρ.groupAlgebraTorsion J) : V) = ρ.asAlgebraHom s v :=
@@ -91,12 +98,13 @@ instance : IsScalarTower k (MonoidAlgebra k G ⧸ J) (ρ.groupAlgebraTorsion J) 
     rw [← Ideal.Quotient.mkₐ_eq_mk k, ← map_smul, Ideal.Quotient.mkₐ_eq_mk]
     simp
 
-/-- `V[J]` as an object of `ModuleCat (k[G] ⧸ J)`, for a two-sided ideal `J`;
-`Representation.groupAlgebraTorsionModuleEquiv` identifies its elements with those of `V[J]`. -/
+/-- $`V[J]` as an object of {lean}`ModuleCat (MonoidAlgebra k G ⧸ J)`, for a two-sided ideal
+{lean}`J`; {forward}`Representation.groupAlgebraTorsionModuleEquiv` identifies its elements with
+those of $`V[J]`. -/
 noncomputable def groupAlgebraTorsionModule : ModuleCat (MonoidAlgebra k G ⧸ J) :=
   ModuleCat.of _ (ρ.groupAlgebraTorsion J)
 
-/-- The elements of `Representation.groupAlgebraTorsionModule` are those of `V[J]`. -/
+/-- The elements of {name}`Representation.groupAlgebraTorsionModule` are those of $`V[J]`. -/
 noncomputable def groupAlgebraTorsionModuleEquiv :
     ρ.groupAlgebraTorsion J ≃ₗ[MonoidAlgebra k G ⧸ J] ρ.groupAlgebraTorsionModule J :=
   LinearEquiv.refl _ _

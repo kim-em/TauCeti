@@ -9,26 +9,37 @@ public import TauCeti.RepresentationTheory.DiscreteSeries.RegularParameter.Posit
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import TauCeti.Data.Finset.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interlacing of doubled Harish-Chandra parameters and horizontal-strip branching
 
-If two doubled Harish-Chandra parameters `l` (rank `n`, weight `(κ₀, e₀)`) and `l'` (rank `n + 1`,
-weight `(κ, e)`) have interlacing upper tail counts (`#{i | x < l i} ≤ #{j | x < l' j} ≤
-#{i | x < l i} + 1` for all `x : ℤ`), then their column highest weights interlace
-(`TauCeti.columnHighestWeight_mem_Icc_of_card_filter_lt`), yielding monotonicity of `boxesBelow`
-(`TauCeti.boxesBelow_le_of_columnHighestWeight_mem_Icc`) and horizontal-strip branching `κ = γ + κ₁`
-with `κ₀ q = κ₁ q + γ (q + 1)` and `e₀ = e + κ₁ n`
-(`TauCeti.exists_add_eq_of_columnHighestWeight_mem_Icc`).
+If two doubled Harish-Chandra parameters $`l` (rank $`n`, weight $`(\kappa_0, e_0)`) and $`l'` (rank
+$`n + 1`, weight $`(\kappa, e)`) have interlacing upper tail counts
+($`\#\{i \mid x < l(i)\} \le \#\{j \mid x < l'(j)\} \le \#\{i \mid x < l(i)\} + 1` for all
+$`x : \mathbb{Z}`), then their column highest weights interlace
+({forward}`TauCeti.columnHighestWeight_mem_Icc_of_card_filter_lt`), yielding monotonicity of
+{forward_lean (ns := TauCeti)}`boxesBelow`
+({forward}`TauCeti.boxesBelow_le_of_columnHighestWeight_mem_Icc`) and horizontal-strip branching
+$`\kappa = \gamma + \kappa_1` with $`\kappa_0 q = \kappa_1 q + \gamma (q + 1)` and
+$`e_0 = e + \kappa_1 n` ({forward}`TauCeti.exists_add_eq_of_columnHighestWeight_mem_Icc`).
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC), `grh/src/New/Determinant/AuxiliaryForms/LastPath.lean`
-(`section Interlacing`: `add_diagramWeight_mem_Icc_of_interlace`, `boxes_le_boxes_of_interlace`,
-`exists_add_eq_of_interlace`), generalized to single-place `TauCeti.columnHighestWeight` and
-`TauCeti.IsDoubledHCParameter` over arbitrary finite index types `ι`, `ι'`, dropping the place
-index `Φ` and `DecidableEq` hypotheses, and covering `n = 0` in `boxesBelow` monotonicity.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1],
+Apache 2.0, Copyright 2026 Anthropic, PBC),
+[grh/src/New/Determinant/AuxiliaryForms/LastPath.lean][LastPath] ({lit}`section Interlacing`:
+the source's lemma that the shifted diagram weights lie in an interval under interlacing, the
+source's lemma comparing box counts under interlacing, the source's lemma giving the additive
+decomposition under interlacing), generalized to single-place {name}`TauCeti.columnHighestWeight`
+and {name}`TauCeti.IsDoubledHCParameter` over arbitrary finite index types $`\iota`, $`\iota'`,
+dropping the place index $`\Phi` and {name}`DecidableEq` hypotheses, and covering $`n = 0` in
+{forward_lean (ns := TauCeti)}`boxesBelow` monotonicity.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[LastPath]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/LastPath.lean
 -/
 
 public section
@@ -37,8 +48,9 @@ open Finset
 
 namespace TauCeti
 
-/-- Interlacing of upper tail counts of doubled Harish-Chandra parameters `l` (rank `card ι`) and
-`l'` (rank `card ι + 1`) implies interlacing of their column highest weights. -/
+/-- Interlacing of upper tail counts of doubled Harish-Chandra parameters {lean}`l` (rank
+$`\operatorname{card} \iota`) and {lean}`l'` (rank $`\operatorname{card} \iota + 1`) implies
+interlacing of their column highest weights. -/
 theorem columnHighestWeight_mem_Icc_of_card_filter_lt {ι ι' : Type*} [Fintype ι] [Fintype ι']
     {κ κ₀ : ℕ → ℕ} {e e₀ : ℤ} {l : ι → ℤ} {l' : ι' → ℤ} (hn : Fintype.card ι' = Fintype.card ι + 1)
     (hl' : IsDoubledHCParameter κ e l') (hl : IsDoubledHCParameter κ₀ e₀ l)
@@ -70,8 +82,8 @@ theorem columnHighestWeight_mem_Icc_of_card_filter_lt {ι ι' : Type*} [Fintype 
   rw [Set.mem_Icc]
   omega
 
-/-- Interlacing of column highest weights in ranks `n` and `n + 1` implies
-`boxesBelow n κ₀ ≤ boxesBelow (n + 1) κ`. -/
+/-- Interlacing of column highest weights in ranks {lean}`n` and $`n + 1` implies
+{lean}`boxesBelow n κ₀ ≤ boxesBelow (n + 1) κ`. -/
 theorem boxesBelow_le_of_columnHighestWeight_mem_Icc {n : ℕ} {κ κ₀ : ℕ → ℕ} {e e₀ : ℤ}
     (h_interlace : ∀ q < n, columnHighestWeight n κ₀ e₀ q ∈
       Set.Icc (columnHighestWeight (n + 1) κ e (q + 1)) (columnHighestWeight (n + 1) κ e q)) :
@@ -90,8 +102,9 @@ theorem boxesBelow_le_of_columnHighestWeight_mem_Icc {n : ℕ} {κ κ₀ : ℕ �
     rw [Nat.cast_sum, Nat.cast_sum]; omega
   exact_mod_cast h_cast
 
-/-- Interlacing of column highest weights in ranks `n > 0` and `n + 1` yields a horizontal-strip
-decomposition `γ + κ₁ = κ` with `κ₀ q = κ₁ q + γ (q + 1)` (`0 < q < n`) and `e₀ = e + κ₁ n`. -/
+/-- Interlacing of column highest weights in ranks $`n > 0` and $`n + 1` yields a horizontal-strip
+decomposition $`\gamma + \kappa_1 = \kappa` with $`\kappa_0 q = \kappa_1 q + \gamma (q + 1)`
+($`0 < q < n`) and $`e_0 = e + \kappa_1 n`. -/
 theorem exists_add_eq_of_columnHighestWeight_mem_Icc {n : ℕ} (hn : 0 < n) {κ κ₀ : ℕ → ℕ}
     {e e₀ : ℤ}
     (h_interlace : ∀ q < n, columnHighestWeight n κ₀ e₀ q ∈

@@ -9,23 +9,35 @@ public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.KDominant
 public import TauCeti.RepresentationTheory.DiscreteSeries.LowestKType.Basic
 import Mathlib.Data.Rat.Floor
 import TauCeti.Data.Int.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Order preservation and `K`-dominance for `paramAddRho` and `lowestKType`
+# Order preservation and $`K`-dominance for {forward}`TauCeti.paramAddRho` and
+{forward}`TauCeti.lowestKType`
 
-For any `l : n → ℤ` on a finite index type `n`, `TauCeti.paramAddRho l` is strictly order-preserving
-(`TauCeti.paramAddRho_lt_iff`), hence `-paramAddRho l` is `K`-dominant along `l`
-(`TauCeti.isKDominant_neg_paramAddRho`). When `l` is injective and all entries have the same parity,
-`TauCeti.lowestKType s l` is `K`-dominant along `-l` (`TauCeti.isKDominant_lowestKType`), and hence
-also `K`-dominant along any ordering `o` along which `l` decreases strictly within each `s`-block
-(`TauCeti.isKDominant_lowestKType_of_lt_of_eq`).
+For any $`l : n \to \mathbb{Z}` on a finite index type $`n`, {forward}`TauCeti.paramAddRho` of $`l`
+is strictly order-preserving ({forward}`TauCeti.paramAddRho_lt_iff`), hence
+$`-\operatorname{paramAddRho}(l)` is $`K`-dominant along $`l`
+({forward}`TauCeti.isKDominant_neg_paramAddRho`). When $`l` is injective and all entries have the
+same parity, {forward}`TauCeti.lowestKType` of $`s` and $`l` is $`K`-dominant along $`-l`
+({forward}`TauCeti.isKDominant_lowestKType`), and hence also $`K`-dominant along any ordering $`o`
+along which $`l` decreases strictly within each $`s`-block
+({forward}`TauCeti.isKDominant_lowestKType_of_lt_of_eq`).
 
 ## References
 
-* `grh-lean` (<https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207>,
-  Apache 2.0, Copyright 2026 Anthropic, PBC): adapted from `HCParam.HasGap.paramAddRho_lt_iff`,
-  `isKDominant_neg_paramAddRho`, and `isKDominant_lowestKType` in
-  `FlenstedJensenInvariance.lean` (used in `GaussianShape.lean`), generalized to arbitrary `s`.
+* [lsernau/grh-lean](https://github.com/lsernau/grh-lean)
+  ({url}`https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207`, Apache
+  2.0, Copyright 2026 Anthropic, PBC): adapted from the source's analogue of
+  {forward}`TauCeti.paramAddRho_lt_iff`,
+  {forward (full := TauCeti.isKDominant_neg_paramAddRho)}`isKDominant_neg_paramAddRho`, and
+  {forward (full := TauCeti.isKDominant_lowestKType)}`isKDominant_lowestKType` in
+  [FlenstedJensenInvariance.lean][FlenstedJensenInvariance] (used in GaussianShape.lean),
+  generalized to arbitrary $`s`.
+
+[FlenstedJensenInvariance]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/DiscreteSeries/FlenstedJensen/FlenstedJensenInvariance.lean
 -/
 
 public section
@@ -34,7 +46,8 @@ open Finset
 
 namespace TauCeti
 
-/-- `paramAddRho l` strictly preserves the order of `l` for every `l : n → ℤ`. -/
+/-- {lean}`paramAddRho l` strictly preserves the order of {lean}`l` for every
+$`l : n \to \mathbb{Z}`. -/
 @[simp] theorem paramAddRho_lt_iff {n : Type*} [Fintype n] (l : n → ℤ) (i j : n) :
     paramAddRho l i < paramAddRho l j ↔ l i < l j := by
   have hfwd {a b : n} (hab : l a < l b) : paramAddRho l a < paramAddRho l b := by
@@ -50,13 +63,14 @@ namespace TauCeti
   · exact absurd (by simp [paramAddRho_def, twoRhoOn_def, hij] : paramAddRho l i = _) h.ne
   · exact absurd (hfwd hji) (not_lt_of_gt h)
 
-/-- `-paramAddRho l` is `K`-dominant along `l` for every signature `s : n → α` and `l : n → ℤ`. -/
+/-- {lean}`-paramAddRho l` is $`K`-dominant along {lean}`l` for every signature $`s : n \to \alpha`
+and $`l : n \to \mathbb{Z}`. -/
 @[simp] theorem isKDominant_neg_paramAddRho {n α : Type*} [Fintype n] (s : n → α) (l : n → ℤ) :
     IsKDominant s l (-paramAddRho l) :=
   isKDominant_iff.mpr fun _ _ _ hab ↦ neg_le_neg ((paramAddRho_lt_iff l _ _).mpr hab).le
 
-/-- For an injective same-parity parameter `l : n → ℤ`, the lowest `K`-type `lowestKType s l` is
-`K`-dominant along `-l`. -/
+/-- For an injective same-parity parameter $`l : n \to \mathbb{Z}`, the lowest $`K`-type
+{lean}`lowestKType s l` is $`K`-dominant along $`-l`. -/
 theorem isKDominant_lowestKType {n α : Type*} [Fintype n] [DecidableEq α] (s : n → α) {l : n → ℤ}
     (hl : Function.Injective l) (hpar : ∀ a b, Even (l a - l b)) :
     IsKDominant s (-l) (lowestKType s l) := by
@@ -104,8 +118,8 @@ theorem isKDominant_lowestKType {n α : Type*} [Fintype n] [DecidableEq α] (s :
   obtain ⟨_, _⟩ := hpar a b
   simp only [lowestKType_def, paramAddRho_def]; omega
 
-/-- For an injective same-parity parameter `l : n → ℤ` that decreases strictly along `o` within
-each `s`-block, `lowestKType s l` is `K`-dominant along `o`. -/
+/-- For an injective same-parity parameter $`l : n \to \mathbb{Z}` that decreases strictly along
+{lean}`o` within each {lean}`s`-block, {lean}`lowestKType s l` is $`K`-dominant along {lean}`o`. -/
 theorem isKDominant_lowestKType_of_lt_of_eq {n α β : Type*} [Fintype n] [DecidableEq α]
     [LinearOrder β] (s : n → α) {o : n → β} {l : n → ℤ} (hl : Function.Injective l)
     (hpar : ∀ a b, Even (l a - l b)) (hsame : ∀ a b, s a = s b → o a < o b → l b < l a) :

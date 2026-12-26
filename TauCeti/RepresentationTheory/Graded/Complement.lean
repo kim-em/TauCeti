@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.DirectSum.Complement
 public import TauCeti.RepresentationTheory.Invariants
 
+set_option doc.verso true
+
 /-!
 # Homogeneous invariant complements
 
@@ -17,7 +19,7 @@ Unlike applying Maschke's theorem to the whole representation, this splitting re
 The representation and the set of degrees may both be infinite.
 
 The construction averages a degree-preserving retraction using Mathlib's representation
-`Representation.linHom` on linear maps and its averaging projection.
+{name}`Representation.linHom` on linear maps and its averaging projection.
 -/
 
 public section

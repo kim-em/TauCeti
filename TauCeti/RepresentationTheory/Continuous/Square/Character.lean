@@ -8,65 +8,73 @@ module
 public import TauCeti.RepresentationTheory.Continuous.Character
 public import TauCeti.RepresentationTheory.Continuous.Square.Basic
 public import TauCeti.RepresentationTheory.Tensor.Square
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The characters of the two squares of a continuous representation
 
 The symmetric square and the exterior square of a representation have characters
-`χ_{Sym²}` and `χ_{Λ²}`; away from characteristic two they are determined by the character of the
-representation through `χ_{Sym²}(g) = ½(χ(g)² + χ(g²))` and `χ_{Λ²}(g) = ½(χ(g)² - χ(g²))`
-(`Representation.char_symmetricSquare` and `Representation.char_exteriorSquare` of
-`TauCeti/RepresentationTheory/Tensor/Square.lean`). For a representation with continuous
+$`\chi_{\operatorname{Sym}^2}` and $`\chi_{\Lambda^2}`; away from characteristic two they are
+determined by the character of the representation through
+$`\chi_{\operatorname{Sym}^2}(g) = \frac{1}{2}(\chi(g)^2 + \chi(g^2))` and
+$`\chi_{\Lambda^2}(g) = \frac{1}{2}(\chi(g)^2 - \chi(g^2))`
+({name}`Representation.char_symmetricSquare` and {name}`Representation.char_exteriorSquare` of
+{module}`TauCeti.RepresentationTheory.Tensor.Square`). For a representation with continuous
 operator-valued action those closed formulas exhibit both square characters as continuous functions
-of `g`, which is what the first section records.
+of $`g`, which is what the first section records.
 
 Neither continuity statement needs the symmetric or exterior square to be assembled as a
-*continuous* representation: the closed formulas are used as they stand, so only the continuity of
-`χ` and of `g ↦ χ(g * g)` (`ContRepresentation.continuous_character_mul_self`) enters.
+_continuous_ representation: the closed formulas are used as they stand, so only the continuity of
+$`\chi` and of $`g \mapsto \chi(g \cdot g)`
+({name}`ContRepresentation.continuous_character_mul_self`) enters.
 
-The second section reads the *difference* of the two square characters on the squares that
-`TauCeti/RepresentationTheory/Continuous/Square/Basic.lean` does assemble as continuous
-representations, the eigenspaces of the flip inside `V ⊗[𝕜] V`: there
-`χ_{Sym²}(g) - χ_{Λ²}(g) = χ(g²)`, which is the linear-algebra identity
-`LinearMap.trace_symmetricTensorsRestrict_sub_trace_antisymmetricTensorsRestrict` applied to `π g`.
-Subtracting the two closed formulas above gives the same identity on the powers, so the two
-sections agree wherever both apply.
+The second section reads the _difference_ of the two square characters on the squares that
+{module}`TauCeti.RepresentationTheory.Continuous.Square.Basic` does assemble as continuous
+representations, the eigenspaces of the flip inside $`V \otimes_{\mathbb{k}} V`: there
+$`\chi_{\operatorname{Sym}^2}(g) - \chi_{\Lambda^2}(g) = \chi(g^2)`, which is the linear-algebra
+identity {name}`LinearMap.trace_symmetricTensorsRestrict_sub_trace_antisymmetricTensorsRestrict`
+applied to $`\pi g`. Subtracting the two closed formulas above gives the same identity on the
+powers, so the two sections agree wherever both apply.
 
 ## Main statements
 
-* `ContRepresentation.continuous_character_symmetricPower_two` and
-  `ContRepresentation.continuous_character_exteriorPower_two`: the two square characters of a
-  continuous representation are continuous.
-* `ContRepresentation.character_symmetricSquare_sub_character_exteriorSquare`: the characters of
-  the symmetric and the exterior square differ by the character at the square,
-  `χ_{Sym²}(g) - χ_{Λ²}(g) = χ(g²)`.
+* {forward}`ContRepresentation.continuous_character_symmetricPower_two` and
+  {forward}`ContRepresentation.continuous_character_exteriorPower_two`: the two square characters of
+  a continuous representation are continuous.
+* {forward}`ContRepresentation.character_symmetricSquare_sub_character_exteriorSquare`: the
+  characters of the symmetric and the exterior square differ by the character at the square,
+  $`\chi_{\operatorname{Sym}^2}(g) - \chi_{\Lambda^2}(g) = \chi(g^2)`.
 
 ## Implementation notes
 
-Nothing here needs a group, a measure, or compactness, so the statements are made over a
-topological monoid; the consumers are
-`TauCeti/RepresentationTheory/Compact/FrobeniusSchur/Basic.lean`, where continuity supplies the
-integrability of the two square characters against Haar measure, and
-`TauCeti/RepresentationTheory/Compact/FrobeniusSchur/InvariantTensors.lean`, where the pointwise
-identity is integrated against it.
+Nothing here needs a group, a measure, or compactness, so the statements are made over a topological
+monoid; the consumers are
+{module -checked}`TauCeti.RepresentationTheory.Compact.FrobeniusSchur.Basic`, where continuity
+supplies the integrability of the two square characters against Haar measure, and
+{module -checked}`TauCeti.RepresentationTheory.Compact.FrobeniusSchur.InvariantTensors`, where the
+pointwise identity is integrated against it.
 
 The two sections ask different things of the scalars. For the continuity statements they are a
-complete nontrivially normed field `𝕜` with `2 ≠ 0` — exactly what the trace functional behind
-`ContRepresentation.character` and the closed formulas ask for; the consumer instantiates
-them at `ℂ`. There `𝕜` is in `Type` rather than `Type*` because the symmetric- and exterior-power
-representations of `TauCeti/RepresentationTheory/SymmetricPower.lean` and
-`TauCeti/RepresentationTheory/ExteriorPower.lean`, whose characters are spoken of, are built over a
-base ring in `Type`, so a field in an arbitrary universe would not even let the statements be
-formed. The hypothesis `2 ≠ 0` is explicit rather than a `CharZero`-style instance because that is
-the shape `Representation.char_symmetricSquare` and `Representation.char_exteriorSquare` carry. The
-pointwise identity instead needs the two squares of
-`TauCeti/RepresentationTheory/Continuous/Square/Basic.lean`, whose carriers are submodules of an
-inner product space, so its scalars are `RCLike 𝕜`, in any universe, and `2` is invertible there by
-instance.
+complete nontrivially normed field $`\mathbb{k}` with $`2 \ne 0` — exactly what the trace functional
+behind {name}`ContRepresentation.character` and the closed formulas ask for; the consumer
+instantiates them at $`\mathbb{C}`. There $`\mathbb{k}` is in {lean}`Type` rather than {lean}`Type*`
+because the symmetric- and exterior-power representations of
+{module}`TauCeti.RepresentationTheory.SymmetricPower` and
+{module}`TauCeti.RepresentationTheory.ExteriorPower`, whose characters are spoken of, are built over
+a base ring in {lean}`Type`, so a field in an arbitrary universe would not even let the statements
+be formed. The hypothesis $`2 \ne 0` is explicit rather than a {name}`CharZero`-style instance
+because that is the shape {name}`Representation.char_symmetricSquare` and
+{name}`Representation.char_exteriorSquare` carry. The pointwise identity instead needs the two
+squares of {module}`TauCeti.RepresentationTheory.Continuous.Square.Basic`, whose carriers are
+submodules of an inner product space, so its scalars are {forward_lean}`RCLike 𝕜`, in any universe,
+and $`2` is invertible there by instance.
 
-All declarations sit in the root `ContRepresentation` namespace, so that
-`π.continuous_character_symmetricPower_two hπ` elaborates. The ambient `TauCeti` constructions
-this file consumes are brought in by `open`.
+All declarations sit in the root {name}`ContRepresentation` namespace, so that
+{forward}`ContRepresentation.continuous_character_symmetricPower_two` applied in dot notation to π
+with the argument hπ elaborates. The ambient TauCeti constructions this file consumes are brought in
+by {tactic}`open`.
 -/
 
 public section
@@ -84,7 +92,7 @@ variable {𝕜 : Type} {G V : Type*} [NontriviallyNormedField 𝕜] [CompleteSpa
 variable (π : ContRepresentation 𝕜 G V) (hπ : Continuous π)
 
 include hπ in
-/-- The symmetric-square character is continuous, being `½(χ(g)² + χ(g²))`. -/
+/-- The symmetric-square character is continuous, being $`\frac{1}{2}(\chi(g)^2 + \chi(g^2))`. -/
 theorem continuous_character_symmetricPower_two (h2 : (2 : 𝕜) ≠ 0) :
     Continuous fun g : G ↦ (π.toRepresentation.symmetricPower 2).character g := by
   have h : (fun g : G ↦ (π.toRepresentation.symmetricPower 2).character g)
@@ -97,7 +105,7 @@ theorem continuous_character_symmetricPower_two (h2 : (2 : 𝕜) ≠ 0) :
     (continuous_character_mul_self π hπ)).div_const 2
 
 include hπ in
-/-- The exterior-square character is continuous, being `½(χ(g)² - χ(g²))`. -/
+/-- The exterior-square character is continuous, being $`\frac{1}{2}(\chi(g)^2 - \chi(g^2))`. -/
 theorem continuous_character_exteriorPower_two (h2 : (2 : 𝕜) ≠ 0) :
     Continuous fun g : G ↦ (π.toRepresentation.exteriorPower 2).character g := by
   have h : (fun g : G ↦ (π.toRepresentation.exteriorPower 2).character g)
@@ -118,11 +126,11 @@ variable {𝕜 G V : Type*} [RCLike 𝕜] [Monoid G] [TopologicalSpace G]
 
 variable (π : ContRepresentation 𝕜 G V) (hπ : Continuous π)
 
-/-- **The two square characters differ by the character at the square**,
-`χ_{Sym²π}(g) - χ_{Λ²π}(g) = χ_π(g²)`.
+/-- *The two square characters differ by the character at the square*,
+$`\chi_{\operatorname{Sym}^2\pi}(g) - \chi_{\Lambda^2\pi}(g) = \chi_{\pi}(g^2)`.
 
-This is `LinearMap.trace_symmetricTensorsRestrict_sub_trace_antisymmetricTensorsRestrict` applied to
-the operator `π g`, whose square is `π (g * g)`. -/
+This is {name}`LinearMap.trace_symmetricTensorsRestrict_sub_trace_antisymmetricTensorsRestrict`
+applied to the operator {lean}`π g`, whose square is {lean}`π (g * g)`. -/
 theorem character_symmetricSquare_sub_character_exteriorSquare (g : G) :
     character (𝕜 := 𝕜) (V := symmetricTensors 𝕜 V) (symmetricSquare π)
           (continuous_symmetricSquare π hπ) g

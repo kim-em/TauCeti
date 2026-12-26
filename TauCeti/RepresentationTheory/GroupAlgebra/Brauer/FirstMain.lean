@@ -8,66 +8,76 @@ module
 public import TauCeti.RepresentationTheory.GroupAlgebra.Block.Induction
 public import TauCeti.RepresentationTheory.GroupAlgebra.Block.Induction.Split
 public import TauCeti.RepresentationTheory.GroupAlgebra.Brauer.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brauer's first main theorem
 
-Let `k` be a field of characteristic `p`, `G` a finite group and `D` a subgroup. Block induction
-`b ↦ b^G` sends each block of `k[N_G(D)]` with defect group `D` that has a central character `φ`,
-`φ(e_b) = 1`, to a block of `k[G]` with defect group `D`, and it is injective on these blocks.
+Let $`k` be a field of characteristic $`p`, $`G` a finite group and $`D` a subgroup. Block induction
+$`b \mapsto b^G` sends each block of $`k[N_G(D)]` with defect group $`D` that has a central
+character $`\varphi`, $`\varphi(e_b) = 1`, to a block of $`k[G]` with defect group $`D`, and it is
+injective on these blocks.
 
-Central characters exist when `k` **splits** `N_G(D)`: every simple finite-dimensional
-representation of `N_G(D)` over `k` has a one-dimensional endomorphism space
-(`TauCeti.IsBlockIdempotent.exists_algHom_apply_eq_one_of_scalarSchur`). This holds over every
-algebraically closed field (`CategoryTheory.finrank_endomorphism_simple_eq_one`), and over every
-field that splits `G` and all its subgroups. Over such a field this gives Brauer's first main
-theorem: `B ↦ Br_D(e_B)` is a bijection from the blocks of `k[G]` with defect group `D` onto the
-blocks of `k[N_G(D)]` with defect group `D`, inverse to block induction. More generally, for
-`N_G(D) ≤ H ≤ G` and `k` splitting `N_G(D)` and `H`, block induction is a bijection from the
-blocks of `k[H]` with defect group `D` onto the blocks of `k[G]` with defect group `D`.
+Central characters exist when $`k` *splits* $`N_G(D)`: every simple finite-dimensional
+representation of $`N_G(D)` over $`k` has a one-dimensional endomorphism space
+({name}`TauCeti.IsBlockIdempotent.exists_algHom_apply_eq_one_of_scalarSchur`). This holds over every
+algebraically closed field ({name}`CategoryTheory.finrank_endomorphism_simple_eq_one`), and over
+every field that splits $`G` and all its subgroups. Over such a field this gives Brauer's first main
+theorem: $`B \mapsto \operatorname{Br}_D(e_B)` is a bijection from the blocks of $`k[G]` with defect
+group $`D` onto the blocks of $`k[N_G(D)]` with defect group $`D`, inverse to block induction. More
+generally, for $`N_G(D) \le H \le G` and $`k` splitting $`N_G(D)` and $`H`, block induction is a
+bijection from the blocks of $`k[H]` with defect group $`D` onto the blocks of $`k[G]` with defect
+group $`D`.
 
-Both halves rest on one comparison, for a block `b` of `k[H]` with defect group `D` and
-`N_G(D) ≤ H`. Write `e_b = Tr_D^H(a)` and `w = Tr_D^G(a) ∈ Z(k[G])`: the Brauer projections of
-both traces are that of `Tr_D^{N_G(D)}(a)`, so the coefficients of `w` and `e_b` on `C_G(D)` agree,
-and every block `b'` of `k[H]` with defect group `D` has `λ_{b'}(w_H) = λ_{b'}(e_b)`. With
-`b' = b` this gives `λ_B(w) = λ_b(e_b) = 1` for `B = b^G`, so `e_B` is a multiple of `w`, a trace
-from `D`. If also `b'^G = B`, it gives `λ_{b'}(e_b) = λ_B(w) = 1`, so `b' = b`. For
-`H = N_G(D)`, surjectivity, and the identification of the inverse with `Br_D`, come from Brauer's
-formula `Br_D(e_B) = ∑_{b^G = B} e_b`. For general `H`, surjectivity comes from the case
-`H = N_G(D)`: the Brauer correspondent `c` of `B` induces a block `b = c^H` with `b^G = B`, whose
-defect groups contain `D` and lie in those of `B`.
+Both halves rest on one comparison, for a block $`b` of $`k[H]` with defect group $`D` and
+$`N_G(D) \le H`. Write $`e_b = \operatorname{Tr}_D^H(a)` and
+$`w = \operatorname{Tr}_D^G(a) \in Z(k[G])`: the Brauer projections of both traces are that of
+$`\operatorname{Tr}_D^{N_G(D)}(a)`, so the coefficients of $`w` and $`e_b` on $`C_G(D)` agree, and
+every block $`b'` of $`k[H]` with defect group $`D` has $`\lambda_{b'}(w_H) = \lambda_{b'}(e_b)`.
+With $`b' = b` this gives $`\lambda_B(w) = \lambda_b(e_b) = 1` for $`B = b^G`, so $`e_B` is a
+multiple of $`w`, a trace from $`D`. If also $`b'^G = B`, it gives
+$`\lambda_{b'}(e_b) = \lambda_B(w) = 1`, so $`b' = b`. For $`H = N_G(D)`, surjectivity, and the
+identification of the inverse with $`\operatorname{Br}_D`, come from Brauer's formula
+$`\operatorname{Br}_D(e_B) = \sum_{b^G = B} e_b`. For general $`H`, surjectivity comes from the case
+$`H = N_G(D)`: the Brauer correspondent $`c` of $`B` induces a block $`b = c^H` with $`b^G = B`,
+whose defect groups contain $`D` and lie in those of $`B`.
 
 ## Main results
 
-* `TauCeti.IsInducedBlock.isDefectGroup_of_normalizer_le`: if `N_G(D) ≤ H`, `b` is a block of
-  `k[H]` with defect group `D` and `b^G = B`, then `D` is a defect group of `B`.
-* `TauCeti.IsBlockIdempotent.exists_isInducedBlock_isDefectGroup_of_normalizer_le`: such a `b`
-  with a central character induces a block, which has defect group `D`.
-* `TauCeti.IsInducedBlock.eq_of_isDefectGroup_of_normalizer_le`: block induction is injective on
-  blocks of `k[H]` with defect group `D`.
-* `TauCeti.IsBlockIdempotent.exists_isInducedBlock_brauerCorrespondent_eq`: over a field
-  splitting `N_G(D)`, for a block `B` with defect group `D`, `Br_D(e_B)` is the block idempotent
-  of a block of `k[N_G(D)]` with defect group `D` inducing `B`;
-  `TauCeti.IsBlockIdempotent.isInducedBlock_iff_brauerCorrespondent_eq` characterizes it.
-* `TauCeti.brauerCorrespondence`: Brauer's first main theorem, the bijection `B ↦ Br_D(e_B)`,
-  with `TauCeti.coe_brauerCorrespondence_apply`, `TauCeti.brauerCorrespondence_apply_eq_iff`,
-  `TauCeti.brauerCorrespondence_apply_eq_iff_brauerCorrespondent_mul_ne_zero` and
-  `TauCeti.brauerCorrespondence_symm_apply_eq_iff`; at `D = 1` it is the transport along
-  `G ≃* N_G(1)`, `TauCeti.coe_brauerCorrespondence_bot_apply` and
-  `TauCeti.coe_brauerCorrespondence_bot_symm_apply`.
-* `TauCeti.blockInductionEquiv`: over a field splitting `N_G(D)` and `H`, for `N_G(D) ≤ H ≤ G`,
-  block induction is a bijection between the blocks of `k[H]` and of `k[G]` with defect group `D`
-  (Sambale, Theorem 1.12, p. 16), with `TauCeti.isInducedBlock_blockInductionEquiv_apply`,
-  `TauCeti.isInducedBlock_blockInductionEquiv_symm_apply`,
-  `TauCeti.blockInductionEquiv_apply_eq_iff` and
-  `TauCeti.blockInductionEquiv_normalizer_eq_brauerCorrespondence_symm`;
-  `TauCeti.IsBlockIdempotent.exists_isInducedBlock_isDefectGroup_subgroupOf` is its surjectivity.
+* {forward}`TauCeti.IsInducedBlock.isDefectGroup_of_normalizer_le`: if $`N_G(D) \le H`, $`b` is a
+  block of $`k[H]` with defect group $`D` and $`b^G = B`, then $`D` is a defect group of $`B`.
+* {forward}`TauCeti.IsBlockIdempotent.exists_isInducedBlock_isDefectGroup_of_normalizer_le`: such a
+  $`b` with a central character induces a block, which has defect group $`D`.
+* {forward}`TauCeti.IsInducedBlock.eq_of_isDefectGroup_of_normalizer_le`: block induction is
+  injective on blocks of $`k[H]` with defect group $`D`.
+* {forward}`TauCeti.IsBlockIdempotent.exists_isInducedBlock_brauerCorrespondent_eq`: over a field
+  splitting $`N_G(D)`, for a block $`B` with defect group $`D`, $`\operatorname{Br}_D(e_B)` is the
+  block idempotent of a block of $`k[N_G(D)]` with defect group $`D` inducing $`B`;
+  {forward}`TauCeti.IsBlockIdempotent.isInducedBlock_iff_brauerCorrespondent_eq` characterizes it.
+* {forward}`TauCeti.brauerCorrespondence`: Brauer's first main theorem, the bijection
+  $`B \mapsto \operatorname{Br}_D(e_B)`, with {forward}`TauCeti.coe_brauerCorrespondence_apply`,
+  {forward}`TauCeti.brauerCorrespondence_apply_eq_iff`,
+  {forward}`TauCeti.brauerCorrespondence_apply_eq_iff_brauerCorrespondent_mul_ne_zero` and
+  {forward}`TauCeti.brauerCorrespondence_symm_apply_eq_iff`; at $`D = 1` it is the transport along
+  $`G \simeq_{*} N_G(1)`, {forward}`TauCeti.coe_brauerCorrespondence_bot_apply` and
+  {forward}`TauCeti.coe_brauerCorrespondence_bot_symm_apply`.
+* {forward}`TauCeti.blockInductionEquiv`: over a field splitting $`N_G(D)` and $`H`, for
+  $`N_G(D) \le H \le G`, block induction is a bijection between the blocks of $`k[H]` and of $`k[G]`
+  with defect group $`D` (Sambale, Theorem 1.12, p. 16), with
+  {forward}`TauCeti.isInducedBlock_blockInductionEquiv_apply`,
+  {forward}`TauCeti.isInducedBlock_blockInductionEquiv_symm_apply`,
+  {forward}`TauCeti.blockInductionEquiv_apply_eq_iff` and
+  {forward}`TauCeti.blockInductionEquiv_normalizer_eq_brauerCorrespondence_symm`;
+  {forward}`TauCeti.IsBlockIdempotent.exists_isInducedBlock_isDefectGroup_subgroupOf` is its
+  surjectivity.
 
 ## References
 
-* P. Webb, *A Course in Finite Group Representation Theory*, Theorem 12.6.4, p. 250.
-* A. Martínez, *Modular representation theory of finite groups*, Theorem 4.10, p. 27.
-* B. Sambale, *Blocks of Finite Groups and Their Invariants*, Lecture Notes in Mathematics 2127,
+* P. Webb, _A Course in Finite Group Representation Theory_, Theorem 12.6.4, p. 250.
+* A. Martínez, _Modular representation theory of finite groups_, Theorem 4.10, p. 27.
+* B. Sambale, _Blocks of Finite Groups and Their Invariants_, Lecture Notes in Mathematics 2127,
   Theorem 1.12, p. 16.
 -/
 
@@ -82,10 +92,11 @@ section FirstMain
 variable {k G : Type*} [Field k] [Group G] [Finite G] {p : ℕ} [Fact p.Prime] [CharP k p]
   {D : Subgroup G}
 
-/-- **A trace from `D` that block characters cannot tell from `e_b`.** Let `k` be a field of
-characteristic `p`, `N_G(D) ≤ H ≤ G` and `b` a block of `k[H]` with defect group `D`. There are
-`a ∈ k[G]^D` and a central `w = Tr_D^G(a) ∈ Z(k[G])` such that every character `φ` with
-`φ(e_{b'}) = 1` for a block `b'` of `k[H]` with defect group `D` satisfies `φ(w_H) = φ(e_b)`. -/
+/-- *A trace from {lean}`D` that block characters cannot tell from $`e_b`.* Let {lean}`k` be a field
+of characteristic {lean}`p`, $`N_G(D) \le H \le G` and {lean}`b` a block of $`k[H]` with defect
+group {lean}`D`. There are $`a \in k[G]^D` and a central $`w = \operatorname{Tr}_D^G(a) \in Z(k[G])`
+such that every character $`\varphi` with $`\varphi(e_{b'}) = 1` for a block $`b'` of $`k[H]` with
+defect group {lean}`D` satisfies $`\varphi(w_H) = \varphi(e_b)`. -/
 private theorem IsBlockIdempotent.exists_relTrace_apply_centerComapDomain_of_normalizer_le
     {H : Subgroup G} (hNH : Subgroup.normalizer (D : Set G) ≤ H)
     {b : Subalgebra.center k (MonoidAlgebra k H)} (hb : IsBlockIdempotent b)
@@ -127,10 +138,11 @@ private theorem IsBlockIdempotent.exists_relTrace_apply_centerComapDomain_of_nor
   simp only [coeff_brauerProjection] at this
   simp [coe_centerComapDomain, coeff_comapDomainLinearMap, this]
 
-/-- **Block induction from a subgroup containing the normalizer keeps the defect group**, a step
-of Brauer's first main theorem (Webb, Theorem 12.6.4, p. 250; Martínez, Theorem 4.10, p. 27). Let
-`k` be a field of characteristic `p`, `D` a subgroup of `G`, `N_G(D) ≤ H ≤ G` and `b` a block of
-`k[H]` with defect group `D`. If `b^G = B`, then `D` is a defect group of `B`. -/
+/-- *Block induction from a subgroup containing the normalizer keeps the defect group*, a step of
+Brauer's first main theorem (Webb, Theorem 12.6.4, p. 250; Martínez, Theorem 4.10, p. 27). Let
+{lean}`k` be a field of characteristic {lean}`p`, {lean}`D` a subgroup of {lean}`G`,
+$`N_G(D) \le H \le G` and {lean}`b` a block of $`k[H]` with defect group {lean}`D`. If $`b^G = B`,
+then {lean}`D` is a defect group of {lean}`B`. -/
 theorem IsInducedBlock.isDefectGroup_of_normalizer_le {H : Subgroup G}
     (hNH : Subgroup.normalizer (D : Set G) ≤ H) {b : Subalgebra.center k (MonoidAlgebra k H)}
     {B : Subalgebra.center k (MonoidAlgebra k G)}
@@ -162,10 +174,11 @@ theorem IsInducedBlock.isDefectGroup_of_normalizer_le {H : Subgroup G}
   rw [Subgroup.map_subgroupOf_eq_of_le hDH] at hDE
   rwa [eq_of_le_of_mem_relTraceIdeal hmem hE.isPGroup hE.brauerProjection_ne_zero hDE] at hE
 
-/-- **Block induction from a subgroup containing the normalizer is injective on blocks with
-defect group `D`**, a step of Brauer's first main theorem (Webb, Theorem 12.6.4, p. 250; Martínez,
-Theorem 4.10, p. 27). Let `k` be a field of characteristic `p`, `N_G(D) ≤ H ≤ G` and `b`, `b'`
-blocks of `k[H]` with defect group `D`. If `b^G = b'^G`, then `b = b'`. -/
+/-- *Block induction from a subgroup containing the normalizer is injective on blocks with defect
+group {lean}`D`*, a step of Brauer's first main theorem (Webb, Theorem 12.6.4, p. 250; Martínez,
+Theorem 4.10, p. 27). Let {lean}`k` be a field of characteristic {lean}`p`, $`N_G(D) \le H \le G`
+and {lean}`b`, {lean}`b'` blocks of $`k[H]` with defect group {lean}`D`. If $`b^G = b'^G`, then
+$`b = b'`. -/
 theorem IsInducedBlock.eq_of_isDefectGroup_of_normalizer_le {H : Subgroup G}
     (hNH : Subgroup.normalizer (D : Set G) ≤ H) {b b' : Subalgebra.center k (MonoidAlgebra k H)}
     {B : Subalgebra.center k (MonoidAlgebra k G)}
@@ -182,10 +195,11 @@ theorem IsInducedBlock.eq_of_isDefectGroup_of_normalizer_le {H : Subgroup G}
   refine hb.eq_of_apply_eq_one φ' hb' ?_ hφ'
   rw [← hw hb' hφ' hD', ← h'.apply_eq hφ' hψ, hrel, hw hb hφ hD, hφ]
 
-/-- **Blocks with defect group `D` of a subgroup containing the normalizer induce blocks with
-defect group `D`.** Let `k` be a field of characteristic `p`, `N_G(D) ≤ H ≤ G` and `b` a block of
-`k[H]` with defect group `D` and a character `φ : Z(k[H]) → k`, `φ(e_b) = 1` (which exists over a
-field splitting `H`). Then `b^G` is defined, and `D` is a defect group of `b^G`. -/
+/-- *Blocks with defect group {lean}`D` of a subgroup containing the normalizer induce blocks with
+defect group {lean}`D`.* Let {lean}`k` be a field of characteristic {lean}`p`, $`N_G(D) \le H \le G`
+and {lean}`b` a block of $`k[H]` with defect group {lean}`D` and a character
+$`\varphi : Z(k[H]) \to k`, $`\varphi(e_b) = 1` (which exists over a field splitting {lean}`H`).
+Then $`b^G` is defined, and {lean}`D` is a defect group of $`b^G`. -/
 theorem IsBlockIdempotent.exists_isInducedBlock_isDefectGroup_of_normalizer_le {H : Subgroup G}
     (hNH : Subgroup.normalizer (D : Set G) ≤ H) {b : Subalgebra.center k (MonoidAlgebra k H)}
     (hb : IsBlockIdempotent b) {φ : Subalgebra.center k (MonoidAlgebra k H) →ₐ[k] k}
@@ -200,12 +214,12 @@ theorem IsBlockIdempotent.exists_isInducedBlock_isDefectGroup_of_normalizer_le {
   obtain ⟨B, hB⟩ := hb.exists_isInducedBlock hφ hD hC
   exact ⟨B, hB, hB.isDefectGroup_of_normalizer_le hNH hD⟩
 
-/-- **The Brauer correspondent is a block with defect group `D`** (Webb, Theorem 12.6.4, p. 250;
-Martínez, Theorem 4.10, p. 27). Let `k` be a field of characteristic `p` splitting `N_G(D)`, for
-instance an algebraically closed field, and let `B` be a block of `k[G]` with defect group `D`.
-Then `Br_D(e_B)` is the block idempotent `e_b` of a block `b` of `k[N_G(D)]` with defect group `D`
-and `b^G = B`. Such a `b` is unique
-(`TauCeti.IsBlockIdempotent.isInducedBlock_iff_brauerCorrespondent_eq`). -/
+/-- *The Brauer correspondent is a block with defect group {lean}`D`* (Webb, Theorem 12.6.4, p. 250;
+Martínez, Theorem 4.10, p. 27). Let {lean}`k` be a field of characteristic {lean}`p` splitting
+$`N_G(D)`, for instance an algebraically closed field, and let {lean}`B` be a block of $`k[G]` with
+defect group {lean}`D`. Then $`\operatorname{Br}_D(e_B)` is the block idempotent $`e_b` of a block
+$`b` of $`k[N_G(D)]` with defect group {lean}`D` and $`b^G = B`. Such a $`b` is unique
+({forward}`TauCeti.IsBlockIdempotent.isInducedBlock_iff_brauerCorrespondent_eq`). -/
 theorem IsBlockIdempotent.exists_isInducedBlock_brauerCorrespondent_eq
     (hk : ∀ V : FDRep k (Subgroup.normalizer (D : Set G)), Simple V →
       Module.finrank k (V ⟶ V) = 1)
@@ -244,9 +258,10 @@ theorem IsBlockIdempotent.exists_isInducedBlock_brauerCorrespondent_eq
   rw [heq, (hbl i).isIdempotentElem.eq] at h0
   exact absurd h0 (hbl i).ne_zero
 
-/-- **The Brauer correspondent is the induced block.** Over a field `k` of characteristic `p`
-splitting `N_G(D)`, for a block `B` of `k[G]` with defect group `D` and a block `b` of
-`k[N_G(D)]` with defect group `D`, `b^G = B` exactly when `Br_D(e_B) = e_b`. -/
+/-- *The Brauer correspondent is the induced block.* Over a field {lean}`k` of characteristic
+{lean}`p` splitting $`N_G(D)`, for a block {lean}`B` of $`k[G]` with defect group {lean}`D` and a
+block {lean}`b` of $`k[N_G(D)]` with defect group {lean}`D`, $`b^G = B` exactly when
+$`\operatorname{Br}_D(e_B) = e_b`. -/
 theorem IsBlockIdempotent.isInducedBlock_iff_brauerCorrespondent_eq
     (hk : ∀ V : FDRep k (Subgroup.normalizer (D : Set G)), Simple V →
       Module.finrank k (V ⟶ V) = 1)
@@ -269,8 +284,8 @@ section Correspondence
 variable (hk : ∀ V : FDRep k (Subgroup.normalizer (D : Set G)), Simple V →
   Module.finrank k (V ⟶ V) = 1)
 
-/-- The block of `k[N_G(D)]` whose idempotent is `Br_D(e_B)`, chosen from
-`IsBlockIdempotent.exists_isInducedBlock_brauerCorrespondent_eq`. -/
+/-- The block of $`k[N_G(D)]` whose idempotent is $`\operatorname{Br}_D(e_B)`, chosen from
+{name}`IsBlockIdempotent.exists_isInducedBlock_brauerCorrespondent_eq`. -/
 private noncomputable def correspondentBlock {B : Subalgebra.center k (MonoidAlgebra k G)}
     (hB : IsBlockIdempotent B) (hD : IsDefectGroup k p (B : MonoidAlgebra k G) D) :
     Subalgebra.center k (MonoidAlgebra k (Subgroup.normalizer (D : Set G))) :=
@@ -299,8 +314,8 @@ private theorem coe_correspondentBlock {B : Subalgebra.center k (MonoidAlgebra k
         (B : MonoidAlgebra k G) :=
   (hB.exists_isInducedBlock_brauerCorrespondent_eq hk hD).choose_spec.2.2.symm
 
-/-- Over a field splitting `H`, a block of `k[H]` with defect group `D`, for `N_G(D) ≤ H`, induces
-a block of `k[G]` with defect group `D`. -/
+/-- Over a field splitting {lean}`H`, a block of $`k[H]` with defect group {lean}`D`, for
+$`N_G(D) \le H`, induces a block of $`k[G]` with defect group {lean}`D`. -/
 private theorem IsBlockIdempotent.exists_isInducedBlock_isDefectGroup_of_scalarSchur
     {H : Subgroup G} (hkH : ∀ V : FDRep k H, Simple V → Module.finrank k (V ⟶ V) = 1)
     (hNH : Subgroup.normalizer (D : Set G) ≤ H) {b : Subalgebra.center k (MonoidAlgebra k H)}
@@ -310,9 +325,9 @@ private theorem IsBlockIdempotent.exists_isInducedBlock_isDefectGroup_of_scalarS
   have ⟨_, hφ⟩ := hb.exists_algHom_apply_eq_one_of_scalarSchur hkH
   hb.exists_isInducedBlock_isDefectGroup_of_normalizer_le hNH hφ hD
 
-/-- The block `b^G` of `k[G]` induced by a block `b` of `k[H]` with defect group `D`, for
-`N_G(D) ≤ H` and `k` splitting `H`, chosen from
-`IsBlockIdempotent.exists_isInducedBlock_isDefectGroup_of_scalarSchur`. -/
+/-- The block $`b^G` of $`k[G]` induced by a block {lean}`b` of $`k[H]` with defect group {lean}`D`,
+for $`N_G(D) \le H` and {lean}`k` splitting {lean}`H`, chosen from
+{name}`IsBlockIdempotent.exists_isInducedBlock_isDefectGroup_of_scalarSchur`. -/
 private noncomputable def inducedBlock {H : Subgroup G}
     (hkH : ∀ V : FDRep k H, Simple V → Module.finrank k (V ⟶ V) = 1)
     (hNH : Subgroup.normalizer (D : Set G) ≤ H) {b : Subalgebra.center k (MonoidAlgebra k H)}
@@ -336,11 +351,12 @@ private theorem isDefectGroup_inducedBlock {H : Subgroup G}
   (hb.exists_isInducedBlock_isDefectGroup_of_scalarSchur hkH hNH hD).choose_spec.2
 
 variable (k p D) in
-/-- **Brauer's first main theorem**, the Brauer correspondence (Webb, Theorem 12.6.4, p. 250;
-Martínez, Theorem 4.10, p. 27). Over a field `k` of characteristic `p` splitting `N_G(D)`, for
-instance an algebraically closed field or a field splitting `G` and all its subgroups,
-`B ↦ Br_D(e_B)` is a bijection from the blocks of `k[G]` with defect group `D` onto the blocks of
-`k[N_G(D)]` with defect group `D`. Its inverse is block induction `b ↦ b^G`. -/
+/-- *Brauer's first main theorem*, the Brauer correspondence (Webb, Theorem 12.6.4, p. 250;
+Martínez, Theorem 4.10, p. 27). Over a field {lean}`k` of characteristic {lean}`p` splitting
+$`N_G(D)`, for instance an algebraically closed field or a field splitting {lean}`G` and all its
+subgroups, $`B \mapsto \operatorname{Br}_D(e_B)` is a bijection from the blocks of $`k[G]` with
+defect group {lean}`D` onto the blocks of $`k[N_G(D)]` with defect group {lean}`D`. Its inverse is
+block induction $`b \mapsto b^G`. -/
 noncomputable def brauerCorrespondence :
     {B : Subalgebra.center k (MonoidAlgebra k G) //
         IsBlockIdempotent B ∧ IsDefectGroup k p (B : MonoidAlgebra k G) D} ≃
@@ -364,8 +380,8 @@ noncomputable def brauerCorrespondence :
       hB).eq_of_isDefectGroup_of_normalizer_le le_rfl h (isDefectGroup_correspondentBlock hk _ _)
       b.property.2
 
-/-- `brauerCorrespondence` sends a block `B` with defect group `D` to its Brauer correspondent:
-`e_b = Br_D(e_B)`. -/
+/-- {name}`brauerCorrespondence` sends a block {lean}`B` with defect group {lean}`D` to its Brauer
+correspondent: $`e_b = \operatorname{Br}_D(e_B)`. -/
 @[simp]
 theorem coe_brauerCorrespondence_apply
     (B : {B : Subalgebra.center k (MonoidAlgebra k G) //
@@ -377,7 +393,8 @@ theorem coe_brauerCorrespondence_apply
         (B : MonoidAlgebra k G) :=
   coe_correspondentBlock hk B.property.1 B.property.2
 
-/-- The Brauer correspondent `brauerCorrespondence k p D hk B` of `B` induces `B`. -/
+/-- The Brauer correspondent {lean}`brauerCorrespondence k p D hk B` of {lean}`B` induces {lean}`B`.
+-/
 @[simp]
 theorem isInducedBlock_brauerCorrespondence_apply
     (B : {B : Subalgebra.center k (MonoidAlgebra k G) //
@@ -386,8 +403,8 @@ theorem isInducedBlock_brauerCorrespondence_apply
       (Subgroup.normalizer (D : Set G)).subtype_injective (brauerCorrespondence k p D hk B) B :=
   isInducedBlock_correspondentBlock hk B.property.1 B.property.2
 
-/-- The inverse of `brauerCorrespondence` is block induction:
-`(brauerCorrespondence k p D hk).symm b = b^G`. -/
+/-- The inverse of {name}`brauerCorrespondence` is block induction:
+{lean}`(brauerCorrespondence k p D hk).symm b` is $`b^G`. -/
 @[simp]
 theorem isInducedBlock_brauerCorrespondence_symm_apply
     (b : {b : Subalgebra.center k (MonoidAlgebra k (Subgroup.normalizer (D : Set G))) //
@@ -398,7 +415,8 @@ theorem isInducedBlock_brauerCorrespondence_symm_apply
       ((brauerCorrespondence k p D hk).symm b) :=
   isInducedBlock_inducedBlock hk le_rfl b.property.1 b.property.2
 
-/-- The Brauer correspondent of `B` is the block `b` with defect group `D` such that `b^G = B`. -/
+/-- The Brauer correspondent of {lean}`B` is the block {lean}`b` with defect group {lean}`D` such
+that $`b^G = B`. -/
 theorem brauerCorrespondence_apply_eq_iff
     {B : {B : Subalgebra.center k (MonoidAlgebra k G) //
         IsBlockIdempotent B ∧ IsDefectGroup k p (B : MonoidAlgebra k G) D}}
@@ -413,8 +431,8 @@ theorem brauerCorrespondence_apply_eq_iff
     |>.eq_of_isDefectGroup_of_normalizer_le le_rfl h (brauerCorrespondence k p D hk B).property.2
       b.property.2
 
-/-- Block induction `b ↦ b^G` inverts the Brauer correspondence:
-`(brauerCorrespondence k p D hk).symm b = B` exactly when `b^G = B`. -/
+/-- Block induction $`b \mapsto b^G` inverts the Brauer correspondence:
+{lean}`(brauerCorrespondence k p D hk).symm b = B` exactly when $`b^G = B`. -/
 theorem brauerCorrespondence_symm_apply_eq_iff
     {B : {B : Subalgebra.center k (MonoidAlgebra k G) //
         IsBlockIdempotent B ∧ IsDefectGroup k p (B : MonoidAlgebra k G) D}}
@@ -426,8 +444,8 @@ theorem brauerCorrespondence_symm_apply_eq_iff
         (Subgroup.normalizer (D : Set G)).subtype_injective b B := by
   rw [Equiv.symm_apply_eq, eq_comm, brauerCorrespondence_apply_eq_iff hk]
 
-/-- The Brauer correspondent of `B` is the block `b` with defect group `D` such that
-`Br_D(e_B) e_b ≠ 0`. -/
+/-- The Brauer correspondent of {lean}`B` is the block {lean}`b` with defect group {lean}`D` such
+that $`\operatorname{Br}_D(e_B) e_b \ne 0`. -/
 theorem brauerCorrespondence_apply_eq_iff_brauerCorrespondent_mul_ne_zero
     {B : {B : Subalgebra.center k (MonoidAlgebra k G) //
         IsBlockIdempotent B ∧ IsDefectGroup k p (B : MonoidAlgebra k G) D}}
@@ -447,9 +465,9 @@ theorem brauerCorrespondence_apply_eq_iff_brauerCorrespondent_mul_ne_zero
 
 end Correspondence
 
-/-- **Brauer's first main theorem at `D = 1`**: `N_G(1) = G` and `Br_1` keeps every coefficient,
-so the Brauer correspondence on the blocks of defect zero is the transport along
-`G ≃* N_G(1)`. -/
+/-- *Brauer's first main theorem at $`D = 1`*: $`N_G(1) = G` and $`\operatorname{Br}_1` keeps every
+coefficient, so the Brauer correspondence on the blocks of defect zero is the transport along
+$`G \simeq_{*} N_G(1)`. -/
 theorem coe_brauerCorrespondence_bot_apply
     (hk : ∀ V : FDRep k (Subgroup.normalizer ((⊥ : Subgroup G) : Set G)), Simple V →
       Module.finrank k (V ⟶ V) = 1)
@@ -461,8 +479,8 @@ theorem coe_brauerCorrespondence_bot_apply
       domCongr k k (Subgroup.normalizerEquivOfNormal ⊥) (B : MonoidAlgebra k G) := by
   rw [coe_brauerCorrespondence_apply, brauerCorrespondent_bot]
 
-/-- **Block induction from `N_G(1) = G` at `D = 1`** is the transport back along
-`G ≃* N_G(1)`: the inverse of the Brauer correspondence on the blocks of defect zero. -/
+/-- *Block induction from $`N_G(1) = G` at $`D = 1`* is the transport back along
+$`G \simeq_{*} N_G(1)`: the inverse of the Brauer correspondence on the blocks of defect zero. -/
 theorem coe_brauerCorrespondence_bot_symm_apply
     (hk : ∀ V : FDRep k (Subgroup.normalizer ((⊥ : Subgroup G) : Set G)), Simple V →
       Module.finrank k (V ⟶ V) = 1)
@@ -485,10 +503,11 @@ open scoped Pointwise
 
 variable {H : Subgroup G}
 
-/-- **Every block with defect group `D` is induced from a subgroup containing the normalizer**
-(Sambale, Theorem 1.12, p. 16, over an algebraically closed field). Over a field `k` of
-characteristic `p` splitting `N_G(D)`, let `N_G(D) ≤ H ≤ G` and `B` a block of `k[G]` with defect
-group `D`. Then `B = b^G` for a block `b` of `k[H]` with defect group `D`. -/
+/-- *Every block with defect group {lean}`D` is induced from a subgroup containing the normalizer*
+(Sambale, Theorem 1.12, p. 16, over an algebraically closed field). Over a field {lean}`k` of
+characteristic {lean}`p` splitting $`N_G(D)`, let $`N_G(D) \le H \le G` and {lean}`B` a block of
+$`k[G]` with defect group {lean}`D`. Then $`B = b^G` for a block $`b` of $`k[H]` with defect group
+{lean}`D`. -/
 theorem IsBlockIdempotent.exists_isInducedBlock_isDefectGroup_subgroupOf
     (hk : ∀ V : FDRep k (Subgroup.normalizer (D : Set G)), Simple V →
       Module.finrank k (V ⟶ V) = 1)
@@ -530,12 +549,12 @@ theorem IsBlockIdempotent.exists_isInducedBlock_isDefectGroup_subgroupOf
   rwa [← hmap, Subgroup.subgroupOf, Subgroup.comap_map_eq_self_of_injective H.subtype_injective]
 
 variable (k p) in
-/-- **Block induction from a subgroup containing the normalizer** (Sambale, Theorem 1.12, p. 16,
-over an algebraically closed field). Over a field `k` of characteristic `p` splitting `N_G(D)`
-and `H`, for a subgroup `D` and `N_G(D) ≤ H ≤ G`, block induction `b ↦ b^G` is a bijection from
-the blocks of `k[H]` with defect group `D` onto the blocks of `k[G]` with defect group `D`. For
-`H = N_G(D)` it is the inverse of the Brauer correspondence
-(`TauCeti.blockInductionEquiv_normalizer_eq_brauerCorrespondence_symm`). -/
+/-- *Block induction from a subgroup containing the normalizer* (Sambale, Theorem 1.12, p. 16, over
+an algebraically closed field). Over a field {lean}`k` of characteristic {lean}`p` splitting
+$`N_G(D)` and {lean}`H`, for a subgroup {lean}`D` and $`N_G(D) \le H \le G`, block induction
+$`b \mapsto b^G` is a bijection from the blocks of $`k[H]` with defect group {lean}`D` onto the
+blocks of $`k[G]` with defect group {lean}`D`. For $`H = N_G(D)` it is the inverse of the Brauer
+correspondence ({forward}`TauCeti.blockInductionEquiv_normalizer_eq_brauerCorrespondence_symm`). -/
 noncomputable def blockInductionEquiv
     (hk : ∀ V : FDRep k (Subgroup.normalizer (D : Set G)), Simple V →
       Module.finrank k (V ⟶ V) = 1)
@@ -562,7 +581,8 @@ noncomputable def blockInductionEquiv
         exact ⟨⟨b, hb.isBlockIdempotent_left, hD⟩, Subtype.ext <|
           (isInducedBlock_inducedBlock hkH hNH hb.isBlockIdempotent_left hD).unique hb⟩⟩
 
-/-- `blockInductionEquiv` is block induction: `b^G = blockInductionEquiv k p hk hkH hNH b`. -/
+/-- {name}`blockInductionEquiv` is block induction: $`b^G` is
+{lean}`blockInductionEquiv k p hk hkH hNH b`. -/
 @[simp]
 theorem isInducedBlock_blockInductionEquiv_apply
     (hk : ∀ V : FDRep k (Subgroup.normalizer (D : Set G)), Simple V →
@@ -574,7 +594,7 @@ theorem isInducedBlock_blockInductionEquiv_apply
     IsInducedBlock k H.subtype H.subtype_injective b (blockInductionEquiv k p hk hkH hNH b) :=
   isInducedBlock_inducedBlock hkH hNH b.property.1 b.property.2
 
-/-- `blockInductionEquiv k p hk hkH hNH b = B` exactly when `b^G = B`. -/
+/-- {lean}`blockInductionEquiv k p hk hkH hNH b = B` exactly when $`b^G = B`. -/
 theorem blockInductionEquiv_apply_eq_iff
     (hk : ∀ V : FDRep k (Subgroup.normalizer (D : Set G)), Simple V →
       Module.finrank k (V ⟶ V) = 1)
@@ -589,7 +609,7 @@ theorem blockInductionEquiv_apply_eq_iff
   ⟨fun h ↦ h ▸ isInducedBlock_blockInductionEquiv_apply hk hkH hNH b,
     fun h ↦ Subtype.ext <| (isInducedBlock_blockInductionEquiv_apply hk hkH hNH b).unique h⟩
 
-/-- `(blockInductionEquiv k p hk hkH hNH).symm B = b` exactly when `b^G = B`. -/
+/-- {lean}`(blockInductionEquiv k p hk hkH hNH).symm B = b` exactly when $`b^G = B`. -/
 theorem blockInductionEquiv_symm_apply_eq_iff
     (hk : ∀ V : FDRep k (Subgroup.normalizer (D : Set G)), Simple V →
       Module.finrank k (V ⟶ V) = 1)
@@ -603,8 +623,8 @@ theorem blockInductionEquiv_symm_apply_eq_iff
       IsInducedBlock k H.subtype H.subtype_injective b B := by
   rw [Equiv.symm_apply_eq, eq_comm, blockInductionEquiv_apply_eq_iff hk hkH]
 
-/-- The inverse of `blockInductionEquiv` is inverse block induction:
-`(blockInductionEquiv k p hk hkH hNH).symm B` induces `B`. -/
+/-- The inverse of {name}`blockInductionEquiv` is inverse block induction:
+{lean}`(blockInductionEquiv k p hk hkH hNH).symm B` induces {lean}`B`. -/
 @[simp]
 theorem isInducedBlock_blockInductionEquiv_symm_apply
     (hk : ∀ V : FDRep k (Subgroup.normalizer (D : Set G)), Simple V →
@@ -617,7 +637,7 @@ theorem isInducedBlock_blockInductionEquiv_symm_apply
       ((blockInductionEquiv k p hk hkH hNH).symm B) B :=
   (blockInductionEquiv_symm_apply_eq_iff hk hkH hNH).1 rfl
 
-/-- For `H = N_G(D)`, block induction inverts the Brauer correspondence. -/
+/-- For $`H = N_G(D)`, block induction inverts the Brauer correspondence. -/
 theorem blockInductionEquiv_normalizer_eq_brauerCorrespondence_symm
     (hk : ∀ V : FDRep k (Subgroup.normalizer (D : Set G)), Simple V →
       Module.finrank k (V ⟶ V) = 1) :

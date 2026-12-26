@@ -7,14 +7,17 @@ module
 
 public import TauCeti.RepresentationTheory.GrothendieckGroup.EulerDuality
 
+set_option doc.verso true
+
 /-!
 # Cartan matrices and dimensions of projective Hom spaces
 
-For projective covers `P i → S i` of a complete family of simple modules of a
-finite-dimensional algebra, put `D i = dim_k End_A(S i)`. The matrix `H` with entries
-`H i j = dim_k Hom_A(P i, P j)` satisfies `H = diagonal D * C`, where `C` is
-`TauCeti.cartanMatrix`. Thus the division-algebra dimension scales the row indexed by
-the source of Hom. In particular, `H = C` when all the simples are absolutely simple.
+For projective covers $`P i \to S i` of a complete family of simple modules of a finite-dimensional
+algebra, put $`D i = \dim_k \operatorname{End}_A(S i)`. The matrix $`H` with entries
+$`H i j = \dim_k \operatorname{Hom}_A(P i, P j)` satisfies
+$`H = \operatorname{diagonal}(D) \cdot C`, where $`C` is {name}`TauCeti.cartanMatrix`. Thus the
+division-algebra dimension scales the row indexed by the source of Hom. In particular, $`H = C` when
+all the simples are absolutely simple.
 
 The Hom description provides a way to compute Cartan entries without choosing
 composition series, while retaining the division-algebra correction over fields that
@@ -22,7 +25,7 @@ do not split the simple modules.
 
 ## References
 
-* Peter Webb, *A Course in Finite Group Representation Theory*, Section 7.4,
+* Peter Webb, _A Course in Finite Group Representation Theory_, Section 7.4,
   Proposition 7.4.1, for the projective-cover multiplicity formula over arbitrary fields.
 * Ibrahim Assem, Daniel Simson and Andrzej Skowroński, *Elements of the Representation
   Theory of Associative Algebras I*, Chapter III, Section 3, for Cartan matrices.
@@ -50,8 +53,9 @@ variable (k : Type*) [Field k] [Algebra k A] [Module.Finite k A]
 variable {f : ∀ i, (P i).obj →ₗ[A] S i} (hf : ∀ i, IsProjectiveCover (f i))
 
 include hf in
-/-- The dimension of `Hom_A(P i, P j)` is the `(i,j)` Cartan entry times the dimension
-of the division algebra `End_A(S i)`. The correction is attached to the source index. -/
+/-- The dimension of $`\operatorname{Hom}_A(P i, P j)` is the $`(i,j)` Cartan entry times the
+dimension of the division algebra $`\operatorname{End}_A(S i)`. The correction is attached to the
+source index. -/
 theorem finrank_linearMap_projective_eq_cartanMatrix_mul (i j : I) :
     (Module.finrank k ((P i).obj →ₗ[A] (P j).obj) : ℤ) =
       cartanMatrix P S hind hPnoniso hPexhaustive hSnoniso hSexhaustive i j *
@@ -64,8 +68,8 @@ theorem finrank_linearMap_projective_eq_cartanMatrix_mul (i j : I) :
   exact h
 
 include hf in
-/-- Over an arbitrary field, the matrix of projective Hom dimensions is the Cartan matrix
-with row `i` multiplied by `dim_k End_A(S i)`. No Ext-vanishing hypothesis is needed. -/
+/-- Over an arbitrary field, the matrix of projective Hom dimensions is the Cartan matrix with row
+$`i` multiplied by $`\dim_k \operatorname{End}_A(S i)`. No Ext-vanishing hypothesis is needed. -/
 theorem diagonal_finrank_end_mul_cartanMatrix [DecidableEq I] :
     Matrix.diagonal (fun i ↦ (Module.finrank k (Module.End A (S i)) : ℤ)) *
         cartanMatrix P S hind hPnoniso hPexhaustive hSnoniso hSexhaustive =

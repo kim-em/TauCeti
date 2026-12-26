@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RepresentationTheory.BaseChange.NoetherDeuring
 public import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Noether–Deuring for continuous representations
@@ -14,12 +17,12 @@ public import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Basic
 Two jointly continuous finite-dimensional semisimple representations over a topological field,
 with their module topologies, whose underlying representations become equivalent after extending
 scalars are isomorphic as continuous representations. This is the algebraic
-`Representation.nonempty_equiv_of_nonempty_equiv_baseChange`, transported along
-`TauCeti.ContinuousRep.Iso.ofEquiv`.
+{name}`Representation.nonempty_equiv_of_nonempty_equiv_baseChange`, transported along
+{name}`TauCeti.ContinuousRep.Iso.ofEquiv`.
 
 ## Main results
 
-* `TauCeti.ContinuousRep.nonempty_iso_of_nonempty_equiv_baseChange`: Noether–Deuring for
+* {forward}`TauCeti.ContinuousRep.nonempty_iso_of_nonempty_equiv_baseChange`: Noether–Deuring for
   continuous representations.
 -/
 
@@ -33,10 +36,10 @@ variable {Γ K L V W : Type*} [Monoid Γ] [TopologicalSpace Γ] [Field K] [Topol
   [IsModuleTopology K V] [AddCommGroup W] [Module K W] [FiniteDimensional K W]
   [TopologicalSpace W] [IsModuleTopology K W]
 
-/-- **Noether–Deuring for continuous representations.** Two jointly continuous finite-dimensional
-semisimple representations over a topological field `K`, with their module topologies, whose
+/-- *Noether–Deuring for continuous representations.* Two jointly continuous finite-dimensional
+semisimple representations over a topological field {lean}`K`, with their module topologies, whose
 underlying representations become equivalent after extending scalars to a nonzero commutative
-`K`-algebra, are isomorphic as continuous representations. -/
+{lean}`K`-algebra, are isomorphic as continuous representations. -/
 theorem nonempty_iso_of_nonempty_equiv_baseChange (ρ : ContinuousRep Γ K V)
     (σ : ContinuousRep Γ K W) [ρ.toRepresentation.IsSemisimpleRepresentation]
     [σ.toRepresentation.IsSemisimpleRepresentation]

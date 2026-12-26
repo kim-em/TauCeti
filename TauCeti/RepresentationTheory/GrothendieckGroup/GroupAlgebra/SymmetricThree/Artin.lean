@@ -8,12 +8,14 @@ module
 public import TauCeti.GroupTheory.Perm.FinThree.ArtinCoefficient
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Artin
 
+set_option doc.verso true
+
 /-!
-# The explicit Artin identity for `S₃` in every characteristic
+# The explicit Artin identity for $`S_3` in every characteristic
 
-The Artin coefficients of `S₃` give
+The Artin coefficients of $`S_3` give
 
-`6 [k] = -3 [k[S₃]] + 2 ∑ₐ [k[S₃ / Stab(a)]] + 3 [k[S₃ / A₃]]`.
+$`6 [k] = -3 [k[S_3]] + 2 \sum_a [k[S_3 / \operatorname{Stab}(a)]] + 3 [k[S_3 / A_3]]`.
 
 This is an identity in the exact Grothendieck group, over every field: neither
 characteristic two nor characteristic three is excluded. Multiplying by an arbitrary
@@ -23,8 +25,8 @@ isomorphic or that any short exact sequences split.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, §9.2.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, §VII.3, (7.3.4).
+* J.-P. Serre, _Linear Representations of Finite Groups_, §9.2.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, §VII.3, (7.3.4).
 -/
 
 public section
@@ -33,7 +35,7 @@ open scoped MonoidAlgebra
 
 namespace TauCeti
 
-/-- Artin's induction identity for every virtual `S₃`-module, with explicit integer
+/-- Artin's induction identity for every virtual $`S_3`-module, with explicit integer
 coefficients, over an arbitrary field. -/
 theorem six_nsmul_eq_indK0_resK0_perm_fin_three (k : Type) [Field k]
     (x : ExactK0 (finiteModulesExactStructure k[Equiv.Perm (Fin 3)])) :

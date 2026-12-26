@@ -10,6 +10,9 @@ public import TauCeti.RingTheory.Semisimple.Wedderburn.Split
 import TauCeti.RepresentationTheory.OfModule
 import TauCeti.RepresentationTheory.Simple.Basic
 import Mathlib.RepresentationTheory.Maschke
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Split group algebras and scalar Schur
@@ -25,19 +28,19 @@ module of a representation. Conversely, a simple left ideal gives a finite-dimen
 representation; shrinking its carrier permits independent universes for the group
 and the field. Maschke supplies semisimplicity independently of scalar Schur.
 
-These results do not require algebraic closure or characteristic zero. They separate
-the splitting condition from the invertibility of the group order.
-The converse recovers scalar Schur from any split presentation, so the two
-conditions are equivalent when the group order is invertible. Without that hypothesis,
-scalar Schur still gives a one-dimensional endomorphism space for every simple module of the group
-algebra (`TauCeti.finrank_end_eq_one_of_scalarSchur`), and of any quotient algebra of it
-(`TauCeti.finrank_end_eq_one_of_scalarSchur_of_surjective`). In particular it still presents
-`k[G] / rad k[G]` as a product of full matrix algebras over `k`
-(`TauCeti.nonempty_splitWedderburnAlgebraPresentation_quotient_jacobson_of_scalarSchur`).
+These results do not require algebraic closure or characteristic zero. They separate the splitting
+condition from the invertibility of the group order. The converse recovers scalar Schur from any
+split presentation, so the two conditions are equivalent when the group order is invertible. Without
+that hypothesis, scalar Schur still gives a one-dimensional endomorphism space for every simple
+module of the group algebra ({forward}`TauCeti.finrank_end_eq_one_of_scalarSchur`), and of any
+quotient algebra of it ({forward}`TauCeti.finrank_end_eq_one_of_scalarSchur_of_surjective`). In
+particular it still presents $`k[G] / \operatorname{rad} k[G]` as a product of full matrix algebras
+over $`k`
+({forward}`TauCeti.nonempty_splitWedderburnAlgebraPresentation_quotient_jacobson_of_scalarSchur`).
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, §§12–13.
+* J.-P. Serre, _Linear Representations of Finite Groups_, §§12–13.
 * C. W. Curtis and I. Reiner, *Representation Theory of Finite Groups and
   Associative Algebras*, §25.
 -/
@@ -54,9 +57,10 @@ universe u v
 variable (k : Type u) (G : Type v) [Field k] [Group G] [Finite G]
 
 variable {k G} in
-/-- **Scalar Schur for simple modules.** If every simple finite-dimensional representation of
-`G` over `k` has a one-dimensional endomorphism space, then so does every simple `k[G]`-module,
-as a module over the group algebra. No finite-dimensionality hypothesis on the module is needed. -/
+/-- *Scalar Schur for simple modules.* If every simple finite-dimensional representation of
+{lean}`G` over {lean}`k` has a one-dimensional endomorphism space, then so does every simple
+$`k[G]`-module, as a module over the group algebra. No finite-dimensionality hypothesis on the
+module is needed. -/
 theorem finrank_end_eq_one_of_scalarSchur
     (hk : ∀ V : FDRep k G, Simple V → Module.finrank k (V ⟶ V) = 1)
     (M : Type*) [AddCommGroup M] [Module k[G] M] [Module k M] [IsScalarTower k k[G] M]
@@ -79,10 +83,10 @@ theorem finrank_end_eq_one_of_scalarSchur
     _ = 1 := hk V inferInstance
 
 variable {k G} in
-/-- **Simple modules of a quotient of `k[G]` over a splitting field.** If every simple
-finite-dimensional representation of `G` over `k` has a one-dimensional endomorphism space, and
-`φ : k[G] → A` is a surjective `k`-algebra homomorphism, then every simple `A`-module has a
-one-dimensional space of `A`-linear endomorphisms. -/
+/-- *Simple modules of a quotient of $`k[G]` over a splitting field.* If every simple
+finite-dimensional representation of {lean}`G` over {lean}`k` has a one-dimensional endomorphism
+space, and $`\varphi : k[G] \to A` is a surjective {lean}`k`-algebra homomorphism, then every simple
+{lean}`A`-module has a one-dimensional space of {lean}`A`-linear endomorphisms. -/
 theorem finrank_end_eq_one_of_scalarSchur_of_surjective
     (hk : ∀ V : FDRep k G, Simple V → Module.finrank k (V ⟶ V) = 1) {A : Type*} [Ring A]
     [Algebra k A] (φ : k[G] →ₐ[k] A) (hφ : Function.Surjective φ) (M : Type*)
@@ -112,10 +116,10 @@ theorem finrank_end_eq_one_of_scalarSchur_of_surjective
   exact finrank_end_eq_one_of_scalarSchur hk M
 
 variable {k G} in
-/-- **The radical quotient over a splitting field.** If every simple finite-dimensional
-representation of `G` over `k` has a one-dimensional endomorphism space, then
-`k[G] / rad k[G]` is a product of full matrix algebras over `k`. No hypothesis on the
-characteristic of `k` is needed. -/
+/-- *The radical quotient over a splitting field.* If every simple finite-dimensional representation
+of {lean}`G` over {lean}`k` has a one-dimensional endomorphism space, then
+$`k[G] / \operatorname{rad} k[G]` is a product of full matrix algebras over {lean}`k`. No hypothesis
+on the characteristic of {lean}`k` is needed. -/
 theorem nonempty_splitWedderburnAlgebraPresentation_quotient_jacobson_of_scalarSchur
     (hk : ∀ V : FDRep k G, Simple V → Module.finrank k (V ⟶ V) = 1) :
     Nonempty (SplitWedderburnAlgebraPresentation k (k[G] ⧸ Ring.jacobson k[G])) := by

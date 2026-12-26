@@ -8,48 +8,51 @@ module
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Representation
 public import TauCeti.LinearAlgebra.SesquilinearForm.SignedHermitianSpace.Twist
 public import TauCeti.RepresentationTheory.FriedbergJacquet.SymmetricRepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The contraction torsor of the unitary Friedberg–Jacquet pair
 
-Let `(W₁, h₁)` and `(W₂, h₂)` be finite-dimensional signed hermitian spaces of the same sign over
-a field `K` with involution, for instance hermitian spaces over a quadratic extension `E/F`, and
-let `r₁(X) = -X X^τ` be the signed contraction of `X : W₂ → W₁`
-(`TauCeti.FriedbergJacquet.leftContraction`). On the invertible maps `X : W₂ ≃ W₁`, this file
-shows that `r₁` is a torsor under the right action `X ↦ X u` of the unitary group `U(W₂)`,
-describes its image, and identifies the stabilizers of the symmetric representation with
-centralizers in `U(W₁)`. All statements are about points over `K`.
+Let $`(W_1, h_1)` and $`(W_2, h_2)` be finite-dimensional signed hermitian spaces of the same sign
+over a field $`K` with involution, for instance hermitian spaces over a quadratic extension $`E/F`,
+and let $`r_1(X) = -X X^{\tau}` be the signed contraction of $`X : W_2 \to W_1`
+({name}`TauCeti.FriedbergJacquet.leftContraction`). On the invertible maps $`X : W_2 \simeq W_1`,
+this file shows that $`r_1` is a torsor under the right action $`X \mapsto X u` of the unitary group
+$`U(W_2)`, describes its image, and identifies the stabilizers of the symmetric representation with
+centralizers in $`U(W_1)`. All statements are about points over $`K`.
 
-* **Fibres.** `r₁` is constant on right `U(W₂)`-orbits, and two invertible maps `X`, `Y` have the
-  same contraction exactly when `X⁻¹ Y` lies in `U(W₂)`. So the orbit map `u ↦ X u` is a bijection
-  from `U(W₂)` onto the invertible part of the fibre of `r₁` through `X`
-  (`TauCeti.FriedbergJacquet.leftContractionFiberEquiv`).
-* **Image.** The contraction of an invertible map is invertible and self-adjoint. An invertible
-  self-adjoint `y` is the contraction of an invertible map exactly when the hermitian form
-  `-h₁(·, y⁻¹ ·)`, the twist of `h₁` by `-y⁻¹`, is isometric to `h₂`
-  (`TauCeti.FriedbergJacquet.exists_leftContraction_eq_neg_symm_iff_equivalent`). No surjectivity
-  onto all invertible self-adjoint endomorphisms holds in general: over an unramified quadratic
-  extension of local fields, with `h₁ = h₂` the norm form `(v, w) ↦ σ(v) w` in rank one, `-π` is
-  not the contraction `-N(z)` of any `z`.
-* **Stabilizers.** For invertible `X`, the projection `(g₁, g₂) ↦ g₁` is an isomorphism from the
-  stabilizer `H_X` of `X` in `U(W₁) × U(W₂)` onto the centralizer of `r₁(X)` in `U(W₁)`, with
-  inverse `t ↦ (t, X⁻¹ t X)`
-  (`TauCeti.FriedbergJacquet.stabilizerEquivStabilizerLeftContraction`). The centralizer is the
-  stabilizer of `r₁(X)` for the conjugation representation of `U(W₁)` on `End(W₁)`
-  (`TauCeti.SignedHermitianSpace.conjRepresentation`).
+* *Fibres.* $`r_1` is constant on right $`U(W_2)`-orbits, and two invertible maps $`X`, $`Y` have
+  the same contraction exactly when $`X^{-1} Y` lies in $`U(W_2)`. So the orbit map $`u \mapsto X u`
+  is a bijection from $`U(W_2)` onto the invertible part of the fibre of $`r_1` through $`X`
+  ({forward}`TauCeti.FriedbergJacquet.leftContractionFiberEquiv`).
+* *Image.* The contraction of an invertible map is invertible and self-adjoint. An invertible
+  self-adjoint $`y` is the contraction of an invertible map exactly when the hermitian form
+  $`-h_1(\cdot, y^{-1} \cdot)`, the twist of $`h_1` by $`-y^{-1}`, is isometric to $`h_2`
+  ({forward}`TauCeti.FriedbergJacquet.exists_leftContraction_eq_neg_symm_iff_equivalent`). No
+  surjectivity onto all invertible self-adjoint endomorphisms holds in general: over an unramified
+  quadratic extension of local fields, with $`h_1 = h_2` the norm form $`(v, w) \mapsto \sigma(v) w`
+  in rank one, $`-\pi` is not the contraction $`-N(z)` of any $`z`.
+* *Stabilizers.* For invertible $`X`, the projection $`(g_1, g_2) \mapsto g_1` is an isomorphism
+  from the stabilizer $`H_X` of $`X` in $`U(W_1) \times U(W_2)` onto the centralizer of $`r_1(X)` in
+  $`U(W_1)`, with inverse $`t \mapsto (t, X^{-1} t X)`
+  ({forward}`TauCeti.FriedbergJacquet.stabilizerEquivStabilizerLeftContraction`). The centralizer is
+  the stabilizer of $`r_1(X)` for the conjugation representation of $`U(W_1)` on
+  $`\operatorname{End}(W_1)` ({name}`TauCeti.SignedHermitianSpace.conjRepresentation`).
 
 ## Main definitions
 
-* `TauCeti.FriedbergJacquet.leftContractionFiberEquiv`: the bijection `u ↦ X u` from `U(W₂)` onto
-  the invertible maps with the same contraction as `X`.
-* `TauCeti.FriedbergJacquet.stabilizerEquivStabilizerLeftContraction`: the isomorphism
-  `H_X ≃ T_{r₁(X)}`, `(g₁, g₂) ↦ g₁`.
+* {forward}`TauCeti.FriedbergJacquet.leftContractionFiberEquiv`: the bijection $`u \mapsto X u` from
+  $`U(W_2)` onto the invertible maps with the same contraction as $`X`.
+* {forward}`TauCeti.FriedbergJacquet.stabilizerEquivStabilizerLeftContraction`: the isomorphism
+  $`H_X \simeq T_{r_1(X)}`, $`(g_1, g_2) \mapsto g_1`.
 
 ## References
 
-* S. Leslie, *The endoscopic fundamental lemma for unitary Friedberg–Jacquet periods*,
+* S. Leslie, _The endoscopic fundamental lemma for unitary Friedberg–Jacquet periods_,
   Ann. of Math. 201 (2025), 551–645, arXiv:1911.07907, §2.1, Lemma 2.3.
-* S. Leslie, *Endoscopy for unitary symmetric spaces*, arXiv:1910.09685, §3, Lemma 3.6.
+* S. Leslie, _Endoscopy for unitary symmetric spaces_, arXiv:1910.09685, §3, Lemma 3.6.
 -/
 
 public section
@@ -66,7 +69,7 @@ variable (H₁ : SignedHermitianSpace K V₁ σ ε) (H₂ : SignedHermitianSpace
 
 /-! ### The fibres of the contraction -/
 
-/-- The contraction is invariant under the right action of `U(W₂)`: `r₁(X u) = r₁(X)`. -/
+/-- The contraction is invariant under the right action of $`U(W_2)`: $`r_1(X u) = r_1(X)`. -/
 @[simp]
 theorem leftContraction_comp_isometryGroup (X : V₂ →ₗ[K] V₁) (u : H₂.form.isometryGroup) :
     leftContraction H₁ H₂ (X ∘ₗ (u : V₂ ≃ₗ[K] V₂).toLinearMap) = leftContraction H₁ H₂ X := by
@@ -78,8 +81,8 @@ theorem leftContraction_comp_isometryGroup (X : V₂ →ₗ[K] V₁) (u : H₂.f
   rw [hX, leftContraction_homRepresentation]
   simp [LinearEquiv.one_eq_refl]
 
-/-- Two invertible maps `X, Y : W₂ ≃ W₁` have the same contraction exactly when `X⁻¹ Y` lies in
-the unitary group `U(W₂)`. -/
+/-- Two invertible maps $`X, Y : W_2 \simeq W_1` have the same contraction exactly when $`X^{-1} Y`
+lies in the unitary group $`U(W_2)`. -/
 theorem leftContraction_eq_leftContraction_iff (X Y : V₂ ≃ₗ[K] V₁) :
     leftContraction H₁ H₂ X = leftContraction H₁ H₂ Y ↔
       Y.trans X.symm ∈ H₂.form.isometryGroup := by
@@ -99,10 +102,10 @@ theorem leftContraction_eq_leftContraction_iff (X Y : V₂ ≃ₗ[K] V₁) :
       LinearMap.ext fun v ↦ by simp
     rw [hY, leftContraction_comp_isometryGroup]
 
-/-- **The contraction torsor.** For an invertible map `X : W₂ ≃ W₁`, the orbit map `u ↦ X u` is a
-bijection from the unitary group `U(W₂)` onto the invertible maps with the same contraction as
-`X`: the right action of `U(W₂)` on each fibre of `r₁` over the invertible maps is free and
-transitive. -/
+/-- *The contraction torsor.* For an invertible map $`X : W_2 \simeq W_1`, the orbit map
+$`u \mapsto X u` is a bijection from the unitary group $`U(W_2)` onto the invertible maps with the
+same contraction as {lean}`X`: the right action of $`U(W_2)` on each fibre of $`r_1` over the
+invertible maps is free and transitive. -/
 noncomputable def leftContractionFiberEquiv (X : V₂ ≃ₗ[K] V₁) :
     H₂.form.isometryGroup ≃
       {Y : V₂ ≃ₗ[K] V₁ // leftContraction H₁ H₂ Y = leftContraction H₁ H₂ X} where
@@ -126,7 +129,7 @@ theorem coe_leftContractionFiberEquiv_symm_apply (X : V₂ ≃ₗ[K] V₁)
 
 /-! ### The image of the contraction -/
 
-/-- The contraction `r₁(X)` of an invertible map `X : W₂ ≃ W₁` is invertible. -/
+/-- The contraction $`r_1(X)` of an invertible map $`X : W_2 \simeq W_1` is invertible. -/
 theorem bijective_leftContraction (X : V₂ ≃ₗ[K] V₁) :
     Function.Bijective (leftContraction H₁ H₂ X) := by
   have := X.finiteDimensional
@@ -135,12 +138,13 @@ theorem bijective_leftContraction (X : V₂ ≃ₗ[K] V₁) :
   · simp
   · simp
 
-/-- **The image of the contraction.** Let `a` be a self-adjoint automorphism of `W₁` and
-`y = -a⁻¹`. Then `y` is the contraction `r₁(X)` of an invertible map `X : W₂ ≃ W₁` exactly when
-`h₂` is isometric to the twist `h₁(·, a ·) = -h₁(·, y⁻¹ ·)` of `h₁`; such an `X` is then an
-isometry from `h₂` onto that twist. Every invertible self-adjoint `y` is of this form, with
-`a = -y⁻¹` self-adjoint since the adjoint is linear and the inverse of a self-adjoint automorphism
-is self-adjoint (`TauCeti.signedHermitianAdjoint_symm_of_signedHermitianAdjoint_eq`). -/
+/-- *The image of the contraction.* Let {lean}`a` be a self-adjoint automorphism of $`W_1` and
+$`y = -a^{-1}`. Then $`y` is the contraction $`r_1(X)` of an invertible map $`X : W_2 \simeq W_1`
+exactly when $`h_2` is isometric to the twist $`h_1(\cdot, a \cdot) = -h_1(\cdot, y^{-1} \cdot)` of
+$`h_1`; such an $`X` is then an isometry from $`h_2` onto that twist. Every invertible self-adjoint
+$`y` is of this form, with $`a = -y^{-1}` self-adjoint since the adjoint is linear and the inverse
+of a self-adjoint automorphism is self-adjoint
+({name}`TauCeti.signedHermitianAdjoint_symm_of_signedHermitianAdjoint_eq`). -/
 theorem exists_leftContraction_eq_neg_symm_iff_equivalent [FiniteDimensional K V₁]
     (a : V₁ ≃ₗ[K] V₁)
     (ha : signedHermitianAdjoint H₁ a = a) :
@@ -169,7 +173,8 @@ theorem exists_leftContraction_eq_neg_symm_iff_equivalent [FiniteDimensional K V
 
 /-! ### Stabilizers -/
 
-/-- An element `t ∈ U(W₁)` stabilizes `r₁(X)` under conjugation exactly when `r₁(t X) = r₁(X)`. -/
+/-- An element $`t \in U(W_1)` stabilizes $`r_1(X)` under conjugation exactly when
+$`r_1(t X) = r_1(X)`. -/
 private theorem leftContraction_trans_eq_iff (X : V₂ ≃ₗ[K] V₁) (t : H₁.form.isometryGroup) :
     leftContraction H₁ H₂ (X.trans (t : V₁ ≃ₗ[K] V₁)) = leftContraction H₁ H₂ X ↔
       t ∈ H₁.conjRepresentation.stabilizer (leftContraction H₁ H₂ X) := by
@@ -179,10 +184,10 @@ private theorem leftContraction_trans_eq_iff (X : V₂ ≃ₗ[K] V₁) (t : H₁
   rw [hX, leftContraction_homRepresentation, Representation.mem_stabilizer,
     SignedHermitianSpace.conjRepresentation_apply]
 
-/-- **Stabilizers and centralizers.** For an invertible map `X : W₂ ≃ W₁`, the projection
-`(g₁, g₂) ↦ g₁` is an isomorphism from the stabilizer `H_X` of `X` in `U(W₁) × U(W₂)` onto the
-centralizer of `r₁(X)` in `U(W₁)`, the stabilizer of `r₁(X)` under conjugation. Its inverse is
-`t ↦ (t, X⁻¹ t X)`. -/
+/-- *Stabilizers and centralizers.* For an invertible map $`X : W_2 \simeq W_1`, the projection
+$`(g_1, g_2) \mapsto g_1` is an isomorphism from the stabilizer $`H_X` of {lean}`X` in
+$`U(W_1) \times U(W_2)` onto the centralizer of $`r_1(X)` in $`U(W_1)`, the stabilizer of $`r_1(X)`
+under conjugation. Its inverse is $`t \mapsto (t, X^{-1} t X)`. -/
 noncomputable def stabilizerEquivStabilizerLeftContraction (X : V₂ ≃ₗ[K] V₁) :
     (homRepresentation H₁ H₂).stabilizer (X : V₂ →ₗ[K] V₁) ≃*
       H₁.conjRepresentation.stabilizer (leftContraction H₁ H₂ X) where
@@ -216,7 +221,7 @@ theorem fst_stabilizerEquivStabilizerLeftContraction_symm_apply (X : V₂ ≃ₗ
     ((stabilizerEquivStabilizerLeftContraction H₁ H₂ X).symm t).val.fst = t :=
   (rfl)
 
-/-- The second component of the inverse of `H_X ≃ T_{r₁(X)}` is `X⁻¹ t X`. -/
+/-- The second component of the inverse of $`H_X \simeq T_{r_1(X)}` is $`X^{-1} t X`. -/
 @[simp]
 theorem coe_snd_stabilizerEquivStabilizerLeftContraction_symm_apply (X : V₂ ≃ₗ[K] V₁)
     (t : H₁.conjRepresentation.stabilizer (leftContraction H₁ H₂ X)) :

@@ -8,67 +8,80 @@ module
 public import TauCeti.RepresentationTheory.GL2.CompactCartan
 public import TauCeti.Algebra.Lie.Sl2.Coordinates
 public import TauCeti.LinearAlgebra.Finsupp.Supported
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `𝔤𝔩₂(ℂ)`-module of all compact weights
+# The $`\mathfrak{gl}_2(\mathbb{C})`-module of all compact weights
 
-In the compact Cartan basis `H_c, X_c, Y_c` of `𝔤𝔩₂(ℂ)` (`TauCeti.compactCartanH` and its
-siblings), the formulas
+In the compact Cartan basis $`H_c, X_c, Y_c` of $`\mathfrak{gl}_2(\mathbb{C})`
+({name}`TauCeti.compactCartanH` and its siblings), the formulas
 
-`H_c v_ℓ = ℓ v_ℓ`, `X_c v_ℓ = (k + ℓ) / 2 v_{ℓ + 2}`, `Y_c v_ℓ = (k - ℓ) / 2 v_{ℓ - 2}`,
+$`H_c v_{\mathcal{l}} = \mathcal{l} v_{\mathcal{l}}`,
+$`X_c v_{\mathcal{l}} = (k + \mathcal{l}) / 2 v_{\mathcal{l} + 2}`,
+$`Y_c v_{\mathcal{l}} = (k - \mathcal{l}) / 2 v_{\mathcal{l} - 2}`,
 
-with the identity matrix acting by a scalar `μ`, define a `𝔤𝔩₂(ℂ)`-module structure on the finitely
-supported vectors on *all* weights `ℓ ∈ ℤ`, for every `k μ : ℂ`. This is
-`TauCeti.CompactWeightModule k μ`. Its Lie submodules of vectors supported on a set of weights that
-`X_c` and `Y_c` leave only with coefficient zero (`TauCeti.CompactWeightModule.weightLieSubmodule`)
-give explicit `𝔤𝔩₂(ℂ)`-modules, such as the discrete series of `GL₂(ℝ)`; the reflection
-`v_ℓ ↦ v_{-ℓ}` preserves such a submodule when its set of weights `S` satisfies `-S = S`.
+with the identity matrix acting by a scalar $`\mu`, define a $`\mathfrak{gl}_2(\mathbb{C})`-module
+structure on the finitely supported vectors on _all_ weights $`\mathcal{l} \in \mathbb{Z}`, for
+every $`k \mu : \mathbb{C}`. This is {forward_lean}`TauCeti.CompactWeightModule k μ`. Its Lie
+submodules of vectors supported on a set of weights that $`X_c` and $`Y_c` leave only with
+coefficient zero ({forward}`TauCeti.CompactWeightModule.weightLieSubmodule`) give explicit
+$`\mathfrak{gl}_2(\mathbb{C})`-modules, such as the discrete series of
+$`\operatorname{GL}_2(\mathbb{R})`; the reflection $`v_{\mathcal{l}} \mapsto v_{-\mathcal{l}}`
+preserves such a submodule when its set of weights $`S` satisfies $`-S = S`.
 
 ## Main definitions
 
-* `TauCeti.compactRep k μ`: the Lie algebra homomorphism `𝔤𝔩₂(ℂ) → End(ℤ →₀ ℂ)` given by the
-  formulas above, and `TauCeti.CompactWeightModule k μ`, the resulting module.
-* `TauCeti.CompactWeightModule.weightVector k μ ℓ`: the weight vector `v_ℓ`.
-* `TauCeti.CompactWeightModule.weightLieSubmodule k μ S`: the Lie submodule of the vectors
-  supported on `S`.
-* `TauCeti.CompactWeightModule.reflection k μ`: `v_ℓ ↦ v_{-ℓ}`.
+* {forward_lean}`TauCeti.compactRep k μ`: the Lie algebra homomorphism from
+  $`\mathfrak{gl}_2(\mathbb{C})` to {lean}`Module.End ℂ (ℤ →₀ ℂ)` given by the formulas above, and
+  {forward_lean}`TauCeti.CompactWeightModule k μ`, the resulting module.
+* {forward_lean}`TauCeti.CompactWeightModule.weightVector k μ ℓ`: the weight vector
+  $`v_{\mathcal{l}}`.
+* {forward_lean}`TauCeti.CompactWeightModule.weightLieSubmodule k μ S`: the Lie submodule of the
+  vectors supported on $`S`.
+* {forward_lean}`TauCeti.CompactWeightModule.reflection k μ`:
+  $`v_{\mathcal{l}} \mapsto v_{-\mathcal{l}}`.
 
 ## Main results
 
-* `TauCeti.lie_compactCartanH_weightVector`, `TauCeti.lie_compactCartanX_weightVector`,
-  `TauCeti.lie_compactCartanY_weightVector`: the normalization above;
-  `TauCeti.lie_gl2RotationGenerator_weightVector`: `J v_ℓ = iℓ v_ℓ`, so that `r_θ = exp(θJ)` acts
-  on `v_ℓ` by `e^{iℓθ}`.
-* `TauCeti.CompactWeightModule.smul_weightVector_mem`: every Lie submodule of
-  `TauCeti.CompactWeightModule k μ` is spanned by weight vectors, since it contains the weight
-  components of its vectors. As `H_c` acts on `v_ℓ` by the distinct scalars `ℓ`, applying
-  `H_c - ℓ` to a vector removes its `ℓ`-component, and an induction on the size of the support
-  finishes.
-* `TauCeti.CompactWeightModule.weightVector_add_two_mul_mem`,
-  `TauCeti.CompactWeightModule.weightVector_sub_two_mul_mem`: a Lie submodule containing `v_ℓ`
-  contains the weight vectors reached from `v_ℓ` by raising or lowering through nonzero
-  coefficients.
-* `TauCeti.CompactWeightModule.eq_bot_or_eq_of_forall_weightVector_mem`: a Lie submodule of a Lie
-  submodule of the vectors supported on `S` is `⊥` or everything as soon as one weight vector of
-  `S` in it brings every weight vector of `S` into it.
-* `TauCeti.CompactWeightModule.one_lie_lieSubmodule`: the central scalar of every Lie submodule of
-  `TauCeti.CompactWeightModule k μ` is `μ`.
-* `TauCeti.CompactWeightModule.gl2Casimir_lieSubmodule`: the Casimir operator of every Lie
-  submodule of `TauCeti.CompactWeightModule k μ` is `k (k - 2) / 4`.
-* `TauCeti.CompactWeightModule.reflection_lie`: the reflection intertwines the action of `M` with
-  that of `A M A⁻¹`; `TauCeti.CompactWeightModule.reflection_mem_weightLieSubmodule_iff`: it maps
-  the vectors supported on `S` onto those supported on `-S`.
+* {forward}`TauCeti.lie_compactCartanH_weightVector`,
+  {forward}`TauCeti.lie_compactCartanX_weightVector`,
+  {forward}`TauCeti.lie_compactCartanY_weightVector`: the normalization above;
+  {forward}`TauCeti.lie_gl2RotationGenerator_weightVector`:
+  $`J v_{\mathcal{l}} = i\mathcal{l} v_{\mathcal{l}}`, so that $`r_\theta = \exp(\theta J)` acts on
+  $`v_{\mathcal{l}}` by $`e^{i\mathcal{l}\theta}`.
+* {forward}`TauCeti.CompactWeightModule.smul_weightVector_mem`: every Lie submodule of
+  {forward_lean}`TauCeti.CompactWeightModule k μ` is spanned by weight vectors, since it contains
+  the weight components of its vectors. As $`H_c` acts on $`v_{\mathcal{l}}` by the distinct scalars
+  $`\mathcal{l}`, applying $`H_c - \mathcal{l}` to a vector removes its $`\mathcal{l}`-component,
+  and an induction on the size of the support finishes.
+* {forward}`TauCeti.CompactWeightModule.weightVector_add_two_mul_mem`,
+  {forward}`TauCeti.CompactWeightModule.weightVector_sub_two_mul_mem`: a Lie submodule containing
+  $`v_{\mathcal{l}}` contains the weight vectors reached from $`v_{\mathcal{l}}` by raising or
+  lowering through nonzero coefficients.
+* {forward}`TauCeti.CompactWeightModule.eq_bot_or_eq_of_forall_weightVector_mem`: a Lie submodule of
+  a Lie submodule of the vectors supported on $`S` is $`\bot` or everything as soon as one weight
+  vector of $`S` in it brings every weight vector of $`S` into it.
+* {forward}`TauCeti.CompactWeightModule.one_lie_lieSubmodule`: the central scalar of every Lie
+  submodule of {forward_lean}`TauCeti.CompactWeightModule k μ` is $`\mu`.
+* {forward}`TauCeti.CompactWeightModule.gl2Casimir_lieSubmodule`: the Casimir operator of every Lie
+  submodule of {forward_lean}`TauCeti.CompactWeightModule k μ` is $`k(k - 2) / 4`.
+* {forward}`TauCeti.CompactWeightModule.reflection_lie`: the reflection intertwines the action of
+  $`M` with that of $`A M A^{-1}`;
+  {forward}`TauCeti.CompactWeightModule.reflection_mem_weightLieSubmodule_iff`: it maps the vectors
+  supported on $`S` onto those supported on $`-S`.
 
 ## Implementation notes
 
-`𝔤𝔩₂(ℂ)` is `Matrix (Fin 2) (Fin 2) ℂ` with the commutator bracket, through the local instance
-`LieRing.ofAssociativeRing`, as elsewhere in Tau Ceti.
+$`\mathfrak{gl}_2(\mathbb{C})` is {lean}`Matrix (Fin 2) (Fin 2) ℂ` with the commutator bracket,
+through the local instance {name}`LieRing.ofAssociativeRing`, as elsewhere in Tau Ceti.
 
 ## References
 
-* A. W. Knapp, *Local Langlands correspondence: the Archimedean case*, in *Motives*, Proc. Sympos.
+* A. W. Knapp, _Local Langlands correspondence: the Archimedean case_, in _Motives_, Proc. Sympos.
   Pure Math. 55, part 2, Amer. Math. Soc., 1994, pp. 393–410, §2, pp. 398–400.
-* W. Casselman, *Representations of SL₂(ℝ)*, lecture notes, §§2, 5–6, pp. 9–11, 17–20.
+* W. Casselman, _Representations of SL₂(ℝ)_, lecture notes, §§2, 5–6, pp. 9–11, 17–20.
 -/
 
 public section
@@ -83,37 +96,39 @@ namespace TauCeti
 
 /-! ### The operators on weight vectors -/
 
-/-- The weight operator `v_ℓ ↦ ℓ v_ℓ` on `ℤ →₀ ℂ`. -/
+/-- The weight operator $`v_{\mathcal{l}} \mapsto \mathcal{l} v_{\mathcal{l}}` on {lean}`ℤ →₀ ℂ`. -/
 def compactWeightOp : Module.End ℂ (ℤ →₀ ℂ) :=
   Finsupp.linearCombination ℂ fun ℓ : ℤ ↦ (ℓ : ℂ) • Finsupp.single ℓ (1 : ℂ)
 
-/-- The raising operator `v_ℓ ↦ (k + ℓ) / 2 v_{ℓ + 2}` on `ℤ →₀ ℂ`. -/
+/-- The raising operator $`v_{\mathcal{l}} \mapsto (k + \mathcal{l}) / 2 v_{\mathcal{l} + 2}` on
+{lean}`ℤ →₀ ℂ`. -/
 def compactRaiseOp (k : ℂ) : Module.End ℂ (ℤ →₀ ℂ) :=
   Finsupp.linearCombination ℂ fun ℓ : ℤ ↦ ((k + ℓ) / 2) • Finsupp.single (ℓ + 2) (1 : ℂ)
 
-/-- The lowering operator `v_ℓ ↦ (k - ℓ) / 2 v_{ℓ - 2}` on `ℤ →₀ ℂ`. -/
+/-- The lowering operator $`v_{\mathcal{l}} \mapsto (k - \mathcal{l}) / 2 v_{\mathcal{l} - 2}` on
+{lean}`ℤ →₀ ℂ`. -/
 def compactLowerOp (k : ℂ) : Module.End ℂ (ℤ →₀ ℂ) :=
   Finsupp.linearCombination ℂ fun ℓ : ℤ ↦ ((k - ℓ) / 2) • Finsupp.single (ℓ - 2) (1 : ℂ)
 
-/-- `H v_ℓ = ℓ v_ℓ`. -/
+/-- $`H v_{\mathcal{l}} = \mathcal{l} v_{\mathcal{l}}`. -/
 @[simp]
 theorem compactWeightOp_single (ℓ : ℤ) :
     compactWeightOp (Finsupp.single ℓ 1) = (ℓ : ℂ) • Finsupp.single ℓ 1 := by
   simp [compactWeightOp]
 
-/-- `X v_ℓ = (k + ℓ) / 2 v_{ℓ + 2}`. -/
+/-- $`X v_{\mathcal{l}} = (k + \mathcal{l}) / 2 v_{\mathcal{l} + 2}`. -/
 @[simp]
 theorem compactRaiseOp_single (k : ℂ) (ℓ : ℤ) :
     compactRaiseOp k (Finsupp.single ℓ 1) = ((k + ℓ) / 2) • Finsupp.single (ℓ + 2) 1 := by
   simp [compactRaiseOp]
 
-/-- `Y v_ℓ = (k - ℓ) / 2 v_{ℓ - 2}`. -/
+/-- $`Y v_{\mathcal{l}} = (k - \mathcal{l}) / 2 v_{\mathcal{l} - 2}`. -/
 @[simp]
 theorem compactLowerOp_single (k : ℂ) (ℓ : ℤ) :
     compactLowerOp k (Finsupp.single ℓ 1) = ((k - ℓ) / 2) • Finsupp.single (ℓ - 2) 1 := by
   simp [compactLowerOp]
 
-/-- The raising and lowering operators satisfy `[X, Y] = H`. -/
+/-- The raising and lowering operators satisfy $`[X, Y] = H`. -/
 theorem lie_compactRaiseOp_compactLowerOp (k : ℂ) :
     ⁅compactRaiseOp k, compactLowerOp k⁆ = compactWeightOp := by
   refine (Ring.lie_def _ _).trans <| Finsupp.lhom_ext' fun ℓ ↦ LinearMap.ext_ring ?_
@@ -124,7 +139,7 @@ theorem lie_compactRaiseOp_compactLowerOp (k : ℂ) :
   push_cast
   ring
 
-/-- `[H, X] = 2 X` for the weight and raising operators. -/
+/-- $`[H, X] = 2 X` for the weight and raising operators. -/
 theorem lie_compactWeightOp_compactRaiseOp (k : ℂ) :
     ⁅compactWeightOp, compactRaiseOp k⁆ = (2 : ℂ) • compactRaiseOp k := by
   refine (Ring.lie_def _ _).trans <| Finsupp.lhom_ext' fun ℓ ↦ LinearMap.ext_ring ?_
@@ -135,7 +150,7 @@ theorem lie_compactWeightOp_compactRaiseOp (k : ℂ) :
   push_cast
   ring
 
-/-- `[H, Y] = -2 Y` for the weight and lowering operators. -/
+/-- $`[H, Y] = -2 Y` for the weight and lowering operators. -/
 theorem lie_compactWeightOp_compactLowerOp (k : ℂ) :
     ⁅compactWeightOp, compactLowerOp k⁆ = -((2 : ℂ) • compactLowerOp k) := by
   refine (Ring.lie_def _ _).trans <| Finsupp.lhom_ext' fun ℓ ↦ LinearMap.ext_ring ?_
@@ -146,7 +161,7 @@ theorem lie_compactWeightOp_compactLowerOp (k : ℂ) :
   push_cast
   ring
 
-/-- The weight, raising and lowering operators form an `sl₂` triple. -/
+/-- The weight, raising and lowering operators form an $`sl_2` triple. -/
 theorem isSl2Triple_compactWeightOp (k : ℂ) :
     IsSl2Triple compactWeightOp (compactRaiseOp k) (compactLowerOp k) where
   h_ne_zero h := by simpa using congr($h (Finsupp.single 1 1))
@@ -154,9 +169,9 @@ theorem isSl2Triple_compactWeightOp (k : ℂ) :
   lie_h_e_nsmul := by rw [lie_compactWeightOp_compactRaiseOp, ofNat_smul_eq_nsmul]
   lie_h_f_nsmul := by rw [lie_compactWeightOp_compactLowerOp, ofNat_smul_eq_nsmul]
 
-/-! ### The representation of `𝔤𝔩₂(ℂ)` on all weights -/
+/-! ### The representation of $`\mathfrak{gl}_2(\mathbb{C})` on all weights -/
 
-/-- The linear map underlying `TauCeti.compactRep`. -/
+/-- The linear map underlying {forward}`TauCeti.compactRep`. -/
 private def compactRepLinear (k μ : ℂ) : Matrix (Fin 2) (Fin 2) ℂ →ₗ[ℂ] Module.End ℂ (ℤ →₀ ℂ) :=
   compactCoordH.smulRight compactWeightOp + compactCoordX.smulRight (compactRaiseOp k) +
     compactCoordY.smulRight (compactLowerOp k) + (μ • compactCoordOne).smulRight 1
@@ -167,9 +182,9 @@ private theorem compactRepLinear_apply (k μ : ℂ) (M : Matrix (Fin 2) (Fin 2) 
         compactCoordY M • compactLowerOp k + (μ * compactCoordOne M) • 1 := by
   simp [compactRepLinear]
 
-/-- The action of `𝔤𝔩₂(ℂ)` on `ℤ →₀ ℂ` in which `H_c`, `X_c`, `Y_c` act by
-`TauCeti.compactWeightOp`, `TauCeti.compactRaiseOp k`, `TauCeti.compactLowerOp k` and the identity
-matrix acts by the scalar `μ`. -/
+/-- The action of $`\mathfrak{gl}_2(\mathbb{C})` on {lean}`ℤ →₀ ℂ` in which $`H_c`, $`X_c`, $`Y_c`
+act by {name}`TauCeti.compactWeightOp`, {lean}`TauCeti.compactRaiseOp k`,
+{lean}`TauCeti.compactLowerOp k` and the identity matrix acts by the scalar {lean}`μ`. -/
 def compactRep (k μ : ℂ) : Matrix (Fin 2) (Fin 2) ℂ →ₗ⁅ℂ⁆ Module.End ℂ (ℤ →₀ ℂ) where
   toLinearMap := compactRepLinear k μ
   map_lie' {M N} := by
@@ -179,41 +194,45 @@ def compactRep (k μ : ℂ) : Matrix (Fin 2) (Fin 2) ℂ →ₗ⁅ℂ⁆ Module.
     rw [(isSl2Triple_compactWeightOp k).lie_smul_add_smul_add_smul_add_smul
       fun x ↦ (Ring.lie_def _ _).trans (by rw [mul_one, one_mul, sub_self])]
 
-/-- `TauCeti.compactRep k μ M` in the compact Cartan coordinates of `M`. -/
+/-- {lean}`TauCeti.compactRep k μ M` in the compact Cartan coordinates of {lean}`M`. -/
 theorem compactRep_apply (k μ : ℂ) (M : Matrix (Fin 2) (Fin 2) ℂ) :
     compactRep k μ M = compactCoordH M • compactWeightOp + compactCoordX M • compactRaiseOp k +
       compactCoordY M • compactLowerOp k + (μ * compactCoordOne M) • 1 :=
   compactRepLinear_apply k μ M
 
-/-- `H_c` acts by the weight operator. -/
+/-- $`H_c` acts by the weight operator. -/
 @[simp]
 theorem compactRep_compactCartanH (k μ : ℂ) : compactRep k μ compactCartanH = compactWeightOp := by
   simp [compactRep_apply]
 
-/-- `X_c` acts by the raising operator. -/
+/-- $`X_c` acts by the raising operator. -/
 @[simp]
 theorem compactRep_compactCartanX (k μ : ℂ) :
     compactRep k μ compactCartanX = compactRaiseOp k := by
   simp [compactRep_apply]
 
-/-- `Y_c` acts by the lowering operator. -/
+/-- $`Y_c` acts by the lowering operator. -/
 @[simp]
 theorem compactRep_compactCartanY (k μ : ℂ) :
     compactRep k μ compactCartanY = compactLowerOp k := by
   simp [compactRep_apply]
 
-/-- The identity matrix acts by `μ`. -/
+/-- The identity matrix acts by {lean}`μ`. -/
 @[simp]
 theorem compactRep_one (k μ : ℂ) : compactRep k μ 1 = μ • 1 := by
   simp [compactRep_apply]
 
 /-! ### The module of all compact weights -/
 
-/-- The `𝔤𝔩₂(ℂ)`-module of finitely supported vectors `∑ c_ℓ v_ℓ` on all compact weights `ℓ ∈ ℤ`,
-with `H_c v_ℓ = ℓ v_ℓ`, `X_c v_ℓ = (k + ℓ) / 2 v_{ℓ + 2}`, `Y_c v_ℓ = (k - ℓ) / 2 v_{ℓ - 2}`, and
-the identity matrix acting by `μ`. For `k : ℕ`, the discrete series `D_k(μ)` is its Lie submodule
-`TauCeti.discreteSeries k μ` on the weights `|ℓ| ≥ k`, `ℓ ≡ k mod 2`. The type synonym is exposed
-because the transported instances need its underlying type. -/
+/-- The $`\mathfrak{gl}_2(\mathbb{C})`-module of finitely supported vectors
+$`\sum c_{\mathcal{l}} v_{\mathcal{l}}` on all compact weights $`\mathcal{l} \in \mathbb{Z}`, with
+$`H_c v_{\mathcal{l}} = \mathcal{l} v_{\mathcal{l}}`,
+$`X_c v_{\mathcal{l}} = (k + \mathcal{l}) / 2 v_{\mathcal{l} + 2}`,
+$`Y_c v_{\mathcal{l}} = (k - \mathcal{l}) / 2 v_{\mathcal{l} - 2}`, and the identity matrix acting
+by $`\mu`. For $`k : \mathbb{N}`, the discrete series $`D_k(\mu)` is its Lie submodule
+$`\operatorname{discreteSeries}(k, \mu)` on the weights $`|\mathcal{l}| \ge k`,
+$`\mathcal{l} \equiv k \pmod 2`. The type synonym is exposed because the transported instances need
+its underlying type. -/
 @[expose]
 def CompactWeightModule (_k _μ : ℂ) : Type := ℤ →₀ ℂ
 
@@ -234,26 +253,28 @@ instance instLieModule : LieModule ℂ (Matrix (Fin 2) (Fin 2) ℂ) (CompactWeig
   LieModule.compLieHom (ℤ →₀ ℂ) (compactRep k μ)
 
 variable (k μ) in
-/-- The coordinates `ℓ ↦ c_ℓ` of a vector `∑ c_ℓ v_ℓ`. -/
+/-- The coordinates $`\mathcal{l} \mapsto c_{\mathcal{l}}` of a vector
+$`\sum c_{\mathcal{l}} v_{\mathcal{l}}`. -/
 def equivFinsupp : CompactWeightModule k μ ≃ₗ[ℂ] (ℤ →₀ ℂ) := LinearEquiv.refl ℂ (ℤ →₀ ℂ)
 
-/-- The bracket of `𝔤𝔩₂(ℂ)` with `TauCeti.CompactWeightModule k μ` is `TauCeti.compactRep k μ`. -/
+/-- The bracket of $`\mathfrak{gl}_2(\mathbb{C})` with {lean}`TauCeti.CompactWeightModule k μ` is
+{lean}`TauCeti.compactRep k μ`. -/
 theorem equivFinsupp_lie (M : Matrix (Fin 2) (Fin 2) ℂ) (v : CompactWeightModule k μ) :
     equivFinsupp k μ ⁅M, v⁆ = compactRep k μ M (equivFinsupp k μ v) :=
   (rfl)
 
 variable (k μ) in
-/-- The weight vector `v_ℓ`. -/
+/-- The weight vector $`v_{\mathcal{l}}`. -/
 def weightVector (ℓ : ℤ) : CompactWeightModule k μ := Finsupp.single ℓ 1
 
-/-- The coordinates of `v_ℓ`. -/
+/-- The coordinates of $`v_{\mathcal{l}}`. -/
 @[simp]
 theorem equivFinsupp_weightVector (ℓ : ℤ) :
     equivFinsupp k μ (weightVector k μ ℓ) = Finsupp.single ℓ 1 :=
   (rfl)
 
 variable (k μ) in
-/-- The weight vectors form a basis of `TauCeti.CompactWeightModule k μ`. -/
+/-- The weight vectors form a basis of {lean}`TauCeti.CompactWeightModule k μ`. -/
 def weightBasis : Module.Basis ℤ ℂ (CompactWeightModule k μ) := Finsupp.basisSingleOne
 
 /-- The basis vectors are the weight vectors. -/
@@ -265,7 +286,7 @@ theorem weightBasis_apply (ℓ : ℤ) : weightBasis k μ ℓ = weightVector k μ
 theorem weightVector_ne_zero (ℓ : ℤ) : weightVector k μ ℓ ≠ 0 :=
   (weightBasis k μ).ne_zero ℓ
 
-/-- The coordinates in the weight basis are `TauCeti.CompactWeightModule.equivFinsupp k μ`. -/
+/-- The coordinates in the weight basis are {lean}`TauCeti.CompactWeightModule.equivFinsupp k μ`. -/
 @[simp]
 theorem weightBasis_repr : (weightBasis k μ).repr = equivFinsupp k μ :=
   (rfl)
@@ -276,7 +297,7 @@ variable {k μ : ℂ}
 
 open CompactWeightModule (weightVector weightBasis weightBasis_apply)
 
-/-- `H_c v_ℓ = ℓ v_ℓ`. -/
+/-- $`H_c v_{\mathcal{l}} = \mathcal{l} v_{\mathcal{l}}`. -/
 @[simp]
 theorem lie_compactCartanH_weightVector (ℓ : ℤ) :
     ⁅compactCartanH, weightVector k μ ℓ⁆ = (ℓ : ℂ) • weightVector k μ ℓ := by
@@ -285,7 +306,7 @@ theorem lie_compactCartanH_weightVector (ℓ : ℤ) :
     CompactWeightModule.equivFinsupp_weightVector, compactRep_compactCartanH,
     compactWeightOp_single]
 
-/-- `X_c v_ℓ = (k + ℓ) / 2 v_{ℓ + 2}`. -/
+/-- $`X_c v_{\mathcal{l}} = (k + \mathcal{l}) / 2 v_{\mathcal{l} + 2}`. -/
 @[simp]
 theorem lie_compactCartanX_weightVector (ℓ : ℤ) :
     ⁅compactCartanX, weightVector k μ ℓ⁆ = ((k + ℓ) / 2) • weightVector k μ (ℓ + 2) := by
@@ -294,7 +315,7 @@ theorem lie_compactCartanX_weightVector (ℓ : ℤ) :
     CompactWeightModule.equivFinsupp_weightVector, CompactWeightModule.equivFinsupp_weightVector,
     compactRep_compactCartanX, compactRaiseOp_single]
 
-/-- `Y_c v_ℓ = (k - ℓ) / 2 v_{ℓ - 2}`. -/
+/-- $`Y_c v_{\mathcal{l}} = (k - \mathcal{l}) / 2 v_{\mathcal{l} - 2}`. -/
 @[simp]
 theorem lie_compactCartanY_weightVector (ℓ : ℤ) :
     ⁅compactCartanY, weightVector k μ ℓ⁆ = ((k - ℓ) / 2) • weightVector k μ (ℓ - 2) := by
@@ -303,7 +324,7 @@ theorem lie_compactCartanY_weightVector (ℓ : ℤ) :
     CompactWeightModule.equivFinsupp_weightVector, CompactWeightModule.equivFinsupp_weightVector,
     compactRep_compactCartanY, compactLowerOp_single]
 
-/-- **The central scalar**: the identity matrix acts by `μ`. -/
+/-- *The central scalar*: the identity matrix acts by {lean}`μ`. -/
 @[simp]
 theorem one_lie_compactWeightModule (v : CompactWeightModule k μ) :
     ⁅(1 : Matrix (Fin 2) (Fin 2) ℂ), v⁆ = μ • v := by
@@ -321,7 +342,8 @@ theorem lie_weightVector (M : Matrix (Fin 2) (Fin 2) ℂ) (ℓ : ℤ) :
     lie_compactCartanY_weightVector, one_lie_compactWeightModule, smul_smul]
   module
 
-/-- `J v_ℓ = iℓ v_ℓ`, the derivative of `r_θ v_ℓ = e^{iℓθ} v_ℓ`. -/
+/-- $`J v_{\mathcal{l}} = i\mathcal{l} v_{\mathcal{l}}`, the derivative of
+$`r_\theta v_{\mathcal{l}} = e^{i\mathcal{l}\theta} v_{\mathcal{l}}`. -/
 theorem lie_gl2RotationGenerator_weightVector (ℓ : ℤ) :
     ⁅gl2RotationGenerator, weightVector k μ ℓ⁆ = (I * ℓ) • weightVector k μ ℓ := by
   have hJ : gl2RotationGenerator = I • compactCartanH := by
@@ -341,7 +363,7 @@ theorem sum_smul_weightVector (v : CompactWeightModule k μ) :
   simp only [weightBasis_apply] at h
   exact h
 
-/-- The coordinates of `H_c v`: `H_c` multiplies the `j`-th coordinate by `j`. -/
+/-- The coordinates of $`H_c v`: $`H_c` multiplies the {lean}`j`-th coordinate by {lean}`j`. -/
 @[simp]
 theorem equivFinsupp_lie_compactCartanH_apply (v : CompactWeightModule k μ) (j : ℤ) :
     equivFinsupp k μ ⁅compactCartanH, v⁆ j = j * equivFinsupp k μ v j := by
@@ -355,8 +377,8 @@ theorem equivFinsupp_lie_compactCartanH_apply (v : CompactWeightModule k μ) (j 
   · rw [mul_comm]
   · rw [Finsupp.notMem_support_iff.mp h, mul_zero]
 
-/-- **Lie submodules are spanned by weight vectors.** The `ℓ`-component of a vector of a Lie
-submodule `N` lies in `N`. -/
+/-- *Lie submodules are spanned by weight vectors.* The {lean}`ℓ`-component of a vector of a Lie
+submodule {lean}`N` lies in {lean}`N`. -/
 theorem smul_weightVector_mem
     {N : LieSubmodule ℂ (Matrix (Fin 2) (Fin 2) ℂ) (CompactWeightModule k μ)}
     {v : CompactWeightModule k μ} (hv : v ∈ N) (ℓ : ℤ) :
@@ -391,7 +413,7 @@ theorem smul_weightVector_mem
   rw [eq_sub_of_add_eq hsum]
   exact sub_mem hv (sum_mem fun j hj ↦ hother j (Finset.ne_of_mem_erase hj))
 
-/-- A weight vector with a nonzero coordinate of a vector of `N` lies in `N`. -/
+/-- A weight vector with a nonzero coordinate of a vector of {lean}`N` lies in {lean}`N`. -/
 theorem weightVector_mem_of_mem
     {N : LieSubmodule ℂ (Matrix (Fin 2) (Fin 2) ℂ) (CompactWeightModule k μ)}
     {v : CompactWeightModule k μ} (hv : v ∈ N) {ℓ : ℤ} (hℓ : equivFinsupp k μ v ℓ ≠ 0) :
@@ -400,8 +422,9 @@ theorem weightVector_mem_of_mem
 
 /-! ### Raising and lowering inside a Lie submodule -/
 
-/-- **Raising inside a Lie submodule**: if `k + ℓ ≠ 0`, so that `X_c v_ℓ` is a nonzero multiple of
-`v_{ℓ + 2}`, a Lie submodule containing `v_ℓ` contains `v_{ℓ + 2}`. -/
+/-- *Raising inside a Lie submodule*: if $`k + \mathcal{l} \ne 0`, so that $`X_c v_{\mathcal{l}}` is
+a nonzero multiple of $`v_{\mathcal{l} + 2}`, a Lie submodule containing $`v_{\mathcal{l}}` contains
+$`v_{\mathcal{l} + 2}`. -/
 theorem weightVector_add_two_mem
     {N : LieSubmodule ℂ (Matrix (Fin 2) (Fin 2) ℂ) (CompactWeightModule k μ)} {ℓ : ℤ}
     (hk : k + ℓ ≠ 0) (h : weightVector k μ ℓ ∈ N) : weightVector k μ (ℓ + 2) ∈ N := by
@@ -409,8 +432,9 @@ theorem weightVector_add_two_mem
   rw [lie_compactCartanX_weightVector] at h'
   exact (N.toSubmodule.smul_mem_iff (div_ne_zero hk two_ne_zero)).mp h'
 
-/-- **Lowering inside a Lie submodule**: if `k - ℓ ≠ 0`, so that `Y_c v_ℓ` is a nonzero multiple
-of `v_{ℓ - 2}`, a Lie submodule containing `v_ℓ` contains `v_{ℓ - 2}`. -/
+/-- *Lowering inside a Lie submodule*: if $`k - \mathcal{l} \ne 0`, so that $`Y_c v_{\mathcal{l}}`
+is a nonzero multiple of $`v_{\mathcal{l} - 2}`, a Lie submodule containing $`v_{\mathcal{l}}`
+contains $`v_{\mathcal{l} - 2}`. -/
 theorem weightVector_sub_two_mem
     {N : LieSubmodule ℂ (Matrix (Fin 2) (Fin 2) ℂ) (CompactWeightModule k μ)} {ℓ : ℤ}
     (hk : k - ℓ ≠ 0) (h : weightVector k μ ℓ ∈ N) : weightVector k μ (ℓ - 2) ∈ N := by
@@ -418,8 +442,8 @@ theorem weightVector_sub_two_mem
   rw [lie_compactCartanY_weightVector] at h'
   exact (N.toSubmodule.smul_mem_iff (div_ne_zero hk two_ne_zero)).mp h'
 
-/-- **Raising `t` times inside a Lie submodule**: if `k + ℓ + 2s ≠ 0` for every `s < t`, a Lie
-submodule containing `v_ℓ` contains `v_{ℓ + 2t}`. -/
+/-- *Raising {lean}`t` times inside a Lie submodule*: if $`k + \mathcal{l} + 2s \ne 0` for every
+$`s < t`, a Lie submodule containing $`v_{\mathcal{l}}` contains $`v_{\mathcal{l} + 2t}`. -/
 theorem weightVector_add_two_mul_mem
     {N : LieSubmodule ℂ (Matrix (Fin 2) (Fin 2) ℂ) (CompactWeightModule k μ)} {ℓ : ℤ} {t : ℕ}
     (hk : ∀ s < t, k + ((ℓ + 2 * s : ℤ) : ℂ) ≠ 0) (h : weightVector k μ ℓ ∈ N) :
@@ -431,8 +455,8 @@ theorem weightVector_add_two_mul_mem
       (ih fun s hs ↦ hk s (Nat.lt_succ_of_lt hs))
     rwa [show ℓ + 2 * (t : ℤ) + 2 = ℓ + 2 * ((t + 1 : ℕ) : ℤ) by push_cast; ring] at this
 
-/-- **Lowering `t` times inside a Lie submodule**: if `k - (ℓ - 2s) ≠ 0` for every `s < t`, a Lie
-submodule containing `v_ℓ` contains `v_{ℓ - 2t}`. -/
+/-- *Lowering {lean}`t` times inside a Lie submodule*: if $`k - (\mathcal{l} - 2s) \ne 0` for every
+$`s < t`, a Lie submodule containing $`v_{\mathcal{l}}` contains $`v_{\mathcal{l} - 2t}`. -/
 theorem weightVector_sub_two_mul_mem
     {N : LieSubmodule ℂ (Matrix (Fin 2) (Fin 2) ℂ) (CompactWeightModule k μ)} {ℓ : ℤ} {t : ℕ}
     (hk : ∀ s < t, k - ((ℓ - 2 * s : ℤ) : ℂ) ≠ 0) (h : weightVector k μ ℓ ∈ N) :
@@ -448,8 +472,8 @@ end CompactWeightModule
 
 /-! ### The Casimir operator and the central scalar -/
 
-/-- **The Casimir operator acts by `k(k - 2)/4`** on every vector of
-`TauCeti.CompactWeightModule k μ`. -/
+/-- *The Casimir operator acts by $`k(k - 2)/4`* on every vector of
+{lean}`TauCeti.CompactWeightModule k μ`. -/
 theorem gl2Casimir_compactWeightModule :
     gl2Casimir (CompactWeightModule k μ) = (k * (k - 2) / 4) • 1 := by
   refine (weightBasis k μ).ext fun ℓ ↦ ?_
@@ -464,8 +488,8 @@ theorem gl2Casimir_compactWeightModule :
 
 namespace CompactWeightModule
 
-/-- The Casimir operator acts by `k(k - 2)/4` on every Lie submodule of
-`TauCeti.CompactWeightModule k μ`. -/
+/-- The Casimir operator acts by $`k(k - 2)/4` on every Lie submodule of
+{lean}`TauCeti.CompactWeightModule k μ`. -/
 theorem gl2Casimir_lieSubmodule
     (N : LieSubmodule ℂ (Matrix (Fin 2) (Fin 2) ℂ) (CompactWeightModule k μ)) (v : N) :
     gl2Casimir N v = (k * (k - 2) / 4) • v := by
@@ -473,7 +497,8 @@ theorem gl2Casimir_lieSubmodule
   rw [coe_gl2Casimir_lieSubmodule, gl2Casimir_compactWeightModule, LieSubmodule.coe_smul,
     LinearMap.smul_apply, one_apply_eq_self]
 
-/-- The identity matrix acts by `μ` on every Lie submodule of `TauCeti.CompactWeightModule k μ`. -/
+/-- The identity matrix acts by {lean}`μ` on every Lie submodule of
+{lean}`TauCeti.CompactWeightModule k μ`. -/
 theorem one_lie_lieSubmodule
     (N : LieSubmodule ℂ (Matrix (Fin 2) (Fin 2) ℂ) (CompactWeightModule k μ)) (v : N) :
     ⁅(1 : Matrix (Fin 2) (Fin 2) ℂ), v⁆ = μ • v := by
@@ -483,8 +508,8 @@ theorem one_lie_lieSubmodule
 /-! ### Lie submodules spanned by weight vectors -/
 
 variable (k μ) in
-/-- The Lie submodule of `TauCeti.CompactWeightModule k μ` of the vectors supported on a set `S` of
-weights that `X_c` and `Y_c` leave only with coefficient zero. -/
+/-- The Lie submodule of {lean}`TauCeti.CompactWeightModule k μ` of the vectors supported on a set
+{lean}`S` of weights that $`X_c` and $`Y_c` leave only with coefficient zero. -/
 def weightLieSubmodule (S : Set ℤ) (hX : ∀ ℓ ∈ S, ℓ + 2 ∉ S → k + ℓ = 0)
     (hY : ∀ ℓ ∈ S, ℓ - 2 ∉ S → k - ℓ = 0) :
     LieSubmodule ℂ (Matrix (Fin 2) (Fin 2) ℂ) (CompactWeightModule k μ) where
@@ -504,30 +529,31 @@ def weightLieSubmodule (S : Set ℤ) (hX : ∀ ℓ ∈ S, ℓ + 2 ∉ S → k + 
     · exact Finsupp.map_mem_supported_of_map_single_eq_smul_single ℂ _ _ (· - 2)
         (compactLowerOp_single k) (fun ℓ hℓ h ↦ by rw [hY ℓ hℓ h, zero_div]) hv
 
-/-- The underlying submodule of `TauCeti.CompactWeightModule.weightLieSubmodule`. -/
+/-- The underlying submodule of {name}`TauCeti.CompactWeightModule.weightLieSubmodule`. -/
 theorem toSubmodule_weightLieSubmodule {S : Set ℤ} {hX : ∀ ℓ ∈ S, ℓ + 2 ∉ S → k + ℓ = 0}
     {hY : ∀ ℓ ∈ S, ℓ - 2 ∉ S → k - ℓ = 0} :
     (weightLieSubmodule k μ S hX hY).toSubmodule =
       (Finsupp.supported ℂ ℂ S).comap (CompactWeightModule.equivFinsupp k μ).toLinearMap :=
   (rfl)
 
-/-- Membership in `TauCeti.CompactWeightModule.weightLieSubmodule`: the coordinates are supported
-on `S`. -/
+/-- Membership in {name}`TauCeti.CompactWeightModule.weightLieSubmodule`: the coordinates are
+supported on {lean}`S`. -/
 theorem mem_weightLieSubmodule {S : Set ℤ} {hX : ∀ ℓ ∈ S, ℓ + 2 ∉ S → k + ℓ = 0}
     {hY : ∀ ℓ ∈ S, ℓ - 2 ∉ S → k - ℓ = 0} {v : CompactWeightModule k μ} :
     v ∈ weightLieSubmodule k μ S hX hY ↔
       CompactWeightModule.equivFinsupp k μ v ∈ Finsupp.supported ℂ ℂ S :=
   Iff.rfl
 
-/-- `v_ℓ` lies in the Lie submodule of a set of weights containing `ℓ`. -/
+/-- $`v_{\mathcal{l}}` lies in the Lie submodule of a set of weights containing {lean}`ℓ`. -/
 theorem weightVector_mem_weightLieSubmodule {S : Set ℤ} {hX : ∀ ℓ ∈ S, ℓ + 2 ∉ S → k + ℓ = 0}
     {hY : ∀ ℓ ∈ S, ℓ - 2 ∉ S → k - ℓ = 0} {ℓ : ℤ} (hℓ : ℓ ∈ S) :
     weightVector k μ ℓ ∈ weightLieSubmodule k μ S hX hY :=
   mem_weightLieSubmodule.2 (Finsupp.single_mem_supported ℂ _ hℓ)
 
-/-- **Irreducibility of a Lie submodule spanned by weight vectors.** Let `L` be a Lie submodule of
-the vectors supported on a set `S` of weights. If one weight vector of `S` in a Lie submodule `N`
-brings every weight vector of `S` into `N`, then a Lie submodule `N ≤ L` is `⊥` or `L`. -/
+/-- *Irreducibility of a Lie submodule spanned by weight vectors.* Let {lean}`L` be a Lie submodule
+of the vectors supported on a set {lean}`S` of weights. If one weight vector of {lean}`S` in a Lie
+submodule {lean}`N` brings every weight vector of {lean}`S` into {lean}`N`, then a Lie submodule
+$`N \le L` is $`\bot` or {lean}`L`. -/
 theorem eq_bot_or_eq_of_forall_weightVector_mem {S : Set ℤ}
     {L N : LieSubmodule ℂ (Matrix (Fin 2) (Fin 2) ℂ) (CompactWeightModule k μ)}
     (hL : ∀ v, v ∈ L ↔ equivFinsupp k μ v ∈ Finsupp.supported ℂ ℂ S) (hN : N ≤ L)
@@ -555,12 +581,13 @@ namespace CompactWeightModule
 /-! ### The reflection -/
 
 variable (k μ) in
-/-- The **reflection** `v_ℓ ↦ v_{-ℓ}`, the action of `A = diag(1, -1)`, which interchanges the two
-rays of `D_k(μ)`. -/
+/-- The *reflection* $`v_{\mathcal{l}} \mapsto v_{-\mathcal{l}}`, the action of
+$`A = \operatorname{diag}(1, -1)`, which interchanges the two rays of $`D_k(\mu)`. -/
 def reflection : CompactWeightModule k μ ≃ₗ[ℂ] CompactWeightModule k μ :=
   Finsupp.domLCongr (Equiv.neg ℤ)
 
-/-- The coordinates of the reflection of `v` are those of `v` at the opposite weights. -/
+/-- The coordinates of the reflection of {lean}`v` are those of {lean}`v` at the opposite weights.
+-/
 @[simp]
 theorem equivFinsupp_reflection_apply (v : CompactWeightModule k μ) (ℓ : ℤ) :
     equivFinsupp k μ (reflection k μ v) ℓ = equivFinsupp k μ v (-ℓ) :=
@@ -569,7 +596,7 @@ theorem equivFinsupp_reflection_apply (v : CompactWeightModule k μ) (ℓ : ℤ)
   -- `Finsupp.equivMapDomain_apply`.
   Finsupp.equivMapDomain_apply (Equiv.neg ℤ) (equivFinsupp k μ v) ℓ
 
-/-- The reflection sends `v_ℓ` to `v_{-ℓ}`. -/
+/-- The reflection sends $`v_{\mathcal{l}}` to $`v_{-\mathcal{l}}`. -/
 @[simp]
 theorem reflection_weightVector (ℓ : ℤ) :
     reflection k μ (weightVector k μ ℓ) = weightVector k μ (-ℓ) :=
@@ -588,8 +615,9 @@ theorem reflection_reflection (v : CompactWeightModule k μ) :
 theorem reflection_symm : (reflection k μ).symm = reflection k μ :=
   LinearEquiv.ext fun v ↦ (reflection k μ).symm_apply_eq.2 (reflection_reflection v).symm
 
-/-- The reflection intertwines the action of `M` with that of `A M A⁻¹ = A M A`, `A = diag(1, -1)`
-(`TauCeti.compactCartanReflection_mul_self`): it exchanges `X_c` and `Y_c` and negates `H_c`. -/
+/-- The reflection intertwines the action of {lean}`M` with that of $`A M A^{-1} = A M A`,
+$`A = \operatorname{diag}(1, -1)` ({name}`TauCeti.compactCartanReflection_mul_self`): it exchanges
+$`X_c` and $`Y_c` and negates $`H_c`. -/
 theorem reflection_lie (M : Matrix (Fin 2) (Fin 2) ℂ) (v : CompactWeightModule k μ) :
     reflection k μ ⁅M, v⁆ =
       ⁅compactCartanReflection * M * compactCartanReflection, reflection k μ v⁆ := by
@@ -608,7 +636,7 @@ theorem reflection_lie (M : Matrix (Fin 2) (Fin 2) ℂ) (v : CompactWeightModule
     module
   simpa using congr($h v)
 
-/-- The reflection maps the vectors supported on `S` onto those supported on `-S`. -/
+/-- The reflection maps the vectors supported on {lean}`S` onto those supported on $`-S`. -/
 theorem reflection_mem_weightLieSubmodule_iff {S S' : Set ℤ}
     {hX : ∀ ℓ ∈ S, ℓ + 2 ∉ S → k + ℓ = 0} {hY : ∀ ℓ ∈ S, ℓ - 2 ∉ S → k - ℓ = 0}
     {hX' : ∀ ℓ ∈ S', ℓ + 2 ∉ S' → k + ℓ = 0} {hY' : ∀ ℓ ∈ S', ℓ - 2 ∉ S' → k - ℓ = 0}

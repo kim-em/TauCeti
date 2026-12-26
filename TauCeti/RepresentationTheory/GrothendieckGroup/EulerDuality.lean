@@ -9,49 +9,57 @@ public import TauCeti.Algebra.Category.ModuleCat.CartanMap.ExtEuler
 public import TauCeti.Algebra.Module.ProjectiveCover.Multiplicity
 public import TauCeti.RepresentationTheory.GrothendieckGroup.Cartan.Basic
 import TauCeti.RingTheory.Semisimple.Schur
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective/simple duality for the Euler form
 
-Let `A` be a finite-dimensional algebra over a field `k`, and let `f : P ⟶ S` be a projective
-cover of a simple module. On classes, the Euler form `χ = TauCeti.projectiveExtEuler` between
-`K₀(proj A)` and `G₀(mod A)` is the Hom dimension, so the multiplicity formula
-`dim_k Hom_A(P, M) = [M : S] · dim_k End_A(S)` says that pairing against `[P]` reads the
-Jordan--Hölder coordinate of `S`, scaled by the dimension of the division algebra `End_A(S)`.
+Let $`A` be a finite-dimensional algebra over a field $`k`, and let $`f : P \longrightarrow S` be a
+projective cover of a simple module. On classes, the Euler form
+{forward_lean}`χ = TauCeti.projectiveExtEuler` between $`K_0(\operatorname{proj}(A))` and
+$`G_0(\operatorname{mod}(A))` is the Hom dimension, so the multiplicity formula
+$`\dim_k \operatorname{Hom}_A(P, M) = [M : S] \cdot \dim_k \operatorname{End}_A(S)` says that
+pairing against $`[P]` reads the Jordan--Hölder coordinate of $`S`, scaled by the dimension of the
+division algebra $`\operatorname{End}_A(S)`.
 
-Choose exhaustive families of pairwise nonisomorphic indecomposable projectives `Pᵢ` and simples
-`Sᵢ`, with `Pᵢ ⟶ Sᵢ` a projective cover, and put `dᵢ = dim_k End_A(Sᵢ)`. Then the Euler form and
-the integral multiplicity pairing `⟨-, -⟩ = TauCeti.projectiveSimplePairing` differ exactly by
-these scalars:
+Choose exhaustive families of pairwise nonisomorphic indecomposable projectives $`P_i` and simples
+$`S_i`, with $`P_i \longrightarrow S_i` a projective cover, and put
+$`d_i = \dim_k \operatorname{End}_A(S_i)`. Then the Euler form and the integral multiplicity pairing
+$`\langle -, - \rangle` $`=` {name}`TauCeti.projectiveSimplePairing` differ exactly by these
+scalars:
 
-```text
+```
 χ([Pᵢ], y) = ⟨[Pᵢ], y⟩ · dᵢ,    χ(x, [Sᵢ]) = ⟨x, [Sᵢ]⟩ · dᵢ.
 ```
 
-Every `dᵢ` is positive, so both radicals of `χ` vanish over every field. The multiplicity pairing
-is perfect, but `χ` is perfect only when every `dᵢ = 1`, which is also exactly when `χ` equals the
-multiplicity pairing: the raw Hom dimension computes the multiplicity pairing precisely for
-absolutely simple simples. Over a field that does not split the simple modules, the multiplicity
-coordinate, rather than the Hom dimension, is the perfect pairing. The graded counterpart is
-`TauCeti.gradedProjectiveExtEuler_bijective_iff`.
+Every $`d_i` is positive, so both radicals of $`\chi` vanish over every field. The multiplicity
+pairing is perfect, but $`\chi` is perfect only when every $`d_i = 1`, which is also exactly when
+$`\chi` equals the multiplicity pairing: the raw Hom dimension computes the multiplicity pairing
+precisely for absolutely simple simples. Over a field that does not split the simple modules, the
+multiplicity coordinate, rather than the Hom dimension, is the perfect pairing. The graded
+counterpart is
+{name (scope := "TauCeti.Algebra.Category.GradedModuleCat.CartanMap.Duality")}`TauCeti.gradedProjectiveExtEuler_bijective_iff`.
 
 ## Main results
 
-* `TauCeti.IsProjectiveCover.projectiveExtEuler_of_eq_jordanHolderCoordinate_mul`:
-  `χ([P], y) = [y : S] · dim_k End_A(S)` for a projective cover `P ⟶ S`.
-* `TauCeti.projectiveExtEuler_of_left_eq_projectiveSimplePairing_mul` and
-  `TauCeti.projectiveExtEuler_of_right_eq_projectiveSimplePairing_mul`: the Euler form is the
-  multiplicity pairing scaled by `dᵢ`, against `[Pᵢ]` on the left and `[Sᵢ]` on the right.
-* `TauCeti.projectiveExtEuler_eq_projectiveSimplePairing_iff`: the Euler form is the multiplicity
-  pairing if and only if every simple has one-dimensional endomorphism algebra.
-* `TauCeti.projectiveExtEuler_nondegenerate`: both radicals of the Euler form vanish.
-* `TauCeti.projectiveExtEuler_isPerfPair_iff`: the Euler form is a perfect pairing if and only if
-  every simple has one-dimensional endomorphism algebra.
+* {forward}`TauCeti.IsProjectiveCover.projectiveExtEuler_of_eq_jordanHolderCoordinate_mul`:
+  $`\chi([P], y) = [y : S] \cdot \dim_k \operatorname{End}_A(S)` for a projective cover
+  $`P \longrightarrow S`.
+* {forward}`TauCeti.projectiveExtEuler_of_left_eq_projectiveSimplePairing_mul` and
+  {forward}`TauCeti.projectiveExtEuler_of_right_eq_projectiveSimplePairing_mul`: the Euler form is
+  the multiplicity pairing scaled by $`d_i`, against $`[P_i]` on the left and $`[S_i]` on the right.
+* {forward}`TauCeti.projectiveExtEuler_eq_projectiveSimplePairing_iff`: the Euler form is the
+  multiplicity pairing if and only if every simple has one-dimensional endomorphism algebra.
+* {forward}`TauCeti.projectiveExtEuler_nondegenerate`: both radicals of the Euler form vanish.
+* {forward}`TauCeti.projectiveExtEuler_isPerfPair_iff`: the Euler form is a perfect pairing if and
+  only if every simple has one-dimensional endomorphism algebra.
 
 ## References
 
-* Peter Webb, *A Course in Finite Group Representation Theory*, Chapter 7, Section 7.4,
-  Proposition 7.4.1 and Corollary 7.4.2, for the factor `dim_k End_A(S)` over a general field.
+* Peter Webb, _A Course in Finite Group Representation Theory_, Chapter 7, Section 7.4, Proposition
+  7.4.1 and Corollary 7.4.2, for the factor $`\dim_k \operatorname{End}_A(S)` over a general field.
 * Ibrahim Assem, Daniel Simson and Andrzej Skowroński, *Elements of the Representation Theory of
   Associative Algebras I*, Chapter III, Section 3, for the Euler form and the Cartan matrix over an
   algebraically closed field.
@@ -71,10 +79,11 @@ variable {k : Type*} [Field k] {A : Type u} [Ring A] [Algebra k A] [Module.Finit
 
 /-! ### Pairing against a projective cover -/
 
-/-- **Pairing against a projective cover reads composition multiplicities.** For a projective
-cover `P ⟶ S` of a simple module, `χ([P], y)` is the Jordan--Hölder coordinate of `S` in `y`
-times `dim_k End_A(S)`. On a class `[M]` this is the multiplicity formula
-`dim_k Hom_A(P, M) = [M : S] · dim_k End_A(S)`. -/
+/-- *Pairing against a projective cover reads composition multiplicities.* For a projective cover
+$`P \longrightarrow S` of a simple module, $`\chi([P], y)` is the Jordan--Hölder coordinate of
+{lean}`S` in {lean}`y` times $`\dim_k \operatorname{End}_A(S)`. On a class $`[M]` this is the
+multiplicity formula
+$`\dim_k \operatorname{Hom}_A(P, M) = [M : S] \cdot \dim_k \operatorname{End}_A(S)`. -/
 theorem IsProjectiveCover.projectiveExtEuler_of_eq_jordanHolderCoordinate_mul
     {P : (finiteProjectiveModules A).FullSubcategory} {S : FGModuleCat.{u} A}
     [IsSimpleModule A S] {f : P.obj →ₗ[A] S} (hf : IsProjectiveCover f)
@@ -106,8 +115,8 @@ variable (hSexhaustive : IsExhaustiveSimpleFamily S)
 variable {f : ∀ i, (P i).obj →ₗ[A] S i} (hf : ∀ i, IsProjectiveCover (f i))
 
 include hf in
-/-- **The Euler form against a projective cover is the scaled multiplicity pairing**:
-`χ([Pᵢ], y) = ⟨[Pᵢ], y⟩ · dim_k End_A(Sᵢ)`. -/
+/-- *The Euler form against a projective cover is the scaled multiplicity pairing*:
+$`\chi([P_i], y) = \langle[P_i], y\rangle \cdot \dim_k \operatorname{End}_A(S_i)`. -/
 theorem projectiveExtEuler_of_left_eq_projectiveSimplePairing_mul (i : I)
     (y : ExactK0.{u} (finiteModulesExactStructure A)) :
     projectiveExtEuler k A (ExactK0.of (P i)) y =
@@ -118,9 +127,9 @@ theorem projectiveExtEuler_of_left_eq_projectiveSimplePairing_mul (i : I)
     (hf i).projectiveExtEuler_of_eq_jordanHolderCoordinate_mul]
 
 include hf in
-/-- **The Euler form against a simple class is the scaled multiplicity pairing**:
-`χ(x, [Sᵢ]) = ⟨x, [Sᵢ]⟩ · dim_k End_A(Sᵢ)`. The scalar is attached to the simple `Sᵢ`, so it
-does not depend on the projective class `x`. -/
+/-- *The Euler form against a simple class is the scaled multiplicity pairing*:
+$`\chi(x, [S_i]) = \langle x, [S_i]\rangle \cdot \dim_k \operatorname{End}_A(S_i)`. The scalar is
+attached to the simple $`S_i`, so it does not depend on the projective class {lean}`x`. -/
 theorem projectiveExtEuler_of_right_eq_projectiveSimplePairing_mul
     (x : ExactK0.{u} (finiteProjectiveModulesExactStructure A)) (i : I) :
     projectiveExtEuler k A x (ExactK0.of (S i)) =
@@ -147,9 +156,9 @@ theorem projectiveExtEuler_of_right_eq_projectiveSimplePairing_mul
     LinearMap.flip_apply, smul_eq_mul, mul_comm]
 
 include hf in
-/-- **The Euler form is the multiplicity pairing exactly for absolutely simple simples**:
-`χ = ⟨-, -⟩` if and only if `dim_k End_A(Sᵢ) = 1` for every `i`, for instance over an
-algebraically closed field. -/
+/-- *The Euler form is the multiplicity pairing exactly for absolutely simple simples*:
+$`\chi = \langle-, -\rangle` if and only if $`\dim_k \operatorname{End}_A(S_i) = 1` for every $`i`,
+for instance over an algebraically closed field. -/
 theorem projectiveExtEuler_eq_projectiveSimplePairing_iff :
     projectiveExtEuler k A =
         projectiveSimplePairing P S hind hPnoniso hPexhaustive hSnoniso hSexhaustive ↔
@@ -171,7 +180,8 @@ theorem projectiveExtEuler_eq_projectiveSimplePairing_iff :
 /-! ### Nondegeneracy and perfectness -/
 
 omit [IsArtinianRing A] in
-/-- The scale `dim_k End_A(T)` of a finitely generated simple module is a nonzero integer. -/
+/-- The scale $`\dim_k \operatorname{End}_A(T)` of a finitely generated simple module is a nonzero
+integer. -/
 private theorem finrank_end_ne_zero (T : FGModuleCat.{u} A) [IsSimpleModule A T] :
     (Module.finrank k (Module.End A T) : ℤ) ≠ 0 := by
   have : Module.Finite A T := (ModuleCat.isFG_iff T.obj).mp T.property
@@ -217,8 +227,9 @@ theorem projectiveExtEuler_flip_injective :
   exact mul_right_cancel₀ hd hi
 
 include hind hPnoniso hPexhaustive hSnoniso hSexhaustive hf in
-/-- **Both radicals of the Euler form vanish**, over every field. This does not identify either
-Grothendieck group with the dual of the other; see `TauCeti.projectiveExtEuler_isPerfPair_iff`. -/
+/-- *Both radicals of the Euler form vanish*, over every field. This does not identify either
+Grothendieck group with the dual of the other; see
+{forward}`TauCeti.projectiveExtEuler_isPerfPair_iff`. -/
 theorem projectiveExtEuler_nondegenerate : (projectiveExtEuler k A).Nondegenerate := by
   constructor
   · rw [LinearMap.separatingLeft_iff_ker_eq_bot]
@@ -229,10 +240,11 @@ theorem projectiveExtEuler_nondegenerate : (projectiveExtEuler k A).Nondegenerat
       (projectiveExtEuler_flip_injective P S hind hPnoniso hPexhaustive hSnoniso hSexhaustive hf)
 
 include hind hPnoniso hPexhaustive hSnoniso hSexhaustive hf in
-/-- **The Euler form is perfect exactly for absolutely simple simples**: it identifies either
-Grothendieck group with the integral dual of the other if and only if `dim_k End_A(Sᵢ) = 1` for
-every `i`. Otherwise the coordinate functional of `[Sᵢ]` is not of the form `χ(x, -)`, since
-every value `χ(x, [Sᵢ])` is divisible by `dim_k End_A(Sᵢ)`. -/
+/-- *The Euler form is perfect exactly for absolutely simple simples*: it identifies either
+Grothendieck group with the integral dual of the other if and only if
+$`\dim_k \operatorname{End}_A(S_i) = 1` for every $`i`. Otherwise the coordinate functional of
+$`[S_i]` is not of the form $`\chi(x, -)`, since every value $`\chi(x, [S_i])` is divisible by
+$`\dim_k \operatorname{End}_A(S_i)`. -/
 theorem projectiveExtEuler_isPerfPair_iff :
     (projectiveExtEuler k A).IsPerfPair ↔ ∀ i, Module.finrank k (Module.End A (S i)) = 1 := by
   classical

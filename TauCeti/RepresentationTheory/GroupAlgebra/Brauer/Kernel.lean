@@ -7,41 +7,49 @@ module
 
 public import TauCeti.RepresentationTheory.GroupAlgebra.Brauer.Projection
 import TauCeti.GroupTheory.PGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of the Brauer homomorphism
 
-Let `P` be a `p`-subgroup of a finite group `G` and `R` a commutative semiring of characteristic
-`p`. The Brauer homomorphism `Br_P : R[G]^P → R[C_G(P)]` (`TauCeti.brauerHom`) keeps the
-coefficients on the centralizer `C_G(P)`. Its kernel is the sum of the relative trace ideals
-`R[G]^P_Q = Tr_Q^P(R[G]^Q)` over the proper subgroups `Q < P` (`TauCeti.ker_brauerHom`; Webb,
-Lemma 12.5.3).
+Let $`P` be a $`p`-subgroup of a finite group $`G` and $`R` a commutative semiring of characteristic
+$`p`. The Brauer homomorphism $`\operatorname{Br}_P : R[G]^P \to R[C_G(P)]`
+({name}`TauCeti.brauerHom`) keeps the coefficients on the centralizer $`C_G(P)`. Its kernel is the
+sum of the relative trace ideals $`R[G]^P_Q = \operatorname{Tr}_Q^P(R[G]^Q)` over the proper
+subgroups $`Q < P` ({forward}`TauCeti.ker_brauerHom`; Webb, Lemma 12.5.3).
 
-Both inclusions are coefficient computations. The coefficient of `Tr_Q^P(a)` at `c ∈ C_G(P)` is
-`|P : Q ∩ P|` times that of `a`, which vanishes in characteristic `p` when `P ≰ Q`, in particular
-when `Q < P`. Conversely, an element `x ∈ R[G]^P` has coefficients constant on the
-`P`-conjugacy orbits of `G`. For `g` in its support, outside `C_G(P)` when `Br_P(x) = 0`, the
-orbit sum of `g` is the relative trace of `g` from its stabilizer `Q = P ⊓ C_G(g) < P`
-(`TauCeti.coeff_relTrace_single_inf_centralizer`), so `x` is `x_g` times that trace plus an element
-of `R[G]^P` whose support misses the orbit of `g`, and induction on the support writes `x` as a sum
-of such traces. This direction uses neither the characteristic nor that `P` is a `p`-group.
+Both inclusions are coefficient computations. The coefficient of $`\operatorname{Tr}_Q^P(a)` at
+$`c \in C_G(P)` is $`|P : Q \cap P|` times that of $`a`, which vanishes in characteristic $`p` when
+$`P \not\le Q`, in particular when $`Q < P`. Conversely, an element $`x \in R[G]^P` has coefficients
+constant on the $`P`-conjugacy orbits of $`G`. For $`g` in its support, outside $`C_G(P)` when
+$`\operatorname{Br}_P(x) = 0`, the orbit sum of $`g` is the relative trace of $`g` from its
+stabilizer $`Q = P \sqcap C_G(g) < P` ({name}`TauCeti.coeff_relTrace_single_inf_centralizer`), so
+$`x` is $`x_g` times that trace plus an element of $`R[G]^P` whose support misses the orbit of $`g`,
+and induction on the support writes $`x` as a sum of such traces. This direction uses neither the
+characteristic nor that $`P` is a $`p`-group.
 
-Consequently `Br_P` preserves the augmentation of `P`-invariant elements,
-`ε(Br_P(x)) = ε(x)` (`TauCeti.augmentation_brauerProjection`): the part of `x` off `C_G(P)` is a
-`P`-invariant element with vanishing Brauer projection, so a sum of traces `Tr_Q^P(a)` from
-proper subgroups `Q < P`, each of augmentation `|P : Q| ε(a) = 0`.
+Consequently $`\operatorname{Br}_P` preserves the augmentation of $`P`-invariant elements,
+$`\varepsilon(\operatorname{Br}_P(x)) = \varepsilon(x)`
+({forward}`TauCeti.augmentation_brauerProjection`): the part of $`x` off $`C_G(P)` is a
+$`P`-invariant element with vanishing Brauer projection, so a sum of traces
+$`\operatorname{Tr}_Q^P(a)` from proper subgroups $`Q < P`, each of augmentation
+$`|P : Q| \varepsilon(a) = 0`.
 
 ## Main results
 
-* `TauCeti.brauerProjection_relTrace_eq_zero_of_not_le`: `Br_P` kills `Tr_Q^P(a)` whenever
-  `P ≰ Q`.
-* `TauCeti.brauerProjection_relTrace_eq_zero`: `Br_P` kills `Tr_Q^P(a)` for `Q < P`.
-* `TauCeti.ker_brauerHom`: `ker Br_P = ∑_{Q < P} R[G]^P_Q`.
-* `TauCeti.augmentation_brauerProjection`: `ε(Br_P(x)) = ε(x)` for `x ∈ R[G]^P`.
+* {forward}`TauCeti.brauerProjection_relTrace_eq_zero_of_not_le`: $`\operatorname{Br}_P` kills
+  $`\operatorname{Tr}_Q^P(a)` whenever $`P \not\le Q`.
+* {forward}`TauCeti.brauerProjection_relTrace_eq_zero`: $`\operatorname{Br}_P` kills
+  $`\operatorname{Tr}_Q^P(a)` for $`Q < P`.
+* {forward}`TauCeti.ker_brauerHom`: $`\ker \operatorname{Br}_P = \sum_{Q < P} R[G]^P_Q`.
+* {forward}`TauCeti.augmentation_brauerProjection`:
+  $`\varepsilon(\operatorname{Br}_P(x)) = \varepsilon(x)` for $`x \in R[G]^P`.
 
 ## References
 
-* P. Webb, *A Course in Finite Group Representation Theory*, Lemma 12.5.3, p. 245.
+* P. Webb, _A Course in Finite Group Representation Theory_, Lemma 12.5.3, p. 245.
 -/
 
 public section
@@ -54,9 +62,10 @@ variable {R G : Type*} [CommSemiring R] [Group G]
 
 /-! ### Traces from proper subgroups lie in the kernel -/
 
-/-- **The Brauer projection kills traces from subgroups not containing `P`.** For a `p`-subgroup
-`P` in characteristic `p` and a subgroup `Q` not containing `P`, `Br_P(Tr_Q^P(a)) = 0`, where
-`Tr_Q^P` is the trace from `Q ∩ P`: `|P : Q ∩ P|` is a positive power of `p`. -/
+/-- *The Brauer projection kills traces from subgroups not containing {lean}`P`.* For a
+{lean}`p`-subgroup {lean}`P` in characteristic {lean}`p` and a subgroup {lean}`Q` not containing
+{lean}`P`, $`\operatorname{Br}_P(\operatorname{Tr}_Q^P(a)) = 0`, where $`\operatorname{Tr}_Q^P` is
+the trace from $`Q \cap P`: $`|P : Q \cap P|` is a positive power of {lean}`p`. -/
 theorem brauerProjection_relTrace_eq_zero_of_not_le {p : ℕ} [Fact p.Prime] [CharP R p]
     {Q P : Subgroup G} [(Q.subgroupOf P).FiniteIndex] (hP : IsPGroup p P) (hPQ : ¬ P ≤ Q)
     (a : conjInvariants R Q) :
@@ -65,9 +74,9 @@ theorem brauerProjection_relTrace_eq_zero_of_not_le {p : ℕ} [Fact p.Prime] [Ch
   rw [coeff_brauerProjection, coeff_relTrace_of_mem_centralizer a c.property, nsmul_eq_mul,
     hP.natCast_index_subgroupOf_eq_zero hPQ, zero_mul, coeff_zero, FunLike.coe_zero, Pi.zero_apply]
 
-/-- **The Brauer projection kills traces from proper subgroups.** For a `p`-subgroup `P` in
-characteristic `p` and `Q < P`, `Br_P(Tr_Q^P(a)) = 0`, since `|P : Q|` is a positive power of
-`p`. -/
+/-- *The Brauer projection kills traces from proper subgroups.* For a {lean}`p`-subgroup {lean}`P`
+in characteristic {lean}`p` and $`Q < P`, $`\operatorname{Br}_P(\operatorname{Tr}_Q^P(a)) = 0`,
+since $`|P : Q|` is a positive power of {lean}`p`. -/
 theorem brauerProjection_relTrace_eq_zero {p : ℕ} [Fact p.Prime] [CharP R p] {Q P : Subgroup G}
     [(Q.subgroupOf P).FiniteIndex] (hP : IsPGroup p P) (hQP : Q < P) (a : conjInvariants R Q) :
     brauerProjection P (relTrace R Q P a : MonoidAlgebra R G) = 0 :=
@@ -76,8 +85,9 @@ theorem brauerProjection_relTrace_eq_zero {p : ℕ} [Fact p.Prime] [CharP R p] {
 /-! ### The kernel -/
 
 open scoped Classical in
-/-- An element `x` of `R[G]^P` is the relative trace of `x_g g` from the stabilizer of `g`, plus
-an element of `R[G]^P` with the coefficients of `x` on the `P`-orbit of `g` removed. -/
+/-- An element {lean}`x` of $`R[G]^P` is the relative trace of $`x_g g` from the stabilizer of
+{lean}`g`, plus an element of $`R[G]^P` with the coefficients of {lean}`x` on the {lean}`P`-orbit of
+{lean}`g` removed. -/
 private theorem exists_eq_relTrace_add [Finite G] {P : Subgroup G} (x : conjInvariants R P)
     (g : G) : ∃ x' : conjInvariants R P,
       x = relTrace R (P ⊓ Subgroup.centralizer {g}) P ⟨single g ((x : MonoidAlgebra R G).coeff g),
@@ -113,9 +123,9 @@ private theorem exists_eq_relTrace_add [Finite G] {P : Subgroup G} (x : conjInva
       add_zero, hinv q hq]
   · simp only [orb, ho, ite_false, zero_add]
 
-/-- **Elements with vanishing Brauer projection are sums of traces from proper subgroups.** An
-element of `R[G]^P` whose coefficients on `C_G(P)` vanish lies in `∑_{Q < P} R[G]^P_Q`. This
-holds over any commutative semiring and for any subgroup `P` of a finite group. -/
+/-- *Elements with vanishing Brauer projection are sums of traces from proper subgroups.* An
+element of $`R[G]^P` whose coefficients on $`C_G(P)` vanish lies in $`\sum_{Q < P} R[G]^P_Q`. This
+holds over any commutative semiring and for any subgroup {lean}`P` of a finite group. -/
 theorem mem_iSup_relTraceIdeal_of_brauerProjection_eq_zero [Finite G] {P : Subgroup G}
     (x : conjInvariants R P) (hx : brauerProjection P (x : MonoidAlgebra R G) = 0) :
     x ∈ ⨆ (Q : Subgroup G) (hQ : Q < P), relTraceIdeal R hQ.le := by
@@ -156,9 +166,10 @@ theorem mem_iSup_relTraceIdeal_of_brauerProjection_eq_zero [Finite G] {P : Subgr
   exact add_mem (Submodule.mem_iSup_of_mem _ (Submodule.mem_iSup_of_mem hQ
     (relTrace_mem_relTraceIdeal hQ.le _))) (ih _ hcard x' hBr rfl)
 
-/-- **The kernel of the Brauer homomorphism** (Webb, Lemma 12.5.3). For a `p`-subgroup `P` of a
-finite group `G` in characteristic `p`, the kernel of `Br_P : R[G]^P → R[C_G(P)]` is the sum of
-the relative trace ideals `R[G]^P_Q` over the proper subgroups `Q < P`. -/
+/-- *The kernel of the Brauer homomorphism* (Webb, Lemma 12.5.3). For a {lean}`p`-subgroup {lean}`P`
+of a finite group {lean}`G` in characteristic {lean}`p`, the kernel of
+$`\operatorname{Br}_P : R[G]^P \to R[C_G(P)]` is the sum of the relative trace ideals $`R[G]^P_Q`
+over the proper subgroups $`Q < P`. -/
 theorem ker_brauerHom [Finite G] {p : ℕ} [Fact p.Prime] [CharP R p] {P : Subgroup G}
     (hP : IsPGroup p P) :
     RingHom.ker (brauerHom (R := R) hP :
@@ -174,9 +185,9 @@ theorem ker_brauerHom [Finite G] {p : ℕ} [Fact p.Prime] [CharP R p] {P : Subgr
 
 /-! ### Augmentations -/
 
-/-- **The Brauer projection preserves augmentations.** For a `p`-subgroup `P` of a finite group in
-characteristic `p` and `x ∈ R[G]^P`, the coefficients of `x` on `C_G(P)` have the same sum as all
-the coefficients of `x`. -/
+/-- *The Brauer projection preserves augmentations.* For a {lean}`p`-subgroup {lean}`P` of a finite
+group in characteristic {lean}`p` and $`x \in R[G]^P`, the coefficients of {lean}`x` on $`C_G(P)`
+have the same sum as all the coefficients of {lean}`x`. -/
 theorem augmentation_brauerProjection [Finite G] {p : ℕ} [Fact p.Prime] [CharP R p]
     {P : Subgroup G} (hP : IsPGroup p P) {x : MonoidAlgebra R G} (hx : x ∈ conjInvariants R P) :
     augmentation R (Subgroup.centralizer (P : Set G)) (brauerProjection P x) =
@@ -222,8 +233,8 @@ theorem augmentation_brauerProjection [Finite G] {p : ℕ} [Fact p.Prime] [CharP
   conv_rhs => rw [hxyz]
   rw [map_add, h0, add_zero]
 
-/-- A `P`-invariant element of nonzero augmentation has nonzero Brauer projection at the
-`p`-subgroup `P`. -/
+/-- A {lean}`P`-invariant element of nonzero augmentation has nonzero Brauer projection at the
+{lean}`p`-subgroup {lean}`P`. -/
 theorem brauerProjection_ne_zero_of_augmentation_ne_zero [Finite G] {p : ℕ} [Fact p.Prime]
     [CharP R p] {P : Subgroup G} (hP : IsPGroup p P) {x : MonoidAlgebra R G}
     (hx : x ∈ conjInvariants R P) (hε : augmentation R G x ≠ 0) : brauerProjection P x ≠ 0 :=

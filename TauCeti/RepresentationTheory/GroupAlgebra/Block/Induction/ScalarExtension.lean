@@ -8,32 +8,37 @@ module
 public import TauCeti.RepresentationTheory.CharacterTable.ClassSum.CenterMap
 public import TauCeti.RepresentationTheory.GroupAlgebra.Block.CentralCharacter.Split
 public import TauCeti.RepresentationTheory.GroupAlgebra.Block.Induction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block induction under scalar extension
 
-Let `f : k →+* k'` be a homomorphism of fields, `G` a finite group and `ι : H →* G` injective. Block
-induction `b^G = B` (`TauCeti.IsInducedBlock`) is the same over `k` and over `k'`: if `b^G = B`
-over `k`, then the images satisfy `(f_* b)^G = f_* B` over `k'`, and conversely when `b` has a
-central character over `k`. The central characters over `k'` extend those over `k`
-(`TauCeti.existsUnique_algHom_centerMapRingHom`), restriction of coefficients `z ↦ z_H` commutes
-with `f_*` (`TauCeti.centerComapDomain_centerMapRingHom`), and the images of the class sums span
-`Z(k'[G])` over `k'`, so the defining relation over `k'` reduces to the one over `k`. Conversely,
-if `(f_* b)^G = B'` over `k'`, then `z ↦ λ_b(z_H)` is multiplicative after applying the injective
-`f`, so it is the central character of a block `e_B` of `k[G]` with `b^G = B` and `f_* B = B'`.
+Let a ring homomorphism $`f \colon k \to k'` be a homomorphism of fields, $`G` a finite group and
+the group homomorphism $`\iota \colon H \to G` injective. Block induction $`b^G = B`
+({name}`TauCeti.IsInducedBlock`) is the same over $`k` and over $`k'`: if $`b^G = B` over $`k`, then
+the images satisfy $`(f_* b)^G = f_* B` over $`k'`, and conversely when $`b` has a central character
+over $`k`. The central characters over $`k'` extend those over $`k`
+({name}`TauCeti.existsUnique_algHom_centerMapRingHom`), restriction of coefficients $`z \mapsto z_H`
+commutes with $`f_*` ({forward}`TauCeti.centerComapDomain_centerMapRingHom`), and the images of the
+class sums span $`Z(k'[G])` over $`k'`, so the defining relation over $`k'` reduces to the one over
+$`k`. Conversely, if $`(f_* b)^G = B'` over $`k'`, then $`z \mapsto \lambda_b(z_H)` is
+multiplicative after applying the injective $`f`, so it is the central character of a block $`e_B`
+of $`k[G]` with $`b^G = B` and $`f_* B = B'`.
 
 ## Main results
 
-* `TauCeti.IsInducedBlock.centerMapRingHom`: `b^G = B` over `k` gives `(f_* b)^G = f_* B` over
-  `k'`.
-* `TauCeti.IsInducedBlock.exists_isInducedBlock_centerMapRingHom_eq`: if `b` has a central
-  character over `k`, every `(f_* b)^G` over `k'` is the image of `b^G` over `k`.
-* `TauCeti.isInducedBlock_centerMapRingHom_iff`: the converse of the first, for blocks `b` with
-  central characters.
+* {forward}`TauCeti.IsInducedBlock.centerMapRingHom`: $`b^G = B` over $`k` gives
+  $`(f_* b)^G = f_* B` over $`k'`.
+* {forward}`TauCeti.IsInducedBlock.exists_isInducedBlock_centerMapRingHom_eq`: if $`b` has a central
+  character over $`k`, every $`(f_* b)^G` over $`k'` is the image of $`b^G` over $`k`.
+* {forward}`TauCeti.isInducedBlock_centerMapRingHom_iff`: the converse of the first, for blocks $`b`
+  with central characters.
 
 ## References
 
-* B. Sambale, *Blocks of Finite Groups and Their Invariants*, Lecture Notes in Mathematics 2127,
+* B. Sambale, _Blocks of Finite Groups and Their Invariants_, Lecture Notes in Mathematics 2127,
   Definition 1.10 and Proposition 1.11, p. 16.
 -/
 
@@ -47,8 +52,8 @@ section Restriction
 
 variable {R S G H : Type*} [CommSemiring R] [CommSemiring S] [Group G] [Group H]
 
-/-- Restriction of coefficients on centres commutes with scalar extension: `(f_* z)_H = f_*(z_H)`
-for `z ∈ Z(R[G])`. -/
+/-- Restriction of coefficients on centres commutes with scalar extension: $`(f_* z)_H = f_*(z_H)`
+for $`z \in Z(R[G])`. -/
 @[simp]
 theorem centerComapDomain_centerMapRingHom (f : R →+* S) (ι : H →* G)
     (hι : Function.Injective ι) (z : Subalgebra.center R (MonoidAlgebra R G)) :
@@ -64,8 +69,8 @@ variable {k k' G H : Type*} [Field k] [Field k'] [Group G] [Group H] [Finite G]
 
 variable {ι : H →* G} {hι : Function.Injective ι}
 
-/-- **Block induction survives scalar extension.** For a homomorphism of fields `f : k →+* k'`, if
-`b^G = B` over `k`, then the images satisfy `(f_* b)^G = f_* B` over `k'`. -/
+/-- *Block induction survives scalar extension.* For a homomorphism of fields {lean}`f : k →+* k'`,
+if $`b^G = B` over {lean}`k`, then the images satisfy $`(f_* b)^G = f_* B` over {lean}`k'`. -/
 theorem IsInducedBlock.centerMapRingHom (f : k →+* k')
     {b : Subalgebra.center k (MonoidAlgebra k H)} {B : Subalgebra.center k (MonoidAlgebra k G)}
     (h : IsInducedBlock k ι hι b B) :
@@ -85,10 +90,10 @@ theorem IsInducedBlock.centerMapRingHom (f : k →+* k')
       simp [hψ', hrel, hφ'])
   exact LinearMap.congr_fun hext z
 
-/-- **Block induction descends along scalar extension.** Let `f : k →+* k'` be a homomorphism of
-fields and `e_b` a block idempotent of `k[H]` with a central character `φ` over `k`. If
-`(f_* b)^G = B'` over `k'`, then `B'` is the image `f_* B` of a block `e_B` of `k[G]` with
-`b^G = B` over `k`. -/
+/-- *Block induction descends along scalar extension.* Let {lean}`f : k →+* k'` be a homomorphism of
+fields and $`e_b` a block idempotent of $`k[H]` with a central character {lean}`φ` over {lean}`k`.
+If $`(f_* b)^G = B'` over {lean}`k'`, then {lean}`B'` is the image $`f_* B` of a block $`e_B` of
+$`k[G]` with $`b^G = B` over {lean}`k`. -/
 theorem IsInducedBlock.exists_isInducedBlock_centerMapRingHom_eq (f : k →+* k')
     {b : Subalgebra.center k (MonoidAlgebra k H)} (hb : IsBlockIdempotent b)
     {φ : Subalgebra.center k (MonoidAlgebra k H) →ₐ[k] k} (hφ : φ b = 1)
@@ -108,9 +113,10 @@ theorem IsInducedBlock.exists_isInducedBlock_centerMapRingHom_eq (f : k →+* k'
   have h := IsInducedBlock.of_apply_eq hb hB hφ hψ fun _ => rfl
   exact ⟨B, h, (h.centerMapRingHom f).unique h'⟩
 
-/-- **Block induction is unchanged by scalar extension.** For a homomorphism of fields
-`f : k →+* k'`, a block idempotent `e_b` of `k[H]` with a central character over `k`, and `B` in
-`Z(k[G])`, `b^G = B` over `k` exactly when `(f_* b)^G = f_* B` over `k'`. -/
+/-- *Block induction is unchanged by scalar extension.* For a homomorphism of fields
+{lean}`f : k →+* k'`, a block idempotent $`e_b` of $`k[H]` with a central character over {lean}`k`,
+and {lean}`B` in $`Z(k[G])`, $`b^G = B` over {lean}`k` exactly when $`(f_* b)^G = f_* B` over
+{lean}`k'`. -/
 theorem isInducedBlock_centerMapRingHom_iff (f : k →+* k')
     {b : Subalgebra.center k (MonoidAlgebra k H)} {B : Subalgebra.center k (MonoidAlgebra k G)}
     (hb : IsBlockIdempotent b) {φ : Subalgebra.center k (MonoidAlgebra k H) →ₐ[k] k}

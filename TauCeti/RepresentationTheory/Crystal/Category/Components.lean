@@ -7,30 +7,33 @@ module
 
 public import TauCeti.RepresentationTheory.Crystal.Category.Coproducts
 public import TauCeti.RepresentationTheory.Crystal.Component
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A normal crystal is the coproduct of its connected components
 
-The inclusions `TauCeti.NormalCrystal.componentHom` of the connected components of a normal
-crystal form a coproduct cofan in `TauCeti.NormalCrystalCat P b`. Its comparison with the direct
-sum of the components (`TauCeti.NormalCrystalCat.isColimitSigmaCofan`) is the strict isomorphism
-`TauCeti.NormalCrystal.sigmaComponentsIso`.
+The inclusions {name}`TauCeti.NormalCrystal.componentHom` of the connected components of a normal
+crystal form a coproduct cofan in {name}`TauCeti.NormalCrystalCat` of $`P` and $`b`. Its comparison
+with the direct sum of the components ({name}`TauCeti.NormalCrystalCat.isColimitSigmaCofan`) is the
+strict isomorphism {name}`TauCeti.NormalCrystal.sigmaComponentsIso`.
 
 ## Main definitions
 
-* `TauCeti.NormalCrystalCat.componentCofan`: a normal crystal with the inclusions of its
+* {forward}`TauCeti.NormalCrystalCat.componentCofan`: a normal crystal with the inclusions of its
   connected components.
 
 ## Main results
 
-* `TauCeti.NormalCrystalCat.isColimitComponentCofan`: a normal crystal is the coproduct of its
-  connected components.
-* `TauCeti.NormalCrystalCat.hom_isColimitComponentCofan_desc_apply`: the induced morphism out of
-  the crystal applies, on each element, the given morphism out of its component.
+* {forward}`TauCeti.NormalCrystalCat.isColimitComponentCofan`: a normal crystal is the coproduct of
+  its connected components.
+* {forward}`TauCeti.NormalCrystalCat.hom_isColimitComponentCofan_desc_apply`: the induced morphism
+  out of the crystal applies, on each element, the given morphism out of its component.
 
 ## References
 
-* M. Kashiwara, *On crystal bases*, CMS Conf. Proc. 16 (1995), §7.
+* M. Kashiwara, _On crystal bases_, CMS Conf. Proc. 16 (1995), §7.
 -/
 
 public section
@@ -51,14 +54,14 @@ abbrev componentCofan :
     Cofan fun C : c.crystal.graph.ConnectedComponent ↦ of (c.crystal.component C) :=
   Cofan.mk c fun C ↦ ofHom (c.crystal.componentHom C)
 
-/-- **A normal crystal is the coproduct of its connected components**: it is the direct sum of
-its components through `TauCeti.NormalCrystal.sigmaComponentsIso`. -/
+/-- *A normal crystal is the coproduct of its connected components*: it is the direct sum of
+its components through {name}`TauCeti.NormalCrystal.sigmaComponentsIso`. -/
 def isColimitComponentCofan : IsColimit (componentCofan c) :=
   (isColimitSigmaCofan _).ofIsoColimit
     (Cofan.ext c.crystal.sigmaComponentsIso.toIso fun C ↦ by ext; simp)
 
 /-- The morphism out of a crystal induced by morphisms out of its components applies, on each
-element, the morphism out of its component. The source is pinned to `c` (rather than the
+element, the morphism out of its component. The source is pinned to {lean}`c` (rather than the
 cofan point) so that the left-hand side is in simp normal form. -/
 @[simp]
 theorem hom_isColimitComponentCofan_desc_apply (s : Cofan fun C ↦ of (c.crystal.component C))

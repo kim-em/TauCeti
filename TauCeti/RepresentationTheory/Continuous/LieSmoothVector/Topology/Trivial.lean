@@ -6,24 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Continuous.LieSmoothVector.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth topology of the trivial representation
 
-For the trivial representation of a real Lie group `G` on a normed space `V`, every vector is
-smooth (`ContRepresentation.lieSmoothVectors_trivial`) and every nonempty word acts by zero, so
-every word seminorm is the norm, `P_k = ‖·‖` (`ContRepresentation.wordSeminorm_trivial`). Hence the
-inclusion of the smooth vectors into `V` is an isomorphism of topological vector spaces: the
-smooth topology of the trivial representation is the norm topology.
+For the trivial representation of a real Lie group $`G` on a normed space $`V`, every vector is
+smooth ({name}`ContRepresentation.lieSmoothVectors_trivial`) and every nonempty word acts by zero,
+so every word seminorm is the norm, $`P_k = \|\cdot\|`
+({name}`ContRepresentation.wordSeminorm_trivial`). Hence the inclusion of the smooth vectors into
+$`V` is an isomorphism of topological vector spaces: the smooth topology of the trivial
+representation is the norm topology.
 
 ## Main definitions
 
-* `ContRepresentation.LieSmoothSpace.trivialCLE`: for the trivial representation, the inclusion
-  `LieSmoothSpace I (trivial 𝕜 G V) X ≃L[𝕜] V`.
+* {forward}`ContRepresentation.LieSmoothSpace.trivialCLE`: for the trivial representation, the
+  inclusion a continuous $`\Bbbk`-linear equivalence from
+  $`\operatorname{LieSmoothSpace}(I, \operatorname{trivial}(\Bbbk, G, V), X)` to $`V`.
 
 ## References
 
-* J. Bernstein, B. Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*,
+* J. Bernstein, B. Krötz, _Smooth Fréchet globalizations of Harish-Chandra modules_,
   Israel J. Math. 199 (2014), §§2.1–2.4.
 -/
 
@@ -50,9 +55,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
 variable (𝕜 V) in
-/-- **The smooth topology of the trivial representation is the norm topology.** For the trivial
+/-- *The smooth topology of the trivial representation is the norm topology.* For the trivial
 representation every vector is smooth and every word seminorm is the norm, so the inclusion of
-`LieSmoothSpace I (trivial 𝕜 G V) X` into `V` is an isomorphism of topological vector spaces. -/
+{lean}`LieSmoothSpace I (trivial 𝕜 G V) X` into {lean}`V` is an isomorphism of topological vector
+spaces. -/
 def trivialCLE (X : ι → LeftInvariantDerivation I G) :
     LieSmoothSpace I (trivial 𝕜 G V) X ≃L[𝕜] V where
   toLinearEquiv := (linearEquiv I (trivial 𝕜 G V) X).trans
@@ -67,13 +73,13 @@ def trivialCLE (X : ι → LeftInvariantDerivation I G) :
 
 variable (X : ι → LeftInvariantDerivation I G)
 
-/-- `trivialCLE` is the inclusion of the smooth vectors. -/
+/-- {name}`trivialCLE` is the inclusion of the smooth vectors. -/
 @[simp]
 theorem trivialCLE_apply (v : LieSmoothSpace I (trivial 𝕜 G V) X) :
     trivialCLE 𝕜 V X v = v.toSmooth := by
   simp [trivialCLE, linearEquiv_apply]
 
-/-- The inverse of `trivialCLE` sees every vector as a smooth vector. -/
+/-- The inverse of {name}`trivialCLE` sees every vector as a smooth vector. -/
 @[simp]
 theorem toSmooth_trivialCLE_symm_apply (v : V) :
     ((trivialCLE 𝕜 V X).symm v).toSmooth = v := by

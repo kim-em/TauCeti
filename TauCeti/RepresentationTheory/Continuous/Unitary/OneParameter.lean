@@ -8,16 +8,20 @@ module
 public import TauCeti.Analysis.Semigroups.Group.Unitary
 public import TauCeti.RepresentationTheory.Continuous.OneParameter.Basic
 public import TauCeti.RepresentationTheory.Continuous.Unitary.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitary representations of the real line as unitary C₀-groups
 
-When `π` is a strongly continuous complex unitary representation of `Multiplicative ℝ`, its
-one-parameter group `ContRepresentation.toStronglyContinuousGroup` is unitary,
-`ContRepresentation.IsUnitary.isUnitary_toStronglyContinuousGroup`. This makes the generator
-theory of unitary groups, in particular the self-adjoint Stone generator
-`StronglyContinuousGroup.stoneGenerator` with `π (ofAdd t) = exp (i t H)`, available for unitary
-representations of `ℝ`.
+When $`\pi` is a strongly continuous complex unitary representation of {lean}`Multiplicative ℝ`, its
+one-parameter group {name}`ContRepresentation.toStronglyContinuousGroup` is unitary,
+{forward}`ContRepresentation.IsUnitary.isUnitary_toStronglyContinuousGroup`. This makes the
+generator theory of unitary groups, in particular the self-adjoint Stone generator
+{name (full := TauCeti.Semigroups.StronglyContinuousGroup.stoneGenerator)}`StronglyContinuousGroup.stoneGenerator`
+with $`\pi(\operatorname{ofAdd}(t)) = \exp(i(t, H))`, available for unitary representations of
+$`\mathbb{R}`.
 -/
 
 public section
@@ -27,7 +31,8 @@ open scoped InnerProductSpace
 
 namespace ContRepresentation
 
-/-- The one-parameter group of a strongly continuous unitary representation of `ℝ` is unitary. -/
+/-- The one-parameter group of a strongly continuous unitary representation of $`\mathbb{R}` is
+unitary. -/
 theorem IsUnitary.isUnitary_toStronglyContinuousGroup {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] {π : ContRepresentation ℂ (Multiplicative ℝ) H} (hπ : π.IsUnitary)
     (hc : ∀ v, Continuous fun g => π g v) : (π.toStronglyContinuousGroup hc).IsUnitary :=

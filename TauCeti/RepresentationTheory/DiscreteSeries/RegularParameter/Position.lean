@@ -7,26 +7,34 @@ module
 
 public import TauCeti.RepresentationTheory.DiscreteSeries.RegularParameter.Basic
 import Mathlib.Data.Fintype.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decreasing positions of Harish-Chandra parameters
 
 A doubled Harish-Chandra parameter lists the entries of the strictly decreasing sequence
-`doubledHCParameter n κ e` in some order. This file identifies that order intrinsically:
-the entry `l i` is at position `#{j | l i < l j}`. In particular the permutation of the
-parameter entries is uniquely determined by their values. These positions are the column
-indices of the highest evaluation vector in the coefficient representation of a compact
-unitary group.
+{forward_lean (ns := TauCeti.IsDoubledHCParameter)}`doubledHCParameter n κ e` in some order. This
+file identifies that order intrinsically: the entry $`l(i)` is at position
+$`\#\{j \mid l(i) < l(j)\}`. In particular the permutation of the parameter entries is uniquely
+determined by their values. These positions are the column indices of the highest evaluation vector
+in the coefficient representation of a compact unitary group.
 
 The results include the equivalence with a permutation of the standard parameter and the
 pointwise characterization by decreasing positions. They hold also for the empty index type.
 
-The positional identification `eq_doubledHCParameter_card_filter` follows the statement of
-`[ShortProof]` `New.IsHCParam.eq_hcParameter`, in grh-lean
+The positional identification
+{forward (full := TauCeti.IsDoubledHCParameter.eq_doubledHCParameter_card_filter)}`eq_doubledHCParameter_card_filter`
+follows the statement of the lemma [New.IsHCParam.eq\_hcParameter][grhlean-437], in grh-lean
 (https://github.com/lsernau/grh-lean, commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`),
-`src/Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean`. The proofs here use the strict
-antitonicity of the standard parameter and a finite bijection of its entries.
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]),
+[src/Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean][SmoothAlgebraicForms]. The proofs here
+use the strict antitonicity of the standard parameter and a finite bijection of its entries.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[SmoothAlgebraicForms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean
+[grhlean-437]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/SmoothAlgebraicForms.lean#L437
 -/
 
 public section
@@ -39,7 +47,8 @@ namespace IsDoubledHCParameter
 
 variable {ι : Type*} [Fintype ι] {κ : ℕ → ℕ} {e : ℤ} {l : ι → ℤ}
 
-/-- If `l i` is entry `p` of the standard parameter, exactly `p` entries of `l` exceed it. -/
+/-- If {lean}`l i` is entry {lean}`p` of the standard parameter, exactly {lean}`p` entries of
+{lean}`l` exceed it. -/
 theorem card_filter_lt_eq (h : IsDoubledHCParameter κ e l) (i : ι)
     {p : ℕ} (hi : l i = doubledHCParameter (Fintype.card ι) κ e p) :
     #{j | l i < l j} = p := by
@@ -63,7 +72,7 @@ theorem eq_doubledHCParameter_card_filter (h : IsDoubledHCParameter κ e l) (i :
   rw [h.card_filter_lt_eq i hi]
   exact hi
 
-/-- An entry equals standard entry `p` exactly when its decreasing position is `p`. -/
+/-- An entry equals standard entry {lean}`p` exactly when its decreasing position is {lean}`p`. -/
 theorem card_filter_lt_eq_iff (h : IsDoubledHCParameter κ e l) (i : ι) (p : ℕ) :
     #{j | l i < l j} = p ↔ l i = doubledHCParameter (Fintype.card ι) κ e p := by
   constructor

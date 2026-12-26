@@ -13,29 +13,30 @@ import Mathlib.RepresentationTheory.Rep.Iso
 import Mathlib.LinearAlgebra.Basis.MulOpposite
 import TauCeti.RepresentationTheory.Irreducible
 import TauCeti.RepresentationTheory.Simple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isotypic reconstruction over the full commutant
 
-If the group-algebra module of a finite representation `W` is semisimple and
-isotypic of type `S`, evaluation identifies `Hom(S,W) ⊗_{End(S)} S` with `W`.
-The coefficient ring is the actual categorical `End S`, acting on morphisms by
-precomposition. It need not consist of scalars. In particular the construction
-applies to simple representations over nonsplitting fields, with no assumption
-on the order of the group.
+If the group-algebra module of a finite representation $`W` is semisimple and isotypic of type $`S`,
+evaluation identifies $`\operatorname{Hom}(S,W) \otimes_{\operatorname{End}(S)} S` with $`W`. The
+coefficient ring is the actual categorical $`\operatorname{End} S`, acting on morphisms by
+precomposition. It need not consist of scalars. In particular the construction applies to simple
+representations over nonsplitting fields, with no assumption on the order of the group.
 
-The left endomorphism action on `S` is the explicit `FDRep.endModule`, obtained
-from `Functor.endModule` for the composite forgetful functor to modules. The inverse and its
-naturality are
-characterized by evaluation, independently of the decomposition chosen in the proof.
-For a simple `S`, tensoring a right-commutant module with `S` preserves and reflects
-finite-dimensionality over the ground field; its dimension counts copies of `S`
-using dimension over the full endomorphism division algebra.
+The left endomorphism action on $`S` is the explicit {forward}`FDRep.endModule`, obtained from
+{name (full := CategoryTheory.Functor.endModule)}`Functor.endModule` for the composite forgetful
+functor to modules. The inverse and its naturality are characterized by evaluation, independently of
+the decomposition chosen in the proof. For a simple $`S`, tensoring a right-commutant module with
+$`S` preserves and reflects finite-dimensionality over the ground field; its dimension counts copies
+of $`S` using dimension over the full endomorphism division algebra.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985).
-* Mathlib's `IsIsotypicOfType.linearEquiv_fun` supplies the finite decomposition.
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985).
+* Mathlib's {name}`IsIsotypicOfType.linearEquiv_fun` supplies the finite decomposition.
 -/
 
 public section

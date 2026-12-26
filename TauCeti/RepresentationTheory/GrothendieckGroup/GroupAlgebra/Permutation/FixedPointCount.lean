@@ -7,13 +7,16 @@ module
 
 public import TauCeti.RepresentationTheory.CharacterTable.FixedPointCount
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.LatticeDefect.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Permutation classes from fixed-point counts
 
 This file connects the fixed-point classification of permutation representations to the exact
 Grothendieck group of a group algebra. An equivalence between the permutation representations on
-two finite `G`-sets identifies their classes in `G₀(k[G])`. Equality of all fixed-point counts
+two finite $`G`-sets identifies their classes in $`G_0(k[G])`. Equality of all fixed-point counts
 gives equality of permutation classes over every field: the corresponding integral permutation
 lattices have isomorphic rationalizations, hence equal reduction classes.
 
@@ -25,17 +28,17 @@ and hence equal fixed-point counts.
 
 ## Main results
 
-* `TauCeti.permK0_eq_of_nonempty_equiv_ofMulAction`: equivalent permutation representations have
-  equal exact Grothendieck classes.
-* `TauCeti.permK0_eq_of_forall_natCard_fixedBy_eq`: over every field, equal fixed-point counts give
-  equal permutation classes.
+* {forward}`TauCeti.permK0_eq_of_nonempty_equiv_ofMulAction`: equivalent permutation representations
+  have equal exact Grothendieck classes.
+* {forward}`TauCeti.permK0_eq_of_forall_natCard_fixedBy_eq`: over every field, equal fixed-point
+  counts give equal permutation classes.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Part I, §§2.3 and 3.3.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, second edition,
+* J.-P. Serre, _Linear Representations of Finite Groups_, Part I, §§2.3 and 3.3.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, second edition,
   §VII.3, (7.3.3).
-* J. S. Milne, *Arithmetic Duality Theorems*, second edition, Chapter I, Lemma 2.12.
+* J. S. Milne, _Arithmetic Duality Theorems_, second edition, Chapter I, Lemma 2.12.
 -/
 
 public section
@@ -71,7 +74,7 @@ attribute [local instance] Finsupp.comapSMul Finsupp.comapMulAction
 variable (k : Type u) [Field k] {G X Y : Type u} [Group G]
   [MulAction G X] [MulAction G Y] [Finite X] [Finite Y]
 
-/-- **Over every field, equal fixed-point counts give equal permutation classes.** -/
+/-- *Over every field, equal fixed-point counts give equal permutation classes.* -/
 theorem permK0_eq_of_forall_natCard_fixedBy_eq
     (h : ∀ g : G, Nat.card (fixedBy X g) = Nat.card (fixedBy Y g)) :
     permK0 k G X = permK0 k G Y := by

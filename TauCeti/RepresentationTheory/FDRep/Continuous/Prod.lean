@@ -8,14 +8,18 @@ module
 public import TauCeti.RepresentationTheory.FDRep.Continuous
 public import TauCeti.RepresentationTheory.Continuous.Prod
 public import TauCeti.RepresentationTheory.FDRep.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concrete products as biproducts of continuous finite-dimensional representations
 
-`TauCeti.ContFDRep.ofContRepresentationProdIso` compares the product on representation carriers
-with the categorical biproduct, preserving the actions and allowing different carrier universes.
-This module lifts the `FDRep` product–biproduct isomorphism to `ContFDRep` for use in
-`contRepRing`, and records its compatibility with the forgetful functor.
+{forward}`TauCeti.ContFDRep.ofContRepresentationProdIso` compares the product on representation
+carriers with the categorical biproduct, preserving the actions and allowing different carrier
+universes. This module lifts the {name}`FDRep` product–biproduct isomorphism to
+{forward_lean (ns := TauCeti.ContFDRep)}`ContFDRep` for use in the continuous representation ring,
+and records its compatibility with the forgetful functor.
 
 This supplies the categorical comparison in the direct-sum argument adapted from
 [AtiyahSinger/Analysis/EquivariantIndexOperations.lean][source] in Lean-Atiyah-Singer.

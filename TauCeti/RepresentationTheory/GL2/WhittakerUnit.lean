@@ -15,43 +15,51 @@ public import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.UpperUnitriangu
 import TauCeti.Topology.Algebra.AddChar
 import TauCeti.Topology.Algebra.Group.OpenSubgroup.Compact
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Whittaker unit for `GL₂`
+# The Whittaker unit for $`\operatorname{GL}_2`
 
-Let `K` be a nonarchimedean local field, `G = GL₂(K)`, `U = {!![1, b; 0, 1]}` the
-upper-unitriangular subgroup (`TauCeti.upperUnitriangularGroup (Fin 2) K`) and `e` a continuous
-additive character of `K`, giving the character `θ(!![1, b; 0, 1]) = e(b)` of `U`
-(`TauCeti.whittakerCharacter`). The **Whittaker unit**
-`I_unit` (`TauCeti.whittakerUnit`) is the quotient of `C_c^∞(G, ℂ)` by the span of the functions
-`x ↦ f(u x) - θ(u) f(x)`, with `G` acting by right translation. For a nontrivial `e`, Dor shows
-that it is the unit object of the exotic tensor product of smooth representations of `G`
-(Construction 3.10); that unit property is not proved here.
+Let $`K` be a nonarchimedean local field, $`G = \operatorname{GL}_2(K)`,
+$`U = \left\{\begin{pmatrix} 1 & b \\ 0 & 1 \end{pmatrix}\right\}` the upper-unitriangular subgroup
+({name}`TauCeti.upperUnitriangularGroup` of {lean}`Fin 2` and $`K`) and $`e` a continuous
+additive character of $`K`,
+giving the character $`\theta\left(\begin{pmatrix} 1 & b \\ 0 & 1 \end{pmatrix}\right) = e(b)` of
+$`U` ({forward}`TauCeti.whittakerCharacter`). The *Whittaker unit* $`I_{\mathrm{unit}}`
+({forward}`TauCeti.whittakerUnit`) is the quotient of $`C_c^{\infty}(G, \mathbb{C})` by the span of
+the functions $`x \mapsto f(u x) - \theta(u) f(x)`, with $`G` acting by right translation. For a
+nontrivial $`e`, Dor shows that it is the unit object of the exotic tensor product of smooth
+representations of $`G` (Construction 3.10); that unit property is not proved here.
 
 By the general comparison of twisted coinvariants with compact induction
-(`TauCeti.twistedCoinvariantsEquiv`), `I_unit` is isomorphic to `c-Ind_U^G θ`, the smooth functions
-`W` on `G` with `W(u g) = θ(u) W(g)` and compact support modulo `U`, the isomorphism sending the
-class of `f` to its Whittaker function `g ↦ ∫_U θ(u)⁻¹ f(u g) du` (`TauCeti.whittakerUnitEquiv`).
-This uses that compact open subgroups of `U` have invertible pro-order in `ℂ`, as `ℂ` has
-characteristic zero.
+({name}`TauCeti.twistedCoinvariantsEquiv`), $`I_{\mathrm{unit}}` is isomorphic to
+$`c-\operatorname{Ind}_U^G \theta`, the smooth functions $`W` on $`G` with
+$`W(u g) = \theta(u) W(g)` and compact support modulo $`U`, the isomorphism sending the class of
+$`f` to its Whittaker function $`g \mapsto \int_U \theta(u)^{-1} f(u g) du`
+({forward}`TauCeti.whittakerUnitEquiv`). This uses that compact open subgroups of $`U` have
+invertible pro-order in $`\mathbb{C}`, as $`\mathbb{C}` has characteristic zero.
 
 ## Main definitions
 
-* `TauCeti.whittakerCharacter e`: the character `!![1, b; 0, 1] ↦ e(b)` of the
-  upper-unitriangular subgroup.
-* `TauCeti.whittakerUnit e`: the Whittaker unit `I_unit`.
-* `TauCeti.whittakerUnitEquiv e he μ hμ`: the isomorphism `I_unit ≃ c-Ind_U^G θ`.
+* {forward}`TauCeti.whittakerCharacter` of $`e`: the character
+  $`\begin{pmatrix} 1 & b \\ 0 & 1 \end{pmatrix} \mapsto e(b)` of the upper-unitriangular subgroup.
+* {forward}`TauCeti.whittakerUnit` of $`e`: the Whittaker unit $`I_{\mathrm{unit}}`.
+* {forward}`TauCeti.whittakerUnitEquiv` applied to e, he, μ and hμ: the isomorphism
+  $`I_{\mathrm{unit}} \simeq c-\operatorname{Ind}_U^G \theta`.
 
 ## Main results
 
-* `TauCeti.coe_whittakerCharacter_upperRightHom`: `θ(!![1, b; 0, 1]) = e(b)`.
-* `TauCeti.isSmoothCharacter_whittakerCharacter`: `θ` is smooth.
-* `TauCeti.whittakerUnitEquiv_mk`, `TauCeti.whittakerUnitEquiv_mk_apply`: the isomorphism sends
-  `f` to its Whittaker function.
+* {forward}`TauCeti.coe_whittakerCharacter_upperRightHom`:
+  $`\theta\left(\begin{pmatrix} 1 & b \\ 0 & 1 \end{pmatrix}\right) = e(b)`.
+* {forward}`TauCeti.isSmoothCharacter_whittakerCharacter`: $`\theta` is smooth.
+* {forward}`TauCeti.whittakerUnitEquiv_mk`, {forward}`TauCeti.whittakerUnitEquiv_mk_apply`: the
+  isomorphism sends $`f` to its Whittaker function.
 
 ## References
 
-* Gal Dor, *Exotic Monoidal Structures and Abstractly Automorphic Representations for GL(2)*,
+* Gal Dor, _Exotic Monoidal Structures and Abstractly Automorphic Representations for GL(2)_,
   Forum of Mathematics, Pi 11 (2023), e20, Construction 3.10 and Remark 3.11.
 -/
 
@@ -67,8 +75,9 @@ section Character
 
 variable {R : Type*} [Ring R] (e : AddChar R Circle)
 
-/-- The **Whittaker character** `θ(!![1, b; 0, 1]) = e(b)` of the upper-unitriangular
-subgroup of `GL₂(R)` attached to an additive character `e` of `R`. -/
+/-- The *Whittaker character*
+$`\theta\left(\begin{pmatrix} 1 & b \\ 0 & 1 \end{pmatrix}\right) = e(b)` of the upper-unitriangular
+subgroup of $`\operatorname{GL}_2(R)` attached to an additive character {lean}`e` of {lean}`R`. -/
 def whittakerCharacter : upperUnitriangularGroup (Fin 2) R →* ℂˣ :=
   Circle.toUnits.comp (e.toMonoidHom.comp UpperUnitriangularGroup.finTwoCoord)
 
@@ -77,7 +86,7 @@ theorem coe_whittakerCharacter_apply (u : upperUnitriangularGroup (Fin 2) R) :
     (whittakerCharacter e u : ℂ) = e (((u : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) 0 1) := by
   simp [whittakerCharacter]
 
-/-- The Whittaker character takes the value `e(b)` at `!![1, b; 0, 1]`. -/
+/-- The Whittaker character takes the value $`e(b)` at {lean}`!![1, b; 0, 1]`. -/
 theorem coe_whittakerCharacter_upperRightHom (b : R) :
     (whittakerCharacter e ⟨GeneralLinearGroup.upperRightHom b,
       UpperUnitriangularGroup.upperRightHom_mem_upperUnitriangularGroup b⟩ : ℂ) = e b := by
@@ -105,18 +114,21 @@ section Whittaker
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
   (e : AddChar K Circle)
 
-/-- The **Whittaker unit** `I_unit`: the `θ`-twisted coinvariant quotient of `C_c^∞(GL₂(K), ℂ)`
-by the span of the functions `x ↦ f(u x) - θ(u) f(x)` for `u` upper unitriangular, with `GL₂(K)`
-acting by right translation. For nontrivial `e`, Dor shows that this is the unit of the exotic
-product on smooth representations of `GL₂(K)` (Construction 3.10); that is not proved here. -/
+/-- The *Whittaker unit* $`I_{\mathrm{unit}}`: the $`\theta`-twisted coinvariant quotient of
+$`C_c^{\infty}(\operatorname{GL}_2(K), \mathbb{C})` by the span of the functions
+$`x \mapsto f(u x) - \theta(u) f(x)` for $`u` upper unitriangular, with $`\operatorname{GL}_2(K)`
+acting by right translation. For nontrivial {lean}`e`, Dor shows that this is the unit of the exotic
+product on smooth representations of $`\operatorname{GL}_2(K)` (Construction 3.10); that is not
+proved here. -/
 abbrev whittakerUnit : Representation ℂ (GL (Fin 2) K)
     (compactlySupported ℂ (GL (Fin 2) K) ℂ ⧸
       (twistedCoinvariantsKer (whittakerCharacter e)).toSubmodule) :=
   twistedCoinvariants (whittakerCharacter e)
 
-/-- **The Whittaker unit is compactly induced**: for a continuous additive character `e` and a
-nonzero Haar measure `μ` on the upper-unitriangular subgroup `U`, the integral
-`f ↦ (g ↦ ∫_U θ(u)⁻¹ f(u g) dμ(u))` identifies `I_unit` with `c-Ind_U^{GL₂(K)} θ`. -/
+/-- *The Whittaker unit is compactly induced*: for a continuous additive character {lean}`e` and a
+nonzero Haar measure {lean}`μ` on the upper-unitriangular subgroup $`U`, the integral
+$`f \mapsto \left(g \mapsto \int_U \theta(u)^{-1} f(u g) \, d\mu(u)\right)` identifies
+$`I_{\mathrm{unit}}` with $`c-\operatorname{Ind}_U^{\operatorname{GL}_2(K)} \theta`. -/
 def whittakerUnitEquiv (he : Continuous e)
     (μ : HaarMeasureWithValues ℂ (upperUnitriangularGroup (Fin 2) K)) (hμ : μ ≠ 0) :
     (whittakerUnit e).Equiv
@@ -125,7 +137,7 @@ def whittakerUnitEquiv (he : Continuous e)
     (isSmoothCharacter_whittakerCharacter e he) μ
     (fun _ hU ↦ have := isCompact_iff_compactSpace.mp hU; hasUnitProOrder_of_algebra ℂ) hμ
 
-/-- The class of a test function `f` is sent to its twisted integral over `U`. -/
+/-- The class of a test function {lean}`f` is sent to its twisted integral over $`U`. -/
 @[simp]
 theorem whittakerUnitEquiv_mk (he : Continuous e)
     (μ : HaarMeasureWithValues ℂ (upperUnitriangularGroup (Fin 2) K)) (hμ : μ ≠ 0)
@@ -135,8 +147,8 @@ theorem whittakerUnitEquiv_mk (he : Continuous e)
         (isSmoothCharacter_whittakerCharacter e he) μ f :=
   twistedCoinvariantsEquiv_mk ..
 
-/-- The class of a test function `f` is sent to its Whittaker function
-`g ↦ ∫_U θ(u)⁻¹ f(u g) dμ(u)`. -/
+/-- The class of a test function {lean}`f` is sent to its Whittaker function
+$`g \mapsto \int_U \theta(u)^{-1} f(u g) \, d\mu(u)`. -/
 theorem whittakerUnitEquiv_mk_apply (he : Continuous e)
     (μ : HaarMeasureWithValues ℂ (upperUnitriangularGroup (Fin 2) K)) (hμ : μ ≠ 0)
     (f : compactlySupported ℂ (GL (Fin 2) K) ℂ) (g : GL (Fin 2) K) :

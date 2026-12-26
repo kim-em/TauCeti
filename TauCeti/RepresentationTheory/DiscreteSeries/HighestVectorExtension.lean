@@ -12,65 +12,79 @@ import TauCeti.Analysis.Calculus.FDeriv.Rays
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 import TauCeti.Analysis.Matrix.PrincipalMinorProd
 import TauCeti.RepresentationTheory.DiscreteSeries.LowerLiePart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Holomorphic extension of coefficients of `K`-highest vectors
+# Holomorphic extension of coefficients of $`K`-highest vectors
 
-Let `n` and `Φ` be finite index types, `ε, ε' : n → ℤˣ` sign vectors, and `o : n → ℤ` an
-injective ordering of `n`. For each place `τ : Φ`, let `ρ τ` be a `𝔤𝔩_n`-module on `M τ`, let
-`x τ ∈ M τ` be a `K`-highest vector (`TauCeti.IsKHighest`) of weight `u τ` for the sign blocks of
-`ε'` and the reversed order `-o`, let `c τ` be a continuous coefficient map
-(`TauCeti.DiscreteSeries.IsCoeffMap`) for `ρ τ` with values in a complex normed space `X τ`, and
-let `ℓ` be a continuous multilinear form on `Π τ, X τ`.
+Let $`n` and $`\Phi` be finite index types, $`\varepsilon, \varepsilon' : n \to \mathbb{Z}^x` sign
+vectors, and $`o : n \to \mathbb{Z}` an injective ordering of $`n`. For each place $`\tau : \Phi`,
+let $`\rho \tau` be a $`\mathfrak{gl}_n`-module on $`M \tau`, let $`x \tau \in M \tau` be a
+$`K`-highest vector ({name}`TauCeti.IsKHighest`) of weight $`u \tau` for the sign blocks of
+$`\varepsilon'` and the reversed order $`-o`, let $`c \tau` be a continuous coefficient map
+({name}`TauCeti.DiscreteSeries.IsCoeffMap`) for $`\rho \tau` with values in a complex normed space
+$`X \tau`, and let $`\mathcal{l}` be a continuous multilinear form on $`\Pi \tau, X \tau`.
 
-This file proves that `h ↦ ℓ (fun τ ↦ c τ (h τ) (x τ))` is holomorphic of weight `u` on `U(ε)^Φ`
-in the variant with block-diagonal restriction `ε'`
-(`TauCeti.DiscreteSeries.isHolOfWeight_coeffMap`):
+This file proves that $`h \mapsto \ell(\tau \mapsto c(\tau)(h(\tau))(x(\tau)))` is holomorphic of
+weight $`u` on $`U(\varepsilon)^{\Phi}` in the variant with block-diagonal restriction
+$`\varepsilon'` ({forward}`TauCeti.DiscreteSeries.isHolOfWeight_coeffMap`):
 
-* Any element of `U(ε)` that is upper triangular for `o` is diagonal with entries of modulus one,
-  hence `expU Y` for a purely imaginary diagonal matrix `Y`; integrating the coefficient ODE along
-  `t ↦ expU (t • Y)` shows that `c (h * t) x = Matrix.diagChar u t • c h x`
-  (`TauCeti.DiscreteSeries.coeffMap_mul_blockTriangular`).
-* Therefore `Matrix.diagChar u b • c h x` depends only on the product `h * b`
-  (`TauCeti.DiscreteSeries.diagChar_smul_coeffMap_eq`), giving a well-defined extension `extend τ`
-  on `ε'`-block-diagonal factorizations.
-* In the exponential chart `Z ↦ exp (lowerLiePart ε ε' o 0 Z) * (1 + Z - lowerLiePart ε ε' o 0 Z)`
-  from `TauCeti.DiscreteSeries.exists_eventually_eq_mul_blockTriangularGroup`, the strictly upper
-  triangular part of `lowerLiePart ε ε' o 0 Z` kills `x τ`, so the directional derivative along
-  real rays is `ℂ`-linear; the segment mean-value bound proves complex differentiability of
-  `extend τ`, and finite-dimensional holomorphy gives `AnalyticAt ℂ` for the multilinear pairing.
+* Any element of $`U(\varepsilon)` that is upper triangular for $`o` is diagonal with entries of
+  modulus one, hence $`\operatorname{expU}(Y)` for a purely imaginary diagonal matrix $`Y`;
+  integrating the coefficient ODE along $`t \mapsto \operatorname{expU}(t \cdot Y)` shows that
+  $`c(h \cdot t)(x) = \operatorname{diagChar}(u, t) \cdot c(h)(x)`
+  ({forward}`TauCeti.DiscreteSeries.coeffMap_mul_blockTriangular`).
+* Therefore $`\operatorname{diagChar}(u, b) \cdot c(h)(x)` depends only on the product $`h \cdot b`
+  ({forward}`TauCeti.DiscreteSeries.diagChar_smul_coeffMap_eq`), giving a well-defined extension
+  $`\operatorname{extend}(\tau)` on $`\varepsilon'`-block-diagonal factorizations.
+* In the exponential chart
+  $`Z \mapsto \exp(\operatorname{lowerLiePart}(\varepsilon, \varepsilon', o, 0, Z)) \cdot (1 + Z - \operatorname{lowerLiePart}(\varepsilon, \varepsilon', o, 0, Z))`
+  from {name}`TauCeti.DiscreteSeries.exists_eventually_eq_mul_blockTriangularGroup`, the strictly
+  upper triangular part of $`\operatorname{lowerLiePart}(\varepsilon, \varepsilon', o, 0, Z)` kills
+  $`x \tau`, so the directional derivative along real rays is $`\mathbb{C}`-linear; the segment
+  mean-value bound proves complex differentiability of $`\operatorname{extend}(\tau)`, and
+  finite-dimensional holomorphy gives {name}`AnalyticAt` over ℂ for the multilinear pairing.
 
 ## Main results
 
-* `TauCeti.DiscreteSeries.coeffMap_mul_blockTriangular`: right translation by an `o`-triangular
-  element `t ∈ U(ε)` multiplies `c h x` by `Matrix.diagChar u t`.
-* `TauCeti.DiscreteSeries.diagChar_smul_coeffMap_eq`: `Matrix.diagChar u b • c h x` depends only
-  on `h * b`.
-* `TauCeti.DiscreteSeries.isHolOfWeight_coeffMap`: `h ↦ ℓ (fun τ ↦ c τ (h τ) (x τ))` is
-  holomorphic of weight `u` (`TauCeti.DiscreteSeries.IsHolOfWeight`).
+* {forward}`TauCeti.DiscreteSeries.coeffMap_mul_blockTriangular`: right translation by an
+  $`o`-triangular element $`t \in U(\varepsilon)` multiplies $`c(h)(x)` by
+  $`\operatorname{diagChar}(u, t)`.
+* {forward}`TauCeti.DiscreteSeries.diagChar_smul_coeffMap_eq`:
+  $`\operatorname{diagChar}(u, b) \cdot c(h)(x)` depends only on $`h \cdot b`.
+* {forward}`TauCeti.DiscreteSeries.isHolOfWeight_coeffMap`:
+  $`h \mapsto \ell(\tau \mapsto c(\tau)(h(\tau))(x(\tau)))` is holomorphic of weight $`u`
+  ({name}`TauCeti.DiscreteSeries.IsHolOfWeight`).
 
 ## Provenance
 
-Adapted from `New.HCParam.IsKHighest.coef_mul_triangular`,
-`New.HCParam.IsKHighest.diagChar_smul_coeffMap_eq`,
-`New.HCParam.IsKHighest.apply_lowerLiePart_zero`,
-`New.HCParam.IsKHighest.differentiableAt_coeffMap_expU`, and
-`New.HCParam.IsKHighest.isHolOfWeight_coeffMap` in
-`src/Lib/DiscreteSeries/Holomorphic/HighestVectorExtension.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-aligned to `TauCeti.IsKHighest`, `TauCeti.DiscreteSeries.IsCoeffMap`,
-`TauCeti.DiscreteSeries.IsHolOfWeight`,
-`TauCeti.DiscreteSeries.exists_eventually_eq_mul_blockTriangularGroup`, `Matrix.compactPart`, and
-`TauCeti.exists_expU_diagonal_eq_of_mem_blockTriangularGroup`, with
-`coeffMap_mul_blockTriangular` and `diagChar_smul_coeffMap_eq` generalized to arbitrary linearly
-ordered rankings `o : n → α` and `isHolOfWeight_coeffMap` generalized to place-dependent module
-and normed-space families `M X : Φ → Type*`.
+Adapted from the source's lemma on coefficients under triangular right multiplication, the source's
+well-definedness lemma for diagChar-twisted coefficients, the source's lemma on lowerLiePart at zero
+acting on highest vectors, the source's differentiability lemma for coefficients in the expU chart,
+and the source's holomorphy theorem for coefficient maps in
+[src/Lib/DiscreteSeries/Holomorphic/HighestVectorExtension.lean][HighestVectorExtension] of
+grh-lean (https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0,
+Copyright 2026 Anthropic, PBC), aligned to {name}`TauCeti.IsKHighest`,
+{name}`TauCeti.DiscreteSeries.IsCoeffMap`, {name}`TauCeti.DiscreteSeries.IsHolOfWeight`,
+{name}`TauCeti.DiscreteSeries.exists_eventually_eq_mul_blockTriangularGroup`,
+{name}`Matrix.compactPart`, and {name}`TauCeti.exists_expU_diagonal_eq_of_mem_blockTriangularGroup`,
+with
+{forward (full := TauCeti.DiscreteSeries.coeffMap_mul_blockTriangular)}`coeffMap_mul_blockTriangular`
+and {forward (full := TauCeti.DiscreteSeries.diagChar_smul_coeffMap_eq)}`diagChar_smul_coeffMap_eq`
+generalized to arbitrary linearly ordered rankings $`o : n \to \alpha` and
+{forward (full := TauCeti.DiscreteSeries.isHolOfWeight_coeffMap)}`isHolOfWeight_coeffMap`
+generalized to place-dependent module and normed-space families $`M, X : \Phi \to \mathrm{Type}^*`.
 
 ## References
 
-* Harish-Chandra, *Representations of semisimple Lie groups IV–VI*, Amer. J. Math. 77 (1955),
+* Harish-Chandra, _Representations of semisimple Lie groups IV–VI_, Amer. J. Math. 77 (1955),
   78 (1956).
-* A. Knapp, *Representation theory of semisimple groups*, Princeton Univ. Press (1986), Ch. VI.
+* A. Knapp, _Representation theory of semisimple groups_, Princeton Univ. Press (1986), Ch. VI.
+
+[HighestVectorExtension]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Holomorphic/HighestVectorExtension.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -86,10 +100,11 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 
 /-! ### Equivariance of coefficient maps under triangular unitary elements -/
 
-/-- **Right equivariance under triangular unitary elements.** For an injective order `o`, a weight
-vector `x` of integer weight `u` (each diagonal matrix unit `E a a` acts on `x` by `u a`), and a
-coefficient map `c` for `ρ`, right multiplication by `t ∈ U(ε) ∩ blockTriangularGroup ℂ o`
-multiplies `c h x` by `Matrix.diagChar u t`. -/
+/-- *Right equivariance under triangular unitary elements.* For an injective order {lean}`o`, a
+weight vector {lean}`x` of integer weight {lean}`u` (each diagonal matrix unit $`E_{a a}` acts on
+{lean}`x` by $`u(a)`), and a coefficient map {lean}`c` for {lean}`ρ`, right multiplication by
+$`t \in U(\varepsilon) \cap \operatorname{blockTriangularGroup}(\mathbb{C}, o)` multiplies
+{lean}`c h x` by $`\operatorname{diagChar}(u, t)`. -/
 theorem coeffMap_mul_blockTriangular {α : Type*} [LinearOrder α] {ε : n → ℤˣ} {o : n → α}
     {u : n → ℤ} {M X : Type*} [AddCommGroup M] [Module ℂ M] [NormedAddCommGroup X]
     [NormedSpace ℂ X] {ρ : Matrix n n ℂ →ₗ⁅ℂ⁆ Module.End ℂ M} {x : M}
@@ -129,9 +144,9 @@ theorem coeffMap_mul_blockTriangular {α : Type*} [LinearOrder α] {ε : n → �
     rw [Complex.exp_intCast_mul, ht_diag, Matrix.diagonal_apply_eq]
   rw [← hf1, ← hf0, hconst]
 
-/-- **Well-definedness on `U(ε) · B`.** Under the hypotheses of
-`coeffMap_mul_blockTriangular`, the vector `Matrix.diagChar u b • c h x` depends only on the
-product `h * b`. -/
+/-- *Well-definedness on $`U(\varepsilon) \cdot B`.* Under the hypotheses of
+{name}`coeffMap_mul_blockTriangular`, the vector $`\operatorname{diagChar}(u, b) \cdot c(h)(x)`
+depends only on the product $`h \cdot b`. -/
 theorem diagChar_smul_coeffMap_eq {α : Type*} [LinearOrder α] {ε : n → ℤˣ} {o : n → α}
     {u : n → ℤ} {M X : Type*} [AddCommGroup M] [Module ℂ M] [NormedAddCommGroup X]
     [NormedSpace ℂ X] {ρ : Matrix n n ℂ →ₗ⁅ℂ⁆ Module.End ℂ M} {x : M}
@@ -162,8 +177,9 @@ theorem diagChar_smul_coeffMap_eq {α : Type*} [LinearOrder α] {ε : n → ℤ�
 
 /-! ### Complex differentiability in the exponential chart -/
 
-/-- On a `K`-highest vector `x` (for `-o`), `lowerLiePart ε ε' o 0 Y` acts identically to
-`lowerMask ε' o Y`, because the strictly upper-triangular part `J Nᴴ J` kills `x`. -/
+/-- On a $`K`-highest vector {lean}`x` (for $`-o`), {lean}`lowerLiePart ε ε' o 0 Y` acts identically
+to {lean}`lowerMask ε' o Y`, because the strictly upper-triangular part $`J N^{\mathsf{H}} J` kills
+{lean}`x`. -/
 private theorem apply_lowerLiePart_zero {ε ε' : n → ℤˣ} {o : n → ℤ} {M : Type*} [AddCommGroup M]
     [Module ℂ M] {ρ : Matrix n n ℂ →ₗ⁅ℂ⁆ Module.End ℂ M} {ν : n → ℂ} {x : M}
     (ho : Function.Injective o)
@@ -186,8 +202,9 @@ private theorem apply_lowerLiePart_zero {ε ε' : n → ℤˣ} {o : n → ℤ} {
   rw [hsub, map_sub, LinearMap.sub_apply, hU_apply, sub_zero]
 
 open scoped Matrix.Norms.L2Operator in
-/-- In the exponential chart `Z ↦ h * expU (lowerLiePart ε ε' o 0 Z)`, the coefficient of a
-`K`-highest vector is complex differentiable at `0`. -/
+/-- In the exponential chart
+$`Z \mapsto h \cdot \operatorname{expU}(\operatorname{lowerLiePart}(\varepsilon, \varepsilon', o, 0, Z))`,
+the coefficient of a $`K`-highest vector is complex differentiable at $`0`. -/
 private theorem differentiableAt_coeffMap_expU_lowerLiePart {ε ε' : n → ℤˣ} {o : n → ℤ}
     {M X : Type*} [AddCommGroup M] [Module ℂ M] [NormedAddCommGroup X] [NormedSpace ℂ X]
     {ρ : Matrix n n ℂ →ₗ⁅ℂ⁆ Module.End ℂ M} {ν : n → ℂ} {x : M}
@@ -219,21 +236,24 @@ private theorem differentiableAt_coeffMap_expU_lowerLiePart {ε ε' : n → ℤ�
     (Eventually.of_forall fun Y t _ ↦ by
       simpa only [zero_add] using (hray Y t).hasDerivWithinAt)).differentiableAt
 
-/-- `IsBlockFactor ε' y h b` states that `h` and `b` lie in `blockDiagonalSubalgebra ε'` and
-their product equals `Matrix.compactPart ε' y`. -/
+/-- {lean}`IsBlockFactor ε' y h b` states that {lean}`h` and {lean}`b` lie in
+$`\operatorname{blockDiagonalSubalgebra}(\varepsilon')` and their product equals
+{lean}`Matrix.compactPart ε' y`. -/
 private structure IsBlockFactor {ε : n → ℤˣ} (ε' : n → ℤˣ) {o : n → ℤ}
     (y : Matrix n n ℂ) (h : TauCeti.Fock.unitaryGroup ε)
     (b : TauCeti.blockTriangularGroup ℂ o) : Prop where
-  /-- The unitary factor lies in the `ε'`-block-diagonal subalgebra. -/
+  /-- The unitary factor lies in the {lean}`ε'`-block-diagonal subalgebra. -/
   h_mem : ((h : GL n ℂ) : Matrix n n ℂ) ∈ TauCeti.Fock.blockDiagonalSubalgebra ε'
-  /-- The upper-triangular factor lies in the `ε'`-block-diagonal subalgebra. -/
+  /-- The upper-triangular factor lies in the {lean}`ε'`-block-diagonal subalgebra. -/
   b_mem : ((b : GL n ℂ) : Matrix n n ℂ) ∈ TauCeti.Fock.blockDiagonalSubalgebra ε'
-  /-- The product `h * b` equals the `ε'`-compact part of `y`. -/
+  /-- The product $`h \cdot b` equals the {lean}`ε'`-compact part of {lean}`y`. -/
   eq_mul : Matrix.compactPart ε' y =
     ((h : GL n ℂ) : Matrix n n ℂ) * ((b : GL n ℂ) : Matrix n n ℂ)
 
-/-- `IsLowerLieChart ε ε' o ψ` packages the local factorization of `ε'`-block-diagonal matrices
-near `1` into `exp (lowerLiePart ε ε' o 0 (ψ z)) * b` with `b` upper-triangular for `o`. -/
+/-- {lean}`IsLowerLieChart ε ε' o ψ` packages the local factorization of {lean}`ε'`-block-diagonal
+matrices near $`1` into
+$`\exp(\operatorname{lowerLiePart}(\varepsilon, \varepsilon', o, 0, \psi(z))) \cdot b` with $`b`
+upper-triangular for {lean}`o`. -/
 private def IsLowerLieChart (ε ε' : n → ℤˣ) (o : n → ℤ)
     (ψ : Matrix n n ℂ → Matrix n n ℂ) : Prop :=
   ∀ᶠ z : Matrix n n ℂ in 𝓝 1, z ∈ TauCeti.Fock.blockDiagonalSubalgebra ε' →
@@ -244,9 +264,10 @@ private def IsLowerLieChart (ε ε' : n → ℤˣ) (o : n → ℤ)
       (b : Matrix n n ℂ) ∈ TauCeti.Fock.blockDiagonalSubalgebra ε' ∧
       z = NormedSpace.exp (lowerLiePart ε ε' o 0 (ψ z)) * (b : Matrix n n ℂ)
 
-/-- Local factorization near `y = h * b` via `exists_eventually_eq_mul_blockTriangularGroup`
-applied to `lowerLiePart ε ε' o 0`, using a pre-built continuous linear shift map
-`shift z = Matrix.compactPart ε' (h⁻¹ * z * b⁻¹)`. -/
+/-- Local factorization near $`y = h \cdot b` via
+{name}`exists_eventually_eq_mul_blockTriangularGroup` applied to {lean}`lowerLiePart ε ε' o 0`,
+using a pre-built continuous linear shift map
+$`\operatorname{shift}(z) = \operatorname{compactPart}(\varepsilon', h^{-1} z b^{-1})`. -/
 private theorem eventually_local_chart_factor {ε ε' : n → ℤˣ} {o : n → ℤ}
     {ψ : Matrix n n ℂ → Matrix n n ℂ} (hchart : IsLowerLieChart ε ε' o ψ)
     {h : TauCeti.Fock.unitaryGroup ε} {b : TauCeti.blockTriangularGroup ℂ o}
@@ -296,9 +317,9 @@ private theorem eventually_local_chart_factor {ε ε' : n → ℤˣ} {o : n → 
   simp [TauCeti.coe_expU, Matrix.mul_assoc]
 
 open scoped Matrix.Norms.L2Operator in
-/-- Complex differentiability of `extend` at a point `y` admitting an `ε'`-block-diagonal
-factorization `compactPart ε' y = h * b`, given the chart `ψ` from
-`exists_eventually_eq_mul_blockTriangularGroup`. -/
+/-- Complex differentiability of {name}`extend` at a point {lean}`y` admitting an
+{lean}`ε'`-block-diagonal factorization $`\operatorname{compactPart}(\varepsilon', y) = h \cdot b`,
+given the chart {lean}`ψ` from {name}`exists_eventually_eq_mul_blockTriangularGroup`. -/
 private theorem differentiableAt_extension_at {ε ε' : n → ℤˣ} {o : n → ℤ} {u : n → ℤ}
     {M X : Type*} [AddCommGroup M] [Module ℂ M] [NormedAddCommGroup X] [NormedSpace ℂ X]
     {ρ : Matrix n n ℂ →ₗ⁅ℂ⁆ Module.End ℂ M} {x : M}
@@ -364,9 +385,10 @@ private theorem differentiableAt_extension_at {ε ε' : n → ℤˣ} {o : n → 
   rw [← hchar_mul]
   exact hextend y' _ (t * b) hbf
 
-/-- **Single-place holomorphic extension of a `K`-highest coefficient.** Produces a function
-`extend : Matrix n n ℂ → X` agreeing with `Matrix.diagChar u b • c h x` on every `ε'`-block-diagonal
-product `h * b`, and complex differentiable on a neighbourhood of every such product. -/
+/-- *Single-place holomorphic extension of a $`K`-highest coefficient.* Produces a function
+$`\operatorname{extend}` : {lean}`Matrix n n ℂ → X` agreeing with
+$`\operatorname{diagChar}(u, b) \cdot c(h)(x)` on every {lean}`ε'`-block-diagonal product
+$`h \cdot b`, and complex differentiable on a neighbourhood of every such product. -/
 private theorem exists_differentiable_extension_coeffMap {ε ε' : n → ℤˣ} {o : n → ℤ} {u : n → ℤ}
     {M X : Type*} [AddCommGroup M] [Module ℂ M] [NormedAddCommGroup X] [NormedSpace ℂ X]
     {ρ : Matrix n n ℂ →ₗ⁅ℂ⁆ Module.End ℂ M} {x : M}
@@ -425,14 +447,15 @@ private theorem exists_differentiable_extension_coeffMap {ε ε' : n → ℤˣ} 
   filter_upwards [ofCLM.continuous.continuousAt.tendsto.eventually hev] with w hw
   exact hw.comp w ofCLM.differentiableAt
 
-/-! ### Holomorphic extension of multilinear pairings of `K`-highest coefficients -/
+/-! ### Holomorphic extension of multilinear pairings of $`K`-highest coefficients -/
 
-/-- **Holomorphic extension of coefficients of `K`-highest vectors.** Let `o` be injective. For
-each `τ : Φ`, let `x τ` be a `K`-highest vector of weight `u τ` for the sign blocks of `ε'` and
-the order `-o` in a `𝔤𝔩_n`-module `ρ τ`, let `c τ` be a continuous coefficient map for `ρ τ` into a
-complex normed space `X τ`, and let `ℓ` be a continuous multilinear form on `Π τ, X τ`. Then
-`h ↦ ℓ (fun τ ↦ c τ (h τ) (x τ))` is holomorphic of weight `u` on `U(ε)^Φ`, in the variant with
-block-diagonal restriction `ε'`. -/
+/-- *Holomorphic extension of coefficients of $`K`-highest vectors.* Let {lean}`o` be injective. For
+each $`\tau : \Phi`, let $`x \tau` be a $`K`-highest vector of weight $`u \tau` for the sign blocks
+of {lean}`ε'` and the order $`-o` in a $`\mathfrak{gl}_n`-module $`\rho \tau`, let $`c \tau` be a
+continuous coefficient map for $`\rho \tau` into a complex normed space $`X \tau`, and let {lean}`ℓ`
+be a continuous multilinear form on {lean}`Π τ, X τ`. Then
+$`h \mapsto \ell(\tau \mapsto c(\tau)(h(\tau))(x(\tau)))` is holomorphic of weight {lean}`u` on
+$`U(\varepsilon)^{\Phi}`, in the variant with block-diagonal restriction {lean}`ε'`. -/
 theorem isHolOfWeight_coeffMap {Φ : Type*} [Fintype Φ] {ε ε' : n → ℤˣ} {o : n → ℤ}
     {u : Φ → n → ℤ} {M X : Φ → Type*} [∀ τ, AddCommGroup (M τ)] [∀ τ, Module ℂ (M τ)]
     [∀ τ, NormedAddCommGroup (X τ)] [∀ τ, NormedSpace ℂ (X τ)]

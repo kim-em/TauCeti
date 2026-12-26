@@ -9,53 +9,70 @@ public import TauCeti.RepresentationTheory.Continuous.MatrixCoefficient.Basic
 public import Mathlib.Analysis.InnerProductSpace.l2Space
 import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Basic
 import TauCeti.Analysis.InnerProductSpace.Parseval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix elements of a representation in a Hilbert basis
 
-For a continuous representation `U` of a monoid `G` on an inner product space `H` with a Hilbert
-basis `e`, this file defines the matrix element `D_{mn}(g) = ⟪e m, U g (e n)⟫`
-(`ContRepresentation.matrixElement`), Edmonds's `⟨m|D(g)|n⟩`, and proves the identities that make
-these functions of `g` behave like the entries of an infinite matrix:
+For a continuous representation $`U` of a monoid $`G` on an inner product space $`H` with a Hilbert
+basis $`e`, this file defines the matrix element $`D_{mn}(g) = \langle e(m), U(g)(e(n)) \rangle`
+({forward}`ContRepresentation.matrixElement`), Edmonds's $`\langle m|D(g)|n\rangle`, and proves the
+identities that make these functions of $`g` behave like the entries of an infinite matrix:
 
-* the **addition theorem** `D_{mn}(gh) = ∑ₖ D_{mk}(g) D_{kn}(h)`, with absolute convergence
-  (`hasSum_matrixElement_mul`, `summable_norm_matrixElement_mul`);
-* `D_{mn}(1) = δ_{mn}` (`matrixElement_one`), for the trivial representation
-  `D_{mn}(g) = δ_{mn}` (`matrixElement_trivial`), and, for unitary `U`,
-  `D_{mn}(g⁻¹) = conj D_{nm}(g)` (`IsUnitary.matrixElement_inv`);
-* the column sums `∑ₖ conj D_{km}(g) D_{kn}(g) = ⟪U g (e m), U g (e n)⟫`
-  (`hasSum_conj_matrixElement_mul_matrixElement`), and the **unitarity relations**: `U` is
-  unitary exactly when the columns of its matrix are orthonormal,
-  `∑ₖ conj D_{km}(g) D_{kn}(g) = δ_{mn}` (`isUnitary_iff_hasSum_matrixElement`), each column
-  then has `∑ₘ ‖D_{mn}(g)‖² = 1` (`IsUnitary.hasSum_norm_sq_matrixElement`), and the rows are
-  orthonormal too (`IsUnitary.hasSum_matrixElement_mul_conj_matrixElement`); unitarity can be
-  tested on the basis vectors (`isUnitary_iff_inner_map_map_hilbertBasis`);
-* the action on coordinates and the **change of basis**: `⟪w, U g v⟫` is the iterated sum
-  `∑ⱼ ⟪w, e j⟫ ∑ₖ D_{jk}(g) ⟪e k, v⟫`, each sum absolutely convergent
-  (`hasSum_inner_mul_tsum_matrixElement_mul_inner`). For `v = e' m` and `w = e' m'` in a second
-  Hilbert basis `e'` this computes the matrix elements in `e'` from those in `e`.
+* the *addition theorem* $`D_{mn}(gh) = \sum_k D_{mk}(g) D_{kn}(h)`, with absolute convergence
+  ({forward (full := ContRepresentation.hasSum_matrixElement_mul)}`hasSum_matrixElement_mul`,
+  {forward (full := ContRepresentation.summable_norm_matrixElement_mul)}`summable_norm_matrixElement_mul`);
+* $`D_{mn}(1) = \delta_{mn}`
+  ({forward (full := ContRepresentation.matrixElement_one)}`matrixElement_one`), for the trivial
+  representation $`D_{mn}(g) = \delta_{mn}`
+  ({forward (full := ContRepresentation.matrixElement_trivial)}`matrixElement_trivial`), and, for
+  unitary $`U`, $`D_{mn}(g^{-1}) = \operatorname{conj}(D_{nm}(g))`
+  ({forward (full := ContRepresentation.IsUnitary.matrixElement_inv)}`IsUnitary.matrixElement_inv`);
+* the column sums
+  $`\sum_k \operatorname{conj}(D_{km}(g)) D_{kn}(g) = \langle U(g)(e(m)), U(g)(e(n)) \rangle`
+  ({forward (full := ContRepresentation.hasSum_conj_matrixElement_mul_matrixElement)}`hasSum_conj_matrixElement_mul_matrixElement`),
+  and the *unitarity relations*: $`U` is unitary exactly when the columns of its matrix are
+  orthonormal, $`\sum_k \operatorname{conj}(D_{km}(g)) D_{kn}(g) = \delta_{mn}`
+  ({forward (full := ContRepresentation.isUnitary_iff_hasSum_matrixElement)}`isUnitary_iff_hasSum_matrixElement`),
+  each column then has $`\sum_m \|D_{mn}(g)\|^2 = 1`
+  ({forward (full := ContRepresentation.IsUnitary.hasSum_norm_sq_matrixElement)}`IsUnitary.hasSum_norm_sq_matrixElement`),
+  and the rows are orthonormal too
+  ({forward (full := ContRepresentation.IsUnitary.hasSum_matrixElement_mul_conj_matrixElement)}`IsUnitary.hasSum_matrixElement_mul_conj_matrixElement`);
+  unitarity can be tested on the basis vectors
+  ({forward (full := ContRepresentation.isUnitary_iff_inner_map_map_hilbertBasis)}`isUnitary_iff_inner_map_map_hilbertBasis`);
+* the action on coordinates and the *change of basis*: $`\langle w, U(g)(v) \rangle` is the iterated
+  sum $`\sum_j \langle w, e(j) \rangle \sum_k D_{jk}(g) \langle e(k), v \rangle`, each sum
+  absolutely convergent
+  ({forward (full := ContRepresentation.hasSum_inner_mul_tsum_matrixElement_mul_inner)}`hasSum_inner_mul_tsum_matrixElement_mul_inner`).
+  For $`v = e'(m)` and $`w = e'(m')` in a second Hilbert basis $`e'` this computes the matrix
+  elements in $`e'` from those in $`e`.
 
 Nothing here asks the representation to be continuous in operator norm: the left regular
 representation of a nondiscrete group is not, and its matrix elements are the motivating example.
-When `U` is norm continuous, `D_{mn}` is the conjugate of the matrix coefficient
-`ContRepresentation.matrixCoeff U hU (e n) (e m)` (`matrixElement_eq_conj_matrixCoeff`), and it is
-continuous as soon as the orbit `g ↦ U g (e n)` is (`continuous_matrixElement`). A Hilbert basis
-forces `H` to be complete (`HilbertBasis.completeSpace`), so the statements carry no
-`CompleteSpace` assumption.
+When $`U` is norm continuous, $`D_{mn}` is the conjugate of the matrix coefficient
+{name}`ContRepresentation.matrixCoeff` applied to $`U`, $`hU`, $`e(n)` and $`e(m)`
+({forward (full := ContRepresentation.matrixElement_eq_conj_matrixCoeff)}`matrixElement_eq_conj_matrixCoeff`),
+and it is continuous as soon as the orbit $`g \mapsto U(g)(e(n))` is
+({forward (full := ContRepresentation.continuous_matrixElement)}`continuous_matrixElement`). A
+Hilbert basis forces $`H` to be complete ({name}`HilbertBasis.completeSpace`), so the statements
+carry no {name}`CompleteSpace` assumption.
 
-The matrix elements are the functions whose identities, for the models of `SU(1, 1)` and other
-noncompact groups on spaces of functions, become identities between special functions.
+The matrix elements are the functions whose identities, for the models of $`\operatorname{SU}(1, 1)`
+and other noncompact groups on spaces of functions, become identities between special functions.
 
-The theorems `matrixElement_trivial` and `IsUnitary.hasSum_norm_sq_matrixElement` are adapted
-from lean-SFVK (<https://github.com/bjbraams/lean-SFVK>), file
-`SFVKMathlib/RepresentationTheory/Continuous/MatrixElement.lean`.
+The theorems {forward (full := ContRepresentation.matrixElement_trivial)}`matrixElement_trivial` and
+{forward (full := ContRepresentation.IsUnitary.hasSum_norm_sq_matrixElement)}`IsUnitary.hasSum_norm_sq_matrixElement`
+are adapted from lean-SFVK ({url}`https://github.com/bjbraams/lean-SFVK`), file
+SFVKMathlib/RepresentationTheory/Continuous/MatrixElement.lean.
 
 ## References
 
-* N. Ja. Vilenkin, A. U. Klimyk, *Representation of Lie Groups and Special Functions*, Vol. 1,
+* N. Ja. Vilenkin, A. U. Klimyk, _Representation of Lie Groups and Special Functions_, Vol. 1,
   §2.1.2, pp. 71–72.
-* A. Wawrzyńczyk, *Group Representations and Special Functions*, §2.6, pp. 124–128.
-* A. R. Edmonds, *Angular Momentum in Quantum Mechanics*, (4.1.10), p. 55.
+* A. Wawrzyńczyk, _Group Representations and Special Functions_, §2.6, pp. 124–128.
+* A. R. Edmonds, _Angular Momentum in Quantum Mechanics_, (4.1.10), p. 55.
 -/
 
 public section
@@ -70,8 +87,8 @@ section Monoid
 
 variable [Monoid G]
 
-/-- The matrix element `D_{mn}(g) = ⟪e m, U g (e n)⟫` of a representation `U` in a Hilbert basis
-`e`, Edmonds's `⟨m|D(g)|n⟩`. -/
+/-- The matrix element $`D_{mn}(g) = \langle e(m), U(g)(e(n)) \rangle` of a representation {lean}`U`
+in a Hilbert basis {lean}`e`, Edmonds's $`\langle m|D(g)|n\rangle`. -/
 noncomputable def matrixElement (U : ContRepresentation 𝕜 G H) (e : HilbertBasis ι 𝕜 H)
     (m n : ι) (g : G) : 𝕜 :=
   ⟪e m, U g (e n)⟫_𝕜
@@ -81,22 +98,22 @@ theorem matrixElement_def (U : ContRepresentation 𝕜 G H) (e : HilbertBasis ι
     (g : G) : matrixElement U e m n g = ⟪e m, U g (e n)⟫_𝕜 :=
   (rfl)
 
-/-- For a representation continuous in operator norm, the matrix element `D_{mn}` is the
-conjugate of the matrix coefficient `g ↦ ⟪U g (e n), e m⟫`. -/
+/-- For a representation continuous in operator norm, the matrix element $`D_{mn}` is the
+conjugate of the matrix coefficient $`g \mapsto \langle U(g)(e(n)), e(m) \rangle`. -/
 theorem matrixElement_eq_conj_matrixCoeff [TopologicalSpace G] (U : ContRepresentation 𝕜 G H)
     (hU : Continuous U) (e : HilbertBasis ι 𝕜 H) (m n : ι) (g : G) :
     matrixElement U e m n g = conj (U.matrixCoeff hU (e n) (e m) g) := by
   rw [matrixElement_def, matrixCoeff_apply, inner_conj_symm]
 
-/-- A matrix element `D_{mn}` is continuous when the orbit `g ↦ U g (e n)` of the basis vector is
-continuous. -/
+/-- A matrix element $`D_{mn}` is continuous when the orbit $`g \mapsto U(g)(e(n))` of the basis
+vector is continuous. -/
 theorem continuous_matrixElement [TopologicalSpace G] (U : ContRepresentation 𝕜 G H)
     (e : HilbertBasis ι 𝕜 H) (m n : ι) (h : Continuous fun g ↦ U g (e n)) :
     Continuous (matrixElement U e m n) :=
   continuous_const.inner h
 
 /-- At the identity the matrix of a representation is the identity matrix:
-`D_{mn}(1) = δ_{mn}`. -/
+$`D_{mn}(1) = \delta_{mn}`. -/
 @[simp]
 theorem matrixElement_one [DecidableEq ι] (U : ContRepresentation 𝕜 G H)
     (e : HilbertBasis ι 𝕜 H) (m n : ι) :
@@ -104,14 +121,17 @@ theorem matrixElement_one [DecidableEq ι] (U : ContRepresentation 𝕜 G H)
   rw [matrixElement_def, map_one, one_apply_eq_self]
   exact orthonormal_iff_ite.mp e.orthonormal m n
 
-/-- For the trivial representation every matrix is the identity matrix: `D_{mn}(g) = δ_{mn}`. -/
+/-- For the trivial representation every matrix is the identity matrix: $`D_{mn}(g) = \delta_{mn}`.
+-/
 @[simp]
 theorem matrixElement_trivial [DecidableEq ι] (e : HilbertBasis ι 𝕜 H) (m n : ι) (g : G) :
     matrixElement (trivial 𝕜 G H) e m n g = if m = n then 1 else 0 := by
   simpa only [matrixElement_def, trivial_apply] using orthonormal_iff_ite.mp e.orthonormal m n
 
-/-- A row `k ↦ D_{mk}(g)` of the matrix of `U g` is the coordinate sequence `k ↦ ⟪x, e k⟫` of a
-vector `x`, namely the image of `e m` under the adjoint of `U g`. -/
+/-- A row $`k \mapsto D_{mk}(g)` of the matrix of {lean}`U g` is the coordinate sequence
+$`k \mapsto \langle x, e(k) \rangle` of a vector $`x`, namely the image of {lean}`e m` under the
+adjoint of {lean}`U g`.
+-/
 private theorem exists_matrixElement_eq_inner (U : ContRepresentation 𝕜 G H)
     (e : HilbertBasis ι 𝕜 H) (m : ι) (g : G) :
     ∃ x : H, ∀ k, matrixElement U e m k g = ⟪x, e k⟫_𝕜 := by
@@ -119,21 +139,22 @@ private theorem exists_matrixElement_eq_inner (U : ContRepresentation 𝕜 G H)
   exact ⟨ContinuousLinearMap.adjoint (U g) (e m), fun k ↦
     (ContinuousLinearMap.adjoint_inner_left (U g) (e k) (e m)).symm⟩
 
-/-- **The matrix acts on coordinates.** The `j`-th coordinate of `U g v` is
-`⟪e j, U g v⟫ = ∑ₖ D_{jk}(g) ⟪e k, v⟫`. -/
+/-- *The matrix acts on coordinates.* The {lean}`j`-th coordinate of $`U(g)(v)` is
+$`\langle e(j), U(g)(v) \rangle = \sum_k D_{jk}(g) \langle e(k), v \rangle`. -/
 theorem hasSum_matrixElement_mul_inner (U : ContRepresentation 𝕜 G H) (e : HilbertBasis ι 𝕜 H)
     (j : ι) (g : G) (v : H) :
     HasSum (fun k ↦ matrixElement U e j k g * ⟪e k, v⟫_𝕜) ⟪e j, U g v⟫_𝕜 := by
   simpa only [matrixElement_def, mul_comm] using e.hasSum_inner_mul_inner_apply (U g) (e j) v
 
-/-- The series `∑ₖ D_{jk}(g) ⟪e k, v⟫` of `hasSum_matrixElement_mul_inner` converges absolutely. -/
+/-- The series $`\sum_k D_{jk}(g) \langle e(k), v \rangle` of {name}`hasSum_matrixElement_mul_inner`
+converges absolutely. -/
 theorem summable_norm_matrixElement_mul_inner (U : ContRepresentation 𝕜 G H)
     (e : HilbertBasis ι 𝕜 H) (j : ι) (g : G) (v : H) :
     Summable fun k ↦ ‖matrixElement U e j k g * ⟪e k, v⟫_𝕜‖ := by
   obtain ⟨x, hx⟩ := exists_matrixElement_eq_inner U e j g
   simpa only [hx] using e.summable_norm_inner_mul_inner x v
 
-/-- **Addition theorem for matrix elements.** `D_{mn}(gh) = ∑ₖ D_{mk}(g) D_{kn}(h)`. -/
+/-- *Addition theorem for matrix elements.* $`D_{mn}(gh) = \sum_k D_{mk}(g) D_{kn}(h)`. -/
 theorem hasSum_matrixElement_mul (U : ContRepresentation 𝕜 G H) (e : HilbertBasis ι 𝕜 H)
     (m n : ι) (g h : G) :
     HasSum (fun k ↦ matrixElement U e m k g * matrixElement U e k n h)
@@ -141,21 +162,22 @@ theorem hasSum_matrixElement_mul (U : ContRepresentation 𝕜 G H) (e : HilbertB
   rw [matrixElement_def U e m n, map_mul, mul_apply_eq_comp]
   simpa only [← matrixElement_def] using hasSum_matrixElement_mul_inner U e m g (U h (e n))
 
-/-- The series of the addition theorem `hasSum_matrixElement_mul` converges absolutely. -/
+/-- The series of the addition theorem {name}`hasSum_matrixElement_mul` converges absolutely. -/
 theorem summable_norm_matrixElement_mul (U : ContRepresentation 𝕜 G H) (e : HilbertBasis ι 𝕜 H)
     (m n : ι) (g h : G) :
     Summable fun k ↦ ‖matrixElement U e m k g * matrixElement U e k n h‖ :=
   summable_norm_matrixElement_mul_inner U e m g (U h (e n))
 
-/-- **Matrix elements in coordinates.** For vectors `v`, `w`, the inner product `⟪w, U g v⟫` is
-the iterated sum `∑ⱼ ⟪w, e j⟫ ∑ₖ D_{jk}(g) ⟪e k, v⟫`, whose inner sums converge absolutely by
-`summable_norm_matrixElement_mul_inner` and whose outer sum converges absolutely by
-`summable_norm_inner_mul_tsum_matrixElement_mul_inner`.
+/-- *Matrix elements in coordinates.* For vectors {lean}`v`, {lean}`w`, the inner product
+$`\langle w, U(g)(v) \rangle` is the iterated sum
+$`\sum_j \langle w, e(j) \rangle \sum_k D_{jk}(g) \langle e(k), v \rangle`, whose inner sums
+converge absolutely by {name}`summable_norm_matrixElement_mul_inner` and whose outer sum converges
+absolutely by {forward}`summable_norm_inner_mul_tsum_matrixElement_mul_inner`.
 
-For a second Hilbert basis `e'`, with `v = e' m` and `w = e' m'` this is the **change of basis**
-`D'_{m'm}(g) = ∑ⱼ conj c_{jm'} ∑ₖ D_{jk}(g) c_{km}` for the coefficients `c_{jm} = ⟪e j, e' m⟫`
-of `e' m = ∑ⱼ c_{jm} e j`. The double series over pairs `(j, k)` need not converge absolutely,
-which is why the statement is an iterated sum. -/
+For a second Hilbert basis $`e'`, with $`v = e'(m)` and $`w = e'(m')` this is the *change of basis*
+$`D'_{m'm}(g) = \sum_j \operatorname{conj}(c_{jm'}) \sum_k D_{jk}(g) c_{km}` for the coefficients
+$`c_{jm} = \langle e(j), e'(m) \rangle` of $`e'(m) = \sum_j c_{jm} e(j)`. The double series over
+pairs $`(j, k)` need not converge absolutely, which is why the statement is an iterated sum. -/
 theorem hasSum_inner_mul_tsum_matrixElement_mul_inner (U : ContRepresentation 𝕜 G H)
     (e : HilbertBasis ι 𝕜 H) (g : G) (v w : H) :
     HasSum (fun j ↦ ⟪w, e j⟫_𝕜 * ∑' k, matrixElement U e j k g * ⟪e k, v⟫_𝕜)
@@ -163,15 +185,17 @@ theorem hasSum_inner_mul_tsum_matrixElement_mul_inner (U : ContRepresentation �
   simpa only [(hasSum_matrixElement_mul_inner U e _ g v).tsum_eq] using
     e.hasSum_inner_mul_inner w (U g v)
 
-/-- The outer series of `hasSum_inner_mul_tsum_matrixElement_mul_inner` converges absolutely. -/
+/-- The outer series of {name}`hasSum_inner_mul_tsum_matrixElement_mul_inner` converges absolutely.
+-/
 theorem summable_norm_inner_mul_tsum_matrixElement_mul_inner (U : ContRepresentation 𝕜 G H)
     (e : HilbertBasis ι 𝕜 H) (g : G) (v w : H) :
     Summable fun j ↦ ‖⟪w, e j⟫_𝕜 * ∑' k, matrixElement U e j k g * ⟪e k, v⟫_𝕜‖ := by
   simpa only [(hasSum_matrixElement_mul_inner U e _ g v).tsum_eq] using
     e.summable_norm_inner_mul_inner w (U g v)
 
-/-- The column sums `∑ₖ conj D_{km}(g) D_{kn}(g)` are the inner products `⟪U g (e m), U g (e n)⟫`
-of the images of the basis vectors (Parseval's identity). -/
+/-- The column sums $`\sum_k \operatorname{conj}(D_{km}(g)) D_{kn}(g)` are the inner products
+$`\langle U(g)(e(m)), U(g)(e(n)) \rangle` of the images of the basis vectors (Parseval's identity).
+-/
 theorem hasSum_conj_matrixElement_mul_matrixElement (U : ContRepresentation 𝕜 G H)
     (e : HilbertBasis ι 𝕜 H) (g : G) (m n : ι) :
     HasSum (fun k ↦ conj (matrixElement U e k m g) * matrixElement U e k n g)
@@ -179,8 +203,8 @@ theorem hasSum_conj_matrixElement_mul_matrixElement (U : ContRepresentation 𝕜
   simpa only [matrixElement_def, inner_conj_symm] using
     e.hasSum_inner_mul_inner (U g (e m)) (U g (e n))
 
-/-- **Unitarity relations for the columns.** The columns of the matrix of a unitary
-representation are orthonormal: `∑ₖ conj D_{km}(g) D_{kn}(g) = δ_{mn}`. -/
+/-- *Unitarity relations for the columns.* The columns of the matrix of a unitary
+representation are orthonormal: $`\sum_k \operatorname{conj}(D_{km}(g)) D_{kn}(g) = \delta_{mn}`. -/
 theorem IsUnitary.hasSum_conj_matrixElement_mul_matrixElement [DecidableEq ι]
     {U : ContRepresentation 𝕜 G H} (hU : U.IsUnitary) (e : HilbertBasis ι 𝕜 H) (g : G)
     (m n : ι) :
@@ -189,8 +213,8 @@ theorem IsUnitary.hasSum_conj_matrixElement_mul_matrixElement [DecidableEq ι]
   simpa only [hU.inner_map_map, orthonormal_iff_ite.mp e.orthonormal m n] using
     ContRepresentation.hasSum_conj_matrixElement_mul_matrixElement U e g m n
 
-/-- For a unitary representation every column of the matrix of `U g` is a unit vector:
-`∑ₘ ‖D_{mn}(g)‖² = 1`. -/
+/-- For a unitary representation every column of the matrix of $`U(g)` is a unit vector:
+$`\sum_m \|D_{mn}(g)\|^2 = 1`. -/
 theorem IsUnitary.hasSum_norm_sq_matrixElement {U : ContRepresentation 𝕜 G H}
     (hU : U.IsUnitary) (e : HilbertBasis ι 𝕜 H) (n : ι) (g : G) :
     HasSum (fun m ↦ ‖matrixElement U e m n g‖ ^ 2) 1 := by
@@ -206,8 +230,9 @@ theorem isUnitary_iff_inner_map_map_hilbertBasis (U : ContRepresentation 𝕜 G 
   exact (isUnitary_iff_norm_map U).mpr fun g ↦
     (LinearMap.norm_map_iff_inner_map_map (U g)).mpr (e.inner_map_map_of_inner_map_map (U g) (h g))
 
-/-- **Unitarity relations.** A representation is unitary exactly when the columns of its matrix in
-a Hilbert basis are orthonormal: `∑ₖ conj D_{km}(g) D_{kn}(g) = δ_{mn}` for all `g`, `m`, `n`. -/
+/-- *Unitarity relations.* A representation is unitary exactly when the columns of its matrix in a
+Hilbert basis are orthonormal: $`\sum_k \operatorname{conj}(D_{km}(g)) D_{kn}(g) = \delta_{mn}` for
+all $`g`, $`m`, $`n`. -/
 theorem isUnitary_iff_hasSum_matrixElement [DecidableEq ι] (U : ContRepresentation 𝕜 G H)
     (e : HilbertBasis ι 𝕜 H) :
     U.IsUnitary ↔ ∀ g m n, HasSum (fun k ↦ conj (matrixElement U e k m g) *
@@ -223,15 +248,15 @@ section Group
 
 variable [Group G]
 
-/-- For a unitary representation the matrix of `U g⁻¹` is the conjugate transpose of the matrix
-of `U g`: `D_{mn}(g⁻¹) = conj D_{nm}(g)`. -/
+/-- For a unitary representation the matrix of {lean}`U g⁻¹` is the conjugate transpose of the
+matrix of {lean}`U g`: $`D_{mn}(g^{-1}) = \operatorname{conj}(D_{nm}(g))`. -/
 theorem IsUnitary.matrixElement_inv {U : ContRepresentation 𝕜 G H} (hU : U.IsUnitary)
     (e : HilbertBasis ι 𝕜 H) (m n : ι) (g : G) :
     matrixElement U e m n g⁻¹ = conj (matrixElement U e n m g) := by
   rw [matrixElement_def, hU.inner_map_right, inv_inv, matrixElement_def, inner_conj_symm]
 
-/-- **Unitarity relations for the rows.** The rows of the matrix of a unitary representation are
-orthonormal: `∑ₖ D_{mk}(g) conj D_{nk}(g) = δ_{mn}`. -/
+/-- *Unitarity relations for the rows.* The rows of the matrix of a unitary representation are
+orthonormal: $`\sum_k D_{mk}(g) \operatorname{conj}(D_{nk}(g)) = \delta_{mn}`. -/
 theorem IsUnitary.hasSum_matrixElement_mul_conj_matrixElement [DecidableEq ι]
     {U : ContRepresentation 𝕜 G H} (hU : U.IsUnitary) (e : HilbertBasis ι 𝕜 H) (g : G)
     (m n : ι) :

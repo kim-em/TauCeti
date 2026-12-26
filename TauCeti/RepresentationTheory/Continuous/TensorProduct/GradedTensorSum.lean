@@ -11,51 +11,62 @@ public import TauCeti.RepresentationTheory.Continuous.GraphSpace
 public import TauCeti.RepresentationTheory.Continuous.HermitianDilation
 public import TauCeti.RepresentationTheory.Continuous.TensorProduct.Completion
 import TauCeti.Topology.Algebra.Module.LinearPMap.GraphCore
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariance of the graded tensor sum
 
-Let `π` and `ρ` be continuous representations of monoids `G` and `H` on Hilbert spaces `E` and
-`F`, and let `A` and `B` be self-adjoint operators on `E` and `F`, with Hilbert bases of
-eigenvectors, commuting with `π` and `ρ`. Let `Γ` be a grading of `E` commuting with `π` and only
-connecting eigenvectors of `A` with opposite eigenvalues. Then the graded tensor sum
+Let $`\pi` and $`\rho` be continuous representations of monoids $`G` and $`H` on Hilbert spaces $`E`
+and $`F`, and let $`A` and $`B` be self-adjoint operators on $`E` and $`F`, with Hilbert bases of
+eigenvectors, commuting with $`\pi` and $`\rho`. Let $`\Gamma` be a grading of $`E` commuting with
+$`\pi` and only connecting eigenvectors of $`A` with opposite eigenvalues. Then the graded tensor
+sum
 
-`D = A ⊗ 1 + Γ ⊗ B`
+$`D = A \otimes 1 + \Gamma \otimes B`
 
-on `E ⊗̂ F` (`HilbertBasis.gradedTensorSum`) commutes with the external tensor product
-representation `π ⊠̂ ρ` of `G × H` (`ContRepresentation.externalTensorCompletion`):
-`HilbertBasis.isEquivariant_gradedTensorSum`. Indeed, on a pure tensor of vectors of the domains
+on $`E \hat{\otimes} F` ({name}`HilbertBasis.gradedTensorSum`) commutes with the external tensor
+product representation $`\pi \mathbin{\hat{\boxtimes}} \rho` of $`G \times H`
+({name}`ContRepresentation.externalTensorCompletion`):
+{forward}`HilbertBasis.isEquivariant_gradedTensorSum`. Indeed, on a pure tensor of vectors of the
+domains
 
-`D ((π g ⊗ ρ h) (x ⊗ y)) = A (π g x) ⊗ ρ h y + Γ (π g x) ⊗ B (ρ h y) = (π g ⊗ ρ h) (D (x ⊗ y))`,
+$`D((\pi(g) \otimes \rho(h))(x \otimes y)) = A(\pi(g)(x)) \otimes \rho(h)(y) + \Gamma(\pi(g)(x)) \otimes B(\rho(h)(y)) = (\pi(g) \otimes \rho(h))(D(x \otimes y))`,
 
-and these pure tensors span a core of `D` (`HilbertBasis.hasCore_gradedTensorSum`), so the closed
-operator `D` is equivariant (`LinearPMap.IsEquivariant.of_hasCore`).
+and these pure tensors span a core of $`D` ({name}`HilbertBasis.hasCore_gradedTensorSum`), so the
+closed operator $`D` is equivariant ({name}`LinearPMap.IsEquivariant.of_hasCore`).
 
-The total grading `Γ ⊗ Γ'`, for a grading `Γ'` of `F` commuting with `ρ`, commutes with `π ⊠̂ ρ`
-(`ContRepresentation.commute_mapLCompletion_externalTensorCompletion`). So the even-to-odd block
-`D⁺` of `D` for the total grading is an intertwining map of `G × H`-representations
-(`LinearPMap.evenToOddIntertwiningMap`). For the Hermitian dilations `D_P` and `D_Q` of equivariant
-elliptic operators `P` and `Q` (`LinearPMap.IsEquivariant.hermitianDilation`), this is the
-operator `D_P ⊗ 1 + Γ ⊗ D_Q` by which Atiyah and Singer form the external product of a
-`G`-equivariant and an `H`-equivariant elliptic operator, equivariant for `G × H`.
+The total grading $`\Gamma \otimes \Gamma'`, for a grading $`\Gamma'` of $`F` commuting with
+$`\rho`, commutes with $`\pi \mathbin{\hat{\boxtimes}} \rho`
+({name}`ContRepresentation.commute_mapLCompletion_externalTensorCompletion`). So the even-to-odd
+block $`D^+` of $`D` for the total grading is an intertwining map of $`G \times H`-representations
+({name (scope := "TauCeti.RepresentationTheory.Continuous.EvenToOdd")}`LinearPMap.evenToOddIntertwiningMap`).
+For the Hermitian dilations $`D_P` and $`D_Q` of equivariant elliptic operators $`P` and $`Q`
+({name}`LinearPMap.IsEquivariant.hermitianDilation`), this is the operator
+$`D_P \otimes 1 + \Gamma \otimes D_Q` by which Atiyah and Singer form the external product of a
+$`G`-equivariant and an $`H`-equivariant elliptic operator, equivariant for $`G \times H`.
 
 ## Main results
 
-* `HilbertBasis.isEquivariant_gradedTensorSum`: the graded tensor sum `A ⊗ 1 + Γ ⊗ B` commutes
-  with `π ⊠̂ ρ`.
-* `HilbertBasis.isEquivariant_gradedTensorSum_of_hermitianDilation`: in particular, the graded
-  tensor sum `D_A ⊗ 1 + Γ ⊗ D_B` of the Hermitian dilations of equivariant closed operators
-  commutes with `(π₀ ⊕ π₁) ⊠̂ (ρ₀ ⊕ ρ₁)`.
-* `ContRepresentation.commute_mapLCompletion_withLpProdMap_id_neg_externalTensorCompletion`: the
-  total grading `Γ ⊗ Γ`, for `Γ = 1 ⊕ -1`, commutes with `(π₀ ⊕ π₁) ⊠̂ (ρ₀ ⊕ ρ₁)`.
-* `ContRepresentation.continuous_externalTensorCompletion_withLpProd_apply`: for strongly
-  continuous unitary representations, `(π₀ ⊕ π₁) ⊠̂ (ρ₀ ⊕ ρ₁)` is strongly continuous.
+* {forward}`HilbertBasis.isEquivariant_gradedTensorSum`: the graded tensor sum
+  $`A \otimes 1 + \Gamma \otimes B` commutes with $`\pi \mathbin{\hat{\boxtimes}} \rho`.
+* {forward}`HilbertBasis.isEquivariant_gradedTensorSum_of_hermitianDilation`: in particular, the
+  graded tensor sum $`D_A \otimes 1 + \Gamma \otimes D_B` of the Hermitian dilations of equivariant
+  closed operators commutes with
+  $`(\pi_0 \oplus \pi_1) \mathbin{\hat{\boxtimes}} (\rho_0 \oplus \rho_1)`.
+* {forward}`ContRepresentation.commute_mapLCompletion_withLpProdMap_id_neg_externalTensorCompletion`:
+  the total grading $`\Gamma \otimes \Gamma`, for $`\Gamma = 1 \oplus -1`, commutes with
+  $`(\pi_0 \oplus \pi_1) \mathbin{\hat{\boxtimes}} (\rho_0 \oplus \rho_1)`.
+* {forward}`ContRepresentation.continuous_externalTensorCompletion_withLpProd_apply`: for strongly
+  continuous unitary representations,
+  $`(\pi_0 \oplus \pi_1) \mathbin{\hat{\boxtimes}} (\rho_0 \oplus \rho_1)` is strongly continuous.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
-  484–530, §9, for the product of a `G`-equivariant and an `H`-equivariant elliptic operator,
-  equivariant for `G × H`.
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
+  484–530, §9, for the product of a $`G`-equivariant and an $`H`-equivariant elliptic operator,
+  equivariant for $`G \times H`.
 -/
 
 public section
@@ -72,12 +83,13 @@ namespace HilbertBasis
 variable [CompleteSpace E] [CompleteSpace F] {b : HilbertBasis ι 𝕜 E} {c : HilbertBasis κ 𝕜 F}
   {lam : ι → ℝ} {mu : κ → ℝ} {A : E →ₗ.[𝕜] E} {B : F →ₗ.[𝕜] F}
 
-/-- **The graded tensor sum of equivariant operators is equivariant.** Let `A` and `B` be
-self-adjoint operators with Hilbert bases `b` and `c` of eigenvectors, with real eigenvalues,
-commuting with representations `π` of `G` and `ρ` of `H`, and let `Γ` be a grading commuting with
-`π` which only connects `b i` to basis vectors `b k` with `λ k = -λ i`. Then the graded tensor sum
-`D = A ⊗ 1 + Γ ⊗ B` commutes with the external tensor product representation `π ⊠̂ ρ` of
-`G × H`. -/
+/-- *The graded tensor sum of equivariant operators is equivariant.* Let {lean}`A` and {lean}`B` be
+self-adjoint operators with Hilbert bases {lean}`b` and {lean}`c` of eigenvectors, with real
+eigenvalues, commuting with representations {lean}`π` of {lean}`G` and {lean}`ρ` of {lean}`H`, and
+let {lean}`Γ` be a grading commuting with {lean}`π` which only connects {lean}`∀ i, b i = b i` to
+basis vectors $`b(k)` with $`\lambda(k) = -\lambda(i)`. Then the graded tensor sum
+$`D = A \otimes 1 + \Gamma \otimes B` commutes with the external tensor product representation
+$`\pi \mathbin{\hat{\boxtimes}} \rho` of $`G \times H`. -/
 theorem isEquivariant_gradedTensorSum (hA : IsSelfAdjoint A)
     (hb : ∀ i, ∃ hi : b i ∈ A.domain, A ⟨b i, hi⟩ = (lam i : 𝕜) • b i)
     (hB : IsSelfAdjoint B) (hc : ∀ j, ∃ hj : c j ∈ B.domain, B ⟨c j, hj⟩ = (mu j : 𝕜) • c j)
@@ -134,9 +146,10 @@ variable {ι κ 𝕜 G H V₀ V₁ W₀ W₁ : Type*} [RCLike 𝕜] [Group G] [G
   {A : V₀ →ₗ.[𝕜] V₁} {B : W₀ →ₗ.[𝕜] W₁} {lam : ι → ℝ} {mu : κ → ℝ}
   {b : HilbertBasis ι 𝕜 (WithLp 2 (V₀ × V₁))} {c : HilbertBasis κ 𝕜 (WithLp 2 (W₀ × W₁))}
 
-/-- **The graded tensor sum of two equivariant Hermitian dilations is equivariant.** If `A` and `B`
-commute with unitary representations `π₀, π₁` of `G` and `ρ₀, ρ₁` of `H`, then
-`D = D_A ⊗ 1 + Γ ⊗ D_B` commutes with `(π₀ ⊕ π₁) ⊠̂ (ρ₀ ⊕ ρ₁)`. -/
+/-- *The graded tensor sum of two equivariant Hermitian dilations is equivariant.* If {lean}`A` and
+{lean}`B` commute with unitary representations $`\pi_0, \pi_1` of {lean}`G` and $`\rho_0, \rho_1` of
+{lean}`H`, then $`D = D_A \otimes 1 + \Gamma \otimes D_B` commutes with
+$`(\pi_0 \oplus \pi_1) \mathbin{\hat{\boxtimes}} (\rho_0 \oplus \rho_1)`. -/
 theorem isEquivariant_gradedTensorSum_of_hermitianDilation (hA : A.IsClosed)
     (hAd : Dense (A.domain : Set V₀)) (hB : B.IsClosed) (hBd : Dense (B.domain : Set W₀))
     (hb : ∀ i, ∃ hi : b i ∈ A.hermitianDilation.domain,
@@ -170,9 +183,10 @@ variable {𝕜 G H V₀ V₁ W₀ W₁ : Type*} [RCLike 𝕜] [Monoid G] [Monoid
 
 variable (π₀ : ContRepresentation 𝕜 G V₀) (π₁ : ContRepresentation 𝕜 G V₁)
   (ρ₀ : ContRepresentation 𝕜 H W₀) (ρ₁ : ContRepresentation 𝕜 H W₁) in
-/-- **The total grading commutes with the external tensor product of direct sums.** The total
-grading `Γ ⊗ Γ`, for the gradings `Γ = 1 ⊕ -1` of `V₀ ⊕ V₁` and `W₀ ⊕ W₁`, commutes with the action
-of `G × H` by `(π₀ ⊕ π₁) ⊠̂ (ρ₀ ⊕ ρ₁)`. -/
+/-- *The total grading commutes with the external tensor product of direct sums.* The total grading
+$`\Gamma \otimes \Gamma`, for the gradings $`\Gamma = 1 \oplus -1` of $`V_0 \oplus V_1` and
+$`W_0 \oplus W_1`, commutes with the action of $`G \times H` by
+$`(\pi_0 \oplus \pi_1) \mathbin{\hat{\boxtimes}} (\rho_0 \oplus \rho_1)`. -/
 theorem commute_mapLCompletion_withLpProdMap_id_neg_externalTensorCompletion (g : G × H) :
     Commute
       (mapLCompletion ((ContinuousLinearMap.id 𝕜 V₀).withLpProdMap 2 (-ContinuousLinearMap.id 𝕜 V₁))
@@ -184,10 +198,11 @@ theorem commute_mapLCompletion_withLpProdMap_id_neg_externalTensorCompletion (g 
 variable {π₀ : ContRepresentation 𝕜 G V₀} {π₁ : ContRepresentation 𝕜 G V₁}
   {ρ₀ : ContRepresentation 𝕜 H W₀} {ρ₁ : ContRepresentation 𝕜 H W₁}
 
-/-- **The external tensor product of direct sums of unitary representations is strongly
-continuous.** If `π₀, π₁` and `ρ₀, ρ₁` are strongly continuous unitary representations, then so is
-`(π₀ ⊕ π₁) ⊠̂ (ρ₀ ⊕ ρ₁)`. This is `ContRepresentation.continuous_externalTensorCompletion_apply`
-for direct sums, with the uniform bounds given by unitarity. -/
+/-- *The external tensor product of direct sums of unitary representations is strongly continuous.*
+If $`\pi_0, \pi_1` and $`\rho_0, \rho_1` are strongly continuous unitary representations, then so is
+$`(\pi_0 \oplus \pi_1) \mathbin{\hat{\boxtimes}} (\rho_0 \oplus \rho_1)`. This is
+{name}`ContRepresentation.continuous_externalTensorCompletion_apply` for direct sums, with the
+uniform bounds given by unitarity. -/
 theorem continuous_externalTensorCompletion_withLpProd_apply [TopologicalSpace G]
     [TopologicalSpace H] (hπ₀ : ∀ v, Continuous fun g ↦ π₀ g v)
     (hπ₁ : ∀ v, Continuous fun g ↦ π₁ g v) (hρ₀ : ∀ w, Continuous fun h ↦ ρ₀ h w)

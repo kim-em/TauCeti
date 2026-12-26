@@ -9,16 +9,18 @@ public import TauCeti.RepresentationTheory.GrothendieckGroup.Quiver.DimensionVec
 public import TauCeti.RepresentationTheory.GrothendieckGroup.Quiver.SimpleBasis
 public import TauCeti.RepresentationTheory.Quiver.Representation.Projective.Finite
 
+set_option doc.verso true
+
 /-!
 # Composition multiplicities and vertex dimensions for path algebras
 
-For a finite acyclic quiver, the multiplicity of the vertex simple `Sᵢ` in a finite-dimensional
-path-algebra module is the dimension of its `i`th vertex space. This identifies the exact
+For a finite acyclic quiver, the multiplicity of the vertex simple $`S_i` in a finite-dimensional
+path-algebra module is the dimension of its $`i`th vertex space. This identifies the exact
 Grothendieck group with the integral lattice of vertex dimensions.
-For a vertex projective `Pⱼ`, this identifies its multiplicity of `Sᵢ` with the number of paths
-from `j` to `i`. These are the columns of the Cartan matrix in the left-module convention.
+For a vertex projective $`P_j`, this identifies its multiplicity of $`S_i` with the number of paths
+from $`j` to $`i`. These are the columns of the Cartan matrix in the left-module convention.
 
-See Assem--Simson--Skowroński, *Elements of the Representation Theory of Associative Algebras I*,
+See Assem--Simson--Skowroński, _Elements of the Representation Theory of Associative Algebras I_,
 Chapter III, Section 3.
 -/
 
@@ -34,7 +36,8 @@ universe v w
 variable (k : Type (max v w)) (Q : Type v) [Field k] [Quiver.{w} Q]
   [Finite Q] [FiniteDimensional k (pathAlgebra k Q)]
 
-/-- The `i`th Jordan--Hölder coordinate on `G₀(mod kQ)` equals the `i`th vertex dimension. -/
+/-- The {lean}`i`th Jordan--Hölder coordinate on $`G_0(\operatorname{mod} kQ)` equals the
+{lean}`i`th vertex dimension. -/
 @[simp]
 theorem jordanHolderCoordinate_vertexSimpleModuleFG_eq_dimVector (i : Q)
     (x : ExactK0 (finiteModulesExactStructure (pathAlgebra k Q))) :
@@ -63,7 +66,7 @@ theorem jordanHolderCoordinate_vertexSimpleModuleFG_eq_dimVector (i : Q)
     simpa only [eq_comm, Nat.cast_ite, Nat.cast_one, Nat.cast_zero] using hS
   exact DFunLike.congr_fun hfg x
 
-/-- The exact Grothendieck group of finite-dimensional `kQ`-modules is the integral lattice of
+/-- The exact Grothendieck group of finite-dimensional $`kQ`-modules is the integral lattice of
 vertex dimensions. The inverse sends a dimension vector to the corresponding integral combination
 of vertex-simple classes. -/
 noncomputable def pathAlgebraDimensionVectorK0Equiv :
@@ -122,8 +125,8 @@ theorem pathAlgebraDimensionVectorK0Equiv_symm_apply (d : Q → ℤ) :
 
 end
 
-/-- The multiplicity of `Sᵢ` in a finitely generated `kQ`-module is the dimension of its `i`th
-vertex space. -/
+/-- The multiplicity of $`S_i` in a finitely generated $`kQ`-module is the dimension of its
+{lean}`i`th vertex space. -/
 @[simp]
 theorem jordanHolderMultiplicity_vertexSimpleModuleFG_eq_dimVector
     (M : FGModuleCat.{max v w} (pathAlgebra k Q)) (i : Q) :
@@ -133,9 +136,9 @@ theorem jordanHolderMultiplicity_vertexSimpleModuleFG_eq_dimVector
   simp only [jordanHolderCoordinate_of, pathAlgebraDimensionVectorK0_of] at h
   exact_mod_cast h
 
-/-- **The Cartan path-count formula.** The multiplicity of `Sᵢ` in the vertex projective `Pⱼ`
-is the number of oriented paths from `j` to `i`. With simples in rows and projectives in columns,
-these are the entries of the Cartan matrix of a finite acyclic path algebra. -/
+/-- *The Cartan path-count formula.* The multiplicity of $`S_i` in the vertex projective $`P_j` is
+the number of oriented paths from {lean}`j` to {lean}`i`. With simples in rows and projectives in
+columns, these are the entries of the Cartan matrix of a finite acyclic path algebra. -/
 -- The general multiplicity and projective-object simp lemmas simplify the left-hand side first;
 -- marking this specialization `@[simp]` fails the `simpNF` linter.
 theorem jordanHolderMultiplicity_vertexProjectiveModuleFG_eq_card_path (i j : Q) :

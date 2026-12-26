@@ -12,34 +12,37 @@ public import Mathlib.RepresentationTheory.FDRep
 public import Mathlib.RingTheory.Flat.CategoryTheory
 public import TauCeti.CategoryTheory.Action.EssentiallySmall
 public import TauCeti.CategoryTheory.GrothendieckGroup.Monoidal.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Grothendieck ring of finite-dimensional representations
 
-Let `G` be a monoid and `k` a field. Tensoring with a fixed finite-dimensional representation, on
-either side, carries short exact sequences in `FDRep k G` to short exact sequences: the forgetful
-functor to `k`-modules is faithful, exact and monoidal, and every `k`-module is flat. So the
-canonical exact structure on the abelian category `FDRep k G` is monoidal, and its exact
-Grothendieck group, the free abelian group on the classes `[V]` modulo `[V₂] = [V₁] + [V₃]` for
-every short exact sequence `0 → V₁ → V₂ → V₃ → 0`, is a commutative ring with `[V] * [W] =
-[V ⊗ W]` (`TauCeti.ExactK0.instCommRing`).
+Let $`G` be a monoid and $`k` a field. Tensoring with a fixed finite-dimensional representation, on
+either side, carries short exact sequences in {name}`FDRep` $`k` $`G` to short exact sequences: the
+forgetful functor to $`k`-modules is faithful, exact and monoidal, and every $`k`-module is flat. So
+the canonical exact structure on the abelian category {name}`FDRep` $`k` $`G` is monoidal, and its
+exact Grothendieck group, the free abelian group on the classes $`[V]` modulo
+$`[V_2] = [V_1] + [V_3]` for every short exact sequence $`0 \to V_1 \to V_2 \to V_3 \to 0`, is a
+commutative ring with $`[V] \cdot [W] = [V \otimes W]` ({name}`TauCeti.ExactK0.instCommRing`).
 
-For a finite group this is the ring `R_k(G) = G₀(k[G])` of Serre, Part III, in every
-characteristic. The comparison `TauCeti.ExactK0.fromSplitRingHom` from the split Grothendieck ring
-`TauCeti.repRing k G` is a ring homomorphism whose underlying additive map is the surjection
-`TauCeti.ExactK0.fromSplit`; it need not be injective when the characteristic of `k` divides the
-order of `G`, since short exact sequences of representations then need not split.
+For a finite group this is the ring $`R_k(G) = G_0(k[G])` of Serre, Part III, in every
+characteristic. The comparison {name}`TauCeti.ExactK0.fromSplitRingHom` from the split Grothendieck
+ring $`\operatorname{repRing}(k, G)` is a ring homomorphism whose underlying additive map is the
+surjection {name}`TauCeti.ExactK0.fromSplit`; it need not be injective when the characteristic of
+$`k` divides the order of $`G`, since short exact sequences of representations then need not split.
 
 ## Main results
 
-* `FDRep.shortExact_map_tensorLeft`, `FDRep.shortExact_map_tensorRight`: tensoring with a fixed
-  representation preserves short exact sequences.
-* `TauCeti.isMonoidal_abelian_fdRep`: the canonical exact structure on `FDRep k G` is monoidal, so
-  its exact `K₀` is a commutative ring.
+* {forward}`FDRep.shortExact_map_tensorLeft`, {forward}`FDRep.shortExact_map_tensorRight`: tensoring
+  with a fixed representation preserves short exact sequences.
+* {forward}`TauCeti.isMonoidal_abelian_fdRep`: the canonical exact structure on {name}`FDRep` $`k`
+  $`G` is monoidal, so its exact $`K_0` is a commutative ring.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Springer GTM 42 (1977), §14.1.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Springer GTM 42 (1977), §14.1.
 -/
 
 public section
@@ -52,7 +55,7 @@ variable {k : Type u} {G : Type v} [Field k] [Monoid G]
 
 namespace FDRep
 
-/-- **Tensoring on the left is exact.** Tensoring with a fixed finite-dimensional representation
+/-- *Tensoring on the left is exact.* Tensoring with a fixed finite-dimensional representation
 on the left carries a short exact sequence of representations to a short exact sequence. -/
 theorem shortExact_map_tensorLeft {S : ShortComplex (FDRep k G)} (hS : S.ShortExact)
     (V : FDRep k G) : (S.map (tensorLeft V)).ShortExact := by
@@ -65,7 +68,7 @@ theorem shortExact_map_tensorLeft {S : ShortComplex (FDRep k G)} (hS : S.ShortEx
   rw [ShortComplex.map_comp]
   exact (hS.map_of_exact F).map_of_exact (tensorLeft (F.obj V))
 
-/-- **Tensoring on the right is exact.** Tensoring with a fixed finite-dimensional representation
+/-- *Tensoring on the right is exact.* Tensoring with a fixed finite-dimensional representation
 on the right carries a short exact sequence of representations to a short exact sequence. -/
 theorem shortExact_map_tensorRight {S : ShortComplex (FDRep k G)} (hS : S.ShortExact)
     (V : FDRep k G) : (S.map (tensorRight V)).ShortExact :=
@@ -76,9 +79,9 @@ end FDRep
 
 namespace TauCeti
 
-/-- **The tensor product of finite-dimensional representations is biexact.** The canonical exact
-structure on `FDRep k G` is monoidal, so its exact Grothendieck group is a commutative ring under
-the tensor product. -/
+/-- *The tensor product of finite-dimensional representations is biexact.* The canonical exact
+structure on {lean}`FDRep k G` is monoidal, so its exact Grothendieck group is a commutative ring
+under the tensor product. -/
 instance isMonoidal_abelian_fdRep : (ExactStructure.abelian (FDRep k G)).IsMonoidal where
   isConflationExact_tensorLeft V := ⟨fun hS => (ExactStructure.abelian_conflation _).2
     (FDRep.shortExact_map_tensorLeft ((ExactStructure.abelian_conflation _).1 hS) V)⟩

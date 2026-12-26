@@ -9,36 +9,40 @@ public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Induct
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.PowerOrder
 public import TauCeti.GroupTheory.SpecificGroups.Cyclic.CoprimePart
 public import Mathlib.GroupTheory.GroupAction.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Permutation classes of quotients of prime-power exponent
 
-Let `k` have characteristic `p`. If `D` is a normal subgroup of a finite group `C` and every
-element of `C` has a `p`-power power in `D`, the permutation module `k[C/D]`, regarded as a
-`C`-module, has exact Grothendieck class `[C : D] • [k]`. This equality uses short exact
+Let $`k` have characteristic $`p`. If $`D` is a normal subgroup of a finite group $`C` and every
+element of $`C` has a $`p`-power power in $`D`, the permutation module $`k[C/D]`, regarded as a
+$`C`-module, has exact Grothendieck class $`[C : D] \cdot [k]`. This equality uses short exact
 sequences and includes permutation modules which are not direct sums of trivial lines.
 
-For prime `p` and a finite cyclic subgroup `C`, its subgroup of order prime to `p` satisfies these
-hypotheses.
+For prime $`p` and a finite cyclic subgroup $`C`, its subgroup of order prime to $`p` satisfies
+these hypotheses.
 
-Inducing to a finite group `G` containing `C`, and using that `Ind_C^G k[C/D] = k[G/D]`
-(`TauCeti.indK0_of_ofMulAction_quotient`), turns this into an equality of induced classes:
-`[Ind_D^G k] = [C : D] • [Ind_C^G k]` (`TauCeti.indK0_of_trivial_eq_relIndex_nsmul`). For a cyclic
-`C` and prime `p` this says that the `p`-part of `|C|` times the class of `Ind_C^G k` is the class
-induced from the trivial line of the subgroup of `C` of order prime to `p`
-(`TauCeti.exists_coprimePart_indK0_of_trivial_eq_nsmul`); this is the input that removes the
-`p`-part of a cyclic subgroup in modular Artin induction. The same theorem covers characteristic
-zero, `p = 0`, where it takes `D = C` and the multiplicity is one.
+Inducing to a finite group $`G` containing $`C`, and using that
+$`\operatorname{Ind}_C^G k[C/D] = k[G/D]` ({name}`TauCeti.indK0_of_ofMulAction_quotient`), turns
+this into an equality of induced classes:
+$`[\operatorname{Ind}_D^G k] = [C : D] \cdot [\operatorname{Ind}_C^G k]`
+({forward}`TauCeti.indK0_of_trivial_eq_relIndex_nsmul`). For a cyclic $`C` and prime $`p` this says
+that the $`p`-part of $`|C|` times the class of $`\operatorname{Ind}_C^G k` is the class induced
+from the trivial line of the subgroup of $`C` of order prime to $`p`
+({forward}`TauCeti.exists_coprimePart_indK0_of_trivial_eq_nsmul`); this is the input that removes
+the $`p`-part of a cyclic subgroup in modular Artin induction. The same theorem covers
+characteristic zero, $`p = 0`, where it takes $`D = C` and the multiplicity is one.
 
-The class computation uses
-`TauCeti.exactK0_asModule_eq_finrank_nsmul_of_forall_pow_eq_one`; the cyclic subgroup is supplied
-by `TauCeti.exists_coprimePart_of_isCyclic`.
+The class computation uses {name}`TauCeti.exactK0_asModule_eq_finrank_nsmul_of_forall_pow_eq_one`;
+the cyclic subgroup is supplied by {name}`TauCeti.exists_coprimePart_of_isCyclic`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., §VII.3,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., §VII.3,
   (7.3.4).
-* J.-P. Serre, *Linear Representations of Finite Groups*, Part III, §14.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Part III, §14.
 -/
 
 public section
@@ -52,7 +56,7 @@ universe u
 variable {k G : Type u} [Field k] [Group G]
   (p : ℕ) [Fact p.Prime] [CharP k p]
 
-/-- A normal quotient of `p`-power exponent has permutation class equal to its cardinality
+/-- A normal quotient of {lean}`p`-power exponent has permutation class equal to its cardinality
 times the trivial class, in the exact Grothendieck group of the original group. -/
 theorem exactK0_ofMulAction_quotient_eq_index_nsmul [Finite G]
     (D : Subgroup G) [D.Normal]
@@ -87,9 +91,9 @@ theorem exactK0_ofMulAction_quotient_eq_index_nsmul [Finite G]
     Fintype.card_eq_nat_card, ← D.index_eq_card] at h
 
 omit [Fact p.Prime] in
-/-- A finite cyclic subgroup has a subgroup of order prime to `p` whose coset permutation
-module, as a module for the cyclic subgroup, has class equal to the `p`-part of its order
-times the trivial class. In characteristic zero, `p = 0`, the subgroup is the whole group, the
+/-- A finite cyclic subgroup has a subgroup of order prime to {lean}`p` whose coset permutation
+module, as a module for the cyclic subgroup, has class equal to the {lean}`p`-part of its order
+times the trivial class. In characteristic zero, $`p = 0`, the subgroup is the whole group, the
 coset space is a point and the multiplicity is one. -/
 theorem exists_coprimePart_exactK0_ofMulAction_eq_nsmul
     (C : Subgroup G) [Finite C] [IsCyclic C] :
@@ -126,10 +130,12 @@ theorem exists_coprimePart_exactK0_ofMulAction_eq_nsmul
       simp only [pow_zero, one_smul, Nat.factorization_zero_right]
       exact (permK0_def k _).symm.trans (permK0_of_subsingleton k _)
 
-/-- **Inducing across a quotient of `p`-power exponent.** Let `D ≤ C` be subgroups of a finite
-group `G`, with `D` normal in `C` and every element of `C` having a `p`-power power in `D`. Then
-inducing the trivial line from `D` gives `[C : D]` times the class induced from `C`:
-`[Ind_D^G k] = [C : D] • [Ind_C^G k]` in the exact Grothendieck group of `G`. -/
+/-- *Inducing across a quotient of {lean}`p`-power exponent.* Let $`D \le C` be subgroups of a
+finite group {lean}`G`, with {lean}`D` normal in {lean}`C` and every element of {lean}`C` having a
+{lean}`p`-power power in {lean}`D`. Then inducing the trivial line from {lean}`D` gives $`[C : D]`
+times the class induced from {lean}`C`:
+$`[\operatorname{Ind}_D^G k] = [C : D] \cdot [\operatorname{Ind}_C^G k]` in the exact Grothendieck
+group of {lean}`G`. -/
 theorem indK0_of_trivial_eq_relIndex_nsmul [Finite G] {C D : Subgroup G} (h : D ≤ C)
     [(D.subgroupOf C).Normal] (hpow : ∀ c ∈ C, ∃ n : ℕ, c ^ p ^ n ∈ D) :
     letI : Module.Finite k[D] (Representation.trivial k D k).asModule :=
@@ -145,11 +151,11 @@ theorem indK0_of_trivial_eq_relIndex_nsmul [Finite G] {C D : Subgroup G} (h : D 
     indK0_of_ofMulAction_quotient k C h, indK0_of_trivial, permK0_def]
 
 omit [Fact p.Prime] in
-/-- Let `k` have characteristic `p`. A finite cyclic subgroup `C` has a subgroup `D` with
-`p ∤ |D|` such that inducing the trivial line from `D` gives `p ^ v_p(|C|)` times the class induced
-from `C`. For prime `p`, `D` is the subgroup of `C` of order prime to `p` and the multiplicity is
-the `p`-part of `|C|`. In characteristic zero, `p = 0`, one takes `D = C`, and the multiplicity is
-one. -/
+/-- Let {lean}`k` have characteristic {lean}`p`. A finite cyclic subgroup {lean}`C` has a subgroup
+$`D` with $`p \nmid |D|` such that inducing the trivial line from $`D` gives $`p^v_p(|C|)` times the
+class induced from {lean}`C`. For prime {lean}`p`, $`D` is the subgroup of {lean}`C` of order prime
+to {lean}`p` and the multiplicity is the {lean}`p`-part of $`|C|`. In characteristic zero, $`p = 0`,
+one takes $`D = C`, and the multiplicity is one. -/
 theorem exists_coprimePart_indK0_of_trivial_eq_nsmul [Finite G] (C : Subgroup G) [IsCyclic C] :
     ∃ D : Subgroup G, D ≤ C ∧ ¬ p ∣ Nat.card D ∧
       D.relIndex C = p ^ (Nat.card C).factorization p ∧

@@ -11,63 +11,80 @@ public import TauCeti.Analysis.HeisenbergModel.Fock.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.QR
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Unitary.GroupOf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The open orbit of `U(diag ε)` on flags
+# The open orbit of $`U(\operatorname{diag}(\varepsilon))` on flags
 
-Let `ε : n → ℤˣ` be a sign vector, `G = U(diag ε)` (`TauCeti.Fock.unitaryGroup ε`) and, for an
-injective order `o : n → ℤ`, let `B = TauCeti.blockTriangularGroup ℂ o` be the group of invertible
-matrices upper triangular for `o`. The set `G B` of products `g * b`
-(`TauCeti.DiscreteSeries.openFlagOrbit ε o`) is the preimage in `GL_n(ℂ)` of an open orbit of `G`
-on the flags `GL_n(ℂ) / B`. This file proves:
+Let $`\varepsilon : n \to \mathbb{Z}^x` be a sign vector, $`G = U(\operatorname{diag}(\varepsilon))`
+({name}`TauCeti.Fock.unitaryGroup` of ε) and, for an injective order $`o : n \to \mathbb{Z}`, let
+$`B`, that is {name}`TauCeti.blockTriangularGroup` of $`\mathbb{C}` and $`o`, be the group of
+invertible matrices upper triangular for $`o`. The set $`G B` of products $`g \cdot b`
+({forward}`TauCeti.DiscreteSeries.openFlagOrbit` of ε and o) is the preimage in
+$`\operatorname{GL}_n(\mathbb{C})` of an open orbit of $`G` on the flags
+$`\operatorname{GL}_n(\mathbb{C}) / B`. This file proves:
 
-* `G B` is invariant under `G` on the left and `B` on the right, and each of its points is
-  `g * b` with `b` having positive diagonal entries, a factorisation that is unique by
-  `TauCeti.unitaryFactor_eq_of_mul_eq_mul_of_posDiag`;
-* `G B` is open, and the unitary factor `y ↦ g` of this factorisation is differentiable on it,
-  with derivative `Z ↦ g * L (g⁻¹ * Z * b⁻¹)` for `L = lowerLiePart ε 1 o 2⁻¹`;
-* for `ε = 1` the set `G B = U(n) B` contains every invertible matrix (Gram–Schmidt).
+* $`G B` is invariant under $`G` on the left and $`B` on the right, and each of its points is
+  $`g \cdot b` with $`b` having positive diagonal entries, a factorisation that is unique by
+  {name}`TauCeti.unitaryFactor_eq_of_mul_eq_mul_of_posDiag`;
+* $`G B` is open, and the unitary factor $`y \mapsto g` of this factorisation is differentiable on
+  it, with derivative $`Z \mapsto g \cdot L(g^{-1} Z b^{-1})` for
+  $`L = \operatorname{lowerLiePart}(\varepsilon, 1, o, 2^{-1})`;
+* for $`\varepsilon = 1` the set $`G B = U(n) B` contains every invertible matrix (Gram–Schmidt).
 
 ## Main definitions and results
 
-* `TauCeti.DiscreteSeries.openFlagOrbit ε o`: the set `G B` of matrices, with
-  `TauCeti.DiscreteSeries.mem_openFlagOrbit_iff` and
-  `TauCeti.DiscreteSeries.coe_mul_mem_openFlagOrbit`.
-* `TauCeti.DiscreteSeries.mul_mem_openFlagOrbit_cancel_left`,
-  `TauCeti.DiscreteSeries.mul_mem_openFlagOrbit_cancel_right`: `G B` is invariant under left
-  multiplication by `G` and right multiplication by `B`.
-* `TauCeti.DiscreteSeries.exists_eq_mul_of_mem_openFlagOrbit`: each point of `G B` is `g * b`
-  with `b` of positive diagonal; the factor `g` is unique by
-  `TauCeti.unitaryFactor_eq_of_mul_eq_mul_of_posDiag`.
-* `TauCeti.DiscreteSeries.exists_eventually_eq_exp_lowerLiePart_mul`: a chart for the
-  factorisation at `1`.
-* `TauCeti.DiscreteSeries.isOpen_openFlagOrbit`: `G B` is open.
-* `TauCeti.DiscreteSeries.hasFDerivAt_unitaryFactor`: the derivative of the unitary factor.
-* `TauCeti.DiscreteSeries.star_mul_mul_fderiv_unitaryFactor_comp`: for `c` with values in
-  `U(diag ε')` and a matrix `x`, the logarithmic derivative `(Φ p)ᴴ J d(z ↦ Φ (x c z))_y` at
-  `p = x c y`, in terms of that of `c`.
-* `TauCeti.DiscreteSeries.coe_mem_openFlagOrbit_one`: every invertible matrix lies in `U(n) B`.
+* {forward}`TauCeti.DiscreteSeries.openFlagOrbit` of ε and o: the set $`G B` of matrices, with
+  {forward}`TauCeti.DiscreteSeries.mem_openFlagOrbit_iff` and
+  {forward}`TauCeti.DiscreteSeries.coe_mul_mem_openFlagOrbit`.
+* {forward}`TauCeti.DiscreteSeries.mul_mem_openFlagOrbit_cancel_left`,
+  {forward}`TauCeti.DiscreteSeries.mul_mem_openFlagOrbit_cancel_right`: $`G B` is invariant under
+  left multiplication by $`G` and right multiplication by $`B`.
+* {forward}`TauCeti.DiscreteSeries.exists_eq_mul_of_mem_openFlagOrbit`: each point of $`G B` is
+  $`g \cdot b` with $`b` of positive diagonal; the factor $`g` is unique by
+  {name}`TauCeti.unitaryFactor_eq_of_mul_eq_mul_of_posDiag`.
+* {forward}`TauCeti.DiscreteSeries.exists_eventually_eq_exp_lowerLiePart_mul`: a chart for the
+  factorisation at $`1`.
+* {forward}`TauCeti.DiscreteSeries.isOpen_openFlagOrbit`: $`G B` is open.
+* {forward}`TauCeti.DiscreteSeries.hasFDerivAt_unitaryFactor`: the derivative of the unitary factor.
+* {forward}`TauCeti.DiscreteSeries.star_mul_mul_fderiv_unitaryFactor_comp`: for $`c` with values in
+  $`U(\operatorname{diag}(\varepsilon'))` and a matrix $`x`, the logarithmic derivative
+  $`\Phi(p)^{\mathsf{H}} J \, d(z \mapsto \Phi(x c(z)))_y` at $`p = x c(y)`, in terms of that of
+  $`c`.
+* {forward}`TauCeti.DiscreteSeries.coe_mem_openFlagOrbit_one`: every invertible matrix lies in
+  $`U(n) B`.
 
 ## Provenance
 
-Ported from leanprover-community/riemann-hypothesis at `bc0e48a9c6`
+Ported from leanprover-community/riemann-hypothesis at [bc0e48a9c6][riemannhypothesis-bc0e48a]
 (https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, descended from
-lsernau/grh-lean), file `src/Lib/DiscreteSeries/FlenstedJensen/FlagDensities.lean`:
-`New.openOrbit` (here `openFlagOrbit`), `New.exists_mul_isBorelMatrix_of_mem_openOrbit`,
-`New.exists_chart_exp_lowerLiePart_mul_borel`, `New.openOrbit_mem_nhds`, `New.isOpen_openOrbit`,
-`New.hasFDerivAt_unitary_factor_of_mem_openOrbit` and `New.mem_openOrbit_one`; the uniqueness
-`New.IsBorelMatrix.unitary_eq_of_mul_eq` is ported in
-`TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/UpperTriangular/Unitary/GroupOf.lean`. There the
-factors are matrices satisfying `New.IsBorelMatrix`; here they are elements of
-`TauCeti.Fock.unitaryGroup ε` and `TauCeti.blockTriangularGroup ℂ o`, the chart comes from
-`TauCeti.DiscreteSeries.exists_eventually_eq_mul_blockTriangularGroup`, and the unitary factor
-of the chart is `TauCeti.expU` of a value of `lowerLiePart`.
+lsernau/grh-lean), file [src/Lib/DiscreteSeries/FlenstedJensen/FlagDensities.lean][FlagDensities]:
+the source's definition of the open orbit (here
+{forward (full := TauCeti.DiscreteSeries.openFlagOrbit)}`openFlagOrbit`), the source's existence
+lemma for the factorisation with a Borel matrix, the source's chart lemma, the source's
+neighbourhood lemma, the source's openness lemma, the source's derivative lemma for the unitary
+factor and [mem\_openOrbit\_one][FlagDensities-490]; the uniqueness lemma of the source is ported in
+{module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Unitary.GroupOf`. There the
+factors are matrices satisfying the source's Borel-matrix predicate; here they are elements of
+$`U(\operatorname{diag}(\varepsilon))` and $`B`, the chart comes from
+{name}`TauCeti.DiscreteSeries.exists_eventually_eq_mul_blockTriangularGroup`, and the unitary factor
+of the chart is {name}`TauCeti.expU` of a value of
+{name (full := TauCeti.DiscreteSeries.lowerLiePart)}`lowerLiePart`.
 
-The logarithmic derivative `star_mul_mul_fderiv_unitaryFactor_comp` is adapted from the proof of
-`New.abs_det_logDerivU_unitary_factor` in the same file of [lsernau/grh-lean][grh] at `72fead1`
-(Apache 2.0, Copyright 2026 Anthropic, PBC).
+The logarithmic derivative
+{forward (full := TauCeti.DiscreteSeries.star_mul_mul_fderiv_unitaryFactor_comp)}`star_mul_mul_fderiv_unitaryFactor_comp`
+is adapted from the proof of [abs\_det\_logDerivU\_unitary\_factor][grh-332] in the same file of
+[lsernau/grh-lean][grh] at [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1) (Apache
+2.0, Copyright 2026 Anthropic, PBC).
 
 [grh]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/FlenstedJensen/FlagDensities.lean
+[grh-332]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/FlenstedJensen/FlagDensities.lean#L332
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[FlagDensities]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/DiscreteSeries/FlenstedJensen/FlagDensities.lean
+[FlagDensities-490]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/DiscreteSeries/FlenstedJensen/FlagDensities.lean#L490
 -/
 
 public section
@@ -79,27 +96,29 @@ namespace TauCeti.DiscreteSeries
 
 variable {n : Type*} [Fintype n] [DecidableEq n] {ε : n → ℤˣ} {o : n → ℤ}
 
-/-- The set `G B` of the products `g * b` of an element `g` of `G = U(diag ε)` and an invertible
-matrix `b` upper triangular for the order `o`, as a set of matrices. -/
+/-- The set $`G B` of the products $`g \cdot b` of an element $`g` of
+$`G = U(\operatorname{diag}(\varepsilon))` and an invertible matrix $`b` upper triangular for the
+order {lean}`o`, as a set of matrices. -/
 def openFlagOrbit (ε : n → ℤˣ) (o : n → ℤ) : Set (Matrix n n ℂ) :=
   {y | ∃ g ∈ Fock.unitaryGroup ε, ∃ b ∈ blockTriangularGroup ℂ o,
     y = ((g * b : GL n ℂ) : Matrix n n ℂ)}
 
-/-- A matrix lies in `G B` if and only if it is `g * b` with `g` in `U(diag ε)` and `b` invertible
-and upper triangular for `o`. -/
+/-- A matrix lies in $`G B` if and only if it is $`g \cdot b` with $`g` in
+$`U(\operatorname{diag}(\varepsilon))` and $`b` invertible and upper triangular for {lean}`o`. -/
 @[simp]
 theorem mem_openFlagOrbit_iff {y : Matrix n n ℂ} :
     y ∈ openFlagOrbit ε o ↔ ∃ g ∈ Fock.unitaryGroup ε, ∃ b ∈ blockTriangularGroup ℂ o,
       y = ((g * b : GL n ℂ) : Matrix n n ℂ) :=
   Iff.rfl
 
-/-- The product of an element of `U(diag ε)` and an invertible matrix upper triangular for `o`
-lies in `G B`. -/
+/-- The product of an element of $`U(\operatorname{diag}(\varepsilon))` and an invertible matrix
+upper triangular for {lean}`o` lies in $`G B`. -/
 theorem coe_mul_mem_openFlagOrbit {g b : GL n ℂ} (hg : g ∈ Fock.unitaryGroup ε)
     (hb : b ∈ blockTriangularGroup ℂ o) : ((g * b : GL n ℂ) : Matrix n n ℂ) ∈ openFlagOrbit ε o :=
   ⟨g, hg, b, hb, rfl⟩
 
-/-- Left multiplication by an element of `U(diag ε)` preserves `G B` and its complement. -/
+/-- Left multiplication by an element of $`U(\operatorname{diag}(\varepsilon))` preserves $`G B` and
+its complement. -/
 theorem mul_mem_openFlagOrbit_cancel_left {g : GL n ℂ} (hg : g ∈ Fock.unitaryGroup ε)
     {y : Matrix n n ℂ} : (g : Matrix n n ℂ) * y ∈ openFlagOrbit ε o ↔ y ∈ openFlagOrbit ε o := by
   refine ⟨fun ⟨g', hg', b, hb, h⟩ ↦ ⟨g⁻¹ * g', mul_mem (inv_mem hg) hg', b, hb, ?_⟩,
@@ -107,8 +126,8 @@ theorem mul_mem_openFlagOrbit_cancel_left {g : GL n ℂ} (hg : g ∈ Fock.unitar
   calc y = (↑g⁻¹ : Matrix n n ℂ) * ((g : Matrix n n ℂ) * y) := by simp [← Matrix.mul_assoc]
     _ = _ := by simp [h, mul_assoc]
 
-/-- Right multiplication by an invertible matrix upper triangular for `o` preserves `G B` and its
-complement. -/
+/-- Right multiplication by an invertible matrix upper triangular for {lean}`o` preserves $`G B` and
+its complement. -/
 theorem mul_mem_openFlagOrbit_cancel_right {b : GL n ℂ} (hb : b ∈ blockTriangularGroup ℂ o)
     {y : Matrix n n ℂ} : y * (b : Matrix n n ℂ) ∈ openFlagOrbit ε o ↔ y ∈ openFlagOrbit ε o := by
   refine ⟨fun ⟨g, hg, c, hc, h⟩ ↦ ⟨g, hg, c * b⁻¹, mul_mem hc (inv_mem hb), ?_⟩,
@@ -116,8 +135,9 @@ theorem mul_mem_openFlagOrbit_cancel_right {b : GL n ℂ} (hb : b ∈ blockTrian
   calc y = y * (b : Matrix n n ℂ) * (↑b⁻¹ : Matrix n n ℂ) := by simp [Matrix.mul_assoc]
     _ = _ := by simp [h, mul_assoc]
 
-/-- Let `o` be injective. Every point of `G B` is a product `g * b` with `g` in `U(diag ε)` and `b`
-upper triangular for `o` with positive diagonal entries. -/
+/-- Let {lean}`o` be injective. Every point of $`G B` is a product $`g \cdot b` with $`g` in
+$`U(\operatorname{diag}(\varepsilon))` and $`b` upper triangular for {lean}`o` with positive
+diagonal entries. -/
 theorem exists_eq_mul_of_mem_openFlagOrbit (ho : o.Injective) {y : Matrix n n ℂ}
     (hy : y ∈ openFlagOrbit ε o) :
     ∃ g ∈ Fock.unitaryGroup ε, ∃ b ∈ blockTriangularGroup ℂ o,
@@ -141,10 +161,11 @@ theorem exists_eq_mul_of_mem_openFlagOrbit (ho : o.Injective) {y : Matrix n n �
   rw [Units.val_mul, hdiag, hv, diagonal_apply_eq]
   simp [t, hb0]
 
-/-- **A chart for the factorisation `x = g * b` at `1`.** There is a map `ψ` with `ψ 1 = 0` and
-derivative the identity at `1` such that every matrix `x` near `1` is `exp (L (ψ x)) * b`, where
-`L = lowerLiePart ε 1 o 2⁻¹` takes values in the Lie algebra of `U(diag ε)` and `b` is upper
-triangular for `o` with positive diagonal entries. -/
+/-- *A chart for the factorisation $`x = g \cdot b` at $`1`.* There is a map $`\psi` with
+$`\psi 1 = 0` and derivative the identity at $`1` such that every matrix $`x` near $`1` is
+$`\exp(L(\psi(x))) \cdot b`, where $`L = \operatorname{lowerLiePart}(\varepsilon, 1, o, 2^{-1})`
+takes values in the Lie algebra of $`U(\operatorname{diag}(\varepsilon))` and $`b` is upper
+triangular for {lean}`o` with positive diagonal entries. -/
 theorem exists_eventually_eq_exp_lowerLiePart_mul (ε : n → ℤˣ) (o : n → ℤ) :
     ∃ ψ : Matrix n n ℂ → Matrix n n ℂ,
       HasFDerivAt ψ (ContinuousLinearMap.id ℝ (Matrix n n ℂ)) 1 ∧ ψ 1 = 0 ∧
@@ -172,11 +193,13 @@ theorem exists_eventually_eq_exp_lowerLiePart_mul (ε : n → ℤˣ) (o : n → 
   rw [h_diag]
   exact_mod_cast x_pos i
 
-/-- **The chart at `1` carried to `g * c`.** Let `ψ` be a chart for the factorisation at `1` as
-in `exists_eventually_eq_exp_lowerLiePart_mul`. Then every matrix `x` near `g * c` is
-`(g * u) * (b * c)`, where `u = expU (L (ψ (g⁻¹ * x * c⁻¹)))` lies in `U(diag ε)` for
-`L = lowerLiePart ε 1 o 2⁻¹`, and `b` is upper triangular for `o` with positive diagonal
-entries. -/
+/-- *The chart at $`1` carried to $`g \cdot c`.* Let {lean}`ψ` be a chart for the factorisation at
+$`1` as in {name}`exists_eventually_eq_exp_lowerLiePart_mul`. Then every matrix $`x` near
+$`g \cdot c` is $`(g \cdot u) \cdot (b \cdot c)`, where
+$`u = \operatorname{expU}(L(\psi(g^{-1} \cdot x \cdot c^{-1})))` lies in
+$`U(\operatorname{diag}(\varepsilon))` for
+$`L = \operatorname{lowerLiePart}(\varepsilon, 1, o, 2^{-1})`, and $`b` is upper triangular for
+{lean}`o` with positive diagonal entries. -/
 private theorem eventually_exists_eq_mul_expU_lowerLiePart_mul {ψ : Matrix n n ℂ → Matrix n n ℂ}
     (chart : ∀ᶠ x in 𝓝 1, ∃ b ∈ blockTriangularGroup ℂ o, (∀ i, 0 < (b : Matrix n n ℂ) i i) ∧
       x = NormedSpace.exp (lowerLiePart ε 1 o 2⁻¹ (ψ x)) * b)
@@ -200,7 +223,7 @@ private theorem eventually_exists_eq_mul_expU_lowerLiePart_mul {ψ : Matrix n n 
         conv_lhs => rw [h_eq]
         simp [mul_assoc]
 
-/-- The set `G B` is a neighbourhood of each of its points. -/
+/-- The set $`G B` is a neighbourhood of each of its points. -/
 theorem openFlagOrbit_mem_nhds {y : Matrix n n ℂ} (hy : y ∈ openFlagOrbit ε o) :
     openFlagOrbit ε o ∈ 𝓝 y := by
   obtain ⟨g, hg, c, hc, rfl⟩ := mem_openFlagOrbit_iff.1 hy
@@ -210,12 +233,12 @@ theorem openFlagOrbit_mem_nhds {y : Matrix n n ℂ} (hy : y ∈ openFlagOrbit ε
   rw [hx]
   exact coe_mul_mem_openFlagOrbit (mul_mem hg (expU _).property) (mul_mem hb hc)
 
-/-- The set `G B` is open. -/
+/-- The set $`G B` is open. -/
 theorem isOpen_openFlagOrbit (ε : n → ℤˣ) (o : n → ℤ) : IsOpen (openFlagOrbit ε o) :=
   isOpen_iff_mem_nhds.2 fun _ ↦ openFlagOrbit_mem_nhds
 
-/-- **Gram–Schmidt**: every invertible matrix is a unitary matrix times an invertible matrix upper
-triangular for `o`, that is, lies in `U(n) B`. -/
+/-- *Gram–Schmidt*: every invertible matrix is a unitary matrix times an invertible matrix upper
+triangular for {lean}`o`, that is, lies in $`U(n) B`. -/
 theorem coe_mem_openFlagOrbit_one (o : n → ℤ) (y : GL n ℂ) :
     (y : Matrix n n ℂ) ∈ openFlagOrbit 1 o := by
   obtain ⟨U, b, hb, h⟩ := GeneralLinearGroup.exists_mem_blockTriangularGroup_toUnits_mul_eq y o
@@ -223,10 +246,11 @@ theorem coe_mem_openFlagOrbit_one (o : n → ℤ) (y : GL n ℂ) :
     simp [Fock.unitaryGroup_one]
   exact h ▸ coe_mul_mem_openFlagOrbit hU hb
 
-/-- **The derivative of the unitary factor.** Let `o` be injective and write each `y` of `G B` as
-`y = Φ y * B y` with `Φ y` in `U(diag ε)` and `B y` upper triangular for `o` with positive diagonal
-entries. At each point `y` of `G B`, the map `Φ` has derivative
-`Z ↦ Φ y * L ((Φ y)⁻¹ * Z * (B y)⁻¹)`, where `L = lowerLiePart ε 1 o 2⁻¹`. -/
+/-- *The derivative of the unitary factor.* Let {lean}`o` be injective and write each {lean}`y` of
+$`G B` as {lean}`y = Φ y * B y` with {lean}`Φ y` in $`U(\operatorname{diag}(\varepsilon))` and
+{lean}`B y` upper triangular for {lean}`o` with positive diagonal entries. At each point {lean}`y`
+of $`G B`, the map {lean}`Φ` has derivative $`Z \mapsto \Phi(y) \cdot L(\Phi(y)^{-1} Z B(y)^{-1})`,
+where $`L = \operatorname{lowerLiePart}(\varepsilon, 1, o, 2^{-1})`. -/
 theorem hasFDerivAt_unitaryFactor (ho : o.Injective) {Φ B : Matrix n n ℂ → GL n ℂ}
     (hΦ : ∀ y ∈ openFlagOrbit ε o, Φ y ∈ Fock.unitaryGroup ε)
     (hB : ∀ y ∈ openFlagOrbit ε o, B y ∈ blockTriangularGroup ℂ o)
@@ -288,11 +312,13 @@ section LogDeriv
 variable {ε' : n → ℤˣ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {Φ B : Matrix n n ℂ → GL n ℂ}
 
-/-- **The logarithmic derivative of the unitary factor.** Let `o` be injective and write each `y`
-of `G B` as `Φ y * B y` with `Φ y ∈ U(diag ε)` and `B y ∈ B` of positive diagonal. Let `c` have
-derivative `dc` at `y` with `(c y)ᴴ J' (c y) = J'`, and let `p = x c y` lie in `G B`. Then
-`(Φ p)ᴴ J d(z ↦ Φ (x c z))_y v = J L (B p (J' ((c y)ᴴ J' dc v)) (B p)⁻¹)`, where `J = diag ε`,
-`J' = diag ε'` and `L = lowerLiePart ε 1 o 2⁻¹`. -/
+/-- *The logarithmic derivative of the unitary factor.* Let {lean}`o` be injective and write each
+{lean}`y` of $`G B` as $`\Phi(y) \cdot B(y)` with $`\Phi(y) \in U(\operatorname{diag}(\varepsilon))`
+and $`B y \in B` of positive diagonal. Let {lean}`c` have derivative {lean}`dc` at {lean}`y` with
+$`c(y)^{\mathsf{H}} J' c(y) = J'`, and let $`p = x c(y)` lie in $`G B`. Then
+$`\Phi(p)^{\mathsf{H}} J \, d(z \mapsto \Phi(x c(z)))_y \, v = J L(B(p) (J' (c(y)^{\mathsf{H}} J' \, dc(v))) B(p)^{-1})`,
+where $`J = \operatorname{diag}(\varepsilon)`, {forward_lean}`J' = diag ε'` and
+$`L = \operatorname{lowerLiePart}(\varepsilon, 1, o, 2^{-1})`. -/
 theorem star_mul_mul_fderiv_unitaryFactor_comp (ho : o.Injective)
     (hΦ : ∀ y ∈ openFlagOrbit ε o, Φ y ∈ Fock.unitaryGroup ε)
     (hB : ∀ y ∈ openFlagOrbit ε o, B y ∈ blockTriangularGroup ℂ o)

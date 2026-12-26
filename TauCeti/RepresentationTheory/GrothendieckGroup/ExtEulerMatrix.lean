@@ -9,52 +9,60 @@ public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.Matrix
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.ModuleResolution
 public import TauCeti.Algebra.Homology.EulerCharacteristic.ExtEuler.ProjectiveCover
 public import TauCeti.RepresentationTheory.GrothendieckGroup.UnimodularCartanMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Ext-Euler matrix of a finite-dimensional algebra
 
-Let `A` be an algebra over a field `k`, with finite exhaustive families of pairwise nonisomorphic
-simple modules `S i` and indecomposable projectives `P i`, where `P i ⟶ S i` is a projective
-cover. This file computes the Ext-Euler characteristic
+Let $`A` be an algebra over a field $`k`, with finite exhaustive families of pairwise nonisomorphic
+simple modules $`S i` and indecomposable projectives $`P i`, where $`P i \longrightarrow S i` is a
+projective cover. This file computes the Ext-Euler characteristic
 
-`χ(M, N) = ∑ n, (-1)ⁿ dim_k Extⁿ_A(M, N)`
+$`\chi(M, N) = \sum_n (-1)^n \dim_k \operatorname{Ext}^n_A(M, N)`
 
-of `TauCeti.extEuler` on these two families.
+of {name}`TauCeti.extEuler` on these two families.
 
 Against simples, the projective covers are dual to the simples up to the division algebras
-`D i = End_A(S i)`: `χ(P i, S j) = dim_k Hom_A(P i, S j)` is `dim_k D i` when `i = j` and `0`
-otherwise. Over a general field the diagonal entry is `dim_k D i`; it is `1` when `S i` is
-absolutely simple, that is, when `D i` is one-dimensional.
+$`D i = \operatorname{End}_A(S i)`: $`\chi(P i, S j) = \dim_k \operatorname{Hom}_A(P i, S j)` is
+$`\dim_k D i` when $`i = j` and $`0` otherwise. Over a general field the diagonal entry is
+$`\dim_k D i`; it is $`1` when $`S i` is absolutely simple, that is, when $`D i` is one-dimensional.
 
-If every pair of finitely generated modules is Euler-admissible, the matrix `E i j = χ(S i, S j)`
-is therefore constrained by the Cartan matrix `C i j = [P j : S i]`: column `i` of `C` expresses
-`[P i]` in the simple basis of `G₀(mod A)`. Over a general field this gives
-`Cᵀ * E = diagonal (fun i ↦ dim_k D i)`; when every simple is absolutely simple it gives
-`Cᵀ * E = 1`. If `A` is finite-dimensional and every finitely generated module has a finite
-resolution by finitely generated projectives, all these pairs are Euler-admissible and `C` is
-invertible, so `E = (C⁻¹)ᵀ * diagonal (fun i ↦ dim_k D i)`: the entry `E i j` is the `(j, i)`
-entry of `C⁻¹` times `dim_k D j`. If moreover every simple is absolutely simple, then
-`E = (C⁻¹)ᵀ`. Rows of `E` are indexed by the first argument of the Euler form,
-which is not symmetric in general, so the transpose is part of the statement.
+If every pair of finitely generated modules is Euler-admissible, the matrix
+$`E i j = \chi(S i, S j)` is therefore constrained by the Cartan matrix $`C i j = [P j : S i]`:
+column $`i` of $`C` expresses $`[P i]` in the simple basis of $`G_0(\operatorname{mod}(A))`. Over a
+general field this gives $`C^T \cdot E = \operatorname{diagonal}(i \mapsto \dim_k D i)`; when every
+simple is absolutely simple it gives $`C^T \cdot E = 1`. If $`A` is finite-dimensional and every
+finitely generated module has a finite resolution by finitely generated projectives, all these pairs
+are Euler-admissible and $`C` is invertible, so
+$`E = (C^{-1})^T \cdot \operatorname{diagonal}(i \mapsto \dim_k D i)`: the entry $`E i j` is the
+$`(j, i)` entry of $`C^{-1}` times $`\dim_k D j`. If moreover every simple is absolutely simple,
+then $`E = (C^{-1})^T`. Rows of $`E` are indexed by the first argument of the Euler form, which is
+not symmetric in general, so the transpose is part of the statement.
 
 ## Main results
 
-* `TauCeti.cartanMatrix_transpose_mul_extEulerMatrix_eq_diagonal`:
-  `Cᵀ * E = diagonal (fun i ↦ dim_k End_A(S i))` over a general field.
-* `TauCeti.cartanMatrix_transpose_mul_extEulerMatrix_eq_one`: `Cᵀ * E = 1` for absolutely
-  simple simples.
-* `TauCeti.extEulerMatrix_eq_inverseCartanMatrix_transpose_mul_diagonal` and
-  `TauCeti.extEuler_eq_inverseCartanMatrix_mul_finrank`: under finite projective resolutions,
-  `E = (C⁻¹)ᵀ * diagonal (fun i ↦ dim_k End_A(S i))` over a general field.
-* `TauCeti.extEulerMatrix_eq_inverseCartanMatrix_transpose` and
-  `TauCeti.extEuler_eq_inverseCartanMatrix`: for absolutely simple simples under finite projective
-  resolutions, `E = (C⁻¹)ᵀ`, so `χ(S i, S j)` is the `(j, i)` entry of the inverse Cartan matrix.
+* {forward}`TauCeti.cartanMatrix_transpose_mul_extEulerMatrix_eq_diagonal`:
+  $`C^T \cdot E = \operatorname{diagonal}(i \mapsto \dim_k \operatorname{End}_A(S i))` over a
+  general field.
+* {forward}`TauCeti.cartanMatrix_transpose_mul_extEulerMatrix_eq_one`: $`C^T \cdot E = 1` for
+  absolutely simple simples.
+* {forward}`TauCeti.extEulerMatrix_eq_inverseCartanMatrix_transpose_mul_diagonal` and
+  {forward}`TauCeti.extEuler_eq_inverseCartanMatrix_mul_finrank`: under finite projective
+  resolutions,
+  $`E = (C^{-1})^T \cdot \operatorname{diagonal}(i \mapsto \dim_k \operatorname{End}_A(S i))` over a
+  general field.
+* {forward}`TauCeti.extEulerMatrix_eq_inverseCartanMatrix_transpose` and
+  {forward}`TauCeti.extEuler_eq_inverseCartanMatrix`: for absolutely simple simples under finite
+  projective resolutions, $`E = (C^{-1})^T`, so $`\chi(S i, S j)` is the $`(j, i)` entry of the
+  inverse Cartan matrix.
 
 ## References
 
 * Ibrahim Assem, Daniel Simson and Andrzej Skowroński, *Elements of the Representation Theory of
   Associative Algebras I*, Chapter III, Section 3, Definition 3.11 and Proposition 3.13.
-* Peter Webb, *A Course in Finite Group Representation Theory*, Chapter 7, Section 7.4, for the
+* Peter Webb, _A Course in Finite Group Representation Theory_, Chapter 7, Section 7.4, for the
   division-algebra correction over a general field.
 -/
 
@@ -81,10 +89,11 @@ variable (hSnoniso : Pairwise fun i j ↦ IsEmpty ((S i : Type u) ≃ₗ[A] S j)
 variable (hSexhaustive : IsExhaustiveSimpleFamily S)
 
 include hSnoniso hSexhaustive in
-/-- **The general-field Cartan/Ext-Euler identity.** Let `P i ⟶ S i` be projective covers of
-simple modules. If every pair of finitely generated modules is Euler-admissible, then
-`Cᵀ * E = diagonal (fun i ↦ dim_k End_A(S i))`, where `C i j = [P j : S i]` is the Cartan
-matrix and `E` is the Ext-Euler matrix in the simple-class basis. -/
+/-- *The general-field Cartan/Ext-Euler identity.* Let $`P i \longrightarrow S i` be projective
+covers of simple modules. If every pair of finitely generated modules is Euler-admissible, then
+$`C^T \cdot E = \operatorname{diagonal}(i \mapsto \dim_k \operatorname{End}_A(S i))`, where
+$`C i j = [P j : S i]` is the Cartan matrix and $`E` is the Ext-Euler matrix in the simple-class
+basis. -/
 theorem cartanMatrix_transpose_mul_extEulerMatrix_eq_diagonal
     {f : ∀ i, (P i).obj →ₗ[A] (S i).obj} (hf : ∀ i, IsProjectiveCover (f i))
     (hadm : IsEulerAdmissibleOn.{u} k (ModuleCat.isFG A) (ModuleCat.isFG A)) :
@@ -140,10 +149,11 @@ theorem cartanMatrix_transpose_mul_extEulerMatrix_eq_diagonal
   · exact (hf i).extEuler_eq_zero (hSnoniso (Ne.symm hij)) _
 
 include hSnoniso hSexhaustive in
-/-- **The Ext-Euler matrix is a right inverse of the transposed Cartan matrix.** Let `P i ⟶ S i`
-be projective covers of absolutely simple modules. If every pair of finitely generated modules is
-Euler-admissible, then `Cᵀ * E = 1`, where `C i j = [P j : S i]` is the Cartan matrix and `E` is
-the Ext-Euler matrix in the simple-class basis. -/
+/-- *The Ext-Euler matrix is a right inverse of the transposed Cartan matrix.* Let
+$`P i \longrightarrow S i` be projective covers of absolutely simple modules. If every pair of
+finitely generated modules is Euler-admissible, then $`C^T \cdot E = 1`, where
+$`C i j = [P j : S i]` is the Cartan matrix and $`E` is the Ext-Euler matrix in the simple-class
+basis. -/
 theorem cartanMatrix_transpose_mul_extEulerMatrix_eq_one
     {f : ∀ i, (P i).obj →ₗ[A] (S i).obj} (hf : ∀ i, IsProjectiveCover (f i))
     (hend : ∀ i, Module.finrank k (Module.End A (S i).obj) = 1)
@@ -161,11 +171,12 @@ theorem cartanMatrix_transpose_mul_extEulerMatrix_eq_one
   simp [hend]
 
 include hSnoniso hSexhaustive in
-/-- **The Ext-Euler matrix via the inverse Cartan matrix over a general field.** Let `P i ⟶ S i`
-be projective covers of simple modules over a finite-dimensional algebra. If every finitely
-generated module has a finite resolution by finitely generated projectives, then
-`E = (C⁻¹)ᵀ * diagonal (fun i ↦ dim_k End_A(S i))`, where `C i j = [P j : S i]` is the Cartan
-matrix and `E` is the Ext-Euler matrix in the simple-class basis. -/
+/-- *The Ext-Euler matrix via the inverse Cartan matrix over a general field.* Let
+$`P i \longrightarrow S i` be projective covers of simple modules over a finite-dimensional algebra.
+If every finitely generated module has a finite resolution by finitely generated projectives, then
+$`E = (C^{-1})^T \cdot \operatorname{diagonal}(i \mapsto \dim_k \operatorname{End}_A(S i))`, where
+$`C i j = [P j : S i]` is the Cartan matrix and $`E` is the Ext-Euler matrix in the simple-class
+basis. -/
 theorem extEulerMatrix_eq_inverseCartanMatrix_transpose_mul_diagonal [FiniteDimensional k A]
     {f : ∀ i, (P i).obj →ₗ[A] (S i).obj} (hf : ∀ i, IsProjectiveCover (f i))
     (h : ModuleCat.isFG A ≤
@@ -188,11 +199,11 @@ theorem extEulerMatrix_eq_inverseCartanMatrix_transpose_mul_diagonal [FiniteDime
     hSnoniso hSexhaustive hf, ← Matrix.mul_assoc, hC, Matrix.one_mul]
 
 include hSnoniso hSexhaustive in
-/-- **The Ext-Euler matrix is the transposed inverse Cartan matrix.** Let `P i ⟶ S i` be
-projective covers of absolutely simple modules over a finite-dimensional algebra. If every finitely
-generated module has a finite resolution by finitely generated projectives, then `E = (C⁻¹)ᵀ`,
-where `C i j = [P j : S i]` is the Cartan matrix and `E` is the Ext-Euler matrix in the
-simple-class basis. -/
+/-- *The Ext-Euler matrix is the transposed inverse Cartan matrix.* Let $`P i \longrightarrow S i`
+be projective covers of absolutely simple modules over a finite-dimensional algebra. If every
+finitely generated module has a finite resolution by finitely generated projectives, then
+$`E = (C^{-1})^T`, where $`C i j = [P j : S i]` is the Cartan matrix and $`E` is the Ext-Euler
+matrix in the simple-class basis. -/
 theorem extEulerMatrix_eq_inverseCartanMatrix_transpose [FiniteDimensional k A]
     {f : ∀ i, (P i).obj →ₗ[A] (S i).obj} (hf : ∀ i, IsProjectiveCover (f i))
     (hend : ∀ i, Module.finrank k (Module.End A (S i).obj) = 1)
@@ -212,11 +223,11 @@ theorem extEulerMatrix_eq_inverseCartanMatrix_transpose [FiniteDimensional k A]
   simp [hend]
 
 include hSnoniso hSexhaustive in
-/-- **The Ext-Euler characteristic of simples via the inverse Cartan matrix over a general
-field.** Let `P i ⟶ S i` be projective covers of simple modules over a finite-dimensional
+/-- *The Ext-Euler characteristic of simples via the inverse Cartan matrix over a general field.*
+Let $`P i \longrightarrow S i` be projective covers of simple modules over a finite-dimensional
 algebra. If every finitely generated module has a finite resolution by finitely generated
-projectives, then `χ(S i, S j)` is the `(j, i)` entry of the inverse of the Cartan matrix
-`C i j = [P j : S i]` times `dim_k End_A(S j)`. -/
+projectives, then $`\chi(S i, S j)` is the $`(j, i)` entry of the inverse of the Cartan matrix
+$`C i j = [P j : S i]` times $`\dim_k \operatorname{End}_A(S j)`. -/
 theorem extEuler_eq_inverseCartanMatrix_mul_finrank [FiniteDimensional k A]
     {f : ∀ i, (P i).obj →ₗ[A] (S i).obj} (hf : ∀ i, IsProjectiveCover (f i))
     (h : ModuleCat.isFG A ≤
@@ -234,10 +245,11 @@ theorem extEuler_eq_inverseCartanMatrix_mul_finrank [FiniteDimensional k A]
   exact hij
 
 include hSnoniso hSexhaustive in
-/-- **The Ext-Euler characteristic of simples is the transposed inverse Cartan matrix.** Let
-`P i ⟶ S i` be projective covers of absolutely simple modules over a finite-dimensional algebra.
-If every finitely generated module has a finite resolution by finitely generated projectives, then
-`χ(S i, S j)` is the `(j, i)` entry of the inverse of the Cartan matrix `C i j = [P j : S i]`. -/
+/-- *The Ext-Euler characteristic of simples is the transposed inverse Cartan matrix.* Let
+$`P i \longrightarrow S i` be projective covers of absolutely simple modules over a
+finite-dimensional algebra. If every finitely generated module has a finite resolution by finitely
+generated projectives, then $`\chi(S i, S j)` is the $`(j, i)` entry of the inverse of the Cartan
+matrix $`C i j = [P j : S i]`. -/
 theorem extEuler_eq_inverseCartanMatrix [FiniteDimensional k A]
     {f : ∀ i, (P i).obj →ₗ[A] (S i).obj} (hf : ∀ i, IsProjectiveCover (f i))
     (hend : ∀ i, Module.finrank k (Module.End A (S i).obj) = 1)

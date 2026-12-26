@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.GaloisLattice.Dual
 public import TauCeti.RepresentationTheory.Rep.Dual
 
+set_option doc.verso true
+
 /-!
 # Contragredient duality of integral Galois lattices
 

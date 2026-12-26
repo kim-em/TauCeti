@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RepresentationTheory.GroupAlgebra.TieIdeal
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle.Ribet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tied rows on the block
@@ -15,52 +18,56 @@ This file proves the block step of Ribet's method to first order: some square ma
 has, on the block, a determinant whose valuation is at most the length of a module of Ribet
 cocycles.
 
-Let `O` be a discrete valuation ring with fraction field `K`, `R_J = O[X_j : j ∈ J]`, `G` a monoid
-and `u x : R_J[G] → A` (`x ∈ Y`) a family of representations. Let `𝔞` be the tie ideal
-`TauCeti.tieIdeal u p κ τ φ ε ρ₀` of the tied normalizer `ρ₀` of `(γ, a, c₁)`
-(`TauCeti.tiedNormalizer`), and let the rows `z h` be coordinates of every `h - 1` in the
-`gen i - 1` modulo `𝔞`; the *tied rows* are the rows tied modulo `𝔞`
-(`TauCeti.MonoidAlgebra.tiedRows`). Let `f : R_J[G] → M_r(O)` be a surjective `O`-algebra map that
-kills the tied variables `X (κ k)`, such as a block of the representations read at `X_j = 0`, under
-which `γ` acts as a scalar `y` with `c₁ (y - 1) = 1`. The main theorem
-`TauCeti.exists_tiedRows_addVal_det_le_length_ribetCocycles` gives a square matrix `B` of tied rows
-with
+Let $`O` be a discrete valuation ring with fraction field $`K`, $`R_J = O[X_j : j \in J]`, $`G` a
+monoid and $`u x : R_J[G] \to A` ($`x \in Y`) a family of representations. Let $`\mathfrak{a}` be
+the tie ideal $`\operatorname{tieIdeal}(u, p, \kappa, \tau, \varphi, \varepsilon, \rho_0)` of the
+tied normalizer $`\rho_0` of $`(\gamma, a, c_1)` ({name}`TauCeti.tiedNormalizer`), and let the rows
+$`z(h)` be coordinates of every $`h - 1` in the $`\operatorname{gen}(i) - 1` modulo $`\mathfrak{a}`;
+the _tied rows_ are the rows tied modulo $`\mathfrak{a}` ({name}`TauCeti.MonoidAlgebra.tiedRows`).
+Let $`f : R_J[G] \to M_r(O)` be a surjective $`O`-algebra map that kills the tied variables
+$`X(\kappa(k))`, such as a block of the representations read at $`X_j = 0`, under which $`\gamma`
+acts as a scalar $`y` with $`c_1 (y - 1) = 1`. The main theorem
+{forward}`TauCeti.exists_tiedRows_addVal_det_le_length_ribetCocycles` gives a square matrix $`B` of
+tied rows with
 
-`v(det f(B)) ≤ length_O Z`,
+$`v(\det f(B)) \le \operatorname{length}_O Z`,
 
-where `f(B)` is the block matrix with blocks `f (B r q)` and `Z` is the module of Ribet cocycles
-`G → (K / O)^r` for `g ↦ f(g)`, relative to the family `(u x g - 1)_x`, that vanish at the `τ k`
-and at `γ` (`TauCeti.ribetCocycles`).
+where $`f(B)` is the block matrix with blocks $`f(B(r, q))` and $`Z` is the module of Ribet cocycles
+$`G \to (K / O)^r` for $`g \mapsto f(g)`, relative to the family $`(u x g - 1)_x`, that vanish at
+the $`\tau k` and at $`\gamma` ({name}`TauCeti.ribetCocycles`).
 
-Some square matrix of tied rows has `v(det f(B))` equal to the length of the solution module of the
-tied rows through `f` with values in `K / O`
-(`TauCeti.exists_addVal_det_eq_length_blockSolutions`), and that solution module is no longer than
-the Ribet cocycles vanishing at the points `t` for which some tied row has, through `f`, the image
-of `z t` (`TauCeti.length_blockSolutions_tiedRows_le_length_ribetCocycles`). The tie row
-`z (τ k) - X (κ k) ε (κ k)(φ k) z (φ k)` has the image of `z (τ k)` because `f` kills `X (κ k)`, and
-`(γ - 1)` times the row of the tied normalizer has the image of `z γ` because `c₁ (γ - 1)` acts as
-`1` through `f`.
+Some square matrix of tied rows has $`v(\det f(B))` equal to the length of the solution module of
+the tied rows through $`f` with values in $`K / O`
+({name}`TauCeti.exists_addVal_det_eq_length_blockSolutions`), and that solution module is no longer
+than the Ribet cocycles vanishing at the points $`t` for which some tied row has, through $`f`, the
+image of $`z(t)` ({name}`TauCeti.length_blockSolutions_tiedRows_le_length_ribetCocycles`). The tie
+row $`z(\tau(k)) - X(\kappa(k))\,\varepsilon(\kappa(k))(\varphi(k))\,z(\varphi(k))` has the image of
+$`z(\tau(k))` because $`f` kills $`X(\kappa(k))`, and $`(\gamma - 1)` times the row of the tied
+normalizer has the image of $`z \gamma` because $`c_1 (\gamma - 1)` acts as $`1` through $`f`.
 
 ## Main results
 
-* `TauCeti.exists_tiedRows_addVal_det_le_length_ribetCocycles`: the tied rows on the block.
+* {forward}`TauCeti.exists_tiedRows_addVal_det_le_length_ribetCocycles`: the tied rows on the block.
 
 ## Provenance
 
-The statement and the structure of the proof follow grh-lean
-(https://github.com/lsernau/grh-lean, at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC): `New.Selmer.exists_tiedRows_addVal_det_le` in
-`src/New/Congruences/FirstOrder/RibetMatrices.lean`, which takes for `f` the representation `ρ`
-at `X_j = 0` with spanning image, and bounds the determinant by a natural number `b₀` bounding the
-length. Its general step `New.Selmer.exists_block_rows` is credited in the API file
-(`TauCeti.length_blockSolutions_tiedRows_le_length_ribetCocycles`). Here the representations enter
-only through their extensions to the group algebra, the coordinates are taken modulo the tie ideal,
-and the block is any surjective algebra map killing the tied variables.
+The statement and the structure of the proof follow grh-lean (https://github.com/lsernau/grh-lean,
+at commit [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC): the source's main theorem on tied rows and the determinant valuation in
+[src/New/Congruences/FirstOrder/RibetMatrices.lean][RibetMatrices], which takes for $`f` the
+representation $`\rho` at $`X_j = 0` with spanning image, and bounds the determinant by a natural
+number $`b_0` bounding the length. Its general step (the source's block-rows lemma) is credited in
+the API file ({name}`TauCeti.length_blockSolutions_tiedRows_le_length_ribetCocycles`). Here the
+representations enter only through their extensions to the group algebra, the coordinates are taken
+modulo the tie ideal, and the block is any surjective algebra map killing the tied variables.
 
 ## References
 
-* J. Bellaïche and G. Chenevier, *Families of Galois representations and Selmer groups*,
+* J. Bellaïche and G. Chenevier, _Families of Galois representations and Selmer groups_,
   Astérisque 324 (2009), for Ribet's method.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[RibetMatrices]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/FirstOrder/RibetMatrices.lean
 -/
 
 public section
@@ -78,14 +85,15 @@ variable {O G J I Y A ι r : Type*} [CommRing O] [Monoid G] [Ring A]
   {u : Y → (MvPolynomial J O)[G] →ₐ[MvPolynomial J O] A} {p : O} {κ : I → J} {τ φ : I → G}
   {ε : J → Polynomial O} {gen : ι → G} {z : G → ι → (MvPolynomial J O)[G]} {γ a : G} {c₁ : O}
 
-/-- **Tied rows on the block.** Let `O` be a discrete valuation ring with fraction field `K`,
-`R_J = O[X_j]`, and `u x : R_J[G] → A` (`x ∈ Y`) a family of representations. Let the rows `z h`
-be coordinates of every `h - 1` in the `gen i - 1` modulo the tie ideal of the tied normalizer of
-`(γ, a, c₁)`. Let `f : R_J[G] → M_r(O)` be a surjective `O`-algebra map that kills the tied
-variables `X (κ k)`, under which `γ` acts as a scalar `y` with `c₁ (y - 1) = 1`. Then some square
-matrix `B` of tied rows has `v(det f(B)) ≤ length_O Z`, where `f(B)` is the block matrix with
-blocks `f (B r q)` and `Z` is the module of Ribet cocycles `G → (K / O)^r` for `g ↦ f(g)`,
-relative to the family `(u x g - 1)_x`, that vanish at the `τ k` and at `γ`. -/
+/-- *Tied rows on the block.* Let {lean}`O` be a discrete valuation ring with fraction field
+{lean}`K`, $`R_J = O[X_j]`, and $`u x : R_J[G] \to A` ($`x \in Y`) a family of representations. Let
+the rows $`z(h)` be coordinates of every $`h - 1` in the $`\operatorname{gen}(i) - 1` modulo the tie
+ideal of the tied normalizer of $`(\gamma, a, c_1)`. Let $`f : R_J[G] \to M_r(O)` be a surjective
+{lean}`O`-algebra map that kills the tied variables $`X(\kappa(k))`, under which {lean}`γ` acts as a
+scalar {lean}`y` with $`c_1 (y - 1) = 1`. Then some square matrix $`B` of tied rows has
+$`v(\det f(B)) \le \operatorname{length}_O Z`, where $`f(B)` is the block matrix with blocks
+$`f(B(r, q))` and $`Z` is the module of Ribet cocycles $`G \to (K / O)^r` for $`g \mapsto f(g)`,
+relative to the family $`(u x g - 1)_x`, that vanish at the $`\tau k` and at {lean}`γ`. -/
 theorem exists_tiedRows_addVal_det_le_length_ribetCocycles [IsDomain O]
     [IsDiscreteValuationRing O] {K : Type*} [Field K] [Algebra O K] [IsFractionRing O K]
     (hz : ∀ h, ∑ i, z h i * (single (gen i) 1 - 1) - (single h 1 - 1) ∈

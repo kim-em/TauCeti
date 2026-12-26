@@ -8,24 +8,27 @@ module
 public import TauCeti.RepresentationTheory.Continuous.TopRep.Products
 public import TauCeti.Topology.Category.TopCat.MappingSpace
 public import Mathlib.Topology.Category.TopCat.ULift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of topological representations and of coinduced representations
 
-The forgetful functor from topological representations to types preserves limits of diagrams
-whose object type is small in the carrier universe (`TopRep.forget_preservesLimitsOfSize`), so
-a point of a limit is determined by its projections and every compatible family of points comes
-from one. The topology of a limit is induced by its projections
-(`TopRep.continuous_iff_of_isLimit`). Hence a compatible family of continuous maps into the
+The forgetful functor from topological representations to types preserves limits of diagrams whose
+object type is small in the carrier universe ({forward}`TopRep.forget_preservesLimitsOfSize`), so a
+point of a limit is determined by its projections and every compatible family of points comes from
+one. The topology of a limit is induced by its projections
+({forward}`TopRep.continuous_iff_of_isLimit`). Hence a compatible family of continuous maps into the
 representations of the diagram lifts to a continuous map into the limit
-(`TopRep.continuousMapLiftOfIsLimit`), linearly in a parameter
-(`TopRep.linearMapLiftOfIsLimit`), and a limit of representations with jointly continuous
-action maps has a jointly continuous action map (`TopRep.continuous_ρ_of_isLimit`).
+({forward}`TopRep.continuousMapLiftOfIsLimit`), linearly in a parameter
+({forward}`TopRep.linearMapLiftOfIsLimit`), and a limit of representations with jointly continuous
+action maps has a jointly continuous action map ({forward}`TopRep.continuous_ρ_of_isLimit`).
 
-For any topological group, `coind₁Functor` preserves limits of diagrams whose object type is
-small in the source representation's carrier universe, with no restriction on the morphism
-universe. Its underlying topological space is a compact-open mapping space, which preserves
-limits for R₁ source spaces.
+For any topological group, {forward_lean (ns := TopRep)}`coind₁Functor` preserves limits of diagrams
+whose object type is small in the source representation's carrier universe, with no restriction on
+the morphism universe. Its underlying topological space is a compact-open mapping space, which
+preserves limits for R₁ source spaces.
 -/
 
 public section
@@ -38,7 +41,7 @@ universe u v w t₁ t₂
 
 namespace TopRep
 
-/-! ### Points and topology of a limit -/
+/-! ## Points and topology of a limit -/
 
 section Underlying
 
@@ -63,8 +66,8 @@ private theorem forgetTopCat_preservesLimitsOfSize [UnivLE.{t₂, w}] :
 
 /-- The underlying set of a limit of topological representations is the limit of the underlying
 sets, for diagrams whose object type is small in the carrier universe. Thus a point of a limit is
-determined by its projections (`CategoryTheory.Limits.Concrete.isLimit_ext`), and the points are
-the compatible families of points (`CategoryTheory.Limits.Types.isLimitEquivSections`). -/
+determined by its projections ({name}`CategoryTheory.Limits.Concrete.isLimit_ext`), and the points
+are the compatible families of points ({name}`CategoryTheory.Limits.Types.isLimitEquivSections`). -/
 instance forget_preservesLimitsOfSize [UnivLE.{t₂, w}] :
     PreservesLimitsOfSize.{t₁, t₂} (forget (TopRep.{w} R G)) where
   preservesLimitsOfShape {_J} _ :=
@@ -73,7 +76,7 @@ instance forget_preservesLimitsOfSize [UnivLE.{t₂, w}] :
 
 variable {J : Type t₂} [Category.{t₁} J] {F : J ⥤ TopRep.{w} R G} {c : Cone F}
 
-/-- **The topology of a limit is induced by its projections.** A map into the point of a limit
+/-- *The topology of a limit is induced by its projections.* A map into the point of a limit
 cone of topological representations is continuous if and only if its composites with all the
 projections are continuous. -/
 theorem continuous_iff_of_isLimit [UnivLE.{t₂, w}] (hc : IsLimit c) {Y : Type*}
@@ -91,7 +94,7 @@ theorem continuous_iff_of_isLimit [UnivLE.{t₂, w}] (hc : IsLimit c) {Y : Type*
   exact (congrArg (@Continuous Y c.pt.V _ · f) h).mpr this
 
 /-- The point of a limit with prescribed compatible projections, through
-`CategoryTheory.Limits.Types.isLimitEquivSections`. -/
+{name}`CategoryTheory.Limits.Types.isLimitEquivSections`. -/
 private def liftOfIsLimit [UnivLE.{t₂, w}] (hc : IsLimit c) (x : ∀ j, (F.obj j).V)
     (hx : ∀ ⦃i j⦄ (u : i ⟶ j), (F.map u).hom (x i) = x j) : c.pt.V :=
   (Types.isLimitEquivSections (isLimitOfPreserves (forget _) hc)).symm ⟨x, fun u ↦ hx u⟩
@@ -101,10 +104,11 @@ private theorem π_liftOfIsLimit [UnivLE.{t₂, w}] (hc : IsLimit c) (x : ∀ j,
     (c.π.app j).hom (liftOfIsLimit hc x hx) = x j :=
   Types.isLimitEquivSections_symm_apply (isLimitOfPreserves (forget _) hc) _ j
 
-/-- **Continuous maps into a limit.** A family of continuous maps `Y → F j` compatible with the
-transition maps of `F` lifts to a continuous map `Y → c.pt` into the point of a limit cone, whose
-composites with the projections are the given maps (`TopRep.π_continuousMapLiftOfIsLimit`). This is
-the introduction rule matching `TopRep.continuous_iff_of_isLimit`. -/
+/-- *Continuous maps into a limit.* A family of continuous maps $`Y \to F j` compatible with the
+transition maps of {lean}`F` lifts to a continuous map {lean}`Y → c.pt` into the point of a limit
+cone, whose composites with the projections are the given maps
+({forward}`TopRep.π_continuousMapLiftOfIsLimit`). This is the introduction rule matching
+{name}`TopRep.continuous_iff_of_isLimit`. -/
 def continuousMapLiftOfIsLimit [UnivLE.{t₂, w}] (hc : IsLimit c) {Y : Type*}
     [TopologicalSpace Y] (f : ∀ j, C(Y, (F.obj j).V))
     (hf : ∀ ⦃i j⦄ (u : i ⟶ j) y, (F.map u).hom (f i y) = f j y) : C(Y, c.pt.V) where
@@ -113,7 +117,8 @@ def continuousMapLiftOfIsLimit [UnivLE.{t₂, w}] (hc : IsLimit c) {Y : Type*}
     (f j).continuous.congr fun y ↦
       (π_liftOfIsLimit hc (fun j ↦ f j y) (fun _ _ u ↦ hf u y) j).symm
 
-/-- The projections of `TopRep.continuousMapLiftOfIsLimit` are the prescribed continuous maps. -/
+/-- The projections of {name}`TopRep.continuousMapLiftOfIsLimit` are the prescribed continuous maps.
+-/
 @[simp]
 theorem π_continuousMapLiftOfIsLimit [UnivLE.{t₂, w}] (hc : IsLimit c) {Y : Type*}
     [TopologicalSpace Y] (f : ∀ j, C(Y, (F.obj j).V))
@@ -121,10 +126,10 @@ theorem π_continuousMapLiftOfIsLimit [UnivLE.{t₂, w}] (hc : IsLimit c) {Y : T
     Hom.hom (A := c.pt) (c.π.app j) (continuousMapLiftOfIsLimit hc f hf y) = f j y :=
   π_liftOfIsLimit hc (fun j ↦ f j y) (fun _ _ u ↦ hf u y) j
 
-/-- **Linear families of continuous maps into a limit.** A linear map into continuous maps
-`Y → F j` for each `j`, compatible with the transition maps of `F`, lifts to a linear map into
-continuous maps `Y → c.pt`, through `TopRep.continuousMapLiftOfIsLimit`. Its composites with the
-projections are the given maps (`TopRep.π_linearMapLiftOfIsLimit`). -/
+/-- *Linear families of continuous maps into a limit.* A linear map into continuous maps
+$`Y \to F j` for each $`j`, compatible with the transition maps of {lean}`F`, lifts to a linear map
+into continuous maps {lean}`Y → c.pt`, through {name}`TopRep.continuousMapLiftOfIsLimit`. Its
+composites with the projections are the given maps ({forward}`TopRep.π_linearMapLiftOfIsLimit`). -/
 def linearMapLiftOfIsLimit [UnivLE.{t₂, w}] (hc : IsLimit c) {Y : Type*}
     [TopologicalSpace Y] {M : Type*} [AddCommGroup M] [Module R M]
     (π : ∀ j, M →ₗ[R] C(Y, (F.obj j).V))
@@ -134,7 +139,7 @@ def linearMapLiftOfIsLimit [UnivLE.{t₂, w}] (hc : IsLimit c) {Y : Type*}
   map_add' m m' := ContinuousMap.ext fun y ↦ Concrete.isLimit_ext _ hc _ _ fun j ↦ by simp
   map_smul' r m := ContinuousMap.ext fun y ↦ Concrete.isLimit_ext _ hc _ _ fun j ↦ by simp
 
-/-- The projections of `TopRep.linearMapLiftOfIsLimit` are the prescribed linear maps. -/
+/-- The projections of {name}`TopRep.linearMapLiftOfIsLimit` are the prescribed linear maps. -/
 @[simp]
 theorem π_linearMapLiftOfIsLimit [UnivLE.{t₂, w}] (hc : IsLimit c) {Y : Type*}
     [TopologicalSpace Y] {M : Type*} [AddCommGroup M] [Module R M]
@@ -143,7 +148,7 @@ theorem π_linearMapLiftOfIsLimit [UnivLE.{t₂, w}] (hc : IsLimit c) {Y : Type*
     Hom.hom (A := c.pt) (c.π.app j) (linearMapLiftOfIsLimit hc π hπ m y) = π j m y :=
   π_continuousMapLiftOfIsLimit hc _ _ j y
 
-/-- **The action on a limit is jointly continuous.** If every representation in a diagram has a
+/-- *The action on a limit is jointly continuous.* If every representation in a diagram has a
 jointly continuous action map, so does the point of any limit cone. -/
 theorem continuous_ρ_of_isLimit [TopologicalSpace G] [UnivLE.{t₂, w}] (hc : IsLimit c)
     (hF : ∀ j, Continuous fun p : G × (F.obj j).V ↦ (F.obj j).ρ p.1 p.2) :
@@ -208,7 +213,7 @@ theorem coind₁FunctorCompForgetIso_inv_app_hom_apply (X : TopRep.{w} R G)
       (((coind₁FunctorCompForgetIso R G).inv.app X).hom F) g = (F (ULift.up g)).down := (rfl)
 
 /-- Coinduction over any topological group preserves limits of diagrams whose object type is
-small in the source representation's carrier universe `w`. -/
+small in the source representation's carrier universe $`w`. -/
 instance coind₁Functor_preservesLimitsOfSize [UnivLE.{t₂, w}] :
     PreservesLimitsOfSize.{t₁, t₂} (coind₁Functor.{u, v, w} R G) := by
   refine ⟨fun {J} _ ↦ ?_⟩
@@ -233,8 +238,8 @@ instance coind₁Functor_preservesLimitsOfSize [UnivLE.{t₂, w}] :
   exact preservesLimitsOfShape_of_reflects_of_preserves _ U
 
 /-- Coinduction over any topological group preserves small limits when the source representations
-have carrier universe `max v w`, where `v` is the group's universe. Here both the diagram's object
-and morphism universes are `max v w`. -/
+have carrier universe $`\max(v, w)`, where $`v` is the group's universe. Here both the diagram's
+object and morphism universes are $`\max(v, w)`. -/
 instance (priority := low) coind₁Functor_preservesLimits :
     PreservesLimits (coind₁Functor.{u, v, max v w} R G) :=
   coind₁Functor_preservesLimitsOfSize.{u, v, max v w, max v w, max v w} R G

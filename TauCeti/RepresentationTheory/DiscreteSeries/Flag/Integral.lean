@@ -13,54 +13,68 @@ public import TauCeti.RepresentationTheory.DiscreteSeries.Flag.Jacobian
 import Mathlib.Analysis.LocallyConvex.SeparatingDual
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Unitary.GroupOf
 import TauCeti.Topology.Algebra.Star.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of densities on flags
 
-Let `o : n → ℤ` be an injective order, `B` the group of invertible matrices upper triangular for
-`o`, and `F` a density on the flags of `o` (`TauCeti.DiscreteSeries.IsFlagDensity o F`):
-`F (y b) = |∏ i, b i i ^ (2ρ) i| ^ 2 • F y` for `b ∈ B`. For a sign vector `ε`, integrate over the
-indefinite unitary group `U(ε) = U(diag ε)` against the Cayley measure
-`unitaryGroupOf.cayleyMeasure (Fock.signMatrix ε) μ` built from an additive Haar measure `μ` on the
-skew-Hermitian matrices. Integrals of densities can be moved between these groups: for invertible
-`x`, the unitary factor `x g = k b` matches the `g ∈ U(ε')` with `x g ∈ U(ε) B` to the
-`k ∈ U(ε)` with `x⁻¹ k ∈ U(ε') B`, and its Jacobian `|∏ i, b i i ^ (2ρ) i| ^ 2` is absorbed by `F`.
-Since `U(n) B` is all of `GL n ℂ` (Gram–Schmidt), every integral over `U(ε)` becomes an integral
-over a subset of the compact unitary group `U(n) = U(diag 1)`.
+Let $`o : n \to \mathbb{Z}` be an injective order, $`B` the group of invertible matrices upper
+triangular for $`o`, and $`F` a density on the flags of $`o`
+({name}`TauCeti.DiscreteSeries.IsFlagDensity` $`o` $`F`):
+$`F(y b) = \left|\prod_i b_{ii}^{(2\rho)_i}\right|^2 \cdot F(y)` for $`b \in B`. For a sign vector
+$`\varepsilon`, integrate over the indefinite unitary group
+$`U(\varepsilon) = U(\operatorname{diag}(\varepsilon))` against the Cayley measure
+$`\operatorname{cayleyMeasure}(\operatorname{signMatrix}(\varepsilon), \mu)` built from an additive
+Haar measure $`\mu` on the skew-Hermitian matrices. Integrals of densities can be moved between
+these groups: for invertible $`x`, the unitary factor $`x g = k b` matches the
+$`g \in U(\varepsilon')` with $`x g \in U(\varepsilon) B` to the $`k \in U(\varepsilon)` with
+$`x^{-1} k \in U(\varepsilon') B`, and its Jacobian $`\left|\prod_i b_{ii}^{(2\rho)_i}\right|^2` is
+absorbed by $`F`. Since $`U(n) B` is all of $`\operatorname{GL} n \mathbb{C}` (Gram–Schmidt), every
+integral over $`U(\varepsilon)` becomes an integral over a subset of the compact unitary group
+$`U(n) = U(\operatorname{diag}(1))`.
 
-All Cayley measures are built from the same `μ`, so no normalisation is fixed, except in the last
+All Cayley measures are built from the same $`\mu`, so no normalisation is fixed, except in the last
 result, which is for normalized Haar measure.
 
 ## Main results
 
-* `TauCeti.DiscreteSeries.IsFlagDensity.setLIntegral_ofReal_mul_left_eq`: for a real density,
-  `∫_{x g ∈ U(ε) B} F⁺(x g) dg = ∫_{x⁻¹ k ∈ U(ε') B} F⁺(k) dk` over `U(ε')` and `U(ε)`.
-* `TauCeti.DiscreteSeries.IsFlagDensity.integrable_mul_left`: for a density continuous on
-  `GL n ℂ`, `g ↦ F (x g)` is integrable on `U(ε)`.
-* `TauCeti.DiscreteSeries.IsFlagDensity.integral_mul_left_eq_setIntegral`: for a density with
-  values in a real normed space, continuous on `GL n ℂ`,
-  `∫_{U(ε)} F(x g) dg = ∫_{k ∈ U(n), x⁻¹ k ∈ U(ε) B} F(k) dk`.
-* `TauCeti.DiscreteSeries.IsFlagDensity.integral_unitaryGroup_one_mul_left_eq_self`:
-  `∫_{U(n)} F(x k) dk = ∫_{U(n)} F(k) dk`.
-* `TauCeti.DiscreteSeries.IsFlagDensity.integral_haarProb_mul_left_eq_self`: the same for the
-  normalized Haar measure of `Matrix.unitaryGroup n ℂ`.
+* {forward}`TauCeti.DiscreteSeries.IsFlagDensity.setLIntegral_ofReal_mul_left_eq`: for a real
+  density,
+  $`\int_{x g \in U(\varepsilon) B} F^+(x g) dg = \int_{x^{-1} k \in U(\varepsilon') B} F^+(k) dk`
+  over $`U(\varepsilon')` and $`U(\varepsilon)`.
+* {forward}`TauCeti.DiscreteSeries.IsFlagDensity.integrable_mul_left`: for a density continuous on
+  $`\operatorname{GL} n \mathbb{C}`, $`g \mapsto F(x g)` is integrable on $`U(\varepsilon)`.
+* {forward}`TauCeti.DiscreteSeries.IsFlagDensity.integral_mul_left_eq_setIntegral`: for a density
+  with values in a real normed space, continuous on $`\operatorname{GL} n \mathbb{C}`,
+  $`\int_{U(\varepsilon)} F(x g) dg = \int_{k \in U(n), x^{-1} k \in U(\varepsilon) B} F(k) dk`.
+* {forward}`TauCeti.DiscreteSeries.IsFlagDensity.integral_unitaryGroup_one_mul_left_eq_self`:
+  $`\int_{U(n)} F(x k) dk = \int_{U(n)} F(k) dk`.
+* {forward}`TauCeti.DiscreteSeries.IsFlagDensity.integral_haarProb_mul_left_eq_self`: the same for
+  the normalized Haar measure of {name}`Matrix.unitaryGroup` $`n` $`\mathbb{C}`.
 
 ## Implementation notes
 
-The equality for nonnegative parts is proved as two inequalities: the change-of-variables
-inequality on a Cayley chart of `U(ε')` gives one, and the same argument for `F (x ·)`, `x⁻¹` and
-the two sign vectors exchanged gives the other. Real densities follow from their positive and
-negative parts, and densities with values in a normed space by testing against continuous linear
-functionals (when the space is not complete, both Bochner integrals are `0`).
+The equality for nonnegative parts is proved as two inequalities: the change-of-variables inequality
+on a Cayley chart of $`U(\varepsilon')` gives one, and the same argument for $`F (x \cdot)`,
+$`x^{-1}` and the two sign vectors exchanged gives the other. Real densities follow from their
+positive and negative parts, and densities with values in a normed space by testing against
+continuous linear functionals (when the space is not complete, both Bochner integrals are $`0`).
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC), file `src/Lib/DiscreteSeries/FlenstedJensen/FlagDensities.lean`:
-`New.integral_mul_left_eq_setIntegral_openOrbit`, `New.integral_haar_eq_setIntegral_openOrbit` and
-`New.integral_unitary_mul_left_of_density`. Here the statements are for any sign vectors and any
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1],
+Apache 2.0, Copyright 2026 Anthropic, PBC), file
+[src/Lib/DiscreteSeries/FlenstedJensen/FlagDensities.lean][FlagDensities]: the source's lemma
+rewriting integrals of left translates as set integrals over the open orbit, the source's lemma
+rewriting Haar integrals as set integrals over the open orbit and the source's lemma on left
+translation of unitary integrals of densities. Here the statements are for any sign vectors and any
 additive Haar measure on the Lie algebra, and the proof uses the Cayley-chart change of variables
 and the flag Jacobian of this repository.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[FlagDensities]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/FlenstedJensen/FlagDensities.lean
 -/
 
 public section
@@ -76,8 +90,9 @@ section ChangeOfVariables
 
 variable {ε ε' : n → ℤˣ}
 
-/-- For a factorisation `y = Φ y * B y` on `U(ε) B` and a point `x c S` of `U(ε) B`, with `c` the
-Cayley chart of `U(ε')`, `x⁻¹ Φ (x c S) = c S (B (x c S))⁻¹`. -/
+/-- For a factorisation $`y = \Phi(y) \cdot B(y)` on $`U(\varepsilon) B` and a point $`x c S` of
+$`U(\varepsilon) B`, with $`c` the Cayley chart of $`U(\varepsilon')`,
+$`x^{-1} \Phi (x c S) = c S (B (x c S))^{-1}`. -/
 private theorem inv_mul_unitaryFactor_cayleyChart {Φ B : Matrix n n ℂ → GL n ℂ}
     (hfac : ∀ y ∈ openFlagOrbit ε o, ((Φ y * B y : GL n ℂ) : Matrix n n ℂ) = y) (x : GL n ℂ)
     {S : skewAdjoint.submodule ℝ (Matrix n n ℂ)}
@@ -91,9 +106,10 @@ private theorem inv_mul_unitaryFactor_cayleyChart {Φ B : Matrix n n ℂ → GL 
   exact Units.ext (by rw [hfac _ hx, Units.val_mul,
     unitaryGroupOf.coe_cayleyChartUnitary Fock.conjTranspose_signMatrix hS])
 
-/-- For a factorisation `y = Φ y * B y` on `U(ε) B` with `B y` upper triangular for `o` with
-positive diagonal, the map `S ↦ Φ (x c S)` is injective on the `S` of the source of the Cayley
-chart `c` of `U(ε')` with `x c S ∈ U(ε) B`. -/
+/-- For a factorisation $`y = \Phi(y) \cdot B(y)` on $`U(\varepsilon) B` with $`B(y)` upper
+triangular for {lean}`o` with positive diagonal, the map $`S \mapsto \Phi(x c S)` is injective on
+the $`S` of the source of the Cayley chart $`c` of $`U(\varepsilon')` with
+$`x c S \in U(\varepsilon) B`. -/
 private theorem injOn_unitaryFactor_cayleyChart (ho : o.Injective) {Φ B : Matrix n n ℂ → GL n ℂ}
     (hB : ∀ y ∈ openFlagOrbit ε o, B y ∈ blockTriangularGroup ℂ o)
     (hpos : ∀ y ∈ openFlagOrbit ε o, ∀ i, 0 < (B y : Matrix n n ℂ) i i)
@@ -124,9 +140,9 @@ private theorem injOn_unitaryFactor_cayleyChart (ho : o.Injective) {Φ B : Matri
   exact congrArg (x⁻¹ * ·) h
 
 open Classical Matrix.Norms.Frobenius in
-/-- The logarithmic derivative `T ↦ (c S)ᴴ J' dc_S T` of the Cayley chart `c` of `U(J')`, for
-`J' = diag ε'`, as an endomorphism of the skew-Hermitian matrices on the source of the chart, and
-`0` off it. -/
+/-- The logarithmic derivative $`T \mapsto (c S)^{H} J' \, dc_S T` of the Cayley chart $`c` of
+$`U(J')`, for {forward_lean}`J' = diag ε'`, as an endomorphism of the skew-Hermitian matrices on the
+source of the chart, and $`0` off it. -/
 private noncomputable def cayleyLogDeriv (ε' : n → ℤˣ)
     (S : skewAdjoint.submodule ℝ (Matrix n n ℂ)) :
     skewAdjoint.submodule ℝ (Matrix n n ℂ) →ₗ[ℝ] skewAdjoint.submodule ℝ (Matrix n n ℂ) :=
@@ -144,7 +160,8 @@ private noncomputable def cayleyLogDeriv (ε' : n → ℤˣ)
   else 0
 
 open scoped Matrix.Norms.Frobenius in
-/-- On the source of the Cayley chart, `cayleyLogDeriv ε' S T = (c S)ᴴ J' dc_S T`. -/
+/-- On the source of the Cayley chart,
+$`\operatorname{cayleyLogDeriv}(\varepsilon', S, T) = (c S)^{H} J' \, dc_S T`. -/
 private theorem cayleyLogDeriv_apply {S : skewAdjoint.submodule ℝ (Matrix n n ℂ)}
     (hS : S ∈ unitaryGroupOf.cayleyChartSource (Fock.signMatrix ε'))
     (v : skewAdjoint.submodule ℝ (Matrix n n ℂ)) :
@@ -159,7 +176,8 @@ private theorem cayleyLogDeriv_apply {S : skewAdjoint.submodule ℝ (Matrix n n 
     LinearMap.mulLeft_apply, ContinuousLinearMap.coe_coe])
 
 /-- On the source of the Cayley chart,
-`|det (cayleyLogDeriv ε' S)| = |det (1 - J'⁻¹ S / 2)|^(-2 n)`, the Cayley density at `S`. -/
+$`|\det(\operatorname{cayleyLogDeriv}(\varepsilon', S))| = |\det(1 - J'^{-1} S / 2)|^{-2 n}`, the
+Cayley density at {lean}`S`. -/
 private theorem abs_det_cayleyLogDeriv {S : skewAdjoint.submodule ℝ (Matrix n n ℂ)}
     (hS : S ∈ unitaryGroupOf.cayleyChartSource (Fock.signMatrix ε')) :
     |LinearMap.det (cayleyLogDeriv ε' S)| =
@@ -171,10 +189,11 @@ private theorem abs_det_cayleyLogDeriv {S : skewAdjoint.submodule ℝ (Matrix n 
       (unitaryGroupOf.mem_cayleyChartSource.1 hS),
     abs_of_pos (inv_pos.2 (unitaryGroupOf.normSq_det_pow_pos_of_mem_cayleyChartSource hS))]
 
-/-- **The Jacobian identity.** For a real density `F` and the factorisation `p = Φ p * B p` of
-`p = x c S ∈ U(ε) B`, with `c` the Cayley chart of `U(ε')`, the Cayley density at `S` times
-`F p` is the absolute determinant of `flagTangentMap ε ε' o (B p) ∘ cayleyLogDeriv ε' S` times
-`F (Φ p)`. -/
+/-- *The Jacobian identity.* For a real density {lean}`F` and the factorisation
+$`p = \Phi(p) \cdot B(p)` of $`p = x c S \in U(\varepsilon) B`, with $`c` the Cayley chart of
+$`U(\varepsilon')`, the Cayley density at {lean}`S` times $`F(p)` is the absolute determinant of
+$`\operatorname{flagTangentMap}(\varepsilon, \varepsilon', o, B(p)) \circ \operatorname{cayleyLogDeriv}(\varepsilon', S)`
+times $`F(\Phi(p))`. -/
 private theorem cayleyDensity_mul_ofReal_eq {F : Matrix n n ℂ → ℝ} (hF : IsFlagDensity o F)
     {Φ B : Matrix n n ℂ → GL n ℂ}
     (hB : ∀ y ∈ openFlagOrbit ε o, B y ∈ blockTriangularGroup ℂ o)
@@ -209,11 +228,12 @@ variable [MeasurableSpace (Fock.unitaryGroup ε)] [BorelSpace (Fock.unitaryGroup
   (μ : Measure (skewAdjoint.submodule ℝ (Matrix n n ℂ))) [μ.IsAddHaarMeasure]
 
 open scoped Matrix.Norms.Frobenius in
-/-- The inequality of `IsFlagDensity.setLIntegral_ofReal_mul_left_eq` in Cayley coordinates `S`
-on `U(ε')`, for a factorisation `y = Φ y * B y` on `U(ε) B`. The map `S ↦ Φ (x c S)` is
-injective, and `flagTangentMap` relates its logarithmic derivative to that of the chart, so the
-change-of-variables inequality `unitaryGroupOf.lintegral_abs_det_mul_le_lintegral_cayleyMeasure`
-applies, with a Jacobian that `F` absorbs. -/
+/-- The inequality of {forward}`IsFlagDensity.setLIntegral_ofReal_mul_left_eq` in Cayley coordinates
+$`S` on $`U(\varepsilon')`, for a factorisation $`y = \Phi(y) \cdot B(y)` on $`U(\varepsilon) B`.
+The map $`S \mapsto \Phi(x c S)` is injective, and {name}`flagTangentMap` relates its logarithmic
+derivative to that of the chart, so the change-of-variables inequality
+{name}`unitaryGroupOf.lintegral_abs_det_mul_le_lintegral_cayleyMeasure` applies, with a Jacobian
+that {lean}`F` absorbs. -/
 private theorem setLIntegral_cayleyChart_le {F : Matrix n n ℂ → ℝ} (hF : IsFlagDensity o F)
     {Φ : Matrix n n ℂ → Fock.unitaryGroup ε} {B : Matrix n n ℂ → GL n ℂ}
     (hB : ∀ y ∈ openFlagOrbit ε o, B y ∈ blockTriangularGroup ℂ o)
@@ -280,7 +300,7 @@ private theorem setLIntegral_cayleyChart_le {F : Matrix n n ℂ → ℝ} (hF : I
 
 variable [MeasurableSpace (Fock.unitaryGroup ε')] [BorelSpace (Fock.unitaryGroup ε')]
 
-/-- One inequality of `IsFlagDensity.setLIntegral_ofReal_mul_left_eq`. -/
+/-- One inequality of {forward}`IsFlagDensity.setLIntegral_ofReal_mul_left_eq`. -/
 private theorem setLIntegral_ofReal_mul_left_le {F : Matrix n n ℂ → ℝ} (hF : IsFlagDensity o F)
     (x : GL n ℂ) :
     ∫⁻ g in {g : Fock.unitaryGroup ε' | ((x * g : GL n ℂ) : Matrix n n ℂ) ∈ openFlagOrbit ε o},
@@ -304,11 +324,14 @@ private theorem setLIntegral_ofReal_mul_left_le {F : Matrix n n ℂ → ℝ} (hF
     ((isOpen_openFlagOrbit ε o).preimage (continuous_const_mul (x : Matrix n n ℂ)))
     fun y ↦ ENNReal.ofReal (F ((x : Matrix n n ℂ) * y))
 
-/-- **Change of variables between two unitary groups along the flags.** Let `F` be a real
-density on the flags of `o` and `x` an invertible matrix. The `g ∈ U(diag ε')` with
-`x g ∈ U(diag ε) B` and the `k ∈ U(diag ε)` with `x⁻¹ k ∈ U(diag ε') B` correspond through the
-unitary factor `x g = k b`, and, for the Cayley measures built from one additive Haar measure `μ`,
-`∫_{x g ∈ U(ε) B} F⁺(x g) dg = ∫_{x⁻¹ k ∈ U(ε') B} F⁺(k) dk`, where `F⁺ = max F 0`. -/
+/-- *Change of variables between two unitary groups along the flags.* Let {lean}`F` be a real
+density on the flags of {lean}`o` and {lean}`x` an invertible matrix. The
+$`g \in U(\operatorname{diag}(\varepsilon'))` with $`x g \in U(\operatorname{diag}(\varepsilon)) B`
+and the $`k \in U(\operatorname{diag}(\varepsilon))` with
+$`x^{-1} k \in U(\operatorname{diag}(\varepsilon')) B` correspond through the unitary factor
+$`x g = k b`, and, for the Cayley measures built from one additive Haar measure {lean}`μ`,
+$`\int_{x g \in U(\varepsilon) B} F^+(x g) dg = \int_{x^{-1} k \in U(\varepsilon') B} F^+(k) dk`,
+where {lean}`F⁺ = max F 0`. -/
 theorem IsFlagDensity.setLIntegral_ofReal_mul_left_eq {F : Matrix n n ℂ → ℝ}
     (hF : IsFlagDensity o F) (x : GL n ℂ) :
     ∫⁻ g in {g : Fock.unitaryGroup ε' | ((x * g : GL n ℂ) : Matrix n n ℂ) ∈ openFlagOrbit ε o},
@@ -336,10 +359,11 @@ variable {ε : n → ℤˣ}
   [BorelSpace (Fock.unitaryGroup (1 : n → ℤˣ))]
   (μ : Measure (skewAdjoint.submodule ℝ (Matrix n n ℂ))) [μ.IsAddHaarMeasure]
 
-/-- **Integrals of densities on flags**, for nonnegative parts. For a real density `F` on the flags
-of `o` and an invertible `x`, `∫_{U(ε)} F⁺(x g) dg = ∫_{x⁻¹ k ∈ U(ε) B} F⁺(k) dk`, the right side
-over the compact unitary group `U(n)`, for the Cayley measures built from one additive Haar
-measure. Every `x g` lies in `U(n) B`, by Gram–Schmidt. -/
+/-- *Integrals of densities on flags*, for nonnegative parts. For a real density {lean}`F` on the
+flags of {lean}`o` and an invertible {lean}`x`,
+$`\int_{U(\varepsilon)} F^+(x g) dg = \int_{x^{-1} k \in U(\varepsilon) B} F^+(k) dk`, the right
+side over the compact unitary group $`U(n)`, for the Cayley measures built from one additive Haar
+measure. Every $`x g` lies in $`U(n) B`, by Gram–Schmidt. -/
 theorem IsFlagDensity.lintegral_ofReal_mul_left_eq {F : Matrix n n ℂ → ℝ}
     (hF : IsFlagDensity o F) (x : GL n ℂ) :
     ∫⁻ g, ENNReal.ofReal (F ((x * g : GL n ℂ) : Matrix n n ℂ))
@@ -353,7 +377,7 @@ theorem IsFlagDensity.lintegral_ofReal_mul_left_eq {F : Matrix n n ℂ → ℝ}
       univ := eq_univ_of_forall fun g ↦ coe_mem_openFlagOrbit_one o _
   rw [h, Measure.restrict_univ]
 
-/-- A continuous function on `GL n ℂ` is integrable on the compact unitary group `U(n)` for a
+/-- A continuous function on {lean}`GL n ℂ` is integrable on the compact unitary group $`U(n)` for a
 Cayley measure. -/
 private theorem integrable_unitaryGroup_one {E : Type*} [NormedAddCommGroup E]
     {F : Matrix n n ℂ → E} (hFc : Continuous fun y : GL n ℂ ↦ F y) :
@@ -362,9 +386,9 @@ private theorem integrable_unitaryGroup_one {E : Type*} [NormedAddCommGroup E]
   unitaryGroupOf.integrable_cayleyMeasure_of_continuous μ Fock.conjTranspose_signMatrix
     Fock.isUnit_signMatrix (hFc.comp continuous_subtypeVal)
 
-/-- **Integrability of densities on flags.** For a density `F` on the flags of `o` that is
-continuous on `GL n ℂ` and an invertible `x`, the function `g ↦ F (x g)` is integrable on
-`U(diag ε)` for a Cayley measure. -/
+/-- *Integrability of densities on flags.* For a density {lean}`F` on the flags of {lean}`o` that is
+continuous on {lean}`GL n ℂ` and an invertible {lean}`x`, the function $`g \mapsto F(x g)` is
+integrable on $`U(\operatorname{diag}(\varepsilon))` for a Cayley measure. -/
 theorem IsFlagDensity.integrable_mul_left {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {F : Matrix n n ℂ → E} (hF : IsFlagDensity o F) (hFc : Continuous fun y : GL n ℂ ↦ F y)
     (x : GL n ℂ) :
@@ -380,7 +404,7 @@ theorem IsFlagDensity.integrable_mul_left {E : Type*} [NormedAddCommGroup E] [No
   rw [hnorm.lintegral_ofReal_mul_left_eq μ x]
   exact (setLIntegral_le_lintegral _ _).trans_lt hfin
 
-/-- **Integrals of real densities on flags.** -/
+/-- *Integrals of real densities on flags.* -/
 private theorem IsFlagDensity.integral_mul_left_eq_setIntegral_real {F : Matrix n n ℂ → ℝ}
     (hF : IsFlagDensity o F) (hFc : Continuous fun y : GL n ℂ ↦ F y) (x : GL n ℂ) :
     ∫ g, F ((x * g : GL n ℂ) : Matrix n n ℂ)
@@ -396,12 +420,12 @@ private theorem IsFlagDensity.integral_mul_left_eq_setIntegral_real {F : Matrix 
       (integrable_unitaryGroup_one μ hFc).integrableOn,
     hF.lintegral_ofReal_mul_left_eq μ x, hneg.lintegral_ofReal_mul_left_eq μ x]
 
-/-- **Integrals of densities on flags.** Let `F` be a density on the flags of the injective order
-`o` with values in a real normed space, continuous on `GL n ℂ`, and `x` an invertible matrix. Then,
-for the Cayley measures of `U(diag ε)` and of the compact group `U(n)` built from one additive Haar
-measure on the skew-Hermitian matrices,
-`∫_{U(ε)} F(x g) dg = ∫_{k ∈ U(n), x⁻¹ k ∈ U(ε) B} F(k) dk`, where `B` is the group of invertible
-matrices upper triangular for `o`. -/
+/-- *Integrals of densities on flags.* Let {lean}`F` be a density on the flags of the injective
+order {lean}`o` with values in a real normed space, continuous on {lean}`GL n ℂ`, and {lean}`x` an
+invertible matrix. Then, for the Cayley measures of $`U(\operatorname{diag}(\varepsilon))` and of
+the compact group $`U(n)` built from one additive Haar measure on the skew-Hermitian matrices,
+$`\int_{U(\varepsilon)} F(x g) dg = \int_{k \in U(n), x^{-1} k \in U(\varepsilon) B} F(k) dk`, where
+$`B` is the group of invertible matrices upper triangular for {lean}`o`. -/
 theorem IsFlagDensity.integral_mul_left_eq_setIntegral {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {F : Matrix n n ℂ → E} (hF : IsFlagDensity o F)
     (hFc : Continuous fun y : GL n ℂ ↦ F y) (x : GL n ℂ) :
@@ -420,9 +444,10 @@ theorem IsFlagDensity.integral_mul_left_eq_setIntegral {E : Type*} [NormedAddCom
   exact (hF.linearMap_comp ℓ.toLinearMap).integral_mul_left_eq_setIntegral_real μ
     (ℓ.continuous.comp hFc) x
 
-/-- **Invariance of integrals of densities on flags over `U(n)`.** For a density `F` on the flags
-of `o` with values in a real normed space, continuous on `GL n ℂ`, and an invertible `x`,
-`∫_{U(n)} F(x k) dk = ∫_{U(n)} F(k) dk` for a Cayley measure of `U(n)`. -/
+/-- *Invariance of integrals of densities on flags over $`U(n)`.* For a density {lean}`F` on the
+flags of {lean}`o` with values in a real normed space, continuous on {lean}`GL n ℂ`, and an
+invertible {lean}`x`, $`\int_{U(n)} F(x k) dk = \int_{U(n)} F(k) dk` for a Cayley measure of
+$`U(n)`. -/
 theorem IsFlagDensity.integral_unitaryGroup_one_mul_left_eq_self {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {F : Matrix n n ℂ → E} (hF : IsFlagDensity o F)
     (hFc : Continuous fun y : GL n ℂ ↦ F y) (x : GL n ℂ) :
@@ -438,9 +463,9 @@ theorem IsFlagDensity.integral_unitaryGroup_one_mul_left_eq_self {E : Type*}
 
 end CompactDual
 
-/-- **Invariance of integrals of densities on flags over `U(n)`**, for the normalized Haar measure
-of `Matrix.unitaryGroup n ℂ`. For a density `F` on the flags of `o`, continuous on `GL n ℂ`, and an
-invertible `x`, `∫_{U(n)} F (x u) du = ∫_{U(n)} F u du`. -/
+/-- *Invariance of integrals of densities on flags over $`U(n)`*, for the normalized Haar measure of
+{lean}`Matrix.unitaryGroup n ℂ`. For a density {lean}`F` on the flags of {lean}`o`, continuous on
+{lean}`GL n ℂ`, and an invertible {lean}`x`, $`\int_{U(n)} F(x u) du = \int_{U(n)} F(u) du`. -/
 theorem IsFlagDensity.integral_haarProb_mul_left_eq_self {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {F : Matrix n n ℂ → E} (hF : IsFlagDensity o F)
     (hFc : Continuous fun y : GL n ℂ ↦ F y) (x : GL n ℂ) :

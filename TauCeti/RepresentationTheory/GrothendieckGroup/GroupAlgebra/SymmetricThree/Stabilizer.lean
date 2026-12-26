@@ -11,6 +11,8 @@ import TauCeti.RepresentationTheory.AsModule
 import TauCeti.RepresentationTheory.OfModule
 import TauCeti.GroupTheory.Perm.FinThree.Basic
 
+set_option doc.verso true
+
 /-!
 # The simple-class basis of a point stabilizer in S₃
 
@@ -22,7 +24,7 @@ than only split, Grothendieck groups.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Part III, §14.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Part III, §14.
 -/
 
 public section
@@ -38,9 +40,9 @@ variable (k : Type u) [Field k] [NeZero (2 : k)] (a : Fin 3)
 local instance : IsArtinianRing k[MulAction.stabilizer (Equiv.Perm (Fin 3)) a] :=
   IsArtinianRing.of_finite k k[MulAction.stabilizer (Equiv.Perm (Fin 3)) a]
 
-/-- The trivial and restricted sign classes form a basis of the exact Grothendieck group
-of a point stabilizer in S₃. The indices `false` and `true` denote these classes respectively.
-This works over every field in which two is nonzero. -/
+/-- The trivial and restricted sign classes form a basis of the exact Grothendieck group of a point
+stabilizer in S₃. The indices {name}`false` and {name}`true` denote these classes respectively. This
+works over every field in which two is nonzero. -/
 noncomputable def symmetricThreeStabilizerSimpleClassBasis :
     Module.Basis Bool ℤ
       (ExactK0 (finiteModulesExactStructure k[MulAction.stabilizer (Equiv.Perm (Fin 3)) a])) := by

@@ -7,38 +7,45 @@ module
 
 public import TauCeti.NumberTheory.LocalField.Lattice
 public import TauCeti.RepresentationTheory.Continuous.ContinuousRep.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stable lattices for compact groups
 
-Let `E` be a field with a valuative topology (for instance a nonarchimedean local field), with
-valuation ring `𝒪[E]`, and let `V` be a finite-dimensional `E`-vector space with its module
-topology. A representation `ρ` of a compact group `Γ` on `V` whose orbit maps `g ↦ ρ g x` are
-continuous preserves a lattice: every lattice `L` is contained in a `Γ`-stable lattice. Indeed
-`L` is open, so the elements `h` with `ρ h L ⊆ L` form a neighbourhood of `1`, and by compactness
-the sum of the translates `ρ g L` is the finite sum over finitely many `g`. In particular every
-jointly continuous representation of a compact group (`TauCeti.ContinuousRep`) has a stable
-lattice, which is the starting point for integral models of `ℓ`-adic Galois representations.
+Let $`E` be a field with a valuative topology (for instance a nonarchimedean local field), with
+valuation ring $`\mathcal{O}[E]`, and let $`V` be a finite-dimensional $`E`-vector space with its
+module topology. A representation $`\rho` of a compact group $`\Gamma` on $`V` whose orbit maps
+$`g \mapsto \rho g x` are continuous preserves a lattice: every lattice $`L` is contained in a
+$`\Gamma`-stable lattice. Indeed $`L` is open, so the elements $`h` with $`\rho h L \subseteq L`
+form a neighbourhood of $`1`, and by compactness the sum of the translates $`\rho g L` is the finite
+sum over finitely many $`g`. In particular every jointly continuous representation of a compact
+group ({name}`TauCeti.ContinuousRep`) has a stable lattice, which is the starting point for integral
+models of $`\mathcal{l}`-adic Galois representations.
 
-Over a nonarchimedean local field this gives the classical criterion: a subgroup `K` of
-`GL(V) = V ≃ₗ[E] V` stabilizes a lattice exactly when its closure is compact. The converse
+Over a nonarchimedean local field this gives the classical criterion: a subgroup $`K` of
+$`\mathrm{GL}(V)`, the group of $`E`-linear automorphisms of $`V` ({name}`LinearEquiv`),
+stabilizes a lattice exactly when its closure is compact. The converse
 direction uses that the stabilizer of a lattice is compact
-(`Submodule.IsFullLattice.isCompact_stabilizer`).
+({name}`Submodule.IsFullLattice.isCompact_stabilizer`).
 
 ## Main results
 
-* `Representation.exists_le_stable_lattice`: a representation of a compact group with
+* {forward}`Representation.exists_le_stable_lattice`: a representation of a compact group with
   continuous orbit maps stabilizes a lattice containing any given lattice.
-* `Representation.exists_stable_lattice`, `TauCeti.ContinuousRep.exists_stable_lattice`: such a
-  representation, in particular a jointly continuous one, has a stable lattice.
-* `Subgroup.isCompact_closure_iff_exists_stable_lattice`: a subgroup of `V ≃ₗ[E] V` has compact
-  closure if and only if it stabilizes a lattice.
+* {forward}`Representation.exists_stable_lattice`,
+  {forward}`TauCeti.ContinuousRep.exists_stable_lattice`: such a representation, in particular a
+  jointly continuous one, has a stable lattice.
+* {forward}`Subgroup.isCompact_closure_iff_exists_stable_lattice`: a subgroup of the $`E`-linear
+  automorphisms of $`V` ({name}`LinearEquiv`) has compact closure if and only if it stabilizes a
+  lattice.
 
 ## References
 
-* H. Darmon, F. Diamond and R. Taylor, *Fermat's Last Theorem*, §2.1, paragraph after
+* H. Darmon, F. Diamond and R. Taylor, _Fermat's Last Theorem_, §2.1, paragraph after
   Proposition 2.6.
-* K. A. Ribet, *Galois representations attached to eigenforms with Nebentypus*, §2.
+* K. A. Ribet, _Galois representations attached to eigenforms with Nebentypus_, §2.
 -/
 
 public section
@@ -56,8 +63,8 @@ namespace Representation
 
 variable {Γ : Type*} [Group Γ] [TopologicalSpace Γ] [CompactSpace Γ]
 
-/-- **Stable lattices for compact groups.** A representation of a compact group whose orbit
-maps are continuous stabilizes a lattice containing any given lattice `L`. -/
+/-- *Stable lattices for compact groups.* A representation of a compact group whose orbit
+maps are continuous stabilizes a lattice containing any given lattice {lean}`L`. -/
 theorem exists_le_stable_lattice (ρ : Representation E Γ V)
     (hρ : ∀ x, Continuous fun g => ρ g x) (L : Submodule 𝒪[E] V) [IsFullLattice E L] :
     ∃ L' : Submodule 𝒪[E] V, L ≤ L' ∧ IsFullLattice E L' ∧ ∀ g, ∀ x ∈ L', ρ g x ∈ L' := by
@@ -97,7 +104,7 @@ theorem exists_le_stable_lattice (ρ : Representation E Γ V)
     exact le_iSup_of_le (g * h) le_rfl
   exact hL' hx
 
-/-- **A representation of a compact group with continuous orbit maps stabilizes a lattice.** -/
+/-- *A representation of a compact group with continuous orbit maps stabilizes a lattice.* -/
 theorem exists_stable_lattice [FiniteDimensional E V] (ρ : Representation E Γ V)
     (hρ : ∀ x, Continuous fun g => ρ g x) :
     ∃ L : Submodule 𝒪[E] V, IsFullLattice E L ∧ ∀ g, ∀ x ∈ L, ρ g x ∈ L := by
@@ -110,7 +117,7 @@ namespace TauCeti.ContinuousRep
 
 variable {Γ : Type*} [Group Γ] [TopologicalSpace Γ] [CompactSpace Γ]
 
-/-- **A jointly continuous representation of a compact group has a stable lattice.** -/
+/-- *A jointly continuous representation of a compact group has a stable lattice.* -/
 theorem exists_stable_lattice [FiniteDimensional E V] (ρ : ContinuousRep Γ E V) :
     ∃ L : Submodule 𝒪[E] V, IsFullLattice E L ∧ ∀ g, ∀ x ∈ L, ρ g x ∈ L :=
   ρ.toRepresentation.exists_stable_lattice ρ.continuous_orbit
@@ -126,9 +133,10 @@ variable {E V : Type*} [Field E] [ValuativeRel E] [TopologicalSpace E]
   [AddCommGroup V] [Module E V] [Module 𝒪[E] V] [IsScalarTower 𝒪[E] E V]
   [TopologicalSpace V] [IsModuleTopology E V] [FiniteDimensional E V]
 
-/-- **A subgroup of `GL(V)` stabilizes a lattice if and only if its closure is compact.** Here
-`V` is a finite-dimensional vector space over a nonarchimedean local field `E`, and `GL(V)` is
-the group `V ≃ₗ[E] V` of linear automorphisms with its natural topology. -/
+/-- *A subgroup of $`\operatorname{GL}(V)` stabilizes a lattice if and only if its closure is
+compact.* Here {lean}`V` is a finite-dimensional vector space over a nonarchimedean local field
+{lean}`E`, and $`\operatorname{GL}(V)` is the group {lean}`V ≃ₗ[E] V` of linear automorphisms with
+its natural topology. -/
 theorem isCompact_closure_iff_exists_stable_lattice (K : Subgroup (V ≃ₗ[E] V)) :
     IsCompact (_root_.closure (K : Set (V ≃ₗ[E] V))) ↔
       ∃ L : Submodule 𝒪[E] V, IsFullLattice E L ∧ ∀ k ∈ K, ∀ x ∈ L, k x ∈ L := by

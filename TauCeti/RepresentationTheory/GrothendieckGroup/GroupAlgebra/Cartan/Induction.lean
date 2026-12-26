@@ -8,34 +8,38 @@ module
 public import TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Induction
 public import TauCeti.RepresentationTheory.Induction.BalancedExtension
 import TauCeti.Algebra.Category.ModuleCat.CartanMap.KZeroRestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cartan map commutes with induction and restriction for group algebras
 
-For a subgroup `S` of a finite group `G` and a commutative ring `k`, induction of finitely
-generated projective `k[S]`-modules along the inclusion `k[S] →+* k[G]` is extension of
-scalars (`TauCeti.projIndK0`, in
-`TauCeti/RepresentationTheory/GrothendieckGroup/GroupAlgebra/Induction.lean`), and it
-commutes with the Cartan map: the key module identification is that extending a
-`k[S]`-module `M` along the inclusion gives the induced representation of `M`, viewed as a
-balanced extension (`MonoidHom.indAsModuleEquivBalancedExtension`, in
-`TauCeti/RepresentationTheory/Induction/BalancedExtension.lean`). Restriction of projective
-modules (`TauCeti.projResK0`, in
-`TauCeti/RepresentationTheory/GrothendieckGroup/GroupAlgebra/Restriction.lean`), defined
-through the split Grothendieck group, likewise commutes with the Cartan map.
+For a subgroup $`S` of a finite group $`G` and a commutative ring $`k`, induction of finitely
+generated projective $`k[S]`-modules along the inclusion ring homomorphism from $`k[S]` to $`k[G]`
+is extension of scalars ({name}`TauCeti.projIndK0`, in
+{module}`TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Induction`), and it commutes
+with the Cartan map: the key module identification is that extending a $`k[S]`-module $`M` along the
+inclusion gives the induced representation of $`M`, viewed as a balanced extension
+({name}`MonoidHom.indAsModuleEquivBalancedExtension`, in
+{module}`TauCeti.RepresentationTheory.Induction.BalancedExtension`). Restriction of projective
+modules ({name}`TauCeti.projResK0`, in
+{module}`TauCeti.RepresentationTheory.GrothendieckGroup.GroupAlgebra.Restriction`), defined through
+the split Grothendieck group, likewise commutes with the Cartan map.
 
 ## Main results
 
-* `Subgroup.cartanMap_comp_projIndK0`: the Cartan map commutes with `TauCeti.projIndK0`.
-* `Subgroup.resK0_cartanMap`: the Cartan map commutes with restriction.
+* {forward}`Subgroup.cartanMap_comp_projIndK0`: the Cartan map commutes with
+  {name}`TauCeti.projIndK0`.
+* {forward}`Subgroup.resK0_cartanMap`: the Cartan map commutes with restriction.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Springer GTM 42 (1977), Part III,
+* J.-P. Serre, _Linear Representations of Finite Groups_, Springer GTM 42 (1977), Part III,
   §14.1, for the induction and restriction homomorphisms on Grothendieck groups and the
   compatibility of the Cartan homomorphism with them; the identification of the induced
-  module with the balanced extension `k[G] ⊗_{k[S]} M` is
-  `MonoidHom.indAsModuleEquivBalancedExtension`.
+  module with the balanced extension $`k[G] \otimes_{k[S]} M` is
+  {name}`MonoidHom.indAsModuleEquivBalancedExtension`.
 -/
 
 public section
@@ -58,8 +62,8 @@ section CartanRestriction
 variable {k G : Type u} [Ring k] [Group G] [Finite G]
 
 /-- The Cartan map of a group algebra commutes with restriction of projective modules:
-restricting a projective `k[G]`-module and then applying the Cartan map of `k[S]` agrees
-with applying the Cartan map of `k[G]` and then restricting finite modules. -/
+restricting a projective $`k[G]`-module and then applying the Cartan map of $`k[S]` agrees
+with applying the Cartan map of $`k[G]` and then restricting finite modules. -/
 theorem _root_.Subgroup.resK0_cartanMap (S : Subgroup G)
     (x : ExactK0.{u} (finiteProjectiveModulesExactStructure k[G])) :
     resK0 k S.subtype (cartanMap k[G] x) = cartanMap k[↥S] (projResK0 k S x) := by
@@ -85,9 +89,9 @@ section CartanInduction
 variable {k G : Type u} [CommRing k] [Group G] [Finite G] (S : Subgroup G)
 
 /-- The Cartan map of a group algebra commutes with induction of projective modules:
-inducing a projective `k[S]`-module and then applying the Cartan map of `k[G]` agrees with
-applying the Cartan map of `k[S]` and then inducing finite modules. The module-level input
-is `MonoidHom.indAsModuleEquivBalancedExtension`. -/
+inducing a projective $`k[S]`-module and then applying the Cartan map of $`k[G]` agrees with
+applying the Cartan map of $`k[S]` and then inducing finite modules. The module-level input
+is {name}`MonoidHom.indAsModuleEquivBalancedExtension`. -/
 theorem _root_.Subgroup.cartanMap_comp_projIndK0 :
     (cartanMap k[G]).comp (projIndK0 k S) = (indK0 k S).comp (cartanMap k[S]) := by
   apply ExactK0.hom_ext
